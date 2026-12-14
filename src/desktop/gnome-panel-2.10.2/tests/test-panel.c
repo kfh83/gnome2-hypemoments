@@ -2,6 +2,7 @@
 #include <glib/gstdio.h>
 #include <string.h>
 #include <gconf/gconf-client.h>
+#include <libgnomevfs/gnome-vfs-volume-monitor.h>
 #include "launcher.h"
 #include "panel-menu-items.h"
 #include "panel-profile.h"
@@ -116,12 +117,19 @@ test_places (void)
 {
 	g_autofree char *bookmarks = g_build_filename (g_get_home_dir (), ".gtk-bookmarks", NULL);
 	GtkWidget *item, *menu;
+	GnomeVFSVolume *volume;
 
 	g_assert_true (g_file_set_contents (bookmarks, "http://example.org/ A bookmark\n", -1, NULL));
 	item = g_object_ref_sink (panel_place_menu_item_new (TRUE));
 	menu = gtk_menu_item_get_submenu (GTK_MENU_ITEM (item));
 	g_assert_nonnull (session_find_widget (menu, GTK_TYPE_MENU_ITEM, "A bookmark"));
 	gtk_widget_destroy (item);
+
+	/* A destroyed item that something still refers to leaves its menu alone when a volume comes. */
+	volume = g_object_new (GNOME_VFS_TYPE_VOLUME, NULL);
+	g_signal_emit_by_name (gnome_vfs_get_volume_monitor (), "volume_mounted", volume);
+	g_object_unref (volume);
+	g_object_unref (item);
 }
 
 static gboolean

@@ -623,6 +623,21 @@ panel_desktop_menu_item_recreate_menu (PanelDesktopMenuItem *desktop_item)
 	}
 }
 
+/* The menu goes with the item, but a changed setting can still arrive until the last reference is gone. */
+static void
+panel_place_menu_item_destroy (GtkObject *object)
+{
+	PANEL_PLACE_MENU_ITEM (object)->priv->menu = NULL;
+	GTK_OBJECT_CLASS (panel_place_menu_item_parent_class)->destroy (object);
+}
+
+static void
+panel_desktop_menu_item_destroy (GtkObject *object)
+{
+	PANEL_DESKTOP_MENU_ITEM (object)->priv->menu = NULL;
+	GTK_OBJECT_CLASS (panel_desktop_menu_item_parent_class)->destroy (object);
+}
+
 static void
 panel_place_menu_item_finalize (GObject *object)
 {
@@ -726,7 +741,7 @@ panel_place_menu_item_class_init (PanelPlaceMenuItemClass *klass)
 	GObjectClass *gobject_class = (GObjectClass   *) klass;
 
 	gobject_class->finalize  = panel_place_menu_item_finalize;
-
+	GTK_OBJECT_CLASS (klass)->destroy = panel_place_menu_item_destroy;
 }
 
 static void
@@ -735,7 +750,7 @@ panel_desktop_menu_item_class_init (PanelDesktopMenuItemClass *klass)
 	GObjectClass *gobject_class = (GObjectClass   *) klass;
 
 	gobject_class->finalize  = panel_desktop_menu_item_finalize;
-
+	GTK_OBJECT_CLASS (klass)->destroy = panel_desktop_menu_item_destroy;
 }
 
 
