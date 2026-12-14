@@ -1,4 +1,4 @@
-# GNOME 2.10.2 release set from download.gnome.org
+# GNOME 2.10.2 release set from download.gnome.org, with later bug-fix releases where a module moved to one
 91ec75cf21a34ad60fc5fc87980bf79b65a03b7263efa92d91ee01a8a360456e bindings/c++ https://download.gnome.org/bindings/2.10/2.10.2/sources/c++/gconfmm-2.10.0.tar.bz2
 cb4cbabc38e7bc85568f8ef1abc54432b11725b0725af32b8d9fd3a85268ca6a bindings/c++ https://download.gnome.org/bindings/2.10/2.10.2/sources/c++/glibmm-2.6.1.tar.bz2
 addfc3d14b4eb1928aae3af45d13f64320e6ff33c235e348796f8969ca9e0da0 bindings/c++ https://download.gnome.org/bindings/2.10/2.10.2/sources/c++/gnome-vfsmm-2.10.0.tar.bz2
@@ -88,7 +88,7 @@ bb5e6f4b74b330da9e98833aa946c4e400e22ae8ed327bb6ab57caffdba5a2d2 desktop https:/
 75ae3ad0ded71c3ba8300fa8377cb59f2b4598678a7b63ad12f4c590dd7a2c38 desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/yelp-2.10.0.tar.bz2
 12c52e14915637b2583f9f1befe9e1dbe41a1f609c3ba41c5966067a25ad89c3 desktop https://download.gnome.org/desktop/2.10/2.10.2/sources/zenity-2.10.1.tar.bz2
 319cf475ebe96d974beda572f53528b2bbd4bb9a085aca9f843458689ecdc9c1 platform https://download.gnome.org/platform/2.10/2.10.2/sources/GConf-2.10.1.tar.bz2
-11f21cceb9897139e7772daf1bfcd993cf363e0c5d4caa43f5abb111d5e11813 platform https://download.gnome.org/platform/2.10/2.10.2/sources/ORBit2-2.12.2.tar.bz2
+dc6d9c22875b178ed26103b445e6c937a7120225de581ca56d3865c069722591 platform https://download.gnome.org/sources/ORBit2/2.12/ORBit2-2.12.5.tar.bz2
 82fafc0aa71ae32888dbdd13768bce9ecab169d48fb76dcf647e79004235de91 platform https://download.gnome.org/platform/2.10/2.10.2/sources/at-spi-1.6.4.tar.bz2
 65732d71c6c02e957673f49f8c5818f2cad3f451116b58ab1636c73dc8ab0dc6 platform https://download.gnome.org/platform/2.10/2.10.2/sources/atk-1.9.1.tar.bz2
 c2a8965a6ea4a8db4c92cd7d3214c741de8d7c4a4a7ac98c76d48dde61e200b4 platform https://download.gnome.org/platform/2.10/2.10.2/sources/audiofile-0.2.6.tar.bz2
