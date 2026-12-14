@@ -24,7 +24,6 @@
 #include <unistd.h>
 #include "workspace-accessible.h"
 #include "private.h"
-static void        wnck_workspace_accessible_class_init          (WnckWorkspaceAccessibleClass *klass);
 static const char* wnck_workspace_accessible_get_name            (AtkObject                    *obj);
 static const char* wnck_workspace_accessible_get_description     (AtkObject                    *obj);
 static int         wnck_workspace_accessible_get_index_in_parent (AtkObject                    *obj);
@@ -47,39 +46,8 @@ static void        wnck_workspace_accessible_get_size            (AtkComponent  
                                                                   int                          *width,
                                                                   int                          *height);
 
-GType
-wnck_workspace_accessible_get_type (void)
-{
-  static GType type = 0;
-
-  if (!type)
-    {
-      static GTypeInfo tinfo = 
-      {
-        sizeof (WnckWorkspaceAccessibleClass),
-        (GBaseInitFunc) NULL, /* base init */
-        (GBaseFinalizeFunc) NULL, /* base finalize */
-        (GClassInitFunc) wnck_workspace_accessible_class_init,
-        (GClassFinalizeFunc) NULL, /* class finalize */
-        NULL, /* class data */
-        sizeof (WnckWorkspaceAccessible), /* instance size*/
-        0, /* nb preallocs */
-        (GInstanceInitFunc) NULL, /* instance init */
-        NULL /* value table */
-      };
-
-      static const GInterfaceInfo atk_component_info = 
-      {
-        (GInterfaceInitFunc) atk_component_interface_init,
-        (GInterfaceFinalizeFunc) NULL,
-        NULL
-      };
-
-      type = g_type_register_static (ATK_TYPE_GOBJECT_ACCESSIBLE, "WnckWorkspaceAccessible", &tinfo, 0);
-      g_type_add_interface_static (type, ATK_TYPE_COMPONENT, &atk_component_info);
-  }
-  return type;
-}
+G_DEFINE_TYPE_WITH_CODE (WnckWorkspaceAccessible, wnck_workspace_accessible, ATK_TYPE_GOBJECT_ACCESSIBLE,
+                         G_IMPLEMENT_INTERFACE (ATK_TYPE_COMPONENT, atk_component_interface_init))
 
 static void
 atk_component_interface_init (AtkComponentIface *iface)
@@ -101,7 +69,6 @@ wnck_workspace_accessible_get_extents (AtkComponent *component,
                                        AtkCoordType  coords)
 {
   AtkGObjectAccessible *atk_gobj;
-  WnckWorkspace *workspace;
   WnckPager *pager;
   GdkRectangle rect;
   GtkWidget *widget;
@@ -111,13 +78,17 @@ wnck_workspace_accessible_get_extents (AtkComponent *component,
 
   g_return_if_fail (WNCK_IS_WORKSPACE_ACCESSIBLE (component));
 
+  *x = -1;
+  *y = -1;
+  *width = -1;
+  *height = -1;
+
   atk_gobj = ATK_GOBJECT_ACCESSIBLE (component);
   g_obj = atk_gobject_accessible_get_object (atk_gobj);
   if (g_obj == NULL)
     return;
 
   g_return_if_fail (WNCK_IS_WORKSPACE (g_obj));
-  workspace = WNCK_WORKSPACE (g_obj);
 
   parent = atk_object_get_parent (ATK_OBJECT(component));
   widget = GTK_ACCESSIBLE (parent)->widget;
@@ -135,7 +106,7 @@ wnck_workspace_accessible_get_extents (AtkComponent *component,
 
   g_return_if_fail (WNCK_IS_PAGER (pager));
 
-  atk_component_get_position (ATK_COMPONENT (parent), &px,&py, coords);
+  atk_component_get_extents (ATK_COMPONENT (parent), &px, &py, NULL, NULL, coords);
 
   _wnck_pager_get_workspace_rect (pager, WNCK_WORKSPACE_ACCESSIBLE (component)->index, &rect);
   
@@ -150,12 +121,10 @@ wnck_workspace_accessible_get_size (AtkComponent *component,
                                     int          *width,
                                     int          *height)
 {
-  AtkCoordType coords; 
   int x, y;
 
-  /* FIXME this is blatantly broken (coords uninitialized) */
-  
-  wnck_workspace_accessible_get_extents (component, &x, &y, width, height, coords);
+  /* The size is the same in all coordinate systems. */
+  wnck_workspace_accessible_get_extents (component, &x, &y, width, height, ATK_XY_WINDOW);
 }
 
 static void
@@ -181,10 +150,15 @@ wnck_workspace_accessible_contains (AtkComponent *component,
   /*
    * Check if the specified co-ordinates fall within the workspace.
    */
-  if ( (x > lx) && ((lx + width) >= x)  && (y > ly) && ((ly + height) >= ly) )
+  if (x >= lx && x < lx + width && y >= ly && y < ly + height)
     return TRUE;
   else
     return FALSE;
+}
+
+static void
+wnck_workspace_accessible_init (WnckWorkspaceAccessible *accessible)
+{
 }
 
 static void

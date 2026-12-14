@@ -28,7 +28,7 @@
 #include <glib/gi18n.h>
 
 #include "selector.h"
-#include "inlinepixbufs.h"
+#include "xutils.h"
 #include "libwnck.h"
 #include "screen.h"
 
@@ -37,8 +37,6 @@ typedef struct
   GtkWidget *item;
   GtkWidget *label;
 } window_hash_item;
-
-#define WNCK_SELECTOR_GET_PRIVATE(o) (G_TYPE_INSTANCE_GET_PRIVATE ((o), WNCK_TYPE_SELECTOR, WnckSelectorPrivate))
 
 struct _WnckSelectorPrivate {
   GtkWidget *image;
@@ -55,19 +53,18 @@ struct _WnckSelectorPrivate {
   WnckScreen *screen;
 };
 
-static void wnck_selector_init              (WnckSelector      *selector);
-static void wnck_selector_class_init        (WnckSelectorClass *klass);
+G_DEFINE_TYPE_WITH_PRIVATE (WnckSelector, wnck_selector, GTK_TYPE_MENU_BAR)
+
 static void wnck_selector_finalize          (GObject           *object);
 static void wnck_selector_connect_to_window (WnckSelector      *selector,
                                              WnckWindow        *window);
 
-static gpointer selector_parent_class;
 
 static void
 wnck_selector_destroy (GtkWidget *widget, WnckSelector *selector)
 {
   WnckSelectorPrivate *priv;
-  priv = WNCK_SELECTOR_GET_PRIVATE (selector);
+  priv = wnck_selector_get_instance_private (selector);
   if (priv->menu)
     gtk_widget_destroy (priv->menu);
   priv->menu = NULL;
@@ -84,7 +81,7 @@ wnck_selector_get_screen (WnckSelector *selector)
   GdkScreen *screen;
   WnckSelectorPrivate *priv;
 
-  priv = WNCK_SELECTOR_GET_PRIVATE (selector);
+  priv = wnck_selector_get_instance_private (selector);
   if (!gtk_widget_has_screen (GTK_WIDGET (selector)))
     return priv->screen;
 
@@ -101,7 +98,7 @@ wnck_selector_get_default_window_icon (void)
   if (retval)
     return retval;
 
-  retval = gdk_pixbuf_new_from_inline (-1, default_icon_data, FALSE, NULL);
+  retval = gdk_pixbuf_new_from_resource (WNCK_RESOURCES "default_icon.png", NULL);
 
   g_assert (retval);
 
@@ -151,7 +148,7 @@ wnck_selector_set_window_icon (WnckSelector *selector,
   GdkPixbuf *pixbuf, *freeme, *freeme2;
   int width, height;
   int icon_size = -1;
-  WnckSelectorPrivate *priv = WNCK_SELECTOR_GET_PRIVATE (selector);
+  WnckSelectorPrivate *priv = wnck_selector_get_instance_private (selector);
 
   pixbuf = NULL;
   freeme = NULL;
@@ -200,7 +197,7 @@ wnck_selector_set_window_icon (WnckSelector *selector,
 static void
 wnck_selector_set_active_window (WnckSelector *selector, WnckWindow *window)
 {
-  WnckSelectorPrivate *priv = WNCK_SELECTOR_GET_PRIVATE (selector);
+  WnckSelectorPrivate *priv = wnck_selector_get_instance_private (selector);
   wnck_selector_set_window_icon (selector, priv->image, window, FALSE);
   priv->icon_window = window;
 }
@@ -219,13 +216,6 @@ wnck_selector_get_window_name (WnckWindow *window)
   else
     name = g_strdup (const_name);
 
-  if (wnck_window_or_transient_demands_attention (window))
-    {
-      return_value = g_strdup_printf ("<b>%s</b>", name);
-      g_free (name);
-      name = return_value;
-    }
-
   if (wnck_window_is_shaded (window))
     {
       return_value = g_strdup_printf ("=%s=", name);
@@ -243,12 +233,32 @@ wnck_selector_get_window_name (WnckWindow *window)
 }
 
 static void
+wnck_selector_set_window_label (GtkWidget *label, WnckWindow *window)
+{
+  char *name;
+  char *markup;
+
+  name = wnck_selector_get_window_name (window);
+
+  if (wnck_window_or_transient_demands_attention (window))
+    {
+      markup = g_markup_printf_escaped ("<b>%s</b>", name);
+      gtk_label_set_markup (GTK_LABEL (label), markup);
+      g_free (markup);
+    }
+  else
+    gtk_label_set_text (GTK_LABEL (label), name);
+
+  g_free (name);
+}
+
+static void
 wnck_selector_window_icon_changed (WnckWindow *window,
                                    WnckSelector *selector)
 {
   window_hash_item *item;
   GtkWidget *image;
-  WnckSelectorPrivate *priv = WNCK_SELECTOR_GET_PRIVATE (selector);
+  WnckSelectorPrivate *priv = wnck_selector_get_instance_private (selector);
 
   if (priv->icon_window == window)
     wnck_selector_set_active_window (selector, window);
@@ -274,23 +284,16 @@ wnck_selector_window_name_changed (WnckWindow *window,
                                    WnckSelector *selector)
 {
   window_hash_item *item;
-  char *window_name;
-  WnckSelectorPrivate *priv = WNCK_SELECTOR_GET_PRIVATE (selector);
+  WnckSelectorPrivate *priv = wnck_selector_get_instance_private (selector);
 
   item = NULL;
-  window_name = NULL;
 
   if (!priv->window_hash)
 	  return;
 
   item = g_hash_table_lookup (priv->window_hash, window);
   if (item != NULL)
-    {
-      window_name = wnck_selector_get_window_name (window);
-      gtk_label_set_text (GTK_LABEL (item->label), window_name);
-      if (window_name != NULL)
-        g_free (window_name);
-    }
+    wnck_selector_set_window_label (item->label, window);
 }
 
 static void
@@ -300,8 +303,7 @@ wnck_selector_window_state_changed (WnckWindow *window,
                                     WnckSelector *selector)
 {
   window_hash_item *item;
-  char *window_name;
-  WnckSelectorPrivate *priv = WNCK_SELECTOR_GET_PRIVATE (selector);
+  WnckSelectorPrivate *priv = wnck_selector_get_instance_private (selector);
 
   if (!
       (changed_mask &
@@ -311,7 +313,6 @@ wnck_selector_window_state_changed (WnckWindow *window,
     return;
 
   item = NULL;
-  window_name = NULL;
 
   if (!priv->window_hash)
 	  return;
@@ -333,12 +334,7 @@ wnck_selector_window_state_changed (WnckWindow *window,
   if (changed_mask &
       (WNCK_WINDOW_STATE_MINIMIZED | WNCK_WINDOW_STATE_SHADED |
        WNCK_WINDOW_STATE_DEMANDS_ATTENTION))
-    {
-      window_name = wnck_selector_get_window_name (window);
-      gtk_label_set_text (GTK_LABEL (item->label), window_name);
-      if (window_name != NULL)
-        g_free (window_name);
-    }
+    wnck_selector_set_window_label (item->label, window);
 }
 
 static void
@@ -346,7 +342,7 @@ wnck_selector_active_window_changed (WnckScreen *screen,
                                      WnckSelector *selector)
 {
   WnckWindow *window;
-  WnckSelectorPrivate *priv = WNCK_SELECTOR_GET_PRIVATE (selector);
+  WnckSelectorPrivate *priv = wnck_selector_get_instance_private (selector);
 
   window = wnck_screen_get_active_window (screen);
 
@@ -368,7 +364,8 @@ wnck_selector_activate_window (WnckWindow *window)
    * There should only be *one* activate call.
    */
   workspace = wnck_window_get_workspace (window);
-  wnck_workspace_activate (workspace, timestamp);
+  if (workspace)
+    wnck_workspace_activate (workspace, timestamp);
 
   wnck_window_activate (window, timestamp);
 }
@@ -415,7 +412,7 @@ wnck_selector_item_new (WnckSelector *selector,
   GtkWidget *item;
   GtkWidget *ellipsizing_label;
   window_hash_item *hash_item;
-  WnckSelectorPrivate *priv = WNCK_SELECTOR_GET_PRIVATE (selector);
+  WnckSelectorPrivate *priv = wnck_selector_get_instance_private (selector);
 
   item = gtk_image_menu_item_new ();
 
@@ -423,12 +420,11 @@ wnck_selector_item_new (WnckSelector *selector,
   gtk_misc_set_alignment (GTK_MISC (ellipsizing_label), 0.0, 0.5);
   gtk_label_set_ellipsize (GTK_LABEL (ellipsizing_label),
                            PANGO_ELLIPSIZE_END);
-  /* if window demands attention, we need markup */
-  if (window != NULL)
-    gtk_label_set_use_markup (GTK_LABEL (ellipsizing_label), TRUE);
 
   if (window != NULL)
     {
+      wnck_selector_set_window_label (ellipsizing_label, window);
+
       hash_item = g_new0 (window_hash_item, 1);
       hash_item->item = item;
       hash_item->label = ellipsizing_label;
@@ -452,7 +448,7 @@ wnck_selector_add_window (WnckSelector *selector, WnckWindow *window)
   GtkWidget *item;
   GtkWidget *image;
   char *name;
-  WnckSelectorPrivate *priv = WNCK_SELECTOR_GET_PRIVATE (selector);
+  WnckSelectorPrivate *priv = wnck_selector_get_instance_private (selector);
 
   if (wnck_window_is_skip_tasklist (window))
     return;
@@ -491,7 +487,7 @@ static void
 wnck_selector_window_opened (WnckScreen *screen,
                              WnckWindow *window, WnckSelector *selector)
 {
-  WnckSelectorPrivate *priv = WNCK_SELECTOR_GET_PRIVATE (selector);
+  WnckSelectorPrivate *priv = wnck_selector_get_instance_private (selector);
 
   if (priv->menu && GTK_WIDGET_VISIBLE (priv->menu))
     {
@@ -509,7 +505,7 @@ static void
 wnck_selector_window_closed (WnckScreen *screen,
                              WnckWindow *window, WnckSelector *selector)
 {
-  WnckSelectorPrivate *priv = WNCK_SELECTOR_GET_PRIVATE (selector);
+  WnckSelectorPrivate *priv = wnck_selector_get_instance_private (selector);
   window_hash_item *item;
 
   if (window == priv->icon_window)
@@ -526,6 +522,7 @@ wnck_selector_window_closed (WnckScreen *screen,
     return;
 
   gtk_widget_hide (item->item);
+  g_hash_table_remove (priv->window_hash, window);
   gtk_menu_reposition (GTK_MENU (priv->menu));
 }
 
@@ -580,7 +577,7 @@ wnck_selector_connect_to_screen (WnckSelector *selector, WnckScreen *screen)
 static void
 wnck_selector_destroy_menu (GtkWidget *widget, WnckSelector *selector)
 {
-  WnckSelectorPrivate *priv = WNCK_SELECTOR_GET_PRIVATE (selector);
+  WnckSelectorPrivate *priv = wnck_selector_get_instance_private (selector);
   priv->menu = NULL;
 
   if (priv->window_hash)
@@ -602,7 +599,7 @@ wnck_selector_on_show (GtkWidget *widget, WnckSelector *selector)
   WnckScreen *screen;
   GList *windows;
   GList *l, *children;
-  WnckSelectorPrivate *priv = WNCK_SELECTOR_GET_PRIVATE (selector);
+  WnckSelectorPrivate *priv = wnck_selector_get_instance_private (selector);
 
   /* Remove existing items */
   children = gtk_container_get_children (GTK_CONTAINER (priv->menu));
@@ -674,7 +671,7 @@ wnck_selector_setup_menu (WnckSelector *selector)
 static void
 wnck_selector_fill (WnckSelector *selector)
 {
-  WnckSelectorPrivate *priv = WNCK_SELECTOR_GET_PRIVATE (selector);
+  WnckSelectorPrivate *priv = wnck_selector_get_instance_private (selector);
 
   g_signal_connect (selector, "destroy",
                     G_CALLBACK (wnck_selector_destroy), selector);
@@ -710,33 +707,6 @@ wnck_selector_fill (WnckSelector *selector)
   gtk_widget_show (GTK_WIDGET (selector));
 }
 
-GType
-wnck_selector_get_type (void)
-{
-  static GType object_type = 0;
-
-  g_type_init ();
-
-  if (!object_type)
-    {
-      static const GTypeInfo object_info = {
-        sizeof (WnckSelectorClass),
-        (GBaseInitFunc) NULL,
-        (GBaseFinalizeFunc) NULL,
-        (GClassInitFunc) wnck_selector_class_init,
-        NULL,                   /* class_finalize */
-        NULL,                   /* class_data */
-        sizeof (WnckSelector),
-        0,                      /* n_preallocs */
-        (GInstanceInitFunc) wnck_selector_init,
-      };
-
-      object_type = g_type_register_static (GTK_TYPE_MENU_BAR,
-                                            "WnckSelector", &object_info, 0);
-    }
-  return object_type;
-}
-
 static void
 wnck_selector_init (WnckSelector *selector)
 {
@@ -752,9 +722,7 @@ wnck_selector_class_init (WnckSelectorClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
-  selector_parent_class = g_type_class_peek_parent (klass);
   object_class->finalize = wnck_selector_finalize;
-  g_type_class_add_private (klass, sizeof (WnckSelectorPrivate));
 }
 
 static void
@@ -764,13 +732,13 @@ wnck_selector_finalize (GObject *object)
   WnckSelectorPrivate *priv;
 
   selector = WNCK_SELECTOR (object);
-  priv = WNCK_SELECTOR_GET_PRIVATE (selector);
+  priv = wnck_selector_get_instance_private (selector);
 
   if (priv->window_hash)
     g_hash_table_destroy (priv->window_hash);
   priv->window_hash = NULL;
 
-  G_OBJECT_CLASS (selector_parent_class)->finalize (object);
+  G_OBJECT_CLASS (wnck_selector_parent_class)->finalize (object);
 }
 
 GtkWidget *
@@ -779,7 +747,7 @@ wnck_selector_new (WnckScreen *screen)
   WnckSelector *selector;
   WnckSelectorPrivate *priv;
   selector = g_object_new (WNCK_TYPE_SELECTOR, NULL);
-  priv = WNCK_SELECTOR_GET_PRIVATE (selector);
+  priv = wnck_selector_get_instance_private (selector);
   priv->screen = screen;
   wnck_selector_fill (selector);
   return GTK_WIDGET (selector);

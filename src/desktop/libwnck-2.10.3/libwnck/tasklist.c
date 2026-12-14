@@ -64,8 +64,6 @@ typedef struct _WnckTaskClass   WnckTaskClass;
 
 #define MAX_WIDTH_CHARS 250
 
-#define N_SCREEN_CONNECTIONS 5
-
 #define POINT_IN_RECT(xcoord, ycoord, rect) \
  ((xcoord) >= (rect).x &&                   \
   (xcoord) <  ((rect).x + (rect).width) &&  \
@@ -93,9 +91,7 @@ struct _WnckTask
 
   WnckClassGroup *class_group;
   WnckWindow *window;
-#ifdef HAVE_STARTUP_NOTIFICATION
   SnStartupSequence *startup_sequence;
-#endif
   
   gdouble grouping_score;
 
@@ -127,6 +123,8 @@ struct _WnckTaskClass
   GObjectClass parent_class;
 };
 
+static GType wnck_task_get_type (void);
+
 struct _WnckTasklistPrivate
 {
   WnckScreen *screen;
@@ -157,7 +155,6 @@ struct _WnckTasklistPrivate
   gint grouping_limit;
 
   guint activate_timeout_id;
-  guint screen_connections [N_SCREEN_CONNECTIONS];
 
   guint idle_callback_tag;
 
@@ -171,28 +168,22 @@ struct _WnckTasklistPrivate
   void *icon_loader_data;
   GDestroyNotify free_icon_loader_data;
   
-#ifdef HAVE_STARTUP_NOTIFICATION
   SnMonitorContext *sn_context;
   guint startup_sequence_timeout;
-#endif
 
   gint monitor_num;
   GdkRectangle monitor_geometry;
 };
 
 
-static void wnck_task_init        (WnckTask      *task);
-static void wnck_task_class_init  (WnckTaskClass *klass);
 static void wnck_task_finalize    (GObject       *object);
 
 static WnckTask *wnck_task_new_from_window      (WnckTasklist    *tasklist,
 						 WnckWindow      *window);
 static WnckTask *wnck_task_new_from_class_group (WnckTasklist    *tasklist,
 						 WnckClassGroup  *class_group);
-#ifdef HAVE_STARTUP_NOTIFICATION
 static WnckTask *wnck_task_new_from_startup_sequence (WnckTasklist      *tasklist,
                                                       SnStartupSequence *sequence);
-#endif
 
 static char      *wnck_task_get_text (WnckTask *task);
 static GdkPixbuf *wnck_task_get_icon (WnckTask *task);
@@ -201,8 +192,6 @@ static gint       wnck_task_compare  (gconstpointer  a,
 static void       wnck_task_update_visible_state (WnckTask *task);
 
 
-static void wnck_tasklist_init        (WnckTasklist      *tasklist);
-static void wnck_tasklist_class_init  (WnckTasklistClass *klass);
 static void wnck_tasklist_finalize    (GObject        *object);
 
 static void     wnck_tasklist_size_request  (GtkWidget        *widget,
@@ -253,16 +242,12 @@ static void     wnck_tasklist_connect_screen           (WnckTasklist *tasklist,
                                                         WnckScreen   *screen);
 static void     wnck_tasklist_disconnect_screen        (WnckTasklist *tasklist);
 
-#ifdef HAVE_STARTUP_NOTIFICATION
 static void     wnck_tasklist_sn_event                 (SnMonitorEvent *event,
                                                         void           *user_data);
 static void     wnck_tasklist_check_end_sequence       (WnckTasklist   *tasklist,
                                                         WnckWindow     *window);
-#endif
 
 
-static gpointer task_parent_class;
-static gpointer tasklist_parent_class;
 
 /*
  * Keep track of all tasklist instances so we can decide
@@ -317,35 +302,7 @@ make_gtk_label_normal (GtkLabel *label)
   pango_font_description_free (font_desc);
 }
 
-GType
-wnck_task_get_type (void)
-{
-  static GType object_type = 0;
-
-  g_type_init ();
-  
-  if (!object_type)
-    {
-      static const GTypeInfo object_info =
-      {
-        sizeof (WnckTaskClass),
-        (GBaseInitFunc) NULL,
-        (GBaseFinalizeFunc) NULL,
-        (GClassInitFunc) wnck_task_class_init,
-        NULL,           /* class_finalize */
-        NULL,           /* class_data */
-        sizeof (WnckTask),
-        0,              /* n_preallocs */
-        (GInstanceInitFunc) wnck_task_init,
-      };
-      
-      object_type = g_type_register_static (G_TYPE_OBJECT,
-                                            "WnckTask",
-                                            &object_info, 0);
-    }
-  
-  return object_type;
-}
+G_DEFINE_TYPE (WnckTask, wnck_task, G_TYPE_OBJECT)
 
 static void
 wnck_task_init (WnckTask *task)
@@ -356,8 +313,6 @@ static void
 wnck_task_class_init (WnckTaskClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
-  
-  task_parent_class = g_type_class_peek_parent (klass);
   
   object_class->finalize = wnck_task_finalize;
 
@@ -370,6 +325,16 @@ wnck_task_class_init (WnckTaskClass *klass)
     "\n"
     "    widget \"*.tasklist-button\" style \"tasklist-button-style\"\n"
     "\n");
+}
+
+static void
+destroy_menu (GtkWidget **menu)
+{
+  if (*menu == NULL)
+    return;
+
+  gtk_widget_destroy (*menu);
+  g_clear_object (menu);
 }
 
 static void
@@ -426,17 +391,8 @@ wnck_task_finalize (GObject *object)
       task->class_icon_changed_tag = 0;
     }
 
-  if (task->menu)
-    {
-      gtk_widget_destroy (task->menu);
-      task->menu = NULL;
-    }
-
-  if (task->action_menu)
-    {
-      g_object_unref (task->action_menu);
-      task->action_menu = NULL;
-    }
+  destroy_menu (&task->menu);
+  destroy_menu (&task->action_menu);
 
   if (task->window)
     {
@@ -450,13 +406,11 @@ wnck_task_finalize (GObject *object)
       task->class_group = NULL;
     }
 
-#ifdef HAVE_STARTUP_NOTIFICATION
   if (task->startup_sequence)
     {
       sn_startup_sequence_unref (task->startup_sequence);
       task->startup_sequence = NULL;
     }
-#endif
   
   if (task->button_activate != 0)
     {
@@ -464,37 +418,25 @@ wnck_task_finalize (GObject *object)
       task->button_activate = 0;
     } 
 
-  G_OBJECT_CLASS (task_parent_class)->finalize (object);
+  G_OBJECT_CLASS (wnck_task_parent_class)->finalize (object);
 }
 
-GType
-wnck_tasklist_get_type (void)
-{
-  static GType object_type = 0;
+G_DEFINE_TYPE (WnckTasklist, wnck_tasklist, GTK_TYPE_CONTAINER)
 
-  g_type_init ();
-  
-  if (!object_type)
+/* Which windows a tasklist shows depends on whether there is more than one. */
+static void
+update_tasklists (void)
+{
+  GSList *l;
+
+  for (l = tasklist_instances; l; l = l->next)
     {
-      static const GTypeInfo object_info =
-      {
-        sizeof (WnckTasklistClass),
-        (GBaseInitFunc) NULL,
-        (GBaseFinalizeFunc) NULL,
-        (GClassInitFunc) wnck_tasklist_class_init,
-        NULL,           /* class_finalize */
-        NULL,           /* class_data */
-        sizeof (WnckTasklist),
-        0,              /* n_preallocs */
-        (GInstanceInitFunc) wnck_tasklist_init,
-      };
-      
-      object_type = g_type_register_static (GTK_TYPE_CONTAINER,
-                                            "WnckTasklist",
-                                            &object_info, 0);
+      WnckTasklist *tasklist = l->data;
+
+      /* A new tasklist is updated when it gets its screen. */
+      if (tasklist->priv->screen)
+        wnck_tasklist_update_lists (tasklist);
     }
-  
-  return object_type;
 }
 
 static void
@@ -529,9 +471,7 @@ wnck_tasklist_init (WnckTasklist *tasklist)
   atk_object_set_description (atk_obj, _("Tool to switch between visible windows"));
 
   tasklist_instances = g_slist_append (tasklist_instances, tasklist);
-  g_slist_foreach (tasklist_instances,
-		   (GFunc) wnck_tasklist_update_lists,
-		   NULL);
+  update_tasklists ();
 }
 
 static void
@@ -540,8 +480,6 @@ wnck_tasklist_class_init (WnckTasklistClass *klass)
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
   GtkContainerClass *container_class = GTK_CONTAINER_CLASS (klass);
-  
-  tasklist_parent_class = g_type_class_peek_parent (klass);
   
   object_class->finalize = wnck_tasklist_finalize;
 
@@ -562,9 +500,7 @@ wnck_tasklist_finalize (GObject *object)
   tasklist = WNCK_TASKLIST (object);
   
   tasklist_instances = g_slist_remove (tasklist_instances, tasklist);
-  g_slist_foreach (tasklist_instances,
-		   (GFunc) wnck_tasklist_update_lists,
-		   NULL);
+  update_tasklists ();
 
   if (tasklist->priv->free_icon_loader_data != NULL)
     (* tasklist->priv->free_icon_loader_data) (tasklist->priv->icon_loader_data);
@@ -586,7 +522,7 @@ wnck_tasklist_finalize (GObject *object)
   tasklist->priv->class_group_hash = NULL;
   
   if (tasklist->priv->activate_timeout_id != 0)
-    gtk_timeout_remove (tasklist->priv->activate_timeout_id);
+    g_source_remove (tasklist->priv->activate_timeout_id);
   
   if (tasklist->priv->idle_callback_tag != 0)
     g_source_remove (tasklist->priv->idle_callback_tag);
@@ -604,7 +540,7 @@ wnck_tasklist_finalize (GObject *object)
   g_free (tasklist->priv);
   tasklist->priv = NULL;  
   
-  G_OBJECT_CLASS (tasklist_parent_class)->finalize (object);
+  G_OBJECT_CLASS (wnck_tasklist_parent_class)->finalize (object);
 }
 
 void
@@ -776,7 +712,7 @@ wnck_tasklist_score_groups (WnckTasklist *tasklist,
   WnckTask *class_group_task;
   WnckTask *win_task;
   GList *l, *w;
-  const char *first_name = NULL;
+  const char *first_name;
   int n_windows;
   int n_same_title;
   double same_window_ratio;
@@ -788,6 +724,7 @@ wnck_tasklist_score_groups (WnckTasklist *tasklist,
 
       n_windows = g_list_length (class_group_task->windows);
 
+      first_name = NULL;
       n_same_title = 0;
       w = class_group_task->windows;
       while (w != NULL)
@@ -1027,6 +964,8 @@ wnck_tasklist_size_request  (GtkWidget      *widget,
 	}
     }
 
+  g_list_free (ungrouped_class_groups);
+
   /* Always let you go down to a zero size: */
   if (array->len > 0)
     g_array_index(array, int, array->len-1) = 0;
@@ -1144,6 +1083,8 @@ wnck_tasklist_size_allocate (GtkWidget      *widget,
       l = l->next;
     }
 
+  g_list_free (ungrouped_class_groups);
+
   /* Add all startup sequences */
   visible_tasks = g_list_concat (visible_tasks, g_list_copy (tasklist->priv->startup_sequences));
 
@@ -1181,7 +1122,7 @@ wnck_tasklist_size_allocate (GtkWidget      *widget,
   
   g_list_free (visible_tasks);
   
-  GTK_WIDGET_CLASS (tasklist_parent_class)->size_allocate (widget, allocation);
+  GTK_WIDGET_CLASS (wnck_tasklist_parent_class)->size_allocate (widget, allocation);
 }
 
 static void
@@ -1191,16 +1132,14 @@ wnck_tasklist_realize (GtkWidget *widget)
 
   tasklist = WNCK_TASKLIST (widget);  
 
-#ifdef HAVE_STARTUP_NOTIFICATION
   tasklist->priv->sn_context =
     sn_monitor_context_new (_wnck_screen_get_sn_display (tasklist->priv->screen),
                             _wnck_screen_get_number (tasklist->priv->screen),
                             wnck_tasklist_sn_event,
                             tasklist,
                             NULL);
-#endif
   
-  (* GTK_WIDGET_CLASS (tasklist_parent_class)->realize) (widget);
+  (* GTK_WIDGET_CLASS (wnck_tasklist_parent_class)->realize) (widget);
 
   wnck_tasklist_update_lists (tasklist);
 }
@@ -1212,12 +1151,10 @@ wnck_tasklist_unrealize (GtkWidget *widget)
 
   tasklist = WNCK_TASKLIST (widget);
 
-#ifdef HAVE_STARTUP_NOTIFICATION
   sn_monitor_context_unref (tasklist->priv->sn_context);
   tasklist->priv->sn_context = NULL;
-#endif
   
-  (* GTK_WIDGET_CLASS (tasklist_parent_class)->unrealize) (widget);
+  (* GTK_WIDGET_CLASS (wnck_tasklist_parent_class)->unrealize) (widget);
 }
 
 static void
@@ -1337,30 +1274,22 @@ wnck_tasklist_connect_screen (WnckTasklist *tasklist,
 			      WnckScreen   *screen)
 {
   GList *windows;
-  guint *c;
-  int    i;
 
-  i = 0;
-  c = tasklist->priv->screen_connections;
-
-  c [i++] = g_signal_connect_object (G_OBJECT (screen), "active_window_changed",
-                                     G_CALLBACK (wnck_tasklist_active_window_changed),
-                                     tasklist, 0);
-  c [i++] = g_signal_connect_object (G_OBJECT (screen), "active_workspace_changed",
-                                     G_CALLBACK (wnck_tasklist_active_workspace_changed),
-                                     tasklist, 0);
-  c [i++] = g_signal_connect_object (G_OBJECT (screen), "window_opened",
-                                     G_CALLBACK (wnck_tasklist_window_added),
-                                     tasklist, 0);
-  c [i++] = g_signal_connect_object (G_OBJECT (screen), "window_closed",
-                                     G_CALLBACK (wnck_tasklist_window_removed),
-                                     tasklist, 0);
-  c [i++] = g_signal_connect_object (G_OBJECT (screen), "viewports_changed",
-                                     G_CALLBACK (wnck_tasklist_viewports_changed),
-                                     tasklist, 0);
-
-
-  g_assert (i == N_SCREEN_CONNECTIONS);
+  g_signal_connect_object (G_OBJECT (screen), "active_window_changed",
+                           G_CALLBACK (wnck_tasklist_active_window_changed),
+                           tasklist, 0);
+  g_signal_connect_object (G_OBJECT (screen), "active_workspace_changed",
+                           G_CALLBACK (wnck_tasklist_active_workspace_changed),
+                           tasklist, 0);
+  g_signal_connect_object (G_OBJECT (screen), "window_opened",
+                           G_CALLBACK (wnck_tasklist_window_added),
+                           tasklist, 0);
+  g_signal_connect_object (G_OBJECT (screen), "window_closed",
+                           G_CALLBACK (wnck_tasklist_window_removed),
+                           tasklist, 0);
+  g_signal_connect_object (G_OBJECT (screen), "viewports_changed",
+                           G_CALLBACK (wnck_tasklist_viewports_changed),
+                           tasklist, 0);
 
   windows = wnck_screen_get_windows (screen);
   while (windows != NULL)
@@ -1373,27 +1302,15 @@ wnck_tasklist_connect_screen (WnckTasklist *tasklist,
 static void
 wnck_tasklist_disconnect_screen (WnckTasklist *tasklist)
 {
-  int i;
+  /* GLib may have removed the handlers already, as they end with the tasklist. */
+  if (tasklist->priv->screen)
+    g_signal_handlers_disconnect_by_data (tasklist->priv->screen, tasklist);
 
-  i = 0;
-  while (i < N_SCREEN_CONNECTIONS)
-    {
-      if (tasklist->priv->screen_connections [i] != 0)
-        g_signal_handler_disconnect (G_OBJECT (tasklist->priv->screen),
-                                     tasklist->priv->screen_connections [i]);
-
-      tasklist->priv->screen_connections [i] = 0;
-
-      ++i;
-    }
-
-#ifdef HAVE_STARTUP_NOTIFICATION
   if (tasklist->priv->startup_sequence_timeout != 0)
     {
       g_source_remove (tasklist->priv->startup_sequence_timeout);
       tasklist->priv->startup_sequence_timeout = 0;
     }
-#endif
 }
 
 void
@@ -1609,8 +1526,19 @@ wnck_tasklist_update_lists (WnckTasklist *tasklist)
 }
 
 static void
+set_button_active (WnckTask *task,
+                   gboolean  active)
+{
+  task->really_toggling = TRUE;
+  gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (task->button), active);
+  task->really_toggling = FALSE;
+}
+
+static void
 wnck_tasklist_change_active_task (WnckTasklist *tasklist, WnckTask *active_task)
 {
+  WnckTask *active_class_group;
+
   if (active_task &&
       active_task == tasklist->priv->active_task)
     return;
@@ -1619,50 +1547,28 @@ wnck_tasklist_change_active_task (WnckTasklist *tasklist, WnckTask *active_task)
             active_task->type != WNCK_TASK_STARTUP_SEQUENCE);
   
   if (tasklist->priv->active_task)
-    {
-      tasklist->priv->active_task->really_toggling = TRUE;
-      gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (tasklist->priv->active_task->button),
-				    FALSE);
-      tasklist->priv->active_task->really_toggling = FALSE;
-    }
+    set_button_active (tasklist->priv->active_task, FALSE);
   
   tasklist->priv->active_task = active_task;
   
   if (tasklist->priv->active_task)
-    {
-      tasklist->priv->active_task->really_toggling = TRUE;
-      gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (tasklist->priv->active_task->button),
-				    TRUE);
-      tasklist->priv->active_task->really_toggling = FALSE;
-    }
+    set_button_active (tasklist->priv->active_task, TRUE);
 
+  active_class_group = NULL;
   if (active_task)
-    {
-      active_task = g_hash_table_lookup (tasklist->priv->class_group_hash,
-					 active_task->class_group);
+    active_class_group = g_hash_table_lookup (tasklist->priv->class_group_hash,
+                                              active_task->class_group);
 
-      if (active_task &&
-	  active_task == tasklist->priv->active_class_group)
-	return;
+  if (active_class_group == tasklist->priv->active_class_group)
+    return;
 
-      if (tasklist->priv->active_class_group)
-	{
-	  tasklist->priv->active_class_group->really_toggling = TRUE;
-	  gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (tasklist->priv->active_class_group->button),
-					FALSE);
-	  tasklist->priv->active_class_group->really_toggling = FALSE;
-	}
-  
-      tasklist->priv->active_class_group = active_task;
-  
-      if (tasklist->priv->active_class_group)
-	{
-	  tasklist->priv->active_class_group->really_toggling = TRUE;
-	  gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (tasklist->priv->active_class_group->button),
-					TRUE);
-	  tasklist->priv->active_class_group->really_toggling = FALSE;
-	}
-    }
+  if (tasklist->priv->active_class_group)
+    set_button_active (tasklist->priv->active_class_group, FALSE);
+
+  tasklist->priv->active_class_group = active_class_group;
+
+  if (active_class_group)
+    set_button_active (active_class_group, TRUE);
 }
 
 static void
@@ -1736,13 +1642,8 @@ wnck_tasklist_window_changed_workspace (WnckWindow   *window,
   active_ws = wnck_screen_get_active_workspace (tasklist->priv->screen);
   window_ws = wnck_window_get_workspace (window);
 
-  if (!window_ws)
-    return;
-
-  need_update = FALSE;
-
-  if (active_ws == window_ws)
-    need_update = TRUE;
+  /* A window without a workspace is on all of them. */
+  need_update = window_ws == NULL || active_ws == window_ws;
 
   l = tasklist->priv->windows;
   while (!need_update && l != NULL)
@@ -1840,9 +1741,7 @@ wnck_tasklist_window_added (WnckScreen   *screen,
 			    WnckWindow   *win,
 			    WnckTasklist *tasklist)
 {
-#ifdef HAVE_STARTUP_NOTIFICATION
   wnck_tasklist_check_end_sequence (tasklist, win);
-#endif
   
   wnck_tasklist_connect_window (tasklist, win);
 
@@ -1980,10 +1879,10 @@ wnck_tasklist_activate_task_window (WnckTask *task,
   
 
   if (tasklist->priv->activate_timeout_id)
-    gtk_timeout_remove (tasklist->priv->activate_timeout_id);
+    g_source_remove (tasklist->priv->activate_timeout_id);
 
   tasklist->priv->activate_timeout_id = 
-    gtk_timeout_add (500, &wnck_tasklist_change_active_timeout, tasklist);
+    g_timeout_add (500, wnck_tasklist_change_active_timeout, tasklist);
 
   wnck_tasklist_change_active_task (tasklist, task);
 }
@@ -2055,19 +1954,14 @@ wnck_task_popup_menu (WnckTask *task,
     return;
   
   if (task->menu == NULL)
-    task->menu = gtk_menu_new ();
+    task->menu = g_object_ref_sink (gtk_menu_new ());
   
   menu = task->menu;
   
-  /* Remove old menu content */
+  /* An entry and its label refer to each other, so removing it isn't enough. */
   list = gtk_container_get_children (GTK_CONTAINER (menu));
-  l = list;
-  while (l)
-    {
-      GtkWidget *child = GTK_WIDGET (l->data);
-      gtk_container_remove (GTK_CONTAINER (menu), child);
-      l = l->next;
-    }
+  for (l = list; l; l = l->next)
+    gtk_widget_destroy (l->data);
   g_list_free (list);
   
   l = task->windows;
@@ -2092,8 +1986,12 @@ wnck_task_popup_menu (WnckTask *task,
       gtk_widget_show (menu_item);
 
       if (action_submenu)
-        gtk_menu_item_set_submenu (GTK_MENU_ITEM (menu_item),
-                                   wnck_create_window_action_menu (win_task->window));
+        {
+          GtkWidget *submenu = wnck_create_window_action_menu (win_task->window);
+
+          gtk_menu_item_set_submenu (GTK_MENU_ITEM (menu_item), submenu);
+          g_object_unref (submenu);
+        }
       else
         g_signal_connect_object (G_OBJECT (menu_item), "activate",
                                  G_CALLBACK (wnck_task_menu_activated),
@@ -2223,7 +2121,6 @@ wnck_task_get_text (WnckTask *task)
       break;
 
     case WNCK_TASK_STARTUP_SEQUENCE:
-#ifdef HAVE_STARTUP_NOTIFICATION
       name = sn_startup_sequence_get_description (task->startup_sequence);
       if (name == NULL)
         name = sn_startup_sequence_get_name (task->startup_sequence);
@@ -2231,9 +2128,6 @@ wnck_task_get_text (WnckTask *task)
         name = sn_startup_sequence_get_binary_name (task->startup_sequence);
       
       return g_strdup (name);
-#else
-      return NULL;
-#endif
       break;
     }
 
@@ -2289,7 +2183,7 @@ wnck_task_scale_icon (GdkPixbuf *orig, gboolean minimized)
       pixbuf = gdk_pixbuf_new (GDK_COLORSPACE_RGB,
 			       TRUE,
 			       8,
-			       MINI_ICON_SIZE * w / (double) h,
+			       MAX (MINI_ICON_SIZE * w / h, 1),
 			       MINI_ICON_SIZE);
       
       scale = MINI_ICON_SIZE / (double) gdk_pixbuf_get_height (orig);
@@ -2343,7 +2237,6 @@ wnck_task_get_icon (WnckTask *task)
 				      state & WNCK_WINDOW_STATE_MINIMIZED);
       break;
     case WNCK_TASK_STARTUP_SEQUENCE:
-#ifdef HAVE_STARTUP_NOTIFICATION
       if (task->tasklist->priv->icon_loader != NULL)
         {
           const char *icon;
@@ -2371,7 +2264,6 @@ wnck_task_get_icon (WnckTask *task)
           _wnck_get_fallback_icons (NULL, 0, 0,
                                     &pixbuf, MINI_ICON_SIZE, MINI_ICON_SIZE);
         }
-#endif
       break;
     }
 
@@ -2460,6 +2352,7 @@ wnck_task_state_changed (WnckWindow     *window,
     }
   
   if ((changed_mask & WNCK_WINDOW_STATE_MINIMIZED) ||
+      (changed_mask & WNCK_WINDOW_STATE_SHADED) ||
       (changed_mask & WNCK_WINDOW_STATE_DEMANDS_ATTENTION))
     {
       WnckTask *win_task;
@@ -2600,15 +2493,8 @@ wnck_task_button_press_event (GtkWidget	      *widget,
         } 
       else if (event->button == 3)
         {
-          if (task->action_menu)
-            gtk_widget_destroy (task->action_menu);
-
-          g_assert (task->action_menu == NULL);
-      
+          destroy_menu (&task->action_menu);
           task->action_menu = wnck_create_window_action_menu (task->window);
-
-          g_object_add_weak_pointer (G_OBJECT (task->action_menu),
-                                     (void**) &task->action_menu);
       
           gtk_menu_set_screen (GTK_MENU (task->action_menu),
                                _wnck_screen_get_gdk_screen (task->tasklist->priv->screen));
@@ -2840,7 +2726,6 @@ static void
 remove_startup_sequences_for_window (WnckTasklist *tasklist,
                                      WnckWindow   *window)
 {
-#ifdef HAVE_STARTUP_NOTIFICATION
   const char *win_id;
   GList *tmp;
   
@@ -2864,9 +2749,6 @@ remove_startup_sequences_for_window (WnckTasklist *tasklist,
       
       tmp = next;
     }
-#else
-  ; /* nothing */
-#endif
 }
 
 static WnckTask *
@@ -2912,7 +2794,6 @@ wnck_task_new_from_class_group (WnckTasklist   *tasklist,
   return task;
 }
 
-#ifdef HAVE_STARTUP_NOTIFICATION
 static WnckTask*
 wnck_task_new_from_startup_sequence (WnckTasklist      *tasklist,
                                      SnStartupSequence *sequence)
@@ -2945,11 +2826,11 @@ sequence_timeout_callback (void *user_data)
 {
   WnckTasklist *tasklist = user_data;
   GList *tmp;
-  GTimeVal now;
+  gint64 now;
   long tv_sec, tv_usec;
   double elapsed;
 
-  g_get_current_time (&now);
+  now = g_get_real_time ();
 
  restart:
   tmp = tasklist->priv->startup_sequences;
@@ -2961,8 +2842,7 @@ sequence_timeout_callback (void *user_data)
                                                 &tv_sec, &tv_usec);
       
       elapsed =
-        ((((double)now.tv_sec - tv_sec) * G_USEC_PER_SEC +
-          (now.tv_usec - tv_usec))) / 1000.0;
+        (now - (gint64) tv_sec * G_USEC_PER_SEC - tv_usec) / 1000.0;
 
       if (elapsed > STARTUP_TIMEOUT)
         {
@@ -3102,4 +2982,3 @@ wnck_tasklist_check_end_sequence (WnckTasklist   *tasklist,
     }
 }
 
-#endif /* HAVE_STARTUP_NOTIFICATION */

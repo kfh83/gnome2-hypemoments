@@ -30,7 +30,7 @@
 #include "wnck-marshal.h"
 
 #define FALLBACK_NAME _("untitled window")
-#define ALL_WORKSPACES (0xFFFFFFFF)
+#define ALL_WORKSPACES (-1)
 
 static GHashTable *window_hash = NULL;
 
@@ -137,8 +137,6 @@ enum {
   LAST_SIGNAL
 };
 
-static void wnck_window_init        (WnckWindow      *window);
-static void wnck_window_class_init  (WnckWindowClass *klass);
 static void wnck_window_finalize    (GObject        *object);
 
 static void emit_name_changed      (WnckWindow      *window);
@@ -169,38 +167,9 @@ static void force_update_now (WnckWindow *window);
 static WnckWindow* find_last_transient_for (GList *windows,
                                             Window xwindow);
 
-static gpointer parent_class;
 static guint signals[LAST_SIGNAL] = { 0 };
 
-GType
-wnck_window_get_type (void)
-{
-  static GType object_type = 0;
-
-  g_type_init ();
-
-  if (!object_type)
-    {
-      static const GTypeInfo object_info =
-      {
-        sizeof (WnckWindowClass),
-        (GBaseInitFunc) NULL,
-        (GBaseFinalizeFunc) NULL,
-        (GClassInitFunc) wnck_window_class_init,
-        NULL,           /* class_finalize */
-        NULL,           /* class_data */
-        sizeof (WnckWindow),
-        0,              /* n_preallocs */
-        (GInstanceInitFunc) wnck_window_init,
-      };
-
-      object_type = g_type_register_static (G_TYPE_OBJECT,
-                                            "WnckWindow",
-                                            &object_info, 0);
-    }
-
-  return object_type;
-}
+G_DEFINE_TYPE (WnckWindow, wnck_window, G_TYPE_OBJECT)
 
 static void
 wnck_window_init (WnckWindow *window)
@@ -218,8 +187,6 @@ static void
 wnck_window_class_init (WnckWindowClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
-
-  parent_class = g_type_class_peek_parent (klass);
 
   object_class->finalize = wnck_window_finalize;
 
@@ -301,6 +268,7 @@ wnck_window_finalize (GObject *object)
   g_free (window->priv->name);
   g_free (window->priv->icon_name);
   g_free (window->priv->session_id);
+  g_free (window->priv->session_id_utf8);
   g_free (window->priv->startup_id);
   g_free (window->priv->res_class);
   g_free (window->priv->res_name);
@@ -308,9 +276,12 @@ wnck_window_finalize (GObject *object)
   if (window->priv->app)
     g_object_unref (G_OBJECT (window->priv->app));
 
+  if (window->priv->class_group)
+    g_object_unref (G_OBJECT (window->priv->class_group));
+
   g_free (window->priv);
 
-  G_OBJECT_CLASS (parent_class)->finalize (object);
+  G_OBJECT_CLASS (wnck_window_parent_class)->finalize (object);
 }
 
 /**
@@ -524,21 +495,7 @@ wnck_window_get_session_id_utf8 (WnckWindow *window)
 
   if (window->priv->session_id_utf8 == NULL &&
       window->priv->session_id != NULL)
-    {
-      GString *str;
-      char *p;
-
-      str = g_string_new ("");
-
-      p = window->priv->session_id;
-      while (*p)
-        {
-          g_string_append_unichar (str, g_utf8_get_char (p));
-          p = g_utf8_next_char (p);
-        }
-
-      window->priv->session_id_utf8 = g_string_free (str, FALSE);
-    }
+    window->priv->session_id_utf8 = _wnck_latin1_to_utf8 (window->priv->session_id);
 
   return window->priv->session_id_utf8;
 }
@@ -1695,6 +1652,7 @@ update_state (WnckWindow *window)
       window->priv->skip_taskbar = FALSE;
       window->priv->skip_pager = FALSE;
       window->priv->net_wm_state_hidden = FALSE;
+      window->priv->is_fullscreen = FALSE;
       window->priv->demands_attention = FALSE;
       
       atoms = NULL;
@@ -1850,10 +1808,10 @@ update_workspace (WnckWindow *window)
 
   old = window->priv->workspace;
 
-  val = ALL_WORKSPACES;
-  _wnck_get_cardinal (window->priv->xwindow,
-                      _wnck_atom_get ("_NET_WM_DESKTOP"),
-                      &val);
+  if (!_wnck_get_cardinal (window->priv->xwindow,
+                           _wnck_atom_get ("_NET_WM_DESKTOP"),
+                           &val))
+    val = ALL_WORKSPACES;
 
   window->priv->workspace = val;
 
@@ -1938,12 +1896,6 @@ update_actions (WnckWindow *window)
 
       else if (atoms[i] == _wnck_atom_get ("_NET_WM_ACTION_FULLSCREEN"))
         window->priv->actions |= WNCK_WINDOW_ACTION_FULLSCREEN;
-
-      else
-        {
-          const char *name = _wnck_atom_name (atoms [i]);
-          g_warning ("Unhandled action type %s", name ? name: "(nil)");
-        }
 
       i++;
     }

@@ -30,9 +30,7 @@
 #include "application.h"
 #include "xutils.h"
 #include "pager.h"
-#ifdef HAVE_STARTUP_NOTIFICATION
 #include <libsn/sn.h>
-#endif
 
 G_BEGIN_DECLS
 
@@ -100,9 +98,7 @@ Screen    *_wnck_screen_get_xscreen    (WnckScreen *screen);
 int        _wnck_screen_get_number     (WnckScreen *screen);
 GdkScreen *_wnck_screen_get_gdk_screen (WnckScreen *screen);
 
-#ifdef HAVE_STARTUP_NOTIFICATION
 SnDisplay* _wnck_screen_get_sn_display (WnckScreen *screen);
-#endif
 
 WnckScreen* _wnck_screen_get_existing (int number);
 

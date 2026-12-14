@@ -433,7 +433,8 @@ get_workspace_name_with_accel (WnckWindow *window,
  * wnck_create_window_action_menu:
  * @window: a #WnckWindow
  * 
- * Creates a menu of window operations for @window.
+ * Creates a menu of window operations for @window. The caller owns a
+ * reference to the menu.
  * 
  * Return value: a new menu of window operations
  **/

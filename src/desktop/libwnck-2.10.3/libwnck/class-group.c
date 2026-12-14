@@ -44,8 +44,6 @@ static GHashTable *class_group_hash = NULL;
 
 
 
-static void wnck_class_group_class_init  (WnckClassGroupClass *class);
-static void wnck_class_group_init        (WnckClassGroup      *class_group);
 static void wnck_class_group_finalize    (GObject             *object);
 
 enum {
@@ -56,45 +54,14 @@ enum {
 
 static guint signals[LAST_SIGNAL] = { 0 };
 
-static gpointer *parent_class;
 
 
-GType
-wnck_class_group_get_type (void)
-{
-  static GType object_type = 0;
-
-  g_type_init ();
-
-  if (!object_type)
-    {
-      static const GTypeInfo object_info =
-      {
-        sizeof (WnckClassGroupClass),
-        (GBaseInitFunc) NULL,
-        (GBaseFinalizeFunc) NULL,
-        (GClassInitFunc) wnck_class_group_class_init,
-        NULL,           /* class_finalize */
-        NULL,           /* class_data */
-        sizeof (WnckClassGroup),
-        0,              /* n_preallocs */
-        (GInstanceInitFunc) wnck_class_group_init,
-      };
-
-      object_type = g_type_register_static (G_TYPE_OBJECT,
-                                            "WnckClassGroup",
-                                            &object_info, 0);
-    }
-
-  return object_type;
-}
+G_DEFINE_TYPE (WnckClassGroup, wnck_class_group, G_TYPE_OBJECT)
 
 static void
 wnck_class_group_class_init (WnckClassGroupClass *class)
 {
   GObjectClass *gobject_class = G_OBJECT_CLASS (class);
-
-  parent_class = g_type_class_peek_parent (class);
 
   gobject_class->finalize = wnck_class_group_finalize;
 
@@ -157,7 +124,7 @@ wnck_class_group_finalize (GObject *object)
 
   g_free (priv);
 
-  G_OBJECT_CLASS (parent_class)->finalize (object);
+  G_OBJECT_CLASS (wnck_class_group_parent_class)->finalize (object);
 }
 
 /**
@@ -329,12 +296,6 @@ set_name (WnckClassGroup *class_group)
 
   priv = class_group->priv;
 
-  if (priv->name)
-    {
-      g_free (priv->name);
-      priv->name = NULL;
-    }
-
   new_name = get_name_from_applications (class_group);
 
   if (!new_name)
@@ -438,9 +399,14 @@ set_icon (WnckClassGroup *class_group)
   if (!icon || !mini_icon)
     get_icons_from_windows (class_group, &icon, &mini_icon);
 
-  if (!icon || !mini_icon)
-      _wnck_get_fallback_icons (&icon, ICON_SIZE, ICON_SIZE,
-				&mini_icon, MINI_ICON_SIZE, MINI_ICON_SIZE);
+  if (icon && mini_icon)
+    {
+      g_object_ref (icon);
+      g_object_ref (mini_icon);
+    }
+  else
+    _wnck_get_fallback_icons (&icon, ICON_SIZE, ICON_SIZE,
+                              &mini_icon, MINI_ICON_SIZE, MINI_ICON_SIZE);
 
   g_assert (icon && mini_icon);
 
@@ -450,8 +416,8 @@ set_icon (WnckClassGroup *class_group)
   if (priv->mini_icon)
     g_object_unref (priv->mini_icon);
 
-  priv->icon = g_object_ref (icon);
-  priv->mini_icon = g_object_ref (mini_icon);
+  priv->icon = icon;
+  priv->mini_icon = mini_icon;
 
   g_signal_emit (G_OBJECT (class_group), signals[ICON_CHANGED], 0);
 }
@@ -509,6 +475,13 @@ _wnck_class_group_remove_window (WnckClassGroup *class_group,
 
   priv->windows = g_list_remove (priv->windows, window);
   _wnck_window_set_class_group (window, NULL);
+
+  /* The name and the icon may have come from this window. */
+  if (priv->windows)
+    {
+      set_name (class_group);
+      set_icon (class_group);
+    }
 }
 
 /**

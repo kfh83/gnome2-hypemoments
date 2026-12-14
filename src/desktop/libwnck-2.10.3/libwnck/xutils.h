@@ -30,6 +30,9 @@
 
 G_BEGIN_DECLS
 
+/* The folder of the images in the library */
+#define WNCK_RESOURCES "/org/gnome/libwnck-1/"
+
 #define WNCK_STOCK_DELETE "wnck-stock-delete"
 #define WNCK_STOCK_MAXIMIZE "wnck-stock-maximize"
 #define WNCK_STOCK_MINIMIZE "wnck-stock-minimize"
@@ -46,9 +49,6 @@ gboolean _wnck_get_window        (Window  xwindow,
 gboolean _wnck_get_pixmap        (Window  xwindow,
                                   Atom    atom,
                                   Pixmap *val);
-gboolean _wnck_get_atom          (Window  xwindow,
-                                  Atom    atom,
-                                  Atom   *val);
 char*    _wnck_get_text_property (Window  xwindow,
                                   Atom    atom);
 char*    _wnck_get_utf8_property (Window  xwindow,
@@ -87,6 +87,15 @@ guint _wnck_xid_hash  (gconstpointer v);
 void _wnck_iconify   (Window xwindow);
 void _wnck_deiconify (Window xwindow);
 
+void _wnck_send_client_message (Screen     *screen,
+                                Window      xwindow,
+                                const char *message,
+                                long        data0,
+                                long        data1,
+                                long        data2,
+                                long        data3,
+                                long        data4);
+
 void _wnck_close     (Screen *screen,
 		      Window  xwindow,
 		      Time    timestamp);
@@ -113,6 +122,7 @@ Window _wnck_get_group_leader   (Window xwindow);
 char*  _wnck_get_session_id     (Window xwindow);
 int    _wnck_get_pid            (Window xwindow);
 char*  _wnck_get_name           (Window xwindow);
+char*  _wnck_latin1_to_utf8     (const char *latin1);
 char*  _wnck_get_res_class_utf8 (Window xwindow);
 void   _wnck_get_wmclass        (Window xwindow,
                                  char **res_class,

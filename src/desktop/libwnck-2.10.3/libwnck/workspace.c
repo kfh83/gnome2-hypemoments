@@ -43,45 +43,14 @@ enum {
   LAST_SIGNAL
 };
 
-static void wnck_workspace_init        (WnckWorkspace      *workspace);
-static void wnck_workspace_class_init  (WnckWorkspaceClass *klass);
 static void wnck_workspace_finalize    (GObject        *object);
 
 
 static void emit_name_changed (WnckWorkspace *space);
 
-static gpointer parent_class;
 static guint signals[LAST_SIGNAL] = { 0 };
 
-GType
-wnck_workspace_get_type (void)
-{
-  static GType object_type = 0;
-
-  g_type_init ();
-  
-  if (!object_type)
-    {
-      static const GTypeInfo object_info =
-      {
-        sizeof (WnckWorkspaceClass),
-        (GBaseInitFunc) NULL,
-        (GBaseFinalizeFunc) NULL,
-        (GClassInitFunc) wnck_workspace_class_init,
-        NULL,           /* class_finalize */
-        NULL,           /* class_data */
-        sizeof (WnckWorkspace),
-        0,              /* n_preallocs */
-        (GInstanceInitFunc) wnck_workspace_init,
-      };
-      
-      object_type = g_type_register_static (G_TYPE_OBJECT,
-                                            "WnckWorkspace",
-                                            &object_info, 0);
-    }
-  
-  return object_type;
-}
+G_DEFINE_TYPE (WnckWorkspace, wnck_workspace, G_TYPE_OBJECT)
 
 static void
 wnck_workspace_init (WnckWorkspace *workspace)
@@ -95,8 +64,6 @@ static void
 wnck_workspace_class_init (WnckWorkspaceClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
-  
-  parent_class = g_type_class_peek_parent (klass);
   
   object_class->finalize = wnck_workspace_finalize;
 
@@ -121,7 +88,7 @@ wnck_workspace_finalize (GObject *object)
   
   g_free (workspace->priv);
   
-  G_OBJECT_CLASS (parent_class)->finalize (object);
+  G_OBJECT_CLASS (wnck_workspace_parent_class)->finalize (object);
 }
 
 /**
@@ -235,9 +202,7 @@ _wnck_workspace_update_name (WnckWorkspace *space,
     space->priv->name = g_strdup_printf (_("Workspace %d"),
                                          space->priv->number + 1);
 
-  if ((old && !name) ||
-      (!old && name) ||
-      (old && name && strcmp (old, name) != 0))
+  if (old == NULL || strcmp (old, space->priv->name) != 0)
     emit_name_changed (space);
 
   g_free (old);

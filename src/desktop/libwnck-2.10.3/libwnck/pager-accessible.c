@@ -32,13 +32,15 @@ struct _WnckPagerAccessiblePriv
   GSList *children;
 };
 
-static void        wnck_pager_accessible_class_init       (WnckPagerAccessibleClass *klass);
+static void        wnck_pager_accessible_class_init       (gpointer                  klass,
+                                                           gpointer                  data);
 static const char* wnck_pager_accessible_get_name         (AtkObject                *obj);
 static const char* wnck_pager_accessible_get_description  (AtkObject                *obj);
 static int         wnck_pager_accessible_get_n_children   (AtkObject                *obj);
 static AtkObject*  wnck_pager_accessible_ref_child        (AtkObject                *obj,
                                                            int                       i);
-static void        atk_selection_interface_init           (AtkSelectionIface        *iface);
+static void        atk_selection_interface_init           (gpointer                  g_iface,
+                                                           gpointer                  data);
 static gboolean    wnck_pager_add_selection               (AtkSelection             *selection,
                                                            int                       i);
 static gboolean    wnck_pager_is_child_selected           (AtkSelection             *selection,
@@ -68,7 +70,7 @@ wnck_pager_accessible_get_type (void)
           sizeof (WnckPagerAccessibleClass),
           (GBaseInitFunc) NULL, /* base init */
           (GBaseFinalizeFunc) NULL, /* base finalize */
-          (GClassInitFunc) wnck_pager_accessible_class_init, /* class init */
+          wnck_pager_accessible_class_init, /* class init */
           (GClassFinalizeFunc) NULL, /* class finalize */
           NULL, /* class data */
           sizeof (WnckPagerAccessible), /* instance size */
@@ -79,7 +81,7 @@ wnck_pager_accessible_get_type (void)
 
       static const GInterfaceInfo atk_selection_info = 
         {
-          (GInterfaceInitFunc) atk_selection_interface_init,
+          atk_selection_interface_init,
           (GInterfaceFinalizeFunc) NULL,
           NULL
         };
@@ -112,9 +114,10 @@ wnck_pager_accessible_get_type (void)
 }
 
 static void
-atk_selection_interface_init (AtkSelectionIface *iface)
+atk_selection_interface_init (gpointer g_iface,
+                              gpointer data)
 {
-  g_return_if_fail (iface != NULL);
+  AtkSelectionIface *iface = g_iface;
 
   iface->add_selection = wnck_pager_add_selection;
   iface->ref_selection = wnck_pager_ref_selection;
@@ -123,7 +126,8 @@ atk_selection_interface_init (AtkSelectionIface *iface)
 }
 
 static void
-wnck_pager_accessible_class_init (WnckPagerAccessibleClass *klass)
+wnck_pager_accessible_class_init (gpointer klass,
+                                  gpointer data)
 {
   AtkObjectClass *class = ATK_OBJECT_CLASS (klass);
   GObjectClass *obj_class = G_OBJECT_CLASS (klass);
@@ -200,7 +204,10 @@ wnck_pager_ref_selection (AtkSelection *selection,
     }
   pager = WNCK_PAGER (widget);
 
-  active_wspace = WNCK_WORKSPACE (_wnck_pager_get_active_workspace (pager));
+  active_wspace = _wnck_pager_get_active_workspace (pager);
+  if (active_wspace == NULL)
+    return NULL;
+
   wsno = wnck_workspace_get_number (active_wspace);
 
   accessible = ATK_OBJECT (wnck_pager_accessible_ref_child (ATK_OBJECT (selection), wsno));
@@ -227,7 +234,7 @@ wnck_pager_selection_count (AtkSelection *selection)
     }
   else
     {
-      return 1;
+      return _wnck_pager_get_active_workspace (WNCK_PAGER (widget)) ? 1 : 0;
     }
 }
 
@@ -255,6 +262,8 @@ wnck_pager_is_child_selected (AtkSelection *selection,
 
   pager = WNCK_PAGER (widget);
   active_wspace = _wnck_pager_get_active_workspace (pager);
+  if (active_wspace == NULL)
+    return FALSE;
 
   wsno = wnck_workspace_get_number (active_wspace);
 
@@ -285,20 +294,12 @@ static void
 wnck_pager_accessible_finalize (GObject *gobject)
 {
   WnckPagerAccessiblePriv *pager_accessible_priv;
-  GSList *children;
 
   pager_accessible_priv = get_private_data (gobject);
   
   if (pager_accessible_priv)
     {
-      if (pager_accessible_priv->children)
-        {
-          children = pager_accessible_priv->children;
-          g_slist_foreach (children,
-                           (GFunc) g_object_unref, NULL);
-
-          g_slist_free (children);
-        }
+      g_slist_free_full (pager_accessible_priv->children, g_object_unref);
 
       g_free (pager_accessible_priv);
       g_object_set_qdata (gobject,

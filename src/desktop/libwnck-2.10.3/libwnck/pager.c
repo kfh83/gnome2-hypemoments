@@ -44,7 +44,7 @@ struct _WnckPagerPrivate
   
   GtkOrientation orientation;
   int workspace_size;
-  guint screen_connections[N_SCREEN_CONNECTIONS];
+  gulong screen_connections[N_SCREEN_CONNECTIONS];
   int drag_start_x;
   int drag_start_y;
   int drag_start_x_workspace_relative;
@@ -79,8 +79,6 @@ enum
   (ycoord) >= (rect).y &&                   \
   (ycoord) <  ((rect).y + (rect).height))
 
-static void wnck_pager_init        (WnckPager      *pager);
-static void wnck_pager_class_init  (WnckPagerClass *klass);
 static void wnck_pager_finalize    (GObject        *object);
 
 static void     wnck_pager_realize       (GtkWidget        *widget);
@@ -105,8 +103,6 @@ static gboolean wnck_pager_motion        (GtkWidget        *widget,
                                           GdkEventMotion   *event);
 static gboolean wnck_pager_button_release (GtkWidget        *widget,
                                            GdkEventButton   *event);
-static gboolean wnck_pager_focus         (GtkWidget        *widget,
-                                          GtkDirectionType  direction);
 static void workspace_name_changed_callback (WnckWorkspace *workspace,
                                              gpointer       data);
 
@@ -127,37 +123,8 @@ static GdkPixbuf* wnck_pager_get_background (WnckPager *pager,
 static AtkObject* wnck_pager_get_accessible (GtkWidget *widget);
 
 
-static gpointer parent_class;
 
-GType
-wnck_pager_get_type (void)
-{
-  static GType object_type = 0;
-
-  g_type_init ();
-  
-  if (!object_type)
-    {
-      static const GTypeInfo object_info =
-      {
-        sizeof (WnckPagerClass),
-        (GBaseInitFunc) NULL,
-        (GBaseFinalizeFunc) NULL,
-        (GClassInitFunc) wnck_pager_class_init,
-        NULL,           /* class_finalize */
-        NULL,           /* class_data */
-        sizeof (WnckPager),
-        0,              /* n_preallocs */
-        (GInstanceInitFunc) wnck_pager_init,
-      };
-      
-      object_type = g_type_register_static (GTK_TYPE_WIDGET,
-                                            "WnckPager",
-                                            &object_info, 0);
-    }
-  
-  return object_type;
-}
+G_DEFINE_TYPE (WnckPager, wnck_pager, GTK_TYPE_WIDGET)
 
 static void
 wnck_pager_init (WnckPager *pager)
@@ -184,8 +151,6 @@ wnck_pager_class_init (WnckPagerClass *klass)
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
   
-  parent_class = g_type_class_peek_parent (klass);
-  
   object_class->finalize = wnck_pager_finalize;
 
   widget_class->realize = wnck_pager_realize;
@@ -196,7 +161,6 @@ wnck_pager_class_init (WnckPagerClass *klass)
   widget_class->button_press_event = wnck_pager_button_press;
   widget_class->button_release_event = wnck_pager_button_release;
   widget_class->motion_notify_event = wnck_pager_motion;
-  widget_class->focus = wnck_pager_focus;
   widget_class->get_accessible = wnck_pager_get_accessible;
   widget_class->drag_leave = wnck_pager_drag_motion_leave;
   widget_class->drag_motion = wnck_pager_drag_motion;	
@@ -225,7 +189,7 @@ wnck_pager_finalize (GObject *object)
 
   g_free (pager->priv);
   
-  G_OBJECT_CLASS (parent_class)->finalize (object);
+  G_OBJECT_CLASS (wnck_pager_parent_class)->finalize (object);
 }
 
 static void
@@ -274,7 +238,7 @@ wnck_pager_unrealize (GtkWidget *widget)
   wnck_screen_release_workspace_layout (pager->priv->screen,
                                         pager->priv->layout_manager_token);
   
-  GTK_WIDGET_CLASS (parent_class)->unrealize (widget);
+  GTK_WIDGET_CLASS (wnck_pager_parent_class)->unrealize (widget);
 }
 
 static void
@@ -434,7 +398,7 @@ wnck_pager_size_allocate (GtkWidget      *widget,
       return;
     }
 
-  GTK_WIDGET_CLASS (parent_class)->size_allocate (widget, allocation);
+  GTK_WIDGET_CLASS (wnck_pager_parent_class)->size_allocate (widget, allocation);
 }
 
 static void
@@ -578,7 +542,8 @@ get_windows_for_workspace_in_bottom_to_top (WnckScreen    *screen,
   return result;
 }
 
-static void
+/* Returns FALSE if no part of the window is in the workspace. */
+static gboolean
 get_window_rect (WnckWindow         *window,
                  const GdkRectangle *workspace_rect,
                  GdkRectangle       *rect)
@@ -591,6 +556,8 @@ get_window_rect (WnckWindow         *window,
   workspace = wnck_window_get_workspace (window);
   if (workspace == NULL)
     workspace = wnck_screen_get_active_workspace (wnck_window_get_screen (window));
+  if (workspace == NULL)
+    return FALSE;
 
   /* scale window down by same ratio we scaled workspace down */
   width_ratio = (double) workspace_rect->width / (double) wnck_workspace_get_width (workspace);
@@ -618,7 +585,7 @@ get_window_rect (WnckWindow         *window,
   unclipped_win_rect.width = width;
   unclipped_win_rect.height = height;
 
-  gdk_rectangle_intersect ((GdkRectangle *) workspace_rect, &unclipped_win_rect, rect);
+  return gdk_rectangle_intersect ((GdkRectangle *) workspace_rect, &unclipped_win_rect, rect);
 }
 
 static void
@@ -634,13 +601,15 @@ draw_window (GdkDrawable        *drawable,
 
   is_active = wnck_window_is_active (win);
           
-  gdk_draw_rectangle (drawable,
-                      is_active && on_current_workspace ?
-                      widget->style->bg_gc[GTK_STATE_SELECTED] :
-                      widget->style->bg_gc[GTK_STATE_NORMAL],
-                      TRUE,
-                      winrect->x + 1, winrect->y + 1,
-                      winrect->width - 2, winrect->height - 2);
+  /* GDK takes a negative size as the size of the drawable. */
+  if (winrect->width > 2 && winrect->height > 2)
+    gdk_draw_rectangle (drawable,
+                        is_active && on_current_workspace ?
+                        widget->style->bg_gc[GTK_STATE_SELECTED] :
+                        widget->style->bg_gc[GTK_STATE_NORMAL],
+                        TRUE,
+                        winrect->x + 1, winrect->y + 1,
+                        winrect->width - 2, winrect->height - 2);
 
   icon = wnck_window_get_icon (win);
 
@@ -883,13 +852,12 @@ wnck_pager_draw_workspace (WnckPager    *pager,
 	      continue;
 	    }
 	  
-	  get_window_rect (win, rect, &winrect);
-	  
-	  draw_window (GTK_WIDGET (pager)->window,
-		       GTK_WIDGET (pager),
-		       win,
-		       &winrect,
-                       is_current);
+	  if (get_window_rect (win, rect, &winrect))
+	    draw_window (GTK_WIDGET (pager)->window,
+			 GTK_WIDGET (pager),
+			 win,
+			 &winrect,
+			 is_current);
 	  
 	  tmp = tmp->next;
 	}
@@ -1025,21 +993,22 @@ wnck_pager_expose_event  (GtkWidget      *widget,
         drag_space == wnck_workspace_get_number (active_space);
       
       get_workspace_rect (pager, drag_space, &rect);          
-      get_window_rect (pager->priv->drag_window, &rect, &winrect);
-      
-      dx = (pager->priv->drag_window_x - rect.x) -
-        pager->priv->drag_start_x_workspace_relative;
-      dy = (pager->priv->drag_window_y - rect.y) -
-        pager->priv->drag_start_y_workspace_relative;
-      
-      winrect.x += dx;
-      winrect.y += dy;
-      
-      draw_window (widget->window,
-                   widget,
-                   pager->priv->drag_window,
-                   &winrect,
-                   is_current);
+      if (get_window_rect (pager->priv->drag_window, &rect, &winrect))
+        {
+          dx = (pager->priv->drag_window_x - rect.x) -
+            pager->priv->drag_start_x_workspace_relative;
+          dy = (pager->priv->drag_window_y - rect.y) -
+            pager->priv->drag_start_y_workspace_relative;
+
+          winrect.x += dx;
+          winrect.y += dy;
+
+          draw_window (widget->window,
+                       widget,
+                       pager->priv->drag_window,
+                       &winrect,
+                       is_current);
+        }
     }
   
   return FALSE;
@@ -1086,9 +1055,8 @@ wnck_pager_button_press (GtkWidget      *widget,
 	  WnckWindow *win = WNCK_WINDOW (tmp->data);
 	  GdkRectangle winrect;
 	  
-	  get_window_rect (win, &workspace_rect, &winrect);
-	  
-	  if (POINT_IN_RECT (event->x, event->y, winrect))
+	  if (get_window_rect (win, &workspace_rect, &winrect) &&
+	      POINT_IN_RECT (event->x, event->y, winrect))
 	    {
 	      if (event->button == 1)
 		{
@@ -1125,8 +1093,7 @@ wnck_pager_drag_motion_timeout (gpointer data)
   dnd_workspace    = wnck_screen_get_workspace (pager->priv->screen,
                                                 pager->priv->dnd_workspace_number);
 
-  if (dnd_workspace &&
-      (pager->priv->dnd_workspace_number != wnck_workspace_get_number (active_workspace)))
+  if (dnd_workspace && dnd_workspace != active_workspace)
     wnck_workspace_activate (dnd_workspace, pager->priv->dnd_time);
 
   return FALSE;
@@ -1264,26 +1231,15 @@ wnck_pager_button_release (GtkWidget        *widget,
 	    if (wnck_workspace_get_viewport_x (space) != viewport_x ||
 		wnck_workspace_get_viewport_y (space) != viewport_y)
 	      wnck_screen_move_viewport (pager->priv->screen, viewport_x, viewport_y);
+
+	    handled = TRUE;
 	  }
       
       if (pager->priv->drag_window)
         wnck_pager_clear_drag (pager);
-
-      handled = TRUE;
     }
 
-  return FALSE;
-}
-
-static gboolean
-wnck_pager_focus (GtkWidget        *widget,
-                  GtkDirectionType  direction)
-{
-  WnckPager *pager;
-
-  pager = WNCK_PAGER (widget);
-  
-  return GTK_WIDGET_CLASS (parent_class)->focus (widget, direction);
+  return handled;
 }
 
 void
@@ -1363,6 +1319,7 @@ wnck_pager_set_n_rows (WnckPager *pager,
 		       int        n_rows)
 {
   g_return_if_fail (WNCK_IS_PAGER (pager));
+  g_return_if_fail (n_rows > 0);
 
   if (pager->priv->n_rows == n_rows)
     return;
@@ -1399,6 +1356,8 @@ wnck_pager_set_show_all (WnckPager *pager,
 
   pager->priv->show_all_workspaces = show_all_workspaces;
   gtk_widget_queue_resize (GTK_WIDGET (pager));
+
+  wnck_pager_set_layout_hint (pager);
 }
 
 void
@@ -1576,7 +1535,7 @@ wnck_pager_connect_screen (WnckPager  *pager,
                            WnckScreen *screen)
 {
   int i;
-  guint *c;
+  gulong *c;
   GList *tmp;
   
   g_return_if_fail (pager->priv->screen == NULL);
@@ -1789,7 +1748,7 @@ wnck_pager_get_background (WnckPager *pager,
 static AtkObject *
 wnck_pager_get_accessible (GtkWidget *widget)
 {
-  gboolean static first_time = TRUE;
+  static gboolean first_time = TRUE;
 
   if (first_time) 
     {
@@ -1826,7 +1785,7 @@ wnck_pager_get_accessible (GtkWidget *widget)
         }
       first_time = FALSE;
     }
-  return GTK_WIDGET_CLASS (parent_class)->get_accessible (widget);
+  return GTK_WIDGET_CLASS (wnck_pager_parent_class)->get_accessible (widget);
 }
 
 int 

@@ -24,9 +24,7 @@
 #include "private.h"
 #include <gdk/gdkx.h>
 #include <string.h>
-#ifdef HAVE_XRES
 #include <X11/extensions/XRes.h>
-#endif
 
 static void
 set_dock_realize_handler (GtkWidget *widget, gpointer data)
@@ -67,14 +65,10 @@ wnck_xid_read_resource_usage (GdkDisplay        *gdisplay,
 
   if (status == WNCK_EXT_UNKNOWN)
     {
-#ifdef HAVE_XRES
       if (!XResQueryExtension (xdisplay, &event, &error))
         status = WNCK_EXT_MISSING;
       else
         status = WNCK_EXT_FOUND;
-#else
-      status = WNCK_EXT_MISSING;
-#endif
       
       g_object_set_data (G_OBJECT (gdisplay),
                          "wnck-xres-status",
@@ -88,7 +82,6 @@ wnck_xid_read_resource_usage (GdkDisplay        *gdisplay,
   if (status == WNCK_EXT_MISSING)
     return;
 
-#ifdef HAVE_XRES
  {
    XResType *types;
    int n_types;
@@ -123,9 +116,9 @@ wnck_xid_read_resource_usage (GdkDisplay        *gdisplay,
    pixmap_atom = _wnck_atom_get ("PIXMAP");
    window_atom = _wnck_atom_get ("WINDOW");
    gc_atom = _wnck_atom_get ("GC");
-   picture_atom = _wnck_atom_get ("FONT");
+   picture_atom = _wnck_atom_get ("PICTURE");
    glyphset_atom = _wnck_atom_get ("GLYPHSET");
-   font_atom = _wnck_atom_get ("PICTURE");
+   font_atom = _wnck_atom_get ("FONT");
    colormap_entry_atom = _wnck_atom_get ("COLORMAP ENTRY");
    passive_grab_atom = _wnck_atom_get ("PASSIVE GRAB");
    cursor_atom = _wnck_atom_get ("CURSOR");
@@ -133,7 +126,7 @@ wnck_xid_read_resource_usage (GdkDisplay        *gdisplay,
    i = 0;
    while (i < n_types)
      {
-       int t = types[i].resource_type;
+       Atom t = types[i].resource_type;
        
        if (t == pixmap_atom)
          usage->n_pixmaps += types[i].count;
@@ -159,7 +152,8 @@ wnck_xid_read_resource_usage (GdkDisplay        *gdisplay,
        ++i;
      }
 
-   XFree(types);
+   if (types)
+     XFree (types);
 
    usage->total_bytes_estimate = usage->pixmap_bytes;
 
@@ -178,9 +172,6 @@ wnck_xid_read_resource_usage (GdkDisplay        *gdisplay,
    usage->total_bytes_estimate += usage->n_cursors * 24;
    usage->total_bytes_estimate += usage->n_other * 24;
  }
-#else /* HAVE_XRES */
-  g_assert_not_reached ();
-#endif /* HAVE_XRES */
 }
 
 void
@@ -216,7 +207,7 @@ wnck_pid_read_resource_usage (GdkDisplay        *gdisplay,
       tmp = windows;
       while (tmp != NULL)
         {
-          if (wnck_window_get_pid (tmp->data) == pid)
+          if ((unsigned long) wnck_window_get_pid (tmp->data) == pid)
             {
               wnck_xid_read_resource_usage (gdisplay,
                                             wnck_window_get_xid (tmp->data),

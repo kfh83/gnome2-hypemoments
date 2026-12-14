@@ -64,9 +64,7 @@ struct _WnckScreenPrivate
   
   guint update_handler;  
 
-#ifdef HAVE_STARTUP_NOTIFICATION
   SnDisplay *sn_display;
-#endif
   
   guint showing_desktop : 1;
   
@@ -101,8 +99,6 @@ enum {
   LAST_SIGNAL
 };
 
-static void wnck_screen_init        (WnckScreen      *screen);
-static void wnck_screen_class_init  (WnckScreenClass *klass);
 static void wnck_screen_finalize    (GObject         *object);
 
 static void update_client_list        (WnckScreen      *screen);
@@ -140,38 +136,9 @@ static void emit_background_changed       (WnckScreen      *screen);
 static void emit_showing_desktop_changed  (WnckScreen      *screen);
 static void emit_viewports_changed        (WnckScreen      *screen);
 
-static gpointer parent_class;
 static guint signals[LAST_SIGNAL] = { 0 };
 
-GType
-wnck_screen_get_type (void)
-{
-  static GType object_type = 0;
-
-  g_type_init ();
-  
-  if (!object_type)
-    {
-      static const GTypeInfo object_info =
-      {
-        sizeof (WnckScreenClass),
-        (GBaseInitFunc) NULL,
-        (GBaseFinalizeFunc) NULL,
-        (GClassInitFunc) wnck_screen_class_init,
-        NULL,           /* class_finalize */
-        NULL,           /* class_data */
-        sizeof (WnckScreen),
-        0,              /* n_preallocs */
-        (GInstanceInitFunc) wnck_screen_init,
-      };
-      
-      object_type = g_type_register_static (G_TYPE_OBJECT,
-                                            "WnckScreen",
-                                            &object_info, 0);
-    }
-  
-  return object_type;
-}
+G_DEFINE_TYPE (WnckScreen, wnck_screen, G_TYPE_OBJECT)
 
 static void
 wnck_screen_init (WnckScreen *screen)
@@ -186,9 +153,7 @@ wnck_screen_class_init (WnckScreenClass *klass)
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
   _wnck_init ();
-  
-  parent_class = g_type_class_peek_parent (klass);
-  
+
   object_class->finalize = wnck_screen_finalize;
 
   signals[ACTIVE_WINDOW_CHANGED] =
@@ -356,16 +321,13 @@ wnck_screen_finalize (GObject *object)
 
   screens[screen->priv->number] = NULL;
 
-#ifdef HAVE_STARTUP_NOTIFICATION
   sn_display_unref (screen->priv->sn_display);
-#endif
   
   g_free (screen->priv);
   
-  G_OBJECT_CLASS (parent_class)->finalize (object);
+  G_OBJECT_CLASS (wnck_screen_parent_class)->finalize (object);
 }
 
-#ifdef HAVE_STARTUP_NOTIFICATION
 static void
 sn_error_trap_push (SnDisplay *display,
                     Display   *xdisplay)
@@ -379,7 +341,6 @@ sn_error_trap_pop (SnDisplay *display,
 {
   gdk_error_trap_pop ();
 }
-#endif /* HAVE_STARTUP_NOTIFICATION */
 
 static void
 wnck_screen_construct (WnckScreen *screen,
@@ -391,11 +352,9 @@ wnck_screen_construct (WnckScreen *screen,
   screen->priv->number = number;
   screen->priv->window_order = 0;
 
-#ifdef HAVE_STARTUP_NOTIFICATION
   screen->priv->sn_display = sn_display_new (gdk_display,
                                              sn_error_trap_push,
                                              sn_error_trap_pop);
-#endif
   
   screen->priv->bg_pixmap = None;
   
@@ -678,25 +637,10 @@ void
 wnck_screen_change_workspace_count (WnckScreen *screen,
                                     int         count)
 {
-  XEvent xev;
-  
   g_return_if_fail (WNCK_IS_SCREEN (screen));
   g_return_if_fail (count >= 1);
   
-  xev.xclient.type = ClientMessage;
-  xev.xclient.serial = 0;
-  xev.xclient.window = screen->priv->xroot;
-  xev.xclient.send_event = True;
-  xev.xclient.display = DisplayOfScreen (screen->priv->xscreen);
-  xev.xclient.message_type = _wnck_atom_get ("_NET_NUMBER_OF_DESKTOPS");
-  xev.xclient.format = 32;
-  xev.xclient.data.l[0] = count;
-  
-  XSendEvent (DisplayOfScreen (screen->priv->xscreen),
-              screen->priv->xroot,
-              False,
-              SubstructureRedirectMask | SubstructureNotifyMask,
-              &xev);
+  _wnck_send_client_message (screen->priv->xscreen, screen->priv->xroot, "_NET_NUMBER_OF_DESKTOPS", count, 0, 0, 0, 0);
 }
 
 void
@@ -815,10 +759,9 @@ arrays_contain_same_windows (Window *a,
   if (a_len != b_len)
     return FALSE;
 
-  if (a_len == 0 ||
-      b_len == 0)
-    return FALSE; /* one was nonzero */
-  
+  if (a_len == 0)
+    return TRUE;
+
   a_tmp = g_new (Window, a_len);
   b_tmp = g_new (Window, b_len);
 
@@ -868,17 +811,15 @@ update_client_list (WnckScreen *screen)
   
   screen->priv->need_update_stack_list = FALSE;
   
-  _wnck_get_window_list (screen->priv->xroot,
-                         _wnck_atom_get ("_NET_CLIENT_LIST_STACKING"),
-                         &stack,
-                         &stack_length);
-
-  _wnck_get_window_list (screen->priv->xroot,
-                         _wnck_atom_get ("_NET_CLIENT_LIST"),
-                         &mapping,
-                         &mapping_length);
-
-  if (!arrays_contain_same_windows (stack, stack_length,
+  if (!_wnck_get_window_list (screen->priv->xroot,
+                              _wnck_atom_get ("_NET_CLIENT_LIST_STACKING"),
+                              &stack,
+                              &stack_length) ||
+      !_wnck_get_window_list (screen->priv->xroot,
+                              _wnck_atom_get ("_NET_CLIENT_LIST"),
+                              &mapping,
+                              &mapping_length) ||
+      !arrays_contain_same_windows (stack, stack_length,
                                     mapping, mapping_length))
     {
       /* Don't update until we're in a consistent state */
@@ -1110,6 +1051,8 @@ update_client_list (WnckScreen *screen)
   g_list_free (created);
   g_list_free (closed_apps);
   g_list_free (created_apps);
+  g_list_free (closed_class_groups);
+  g_list_free (created_class_groups);
 
   --reentrancy_guard;
 
@@ -1144,7 +1087,8 @@ update_workspace_list (WnckScreen *screen)
   _wnck_get_cardinal (screen->priv->xroot,
                       _wnck_atom_get ("_NET_NUMBER_OF_DESKTOPS"),
                       &n_spaces);
-  
+  n_spaces = MAX (n_spaces, 0);
+
   old_n_spaces = g_list_length (screen->priv->workspaces);
 
   deleted = NULL;
@@ -1311,24 +1255,13 @@ update_viewport_settings (WnckScreen *screen)
           
 	  for (i = 0; i < n_spaces; i++)
 	    {
-              int x = 2 * i;
-              int y = 2 * i + 1;
+              int x = CLAMP ((int) p_coord[2 * i], 0, space_width - screen_width);
+              int y = CLAMP ((int) p_coord[2 * i + 1], 0, space_height - screen_height);
 
               space = wnck_screen_get_workspace (screen, i);
               g_assert (space != NULL);
-              
-              if (p_coord[x] < 0)
-                p_coord[x] = 0;
-              else if (p_coord[x] > space_width - screen_width)
-                p_coord[x] = space_width - screen_width;
 
-              if (p_coord[y] < 0)
-                p_coord[y] = 0;
-              else if (p_coord[y] > space_height - screen_height)
-                p_coord[y] = space_height - screen_height;
-
-	      if (_wnck_workspace_set_viewport (space,
-                                                p_coord[x], p_coord[y]))
+              if (_wnck_workspace_set_viewport (space, x, y))
                 do_update = TRUE;
 	    }
 	}
@@ -1784,7 +1717,6 @@ wnck_screen_move_viewport (WnckScreen *screen,
   _wnck_change_viewport (WNCK_SCREEN_XSCREEN (screen), x, y);
 }
 
-#ifdef HAVE_STARTUP_NOTIFICATION
 SnDisplay*
 _wnck_screen_get_sn_display (WnckScreen *screen)
 {
@@ -1792,7 +1724,6 @@ _wnck_screen_get_sn_display (WnckScreen *screen)
   
   return screen->priv->sn_display;
 }
-#endif /* HAVE_STARTUP_NOTIFICATION */
 
 void
 _wnck_screen_change_workspace_name (WnckScreen *screen,

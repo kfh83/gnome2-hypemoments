@@ -26,87 +26,122 @@
 #include "screen.h"
 #include "window.h"
 #include "private.h"
-#include "inlinepixbufs.h"
+
+/* Reads a property. Returns FALSE if the window doesn't have it with this type and format. Free the data with XFree.
+ * Items of format 32 are longs, whatever the size of a long.
+ */
+static gboolean
+get_property (Window   xwindow,
+              Atom     atom,
+              Atom     type,
+              int      format,
+              guchar **data,
+              gulong  *n_items)
+{
+  Atom actual_type;
+  int actual_format;
+  gulong bytes_after;
+  int err, result;
+
+  *data = NULL;
+  *n_items = 0;
+
+  _wnck_error_trap_push ();
+  actual_type = None;
+  result = XGetWindowProperty (gdk_display,
+                               xwindow,
+                               atom,
+                               0, G_MAXLONG,
+                               False, type, &actual_type, &actual_format, n_items,
+                               &bytes_after, data);
+  err = _wnck_error_trap_pop ();
+  if (err != Success ||
+      result != Success)
+    return FALSE;
+
+  if (actual_type != type ||
+      actual_format != format)
+    {
+      if (*data)
+        XFree (*data);
+      *data = NULL;
+      return FALSE;
+    }
+
+  return TRUE;
+}
+
+/* Reads the first item of a property of format 32. */
+static gboolean
+get_first_item (Window  xwindow,
+                Atom    atom,
+                Atom    type,
+                gulong *val)
+{
+  guchar *data;
+  gulong n_items;
+
+  *val = 0;
+
+  if (!get_property (xwindow, atom, type, 32, &data, &n_items))
+    return FALSE;
+
+  if (n_items > 0)
+    *val = *(gulong *) data;
+
+  XFree (data);
+
+  return n_items > 0;
+}
+
+/* Reads all items of a property of format 32. Free them with g_free. */
+static gboolean
+get_items (Window   xwindow,
+           Atom     atom,
+           Atom     type,
+           gulong **items,
+           int     *len)
+{
+  guchar *data;
+  gulong n_items;
+
+  *items = NULL;
+  *len = 0;
+
+  if (!get_property (xwindow, atom, type, 32, &data, &n_items))
+    return FALSE;
+
+  *items = g_memdup2 (data, n_items * sizeof (gulong));
+  *len = n_items;
+
+  XFree (data);
+
+  return TRUE;
+}
 
 gboolean
 _wnck_get_cardinal (Window  xwindow,
                     Atom    atom,
                     int    *val)
 {
-  Atom type;
-  int format;
-  gulong nitems;
-  gulong bytes_after;
-  gulong *num;
-  int err, result;
+  gulong item;
+  gboolean found;
 
-  *val = 0;
-  
-  _wnck_error_trap_push ();
-  type = None;
-  result = XGetWindowProperty (gdk_display,
-			       xwindow,
-			       atom,
-			       0, G_MAXLONG,
-			       False, XA_CARDINAL, &type, &format, &nitems,
-			       &bytes_after, (guchar **)&num);  
-  err = _wnck_error_trap_pop ();
-  if (err != Success ||
-      result != Success)
-    return FALSE;
-  
-  if (type != XA_CARDINAL)
-    {
-      XFree (num);
-      return FALSE;
-    }
+  found = get_first_item (xwindow, atom, XA_CARDINAL, &item);
+  *val = item;
 
-  *val = *num;
-  
-  XFree (num);
-
-  return TRUE;
+  return found;
 }
 
 int
 _wnck_get_wm_state (Window  xwindow)
 {
-  Atom type;
-  int format;
-  gulong nitems;
-  gulong bytes_after;
-  gulong *num;
-  int err, result;
   Atom wm_state;
-  int retval;
+  gulong item;
 
   wm_state = _wnck_atom_get ("WM_STATE");
-  retval = NormalState;
-  
-  _wnck_error_trap_push ();
-  type = None;
-  result = XGetWindowProperty (gdk_display,
-			       xwindow,
-			       wm_state,
-			       0, G_MAXLONG,
-			       False, wm_state, &type, &format, &nitems,
-			       &bytes_after, (guchar **)&num);  
-  err = _wnck_error_trap_pop ();
-  if (err != Success ||
-      result != Success)
-    return retval;
-  
-  if (type != wm_state)
-    {
-      XFree (num);
-      return retval;
-    }
 
-  retval = *num;
-  
-  XFree (num);
-
-  return retval;
+  return get_first_item (xwindow, wm_state, wm_state, &item) ? (int) item : NormalState;
 }
 
 gboolean
@@ -114,39 +149,7 @@ _wnck_get_window (Window  xwindow,
                   Atom    atom,
                   Window *val)
 {
-  Atom type;
-  int format;
-  gulong nitems;
-  gulong bytes_after;
-  Window *w;
-  int err, result;
-
-  *val = 0;
-  
-  _wnck_error_trap_push ();
-  type = None;
-  result = XGetWindowProperty (gdk_display,
-			       xwindow,
-			       atom,
-			       0, G_MAXLONG,
-			       False, XA_WINDOW, &type, &format, &nitems,
-			       &bytes_after, (guchar **)&w);  
-  err = _wnck_error_trap_pop ();
-  if (err != Success ||
-      result != Success)
-    return FALSE;
-  
-  if (type != XA_WINDOW)
-    {
-      XFree (w);
-      return FALSE;
-    }
-
-  *val = *w;
-  
-  XFree (w);
-
-  return TRUE;
+  return get_first_item (xwindow, atom, XA_WINDOW, val);
 }
 
 gboolean
@@ -154,79 +157,7 @@ _wnck_get_pixmap (Window  xwindow,
                   Atom    atom,
                   Pixmap *val)
 {
-  Atom type;
-  int format;
-  gulong nitems;
-  gulong bytes_after;
-  Window *w;
-  int err, result;
-
-  *val = 0;
-  
-  _wnck_error_trap_push ();
-  type = None;
-  result = XGetWindowProperty (gdk_display,
-			       xwindow,
-			       atom,
-			       0, G_MAXLONG,
-			       False, XA_PIXMAP, &type, &format, &nitems,
-			       &bytes_after, (guchar **)&w);  
-  err = _wnck_error_trap_pop ();
-  if (err != Success ||
-      result != Success)
-    return FALSE;
-  
-  if (type != XA_PIXMAP)
-    {
-      XFree (w);
-      return FALSE;
-    }
-
-  *val = *w;
-  
-  XFree (w);
-
-  return TRUE;
-}
-
-gboolean
-_wnck_get_atom (Window  xwindow,
-                Atom    atom,
-                Atom   *val)
-{
-  Atom type;
-  int format;
-  gulong nitems;
-  gulong bytes_after;
-  Atom *a;
-  int err, result;
-
-  *val = 0;
-  
-  _wnck_error_trap_push ();
-  type = None;
-  result = XGetWindowProperty (gdk_display,
-			       xwindow,
-			       atom,
-			       0, G_MAXLONG,
-			       False, XA_ATOM, &type, &format, &nitems,
-			       &bytes_after, (guchar **)&a);  
-  err = _wnck_error_trap_pop ();
-  if (err != Success ||
-      result != Success)
-    return FALSE;
-  
-  if (type != XA_ATOM)
-    {
-      XFree (a);
-      return FALSE;
-    }
-
-  *val = *a;
-  
-  XFree (a);
-
-  return TRUE;
+  return get_first_item (xwindow, atom, XA_PIXMAP, val);
 }
 
 static char*
@@ -264,6 +195,7 @@ _wnck_get_text_property (Window  xwindow,
   
   _wnck_error_trap_push ();
 
+  text.value = NULL;
   text.nitems = 0;
   if (XGetTextProperty (gdk_display,
                         xwindow,
@@ -272,7 +204,7 @@ _wnck_get_text_property (Window  xwindow,
     {
       retval = text_property_to_utf8 (&text);
 
-      if (text.nitems > 0)
+      if (text.value)
         XFree (text.value);
     }
   else
@@ -285,41 +217,21 @@ _wnck_get_text_property (Window  xwindow,
   return retval;
 }
 
-char*
-_wnck_get_string_property_latin1 (Window  xwindow,
-                                  Atom    atom)
+static char*
+get_string_property_latin1 (Window  xwindow,
+                            Atom    atom)
 {
-  Atom type;
-  int format;
-  gulong nitems;
-  gulong bytes_after;
   guchar *str;
-  int err, result;
+  gulong n_items;
   char *retval;
-  
-  _wnck_error_trap_push ();
-  str = NULL;
-  result = XGetWindowProperty (gdk_display,
-			       xwindow, atom,
-			       0, G_MAXLONG,
-			       False, XA_STRING, &type, &format, &nitems,
-			       &bytes_after, (guchar **)&str);  
 
-  err = _wnck_error_trap_pop ();
-  if (err != Success ||
-      result != Success)
+  if (!get_property (xwindow, atom, XA_STRING, 8, &str, &n_items))
     return NULL;
-  
-  if (type != XA_STRING)
-    {
-      XFree (str);
-      return NULL;
-    }
 
-  retval = g_strdup (str);
-  
+  retval = g_strdup ((char *) str);
+
   XFree (str);
-  
+
   return retval;
 }
 
@@ -327,54 +239,25 @@ char*
 _wnck_get_utf8_property (Window  xwindow,
                          Atom    atom)
 {
-  Atom type;
-  int format;
-  gulong nitems;
-  gulong bytes_after;
   guchar *val;
-  int err, result;
+  gulong n_items;
   char *retval;
-  Atom utf8_string;
 
-  utf8_string = _wnck_atom_get ("UTF8_STRING");
-  
-  _wnck_error_trap_push ();
-  type = None;
-  val = NULL;
-  result = XGetWindowProperty (gdk_display,
-			       xwindow,
-			       atom,
-			       0, G_MAXLONG,
-			       False, utf8_string,
-			       &type, &format, &nitems,
-			       &bytes_after, (guchar **)&val);  
-  err = _wnck_error_trap_pop ();
-
-  if (err != Success ||
-      result != Success)
+  if (!get_property (xwindow, atom, _wnck_atom_get ("UTF8_STRING"), 8, &val, &n_items))
     return NULL;
-  
-  if (type != utf8_string ||
-      format != 8 ||
-      nitems == 0)
+
+  retval = NULL;
+  if (n_items > 0)
     {
-      if (val)
-        XFree (val);
-      return NULL;
+      if (g_utf8_validate ((char *) val, n_items, NULL))
+        retval = g_strndup ((char *) val, n_items);
+      else
+        g_warning ("Property %s contained invalid UTF-8\n",
+                   _wnck_atom_name (atom));
     }
 
-  if (!g_utf8_validate (val, nitems, NULL))
-    {
-      g_warning ("Property %s contained invalid UTF-8\n",
-                 _wnck_atom_name (atom));
-      XFree (val);
-      return NULL;
-    }
-  
-  retval = g_strndup (val, nitems);
-  
   XFree (val);
-  
+
   return retval;
 }
 
@@ -384,42 +267,7 @@ _wnck_get_window_list (Window   xwindow,
                        Window **windows,
                        int     *len)
 {
-  Atom type;
-  int format;
-  gulong nitems;
-  gulong bytes_after;
-  Window *data;
-  int err, result;
-
-  *windows = NULL;
-  *len = 0;
-  
-  _wnck_error_trap_push ();
-  type = None;
-  result = XGetWindowProperty (gdk_display,
-			       xwindow,
-			       atom,
-			       0, G_MAXLONG,
-			       False, XA_WINDOW, &type, &format, &nitems,
-			       &bytes_after, (guchar **)&data);  
-  err = _wnck_error_trap_pop ();
-  if (err != Success ||
-      result != Success)
-    return FALSE;
-  
-  if (type != XA_WINDOW)
-    {
-      XFree (data);
-      return FALSE;
-    }
-
-  *windows = g_new (Window, nitems);
-  memcpy (*windows, data, sizeof (Window) * nitems);
-  *len = nitems;
-  
-  XFree (data);
-
-  return TRUE;  
+  return get_items (xwindow, atom, XA_WINDOW, windows, len);
 }
 
 gboolean
@@ -428,42 +276,7 @@ _wnck_get_atom_list (Window   xwindow,
                      Atom   **atoms,
                      int     *len)
 {
-  Atom type;
-  int format;
-  gulong nitems;
-  gulong bytes_after;
-  Atom *data;
-  int err, result;
-
-  *atoms = NULL;
-  *len = 0;
-  
-  _wnck_error_trap_push ();
-  type = None;
-  result = XGetWindowProperty (gdk_display,
-			       xwindow,
-			       atom,
-			       0, G_MAXLONG,
-			       False, XA_ATOM, &type, &format, &nitems,
-			       &bytes_after, (guchar **)&data);  
-  err = _wnck_error_trap_pop ();
-  if (err != Success ||
-      result != Success)
-    return FALSE;
-  
-  if (type != XA_ATOM)
-    {
-      XFree (data);
-      return FALSE;
-    }
-
-  *atoms = g_new (Atom, nitems);
-  memcpy (*atoms, data, sizeof (Atom) * nitems);
-  *len = nitems;
-  
-  XFree (data);
-
-  return TRUE;
+  return get_items (xwindow, atom, XA_ATOM, atoms, len);
 }
 
 gboolean
@@ -472,111 +285,50 @@ _wnck_get_cardinal_list (Window   xwindow,
                          gulong **cardinals,
                          int     *len)
 {
-  Atom type;
-  int format;
-  gulong nitems;
-  gulong bytes_after;
-  gulong *nums;
-  int err, result;
-
-  *cardinals = NULL;
-  *len = 0;
-  
-  _wnck_error_trap_push ();
-  type = None;
-  result = XGetWindowProperty (gdk_display,
-			       xwindow,
-			       atom,
-			       0, G_MAXLONG,
-			       False, XA_CARDINAL, &type, &format, &nitems,
-			       &bytes_after, (guchar **)&nums);  
-  err = _wnck_error_trap_pop ();
-  if (err != Success ||
-      result != Success)
-    return FALSE;
-  
-  if (type != XA_CARDINAL)
-    {
-      XFree (nums);
-      return FALSE;
-    }
-
-  *cardinals = g_new (gulong, nitems);
-  memcpy (*cardinals, nums, sizeof (gulong) * nitems);
-  *len = nitems;
-  
-  XFree (nums);
-
-  return TRUE;
+  return get_items (xwindow, atom, XA_CARDINAL, cardinals, len);
 }
 
 char**
 _wnck_get_utf8_list (Window   xwindow,
                      Atom     atom)
 {
-  Atom type;
-  int format;
+  guchar *data;
   gulong nitems;
-  gulong bytes_after;
   char *val;
-  int err, result;
-  Atom utf8_string;
   char **retval;
-  int i;
+  gulong i;
   int n_strings;
+  int n;
   char *p;
-  
-  utf8_string = _wnck_atom_get ("UTF8_STRING");
-  
-  _wnck_error_trap_push ();
-  type = None;
-  val = NULL;
-  result = XGetWindowProperty (gdk_display,
-			       xwindow,
-			       atom,
-			       0, G_MAXLONG,
-			       False, utf8_string,
-			       &type, &format, &nitems,
-			       &bytes_after, (guchar **)&val);  
-  err = _wnck_error_trap_pop ();
 
-  if (err != Success ||
-      result != Success)
+  if (!get_property (xwindow, atom, _wnck_atom_get ("UTF8_STRING"), 8, &data, &nitems))
     return NULL;
-  
-  if (type != utf8_string ||
-      format != 8 ||
-      nitems == 0)
+
+  val = (char *) data;
+
+  if (nitems == 0)
     {
-      if (val)
-        XFree (val);
+      XFree (val);
       return NULL;
     }
 
-  /* I'm not sure this is right, but I'm guessing the
-   * property is nul-separated
-   */
-  i = 0;
+  /* The strings are separated by nul. The last one may lack it. */
   n_strings = 0;
-  while (i < nitems)
-    {
-      if (val[i] == '\0')
-        ++n_strings;
-      ++i;
-    }
+  for (i = 0; i < nitems; i++)
+    if (val[i] == '\0')
+      n_strings++;
 
   if (val[nitems - 1] != '\0')
-    ++n_strings;
+    n_strings++;
 
   /* we're guaranteed that val has a nul on the end
    * by XGetWindowProperty
    */
-  
+
   retval = g_new0 (char*, n_strings + 1);
 
   p = val;
-  i = 0;
-  while (i < n_strings)
+  for (n = 0; n < n_strings; n++)
     {
       if (!g_utf8_validate (p, -1, NULL))
         {
@@ -587,14 +339,13 @@ _wnck_get_utf8_list (Window   xwindow,
           return NULL;
         }
 
-      retval[i] = g_strdup (p);
-      
+      retval[n] = g_strdup (p);
+
       p = p + strlen (p) + 1;
-      ++i;
     }
-  
+
   XFree (val);
-  
+
   return retval;
 }
 
@@ -625,7 +376,7 @@ _wnck_set_utf8_list (Window   xwindow,
 		   xwindow,
                    atom,
 		   utf8_string, 8, PropModeReplace,
-		   flattened->str, flattened->len);
+		   (guchar *) flattened->str, flattened->len);
   
   _wnck_error_trap_pop ();
 
@@ -745,7 +496,6 @@ filter_func (GdkXEvent  *gdkxevent,
       break;
 
     case ClientMessage:
-#ifdef HAVE_STARTUP_NOTIFICATION
       /* We're cheating as officially libsn requires
        * us to send all events through sn_display_process_event
        */
@@ -761,7 +511,6 @@ filter_func (GdkXEvent  *gdkxevent,
           
           ++i;
         }
-#endif /* HAVE_STARTUP_NOTIFICATION */
       break;
     }
   
@@ -827,29 +576,45 @@ _wnck_deiconify (Window xwindow)
   _wnck_error_trap_pop ();
 }
 
+/* Sends a request to the window manager. */
 void
-_wnck_close (Screen *screen,
-	     Window  xwindow,
-	     Time    timestamp)
+_wnck_send_client_message (Screen     *screen,
+                           Window      xwindow,
+                           const char *message,
+                           long        data0,
+                           long        data1,
+                           long        data2,
+                           long        data3,
+                           long        data4)
 {
   XEvent xev;
-  
+
   xev.xclient.type = ClientMessage;
   xev.xclient.serial = 0;
   xev.xclient.send_event = True;
   xev.xclient.display = gdk_display;
   xev.xclient.window = xwindow;
-  xev.xclient.message_type = _wnck_atom_get ("_NET_CLOSE_WINDOW");
+  xev.xclient.message_type = _wnck_atom_get (message);
   xev.xclient.format = 32;
-  xev.xclient.data.l[0] = timestamp;
-  xev.xclient.data.l[1] = 0;
-  xev.xclient.data.l[2] = 0;
+  xev.xclient.data.l[0] = data0;
+  xev.xclient.data.l[1] = data1;
+  xev.xclient.data.l[2] = data2;
+  xev.xclient.data.l[3] = data3;
+  xev.xclient.data.l[4] = data4;
 
   XSendEvent (gdk_display,
               RootWindowOfScreen (screen),
               False,
-	      SubstructureRedirectMask | SubstructureNotifyMask,
-	      &xev); 
+              SubstructureRedirectMask | SubstructureNotifyMask,
+              &xev);
+}
+
+void
+_wnck_close (Screen *screen,
+	     Window  xwindow,
+	     Time    timestamp)
+{
+  _wnck_send_client_message (screen, xwindow, "_NET_CLOSE_WINDOW", timestamp, 0, 0, 0, 0);
 }
 
 #define _NET_WM_MOVERESIZE_SIZE_TOPLEFT      0
@@ -868,50 +633,14 @@ void
 _wnck_keyboard_move (Screen *screen,
                      Window  xwindow)
 {
-  XEvent xev;
-  
-  xev.xclient.type = ClientMessage;
-  xev.xclient.serial = 0;
-  xev.xclient.send_event = True;
-  xev.xclient.display = gdk_display;
-  xev.xclient.window = xwindow;
-  xev.xclient.message_type = _wnck_atom_get ("_NET_WM_MOVERESIZE");
-  xev.xclient.format = 32;
-  xev.xclient.data.l[0] = 0; /* unused */
-  xev.xclient.data.l[1] = 0; /* unused */
-  xev.xclient.data.l[2] = _NET_WM_MOVERESIZE_MOVE_KEYBOARD;
-  xev.xclient.data.l[3] = 0; /* unused */
-
-  XSendEvent (gdk_display,
-              RootWindowOfScreen (screen),
-              False,
-              SubstructureRedirectMask | SubstructureNotifyMask,
-              &xev); 
+  _wnck_send_client_message (screen, xwindow, "_NET_WM_MOVERESIZE", 0, 0, _NET_WM_MOVERESIZE_MOVE_KEYBOARD, 0, 0);
 }
 
 void
 _wnck_keyboard_size (Screen *screen,
                      Window  xwindow)
 {
-  XEvent xev;
-  
-  xev.xclient.type = ClientMessage;
-  xev.xclient.serial = 0;
-  xev.xclient.send_event = True;
-  xev.xclient.display = gdk_display;
-  xev.xclient.window = xwindow;
-  xev.xclient.message_type = _wnck_atom_get ("_NET_WM_MOVERESIZE");
-  xev.xclient.format = 32;
-  xev.xclient.data.l[0] = 0; /* unused */
-  xev.xclient.data.l[1] = 0; /* unused */
-  xev.xclient.data.l[2] = _NET_WM_MOVERESIZE_SIZE_KEYBOARD;
-  xev.xclient.data.l[3] = 0; /* unused */
-
-  XSendEvent (gdk_display,
-              RootWindowOfScreen (screen),
-              False,
-              SubstructureRedirectMask | SubstructureNotifyMask,
-              &xev); 
+  _wnck_send_client_message (screen, xwindow, "_NET_WM_MOVERESIZE", 0, 0, _NET_WM_MOVERESIZE_SIZE_KEYBOARD, 0, 0);
 }
 
 void
@@ -921,28 +650,11 @@ _wnck_change_state (Screen  *screen,
                     Atom     state1,
                     Atom     state2)
 {
-  XEvent xev;
-
 #define _NET_WM_STATE_REMOVE        0    /* remove/unset property */
 #define _NET_WM_STATE_ADD           1    /* add/set property */
 #define _NET_WM_STATE_TOGGLE        2    /* toggle property  */  
-  
-  xev.xclient.type = ClientMessage;
-  xev.xclient.serial = 0;
-  xev.xclient.send_event = True;
-  xev.xclient.display = gdk_display;
-  xev.xclient.window = xwindow;
-  xev.xclient.message_type = _wnck_atom_get ("_NET_WM_STATE");
-  xev.xclient.format = 32;
-  xev.xclient.data.l[0] = add ? _NET_WM_STATE_ADD : _NET_WM_STATE_REMOVE;
-  xev.xclient.data.l[1] = state1;
-  xev.xclient.data.l[2] = state2;
 
-  XSendEvent (gdk_display,
-	      RootWindowOfScreen (screen),
-              False,
-	      SubstructureRedirectMask | SubstructureNotifyMask,
-	      &xev);
+  _wnck_send_client_message (screen, xwindow, "_NET_WM_STATE", add ? _NET_WM_STATE_ADD : _NET_WM_STATE_REMOVE, state1, state2, 0, 0);
 }
 
 void
@@ -950,24 +662,7 @@ _wnck_change_workspace (Screen     *screen,
 			Window      xwindow,
                         int         new_space)
 {
-  XEvent xev;
-  
-  xev.xclient.type = ClientMessage;
-  xev.xclient.serial = 0;
-  xev.xclient.send_event = True;
-  xev.xclient.display = gdk_display;
-  xev.xclient.window = xwindow;
-  xev.xclient.message_type = _wnck_atom_get ("_NET_WM_DESKTOP");
-  xev.xclient.format = 32;
-  xev.xclient.data.l[0] = new_space;
-  xev.xclient.data.l[1] = 0;
-  xev.xclient.data.l[2] = 0;
-
-  XSendEvent (gdk_display,
-	      RootWindowOfScreen (screen),
-              False,
-	      SubstructureRedirectMask | SubstructureNotifyMask,
-	      &xev);
+  _wnck_send_client_message (screen, xwindow, "_NET_WM_DESKTOP", new_space, 0, 0, 0, 0);
 }
 
 void
@@ -975,30 +670,11 @@ _wnck_activate (Screen *screen,
                 Window  xwindow,
                 Time    timestamp)
 {
-  XEvent xev;
-
   if (timestamp == 0)
     g_warning ("Received a timestamp of 0; window activation may not "
                "function properly.\n");
-  
-  xev.xclient.type = ClientMessage;
-  xev.xclient.serial = 0;
-  xev.xclient.send_event = True;
-  xev.xclient.display = gdk_display;
-  xev.xclient.window = xwindow;
-  xev.xclient.message_type = _wnck_atom_get ("_NET_ACTIVE_WINDOW");
-  xev.xclient.format = 32;
-  xev.xclient.data.l[0] = 2;
-  xev.xclient.data.l[1] = timestamp;
-  xev.xclient.data.l[2] = 0;
-  xev.xclient.data.l[3] = 0;
-  xev.xclient.data.l[4] = 0;
 
-  XSendEvent (gdk_display,
-	      RootWindowOfScreen (screen),
-              False,
-	      SubstructureRedirectMask | SubstructureNotifyMask,
-	      &xev); 
+  _wnck_send_client_message (screen, xwindow, "_NET_ACTIVE_WINDOW", 2, timestamp, 0, 0, 0);
 }
 
 void
@@ -1006,26 +682,7 @@ _wnck_activate_workspace (Screen *screen,
                           int     new_active_space,
                           Time    timestamp)
 {
-  XEvent xev;
-  
-  xev.xclient.type = ClientMessage;
-  xev.xclient.serial = 0;
-  xev.xclient.send_event = True;
-  xev.xclient.display = gdk_display;
-  xev.xclient.window = RootWindowOfScreen (screen);
-  xev.xclient.message_type = _wnck_atom_get ("_NET_CURRENT_DESKTOP");
-  xev.xclient.format = 32;
-  xev.xclient.data.l[0] = new_active_space;
-  xev.xclient.data.l[1] = timestamp;
-  xev.xclient.data.l[2] = 0;
-  xev.xclient.data.l[3] = 0;
-  xev.xclient.data.l[4] = 0;
-
-  XSendEvent (gdk_display,
-	      RootWindowOfScreen (screen),
-              False,
-	      SubstructureRedirectMask | SubstructureNotifyMask,
-	      &xev);
+  _wnck_send_client_message (screen, RootWindowOfScreen (screen), "_NET_CURRENT_DESKTOP", new_active_space, timestamp, 0, 0, 0);
 }
 
 void
@@ -1033,48 +690,14 @@ _wnck_change_viewport (Screen *screen,
 		       int     x,
 		       int     y)
 {
-  XEvent xev;
-  
-  xev.xclient.type = ClientMessage;
-  xev.xclient.serial = 0;
-  xev.xclient.send_event = True;
-  xev.xclient.display = gdk_display;
-  xev.xclient.window = RootWindowOfScreen (screen);
-  xev.xclient.message_type = _wnck_atom_get ("_NET_DESKTOP_VIEWPORT");
-  xev.xclient.format = 32;
-  xev.xclient.data.l[0] = x;
-  xev.xclient.data.l[1] = y;
-  xev.xclient.data.l[2] = 0;
-
-  XSendEvent (gdk_display,
-	      RootWindowOfScreen (screen),
-              False,
-	      SubstructureRedirectMask | SubstructureNotifyMask,
-	      &xev);
+  _wnck_send_client_message (screen, RootWindowOfScreen (screen), "_NET_DESKTOP_VIEWPORT", x, y, 0, 0, 0);
 }
 
 void
 _wnck_toggle_showing_desktop (Screen  *screen,
                               gboolean show)
 {
-  XEvent xev;
-  
-  xev.xclient.type = ClientMessage;
-  xev.xclient.serial = 0;
-  xev.xclient.send_event = True;
-  xev.xclient.display = DisplayOfScreen (screen);
-  xev.xclient.window = RootWindowOfScreen (screen);
-  xev.xclient.message_type = _wnck_atom_get ("_NET_SHOWING_DESKTOP");
-  xev.xclient.format = 32;
-  xev.xclient.data.l[0] = show != FALSE;
-  xev.xclient.data.l[1] = 0;
-  xev.xclient.data.l[2] = 0;
-
-  XSendEvent (DisplayOfScreen (screen),
-	      RootWindowOfScreen (screen),
-              False,
-	      SubstructureRedirectMask | SubstructureNotifyMask,
-	      &xev);
+  _wnck_send_client_message (screen, RootWindowOfScreen (screen), "_NET_SHOWING_DESKTOP", show != FALSE, 0, 0, 0, 0);
 }
 
 Window
@@ -1094,7 +717,8 @@ _wnck_get_group_leader (Window xwindow)
       (hints->flags & WindowGroupHint))
     ret = hints->window_group;
 
-  XFree (hints);
+  if (hints)
+    XFree (hints);
 
   return ret;
 }
@@ -1112,8 +736,8 @@ _wnck_get_session_id (Window xwindow)
   if (client_leader == None)
     return NULL;
 
-  return _wnck_get_string_property_latin1 (client_leader,
-                                           _wnck_atom_get ("SM_CLIENT_ID"));
+  return get_string_property_latin1 (client_leader,
+                                     _wnck_atom_get ("SM_CLIENT_ID"));
 }
 
 int
@@ -1148,8 +772,8 @@ _wnck_get_name (Window xwindow)
   return name;
 }
 
-static char*
-latin1_to_utf8 (const char *latin1)
+char*
+_wnck_latin1_to_utf8 (const char *latin1)
 {
   GString *str;
   const char *p;
@@ -1159,7 +783,7 @@ latin1_to_utf8 (const char *latin1)
   p = latin1;
   while (*p)
     {
-      g_string_append_unichar (str, (gunichar) *p);
+      g_string_append_unichar (str, (guchar) *p);
       ++p;
     }
 
@@ -1182,7 +806,6 @@ _wnck_get_wmclass (Window xwindow,
                    char **res_name)
 {
   XClassHint ch;
-  char *retval;
   
   _wnck_error_trap_push ();
 
@@ -1194,8 +817,6 @@ _wnck_get_wmclass (Window xwindow,
 
   _wnck_error_trap_pop ();
   
-  retval = NULL;
-
   if (res_class)
     *res_class = NULL;
 
@@ -1205,7 +826,7 @@ _wnck_get_wmclass (Window xwindow,
   if (ch.res_name)
     {
       if (res_name)
-        *res_name = latin1_to_utf8 (ch.res_name);
+        *res_name = _wnck_latin1_to_utf8 (ch.res_name);
       
       XFree (ch.res_name);
     }
@@ -1213,7 +834,7 @@ _wnck_get_wmclass (Window xwindow,
   if (ch.res_class)
     {
       if (res_class)
-        *res_class = latin1_to_utf8 (ch.res_class);
+        *res_class = _wnck_latin1_to_utf8 (ch.res_class);
       
       XFree (ch.res_class);
     }
@@ -1248,6 +869,26 @@ _wnck_select_input (Window xwindow,
  * from metacity, please sync bugfixes
  */
 static gboolean
+read_icon_size (const gulong *data,
+                gulong        nitems,
+                int          *width,
+                int          *height)
+{
+  if (nitems < 3)
+    return FALSE; /* no space for the size */
+
+  if (data[0] == 0 || data[0] > G_MAXSHORT ||
+      data[1] == 0 || data[1] > G_MAXSHORT ||
+      data[0] * data[1] > nitems - 2)
+    return FALSE; /* not enough data */
+
+  *width = data[0];
+  *height = data[1];
+
+  return TRUE;
+}
+
+static gboolean
 find_largest_sizes (gulong *data,
                     gulong  nitems,
                     int    *width,
@@ -1255,26 +896,17 @@ find_largest_sizes (gulong *data,
 {
   *width = 0;
   *height = 0;
-  
+
   while (nitems > 0)
     {
       int w, h;
-      gboolean replace;
 
-      replace = FALSE;
-      
-      if (nitems < 3)
-        return FALSE; /* no space for w, h */
-      
-      w = data[0];
-      h = data[1];
-      
-      if (nitems < ((w * h) + 2))
-        return FALSE; /* not enough data */
+      if (!read_icon_size (data, nitems, &w, &h))
+        return FALSE;
 
       *width = MAX (w, *width);
       *height = MAX (h, *height);
-      
+
       data += (w * h) + 2;
       nitems -= (w * h) + 2;
     }
@@ -1319,14 +951,8 @@ find_best_size (gulong  *data,
 
       replace = FALSE;
       
-      if (nitems < 3)
-        return FALSE; /* no space for w, h */
-      
-      w = data[0];
-      h = data[1];
-      
-      if (nitems < ((w * h) + 2))
-        break; /* not enough data */
+      if (!read_icon_size (data, nitems, &w, &h))
+        return FALSE;
 
       if (best_start == NULL)
         {
@@ -1423,39 +1049,19 @@ read_rgb_icon (Window         xwindow,
                int           *mini_height,
                guchar       **mini_pixdata)
 {
-  Atom type;
-  int format;
+  guchar *property;
   gulong nitems;
-  gulong bytes_after;
-  int result, err;
   gulong *data;
   gulong *best;
   int w, h;
   gulong *best_mini;
   int mini_w, mini_h;
-  
-  _wnck_error_trap_push ();
-  type = None;
-  data = NULL;
-  result = XGetWindowProperty (gdk_display,
-			       xwindow,
-			       _wnck_atom_get ("_NET_WM_ICON"),
-			       0, G_MAXLONG,
-			       False, XA_CARDINAL, &type, &format, &nitems,
-			       &bytes_after, ((guchar **)&data));
-  
-  err = _wnck_error_trap_pop ();
-  
-  if (err != Success ||
-      result != Success)
+
+  if (!get_property (xwindow, _wnck_atom_get ("_NET_WM_ICON"), XA_CARDINAL, 32, &property, &nitems))
     return FALSE;
 
-  if (type != XA_CARDINAL)
-    {
-      XFree (data);
-      return FALSE;
-    }
-  
+  data = (gulong *) property;
+
   if (!find_best_size (data, nitems,
                        ideal_width, ideal_height,
                        &w, &h, &best))
@@ -1500,17 +1106,10 @@ get_pixmap_geometry (Pixmap       pixmap,
 {
   Window root_ignored;
   int x_ignored, y_ignored;
-  guint width, height;
+  guint width = 1, height = 1;
   guint border_width_ignored;
-  guint depth;
+  guint depth = 1;
 
-  if (w)
-    *w = 1;
-  if (h)
-    *h = 1;
-  if (d)
-    *d = 1;
-  
   XGetGeometry (gdk_display,
                 pixmap, &root_ignored, &x_ignored, &y_ignored,
                 &width, &height, &border_width_ignored, &depth);
@@ -1601,7 +1200,7 @@ get_cmap (GdkPixmap *pixmap)
   if (cmap &&
       (gdk_colormap_get_visual (cmap)->depth !=
        gdk_drawable_get_depth (pixmap)))
-    cmap = NULL;
+    g_clear_object (&cmap);
   
   return cmap;
 }
@@ -1731,43 +1330,24 @@ get_kwm_win_icon (Window  xwindow,
                   Pixmap *pixmap,
                   Pixmap *mask)
 {
-  Atom type;
-  int format;
-  gulong nitems;
-  gulong bytes_after;
-  Pixmap *icons;
-  int err, result;
+  Atom kwm_win_icon;
+  gulong *icons;
+  int n_icons;
 
   *pixmap = None;
   *mask = None;
-  
-  _wnck_error_trap_push ();
-  icons = NULL;
-  result = XGetWindowProperty (gdk_display, xwindow,
-			       _wnck_atom_get ("KWM_WIN_ICON"),
-			       0, G_MAXLONG,
-			       False,
-			       _wnck_atom_get ("KWM_WIN_ICON"),
-			       &type, &format, &nitems,
-			       &bytes_after, (guchar **)&icons);  
 
-  err = _wnck_error_trap_pop ();
-  if (err != Success ||
-      result != Success)
+  kwm_win_icon = _wnck_atom_get ("KWM_WIN_ICON");
+  if (!get_items (xwindow, kwm_win_icon, kwm_win_icon, &icons, &n_icons))
     return;
-  
-  if (type != _wnck_atom_get ("KWM_WIN_ICON"))
-    {
-      XFree (icons);
-      return;
-    }
-  
-  *pixmap = icons[0];
-  *mask = icons[1];
-  
-  XFree (icons);
 
-  return;
+  if (n_icons >= 2)
+    {
+      *pixmap = icons[0];
+      *mask = icons[1];
+    }
+
+  g_free (icons);
 }
 
 typedef enum
@@ -1810,6 +1390,7 @@ _wnck_icon_cache_new (void)
 
   icon_cache->origin = USING_NO_ICON;
   icon_cache->prev_pixmap = None;
+  icon_cache->prev_mask = None;
   icon_cache->icon = NULL;
   icon_cache->mini_icon = NULL;
   icon_cache->ideal_width = -1; /* won't be a legit width */
@@ -2153,9 +1734,6 @@ _wnck_read_icons (Window         xwindow,
   return FALSE;
 }
 
-#ifdef HAVE_GDK_PIXBUF_NEW_FROM_STREAM
-#define gdk_pixbuf_new_from_inline gdk_pixbuf_new_from_stream
-#endif
 
 static GdkPixbuf*
 default_icon_at_size (int width,
@@ -2164,9 +1742,7 @@ default_icon_at_size (int width,
 
   GdkPixbuf *base;
   
-  base = gdk_pixbuf_new_from_inline (-1, default_icon_data,
-                                     FALSE,
-                                     NULL);
+  base = gdk_pixbuf_new_from_resource (WNCK_RESOURCES "default_icon.png", NULL);
   
   g_assert (base);
 
@@ -2223,11 +1799,9 @@ _wnck_get_window_geometry (Screen *screen,
                            int    *widthp,
                            int    *heightp)
 {
-  int x, y, width, height, bw, depth;
+  int x, y;
+  guint width = 1, height = 1, bw, depth;
   Window root_window;
-
-  width = 1;
-  height = 1;
   
   _wnck_error_trap_push ();
 
@@ -2421,6 +1995,14 @@ typedef struct
 static GSList *layout_managers = NULL;
 static int next_token = 1;
 
+static void
+remove_layout_manager (LayoutManager *lm)
+{
+  XDestroyWindow (gdk_display, lm->window);
+  layout_managers = g_slist_remove (layout_managers, lm);
+  g_free (lm);
+}
+
 int
 _wnck_try_desktop_layout_manager (Screen *xscreen,
                                   int     current_token)
@@ -2479,6 +2061,7 @@ _wnck_try_desktop_layout_manager (Screen *xscreen,
   if (XGetSelectionOwner (gdk_display, lm->selection_atom) !=
       lm->window)
     {
+      XDestroyWindow (gdk_display, lm->window);
       g_free (lm);
       return WNCK_NO_MANAGER_TOKEN;
     }
@@ -2521,12 +2104,7 @@ _wnck_release_desktop_layout_manager (Screen *xscreen,
         {
           if (current_token == lm->token)
             {
-              XDestroyWindow (gdk_display,
-                              lm->window);
-
-              g_free (lm);
-              layout_managers = g_slist_remove (layout_managers, lm);
-              
+              remove_layout_manager (lm);
               return;
             }
         }
@@ -2552,12 +2130,7 @@ _wnck_desktop_layout_manager_process_event (XEvent *xev)
       if (xev->xany.window == lm->window &&
           xev->xselectionclear.selection == lm->selection_atom)
         {
-          XDestroyWindow (gdk_display,
-                          lm->window);
-          
-          g_free (lm);
-          layout_managers = g_slist_remove (layout_managers, lm);
-          
+          remove_layout_manager (lm);
           return TRUE;
         }
       
@@ -2570,8 +2143,8 @@ _wnck_desktop_layout_manager_process_event (XEvent *xev)
 /* stock icon code Copyright (C) 2002 Jorn Baayen <jorn@nl.linux.org> */
 typedef struct
 {
-  char *stock_id;
-  const guint8 *icon_data;
+  const char *stock_id;
+  const char *resource;
 } StockIcon;
 
 void
@@ -2583,9 +2156,9 @@ _wnck_stock_icons_init (void)
 
   StockIcon items[] =
   {
-    { WNCK_STOCK_DELETE,   stock_delete_data   },
-    { WNCK_STOCK_MINIMIZE, stock_minimize_data },
-    { WNCK_STOCK_MAXIMIZE, stock_maximize_data }
+    { WNCK_STOCK_DELETE,   WNCK_RESOURCES "stock_delete.png"   },
+    { WNCK_STOCK_MINIMIZE, WNCK_RESOURCES "stock_minimize.png" },
+    { WNCK_STOCK_MAXIMIZE, WNCK_RESOURCES "stock_maximize.png" }
   };
 
   if (done)
@@ -2601,9 +2174,7 @@ _wnck_stock_icons_init (void)
       GtkIconSet *icon_set;
       GdkPixbuf *pixbuf;
 
-      pixbuf = gdk_pixbuf_new_from_inline (-1, items[i].icon_data,
-					   FALSE,
-					   NULL);
+      pixbuf = gdk_pixbuf_new_from_resource (items[i].resource, NULL);
 
       icon_set = gtk_icon_set_new_from_pixbuf (pixbuf);
       gtk_icon_factory_add (factory, items[i].stock_id, icon_set);
