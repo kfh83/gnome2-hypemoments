@@ -123,14 +123,16 @@ test('daemon', run_bonobo,
 	timeout: 120,
 )
 
-# A fake service mounts file systems, which a private namespace allows without root.
+# These tests mount file systems and make network interfaces, which private namespaces allow without root.
 unshare = find_program('unshare', required: false)
 dbus_daemon = find_program('dbus-daemon', required: false)
-if udisks2_dep.found() and unshare.found() and dbus_daemon.found() and \
-		run_command(unshare, '--user', '--map-root-user', '--mount', 'true', check: false).returncode() == 0
+private_args = ['--user', '--map-root-user', '--mount', '--net']
+has_private = unshare.found() and dbus_daemon.found() and \
+	run_command(unshare, private_args, 'true', check: false).returncode() == 0
+if udisks2_dep.found() and has_private
 	fake_udisks2 = executable('fake-udisks2', 'fake-udisks2.c', dependencies: udisks2_dep)
 	test('drives', unshare,
-		args: ['--user', '--map-root-user', '--mount', python, files('support/with_system_bus.py'),
+		args: [private_args, python, files('support/with_system_bus.py'),
 			run_bonobo, python, '--', files('check_drives.py')],
 		env: daemon_env + {
 			'FAKE_UDISKS2': fake_udisks2.full_path(),
@@ -138,6 +140,23 @@ if udisks2_dep.found() and unshare.found() and dbus_daemon.found() and \
 		},
 		depends: [modules, vfs_daemon, fake_udisks2, test_programs['drives'], activation_server],
 		timeout: 240,
+	)
+endif
+
+avahi_daemon = find_program('avahi-daemon', dirs: '/usr/sbin', required: false)
+if avahi_dep[0].found() and avahi_dep[1].found() and has_private and avahi_daemon.found()
+	test('dns-sd', unshare,
+		args: [private_args, python, files('support/with_system_bus.py'),
+			run_gconf, gconfd, gconftool, python, files('check_dns_sd.py')],
+		env: {
+			'AVAHI_DAEMON': avahi_daemon.full_path(),
+			'GNOME_VFS_MODULE_PATH': meson.project_build_root() / 'modules',
+			'GNOME_VFS_MODULE_CONFIG_PATH': meson.project_source_root() / 'modules',
+			'TEST_DNS_SD': test_programs['dns-sd'].full_path(),
+			'VFS_PROGRAMS': meson.project_build_root() / 'programs',
+		},
+		depends: [modules, vfs_programs, test_programs['dns-sd']],
+		timeout: 120,
 	)
 endif
 

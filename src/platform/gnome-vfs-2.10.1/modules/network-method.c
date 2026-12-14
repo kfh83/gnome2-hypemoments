@@ -35,6 +35,7 @@
 #include <libgnomevfs/gnome-vfs-module-shared.h>
 #include <libgnomevfs/gnome-vfs-module.h>
 #include <libgnomevfs/gnome-vfs-volume-monitor.h>
+#include <libgnomevfs/gnome-vfs-private-utils.h>
 #include <libgnomevfs/gnome-vfs-utils.h>
 #include <libgnomevfs/gnome-vfs-dns-sd.h>
 #include <libgnomevfs/gnome-vfs-monitor-private.h>
@@ -156,18 +157,11 @@ get_data_for_link (const char *uri,
 		   const char *display_name, 
 		   const char *icon)
 {
-	char *data;
-
-	data = g_strdup_printf ("[Desktop Entry]\n"
-				"Encoding=UTF-8\n"
-				"Name=%s\n"
-				"Type=FSDevice\n"
-				"Icon=%s\n"
-				"URL=%s\n",
-				display_name,
-				icon,
-				uri);
-	return data;
+	return _gnome_vfs_make_desktop_entry ("Name", display_name,
+					      "Type", "FSDevice",
+					      "Icon", icon,
+					      "URL", uri,
+					      NULL);
 }
 
 

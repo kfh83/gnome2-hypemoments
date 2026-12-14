@@ -38,6 +38,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
+#include <libgnomevfs/gnome-vfs-private-utils.h>
 #include <libgnomevfs/gnome-vfs.h>
 #include <libgnomevfs/gnome-vfs-mime.h>
 
@@ -1232,29 +1233,19 @@ auth_callback (const char *server_name, const char *share_name,
 }
 
 static char *
-get_workgroup_data (const char *display_name, const char *name)
+get_server_data (const char *display_name, const char *name, const char *icon)
 {
-	return g_strdup_printf ("[Desktop Entry]\n"
-			"Encoding=UTF-8\n"
-			"Name=%s\n"
-			"Type=Link\n"
-			"URL=smb://%s/\n"
-			"Icon=gnome-fs-network\n",
-			display_name, name);
-}
-                                                                                
-static char *
-get_computer_data (const char *display_name, const char *name)
-{
-	return g_strdup_printf ("[Desktop Entry]\n"
-			"Encoding=UTF-8\n"
-			"Name=%s\n"
-			"Type=Link\n"
-			"URL=smb://%s/\n"
-			"Icon=gnome-fs-server\n",
-			display_name, name);
-}
+	char *uri, *data;
 
+	uri = g_strdup_printf ("smb://%s/", name);
+	data = _gnome_vfs_make_desktop_entry ("Name", display_name,
+					      "Type", "Link",
+					      "URL", uri,
+					      "Icon", icon,
+					      NULL);
+	g_free (uri);
+	return data;
+}
 
 static gchar *
 get_base_from_uri (GnomeVFSURI const *uri)
@@ -1317,7 +1308,7 @@ do_open (GnomeVFSMethod *method,
 		handle->offset = 0;
 		unescaped_name = get_base_from_uri (uri);
 		name = gnome_vfs_uri_extract_short_path_name (uri);
-		handle->file_data = get_workgroup_data (unescaped_name, name);
+		handle->file_data = get_server_data (unescaped_name, name, "gnome-fs-network");
 		handle->file_size = strlen (handle->file_data);
 		g_free (unescaped_name);
 		g_free (name);
@@ -1336,7 +1327,7 @@ do_open (GnomeVFSMethod *method,
 		handle->offset = 0;
 		unescaped_name = get_base_from_uri (uri);
 		name = gnome_vfs_uri_extract_short_path_name (uri);
-		handle->file_data = get_computer_data (unescaped_name, name);
+		handle->file_data = get_server_data (unescaped_name, name, "gnome-fs-server");
 		handle->file_size = strlen (handle->file_data);
 		g_free (unescaped_name);
 		g_free (name);

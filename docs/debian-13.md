@@ -38,9 +38,8 @@ GNOME 2.10 components refer to these libraries, and Debian 13 has no development
 
 | Library          | Referred to by                                                      |
 |------------------|---------------------------------------------------------------------|
-| [!] FAM          | [!] gnome-vfs                                                       |
 | [!] HAL          | [!] gnome-utils, gnome-volume-manager and nautilus-cd-burner        |
-| Howl             | gnome-games, gnome-vfs and gnomemeeting                             |
+| [!] Howl         | [!] gnome-games and gnomemeeting                                    |
 | libgnomecups     | libgnomeprint                                                       |
 | PWLib, OpenH323  | gnomemeeting                                                        |
 | libcroco         | librsvg                                                             |

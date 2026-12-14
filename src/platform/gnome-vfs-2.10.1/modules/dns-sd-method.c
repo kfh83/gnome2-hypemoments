@@ -26,23 +26,16 @@
 
 #include <stdlib.h>
 #include <string.h>
-#include <time.h>
-#include <sys/time.h>
-
-#ifdef HAVE_HOWL
-/* Need to work around howl exporting its config file... */
-#undef PACKAGE
-#undef VERSION
-#include <howl.h>
-#endif
 
 #include <libgnomevfs/gnome-vfs-ops.h>
 #include <libgnomevfs/gnome-vfs-directory.h>
 #include <libgnomevfs/gnome-vfs-i18n.h>
 #include <libgnomevfs/gnome-vfs-module-shared.h>
 #include <libgnomevfs/gnome-vfs-module.h>
+#include <libgnomevfs/gnome-vfs-private-utils.h>
 #include <libgnomevfs/gnome-vfs-utils.h>
 #include <libgnomevfs/gnome-vfs-dns-sd.h>
+#include <libgnomevfs/gnome-vfs-dns-sd-local.h>
 #include <libgnomevfs/gnome-vfs-monitor-private.h>
 
 #define BROWSE_TIMEOUT_MSEC 5000
@@ -53,19 +46,16 @@ static struct {
 	char *type;
 	char *method;
 	char *icon;
-	gpointer handle;
 } dns_sd_types[] = {
-	{"_ftp._tcp", "ftp", "gnome-fs-ftp", NULL},
-	{"_webdav._tcp", "dav", "gnome-fs-share", NULL},
-	{"_sftp-ssh._tcp", "sftp", "gnome-fs-ssh", NULL},
+	{"_ftp._tcp", "ftp", "gnome-fs-ftp"},
+	{"_webdav._tcp", "dav", "gnome-fs-share"},
+	{"_sftp-ssh._tcp", "sftp", "gnome-fs-ssh"},
 };
 
-#ifdef HAVE_HOWL
 G_LOCK_DEFINE_STATIC (local);
 static gboolean started_local = FALSE;
 static GList *local_files = NULL;
 static GList *local_monitors = NULL;
-#endif /* HAVE_HOWL */
 
 typedef struct {
 	char *data;
@@ -98,18 +88,11 @@ get_data_for_link (const char *uri,
 		   const char *display_name, 
 		   const char *icon)
 {
-	char *data;
-
-	data = g_strdup_printf ("[Desktop Entry]\n"
-				"Encoding=UTF-8\n"
-				"Name=%s\n"
-				"Type=FSDevice\n"
-				"Icon=%s\n"
-				"URL=%s\n",
-				display_name,
-				icon,
-				uri);
-	return data;
+	return _gnome_vfs_make_desktop_entry ("Name", display_name,
+					      "Type", "FSDevice",
+					      "Icon", icon,
+					      "URL", uri,
+					      NULL);
 }
 
 static gboolean
@@ -215,8 +198,6 @@ encode_filename (const char *service,
 	return g_string_free (string, FALSE);
 }
 
-#ifdef HAVE_HOWL
-
 static void
 call_monitors (gboolean add, char *filename)
 {
@@ -241,32 +222,12 @@ call_monitors (gboolean add, char *filename)
 
 
 static void
-local_browse (gboolean add,
-	      const char *name,
-	      const char *type_in,
-	      const char *domain_in)
+local_browse (gboolean add, const GnomeVFSDNSSDService *service)
 {
 	char *filename;
 	GList *l;
-	char *type;
-	char *domain;
-	int len;
 
-	/* We don't want last dots in the domain or type */
-	type = g_strdup (type_in);
-	domain = g_strdup (domain_in);
-	len = strlen (type);
-	if (len > 0 && type[len-1] == '.')
-		type[len-1] = 0;
-	len = strlen (domain);
-	if (len > 0 && domain[len-1] == '.')
-		domain[len-1] = 0;
-	
-	filename = encode_filename (name, type, domain);
-	g_free (type);
-	g_free (domain);
-	if (filename == NULL)
-		return;
+	filename = encode_filename (service->name, service->type, service->domain);
 	
 	for (l = local_files; l != NULL; l = l->next) {
 		if (strcmp (l->data, filename) == 0) {
@@ -290,24 +251,6 @@ local_browse (gboolean add,
 	}
 }
 
-static sw_result
-local_browse_callback_sync (sw_discovery                 discovery,
-			    sw_discovery_oid             id,
-			    sw_discovery_browse_status   status,
-			    sw_uint32			 interface_index,
-			    sw_const_string              name,
-			    sw_const_string              type,
-			    sw_const_string              domain,
-			    sw_opaque                    extra)
-{
-	if (status == SW_DISCOVERY_BROWSE_ADD_SERVICE)
-		local_browse (TRUE, name, type, domain);
-	else if (status == SW_DISCOVERY_BROWSE_REMOVE_SERVICE)
-		local_browse (FALSE, name, type, domain);
-
-	return SW_OKAY;
-}
-			    
 static void
 local_browse_callback (GnomeVFSDNSSDBrowseHandle *handle,
 		       GnomeVFSDNSSDServiceStatus status,
@@ -316,8 +259,7 @@ local_browse_callback (GnomeVFSDNSSDBrowseHandle *handle,
 {
 	G_LOCK (local);
 
-	local_browse (status == GNOME_VFS_DNS_SD_SERVICE_ADDED,
-		      service->name, service->type, service->domain);
+	local_browse (status == GNOME_VFS_DNS_SD_SERVICE_ADDED, service);
 	
 	G_UNLOCK (local);
 }
@@ -325,83 +267,30 @@ local_browse_callback (GnomeVFSDNSSDBrowseHandle *handle,
 static void
 init_local (void)
 {
-	int i;
-	GnomeVFSResult res;
-	
-	if (!started_local) {
-		sw_discovery session;
-		sw_salt salt;
-		sw_ulong timeout;
-		struct timeval end_tv, tv;
-		sw_discovery_oid *sync_handles;
-		int timeout_msec;
-		sw_result swres;
-		
-		started_local = TRUE;
-		
-		for (i = 0; i < G_N_ELEMENTS (dns_sd_types); i++) {
-			GnomeVFSDNSSDBrowseHandle *handle;
-			res = gnome_vfs_dns_sd_browse (&handle,
-						       "local",
-						       dns_sd_types[i].type,
-						       local_browse_callback,
-						       NULL, NULL);
-			if (res == GNOME_VFS_OK) {
-				dns_sd_types[i].handle = handle;
-			}
-		}
+	const char *types[G_N_ELEMENTS (dns_sd_types)];
+	GnomeVFSDNSSDBrowseHandle *handle;
+	GnomeVFSDNSSDService *services;
+	int n_services, j;
+	gsize i;
 
-		if ((swres = sw_discovery_init (&session)) != SW_OKAY) {
-			g_warning ("dns-sd: howl init failed: %d\n", (int)swres);
-			return;
-		}
+	if (started_local)
+		return;
+	started_local = TRUE;
 
-		if (sw_discovery_salt (session, &salt) != SW_OKAY) {
-			g_warning ("dns-sd: couldn't get salt\n");
-			sw_discovery_fina (session);
-			return;
-		}
-
-		sync_handles = g_new0 (sw_discovery_oid, G_N_ELEMENTS (dns_sd_types));
-
-		for (i = 0; i < G_N_ELEMENTS (dns_sd_types); i++) {
-			sw_discovery_browse (session,
-					     0, 
-					     dns_sd_types[i].type, "local",
-					     local_browse_callback_sync,
-					     NULL,
-					     &(sync_handles[i]));
-		}
-		
-		gettimeofday (&end_tv, NULL);
-		tv = end_tv;
-
-		timeout_msec = LOCAL_SYNC_BROWSE_DELAY_MSEC;
-		
-		end_tv.tv_sec += timeout_msec / 1000;
-		end_tv.tv_usec += (timeout_msec % 1000) * 1000;
-		end_tv.tv_sec += end_tv.tv_usec / 1000000;
-		end_tv.tv_usec %= 1000000;
-		
-		do {
-			timeout = timeout_msec;
-			sw_salt_step (salt, &timeout);
-
-			gettimeofday (&tv, NULL);
-			timeout_msec = (end_tv.tv_sec - tv.tv_sec) * 1000 + 
-				(end_tv.tv_usec - tv.tv_usec) / 1000;
-		} while (timeout_msec > 0);
-		
-		for (i = 0; i < G_N_ELEMENTS (dns_sd_types); i++) {
-			if (sync_handles[i] != 0) {
-				sw_discovery_cancel (session, sync_handles[i]);
-			}
-		}
-					  
-		sw_discovery_fina (session);
+	for (i = 0; i < G_N_ELEMENTS (dns_sd_types); i++) {
+		types[i] = dns_sd_types[i].type;
+		/* These run as long as the program does. */
+		gnome_vfs_dns_sd_browse (&handle, "local", types[i],
+					 local_browse_callback, NULL, NULL);
 	}
+
+	/* The first listing already has the services that answer at once. */
+	_gnome_vfs_dns_sd_local_browse_sync (types, G_N_ELEMENTS (types), LOCAL_SYNC_BROWSE_DELAY_MSEC,
+					     &n_services, &services);
+	for (j = 0; j < n_services; j++)
+		local_browse (TRUE, &services[j]);
+	gnome_vfs_dns_sd_service_list_free (services, n_services);
 }
-#endif /* HAVE_HOWL */
 
 
 
@@ -506,11 +395,13 @@ do_open (GnomeVFSMethod *method,
 				    user_and_pwd?user_and_pwd:"",
 				    host, port, path);
 	g_free (user_and_pwd);
+	g_free (host);
 
 	/* TODO: Escape / in name */
 	data = get_data_for_link (link_uri,
 				  name,
 				  dns_sd_types[i].icon);
+	g_free (link_uri);
 	g_free (name);
 	if (text)
 		g_hash_table_destroy (text);
@@ -692,7 +583,6 @@ directory_handle_add_filename (DirectoryHandle *dir_handle, char *file)
 	}
 }
 
-#ifdef HAVE_HOWL
 static void
 directory_handle_add_filenames (DirectoryHandle *dir_handle, GList *files)
 {
@@ -700,8 +590,7 @@ directory_handle_add_filenames (DirectoryHandle *dir_handle, GList *files)
 		directory_handle_add_filename (dir_handle, files->data);
 		files = files->next;
 	}
-} 
-#endif
+}
 
 static GnomeVFSResult
 do_open_directory (GnomeVFSMethod *method,
@@ -731,14 +620,12 @@ do_open_directory (GnomeVFSMethod *method,
 	dir_handle = directory_handle_new (options);
 	
 	if (strcmp (domain, "local") == 0) {
-#ifdef HAVE_HOWL
 		G_LOCK (local);
 		init_local ();
 
 		directory_handle_add_filenames (dir_handle, local_files);
 		
 		G_UNLOCK (local);
-#endif /* HAVE_HOWL */
 	} else 	{
 		for (i=0; i < G_N_ELEMENTS (dns_sd_types); i++) {
 			int n_services;
@@ -1005,7 +892,6 @@ do_monitor_add (GnomeVFSMethod *method,
 		return GNOME_VFS_ERROR_NOT_SUPPORTED;
 	}
 	
-#ifdef HAVE_HOWL
 	if (strcmp (uri->text, "") == 0 ||
 	    strcmp (uri->text, "/") == 0) {
 		int *handle;
@@ -1022,16 +908,15 @@ do_monitor_add (GnomeVFSMethod *method,
 		*method_handle_return = (GnomeVFSMethodHandle *)handle;
 
 		return GNOME_VFS_OK;
-	} else 
-#endif /* HAVE_HOWL */
-		return GNOME_VFS_ERROR_NOT_SUPPORTED;
+	}
+
+	return GNOME_VFS_ERROR_NOT_SUPPORTED;
 }
 
 static GnomeVFSResult
 do_monitor_cancel (GnomeVFSMethod *method,
 		   GnomeVFSMethodHandle *method_handle)
 {
-#ifdef HAVE_HOWL
 	G_LOCK (local);
 	
 	local_monitors = g_list_remove (local_monitors, method_handle);
@@ -1040,9 +925,6 @@ do_monitor_cancel (GnomeVFSMethod *method,
 	G_UNLOCK (local);
 
 	return GNOME_VFS_OK;
-#else
-	return GNOME_VFS_ERROR_NOT_SUPPORTED;
-#endif /* HAVE_HOWL */
 }
 
 

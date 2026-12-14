@@ -31,6 +31,7 @@
 #include <libgnomevfs/gnome-vfs-module-shared.h>
 #include <libgnomevfs/gnome-vfs-module.h>
 #include <libgnomevfs/gnome-vfs-volume-monitor.h>
+#include <libgnomevfs/gnome-vfs-private-utils.h>
 #include <libgnomevfs/gnome-vfs-utils.h>
 #include <libgnomevfs/gnome-vfs-monitor-private.h>
 
@@ -458,21 +459,19 @@ get_data_for_volume (GnomeVFSVolume *volume)
 	char *name;
 	char *icon;
 	char *data;
+	char *id;
 
 	uri = gnome_vfs_volume_get_activation_uri (volume);
 	name = gnome_vfs_volume_get_display_name (volume);
 	icon = gnome_vfs_volume_get_icon (volume);
-	data = g_strdup_printf ("[Desktop Entry]\n"
-				"Encoding=UTF-8\n"
-				"Name=%s\n"
-				"Type=FSDevice\n"
-				"Icon=%s\n"
-				"URL=%s\n"
-				"X-Gnome-Volume=%ld",
-				name,
-				icon,
-				uri,
-				gnome_vfs_volume_get_id (volume));
+	id = g_strdup_printf ("%ld", gnome_vfs_volume_get_id (volume));
+	data = _gnome_vfs_make_desktop_entry ("Name", name,
+					      "Type", "FSDevice",
+					      "Icon", icon,
+					      "URL", uri,
+					      "X-Gnome-Volume", id,
+					      NULL);
+	g_free (id);
 
 	g_free (uri);
 	g_free (name);
@@ -488,6 +487,7 @@ get_data_for_drive (GnomeVFSDrive *drive)
 	char *name;
 	char *icon;
 	char *data;
+	char *id;
 	char *tmp1, *tmp2;
 	GList *volume_list;
 
@@ -513,17 +513,14 @@ get_data_for_drive (GnomeVFSDrive *drive)
 		name = gnome_vfs_drive_get_display_name (drive);
 		icon = gnome_vfs_drive_get_icon (drive);
 	}
-	data = g_strdup_printf ("[Desktop Entry]\n"
-				"Encoding=UTF-8\n"
-				"Name=%s\n"
-				"Type=FSDevice\n"
-				"Icon=%s\n"
-				"URL=%s\n"
-				"X-Gnome-Drive=%ld",
-				name,
-				icon,
-				uri != NULL ? uri : "",
-				gnome_vfs_drive_get_id (drive));
+	id = g_strdup_printf ("%ld", gnome_vfs_drive_get_id (drive));
+	data = _gnome_vfs_make_desktop_entry ("Name", name,
+					      "Type", "FSDevice",
+					      "Icon", icon,
+					      "URL", uri != NULL ? uri : "",
+					      "X-Gnome-Drive", id,
+					      NULL);
+	g_free (id);
 	g_free (uri);
 	g_free (name);
 	g_free (icon);
@@ -536,13 +533,11 @@ get_data_for_network (void)
 {
 	char *data;
 
-	data = g_strdup_printf ("[Desktop Entry]\n"
-				"Encoding=UTF-8\n"
-				"Name=%s\n"
-				"Type=Link\n"
-				"Icon=gnome-fs-network\n"
-				"URL=network://\n",
-				_("Network"));
+	data = _gnome_vfs_make_desktop_entry ("Name", _("Network"),
+					      "Type", "Link",
+					      "Icon", "gnome-fs-network",
+					      "URL", "network://",
+					      NULL);
 
 	return data;
 }
@@ -554,14 +549,11 @@ get_data_for_home (void)
 	char *uri;
 
 	uri = gnome_vfs_get_uri_from_local_path (g_get_home_dir ());
-	data = g_strdup_printf ("[Desktop Entry]\n"
-				"Encoding=UTF-8\n"
-				"Name=%s\n"
-				"Type=Link\n"
-				"Icon=gnome-fs-home\n"
-				"URL=%s\n",
-				_("Home"),
-				uri);
+	data = _gnome_vfs_make_desktop_entry ("Name", _("Home"),
+					      "Type", "Link",
+					      "Icon", "gnome-fs-home",
+					      "URL", uri,
+					      NULL);
 	g_free (uri);
 
 	return data;
@@ -572,13 +564,11 @@ get_data_for_root (void)
 {
 	char *data;
 
-	data = g_strdup_printf ("[Desktop Entry]\n"
-				"Encoding=UTF-8\n"
-				"Name=%s\n"
-				"Type=Link\n"
-				"Icon=gnome-dev-harddisk\n"
-				"URL=file:///\n",
-				_("Filesystem"));
+	data = _gnome_vfs_make_desktop_entry ("Name", _("Filesystem"),
+					      "Type", "Link",
+					      "Icon", "gnome-dev-harddisk",
+					      "URL", "file:///",
+					      NULL);
 
 	return data;
 }

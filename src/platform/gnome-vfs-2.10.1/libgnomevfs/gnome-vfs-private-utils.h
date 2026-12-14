@@ -93,6 +93,8 @@ gboolean       _gnome_vfs_set_fd_flags                    (int           fd,
 gboolean       _gnome_vfs_clear_fd_flags                  (int           fd,
                                                            int           flags);
 
+char *_gnome_vfs_make_desktop_entry (const char *key, ...) G_GNUC_NULL_TERMINATED;
+
 /* This is private for the moment, due to API freeze */
 GnomeVFSResult gnome_vfs_forget_cache (GnomeVFSHandle *handle,
 				       GnomeVFSFileOffset offset,

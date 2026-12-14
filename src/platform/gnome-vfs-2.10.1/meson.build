@@ -61,12 +61,17 @@ cdda_dep = [
 orbit_idl = find_program('orbit-idl-2')
 intltool_merge = find_program('intltool-merge')
 udisks2_dep = dependency('udisks2', required: get_option('udisks2'))
+avahi_dep = [
+	dependency('avahi-client', required: get_option('avahi')),
+	dependency('avahi-glib', required: get_option('avahi')),
+]
 ssh = find_program('ssh', required: false)
 
 config = configuration_data()
 config.set('ENABLE_NLS', true)
 config.set('ENABLE_IPV6', get_option('ipv6') ? 1 : false)
 config.set('HAVE_OPENSSL', openssl_dep.found() ? 1 : false)
+config.set('HAVE_AVAHI', avahi_dep[0].found() and avahi_dep[1].found() ? 1 : false)
 config.set('HAVE_UDISKS2', udisks2_dep.found() ? 1 : false)
 config.set('HAVE_LIBXML', true)
 config.set('USE_DAV_LOCKS', true)

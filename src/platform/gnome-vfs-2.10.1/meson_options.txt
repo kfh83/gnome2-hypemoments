@@ -1,3 +1,4 @@
+option('avahi', type: 'feature', value: 'enabled', description: 'Services on the local network')
 option('openssl', type: 'feature', value: 'enabled', description: 'Encrypted connections, which https and davs need')
 option('gssapi', type: 'feature', value: 'enabled', description: 'Kerberos authentication for FTP and HTTP')
 option('samba', type: 'feature', value: 'enabled', description: 'Windows shares')

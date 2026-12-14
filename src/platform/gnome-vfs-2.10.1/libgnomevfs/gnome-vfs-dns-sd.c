@@ -33,15 +33,9 @@
 #include <resolv.h>
 #include <string.h>
 #include "gnome-vfs-dns-sd.h"
+#include "gnome-vfs-dns-sd-local.h"
 #include <gconf/gconf-client.h>
 #include <unistd.h>
-
-#ifdef HAVE_HOWL
-/* Need to work around howl exporting its config file... */
-#undef PACKAGE
-#undef VERSION
-#include <howl.h>
-#endif
 
 #define PATH_GCONF_GNOME_VFS_DNS_SD "/system/dns_sd"
 #define PATH_GCONF_GNOME_VFS_DNS_SD_EXTRA_DOMAINS "/system/dns_sd/extra_domains"
@@ -101,13 +95,13 @@ gnome_vfs_dns_sd_service_status_get_type (void)
 }
 
 static GHashTable *
-decode_txt_record (unsigned char *raw_txt,
+decode_txt_record (const unsigned char *raw_txt,
 		   int raw_txt_len)
 {
 	GHashTable *hash;
 	int i;
 	int len;
-	unsigned char *key, *value, *end;
+	const unsigned char *key, *value, *end;
 	char *key_dup, *value_dup;
 
 	if (raw_txt == NULL)
@@ -442,8 +436,6 @@ unicast_browse_sync (const char *domain, const char *type,
 	GnomeVFSDNSSDService *service;
 	int res;
 
-	array = NULL;
-	
 	res = res_init ();
 	if (res != 0) {
 		return GNOME_VFS_ERROR_INTERNAL;
@@ -459,6 +451,8 @@ unicast_browse_sync (const char *domain, const char *type,
 		return GNOME_VFS_ERROR_GENERIC;
 	}
   
+	array = g_array_new (FALSE, FALSE, sizeof (GnomeVFSDNSSDService));
+
 	/* Parse out query */
 	p = reply;
 	
@@ -489,8 +483,6 @@ unicast_browse_sync (const char *domain, const char *type,
 			goto error;
 		p += len;
 	}
-
-	array = g_array_new (FALSE, FALSE, sizeof (GnomeVFSDNSSDService));
 
 	for (i = 0; i < header.ancount; i++) {
 		len = parse_rr (reply, reply_len, p, &rr);
@@ -720,62 +712,6 @@ unicast_resolve_sync (const char *name,
 }
 
 
-/* multicast DNS functions */
-
-#ifdef HAVE_HOWL
-
-static gboolean
-howl_input (GIOChannel  *io_channel,
-	    GIOCondition cond,
-	    gpointer     callback_data)
-{
-	sw_discovery session;
-	sw_salt salt;
-	session = callback_data;
-
-	if (sw_discovery_salt (session, &salt) == SW_OKAY) {
-		sw_salt_lock (salt);
-		sw_discovery_read_socket (session);
-		sw_salt_unlock (salt);
-	}
-	return TRUE;
-}
-
-
-static void
-set_up_howl_session (sw_discovery session)
-{
-	int fd;
-	GIOChannel *channel;
-
-	fd = sw_discovery_socket (session);
-
-	channel = g_io_channel_unix_new (fd);
-	g_io_add_watch (channel,
-			G_IO_IN,
-			howl_input, session);
-	g_io_channel_unref (channel);
-}
-
-static sw_discovery
-get_global_howl_session (void) {
-	static sw_discovery global_session = NULL;
-	static gboolean initialized = FALSE;
-
-	if (!initialized) {
-		if (sw_discovery_init (&global_session) != SW_OKAY) {
-			g_warning ("get_global_howl_session - howl init failed\n");
-			return NULL;
-		}
-		set_up_howl_session (global_session);
-		initialized = TRUE;
-	}
-
-	return global_session;
-}
-
-#endif /* HAVE_HOWL */
-
 struct GnomeVFSDNSSDBrowseHandle {
 	char *domain;
 	char *type;
@@ -783,14 +719,9 @@ struct GnomeVFSDNSSDBrowseHandle {
 	gpointer callback_data;
 	GDestroyNotify callback_data_destroy_func;
 
-	gboolean is_local;
+	GnomeVFSLocalBrowse *local; /* NULL for unicast */
+
 	gboolean cancelled;
-
-	/* multicast: */
-
-#ifdef HAVE_HOWL
-	sw_discovery_oid howl_id;
-#endif
 	
 	/* unicast data: */
 	int n_services;
@@ -864,111 +795,13 @@ unicast_browse_thread (gpointer data)
 	return NULL;
 }
 
-#ifdef HAVE_HOWL
-
-struct howl_browse_idle_data {
-	GnomeVFSDNSSDBrowseHandle *handle;
-	GnomeVFSDNSSDServiceStatus status;
-	GnomeVFSDNSSDService service;
-	
-};
-
-
-static gboolean
-howl_browse_idle (gpointer data)
-{
-	struct howl_browse_idle_data *idle_data;
-	GnomeVFSDNSSDBrowseHandle *handle;
-
-	idle_data = data;
-	handle = idle_data->handle;
-
-	if (handle->cancelled)
-		return FALSE;
-
-	handle->callback (handle,
-			  idle_data->status,
-			  &idle_data->service,
-			  handle->callback_data);
-	
-	return FALSE;
-}
-
 static void
-browse_idle_data_free (struct howl_browse_idle_data *idle_data)
+local_browse_callback (GnomeVFSDNSSDServiceStatus status, const GnomeVFSDNSSDService *service, gpointer data)
 {
-	g_free (idle_data->service.name);
-	g_free (idle_data->service.type);
-	g_free (idle_data->service.domain);
-	g_free (idle_data);
+	GnomeVFSDNSSDBrowseHandle *handle = data;
+
+	handle->callback (handle, status, service, handle->callback_data);
 }
-
-static gboolean
-free_browse_handle_idle (gpointer data)
-{
-	free_browse_handle (data);
-	return FALSE;
-}
-
-static sw_result
-howl_browse_reply (sw_discovery                 discovery,
-		   sw_discovery_oid             oid,
-		   sw_discovery_browse_status   status,
-		   sw_uint32			interface_index,
-		   sw_const_string              name,
-		   sw_const_string              type,
-		   sw_const_string              domain,
-		   sw_opaque                    extra)
-{
-	GnomeVFSDNSSDBrowseHandle *handle;
-	struct howl_browse_idle_data *idle_data;
-	int len;
-
-	handle = extra;
-	
-	if (status == SW_DISCOVERY_BROWSE_RELEASE) {
-		/* free in an idle to make sure the other idles are done,
-		   and to give sane environment for destroy callback */
-		g_idle_add (free_browse_handle_idle, handle);
-		return SW_OKAY;
-	}
-	
-	if (handle->cancelled)
-		return SW_OKAY;
-
-	idle_data = g_new (struct howl_browse_idle_data, 1);
-	idle_data->handle = handle;
-	
-	if (status == SW_DISCOVERY_BROWSE_ADD_SERVICE) {
-		idle_data->status = GNOME_VFS_DNS_SD_SERVICE_ADDED;
-	} else if (status == SW_DISCOVERY_BROWSE_REMOVE_SERVICE) {
-		idle_data->status = GNOME_VFS_DNS_SD_SERVICE_REMOVED;
-	} else {
-		g_warning ("Unknown browse status\n");
-		g_free (idle_data);
-		return SW_OKAY;
-	}
-	
-	idle_data->service.name = g_strdup (name);
-	idle_data->service.type = g_strdup (type);
-	idle_data->service.domain = g_strdup (domain);
-
-	/* We don't want last dots in the domain or type */
-	len = strlen (idle_data->service.type);
-	if (len > 0 && idle_data->service.type[len-1] == '.')
-		idle_data->service.type[len-1] = 0;
-	len = strlen (idle_data->service.domain);
-	if (len > 0 && idle_data->service.domain[len-1] == '.')
-		idle_data->service.domain[len-1] = 0;
-	
-	g_idle_add_full (G_PRIORITY_DEFAULT_IDLE,
-			 howl_browse_idle,
-			 idle_data,
-			 (GDestroyNotify) browse_idle_data_free);
-	return SW_OKAY;
-}
-
-#endif /* HAVE_HOWL */
 
 /**
  * gnome_vfs_dns_sd_browse:
@@ -1012,35 +845,17 @@ gnome_vfs_dns_sd_browse (GnomeVFSDNSSDBrowseHandle **handle_out,
 	handle->callback_data_destroy_func = callback_data_destroy_func;
 	
 	if (strcmp (domain, "local") == 0) {
-#ifdef HAVE_HOWL
-		sw_result res;
-		sw_discovery session;
-		
-		handle->is_local = TRUE;
-
-		session = get_global_howl_session ();
-		if (session) {
-			res = sw_discovery_browse (session,
-						   0, 
-						   type, domain,
-						   howl_browse_reply,
-						   handle,
-						   &handle->howl_id);
-			
-			if (res == SW_OKAY) {
-				*handle_out = handle;
-				return GNOME_VFS_OK;
-			}
+		handle->local = _gnome_vfs_dns_sd_local_browse (type, local_browse_callback, handle,
+								(GDestroyNotify) G_CALLBACK (free_browse_handle));
+		if (handle->local == NULL) {
+			free_browse_handle (handle);
+			return GNOME_VFS_ERROR_NOT_SUPPORTED;
 		}
-		return GNOME_VFS_ERROR_GENERIC;
-#else
-		free_browse_handle (handle);
-		return GNOME_VFS_ERROR_NOT_SUPPORTED;
-#endif
+		*handle_out = handle;
+		return GNOME_VFS_OK;
 	} else {
 		GThread *thread;
 
-		handle->is_local = FALSE;
 		/* Set first, because the thread can finish and free the handle at once. */
 		*handle_out = handle;
 		thread = g_thread_try_new ("dns-sd-browse", unicast_browse_thread, handle, NULL);
@@ -1067,11 +882,8 @@ gnome_vfs_dns_sd_browse (GnomeVFSDNSSDBrowseHandle **handle_out,
 GnomeVFSResult
 gnome_vfs_dns_sd_stop_browse (GnomeVFSDNSSDBrowseHandle *handle)
 {
-	if (handle->is_local) {
-#ifdef HAVE_HOWL
-		handle->cancelled = TRUE;
-		sw_discovery_cancel (get_global_howl_session (), handle->howl_id);
-#endif
+	if (handle->local != NULL) {
+		_gnome_vfs_dns_sd_local_stop_browse (handle->local);
 		return GNOME_VFS_OK;
 	} else {
 		if (handle->finished)
@@ -1090,23 +902,16 @@ struct GnomeVFSDNSSDResolveHandle {
 	gpointer callback_data;
 	GDestroyNotify callback_data_destroy_func;
 
-	gboolean is_local;
+	GnomeVFSLocalResolve *local; /* NULL for unicast */
 
 	char *host;
 	int port;
 	char *text;
 	int text_len;
 	
-	/* multicast: */
-#ifdef HAVE_HOWL
-	sw_discovery_oid howl_id;
-	guint timeout_tag;
-#endif
-	
 	/* unicast data: */
 	gboolean cancelled;
 	GnomeVFSResult res;
-	guint idle_tag;
 };
 
 
@@ -1180,104 +985,20 @@ unicast_resolve_thread (gpointer data)
 }
 
 
-#ifdef HAVE_HOWL
-static gboolean
-howl_resolve_idle (gpointer data)
+static void
+local_resolve_callback (GnomeVFSResult result, const char *host, int port,
+			const char *text, int text_len, gpointer data)
 {
-	GnomeVFSDNSSDResolveHandle *handle;
-	GnomeVFSDNSSDService service;
-	
-	handle = data;
+	GnomeVFSDNSSDResolveHandle *handle = data;
+	GnomeVFSDNSSDService service = { handle->name, handle->type, handle->domain };
+	GHashTable *hash;
 
-	service.name = handle->name;
-	service.type = handle->type;
-	service.domain = handle->domain;
-
-	handle->callback (handle,
-			  GNOME_VFS_OK,
-			  &service,
-			  handle->host,
-			  handle->port,
-			  NULL,
-			  handle->text_len,
-			  handle->text,
-			  handle->callback_data);
-
-	free_resolve_handle (handle);
-	
-	return FALSE;
+	hash = decode_txt_record ((const unsigned char *) text, text_len);
+	handle->callback (handle, result, result == GNOME_VFS_OK ? &service : NULL,
+			  host, port, hash, text_len, text, handle->callback_data);
+	if (hash != NULL)
+		g_hash_table_destroy (hash);
 }
-
-
-
-static sw_result
-howl_resolve_reply (sw_discovery                   discovery,
-		    sw_discovery_oid               id,
-		    sw_uint32 			   interface_index,
-		    sw_const_string                name,
-		    sw_const_string                type,
-		    sw_const_string                domain,
-		    sw_ipv4_address                address,
-		    sw_port                        port,
-		    sw_octets                      text_record,
-		    sw_ulong                       text_record_len,
-		    sw_opaque                      extra)
-{
-	GnomeVFSDNSSDResolveHandle *handle;
-
-	handle = extra;
-
-	g_assert (handle->idle_tag == 0);
-
-	handle->host = g_malloc (16);
-	sw_ipv4_address_name (address, handle->host, 16);
-	handle->port = port;
-	handle->text = g_memdup2 (text_record, text_record_len);
-	handle->text_len = text_record_len;
-
-	/* We want no more replies */
-	sw_discovery_cancel (get_global_howl_session (),
-			     handle->howl_id);
-	g_source_remove (handle->timeout_tag);
-	
-	handle->idle_tag = g_idle_add_full (G_PRIORITY_DEFAULT_IDLE,
-					    howl_resolve_idle,
-					    handle,
-					    (GDestroyNotify) NULL);
-	return SW_OKAY;
-}
-
-static gboolean
-howl_resolve_timeout (gpointer data)
-{
-	GnomeVFSDNSSDResolveHandle *handle;
-	
-	handle = data;
-
-	handle->callback (handle,
-			  GNOME_VFS_ERROR_HOST_NOT_FOUND,
-			  NULL,
-			  NULL, 0,
-			  NULL, 0, NULL,
-			  handle->callback_data);
-
-	if (handle->idle_tag) {
-		/* We already resolved, but the idle hasn't run yet */
-		g_source_remove (handle->idle_tag);
-	} else {
-		/* TODO: We shouldn't get any callbacks after stopping,
-		   but there is a bug in howl 0.9.5 where it can still
-		   happen */
-		sw_discovery_cancel (get_global_howl_session (),
-				     handle->howl_id);
-	}
-	
-	free_resolve_handle (handle);
-	
-	return FALSE;
-}
-
-#endif
 
 /**
  * gnome_vfs_dns_sd_resolve:
@@ -1326,41 +1047,17 @@ gnome_vfs_dns_sd_resolve (GnomeVFSDNSSDResolveHandle **handle_out,
 	handle->callback_data_destroy_func = callback_data_destroy_func;
 	
 	if (strcmp (domain, "local") == 0) {
-#ifdef HAVE_HOWL
-		sw_result res;
-		sw_discovery session;
-		
-		handle->is_local = TRUE;
-
-		session = get_global_howl_session ();
-		if (session) {
-			res = sw_discovery_resolve (session,
-						    0, 
-						    name,
-						    type,
-						    domain,
-						    howl_resolve_reply,
-						    handle,
-						    &handle->howl_id);
-			if (res == SW_OKAY) {
-				if (timeout != 0) {
-					handle->timeout_tag = g_timeout_add (timeout,
-									     howl_resolve_timeout,
-									     handle);
-				}
-				
-				*handle_out = handle;
-				return GNOME_VFS_OK;
-			}
+		handle->local = _gnome_vfs_dns_sd_local_resolve (name, type, timeout, local_resolve_callback, handle,
+								 (GDestroyNotify) G_CALLBACK (free_resolve_handle));
+		if (handle->local == NULL) {
+			free_resolve_handle (handle);
+			return GNOME_VFS_ERROR_NOT_SUPPORTED;
 		}
-		return GNOME_VFS_ERROR_GENERIC;
-#else
-		return GNOME_VFS_ERROR_NOT_SUPPORTED;
-#endif
+		*handle_out = handle;
+		return GNOME_VFS_OK;
 	} else {
 		GThread *thread;
 
-		handle->is_local = FALSE;
 		/* Set first, because the thread can finish and free the handle at once. */
 		*handle_out = handle;
 		thread = g_thread_try_new ("dns-sd-resolve", unicast_resolve_thread, handle, NULL);
@@ -1387,22 +1084,8 @@ gnome_vfs_dns_sd_resolve (GnomeVFSDNSSDResolveHandle **handle_out,
 GnomeVFSResult
 gnome_vfs_dns_sd_cancel_resolve (GnomeVFSDNSSDResolveHandle *handle)
 {
-	if (handle->is_local) {
-#ifdef HAVE_HOWL
-		g_source_remove (handle->timeout_tag);
-		if (handle->idle_tag) {
-			/* We already resolved, but the idle hasn't run yet */
-			g_source_remove (handle->idle_tag);
-		} else {
-			/* TODO: We shouldn't get any callbacks after stopping,
-			   but there is a bug in howl 0.9.5 where it can still
-			   happen */
-			sw_discovery_cancel (get_global_howl_session (),
-					     handle->howl_id);
-		}
-		free_resolve_handle (handle);
-		
-#endif
+	if (handle->local != NULL) {
+		_gnome_vfs_dns_sd_local_cancel_resolve (handle->local);
 		return GNOME_VFS_OK;
 	} else {
 		handle->cancelled = TRUE;
@@ -1410,94 +1093,6 @@ gnome_vfs_dns_sd_cancel_resolve (GnomeVFSDNSSDResolveHandle *handle)
 	}
 }
 
-
-#ifdef HAVE_HOWL
-static int
-find_existing_service (GArray *array,
-		       const char *name,
-		       const char *type,
-		       const char *domain)
-{
-	GnomeVFSDNSSDService *existing;
-	int i;
-	
-	for (i = 0; i < array->len; i++) {
-		existing = &g_array_index (array, GnomeVFSDNSSDService, i);
-		if (strcmp (existing->name, name) == 0 &&
-		    strcmp (existing->type, type) == 0 &&
-		    strcmp (existing->domain, domain) == 0) {
-			return i;
-		}
-	}
-	return -1;
-		    
-}
-
-
-static sw_result
-howl_browse_reply_sync (sw_discovery                  discovery,
-			sw_discovery_oid              id,
-			sw_discovery_browse_status    status,
-			sw_uint32		      interface_index,
-			sw_const_string               name,
-			sw_const_string               type,
-			sw_const_string               domain,
-			sw_opaque                     extra)
-{
-	GnomeVFSDNSSDService service, *existing;
-	GArray *array;
-	int i, len;
-	gboolean free_service;
-
-	array = extra;
-	
-	if (status == SW_DISCOVERY_BROWSE_RELEASE) {
-		/* free in an idle to make sure the other idles are done,
-		   and to give sane environment for destroy callback */
-		return SW_OKAY;
-	}
-
-	free_service = TRUE;
-	service.name = g_strdup (name);
-	service.type = g_strdup (type);
-	service.domain = g_strdup (domain);
-	
-	/* We don't want last dots in the domain or type */
-	len = strlen (service.type);
-	if (len > 0 && service.type[len-1] == '.')
-		service.type[len-1] = 0;
-	len = strlen (service.domain);
-	if (len > 0 && service.domain[len-1] == '.')
-		service.domain[len-1] = 0;
-	
-	if (status == SW_DISCOVERY_BROWSE_ADD_SERVICE) {
-		if (find_existing_service (array, service.name, service.type,
-					   service.domain) == -1) {
-			free_service = FALSE;
-			g_array_append_val (array, service);
-		} 
-	} else if (status == SW_DISCOVERY_BROWSE_REMOVE_SERVICE) {
-		i = find_existing_service (array, service.name, service.type,
-					   service.domain);
-		if (i != -1) {
-			existing = &g_array_index (array, GnomeVFSDNSSDService, i);
-			g_free (existing->name);
-			g_free (existing->type);
-			g_free (existing->domain);
-			g_array_remove_index (array, i);
-		}
-	} else {
-		g_warning ("Unknown browse status\n");
-	}
-	
-	if (free_service) {
-		g_free (service.name);
-		g_free (service.type);
-		g_free (service.domain);
-	}	
-	return SW_OKAY;
-}
-#endif /* HAVE_HOWL */
 
 /**
  * gnome_vfs_dns_sd_browse_sync:
@@ -1532,110 +1127,13 @@ gnome_vfs_dns_sd_browse_sync (const char *domain,
 	*services = NULL;
 	
 	if (strcmp (domain, "local") == 0) {
-#ifdef HAVE_HOWL
-		sw_discovery session;
-		sw_salt salt;
-		sw_result res;
-		sw_ulong timeout;
-		sw_discovery_oid browse_id;
-		struct timeval end_tv, tv;
-		GArray *array;
-
-		if (sw_discovery_init (&session) != SW_OKAY) {
-			g_warning ("gnome_vfs_dns_sd_browse_sync - howl init failed\n");
-			return GNOME_VFS_ERROR_GENERIC;
-		}
-
-		if (sw_discovery_salt (session, &salt) != SW_OKAY) {
-			g_warning ("gnome_vfs_dns_sd_browse_sync - couldn't get salt\n");
-			sw_discovery_fina (session);
-			return GNOME_VFS_ERROR_GENERIC;
-		}
-		
-		array = g_array_new (FALSE, FALSE, sizeof (GnomeVFSDNSSDService));
-		res = sw_discovery_browse (session,
-					   0,
-					   type, domain,
-					   howl_browse_reply_sync,
-					   array,
-					   &browse_id);
-		if (res != SW_OKAY) {
-			g_warning ("gnome_vfs_dns_sd_browse_sync - howl browse failed\n");
-			g_array_free (array, TRUE);
-			sw_discovery_fina (session);
-			return GNOME_VFS_ERROR_GENERIC;
-		}
-		
-		gettimeofday (&end_tv, NULL);
-		tv = end_tv;
-		
-		end_tv.tv_sec += timeout_msec / 1000;
-		end_tv.tv_usec += (timeout_msec % 1000) * 1000;
-		end_tv.tv_sec += end_tv.tv_usec / 1000000;
-		end_tv.tv_usec %= 1000000;
-		
-		do {
-			timeout = timeout_msec;
-			sw_salt_step (salt, &timeout);
-
-			gettimeofday (&tv, NULL);
-			timeout_msec = (end_tv.tv_sec - tv.tv_sec) * 1000 + 
-				(end_tv.tv_usec - tv.tv_usec) / 1000;
-		} while (timeout_msec > 0);
-		
-		sw_discovery_cancel (session, browse_id);
-					  
-		sw_discovery_fina (session);
-
-		*n_services = array->len;
-		*services = (GnomeVFSDNSSDService *)g_array_free (array, FALSE);
-		
-		return GNOME_VFS_OK;
-#else
-		return GNOME_VFS_ERROR_NOT_SUPPORTED;
-#endif
+		return _gnome_vfs_dns_sd_local_browse_sync (&type, 1, timeout_msec, n_services, services);
 	} else {
 		return unicast_browse_sync (domain, type,
 					    n_services,
 					    services);
 	}
 }
-
-#ifdef HAVE_HOWL
-struct sync_resolve_data {
-	gboolean got_data;
-	char *host;
-	int port;
-	char *text;
-	int text_len;
-};
-
-static sw_result
-howl_resolve_reply_sync (sw_discovery                   discovery,
-			 sw_discovery_oid               id,
-			 sw_uint32	                interface_index,
-			 sw_const_string                name,
-			 sw_const_string                type,
-			 sw_const_string                domain,
-			 sw_ipv4_address                address,
-			 sw_port                        port,
-			 sw_octets                      text_record,
-			 sw_ulong                       text_record_len,
-			 sw_opaque                      extra)
-{
-	struct sync_resolve_data *data;
-
-	data = extra;
-	data->got_data = TRUE;
-	data->host = g_malloc (16);
-	sw_ipv4_address_name (address, data->host, 16);
-	data->port = port;
-	data->text = g_memdup2 (text_record, text_record_len);
-	data->text_len = text_record_len;
-	
-	return SW_OKAY;
-}
-#endif
 
 /**
  * gnome_vfs_dns_sd_resolve_sync:
@@ -1674,97 +1172,29 @@ gnome_vfs_dns_sd_resolve_sync (const char *name,
 	GnomeVFSResult res;
 	
 	if (strcmp (domain, "local") == 0) {
-#ifdef HAVE_HOWL
-		sw_discovery session;
-		sw_salt salt;
-		sw_result res;
-		sw_ulong timeout;
-		sw_discovery_oid resolve_id;
-		struct timeval end_tv, tv;
-		struct sync_resolve_data resolve_data = {0};
-		
-		if (sw_discovery_init (&session) != SW_OKAY) {
-			g_warning ("gnome_vfs_dns_sd_resolve_sync - howl init failed\n");
-			return GNOME_VFS_ERROR_GENERIC;
-		}
-
-		if (sw_discovery_salt (session, &salt) != SW_OKAY) {
-			g_warning ("gnome_vfs_dns_sd_resolve_sync - couldn't get salt\n");
-			sw_discovery_fina (session);
-			return GNOME_VFS_ERROR_GENERIC;
-		}
-		
-		res = sw_discovery_resolve (session,
-					    0, 
-					    name, type, domain,
-					    howl_resolve_reply_sync,
-					    &resolve_data,
-					    &resolve_id);
-		if (res != SW_OKAY) {
-			g_warning ("gnome_vfs_dns_sd_resolve_sync - howl resolve failed\n");
-			sw_discovery_fina (session);
-			return GNOME_VFS_ERROR_GENERIC;
-		}
-		
-		gettimeofday (&end_tv, NULL);
-		tv = end_tv;
-		
-		end_tv.tv_sec += timeout_msec / 1000;
-		end_tv.tv_usec += (timeout_msec % 1000) * 1000;
-		end_tv.tv_sec += end_tv.tv_usec / 1000000;
-		end_tv.tv_usec %= 1000000;
-		
-		do {
-			timeout = timeout_msec;
-			sw_salt_step (salt, &timeout);
-
-			gettimeofday (&tv, NULL);
-			timeout_msec = (end_tv.tv_sec - tv.tv_sec) * 1000 + 
-				(end_tv.tv_usec - tv.tv_usec) / 1000;
-		} while (!resolve_data.got_data && timeout_msec > 0);
-		
-		sw_discovery_cancel (session, resolve_id);
-					  
-		sw_discovery_fina (session);
-
-		if (resolve_data.got_data) {
-			*host = resolve_data.host;
-			*port = resolve_data.port;
-			if (text != NULL)
-				*text = decode_txt_record (resolve_data.text, resolve_data.text_len);
-			if (text_raw_len_out != NULL && text_raw_out) {
-				*text_raw_len_out = resolve_data.text_len;
-				*text_raw_out = resolve_data.text;
-			} else {
-				g_free (resolve_data.text);
-			}
-			return GNOME_VFS_OK;
-		}
-		
-		return GNOME_VFS_ERROR_HOST_NOT_FOUND;
-#else
-		return GNOME_VFS_ERROR_NOT_SUPPORTED;
-#endif
+		res = _gnome_vfs_dns_sd_local_resolve_sync (name, type, timeout_msec,
+							    host, port,
+							    &text_raw, &text_raw_len);
 	} else {
 		res = unicast_resolve_sync (name, type, domain,
 					    host, port,
 					    &text_raw_len, &text_raw);
-
-		if (res == GNOME_VFS_OK) {
-			if (text != NULL) {
-				*text = decode_txt_record ((unsigned char *) text_raw, text_raw_len);
-			}
-			
-			if (text_raw_len_out != NULL) {
-				*text_raw_len_out = text_raw_len;
-				*text_raw_out = text_raw;
-			} else {
-				g_free (text_raw);
-			}
-		}
-
-		return res;
 	}
+
+	if (res == GNOME_VFS_OK) {
+		if (text != NULL) {
+			*text = decode_txt_record ((unsigned char *) text_raw, text_raw_len);
+		}
+		
+		if (text_raw_len_out != NULL) {
+			*text_raw_len_out = text_raw_len;
+			*text_raw_out = text_raw;
+		} else {
+			g_free (text_raw);
+		}
+	}
+
+	return res;
 }
 
 /**

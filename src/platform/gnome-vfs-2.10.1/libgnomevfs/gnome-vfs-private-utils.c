@@ -919,3 +919,30 @@ _gnome_vfs_clear_fd_flags (int fd, int flags)
 
 }
 
+/**
+ * _gnome_vfs_make_desktop_entry:
+ * @key: name of the first key
+ * @...: value of the first key, more keys and values, and %NULL
+ *
+ * Makes the contents of a .desktop file. The values are escaped, so names that
+ * come from a disk or the network can't add keys of their own.
+ *
+ * Return value: a newly allocated string
+ */
+char *
+_gnome_vfs_make_desktop_entry (const char *key, ...)
+{
+	GKeyFile *file = g_key_file_new ();
+	va_list args;
+	char *data;
+
+	g_key_file_set_string (file, "Desktop Entry", "Encoding", "UTF-8");
+	va_start (args, key);
+	for (; key != NULL; key = va_arg (args, const char *))
+		g_key_file_set_string (file, "Desktop Entry", key, va_arg (args, const char *));
+	va_end (args);
+
+	data = g_key_file_to_data (file, NULL, NULL);
+	g_key_file_free (file);
+	return data;
+}

@@ -87,8 +87,13 @@ libxklavier-dev
 libxml2-dev
 libxslt1-dev
 
+# Services that gnome-vfs uses when they run
+avahi-daemon
+udisks2
+
 # Tests
 dbus-daemon
+iproute2
 libclang-rt-19-dev
 openssh-sftp-server
 openssl
