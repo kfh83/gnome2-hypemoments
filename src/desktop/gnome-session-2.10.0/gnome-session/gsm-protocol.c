@@ -31,7 +31,6 @@
 #include "gsm-typebuiltins.h"
 
 #include "gsm-marshal.h"
-#include "gsm-marshal.c"
 
 #define GSM_IS_CLIENT_EVENT(event) (!strncmp (((SmProp*)(event))->name, GsmClientEvent, strlen (GsmClientEvent))) 
 #define GSM_IS_GNOME_CLIENT(client) (!strcmp (SmcVendor ((SmcConn) client->smc_conn), GsmVendor))
@@ -51,7 +50,7 @@
 
 static void    commandv (GsmProtocol *protocol, va_list args);
 static void    command (GsmProtocol *protocol, ...);
-static gint    request_event (gpointer data);
+static gboolean request_event (gpointer data);
 static void    prop_free (SmProp* prop);
 static gchar*  gsm_prop_to_sh (SmProp* prop);
 static GSList* gsm_prop_to_list (SmProp* prop);
@@ -111,9 +110,6 @@ enum {
 
 static guint gsm_client_signals[NSIGNALS];
 
-static GObjectClass *gsm_session_parent_class = NULL;
-static GObjectClass *gsm_protocol_parent_class = NULL;
-static GObjectClass *gsm_client_parent_class = NULL;
 
 /* These variables are session manager specific but this code only supports
  * a single session manager: */
@@ -133,6 +129,8 @@ enum {
 };
 
 static guint gsm_protocol_signals[NSIGNALS3];
+
+G_DEFINE_TYPE (GsmSession, gsm_session, G_TYPE_OBJECT)
 
 static void 
 gsm_session_finalize (GObject *object)
@@ -154,7 +152,7 @@ gsm_session_finalize (GObject *object)
 
 	g_free (session->name);
 
-	gsm_session_parent_class->finalize (object);
+	G_OBJECT_CLASS (gsm_session_parent_class)->finalize (object);
 }
 
 static void
@@ -189,36 +187,11 @@ gsm_session_class_init (GsmSessionClass *klass)
 }
 
 static void
-gsm_session_instance_init (GsmSession *session)
+gsm_session_init (GsmSession *session)
 {
 	session->name    = NULL;
 	session->handle  = NULL;
 	session->waiting = -1;
-}
-
-GType
-gsm_session_get_type (void)
-{
-	static GType retval = 0;
-
-	if (!retval) {
-		static const GTypeInfo info = {
-			sizeof (GsmSessionClass),
-			(GBaseInitFunc)     NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc)    gsm_session_class_init,
-			NULL,               /* class_finalize */
-			NULL,               /* class_data */
-			sizeof (GsmSession),
-			0,                  /* n_preallocs */
-			(GInstanceInitFunc) gsm_session_instance_init
-		};
-
-		retval = g_type_register_static (G_TYPE_OBJECT, "GsmSession", &info, 0);
-		gsm_session_parent_class = g_type_class_ref (G_TYPE_OBJECT);
-	}
-
-	return retval;
 }
 
 GsmSession * 
@@ -317,6 +290,8 @@ gsm_session_set_name (GsmSession* session, gchar* name)
 
 /* GSM_CLIENT object */
 
+G_DEFINE_TYPE (GsmClient, gsm_client, G_TYPE_OBJECT)
+
 static void 
 gsm_client_finalize (GObject *object)
 {
@@ -328,9 +303,10 @@ gsm_client_finalize (GObject *object)
 		g_hash_table_remove (handle_table, client->handle);
 
 	g_free (client->command);
+	g_free (client->program);
 	g_free (client->handle);
 
-	gsm_client_parent_class->finalize (object);
+	G_OBJECT_CLASS (gsm_client_parent_class)->finalize (object);
 }
 
 static void client_reasons (GsmClient *client,
@@ -380,7 +356,7 @@ gsm_client_class_init (GsmClientClass *klass)
 			G_STRUCT_OFFSET (GsmClientClass, state),
 			NULL, NULL,
 			g_cclosure_marshal_VOID__ENUM,
-			G_TYPE_NONE, 1, GSM_TYPE_GSM_STATE);
+			G_TYPE_NONE, 1, GSM_TYPE_STATE);
 
 	gsm_client_signals [STYLE] =
 		g_signal_new (
@@ -390,7 +366,7 @@ gsm_client_class_init (GsmClientClass *klass)
 			G_STRUCT_OFFSET (GsmClientClass, style),
 			NULL, NULL,
 			g_cclosure_marshal_VOID__ENUM,
-			G_TYPE_NONE, 1, GSM_TYPE_GSM_STYLE);
+			G_TYPE_NONE, 1, GSM_TYPE_STYLE);
 
 	gsm_client_signals [ORDER] =
 		g_signal_new (
@@ -424,7 +400,7 @@ gsm_client_class_init (GsmClientClass *klass)
 }
 
 static void
-gsm_client_instance_init (GsmClient *client)
+gsm_client_init (GsmClient *client)
 {
 	client->handle  = NULL;
 	client->session = (GsmSession *) live_session;
@@ -432,31 +408,6 @@ gsm_client_instance_init (GsmClient *client)
 	client->style   = GSM_NORMAL;
 	client->state   = GSM_INACTIVE;
 	client->command = NULL;
-}
-
-GType
-gsm_client_get_type (void)
-{
-	static GType retval = 0;
-
-	if (!retval) {
-		static const GTypeInfo info = {
-			sizeof (GsmClientClass),
-			(GBaseInitFunc)     NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc)    gsm_client_class_init,
-			NULL,               /* class_finalize */
-			NULL,               /* class_data */
-			sizeof (GsmClient),
-			0,                  /* n_preallocs */
-			(GInstanceInitFunc) gsm_client_instance_init
-		};
-
-		retval = g_type_register_static (G_TYPE_OBJECT, "GsmClient", &info, 0);
-		gsm_client_parent_class = g_type_class_ref (G_TYPE_OBJECT);
-	}
-
-	return retval;
 }
 
 GsmClient * 
@@ -545,7 +496,7 @@ client_reasons (GsmClient *client,
 
 	dialog = gtk_message_dialog_new (NULL, 0, GTK_MESSAGE_WARNING,
 					 confirm ? GTK_BUTTONS_OK_CANCEL : GTK_BUTTONS_OK,
-					 message->str);
+					 "%s", message->str);
   
 	gtk_dialog_set_default_response (GTK_DIALOG (dialog), GTK_RESPONSE_OK);
 
@@ -561,6 +512,13 @@ client_reasons (GsmClient *client,
 		gsm_client_commit_remove (client);
 
 	g_string_free (message, TRUE);
+}
+
+G_DEFINE_TYPE (GsmProtocol, gsm_protocol, G_TYPE_OBJECT)
+
+static void
+gsm_protocol_init (GsmProtocol *protocol)
+{
 }
 
 static void 
@@ -579,7 +537,7 @@ gsm_protocol_finalize (GObject *object)
 
 	the_protocol = NULL;
 
-	gsm_protocol_parent_class->finalize (object);
+	G_OBJECT_CLASS (gsm_protocol_parent_class)->finalize (object);
 }
 
 static void
@@ -611,31 +569,6 @@ gsm_protocol_class_init (GsmProtocolClass *klass)
   
 	klass->saved_sessions = NULL;
 	klass->current_session = NULL;
-}
-
-GType
-gsm_protocol_get_type (void)
-{
-	static GType retval = 0;
-
-	if (!retval) {
-		static const GTypeInfo info = {
-			sizeof (GsmProtocolClass),
-			(GBaseInitFunc)     NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc)    gsm_protocol_class_init,
-			NULL,               /* class_finalize */
-			NULL,               /* class_data */
-			sizeof (GsmProtocol),
-			0,                  /* n_preallocs */
-			(GInstanceInitFunc) NULL
-		};
-
-		retval = g_type_register_static (G_TYPE_OBJECT, "GsmProtocol", &info, 0);
-		gsm_protocol_parent_class = g_type_class_ref (G_TYPE_OBJECT);
-	}
-
-	return retval;
 }
 
 GsmProtocol * 
@@ -876,6 +809,7 @@ dispatch_event (SmcConn smc_conn, SmPointer data,
 
 			  program = GSM_PROP_STRING (props [i]);
 			  g_signal_emit (client, gsm_client_signals [PROGRAM], 0, program); 
+			  g_free (client->program);
 			  client->program = g_strdup (program);
 			}
 		      prop_free (props[i]);
@@ -996,6 +930,7 @@ dispatch_event (SmcConn smc_conn, SmPointer data,
 	      g_signal_emit (protocol,
 			     gsm_protocol_signals [CURRENT_SESSION], 0, 
 			     GSM_COMMAND_ARG1 (props[0]));
+	      prop_free (props[0]);
 	    }
 	  else if (!strcmp (GSM_COMMAND_ARG0 (props[0]), GsmStartSession) && 
 		   reads)
@@ -1042,7 +977,7 @@ dispatch_event (SmcConn smc_conn, SmPointer data,
 
 /* libSM prevents us form calling SmcGetProperties within its own callback
 * (dispatch_event) so we have to use an idle routine to make the call*/
-static gint
+static gboolean
 request_event (gpointer data)
 {
   GsmProtocol *protocol = (GsmProtocol *)data;

@@ -27,7 +27,6 @@ in this Software without prior written authorization from the X Consortium.
 Author:  Ralph Mor, X Consortium
 ******************************************************************************/
 
-#include "config.h"
 #include "smproxy.h"
 
 /* This is probably nonportable.  But then so is the call to
@@ -36,13 +35,7 @@ Author:  Ralph Mor, X Consortium
 #include <libgnome/libgnome.h>
 #include <unistd.h>
 #include <netdb.h>
-#ifdef HAVE_SYS_PARAM_H
 #include <sys/param.h> /* for MAXHOSTNAMELEN */
-#endif
-
-#ifndef MAXHOSTNAMELEN
-#define MAXHOSTNAMELEN (256+1)
-#endif
 
 #if !defined (NI_MAXHOST)
 #define NI_MAXHOST MAXHOSTNAMELEN
@@ -86,10 +79,7 @@ static Bool LookupWindow (Window window, WinInfo **ptr_ret,
 
 
 static Bool
-HasSaveYourself (window)
-
-Window window;
-
+HasSaveYourself (Window window)
 {
     Atom *protocols;
     int numProtocols;
@@ -117,10 +107,7 @@ Window window;
 
 
 static Bool
-HasXSMPsupport (window)
-
-Window window;
-
+HasXSMPsupport (Window window)
 {
     XTextProperty tp;
     Bool hasIt = 0;
@@ -140,10 +127,7 @@ Window window;
 
 
 static WinInfo *
-GetClientLeader (winptr)
-
-WinInfo *winptr;
-
+GetClientLeader (WinInfo *winptr)
 {
     Atom actual_type;
     int actual_format;
@@ -192,11 +176,7 @@ WinInfo *winptr;
 
 
 static char *
-CheckFullyQuantifiedName (name, newstring)
-
-char *name;
-int *newstring;
-
+CheckFullyQuantifiedName (char *name, int *newstring)
 {
     /*
      * Due to a bug in Xlib (for hpux in particular), some clients
@@ -230,7 +210,7 @@ int *newstring;
 	    char *newptr;
 
 	    newptr = (char *) malloc (bytes);
-	    snprintf (newptr, NI_MAXHOST, "%s.%s", name, firstDot + 1);
+	    snprintf (newptr, bytes, "%s.%s", name, firstDot + 1);
 
 	    *newstring = 1;
 	    return (newptr);
@@ -240,11 +220,7 @@ int *newstring;
 
 
 
-static void FinishSaveYourself (winInfo, has_WM_SAVEYOURSELF)
-
-WinInfo *winInfo;
-Bool has_WM_SAVEYOURSELF;
-
+static void FinishSaveYourself (WinInfo *winInfo, Bool has_WM_SAVEYOURSELF)
 {
     SmProp prop1, prop2, prop3, *props[3];
     SmPropValue prop1val, prop2val, prop3val;
@@ -336,15 +312,7 @@ Bool has_WM_SAVEYOURSELF;
 
 
 static void
-SaveYourselfCB (smcConn, clientData, saveType, shutdown, interactStyle, fast)
-
-SmcConn smcConn;
-SmPointer clientData;
-int saveType;
-Bool shutdown;
-int interactStyle;
-Bool fast;
-
+SaveYourselfCB (SmcConn smcConn, SmPointer clientData, int saveType, Bool shutdown, int interactStyle, Bool fast)
 {
     WinInfo *winInfo = (WinInfo *) clientData;
 
@@ -392,11 +360,7 @@ Bool fast;
 
 
 static void
-DieCB (smcConn, clientData)
-
-SmcConn smcConn;
-SmPointer clientData;
-
+DieCB (SmcConn smcConn, SmPointer clientData)
 {
     WinInfo *winInfo = (WinInfo *) clientData;
 
@@ -430,11 +394,7 @@ SmPointer clientData;
 
 
 static void
-SaveCompleteCB (smcConn, clientData)
-
-SmcConn smcConn;
-SmPointer clientData;
-
+SaveCompleteCB (SmcConn smcConn, SmPointer clientData)
 {
     /*
      * Nothing to do here.
@@ -444,11 +404,7 @@ SmPointer clientData;
 
 
 static void
-ShutdownCancelledCB (smcConn, clientData)
-
-SmcConn smcConn;
-SmPointer clientData;
-
+ShutdownCancelledCB (SmcConn smcConn, SmPointer clientData)
 {
     /*
      * Since we did not request to interact or request save yourself
@@ -460,12 +416,7 @@ SmPointer clientData;
 
 
 static void
-ProcessIceMsgProc (client_data, source, id)
-
-XtPointer	client_data;
-int 		*source;
-XtInputId	*id;
-
+ProcessIceMsgProc (XtPointer client_data, int *source, XtInputId *id)
 {
     IceConn	ice_conn = (IceConn) client_data;
 
@@ -475,27 +426,14 @@ XtInputId	*id;
 
 
 static void
-NullIceErrorHandler (iceConn, swap,
-    offendingMinorOpcode, offendingSequence, errorClass, severity, values)
-
-IceConn		iceConn;
-Bool		swap;
-int		offendingMinorOpcode;
-unsigned long	offendingSequence;
-int 		errorClass;
-int		severity;
-IcePointer	values;
-
+NullIceErrorHandler (IceConn iceConn, Bool swap, int offendingMinorOpcode, unsigned long offendingSequence, int errorClass, int severity, IcePointer values)
 {
     return;
 }
 
 
 static void
-ConnectClientToSM (winInfo)
-
-WinInfo *winInfo;
-
+ConnectClientToSM (WinInfo *winInfo)
 {
     char errorMsg[256];
     unsigned long mask;
@@ -555,7 +493,7 @@ WinInfo *winInfo;
 
     XChangeProperty(disp, winInfo->window,
                    smClientIdAtom, XA_STRING, 8, PropModeReplace,
-                   winInfo->client_id, strlen(winInfo->client_id) + 1);
+                   (guchar*) winInfo->client_id, strlen(winInfo->client_id) + 1);
 
     if (debug)
     {
@@ -569,11 +507,7 @@ WinInfo *winInfo;
 
 
 static int
-MyErrorHandler (display, event)
-
-Display *display;
-XErrorEvent *event;
-
+MyErrorHandler (Display *display, XErrorEvent *event)
 {
     caught_error = 1;
     /* Placate compiler.  */
@@ -583,12 +517,7 @@ XErrorEvent *event;
 
 
 Bool
-LookupWindow (window, ptr_ret, prev_ptr_ret)
-
-Window window;
-WinInfo **ptr_ret;
-WinInfo **prev_ptr_ret;
-
+LookupWindow (Window window, WinInfo **ptr_ret, WinInfo **prev_ptr_ret)
 {
     WinInfo *ptr, *prev;
 
@@ -621,10 +550,7 @@ WinInfo **prev_ptr_ret;
 
 
 static WinInfo *
-AddNewWindow (window)
-
-Window window;
-
+AddNewWindow (Window window)
 {
     WinInfo *newptr;
 
@@ -661,10 +587,7 @@ Window window;
 
 
 static void
-RemoveWindow (winptr)
-
-WinInfo *winptr;
-
+RemoveWindow (WinInfo *winptr)
 {
     WinInfo *ptr, *prev;
 
@@ -700,10 +623,7 @@ WinInfo *winptr;
 
 
 static void
-Got_WM_STATE (winptr)
-
-WinInfo *winptr;
-
+Got_WM_STATE (WinInfo *winptr)
 {
     WinInfo *leader_winptr;
 
@@ -798,10 +718,7 @@ WinInfo *winptr;
 
 
 static void
-HandleCreate (event)
-
-XCreateWindowEvent *event;
-
+HandleCreate (XCreateWindowEvent *event)
 {
     Atom actual_type;
     int actual_format;
@@ -883,10 +800,7 @@ XCreateWindowEvent *event;
 
 
 static void
-HandleDestroy (event)
-
-XDestroyWindowEvent *event;
-
+HandleDestroy (XDestroyWindowEvent *event)
 {
     WinInfo *winptr;
 
@@ -912,10 +826,7 @@ XDestroyWindowEvent *event;
 
 
 static void
-HandleUpdate (event)
-
-XPropertyEvent *event;
-
+HandleUpdate (XPropertyEvent *event)
 {
     Window window = event->window;
     WinInfo *winptr;
@@ -958,11 +869,7 @@ XPropertyEvent *event;
 
 
 static void
-ProxySaveYourselfPhase2CB (smcConn, clientData)
-
-SmcConn smcConn;
-SmPointer clientData;
-
+ProxySaveYourselfPhase2CB (SmcConn smcConn, SmPointer clientData)
 {
     char *filename;
     char *prefix, *ps;
@@ -1100,6 +1007,7 @@ SmPointer clientData;
 
     SmcSetProperties (smcConn, 3, props);
     free ((char *) prop1.vals);
+    free ((char *) prop3.vals);
     free (prefix);
 
  finishUp:
@@ -1114,16 +1022,7 @@ SmPointer clientData;
 
 
 static void
-ProxySaveYourselfCB (smcConn, clientData, saveType,
-    shutdown, interactStyle, fast)
-
-SmcConn smcConn;
-SmPointer clientData;
-int saveType;
-Bool shutdown;
-int interactStyle;
-Bool fast;
-
+ProxySaveYourselfCB (SmcConn smcConn, SmPointer clientData, int saveType, Bool shutdown, int interactStyle, Bool fast)
 {
     /*
      * We want the proxy to respond to the Save Yourself after all
@@ -1146,11 +1045,7 @@ Bool fast;
 
 
 static void
-ProxyDieCB (smcConn, clientData)
-
-SmcConn smcConn;
-SmPointer clientData;
-
+ProxyDieCB (SmcConn smcConn, SmPointer clientData)
 {
     SmcCloseConnection (proxy_smcConn, 0, NULL);
     XtRemoveInput (proxy_iceInputId);
@@ -1164,11 +1059,7 @@ SmPointer clientData;
 
 
 static void
-ProxySaveCompleteCB (smcConn, clientData)
-
-SmcConn smcConn;
-SmPointer clientData;
-
+ProxySaveCompleteCB (SmcConn smcConn, SmPointer clientData)
 {
     ;
 }
@@ -1176,11 +1067,7 @@ SmPointer clientData;
 
 
 static void
-ProxyShutdownCancelledCB (smcConn, clientData)
-
-SmcConn smcConn;
-SmPointer clientData;
-
+ProxyShutdownCancelledCB (SmcConn smcConn, SmPointer clientData)
 {
     shutting_down = 0;
 
@@ -1194,10 +1081,7 @@ SmPointer clientData;
 
 
 static Status
-ConnectProxyToSM (previous_id)
-
-char *previous_id;
-
+ConnectProxyToSM (char *previous_id)
 {
     char errorMsg[256];
     unsigned long mask;
@@ -1248,10 +1132,7 @@ char *previous_id;
 
 
 static void
-CheckForExistingWindows (root)
-
-Window root;
-
+CheckForExistingWindows (Window root)
 {
     Window dontCare1, dontCare2, *children, client_window;
     unsigned int nchildren, i;
@@ -1285,19 +1166,19 @@ Window root;
 	    HandleCreate (&event);
 	}
     }
+
+    if (children)
+	XFree (children);
 }
 
 
 int
-main (argc, argv)
-
-int argc;
-char **argv;
-
+main (int argc, char **argv)
 {
     char *restore_filename = NULL;
     char *client_id = NULL;
     int i, zero = 0;
+    unsigned long lock;
     Atom gnomeSmProxyAtom; 
     Window gnomeSmProxyWindow;
     Atom r_type;
@@ -1396,9 +1277,10 @@ char **argv;
 
     /* Avoid choking on X errors when testing stale locks */
     XSetErrorHandler (MyErrorHandler);      
-    for (i = 0; i < r_count; i++)
+    for (lock = 0; lock < r_count; lock++)
       {
-	Window lockWin = ((Window *)r_prop)[i];
+	Window lockWin = ((Window *)r_prop)[lock];
+	unsigned long nitems, bytesafter;
 
 	/* Do we hold the lock ? */
 	if (gnomeSmProxyWindow == lockWin)
@@ -1408,7 +1290,7 @@ char **argv;
 	caught_error = 0;
 	if (XGetWindowProperty(disp, lockWin, gnomeSmProxyAtom, 
 			       0, 1, False, XA_CARDINAL, 
-			       &r_type, &r_format, &r_count, &r_remaining, 
+			       &r_type, &r_format, &nitems, &bytesafter,
 			       &r_prop2) == Success && ! caught_error &&
 	    r_prop2 && r_type == XA_CARDINAL && r_format == 32)
 	  {
@@ -1454,10 +1336,10 @@ char **argv;
      */
     XChangeProperty (disp, RootWindow (disp, 0),
                      dtSaveModeAtom, XA_STRING, 8, PropModeReplace,
-		     "gnome", strlen ("gnome") + 1);
+		     (guchar*) "gnome", strlen ("gnome") + 1);
     XChangeProperty (disp, RootWindow (disp, 0),
                      dtRestoreModeAtom, XA_STRING, 8, PropModeReplace,
-		     "gnome", strlen ("gnome") + 1);
+		     (guchar*) "gnome", strlen ("gnome") + 1);
 
     for (i = 0; i < ScreenCount (disp); i++)
     {

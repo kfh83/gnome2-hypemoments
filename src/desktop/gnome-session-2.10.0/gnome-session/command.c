@@ -108,7 +108,7 @@ Client* get_warner (void)
 
   for (list = selector_list; list; list = list->next)
     {
-      Client *client = (Client*)selector_list->data;
+      Client *client = (Client*)list->data;
       if (client->command_data->state == COMMAND_HANDLE_WARNINGS)
 	return client;
     }
@@ -391,13 +391,13 @@ command (Client* client, int nprops, SmProp** props)
       g_free(name);
       send_properties (client, prop_list);      
     }
-  else if (!strcmp (prop->vals[0].value, GsmAutoSaveMode))
+  else if (arg && !strcmp (prop->vals[0].value, GsmAutoSaveMode))
     {
-      set_autosave_mode (atoi(prop->vals[1].value) != 0);
+      set_autosave_mode (atoi(arg) != 0);
     }
-  else if (!strcmp (prop->vals[0].value, GsmSessionSaveMode))
+  else if (arg && !strcmp (prop->vals[0].value, GsmSessionSaveMode))
     {
-      set_sessionsave_mode (atoi(prop->vals[1].value) !=0);
+      set_sessionsave_mode (atoi(arg) !=0);
     }
   else if (arg && !strcmp (prop->vals[0].value, GsmReadSession))
     {

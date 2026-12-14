@@ -40,14 +40,18 @@ enum {
 };
 
 static guint gsm_client_list_signals[NSIGNALS];
-static GtkCListClass *parent_class = NULL;
+
+G_DEFINE_TYPE (GsmClientList, gsm_client_list, GTK_TYPE_TREE_VIEW)
+
+static void
+gsm_client_list_init (GsmClientList *client_list)
+{
+}
 
 static void
 gsm_client_list_class_init (GsmClientListClass *klass)
 {
   GtkObjectClass *object_class = (GtkObjectClass*) klass;
-
-  parent_class = gtk_type_class (GTK_TYPE_TREE_VIEW);
 
   gsm_client_list_signals[DIRTY] =
     gtk_signal_new ("dirty",
@@ -76,32 +80,6 @@ gsm_client_list_class_init (GsmClientListClass *klass)
   klass->initialized = NULL;
 
   object_class->destroy = gsm_client_list_destroy;
-}
-
-GType
-gsm_client_list_get_type (void)
-{
-  static GType type = 0;
-
-  if (!type)
-    {
-      static GTypeInfo gsm_client_list_info = 
-	{
-	  sizeof (GsmClientListClass),
-	  (GBaseInitFunc)     NULL,
-	  (GBaseFinalizeFunc) NULL,
-	  (GClassInitFunc) gsm_client_list_class_init,
-	  NULL,
-	  NULL,
-	  sizeof (GsmClientList),
-	  0,
-	  (GInstanceInitFunc) NULL,
-	};
-
-      type = g_type_register_static (GTK_TYPE_TREE_VIEW, "GsmClientList", &gsm_client_list_info, 0);
-    }
-
-  return type;
 }
 
 static void
@@ -196,7 +174,7 @@ gsm_client_list_destroy (GtkObject *o)
   g_return_if_fail(client_list != NULL);
   g_return_if_fail(GSM_IS_CLIENT_LIST(client_list));
 
-  (*(GTK_OBJECT_CLASS (parent_class)->destroy))(o);
+  (*(GTK_OBJECT_CLASS (gsm_client_list_parent_class)->destroy))(o);
 }
 
 GtkWidget* 
@@ -206,6 +184,12 @@ gsm_client_list_get_editor (GsmClientList* client_list)
   g_return_val_if_fail(GSM_IS_CLIENT_LIST(client_list), NULL);
 
   return client_list->client_editor;
+}
+
+static GObject *
+new_row (gpointer client_list)
+{
+  return G_OBJECT (gsm_client_row_new (client_list));
 }
 
 void 
@@ -218,7 +202,7 @@ gsm_client_list_live_session (GsmClientList* client_list)
     }
 
   client_list->session = 
-    gsm_session_live ((GsmClientFactory)gsm_client_row_new, client_list);
+    gsm_session_live (new_row, client_list);
 
   g_signal_connect_swapped (client_list->session, "initialized",
 			    G_CALLBACK (initialized_cb), client_list);
@@ -234,7 +218,7 @@ gsm_client_list_saved_session (GsmClientList* client_list, gchar* name)
     }
 
   client_list->session = 
-    gsm_session_new (name, (GsmClientFactory)gsm_client_row_new, client_list);
+    gsm_session_new (name, new_row, client_list);
 
   g_signal_connect_swapped (client_list->session, "initialized",
 			    G_CALLBACK (initialized_cb), client_list);
@@ -361,8 +345,8 @@ gsm_client_list_discard_changes (GsmClientList* client_list)
     {
       GsmClientRow *client_row = list->data;
 
-      g_object_unref (client_row);
       client_row->change = GSM_CLIENT_ROW_NONE;
+      g_object_unref (client_row);
     }
   g_slist_free (client_list->changes);
 

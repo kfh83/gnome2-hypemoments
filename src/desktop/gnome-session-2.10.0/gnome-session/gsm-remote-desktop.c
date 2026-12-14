@@ -221,6 +221,7 @@ remote_desktop_restart (RemoteDesktopData *data)
 
   if (BONOBO_EX (&ev))
     {
+      data->activating = FALSE;
       gsm_warning (G_STRLOC ": activation of %s failed: %s\n",
 		   REMOTE_DESKTOP_IID,
 		   bonobo_exception_general_error_get (&ev));
@@ -246,7 +247,7 @@ remote_desktop_enabled_notify (GConfClient       *client,
     remote_desktop_shutdown (data);
 }
 
-static RemoteDesktopData remote_desktop_data = { NULL, };
+static RemoteDesktopData remote_desktop_data;
 
 void
 gsm_remote_desktop_start (void)

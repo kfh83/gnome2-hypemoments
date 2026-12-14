@@ -650,8 +650,6 @@ int
 main (int argc, char *argv[])
 {
   GConfClient *client;
-  GtkWidget *dlg;
-
   bindtextdomain (GETTEXT_PACKAGE, GNOMELOCALEDIR);
   bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
   textdomain (GETTEXT_PACKAGE);
@@ -685,7 +683,7 @@ main (int argc, char *argv[])
 
   register_stock_for_edit ();
 
-  dlg = capplet_build ();
+  capplet_build ();
 
   gtk_main ();
 

@@ -24,10 +24,6 @@
 #include <libgnome/libgnome.h>
 #include <unistd.h>
 #include <errno.h>
-#ifndef errno
-extern int errno;
-#endif
-
 
 #include "manager.h"
 #include "session.h"
@@ -96,6 +92,15 @@ static GSList *save_request_list = NULL;
 
 /* This is true if a shutdown is expected to follow the current save.  */
 static gboolean shutting_down = FALSE;
+
+/* What the user chose to do with the computer after the shutdown. */
+static GsmPowerAction power_action = GSM_POWER_NONE;
+
+GsmPowerAction
+get_power_action (void)
+{
+  return power_action;
+}
 
 /* List of all clients waiting for the interaction token.  The head of
    the list actually has the token.  */
@@ -727,8 +732,8 @@ remove_client (Client* client)
       list = list->next;
 
       if (request->client == client) {
-	g_free(request);
 	REMOVE (save_request_list, request);
+	g_free(request);
       }
     }
   
@@ -1121,7 +1126,8 @@ interact_done (SmsConn connection, SmPointer data, gboolean cancel)
      client sent this message.
      FIXME: Should we inform the user of bogus done messages ? */
      
-  REMOVE (interact_list, interact_list->data);
+  if (interact_list)
+    REMOVE (interact_list, interact_list->data);
 
   if (cancel)
     {
@@ -1132,6 +1138,8 @@ interact_done (SmsConn connection, SmPointer data, gboolean cancel)
       save_state = SAVE_CANCELLED;
       save_state_changed ();
       shutting_down = FALSE;
+      power_action = GSM_POWER_NONE;
+      g_slist_free (interact_list);
       interact_list = NULL;
 
       send_message (&save_yourself_list, SmsShutdownCancelled);
@@ -1164,8 +1172,11 @@ print_client (Client *client)
 {
   GSList *l;
 
-  printf ("  id: %s\n", client->id);
-  printf ("  handle: %s\n", client->handle);
+  if (!gsm_is_verbose ())
+    return;
+
+  printf ("  id: %s\n", client->id ? client->id : "(null)");
+  printf ("  handle: %s\n", client->handle ? client->handle : "(null)");
   printf ("  connection: %p\n", client->connection);
   printf ("  properties:\n");
 
@@ -1214,7 +1225,7 @@ process_save_request (Client* client, int save_type, gboolean shutdown,
       if (shutting_down
 	  && interact_style == SmInteractStyleAny
 	  && ! fast
-	  && ! maybe_display_gui ())
+	  && ! maybe_display_gui (&power_action))
 	{
 	  /* Just ignore the save.  */
 	  shutting_down = FALSE;
@@ -1734,8 +1745,8 @@ client_clean_up (Client* client)
       list = list->next;
       
       if (request->client == client) {
-	g_free(request);
 	REMOVE (save_request_list, request);
+	g_free(request);
       }
     }
   

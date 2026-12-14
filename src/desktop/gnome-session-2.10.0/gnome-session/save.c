@@ -51,7 +51,7 @@ static propsave properties[] =
   { SmEnvironment,      VECTOR, 0, SmEnvironment }
 };
 
-#define NUM_PROPERTIES (sizeof (properties) / sizeof (propsave))
+#define NUM_PROPERTIES ((gint) G_N_ELEMENTS (properties))
 
 
 /* Write a single client to the current session.  Return TRUE on success,

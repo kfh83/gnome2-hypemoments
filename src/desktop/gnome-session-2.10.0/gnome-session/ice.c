@@ -31,10 +31,8 @@
 #include <unistd.h>
 #include <string.h>
 
-#ifdef HAVE_SYSLOG_H
+#if HAVE_HOSTS_ACCESS
 #include <syslog.h>
-#endif
-#ifdef HAVE_TCPD_H
 #include <tcpd.h>
 #endif
 
@@ -73,7 +71,9 @@ static gint original_umask;
 /* This is called when a client tries to connect. 
  * We still accept connections during a shutdown so we can handle warnings. */
 
-#ifdef HAVE_SYSLOG_H
+#if HAVE_HOSTS_ACCESS
+/* libwrap reads these. */
+extern int allow_severity, deny_severity;
 int allow_severity = LOG_INFO, deny_severity = LOG_NOTICE;
 #endif
 
@@ -116,7 +116,7 @@ my_ice_error_handler(IceConn cnx,
   gsm_verbose ("IceCloseConnection (cnx %p) returned %s\n", cnx, msg);
 }
 
-static void
+static gboolean
 accept_connection (GIOChannel   *source,
 		   GIOCondition  condition,
 		   IceListenObj  listener)
@@ -124,7 +124,7 @@ accept_connection (GIOChannel   *source,
   IceConn connection;
   IceAcceptStatus status;
   IceConnectStatus status2 = IceConnectPending;
-#if defined(HAVE_TCPD_H) && defined(HAVE_HOSTS_ACCESS) && defined(HAVE_SYSLOG_H)
+#if HAVE_HOSTS_ACCESS
   char *ctmp;
 #endif
 
@@ -134,10 +134,10 @@ accept_connection (GIOChannel   *source,
   if (status != IceAcceptSuccess)
     {
       gsm_verbose ("IceAcceptConnection (listener %p) returned %d\n", listener, status);
-      return;
+      return G_SOURCE_CONTINUE;
     }
 
-#if defined(HAVE_TCPD_H) && defined(HAVE_HOSTS_ACCESS) && defined(HAVE_SYSLOG_H)
+#if HAVE_HOSTS_ACCESS
   ctmp = IceGetListenConnectionString (listener);
   if(!strncmp(ctmp, "tcp/", 4)) { /* It's a TCP connection */
     struct request_info request;
@@ -148,7 +148,8 @@ accept_connection (GIOChannel   *source,
     if(!hosts_access(&request)) {
       syslog(deny_severity, "[gnome-session] refused connect from %s", eval_client(&request));
       IceCloseConnection(connection);
-      return;
+      free(ctmp);
+      return G_SOURCE_CONTINUE;
     } else
       syslog(allow_severity, "[gnome-session] connect from %s", eval_client(&request));
   }
@@ -169,6 +170,8 @@ accept_connection (GIOChannel   *source,
       status2 = IceConnectionStatus (connection);
     }
   gsm_verbose ("Done.\n");
+
+  return G_SOURCE_CONTINUE;
 }
 
 static guint
@@ -243,7 +246,7 @@ ice_set_clean_up_handler (IceConn connection,
 static void
 startup_clean_ice (void)
 {
-  guint i;
+  gint i;
   GSList* entries;
 
   entries = read_authfile (authfile);
@@ -282,31 +285,8 @@ auth_proc (char* hostname)
     return 0; /* always reject */
 }
 
-#if 0
-/*
- * This routine tries to launch the ICE listen port without an open socket
- * to the world.  It loops from -1 to -256, as the socket might be in use
- */
-static gboolean
-init_ice_connections (void)
-{
-	char error [256];
-	char buffer [32];
-	int i;
-
-	for (i = 1; i < 256; i++){
-		g_snprintf (buffer, sizeof (buffer), "-%d", i); 
-		if (IceListenForWellKnownConnections (buffer, &num_sockets, &sockets, sizeof(error), error))
-			return TRUE;
-	}
-	return FALSE;
-}
-#endif
-
-/* FIX warning, is this ever defined anywhere? */
-#ifdef HAVE__ICETRANSNOLISTEN
-void _IceTransNoListen (char *foo);
-#endif
+/* libICE exports this without a declaration. */
+int _IceTransNoListen (const char *protocol);
 
 static int ice_depth = 0;
 
@@ -315,7 +295,7 @@ initialize_ice (void)
 {
   char error[256];
   char *p;
-  guint i;
+  gint i;
   GSList* entries;
   int saved_umask;
   gboolean allow_tcp;
@@ -338,11 +318,8 @@ initialize_ice (void)
   if (SmsInitialize (GsmVendor, VERSION, new_client, NULL,
 		     auth_proc, sizeof error, error)) 
     {
-      if (!allow_tcp){
-#ifdef HAVE__ICETRANSNOLISTEN
+      if (!allow_tcp)
 	_IceTransNoListen ("tcp");
-#endif
-      }
       if (IceListenForConnections (&num_sockets, &sockets,
 				   sizeof(error), error))
 	init_error = FALSE;
@@ -350,7 +327,7 @@ initialize_ice (void)
 
   if (init_error)
     {
-      g_warning (error);
+      g_warning ("%s", error);
       exit (1);
     }
   /* See above.  */
@@ -415,7 +392,7 @@ initialize_ice (void)
  
 void ice_thawed (void)
 {
-	guint i;
+	gint i;
 	
 	ice_depth--;
 	if (ice_depth)
@@ -428,7 +405,7 @@ void ice_thawed (void)
 
 void ice_frozen (void)
 {
-	guint i;
+	gint i;
 	
 	if (++ice_depth == 1)
 		/* First disable so turn off the events */
@@ -442,7 +419,7 @@ void ice_frozen (void)
 void
 clean_ice (void)
 {
-  guint i;
+  gint i;
   GSList* entries;
 
   entries = read_authfile (authfile);

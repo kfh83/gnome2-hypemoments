@@ -17,6 +17,12 @@ gsm_set_verbose (gboolean setting)
   is_verbose = setting;
 }
 
+gboolean
+gsm_is_verbose (void)
+{
+  return is_verbose;
+}
+
 static void
 timestamp (FILE *file)
 {

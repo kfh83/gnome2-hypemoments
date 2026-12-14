@@ -4,15 +4,12 @@
 
 #include "gsm-xrandr.h"
 
-#ifdef HAVE_RANDR
 #include <stdio.h>
 #include <unistd.h>
 #include <gtk/gtk.h>
 #include <gdk/gdkx.h>
 #include <X11/extensions/Xrandr.h>
-#endif
 
-#ifdef HAVE_RANDR
 static gboolean
 get_resolution (GConfClient *client, int screen, char *keys[], int *width, int *height)
 {
@@ -35,7 +32,9 @@ get_resolution (GConfClient *client, int screen, char *keys[], int *width, int *
   if (val == NULL)
     return FALSE;
 
-  if (sscanf (val, "%dx%d", &w, &h) != 2)
+  i = sscanf (val, "%dx%d", &w, &h);
+  g_free (val);
+  if (i != 2)
     return FALSE;
 
   *width = w;
@@ -49,20 +48,23 @@ get_rate (GConfClient *client, int screen, char *keys[])
 {
   int i;
   char *key;
-  int val;
-  GError *error;
+  GConfValue *val;
 
   for (i = 0; keys[i] != NULL; i++)
     {
+      int rate = 0;
+
       key = g_strdup_printf ("%s/%d/rate", keys[i], screen);
-      error = NULL;
-      val = gconf_client_get_int (client, key, &error);
+      val = gconf_client_get (client, key, NULL);
       g_free (key);
 
-      if (error == NULL)
-	return val;
+      if (val == NULL)
+	continue;
 
-      g_error_free (error);
+      if (val->type == GCONF_VALUE_INT)
+	rate = gconf_value_get_int (val);
+      gconf_value_free (val);
+      return rate;
     }
   
   return 0;
@@ -93,12 +95,9 @@ find_closest_size (XRRScreenSize *sizes, int nsizes, int width, int height)
   return closest;
 }
 
-#endif
-
 void
 gsm_set_display_properties (void)
 {
-#ifdef HAVE_RANDR
   GdkDisplay *display;
   Display *xdisplay;
   int major, minor;
@@ -133,12 +132,16 @@ gsm_set_display_properties (void)
 
   client = gconf_client_get_default ();
   
-  keys[0] = "/desktop/gnome/screen/default";
+  /* The settings of this computer go before the ones of all computers. */
+  i = 0;
   specific_path = NULL;
-  if (gethostname (hostname, sizeof (hostname)) != 0)
-    specific_path = g_strconcat ("/desktop/gnome/screen/", hostname,  NULL);
-  keys[1] = specific_path;
-  keys[2] = NULL;
+  if (gethostname (hostname, sizeof (hostname)) == 0)
+    {
+      specific_path = g_strconcat ("/desktop/gnome/screen/", hostname, NULL);
+      keys[i++] = specific_path;
+    }
+  keys[i++] = "/desktop/gnome/screen/default";
+  keys[i] = NULL;
   
   n_screens = gdk_display_get_n_screens (display);
   for (i = 0; i < n_screens; i++)
@@ -153,13 +156,14 @@ gsm_set_display_properties (void)
 	  int closest;
 	  short *rates;
 	  int nrates;
-	  int status;
 	  int current_size;
 	  short current_rate;
 	  XRRScreenConfiguration *config;
 	  Rotation current_rotation;
 
 	  config = XRRGetScreenInfo (xdisplay, gdk_x11_drawable_get_xid (GDK_DRAWABLE (root_window)));
+	  if (config == NULL)
+	    continue;
 
 	  rate = get_rate (client, i, keys);
 	  
@@ -182,14 +186,16 @@ gsm_set_display_properties (void)
 	  if (closest != current_size ||
 	      rate != current_rate)
 	    {
-	      status = XRRSetScreenConfigAndRate (xdisplay, 
-						  config,
-						  gdk_x11_drawable_get_xid (GDK_DRAWABLE (root_window)),
-						  closest,
-						  current_rotation,
-						  rate,
-						  GDK_CURRENT_TIME);
+	      XRRSetScreenConfigAndRate (xdisplay,
+					 config,
+					 gdk_x11_drawable_get_xid (GDK_DRAWABLE (root_window)),
+					 closest,
+					 current_rotation,
+					 rate,
+					 GDK_CURRENT_TIME);
 	    }
+
+	  XRRFreeScreenConfigInfo (config);
 	}
     }
 	  
@@ -201,6 +207,4 @@ gsm_set_display_properties (void)
   gdk_display_sync (display);
   while (gtk_events_pending ())
     gtk_main_iteration();
-  
-#endif
 }

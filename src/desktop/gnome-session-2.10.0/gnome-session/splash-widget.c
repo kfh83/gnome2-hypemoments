@@ -52,7 +52,7 @@ static const SplashApp splash_map_table[] = {
 static const SplashApp *
 get_splash_app (const char *exe)
 {
-	int i;
+	guint i;
 
 	for (i = 0; i < G_N_ELEMENTS (splash_map_table); i++) {
 		if (!strcmp (splash_map_table [i].exe, exe))
@@ -71,7 +71,7 @@ typedef struct {
 static gboolean
 re_scale (SplashWidget *sw)
 {
-	int i;
+	guint i;
 
 	static struct {
 		int icon_size;
@@ -263,8 +263,10 @@ splash_widget_unrealize (GtkWidget *widget)
 }
 
 static void
-splash_icon_destroy (SplashIcon *si)
+splash_icon_destroy (gpointer data)
 {
+	SplashIcon *si = data;
+
 	g_object_unref (si->unscaled);
 	if (si->scaled)
 		g_object_unref (si->scaled);
@@ -280,8 +282,7 @@ splash_widget_finalize (GObject *object)
 	g_object_unref (sw->icon_theme);
 	sw->icon_theme = NULL;
         
-	g_list_foreach (sw->icons, (GFunc) splash_icon_destroy, NULL);
-	g_list_free (sw->icons);
+	g_list_free_full (sw->icons, splash_icon_destroy);
 
 	if (sw->background)
 		g_object_unref (sw->background);

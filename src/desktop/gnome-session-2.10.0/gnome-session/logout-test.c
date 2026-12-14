@@ -17,11 +17,14 @@ static gboolean logout_prompt = TRUE;
 int
 main (int argc, char *argv[])
 {
+	GsmPowerAction power_action;
+
 	gnome_program_init ("logout-test", "0.1",
 			    LIBGNOMEUI_MODULE,
 			    argc, argv, NULL);
 
-	maybe_display_gui ();
+	maybe_display_gui (&power_action);
+	g_print ("power action %d\n", power_action);
 
 	return 0;
 }

@@ -31,8 +31,8 @@
 static GSList   *clients;
 static gboolean  do_list;
 
-static GsmClient *
-client_factory (void)
+static GObject *
+client_factory (gpointer user_data)
 {
   GsmClient *client;
 
@@ -40,7 +40,7 @@ client_factory (void)
 
   clients = g_slist_prepend (clients, client);
 
-  return client;
+  return G_OBJECT (client);
 }
 
 static void
@@ -144,7 +144,7 @@ main (int argc, char **argv)
   protocol = gsm_protocol_new (client);
   gsm_protocol_get_current_session (GSM_PROTOCOL (protocol));
 
-  session = gsm_session_live ((GsmClientFactory) client_factory, NULL);
+  session = gsm_session_live (client_factory, NULL);
   g_signal_connect (session, "initialized",
 		    G_CALLBACK (session_initialized), program_name);
 

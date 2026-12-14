@@ -32,9 +32,7 @@
 #include "logout.h"
 #include "command.h"
 #include "util.h"
-#include "gdm-logout-action.h"
 #include "gsm-multiscreen.h"
-#include "egg-screen-help.h"
 
 typedef struct {
   GdkScreen    *screen;
@@ -45,11 +43,13 @@ typedef struct {
   GdkWindow    *draw_window;
   GdkPixbuf    *start_pb, *end_pb, *frame;
   guchar       *start_p, *end_p, *frame_p;
-  GTimeVal      start_time;
+  gint64        start_time;
+  guint         source;
   GdkGC        *gc;
 } FadeoutData;
 
-static GList *fadeout_windows = NULL;
+/* The fades that are on the screen */
+static GList *fadeouts = NULL;
 
 /* Go for five seconds */
 #define FADE_DURATION 1500.0
@@ -108,18 +108,9 @@ darken_pixbuf (GdkPixbuf *pb)
 static gboolean
 fadeout_callback (FadeoutData *fadeout)
 {
-  GTimeVal current_time;
   double elapsed, percent;
 
-  g_get_current_time (&current_time);
-  elapsed = ((((double)current_time.tv_sec - fadeout->start_time.tv_sec) * G_USEC_PER_SEC +
-	      (current_time.tv_usec - fadeout->start_time.tv_usec))) / 1000.0;
-
-  if (elapsed < 0)
-    {
-      g_warning ("System clock seemed to go backwards?");
-      elapsed = G_MAXDOUBLE;
-    }
+  elapsed = (g_get_monotonic_time () - fadeout->start_time) / 1000.0;
 
   if (elapsed > FADE_DURATION)
     {
@@ -133,13 +124,8 @@ fadeout_callback (FadeoutData *fadeout)
 		       GDK_RGB_DITHER_NONE,
 		       0, 0);
 
-      g_object_unref (fadeout->gc);
-      g_object_unref (fadeout->start_pb);
-      g_object_unref (fadeout->end_pb);
-      g_object_unref (fadeout->frame);
+      fadeout->source = 0;
 
-      g_free (fadeout);
-    
       return FALSE;
     }
 
@@ -193,7 +179,7 @@ fadeout_screen (GdkScreen *screen,
   attr_mask = GDK_WA_X | GDK_WA_Y | GDK_WA_VISUAL | GDK_WA_COLORMAP | GDK_WA_NOREDIR;
 
   fadeout->draw_window = gdk_window_new (fadeout->root_window, &attr, attr_mask);
-  fadeout_windows = g_list_prepend (fadeout_windows, fadeout->draw_window);
+  fadeouts = g_list_prepend (fadeouts, fadeout);
   
   fadeout->start_pb = gdk_pixbuf_get_from_drawable (NULL,
 						    fadeout->root_window,
@@ -230,8 +216,8 @@ fadeout_screen (GdkScreen *screen,
 		   GDK_RGB_DITHER_NONE,
 		   0, 0);
   
-  g_get_current_time (&fadeout->start_time);
-  g_idle_add ((GSourceFunc) fadeout_callback, fadeout);
+  fadeout->start_time = g_get_monotonic_time ();
+  fadeout->source = g_idle_add ((GSourceFunc) fadeout_callback, fadeout);
 }
 
 static void
@@ -239,14 +225,23 @@ hide_fadeout_windows (void)
 {
   GList *l;
 
-  for (l = fadeout_windows; l; l = l->next)
+  for (l = fadeouts; l; l = l->next)
     {
-      gdk_window_hide (GDK_WINDOW (l->data));
-      g_object_unref (l->data);
+      FadeoutData *fadeout = l->data;
+
+      if (fadeout->source)
+	g_source_remove (fadeout->source);
+
+      gdk_window_destroy (fadeout->draw_window);
+      g_object_unref (fadeout->gc);
+      g_object_unref (fadeout->start_pb);
+      g_object_unref (fadeout->end_pb);
+      g_object_unref (fadeout->frame);
+      g_free (fadeout);
     }
 
-  g_list_free (fadeout_windows);
-  fadeout_windows = NULL;
+  g_list_free (fadeouts);
+  fadeouts = NULL;
 }
 
 static GtkWidget *
@@ -266,7 +261,7 @@ make_title_label (const char *text)
 }
 
 static gboolean
-display_gui (void)
+display_gui (GsmPowerAction *power_action)
 {
   GtkWidget *box;
   GtkWidget *title;
@@ -284,7 +279,6 @@ display_gui (void)
   gboolean save_active = FALSE;
   gboolean halt_active = FALSE;
   gboolean reboot_active = FALSE;
-  GdmLogoutAction logout_action = GDM_LOGOUT_ACTION_NONE;
   gboolean a11y_enabled;
   GError *error = NULL;
   GdkScreen *screen;
@@ -298,6 +292,9 @@ display_gui (void)
    * server grabbed, move that to our dialog.
    */
   gtk_rc_reparse_all ();
+
+  halt_supported   = gsm_power_supports (GSM_POWER_SHUT_DOWN);
+  reboot_supported = gsm_power_supports (GSM_POWER_RESTART);
 
   screen = gsm_locate_screen_with_pointer (&monitor);
   if (!screen)
@@ -375,9 +372,6 @@ display_gui (void)
 			  toggle_button,
 			  FALSE, TRUE, 0);
     }
-
-  halt_supported   = gdm_supports_logout_action (GDM_LOGOUT_ACTION_SHUTDOWN);
-  reboot_supported = gdm_supports_logout_action (GDM_LOGOUT_ACTION_REBOOT);
 
   if (halt_supported || reboot_supported)
     {
@@ -483,9 +477,9 @@ display_gui (void)
       if(save_active)
 	save_selected = save_active;
       if (halt_active)
-	logout_action = GDM_LOGOUT_ACTION_SHUTDOWN;
+	*power_action = GSM_POWER_SHUT_DOWN;
       else if (reboot_active)
-	logout_action = GDM_LOGOUT_ACTION_REBOOT;
+	*power_action = GSM_POWER_RESTART;
       retval = TRUE;
       break;
     default:
@@ -493,7 +487,7 @@ display_gui (void)
       retval = FALSE;
       break;
     case GTK_RESPONSE_HELP:
-      egg_help_display_desktop_on_screen (NULL, "user-guide",
+      gnome_help_display_desktop_on_screen (NULL, "user-guide",
 					  "user-guide.xml",
 					  "gosgetstarted-73",
 					  screen,
@@ -525,19 +519,19 @@ display_gui (void)
       break;
     }
 
-  gdm_set_logout_action (logout_action);
-
   return retval;
 }
 
 /* Display GUI if user wants it.  Returns TRUE if save should
    continue, FALSE otherwise.  */
 gboolean
-maybe_display_gui (void)
+maybe_display_gui (GsmPowerAction *power_action)
 {
   gboolean result;
 
   gsm_verbose ("maybe_display_gui(): showing dialog %d\n", logout_prompt);
+
+  *power_action = GSM_POWER_NONE;
 
   if (!logout_prompt)
     return TRUE;
@@ -547,7 +541,7 @@ maybe_display_gui (void)
    *	during the dialog and rather suprise and offend the caller.
    */
   ice_frozen();
-  result = display_gui ();
+  result = display_gui (power_action);
 
   ice_thawed ();
 

@@ -14,6 +14,7 @@ void gsm_verbose_indent (gboolean indent);
 void gsm_verbose_print_indent (FILE *file);
 
 void gsm_set_verbose (gboolean setting);
+gboolean gsm_is_verbose (void);
 
 
 gboolean gsm_compare_commands (int argc1, char **argv1,

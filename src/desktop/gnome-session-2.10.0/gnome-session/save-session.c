@@ -46,7 +46,7 @@ static const struct poptOption options[] = {
   {"session-name", 's', POPT_ARG_STRING, &session_name, 0, N_("Set the current session"), NULL},
   {"kill", '\0', POPT_ARG_NONE, &zap, 0, N_("Kill session"),     NULL},
   {"gui",  '\0', POPT_ARG_NONE, &gui, 0, N_("Use dialog boxes"), NULL},
-  {NULL,   '\0', 0, NULL, 0}
+  POPT_TABLEEND
 };
 
 static int exit_status = 0;
@@ -103,7 +103,7 @@ display_error (const char *message)
       GtkWidget *dialog;
       
       dialog = gtk_message_dialog_new (NULL, 0, GTK_MESSAGE_ERROR,
-				       GTK_BUTTONS_OK, message);
+				       GTK_BUTTONS_OK, "%s", message);
       gtk_dialog_run (GTK_DIALOG (dialog));
       gtk_widget_destroy (dialog);
     } else

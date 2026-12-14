@@ -85,8 +85,7 @@ gsm_client_editor_new (void)
   GtkHBox* hbox = (GtkHBox*) client_editor;
   GtkAdjustment *adjustment;
   GtkWidget *label;
-  GnomeUIInfo* data = (GnomeUIInfo*)g_memdup (style_data, 
-					      (guint)sizeof (style_data));
+  GnomeUIInfo* data = (GnomeUIInfo*)g_memdup2 (style_data, sizeof (style_data));
   GtkWidget *menu = gnome_popup_menu_new (data);
 
   g_free (data);

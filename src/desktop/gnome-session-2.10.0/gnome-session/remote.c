@@ -212,7 +212,7 @@ static char *
 format_rstart_env (char *str)
 {
     int escape_count = 0, i;
-    unsigned char *temp = str;
+    unsigned char *temp = (unsigned char *) str;
 
     while (*temp != '\0')
     {
@@ -229,12 +229,12 @@ format_rstart_env (char *str)
 	char *ret = (char *) g_malloc (len);
 	char *ptr = ret;
 
-	temp = str;
+	temp = (unsigned char *) str;
 	while (*temp != '\0')
 	{
 	    if (!isgraph (*temp) || *temp == '\\')
 	    {
-		char octal[3];
+		char octal[4];
 		g_snprintf (octal, sizeof (octal), "%o", *temp);
 		*(ptr++) = '\\';
 		for (i = 0; i < (3 - (int) strlen (octal)); i++)

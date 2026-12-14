@@ -21,8 +21,11 @@
 #ifndef LOGOUT_H
 #define LOGOUT_H
 
-#include "headers.h" 
+#include "headers.h"
+#include "gsm-power.h"
 
-gboolean maybe_display_gui (void);
+/* Ask the user if they turned that on. Returns whether to log out. The power
+ * action is set when the user chose one. */
+gboolean maybe_display_gui (GsmPowerAction *power_action);
 
 #endif /* LOGOUT_H */

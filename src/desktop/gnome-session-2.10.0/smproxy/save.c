@@ -52,11 +52,7 @@ extern WinInfo *win_head;
 
 
 static int
-write_byte (file, b)
-
-FILE		*file;
-unsigned char   b;
-
+write_byte (FILE *file, unsigned char b)
 {
     if (fwrite ((char *) &b, 1, 1, file) != 1)
 	return 0;
@@ -65,11 +61,7 @@ unsigned char   b;
 
 
 static int
-write_short (file, s)
-
-FILE		*file;
-unsigned short	s;
-
+write_short (FILE *file, unsigned short s)
 {
     unsigned char   file_short[2];
 
@@ -82,11 +74,7 @@ unsigned short	s;
 
 
 static int
-write_counted_string (file, string)
-
-FILE	*file;
-char	*string;
-
+write_counted_string (FILE *file, char *string)
 {
     if (string)
     {
@@ -109,11 +97,7 @@ char	*string;
 
 
 static int
-read_byte (file, bp)
-
-FILE		*file;
-unsigned char	*bp;
-
+read_byte (FILE *file, unsigned char *bp)
 {
     if (fread ((char *) bp, 1, 1, file) != 1)
 	return 0;
@@ -122,11 +106,7 @@ unsigned char	*bp;
 
 
 static int
-read_short (file, shortp)
-
-FILE		*file;
-unsigned short	*shortp;
-
+read_short (FILE *file, unsigned short *shortp)
 {
     unsigned char   file_short[2];
 
@@ -138,29 +118,21 @@ unsigned short	*shortp;
 
 
 static int
-read_counted_string (file, stringp)
-
-FILE	*file;
-char	**stringp;
-
+read_counted_string (FILE *file, char **stringp)
 {
     unsigned char  len;
     char	   *data;
 
     if (read_byte (file, &len) == 0)
 	return 0;
-    if (len == 0) {
-	data = 0;
-    } else {
-    	data = (char *) malloc ((unsigned) len + 1);
-    	if (!data)
-	    return 0;
-    	if (fread (data, (int) sizeof (char), (int) len, file) != len) {
-	    free (data);
-	    return 0;
-    	}
-	data[len] = '\0';
+    data = (char *) malloc ((unsigned) len + 1);
+    if (!data)
+	return 0;
+    if (fread (data, (int) sizeof (char), (int) len, file) != len) {
+	free (data);
+	return 0;
     }
+    data[len] = '\0';
     *stringp = data;
     return 1;
 }
@@ -187,11 +159,7 @@ char	**stringp;
  */
 
 int
-WriteProxyFileEntry (proxyFile, theWindow)
-
-FILE *proxyFile;
-WinInfo *theWindow;
-
+WriteProxyFileEntry (FILE *proxyFile, WinInfo *theWindow)
 {
     int i;
 
@@ -201,7 +169,7 @@ WinInfo *theWindow;
 	return 0;
     if (!write_counted_string (proxyFile, theWindow->class.res_class))
 	return 0;
-    if (!write_counted_string (proxyFile, theWindow->wm_name.value))
+    if (!write_counted_string (proxyFile, (char *) theWindow->wm_name.value))
 	return 0;
     
     if (!theWindow->wm_command || theWindow->wm_command_count == 0)
@@ -223,14 +191,10 @@ WinInfo *theWindow;
 
 
 static int
-ReadProxyFileEntry (proxyFile, pentry)
-
-FILE *proxyFile;
-ProxyFileEntry **pentry;
-
+ReadProxyFileEntry (FILE *proxyFile, ProxyFileEntry **pentry)
 {
     ProxyFileEntry *entry;
-    char byte;
+    unsigned char byte;
     int i;
 
     *pentry = entry = (ProxyFileEntry *) malloc (
@@ -263,7 +227,7 @@ ProxyFileEntry **pentry;
 	entry->wm_command = NULL;
     else
     {
-	entry->wm_command = (char **) malloc (entry->wm_command_count *
+	entry->wm_command = (char **) calloc (entry->wm_command_count,
 	    sizeof (char *));
 
 	if (!entry->wm_command)
@@ -286,14 +250,12 @@ give_up:
 	free (entry->class.res_class);
     if (entry->wm_name)
 	free (entry->wm_name);
-    if (entry->wm_command_count)
+    if (entry->wm_command)
     {
 	for (i = 0; i < entry->wm_command_count; i++)
-	    if (entry->wm_command[i])
-		free (entry->wm_command[i]);
-    }
-    if (entry->wm_command)
+	    free (entry->wm_command[i]);
 	free ((char *) entry->wm_command);
+    }
     
     free ((char *) entry);
     *pentry = NULL;
@@ -303,10 +265,7 @@ give_up:
 
 
 void
-ReadProxyFile (filename)
-
-char *filename;
-
+ReadProxyFile (char *filename)
 {
     FILE *proxyFile;
     ProxyFileEntry *entry;
@@ -340,11 +299,7 @@ char *filename;
 
 
 static char *
-unique_filename (path, prefix, pFd)
-char *path;
-char *prefix;
-int *pFd;
-
+unique_filename (const char *path, const char *prefix, int *pFd)
 {
     char tempFile[PATH_MAX];
     char *ptr;
@@ -361,9 +316,7 @@ int *pFd;
 
 
 static int
-safe_directory (path)
-char *path;
-
+safe_directory (const char *path)
 {
     struct stat sbuf;
 
@@ -387,19 +340,19 @@ char *path;
 
 
 char *
-WriteProxyFile ()
-
+WriteProxyFile (void)
 {
     FILE *proxyFile = NULL;
     char *filename = NULL;
     int fd;
     const char *path;
+    char *home_path = NULL;
     WinInfo *winptr;
     Bool success = False;
 
     path = getenv ("SM_SAVE_DIR");
     if (!path)
-      path = gnome_util_home_file (NULL);
+      path = home_path = gnome_util_home_file (NULL);
     if (!path)
       path = g_get_home_dir ();
     if (!path)
@@ -438,6 +391,7 @@ WriteProxyFile ()
 
     if (proxyFile)
 	fclose (proxyFile);
+    g_free (home_path);
 
     if (success)
 	return (filename);
@@ -452,10 +406,7 @@ WriteProxyFile ()
 
 
 char *
-LookupClientID (theWindow)
-
-WinInfo *theWindow;
-
+LookupClientID (WinInfo *theWindow)
 {
     ProxyFileEntry *ptr;
     int found = 0;
@@ -466,7 +417,7 @@ WinInfo *theWindow;
 	if (!ptr->tag &&
             strcmp (theWindow->class.res_name, ptr->class.res_name) == 0 &&
 	    strcmp (theWindow->class.res_class, ptr->class.res_class) == 0 &&
-	    strcmp (theWindow->wm_name.value, ptr->wm_name) == 0)
+	    strcmp ((char *) theWindow->wm_name.value, ptr->wm_name) == 0)
 	{
 	    int i;
 

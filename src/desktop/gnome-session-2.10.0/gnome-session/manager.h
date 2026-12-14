@@ -21,6 +21,7 @@
 #define MANAGER_H
 
 #include "headers.h"
+#include "gsm-power.h"
 
 /* Start an individual client. */
 void start_client (Client* client);
@@ -44,6 +45,9 @@ gint run_command (Client* client, const gchar* command);
    Save requests are queued internally. */
 void save_session (int save_type, gboolean shutdown, int interact_style,
 		   gboolean fast);
+
+/* What to do with the computer when the session has ended. */
+GsmPowerAction get_power_action (void);
 
 /* This is called via ICE when a new client first connects.  */
 Status new_client (SmsConn connection, SmPointer data, unsigned long *maskp,

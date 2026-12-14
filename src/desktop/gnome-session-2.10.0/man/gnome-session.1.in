@@ -76,6 +76,11 @@ This variable is set to the X display being used by
 \fIgnome-session\fP. Note that if the --display option is used
 this might be different from the setting of the environment variable
 when gnome-session is invoked.
+.PP
+.B PATH, XDG_CONFIG_DIRS, XDG_DATA_DIRS, GTK_PATH
+.IP
+[!] \fIgnome-session\fP puts the folders that it was installed into in front
+of these lists, so the programs in the session find the files of the desktop.
 .SH SEE ALSO
 .BR default.session (5), gnome-session-save(1)
 .SH BUGS

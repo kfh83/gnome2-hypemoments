@@ -26,7 +26,13 @@ with the subject "subscribe".
 Installation
 ============
 
-See the file 'INSTALL'
+[!] Build and install gnome-session with Meson:
+
+	meson setup build --prefix=/opt/gnome-2.10
+	meson install -C build
+
+[!] The logout dialog can shut down and restart the computer through
+systemd-logind, elogind or GDM.
 
 How to report bugs
 ==================

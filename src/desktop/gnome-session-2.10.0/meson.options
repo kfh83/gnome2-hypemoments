@@ -1,0 +1,4 @@
+option('tcp_wrappers', type: 'feature', value: 'disabled',
+	description: '[!] Check TCP connections against /etc/hosts.allow and /etc/hosts.deny')
+option('window_manager', type: 'string', value: 'gnome-wm',
+	description: '[!] Command that starts the window manager of new sessions')

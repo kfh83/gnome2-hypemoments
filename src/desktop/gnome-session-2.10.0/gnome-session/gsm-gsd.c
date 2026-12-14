@@ -124,7 +124,7 @@ activate_cb (Bonobo_Unknown     object,
 void
 gsm_gsd_start (void)
 {
-  static GnomeSettingsData gsd = { CORBA_OBJECT_NIL };
+  static GnomeSettingsData gsd;
   CORBA_Environment ev;
   time_t now;
 
@@ -170,6 +170,7 @@ gsm_gsd_start (void)
 
   if (BONOBO_EX (&ev))
     {
+      gsd.activating = FALSE;
       gsd_set_error (&gsd, bonobo_exception_general_error_get (&ev));
       gsd_error_dialog (&gsd, NULL);
     }

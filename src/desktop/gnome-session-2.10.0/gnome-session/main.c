@@ -42,9 +42,10 @@
 #include "command.h"
 #include "splash-widget.h"
 #include "util.h"
+#include "gsm-environment.h"
+#include "gsm-power.h"
 #include "gsm-sound.h"
 #include "gsm-gsd.h"
-#include "gsm-keyring.h"
 #include "gsm-xrandr.h"
 #include "gsm-at-startup.h"
 #include "gsm-remote-desktop.h"
@@ -83,7 +84,7 @@ static const struct poptOption options[] = {
   {"purge-delay", '\0', POPT_ARG_INT, &purge_delay, 0, N_("Millisecond period spent waiting for clients to register (0=forever)"), NULL},
   {"warn-delay", '\0', POPT_ARG_INT, &warn_delay, 0, N_("Millisecond period spent waiting for clients to respond (0=forever)"), NULL},
   {"suicide-delay", '\0', POPT_ARG_INT, &suicide_delay, 0, N_("Millisecond period spent waiting for clients to die (0=forever)"), NULL},
-  {NULL, '\0', 0, NULL, 0}
+  POPT_TABLEEND
 };
 
 /* A separate function to ease the impending #if hell.  */
@@ -189,7 +190,6 @@ get_hostname (gboolean readable)
     return readable ? "(Unknown)" : NULL;
 }
 
-#ifdef ENABLE_IPV6
 /*Check whether the node is IPv6 enabled.*/
 static gboolean
 have_ipv6 (void)
@@ -203,7 +203,6 @@ have_ipv6 (void)
   }
   return FALSE;
 }
-#endif
 
 /* Check if a DNS lookup on `hostname` can be done */
 static gboolean
@@ -216,23 +215,19 @@ check_for_dns (void)
   if (!hostname)
     return FALSE;
 
-#ifdef ENABLE_IPV6
   if (have_ipv6 ())
     {
       struct addrinfo hints, *result = NULL;
 
       memset (&hints, 0, sizeof(hints));
       hints.ai_socktype = SOCK_STREAM;
-      hints.ai_flags = AI_CANONNAME;
 
       if (getaddrinfo (hostname, NULL, &hints, &result) != 0)
 	return FALSE;
 
-      if (g_ascii_strncasecmp (result->ai_canonname, hostname, 0) != 0)
-	return FALSE;
+      freeaddrinfo (result);
     } 
   else
-#endif
     {
       /*
        * FIXME:
@@ -330,6 +325,7 @@ main (int argc, char *argv[])
   
   set_lang();
   set_gtk1_theme_rcfile ();
+  gsm_environment_set_up ();
 
   /* Initialize the i18n stuff */
   bindtextdomain (GETTEXT_PACKAGE, GNOMELOCALEDIR);
@@ -397,9 +393,6 @@ main (int argc, char *argv[])
 
   ignore (SIGPIPE);
 
-  /* Need DISPLAY set */
-  gsm_keyring_daemon_start ();
-  
   /* Read in config options */  
   gconf_client = gconf_client_get_default ();
 
@@ -471,11 +464,11 @@ main (int argc, char *argv[])
 
   gsm_sound_logout ();
 
-  gsm_keyring_daemon_stop ();
-  
   gsm_shutdown_gconfd ();
 
   clean_ice ();
+
+  gsm_power_request (get_power_action ());
 
   return 0;
 }

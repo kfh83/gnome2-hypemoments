@@ -27,9 +27,12 @@
  *      Mark McLoughlin <mark@skynet.ie>
  */
 
+/* for struct ucred */
+#define _GNU_SOURCE
+
 #include <config.h>
 
-#include "gdm-logout-action.h"
+#include "gsm-power.h"
 
 #include <string.h>
 #include <errno.h>
@@ -43,7 +46,9 @@
 
 #define GDM_PROTOCOL_UPDATE_INTERVAL 1 /* seconds */
 
+#ifndef GDM_PROTOCOL_SOCKET_PATH
 #define GDM_PROTOCOL_SOCKET_PATH "/tmp/.gdm_socket"
+#endif
 
 #define GDM_PROTOCOL_MSG_CLOSE        "CLOSE"
 #define GDM_PROTOCOL_MSG_VERSION      "VERSION"
@@ -56,6 +61,13 @@
 #define GDM_ACTION_STR_REBOOT   "REBOOT"
 #define GDM_ACTION_STR_SUSPEND  "SUSPEND"
 
+typedef enum {
+        GDM_LOGOUT_ACTION_NONE     = 0,
+        GDM_LOGOUT_ACTION_SHUTDOWN = 1 << 0,
+        GDM_LOGOUT_ACTION_REBOOT   = 1 << 1,
+        GDM_LOGOUT_ACTION_SUSPEND  = 1 << 2
+} GdmLogoutAction;
+
 typedef struct {
         int fd;
 	char *auth_cookie;
@@ -66,12 +78,7 @@ typedef struct {
         time_t last_update;
 } GdmProtocolData;
 
-static GdmProtocolData gdm_protocol_data = {
-        0,
-        GDM_LOGOUT_ACTION_NONE,
-        GDM_LOGOUT_ACTION_NONE,
-        0
-};
+static GdmProtocolData gdm_protocol_data;
 
 static char *
 gdm_send_protocol_msg (GdmProtocolData *data,
@@ -224,6 +231,17 @@ gdm_shutdown_protocol_connection (GdmProtocolData *data)
         data->fd = 0;
 }
 
+/* Any user can create the socket when GDM doesn't run, and the cookie that authenticates gives access to the display. */
+static gboolean
+gdm_owns_socket (int fd)
+{
+        struct ucred peer;
+        socklen_t    size = sizeof (peer);
+
+        return getsockopt (fd, SOL_SOCKET, SO_PEERCRED, &peer, &size) == 0 &&
+                (peer.uid == 0 || peer.uid == geteuid ());
+}
+
 static gboolean
 gdm_init_protocol_connection (GdmProtocolData *data)
 {
@@ -244,14 +262,22 @@ gdm_init_protocol_connection (GdmProtocolData *data)
         addr.sun_family = AF_UNIX;
 
         if (connect (data->fd, (struct sockaddr *) &addr, sizeof (addr)) < 0) {
-                g_warning ("Failed to establish a connection with GDM: %s",
-                           g_strerror (errno));
+                /* Other display managers have no such socket. */
+                if (errno != ENOENT)
+                        g_warning ("Failed to establish a connection with GDM: %s",
+                                   g_strerror (errno));
+		gdm_shutdown_protocol_connection (data);
+                return FALSE;
+        }
+
+        if (!gdm_owns_socket (data->fd)) {
+                g_warning ("[!] Another user owns %s.", GDM_PROTOCOL_SOCKET_PATH);
 		gdm_shutdown_protocol_connection (data);
                 return FALSE;
         }
 
         response = gdm_send_protocol_msg (data, GDM_PROTOCOL_MSG_VERSION);
-        if (!response || strncmp (response, "GDM ", strlen ("GDM ") != 0)) {
+        if (!response || strncmp (response, "GDM ", strlen ("GDM ")) != 0) {
                 g_free (response);
 
                 g_warning ("Failed to get protocol version from GDM");
@@ -259,6 +285,7 @@ gdm_init_protocol_connection (GdmProtocolData *data)
 
                 return FALSE;
         }
+        g_free (response);
 
         if (!gdm_authenticate_connection (data)) {
                 g_warning ("Failed to authenticate with GDM");
@@ -338,7 +365,7 @@ gdm_update_logout_actions (GdmProtocolData *data)
         gdm_shutdown_protocol_connection (data);
 }
 
-gboolean
+static gboolean
 gdm_supports_logout_action (GdmLogoutAction action)
 {
         gdm_update_logout_actions (&gdm_protocol_data);
@@ -346,23 +373,16 @@ gdm_supports_logout_action (GdmLogoutAction action)
         return (gdm_protocol_data.available_actions & action) != 0;
 }
 
-GdmLogoutAction
-gdm_get_logout_action (void)
-{
-        gdm_update_logout_actions (&gdm_protocol_data);
-        
-        return gdm_protocol_data.current_actions;
-}
-
-void
+static gboolean
 gdm_set_logout_action (GdmLogoutAction action)
 {
 	char *action_str = NULL;
         char *msg;
         char *response;
+        gboolean accepted;
 
         if (!gdm_init_protocol_connection (&gdm_protocol_data))
-                return;
+                return FALSE;
 
         switch (action) {
         case GDM_LOGOUT_ACTION_NONE:
@@ -382,11 +402,35 @@ gdm_set_logout_action (GdmLogoutAction action)
         msg = g_strdup_printf (GDM_PROTOCOL_MSG_SET_ACTION " %s", action_str);
 
         response = gdm_send_protocol_msg (&gdm_protocol_data, msg);
-        
+        accepted = response != NULL && strcmp (response, "OK") == 0;
+
         g_free (msg);
         g_free (response);
 
 	gdm_protocol_data.last_update = 0;
 
         gdm_shutdown_protocol_connection (&gdm_protocol_data);
+
+        return accepted;
 }
+
+static GdmLogoutAction
+gdm_action (GsmPowerAction action)
+{
+        return action == GSM_POWER_RESTART ? GDM_LOGOUT_ACTION_REBOOT : GDM_LOGOUT_ACTION_SHUTDOWN;
+}
+
+static gboolean
+gdm_supports (GsmPowerAction action)
+{
+        return gdm_supports_logout_action (gdm_action (action));
+}
+
+/* GDM does this after the session. */
+static gboolean
+gdm_request (GsmPowerAction action)
+{
+        return gdm_set_logout_action (gdm_action (action));
+}
+
+const GsmPowerService gsm_power_gdm = { gdm_supports, gdm_request };

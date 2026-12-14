@@ -67,13 +67,14 @@ static GdkPixbuf *style_pixmap[GSM_NSTYLES];
 
 static void create_stock_menu_pixmaps (GsmClientList *client_list);
 
-static GsmClientClass *gsm_client_row_parent_class = NULL;
 
 static void client_remove   (GsmClient* client);
 static void client_command  (GsmClient* client, gchar* command);
 static void client_state    (GsmClient* client, GsmState state);
 static void client_style    (GsmClient* client, GsmStyle style);
 static void client_order    (GsmClient* client, guint order);
+
+G_DEFINE_TYPE (GsmClientRow, gsm_client_row, GSM_TYPE_CLIENT)
 
 static void 
 gsm_client_row_finalize (GObject *object)
@@ -102,35 +103,10 @@ gsm_client_row_class_init (GsmClientRowClass *klass)
 }
 
 static void
-gsm_client_row_instance_init (GsmClientRow *client_row)
+gsm_client_row_init (GsmClientRow *client_row)
 {
   client_row->state  = GSM_CLIENT_ROW_NEW;
   client_row->change = GSM_CLIENT_ROW_NONE;
-}
-
-GType
-gsm_client_row_get_type (void)
-{
-	static GType retval = 0;
-
-	if (!retval) {
-		static const GTypeInfo info = {
-			sizeof (GsmClientRowClass),
-			(GBaseInitFunc)     NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc)    gsm_client_row_class_init,
-			NULL,               /* class_finalize */
-			NULL,               /* class_data */
-			sizeof (GsmClientRow),
-			0,                  /* n_preallocs */
-			(GInstanceInitFunc) gsm_client_row_instance_init
-		};
-
-		retval = g_type_register_static (GSM_TYPE_CLIENT, "GsmClientRow", &info, 0);
-		gsm_client_row_parent_class = g_type_class_ref (GSM_TYPE_CLIENT);
-	}
-
-	return retval;
 }
 
 GsmClientRow * 
