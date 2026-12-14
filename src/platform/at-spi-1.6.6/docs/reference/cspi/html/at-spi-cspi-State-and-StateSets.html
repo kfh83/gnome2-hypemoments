@@ -1,0 +1,592 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>State and StateSets</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="AT-SPI C Bindings Reference Manual">
+<link rel="up" href="spi-accessible.html" title="Basic Accessible Object Methods and Interface Query">
+<link rel="prev" href="at-spi-cspi-AccessibleRelations-and-RelationSets.html" title="AccessibleRelations and RelationSets">
+<link rel="next" href="spi-component.html" title="Subinterface Methods">
+<meta name="generator" content="GTK-Doc V1.4 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="spi-main.html" title="SPI Main Event Loop and Registry">
+<link rel="chapter" href="spi-application.html" title="AccessibleApplication Methods">
+<link rel="chapter" href="spi-accessible.html" title="Basic Accessible Object Methods and Interface Query">
+<link rel="chapter" href="spi-component.html" title="Subinterface Methods">
+<link rel="chapter" href="ch05.html" title="Auxiliary Types">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="at-spi-cspi-AccessibleRelations-and-RelationSets.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="spi-accessible.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">AT-SPI C Bindings Reference Manual</th>
+<td><a accesskey="n" href="spi-component.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="at-spi-cspi-State-and-StateSets"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">State and StateSets</span></h2>
+<p>State and StateSets &#8212; </p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+enum        <a href="at-spi-cspi-State-and-StateSets.html#AccessibleState">AccessibleState</a>;
+struct      <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet">AccessibleStateSet</a>;
+void        <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet-ref">AccessibleStateSet_ref</a>          (<a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet">AccessibleStateSet</a> *obj);
+void        <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet-unref">AccessibleStateSet_unref</a>        (<a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet">AccessibleStateSet</a> *obj);
+void        <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet-add">AccessibleStateSet_add</a>          (<a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet">AccessibleStateSet</a> *obj,
+                                             <a href="at-spi-cspi-State-and-StateSets.html#AccessibleState">AccessibleState</a> state);
+<a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet">AccessibleStateSet</a>* <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet-compare">AccessibleStateSet_compare</a>
+                                            (<a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet">AccessibleStateSet</a> *obj,
+                                             <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet">AccessibleStateSet</a> *obj2);
+SPIBoolean  <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet-contains">AccessibleStateSet_contains</a>     (<a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet">AccessibleStateSet</a> *obj,
+                                             <a href="at-spi-cspi-State-and-StateSets.html#AccessibleState">AccessibleState</a> state);
+SPIBoolean  <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet-equals">AccessibleStateSet_equals</a>       (<a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet">AccessibleStateSet</a> *obj,
+                                             <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet">AccessibleStateSet</a> *obj2);
+SPIBoolean  <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet-isEmpty">AccessibleStateSet_isEmpty</a>      (<a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet">AccessibleStateSet</a> *obj);
+void        <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet-remove">AccessibleStateSet_remove</a>       (<a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet">AccessibleStateSet</a> *obj,
+                                             <a href="at-spi-cspi-State-and-StateSets.html#AccessibleState">AccessibleState</a> state);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2546250"></a><h2>Description</h2>
+<p>
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2546259"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2546265"></a><h3>
+<a name="AccessibleState"></a>enum AccessibleState</h3>
+<a class="indexterm" name="id2546276"></a><pre class="programlisting">typedef enum
+{
+  SPI_STATE_INVALID,
+  SPI_STATE_ACTIVE,
+  SPI_STATE_ARMED,
+  SPI_STATE_BUSY,
+  SPI_STATE_CHECKED,
+  SPI_STATE_COLLAPSED,
+  SPI_STATE_DEFUNCT,
+  SPI_STATE_EDITABLE,
+  SPI_STATE_ENABLED,
+  SPI_STATE_EXPANDABLE,
+  SPI_STATE_EXPANDED,
+  SPI_STATE_FOCUSABLE,
+  SPI_STATE_FOCUSED,
+  SPI_STATE_HORIZONTAL,
+  SPI_STATE_ICONIFIED,
+  SPI_STATE_MODAL,
+  SPI_STATE_MULTI_LINE,
+  SPI_STATE_MULTISELECTABLE,
+  SPI_STATE_OPAQUE,
+  SPI_STATE_PRESSED,
+  SPI_STATE_RESIZABLE,
+  SPI_STATE_SELECTABLE,
+  SPI_STATE_SELECTED,
+  SPI_STATE_SENSITIVE,
+  SPI_STATE_SHOWING,
+  SPI_STATE_SINGLE_LINE,
+  SPI_STATE_STALE,
+  SPI_STATE_TRANSIENT,
+  SPI_STATE_VERTICAL,
+  SPI_STATE_VISIBLE,
+  SPI_STATE_MANAGES_DESCENDANTS, 
+  SPI_STATE_INDETERMINATE, 
+  SPI_STATE_LAST_DEFINED
+} AccessibleState;
+</pre>
+<p>
+The possibles states of an object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_INVALID</code></span></td>
+<td> Indicates an invalid state
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_ACTIVE</code></span></td>
+<td> Indicates a window is currently the active window 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_ARMED</code></span></td>
+<td> Indicates that the object is armed
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_BUSY</code></span></td>
+<td> Indicates the current object is busy 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_CHECKED</code></span></td>
+<td> Indicates this object is currently checked 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_COLLAPSED</code></span></td>
+<td> Indicates this object is collapsed 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_DEFUNCT</code></span></td>
+<td> Indicates the user interface object corresponding to this object no longer exists 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_EDITABLE</code></span></td>
+<td> Indicates the user can change the contents of this object
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_ENABLED</code></span></td>
+<td> Indicates that this object is enabled 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_EXPANDABLE</code></span></td>
+<td> Indicates this object allows progressive disclosure of its children 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_EXPANDED</code></span></td>
+<td> Indicates this object its expanded
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_FOCUSABLE</code></span></td>
+<td> Indicates this object can accept keyboard focus, which means all events resulting from typing on the keyboard will normally be passed to it when it has focus
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_FOCUSED</code></span></td>
+<td> Indicates this object currently has the keyboard focus 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_HORIZONTAL</code></span></td>
+<td> Indicates the orientation of thsi object is horizontal
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_ICONIFIED</code></span></td>
+<td> Indicates this object is minimized and is represented only by an icon
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_MODAL</code></span></td>
+<td> Indicates something must be done with this object before the user can interact with an object in a different window
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_MULTI_LINE</code></span></td>
+<td> Indicates this (text) object can contain multiple lines of text
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_MULTISELECTABLE</code></span></td>
+<td> Indicates this object allows more than one of its children to be selected at the same time
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_OPAQUE</code></span></td>
+<td> Indicates this object paints every pixel within its rectangular region
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_PRESSED</code></span></td>
+<td> Indicates this object is currently pressed
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_RESIZABLE</code></span></td>
+<td> Indicates the size of this object is not fixed
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_SELECTABLE</code></span></td>
+<td> Indicates this object is the child of an object that allows its children to be selected and that this child is one of those children that can be selected
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_SELECTED</code></span></td>
+<td> Indicates this object is the child of an object that allows its children to be selected and that this child is one of those children that has been selected
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_SENSITIVE</code></span></td>
+<td> Indicates this object is sensitive
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_SHOWING</code></span></td>
+<td> Indicates this object, the object's parent, the object's parent's parent, and so on, are all visible
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_SINGLE_LINE</code></span></td>
+<td> Indicates this (text) object can contain only a single line of text
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_STALE</code></span></td>
+<td> Indicates that the index associated with this object has changed since the user accessed the object
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_TRANSIENT</code></span></td>
+<td> Indicates this object is transient
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_VERTICAL</code></span></td>
+<td> Indicates the orientation of this object is vertical
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_VISIBLE</code></span></td>
+<td> Indicates this object is visible 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_MANAGES_DESCENDANTS</code></span></td>
+<td> Indicates that "active-descendant-changed" 
+event is sent when children become 'active' (i.e. are selected or navigated 
+to onscreen).  Used to prevent need to enumerate all children in very large 
+containers, like tables.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_INDETERMINATE</code></span></td>
+<td> Indicates that a check box is in a state other than checked or not checked.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_STATE_LAST_DEFINED</code></span></td>
+<td> Not a valid state, used for finding end of enumeration
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2546834"></a><h3>
+<a name="AccessibleStateSet"></a>struct AccessibleStateSet</h3>
+<a class="indexterm" name="id2546845"></a><pre class="programlisting">struct AccessibleStateSet {
+	guint   ref_count;
+	GArray *states;
+};
+</pre>
+<p>
+An AccessibleStateSet determines a component's state set. It is composed of 
+a set of AccessibleState values.
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2546862"></a><h3>
+<a name="AccessibleStateSet-ref"></a>AccessibleStateSet_ref ()</h3>
+<a class="indexterm" name="id2546873"></a><pre class="programlisting">void        AccessibleStateSet_ref          (<a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet">AccessibleStateSet</a> *obj);</pre>
+<p>
+Increment the reference count for an <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet"><span class="type">AccessibleStateSet</span></a> object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet"><span class="type">AccessibleStateSet</span></a> object on which to operate.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2546940"></a><h3>
+<a name="AccessibleStateSet-unref"></a>AccessibleStateSet_unref ()</h3>
+<a class="indexterm" name="id2546951"></a><pre class="programlisting">void        AccessibleStateSet_unref        (<a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet">AccessibleStateSet</a> *obj);</pre>
+<p>
+Decrement the reference count for an <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet"><span class="type">AccessibleStateSet</span></a> object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet"><span class="type">AccessibleStateSet</span></a> object on which to operate.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2547019"></a><h3>
+<a name="AccessibleStateSet-add"></a>AccessibleStateSet_add ()</h3>
+<a class="indexterm" name="id2547030"></a><pre class="programlisting">void        AccessibleStateSet_add          (<a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet">AccessibleStateSet</a> *obj,
+                                             <a href="at-spi-cspi-State-and-StateSets.html#AccessibleState">AccessibleState</a> state);</pre>
+<p>
+Add a particular <a href="at-spi-cspi-State-and-StateSets.html#AccessibleState"><span class="type">AccessibleState</span></a> to an <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet"><span class="type">AccessibleStateSet</span></a> (i.e. set the
+      given state to <span class="type">TRUE</span> in the stateset.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet"><span class="type">AccessibleStateSet</span></a> object on which to operate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>state</code></em>&#160;:</span></td>
+<td> an <a href="at-spi-cspi-State-and-StateSets.html#AccessibleState"><span class="type">AccessibleState</span></a> to be added to the specified <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet"><span class="type">AccessibleStateSet</span></a>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2547153"></a><h3>
+<a name="AccessibleStateSet-compare"></a>AccessibleStateSet_compare ()</h3>
+<a class="indexterm" name="id2547165"></a><pre class="programlisting"><a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet">AccessibleStateSet</a>* AccessibleStateSet_compare
+                                            (<a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet">AccessibleStateSet</a> *obj,
+                                             <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet">AccessibleStateSet</a> *obj2);</pre>
+<p>
+Determine the differences between two instances of <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet"><span class="type">AccessibleStateSet</span></a>.
+Not Yet Implemented.
+.
+<em class="parameter"><code>see</code></em> <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet-equals"><code class="function">AccessibleStateSet_equals()</code></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the first <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet"><span class="type">AccessibleStateSet</span></a> object on which to operate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj2</code></em>&#160;:</span></td>
+<td> a pointer to the second <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet"><span class="type">AccessibleStateSet</span></a> object on which to operate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> an <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet"><span class="type">AccessibleStateSet</span></a> object containing all states contained on one of
+         the two sets but not the other.
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2547301"></a><h3>
+<a name="AccessibleStateSet-contains"></a>AccessibleStateSet_contains ()</h3>
+<a class="indexterm" name="id2547312"></a><pre class="programlisting">SPIBoolean  AccessibleStateSet_contains     (<a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet">AccessibleStateSet</a> *obj,
+                                             <a href="at-spi-cspi-State-and-StateSets.html#AccessibleState">AccessibleState</a> state);</pre>
+<p>
+Determine whether a given <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet"><span class="type">AccessibleStateSet</span></a> includes a given state; that is,
+      whether <em class="parameter"><code>state</code></em> is true for the stateset in question.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet"><span class="type">AccessibleStateSet</span></a> object on which to operate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>state</code></em>&#160;:</span></td>
+<td> an <a href="at-spi-cspi-State-and-StateSets.html#AccessibleState"><span class="type">AccessibleState</span></a> for which the specified <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet"><span class="type">AccessibleStateSet</span></a>
+      will be queried.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <span class="type">TRUE</span> if <em class="parameter"><code>state</code></em> is true/included in the given <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet"><span class="type">AccessibleStateSet</span></a>,
+         otherwise <span class="type">FALSE</span>.
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2547466"></a><h3>
+<a name="AccessibleStateSet-equals"></a>AccessibleStateSet_equals ()</h3>
+<a class="indexterm" name="id2547478"></a><pre class="programlisting">SPIBoolean  AccessibleStateSet_equals       (<a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet">AccessibleStateSet</a> *obj,
+                                             <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet">AccessibleStateSet</a> *obj2);</pre>
+<p>
+Determine whether two instances of <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet"><span class="type">AccessibleStateSet</span></a> are equivalent (i.e.
+        consist of the same <span class="type">AccessibleStates</span>).  Useful for checking multiple
+        state variables at once; construct the target state then compare against it.
+</p>
+<p>
+<em class="parameter"><code>see</code></em> <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet-compare"><code class="function">AccessibleStateSet_compare()</code></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the first <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet"><span class="type">AccessibleStateSet</span></a> object on which to operate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj2</code></em>&#160;:</span></td>
+<td> a pointer to the second <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet"><span class="type">AccessibleStateSet</span></a> object on which to operate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <span class="type">TRUE</span> if the two <span class="type">AccessibleStateSets</span> are equivalent,
+         otherwise <span class="type">FALSE</span>.
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2547643"></a><h3>
+<a name="AccessibleStateSet-isEmpty"></a>AccessibleStateSet_isEmpty ()</h3>
+<a class="indexterm" name="id2547655"></a><pre class="programlisting">SPIBoolean  AccessibleStateSet_isEmpty      (<a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet">AccessibleStateSet</a> *obj);</pre>
+<p>
+Determine whether a given <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet"><span class="type">AccessibleStateSet</span></a> is the empty set.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet"><span class="type">AccessibleStateSet</span></a> object on which to operate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <span class="type">TRUE</span> if the given <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet"><span class="type">AccessibleStateSet</span></a> contains no (true) states,
+         otherwise <span class="type">FALSE</span>.
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2547757"></a><h3>
+<a name="AccessibleStateSet-remove"></a>AccessibleStateSet_remove ()</h3>
+<a class="indexterm" name="id2547768"></a><pre class="programlisting">void        AccessibleStateSet_remove       (<a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet">AccessibleStateSet</a> *obj,
+                                             <a href="at-spi-cspi-State-and-StateSets.html#AccessibleState">AccessibleState</a> state);</pre>
+<p>
+Remove a particular <a href="at-spi-cspi-State-and-StateSets.html#AccessibleState"><span class="type">AccessibleState</span></a> to an <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet"><span class="type">AccessibleStateSet</span></a> (i.e. set the
+      given state to <span class="type">FALSE</span> in the stateset.)</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet"><span class="type">AccessibleStateSet</span></a> object on which to operate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>state</code></em>&#160;:</span></td>
+<td> an <a href="at-spi-cspi-State-and-StateSets.html#AccessibleState"><span class="type">AccessibleState</span></a> to be removed from the specified <a href="at-spi-cspi-State-and-StateSets.html#AccessibleStateSet"><span class="type">AccessibleStateSet</span></a>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="at-spi-cspi-AccessibleRelations-and-RelationSets.html"><b>&lt;&lt;&#160;AccessibleRelations and RelationSets</b></a></td>
+<td align="right"><a accesskey="n" href="spi-component.html"><b>Subinterface Methods&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

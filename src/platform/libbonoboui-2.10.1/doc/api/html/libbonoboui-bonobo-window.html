@@ -1,0 +1,541 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>bonobo-window</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.69.1">
+<link rel="start" href="index.html" title="LibBonoboUI API Reference Manual">
+<link rel="up" href="bonobo-ui.html" title="Bonobo UI">
+<link rel="prev" href="libbonoboui-bonobo-widget.html" title="BonoboWidget">
+<link rel="next" href="libbonoboui-bonobo-ui-component.html" title="BonoboUIComponent">
+<meta name="generator" content="GTK-Doc V1.4 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Object Hierarchy">
+<link rel="chapter" href="bonobo-controls.html" title="Controls">
+<link rel="chapter" href="bonobo-ui.html" title="Bonobo UI">
+<link rel="chapter" href="bonobo-support-utilities.html" title="Supporting Classes">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="libbonoboui-bonobo-widget.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="bonobo-ui.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">LibBonoboUI API Reference Manual</th>
+<td><a accesskey="n" href="libbonoboui-bonobo-ui-component.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="libbonoboui-bonobo-window"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">bonobo-window</span></h2>
+<p>bonobo-window &#8212; </p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<a name="BonoboWindow"></a><pre class="synopsis">
+
+
+
+            <a href="libbonoboui-bonobo-window.html#BonoboWindowPrivate">BonoboWindowPrivate</a>;
+            <a href="libbonoboui-bonobo-window.html#BonoboWindow-struct">BonoboWindow</a>;
+            <a href="libbonoboui-bonobo-window.html#BonoboWindowClass">BonoboWindowClass</a>;
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libbonoboui-bonobo-window.html#bonobo-window-construct">bonobo_window_construct</a>         (<a href="libbonoboui-bonobo-window.html#BonoboWindow">BonoboWindow</a> *win,
+                                             <a href="libbonoboui-bonobo-ui-container.html#BonoboUIContainer">BonoboUIContainer</a> *ui_container,
+                                             const char *win_name,
+                                             const char *title);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libbonoboui-bonobo-window.html#bonobo-window-new">bonobo_window_new</a>               (const char *win_name,
+                                             const char *title);
+void        <a href="libbonoboui-bonobo-window.html#bonobo-window-set-contents">bonobo_window_set_contents</a>      (<a href="libbonoboui-bonobo-window.html#BonoboWindow">BonoboWindow</a> *win,
+                                             <a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a> *contents);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libbonoboui-bonobo-window.html#bonobo-window-get-contents">bonobo_window_get_contents</a>      (<a href="libbonoboui-bonobo-window.html#BonoboWindow">BonoboWindow</a> *win);
+<a href="libbonoboui-bonobo-ui-engine.html#BonoboUIEngine">BonoboUIEngine</a>* <a href="libbonoboui-bonobo-window.html#bonobo-window-get-ui-engine">bonobo_window_get_ui_engine</a> (<a href="libbonoboui-bonobo-window.html#BonoboWindow">BonoboWindow</a> *win);
+<a href="libbonoboui-bonobo-ui-container.html#BonoboUIContainer">BonoboUIContainer</a>* <a href="libbonoboui-bonobo-window.html#bonobo-window-get-ui-container">bonobo_window_get_ui_container</a>
+                                            (<a href="libbonoboui-bonobo-window.html#BonoboWindow">BonoboWindow</a> *win);
+void        <a href="libbonoboui-bonobo-window.html#bonobo-window-set-name">bonobo_window_set_name</a>          (<a href="libbonoboui-bonobo-window.html#BonoboWindow">BonoboWindow</a> *win,
+                                             const char *win_name);
+char*       <a href="libbonoboui-bonobo-window.html#bonobo-window-get-name">bonobo_window_get_name</a>          (<a href="libbonoboui-bonobo-window.html#BonoboWindow">BonoboWindow</a> *win);
+<a
+href="../gtk/gtk-Keyboard-Accelerators.html#GtkAccelGroup"
+>GtkAccelGroup</a>* <a href="libbonoboui-bonobo-window.html#bonobo-window-get-accel-group">bonobo_window_get_accel_group</a>
+                                            (<a href="libbonoboui-bonobo-window.html#BonoboWindow">BonoboWindow</a> *win);
+void        <a href="libbonoboui-bonobo-window.html#bonobo-window-add-popup">bonobo_window_add_popup</a>         (<a href="libbonoboui-bonobo-window.html#BonoboWindow">BonoboWindow</a> *win,
+                                             <a
+href="../gtk/GtkMenu.html"
+>GtkMenu</a> *popup,
+                                             const char *path);
+void        <a href="libbonoboui-bonobo-window.html#bonobo-window-remove-popup">bonobo_window_remove_popup</a>      (<a href="libbonoboui-bonobo-window.html#BonoboWindow">BonoboWindow</a> *win,
+                                             const char *path);
+
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2566250"></a><h2>Object Hierarchy</h2>
+<pre class="synopsis">
+
+  <a
+href="../gobject/gobject-The-Base-Object-Type.html#GObject"
+>GObject</a>
+   +----<a
+href="../gtk/GtkObject.html"
+>GtkObject</a>
+         +----<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>
+               +----<a
+href="../gtk/GtkContainer.html"
+>GtkContainer</a>
+                     +----<a
+href="../gtk/GtkBin.html"
+>GtkBin</a>
+                           +----<a
+href="../gtk/GtkWindow.html"
+>GtkWindow</a>
+                                 +----BonoboWindow
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2566306"></a><h2>Implemented Interfaces</h2>
+<p>
+BonoboWindow implements
+ AtkImplementorIface.</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2566324"></a><h2>Properties</h2>
+<pre class="synopsis">
+
+  "<a href="libbonoboui-bonobo-window.html#BonoboWindow--win-name">win-name</a>"             <a
+href="../gobject/gobject-Standard-Parameter-and-Value-Types.html#gchararray"
+>gchararray</a>            : Read / Write / Construct
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2566354"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2566364"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2566370"></a><h3>
+<a name="BonoboWindowPrivate"></a>BonoboWindowPrivate</h3>
+<a class="indexterm" name="id2566380"></a><pre class="programlisting">typedef struct _BonoboWindowPrivate BonoboWindowPrivate;</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2566396"></a><h3>
+<a name="BonoboWindow-struct"></a>BonoboWindow</h3>
+<a class="indexterm" name="id2566406"></a><pre class="programlisting">typedef struct _BonoboWindow BonoboWindow;</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2566422"></a><h3>
+<a name="BonoboWindowClass"></a>BonoboWindowClass</h3>
+<a class="indexterm" name="id2566432"></a><pre class="programlisting">typedef struct {
+	GtkWindowClass    parent_class;
+
+	gpointer dummy[4];
+} BonoboWindowClass;
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2566449"></a><h3>
+<a name="bonobo-window-construct"></a>bonobo_window_construct ()</h3>
+<a class="indexterm" name="id2566460"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  bonobo_window_construct         (<a href="libbonoboui-bonobo-window.html#BonoboWindow">BonoboWindow</a> *win,
+                                             <a href="libbonoboui-bonobo-ui-container.html#BonoboUIContainer">BonoboUIContainer</a> *ui_container,
+                                             const char *win_name,
+                                             const char *title);</pre>
+<p>
+Don't use this ever - use construct time properties instead.
+TODO: Remove this when we are allowed API changes.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>win</code></em>&#160;:</span></td>
+<td> the window to construct
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ui_container</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>win_name</code></em>&#160;:</span></td>
+<td> the window name
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>title</code></em>&#160;:</span></td>
+<td> the window's title for the title bar
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a constructed window
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2566588"></a><h3>
+<a name="bonobo-window-new"></a>bonobo_window_new ()</h3>
+<a class="indexterm" name="id2566599"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  bonobo_window_new               (const char *win_name,
+                                             const char *title);</pre>
+<p>
+</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>win_name</code></em>&#160;:</span></td>
+<td> the window name
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>title</code></em>&#160;:</span></td>
+<td> the window's title for the title bar
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a new BonoboWindow
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2566681"></a><h3>
+<a name="bonobo-window-set-contents"></a>bonobo_window_set_contents ()</h3>
+<a class="indexterm" name="id2566693"></a><pre class="programlisting">void        bonobo_window_set_contents      (<a href="libbonoboui-bonobo-window.html#BonoboWindow">BonoboWindow</a> *win,
+                                             <a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a> *contents);</pre>
+<p>
+Insert a widget into the main window contents.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>win</code></em>&#160;:</span></td>
+<td> the bonobo window
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>contents</code></em>&#160;:</span></td>
+<td> the new widget for it to contain.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2566765"></a><h3>
+<a name="bonobo-window-get-contents"></a>bonobo_window_get_contents ()</h3>
+<a class="indexterm" name="id2566776"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  bonobo_window_get_contents      (<a href="libbonoboui-bonobo-window.html#BonoboWindow">BonoboWindow</a> *win);</pre>
+<p>
+</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>win</code></em>&#160;:</span></td>
+<td> the bonobo window
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the contained widget
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2566836"></a><h3>
+<a name="bonobo-window-get-ui-engine"></a>bonobo_window_get_ui_engine ()</h3>
+<a class="indexterm" name="id2566848"></a><pre class="programlisting"><a href="libbonoboui-bonobo-ui-engine.html#BonoboUIEngine">BonoboUIEngine</a>* bonobo_window_get_ui_engine (<a href="libbonoboui-bonobo-window.html#BonoboWindow">BonoboWindow</a> *win);</pre>
+<p>
+</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>win</code></em>&#160;:</span></td>
+<td> the bonobo window
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the <a href="libbonoboui-bonobo-ui-engine.html#BonoboUIEngine"><span class="type">BonoboUIEngine</span></a>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2566916"></a><h3>
+<a name="bonobo-window-get-ui-container"></a>bonobo_window_get_ui_container ()</h3>
+<a class="indexterm" name="id2566926"></a><pre class="programlisting"><a href="libbonoboui-bonobo-ui-container.html#BonoboUIContainer">BonoboUIContainer</a>* bonobo_window_get_ui_container
+                                            (<a href="libbonoboui-bonobo-window.html#BonoboWindow">BonoboWindow</a> *win);</pre>
+<p>
+</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>win</code></em>&#160;:</span></td>
+<td> the bonobo window
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the <a href="libbonoboui-bonobo-ui-container.html#BonoboUIContainer"><span class="type">BonoboUIContainer</span></a>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2566996"></a><h3>
+<a name="bonobo-window-set-name"></a>bonobo_window_set_name ()</h3>
+<a class="indexterm" name="id2567006"></a><pre class="programlisting">void        bonobo_window_set_name          (<a href="libbonoboui-bonobo-window.html#BonoboWindow">BonoboWindow</a> *win,
+                                             const char *win_name);</pre>
+<p>
+Set the name of the window - used for configuration
+serialization.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>win</code></em>&#160;:</span></td>
+<td> the bonobo window
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>win_name</code></em>&#160;:</span></td>
+<td> the window name
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2567079"></a><h3>
+<a name="bonobo-window-get-name"></a>bonobo_window_get_name ()</h3>
+<a class="indexterm" name="id2567090"></a><pre class="programlisting">char*       bonobo_window_get_name          (<a href="libbonoboui-bonobo-window.html#BonoboWindow">BonoboWindow</a> *win);</pre>
+<p>
+</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>win</code></em>&#160;:</span></td>
+<td> the bonobo window
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the name of the window
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2567150"></a><h3>
+<a name="bonobo-window-get-accel-group"></a>bonobo_window_get_accel_group ()</h3>
+<a class="indexterm" name="id2567161"></a><pre class="programlisting"><a
+href="../gtk/gtk-Keyboard-Accelerators.html#GtkAccelGroup"
+>GtkAccelGroup</a>* bonobo_window_get_accel_group
+                                            (<a href="libbonoboui-bonobo-window.html#BonoboWindow">BonoboWindow</a> *win);</pre>
+<p>
+</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>win</code></em>&#160;:</span></td>
+<td> the bonobo window
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the associated accelerator group for this window
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2567223"></a><h3>
+<a name="bonobo-window-add-popup"></a>bonobo_window_add_popup ()</h3>
+<a class="indexterm" name="id2567234"></a><pre class="programlisting">void        bonobo_window_add_popup         (<a href="libbonoboui-bonobo-window.html#BonoboWindow">BonoboWindow</a> *win,
+                                             <a
+href="../gtk/GtkMenu.html"
+>GtkMenu</a> *popup,
+                                             const char *path);</pre>
+<p>
+Add a popup <em class="parameter"><code>menu</code></em> at <em class="parameter"><code>path</code></em></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>win</code></em>&#160;:</span></td>
+<td> the window
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>popup</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>path</code></em>&#160;:</span></td>
+<td> the path
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2567338"></a><h3>
+<a name="bonobo-window-remove-popup"></a>bonobo_window_remove_popup ()</h3>
+<a class="indexterm" name="id2567349"></a><pre class="programlisting">void        bonobo_window_remove_popup      (<a href="libbonoboui-bonobo-window.html#BonoboWindow">BonoboWindow</a> *win,
+                                             const char *path);</pre>
+<p>
+Remove the popup at <em class="parameter"><code>path</code></em></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>win</code></em>&#160;:</span></td>
+<td> the window
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>path</code></em>&#160;:</span></td>
+<td> the path
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2567426"></a><h2>Properties</h2>
+<div class="refsect2" lang="en">
+<a name="id2567432"></a><h3>
+<a name="BonoboWindow--win-name"></a>The "<code class="literal">win-name</code>" property</h3>
+<pre class="programlisting">  "win-name"             <a
+href="../gobject/gobject-Standard-Parameter-and-Value-Types.html#gchararray"
+>gchararray</a>            : Read / Write / Construct</pre>
+<p>Name of the window - used for configuration serialization.</p>
+<p>Default value: NULL</p>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="libbonoboui-bonobo-widget.html"><b>&lt;&lt;&#160;BonoboWidget</b></a></td>
+<td align="right"><a accesskey="n" href="libbonoboui-bonobo-ui-component.html"><b>BonoboUIComponent&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

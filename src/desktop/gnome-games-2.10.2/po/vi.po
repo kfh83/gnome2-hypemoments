@@ -1,0 +1,6590 @@
+# Vietnamese translation for Gnome-games.
+# Copyright © 2005 Free Software Foundation, Inc.
+# T.M.Thanh <tmthanh@yahoo.com>, 2002.
+# Clytie Siddall <clytie@riverland.net.au>, 2005.
+msgid ""
+msgstr ""
+"Project-Id-Version: Gnome-games for Gnome v2.10\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-05-08 04:48+0000\n"
+"PO-Revision-Date: 2005-05-09 16:17+0930\n"
+"Last-Translator: Clytie Siddall <clytie@riverland.net.au>\n"
+"Language-Team: Gnome-Vi <Gnomevi-list@lists.sourceforge.net>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0\n"
+
+#:../aisleriot/aisleriot.schemas.in.h:1
+msgid ""
+"A list of strings that come in the form of a quintuple: name, wins, total "
+"games played, best time (in seconds) and worst time (also in seconds). "
+"Unplayed games do not need to be represented."
+msgstr "Một danh sách chuỗi dạng năm phần: tên, lần thắng, tổng trò đã chơi, thời gian tốt nhất (theo giây) và thời gian xấu nhất (theo giây). Không cần hiển thị trò chưa chơi."
+
+#:../aisleriot/aisleriot.schemas.in.h:2
+msgid "Select the style of control"
+msgstr "Hãy chọn kiểu điều khiển."
+
+#:../aisleriot/aisleriot.schemas.in.h:3
+msgid ""
+"Select whether to drag the cards or to click on the source then the "
+"destination."
+msgstr "Hãy chọn kéo bài, hoặc nhắp vào nguồn rồi đích."
+
+#:../aisleriot/aisleriot.schemas.in.h:4
+msgid "Statistics of games played"
+msgstr "Thống kê các trò đã chơi"
+
+#:../aisleriot/aisleriot.schemas.in.h:5
+msgid "The game file to use"
+msgstr "Tập tin trò chơi cần dùng."
+
+#:../aisleriot/aisleriot.schemas.in.h:6 ../glines/glines.schemas.in.h:11
+#:../same-gnome/same-gnome.schemas.in.h:5
+msgid "The height of the main window."
+msgstr "Chiều cao cửa sổ chính."
+
+#:../aisleriot/aisleriot.schemas.in.h:7
+#:../blackjack/data/blackjack.schemas.in.h:5
+msgid "The name of the file with the graphics for the cards."
+msgstr "Tên tập tin chứa đồ họa cho bài."
+
+#:../aisleriot/aisleriot.schemas.in.h:8
+msgid "The name of the scheme file containing the solitaire game to play."
+msgstr "Tên tập tin sắc thái chứa trò chơi solitaire cần chơi."
+
+#:../aisleriot/aisleriot.schemas.in.h:9 ../glines/glines.schemas.in.h:12
+#:../same-gnome/same-gnome.schemas.in.h:9
+msgid "The width of the main window."
+msgstr "Chiều rộng cửa sổ chính."
+
+#:../aisleriot/aisleriot.schemas.in.h:10
+#:../blackjack/data/blackjack.schemas.in.h:8
+msgid "Theme file name"
+msgstr "Tên tập tin sắc thái"
+
+#:../aisleriot/aisleriot.schemas.in.h:11
+#:../blackjack/data/blackjack.schemas.in.h:11
+msgid "Whether or not to show the toolbar"
+msgstr "Hiển thị hay ẩn thanh công cụ."
+
+#:../aisleriot/aisleriot.schemas.in.h:12
+#:../blackjack/data/blackjack.schemas.in.h:12
+msgid "Whether or not to show the toolbar."
+msgstr "Hiển thị hay ẩn thanh công cụ."
+
+#:../aisleriot/aisleriot.schemas.in.h:13 ../glines/glines.schemas.in.h:15
+msgid "Window height"
+msgstr "Độ cao cửa sổ"
+
+#:../aisleriot/aisleriot.schemas.in.h:14 ../glines/glines.schemas.in.h:16
+msgid "Window width"
+msgstr "Độ rộng cửa sổ"
+
+#:../aisleriot/cscmi.c:476
+#,c-format
+msgid ""
+"A scheme exception occured and we were unable to create a temporary file to "
+"report it:\n"
+"\n"
+"%s"
+msgstr "Gặp lỗi sắc thái và không tạo được tập tin tạm thời để thông báo lỗi ấý:\n"
+"\n"
+"%s"
+
+#:../aisleriot/dialog.c:45
+msgid "Congratulations."
+msgstr "Chúc mừng!"
+
+#:../aisleriot/dialog.c:46
+msgid "You have won!!!"
+msgstr "Bạn thắng!"
+
+#:../aisleriot/dialog.c:48 ../mahjongg/mahjongg.c:721
+msgid "There are no more moves."
+msgstr "Hết lượt."
+
+#:../aisleriot/dialog.c:64 ../same-gnome/ui.c:167 ../same-gnome/ui.c:188
+msgid "New Game"
+msgstr "Lượt chơi mới"
+
+#:../aisleriot/dialog.c:165
+msgid "Select Game"
+msgstr "Chọn trò chơi"
+
+#.Rules Tab
+#:../aisleriot/dialog.c:180 ../blackjack/src/dialog.cpp:266
+msgid "Rules"
+msgstr "Luật chơi"
+
+#:../aisleriot/dialog.c:258
+msgid ""
+"The game is over.\n"
+"No hints are available"
+msgstr ""
+"Trò chơi đã kết thúc.\n"
+"Không có gợi ý nào cho bạn"
+
+#:../aisleriot/dialog.c:264
+msgid "This game does not have hint support yet."
+msgstr "Trò chơi này còn chưa có hỗ trợ gợi ý."
+
+#:../aisleriot/dialog.c:276 ../aisleriot/dialog.c:282
+#,c-format
+msgid "Move %s onto %s."
+msgstr "Chuyển %s trên %s."
+
+#:../aisleriot/dialog.c:288
+#,c-format
+msgid "Move %s %s."
+msgstr "Chuyển %s %s."
+
+#:../aisleriot/dialog.c:289
+msgid ""
+"This game uses a deprecated hint method (case 3).\n"
+"Please file a bug at http://bugzilla.gnome.org including this message and\n"
+"the name of the game you where playing (look in the title bar if you \n"
+"aren't sure)."
+msgstr "Trò chơi này dùng phương pháp gọi ý bị phản đối (case 3).\n"
+"Xin hãy thông báo lỗi này tại http://bugzilla.gnome.org\n"
+"mà gồm thông điệp này và tên trò chơi đã chơi (xem thanh tên nếu chưa chăc).\n"
+"Nếu bạn gặp khó khăn đọc/việt tiệng Anh,\n"
+"hãy viết thư cho hộp thư chung dự án Việt hóa GNOME\n:"
+"<gnomevi-list@lists.sourceforge.net>\n"
+"và nhóm chúng ta sẽ giúp đỡ bạn thông báo lỗi. :)"
+
+#:../aisleriot/dialog.c:294
+#,c-format
+msgid "You are searching for a %s."
+msgstr "Bạn đang tìm kiếm một %s."
+
+#:../aisleriot/dialog.c:298
+msgid "This game is unable to provide a hint."
+msgstr "Trò chơi này không cung cấp gợi ý."
+
+#:../aisleriot/dialog.c:349
+msgid "AisleRiot Cards"
+msgstr "Bài AisleRiot"
+
+#:../aisleriot/freecell.desktop.in.h:1
+msgid "FreeCell Solitaire"
+msgstr "Solitaire FreeCell"
+
+#:../aisleriot/freecell.desktop.in.h:2
+msgid "Play the popular FreeCell card game"
+msgstr "Đánh bài FreeCell phổ thông."
+
+#:../aisleriot/menu.c:94 ../gnome-stones/main.c:1087 ../gnomine/gnomine.c:383
+#:../mahjongg/mahjongg.c:986
+msgid "Main game:"
+msgstr "Trò chơi chính:"
+
+#:../aisleriot/menu.c:100
+msgid "Card games:"
+msgstr "Trò chơi quân bài:"
+
+#.Translator credits
+#:../aisleriot/menu.c:115 ../blackjack/src/menu.cpp:150
+#:../gataxx/gataxx.c:372 ../glines/glines.c:1093 ../gnect/src/main.c:821
+#:../gnibbles/main.c:184 ../gnobots2/menu.c:224 ../gnome-stones/main.c:1098
+#:../gnometris/tetris.cpp:1432 ../gnomine/gnomine.c:403
+#:../gnotravex/gnotravex.c:1486 ../gnotski/gnotski.c:1567
+#:../gtali/gyahtzee.c:455 ../iagno/gnothello.c:369
+#:../mahjongg/mahjongg.c:1010 ../same-gnome/ui.c:121
+msgid "translator-credits"
+msgstr "Nhóm Việt hóa GNOME (http://gnomevi.sourceforge.net)"
+
+#:../aisleriot/menu.c:136
+msgid "AisleRiot"
+msgstr "AisleRiot"
+
+#:../aisleriot/menu.c:139
+msgid ""
+"AisleRiot provides a rule-based solitaire card engine that allows many "
+"different games to be played."
+msgstr ""
+"AisleRiot cung cấp một dụng cụ dựa trên luật chơi của bài solitaire cho phép "
+"chơi nhiều trờ chơi khác nhau."
+
+#:../aisleriot/menu.c:212 ../blackjack/src/blackjack.cpp:295
+#:../gnect/src/prefs.c:391 ../gnibbles/preferences.c:213
+#:../gnome-stones/preferences.c:744 ../gnometris/tetris.cpp:775
+#:../gnotski/gnotski.c:633 ../same-gnome/ui.c:430
+msgid "_Game"
+msgstr "_Trò chơi"
+
+#:../aisleriot/menu.c:213 ../same-gnome/ui.c:431
+msgid "_View"
+msgstr "_Xem"
+
+#:../aisleriot/menu.c:214 ../blackjack/src/blackjack.cpp:302
+msgid "_Control"
+msgstr "_Điều khiển"
+
+#:../aisleriot/menu.c:215 ../blackjack/src/blackjack.cpp:309
+#:../gnotski/gnotski.c:634 ../same-gnome/ui.c:433
+msgid "_Help"
+msgstr "Trợ _giúp"
+
+#:../aisleriot/menu.c:217 ../same-gnome/ui.c:435
+msgid "_New Game"
+msgstr "Lượt chơi _mới"
+
+#:../aisleriot/menu.c:218
+msgid "_Restart Game"
+msgstr "Chạy _lại trò chơi"
+
+#:../aisleriot/menu.c:219
+msgid "_Select Game..."
+msgstr "_Chọn trò chơi..."
+
+#:../aisleriot/menu.c:220
+msgid "S_tatistics..."
+msgstr "Thống _kê..."
+
+#:../aisleriot/menu.c:223
+msgid "_Cards..."
+msgstr "_Lá bài"
+
+#:../aisleriot/menu.c:225 ../same-gnome/ui.c:437
+msgid "_Undo Move"
+msgstr "_Hủy bước"
+
+#:../aisleriot/menu.c:226 ../same-gnome/ui.c:438
+msgid "_Redo Move"
+msgstr "_Chuyển lại"
+
+#:../aisleriot/menu.c:227 ../blackjack/src/blackjack.cpp:298
+#:../gnotski/gnotski.c:646
+msgid "_Hint"
+msgstr "_Gợi ý"
+
+#:../aisleriot/menu.c:230 ../blackjack/src/blackjack.cpp:310
+#:../same-gnome/ui.c:443
+msgid "_Contents"
+msgstr "_Nội dung"
+
+#:../aisleriot/menu.c:237 ../blackjack/src/blackjack.cpp:315
+#:../gnect/src/main.c:1194 ../mahjongg/mahjongg.c:144
+msgid "_Toolbar"
+msgstr "_Thanh công cụ"
+
+#:../aisleriot/menu.c:238
+msgid "_Click to Move"
+msgstr "_Nhắp để di chuyển"
+
+#:../aisleriot/rules/agnes.scm.h:1 ../aisleriot/rules/canfield.scm.h:1
+#:../aisleriot/rules/chessboard.scm.h:1 ../aisleriot/rules/eagle_wing.scm.h:1
+#:../aisleriot/rules/glenwood.scm.h:1 ../aisleriot/rules/kansas.scm.h:1
+msgid "Base Card: "
+msgstr "Bài cơ bản:"
+
+#:../aisleriot/rules/agnes.scm.h:2 ../aisleriot/rules/canfield.scm.h:2
+#:../aisleriot/rules/chessboard.scm.h:2 ../aisleriot/rules/eagle_wing.scm.h:2
+#:../aisleriot/rules/glenwood.scm.h:2 ../aisleriot/rules/kansas.scm.h:2
+#:../aisleriot/rules/lady_jane.scm.h:2 ../aisleriot/rules/royal_east.scm.h:2
+msgid "Base Card: Ace"
+msgstr "Bài cơ bản:  Át"
+
+#:../aisleriot/rules/agnes.scm.h:3 ../aisleriot/rules/canfield.scm.h:3
+#:../aisleriot/rules/chessboard.scm.h:3 ../aisleriot/rules/eagle_wing.scm.h:3
+#:../aisleriot/rules/glenwood.scm.h:3 ../aisleriot/rules/kansas.scm.h:3
+#:../aisleriot/rules/lady_jane.scm.h:3 ../aisleriot/rules/royal_east.scm.h:3
+msgid "Base Card: Jack"
+msgstr "Bài cơ bản: Quân"
+
+#:../aisleriot/rules/agnes.scm.h:4 ../aisleriot/rules/canfield.scm.h:4
+#:../aisleriot/rules/chessboard.scm.h:4 ../aisleriot/rules/eagle_wing.scm.h:4
+#:../aisleriot/rules/glenwood.scm.h:4 ../aisleriot/rules/kansas.scm.h:4
+#:../aisleriot/rules/lady_jane.scm.h:4 ../aisleriot/rules/royal_east.scm.h:4
+msgid "Base Card: King"
+msgstr "Bài cơ bản: Vua"
+
+#:../aisleriot/rules/agnes.scm.h:5 ../aisleriot/rules/canfield.scm.h:5
+#:../aisleriot/rules/chessboard.scm.h:5 ../aisleriot/rules/eagle_wing.scm.h:5
+#:../aisleriot/rules/glenwood.scm.h:5 ../aisleriot/rules/kansas.scm.h:5
+#:../aisleriot/rules/lady_jane.scm.h:5 ../aisleriot/rules/royal_east.scm.h:5
+msgid "Base Card: Queen"
+msgstr "Bài cơ bản: Đam"
+
+#:../aisleriot/rules/agnes.scm.h:6 ../aisleriot/rules/easthaven.scm.h:1
+#:../aisleriot/rules/labyrinth.scm.h:1 ../aisleriot/rules/monte_carlo.scm.h:1
+#:../aisleriot/rules/spiderette.scm.h:1 ../aisleriot/rules/valentine.scm.h:1
+#:../aisleriot/rules/will_o_the_wisp.scm.h:1
+msgid "Deal more cards"
+msgstr "Nhân lá bài khác"
+
+#:../aisleriot/rules/agnes.scm.h:7 ../aisleriot/rules/auld_lang_syne.scm.h:2
+#:../aisleriot/rules/block_ten.scm.h:1 ../aisleriot/rules/bristol.scm.h:2
+#:../aisleriot/rules/camelot.scm.h:2 ../aisleriot/rules/canfield.scm.h:10
+#:../aisleriot/rules/cover.scm.h:1 ../aisleriot/rules/doublets.scm.h:2
+#:../aisleriot/rules/eagle_wing.scm.h:11 ../aisleriot/rules/easthaven.scm.h:3
+#:../aisleriot/rules/elevator.scm.h:2 ../aisleriot/rules/escalator.scm.h:2
+#:../aisleriot/rules/first_law.scm.h:17 ../aisleriot/rules/fortunes.scm.h:4
+#:../aisleriot/rules/glenwood.scm.h:11 ../aisleriot/rules/golf.scm.h:2
+#:../aisleriot/rules/gypsy.scm.h:3 ../aisleriot/rules/helsinki.scm.h:1
+#:../aisleriot/rules/hopscotch.scm.h:3 ../aisleriot/rules/jamestown.scm.h:1
+#:../aisleriot/rules/jumbo.scm.h:4 ../aisleriot/rules/kansas.scm.h:8
+#:../aisleriot/rules/klondike.scm.h:4 ../aisleriot/rules/labyrinth.scm.h:2
+#:../aisleriot/rules/lady_jane.scm.h:7 ../aisleriot/rules/monte_carlo.scm.h:2
+#:../aisleriot/rules/neighbor.scm.h:1 ../aisleriot/rules/osmosis.scm.h:3
+#:../aisleriot/rules/peek.scm.h:3 ../aisleriot/rules/quatorze.scm.h:1
+#:../aisleriot/rules/royal_east.scm.h:7 ../aisleriot/rules/scuffle.scm.h:4
+#:../aisleriot/rules/sir_tommy.scm.h:3 ../aisleriot/rules/spider.scm.h:4
+#:../aisleriot/rules/spider_one_suit.scm.h:4
+#:../aisleriot/rules/spider_two_suit.scm.h:4
+#:../aisleriot/rules/spiderette.scm.h:3
+#:../aisleriot/rules/straight_up.scm.h:5 ../aisleriot/rules/thieves.scm.h:2
+#:../aisleriot/rules/thirteen.scm.h:2
+#:../aisleriot/rules/thumb_and_pouch.scm.h:4
+#:../aisleriot/rules/treize.scm.h:2 ../aisleriot/rules/union_square.scm.h:2
+#:../aisleriot/rules/westhaven.scm.h:2 ../aisleriot/rules/whitehead.scm.h:3
+#:../aisleriot/rules/will_o_the_wisp.scm.h:3 ../aisleriot/rules/yield.scm.h:2
+#:../aisleriot/rules/zebra.scm.h:4
+msgid "Stock left:"
+msgstr "Còn lại trong kho:  "
+
+#:../aisleriot/rules/agnes.scm.h:8 ../aisleriot/rules/lady_jane.scm.h:8
+msgid "Stock left: 0"
+msgstr "Còn lại trong kho: 0"
+
+#:../aisleriot/rules/agnes.scm.h:9 ../aisleriot/rules/bakers_dozen.scm.h:1
+#:../aisleriot/rules/beleaguered_castle.scm.h:1
+#:../aisleriot/rules/canfield.scm.h:11 ../aisleriot/rules/jumbo.scm.h:5
+#:../aisleriot/rules/king_albert.scm.h:1 ../aisleriot/rules/lady_jane.scm.h:9
+#:../aisleriot/rules/streets_and_alleys.scm.h:1
+msgid "Try rearranging the cards"
+msgstr "Cố sắp xếp lại bài"
+
+#:../aisleriot/rules/agnes.scm.h:10
+msgid "an empty foundation pile"
+msgstr "chồng nọc trống"
+
+#:../aisleriot/rules/auld_lang_syne.scm.h:1
+#:../aisleriot/rules/bristol.scm.h:1 ../aisleriot/rules/first_law.scm.h:1
+#:../aisleriot/rules/fortunes.scm.h:2 ../aisleriot/rules/lady_jane.scm.h:6
+#:../aisleriot/rules/scuffle.scm.h:1 ../aisleriot/rules/spider.scm.h:1
+#:../aisleriot/rules/spider_one_suit.scm.h:1
+#:../aisleriot/rules/spider_two_suit.scm.h:1
+#:../aisleriot/rules/thumb_and_pouch.scm.h:1 ../aisleriot/rules/zebra.scm.h:1
+msgid "Deal another round"
+msgstr "Nhận lượt khác"
+
+#:../aisleriot/rules/bakers_dozen.scm.h:2 ../aisleriot/rules/jumbo.scm.h:6
+#:../aisleriot/rules/king_albert.scm.h:2
+msgid "an empty foundation"
+msgstr "nọc trống"
+
+#:../aisleriot/rules/bakers_game.scm.h:1 ../aisleriot/rules/eight_off.scm.h:1
+#:../aisleriot/rules/seahaven.scm.h:1
+msgid "Move something on to an empty reserve"
+msgstr "Đặt quân nào đó vào khe trống"
+
+#:../aisleriot/rules/bakers_game.scm.h:2
+#:../aisleriot/rules/chessboard.scm.h:8 ../aisleriot/rules/easthaven.scm.h:4
+#:../aisleriot/rules/eight_off.scm.h:2 ../aisleriot/rules/fortress.scm.h:2
+#:../aisleriot/rules/gypsy.scm.h:4 ../aisleriot/rules/kansas.scm.h:9
+#:../aisleriot/rules/seahaven.scm.h:2
+#:../aisleriot/rules/streets_and_alleys.scm.h:2
+#:../aisleriot/rules/westhaven.scm.h:3 ../aisleriot/rules/whitehead.scm.h:4
+#:../aisleriot/rules/yukon.scm.h:1
+msgid "an empty Foundation"
+msgstr "nọc trống"
+
+#:../aisleriot/rules/bakers_game.scm.h:3 ../aisleriot/rules/eight_off.scm.h:3
+#:../aisleriot/rules/seahaven.scm.h:3
+msgid "an empty Tableau"
+msgstr "chồng hoạt cảnh trống"
+
+#:../aisleriot/rules/bristol.scm.h:3 ../aisleriot/rules/lady_jane.scm.h:10
+#:../aisleriot/rules/royal_east.scm.h:8
+#:../aisleriot/rules/thumb_and_pouch.scm.h:5
+msgid "an empty Foundation pile"
+msgstr "chồng nọc trống"
+
+#:../aisleriot/rules/camelot.scm.h:1 ../aisleriot/rules/canfield.scm.h:6
+#:../aisleriot/rules/glenwood.scm.h:6 ../aisleriot/rules/klondike.scm.h:1
+#:../aisleriot/rules/osmosis.scm.h:1 ../aisleriot/rules/peek.scm.h:1
+#:../aisleriot/rules/plait.scm.h:1 ../aisleriot/rules/straight_up.scm.h:1
+msgid "Deal a new card from the deck"
+msgstr "Nhận một lá bài mới từ cỗ bài"
+
+#:../aisleriot/rules/camelot.scm.h:3
+msgid "an empty bottom slot"
+msgstr "khe đáy trống"
+
+#:../aisleriot/rules/camelot.scm.h:4
+msgid "an empty corner slot"
+msgstr "khe trống ở góc"
+
+#:../aisleriot/rules/camelot.scm.h:5
+msgid "an empty left slot"
+msgstr "khe trống bên trái"
+
+#:../aisleriot/rules/camelot.scm.h:6
+msgid "an empty right slot"
+msgstr "khe trống bên phải"
+
+#:../aisleriot/rules/camelot.scm.h:7 ../aisleriot/rules/diamond_mine.scm.h:1
+#:../aisleriot/rules/klondike.scm.h:7 ../aisleriot/rules/odessa.scm.h:1
+#:../aisleriot/rules/osmosis.scm.h:4 ../aisleriot/rules/peek.scm.h:4
+#:../aisleriot/rules/pileon.scm.h:1 ../aisleriot/rules/scorpion.scm.h:2
+#:../aisleriot/rules/ten_across.scm.h:4
+#:../aisleriot/rules/union_square.scm.h:3 ../aisleriot/rules/yukon.scm.h:2
+msgid "an empty slot"
+msgstr "khe trống"
+
+#:../aisleriot/rules/camelot.scm.h:8
+msgid "an empty top slot"
+msgstr "khe trên cùng trống"
+
+#:../aisleriot/rules/camelot.scm.h:9 ../aisleriot/rules/helsinki.scm.h:2
+#:../aisleriot/rules/neighbor.scm.h:2 ../aisleriot/rules/thirteen.scm.h:3
+#:../aisleriot/rules/treize.scm.h:3 ../aisleriot/rules/yield.scm.h:3
+msgid "itself"
+msgstr "tự nó"
+
+#:../aisleriot/rules/canfield.scm.h:7 ../aisleriot/rules/eagle_wing.scm.h:7
+#:../aisleriot/rules/glenwood.scm.h:8 ../aisleriot/rules/plait.scm.h:2
+#:../aisleriot/rules/straight_up.scm.h:2
+#:../aisleriot/rules/thumb_and_pouch.scm.h:2 ../aisleriot/rules/zebra.scm.h:2
+msgid "Move waste back to stock"
+msgstr "Chuyển cái bỏ đi vào kho"
+
+#:../aisleriot/rules/canfield.scm.h:8 ../aisleriot/rules/doublets.scm.h:1
+#:../aisleriot/rules/eagle_wing.scm.h:9 ../aisleriot/rules/glenwood.scm.h:9
+#:../aisleriot/rules/jumbo.scm.h:3 ../aisleriot/rules/klondike.scm.h:3
+#:../aisleriot/rules/osmosis.scm.h:2 ../aisleriot/rules/peek.scm.h:2
+#:../aisleriot/rules/scuffle.scm.h:2 ../aisleriot/rules/straight_up.scm.h:3
+#:../aisleriot/rules/thumb_and_pouch.scm.h:3 ../aisleriot/rules/zebra.scm.h:3
+msgid "Redeals left:"
+msgstr "Lần nhân còn lại:"
+
+#:../aisleriot/rules/canfield.scm.h:9 ../aisleriot/rules/eagle_wing.scm.h:10
+#:../aisleriot/rules/kansas.scm.h:7 ../aisleriot/rules/straight_up.scm.h:4
+msgid "Reserve left:"
+msgstr "Khe còn lại:"
+
+#:../aisleriot/rules/canfield.scm.h:12 ../aisleriot/rules/glenwood.scm.h:12
+msgid "empty slot on foundation"
+msgstr "khe trống trên nọc"
+
+#:../aisleriot/rules/canfield.scm.h:13
+msgid "empty space on tableau"
+msgstr "không gian trống trên hoạt cảnh"
+
+#:../aisleriot/rules/chessboard.scm.h:6
+msgid "Move a card to the Foundation"
+msgstr "Chuyển quân bài sang nọc"
+
+#:../aisleriot/rules/chessboard.scm.h:7 ../aisleriot/rules/fortress.scm.h:1
+msgid "Move something into the empty Tableau slot"
+msgstr "Đặt quân nào đó vào khe hoạt cảnh trống"
+
+#:../aisleriot/rules/clock.scm.h:1
+msgid "Consistency is key"
+msgstr "Kiên định là chìa khóa"
+
+#:../aisleriot/rules/clock.scm.h:2
+msgid "Fishing wire makes bad dental floss"
+msgstr "Dây câu làm chỉ tơ nha khoa sai."
+
+#:../aisleriot/rules/clock.scm.h:3
+msgid "Have you read the help file?"
+msgstr "Bạn đã đọc tập tin trợ giúp chưa?"
+
+#:../aisleriot/rules/clock.scm.h:4
+msgid "I could sure use a backrub right about now..."
+msgstr "Có thể khẳng định là cần ai xoa bóp lưng tôi ngay bây giờ..."
+
+#:../aisleriot/rules/clock.scm.h:5
+msgid "If you're ever lost and alone in the woods, hug a tree"
+msgstr "Nếu bạn từng lạc và cô đơn trong rừng, hãy ôm một cây."
+
+#:../aisleriot/rules/clock.scm.h:6
+msgid ""
+"Just because a crosswalk looks like a hopscotch board doesn't mean it is one"
+msgstr "Có lẽ sự đi qua đường trông giống bảng ô lò cò, nhưng mà không phải!"
+
+#:../aisleriot/rules/clock.scm.h:7
+msgid "Look both ways before you cross the street"
+msgstr "Hãy nhìn cả hai phía trước khi bạn đi qua đường."
+
+#:../aisleriot/rules/clock.scm.h:8
+msgid "Monitors won't give you Vitamin D -- but sunlight will..."
+msgstr "Màn hình sẽ không cho bạn Vitamin D -- mà là ánh mặt trời..."
+
+#:../aisleriot/rules/clock.scm.h:9
+msgid "Never blow in a dog's ear"
+msgstr "Đừng bao giờ thổi vào tai chó."
+
+#:../aisleriot/rules/clock.scm.h:10
+msgid "Odessa is a better game.  Really."
+msgstr "Odessa là trò chơi hay hơn. Thật vậy!"
+
+#:../aisleriot/rules/clock.scm.h:11
+msgid "Tourniquets are not recommended unless in the direst emergency"
+msgstr "Ga rô không nên dùng trừ trường hợp khẩn cấp."
+
+#:../aisleriot/rules/clock.scm.h:12
+msgid "When without a stapler, a staple and a ruler will work"
+msgstr ""
+"Khi không có máy rập sách thì có thể sử dụng một dây thép rập sách và cái "
+"thước kẻ."
+
+#:../aisleriot/rules/diamond_mine.scm.h:2
+msgid "the foundation pile"
+msgstr "chồng nọc"
+
+#:../aisleriot/rules/eagle_wing.scm.h:6 ../aisleriot/rules/elevator.scm.h:1
+#:../aisleriot/rules/escalator.scm.h:1 ../aisleriot/rules/royal_east.scm.h:6
+#:../aisleriot/rules/thirteen.scm.h:1 ../aisleriot/rules/treize.scm.h:1
+#:../aisleriot/rules/union_square.scm.h:1
+#:../aisleriot/rules/westhaven.scm.h:1 ../aisleriot/rules/yield.scm.h:1
+msgid "Deal a card"
+msgstr "Nhận một lá bài"
+
+#:../aisleriot/rules/eagle_wing.scm.h:8
+msgid "Move ~a to an empty foundation"
+msgstr "Chuyển ~a vào nọc trống"
+
+#:../aisleriot/rules/eagle_wing.scm.h:12
+msgid "an empty slot on tableau"
+msgstr "khe trống trên hoạt cảnh"
+
+#:../aisleriot/rules/easthaven.scm.h:2
+msgid "Move a King on to the empty Tableau slot"
+msgstr "Chuyển một bài Vua vào khe hoạt cảnh trống"
+
+#:../aisleriot/rules/first_law.scm.h:2
+msgid "I'm not sure"
+msgstr "Chưa chắc"
+
+#:../aisleriot/rules/first_law.scm.h:3
+msgid "Remove the aces"
+msgstr "Nhấc bỏ các bài Át"
+
+#:../aisleriot/rules/first_law.scm.h:4
+msgid "Remove the eights"
+msgstr "Nhấc bỏ các bài tám"
+
+#:../aisleriot/rules/first_law.scm.h:5
+msgid "Remove the fives"
+msgstr "Nhấc bỏ các bài năm"
+
+#:../aisleriot/rules/first_law.scm.h:6
+msgid "Remove the fours"
+msgstr "Nhấc bỏ các bài bốn"
+
+#:../aisleriot/rules/first_law.scm.h:7
+msgid "Remove the jacks"
+msgstr "Nhấc bỏ các bài Quân"
+
+#:../aisleriot/rules/first_law.scm.h:8
+msgid "Remove the kings"
+msgstr "Nhấc bỏ các bài Vua"
+
+#:../aisleriot/rules/first_law.scm.h:9
+msgid "Remove the nines"
+msgstr "Nhấc bỏ các bài chín "
+
+#:../aisleriot/rules/first_law.scm.h:10
+msgid "Remove the queens"
+msgstr "Nhấc bỏ các bài Đam"
+
+#:../aisleriot/rules/first_law.scm.h:11
+msgid "Remove the sevens"
+msgstr "Nhấc bỏ các bài bảy "
+
+#:../aisleriot/rules/first_law.scm.h:12
+msgid "Remove the sixes"
+msgstr "Nhấc bỏ các bài sáu"
+
+#:../aisleriot/rules/first_law.scm.h:13
+msgid "Remove the tens"
+msgstr "Nhấc bỏ các bài mười "
+
+#:../aisleriot/rules/first_law.scm.h:14
+msgid "Remove the threes"
+msgstr "Nhấc bỏ các bài ba"
+
+#:../aisleriot/rules/first_law.scm.h:15
+msgid "Remove the twos"
+msgstr "Nhấc bỏ các bài hai"
+
+#:../aisleriot/rules/first_law.scm.h:16
+msgid "Return cards to Stock"
+msgstr "Bỏ quân trở lại kho"
+
+#:../aisleriot/rules/fortunes.scm.h:1
+msgid "Consider moving something into an empty slot"
+msgstr "Suy tính việc chuyển quân nào đó vào một khe trống"
+
+#:../aisleriot/rules/fortunes.scm.h:3
+msgid "Move ~a off the board"
+msgstr "Chuyển ~a hết bảng"
+
+#:../aisleriot/rules/freecell.scm.h:1
+msgid "No moves available"
+msgstr "Hết lượt"
+
+#:../aisleriot/rules/freecell.scm.h:2
+msgid "an empty reserve"
+msgstr "khe trống"
+
+#:../aisleriot/rules/freecell.scm.h:3
+msgid "an open tableau"
+msgstr "hoạt cảnh mở"
+
+#:../aisleriot/rules/freecell.scm.h:4
+msgid "game has no solution"
+msgstr "không thể giải quyết lượt chơi này"
+
+#:../aisleriot/rules/freecell.scm.h:5
+msgid "the foundation"
+msgstr "nọc"
+
+#:../aisleriot/rules/glenwood.scm.h:7
+msgid "Move a card from the reserve on to the empty tableau slot"
+msgstr "Chuyển một lá bài từ khe sang khe hoạt cảnh trống"
+
+#:../aisleriot/rules/glenwood.scm.h:10
+msgid "Select a card from the reserve for first foundation pile"
+msgstr "Chọn một lá bài từ khe cho chồng nọc thứ nhất"
+
+#:../aisleriot/rules/glenwood.scm.h:13
+msgid "on to the empty tableau slot"
+msgstr "trên khe hoạt cảnh trống"
+
+#:../aisleriot/rules/golf.scm.h:1 ../aisleriot/rules/hopscotch.scm.h:1
+#:../aisleriot/rules/jumbo.scm.h:1 ../aisleriot/rules/kansas.scm.h:6
+#:../aisleriot/rules/sir_tommy.scm.h:1 ../aisleriot/rules/whitehead.scm.h:1
+msgid "Deal another card"
+msgstr "Nhận một lá bài khác"
+
+#:../aisleriot/rules/gypsy.scm.h:1
+msgid "Deal another hand"
+msgstr "Nhận một lượt bài khác"
+
+#:../aisleriot/rules/gypsy.scm.h:2
+msgid "Move a card or build of cards on to the empty slot"
+msgstr "Chuyển một lá bài hay dây bài vào khe trống"
+
+#:../aisleriot/rules/hopscotch.scm.h:2
+msgid "Move card from Waste"
+msgstr "Chuyển bài khỏi nơi vô ích"
+
+#:../aisleriot/rules/jumbo.scm.h:2
+msgid "Move waste to stock"
+msgstr "Chuyển cái bỏ đi vào kho"
+
+#:../aisleriot/rules/jumbo.scm.h:7 ../aisleriot/rules/king_albert.scm.h:3
+msgid "an empty tableau slot"
+msgstr "khe hoạt cảnh trống"
+
+#:../aisleriot/rules/kansas.scm.h:10 ../aisleriot/rules/lady_jane.scm.h:11
+#:../aisleriot/rules/straight_up.scm.h:6
+msgid "an empty Tableau slot"
+msgstr "khe hoạt cảnh trống"
+
+#:../aisleriot/rules/klondike.scm.h:2
+msgid "No hint available right now"
+msgstr "Chưa gọi ý nào"
+
+#:../aisleriot/rules/klondike.scm.h:5
+msgid "Three card deals"
+msgstr "Ba lần nhân bài"
+
+#:../aisleriot/rules/klondike.scm.h:6
+msgid "Try moving cards down from the foundation"
+msgstr "Cố chuyển quân bài xuống từ nọc"
+
+#:../aisleriot/rules/lady_jane.scm.h:1 ../aisleriot/rules/royal_east.scm.h:1
+msgid "Base Card:"
+msgstr "Bài cơ bản:"
+
+#:../aisleriot/rules/maze.scm.h:1
+msgid ""
+"Aim to place the suits in the order which fits the current layout most "
+"naturally."
+msgstr "Cố đặt các Hoa bài theo thứ tự khớp nhất bố trí hiện thời."
+
+#:../aisleriot/rules/pileon.scm.h:2
+msgid "something"
+msgstr "cái nào đó"
+
+#:../aisleriot/rules/plait.scm.h:3
+msgid "Move ~a from the stock to an empty edge or tableau slot"
+msgstr "Chuyển ~a từ kho sang khe cạnh hay hoạt cảnh trống"
+
+#:../aisleriot/rules/plait.scm.h:4
+msgid "Move ~a to an empty field"
+msgstr "Chuyển ~a sang trường trống"
+
+#:../aisleriot/rules/poker.scm.h:1
+msgid "Place cards on to the Tableau to form poker hands"
+msgstr "Đặt quân bài trên hoạt cảnh để tổ chức sắp bài xì"
+
+#:../aisleriot/rules/royal_east.scm.h:9
+#:../aisleriot/rules/thumb_and_pouch.scm.h:6
+#:../aisleriot/rules/westhaven.scm.h:4
+msgid "an empty Tableau pile"
+msgstr "chồng hoạt cảnh trống"
+
+#:../aisleriot/rules/scorpion.scm.h:1
+msgid "Deal the cards"
+msgstr "Nhận bài"
+
+#:../aisleriot/rules/scuffle.scm.h:3
+msgid "Reshuffle cards"
+msgstr "Xáo lại bài"
+
+#:../aisleriot/rules/sir_tommy.scm.h:2
+msgid "Move waste on to a reserve slot"
+msgstr "Chuyển cái bỏ đi vào khe"
+
+#:../aisleriot/rules/sir_tommy.scm.h:4
+msgid "empty foundation"
+msgstr "nọc trống"
+
+#:../aisleriot/rules/spider.scm.h:2
+#:../aisleriot/rules/spider_one_suit.scm.h:2
+#:../aisleriot/rules/spider_two_suit.scm.h:2
+msgid "Place something on empty slot"
+msgstr "Đặt quân nào đó vào khe trống."
+
+#:../aisleriot/rules/spider.scm.h:3
+#:../aisleriot/rules/spider_one_suit.scm.h:3
+#:../aisleriot/rules/spider_two_suit.scm.h:3
+msgid "Please fill in empty pile first."
+msgstr "Hãy điền vào chồng trống trước tiên."
+
+#:../aisleriot/rules/spider.scm.h:5
+#:../aisleriot/rules/spider_one_suit.scm.h:5
+#:../aisleriot/rules/spider_two_suit.scm.h:5
+msgid "Try moving card piles around"
+msgstr "Cố trao đổi chồng bài"
+
+#:../aisleriot/rules/spiderette.scm.h:2
+#:../aisleriot/rules/will_o_the_wisp.scm.h:2
+msgid "Place something on to the empty Tableau slot"
+msgstr "Đặt quân nào đó vào khe hoạt cảnh trống"
+
+#:../aisleriot/rules/ten_across.scm.h:1
+msgid "Allow temporary spots use"
+msgstr "Cho pháp sử dụng nơi tạm thời"
+
+#:../aisleriot/rules/ten_across.scm.h:2
+msgid "Move a card to an empty temporary slot"
+msgstr "Chuyển một lá bài vào khe tạm thời trống"
+
+#:../aisleriot/rules/ten_across.scm.h:3
+msgid "No hint available"
+msgstr "Chưa gọi ý nào"
+
+#:../aisleriot/rules/ten_across.scm.h:5
+msgid "and all cards below it"
+msgstr "và mọi lá bài dưới nó"
+
+#:../aisleriot/rules/ten_across.scm.h:6
+msgid "empty slot(s)"
+msgstr "khe trống"
+
+#:../aisleriot/rules/thieves.scm.h:1
+msgid "Deal a card from the deck"
+msgstr "Nhận một lá bài từ cỗ bài"
+
+#:../aisleriot/rules/union_square.scm.h:4
+msgid "appropriate Foundation pile"
+msgstr "chồng nọc thích hợp"
+
+#:../aisleriot/rules/whitehead.scm.h:2
+msgid "Move a build of cards on to the empty Tableau slot"
+msgstr "Chuyển một dây bài vào khe hoạt cảnh trống"
+
+#:../aisleriot/rules/zebra.scm.h:5
+msgid "the appropriate Foundation pile"
+msgstr "chồng nọc thích hợp"
+
+#:../aisleriot/sol.c:136
+#,c-format
+msgid "AisleRiot: %s"
+msgstr "AisleRiot: %s"
+
+#:../aisleriot/sol.c:163
+#,c-format
+msgid ""
+"Aisleriot can't load the file: \n"
+"%s\n"
+"\n"
+"Please check your Aisleriot installation"
+msgstr ""
+"Aisleriot không tải được tập tin: \n"
+"%s\n"
+"\n"
+"Hãy kiểm tra bản cài đặt Aisleriot"
+
+#:../aisleriot/sol.c:383
+msgid "Aisleriot"
+msgstr "Aisleriot"
+
+#:../aisleriot/sol.c:416 ../glines/glines.c:1700 ../gnobots2/statusbar.c:65
+#:../gnome-stones/status.c:71 ../gnometris/scoreframe.cpp:58
+#:../gnomine/gnomine.c:392
+msgid "Score:"
+msgstr "Điểm:"
+
+#:../aisleriot/sol.c:420 ../gnomine/gnomine.c:950
+#:../gnotravex/gnotravex.c:1019 ../mahjongg/mahjongg.c:1491
+msgid "Time:"
+msgstr "Thời gian:"
+
+#:../aisleriot/sol.c:469
+msgid "Variation on game rules"
+msgstr "Sự thay đổi của các luật chơi"
+
+#:../aisleriot/sol.c:470 ../gnobots2/gnobots.c:61 ../gnobots2/gnobots.c:63
+#:../same-gnome/same-gnome.c:123 ../same-gnome/same-gnome.c:125
+msgid "NAME"
+msgstr "TÊN"
+
+#:../aisleriot/sol.desktop.in.h:1
+msgid "AisleRiot Solitaire"
+msgstr "AisleRiot Solitaire"
+
+#:../aisleriot/sol.desktop.in.h:2
+msgid "Play many different solitaire games"
+msgstr "Chơi nhiều trò chơi solitaire khác nhau"
+
+#:../aisleriot/sol.scm.h:1
+msgid "Unknown color"
+msgstr "Màu lạ"
+
+#:../aisleriot/sol.scm.h:2
+msgid "Unknown suit"
+msgstr "Bộ lạ"
+
+#:../aisleriot/sol.scm.h:3
+msgid "Unknown value"
+msgstr "Giá trị lạ"
+
+#:../aisleriot/sol.scm.h:4
+msgid "ace"
+msgstr "át"
+
+#:../aisleriot/sol.scm.h:5
+msgid "black joker"
+msgstr "quân đen"
+
+#:../aisleriot/sol.scm.h:6
+msgid "clubs"
+msgstr "nhép"
+
+#:../aisleriot/sol.scm.h:7
+msgid "diamonds"
+msgstr "rô"
+
+#:../aisleriot/sol.scm.h:8
+msgid "eight"
+msgstr "tám"
+
+#:../aisleriot/sol.scm.h:9
+msgid "five"
+msgstr "năm"
+
+#:../aisleriot/sol.scm.h:10
+msgid "four"
+msgstr "bốn"
+
+#:../aisleriot/sol.scm.h:11
+msgid "hearts"
+msgstr "cơ"
+
+#:../aisleriot/sol.scm.h:12
+msgid "jack"
+msgstr "quân"
+
+#:../aisleriot/sol.scm.h:13
+msgid "king"
+msgstr "vua"
+
+#:../aisleriot/sol.scm.h:14
+msgid "nine"
+msgstr "chín"
+
+#:../aisleriot/sol.scm.h:15
+msgid "queen"
+msgstr "đam"
+
+#:../aisleriot/sol.scm.h:16
+msgid "red joker"
+msgstr "quân đỏ"
+
+#:../aisleriot/sol.scm.h:17
+msgid "seven"
+msgstr "bảy"
+
+#:../aisleriot/sol.scm.h:18
+msgid "six"
+msgstr "sáu"
+
+#:../aisleriot/sol.scm.h:19
+msgid "spades"
+msgstr "con pích"
+
+#:../aisleriot/sol.scm.h:20
+msgid "ten"
+msgstr "mười"
+
+#:../aisleriot/sol.scm.h:21
+msgid "the ace of clubs"
+msgstr "át nhép"
+
+#:../aisleriot/sol.scm.h:22
+msgid "the ace of diamonds"
+msgstr "át rô"
+
+#:../aisleriot/sol.scm.h:23
+msgid "the ace of hearts"
+msgstr "át cơ"
+
+#:../aisleriot/sol.scm.h:24
+msgid "the ace of spades"
+msgstr "át con pích"
+
+#:../aisleriot/sol.scm.h:25
+msgid "the eight of clubs"
+msgstr "tám nhép"
+
+#:../aisleriot/sol.scm.h:26
+msgid "the eight of diamonds"
+msgstr "tám rô"
+
+#:../aisleriot/sol.scm.h:27
+msgid "the eight of hearts"
+msgstr "tám cơ"
+
+#:../aisleriot/sol.scm.h:28
+msgid "the eight of spades"
+msgstr "tám con pích"
+
+#:../aisleriot/sol.scm.h:29
+msgid "the five of clubs"
+msgstr "năm nhép"
+
+#:../aisleriot/sol.scm.h:30
+msgid "the five of diamonds"
+msgstr "năm rô"
+
+#:../aisleriot/sol.scm.h:31
+msgid "the five of hearts"
+msgstr "năm cơ"
+
+#:../aisleriot/sol.scm.h:32
+msgid "the five of spades"
+msgstr "năm con pích"
+
+#:../aisleriot/sol.scm.h:33
+msgid "the four of clubs"
+msgstr "bốn nhép"
+
+#:../aisleriot/sol.scm.h:34
+msgid "the four of diamonds"
+msgstr "bốn rô"
+
+#:../aisleriot/sol.scm.h:35
+msgid "the four of hearts"
+msgstr "bốn cơ"
+
+#:../aisleriot/sol.scm.h:36
+msgid "the four of spades"
+msgstr "bốn con pích"
+
+#:../aisleriot/sol.scm.h:37
+msgid "the jack of clubs"
+msgstr "quân nhép"
+
+#:../aisleriot/sol.scm.h:38
+msgid "the jack of diamonds"
+msgstr "quân rô"
+
+#:../aisleriot/sol.scm.h:39
+msgid "the jack of hearts"
+msgstr "quân cơ"
+
+#:../aisleriot/sol.scm.h:40
+msgid "the jack of spades"
+msgstr "quân con pích"
+
+#:../aisleriot/sol.scm.h:41
+msgid "the king of clubs"
+msgstr "vua nhép"
+
+#:../aisleriot/sol.scm.h:42
+msgid "the king of diamonds"
+msgstr "vua rô"
+
+#:../aisleriot/sol.scm.h:43
+msgid "the king of hearts"
+msgstr "vua cơ"
+
+#:../aisleriot/sol.scm.h:44
+msgid "the king of spades"
+msgstr "vua con pích"
+
+#:../aisleriot/sol.scm.h:45
+msgid "the nine of clubs"
+msgstr "chín nhép"
+
+#:../aisleriot/sol.scm.h:46
+msgid "the nine of diamonds"
+msgstr "chín rô"
+
+#:../aisleriot/sol.scm.h:47
+msgid "the nine of hearts"
+msgstr "chín cơ"
+
+#:../aisleriot/sol.scm.h:48
+msgid "the nine of spades"
+msgstr "chín con pích"
+
+#:../aisleriot/sol.scm.h:49
+msgid "the queen of clubs"
+msgstr "đam nhép"
+
+#:../aisleriot/sol.scm.h:50
+msgid "the queen of diamonds"
+msgstr "đam rô"
+
+#:../aisleriot/sol.scm.h:51
+msgid "the queen of hearts"
+msgstr "đam cơ"
+
+#:../aisleriot/sol.scm.h:52
+msgid "the queen of spades"
+msgstr "đam con pích"
+
+#:../aisleriot/sol.scm.h:53
+msgid "the seven of clubs"
+msgstr "bảy nhép"
+
+#:../aisleriot/sol.scm.h:54
+msgid "the seven of diamonds"
+msgstr "bảy rô"
+
+#:../aisleriot/sol.scm.h:55
+msgid "the seven of hearts"
+msgstr "bảy cơ"
+
+#:../aisleriot/sol.scm.h:56
+msgid "the seven of spades"
+msgstr "bảy con pích"
+
+#:../aisleriot/sol.scm.h:57
+msgid "the six of clubs"
+msgstr "sáu nhép"
+
+#:../aisleriot/sol.scm.h:58
+msgid "the six of diamonds"
+msgstr "sáu rô"
+
+#:../aisleriot/sol.scm.h:59
+msgid "the six of hearts"
+msgstr "sáu cơ"
+
+#:../aisleriot/sol.scm.h:60
+msgid "the six of spades"
+msgstr "sáu con pích"
+
+#:../aisleriot/sol.scm.h:61
+msgid "the ten of clubs"
+msgstr "mười nhép"
+
+#:../aisleriot/sol.scm.h:62
+msgid "the ten of diamonds"
+msgstr "mười rô"
+
+#:../aisleriot/sol.scm.h:63
+msgid "the ten of hearts"
+msgstr "mười cơ"
+
+#:../aisleriot/sol.scm.h:64
+msgid "the ten of spades"
+msgstr "mười con pích"
+
+#:../aisleriot/sol.scm.h:65
+msgid "the three of clubs"
+msgstr "ba nhép"
+
+#:../aisleriot/sol.scm.h:66
+msgid "the three of diamonds"
+msgstr "ba rô"
+
+#:../aisleriot/sol.scm.h:67
+msgid "the three of hearts"
+msgstr "ba cơ"
+
+#:../aisleriot/sol.scm.h:68
+msgid "the three of spades"
+msgstr "ba con pích"
+
+#:../aisleriot/sol.scm.h:69
+msgid "the two of clubs"
+msgstr "hai nhép"
+
+#:../aisleriot/sol.scm.h:70
+msgid "the two of diamonds"
+msgstr "hai rô"
+
+#:../aisleriot/sol.scm.h:71
+msgid "the two of hearts"
+msgstr "hai cơ"
+
+#:../aisleriot/sol.scm.h:72
+msgid "the two of spades"
+msgstr "hai con pích"
+
+#:../aisleriot/sol.scm.h:73
+msgid "the unknown card"
+msgstr "lá bài lạ"
+
+#:../aisleriot/sol.scm.h:74
+msgid "three"
+msgstr "ba"
+
+#:../aisleriot/sol.scm.h:75
+msgid "two"
+msgstr "hai"
+
+#.For translators: N/A means "Not Applicable", use whatever
+#.* abbreviation you have for a value that has no meaning.
+#:../aisleriot/statistics.c:95 ../aisleriot/statistics.c:104
+#:../aisleriot/statistics.c:113
+msgid "N/A"
+msgstr "⌀"
+
+#.Translators: this represents minutes:seconds.
+#:../aisleriot/statistics.c:99 ../aisleriot/statistics.c:108
+#,c-format
+# Variable: do not translate/ biến: đừng dịch
+msgid "%d:%02d"
+msgstr "%d:%02d"
+
+#:../aisleriot/statistics.glade.h:1
+msgid "<b>Time</b>"
+msgstr "<b>Thời gian</b>"
+
+#:../aisleriot/statistics.glade.h:2
+msgid "<b>Wins</b>"
+msgstr "<b>Lần thắng</b>"
+
+#:../aisleriot/statistics.glade.h:3
+msgid "Best:"
+msgstr "Tốt nhất:"
+
+#:../aisleriot/statistics.glade.h:4
+msgid "Percentage:"
+msgstr "Phần trăm:"
+
+#:../aisleriot/statistics.glade.h:5
+msgid "Statistics"
+msgstr "Thống kê"
+
+#:../aisleriot/statistics.glade.h:6
+msgid "Total:"
+msgstr "Tổng:"
+
+#:../aisleriot/statistics.glade.h:7
+msgid "Wins:"
+msgstr "Thắng: "
+
+#:../aisleriot/statistics.glade.h:8
+msgid "Worst:"
+msgstr "Xấu nhất:"
+
+#:../aisleriot/statistics.glade.h:9
+msgid "_Reset"
+msgstr "_Lập lại"
+
+#.
+#.* Translatable strings file generated by get_titles.pl.
+#.* Add this file to your project's POTFILES.in.
+#.* DO NOT compile it as part of your application.
+#.
+#:../aisleriot/translatable_game_names.h:7
+msgid "Agnes"
+msgstr "Agnes"
+
+#:../aisleriot/translatable_game_names.h:8
+msgid "Auld lang syne"
+msgstr "Ngày xưa"
+
+#:../aisleriot/translatable_game_names.h:9
+msgid "Bakers dozen"
+msgstr "Tá 13 cái"
+
+#:../aisleriot/translatable_game_names.h:10
+msgid "Bakers game"
+msgstr "Trò của người làm bánh mì"
+
+#:../aisleriot/translatable_game_names.h:11
+msgid "Beleaguered castle"
+msgstr "Thành bị vây"
+
+#:../aisleriot/translatable_game_names.h:12
+msgid "Block ten"
+msgstr "Khối mười"
+
+#:../aisleriot/translatable_game_names.h:13
+msgid "Bristol"
+msgstr "Bristol"
+
+#:../aisleriot/translatable_game_names.h:14
+msgid "Camelot"
+msgstr "Camelot"
+
+#:../aisleriot/translatable_game_names.h:15
+msgid "Canfield"
+msgstr "Canfield"
+
+#:../aisleriot/translatable_game_names.h:16
+msgid "Chessboard"
+msgstr "Bàn cờ"
+
+#:../aisleriot/translatable_game_names.h:17
+msgid "Clock"
+msgstr "Đồng hồ"
+
+#:../aisleriot/translatable_game_names.h:18
+msgid "Cover"
+msgstr "Vỏ bọc"
+
+#:../aisleriot/translatable_game_names.h:19
+msgid "Diamond mine"
+msgstr "Mỏ kim cương"
+
+#:../aisleriot/translatable_game_names.h:20
+msgid "Doublets"
+msgstr "Cặp đôi"
+
+#:../aisleriot/translatable_game_names.h:21
+msgid "Eagle wing"
+msgstr "Cánh đại bàng"
+
+#:../aisleriot/translatable_game_names.h:22
+msgid "Easthaven"
+msgstr "Easthaven"
+
+#:../aisleriot/translatable_game_names.h:23
+msgid "Eight off"
+msgstr "Hết tám"
+
+#:../aisleriot/translatable_game_names.h:24
+msgid "Elevator"
+msgstr "Thang máy"
+
+#:../aisleriot/translatable_game_names.h:25
+msgid "Escalator"
+msgstr "Cầu thang"
+
+#:../aisleriot/translatable_game_names.h:26
+msgid "First law"
+msgstr "Luật đầu tiên"
+
+#:../aisleriot/translatable_game_names.h:27
+msgid "Fortress"
+msgstr "Pháo đài"
+
+#:../aisleriot/translatable_game_names.h:28
+msgid "Fortunes"
+msgstr "Của cải"
+
+#:../aisleriot/translatable_game_names.h:29
+msgid "Fourteen"
+msgstr "Mười bốn"
+
+#:../aisleriot/translatable_game_names.h:30
+msgid "Freecell"
+msgstr "Freecell"
+
+#:../aisleriot/translatable_game_names.h:31
+msgid "Gay gordons"
+msgstr "Gay gordons"
+
+#:../aisleriot/translatable_game_names.h:32
+msgid "Glenwood"
+msgstr "Glenwood"
+
+#:../aisleriot/translatable_game_names.h:33
+msgid "Golf"
+msgstr "Gôn"
+
+#:../aisleriot/translatable_game_names.h:34
+msgid "Gypsy"
+msgstr "Gypsy"
+
+#:../aisleriot/translatable_game_names.h:35
+msgid "Helsinki"
+msgstr "Helsinki"
+
+#:../aisleriot/translatable_game_names.h:36
+msgid "Hopscotch"
+msgstr "Ô lò cò"
+
+#:../aisleriot/translatable_game_names.h:37
+msgid "Isabel"
+msgstr "Isabel"
+
+#:../aisleriot/translatable_game_names.h:38
+msgid "Jamestown"
+msgstr "Jamestown"
+
+#:../aisleriot/translatable_game_names.h:39
+msgid "Jumbo"
+msgstr "Jumbo"
+
+#:../aisleriot/translatable_game_names.h:40
+msgid "Kansas"
+msgstr "Kansas"
+
+#:../aisleriot/translatable_game_names.h:41
+msgid "King albert"
+msgstr "Vua Albert"
+
+#:../aisleriot/translatable_game_names.h:42
+msgid "Klondike"
+msgstr "Klondike"
+
+#:../aisleriot/translatable_game_names.h:43
+msgid "Labyrinth"
+msgstr "Cung mê to"
+
+#:../aisleriot/translatable_game_names.h:44
+msgid "Lady jane"
+msgstr "Bà Jane"
+
+#:../aisleriot/translatable_game_names.h:45
+msgid "Maze"
+msgstr "Cung mê"
+
+#:../aisleriot/translatable_game_names.h:46
+msgid "Monte carlo"
+msgstr "Monte carlo"
+
+#:../aisleriot/translatable_game_names.h:47
+msgid "Neighbor"
+msgstr "Hàng xóm"
+
+#:../aisleriot/translatable_game_names.h:48
+msgid "Odessa"
+msgstr "Odessa"
+
+#:../aisleriot/translatable_game_names.h:49
+msgid "Osmosis"
+msgstr "Thấm lọc"
+
+#:../aisleriot/translatable_game_names.h:50
+msgid "Peek"
+msgstr "Hé nhìn"
+
+#:../aisleriot/translatable_game_names.h:51
+msgid "Pileon"
+msgstr "Pileon"
+
+#:../aisleriot/translatable_game_names.h:52
+msgid "Plait"
+msgstr "Bím tóc"
+
+#:../aisleriot/translatable_game_names.h:53
+msgid "Poker"
+msgstr "Bài xì"
+
+#:../aisleriot/translatable_game_names.h:54
+msgid "Quatorze"
+msgstr "Mười bốn"
+
+#:../aisleriot/translatable_game_names.h:55
+msgid "Royal east"
+msgstr "Đông hoàng gia"
+
+#:../aisleriot/translatable_game_names.h:56
+msgid "Scorpion"
+msgstr "Con bọ cạp"
+
+#:../aisleriot/translatable_game_names.h:57
+msgid "Scuffle"
+msgstr "Ẩu đả"
+
+#:../aisleriot/translatable_game_names.h:58
+msgid "Seahaven"
+msgstr "Nơi trú biển"
+
+#:../aisleriot/translatable_game_names.h:59
+msgid "Sir tommy"
+msgstr "Ngài Tommy"
+
+#:../aisleriot/translatable_game_names.h:60
+msgid "Sol"
+msgstr "Mặt trời"
+
+#:../aisleriot/translatable_game_names.h:61
+msgid "Spiderette"
+msgstr "Nhện nhỏ"
+
+#:../aisleriot/translatable_game_names.h:62
+msgid "Spider"
+msgstr "Nhện"
+
+#:../aisleriot/translatable_game_names.h:63
+msgid "Spider two suit"
+msgstr "Nhện bộ đôi"
+
+#:../aisleriot/translatable_game_names.h:64
+msgid "Spider one suit"
+msgstr "Nhện bộ đơn"
+
+#:../aisleriot/translatable_game_names.h:65
+msgid "Straight up"
+msgstr "Thẳng tiến"
+
+#:../aisleriot/translatable_game_names.h:66
+msgid "Streets and alleys"
+msgstr "Đường phố và ngõ hẻm"
+
+#:../aisleriot/translatable_game_names.h:67
+msgid "Template"
+msgstr "Mẫu"
+
+#:../aisleriot/translatable_game_names.h:68
+msgid "Ten across"
+msgstr "Qua mười"
+
+#:../aisleriot/translatable_game_names.h:69
+msgid "Thieves"
+msgstr "Kẻ trộm"
+
+#:../aisleriot/translatable_game_names.h:70
+msgid "Thirteen"
+msgstr "Mười ba 1"
+
+#:../aisleriot/translatable_game_names.h:71
+msgid "Thumb and pouch"
+msgstr "Ngón cái và túi nhỏ"
+
+#:../aisleriot/translatable_game_names.h:72
+msgid "Treize"
+msgstr "Mười ba 2"
+
+#:../aisleriot/translatable_game_names.h:73
+msgid "Union square"
+msgstr "Quảng trường Liên bang"
+
+#:../aisleriot/translatable_game_names.h:74
+msgid "Valentine"
+msgstr "Cơ"
+
+#:../aisleriot/translatable_game_names.h:75
+msgid "Westhaven"
+msgstr "Nơi trú Tây"
+
+#:../aisleriot/translatable_game_names.h:76
+msgid "Whitehead"
+msgstr "Đầu màu trắng"
+
+#:../aisleriot/translatable_game_names.h:77
+msgid "Will o the wisp"
+msgstr "Ma tri "
+
+#:../aisleriot/translatable_game_names.h:78
+msgid "Yield"
+msgstr "Chịu thua"
+
+#:../aisleriot/translatable_game_names.h:79
+msgid "Yukon"
+msgstr "Yukon"
+
+#:../aisleriot/translatable_game_names.h:80
+msgid "Zebra"
+msgstr "Ngựa vằn"
+
+#:../blackjack/data/blackjack.desktop.in.h:1 ../blackjack/src/splash.cpp:93
+msgid "Blackjack"
+msgstr "Quân đen"
+
+#:../blackjack/data/blackjack.desktop.in.h:2
+msgid "Play the casino card game Blackjack"
+msgstr "Đánh bài Quân đen của sòng bạc"
+
+#:../blackjack/data/blackjack.schemas.in.h:1
+msgid "Display probabilities"
+msgstr "Hiển thị các xác suất"
+
+#:../blackjack/data/blackjack.schemas.in.h:2
+msgid ""
+"Display the probabilities of each dealer hand outcome and the expected value "
+"of your hand."
+msgstr "Hiển thị xác suất của mỗi kết thức nhân bài và giá trị sắp bài bạn được ngờ."
+
+#:../blackjack/data/blackjack.schemas.in.h:3
+msgid "The amount of money in your bank"
+msgstr "Số tiền còn lại trong ngân hàng."
+""
+
+#:../blackjack/data/blackjack.schemas.in.h:4
+msgid "The amount of money in your bank."
+msgstr "Số tiền còn lại trong ngân hàng."
+
+#:../blackjack/data/blackjack.schemas.in.h:6
+msgid ""
+"The name of the rules file containing the variation of the rules to play."
+msgstr "Tên tập tin luật chơi chứa sự thay đổi luật cần chơi."
+
+#:../blackjack/data/blackjack.schemas.in.h:7
+msgid "The variation of the rules file to use"
+msgstr "Sự thay đổi tập tin luật chơi cần dùng."
+
+#:../blackjack/data/blackjack.schemas.in.h:9
+msgid "Use a quick deal"
+msgstr "Nhân bài nhanh"
+
+#:../blackjack/data/blackjack.schemas.in.h:10
+msgid "Use a quick deal with no delay between each card."
+msgstr "Nhân bài nhanh, không đời giữa lần nhân mỗi lá."
+
+#:../blackjack/src/blackjack.cpp:90
+#,c-format
+msgid "Blackjack: %s"
+msgstr "Quân đen: %s"
+
+#:../blackjack/src/blackjack.cpp:296
+msgid "_New game"
+msgstr "Lượt chơi _mới"
+
+#:../blackjack/src/blackjack.cpp:296 ../gnect/src/main.c:1221
+#:../gnobots2/menu.c:106
+msgid "Start a new game"
+msgstr "Bắt đầu lượt chơi mới"
+
+#:../blackjack/src/blackjack.cpp:297
+msgid "_Restart game"
+msgstr "Chạy _lại trò chơi"
+
+#:../blackjack/src/blackjack.cpp:297
+msgid "Restart the current game"
+msgstr "Chạy lại trò chơi hiện có"
+
+#:../blackjack/src/blackjack.cpp:298
+msgid "Get a hint for the next action"
+msgstr "Nhận gợi ý cho bước đi tiếp theo"
+
+#:../blackjack/src/blackjack.cpp:299
+msgid "Quit application"
+msgstr "Thoát khỏi ứng dụng"
+
+#:../blackjack/src/blackjack.cpp:300
+msgid "_Settings"
+msgstr "_Thiết lập"
+
+#:../blackjack/src/blackjack.cpp:301
+msgid "Show game preferences"
+msgstr "Hiển thị tùy thích của trò chơi"
+
+#:../blackjack/src/blackjack.cpp:303
+msgid "Deal"
+msgstr "Nhân bài"
+
+#:../blackjack/src/blackjack.cpp:303 ../blackjack/src/dialog.cpp:98
+#:../blackjack/src/dialog.cpp:101
+msgid "Deal a new hand"
+msgstr "Nhận một ván bài khác"
+
+#:../blackjack/src/blackjack.cpp:304
+msgid "_Hit"
+msgstr "_Đánh"
+
+#:../blackjack/src/blackjack.cpp:304
+msgid "Add a card to the hand"
+msgstr "Thêm một lá bài vào sắp"
+
+#:../blackjack/src/blackjack.cpp:305
+msgid "_Stand"
+msgstr "_Giữ"
+
+#:../blackjack/src/blackjack.cpp:305
+msgid "Stop adding cards to the hand"
+msgstr "Ngừng thêm lá bài vào sắp"
+
+#:../blackjack/src/blackjack.cpp:306 ../blackjack/src/dialog.cpp:341
+#:../blackjack/src/player.cpp:303
+msgid "Surrender"
+msgstr "Bỏ"
+
+#:../blackjack/src/blackjack.cpp:306
+msgid "Surrender the hand"
+msgstr "Bỏ ván"
+
+#:../blackjack/src/blackjack.cpp:307
+msgid "_Double down"
+msgstr "_Đôi xuống"
+
+#:../blackjack/src/blackjack.cpp:307
+msgid "Double down"
+msgstr "Đôi xuống"
+
+#:../blackjack/src/blackjack.cpp:308
+msgid "Split the hand"
+msgstr "Chia ván ra"
+
+#:../blackjack/src/blackjack.cpp:310
+msgid "Display help for this game"
+msgstr "Hiển thị trợ giúp cho trò này"
+
+#:../blackjack/src/blackjack.cpp:311
+msgid "About this game"
+msgstr "Giới thiệu trò chơi này"
+
+#:../blackjack/src/blackjack.cpp:315
+msgid "Show toolbar"
+msgstr "Hiển thị thanh công cụ"
+
+#:../blackjack/src/blackjack.cpp:345
+msgid "Cards left:"
+msgstr "Lá bài còn lại:"
+
+#:../blackjack/src/blackjack.cpp:354
+msgid "Wager:"
+msgstr "Đánh cuộc:"
+
+#:../blackjack/src/blackjack.cpp:367
+msgid "Balance:"
+msgstr "Cán cân:"
+
+#:../blackjack/src/blackjack.cpp:411
+msgid "Place your wager or deal a hand"
+msgstr "Đánh cuộc hay nhân ván"
+
+#:../blackjack/src/blackjack.cpp:649
+msgid "Blackjack rule set to use"
+msgstr "Bộ luật chơi Quân đen cần dùng"
+
+#:../blackjack/src/dialog.cpp:51
+msgid "Would you like insurance?"
+msgstr "Bạn có muốn bảo hiểm không?"
+
+#:../blackjack/src/dialog.cpp:52
+#,c-format
+msgid ""
+"Insurance is a side wager of 50%% of the original wager that the dealer has "
+"a natural 21 (aka blackjack) that is offered when the dealer's face up card "
+"is an ace. If the dealer has a natural 21 then the player is paid double."
+msgstr "Khi bảo hiểm thì đánh cuộc khác là 50%% của cuộc gốc đánh người nhân có điểm 21 hoàn toàn (cũng được biết là quân đen) mà được đưa ra khi lá bài mặt lên của người nhân là át. Khi bảo hiểm, nếu người nhân gặp điểm 21 hoàn toàn thì phải trả người đánh cuộc ấy tiền đôi."
+
+#:../blackjack/src/dialog.cpp:99
+msgid "Set your wager and click in the white outline to deal a new hand."
+msgstr "Đánh cuộc rồi nhắp vào khung màu trắng để nhân ván mới."
+
+#:../blackjack/src/dialog.cpp:102
+msgid "Set your wager or click on the cards to deal a new hand."
+msgstr "Đánh cuộc rồi nhắp vào lá bài để nhân ván mới."
+
+#:../blackjack/src/dialog.cpp:221
+msgid "Blackjack Preferences"
+msgstr "Tùy thích Quân đen"
+
+#:../blackjack/src/dialog.cpp:235 ../gnobots2/properties.c:850
+msgid "Game"
+msgstr "Trò chơi"
+
+#:../blackjack/src/dialog.cpp:242
+msgid "Display hand probabilities"
+msgstr "Hiển thị xác suất của ván"
+
+#:../blackjack/src/dialog.cpp:252
+msgid "Quick deals (no delay between each card)"
+msgstr "Nhân nhanh (không đời giữa nhân mỗi lá)"
+
+#:../blackjack/src/dialog.cpp:259
+msgid "Reset balance"
+msgstr "Lập lái cán cân"
+
+#:../blackjack/src/dialog.cpp:291
+#:../libgames-support/games-scores-dialog.gob:218
+msgid "Name"
+msgstr "Tên"
+
+#:../blackjack/src/dialog.cpp:296
+msgid "Decks"
+msgstr "Cỗ"
+
+#:../blackjack/src/dialog.cpp:301
+msgid "Hit Soft 17"
+msgstr "Đánh mềm 17"
+
+#:../blackjack/src/dialog.cpp:306
+msgid "Double Any Total"
+msgstr "Đôi bất cứ điểm nào"
+
+#:../blackjack/src/dialog.cpp:311
+msgid "Double 9"
+msgstr "Đôi 9"
+
+#:../blackjack/src/dialog.cpp:316
+msgid "Double Soft"
+msgstr "Đôi mềm"
+
+#:../blackjack/src/dialog.cpp:321
+msgid "Double After Hit"
+msgstr "Đôi sau khi đánh"
+
+#:../blackjack/src/dialog.cpp:326
+msgid "Double After Split"
+msgstr "Đôi sau khi chia ra"
+
+#:../blackjack/src/dialog.cpp:331
+msgid "Resplit"
+msgstr "Chia ra lại"
+
+#:../blackjack/src/dialog.cpp:336
+msgid "Resplit Aces"
+msgstr "Chia hai át lại"
+
+#:../blackjack/src/dialog.cpp:346
+msgid "Dealer Speed"
+msgstr "Tốc độ nhân lá"
+
+#:../blackjack/src/events.cpp:508
+msgid "Click to double your wager"
+msgstr "Nhắp để đôi cuộc"
+
+#:../blackjack/src/events.cpp:513
+#,c-format
+msgid "Double click to increase your wager by %.2f"
+msgstr "Nhắp đôi để tăng cuộc %.2f"
+
+#:../blackjack/src/events.cpp:525
+#,c-format
+msgid "Double click to decrease your wager by %.2f"
+msgstr "Nhắp đôi để giảm cuộc %.2f"
+
+#:../blackjack/src/events.cpp:542
+msgid "Click to deal another card; drag card to split pair"
+msgstr "Nhắp để nhân lá khác; kéo lá để chia căp ra"
+
+#:../blackjack/src/events.cpp:544
+msgid "Click to deal another card"
+msgstr "Nhắp để nhân lá khác"
+
+#:../blackjack/src/events.cpp:546
+msgid "Click to finish adding cards to your hand"
+msgstr "Nhắp để thêm xong bài vào sắp bạn"
+
+#:../blackjack/src/events.cpp:549
+msgid "Click to deal a new hand"
+msgstr "Nhắp để nhân ván mới"
+
+#:../blackjack/src/game.cpp:483
+msgid "Blackjack can't load the requested file"
+msgstr "Quân đen không tải được tập tin được yêu cầu"
+
+#:../blackjack/src/game.cpp:485
+msgid "Please check your Blackjack installation"
+msgstr "Hãy kiểm tra bản cài đặt Quân đen"
+
+#:../blackjack/src/hand.cpp:120
+msgid "The best option is to stand"
+msgstr "Tùy chọn tốt nhất là giữ"
+
+#:../blackjack/src/hand.cpp:122
+msgid ""
+"To stand means to stop adding cards to your hand.  Do this by clicking on "
+"the dealer's cards or by selecting the option from the Control menu."
+msgstr "Giữ có nghĩa là thôi thêm lá bài vào sắp bạn. Hãy làm như thế bằng cách nhắp vào lá bài của người nhân hoặc bằng cách chọn tùy chọn ấy trong trình đơn Điều khiển."
+
+#:../blackjack/src/hand.cpp:125
+msgid "The best option is to hit"
+msgstr "Tùy chọn tốt nhất là đánh"
+
+#:../blackjack/src/hand.cpp:127
+msgid ""
+"To hit means to add another card to your hand.  Do this by clicking once on "
+"your cards or by selecting the option from the Control menu."
+msgstr "Đánh có nghĩa là thêm lá khác vào sắp bạn. Hãy làm như thế bằng cách nhắp một vào lá bài của bạn hoặc bằng cách chọn tùy chọn ấy trong trình đơn Điều khiển."
+
+#:../blackjack/src/hand.cpp:130
+msgid "The best option is to double down"
+msgstr "Tùy chọn tốt nhất là đôi xuống"
+
+#:../blackjack/src/hand.cpp:132
+msgid ""
+"To double down means to double the initial wager and receive exactly one "
+"more card.  Do this by clicking once on the chips at the bottom of the "
+"window or by selecting the option from the Control menu."
+msgstr "Đôi xuống có nghĩa là đôi cuộc gốc và nhận một lá bài chính xác. Hãy làm như thế bằng cách nhắp một vào các thẻ tại đáy cửa sổ, hoặc bằng cách chọn tùy chọn ấy trong trình đơn Điều khiển."
+
+#:../blackjack/src/hand.cpp:135
+msgid "The best option is to split"
+msgstr "Tùy chọn tốt nhất là "
+
+#:../blackjack/src/hand.cpp:137
+msgid ""
+"To split means to divide your current hand into two separate hands.  Do this "
+"by dragging one of your cards and dropping it off to the side or by "
+"selecting the option from the Control menu."
+msgstr "Chia ra có nghĩa là chia sắp bạn hiện thời ra hai sắp riêng. Hãy làm như thế bằng cách kéo một lá bài của bạn và thả nó vào bên, hoặc bằng cách chọn tùy chọn ấy trong trình đơn Điều khiển."
+
+#:../blackjack/src/hand.cpp:139
+msgid "The best option is to surrender"
+msgstr "Tùy chọn tốt nhất là bỏ"
+
+#:../blackjack/src/hand.cpp:141
+msgid ""
+"To surrender means to give up half your wager and not complete the hand.  Do "
+"this by selecting the option from the Control menu."
+msgstr "Bỏ có nghĩa là bỏ nửa cuộc và không xong ván ấy. Hãy làm như thế bằng cách chọn tùy chọn ấy trong trình đơn Điều khiển."
+
+#:../blackjack/src/menu.cpp:172
+msgid "Blackjack provides a casino-style blackjack card game."
+msgstr "Quân đen cho bạn đánh bài Quân đen kiểu sòng bạc."
+
+#:../blackjack/src/player.cpp:57
+msgid "Computing basic strategy..."
+msgstr "Đang tính chiến lược cơ bản..."
+
+#:../blackjack/src/player.cpp:178 ../blackjack/src/player.cpp:433
+msgid "Bust"
+msgstr "Hết"
+
+#:../blackjack/src/player.cpp:180
+msgid "Blackjack!"
+msgstr "Quân đen!"
+
+#:../blackjack/src/player.cpp:183
+msgid "Soft"
+msgstr "Mềm"
+
+#:../blackjack/src/player.cpp:189
+msgid "Win"
+msgstr "Thắng"
+
+#:../blackjack/src/player.cpp:190
+msgid "Push"
+msgstr "Đẩy"
+
+#:../blackjack/src/player.cpp:191
+msgid "Lose"
+msgstr "Thua"
+
+#:../blackjack/src/player.cpp:251
+msgid "Player expected values"
+msgstr "Giá trị người chơi đã ngờ"
+
+#:../blackjack/src/player.cpp:257
+msgid "Stand"
+msgstr "Giữ"
+
+#:../blackjack/src/player.cpp:266
+msgid "Hit"
+msgstr "Đánh"
+
+#:../blackjack/src/player.cpp:277
+msgid "Double"
+msgstr "Đôi"
+
+#:../blackjack/src/player.cpp:291
+msgid "Split"
+msgstr "Chia ra"
+
+#:../blackjack/src/player.cpp:432
+msgid "Dealer hand probabilities"
+msgstr "Xác suất cho sắp người nhân"
+
+#:../gataxx/appbar.c:39 ../iagno/gnothello.c:778
+msgid "Light:"
+msgstr "Sáng màu:"
+
+#:../gataxx/appbar.c:45 ../iagno/gnothello.c:768
+msgid "Dark:"
+msgstr "Sẫm màu:"
+
+#:../gataxx/appbar.c:79 ../iagno/gnothello.c:286 ../iagno/othello.c:222
+msgid "Light's move"
+msgstr "Bước đi bên sáng màu"
+
+#:../gataxx/appbar.c:79 ../iagno/gnothello.c:288 ../iagno/gnothello.c:710
+#:../iagno/othello.c:214
+msgid "Dark's move"
+msgstr "Bước đi bên sẫm màu"
+
+#:../gataxx/gataxx.c:165 ../iagno/othello.c:702
+msgid "Light player wins!"
+msgstr "Bên sáng màu thắng!"
+
+#:../gataxx/gataxx.c:167 ../iagno/othello.c:704
+msgid "Dark player wins!"
+msgstr "Bên sẫm màu thắng!"
+
+#:../gataxx/gataxx.c:169 ../iagno/othello.c:706
+msgid "The game was a draw."
+msgstr "Trận đấu hoà."
+
+#:../gataxx/gataxx.c:370
+msgid "Based on code from Iagno by Ian Peters"
+msgstr "Đựa vào mã nguồn từ Iagno bởi Ian Peters"
+
+#:../gataxx/gataxx.c:387 ../gataxx/gataxx.desktop.in.h:1
+msgid "Ataxx"
+msgstr "Ataxx"
+
+#:../gataxx/gataxx.c:390
+msgid "A disk-flipping game where you attempt to dominate the board."
+msgstr "Một trò chơi lật đĩa nơi bạn cố thống trị bảng."
+
+#:../gataxx/gataxx.desktop.in.h:2
+msgid "Compete to dominate the board in a Reversi-like game"
+msgstr "Đua để thống trị bảng trong trò chơi như Reversi"
+
+#:../gataxx/gataxx.schemas.in.h:1 ../gnect/data/gnect.schemas.in.h:2
+msgid "Animate"
+msgstr "Hoạt cảnh"
+
+#.flip tiles button
+#:../gataxx/gataxx.schemas.in.h:2 ../gataxx/properties.c:400
+#:../iagno/properties.c:683
+msgid "Flip final results"
+msgstr "Đảo kết quả cuối cùng"
+
+#:../gataxx/gataxx.schemas.in.h:3
+msgid "Level of black player"
+msgstr "Cấp độ của người chơi Đen"
+
+#:../gataxx/gataxx.schemas.in.h:4
+msgid "Level of white player"
+msgstr "Cấp độ của người chơi Trắng"
+
+#:../gataxx/gataxx.schemas.in.h:5
+msgid "Quick moves"
+msgstr "Di chuyển nhanh"
+
+#:../gataxx/gataxx.schemas.in.h:6
+msgid "Tileset"
+msgstr "Bộ đá lát"
+
+#:../gataxx/gataxx.schemas.in.h:7
+msgid "Tileset to use."
+msgstr "Bộ đá lát cần dùng."
+
+#:../gataxx/gataxx.schemas.in.h:8
+msgid "Whether or not to flip final results."
+msgstr "Có đảo kết quả cuối cùng hay không."
+
+#:../gataxx/gataxx.schemas.in.h:9
+msgid "Whether or not to use quick moves."
+msgstr "Có hay không dùng di chuyển nhanh."
+
+#:../gataxx/gataxx.schemas.in.h:10
+msgid ""
+"Zero corresponds to no animations, one is partial animations, two is "
+"complete animations."
+msgstr ""
+"Không ứng với không hoạt cảnh, một ứng với hoạt cảnh bán phần, hai ứng với "
+"hoạt cảnh toàn phần."
+
+#:../gataxx/gataxx.schemas.in.h:11 ../gnect/data/gnect.schemas.in.h:21
+msgid ""
+"Zero is human; one through three correspond to the level of the computer "
+"player."
+msgstr "Không là người chơi, một đến ba ứng với cấp độ của máy tính."
+
+#.create window
+#:../gataxx/properties.c:298
+msgid "Ataxx Preferences"
+msgstr "Tùy thích cho Ataxx"
+
+#.Players tab
+#.FIXME mnemonic doesn't seem to work
+#:../gataxx/properties.c:324 ../iagno/properties.c:505
+msgid "_Players"
+msgstr "_Người chơi"
+
+#:../gataxx/properties.c:336
+msgid "Quick Moves"
+msgstr "Di chuyển nhanh"
+
+#:../gataxx/properties.c:337
+msgid "Shortens the time a computer waits before doing a move"
+msgstr "Giảm thời gian máy đời trước mỗi bước"
+
+#.Dark level select
+#:../gataxx/properties.c:346 ../gnect/src/theme.c:55
+#:../iagno/properties.c:528
+msgid "Dark"
+msgstr "Sẫm màu"
+
+#:../gataxx/properties.c:351 ../gataxx/properties.c:370
+#:../gnect/src/prefs.c:344 ../gtali/yahtzee.c:62 ../iagno/properties.c:534
+#:../iagno/properties.c:581
+msgid "Human"
+msgstr "Người"
+
+#:../gataxx/properties.c:352 ../gataxx/properties.c:371
+msgid "Very Easy"
+msgstr "Dễ lắm"
+
+#:../gataxx/properties.c:353 ../gataxx/properties.c:372
+#:../mahjongg/maps.c:534
+msgid "Easy"
+msgstr "Dễ"
+
+#:../gataxx/properties.c:354 ../gataxx/properties.c:373
+#:../gnomine/gnomine.c:89 ../gnomine/gnomine.c:589 ../same-gnome/game.c:49
+msgid "Medium"
+msgstr "Trung bình"
+
+#:../gataxx/properties.c:355 ../gataxx/properties.c:374
+msgid "Hard"
+msgstr "Khó"
+
+#:../gataxx/properties.c:356 ../gataxx/properties.c:375
+msgid "Very Hard"
+msgstr "Khó lắm"
+
+#.Light level select
+#:../gataxx/properties.c:365 ../gnect/src/theme.c:55
+#:../iagno/properties.c:575
+msgid "Light"
+msgstr "Sáng màu"
+
+#.Appearance tab
+#:../gataxx/properties.c:384 ../iagno/properties.c:625
+msgid "_Appearance"
+msgstr "_Điện mạo"
+
+#:../gataxx/properties.c:387 ../gnect/src/prefs.c:423
+#:../gnobots2/properties.c:888
+msgid "Appearance"
+msgstr "Điện mạo"
+
+#.animation button
+#:../gataxx/properties.c:392 ../iagno/properties.c:630
+msgid "Animation"
+msgstr "Hoạt ảnh"
+
+#:../gataxx/properties.c:396
+msgid "Flip the pieces with some visual effects"
+msgstr "Lật đá với một số hiệu ứng trực quan"
+
+#:../gataxx/properties.c:404
+msgid ""
+"Put all the white pieces at the bottom and all the black pieces on the top "
+"of the board when a game is over"
+msgstr "Khi hết lượt chơi, để mọi đá màu trắng tại đáy, còn mọi đá màu đen tại đâu bảng."
+
+#.show grid button
+#:../gataxx/properties.c:408 ../iagno/properties.c:675
+msgid "Show grid"
+msgstr "Hiển thị lưới"
+
+#:../gataxx/properties.c:412
+msgid "Whether the grid should be shown"
+msgstr "Có nên hiển thị lưới hay không"
+
+#:../gataxx/properties.c:419 ../iagno/properties.c:693
+msgid "Tile set:"
+msgstr "Bộ đá lát:"
+
+#:../gataxx/properties.c:424
+msgid "The appearance of the pieces"
+msgstr "Hình thức đá"
+
+#:../glines/glines.c:144
+#,c-format
+msgid ""
+"Five or More could not find image file:\n"
+"%s\n"
+"\n"
+"Please check Five or More is installed correctly."
+msgstr ""
+"Năm hay Nhiều hơn không tìm được tập tin ảnh:\n"
+"%s\n"
+"\n"
+"Hãy kiểm tra bản cài đặt Năm hay Nhiều hơn"
+
+#:../glines/glines.c:305
+msgid "Match five balls of the same color in a row to score!"
+msgstr "Xếp 5 bóng cùng màu trên một dòng để ăn điểm!"
+
+#:../glines/glines.c:360 ../glines/glines.c:1112 ../glines/glines.c:1646
+#:../glines/glines.desktop.in.h:1
+msgid "Five or More"
+msgstr "Năm hay Nhiều hơn"
+
+#:../glines/glines.c:393
+msgid "Game Over!"
+msgstr "Hết lượt chơi !"
+
+#.Can't move there!
+#:../glines/glines.c:551
+msgid "Can't move there!"
+msgstr "Không thể đi vào đó!"
+
+#:../glines/glines.c:1115
+msgid "GNOME port of the once-popular Color Lines game"
+msgstr "Trò chơi Dòng Màu được chuyển sang cho Gnome"
+
+#:../glines/glines.c:1252
+msgid "Five or More Preferences"
+msgstr "Tùy thích của Năm hay Nhiều hơn"
+
+#:../glines/glines.c:1264
+msgid "Themes"
+msgstr "Sắc thái"
+
+#:../glines/glines.c:1273
+msgid "Ball image"
+msgstr "Ảnh bóng"
+
+#:../glines/glines.c:1283 ../glines/glines.schemas.in.h:1
+#:../gnobots2/gnobots2.schemas.in.h:1
+msgid "Background color"
+msgstr "Màu nền"
+
+#:../glines/glines.c:1297
+msgid "General"
+msgstr "Chung"
+
+#:../glines/glines.c:1305
+msgid "Use fast moves"
+msgstr "Chuyển nhanh"
+
+#:../glines/glines.c:1670
+msgid "Next:"
+msgstr "Kế:"
+
+#:../glines/glines.desktop.in.h:2
+msgid "Remove colored balls from the board by forming lines"
+msgstr "Bỏ các bóng cùng màu ra bảng bằng cách sắp dòng."
+
+#:../glines/glines.schemas.in.h:2 ../gnobots2/gnobots2.schemas.in.h:2
+msgid "Background color. The hex specification of the background color."
+msgstr "Màu nền: cách ghi rõ hệ thập lục phân của màu nền."
+
+#:../glines/glines.schemas.in.h:3
+msgid "Ball style"
+msgstr "Kiểu bóng"
+
+#:../glines/glines.schemas.in.h:4
+msgid "Ball style. The filename of the images to use for the balls."
+msgstr "Kiểu bóng: tên tập tin chứa ảnh cần dùng cho bóng."
+
+#:../glines/glines.schemas.in.h:5
+msgid "Game field"
+msgstr "Bảng chơi"
+
+#:../glines/glines.schemas.in.h:6
+msgid "Game field from last saved session."
+msgstr "Bảng chơi từ phiên chơi đã lưu cuối cùng."
+
+#:../glines/glines.schemas.in.h:7
+msgid "Game preview"
+msgstr "Xem trò chơi trước"
+
+#:../glines/glines.schemas.in.h:8
+msgid "Game preview from last saved session."
+msgstr "Xem trước trò chơi tư phiên chơi đã lưu cuối cùng."
+
+#:../glines/glines.schemas.in.h:9
+msgid "Game score"
+msgstr "Điểm chơi"
+
+#:../glines/glines.schemas.in.h:10
+msgid "Game score from last saved session."
+msgstr "Điểm trò chơi từ phiên chơi đã lưu cuối cùng."
+
+#:../glines/glines.schemas.in.h:13
+msgid "Time between moves"
+msgstr "Trì hoãn giữa các lần lượt"
+
+#:../glines/glines.schemas.in.h:14
+msgid "Time between moves in milliseconds."
+msgstr "Trì hoãn giữa các lần lượt theo mi-li-giây"
+
+#:../gnect/data/gnect.desktop.in.h:1
+msgid "Compete to make lines of the same color"
+msgstr "Đua để sắp dòng cùng màu"
+
+#:../gnect/data/gnect.desktop.in.h:2 ../gnect/src/main.c:1247
+msgid "Four-in-a-row"
+msgstr "Bốn-trong-một-hàng"
+
+#:../gnect/data/gnect.schemas.in.h:1
+msgid "A number specifying the preferred theme."
+msgstr "Số ghi rõ sắn thái ưa thích"
+
+#:../gnect/data/gnect.schemas.in.h:3
+msgid "Drop marble"
+msgstr "Thả bí"
+
+#:../gnect/data/gnect.schemas.in.h:4
+msgid "Height of the main window"
+msgstr "Chiều cao cửa sổ chính"
+
+#:../gnect/data/gnect.schemas.in.h:5
+msgid "Key press to drop a marble."
+msgstr "Nhấn phím để thả một viên bí."
+
+#:../gnect/data/gnect.schemas.in.h:6 ../gnometris/gnometris.schemas.in.h:6
+msgid "Key press to move left."
+msgstr "Nhấn phím để di chuyển trái."
+
+#:../gnect/data/gnect.schemas.in.h:7 ../gnometris/gnometris.schemas.in.h:7
+msgid "Key press to move right."
+msgstr "Nhấn phím để di chuyển phải."
+
+#:../gnect/data/gnect.schemas.in.h:8
+msgid "Level of Player One"
+msgstr "Cấp độ của người chơi Một"
+
+#:../gnect/data/gnect.schemas.in.h:9
+msgid "Level of Player Two"
+msgstr "Cấp độ cho người chơi Hai"
+
+#:../gnect/data/gnect.schemas.in.h:10 ../gnibbles/gnibbles.schemas.in.h:18
+#:../gnometris/gnometris.schemas.in.h:13
+msgid "Move left"
+msgstr "Đi sang trái"
+
+#:../gnect/data/gnect.schemas.in.h:11 ../gnibbles/gnibbles.schemas.in.h:19
+#:../gnometris/gnometris.schemas.in.h:14
+msgid "Move right"
+msgstr "Đi sang phải"
+
+#:../gnect/data/gnect.schemas.in.h:12
+msgid "Show tool bar"
+msgstr "Hiển thị thanh công cụ"
+
+#:../gnect/data/gnect.schemas.in.h:13 ../gnome-stones/preferences.c:854
+msgid "Sound"
+msgstr "Âm thanh"
+
+#:../gnect/data/gnect.schemas.in.h:14
+msgid "The height of the main window, in pixels, at start-up."
+msgstr "Chiều cao cửa sổ chính, theo điểm ảnh, khi khởi động."
+
+#:../gnect/data/gnect.schemas.in.h:15
+msgid "The width of the main window, in pixels, at start-up."
+msgstr "Chiều rộng cửa sổ chính, theo điểm ảnh, khi khởi động."
+
+#:../gnect/data/gnect.schemas.in.h:16
+msgid "Theme ID"
+msgstr "Mã sắc thái"
+
+#:../gnect/data/gnect.schemas.in.h:17
+msgid "Whether or not to play event sounds."
+msgstr "Có bật âm thanh cho sự kiện không."
+
+#:../gnect/data/gnect.schemas.in.h:18
+msgid "Whether or not to show the tool bar."
+msgstr "Hiển thị hay ẩn thanh công cụ."
+
+#:../gnect/data/gnect.schemas.in.h:19
+msgid "Whether or not to use animation."
+msgstr "Có dùng hoạt cảnh hay không."
+
+#:../gnect/data/gnect.schemas.in.h:20
+msgid "Width of the main window"
+msgstr "Chiều rộng cửa sổ chính"
+
+#:../gnect/data/gnect.soundlist.in.h:1
+msgid "A counter drops"
+msgstr "Một thẻ thả"
+
+#:../gnect/data/gnect.soundlist.in.h:2
+msgid "Drawn game!"
+msgstr "Trận đấu hoà!"
+
+#:../gnect/data/gnect.soundlist.in.h:3
+msgid "Gnect"
+msgstr "Gnect"
+
+#:../gnect/data/gnect.soundlist.in.h:4 ../gnect/src/main.c:551
+msgid "I win!"
+msgstr "Tôi thắng!"
+
+#:../gnect/data/gnect.soundlist.in.h:5
+msgid "Player wins!"
+msgstr "Người chơi thắng!"
+
+#:../gnect/data/gnect.soundlist.in.h:6
+msgid "Sorry, full column"
+msgstr "Tiếc là cột đầy"
+
+#:../gnect/data/gnect.soundlist.in.h:7 ../gnect/src/main.c:547
+msgid "You win!"
+msgstr "Bạn thắng!"
+
+#:../gnect/src/gfx.c:262
+#,c-format
+msgid ""
+"Unable to load image:\n"
+"%s"
+msgstr "Không tải được ảnh:\n"
+"%s"
+
+#:../gnect/src/main.c:539
+msgid "It's a draw!"
+msgstr "Trận đấu hoà!"
+
+#:../gnect/src/main.c:548
+msgid "Your move..."
+msgstr "Bạn đi..."
+
+#:../gnect/src/main.c:552 ../gnect/src/main.c:645
+msgid "Thinking..."
+msgstr "Đang nghĩ..."
+
+#:../gnect/src/main.c:560
+#,c-format
+msgid "%s wins!"
+msgstr "%s thắng!"
+
+#:../gnect/src/main.c:561
+#,c-format
+# Variable: do not translate/ biến: đừng dịch
+msgid "%s..."
+msgstr "%s..."
+
+#:../gnect/src/main.c:662
+#,c-format
+msgid "Hint: Column %d"
+msgstr "Gợi ý: Cột %d"
+
+#:../gnect/src/main.c:690 ../gnect/src/main.c:695
+msgid "You"
+msgstr "Bạn"
+
+#:../gnect/src/main.c:691 ../gnect/src/main.c:694
+msgid "Me"
+msgstr "Tôi"
+
+#:../gnect/src/main.c:741
+msgid "Scores"
+msgstr "Điểm"
+
+#:../gnect/src/main.c:788
+msgid "Drawn"
+msgstr "Trận đấu hoà"
+
+#:../gnect/src/main.c:834
+msgid ""
+"\"Four in a row\" for GNOME, with a computer player driven by Giuliano "
+"Bertoletti's Velena Engine."
+msgstr ""
+"«Bốn trong một hàng» cho GNOME, với người chơi máy tính được điều khiển bởi "
+"dụng cụ Velena của Giuliano Bertoletti."
+
+#:../gnect/src/main.c:1141 ../gnect/src/main.c:1168
+msgid "Select \"New game\" from the \"Game\" menu to begin."
+msgstr "Hãy chọn «Trò chơi mới» trong trình đơn «Trò chơi» để bắt đầu."
+
+#:../gnect/src/main.c:1195
+msgid "Show or hide the tool bar"
+msgstr "Hiển thị hay ẩn thanh công cụ"
+
+#:../gnect/src/main.c:1198
+msgid "Enable _sound"
+msgstr "Bật _âm thanh"
+
+#:../gnect/src/main.c:1199
+msgid "Enable or disable sound"
+msgstr "Bật hay tắt âm thanh"
+
+#:../gnect/src/main.c:1220 ../gnobots2/menu.c:106 ../mahjongg/mahjongg.c:167
+msgid "New"
+msgstr "Mới"
+
+#:../gnect/src/main.c:1220 ../mahjongg/mahjongg.c:167
+msgid "New game"
+msgstr "Lượt chơi mới"
+
+#:../gnect/src/main.c:1223 ../mahjongg/mahjongg.c:183
+msgid "Undo"
+msgstr "Hoàn tác"
+
+#:../gnect/src/main.c:1223
+msgid "Undo the last move"
+msgstr "Hoàn tác bước đi vừa xong"
+
+#:../gnect/src/main.c:1224 ../mahjongg/mahjongg.c:189
+msgid "Hint"
+msgstr "Gợi ý"
+
+#:../gnect/src/main.c:1224
+msgid "Get a hint for your next move"
+msgstr "Nhận gợi ý cho bước đi tiếp theo"
+
+#:../gnect/src/main.c:1317
+msgid "Welcome to Gnect!"
+msgstr "Chào mừng chơi Gnect!"
+
+#:../gnect/src/prefs.c:158
+#,c-format
+msgid ""
+"Player One:\n"
+"%s"
+msgstr "Người chơi Một:\n"
+" %s"
+
+#:../gnect/src/prefs.c:162
+#,c-format
+msgid ""
+"Player Two:\n"
+"%s"
+msgstr "Người chơi Hai:\n"
+"%s"
+
+#:../gnect/src/prefs.c:346 ../iagno/properties.c:544
+#:../iagno/properties.c:591
+msgid "Level one"
+msgstr "Mức độ 1"
+
+#:../gnect/src/prefs.c:348 ../iagno/properties.c:554
+#:../iagno/properties.c:601
+msgid "Level two"
+msgstr "Mức độ 2"
+
+#:../gnect/src/prefs.c:350 ../iagno/properties.c:564
+#:../iagno/properties.c:612
+msgid "Level three"
+msgstr "Mức độ 3"
+
+#:../gnect/src/prefs.c:374
+msgid "Four-in-a-row Preferences"
+msgstr "Tùy thích cho Bốn-trong-một-hàng"
+
+#:../gnect/src/prefs.c:432
+msgid "_Theme:"
+msgstr "_Sắc thái:"
+
+#:../gnect/src/prefs.c:446
+msgid "Enable _animation"
+msgstr "Bật _hoạt cảnh"
+
+#:../gnect/src/prefs.c:453
+msgid "Controls"
+msgstr "Điều khiển"
+
+#:../gnect/src/prefs.c:456 ../gnibbles/preferences.c:376
+#:../gnometris/tetris.cpp:906
+msgid "Keyboard controls"
+msgstr "Điều khiển bàn phím"
+
+#:../gnect/src/theme.c:42
+msgid "Classic"
+msgstr "Cổ điển"
+
+#:../gnect/src/theme.c:47 ../gnect/src/theme.c:63 ../gnect/src/theme.c:71
+#:../gnect/src/theme.c:79 ../gnibbles/preferences.c:413
+msgid "Red"
+msgstr "Đỏ"
+
+#:../gnect/src/theme.c:47 ../gnect/src/theme.c:79
+#:../gnibbles/preferences.c:416
+msgid "Yellow"
+msgstr "Vàng"
+
+#:../gnect/src/theme.c:50
+msgid "High Contrast"
+msgstr "Độ tương phản nhiều"
+
+#:../gnect/src/theme.c:58
+msgid "Marbles"
+msgstr "Viên bí"
+
+#:../gnect/src/theme.c:63 ../gnect/src/theme.c:71 ../gnect/src/theme.c:87
+#:../gnibbles/preferences.c:415
+msgid "Blue"
+msgstr "Xanh da trời"
+
+#:../gnect/src/theme.c:66
+msgid "More Marbles"
+msgstr "Viên bí nhiều"
+
+#:../gnect/src/theme.c:74
+msgid "Nightfall"
+msgstr "Hoàng hôn"
+
+#:../gnect/src/theme.c:82
+msgid "Blocks"
+msgstr "Khối"
+
+#:../gnect/src/theme.c:87
+msgid "Orange"
+msgstr "Da cam"
+
+#:../gnibbles/gnibbles.c:83
+#,c-format
+msgid ""
+"Gnibbles couldn't find pixmap file:\n"
+"%s\n"
+"\n"
+"Please check your Gnibbles installation"
+msgstr ""
+"Gnibbles không tìm thấy tập tin ảnh bằng điểm:\n"
+"%s\n"
+"\n"
+"Hãy kiểm tra bản cài đặt Gnibbles"
+
+#:../gnibbles/gnibbles.c:232
+#,c-format
+msgid ""
+"Gnibbles couldn't load level file:\n"
+"%s\n"
+"\n"
+"Please check your Gnibbles installation"
+msgstr ""
+"Gnibbles không tải được tập tin mức độ:\n"
+"%s\n"
+"\n"
+"Hãy kiểm tra bản cài đặt Gnibbles"
+
+#:../gnibbles/gnibbles.desktop.in.h:1
+msgid "Guide a worm around a maze"
+msgstr "Hướng dẫn con giun qua cung mê"
+
+#:../gnibbles/gnibbles.desktop.in.h:2 ../gnibbles/gnibbles.soundlist.in.h:6
+#:../gnibbles/main.c:204
+msgid "Nibbles"
+msgstr "Nibbles"
+
+#:../gnibbles/gnibbles.schemas.in.h:1
+msgid "Color to use for worm"
+msgstr "Màu cần dùng cho con giun"
+
+#:../gnibbles/gnibbles.schemas.in.h:2
+msgid "Color to use for worm."
+msgstr "Màu cần dùng cho con giun."
+
+#:../gnibbles/gnibbles.schemas.in.h:3 ../gnibbles/preferences.c:291
+msgid "Enable fake bonuses"
+msgstr "Bật phần thưởng giả"
+
+#:../gnibbles/gnibbles.schemas.in.h:4
+msgid "Enable fake bonuses."
+msgstr "Bật phần thưởng giả"
+
+#:../gnibbles/gnibbles.schemas.in.h:5 ../gnibbles/preferences.c:302
+#:../gnobots2/properties.c:827 ../gnometris/tetris.cpp:837
+msgid "Enable sounds"
+msgstr "Bật âm thanh"
+
+#:../gnibbles/gnibbles.schemas.in.h:6
+msgid "Enable sounds."
+msgstr "Bật âm thanh."
+
+#:../gnibbles/gnibbles.schemas.in.h:7
+msgid "Game level to start on"
+msgstr "Cấp độ bắt đầu."
+
+#:../gnibbles/gnibbles.schemas.in.h:8
+msgid "Game level to start on."
+msgstr "Cấp độ bắt đầu."
+
+#:../gnibbles/gnibbles.schemas.in.h:9
+msgid "Game speed"
+msgstr "Tốc độ chơi"
+
+#:../gnibbles/gnibbles.schemas.in.h:10
+msgid "Game speed (1=fast, 4=slow)."
+msgstr "Tốc độ chơi (1=nhanh, 4=chậm)"
+
+#:../gnibbles/gnibbles.schemas.in.h:11
+msgid "Height of the GNibbles window"
+msgstr "Độ cao cửa sô Gnibbles"
+
+#:../gnibbles/gnibbles.schemas.in.h:12
+msgid ""
+"Height of the GNibbles window, used to restore the window size between "
+"sessions."
+msgstr "Độ cao cửa sô Gnibbles, sẽ dùng để phục hồi cơ cửa sổ giữa hai phiên chơi."
+
+#:../gnibbles/gnibbles.schemas.in.h:13
+msgid "Key to use for motion down."
+msgstr "Phím dùng để di chuyển xuống."
+
+#:../gnibbles/gnibbles.schemas.in.h:14
+msgid "Key to use for motion left."
+msgstr "Phím dùng để di chuyển trái."
+
+#:../gnibbles/gnibbles.schemas.in.h:15
+msgid "Key to use for motion right."
+msgstr "Phím dùng để di chuyển phải."
+
+#:../gnibbles/gnibbles.schemas.in.h:16
+msgid "Key to use for motion up."
+msgstr "Phím dùng để di chuyển lên."
+
+#:../gnibbles/gnibbles.schemas.in.h:17 ../gnometris/gnometris.schemas.in.h:12
+msgid "Move down"
+msgstr "Chuyển xuống"
+
+#:../gnibbles/gnibbles.schemas.in.h:20
+msgid "Move up"
+msgstr "Chuyển lên"
+
+#:../gnibbles/gnibbles.schemas.in.h:21
+msgid "Number of players"
+msgstr "Số lượng người chơi"
+
+#:../gnibbles/gnibbles.schemas.in.h:22
+msgid "Number of players."
+msgstr "Số lượng người chơi."
+
+#:../gnibbles/gnibbles.schemas.in.h:23 ../gnibbles/preferences.c:280
+msgid "Play levels in random order"
+msgstr "Mức độ theo ngẫu nhiên"
+
+#:../gnibbles/gnibbles.schemas.in.h:24
+msgid "Play levels in random order."
+msgstr "Mức độ theo ngẫu nhiên"
+
+#:../gnibbles/gnibbles.schemas.in.h:25
+msgid "Size of game tiles"
+msgstr "Cỡ đá lát"
+
+#:../gnibbles/gnibbles.schemas.in.h:26
+msgid "Size of game tiles."
+msgstr "Cỡ đá lát"
+
+#:../gnibbles/gnibbles.schemas.in.h:27 ../gnibbles/preferences.c:402
+msgid "Use relative movement"
+msgstr "Di chuyển liên quan"
+
+#:../gnibbles/gnibbles.schemas.in.h:28
+msgid "Use relative movement (ie. left or right only)."
+msgstr "Di chuyển liên quan (tức là, chỉ trái hay phải thôi)."
+
+#:../gnibbles/gnibbles.schemas.in.h:29
+msgid "Width of the GNibbles window"
+msgstr "Độ rộng cửa sổ Gnibbles"
+
+#:../gnibbles/gnibbles.schemas.in.h:30
+msgid ""
+"Width of the GNibbles window, used to restore the window size between "
+"sessions."
+msgstr "Độ rộng cửa sổ Gnibbles, sẽ dùng để phục hồi cơ cửa sổ giữa phiên chơi."
+
+#:../gnibbles/gnibbles.soundlist.in.h:1
+msgid "Bonus"
+msgstr "Phần thưởng"
+
+#:../gnibbles/gnibbles.soundlist.in.h:2
+msgid "Bonus Appears"
+msgstr "Phần thưỏng xuất hiện"
+
+#:../gnibbles/gnibbles.soundlist.in.h:3
+msgid "Eat Bonus"
+msgstr "Ăn phần thưởng"
+
+#:../gnibbles/gnibbles.soundlist.in.h:4
+msgid "Extra Life"
+msgstr "Thêm thời gian sống"
+
+#:../gnibbles/gnibbles.soundlist.in.h:5 ../gnometris/tetris.cpp:281
+msgid "Game Over"
+msgstr "Hết lượt chơi"
+
+#:../gnibbles/gnibbles.soundlist.in.h:7
+msgid "Worm Death"
+msgstr "Giun chết"
+
+#:../gnibbles/gnibbles.soundlist.in.h:8
+msgid "Worm Reverse"
+msgstr "Đảo giun"
+
+#:../gnibbles/gnibbles.soundlist.in.h:9
+msgid "Worm Teleport"
+msgstr "Giun chuyển ngay"
+
+#:../gnibbles/main.c:88 ../iagno/gnothello.c:118
+msgid "New net_work game"
+msgstr "Trò chơi _mạng mới"
+
+#:../gnibbles/main.c:207
+msgid "A worm game for GNOME."
+msgstr "Trò chơi giun cho GNOME."
+
+#:../gnibbles/network.c:159 ../iagno/network.c:108
+msgid "Invalid move attempted"
+msgstr "Di chuyển cố thực hiện không hợp lệ"
+
+#:../gnibbles/network.c:164 ../iagno/network.c:114
+msgid "Invalid game data (set_peer)"
+msgstr "Dữ liệu trò chơi không hợp lệ (set_peer - lập ngang hàng)"
+
+#:../gnibbles/network.c:170 ../iagno/network.c:121
+msgid "Peer introduction complete"
+msgstr "Giới thiệu ngang hàng hoàn thành"
+
+#:../gnibbles/network.c:178 ../gnibbles/network.c:197 ../iagno/network.c:128
+msgid "Invalid game data (move)"
+msgstr "Dữ liệu trò chơi không hợp lệ (chuyển)"
+
+#:../gnibbles/network.c:215
+msgid "Invalid game data (add_bonus)"
+msgstr "Dữ liệu trò chơi không hợp lệ (add_bonus - thêm phần thưởng)"
+
+#:../gnibbles/network.c:225
+msgid "Invalid game data (remove_bonus)"
+msgstr "Dữ liệu trò chơi không hợp lệ (remove_bonus - trừ phần thưởng)"
+
+#:../gnibbles/network.c:239 ../iagno/network.c:139
+msgid "New game ready to be started"
+msgstr "Lượt chơi mới sẵn sàng bắt đầu"
+
+#:../gnibbles/network.c:246 ../iagno/network.c:146
+msgid "New game started"
+msgstr "Đã bắt đầu lượt chơi mới"
+
+#:../gnibbles/preferences.c:204
+msgid "Gnibbles Preferences"
+msgstr "Tùy thích Gnibbles"
+
+#:../gnibbles/preferences.c:221
+msgid "Speed"
+msgstr "Tốc độ"
+
+#:../gnibbles/preferences.c:231
+msgid "Nibbles newbie"
+msgstr "Người mới chơi Nibbles"
+
+#:../gnibbles/preferences.c:241
+msgid "My second day"
+msgstr "Ngày thứ hai của tôi"
+
+#:../gnibbles/preferences.c:251
+msgid "Not too shabby"
+msgstr "Không quá tệ"
+
+#:../gnibbles/preferences.c:262
+msgid "Finger-twitching good"
+msgstr "Hay quá!"
+
+#.Options
+#:../gnibbles/preferences.c:273 ../gnibbles/preferences.c:395
+#:../gnobots2/properties.c:799 ../iagno/properties.c:664
+msgid "Options"
+msgstr "Tùy chọn"
+
+#:../gnibbles/preferences.c:315
+msgid "Starting level:"
+msgstr "Mức độ khởi đầu: "
+
+#:../gnibbles/preferences.c:342 ../gtali/setup.c:266
+msgid "Number of players:"
+msgstr "Số lượng người chơi:"
+
+#:../gnibbles/preferences.c:367
+msgid "Worm"
+msgstr "Giun"
+
+#:../gnibbles/preferences.c:408
+msgid "Worm color:"
+msgstr "Màu giun:"
+
+#:../gnibbles/preferences.c:414
+msgid "Green"
+msgstr "Xanh lá cây"
+
+#:../gnibbles/preferences.c:417
+msgid "Cyan"
+msgstr "Xanh lông mòng"
+
+#:../gnibbles/preferences.c:418
+msgid "Purple"
+msgstr "Đỏ tía"
+
+#:../gnibbles/preferences.c:419
+msgid "Gray"
+msgstr "Xám"
+
+#:../gnibbles/scoreboard.c:45
+#,c-format
+msgid "Worm %d:"
+msgstr "Giun %d:"
+
+#:../gnobots2/game.c:143
+#,c-format
+msgid "'%s' with super-safe moves"
+msgstr "'%s' với những bước đi siêu an toàn"
+
+#:../gnobots2/game.c:146
+#,c-format
+msgid "'%s' with safe moves"
+msgstr "'%s' với những bước đi an toàn"
+
+#:../gnobots2/game.c:322 ../gnobots2/game.c:337
+msgid ""
+"Congratulations, You Have Defeated the Robots!! \n"
+"But Can You do it Again?"
+msgstr ""
+"Chúc mừng, bạn đã đánh thắng các Rô-bốt!! \n"
+"Nhưng liệu bạn có thể làm lại điều này?"
+
+#:../gnobots2/game.c:1158
+msgid "There are no teleport locations left!!"
+msgstr "Không có vị trí chuyển ngay còn lại!"
+
+#:../gnobots2/game.c:1227
+msgid "There are no safe locations to teleport to!!"
+msgstr "Không có vị trí an toàn nơi có thể chuyển sang!"
+
+#:../gnobots2/gnobots.c:61
+msgid "Set game scenario"
+msgstr "Lập kịch bản trò chơi"
+
+#:../gnobots2/gnobots.c:63
+msgid "Set game configuration"
+msgstr "Lập cấu hình trò chơi"
+
+#:../gnobots2/gnobots.c:64 ../gnomine/gnomine.c:779 ../gnomine/gnomine.c:783
+msgid "X"
+msgstr "X"
+
+#:../gnobots2/gnobots.c:65 ../gnomine/gnomine.c:780 ../gnomine/gnomine.c:784
+msgid "Y"
+msgstr "Y"
+
+#:../gnobots2/gnobots.c:200 ../gnobots2/menu.c:243
+msgid "GNOME Robots"
+msgstr "Rô-bốt Gnome"
+
+#:../gnobots2/gnobots.c:235
+msgid "No game data could be found."
+msgstr "Không tìm thấy dữ liệu trò chơi."
+
+#:../gnobots2/gnobots.c:236
+msgid ""
+"The program GNOME Robots was unable to find any valid game configuration "
+"files. Please check that the program is installed correctly."
+msgstr "Chương trình Rô-bốt GNOME không tìm thấy tập tin cấu hình trò chơi hợp lệ nào. Hãy kiểm tra đã cài đăt trình này cho đúng."
+
+#:../gnobots2/gnobots.c:252
+msgid "Some graphics files are missing or corrupt."
+msgstr "Một số tập tin ảnh có thiếu hay bị hỏng."
+
+#:../gnobots2/gnobots.c:253
+msgid ""
+"The program GNOME Robots was unable to load all the necessary graphics "
+"files. Please check that the program is installed correctly."
+msgstr "Chương trình Rô-bốt GNOME không tải được các tập tin độ họa cần thiết. Hãy kiểm tra đã cài đăt trình này cho đúng."
+
+#.********************************************************************
+#:../gnobots2/gnobots2.desktop.in.h:1
+msgid "Avoid the robots and make them crash into each other"
+msgstr "Tránh các rô-bốt và làm cho chúng đâm sầm vào nhau."
+
+#:../gnobots2/gnobots2.desktop.in.h:2 ../gnobots2/gnobots2.soundlist.in.h:6
+msgid "Robots"
+msgstr "Rô-bốt"
+
+#:../gnobots2/gnobots2.schemas.in.h:3
+msgid "Enable game sounds"
+msgstr "Bật âm thanh trò chơi"
+
+#:../gnobots2/gnobots2.schemas.in.h:4
+msgid "Enable game sounds. Play sounds for various events throughout the game."
+msgstr "Bật âm thanh trò chơi. Phát âm thanh cho nhiều sự kiện khác trong khi trò chơi."
+
+#:../gnobots2/gnobots2.schemas.in.h:5 ../gnobots2/properties.c:836
+msgid "Enable splats"
+msgstr "Bật đo ván"
+
+#:../gnobots2/gnobots2.schemas.in.h:6
+msgid "Enable splats. Play a sound and show a \"Splat!\" on the screen."
+msgstr "Bật đo ván. Phat âm thanh và hiển thị «Bị đo ván!» trên màn hình."
+
+#:../gnobots2/gnobots2.schemas.in.h:7
+msgid "Game type"
+msgstr "Kiểu trờ chơi"
+
+#:../gnobots2/gnobots2.schemas.in.h:8
+msgid "Game type. The name of the game variation to use."
+msgstr "Kiểu trò chơi. Tên sự thay đổi trò chơi cần dùng."
+
+#:../gnobots2/gnobots2.schemas.in.h:9
+msgid "Key to hold"
+msgstr "Phím để đứng"
+
+#:../gnobots2/gnobots2.schemas.in.h:10
+msgid "Key to move E"
+msgstr "Phím để chuyển phía Đông"
+
+#:../gnobots2/gnobots2.schemas.in.h:11
+msgid "Key to move N"
+msgstr "Phím để chuyển phía Bắc"
+
+#:../gnobots2/gnobots2.schemas.in.h:12
+msgid "Key to move NE"
+msgstr "Phím để chuyển phía Bắc Đông"
+
+#:../gnobots2/gnobots2.schemas.in.h:13
+msgid "Key to move NW"
+msgstr "Phím để chuyển phía Bắc Tây"
+
+#:../gnobots2/gnobots2.schemas.in.h:14
+msgid "Key to move S"
+msgstr "Phím để chuyển phía Nam"
+
+#:../gnobots2/gnobots2.schemas.in.h:15
+msgid "Key to move SE"
+msgstr "Phím để chuyển phía Nam Đông"
+
+#:../gnobots2/gnobots2.schemas.in.h:16
+msgid "Key to move SW"
+msgstr "Phím để chuyển phía Nam Tây"
+
+#:../gnobots2/gnobots2.schemas.in.h:17
+msgid "Key to move W"
+msgstr "Phím để chuyển phía Tây"
+
+#:../gnobots2/gnobots2.schemas.in.h:18
+msgid "Key to teleport"
+msgstr "Phím để chuyển ngay "
+
+#:../gnobots2/gnobots2.schemas.in.h:19
+msgid "Key to teleport randomly"
+msgstr "Phím để chuyển ngay ngẫu nhiên"
+
+#:../gnobots2/gnobots2.schemas.in.h:20
+msgid "Key to wait"
+msgstr "Phím để đời "
+
+#:../gnobots2/gnobots2.schemas.in.h:21
+msgid "Robot image theme"
+msgstr "Sắc thái ảnh Rô-bốt"
+
+#:../gnobots2/gnobots2.schemas.in.h:22
+msgid "Robot image theme. The theme of the images to use for the robots."
+msgstr "Sắc thái ảnh Rô-bốt. Sắc thái các ảnh cần dùng cho những Rô-bốt khác."
+
+#:../gnobots2/gnobots2.schemas.in.h:23
+msgid ""
+"The name of the key used to hold still. The name is a standard X key name."
+msgstr "Tên phím cần dùng để thôi chuyển. Tên là tên phím X chuẩn."
+
+#:../gnobots2/gnobots2.schemas.in.h:24
+msgid ""
+"The name of the key used to move east. The name is a standard X key name."
+msgstr "Tên phím cần dùng để chuyển phía Đông. Tên là tên phím X chuẩn."
+
+#:../gnobots2/gnobots2.schemas.in.h:25
+msgid ""
+"The name of the key used to move north-east. The name is a standard X key "
+"name."
+msgstr "Tên phím cần dùng để chuyển phía Bắc Đông. Tên là tên phím X chuẩn."
+
+#:../gnobots2/gnobots2.schemas.in.h:26
+msgid ""
+"The name of the key used to move north-west. The name is a standard X key "
+"name."
+msgstr "Tên phím cần dùng để chuyển phía Bắc Tây. Tên là tên phím X chuẩn."
+
+#:../gnobots2/gnobots2.schemas.in.h:27
+msgid ""
+"The name of the key used to move north. The name is a standard X key name."
+msgstr "Tên phím cần dùng để chuyển phía Bắc. Tên là tên phím X chuẩn."
+
+#:../gnobots2/gnobots2.schemas.in.h:28
+msgid ""
+"The name of the key used to move south-east. The name is a standard X key "
+"name."
+msgstr "Tên phím cần dùng để chuyển phía Nam Đông. Tên là tên phím X chuẩn."
+
+#:../gnobots2/gnobots2.schemas.in.h:29
+msgid ""
+"The name of the key used to move south-west. The name is a standard X key "
+"name."
+msgstr "Tên phím cần dùng để chuyển phía Nam Tây. Tên là tên phím X chuẩn."
+
+#:../gnobots2/gnobots2.schemas.in.h:30
+msgid ""
+"The name of the key used to move south. The name is a standard X key name."
+msgstr "Tên phím cần dùng để chuyển phía Nam. Tên là tên phím X chuẩn."
+
+#:../gnobots2/gnobots2.schemas.in.h:31
+msgid ""
+"The name of the key used to move west. The name is a standard X key name."
+msgstr "Tên phím cần dùng để chuyển phía Tây. Tên là tên phím X chuẩn."
+
+#:../gnobots2/gnobots2.schemas.in.h:32
+msgid ""
+"The name of the key used to teleport randomly. The name is a standard X key "
+"name."
+msgstr "Tên phím cần dùng để chuyển ngay ngẫu nhiên. Tên là tên phím X chuẩn."
+
+#:../gnobots2/gnobots2.schemas.in.h:33
+msgid ""
+"The name of the key used to teleport safely (if possible). The name is a "
+"standard X key name."
+msgstr "Tên phím cần dùng để chuyển ngay an toàn nếu có thể. Tên là tên phím X chuẩn."
+
+#:../gnobots2/gnobots2.schemas.in.h:34
+msgid "The name of the key used to wait. The name is a standard X key name."
+msgstr "Tên phím cần dùng để đời. Tên là tên phím X chuẩn."
+
+#:../gnobots2/gnobots2.schemas.in.h:35 ../gnobots2/properties.c:809
+msgid "Use safe moves"
+msgstr "Bước đi an toàn"
+
+#:../gnobots2/gnobots2.schemas.in.h:36
+msgid ""
+"Use safe moves. The safe moves option will help you to avoid being killed "
+"due to a mistake. If you try to make a move that would lead to your death "
+"when there is a safe move available you will not be allowed to proceed."
+msgstr "Bước đi an toàn. Tùy chọn bước an toàn sẽ giúp đỡ ban tránh bị giết do làm lỗi. Nếu bạn thử làm bước sẽ hướng dẫn đến chết khi có thể bước an toàn thì sẽ không cho phép bước nguy hiểm ấy."
+
+#:../gnobots2/gnobots2.schemas.in.h:37 ../gnobots2/properties.c:818
+msgid "Use super safe moves"
+msgstr "Bước đi siêu an toàn"
+
+#:../gnobots2/gnobots2.schemas.in.h:38
+msgid ""
+"Use super safe moves. The player is alerted when there is no safe move and "
+"the only option is to teleport out."
+msgstr "Bước đi siêu an toàn. Sẽ cảnh báo người chơi khi không có bước an toàn còn lại thì phải chuyển ngay ra."
+
+#:../gnobots2/gnobots2.soundlist.in.h:1
+msgid "Bad Move"
+msgstr "Bước đi tồi"
+
+#:../gnobots2/gnobots2.soundlist.in.h:2
+msgid "Level Complete"
+msgstr "Mức hoàn thành"
+
+#:../gnobots2/gnobots2.soundlist.in.h:3
+msgid "Player Dead"
+msgstr "Người chơi chết"
+
+#:../gnobots2/gnobots2.soundlist.in.h:4
+msgid "Player Teleport"
+msgstr "Người chơi chuyển ngay"
+
+#:../gnobots2/gnobots2.soundlist.in.h:5
+msgid "Robot has been Splatted!"
+msgstr "Robot bị đo ván!"
+
+#:../gnobots2/gnobots2.soundlist.in.h:7
+msgid "Victory!!"
+msgstr "Chiến thắng!"
+
+#:../gnobots2/graphics.c:104 ../iagno/gnothello.c:545
+#,c-format
+msgid "Could not find '%s' pixmap file\n"
+msgstr "Không thể tìm được tập tin ảnh bằng điểm '%s'\n"
+
+#.FIXME: Someday these should be part of a gnome-games icon theme.
+#:../gnobots2/menu.c:65 ../gnobots2/menu.c:112
+msgid "Teleport"
+msgstr "Chuyển ngay"
+
+#:../gnobots2/menu.c:65 ../gnobots2/menu.c:112
+msgid "Teleport, safely if possible"
+msgstr "Chuyển ngay an toàn nếu có thể"
+
+#:../gnobots2/menu.c:66 ../gnobots2/menu.c:116
+msgid "Random"
+msgstr "Ngẫu nhiên"
+
+#:../gnobots2/menu.c:66 ../gnobots2/menu.c:116
+msgid "Teleport randomly"
+msgstr "Chuyển ngay ngẫu nhiên"
+
+#:../gnobots2/menu.c:67 ../gnobots2/menu.c:120
+msgid "Wait"
+msgstr "Đời"
+
+#:../gnobots2/menu.c:67 ../gnobots2/menu.c:120
+msgid "Wait for the robots"
+msgstr "Đời rô-bốt"
+
+#:../gnobots2/menu.c:98 ../gnotravex/gnotravex.c:229
+msgid "_Move"
+msgstr "_Di chuyển"
+
+#:../gnobots2/menu.c:245
+msgid "GNOME Robots Game"
+msgstr "Trò chơi Rô-bốt của Gnome"
+
+#:../gnobots2/properties.c:225
+msgid "Initial Number of Type 1 Robots"
+msgstr "Số lượng sơ khởi của Rô-bốt loại 1"
+
+#:../gnobots2/properties.c:227
+msgid "Initial Number of Robots"
+msgstr "Số lượng sơ khởi của Rô-bốt"
+
+#:../gnobots2/properties.c:241
+msgid "Initial Number of Type 2 Robots"
+msgstr "Số lượng sơ khởi của Rô-bốt loại 2"
+
+#:../gnobots2/properties.c:254
+msgid "Increasing Number of Type 1 Robots per Level"
+msgstr "Tăng số lượng của Rô-bốt loại 1 trên từng mức độ"
+
+#:../gnobots2/properties.c:256
+msgid "Increasing Number of Robots per Level"
+msgstr "Tăng số lượng Rô-bốt trên từng mức độ"
+
+#:../gnobots2/properties.c:269
+msgid "Increasing Number of Type 2 Robots per Level"
+msgstr "Tăng số lượng của Rô-bốt loại 2 trên từng mức độ"
+
+#:../gnobots2/properties.c:282
+msgid "Maximum Number of Type 1 Robots"
+msgstr "Số tối đa của Rô-bốt loại 1"
+
+#:../gnobots2/properties.c:284
+msgid "Maximum Number of Robots"
+msgstr "Số lượng Rô-bốt tối đa"
+
+#:../gnobots2/properties.c:287 ../gnobots2/properties.c:303
+#,c-format
+msgid "Fill Screen"
+msgstr "Điền vào màn hình"
+
+#:../gnobots2/properties.c:301
+msgid "Maximum Number of Type 2 Robots"
+msgstr "Số tối đa của Rô-bốt loại 2"
+
+#:../gnobots2/properties.c:318
+msgid "Type 1 Robot Score"
+msgstr "Điểm của Rô-bốt loại 1"
+
+#:../gnobots2/properties.c:320
+msgid "Robot Score"
+msgstr "Điểm Rô-bốt"
+
+#:../gnobots2/properties.c:333
+msgid "Type 2 Robot Score"
+msgstr "Điểm của Rô-bốt loại 2"
+
+#:../gnobots2/properties.c:346
+msgid "Type 1 Robot Score When Waiting"
+msgstr "Điểm Rô-bốt loại 1 khi đang đời"
+
+#:../gnobots2/properties.c:348
+msgid "Robot Score When Waiting"
+msgstr "Điểm Rô-bốt khi đang đời"
+
+#:../gnobots2/properties.c:361
+msgid "Type 2 Robot Score When Waiting"
+msgstr "Điểm Rô-bốt loại 2 khi đang đời"
+
+#:../gnobots2/properties.c:374
+msgid "Type 1 Robot Score When Splatted"
+msgstr "Điểm Rô-bốt loại 1 khi bi đo ván"
+
+#:../gnobots2/properties.c:376
+msgid "Robot Score When Splatted"
+msgstr "Điểm Rô-bốt khi bi đo ván"
+
+#:../gnobots2/properties.c:389
+msgid "Type 2 Robot Score When Splatted"
+msgstr "Điểm Rô-bốt loại 2 khi bi đo ván"
+
+#:../gnobots2/properties.c:401
+msgid "Initial Number of Safe Teleports"
+msgstr "Số lượng sơ khởi lần chuyển ngay an toàn"
+
+#:../gnobots2/properties.c:412
+msgid "Number of Free Safe Teleports per Level"
+msgstr "Số lần chuyển ngay an toàn tự do trong mỗi mức độ"
+
+#:../gnobots2/properties.c:423
+msgid "Kills Required While Waiting to Get A Safe Teleport"
+msgstr "Lần giết đã cần thiết khi đời chuyển ngay an toàn"
+
+#:../gnobots2/properties.c:434
+msgid "Score Required To Get A Safe Teleport"
+msgstr "Số điểm đã cần thiết để chuyển ngay an toàn"
+
+#:../gnobots2/properties.c:445
+msgid "Maximum Number of Safe Teleports"
+msgstr "Số tối đa lần chuyển ngay an toàn"
+
+#:../gnobots2/properties.c:456
+msgid "Moveable Junkheaps"
+msgstr "Đống rác có thể di chuyển"
+
+#:../gnobots2/properties.c:458
+msgid "Yes"
+msgstr "Có"
+
+#:../gnobots2/properties.c:460
+msgid "No"
+msgstr "Không"
+
+#:../gnobots2/properties.c:621
+msgid "classic robots"
+msgstr "Rô-bốt cổ điển"
+
+#:../gnobots2/properties.c:622
+msgid "robots2"
+msgstr "robots2"
+
+#:../gnobots2/properties.c:623
+msgid "robots2 easy"
+msgstr "robots2 dễ"
+
+#:../gnobots2/properties.c:624
+msgid "robots with safe teleport"
+msgstr "Rô-bốt có thể chuyển ngay an toàn"
+
+#:../gnobots2/properties.c:625
+msgid "nightmare"
+msgstr "ác mộng"
+
+#:../gnobots2/properties.c:654
+msgid "robots"
+msgstr "Rô-bốt"
+
+#:../gnobots2/properties.c:655
+msgid "cows"
+msgstr "bò"
+
+#:../gnobots2/properties.c:656
+msgid "eggs"
+msgstr "trứng"
+
+#:../gnobots2/properties.c:657
+msgid "gnomes"
+msgstr "thần lùn"
+
+#:../gnobots2/properties.c:658
+msgid "mice"
+msgstr "chuột"
+
+#:../gnobots2/properties.c:659
+msgid "windows"
+msgstr "cửa sổ"
+
+#:../gnobots2/properties.c:719
+msgid "GNOME Robots Preferences"
+msgstr "Tùy thích cho Rô-bốt Gnome"
+
+#:../gnobots2/properties.c:736
+msgid "Game Type"
+msgstr "Kiểu trò chơi"
+
+#:../gnobots2/properties.c:761
+msgid "Property"
+msgstr "Thuộc tính"
+
+#:../gnobots2/properties.c:768
+msgid "Value"
+msgstr "Giá trị"
+
+#:../gnobots2/properties.c:815
+msgid "Prevent some dangerous moves"
+msgstr "Tránh một số bước nguy hiểm"
+
+#:../gnobots2/properties.c:816
+msgid "Prevent accidental moves that result in getting killed."
+msgstr "Tránh bước nguy hiểm sẽ làm chết."
+
+#:../gnobots2/properties.c:824
+msgid "Prevent all dangerous moves"
+msgstr "Tránh mọi bước nguy hiểm"
+
+#:../gnobots2/properties.c:825
+msgid "Prevents all moves that result in getting killed."
+msgstr "Tránh mọi bước sẽ làm chết."
+
+#:../gnobots2/properties.c:833
+msgid "Play sounds for major events"
+msgstr "Phát âm thanh cho sự kiện quan trọng"
+
+#:../gnobots2/properties.c:834
+msgid "Play sounds for events like winning a level and dying."
+msgstr "Phát âm thanh cho sự kiện như trắng mức độ và chết."
+
+#:../gnobots2/properties.c:842
+msgid "Play a sound when two robots collide"
+msgstr "Phát âm thanh khi hai rô-bốt va chạm với nhau"
+
+#:../gnobots2/properties.c:843
+msgid "Play the most common, and potentially the most annoying, sound."
+msgstr "Phát âm thanh thường nhất thì có thể làm phiền nhất."
+
+#:../gnobots2/properties.c:846
+msgid "You Cannot Change the Game Type When Playing"
+msgstr "Không thể thay đổi kiểu chơi khi đang chơi"
+
+#:../gnobots2/properties.c:858
+msgid "Graphics Theme"
+msgstr "Sắc thái đồ họa"
+
+#:../gnobots2/properties.c:867
+msgid "Image theme:"
+msgstr "Sắc thái ảnh:"
+
+#:../gnobots2/properties.c:877
+msgid "Background color:"
+msgstr "Màu nền:"
+
+#:../gnobots2/properties.c:895
+msgid "Keyboard Controls"
+msgstr "Điều khiển bàn phím:"
+
+#:../gnobots2/properties.c:921
+msgid "Use the Keypad"
+msgstr "Dùng vùng phím số"
+
+#:../gnobots2/properties.c:926
+msgid "Use Left Hand Keys"
+msgstr "Dùng phím cho tay trái"
+
+#:../gnobots2/properties.c:931
+msgid "Use Original Robots Keys"
+msgstr "Dùng phím cho Rô-bốt gốc"
+
+#:../gnobots2/properties.c:936
+msgid "Keyboard"
+msgstr "Bàm phím"
+
+#:../gnobots2/statusbar.c:75
+msgid "Safe Teleports:"
+msgstr "Lần chuyển ngay an toàn:"
+
+#:../gnobots2/statusbar.c:85 ../gnometris/scoreframe.cpp:79
+msgid "Level:"
+msgstr "Mức độ:"
+
+#:../gnobots2/statusbar.c:95
+msgid "Remaining:"
+msgstr "Còn lại:"
+
+#.********************************************************************
+#:../gnome-stones/atari.caves.in.h:1 ../gnome-stones/default.caves.in.h:1
+msgid "Collect all diamonds and find exit"
+msgstr "Thu thập toàn bộ kim cương và tìm lối ra"
+
+#:../gnome-stones/atari.caves.in.h:2
+msgid "Congratulations!!! You have won!"
+msgstr "Chúc mừng!!! Bạn đã thắng!"
+
+#:../gnome-stones/atari.caves.in.h:3
+msgid "Original Atari caves"
+msgstr "Hang Atari nguyên thủy"
+
+#:../gnome-stones/atari.caves.in.h:4 ../gnome-stones/default.caves.in.h:3
+#:../gnome-stones/tutorial.caves.in.h:2
+msgid "gnome-stones:empty"
+msgstr "gnome-stones:trống"
+
+#:../gnome-stones/default.caves.in.h:2
+msgid "Default caves"
+msgstr "Hang mặc định"
+
+#:../gnome-stones/gnome-stones.desktop.in.h:1
+msgid "Collect diamonds while avoiding falling boulders"
+msgstr "Thu thập toàn bộ kim cương trong khi tránh đá lơn rơi xuống"
+
+#:../gnome-stones/gnome-stones.desktop.in.h:2
+msgid "Stones"
+msgstr "Viên Đá Gnome"
+
+#:../gnome-stones/gnome-stones.schemas.in.h:1
+msgid "Cave number to start"
+msgstr "Số hang sơ khởi"
+
+#:../gnome-stones/gnome-stones.schemas.in.h:2
+msgid "Cave number to start."
+msgstr "Số hang sơ khởi"
+
+#:../gnome-stones/gnome-stones.schemas.in.h:3
+msgid "Device to use for joystick control."
+msgstr "Thiết bị cần dùng để điều khiển cần chơi."
+
+#:../gnome-stones/gnome-stones.schemas.in.h:4
+msgid "Enable sound support"
+msgstr "Bật hỗ trợ âm thanh"
+
+#:../gnome-stones/gnome-stones.schemas.in.h:5
+msgid "Enable sound support."
+msgstr "Bật hỗ trợ âm thanh."
+
+#:../gnome-stones/gnome-stones.schemas.in.h:6
+msgid "Game name"
+msgstr "Tên trò chơi"
+
+#:../gnome-stones/gnome-stones.schemas.in.h:7
+msgid "Joystick device"
+msgstr "Thiết bị cần chơi"
+
+#:../gnome-stones/gnome-stones.schemas.in.h:8
+msgid "Joystick switch level"
+msgstr "Mức độ bật cần chơi"
+
+#:../gnome-stones/gnome-stones.schemas.in.h:9
+#:../gnome-stones/preferences.c:894
+msgid "Scroll method"
+msgstr "Phương pháp cuộn"
+
+#:../gnome-stones/gnome-stones.schemas.in.h:10
+msgid "The full path and filename of game to load."
+msgstr "Đường dẫn đầy đủ và tên tập tin của trò chơi cần tải."
+
+#:../gnome-stones/gnome-stones.schemas.in.h:11
+msgid ""
+"The level an analog joystick must reach to be considered \"on\" when "
+"emulating a digital joystick. This takes a value between 0.0 and 1.0."
+msgstr "Mức độ cần chơi tương tự phải tới để được suy tính là «mở» khi mô phỏng cần chơi số. Giá trị này giữa 0.0 và 1.0."
+""
+
+#:../gnome-stones/gnome-stones.schemas.in.h:12
+msgid ""
+"The scroll method, valid values are \"atari_scroll\", \"smooth_scroll\" and "
+"\"center_scroll\"."
+msgstr "Phương pháp cuộn: giá trị hợp lệ là \"atari_scroll\" (cuộn Atari), \"smooth_scroll\" (cuộn trơn) và \"center_scroll\" (cuộn giữa)."
+
+#:../gnome-stones/gnomekoban.caves.in.h:1
+msgid "Gnomekoban"
+msgstr "Gnomekoban"
+
+#:../gnome-stones/gnomekoban.caves.in.h:2
+msgid "gnomekoban:empty,0"
+msgstr "gnomekoban:trống,0"
+
+#.This cave is to big to be played with gnome-stones.
+#:../gnome-stones/io.c:338
+msgid "The cave you are trying to load it to big for this game."
+msgstr "Hang bạn cố tải nó quá lớn cho lượt chơi này."
+
+#:../gnome-stones/io.c:355
+#,c-format
+msgid "The cave is corrupted: %s is missing."
+msgstr "Hang bị hỏng: thiếu %s."
+
+#.An object was requested in this cave, that was not
+#.declared in the game file's Object section.
+#:../gnome-stones/io.c:381
+msgid ""
+"The cave you are trying to load includes an object, that wasn't declared."
+msgstr "Hang bạn đâng cố tải co một đối tượng chưa công bố."
+
+#.**************************************************************************
+#.Some constants.
+#.This message will be printed in the statusline, if no message was
+#.specified in a game file.
+#:../gnome-stones/main.c:64
+msgid "This is GNOME Stones"
+msgstr "Đây là Viên đá Gnome"
+
+#:../gnome-stones/main.c:74
+msgid "Game to play"
+msgstr "Lượt chơi"
+
+#:../gnome-stones/main.c:74
+msgid "FILENAME"
+msgstr "TÊN TẬP TIN"
+
+#:../gnome-stones/main.c:124
+#,c-format
+msgid ""
+"An error occured while loading the image file \"%s\".\n"
+"Please make sure, that GNOME Stones is correctly installed!"
+msgstr ""
+"Gặp lỗi khi tải tập tin ảnh \"%s\".\n"
+"Hãy kiểm tra bản cài đặt Viên đá Gnome!"
+
+#.That's what a gnome application needs:
+#:../gnome-stones/main.c:208 ../gnome-stones/main.c:994
+#:../gnome-stones/main.c:1116 ../gnome-stones/main.c:1341
+msgid "GNOME Stones"
+msgstr "Viên đá Gnome"
+
+#:../gnome-stones/main.c:290 ../gnome-stones/preferences.c:682
+msgid "Game title"
+msgstr "Tiêu đề trò chơi"
+
+#:../gnome-stones/main.c:291
+msgid "Start cave"
+msgstr "Hang sơ khởi"
+
+#.If you change the place for this button, change the index in
+#.the definition of PAUSE_BUTTON below
+#:../gnome-stones/main.c:434 ../gnome-stones/main.c:1044
+#:../gnometris/gnometris.schemas.in.h:15 ../mahjongg/mahjongg.c:177
+msgid "Pause"
+msgstr "Tạm dừng"
+
+#:../gnome-stones/main.c:686
+msgid "Congratulations, you win!"
+msgstr "Chúc mừng, bạn thắng!"
+
+#:../gnome-stones/main.c:874 ../gtali/gyahtzee.c:136 ../same-gnome/ui.c:162
+msgid "Game over!"
+msgstr "Hết lượt chơi!"
+
+#:../gnome-stones/main.c:1090
+msgid "Sokoban levels:"
+msgstr "Mức độ Sokoban:"
+
+#:../gnome-stones/main.c:1118
+msgid "Mine through dirt and collect gems."
+msgstr "Đào qua đất để thu thập đa qúy."
+
+#:../gnome-stones/main.c:1141
+msgid "_Restart level"
+msgstr "Chạy _lại mức độ"
+
+#:../gnome-stones/main.c:1141
+msgid "Restart the current level"
+msgstr "Chạy lại mức độ hiện có"
+
+#:../gnome-stones/main.c:1246
+msgid "Scanning private object directory..."
+msgstr "Đang quét thư mục đối tượng riêng tư..."
+
+#:../gnome-stones/main.c:1250
+msgid "Scanning public object directory..."
+msgstr "Đang quét thư mục đối tượng chung..."
+
+#:../gnome-stones/main.c:1255
+msgid "Filling game widget..."
+msgstr "Đang tô ô điều khiển của trò chơi..."
+
+#:../gnome-stones/main.c:1260
+msgid "Scanning private game directory..."
+msgstr "Đang quét thư mục trò chơi riêng tư..."
+
+#:../gnome-stones/main.c:1264
+msgid "Scanning public game directory..."
+msgstr "Đang quét thư mục chò trơi chung..."
+
+#:../gnome-stones/main.c:1268
+msgid "Restoring preferences..."
+msgstr "Đang khôi phục tùy thích..."
+
+#:../gnome-stones/player.c:77
+msgid "You gained an extra life!"
+msgstr "Bạn đã được thêm một «đời sống»."
+
+#:../gnome-stones/player.c:121
+#,c-format
+msgid "Seconds left: %d"
+msgstr "Số giây còn lại: %d"
+
+#:../gnome-stones/preferences.c:461
+msgid "Neither your chosen game nor the default game could be loaded."
+msgstr "Không tải được hoặc trò chơi đã chọn hoặc trò chơi mặc định."
+
+#:../gnome-stones/preferences.c:462
+msgid "Please make sure that GNOME Stones is correctly installed."
+msgstr "Hãy kiểm tra bản cài đặt Viên đá Gnome."
+
+#:../gnome-stones/preferences.c:463
+msgid "You may be able to select a different game from the preferences dialog."
+msgstr "Có lẽ bạn có chọn được trò chơi khác trong hộp thoại tùy thích."
+
+#:../gnome-stones/preferences.c:632
+msgid "GNOME Stones Preferences"
+msgstr "Tùy thích cho Viên đá Gnome"
+
+#:../gnome-stones/preferences.c:689
+msgid "Caves"
+msgstr "Hang"
+
+#:../gnome-stones/preferences.c:766
+msgid "Device"
+msgstr "Thiết bị"
+
+#:../gnome-stones/preferences.c:775
+msgid "Joystick device:"
+msgstr "Thiết bị cần chơi:"
+
+#.We definatly have a "disable" entry.
+#:../gnome-stones/preferences.c:781
+msgid "disabled"
+msgstr "tắt rồi"
+
+#:../gnome-stones/preferences.c:812
+msgid "Digital joystick emulation"
+msgstr "Mô phỏng cần chơi số"
+
+#:../gnome-stones/preferences.c:821
+msgid "Switch level:"
+msgstr "Mức độ bật:"
+
+#:../gnome-stones/preferences.c:844
+msgid "_Joystick"
+msgstr "_Cần chơi"
+
+#:../gnome-stones/preferences.c:862
+msgid "Enable sound"
+msgstr "Bật _âm thanh"
+
+#:../gnome-stones/preferences.c:874
+msgid "_Sound"
+msgstr "_Âm thanh"
+
+#:../gnome-stones/preferences.c:914
+msgid "Atari like scrolling"
+msgstr "Cuộn giống Atari"
+
+#:../gnome-stones/preferences.c:918
+msgid "Smooth scrolling"
+msgstr "Cuộn trơn chu"
+
+#:../gnome-stones/preferences.c:922
+msgid "Always in the center"
+msgstr "Luôn ở trung tâm"
+
+#:../gnome-stones/preferences.c:934
+msgid "_Misc."
+msgstr "_Lặt vặt."
+
+#:../gnome-stones/status.c:81
+msgid "Diamonds:"
+msgstr "Kim cương:"
+
+#:../gnome-stones/status.c:95
+msgid "Cave:"
+msgstr "Hang:"
+
+#:../gnome-stones/status.c:105
+msgid "Lives:"
+msgstr "«Đời sống»:"
+
+#.Local Variables:
+#.mode:c
+#.eval:(load-library "time-stamp")
+#.eval:(make-local-variable 'write-file-hooks)
+#.eval:(add-hook 'write-file-hooks 'time-stamp)
+#.eval:(setq time-stamp-format '(time-stamp-yyyy/mm/dd time-stamp-hh:mm:ss user-login-name))
+#.End:
+#:../gnome-stones/tutorial.caves.in.h:1
+msgid "Tutorial caves"
+msgstr "Hang trợ lý"
+
+#:../gnometris/gnometris.desktop.in.h:1
+msgid "Fit falling blocks together"
+msgstr "Khớp khối đang rơi xuống"
+
+#:../gnometris/gnometris.desktop.in.h:2 ../gnometris/tetris.cpp:138
+msgid "Gnometris"
+msgstr "Gnometris"
+
+#:../gnometris/gnometris.schemas.in.h:1
+msgid "Drop"
+msgstr "Thả"
+
+#:../gnometris/gnometris.schemas.in.h:2
+msgid "Image to use for drawing blocks"
+msgstr "Ảnh dùng để vẽ các khối."
+
+#:../gnometris/gnometris.schemas.in.h:3
+msgid "Image to use for drawing blocks."
+msgstr "Ảnh dùng để vẽ các khối."
+
+#:../gnometris/gnometris.schemas.in.h:4
+msgid "Key press to drop."
+msgstr "Nhấn phím để thả một khối."
+
+#:../gnometris/gnometris.schemas.in.h:5
+msgid "Key press to move down."
+msgstr "Nhấn phím để di chuyển xuống."
+
+#:../gnometris/gnometris.schemas.in.h:8
+msgid "Key press to pause."
+msgstr "Nhấn phím để tạm đừng."
+
+#:../gnometris/gnometris.schemas.in.h:9
+msgid "Key press to rotate."
+msgstr "Nhấn phím để xoay."
+
+#:../gnometris/gnometris.schemas.in.h:10
+msgid "Level to start with"
+msgstr "Cấp độ sơ khởi"
+
+#:../gnometris/gnometris.schemas.in.h:11
+msgid "Level to start with."
+msgstr "Cấp độ sơ khơi."
+
+#:../gnometris/gnometris.schemas.in.h:16
+msgid "Rotate"
+msgstr "Xoay"
+
+#:../gnometris/gnometris.schemas.in.h:17
+msgid "The background color"
+msgstr "Màu nền"
+
+#:../gnometris/gnometris.schemas.in.h:18
+msgid "The background color, in a format gdk_color_parse understands."
+msgstr "Màu nên dạng mà gdk_color_parse (gdk phân tách màu) có hiểu được."
+
+#:../gnometris/gnometris.schemas.in.h:19
+msgid ""
+"The density of blocks in rows filled at the start of the game. The value is "
+"between 0 (for no blocks) and 10 (for a completely filled row)."
+msgstr "Số khối trong hàng đã điền đầy hoàn thành trước khi bắt đầu chơi. Có giá trị giữa 0 (không có khối) và 10 (hàng khối hoàn thành)."
+
+#:../gnometris/gnometris.schemas.in.h:20
+msgid "The density of filled rows"
+msgstr "Mật độ khối trong hàng được điền trước"
+
+#:../gnometris/gnometris.schemas.in.h:21
+msgid ""
+"The number of rows that are filled with random blocks at the start of the "
+"game."
+msgstr "Số lượng hàng đã điền đầy vơi khối ngẫu nhiên trước khi bắt đầu chơi."
+
+#:../gnometris/gnometris.schemas.in.h:22
+msgid "The number of rows to fill"
+msgstr "Số lượng hàng cần điền đầy"
+
+#:../gnometris/gnometris.schemas.in.h:23
+msgid ""
+"This selects whether or not to draw the background image over the background "
+"color."
+msgstr "Có nên vẽ ảnh nền ở trên màu nền hay không."
+
+#:../gnometris/gnometris.schemas.in.h:24
+msgid "Whether to give blocks random colors"
+msgstr "Có lấy màu ngẫu nhiên cho các khối không."
+
+#:../gnometris/gnometris.schemas.in.h:25
+msgid "Whether to give blocks random colors."
+msgstr "Có nên lấy màu ngẫu nhiên cho các khối hay không."
+
+#:../gnometris/gnometris.schemas.in.h:26
+msgid "Whether to preview the next block"
+msgstr "Có nên xem trước khối tiếp theo hay không."
+
+#:../gnometris/gnometris.schemas.in.h:27
+msgid "Whether to preview the next block."
+msgstr "Có nên xem trước khối tiếp theo hay không."
+
+#:../gnometris/gnometris.schemas.in.h:28
+msgid "Whether to rotate counter clock wise"
+msgstr "Có nên xoay theo ngược chiều kim đồng hồ hay không."
+
+#:../gnometris/gnometris.schemas.in.h:29
+msgid "Whether to rotate counter clock wise."
+msgstr "Có nên xoay theo ngược chiều kim đồng hồ hay không."
+
+#:../gnometris/gnometris.schemas.in.h:30
+msgid "Whether to use sound"
+msgstr "Có dùng âm thanh hay không."
+
+#:../gnometris/gnometris.schemas.in.h:31
+msgid "Whether to use sound."
+msgstr "Có dùng âm thanh hay không."
+
+#:../gnometris/gnometris.schemas.in.h:32
+msgid "Whether to use the background image"
+msgstr "Có nên dùng ảnh nền hay không."
+
+#:../gnometris/main.cpp:38
+msgid "Set starting level (1-10)"
+msgstr "Lập mức độ khởi đầu (1-10)"
+
+#:../gnometris/main.cpp:38
+msgid "LEVEL"
+msgstr "MỨC ĐỘ"
+
+#:../gnometris/scoreframe.cpp:68
+msgid "Lines:"
+msgstr "Dòng: "
+
+#:../gnometris/tetris.cpp:253
+msgid "Paused"
+msgstr "Đã tạm dừng"
+
+#:../gnometris/tetris.cpp:372
+#,c-format
+msgid ""
+"Could not find the theme: \n"
+"%s\n"
+"\n"
+"Please check your gnome-games installation"
+msgstr ""
+"Không tìm thấy sắc thái: \n"
+"%s\n"
+"\n"
+"Hãy kiểm tra bản cài đặt gnome-games"
+
+#:../gnometris/tetris.cpp:387
+#,c-format
+msgid ""
+"Can't load the image: \n"
+"%s\n"
+"\n"
+"Please check your gnome-games installation"
+msgstr ""
+"Không tải được ảnh: \n"
+"%s\n"
+"\n"
+"Hãy kiểm tra bản cài đặt gnome-games"
+
+#:../gnometris/tetris.cpp:728 ../gnometris/tetris.cpp:729
+msgid "<none>"
+msgstr "<không>"
+
+#:../gnometris/tetris.cpp:757
+msgid "Gnometris preferences"
+msgstr "Tùy thích Gnometris"
+
+#:../gnometris/tetris.cpp:778
+msgid "Setup"
+msgstr "Thiết lập"
+
+#.pre-filled rows
+#:../gnometris/tetris.cpp:785
+msgid "Number of pre-filled rows:"
+msgstr "Số lượng các hàng được điền trước:"
+
+#.pre-filled rows density
+#:../gnometris/tetris.cpp:800
+msgid "Density of blocks in a pre-filled row:"
+msgstr "Mật độ của các khối trong hàng được điền trước:"
+
+#.starting level
+#:../gnometris/tetris.cpp:815
+msgid "Starting Level:"
+msgstr "Mức độ khởi đầu:"
+
+#:../gnometris/tetris.cpp:832
+msgid "Operation"
+msgstr "Thao tác"
+
+#:../gnometris/tetris.cpp:847
+msgid "Preview next block"
+msgstr "Xem trước khối tiếp theo"
+
+#:../gnometris/tetris.cpp:856
+msgid "Use random block colors"
+msgstr "Dùng màu sắc khối ngẫu nhiên"
+
+#:../gnometris/tetris.cpp:867
+msgid "Rotate blocks counterclockwise"
+msgstr "Xoay theo ngược chiều kim đồng hồ"
+
+#:../gnometris/tetris.cpp:880 ../same-gnome/ui.c:316
+msgid "Theme"
+msgstr "Sắc thái"
+
+#.Block pixmap
+#:../gnometris/tetris.cpp:887
+msgid "Block image:"
+msgstr "Ảnh khối: "
+
+#:../gnometris/tetris.cpp:903
+msgid "_Controls"
+msgstr "_Điều khiển"
+
+#:../gnometris/tetris.cpp:1455
+msgid ""
+"Written for my wife, Matylda\n"
+"Send comments and bug reports to: janusz.gorycki@intel.com"
+msgstr ""
+"Được viết cho vợ tôi, Matylda\n"
+"Xin gửi lời bình và ghi nhận lỗi tới: janusz.gorycki@intel.com"
+
+#:../gnomine/gnomine.c:88 ../gnomine/gnomine.c:579 ../same-gnome/game.c:48
+msgid "Small"
+msgstr "Nhỏ"
+
+#:../gnomine/gnomine.c:90 ../gnomine/gnomine.c:599 ../same-gnome/game.c:50
+msgid "Large"
+msgstr "Lớn"
+
+#:../gnomine/gnomine.c:91 ../gnomine/gnomine.c:609
+msgid "Custom"
+msgstr "Tự chọn"
+
+#:../gnomine/gnomine.c:170
+msgid "GNOME Mines Scores"
+msgstr "Điểm Dò Mìn GNOME"
+
+#:../gnomine/gnomine.c:179 ../same-gnome/ui.c:141
+msgid "Size:"
+msgstr "Cỡ:"
+
+#:../gnomine/gnomine.c:265
+msgid "Click a square, any square"
+msgstr "Nhắp vào hộp, bất cứ hộp nào"
+
+#:../gnomine/gnomine.c:267
+msgid "Maybe they're all mines ..."
+msgstr "Có lẽ mọi hộp là mìn..."
+
+#:../gnomine/gnomine.c:386
+msgid "Faces:"
+msgstr "Mặt:"
+
+#:../gnomine/gnomine.c:389
+msgid "Graphics:"
+msgstr "Đồ họa:"
+
+#:../gnomine/gnomine.c:395
+msgid "Resizing and SVG support:"
+msgstr "Thay đổi cỡ và hỗ trợ SVG:"
+
+#:../gnomine/gnomine.c:427 ../gnomine/gnomine.c:856
+msgid "GNOME Mines"
+msgstr "Dò Mìn GNOME"
+
+#:../gnomine/gnomine.c:430
+msgid "A Minesweeper clone."
+msgstr "Bản sao của Minesweeper (Quét mìn)"
+
+#:../gnomine/gnomine.c:574
+msgid "Field size"
+msgstr "Kích thước trường"
+
+#:../gnomine/gnomine.c:622
+msgid "Custom size"
+msgstr "Kích thước tự chọn"
+
+#:../gnomine/gnomine.c:629
+msgid "Number of mines:"
+msgstr "Số lượng mìn:"
+
+#:../gnomine/gnomine.c:642
+msgid "Horizontal:"
+msgstr "Ngang:"
+
+#:../gnomine/gnomine.c:654
+msgid "Vertical:"
+msgstr "Dọc:"
+
+#:../gnomine/gnomine.c:671
+msgid "Use \"I'm not sure\" flags."
+msgstr "Dùng cơ «Chưa chắc»."
+
+#:../gnomine/gnomine.c:680
+msgid "GNOME Mines Preferences"
+msgstr "Tùy thích cho Dò Mìn Gnome"
+
+#:../gnomine/gnomine.c:779
+msgid "Width of grid"
+msgstr "Độ rộng lưới"
+
+#:../gnomine/gnomine.c:780
+msgid "Height of grid"
+msgstr "Độ cao lưới"
+
+#:../gnomine/gnomine.c:781
+msgid "Number of mines"
+msgstr "Số lượng mìn"
+
+#:../gnomine/gnomine.c:781 ../gtali/setup.c:85 ../gtali/setup.c:86
+#:../same-gnome/same-gnome.c:127
+msgid "NUMBER"
+msgstr "SỐ LƯỢNG"
+
+#:../gnomine/gnomine.c:782
+msgid "Size of the board (1=small, 3=large)"
+msgstr "Cơ bảng (1=nhỏ, 3=lớn)"
+
+#:../gnomine/gnomine.c:783
+msgid "X location of window"
+msgstr "Toạ độ X cửa sổ"
+
+#:../gnomine/gnomine.c:784
+msgid "Y location of window"
+msgstr "Toạ độ Y cửa sổ"
+
+#:../gnomine/gnomine.c:942
+msgid "Flags:"
+msgstr "Cờ:"
+
+#:../gnomine/gnomine.desktop.in.h:1
+msgid "Clear mines from a minefield"
+msgstr "Xóa mọi mìn ra vùng mìn"
+
+#:../gnomine/gnomine.desktop.in.h:2
+msgid "Mines"
+msgstr "Mìn"
+
+#:../gnomine/gnomine.schemas.in.h:1
+msgid "Set to true to be able to mark squares as unknown."
+msgstr "Đặt là thật để có thể đánh dấu hộp là chưa biết."
+
+#:../gnomine/gnomine.schemas.in.h:2
+msgid "Use the unknown flag"
+msgstr "Dùng cờ «chưa biết»"
+
+#:../gnomine/minefield.c:161
+msgid ""
+"Unable to find required images.\n"
+"\n"
+"Please check your gnome-games installation."
+msgstr ""
+"Không tìm được ảnh cần thiết: \n"
+"%s\n"
+"\n"
+"Hãy kiểm tra bản cài đặt gnome-games."
+
+#:../gnomine/minefield.c:168
+msgid ""
+"Required images have been found, but refused to load.\n"
+"\n"
+"Please check your installation of gnome-games and its dependencies."
+msgstr "Đã tìm thấy các ảnh cần thiết, mà không tải được.\n"
+"\n"
+"Hãy kiểm tra bản cài đặt gnome-games, và cách phụ thuộc vào phần mềm khác."
+
+#:../gnomine/minefield.c:178
+msgid "Could not load images"
+msgstr "Không tải được ảnh"
+
+#:../gnotravex/gnotravex.c:166
+msgid "Sol_ve"
+msgstr "_Giải"
+
+#:../gnotravex/gnotravex.c:166
+msgid "Solve the game"
+msgstr "Giải trò chơi"
+
+#:../gnotravex/gnotravex.c:182
+msgid "_2×2"
+msgstr "_2×2"
+
+#:../gnotravex/gnotravex.c:182
+msgid "Play on a 2×2 board"
+msgstr "Chơi trên bảng 2×2"
+
+#:../gnotravex/gnotravex.c:185
+msgid "_3×3"
+msgstr "_3×3"
+
+#:../gnotravex/gnotravex.c:185
+msgid "Play on a 3×3 board"
+msgstr "Chơi trên bảng 3×3"
+
+#:../gnotravex/gnotravex.c:188
+msgid "_4×4"
+msgstr "_4×4"
+
+#:../gnotravex/gnotravex.c:188
+msgid "Play on a 4×4 board"
+msgstr "Chơi trên bảng 4×4"
+
+#:../gnotravex/gnotravex.c:191
+msgid "_5×5"
+msgstr "_5×5"
+
+#:../gnotravex/gnotravex.c:191
+msgid "Play on a 5×5 board"
+msgstr "Chơi trên bảng 5×5"
+
+#:../gnotravex/gnotravex.c:194
+msgid "_6×6"
+msgstr "_6×6"
+
+#:../gnotravex/gnotravex.c:194
+msgid "Play on a 6×6 board"
+msgstr "Chơi trên bảng 6×6"
+
+#:../gnotravex/gnotravex.c:201
+msgid "_Up"
+msgstr "_Lên"
+
+#:../gnotravex/gnotravex.c:201
+msgid "Move the pieces up"
+msgstr "Di chuyển mẩu được chọn lên trên"
+
+#:../gnotravex/gnotravex.c:204
+msgid "_Left"
+msgstr "_Trái"
+
+#:../gnotravex/gnotravex.c:204
+msgid "Move the pieces left"
+msgstr "Di chuyển mẩu được chọn sang trái"
+
+#:../gnotravex/gnotravex.c:207
+msgid "_Right"
+msgstr "_Phải"
+
+#:../gnotravex/gnotravex.c:207
+msgid "Move the pieces right"
+msgstr "Di chuyển mẩu được chọn sang phải"
+
+#:../gnotravex/gnotravex.c:210
+msgid "_Down"
+msgstr "_Xuống"
+
+#:../gnotravex/gnotravex.c:210
+msgid "Move the pieces down"
+msgstr "Di chuyển mẩu được chọn xuống dưới"
+
+#:../gnotravex/gnotravex.c:239
+msgid "Size of board (2-6)"
+msgstr "Cỡ bảng (2-6)"
+
+#:../gnotravex/gnotravex.c:240
+msgid "SIZE"
+msgstr "CỠ"
+
+#:../gnotravex/gnotravex.c:739
+msgid "Puzzle solved! Well done!"
+msgstr "Ô đã được giải! Xuất xắc!"
+
+#:../gnotravex/gnotravex.c:742
+msgid "Puzzle solved!"
+msgstr "Giải rồi!"
+
+#:../gnotravex/gnotravex.c:1139 ../mahjongg/mahjongg.c:1075
+msgid "Game paused"
+msgstr "... Tạm dừng chò chơi ..."
+
+#:../gnotravex/gnotravex.c:1261
+#,c-format
+msgid "Playing %d×%d board"
+msgstr "Chơi bảng %d×%d"
+
+#:../gnotravex/gnotravex.c:1508
+msgid "A Tetravex clone."
+msgstr "Bản sao Tetravex"
+
+#:../gnotravex/gnotravex.desktop.in.h:1
+msgid "Play a puzzle game matching tiles together"
+msgstr "Chơi câu đố khớp viên đá vớí nhau"
+
+#:../gnotravex/gnotravex.desktop.in.h:2
+msgid "Tetravex"
+msgstr "Tetravex"
+
+#:../gnotravex/gnotravex.schemas.in.h:1
+msgid ""
+"The height of the playing window in pixels. At minimum it should be 240."
+msgstr "Độ cao cửa sổ chơi theo điểm ảnh. Tối thiểu là 240."
+
+#:../gnotravex/gnotravex.schemas.in.h:2 ../gnotski/gnotski.schemas.in.h:1
+#:../mahjongg/mahjongg.schemas.in.h:1
+msgid "The height of the window"
+msgstr "Độ cao cửa sổ"
+
+#:../gnotravex/gnotravex.schemas.in.h:3
+msgid "The size of the playing grid"
+msgstr "Cơ lưới chơi"
+
+#:../gnotravex/gnotravex.schemas.in.h:4
+msgid ""
+"The value of this key is used to decide the size of the playing grid. The "
+"valid values are 2 to 8, anything else gets set to 3."
+msgstr "Giá trị khóa này được dùng để quyết định cỡ lưới chơi. Giá trị hợp lệ là 2-8: mọi giá trị khác được lập thành 3."
+
+#:../gnotravex/gnotravex.schemas.in.h:5
+msgid "The width of the playing window in pixels. At minimum it should be 320."
+msgstr "Độ rộng cửa sổ chơi theo điểm ảnh. Tối thiểu là 320."
+
+#:../gnotravex/gnotravex.schemas.in.h:6 ../gnotski/gnotski.schemas.in.h:6
+#:../mahjongg/mahjongg.schemas.in.h:4
+msgid "The width of the window"
+msgstr "Độ rộng cửa sổ"
+
+#.puzzle name
+#:../gnotski/gnotski.c:138
+msgid "Only 18 Steps"
+msgstr "Chỉ 18 bước thôi"
+
+#.puzzle name
+#:../gnotski/gnotski.c:151
+msgid "Daisy"
+msgstr "Cây cúc"
+
+#.puzzle name
+#:../gnotski/gnotski.c:164
+msgid "Violet"
+msgstr "Cây hoa tím"
+
+#.puzzle name
+#:../gnotski/gnotski.c:177
+msgid "Poppy"
+msgstr "Cây thuốc phiện"
+
+#.puzzle name
+#:../gnotski/gnotski.c:190
+msgid "Pansy"
+msgstr "Cây hoa bướm"
+
+#.puzzle name
+#:../gnotski/gnotski.c:203
+msgid "Snowdrop"
+msgstr "Cây hoa giọt tuyết"
+
+#.puzzle name - sometimes called "Le'Ane Rouge"
+#:../gnotski/gnotski.c:216
+msgid "Red Donkey"
+msgstr "Con lừa màu đỏ"
+
+#.puzzle name
+#:../gnotski/gnotski.c:229
+msgid "Trail"
+msgstr "Vết"
+
+#.puzzle name
+#:../gnotski/gnotski.c:242
+msgid "Ambush"
+msgstr "Phục kích"
+
+#.puzzle name
+#:../gnotski/gnotski.c:255
+msgid "Agatka"
+msgstr "Agatka"
+
+#.puzzle name
+#:../gnotski/gnotski.c:266
+msgid "Success"
+msgstr "Thành công"
+
+#.puzzle name
+#:../gnotski/gnotski.c:276
+msgid "Bone"
+msgstr "Xương"
+
+#.puzzle name
+#:../gnotski/gnotski.c:289
+msgid "Fortune"
+msgstr "May"
+
+#.puzzle name
+#:../gnotski/gnotski.c:303
+msgid "Fool"
+msgstr "Người khờ dại"
+
+#.puzzle name
+#:../gnotski/gnotski.c:313
+msgid "Solomon"
+msgstr "Xo-lo-mon"
+
+#.puzzle name
+#:../gnotski/gnotski.c:326
+msgid "Cleopatra"
+msgstr "Khợ-le-o-pat-ra"
+
+#.puzzle name
+#:../gnotski/gnotski.c:338
+msgid "Shark"
+msgstr "Ca mập"
+
+#.puzzle name
+#:../gnotski/gnotski.c:350
+msgid "Rome"
+msgstr "Ro-ma"
+
+#.puzzle name
+#:../gnotski/gnotski.c:362
+msgid "Pennant Puzzle"
+msgstr "Câu đố cờ"
+
+#.puzzle name
+#:../gnotski/gnotski.c:375
+msgid "Ithaca"
+msgstr "I-ta-ca"
+
+#.puzzle name
+#:../gnotski/gnotski.c:398
+msgid "Pelopones"
+msgstr "Pe-lo-po-ne-x"
+
+#.puzzle name
+#:../gnotski/gnotski.c:410
+msgid "Transeuropa"
+msgstr "Qua Âu"
+
+#.puzzle name
+#:../gnotski/gnotski.c:422
+msgid "Lodzianka"
+msgstr "Lot-di-an-ca"
+
+#.puzzle name
+#:../gnotski/gnotski.c:433
+msgid "Polonaise"
+msgstr "Ba-lan"
+
+#.puzzle name
+#:../gnotski/gnotski.c:444
+msgid "Baltic Sea"
+msgstr "Biển Ban-tích"
+
+#.puzzle name
+#:../gnotski/gnotski.c:456
+msgid "American Pie"
+msgstr "Bánh Mỹ"
+
+#.puzzle name
+#:../gnotski/gnotski.c:472
+msgid "Traffic Jam"
+msgstr "Kẹt xe"
+
+#.puzzle name
+#:../gnotski/gnotski.c:483
+msgid "Sunshine"
+msgstr "Ánh nắng"
+
+#.puzzle name
+#:../gnotski/gnotski.c:509
+msgid "Block 10"
+msgstr "Khối mười"
+
+#.puzzle name
+#:../gnotski/gnotski.c:520
+msgid "Block 10 Pro"
+msgstr "Khối mười nghề"
+
+#.puzzle name
+#:../gnotski/gnotski.c:531
+msgid "Climb 12"
+msgstr "Leo lên 12"
+
+#.puzzle name
+#:../gnotski/gnotski.c:542
+msgid "Climb 12 Pro"
+msgstr "Leo lên 12 nghề"
+
+#.puzzle name
+#:../gnotski/gnotski.c:553
+msgid "Climb 15 Winter"
+msgstr "Leo lên 15 Mùa Đông"
+
+#.puzzle name
+#:../gnotski/gnotski.c:566
+msgid "Climb 15 Spring"
+msgstr "Leo lên 15 Mùa Xuân"
+
+#.puzzle name
+#:../gnotski/gnotski.c:579
+msgid "Climb 15 Summer"
+msgstr "Leo lên 15 Mùa Hè"
+
+#.puzzle name
+#:../gnotski/gnotski.c:592
+msgid "Climb 15 Fall"
+msgstr "Leo lên 15 Mùa Thu"
+
+#.puzzle name
+#:../gnotski/gnotski.c:605
+msgid "Climb 24 Pro"
+msgstr "Leo lên 24 Nghề"
+
+#.set of puzzles
+#:../gnotski/gnotski.c:636
+msgid "HuaRong Trail"
+msgstr "Vết Hua Rông"
+
+#.set of puzzles
+#:../gnotski/gnotski.c:638
+msgid "Challenge Pack"
+msgstr "Bộ thách"
+
+#.set of puzzles
+#:../gnotski/gnotski.c:640
+msgid "Skill Pack"
+msgstr "Bộ tài năng"
+
+#.set of puzzles
+#:../gnotski/gnotski.c:642
+msgid "Minoru Climb"
+msgstr "Leo lên Mi-no-ru"
+
+#:../gnotski/gnotski.c:643
+msgid "_Restart Puzzle"
+msgstr "Chạy _lại câu đố"
+
+#:../gnotski/gnotski.c:644
+msgid "Next Puzzle"
+msgstr "Câu đố kế"
+
+#:../gnotski/gnotski.c:645
+msgid "Previous Puzzle"
+msgstr "Câu đố trước"
+
+#:../gnotski/gnotski.c:650
+msgid "_Scores"
+msgstr "_Điểm"
+
+#:../gnotski/gnotski.c:819
+msgid "Level completed. Well done."
+msgstr "Mức độ đã hoàn thành. Xuất sắc."
+
+#:../gnotski/gnotski.c:1156
+msgid "Moves:"
+msgstr "Lần di chuyển:"
+
+#:../gnotski/gnotski.c:1190
+#,c-format
+msgid ""
+"Could not find the image: \n"
+"%s\n"
+"\n"
+"Please check your gnome-games installation."
+msgstr ""
+"Không tìm thấy ảnh: \n"
+"%s\n"
+"\n"
+"Hãy kiểm tra bản cài đặt gnome-games."
+
+#:../gnotski/gnotski.c:1383
+#,c-format
+msgid "Level %d : %s"
+msgstr "Mức độ %d : %s: "
+
+#: ../gnotski/gnotski.c:1538
+#, c-format
+msgid "This puzzle is solvable in %d move."
+msgid_plural "This puzzle is solvable in %d moves."
+msgstr[0] "Có thể giải câu đố này trong %d bước"
+
+#:../gnotski/gnotski.c:1563
+msgid "Sliding Block Puzzles"
+msgstr "Câu đố khối trượt"
+
+#:../gnotski/gnotski.desktop.in.h:1
+msgid "Klotski"
+msgstr "Cợ-lot-x-khi"
+
+#:../gnotski/gnotski.desktop.in.h:2
+msgid "Solve puzzles by sliding blocks"
+msgstr "Giải câu đố bằng cách trượt khối"
+
+#:../gnotski/gnotski.schemas.in.h:2
+msgid "The number of the puzzle being played."
+msgstr "Số câu đố đang được chơi"
+
+#:../gnotski/gnotski.schemas.in.h:3
+msgid "The puzzle in play"
+msgstr "Câu đố đang chơi"
+
+#:../gnotski/gnotski.schemas.in.h:4
+msgid ""
+"The requested height of the main window in pixels. If this isn't big enough "
+"it will be ignored."
+msgstr "Độ cao theo điểm ảnh đã yêu cầu cho cửa sổ chính. Nếu không đủ lớn thì sẽ bị bỏ qua."
+
+#:../gnotski/gnotski.schemas.in.h:5
+msgid ""
+"The requested width of the main window in pixels. If this isn't big enough "
+"it will be ignored."
+msgstr "Độ rộng theo điểm ảnh đã yêu cầu cho cửa sổ chính. Nếu không đủ lớn thì sẽ bị bỏ qua."
+
+#:../gtali/clist.c:141
+msgid "Already used! Where do you want to put that?"
+msgstr "Được dùng rồi! Bạn muốn đặt vào đâu?"
+
+#.Arrgh - lets all use the same tabs under emacs:
+#.Local Variables:
+#.tab-width: 8
+#.c-basic-offset: 8
+#.indent-tabs-mode: nil
+#.End:
+#.
+#:../gtali/gtali.desktop.in.h:1
+msgid "Play a poker-style dice game"
+msgstr "Chơi súc sắc kiểu bài xì"
+
+#:../gtali/gtali.desktop.in.h:2
+msgid "Tali"
+msgstr "GTali"
+
+#:../gtali/gtali.schemas.in.h:1
+msgid ""
+"Choose whether or not to insert a delay between the computer's dice rolls so "
+"the player can follow what it is doing."
+msgstr "Chọn có nên chèn thời gian trễ giữa lần lăn súc sắc của máy tính, để mà cho người chơi có theo được hành động, hay không."
+
+#.--- Button ---
+#:../gtali/gtali.schemas.in.h:2 ../gtali/setup.c:288
+msgid "Delay between rolls"
+msgstr "Trì hoãn giữa các lần lăn"
+
+#:../gtali/gtali.schemas.in.h:3
+msgid "Display the computer's thoughts"
+msgstr "Hiển thị ý nghĩ của máy"
+
+#:../gtali/gtali.schemas.in.h:4
+msgid ""
+"If set to true, a dump of the AI's working will be done to standard output."
+msgstr "Nếu lập thành Thật, sẽ đổ sự tính của trí tuệ vào thiết bị xuất chuẩn."
+
+#:../gtali/gtali.schemas.in.h:5
+msgid "[Human,Wilber,Bill,Monica,Kenneth,Janet]"
+msgstr "[Người,Tuấn,Mình,Trinh,Trí,Nguyệt]"
+
+#:../gtali/gyahtzee.c:62
+msgid "GNOME Tali"
+msgstr "GNOME Tali"
+
+#:../gtali/gyahtzee.c:116
+msgid "The game is a draw!"
+msgstr "Trận đấu hoà."
+
+#: ../gtali/gyahtzee.c:131
+#, c-format
+msgid "%s wins the game with %d point"
+msgid_plural "%s wins the game with %d points"
+msgstr[0] "%s thắng với số điểm %d"
+
+#:../gtali/gyahtzee.c:198
+#,c-format
+msgid "Computer playing for %s"
+msgstr "Máy tính chơi cho %s"
+
+#:../gtali/gyahtzee.c:201
+#,c-format
+msgid "%s! -- You're up."
+msgstr "%s! -- Bạn lên."
+
+#:../gtali/gyahtzee.c:295 ../gtali/gyahtzee.c:611
+msgid "Select dice to re-roll, press Roll!, or select score slot."
+msgstr "Hãy chọn súc sắc để lăn lại, hãy nhấn Lăn! hay chọn khe điểm."
+
+#:../gtali/gyahtzee.c:323
+msgid "Roll"
+msgstr "Lăn"
+
+#:../gtali/gyahtzee.c:379 ../gtali/gyahtzee.c:402 ../gtali/yahtzee.c:171
+msgid "You're only allowed three rolls! Select a score box."
+msgstr "Bạn chỉ được phép ba lần lăn! Hãy chọn hộp điểm."
+
+#:../gtali/gyahtzee.c:445
+msgid "GNOME version (1998):"
+msgstr "Phiên bản GNOME (năm 1998):"
+
+#:../gtali/gyahtzee.c:447
+msgid "Curses version (1992):"
+msgstr "Phiên bản Curses (năm 1992):"
+
+#:../gtali/gyahtzee.c:477
+msgid "A sort of poker with dice and less money."
+msgstr "Một kiểu bài xì với súc sắc và tiền ít."
+
+#:../gtali/gyahtzee.c:657
+msgid "Roll!"
+msgstr "Lăn ! "
+
+#:../gtali/setup.c:76
+msgid "Calculate random die throws (debug)"
+msgstr "Tính các lần lăn súc sắc ngẫu nhiên (gỡ lỗi)"
+
+#:../gtali/setup.c:82
+msgid "Delay computer moves"
+msgstr "Trì hoãn di chuyển của máy"
+
+#:../gtali/setup.c:83
+msgid "Show high scores and exit"
+msgstr "Hiển thị điểm cao rồi thoát ra"
+
+#:../gtali/setup.c:84
+msgid "Display computer thoughts"
+msgstr "Hiển thị ý nghĩ của máy"
+
+#:../gtali/setup.c:85
+msgid "Number of computer opponents"
+msgstr "Số lượng đối thủ là máy tính"
+
+#:../gtali/setup.c:86
+msgid "Number of human opponents"
+msgstr "Số lượng đối thủ là người"
+
+#:../gtali/setup.c:98
+msgid "Current game will complete with original number of players."
+msgstr "Lượt chơi hiện thời sẽ hoàn thành vớí số lượng gốc của người chơi."
+
+#:../gtali/setup.c:231
+msgid "GTali Preferences"
+msgstr "Tùy thích GTali"
+
+#:../gtali/setup.c:255
+msgid "Human Players"
+msgstr "Người chơi"
+
+#:../gtali/setup.c:280
+msgid "Computer Opponents"
+msgstr "Đối thủ máy tính"
+
+#:../gtali/setup.c:298
+msgid "Number of opponents:"
+msgstr "Số lượng đối thủ:"
+
+#.--- PLAYER NAMES FRAME ----
+#:../gtali/setup.c:313
+msgid "Player Names"
+msgstr "Tên người chơi"
+
+#:../gtali/yahtzee.c:70
+msgid "1s [total of 1s]"
+msgstr "số 1 [tổng số 1]"
+
+#:../gtali/yahtzee.c:71
+msgid "2s [total of 2s]"
+msgstr "số 2 [tổng số 2]"
+
+#:../gtali/yahtzee.c:72
+msgid "3s [total of 3s]"
+msgstr "số 3 [tổng số 3]"
+
+#:../gtali/yahtzee.c:73
+msgid "4s [total of 4s]"
+msgstr "số 4 [tổng số 4]"
+
+#:../gtali/yahtzee.c:74
+msgid "5s [total of 5s]"
+msgstr "số 5 [tổng số 5]"
+
+#:../gtali/yahtzee.c:75
+msgid "6s [total of 6s]"
+msgstr "số 6 [tổng số 6]"
+
+#.End of upper panel
+#:../gtali/yahtzee.c:77
+msgid "3 of a Kind [total]"
+msgstr "3 cùng loại [tổng số]"
+
+#:../gtali/yahtzee.c:78
+msgid "4 of a Kind [total]"
+msgstr "4 cùng loại [tổng số]"
+
+#:../gtali/yahtzee.c:79
+msgid "Full House [25]"
+msgstr "Nhà đầy [25]"
+
+#:../gtali/yahtzee.c:80
+msgid "Small Straight [30]"
+msgstr "Đường thẳnh nhỏ [30]"
+
+#:../gtali/yahtzee.c:81
+msgid "Large Straight [40]"
+msgstr "Đường thẳng rộng [40]"
+
+#:../gtali/yahtzee.c:82
+msgid "Yahtzee [50]"
+msgstr "Yahtzee [50]"
+
+#:../gtali/yahtzee.c:83
+msgid "Chance [total]"
+msgstr "Cơ hội [tổng cộng]"
+
+#.End of lower panel
+#:../gtali/yahtzee.c:85
+msgid "Lower Total"
+msgstr "Tổng số phần dưới"
+
+#:../gtali/yahtzee.c:86
+msgid "Grand Total"
+msgstr "Tổng số tổng quát"
+
+#.Need to squish between upper and lower pannel
+#:../gtali/yahtzee.c:88
+msgid "Upper total"
+msgstr "Tổng số phần đầu"
+
+#:../gtali/yahtzee.c:89
+msgid "Bonus if >62"
+msgstr "Phần thưởng nếu >62"
+
+#:../gtali/yahtzee.c:452
+msgid "How many times do you wish to roll?"
+msgstr "Bạn muốn lăn bao nhiêu lần?"
+
+#:../gtali/yahtzee.c:457
+msgid "Generating ..."
+msgstr "Tạo ra..."
+
+#:../gtali/yahtzee.c:492
+msgid "Results"
+msgstr "Kết quả"
+
+#:../gtali/yahtzee.c:492
+msgid "Num Rolls"
+msgstr "Số lần lăn"
+
+#:../gtali/yahtzee.c:492
+msgid "Total"
+msgstr "Tổng cộng"
+
+#:../iagno/gnothello.c:111
+msgid "Iagno server to use"
+msgstr "Máy chủ Iagno để dùng"
+
+#:../iagno/gnothello.c:390 ../iagno/gnothello.c:733
+#:../iagno/iagno.desktop.in.h:1 ../iagno/iagno.soundlist.in.h:2
+msgid "Iagno"
+msgstr "Iagno"
+
+#:../iagno/gnothello.c:392
+msgid "GNOME version of the popular Othello disk flipping game."
+msgstr "Phiên bản Gnome của trò chơi Othello phổ biến"
+
+#:../iagno/gnothello.c:801
+msgid "Welcome to Iagno!"
+msgstr "Chào mừng dùng Iagno!"
+
+# Variable: do not translate/ biến: đừng dịch
+#:../iagno/gnothello.c:809 ../iagno/gnothello.c:811
+#,c-format
+msgid "%.2d"
+msgstr "%.2d"
+
+#:../iagno/iagno.desktop.in.h:2
+msgid "Play a game of Reversi"
+msgstr "Chơi trò Reversi"
+
+#:../iagno/iagno.soundlist.in.h:1
+msgid "Game over"
+msgstr "Lượt chơi kết thúc"
+
+#:../iagno/iagno.soundlist.in.h:3
+msgid "Piece flipping"
+msgstr "Đảo mẩu"
+
+#:../iagno/othello.c:717
+msgid "Light must pass, Dark's move"
+msgstr "Sáng màu phải qua, di chuyển của quân sẫm màu"
+
+#:../iagno/othello.c:729
+msgid "Dark must pass, Light's move"
+msgstr "Bên sẫm màu phải qua, di chuyển của quân Sáng màu"
+
+#:../iagno/properties.c:495
+msgid "Iagno Preferences"
+msgstr "Tùy thích Iagno"
+
+#:../iagno/properties.c:519
+msgid "Use quick moves"
+msgstr "Di chuyển nhanh"
+
+#:../iagno/properties.c:634
+msgid "None"
+msgstr "Không"
+
+#:../iagno/properties.c:643
+msgid "Partial"
+msgstr "Một phần"
+
+#:../iagno/properties.c:652
+msgid "Complete"
+msgstr "Hoàn toàn"
+
+#:../iagno/properties.c:667
+msgid "Stagger flips"
+msgstr "Đảo một cách chéo nhau"
+
+#:../libgames-support/games-card-selector.c:52
+msgid "Card Style"
+msgstr "Kiểu lá bài"
+
+#:../libgames-support/games-controls.c:158
+#:../libgames-support/games-controls.c:332
+#:../libgames-support/games-controls.c:404
+msgid "No key"
+msgstr "Không phím"
+
+#:../libgames-support/games-controls.c:203
+msgid "<Press a Key>"
+msgstr "<Bấm phím>"
+
+#:../libgames-support/games-controls.c:391
+msgid "Unknown Command"
+msgstr "Lệnh lạ"
+
+#:../libgames-support/games-gconf.c:66
+#,c-format
+msgid "There was an error accessing GConf: %s"
+msgstr "Gặp lỗi khi truy cập GConf: %s"
+
+#:../libgames-support/games-gconf.c:79
+msgid "The default configuration values could not be retrieved correctly."
+msgstr "Không thể gọi cho đúng các giá trị cấu hình mặc định."
+
+#:../libgames-support/games-gconf.c:80
+msgid ""
+"Please check your GConf configuration, specifically that the schemas have "
+"been installed correctly."
+msgstr ""
+"Hãy kiểm tra xem cấu hình GConf, nhất là bạn đã cài đăt cho đúng các giản đồ."
+
+#:../libgames-support/games-gridframe.c:181
+#:../libgames-support/games-gridframe.c:188
+msgid "X Padding"
+msgstr "Đệm X"
+
+#:../libgames-support/games-gridframe.c:182
+msgid "Extra space to add to the width allocation."
+msgstr "Khoảng cách thêm vào độ rộng đã chọn."
+
+#:../libgames-support/games-gridframe.c:189
+msgid "Extra space to add to the height allocation."
+msgstr "Khoảng cách thêm vào độ cao đã chọn."
+
+#:../libgames-support/games-gridframe.c:195
+msgid "Width Multiple"
+msgstr "Bội số độ rộng"
+
+#:../libgames-support/games-gridframe.c:196
+msgid "What multiple to constrain the width to."
+msgstr "Bội số giới hạn độ rộng."
+
+#:../libgames-support/games-gridframe.c:202
+msgid "Height Multiple"
+msgstr "Bội số độ cao"
+
+#:../libgames-support/games-gridframe.c:203
+msgid "What multiple to constrain the height to."
+msgstr "Bội số giới hạn độ cao."
+
+#:../libgames-support/games-network-dialog.c:110
+#,c-format
+msgid "The player %s joined the game."
+msgstr "Người chơi %s mới vào trò chơi."
+
+#:../libgames-support/games-network-dialog.c:138
+msgid "New Network Game"
+msgstr "Trò chơi mạng mới"
+
+#.Create Network Status Frame.
+#:../libgames-support/games-network-dialog.c:144
+msgid "Network Status:"
+msgstr "Trạng thái mạng:"
+
+#:../libgames-support/games-network-dialog.c:158
+msgid "Please start a new network game.\n"
+msgstr "Chạy trò chơi mạng mới.\n"
+
+#:../libgames-support/games-network-dialog.c:162
+msgid "_Connect"
+msgstr "_Kết nối"
+
+#:../libgames-support/games-network-dialog.c:164
+msgid "_Start game"
+msgstr "_Chạy trò chơi"
+
+#:../libgames-support/games-network-dialog.c:202
+msgid "Invalid name"
+msgstr "Tên không hợp lệ"
+
+#:../libgames-support/games-network-dialog.c:218
+msgid "A new gnome games server was successfully started."
+msgstr "Đã chạy trình hỗ trợ lượt chơi Gnome rồi."
+
+#:../libgames-support/games-network-dialog.c:261
+msgid "Network Configuration"
+msgstr "Cấu hình mạng"
+
+#:../libgames-support/games-network-dialog.c:267
+msgid "Your playername:"
+msgstr "Tên chơi của bạn:"
+
+#:../libgames-support/games-network-dialog.c:279
+msgid "Player"
+msgstr "Người chơi"
+
+#:../libgames-support/games-network-dialog.c:291
+msgid "Network connection method"
+msgstr "Phương pháp kết nối đến mạng"
+
+#:../libgames-support/games-network-dialog.c:296
+msgid "Gnome Games Server"
+msgstr "Máy chủ Gnome Games"
+
+#:../libgames-support/games-network-dialog.c:302
+msgid "Host Local Game"
+msgstr "Hỗ trợ lượt chơi cục bộ"
+
+#:../libgames-support/games-network-dialog.c:320
+msgid "Game name:"
+msgstr "Tên trò chơi:"
+
+#:../libgames-support/games-network-dialog.c:331
+msgid "Join Local Game"
+msgstr "Vào lượt chơi cục bộ"
+
+#:../libgames-support/games-network-dialog.c:348
+msgid "Hostname:"
+msgstr "Tên máy:"
+
+#:../libgames-support/games-network-dialog.c:360
+msgid "Local Games:"
+msgstr "Lượt chơi cục bộ:"
+
+#:../libgames-support/games-network-dialog.c:441
+msgid "No local game selected."
+msgstr "Chưa chọn lượt chơi cục bộ."
+
+#:../libgames-support/games-network.c:121
+msgid "Network initialization complete."
+msgstr "Hoàn thành việc sơ khởi mạng."
+
+#:../libgames-support/games-network.c:131
+msgid "Network shutdown in progress."
+msgstr "Đang trong tiến trình tắt mạng."
+
+#.Shut down the connection, either it was broken or someone is messing with us
+#:../libgames-support/games-network.c:254
+msgid "The remote player disconnected"
+msgstr "Người chơi từ xa đã ngắt kết nối rồi."
+
+#:../libgames-support/games-network.c:274
+msgid "Error occurred during connect attempt."
+msgstr "Gặp lỗi khi cố gắng kết nối."
+
+#:../libgames-support/games-network.c:276
+#:../libgames-support/games-network.c:362
+msgid "Connection succeeded, waiting for opponent"
+msgstr "Kết nối thành công, đang chờ đối thủ"
+
+#:../libgames-support/games-network.c:286
+msgid "Error occurred during write."
+msgstr "Gặp lỗi khi ghi."
+
+#:../libgames-support/games-network.c:341
+msgid "Cleaning up connection"
+msgstr "Làm sạch kết nối"
+
+#:../libgames-support/games-network.c:353
+msgid "Connection in progress..."
+msgstr "Đang trong tiến trình kết nối..."
+
+#:../libgames-support/games-network.c:357
+msgid "Connection failed"
+msgstr "Kết nối không được"
+
+#:../libgames-support/games-network.c:385
+msgid "No game server defined"
+msgstr "Chưa chỉ định máy chủ trò chơi"
+
+#:../libgames-support/games-network.c:466
+#:../libgames-support/games-network.c:547
+#:../libgames-support/games-network.c:555
+msgid ""
+"Local Area Network game could not be started. \n"
+"Try running mDNSResponder."
+msgstr "Không sơ khởi được trò chơi mạng cục bộ (LAN).\n"
+"Hãy thử chạy trình mDNSResponder."
+
+#:../libgames-support/games-preimage.c:165
+#:../libgames-support/games-preimage.c:256
+msgid "Image rendering failed."
+msgstr "Không vẽ ảnh được."
+
+#.Translators: this is for a minutes, seconds time display.
+#:../libgames-support/games-scores-dialog.gob:120
+#,c-format
+msgid "%dm %ds"
+msgstr "%dp %dg"
+
+#.Note that this assumes the default style is plain.
+#:../libgames-support/games-scores-dialog.gob:226
+#:../libgames-support/games-scores-dialog.gob:309
+msgid "Score"
+msgstr "Điểm"
+
+#:../libgames-support/games-scores-dialog.gob:305
+msgid "Time"
+msgstr "Thời gian"
+
+#:../libgames-support/libgnomegames.schemas.in.h:1
+msgid "Network game mode"
+msgstr "Chế độ trò chơi mạng"
+
+#:../libgames-support/libgnomegames.schemas.in.h:2
+msgid "The game server"
+msgstr "Máy chủ trò chơi"
+
+#:../libgames-support/libgnomegames.schemas.in.h:3
+msgid "The identifier for the game"
+msgstr "Dấu hiệụ nhận diện cho trò chơi"
+
+#:../libgames-support/libgnomegames.schemas.in.h:4
+msgid ""
+"The mode of network game to use. 1 = Server, 2 = LAN Host, 3 = LAN Client."
+msgstr "Chế độ trò chơi mạng cần dung. 1 = Máy chủ, 2 = máy chủ mạng cục bô, 3 = máy khách mạng cục bộ."
+
+#:../libgames-support/libgnomegames.schemas.in.h:5
+msgid "The players nickname"
+msgstr "Tên hiệu của người chơi"
+
+#:../libgames-support/libgnomegames.schemas.in.h:6
+msgid "The players nickname."
+msgstr "Tên hiệu của người chơi."
+
+#:../libgames-support/libgnomegames.schemas.in.h:7
+msgid ""
+"This string identifies the default game to connect to or create (depending "
+"on mode)."
+msgstr "Chuỗi này nhận diện trò chơi mặc đinh cần tạo hay cần kết nối đến nó (phụ thuộc vào chế độ)."
+
+#:../libgames-support/libgnomegames.schemas.in.h:8
+msgid ""
+"When using server mode, which game server to contact. This accepts the usual "
+"hostname or dotted quad notation."
+msgstr "Khi sử dụng chế độ máy chủ thì nên liên lạc với máy chủ trò chơi nào. Trường này chấp nhận tên máy dạng thường (v.d. trochơi.net.vn) hay dạng số (v.d. 127.0.0.0)."
+
+#:../mahjongg/drawing.c:286
+msgid "This image may be corrupt."
+msgstr "Ảnh này có lẽ bị hỏng."
+
+#:../mahjongg/drawing.c:428
+#,c-format
+msgid ""
+"Unable to locate file: '%s'\n"
+"\n"
+"Also, the default tile set could not be found."
+msgstr ""
+"Không định vị được tập tin: '%s'\n"
+"\n"
+"Cũng không tìm thấy bộ đá lát mặc định."
+
+#:../mahjongg/drawing.c:430
+#,c-format
+msgid ""
+"Unable to locate file: '%s'\n"
+"\n"
+"The default tile set will be loaded instead."
+msgstr "Không định vị được tập tin: '%s'\n"
+"\n"
+"Vậy sẽ tải bộ đá lát mặc định thay vào đó."
+
+#:../mahjongg/drawing.c:446
+#,c-format
+msgid ""
+"Unable to load file: '%s'\n"
+"\n"
+"This tile set was found but did not load."
+msgstr "Không định vị được tập tin: '%s'\n"
+"\n"
+"Tìm thấy bộ đá lát mặc định mà không tải được."
+
+#:../mahjongg/mahjongg.c:145
+msgid "Show or hide the toolbar"
+msgstr "Hiển thị hay ẩn thanh công cụ"
+
+#:../mahjongg/mahjongg.c:171
+msgid "Restart"
+msgstr "Chạy lại"
+
+#:../mahjongg/mahjongg.c:171
+msgid "Restart game"
+msgstr "Chạy lại trò chơi"
+
+#:../mahjongg/mahjongg.c:177
+msgid "Pause game"
+msgstr "Tạm dừng chơi"
+
+#:../mahjongg/mahjongg.c:183
+msgid "Undo previous move"
+msgstr "Hoàn tác bước đi trước"
+
+#:../mahjongg/mahjongg.c:187
+msgid "Redo"
+msgstr "Làm lại"
+
+#:../mahjongg/mahjongg.c:189
+msgid "Get a hint"
+msgstr "Nhận gợi ý"
+
+#:../mahjongg/mahjongg.c:208
+msgid "Could not load tile set"
+msgstr "Không tải được bộ đá lát"
+
+#:../mahjongg/mahjongg.c:212 ../mahjongg/mahjongg.c:788
+msgid "Preferences"
+msgstr "Tùy thích"
+
+#:../mahjongg/mahjongg.c:424
+msgid ""
+"Do you want to finish the current game or start playing with the new map "
+"immediately?"
+msgstr "Bạn có muốn chơi xong lượt chơi hiện có, hoặc bắt đầy chạy bố trí mới ngay bây giờ không?"
+
+#:../mahjongg/mahjongg.c:425
+msgid ""
+"If you choose to finish with the old map then the next game will use the new "
+"map."
+msgstr "Nếu bạn chọn chơi xong bố trí cũ thì lượt chơi sau sẽ dùng bố trí mới."
+
+#:../mahjongg/mahjongg.c:427
+msgid "_Finish"
+msgstr "_Xong"
+
+#:../mahjongg/mahjongg.c:684 ../mahjongg/mahjongg.c:689
+msgid "These tiles don't match."
+msgstr "Hai đá lát này không khớp nhau"
+
+#:../mahjongg/mahjongg.c:725
+msgid "Shuffle"
+msgstr "Xáo trộn"
+
+#:../mahjongg/mahjongg.c:807
+msgid "Tiles"
+msgstr "Đã lát"
+
+#:../mahjongg/mahjongg.c:815
+msgid "Tile Set"
+msgstr "Bộ đá lát"
+
+#:../mahjongg/mahjongg.c:828
+msgid "Maps"
+msgstr "Bố trí"
+
+#:../mahjongg/mahjongg.c:836
+msgid "Select Map"
+msgstr "Chọn bố trí"
+
+#:../mahjongg/mahjongg.c:849
+msgid "Colors"
+msgstr "Màu sắc"
+
+#:../mahjongg/mahjongg.c:857
+msgid "Background Color"
+msgstr "Màu nền"
+
+#:../mahjongg/mahjongg.c:871
+msgid "Warnings"
+msgstr "Cảnh báo"
+
+#:../mahjongg/mahjongg.c:877
+msgid "Warn when tiles don't match"
+msgstr "Cảnh báo khi hai đá lát không khớp nhau"
+
+#:../mahjongg/mahjongg.c:994
+msgid "Maps:"
+msgstr "Bố trí:"
+
+#:../mahjongg/mahjongg.c:998
+msgid "Tiles:"
+msgstr "Đá lát:"
+
+#:../mahjongg/mahjongg.c:1030
+msgid "GNOME Mahjongg"
+msgstr "Mạt chược GNOME"
+
+#:../mahjongg/mahjongg.c:1033
+msgid "GNOME version of the Eastern tile game, Mahjongg."
+msgstr "Phiên bản Gnome của trò chơi đá lát Châu Á, Mạt chược."
+
+#:../mahjongg/mahjongg.c:1405
+msgid "Sorry, I was unable to find a playable configuration."
+msgstr "Tiếc là không thể tìm thấy cấu hình để chơi."
+
+#:../mahjongg/mahjongg.c:1465 ../mahjongg/mahjongg.desktop.in.h:2
+msgid "Mahjongg"
+msgstr "Mạt chược"
+
+#:../mahjongg/mahjongg.c:1473
+msgid "Tiles Left:"
+msgstr "Đá lát còn lại:"
+
+#:../mahjongg/mahjongg.c:1482
+msgid "Moves Left:"
+msgstr "Di chuyển còn lại:"
+
+#:../mahjongg/mahjongg.c:1547
+msgid "Welcome to GNOME Mahjongg!"
+msgstr "Chào mừng chơi Mạt chược của GNOME!"
+
+#:../mahjongg/mahjongg.desktop.in.h:1
+msgid "Disassemble a pile of tiles by removing matching pairs"
+msgstr "Tháo chồng đá lát ra bằng cách bỏ các cặp khớp."
+
+#:../mahjongg/mahjongg.schemas.in.h:2
+msgid ""
+"The requested height of the main window in pixels. Note that the widgets the "
+"window contains are at least 200 pixels high."
+msgstr "Độ cao đa yêu cầu cho cửa sổ chính, theo điểm ảnh. Ghi chú là mỗi ô điều khiển mà cửa sổ chứa có ít nhất độ cao 200 điểm ảnh."
+
+#:../mahjongg/mahjongg.schemas.in.h:3
+msgid ""
+"The requested width of the main window in pixels. Note that the widgets the "
+"window contains are at least 320 pixels wide."
+msgstr "Độ rộng đa yêu cầu cho cửa sổ chính, theo điểm ảnh. Ghi chú là mỗi ô điều khiển mà cửa sổ chứa có ít nhất độ rộng 320 điểm ảnh."
+
+#:../mahjongg/maps.c:535
+msgid "Difficult"
+msgstr "Khó"
+
+#:../mahjongg/maps.c:536
+msgid "Confounding Cross"
+msgstr "Cây thánh giá làm hỏng"
+
+#:../mahjongg/maps.c:537
+msgid "Pyramid's Walls"
+msgstr "Tường hình chóp"
+
+#:../mahjongg/maps.c:538
+msgid "Tic-Tac-Toe"
+msgstr "Tic-Tac-Toe"
+
+#:../mahjongg/maps.c:539
+msgid "Cloud"
+msgstr "Mây"
+
+#:../mahjongg/maps.c:540
+msgid "Red Dragon"
+msgstr "Con rồng đỏ"
+
+#:../mahjongg/maps.c:542
+msgid "Four Bridges"
+msgstr "Bốn cái cầu"
+
+#:../mahjongg/maps.c:543
+msgid "The Ziggurat"
+msgstr "Chóp có bậc"
+
+#.FIXME: This is long enough to resize the window upwards when
+#.* the game finishes.
+#:../same-gnome/game.c:362
+msgid "1000 point bonus for clearing the board!"
+msgstr "Bạn được phần thưởng 1000 điểm vì đã xóa hết rồi!"
+
+#:../same-gnome/same-gnome.c:122
+msgid "Set the theme"
+msgstr "Chọn sắc thái"
+
+#:../same-gnome/same-gnome.c:125
+msgid "For backwards compatibility"
+msgstr "Để tương thích ngược"
+
+#:../same-gnome/same-gnome.c:127
+msgid "Game size (1=small, 3=large)"
+msgstr "Cỡ trò chơi (1=nhỏ, 3= lớn)"
+
+#:../same-gnome/same-gnome.desktop.in.h:1
+msgid "Remove groups of balls to try and clear the screen"
+msgstr "Bỏ nhóm bóng để cố xóa màn hình"
+
+#:../same-gnome/same-gnome.desktop.in.h:2
+msgid "Same GNOME"
+msgstr "Same của Gnome"
+
+#:../same-gnome/same-gnome.schemas.in.h:1
+msgid "Height of the custom board"
+msgstr "Độ cao bảng tự chọn"
+
+#:../same-gnome/same-gnome.schemas.in.h:2
+msgid "The board size"
+msgstr "Kích thước bảng"
+
+#:../same-gnome/same-gnome.schemas.in.h:3
+msgid "The filename of the theme to use."
+msgstr "Tên tập tin sắc thái cần dùng."
+
+#:../same-gnome/same-gnome.schemas.in.h:4
+msgid "The height of the custom board, 101 &gt; height &gt; 3."
+msgstr "Độ cao bảng tự chọn: 3-101."
+
+#:../same-gnome/same-gnome.schemas.in.h:6
+msgid ""
+"The size of the board to use. 1 = Custom, 2 = Small 3 = Medium 4 = Large."
+msgstr "Cơ bảng tự chọn cần dùng. 1 = tự chọn, 2 = nhỏ, 3 = vừa, 4 = lớn."
+
+#:../same-gnome/same-gnome.schemas.in.h:7
+msgid "The theme to use"
+msgstr "Sắc thái cần dùng"
+
+#:../same-gnome/same-gnome.schemas.in.h:8
+msgid "The width of the custom board, 101 &gt; width &gt; 3."
+msgstr "Độ rộng bảng tự chọn: 3-101."
+
+#:../same-gnome/same-gnome.schemas.in.h:10
+msgid "The window height"
+msgstr "Độ cao cửa sổ"
+
+#:../same-gnome/same-gnome.schemas.in.h:11
+msgid "The window width"
+msgstr "Độ rộng cửa sổ"
+
+#:../same-gnome/same-gnome.schemas.in.h:12
+msgid "Width of the custom board"
+msgstr "Độ rộng bảng tự chọn"
+
+#: ../same-gnome/ui.c:61
+#, c-format
+msgid "%d object selected"
+msgid_plural "%d objects selected"
+msgstr[0] "%d đối tượng đã chọn"
+
+#: ../same-gnome/ui.c:63
+#, c-format
+msgid "%d point"
+msgid_plural "%d points"
+msgstr[0] "%d điểm"
+
+#.Translators: the previous messages get merged into this
+#.* format string.
+#:../same-gnome/ui.c:66
+#,c-format
+# Variable: do not translate/ biến: đừng dịch
+msgid "%s (%s)"
+msgstr "%s (%s)"
+
+#:../same-gnome/ui.c:70
+msgid "No objects selected"
+msgstr "Chưa chọn đối tượng"
+
+#:../same-gnome/ui.c:80
+msgid "No points"
+msgstr "Không có điểm"
+
+#: ../same-gnome/ui.c:85
+#, c-format
+msgid "%d point !"
+msgid_plural "%d points !"
+msgstr[0] "%d điểm !"
+
+#:../same-gnome/ui.c:99
+#,c-format
+msgid "Score: %d"
+msgstr "Điểm: %d"
+
+#:../same-gnome/ui.c:118
+msgid ""
+"I want to play that game! You know, they all go whirly-round and you click "
+"on them and they vanish!"
+msgstr "Muốn chơi trò ấy! Này, các điều quay lộn, tôi nhắp vào một điều rồi nó biến mất!"
+
+#:../same-gnome/ui.c:131
+msgid "Same GNOME Scores"
+msgstr "Điểm cho Same của Gnome"
+
+#:../same-gnome/ui.c:164
+msgid "Unfortunately your score did not make the top ten."
+msgstr "Rất tiếc là điểm bạn không được chỗ Mười tốt nhất."
+
+#:../same-gnome/ui.c:194
+msgid "Congratulations!"
+msgstr "Chúc mừng!"
+
+#:../same-gnome/ui.c:195
+msgid "Your score has made the top 10."
+msgstr "Điểm bạn đã được chỗ Mười tốt nhất."
+
+#:../same-gnome/ui.c:284
+msgid "Same GNOME Theme"
+msgstr "Sắc thái cho Same của Gnome"
+
+#:../same-gnome/ui.c:432
+msgid "_Size"
+msgstr "_Cỡ"
+
+#:../same-gnome/ui.c:436
+msgid "_Scores..."
+msgstr "_Điểm..."
+
+#:../same-gnome/ui.c:441
+msgid "_Theme..."
+msgstr "_Sắc thái..."
+
+#:../same-gnome/ui.c:449
+msgid "_Small"
+msgstr "_Nhỏ"
+
+#:../same-gnome/ui.c:450
+msgid "_Medium"
+msgstr "_Trung bình"
+
+#:../same-gnome/ui.c:451
+msgid "_Large"
+msgstr "_Lớn"
+
+#:../same-gnome/ui.c:455
+msgid "_Fullscreen"
+msgstr "_Điền vào màn hình"
+
+#:../same-gnome/drawing.c:317
+msgid "No theme data was found."
+msgstr "Không tìm thấy dữ liệu sắc thái."
+
+#:../same-gnome/drawing.c:321
+msgid ""
+"It is impossible to play the game. Please check that the game has been "
+"installed correctly and try again."
+msgstr "Không thể chơi trò này. Hãy kiểm tra đã cài đặt trò chơi này cho đúng, rồi thử lại."
+
+#~ msgid "   "
+#~ msgstr "   "
+
+#~ msgid " of "
+#~ msgstr " của "
+
+#~ msgid "'s"
+#~ msgstr "(←của)"
+
+#~ msgid "Remove the "
+#~ msgstr "Nhấc bỏ "
+
+#~ msgid "Stock left:  "
+#~ msgstr "Còn lại trong kho:"
+
+#~ msgid "aces"
+#~ msgstr "át"
+
+#~ msgid "melborp"
+#~ msgstr "melborp"
+
+#~ msgid "jacks"
+#~ msgstr "quân"
+
+#~ msgid "kings"
+#~ msgstr "vua"
+
+#~ msgid "queens"
+#~ msgstr "đam"
+
+#~ msgid "to an empty foundation"
+#~ msgstr "vào nọc trống"
+
+#~ msgid ""
+#~ "Congratulations\n"
+#~ "\n"
+#~ "You Won!!!"
+#~ msgstr ""
+#~ "Chúc mừng\n"
+#~ "\n"
+#~ "Bạn đã thắng!"
+
+#~ msgid ""
+#~ "\n"
+#~ "Game Over.\n"
+#~ msgstr ""
+#~ "\n"
+#~ "Hết lượt chơi.\n"
+
+#~ msgid "Seed"
+#~ msgstr "Hạt"
+
+#~ msgid "Move the %s on the %s."
+#~ msgstr "Chuyển %s lên trên %s."
+
+#~ msgid "Move the %s on %s."
+#~ msgstr "Chuyển %s lên trên %s."
+
+#~ msgid "FreeCell"
+#~ msgstr "FreeCell"
+
+#~ msgid "FreeCell game"
+#~ msgstr "Trờ chơi FreeCell"
+
+#~ msgid "Main program:  Jonathan Blandford (jrb@redhat.com)"
+#~ msgstr "Lập trình chính: Jonathan Blandford (jrb@redhat.com)"
+
+#~ msgid "                      Felix Bellaby (felix@pooh.u-net.com)"
+#~ msgstr "                      Felix Bellaby (felix@pooh.u-net.com)"
+
+#~ msgid "                      Rosanna Yuen (zana@webwynk.net)"
+#~ msgstr "                      Rosanna Yuen (zana@webwynk.net)"
+
+#~ msgid "Card Games:    Jonathan Blandford (jrb@redhat.com)"
+#~ msgstr "Trò chơi bài:    Jonathan Blandford (jrb@redhat.com)"
+
+#~ msgid "                      W. Borgert (debacle@debian.org)"
+#~ msgstr "                      W. Borgert (debacle@debian.org)"
+
+#~ msgid "                      Robert Brady (rwb197@ecs.soton.ac.uk)"
+#~ msgstr "                      Robert Brady (rwb197@ecs.soton.ac.uk)"
+
+#~ msgid "                      Nick Lamb (njl195@zepler.org.uk)"
+#~ msgstr "                      Nick Lamb (njl195@zepler.org.uk)"
+
+#~ msgid "                      Changwoo Ryu (cwryu@adam.kaist.ac.kr)"
+#~ msgstr "                      Changwoo Ryu (cwryu@adam.kaist.ac.kr)"
+
+#~ msgid "                      Matthew Wilcox (matthew@wil.cx)"
+#~ msgstr "                      Matthew Wilcox (matthew@wil.cx)"
+
+#~ msgid "(C) 1998 Jonathan Blandford (jrb@redhat.com)"
+#~ msgstr "© 1998 Jonathan Blandford (jrb@redhat.com)"
+
+#~ msgid "Game _options..."
+#~ msgstr "Tùy chọn _trò chơi..."
+
+#~ msgid "_Select..."
+#~ msgstr "_Chọn..."
+
+#~ msgid "Choose a different variation of solitaire"
+#~ msgstr "Chọn một trờ chơi solitaire khác"
+
+#~ msgid "Deal a new game"
+#~ msgstr "Nhận lượt chơi mới"
+
+#~ msgid "Start this game over"
+#~ msgstr "Bắt đầu lượt chơi đã hết này"
+
+#~ msgid "Select"
+#~ msgstr "Chọn"
+
+#~ msgid "Select a new game"
+#~ msgstr "Chọn trờ chơi mới"
+
+#~ msgid "Suggest a move"
+#~ msgstr "Gợi ý cách đi"
+
+#~ msgid "Redo the last move"
+#~ msgstr "Làm lại bước đi vừa xong"
+
+#~ msgid "Are you sure you want to quit Aisleriot?"
+#~ msgstr "Thật sự muốn thoát khỏi Aisleriot không?"
+
+#~ msgid "Loading images..."
+#~ msgstr "Đang tải ảnh..."
+
+#~ msgid "Dealing game..."
+#~ msgstr "Đang nhận lượt chơi..."
+
+#~ msgid "Time: "
+#~ msgstr "Thời gian: "
+
+#~ msgid "Initializing scheme..."
+#~ msgstr "sơ khởi lược đồ..."
+
+#~ msgid "Card-based solitaire suite"
+#~ msgstr "Bộ Solitaire dựa trên bài lá"
+
+#~ msgid "Are you sure you want to quit Gataxx?"
+#~ msgstr "Thật sự muốn thoát khỏi Gataxx ?"
+
+#~ msgid "Are you sure you want to start a new game?"
+#~ msgstr "Bạn thật sự muốn chơi lượt mới ?"
+
+#~ msgid ""
+#~ "gataxx is a GNOME port of the old game ataxx.  It is derived from Ian "
+#~ "Peters' iagno code."
+#~ msgstr ""
+#~ "Gataxx là trò chơi ataxx cũ được chuyển cho GNOME.  Nó được lấy từ mã "
+#~ "iagno của Ian Peters."
+
+#~ msgid "Could not find '%s' pixmap file for gataxx\n"
+#~ msgstr "Không tìm được tập tin ảnh bằng điểm '%s' cho gataxx\n"
+
+#~ msgid "Welcome to gataxx!"
+#~ msgstr "Chào mừng dùng gataxx!"
+
+#~ msgid "Ataxx game"
+#~ msgstr "Trò chơi Ataxx."
+
+#~ msgid "Gataxx"
+#~ msgstr "Gataxx"
+
+#~ msgid "Properties"
+#~ msgstr "Thuộc tính"
+
+#~ msgid "Quick Moves (cut computer delay in half)"
+#~ msgstr "Đi nhanh (giảm sự trễ của máy đi một nửa)"
+
+#~ msgid "Card back:"
+#~ msgstr "Quân bài sau:"
+
+#~ msgid "Honor pictures:"
+#~ msgstr "Ảnh danh dự:"
+
+#~ msgid "Joker icon:"
+#~ msgstr "Biểu tượng quân bài:"
+
+#~ msgid "Rank font:"
+#~ msgstr "Xếp phông:"
+
+#~ msgid "Suit font (small):"
+#~ msgstr "Bộ phông (nhỏ):"
+
+#~ msgid "Suit font (medium):"
+#~ msgstr "Bộ phông (trung bình):"
+
+#~ msgid "Suit font (large):"
+#~ msgstr "Bộ phông (lớn):"
+
+#~ msgid "Glines"
+#~ msgstr "Glines"
+
+#~ msgid "Robert Szokovacs <szo@appaloosacorp.hu>"
+#~ msgstr "Robert Szokovacs <szo@appaloosacorp.hu>"
+
+#~ msgid "Szabolcs Ban <shooby@gnome.hu>"
+#~ msgstr "Szabolcs Ban <shooby@gnome.hu>"
+
+#~ msgid "(C) 1997-2000 the Free Software Foundation"
+#~ msgstr "© 1997-2000 the Free Software Foundation"
+
+#~ msgid "Select background:"
+#~ msgstr "Chọn nền:"
+
+#~ msgid "Fast moves"
+#~ msgstr "Đi nhanh"
+
+#~ msgid "Ask confirmation when quitting"
+#~ msgstr "Nêu khẳng định khi thoát"
+
+#~ msgid "Are you sure you want to quit Glines?"
+#~ msgstr "Thật sự muốn thoát khỏi Glines không?"
+
+#~ msgid "Welcome to Glines!"
+#~ msgstr "Chào mừng dùng Glines!"
+
+#~ msgid "Next Balls"
+#~ msgstr "Bóng kế"
+
+#~ msgid "Color lines game"
+#~ msgstr "Trò chơi ColorLines"
+
+#~ msgid "Draw grid"
+#~ msgstr "Vẽ lưới"
+
+#~ msgid "One corresponds to speaker beeps, two to audio files."
+#~ msgstr ""
+#~ "Một tương ứng với tiếng bíp của loa, hai ứng với các tập tin âm thanh."
+
+#~ msgid "Sound type"
+#~ msgstr "Kiểu âm thanh"
+
+#~ msgid "Verify"
+#~ msgstr "Chứng thực"
+
+#~ msgid "Whether or not to ask before quitting an unfinished game."
+#~ msgstr "Có hỏi trước khi thoát trờ chơi chưa xong hay không."
+
+#~ msgid "Whether or not to display grid lines on the game board."
+#~ msgstr "Có hiển thị đường lưới trên bảng chơi hay không."
+
+#~ msgid "Who starts"
+#~ msgstr "Người bắt đầu"
+
+#~ msgid ""
+#~ "Zero is Player One, one is Player Two and two corresponds to players "
+#~ "taking turns."
+#~ msgstr ""
+#~ "Không là Người chơi một, một là Người chơi hai và Hai ứng với hai người "
+#~ "lần lượt."
+
+#~ msgid ""
+#~ "Zero is human; one through four correspond to the level of the computer "
+#~ "player."
+#~ msgstr "Không ứng với người, một đến bốn ứng với các cấp độ của máy tính."
+
+#~ msgid " Sorry, full column"
+#~ msgstr " Xin lỗi, đã đầy cột"
+
+#~ msgid "Show _tool bar"
+#~ msgstr "Hiển thị_thanh công cụ"
+
+#~ msgid "Draw _grid"
+#~ msgstr "Vẽ _lưới"
+
+#~ msgid "Show or hide the grid"
+#~ msgstr "Hiển thị hay ẩn lưới"
+
+#~ msgid "Are you sure you want to quit Gnect?"
+#~ msgstr "Thật sự muốn thoát khỏi Gnect ?"
+
+#~ msgid " You win!"
+#~ msgstr " Bạn thắng!"
+
+#~ msgid " I win!"
+#~ msgstr " Tôi thắng!"
+
+#~ msgid " \"Game->New game\" to begin"
+#~ msgstr " "
+
+#~ msgid "Initial window placement"
+#~ msgstr "Vị trí cửa sổ sơ khởi"
+
+#~ msgid "GEOMETRY"
+#~ msgstr "VÍ TRỊ"
+
+#~ msgid "Random number seed"
+#~ msgstr "Gieo số ngẫu nhiên"
+
+#~ msgid "SEED"
+#~ msgstr "GIEO"
+
+#~ msgid "Initial theme file (excluding path)"
+#~ msgstr "Sơ khởi tập tin sắc thái (loại trừ đường dẫn)"
+
+#~ msgid "Debugging level (4 for random seed)"
+#~ msgstr "Mức độ gỡ rối (4 cho gieo ngẫu nhiên)"
+
+#~ msgid "Player 1 : %s"
+#~ msgstr "Người chơi 1 : %s"
+
+#~ msgid "Player 2 : %s"
+#~ msgstr "Người chơi 1 : %s"
+
+#~ msgid ""
+#~ "Applying this change to Player Selection\n"
+#~ "will end the current game"
+#~ msgstr ""
+#~ "Áp dụng thay đổi này với Việc chọn Người\n"
+#~ "chơi sẽ kết thúc ván chơi hiện thời"
+
+#~ msgid "Error loading theme"
+#~ msgstr "Lỗi khi tải sắc thái"
+
+#~ msgid "Non-Velena / Simple"
+#~ msgstr "Phi-Velena / Đơn giản"
+
+#~ msgid "Velena / Weak"
+#~ msgstr "Velena / Yếu"
+
+#~ msgid "Velena / Medium"
+#~ msgstr "Velena / Trung bình"
+
+#~ msgid "Velena / Strong"
+#~ msgstr "Velena / Mạnh"
+
+#~ msgid "Always Player 1"
+#~ msgstr "Luôn là Người chơi 1"
+
+#~ msgid "Always Player 2"
+#~ msgstr "Luôn là Người chơi 2"
+
+#~ msgid "Take turns"
+#~ msgstr "Lần lượt"
+
+#~ msgid "Gnect Preferences"
+#~ msgstr "Tùy thích cho Gnect"
+
+#~ msgid "Who starts?"
+#~ msgstr "Ai bắt đầu ?"
+
+#~ msgid "Player Selection"
+#~ msgstr "Chọn người chơi"
+
+#~ msgid "Theme selection:"
+#~ msgstr "Chọn sắc thái:"
+
+#~ msgid "Keyboard control:"
+#~ msgstr "Điều khiển bàn phím:"
+
+#~ msgid "Drop counter"
+#~ msgstr "Thả thẻ"
+
+#~ msgid "Animation:"
+#~ msgstr "Hoạt ảnh:"
+
+#~ msgid "Yes please!"
+#~ msgstr "Vâng, làm ơn!"
+
+#~ msgid "Sound type:"
+#~ msgstr "Kiểu âm thanh:"
+
+#~ msgid "Speaker beep"
+#~ msgstr "Tiếng bíp của loa"
+
+#~ msgid "GNOME sound"
+#~ msgstr "Âm thanh Gnome"
+
+#~ msgid "This can be set up using the GNOME Control Center"
+#~ msgstr "Có thể thiết lập cái này bằng Trung tâm Điều khiển GNOME"
+
+#~ msgid "If stopping an unfinished game:"
+#~ msgstr "Nếu dừng lượt chơi dở dang:"
+
+#~ msgid "Ask me first"
+#~ msgstr "Hãy hỏi tôi trước"
+
+#~ msgid "Appearance and Behaviour"
+#~ msgstr "Diệm mạo và Ứng xử"
+
+#~ msgid "Black"
+#~ msgstr "Đen"
+
+#~ msgid "White"
+#~ msgstr "Trắng"
+
+#~ msgid "Grey"
+#~ msgstr "Xám"
+
+#~ msgid "Pink"
+#~ msgstr "Hồng"
+
+#~ msgid "Brown"
+#~ msgstr "Nâu"
+
+#~ msgid ""
+#~ "Gnibbles Couldn't find pixmap file:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "Please check your Gnibbles instalation"
+#~ msgstr ""
+#~ "Gnibbles không thể tìm thấy tập tin ảnh bằng điểm:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "Hãy kiểm tra bản cài đặt Gnibbles"
+
+#~ msgid "Gnibbles"
+#~ msgstr "Gnibbles"
+
+#~ msgid "Nibbles game"
+#~ msgstr "Trò chơi Nibbles"
+
+#~ msgid "Are you sure you want to quit Gnibbles?"
+#~ msgstr "Thật sự muốn thoát khỏi Gnibbles không?"
+
+#~ msgid "Send comments and bug reports to: sjm@acm.org, itp@gnu.org"
+#~ msgstr "Hãy gửi lời bình và báo lỗi tới: sjm@acm.org, itp@gnu.org"
+
+#~ msgid "Levels in random order"
+#~ msgstr "Mức độ theo ngẫu nhiên"
+
+#~ msgid "Fake bonuses"
+#~ msgstr "Làm giả các phần thưởng"
+
+#~ msgid "Sounds"
+#~ msgstr "Âm thanh"
+
+#~ msgid "Number of players: "
+#~ msgstr "Số người chơi: "
+
+#~ msgid "Graphics"
+#~ msgstr "Đồ họa:"
+
+#~ msgid "Tiny (184x132)"
+#~ msgstr "Nhỏ xíu (184x132)"
+
+#~ msgid "Small (368x264)"
+#~ msgstr "Nhỏ (368x264)"
+
+#~ msgid "Medium (460x330)"
+#~ msgstr "Trung bình (460x330)"
+
+#~ msgid "Large (736x528)"
+#~ msgstr "Rộng (736x528)"
+
+#~ msgid "Extra large (920x660)"
+#~ msgstr "Quá khổ (920x660)"
+
+#~ msgid "Huge (1840x1320)"
+#~ msgstr "Đồ sộ (1840x1320)"
+
+#~ msgid "Worm %d"
+#~ msgstr "Giun %d:"
+
+#~ msgid "Up:"
+#~ msgstr "Lên:"
+
+#~ msgid "Down:"
+#~ msgstr "Xuống:"
+
+#~ msgid "Left:"
+#~ msgstr "Trái:"
+
+#~ msgid "Right:"
+#~ msgstr "Phải:"
+
+#~ msgid "Color:"
+#~ msgstr "Màu:"
+
+#~ msgid "GNOME Robots II"
+#~ msgstr "Rô-bốt Gnome II"
+
+#~ msgid "Robots game"
+#~ msgstr "Trò chơi Rô-bốt của Gnome"
+
+#~ msgid "Could not find '%s' pixmap file for GNOME Robots\n"
+#~ msgstr "Không thể tìm tập tin ảnh bằng điểm '%s' cho Rô-bốt Gnome\n"
+
+#~ msgid "Are you sure you want to quit GNOME Robots?"
+#~ msgstr "Thật sự muốn thoát khỏi Rô-bốt Gnome ?"
+
+#~ msgid "Safe Moves"
+#~ msgstr "Lần di chuyển an toàn"
+
+#~ msgid "Super Safe Moves"
+#~ msgstr "Lần di chuyển siêu an toàn"
+
+#~ msgid "NW"
+#~ msgstr "Bắc tây"
+
+#~ msgid "N"
+#~ msgstr "Bắc"
+
+#~ msgid "NE"
+#~ msgstr "Bắc đông"
+
+#~ msgid "W"
+#~ msgstr "Tây"
+
+#~ msgid "E"
+#~ msgstr "Đông"
+
+#~ msgid "SW"
+#~ msgstr "Nam Tây"
+
+#~ msgid "S"
+#~ msgstr "Nam"
+
+#~ msgid "SE"
+#~ msgstr "Nam đông"
+
+#~ msgid "Random Teleport:"
+#~ msgstr "Chuyển ngay ngẫu nhiên:"
+
+#~ msgid "Predefined Set 1"
+#~ msgstr "Bộ đã đinh nghia trước 1"
+
+#~ msgid "Predefined Set 2"
+#~ msgstr "Bộ đã đinh nghia trước 2"
+
+#~ msgid "GNOME Stones game"
+#~ msgstr "Trò chơi những viên đá Gnome"
+
+#~ msgid "GNOME-Stones (c) 1998 Carsten Schaar"
+#~ msgstr "Viên đá Gnome © 1998 Carsten Schaar"
+
+#~ msgid "Game title:"
+#~ msgstr "Tiêu đề trò chơi:"
+
+#~ msgid "GNOME-STONES"
+#~ msgstr "Viên đá GNOME"
+
+#~ msgid "A game."
+#~ msgstr "Một trò chơi."
+
+#~ msgid "GNOME-Stones"
+#~ msgstr "Viên đá Gnome"
+
+#~ msgid "Filename"
+#~ msgstr "Tên tập tinjo"
+
+#~ msgid "Sound enable/disable. Not yet implemented!"
+#~ msgstr "Bật/Tắt âm thanh. Vẫn chưa được hỗ trợ!"
+
+#~ msgid "Tetris game"
+#~ msgstr "Trò chơi Tetris"
+
+#~ msgid "Image to use as background."
+#~ msgstr "Ảnh dùng làm nền."
+
+#~ msgid "Background Pixmap: "
+#~ msgstr "Ảnh bằng điểm nền: "
+
+#~ msgid "Code: Pista"
+#~ msgstr "Mã: Pista"
+
+#~ msgid "Faces: tigert"
+#~ msgstr "Mặt: tigert"
+
+#~ msgid "Score: HoraPe"
+#~ msgstr "Điểm: HoraPe"
+
+#~ msgid "(C) 1997-1999 the Free Software Foundation"
+#~ msgstr "© 1997-1999 Tổ chức Phần mềm Tự do (Free Software Foundation)"
+
+#~ msgid "Mine size:"
+#~ msgstr "Cỡ mìn:"
+
+#~ msgid "Size of mines"
+#~ msgstr "Cỡ mìn"
+
+#~ msgid "Time : "
+#~ msgstr "Thời gian: "
+
+#~ msgid "... Game paused ..."
+#~ msgstr "... Tạm dừng trò chơi ..."
+
+#~ msgid ""
+#~ "Tetravex clone\n"
+#~ "(Comments to: Lars.Rydlinge@HIG.SE)"
+#~ msgstr ""
+#~ "Bản sao Tetravex\n"
+#~ "(Xin gửi lời bình đến: Lars.Rydlinge@HIG.SE)"
+
+#~ msgid "GNOME Tetravex"
+#~ msgstr "GNOME Tetravex"
+
+#~ msgid "1"
+#~ msgstr "1"
+
+#~ msgid "2"
+#~ msgstr "2"
+
+#~ msgid "3"
+#~ msgstr "3"
+
+#~ msgid "4"
+#~ msgstr "4"
+
+#~ msgid "5"
+#~ msgstr "5"
+
+#~ msgid "6"
+#~ msgstr "6"
+
+#~ msgid "7"
+#~ msgstr "7"
+
+#~ msgid "_Novice"
+#~ msgstr "_Người mới chơi"
+
+#~ msgid "_Advanced"
+#~ msgstr "_Thành thạo"
+
+#~ msgid "Welcome to GNOME Klotski"
+#~ msgstr "Chào mừng dùng Klotski của Gnome"
+
+#~ msgid "Playing level %s"
+#~ msgstr "Mức độ chơi %s"
+
+#~ msgid ""
+#~ "Klotski clone\n"
+#~ "(Comments to: Lars.Rydlinge@HIG.SE)"
+#~ msgstr ""
+#~ "Bản sao Klotski\n"
+#~ "(Xin gửi lời bình tới: Lars.Rydlinge@HIG.SE)"
+
+#~ msgid "Gnotski"
+#~ msgstr "Gnotski"
+
+#~ msgid "Dice game"
+#~ msgstr "Trò chơi Súc sắc"
+
+#~ msgid "Scott Heavner"
+#~ msgstr "Scott Heavner"
+
+#~ msgid "(C) 1998 the Free Software Fundation"
+#~ msgstr "© 1998 Tổ chức Phần mềm Tự do (Free Software Fundation)"
+
+#~ msgid "Cheater! Any high scores will not be recorded."
+#~ msgstr "Gian lận! Bất kỳ điểm cao nào sẽ không được ghi."
+
+#~ msgid "GTali setup"
+#~ msgstr "Thiết lập GTali"
+
+#~ msgid "Show thoughts during turn"
+#~ msgstr "Hiển thị ý nghĩ trong khi chơi"
+
+#~ msgid "Optional Rules"
+#~ msgstr "Luật tùy chọn"
+
+#~ msgid "Extra Yahtzee Bonus"
+#~ msgstr "Phần thưởng Yahtzee thêm nữa"
+
+#~ msgid "Enforce Joker Rules"
+#~ msgstr "Tuân theo luật chơi bài"
+
+#~ msgid "Are you sure you want to quit Iagno?"
+#~ msgstr "Thật sự muốn thoát khỏi Lagno không?"
+
+#~ msgid "(C) 1998 Ian Peters"
+#~ msgstr "© 1998 Ian Peters"
+
+#~ msgid ""
+#~ "Send comments and bug reports to: itp@gnu.org\n"
+#~ "Tiles under the General Public License."
+#~ msgstr ""
+#~ "Hãy gửi lời bình và ghi nhận lỗi tới: itp@gnu.org\n"
+#~ "Đá Lát dưới điều khoản của Quyền Công Chung GNU (GPL)."
+
+#~ msgid "Could not find '%s' pixmap file for Iagno\n"
+#~ msgstr "Không thể tìm thấy tập tin ảnh bằng điểm '%s' cho Iagno\n"
+
+#~ msgid "Reversi game"
+#~ msgstr "Trò chơi Reversi"
+
+#~ msgid "New game with _seed..."
+#~ msgstr "Lượt chơi mới với _gieo..."
+
+#~ msgid "Start a new game giving a seed number..."
+#~ msgstr "Bắt đầu lượt chơi mới đưa một số của gieo..."
+
+#~ msgid "Shu_ffle tiles"
+#~ msgstr "_Xáo trộn các đá lát"
+
+#~ msgid "Shuffle tiles"
+#~ msgstr "Xáo trộn các đá lát"
+
+#~ msgid "Show _Tool Bar"
+#~ msgstr "Hiển thị _thanh công cụ"
+
+#~ msgid "Toggle display of the toolbar"
+#~ msgstr "Bật tắt hiển thị của thanh công cụ"
+
+#~ msgid "Toggle sound"
+#~ msgstr "Bật tắt âm thanh"
+
+#~ msgid ""
+#~ "This new mapset will take effect when you start a new game, or when "
+#~ "Mahjongg is restarted."
+#~ msgstr ""
+#~ "Bộ trí mới này sẽ hoạt động khi bạn bắt đầu trò chơi mới, hay khi khởi "
+#~ "động lại Mahjongg."
+
+#~ msgid "Tile Background"
+#~ msgstr "Nền đá lát"
+
+#~ msgid "Show confirmation dialogs"
+#~ msgstr "Hiển thị thoại khẳng định"
+
+#~ msgid ""
+#~ "Send comments and bug reports to:\n"
+#~ "        pancho@nuclecu.unam.mx or\n"
+#~ "        mmeeks@gnu.org\n"
+#~ "\n"
+#~ "Tiles under the General Public License."
+#~ msgstr ""
+#~ "Hãy gửi lời bình và ghi lỗi đến:\n"
+#~ "        pancho@nuclecu.unam.mx hay\n"
+#~ "        mmeeks@gnu.org\n"
+#~ "\n"
+#~ "Đá Lát điều khoản Quyền Công Chung GNU (GPL)."
+
+#~ msgid "Are you sure you want to restart this game?"
+#~ msgstr "Thật sự muốn chơi lại lượt chơi này ?"
+
+#~ msgid "Are you sure you want to quit GNOME Mahjongg?"
+#~ msgstr "Thật sự muốn thoát khỏi trò chơi Mahjongg của GNOME không?"
+
+#~ msgid "Serious internal error"
+#~ msgstr "Lỗi bên trong trầm trọng"
+
+#~ msgid "Game Number:"
+#~ msgstr "Số hiệu Trò chơi:"
+
+#~ msgid "Seed: "
+#~ msgstr "Hạt:"
+
+#~ msgid "Mahjongg game"
+#~ msgstr "Trò chơi Mahjongg"
+
+#~ msgid "The Same GNOME"
+#~ msgstr "Same GNOME"
+
+#~ msgid ""
+#~ "Could not find the theme:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "Please check your Same GNOME installation."
+#~ msgstr ""
+#~ "Không thể tìm thấy sắc thái:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "Hãy kiểm tra bản cài đặt Same Gnome."
+
+#~ msgid ""
+#~ "Same GNOME can't load the image file:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "Please check your Same GNOME installation"
+#~ msgstr ""
+#~ "Same Gnome không thể tải tập tin ảnh:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "Hãy kiểm tra bản cài đặt Same Gnome"
+
+#~ msgid "Same GNOME Preferences"
+#~ msgstr "Tùy thích cho Same Gnome"
+
+#~ msgid "Original idea from KDE's same game program."
+#~ msgstr "Ý tưởng từ trò chơi Same Game của KDE."
+
+#~ msgid "Welcome to Same GNOME!"
+#~ msgstr "Chào mừng dùng Same của GNOME!"
+
+#~ msgid "GNOME SameGame"
+#~ msgstr "GNOME SameGame"
+
+#~ msgid "New _game of..."
+#~ msgstr "Trò _mới của..."
+
+#~ msgid "Start a new game of a different variation"
+#~ msgstr "Bắt đầu lượt chơi mới có bố trị khác"
+
+#~ msgid "Select a new game variation"
+#~ msgstr "Chọn bố trí khác"
+
+#~ msgid "Current streaks"
+#~ msgstr "Đường sọc hiện thời"
+
+#~ msgid "Current streaks."
+#~ msgstr "Đường sọc hiện thời."
+
+#~ msgid "Inform users of invalid moves"
+#~ msgstr "Cảnh báo người dùng về lần di chuyển không hợp lệ."
+
+#~ msgid "Inform users of invalid moves."
+#~ msgstr "Cảnh báo người dùng về lần di chuyển không hợp lệ."
+
+#~ msgid "Lose number"
+#~ msgstr "Số thua"
+
+#~ msgid "Lose number - streaks"
+#~ msgstr "Số thua - đường sọc"
+
+#~ msgid "Lose number - streaks."
+#~ msgstr "Số thua - đường sọc."
+
+#~ msgid "Lose number."
+#~ msgstr "Số thua."
+
+#~ msgid "Move cards one at a time"
+#~ msgstr "Di chuyển bài từng bước"
+
+#~ msgid "Move cards one at a time."
+#~ msgstr "Di chuyển bài từng bước."
+
+#~ msgid "Win number"
+#~ msgstr "Số thắng"
+
+#~ msgid "Win number - streaks"
+#~ msgstr "Số thắng - đường sọc"
+
+#~ msgid "Win number - streaks."
+#~ msgstr "Số thắng - đường sọc."
+
+#~ msgid "Win number."
+#~ msgstr "Số thắng."
+
+#~ msgid "Freecell #%d"
+#~ msgstr "Freecell #%d"
+
+#~ msgid "Seed value:"
+#~ msgstr "Giá trị hạt:"
+
+#~ msgid "Sorry, this feature is not (yet) implemented."
+#~ msgstr "Tiếc là tính năng này còn chưa được thực hiện."
+
+#~ msgid "Are you sure you want to quit Freecell?"
+#~ msgstr "Thật sự muốn thoát khỏi Freecell không?"
+
+#~ msgid "Changwoo Ryu."
+#~ msgstr "Changwoo Ryu."
+
+#~ msgid "That move is invalid."
+#~ msgstr "Bước đi không hợp lệ."
+
+#~ msgid "Sorry, there are no more valid moves."
+#~ msgstr "Tiếc là không còn bước đi nào hợp lệ."
+
+#~ msgid ""
+#~ "Congratulations.  You won.\n"
+#~ "Do you want to play again?"
+#~ msgstr ""
+#~ "Chúc mừng. Bạn đã thắng.\n"
+#~ "Bạn có muốn chơi lại không?"
+
+#~ msgid "New game with seed..."
+#~ msgstr "Lượt chơi mới có hạt..."
+
+#~ msgid "Start a new game with a different seed"
+#~ msgstr "Bắt đầu lượt mới với hạt khác"
+
+#~ msgid "Freecell Properties"
+#~ msgstr "Đặc tính của Freecell"
+
+#~ msgid "Warn on invalid moves"
+#~ msgstr "Cảnh báo bước đi không hợp lệ"
+
+#~ msgid "Move stacks one by one"
+#~ msgstr "Di chuyển từng quân bài một"
+
+#~ msgid "This session: %d%%"
+#~ msgstr "Lượt này: %d%%"
+
+#~ msgid "won: %d, lost: %d"
+#~ msgstr "thắng: %d, thua: %d"
+
+#~ msgid "Total: %d%%"
+#~ msgstr "Tổng cộng: %d%%"
+
+#~ msgid "Streaks"
+#~ msgstr "Đường sọc"
+
+#~ msgid "wins: %d, losses: %d"
+#~ msgstr "thắng: %d, thua: %d"
+
+#~ msgid "current: %d wins"
+#~ msgstr "hiện thời: thắng %d"
+
+#~ msgid "current: %d losses"
+#~ msgstr "hiện thời: thua %d"
+
+#~ msgid "Not enough lines on the terminal"
+#~ msgstr "Không đủ dòng trên thiết bị cuối"
+
+#~ msgid "What dice to roll again (<RETURN> for none)? "
+#~ msgstr "Súc sắc nào để lăn lại (<RETURN> khi không)?"
+
+#~ msgid "Where do you want to put that? "
+#~ msgstr "Bạn muốn đặt vào đâu?"
+
+#~ msgid "No good! Where do you want to put that? "
+#~ msgstr "Không được! Bạn muốn đặt vào đâu?"
+
+#~ msgid "Rolling for %s"
+#~ msgstr "Lăn cho %s"
+
+#~ msgid "Tali top scores"
+#~ msgstr "Điểm cao nhất của Tali"
+
+#~ msgid "Can't get at score file."
+#~ msgstr "Không thể lấy tại tập tin điểm."
+
+#~ msgid "Hit Return"
+#~ msgstr "Nhấn phím Return"
+
+#~ msgid "obsolete function - delay turned off by default)"
+#~ msgstr "chức năng cũ - sự trễ được tắt theo mặc định)"
+
+#~ msgid "Welcome to the game of Tali"
+#~ msgstr "Chào mừng trò chơi Tali"
+
+#~ msgid "How many wish to play (max of %d)? "
+#~ msgstr "Bao nhiều người muốn chơi (tối đa là %d) ?"
+
+#~ msgid "What is the name of player #%d ? "
+#~ msgstr "Tên người chơi #%d là gì?"
+
+#~ msgid "Boo hoo... I can't play...\n"
+#~ msgstr "Ồ... tôi không chơi được...\n"
+
+#~ msgid "How many computers to play (max of %d) ? "
+#~ msgstr "Bao nhiêu máy tính để chơi (tối đa là %d) ?"
+
+#~ msgid ""
+#~ "Well, why did you run this anyways???\n"
+#~ "\n"
+#~ msgstr ""
+#~ "Nào, tại sao bạn lại muốn chạy cái này?\n"
+#~ "\n"
+
+#~ msgid ""
+#~ "Fantastic!  %.2f!\n"
+#~ "You have reached #%d in the Top Ten.\n"
+#~ "\n"
+#~ "Another game?"
+#~ msgstr ""
+#~ "Tuyệt quá!  %.2f!\n"
+#~ "Bạn đã đạt #%d trong Mười Tốt Nhất.\n"
+#~ "\n"
+#~ "Chơi lượt nữa?"
+
+#~ msgid ""
+#~ "Great!\n"
+#~ "You made it in %.2f.\n"
+#~ "\n"
+#~ "Another game?"
+#~ msgstr ""
+#~ "Tuyệt!\n"
+#~ "Bạn đã làm trong %.2f.\n"
+#~ "\n"
+#~ "Chơi lượt nữa?"
+
+#~ msgid "Mahjongg - Preferences"
+#~ msgstr "Tùy chọn - Mahjongg"
+
+#~ msgid "Select scenario:"
+#~ msgstr "Chọn kịch bản:"
+
+#~ msgid "Are you sure you want to quit Same GNOME?"
+#~ msgstr "Thật sự muốn thoát khỏi Same của Gnome không?"
+
+#~ msgid "Marked: "
+#~ msgstr "Đánh dấu:"
+
+#~ msgid "Bill:%d/%d  System:%d/%d/%d  Level: %d Score:%d"
+#~ msgstr "Bill:%d/%d  Hệ thống:%d/%d/%d  Mức độ: %d Điểm:%d"
+
+#~ msgid "Start at a different level"
+#~ msgstr "Bắt đầu tại mức độ khác"
+
+#~ msgid "Warp to level?"
+#~ msgstr "Muốn nhảy đến mức độ không?"
+
+#~ msgid "Quit Game?"
+#~ msgstr "Thoát khỏi trò chơi?"
+
+#~ msgid "New Game?"
+#~ msgstr "Chơi trò mới?"
+
+#~ msgid "Game paused.  Press Continue to continue."
+#~ msgstr "Trò chơi đã tạm dừng. Nhấn «Tiếp tục» để chơi tiếp"
+
+#~ msgid ""
+#~ "You earned a high score.\n"
+#~ "Enter your name:"
+#~ msgstr ""
+#~ "Bạn đã đạt được điểm cao.\n"
+#~ "Hãy nhập tên bạn:"
+
+#~ msgid "Pause Game"
+#~ msgstr "Tạm dừng chơi"
+
+#~ msgid "Warp To Level"
+#~ msgstr "Nhảy đến mức độ"
+
+#~ msgid "Story"
+#~ msgstr "Chuyện"
+
+#~ msgid "Endgame"
+#~ msgstr "Kết thúc trò chơi"
+
+#~ msgid "Warp to level..."
+#~ msgstr "Nhảy đến mức độ..."
+
+#~ msgid ""
+#~ "Copyright (C) 1994, Psychosoft\n"
+#~ "Computer logos, etc., copyright their respective owners"
+#~ msgstr ""
+#~ "Bản quyền © 1994, Psychosoft\n"
+#~ "Các biểu hình máy tính, nhãn hiệu v.v., là bản quyền của từng tác giả."
+
+#~ msgid ""
+#~ "After Level %d:     \n"
+#~ "Your score: %d"
+#~ msgstr ""
+#~ "Sau mức độ %d:     \n"
+#~ "Điểm của bạn: %d"
+
+#~ msgid "Are you sure you want to quit GNOME xBill?"
+#~ msgstr "Thật sự muốn thoát khỏi XBill của Gnome không?"
+
+#~ msgid "GNOME xBill"
+#~ msgstr "Gnome xBill"
+
+#~ msgid "Gnobots II"
+#~ msgstr "Gnobots II"
+
+#~ msgid "Gnome Robots II"
+#~ msgstr "Gnome Rô-bốt II"
+
+#~ msgid "GnobotsII Preferences"
+#~ msgstr "Tùy thích GnobotsII"
+
+#~ msgid "Gnotravex"
+#~ msgstr "Gnotravex"
+
+#~ msgid "The Same Gnome"
+#~ msgstr "Trò Same Gnome"
+
+#~ msgid "Same Gnome"
+#~ msgstr "Trò Same Gnome"
+
+#~ msgid "Configure Freecell"
+#~ msgstr "Cấu hình Freecell"
+
+#~ msgid "Gnome ataxx game"
+#~ msgstr "Trò chơi Ataxx của Gnome"
+
+#~ msgid "Gnome color lines"
+#~ msgstr "Gnome đường màu"
+
+#~ msgid "View the scores"
+#~ msgstr "Xem điểm số"
+
+#~ msgid "Quit"
+#~ msgstr "Thoát"
+
+#~ msgid "Exit the program"
+#~ msgstr "Ra khỏi chương trình"
+
+#~ msgid "Exit gnect and end the current game?"
+#~ msgstr "Thoát khỏi gnect và kết thúc trò chơi hiện thời không?"
+
+#~ msgid "End the current game?"
+#~ msgstr "Kết thúc trò chơi hiện thời không?"
+
+#~ msgid "GnobotsII"
+#~ msgstr "GnobotsII"
+
+#~ msgid "Gnome Tetris Game"
+#~ msgstr "Trò chơi Tetris của GNOME"
+
+#~ msgid "Tiny"
+#~ msgstr "Nhỏ xíu"
+
+#~ msgid "Biiiig"
+#~ msgstr "Lớn quá"
+
+#~ msgid "Gnome Mines"
+#~ msgstr "Dò mìn Gnome"
+
+#~ msgid "Gnome Klotski"
+#~ msgstr "Gnome Klotski"
+
+#~ msgid "Gnome Tali"
+#~ msgstr "Gnome Tali"
+
+#~ msgid "Really restart this game?"
+#~ msgstr "Thật sự muốn chạy lại lượt chơi này?"
+
+#~ msgid "Really exit GNOME Mahjongg?"
+#~ msgstr "Thật sự muốn thoát khỏi Mahjongg của GNOME không?"
+
+#~ msgid "Gnome Mahjongg program"
+#~ msgstr "Chương trình Mahjongg của Gnome"
+
+#~ msgid "Scenario"
+#~ msgstr "Kịch bản"
+
+#~ msgid "About"
+#~ msgstr "Giới thiệu"
+
+#~ msgid "Ported to GNOME by James Henstridge <james@daa.com.au>"
+#~ msgstr "Được đưa sang Gnome bởi James Henstridge <james@daa.com.au>"
+
+#~ msgid "Exit"
+#~ msgstr "Thoát ra"
+
+#~ msgid "Quit Aisleriot"
+#~ msgstr "Thoát khỏi Aisleriot"
+
+#~ msgid "Quit Freecell"
+#~ msgstr "Thoát khỏi Freecell"
+
+#~ msgid ""
+#~ "Start a new game\n"
+#~ "with the new mapset?"
+#~ msgstr ""
+#~ "Bắt đầu lượt chơi mới\n"
+#~ "với bố trí mới không?"
+
+#~ msgid "Story of xBill"
+#~ msgstr "Chuyện của xBill"
+
+#~ msgid "Game over."
+#~ msgstr "Lượt chơi kết thúc"
+
+#~ msgid "Get statistics on the current game"
+#~ msgstr "Thoát khỏi Gnect và kết thúc lượt chơi ?"
+
+#~ msgid "Restart the game"
+#~ msgstr "Chạy lại trò chơi"
+
+#~ msgid "Redo the undone move"
+#~ msgstr "Làm lại bước đi vừa xong"
+
+#~ msgid "Try a new game"
+#~ msgstr "Bắt đầu lượt chơi mới"
+
+#~ msgid "_Rules"
+#~ msgstr "Thước"
+
+#~ msgid "Card _Deck"
+#~ msgstr "Quân bài sau:"
+
+#~ msgid "Lines"
+#~ msgstr "Dòng: "
+
+#~ msgid "Move _Left"
+#~ msgstr "Đi sang trái"
+
+#~ msgid "Move _Right"
+#~ msgstr "Đi sang phải"
+
+#~ msgid "Key to use for motion left"
+#~ msgstr "Nhấn phím để di chuyển trái."
+
+#~ msgid "Key to use for motion right"
+#~ msgstr "Nhấn phím để di chuyển phải."
+
+#~ msgid "Down"
+#~ msgstr "_Xuống"
+
+#~ msgid "Right"
+#~ msgstr "_Phải"
+
+#~ msgid "A Klotski clone"
+#~ msgstr "Trò chơi Klotski"

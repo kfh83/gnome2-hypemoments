@@ -1,0 +1,1148 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>AccessibleText Interface</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="AT-SPI C Bindings Reference Manual">
+<link rel="up" href="spi-component.html" title="Subinterface Methods">
+<link rel="prev" href="at-spi-cspi-AccessibleTable-Interface.html" title="AccessibleTable Interface">
+<link rel="next" href="at-spi-cspi-AccessibleValue-Interface.html" title="AccessibleValue Interface">
+<meta name="generator" content="GTK-Doc V1.4 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="spi-main.html" title="SPI Main Event Loop and Registry">
+<link rel="chapter" href="spi-application.html" title="AccessibleApplication Methods">
+<link rel="chapter" href="spi-accessible.html" title="Basic Accessible Object Methods and Interface Query">
+<link rel="chapter" href="spi-component.html" title="Subinterface Methods">
+<link rel="chapter" href="ch05.html" title="Auxiliary Types">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="at-spi-cspi-AccessibleTable-Interface.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="spi-component.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">AT-SPI C Bindings Reference Manual</th>
+<td><a accesskey="n" href="at-spi-cspi-AccessibleValue-Interface.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="at-spi-cspi-AccessibleText-Interface"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">AccessibleText Interface</span></h2>
+<p>AccessibleText Interface &#8212; </p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+enum        <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleTextBoundaryType">AccessibleTextBoundaryType</a>;
+enum        <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleTextClipType">AccessibleTextClipType</a>;
+void        <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleText-ref">AccessibleText_ref</a>              (AccessibleText *obj);
+void        <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleText-unref">AccessibleText_unref</a>            (AccessibleText *obj);
+SPIBoolean  <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleText-addSelection">AccessibleText_addSelection</a>     (AccessibleText *obj,
+                                             long int startOffset,
+                                             long int endOffset);
+char*       <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleText-getAttributes">AccessibleText_getAttributes</a>    (AccessibleText *obj,
+                                             long int offset,
+                                             long int *startOffset,
+                                             long int *endOffset);
+AccessibleTextRange** <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleText-getBoundedRanges">AccessibleText_getBoundedRanges</a>
+                                            (AccessibleText *obj,
+                                             long int x,
+                                             long int y,
+                                             long int width,
+                                             long int height,
+                                             <a href="at-spi-cspi-AccessibleComponent-Interface.html#AccessibleCoordType">AccessibleCoordType</a> type,
+                                             <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleTextClipType">AccessibleTextClipType</a> clipTypeX,
+                                             <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleTextClipType">AccessibleTextClipType</a> clipTypeY);
+long        <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleText-getCaretOffset">AccessibleText_getCaretOffset</a>   (AccessibleText *obj);
+long        <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleText-getCharacterCount">AccessibleText_getCharacterCount</a>
+                                            (AccessibleText *obj);
+void        <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleText-getCharacterExtents">AccessibleText_getCharacterExtents</a>
+                                            (AccessibleText *obj,
+                                             long int offset,
+                                             long int *x,
+                                             long int *y,
+                                             long int *width,
+                                             long int *height,
+                                             <a href="at-spi-cspi-AccessibleComponent-Interface.html#AccessibleCoordType">AccessibleCoordType</a> type);
+long        <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleText-getNSelections">AccessibleText_getNSelections</a>   (AccessibleText *obj);
+long        <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleText-getOffsetAtPoint">AccessibleText_getOffsetAtPoint</a> (AccessibleText *obj,
+                                             long int x,
+                                             long int y,
+                                             <a href="at-spi-cspi-AccessibleComponent-Interface.html#AccessibleCoordType">AccessibleCoordType</a> type);
+void        <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleText-getRangeExtents">AccessibleText_getRangeExtents</a>  (AccessibleText *obj,
+                                             long int startOffset,
+                                             long int endOffset,
+                                             long int *x,
+                                             long int *y,
+                                             long int *width,
+                                             long int *height,
+                                             <a href="at-spi-cspi-AccessibleComponent-Interface.html#AccessibleCoordType">AccessibleCoordType</a> type);
+void        <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleText-getSelection">AccessibleText_getSelection</a>     (AccessibleText *obj,
+                                             long int selectionNum,
+                                             long int *startOffset,
+                                             long int *endOffset);
+char*       <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleText-getText">AccessibleText_getText</a>          (AccessibleText *obj,
+                                             long int startOffset,
+                                             long int endOffset);
+char*       <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleText-getTextBeforeOffset">AccessibleText_getTextBeforeOffset</a>
+                                            (AccessibleText *obj,
+                                             long int offset,
+                                             <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleTextBoundaryType">AccessibleTextBoundaryType</a> type,
+                                             long int *startOffset,
+                                             long int *endOffset);
+char*       <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleText-getTextAfterOffset">AccessibleText_getTextAfterOffset</a>
+                                            (AccessibleText *obj,
+                                             long int offset,
+                                             <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleTextBoundaryType">AccessibleTextBoundaryType</a> type,
+                                             long int *startOffset,
+                                             long int *endOffset);
+char*       <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleText-getTextAtOffset">AccessibleText_getTextAtOffset</a>  (AccessibleText *obj,
+                                             long int offset,
+                                             <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleTextBoundaryType">AccessibleTextBoundaryType</a> type,
+                                             long int *startOffset,
+                                             long int *endOffset);
+SPIBoolean  <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleText-removeSelection">AccessibleText_removeSelection</a>  (AccessibleText *obj,
+                                             long int selectionNum);
+SPIBoolean  <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleText-setCaretOffset">AccessibleText_setCaretOffset</a>   (AccessibleText *obj,
+                                             long int newOffset);
+SPIBoolean  <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleText-setSelection">AccessibleText_setSelection</a>     (AccessibleText *obj,
+                                             long int selectionNum,
+                                             long int startOffset,
+                                             long int endOffset);
+void        <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleTextRange-freeRanges">AccessibleTextRange_freeRanges</a>  (AccessibleTextRange **ranges);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2573159"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2573169"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2573174"></a><h3>
+<a name="AccessibleTextBoundaryType"></a>enum AccessibleTextBoundaryType</h3>
+<a class="indexterm" name="id2573186"></a><pre class="programlisting">typedef enum
+{
+  SPI_TEXT_BOUNDARY_CHAR,
+  SPI_TEXT_BOUNDARY_CURSOR_POS,
+  SPI_TEXT_BOUNDARY_WORD_START,
+  SPI_TEXT_BOUNDARY_WORD_END,
+  SPI_TEXT_BOUNDARY_SENTENCE_START,
+  SPI_TEXT_BOUNDARY_SENTENCE_END,
+  SPI_TEXT_BOUNDARY_LINE_START,
+  SPI_TEXT_BOUNDARY_LINE_END,
+  SPI_TEXT_BOUNDARY_ATTRIBUTE_RANGE
+} AccessibleTextBoundaryType;
+</pre>
+<p>
+Text boundary types used for specifying boundaries for regions of text</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2573211"></a><h3>
+<a name="AccessibleTextClipType"></a>enum AccessibleTextClipType</h3>
+<a class="indexterm" name="id2573222"></a><pre class="programlisting">typedef enum
+{
+  SPI_TEXT_CLIP_NONE,
+  SPI_TEXT_CLIP_MIN,
+  SPI_TEXT_CLIP_MAX,
+  SPI_TEXT_CLIP_BOTH
+} AccessibleTextClipType;
+</pre>
+<p>
+Describes the type of clipping required.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_TEXT_CLIP_NONE</code></span></td>
+<td> No clipping to be done
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_TEXT_CLIP_MIN</code></span></td>
+<td> Text clipped by min coordinate is omitted
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_TEXT_CLIP_MAX</code></span></td>
+<td> Text clipped by max coordinate is omitted
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SPI_TEXT_CLIP_BOTH</code></span></td>
+<td> Only text fully within mix/max bound is retained
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2573308"></a><h3>
+<a name="AccessibleText-ref"></a>AccessibleText_ref ()</h3>
+<a class="indexterm" name="id2573319"></a><pre class="programlisting">void        AccessibleText_ref              (AccessibleText *obj);</pre>
+<p>
+Increment the reference count for an <span class="type">AccessibleText</span> object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleText</span> object on which to operate.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2573386"></a><h3>
+<a name="AccessibleText-unref"></a>AccessibleText_unref ()</h3>
+<a class="indexterm" name="id2573397"></a><pre class="programlisting">void        AccessibleText_unref            (AccessibleText *obj);</pre>
+<p>
+Decrement the reference count for an <span class="type">AccessibleText</span> object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <a href="at-spi-cspi-Accessible-Objects.html#Accessible"><span class="type">Accessible</span></a> object on which to operate.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2573464"></a><h3>
+<a name="AccessibleText-addSelection"></a>AccessibleText_addSelection ()</h3>
+<a class="indexterm" name="id2573476"></a><pre class="programlisting">SPIBoolean  AccessibleText_addSelection     (AccessibleText *obj,
+                                             long int startOffset,
+                                             long int endOffset);</pre>
+<p>
+Select some text (add a text selection) in an <span class="type">AccessibleText</span> object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleText</span> object on which to operate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>startOffset</code></em>&#160;:</span></td>
+<td> the starting offset of the desired new selection.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>endOffset</code></em>&#160;:</span></td>
+<td> the offset of the first character after the new selection.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <span class="type">TRUE</span> if successful, <span class="type">FALSE</span> otherwise.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2573614"></a><h3>
+<a name="AccessibleText-getAttributes"></a>AccessibleText_getAttributes ()</h3>
+<a class="indexterm" name="id2573625"></a><pre class="programlisting">char*       AccessibleText_getAttributes    (AccessibleText *obj,
+                                             long int offset,
+                                             long int *startOffset,
+                                             long int *endOffset);</pre>
+<p>
+Get the attributes applied to a range of text from an <span class="type">AccessibleText</span>
+         object, and the bounds of the range.
+         The text attributes correspond to CSS attributes where possible,
+         keys and values are delimited from one another via ":", and
+         the delimiter between key/value pairs is ";". Thus 
+         "font-size:10;foreground-color:0,0,0" would be a valid
+         return string.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleText</span> object to query.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>offset</code></em>&#160;:</span></td>
+<td> a long integer indicating the offset from which the attribute
+       search is based.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>startOffset</code></em>&#160;:</span></td>
+<td> a <span class="type">long</span> indicating the start of the desired text range.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>endOffset</code></em>&#160;:</span></td>
+<td> a <span class="type">long</span> indicating the first character past the desired range.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a text string describing the attributes occurring within the
+         attribute run containing <em class="parameter"><code>offset</code></em>, encoded as UTF-8.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2573800"></a><h3>
+<a name="AccessibleText-getBoundedRanges"></a>AccessibleText_getBoundedRanges ()</h3>
+<a class="indexterm" name="id2573810"></a><pre class="programlisting">AccessibleTextRange** AccessibleText_getBoundedRanges
+                                            (AccessibleText *obj,
+                                             long int x,
+                                             long int y,
+                                             long int width,
+                                             long int height,
+                                             <a href="at-spi-cspi-AccessibleComponent-Interface.html#AccessibleCoordType">AccessibleCoordType</a> type,
+                                             <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleTextClipType">AccessibleTextClipType</a> clipTypeX,
+                                             <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleTextClipType">AccessibleTextClipType</a> clipTypeY);</pre>
+<p>
+Get the ranges of text from an <span class="type">AccessibleText</span> object which lie within the
+         bounds defined by (<em class="parameter"><code>x</code></em>, <em class="parameter"><code>y</code></em>) and (<em class="parameter"><code>x</code></em>+<em class="parameter"><code>width</code></em>, <em class="parameter"><code>y</code></em>+<em class="parameter"><code>height</code></em>).</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleText</span> object on which to operate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>x</code></em>&#160;:</span></td>
+<td> the 'starting' x coordinate of the bounding box.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>y</code></em>&#160;:</span></td>
+<td> the 'starting' y coordinate of the bounding box.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>width</code></em>&#160;:</span></td>
+<td> the x extent of the bounding box.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>height</code></em>&#160;:</span></td>
+<td> the y extent of the bounding box.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>type</code></em>&#160;:</span></td>
+<td> an <a href="at-spi-cspi-AccessibleComponent-Interface.html#AccessibleCoordType"><span class="type">AccessibleCoordType</span></a> indicating the coordinate system to use
+       for the returned values.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>clipTypeX</code></em>&#160;:</span></td>
+<td> an <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleTextClipType"><span class="type">AccessibleTextClipType</span></a> indicating how to treat characters that
+       intersect the bounding box's x extents.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>clipTypeY</code></em>&#160;:</span></td>
+<td> an <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleTextClipType"><span class="type">AccessibleTextClipType</span></a> indicating how to treat characters that
+       intersect the bounding box's y extents.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a null-terminated list of pointers to AccessibleTextRange structs 
+         detailing the bounded text.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2574109"></a><h3>
+<a name="AccessibleText-getCaretOffset"></a>AccessibleText_getCaretOffset ()</h3>
+<a class="indexterm" name="id2574121"></a><pre class="programlisting">long        AccessibleText_getCaretOffset   (AccessibleText *obj);</pre>
+<p>
+Get the current offset of the text caret in an <span class="type">AccessibleText</span> object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleText</span> object to query.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a long integer indicating the current position of the text caret.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2574200"></a><h3>
+<a name="AccessibleText-getCharacterCount"></a>AccessibleText_getCharacterCount ()</h3>
+<a class="indexterm" name="id2574211"></a><pre class="programlisting">long        AccessibleText_getCharacterCount
+                                            (AccessibleText *obj);</pre>
+<p>
+Get the character count of an <span class="type">AccessibleText</span> object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleText</span> object to query.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a long integer indicating the total number of
+             characters in the <span class="type">AccessibleText</span> object.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2574299"></a><h3>
+<a name="AccessibleText-getCharacterExtents"></a>AccessibleText_getCharacterExtents ()</h3>
+<a class="indexterm" name="id2574311"></a><pre class="programlisting">void        AccessibleText_getCharacterExtents
+                                            (AccessibleText *obj,
+                                             long int offset,
+                                             long int *x,
+                                             long int *y,
+                                             long int *width,
+                                             long int *height,
+                                             <a href="at-spi-cspi-AccessibleComponent-Interface.html#AccessibleCoordType">AccessibleCoordType</a> type);</pre>
+<p>
+Get the bounding box containing the glyph representing
+       the character at a particular text offset.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleText</span> object on which to operate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>offset</code></em>&#160;:</span></td>
+<td> an integer indicating the offset of the text character for
+       whom boundary information is requested.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>x</code></em>&#160;:</span></td>
+<td> a pointer to a long integer into which the nominal x coordinate
+    of the corresponding glyph will be returned.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>y</code></em>&#160;:</span></td>
+<td>a pointer to a long integer into which the nominal y coordinate
+    of the corresponding glyph will be returned.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>width</code></em>&#160;:</span></td>
+<td>a pointer to a long integer into which the width
+    of the corresponding glyph will be returned.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>height</code></em>&#160;:</span></td>
+<td> a pointer to a long integer into which the height
+    of the corresponding glyph will be returned.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>type</code></em>&#160;:</span></td>
+<td> an <a href="at-spi-cspi-AccessibleComponent-Interface.html#AccessibleCoordType"><span class="type">AccessibleCoordType</span></a> indicating the coordinate system to use
+       for the returned values.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2574518"></a><h3>
+<a name="AccessibleText-getNSelections"></a>AccessibleText_getNSelections ()</h3>
+<a class="indexterm" name="id2574529"></a><pre class="programlisting">long        AccessibleText_getNSelections   (AccessibleText *obj);</pre>
+<p>
+Get the number of active non-contiguous selections for an
+         <span class="type">AccessibleText</span> object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleText</span> object on which to operate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a long integer indicating the current
+         number of non-contiguous text selections active
+         within an <span class="type">AccessibleText</span> object.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2574618"></a><h3>
+<a name="AccessibleText-getOffsetAtPoint"></a>AccessibleText_getOffsetAtPoint ()</h3>
+<a class="indexterm" name="id2574629"></a><pre class="programlisting">long        AccessibleText_getOffsetAtPoint (AccessibleText *obj,
+                                             long int x,
+                                             long int y,
+                                             <a href="at-spi-cspi-AccessibleComponent-Interface.html#AccessibleCoordType">AccessibleCoordType</a> type);</pre>
+<p>
+Get the bounding box for a glyph at a certain <span class="type">AccessibleText</span> offset.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleText</span> object on which to operate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>x</code></em>&#160;:</span></td>
+<td> the x coordinate of the point to be queried.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>y</code></em>&#160;:</span></td>
+<td> the y coordinate of the point to be queried.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>type</code></em>&#160;:</span></td>
+<td> an <a href="at-spi-cspi-AccessibleComponent-Interface.html#AccessibleCoordType"><span class="type">AccessibleCoordType</span></a> indicating the coordinate system in which
+      the values should be returned.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the offset (as a long integer) at the point (<em class="parameter"><code>x</code></em>, <em class="parameter"><code>y</code></em>)
+      in the specified coordinate system.
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2574795"></a><h3>
+<a name="AccessibleText-getRangeExtents"></a>AccessibleText_getRangeExtents ()</h3>
+<a class="indexterm" name="id2574806"></a><pre class="programlisting">void        AccessibleText_getRangeExtents  (AccessibleText *obj,
+                                             long int startOffset,
+                                             long int endOffset,
+                                             long int *x,
+                                             long int *y,
+                                             long int *width,
+                                             long int *height,
+                                             <a href="at-spi-cspi-AccessibleComponent-Interface.html#AccessibleCoordType">AccessibleCoordType</a> type);</pre>
+<p>
+Get the bounding box for text within a range in an  <span class="type">AccessibleText</span> object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleText</span> object on which to operate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>startOffset</code></em>&#160;:</span></td>
+<td> an integer indicating the offset of the first text character for
+       whom boundary information is requested.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>endOffset</code></em>&#160;:</span></td>
+<td> an integer indicating the offset of the text character 
+       after the last character for whom boundary information is requested.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>x</code></em>&#160;:</span></td>
+<td> a pointer to a long integer into which the nominal x coordinate
+    of the corresponding bounding box will be returned.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>y</code></em>&#160;:</span></td>
+<td>a pointer to a long integer into which the nominal y coordinate
+    of the corresponding bounding box will be returned.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>width</code></em>&#160;:</span></td>
+<td>a pointer to a long integer into which the width
+    of the corresponding bounding box will be returned.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>height</code></em>&#160;:</span></td>
+<td> a pointer to a long integer into which the height
+    of the corresponding bounding box will be returned.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>type</code></em>&#160;:</span></td>
+<td> an <a href="at-spi-cspi-AccessibleComponent-Interface.html#AccessibleCoordType"><span class="type">AccessibleCoordType</span></a> indicating the coordinate system to use
+       for the returned values.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2575044"></a><h3>
+<a name="AccessibleText-getSelection"></a>AccessibleText_getSelection ()</h3>
+<a class="indexterm" name="id2575056"></a><pre class="programlisting">void        AccessibleText_getSelection     (AccessibleText *obj,
+                                             long int selectionNum,
+                                             long int *startOffset,
+                                             long int *endOffset);</pre>
+<p>
+Get the bounds of the <em class="parameter"><code>selectionNum</code></em>-th active text selection for an
+        <span class="type">AccessibleText</span> object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleText</span> object on which to operate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>selectionNum</code></em>&#160;:</span></td>
+<td> an integer indicating which selection to query.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>startOffset</code></em>&#160;:</span></td>
+<td> a pointer to a long integer into which the start offset
+          of the selection will be returned.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>endOffset</code></em>&#160;:</span></td>
+<td> a pointer to a long integer into which the start offset
+          of the selection will be returned.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2575198"></a><h3>
+<a name="AccessibleText-getText"></a>AccessibleText_getText ()</h3>
+<a class="indexterm" name="id2575209"></a><pre class="programlisting">char*       AccessibleText_getText          (AccessibleText *obj,
+                                             long int startOffset,
+                                             long int endOffset);</pre>
+<p>
+Get a range of text from an <span class="type">AccessibleText</span> object.  The number of bytes
+         in the returned string may exceed endOffset-startOffset, since
+         UTF-8 is a variable-width encoding.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleText</span> object to query.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>startOffset</code></em>&#160;:</span></td>
+<td> a <span class="type">long</span> indicating the start of the desired text range.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>endOffset</code></em>&#160;:</span></td>
+<td> a <span class="type">long</span> indicating the first character past the desired range.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a text string containing characters from <em class="parameter"><code>startOffset</code></em>
+         to <em class="parameter"><code>endOffset</code></em>-1, inclusive, encoded as UTF-8.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2575362"></a><h3>
+<a name="AccessibleText-getTextBeforeOffset"></a>AccessibleText_getTextBeforeOffset ()</h3>
+<a class="indexterm" name="id2575374"></a><pre class="programlisting">char*       AccessibleText_getTextBeforeOffset
+                                            (AccessibleText *obj,
+                                             long int offset,
+                                             <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleTextBoundaryType">AccessibleTextBoundaryType</a> type,
+                                             long int *startOffset,
+                                             long int *endOffset);</pre>
+<p>
+Get delimited text from an <span class="type">AccessibleText</span> object which precedes a given
+         text offset.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleText</span> object on which to operate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>offset</code></em>&#160;:</span></td>
+<td> a long integer indicating the offset from which the delimiter
+       search is based.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>type</code></em>&#160;:</span></td>
+<td> an <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleTextBoundaryType"><span class="type">AccessibleTextBoundaryType</span></a> indicating whether the desired
+      text string is a word, sentence, line, or attribute run.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>startOffset</code></em>&#160;:</span></td>
+<td> a pointer to a long integer which is assigned the
+      starting offset of the returned string, relative to the
+      original <span class="type">AccessibleText</span>.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>endOffset</code></em>&#160;:</span></td>
+<td> a pointer to a long integer which is assigned the
+      ending offset of the returned string, relative to the original
+      <span class="type">AccessibleText</span>.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a UTF-8 string representing the delimited text, both of whose
+         delimiting boundaries are before the current offset, or
+         an empty string if no such text exists.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2575574"></a><h3>
+<a name="AccessibleText-getTextAfterOffset"></a>AccessibleText_getTextAfterOffset ()</h3>
+<a class="indexterm" name="id2575587"></a><pre class="programlisting">char*       AccessibleText_getTextAfterOffset
+                                            (AccessibleText *obj,
+                                             long int offset,
+                                             <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleTextBoundaryType">AccessibleTextBoundaryType</a> type,
+                                             long int *startOffset,
+                                             long int *endOffset);</pre>
+<p>
+Get delimited text from an <span class="type">AccessibleText</span> object which follows a given
+         text offset.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleText</span> object on which to operate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>offset</code></em>&#160;:</span></td>
+<td> a long integer indicating the offset from which the delimiter
+       search is based.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>type</code></em>&#160;:</span></td>
+<td> an <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleTextBoundaryType"><span class="type">AccessibleTextBoundaryType</span></a> indicating whether the desired
+      text string is a word, sentence, line, or attribute run.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>startOffset</code></em>&#160;:</span></td>
+<td> a pointer to a long integer which is assigned the
+      starting offset of the returned string, relative to the
+      original <span class="type">AccessibleText</span>.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>endOffset</code></em>&#160;:</span></td>
+<td> a pointer to a long integer which is assigned the
+      ending offset of the returned string, relative to the original
+      <span class="type">AccessibleText</span>.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a UTF-8 string representing the delimited text, both of whose
+         delimiting boundaries are after or inclusive of the current
+         offset, or an empty string if no such text exists.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2575787"></a><h3>
+<a name="AccessibleText-getTextAtOffset"></a>AccessibleText_getTextAtOffset ()</h3>
+<a class="indexterm" name="id2575798"></a><pre class="programlisting">char*       AccessibleText_getTextAtOffset  (AccessibleText *obj,
+                                             long int offset,
+                                             <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleTextBoundaryType">AccessibleTextBoundaryType</a> type,
+                                             long int *startOffset,
+                                             long int *endOffset);</pre>
+<p>
+Get delimited text from an <span class="type">AccessibleText</span> object which includes a given
+         text offset.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleText</span> object on which to operate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>offset</code></em>&#160;:</span></td>
+<td> a long integer indicating the offset from which the delimiter
+       search is based.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>type</code></em>&#160;:</span></td>
+<td> an <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleTextBoundaryType"><span class="type">AccessibleTextBoundaryType</span></a> indicating whether the desired
+      text string is a word, sentence, line, or attribute run.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>startOffset</code></em>&#160;:</span></td>
+<td> a pointer to a long integer which is assigned the
+      starting offset of the returned string, relative to the
+      original <span class="type">AccessibleText</span>.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>endOffset</code></em>&#160;:</span></td>
+<td> a pointer to a long integer which is assigned the
+      ending offset of the returned string, relative to the original
+      <span class="type">AccessibleText</span>.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a UTF-8 string representing the delimited text, whose
+         delimiting boundaries bracket the current offset, or
+         an empty string if no such text exists.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2575999"></a><h3>
+<a name="AccessibleText-removeSelection"></a>AccessibleText_removeSelection ()</h3>
+<a class="indexterm" name="id2576010"></a><pre class="programlisting">SPIBoolean  AccessibleText_removeSelection  (AccessibleText *obj,
+                                             long int selectionNum);</pre>
+<p>
+De-select a text selection.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleText</span> object on which to operate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>selectionNum</code></em>&#160;:</span></td>
+<td> an integer indicating which (possibly of several)
+        text selection to remove.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <span class="type">TRUE</span> if successful, <span class="type">FALSE</span> otherwise.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2576118"></a><h3>
+<a name="AccessibleText-setCaretOffset"></a>AccessibleText_setCaretOffset ()</h3>
+<a class="indexterm" name="id2576130"></a><pre class="programlisting">SPIBoolean  AccessibleText_setCaretOffset   (AccessibleText *obj,
+                                             long int newOffset);</pre>
+<p>
+Set the text caret position for an <span class="type">AccessibleText</span> object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleText</span> object on which to operate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>newOffset</code></em>&#160;:</span></td>
+<td> the offset to which the text caret is to be moved.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <span class="type">TRUE</span> if successful, <span class="type">FALSE</span> otherwise.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2576246"></a><h3>
+<a name="AccessibleText-setSelection"></a>AccessibleText_setSelection ()</h3>
+<a class="indexterm" name="id2576258"></a><pre class="programlisting">SPIBoolean  AccessibleText_setSelection     (AccessibleText *obj,
+                                             long int selectionNum,
+                                             long int startOffset,
+                                             long int endOffset);</pre>
+<p>
+Change the bounds of an existing <span class="type">AccessibleText</span> text selection.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleText</span> object on which to operate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>selectionNum</code></em>&#160;:</span></td>
+<td> a zero-offset index indicating which text selection to modify.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>startOffset</code></em>&#160;:</span></td>
+<td> a long int, the new starting offset for the selection.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>endOffset</code></em>&#160;:</span></td>
+<td> a long int, the desired new offset of the first character
+            after the selection.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <span class="type">TRUE</span> if successful, <span class="type">FALSE</span> otherwise.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2576420"></a><h3>
+<a name="AccessibleTextRange-freeRanges"></a>AccessibleTextRange_freeRanges ()</h3>
+<a class="indexterm" name="id2576430"></a><pre class="programlisting">void        AccessibleTextRange_freeRanges  (AccessibleTextRange **ranges);</pre>
+<p>
+Free the memory used by a list of AccessibleTextRange structs.
+The argument passed in should be an array of pointers 
+AccessibleTextRange structs.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>ranges</code></em>&#160;:</span></td>
+<td> a pointer to an array of AccessibleTextRange structs.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="at-spi-cspi-AccessibleTable-Interface.html"><b>&lt;&lt;&#160;AccessibleTable Interface</b></a></td>
+<td align="right"><a accesskey="n" href="at-spi-cspi-AccessibleValue-Interface.html"><b>AccessibleValue Interface&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

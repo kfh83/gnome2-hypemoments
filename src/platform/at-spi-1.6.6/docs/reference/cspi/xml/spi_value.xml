@@ -1,0 +1,137 @@
+<refentry id="at-spi-cspi-AccessibleValue-Interface">
+<refmeta>
+<refentrytitle>AccessibleValue Interface</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>AT-SPI-CSPI Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>AccessibleValue Interface</refname><refpurpose></refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+<link linkend="void">void</link>        <link linkend="AccessibleValue-ref">AccessibleValue_ref</link>             (<link linkend="AccessibleValue">AccessibleValue</link> *obj);
+<link linkend="void">void</link>        <link linkend="AccessibleValue-unref">AccessibleValue_unref</link>           (<link linkend="AccessibleValue">AccessibleValue</link> *obj);
+<link linkend="double">double</link>      <link linkend="AccessibleValue-getCurrentValue">AccessibleValue_getCurrentValue</link> (<link linkend="AccessibleValue">AccessibleValue</link> *obj);
+<link linkend="double">double</link>      <link linkend="AccessibleValue-getMaximumValue">AccessibleValue_getMaximumValue</link> (<link linkend="AccessibleValue">AccessibleValue</link> *obj);
+<link linkend="double">double</link>      <link linkend="AccessibleValue-getMinimumValue">AccessibleValue_getMinimumValue</link> (<link linkend="AccessibleValue">AccessibleValue</link> *obj);
+<link linkend="SPIBoolean">SPIBoolean</link>  <link linkend="AccessibleValue-setCurrentValue">AccessibleValue_setCurrentValue</link> (<link linkend="AccessibleValue">AccessibleValue</link> *obj,
+                                             <link linkend="double">double</link> newValue);
+</synopsis>
+</refsynopsisdiv>
+
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+
+</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="AccessibleValue-ref"/>AccessibleValue_ref ()</title>
+<indexterm><primary>AccessibleValue_ref</primary></indexterm><programlisting><link linkend="void">void</link>        AccessibleValue_ref             (<link linkend="AccessibleValue">AccessibleValue</link> *obj);</programlisting>
+<para>
+Increment the reference count for an <link linkend="AccessibleValue"><type>AccessibleValue</type></link> object.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>obj</parameter>&nbsp;:</term>
+<listitem><simpara> a pointer to the <link linkend="AccessibleValue"><type>AccessibleValue</type></link> implementor on which to operate.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="AccessibleValue-unref"/>AccessibleValue_unref ()</title>
+<indexterm><primary>AccessibleValue_unref</primary></indexterm><programlisting><link linkend="void">void</link>        AccessibleValue_unref           (<link linkend="AccessibleValue">AccessibleValue</link> *obj);</programlisting>
+<para>
+Decrement the reference count for an <link linkend="AccessibleValue"><type>AccessibleValue</type></link> object.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>obj</parameter>&nbsp;:</term>
+<listitem><simpara> a pointer to the <link linkend="AccessibleValue"><type>AccessibleValue</type></link> implementor on which to operate. 
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="AccessibleValue-getCurrentValue"/>AccessibleValue_getCurrentValue ()</title>
+<indexterm><primary>AccessibleValue_getCurrentValue</primary></indexterm><programlisting><link linkend="double">double</link>      AccessibleValue_getCurrentValue (<link linkend="AccessibleValue">AccessibleValue</link> *obj);</programlisting>
+<para>
+Get the current value for an <link linkend="AccessibleValue"><type>AccessibleValue</type></link>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>obj</parameter>&nbsp;:</term>
+<listitem><simpara> a pointer to the <link linkend="AccessibleValue"><type>AccessibleValue</type></link> implementor on which to operate. 
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the current value for this object.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="AccessibleValue-getMaximumValue"/>AccessibleValue_getMaximumValue ()</title>
+<indexterm><primary>AccessibleValue_getMaximumValue</primary></indexterm><programlisting><link linkend="double">double</link>      AccessibleValue_getMaximumValue (<link linkend="AccessibleValue">AccessibleValue</link> *obj);</programlisting>
+<para>
+Get the maximum allowed value for an <link linkend="AccessibleValue"><type>AccessibleValue</type></link>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>obj</parameter>&nbsp;:</term>
+<listitem><simpara> a pointer to the <link linkend="AccessibleValue"><type>AccessibleValue</type></link> implementor on which to operate. 
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the maximum allowed value for this object.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="AccessibleValue-getMinimumValue"/>AccessibleValue_getMinimumValue ()</title>
+<indexterm><primary>AccessibleValue_getMinimumValue</primary></indexterm><programlisting><link linkend="double">double</link>      AccessibleValue_getMinimumValue (<link linkend="AccessibleValue">AccessibleValue</link> *obj);</programlisting>
+<para>
+Get the minimum allowed value for an <link linkend="AccessibleValue"><type>AccessibleValue</type></link>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>obj</parameter>&nbsp;:</term>
+<listitem><simpara> a pointer to the <link linkend="AccessibleValue"><type>AccessibleValue</type></link> implementor on which to operate. 
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the minimum allowed value for this object.
+
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="AccessibleValue-setCurrentValue"/>AccessibleValue_setCurrentValue ()</title>
+<indexterm><primary>AccessibleValue_setCurrentValue</primary></indexterm><programlisting><link linkend="SPIBoolean">SPIBoolean</link>  AccessibleValue_setCurrentValue (<link linkend="AccessibleValue">AccessibleValue</link> *obj,
+                                             <link linkend="double">double</link> newValue);</programlisting>
+<para>
+Set the current value of an <link linkend="AccessibleValue"><type>AccessibleValue</type></link>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>obj</parameter>&nbsp;:</term>
+<listitem><simpara> a pointer to the <link linkend="AccessibleValue"><type>AccessibleValue</type></link> implementor on which to operate.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>newValue</parameter>&nbsp;:</term>
+<listitem><simpara> a <link linkend="float"><type>float</type></link> value which is the desired new value of the object.
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> <link linkend="TRUE:CAPS"><type>TRUE</type></link> if the value could be assigned the specified value,
+         <link linkend="FALSE:CAPS"><type>FALSE</type></link> otherwise.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+
+
+
+</refentry>

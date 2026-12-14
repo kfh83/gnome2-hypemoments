@@ -1,0 +1,189 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>GStreamer</title><meta name="generator" content="DocBook XSL Stylesheets V1.68.1"><link rel="start" href="index.html" title="GStreamer 0.8 Core Reference Manual"><link rel="up" href="gstreamer.html" title="GStreamer Core Library"><link rel="prev" href="gstreamer.html" title="GStreamer Core Library"><link rel="next" href="GstBin.html" title="GstBin"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="gstreamer.html" title="GStreamer Core Library"><link rel="chapter" href="gstreamer-support.html" title="GStreamer Core Support"><link rel="chapter" href="gstreamer-compat.html" title="GStreamer Core Compatibility"><link rel="chapter" href="gstreamer-hierarchy.html" title="Object Hierarchy"><link rel="index" href="api-index.html" title="API Index"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="gstreamer.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="gstreamer.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">GStreamer 0.8 Core Reference Manual</th><td><a accesskey="n" href="GstBin.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="gstreamer-Gst"></a><div class="titlepage"></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">GStreamer</span></h2><p>GStreamer &#8212; Media library supporting arbitrary formats and filter graphs.</p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+#include &lt;gst/gst.h&gt;
+
+
+void        <a href="gstreamer-Gst.html#gst-init">gst_init</a>                        (int *argc,
+                                             char **argv[]);
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="gstreamer-Gst.html#gst-init-check">gst_init_check</a>                  (int *argc,
+                                             char **argv[]);
+void        <a href="gstreamer-Gst.html#gst-init-with-popt-table">gst_init_with_popt_table</a>        (int *argc,
+                                             char **argv[],
+                                             const GstPoptOption *popt_options);
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="gstreamer-Gst.html#gst-init-check-with-popt-table">gst_init_check_with_popt_table</a>  (int *argc,
+                                             char **argv[],
+                                             const GstPoptOption *popt_options);
+const GstPoptOption* <a href="gstreamer-Gst.html#gst-init-get-popt-table">gst_init_get_popt_table</a>
+                                            (void);
+void        <a href="gstreamer-Gst.html#gst-use-threads">gst_use_threads</a>                 (<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> use_threads);
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="gstreamer-Gst.html#gst-has-threads">gst_has_threads</a>                 (void);
+void        <a href="gstreamer-Gst.html#gst-main">gst_main</a>                        (void);
+void        <a href="gstreamer-Gst.html#gst-main-quit">gst_main_quit</a>                   (void);
+
+</pre></div><div class="refsect1" lang="en"><a name="id2524266"></a><h2>Description</h2><p>
+GStreamer is a framework for constructing graphs of various filters
+(termed elements here) that will handle streaming media.  Any discreet
+(packetizable) media type is supported, with provisions for automatically
+determining source type.  Formatting/framing information is provided with
+a powerful negotiation framework.  Plugins are heavily used to provide for
+all elements, allowing one to construct plugins outside of the GST
+library, even released binary-only if license require (please don't).
+</p><p>
+GStreamer borrows heavily from both the <a href="http://www.cse.ogi.edu/sysl/" target="_top">OGI media pipeline</a> and
+Microsoft's DirectShow, hopefully taking the best of both and leaving the
+cruft behind.  Its interface is still very fluid and thus can be changed 
+to increase the sanity/noise ratio.
+</p><p>
+The <span class="application">GStreamer</span> library should be initialized with <a href="gstreamer-Gst.html#gst-init"><code class="function">gst_init()</code></a> before
+it can be used. You should pass a pointer to the main argc and argv variables so that GStreamer can 
+process its own command line options, as shown in the following example.
+
+</p><div class="example"><a name="id2524319"></a><p class="title"><b>Example 1. Initializing the GStreamer library</b></p><pre class="programlisting">
+  int 
+  main (int argc, char *argv[])
+  {
+    /* initialize the GStreamer library */
+    gst_init (&amp;argc, &amp;argv);
+    ...
+  }
+  </pre></div><p>
+</p><p>
+It's allowed to pass two NULL pointers to <a href="gstreamer-Gst.html#gst-init"><code class="function">gst_init()</code></a> in case you don't want to pass the command
+line args to GStreamer.
+</p><p>
+You can also use a popt table to initialize your own parameters as shown in the next code 
+fragment:
+</p><div class="example"><a name="id2524356"></a><p class="title"><b>Example 2. Initializing own parameters when initializing GStreamer</b></p><pre class="programlisting">
+  static gboolean stats = FALSE;
+  ...
+
+  int 
+  main (int argc, char *argv[])
+  {
+    struct poptOption options[] = {
+      { "stats",  's',  POPT_ARG_NONE|POPT_ARGFLAG_STRIP,   &amp;stats,   0,
+          "Show pad stats", NULL},
+        POPT_TABLEEND
+      };
+
+    /* initialize the GStreamer library */
+    gst_init_with_popt_table (&amp;argc, &amp;argv, options);
+      
+    ...
+  }
+  </pre></div><p>
+</p><p>
+  Use <a href="gstreamer-GstVersion.html#gst-version"><code class="function">gst_version()</code></a> to query the library version at runtime or use the GST_VERSION_* macros
+  to find the version at compile time.
+</p><p>
+<a href="gstreamer-Gst.html#gst-main"><code class="function">gst_main()</code></a> and <a href="gstreamer-Gst.html#gst-main-quit"><code class="function">gst_main_quit()</code></a> enter and exit the main loop. GStreamer doesn't currently require
+you to us a mainloop but can intergrate with it without problems.
+</p></div><div class="refsect1" lang="en"><a name="id2524427"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2524433"></a><h3><a name="gst-init"></a>gst_init ()</h3><a class="indexterm" name="id2524442"></a><pre class="programlisting">void        gst_init                        (int *argc,
+                                             char **argv[]);</pre><p>
+Initializes the GStreamer library, setting up internal path lists,
+registering built-in elements, and loading standard plugins.
+</p><p>
+This function will terminate your program if it was unable to initialize
+GStreamer for some reason.  If you want your program to fall back,
+use <a href="gstreamer-Gst.html#gst-init-check"><code class="function">gst_init_check()</code></a> instead.
+</p><p>
+WARNING: This function does not work in the same way as corresponding
+functions in other glib-style libraries, such as <a
+href="/usr/share/gtk-doc/html/gtk/gtk-General.html#gtk-init"
+><code class="function">gtk_init()</code></a>.  In
+particular, unknown command line options cause this function to
+abort program execution.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>argc</code></em> :</span></td><td> pointer to application's argc
+</td></tr><tr><td><span class="term"><em class="parameter"><code>argv</code></em> :</span></td><td> pointer to application's argv
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2524551"></a><h3><a name="gst-init-check"></a>gst_init_check ()</h3><a class="indexterm" name="id2524560"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gst_init_check                  (int *argc,
+                                             char **argv[]);</pre><p>
+Initializes the GStreamer library, setting up internal path lists,
+registering built-in elements, and loading standard plugins.
+</p><p>
+This function will return <code class="literal">FALSE</code> if GStreamer could not be initialized
+for some reason.  If you want your program to fail fatally,
+use <a href="gstreamer-Gst.html#gst-init"><code class="function">gst_init()</code></a> instead.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>argc</code></em> :</span></td><td> pointer to application's argc
+</td></tr><tr><td><span class="term"><em class="parameter"><code>argv</code></em> :</span></td><td> pointer to application's argv
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> <code class="literal">TRUE</code> if GStreamer could be initialized.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2524673"></a><h3><a name="gst-init-with-popt-table"></a>gst_init_with_popt_table ()</h3><a class="indexterm" name="id2524683"></a><pre class="programlisting">void        gst_init_with_popt_table        (int *argc,
+                                             char **argv[],
+                                             const GstPoptOption *popt_options);</pre><p>
+Initializes the GStreamer library, parsing the options,
+setting up internal path lists,
+registering built-in elements, and loading standard plugins.
+</p><p>
+This function will terminate your program if it was unable to initialize
+GStreamer for some reason.  If you want your program to fall back,
+use <a href="gstreamer-Gst.html#gst-init-check-with-popt-table"><code class="function">gst_init_check_with_popt_table()</code></a> instead.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>argc</code></em> :</span></td><td> pointer to application's argc
+</td></tr><tr><td><span class="term"><em class="parameter"><code>argv</code></em> :</span></td><td> pointer to application's argv
+</td></tr><tr><td><span class="term"><em class="parameter"><code>popt_options</code></em> :</span></td><td> pointer to a popt table to append
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2524798"></a><h3><a name="gst-init-check-with-popt-table"></a>gst_init_check_with_popt_table ()</h3><a class="indexterm" name="id2524808"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gst_init_check_with_popt_table  (int *argc,
+                                             char **argv[],
+                                             const GstPoptOption *popt_options);</pre><p>
+Initializes the GStreamer library, parsing the options,
+setting up internal path lists,
+registering built-in elements, and loading standard plugins.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>argc</code></em> :</span></td><td> pointer to application's argc
+</td></tr><tr><td><span class="term"><em class="parameter"><code>argv</code></em> :</span></td><td> pointer to application's argv
+</td></tr><tr><td><span class="term"><em class="parameter"><code>popt_options</code></em> :</span></td><td> pointer to a popt table to append
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> <code class="literal">TRUE</code> if GStreamer could be initialized.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2524922"></a><h3><a name="gst-init-get-popt-table"></a>gst_init_get_popt_table ()</h3><a class="indexterm" name="id2524932"></a><pre class="programlisting">const GstPoptOption* gst_init_get_popt_table
+                                            (void);</pre><p>
+Returns a popt option table with GStreamer's argument specifications. The
+table is set up to use popt's callback method, so whenever the parsing is
+actually performed (via poptGetContext), the GStreamer libraries will
+be initialized.
+</p><p>
+This function is useful if you want to integrate GStreamer with other
+libraries that use popt.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> a pointer to the static GStreamer option table.
+No free is necessary.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2524984"></a><h3><a name="gst-use-threads"></a>gst_use_threads ()</h3><a class="indexterm" name="id2524994"></a><pre class="programlisting">void        gst_use_threads                 (<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> use_threads);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gst_use_threads</code> is deprecated and should not be used in newly-written code. This function is deprecated and should not be used in new code.</p></div><p>
+Does nothing anymore. GStreamer requires threads to be enabled at all times.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>use_threads</code></em> :</span></td><td> a <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+><span class="type">gboolean</span></a> indicating whether threads should be used
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2525067"></a><h3><a name="gst-has-threads"></a>gst_has_threads ()</h3><a class="indexterm" name="id2525077"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gst_has_threads                 (void);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gst_has_threads</code> is deprecated and should not be used in newly-written code. This function is deprecated and should not be used in new code.</p></div><p>
+Queries if GStreamer has threads enabled.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> <code class="literal">TRUE</code> if threads are enabled.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2525136"></a><h3><a name="gst-main"></a>gst_main ()</h3><a class="indexterm" name="id2525146"></a><pre class="programlisting">void        gst_main                        (void);</pre><p>
+Enters the main GStreamer processing loop.
+</p><p>
+This function duplicates functionality in glib, and will be removed
+during the 0.9 development series.</p><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2525176"></a><h3><a name="gst-main-quit"></a>gst_main_quit ()</h3><a class="indexterm" name="id2525187"></a><pre class="programlisting">void        gst_main_quit                   (void);</pre><p>
+Exits the main GStreamer processing loop.
+</p><p>
+This function duplicates functionality in glib, and will be removed
+during the 0.9 development series.</p><p>
+
+</p></div></div><div class="refsect1" lang="en"><a name="id2525218"></a><h2>See Also</h2><p>
+Check out both <a href="http://www.cse.ogi.edu/sysl/" target="_top">OGI's
+pipeline</a> and Microsoft's DirectShow for some background.
+</p></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="gstreamer.html"><b>&lt;&lt; GStreamer Core Library</b></a></td><td align="right"><a accesskey="n" href="GstBin.html"><b>GstBin &gt;&gt;</b></a></td></tr></table></body></html>

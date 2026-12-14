@@ -1,0 +1,434 @@
+<html xmlns:cf="http://docbook.sourceforge.net/xmlns/chunkfast/1.0">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>soup-uri</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.69.0">
+<link rel="start" href="index.html" title="libsoup Reference Manual">
+<link rel="up" href="ch01.html" title="libsoup">
+<link rel="prev" href="libsoup-soup-status.html" title="soup-status">
+<link rel="next" href="ix01.html" title="Index">
+<meta name="generator" content="GTK-Doc V1.4 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="libsoup">
+<link rel="index" href="ix01.html" title="Index">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="libsoup-soup-status.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">libsoup Reference Manual</th>
+<td><a accesskey="n" href="ix01.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="libsoup-soup-uri"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">soup-uri</span></h2>
+<p>soup-uri &#8212; URIs</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+struct      <a href="libsoup-soup-uri.html#SoupUri">SoupUri</a>;
+typedef     <a href="libsoup-soup-uri.html#SoupProtocol">SoupProtocol</a>;
+#define     <a href="libsoup-soup-uri.html#SOUP-PROTOCOL-HTTP:CAPS">SOUP_PROTOCOL_HTTP</a>
+#define     <a href="libsoup-soup-uri.html#SOUP-PROTOCOL-HTTPS:CAPS">SOUP_PROTOCOL_HTTPS</a>
+<a href="libsoup-soup-uri.html#SoupUri">SoupUri</a>*    <a href="libsoup-soup-uri.html#soup-uri-new-with-base">soup_uri_new_with_base</a>          (const <a href="libsoup-soup-uri.html#SoupUri">SoupUri</a> *base,
+                                             const char *uri_string);
+<a href="libsoup-soup-uri.html#SoupUri">SoupUri</a>*    <a href="libsoup-soup-uri.html#soup-uri-new">soup_uri_new</a>                    (const char *uri_string);
+char*       <a href="libsoup-soup-uri.html#soup-uri-to-string">soup_uri_to_string</a>              (const <a href="libsoup-soup-uri.html#SoupUri">SoupUri</a> *uri,
+                                             gboolean just_path);
+<a href="libsoup-soup-uri.html#SoupUri">SoupUri</a>*    <a href="libsoup-soup-uri.html#soup-uri-copy">soup_uri_copy</a>                   (const <a href="libsoup-soup-uri.html#SoupUri">SoupUri</a> *uri);
+<a href="libsoup-soup-uri.html#SoupUri">SoupUri</a>*    <a href="libsoup-soup-uri.html#soup-uri-copy-root">soup_uri_copy_root</a>              (const <a href="libsoup-soup-uri.html#SoupUri">SoupUri</a> *uri);
+gboolean    <a href="libsoup-soup-uri.html#soup-uri-equal">soup_uri_equal</a>                  (const <a href="libsoup-soup-uri.html#SoupUri">SoupUri</a> *uri1,
+                                             const <a href="libsoup-soup-uri.html#SoupUri">SoupUri</a> *uri2);
+void        <a href="libsoup-soup-uri.html#soup-uri-free">soup_uri_free</a>                   (<a href="libsoup-soup-uri.html#SoupUri">SoupUri</a> *uri);
+char*       <a href="libsoup-soup-uri.html#soup-uri-encode">soup_uri_encode</a>                 (const char *part,
+                                             const char *escape_extra);
+void        <a href="libsoup-soup-uri.html#soup-uri-decode">soup_uri_decode</a>                 (char *part);
+gboolean    <a href="libsoup-soup-uri.html#soup-uri-uses-default-port">soup_uri_uses_default_port</a>      (const <a href="libsoup-soup-uri.html#SoupUri">SoupUri</a> *uri);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2598545"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2598556"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2598563"></a><h3>
+<a name="SoupUri"></a>struct SoupUri</h3>
+<a class="indexterm" name="id2598572"></a><pre class="programlisting">struct SoupUri {
+	SoupProtocol  protocol;
+
+	char         *user;
+	char         *passwd;
+
+	char         *host;
+	guint         port;
+
+	char         *path;
+	char         *query;
+
+	char         *fragment;
+
+	/* Don't use this */
+	gboolean      broken_encoding;
+};
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2598592"></a><h3>
+<a name="SoupProtocol"></a>SoupProtocol</h3>
+<a class="indexterm" name="id2598602"></a><pre class="programlisting">typedef GQuark SoupProtocol;
+</pre>
+<p>
+<span class="type">GQuark</span> is used for SoupProtocol so that the protocol of a <a href="libsoup-soup-uri.html#SoupUri"><span class="type">SoupUri</span></a>
+can be tested quickly.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2598636"></a><h3>
+<a name="SOUP-PROTOCOL-HTTP:CAPS"></a>SOUP_PROTOCOL_HTTP</h3>
+<a class="indexterm" name="id2598646"></a><pre class="programlisting">#define SOUP_PROTOCOL_HTTP (g_quark_from_static_string ("http"))
+</pre>
+<p>
+This returns the <a href="libsoup-soup-uri.html#SoupProtocol"><span class="type">SoupProtocol</span></a> value for "http".</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2598672"></a><h3>
+<a name="SOUP-PROTOCOL-HTTPS:CAPS"></a>SOUP_PROTOCOL_HTTPS</h3>
+<a class="indexterm" name="id2598682"></a><pre class="programlisting">#define SOUP_PROTOCOL_HTTPS (g_quark_from_static_string ("https"))
+</pre>
+<p>
+This returns the <a href="libsoup-soup-uri.html#SoupProtocol"><span class="type">SoupProtocol</span></a> value for "https".</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2598708"></a><h3>
+<a name="soup-uri-new-with-base"></a>soup_uri_new_with_base ()</h3>
+<a class="indexterm" name="id2598717"></a><pre class="programlisting"><a href="libsoup-soup-uri.html#SoupUri">SoupUri</a>*    soup_uri_new_with_base          (const <a href="libsoup-soup-uri.html#SoupUri">SoupUri</a> *base,
+                                             const char *uri_string);</pre>
+<p>
+Parses <em class="parameter"><code>uri_string</code></em> relative to <em class="parameter"><code>base</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>base</code></em>&#160;:</span></td>
+<td> a base URI
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>uri_string</code></em>&#160;:</span></td>
+<td> the URI
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a parsed <a href="libsoup-soup-uri.html#SoupUri"><span class="type">SoupUri</span></a>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2590245"></a><h3>
+<a name="soup-uri-new"></a>soup_uri_new ()</h3>
+<a class="indexterm" name="id2590255"></a><pre class="programlisting"><a href="libsoup-soup-uri.html#SoupUri">SoupUri</a>*    soup_uri_new                    (const char *uri_string);</pre>
+<p>
+Parses an absolute URI.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>uri_string</code></em>&#160;:</span></td>
+<td> a URI
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a <a href="libsoup-soup-uri.html#SoupUri"><span class="type">SoupUri</span></a>, or <code class="literal">NULL</code>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2590328"></a><h3>
+<a name="soup-uri-to-string"></a>soup_uri_to_string ()</h3>
+<a class="indexterm" name="id2590338"></a><pre class="programlisting">char*       soup_uri_to_string              (const <a href="libsoup-soup-uri.html#SoupUri">SoupUri</a> *uri,
+                                             gboolean just_path);</pre>
+<p>
+Returns a string representing <em class="parameter"><code>uri</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>uri</code></em>&#160;:</span></td>
+<td> a <a href="libsoup-soup-uri.html#SoupUri"><span class="type">SoupUri</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>just_path</code></em>&#160;:</span></td>
+<td> if <code class="literal">TRUE</code>, output just the path and query portions
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a string representing <em class="parameter"><code>uri</code></em>, which the caller must free.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2590444"></a><h3>
+<a name="soup-uri-copy"></a>soup_uri_copy ()</h3>
+<a class="indexterm" name="id2590454"></a><pre class="programlisting"><a href="libsoup-soup-uri.html#SoupUri">SoupUri</a>*    soup_uri_copy                   (const <a href="libsoup-soup-uri.html#SoupUri">SoupUri</a> *uri);</pre>
+<p>
+Copies <em class="parameter"><code>uri</code></em></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>uri</code></em>&#160;:</span></td>
+<td> a <a href="libsoup-soup-uri.html#SoupUri"><span class="type">SoupUri</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a copy of <em class="parameter"><code>uri</code></em>, which must be freed with <a href="libsoup-soup-uri.html#soup-uri-free"><code class="function">soup_uri_free()</code></a>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2590541"></a><h3>
+<a name="soup-uri-copy-root"></a>soup_uri_copy_root ()</h3>
+<a class="indexterm" name="id2590551"></a><pre class="programlisting"><a href="libsoup-soup-uri.html#SoupUri">SoupUri</a>*    soup_uri_copy_root              (const <a href="libsoup-soup-uri.html#SoupUri">SoupUri</a> *uri);</pre>
+<p>
+Copies the protocol, host, and port of <em class="parameter"><code>uri</code></em> into a new <a href="libsoup-soup-uri.html#SoupUri"><span class="type">SoupUri</span></a>
+(all other fields in the new URI will be empty.)</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>uri</code></em>&#160;:</span></td>
+<td> a <a href="libsoup-soup-uri.html#SoupUri"><span class="type">SoupUri</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a partial copy of <em class="parameter"><code>uri</code></em>, which must be freed with
+<a href="libsoup-soup-uri.html#soup-uri-free"><code class="function">soup_uri_free()</code></a>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2587107"></a><h3>
+<a name="soup-uri-equal"></a>soup_uri_equal ()</h3>
+<a class="indexterm" name="id2587118"></a><pre class="programlisting">gboolean    soup_uri_equal                  (const <a href="libsoup-soup-uri.html#SoupUri">SoupUri</a> *uri1,
+                                             const <a href="libsoup-soup-uri.html#SoupUri">SoupUri</a> *uri2);</pre>
+<p>
+Tests whether or not <em class="parameter"><code>uri1</code></em> and <em class="parameter"><code>uri2</code></em> are equal in all parts</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>uri1</code></em>&#160;:</span></td>
+<td> a <a href="libsoup-soup-uri.html#SoupUri"><span class="type">SoupUri</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>uri2</code></em>&#160;:</span></td>
+<td> another <a href="libsoup-soup-uri.html#SoupUri"><span class="type">SoupUri</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <code class="literal">TRUE</code> or <code class="literal">FALSE</code>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2587236"></a><h3>
+<a name="soup-uri-free"></a>soup_uri_free ()</h3>
+<a class="indexterm" name="id2587246"></a><pre class="programlisting">void        soup_uri_free                   (<a href="libsoup-soup-uri.html#SoupUri">SoupUri</a> *uri);</pre>
+<p>
+Frees <em class="parameter"><code>uri</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>uri</code></em>&#160;:</span></td>
+<td> a <a href="libsoup-soup-uri.html#SoupUri"><span class="type">SoupUri</span></a>
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2587308"></a><h3>
+<a name="soup-uri-encode"></a>soup_uri_encode ()</h3>
+<a class="indexterm" name="id2587318"></a><pre class="programlisting">char*       soup_uri_encode                 (const char *part,
+                                             const char *escape_extra);</pre>
+<p>
+This <code class="literal">-encodes</code> the given URI part and returns the escaped version
+in allocated memory, which the caller must free when it is done.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>part</code></em>&#160;:</span></td>
+<td> a URI part
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>escape_extra</code></em>&#160;:</span></td>
+<td> additional characters beyond " \"%#&lt;&gt;{}|\^[]`"
+to escape (or <code class="literal">NULL</code>)
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the encoded URI part
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2587414"></a><h3>
+<a name="soup-uri-decode"></a>soup_uri_decode ()</h3>
+<a class="indexterm" name="id2587424"></a><pre class="programlisting">void        soup_uri_decode                 (char *part);</pre>
+<p>
+<code class="literal">-decodes</code> the passed-in URI *in place*. The decoded version is
+never longer than the encoded version, so there does not need to
+be any additional space at the end of the string.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>part</code></em>&#160;:</span></td>
+<td> a URI part
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2599626"></a><h3>
+<a name="soup-uri-uses-default-port"></a>soup_uri_uses_default_port ()</h3>
+<a class="indexterm" name="id2599634"></a><pre class="programlisting">gboolean    soup_uri_uses_default_port      (const <a href="libsoup-soup-uri.html#SoupUri">SoupUri</a> *uri);</pre>
+<p>
+Tests if <em class="parameter"><code>uri</code></em> uses the default port for its protocol. (Eg, 80 for
+http.)</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>uri</code></em>&#160;:</span></td>
+<td> a <a href="libsoup-soup-uri.html#SoupUri"><span class="type">SoupUri</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <code class="literal">TRUE</code> or <code class="literal">FALSE</code>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="libsoup-soup-status.html"><b>&lt;&lt;&#160;soup-status</b></a></td>
+<td align="right"><a accesskey="n" href="ix01.html"><b>Index&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

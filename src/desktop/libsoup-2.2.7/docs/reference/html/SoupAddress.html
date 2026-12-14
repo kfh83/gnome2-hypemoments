@@ -1,0 +1,533 @@
+<html xmlns:cf="http://docbook.sourceforge.net/xmlns/chunkfast/1.0">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>SoupAddress</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.69.0">
+<link rel="start" href="index.html" title="libsoup Reference Manual">
+<link rel="up" href="ch01.html" title="libsoup">
+<link rel="prev" href="ch01.html" title="libsoup">
+<link rel="next" href="SoupAuth.html" title="SoupAuth">
+<meta name="generator" content="GTK-Doc V1.4 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="libsoup">
+<link rel="index" href="ix01.html" title="Index">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="ch01.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">libsoup Reference Manual</th>
+<td><a accesskey="n" href="SoupAuth.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="SoupAddress"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">SoupAddress</span></h2>
+<p>SoupAddress &#8212; Higher-level IP address object</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+struct      <a href="SoupAddress.html#SoupAddress-struct">SoupAddress</a>;
+enum        <a href="SoupAddress.html#SoupAddressFamily">SoupAddressFamily</a>;
+#define     <a href="SoupAddress.html#SOUP-ADDRESS-ANY-PORT:CAPS">SOUP_ADDRESS_ANY_PORT</a>
+<a href="SoupAddress.html" title="SoupAddress">SoupAddress</a>* <a href="SoupAddress.html#soup-address-new">soup_address_new</a>               (const char *name,
+                                             guint port);
+<a href="SoupAddress.html" title="SoupAddress">SoupAddress</a>* <a href="SoupAddress.html#soup-address-new-from-sockaddr">soup_address_new_from_sockaddr</a> (struct sockaddr *sa,
+                                             int len);
+<a href="SoupAddress.html" title="SoupAddress">SoupAddress</a>* <a href="SoupAddress.html#soup-address-new-any">soup_address_new_any</a>           (<a href="SoupAddress.html#SoupAddressFamily">SoupAddressFamily</a> family,
+                                             guint port);
+void        (<a href="SoupAddress.html#SoupAddressCallback">*SoupAddressCallback</a>)          (<a href="SoupAddress.html" title="SoupAddress">SoupAddress</a> *addr,
+                                             guint status,
+                                             gpointer data);
+void        <a href="SoupAddress.html#soup-address-resolve-async">soup_address_resolve_async</a>      (<a href="SoupAddress.html" title="SoupAddress">SoupAddress</a> *addr,
+                                             <a href="SoupAddress.html#SoupAddressCallback">SoupAddressCallback</a> callback,
+                                             gpointer user_data);
+guint       <a href="SoupAddress.html#soup-address-resolve-sync">soup_address_resolve_sync</a>       (<a href="SoupAddress.html" title="SoupAddress">SoupAddress</a> *addr);
+const char* <a href="SoupAddress.html#soup-address-get-name">soup_address_get_name</a>           (<a href="SoupAddress.html" title="SoupAddress">SoupAddress</a> *addr);
+struct sockaddr* <a href="SoupAddress.html#soup-address-get-sockaddr">soup_address_get_sockaddr</a>  (<a href="SoupAddress.html" title="SoupAddress">SoupAddress</a> *addr,
+                                             int *len);
+const char* <a href="SoupAddress.html#soup-address-get-physical">soup_address_get_physical</a>       (<a href="SoupAddress.html" title="SoupAddress">SoupAddress</a> *addr);
+guint       <a href="SoupAddress.html#soup-address-get-port">soup_address_get_port</a>           (<a href="SoupAddress.html" title="SoupAddress">SoupAddress</a> *addr);
+
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2484481"></a><h2>Object Hierarchy</h2>
+<pre class="synopsis">
+
+  GObject
+   +----SoupAddress
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2484500"></a><h2>Signal Prototypes</h2>
+<pre class="synopsis">
+
+"<a href="SoupAddress.html#SoupAddress-dns-result">dns-result</a>"
+            void        user_function      (<a href="SoupAddress.html" title="SoupAddress">SoupAddress</a> *addr,
+                                            gint status,
+                                            gpointer user_data);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2484545"></a><h2>Description</h2>
+<p>
+<a href="SoupAddress.html" title="SoupAddress"><span class="type">SoupAddress</span></a> represents the address of a TCP connection endpoint; both
+the IP address and the port. (It is somewhat like an object-oriented
+version of struct <span class="type">sockaddr</span>.)
+</p>
+<p>
+If libsoup was built with IPv6 support, <a href="SoupAddress.html" title="SoupAddress"><span class="type">SoupAddress</span></a> will allow both
+IPv4 and IPv6 addresses.
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2542694"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2542701"></a><h3>
+<a name="SoupAddress-struct"></a>struct SoupAddress</h3>
+<a class="indexterm" name="id2542710"></a><pre class="programlisting">struct SoupAddress;</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2542726"></a><h3>
+<a name="SoupAddressFamily"></a>enum SoupAddressFamily</h3>
+<a class="indexterm" name="id2542736"></a><pre class="programlisting">typedef enum {
+	SOUP_ADDRESS_FAMILY_IPV4 = AF_INET,
+	SOUP_ADDRESS_FAMILY_IPV6 = AF_INET6
+} SoupAddressFamily;
+</pre>
+<p>
+The supported address families. Note that the
+<code class="literal">SOUP_ADDRESS_FAMILY_IPV6</code> constant is available even if libsoup was
+built without IPv6 support, but attempting to create an IPv6
+address will fail in that case.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">SOUP_ADDRESS_FAMILY_IPV4</code></span></td>
+<td> an IPv4 address
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">SOUP_ADDRESS_FAMILY_IPV6</code></span></td>
+<td> an IPv6 address
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2542801"></a><h3>
+<a name="SOUP-ADDRESS-ANY-PORT:CAPS"></a>SOUP_ADDRESS_ANY_PORT</h3>
+<a class="indexterm" name="id2542810"></a><pre class="programlisting">#define SOUP_ADDRESS_ANY_PORT 0
+</pre>
+<p>
+This can be passed to any <a href="SoupAddress.html" title="SoupAddress"><span class="type">SoupAddress</span></a> method that expects a port,
+to indicate that you don't care what port is used.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2542837"></a><h3>
+<a name="soup-address-new"></a>soup_address_new ()</h3>
+<a class="indexterm" name="id2542847"></a><pre class="programlisting"><a href="SoupAddress.html" title="SoupAddress">SoupAddress</a>* soup_address_new               (const char *name,
+                                             guint port);</pre>
+<p>
+Creates a <a href="SoupAddress.html" title="SoupAddress"><span class="type">SoupAddress</span></a> from <em class="parameter"><code>name</code></em> and <em class="parameter"><code>port</code></em>. The <a href="SoupAddress.html" title="SoupAddress"><span class="type">SoupAddress</span></a>'s IP
+address may not be available right away; the caller can call
+<a href="SoupAddress.html#soup-address-resolve-async"><code class="function">soup_address_resolve_async()</code></a> or <a href="SoupAddress.html#soup-address-resolve-sync"><code class="function">soup_address_resolve_sync()</code></a> to
+force a DNS resolution.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>name</code></em>&#160;:</span></td>
+<td> a hostname or physical address
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>port</code></em>&#160;:</span></td>
+<td> a port number
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a <a href="SoupAddress.html" title="SoupAddress"><span class="type">SoupAddress</span></a>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2483830"></a><h3>
+<a name="soup-address-new-from-sockaddr"></a>soup_address_new_from_sockaddr ()</h3>
+<a class="indexterm" name="id2483839"></a><pre class="programlisting"><a href="SoupAddress.html" title="SoupAddress">SoupAddress</a>* soup_address_new_from_sockaddr (struct sockaddr *sa,
+                                             int len);</pre>
+<p>
+Returns a <a href="SoupAddress.html" title="SoupAddress"><span class="type">SoupAddress</span></a> equivalent to <em class="parameter"><code>sa</code></em> (or <code class="literal">NULL</code> if <em class="parameter"><code>sa</code></em>'s
+address family isn't supported)</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>sa</code></em>&#160;:</span></td>
+<td> a pointer to a sockaddr
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>len</code></em>&#160;:</span></td>
+<td> size of <em class="parameter"><code>sa</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new <a href="SoupAddress.html" title="SoupAddress"><span class="type">SoupAddress</span></a>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2483956"></a><h3>
+<a name="soup-address-new-any"></a>soup_address_new_any ()</h3>
+<a class="indexterm" name="id2483965"></a><pre class="programlisting"><a href="SoupAddress.html" title="SoupAddress">SoupAddress</a>* soup_address_new_any           (<a href="SoupAddress.html#SoupAddressFamily">SoupAddressFamily</a> family,
+                                             guint port);</pre>
+<p>
+Returns a <a href="SoupAddress.html" title="SoupAddress"><span class="type">SoupAddress</span></a> corresponding to the "any" address
+for <em class="parameter"><code>family</code></em> (or <code class="literal">NULL</code> if <em class="parameter"><code>family</code></em> isn't supported), suitable for
+passing to <a href="SoupSocket.html#soup-socket-server-new"><code class="function">soup_socket_server_new()</code></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>family</code></em>&#160;:</span></td>
+<td> the address family
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>port</code></em>&#160;:</span></td>
+<td> the port number (usually <code class="literal">SOUP_ADDRESS_ANY_PORT</code>)
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new <a href="SoupAddress.html" title="SoupAddress"><span class="type">SoupAddress</span></a>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2566252"></a><h3>
+<a name="SoupAddressCallback"></a>SoupAddressCallback ()</h3>
+<a class="indexterm" name="id2566260"></a><pre class="programlisting">void        (*SoupAddressCallback)          (<a href="SoupAddress.html" title="SoupAddress">SoupAddress</a> *addr,
+                                             guint status,
+                                             gpointer data);</pre>
+<p>
+The callback function passed to <a href="SoupAddress.html#soup-address-resolve-async"><code class="function">soup_address_resolve_async()</code></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>addr</code></em>&#160;:</span></td>
+<td> the <a href="SoupAddress.html" title="SoupAddress"><span class="type">SoupAddress</span></a> that was resolved
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>status</code></em>&#160;:</span></td>
+<td> <code class="literal">SOUP_STATUS_OK</code> or <code class="literal">SOUP_STATUS_CANT_RESOLVE</code>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>data</code></em>&#160;:</span></td>
+<td> the user data that was passed to
+<a href="SoupAddress.html#soup-address-resolve-async"><code class="function">soup_address_resolve_async()</code></a>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2566381"></a><h3>
+<a name="soup-address-resolve-async"></a>soup_address_resolve_async ()</h3>
+<a class="indexterm" name="id2566391"></a><pre class="programlisting">void        soup_address_resolve_async      (<a href="SoupAddress.html" title="SoupAddress">SoupAddress</a> *addr,
+                                             <a href="SoupAddress.html#SoupAddressCallback">SoupAddressCallback</a> callback,
+                                             gpointer user_data);</pre>
+<p>
+Asynchronously resolves the missing half of <em class="parameter"><code>addr</code></em>. (Its IP address
+if it was created with <a href="SoupAddress.html#soup-address-new"><code class="function">soup_address_new()</code></a>, or its hostname if it
+was created with <a href="SoupAddress.html#soup-address-new-from-sockaddr"><code class="function">soup_address_new_from_sockaddr()</code></a> or
+<a href="SoupAddress.html#soup-address-new-any"><code class="function">soup_address_new_any()</code></a>.) <em class="parameter"><code>callback</code></em> will be called when the
+resolution finishes (successfully or not).</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>addr</code></em>&#160;:</span></td>
+<td> a <a href="SoupAddress.html" title="SoupAddress"><span class="type">SoupAddress</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>callback</code></em>&#160;:</span></td>
+<td> callback to call with the result
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user_data</code></em>&#160;:</span></td>
+<td> data for <em class="parameter"><code>callback</code></em>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2566538"></a><h3>
+<a name="soup-address-resolve-sync"></a>soup_address_resolve_sync ()</h3>
+<a class="indexterm" name="id2566548"></a><pre class="programlisting">guint       soup_address_resolve_sync       (<a href="SoupAddress.html" title="SoupAddress">SoupAddress</a> *addr);</pre>
+<p>
+Synchronously resolves the missing half of <em class="parameter"><code>addr</code></em>, as with
+<a href="SoupAddress.html#soup-address-resolve-async"><code class="function">soup_address_resolve_async()</code></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>addr</code></em>&#160;:</span></td>
+<td> a <a href="SoupAddress.html" title="SoupAddress"><span class="type">SoupAddress</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <code class="literal">SOUP_STATUS_OK</code> or <code class="literal">SOUP_STATUS_CANT_RESOLVE</code>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2566643"></a><h3>
+<a name="soup-address-get-name"></a>soup_address_get_name ()</h3>
+<a class="indexterm" name="id2566652"></a><pre class="programlisting">const char* soup_address_get_name           (<a href="SoupAddress.html" title="SoupAddress">SoupAddress</a> *addr);</pre>
+<p>
+Returns the hostname associated with <em class="parameter"><code>addr</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>addr</code></em>&#160;:</span></td>
+<td> a <a href="SoupAddress.html" title="SoupAddress"><span class="type">SoupAddress</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the hostname, or <code class="literal">NULL</code> if it is not known.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2566732"></a><h3>
+<a name="soup-address-get-sockaddr"></a>soup_address_get_sockaddr ()</h3>
+<a class="indexterm" name="id2566742"></a><pre class="programlisting">struct sockaddr* soup_address_get_sockaddr  (<a href="SoupAddress.html" title="SoupAddress">SoupAddress</a> *addr,
+                                             int *len);</pre>
+<p>
+Returns the sockaddr associated with <em class="parameter"><code>addr</code></em>, with its length in
+*<em class="parameter"><code>len</code></em>. If the sockaddr is not yet known, returns <code class="literal">NULL</code>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>addr</code></em>&#160;:</span></td>
+<td> a <a href="SoupAddress.html" title="SoupAddress"><span class="type">SoupAddress</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>len</code></em>&#160;:</span></td>
+<td> return location for sockaddr length
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the sockaddr, or <code class="literal">NULL</code>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2566857"></a><h3>
+<a name="soup-address-get-physical"></a>soup_address_get_physical ()</h3>
+<a class="indexterm" name="id2566866"></a><pre class="programlisting">const char* soup_address_get_physical       (<a href="SoupAddress.html" title="SoupAddress">SoupAddress</a> *addr);</pre>
+<p>
+Returns the physical address associated with <em class="parameter"><code>addr</code></em> as a string.
+(Eg, "127.0.0.1"). If the address is not yet known, returns <code class="literal">NULL</code>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>addr</code></em>&#160;:</span></td>
+<td> a <a href="SoupAddress.html" title="SoupAddress"><span class="type">SoupAddress</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the physical address, or <code class="literal">NULL</code>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2566954"></a><h3>
+<a name="soup-address-get-port"></a>soup_address_get_port ()</h3>
+<a class="indexterm" name="id2566963"></a><pre class="programlisting">guint       soup_address_get_port           (<a href="SoupAddress.html" title="SoupAddress">SoupAddress</a> *addr);</pre>
+<p>
+Returns the port associated with <em class="parameter"><code>addr</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>addr</code></em>&#160;:</span></td>
+<td> a <a href="SoupAddress.html" title="SoupAddress"><span class="type">SoupAddress</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the port
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2567037"></a><h2>Signals</h2>
+<div class="refsect2" lang="en">
+<a name="id2567044"></a><h3>
+<a name="SoupAddress-dns-result"></a>The "dns-result" signal</h3>
+<pre class="programlisting">void        user_function                  (<a href="SoupAddress.html" title="SoupAddress">SoupAddress</a> *addr,
+                                            gint status,
+                                            gpointer user_data);</pre>
+<p>
+Emitted when an address resolution completes. (This is used
+internally by <a href="SoupAddress.html#soup-address-resolve-async"><code class="function">soup_address_resolve_async()</code></a> itself.)</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>addr</code></em>&#160;:</span></td>
+<td> the <a href="SoupAddress.html" title="SoupAddress"><span class="type">SoupAddress</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>status</code></em>&#160;:</span></td>
+<td> the DNS status code
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user_data</code></em>&#160;:</span></td>
+<td>user data set when the signal handler was connected.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="ch01.html"><b>&lt;&lt;&#160;libsoup</b></a></td>
+<td align="right"><a accesskey="n" href="SoupAuth.html"><b>SoupAuth&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

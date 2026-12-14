@@ -1,0 +1,182 @@
+<refentry id="at-spi-cspi-AccessibleImage-Interface">
+<refmeta>
+<refentrytitle>AccessibleImage Interface</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>AT-SPI-CSPI Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>AccessibleImage Interface</refname><refpurpose></refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+<link linkend="void">void</link>        <link linkend="AccessibleImage-ref">AccessibleImage_ref</link>             (<link linkend="AccessibleImage">AccessibleImage</link> *obj);
+<link linkend="void">void</link>        <link linkend="AccessibleImage-unref">AccessibleImage_unref</link>           (<link linkend="AccessibleImage">AccessibleImage</link> *obj);
+<link linkend="char">char</link>*       <link linkend="AccessibleImage-getImageDescription">AccessibleImage_getImageDescription</link>
+                                            (<link linkend="AccessibleImage">AccessibleImage</link> *obj);
+<link linkend="void">void</link>        <link linkend="AccessibleImage-getImageSize">AccessibleImage_getImageSize</link>    (<link linkend="AccessibleImage">AccessibleImage</link> *obj,
+                                             <link linkend="long-int">long int</link> *width,
+                                             <link linkend="long-int">long int</link> *height);
+<link linkend="void">void</link>        <link linkend="AccessibleImage-getImagePosition">AccessibleImage_getImagePosition</link>
+                                            (<link linkend="AccessibleImage">AccessibleImage</link> *obj,
+                                             <link linkend="long-int">long int</link> *x,
+                                             <link linkend="long-int">long int</link> *y,
+                                             <link linkend="AccessibleCoordType">AccessibleCoordType</link> ctype);
+<link linkend="void">void</link>        <link linkend="AccessibleImage-getImageExtents">AccessibleImage_getImageExtents</link> (<link linkend="AccessibleImage">AccessibleImage</link> *obj,
+                                             <link linkend="long-int">long int</link> *x,
+                                             <link linkend="long-int">long int</link> *y,
+                                             <link linkend="long-int">long int</link> *width,
+                                             <link linkend="long-int">long int</link> *height,
+                                             <link linkend="AccessibleCoordType">AccessibleCoordType</link> ctype);
+</synopsis>
+</refsynopsisdiv>
+
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+
+</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="AccessibleImage-ref"/>AccessibleImage_ref ()</title>
+<indexterm><primary>AccessibleImage_ref</primary></indexterm><programlisting><link linkend="void">void</link>        AccessibleImage_ref             (<link linkend="AccessibleImage">AccessibleImage</link> *obj);</programlisting>
+<para>
+Increment the reference count for an <link linkend="AccessibleImage"><type>AccessibleImage</type></link> object.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>obj</parameter>&nbsp;:</term>
+<listitem><simpara> a pointer to the <link linkend="AccessibleImage"><type>AccessibleImage</type></link> implementor on which to operate.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="AccessibleImage-unref"/>AccessibleImage_unref ()</title>
+<indexterm><primary>AccessibleImage_unref</primary></indexterm><programlisting><link linkend="void">void</link>        AccessibleImage_unref           (<link linkend="AccessibleImage">AccessibleImage</link> *obj);</programlisting>
+<para>
+Decrement the reference count for an <link linkend="AccessibleImage"><type>AccessibleImage</type></link> object.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>obj</parameter>&nbsp;:</term>
+<listitem><simpara> a pointer to the <link linkend="AccessibleImage"><type>AccessibleImage</type></link> implementor on which to operate.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="AccessibleImage-getImageDescription"/>AccessibleImage_getImageDescription ()</title>
+<indexterm><primary>AccessibleImage_getImageDescription</primary></indexterm><programlisting><link linkend="char">char</link>*       AccessibleImage_getImageDescription
+                                            (<link linkend="AccessibleImage">AccessibleImage</link> *obj);</programlisting>
+<para>
+Get the description of the image displayed in an <link linkend="AccessibleImage"><type>AccessibleImage</type></link> object.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>obj</parameter>&nbsp;:</term>
+<listitem><simpara> a pointer to the <link linkend="AccessibleImage"><type>AccessibleImage</type></link> implementor on which to operate.
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> a UTF-8 string describing the image.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="AccessibleImage-getImageSize"/>AccessibleImage_getImageSize ()</title>
+<indexterm><primary>AccessibleImage_getImageSize</primary></indexterm><programlisting><link linkend="void">void</link>        AccessibleImage_getImageSize    (<link linkend="AccessibleImage">AccessibleImage</link> *obj,
+                                             <link linkend="long-int">long int</link> *width,
+                                             <link linkend="long-int">long int</link> *height);</programlisting>
+<para>
+Get the size of the image displayed in a specified <link linkend="AccessibleImage"><type>AccessibleImage</type></link> object.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>obj</parameter>&nbsp;:</term>
+<listitem><simpara> a pointer to the <link linkend="AccessibleImage"><type>AccessibleImage</type></link> to query.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>width</parameter>&nbsp;:</term>
+<listitem><simpara> a pointer to a <link linkend="long"><type>long</type></link> into which the x extents (width) will be returned.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>height</parameter>&nbsp;:</term>
+<listitem><simpara> a pointer to a <link linkend="long"><type>long</type></link> into which the y extents (height) will be returned.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="AccessibleImage-getImagePosition"/>AccessibleImage_getImagePosition ()</title>
+<indexterm><primary>AccessibleImage_getImagePosition</primary></indexterm><programlisting><link linkend="void">void</link>        AccessibleImage_getImagePosition
+                                            (<link linkend="AccessibleImage">AccessibleImage</link> *obj,
+                                             <link linkend="long-int">long int</link> *x,
+                                             <link linkend="long-int">long int</link> *y,
+                                             <link linkend="AccessibleCoordType">AccessibleCoordType</link> ctype);</programlisting>
+<para>
+Get the minimum x and y coordinates of the image displayed in a
+        specified <link linkend="AccessibleImage"><type>AccessibleImage</type></link> implementor.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>obj</parameter>&nbsp;:</term>
+<listitem><simpara> a pointer to the <link linkend="AccessibleImage"><type>AccessibleImage</type></link> implementor to query.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>x</parameter>&nbsp;:</term>
+<listitem><simpara> a pointer to a <link linkend="long"><type>long</type></link> into which the minimum x coordinate will be returned.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>y</parameter>&nbsp;:</term>
+<listitem><simpara> a pointer to a <link linkend="long"><type>long</type></link> into which the minimum y coordinate will be returned.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>ctype</parameter>&nbsp;:</term>
+<listitem><simpara> the desired coordinate system into which to return the results,
+        (e.g. SPI_COORD_TYPE_WINDOW, SPI_COORD_TYPE_SCREEN).
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="AccessibleImage-getImageExtents"/>AccessibleImage_getImageExtents ()</title>
+<indexterm><primary>AccessibleImage_getImageExtents</primary></indexterm><programlisting><link linkend="void">void</link>        AccessibleImage_getImageExtents (<link linkend="AccessibleImage">AccessibleImage</link> *obj,
+                                             <link linkend="long-int">long int</link> *x,
+                                             <link linkend="long-int">long int</link> *y,
+                                             <link linkend="long-int">long int</link> *width,
+                                             <link linkend="long-int">long int</link> *height,
+                                             <link linkend="AccessibleCoordType">AccessibleCoordType</link> ctype);</programlisting>
+<para>
+Get the bounding box of the image displayed in a
+        specified <link linkend="AccessibleImage"><type>AccessibleImage</type></link> implementor.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>obj</parameter>&nbsp;:</term>
+<listitem><simpara> a pointer to the <link linkend="AccessibleImage"><type>AccessibleImage</type></link> implementor to query.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>x</parameter>&nbsp;:</term>
+<listitem><simpara> a pointer to a <link linkend="long"><type>long</type></link> into which the minimum x coordinate will be returned.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>y</parameter>&nbsp;:</term>
+<listitem><simpara> a pointer to a <link linkend="long"><type>long</type></link> into which the minimum y coordinate will be returned.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>width</parameter>&nbsp;:</term>
+<listitem><simpara> a pointer to a <link linkend="long"><type>long</type></link> into which the image x extent will be returned.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>height</parameter>&nbsp;:</term>
+<listitem><simpara> a pointer to a <link linkend="long"><type>long</type></link> into which the image y extent will be returned.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>ctype</parameter>&nbsp;:</term>
+<listitem><simpara> the desired coordinate system into which to return the results,
+        (e.g. SPI_COORD_TYPE_WINDOW, SPI_COORD_TYPE_SCREEN).
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+
+
+
+</refentry>

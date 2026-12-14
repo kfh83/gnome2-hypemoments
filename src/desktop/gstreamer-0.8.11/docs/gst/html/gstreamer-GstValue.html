@@ -1,0 +1,942 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>GstValue</title><meta name="generator" content="DocBook XSL Stylesheets V1.68.1"><link rel="start" href="index.html" title="GStreamer 0.8 Core Reference Manual"><link rel="up" href="gstreamer.html" title="GStreamer Core Library"><link rel="prev" href="gstreamer-GstUtils.html" title="GstUtils"><link rel="next" href="gstreamer-GstVersion.html" title="GstVersion"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="gstreamer.html" title="GStreamer Core Library"><link rel="chapter" href="gstreamer-support.html" title="GStreamer Core Support"><link rel="chapter" href="gstreamer-compat.html" title="GStreamer Core Compatibility"><link rel="chapter" href="gstreamer-hierarchy.html" title="Object Hierarchy"><link rel="index" href="api-index.html" title="API Index"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="gstreamer-GstUtils.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="gstreamer.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">GStreamer 0.8 Core Reference Manual</th><td><a accesskey="n" href="gstreamer-GstVersion.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="gstreamer-GstValue"></a><div class="titlepage"></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">GstValue</span></h2><p>GstValue &#8212; GValue implementations specific to GStreamer</p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+#include &lt;gst/gst.h&gt;
+
+
+#define     <a href="gstreamer-GstValue.html#GST-MAKE-FOURCC:CAPS">GST_MAKE_FOURCC</a>                 (a,b,c,d)
+#define     <a href="gstreamer-GstValue.html#GST-STR-FOURCC:CAPS">GST_STR_FOURCC</a>                  (f)
+#define     <a href="gstreamer-GstValue.html#GST-FOURCC-FORMAT:CAPS">GST_FOURCC_FORMAT</a>
+#define     <a href="gstreamer-GstValue.html#GST-FOURCC-ARGS:CAPS">GST_FOURCC_ARGS</a>                 (fourcc)
+#define     <a href="gstreamer-GstValue.html#GST-VALUE-HOLDS-FOURCC:CAPS">GST_VALUE_HOLDS_FOURCC</a>          (x)
+#define     <a href="gstreamer-GstValue.html#GST-VALUE-HOLDS-INT-RANGE:CAPS">GST_VALUE_HOLDS_INT_RANGE</a>       (x)
+#define     <a href="gstreamer-GstValue.html#GST-VALUE-HOLDS-DOUBLE-RANGE:CAPS">GST_VALUE_HOLDS_DOUBLE_RANGE</a>    (x)
+#define     <a href="gstreamer-GstValue.html#GST-VALUE-HOLDS-LIST:CAPS">GST_VALUE_HOLDS_LIST</a>            (x)
+#define     <a href="gstreamer-GstValue.html#GST-VALUE-HOLDS-FIXED-LIST:CAPS">GST_VALUE_HOLDS_FIXED_LIST</a>      (x)
+#define     <a href="gstreamer-GstValue.html#GST-VALUE-HOLDS-CAPS:CAPS">GST_VALUE_HOLDS_CAPS</a>            (x)
+#define     <a href="gstreamer-GstValue.html#GST-VALUE-HOLDS-FRACTION:CAPS">GST_VALUE_HOLDS_FRACTION</a>        (x)
+#define     <a href="gstreamer-GstValue.html#GST-VALUE-LESS-THAN:CAPS">GST_VALUE_LESS_THAN</a>
+#define     <a href="gstreamer-GstValue.html#GST-VALUE-EQUAL:CAPS">GST_VALUE_EQUAL</a>
+#define     <a href="gstreamer-GstValue.html#GST-VALUE-GREATER-THAN:CAPS">GST_VALUE_GREATER_THAN</a>
+#define     <a href="gstreamer-GstValue.html#GST-VALUE-UNORDERED:CAPS">GST_VALUE_UNORDERED</a>
+int         (<a href="gstreamer-GstValue.html#GstValueCompareFunc">*GstValueCompareFunc</a>)          (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value1,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value2);
+char*       (<a href="gstreamer-GstValue.html#GstValueSerializeFunc">*GstValueSerializeFunc</a>)        (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value1);
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    (<a href="gstreamer-GstValue.html#GstValueDeserializeFunc">*GstValueDeserializeFunc</a>)      (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *dest,
+                                             const char *s);
+int         (<a href="gstreamer-GstValue.html#GstValueUnionFunc">*GstValueUnionFunc</a>)            (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *dest,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value1,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value2);
+int         (<a href="gstreamer-GstValue.html#GstValueIntersectFunc">*GstValueIntersectFunc</a>)        (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *dest,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value1,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value2);
+int         (<a href="gstreamer-GstValue.html#GstValueSubtractFunc">*GstValueSubtractFunc</a>)         (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *dest,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *minuend,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *subtrahend);
+            <a href="gstreamer-GstValue.html#GstValueTable">GstValueTable</a>;
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="gstreamer-GstValue.html#gst-type-is-fixed">gst_type_is_fixed</a>               (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Type-Information.html#GType"
+>GType</a> type);
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="gstreamer-GstValue.html#gst-value-is-fixed">gst_value_is_fixed</a>              (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value);
+void        <a href="gstreamer-GstValue.html#gst-value-register">gst_value_register</a>              (const <a href="gstreamer-GstValue.html#GstValueTable">GstValueTable</a> *table);
+void        <a href="gstreamer-GstValue.html#gst-value-init-and-copy">gst_value_init_and_copy</a>         (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *dest,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *src);
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a>*      <a href="gstreamer-GstValue.html#gst-value-serialize">gst_value_serialize</a>             (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value);
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="gstreamer-GstValue.html#gst-value-deserialize">gst_value_deserialize</a>           (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *dest,
+                                             const <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *src);
+void        <a href="gstreamer-GstValue.html#gst-value-list-append-value">gst_value_list_append_value</a>     (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *append_value);
+void        <a href="gstreamer-GstValue.html#gst-value-list-prepend-value">gst_value_list_prepend_value</a>    (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *prepend_value);
+void        <a href="gstreamer-GstValue.html#gst-value-list-concat">gst_value_list_concat</a>           (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *dest,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value1,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value2);
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a>       <a href="gstreamer-GstValue.html#gst-value-list-get-size">gst_value_list_get_size</a>         (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value);
+const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a>* <a href="gstreamer-GstValue.html#gst-value-list-get-value">gst_value_list_get_value</a>      (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value,
+                                             <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a> index);
+void        <a href="gstreamer-GstValue.html#gst-value-set-fourcc">gst_value_set_fourcc</a>            (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value,
+                                             <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a> fourcc);
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a>     <a href="gstreamer-GstValue.html#gst-value-get-fourcc">gst_value_get_fourcc</a>            (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value);
+void        <a href="gstreamer-GstValue.html#gst-value-set-int-range">gst_value_set_int_range</a>         (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value,
+                                             int start,
+                                             int end);
+int         <a href="gstreamer-GstValue.html#gst-value-get-int-range-min">gst_value_get_int_range_min</a>     (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value);
+int         <a href="gstreamer-GstValue.html#gst-value-get-int-range-max">gst_value_get_int_range_max</a>     (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value);
+void        <a href="gstreamer-GstValue.html#gst-value-set-double-range">gst_value_set_double_range</a>      (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value,
+                                             double start,
+                                             double end);
+double      <a href="gstreamer-GstValue.html#gst-value-get-double-range-min">gst_value_get_double_range_min</a>  (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value);
+double      <a href="gstreamer-GstValue.html#gst-value-get-double-range-max">gst_value_get_double_range_max</a>  (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value);
+const <a href="gstreamer-GstCaps.html#GstCaps">GstCaps</a>* <a href="gstreamer-GstValue.html#gst-value-get-caps">gst_value_get_caps</a>           (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value);
+void        <a href="gstreamer-GstValue.html#gst-value-set-caps">gst_value_set_caps</a>              (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value,
+                                             const <a href="gstreamer-GstCaps.html#GstCaps">GstCaps</a> *caps);
+int         <a href="gstreamer-GstValue.html#gst-value-get-fraction-numerator">gst_value_get_fraction_numerator</a>
+                                            (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value);
+int         <a href="gstreamer-GstValue.html#gst-value-get-fraction-denominator">gst_value_get_fraction_denominator</a>
+                                            (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value);
+void        <a href="gstreamer-GstValue.html#gst-value-set-fraction">gst_value_set_fraction</a>          (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value,
+                                             int numerator,
+                                             int denominator);
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="gstreamer-GstValue.html#gst-value-fraction-multiply">gst_value_fraction_multiply</a>     (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *product,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *factor1,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *factor2);
+int         <a href="gstreamer-GstValue.html#gst-value-compare">gst_value_compare</a>               (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value1,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value2);
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="gstreamer-GstValue.html#gst-value-can-compare">gst_value_can_compare</a>           (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value1,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value2);
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="gstreamer-GstValue.html#gst-value-union">gst_value_union</a>                 (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *dest,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value1,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value2);
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="gstreamer-GstValue.html#gst-value-can-union">gst_value_can_union</a>             (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value1,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value2);
+void        <a href="gstreamer-GstValue.html#gst-value-register-union-func">gst_value_register_union_func</a>   (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Type-Information.html#GType"
+>GType</a> type1,
+                                             <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Type-Information.html#GType"
+>GType</a> type2,
+                                             <a href="gstreamer-GstValue.html#GstValueUnionFunc">GstValueUnionFunc</a> func);
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="gstreamer-GstValue.html#gst-value-subtract">gst_value_subtract</a>              (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *dest,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *minuend,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *subtrahend);
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="gstreamer-GstValue.html#gst-value-can-subtract">gst_value_can_subtract</a>          (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *minuend,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *subtrahend);
+void        <a href="gstreamer-GstValue.html#gst-value-register-subtract-func">gst_value_register_subtract_func</a>
+                                            (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Type-Information.html#GType"
+>GType</a> minuend_type,
+                                             <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Type-Information.html#GType"
+>GType</a> subtrahend_type,
+                                             <a href="gstreamer-GstValue.html#GstValueSubtractFunc">GstValueSubtractFunc</a> func);
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="gstreamer-GstValue.html#gst-value-intersect">gst_value_intersect</a>             (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *dest,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value1,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value2);
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="gstreamer-GstValue.html#gst-value-can-intersect">gst_value_can_intersect</a>         (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value1,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value2);
+void        <a href="gstreamer-GstValue.html#gst-value-register-intersect-func">gst_value_register_intersect_func</a>
+                                            (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Type-Information.html#GType"
+>GType</a> type1,
+                                             <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Type-Information.html#GType"
+>GType</a> type2,
+                                             <a href="gstreamer-GstValue.html#GstValueIntersectFunc">GstValueIntersectFunc</a> func);
+
+</pre></div><div class="refsect1" lang="en"><a name="id2761037"></a><h2>Description</h2><p>
+
+</p></div><div class="refsect1" lang="en"><a name="id2761047"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2761052"></a><h3><a name="GST-MAKE-FOURCC:CAPS"></a>GST_MAKE_FOURCC()</h3><a class="indexterm" name="id2761064"></a><pre class="programlisting">#define GST_MAKE_FOURCC(a,b,c,d)        (guint32)((a)|(b)&lt;&lt;8|(c)&lt;&lt;16|(d)&lt;&lt;24)
+</pre><p>
+will transform four characters into a host-endiannness guint32 fourcc:
+</p><div class="informalexample"><pre class="programlisting">
+guint32 fourcc = GST_MAKE_FOURCC ('M','J','P','G');
+</pre></div><p>
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>a</code></em> :</span></td><td>the first component
+</td></tr><tr><td><span class="term"><em class="parameter"><code>b</code></em> :</span></td><td>the second component
+</td></tr><tr><td><span class="term"><em class="parameter"><code>c</code></em> :</span></td><td>the third component
+</td></tr><tr><td><span class="term"><em class="parameter"><code>d</code></em> :</span></td><td>the fourth component
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2761151"></a><h3><a name="GST-STR-FOURCC:CAPS"></a>GST_STR_FOURCC()</h3><a class="indexterm" name="id2761162"></a><pre class="programlisting">#define GST_STR_FOURCC(f)               (guint32)(((f)[0])|((f)[1]&lt;&lt;8)|((f)[2]&lt;&lt;16)|((f)[3]&lt;&lt;24))
+</pre><p>
+Creates a fourcc from an input string. The input string should consisnt
+of at least four characters (this is not checked for!).
+</p><div class="informalexample"><pre class="programlisting">
+guint32 fourcc = GST_STR_FOURCC("MJPG");
+</pre></div><p>
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>f</code></em> :</span></td><td>a string with four characters
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2761210"></a><h3><a name="GST-FOURCC-FORMAT:CAPS"></a>GST_FOURCC_FORMAT</h3><a class="indexterm" name="id2761221"></a><pre class="programlisting">#define GST_FOURCC_FORMAT "%c%c%c%c"
+</pre><p>
+Can be used to properly output a fourcc (a guint32) value in a
+<code class="function">printf()</code>-style text message.
+</p><div class="informalexample"><pre class="programlisting">
+printf ("fourcc: %" GST_FOURCC_FORMAT "\n", GST_FOURCC_ARGS (fcc));
+</pre></div><p>
+</p></div><hr><div class="refsect2" lang="en"><a name="id2761259"></a><h3><a name="GST-FOURCC-ARGS:CAPS"></a>GST_FOURCC_ARGS()</h3><a class="indexterm" name="id2761271"></a><pre class="programlisting">#define     GST_FOURCC_ARGS(fourcc)</pre><p>
+Can be used to properly output a fourcc (a guint32) value in a
+<code class="function">printf()</code>-style text message.
+</p><div class="informalexample"><pre class="programlisting">
+printf ("fourcc: %" GST_FOURCC_FORMAT "\n", GST_FOURCC_ARGS (fcc));
+</pre></div><p>
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>fourcc</code></em> :</span></td><td>the fourcc value to print
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2761326"></a><h3><a name="GST-VALUE-HOLDS-FOURCC:CAPS"></a>GST_VALUE_HOLDS_FOURCC()</h3><a class="indexterm" name="id2761337"></a><pre class="programlisting">#define GST_VALUE_HOLDS_FOURCC(x)       (G_VALUE_HOLDS(x, gst_type_fourcc))
+</pre><p>
+Checks if the give GValue contains a FOURCC value.
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>x</code></em> :</span></td><td>the <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+><span class="type">GValue</span></a> to check
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2761380"></a><h3><a name="GST-VALUE-HOLDS-INT-RANGE:CAPS"></a>GST_VALUE_HOLDS_INT_RANGE()</h3><a class="indexterm" name="id2761392"></a><pre class="programlisting">#define GST_VALUE_HOLDS_INT_RANGE(x)    (G_VALUE_HOLDS(x, gst_type_int_range))
+</pre><p>
+Checks if the give GValue contains a INT_RANGE value.
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>x</code></em> :</span></td><td>the <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+><span class="type">GValue</span></a> to check
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2761436"></a><h3><a name="GST-VALUE-HOLDS-DOUBLE-RANGE:CAPS"></a>GST_VALUE_HOLDS_DOUBLE_RANGE()</h3><a class="indexterm" name="id2761447"></a><pre class="programlisting">#define GST_VALUE_HOLDS_DOUBLE_RANGE(x) (G_VALUE_HOLDS(x, gst_type_double_range))
+</pre><p>
+Checks if the give GValue contains a DOUBLE_RANGE value.
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>x</code></em> :</span></td><td>the <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+><span class="type">GValue</span></a> to check
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2761490"></a><h3><a name="GST-VALUE-HOLDS-LIST:CAPS"></a>GST_VALUE_HOLDS_LIST()</h3><a class="indexterm" name="id2761501"></a><pre class="programlisting">#define GST_VALUE_HOLDS_LIST(x)         (G_VALUE_HOLDS(x, gst_type_list))
+</pre><p>
+Checks if the give GValue contains a LIST value.
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>x</code></em> :</span></td><td>the <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+><span class="type">GValue</span></a> to check
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2761544"></a><h3><a name="GST-VALUE-HOLDS-FIXED-LIST:CAPS"></a>GST_VALUE_HOLDS_FIXED_LIST()</h3><a class="indexterm" name="id2761556"></a><pre class="programlisting">#define GST_VALUE_HOLDS_FIXED_LIST(x)   (G_VALUE_HOLDS(x, gst_type_fixed_list))
+</pre><p>
+Checks if the give GValue contains a FIXED_LIST value.
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>x</code></em> :</span></td><td>the <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+><span class="type">GValue</span></a> to check
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2761599"></a><h3><a name="GST-VALUE-HOLDS-CAPS:CAPS"></a>GST_VALUE_HOLDS_CAPS()</h3><a class="indexterm" name="id2761610"></a><pre class="programlisting">#define GST_VALUE_HOLDS_CAPS(x)		(G_VALUE_HOLDS(x, GST_TYPE_CAPS))
+</pre><p>
+Checks if the give GValue contains a CAPS value.
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>x</code></em> :</span></td><td>the <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+><span class="type">GValue</span></a> to check
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2761653"></a><h3><a name="GST-VALUE-HOLDS-FRACTION:CAPS"></a>GST_VALUE_HOLDS_FRACTION()</h3><a class="indexterm" name="id2761665"></a><pre class="programlisting">#define GST_VALUE_HOLDS_FRACTION(x)	(G_VALUE_HOLDS(x, gst_type_fraction))
+</pre><p>
+Checks if the give GValue contains a FRACTION value.
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>x</code></em> :</span></td><td>the <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+><span class="type">GValue</span></a> to check
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2761708"></a><h3><a name="GST-VALUE-LESS-THAN:CAPS"></a>GST_VALUE_LESS_THAN</h3><a class="indexterm" name="id2761720"></a><pre class="programlisting">#define GST_VALUE_LESS_THAN              (-1)
+</pre><p>
+Indicates that the first value provided to a comparison function
+(<a href="gstreamer-GstValue.html#gst-value-compare"><code class="function">gst_value_compare()</code></a>) is lesser than the second one.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2761747"></a><h3><a name="GST-VALUE-EQUAL:CAPS"></a>GST_VALUE_EQUAL</h3><a class="indexterm" name="id2761758"></a><pre class="programlisting">#define GST_VALUE_EQUAL                   0
+</pre><p>
+Indicates that the first value provided to a comparison function
+(<a href="gstreamer-GstValue.html#gst-value-compare"><code class="function">gst_value_compare()</code></a>) is equal to the second one.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2761786"></a><h3><a name="GST-VALUE-GREATER-THAN:CAPS"></a>GST_VALUE_GREATER_THAN</h3><a class="indexterm" name="id2761796"></a><pre class="programlisting">#define GST_VALUE_GREATER_THAN            1
+</pre><p>
+Indicates that the first value provided to a comparison function
+(<a href="gstreamer-GstValue.html#gst-value-compare"><code class="function">gst_value_compare()</code></a>) is greater than the second one.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2761824"></a><h3><a name="GST-VALUE-UNORDERED:CAPS"></a>GST_VALUE_UNORDERED</h3><a class="indexterm" name="id2761836"></a><pre class="programlisting">#define GST_VALUE_UNORDERED               2
+</pre><p>
+Indicates that the comparison function (<a href="gstreamer-GstValue.html#gst-value-compare"><code class="function">gst_value_compare()</code></a>) can not
+determine a order for the two provided values.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2761864"></a><h3><a name="GstValueCompareFunc"></a>GstValueCompareFunc ()</h3><a class="indexterm" name="id2761874"></a><pre class="programlisting">int         (*GstValueCompareFunc)          (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value1,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value2);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>value1</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>value2</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>one of GST_VALUE_LESS_THAN, GST_VALUE_EQUAL,
+GST_VALUE_GREATER_THAN or GST_VALUE_UNORDERED
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2761952"></a><h3><a name="GstValueSerializeFunc"></a>GstValueSerializeFunc ()</h3><a class="indexterm" name="id2761964"></a><pre class="programlisting">char*       (*GstValueSerializeFunc)        (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value1);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>value1</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2762020"></a><h3><a name="GstValueDeserializeFunc"></a>GstValueDeserializeFunc ()</h3><a class="indexterm" name="id2762031"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    (*GstValueDeserializeFunc)      (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *dest,
+                                             const char *s);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>dest</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>s</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2762108"></a><h3><a name="GstValueUnionFunc"></a>GstValueUnionFunc ()</h3><a class="indexterm" name="id2762119"></a><pre class="programlisting">int         (*GstValueUnionFunc)            (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *dest,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value1,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value2);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>dest</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>value1</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>value2</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2762217"></a><h3><a name="GstValueIntersectFunc"></a>GstValueIntersectFunc ()</h3><a class="indexterm" name="id2762228"></a><pre class="programlisting">int         (*GstValueIntersectFunc)        (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *dest,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value1,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value2);</pre><p>
+Functions having this type calculate the intersection of <em class="parameter"><code>value1</code></em>
+and <em class="parameter"><code>value2</code></em>.  If the intersection is non-empty, the result is
+placed in <em class="parameter"><code>dest</code></em> and TRUE is returned.  If the intersection is
+empty, <em class="parameter"><code>dest</code></em> is unmodified and FALSE is returned.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>dest</code></em> :</span></td><td> a uninitialized <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+><span class="type">GValue</span></a> that will hold the calculated
+intersection value
+</td></tr><tr><td><span class="term"><em class="parameter"><code>value1</code></em> :</span></td><td> a value to intersect
+</td></tr><tr><td><span class="term"><em class="parameter"><code>value2</code></em> :</span></td><td> another value to intersect
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> TRUE if the intersection is non-empty, FALSE otherwise
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2762368"></a><h3><a name="GstValueSubtractFunc"></a>GstValueSubtractFunc ()</h3><a class="indexterm" name="id2762379"></a><pre class="programlisting">int         (*GstValueSubtractFunc)         (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *dest,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *minuend,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *subtrahend);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>dest</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>minuend</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>subtrahend</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2762477"></a><h3><a name="GstValueTable"></a>GstValueTable</h3><a class="indexterm" name="id2762488"></a><pre class="programlisting">typedef struct {
+  GType type;
+  GstValueCompareFunc compare;
+  GstValueSerializeFunc serialize;
+  GstValueDeserializeFunc deserialize;
+} GstValueTable;
+</pre><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><a
+href="/usr/share/gtk-doc/html/gobject/gobject-Type-Information.html#GType"
+>GType</a> <em class="structfield"><code>type</code></em>;</span></td><td> GType that the functions operate on.
+</td></tr><tr><td><span class="term"><a href="gstreamer-GstValue.html#GstValueCompareFunc">GstValueCompareFunc</a> <em class="structfield"><code>compare</code></em>;</span></td><td> A function that compares two values of this type.
+</td></tr><tr><td><span class="term"><a href="gstreamer-GstValue.html#GstValueSerializeFunc">GstValueSerializeFunc</a> <em class="structfield"><code>serialize</code></em>;</span></td><td> A function that transforms a value of this type to a
+string.  Strings created by this function must be unique and should
+be human readable.
+</td></tr><tr><td><span class="term"><a href="gstreamer-GstValue.html#GstValueDeserializeFunc">GstValueDeserializeFunc</a> <em class="structfield"><code>deserialize</code></em>;</span></td><td> A function that transforms a string to a value of
+this type.  This function must transform strings created by the
+serialize function back to the original value.  This function may
+optionally transform other strings into values.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2762603"></a><h3><a name="gst-type-is-fixed"></a>gst_type_is_fixed ()</h3><a class="indexterm" name="id2762614"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gst_type_is_fixed               (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Type-Information.html#GType"
+>GType</a> type);</pre><p>
+Tests if the given GType, if available in a GstStructure (or any other
+container) will contain a "fixed" (which means: one possible value) or
+an "unfixed" (which means: multiple possible values, such as data lists
+or data ranges) value.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>type</code></em> :</span></td><td> the <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Type-Information.html#GType"
+><span class="type">GType</span></a> to check
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> true if the type is "fixed".
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2762686"></a><h3><a name="gst-value-is-fixed"></a>gst_value_is_fixed ()</h3><a class="indexterm" name="id2762697"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gst_value_is_fixed              (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value);</pre><p>
+Tests if the given GValue, if available in a GstStructure (or any other
+container) contains a "fixed" (which means: one value) or an "unfixed"
+(which means: multiple possible values, such as data lists or data
+ranges) value.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>value</code></em> :</span></td><td> the <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+><span class="type">GValue</span></a> to check
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> true if the value is "fixed".
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2762769"></a><h3><a name="gst-value-register"></a>gst_value_register ()</h3><a class="indexterm" name="id2762780"></a><pre class="programlisting">void        gst_value_register              (const <a href="gstreamer-GstValue.html#GstValueTable">GstValueTable</a> *table);</pre><p>
+Registers functions to perform calculations on <span class="type">GValues</span> of a given
+type.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>table</code></em> :</span></td><td> structure containing functions to register
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2762840"></a><h3><a name="gst-value-init-and-copy"></a>gst_value_init_and_copy ()</h3><a class="indexterm" name="id2762851"></a><pre class="programlisting">void        gst_value_init_and_copy         (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *dest,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *src);</pre><p>
+Initialises the target value to be of the same type as source and then copies
+the contents from source to target.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>dest</code></em> :</span></td><td> the target value
+</td></tr><tr><td><span class="term"><em class="parameter"><code>src</code></em> :</span></td><td> the source value
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2762924"></a><h3><a name="gst-value-serialize"></a>gst_value_serialize ()</h3><a class="indexterm" name="id2762936"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a>*      gst_value_serialize             (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value);</pre><p>
+tries to transform the given <em class="parameter"><code>value</code></em> into a string representation that allows
+getting back this string later on using <a href="gstreamer-GstValue.html#gst-value-deserialize"><code class="function">gst_value_deserialize()</code></a>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>value</code></em> :</span></td><td> a <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+><span class="type">GValue</span></a> to serialize
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the serialization for <em class="parameter"><code>value</code></em> or NULL if none exists
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2763028"></a><h3><a name="gst-value-deserialize"></a>gst_value_deserialize ()</h3><a class="indexterm" name="id2763039"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gst_value_deserialize           (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *dest,
+                                             const <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *src);</pre><p>
+Tries to deserialize a string into the type specified by the given GValue.
+If the operation succeeds, TRUE is returned, FALSE otherwise.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>dest</code></em> :</span></td><td> <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+><span class="type">GValue</span></a> to fill with contents of deserialization
+</td></tr><tr><td><span class="term"><em class="parameter"><code>src</code></em> :</span></td><td> string to deserialize
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> TRUE on success
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2763131"></a><h3><a name="gst-value-list-append-value"></a>gst_value_list_append_value ()</h3><a class="indexterm" name="id2763143"></a><pre class="programlisting">void        gst_value_list_append_value     (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *append_value);</pre><p>
+Appends <em class="parameter"><code>append_value</code></em> to the GstValueList in <em class="parameter"><code>value</code></em>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>value</code></em> :</span></td><td> a GstValueList to append a value to
+</td></tr><tr><td><span class="term"><em class="parameter"><code>append_value</code></em> :</span></td><td> the value to append
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2763227"></a><h3><a name="gst-value-list-prepend-value"></a>gst_value_list_prepend_value ()</h3><a class="indexterm" name="id2763238"></a><pre class="programlisting">void        gst_value_list_prepend_value    (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *prepend_value);</pre><p>
+Prepends <em class="parameter"><code>prepend_value</code></em> to the GstValueList in <em class="parameter"><code>value</code></em>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>value</code></em> :</span></td><td> a GstValueList to prepend a value to
+</td></tr><tr><td><span class="term"><em class="parameter"><code>prepend_value</code></em> :</span></td><td> the value to prepend
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2763323"></a><h3><a name="gst-value-list-concat"></a>gst_value_list_concat ()</h3><a class="indexterm" name="id2763334"></a><pre class="programlisting">void        gst_value_list_concat           (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *dest,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value1,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value2);</pre><p>
+Concatenates copies of value1 and value2 into a list.  The value
+<em class="parameter"><code>dest</code></em> is initialized to the type GST_TYPE_LIST.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>dest</code></em> :</span></td><td> an uninitialized <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+><span class="type">GValue</span></a> to take the result
+</td></tr><tr><td><span class="term"><em class="parameter"><code>value1</code></em> :</span></td><td> first value to put into the union
+</td></tr><tr><td><span class="term"><em class="parameter"><code>value2</code></em> :</span></td><td> second value to put into the union
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2763444"></a><h3><a name="gst-value-list-get-size"></a>gst_value_list_get_size ()</h3><a class="indexterm" name="id2763455"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a>       gst_value_list_get_size         (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value);</pre><p>
+Gets the number of values contained in <em class="parameter"><code>value</code></em>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>value</code></em> :</span></td><td> a GstValueList
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the number of values
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2763522"></a><h3><a name="gst-value-list-get-value"></a>gst_value_list_get_value ()</h3><a class="indexterm" name="id2763533"></a><pre class="programlisting">const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a>* gst_value_list_get_value      (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value,
+                                             <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a> index);</pre><p>
+Gets the value that is a member of the list contained in <em class="parameter"><code>value</code></em> and
+has the index <em class="parameter"><code>index</code></em>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>value</code></em> :</span></td><td> a GstValueList
+</td></tr><tr><td><span class="term"><em class="parameter"><code>index</code></em> :</span></td><td> index of value to get from the list
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the value at the given index
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2763630"></a><h3><a name="gst-value-set-fourcc"></a>gst_value_set_fourcc ()</h3><a class="indexterm" name="id2763641"></a><pre class="programlisting">void        gst_value_set_fourcc            (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value,
+                                             <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a> fourcc);</pre><p>
+Sets <em class="parameter"><code>value</code></em> to <em class="parameter"><code>fourcc</code></em>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>value</code></em> :</span></td><td> a GValue initialized to GST_TYPE_FOURCC
+</td></tr><tr><td><span class="term"><em class="parameter"><code>fourcc</code></em> :</span></td><td> the fourcc to set
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2763724"></a><h3><a name="gst-value-get-fourcc"></a>gst_value_get_fourcc ()</h3><a class="indexterm" name="id2763735"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a>     gst_value_get_fourcc            (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value);</pre><p>
+Gets the fourcc contained in <em class="parameter"><code>value</code></em>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>value</code></em> :</span></td><td> a GValue initialized to GST_TYPE_FOURCC
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the fourcc contained in <em class="parameter"><code>value</code></em>.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2763808"></a><h3><a name="gst-value-set-int-range"></a>gst_value_set_int_range ()</h3><a class="indexterm" name="id2763819"></a><pre class="programlisting">void        gst_value_set_int_range         (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value,
+                                             int start,
+                                             int end);</pre><p>
+Sets <em class="parameter"><code>value</code></em> to the range specified by <em class="parameter"><code>start</code></em> and <em class="parameter"><code>end</code></em>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>value</code></em> :</span></td><td> a GValue initialized to GST_TYPE_INT_RANGE
+</td></tr><tr><td><span class="term"><em class="parameter"><code>start</code></em> :</span></td><td> the start of the range
+</td></tr><tr><td><span class="term"><em class="parameter"><code>end</code></em> :</span></td><td> the end of the range
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2763929"></a><h3><a name="gst-value-get-int-range-min"></a>gst_value_get_int_range_min ()</h3><a class="indexterm" name="id2763941"></a><pre class="programlisting">int         gst_value_get_int_range_min     (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value);</pre><p>
+Gets the minimum of the range specified by <em class="parameter"><code>value</code></em>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>value</code></em> :</span></td><td> a GValue initialized to GST_TYPE_INT_RANGE
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the minimum of the range
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2764007"></a><h3><a name="gst-value-get-int-range-max"></a>gst_value_get_int_range_max ()</h3><a class="indexterm" name="id2764019"></a><pre class="programlisting">int         gst_value_get_int_range_max     (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value);</pre><p>
+Gets the maximum of the range specified by <em class="parameter"><code>value</code></em>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>value</code></em> :</span></td><td> a GValue initialized to GST_TYPE_INT_RANGE
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the maxumum of the range
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2764086"></a><h3><a name="gst-value-set-double-range"></a>gst_value_set_double_range ()</h3><a class="indexterm" name="id2764097"></a><pre class="programlisting">void        gst_value_set_double_range      (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value,
+                                             double start,
+                                             double end);</pre><p>
+Sets <em class="parameter"><code>value</code></em> to the range specified by <em class="parameter"><code>start</code></em> and <em class="parameter"><code>end</code></em>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>value</code></em> :</span></td><td> a GValue initialized to GST_TYPE_DOUBLE_RANGE
+</td></tr><tr><td><span class="term"><em class="parameter"><code>start</code></em> :</span></td><td> the start of the range
+</td></tr><tr><td><span class="term"><em class="parameter"><code>end</code></em> :</span></td><td> the end of the range
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2764208"></a><h3><a name="gst-value-get-double-range-min"></a>gst_value_get_double_range_min ()</h3><a class="indexterm" name="id2764220"></a><pre class="programlisting">double      gst_value_get_double_range_min  (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value);</pre><p>
+Gets the minimum of the range specified by <em class="parameter"><code>value</code></em>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>value</code></em> :</span></td><td> a GValue initialized to GST_TYPE_DOUBLE_RANGE
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the minumum of the range
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2764287"></a><h3><a name="gst-value-get-double-range-max"></a>gst_value_get_double_range_max ()</h3><a class="indexterm" name="id2764299"></a><pre class="programlisting">double      gst_value_get_double_range_max  (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value);</pre><p>
+Gets the maximum of the range specified by <em class="parameter"><code>value</code></em>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>value</code></em> :</span></td><td> a GValue initialized to GST_TYPE_DOUBLE_RANGE
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the maxumum of the range
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2764366"></a><h3><a name="gst-value-get-caps"></a>gst_value_get_caps ()</h3><a class="indexterm" name="id2764378"></a><pre class="programlisting">const <a href="gstreamer-GstCaps.html#GstCaps">GstCaps</a>* gst_value_get_caps           (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value);</pre><p>
+Gets the contents of <em class="parameter"><code>value</code></em>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>value</code></em> :</span></td><td> a GValue initialized to GST_TYPE_CAPS
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the contents of <em class="parameter"><code>value</code></em>
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2764451"></a><h3><a name="gst-value-set-caps"></a>gst_value_set_caps ()</h3><a class="indexterm" name="id2764462"></a><pre class="programlisting">void        gst_value_set_caps              (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value,
+                                             const <a href="gstreamer-GstCaps.html#GstCaps">GstCaps</a> *caps);</pre><p>
+Sets the contents of <em class="parameter"><code>value</code></em> to coorespond to <em class="parameter"><code>caps</code></em>.  The actual
+<a href="gstreamer-GstCaps.html#GstCaps"><span class="type">GstCaps</span></a> structure is copied before it is used.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>value</code></em> :</span></td><td> a GValue initialized to GST_TYPE_CAPS
+</td></tr><tr><td><span class="term"><em class="parameter"><code>caps</code></em> :</span></td><td> the caps to set the value to
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2764555"></a><h3><a name="gst-value-get-fraction-numerator"></a>gst_value_get_fraction_numerator ()</h3><a class="indexterm" name="id2764566"></a><pre class="programlisting">int         gst_value_get_fraction_numerator
+                                            (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value);</pre><p>
+Gets the numerator of the fraction specified by <em class="parameter"><code>value</code></em>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>value</code></em> :</span></td><td> a GValue initialized to GST_TYPE_FRACTION
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the numerator of the fraction.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2764634"></a><h3><a name="gst-value-get-fraction-denominator"></a>gst_value_get_fraction_denominator ()</h3><a class="indexterm" name="id2764647"></a><pre class="programlisting">int         gst_value_get_fraction_denominator
+                                            (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value);</pre><p>
+Gets the denominator of the fraction specified by <em class="parameter"><code>value</code></em>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>value</code></em> :</span></td><td> a GValue initialized to GST_TYPE_FRACTION
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the denominator of the fraction.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2764714"></a><h3><a name="gst-value-set-fraction"></a>gst_value_set_fraction ()</h3><a class="indexterm" name="id2764725"></a><pre class="programlisting">void        gst_value_set_fraction          (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value,
+                                             int numerator,
+                                             int denominator);</pre><p>
+Sets <em class="parameter"><code>value</code></em> to the fraction specified by <em class="parameter"><code>numerator</code></em> over <em class="parameter"><code>denominator</code></em>.
+The fraction gets reduced to the smallest numerator and denominator,
+and if necessary the sign is moved to the numerator.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>value</code></em> :</span></td><td> a GValue initialized to GST_TYPE_FRACTION
+</td></tr><tr><td><span class="term"><em class="parameter"><code>numerator</code></em> :</span></td><td> the numerator of the fraction
+</td></tr><tr><td><span class="term"><em class="parameter"><code>denominator</code></em> :</span></td><td> the denominator of the fraction
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2764838"></a><h3><a name="gst-value-fraction-multiply"></a>gst_value_fraction_multiply ()</h3><a class="indexterm" name="id2764850"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gst_value_fraction_multiply     (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *product,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *factor1,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *factor2);</pre><p>
+Multiplies the two GValues containing a GstFraction and sets <em class="parameter"><code>product</code></em>
+to the product of the two fractions.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>product</code></em> :</span></td><td> a GValue initialized to GST_TYPE_FRACTION
+</td></tr><tr><td><span class="term"><em class="parameter"><code>factor1</code></em> :</span></td><td> a GValue initialized to GST_TYPE_FRACTION
+</td></tr><tr><td><span class="term"><em class="parameter"><code>factor2</code></em> :</span></td><td> a GValue initialized to GST_TYPE_FRACTION
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> FALSE in case of an error (like integer overflow), TRUE otherwise.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2764963"></a><h3><a name="gst-value-compare"></a>gst_value_compare ()</h3><a class="indexterm" name="id2764974"></a><pre class="programlisting">int         gst_value_compare               (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value1,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value2);</pre><p>
+Compares <em class="parameter"><code>value1</code></em> and <em class="parameter"><code>value2</code></em>.  If <em class="parameter"><code>value1</code></em> and <em class="parameter"><code>value2</code></em> cannot be
+compared, the function returns GST_VALUE_UNORDERED.  Otherwise,
+if <em class="parameter"><code>value1</code></em> is greater than <em class="parameter"><code>value2</code></em>, GST_VALUE_GREATER is returned.
+If <em class="parameter"><code>value1</code></em> is less than <em class="parameter"><code>value2</code></em>, GST_VALUE_LESSER is returned.
+If the values are equal, GST_VALUE_EQUAL is returned.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>value1</code></em> :</span></td><td> a value to compare
+</td></tr><tr><td><span class="term"><em class="parameter"><code>value2</code></em> :</span></td><td> another value to compare
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> A GstValueCompareType value
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2765107"></a><h3><a name="gst-value-can-compare"></a>gst_value_can_compare ()</h3><a class="indexterm" name="id2765118"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gst_value_can_compare           (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value1,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value2);</pre><p>
+Determines if <em class="parameter"><code>value1</code></em> and <em class="parameter"><code>value2</code></em> can be compared.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>value1</code></em> :</span></td><td> a value to compare
+</td></tr><tr><td><span class="term"><em class="parameter"><code>value2</code></em> :</span></td><td> another value to compare
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> TRUE if the values can be compared
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2765214"></a><h3><a name="gst-value-union"></a>gst_value_union ()</h3><a class="indexterm" name="id2765224"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gst_value_union                 (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *dest,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value1,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value2);</pre><p>
+Creates a GValue cooresponding to the union of <em class="parameter"><code>value1</code></em> and <em class="parameter"><code>value2</code></em>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>dest</code></em> :</span></td><td> the destination value
+</td></tr><tr><td><span class="term"><em class="parameter"><code>value1</code></em> :</span></td><td> a value to union
+</td></tr><tr><td><span class="term"><em class="parameter"><code>value2</code></em> :</span></td><td> another value to union
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> TRUE if the values could be unioned
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2765341"></a><h3><a name="gst-value-can-union"></a>gst_value_can_union ()</h3><a class="indexterm" name="id2765352"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gst_value_can_union             (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value1,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value2);</pre><p>
+Determines if <em class="parameter"><code>value1</code></em> and <em class="parameter"><code>value2</code></em> can be non-trivially unioned.
+Any two values can be trivially unioned by adding both of them
+to a GstValueList.  However, certain types have the possibility
+to be unioned in a simpler way.  For example, an integer range
+and an integer can be unioned if the integer is a subset of the
+integer range.  If there is the possibility that two values can
+be unioned, this function returns TRUE.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>value1</code></em> :</span></td><td> a value to union
+</td></tr><tr><td><span class="term"><em class="parameter"><code>value2</code></em> :</span></td><td> another value to union
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> TRUE if there is a function allowing the two values to
+be unioned.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2765453"></a><h3><a name="gst-value-register-union-func"></a>gst_value_register_union_func ()</h3><a class="indexterm" name="id2765465"></a><pre class="programlisting">void        gst_value_register_union_func   (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Type-Information.html#GType"
+>GType</a> type1,
+                                             <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Type-Information.html#GType"
+>GType</a> type2,
+                                             <a href="gstreamer-GstValue.html#GstValueUnionFunc">GstValueUnionFunc</a> func);</pre><p>
+Registers a union function that can create a union between GValues
+of the type <em class="parameter"><code>type1</code></em> and <em class="parameter"><code>type2</code></em>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>type1</code></em> :</span></td><td> a type to union
+</td></tr><tr><td><span class="term"><em class="parameter"><code>type2</code></em> :</span></td><td> another type to union
+</td></tr><tr><td><span class="term"><em class="parameter"><code>func</code></em> :</span></td><td> a function that implments creating a union between the two types
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2765572"></a><h3><a name="gst-value-subtract"></a>gst_value_subtract ()</h3><a class="indexterm" name="id2765583"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gst_value_subtract              (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *dest,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *minuend,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *subtrahend);</pre><p>
+Subtracts <em class="parameter"><code>subtrahend</code></em> from <em class="parameter"><code>minuend</code></em> and stores the result in <em class="parameter"><code>dest</code></em>.
+Note that this means subtraction as in sets, not as in mathematics.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>dest</code></em> :</span></td><td> the destination value for the result if the subtraction is not empty
+</td></tr><tr><td><span class="term"><em class="parameter"><code>minuend</code></em> :</span></td><td> the value to subtract from
+</td></tr><tr><td><span class="term"><em class="parameter"><code>subtrahend</code></em> :</span></td><td> the value to subtract
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> TRUE if the subtraction is not empty
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2765708"></a><h3><a name="gst-value-can-subtract"></a>gst_value_can_subtract ()</h3><a class="indexterm" name="id2765719"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gst_value_can_subtract          (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *minuend,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *subtrahend);</pre><p>
+Checks if it's possible to subtract <em class="parameter"><code>subtrahend</code></em> from <em class="parameter"><code>minuend</code></em>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>minuend</code></em> :</span></td><td> the value to subtract from
+</td></tr><tr><td><span class="term"><em class="parameter"><code>subtrahend</code></em> :</span></td><td> the value to subtract
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> TRUE if a subtraction is possible
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2765814"></a><h3><a name="gst-value-register-subtract-func"></a>gst_value_register_subtract_func ()</h3><a class="indexterm" name="id2765826"></a><pre class="programlisting">void        gst_value_register_subtract_func
+                                            (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Type-Information.html#GType"
+>GType</a> minuend_type,
+                                             <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Type-Information.html#GType"
+>GType</a> subtrahend_type,
+                                             <a href="gstreamer-GstValue.html#GstValueSubtractFunc">GstValueSubtractFunc</a> func);</pre><p>
+Registers <em class="parameter"><code>func</code></em> as a function capable of subtracting the values of 
+<em class="parameter"><code>subtrahend_type</code></em> from values of <em class="parameter"><code>minuend_type</code></em>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>minuend_type</code></em> :</span></td><td> type of the minuend
+</td></tr><tr><td><span class="term"><em class="parameter"><code>subtrahend_type</code></em> :</span></td><td> type of the subtrahend
+</td></tr><tr><td><span class="term"><em class="parameter"><code>func</code></em> :</span></td><td> function to use
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2765940"></a><h3><a name="gst-value-intersect"></a>gst_value_intersect ()</h3><a class="indexterm" name="id2765951"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gst_value_intersect             (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *dest,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value1,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value2);</pre><p>
+Calculates the intersection of two values.  If the values have
+a non-empty intersection, the value representing the intersection
+is placed in <em class="parameter"><code>dest</code></em>.  If the intersection is non-empty, <em class="parameter"><code>dest</code></em> is
+not modified.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>dest</code></em> :</span></td><td> a uninitialized <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+><span class="type">GValue</span></a> that will hold the calculated
+intersection value
+</td></tr><tr><td><span class="term"><em class="parameter"><code>value1</code></em> :</span></td><td> a value to intersect
+</td></tr><tr><td><span class="term"><em class="parameter"><code>value2</code></em> :</span></td><td> another value to intersect
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> TRUE if the intersection is non-empty
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2766079"></a><h3><a name="gst-value-can-intersect"></a>gst_value_can_intersect ()</h3><a class="indexterm" name="id2766090"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gst_value_can_intersect         (const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value1,
+                                             const <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Generic-values.html#GValue"
+>GValue</a> *value2);</pre><p>
+Determines if intersecting two values will produce a valid result.
+Two values will produce a valid intersection if they have the same
+type, or if there is a method (registered by
+<span class="type">gst_value_register_intersection_func</span>) to calculate the intersection.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>value1</code></em> :</span></td><td> a value to intersect
+</td></tr><tr><td><span class="term"><em class="parameter"><code>value2</code></em> :</span></td><td> another value to intersect
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> TRUE if the values can intersect
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2766187"></a><h3><a name="gst-value-register-intersect-func"></a>gst_value_register_intersect_func ()</h3><a class="indexterm" name="id2766199"></a><pre class="programlisting">void        gst_value_register_intersect_func
+                                            (<a
+href="/usr/share/gtk-doc/html/gobject/gobject-Type-Information.html#GType"
+>GType</a> type1,
+                                             <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Type-Information.html#GType"
+>GType</a> type2,
+                                             <a href="gstreamer-GstValue.html#GstValueIntersectFunc">GstValueIntersectFunc</a> func);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>type1</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>type2</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>func</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="gstreamer-GstUtils.html"><b>&lt;&lt; GstUtils</b></a></td><td align="right"><a accesskey="n" href="gstreamer-GstVersion.html"><b>GstVersion &gt;&gt;</b></a></td></tr></table></body></html>

@@ -1,0 +1,1656 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>bonobo-config-database</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.69.1">
+<link rel="start" href="index.html" title="Libbonobo Reference Manual">
+<link rel="up" href="misc.html" title="Miscellaneous">
+<link rel="prev" href="libbonobo-faq.html" title="Common Questions">
+<meta name="generator" content="GTK-Doc V1.4 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="general.html" title="General">
+<link rel="chapter" href="factories.html" title="Objects, Factories, Reference Counting">
+<link rel="chapter" href="property-bags.html" title="Property Bags, Events, Listeners">
+<link rel="chapter" href="monikers.html" title="Monikers">
+<link rel="chapter" href="streams.html" title="Storages and Streams">
+<link rel="chapter" href="persist.html" title="Persistency">
+<link rel="chapter" href="misc.html" title="Miscellaneous">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="libbonobo-faq.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="misc.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Libbonobo Reference Manual</th>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="libbonobo-bonobo-config-database"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">bonobo-config-database</span></h2>
+<p>bonobo-config-database &#8212; </p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+<a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a>*      <a href="libbonobo-bonobo-config-database.html#bonobo-config-get-string">bonobo_config_get_string</a>        (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             CORBA_Environment *opt_ev);
+<a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a>*      <a href="libbonobo-bonobo-config-database.html#bonobo-config-get-string-with-default">bonobo_config_get_string_with_default</a>
+                                            (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *defval,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> *def);
+<a
+href="../glib/glib-Basic-Types.html#gint16"
+>gint16</a>      <a href="libbonobo-bonobo-config-database.html#bonobo-config-get-short">bonobo_config_get_short</a>         (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             CORBA_Environment *opt_ev);
+<a
+href="../glib/glib-Basic-Types.html#gint16"
+>gint16</a>      <a href="libbonobo-bonobo-config-database.html#bonobo-config-get-short-with-default">bonobo_config_get_short_with_default</a>
+                                            (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#gint16"
+>gint16</a> defval,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> *def);
+<a
+href="../glib/glib-Basic-Types.html#guint16"
+>guint16</a>     <a href="libbonobo-bonobo-config-database.html#bonobo-config-get-ushort">bonobo_config_get_ushort</a>        (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             CORBA_Environment *opt_ev);
+<a
+href="../glib/glib-Basic-Types.html#guint16"
+>guint16</a>     <a href="libbonobo-bonobo-config-database.html#bonobo-config-get-ushort-with-default">bonobo_config_get_ushort_with_default</a>
+                                            (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#guint16"
+>guint16</a> defval,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> *def);
+<a
+href="../glib/glib-Basic-Types.html#gint32"
+>gint32</a>      <a href="libbonobo-bonobo-config-database.html#bonobo-config-get-long">bonobo_config_get_long</a>          (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             CORBA_Environment *opt_ev);
+<a
+href="../glib/glib-Basic-Types.html#gint32"
+>gint32</a>      <a href="libbonobo-bonobo-config-database.html#bonobo-config-get-long-with-default">bonobo_config_get_long_with_default</a>
+                                            (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#gint32"
+>gint32</a> defval,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> *def);
+<a
+href="../glib/glib-Basic-Types.html#guint32"
+>guint32</a>     <a href="libbonobo-bonobo-config-database.html#bonobo-config-get-ulong">bonobo_config_get_ulong</a>         (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             CORBA_Environment *opt_ev);
+<a
+href="../glib/glib-Basic-Types.html#guint32"
+>guint32</a>     <a href="libbonobo-bonobo-config-database.html#bonobo-config-get-ulong-with-default">bonobo_config_get_ulong_with_default</a>
+                                            (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#guint32"
+>guint32</a> defval,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> *def);
+<a
+href="../glib/glib-Basic-Types.html#gfloat"
+>gfloat</a>      <a href="libbonobo-bonobo-config-database.html#bonobo-config-get-float">bonobo_config_get_float</a>         (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             CORBA_Environment *opt_ev);
+<a
+href="../glib/glib-Basic-Types.html#gfloat"
+>gfloat</a>      <a href="libbonobo-bonobo-config-database.html#bonobo-config-get-float-with-default">bonobo_config_get_float_with_default</a>
+                                            (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#gfloat"
+>gfloat</a> defval,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> *def);
+<a
+href="../glib/glib-Basic-Types.html#gdouble"
+>gdouble</a>     <a href="libbonobo-bonobo-config-database.html#bonobo-config-get-double">bonobo_config_get_double</a>        (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             CORBA_Environment *opt_ev);
+<a
+href="../glib/glib-Basic-Types.html#gdouble"
+>gdouble</a>     <a href="libbonobo-bonobo-config-database.html#bonobo-config-get-double-with-default">bonobo_config_get_double_with_default</a>
+                                            (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#gdouble"
+>gdouble</a> defval,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> *def);
+<a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="libbonobo-bonobo-config-database.html#bonobo-config-get-boolean">bonobo_config_get_boolean</a>       (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             CORBA_Environment *opt_ev);
+<a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="libbonobo-bonobo-config-database.html#bonobo-config-get-boolean-with-default">bonobo_config_get_boolean_with_default</a>
+                                            (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> defval,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> *def);
+<a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a>       <a href="libbonobo-bonobo-config-database.html#bonobo-config-get-char">bonobo_config_get_char</a>          (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             CORBA_Environment *opt_ev);
+<a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a>       <a href="libbonobo-bonobo-config-database.html#bonobo-config-get-char-with-default">bonobo_config_get_char_with_default</a>
+                                            (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> defval,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> *def);
+CORBA_any*  <a href="libbonobo-bonobo-config-database.html#bonobo-config-get-value">bonobo_config_get_value</a>         (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             CORBA_TypeCode opt_tc,
+                                             CORBA_Environment *opt_ev);
+void        <a href="libbonobo-bonobo-config-database.html#bonobo-config-set-string">bonobo_config_set_string</a>        (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             const char *value,
+                                             CORBA_Environment *opt_ev);
+void        <a href="libbonobo-bonobo-config-database.html#bonobo-config-set-short">bonobo_config_set_short</a>         (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#gint16"
+>gint16</a> value,
+                                             CORBA_Environment *opt_ev);
+void        <a href="libbonobo-bonobo-config-database.html#bonobo-config-set-ushort">bonobo_config_set_ushort</a>        (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#guint16"
+>guint16</a> value,
+                                             CORBA_Environment *opt_ev);
+void        <a href="libbonobo-bonobo-config-database.html#bonobo-config-set-long">bonobo_config_set_long</a>          (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#gint32"
+>gint32</a> value,
+                                             CORBA_Environment *opt_ev);
+void        <a href="libbonobo-bonobo-config-database.html#bonobo-config-set-ulong">bonobo_config_set_ulong</a>         (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#guint32"
+>guint32</a> value,
+                                             CORBA_Environment *opt_ev);
+void        <a href="libbonobo-bonobo-config-database.html#bonobo-config-set-float">bonobo_config_set_float</a>         (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#gfloat"
+>gfloat</a> value,
+                                             CORBA_Environment *opt_ev);
+void        <a href="libbonobo-bonobo-config-database.html#bonobo-config-set-double">bonobo_config_set_double</a>        (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#gdouble"
+>gdouble</a> value,
+                                             CORBA_Environment *opt_ev);
+void        <a href="libbonobo-bonobo-config-database.html#bonobo-config-set-boolean">bonobo_config_set_boolean</a>       (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> value,
+                                             CORBA_Environment *opt_ev);
+void        <a href="libbonobo-bonobo-config-database.html#bonobo-config-set-char">bonobo_config_set_char</a>          (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> value,
+                                             CORBA_Environment *opt_ev);
+void        <a href="libbonobo-bonobo-config-database.html#bonobo-config-set-value">bonobo_config_set_value</a>         (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             CORBA_any *value,
+                                             CORBA_Environment *opt_ev);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2984549"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2984559"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2984564"></a><h3>
+<a name="bonobo-config-get-string"></a>bonobo_config_get_string ()</h3>
+<a class="indexterm" name="id2984575"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a>*      bonobo_config_get_string        (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             CORBA_Environment *opt_ev);</pre>
+<p>
+Get a string from the configuration database</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>db</code></em>&#160;:</span></td>
+<td> a reference to the database object
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td> key of the value to get
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>opt_ev</code></em>&#160;:</span></td>
+<td> an optional CORBA_Environment to return failure codes
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the value contained in the database, or zero on error.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2984682"></a><h3>
+<a name="bonobo-config-get-string-with-default"></a>bonobo_config_get_string_with_default ()</h3>
+<a class="indexterm" name="id2984694"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a>*      bonobo_config_get_string_with_default
+                                            (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *defval,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> *def);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>db</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>defval</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>def</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2984815"></a><h3>
+<a name="bonobo-config-get-short"></a>bonobo_config_get_short ()</h3>
+<a class="indexterm" name="id2984826"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gint16"
+>gint16</a>      bonobo_config_get_short         (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             CORBA_Environment *opt_ev);</pre>
+<p>
+Get a 16 bit integer from the configuration database</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>db</code></em>&#160;:</span></td>
+<td> a reference to the database object
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td> key of the value to get
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>opt_ev</code></em>&#160;:</span></td>
+<td> an optional CORBA_Environment to return failure codes
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the value contained in the database.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2984932"></a><h3>
+<a name="bonobo-config-get-short-with-default"></a>bonobo_config_get_short_with_default ()</h3>
+<a class="indexterm" name="id2984944"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gint16"
+>gint16</a>      bonobo_config_get_short_with_default
+                                            (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#gint16"
+>gint16</a> defval,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> *def);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>db</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>defval</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>def</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2985065"></a><h3>
+<a name="bonobo-config-get-ushort"></a>bonobo_config_get_ushort ()</h3>
+<a class="indexterm" name="id2985076"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#guint16"
+>guint16</a>     bonobo_config_get_ushort        (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             CORBA_Environment *opt_ev);</pre>
+<p>
+Get a 16 bit unsigned integer from the configuration database</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>db</code></em>&#160;:</span></td>
+<td> a reference to the database object
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td> key of the value to get
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>opt_ev</code></em>&#160;:</span></td>
+<td> an optional CORBA_Environment to return failure codes
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the value contained in the database.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2985183"></a><h3>
+<a name="bonobo-config-get-ushort-with-default"></a>bonobo_config_get_ushort_with_default ()</h3>
+<a class="indexterm" name="id2985194"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#guint16"
+>guint16</a>     bonobo_config_get_ushort_with_default
+                                            (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#guint16"
+>guint16</a> defval,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> *def);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>db</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>defval</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>def</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2985315"></a><h3>
+<a name="bonobo-config-get-long"></a>bonobo_config_get_long ()</h3>
+<a class="indexterm" name="id2985326"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gint32"
+>gint32</a>      bonobo_config_get_long          (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             CORBA_Environment *opt_ev);</pre>
+<p>
+Get a 32 bit integer from the configuration database</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>db</code></em>&#160;:</span></td>
+<td> a reference to the database object
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td> key of the value to get
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>opt_ev</code></em>&#160;:</span></td>
+<td> an optional CORBA_Environment to return failure codes
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the value contained in the database.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2985433"></a><h3>
+<a name="bonobo-config-get-long-with-default"></a>bonobo_config_get_long_with_default ()</h3>
+<a class="indexterm" name="id2985445"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gint32"
+>gint32</a>      bonobo_config_get_long_with_default
+                                            (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#gint32"
+>gint32</a> defval,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> *def);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>db</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>defval</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>def</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2985565"></a><h3>
+<a name="bonobo-config-get-ulong"></a>bonobo_config_get_ulong ()</h3>
+<a class="indexterm" name="id2985576"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#guint32"
+>guint32</a>     bonobo_config_get_ulong         (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             CORBA_Environment *opt_ev);</pre>
+<p>
+Get a 32 bit unsigned integer from the configuration database</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>db</code></em>&#160;:</span></td>
+<td> a reference to the database object
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td> key of the value to get
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>opt_ev</code></em>&#160;:</span></td>
+<td> an optional CORBA_Environment to return failure codes
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the value contained in the database.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2985683"></a><h3>
+<a name="bonobo-config-get-ulong-with-default"></a>bonobo_config_get_ulong_with_default ()</h3>
+<a class="indexterm" name="id2985695"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#guint32"
+>guint32</a>     bonobo_config_get_ulong_with_default
+                                            (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#guint32"
+>guint32</a> defval,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> *def);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>db</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>defval</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>def</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2985816"></a><h3>
+<a name="bonobo-config-get-float"></a>bonobo_config_get_float ()</h3>
+<a class="indexterm" name="id2985827"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gfloat"
+>gfloat</a>      bonobo_config_get_float         (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             CORBA_Environment *opt_ev);</pre>
+<p>
+Get a single precision floating point value from the configuration database</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>db</code></em>&#160;:</span></td>
+<td> a reference to the database object
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td> key of the value to get
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>opt_ev</code></em>&#160;:</span></td>
+<td> an optional CORBA_Environment to return failure codes
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the value contained in the database.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2985934"></a><h3>
+<a name="bonobo-config-get-float-with-default"></a>bonobo_config_get_float_with_default ()</h3>
+<a class="indexterm" name="id2985946"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gfloat"
+>gfloat</a>      bonobo_config_get_float_with_default
+                                            (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#gfloat"
+>gfloat</a> defval,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> *def);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>db</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>defval</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>def</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2986066"></a><h3>
+<a name="bonobo-config-get-double"></a>bonobo_config_get_double ()</h3>
+<a class="indexterm" name="id2986078"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gdouble"
+>gdouble</a>     bonobo_config_get_double        (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             CORBA_Environment *opt_ev);</pre>
+<p>
+Get a double precision floating point value from the configuration database</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>db</code></em>&#160;:</span></td>
+<td> a reference to the database object
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td> key of the value to get
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>opt_ev</code></em>&#160;:</span></td>
+<td> an optional CORBA_Environment to return failure codes
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the value contained in the database.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2986185"></a><h3>
+<a name="bonobo-config-get-double-with-default"></a>bonobo_config_get_double_with_default ()</h3>
+<a class="indexterm" name="id2986196"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gdouble"
+>gdouble</a>     bonobo_config_get_double_with_default
+                                            (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#gdouble"
+>gdouble</a> defval,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> *def);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>db</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>defval</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>def</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2986317"></a><h3>
+<a name="bonobo-config-get-boolean"></a>bonobo_config_get_boolean ()</h3>
+<a class="indexterm" name="id2986329"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    bonobo_config_get_boolean       (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             CORBA_Environment *opt_ev);</pre>
+<p>
+Get a boolean value from the configuration database</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>db</code></em>&#160;:</span></td>
+<td> a reference to the database object
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td> key of the value to get
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>opt_ev</code></em>&#160;:</span></td>
+<td> an optional CORBA_Environment to return failure codes
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the value contained in the database.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2986435"></a><h3>
+<a name="bonobo-config-get-boolean-with-default"></a>bonobo_config_get_boolean_with_default ()</h3>
+<a class="indexterm" name="id2986447"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    bonobo_config_get_boolean_with_default
+                                            (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> defval,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> *def);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>db</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>defval</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>def</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2986568"></a><h3>
+<a name="bonobo-config-get-char"></a>bonobo_config_get_char ()</h3>
+<a class="indexterm" name="id2986579"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a>       bonobo_config_get_char          (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             CORBA_Environment *opt_ev);</pre>
+<p>
+Get a 8 bit character value from the configuration database</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>db</code></em>&#160;:</span></td>
+<td> a reference to the database object
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td> key of the value to get
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>opt_ev</code></em>&#160;:</span></td>
+<td> an optional CORBA_Environment to return failure codes
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the value contained in the database.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2986686"></a><h3>
+<a name="bonobo-config-get-char-with-default"></a>bonobo_config_get_char_with_default ()</h3>
+<a class="indexterm" name="id2986698"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a>       bonobo_config_get_char_with_default
+                                            (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> defval,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> *def);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>db</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>defval</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>def</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2986818"></a><h3>
+<a name="bonobo-config-get-value"></a>bonobo_config_get_value ()</h3>
+<a class="indexterm" name="id2986828"></a><pre class="programlisting">CORBA_any*  bonobo_config_get_value         (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             CORBA_TypeCode opt_tc,
+                                             CORBA_Environment *opt_ev);</pre>
+<p>
+Get a value from the configuration database</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>db</code></em>&#160;:</span></td>
+<td> a reference to the database object
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td> key of the value to get
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>opt_tc</code></em>&#160;:</span></td>
+<td> the type of the value, optional
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>opt_ev</code></em>&#160;:</span></td>
+<td> an optional CORBA_Environment to return failure codes
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the value contained in the database, or zero on error.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2986958"></a><h3>
+<a name="bonobo-config-set-string"></a>bonobo_config_set_string ()</h3>
+<a class="indexterm" name="id2986969"></a><pre class="programlisting">void        bonobo_config_set_string        (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             const char *value,
+                                             CORBA_Environment *opt_ev);</pre>
+<p>
+Set a string value in the configuration database.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>db</code></em>&#160;:</span></td>
+<td> a reference to the database object
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td> key of the value to set
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> the new value
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>opt_ev</code></em>&#160;:</span></td>
+<td> an optional CORBA_Environment to return failure codes
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2987086"></a><h3>
+<a name="bonobo-config-set-short"></a>bonobo_config_set_short ()</h3>
+<a class="indexterm" name="id2987097"></a><pre class="programlisting">void        bonobo_config_set_short         (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#gint16"
+>gint16</a> value,
+                                             CORBA_Environment *opt_ev);</pre>
+<p>
+Set a 16 bit integer value in the configuration database.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>db</code></em>&#160;:</span></td>
+<td> a reference to the database object
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td> key of the value to set
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> the new value
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>opt_ev</code></em>&#160;:</span></td>
+<td> an optional CORBA_Environment to return failure codes
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2987214"></a><h3>
+<a name="bonobo-config-set-ushort"></a>bonobo_config_set_ushort ()</h3>
+<a class="indexterm" name="id2987225"></a><pre class="programlisting">void        bonobo_config_set_ushort        (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#guint16"
+>guint16</a> value,
+                                             CORBA_Environment *opt_ev);</pre>
+<p>
+Set a 16 bit unsigned integer value in the configuration database.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>db</code></em>&#160;:</span></td>
+<td> a reference to the database object
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td> key of the value to set
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> the new value
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>opt_ev</code></em>&#160;:</span></td>
+<td> an optional CORBA_Environment to return failure codes
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2987343"></a><h3>
+<a name="bonobo-config-set-long"></a>bonobo_config_set_long ()</h3>
+<a class="indexterm" name="id2987353"></a><pre class="programlisting">void        bonobo_config_set_long          (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#gint32"
+>gint32</a> value,
+                                             CORBA_Environment *opt_ev);</pre>
+<p>
+Set a 32 bit integer value in the configuration database.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>db</code></em>&#160;:</span></td>
+<td> a reference to the database object
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td> key of the value to set
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> the new value
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>opt_ev</code></em>&#160;:</span></td>
+<td> an optional CORBA_Environment to return failure codes
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2987471"></a><h3>
+<a name="bonobo-config-set-ulong"></a>bonobo_config_set_ulong ()</h3>
+<a class="indexterm" name="id2987482"></a><pre class="programlisting">void        bonobo_config_set_ulong         (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#guint32"
+>guint32</a> value,
+                                             CORBA_Environment *opt_ev);</pre>
+<p>
+Set a 32 bit unsigned integer value in the configuration database.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>db</code></em>&#160;:</span></td>
+<td> a reference to the database object
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td> key of the value to set
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> the new value
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>opt_ev</code></em>&#160;:</span></td>
+<td> an optional CORBA_Environment to return failure codes
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2987599"></a><h3>
+<a name="bonobo-config-set-float"></a>bonobo_config_set_float ()</h3>
+<a class="indexterm" name="id2987610"></a><pre class="programlisting">void        bonobo_config_set_float         (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#gfloat"
+>gfloat</a> value,
+                                             CORBA_Environment *opt_ev);</pre>
+<p>
+Set a single precision floating point value in the configuration database.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>db</code></em>&#160;:</span></td>
+<td> a reference to the database object
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td> key of the value to set
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> the new value
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>opt_ev</code></em>&#160;:</span></td>
+<td> an optional CORBA_Environment to return failure codes
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2987727"></a><h3>
+<a name="bonobo-config-set-double"></a>bonobo_config_set_double ()</h3>
+<a class="indexterm" name="id2987738"></a><pre class="programlisting">void        bonobo_config_set_double        (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#gdouble"
+>gdouble</a> value,
+                                             CORBA_Environment *opt_ev);</pre>
+<p>
+Set a double precision floating point value in the configuration database.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>db</code></em>&#160;:</span></td>
+<td> a reference to the database object
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td> key of the value to set
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> the new value
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>opt_ev</code></em>&#160;:</span></td>
+<td> an optional CORBA_Environment to return failure codes
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2987856"></a><h3>
+<a name="bonobo-config-set-boolean"></a>bonobo_config_set_boolean ()</h3>
+<a class="indexterm" name="id2987868"></a><pre class="programlisting">void        bonobo_config_set_boolean       (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> value,
+                                             CORBA_Environment *opt_ev);</pre>
+<p>
+Set a boolean value in the configuration database.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>db</code></em>&#160;:</span></td>
+<td> a reference to the database object
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td> key of the value to set
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> the new value
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>opt_ev</code></em>&#160;:</span></td>
+<td> an optional CORBA_Environment to return failure codes
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2987984"></a><h3>
+<a name="bonobo-config-set-char"></a>bonobo_config_set_char ()</h3>
+<a class="indexterm" name="id2987995"></a><pre class="programlisting">void        bonobo_config_set_char          (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> value,
+                                             CORBA_Environment *opt_ev);</pre>
+<p>
+Set a 8 bit characte value in the configuration database.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>db</code></em>&#160;:</span></td>
+<td> a reference to the database object
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td> key of the value to set
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> the new value
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>opt_ev</code></em>&#160;:</span></td>
+<td> an optional CORBA_Environment to return failure codes
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2988113"></a><h3>
+<a name="bonobo-config-set-value"></a>bonobo_config_set_value ()</h3>
+<a class="indexterm" name="id2988124"></a><pre class="programlisting">void        bonobo_config_set_value         (Bonobo_ConfigDatabase db,
+                                             const char *key,
+                                             CORBA_any *value,
+                                             CORBA_Environment *opt_ev);</pre>
+<p>
+Set a value in the configuration database.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>db</code></em>&#160;:</span></td>
+<td> a reference to the database object
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td> key of the value to set
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> the new value
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>opt_ev</code></em>&#160;:</span></td>
+<td> an optional CORBA_Environment to return failure codes
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="libbonobo-faq.html"><b>&lt;&lt;&#160;Common Questions</b></a></td>
+<td align="right"></td>
+</tr></table>
+</body>
+</html>

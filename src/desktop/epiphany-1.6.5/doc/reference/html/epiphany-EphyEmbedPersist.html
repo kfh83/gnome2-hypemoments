@@ -1,0 +1,712 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>EphyEmbedPersist</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Epiphany Reference Manual">
+<link rel="up" href="ch01.html" title="Epiphany">
+<link rel="prev" href="epiphany-EphyEmbedSingle.html" title="EphyEmbedSingle">
+<link rel="next" href="epiphany-EphyEmbedFactory.html" title="EphyEmbedFactory">
+<meta name="generator" content="GTK-Doc V1.4 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Epiphany">
+<link rel="chapter" href="ch02.html" title="Incomplete">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="epiphany-EphyEmbedSingle.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Epiphany Reference Manual</th>
+<td><a accesskey="n" href="epiphany-EphyEmbedFactory.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="epiphany-EphyEmbedPersist"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">EphyEmbedPersist</span></h2>
+<p>EphyEmbedPersist &#8212; A class to download files</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+void        <a href="epiphany-EphyEmbedPersist.html#ephy-embed-persist-set-dest">ephy_embed_persist_set_dest</a>     (EphyEmbedPersist *persist,
+                                             const char *value);
+void        <a href="epiphany-EphyEmbedPersist.html#ephy-embed-persist-set-embed">ephy_embed_persist_set_embed</a>    (EphyEmbedPersist *persist,
+                                             <a href="EphyEmbed.html" title="EphyEmbed">EphyEmbed</a> *value);
+void        <a href="epiphany-EphyEmbedPersist.html#ephy-embed-persist-set-fc-title">ephy_embed_persist_set_fc_title</a> (EphyEmbedPersist *persist,
+                                             const char *value);
+void        <a href="epiphany-EphyEmbedPersist.html#ephy-embed-persist-set-fc-parent">ephy_embed_persist_set_fc_parent</a>
+                                            (EphyEmbedPersist *persist,
+                                             GtkWindow *value);
+void        <a href="epiphany-EphyEmbedPersist.html#ephy-embed-persist-set-flags">ephy_embed_persist_set_flags</a>    (EphyEmbedPersist *persist,
+                                             EphyEmbedPersistFlags value);
+void        <a href="epiphany-EphyEmbedPersist.html#ephy-embed-persist-set-max-size">ephy_embed_persist_set_max_size</a> (EphyEmbedPersist *persist,
+                                             gint64 value);
+void        <a href="epiphany-EphyEmbedPersist.html#ephy-embed-persist-set-persist-key">ephy_embed_persist_set_persist_key</a>
+                                            (EphyEmbedPersist *persist,
+                                             const char *value);
+void        <a href="epiphany-EphyEmbedPersist.html#ephy-embed-persist-set-source">ephy_embed_persist_set_source</a>   (EphyEmbedPersist *persist,
+                                             const char *value);
+const char* <a href="epiphany-EphyEmbedPersist.html#ephy-embed-persist-get-dest">ephy_embed_persist_get_dest</a>     (EphyEmbedPersist *persist);
+<a href="EphyEmbed.html" title="EphyEmbed">EphyEmbed</a>*  <a href="epiphany-EphyEmbedPersist.html#ephy-embed-persist-get-embed">ephy_embed_persist_get_embed</a>    (EphyEmbedPersist *persist);
+const char* <a href="epiphany-EphyEmbedPersist.html#ephy-embed-persist-get-fc-title">ephy_embed_persist_get_fc_title</a> (EphyEmbedPersist *persist);
+GtkWindow*  <a href="epiphany-EphyEmbedPersist.html#ephy-embed-persist-get-fc-parent">ephy_embed_persist_get_fc_parent</a>
+                                            (EphyEmbedPersist *persist);
+EphyEmbedPersistFlags <a href="epiphany-EphyEmbedPersist.html#ephy-embed-persist-get-flags">ephy_embed_persist_get_flags</a>
+                                            (EphyEmbedPersist *persist);
+gint64      <a href="epiphany-EphyEmbedPersist.html#ephy-embed-persist-get-max-size">ephy_embed_persist_get_max_size</a> (EphyEmbedPersist *persist);
+const char* <a href="epiphany-EphyEmbedPersist.html#ephy-embed-persist-get-persist-key">ephy_embed_persist_get_persist_key</a>
+                                            (EphyEmbedPersist *persist);
+const char* <a href="epiphany-EphyEmbedPersist.html#ephy-embed-persist-get-source">ephy_embed_persist_get_source</a>   (EphyEmbedPersist *persist);
+gboolean    <a href="epiphany-EphyEmbedPersist.html#ephy-embed-persist-save">ephy_embed_persist_save</a>         (EphyEmbedPersist *persist);
+void        <a href="epiphany-EphyEmbedPersist.html#ephy-embed-persist-cancel">ephy_embed_persist_cancel</a>       (EphyEmbedPersist *persist);
+char*       <a href="epiphany-EphyEmbedPersist.html#ephy-embed-persist-to-string">ephy_embed_persist_to_string</a>    (EphyEmbedPersist *persist);
+
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2567409"></a><h2>Description</h2>
+<p>
+An <span class="type">EphyEmbedPersist</span> is a relatively simple way to save a web page or file to
+disk. It is an abstract class, implemented by <span class="type">MozillaEmbedPersist</span>.
+</p>
+<p>
+To create an <span class="type">EphyEmbedPersist</span>, use <a href="epiphany-EphyEmbedFactory.html#ephy-embed-factory-new-object"><code class="function">ephy_embed_factory_new_object()</code></a>. Next, call
+<a href="epiphany-EphyEmbedPersist.html#ephy-embed-persist-set-flags"><code class="function">ephy_embed_persist_set_flags()</code></a> and <a href="epiphany-EphyEmbedPersist.html#ephy-embed-persist-set-embed"><code class="function">ephy_embed_persist_set_embed()</code></a>. Depending
+on the flags, you may also want to call <a href="epiphany-EphyEmbedPersist.html#ephy-embed-persist-set-dest"><code class="function">ephy_embed_persist_set_dest()</code></a> or
+<a href="epiphany-EphyEmbedPersist.html#ephy-embed-persist-set-source"><code class="function">ephy_embed_persist_set_source()</code></a>. Finally, call <a href="epiphany-EphyEmbedPersist.html#ephy-embed-persist-save"><code class="function">ephy_embed_persist_save()</code></a> to
+save the file.
+</p>
+<p>
+</p>
+<div class="example">
+<a name="id2567509"></a><p class="title"><b>Example&#160;3.&#160;Saving the current web page to disk</b></p>
+<pre class="programlisting">#include &lt;epiphany/ephy-embed-persist.h&gt;
+#include &lt;epiphany/ephy-embed.h&gt;
+
+static void
+save_source_completed_cb (EphyEmbedPersist *persist,
+			  gpointer dummy)
+{
+	g_print ("Download to %s complete.\n",
+		 ephy_embed_persist_get_dest (persist));
+}
+
+void
+save_page (EphyEmbed *embed,
+	   const char *filename)
+{
+	EphyEmbedPersist *persist;
+
+	persist = EPHY_EMBED_PERSIST
+		(ephy_embed_factory_new_object ("EphyEmbedPersist"));
+
+	ephy_embed_persist_set_embed (persist, embed);
+	ephy_embed_persist_set_flags (persist, EMBED_PERSIST_NO_VIEW |
+					       EMBED_PERSIST_COPY_PAGE);
+	ephy_embed_persist_set_dest (persist, filename);
+
+	g_signal_connect (persist, "completed",
+			  G_CALLBACK (save_source_completed_cb), NULL);
+	
+	ephy_embed_persist_save (persist);
+
+	g_object_unref (persist);
+}
+</pre>
+</div>
+<p>
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2550231"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2540153"></a><h3>
+<a name="ephy-embed-persist-set-dest"></a>ephy_embed_persist_set_dest ()</h3>
+<a class="indexterm" name="id2534372"></a><pre class="programlisting">void        ephy_embed_persist_set_dest     (EphyEmbedPersist *persist,
+                                             const char *value);</pre>
+<p>
+Sets the path to which <em class="parameter"><code>persist</code></em> should save data.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>persist</code></em>&#160;:</span></td>
+<td> an <span class="type">EphyEmbedPersist</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> the path to which <em class="parameter"><code>persist</code></em> should save data
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2566168"></a><h3>
+<a name="ephy-embed-persist-set-embed"></a>ephy_embed_persist_set_embed ()</h3>
+<a class="indexterm" name="id2566178"></a><pre class="programlisting">void        ephy_embed_persist_set_embed    (EphyEmbedPersist *persist,
+                                             <a href="EphyEmbed.html" title="EphyEmbed">EphyEmbed</a> *value);</pre>
+<p>
+Sets the <a href="EphyEmbed.html" title="EphyEmbed"><span class="type">EphyEmbed</span></a> from which <em class="parameter"><code>persist</code></em> will download data.
+</p>
+<p>
+An <a href="EphyEmbed.html" title="EphyEmbed"><span class="type">EphyEmbed</span></a> is absolutely required to download if <em class="parameter"><code>persist</code></em>'s
+<span class="type">EphyEmbedPersistFlags</span> include <code class="literal">EPHY_EMBED_PERSIST_COPY_PAGE</code>. Regardless, an
+<a href="EphyEmbed.html" title="EphyEmbed"><span class="type">EphyEmbed</span></a> should be set for <span class="emphasis"><em>every</em></span> <span class="type">EphyEmbedPersist</span>,
+since it determines request information such as the referring page.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>persist</code></em>&#160;:</span></td>
+<td> an <span class="type">EphyEmbedPersist</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> a parent <a href="EphyEmbed.html" title="EphyEmbed"><span class="type">EphyEmbed</span></a>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2566324"></a><h3>
+<a name="ephy-embed-persist-set-fc-title"></a>ephy_embed_persist_set_fc_title ()</h3>
+<a class="indexterm" name="id2566335"></a><pre class="programlisting">void        ephy_embed_persist_set_fc_title (EphyEmbedPersist *persist,
+                                             const char *value);</pre>
+<p>
+Sets the title of the filechooser window. The filechooser will only be
+displayed if <code class="literal">EPHY_EMBED_PERSIST_ASK_DESTINATION</code> has been set with
+<a href="epiphany-EphyEmbedPersist.html#ephy-embed-persist-set-flags"><code class="function">ephy_embed_persist_set_flags()</code></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>persist</code></em>&#160;:</span></td>
+<td> an <span class="type">EphyEmbedPersist</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> the title to be displayed by the filechooser
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2564446"></a><h3>
+<a name="ephy-embed-persist-set-fc-parent"></a>ephy_embed_persist_set_fc_parent ()</h3>
+<a class="indexterm" name="id2564457"></a><pre class="programlisting">void        ephy_embed_persist_set_fc_parent
+                                            (EphyEmbedPersist *persist,
+                                             GtkWindow *value);</pre>
+<p>
+Sets the <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a> which should be <em class="parameter"><code>persist</code></em>'s filechooser's parent. The
+filechooser will only be displayed if <code class="literal">EPHY_EMBED_PERSIST_ASK_DESTINATION</code> has been
+set with <a href="epiphany-EphyEmbedPersist.html#ephy-embed-persist-set-flags"><code class="function">ephy_embed_persist_set_flags()</code></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>persist</code></em>&#160;:</span></td>
+<td> an <span class="type">EphyEmbedPersist</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> the <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a> which should be the filechooser's parent
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2564575"></a><h3>
+<a name="ephy-embed-persist-set-flags"></a>ephy_embed_persist_set_flags ()</h3>
+<a class="indexterm" name="id2564586"></a><pre class="programlisting">void        ephy_embed_persist_set_flags    (EphyEmbedPersist *persist,
+                                             EphyEmbedPersistFlags value);</pre>
+<p>
+Sets the flags to be used for <em class="parameter"><code>persist</code></em>'s download.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>persist</code></em>&#160;:</span></td>
+<td> an <span class="type">EphyEmbedPersist</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> the desired <span class="type">EphyEmbedPersistFlags</span>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2564677"></a><h3>
+<a name="ephy-embed-persist-set-max-size"></a>ephy_embed_persist_set_max_size ()</h3>
+<a class="indexterm" name="id2564688"></a><pre class="programlisting">void        ephy_embed_persist_set_max_size (EphyEmbedPersist *persist,
+                                             gint64 value);</pre>
+<p>
+Sets the maximum size of <em class="parameter"><code>persist</code></em>'s download.
+</p>
+<p>
+If the requested file is discovered to be larger than <em class="parameter"><code>value</code></em>, the download
+will be aborted. Note that <em class="parameter"><code>persist</code></em> will have to actually begin downloading
+before it can abort, since it doesn't know the filesize before the download
+starts.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>persist</code></em>&#160;:</span></td>
+<td> an <span class="type">EphyEmbedPersist</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> maximum size of requested download, in bytes
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2564792"></a><h3>
+<a name="ephy-embed-persist-set-persist-key"></a>ephy_embed_persist_set_persist_key ()</h3>
+<a class="indexterm" name="id2564804"></a><pre class="programlisting">void        ephy_embed_persist_set_persist_key
+                                            (EphyEmbedPersist *persist,
+                                             const char *value);</pre>
+<p>
+Sets the GConf key from which <em class="parameter"><code>persist</code></em> will determine the default download
+directory.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>persist</code></em>&#160;:</span></td>
+<td> an <span class="type">EphyEmbedPersist</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> a GConf key
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2564890"></a><h3>
+<a name="ephy-embed-persist-set-source"></a>ephy_embed_persist_set_source ()</h3>
+<a class="indexterm" name="id2564901"></a><pre class="programlisting">void        ephy_embed_persist_set_source   (EphyEmbedPersist *persist,
+                                             const char *value);</pre>
+<p>
+Sets the URL from which <em class="parameter"><code>persist</code></em> should download. This should be used in
+conjunction with <a href="epiphany-EphyEmbedPersist.html#ephy-embed-persist-set-embed"><code class="function">ephy_embed_persist_set_embed()</code></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>persist</code></em>&#160;:</span></td>
+<td> an <span class="type">EphyEmbedPersist</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> the URL from which <em class="parameter"><code>persist</code></em> should download
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2565002"></a><h3>
+<a name="ephy-embed-persist-get-dest"></a>ephy_embed_persist_get_dest ()</h3>
+<a class="indexterm" name="id2565011"></a><pre class="programlisting">const char* ephy_embed_persist_get_dest     (EphyEmbedPersist *persist);</pre>
+<p>
+Returns the destination filename to which <em class="parameter"><code>persist</code></em> will save its download.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>persist</code></em>&#160;:</span></td>
+<td> an <span class="type">EphyEmbedPersist</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <em class="parameter"><code>persist</code></em>'s destination filename
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2565092"></a><h3>
+<a name="ephy-embed-persist-get-embed"></a>ephy_embed_persist_get_embed ()</h3>
+<a class="indexterm" name="id2565103"></a><pre class="programlisting"><a href="EphyEmbed.html" title="EphyEmbed">EphyEmbed</a>*  ephy_embed_persist_get_embed    (EphyEmbedPersist *persist);</pre>
+<p>
+Returns the <a href="EphyEmbed.html" title="EphyEmbed"><span class="type">EphyEmbed</span></a> from which <em class="parameter"><code>persist</code></em> will download.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>persist</code></em>&#160;:</span></td>
+<td> an <span class="type">EphyEmbedPersist</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the <a href="EphyEmbed.html" title="EphyEmbed"><span class="type">EphyEmbed</span></a> from which <em class="parameter"><code>persist</code></em> will download
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2573372"></a><h3>
+<a name="ephy-embed-persist-get-fc-title"></a>ephy_embed_persist_get_fc_title ()</h3>
+<a class="indexterm" name="id2573382"></a><pre class="programlisting">const char* ephy_embed_persist_get_fc_title (EphyEmbedPersist *persist);</pre>
+<p>
+Returns the title to be displayed in <em class="parameter"><code>persist</code></em>'s filechooser.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>persist</code></em>&#160;:</span></td>
+<td> an <span class="type">EphyEmbedPersist</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the title to be displayed in <em class="parameter"><code>persist</code></em>'s filechooser
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2573455"></a><h3>
+<a name="ephy-embed-persist-get-fc-parent"></a>ephy_embed_persist_get_fc_parent ()</h3>
+<a class="indexterm" name="id2573465"></a><pre class="programlisting">GtkWindow*  ephy_embed_persist_get_fc_parent
+                                            (EphyEmbedPersist *persist);</pre>
+<p>
+Returns the <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a> which should serve as a parent for <em class="parameter"><code>persist</code></em>'s
+filechooser.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>persist</code></em>&#160;:</span></td>
+<td> an <span class="type">EphyEmbedPersist</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a> parent for <em class="parameter"><code>persist</code></em>'s filechooser
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2573550"></a><h3>
+<a name="ephy-embed-persist-get-flags"></a>ephy_embed_persist_get_flags ()</h3>
+<a class="indexterm" name="id2573560"></a><pre class="programlisting">EphyEmbedPersistFlags ephy_embed_persist_get_flags
+                                            (EphyEmbedPersist *persist);</pre>
+<p>
+Returns <em class="parameter"><code>persist</code></em>'s <span class="type">EphyEmbedPersistFlags</span>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>persist</code></em>&#160;:</span></td>
+<td> an <span class="type">EphyEmbedPersist</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <em class="parameter"><code>persist</code></em>'s <span class="type">EphyEmbedPersistFlags</span>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2573644"></a><h3>
+<a name="ephy-embed-persist-get-max-size"></a>ephy_embed_persist_get_max_size ()</h3>
+<a class="indexterm" name="id2573654"></a><pre class="programlisting">gint64      ephy_embed_persist_get_max_size (EphyEmbedPersist *persist);</pre>
+<p>
+Returns the maximum size of <em class="parameter"><code>persist</code></em>'s requested download, in bytes.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>persist</code></em>&#160;:</span></td>
+<td> an <span class="type">EphyEmbedPersist</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the maximum size of <em class="parameter"><code>persist</code></em>'s requested download, in bytes
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2573727"></a><h3>
+<a name="ephy-embed-persist-get-persist-key"></a>ephy_embed_persist_get_persist_key ()</h3>
+<a class="indexterm" name="id2573738"></a><pre class="programlisting">const char* ephy_embed_persist_get_persist_key
+                                            (EphyEmbedPersist *persist);</pre>
+<p>
+Returns the GConf key which determines Epiphany's default download directory.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>persist</code></em>&#160;:</span></td>
+<td> an <span class="type">EphyEmbedPersist</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the GConf key to the default download directory
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2573802"></a><h3>
+<a name="ephy-embed-persist-get-source"></a>ephy_embed_persist_get_source ()</h3>
+<a class="indexterm" name="id2573812"></a><pre class="programlisting">const char* ephy_embed_persist_get_source   (EphyEmbedPersist *persist);</pre>
+<p>
+Returns the source URL of the file to download.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>persist</code></em>&#160;:</span></td>
+<td> an <span class="type">EphyEmbedPersist</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a source URL
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2573874"></a><h3>
+<a name="ephy-embed-persist-save"></a>ephy_embed_persist_save ()</h3>
+<a class="indexterm" name="id2573883"></a><pre class="programlisting">gboolean    ephy_embed_persist_save         (EphyEmbedPersist *persist);</pre>
+<p>
+Begins saving the file specified in <em class="parameter"><code>persist</code></em>.
+</p>
+<p>
+If <em class="parameter"><code>persist</code></em>'s <span class="type">EphyEmbedPersistFlags</span> include <code class="literal">EPHY_EMBED_PERSIST_ASK_DESTINATION</code>, a
+filechooser dialog will be shown first.
+</p>
+<p>
+The file will continue to download in the background until either the
+::completed or the ::cancelled signals are emitted by <em class="parameter"><code>persist</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>persist</code></em>&#160;:</span></td>
+<td> an <span class="type">EphyEmbedPersist</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <code class="literal">TRUE</code> if the download began successfully
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2573987"></a><h3>
+<a name="ephy-embed-persist-cancel"></a>ephy_embed_persist_cancel ()</h3>
+<a class="indexterm" name="id2573996"></a><pre class="programlisting">void        ephy_embed_persist_cancel       (EphyEmbedPersist *persist);</pre>
+<p>
+Cancels <em class="parameter"><code>persist</code></em>'s download. This will not delete the partially downloaded
+file.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>persist</code></em>&#160;:</span></td>
+<td> an <span class="type">EphyEmbedPersist</span>
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2574052"></a><h3>
+<a name="ephy-embed-persist-to-string"></a>ephy_embed_persist_to_string ()</h3>
+<a class="indexterm" name="id2574062"></a><pre class="programlisting">char*       ephy_embed_persist_to_string    (EphyEmbedPersist *persist);</pre>
+<p>
+Returns the download specified by <em class="parameter"><code>persist</code></em> as a string instead of downloading
+it to a file.
+</p>
+<p>
+The download is synchronous. An <a href="EphyEmbed.html" title="EphyEmbed"><span class="type">EphyEmbed</span></a> must be specified with
+<a href="epiphany-EphyEmbedPersist.html#ephy-embed-persist-set-embed"><code class="function">ephy_embed_persist_set_embed()</code></a>. The function implicitly assumes that
+<em class="parameter"><code>persist</code></em>'s <span class="type">EphyEmbedPersistFlags</span> include <code class="literal">EPHY_EMBED_PERSIST_COPY_PAGE</code>. If <em class="parameter"><code>persist</code></em>'s
+<a href="EphyEmbed.html" title="EphyEmbed"><span class="type">EphyEmbed</span></a> has not finished downloading, this function will only return the
+portion of data which has already been downloaded.
+</p>
+<p>
+The document will be modified: it will only include absolute links and it
+will be encoded as UTF-8.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>persist</code></em>&#160;:</span></td>
+<td> an <span class="type">EphyEmbedPersist</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> The contents of <em class="parameter"><code>persist</code></em>'s <a href="EphyEmbed.html" title="EphyEmbed"><span class="type">EphyEmbed</span></a>'s web page
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="epiphany-EphyEmbedSingle.html"><b>&lt;&lt;&#160;EphyEmbedSingle</b></a></td>
+<td align="right"><a accesskey="n" href="epiphany-EphyEmbedFactory.html"><b>EphyEmbedFactory&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

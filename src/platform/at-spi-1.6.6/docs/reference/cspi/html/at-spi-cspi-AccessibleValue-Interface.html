@@ -1,0 +1,225 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>AccessibleValue Interface</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="AT-SPI C Bindings Reference Manual">
+<link rel="up" href="spi-component.html" title="Subinterface Methods">
+<link rel="prev" href="at-spi-cspi-AccessibleText-Interface.html" title="AccessibleText Interface">
+<link rel="next" href="ch05.html" title="Auxiliary Types">
+<meta name="generator" content="GTK-Doc V1.4 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="spi-main.html" title="SPI Main Event Loop and Registry">
+<link rel="chapter" href="spi-application.html" title="AccessibleApplication Methods">
+<link rel="chapter" href="spi-accessible.html" title="Basic Accessible Object Methods and Interface Query">
+<link rel="chapter" href="spi-component.html" title="Subinterface Methods">
+<link rel="chapter" href="ch05.html" title="Auxiliary Types">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="at-spi-cspi-AccessibleText-Interface.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="spi-component.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">AT-SPI C Bindings Reference Manual</th>
+<td><a accesskey="n" href="ch05.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="at-spi-cspi-AccessibleValue-Interface"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">AccessibleValue Interface</span></h2>
+<p>AccessibleValue Interface &#8212; </p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+void        <a href="at-spi-cspi-AccessibleValue-Interface.html#AccessibleValue-ref">AccessibleValue_ref</a>             (AccessibleValue *obj);
+void        <a href="at-spi-cspi-AccessibleValue-Interface.html#AccessibleValue-unref">AccessibleValue_unref</a>           (AccessibleValue *obj);
+double      <a href="at-spi-cspi-AccessibleValue-Interface.html#AccessibleValue-getCurrentValue">AccessibleValue_getCurrentValue</a> (AccessibleValue *obj);
+double      <a href="at-spi-cspi-AccessibleValue-Interface.html#AccessibleValue-getMaximumValue">AccessibleValue_getMaximumValue</a> (AccessibleValue *obj);
+double      <a href="at-spi-cspi-AccessibleValue-Interface.html#AccessibleValue-getMinimumValue">AccessibleValue_getMinimumValue</a> (AccessibleValue *obj);
+SPIBoolean  <a href="at-spi-cspi-AccessibleValue-Interface.html#AccessibleValue-setCurrentValue">AccessibleValue_setCurrentValue</a> (AccessibleValue *obj,
+                                             double newValue);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2580699"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2580709"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2580715"></a><h3>
+<a name="AccessibleValue-ref"></a>AccessibleValue_ref ()</h3>
+<a class="indexterm" name="id2580725"></a><pre class="programlisting">void        AccessibleValue_ref             (AccessibleValue *obj);</pre>
+<p>
+Increment the reference count for an <span class="type">AccessibleValue</span> object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleValue</span> implementor on which to operate.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2580792"></a><h3>
+<a name="AccessibleValue-unref"></a>AccessibleValue_unref ()</h3>
+<a class="indexterm" name="id2580803"></a><pre class="programlisting">void        AccessibleValue_unref           (AccessibleValue *obj);</pre>
+<p>
+Decrement the reference count for an <span class="type">AccessibleValue</span> object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleValue</span> implementor on which to operate. 
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2580870"></a><h3>
+<a name="AccessibleValue-getCurrentValue"></a>AccessibleValue_getCurrentValue ()</h3>
+<a class="indexterm" name="id2580882"></a><pre class="programlisting">double      AccessibleValue_getCurrentValue (AccessibleValue *obj);</pre>
+<p>
+Get the current value for an <span class="type">AccessibleValue</span>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleValue</span> implementor on which to operate. 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the current value for this object.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2580960"></a><h3>
+<a name="AccessibleValue-getMaximumValue"></a>AccessibleValue_getMaximumValue ()</h3>
+<a class="indexterm" name="id2580972"></a><pre class="programlisting">double      AccessibleValue_getMaximumValue (AccessibleValue *obj);</pre>
+<p>
+Get the maximum allowed value for an <span class="type">AccessibleValue</span>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleValue</span> implementor on which to operate. 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the maximum allowed value for this object.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2581050"></a><h3>
+<a name="AccessibleValue-getMinimumValue"></a>AccessibleValue_getMinimumValue ()</h3>
+<a class="indexterm" name="id2581061"></a><pre class="programlisting">double      AccessibleValue_getMinimumValue (AccessibleValue *obj);</pre>
+<p>
+Get the minimum allowed value for an <span class="type">AccessibleValue</span>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleValue</span> implementor on which to operate. 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the minimum allowed value for this object.
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2581140"></a><h3>
+<a name="AccessibleValue-setCurrentValue"></a>AccessibleValue_setCurrentValue ()</h3>
+<a class="indexterm" name="id2581151"></a><pre class="programlisting">SPIBoolean  AccessibleValue_setCurrentValue (AccessibleValue *obj,
+                                             double newValue);</pre>
+<p>
+Set the current value of an <span class="type">AccessibleValue</span>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleValue</span> implementor on which to operate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>newValue</code></em>&#160;:</span></td>
+<td> a <span class="type">float</span> value which is the desired new value of the object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <span class="type">TRUE</span> if the value could be assigned the specified value,
+         <span class="type">FALSE</span> otherwise.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="at-spi-cspi-AccessibleText-Interface.html"><b>&lt;&lt;&#160;AccessibleText Interface</b></a></td>
+<td align="right"><a accesskey="n" href="ch05.html"><b>Auxiliary Types&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

@@ -1,0 +1,4335 @@
+# Bulgarian translation for GDM2.
+# Copyright (C) 2002 Free Software Foundation, Inc.
+# Borislav Aleksandrov <B.Aleksandrov@cnsys.bg>, 2002.
+# Yanko Kaneti <yaneti@declera.com>, 2002.
+# Alexander Shopov <al_shopov@yahoo.com>, 2002.
+# Rostislav Raykov <zbrox@dir.bg>, 2004.
+# Alexander Shopov <ash@contact.bg>, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gdm2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-11-16 17:45+0200\n"
+"PO-Revision-Date: 2005-11-16 17:47+0200\n"
+"Last-Translator: Alexander Shopov <ash@contact.bg>\n"
+"Language-Team: Bulgarian <dict@fsa-bg.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#: ../config/CDE.desktop.in.h:1
+msgid "CDE"
+msgstr "CDE"
+
+#: ../config/CDE.desktop.in.h:2
+msgid "This session logs you into CDE"
+msgstr "Тази сесия включва CDE"
+
+#: ../config/default.desktop.in.h:1
+msgid "Default System Session"
+msgstr "Стандартна системна сесия"
+
+#: ../config/default.desktop.in.h:2
+msgid "This is the default system session"
+msgstr "Това е стандартната системна сесия"
+
+#. DON\'T CHANGE THIS BY HAND! CHANGE THE SCRIPT THIS IS GENERATED
+#. ALWAYS ADD A CHANGELOG OR I WILL PERSONALLY KICK YOUR ASS!
+#: ../config/gettextfoo.h:3
+msgid ""
+"I cannot start the X server (your graphical interface).  It is likely that "
+"it is not set up correctly.  You will need to log in on a console and rerun "
+"the X configuration program.  Then restart GDM."
+msgstr ""
+"Х сървърът не може да се стартира (това е графичната инфраструктура). "
+"Изглежда не е настроен коректно. Ще трябва да влезете в конзола и да "
+"стартирате отново конфигурационната програма за X. След това рестартирайте "
+"GDM."
+
+#: ../config/gettextfoo.h:4
+msgid ""
+"Would you like me to try to run the X configuration program?  Note that you "
+"will need the root password for this."
+msgstr ""
+"Искате ли да се стартира конфигурационната програма на X? Ще Ви трябва "
+"паролата на администратора."
+
+#: ../config/gettextfoo.h:5
+msgid "Please type in the root (privileged user) password."
+msgstr "Въведете паролата на администратора."
+
+#: ../config/gettextfoo.h:6
+msgid "I will now try to restart the X server again."
+msgstr "Отново ще се опита рестартиране на X."
+
+#: ../config/gettextfoo.h:7
+msgid ""
+"I will disable this X server for now.  Restart GDM when it is configured "
+"correctly."
+msgstr ""
+"Този X сървър ще бъде изключен засега. Рестартирайте GDM, когато той е "
+"конфигуриран коректно."
+
+#: ../config/gettextfoo.h:8
+msgid ""
+"I cannot start the X server (your graphical interface).  It is likely that "
+"it is not set up correctly.  Would you like to view the X server output to "
+"diagnose the problem?"
+msgstr ""
+"Сървърът X не може да се стартира (това е графичната инфраструктура). "
+"Вероятно не е настроен коректно. Искате ли да видите изхода от опита за "
+"стартиране, за да диагностицирате проблема?"
+
+#: ../config/gettextfoo.h:9
+msgid "Would you like to view the detailed X server output as well?"
+msgstr "Искате ли да видите и пълния изход на Х?"
+
+#: ../config/gettextfoo.h:10
+msgid ""
+"I cannot start the X server (your graphical interface).  It seems that the "
+"pointer device (your mouse) is not set up correctly.  Would you like to view "
+"the X server output to diagnose the problem?"
+msgstr ""
+"X сървърът не може да се стартира (това е графичната инфраструктура). "
+"Вероятно посочващото устройство (мишката) не е настроено коректно. Искате ли "
+"да видите изхода от опита за стартиране, за да диагностицирате проблема?"
+
+#: ../config/gettextfoo.h:11 ../config/gettextfoo.h:12
+msgid ""
+"Would you like me to try to run the mouse configuration program?  Note that "
+"you will need the root password for this."
+msgstr ""
+"Да се стартира ли конфигурационната програма за мишката? За това е "
+"необходима паролата на „root“."
+
+#: ../config/gettextfoo.h:13
+msgid ""
+"This is the failsafe xterm session.  Windows now have focus only if you have "
+"your cursor above them.  To get out of this mode type 'exit' in the window "
+"in the upper left corner"
+msgstr ""
+"Това е аварийната сесия с xterm. Можете да фокусирате прозорец, като "
+"поставите курсора върху него. За да излезете от тази сесия, напишете „exit“ "
+"в прозореца в горния ляв ъгъл."
+
+#: ../config/gettextfoo.h:14
+msgid ""
+"I could not start your session and so I have started the failsafe xterm "
+"session.  Windows now have focus only if you have your cursor above them.  "
+"To get out of this mode type 'exit' in the window in the upper left corner"
+msgstr ""
+"Неуспешно стартиране на избраната сесия, затова беше стартирана аварийната "
+"сесия с xterm. Можете да фокусирате прозорец, като поставите курсора върху "
+"него. За да излезете от тази сесия, напишете „exit“ в прозореца в горния ляв "
+"ъгъл."
+
+#: ../config/gnome.desktop.in.h:1
+msgid "GNOME"
+msgstr "GNOME"
+
+#: ../config/gnome.desktop.in.h:2
+msgid "This session logs you into GNOME"
+msgstr "Тази сесия включва GNOME"
+
+#: ../daemon/auth.c:66
+#, c-format
+msgid "%s: Could not write new authorization entry: %s"
+msgstr "%s: Не може да се запише нов запис за упълномощаване: %s"
+
+#: ../daemon/auth.c:69
+#, c-format
+msgid "%s: Could not write new authorization entry.  Possibly out of diskspace"
+msgstr ""
+"%s: Не може да се запише нов запис за упълномощаване. Вероятно няма дисково "
+"пространство."
+
+#: ../daemon/auth.c:74
+#, c-format
+msgid ""
+"GDM could not write a new authorization entry to disk.  Possibly out of "
+"diskspace.%s%s"
+msgstr ""
+"GDM не може да запише нов запис за упълномощаване върху диска. Вероятно няма "
+"дисково пространство.%s%s"
+
+#: ../daemon/auth.c:204
+#, c-format
+msgid "%s: Could not make new cookie file in %s"
+msgstr "%s: Невъзможно е да се създаде нова бисквитка в %s"
+
+#: ../daemon/auth.c:228 ../daemon/auth.c:245 ../daemon/auth.c:879
+#, c-format
+msgid "%s: Cannot safely open %s"
+msgstr "%s: Не може безопасно да се отвори %s"
+
+#. Really no need to clean up here - this process is a goner anyway
+#: ../daemon/auth.c:677 ../daemon/auth.c:717
+#, c-format
+msgid "%s: Could not open cookie file %s"
+msgstr "%s: Неуспех при отваряне на файл с бисквитка %s"
+
+#: ../daemon/auth.c:698
+#, c-format
+msgid "%s: Could not lock cookie file %s"
+msgstr "%s: Неуспех при заключването на файл с бисквитка %s"
+
+#: ../daemon/auth.c:748 ../daemon/auth.c:770
+#, c-format
+msgid "%s: Could not write cookie"
+msgstr "%s: Неуспех при запис на бисквитка"
+
+#: ../daemon/auth.c:855
+#, c-format
+msgid "%s: Ignoring suspiciously looking cookie file %s"
+msgstr "%s: Игнориране на подозрителния файл с бисквитка %s"
+
+#: ../daemon/auth.c:898 ../daemon/gdm.c:2124 ../daemon/gdm.c:2480
+#, c-format
+msgid "Can't write to %s: %s"
+msgstr "Неуспех при запис в %s: %s"
+
+#. This means we have no clue what's happening,
+#. * it's not X server crashing as we would have
+#. * cought that elsewhere.  Things are just
+#. * not working out, so tell the user.
+#. * However this may have been caused by a malicious local user
+#. * zapping the display repeatedly, that shouldn't cause gdm
+#. * to stop working completely so just wait for 2 minutes,
+#. * that should give people ample time to stop gdm if needed,
+#. * or just wait for the stupid malicious user to get bored
+#. * and go away
+#: ../daemon/display.c:111
+#, c-format
+msgid ""
+"The display server has been shut down about 6 times in the last 90 seconds. "
+"It is likely that something bad is going on.  Waiting for 2 minutes before "
+"trying again on display %s."
+msgstr ""
+"Този X сървър беше спрян около 6 пъти за последните 90 секунди. Вероятно се "
+"случва нещо лошо. Ще се изчакат 2 мин. преди следващия опит за стартиране на "
+"дисплей %s."
+
+#: ../daemon/display.c:257
+#, c-format
+msgid "%s: Cannot create pipe"
+msgstr "%s: Неуспех при създаването на програмен канал"
+
+#: ../daemon/display.c:333
+#, c-format
+msgid "%s: Failed forking GDM slave process for %s"
+msgstr "%s: Неуспех при създаване на процес дъщерен за GDM за %s"
+
+#: ../daemon/errorgui.c:356
+#, c-format
+msgid "%s not a regular file!\n"
+msgstr "%s не е обикновен файл!\n"
+
+#: ../daemon/errorgui.c:373
+msgid ""
+"\n"
+"... File too long to display ...\n"
+msgstr ""
+"\n"
+"... Файлът е прекалено голям, за да бъде показан ...\n"
+
+#: ../daemon/errorgui.c:382
+#, c-format
+msgid "%s could not be opened"
+msgstr "%s не може да бъде отворен"
+
+#: ../daemon/errorgui.c:494 ../daemon/errorgui.c:635 ../daemon/errorgui.c:743
+#: ../daemon/errorgui.c:861
+#, c-format
+msgid "%s: Cannot fork to display error/info box"
+msgstr ""
+"%s: Неуспех при създаването на процес за показването на грешка/информация"
+
+#: ../daemon/filecheck.c:64
+#, c-format
+msgid "%s: Directory %s does not exist."
+msgstr "%s: Папката %s не съществува."
+
+#: ../daemon/filecheck.c:76 ../daemon/filecheck.c:118
+#: ../daemon/filecheck.c:180
+#, c-format
+msgid "%s: %s is not owned by uid %d."
+msgstr "%s: %s не е собственост на uid %d."
+
+#: ../daemon/filecheck.c:82 ../daemon/filecheck.c:125
+#, c-format
+msgid "%s: %s is writable by group."
+msgstr "%s: %s е с възможност за писане от група."
+
+#: ../daemon/filecheck.c:88
+#, c-format
+msgid "%s: %s is writable by other."
+msgstr "%s: %s е с възможност за писане от други."
+
+#: ../daemon/filecheck.c:103 ../daemon/filecheck.c:168
+#, c-format
+msgid "%s: %s does not exist but must exist."
+msgstr "%s: %s не съществува, а трябва."
+
+#: ../daemon/filecheck.c:111 ../daemon/filecheck.c:174
+#, c-format
+msgid "%s: %s is not a regular file."
+msgstr "%s: %s не е обикновен файл."
+
+#: ../daemon/filecheck.c:132
+#, c-format
+msgid "%s: %s is writable by group/other."
+msgstr "%s: %s е с възможност за писане от група/други."
+
+#: ../daemon/filecheck.c:139 ../daemon/filecheck.c:192
+#, c-format
+msgid "%s: %s is bigger than sysadmin specified maximum file size."
+msgstr ""
+"%s: %s е по-голям от максималния размер за големина на файл зададен от "
+"администратора."
+
+#: ../daemon/gdm-net.c:271
+#, c-format
+msgid "%s: Could not make socket"
+msgstr "%s: Неуспех при създаването на гнездо"
+
+#: ../daemon/gdm-net.c:302
+#, c-format
+msgid "%s: Could not bind socket"
+msgstr "%s: Неуспех при привързването към гнездо"
+
+#: ../daemon/gdm-net.c:388
+#, c-format
+msgid "%s: Could not make FIFO"
+msgstr "%s: Неуспех при създаването на именуван канал"
+
+#: ../daemon/gdm-net.c:396
+#, c-format
+msgid "%s: Could not open FIFO"
+msgstr "%s: Неуспех при отварянето на именуван канал"
+
+#: ../daemon/gdm.c:308
+#, c-format
+msgid ""
+"Server Authorization directory (daemon/ServAuthDir) is set to %s but this "
+"does not exist. Please correct GDM configuration and restart GDM."
+msgstr ""
+"Папката за упълномощаване на сървъра (daemon/ServAuthDir) е зададена като %"
+"s, но тя не съществува. Коригирайте конфигурацията на GDM и го рестартирайте."
+
+#: ../daemon/gdm.c:316
+#, c-format
+msgid "%s: Authdir %s does not exist. Aborting."
+msgstr "%s: Папката за упълномощаване %s не съществува. Спиране на програмата."
+
+#: ../daemon/gdm.c:321
+#, c-format
+msgid ""
+"Server Authorization directory (daemon/ServAuthDir) is set to %s but this is "
+"not a directory. Please correct GDM configuration and restart GDM."
+msgstr ""
+"Папката за упълномощаване на сървъра (daemon/ServAuthDir) е зададена като %"
+"s, но това не е папка. Коригирайте настройките на GDM и го рестартирайте."
+
+#: ../daemon/gdm.c:329
+#, c-format
+msgid "%s: Authdir %s is not a directory. Aborting."
+msgstr "%s: Папката за упълномощаване %s не е папка. Спиране на програмата."
+
+#: ../daemon/gdm.c:342
+#, c-format
+msgid ""
+"%s: Logdir %s does not exist or isn't a directory.  Using ServAuthDir %s."
+msgstr ""
+"%s: Папката с журналите - %s не съществува или не е папка. Ще се полза "
+"ServAuthDir %s."
+
+#: ../daemon/gdm.c:378
+#, c-format
+msgid "%s: No GDM configuration file: %s. Using defaults."
+msgstr ""
+"%s: Няма конфигурационен файл за GDM: %s. Използват се настройките по "
+"подразбиране."
+
+#: ../daemon/gdm.c:460
+#, c-format
+msgid "%s: BaseXsession empty; using %s/gdm/Xsession"
+msgstr "%s: BaseXsession е празен. Използва се %s/gdm/Xsession"
+
+#: ../daemon/gdm.c:514
+#, c-format
+msgid "%s: Standard X server not found; trying alternatives"
+msgstr "%s: Стандартният X сървър не е намерен, опитват се алтернативните"
+
+#: ../daemon/gdm.c:556
+#, c-format
+msgid "%s: XDMCP was enabled while there is no XDMCP support; turning it off"
+msgstr ""
+"%s: Ползването на XDMCP е включено, но няма поддръжка за това. XDMCP се "
+"изключва."
+
+#: ../daemon/gdm.c:569
+#, c-format
+msgid "%s: Root cannot be logged in automatically, turning off automatic login"
+msgstr ""
+"%s: Администраторът не може да влиза автоматично. Автоматичното влизане се "
+"изключва."
+
+#: ../daemon/gdm.c:582
+#, c-format
+msgid "%s: Root cannot be logged in automatically, turning off timed login"
+msgstr ""
+"%s: Администраторът не може да влезе автоматично. Повторното автоматично "
+"влизане се изключва."
+
+#: ../daemon/gdm.c:588
+#, c-format
+msgid "%s: TimedLoginDelay is less than 5, defaulting to 5."
+msgstr "%s: TimedLoginDelay е по-малко от 5, ще се използва 5."
+
+#: ../daemon/gdm.c:598
+#, c-format
+msgid "%s: No greeter specified."
+msgstr "%s: Няма зададена програма за посрещане."
+
+#: ../daemon/gdm.c:601
+#, c-format
+msgid "%s: No remote greeter specified."
+msgstr "%s: Няма зададена програма за посрещане при отдалечен достъп."
+
+#: ../daemon/gdm.c:605
+#, c-format
+msgid "%s: No sessions directory specified."
+msgstr "%s: Няма зададена папка за сесии."
+
+#: ../daemon/gdm.c:630
+#, c-format
+msgid "%s: Empty server command; using standard command."
+msgstr "%s: Празна команда към сървър, ползва се стандартна."
+
+#: ../daemon/gdm.c:673
+#, c-format
+msgid "%s: Display number %d in use!  Defaulting to %d"
+msgstr "%s: Дисплей с номер %d е зает! Ще се използва %d"
+
+#: ../daemon/gdm.c:692
+#, c-format
+msgid "%s: Invalid server line in config file. Ignoring!"
+msgstr "%s: Грешен ред в конфигурационния файл за сървър. Ще бъде игнориран!"
+
+#: ../daemon/gdm.c:704 ../daemon/gdm.c:744
+#, c-format
+msgid "%s: XDMCP disabled and no static servers defined. Aborting!"
+msgstr ""
+"%s: XDMCP е забранен и няма зададени статични сървъри. Програмата спира."
+
+#. start
+#. server uid
+#: ../daemon/gdm.c:722
+#, c-format
+msgid ""
+"%s: XDMCP disabled and no static servers defined. Adding %s on :%d to allow "
+"configuration!"
+msgstr ""
+"%s: XDMCP е забранен и не са зададени статични сървъри. Ще се добави %s за :%"
+"d, за да е възможно конфигуриране!"
+
+#: ../daemon/gdm.c:737
+msgid ""
+"XDMCP is disabled and GDM cannot find any static server to start.  "
+"Aborting!  Please correct the configuration and restart GDM."
+msgstr ""
+"XDMCP е забранен и GDM не може да намери статичен сървър за стартиране. "
+"Програмата спира. Коригирайте конфигурацията %s и рестартирайте GDM."
+
+#: ../daemon/gdm.c:761
+#, c-format
+msgid ""
+"The GDM user '%s' does not exist. Please correct GDM configuration and "
+"restart GDM."
+msgstr ""
+"Потребителят за GDM - „%s“ не съществува. Поправете настройките на GDM и го "
+"рестартирайте."
+
+#: ../daemon/gdm.c:768
+#, c-format
+msgid "%s: Can't find the GDM user '%s'. Aborting!"
+msgstr "%s: Не може да се открие потребителя на GDM - „%s“. Програмата спира!"
+
+#: ../daemon/gdm.c:775
+msgid ""
+"The GDM user is set to be root, but this is not allowed since it can pose a "
+"security risk.  Please correct GDM configuration and restart GDM."
+msgstr ""
+"Потребителят на GDM е зададен да бъде администраторът, но това не е "
+"позволено заради сигурността. Коригирайте %s и рестартирайте GDM."
+
+#: ../daemon/gdm.c:783
+#, c-format
+msgid "%s: The GDM user should not be root. Aborting!"
+msgstr "%s: Потребителят на GDM не трябва да е „root“. Програмата спира!"
+
+#: ../daemon/gdm.c:790
+#, c-format
+msgid ""
+"The GDM group '%s' does not exist. Please correct GDM configuration and "
+"restart GDM."
+msgstr ""
+"Групата на GDM - „%s“ не съществува. Коригирайте конфигурацията и "
+"рестартирайте GDM."
+
+#: ../daemon/gdm.c:797
+#, c-format
+msgid "%s: Can't find the GDM group '%s'. Aborting!"
+msgstr "%s: Не може да се намери групата на GDM (%s). Програмата спира!"
+
+#: ../daemon/gdm.c:804
+msgid ""
+"The GDM group is set to be root, but this is not allowed since it can pose a "
+"security risk. Please correct GDM configuration and restart GDM."
+msgstr ""
+"Групата на GDM е зададена да бъде администраторската, но това не е позволено "
+"заради сигурността. Коригирайте настройките на GDM и го рестартирайте."
+
+#: ../daemon/gdm.c:812
+#, c-format
+msgid "%s: The GDM group should not be root. Aborting!"
+msgstr "%s: Групата на GDM не може да е „root“. Програмата спира!"
+
+#: ../daemon/gdm.c:827
+#, c-format
+msgid "%s: Greeter not found or can't be executed by the GDM user"
+msgstr ""
+"%s: Програмата за посрещане не е намерена или не може да бъде изпълнена от "
+"потребителя за GDM"
+
+#: ../daemon/gdm.c:834
+#, c-format
+msgid "%s: Remote greeter not found or can't be executed by the GDM user"
+msgstr ""
+"%s: Програмата за посрещане за отдалечен достъп не е намерена или не може да "
+"бъде изпълнена от потребителя за GDM"
+
+#: ../daemon/gdm.c:845
+#, c-format
+msgid "%s: Chooser not found or it can't be executed by the GDM user"
+msgstr ""
+"%s: Програмата за избор на машини „chooser“ не е намерена или не може да "
+"бъде изпълнена от потребителя за GDM"
+
+#: ../daemon/gdm.c:854
+msgid "No daemon/ServAuthDir specified in the GDM configuration file"
+msgstr "Няма зададен daemon/ServAuthDir в конфигурационния файл на GDM"
+
+#: ../daemon/gdm.c:856
+#, c-format
+msgid "%s: No daemon/ServAuthDir specified."
+msgstr "%s: Няма зададен daemon/ServAuthDir."
+
+#: ../daemon/gdm.c:880
+#, c-format
+msgid ""
+"Server Authorization directory (daemon/ServAuthDir) is set to %s but is not "
+"owned by user %s and group %s. Please correct the ownership or GDM "
+"configuration and restart GDM."
+msgstr ""
+"Папката за упълномощаване на сървъра (daemon/ServAuthDir) е зададена да е %"
+"s, но тя не принадлежи на потребител %s и група %s. Коригирайте "
+"собствениците или конфигурацията на GDM и го рестартирайте."
+
+#: ../daemon/gdm.c:890
+#, c-format
+msgid "%s: Authdir %s is not owned by user %s, group %s. Aborting."
+msgstr ""
+"%s: Папката за упълномощаване %s не принадлежи на потребител %s, група %s. "
+"Програмата спира!"
+
+#: ../daemon/gdm.c:896
+#, c-format
+msgid ""
+"Server Authorization directory (daemon/ServAuthDir) is set to %s but has the "
+"wrong permissions: it should have permissions of %o. Please correct the "
+"permissions or the GDM configuration and restart GDM."
+msgstr ""
+"Папката за упълномощаване на сървъра (daemon/ServAuthDir) е зададена да е %"
+"s, но тя е с неподходящи права за достъп. Те трябва да са %o. Коригирайте "
+"правата или конфигурацията на GDM и го рестартирайте."
+
+#: ../daemon/gdm.c:907
+#, c-format
+msgid "%s: Authdir %s has wrong permissions %o. Should be %o. Aborting."
+msgstr ""
+"%s: Папката за упълномощаване %s е с грешни права %o. Трябва да са %o. "
+"Програмата спира!"
+
+#. FIXME: how to handle this?
+#: ../daemon/gdm.c:963 ../daemon/gdm.c:971 ../daemon/gdm.c:2255
+#: ../daemon/gdm.c:2263
+#, c-format
+msgid "Cannot write PID file %s: possibly out of diskspace.  Error: %s\n"
+msgstr ""
+"Невъзможно е да се запише файл с номер на процес %s, най-вероятно няма "
+"пространство на диска. Грешката е: %s\n"
+
+#: ../daemon/gdm.c:965 ../daemon/gdm.c:973 ../daemon/gdm.c:2257
+#: ../daemon/gdm.c:2265
+#, c-format
+msgid "Cannot write PID file %s: possibly out of diskspace.  Error: %s"
+msgstr ""
+"Невъзможно е да се запише файл с номер на процес %s, най-вероятно няма "
+"пространство на диска. Грешката е: %s"
+
+#: ../daemon/gdm.c:983
+#, c-format
+msgid "%s: fork() failed!"
+msgstr "%s: Неуспешен fork()!"
+
+#. should never happen
+#: ../daemon/gdm.c:986 ../daemon/slave.c:3642
+#, c-format
+msgid "%s: setsid() failed: %s!"
+msgstr "%s: Неуспешен setsid(): %s!"
+
+#: ../daemon/gdm.c:1173
+#, c-format
+msgid "%s: Trying failsafe X server %s"
+msgstr "%s: Опит за аварийна сесия с X сървър %s"
+
+#: ../daemon/gdm.c:1191
+#, c-format
+msgid "%s: Running the XKeepsCrashing script"
+msgstr "%s: Изпълнява се скрипта XKeepsCrashing"
+
+#: ../daemon/gdm.c:1311
+msgid ""
+"The X server (your graphical interface) cannot be started.  It is likely "
+"that it is not set up correctly.  You will need to log in on a console and "
+"rerun the X configuration application, then restart GDM."
+msgstr ""
+"Сървърът X не може да се стартира (това е графичната инфраструктура). "
+"Вероятно не е настроен коректно. Ще трябва да влезете в конзолата и да "
+"стартирате отново конфигурационната програма за X. След това рестартирайте "
+"GDM."
+
+#. else {
+#. * At this point .... screw the user, we don't know how to
+#. * talk to him.  He's on some 'l33t system anyway, so syslog
+#. * reading will do him good
+#. * }
+#: ../daemon/gdm.c:1323
+#, c-format
+msgid ""
+"Failed to start X server several times in a short time period; disabling "
+"display %s"
+msgstr ""
+"Имаше няколко неуспешни опита за стартиране на X сървъра за кратък период от "
+"време. Засега дисплей %s бива забранен"
+
+#: ../daemon/gdm.c:1331 ../daemon/gdm.c:3050
+msgid "Master suspending..."
+msgstr "Компютърът преминава в състояние на заспиване..."
+
+#: ../daemon/gdm.c:1385
+#, c-format
+msgid "System is rebooting, please wait ..."
+msgstr "Компютърът се рестартира, изчакайте ..."
+
+#: ../daemon/gdm.c:1387
+#, c-format
+msgid "System is shutting down, please wait ..."
+msgstr "Компютърът се спира, изчакайте..."
+
+#: ../daemon/gdm.c:1398
+msgid "Master halting..."
+msgstr "Спиране..."
+
+#: ../daemon/gdm.c:1411
+#, c-format
+msgid "%s: Halt failed: %s"
+msgstr "%s: Спирането е неуспешно: %s!"
+
+#: ../daemon/gdm.c:1420
+msgid "Master rebooting..."
+msgstr "Рестартиране..."
+
+#: ../daemon/gdm.c:1433
+#, c-format
+msgid "%s: Reboot failed: %s"
+msgstr "%s: Неуспешно рестартиране: %s!"
+
+#: ../daemon/gdm.c:1534
+#, c-format
+msgid "Reboot or Halt request when there is no system menu from display %s"
+msgstr ""
+"Заявка за рестартиране или спиране, когато няма системно меню от дисплей %s"
+
+#: ../daemon/gdm.c:1543
+#, c-format
+msgid "Restart, Reboot or Halt request from a non-static display %s"
+msgstr ""
+"Заявка за презареждане, рестартиране или спиране от отдалечен дисплей %s"
+
+#. Bury this display for good
+#: ../daemon/gdm.c:1609
+#, c-format
+msgid "%s: Aborting display %s"
+msgstr "%s: Отказ на дисплей %s"
+
+#: ../daemon/gdm.c:1760
+msgid "GDM restarting ..."
+msgstr "GDM се рестартира ..."
+
+#: ../daemon/gdm.c:1764
+msgid "Failed to restart self"
+msgstr "Неуспех при рестартирането на GDM"
+
+#. FIXME: note that this could mean out of memory
+#: ../daemon/gdm.c:1838
+msgid "main daemon: Got SIGABRT. Something went very wrong. Going down!"
+msgstr ""
+"основният демон: получен е сигнал SIGABRT, случило се е нещо много лошо. "
+"Програмата спира!"
+
+#: ../daemon/gdm.c:1996
+msgid "Do not fork into the background"
+msgstr "Без преминаване във фонов режим"
+
+#: ../daemon/gdm.c:1998
+msgid "No console (static) servers to be run"
+msgstr "Няма конзолни (статични) сървъри, които да се стартират"
+
+#: ../daemon/gdm.c:2000 ../gui/gdmsetup.c:4595
+msgid "Alternative configuration file"
+msgstr "Алтернативен конфигурационен файл"
+
+#: ../daemon/gdm.c:2000 ../gui/gdmsetup.c:4595
+msgid "CONFIGFILE"
+msgstr "КОНФИГУРАЦИОНЕН_ФАЙЛ"
+
+#: ../daemon/gdm.c:2002
+msgid "Preserve LD_* variables"
+msgstr "Запазване на променливите LD_*"
+
+#: ../daemon/gdm.c:2004
+msgid "Print GDM version"
+msgstr "Показване на версията на GDM"
+
+#: ../daemon/gdm.c:2006
+msgid "Start the first X server but then halt until we get a GO in the fifo"
+msgstr ""
+"Да се стартира първият X сървър, но след това да се спре и изчака до "
+"получаване на съобщение в програмния канал"
+
+#: ../daemon/gdm.c:2113 ../daemon/gdm.c:2449
+#, c-format
+msgid "Can't open %s for writing"
+msgstr "Неуспех при отварянето на %s за запис"
+
+#: ../daemon/gdm.c:2170 ../gui/gdmchooser.c:2021
+#, c-format
+msgid ""
+"Error on option %s: %s.\n"
+"Run '%s --help' to see a full list of available command line options.\n"
+msgstr ""
+"Грешка в опция %s: %s.\n"
+"Изпълнете „%s --help“, за да видите пълния списък от налични опции за "
+"командата.\n"
+
+#: ../daemon/gdm.c:2193
+msgid "Only root wants to run gdm\n"
+msgstr "Само администраторът може да изпълни gdm\n"
+
+#: ../daemon/gdm.c:2209 ../daemon/gdm.c:2213 ../daemon/gdm.c:2288
+#: ../daemon/gdm.c:2292 ../daemon/gdm.c:2296 ../daemon/gdm.c:2300
+#: ../daemon/gdm.c:2310 ../daemon/gdm.c:2316 ../daemon/gdm.c:2327
+#: ../daemon/misc.c:1746 ../daemon/misc.c:1750 ../daemon/misc.c:1754
+#: ../daemon/misc.c:1761 ../daemon/misc.c:1765 ../daemon/misc.c:1769
+#: ../daemon/server.c:531 ../daemon/server.c:544 ../daemon/slave.c:832
+#: ../daemon/slave.c:846 ../daemon/slave.c:856 ../daemon/slave.c:866
+#: ../daemon/slave.c:878 ../gui/gdmchooser.c:1931 ../gui/gdmchooser.c:1934
+#: ../gui/gdmchooser.c:1937 ../gui/gdmlogin.c:3763 ../gui/gdmlogin.c:3773
+#: ../gui/gdmlogin.c:3778 ../gui/greeter/greeter.c:1287
+#: ../gui/greeter/greeter.c:1295 ../gui/greeter/greeter.c:1298
+#, c-format
+msgid "%s: Error setting up %s signal handler: %s"
+msgstr "%s: Грешка при задаване на обработката на сигнал %s: %s"
+
+#: ../daemon/gdm.c:2237
+msgid "gdm already running. Aborting!"
+msgstr "GDM вече е стартиран. Преустановяване на действието!"
+
+#: ../daemon/gdm.c:2336
+#, c-format
+msgid "%s: Error setting up CHLD signal handler"
+msgstr "%s: Грешка при задаване на обработка на сигнал CHLD"
+
+#: ../daemon/gdm.c:3464
+msgid "DYNAMIC request denied: Not authenticated"
+msgstr "Заявката DYNAMIC е отказана: няма идентификация"
+
+#: ../daemon/gdm.c:4002 ../daemon/gdm.c:4020 ../daemon/gdm.c:4349
+#: ../daemon/gdm.c:4402 ../daemon/gdm.c:4456 ../daemon/gdm.c:4500
+#: ../daemon/gdm.c:4526
+#, c-format
+msgid "%s request denied: Not authenticated"
+msgstr "Заявката %s е отказана: няма идентификация"
+
+#. Don't print the name to syslog as it might be
+#. * long and dangerous
+#: ../daemon/gdm.c:4038
+msgid "Unknown server type requested; using standard server."
+msgstr "Заявка за неизвестен вид сървър, използва се стандартен сървър."
+
+#: ../daemon/gdm.c:4042
+#, c-format
+msgid ""
+"Requested server %s not allowed to be used for flexible servers; using "
+"standard server."
+msgstr ""
+"Заявеният сървър %s не може да се използва като гъвкав, използва се "
+"стандартен сървър."
+
+#. Translators, don't translate the 'y' and 'n'
+#: ../daemon/misc.c:750
+msgid "y = Yes or n = No? >"
+msgstr "y = „Да“ или n = „Не“? >"
+
+#: ../daemon/misc.c:1114
+#, c-format
+msgid "%s: Cannot get local addresses!"
+msgstr "%s: Локалните адреси не могат да бъдат получени!"
+
+#: ../daemon/misc.c:1266
+#, c-format
+msgid "Could not setgid %d. Aborting."
+msgstr "Не може да се зададе setgid %d. Програмата спира."
+
+#: ../daemon/misc.c:1271
+#, c-format
+msgid "initgroups() failed for %s. Aborting."
+msgstr "Неуспех при initgroups() за %s. Програмата спира."
+
+#: ../daemon/misc.c:1508 ../daemon/misc.c:1522
+#, c-format
+msgid "%s: Error setting signal %d to %s"
+msgstr "%s: Грешка при задаване на сигнал %d към %s"
+
+#: ../daemon/misc.c:2415
+#, c-format
+msgid ""
+"Last login:\n"
+"%s"
+msgstr ""
+"Последно влизане:\n"
+"%s"
+
+#: ../daemon/server.c:160
+msgid "Can not start fallback console"
+msgstr "Не може да се стартира аварийната конзола"
+
+#: ../daemon/server.c:350
+#, c-format
+msgid ""
+"There already appears to be an X server running on display %s.  Should "
+"another display number by tried?  Answering no will cause GDM to attempt "
+"starting the server on %s again.%s"
+msgstr ""
+"Изглежда има работещ X сървър на дисплей %s. Да се пробва ли друг номер за "
+"дисплей? Ако отговорите не, GDM отново ще опита да стартира сървър на %s. %s"
+
+#: ../daemon/server.c:358
+msgid ""
+"  (You can change consoles by pressing Ctrl-Alt plus a function key, such as "
+"Ctrl-Alt-F7 to go to console 7.  X servers usually run on consoles 7 and "
+"higher.)"
+msgstr ""
+" (Можете да промените конзолите с натискане на Ctrl-Alt+ функционален "
+"клавиш, напр. Ctrl-Alt-F7, за да отидете на конзола 7. X сървърът обикновено "
+"работи на конзоли от 7 нагоре.)"
+
+#: ../daemon/server.c:404
+#, c-format
+msgid "Display '%s' cannot be opened by Xnest"
+msgstr "Дисплеят „%s“ не може да бъде отворен от Xnest"
+
+#: ../daemon/server.c:435
+#, c-format
+msgid "Display %s is busy. There is another X server running already."
+msgstr "Дисплеят %s е зает. На него работи друг X сървър."
+
+#: ../daemon/server.c:519
+#, c-format
+msgid "%s: Error opening a pipe: %s"
+msgstr "%s: Грешка при отваряне на програмен канал: %s"
+
+#: ../daemon/server.c:707
+#, c-format
+msgid "%s: failed to connect to parent display '%s'"
+msgstr "%s: неуспех при свързването към родителския дисплей „%s“"
+
+#. Send X too busy
+#: ../daemon/server.c:847
+#, c-format
+msgid "%s: Cannot find a free display number"
+msgstr "%s: Не може да се открие свободен номер на дисплей"
+
+#: ../daemon/server.c:874
+#, c-format
+msgid "%s: Display %s busy.  Trying another display number."
+msgstr "%s: Дисплеят %s е зает. Пробва се друг номер на дисплей."
+
+#: ../daemon/server.c:983
+#, c-format
+msgid "Invalid server command '%s'"
+msgstr "Грешна команда за сървър „%s“"
+
+#: ../daemon/server.c:988
+#, c-format
+msgid "Server name '%s' not found; using standard server"
+msgstr "Името на сървъра „%s“ не е намерено. Използва се стандартен сървър."
+
+#: ../daemon/server.c:1165
+#, c-format
+msgid "%s: Could not open logfile for display %s!"
+msgstr "%s: Не може да се отвори журналният файл за дисплей %s!"
+
+#: ../daemon/server.c:1177 ../daemon/server.c:1183 ../daemon/server.c:1188
+#, c-format
+msgid "%s: Error setting %s to %s"
+msgstr "%s: Грешка при задаване на %s да е %s"
+
+#: ../daemon/server.c:1234
+#, c-format
+msgid "%s: Empty server command for display %s"
+msgstr "%s: Празна команда за дисплей %s"
+
+#: ../daemon/server.c:1248
+#, c-format
+msgid "%s: Server was to be spawned by uid %d but that user doesn't exist"
+msgstr "%s: Сървърът бе породен от uid %d, но такъв потребител не съществува"
+
+#: ../daemon/server.c:1263 ../daemon/slave.c:2724 ../daemon/slave.c:3178
+#, c-format
+msgid "%s: Couldn't set groupid to %d"
+msgstr "%s: groupid не може да се зададе да е %d"
+
+#: ../daemon/server.c:1269 ../daemon/slave.c:2729 ../daemon/slave.c:3183
+#, c-format
+msgid "%s: initgroups() failed for %s"
+msgstr "%s: неуспех на initgroups() за %s"
+
+#: ../daemon/server.c:1275 ../daemon/slave.c:2734 ../daemon/slave.c:3188
+#, c-format
+msgid "%s: Couldn't set userid to %d"
+msgstr "%s: userid не може да се зададе да е %d"
+
+#: ../daemon/server.c:1282
+#, c-format
+msgid "%s: Couldn't set groupid to 0"
+msgstr "%s: groupid не може да се зададе да е 0"
+
+#: ../daemon/server.c:1299
+#, c-format
+msgid "%s: Xserver not found: %s"
+msgstr "%s: X сървърът не е открит: %s"
+
+#: ../daemon/server.c:1307
+#, c-format
+msgid "%s: Can't fork Xserver process!"
+msgstr "%s: Не може да се създаде процес за X сървъра"
+
+#: ../daemon/slave.c:322
+msgid "Can't set EGID to user GID"
+msgstr "Не може да се установи EGID да е GID"
+
+#: ../daemon/slave.c:330
+msgid "Can't set EUID to user UID"
+msgstr "Не може да се установи EUID да е UID"
+
+#: ../daemon/slave.c:1151
+msgid "Log in anyway"
+msgstr "Влизане отново"
+
+#: ../daemon/slave.c:1153
+msgid ""
+"You are already logged in.  You can log in anyway, return to your previous "
+"login session, or abort this login"
+msgstr ""
+"Вече сте влязъл. Какво желаете: да влезете отново, да се върнете към "
+"предишното влизане или да прекратите това влизане?"
+
+#: ../daemon/slave.c:1157
+msgid "Return to previous login"
+msgstr "Връщане към предишно влизане"
+
+#: ../daemon/slave.c:1158 ../daemon/slave.c:1164
+msgid "Abort login"
+msgstr "Прекратяване на влизането"
+
+#: ../daemon/slave.c:1161
+msgid "You are already logged in.  You can log in anyway or abort this login"
+msgstr ""
+"Вече сте влязъл. Можете да влезете отново или да прекратите това влизане"
+
+#: ../daemon/slave.c:1332
+msgid ""
+"Could not start the X\n"
+"server (your graphical environment)\n"
+"due to some internal error.\n"
+"Please contact your system administrator\n"
+"or check your syslog to diagnose.\n"
+"In the meantime this display will be\n"
+"disabled.  Please restart gdm when\n"
+"the problem is corrected."
+msgstr ""
+"Не може да се стартира X сървъра\n"
+"(това е графичната инфраструктура)\n"
+"поради вътрешна грешка. Обърнете се\n"
+"към системният администратор, за\n"
+"да провери дневниците за диагностика.\n"
+"Този дисплей ще бъде забранен.\n"
+"Рестартирайте GDM, когато проблемът\n"
+"е коригиран."
+
+#: ../daemon/slave.c:1580
+#, c-format
+msgid "%s: cannot fork"
+msgstr "%s: не може да се създаде процес"
+
+#: ../daemon/slave.c:1627
+#, c-format
+msgid "%s: cannot open display %s"
+msgstr "%s: невъзможно е да се отвори дисплей %s"
+
+#: ../daemon/slave.c:1778
+msgid ""
+"Could not execute the configuration application.  Make sure its path is set "
+"correctly in the configuration file.  Attempting to start it from the "
+"default location."
+msgstr ""
+"Програмата за настройване не може да се изпълни. Проверете дали пътят до нея "
+"в конфигурационния файл е правилен. Ще се пробва стартиране на програмата от "
+"стандартното й местоположение."
+
+#: ../daemon/slave.c:1792
+msgid ""
+"Could not execute the configuration application.  Make sure its path is set "
+"correctly in the configuration file."
+msgstr ""
+"Програмата за настройки не може да се изпълни. Проверете дали пътят до нея в "
+"конфигурационния файл е правилен."
+
+#: ../daemon/slave.c:1954
+msgid "You must authenticate as root to run configuration."
+msgstr "Трябва да сте администратор, за да настройвате."
+
+#: ../daemon/slave.c:2084 ../daemon/slave.c:2107
+msgid ""
+"Login sound requested on non-local display or the play software cannot be "
+"run or the sound does not exist."
+msgstr ""
+"Звукът за влизане в системата е заявен за отдалечен дисплей, програмата за "
+"просвирване на файла не може да бъде стартирана, или аудио файлът не "
+"съществува."
+
+#: ../daemon/slave.c:2678 ../daemon/slave.c:2683
+#, c-format
+msgid "%s: Can't init pipe to gdmgreeter"
+msgstr "%s: Не може да се инициализира програмен канал за gdmgreeter"
+
+#: ../daemon/slave.c:2804
+msgid ""
+"No servers were defined in the configuration file and XDMCP was disabled.  "
+"This can only be a configuration error.  GDM has started a single server for "
+"you.  You should log in and fix the configuration.  Note that automatic and "
+"timed logins are disabled now."
+msgstr ""
+"Не е зададен сървър в конфигурационния файл, а XDMCP е забранен. Това трябва "
+"да е грешка в конфигурацията. GDM е стартирал един сървър за вас. Ще трябва "
+"да влезете и да коригирате конфигурацията. Повторното автоматично влизане е "
+"забранено в момента."
+
+#: ../daemon/slave.c:2818
+msgid ""
+"Could not start the regular X server (your graphical environment) and so "
+"this is a failsafe X server.  You should log in and properly configure the X "
+"server."
+msgstr ""
+"Не може да стартира обикновен X сървър (това е графичната инфраструктура). "
+"Това е авариен X сървър. Ще трябва да влезете в системата и да коригирате "
+"конфигурацията на X сървъра."
+
+#: ../daemon/slave.c:2827
+#, c-format
+msgid ""
+"The specified display number was busy, so this server was started on display "
+"%s."
+msgstr ""
+"Зададеният номер дисплей е зает, този сървър е стартиран на дисплей %s."
+
+#: ../daemon/slave.c:2847
+msgid ""
+"The greeter application appears to be crashing.\n"
+"Attempting to use a different one."
+msgstr ""
+"Програмата за посрещане явно забива.\n"
+"Ще се пробва с друга програма."
+
+#. Something went wrong
+#: ../daemon/slave.c:2868
+#, c-format
+msgid "%s: Cannot start greeter with gtk modules: %s. Trying without modules"
+msgstr ""
+"%s: Програмата за посрещане не може да бъде стартирана с модулите за gtk: %"
+"s. Опитва се без модули."
+
+#: ../daemon/slave.c:2875
+#, c-format
+msgid "%s: Cannot start greeter trying default: %s"
+msgstr ""
+"%s: Не може да се стартира програмата за посрещане, опитва се с тази по "
+"подразбиране: %s"
+
+#: ../daemon/slave.c:2887
+msgid ""
+"Cannot start the greeter application; you will not be able to log in.  This "
+"display will be disabled.  Try logging in by other means and editing the "
+"configuration file"
+msgstr ""
+"Не може да се стартира програмата за посрещане. Няма да сте в състояние да "
+"влезете. Този дисплей ще бъде изключен. Опитайте се да влезете по друг начин "
+"и да коригирате конфигурационния файл"
+
+#. If no greeter we really have to disable the display
+#: ../daemon/slave.c:2894
+#, c-format
+msgid "%s: Error starting greeter on display %s"
+msgstr "%s: Грешка при стартиране на програмата за посрещане от дисплей %s"
+
+#: ../daemon/slave.c:2898
+#, c-format
+msgid "%s: Can't fork gdmgreeter process"
+msgstr "%s: Неуспех при създаването на процес gdmgreeter"
+
+#: ../daemon/slave.c:2969
+#, c-format
+msgid "%s: Can't open fifo!"
+msgstr "%s: Не може да се отвори програмен канал!"
+
+#: ../daemon/slave.c:3138
+#, c-format
+msgid "%s: Can't init pipe to gdmchooser"
+msgstr "%s: Не може да се инициализира програмен канал към gdmgreeter"
+
+#: ../daemon/slave.c:3235
+msgid ""
+"Cannot start the chooser application. You will probably not be able to log "
+"in.  Please contact the system administrator."
+msgstr ""
+"Програмата за избор на сесия не може да се стартира. Вероятно няма да можете "
+"да влезете. Обърнете се към системния администратор."
+
+#: ../daemon/slave.c:3239
+#, c-format
+msgid "%s: Error starting chooser on display %s"
+msgstr ""
+"%s: Грешка при стартиране на програмата за избор на сесия на дисплей %s"
+
+#: ../daemon/slave.c:3242
+#, c-format
+msgid "%s: Can't fork gdmchooser process"
+msgstr "%s: Не може да се създаде процес gdmchooser"
+
+#: ../daemon/slave.c:3543
+#, c-format
+msgid "%s: Could not open ~/.xsession-errors"
+msgstr "%s: Не може да се отвори ~/.xsession-errors"
+
+#: ../daemon/slave.c:3678
+#, c-format
+msgid "%s: Execution of PreSession script returned > 0. Aborting."
+msgstr ""
+"%s: Изпълнението на скрипта PreSession върна резултат > 0. Влизането се "
+"преустановява."
+
+#: ../daemon/slave.c:3722
+#, c-format
+msgid "Language %s does not exist; using %s"
+msgstr "Езикът %s не съществува, използва се %s"
+
+#: ../daemon/slave.c:3723
+msgid "System default"
+msgstr "Системни настройки по подразбиране"
+
+#: ../daemon/slave.c:3739
+#, c-format
+msgid "%s: Could not setup environment for %s. Aborting."
+msgstr ""
+"%s: Не може да се зададе обкръжението за %s. Влизането се преустановява."
+
+#: ../daemon/slave.c:3786
+#, c-format
+msgid "%s: setusercontext() failed for %s. Aborting."
+msgstr "%s: неуспешно setusercontext() за %s. Влизането се преустановява."
+
+#: ../daemon/slave.c:3792
+#, c-format
+msgid "%s: Could not become %s. Aborting."
+msgstr ""
+"%s: Неуспех при придобиване на права на %s. Влизането се преустановява."
+
+#: ../daemon/slave.c:3855
+#, c-format
+msgid "%s: No Exec line in the session file: %s. Starting failsafe GNOME"
+msgstr ""
+"%s: Не е открит ред за изпълнение чрез exec в сесийния файл: %s. Използва се "
+"авариен GNOME"
+
+#: ../daemon/slave.c:3861
+msgid ""
+"The session you selected does not look valid.  Running the GNOME failsafe "
+"session instead."
+msgstr ""
+"Сесията, която сте избрали, не изглежда валидна. Ще бъде стартирана "
+"аварийната сесия на GNOME."
+
+#: ../daemon/slave.c:3875
+#, c-format
+msgid ""
+"%s: Cannot find or run the base Xsession script.  Running the GNOME failsafe "
+"session instead."
+msgstr ""
+"%s: Основният скрипт за сесии или не беше открит, или може да се стартира, "
+"ще се опита с аварийна сесия за GNOME."
+
+#: ../daemon/slave.c:3881
+msgid ""
+"Cannot find or run the base session script.  Running the GNOME failsafe "
+"session instead."
+msgstr ""
+"Основният скрипт за сесии или не беше открит, или може да се стартира, ще се "
+"опита с аварийна сесия за GNOME."
+
+#. yaikes
+#: ../daemon/slave.c:3896
+#, c-format
+msgid "%s: gnome-session not found for a failsafe GNOME session; trying xterm"
+msgstr ""
+"%s: gnome-session не беше открит. Не може да се стартира аварийна сесия на "
+"GNOME, пробва се xterm"
+
+#: ../daemon/slave.c:3901
+msgid ""
+"Could not find the GNOME installation.  Running the \"Failsafe xterm\" "
+"session instead."
+msgstr ""
+"Не може да се открие инсталацията на GNOME. Ще се пробва аварийна сесия с "
+"xterm."
+
+#: ../daemon/slave.c:3909
+msgid ""
+"This is the Failsafe GNOME session.  You will be logged into the 'Default' "
+"session of GNOME without the startup scripts being run.  This should be used "
+"to fix problems in your installation."
+msgstr ""
+"Това е аварийна сесия на GNOME. Ще влезете в сесията по подразбиране на "
+"GNOME без да се стартират началните скриптове. Така ще можете да коригирате "
+"проблемите във Вашата инсталация."
+
+#: ../daemon/slave.c:3924
+msgid "Cannot find \"xterm\" to start a failsafe session."
+msgstr "Не може да се открие „xterm“, за да се стартира аварийна сесия."
+
+#: ../daemon/slave.c:3937
+msgid ""
+"This is the Failsafe xterm session.  You will be logged into a terminal "
+"console so that you may fix your system if you cannot log in any other way.  "
+"To exit the terminal emulator, type 'exit' and an enter into the window."
+msgstr ""
+"Това е аварийна сесия с xterm. Ще трябва да влезете в терминала, за да "
+"коригирате проблемите в системата, ако не може да влезете по друг начин. За "
+"да излезете от терминалния емулатор, напишете „exit“ (без кавичките) в "
+"прозореца и натиснете клавиша „Enter“."
+
+#: ../daemon/slave.c:3964
+#, c-format
+msgid "%s: User not allowed to log in"
+msgstr "%s: Забранено е на потребителя да влиза в системата"
+
+#: ../daemon/slave.c:3967
+msgid "The system administrator has disabled your account."
+msgstr "Системният администратор е спрял достъпа Ви до системата."
+
+#: ../daemon/slave.c:3998
+msgid "Error! Unable to set executable context."
+msgstr "Грешка! Не може да се зададе контекст на изпълнение."
+
+#. will go to .xsession-errors
+#: ../daemon/slave.c:4006 ../daemon/slave.c:4011
+#, c-format
+msgid "%s: Could not exec %s %s %s"
+msgstr "%s: Неуспех при стартирането на %s %s %s"
+
+#. we can't really be any more specific
+#: ../daemon/slave.c:4022
+msgid "Cannot start the session due to some internal error."
+msgstr "Не може да бъде стартирана сесията заради вътрешна грешка"
+
+#: ../daemon/slave.c:4076
+#, c-format
+msgid "%s: User passed auth but getpwnam(%s) failed!"
+msgstr ""
+"%s: Потребителят е идентифициран, но изпълнението на getpwnam(%s) беше "
+"неуспешно!"
+
+#: ../daemon/slave.c:4089
+#, c-format
+msgid "%s: Execution of PostLogin script returned > 0. Aborting."
+msgstr ""
+"%s: Изпълнението на скрипта PostLogin върна резултат > 0. Влизането се "
+"преустановява."
+
+#: ../daemon/slave.c:4111
+#, c-format
+msgid ""
+"Your home directory is listed as:\n"
+"'%s'\n"
+"but it does not appear to exist.  Do you want to log in with the / (root) "
+"directory as your home directory?\n"
+"\n"
+"It is unlikely anything will work unless you use a failsafe session."
+msgstr ""
+"Домашната Ви папка е описана като:\n"
+"„%s“\n"
+"но изглежда, че не съществува.\n"
+"Искате ли да влезете в главната\n"
+"папка, все едно е Ваша?\n"
+"\n"
+"Най-вероятно нищо няма да работи по нормалния начин, освен ако не сте\n"
+"в аварийна сесия."
+
+#: ../daemon/slave.c:4123
+#, c-format
+msgid "%s: Home directory for %s: '%s' does not exist!"
+msgstr "%s: Домашната папка на %s: „%s“ не съществува!"
+
+#: ../daemon/slave.c:4202
+msgid ""
+"Your $HOME/.dmrc file has incorrect permissions and is being ignored.  This "
+"prevents the default session and language from being saved.  File sould be "
+"owned by user and have 644 permissions."
+msgstr ""
+"Вашият файл $HOME/.dmrc е с погрешни настройки за достъп. Поради тази "
+"причина той е игнориран. Това пречи да се запишат настройките за сесията и "
+"езика по подразбиране. Файлът трябва да се притежава от потребителя и да има "
+"настройки за достъп - 644."
+
+#: ../daemon/slave.c:4328
+msgid ""
+"GDM could not write to your authorization file.  This could mean that you "
+"are out of disk space or that your home directory could not be opened for "
+"writing.  In any case, it is not possible to log in.  Please contact your "
+"system administrator"
+msgstr ""
+"GDM не може да пише във файла за упълномощаване. Това може да означава, че "
+"нямате свободно място на диска или Вашата домашна папка не може да бъде "
+"отворена с права за писане. Във всеки случай е невъзможно да влезете. "
+"Обърнете се към системния администратор."
+
+#: ../daemon/slave.c:4404
+#, c-format
+msgid "%s: Error forking user session"
+msgstr "%s: Грешка при създаването на процес за потребителска сесия"
+
+#: ../daemon/slave.c:4485
+msgid ""
+"Your session only lasted less than 10 seconds.  If you have not logged out "
+"yourself, this could mean that there is some installation problem or that "
+"you may be out of diskspace.  Try logging in with one of the failsafe "
+"sessions to see if you can fix this problem."
+msgstr ""
+"Сесията Ви продължи по-малко от 10 секунди. Ако не сте излезли сами, това "
+"означава, че има някакъв проблем с инсталацията или нямате дисково "
+"пространство. Опитайте се да влезете с аварийна сесия, за да се опитате да "
+"оправите проблема."
+
+#: ../daemon/slave.c:4493
+msgid "View details (~/.xsession-errors file)"
+msgstr "Подробен преглед (на файла ~/.xsession-errors)"
+
+#: ../daemon/slave.c:4657
+msgid "GDM detected a shutdown or reboot in progress."
+msgstr "GDM установи, че в момента тече спиране или рестартиране на компютъра."
+
+#: ../daemon/slave.c:4751
+#, c-format
+msgid "Ping to %s failed; whacking display!"
+msgstr "Неуспех при пращането на ping до %s. Дисплеят е отхвърлен!"
+
+#: ../daemon/slave.c:5030
+#, c-format
+msgid "%s: Fatal X error - Restarting %s"
+msgstr "%s: Фатална грешка в X - рестартира се %s"
+
+#: ../daemon/slave.c:5099
+msgid ""
+"Login sound requested on non-local display or the play software cannot be "
+"run or the sound does not exist"
+msgstr ""
+"Звукът за влизане в системата е заявен за отдалечен дисплей, програмата за "
+"просвирване на файла не може да бъде стартирана, или аудио файлът не "
+"съществува."
+
+#: ../daemon/slave.c:5455
+#, c-format
+msgid "%s: Failed starting: %s"
+msgstr "%s: Неуспех при стартиране на %s"
+
+#: ../daemon/slave.c:5462 ../daemon/slave.c:5601
+#, c-format
+msgid "%s: Can't fork script process!"
+msgstr "%s: Не може да се създаде процес за скрипт!"
+
+#: ../daemon/slave.c:5556
+#, c-format
+msgid "%s: Failed creating pipe"
+msgstr "%s: Не може да се създаде програмен канал"
+
+#: ../daemon/slave.c:5595
+#, c-format
+msgid "%s: Failed executing: %s"
+msgstr "%s: Грешка при изпълнение на: %s"
+
+#: ../daemon/verify-crypt.c:74 ../daemon/verify-pam.c:1025
+#: ../daemon/verify-shadow.c:75
+msgid ""
+"\n"
+"Incorrect username or password.  Letters must be typed in the correct case."
+msgstr ""
+"\n"
+"Грешно име или парола. Регистърът (големината) на буквите е от значение."
+
+#: ../daemon/verify-crypt.c:79 ../daemon/verify-pam.c:1035
+#: ../daemon/verify-shadow.c:80
+msgid "Please make sure the Caps Lock key is not enabled."
+msgstr "Проверете дали не е натиснат клавишът CapsLock."
+
+#: ../daemon/verify-crypt.c:126 ../daemon/verify-pam.c:434
+#: ../daemon/verify-shadow.c:125 ../gui/gdmlogin.c:3121
+msgid "Please enter your username"
+msgstr "Въведете Вашето потребителско име"
+
+#. login: is whacked always translate to Username:
+#: ../daemon/verify-crypt.c:127 ../daemon/verify-pam.c:334
+#: ../daemon/verify-pam.c:335 ../daemon/verify-pam.c:336
+#: ../daemon/verify-pam.c:421 ../daemon/verify-pam.c:780
+#: ../daemon/verify-shadow.c:126 ../gui/gdmlogin.c:1316 ../gui/gdmlogin.c:1330
+#: ../gui/gdmlogin.c:1941 ../gui/gdmlogin.c:2451 ../gui/greeter/greeter.c:397
+#: ../gui/greeter/greeter_parser.c:1125
+msgid "Username:"
+msgstr "Потребител:"
+
+#: ../daemon/verify-crypt.c:165 ../daemon/verify-pam.c:337
+#: ../daemon/verify-pam.c:338 ../daemon/verify-pam.c:482
+#: ../daemon/verify-shadow.c:183 ../gui/gdmlogin.c:1976
+msgid "Password:"
+msgstr "Парола:"
+
+#: ../daemon/verify-crypt.c:183 ../daemon/verify-crypt.c:197
+#: ../daemon/verify-shadow.c:201 ../daemon/verify-shadow.c:215
+#, c-format
+msgid "Couldn't authenticate user \"%s\""
+msgstr "Неуспех при идентифицирането на потребителя „%s“"
+
+#: ../daemon/verify-crypt.c:210 ../daemon/verify-pam.c:876
+#: ../daemon/verify-shadow.c:228
+#, c-format
+msgid "Root login disallowed on display '%s'"
+msgstr "Влизането като „root“ е отхвърлено от дисплей „%s“"
+
+#: ../daemon/verify-crypt.c:212 ../daemon/verify-shadow.c:230
+msgid "The system administrator is not allowed to login from this screen"
+msgstr "На системния администратор не му е позволено да влиза от този екран"
+
+#: ../daemon/verify-crypt.c:228 ../daemon/verify-crypt.c:252
+#: ../daemon/verify-shadow.c:246 ../daemon/verify-shadow.c:270
+#, c-format
+msgid "User %s not allowed to log in"
+msgstr "Потребител %s не може да влиза в системата"
+
+#: ../daemon/verify-crypt.c:230 ../daemon/verify-crypt.c:254
+#: ../daemon/verify-pam.c:922 ../daemon/verify-pam.c:1206
+#: ../daemon/verify-shadow.c:248 ../daemon/verify-shadow.c:272
+msgid ""
+"\n"
+"The system administrator has disabled your account."
+msgstr ""
+"\n"
+"Системният администратор е забранил достъпа Ви до системата."
+
+#: ../daemon/verify-crypt.c:277 ../daemon/verify-crypt.c:415
+#: ../daemon/verify-pam.c:940 ../daemon/verify-pam.c:1223
+#: ../daemon/verify-shadow.c:295 ../daemon/verify-shadow.c:433
+#, c-format
+msgid "Cannot set user group for %s"
+msgstr "Не може да се зададе потребителска група за %s"
+
+#: ../daemon/verify-crypt.c:279 ../daemon/verify-crypt.c:418
+#: ../daemon/verify-pam.c:942 ../daemon/verify-pam.c:1226
+#: ../daemon/verify-shadow.c:297 ../daemon/verify-shadow.c:436
+msgid ""
+"\n"
+"Cannot set your user group; you will not be able to log in. Please contact "
+"your system administrator."
+msgstr ""
+"\n"
+"Групата на потребителя не може да бъде зададена, няма да може да влезете в "
+"системата. Обърнете се към системния администратор."
+
+#: ../daemon/verify-crypt.c:290 ../daemon/verify-crypt.c:363
+#: ../daemon/verify-shadow.c:308 ../daemon/verify-shadow.c:382
+#, c-format
+msgid "Password of %s has expired"
+msgstr "Изтече срокът на валидност на паролата на %s"
+
+#: ../daemon/verify-crypt.c:292 ../daemon/verify-shadow.c:310
+msgid ""
+"You are required to change your password.\n"
+"Please choose a new one."
+msgstr ""
+"От Вас се изисква да промените\n"
+"паролата си. Изберете нова."
+
+#: ../daemon/verify-crypt.c:303 ../daemon/verify-shadow.c:321
+msgid ""
+"\n"
+"Cannot change your password; you will not be able to log in. Please try "
+"again later or contact your system administrator."
+msgstr ""
+"\n"
+"Паролата Ви не може да бъде сменена. Няма да може да влезете в системата. "
+"Опитайте отново малко по-късно или се обърнете към системния администратор."
+
+#: ../daemon/verify-crypt.c:346 ../daemon/verify-crypt.c:354
+#: ../daemon/verify-shadow.c:365 ../daemon/verify-shadow.c:373
+msgid ""
+"Your password has been changed but you may have to change it again. Please "
+"try again later or contact your system administrator."
+msgstr ""
+"Паролата Ви бе сменена, но може да се наложи отново да я промените. Опитайте "
+"отново малко по-късно или се обърнете към системния администратор."
+
+#: ../daemon/verify-crypt.c:365 ../daemon/verify-shadow.c:384
+msgid ""
+"Your password has expired.\n"
+"Only a system administrator can now change it"
+msgstr ""
+"Вашата парола вече не е валидна.\n"
+"Само системният администратор може да я промени"
+
+#: ../daemon/verify-crypt.c:372 ../daemon/verify-shadow.c:391
+msgid "Internal error on passwdexpired"
+msgstr "Вътрешна грешка при паролата с изтекла валидност"
+
+#: ../daemon/verify-crypt.c:374 ../daemon/verify-shadow.c:393
+msgid ""
+"An internal error occurred. You will not be able to log in.\n"
+"Please try again later or contact your system administrator."
+msgstr ""
+"Възникна вътрешна грешка. Няма да можете да влезете.\n"
+"Опитайте отново малко по-късно или се обърнете към системния администратор."
+
+#: ../daemon/verify-crypt.c:410 ../daemon/verify-shadow.c:428
+#, c-format
+msgid "Cannot get passwd structure for %s"
+msgstr "Неуспех при получаването на структурата за „passwd“ за %s"
+
+#: ../daemon/verify-pam.c:339
+msgid "You are required to change your password immediately (password aged)"
+msgstr "Задължени сте да смените паролата си веднага. (остаряла е)"
+
+#: ../daemon/verify-pam.c:340
+msgid "You are required to change your password immediately (root enforced)"
+msgstr ""
+"Трябва задължително да смените Вашата парола веднага (изискване на системния "
+"администратор)"
+
+#: ../daemon/verify-pam.c:341
+msgid "Your account has expired; please contact your system administrator"
+msgstr "Вашият абонамент е изтекъл. Свържете се със системния администратор"
+
+#: ../daemon/verify-pam.c:342
+msgid "No password supplied"
+msgstr "Не беше въведена парола"
+
+#: ../daemon/verify-pam.c:343
+msgid "Password unchanged"
+msgstr "Паролата е непроменена"
+
+#: ../daemon/verify-pam.c:344
+msgid "Can not get username"
+msgstr "Неуспех при взимане на име"
+
+#: ../daemon/verify-pam.c:345
+msgid "Retype new UNIX password:"
+msgstr "Напишете отново новата парола:"
+
+#: ../daemon/verify-pam.c:346
+msgid "Enter new UNIX password:"
+msgstr "Напишете новата парола:"
+
+#: ../daemon/verify-pam.c:347
+msgid "(current) UNIX password:"
+msgstr "(текуща) парола:"
+
+#: ../daemon/verify-pam.c:348
+msgid "Error while changing NIS password."
+msgstr "Грешка при сменяне на парола за NIS."
+
+#: ../daemon/verify-pam.c:349
+msgid "You must choose a longer password"
+msgstr "Трябва да изберете по-дълга парола"
+
+#: ../daemon/verify-pam.c:350
+msgid "Password has been already used. Choose another."
+msgstr "Паролата е вече използвана. Изберете друга."
+
+#: ../daemon/verify-pam.c:351
+msgid "You must wait longer to change your password"
+msgstr "Трябва да почакате повече, за да смените паролата си."
+
+#: ../daemon/verify-pam.c:352
+msgid "Sorry, passwords do not match"
+msgstr "За съжаление паролите не са еднакви"
+
+#: ../daemon/verify-pam.c:646
+msgid "Cannot setup pam handle with null display"
+msgstr ""
+"Неуспех при задаването на поддръжката на „pam“ за дисплей сочен от „null“"
+
+#: ../daemon/verify-pam.c:663
+#, c-format
+msgid "Unable to establish service %s: %s\n"
+msgstr "Неуспех при установяване на услугата %s: %s\n"
+
+#: ../daemon/verify-pam.c:676
+#, c-format
+msgid "Can't set PAM_TTY=%s"
+msgstr "Неуспех при задаване на PAM_TTY=%s"
+
+#: ../daemon/verify-pam.c:686
+#, c-format
+msgid "Can't set PAM_RHOST=%s"
+msgstr "Неуспех при задаване на PAM_RHOST=%s"
+
+#. #endif
+#. PAM_FAIL_DELAY
+#. is not really an auth problem, but it will
+#. pretty much look as such, it shouldn't really
+#. happen
+#: ../daemon/verify-pam.c:833 ../daemon/verify-pam.c:851
+#: ../daemon/verify-pam.c:1145 ../daemon/verify-pam.c:1157
+msgid "Couldn't authenticate user"
+msgstr "Неуспех при идентификацията на потребителя"
+
+#: ../daemon/verify-pam.c:879
+msgid ""
+"\n"
+"The system administrator is not allowed to login from this screen"
+msgstr ""
+"\n"
+"На системния администратор не е позволено да влиза от този екран"
+
+#: ../daemon/verify-pam.c:903 ../daemon/verify-pam.c:1187
+#, c-format
+msgid "Authentication token change failed for user %s"
+msgstr ""
+"Неуспех при промяната на жетона (token) за идентификация за потребител %s"
+
+#: ../daemon/verify-pam.c:905 ../daemon/verify-pam.c:1190
+msgid ""
+"\n"
+"The change of the authentication token failed. Please try again later or "
+"contact the system administrator."
+msgstr ""
+"\n"
+"Неуспех при промяната на жетона (token) за идентифициране. Опитайте отново "
+"по-късно или се обърнете към системния администратор"
+
+#: ../daemon/verify-pam.c:920 ../daemon/verify-pam.c:1203
+#, c-format
+msgid "User %s no longer permitted to access the system"
+msgstr "Потребител %s вече няма права за достъп до системата"
+
+#: ../daemon/verify-pam.c:926 ../daemon/verify-pam.c:1209
+#, c-format
+msgid "User %s not permitted to gain access at this time"
+msgstr "Потребител %s няма права за достъп до системата в момента"
+
+#: ../daemon/verify-pam.c:928
+msgid ""
+"\n"
+"The system administrator has disabled access to the system temporarily."
+msgstr ""
+"\n"
+"Системният администратор временно е забранил достъпа до системата."
+
+#: ../daemon/verify-pam.c:933 ../daemon/verify-pam.c:1216
+#, c-format
+msgid "Couldn't set acct. mgmt for %s"
+msgstr "Неуспех при настройването на управлението на абонаментите за %s"
+
+#: ../daemon/verify-pam.c:961 ../daemon/verify-pam.c:1246
+#, c-format
+msgid "Couldn't set credentials for %s"
+msgstr "Неуспех при задаване на акредитация за %s"
+
+#: ../daemon/verify-pam.c:975 ../daemon/verify-pam.c:1261
+#, c-format
+msgid "Couldn't open session for %s"
+msgstr "Неуспех при отваряне на сесия за %s"
+
+#: ../daemon/verify-pam.c:1029
+msgid ""
+"\n"
+"Authentication failed.  Letters must be typed in the correct case."
+msgstr ""
+"\n"
+"Идентификацията пропадна. Регистърът (големината) на буквите е от значение."
+
+#: ../daemon/verify-pam.c:1045 ../daemon/verify-pam.c:1148
+#: ../daemon/verify-pam.c:1160
+msgid "Authentication failed"
+msgstr "Идентификацията пропадна"
+
+#: ../daemon/verify-pam.c:1114
+msgid "Automatic login"
+msgstr "Автоматично влизане"
+
+#: ../daemon/verify-pam.c:1212
+msgid ""
+"\n"
+"The system administrator has disabled your access to the system temporarily."
+msgstr ""
+"\n"
+"Системният администратор временно е забранил Вашия достъп до системата."
+
+#: ../daemon/verify-pam.c:1426 ../daemon/verify-pam.c:1428
+msgid "Can't find PAM configuration for gdm."
+msgstr "Не може да се открие конфигурацията на PAM за GDM."
+
+#: ../daemon/xdmcp.c:373
+#, c-format
+msgid "%s: Could not get server hostname: %s!"
+msgstr "%s: Неуспех при получаване на името на сървър: %s!"
+
+#: ../daemon/xdmcp.c:398
+#, c-format
+msgid "%s: Could not create socket!"
+msgstr "%s: Неуспех при създаването на гнездо!"
+
+#: ../daemon/xdmcp.c:485
+#, c-format
+msgid "%s: Could not bind to XDMCP socket!"
+msgstr "%s: Неуспех при привързването към гнездо на XDMCP!"
+
+#: ../daemon/xdmcp.c:557
+#, c-format
+msgid "%s: Could not create XDMCP buffer!"
+msgstr "%s: Неуспех при създаването на буфер за XDMCP!"
+
+#: ../daemon/xdmcp.c:563
+#, c-format
+msgid "%s: Could not read XDMCP header!"
+msgstr "%s: Неуспех при прочитането на заглавната част на XDMCP!"
+
+#: ../daemon/xdmcp.c:570
+#, c-format
+msgid "%s: Incorrect XDMCP version!"
+msgstr "%s: Грешна версия на XDMCP!"
+
+#: ../daemon/xdmcp.c:650 ../daemon/xdmcp.c:657
+#, c-format
+msgid "%s: Unknown opcode from host %s"
+msgstr "%s: Неизвестен код на операция от хост %s"
+
+#: ../daemon/xdmcp.c:691 ../daemon/xdmcp.c:1136
+#, c-format
+msgid "%s: Could not extract authlist from packet"
+msgstr "%s: Неуспех при извличането на „authlist“ от пакет"
+
+#: ../daemon/xdmcp.c:707 ../daemon/xdmcp.c:1156
+#, c-format
+msgid "%s: Error in checksum"
+msgstr "%s: Грешка в контролната сума"
+
+#: ../daemon/xdmcp.c:1119
+#, c-format
+msgid "%s: Could not read display address"
+msgstr "%s: Неуспех при прочитането на адреса на дисплея"
+
+#: ../daemon/xdmcp.c:1127
+#, c-format
+msgid "%s: Could not read display port number"
+msgstr "%s: Неуспех при четенето на номера на порта на дисплей"
+
+#: ../daemon/xdmcp.c:1191 ../daemon/xdmcp.c:1215
+#, c-format
+msgid "%s: Bad address"
+msgstr "%s: Лош адрес"
+
+#: ../daemon/xdmcp.c:1374 ../daemon/xdmcp.c:1381
+#, c-format
+msgid "Denied XDMCP query from host %s"
+msgstr "Отказана заявка на XDMCP от хост %s"
+
+#: ../daemon/xdmcp.c:1607 ../daemon/xdmcp.c:1614
+#, c-format
+msgid "%s: Got REQUEST from banned host %s"
+msgstr "%s: Получена е заявка от забранената система %s"
+
+#: ../daemon/xdmcp.c:1626 ../daemon/xdmcp.c:1999 ../daemon/xdmcp.c:2409
+#, c-format
+msgid "%s: Could not read Display Number"
+msgstr "%s: Неуспех при прочитането на номера на дисплея"
+
+#: ../daemon/xdmcp.c:1633
+#, c-format
+msgid "%s: Could not read Connection Type"
+msgstr "%s: Неуспех при прочитането на типа на връзката"
+
+#: ../daemon/xdmcp.c:1640
+#, c-format
+msgid "%s: Could not read Client Address"
+msgstr "%s: Неуспех при прочитането на адреса на клиента"
+
+#: ../daemon/xdmcp.c:1648
+#, c-format
+msgid "%s: Could not read Authentication Names"
+msgstr "%s: Неуспех при прочитането на имената за идентификация"
+
+#: ../daemon/xdmcp.c:1657
+#, c-format
+msgid "%s: Could not read Authentication Data"
+msgstr "%s: Неуспех при прочитането на данните за идентификация"
+
+#: ../daemon/xdmcp.c:1667
+#, c-format
+msgid "%s: Could not read Authorization List"
+msgstr "%s: Неуспех при прочитането на списъка за идентификация"
+
+#: ../daemon/xdmcp.c:1684
+#, c-format
+msgid "%s: Could not read Manufacturer ID"
+msgstr "%s: Неуспех при прочитането на идентификатора на производителя"
+
+#: ../daemon/xdmcp.c:1710 ../daemon/xdmcp.c:1717
+#, c-format
+msgid "%s: Failed checksum from %s"
+msgstr "%s: Грешка в контролната сума на %s"
+
+#: ../daemon/xdmcp.c:1975 ../daemon/xdmcp.c:1982
+#, c-format
+msgid "%s: Got Manage from banned host %s"
+msgstr "%s: Получена е заявка за управление от забранения хост %s"
+
+#: ../daemon/xdmcp.c:1992 ../daemon/xdmcp.c:2416
+#, c-format
+msgid "%s: Could not read Session ID"
+msgstr "%s: Неуспех при прочитането на идентификатора на сесията."
+
+#: ../daemon/xdmcp.c:2006
+#, c-format
+msgid "%s: Could not read Display Class"
+msgstr "%s: Неуспех при прочитането на класа на дисплей"
+
+#: ../daemon/xdmcp.c:2127 ../daemon/xdmcp.c:2134 ../daemon/xdmcp.c:2146
+#: ../daemon/xdmcp.c:2256 ../daemon/xdmcp.c:2263 ../daemon/xdmcp.c:2275
+#, c-format
+msgid "%s: Could not read address"
+msgstr "%s: Неуспех при прочитането на адреса"
+
+#: ../daemon/xdmcp.c:2386 ../daemon/xdmcp.c:2400
+#, c-format
+msgid "%s: Got KEEPALIVE from banned host %s"
+msgstr "%s: Получена я заявка за поддържане на връзката от забранения хост %s"
+
+#: ../daemon/xdmcp.c:2748
+#, c-format
+msgid ""
+"%s: Failed to run '%s --display %s --display-authfile %s --to %s --to-"
+"authfile %s': %s"
+msgstr ""
+"%s: Неуспех при стартирането на „%s --display %s --display-authfile %s --to %"
+"s --to-authfile %s“: %s"
+
+#: ../daemon/xdmcp.c:2783 ../daemon/xdmcp.c:2790 ../daemon/xdmcp.c:2796
+#: ../daemon/xdmcp.c:2802
+#, c-format
+msgid "%s: No XDMCP support"
+msgstr "%s: Няма поддръжка на XDMCP"
+
+#: ../gui/gdmXnestchooser.c:168 ../gui/gdmXnestchooser.c:175
+msgid "Xnest command line"
+msgstr "Команден ред на Xnest"
+
+#: ../gui/gdmXnestchooser.c:168 ../gui/gdmXnestchooser.c:175
+msgid "STRING"
+msgstr "НИЗ"
+
+#: ../gui/gdmXnestchooser.c:169 ../gui/gdmXnestchooser.c:176
+msgid "Extra options for Xnest"
+msgstr "Допълнителни опции за Xnest"
+
+#: ../gui/gdmXnestchooser.c:169 ../gui/gdmXnestchooser.c:176
+msgid "OPTIONS"
+msgstr "ОПЦИИ"
+
+#: ../gui/gdmXnestchooser.c:170 ../gui/gdmXnestchooser.c:180
+msgid "Run in background"
+msgstr "Изпълнение във фонов режим"
+
+#: ../gui/gdmXnestchooser.c:177
+msgid "Just run Xnest, no query (no chooser)"
+msgstr "Изпълнение само на Xnest, без заявка (без chooser)"
+
+#: ../gui/gdmXnestchooser.c:178
+msgid "Do direct query instead of indirect (chooser)"
+msgstr "Пряка заявка вместо непряка (chooser)"
+
+#: ../gui/gdmXnestchooser.c:179
+msgid "Run broadcast instead of indirect (chooser)"
+msgstr ""
+"Изпълняване на заявка в режим на „broadcast“ вместо непряка заявка (chooser)"
+
+#: ../gui/gdmXnestchooser.c:181
+msgid "Don't check for running gdm"
+msgstr "Без проверка за работещ GDM"
+
+#: ../gui/gdmXnestchooser.c:509 ../gui/gdmchooser.c:2032
+#: ../gui/gdmdynamic.c:157 ../gui/gdmflexiserver.c:743 ../gui/gdmlogin.c:3584
+#: ../gui/gdmphotosetup.c:480 ../gui/gdmsetup.c:4631
+#: ../gui/greeter/greeter.c:1243
+msgid "Could not access GDM configuration file.\n"
+msgstr "Конфигурационният файл на GDM не може да бъде достъпен.\n"
+
+#. markup
+#: ../gui/gdmXnestchooser.c:534
+msgid "Xnest doesn't exist."
+msgstr "Xnest не съществува."
+
+#: ../gui/gdmXnestchooser.c:536
+msgid "Please ask your system administrator to install it."
+msgstr "Помолете Вашия системен администратор да го инсталира."
+
+#. markup
+#: ../gui/gdmXnestchooser.c:562
+msgid "Indirect XDMCP is not enabled"
+msgstr "Не е включен непрекия режим на XDMCP"
+
+#: ../gui/gdmXnestchooser.c:564 ../gui/gdmXnestchooser.c:584
+msgid "Please ask your system administrator to enable this feature."
+msgstr "Помолете Вашия системен администратор да включи тази възможност."
+
+#. markup
+#: ../gui/gdmXnestchooser.c:582
+msgid "XDMCP is not enabled"
+msgstr "XDMCP не е включен"
+
+#. markup
+#: ../gui/gdmXnestchooser.c:617
+msgid "GDM is not running"
+msgstr "GDM не е стартиран"
+
+#: ../gui/gdmXnestchooser.c:619
+msgid "Please ask your system administrator to start it."
+msgstr "Помолете системния администратор да го стартира."
+
+#. markup
+#: ../gui/gdmXnestchooser.c:636
+msgid "Could not find a free display number"
+msgstr "Неуспех при намирането на свободен номер за дисплей"
+
+#: ../gui/gdmchooser.c:82
+msgid "Please wait: scanning local network..."
+msgstr "Изчакайте: локалната мрежа се сканира..."
+
+#: ../gui/gdmchooser.c:83
+msgid "No serving hosts were found."
+msgstr "Не са намерени обслужващи хостове."
+
+#: ../gui/gdmchooser.c:84
+msgid "Choose a ho_st to connect to:"
+msgstr "Избор на хост за връзка:"
+
+#. markup
+#: ../gui/gdmchooser.c:652
+msgid "Cannot connect to remote server"
+msgstr "Не може да осъществи връзка към отдалечен сървър"
+
+#: ../gui/gdmchooser.c:653
+#, c-format
+msgid ""
+"The host \"%s\" is not willing to support a login session right now.  Please "
+"try again later."
+msgstr "В момента не са позволени влизания в хоста „%s“. Опитайте по-късно."
+
+#. markup
+#: ../gui/gdmchooser.c:1277
+msgid "Did not receive response from server"
+msgstr "Отговор от сървър не е получен"
+
+#: ../gui/gdmchooser.c:1278
+#, c-format
+msgid ""
+"Did not receive any response from host \"%s\" in %d seconds.  Perhaps the "
+"host is not turned on, or is not willing to support a login session right "
+"now.  Please try again later."
+msgstr ""
+"Не е получен отговор от хоста „%s“ за последните %d секунди. Хостът може да "
+"е изключен или да не са позволени влизания в момента. Опитайте по-късно."
+
+#: ../gui/gdmchooser.c:1384
+msgid "Cannot find host"
+msgstr "Неуспех при откриването на хост"
+
+#: ../gui/gdmchooser.c:1385
+#, c-format
+msgid "Cannot find the host \"%s\". Perhaps you have mistyped it."
+msgstr "Неуспех при откриването на хоста „%s“. Може би сте го написали грешно."
+
+#: ../gui/gdmchooser.c:1671
+msgid ""
+"The main area of this application shows the hosts on the local network that "
+"have \"XDMCP\" enabled. This allows users to login remotely to other "
+"computers as if they were logged on using the console.\n"
+"\n"
+"You can rescan the network for new hosts by clicking \"Refresh\".  When you "
+"have selected a host click \"Connect\" to open a session to that computer."
+msgstr ""
+"Главният прозорец на това приложение показва хостовете във вашата локална "
+"мрежа, които имат включена поддръжка на „XDMCP“. Това позволява на "
+"потребителите да влизат в системите отдалечено, все едно през локална "
+"конзола.\n"
+"\n"
+"Може да сканирате отново мрежата за нови хостове като натиснете на "
+"„Обновяване“ Когато изберете хост, натиснете „Връзка“, за да се отвори сесия "
+"към тази машина."
+
+#: ../gui/gdmchooser.c:1718
+#, c-format
+msgid "Can't open default host icon: %s"
+msgstr "Неуспех при отварянето на икона по подразбиране на хост: %s"
+
+#: ../gui/gdmchooser.c:1945 ../gui/gdmlogin.c:3788
+#: ../gui/greeter/greeter.c:1306 ../gui/greeter/greeter.c:1313
+msgid "Could not set signal mask!"
+msgstr "Неуспех при задаването на маска на сигнала!"
+
+#: ../gui/gdmchooser.c:1951
+msgid "Socket for xdm communication"
+msgstr "Гнездо за комуникация тип xdm"
+
+#: ../gui/gdmchooser.c:1951
+msgid "SOCKET"
+msgstr "ГНЕЗДО"
+
+#: ../gui/gdmchooser.c:1954
+msgid "Client address to return in response to xdm"
+msgstr "Клиентски адрес за връщане при отговор на xdm"
+
+#: ../gui/gdmchooser.c:1954
+msgid "ADDRESS"
+msgstr "АДРЕС"
+
+#: ../gui/gdmchooser.c:1957
+msgid "Connection type to return in response to xdm"
+msgstr "Тип на връзка за връщане при отговор на xdm"
+
+#: ../gui/gdmchooser.c:1957
+msgid "TYPE"
+msgstr "ТИП"
+
+#. markup
+#: ../gui/gdmchooser.c:2067
+msgid "Cannot run chooser"
+msgstr "Програмата за избор не може да се стартира"
+
+#: ../gui/gdmchooser.c:2068
+#, c-format
+msgid ""
+"The chooser version (%s) does not match the daemon version (%s).  You have "
+"probably just upgraded gdm.  Please restart the gdm daemon or the computer."
+msgstr ""
+"Версията на програмата за избор на сесии (%s) не съвпада с тази на демона (%"
+"s). Вероятно току що сте обновили GDM. Рестартирайте демона на GDM или "
+"рестартирайте компютъра."
+
+#. EOF
+#: ../gui/gdmchooser.glade.h:1
+msgid "*"
+msgstr "*"
+
+#: ../gui/gdmchooser.glade.h:2
+msgid "A_dd host: "
+msgstr "Добавяне на хост: "
+
+#: ../gui/gdmchooser.glade.h:3
+msgid "C_onnect"
+msgstr "В_ръзка"
+
+#: ../gui/gdmchooser.glade.h:4
+msgid "Exit the application"
+msgstr "Спиране на програмата"
+
+#: ../gui/gdmchooser.glade.h:5
+msgid "GDM Host Chooser"
+msgstr "Програма за избор на хостове в GDM"
+
+#: ../gui/gdmchooser.glade.h:6
+msgid "How to use this application"
+msgstr "Как се използва това приложение"
+
+#: ../gui/gdmchooser.glade.h:7
+msgid "Open a session to the selected host"
+msgstr "Отваряне на сесия към избран хост"
+
+#: ../gui/gdmchooser.glade.h:8
+msgid "Probe the network"
+msgstr "Пробване на мрежата."
+
+#: ../gui/gdmchooser.glade.h:9
+msgid "Query and add this host to the above list"
+msgstr "Изпробване и добавяне на този хост в горния списък"
+
+#: ../gui/gdmchooser.glade.h:10
+msgid "Status"
+msgstr "Състояние"
+
+#: ../gui/gdmchooser.glade.h:11 ../gui/gdmsetup.glade.h:108
+msgid "_Add"
+msgstr "_Добавяне"
+
+#. markup
+#: ../gui/gdmcomm.c:409
+msgid "GDM (The GNOME Display Manager) is not running."
+msgstr "GDM (програмата за управление на дисплеи на GNOME) не е стартирана."
+
+#: ../gui/gdmcomm.c:412
+msgid ""
+"You might in fact be using a different display manager, such as KDM (KDE "
+"Display Manager) or xdm."
+msgstr "Може би използвате различен мениджър на дисплеи, като KDM или xdm."
+
+#: ../gui/gdmcomm.c:415
+msgid ""
+"If you still wish to use this feature, either start GDM yourself or ask your "
+"system administrator to start GDM."
+msgstr ""
+"Ако все още искате да използвате тази функция, стартирайте сами GDM или "
+"помолете Вашия системен администратор за това."
+
+#. markup
+#: ../gui/gdmcomm.c:437 ../gui/gdmflexiserver.c:768
+msgid "Cannot communicate with GDM (The GNOME Display Manager)"
+msgstr ""
+"Неуспех при свързване с GDM (програмата за управление на дисплеи на GNOME)"
+
+#: ../gui/gdmcomm.c:440 ../gui/gdmflexiserver.c:771
+msgid "Perhaps you have an old version of GDM running."
+msgstr "Може би вече е стартирана стара версия на GDM."
+
+#: ../gui/gdmcomm.c:457 ../gui/gdmcomm.c:460
+msgid "Cannot communicate with gdm. Perhaps you have an old version running."
+msgstr ""
+"Не може да се комуникира с GDM. Може би в момента е стартирана стара версия."
+
+#: ../gui/gdmcomm.c:463
+msgid "The allowed limit of flexible X servers reached."
+msgstr "Достигнат е лимита на гъвкави X сървъри."
+
+#: ../gui/gdmcomm.c:465
+msgid "There were errors trying to start the X server."
+msgstr "Имаше грешки при опит за стартиране на X сървъра."
+
+#: ../gui/gdmcomm.c:467
+msgid "The X server failed.  Perhaps it is not configured well."
+msgstr "Неуспешно стартиране на X сървъра. Може би не е конфигуриран добре."
+
+#: ../gui/gdmcomm.c:470
+msgid "Too many X sessions running."
+msgstr "Твърде много работещи сесии на X."
+
+#: ../gui/gdmcomm.c:472
+msgid ""
+"The nested X server (Xnest) cannot connect to your current X server.  You "
+"may be missing an X authorization file."
+msgstr ""
+"Вложеният X сървър (Xnest) не може да се свърже с текущият Ви X сървър. Може "
+"би липсва файла за упълномощаване."
+
+#: ../gui/gdmcomm.c:477
+msgid ""
+"The nested X server (Xnest) is not available, or gdm is badly configured.\n"
+"Please install the Xnest package in order to use the nested login."
+msgstr ""
+"Липсва сървър Xnest или GDM е лошо конфигуриран.\n"
+"Инсталирайте пакета с Xnest, за да ползвате вложени влизания."
+
+#: ../gui/gdmcomm.c:482
+msgid "The X server is not available. GDM may be misconfigured."
+msgstr "Липсва X сървър. Най-вероятно GDM е лошо конфигуриран."
+
+#: ../gui/gdmcomm.c:485
+msgid ""
+"Trying to set an unknown logout action, or trying to set a logout action "
+"which is not available."
+msgstr ""
+"Опит за задаване на непознато действие за излизане или за задаване на "
+"действие, което не е достъпно."
+
+#: ../gui/gdmcomm.c:488
+msgid "Virtual terminals not supported."
+msgstr "Не се поддържат виртуални терминали."
+
+#: ../gui/gdmcomm.c:490
+msgid "Trying to change to an invalid virtual terminal number."
+msgstr "Опит да се премине към невалиден номер на виртуален терминал."
+
+#: ../gui/gdmcomm.c:492
+msgid "Trying to update an unsupported configuration key."
+msgstr "Опит да се обнови неподдържан конфигурационен ключ."
+
+#: ../gui/gdmcomm.c:494
+msgid ""
+"You do not seem to have the authentication needed for this operation.  "
+"Perhaps your .Xauthority file is not set up correctly."
+msgstr ""
+"Изглежда нямате идентификация за тази операция. Най-вероятно вашият файл ."
+"Xauthority не е коректен."
+
+#: ../gui/gdmcomm.c:498
+msgid "Too many messages were sent to gdm and it hung upon us."
+msgstr "Прекалено много съобщения бяха пратени към GDM и той заби."
+
+#: ../gui/gdmcomm.c:501
+msgid "Unknown error occurred."
+msgstr "Появи се неизвестна грешка."
+
+#. Translators: Translate this to '12-hour', or
+#. '24-hour'. Meaning of the translation is the
+#. default time format in your locale.
+#: ../gui/gdmcommon.c:343
+msgid "24-hour"
+msgstr "24-часов"
+
+#: ../gui/gdmflexiserver-xnest.desktop.in.h:1
+msgid "Log in as another user inside a nested window"
+msgstr "Влизане в системата като друг потребител във вложен прозорец"
+
+#: ../gui/gdmflexiserver-xnest.desktop.in.h:2
+msgid "New Login in a Nested Window"
+msgstr "Ново влизане във вложен прозорец"
+
+#. markup
+#: ../gui/gdmflexiserver.c:105
+msgid "Cannot change display"
+msgstr "Дисплеят не може да бъде променен"
+
+#: ../gui/gdmflexiserver.c:182
+msgid "Nobody"
+msgstr "Никой"
+
+#: ../gui/gdmflexiserver.c:217
+#, c-format
+msgid "Display %s on virtual terminal %d"
+msgstr "Дисплей %s на виртуален терминал %d"
+
+#: ../gui/gdmflexiserver.c:222
+#, c-format
+msgid "Nested display %s on virtual terminal %d"
+msgstr "Вложен дисплей %s на виртуален терминал %d<"
+
+#: ../gui/gdmflexiserver.c:252 ../gui/gdmlogin.c:2968
+#: ../gui/greeter/greeter_item_ulist.c:246
+msgid "Username"
+msgstr "Потребителско име"
+
+#: ../gui/gdmflexiserver.c:261
+msgid "Display"
+msgstr "Дисплей"
+
+#: ../gui/gdmflexiserver.c:337
+msgid "Can't lock screen"
+msgstr "Неуспех при заключването на екрана"
+
+#: ../gui/gdmflexiserver.c:350
+msgid "Can't disable xscreensaver display hacks"
+msgstr "Неуспех при забраняването на предпазителя на екрана"
+
+#: ../gui/gdmflexiserver.c:374
+msgid "Open Displays"
+msgstr "Отваряне на дисплеи"
+
+#. parent
+#. flags
+#: ../gui/gdmflexiserver.c:377
+msgid "_Open New Display"
+msgstr "_Отваряне на нов дисплей"
+
+#: ../gui/gdmflexiserver.c:379
+msgid "Change to _Existing Display"
+msgstr "Преминаване към _съществуващ дисплей"
+
+#: ../gui/gdmflexiserver.c:387
+msgid ""
+"There are some displays already open.  You can select one from the list "
+"below or open a new one."
+msgstr ""
+"Вече има отворени дисплеи. Можете да изберете някой от долния списък или да "
+"отворите нов."
+
+#: ../gui/gdmflexiserver.c:609
+msgid "Choose server"
+msgstr "Избор на сървър"
+
+#: ../gui/gdmflexiserver.c:620
+msgid "Choose the X server to start"
+msgstr "Избор на X сървър за стартиране"
+
+#: ../gui/gdmflexiserver.c:626
+msgid "Standard server"
+msgstr "Стандартен сървър"
+
+#: ../gui/gdmflexiserver.c:692
+msgid "Send the specified protocol command to gdm"
+msgstr "Изпращане на команда със зададения протокол на GDM"
+
+#: ../gui/gdmflexiserver.c:692
+msgid "COMMAND"
+msgstr "КОМАНДА"
+
+#: ../gui/gdmflexiserver.c:693
+msgid "Xnest mode"
+msgstr "Режим на Xnest"
+
+#: ../gui/gdmflexiserver.c:694
+msgid "Do not lock current screen"
+msgstr "Без заключване на текущия екран"
+
+#: ../gui/gdmflexiserver.c:695
+msgid "Debugging output"
+msgstr "Съобщения за грешка"
+
+#: ../gui/gdmflexiserver.c:696
+msgid "Authenticate before running --command"
+msgstr "Идентификация преди изпълнение на --команда"
+
+#: ../gui/gdmflexiserver.c:697
+msgid "Start new flexible session; do not show popup"
+msgstr "Начало на нова гъвкава сесия, да не се показва изскачащ прозорец"
+
+#. markup
+#: ../gui/gdmflexiserver.c:797
+msgid "You do not seem to have the authentication needed for this operation"
+msgstr "Изглежда нямате идентификация за тази операция."
+
+#: ../gui/gdmflexiserver.c:801
+msgid "Perhaps your .Xauthority file is not set up correctly."
+msgstr "Може би Вашият файл .Xauthority не е коректен"
+
+#. markup
+#: ../gui/gdmflexiserver.c:826
+msgid "You do not seem to be logged in on the console"
+msgstr "Изглежда не сте влезли в конзолата."
+
+#: ../gui/gdmflexiserver.c:829
+msgid "Starting a new login only works correctly on the console."
+msgstr "Стартирането на ново влизане работи само на конзолата"
+
+#. markup
+#: ../gui/gdmflexiserver.c:876
+msgid "Cannot start new display"
+msgstr "Неуспех при стартирането на нов дисплей"
+
+#: ../gui/gdmflexiserver.desktop.in.h:1
+msgid "Log in as another user without logging out"
+msgstr "Влизане като друг потребител без излизане от системата"
+
+#: ../gui/gdmflexiserver.desktop.in.h:2
+msgid "New Login"
+msgstr "Ново влизане"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:53
+msgid "A-M|Afrikaans"
+msgstr "А-К|Африкаанс"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:55
+msgid "A-M|Albanian"
+msgstr "А-К|Албански"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:57
+msgid "A-M|Amharic"
+msgstr "А-К|Амхарски"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:59
+msgid "A-M|Arabic (Egypt)"
+msgstr "А-К|Арабски (Египетски)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:61
+msgid "A-M|Arabic (Lebanon)"
+msgstr "А-К|Арабски (Ливан)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:63
+msgid "A-M|Armenian"
+msgstr "А-К|Арменски"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:65
+msgid "A-M|Azerbaijani"
+msgstr "А-К|Азербайджански"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:67
+msgid "A-M|Basque"
+msgstr "А-К|Баски"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:69
+msgid "A-M|Belarusian"
+msgstr "А-К|Белоруски"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:71
+msgid "A-M|Bengali"
+msgstr "А-К|Бенгалски"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:73
+msgid "A-M|Bengali (India)"
+msgstr "А-К|Бенгалски (Индия)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:75
+msgid "A-M|Bulgarian"
+msgstr "А-К|Български"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:77
+msgid "A-M|Bosnian"
+msgstr "А-К|Босненски"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:79
+msgid "A-M|Catalan"
+msgstr "А-К|Каталонски"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:81
+msgid "A-M|Chinese (China Mainland)"
+msgstr "А-К|Китайски (континентален Китай)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:83
+msgid "A-M|Chinese (Hong Kong)"
+msgstr "А-К|Китайски (Хонконг)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:85
+msgid "A-M|Chinese (Singapore)"
+msgstr "А-К|Китайски (Сингапур)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:87
+msgid "A-M|Chinese (Taiwan)"
+msgstr "А-К|Китайски (Тайван)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:89
+msgid "A-M|Croatian"
+msgstr "Л-Я|Хърватски"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:91
+msgid "A-M|Czech"
+msgstr "Л-Я|Чешки"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:93
+msgid "A-M|Danish"
+msgstr "А-К|Датски"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:95
+msgid "A-M|Dutch"
+msgstr "Л-Я|Холандски"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:97
+msgid "A-M|English (USA)"
+msgstr "А-К|Английски (САЩ)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:99
+msgid "A-M|English (Australia)"
+msgstr "А-К|Английски (Австралия)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:101
+msgid "A-M|English (UK)"
+msgstr "А-К|Английски (Обединено кралство)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:103
+msgid "A-M|English (Canada)"
+msgstr "А-К|Английски (Канада)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:105
+msgid "A-M|English (Ireland)"
+msgstr "А-К|Английски (Ирландия)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:107
+msgid "A-M|English (Denmark)"
+msgstr "А-К|Английски (Дания)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:109
+msgid "A-M|English (South Africa)"
+msgstr "А-К|Английски (ЮАР)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:111
+msgid "A-M|Estonian"
+msgstr "А-К|Естонски"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:113
+msgid "A-M|Finnish"
+msgstr "Л-Я|Фински"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:115
+msgid "A-M|French"
+msgstr "Л-Я|Френски"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:117
+msgid "A-M|French (Belgium)"
+msgstr "Л-Я|Френски (Белгия)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:119
+msgid "A-M|French (Switzerland)"
+msgstr "Л-Я|Френски (Швейцария)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:121
+msgid "A-M|Galician"
+msgstr "А-К|Галицийски"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:123
+msgid "A-M|German"
+msgstr "Л-Я|Немски"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:125
+msgid "A-M|German (Austria)"
+msgstr "Л-Я|Немски (Австрия)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:127
+msgid "A-M|German (Switzerland)"
+msgstr "Л-Я|Немски (Швейцария)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:129
+msgid "A-M|Greek"
+msgstr "А-К|Гръцки"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:131
+msgid "A-M|Gujarati"
+msgstr "А-К|Гуджарати"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:133 ../gui/gdmlanguages.c:135
+msgid "A-M|Hebrew"
+msgstr "А-К|Иврит"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:137
+msgid "A-M|Hindi"
+msgstr "Л-Я|Хинди"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:139
+msgid "A-M|Hungarian"
+msgstr "Л-Я|Унгарски"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:141
+msgid "A-M|Icelandic"
+msgstr "А-К|Исландски"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:143
+msgid "A-M|Indonesian"
+msgstr "А-К|Индонезийски"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:145
+msgid "A-M|Interlingua"
+msgstr "А-К|Интерлингуа"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:147
+msgid "A-M|Irish"
+msgstr "А-К|Ирландски"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:149
+msgid "A-M|Italian"
+msgstr "А-К|Италиански"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:151
+msgid "A-M|Japanese"
+msgstr "Л-Я|Японски"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:153
+msgid "A-M|Kannada"
+msgstr "А-К|Канарески"
+
+#. Note translate the A-M to the A-M you used in the group label
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:156
+msgid "A-M|Kinyarwanda"
+msgstr "А-К|Кинярвандски"
+
+#: ../gui/gdmlanguages.c:157
+msgid "A-M|Korean"
+msgstr "А-К|Корейски"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:159
+msgid "A-M|Latvian"
+msgstr "Л-Я|Латвийски"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:161
+msgid "A-M|Lithuanian"
+msgstr "Л-Я|Литовски"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:163
+msgid "A-M|Macedonian"
+msgstr "Л-Я|Македонски"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:165
+msgid "A-M|Malay"
+msgstr "Л-Я|Малайски"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:167
+msgid "A-M|Malayalam"
+msgstr "Л-Я|Малаялам"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:169
+msgid "A-M|Marathi"
+msgstr "Л-Я|Марати"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:171
+msgid "A-M|Mongolian"
+msgstr "Л-Я|Монголски"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:173
+msgid "N-Z|Northern Sotho"
+msgstr "Л-Я|Северно Сото"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:175
+msgid "N-Z|Norwegian (bokmal)"
+msgstr "Л-Я|Норвежки (Бокмал)"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:177
+msgid "N-Z|Norwegian (nynorsk)"
+msgstr "Л-Я|Норвежки (Нинорск)"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:179
+msgid "N-Z|Oriya"
+msgstr "Л-Я|Ория"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:181
+msgid "N-Z|Panjabi"
+msgstr "Л-Я|Панджаби"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:183
+msgid "N-Z|Persian"
+msgstr "Л-Я|Персийски"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:185
+msgid "N-Z|Polish"
+msgstr "Л-Я|Полски"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:187
+msgid "N-Z|Portuguese"
+msgstr "Л-Я|Португалски"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:189
+msgid "N-Z|Portuguese (Brazilian)"
+msgstr "Л-Я|Португалски (Бразилия)"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:191
+msgid "N-Z|Romanian"
+msgstr "Л-Я|Румънски"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:193
+msgid "N-Z|Russian"
+msgstr "Л-Я|Руски"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:195 ../gui/gdmlanguages.c:197
+msgid "N-Z|Serbian"
+msgstr "Л-Я|Сръбски"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:199
+msgid "N-Z|Serbian (Latin)"
+msgstr "Л-Я|Сръбски (на латиница)"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:201
+msgid "N-Z|Serbian (Jekavian)"
+msgstr "Л-Я|Сръбски (йекав диалект)"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:203
+msgid "N-Z|Slovak"
+msgstr "Л-Я|Словашки"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:205
+msgid "N-Z|Slovenian"
+msgstr "Л-Я|Словенски"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:207
+msgid "N-Z|Spanish"
+msgstr "А-К|Испански"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:209
+msgid "N-Z|Spanish (Mexico)"
+msgstr "А-К|Испански (Мексико)"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:211
+msgid "N-Z|Swedish"
+msgstr "Л-Я|Шведски"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:213
+msgid "N-Z|Swedish (Finland)"
+msgstr "Л-Я|Шведски (Финландия)"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:215
+msgid "N-Z|Tamil"
+msgstr "Л-Я|Тамилски"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:217
+msgid "N-Z|Telugu"
+msgstr "Л-Я|Телугу"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:219
+msgid "N-Z|Thai"
+msgstr "Л-Я|Тайски"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:221
+msgid "N-Z|Turkish"
+msgstr "Л-Я|Турски"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:223
+msgid "N-Z|Ukrainian"
+msgstr "Л-Я|Украински"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:225
+msgid "N-Z|Vietnamese"
+msgstr "А-К|Виетнамски"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:227
+msgid "N-Z|Walloon"
+msgstr "А-К|Валонски"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:229
+msgid "N-Z|Welsh"
+msgstr "Л-Я|Уелски"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:231
+msgid "N-Z|Yiddish"
+msgstr "А-К|Идиш"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:233
+msgid "N-Z|Zulu"
+msgstr "Л-Я|Зулу"
+
+#. This is the POSIX/C locale for english, should really be in Other
+#: ../gui/gdmlanguages.c:235
+msgid "Other|POSIX/C English"
+msgstr "Друг|Английски - POSIX/C"
+
+#. This should be the same as in the front of the language strings
+#. * else the languages will appear in the "Other" submenu
+#: ../gui/gdmlanguages.c:419
+msgid "A-M"
+msgstr "А-К"
+
+#. This should be the same as in the front of the language strings
+#. * else the languages will appear in the "Other" submenu
+#: ../gui/gdmlanguages.c:427
+msgid "N-Z"
+msgstr "Л-Я"
+
+#: ../gui/gdmlogin.c:419
+msgid "Cannot start background application"
+msgstr "Неуспех при стартирането на програмата за фона"
+
+#: ../gui/gdmlogin.c:420
+#, c-format
+msgid "Cannot run command '%s': %s."
+msgstr "Неуспех при стартирането на програмата „%s“: %s."
+
+#: ../gui/gdmlogin.c:494
+#, c-format
+msgid "User %s will login in %d seconds"
+msgstr "Потребителят %s ще влезе след %d секунди"
+
+#: ../gui/gdmlogin.c:498 ../gui/greeter/greeter_parser.c:1107
+#, c-format
+msgid "User %s will login in %d second"
+msgid_plural "User %s will login in %d seconds"
+msgstr[0] "Потребителят %s ще влезе след %d секунда"
+msgstr[1] "Потребителят %s ще влезе след %d секунди"
+
+#: ../gui/gdmlogin.c:725
+#, c-format
+msgid "%s: String too long!"
+msgstr "%s: Низът е твърде дълъг!"
+
+#: ../gui/gdmlogin.c:727
+#, c-format
+msgid "%sWelcome to %s%s"
+msgstr "%sДобре дошли в %s%s"
+
+#: ../gui/gdmlogin.c:812 ../gui/greeter/greeter_system.c:63
+msgid "Are you sure you want to restart the computer?"
+msgstr "Наистина ли искате да рестартирате машината?"
+
+#. markup
+#: ../gui/gdmlogin.c:814 ../gui/gdmlogin.c:2841
+msgid "_Restart"
+msgstr "_Рестартиране"
+
+#: ../gui/gdmlogin.c:826 ../gui/greeter/greeter_system.c:76
+msgid "Are you sure you want to shut down the computer?"
+msgstr "Сигурни ли сте, че искате да спрете машината?"
+
+#. markup
+#: ../gui/gdmlogin.c:828 ../gui/gdmlogin.c:2851
+#: ../gui/greeter/greeter_parser.c:1077 ../gui/greeter/greeter_system.c:77
+#: ../gui/greeter/greeter_system.c:198
+msgid "Shut _Down"
+msgstr "_Спиране"
+
+#: ../gui/gdmlogin.c:848 ../gui/greeter/greeter_system.c:88
+msgid "Are you sure you want to suspend the computer?"
+msgstr "Сигурни ли сте, че искате да доведете машината до „спящо“ състояние?"
+
+#. markup
+#: ../gui/gdmlogin.c:850 ../gui/gdmlogin.c:2861
+#: ../gui/greeter/greeter_system.c:89
+msgid "_Suspend"
+msgstr "_Приспиване"
+
+#: ../gui/gdmlogin.c:880 ../gui/greeter/greeter.c:182
+#, c-format
+msgid "%s: No configuration file: %s. Using defaults."
+msgstr ""
+"%s: Няма конфигурационен файл: %s. Използват се настройките по подразбиране."
+
+#: ../gui/gdmlogin.c:996 ../gui/greeter/greeter.c:301
+msgid "TimedLoginDelay was less than 5.  I'll just use 5."
+msgstr "TimedLoginDelay бе по-малко от 5. Ще бъде зададено на 5."
+
+#: ../gui/gdmlogin.c:1097 ../gui/greeter/greeter_session.c:119
+#, c-format
+msgid ""
+"Your preferred session type %s is not installed on this computer.\n"
+"Do you wish to make %s the default for future sessions?"
+msgstr ""
+"Сесията предпочитана от Вас %s не е инсталирана на тази машина.\n"
+"Искате ли да направите %s сесия по подразбиране?"
+
+#. markup
+#: ../gui/gdmlogin.c:1104 ../gui/gdmlogin.c:1132 ../gui/gdmlogin.c:1207
+#: ../gui/greeter/greeter_action_language.c:161
+#: ../gui/greeter/greeter_session.c:125 ../gui/greeter/greeter_session.c:155
+msgid "Make _Default"
+msgstr "_Задаване по подразбиране"
+
+#: ../gui/gdmlogin.c:1104 ../gui/greeter/greeter_session.c:125
+msgid "Just _Log In"
+msgstr "Само _влизане"
+
+#. never_encoding
+#. no_group
+#. untranslated
+#. markup
+#: ../gui/gdmlogin.c:1123 ../gui/gdmlogin.c:1201
+#: ../gui/greeter/greeter_action_language.c:155
+#: ../gui/greeter/greeter_session.c:147
+#, c-format
+msgid ""
+"You have chosen %s for this session, but your default setting is %s.\n"
+"Do you wish to make %s the default for future sessions?"
+msgstr ""
+"Избрахте %s за тази сесия, но по подразбиране е %s.\n"
+"Искате ли да направите %s сесия по подразбиране?"
+
+#: ../gui/gdmlogin.c:1132 ../gui/gdmlogin.c:1207
+#: ../gui/greeter/greeter_action_language.c:161
+#: ../gui/greeter/greeter_session.c:155
+msgid "Just For _This Session"
+msgstr "Само за _тази сесия"
+
+#: ../gui/gdmlogin.c:1142 ../gui/greeter/greeter_session.c:168
+#, c-format
+msgid ""
+"You have chosen %s for this session.\n"
+"If you wish to make %s the default for future sessions,\n"
+"run the 'switchdesk' utility\n"
+"(System->Desktop Switching Tool from the panel menu)."
+msgstr ""
+"Избрахте %s за тази сесия.\n"
+"Ако искате да направите %s сесия по подразбиране,\n"
+"изпълнете програмата „switchdesk“\n"
+"(Система->Инструмент за превключване) от менюто на панела."
+
+#: ../gui/gdmlogin.c:1183 ../gui/gdmlogin.c:1192
+#: ../gui/greeter/greeter_action_language.c:71
+#: ../gui/greeter/greeter_action_language.c:139
+#: ../gui/greeter/greeter_action_language.c:147
+msgid "System Default"
+msgstr "Системни настройки по подразбиране"
+
+#: ../gui/gdmlogin.c:1317 ../gui/gdmlogin.c:1331 ../gui/gdmlogin.c:1945
+#: ../gui/gdmlogin.c:2452 ../gui/gdmlogin.c:3074
+msgid "_Username:"
+msgstr "_Потребителско име:"
+
+#: ../gui/gdmlogin.c:1405
+#, c-format
+msgid "%s session selected"
+msgstr "Избрана е сесията %s"
+
+#: ../gui/gdmlogin.c:1426 ../gui/gdmlogin.c:1544
+#: ../gui/greeter/greeter_session.c:263
+msgid "_Last"
+msgstr "_Последна"
+
+#. never_encoding
+#. no_group
+#. untranslated
+#. makrup
+#: ../gui/gdmlogin.c:1509
+#, c-format
+msgid "%s language selected"
+msgstr "Езикът %s е избран"
+
+#: ../gui/gdmlogin.c:1555
+msgid "_System Default"
+msgstr "_Системни настройки по подразбиране"
+
+#: ../gui/gdmlogin.c:1587
+msgid "_Other"
+msgstr "_Друг"
+
+#: ../gui/gdmlogin.c:1977
+msgid "_Password:"
+msgstr "_Парола:"
+
+#. markup
+#. translators:  This is a nice and evil eggie text, translate
+#. * to your favourite currency
+#: ../gui/gdmlogin.c:2210 ../gui/greeter/greeter.c:562
+msgid "Please insert 25 cents to log in."
+msgstr "Поставете 50 стотинки, за да влезете."
+
+#: ../gui/gdmlogin.c:2573
+msgid "GNOME Desktop Manager"
+msgstr "Мениджър на дисплеи на GNOME"
+
+#: ../gui/gdmlogin.c:2599 ../gui/greeter/greeter_item.c:157
+msgid "%a %b %d, %H:%M"
+msgstr "%d %b, %a. %H:%M"
+
+#. Translators: You should translate time part as
+#. %H:%M if your language does not have AM and PM
+#. equivalent.  Note: %l is a strftime option for
+#. 12-hour clock format
+#: ../gui/gdmlogin.c:2605 ../gui/greeter/greeter_item.c:161
+msgid "%a %b %d, %l:%M %p"
+msgstr "%d %b, %a. %H:%M"
+
+#: ../gui/gdmlogin.c:2654
+msgid "Finger"
+msgstr "Finger"
+
+#: ../gui/gdmlogin.c:2758
+msgid "GDM Login"
+msgstr "Влизане в системата чрез GDM"
+
+#: ../gui/gdmlogin.c:2801 ../gui/greeter/greeter_parser.c:1057
+msgid "_Session"
+msgstr "_Сесия"
+
+#: ../gui/gdmlogin.c:2808 ../gui/greeter/greeter_parser.c:1052
+msgid "_Language"
+msgstr "_Език"
+
+#: ../gui/gdmlogin.c:2820 ../gui/greeter/greeter_system.c:152
+msgid "_XDMCP Chooser..."
+msgstr "Програма за избор чрез _XDMCP..."
+
+#: ../gui/gdmlogin.c:2831 ../gui/greeter/greeter_system.c:167
+msgid "_Configure Login Manager..."
+msgstr "_Конфигуриране на входната програма..."
+
+#: ../gui/gdmlogin.c:2871 ../gui/greeter/greeter_parser.c:1062
+msgid "_Actions"
+msgstr "_Действия"
+
+#: ../gui/gdmlogin.c:2880
+msgid "_Theme"
+msgstr "_Тема"
+
+#: ../gui/gdmlogin.c:2891 ../gui/greeter/greeter_canvas_item.c:165
+#: ../gui/greeter/greeter_parser.c:1072
+msgid "_Quit"
+msgstr "_Изход"
+
+#: ../gui/gdmlogin.c:2893 ../gui/greeter/greeter_canvas_item.c:167
+#: ../gui/greeter/greeter_parser.c:1067
+msgid "D_isconnect"
+msgstr "Р_азкачване"
+
+#: ../gui/gdmlogin.c:2961 ../gui/greeter/greeter_item_ulist.c:240
+msgid "Icon"
+msgstr "Икона"
+
+#. markup
+#: ../gui/gdmlogin.c:3621 ../gui/gdmlogin.c:3652 ../gui/gdmlogin.c:3696
+#: ../gui/greeter/greeter.c:803 ../gui/greeter/greeter.c:835
+#: ../gui/greeter/greeter.c:880
+msgid "Cannot start the greeter"
+msgstr "Неуспех при стартиране на програмата за посрещане"
+
+#: ../gui/gdmlogin.c:3622 ../gui/gdmlogin.c:3653
+#, c-format
+msgid ""
+"The greeter version (%s) does not match the daemon version.  You have "
+"probably just upgraded gdm.  Please restart the gdm daemon or the computer."
+msgstr ""
+"Версията на програмата за посрещане (%s) не съвпада с версията на демона. "
+"Вероятно току що сте обновили GDM. Рестартирайте демона на GDM или "
+"рестартирайте компютъра."
+
+#: ../gui/gdmlogin.c:3659 ../gui/greeter/greeter.c:887
+msgid "Restart"
+msgstr "Рестартиране"
+
+#: ../gui/gdmlogin.c:3697
+#, c-format
+msgid ""
+"The greeter version (%s) does not match the daemon version (%s).  You have "
+"probably just upgraded gdm.  Please restart the gdm daemon or the computer."
+msgstr ""
+"Версията на програмата за посрещане (%s) не съвпада с версията на демона (%"
+"s). Вероятно току що сте обновили GDM. Рестартирайте демона на GDM или "
+"рестартирайте компютъра."
+
+#: ../gui/gdmlogin.c:3703
+msgid "Restart gdm"
+msgstr "Рестартиране на GDM"
+
+#: ../gui/gdmlogin.c:3705
+msgid "Restart computer"
+msgstr "Рестартиране на компютъра"
+
+#: ../gui/gdmlogin.c:3740
+#, c-format
+msgid "Can't open DefaultImage: %s. Suspending face browser!"
+msgstr ""
+"Неуспех при отваряне на стандартно изображение: %s. Лентата с лицата ще бъде "
+"изключена!"
+
+#. markup
+#: ../gui/gdmlogin.c:3903 ../gui/greeter/greeter.c:1537
+msgid "Session directory is missing"
+msgstr "Папката за сесии липсва"
+
+#: ../gui/gdmlogin.c:3905 ../gui/greeter/greeter.c:1539
+msgid ""
+"Your session directory is missing or empty!  There are two available "
+"sessions you can use, but you should log in and correct the gdm "
+"configuration."
+msgstr ""
+"Папка Ви за сесии липсва или е празна! Има две възможни сесии, от които може "
+"да избирате, но трябва да влезете и да коригирате конфигурацията на GDM."
+
+#. markup
+#: ../gui/gdmlogin.c:3929 ../gui/greeter/greeter.c:1564
+msgid "Configuration is not correct"
+msgstr "Конфигурацията е грешна"
+
+#: ../gui/gdmlogin.c:3931 ../gui/greeter/greeter.c:1566
+msgid ""
+"The configuration file contains an invalid command line for the login "
+"dialog, so running the default command.  Please fix your configuration."
+msgstr ""
+"Конфигурационният файл съдържа грешна команда за програмата за посрещане и "
+"затова беше изпълнена командата по подразбиране. Оправете конфигурацията."
+
+#. markup
+#: ../gui/gdmlogin.c:3956 ../gui/greeter/greeter.c:1593
+msgid "No configuration was found"
+msgstr "Не беше открита конфигурация"
+
+#: ../gui/gdmlogin.c:3958 ../gui/greeter/greeter.c:1595
+msgid ""
+"The configuration was not found.  GDM is using defaults to run this "
+"session.  You should log in and create a configuration file with the GDM "
+"configuration application."
+msgstr ""
+"Конфигурацията не е намерена. GDM ще използва настройките по подразбиране за "
+"изпълнение на тази сесия. Ще трябва да влезете и да създадете "
+"конфигурационен файл с конфигурационната програма за GDM."
+
+#. markup
+#: ../gui/gdmphotosetup.c:168
+msgid "Cannot open file"
+msgstr "Файлът не може да бъде отворен"
+
+#: ../gui/gdmphotosetup.c:169
+#, c-format
+msgid "File %s cannot be opened for writing\n"
+msgstr "Файлът %s не може да бъде отворен за писане\n"
+
+#: ../gui/gdmphotosetup.c:234
+msgid "Select Image"
+msgstr "Избор на изображение"
+
+#: ../gui/gdmphotosetup.c:256
+msgid "All Images"
+msgstr "Всички изображение"
+
+#. Filter name: First description then file extension, eg. "The PNG-Format (*.png)".
+#: ../gui/gdmphotosetup.c:276
+#, c-format
+msgid "%s (*.%s)"
+msgstr "%s (*.%s)"
+
+#: ../gui/gdmphotosetup.desktop.in.h:1
+msgid ""
+"Change the picture that will show in the GDM (login manager) face browser"
+msgstr ""
+"Промяна на картинката, която ще бъде показвана в лентата за лица на GDM"
+
+#: ../gui/gdmphotosetup.desktop.in.h:2
+msgid "Login Photo"
+msgstr "Снимка за влизане в системата"
+
+#: ../gui/gdmphotosetup.glade.h:1 ../gui/gdmsetup.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: ../gui/gdmphotosetup.glade.h:2
+msgid "<b>Selection</b>"
+msgstr "<b>Избор</b>"
+
+#: ../gui/gdmphotosetup.glade.h:3
+msgid "<b>User Image</b>"
+msgstr "<b>Потребителско изображение</b>"
+
+#: ../gui/gdmphotosetup.glade.h:4
+msgid "User Image"
+msgstr "Потребителско изображение"
+
+#: ../gui/gdmphotosetup.glade.h:5
+msgid "_Browse"
+msgstr "_Разглеждане"
+
+#: ../gui/gdmsession.c:129 ../gui/gdmsession.c:292
+msgid "Failsafe _GNOME"
+msgstr "Аварийна сесия на _GNOME"
+
+#: ../gui/gdmsession.c:130 ../gui/gdmsession.c:293
+msgid ""
+"This is a failsafe session that will log you into GNOME. No startup scripts "
+"will be read and it is only to be used when you can't log in otherwise.  "
+"GNOME will use the 'Default' session."
+msgstr ""
+"Това е аварийна сесия, която ще ви позволи да влезете в GNOME. Няма да се "
+"изпълнят стартовите скриптове. Тя се използва, само когато не може да "
+"влезете по друг начин. GNOME ще използва сесията по подразбиране,"
+
+#: ../gui/gdmsession.c:140 ../gui/gdmsession.c:303
+msgid "Failsafe _Terminal"
+msgstr "Авариен _терминал"
+
+#: ../gui/gdmsession.c:141 ../gui/gdmsession.c:304
+msgid ""
+"This is a failsafe session that will log you into a terminal.  No startup "
+"scripts will be read and it is only to be used when you can't log in "
+"otherwise.  To exit the terminal, type 'exit'."
+msgstr ""
+"Това е аварийна сесия, която ще позволи да влезете в терминал. Няма да се "
+"изпълнят стартовите скриптове. Тя се използва, само когато не може да "
+"влезете по друг начин. За да излезете от терминала напишете „exit“."
+
+#: ../gui/gdmsession.c:277
+#, c-format
+msgid "%s: Session directory %s not found!"
+msgstr "%s: Папката за сесии %s не е намерена!"
+
+#: ../gui/gdmsession.c:284
+msgid "Yikes, nothing found in the session directory."
+msgstr "Грешка - в папката за сесии не е открито нищо."
+
+#: ../gui/gdmsession.c:320
+msgid "No default session link found. Using Failsafe GNOME.\n"
+msgstr ""
+"Няма връзка към сесия по подразбиране. Ползва се аварийна сесия на GNOME.\n"
+
+#. markup
+#: ../gui/gdmsetup.c:209
+msgid ""
+"An error occurred while trying to contact the login screens.  Not all "
+"updates may have taken effect."
+msgstr ""
+"Появи се грешка при опит за контакт с екрана за влизане в системата. Не "
+"всички обновявания са влезли в сила."
+
+#. markup
+#: ../gui/gdmsetup.c:870
+msgid "Autologin or timed login to the root account is not allowed."
+msgstr ""
+"На системния администратор (root) не е позволено да влиза автоматично и "
+"повторно автоматично."
+
+#: ../gui/gdmsetup.c:1664 ../gui/gdmsetup.c:2293
+msgid "Open File"
+msgstr "Отваряне на файл"
+
+#: ../gui/gdmsetup.c:1680
+msgid "PNG and JPEG"
+msgstr "PNG и JPEG"
+
+#: ../gui/gdmsetup.c:2137 ../gui/gdmsetup.c:2177 ../gui/gdmsetup.c:2393
+#: ../gui/gdmsetup.c:2403 ../gui/gdmsetup.c:2413
+msgid "None"
+msgstr "Без"
+
+#: ../gui/gdmsetup.c:2302
+msgid "All files"
+msgstr "Всички файлове"
+
+#: ../gui/gdmsetup.c:3051
+msgid "Archive is not of a subdirectory"
+msgstr "Архивът не е на подпапка"
+
+#: ../gui/gdmsetup.c:3059
+msgid "Archive is not of a single subdirectory"
+msgstr "Архивът не е на една подпапка"
+
+#: ../gui/gdmsetup.c:3083 ../gui/gdmsetup.c:3161
+msgid "File not a tar.gz or tar archive"
+msgstr "Файлът не е във формат tar.gz или tar"
+
+#: ../gui/gdmsetup.c:3085
+msgid "Archive does not include a GdmGreeterTheme.info file"
+msgstr "В архив липсва файл GdmGreeterTheme.info"
+
+#: ../gui/gdmsetup.c:3107
+msgid "File does not exist"
+msgstr "Файлът не съществува"
+
+#. markup
+#: ../gui/gdmsetup.c:3222
+msgid "No file selected"
+msgstr "Не е избран файл"
+
+#. markup
+#: ../gui/gdmsetup.c:3250
+msgid "Not a theme archive"
+msgstr "Не е архив с тема"
+
+#: ../gui/gdmsetup.c:3251
+#, c-format
+msgid "Details: %s"
+msgstr "Подробности: %s"
+
+#. FIXME: if exists already perhaps we could also have an
+#. * option to change the dir name
+#: ../gui/gdmsetup.c:3269
+#, c-format
+msgid ""
+"Theme directory '%s' seems to be already installed. Install again anyway?"
+msgstr ""
+"Папката на тема „%s“ изглежда вече е инсталирана. Да бъде ли проведена "
+"повторна инсталация?"
+
+#. markup
+#: ../gui/gdmsetup.c:3355
+msgid "Some error occurred when installing the theme"
+msgstr "Появи се някаква грешка при инсталиране на темата"
+
+#: ../gui/gdmsetup.c:3395
+msgid "Select new theme archive to install"
+msgstr "Избиране на нов архив с тема за инсталиране"
+
+#: ../gui/gdmsetup.c:3399
+msgid "_Install"
+msgstr "_Инсталиране"
+
+#: ../gui/gdmsetup.c:3468
+#, c-format
+msgid "Do you really wish to remove theme '%s' from the system?"
+msgstr "Наистина ли желаете да премахнете темата „%s“ от системата?"
+
+#: ../gui/gdmsetup.c:3486
+msgid "_Remove Theme"
+msgstr "П_ремахване на тема"
+
+#. This is the temporary help dialog
+#: ../gui/gdmsetup.c:4240
+#, c-format
+msgid ""
+"This configuration window changes settings for the GDM daemon, which is the "
+"graphical login screen for GNOME.  Changes that you make will take effect "
+"immediately.\n"
+"\n"
+"Note that not all configuration options are listed here.  You may want to "
+"edit %s if you cannot find what you are looking for.\n"
+"\n"
+"For complete documentation see the GNOME help browser under the \"Desktop\" "
+"category."
+msgstr ""
+"Този конфигурационен прозорец сменя настройките на демона GDM, който е "
+"графичният екран за влизане на GNOME. Промените, които правите незабавно ще "
+"влязат в сила.\n"
+"\n"
+"Забележете, че тук не са показани всички настройки. Може да се наложи да да "
+"редактирате %s, ако не намирате това, което търсите.\n"
+"\n"
+"За пълна документация погледнете в помощната система на GNOME в категория "
+"„Работен плот.“"
+
+#. markup
+#: ../gui/gdmsetup.c:4681
+msgid "You must be the root user to configure GDM."
+msgstr ""
+"Трябва да сте идентифицирани като администратор, за да настройвате GDM."
+
+#. EOF
+#: ../gui/gdmsetup.desktop.in.h:1
+msgid "Configure the login screen (GNOME Display Manager)"
+msgstr ""
+"Настройване на входния екран и програмата за влизане в системата (Gnome "
+"Display Manager)"
+
+#: ../gui/gdmsetup.desktop.in.h:2 ../gui/gdmsetup.glade.h:52
+msgid "Login Screen Setup"
+msgstr "Настройване на входния екран"
+
+#: ../gui/gdmsetup.glade.h:2
+msgid "     "
+msgstr "     "
+
+#: ../gui/gdmsetup.glade.h:3
+msgid "<"
+msgstr "<"
+
+#: ../gui/gdmsetup.glade.h:4
+msgid "<b>Server Settings</b>"
+msgstr "<b>Настройки на сървъра</b>"
+
+#: ../gui/gdmsetup.glade.h:5
+msgid "<b>Servers to Start</b>"
+msgstr "<b>Сървъри, които да се стартират</b>"
+
+#: ../gui/gdmsetup.glade.h:6
+msgid ""
+"<b>WARNING:</b> Placing values in this section that your Xserver does not "
+"support will stop your Xserver\n"
+"from restarting (effectively not allowing this configuration application to "
+"run), BE CAREFUL!"
+msgstr ""
+"<b>ВНИМАНИЕ:</b> Ако в този дял запишете настройки, които Вашият X сървър не "
+"поддържа,\n"
+"ще премахнете възможността за рестартиране на сървъра (т.е. тази програма за "
+"настройки\n"
+"няма да може да стартира отново), затова БЪДЕТЕ ВНИМАТЕЛНИ!"
+
+#: ../gui/gdmsetup.glade.h:8
+msgid ">"
+msgstr ">"
+
+#: ../gui/gdmsetup.glade.h:9
+msgid "Accessibility"
+msgstr "Достъпност"
+
+#: ../gui/gdmsetup.glade.h:10
+msgid "Add/Modify Server"
+msgstr "Добавяне/промяна на сървър"
+
+#: ../gui/gdmsetup.glade.h:11
+msgid "Allow _configuration from the login screen"
+msgstr "Позволяване на конфигуриране от екрана за влизане"
+
+#: ../gui/gdmsetup.glade.h:12
+msgid "Allow _root to login with GDM"
+msgstr "Позволяване на _администратора да влиза в системата чрез GDM"
+
+#: ../gui/gdmsetup.glade.h:13
+msgid "Allow remote _timed logins"
+msgstr "Позволяване на повторни автоматични отдалечени влизания"
+
+#: ../gui/gdmsetup.glade.h:14
+msgid "Allow root to login r_emotely with GDM"
+msgstr "Позволяване на администратора да влиза от от_далечено чрез GDM"
+
+#: ../gui/gdmsetup.glade.h:15
+msgid "Allow running _XDMCP chooser from the login screen"
+msgstr ""
+"Позволяване стартирането на избор чрез _XDMCP от програмата за посрещане"
+
+#: ../gui/gdmsetup.glade.h:16
+msgid "Allow theme selection in _GTK+ Greeter"
+msgstr "Позволяване на избор на тема в програмата за _посрещане."
+
+#: ../gui/gdmsetup.glade.h:17
+msgid "Apply"
+msgstr "Прилагане"
+
+#: ../gui/gdmsetup.glade.h:18
+msgid "Author:"
+msgstr "Автор:"
+
+#: ../gui/gdmsetup.glade.h:19
+msgid "Automatic Login"
+msgstr "Автоматично влизане"
+
+#: ../gui/gdmsetup.glade.h:20
+msgid "Background"
+msgstr "Фон"
+
+#: ../gui/gdmsetup.glade.h:21
+msgid "Browse"
+msgstr "Отваряне"
+
+#: ../gui/gdmsetup.glade.h:22
+msgid "Choose network computer to connect to."
+msgstr "Избор на мрежови компютър за връзка:"
+
+#: ../gui/gdmsetup.glade.h:23
+msgid "Chooser"
+msgstr "Избор"
+
+#: ../gui/gdmsetup.glade.h:24
+msgid "Color Depth:"
+msgstr "Дълбочина на цвета:"
+
+#: ../gui/gdmsetup.glade.h:25
+msgid "Command:"
+msgstr "Команда:"
+
+#: ../gui/gdmsetup.glade.h:26
+msgid "Copyright:"
+msgstr "Авт. права:"
+
+#: ../gui/gdmsetup.glade.h:27
+msgid "Create Server Definition"
+msgstr "Създаване на дефиниция за сървър"
+
+#: ../gui/gdmsetup.glade.h:28
+msgid "Delete"
+msgstr "Изтриване"
+
+#: ../gui/gdmsetup.glade.h:29
+msgid "Delete Server Definition"
+msgstr "Изтриване на дефиниция за сървър"
+
+#: ../gui/gdmsetup.glade.h:30
+msgid "Description:"
+msgstr "Описание:"
+
+#: ../gui/gdmsetup.glade.h:31
+msgid "Displays per _host:"
+msgstr "Дисплеи за хост:"
+
+#: ../gui/gdmsetup.glade.h:32
+msgid "Enable _XDMCP"
+msgstr "Включване на _XDMCP"
+
+#: ../gui/gdmsetup.glade.h:33
+msgid "Enable _accessibility modules"
+msgstr "Включване на модулите за _достъпност"
+
+#: ../gui/gdmsetup.glade.h:34
+msgid "Enable debu_g messages to system log"
+msgstr "Съобщенията за грешка да се записват в дневника на системата"
+
+#: ../gui/gdmsetup.glade.h:35
+msgid "Exclude"
+msgstr "Изваждане"
+
+#: ../gui/gdmsetup.glade.h:36
+msgid "Flexible"
+msgstr "Гъвкав"
+
+#: ../gui/gdmsetup.glade.h:37
+msgid "GTK+ Greeter"
+msgstr "Програма за посрещане"
+
+#: ../gui/gdmsetup.glade.h:38
+msgid ""
+"GTK+ Greeter\n"
+"Themed Greeter"
+msgstr ""
+"Програма за посрещане на GTK+\n"
+"Програма за посрещане с тема"
+
+#: ../gui/gdmsetup.glade.h:40
+msgid ""
+"GTK+ Greeter\n"
+"Themed Greeter\n"
+"Disabled"
+msgstr ""
+"Програма за посрещане на GTK+\n"
+"Програма за посрещане с тема\n"
+"Изключен"
+
+#: ../gui/gdmsetup.glade.h:43
+msgid "General"
+msgstr "Основни"
+
+#: ../gui/gdmsetup.glade.h:44
+msgid "Greeter"
+msgstr "Екран за вход"
+
+#: ../gui/gdmsetup.glade.h:45
+msgid "Handled"
+msgstr "Обработва се"
+
+#: ../gui/gdmsetup.glade.h:46
+msgid "Honour _indirect requests"
+msgstr "Изпълняване на _непреки заявки"
+
+#: ../gui/gdmsetup.glade.h:47
+msgid "Include"
+msgstr "Добавяне"
+
+#: ../gui/gdmsetup.glade.h:48
+msgid "Is a login attempt handled by this computer?"
+msgstr "Дали тази машина обработва заявките за вход?"
+
+#: ../gui/gdmsetup.glade.h:49
+msgid "L_ocal: "
+msgstr "_Локален:"
+
+#: ../gui/gdmsetup.glade.h:50
+msgid "Listen on _UDP port: "
+msgstr "Следене на порт по UDP:"
+
+#: ../gui/gdmsetup.glade.h:51
+msgid "Login Greeter."
+msgstr "Екран за вход."
+
+#: ../gui/gdmsetup.glade.h:53
+msgid "Login a _user automatically after a specified number of seconds"
+msgstr "Автоматично влизане в системата _след определен брой секунди"
+
+#: ../gui/gdmsetup.glade.h:54
+msgid "Logo"
+msgstr "Лого"
+
+#: ../gui/gdmsetup.glade.h:55
+msgid "Make a _sound after a failed login attempt"
+msgstr "Издаване на звук след _неуспешно влизане в системата"
+
+#: ../gui/gdmsetup.glade.h:56
+msgid "Make a _sound after a successful login attempt"
+msgstr "Издаване на звук _след успешно влизане в системата"
+
+#: ../gui/gdmsetup.glade.h:57
+msgid "Make a _sound when login window is ready"
+msgstr "Изпълнение на _звук, когато екранът за идентификация е готов"
+
+#: ../gui/gdmsetup.glade.h:58
+msgid "Max p_ending indirect requests:"
+msgstr "Максимален брой чакащи _непреки заявки:"
+
+#: ../gui/gdmsetup.glade.h:59
+msgid "Maximum _pending requests:"
+msgstr "Максимален брой _чакащи заявки:"
+
+#: ../gui/gdmsetup.glade.h:60
+msgid "Maximum _remote sessions:"
+msgstr "Максимален брой _отдалечени сесии:"
+
+#: ../gui/gdmsetup.glade.h:61
+msgid "Maximum _wait time:"
+msgstr "Максимално време на _изчакване:"
+
+#: ../gui/gdmsetup.glade.h:62
+msgid "Maximum indirect w_ait time:"
+msgstr "Максимално време за изчакване при непряка _заявка:"
+
+#: ../gui/gdmsetup.glade.h:63
+msgid "No Logo"
+msgstr "Без лого"
+
+#: ../gui/gdmsetup.glade.h:64
+msgid "No Sound"
+msgstr "Без звук"
+
+#: ../gui/gdmsetup.glade.h:65
+msgid ""
+"No XDMCP support in the binary.  To enable XDMCP support you must recompile "
+"GDM with the XDMCP libraries."
+msgstr ""
+"Няма поддръжка на XDMCP. За да включите поддръжката на XDMCP, трябва да "
+"прекомпилирате GDM с библиотеките за XDMCP."
+
+#: ../gui/gdmsetup.glade.h:66
+msgid "No screenshot available"
+msgstr "Няма налична снимка на екран"
+
+#: ../gui/gdmsetup.glade.h:67
+msgid ""
+"Note: For settings to take effect, the gdm service will require a restart."
+msgstr "Внимание: За да влязат настройките в сила, трябва да рестартирате GDM."
+
+#: ../gui/gdmsetup.glade.h:68
+msgid ""
+"Only One Theme\n"
+"Random Theme"
+msgstr ""
+"Само една тема\n"
+"Случайна тема"
+
+#: ../gui/gdmsetup.glade.h:70
+msgid "Options"
+msgstr "Настройки"
+
+#: ../gui/gdmsetup.glade.h:71
+msgid "Pick a color"
+msgstr "Избор на цвят"
+
+#: ../gui/gdmsetup.glade.h:72
+msgid "Pin_g interval (seconds):"
+msgstr "Интервал за ping (секунди):"
+
+#: ../gui/gdmsetup.glade.h:73
+msgid "Ping interval (seconds):"
+msgstr "Ping интервал (секунди):"
+
+#: ../gui/gdmsetup.glade.h:74
+msgid "Preview:"
+msgstr "Преглед:"
+
+#: ../gui/gdmsetup.glade.h:76
+#, no-c-format
+msgid "Re_mote welcome string (%n = hostname): "
+msgstr "Поздрав при отдалечено влизане (%n = име на хоста):"
+
+#: ../gui/gdmsetup.glade.h:77
+msgid "Refresh Rate:"
+msgstr "Честота на опресняване:"
+
+#: ../gui/gdmsetup.glade.h:78
+msgid "Remove Server"
+msgstr "Премахване на   сървър"
+
+#: ../gui/gdmsetup.glade.h:79
+msgid "Resolution:"
+msgstr "Разделителна способност:"
+
+#: ../gui/gdmsetup.glade.h:80
+msgid "Retry delay (_seconds):"
+msgstr "Забавяне при повторен опит (_секунди):"
+
+#: ../gui/gdmsetup.glade.h:81
+msgid "Security"
+msgstr "Сигурност"
+
+#: ../gui/gdmsetup.glade.h:82
+msgid "Server Definition to Modify:"
+msgstr "Дефиниция на сървър за промяна:"
+
+#: ../gui/gdmsetup.glade.h:83
+msgid "Server Name:"
+msgstr "Име на сървър:"
+
+#: ../gui/gdmsetup.glade.h:84
+msgid "Show _Face Browser"
+msgstr "Избор на лица"
+
+#: ../gui/gdmsetup.glade.h:85
+msgid "Show _actions menu"
+msgstr "Показване на менюто „_Действия“"
+
+#: ../gui/gdmsetup.glade.h:86
+msgid ""
+"Show the \"Actions\" menu (formerly known as the \"System\" menu).  If not "
+"set, none of the system commands will be available (this includes restart, "
+"shutdown, configure, chooser)"
+msgstr ""
+"Показване на менюто „Действия“ (познато преди като „Система“). Ако това не е "
+"зададено, няма да бъдат налични системните команди (това включва "
+"рестартиране, спиране, настройване, програма за избор)"
+
+#: ../gui/gdmsetup.glade.h:87
+msgid "Sound file:"
+msgstr "Звуков файл:"
+
+#: ../gui/gdmsetup.glade.h:89
+#, no-c-format
+msgid ""
+"String to be shown in the greeter as welcome.  You can insert %n in here and "
+"it will be replaced by the name of your computer."
+msgstr ""
+"Низ, който да бъде показван на екрана за вход. Тук може да вмъкнете %n, "
+"което ще бъде заменено с името на Вашия компютър."
+
+#: ../gui/gdmsetup.glade.h:91
+#, no-c-format
+msgid ""
+"String to be shown in the greeter for people logging in remotely with "
+"XDMCP.  You can insert %n in here and it will be replaced by the name of "
+"your computer."
+msgstr ""
+"Низ, който да бъде показван на екрана за вход при отдалечено влизане чрез "
+"XDMCP. Тук може да вмъкнете %n, което ще бъде заменено с името на Вашия "
+"компютър."
+
+#: ../gui/gdmsetup.glade.h:92
+msgid "Test Sound"
+msgstr "Проба на звука"
+
+#: ../gui/gdmsetup.glade.h:93
+msgid ""
+"The \"Users\" tab specifies which users are visible to GDM.  Users listed in "
+"\"Include\" will appear\n"
+"in the Face Browser if it is enabled in the \"Security\" tab and will also "
+"appear in the\n"
+"drop-down list for Automatic/Timed login under the \"General\" tab.  Users "
+"listed in \"Exclude\"\n"
+"will not be displayed regardless of whether \"Include All Users\" is checked."
+msgstr ""
+"Страницата „Потребители“ указва, кои потребители са видими за GDM.\n"
+"Включените в списъка „Добавяне“ потребители ще бъдат видими в избора\n"
+"на лица, ако тази възможност е включена в раздела „Сигурност“. Те\n"
+"ще бъдат достъпни и в страницата „Основни“ в списъка с падащото меню\n"
+"за автоматично влизане, както и повторно автоматично влизане.\n"
+"Потребителите от списъка „Изваждане“ не се показват, дори и ако е\n"
+"зададено „Включване на всички потребители“."
+
+#: ../gui/gdmsetup.glade.h:97
+msgid "Themed Greeter"
+msgstr "Програма за посрещане с тема"
+
+#: ../gui/gdmsetup.glade.h:98
+msgid "Timed Login"
+msgstr "Повторно автоматично влизане"
+
+#: ../gui/gdmsetup.glade.h:99
+msgid "Use default Remote Welcome"
+msgstr "Използване на стандартния отдалечен поздрав"
+
+#: ../gui/gdmsetup.glade.h:100
+msgid "Use default Welcome"
+msgstr "Използване на стандартния поздрав"
+
+#: ../gui/gdmsetup.glade.h:101
+msgid "User to Include"
+msgstr "Потребител за добавяне"
+
+#: ../gui/gdmsetup.glade.h:102
+msgid "User to exclude"
+msgstr "Потребител за изваждане"
+
+#: ../gui/gdmsetup.glade.h:103
+msgid "Users"
+msgstr "Потребители"
+
+#: ../gui/gdmsetup.glade.h:104
+msgid "Usually something like: /usr/bin/X"
+msgstr "Обикновено е нещо като  : /usr/bin/X"
+
+#: ../gui/gdmsetup.glade.h:105
+msgid "X Server Settings"
+msgstr "Настройки на X сървъра"
+
+#: ../gui/gdmsetup.glade.h:106
+msgid "XDMCP"
+msgstr "XDMCP"
+
+#: ../gui/gdmsetup.glade.h:107
+msgid "XServer"
+msgstr "X сървър"
+
+#: ../gui/gdmsetup.glade.h:109
+msgid "_Automatic login username:"
+msgstr "Име на _потребител за автоматично влизане в системата:"
+
+#: ../gui/gdmsetup.glade.h:110
+msgid "_Background color: "
+msgstr "_Цвят на фон:"
+
+#: ../gui/gdmsetup.glade.h:111
+msgid "_Color"
+msgstr "Цв_ят"
+
+#: ../gui/gdmsetup.glade.h:112
+msgid "_Delete theme"
+msgstr "_Изтриване на тема"
+
+#: ../gui/gdmsetup.glade.h:113
+msgid ""
+"_Deny TCP connections to Xserver (disables xforwarding, but does not affect "
+"XDMCP)"
+msgstr ""
+"Да се _забраняват всички връзки по TCP към X сървъра (тази настройка "
+"забранява xforwarding, но не засяга XDMCP)"
+
+#: ../gui/gdmsetup.glade.h:114
+msgid "_Image"
+msgstr "_Изображение"
+
+#: ../gui/gdmsetup.glade.h:115
+msgid ""
+"_Include All Users (Get \"Include\" user list from /etc/passwd.  Not "
+"appropriate if using NIS)"
+msgstr ""
+"Добавяне на _всички потребители (Списъкът ще бъде взет от файла /etc/passwd. "
+"Това не е подходящо, ако ползвате NIS)"
+
+#: ../gui/gdmsetup.glade.h:116
+msgid "_Install new theme"
+msgstr "_Инсталиране на нова тема"
+
+#: ../gui/gdmsetup.glade.h:117
+msgid "_Login a user automatically on first bootup"
+msgstr "_Автоматично влизане на потребителя при първо стартиране"
+
+#: ../gui/gdmsetup.glade.h:118
+msgid "_Mode:"
+msgstr "_Режим:"
+
+#: ../gui/gdmsetup.glade.h:119
+msgid "_No background"
+msgstr "_Без фон"
+
+#: ../gui/gdmsetup.glade.h:120
+msgid "_Only color on remote displays"
+msgstr "_Само цвят на отдалечен дисплей"
+
+#: ../gui/gdmsetup.glade.h:121
+msgid "_Remote: "
+msgstr "_Отдалечен:"
+
+#: ../gui/gdmsetup.glade.h:122
+msgid "_Scale background image to fit"
+msgstr "_Мащабиране на фоновата картинка до изпълване на екрана"
+
+#: ../gui/gdmsetup.glade.h:123
+msgid "_Seconds before login:"
+msgstr "_Секунди преди влизане в системата:"
+
+#: ../gui/gdmsetup.glade.h:124
+msgid "_Timed login username:"
+msgstr "Име на потребител за _повторно автоматично влизане"
+
+#: ../gui/gdmsetup.glade.h:125
+msgid "_Welcome string: "
+msgstr "_Поздравително съобщение:"
+
+#: ../gui/gdmsetup.glade.h:126
+msgid "author"
+msgstr "автор"
+
+#: ../gui/gdmsetup.glade.h:127
+msgid "copyright"
+msgstr "авторски права"
+
+#: ../gui/gdmsetup.glade.h:128
+msgid ""
+"description\n"
+"widget"
+msgstr ""
+"описание\n"
+"елемент"
+
+#: ../gui/gdmsetup.glade.h:130
+msgid "dummy"
+msgstr "глупав"
+
+#: ../gui/gdmuser.c:287 ../gui/gdmuser.c:289
+msgid "Too many users to list here..."
+msgstr "Прекалено много потребители..."
+
+#: ../gui/greeter/greeter.c:804 ../gui/greeter/greeter.c:836
+#, c-format
+msgid ""
+"The greeter version (%s) does not match the daemon version.\n"
+"You have probably just upgraded gdm.\n"
+"Please restart the gdm daemon or the computer."
+msgstr ""
+"Версията на програмата за програмата за посрещане (%s) не съвпада с тази на "
+"демона.\n"
+"Вероятно току що сте обновили GDM.\n"
+"Рестартирайте демона на GDM или рестартирайте компютъра."
+
+#: ../gui/greeter/greeter.c:842 ../gui/greeter/greeter.c:889
+msgid "Reboot"
+msgstr "Рестартиране"
+
+#: ../gui/greeter/greeter.c:881
+#, c-format
+msgid ""
+"The greeter version (%s) does not match the daemon version (%s).\n"
+"You have probably just upgraded gdm.\n"
+"Please restart the gdm daemon or the computer."
+msgstr ""
+"Версията на програмата за програмата за посрещане (%s) не съвпада с тази на "
+"демона (%s).\n"
+"Вероятно току що сте обновили GDM.\n"
+"Рестартирайте демона на GDM или рестартирайте компютъра."
+
+#: ../gui/greeter/greeter.c:1375
+#, c-format
+msgid "There was an error loading the theme %s"
+msgstr "Грешка при зареждането на темата %s"
+
+#. markup
+#: ../gui/greeter/greeter.c:1429
+msgid "The greeter theme is corrupt"
+msgstr "Темата за програмата за посрещане е развалена"
+
+#: ../gui/greeter/greeter.c:1431
+msgid ""
+"The theme does not contain definition for the username/password entry "
+"element."
+msgstr ""
+"Темата за входната програма е развалена. Не съдържа дефиниция за елементи за "
+"въвеждане на потребителско име/парола."
+
+#. markup
+#: ../gui/greeter/greeter.c:1465
+msgid ""
+"There was an error loading the theme, and the default theme could not be "
+"loaded. Attempting to start the standard greeter"
+msgstr ""
+"Появи се грешка при зареждане на темата, а и темата по подразбиране също не "
+"може да се зареди. Стартиране на стандартната програма за посрещане."
+
+#. markup
+#: ../gui/greeter/greeter.c:1488
+msgid ""
+"The GTK+ greeter could not be started.  This display will abort and you may "
+"have to login another way and fix the installation of gdm"
+msgstr ""
+"Не може да се стартира програмата за посрещане на GTK+. Този дисплей ще "
+"прекъсне и ще трябва да влезете в системата по друг начин, за да оправите "
+"инсталацията на GDM"
+
+#: ../gui/greeter/greeter_action_language.c:64
+msgid "Last"
+msgstr "Последно използван"
+
+#: ../gui/greeter/greeter_action_language.c:216
+msgid "Select a language"
+msgstr "Избор на език"
+
+#: ../gui/greeter/greeter_action_language.c:235
+msgid "Select a language for your session to use:"
+msgstr "Избиране на език за вашата сесия:"
+
+#: ../gui/greeter/greeter_canvas_item.c:144
+msgid "Select _Language..."
+msgstr "Избор на _език..."
+
+#: ../gui/greeter/greeter_canvas_item.c:151
+msgid "Select _Session..."
+msgstr "Избор на _сесия..."
+
+#: ../gui/greeter/greeter_canvas_item.c:394
+msgid "Answer questions here and press Enter when done.  For a menu press F10."
+msgstr ""
+"Отговорете на тези въпроси и натиснете Enter, когато сте готови. За меню "
+"настинете F10."
+
+#: ../gui/greeter/greeter_item_ulist.c:119
+#, c-format
+msgid "Can't open DefaultImage: %s!"
+msgstr "Неуспех при отваряне на изображението по подразбиране: %s!"
+
+#: ../gui/greeter/greeter_item_ulist.c:153
+msgid "Already logged in"
+msgstr "Вече е влязъл"
+
+#: ../gui/greeter/greeter_item_ulist.c:196
+msgid "Theme broken: must have pam-message label!"
+msgstr ""
+"Темата е развалена: в нея трябва да има етикет за съобщение на системата pam "
+"(pam-message)."
+
+#: ../gui/greeter/greeter_parser.c:1082 ../gui/greeter/greeter_system.c:211
+msgid "Sus_pend"
+msgstr "Прис_пиване"
+
+#. markup
+#: ../gui/greeter/greeter_parser.c:1087 ../gui/greeter/greeter_system.c:64
+#: ../gui/greeter/greeter_system.c:186
+msgid "_Reboot"
+msgstr "_Рестартиране"
+
+#: ../gui/greeter/greeter_parser.c:1092
+msgid "_XDMCP Chooser"
+msgstr "Интерфейс за избор на _XDMCP"
+
+#: ../gui/greeter/greeter_parser.c:1097
+msgid "_Configure"
+msgstr "_Настройки"
+
+#: ../gui/greeter/greeter_parser.c:1102
+msgid "You've got capslock on!"
+msgstr "Клавишът „CapsLock“ е натиснат!"
+
+#: ../gui/greeter/greeter_parser.c:1130
+msgid "_OK"
+msgstr "_Да"
+
+#: ../gui/greeter/greeter_parser.c:1135
+msgid "_Cancel"
+msgstr "_Отказ"
+
+#: ../gui/greeter/greeter_session.c:243
+msgid "Choose a Session"
+msgstr "Избор на сесия"
+
+#: ../gui/greeter/greeter_session.c:269
+msgid "Log in using the session that you have used last time you logged in"
+msgstr "Влизане в системата използвайки последната работна сесия"
+
+#: ../gui/greeter/greeter_system.c:159 ../gui/greeter/greeter_system.c:355
+msgid ""
+"Run an XDMCP chooser which will allow you to log into available remote "
+"computers, if there are any."
+msgstr ""
+"Стартиране на програмата за избор чрез XDMCP, което ще позволи да влизате в "
+"наличните отдалечени машини, ако има такива."
+
+#: ../gui/greeter/greeter_system.c:174 ../gui/greeter/greeter_system.c:375
+msgid ""
+"Configure GDM (this login manager). This will require the root password."
+msgstr ""
+"Конфигуриране на GDM (тази програма за вход). Това изисква паролата на "
+"потребителя „root“."
+
+#: ../gui/greeter/greeter_system.c:193 ../gui/greeter/greeter_system.c:321
+msgid "Reboot your computer"
+msgstr "Рестартиране на компютъра"
+
+#: ../gui/greeter/greeter_system.c:205
+msgid "Shut down the system so that you may safely turn off the computer."
+msgstr "Спиране на компютъра, така че спокойно да го загасите."
+
+#: ../gui/greeter/greeter_system.c:218 ../gui/greeter/greeter_system.c:338
+msgid "Suspend your computer"
+msgstr "Приспиване на компютъра"
+
+#: ../gui/greeter/greeter_system.c:278
+msgid "Choose an Action"
+msgstr "Избор на действие"
+
+#: ../gui/greeter/greeter_system.c:300
+msgid "Shut _down the computer"
+msgstr "_Спиране на компютъра"
+
+#: ../gui/greeter/greeter_system.c:303
+msgid "Shut down your computer so that you may turn it off."
+msgstr "Спиране на компютъра, за да го загасите."
+
+#: ../gui/greeter/greeter_system.c:318
+msgid "_Reboot the computer"
+msgstr "_Рестартиране на компютъра"
+
+#: ../gui/greeter/greeter_system.c:335
+msgid "Sus_pend the computer"
+msgstr "Прис_пиване на компютъра"
+
+#: ../gui/greeter/greeter_system.c:352
+msgid "Run _XDMCP chooser"
+msgstr "Стартиране на програмата за избор чрез XDMCP"
+
+#: ../gui/greeter/greeter_system.c:372
+msgid "Confi_gure the login manager"
+msgstr "Нас_тройване на програмата за вход"
+
+#: ../gui/greeter/themes/circles/GdmGreeterTheme.desktop.in.h:1
+msgid "(c) 2002 Bond, James Bond"
+msgstr "(c) 2002 Bond, James Bond"
+
+#: ../gui/greeter/themes/circles/GdmGreeterTheme.desktop.in.h:2
+msgid "Bond, James Bond"
+msgstr "Bond, James Bond"
+
+#: ../gui/greeter/themes/circles/GdmGreeterTheme.desktop.in.h:3
+msgid "Circles"
+msgstr "Кръгове"
+
+#: ../gui/greeter/themes/circles/GdmGreeterTheme.desktop.in.h:4
+msgid "Theme with blue circles"
+msgstr "Тема със сини кръгове"
+
+#: ../gui/greeter/themes/happygnome-list/GdmGreeterTheme.desktop.in.h:1
+#: ../gui/greeter/themes/happygnome/GdmGreeterTheme.desktop.in.h:1
+msgid "(c) 2002 GNOME"
+msgstr "(c) 2002 GNOME"
+
+#: ../gui/greeter/themes/happygnome-list/GdmGreeterTheme.desktop.in.h:2
+msgid "GNOME Art variation of Circles with a Face Browser"
+msgstr "Художествена вариация на темата „Кръгове“ с лента за лицата"
+
+#: ../gui/greeter/themes/happygnome-list/GdmGreeterTheme.desktop.in.h:3
+#: ../gui/greeter/themes/happygnome/GdmGreeterTheme.desktop.in.h:3
+msgid "GNOME Artists"
+msgstr "Художници на GNOME"
+
+#: ../gui/greeter/themes/happygnome-list/GdmGreeterTheme.desktop.in.h:4
+msgid "Happy GNOME with Browser"
+msgstr "Щастлив GNOME с браузър"
+
+#: ../gui/greeter/themes/happygnome/GdmGreeterTheme.desktop.in.h:2
+msgid "GNOME Art variation of Circles"
+msgstr "Художествен вариант на „Кръгове“"
+
+#: ../gui/greeter/themes/happygnome/GdmGreeterTheme.desktop.in.h:4
+msgid "Happy GNOME"
+msgstr "Щастлив GNOME"
+
+#: ../gui/modules/dwellmouselistener.c:652
+#: ../gui/modules/keymouselistener.c:925
+#, c-format
+msgid ""
+"Error while trying to run (%s)\n"
+"which is linked to (%s)"
+msgstr ""
+"Грешка при опит за стартиране на (%s),\n"
+"което е свързано с (%s)"
+
+#: ../gui/modules/keymouselistener.c:253
+#, c-format
+msgid "Cannot open gestures file: %s"
+msgstr "Файлът с жестовете не може да бъде отворен: %s"
+
+#: ../utils/gdm-dmx-reconnect-proxy.c:39
+msgid "DMX display to migrate to"
+msgstr "Към кой дисплей с DMX да се мигрира"
+
+#: ../utils/gdm-dmx-reconnect-proxy.c:40 ../utils/gdm-dmx-reconnect-proxy.c:45
+msgid "DISPLAY"
+msgstr "ДИСПЛЕЙ"
+
+#: ../utils/gdm-dmx-reconnect-proxy.c:44
+msgid "Backend display name"
+msgstr "Име на дисплея на заден режим"
+
+#: ../utils/gdm-dmx-reconnect-proxy.c:49
+msgid "Xauthority file for destination display"
+msgstr "Файл за упълномощаване Xauthority за целевия дисплей"
+
+#: ../utils/gdm-dmx-reconnect-proxy.c:50 ../utils/gdm-dmx-reconnect-proxy.c:55
+msgid "AUTHFILE"
+msgstr "ФАЙЛ_УПЪЛНОМОЩАВАНЕ"
+
+#: ../utils/gdm-dmx-reconnect-proxy.c:54
+msgid "Xauthority file for backend display"
+msgstr "Файл за упълномощаване за дисплея на заден режим"
+
+#: ../utils/gdm-dmx-reconnect-proxy.c:72
+#, c-format
+msgid "Failed to open display \"%s\"\n"
+msgstr "Невъзможно е да се отвори дисплей „%s“\n"
+
+#: ../utils/gdm-dmx-reconnect-proxy.c:76
+#, c-format
+msgid "DMX extension not present on \"%s\"\n"
+msgstr "Разширението DMX липсва на „%s“\n"
+
+#: ../utils/gdm-dmx-reconnect-proxy.c:99
+msgid "- migrate a backend display from one DMX display to another"
+msgstr "- мигриране на дисплей на заден режим от един дисплей с DMX към друг"
+
+#: ../utils/gdm-dmx-reconnect-proxy.c:104
+#, c-format
+msgid "You must specify a destination DMX display using %s\n"
+msgstr "Трябва да укажете целеви дисплей с DMX като ползвате %s\n"
+
+#: ../utils/gdm-dmx-reconnect-proxy.c:109
+#, c-format
+msgid "You must specify a backend display by using %s\n"
+msgstr ""
+"Трябва да укажете дисплей на заден режим като ползвате %s\n"
+"\n"
+
+#: ../utils/gdm-dmx-reconnect-proxy.c:124
+#, c-format
+msgid "DMXAddScreen \"%s\" failed on \"%s\"\n"
+msgstr "Изпълнението на DMXAddScreen „%s“ бе неуспешно за „%s“\n"
+
+#: ../utils/gdmaskpass.c:26
+#, c-format
+msgid "gdmaskpass only runs as root\n"
+msgstr "gdmaskpass се изпълнява само като root\n"
+
+#: ../utils/gdmaskpass.c:42 ../utils/gdmaskpass.c:48
+#, c-format
+msgid "Authentication failure!\n"
+msgstr "Идентификацията е неуспешна!\n"
+
+#: ../vicious-extensions/glade-helper.c:84
+#: ../vicious-extensions/glade-helper.c:116
+#: ../vicious-extensions/glade-helper.c:138
+#: ../vicious-extensions/glade-helper.c:158
+msgid "(memory buffer)"
+msgstr "(буфер в паметта)"
+
+#. markup
+#: ../vicious-extensions/glade-helper.c:194
+#: ../vicious-extensions/glade-helper.c:247
+#: ../vicious-extensions/glade-helper.c:301
+msgid "Cannot load user interface"
+msgstr "Не може да се зареди потребителският интерфейс"
+
+#: ../vicious-extensions/glade-helper.c:195
+#, c-format
+msgid ""
+"An error occurred while loading user interface element %s%s from file %s.  "
+"Possibly the glade interface description was corrupted.  %s cannot continue "
+"and will exit now.  You should check your installation of %s or reinstall %s."
+msgstr ""
+"Настъпи грешка при зареждане на елемента от потребителския интерфейс %s%s от "
+"файла %s. Най-вероятно описанието на интерфейса за glade е невалидно. %s не "
+"може да продължи и ще преустанови работа. Трябва да проверите инсталацията "
+"на %s или да преинсталирате %s."
+
+#: ../vicious-extensions/glade-helper.c:211
+#, c-format
+msgid ""
+"Glade file is on crack! Make sure the correct file is installed!\n"
+"file: %s widget: %s"
+msgstr ""
+"Файлът за Glade е невалиден! Уверете се, че правилният файл е инсталиран!\n"
+"файл: %s, елемент: %s"
+
+#: ../vicious-extensions/glade-helper.c:248
+#, c-format
+msgid ""
+"An error occurred while loading the user interface element %s%s from file %"
+"s. CList type widget should have %d column. Possibly the glade interface "
+"description was corrupted. %s cannot continue and will exit now. You should "
+"check your installation of %s or reinstall %s."
+msgid_plural ""
+"An error occurred while loading the user interface element %s%s from file %"
+"s. CList type widget should have %d columns. Possibly the glade interface "
+"description was corrupted. %s cannot continue and will exit now. You should "
+"check your installation of %s or reinstall %s."
+msgstr[0] ""
+"Настъпи грешка при зареждане на елемента от потребителския интерфейс %s%s от "
+"файла %s. Графичният обект от тип clist трябва да има %d колона. Най-"
+"вероятно описанието на интерфейса за glade е невалидно. %s не може да "
+"продължи и ще преустанови работа. Трябва да проверите инсталацията на %s или "
+"да преинсталирате %s."
+msgstr[1] ""
+"Настъпи грешка при зареждане на елемента от потребителския интерфейс %s%s от "
+"файла %s. Графичният обект от тип clist трябва да има %d колони. Най-"
+"вероятно описанието на интерфейса за glade е невалидно. %s не може да "
+"продължи и ще преустанови работа. Трябва да проверите инсталацията на %s или "
+"да преинсталирате %s."
+
+#: ../vicious-extensions/glade-helper.c:277
+#, c-format
+msgid ""
+"Glade file is on crack! Make sure the correct file is installed!\n"
+"file: %s widget: %s expected clist columns: %d"
+msgstr ""
+"Файлът за glade е невалиден! Проверете дали правилният файл е инсталиран!\n"
+"файл: %s, елемент: %s очаква %d колони"
+
+#: ../vicious-extensions/glade-helper.c:302
+#, c-format
+msgid ""
+"An error occurred while loading the user interface from file %s.  Possibly "
+"the glade interface description was not found.  %s cannot continue and will "
+"exit now.  You should check your installation of %s or reinstall %s."
+msgstr ""
+"Появи се грешка при зареждане на потребителски интерфейс от файла %s. "
+"Възможно e описанието на интерфейса за glade да не е намерено. %s не може да "
+"продължи и ще преустанови работа. Трябва да проверите инсталацията на %s или "
+"да преинсталирате %s."
+
+#: ../vicious-extensions/glade-helper.c:314
+#, c-format
+msgid "No interface could be loaded. This is BAD! (file: %s)"
+msgstr "Интерфейсите не могат да се заредят. Това е ЛОШО! (файл: %s)"
+
+#: ../vicious-extensions/ve-nongnome.c:134
+msgid "Too many alias levels for a locale; may indicate a loop"
+msgstr "Прекалено много нива на синоними за локал. Вероятно има зацикляне."

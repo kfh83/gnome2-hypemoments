@@ -1,0 +1,360 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>gok-spy</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="GOK - Gnome Onscreen Keyboard">
+<link rel="up" href="ch01.html" title="GOK Internal API">
+<link rel="prev" href="gok-gok-spy-priv.html" title="gok-spy-priv">
+<link rel="next" href="gok-gok-word-complete.html" title="gok-word-complete">
+<meta name="generator" content="GTK-Doc V1.6 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="GOK Internal API">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" id="top" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2">
+<tr valign="middle">
+<td><a accesskey="p" href="gok-gok-spy-priv.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">GOK - Gnome Onscreen Keyboard</th>
+<td><a accesskey="n" href="gok-gok-word-complete.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr>
+<tr><td colspan="5" class="shortcuts"><nobr><a href="#top_of_page" class="shortcut">Top</a>
+                  &#160;|&#160;
+                  <a href="#desc" class="shortcut">Description</a></nobr></td></tr>
+</table>
+<div class="refentry" lang="en">
+<a name="gok-gok-spy"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle"><a name="top_of_page"></a>gok-spy</span></h2>
+<p>gok-spy &#8212; </p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<a name="synopsis"></a><h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+void        <a href="gok-gok-spy.html#gok-spy-open">gok_spy_open</a>                    (void);
+void        <a href="gok-gok-spy.html#gok-spy-close">gok_spy_close</a>                   (void);
+void        <a href="gok-gok-spy.html#gok-spy-register-appchangelistener">gok_spy_register_appchangelistener</a>
+                                            (AccessibleChangeListener *callback);
+void        <a href="gok-gok-spy.html#gok-spy-deregister-appchangelistener">gok_spy_deregister_appchangelistener</a>
+                                            (AccessibleChangeListener *callback);
+void        <a href="gok-gok-spy.html#gok-spy-register-windowchangelistener">gok_spy_register_windowchangelistener</a>
+                                            (AccessibleChangeListener *callback);
+void        <a href="gok-gok-spy.html#gok-spy-deregister-windowchangelistener">gok_spy_deregister_windowchangelistener</a>
+                                            (AccessibleChangeListener *callback);
+void        <a href="gok-gok-spy.html#gok-spy-register-mousebuttonlistener">gok_spy_register_mousebuttonlistener</a>
+                                            (<a href="gok-gok-spy-priv.html#MouseButtonListener">MouseButtonListener</a> *callback);
+void        <a href="gok-gok-spy.html#gok-spy-deregister-mousebuttonlistener">gok_spy_deregister_mousebuttonlistener</a>
+                                            (<a href="gok-gok-spy-priv.html#MouseButtonListener">MouseButtonListener</a> *callback);
+GSList*     <a href="gok-gok-spy.html#gok-spy-get-list">gok_spy_get_list</a>                (Accessible *paccessible);
+AccessibleNode* <a href="gok-gok-spy.html#gok-spy-refresh">gok_spy_refresh</a>             (AccessibleNode *plist);
+void        <a href="gok-gok-spy.html#gok-spy-free">gok_spy_free</a>                    (GSList *nodes);
+gboolean    <a href="gok-gok-spy.html#gok-spy-has-child">gok_spy_has_child</a>               (Accessible *accessible,
+                                             GokSpySearchType type,
+                                             AccessibleRole role);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="desc"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="details"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2638008"></a><h3>
+<a name="gok-spy-open"></a>gok_spy_open ()</h3>
+<a class="indexterm" name="id2638019"></a><pre class="programlisting">void        gok_spy_open                    (void);</pre>
+<p>
+Intializes gok spy.
+Note: user must initialize the SPI prior to this call; call this only once.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2638046"></a><h3>
+<a name="gok-spy-close"></a>gok_spy_close ()</h3>
+<a class="indexterm" name="id2638058"></a><pre class="programlisting">void        gok_spy_close                   (void);</pre>
+<p>
+Frees any allocated memory.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2638084"></a><h3>
+<a name="gok-spy-register-appchangelistener"></a>gok_spy_register_appchangelistener ()</h3>
+<a class="indexterm" name="id2638098"></a><pre class="programlisting">void        gok_spy_register_appchangelistener
+                                            (AccessibleChangeListener *callback);</pre>
+<p>
+<em class="parameter"><code>callback</code></em>: the listener to register</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>callback</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2638155"></a><h3>
+<a name="gok-spy-deregister-appchangelistener"></a>gok_spy_deregister_appchangelistener ()</h3>
+<a class="indexterm" name="id2638169"></a><pre class="programlisting">void        gok_spy_deregister_appchangelistener
+                                            (AccessibleChangeListener *callback);</pre>
+<p>
+<em class="parameter"><code>callback</code></em>: the listener to deregister</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>callback</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2638226"></a><h3>
+<a name="gok-spy-register-windowchangelistener"></a>gok_spy_register_windowchangelistener ()</h3>
+<a class="indexterm" name="id2638241"></a><pre class="programlisting">void        gok_spy_register_windowchangelistener
+                                            (AccessibleChangeListener *callback);</pre>
+<p>
+<em class="parameter"><code>callback</code></em>: the listener to register</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>callback</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2638298"></a><h3>
+<a name="gok-spy-deregister-windowchangelistener"></a>gok_spy_deregister_windowchangelistener ()</h3>
+<a class="indexterm" name="id2638312"></a><pre class="programlisting">void        gok_spy_deregister_windowchangelistener
+                                            (AccessibleChangeListener *callback);</pre>
+<p>
+<em class="parameter"><code>callback</code></em>: the listener to deregister</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>callback</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2638370"></a><h3>
+<a name="gok-spy-register-mousebuttonlistener"></a>gok_spy_register_mousebuttonlistener ()</h3>
+<a class="indexterm" name="id2638384"></a><pre class="programlisting">void        gok_spy_register_mousebuttonlistener
+                                            (<a href="gok-gok-spy-priv.html#MouseButtonListener">MouseButtonListener</a> *callback);</pre>
+<p>
+<em class="parameter"><code>callback</code></em>: the listener to register</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>callback</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2638441"></a><h3>
+<a name="gok-spy-deregister-mousebuttonlistener"></a>gok_spy_deregister_mousebuttonlistener ()</h3>
+<a class="indexterm" name="id2638455"></a><pre class="programlisting">void        gok_spy_deregister_mousebuttonlistener
+                                            (<a href="gok-gok-spy-priv.html#MouseButtonListener">MouseButtonListener</a> *callback);</pre>
+<p>
+<em class="parameter"><code>callback</code></em>: the listener to deregister</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>callback</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2638513"></a><h3>
+<a name="gok-spy-get-list"></a>gok_spy_get_list ()</h3>
+<a class="indexterm" name="id2638526"></a><pre class="programlisting">GSList*     gok_spy_get_list                (Accessible *paccessible);</pre>
+<p>
+<em class="parameter"><code>paccessible</code></em>: The parent accessible to the list
+</p>
+<p>
+User must call gok_spy_free when finished with this list.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>paccessible</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> pointer to the list or NULL
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2638596"></a><h3>
+<a name="gok-spy-refresh"></a>gok_spy_refresh ()</h3>
+<a class="indexterm" name="id2638609"></a><pre class="programlisting">AccessibleNode* gok_spy_refresh             (AccessibleNode *plist);</pre>
+<p>
+<em class="parameter"><code>plist</code></em>: Pointer to the list to refresh
+</p>
+<p>
+not implemented.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>plist</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> pointer to the refreshed list
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2638680"></a><h3>
+<a name="gok-spy-free"></a>gok_spy_free ()</h3>
+<a class="indexterm" name="id2638693"></a><pre class="programlisting">void        gok_spy_free                    (GSList *nodes);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>nodes</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2638739"></a><h3>
+<a name="gok-spy-has-child"></a>gok_spy_has_child ()</h3>
+<a class="indexterm" name="id2638752"></a><pre class="programlisting">gboolean    gok_spy_has_child               (Accessible *accessible,
+                                             GokSpySearchType type,
+                                             AccessibleRole role);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>accessible</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>type</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>role</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+</body>
+</html>

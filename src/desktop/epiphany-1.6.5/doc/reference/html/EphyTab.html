@@ -1,0 +1,586 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>EphyTab</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Epiphany Reference Manual">
+<link rel="up" href="ch01.html" title="Epiphany">
+<link rel="prev" href="EphyWindow.html" title="EphyWindow">
+<link rel="next" href="EphyEmbed.html" title="EphyEmbed">
+<meta name="generator" content="GTK-Doc V1.4 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Epiphany">
+<link rel="chapter" href="ch02.html" title="Incomplete">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="EphyWindow.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Epiphany Reference Manual</th>
+<td><a accesskey="n" href="EphyEmbed.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="EphyTab"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">EphyTab</span></h2>
+<p>EphyTab &#8212; Represents an Epiphany tab</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+            <a href="EphyTab.html#EphyTab-struct">EphyTab</a>;
+<a href="EphyTab.html" title="EphyTab">EphyTab</a>*    <a href="EphyTab.html#ephy-tab-new">ephy_tab_new</a>                    (void);
+<a href="EphyEmbed.html" title="EphyEmbed">EphyEmbed</a>*  <a href="EphyTab.html#ephy-tab-get-embed">ephy_tab_get_embed</a>              (<a href="EphyTab.html" title="EphyTab">EphyTab</a> *tab);
+<a href="EphyTab.html" title="EphyTab">EphyTab</a>*    <a href="EphyTab.html#ephy-tab-for-embed">ephy_tab_for_embed</a>              (<a href="EphyEmbed.html" title="EphyEmbed">EphyEmbed</a> *embed);
+const char* <a href="EphyTab.html#ephy-tab-get-icon-address">ephy_tab_get_icon_address</a>       (<a href="EphyTab.html" title="EphyTab">EphyTab</a> *tab);
+const char* <a href="EphyTab.html#ephy-tab-get-location">ephy_tab_get_location</a>           (<a href="EphyTab.html" title="EphyTab">EphyTab</a> *tab);
+EphyEmbedSecurityLevel <a href="EphyTab.html#ephy-tab-get-security-level">ephy_tab_get_security_level</a>
+                                            (<a href="EphyTab.html" title="EphyTab">EphyTab</a> *tab);
+const char* <a href="EphyTab.html#ephy-tab-get-title">ephy_tab_get_title</a>              (<a href="EphyTab.html" title="EphyTab">EphyTab</a> *tab);
+float       <a href="EphyTab.html#ephy-tab-get-zoom">ephy_tab_get_zoom</a>               (<a href="EphyTab.html" title="EphyTab">EphyTab</a> *tab);
+gboolean    <a href="EphyTab.html#ephy-tab-get-load-status">ephy_tab_get_load_status</a>        (<a href="EphyTab.html" title="EphyTab">EphyTab</a> *tab);
+int         <a href="EphyTab.html#ephy-tab-get-load-percent">ephy_tab_get_load_percent</a>       (<a href="EphyTab.html" title="EphyTab">EphyTab</a> *tab);
+const char* <a href="EphyTab.html#ephy-tab-get-link-message">ephy_tab_get_link_message</a>       (<a href="EphyTab.html" title="EphyTab">EphyTab</a> *tab);
+const char* <a href="EphyTab.html#ephy-tab-get-status-message">ephy_tab_get_status_message</a>     (<a href="EphyTab.html" title="EphyTab">EphyTab</a> *tab);
+
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2521302"></a><h2>Object Hierarchy</h2>
+<pre class="synopsis">
+
+  GObject
+   +----GtkObject
+         +----GtkWidget
+               +----GtkContainer
+                     +----GtkBin
+                           +----EphyTab
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2521346"></a><h2>Implemented Interfaces</h2>
+<p>
+EphyTab implements
+ AtkImplementorIface and  EphyLink.</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2521369"></a><h2>Properties</h2>
+<pre class="synopsis">
+
+  "<a href="EphyTab.html#EphyTab--address">address</a>"              gchararray            : Read / Write
+  "<a href="EphyTab.html#EphyTab--document-type">document-type</a>"        EphyEmbedDocumentType  : Read
+  "<a href="EphyTab.html#EphyTab--hidden-popup-count">hidden-popup-count</a>"   gint                  : Read
+  "<a href="EphyTab.html#EphyTab--icon">icon</a>"                 gchararray            : Read
+  "<a href="EphyTab.html#EphyTab--load-progress">load-progress</a>"        gint                  : Read
+  "<a href="EphyTab.html#EphyTab--load-status">load-status</a>"          gboolean              : Read
+  "<a href="EphyTab.html#EphyTab--message">message</a>"              gchararray            : Read
+  "<a href="EphyTab.html#EphyTab--navigation">navigation</a>"           EphyTabNavigationFlags  : Read
+  "<a href="EphyTab.html#EphyTab--popups-allowed">popups-allowed</a>"       gboolean              : Read / Write
+  "<a href="EphyTab.html#EphyTab--security-level">security-level</a>"       EphyEmbedSecurityLevel  : Read
+  "<a href="EphyTab.html#EphyTab--title">title</a>"                gchararray            : Read
+  "<a href="EphyTab.html#EphyTab--visibility">visibility</a>"           gboolean              : Read
+  "<a href="EphyTab.html#EphyTab--zoom">zoom</a>"                 gfloat                : Read
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2544389"></a><h2>Description</h2>
+<p>
+Each <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a> contains a <span class="type">GtkNotebook</span> which holds one or more <a href="EphyTab.html" title="EphyTab"><span class="type">EphyTab</span></a>:s.
+An <a href="EphyTab.html" title="EphyTab"><span class="type">EphyTab</span></a> is basically a container for an <a href="EphyEmbed.html" title="EphyEmbed"><span class="type">EphyEmbed</span></a>.
+</p>
+<p>
+To retrieve an <a href="EphyTab.html" title="EphyTab"><span class="type">EphyTab</span></a>'s parent <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a>, use <code class="function">gtk_widget_get_toplevel()</code>.
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2544462"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2544468"></a><h3>
+<a name="EphyTab-struct"></a>EphyTab</h3>
+<a class="indexterm" name="id2544478"></a><pre class="programlisting">typedef struct _EphyTab EphyTab;</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2544493"></a><h3>
+<a name="ephy-tab-new"></a>ephy_tab_new ()</h3>
+<a class="indexterm" name="id2544503"></a><pre class="programlisting"><a href="EphyTab.html" title="EphyTab">EphyTab</a>*    ephy_tab_new                    (void);</pre>
+<p>
+Equivalent to <code class="function">g_object_new()</code>, but returns an <a href="EphyTab.html" title="EphyTab"><span class="type">EphyTab</span></a> so you don't have to
+cast it.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a new <a href="EphyTab.html" title="EphyTab"><span class="type">EphyTab</span></a>
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2546473"></a><h3>
+<a name="ephy-tab-get-embed"></a>ephy_tab_get_embed ()</h3>
+<a class="indexterm" name="id2546483"></a><pre class="programlisting"><a href="EphyEmbed.html" title="EphyEmbed">EphyEmbed</a>*  ephy_tab_get_embed              (<a href="EphyTab.html" title="EphyTab">EphyTab</a> *tab);</pre>
+<p>
+Returns <em class="parameter"><code>tab</code></em>'s <a href="EphyEmbed.html" title="EphyEmbed"><span class="type">EphyEmbed</span></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>tab</code></em>&#160;:</span></td>
+<td> an <a href="EphyTab.html" title="EphyTab"><span class="type">EphyTab</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <em class="parameter"><code>tab</code></em>'s <a href="EphyEmbed.html" title="EphyEmbed"><span class="type">EphyEmbed</span></a>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2546575"></a><h3>
+<a name="ephy-tab-for-embed"></a>ephy_tab_for_embed ()</h3>
+<a class="indexterm" name="id2546585"></a><pre class="programlisting"><a href="EphyTab.html" title="EphyTab">EphyTab</a>*    ephy_tab_for_embed              (<a href="EphyEmbed.html" title="EphyEmbed">EphyEmbed</a> *embed);</pre>
+<p>
+Returns the <a href="EphyTab.html" title="EphyTab"><span class="type">EphyTab</span></a> which holds <em class="parameter"><code>embed</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>embed</code></em>&#160;:</span></td>
+<td> an <a href="EphyEmbed.html" title="EphyEmbed"><span class="type">EphyEmbed</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the <a href="EphyTab.html" title="EphyTab"><span class="type">EphyTab</span></a> which holds <em class="parameter"><code>embed</code></em>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2546678"></a><h3>
+<a name="ephy-tab-get-icon-address"></a>ephy_tab_get_icon_address ()</h3>
+<a class="indexterm" name="id2546687"></a><pre class="programlisting">const char* ephy_tab_get_icon_address       (<a href="EphyTab.html" title="EphyTab">EphyTab</a> *tab);</pre>
+<p>
+Returns a URL which points to <em class="parameter"><code>tab</code></em>'s favicon.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>tab</code></em>&#160;:</span></td>
+<td> an <a href="EphyTab.html" title="EphyTab"><span class="type">EphyTab</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a URL to <em class="parameter"><code>tab</code></em>'s favicon
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2561885"></a><h3>
+<a name="ephy-tab-get-location"></a>ephy_tab_get_location ()</h3>
+<a class="indexterm" name="id2561894"></a><pre class="programlisting">const char* ephy_tab_get_location           (<a href="EphyTab.html" title="EphyTab">EphyTab</a> *tab);</pre>
+<p>
+Returns the text that <em class="parameter"><code>tab</code></em>'s <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a> will display in its location toolbar
+entry when <em class="parameter"><code>tab</code></em> is selected.
+</p>
+<p>
+This is not guaranteed to be the same as <em class="parameter"><code>tab</code></em>'s <a href="EphyEmbed.html" title="EphyEmbed"><span class="type">EphyEmbed</span></a>'s location,
+available through <a href="EphyEmbed.html#ephy-embed-get-location"><code class="function">ephy_embed_get_location()</code></a>. As the user types a new address
+into the location entry, <a href="EphyTab.html#ephy-tab-get-location"><code class="function">ephy_tab_get_location()</code></a>'s returned string will
+change.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>tab</code></em>&#160;:</span></td>
+<td> an <a href="EphyTab.html" title="EphyTab"><span class="type">EphyTab</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <em class="parameter"><code>tab</code></em>'s <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a>'s location entry when <em class="parameter"><code>tab</code></em> is selected
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2562028"></a><h3>
+<a name="ephy-tab-get-security-level"></a>ephy_tab_get_security_level ()</h3>
+<a class="indexterm" name="id2562038"></a><pre class="programlisting">EphyEmbedSecurityLevel ephy_tab_get_security_level
+                                            (<a href="EphyTab.html" title="EphyTab">EphyTab</a> *tab);</pre>
+<p>
+Returns the security level of the webpage loaded in <em class="parameter"><code>tab</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>tab</code></em>&#160;:</span></td>
+<td> an <a href="EphyTab.html" title="EphyTab"><span class="type">EphyTab</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <em class="parameter"><code>tab</code></em>'s loaded page's security level
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2562118"></a><h3>
+<a name="ephy-tab-get-title"></a>ephy_tab_get_title ()</h3>
+<a class="indexterm" name="id2562128"></a><pre class="programlisting">const char* ephy_tab_get_title              (<a href="EphyTab.html" title="EphyTab">EphyTab</a> *tab);</pre>
+<p>
+Returns the title of the web page loaded in <em class="parameter"><code>tab</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>tab</code></em>&#160;:</span></td>
+<td> an <a href="EphyTab.html" title="EphyTab"><span class="type">EphyTab</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <em class="parameter"><code>tab</code></em>'s loaded web page's title
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2562208"></a><h3>
+<a name="ephy-tab-get-zoom"></a>ephy_tab_get_zoom ()</h3>
+<a class="indexterm" name="id2562219"></a><pre class="programlisting">float       ephy_tab_get_zoom               (<a href="EphyTab.html" title="EphyTab">EphyTab</a> *tab);</pre>
+<p>
+Returns the zoom level of the web page loaded in <em class="parameter"><code>tab</code></em>. A return value of
+1.0 corresponds to 100% zoom (normal size).</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>tab</code></em>&#160;:</span></td>
+<td> an <a href="EphyTab.html" title="EphyTab"><span class="type">EphyTab</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <em class="parameter"><code>tab</code></em>'s loaded page's zoom level
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2562298"></a><h3>
+<a name="ephy-tab-get-load-status"></a>ephy_tab_get_load_status ()</h3>
+<a class="indexterm" name="id2562307"></a><pre class="programlisting">gboolean    ephy_tab_get_load_status        (<a href="EphyTab.html" title="EphyTab">EphyTab</a> *tab);</pre>
+<p>
+Returns whether the web page in <em class="parameter"><code>tab</code></em> has finished loading. A web page is
+only finished loading after all images, styles, and other dependencies have
+been downloaded and rendered.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>tab</code></em>&#160;:</span></td>
+<td> an <a href="EphyTab.html" title="EphyTab"><span class="type">EphyTab</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <code class="literal">TRUE</code> if the page is still loading, <code class="literal">FALSE</code> if complete
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2562395"></a><h3>
+<a name="ephy-tab-get-load-percent"></a>ephy_tab_get_load_percent ()</h3>
+<a class="indexterm" name="id2562405"></a><pre class="programlisting">int         ephy_tab_get_load_percent       (<a href="EphyTab.html" title="EphyTab">EphyTab</a> *tab);</pre>
+<p>
+Returns the page load percentage (displayed in the progressbar).</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>tab</code></em>&#160;:</span></td>
+<td> an <a href="EphyTab.html" title="EphyTab"><span class="type">EphyTab</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a percentage from 0 to 100.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2562472"></a><h3>
+<a name="ephy-tab-get-link-message"></a>ephy_tab_get_link_message ()</h3>
+<a class="indexterm" name="id2562482"></a><pre class="programlisting">const char* ephy_tab_get_link_message       (<a href="EphyTab.html" title="EphyTab">EphyTab</a> *tab);</pre>
+<p>
+Returns the message displayed in <em class="parameter"><code>tab</code></em>'s <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a>'s <span class="type">EphyStatusbar</span> when
+the user hovers the mouse over a hyperlink.
+</p>
+<p>
+The message returned has a limited lifetime, and so should be copied with
+<code class="function">g_strdup()</code> if it must be stored.
+</p>
+<p>
+Listen to the "link_message" signal on the <em class="parameter"><code>tab</code></em>'s <a href="EphyEmbed.html" title="EphyEmbed"><span class="type">EphyEmbed</span></a> to be notified
+when the link message changes.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>tab</code></em>&#160;:</span></td>
+<td> an <a href="EphyTab.html" title="EphyTab"><span class="type">EphyTab</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> The current link statusbar message
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2562604"></a><h3>
+<a name="ephy-tab-get-status-message"></a>ephy_tab_get_status_message ()</h3>
+<a class="indexterm" name="id2562613"></a><pre class="programlisting">const char* ephy_tab_get_status_message     (<a href="EphyTab.html" title="EphyTab">EphyTab</a> *tab);</pre>
+<p>
+Returns the message displayed in <em class="parameter"><code>tab</code></em>'s <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a>'s <span class="type">EphyStatusbar</span>. If the
+user is hovering the mouse over a hyperlink, this function will return the
+same value as <a href="EphyTab.html#ephy-tab-get-link-message"><code class="function">ephy_tab_get_link_message()</code></a>. Otherwise, it will return a
+network status message, or NULL.
+</p>
+<p>
+The message returned has a limited lifetime, and so should be copied with
+<code class="function">g_strdup()</code> if it must be stored.
+</p>
+<p>
+Listen to "notify::message" to be notified when the message property changes.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>tab</code></em>&#160;:</span></td>
+<td> an <a href="EphyTab.html" title="EphyTab"><span class="type">EphyTab</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> The current statusbar message
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2562734"></a><h2>Properties</h2>
+<div class="refsect2" lang="en">
+<a name="id2562740"></a><h3>
+<a name="EphyTab--address"></a>The "<code class="literal">address</code>" property</h3>
+<pre class="programlisting">  "address"              gchararray            : Read / Write</pre>
+<p>The tab's address.</p>
+<p>Default value: ""</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2562774"></a><h3>
+<a name="EphyTab--document-type"></a>The "<code class="literal">document-type</code>" property</h3>
+<pre class="programlisting">  "document-type"        EphyEmbedDocumentType  : Read</pre>
+<p>The tab's documen type.</p>
+<p>Default value: EPHY_EMBED_DOCUMENT_HTML</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2562807"></a><h3>
+<a name="EphyTab--hidden-popup-count"></a>The "<code class="literal">hidden-popup-count</code>" property</h3>
+<pre class="programlisting">  "hidden-popup-count"   gint                  : Read</pre>
+<p>The tab's number of blocked popup windows.</p>
+<p>Allowed values: &gt;= 0</p>
+<p>Default value: 0</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2562844"></a><h3>
+<a name="EphyTab--icon"></a>The "<code class="literal">icon</code>" property</h3>
+<pre class="programlisting">  "icon"                 gchararray            : Read</pre>
+<p>The tab icon's address.</p>
+<p>Default value: NULL</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2562878"></a><h3>
+<a name="EphyTab--load-progress"></a>The "<code class="literal">load-progress</code>" property</h3>
+<pre class="programlisting">  "load-progress"        gint                  : Read</pre>
+<p>The tab's load progress in percent.</p>
+<p>Allowed values: [0,100]</p>
+<p>Default value: 0</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2562916"></a><h3>
+<a name="EphyTab--load-status"></a>The "<code class="literal">load-status</code>" property</h3>
+<pre class="programlisting">  "load-status"          gboolean              : Read</pre>
+<p>The tab's load status.</p>
+<p>Default value: FALSE</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2562948"></a><h3>
+<a name="EphyTab--message"></a>The "<code class="literal">message</code>" property</h3>
+<pre class="programlisting">  "message"              gchararray            : Read</pre>
+<p>The tab's statusbar message.</p>
+<p>Default value: NULL</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2562983"></a><h3>
+<a name="EphyTab--navigation"></a>The "<code class="literal">navigation</code>" property</h3>
+<pre class="programlisting">  "navigation"           EphyTabNavigationFlags  : Read</pre>
+<p>The tab's navigation flags.</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2563012"></a><h3>
+<a name="EphyTab--popups-allowed"></a>The "<code class="literal">popups-allowed</code>" property</h3>
+<pre class="programlisting">  "popups-allowed"       gboolean              : Read / Write</pre>
+<p>Whether popup windows are to be displayed.</p>
+<p>Default value: FALSE</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2563046"></a><h3>
+<a name="EphyTab--security-level"></a>The "<code class="literal">security-level</code>" property</h3>
+<pre class="programlisting">  "security-level"       EphyEmbedSecurityLevel  : Read</pre>
+<p>The tab's security level.</p>
+<p>Default value: EPHY_EMBED_STATE_IS_UNKNOWN</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2563079"></a><h3>
+<a name="EphyTab--title"></a>The "<code class="literal">title</code>" property</h3>
+<pre class="programlisting">  "title"                gchararray            : Read</pre>
+<p>The tab's title.</p>
+<p>Default value: "Blank page"</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2563113"></a><h3>
+<a name="EphyTab--visibility"></a>The "<code class="literal">visibility</code>" property</h3>
+<pre class="programlisting">  "visibility"           gboolean              : Read</pre>
+<p>The tab's visibility.</p>
+<p>Default value: TRUE</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2563147"></a><h3>
+<a name="EphyTab--zoom"></a>The "<code class="literal">zoom</code>" property</h3>
+<pre class="programlisting">  "zoom"                 gfloat                : Read</pre>
+<p>The tab's zoom.</p>
+<p>Allowed values: [0.707107,4]</p>
+<p>Default value: 1</p>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="EphyWindow.html"><b>&lt;&lt;&#160;EphyWindow</b></a></td>
+<td align="right"><a accesskey="n" href="EphyEmbed.html"><b>EphyEmbed&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

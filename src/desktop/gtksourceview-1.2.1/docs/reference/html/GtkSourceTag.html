@@ -1,0 +1,628 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>GtkSourceTag</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.66.1">
+<link rel="start" href="index.html" title="GtkSourceView Reference Manual">
+<link rel="up" href="rn01.html" title="API reference">
+<link rel="prev" href="GtkSourceStyleScheme.html" title="GtkSourceStyleScheme">
+<link rel="next" href="GtkSourceTagTable.html" title="GtkSourceTagTable">
+<meta name="generator" content="GTK-Doc V1.4 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="reference" href="rn01.html" title="API reference">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="GtkSourceStyleScheme.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="rn01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">GtkSourceView Reference Manual</th>
+<td><a accesskey="n" href="GtkSourceTagTable.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="GtkSourceTag"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">GtkSourceTag</span></h2>
+<p>GtkSourceTag &#8212; </p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<a name="GtkSyntaxTag"></a><a name="GtkPatternTag"></a><pre class="synopsis">
+
+#include &lt;gtksourceview/gtksourcetag.h&gt;
+
+
+            <a href="GtkSourceTag.html#GtkSourceTag-struct">GtkSourceTag</a>;
+            <a href="GtkSourceTag.html#GtkSourceTagClass">GtkSourceTagClass</a>;
+            <a href="GtkSourceTag.html#GtkSyntaxTag-struct">GtkSyntaxTag</a>;
+            <a href="GtkSourceTag.html#GtkSyntaxTagClass">GtkSyntaxTagClass</a>;
+            <a href="GtkSourceTag.html#GtkPatternTag-struct">GtkPatternTag</a>;
+            <a href="GtkSourceTag.html#GtkPatternTagClass">GtkPatternTagClass</a>;
+<a href="gtksourceview-GtkSourceTagStyle.html#GtkSourceTagStyle">GtkSourceTagStyle</a>* <a href="GtkSourceTag.html#gtk-source-tag-get-style">gtk_source_tag_get_style</a> (<a href="GtkSourceTag.html" title="GtkSourceTag">GtkSourceTag</a> *tag);
+void        <a href="GtkSourceTag.html#gtk-source-tag-set-style">gtk_source_tag_set_style</a>        (<a href="GtkSourceTag.html" title="GtkSourceTag">GtkSourceTag</a> *tag,
+                                             const <a href="gtksourceview-GtkSourceTagStyle.html#GtkSourceTagStyle">GtkSourceTagStyle</a> *style);
+GtkTextTag* <a href="GtkSourceTag.html#gtk-syntax-tag-new">gtk_syntax_tag_new</a>              (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *id,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *name,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *pattern_start,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *pattern_end);
+GtkTextTag* <a href="GtkSourceTag.html#gtk-pattern-tag-new">gtk_pattern_tag_new</a>             (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *id,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *name,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *pattern);
+GtkTextTag* <a href="GtkSourceTag.html#gtk-keyword-list-tag-new">gtk_keyword_list_tag_new</a>        (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *id,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *name,
+                                             const <a
+href="../glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *keywords,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> case_sensitive,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> match_empty_string_at_beginning,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> match_empty_string_at_end,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *beginning_regex,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *end_regex);
+#define     <a href="GtkSourceTag.html#gtk-block-comment-tag-new">gtk_block_comment_tag_new</a>
+GtkTextTag* <a href="GtkSourceTag.html#gtk-line-comment-tag-new">gtk_line_comment_tag_new</a>        (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *id,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *name,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *pattern_start);
+GtkTextTag* <a href="GtkSourceTag.html#gtk-string-tag-new">gtk_string_tag_new</a>              (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *id,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *name,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *pattern_start,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *pattern_end,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> end_at_line_end);
+
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2515641"></a><h2>Object Hierarchy</h2>
+<pre class="synopsis">
+
+  <a
+href="../gobject/gobject-The-Base-Object-Type.html#GObject"
+>GObject</a>
+   +----GtkTextTag
+         +----GtkSourceTag
+               +----<a href="GtkSourceTag.html#GtkSyntaxTag">GtkSyntaxTag</a>
+               +----<a href="GtkSourceTag.html#GtkPatternTag">GtkPatternTag</a>
+</pre>
+<pre class="synopsis">
+
+  <a
+href="../gobject/gobject-The-Base-Object-Type.html#GObject"
+>GObject</a>
+   +----GtkTextTag
+         +----<a href="GtkSourceTag.html" title="GtkSourceTag">GtkSourceTag</a>
+               +----GtkSyntaxTag
+</pre>
+<pre class="synopsis">
+
+  <a
+href="../gobject/gobject-The-Base-Object-Type.html#GObject"
+>GObject</a>
+   +----GtkTextTag
+         +----<a href="GtkSourceTag.html" title="GtkSourceTag">GtkSourceTag</a>
+               +----GtkPatternTag
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2515728"></a><h2>Properties</h2>
+<pre class="synopsis">
+
+  "<a href="GtkSourceTag.html#GtkSourceTag--id">id</a>"                   <a
+href="../gobject/gobject-Standard-Parameter-and-Value-Types.html#gchararray"
+>gchararray</a>            : Read / Write / Construct Only
+  "<a href="GtkSourceTag.html#GtkSourceTag--tag-style">tag-style</a>"            <a href="gtksourceview-GtkSourceTagStyle.html#GtkSourceTagStyle">GtkSourceTagStyle</a>     : Read / Write
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2515766"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2515777"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2515783"></a><h3>
+<a name="GtkSourceTag-struct"></a>GtkSourceTag</h3>
+<a class="indexterm" name="id2515793"></a><pre class="programlisting">typedef struct _GtkSourceTag GtkSourceTag;</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2515809"></a><h3>
+<a name="GtkSourceTagClass"></a>GtkSourceTagClass</h3>
+<a class="indexterm" name="id2515819"></a><pre class="programlisting">typedef struct _GtkSourceTagClass GtkSourceTagClass;</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2515835"></a><h3>
+<a name="GtkSyntaxTag-struct"></a>GtkSyntaxTag</h3>
+<a class="indexterm" name="id2515846"></a><pre class="programlisting">typedef struct _GtkSyntaxTag GtkSyntaxTag;</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2515861"></a><h3>
+<a name="GtkSyntaxTagClass"></a>GtkSyntaxTagClass</h3>
+<a class="indexterm" name="id2515871"></a><pre class="programlisting">typedef struct _GtkSyntaxTagClass GtkSyntaxTagClass;</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2514831"></a><h3>
+<a name="GtkPatternTag-struct"></a>GtkPatternTag</h3>
+<a class="indexterm" name="id2514840"></a><pre class="programlisting">typedef struct _GtkPatternTag GtkPatternTag;</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2514857"></a><h3>
+<a name="GtkPatternTagClass"></a>GtkPatternTagClass</h3>
+<a class="indexterm" name="id2514867"></a><pre class="programlisting">typedef struct _GtkPatternTagClass GtkPatternTagClass;</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2514883"></a><h3>
+<a name="gtk-source-tag-get-style"></a>gtk_source_tag_get_style ()</h3>
+<a class="indexterm" name="id2514892"></a><pre class="programlisting"><a href="gtksourceview-GtkSourceTagStyle.html#GtkSourceTagStyle">GtkSourceTagStyle</a>* gtk_source_tag_get_style (<a href="GtkSourceTag.html" title="GtkSourceTag">GtkSourceTag</a> *tag);</pre>
+<p>
+Gets the style associated with the given <i class="parameter"><tt>tag</tt></i>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><i class="parameter"><tt>tag</tt></i>&#160;:</span></td>
+<td> a <a href="GtkSourceTag.html" title="GtkSourceTag"><span class="type">GtkSourceTag</span></a>.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a <a href="gtksourceview-GtkSourceTagStyle.html#GtkSourceTagStyle"><span class="type">GtkSourceTagStyle</span></a> if found, or <tt class="literal">NULL</tt> if not found. 
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2514978"></a><h3>
+<a name="gtk-source-tag-set-style"></a>gtk_source_tag_set_style ()</h3>
+<a class="indexterm" name="id2514987"></a><pre class="programlisting">void        gtk_source_tag_set_style        (<a href="GtkSourceTag.html" title="GtkSourceTag">GtkSourceTag</a> *tag,
+                                             const <a href="gtksourceview-GtkSourceTagStyle.html#GtkSourceTagStyle">GtkSourceTagStyle</a> *style);</pre>
+<p>
+Associates a given <i class="parameter"><tt>style</tt></i> with the given <i class="parameter"><tt>tag</tt></i>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><i class="parameter"><tt>tag</tt></i>&#160;:</span></td>
+<td> a <a href="GtkSourceTag.html" title="GtkSourceTag"><span class="type">GtkSourceTag</span></a>.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><i class="parameter"><tt>style</tt></i>&#160;:</span></td>
+<td> a <a href="gtksourceview-GtkSourceTagStyle.html#GtkSourceTagStyle"><span class="type">GtkSourceTagStyle</span></a>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2515084"></a><h3>
+<a name="gtk-syntax-tag-new"></a>gtk_syntax_tag_new ()</h3>
+<a class="indexterm" name="id2515094"></a><pre class="programlisting">GtkTextTag* gtk_syntax_tag_new              (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *id,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *name,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *pattern_start,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *pattern_end);</pre>
+<p>
+Creates a new syntax tag object with the provided arguments.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><i class="parameter"><tt>id</tt></i>&#160;:</span></td>
+<td> the ID for the tag.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><i class="parameter"><tt>name</tt></i>&#160;:</span></td>
+<td> the name of the tag.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><i class="parameter"><tt>pattern_start</tt></i>&#160;:</span></td>
+<td> the starting pattern.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><i class="parameter"><tt>pattern_end</tt></i>&#160;:</span></td>
+<td> the ending pattern.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a new syntax tag, as a <span class="type">GtkTextTag</span>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2566665"></a><h3>
+<a name="gtk-pattern-tag-new"></a>gtk_pattern_tag_new ()</h3>
+<a class="indexterm" name="id2566673"></a><pre class="programlisting">GtkTextTag* gtk_pattern_tag_new             (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *id,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *name,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *pattern);</pre>
+<p>
+Creates a new pattern tag object with the provided arguments.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><i class="parameter"><tt>id</tt></i>&#160;:</span></td>
+<td> the ID for the tag.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><i class="parameter"><tt>name</tt></i>&#160;:</span></td>
+<td> the name of the tag.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><i class="parameter"><tt>pattern</tt></i>&#160;:</span></td>
+<td> the pattern.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a new pattern tag, as a <span class="type">GtkTextTag</span>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2566777"></a><h3>
+<a name="gtk-keyword-list-tag-new"></a>gtk_keyword_list_tag_new ()</h3>
+<a class="indexterm" name="id2566786"></a><pre class="programlisting">GtkTextTag* gtk_keyword_list_tag_new        (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *id,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *name,
+                                             const <a
+href="../glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *keywords,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> case_sensitive,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> match_empty_string_at_beginning,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> match_empty_string_at_end,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *beginning_regex,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *end_regex);</pre>
+<p>
+Creates a new keyword list tag object with the provided arguments.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><i class="parameter"><tt>id</tt></i>&#160;:</span></td>
+<td> the ID for the tag.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><i class="parameter"><tt>name</tt></i>&#160;:</span></td>
+<td> the name of the tag.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><i class="parameter"><tt>keywords</tt></i>&#160;:</span></td>
+<td> a list of keywords.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><i class="parameter"><tt>case_sensitive</tt></i>&#160;:</span></td>
+<td> whether the tag should be case sensitive.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><i class="parameter"><tt>match_empty_string_at_beginning</tt></i>&#160;:</span></td>
+<td> whether the tag should match empty
+string at the beginning.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><i class="parameter"><tt>match_empty_string_at_end</tt></i>&#160;:</span></td>
+<td> whether the tag should match empty
+string at the end. 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><i class="parameter"><tt>beginning_regex</tt></i>&#160;:</span></td>
+<td> the beginning regular expression.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><i class="parameter"><tt>end_regex</tt></i>&#160;:</span></td>
+<td> the ending regular expression.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a new keyword list tag, as a <span class="type">GtkTextTag</span>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2567005"></a><h3>
+<a name="gtk-block-comment-tag-new"></a>gtk_block_comment_tag_new</h3>
+<a class="indexterm" name="id2567014"></a><pre class="programlisting">#define     gtk_block_comment_tag_new</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2567030"></a><h3>
+<a name="gtk-line-comment-tag-new"></a>gtk_line_comment_tag_new ()</h3>
+<a class="indexterm" name="id2567038"></a><pre class="programlisting">GtkTextTag* gtk_line_comment_tag_new        (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *id,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *name,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *pattern_start);</pre>
+<p>
+Creates a new line comment tag object with the provided arguments.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><i class="parameter"><tt>id</tt></i>&#160;:</span></td>
+<td> the ID for the tag.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><i class="parameter"><tt>name</tt></i>&#160;:</span></td>
+<td> the name of the tag.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><i class="parameter"><tt>pattern_start</tt></i>&#160;:</span></td>
+<td> the starting pattern.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a new line comment tag, as a <span class="type">GtkTextTag</span>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2567148"></a><h3>
+<a name="gtk-string-tag-new"></a>gtk_string_tag_new ()</h3>
+<a class="indexterm" name="id2567158"></a><pre class="programlisting">GtkTextTag* gtk_string_tag_new              (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *id,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *name,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *pattern_start,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *pattern_end,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> end_at_line_end);</pre>
+<p>
+Creates a new string tag object with the provided arguments.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><i class="parameter"><tt>id</tt></i>&#160;:</span></td>
+<td> the ID for the tag.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><i class="parameter"><tt>name</tt></i>&#160;:</span></td>
+<td> the name of the tag.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><i class="parameter"><tt>pattern_start</tt></i>&#160;:</span></td>
+<td> the starting pattern.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><i class="parameter"><tt>pattern_end</tt></i>&#160;:</span></td>
+<td> the ending pattern.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><i class="parameter"><tt>end_at_line_end</tt></i>&#160;:</span></td>
+<td> whether the ending pattern should be suffixed by an end-of-line character.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a new string tag, as a <span class="type">GtkTextTag</span>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2567313"></a><h2>Properties</h2>
+<div class="refsect2" lang="en">
+<a name="id2567319"></a><h3>
+<a name="GtkSourceTag--id"></a>The "<tt class="literal">id</tt>" property</h3>
+<pre class="programlisting">  "id"                   <a
+href="../gobject/gobject-Standard-Parameter-and-Value-Types.html#gchararray"
+>gchararray</a>            : Read / Write / Construct Only</pre>
+<p>ID used to refer to the source tag.</p>
+<p>Default value: NULL</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2567354"></a><h3>
+<a name="GtkSourceTag--tag-style"></a>The "<tt class="literal">tag-style</tt>" property</h3>
+<pre class="programlisting">  "tag-style"            <a href="gtksourceview-GtkSourceTagStyle.html#GtkSourceTagStyle">GtkSourceTagStyle</a>     : Read / Write</pre>
+<p>The style associated to the source tag.</p>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="GtkSourceStyleScheme.html"><b>&lt;&lt;&#160;GtkSourceStyleScheme</b></a></td>
+<td align="right"><a accesskey="n" href="GtkSourceTagTable.html"><b>GtkSourceTagTable&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

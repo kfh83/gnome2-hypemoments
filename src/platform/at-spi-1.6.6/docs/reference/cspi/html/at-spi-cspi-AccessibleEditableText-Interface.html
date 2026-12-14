@@ -1,0 +1,456 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>AccessibleEditableText Interface</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="AT-SPI C Bindings Reference Manual">
+<link rel="up" href="spi-component.html" title="Subinterface Methods">
+<link rel="prev" href="at-spi-cspi-AccessibleComponent-Interface.html" title="AccessibleComponent Interface">
+<link rel="next" href="at-spi-cspi-AccessibleHypertext-Interface.html" title="AccessibleHypertext Interface">
+<meta name="generator" content="GTK-Doc V1.4 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="spi-main.html" title="SPI Main Event Loop and Registry">
+<link rel="chapter" href="spi-application.html" title="AccessibleApplication Methods">
+<link rel="chapter" href="spi-accessible.html" title="Basic Accessible Object Methods and Interface Query">
+<link rel="chapter" href="spi-component.html" title="Subinterface Methods">
+<link rel="chapter" href="ch05.html" title="Auxiliary Types">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="at-spi-cspi-AccessibleComponent-Interface.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="spi-component.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">AT-SPI C Bindings Reference Manual</th>
+<td><a accesskey="n" href="at-spi-cspi-AccessibleHypertext-Interface.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="at-spi-cspi-AccessibleEditableText-Interface"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">AccessibleEditableText Interface</span></h2>
+<p>AccessibleEditableText Interface &#8212; </p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+void        <a href="at-spi-cspi-AccessibleEditableText-Interface.html#AccessibleEditableText-ref">AccessibleEditableText_ref</a>      (AccessibleEditableText *obj);
+void        <a href="at-spi-cspi-AccessibleEditableText-Interface.html#AccessibleEditableText-unref">AccessibleEditableText_unref</a>    (AccessibleEditableText *obj);
+SPIBoolean  <a href="at-spi-cspi-AccessibleEditableText-Interface.html#AccessibleEditableText-copyText">AccessibleEditableText_copyText</a> (AccessibleText *obj,
+                                             long int startPos,
+                                             long int endPos);
+SPIBoolean  <a href="at-spi-cspi-AccessibleEditableText-Interface.html#AccessibleEditableText-deleteText">AccessibleEditableText_deleteText</a>
+                                            (AccessibleEditableText *obj,
+                                             long int startPos,
+                                             long int endPos);
+SPIBoolean  <a href="at-spi-cspi-AccessibleEditableText-Interface.html#AccessibleEditableText-insertText">AccessibleEditableText_insertText</a>
+                                            (AccessibleEditableText *obj,
+                                             long int position,
+                                             const char *text,
+                                             long int length);
+SPIBoolean  <a href="at-spi-cspi-AccessibleEditableText-Interface.html#AccessibleEditableText-cutText">AccessibleEditableText_cutText</a>  (AccessibleEditableText *obj,
+                                             long int startPos,
+                                             long int endPos);
+SPIBoolean  <a href="at-spi-cspi-AccessibleEditableText-Interface.html#AccessibleEditableText-pasteText">AccessibleEditableText_pasteText</a>
+                                            (AccessibleEditableText *obj,
+                                             long int position);
+SPIBoolean  <a href="at-spi-cspi-AccessibleEditableText-Interface.html#AccessibleEditableText-setTextContents">AccessibleEditableText_setTextContents</a>
+                                            (AccessibleEditableText *obj,
+                                             const char *newContents);
+SPIBoolean  <a href="at-spi-cspi-AccessibleEditableText-Interface.html#AccessibleEditableText-setAttributes">AccessibleEditableText_setAttributes</a>
+                                            (AccessibleEditableText *obj,
+                                             const char *attributes,
+                                             long int startOffset,
+                                             long int endOffset);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2556250"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2556260"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2556266"></a><h3>
+<a name="AccessibleEditableText-ref"></a>AccessibleEditableText_ref ()</h3>
+<a class="indexterm" name="id2556277"></a><pre class="programlisting">void        AccessibleEditableText_ref      (AccessibleEditableText *obj);</pre>
+<p>
+Increment the reference count for an <span class="type">AccessibleEditableText</span> object.
+      Since AccessibleEditableText is derived from AccessibleText,
+      this is the same as <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleText-ref"><code class="function">AccessibleText_ref()</code></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleEditableText</span> object on which to operate.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2556359"></a><h3>
+<a name="AccessibleEditableText-unref"></a>AccessibleEditableText_unref ()</h3>
+<a class="indexterm" name="id2556371"></a><pre class="programlisting">void        AccessibleEditableText_unref    (AccessibleEditableText *obj);</pre>
+<p>
+Decrement the reference count for an <span class="type">AccessibleEdiitableText</span> object.
+      Since AccessibleEditableText is derived from AccessibleText,
+      this is the same as <a href="at-spi-cspi-AccessibleText-Interface.html#AccessibleText-unref"><code class="function">AccessibleText_unref()</code></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleEditableText</span> object on which to operate.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2556455"></a><h3>
+<a name="AccessibleEditableText-copyText"></a>AccessibleEditableText_copyText ()</h3>
+<a class="indexterm" name="id2556466"></a><pre class="programlisting">SPIBoolean  AccessibleEditableText_copyText (AccessibleText *obj,
+                                             long int startPos,
+                                             long int endPos);</pre>
+<p>
+Copy text from an <span class="type">AccessibleEditableText</span> object into the clipboard.
+</p>
+<p>
+<em class="parameter"><code>see</code></em>: AccessibleEditableText_pasteText</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleEditableText</span> object to modify.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>startPos</code></em>&#160;:</span></td>
+<td> an integer indicating the starting character offset
+      of the text to copy.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>endPos</code></em>&#160;:</span></td>
+<td> an integer indicating the offset of the first character
+      past the end of the text section to be copied.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <span class="type">TRUE</span> if the operation was successful, otherwise <span class="type">FALSE</span>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2556616"></a><h3>
+<a name="AccessibleEditableText-deleteText"></a>AccessibleEditableText_deleteText ()</h3>
+<a class="indexterm" name="id2556627"></a><pre class="programlisting">SPIBoolean  AccessibleEditableText_deleteText
+                                            (AccessibleEditableText *obj,
+                                             long int startPos,
+                                             long int endPos);</pre>
+<p>
+Delete text from an <span class="type">AccessibleEditableText</span> object, without copying the
+      excised portion into the clipboard.
+</p>
+<p>
+<em class="parameter"><code>see</code></em>: AccessibleEditableText_cutText</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleEditableText</span> object to modify.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>startPos</code></em>&#160;:</span></td>
+<td> an integer indicating the starting character offset
+      of the text to delete.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>endPos</code></em>&#160;:</span></td>
+<td> an integer indicating the offset of the first character
+      past the end of the text section to be deleted.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <span class="type">TRUE</span> if the operation was successful, otherwise <span class="type">FALSE</span>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2556779"></a><h3>
+<a name="AccessibleEditableText-insertText"></a>AccessibleEditableText_insertText ()</h3>
+<a class="indexterm" name="id2556791"></a><pre class="programlisting">SPIBoolean  AccessibleEditableText_insertText
+                                            (AccessibleEditableText *obj,
+                                             long int position,
+                                             const char *text,
+                                             long int length);</pre>
+<p>
+Insert text into an <span class="type">AccessibleEditableText</span> object.
+As with all character offsets, the specified <em class="parameter"><code>position</code></em> may not be the
+      same as the resulting byte offset, since the text is in a
+      variable-width encoding.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleEditableText</span> object to modify.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>position</code></em>&#160;:</span></td>
+<td> an integer indicating the character offset at which to insert
+      the new text.  
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>text</code></em>&#160;:</span></td>
+<td> a char* pointer to the text to insert, in UTF-8 encoding.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>length</code></em>&#160;:</span></td>
+<td> (frankly I'm not sure this parameter should be here)
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <span class="type">TRUE</span> if the operation was successful, otherwise <span class="type">FALSE</span>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2556962"></a><h3>
+<a name="AccessibleEditableText-cutText"></a>AccessibleEditableText_cutText ()</h3>
+<a class="indexterm" name="id2556974"></a><pre class="programlisting">SPIBoolean  AccessibleEditableText_cutText  (AccessibleEditableText *obj,
+                                             long int startPos,
+                                             long int endPos);</pre>
+<p>
+Delete text from an <span class="type">AccessibleEditableText</span> object, copying the
+      excised portion into the clipboard.
+</p>
+<p>
+<em class="parameter"><code>see</code></em>: AccessibleEditableText_pasteText</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleEditableText</span> object to modify.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>startPos</code></em>&#160;:</span></td>
+<td> an integer indicating the starting character offset
+      of the text to cut.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>endPos</code></em>&#160;:</span></td>
+<td> an integer indicating the offset of the first character
+      past the end of the text section to be cut.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <span class="type">TRUE</span> if operation was successful, <span class="type">FALSE</span> otherwise.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2557125"></a><h3>
+<a name="AccessibleEditableText-pasteText"></a>AccessibleEditableText_pasteText ()</h3>
+<a class="indexterm" name="id2557136"></a><pre class="programlisting">SPIBoolean  AccessibleEditableText_pasteText
+                                            (AccessibleEditableText *obj,
+                                             long int position);</pre>
+<p>
+Insert text from the clipboard into an <span class="type">AccessibleEditableText</span> object.
+As with all character offsets, the specified <em class="parameter"><code>position</code></em> may not be the
+      same as the resulting byte offset, since the text is in a
+      variable-width encoding.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleEditableText</span> object to modify.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>position</code></em>&#160;:</span></td>
+<td> an integer indicating the character offset at which to insert
+      the new text.  
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <span class="type">TRUE</span> if the operation was successful, otherwise <span class="type">FALSE</span>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2557263"></a><h3>
+<a name="AccessibleEditableText-setTextContents"></a>AccessibleEditableText_setTextContents ()</h3>
+<a class="indexterm" name="id2557275"></a><pre class="programlisting">SPIBoolean  AccessibleEditableText_setTextContents
+                                            (AccessibleEditableText *obj,
+                                             const char *newContents);</pre>
+<p>
+Replace the entire text contents of an <span class="type">AccessibleEditableText</span> object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleEditableText</span> object to modify.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>newContents</code></em>&#160;:</span></td>
+<td> a character string, encoded in UTF-8, which is to
+     become the new text contents of the <span class="type">AccessibleEditableText</span> object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <span class="type">TRUE</span> if the operation was successful, otherwise <span class="type">FALSE</span>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2557403"></a><h3>
+<a name="AccessibleEditableText-setAttributes"></a>AccessibleEditableText_setAttributes ()</h3>
+<a class="indexterm" name="id2557415"></a><pre class="programlisting">SPIBoolean  AccessibleEditableText_setAttributes
+                                            (AccessibleEditableText *obj,
+                                             const char *attributes,
+                                             long int startOffset,
+                                             long int endOffset);</pre>
+<p>
+Set the attributes applied to a range of text from an <span class="type">AccessibleEditableText</span>
+         object, and the bounds of the range.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleEditableText</span> object to modify.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>attributes</code></em>&#160;:</span></td>
+<td> a character string indicating the attributes to apply to the range,
+       delimited by ':'.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>startOffset</code></em>&#160;:</span></td>
+<td> a <span class="type">long</span> indicating the start of the desired text range.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>endOffset</code></em>&#160;:</span></td>
+<td> a <span class="type">long</span> indicating the first character past the desired range.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <span class="type">TRUE</span> if the operation was successful, otherwise <span class="type">FALSE</span>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="at-spi-cspi-AccessibleComponent-Interface.html"><b>&lt;&lt;&#160;AccessibleComponent Interface</b></a></td>
+<td align="right"><a accesskey="n" href="at-spi-cspi-AccessibleHypertext-Interface.html"><b>AccessibleHypertext Interface&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

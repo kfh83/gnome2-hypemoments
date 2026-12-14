@@ -1,0 +1,4345 @@
+# Thai translation of gdm2.
+# Copyright (C) 2002, 2003, 2004, 2005 Free Software Foundation, Inc.
+# This file is distributed under the same license as the gdm2 package.
+# Ross Golder <ross@golder.org>, 2002.
+# Surichat Sumrit <nook@opentle.org>, 2003, 2004.
+# Supranee Thirawatthanasuk <supranee@opentle.org>, 2004.
+# Chanchai Junlouchai <taz@opentle.org>, 2004.
+# Theppitak Karoonboonyanan <thep@linux.thai.net>, 2004-2005.
+#
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gdm\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-11-04 07:08+0700\n"
+"PO-Revision-Date: 2005-11-04 07:54+0700\n"
+"Last-Translator: Theppitak Karoonboonyanan <thep@linux.thai.net>\n"
+"Language-Team: Thai <l10n@opentle.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;"
+
+#: ../config/CDE.desktop.in.h:1
+msgid "CDE"
+msgstr "CDE"
+
+#: ../config/CDE.desktop.in.h:2
+msgid "This session logs you into CDE"
+msgstr "วาระนี้จะนำคุณเข้าสู่ CDE"
+
+#: ../config/default.desktop.in.h:1
+msgid "Default System Session"
+msgstr "วาระระบบปริยาย"
+
+#: ../config/default.desktop.in.h:2
+msgid "This is the default system session"
+msgstr "นี่คือวาระปริยายของระบบ"
+
+#. DON\'T CHANGE THIS BY HAND! CHANGE THE SCRIPT THIS IS GENERATED
+#. ALWAYS ADD A CHANGELOG OR I WILL PERSONALLY KICK YOUR ASS!
+#: ../config/gettextfoo.h:3
+msgid ""
+"I cannot start the X server (your graphical interface).  It is likely that "
+"it is not set up correctly.  You will need to log in on a console and rerun "
+"the X configuration program.  Then restart GDM."
+msgstr ""
+"ไม่สามารถเริ่มทำงาน X server (ส่วนติดต่อแบบกราฟิกของคุณ) ได้  ดูเหมือนว่ายังไม่ได้ตั้งค่า X "
+"server อย่างถูกต้อง  คุณจะต้องเข้าระบบไปที่คอนโซลและเรียกโปรแกรมกำหนดค่า X ใหม่ "
+"จากนั้นให้เริ่มทำงานระบบ GDM ใหม่"
+
+#: ../config/gettextfoo.h:4
+msgid ""
+"Would you like me to try to run the X configuration program?  Note that you "
+"will need the root password for this."
+msgstr ""
+"คุณต้องการเรียกทำงานโปรแกรมการกำหนดค่า X หรือไม่ ?  คุณต้องใช้รหัสผ่านของ root ด้วย"
+
+#: ../config/gettextfoo.h:5
+msgid "Please type in the root (privileged user) password."
+msgstr "กรุณาพิมพ์รหัสผ่านของ root"
+
+#: ../config/gettextfoo.h:6
+msgid "I will now try to restart the X server again."
+msgstr "กำลังพยายามที่จะเริ่มทำงาน X server อีกครั้ง"
+
+#: ../config/gettextfoo.h:7
+msgid ""
+"I will disable this X server for now.  Restart GDM when it is configured "
+"correctly."
+msgstr ""
+"จะปิดการใช้งานของ X server ไปก่อน กรุณาเริ่มการทำงาน GDM ใหม่เมื่อตั้งค่า X server "
+"อย่างถูกต้องแล้ว"
+
+#: ../config/gettextfoo.h:8
+msgid ""
+"I cannot start the X server (your graphical interface).  It is likely that "
+"it is not set up correctly.  Would you like to view the X server output to "
+"diagnose the problem?"
+msgstr ""
+"ไม่สามารถเริ่มทำงาน X server (ส่วนติดต่อแบบกราฟิกของคุณ) ได้ ดูเหมือนว่า "
+"การตั้งค่าจะยังไม่ถูกต้อง คุณต้องการจะดูผลลัพธ์จาก X server เพื่อหาสาเหตุของปัญหาหรือไม่?"
+
+#: ../config/gettextfoo.h:9
+msgid "Would you like to view the detailed X server output as well?"
+msgstr "คุณต้องการดูรายละเอียดของผลลัพธ์จาก X server หรือไม่ ?"
+
+#: ../config/gettextfoo.h:10
+msgid ""
+"I cannot start the X server (your graphical interface).  It seems that the "
+"pointer device (your mouse) is not set up correctly.  Would you like to view "
+"the X server output to diagnose the problem?"
+msgstr ""
+"ไม่สามารถเริ่มทำงาน X server (ส่วนติดต่อแบบกราฟิกของคุณ) ได้  ดูเหมือนว่า อุปกรณ์ชี้ตำแหน่ง "
+"(เมาส์ของคุณ) ยังไม่ได้ตั้งค่าอย่างถูกต้อง  คุณต้องการจะดูผลลัพธ์จาก X server "
+"เพื่อหาสาเหตุของปัญหาหรือไม่?"
+
+#: ../config/gettextfoo.h:11 ../config/gettextfoo.h:12
+msgid ""
+"Would you like me to try to run the mouse configuration program?  Note that "
+"you will need the root password for this."
+msgstr ""
+"คุณต้องการที่จะเรียกทำงานโปรแกรมการกำหนดค่าเมาส์หรือไม่ ? คุณต้องใช้รหัสผ่านของ root ด้วย"
+
+#: ../config/gettextfoo.h:13
+msgid ""
+"This is the failsafe xterm session.  Windows now have focus only if you have "
+"your cursor above them.  To get out of this mode type 'exit' in the window "
+"in the upper left corner"
+msgstr ""
+"นี้คือวาระ failsafe ของ xterm  หน้าต่างจะถูกโฟกัสถ้าคุณเลื่อนเคอร์เซอร์เหนือหน้าต่างนั้น "
+"เพื่อที่จะออกจากโหมดนี้ ให้พิมพ์ 'exit' ที่มุมบนซ้ายของหน้าต่าง"
+
+#: ../config/gettextfoo.h:14
+msgid ""
+"I could not start your session and so I have started the failsafe xterm "
+"session.  Windows now have focus only if you have your cursor above them.  "
+"To get out of this mode type 'exit' in the window in the upper left corner"
+msgstr ""
+"ไม่สามารถเปิดวาระของคุณ จึงได้เปิดวาระ failsafe ของ xterm แทน "
+"หน้าต่างจะถูกโฟกัสถ้าคุณเลื่อนเคอร์เซอร์มาวางเหนือหน้าต่าง เพื่อที่จะออกจากโหมดนี้ ให้พิมพ์ 'exit' "
+"ที่มุมบนซ้ายของหน้าต่าง"
+
+#: ../config/gnome.desktop.in.h:1
+msgid "GNOME"
+msgstr "GNOME"
+
+#: ../config/gnome.desktop.in.h:2
+msgid "This session logs you into GNOME"
+msgstr "วาระนี้จะนำคุณเข้าสู่ GNOME"
+
+#: ../daemon/auth.c:66
+#, c-format
+msgid "%s: Could not write new authorization entry: %s"
+msgstr "%s: ไม่สามารถเขียนรายการการอนุญาตใหม่: %s"
+
+#: ../daemon/auth.c:69
+#, c-format
+msgid "%s: Could not write new authorization entry.  Possibly out of diskspace"
+msgstr "%s: ไม่สามารถเขียนรายการการอนุญาตใหม่ เนื้อที่ดิสก์อาจไม่เพียงพอ"
+
+#: ../daemon/auth.c:74
+#, c-format
+msgid ""
+"GDM could not write a new authorization entry to disk.  Possibly out of "
+"diskspace.%s%s"
+msgstr "GDM ไม่สามารถเขียนรายการการอนุญาตใหม่ลงในดิสก์ได้ เนื้อที่ดิสก์อาจไม่เพียงพอ %s%s"
+
+#: ../daemon/auth.c:204
+#, c-format
+msgid "%s: Could not make new cookie file in %s"
+msgstr "%s: ไม่สามารถสร้างแฟ้มคุกกี้ใหม่ใน %s"
+
+#: ../daemon/auth.c:228 ../daemon/auth.c:245 ../daemon/auth.c:879
+#, c-format
+msgid "%s: Cannot safely open %s"
+msgstr "%s: ไม่สามารถเปิด %s ได้อย่างปลอดภัย"
+
+#. Really no need to clean up here - this process is a goner anyway
+#: ../daemon/auth.c:677 ../daemon/auth.c:717
+#, c-format
+msgid "%s: Could not open cookie file %s"
+msgstr "%s: ไม่สามารถเปิดแฟ้มคุกกี้ %s"
+
+#: ../daemon/auth.c:698
+#, c-format
+msgid "%s: Could not lock cookie file %s"
+msgstr "%s: ไม่สามารถล็อคแฟ้มคุกกี้ %s"
+
+#: ../daemon/auth.c:748 ../daemon/auth.c:770
+#, c-format
+msgid "%s: Could not write cookie"
+msgstr "%s: ไม่สามารถเขียนคุกกี้ได้"
+
+#: ../daemon/auth.c:855
+#, c-format
+msgid "%s: Ignoring suspiciously looking cookie file %s"
+msgstr "%s: กำลังข้ามแฟ้มคุกกี้ที่ดูน่าสงสัย %s"
+
+#: ../daemon/auth.c:898 ../daemon/gdm.c:2124 ../daemon/gdm.c:2480
+#, c-format
+msgid "Can't write to %s: %s"
+msgstr "ไม่สามารถเขียนไปยัง %s: %s"
+
+#. This means we have no clue what's happening,
+#. * it's not X server crashing as we would have
+#. * cought that elsewhere.  Things are just
+#. * not working out, so tell the user.
+#. * However this may have been caused by a malicious local user
+#. * zapping the display repeatedly, that shouldn't cause gdm
+#. * to stop working completely so just wait for 2 minutes,
+#. * that should give people ample time to stop gdm if needed,
+#. * or just wait for the stupid malicious user to get bored
+#. * and go away
+#: ../daemon/display.c:111
+#, c-format
+msgid ""
+"The display server has been shut down about 6 times in the last 90 seconds. "
+"It is likely that something bad is going on.  Waiting for 2 minutes before "
+"trying again on display %s."
+msgstr ""
+"ดิสเพลย์เซิร์ฟเวอร์มีการปิดประมาณ 6 ครั้งภายใน 90 วินาทีที่ผ่านมา ดูเหมือนว่ามีสิ่งผิดปกติเกิดขึ้น "
+"ระบบจะรออีก 2 นาที ก่อนจะลองใหม่อีกครั้งบนดิสเพลย์ %s"
+
+#: ../daemon/display.c:257
+#, c-format
+msgid "%s: Cannot create pipe"
+msgstr "%s: ไม่สามารถสร้างไปป์ได้"
+
+#: ../daemon/display.c:333
+#, c-format
+msgid "%s: Failed forking GDM slave process for %s"
+msgstr "%s: สร้างโพรเซส slave ของ GDM สำหรับ %s ไม่สำเร็จ"
+
+#: ../daemon/errorgui.c:356
+#, c-format
+msgid "%s not a regular file!\n"
+msgstr "%s ไม่ใช่แฟ้มปกติ\n"
+
+#: ../daemon/errorgui.c:373
+msgid ""
+"\n"
+"... File too long to display ...\n"
+msgstr ""
+"\n"
+"... แฟ้มยาวเกินกว่าจะแสดงผลได้ ...\n"
+
+#: ../daemon/errorgui.c:382
+#, c-format
+msgid "%s could not be opened"
+msgstr "%s ไม่สามารถเปิดได้"
+
+#: ../daemon/errorgui.c:494 ../daemon/errorgui.c:635 ../daemon/errorgui.c:743
+#: ../daemon/errorgui.c:861
+#, c-format
+msgid "%s: Cannot fork to display error/info box"
+msgstr "%s: ไม่สามารถ fork เพื่อแสดงกล่องความผิดพลาด/ข่าวสาร"
+
+#: ../daemon/filecheck.c:64
+#, c-format
+msgid "%s: Directory %s does not exist."
+msgstr "%s: ไม่มีไดเรกทอรี %s อยู่"
+
+#: ../daemon/filecheck.c:76 ../daemon/filecheck.c:118
+#: ../daemon/filecheck.c:180
+#, c-format
+msgid "%s: %s is not owned by uid %d."
+msgstr "%s: %s ไม่ได้เป็นเจ้าของโดย uid %d"
+
+#: ../daemon/filecheck.c:82 ../daemon/filecheck.c:125
+#, c-format
+msgid "%s: %s is writable by group."
+msgstr "%s: %s สามารถเขียนได้โดยผู้ใช้ในกลุ่ม"
+
+#: ../daemon/filecheck.c:88
+#, c-format
+msgid "%s: %s is writable by other."
+msgstr "%s: %s สามารถเขียนได้โดยผู้ใช้อื่น"
+
+#: ../daemon/filecheck.c:103 ../daemon/filecheck.c:168
+#, c-format
+msgid "%s: %s does not exist but must exist."
+msgstr "%s: %s ไม่มีอยู่ ซึ่งควรต้องมี"
+
+#: ../daemon/filecheck.c:111 ../daemon/filecheck.c:174
+#, c-format
+msgid "%s: %s is not a regular file."
+msgstr "%s: %s ไม่ใช่แฟ้มปกติ"
+
+#: ../daemon/filecheck.c:132
+#, c-format
+msgid "%s: %s is writable by group/other."
+msgstr "%s: %s สามารถเขียนได้โดยผู้ใช้ในกลุ่ม/ผู้ใช้อื่น"
+
+#: ../daemon/filecheck.c:139 ../daemon/filecheck.c:192
+#, c-format
+msgid "%s: %s is bigger than sysadmin specified maximum file size."
+msgstr "%s: %s ขนาดใหญ่เกินกว่าขนาดแฟ้มใหญ่สุดที่ผู้ดูแลระบบกำหนด"
+
+#: ../daemon/gdm-net.c:271
+#, c-format
+msgid "%s: Could not make socket"
+msgstr "%s: ไม่สามารถสร้างซ็อกเก็ตได้"
+
+#: ../daemon/gdm-net.c:302
+#, c-format
+msgid "%s: Could not bind socket"
+msgstr "%s: ไม่สามารถไบนด์ซ็อกเก็ตได้"
+
+#: ../daemon/gdm-net.c:388
+#, c-format
+msgid "%s: Could not make FIFO"
+msgstr "%s: ไม่สามารถสร้าง FIFO ได้"
+
+#: ../daemon/gdm-net.c:396
+#, c-format
+msgid "%s: Could not open FIFO"
+msgstr "%s: ไม่สามารถเปิด FIFO ได้"
+
+#: ../daemon/gdm.c:308
+#, c-format
+msgid ""
+"Server Authorization directory (daemon/ServAuthDir) is set to %s but this "
+"does not exist. Please correct GDM configuration and restart GDM."
+msgstr ""
+"ไดเรกทอรีการอนุญาตสิทธิ์เซิร์ฟเวอร์ (daemon/ServAuthDir) กำหนดเป็น %s แต่ไม่มีอยู่ "
+"กรุณาแก้ไขการกำหนดค่าของ GDM และเริ่มการทำงาน GDM ใหม่"
+
+#: ../daemon/gdm.c:316
+#, c-format
+msgid "%s: Authdir %s does not exist. Aborting."
+msgstr "ไม่มี %s: Authdir %s อยู่ ขอยกเลิก"
+
+#: ../daemon/gdm.c:321
+#, c-format
+msgid ""
+"Server Authorization directory (daemon/ServAuthDir) is set to %s but this is "
+"not a directory. Please correct GDM configuration and restart GDM."
+msgstr ""
+"ไดเรกทอรีการอนุญาตสิทธิ์เซิร์ฟเวอร์ (daemon/ServAuthDir) กำหนดเป็น %s "
+"แต่ไม่ได้เป็นไดเรกทอรี กรุณาแก้ไขการกำหนดค่าของ GDM และเริ่มการทำงาน GDM ใหม่"
+
+#: ../daemon/gdm.c:329
+#, c-format
+msgid "%s: Authdir %s is not a directory. Aborting."
+msgstr "%s: Authdir %s ไม่ใช่ไดเรกทอรี ขอยกเลิก"
+
+#: ../daemon/gdm.c:342
+#, c-format
+msgid ""
+"%s: Logdir %s does not exist or isn't a directory.  Using ServAuthDir %s."
+msgstr "%s: Logdir %s ไม่มีอยู่จริงหรือไม่ใช่ไดเรกทอรี  จะใช้  ServAuthDir %s"
+
+#: ../daemon/gdm.c:378
+#, c-format
+msgid "%s: No GDM configuration file: %s. Using defaults."
+msgstr "%s: ไม่พบแฟ้มการกำหนดค่าของ GDM: %s กำลังใช้ค่าปริยาย"
+
+#: ../daemon/gdm.c:460
+#, c-format
+msgid "%s: BaseXsession empty; using %s/gdm/Xsession"
+msgstr "%s: BaseXsession ว่างเปล่า กำลังจะใช้ %s/gdm/Xsession"
+
+#: ../daemon/gdm.c:514
+#, c-format
+msgid "%s: Standard X server not found; trying alternatives"
+msgstr "%s: ไม่พบ X server มาตรฐาน กำลังลองใช้ทางเลือกอื่น"
+
+#: ../daemon/gdm.c:556
+#, c-format
+msgid "%s: XDMCP was enabled while there is no XDMCP support; turning it off"
+msgstr "%s: มีการเปิด XDMCP ในขณะที่ระบบไม่สนับสนุน XDMCP กำลังจะปิดการใช้งาน"
+
+#: ../daemon/gdm.c:569
+#, c-format
+msgid "%s: Root cannot be logged in automatically, turning off automatic login"
+msgstr "%s: ผู้ดูแลระบบไม่สามารถเข้าระบบโดยอัตโนมัติ กำลังปิดการเข้าระบบอัตโนมัติ"
+
+#: ../daemon/gdm.c:582
+#, c-format
+msgid "%s: Root cannot be logged in automatically, turning off timed login"
+msgstr "%s: ผู้ดูแลระบบไม่สามารถเข้าระบบโดยอัตโนมัติ กำลังปิดการตั้งเวลาเข้าระบบ"
+
+#: ../daemon/gdm.c:588
+#, c-format
+msgid "%s: TimedLoginDelay is less than 5, defaulting to 5."
+msgstr "%s: เวลาที่หน่วงก่อนการเข้าระบบน้อยกว่า 5 ดังนั้นระบบจะใช้ค่า 5"
+
+#: ../daemon/gdm.c:598
+#, c-format
+msgid "%s: No greeter specified."
+msgstr "%s: ไม่ได้ระบุหน้าต่างต้อนรับ"
+
+#: ../daemon/gdm.c:601
+#, c-format
+msgid "%s: No remote greeter specified."
+msgstr "%s: ไม่ได้ระบุหน้าต่างต้อนรับสำหรับเครื่องอื่น"
+
+#: ../daemon/gdm.c:605
+#, c-format
+msgid "%s: No sessions directory specified."
+msgstr "%s: ไม่มีการระบุไดเรกทอรีของวาระ"
+
+#: ../daemon/gdm.c:630
+#, c-format
+msgid "%s: Empty server command; using standard command."
+msgstr "%s: คำสั่งของเซิร์ฟเวอร์ว่างเปล่า กำลังจะใช้คำสั่งมาตรฐาน"
+
+#: ../daemon/gdm.c:673
+#, c-format
+msgid "%s: Display number %d in use!  Defaulting to %d"
+msgstr "%s: ดิสเพลย์หมายเลข %d กำลังใช้งาน ระบบจะใช้ %d"
+
+#: ../daemon/gdm.c:692
+#, c-format
+msgid "%s: Invalid server line in config file. Ignoring!"
+msgstr "%s: บรรทัดของเซิร์ฟเวอร์ในแฟ้มกำหนดค่าไม่ถูกต้อง ไม่สนใจ"
+
+#: ../daemon/gdm.c:704 ../daemon/gdm.c:744
+#, c-format
+msgid "%s: XDMCP disabled and no static servers defined. Aborting!"
+msgstr "%s: XDMCP ถูกปิดการใช้งาน และไม่มีการกำหนดเซิร์ฟเวอร์ในเครื่องนี้ ขอยกเลิก!"
+
+#. start
+#. server uid
+#: ../daemon/gdm.c:722
+#, c-format
+msgid ""
+"%s: XDMCP disabled and no static servers defined. Adding %s on :%d to allow "
+"configuration!"
+msgstr ""
+"%s: XDMCP ถูกปิดการใช้งาน และไม่มีการกำหนดเซิร์ฟเวอร์ในเครื่องนี้ กำลังเพิ่ม %s ที่ :%d "
+"เพื่อให้ตั้งค่าได้!"
+
+#: ../daemon/gdm.c:737
+msgid ""
+"XDMCP is disabled and GDM cannot find any static server to start.  "
+"Aborting!  Please correct the configuration and restart GDM."
+msgstr ""
+"XDMCP ถูกปิดการใช้งานและ GDM ไม่สามารถค้นหาเซิร์ฟเวอร์ในเครื่องนี้เพื่อเริ่มทำงานได้ ดังนั้น "
+"ขอยกเลิกการทำงาน  กรุณาแก้ไขการกำหนดค่าให้ถูกต้องและเริ่มการทำงาน GDM ใหม่"
+
+#: ../daemon/gdm.c:761
+#, c-format
+msgid ""
+"The GDM user '%s' does not exist. Please correct GDM configuration and "
+"restart GDM."
+msgstr ""
+"ไม่มีบัญชีผู้ใช้ '%s' สำหรับ GDM อยู่ กรุณาแก้ไขการกำหนดค่า GDM ให้ถูกต้อง และเริ่มการทำงาน "
+"GDM ใหม่"
+
+#: ../daemon/gdm.c:768
+#, c-format
+msgid "%s: Can't find the GDM user '%s'. Aborting!"
+msgstr "%s: ไม่พบบัญชีผู้ใช้ '%s' สำหรับ GDM  ขอยกเลิก!"
+
+#: ../daemon/gdm.c:775
+msgid ""
+"The GDM user is set to be root, but this is not allowed since it can pose a "
+"security risk.  Please correct GDM configuration and restart GDM."
+msgstr ""
+"บัญชีผู้ใช้สำหรับ GDM ถูกกำหนดให้เป็น root แต่ไม่อนุญาตวิธีการนี้ เนื่องจากเสี่ยงต่อความปลอดภัย  "
+"กรุณาแก้ไขการกำหนดค่าของ GDM ให้ถูกต้องและเริ่มการทำงาน GDM ใหม่"
+
+#: ../daemon/gdm.c:783
+#, c-format
+msgid "%s: The GDM user should not be root. Aborting!"
+msgstr "%s: บัญชีผู้ใช้สำหรับ GDM ไม่ควรเป็น root ขอยกเลิก!"
+
+#: ../daemon/gdm.c:790
+#, c-format
+msgid ""
+"The GDM group '%s' does not exist. Please correct GDM configuration and "
+"restart GDM."
+msgstr ""
+"ไม่มีบัญชีผู้ใช้ '%s' สำหรับ GDM อยู่ กรุณาแก้ไขการกำหนดค่าของ GDM ให้ถูกต้อง และเริ่มการทำงาน "
+"GDM ใหม่"
+
+#: ../daemon/gdm.c:797
+#, c-format
+msgid "%s: Can't find the GDM group '%s'. Aborting!"
+msgstr "%s: ไม่สามารถหากลุ่ม '%s' ของ GDM  ขอยกเลิก!"
+
+#: ../daemon/gdm.c:804
+msgid ""
+"The GDM group is set to be root, but this is not allowed since it can pose a "
+"security risk. Please correct GDM configuration and restart GDM."
+msgstr ""
+"กลุ่มของ GDM ถูกกำหนดให้เป็น root แต่ไม่อนุญาตวิธีการนี้ เนื่องจากเสี่ยงต่อความปลอดภัย  "
+"กรุณาแก้ไขการกำหนดค่าของ GDM ให้ถูกต้องและเริ่มการทำงาน GDM ใหม่"
+
+#: ../daemon/gdm.c:812
+#, c-format
+msgid "%s: The GDM group should not be root. Aborting!"
+msgstr "%s: กลุ่มของ GDM ไม่ควรเป็น root  ขอยกเลิก!"
+
+#: ../daemon/gdm.c:827
+#, c-format
+msgid "%s: Greeter not found or can't be executed by the GDM user"
+msgstr "%s: ไม่พบหน้าต่างต้อนรับ หรือไม่สามารถดำเนินการได้โดยบัญชีผู้ใช้ของ GDM"
+
+#: ../daemon/gdm.c:834
+#, c-format
+msgid "%s: Remote greeter not found or can't be executed by the GDM user"
+msgstr "%s: ไม่พบโปรแกรมหน้าต่างต้อนรับสำหรับเครื่องอื่น หรืออาจมีแต่ GDM ไม่มีสิทธิ์ดำเนินการ"
+
+#: ../daemon/gdm.c:845
+#, c-format
+msgid "%s: Chooser not found or it can't be executed by the GDM user"
+msgstr "%s: ไม่พบ Chooser หรือไม่สามารถดำเนินการได้โดยบัญชีผู้ใช้ของ GDM"
+
+#: ../daemon/gdm.c:854
+msgid "No daemon/ServAuthDir specified in the GDM configuration file"
+msgstr "ไม่มีการระบุ daemon/ServAuthDir ในแฟ้มการกำหนดค่าของ GDM"
+
+#: ../daemon/gdm.c:856
+#, c-format
+msgid "%s: No daemon/ServAuthDir specified."
+msgstr "%s: ไม่มีการระบุ daemon/ServAuthDir"
+
+#: ../daemon/gdm.c:880
+#, c-format
+msgid ""
+"Server Authorization directory (daemon/ServAuthDir) is set to %s but is not "
+"owned by user %s and group %s. Please correct the ownership or GDM "
+"configuration and restart GDM."
+msgstr ""
+"ไดเรกทอรีการอนุญาตสิทธิเซิร์ฟเวอร์ (daemon/ServAuthDir) กำหนดเป็น %s แต่ไม่ได้เป็นของผู้ใช้ "
+"%s และกลุ่ม %s กรุณาแก้ไขความเป็นเจ้าของ หรือแก้ไขการกำหนดค่าของ GDM "
+"ให้ถูกต้องและเริ่มการทำงาน GDM ใหม่"
+
+#: ../daemon/gdm.c:890
+#, c-format
+msgid "%s: Authdir %s is not owned by user %s, group %s. Aborting."
+msgstr "%s: AuthDir %s ไม่ใช่เจ้าของโดยผู้ใช้ %s กลุ่ม %s ขอยกเลิก"
+
+#: ../daemon/gdm.c:896
+#, c-format
+msgid ""
+"Server Authorization directory (daemon/ServAuthDir) is set to %s but has the "
+"wrong permissions: it should have permissions of %o. Please correct the "
+"permissions or the GDM configuration and restart GDM."
+msgstr ""
+"ไดเรกทอรีการอนุญาตสิทธิ์เซิร์ฟเวอร์ (daemon/ServAuthDir) กำหนดเป็น %s "
+"แต่การกำหนดสิทธิ์ไม่ถูกต้อง โดยควรมีค่าเป็น %o  กรุณาแก้ไขการกำหนดสิทธิ์ "
+"หรือแก้ไขการกำหนดค่าของ GDM ให้ถูกต้องและเริ่มการทำงาน GDM ใหม่"
+
+#: ../daemon/gdm.c:907
+#, c-format
+msgid "%s: Authdir %s has wrong permissions %o. Should be %o. Aborting."
+msgstr "%s: Authdir %s มีสิทธิ์อนุญาตไม่ถูกต้อง %o ควรเป็น %o ขอยกเลิก"
+
+#. FIXME: how to handle this?
+#: ../daemon/gdm.c:963 ../daemon/gdm.c:971 ../daemon/gdm.c:2255
+#: ../daemon/gdm.c:2263
+#, c-format
+msgid "Cannot write PID file %s: possibly out of diskspace.  Error: %s\n"
+msgstr "ไม่สามารถเขียนแฟ้ม PID %s: เป็นไปได้ว่าพื้นที่ในดิสก์ไม่พอ ข้อผิดพลาด: %s\n"
+
+#: ../daemon/gdm.c:965 ../daemon/gdm.c:973 ../daemon/gdm.c:2257
+#: ../daemon/gdm.c:2265
+#, c-format
+msgid "Cannot write PID file %s: possibly out of diskspace.  Error: %s"
+msgstr "ไม่สามารถเขียนแฟ้ม PID %s: เป็นไปได้ว่าพื้นที่ดิสก์ไม่พอ  ข้อผิดพลาด: %s"
+
+#: ../daemon/gdm.c:983
+#, c-format
+msgid "%s: fork() failed!"
+msgstr "%s: fork() ล้มเหลว"
+
+#. should never happen
+#: ../daemon/gdm.c:986 ../daemon/slave.c:3642
+#, c-format
+msgid "%s: setsid() failed: %s!"
+msgstr "%s: setsid() ล้มเหลว: %s"
+
+#: ../daemon/gdm.c:1173
+#, c-format
+msgid "%s: Trying failsafe X server %s"
+msgstr "%s: จะลอง X server แบบ failsafe %s"
+
+#: ../daemon/gdm.c:1191
+#, c-format
+msgid "%s: Running the XKeepsCrashing script"
+msgstr "%s: กำลังเรียกทำงานสคริปต์ XKeepsCrashing"
+
+#: ../daemon/gdm.c:1311
+msgid ""
+"The X server (your graphical interface) cannot be started.  It is likely "
+"that it is not set up correctly.  You will need to log in on a console and "
+"rerun the X configuration application, then restart GDM."
+msgstr ""
+"ไม่สามารถเริ่มทำงาน X server (ส่วนติดต่อแบบกราฟิกของคุณ) ได้  ดูเหมือนว่ายังไม่ได้ตั้งค่า X "
+"server อย่างถูกต้อง  คุณจะต้องเข้าระบบไปที่คอนโซลและเรียกโปรแกรมกำหนดค่า X ใหม่ "
+"จากนั้นให้เริ่มการทำงาน GDM ใหม่"
+
+#. else {
+#. * At this point .... screw the user, we don't know how to
+#. * talk to him.  He's on some 'l33t system anyway, so syslog
+#. * reading will do him good
+#. * }
+#: ../daemon/gdm.c:1323
+#, c-format
+msgid ""
+"Failed to start X server several times in a short time period; disabling "
+"display %s"
+msgstr ""
+"การเริ่มต้นทำงาน X server ล้มเหลวหลายครั้งในช่วงเวลาอันสั้น กำลังปิดการใช้งานดิสเพลย์ %s"
+
+#: ../daemon/gdm.c:1331 ../daemon/gdm.c:3050
+msgid "Master suspending..."
+msgstr "มาสเตอร์กำลังหยุดทำงานชั่วคราว..."
+
+#: ../daemon/gdm.c:1385
+#, c-format
+msgid "System is rebooting, please wait ..."
+msgstr "ระบบกำลังเริ่มระบบใหม่ กรุณารอสักครู่ ..."
+
+#: ../daemon/gdm.c:1387
+#, c-format
+msgid "System is shutting down, please wait ..."
+msgstr "ระบบกำลังปิด กรุณารอสักครู่ ..."
+
+#: ../daemon/gdm.c:1398
+msgid "Master halting..."
+msgstr "มาสเตอร์กำลังปิดระบบ..."
+
+#: ../daemon/gdm.c:1411
+#, c-format
+msgid "%s: Halt failed: %s"
+msgstr "%s: การปิดระบบล้มเหลว: %s"
+
+#: ../daemon/gdm.c:1420
+msgid "Master rebooting..."
+msgstr "มาสเตอร์กำลังเริ่มระบบใหม่..."
+
+#: ../daemon/gdm.c:1433
+#, c-format
+msgid "%s: Reboot failed: %s"
+msgstr "%s: การเริ่มระบบใหม่ล้มเหลว: %s"
+
+#: ../daemon/gdm.c:1534
+#, c-format
+msgid "Reboot or Halt request when there is no system menu from display %s"
+msgstr "มีการร้องขอให้เริ่มระบบใหม่ หรือปิดระบบ ขณะที่ไม่มีเมนูระบบ จากดิสเพลย์ %s"
+
+#: ../daemon/gdm.c:1543
+#, c-format
+msgid "Restart, Reboot or Halt request from a non-static display %s"
+msgstr "เริ่ม gdm ใหม่, บูตเครื่องใหม่ หรือปิดระบบจากเครื่องอื่น %s"
+
+#. Bury this display for good
+#: ../daemon/gdm.c:1609
+#, c-format
+msgid "%s: Aborting display %s"
+msgstr "%s: กำลังยกเลิกดิสเพลย์ %s"
+
+#: ../daemon/gdm.c:1760
+msgid "GDM restarting ..."
+msgstr "GDM กำลังเริ่มการทำงานของเครื่องใหม่..."
+
+#: ../daemon/gdm.c:1764
+msgid "Failed to restart self"
+msgstr "การเริ่มทำงานของเครื่องใหม่ด้วยตัวเองล้มเหลว"
+
+#. FIXME: note that this could mean out of memory
+#: ../daemon/gdm.c:1838
+msgid "main daemon: Got SIGABRT. Something went very wrong. Going down!"
+msgstr "ดีมอนหลัก: ได้รับสัญญาณ SIGABRT อาจมีความผิดพลาดร้ายแรงเกิดขึ้น จะปิดโปรแกรมเดี๋ยวนี้!"
+
+#: ../daemon/gdm.c:1996
+msgid "Do not fork into the background"
+msgstr "ไม่ควร fork ไปเป็นพื้นหลัง"
+
+#: ../daemon/gdm.c:1998
+msgid "No console (static) servers to be run"
+msgstr "ไม่มีคอนโซล (ในเครื่องนี้) ที่จะทำงาน"
+
+#: ../daemon/gdm.c:2000 ../gui/gdmsetup.c:4595
+msgid "Alternative configuration file"
+msgstr "แฟ้มการกำหนดค่าแฟ้มอื่น"
+
+#: ../daemon/gdm.c:2000 ../gui/gdmsetup.c:4595
+msgid "CONFIGFILE"
+msgstr "CONFIGFILE"
+
+#: ../daemon/gdm.c:2002
+msgid "Preserve LD_* variables"
+msgstr "สงวนตัวแปร LD_*"
+
+#: ../daemon/gdm.c:2004
+msgid "Print GDM version"
+msgstr "พิมพ์รุ่น GDM"
+
+#: ../daemon/gdm.c:2006
+msgid "Start the first X server but then halt until we get a GO in the fifo"
+msgstr "เปิด X server ตัวแรก แต่หยุดรอไว้ จนกว่าจะมีข้อความ GO ใน fifo"
+
+#: ../daemon/gdm.c:2113 ../daemon/gdm.c:2449
+#, c-format
+msgid "Can't open %s for writing"
+msgstr "ไม่สามารถเปิด %s สำหรับเขียนได้"
+
+#: ../daemon/gdm.c:2170 ../gui/gdmchooser.c:2021
+#, c-format
+msgid ""
+"Error on option %s: %s.\n"
+"Run '%s --help' to see a full list of available command line options.\n"
+msgstr ""
+"เกิดความผิดพลาดที่ตัวเลือก %s: %s\n"
+"เรียกทำงาน '%s --help' เพื่อดูรายการตัวเลือกของบรรทัดคำสั่งที่สามารถใช้ได้\n"
+
+#: ../daemon/gdm.c:2193
+msgid "Only root wants to run gdm\n"
+msgstr "root เท่านั้นที่ต้องการเรียกทำงาน gdm\n"
+
+#: ../daemon/gdm.c:2209 ../daemon/gdm.c:2213 ../daemon/gdm.c:2288
+#: ../daemon/gdm.c:2292 ../daemon/gdm.c:2296 ../daemon/gdm.c:2300
+#: ../daemon/gdm.c:2310 ../daemon/gdm.c:2316 ../daemon/gdm.c:2327
+#: ../daemon/misc.c:1746 ../daemon/misc.c:1750 ../daemon/misc.c:1754
+#: ../daemon/misc.c:1761 ../daemon/misc.c:1765 ../daemon/misc.c:1769
+#: ../daemon/server.c:531 ../daemon/server.c:544 ../daemon/slave.c:832
+#: ../daemon/slave.c:846 ../daemon/slave.c:856 ../daemon/slave.c:866
+#: ../daemon/slave.c:878 ../gui/gdmchooser.c:1931 ../gui/gdmchooser.c:1934
+#: ../gui/gdmchooser.c:1937 ../gui/gdmlogin.c:3763 ../gui/gdmlogin.c:3773
+#: ../gui/gdmlogin.c:3778 ../gui/greeter/greeter.c:1287
+#: ../gui/greeter/greeter.c:1295 ../gui/greeter/greeter.c:1298
+#, c-format
+msgid "%s: Error setting up %s signal handler: %s"
+msgstr "%s: เกิดความผิดพลาดขณะตั้งค่าตัวจัดการสัญญาณ %s: %s"
+
+#: ../daemon/gdm.c:2237
+msgid "gdm already running. Aborting!"
+msgstr "gdm กำลังทำงานอยู่แล้ว ขอยกเลิก"
+
+#: ../daemon/gdm.c:2336
+#, c-format
+msgid "%s: Error setting up CHLD signal handler"
+msgstr "%s: เกิดความผิดพลาดขณะตั้งค่าตัวจัดการสัญญาณ CHLD"
+
+#: ../daemon/gdm.c:3464
+msgid "DYNAMIC request denied: Not authenticated"
+msgstr "การร้องขอไปยัง %s ถูกปฏิเสธ: ไม่ผ่านการตรวจสอบสิทธิ์"
+
+#: ../daemon/gdm.c:4002 ../daemon/gdm.c:4020 ../daemon/gdm.c:4349
+#: ../daemon/gdm.c:4402 ../daemon/gdm.c:4456 ../daemon/gdm.c:4500
+#: ../daemon/gdm.c:4526
+#, c-format
+msgid "%s request denied: Not authenticated"
+msgstr "การร้องขอไปยัง %s ถูกปฏิเสธ: ยังไม่ผ่านการตรวจสอบสิทธิ์"
+
+#. Don't print the name to syslog as it might be
+#. * long and dangerous
+#: ../daemon/gdm.c:4038
+msgid "Unknown server type requested; using standard server."
+msgstr "ไม่รู้จักชนิดของเซิร์ฟเวอร์ที่ร้องขอ จะใช้เซิร์ฟเวอร์มาตรฐาน"
+
+#: ../daemon/gdm.c:4042
+#, c-format
+msgid ""
+"Requested server %s not allowed to be used for flexible servers; using "
+"standard server."
+msgstr ""
+"เซิร์ฟเวอร์ %s ที่ต้องการไม่ได้รับอนุญาตให้ใช้เป็นเซิร์ฟเวอร์ยืดหยุ่น กำลังใช้เซิร์ฟเวอร์มาตรฐาน"
+
+#. Translators, don't translate the 'y' and 'n'
+#: ../daemon/misc.c:750
+msgid "y = Yes or n = No? >"
+msgstr "y = ใช่ หรือ n = ไม่ใช่ >"
+
+#: ../daemon/misc.c:1114
+#, c-format
+msgid "%s: Cannot get local addresses!"
+msgstr "%s: ไม่สามารถหาที่อยู่ของเครื่องนี้ได้"
+
+#: ../daemon/misc.c:1266
+#, c-format
+msgid "Could not setgid %d. Aborting."
+msgstr "ไม่สามารถตั้งค่า gid %d ขอยกเลิก"
+
+#: ../daemon/misc.c:1271
+#, c-format
+msgid "initgroups() failed for %s. Aborting."
+msgstr "initgroups() ล้มเหลวสำหรับ %s ขอยกเลิก"
+
+#: ../daemon/misc.c:1508 ../daemon/misc.c:1522
+#, c-format
+msgid "%s: Error setting signal %d to %s"
+msgstr "%s: เกิดข้อผิดพลาดขณะตั้งค่าสัญญาณ %d เป็น %s"
+
+#: ../daemon/misc.c:2415
+#, c-format
+msgid ""
+"Last login:\n"
+"%s"
+msgstr ""
+"เข้าระบบครั้งสุดท้าย:\n"
+"%s"
+
+#: ../daemon/server.c:160
+msgid "Can not start fallback console"
+msgstr "เปิดคอนโซลสำรองเหตุขัดข้องไม่สำเร็จ"
+
+#: ../daemon/server.c:350
+#, c-format
+msgid ""
+"There already appears to be an X server running on display %s.  Should "
+"another display number by tried?  Answering no will cause GDM to attempt "
+"starting the server on %s again.%s"
+msgstr ""
+"ดูเหมือนว่ามี X server ทำงานที่ดิสเพลย์ %s อยู่แล้ว  ระบบควรเลือกดิสเพลย์อื่นหรือไม่? "
+"ถ้าคุณตอบไม่ ระบบจะพยายามเริ่มทำงานเซิร์ฟเวอร์ที่ %s อีกครั้ง %s"
+
+#: ../daemon/server.c:358
+msgid ""
+"  (You can change consoles by pressing Ctrl-Alt plus a function key, such as "
+"Ctrl-Alt-F7 to go to console 7.  X servers usually run on consoles 7 and "
+"higher.)"
+msgstr ""
+"  (คุณสามารถเปลี่ยนคอนโซลโดยการกดปุ่ม Ctrl-Alt ตามด้วยปุ่มฟังก์ชัน อย่างเช่น Ctrl-Alt-F7 "
+"เพื่อไปที่คอนโซล 7  โดยทั่วไป X server จะทำงานที่คอนโซล 7 ขึ้นไป)"
+
+#: ../daemon/server.c:404
+#, c-format
+msgid "Display '%s' cannot be opened by Xnest"
+msgstr "ดิสเพลย์ '%s' ไม่สามารถเปิดด้วย Xnest ได้"
+
+#: ../daemon/server.c:435
+#, c-format
+msgid "Display %s is busy. There is another X server running already."
+msgstr "ดิสเพลย์ %s ไม่ว่าง มี X server อื่นกำลังทำงานอยู่"
+
+#: ../daemon/server.c:519
+#, c-format
+msgid "%s: Error opening a pipe: %s"
+msgstr "%s: เกิดความผิดพลาดขณะเปิดไปป์: %s"
+
+#: ../daemon/server.c:707
+#, c-format
+msgid "%s: failed to connect to parent display '%s'"
+msgstr "%s: ไม่สามารถเชื่อมต่อไปยังดิสเพลย์แม่ '%s'"
+
+#. Send X too busy
+#: ../daemon/server.c:847
+#, c-format
+msgid "%s: Cannot find a free display number"
+msgstr "%s: ไม่มีหมายเลขดิสเพลย์ที่ว่างอยู่"
+
+#: ../daemon/server.c:874
+#, c-format
+msgid "%s: Display %s busy.  Trying another display number."
+msgstr "%s: ดิสเพลย์ %s ไม่ว่าง  กำลังพยายามใช้ดิสเพลย์หมายเลขอื่น"
+
+#: ../daemon/server.c:983
+#, c-format
+msgid "Invalid server command '%s'"
+msgstr "คำสั่งเซิร์ฟเวอร์ไม่ถูกต้อง '%s'"
+
+#: ../daemon/server.c:988
+#, c-format
+msgid "Server name '%s' not found; using standard server"
+msgstr "ไม่พบเซิร์ฟเวอร์ชื่อ '%s' กำลังจะใช้เซิร์ฟเวอร์มาตรฐาน"
+
+#: ../daemon/server.c:1165
+#, c-format
+msgid "%s: Could not open logfile for display %s!"
+msgstr "%s: ไม่สามารถเปิดแฟ้มบันทึกปฏิบัติการสำหรับดิสเพลย์ %s!"
+
+#: ../daemon/server.c:1177 ../daemon/server.c:1183 ../daemon/server.c:1188
+#, c-format
+msgid "%s: Error setting %s to %s"
+msgstr "%s: เกิดความผิดพลาดขณะตั้งค่า %s เป็น %s"
+
+#: ../daemon/server.c:1234
+#, c-format
+msgid "%s: Empty server command for display %s"
+msgstr "%s: คำสั่งเซิร์ฟเวอร์ว่างเปล่าสำหรับดิสเพลย์ %s"
+
+#: ../daemon/server.c:1248
+#, c-format
+msgid "%s: Server was to be spawned by uid %d but that user doesn't exist"
+msgstr "%s: เซิร์ฟเวอร์ได้ถูก spawn โดย uid %d แต่ผู้ใช้นั้นไม่มีอยู่จริง"
+
+#: ../daemon/server.c:1263 ../daemon/slave.c:2724 ../daemon/slave.c:3178
+#, c-format
+msgid "%s: Couldn't set groupid to %d"
+msgstr "%s: ไม่สามารถกำหนด groupid เป็น %d"
+
+#: ../daemon/server.c:1269 ../daemon/slave.c:2729 ../daemon/slave.c:3183
+#, c-format
+msgid "%s: initgroups() failed for %s"
+msgstr "%s: initgroups() ล้มเหลวสำหรับ %s"
+
+#: ../daemon/server.c:1275 ../daemon/slave.c:2734 ../daemon/slave.c:3188
+#, c-format
+msgid "%s: Couldn't set userid to %d"
+msgstr "%s: ไม่สามารถกำหนด ID ของผู้ใช้เป็น %d"
+
+#: ../daemon/server.c:1282
+#, c-format
+msgid "%s: Couldn't set groupid to 0"
+msgstr "%s: ไม่สามารถกำหนด ID ของกลุ่มเป็น 0"
+
+#: ../daemon/server.c:1299
+#, c-format
+msgid "%s: Xserver not found: %s"
+msgstr "%s: ไม่พบ Xserver: %s"
+
+#: ../daemon/server.c:1307
+#, c-format
+msgid "%s: Can't fork Xserver process!"
+msgstr "%s: สร้างโพรเซส X server ไม่สำเร็จ!"
+
+#: ../daemon/slave.c:322
+msgid "Can't set EGID to user GID"
+msgstr "ตั้งค่า EGID ให้เป็น GID ของผู้ใช้ไม่สำเร็จ"
+
+#: ../daemon/slave.c:330
+msgid "Can't set EUID to user UID"
+msgstr "ตั้งค่า EUID ให้เป็น UID ของผู้ใช้ไม่สำเร็จ"
+
+#: ../daemon/slave.c:1151
+msgid "Log in anyway"
+msgstr "เข้าระบบต่อไป"
+
+#: ../daemon/slave.c:1153
+msgid ""
+"You are already logged in.  You can log in anyway, return to your previous "
+"login session, or abort this login"
+msgstr ""
+"คุณได้เข้าระบบอยู่แล้ว  คุณสามารถเข้าระบบอีกทีก็ได้ หรือกลับไปที่วาระก่อนหน้า "
+"หรือยกเลิกการเข้าระบบนี้"
+
+#: ../daemon/slave.c:1157
+msgid "Return to previous login"
+msgstr "กลับไปยังเข้าระบบก่อนหน้า"
+
+#: ../daemon/slave.c:1158 ../daemon/slave.c:1164
+msgid "Abort login"
+msgstr "ยกเลิกการเข้าระบบ"
+
+#: ../daemon/slave.c:1161
+msgid "You are already logged in.  You can log in anyway or abort this login"
+msgstr "คุณได้เข้าระบบแล้ว คุณสามารถเข้าระบบได้อีกหรือยกเลิกการเข้าระบบนี้"
+
+#: ../daemon/slave.c:1332
+msgid ""
+"Could not start the X\n"
+"server (your graphical environment)\n"
+"due to some internal error.\n"
+"Please contact your system administrator\n"
+"or check your syslog to diagnose.\n"
+"In the meantime this display will be\n"
+"disabled.  Please restart gdm when\n"
+"the problem is corrected."
+msgstr ""
+"ไม่สามารถเริ่มทำงาน X server\n"
+"(สภาพแวดล้อมแบบกราฟิกของคุณ)\n"
+"เนื่องจากความผิดพลาดภายในบางอย่าง\n"
+"กรุณาติดต่อผู้ดูแลระบบของคุณ\n"
+"หรือดูที่บันทึกการปฏิบัติการของระบบของคุณเพื่อหาสาเหตุ\n"
+"ในระหว่างนี้ดิสเพลย์นี้จะถูกปิดการใช้งาน\n"
+"กรุณาเริ่มการใช้งาน gdm ใหม่เมื่อเมื่อได้มีการ\n"
+"แก้ไขปัญหาแล้ว"
+
+#: ../daemon/slave.c:1580
+#, c-format
+msgid "%s: cannot fork"
+msgstr "%s: ไม่สามารถ fork ได้"
+
+#: ../daemon/slave.c:1627
+#, c-format
+msgid "%s: cannot open display %s"
+msgstr "%s: ไม่สามารถเปิดดิสเพลย์ %s"
+
+#: ../daemon/slave.c:1778
+msgid ""
+"Could not execute the configuration application.  Make sure its path is set "
+"correctly in the configuration file.  Attempting to start it from the "
+"default location."
+msgstr ""
+"ไม่สามารถเรียกโปรแกรมการกำหนดค่าได้  กรุณาตรวจดูให้แน่ใจ "
+"ว่าได้มีการตั้งค่าพาธของโปรแกรมในแฟ้มการกำหนดค่าถูกต้องแล้ว "
+"ระบบกำลังจะพยายามเรียกใหม่จากตำแหน่งปริยาย"
+
+#: ../daemon/slave.c:1792
+msgid ""
+"Could not execute the configuration application.  Make sure its path is set "
+"correctly in the configuration file."
+msgstr ""
+"ไม่สามารถดำเนินงานโปรแกรมกำหนดค่า  กรุณาตรวจดูให้แน่ใจ "
+"ว่าได้มีการตั้งค่าพาธของโปรแกรมในแฟ้มการกำหนดค่าถูกต้องแล้ว"
+
+#: ../daemon/slave.c:1954
+msgid "You must authenticate as root to run configuration."
+msgstr "ป้อนรหัสผ่านของ root เพื่อเรียกทำงานการกำหนดค่า"
+
+#: ../daemon/slave.c:2084 ../daemon/slave.c:2107
+msgid ""
+"Login sound requested on non-local display or the play software cannot be "
+"run or the sound does not exist."
+msgstr "พยายามเล่นเสียงเข้าระบบที่เครื่องอื่น หรือโปรแกรมเล่นเสียงไม่ทำงาน หรือไม่มีแฟ้มเสียงอยู่"
+
+#: ../daemon/slave.c:2678 ../daemon/slave.c:2683
+#, c-format
+msgid "%s: Can't init pipe to gdmgreeter"
+msgstr "%s: ไม่สามารถเริ่มต้นไปป์ไปยัง gdmgreeter ได้"
+
+#: ../daemon/slave.c:2804
+msgid ""
+"No servers were defined in the configuration file and XDMCP was disabled.  "
+"This can only be a configuration error.  GDM has started a single server for "
+"you.  You should log in and fix the configuration.  Note that automatic and "
+"timed logins are disabled now."
+msgstr ""
+"ไม่มีการระบุเซิร์ฟเวอร์ในแฟ้มการกำหนดค่า และ XDMCP ถูกปิดการใช้งาน "
+"เรื่องนี้อาจเป็นแค่ความผิดพลาดในการกำหนดค่า  ดังนั้นระบบจะเริ่มทำงาน เซิร์ฟเวอร์เดี่ยวๆ "
+"สำหรับคุณ  คุณควรเข้าระบบและแก้ไขการกำหนดค่า  สังเกตว่า "
+"การเข้าระบบอัตโนมัติและเข้าระบบตามกำหนดเวลาจะไม่สามารถใช้งานได้ในตอนนี้"
+
+#: ../daemon/slave.c:2818
+msgid ""
+"Could not start the regular X server (your graphical environment) and so "
+"this is a failsafe X server.  You should log in and properly configure the X "
+"server."
+msgstr ""
+"ระบบไม่สามารถเริ่มต้น X server (สภาพแวดล้อมแบบกราฟิกของคุณ) ปกติได้ และนี่คือ failsafe X "
+"server  คุณควรเข้าระบบ และปรับแต่ง X server ให้ถูกต้อง"
+
+#: ../daemon/slave.c:2827
+#, c-format
+msgid ""
+"The specified display number was busy, so this server was started on display "
+"%s."
+msgstr "ดิสเพลย์หมายเลขที่ระบุไม่ว่าง ดังนั้นเซิร์ฟเวอร์นี้จะเริ่มทำงานที่ดิสเพลย์ %s"
+
+#: ../daemon/slave.c:2847
+msgid ""
+"The greeter application appears to be crashing.\n"
+"Attempting to use a different one."
+msgstr ""
+"ดูเหมือนว่าโปรแกรมหน้าต่างต้อนรับจะขัดข้อง\n"
+"จะพยายามใช้โปรแกรมอื่นดู"
+
+#. Something went wrong
+#: ../daemon/slave.c:2868
+#, c-format
+msgid "%s: Cannot start greeter with gtk modules: %s. Trying without modules"
+msgstr "%s: ไม่สามารถเริ่มทำงานหน้าต่างต้อนรับด้วยมอดูลของ gtk: %s กำลังพยายามโดยไม่มีมอดูล"
+
+#: ../daemon/slave.c:2875
+#, c-format
+msgid "%s: Cannot start greeter trying default: %s"
+msgstr "%s: ไม่สามารถเริ่มทำงานหน้าต่างต้อนรับ กำลังพยายามใช้ค่าปริยาย: %s"
+
+#: ../daemon/slave.c:2887
+msgid ""
+"Cannot start the greeter application; you will not be able to log in.  This "
+"display will be disabled.  Try logging in by other means and editing the "
+"configuration file"
+msgstr ""
+"ไม่สามารถเริ่มทำงานโปรแกรมหน้าต่างต้อนรับได้ คุณจะไม่สามารถเข้าระบบได้ "
+"และดิสเพลย์นี้จะถูกปิดการใช้งาน กรุณาลองเข้าระบบด้วยวิธีอื่นและแก้ไขแฟ้มการกำหนดค่า"
+
+#. If no greeter we really have to disable the display
+#: ../daemon/slave.c:2894
+#, c-format
+msgid "%s: Error starting greeter on display %s"
+msgstr "%s: เกิดข้อผิดพลาดขณะเริ่มหน้าต่างต้อนรับที่ดิสเพลย์ %s"
+
+#: ../daemon/slave.c:2898
+#, c-format
+msgid "%s: Can't fork gdmgreeter process"
+msgstr "%s: ไม่สามารถ fork โพรเซสของ gdmgreeter"
+
+#: ../daemon/slave.c:2969
+#, c-format
+msgid "%s: Can't open fifo!"
+msgstr "%s: ไม่สามารถเปิด fifo"
+
+#: ../daemon/slave.c:3138
+#, c-format
+msgid "%s: Can't init pipe to gdmchooser"
+msgstr "%s: ไม่สามารถเริ่มต้นไปป์ไปยัง gdmchooser"
+
+#: ../daemon/slave.c:3235
+msgid ""
+"Cannot start the chooser application. You will probably not be able to log "
+"in.  Please contact the system administrator."
+msgstr "ไม่สามารถเรียกโปรแกรม chooser คุณอาจจะไม่สามารถเข้าระบบได้  กรุณาติดต่อผู้ดูแลระบบ"
+
+#: ../daemon/slave.c:3239
+#, c-format
+msgid "%s: Error starting chooser on display %s"
+msgstr "%s: เกิดข้อผิดพลาดขณะเริ่มทำงาน chooser ที่ดิสเพลย์ %s"
+
+#: ../daemon/slave.c:3242
+#, c-format
+msgid "%s: Can't fork gdmchooser process"
+msgstr "%s: ไม่สามารถ fork โพรเซส gdmchooser"
+
+#: ../daemon/slave.c:3543
+#, c-format
+msgid "%s: Could not open ~/.xsession-errors"
+msgstr "%s: ไม่สามารถเปิด ~/.xsession-errors"
+
+#: ../daemon/slave.c:3678
+#, c-format
+msgid "%s: Execution of PreSession script returned > 0. Aborting."
+msgstr "%s: การดำเนินการของสคริปต์ PreSession คืนค่า > 0 ขอยกเลิก"
+
+#: ../daemon/slave.c:3722
+#, c-format
+msgid "Language %s does not exist; using %s"
+msgstr "ไม่มีภาษา %s กำลังจะใช้ %s"
+
+#: ../daemon/slave.c:3723
+msgid "System default"
+msgstr "ค่าปริยายของระบบ"
+
+#: ../daemon/slave.c:3739
+#, c-format
+msgid "%s: Could not setup environment for %s. Aborting."
+msgstr "%s: ไม่สามารถตั้งค่าสภาพแวดล้อมสำหรับ %s ขอยกเลิก"
+
+#: ../daemon/slave.c:3786
+#, c-format
+msgid "%s: setusercontext() failed for %s. Aborting."
+msgstr "%s: setusercontex() ล้มเหลวสำหรับ %s ขอยกเลิก"
+
+#: ../daemon/slave.c:3792
+#, c-format
+msgid "%s: Could not become %s. Aborting."
+msgstr "%s: เปลี่ยนผู้ใช้เป็น %s ไม่สำเร็จ ขอยกเลิก"
+
+#: ../daemon/slave.c:3855
+#, c-format
+msgid "%s: No Exec line in the session file: %s. Starting failsafe GNOME"
+msgstr "%s: ไม่มีบรรทัด Exec ในแฟ้มวาระ: %s กำลังจะเริ่ม failsafe GNOME"
+
+#: ../daemon/slave.c:3861
+msgid ""
+"The session you selected does not look valid.  Running the GNOME failsafe "
+"session instead."
+msgstr "วาระที่คุณเลือกดูเหมือนไม่ถูกต้อง  โปรแกรมจะเรียกวาระ GNOME failsafe แทน"
+
+#: ../daemon/slave.c:3875
+#, c-format
+msgid ""
+"%s: Cannot find or run the base Xsession script.  Running the GNOME failsafe "
+"session instead."
+msgstr "%s: ไม่พบหรือไม่สามารถเรียกสคริปต์วาระพื้นฐาน จะลองใช้วาระ GNOME failsafe แทน"
+
+#: ../daemon/slave.c:3881
+msgid ""
+"Cannot find or run the base session script.  Running the GNOME failsafe "
+"session instead."
+msgstr "ไม่พบหรือไม่สามารถเรียกสคริปต์วาระพื้นฐาน กำลังจะเรียกวาระ GNOME failsafe แทน"
+
+#. yaikes
+#: ../daemon/slave.c:3896
+#, c-format
+msgid "%s: gnome-session not found for a failsafe GNOME session; trying xterm"
+msgstr "%s: ไม่พบ gnome-session ซึ่งวาระ failsafe GNOME ต้องใช้ จะลอง xterm แทน"
+
+#: ../daemon/slave.c:3901
+msgid ""
+"Could not find the GNOME installation.  Running the \"Failsafe xterm\" "
+"session instead."
+msgstr "ไม่พบการติดตั้งของ GNOME จะลองใช้วาระ \"Failsafe xterm\" แทน"
+
+#: ../daemon/slave.c:3909
+msgid ""
+"This is the Failsafe GNOME session.  You will be logged into the 'Default' "
+"session of GNOME without the startup scripts being run.  This should be used "
+"to fix problems in your installation."
+msgstr ""
+"นี่คือวาระ Failsafe GNOME  คุณจะเข้าระบบด้วยวาระ 'ปริยาย' ของ GNOME "
+"โดยไม่มีการทำงานของสคริปต์เริ่มการทำงาน  วาระนี้ใช้เพื่อแก้ไขปัญหาการติดตั้งของคุณเท่านั้น"
+
+#: ../daemon/slave.c:3924
+msgid "Cannot find \"xterm\" to start a failsafe session."
+msgstr "ไม่สามารถค้นหา \"xterm\" เพื่อเริ่มต้นวาระ failsafe"
+
+#: ../daemon/slave.c:3937
+msgid ""
+"This is the Failsafe xterm session.  You will be logged into a terminal "
+"console so that you may fix your system if you cannot log in any other way.  "
+"To exit the terminal emulator, type 'exit' and an enter into the window."
+msgstr ""
+"นี่คือวาระ Failsafe xterm  คุณจะเข้าระบบผ่านคอนโซลเทอร์มินัล "
+"เพื่อให้คุณแก้ไขระบบในกรณีที่คุณไม่สามารถเข้าระบบในทางอื่นได้ การออกจากโปรแกรมจำลองเทอร์มินัล "
+"ให้พิมพ์ exit แล้วกด enter ในหน้าต่าง"
+
+#: ../daemon/slave.c:3964
+#, c-format
+msgid "%s: User not allowed to log in"
+msgstr "%s: ผู้ใช้ไม่ได้รับอนุญาตให้เข้าระบบ"
+
+#: ../daemon/slave.c:3967
+msgid "The system administrator has disabled your account."
+msgstr "ผู้ดูแลระบบได้ปิดการใช้งานบัญชีผู้ใช้ของคุณ"
+
+#: ../daemon/slave.c:3998
+msgid "Error! Unable to set executable context."
+msgstr "ผิดพลาด! ไม่สามารถกำหนด executable context"
+
+#. will go to .xsession-errors
+#: ../daemon/slave.c:4006 ../daemon/slave.c:4011
+#, c-format
+msgid "%s: Could not exec %s %s %s"
+msgstr "%s: ไม่สามารถดำเนินการ %s %s %s"
+
+#. we can't really be any more specific
+#: ../daemon/slave.c:4022
+msgid "Cannot start the session due to some internal error."
+msgstr "ไม่สามารถเปิดวาระได้เนื่องจากความผิดพลาดภายในบางอย่าง"
+
+#: ../daemon/slave.c:4076
+#, c-format
+msgid "%s: User passed auth but getpwnam(%s) failed!"
+msgstr "%s: ผู้ใช้ได้ผ่านการอนุญาตแล้ว แต่ getpwnam(%s) ล้มเหลว"
+
+#: ../daemon/slave.c:4089
+#, c-format
+msgid "%s: Execution of PostLogin script returned > 0. Aborting."
+msgstr "%s: การดำเนินงานสคริปต์ของ PostLogin คืนค่า > 0 ขอยกเลิก"
+
+#: ../daemon/slave.c:4111
+#, c-format
+msgid ""
+"Your home directory is listed as:\n"
+"'%s'\n"
+"but it does not appear to exist.  Do you want to log in with the / (root) "
+"directory as your home directory?\n"
+"\n"
+"It is unlikely anything will work unless you use a failsafe session."
+msgstr ""
+"ไดเรกทอรีบ้านของคุณในระบบคือ:\n"
+"'%s'\n"
+"แต่ดูเหมือนว่าจะไม่มีไดเรกทอรีดังกล่าว  คุณต้องการเข้าระบบโดยใช้ไดเรกทอรี / (root) "
+"เป็นบ้านของคุณหรือไม่ ?\n"
+"\n"
+"ดูเหมือนว่าทุกอย่างไม่น่าจะทำงานได้จนกว่าคุณใช้วาระ failsafe"
+
+#: ../daemon/slave.c:4123
+#, c-format
+msgid "%s: Home directory for %s: '%s' does not exist!"
+msgstr "%s: พื้นที่ส่วนตัวสำหรับ %s: '%s' ไม่มีอยู่จริง"
+
+#: ../daemon/slave.c:4202
+msgid ""
+"Your $HOME/.dmrc file has incorrect permissions and is being ignored.  This "
+"prevents the default session and language from being saved.  File sould be "
+"owned by user and have 644 permissions."
+msgstr ""
+"แฟ้ม $HOME/.dmrc ของคุณกำหนดสิทธิ์ไว้ไม่ถูกต้อง และจะถูกละเลยไป "
+"ทำให้ไม่มีการบันทึกค่าวาระและภาษาปริยายที่ใช้เข้าระบบ แฟ้มดังกล่าวควรเป็นของผู้ใช้แต่ละคน "
+"และมีควรกำหนดสิทธิ์เป็น 644"
+
+#: ../daemon/slave.c:4328
+msgid ""
+"GDM could not write to your authorization file.  This could mean that you "
+"are out of disk space or that your home directory could not be opened for "
+"writing.  In any case, it is not possible to log in.  Please contact your "
+"system administrator"
+msgstr ""
+"GDM ไม่สามารถเขียนแฟ้มการอนุญาต  ซึ่งอาจหมายถึงคุณไม่มีพื้นที่ว่างบนดิสก์ "
+"หรือพื้นที่ส่วนตัวของคุณไม่สามารถเปิดขึ้นมาเพื่อเขียนได้  ในบางกรณีอาจจะเป็นไม่ได้ที่จะเข้าระบบ  "
+"กรุณาติดต่อผู้บริหารระบบ"
+
+#: ../daemon/slave.c:4404
+#, c-format
+msgid "%s: Error forking user session"
+msgstr "%s: เกิดความผิดพลาดขณะ fork วาระของผู้ใช้"
+
+#: ../daemon/slave.c:4485
+msgid ""
+"Your session only lasted less than 10 seconds.  If you have not logged out "
+"yourself, this could mean that there is some installation problem or that "
+"you may be out of diskspace.  Try logging in with one of the failsafe "
+"sessions to see if you can fix this problem."
+msgstr ""
+"วาระของคุณใช้เวลาน้อยกว่า 10 วินาที  ถ้าคุณไม่ได้ออกจากระบบด้วยตัวคุณเอง "
+"นั่นอาจหมายถึงว่ามีปัญหาในการติดตั้งบางอย่าง หรือคุณอาจไม่มีพื้นที่ว่างบนดิสก์  ลองเข้าระบบด้วยวาระ "
+"failsafe เพื่อดูว่าจะแก้ปัญหานี้ได้หรือไม่"
+
+#: ../daemon/slave.c:4493
+msgid "View details (~/.xsession-errors file)"
+msgstr "ดูรายละเอียด (แฟ้ม ~/.xsession-errors)"
+
+#: ../daemon/slave.c:4657
+msgid "GDM detected a shutdown or reboot in progress."
+msgstr "GDM ตรวจพบการปิดเครื่องหรือเริ่มระบบใหม่ในกระบวนการ"
+
+#: ../daemon/slave.c:4751
+#, c-format
+msgid "Ping to %s failed; whacking display!"
+msgstr "การเชื่อมต่อไปยัง %s ขาดหาย จะปิดดิสเพลย์เดี๋ยวนี้!"
+
+#: ../daemon/slave.c:5030
+#, c-format
+msgid "%s: Fatal X error - Restarting %s"
+msgstr "%s: เกิดความผิดพลาดของ X ขั้นร้ายแรง - จะเริ่ม %s ใหม่"
+
+#: ../daemon/slave.c:5099
+msgid ""
+"Login sound requested on non-local display or the play software cannot be "
+"run or the sound does not exist"
+msgstr "พยายามเล่นเสียงเข้าระบบที่เครื่องอื่น หรือโปรแกรมเล่นเสียงไม่ทำงาน หรือไม่มีแฟ้มเสียงอยู่"
+
+#: ../daemon/slave.c:5455
+#, c-format
+msgid "%s: Failed starting: %s"
+msgstr "%s: ล้มเหลวขณะเริ่ม: %s"
+
+#: ../daemon/slave.c:5462 ../daemon/slave.c:5601
+#, c-format
+msgid "%s: Can't fork script process!"
+msgstr "%s: ไม่สามารถ fork กระบวนการของสคริปต์"
+
+#: ../daemon/slave.c:5556
+#, c-format
+msgid "%s: Failed creating pipe"
+msgstr "%s: เกิดความล้มเหลวขณะสร้างไปป์"
+
+#: ../daemon/slave.c:5595
+#, c-format
+msgid "%s: Failed executing: %s"
+msgstr "%s: เกิดความล้มเหลวขณะดำเนินงาน: %s"
+
+#: ../daemon/verify-crypt.c:74 ../daemon/verify-pam.c:1025
+#: ../daemon/verify-shadow.c:75
+msgid ""
+"\n"
+"Incorrect username or password.  Letters must be typed in the correct case."
+msgstr ""
+"\n"
+"ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง  ต้องพิมพ์ตัวอักษรเล็กใหญ่ให้ถูกต้อง"
+
+#: ../daemon/verify-crypt.c:79 ../daemon/verify-pam.c:1035
+#: ../daemon/verify-shadow.c:80
+msgid "Please make sure the Caps Lock key is not enabled."
+msgstr "กรุณาตรวจสอบให้แน่ใจว่าปุ่ม Caps Lock ไม่ได้ถูกใช้งานอยู่"
+
+#: ../daemon/verify-crypt.c:126 ../daemon/verify-pam.c:434
+#: ../daemon/verify-shadow.c:125 ../gui/gdmlogin.c:3121
+msgid "Please enter your username"
+msgstr "กรุณาป้อนชื่อผู้ใช้ของคุณ"
+
+#. login: is whacked always translate to Username:
+#: ../daemon/verify-crypt.c:127 ../daemon/verify-pam.c:334
+#: ../daemon/verify-pam.c:335 ../daemon/verify-pam.c:336
+#: ../daemon/verify-pam.c:421 ../daemon/verify-pam.c:780
+#: ../daemon/verify-shadow.c:126 ../gui/gdmlogin.c:1316 ../gui/gdmlogin.c:1330
+#: ../gui/gdmlogin.c:1941 ../gui/gdmlogin.c:2451 ../gui/greeter/greeter.c:397
+#: ../gui/greeter/greeter_parser.c:1125
+msgid "Username:"
+msgstr "ชื่อผู้ใช้:"
+
+#: ../daemon/verify-crypt.c:165 ../daemon/verify-pam.c:337
+#: ../daemon/verify-pam.c:338 ../daemon/verify-pam.c:482
+#: ../daemon/verify-shadow.c:183 ../gui/gdmlogin.c:1976
+msgid "Password:"
+msgstr "รหัสผ่าน:"
+
+#: ../daemon/verify-crypt.c:183 ../daemon/verify-crypt.c:197
+#: ../daemon/verify-shadow.c:201 ../daemon/verify-shadow.c:215
+#, c-format
+msgid "Couldn't authenticate user \"%s\""
+msgstr "ไม่สามารถอนุญาตสิทธิ์ให้กับผู้ใช้ \"%s\""
+
+#: ../daemon/verify-crypt.c:210 ../daemon/verify-pam.c:876
+#: ../daemon/verify-shadow.c:228
+#, c-format
+msgid "Root login disallowed on display '%s'"
+msgstr "ไม่อนุญาตให้ root เข้าระบบที่ดิสเพลย์ '%s'"
+
+#: ../daemon/verify-crypt.c:212 ../daemon/verify-shadow.c:230
+msgid "The system administrator is not allowed to login from this screen"
+msgstr "ผู้บริหารระบบไม่อนุญาตให้เข้าระบบจากหน้าจอนี้"
+
+#: ../daemon/verify-crypt.c:228 ../daemon/verify-crypt.c:252
+#: ../daemon/verify-shadow.c:246 ../daemon/verify-shadow.c:270
+#, c-format
+msgid "User %s not allowed to log in"
+msgstr "ผู้ใช้ %s ไม่ได้รับอนุญาตให้เข้าระบบ"
+
+#: ../daemon/verify-crypt.c:230 ../daemon/verify-crypt.c:254
+#: ../daemon/verify-pam.c:922 ../daemon/verify-pam.c:1206
+#: ../daemon/verify-shadow.c:248 ../daemon/verify-shadow.c:272
+msgid ""
+"\n"
+"The system administrator has disabled your account."
+msgstr ""
+"\n"
+"ผู้บริหารระบบได้ปิดการใช้งานบัญชีของคุณ"
+
+#: ../daemon/verify-crypt.c:277 ../daemon/verify-crypt.c:415
+#: ../daemon/verify-pam.c:940 ../daemon/verify-pam.c:1223
+#: ../daemon/verify-shadow.c:295 ../daemon/verify-shadow.c:433
+#, c-format
+msgid "Cannot set user group for %s"
+msgstr "ไม่สามารถตั้งค่ากลุ่มผู้ใช้สำหรับ %s"
+
+#: ../daemon/verify-crypt.c:279 ../daemon/verify-crypt.c:418
+#: ../daemon/verify-pam.c:942 ../daemon/verify-pam.c:1226
+#: ../daemon/verify-shadow.c:297 ../daemon/verify-shadow.c:436
+msgid ""
+"\n"
+"Cannot set your user group; you will not be able to log in. Please contact "
+"your system administrator."
+msgstr ""
+"\n"
+"ไม่สามารถตั้งค่ากลุ่มผู้ใช้ของคุณได้ คุณจึงเข้าระบบไม่ได้ กรุณาติดต่อผู้บริหารระบบของคุณ"
+
+#: ../daemon/verify-crypt.c:290 ../daemon/verify-crypt.c:363
+#: ../daemon/verify-shadow.c:308 ../daemon/verify-shadow.c:382
+#, c-format
+msgid "Password of %s has expired"
+msgstr "รหัสผ่านของ %s หมดอายุ"
+
+#: ../daemon/verify-crypt.c:292 ../daemon/verify-shadow.c:310
+msgid ""
+"You are required to change your password.\n"
+"Please choose a new one."
+msgstr ""
+"คุณต้องการเปลี่ยนรหัสผ่านของคุณ\n"
+"กรุณาตั้งรหัสใหม่"
+
+#: ../daemon/verify-crypt.c:303 ../daemon/verify-shadow.c:321
+msgid ""
+"\n"
+"Cannot change your password; you will not be able to log in. Please try "
+"again later or contact your system administrator."
+msgstr ""
+"\n"
+"ไม่สามารถเปลี่ยนรหัสผ่านของคุณได้ คุณจึงเข้าระบบไม่ได้ กรุณาติดต่อผู้บริหารระบบของคุณ"
+
+#: ../daemon/verify-crypt.c:346 ../daemon/verify-crypt.c:354
+#: ../daemon/verify-shadow.c:365 ../daemon/verify-shadow.c:373
+msgid ""
+"Your password has been changed but you may have to change it again. Please "
+"try again later or contact your system administrator."
+msgstr ""
+"รหัสผ่านของคุณถูกเปลี่ยนแล้ว แต่คุณอาจต้องเปลี่ยนรหัสอีกครั้ง กรุณาลองใหม่ภายหลัง "
+"หรือติดต่อกับผู้บริหารระบบ"
+
+#: ../daemon/verify-crypt.c:365 ../daemon/verify-shadow.c:384
+msgid ""
+"Your password has expired.\n"
+"Only a system administrator can now change it"
+msgstr ""
+"รหัสผ่านของคุณหมดอายุ\n"
+"มีเพียงผู้บริหารระบบของคุณที่สามารถเปลี่ยนได้"
+
+#: ../daemon/verify-crypt.c:372 ../daemon/verify-shadow.c:391
+msgid "Internal error on passwdexpired"
+msgstr "เกิดข้อผิดพลาดภายในจากรหัสผ่านหมดอายุ"
+
+#: ../daemon/verify-crypt.c:374 ../daemon/verify-shadow.c:393
+msgid ""
+"An internal error occurred. You will not be able to log in.\n"
+"Please try again later or contact your system administrator."
+msgstr ""
+"เกิดข้อผิดพลาดภายในระบบ คุณจะไม่สามารถเข้าระบบได้\n"
+"กรุณาลองอีกครั้งในภายหลัง หรือติดต่อผู้บริหารระบบของคุณ"
+
+#: ../daemon/verify-crypt.c:410 ../daemon/verify-shadow.c:428
+#, c-format
+msgid "Cannot get passwd structure for %s"
+msgstr "ไม่สามารถรับค่าโครงสร้างรหัสผ่านสำหรับ %s"
+
+#: ../daemon/verify-pam.c:339
+msgid "You are required to change your password immediately (password aged)"
+msgstr "คุณต้องเปลี่ยนรหัสผ่านของคุณทันที (รหัสผ่านหมดอายุ)"
+
+#: ../daemon/verify-pam.c:340
+msgid "You are required to change your password immediately (root enforced)"
+msgstr "คุณต้องเปลี่ยนรหัสผ่านของคุณทันที (ถูกบังคับโดย root)"
+
+#: ../daemon/verify-pam.c:341
+msgid "Your account has expired; please contact your system administrator"
+msgstr "บัญชีของคุณหมดอายุ กรุณาติดต่อผู้บริหารระบบของคุณ"
+
+#: ../daemon/verify-pam.c:342
+msgid "No password supplied"
+msgstr "ไม่มีการจัดหารหัสผ่านให้"
+
+#: ../daemon/verify-pam.c:343
+msgid "Password unchanged"
+msgstr "รหัสผ่านไม่เปลี่ยน"
+
+#: ../daemon/verify-pam.c:344
+msgid "Can not get username"
+msgstr "ไม่สามารถรับค่าชื่อผู้ใช้"
+
+#: ../daemon/verify-pam.c:345
+msgid "Retype new UNIX password:"
+msgstr "พิมพ์รหัสผ่าน UNIX ใหม่อีกครั้ง:"
+
+#: ../daemon/verify-pam.c:346
+msgid "Enter new UNIX password:"
+msgstr "ป้อนรหัสผ่าน UNIX ใหม่:"
+
+#: ../daemon/verify-pam.c:347
+msgid "(current) UNIX password:"
+msgstr "(ปัจจุบัน) รหัสผ่าน UNIX:"
+
+#: ../daemon/verify-pam.c:348
+msgid "Error while changing NIS password."
+msgstr "เกิดข้อผิดพลาดขณะเปลี่ยนรหัสผ่าน NIS"
+
+#: ../daemon/verify-pam.c:349
+msgid "You must choose a longer password"
+msgstr "คุณต้องเลือกรหัสผ่านที่ยาวกว่านี้"
+
+#: ../daemon/verify-pam.c:350
+msgid "Password has been already used. Choose another."
+msgstr "รหัสผ่านนี้มีการใช้แล้ว ให้ใช้รหัสผ่านอื่น"
+
+#: ../daemon/verify-pam.c:351
+msgid "You must wait longer to change your password"
+msgstr "คุณต้องรอนานขึ้นเพื่อเปลี่ยนรหัสผ่านของคุณ"
+
+#: ../daemon/verify-pam.c:352
+msgid "Sorry, passwords do not match"
+msgstr "ขออภัย รหัสผ่านไม่ตรงกัน"
+
+#: ../daemon/verify-pam.c:646
+msgid "Cannot setup pam handle with null display"
+msgstr "ไม่สามารถตั้งค่าการจัดการ pam ด้วยดิสเพลย์ที่ไม่มีค่ากำกับ"
+
+#: ../daemon/verify-pam.c:663
+#, c-format
+msgid "Unable to establish service %s: %s\n"
+msgstr "ไม่สามารถจัดตั้งบริการ %s: %s\n"
+
+#: ../daemon/verify-pam.c:676
+#, c-format
+msgid "Can't set PAM_TTY=%s"
+msgstr "ไม่สามารถตั้งค่า PAM_TTY=%s"
+
+#: ../daemon/verify-pam.c:686
+#, c-format
+msgid "Can't set PAM_RHOST=%s"
+msgstr "ไม่สามารถตั้งค่า PAM_RHOST=%s"
+
+#. #endif
+#. PAM_FAIL_DELAY
+#. is not really an auth problem, but it will
+#. pretty much look as such, it shouldn't really
+#. happen
+#: ../daemon/verify-pam.c:833 ../daemon/verify-pam.c:851
+#: ../daemon/verify-pam.c:1145 ../daemon/verify-pam.c:1157
+msgid "Couldn't authenticate user"
+msgstr "ไม่สามารถอนุญาตสิทธิ์ผู้ใช้ได้"
+
+#: ../daemon/verify-pam.c:879
+msgid ""
+"\n"
+"The system administrator is not allowed to login from this screen"
+msgstr ""
+"\n"
+"ผู้บริหารระบบไม่อนุญาตให้เข้าระบบจากหน้าจอนี้"
+
+#: ../daemon/verify-pam.c:903 ../daemon/verify-pam.c:1187
+#, c-format
+msgid "Authentication token change failed for user %s"
+msgstr "การเปลี่ยนโทเค็นการอนุญาตสิทธิ์ล้มเหลวสำหรับผู้ใช้ %s"
+
+#: ../daemon/verify-pam.c:905 ../daemon/verify-pam.c:1190
+msgid ""
+"\n"
+"The change of the authentication token failed. Please try again later or "
+"contact the system administrator."
+msgstr ""
+"\n"
+"การเปลี่ยนโทเค็นการอนุญาตสิทธิ์ล้มเหลว กรุณาพยายามอีกครั้งหรือติดต่อ ผู้บริหารระบบ"
+
+#: ../daemon/verify-pam.c:920 ../daemon/verify-pam.c:1203
+#, c-format
+msgid "User %s no longer permitted to access the system"
+msgstr "ผู้ใช้ %s ไม่ได้รับอนุญาตให้เข้าถึงระบบ"
+
+#: ../daemon/verify-pam.c:926 ../daemon/verify-pam.c:1209
+#, c-format
+msgid "User %s not permitted to gain access at this time"
+msgstr "ผู้ใช้ %s ไม่ได้รับการให้เข้าถึงในเวลานี้"
+
+#: ../daemon/verify-pam.c:928
+msgid ""
+"\n"
+"The system administrator has disabled access to the system temporarily."
+msgstr ""
+"\n"
+"ผู้บริหารระบบได้ปิดการเข้าถึงระบบชั่วคราว"
+
+#: ../daemon/verify-pam.c:933 ../daemon/verify-pam.c:1216
+#, c-format
+msgid "Couldn't set acct. mgmt for %s"
+msgstr "ไม่สามารถตั้งค่า acct. mgmt สำหรับ %s"
+
+#: ../daemon/verify-pam.c:961 ../daemon/verify-pam.c:1246
+#, c-format
+msgid "Couldn't set credentials for %s"
+msgstr "ไม่สามารถกำหนด credential สำหรับ %s"
+
+#: ../daemon/verify-pam.c:975 ../daemon/verify-pam.c:1261
+#, c-format
+msgid "Couldn't open session for %s"
+msgstr "ไม่สามารถเปิดวาระสำหรับ %s"
+
+#: ../daemon/verify-pam.c:1029
+msgid ""
+"\n"
+"Authentication failed.  Letters must be typed in the correct case."
+msgstr ""
+"\n"
+"การอนุญาตสิทธิ์ล้มเหลว  ต้องพิมพ์ตัวอักษรเล็กใหญ่ให้ถูกต้อง"
+
+#: ../daemon/verify-pam.c:1045 ../daemon/verify-pam.c:1148
+#: ../daemon/verify-pam.c:1160
+msgid "Authentication failed"
+msgstr "การอนุญาตสิทธิ์ล้มเหลว"
+
+#: ../daemon/verify-pam.c:1114
+msgid "Automatic login"
+msgstr "การเข้าระบบโดยอัตโนมัติ"
+
+#: ../daemon/verify-pam.c:1212
+msgid ""
+"\n"
+"The system administrator has disabled your access to the system temporarily."
+msgstr ""
+"\n"
+"ผู้บริหารระบบได้ระงับการเข้าถึงระบบของคุณชั่วคราว"
+
+#: ../daemon/verify-pam.c:1426 ../daemon/verify-pam.c:1428
+msgid "Can't find PAM configuration for gdm."
+msgstr "ไม่สามารถค้นหาการกำหนดค่า PAM สำหรับ gdm"
+
+#: ../daemon/xdmcp.c:373
+#, c-format
+msgid "%s: Could not get server hostname: %s!"
+msgstr "%s: ไม่สามารถรับค่าชื่อโฮสต์ของเซิร์ฟเวอร์: %s"
+
+#: ../daemon/xdmcp.c:398
+#, c-format
+msgid "%s: Could not create socket!"
+msgstr "%s: ไม่สามารถสร้างซ็อกเก็ตได้"
+
+#: ../daemon/xdmcp.c:485
+#, c-format
+msgid "%s: Could not bind to XDMCP socket!"
+msgstr "%s: ไม่สามารถไบด์ไปยังซ็อกเก็ตของ XDMCP ได้"
+
+#: ../daemon/xdmcp.c:557
+#, c-format
+msgid "%s: Could not create XDMCP buffer!"
+msgstr "%s: ไม่สามารถสร้างบัฟเฟอร์ของ XDMCP ได้"
+
+#: ../daemon/xdmcp.c:563
+#, c-format
+msgid "%s: Could not read XDMCP header!"
+msgstr "%s: ไม่สามารถอ่านเฮดเดอร์ของ XDMCP ได้"
+
+#: ../daemon/xdmcp.c:570
+#, c-format
+msgid "%s: Incorrect XDMCP version!"
+msgstr "%s: รุ่นของ XDMCP ไม่ถูกต้อง"
+
+#: ../daemon/xdmcp.c:650 ../daemon/xdmcp.c:657
+#, c-format
+msgid "%s: Unknown opcode from host %s"
+msgstr "%s: ไม่รู้จัก opcode จากโฮสต์ %s"
+
+#: ../daemon/xdmcp.c:691 ../daemon/xdmcp.c:1136
+#, c-format
+msgid "%s: Could not extract authlist from packet"
+msgstr "%s: ไม่สามารถขยายรายการการอนุญาตสิทธิ์จากแพ็กเก็ต"
+
+#: ../daemon/xdmcp.c:707 ../daemon/xdmcp.c:1156
+#, c-format
+msgid "%s: Error in checksum"
+msgstr "%s: เกิดความผิดพลาดในการ checksum"
+
+#: ../daemon/xdmcp.c:1119
+#, c-format
+msgid "%s: Could not read display address"
+msgstr "%s: ไม่สามารถอ่านค่าที่อยู่ของดิสเพลย์"
+
+#: ../daemon/xdmcp.c:1127
+#, c-format
+msgid "%s: Could not read display port number"
+msgstr "%s: ไม่สามารถอ่านค่าหมายเลขพอร์ตของดิสเพลย์"
+
+#: ../daemon/xdmcp.c:1191 ../daemon/xdmcp.c:1215
+#, c-format
+msgid "%s: Bad address"
+msgstr "%s: ที่อยู่ไม่ถูกต้อง"
+
+#: ../daemon/xdmcp.c:1374 ../daemon/xdmcp.c:1381
+#, c-format
+msgid "Denied XDMCP query from host %s"
+msgstr "ปฏิเสธการ XDMCP query ที่มาจากโฮสต์ %s"
+
+#: ../daemon/xdmcp.c:1607 ../daemon/xdmcp.c:1614
+#, c-format
+msgid "%s: Got REQUEST from banned host %s"
+msgstr "%s: ได้รับการร้องขอจากโฮสต์ที่ถูกห้าม %s"
+
+#: ../daemon/xdmcp.c:1626 ../daemon/xdmcp.c:1999 ../daemon/xdmcp.c:2409
+#, c-format
+msgid "%s: Could not read Display Number"
+msgstr "%s: ไม่สามารถอ่านค่าหมายเลขดิสเพลย์ได้"
+
+#: ../daemon/xdmcp.c:1633
+#, c-format
+msgid "%s: Could not read Connection Type"
+msgstr "%s: ไม่สามารถอ่านค่าชนิดของการเชื่อมต่อได้"
+
+#: ../daemon/xdmcp.c:1640
+#, c-format
+msgid "%s: Could not read Client Address"
+msgstr "%s: ไม่สามารถอ่านค่าที่อยู่ของไคลเอนต์ได้"
+
+#: ../daemon/xdmcp.c:1648
+#, c-format
+msgid "%s: Could not read Authentication Names"
+msgstr "%s: ไม่สามารถอ่านค่าชื่อของการตรวจสอบสิทธิ์ได้"
+
+#: ../daemon/xdmcp.c:1657
+#, c-format
+msgid "%s: Could not read Authentication Data"
+msgstr "%s: ไม่สามารถอ่านข้อมูลการตรวจสอบสิทธิ์ได้"
+
+#: ../daemon/xdmcp.c:1667
+#, c-format
+msgid "%s: Could not read Authorization List"
+msgstr "%s: ไม่สามารถอ่านรายการการตรวจสอบสิทธิ์ได้"
+
+#: ../daemon/xdmcp.c:1684
+#, c-format
+msgid "%s: Could not read Manufacturer ID"
+msgstr "%s: ไม่สามารถอ่านค่าหมายเลขประจำตัวของผู้ผลิตได้"
+
+#: ../daemon/xdmcp.c:1710 ../daemon/xdmcp.c:1717
+#, c-format
+msgid "%s: Failed checksum from %s"
+msgstr "%s: การ checksum ล้มเหลวจาก %s"
+
+#: ../daemon/xdmcp.c:1975 ../daemon/xdmcp.c:1982
+#, c-format
+msgid "%s: Got Manage from banned host %s"
+msgstr "%s: ได้รับการจัดการจากโฮสต์ที่ถูกห้าม %s"
+
+#: ../daemon/xdmcp.c:1992 ../daemon/xdmcp.c:2416
+#, c-format
+msgid "%s: Could not read Session ID"
+msgstr "%s: ไม่สามารถอ่านค่าหมายเลขประจำตัวของวาระได้"
+
+#: ../daemon/xdmcp.c:2006
+#, c-format
+msgid "%s: Could not read Display Class"
+msgstr "%s: ไม่สามารถอ่านค่าคลาสของดิสเพลย์"
+
+#: ../daemon/xdmcp.c:2127 ../daemon/xdmcp.c:2134 ../daemon/xdmcp.c:2146
+#: ../daemon/xdmcp.c:2256 ../daemon/xdmcp.c:2263 ../daemon/xdmcp.c:2275
+#, c-format
+msgid "%s: Could not read address"
+msgstr "%s: ไม่สามารถอ่านค่าที่อยู่ได้"
+
+#: ../daemon/xdmcp.c:2386 ../daemon/xdmcp.c:2400
+#, c-format
+msgid "%s: Got KEEPALIVE from banned host %s"
+msgstr "%s: ได้รับ KEEPALIVE จากโฮสต์ที่ถูกห้าม %s"
+
+#: ../daemon/xdmcp.c:2748
+#, c-format
+msgid ""
+"%s: Failed to run '%s --display %s --display-authfile %s --to %s --to-"
+"authfile %s': %s"
+msgstr ""
+"%s: ไม่สามารถเรียกคำสั่ง '%s --display %s --display-authfile %s --to %s --to-"
+"authfile %s': %s"
+
+#: ../daemon/xdmcp.c:2783 ../daemon/xdmcp.c:2790 ../daemon/xdmcp.c:2796
+#: ../daemon/xdmcp.c:2802
+#, c-format
+msgid "%s: No XDMCP support"
+msgstr "%s: ไม่สนับสนุน XDMCP"
+
+#: ../gui/gdmXnestchooser.c:168 ../gui/gdmXnestchooser.c:175
+msgid "Xnest command line"
+msgstr "บรรทัดคำสั่ง Xnest"
+
+#: ../gui/gdmXnestchooser.c:168 ../gui/gdmXnestchooser.c:175
+msgid "STRING"
+msgstr "สตริง"
+
+#: ../gui/gdmXnestchooser.c:169 ../gui/gdmXnestchooser.c:176
+msgid "Extra options for Xnest"
+msgstr "ตัวเลือกพิเศษสำหรับ Xnest"
+
+#: ../gui/gdmXnestchooser.c:169 ../gui/gdmXnestchooser.c:176
+msgid "OPTIONS"
+msgstr "ตัวเลือก"
+
+#: ../gui/gdmXnestchooser.c:170 ../gui/gdmXnestchooser.c:180
+msgid "Run in background"
+msgstr "ทำงานในเบื้องหลัง"
+
+#: ../gui/gdmXnestchooser.c:177
+msgid "Just run Xnest, no query (no chooser)"
+msgstr "ให้เรียกทำงาน Xnest ไม่มีการ query (ไม่มี chooser)"
+
+#: ../gui/gdmXnestchooser.c:178
+msgid "Do direct query instead of indirect (chooser)"
+msgstr "ถามโดยตรงแทนการถามโดยอ้อม (สำหรับ chooser)"
+
+#: ../gui/gdmXnestchooser.c:179
+msgid "Run broadcast instead of indirect (chooser)"
+msgstr "ทำงานแบบกระจายทั้งหมด (broadcast) แทนการถามโดยอ้อม (สำหรับ chooser)"
+
+#: ../gui/gdmXnestchooser.c:181
+msgid "Don't check for running gdm"
+msgstr "ไม่ต้องตรวจสอบการทำงานของ gdm"
+
+#: ../gui/gdmXnestchooser.c:509 ../gui/gdmchooser.c:2032
+#: ../gui/gdmdynamic.c:157 ../gui/gdmflexiserver.c:743 ../gui/gdmlogin.c:3584
+#: ../gui/gdmphotosetup.c:480 ../gui/gdmsetup.c:4631
+#: ../gui/greeter/greeter.c:1243
+msgid "Could not access GDM configuration file.\n"
+msgstr "ไม่สามารถเข้าถึงแฟ้มการกำหนดค่าของ GDM\n"
+
+#. markup
+#: ../gui/gdmXnestchooser.c:534
+msgid "Xnest doesn't exist."
+msgstr "ไม่มี Xnest อยู่"
+
+#: ../gui/gdmXnestchooser.c:536
+msgid "Please ask your system administrator to install it."
+msgstr "กรุณาสอบถามผู้บริหารระบบของคุณเกี่ยวกับการติดตั้งระบบ"
+
+#. markup
+#: ../gui/gdmXnestchooser.c:562
+msgid "Indirect XDMCP is not enabled"
+msgstr "ไม่ได้เปิดใช้งานการใช้ XDMCP โดยอ้อม"
+
+#: ../gui/gdmXnestchooser.c:564 ../gui/gdmXnestchooser.c:584
+msgid "Please ask your system administrator to enable this feature."
+msgstr "กรุณาขอให้ผู้ดูแลระบบของคุณเปิดใช้ความสามารถนี้"
+
+#. markup
+#: ../gui/gdmXnestchooser.c:582
+msgid "XDMCP is not enabled"
+msgstr "XDMCP ไม่ได้เปิดใช้งาน"
+
+#. markup
+#: ../gui/gdmXnestchooser.c:617
+msgid "GDM is not running"
+msgstr "GDM ไม่ได้กำลังทำงาน"
+
+#: ../gui/gdmXnestchooser.c:619
+msgid "Please ask your system administrator to start it."
+msgstr "กรุณาสอบถามผู้บริหารระบบของคุณเกี่ยวกับการเริ่มทำงานระบบ"
+
+#. markup
+#: ../gui/gdmXnestchooser.c:636
+msgid "Could not find a free display number"
+msgstr "ไม่มีหมายเลขดิสเพลย์ที่ว่างอยู่"
+
+#: ../gui/gdmchooser.c:82
+msgid "Please wait: scanning local network..."
+msgstr "โปรดรอสักครู่: กำลังสแกนเครือข่ายท้องถิ่น..."
+
+#: ../gui/gdmchooser.c:83
+msgid "No serving hosts were found."
+msgstr "ไม่พบโฮสต์ที่กำลังบริการ"
+
+#: ../gui/gdmchooser.c:84
+msgid "Choose a ho_st to connect to:"
+msgstr "เลือกโ_ฮสต์ที่จะเชื่อมต่อ:"
+
+#. markup
+#: ../gui/gdmchooser.c:652
+msgid "Cannot connect to remote server"
+msgstr "ไม่สามารถเชื่อมต่อไปยังเซิร์ฟเวอร์เครื่องอื่น"
+
+#: ../gui/gdmchooser.c:653
+#, c-format
+msgid ""
+"The host \"%s\" is not willing to support a login session right now.  Please "
+"try again later."
+msgstr "โฮสต์ \"%s\" ไม่สามารถรองรับการเข้าระบบได้ในขณะนี้  กรุณาลองใหม่อีกครั้งภายหลัง"
+
+#. markup
+#: ../gui/gdmchooser.c:1277
+msgid "Did not receive response from server"
+msgstr "ไม่ได้รับการตอบสนองจากเซิร์ฟเวอร์"
+
+#: ../gui/gdmchooser.c:1278
+#, c-format
+msgid ""
+"Did not receive any response from host \"%s\" in %d seconds.  Perhaps the "
+"host is not turned on, or is not willing to support a login session right "
+"now.  Please try again later."
+msgstr ""
+"ไม่ได้รับการตอบสนองใดจากโฮสต์ \"%s\" ใน %d วินาที  บางทีโฮสต์อาจยังไม่ได้เปิด "
+"หรือไม่สามารถรองรับการเข้าระบบได้ในขณะนี้  กรุณาลองใหม่อีกครั้งภายหลัง"
+
+#: ../gui/gdmchooser.c:1384
+msgid "Cannot find host"
+msgstr "ไม่สามารถค้นหาโฮสต์ได้"
+
+#: ../gui/gdmchooser.c:1385
+#, c-format
+msgid "Cannot find the host \"%s\". Perhaps you have mistyped it."
+msgstr "ไม่สามารถค้นหาโฮสต์ \"%s\" ได้ บางทีคุณอาจจะพิมพ์ผิด"
+
+#: ../gui/gdmchooser.c:1671
+msgid ""
+"The main area of this application shows the hosts on the local network that "
+"have \"XDMCP\" enabled. This allows users to login remotely to other "
+"computers as if they were logged on using the console.\n"
+"\n"
+"You can rescan the network for new hosts by clicking \"Refresh\".  When you "
+"have selected a host click \"Connect\" to open a session to that computer."
+msgstr ""
+"พื้นที่หลักของโปรแกรมนี้แสดงโฮสต์ที่อยู่ในเครือข่ายท้องถิ่นที่เปิดใช้งาน \"XDMCP\" "
+"ซึ่งจะช่วยให้ผู้ใช้เข้าระบบจากระยะไกลไปยังเครื่องอื่นได้เหมือนกับเข้าระบบที่คอนโซลโดยตรง\n"
+"\n"
+"คุณสามารถสแกนเครือข่ายอีกครั้งเพื่อหาโฮสต์ใหม่โดยคลิก \"เรียกใหม่\"  เมื่อคุณ "
+"ได้เลือกโฮสต์แล้วให้คลิก \"เชื่อมต่อ\" เพื่อเปิดวาระไปยังเครื่องนั้น"
+
+#: ../gui/gdmchooser.c:1718
+#, c-format
+msgid "Can't open default host icon: %s"
+msgstr "ไม่สามารถเปิดไอคอนของโฮสต์ปริยาย: %s"
+
+#: ../gui/gdmchooser.c:1945 ../gui/gdmlogin.c:3788
+#: ../gui/greeter/greeter.c:1306 ../gui/greeter/greeter.c:1313
+msgid "Could not set signal mask!"
+msgstr "ไม่สามารถกำหนดแมสก์ของสัญญาณได้!"
+
+#: ../gui/gdmchooser.c:1951
+msgid "Socket for xdm communication"
+msgstr "ซ็อกเก็ตสำหรับการติดต่อสื่อสารของ xdm"
+
+#: ../gui/gdmchooser.c:1951
+msgid "SOCKET"
+msgstr "ซ็อกเก็ต"
+
+#: ../gui/gdmchooser.c:1954
+msgid "Client address to return in response to xdm"
+msgstr "ที่อยู่ของไคลเอ็นต์ที่ใช้คืนค่าในการตอบสนองไปยัง xdm"
+
+#: ../gui/gdmchooser.c:1954
+msgid "ADDRESS"
+msgstr "ที่อยู่"
+
+#: ../gui/gdmchooser.c:1957
+msgid "Connection type to return in response to xdm"
+msgstr "ชนิดของการเชื่อมต่อเพื่อคืนค่าในการตอบสนองไปยัง xdm"
+
+#: ../gui/gdmchooser.c:1957
+msgid "TYPE"
+msgstr "ชนิด"
+
+#. markup
+#: ../gui/gdmchooser.c:2067
+msgid "Cannot run chooser"
+msgstr "ไม่สามารถเรียกใช้งาน chooser"
+
+#: ../gui/gdmchooser.c:2068
+#, c-format
+msgid ""
+"The chooser version (%s) does not match the daemon version (%s).  You have "
+"probably just upgraded gdm.  Please restart the gdm daemon or the computer."
+msgstr ""
+"รุ่นของ chooser (%s) ไม่ตรงกับรุ่นของดีมอน (%s)  คุณอาจจะเพิ่งปรับปรุงรุ่น gdm  "
+"กรุณาเริ่มการทำงานดีมอนของ gdm หรือเริ่มระบบคอมพิวเตอร์ใหม่"
+
+#. EOF
+#: ../gui/gdmchooser.glade.h:1
+msgid "*"
+msgstr "*"
+
+#: ../gui/gdmchooser.glade.h:2
+msgid "A_dd host: "
+msgstr "เ_พิ่มโฮสต์: "
+
+#: ../gui/gdmchooser.glade.h:3
+msgid "C_onnect"
+msgstr "เ_ชื่อมต่อ"
+
+#: ../gui/gdmchooser.glade.h:4
+msgid "Exit the application"
+msgstr "ออกจากโปรแกรม"
+
+#: ../gui/gdmchooser.glade.h:5
+msgid "GDM Host Chooser"
+msgstr "ผู้เลือกโฮสต์ของ GDM"
+
+#: ../gui/gdmchooser.glade.h:6
+msgid "How to use this application"
+msgstr "จะใช้โปรแกรมนี้อย่างไร"
+
+#: ../gui/gdmchooser.glade.h:7
+msgid "Open a session to the selected host"
+msgstr "เปิดวาระไปยังโฮสต์ที่เลือก"
+
+#: ../gui/gdmchooser.glade.h:8
+msgid "Probe the network"
+msgstr "ตรวจสอบเครือข่าย"
+
+#: ../gui/gdmchooser.glade.h:9
+msgid "Query and add this host to the above list"
+msgstr "Query และเพิ่มโฮสต์นี้ไปยังรายการข้างบน"
+
+#: ../gui/gdmchooser.glade.h:10
+msgid "Status"
+msgstr "สถานะ"
+
+#: ../gui/gdmchooser.glade.h:11 ../gui/gdmsetup.glade.h:108
+msgid "_Add"
+msgstr "เพิ่_ม"
+
+#. markup
+#: ../gui/gdmcomm.c:409
+msgid "GDM (The GNOME Display Manager) is not running."
+msgstr "GDM (ตัวจัดการดิสเพลย์ของ GNOME) ไม่ได้ทำงานอยู่"
+
+#: ../gui/gdmcomm.c:412
+msgid ""
+"You might in fact be using a different display manager, such as KDM (KDE "
+"Display Manager) or xdm."
+msgstr "คุณอาจกำลังใช้ตัวจัดการดิสเพลย์อื่นอยู่ เช่น KDM (ตัวจัดการดิสเพลย์ของ KDE) หรือ xdm"
+
+#: ../gui/gdmcomm.c:415
+msgid ""
+"If you still wish to use this feature, either start GDM yourself or ask your "
+"system administrator to start GDM."
+msgstr ""
+"ถ้าคุณต้องการใช้คุณสมบัตินี้  คุณจะเริ่ม GDM ด้วยตัวเอง หรือถามผู้บริหารระบบของคุณเพื่อเริ่ม GDM ก็ได้"
+
+#. markup
+#: ../gui/gdmcomm.c:437 ../gui/gdmflexiserver.c:768
+msgid "Cannot communicate with GDM (The GNOME Display Manager)"
+msgstr "ไม่สามารถติดต่อสื่อสารกับ GDM (ตัวจัดการดิสเพลย์ของ GNOME)"
+
+#: ../gui/gdmcomm.c:440 ../gui/gdmflexiserver.c:771
+msgid "Perhaps you have an old version of GDM running."
+msgstr "บางทีคุณอาจมีรุ่นเก่าของ GDM ที่กำลังทำงานอยู่"
+
+#: ../gui/gdmcomm.c:457 ../gui/gdmcomm.c:460
+msgid "Cannot communicate with gdm. Perhaps you have an old version running."
+msgstr "ไม่สามารถติดต่อสื่อสารกับ gdm บางทีคุณอาจมีรุ่นเก่าที่กำลังทำงานอยู่"
+
+#: ../gui/gdmcomm.c:463
+msgid "The allowed limit of flexible X servers reached."
+msgstr "ถึงขีดจำกัดความยืดหยุ่นของ X server ที่ได้รับอนุญาตแล้ว"
+
+#: ../gui/gdmcomm.c:465
+msgid "There were errors trying to start the X server."
+msgstr "เกิดความผิดพลาดขณะพยายามที่จะเริ่ม X server"
+
+#: ../gui/gdmcomm.c:467
+msgid "The X server failed.  Perhaps it is not configured well."
+msgstr "X server ล้มเหลว  อาจจะเป็นเพราะมีการกำหนดค่าไม่ถูกต้อง"
+
+#: ../gui/gdmcomm.c:470
+msgid "Too many X sessions running."
+msgstr "มีวาระของ X กำลังทำงานอยู่จำนวนมากเกินไป"
+
+#: ../gui/gdmcomm.c:472
+msgid ""
+"The nested X server (Xnest) cannot connect to your current X server.  You "
+"may be missing an X authorization file."
+msgstr ""
+"Xnest ไม่สามารถเชื่อมต่อกับ X server ปัจจุบันของคุณ  คุณอาจจะมีแฟ้มการอนุญาตของ X ที่ไม่ถูกต้อง"
+
+#: ../gui/gdmcomm.c:477
+msgid ""
+"The nested X server (Xnest) is not available, or gdm is badly configured.\n"
+"Please install the Xnest package in order to use the nested login."
+msgstr ""
+"Xnest ใช้งานไม่ได้ หรือ gdm ไม่ได้กำหนดค่าอย่างถูกต้อง\n"
+"กรุณาติดตั้งแพ็กเกจของ Xnest เพื่อใช้ nested login "
+
+#: ../gui/gdmcomm.c:482
+msgid "The X server is not available. GDM may be misconfigured."
+msgstr "X server ใช้งานไม่ได้ ดูเหมือนว่า GDM จะมีการกำหนดค่าที่ไม่ถูกต้อง"
+
+#: ../gui/gdmcomm.c:485
+msgid ""
+"Trying to set an unknown logout action, or trying to set a logout action "
+"which is not available."
+msgstr ""
+"กำลังพยายามตั้งค่าการดำเนินการการออกจากระบบที่ไม่รู้จัก "
+"หรือการดำเนินการการออกจากระบบที่ไม่สามารถทำงานได้"
+
+#: ../gui/gdmcomm.c:488
+msgid "Virtual terminals not supported."
+msgstr "ไม่สนับสนุนเทอร์มินัลเสมือน"
+
+#: ../gui/gdmcomm.c:490
+msgid "Trying to change to an invalid virtual terminal number."
+msgstr "พยายามจะเปลี่ยนไปยังหมายเทอร์มินัลเสมือนที่ไม่ถูกต้อง"
+
+#: ../gui/gdmcomm.c:492
+msgid "Trying to update an unsupported configuration key."
+msgstr "พยายามที่จะปรับปรุงคีย์การกำหนดค่าที่ไม่มีการสนับสนุน"
+
+#: ../gui/gdmcomm.c:494
+msgid ""
+"You do not seem to have the authentication needed for this operation.  "
+"Perhaps your .Xauthority file is not set up correctly."
+msgstr ""
+"ดูเหมือนคุณจะไม่ได้รับการอนุญาตสิทธิ์ที่จำเป็นสำหรับการดำเนินการนี้ อาจจะเป็นเพราะแฟ้ม ."
+"Xauthority ของคุณมีการตั้งค่าไม่ถูกต้อง"
+
+#: ../gui/gdmcomm.c:498
+msgid "Too many messages were sent to gdm and it hung upon us."
+msgstr "มีข้อความส่งไปยัง gdm มากเกินไป ทำให้ gdm ค้างอยู่"
+
+#: ../gui/gdmcomm.c:501
+msgid "Unknown error occurred."
+msgstr "เกิดความผิดพลาดที่ไม่ทราบสาเหตุ"
+
+#. Translators: Translate this to '12-hour', or
+#. '24-hour'. Meaning of the translation is the
+#. default time format in your locale.
+#: ../gui/gdmcommon.c:343
+msgid "24-hour"
+msgstr "24-hour"
+
+#: ../gui/gdmflexiserver-xnest.desktop.in.h:1
+msgid "Log in as another user inside a nested window"
+msgstr "เข้าระบบในนามผู้ใช้อื่นในหน้าต่างซ้อน"
+
+#: ../gui/gdmflexiserver-xnest.desktop.in.h:2
+msgid "New Login in a Nested Window"
+msgstr "การเข้าระบบใหม่ใน Nested Window"
+
+#. markup
+#: ../gui/gdmflexiserver.c:105
+msgid "Cannot change display"
+msgstr "ไม่สามารถเปลี่ยนหน้าจอแสดงผล"
+
+#: ../gui/gdmflexiserver.c:182
+msgid "Nobody"
+msgstr "ไม่มีใคร"
+
+#: ../gui/gdmflexiserver.c:217
+#, c-format
+msgid "Display %s on virtual terminal %d"
+msgstr "ดิสเพลย์ %s บนเทอร์มินัลเสมือน %d"
+
+#: ../gui/gdmflexiserver.c:222
+#, c-format
+msgid "Nested display %s on virtual terminal %d"
+msgstr "ดิสเพลย์ซ้อน %s บนเทอร์มินัลเสมือน %d"
+
+#: ../gui/gdmflexiserver.c:252 ../gui/gdmlogin.c:2968
+#: ../gui/greeter/greeter_item_ulist.c:246
+msgid "Username"
+msgstr "ชื่อผู้ใช้"
+
+#: ../gui/gdmflexiserver.c:261
+msgid "Display"
+msgstr "หน้าจอแสดงผล"
+
+#: ../gui/gdmflexiserver.c:337
+msgid "Can't lock screen"
+msgstr "ไม่สามารถล็อคหน้าจอได้"
+
+#: ../gui/gdmflexiserver.c:350
+msgid "Can't disable xscreensaver display hacks"
+msgstr "ไม่สามารถปิดโปรแกรมรักษาหน้าจอชั่วคราวได้"
+
+#: ../gui/gdmflexiserver.c:374
+msgid "Open Displays"
+msgstr "เ_ปิดหน้าจอแสดงผล"
+
+#. parent
+#. flags
+#: ../gui/gdmflexiserver.c:377
+msgid "_Open New Display"
+msgstr "เปิด_หน้าจอแสดงผลใหม่"
+
+#: ../gui/gdmflexiserver.c:379
+msgid "Change to _Existing Display"
+msgstr "เปลี่ยนเป็นหน้าจอแสดงผลที่_มีอยู่"
+
+#: ../gui/gdmflexiserver.c:387
+msgid ""
+"There are some displays already open.  You can select one from the list "
+"below or open a new one."
+msgstr "มีหน้าจอแสดงผลบางอันเปิดอยู่ คุณสามารถเลือก 1 รายการจากรายการต่อไปนี้หรือเปิดใหม่"
+
+#: ../gui/gdmflexiserver.c:609
+msgid "Choose server"
+msgstr "เลือกเซิร์ฟเวอร์"
+
+#: ../gui/gdmflexiserver.c:620
+msgid "Choose the X server to start"
+msgstr "เลือก X server ที่จะเริ่มทำงาน"
+
+#: ../gui/gdmflexiserver.c:626
+msgid "Standard server"
+msgstr "เซิร์ฟเวอร์มาตรฐาน"
+
+#: ../gui/gdmflexiserver.c:692
+msgid "Send the specified protocol command to gdm"
+msgstr "ส่งคำสั่งโพรโทคอลที่ระบุไปยัง gdm"
+
+#: ../gui/gdmflexiserver.c:692
+msgid "COMMAND"
+msgstr "คำสั่ง"
+
+#: ../gui/gdmflexiserver.c:693
+msgid "Xnest mode"
+msgstr "โหมด Xnest"
+
+#: ../gui/gdmflexiserver.c:694
+msgid "Do not lock current screen"
+msgstr "ไม่ล็อคหน้าจอปัจจุบัน"
+
+#: ../gui/gdmflexiserver.c:695
+msgid "Debugging output"
+msgstr "การแสดงข้อความดีบั๊ก"
+
+#: ../gui/gdmflexiserver.c:696
+msgid "Authenticate before running --command"
+msgstr "ตรวจสอบสิทธิ์ก่อนเรียกทำงาน --command"
+
+#: ../gui/gdmflexiserver.c:697
+msgid "Start new flexible session; do not show popup"
+msgstr "เริ่มวาระยืดหยุ่นวาระใหม่; ไม่ต้องผุดเมนู"
+
+#. markup
+#: ../gui/gdmflexiserver.c:797
+msgid "You do not seem to have the authentication needed for this operation"
+msgstr "ดูเหมือนคุณจะไม่ได้รับการอนุญาตสิทธิ์ที่จำเป็นสำหรับการดำเนินการนี้"
+
+#: ../gui/gdmflexiserver.c:801
+msgid "Perhaps your .Xauthority file is not set up correctly."
+msgstr "แฟ้ม .Xauthority ของคุณอาจจะตั้งค่าไม่ถูกต้อง"
+
+#. markup
+#: ../gui/gdmflexiserver.c:826
+msgid "You do not seem to be logged in on the console"
+msgstr "ดูเหมือนคุณยังไม่ได้เข้าระบบที่คอนโซล"
+
+#: ../gui/gdmflexiserver.c:829
+msgid "Starting a new login only works correctly on the console."
+msgstr "การเริ่มต้นการเข้าระบบใหม่จะทำงานถูกต้องบนคอนโซลเท่านั้น"
+
+#. markup
+#: ../gui/gdmflexiserver.c:876
+msgid "Cannot start new display"
+msgstr "ไม่สามารถเริ่มการทำงานดิสเพลย์ชุดใหม่"
+
+#: ../gui/gdmflexiserver.desktop.in.h:1
+msgid "Log in as another user without logging out"
+msgstr "เข้าระบบเป็นผู้ใช้อื่นโดยไม่ได้ออกจากระบบ"
+
+#: ../gui/gdmflexiserver.desktop.in.h:2
+msgid "New Login"
+msgstr "การเข้าระบบใหม่"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:53
+msgid "A-M|Afrikaans"
+msgstr "A-M|Afrikaans"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:55
+msgid "A-M|Albanian"
+msgstr "A-M|Albanian"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:57
+msgid "A-M|Amharic"
+msgstr "A-M|Amharic"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:59
+msgid "A-M|Arabic (Egypt)"
+msgstr "A-M|Arabic (Egypt)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:61
+msgid "A-M|Arabic (Lebanon)"
+msgstr "A-M|Arabic (Lebanon)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:63
+msgid "A-M|Armenian"
+msgstr "A-M|Armenian"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:65
+msgid "A-M|Azerbaijani"
+msgstr "A-M|Azerbaijani"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:67
+msgid "A-M|Basque"
+msgstr "A-M|Basque"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:69
+msgid "A-M|Belarusian"
+msgstr "A-M|Belarusian"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:71
+msgid "A-M|Bengali"
+msgstr "A-M|Bengali"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:73
+msgid "A-M|Bengali (India)"
+msgstr "A-M|Bengali (India)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:75
+msgid "A-M|Bulgarian"
+msgstr "A-M|Bulgarian"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:77
+msgid "A-M|Bosnian"
+msgstr "A-M|Bosnian"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:79
+msgid "A-M|Catalan"
+msgstr "A-M|Catalan"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:81
+msgid "A-M|Chinese (China Mainland)"
+msgstr "A-M|Chinese (China Mainland)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:83
+msgid "A-M|Chinese (Hong Kong)"
+msgstr "A-M|Chinese (Hong Kong)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:85
+msgid "A-M|Chinese (Singapore)"
+msgstr "A-M|Chinese (Singapore)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:87
+msgid "A-M|Chinese (Taiwan)"
+msgstr "A-M|Chinese (Taiwan)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:89
+msgid "A-M|Croatian"
+msgstr "A-M|Croatian"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:91
+msgid "A-M|Czech"
+msgstr "A-M|Czech"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:93
+msgid "A-M|Danish"
+msgstr "A-M|Danish"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:95
+msgid "A-M|Dutch"
+msgstr "A-M|Dutch"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:97
+msgid "A-M|English (USA)"
+msgstr "A-M|English (USA)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:99
+msgid "A-M|English (Australia)"
+msgstr "A-M|English (Australia)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:101
+msgid "A-M|English (UK)"
+msgstr "A-M|English (UK)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:103
+msgid "A-M|English (Canada)"
+msgstr "A-M|English (Canada)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:105
+msgid "A-M|English (Ireland)"
+msgstr "A-M|English (Ireland)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:107
+msgid "A-M|English (Denmark)"
+msgstr "A-M|English (Denmark)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:109
+msgid "A-M|English (South Africa)"
+msgstr "A-M|English (South Africa)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:111
+msgid "A-M|Estonian"
+msgstr "A-M|Estonian"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:113
+msgid "A-M|Finnish"
+msgstr "A-M|Finnish"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:115
+msgid "A-M|French"
+msgstr "A-M|French"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:117
+msgid "A-M|French (Belgium)"
+msgstr "A-M|French (Belgium)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:119
+msgid "A-M|French (Switzerland)"
+msgstr "A-M|French (Switzerland)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:121
+msgid "A-M|Galician"
+msgstr "A-M|Galician"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:123
+msgid "A-M|German"
+msgstr "A-M|German"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:125
+msgid "A-M|German (Austria)"
+msgstr "A-M|German (Austria)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:127
+msgid "A-M|German (Switzerland)"
+msgstr "A-M|German (Switzerland)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:129
+msgid "A-M|Greek"
+msgstr "A-M|Greek"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:131
+msgid "A-M|Gujarati"
+msgstr "A-M|Gujarati"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:133 ../gui/gdmlanguages.c:135
+msgid "A-M|Hebrew"
+msgstr "A-M|Hebrew"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:137
+msgid "A-M|Hindi"
+msgstr "A-M|Hindi"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:139
+msgid "A-M|Hungarian"
+msgstr "A-M|Hungarian"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:141
+msgid "A-M|Icelandic"
+msgstr "A-M|Icelandic"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:143
+msgid "A-M|Indonesian"
+msgstr "A-M|Indonesian"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:145
+msgid "A-M|Interlingua"
+msgstr "A-M|Interlingua"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:147
+msgid "A-M|Irish"
+msgstr "A-M|Irish"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:149
+msgid "A-M|Italian"
+msgstr "A-M|Italian"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:151
+msgid "A-M|Japanese"
+msgstr "A-M|Japanese"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:153
+msgid "A-M|Kannada"
+msgstr "A-M|Kannada"
+
+#. Note translate the A-M to the A-M you used in the group label
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:156
+msgid "A-M|Kinyarwanda"
+msgstr "A-M|Kinyarwanda"
+
+#: ../gui/gdmlanguages.c:157
+msgid "A-M|Korean"
+msgstr "A-M|Korean"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:159
+msgid "A-M|Latvian"
+msgstr "A-M|Latvian"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:161
+msgid "A-M|Lithuanian"
+msgstr "A-M|Lithuanian"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:163
+msgid "A-M|Macedonian"
+msgstr "A-M|Macedonian"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:165
+msgid "A-M|Malay"
+msgstr "A-M|Malay"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:167
+msgid "A-M|Malayalam"
+msgstr "A-M|Malayalam"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:169
+msgid "A-M|Marathi"
+msgstr "A-M|Marathi"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: ../gui/gdmlanguages.c:171
+msgid "A-M|Mongolian"
+msgstr "A-M|Mongolian"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:173
+msgid "N-Z|Northern Sotho"
+msgstr "N-Z|Northern Sotho"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:175
+msgid "N-Z|Norwegian (bokmal)"
+msgstr "N-Z|Norwegian (bokmal)"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:177
+msgid "N-Z|Norwegian (nynorsk)"
+msgstr "N-Z|Norwegian (nynorsk)"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:179
+msgid "N-Z|Oriya"
+msgstr "N-Z|Oriya"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:181
+msgid "N-Z|Panjabi"
+msgstr "N-Z|Panjabi"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:183
+msgid "N-Z|Persian"
+msgstr "N-Z|Persian"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:185
+msgid "N-Z|Polish"
+msgstr "N-Z|Polish"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:187
+msgid "N-Z|Portuguese"
+msgstr "N-Z|Portuguese"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:189
+msgid "N-Z|Portuguese (Brazilian)"
+msgstr "N-Z|Portuguese (Brazilian)"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:191
+msgid "N-Z|Romanian"
+msgstr "N-Z|Romanian"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:193
+msgid "N-Z|Russian"
+msgstr "N-Z|Russian"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:195 ../gui/gdmlanguages.c:197
+msgid "N-Z|Serbian"
+msgstr "N-Z|Serbian"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:199
+msgid "N-Z|Serbian (Latin)"
+msgstr "N-Z|Serbian (Latin)"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:201
+msgid "N-Z|Serbian (Jekavian)"
+msgstr "N-Z|Serbian (Jekavian)"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:203
+msgid "N-Z|Slovak"
+msgstr "N-Z|Slovak"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:205
+msgid "N-Z|Slovenian"
+msgstr "N-Z|Slovenian"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:207
+msgid "N-Z|Spanish"
+msgstr "N-Z|Spanish"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:209
+msgid "N-Z|Spanish (Mexico)"
+msgstr "N-Z|Spanish (Mexico)"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:211
+msgid "N-Z|Swedish"
+msgstr "N-Z|Swedish"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:213
+msgid "N-Z|Swedish (Finland)"
+msgstr "N-Z|Swedish (Finland)"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:215
+msgid "N-Z|Tamil"
+msgstr "N-Z|Tamil"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:217
+msgid "N-Z|Telugu"
+msgstr "N-Z|Telugu"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:219
+msgid "N-Z|Thai"
+msgstr "N-Z|Thai"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:221
+msgid "N-Z|Turkish"
+msgstr "N-Z|Turkish"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:223
+msgid "N-Z|Ukrainian"
+msgstr "N-Z|Ukrainian"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:225
+msgid "N-Z|Vietnamese"
+msgstr "N-Z|Vietnamese"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:227
+msgid "N-Z|Walloon"
+msgstr "N-Z|Walloon"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:229
+msgid "N-Z|Welsh"
+msgstr "N-Z|Welsh"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:231
+msgid "N-Z|Yiddish"
+msgstr "N-Z|Yiddish"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: ../gui/gdmlanguages.c:233
+msgid "N-Z|Zulu"
+msgstr "N-Z|Zulu"
+
+#. This is the POSIX/C locale for english, should really be in Other
+#: ../gui/gdmlanguages.c:235
+msgid "Other|POSIX/C English"
+msgstr "Other|POSIX/C English"
+
+#. This should be the same as in the front of the language strings
+#. * else the languages will appear in the "Other" submenu
+#: ../gui/gdmlanguages.c:419
+msgid "A-M"
+msgstr "A-M"
+
+#. This should be the same as in the front of the language strings
+#. * else the languages will appear in the "Other" submenu
+#: ../gui/gdmlanguages.c:427
+msgid "N-Z"
+msgstr "N-Z"
+
+#: ../gui/gdmlogin.c:419
+msgid "Cannot start background application"
+msgstr "เปิดโปรแกรมทำงานเบื้องหลังไม่สำเร็จ"
+
+#: ../gui/gdmlogin.c:420
+#, c-format
+msgid "Cannot run command '%s': %s."
+msgstr "ไม่สามารถเรียกโปรแกรม '%s': %s"
+
+#: ../gui/gdmlogin.c:494
+#, c-format
+msgid "User %s will login in %d seconds"
+msgstr "ผู้ใช้ %s จะเข้าระบบภายใน %d วินาที"
+
+#: ../gui/gdmlogin.c:498 ../gui/greeter/greeter_parser.c:1107
+#, c-format
+msgid "User %s will login in %d second"
+msgid_plural "User %s will login in %d seconds"
+msgstr[0] "ผู้ใช้ %s จะเข้าระบบภายใน %d วินาที"
+msgstr[1] "ผู้ใช้ %s จะเข้าระบบภายใน %d วินาที"
+
+#: ../gui/gdmlogin.c:725
+#, c-format
+msgid "%s: String too long!"
+msgstr "%s: ข้อความยาวเกินไป"
+
+#: ../gui/gdmlogin.c:727
+#, c-format
+msgid "%sWelcome to %s%s"
+msgstr "%s ยินดีต้อนรับสู่ %s%s"
+
+#: ../gui/gdmlogin.c:812 ../gui/greeter/greeter_system.c:63
+msgid "Are you sure you want to restart the computer?"
+msgstr "คุณแน่ใจหรือไม่ ว่าจะเริ่มเปิดระบบคอมพิวเตอร์ใหม่?"
+
+#. markup
+#: ../gui/gdmlogin.c:814 ../gui/gdmlogin.c:2841
+msgid "_Restart"
+msgstr "เปิดเครื่องใ_หม่"
+
+#: ../gui/gdmlogin.c:826 ../gui/greeter/greeter_system.c:76
+msgid "Are you sure you want to shut down the computer?"
+msgstr "คุณแน่ใจหรือไม่ ว่าจะปิดเครื่อง?"
+
+#. markup
+#: ../gui/gdmlogin.c:828 ../gui/gdmlogin.c:2851
+#: ../gui/greeter/greeter_parser.c:1077 ../gui/greeter/greeter_system.c:77
+#: ../gui/greeter/greeter_system.c:198
+msgid "Shut _Down"
+msgstr "_ปิดเครื่อง"
+
+#: ../gui/gdmlogin.c:848 ../gui/greeter/greeter_system.c:88
+msgid "Are you sure you want to suspend the computer?"
+msgstr "คุณแน่ใจหรือไม่ ว่าจะหยุดทำงานเครื่องชั่วคราว?"
+
+#. markup
+#: ../gui/gdmlogin.c:850 ../gui/gdmlogin.c:2861
+#: ../gui/greeter/greeter_system.c:89
+msgid "_Suspend"
+msgstr "ห_ยุดทำงานชั่วคราว"
+
+#: ../gui/gdmlogin.c:880 ../gui/greeter/greeter.c:182
+#, c-format
+msgid "%s: No configuration file: %s. Using defaults."
+msgstr "%s: ไม่พบแฟ้มการกำหนดค่า: %s กำลังใช้ค่าปริยาย"
+
+#: ../gui/gdmlogin.c:996 ../gui/greeter/greeter.c:301
+msgid "TimedLoginDelay was less than 5.  I'll just use 5."
+msgstr "เวลาที่หน่วงในเข้าระบบน้อยกว่า 5 วินาที ระบบจะใช้ 5 วินาที"
+
+#: ../gui/gdmlogin.c:1097 ../gui/greeter/greeter_session.c:119
+#, c-format
+msgid ""
+"Your preferred session type %s is not installed on this computer.\n"
+"Do you wish to make %s the default for future sessions?"
+msgstr ""
+"วาระชนิด %s ที่คุณต้องการ ไม่ได้ติดตั้งอยู่ในระบบ\n"
+"คุณต้องการใช้ %s เป็นวาระปริยายหรือไม่?"
+
+#. markup
+#: ../gui/gdmlogin.c:1104 ../gui/gdmlogin.c:1132 ../gui/gdmlogin.c:1207
+#: ../gui/greeter/greeter_action_language.c:161
+#: ../gui/greeter/greeter_session.c:125 ../gui/greeter/greeter_session.c:155
+msgid "Make _Default"
+msgstr "กำหนดให้เป็นค่า_ปริยาย"
+
+#: ../gui/gdmlogin.c:1104 ../gui/greeter/greeter_session.c:125
+msgid "Just _Log In"
+msgstr "เพิ่งเ_ข้าระบบ"
+
+#. never_encoding
+#. no_group
+#. untranslated
+#. markup
+#: ../gui/gdmlogin.c:1123 ../gui/gdmlogin.c:1201
+#: ../gui/greeter/greeter_action_language.c:155
+#: ../gui/greeter/greeter_session.c:147
+#, c-format
+msgid ""
+"You have chosen %s for this session, but your default setting is %s.\n"
+"Do you wish to make %s the default for future sessions?"
+msgstr ""
+"คุณได้เลือก %s สำหรับวาระนี้ แต่ค่าปริยายที่คุณกำหนดไว้คือ %s\n"
+"คุณต้องการใช้ %s เป็นวาระปริยายต่อไปหรือไม่?"
+
+#: ../gui/gdmlogin.c:1132 ../gui/gdmlogin.c:1207
+#: ../gui/greeter/greeter_action_language.c:161
+#: ../gui/greeter/greeter_session.c:155
+msgid "Just For _This Session"
+msgstr "เพียงแค่วาระ_นี้เท่านั้น"
+
+#: ../gui/gdmlogin.c:1142 ../gui/greeter/greeter_session.c:168
+#, c-format
+msgid ""
+"You have chosen %s for this session.\n"
+"If you wish to make %s the default for future sessions,\n"
+"run the 'switchdesk' utility\n"
+"(System->Desktop Switching Tool from the panel menu)."
+msgstr ""
+"คุณได้เลือก %s สำหรับวาระนี้\n"
+"ถ้าคุณอยากให้ %s เป็นวาระปริยายต่อไป\n"
+"ให้เรียกคำสั่ง 'switchdesk'\n"
+"(เครื่องมือระบบ->เครื่องมือสลับเดสก์ท็อป จากเมนูแพเนล)"
+
+#: ../gui/gdmlogin.c:1183 ../gui/gdmlogin.c:1192
+#: ../gui/greeter/greeter_action_language.c:71
+#: ../gui/greeter/greeter_action_language.c:139
+#: ../gui/greeter/greeter_action_language.c:147
+msgid "System Default"
+msgstr "ค่าปริยายของระบบ"
+
+#: ../gui/gdmlogin.c:1317 ../gui/gdmlogin.c:1331 ../gui/gdmlogin.c:1945
+#: ../gui/gdmlogin.c:2452 ../gui/gdmlogin.c:3074
+msgid "_Username:"
+msgstr "_ชื่อผู้ใช้:"
+
+#: ../gui/gdmlogin.c:1405
+#, c-format
+msgid "%s session selected"
+msgstr "เลือกวาระ %s"
+
+#: ../gui/gdmlogin.c:1426 ../gui/gdmlogin.c:1544
+#: ../gui/greeter/greeter_session.c:263
+msgid "_Last"
+msgstr "_ล่าสุด"
+
+#. never_encoding
+#. no_group
+#. untranslated
+#. makrup
+#: ../gui/gdmlogin.c:1509
+#, c-format
+msgid "%s language selected"
+msgstr "เลือกภาษา %s"
+
+#: ../gui/gdmlogin.c:1555
+msgid "_System Default"
+msgstr "_ค่าปริยายของระบบ"
+
+#: ../gui/gdmlogin.c:1587
+msgid "_Other"
+msgstr "_อื่นๆ"
+
+#: ../gui/gdmlogin.c:1977
+msgid "_Password:"
+msgstr "_รหัสผ่าน:"
+
+#. markup
+#. translators:  This is a nice and evil eggie text, translate
+#. * to your favourite currency
+#: ../gui/gdmlogin.c:2210 ../gui/greeter/greeter.c:562
+msgid "Please insert 25 cents to log in."
+msgstr "กรุณาหยอดเหรียญ 10 บาทเพื่อเข้าระบบ"
+
+#: ../gui/gdmlogin.c:2573
+msgid "GNOME Desktop Manager"
+msgstr "ตัวจัดการเดสก์ท็อปของ GNOME"
+
+#: ../gui/gdmlogin.c:2599 ../gui/greeter/greeter_item.c:157
+msgid "%a %b %d, %H:%M"
+msgstr "%a %e %b, %H:%M"
+
+#. Translators: You should translate time part as
+#. %H:%M if your language does not have AM and PM
+#. equivalent.  Note: %l is a strftime option for
+#. 12-hour clock format
+#: ../gui/gdmlogin.c:2605 ../gui/greeter/greeter_item.c:161
+msgid "%a %b %d, %l:%M %p"
+msgstr "%a %e %b, %l:%M %p"
+
+#: ../gui/gdmlogin.c:2654
+msgid "Finger"
+msgstr "Finger"
+
+#: ../gui/gdmlogin.c:2758
+msgid "GDM Login"
+msgstr "การเข้าระบบของ GDM"
+
+#: ../gui/gdmlogin.c:2801 ../gui/greeter/greeter_parser.c:1057
+msgid "_Session"
+msgstr "_วาระ"
+
+#: ../gui/gdmlogin.c:2808 ../gui/greeter/greeter_parser.c:1052
+msgid "_Language"
+msgstr "_ภาษา"
+
+#: ../gui/gdmlogin.c:2820 ../gui/greeter/greeter_system.c:152
+msgid "_XDMCP Chooser..."
+msgstr "ตัวเ_ลือก XDMCP..."
+
+#: ../gui/gdmlogin.c:2831 ../gui/greeter/greeter_system.c:167
+msgid "_Configure Login Manager..."
+msgstr "การกำหนด_ค่าตัวจัดการการเข้าระบบ..."
+
+#: ../gui/gdmlogin.c:2871 ../gui/greeter/greeter_parser.c:1062
+msgid "_Actions"
+msgstr "_ปฏิบัติการ"
+
+#: ../gui/gdmlogin.c:2880
+msgid "_Theme"
+msgstr "ชุด_ตกแต่ง"
+
+#: ../gui/gdmlogin.c:2891 ../gui/greeter/greeter_canvas_item.c:165
+#: ../gui/greeter/greeter_parser.c:1072
+msgid "_Quit"
+msgstr "_ออกจากระบบ"
+
+#: ../gui/gdmlogin.c:2893 ../gui/greeter/greeter_canvas_item.c:167
+#: ../gui/greeter/greeter_parser.c:1067
+msgid "D_isconnect"
+msgstr "_ยกเลิกการเชื่อมต่อ"
+
+#: ../gui/gdmlogin.c:2961 ../gui/greeter/greeter_item_ulist.c:240
+msgid "Icon"
+msgstr "ไ_อคอน"
+
+#. markup
+#: ../gui/gdmlogin.c:3621 ../gui/gdmlogin.c:3652 ../gui/gdmlogin.c:3696
+#: ../gui/greeter/greeter.c:803 ../gui/greeter/greeter.c:835
+#: ../gui/greeter/greeter.c:880
+msgid "Cannot start the greeter"
+msgstr "ไม่สามารถเริ่มต้นทำงานหน้าต่างต้อนรับได้"
+
+#: ../gui/gdmlogin.c:3622 ../gui/gdmlogin.c:3653
+#, c-format
+msgid ""
+"The greeter version (%s) does not match the daemon version.  You have "
+"probably just upgraded gdm.  Please restart the gdm daemon or the computer."
+msgstr ""
+"รุ่นของหน้าต่างต้อนรับ (%s) ไม่ตรงกับรุ่นของดีมอน  คุณอาจจะเพิ่งปรับปรุงรุ่นของ gdm  "
+"กรุณาเริ่มการทำงานดีมอนของ gdm ใหม่ หรือเริ่มระบบคอมพิวเตอร์ใหม่"
+
+#: ../gui/gdmlogin.c:3659 ../gui/greeter/greeter.c:887
+msgid "Restart"
+msgstr "เริ่มทำงานใหม่"
+
+#: ../gui/gdmlogin.c:3697
+#, c-format
+msgid ""
+"The greeter version (%s) does not match the daemon version (%s).  You have "
+"probably just upgraded gdm.  Please restart the gdm daemon or the computer."
+msgstr ""
+"รุ่นของหน้าต่างต้อนรับ (%s) ไม่ตรงกับรุ่นของดีมอน (%s)  คุณอาจจะเพิ่งปรับปรุงรุ่น gdm  "
+"กรุณาเริ่มการทำงานดีมอนของ gdm ใหม่ หรือเริ่มระบบคอมพิวเตอร์ใหม่"
+
+#: ../gui/gdmlogin.c:3703
+msgid "Restart gdm"
+msgstr "เริ่ม GDM ใหม่"
+
+#: ../gui/gdmlogin.c:3705
+msgid "Restart computer"
+msgstr "เปิดระบบคอมพิวเตอร์ใหม่"
+
+#: ../gui/gdmlogin.c:3740
+#, c-format
+msgid "Can't open DefaultImage: %s. Suspending face browser!"
+msgstr "ไม่สามารถเปิดรูปปริยาย: %s จะหยุดทำงานหน้าต่างแสดงผู้ใช้ชั่วคราว!"
+
+#. markup
+#: ../gui/gdmlogin.c:3903 ../gui/greeter/greeter.c:1537
+msgid "Session directory is missing"
+msgstr "ไม่ได้กำหนดไดเรกทอรีวาระ"
+
+#: ../gui/gdmlogin.c:3905 ../gui/greeter/greeter.c:1539
+msgid ""
+"Your session directory is missing or empty!  There are two available "
+"sessions you can use, but you should log in and correct the gdm "
+"configuration."
+msgstr ""
+"ไดเรกทอรีวาระขาดหายไปหรือไม่มีเนื้อหา  มีวาระอยู่สองวาระที่คุณสามารถใช้ได้ "
+"แต่คุณก็ควรเข้าระบบและแก้ไขการกำหนดค่าของ gdm ให้ถูกต้อง"
+
+#. markup
+#: ../gui/gdmlogin.c:3929 ../gui/greeter/greeter.c:1564
+msgid "Configuration is not correct"
+msgstr "การกำหนดค่าไม่ถูกต้อง"
+
+#: ../gui/gdmlogin.c:3931 ../gui/greeter/greeter.c:1566
+msgid ""
+"The configuration file contains an invalid command line for the login "
+"dialog, so running the default command.  Please fix your configuration."
+msgstr ""
+"แฟ้มการกำหนดค่ามีบรรทัดคำสั่งที่ไม่ถูกต้องสำหรับเรียกไดอะล็อกการเข้าระบบ ดังนั้น "
+"ระบบจะเรียกคำสั่งปริยายแทน  กรุณาแก้ไขการกำหนดค่าของคุณ"
+
+#. markup
+#: ../gui/gdmlogin.c:3956 ../gui/greeter/greeter.c:1593
+msgid "No configuration was found"
+msgstr "ไม่พบค่ากำหนด"
+
+#: ../gui/gdmlogin.c:3958 ../gui/greeter/greeter.c:1595
+msgid ""
+"The configuration was not found.  GDM is using defaults to run this "
+"session.  You should log in and create a configuration file with the GDM "
+"configuration application."
+msgstr ""
+"ไม่พบการกำหนดค่า  GDM จะใช้ค่าปริยายเพื่อเรียกทำงานวาระนี้  "
+"คุณควรเข้าระบบและสร้างแฟ้มการกำหนดค่าด้วยโปรแกรมกำหนดค่าของ GDM"
+
+#. markup
+#: ../gui/gdmphotosetup.c:168
+msgid "Cannot open file"
+msgstr "ไม่สามารถเปิดแฟ้มได้"
+
+#: ../gui/gdmphotosetup.c:169
+#, c-format
+msgid "File %s cannot be opened for writing\n"
+msgstr "ไม่สามารถเปิดแฟ้ม %s เพื่อเขียนได้\n"
+
+#: ../gui/gdmphotosetup.c:234
+msgid "Select Image"
+msgstr "เลือกรูป"
+
+#: ../gui/gdmphotosetup.c:256
+msgid "All Images"
+msgstr "รูปภาพทั้งหมด"
+
+#. Filter name: First description then file extension, eg. "The PNG-Format (*.png)".
+#: ../gui/gdmphotosetup.c:276
+#, c-format
+msgid "%s (*.%s)"
+msgstr "%s (*.%s)"
+
+#: ../gui/gdmphotosetup.desktop.in.h:1
+msgid ""
+"Change the picture that will show in the GDM (login manager) face browser"
+msgstr "เปลี่ยนรูปภาพที่จะใช้แสดงในหน้าต่างแสดงผู้ใช้ของ GDM (ตัวจัดการการเข้าระบบ) "
+
+#: ../gui/gdmphotosetup.desktop.in.h:2
+msgid "Login Photo"
+msgstr "รูปภาพเข้าระบบ"
+
+#: ../gui/gdmphotosetup.glade.h:1 ../gui/gdmsetup.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: ../gui/gdmphotosetup.glade.h:2
+msgid "<b>Selection</b>"
+msgstr "<b>เลือกรูปภาพ</b>"
+
+#: ../gui/gdmphotosetup.glade.h:3
+msgid "<b>User Image</b>"
+msgstr "<b>รูปผู้ใช้</b>"
+
+#: ../gui/gdmphotosetup.glade.h:4
+msgid "User Image"
+msgstr "รูปผู้ใช้"
+
+#: ../gui/gdmphotosetup.glade.h:5
+msgid "_Browse"
+msgstr "เ_รียกดู"
+
+#: ../gui/gdmsession.c:129 ../gui/gdmsession.c:292
+msgid "Failsafe _GNOME"
+msgstr "Failsafe _Gnome"
+
+#: ../gui/gdmsession.c:130 ../gui/gdmsession.c:293
+msgid ""
+"This is a failsafe session that will log you into GNOME. No startup scripts "
+"will be read and it is only to be used when you can't log in otherwise.  "
+"GNOME will use the 'Default' session."
+msgstr ""
+"นี่คือวาระ failsafe ที่จะนำคุณเข้าสู่ GNOME โดยไม่มีการอ่านสคริปต์เริ่มทำงาน "
+"วาระนี้ใช้เมื่อคุณไม่สามารถเข้าระบบด้วยวิธีอื่นเท่านั้น  GNOME จะใช้วาระ 'ปริยาย'"
+
+#: ../gui/gdmsession.c:140 ../gui/gdmsession.c:303
+msgid "Failsafe _Terminal"
+msgstr "Failsafe _Terminal"
+
+#: ../gui/gdmsession.c:141 ../gui/gdmsession.c:304
+msgid ""
+"This is a failsafe session that will log you into a terminal.  No startup "
+"scripts will be read and it is only to be used when you can't log in "
+"otherwise.  To exit the terminal, type 'exit'."
+msgstr ""
+"นี่คือวาระ failsafe ที่จะนำคุณเข้าสู่ระบบผ่านเทอร์มินัล โดยไม่มีการอ่านสคริปต์เริ่มทำงาน "
+"วาระนี้ใช้เมื่อคุณไม่สามารถเข้าระบบด้วยวิธีอื่นเท่านั้น การออกจากเทอร์มินัล ให้พิมพ์ 'exit'"
+
+#: ../gui/gdmsession.c:277
+#, c-format
+msgid "%s: Session directory %s not found!"
+msgstr "%s: ไม่พบไดเรกทอรีวาระ %s"
+
+#: ../gui/gdmsession.c:284
+msgid "Yikes, nothing found in the session directory."
+msgstr "ไม่พบอะไรเลยในไดเรกทอรีวาระ"
+
+#: ../gui/gdmsession.c:320
+msgid "No default session link found. Using Failsafe GNOME.\n"
+msgstr "ไม่พบวาระปริยาย จะใช้ Failsafe GNOME\n"
+
+#. markup
+#: ../gui/gdmsetup.c:209
+msgid ""
+"An error occurred while trying to contact the login screens.  Not all "
+"updates may have taken effect."
+msgstr ""
+"เกิดความผิดพลาดขณะพยายามติดต่อกับหน้าจอเข้าระบบ  อาจเกิดจากการไม่ได้ปรับปรุงครบทั้งหมด"
+
+#. markup
+#: ../gui/gdmsetup.c:870
+msgid "Autologin or timed login to the root account is not allowed."
+msgstr "ไม่อนุญาตให้เข้าระบบเป็น root โดยอัตโนมัติหรือผ่านการตั้งเวลา"
+
+#: ../gui/gdmsetup.c:1664 ../gui/gdmsetup.c:2293
+msgid "Open File"
+msgstr "เปิดแฟ้ม"
+
+#: ../gui/gdmsetup.c:1680
+msgid "PNG and JPEG"
+msgstr "PNG และ JPEG"
+
+#: ../gui/gdmsetup.c:2137 ../gui/gdmsetup.c:2177 ../gui/gdmsetup.c:2393
+#: ../gui/gdmsetup.c:2403 ../gui/gdmsetup.c:2413
+msgid "None"
+msgstr "ไม่มี"
+
+#: ../gui/gdmsetup.c:2302
+msgid "All files"
+msgstr "ทั้งหมด"
+
+#: ../gui/gdmsetup.c:3051
+msgid "Archive is not of a subdirectory"
+msgstr "แฟ้มจัดเก็บไม่ได้เก็บข้อมูลในไดเรกทอรีย่อย"
+
+#: ../gui/gdmsetup.c:3059
+msgid "Archive is not of a single subdirectory"
+msgstr "แฟ้มจัดเก็บไม่ได้เก็บข้อมูลในไดเรกทอรีย่อยเดียว"
+
+#: ../gui/gdmsetup.c:3083 ../gui/gdmsetup.c:3161
+msgid "File not a tar.gz or tar archive"
+msgstr "ไม่ใช่แฟ้มนามสกุล tar.gz หรือแฟ้มจัดเก็บข้อมูลของ tar"
+
+#: ../gui/gdmsetup.c:3085
+msgid "Archive does not include a GdmGreeterTheme.info file"
+msgstr "แฟ้มจัดเก็บข้อมูลไม่มีแฟ้ม GdmGreeterTheme.info อยู่ด้วย"
+
+#: ../gui/gdmsetup.c:3107
+msgid "File does not exist"
+msgstr "ไม่มีแฟ้มอยู่"
+
+#. markup
+#: ../gui/gdmsetup.c:3222
+msgid "No file selected"
+msgstr "ไม่มีแฟ้มที่ถูกเลือก"
+
+#. markup
+#: ../gui/gdmsetup.c:3250
+msgid "Not a theme archive"
+msgstr "ไม่ใช่แฟ้มจัดเก็บชุดตกแต่ง"
+
+#: ../gui/gdmsetup.c:3251
+#, c-format
+msgid "Details: %s"
+msgstr "รายละเอียด: %s"
+
+#. FIXME: if exists already perhaps we could also have an
+#. * option to change the dir name
+#: ../gui/gdmsetup.c:3269
+#, c-format
+msgid ""
+"Theme directory '%s' seems to be already installed. Install again anyway?"
+msgstr "ดูเหมือนว่าไดเรกทอรีของชุดตกแต่ง '%s' ได้ติดตั้งไว้แล้ว จะติดตั้งอีกครั้งหรือไม่?"
+
+#. markup
+#: ../gui/gdmsetup.c:3355
+msgid "Some error occurred when installing the theme"
+msgstr "เกิดความผิดพลาดบางอย่างขณะติดตั้งชุดตกแต่ง"
+
+#: ../gui/gdmsetup.c:3395
+msgid "Select new theme archive to install"
+msgstr "เลือกแฟ้มจัดเก็บข้อมูลชุดตกแต่งใหม่เพื่อติดตั้ง"
+
+#: ../gui/gdmsetup.c:3399
+msgid "_Install"
+msgstr "_ติดตั้ง"
+
+#: ../gui/gdmsetup.c:3468
+#, c-format
+msgid "Do you really wish to remove theme '%s' from the system?"
+msgstr "คุณต้องการที่จะเอาชุดตกแต่ง %s ออกจากระบบจริงหรือไม่ ?"
+
+#: ../gui/gdmsetup.c:3486
+msgid "_Remove Theme"
+msgstr "_ลบชุดตกแต่ง"
+
+#. This is the temporary help dialog
+#: ../gui/gdmsetup.c:4240
+#, c-format
+msgid ""
+"This configuration window changes settings for the GDM daemon, which is the "
+"graphical login screen for GNOME.  Changes that you make will take effect "
+"immediately.\n"
+"\n"
+"Note that not all configuration options are listed here.  You may want to "
+"edit %s if you cannot find what you are looking for.\n"
+"\n"
+"For complete documentation see the GNOME help browser under the \"Desktop\" "
+"category."
+msgstr ""
+"หน้าต่างกำหนดค่านี้ ใช้เปลี่ยนการตั้งค่าของดีมอนของ GDM ซึ่งเป็นหน้าจอเข้าระบบแบบกราฟิกของ "
+"GNOME  การเปลี่ยนแปลงของคุณจะมีผลทันที\n"
+"\n"
+"โปรดสังเกตว่าตัวเลือกการกำหนดค่าไม่ได้แสดงในที่นี้ทั้งหมด  คุณอาจต้องการแก้ไข %s "
+"ถ้าคุณไม่สามารถค้นหาสิ่งที่คุณต้องการ\n"
+"\n"
+"สำหรับเอกสารที่สมบูรณ์ให้ดูที่คำแนะนำวิธีใช้ของ GNOME ภายในหมวด \"Desktop\""
+
+#. markup
+#: ../gui/gdmsetup.c:4681
+msgid "You must be the root user to configure GDM."
+msgstr "คุณต้องเป็น root เพื่อกำหนดค่า GDM"
+
+#. EOF
+#: ../gui/gdmsetup.desktop.in.h:1
+msgid "Configure the login screen (GNOME Display Manager)"
+msgstr "ตั้งค่าหน้าจอเข้าระบบ (Gnome Display Manager)"
+
+#: ../gui/gdmsetup.desktop.in.h:2 ../gui/gdmsetup.glade.h:52
+msgid "Login Screen Setup"
+msgstr "การตั้งค่าหน้าจอเข้าระบบ"
+
+#: ../gui/gdmsetup.glade.h:2
+msgid "     "
+msgstr "    "
+
+#: ../gui/gdmsetup.glade.h:3
+msgid "<"
+msgstr "<"
+
+#: ../gui/gdmsetup.glade.h:4
+msgid "<b>Server Settings</b>"
+msgstr "<b>ค่าตั้งของเซิร์ฟเวอร์</b>"
+
+#: ../gui/gdmsetup.glade.h:5
+msgid "<b>Servers to Start</b>"
+msgstr "<b>เซิร์ฟเวอร์ที่จะเปิด</b>"
+
+#: ../gui/gdmsetup.glade.h:6
+msgid ""
+"<b>WARNING:</b> Placing values in this section that your Xserver does not "
+"support will stop your Xserver\n"
+"from restarting (effectively not allowing this configuration application to "
+"run), BE CAREFUL!"
+msgstr ""
+"<b>คำเตือน:</b> การกำหนดค่าในหมวดนี้ด้วยค่าที่เอ็กซ์เซิร์ฟเวอร์ของคุณไม่สนับสนุน "
+"อาจทำให้เอ็กซ์เซิร์ฟเวอร์ของคุณไม่ทำงาน\n"
+"(ซึ่งหมายถึงการไม่สามารถรันโปรแกรมตั้งค่านี้ได้อีก) <b>โปรดใช้ความระมัดระวัง!</b>"
+
+#: ../gui/gdmsetup.glade.h:8
+msgid ">"
+msgstr ">"
+
+#: ../gui/gdmsetup.glade.h:9
+msgid "Accessibility"
+msgstr "ระบบอำนวยการใช้งาน"
+
+#: ../gui/gdmsetup.glade.h:10
+msgid "Add/Modify Server"
+msgstr "เพิ่ม/แก้ไขเซิร์ฟเวอร์"
+
+#: ../gui/gdmsetup.glade.h:11
+msgid "Allow _configuration from the login screen"
+msgstr "อนุญาตให้มีการ_กำหนดค่าจากหน้าจอเข้าระบบ"
+
+#: ../gui/gdmsetup.glade.h:12
+msgid "Allow _root to login with GDM"
+msgstr "_อนุญาตให้ root เข้าระบบด้วย GDM"
+
+#: ../gui/gdmsetup.glade.h:13
+msgid "Allow remote _timed logins"
+msgstr "อนุญาตให้เข้าระบบจากเครื่องอื่นผ่านการตั้งเ_วลา"
+
+#: ../gui/gdmsetup.glade.h:14
+msgid "Allow root to login r_emotely with GDM"
+msgstr "อนุญาตให้ root เ_ข้าระบบจากเครื่องอื่นด้วย GDM"
+
+#: ../gui/gdmsetup.glade.h:15
+msgid "Allow running _XDMCP chooser from the login screen"
+msgstr "อนุญาตให้เรียกทำงาน _XDMCP chooser จากหน้าจอเข้าระบบ"
+
+#: ../gui/gdmsetup.glade.h:16
+msgid "Allow theme selection in _GTK+ Greeter"
+msgstr "อนุญาตให้เลือกชุดตกแต่งในหน้าต่างต้อนรับแบบ _GTK+"
+
+#: ../gui/gdmsetup.glade.h:17
+msgid "Apply"
+msgstr "เริ่มใช้"
+
+#: ../gui/gdmsetup.glade.h:18
+msgid "Author:"
+msgstr "ผู้แต่ง:"
+
+#: ../gui/gdmsetup.glade.h:19
+msgid "Automatic Login"
+msgstr "เข้าระบบอัตโนมัติ"
+
+#: ../gui/gdmsetup.glade.h:20
+msgid "Background"
+msgstr "พื้นหลัง"
+
+#: ../gui/gdmsetup.glade.h:21
+msgid "Browse"
+msgstr "เรียกดู"
+
+#: ../gui/gdmsetup.glade.h:22
+msgid "Choose network computer to connect to."
+msgstr "เลือกเครื่องในเครือข่ายที่จะเชื่อมต่อ"
+
+#: ../gui/gdmsetup.glade.h:23
+msgid "Chooser"
+msgstr "เลือกเซิร์ฟเวอร์"
+
+#: ../gui/gdmsetup.glade.h:24
+msgid "Color Depth:"
+msgstr "จำนวนบิตสี:"
+
+#: ../gui/gdmsetup.glade.h:25
+msgid "Command:"
+msgstr "คำสั่ง:"
+
+#: ../gui/gdmsetup.glade.h:26
+msgid "Copyright:"
+msgstr "ลิขสิทธิ์:"
+
+#: ../gui/gdmsetup.glade.h:27
+msgid "Create Server Definition"
+msgstr "สร้างข้อกำหนดเซิร์ฟเวอร์"
+
+#: ../gui/gdmsetup.glade.h:28
+msgid "Delete"
+msgstr "ลบ"
+
+#: ../gui/gdmsetup.glade.h:29
+msgid "Delete Server Definition"
+msgstr "ลบข้อกำหนดเซิร์ฟเวอร์"
+
+#: ../gui/gdmsetup.glade.h:30
+msgid "Description:"
+msgstr "รายละเอียด:"
+
+#: ../gui/gdmsetup.glade.h:31
+msgid "Displays per _host:"
+msgstr "จำนวน_ดิสเพลย์ต่อโฮสต์:"
+
+#: ../gui/gdmsetup.glade.h:32
+msgid "Enable _XDMCP"
+msgstr "เปิดใ_ช้งาน XDMCP"
+
+#: ../gui/gdmsetup.glade.h:33
+msgid "Enable _accessibility modules"
+msgstr "เปิดใช้งานมอดูลความสามารถในการเข้าถึง"
+
+#: ../gui/gdmsetup.glade.h:34
+msgid "Enable debu_g messages to system log"
+msgstr "ใช้ข้อความ_ดีบักในบันทึกปฏิบัติการระบบ"
+
+#: ../gui/gdmsetup.glade.h:35
+msgid "Exclude"
+msgstr "ไม่แสดง"
+
+#: ../gui/gdmsetup.glade.h:36
+msgid "Flexible"
+msgstr "ยืดหยุ่น"
+
+#: ../gui/gdmsetup.glade.h:37
+msgid "GTK+ Greeter"
+msgstr "หน้าต่างต้อนรับ GTK+"
+
+#: ../gui/gdmsetup.glade.h:38
+msgid ""
+"GTK+ Greeter\n"
+"Themed Greeter"
+msgstr ""
+"หน้าต่างต้อนรับแบบ GTK+\n"
+"หน้าต่างต้อนรับแบบใช้ชุดตกแต่ง"
+
+#: ../gui/gdmsetup.glade.h:40
+msgid ""
+"GTK+ Greeter\n"
+"Themed Greeter\n"
+"Disabled"
+msgstr ""
+"หน้าต่างต้อนรับแบบ GTK+\n"
+"หน้าต่างต้อนรับแบบใช้ชุดตกแต่ง\n"
+"ปิดการใช้งาน"
+
+#: ../gui/gdmsetup.glade.h:43
+msgid "General"
+msgstr "ทั่วไป"
+
+#: ../gui/gdmsetup.glade.h:44
+msgid "Greeter"
+msgstr "หน้าต่างต้อนรับ"
+
+#: ../gui/gdmsetup.glade.h:45
+msgid "Handled"
+msgstr "จัดการเอง"
+
+#: ../gui/gdmsetup.glade.h:46
+msgid "Honour _indirect requests"
+msgstr "ยอมรับการเรียก chooser แบบ_อ้อม"
+
+#: ../gui/gdmsetup.glade.h:47
+msgid "Include"
+msgstr "แสดง"
+
+#: ../gui/gdmsetup.glade.h:48
+msgid "Is a login attempt handled by this computer?"
+msgstr "การเข้าระบบจัดการโดยเครื่องนี้หรือไม่?"
+
+#: ../gui/gdmsetup.glade.h:49
+msgid "L_ocal: "
+msgstr "จากเครื่อง_นี้: "
+
+#: ../gui/gdmsetup.glade.h:50
+msgid "Listen on _UDP port: "
+msgstr "ฟังที่_พอร์ต UDP:"
+
+#: ../gui/gdmsetup.glade.h:51
+msgid "Login Greeter."
+msgstr "หน้าต่างต้อนรับ"
+
+#: ../gui/gdmsetup.glade.h:53
+msgid "Login a _user automatically after a specified number of seconds"
+msgstr "เข้าระบบโดย_อัตโนมัติหลังจากจำนวนวินาทีที่ระบุ"
+
+#: ../gui/gdmsetup.glade.h:54
+msgid "Logo"
+msgstr "โลโก้"
+
+#: ../gui/gdmsetup.glade.h:55
+msgid "Make a _sound after a failed login attempt"
+msgstr "ส่งเสียงเมื่อเข้าระบบไ_ม่สำเร็จ"
+
+#: ../gui/gdmsetup.glade.h:56
+msgid "Make a _sound after a successful login attempt"
+msgstr "ส่งเสียงเมื่อเข้าระบบ_สำเร็จ"
+
+#: ../gui/gdmsetup.glade.h:57
+msgid "Make a _sound when login window is ready"
+msgstr "ให้มีเสียงเมื่อหน้าต่างเข้าระบบพร้อมแล้ว"
+
+#: ../gui/gdmsetup.glade.h:58
+msgid "Max p_ending indirect requests:"
+msgstr "จำนวนลูก_ข่ายที่ให้เข้าใช้ chooser แบบอ้อมพร้อมกันสูงสุด:"
+
+#: ../gui/gdmsetup.glade.h:59
+msgid "Maximum _pending requests:"
+msgstr "จำนวน_ลูกข่ายที่ให้เข้าใช้งานพร้อมกันสูงสุด:"
+
+#: ../gui/gdmsetup.glade.h:60
+msgid "Maximum _remote sessions:"
+msgstr "จำนวนวาระจากเครื่อง_อื่นสูงสุด:"
+
+#: ../gui/gdmsetup.glade.h:61
+msgid "Maximum _wait time:"
+msgstr "เวลา_รอสูงสุด:"
+
+#: ../gui/gdmsetup.glade.h:62
+msgid "Maximum indirect w_ait time:"
+msgstr "เวลาร_อการเชื่อมต่อแบบอ้อมสูงสุด:"
+
+#: ../gui/gdmsetup.glade.h:63
+msgid "No Logo"
+msgstr "ไม่มีโลโก้"
+
+#: ../gui/gdmsetup.glade.h:64
+msgid "No Sound"
+msgstr "ไม่มีเสียง"
+
+#: ../gui/gdmsetup.glade.h:65
+msgid ""
+"No XDMCP support in the binary.  To enable XDMCP support you must recompile "
+"GDM with the XDMCP libraries."
+msgstr ""
+"ไม่สนับสนุน XDMCP ในแบบไบนารี  เพื่อเปิดใช้งานการสนับสนุน XDMCP คุณต้องคอมไพล์ GDM "
+"ใหม่ด้วยไลบรารี XDMCP"
+
+#: ../gui/gdmsetup.glade.h:66
+msgid "No screenshot available"
+msgstr "ไม่มีภาพหน้าจอที่ใช้ได้"
+
+#: ../gui/gdmsetup.glade.h:67
+msgid ""
+"Note: For settings to take effect, the gdm service will require a restart."
+msgstr "หมายเหตุ: เพื่อให้การตั้งค่ามีผล gdm จำเป็นต้องเริ่มทำงานใหม่"
+
+#: ../gui/gdmsetup.glade.h:68
+msgid ""
+"Only One Theme\n"
+"Random Theme"
+msgstr ""
+"ใช้ชุดตกแต่งเดียว\n"
+"สุ่มชุดตกแต่ง"
+
+#: ../gui/gdmsetup.glade.h:70
+msgid "Options"
+msgstr "ตัวเลือก"
+
+#: ../gui/gdmsetup.glade.h:71
+msgid "Pick a color"
+msgstr "เ_ลือกสี"
+
+#: ../gui/gdmsetup.glade.h:72
+msgid "Pin_g interval (seconds):"
+msgstr "ช่วงเ_วลาการ ping (วินาที):"
+
+#: ../gui/gdmsetup.glade.h:73
+msgid "Ping interval (seconds):"
+msgstr "ช่วงเวลาการ ping (วินาที):"
+
+#: ../gui/gdmsetup.glade.h:74
+msgid "Preview:"
+msgstr "แสดงตัวอย่าง:"
+
+#: ../gui/gdmsetup.glade.h:76
+#, no-c-format
+msgid "Re_mote welcome string (%n = hostname): "
+msgstr "_ข้อความต้อนรับสำหรับเครื่องอื่น (%n = ชื่อเครื่อง): "
+
+#: ../gui/gdmsetup.glade.h:77
+msgid "Refresh Rate:"
+msgstr "อัตราการรีเฟรช:"
+
+#: ../gui/gdmsetup.glade.h:78
+msgid "Remove Server"
+msgstr "ลบเซิร์ฟเวอร์"
+
+#: ../gui/gdmsetup.glade.h:79
+msgid "Resolution:"
+msgstr "ความละเอียด:"
+
+#: ../gui/gdmsetup.glade.h:80
+msgid "Retry delay (_seconds):"
+msgstr "ห_น่วงเวลาการลองใหม่ (วินาที):"
+
+#: ../gui/gdmsetup.glade.h:81
+msgid "Security"
+msgstr "ระบบความปลอดภัย"
+
+#: ../gui/gdmsetup.glade.h:82
+msgid "Server Definition to Modify:"
+msgstr "ข้อกำหนดเซิร์ฟเวอร์ที่จะแก้ไข:"
+
+#: ../gui/gdmsetup.glade.h:83
+msgid "Server Name:"
+msgstr "ชื่อเซิร์ฟเวอร์:"
+
+#: ../gui/gdmsetup.glade.h:84
+msgid "Show _Face Browser"
+msgstr "แสดงรายการ_รูปผู้ใช้"
+
+#: ../gui/gdmsetup.glade.h:85
+msgid "Show _actions menu"
+msgstr "แสดงเมนู_ปฏิบัติการ"
+
+#: ../gui/gdmsetup.glade.h:86
+msgid ""
+"Show the \"Actions\" menu (formerly known as the \"System\" menu).  If not "
+"set, none of the system commands will be available (this includes restart, "
+"shutdown, configure, chooser)"
+msgstr ""
+"แสดงเมนู \"ปฏิบัติการ\" (เดิมรู้จักในชื่อเมนู \"ระบบ\")  ถ้าไม่เลือก จะไม่มีคำสั่งระบบให้ใช้ "
+"(รวมถึงการเริ่มระบบใหม่ การปิดเครื่อง การกำหนดค่า และ chooser)"
+
+#: ../gui/gdmsetup.glade.h:87
+msgid "Sound file:"
+msgstr "แฟ้มเสียง:"
+
+#: ../gui/gdmsetup.glade.h:89
+#, no-c-format
+msgid ""
+"String to be shown in the greeter as welcome.  You can insert %n in here and "
+"it will be replaced by the name of your computer."
+msgstr ""
+"ข้อความที่จะแสดงหน้าต่างต้อนรับเป็นคำต้อนรับ  คุณสามารถแทรก %n ในส่วนนี้ และ "
+"มันจะถูกแทนที่ด้วยชื่อของคอมพิวเตอร์ของคุณ"
+
+#: ../gui/gdmsetup.glade.h:91
+#, no-c-format
+msgid ""
+"String to be shown in the greeter for people logging in remotely with "
+"XDMCP.  You can insert %n in here and it will be replaced by the name of "
+"your computer."
+msgstr ""
+"ข้อความที่จะแสดงในหน้าต่างต้อนรับสำหรับผู้ใช้ที่เข้าระบบจากเครื่องอื่นด้วย XDMCP  คุณสามารถแทรก %"
+"n ในส่วนนี้ แทนชื่อของคอมพิวเตอร์ของคุณได้"
+
+#: ../gui/gdmsetup.glade.h:92
+msgid "Test Sound"
+msgstr "ทดสอบเสียง"
+
+#: ../gui/gdmsetup.glade.h:93
+msgid ""
+"The \"Users\" tab specifies which users are visible to GDM.  Users listed in "
+"\"Include\" will appear\n"
+"in the Face Browser if it is enabled in the \"Security\" tab and will also "
+"appear in the\n"
+"drop-down list for Automatic/Timed login under the \"General\" tab.  Users "
+"listed in \"Exclude\"\n"
+"will not be displayed regardless of whether \"Include All Users\" is checked."
+msgstr ""
+"แท็บ \"ผู้ใช้\" ใช้ระบุผู้ใช้ที่จะปรากฏใน GDM  ผู้ใช้ที่อยู่ในรายการ \"แสดง\"\n"
+"จะปรากฏในรายการใบหน้า (ถ้าเปิดใช้ในแท็บ \"ระบบความปลอดภัย\")\n"
+"และจะปรากฏในรายการสำหรับเลือกในการเข้าระบบแบบอัตโนมัติหรือตั้งเวลา\n"
+"ในแท็บ \"ทั่วไป\" ด้วย  ผู้ใช้ที่อยู่ในรายการ \"ไม่แสดง\" จะไม่ปรากฏเสมอ\n"
+"แม้จะเลือก \"แสดงผู้ใช้ทุกคน\" ก็ตาม"
+
+#: ../gui/gdmsetup.glade.h:97
+msgid "Themed Greeter"
+msgstr "หน้าต่างต้อนรับแบบใช้ชุดตกแต่ง"
+
+#: ../gui/gdmsetup.glade.h:98
+msgid "Timed Login"
+msgstr "ตั้งเวลาเข้าระบบ"
+
+#: ../gui/gdmsetup.glade.h:99
+msgid "Use default Remote Welcome"
+msgstr "ใช้คำต้อนรับระยะไกลปริยาย"
+
+#: ../gui/gdmsetup.glade.h:100
+msgid "Use default Welcome"
+msgstr "ใช้คำต้อนรับปริยาย"
+
+#: ../gui/gdmsetup.glade.h:101
+msgid "User to Include"
+msgstr "ผู้ใช้ที่จะแสดง"
+
+#: ../gui/gdmsetup.glade.h:102
+msgid "User to exclude"
+msgstr "ผู้ใช้ที่จะไม่แสดง"
+
+#: ../gui/gdmsetup.glade.h:103
+msgid "Users"
+msgstr "ผู้ใช้"
+
+#: ../gui/gdmsetup.glade.h:104
+msgid "Usually something like: /usr/bin/X"
+msgstr "มักจะเป็นคำสั่งคล้ายๆ : /usr/bin/X"
+
+#: ../gui/gdmsetup.glade.h:105
+msgid "X Server Settings"
+msgstr "การตั้งค่า X Server"
+
+#: ../gui/gdmsetup.glade.h:106
+msgid "XDMCP"
+msgstr "XDMCP"
+
+#: ../gui/gdmsetup.glade.h:107
+msgid "XServer"
+msgstr "XServer"
+
+#: ../gui/gdmsetup.glade.h:109
+msgid "_Automatic login username:"
+msgstr "_ชื่อผู้ใช้ที่จะเข้าระบบโดยอัตโนมัติ:"
+
+#: ../gui/gdmsetup.glade.h:110
+msgid "_Background color: "
+msgstr "สี_พื้นหลัง: "
+
+#: ../gui/gdmsetup.glade.h:111
+msgid "_Color"
+msgstr "_สี"
+
+#: ../gui/gdmsetup.glade.h:112
+msgid "_Delete theme"
+msgstr "_ลบชุดตกแต่ง"
+
+#: ../gui/gdmsetup.glade.h:113
+msgid ""
+"_Deny TCP connections to Xserver (disables xforwarding, but does not affect "
+"XDMCP)"
+msgstr ""
+"ไ_ม่อนุญาตให้มีการเชื่อมต่อแบบ TCP ไปยัง X server (ปิดการใช้ xforwarding แต่ไม่มีผลกับ "
+"XDMCP)"
+
+#: ../gui/gdmsetup.glade.h:114
+msgid "_Image"
+msgstr "รูป_ภาพ"
+
+#: ../gui/gdmsetup.glade.h:115
+msgid ""
+"_Include All Users (Get \"Include\" user list from /etc/passwd.  Not "
+"appropriate if using NIS)"
+msgstr "แ_สดงผู้ใช้ทุกคน (อ่านรายชื่อผู้ใช้ที่จะแสดงจาก /etc/passwd ไม่เหมาะที่จะใช้กับ NIS)"
+
+#: ../gui/gdmsetup.glade.h:116
+msgid "_Install new theme"
+msgstr "_ติดตั้งชุดตกแต่งใหม่"
+
+#: ../gui/gdmsetup.glade.h:117
+msgid "_Login a user automatically on first bootup"
+msgstr "เข้า_ระบบโดยอัตโนมัติเมื่อบูตครั้งแรก"
+
+#: ../gui/gdmsetup.glade.h:118
+msgid "_Mode:"
+msgstr "โ_หมด:"
+
+#: ../gui/gdmsetup.glade.h:119
+msgid "_No background"
+msgstr "ไม่มีพื้น_หลัง"
+
+#: ../gui/gdmsetup.glade.h:120
+msgid "_Only color on remote displays"
+msgstr "ระ_บายสีเท่านั้นบนหน้าจอเข้าระบบสำหรับเครื่องอื่น"
+
+#: ../gui/gdmsetup.glade.h:121
+msgid "_Remote: "
+msgstr "ระยะไ_กล: "
+
+#: ../gui/gdmsetup.glade.h:122
+msgid "_Scale background image to fit"
+msgstr "ปรับ_ขนาดรูปภาพพื้นหลังให้พอดี"
+
+#: ../gui/gdmsetup.glade.h:123
+msgid "_Seconds before login:"
+msgstr "เวลาเป็นวินา_ทีก่อนเข้าระบบ:"
+
+#: ../gui/gdmsetup.glade.h:124
+msgid "_Timed login username:"
+msgstr "ชื่อ_ผู้ใช้ที่จะเข้าระบบตามกำหนดเวลา:"
+
+#: ../gui/gdmsetup.glade.h:125
+msgid "_Welcome string: "
+msgstr "ข้อความ_ต้อนรับ: "
+
+#: ../gui/gdmsetup.glade.h:126
+msgid "author"
+msgstr "ผู้แต่ง"
+
+#: ../gui/gdmsetup.glade.h:127
+msgid "copyright"
+msgstr "สงวนลิขสิทธิ์"
+
+#: ../gui/gdmsetup.glade.h:128
+msgid ""
+"description\n"
+"widget"
+msgstr ""
+"รายละเอียด\n"
+"วิดเจ็ต"
+
+#: ../gui/gdmsetup.glade.h:130
+msgid "dummy"
+msgstr "dummy"
+
+#: ../gui/gdmuser.c:287 ../gui/gdmuser.c:289
+msgid "Too many users to list here..."
+msgstr "มีผู้ใช้มากเกินไปตามรายการนี้..."
+
+#: ../gui/greeter/greeter.c:804 ../gui/greeter/greeter.c:836
+#, c-format
+msgid ""
+"The greeter version (%s) does not match the daemon version.\n"
+"You have probably just upgraded gdm.\n"
+"Please restart the gdm daemon or the computer."
+msgstr ""
+"รุ่นของหน้าต่างต้อนรับ (%s) ไม่ตรงกับรุ่นของดีมอน\n"
+"คุณอาจจะเพิ่งปรับปรุงรุ่น gdm\n"
+"กรุณาเริ่มการทำงานดีมอนของ gdm ใหม่ หรือเปิดระบบคอมพิวเตอร์ใหม่"
+
+#: ../gui/greeter/greeter.c:842 ../gui/greeter/greeter.c:889
+msgid "Reboot"
+msgstr "เริ่มระบบใหม่"
+
+#: ../gui/greeter/greeter.c:881
+#, c-format
+msgid ""
+"The greeter version (%s) does not match the daemon version (%s).\n"
+"You have probably just upgraded gdm.\n"
+"Please restart the gdm daemon or the computer."
+msgstr ""
+"รุ่นของหน้าต่างต้อนรับ (%s) ไม่ตรงกับรุ่นของดีมอน (%s)\n"
+"คุณอาจจะเพิ่งปรับปรุงรุ่น gdm\n"
+"กรุณาเริ่มการทำงานดีมอนของ gdm ใหม่ หรือเปิดระบบคอมพิวเตอร์ใหม่"
+
+#: ../gui/greeter/greeter.c:1375
+#, c-format
+msgid "There was an error loading the theme %s"
+msgstr "เกิดความผิดพลาดขณะโหลดชุดตกแต่ง %s"
+
+#. markup
+#: ../gui/greeter/greeter.c:1429
+msgid "The greeter theme is corrupt"
+msgstr "ชุดตกแต่งสำหรับหน้าต่างต้อนรับเสีย"
+
+#: ../gui/greeter/greeter.c:1431
+msgid ""
+"The theme does not contain definition for the username/password entry "
+"element."
+msgstr "ชุดตกแต่งไม่มีคำนิยามในส่วนประกอบรายการของชื่อผู้ใช้/รหัสผ่าน"
+
+#. markup
+#: ../gui/greeter/greeter.c:1465
+msgid ""
+"There was an error loading the theme, and the default theme could not be "
+"loaded. Attempting to start the standard greeter"
+msgstr ""
+"เกิดความผิดพลาดขณะโหลดชุดตกแต่ง และชุดตกแต่งปริยายก็ไม่สามารถโหลดได้ "
+"ระบบจะลองพยายามเรียกหน้าต่างต้อนรับมาตรฐานแทน"
+
+#. markup
+#: ../gui/greeter/greeter.c:1488
+msgid ""
+"The GTK+ greeter could not be started.  This display will abort and you may "
+"have to login another way and fix the installation of gdm"
+msgstr ""
+"ไม่สามารถเปิดหน้าต่างต้อนรับ GTK+ ได้ ดิสเพลย์นี้จะถูกยกเลิก และคุณอาจต้องเข้าระบบทางอื่น "
+"เพื่อแก้ไขการติดตั้งของ gdm"
+
+#: ../gui/greeter/greeter_action_language.c:64
+msgid "Last"
+msgstr "ท้ายสุด"
+
+#: ../gui/greeter/greeter_action_language.c:216
+msgid "Select a language"
+msgstr "เลือกภาษา"
+
+#: ../gui/greeter/greeter_action_language.c:235
+msgid "Select a language for your session to use:"
+msgstr "เลือกภาษาสำหรับใช้กับวาระของคุณ:"
+
+#: ../gui/greeter/greeter_canvas_item.c:144
+msgid "Select _Language..."
+msgstr "เลือก_ภาษา..."
+
+#: ../gui/greeter/greeter_canvas_item.c:151
+msgid "Select _Session..."
+msgstr "เลือก_วาระ..."
+
+#: ../gui/greeter/greeter_canvas_item.c:394
+msgid "Answer questions here and press Enter when done.  For a menu press F10."
+msgstr "ตอบคำถามที่นี่ เมื่อเสร็จแล้วให้กด Enter  สำหรับเมนูให้กด F10"
+
+#: ../gui/greeter/greeter_item_ulist.c:119
+#, c-format
+msgid "Can't open DefaultImage: %s!"
+msgstr "ไม่สามารถเปิดรูปภาพปริยาย: %s"
+
+#: ../gui/greeter/greeter_item_ulist.c:153
+msgid "Already logged in"
+msgstr "เข้าระบบอยู่"
+
+#: ../gui/greeter/greeter_item_ulist.c:196
+msgid "Theme broken: must have pam-message label!"
+msgstr "ชุดตกแต่งผิดพลาด: ต้องกำหนดฉลากข้อความถามชื่อ-รหัสผ่านด้วย!"
+
+#: ../gui/greeter/greeter_parser.c:1082 ../gui/greeter/greeter_system.c:211
+msgid "Sus_pend"
+msgstr "ห_ยุดทำงานชั่วคราว"
+
+#. markup
+#: ../gui/greeter/greeter_parser.c:1087 ../gui/greeter/greeter_system.c:64
+#: ../gui/greeter/greeter_system.c:186
+msgid "_Reboot"
+msgstr "เริ่ม_ระบบใหม่"
+
+#: ../gui/greeter/greeter_parser.c:1092
+msgid "_XDMCP Chooser"
+msgstr "ตัวเลือก _XDMCP"
+
+#: ../gui/greeter/greeter_parser.c:1097
+msgid "_Configure"
+msgstr "กำหนด_ค่า"
+
+#: ../gui/greeter/greeter_parser.c:1102
+msgid "You've got capslock on!"
+msgstr "ปุ่ม CapsLock ติดอยู่!"
+
+#: ../gui/greeter/greeter_parser.c:1130
+msgid "_OK"
+msgstr "_ตกลง"
+
+#: ../gui/greeter/greeter_parser.c:1135
+msgid "_Cancel"
+msgstr "_ยกเลิก"
+
+#: ../gui/greeter/greeter_session.c:243
+msgid "Choose a Session"
+msgstr "เลือกวาระ"
+
+#: ../gui/greeter/greeter_session.c:269
+msgid "Log in using the session that you have used last time you logged in"
+msgstr "เข้าระบบโดยใช้วาระที่คุณใช้เมื่อเข้าระบบครั้งล่าสุด"
+
+#: ../gui/greeter/greeter_system.c:159 ../gui/greeter/greeter_system.c:355
+msgid ""
+"Run an XDMCP chooser which will allow you to log into available remote "
+"computers, if there are any."
+msgstr "เรียกทำงานตัวเลือก XDMCP ซึ่งจะอนุญาตให้คุณเข้าสู่ระบบของเครื่องอื่นที่มีอยู่"
+
+#: ../gui/greeter/greeter_system.c:174 ../gui/greeter/greeter_system.c:375
+msgid ""
+"Configure GDM (this login manager). This will require the root password."
+msgstr "กำหนดค่า GDM (ตัวจัดการการเข้าระบบนี้) ซึ่งจะต้องการรหัสผ่านของ root"
+
+#: ../gui/greeter/greeter_system.c:193 ../gui/greeter/greeter_system.c:321
+msgid "Reboot your computer"
+msgstr "เริ่มระบบคอมพิวเตอร์ของคุณใหม่"
+
+#: ../gui/greeter/greeter_system.c:205
+msgid "Shut down the system so that you may safely turn off the computer."
+msgstr "การปิดระบบจะทำให้คุณปิดเครื่องคอมพิวเตอร์ได้อย่างปลอดภัย"
+
+#: ../gui/greeter/greeter_system.c:218 ../gui/greeter/greeter_system.c:338
+msgid "Suspend your computer"
+msgstr "หยุดการทำงานคอมพิวเตอร์ของคุณชั่วคราว"
+
+#: ../gui/greeter/greeter_system.c:278
+msgid "Choose an Action"
+msgstr "เลือกการดำเนินการ "
+
+#: ../gui/greeter/greeter_system.c:300
+msgid "Shut _down the computer"
+msgstr "_ปิดเครื่องคอมพิวเตอร์"
+
+#: ../gui/greeter/greeter_system.c:303
+msgid "Shut down your computer so that you may turn it off."
+msgstr "ปิดระบบเพื่อปิดเครื่องของคุณ"
+
+#: ../gui/greeter/greeter_system.c:318
+msgid "_Reboot the computer"
+msgstr "เปิด_ระบบคอมพิวเตอร์ใหม่"
+
+#: ../gui/greeter/greeter_system.c:335
+msgid "Sus_pend the computer"
+msgstr "หยุดการทำงานของคอมพิวเตอร์_ชั่วคราว"
+
+#: ../gui/greeter/greeter_system.c:352
+msgid "Run _XDMCP chooser"
+msgstr "เ_รียกทำงาน XDMCP chooser"
+
+#: ../gui/greeter/greeter_system.c:372
+msgid "Confi_gure the login manager"
+msgstr "_กำหนดค่าตัวจัดการการเข้าระบบ"
+
+#: ../gui/greeter/themes/circles/GdmGreeterTheme.desktop.in.h:1
+msgid "(c) 2002 Bond, James Bond"
+msgstr "(c) 2002 Bond, James Bond"
+
+#: ../gui/greeter/themes/circles/GdmGreeterTheme.desktop.in.h:2
+msgid "Bond, James Bond"
+msgstr "Bond, James Bond"
+
+#: ../gui/greeter/themes/circles/GdmGreeterTheme.desktop.in.h:3
+msgid "Circles"
+msgstr "ปุ่มกลม"
+
+#: ../gui/greeter/themes/circles/GdmGreeterTheme.desktop.in.h:4
+msgid "Theme with blue circles"
+msgstr "ชุดตกแต่งใช้ปุ่มกลมสีน้ำเงิน"
+
+#: ../gui/greeter/themes/happygnome-list/GdmGreeterTheme.desktop.in.h:1
+#: ../gui/greeter/themes/happygnome/GdmGreeterTheme.desktop.in.h:1
+msgid "(c) 2002 GNOME"
+msgstr "(c) 2002 GNOME"
+
+#: ../gui/greeter/themes/happygnome-list/GdmGreeterTheme.desktop.in.h:2
+msgid "GNOME Art variation of Circles with a Face Browser"
+msgstr "ชุดตกแต่ง \"ปุ่มกลม\" ในแบบของ GNOME Art พร้อมรายชื่อ"
+
+#: ../gui/greeter/themes/happygnome-list/GdmGreeterTheme.desktop.in.h:3
+#: ../gui/greeter/themes/happygnome/GdmGreeterTheme.desktop.in.h:3
+msgid "GNOME Artists"
+msgstr "ศิลปิน GNOME"
+
+#: ../gui/greeter/themes/happygnome-list/GdmGreeterTheme.desktop.in.h:4
+msgid "Happy GNOME with Browser"
+msgstr "แฮปปี้ GNOME พร้อมรายชื่อ"
+
+#: ../gui/greeter/themes/happygnome/GdmGreeterTheme.desktop.in.h:2
+msgid "GNOME Art variation of Circles"
+msgstr "ชุดตกแต่ง \"ปุ่มกลม\" ในแบบของ GNOME Art"
+
+#: ../gui/greeter/themes/happygnome/GdmGreeterTheme.desktop.in.h:4
+msgid "Happy GNOME"
+msgstr "แฮปปี้ GNOME"
+
+#: ../gui/modules/dwellmouselistener.c:653
+#: ../gui/modules/keymouselistener.c:926
+#, c-format
+msgid ""
+"Error while trying to run (%s)\n"
+"which is linked to (%s)"
+msgstr ""
+"เกิดข้อผิดพลาดในขณะพยามเรียกใช้งาน (%s)\n"
+"ซึ่งถูกเชื่อมไปยัง (%s)"
+
+#: ../gui/modules/keymouselistener.c:254
+#, c-format
+msgid "Cannot open gestures file: %s"
+msgstr "ไม่สามารถเปิดแฟ้มท่าขยับเมาส์ได้: %s"
+
+#: ../utils/gdm-dmx-reconnect-proxy.c:39
+msgid "DMX display to migrate to"
+msgstr "ดิสเพลย์ DMX ที่จะใช้ทำงาน"
+
+#: ../utils/gdm-dmx-reconnect-proxy.c:40 ../utils/gdm-dmx-reconnect-proxy.c:45
+msgid "DISPLAY"
+msgstr "DISPLAY"
+
+#: ../utils/gdm-dmx-reconnect-proxy.c:44
+msgid "Backend display name"
+msgstr "ชื่อดิสเพลย์ที่ทำงานเบื้องหลัง"
+
+#: ../utils/gdm-dmx-reconnect-proxy.c:49
+msgid "Xauthority file for destination display"
+msgstr "แฟ้ม Xautority สำหรับดิสเพลย์เป้าหมาย"
+
+#: ../utils/gdm-dmx-reconnect-proxy.c:50 ../utils/gdm-dmx-reconnect-proxy.c:55
+msgid "AUTHFILE"
+msgstr "AUTHFILE"
+
+#: ../utils/gdm-dmx-reconnect-proxy.c:54
+msgid "Xauthority file for backend display"
+msgstr "แฟ้ม Xauthority สำหรับดิสเพลย์ที่ทำงานเบื้องหลัง"
+
+#: ../utils/gdm-dmx-reconnect-proxy.c:72
+#, c-format
+msgid "Failed to open display \"%s\"\n"
+msgstr "ไม่สามารถเปิดดิสเพลย์ \"%s\"\n"
+
+#: ../utils/gdm-dmx-reconnect-proxy.c:76
+#, c-format
+msgid "DMX extension not present on \"%s\"\n"
+msgstr "ไม่มีส่วนขยาย DMX อยู่บน \"%s\"\n"
+
+#: ../utils/gdm-dmx-reconnect-proxy.c:99
+msgid "- migrate a backend display from one DMX display to another"
+msgstr "- จัดย้ายดิสเพลย์ทำงานเบื้องหลัง จากดิสเพลย์ DMX หนึ่ง ไปยังอีกดิสเพลย์หนึ่ง"
+
+#: ../utils/gdm-dmx-reconnect-proxy.c:104
+#, c-format
+msgid "You must specify a destination DMX display using %s\n"
+msgstr "คุณต้องกำหนดดิสเพลย์ DMX เป้าหมายโดยใช้ตัวเลือก %s\n"
+
+#: ../utils/gdm-dmx-reconnect-proxy.c:109
+#, c-format
+msgid "You must specify a backend display by using %s\n"
+msgstr "คุณต้องกำหนดดิสเพลย์ที่ทำงานเบื้องหลัง โดยใช้ตัวเลือก %s\n"
+
+#: ../utils/gdm-dmx-reconnect-proxy.c:124
+#, c-format
+msgid "DMXAddScreen \"%s\" failed on \"%s\"\n"
+msgstr "DMXAddScreen \"%s\" ล้มเหลวบน \"%s\"\n"
+
+#: ../utils/gdmaskpass.c:26
+#, c-format
+msgid "gdmaskpass only runs as root\n"
+msgstr "gdmaskpass เรียกทำงานเป็น root ได้เท่านั้น\n"
+
+#: ../utils/gdmaskpass.c:42 ../utils/gdmaskpass.c:48
+#, c-format
+msgid "Authentication failure!\n"
+msgstr "การอนุญาตสิทธิ์ล้มเหลว\n"
+
+#: ../vicious-extensions/glade-helper.c:84
+#: ../vicious-extensions/glade-helper.c:116
+#: ../vicious-extensions/glade-helper.c:138
+#: ../vicious-extensions/glade-helper.c:158
+msgid "(memory buffer)"
+msgstr "(บัฟเฟอร์ของหน่วยความจำ)"
+
+#. markup
+#: ../vicious-extensions/glade-helper.c:194
+#: ../vicious-extensions/glade-helper.c:247
+#: ../vicious-extensions/glade-helper.c:301
+msgid "Cannot load user interface"
+msgstr "ไม่สามารถโหลดส่วนติดต่อผู้ใช้"
+
+#: ../vicious-extensions/glade-helper.c:195
+#, c-format
+msgid ""
+"An error occurred while loading user interface element %s%s from file %s.  "
+"Possibly the glade interface description was corrupted.  %s cannot continue "
+"and will exit now.  You should check your installation of %s or reinstall %s."
+msgstr ""
+"เกิดความผิดพลาดขณะโหลดส่วนประกอบของส่วนติดต่อผู้ใช้ %s%s จากแฟ้ม %s  "
+"เป็นไปได้ว่าข้อมูลส่วนติดต่อของ glade เสีย %s ไม่สามารถทำงานต่อได้ "
+"และจะออกจากการทำงานเดี๋ยวนี้  คุณควรตรวจสอบการติดตั้ง %s ของคุณหรือ ติดตั้ง %s ใหม่"
+
+#: ../vicious-extensions/glade-helper.c:211
+#, c-format
+msgid ""
+"Glade file is on crack! Make sure the correct file is installed!\n"
+"file: %s widget: %s"
+msgstr ""
+"แฟ้ม glade เสีย ดูให้แน่ใจว่าคุณติดตั้งแฟ้มอย่างถูกต้อง\n"
+"แฟ้ม: %s widget: %s"
+
+#: ../vicious-extensions/glade-helper.c:248
+#, c-format
+msgid ""
+"An error occurred while loading the user interface element %s%s from file %"
+"s. CList type widget should have %d column. Possibly the glade interface "
+"description was corrupted. %s cannot continue and will exit now. You should "
+"check your installation of %s or reinstall %s."
+msgid_plural ""
+"An error occurred while loading the user interface element %s%s from file %"
+"s. CList type widget should have %d columns. Possibly the glade interface "
+"description was corrupted. %s cannot continue and will exit now. You should "
+"check your installation of %s or reinstall %s."
+msgstr[0] ""
+"เกิดความผิดพลาดขณะโหลดส่วนประกอบของส่วนติดต่อผู้ใช้ %s%s จากแฟ้ม %s  วิดเจ็ตชนิด CList "
+"ควรมี %d คอลัมน์  เป็นไปได้ว่าข้อมูลส่วนติดต่อของ glade อาจจะเสีย %s ไม่สามารถทำงานต่อได้ "
+"และจะออกจากการทำงานเดี๋ยวนี้  คุณควรตรวจสอบการติดตั้ง %s ของคุณหรือ ติดตั้ง %s ใหม่"
+msgstr[1] ""
+"เกิดความผิดพลาดขณะโหลดส่วนประกอบของส่วนติดต่อผู้ใช้ %s%s จากแฟ้ม %s  วิดเจ็ตชนิด CList "
+"ควรมี %d คอลัมน์  เป็นไปได้ว่าข้อมูลส่วนติดต่อของ glade อาจจะเสีย %s ไม่สามารถทำงานต่อได้ "
+"และจะออกจากการทำงานเดี๋ยวนี้  คุณควรตรวจสอบการติดตั้ง %s ของคุณหรือ ติดตั้ง %s ใหม่"
+
+#: ../vicious-extensions/glade-helper.c:277
+#, c-format
+msgid ""
+"Glade file is on crack! Make sure the correct file is installed!\n"
+"file: %s widget: %s expected clist columns: %d"
+msgstr ""
+"แฟ้ม glade เสียหาย! กรุณาตรวจสอบให้แน่ใจว่าติดตั้งแฟ้มถูกต้องหรือไม่!\n"
+"แฟ้ม: %s  วิดเจ็ต: %s  จำนวนคอลัมน์ clist ที่ต้องการ: %d"
+
+#: ../vicious-extensions/glade-helper.c:302
+#, c-format
+msgid ""
+"An error occurred while loading the user interface from file %s.  Possibly "
+"the glade interface description was not found.  %s cannot continue and will "
+"exit now.  You should check your installation of %s or reinstall %s."
+msgstr ""
+"เกิดความผิดพลาดขณะโหลดส่วนประกอบของส่วนติดต่อผู้ใช้จากแฟ้ม %s  เป็นไปได้ว่าข้อมูลส่วนติดต่อของ "
+"glade หายไป  %s ไม่สามารถทำงานต่อได้ และจะออกจากการทำงานเดี๋ยวนี้  "
+"คุณควรตรวจสอบการติดตั้ง %s ของคุณหรือ ติดตั้ง %s ใหม่"
+
+#: ../vicious-extensions/glade-helper.c:314
+#, c-format
+msgid "No interface could be loaded. This is BAD! (file: %s)"
+msgstr "ไม่สามารถโหลดส่วนติดต่อได้ (แฟ้ม: %s)"
+
+#: ../vicious-extensions/ve-nongnome.c:134
+msgid "Too many alias levels for a locale; may indicate a loop"
+msgstr "มีการตั้งฉายาโลแคลหลายชั้นเกินไป เป็นไปได้ว่าอาจมีลูปเกิดขึ้น"
+
+#~ msgid "Log in using the language that you have used last time you logged in"
+#~ msgstr "เข้าระบบโดยใช้ภาษาที่คุณได้ใช้เมื่อตอนเข้าระบบครั้งล่าสุด"
+
+#~ msgid "Log in using the default system language"
+#~ msgstr "เข้าระบบโดยใช้ภาษาปริยายของระบบ"
+
+#~ msgid "Restart your computer"
+#~ msgstr "เริ่มเปิดระบบคอมพิวเตอร์ของคุณใหม่"
+
+#~ msgid "Always use 24 hour cloc_k format"
+#~ msgstr "ใช้รูปแบบ_นาฬิกาแบบ 24 ชั่วโมงเสมอ"
+
+#~ msgid "Show choosable user images (_Face Browser)"
+#~ msgstr "แสดงรูปผู้ใช้ให้เลือก (หน้าต่างแสดง_รูปผู้ใช้)"
+
+#~ msgid "_Include All Users"
+#~ msgstr "แสดงผู้ใช้ทั้ง_หมด"
+
+#~ msgid ""
+#~ "The GDM group '%s' does not exist. Please correct gdm configuration %s "
+#~ "and restart gdm."
+#~ msgstr ""
+#~ "ไม่มีกลุ่ม '%s' ของ GDM อยู่ กรุณาแก้ไขการกำหนดค่า GDM %s ให้ถูกต้องและ เริ่มการใช้งาน "
+#~ "GDM ใหม่"
+
+#~ msgid ""
+#~ "Please ask your system administrator to enable it in the GDM configurator "
+#~ "program."
+#~ msgstr "กรุณาสอบถามผู้บริหารระบบของคุณเพื่อเปิดใช้งานระบบในโปรแกรมการกำหนดค่า GDM"
+
+#~ msgid "The face browser is not configured"
+#~ msgstr "ยังไม่ได้กำหนดค่าส่วนแสดงผู้ใช้"
+
+#~ msgid ""
+#~ "The face browser is not configured in the GDM configuration.  Please ask "
+#~ "your system administrator to enable it in the GDM configurator program."
+#~ msgstr ""
+#~ "ส่วนแสดงผู้ใช้ยังไม่ถูกกำหนดค่าในการกำหนดค่าของ GDM  กรุณาถาม "
+#~ "ผู้บริหารระบบของคุณเพื่อเปิดใช้งานระบบในโปรแกรมการกำหนดค่าของ GDM"
+
+#~ msgid "Select a photograph to show in the facebrowser:"
+#~ msgstr "เลือกภาพถ่ายที่ใช้แสดงในส่วนแสดงผู้ใช้"
+
+#~ msgid "No picture selected."
+#~ msgstr "ไม่มีรูปภาพที่ถูกเลือก"
+
+#~ msgid ""
+#~ "An error occurred while loading the user interface element %s%s from file "
+#~ "%s. CList type widget should have %d column. Possibly the glade interface "
+#~ "description was corrupted. %s cannot continue and will exit now. You "
+#~ "should check your installation of %s or reinstall %s.An error occurred "
+#~ "while loading the user interface element %s%s from file %s. CList type "
+#~ "widget should have %d columns. Possibly the glade interface description "
+#~ "was corrupted. %s cannot continue and will exit now. You should check "
+#~ "your installation of %s or reinstall %s."
+#~ msgstr ""
+#~ "เกิดความผิดพลาดขณะโหลดส่วนประกอบของส่วนติดต่อผู้ใช้ %s%s จากแฟ้ม %s  วิดเจ็ตชนิด CList "
+#~ "ควรมี %d คอลัมน์  เป็นไปได้ว่าข้อมูลส่วนติดต่อของ glade เสีย %s ไม่สามารถทำงานต่อได้ "
+#~ "และจะออกจากการทำงานเดี๋ยวนี้  คุณควรตรวจสอบการติดตั้ง %s ของคุณ หรือติดตั้ง %s "
+#~ "ใหม่เกิดความผิดพลาดขณะโหลดส่วนประกอบของส่วนติดต่อผู้ใช้ %s%s จากแฟ้ม %s  วิดเจ็ตชนิด "
+#~ "CList ควรมี %d คอลัมน์  เป็นไปได้ว่าข้อมูลส่วนติดต่อของ glade เสีย %s "
+#~ "ไม่สามารถทำงานต่อได้ และจะออกจากการทำงานเดี๋ยวนี้  คุณควรตรวจสอบการติดตั้ง %s ของคุณ "
+#~ "หรือติดตั้ง %s ใหม่"
+
+#~ msgid "No Background"
+#~ msgstr "ไม่มีพื้นหลัง"
+
+#~ msgid ""
+#~ "I cannot start the X server (your graphical interface).  It is likely "
+#~ "that it is not set up correctly. You will need to log in on a console and "
+#~ "rerun the X configuration program.  Then restart GDM."
+#~ msgstr ""
+#~ "ไม่สามารถเริ่มทำงาน X server (ส่วนติดต่อแบบกราฟิกของคุณ)  ดูเหมือนว่ายังไม่มี "
+#~ "การตั้งค่าอย่างถูกต้อง คุณควรเข้าระบบที่คอนโซลและเรียกทำงานโปรแกรมการกำหนดค่า X "
+#~ "จากนั้นให้เริ่มการทำงาน GDM ใหม่"
+
+#~ msgid ""
+#~ "%s: Cannot find or run the base Xsession script, will try GNOME failsafe"
+#~ msgstr ""
+#~ "%s: ไม่พบหรือไม่สามารถเรียกใช้สคริปต์ Xsession พื้นฐานได้ จะลองใช้ GNOME failsafe"
+
+#~ msgid "A-M|English"
+#~ msgstr "A-M|English"
+
+#~ msgid "Could not fork a new process!"
+#~ msgstr "ไม่สามารถ fork โพรเซสใหม่ได้"
+
+#~ msgid "You likely won't be able to log in either."
+#~ msgstr "คุณอาจจะไม่สามารถเข้าระบบได้"
+
+#~ msgid "Welcome"
+#~ msgstr "ยินดีต้อนรับ"
+
+#~ msgid "Welcome to %n"
+#~ msgstr "ยินดีต้อนรับสู่ %n"
+
+#~ msgid "Failsafe Gnome"
+#~ msgstr "Failsafe Gnome"
+
+#~ msgid "Failsafe xterm"
+#~ msgstr "Failsafe xterm"
+
+#~ msgid "Doubleclick on the user to log in"
+#~ msgstr "ดับเบิลคลิกที่ผู้ใช้เพื่อเข้าระบบ"
+
+#~ msgid "Picture is too large"
+#~ msgstr "รูปภาพใหญ่เกินไป"
+
+#~ msgid ""
+#~ "The system administrator disallowed pictures larger than %d bytes to show "
+#~ "in the face browser"
+#~ msgstr "ผู้บริหารระบบไม่อนุญาตให้ใช้รูปภาพที่มีขนาดใหญ่เกิน %d ไบต์ที่จะแสดงใน ส่วนแสดงผู้ใช้"
+
+#~ msgid ""
+#~ "File %s cannot be open for reading\n"
+#~ "Error: %s"
+#~ msgstr ""
+#~ "แฟ้ม %s ไม่สามารถเปิดเพื่ออ่านได้\n"
+#~ "ข้อผิดพลาด: %s"
+
+#~ msgid "Standard greeter"
+#~ msgstr "หน้าต่างต้อนรับมาตรฐาน"
+
+#~ msgid "Graphical greeter"
+#~ msgstr "หน้าต่างต้อนรับแบบกราฟิก"
+
+#~ msgid "Miscellaneous"
+#~ msgstr "เบ็ดเตล็ด"
+
+#~ msgid "acc_sound_file_box"
+#~ msgstr "acc_sound_file_box"
+
+#~ msgid ""
+#~ "Doubleclick on the user\n"
+#~ "to log in"
+#~ msgstr ""
+#~ "ดับเบิลคลิกที่ผู้ใช้\n"
+#~ "เพื่อเข้าระบบ"
+
+#~ msgid "(memory buffer"
+#~ msgstr "บัฟเฟอร์ของหน่วยความจำ"
+
+#, fuzzy
+#~ msgid "FLEXI_XSERVER request denied: Not authenticated"
+#~ msgstr "ความต้องการเซิร์ฟเวอร์ที่ยืดหยุ่นถูกปฏิเสธ: ไม่มีสิทธิ์อนุญาต"
+
+#, fuzzy
+#~ msgid "QUERY_LOGOUT_ACTION request denied: Not authenticated"
+#~ msgstr "ความต้องการเซิร์ฟเวอร์ที่ยืดหยุ่นถูกปฏิเสธ: ไม่มีสิทธิ์อนุญาต"
+
+#, fuzzy
+#~ msgid "SET_LOGOUT_ACTION request denied: Not authenticated"
+#~ msgstr "การร้องขอการตั้งค่าการออกจากระบบถูกปฏิเสธ: ไม่มีสิทธิ์อนุญาต"
+
+#~ msgid ""
+#~ "A graphical application for configuring the GNOME Display Manager (GDM)"
+#~ msgstr "โปรแกรมแบบกราฟิกสำหรับการกำหนดค่าตัวจัดการการแสดงผลของ GNOME (GDM)"
+
+#~ msgid "A-M|English (British)"
+#~ msgstr "A-M|English (British)"
+
+#~ msgid "Shut_down"
+#~ msgstr "_ปิดเครื่อง"
+
+#~ msgid "%s: Can't find the gdm user (%s). Trying 'nobody'!"
+#~ msgstr "%s: ไม่สามารถค้นหาผู้ใช้ gdm (%s) กำลังพยายาม 'ไม่มีใคร'"
+
+#~ msgid "%s: Can't find the gdm group (%s). Trying 'nobody'!"
+#~ msgstr "%s: ไม่สามารถค้นหากลุ่มของ gdm (%s) กำลังพยายาม 'ไม่มีใคร'"

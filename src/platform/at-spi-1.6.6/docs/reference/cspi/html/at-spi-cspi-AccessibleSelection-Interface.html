@@ -1,0 +1,371 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>AccessibleSelection Interface</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="AT-SPI C Bindings Reference Manual">
+<link rel="up" href="spi-component.html" title="Subinterface Methods">
+<link rel="prev" href="at-spi-cspi-AccessibleImage-Interface.html" title="AccessibleImage Interface">
+<link rel="next" href="at-spi-cspi-AccessibleTable-Interface.html" title="AccessibleTable Interface">
+<meta name="generator" content="GTK-Doc V1.4 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="spi-main.html" title="SPI Main Event Loop and Registry">
+<link rel="chapter" href="spi-application.html" title="AccessibleApplication Methods">
+<link rel="chapter" href="spi-accessible.html" title="Basic Accessible Object Methods and Interface Query">
+<link rel="chapter" href="spi-component.html" title="Subinterface Methods">
+<link rel="chapter" href="ch05.html" title="Auxiliary Types">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="at-spi-cspi-AccessibleImage-Interface.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="spi-component.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">AT-SPI C Bindings Reference Manual</th>
+<td><a accesskey="n" href="at-spi-cspi-AccessibleTable-Interface.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="at-spi-cspi-AccessibleSelection-Interface"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">AccessibleSelection Interface</span></h2>
+<p>AccessibleSelection Interface &#8212; </p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+void        <a href="at-spi-cspi-AccessibleSelection-Interface.html#AccessibleSelection-ref">AccessibleSelection_ref</a>         (AccessibleSelection *obj);
+void        <a href="at-spi-cspi-AccessibleSelection-Interface.html#AccessibleSelection-unref">AccessibleSelection_unref</a>       (AccessibleSelection *obj);
+long        <a href="at-spi-cspi-AccessibleSelection-Interface.html#AccessibleSelection-getNSelectedChildren">AccessibleSelection_getNSelectedChildren</a>
+                                            (AccessibleSelection *obj);
+<a href="at-spi-cspi-Accessible-Objects.html#Accessible">Accessible</a>* <a href="at-spi-cspi-AccessibleSelection-Interface.html#AccessibleSelection-getSelectedChild">AccessibleSelection_getSelectedChild</a>
+                                            (AccessibleSelection *obj,
+                                             long int selectedChildIndex);
+SPIBoolean  <a href="at-spi-cspi-AccessibleSelection-Interface.html#AccessibleSelection-selectChild">AccessibleSelection_selectChild</a> (AccessibleSelection *obj,
+                                             long int childIndex);
+SPIBoolean  <a href="at-spi-cspi-AccessibleSelection-Interface.html#AccessibleSelection-isChildSelected">AccessibleSelection_isChildSelected</a>
+                                            (AccessibleSelection *obj,
+                                             long int childIndex);
+SPIBoolean  <a href="at-spi-cspi-AccessibleSelection-Interface.html#AccessibleSelection-deselectSelectedChild">AccessibleSelection_deselectSelectedChild</a>
+                                            (AccessibleSelection *obj,
+                                             long int selectedChildIndex);
+SPIBoolean  <a href="at-spi-cspi-AccessibleSelection-Interface.html#AccessibleSelection-clearSelection">AccessibleSelection_clearSelection</a>
+                                            (AccessibleSelection *obj);
+SPIBoolean  <a href="at-spi-cspi-AccessibleSelection-Interface.html#AccessibleSelection-selectAll">AccessibleSelection_selectAll</a>   (AccessibleSelection *obj);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2563034"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2563044"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2563049"></a><h3>
+<a name="AccessibleSelection-ref"></a>AccessibleSelection_ref ()</h3>
+<a class="indexterm" name="id2563060"></a><pre class="programlisting">void        AccessibleSelection_ref         (AccessibleSelection *obj);</pre>
+<p>
+Increment the reference count for an <span class="type">AccessibleSelection</span> object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleSelection</span> implementor on which to operate.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2563128"></a><h3>
+<a name="AccessibleSelection-unref"></a>AccessibleSelection_unref ()</h3>
+<a class="indexterm" name="id2563139"></a><pre class="programlisting">void        AccessibleSelection_unref       (AccessibleSelection *obj);</pre>
+<p>
+Decrement the reference count for an <a href="at-spi-cspi-Accessible-Objects.html#Accessible"><span class="type">Accessible</span></a> object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleSelection</span> implementor on which to operate. 
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2563206"></a><h3>
+<a name="AccessibleSelection-getNSelectedChildren"></a>AccessibleSelection_getNSelectedChildren ()</h3>
+<a class="indexterm" name="id2563218"></a><pre class="programlisting">long        AccessibleSelection_getNSelectedChildren
+                                            (AccessibleSelection *obj);</pre>
+<p>
+Get the number of children of an <span class="type">AccessibleSelection</span> implementor which are
+       currently selected.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleSelection</span> implementor on which to operate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a <span class="type">long</span> indicating the number of <a href="at-spi-cspi-Accessible-Objects.html#Accessible"><span class="type">Accessible</span></a> children
+       of the <span class="type">AccessibleSelection</span> implementor which are currently selected.
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2563323"></a><h3>
+<a name="AccessibleSelection-getSelectedChild"></a>AccessibleSelection_getSelectedChild ()</h3>
+<a class="indexterm" name="id2563335"></a><pre class="programlisting"><a href="at-spi-cspi-Accessible-Objects.html#Accessible">Accessible</a>* AccessibleSelection_getSelectedChild
+                                            (AccessibleSelection *obj,
+                                             long int selectedChildIndex);</pre>
+<p>
+Get the i-th selected <a href="at-spi-cspi-Accessible-Objects.html#Accessible"><span class="type">Accessible</span></a> child of an <span class="type">AccessibleSelection</span>.
+     Note that <em class="parameter"><code>childIndex</code></em> refers to the index in the list of 'selected'
+     children and generally differs from that used in
+     #<a href="at-spi-cspi-Accessible-Objects.html#Accessible-getChildAtIndex"><code class="function">Accessible_getChildAtIndex()</code></a> or returned by
+     #<a href="at-spi-cspi-Accessible-Objects.html#Accessible-getIndexInParent"><code class="function">Accessible_getIndexInParent()</code></a>. <em class="parameter"><code>selectedChildIndex</code></em> must lie between 0
+     and #<a href="at-spi-cspi-AccessibleSelection-Interface.html#AccessibleSelection-getNSelectedChildren"><code class="function">AccessibleSelection_getNSelectedChildren()</code></a>-1, inclusive.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleSelection</span> on which to operate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>selectedChildIndex</code></em>&#160;:</span></td>
+<td> a <span class="type">long</span> indicating which of the selected
+     children is specified.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a pointer to a selected <a href="at-spi-cspi-Accessible-Objects.html#Accessible"><span class="type">Accessible</span></a> child object,
+         specified by <em class="parameter"><code>childIndex</code></em>.
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2563516"></a><h3>
+<a name="AccessibleSelection-selectChild"></a>AccessibleSelection_selectChild ()</h3>
+<a class="indexterm" name="id2563527"></a><pre class="programlisting">SPIBoolean  AccessibleSelection_selectChild (AccessibleSelection *obj,
+                                             long int childIndex);</pre>
+<p>
+Add a child to the selected children list of an <span class="type">AccessibleSelection</span>.
+        For <span class="type">AccessibleSelection</span> implementors that only allow
+        single selections, this may replace the (single) current
+        selection.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleSelection</span> on which to operate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>childIndex</code></em>&#160;:</span></td>
+<td> a <span class="type">long</span> indicating which child of the <a href="at-spi-cspi-Accessible-Objects.html#Accessible"><span class="type">Accessible</span></a>
+             is to be selected.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <span class="type">TRUE</span> if the child was successfully selected, <span class="type">FALSE</span> otherwise.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2563670"></a><h3>
+<a name="AccessibleSelection-isChildSelected"></a>AccessibleSelection_isChildSelected ()</h3>
+<a class="indexterm" name="id2563682"></a><pre class="programlisting">SPIBoolean  AccessibleSelection_isChildSelected
+                                            (AccessibleSelection *obj,
+                                             long int childIndex);</pre>
+<p>
+Determine whether a particular child of an <span class="type">AccessibleSelection</span> implementor
+       is currently selected.  Note that <em class="parameter"><code>childIndex</code></em> is the index into the
+       standard <a href="at-spi-cspi-Accessible-Objects.html#Accessible"><span class="type">Accessible</span></a> container's list of children.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleSelection</span> implementor on which to operate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>childIndex</code></em>&#160;:</span></td>
+<td> an index into the <span class="type">AccessibleSelection</span>'s list of children.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <span class="type">TRUE</span> if the specified child is currently selected,
+         <span class="type">FALSE</span> otherwise.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2563823"></a><h3>
+<a name="AccessibleSelection-deselectSelectedChild"></a>AccessibleSelection_deselectSelectedChild ()</h3>
+<a class="indexterm" name="id2563836"></a><pre class="programlisting">SPIBoolean  AccessibleSelection_deselectSelectedChild
+                                            (AccessibleSelection *obj,
+                                             long int selectedChildIndex);</pre>
+<p>
+Remove a child to the selected children list of an <span class="type">AccessibleSelection</span>.
+         Note that <em class="parameter"><code>childIndex</code></em> is the index in the selected-children list,
+         not the index in the parent container.  <em class="parameter"><code>selectedChildIndex</code></em> in this
+         method, and <em class="parameter"><code>childIndex</code></em> in <a href="at-spi-cspi-AccessibleSelection-Interface.html#AccessibleSelection-selectChild"><span class="type">AccessibleSelection_selectChild</span></a>
+         are asymmettric.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleSelection</span> on which to operate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>selectedChildIndex</code></em>&#160;:</span></td>
+<td> a <span class="type">long</span> indicating which of the selected children
+             of the <a href="at-spi-cspi-Accessible-Objects.html#Accessible"><span class="type">Accessible</span></a> is to be selected.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <span class="type">TRUE</span> if the child was successfully deselected, <span class="type">FALSE</span> otherwise.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2564000"></a><h3>
+<a name="AccessibleSelection-clearSelection"></a>AccessibleSelection_clearSelection ()</h3>
+<a class="indexterm" name="id2564011"></a><pre class="programlisting">SPIBoolean  AccessibleSelection_clearSelection
+                                            (AccessibleSelection *obj);</pre>
+<p>
+Clear the current selection, removing all selected children from the
+      specified <span class="type">AccessibleSelection</span> implementor's selection list.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleSelection</span> implementor on which to operate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <span class="type">TRUE</span> if successful, <span class="type">FALSE</span> otherwise.
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2564107"></a><h3>
+<a name="AccessibleSelection-selectAll"></a>AccessibleSelection_selectAll ()</h3>
+<a class="indexterm" name="id2564118"></a><pre class="programlisting">SPIBoolean  AccessibleSelection_selectAll   (AccessibleSelection *obj);</pre>
+<p>
+Attempt to select all of the children of an <span class="type">AccessibleSelection</span> implementor.
+Not all <span class="type">AccessibleSelection</span> implementors support this operation.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleSelection</span> implementor on which to operate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <span class="type">TRUE</span> if successful, <span class="type">FALSE</span> otherwise.
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="at-spi-cspi-AccessibleImage-Interface.html"><b>&lt;&lt;&#160;AccessibleImage Interface</b></a></td>
+<td align="right"><a accesskey="n" href="at-spi-cspi-AccessibleTable-Interface.html"><b>AccessibleTable Interface&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

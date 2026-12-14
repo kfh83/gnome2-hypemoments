@@ -1,0 +1,605 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>EphyWindow</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Epiphany Reference Manual">
+<link rel="up" href="ch01.html" title="Epiphany">
+<link rel="prev" href="epiphany-EphyPermissionManager.html" title="EphyPermissionManager">
+<link rel="next" href="EphyTab.html" title="EphyTab">
+<meta name="generator" content="GTK-Doc V1.4 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Epiphany">
+<link rel="chapter" href="ch02.html" title="Incomplete">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="epiphany-EphyPermissionManager.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Epiphany Reference Manual</th>
+<td><a accesskey="n" href="EphyTab.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="EphyWindow"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">EphyWindow</span></h2>
+<p>EphyWindow &#8212; Represents an Epiphany window.</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+            <a href="EphyWindow.html#EphyWindow-struct">EphyWindow</a>;
+<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a>* <a href="EphyWindow.html#ephy-window-new">ephy_window_new</a>                 (void);
+<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a>* <a href="EphyWindow.html#ephy-window-new-with-chrome">ephy_window_new_with_chrome</a>     (<a href="EphyEmbed.html#EphyEmbedChrome">EphyEmbedChrome</a> chrome);
+GtkWidget*  <a href="EphyWindow.html#ephy-window-get-notebook">ephy_window_get_notebook</a>        (<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a> *window);
+void        <a href="EphyWindow.html#ephy-window-add-tab">ephy_window_add_tab</a>             (<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a> *window,
+                                             <a href="EphyTab.html" title="EphyTab">EphyTab</a> *tab,
+                                             gint position,
+                                             gboolean jump_to);
+void        <a href="EphyWindow.html#ephy-window-remove-tab">ephy_window_remove_tab</a>          (<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a> *window,
+                                             <a href="EphyTab.html" title="EphyTab">EphyTab</a> *tab);
+void        <a href="EphyWindow.html#ephy-window-jump-to-tab">ephy_window_jump_to_tab</a>         (<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a> *window,
+                                             <a href="EphyTab.html" title="EphyTab">EphyTab</a> *tab);
+GList*      <a href="EphyWindow.html#ephy-window-get-tabs">ephy_window_get_tabs</a>            (<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a> *window);
+<a href="EphyTab.html" title="EphyTab">EphyTab</a>*    <a href="EphyWindow.html#ephy-window-get-active-tab">ephy_window_get_active_tab</a>      (<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a> *window);
+<a href="EphyEmbed.html" title="EphyEmbed">EphyEmbed</a>*  <a href="EphyWindow.html#ephy-window-get-active-embed">ephy_window_get_active_embed</a>    (<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a> *window);
+GtkWidget*  <a href="EphyWindow.html#ephy-window-get-toolbar">ephy_window_get_toolbar</a>         (<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a> *window);
+GtkWidget*  <a href="EphyWindow.html#ephy-window-get-statusbar">ephy_window_get_statusbar</a>       (<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a> *window);
+void        <a href="EphyWindow.html#ephy-window-find">ephy_window_find</a>                (<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a> *window);
+void        <a href="EphyWindow.html#ephy-window-set-print-preview">ephy_window_set_print_preview</a>   (<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a> *window,
+                                             gboolean enabled);
+void        <a href="EphyWindow.html#ephy-window-set-zoom">ephy_window_set_zoom</a>            (<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a> *window,
+                                             float zoom);
+void        <a href="EphyWindow.html#ephy-window-activate-location">ephy_window_activate_location</a>   (<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a> *window);
+void        <a href="EphyWindow.html#ephy-window-load-url">ephy_window_load_url</a>            (<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a> *window,
+                                             const char *url);
+
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2540644"></a><h2>Object Hierarchy</h2>
+<pre class="synopsis">
+
+  GObject
+   +----GtkObject
+         +----GtkWidget
+               +----GtkContainer
+                     +----GtkBin
+                           +----GtkWindow
+                                 +----EphyWindow
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2531220"></a><h2>Implemented Interfaces</h2>
+<p>
+EphyWindow implements
+ AtkImplementorIface and  EphyLink.</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2531243"></a><h2>Properties</h2>
+<pre class="synopsis">
+
+  "<a href="EphyWindow.html#EphyWindow--active-tab">active-tab</a>"           <a href="EphyTab.html" title="EphyTab">EphyTab</a>               : Read / Write
+  "<a href="EphyWindow.html#EphyWindow--chrome">chrome</a>"               <a href="EphyEmbed.html#EphyEmbedChrome">EphyEmbedChrome</a>       : Read / Write / Construct Only
+  "<a href="EphyWindow.html#EphyWindow--print-preview-mode">print-preview-mode</a>"   gboolean              : Read / Write
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2531292"></a><h2>Description</h2>
+<p>
+An <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a> is what the user sees when opening Epiphany. Think of each
+<a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a> as a giant container which holds many useful items:
+</p>
+<div class="itemizedlist"><ul type="disc">
+<li>A toolbar, available from <a href="EphyWindow.html#ephy-window-get-toolbar"><code class="function">ephy_window_get_toolbar()</code></a>.</li>
+<li>An <span class="type">EphyStatusbar</span>, available from
+<a href="EphyWindow.html#ephy-window-get-statusbar"><code class="function">ephy_window_get_statusbar()</code></a>.</li>
+<li>A <span class="type">GtkNotebook</span> for holding <span class="type">EphyTabs</span>. Use <a href="EphyWindow.html#ephy-window-get-notebook"><code class="function">ephy_window_get_notebook()</code></a>,
+<a href="EphyWindow.html#ephy-window-get-tabs"><code class="function">ephy_window_get_tabs()</code></a> and <a href="EphyWindow.html#ephy-window-get-active-tab"><code class="function">ephy_window_get_active_tab()</code></a> to reach
+them. Manipulate tabs using <a href="EphyWindow.html#ephy-window-add-tab"><code class="function">ephy_window_add_tab()</code></a>, <a href="EphyWindow.html#ephy-window-remove-tab"><code class="function">ephy_window_remove_tab()</code></a>
+and <a href="EphyWindow.html#ephy-window-jump-to-tab"><code class="function">ephy_window_jump_to_tab()</code></a>.</li>
+</ul></div>
+<p>
+You can also perform simple manipulations of an <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a>'s active <a href="EphyEmbed.html" title="EphyEmbed"><span class="type">EphyEmbed</span></a>.
+These are restricted to <a href="EphyWindow.html#ephy-window-set-zoom"><code class="function">ephy_window_set_zoom()</code></a> and <a href="EphyWindow.html#ephy-window-load-url"><code class="function">ephy_window_load_url()</code></a>.
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2542639"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2542645"></a><h3>
+<a name="EphyWindow-struct"></a>EphyWindow</h3>
+<a class="indexterm" name="id2542655"></a><pre class="programlisting">typedef struct _EphyWindow EphyWindow;</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2542670"></a><h3>
+<a name="ephy-window-new"></a>ephy_window_new ()</h3>
+<a class="indexterm" name="id2542680"></a><pre class="programlisting"><a href="EphyWindow.html" title="EphyWindow">EphyWindow</a>* ephy_window_new                 (void);</pre>
+<p>
+Equivalent to <code class="function">g_object_new()</code> but returns an <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a> so you don't have
+to cast it.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a new <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a>
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2542743"></a><h3>
+<a name="ephy-window-new-with-chrome"></a>ephy_window_new_with_chrome ()</h3>
+<a class="indexterm" name="id2542753"></a><pre class="programlisting"><a href="EphyWindow.html" title="EphyWindow">EphyWindow</a>* ephy_window_new_with_chrome     (<a href="EphyEmbed.html#EphyEmbedChrome">EphyEmbedChrome</a> chrome);</pre>
+<p>
+Identical to <a href="EphyWindow.html#ephy-window-new"><code class="function">ephy_window_new()</code></a>, but allows you to specify a chrome.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>chrome</code></em>&#160;:</span></td>
+<td> an <a href="EphyEmbed.html#EphyEmbedChrome"><span class="type">EphyEmbedChrome</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a new <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2542837"></a><h3>
+<a name="ephy-window-get-notebook"></a>ephy_window_get_notebook ()</h3>
+<a class="indexterm" name="id2542846"></a><pre class="programlisting">GtkWidget*  ephy_window_get_notebook        (<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a> *window);</pre>
+<p>
+Returns the <span class="type">GtkNotebook</span> used by this window.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>window</code></em>&#160;:</span></td>
+<td> an <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the <em class="parameter"><code>window</code></em>'s <span class="type">GtkNotebook</span>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2559517"></a><h3>
+<a name="ephy-window-add-tab"></a>ephy_window_add_tab ()</h3>
+<a class="indexterm" name="id2559525"></a><pre class="programlisting">void        ephy_window_add_tab             (<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a> *window,
+                                             <a href="EphyTab.html" title="EphyTab">EphyTab</a> *tab,
+                                             gint position,
+                                             gboolean jump_to);</pre>
+<p>
+Inserts <em class="parameter"><code>tab</code></em> into <em class="parameter"><code>window</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>window</code></em>&#160;:</span></td>
+<td> an <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>tab</code></em>&#160;:</span></td>
+<td> an <a href="EphyTab.html" title="EphyTab"><span class="type">EphyTab</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>position</code></em>&#160;:</span></td>
+<td> the position in <em class="parameter"><code>window</code></em>'s <span class="type">GtkNotebook</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>jump_to</code></em>&#160;:</span></td>
+<td> <code class="literal">TRUE</code> to switch to <em class="parameter"><code>tab</code></em>'s new notebook page after insertion
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2559683"></a><h3>
+<a name="ephy-window-remove-tab"></a>ephy_window_remove_tab ()</h3>
+<a class="indexterm" name="id2559692"></a><pre class="programlisting">void        ephy_window_remove_tab          (<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a> *window,
+                                             <a href="EphyTab.html" title="EphyTab">EphyTab</a> *tab);</pre>
+<p>
+Removes <em class="parameter"><code>tab</code></em> from <em class="parameter"><code>window</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>window</code></em>&#160;:</span></td>
+<td> an <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>tab</code></em>&#160;:</span></td>
+<td> an <a href="EphyTab.html" title="EphyTab"><span class="type">EphyTab</span></a>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2559788"></a><h3>
+<a name="ephy-window-jump-to-tab"></a>ephy_window_jump_to_tab ()</h3>
+<a class="indexterm" name="id2559797"></a><pre class="programlisting">void        ephy_window_jump_to_tab         (<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a> *window,
+                                             <a href="EphyTab.html" title="EphyTab">EphyTab</a> *tab);</pre>
+<p>
+Switches <em class="parameter"><code>window</code></em>'s <span class="type">GtkNotebook</span> to open <em class="parameter"><code>tab</code></em> as its current page.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>window</code></em>&#160;:</span></td>
+<td> an <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>tab</code></em>&#160;:</span></td>
+<td> an <a href="EphyTab.html" title="EphyTab"><span class="type">EphyTab</span></a> inside <em class="parameter"><code>window</code></em>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2559906"></a><h3>
+<a name="ephy-window-get-tabs"></a>ephy_window_get_tabs ()</h3>
+<a class="indexterm" name="id2559915"></a><pre class="programlisting">GList*      ephy_window_get_tabs            (<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a> *window);</pre>
+<p>
+Returns the list of <a href="EphyTab.html" title="EphyTab"><span class="type">EphyTab</span></a>:s in the window.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>window</code></em>&#160;:</span></td>
+<td> a <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a newly-allocated list of <a href="EphyTab.html" title="EphyTab"><span class="type">EphyTab</span></a>:s
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2559996"></a><h3>
+<a name="ephy-window-get-active-tab"></a>ephy_window_get_active_tab ()</h3>
+<a class="indexterm" name="id2560006"></a><pre class="programlisting"><a href="EphyTab.html" title="EphyTab">EphyTab</a>*    ephy_window_get_active_tab      (<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a> *window);</pre>
+<p>
+Returns <em class="parameter"><code>window</code></em>'s active <a href="EphyTab.html" title="EphyTab"><span class="type">EphyTab</span></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>window</code></em>&#160;:</span></td>
+<td> an <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <em class="parameter"><code>window</code></em>'s active tab
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2560092"></a><h3>
+<a name="ephy-window-get-active-embed"></a>ephy_window_get_active_embed ()</h3>
+<a class="indexterm" name="id2560103"></a><pre class="programlisting"><a href="EphyEmbed.html" title="EphyEmbed">EphyEmbed</a>*  ephy_window_get_active_embed    (<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a> *window);</pre>
+<p>
+Return <em class="parameter"><code>window</code></em>'s active <a href="EphyEmbed.html" title="EphyEmbed"><span class="type">EphyEmbed</span></a>. This is identical to calling
+<a href="EphyWindow.html#ephy-window-get-active-tab"><code class="function">ephy_window_get_active_tab()</code></a> followed by <a href="EphyTab.html#ephy-tab-get-embed"><code class="function">ephy_tab_get_embed()</code></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>window</code></em>&#160;:</span></td>
+<td> an <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <em class="parameter"><code>window</code></em>'s active embed
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2560209"></a><h3>
+<a name="ephy-window-get-toolbar"></a>ephy_window_get_toolbar ()</h3>
+<a class="indexterm" name="id2560218"></a><pre class="programlisting">GtkWidget*  ephy_window_get_toolbar         (<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a> *window);</pre>
+<p>
+Returns this window's toolbar as an <span class="type">EggEditableToolbar</span>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>window</code></em>&#160;:</span></td>
+<td> an <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> an <span class="type">EggEditableToolbar</span>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2560300"></a><h3>
+<a name="ephy-window-get-statusbar"></a>ephy_window_get_statusbar ()</h3>
+<a class="indexterm" name="id2560309"></a><pre class="programlisting">GtkWidget*  ephy_window_get_statusbar       (<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a> *window);</pre>
+<p>
+Returns this window's statusbar as an <span class="type">EphyStatusbar</span>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>window</code></em>&#160;:</span></td>
+<td> an <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> This window's statusbar
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2560384"></a><h3>
+<a name="ephy-window-find"></a>ephy_window_find ()</h3>
+<a class="indexterm" name="id2560394"></a><pre class="programlisting">void        ephy_window_find                (<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a> *window);</pre>
+<p>
+Displays <em class="parameter"><code>window</code></em>'s Find dialog.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>window</code></em>&#160;:</span></td>
+<td> an <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a>
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2560457"></a><h3>
+<a name="ephy-window-set-print-preview"></a>ephy_window_set_print_preview ()</h3>
+<a class="indexterm" name="id2560468"></a><pre class="programlisting">void        ephy_window_set_print_preview   (<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a> *window,
+                                             gboolean enabled);</pre>
+<p>
+Sets whether the window is in print preview mode.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>window</code></em>&#160;:</span></td>
+<td> an <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>enabled</code></em>&#160;:</span></td>
+<td> <code class="literal">TRUE</code> to enable print preview mode
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2560553"></a><h3>
+<a name="ephy-window-set-zoom"></a>ephy_window_set_zoom ()</h3>
+<a class="indexterm" name="id2560562"></a><pre class="programlisting">void        ephy_window_set_zoom            (<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a> *window,
+                                             float zoom);</pre>
+<p>
+Sets the zoom on <em class="parameter"><code>window</code></em>'s active <a href="EphyEmbed.html" title="EphyEmbed"><span class="type">EphyEmbed</span></a>. A <em class="parameter"><code>zoom</code></em> of 1.0 corresponds to
+100% zoom (normal size).</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>window</code></em>&#160;:</span></td>
+<td> an <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>zoom</code></em>&#160;:</span></td>
+<td> the desired zoom level
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2560659"></a><h3>
+<a name="ephy-window-activate-location"></a>ephy_window_activate_location ()</h3>
+<a class="indexterm" name="id2560670"></a><pre class="programlisting">void        ephy_window_activate_location   (<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a> *window);</pre>
+<p>
+Activates the location entry on <em class="parameter"><code>window</code></em>'s toolbar.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>window</code></em>&#160;:</span></td>
+<td> an <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a>
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2560733"></a><h3>
+<a name="ephy-window-load-url"></a>ephy_window_load_url ()</h3>
+<a class="indexterm" name="id2560742"></a><pre class="programlisting">void        ephy_window_load_url            (<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a> *window,
+                                             const char *url);</pre>
+<p>
+Loads a new url in the active tab of <em class="parameter"><code>window</code></em>.
+Unlike <a href="EphyEmbed.html#ephy-embed-load-url"><code class="function">ephy_embed_load_url()</code></a>, this function activates
+the embed.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>window</code></em>&#160;:</span></td>
+<td> a <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>url</code></em>&#160;:</span></td>
+<td> the url to load
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2560837"></a><h2>Properties</h2>
+<div class="refsect2" lang="en">
+<a name="id2560843"></a><h3>
+<a name="EphyWindow--active-tab"></a>The "<code class="literal">active-tab</code>" property</h3>
+<pre class="programlisting">  "active-tab"           <a href="EphyTab.html" title="EphyTab">EphyTab</a>               : Read / Write</pre>
+<p>Active tab.</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2560873"></a><h3>
+<a name="EphyWindow--chrome"></a>The "<code class="literal">chrome</code>" property</h3>
+<pre class="programlisting">  "chrome"               <a href="EphyEmbed.html#EphyEmbedChrome">EphyEmbedChrome</a>       : Read / Write / Construct Only</pre>
+<p>Window chrome.</p>
+<p>Default value: EPHY_EMBED_CHROME_MENUBAR|EPHY_EMBED_CHROME_TOOLBAR|EPHY_EMBED_CHROME_STATUSBAR|EPHY_EMBED_CHROME_BOOKMARKSBAR</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2560910"></a><h3>
+<a name="EphyWindow--print-preview-mode"></a>The "<code class="literal">print-preview-mode</code>" property</h3>
+<pre class="programlisting">  "print-preview-mode"   gboolean              : Read / Write</pre>
+<p>Whether the window is in print preview mode.</p>
+<p>Default value: FALSE</p>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="epiphany-EphyPermissionManager.html"><b>&lt;&lt;&#160;EphyPermissionManager</b></a></td>
+<td align="right"><a accesskey="n" href="EphyTab.html"><b>EphyTab&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

@@ -1,0 +1,1524 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>gok-scanner</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="GOK - Gnome Onscreen Keyboard">
+<link rel="up" href="ch01.html" title="GOK Internal API">
+<link rel="prev" href="gok-gok-predictor.html" title="gok-predictor">
+<link rel="next" href="gok-gok-settings-dialog.html" title="gok-settings-dialog">
+<meta name="generator" content="GTK-Doc V1.6 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="GOK Internal API">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" id="top" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2">
+<tr valign="middle">
+<td><a accesskey="p" href="gok-gok-predictor.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">GOK - Gnome Onscreen Keyboard</th>
+<td><a accesskey="n" href="gok-gok-settings-dialog.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr>
+<tr><td colspan="5" class="shortcuts"><nobr><a href="#top_of_page" class="shortcut">Top</a>
+                  &#160;|&#160;
+                  <a href="#desc" class="shortcut">Description</a></nobr></td></tr>
+</table>
+<div class="refentry" lang="en">
+<a name="gok-gok-scanner"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle"><a name="top_of_page"></a>gok-scanner</span></h2>
+<p>gok-scanner &#8212; </p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<a name="synopsis"></a><h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+enum        <a href="gok-gok-scanner.html#CallIds">CallIds</a>;
+enum        <a href="gok-gok-scanner.html#RateType">RateType</a>;
+#define     <a href="gok-gok-scanner.html#MAX-DESCRIPTION-TEXT:CAPS">MAX_DESCRIPTION_TEXT</a>
+#define     <a href="gok-gok-scanner.html#MAX-RATE-NAME:CAPS">MAX_RATE_NAME</a>
+#define     <a href="gok-gok-scanner.html#MAX-DISPLAY-RATE-NAME:CAPS">MAX_DISPLAY_RATE_NAME</a>
+#define     <a href="gok-gok-scanner.html#COMPARE-NO:CAPS">COMPARE_NO</a>
+#define     <a href="gok-gok-scanner.html#COMPARE-EQUAL:CAPS">COMPARE_EQUAL</a>
+#define     <a href="gok-gok-scanner.html#COMPARE-LESSTHAN:CAPS">COMPARE_LESSTHAN</a>
+#define     <a href="gok-gok-scanner.html#COMPARE-GREATERTHAN:CAPS">COMPARE_GREATERTHAN</a>
+#define     <a href="gok-gok-scanner.html#COMPARE-EQUALORLESSTHAN:CAPS">COMPARE_EQUALORLESSTHAN</a>
+#define     <a href="gok-gok-scanner.html#COMPARE-EQUALORGREATERTHAN:CAPS">COMPARE_EQUALORGREATERTHAN</a>
+gboolean    <a href="gok-gok-scanner.html#gok-scanner-initialize">gok_scanner_initialize</a>          (const gchar *directory,
+                                             const gchar *accessmethod,
+                                             const gchar *selectaction,
+                                             const gchar *scanaction);
+void        <a href="gok-gok-scanner.html#gok-scanner-close">gok_scanner_close</a>               (void);
+void        <a href="gok-gok-scanner.html#gok-scanner-stop">gok_scanner_stop</a>                (void);
+void        <a href="gok-gok-scanner.html#gok-scanner-start">gok_scanner_start</a>               (void);
+gboolean    <a href="gok-gok-scanner.html#gok-scanner-change-method">gok_scanner_change_method</a>       (gchar *NameAccessMethod);
+GokAccessMethod* <a href="gok-gok-scanner.html#gok-scanner-create-access-method">gok_scanner_create_access_method</a>
+                                            (gchar *Name);
+void        <a href="gok-gok-scanner.html#gok-scanner-reset-access-method">gok_scanner_reset_access_method</a> (void);
+void        <a href="gok-gok-scanner.html#gok-scanner-change-state">gok_scanner_change_state</a>        (GokScannerState *pState,
+                                             gchar *NameAccessMethod);
+void        <a href="gok-gok-scanner.html#gok-scanner-next-state">gok_scanner_next_state</a>          (void);
+void        <a href="gok-gok-scanner.html#gok-scanner-set-handlers-null">gok_scanner_set_handlers_null</a>   (void);
+gboolean    <a href="gok-gok-scanner.html#gok-scanner-read-access-method">gok_scanner_read_access_method</a>  (gchar *Filename);
+GokScannerState* <a href="gok-gok-scanner.html#gok-scanner-construct-state">gok_scanner_construct_state</a>
+                                            (void);
+GokAccessMethodRate* <a href="gok-gok-scanner.html#gok-scanner-construct-rate">gok_scanner_construct_rate</a>
+                                            (void);
+GokScannerHandler* <a href="gok-gok-scanner.html#gok-scanner-construct-handler">gok_scanner_construct_handler</a>
+                                            (gchar *pHandlerName);
+gboolean    <a href="gok-gok-scanner.html#gok-scanner-read-rates">gok_scanner_read_rates</a>          (xmlNode *pNode,
+                                             GokAccessMethod *pAccessMethod);
+gboolean    <a href="gok-gok-scanner.html#gok-scanner-read-description">gok_scanner_read_description</a>    (xmlDoc *pDoc,
+                                             xmlNode *pNode,
+                                             GokAccessMethod *pAccessMethod);
+gboolean    <a href="gok-gok-scanner.html#gok-scanner-read-operation">gok_scanner_read_operation</a>      (xmlDoc *pDoc,
+                                             xmlNode *pNode,
+                                             GokAccessMethod *pAccessMethod);
+void        <a href="gok-gok-scanner.html#gok-scanner-read-ui-loop">gok_scanner_read_ui_loop</a>        (GokControl *pControl,
+                                             xmlNode *pNode);
+gboolean    <a href="gok-gok-scanner.html#gok-scanner-read-feedback">gok_scanner_read_feedback</a>       (xmlDoc *pDoc,
+                                             xmlNode *pNode,
+                                             GokAccessMethod *pAccessMethod);
+gboolean    <a href="gok-gok-scanner.html#gok-scanner-read-options">gok_scanner_read_options</a>        (xmlDoc *pDoc,
+                                             xmlNode *pNode,
+                                             GokAccessMethod *pAccessMethod);
+void        <a href="gok-gok-scanner.html#gok-scanner-update-rates">gok_scanner_update_rates</a>        (void);
+GokAccessMethod* <a href="gok-gok-scanner.html#gok-scanner-get-current-access-method">gok_scanner_get_current_access_method</a>
+                                            (void);
+GokAccessMethod* <a href="gok-gok-scanner.html#gok-scanner-get-first-access-method">gok_scanner_get_first_access_method</a>
+                                            (void);
+GokScannerState* <a href="gok-gok-scanner.html#gok-scanner-get-current-state">gok_scanner_get_current_state</a>
+                                            (void);
+void        <a href="gok-gok-scanner.html#gok-scanner-get-pointer-location">gok_scanner_get_pointer_location</a>
+                                            (gint *pX,
+                                             gint *pY);
+gint        <a href="gok-gok-scanner.html#gok-scanner-timer-set">gok_scanner_timer_set</a>           (gint Rate,
+                                             gint ID);
+gint        <a href="gok-gok-scanner.html#gok-scanner-timer-stop">gok_scanner_timer_stop</a>          (gint TimerId);
+gint        <a href="gok-gok-scanner.html#gok-scanner-make-type-from-string">gok_scanner_make_type_from_string</a>
+                                            (gchar *pString);
+void        <a href="gok-gok-scanner.html#gok-scanner-timer-set-dwell-rate">gok_scanner_timer_set_dwell_rate</a>
+                                            (gint rate);
+void        <a href="gok-gok-scanner.html#gok-scanner-timer-start-dwell">gok_scanner_timer_start_dwell</a>   (void);
+void        <a href="gok-gok-scanner.html#gok-scanner-timer-stop-dwell">gok_scanner_timer_stop_dwell</a>    (void);
+gboolean    <a href="gok-gok-scanner.html#gok-scanner-timer-on-dwell">gok_scanner_timer_on_dwell</a>      (gpointer data);
+void        <a href="gok-gok-scanner.html#gok-scanner-left-button-down">gok_scanner_left_button_down</a>    (void);
+void        <a href="gok-gok-scanner.html#gok-scanner-left-button-up">gok_scanner_left_button_up</a>      (void);
+void        <a href="gok-gok-scanner.html#gok-scanner-right-button-down">gok_scanner_right_button_down</a>   (void);
+void        <a href="gok-gok-scanner.html#gok-scanner-right-button-up">gok_scanner_right_button_up</a>     (void);
+void        <a href="gok-gok-scanner.html#gok-scanner-middle-button-down">gok_scanner_middle_button_down</a>  (void);
+void        <a href="gok-gok-scanner.html#gok-scanner-middle-button-up">gok_scanner_middle_button_up</a>    (void);
+void        <a href="gok-gok-scanner.html#gok-scanner-mouse-movement">gok_scanner_mouse_movement</a>      (gint x,
+                                             gint y);
+gboolean    <a href="gok-gok-scanner.html#gok-scanner-on-timer1">gok_scanner_on_timer1</a>           (gpointer data);
+gboolean    <a href="gok-gok-scanner.html#gok-scanner-on-timer2">gok_scanner_on_timer2</a>           (gpointer data);
+gboolean    <a href="gok-gok-scanner.html#gok-scanner-on-timer3">gok_scanner_on_timer3</a>           (gpointer data);
+gboolean    <a href="gok-gok-scanner.html#gok-scanner-on-timer4">gok_scanner_on_timer4</a>           (gpointer data);
+gboolean    <a href="gok-gok-scanner.html#gok-scanner-on-timer5">gok_scanner_on_timer5</a>           (gpointer data);
+void        <a href="gok-gok-scanner.html#gok-scanner-on-key-enter">gok_scanner_on_key_enter</a>        (GokKey *pKey);
+void        <a href="gok-gok-scanner.html#gok-scanner-on-key-leave">gok_scanner_on_key_leave</a>        (GokKey *pKey);
+void        <a href="gok-gok-scanner.html#gok-scanner-on-switch1-down">gok_scanner_on_switch1_down</a>     (void);
+void        <a href="gok-gok-scanner.html#gok-scanner-on-switch1-up">gok_scanner_on_switch1_up</a>       (void);
+void        <a href="gok-gok-scanner.html#gok-scanner-on-switch2-down">gok_scanner_on_switch2_down</a>     (void);
+void        <a href="gok-gok-scanner.html#gok-scanner-on-switch2-up">gok_scanner_on_switch2_up</a>       (void);
+void        <a href="gok-gok-scanner.html#gok-scanner-on-switch3-down">gok_scanner_on_switch3_down</a>     (void);
+void        <a href="gok-gok-scanner.html#gok-scanner-on-switch3-up">gok_scanner_on_switch3_up</a>       (void);
+void        <a href="gok-gok-scanner.html#gok-scanner-on-switch4-down">gok_scanner_on_switch4_down</a>     (void);
+void        <a href="gok-gok-scanner.html#gok-scanner-on-switch4-up">gok_scanner_on_switch4_up</a>       (void);
+void        <a href="gok-gok-scanner.html#gok-scanner-on-switch5-down">gok_scanner_on_switch5_down</a>     (void);
+void        <a href="gok-gok-scanner.html#gok-scanner-on-switch5-up">gok_scanner_on_switch5_up</a>       (void);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="desc"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="details"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2625265"></a><h3>
+<a name="CallIds"></a>enum CallIds</h3>
+<a class="indexterm" name="id2625277"></a><pre class="programlisting">typedef enum {
+CALL_CHUNKER_RESET,
+CALL_CHUNKER_CHUNK_NONE,
+CALL_CHUNKER_CHUNK_KEYS,
+CALL_CHUNKER_CHUNK_ROWS,
+CALL_CHUNKER_CHUNK_COLUMNS,
+CALL_CHUNKER_NEXT_CHUNK,
+CALL_CHUNKER_PREVIOUS_CHUNK,
+CALL_CHUNKER_NEXT_KEY,
+CALL_CHUNKER_PREVIOUS_KEY,
+CALL_CHUNKER_KEY_UP,
+CALL_CHUNKER_KEY_DOWN,
+CALL_CHUNKER_KEY_LEFT,
+CALL_CHUNKER_KEY_RIGHT,
+CALL_CHUNKER_KEY_HIGHLIGHT,
+CALL_CHUNKER_KEY_UNHIGHLIGHT,
+CALL_CHUNKER_WRAP_TOFIRST_CHUNK,
+CALL_CHUNKER_WRAP_TOLAST_CHUNK,
+CALL_CHUNKER_WRAP_TOFIRST_KEY,
+CALL_CHUNKER_WRAP_TOLAST_KEY,
+CALL_CHUNKER_WRAP_TOBOTTOM,
+CALL_CHUNKER_WRAP_TOTOP,
+CALL_CHUNKER_WRAP_TOLEFT,
+CALL_CHUNKER_WRAP_TORIGHT,
+CALL_CHUNKER_MOVE_LEFTRIGHT,
+CALL_CHUNKER_MOVE_TOPBOTTOM,
+CALL_CHUNKER_IF_NEXT_CHUNK,
+CALL_CHUNKER_IF_PREVIOUS_CHUNK,
+CALL_CHUNKER_IF_NEXT_KEY,
+CALL_CHUNKER_IF_PREVIOUS_KEY,
+CALL_CHUNKER_IF_TOP,
+CALL_CHUNKER_IF_BOTTOM,
+CALL_CHUNKER_IF_LEFT,
+CALL_CHUNKER_IF_RIGHT,
+CALL_CHUNKER_IF_KEY_SELECTED,
+CALL_CHUNKER_HIGHLIGHT_CENTER,
+CALL_CHUNKER_HIGHLIGHT_FIRST_CHUNK,
+CALL_CHUNKER_HIGHLIGHT_FIRST_KEY,
+CALL_CHUNKER_SELECT_CHUNK,
+CALL_CHUNKER_HIGHLIGHT_CHUNK,
+CALL_CHUNKER_UNHIGHLIGHT_ALL,
+
+
+CALL_SCANNER_REPEAT_ON,
+/* CALL_SCANNER_REPEAT_OFF,  use CALL_STATE_RESTART */
+
+CALL_TIMER1_SET,
+CALL_TIMER1_STOP,
+CALL_TIMER2_SET,
+CALL_TIMER2_STOP,
+CALL_TIMER3_SET,
+CALL_TIMER3_STOP,
+CALL_TIMER4_SET,
+CALL_TIMER4_STOP,
+CALL_TIMER5_SET,
+CALL_TIMER5_STOP,
+
+CALL_COUNTER_SET,
+CALL_COUNTER_INCREMENT,
+CALL_COUNTER_DECREMENT,
+CALL_COUNTER_GET,
+
+CALL_STATE_RESTART,
+CALL_STATE_NEXT,
+CALL_STATE_JUMP,
+
+CALL_OUTPUT_SELECTEDKEY,
+CALL_SET_SELECTEDKEY,
+
+CALL_FEEDBACK,
+
+CALL_GET_RATE
+} CallIds;
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2625318"></a><h3>
+<a name="RateType"></a>enum RateType</h3>
+<a class="indexterm" name="id2625330"></a><pre class="programlisting">typedef enum {
+RATE_TYPE_UNDEFINED,
+RATE_TYPE_EFFECT
+} RateType;
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2625346"></a><h3>
+<a name="MAX-DESCRIPTION-TEXT:CAPS"></a>MAX_DESCRIPTION_TEXT</h3>
+<a class="indexterm" name="id2625359"></a><pre class="programlisting">#define MAX_DESCRIPTION_TEXT 200
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2625375"></a><h3>
+<a name="MAX-RATE-NAME:CAPS"></a>MAX_RATE_NAME</h3>
+<a class="indexterm" name="id2625388"></a><pre class="programlisting">#define MAX_RATE_NAME 20
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2625403"></a><h3>
+<a name="MAX-DISPLAY-RATE-NAME:CAPS"></a>MAX_DISPLAY_RATE_NAME</h3>
+<a class="indexterm" name="id2625416"></a><pre class="programlisting">#define MAX_DISPLAY_RATE_NAME 30
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2625432"></a><h3>
+<a name="COMPARE-NO:CAPS"></a>COMPARE_NO</h3>
+<a class="indexterm" name="id2625445"></a><pre class="programlisting">#define COMPARE_NO 0
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2625460"></a><h3>
+<a name="COMPARE-EQUAL:CAPS"></a>COMPARE_EQUAL</h3>
+<a class="indexterm" name="id2625473"></a><pre class="programlisting">#define COMPARE_EQUAL 1
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2625488"></a><h3>
+<a name="COMPARE-LESSTHAN:CAPS"></a>COMPARE_LESSTHAN</h3>
+<a class="indexterm" name="id2625502"></a><pre class="programlisting">#define COMPARE_LESSTHAN 2
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2625516"></a><h3>
+<a name="COMPARE-GREATERTHAN:CAPS"></a>COMPARE_GREATERTHAN</h3>
+<a class="indexterm" name="id2625529"></a><pre class="programlisting">#define COMPARE_GREATERTHAN 3
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2625545"></a><h3>
+<a name="COMPARE-EQUALORLESSTHAN:CAPS"></a>COMPARE_EQUALORLESSTHAN</h3>
+<a class="indexterm" name="id2625558"></a><pre class="programlisting">#define COMPARE_EQUALORLESSTHAN 4
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2625573"></a><h3>
+<a name="COMPARE-EQUALORGREATERTHAN:CAPS"></a>COMPARE_EQUALORGREATERTHAN</h3>
+<a class="indexterm" name="id2625588"></a><pre class="programlisting">#define COMPARE_EQUALORGREATERTHAN 5
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2625603"></a><h3>
+<a name="gok-scanner-initialize"></a>gok_scanner_initialize ()</h3>
+<a class="indexterm" name="id2625616"></a><pre class="programlisting">gboolean    gok_scanner_initialize          (const gchar *directory,
+                                             const gchar *accessmethod,
+                                             const gchar *selectaction,
+                                             const gchar *scanaction);</pre>
+<p>
+Reads all the access methods from the given directory
+and gets them ready to go.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>directory</code></em>&#160;:</span></td>
+<td> The name of the directory to read the access method files from.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>accessmethod</code></em>&#160;:</span></td>
+<td> If non-NULL, overrides access method name in gconf configuration data.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>selectaction</code></em>&#160;:</span></td>
+<td> If non-NULL, overrides action associated with 'select' for 
+               the current access method in gconf configuration data.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>scanaction</code></em>&#160;:</span></td>
+<td> If non-NULL, overrides access method associated with 'select' for 
+               the current access method in gconf configuration data.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> TRUE if the access methods were initialized, FALSE if not. Don't use the 
+access methods if this fails.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2625751"></a><h3>
+<a name="gok-scanner-close"></a>gok_scanner_close ()</h3>
+<a class="indexterm" name="id2625764"></a><pre class="programlisting">void        gok_scanner_close               (void);</pre>
+<p>
+Stops the current access method and frees any memory allocated for the
+access methods. This must be called at the end of the program.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2625791"></a><h3>
+<a name="gok-scanner-stop"></a>gok_scanner_stop ()</h3>
+<a class="indexterm" name="id2625804"></a><pre class="programlisting">void        gok_scanner_stop                (void);</pre>
+<p>
+Stops the current access method.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2625828"></a><h3>
+<a name="gok-scanner-start"></a>gok_scanner_start ()</h3>
+<a class="indexterm" name="id2625841"></a><pre class="programlisting">void        gok_scanner_start               (void);</pre>
+<p>
+Starts the current access method.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2625866"></a><h3>
+<a name="gok-scanner-change-method"></a>gok_scanner_change_method ()</h3>
+<a class="indexterm" name="id2625880"></a><pre class="programlisting">gboolean    gok_scanner_change_method       (gchar *NameAccessMethod);</pre>
+<p>
+Changes the type of access method.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>NameAccessMethod</code></em>&#160;:</span></td>
+<td> Name of the desired access method.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> TRUE if the access method was changed, FALSE if not.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2625941"></a><h3>
+<a name="gok-scanner-create-access-method"></a>gok_scanner_create_access_method ()</h3>
+<a class="indexterm" name="id2625955"></a><pre class="programlisting">GokAccessMethod* gok_scanner_create_access_method
+                                            (gchar *Name);</pre>
+<p>
+Creates a new access method structure and adds it to the list of access methods.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>Name</code></em>&#160;:</span></td>
+<td> Name of the access method.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> A pointer to the new access method, NULL if if can't be created.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2626019"></a><h3>
+<a name="gok-scanner-reset-access-method"></a>gok_scanner_reset_access_method ()</h3>
+<a class="indexterm" name="id2626033"></a><pre class="programlisting">void        gok_scanner_reset_access_method (void);</pre>
+<p>
+Resets the current access method so it's ready for use.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2626058"></a><h3>
+<a name="gok-scanner-change-state"></a>gok_scanner_change_state ()</h3>
+<a class="indexterm" name="id2626072"></a><pre class="programlisting">void        gok_scanner_change_state        (GokScannerState *pState,
+                                             gchar *NameAccessMethod);</pre>
+<p>
+Maps event handlers to effects..</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>pState</code></em>&#160;:</span></td>
+<td> Pointer to the new state.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>NameAccessMethod</code></em>&#160;:</span></td>
+<td> Name of the access method that contains the state.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2626145"></a><h3>
+<a name="gok-scanner-next-state"></a>gok_scanner_next_state ()</h3>
+<a class="indexterm" name="id2626158"></a><pre class="programlisting">void        gok_scanner_next_state          (void);</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2626180"></a><h3>
+<a name="gok-scanner-set-handlers-null"></a>gok_scanner_set_handlers_null ()</h3>
+<a class="indexterm" name="id2626194"></a><pre class="programlisting">void        gok_scanner_set_handlers_null   (void);</pre>
+<p>
+Sets all the event handlers to NULL.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2626219"></a><h3>
+<a name="gok-scanner-read-access-method"></a>gok_scanner_read_access_method ()</h3>
+<a class="indexterm" name="id2626233"></a><pre class="programlisting">gboolean    gok_scanner_read_access_method  (gchar *Filename);</pre>
+<p>
+Read an access method file from disk and create a new access method.
+The new access method is added to the list of access methods.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>Filename</code></em>&#160;:</span></td>
+<td> Name of the access method file.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> TRUE if the acces method was created, FALSE if not.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2626296"></a><h3>
+<a name="gok-scanner-construct-state"></a>gok_scanner_construct_state ()</h3>
+<a class="indexterm" name="id2626310"></a><pre class="programlisting">GokScannerState* gok_scanner_construct_state
+                                            (void);</pre>
+<p>
+Creates a new handler state.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> A pointer to the new state, NULL if it was not created.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2626352"></a><h3>
+<a name="gok-scanner-construct-rate"></a>gok_scanner_construct_rate ()</h3>
+<a class="indexterm" name="id2626366"></a><pre class="programlisting">GokAccessMethodRate* gok_scanner_construct_rate
+                                            (void);</pre>
+<p>
+Creates a new access method rate.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> A pointer to the new rate, NULL if it was not created.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2626407"></a><h3>
+<a name="gok-scanner-construct-handler"></a>gok_scanner_construct_handler ()</h3>
+<a class="indexterm" name="id2626420"></a><pre class="programlisting">GokScannerHandler* gok_scanner_construct_handler
+                                            (gchar *pHandlerName);</pre>
+<p>
+Creates a new access method handler.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>pHandlerName</code></em>&#160;:</span></td>
+<td> Name of the handler.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> A pointer to the new handler, NULL if it was not created.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2626484"></a><h3>
+<a name="gok-scanner-read-rates"></a>gok_scanner_read_rates ()</h3>
+<a class="indexterm" name="id2626497"></a><pre class="programlisting">gboolean    gok_scanner_read_rates          (xmlNode *pNode,
+                                             GokAccessMethod *pAccessMethod);</pre>
+<p>
+Reads the rates for the given access method and add them to the list of rates
+stored on the access method.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>pNode</code></em>&#160;:</span></td>
+<td> Pointer to the XML node that contains the first rate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>pAccessMethod</code></em>&#160;:</span></td>
+<td> Pointer to the access method that is associated with the rates.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> TRUE if the rates were read, FALSE if there were 1 or more errors  reading the rates.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2626584"></a><h3>
+<a name="gok-scanner-read-description"></a>gok_scanner_read_description ()</h3>
+<a class="indexterm" name="id2626598"></a><pre class="programlisting">gboolean    gok_scanner_read_description    (xmlDoc *pDoc,
+                                             xmlNode *pNode,
+                                             GokAccessMethod *pAccessMethod);</pre>
+<p>
+Reads the description of the access method and stores it on the structure.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>pDoc</code></em>&#160;:</span></td>
+<td> Pointer to the XML document that contains the node.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>pNode</code></em>&#160;:</span></td>
+<td> Pointer to the XML root node.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>pAccessMethod</code></em>&#160;:</span></td>
+<td> Pointer to the access method that is associated with the description.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> TRUE if the description was read, FALSE if not.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2626706"></a><h3>
+<a name="gok-scanner-read-operation"></a>gok_scanner_read_operation ()</h3>
+<a class="indexterm" name="id2626720"></a><pre class="programlisting">gboolean    gok_scanner_read_operation      (xmlDoc *pDoc,
+                                             xmlNode *pNode,
+                                             GokAccessMethod *pAccessMethod);</pre>
+<p>
+Reads the UI 'operation' of the access method and stores it on the structure.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>pDoc</code></em>&#160;:</span></td>
+<td> Pointer to the XML document that contains the node.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>pNode</code></em>&#160;:</span></td>
+<td> Pointer to the XML root node.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>pAccessMethod</code></em>&#160;:</span></td>
+<td> Pointer to the access method that is associated with the operation.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> TRUE if the operation was read, FALSE if not.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2626827"></a><h3>
+<a name="gok-scanner-read-ui-loop"></a>gok_scanner_read_ui_loop ()</h3>
+<a class="indexterm" name="id2626840"></a><pre class="programlisting">void        gok_scanner_read_ui_loop        (GokControl *pControl,
+                                             xmlNode *pNode);</pre>
+<p>
+Reads the UI 'operation' of the access method and stores it on the structure.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>pControl</code></em>&#160;:</span></td>
+<td> Pointer to the parent control that will contain any new controls
+found in the node.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>pNode</code></em>&#160;:</span></td>
+<td> Pointer to the XML root node.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2626914"></a><h3>
+<a name="gok-scanner-read-feedback"></a>gok_scanner_read_feedback ()</h3>
+<a class="indexterm" name="id2626928"></a><pre class="programlisting">gboolean    gok_scanner_read_feedback       (xmlDoc *pDoc,
+                                             xmlNode *pNode,
+                                             GokAccessMethod *pAccessMethod);</pre>
+<p>
+Reads the UI 'feedback' of the access method and stores it on the structure.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>pDoc</code></em>&#160;:</span></td>
+<td> Pointer to the XML doc that contains the feedbacks.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>pNode</code></em>&#160;:</span></td>
+<td> Pointer to the XML root node.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>pAccessMethod</code></em>&#160;:</span></td>
+<td> Pointer to the access method that is associated with the feedback.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> TRUE if the feedback was read, FALSE if not.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2627036"></a><h3>
+<a name="gok-scanner-read-options"></a>gok_scanner_read_options ()</h3>
+<a class="indexterm" name="id2627049"></a><pre class="programlisting">gboolean    gok_scanner_read_options        (xmlDoc *pDoc,
+                                             xmlNode *pNode,
+                                             GokAccessMethod *pAccessMethod);</pre>
+<p>
+Reads the UI 'options' of the access method and stores it on the structure.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>pDoc</code></em>&#160;:</span></td>
+<td> Pointer to the XML document that contains the node.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>pNode</code></em>&#160;:</span></td>
+<td> Pointer to the XML root node.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>pAccessMethod</code></em>&#160;:</span></td>
+<td> Pointer to the access method that is associated with the options.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> TRUE if the options were read, FALSE if not.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2627157"></a><h3>
+<a name="gok-scanner-update-rates"></a>gok_scanner_update_rates ()</h3>
+<a class="indexterm" name="id2627170"></a><pre class="programlisting">void        gok_scanner_update_rates        (void);</pre>
+<p>
+Updates all the rates in all access methods from the GokData.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2627196"></a><h3>
+<a name="gok-scanner-get-current-access-method"></a>gok_scanner_get_current_access_method ()</h3>
+<a class="indexterm" name="id2627210"></a><pre class="programlisting">GokAccessMethod* gok_scanner_get_current_access_method
+                                            (void);</pre>
+<p>
+Accessor function to get the current access method.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> A pointer to the current access method.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2627252"></a><h3>
+<a name="gok-scanner-get-first-access-method"></a>gok_scanner_get_first_access_method ()</h3>
+<a class="indexterm" name="id2627267"></a><pre class="programlisting">GokAccessMethod* gok_scanner_get_first_access_method
+                                            (void);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2627303"></a><h3>
+<a name="gok-scanner-get-current-state"></a>gok_scanner_get_current_state ()</h3>
+<a class="indexterm" name="id2627317"></a><pre class="programlisting">GokScannerState* gok_scanner_get_current_state
+                                            (void);</pre>
+<p>
+Accessor function to get the current handler state.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> A pointer to the current handler state.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2627359"></a><h3>
+<a name="gok-scanner-get-pointer-location"></a>gok_scanner_get_pointer_location ()</h3>
+<a class="indexterm" name="id2627373"></a><pre class="programlisting">void        gok_scanner_get_pointer_location
+                                            (gint *pX,
+                                             gint *pY);</pre>
+<p>
+Gets the current location of the mouse pointer.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>pX</code></em>&#160;:</span></td>
+<td> Pointer to the integer that receives the mouse pointer X coordinate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>pY</code></em>&#160;:</span></td>
+<td> Pointer to the integer that receives the mouse pointer Y coordinate.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2627448"></a><h3>
+<a name="gok-scanner-timer-set"></a>gok_scanner_timer_set ()</h3>
+<a class="indexterm" name="id2627461"></a><pre class="programlisting">gint        gok_scanner_timer_set           (gint Rate,
+                                             gint ID);</pre>
+<p>
+Starts a timer.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>Rate</code></em>&#160;:</span></td>
+<td> Time in 100s of a second.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ID</code></em>&#160;:</span></td>
+<td> Timer identifier
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> Always 0.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2627543"></a><h3>
+<a name="gok-scanner-timer-stop"></a>gok_scanner_timer_stop ()</h3>
+<a class="indexterm" name="id2627556"></a><pre class="programlisting">gint        gok_scanner_timer_stop          (gint TimerId);</pre>
+<p>
+Stops a timer.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>TimerId</code></em>&#160;:</span></td>
+<td> Id of the timer that will be stopped.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> Always 0.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2627617"></a><h3>
+<a name="gok-scanner-make-type-from-string"></a>gok_scanner_make_type_from_string ()</h3>
+<a class="indexterm" name="id2627631"></a><pre class="programlisting">gint        gok_scanner_make_type_from_string
+                                            (gchar *pString);</pre>
+<p>
+</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>pString</code></em>&#160;:</span></td>
+<td> Pointer to the string that describes one or more effect types.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> An int that describes all the effect types in the string.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2627693"></a><h3>
+<a name="gok-scanner-timer-set-dwell-rate"></a>gok_scanner_timer_set_dwell_rate ()</h3>
+<a class="indexterm" name="id2627707"></a><pre class="programlisting">void        gok_scanner_timer_set_dwell_rate
+                                            (gint rate);</pre>
+<p>
+Sets the dwell rate.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>rate</code></em>&#160;:</span></td>
+<td> Dwell rate in 100s of a second.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2627758"></a><h3>
+<a name="gok-scanner-timer-start-dwell"></a>gok_scanner_timer_start_dwell ()</h3>
+<a class="indexterm" name="id2627772"></a><pre class="programlisting">void        gok_scanner_timer_start_dwell   (void);</pre>
+<p>
+Starts the dwell timer.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2627797"></a><h3>
+<a name="gok-scanner-timer-stop-dwell"></a>gok_scanner_timer_stop_dwell ()</h3>
+<a class="indexterm" name="id2627811"></a><pre class="programlisting">void        gok_scanner_timer_stop_dwell    (void);</pre>
+<p>
+Stops the dwell timer</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2627836"></a><h3>
+<a name="gok-scanner-timer-on-dwell"></a>gok_scanner_timer_on_dwell ()</h3>
+<a class="indexterm" name="id2627850"></a><pre class="programlisting">gboolean    gok_scanner_timer_on_dwell      (gpointer data);</pre>
+<p>
+This will be called when the dwell timer counts down.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>data</code></em>&#160;:</span></td>
+<td> Passed from the event. Ignored.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> Always FALSE.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2627911"></a><h3>
+<a name="gok-scanner-left-button-down"></a>gok_scanner_left_button_down ()</h3>
+<a class="indexterm" name="id2627924"></a><pre class="programlisting">void        gok_scanner_left_button_down    (void);</pre>
+<p>
+Handler for the left mouse button down event.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2627950"></a><h3>
+<a name="gok-scanner-left-button-up"></a>gok_scanner_left_button_up ()</h3>
+<a class="indexterm" name="id2627964"></a><pre class="programlisting">void        gok_scanner_left_button_up      (void);</pre>
+<p>
+Handler for the left mouse button up event.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2627989"></a><h3>
+<a name="gok-scanner-right-button-down"></a>gok_scanner_right_button_down ()</h3>
+<a class="indexterm" name="id2628002"></a><pre class="programlisting">void        gok_scanner_right_button_down   (void);</pre>
+<p>
+Handler for the right mouse button down event.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2628028"></a><h3>
+<a name="gok-scanner-right-button-up"></a>gok_scanner_right_button_up ()</h3>
+<a class="indexterm" name="id2628042"></a><pre class="programlisting">void        gok_scanner_right_button_up     (void);</pre>
+<p>
+Handler for the right mouse button up event.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2628067"></a><h3>
+<a name="gok-scanner-middle-button-down"></a>gok_scanner_middle_button_down ()</h3>
+<a class="indexterm" name="id2628080"></a><pre class="programlisting">void        gok_scanner_middle_button_down  (void);</pre>
+<p>
+Handler for the middle mouse button down event.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2628106"></a><h3>
+<a name="gok-scanner-middle-button-up"></a>gok_scanner_middle_button_up ()</h3>
+<a class="indexterm" name="id2628120"></a><pre class="programlisting">void        gok_scanner_middle_button_up    (void);</pre>
+<p>
+Handler for the mouse middle button up event.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2628145"></a><h3>
+<a name="gok-scanner-mouse-movement"></a>gok_scanner_mouse_movement ()</h3>
+<a class="indexterm" name="id2628159"></a><pre class="programlisting">void        gok_scanner_mouse_movement      (gint x,
+                                             gint y);</pre>
+<p>
+Handler for the mouse movement event. Stores the location of the mouse pointer.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>x</code></em>&#160;:</span></td>
+<td> Horizontal location of the mouse pointer.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>y</code></em>&#160;:</span></td>
+<td> Vertical location of the mouse pointer.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2628231"></a><h3>
+<a name="gok-scanner-on-timer1"></a>gok_scanner_on_timer1 ()</h3>
+<a class="indexterm" name="id2628244"></a><pre class="programlisting">gboolean    gok_scanner_on_timer1           (gpointer data);</pre>
+<p>
+Handler for the timer1 event (timer 1 has counted down).</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>data</code></em>&#160;:</span></td>
+<td> Pointer to the user data associated with the timer.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> FALSE always. 
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2628306"></a><h3>
+<a name="gok-scanner-on-timer2"></a>gok_scanner_on_timer2 ()</h3>
+<a class="indexterm" name="id2628320"></a><pre class="programlisting">gboolean    gok_scanner_on_timer2           (gpointer data);</pre>
+<p>
+Handler for the timer2 event (timer 2 has counted down).</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>data</code></em>&#160;:</span></td>
+<td> Pointer to the user data associated with the timer.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> FALSE always. 
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2628382"></a><h3>
+<a name="gok-scanner-on-timer3"></a>gok_scanner_on_timer3 ()</h3>
+<a class="indexterm" name="id2628395"></a><pre class="programlisting">gboolean    gok_scanner_on_timer3           (gpointer data);</pre>
+<p>
+Handler for the timer3 event (timer 3 has counted down).</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>data</code></em>&#160;:</span></td>
+<td> Pointer to the user data associated with the timer.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> FALSE always. 
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2628457"></a><h3>
+<a name="gok-scanner-on-timer4"></a>gok_scanner_on_timer4 ()</h3>
+<a class="indexterm" name="id2628470"></a><pre class="programlisting">gboolean    gok_scanner_on_timer4           (gpointer data);</pre>
+<p>
+Handler for the timer4 event (timer 4 has counted down).</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>data</code></em>&#160;:</span></td>
+<td> Pointer to the user data associated with the timer.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> FALSE always. 
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2628532"></a><h3>
+<a name="gok-scanner-on-timer5"></a>gok_scanner_on_timer5 ()</h3>
+<a class="indexterm" name="id2628545"></a><pre class="programlisting">gboolean    gok_scanner_on_timer5           (gpointer data);</pre>
+<p>
+Handler for the timer5 event (timer 5 has counted down).</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>data</code></em>&#160;:</span></td>
+<td> Pointer to the user data associated with the timer.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> FALSE always. 
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2628607"></a><h3>
+<a name="gok-scanner-on-key-enter"></a>gok_scanner_on_key_enter ()</h3>
+<a class="indexterm" name="id2628620"></a><pre class="programlisting">void        gok_scanner_on_key_enter        (GokKey *pKey);</pre>
+<p>
+Handler for the key enter notify.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>pKey</code></em>&#160;:</span></td>
+<td> Pointer to the key that the mouse pointer has entered.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2628671"></a><h3>
+<a name="gok-scanner-on-key-leave"></a>gok_scanner_on_key_leave ()</h3>
+<a class="indexterm" name="id2628685"></a><pre class="programlisting">void        gok_scanner_on_key_leave        (GokKey *pKey);</pre>
+<p>
+Handler for the key leave notify.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>pKey</code></em>&#160;:</span></td>
+<td> Pointer to the key that the mouse pointer has left.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2628736"></a><h3>
+<a name="gok-scanner-on-switch1-down"></a>gok_scanner_on_switch1_down ()</h3>
+<a class="indexterm" name="id2628750"></a><pre class="programlisting">void        gok_scanner_on_switch1_down     (void);</pre>
+<p>
+Handler for the switch 1 down event.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2628774"></a><h3>
+<a name="gok-scanner-on-switch1-up"></a>gok_scanner_on_switch1_up ()</h3>
+<a class="indexterm" name="id2628788"></a><pre class="programlisting">void        gok_scanner_on_switch1_up       (void);</pre>
+<p>
+Handler for the switch 1 up event.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2628813"></a><h3>
+<a name="gok-scanner-on-switch2-down"></a>gok_scanner_on_switch2_down ()</h3>
+<a class="indexterm" name="id2628827"></a><pre class="programlisting">void        gok_scanner_on_switch2_down     (void);</pre>
+<p>
+Handler for the switch 2 down event.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2628852"></a><h3>
+<a name="gok-scanner-on-switch2-up"></a>gok_scanner_on_switch2_up ()</h3>
+<a class="indexterm" name="id2628866"></a><pre class="programlisting">void        gok_scanner_on_switch2_up       (void);</pre>
+<p>
+Handler for the switch 2 up event.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2628891"></a><h3>
+<a name="gok-scanner-on-switch3-down"></a>gok_scanner_on_switch3_down ()</h3>
+<a class="indexterm" name="id2628905"></a><pre class="programlisting">void        gok_scanner_on_switch3_down     (void);</pre>
+<p>
+Handler for the switch 3 down event.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2628929"></a><h3>
+<a name="gok-scanner-on-switch3-up"></a>gok_scanner_on_switch3_up ()</h3>
+<a class="indexterm" name="id2628943"></a><pre class="programlisting">void        gok_scanner_on_switch3_up       (void);</pre>
+<p>
+Handler for the switch 3 up event.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2628968"></a><h3>
+<a name="gok-scanner-on-switch4-down"></a>gok_scanner_on_switch4_down ()</h3>
+<a class="indexterm" name="id2628982"></a><pre class="programlisting">void        gok_scanner_on_switch4_down     (void);</pre>
+<p>
+Handler for the switch 4 down event.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2629007"></a><h3>
+<a name="gok-scanner-on-switch4-up"></a>gok_scanner_on_switch4_up ()</h3>
+<a class="indexterm" name="id2629021"></a><pre class="programlisting">void        gok_scanner_on_switch4_up       (void);</pre>
+<p>
+Handler for the switch 4 up event.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2629046"></a><h3>
+<a name="gok-scanner-on-switch5-down"></a>gok_scanner_on_switch5_down ()</h3>
+<a class="indexterm" name="id2629060"></a><pre class="programlisting">void        gok_scanner_on_switch5_down     (void);</pre>
+<p>
+Handler for the switch 5 down event.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2629084"></a><h3>
+<a name="gok-scanner-on-switch5-up"></a>gok_scanner_on_switch5_up ()</h3>
+<a class="indexterm" name="id2629098"></a><pre class="programlisting">void        gok_scanner_on_switch5_up       (void);</pre>
+<p>
+Handler for the switch 5 up event.</p>
+<p>
+
+</p>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>AccessibleImage Interface</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="AT-SPI C Bindings Reference Manual">
+<link rel="up" href="spi-component.html" title="Subinterface Methods">
+<link rel="prev" href="at-spi-cspi-AccessibleHypertext-Interface.html" title="AccessibleHypertext Interface">
+<link rel="next" href="at-spi-cspi-AccessibleSelection-Interface.html" title="AccessibleSelection Interface">
+<meta name="generator" content="GTK-Doc V1.4 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="spi-main.html" title="SPI Main Event Loop and Registry">
+<link rel="chapter" href="spi-application.html" title="AccessibleApplication Methods">
+<link rel="chapter" href="spi-accessible.html" title="Basic Accessible Object Methods and Interface Query">
+<link rel="chapter" href="spi-component.html" title="Subinterface Methods">
+<link rel="chapter" href="ch05.html" title="Auxiliary Types">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="at-spi-cspi-AccessibleHypertext-Interface.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="spi-component.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">AT-SPI C Bindings Reference Manual</th>
+<td><a accesskey="n" href="at-spi-cspi-AccessibleSelection-Interface.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="at-spi-cspi-AccessibleImage-Interface"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">AccessibleImage Interface</span></h2>
+<p>AccessibleImage Interface &#8212; </p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+void        <a href="at-spi-cspi-AccessibleImage-Interface.html#AccessibleImage-ref">AccessibleImage_ref</a>             (AccessibleImage *obj);
+void        <a href="at-spi-cspi-AccessibleImage-Interface.html#AccessibleImage-unref">AccessibleImage_unref</a>           (AccessibleImage *obj);
+char*       <a href="at-spi-cspi-AccessibleImage-Interface.html#AccessibleImage-getImageDescription">AccessibleImage_getImageDescription</a>
+                                            (AccessibleImage *obj);
+void        <a href="at-spi-cspi-AccessibleImage-Interface.html#AccessibleImage-getImageSize">AccessibleImage_getImageSize</a>    (AccessibleImage *obj,
+                                             long int *width,
+                                             long int *height);
+void        <a href="at-spi-cspi-AccessibleImage-Interface.html#AccessibleImage-getImagePosition">AccessibleImage_getImagePosition</a>
+                                            (AccessibleImage *obj,
+                                             long int *x,
+                                             long int *y,
+                                             <a href="at-spi-cspi-AccessibleComponent-Interface.html#AccessibleCoordType">AccessibleCoordType</a> ctype);
+void        <a href="at-spi-cspi-AccessibleImage-Interface.html#AccessibleImage-getImageExtents">AccessibleImage_getImageExtents</a> (AccessibleImage *obj,
+                                             long int *x,
+                                             long int *y,
+                                             long int *width,
+                                             long int *height,
+                                             <a href="at-spi-cspi-AccessibleComponent-Interface.html#AccessibleCoordType">AccessibleCoordType</a> ctype);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2560961"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2560971"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2560976"></a><h3>
+<a name="AccessibleImage-ref"></a>AccessibleImage_ref ()</h3>
+<a class="indexterm" name="id2560988"></a><pre class="programlisting">void        AccessibleImage_ref             (AccessibleImage *obj);</pre>
+<p>
+Increment the reference count for an <span class="type">AccessibleImage</span> object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleImage</span> implementor on which to operate.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2561054"></a><h3>
+<a name="AccessibleImage-unref"></a>AccessibleImage_unref ()</h3>
+<a class="indexterm" name="id2561065"></a><pre class="programlisting">void        AccessibleImage_unref           (AccessibleImage *obj);</pre>
+<p>
+Decrement the reference count for an <span class="type">AccessibleImage</span> object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleImage</span> implementor on which to operate.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2561133"></a><h3>
+<a name="AccessibleImage-getImageDescription"></a>AccessibleImage_getImageDescription ()</h3>
+<a class="indexterm" name="id2561145"></a><pre class="programlisting">char*       AccessibleImage_getImageDescription
+                                            (AccessibleImage *obj);</pre>
+<p>
+Get the description of the image displayed in an <span class="type">AccessibleImage</span> object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleImage</span> implementor on which to operate.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a UTF-8 string describing the image.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2561224"></a><h3>
+<a name="AccessibleImage-getImageSize"></a>AccessibleImage_getImageSize ()</h3>
+<a class="indexterm" name="id2561235"></a><pre class="programlisting">void        AccessibleImage_getImageSize    (AccessibleImage *obj,
+                                             long int *width,
+                                             long int *height);</pre>
+<p>
+Get the size of the image displayed in a specified <span class="type">AccessibleImage</span> object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleImage</span> to query.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>width</code></em>&#160;:</span></td>
+<td> a pointer to a <span class="type">long</span> into which the x extents (width) will be returned.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>height</code></em>&#160;:</span></td>
+<td> a pointer to a <span class="type">long</span> into which the y extents (height) will be returned.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2561364"></a><h3>
+<a name="AccessibleImage-getImagePosition"></a>AccessibleImage_getImagePosition ()</h3>
+<a class="indexterm" name="id2561375"></a><pre class="programlisting">void        AccessibleImage_getImagePosition
+                                            (AccessibleImage *obj,
+                                             long int *x,
+                                             long int *y,
+                                             <a href="at-spi-cspi-AccessibleComponent-Interface.html#AccessibleCoordType">AccessibleCoordType</a> ctype);</pre>
+<p>
+Get the minimum x and y coordinates of the image displayed in a
+        specified <span class="type">AccessibleImage</span> implementor.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleImage</span> implementor to query.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>x</code></em>&#160;:</span></td>
+<td> a pointer to a <span class="type">long</span> into which the minimum x coordinate will be returned.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>y</code></em>&#160;:</span></td>
+<td> a pointer to a <span class="type">long</span> into which the minimum y coordinate will be returned.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ctype</code></em>&#160;:</span></td>
+<td> the desired coordinate system into which to return the results,
+        (e.g. SPI_COORD_TYPE_WINDOW, SPI_COORD_TYPE_SCREEN).
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2561528"></a><h3>
+<a name="AccessibleImage-getImageExtents"></a>AccessibleImage_getImageExtents ()</h3>
+<a class="indexterm" name="id2561539"></a><pre class="programlisting">void        AccessibleImage_getImageExtents (AccessibleImage *obj,
+                                             long int *x,
+                                             long int *y,
+                                             long int *width,
+                                             long int *height,
+                                             <a href="at-spi-cspi-AccessibleComponent-Interface.html#AccessibleCoordType">AccessibleCoordType</a> ctype);</pre>
+<p>
+Get the bounding box of the image displayed in a
+        specified <span class="type">AccessibleImage</span> implementor.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>obj</code></em>&#160;:</span></td>
+<td> a pointer to the <span class="type">AccessibleImage</span> implementor to query.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>x</code></em>&#160;:</span></td>
+<td> a pointer to a <span class="type">long</span> into which the minimum x coordinate will be returned.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>y</code></em>&#160;:</span></td>
+<td> a pointer to a <span class="type">long</span> into which the minimum y coordinate will be returned.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>width</code></em>&#160;:</span></td>
+<td> a pointer to a <span class="type">long</span> into which the image x extent will be returned.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>height</code></em>&#160;:</span></td>
+<td> a pointer to a <span class="type">long</span> into which the image y extent will be returned.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ctype</code></em>&#160;:</span></td>
+<td> the desired coordinate system into which to return the results,
+        (e.g. SPI_COORD_TYPE_WINDOW, SPI_COORD_TYPE_SCREEN).
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="at-spi-cspi-AccessibleHypertext-Interface.html"><b>&lt;&lt;&#160;AccessibleHypertext Interface</b></a></td>
+<td align="right"><a accesskey="n" href="at-spi-cspi-AccessibleSelection-Interface.html"><b>AccessibleSelection Interface&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

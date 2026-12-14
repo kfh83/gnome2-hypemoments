@@ -1,0 +1,741 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>bonobo-application</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.69.1">
+<link rel="start" href="index.html" title="Libbonobo Reference Manual">
+<link rel="up" href="general.html" title="General">
+<link rel="prev" href="libbonobo-bonobo-exception.html" title="bonobo-exception">
+<link rel="next" href="libbonobo-bonobo-app-client.html" title="bonobo-app-client">
+<meta name="generator" content="GTK-Doc V1.4 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="general.html" title="General">
+<link rel="chapter" href="factories.html" title="Objects, Factories, Reference Counting">
+<link rel="chapter" href="property-bags.html" title="Property Bags, Events, Listeners">
+<link rel="chapter" href="monikers.html" title="Monikers">
+<link rel="chapter" href="streams.html" title="Storages and Streams">
+<link rel="chapter" href="persist.html" title="Persistency">
+<link rel="chapter" href="misc.html" title="Miscellaneous">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="libbonobo-bonobo-exception.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="general.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Libbonobo Reference Manual</th>
+<td><a accesskey="n" href="libbonobo-bonobo-app-client.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="libbonobo-bonobo-application"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">bonobo-application</span></h2>
+<p>bonobo-application &#8212; a framework for unique application instance and automation</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+void        (<a href="libbonobo-bonobo-application.html#BonoboAppHookFunc">*BonoboAppHookFunc</a>)            (BonoboApplication *app,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);
+BonoboApplication* <a href="libbonobo-bonobo-application.html#bonobo-application-new">bonobo_application_new</a>   (const char *name);
+void        <a href="libbonobo-bonobo-application.html#bonobo-application-register-message">bonobo_application_register_message</a>
+                                            (BonoboApplication *app,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *name,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *description,
+                                             <a
+href="../gobject/gobject-Closures.html#GClosure"
+>GClosure</a> *opt_closure,
+                                             <a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a> return_type,
+                                             <a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a> first_arg_type,
+                                             ...);
+void        <a href="libbonobo-bonobo-application.html#bonobo-application-register-message-v">bonobo_application_register_message_v</a>
+                                            (BonoboApplication *app,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *name,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *description,
+                                             <a
+href="../gobject/gobject-Closures.html#GClosure"
+>GClosure</a> *opt_closure,
+                                             <a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a> return_type,
+                                             <a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a> const         arg_types[]);
+void        <a href="libbonobo-bonobo-application.html#bonobo-application-register-message-va">bonobo_application_register_message_va</a>
+                                            (BonoboApplication *app,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *name,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *description,
+                                             <a
+href="../gobject/gobject-Closures.html#GClosure"
+>GClosure</a> *opt_closure,
+                                             <a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a> return_type,
+                                             <a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a> first_arg_type,
+                                             va_list var_args);
+<a
+href="../glib/glib-Basic-Types.html#gint"
+>gint</a>        <a href="libbonobo-bonobo-application.html#bonobo-application-new-instance">bonobo_application_new_instance</a> (BonoboApplication *app,
+                                             <a
+href="../glib/glib-Basic-Types.html#gint"
+>gint</a> argc,
+                                             <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *argv[]);
+<a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a>*      <a href="libbonobo-bonobo-application.html#bonobo-application-create-serverinfo">bonobo_application_create_serverinfo</a>
+                                            (BonoboApplication *app,
+                                             <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> const        *envp[]);
+Bonobo_RegistrationResult <a href="libbonobo-bonobo-application.html#bonobo-application-register-unique">bonobo_application_register_unique</a>
+                                            (BonoboApplication *app,
+                                             <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> const        *serverinfo,
+                                             BonoboAppClient **client);
+void        <a href="libbonobo-bonobo-application.html#bonobo-application-add-hook">bonobo_application_add_hook</a>     (<a href="libbonobo-bonobo-application.html#BonoboAppHookFunc">BonoboAppHookFunc</a> func,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);
+void        <a href="libbonobo-bonobo-application.html#bonobo-application-remove-hook">bonobo_application_remove_hook</a>  (<a href="libbonobo-bonobo-application.html#BonoboAppHookFunc">BonoboAppHookFunc</a> func,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);
+
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2887429"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2887439"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2887445"></a><h3>
+<a name="BonoboAppHookFunc"></a>BonoboAppHookFunc ()</h3>
+<a class="indexterm" name="id2887455"></a><pre class="programlisting">void        (*BonoboAppHookFunc)            (BonoboApplication *app,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>app</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>data</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2887522"></a><h3>
+<a name="bonobo-application-new"></a>bonobo_application_new ()</h3>
+<a class="indexterm" name="id2887533"></a><pre class="programlisting">BonoboApplication* bonobo_application_new   (const char *name);</pre>
+<p>
+Creates a new <span class="type">BonoboApplication</span> object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>name</code></em>&#160;:</span></td>
+<td> application name
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a new <span class="type">BonoboApplication</span>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2887610"></a><h3>
+<a name="bonobo-application-register-message"></a>bonobo_application_register_message ()</h3>
+<a class="indexterm" name="id2887622"></a><pre class="programlisting">void        bonobo_application_register_message
+                                            (BonoboApplication *app,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *name,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *description,
+                                             <a
+href="../gobject/gobject-Closures.html#GClosure"
+>GClosure</a> *opt_closure,
+                                             <a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a> return_type,
+                                             <a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a> first_arg_type,
+                                             ...);</pre>
+<p>
+Registers a new message type that the application supports.</p>
+<p>
+When <em class="parameter"><code>opt_closure</code></em> is provided (and is non-<code class="literal">NULL</code>) it takes care of calling the
+callback function with the same arguments as registered for the message.  On
+the other hand if <em class="parameter"><code>opt_closure</code></em> is <code class="literal">NULL</code>, the function arguments are provided in
+a <a
+href="../gobject/gobject-Value-arrays.html#GValueArray"
+><span class="type">GValueArray</span></a>.  This enables defining functions that accept variable number of
+arguments, but is perhaps a little more tedious to implement.
+</p>
+<p>
+</p>
+<div class="example">
+<a name="id2887735"></a><p class="title"><b>Example&#160;5.&#160;Function with a closure</b></p>
+<pre class="programlisting">
+static void
+message_open_url_cb (BonoboApplication *app, const char *url, gboolean new_win)
+{
+	...
+}
+...
+closure = g_cclosure_new (G_CALLBACK (message_open_url_cb), NULL, NULL);
+g_closure_set_marshal (closure, my_marshal_VOID__STRING_BOOLEAN);
+bonobo_application_register_message (app, "open-url", "Opens a new URL in the browser."
+                                     " Parameters: url(string), open-in-new-window(boolean)",
+                                     closure, G_TYPE_NONE, G_TYPE_STRING, G_TYPE_BOOLEAN, G_TYPE_NONE);
+</pre>
+</div>
+<p>
+</p>
+<p>
+</p>
+<div class="example">
+<a name="id2887760"></a><p class="title"><b>Example&#160;6.&#160;Function accepting variable number of arguments</b></p>
+<pre class="programlisting">
+static GValue *
+message_open_url_cb (BonoboApplication *app, const char *message, GValueArray *args)
+{
+	const char *url;
+	gboolean    new_win = TRUE;
+
+	g_return_val_if_fail (strcmp (message, "open-url") == 0, NULL);
+	g_return_val_if_fail (args-&gt;n_values &gt; 0, NULL);
+	g_return_val_if_fail (G_VALUE_HOLDS_STRING (&amp;args-&gt;values[0]), NULL);
+
+	url = g_value_get_string (&amp;args-&gt;values[0]);
+	if (args-&gt;n_values &gt; 1)
+	{
+		g_return_val_if_fail (G_VALUE_HOLDS_BOOLEAN (&amp;args-&gt;values[1]), NULL);
+		new_win = g_value_get_boolean (&amp;args-&gt;values[1]);
+	}
+
+	...
+
+	return NULL;
+}
+...
+bonobo_application_register_message (app, "open-url", "Opens a new URL in the browser."
+                                     " Parameters: url(string) [, open-in-new-window(boolean)]",
+                                     NULL, G_TYPE_NONE, G_TYPE_STRING, G_TYPE_BOOLEAN, G_TYPE_NONE);
+
+g_signal_connect (app, "message::open-url", G_CALLBACK (message_open_url_cb), NULL);
+</pre>
+</div>
+<p>
+</p>
+<p>
+</p>
+<div class="note" style="margin-left: 0.5in; margin-right: 0.5in;">
+<h3 class="title">Note</h3>You are not required to register any messages for your application.
+However, only registered functions are included in the list returned by
+<code class="function">bonobo_app_client_msg_list()</code>
+</div>
+<p>
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>app</code></em>&#160;:</span></td>
+<td> a <span class="type">BonoboApplication</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>name</code></em>&#160;:</span></td>
+<td> message string identifier
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>description</code></em>&#160;:</span></td>
+<td> a string containing a human readable description of the message
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>opt_closure</code></em>&#160;:</span></td>
+<td> a <a
+href="../gobject/gobject-Closures.html#GClosure"
+><span class="type">GClosure</span></a> that will be called for this message, or
+<code class="literal">NULL</code>; Function takes ownership of this closure.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>return_type</code></em>&#160;:</span></td>
+<td> Message return <a
+href="../gobject/gobject-Type-Information.html#GType"
+><span class="type">GType</span></a>.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>first_arg_type</code></em>&#160;:</span></td>
+<td> <a
+href="../gobject/gobject-Type-Information.html#GType"
+><span class="type">GType</span></a> of first argument of message, or <code class="literal">G_TYPE_NONE</code>.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>...</code></em>&#160;:</span></td>
+<td> <code class="literal">G_TYPE_NONE</code> -terminated list of argument <a
+href="../gobject/gobject-Type-Information.html#GType"
+><span class="type">GType</span></a>'s
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2887989"></a><h3>
+<a name="bonobo-application-register-message-v"></a>bonobo_application_register_message_v ()</h3>
+<a class="indexterm" name="id2888000"></a><pre class="programlisting">void        bonobo_application_register_message_v
+                                            (BonoboApplication *app,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *name,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *description,
+                                             <a
+href="../gobject/gobject-Closures.html#GClosure"
+>GClosure</a> *opt_closure,
+                                             <a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a> return_type,
+                                             <a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a> const         arg_types[]);</pre>
+<p>
+See <a href="libbonobo-bonobo-application.html#bonobo-application-register-message"><code class="function">bonobo_application_register_message()</code></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>app</code></em>&#160;:</span></td>
+<td> a <span class="type">BonoboApplication</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>name</code></em>&#160;:</span></td>
+<td> message string identifier
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>description</code></em>&#160;:</span></td>
+<td> a string containing a human readable description of the message
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>opt_closure</code></em>&#160;:</span></td>
+<td> a <a
+href="../gobject/gobject-Closures.html#GClosure"
+><span class="type">GClosure</span></a> that will be called for this message, or <code class="literal">NULL</code>;
+Function takes ownership of this closure.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>return_type</code></em>&#160;:</span></td>
+<td> Message return <a
+href="../gobject/gobject-Type-Information.html#GType"
+><span class="type">GType</span></a>.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>arg_types</code></em>&#160;:</span></td>
+<td> <code class="literal">G_TYPE_NONE</code> -terminated vector of argument <a
+href="../gobject/gobject-Type-Information.html#GType"
+><span class="type">GType</span></a>'s
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2888216"></a><h3>
+<a name="bonobo-application-register-message-va"></a>bonobo_application_register_message_va ()</h3>
+<a class="indexterm" name="id2888228"></a><pre class="programlisting">void        bonobo_application_register_message_va
+                                            (BonoboApplication *app,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *name,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *description,
+                                             <a
+href="../gobject/gobject-Closures.html#GClosure"
+>GClosure</a> *opt_closure,
+                                             <a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a> return_type,
+                                             <a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a> first_arg_type,
+                                             va_list var_args);</pre>
+<p>
+See <a href="libbonobo-bonobo-application.html#bonobo-application-register-message"><code class="function">bonobo_application_register_message()</code></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>app</code></em>&#160;:</span></td>
+<td> a <span class="type">BonoboApplication</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>name</code></em>&#160;:</span></td>
+<td> message string identifier
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>description</code></em>&#160;:</span></td>
+<td> a string containing a human readable description of the message
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>opt_closure</code></em>&#160;:</span></td>
+<td> a <a
+href="../gobject/gobject-Closures.html#GClosure"
+><span class="type">GClosure</span></a> that will be called for this message, or
+<code class="literal">NULL</code>; Function takes ownership of this closure.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>return_type</code></em>&#160;:</span></td>
+<td> Message return <a
+href="../gobject/gobject-Type-Information.html#GType"
+><span class="type">GType</span></a>.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>first_arg_type</code></em>&#160;:</span></td>
+<td> <a
+href="../gobject/gobject-Type-Information.html#GType"
+><span class="type">GType</span></a> of first argument of message, or <code class="literal">G_TYPE_NONE</code>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>var_args</code></em>&#160;:</span></td>
+<td> <code class="literal">G_TYPE_NONE</code> -terminated valist of argument <a
+href="../gobject/gobject-Type-Information.html#GType"
+><span class="type">GType</span></a>'s
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2888479"></a><h3>
+<a name="bonobo-application-new-instance"></a>bonobo_application_new_instance ()</h3>
+<a class="indexterm" name="id2888490"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gint"
+>gint</a>        bonobo_application_new_instance (BonoboApplication *app,
+                                             <a
+href="../glib/glib-Basic-Types.html#gint"
+>gint</a> argc,
+                                             <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *argv[]);</pre>
+<p>
+Emit the "new-instance" signal of the <span class="type">BonoboApplication</span> with the
+given arguments.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>app</code></em>&#160;:</span></td>
+<td> a <span class="type">BonoboApplication</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>argc</code></em>&#160;:</span></td>
+<td> number of elements in <em class="parameter"><code>argv</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>argv</code></em>&#160;:</span></td>
+<td> array of strings (command-line arguments)
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> signal return value
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2888618"></a><h3>
+<a name="bonobo-application-create-serverinfo"></a>bonobo_application_create_serverinfo ()</h3>
+<a class="indexterm" name="id2888629"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a>*      bonobo_application_create_serverinfo
+                                            (BonoboApplication *app,
+                                             <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> const        *envp[]);</pre>
+<p>
+This utility function provides a simple way to contruct a valid
+serverinfo XML string.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>app</code></em>&#160;:</span></td>
+<td> a <span class="type">BonoboApplication</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>envp</code></em>&#160;:</span></td>
+<td> <code class="literal">NULL</code>-terminated string vector, containing the enviroment
+variables we wish to include in the server description.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a newly allocated string; caller must <a
+href="../glib/glib-Memory-Allocation.html#g-free"
+><code class="function">g_free()</code></a> it.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2888740"></a><h3>
+<a name="bonobo-application-register-unique"></a>bonobo_application_register_unique ()</h3>
+<a class="indexterm" name="id2888752"></a><pre class="programlisting">Bonobo_RegistrationResult bonobo_application_register_unique
+                                            (BonoboApplication *app,
+                                             <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> const        *serverinfo,
+                                             BonoboAppClient **client);</pre>
+<p>
+Try to register the running application, or check for an existing
+application already registered and get a reference to it.
+Applications already running but on different environments (as
+defined by the bonobo:environenment server property) than this one
+are ignored and do not interfere.
+</p>
+<p>
+If the registration attempt indicates that another instance of this
+application is already running, then the output variable
+<em class="parameter"><code>client</code></em> will receive a newly created <span class="type">BonoboAppClient</span>
+associated with the running application.  Otherwise, *<em class="parameter"><code>client</code></em> is
+set to <code class="literal">NULL</code>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>app</code></em>&#160;:</span></td>
+<td> a <span class="type">BonoboApplication</span> instance
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>serverinfo</code></em>&#160;:</span></td>
+<td> the XML server
+description. <code class="function">bonobo_application_create_server_description()</code> may be
+used to easily create such description.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>client</code></em>&#160;:</span></td>
+<td> output parameter that will contain a client object, in
+case another instance has already running, or <code class="literal">NULL</code> if we are the
+first to register.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the registration result.
+<code class="literal">Bonobo_ACTIVATION_REG_SUCCESS</code> means the application was registered,
+since no other running instance was detected.  If, however, a
+running application is detected,
+<code class="literal">Bonobo_ACTIVATION_REG_ALREADY_ACTIVE</code> is returned.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2888940"></a><h3>
+<a name="bonobo-application-add-hook"></a>bonobo_application_add_hook ()</h3>
+<a class="indexterm" name="id2888951"></a><pre class="programlisting">void        bonobo_application_add_hook     (<a href="libbonobo-bonobo-application.html#BonoboAppHookFunc">BonoboAppHookFunc</a> func,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);</pre>
+<p>
+Add a hook function to be called whenever a new <span class="type">BonoboApplication</span>
+instance is created.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>func</code></em>&#160;:</span></td>
+<td> hook function
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>data</code></em>&#160;:</span></td>
+<td> user data
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2889032"></a><h3>
+<a name="bonobo-application-remove-hook"></a>bonobo_application_remove_hook ()</h3>
+<a class="indexterm" name="id2889043"></a><pre class="programlisting">void        bonobo_application_remove_hook  (<a href="libbonobo-bonobo-application.html#BonoboAppHookFunc">BonoboAppHookFunc</a> func,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);</pre>
+<p>
+Removes a hook function previously set with <a href="libbonobo-bonobo-application.html#bonobo-application-add-hook"><code class="function">bonobo_application_add_hook()</code></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>func</code></em>&#160;:</span></td>
+<td> hook function
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>data</code></em>&#160;:</span></td>
+<td> user data
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="libbonobo-bonobo-exception.html"><b>&lt;&lt;&#160;bonobo-exception</b></a></td>
+<td align="right"><a accesskey="n" href="libbonobo-bonobo-app-client.html"><b>bonobo-app-client&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

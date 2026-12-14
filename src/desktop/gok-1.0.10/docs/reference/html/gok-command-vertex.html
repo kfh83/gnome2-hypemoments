@@ -1,0 +1,415 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>command-vertex</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="GOK - Gnome Onscreen Keyboard">
+<link rel="up" href="ch01.html" title="GOK Internal API">
+<link rel="prev" href="gok-command-vertex-data.html" title="command-vertex-data">
+<link rel="next" href="gok-global.html" title="global">
+<meta name="generator" content="GTK-Doc V1.6 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="GOK Internal API">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" id="top" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2">
+<tr valign="middle">
+<td><a accesskey="p" href="gok-command-vertex-data.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">GOK - Gnome Onscreen Keyboard</th>
+<td><a accesskey="n" href="gok-global.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr>
+<tr><td colspan="5" class="shortcuts"><nobr><a href="#top_of_page" class="shortcut">Top</a>
+                  &#160;|&#160;
+                  <a href="#desc" class="shortcut">Description</a></nobr></td></tr>
+</table>
+<div class="refentry" lang="en">
+<a name="gok-command-vertex"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle"><a name="top_of_page"></a>command-vertex</span></h2>
+<p>command-vertex &#8212; </p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<a name="synopsis"></a><h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+const <a href="gok-arraylist.html#Boolean">Boolean</a> <a href="gok-command-vertex.html#command-vertex-equals">command_vertex_equals</a>         (const <a href="gok-arraylist.html#Object">Object</a> vertex_1,
+                                             const <a href="gok-arraylist.html#Object">Object</a> vertex_2);
+void        <a href="gok-command-vertex.html#command-vertex-free">command_vertex_free</a>             (const Command_Vertex vertex);
+Command_Vertex <a href="gok-command-vertex.html#command-vertex-create">command_vertex_create</a>        (const Command_Vertex_Data vertex_data);
+void        <a href="gok-command-vertex.html#command-vertex-set-vertex-data">command_vertex_set_vertex_data</a>  (const Command_Vertex vertex,
+                                             const Command_Vertex_Data vertex_data);
+const Command_Vertex_Data <a href="gok-command-vertex.html#command-vertex-get-vertex-data">command_vertex_get_vertex_data</a>
+                                            (const Command_Vertex vertex);
+void        <a href="gok-command-vertex.html#command-vertex-sort-by-stat">command_vertex_sort_by_stat</a>     (const Command_Vertex vertex);
+const Command_Edge <a href="gok-command-vertex.html#command-vertex-get-edge">command_vertex_get_edge</a>  (const Command_Vertex vertex,
+                                             const Command_Edge edge);
+void        <a href="gok-command-vertex.html#command-vertex-remove-edge">command_vertex_remove_edge</a>      (const Command_Vertex vertex,
+                                             const Command_Edge edge);
+void        <a href="gok-command-vertex.html#command-vertex-add-edge">command_vertex_add_edge</a>         (const Command_Vertex vertex,
+                                             const Command_Edge edge);
+const Arraylist <a href="gok-command-vertex.html#command-vertex-get-edges">command_vertex_get_edges</a>    (const Command_Vertex vertex);
+void        <a href="gok-command-vertex.html#command-vertex-dump-text">command_vertex_dump_text</a>        (const Command_Vertex vertex,
+                                             FILE *stream);
+void        <a href="gok-command-vertex.html#command-vertex-dump-binary">command_vertex_dump_binary</a>      (const Command_Vertex vertex,
+                                             FILE *stream);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="desc"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="details"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2555286"></a><h3>
+<a name="command-vertex-equals"></a>command_vertex_equals ()</h3>
+<a class="indexterm" name="id2555298"></a><pre class="programlisting">const <a href="gok-arraylist.html#Boolean">Boolean</a> command_vertex_equals         (const <a href="gok-arraylist.html#Object">Object</a> vertex_1,
+                                             const <a href="gok-arraylist.html#Object">Object</a> vertex_2);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>vertex_1</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>vertex_2</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2555376"></a><h3>
+<a name="command-vertex-free"></a>command_vertex_free ()</h3>
+<a class="indexterm" name="id2555390"></a><pre class="programlisting">void        command_vertex_free             (const Command_Vertex vertex);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>vertex</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2555436"></a><h3>
+<a name="command-vertex-create"></a>command_vertex_create ()</h3>
+<a class="indexterm" name="id2555448"></a><pre class="programlisting">Command_Vertex command_vertex_create        (const Command_Vertex_Data vertex_data);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>vertex_data</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2555506"></a><h3>
+<a name="command-vertex-set-vertex-data"></a>command_vertex_set_vertex_data ()</h3>
+<a class="indexterm" name="id2555519"></a><pre class="programlisting">void        command_vertex_set_vertex_data  (const Command_Vertex vertex,
+                                             const Command_Vertex_Data vertex_data);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>vertex</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>vertex_data</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2555587"></a><h3>
+<a name="command-vertex-get-vertex-data"></a>command_vertex_get_vertex_data ()</h3>
+<a class="indexterm" name="id2555601"></a><pre class="programlisting">const Command_Vertex_Data command_vertex_get_vertex_data
+                                            (const Command_Vertex vertex);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>vertex</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2555660"></a><h3>
+<a name="command-vertex-sort-by-stat"></a>command_vertex_sort_by_stat ()</h3>
+<a class="indexterm" name="id2555674"></a><pre class="programlisting">void        command_vertex_sort_by_stat     (const Command_Vertex vertex);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>vertex</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2555720"></a><h3>
+<a name="command-vertex-get-edge"></a>command_vertex_get_edge ()</h3>
+<a class="indexterm" name="id2555733"></a><pre class="programlisting">const Command_Edge command_vertex_get_edge  (const Command_Vertex vertex,
+                                             const Command_Edge edge);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>vertex</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>edge</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2555813"></a><h3>
+<a name="command-vertex-remove-edge"></a>command_vertex_remove_edge ()</h3>
+<a class="indexterm" name="id2555827"></a><pre class="programlisting">void        command_vertex_remove_edge      (const Command_Vertex vertex,
+                                             const Command_Edge edge);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>vertex</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>edge</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2555894"></a><h3>
+<a name="command-vertex-add-edge"></a>command_vertex_add_edge ()</h3>
+<a class="indexterm" name="id2555908"></a><pre class="programlisting">void        command_vertex_add_edge         (const Command_Vertex vertex,
+                                             const Command_Edge edge);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>vertex</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>edge</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2555976"></a><h3>
+<a name="command-vertex-get-edges"></a>command_vertex_get_edges ()</h3>
+<a class="indexterm" name="id2555989"></a><pre class="programlisting">const Arraylist command_vertex_get_edges    (const Command_Vertex vertex);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>vertex</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2556047"></a><h3>
+<a name="command-vertex-dump-text"></a>command_vertex_dump_text ()</h3>
+<a class="indexterm" name="id2556060"></a><pre class="programlisting">void        command_vertex_dump_text        (const Command_Vertex vertex,
+                                             FILE *stream);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>vertex</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>stream</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2556128"></a><h3>
+<a name="command-vertex-dump-binary"></a>command_vertex_dump_binary ()</h3>
+<a class="indexterm" name="id2556141"></a><pre class="programlisting">void        command_vertex_dump_binary      (const Command_Vertex vertex,
+                                             FILE *stream);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>vertex</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>stream</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+</body>
+</html>

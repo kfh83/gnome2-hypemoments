@@ -1,0 +1,478 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>GstPlugin</title><meta name="generator" content="DocBook XSL Stylesheets V1.68.1"><link rel="start" href="index.html" title="GStreamer 0.8 Core Reference Manual"><link rel="up" href="gstreamer.html" title="GStreamer Core Library"><link rel="prev" href="GstPipeline.html" title="GstPipeline"><link rel="next" href="GstPluginFeature.html" title="GstPluginFeature"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="gstreamer.html" title="GStreamer Core Library"><link rel="chapter" href="gstreamer-support.html" title="GStreamer Core Support"><link rel="chapter" href="gstreamer-compat.html" title="GStreamer Core Compatibility"><link rel="chapter" href="gstreamer-hierarchy.html" title="Object Hierarchy"><link rel="index" href="api-index.html" title="API Index"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="GstPipeline.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="gstreamer.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">GStreamer 0.8 Core Reference Manual</th><td><a accesskey="n" href="GstPluginFeature.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="gstreamer-GstPlugin"></a><div class="titlepage"></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">GstPlugin</span></h2><p>GstPlugin &#8212; Container for features loaded from a shared object module</p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+#include &lt;gst/gst.h&gt;
+
+
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Quarks.html#GQuark"
+>GQuark</a>      <a href="gstreamer-GstPlugin.html#gst-plugin-error-quark">gst_plugin_error_quark</a>          (void);
+#define     <a href="gstreamer-GstPlugin.html#GST-PLUGIN-ERROR:CAPS">GST_PLUGIN_ERROR</a>
+enum        <a href="gstreamer-GstPlugin.html#GstPluginError">GstPluginError</a>;
+            <a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a>;
+            <a href="gstreamer-GstPlugin.html#GstPluginDesc">GstPluginDesc</a>;
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    (<a href="gstreamer-GstPlugin.html#GstPluginInitFunc">*GstPluginInitFunc</a>)            (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin);
+void        (<a href="gstreamer-GstPlugin.html#GstPluginExitFunc">*GstPluginExitFunc</a>)            (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin);
+#define     <a href="gstreamer-GstPlugin.html#GST-PLUGIN-DEFINE:CAPS">GST_PLUGIN_DEFINE</a>               (major,minor,name,description,init,version,license,package,origin)
+#define     <a href="gstreamer-GstPlugin.html#GST-PLUGIN-DEFINE-STATIC:CAPS">GST_PLUGIN_DEFINE_STATIC</a>        (major,minor,name,description,init,version,license,package,origin)
+#define     <a href="gstreamer-GstPlugin.html#GST-LICENSE-UNKNOWN:CAPS">GST_LICENSE_UNKNOWN</a>
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    (<a href="gstreamer-GstPlugin.html#GstPluginFilter">*GstPluginFilter</a>)              (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin,
+                                             <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+const <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a>* <a href="gstreamer-GstPlugin.html#gst-plugin-get-name">gst_plugin_get_name</a>            (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin);
+const <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a>* <a href="gstreamer-GstPlugin.html#gst-plugin-get-description">gst_plugin_get_description</a>     (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin);
+const <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a>* <a href="gstreamer-GstPlugin.html#gst-plugin-get-filename">gst_plugin_get_filename</a>        (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin);
+const <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a>* <a href="gstreamer-GstPlugin.html#gst-plugin-get-license">gst_plugin_get_license</a>         (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin);
+const <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a>* <a href="gstreamer-GstPlugin.html#gst-plugin-get-package">gst_plugin_get_package</a>         (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin);
+const <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a>* <a href="gstreamer-GstPlugin.html#gst-plugin-get-origin">gst_plugin_get_origin</a>          (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin);
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Dynamic-Loading-of-Modules.html#GModule"
+>GModule</a>*    <a href="gstreamer-GstPlugin.html#gst-plugin-get-module">gst_plugin_get_module</a>           (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin);
+const <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a>* <a href="gstreamer-GstPlugin.html#gst-plugin-get-version">gst_plugin_get_version</a>         (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin);
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="gstreamer-GstPlugin.html#gst-plugin-is-loaded">gst_plugin_is_loaded</a>            (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin);
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a>*      <a href="gstreamer-GstPlugin.html#gst-plugin-feature-filter">gst_plugin_feature_filter</a>       (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin,
+                                             <a href="GstPluginFeature.html#GstPluginFeatureFilter">GstPluginFeatureFilter</a> filter,
+                                             <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> first,
+                                             <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a>*      <a href="gstreamer-GstPlugin.html#gst-plugin-list-feature-filter">gst_plugin_list_feature_filter</a>  (<a
+href="/usr/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a> *list,
+                                             <a href="GstPluginFeature.html#GstPluginFeatureFilter">GstPluginFeatureFilter</a> filter,
+                                             <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> first,
+                                             <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="gstreamer-GstPlugin.html#gst-plugin-name-filter">gst_plugin_name_filter</a>          (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin,
+                                             const <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *name);
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a>*      <a href="gstreamer-GstPlugin.html#gst-plugin-get-feature-list">gst_plugin_get_feature_list</a>     (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin);
+<a href="GstPluginFeature.html" title="GstPluginFeature">GstPluginFeature</a>* <a href="gstreamer-GstPlugin.html#gst-plugin-find-feature">gst_plugin_find_feature</a>   (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin,
+                                             const <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *name,
+                                             <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Type-Information.html#GType"
+>GType</a> type);
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="gstreamer-GstPlugin.html#gst-plugin-check-file">gst_plugin_check_file</a>           (const <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *filename,
+                                             <a
+href="/usr/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);
+<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a>*  <a href="gstreamer-GstPlugin.html#gst-plugin-load-file">gst_plugin_load_file</a>            (const <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *filename,
+                                             <a
+href="/usr/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="gstreamer-GstPlugin.html#gst-plugin-unload-plugin">gst_plugin_unload_plugin</a>        (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin);
+void        <a href="gstreamer-GstPlugin.html#gst-plugin-add-feature">gst_plugin_add_feature</a>          (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin,
+                                             <a href="GstPluginFeature.html" title="GstPluginFeature">GstPluginFeature</a> *feature);
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="gstreamer-GstPlugin.html#gst-plugin-load">gst_plugin_load</a>                 (const <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *name);
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="gstreamer-GstPlugin.html#gst-library-load">gst_library_load</a>                (const <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *name);
+
+
+
+</pre></div><div class="refsect1" lang="en"><a name="id2684088"></a><h2>Description</h2><p>
+GStreamer is extensible, so <code class="classname">GstElements</code> can be loaded at runtime.
+A plugin system can provide one or more of the basic <span class="application">GStreamer</span>
+<a href="GstPluginFeature.html" title="GstPluginFeature"><span class="type">GstPluginFeature</span></a> subclasses.
+</p><p>
+A plugin should export a symbol <span class="symbol">plugin_desc</span> that is a struct of type <a href="gstreamer-GstPlugin.html#GstPluginDesc"><span class="type">GstPluginDesc</span></a>.
+the plugin loader will check the version of the core library the plugin was linked against
+and will create a new <a href="gstreamer-GstPlugin.html#GstPlugin"><span class="type">GstPlugin</span></a>. It will then call the <a href="gstreamer-GstPlugin.html#GstPluginInitFunc"><span class="type">GstPluginInitFunc</span></a> function
+that was provided in the plugin_desc.
+</p><p>
+Once you have a handle to a <a href="gstreamer-GstPlugin.html#GstPlugin"><span class="type">GstPlugin</span></a> (e.g. from the <span class="type">GstRegistryPool</span>), you can
+add any object that subclasses <a href="GstPluginFeature.html" title="GstPluginFeature"><span class="type">GstPluginFeature</span></a>.
+</p><p>
+Use <a href="gstreamer-GstPlugin.html#gst-plugin-find-feature"><code class="function">gst_plugin_find_feature()</code></a> and <a href="gstreamer-GstPlugin.html#gst-plugin-get-feature-list"><code class="function">gst_plugin_get_feature_list()</code></a> to find features in a plugin.
+</p><p>
+Usually plugins are always automaticlly loaded so you don't need to call <a href="gstreamer-GstPlugin.html#gst-plugin-load"><code class="function">gst_plugin_load()</code></a> explicitly 
+to bring it into memory. There are options to statically link plugins to an app or even
+use GStreamer without a plugin repository in which case <a href="gstreamer-GstPlugin.html#gst-plugin-load"><code class="function">gst_plugin_load()</code></a> can be needed 
+to bring the plugin into memory.
+</p></div><div class="refsect1" lang="en"><a name="id2684239"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2684245"></a><h3><a name="gst-plugin-error-quark"></a>gst_plugin_error_quark ()</h3><a class="indexterm" name="id2684255"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Quarks.html#GQuark"
+>GQuark</a>      gst_plugin_error_quark          (void);</pre><p>
+Get the error quark
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>The error quark used in GError messages
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2684293"></a><h3><a name="GST-PLUGIN-ERROR:CAPS"></a>GST_PLUGIN_ERROR</h3><a class="indexterm" name="id2684304"></a><pre class="programlisting">#define GST_PLUGIN_ERROR gst_plugin_error_quark ()
+</pre><p>
+The error quark
+</p></div><hr><div class="refsect2" lang="en"><a name="id2684320"></a><h3><a name="GstPluginError"></a>enum GstPluginError</h3><a class="indexterm" name="id2684330"></a><pre class="programlisting">typedef enum
+{
+  GST_PLUGIN_ERROR_MODULE,
+  GST_PLUGIN_ERROR_DEPENDENCIES,
+  GST_PLUGIN_ERROR_NAME_MISMATCH
+} GstPluginError;
+</pre><p>
+The plugin loading errors
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><code class="literal">GST_PLUGIN_ERROR_MODULE</code></span></td><td>The plugin could not be loaded
+</td></tr><tr><td><span class="term"><code class="literal">GST_PLUGIN_ERROR_DEPENDENCIES</code></span></td><td>The plugin has unresolved dependencies
+</td></tr><tr><td><span class="term"><code class="literal">GST_PLUGIN_ERROR_NAME_MISMATCH</code></span></td><td>The plugin has already be loaded from a different file
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2684398"></a><h3><a name="GstPlugin"></a>GstPlugin</h3><a class="indexterm" name="id2684409"></a><pre class="programlisting">typedef struct {
+  GstPluginDesc	desc;
+
+  gchar *	filename;
+  GList *	features;	/* list of features provided */
+  gint		numfeatures;
+
+  gpointer	manager;	/* managing registry */
+  GModule *	module;		/* contains the module if plugin is loaded */
+
+  gpointer _gst_reserved[GST_PADDING];
+} GstPlugin;
+</pre><p>
+The plugin object
+</p></div><hr><div class="refsect2" lang="en"><a name="id2684429"></a><h3><a name="GstPluginDesc"></a>GstPluginDesc</h3><a class="indexterm" name="id2684439"></a><pre class="programlisting">typedef struct {
+  gint major_version;			/* major version of GStreamer that plugin was compiled for */
+  gint minor_version;			/* minor version of GStreamer that plugin was compiled for */
+  gchar *name;				/* unique name of plugin */
+  gchar *description;			/* description of plugin */
+  GstPluginInitFunc plugin_init;	/* pointer to plugin_init function */
+  GstPluginExitFunc plugin_exit;	/* pointer to exiting function */
+  gchar *version;			/* version of the plugin */
+  gchar *license;			/* effective license of plugin */
+  gchar *package;			/* package plugin belongs to */
+  gchar *origin;			/* URL to provider of plugin */
+
+  gpointer _gst_reserved[GST_PADDING];
+} GstPluginDesc;
+</pre><p>
+A plugins should export a variable of this type called plugin_desc. This plugin
+loaded will use this variable to initialize the plugin.
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gint"
+>gint</a> <em class="structfield"><code>major_version</code></em>;</span></td><td>the major version number of GStreamer that plugin was compiled for
+</td></tr><tr><td><span class="term"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gint"
+>gint</a> <em class="structfield"><code>minor_version</code></em>;</span></td><td>the minor version number of GStreamer that plugin was compiled for
+</td></tr><tr><td><span class="term"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *<em class="structfield"><code>name</code></em>;</span></td><td>a unique name of the plugin
+</td></tr><tr><td><span class="term"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *<em class="structfield"><code>description</code></em>;</span></td><td>
+</td></tr><tr><td><span class="term"><a href="gstreamer-GstPlugin.html#GstPluginInitFunc">GstPluginInitFunc</a> <em class="structfield"><code>plugin_init</code></em>;</span></td><td>The init function of this plugin.
+</td></tr><tr><td><span class="term"><a href="gstreamer-GstPlugin.html#GstPluginExitFunc">GstPluginExitFunc</a> <em class="structfield"><code>plugin_exit</code></em>;</span></td><td>
+</td></tr><tr><td><span class="term"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *<em class="structfield"><code>version</code></em>;</span></td><td>version of the plugin
+</td></tr><tr><td><span class="term"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *<em class="structfield"><code>license</code></em>;</span></td><td>effective license of plugin
+</td></tr><tr><td><span class="term"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *<em class="structfield"><code>package</code></em>;</span></td><td>package plugin belongs to
+</td></tr><tr><td><span class="term"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *<em class="structfield"><code>origin</code></em>;</span></td><td>URL to provider of plugin
+</td></tr><tr><td><span class="term"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> <em class="structfield"><code>_gst_reserved</code></em>[GST_PADDING];</span></td><td>
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2684700"></a><h3><a name="GstPluginInitFunc"></a>GstPluginInitFunc ()</h3><a class="indexterm" name="id2684711"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    (*GstPluginInitFunc)            (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin);</pre><p>
+A plugin should provide a pointer to a function of this type in the plugin_desc struct.
+It will be called by the loader at statup.
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>plugin</code></em> :</span></td><td>The plugin object that can be used to register stuff for this plugin.
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>A boolean indicating success or failure.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2684771"></a><h3><a name="GstPluginExitFunc"></a>GstPluginExitFunc ()</h3><a class="indexterm" name="id2684783"></a><pre class="programlisting">void        (*GstPluginExitFunc)            (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin);</pre><p>
+Exiting function when plugin is unloaded.
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>plugin</code></em> :</span></td><td>The plugin object that can be used to unregister stuff for this plugin.
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2684830"></a><h3><a name="GST-PLUGIN-DEFINE:CAPS"></a>GST_PLUGIN_DEFINE()</h3><a class="indexterm" name="id2684842"></a><pre class="programlisting">#define     GST_PLUGIN_DEFINE(major,minor,name,description,init,version,license,package,origin)</pre><p>
+This macro needs to be used to define the entry point and meta data of a plugin.
+One would use this macro to export a plugin, so that it can be used by other applications
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>major</code></em> :</span></td><td>major version number of GStreamer that plugin was compiled for
+</td></tr><tr><td><span class="term"><em class="parameter"><code>minor</code></em> :</span></td><td>minor version number of GStreamer that plugin was compiled for
+</td></tr><tr><td><span class="term"><em class="parameter"><code>name</code></em> :</span></td><td>short, but unique name of the plugin
+</td></tr><tr><td><span class="term"><em class="parameter"><code>description</code></em> :</span></td><td>information about the purpose of the plugin
+</td></tr><tr><td><span class="term"><em class="parameter"><code>init</code></em> :</span></td><td>function pointer to the plugin_init method with the signature of <code class="code">static gboolean plugin_init (GstPlugin * plugin)</code>.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>version</code></em> :</span></td><td>full version string (e.g. VERSION from config.h)
+</td></tr><tr><td><span class="term"><em class="parameter"><code>license</code></em> :</span></td><td>under which licence the package has been released, e.g. GPL, LGPL.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>package</code></em> :</span></td><td>the package-name (e.g. PACKAGE_NAME from config.h)
+</td></tr><tr><td><span class="term"><em class="parameter"><code>origin</code></em> :</span></td><td>a description from where the package comes from (e.g. the homepage URL)
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2685001"></a><h3><a name="GST-PLUGIN-DEFINE-STATIC:CAPS"></a>GST_PLUGIN_DEFINE_STATIC()</h3><a class="indexterm" name="id2685012"></a><pre class="programlisting">#define     GST_PLUGIN_DEFINE_STATIC(major,minor,name,description,init,version,license,package,origin)</pre><p>
+This macro needs to be used to define the entry point and meta data of a local plugin.
+One would use this macro to define a local plugin that can only be used by the own application.
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>major</code></em> :</span></td><td>major version number of the GStreamer plugin was compiled for
+</td></tr><tr><td><span class="term"><em class="parameter"><code>minor</code></em> :</span></td><td>minor version number of the GStreamer plugin was compiled for
+</td></tr><tr><td><span class="term"><em class="parameter"><code>name</code></em> :</span></td><td>short, but unique name of the plugin
+</td></tr><tr><td><span class="term"><em class="parameter"><code>description</code></em> :</span></td><td>information about the purpose of the plugin
+</td></tr><tr><td><span class="term"><em class="parameter"><code>init</code></em> :</span></td><td>function pointer to the plugin_init method with the signature of <code class="code">static gboolean plugin_init (GstPlugin * plugin)</code>.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>version</code></em> :</span></td><td>full version string (e.g. VERSION from config.h)
+</td></tr><tr><td><span class="term"><em class="parameter"><code>license</code></em> :</span></td><td>under which licence the package has been released, e.g. GPL, LGPL.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>package</code></em> :</span></td><td>the package-name (e.g. PACKAGE_NAME from config.h)
+</td></tr><tr><td><span class="term"><em class="parameter"><code>origin</code></em> :</span></td><td>a description from where the package comes from (e.g. the homepage URL)
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2685171"></a><h3><a name="GST-LICENSE-UNKNOWN:CAPS"></a>GST_LICENSE_UNKNOWN</h3><a class="indexterm" name="id2685183"></a><pre class="programlisting">#define GST_LICENSE_UNKNOWN "unknown"
+</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2685198"></a><h3><a name="GstPluginFilter"></a>GstPluginFilter ()</h3><a class="indexterm" name="id2685208"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    (*GstPluginFilter)              (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin,
+                                             <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre><p>
+A function that can be used with e.g. <a href="GstRegistry.html#gst-registry-plugin-filter"><code class="function">gst_registry_plugin_filter()</code></a>
+to get a list of plugins that match certain criteria.
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>plugin</code></em> :</span></td><td>the plugin to check
+</td></tr><tr><td><span class="term"><em class="parameter"><code>user_data</code></em> :</span></td><td>the user_data that has been passed on e.g. <a href="GstRegistry.html#gst-registry-plugin-filter"><code class="function">gst_registry_plugin_filter()</code></a>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>TRUE for a positive match, FALSE otherwise
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2685313"></a><h3><a name="gst-plugin-get-name"></a>gst_plugin_get_name ()</h3><a class="indexterm" name="id2685324"></a><pre class="programlisting">const <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a>* gst_plugin_get_name            (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin);</pre><p>
+Get the short name of the plugin</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>plugin</code></em> :</span></td><td> plugin to get the name of
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the name of the plugin
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2685386"></a><h3><a name="gst-plugin-get-description"></a>gst_plugin_get_description ()</h3><a class="indexterm" name="id2685397"></a><pre class="programlisting">const <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a>* gst_plugin_get_description     (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin);</pre><p>
+Get the long descriptive name of the plugin</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>plugin</code></em> :</span></td><td> plugin to get long name of
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the long name of the plugin
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2685460"></a><h3><a name="gst-plugin-get-filename"></a>gst_plugin_get_filename ()</h3><a class="indexterm" name="id2685471"></a><pre class="programlisting">const <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a>* gst_plugin_get_filename        (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin);</pre><p>
+get the filename of the plugin</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>plugin</code></em> :</span></td><td> plugin to get the filename of
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the filename of the plugin
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2685533"></a><h3><a name="gst-plugin-get-license"></a>gst_plugin_get_license ()</h3><a class="indexterm" name="id2685544"></a><pre class="programlisting">const <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a>* gst_plugin_get_license         (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin);</pre><p>
+get the license of the plugin</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>plugin</code></em> :</span></td><td> plugin to get the license of
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the license of the plugin
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2685607"></a><h3><a name="gst-plugin-get-package"></a>gst_plugin_get_package ()</h3><a class="indexterm" name="id2685618"></a><pre class="programlisting">const <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a>* gst_plugin_get_package         (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin);</pre><p>
+get the package the plugin belongs to.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>plugin</code></em> :</span></td><td> plugin to get the package of
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the package of the plugin
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2685680"></a><h3><a name="gst-plugin-get-origin"></a>gst_plugin_get_origin ()</h3><a class="indexterm" name="id2685691"></a><pre class="programlisting">const <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a>* gst_plugin_get_origin          (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin);</pre><p>
+get the URL where the plugin comes from</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>plugin</code></em> :</span></td><td> plugin to get the origin of
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the origin of the plugin
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2685753"></a><h3><a name="gst-plugin-get-module"></a>gst_plugin_get_module ()</h3><a class="indexterm" name="id2685764"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Dynamic-Loading-of-Modules.html#GModule"
+>GModule</a>*    gst_plugin_get_module           (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin);</pre><p>
+Gets the <a
+href="/usr/share/gtk-doc/html/glib/glib-Dynamic-Loading-of-Modules.html#GModule"
+><span class="type">GModule</span></a> of the plugin. If the plugin isn't loaded yet, NULL is 
+returned.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>plugin</code></em> :</span></td><td> plugin to query
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> module belonging to the plugin or NULL if the plugin isn't 
+         loaded yet.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2685835"></a><h3><a name="gst-plugin-get-version"></a>gst_plugin_get_version ()</h3><a class="indexterm" name="id2685846"></a><pre class="programlisting">const <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a>* gst_plugin_get_version         (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin);</pre><p>
+get the version of the plugin</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>plugin</code></em> :</span></td><td> plugin to get the version of
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the version of the plugin
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2685908"></a><h3><a name="gst-plugin-is-loaded"></a>gst_plugin_is_loaded ()</h3><a class="indexterm" name="id2685919"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gst_plugin_is_loaded            (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin);</pre><p>
+queries if the plugin is loaded into memory</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>plugin</code></em> :</span></td><td> plugin to query
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> TRUE is loaded, FALSE otherwise
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2685981"></a><h3><a name="gst-plugin-feature-filter"></a>gst_plugin_feature_filter ()</h3><a class="indexterm" name="id2685992"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a>*      gst_plugin_feature_filter       (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin,
+                                             <a href="GstPluginFeature.html#GstPluginFeatureFilter">GstPluginFeatureFilter</a> filter,
+                                             <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> first,
+                                             <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>plugin</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>filter</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>first</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>user_data</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2686112"></a><h3><a name="gst-plugin-list-feature-filter"></a>gst_plugin_list_feature_filter ()</h3><a class="indexterm" name="id2686124"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a>*      gst_plugin_list_feature_filter  (<a
+href="/usr/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a> *list,
+                                             <a href="GstPluginFeature.html#GstPluginFeatureFilter">GstPluginFeatureFilter</a> filter,
+                                             <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> first,
+                                             <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>list</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>filter</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>first</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>user_data</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2686245"></a><h3><a name="gst-plugin-name-filter"></a>gst_plugin_name_filter ()</h3><a class="indexterm" name="id2686256"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gst_plugin_name_filter          (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin,
+                                             const <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *name);</pre><p>
+A standard filter that returns TRUE when the plugin is of the
+given name.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>plugin</code></em> :</span></td><td> the plugin to check
+</td></tr><tr><td><span class="term"><em class="parameter"><code>name</code></em> :</span></td><td> the name of the plugin
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> TRUE if the plugin is of the given name.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2686340"></a><h3><a name="gst-plugin-get-feature-list"></a>gst_plugin_get_feature_list ()</h3><a class="indexterm" name="id2686351"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a>*      gst_plugin_get_feature_list     (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin);</pre><p>
+get a list of all the features that this plugin provides</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>plugin</code></em> :</span></td><td> the plugin to get the features from
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> a GList of features, use g_list_free to free the list.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2686413"></a><h3><a name="gst-plugin-find-feature"></a>gst_plugin_find_feature ()</h3><a class="indexterm" name="id2686424"></a><pre class="programlisting"><a href="GstPluginFeature.html" title="GstPluginFeature">GstPluginFeature</a>* gst_plugin_find_feature   (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin,
+                                             const <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *name,
+                                             <a
+href="/usr/share/gtk-doc/html/gobject/gobject-Type-Information.html#GType"
+>GType</a> type);</pre><p>
+Find a feature of the given name and type in the given plugin.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>plugin</code></em> :</span></td><td> plugin to get the feature from
+</td></tr><tr><td><span class="term"><em class="parameter"><code>name</code></em> :</span></td><td> The name of the feature to find
+</td></tr><tr><td><span class="term"><em class="parameter"><code>type</code></em> :</span></td><td> The type of the feature to find
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> a GstPluginFeature or NULL if the feature was not found.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2686531"></a><h3><a name="gst-plugin-check-file"></a>gst_plugin_check_file ()</h3><a class="indexterm" name="id2686542"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gst_plugin_check_file           (const <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *filename,
+                                             <a
+href="/usr/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);</pre><p>
+Checks if the given path represents a GStreamer plugin.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>filename</code></em> :</span></td><td> the plugin filename to check for pluginness
+</td></tr><tr><td><span class="term"><em class="parameter"><code>error</code></em> :</span></td><td> pointer to a NULL-valued GError
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> TRUE if the given path is a GStreamer plugin.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2686626"></a><h3><a name="gst-plugin-load-file"></a>gst_plugin_load_file ()</h3><a class="indexterm" name="id2686637"></a><pre class="programlisting"><a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a>*  gst_plugin_load_file            (const <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *filename,
+                                             <a
+href="/usr/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);</pre><p>
+Loads the given plugin.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>filename</code></em> :</span></td><td> the plugin filename to load
+</td></tr><tr><td><span class="term"><em class="parameter"><code>error</code></em> :</span></td><td> pointer to a NULL-valued GError
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> a new GstPlugin or NULL, if an error occurred.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2686720"></a><h3><a name="gst-plugin-unload-plugin"></a>gst_plugin_unload_plugin ()</h3><a class="indexterm" name="id2686731"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gst_plugin_unload_plugin        (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin);</pre><p>
+Unload the given plugin.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>plugin</code></em> :</span></td><td> The plugin to unload
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> whether or not the plugin unloaded
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2686792"></a><h3><a name="gst-plugin-add-feature"></a>gst_plugin_add_feature ()</h3><a class="indexterm" name="id2686804"></a><pre class="programlisting">void        gst_plugin_add_feature          (<a href="gstreamer-GstPlugin.html#GstPlugin">GstPlugin</a> *plugin,
+                                             <a href="GstPluginFeature.html" title="GstPluginFeature">GstPluginFeature</a> *feature);</pre><p>
+Add feature to the list of those provided by the plugin.
+There is a separate namespace for each plugin feature type.
+See <a href="gstreamer-GstPlugin.html#gst-plugin-get-feature-list"><span class="type">gst_plugin_get_feature_list</span></a></p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>plugin</code></em> :</span></td><td> plugin to add feature to
+</td></tr><tr><td><span class="term"><em class="parameter"><code>feature</code></em> :</span></td><td> feature to add
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2686885"></a><h3><a name="gst-plugin-load"></a>gst_plugin_load ()</h3><a class="indexterm" name="id2686895"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gst_plugin_load                 (const <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *name);</pre><p>
+Load the named plugin.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>name</code></em> :</span></td><td> name of plugin to load
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> whether the plugin was loaded or not
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2686956"></a><h3><a name="gst-library-load"></a>gst_library_load ()</h3><a class="indexterm" name="id2686967"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gst_library_load                (const <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *name);</pre><p>
+Load the named library.  Name should be given as
+"liblibrary.so". (exception to this rule is 'riff', which .so name is 'gstriff')</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>name</code></em> :</span></td><td> name of library to load
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> whether the library was loaded or not (and returns TRUE if it was already loaded)
+</td></tr></tbody></table></div></div></div><div class="refsect1" lang="en"><a name="id2687035"></a><h2>See Also</h2><p>
+<a href="GstPluginFeature.html" title="GstPluginFeature"><span class="type">GstPluginFeature</span></a>, <span class="type">GstType</span>, <span class="type">GstAutoplug</span>, <a href="GstElementFactory.html" title="GstElementFactory"><span class="type">GstElementFactory</span></a>
+</p></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="GstPipeline.html"><b>&lt;&lt; GstPipeline</b></a></td><td align="right"><a accesskey="n" href="GstPluginFeature.html"><b>GstPluginFeature &gt;&gt;</b></a></td></tr></table></body></html>

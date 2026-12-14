@@ -1,0 +1,736 @@
+<html xmlns:cf="http://docbook.sourceforge.net/xmlns/chunkfast/1.0">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>SoupSession</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.69.0">
+<link rel="start" href="index.html" title="libsoup Reference Manual">
+<link rel="up" href="ch01.html" title="libsoup">
+<link rel="prev" href="SoupServer.html" title="SoupServer">
+<link rel="next" href="SoupSessionAsync.html" title="SoupSessionAsync">
+<meta name="generator" content="GTK-Doc V1.4 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="libsoup">
+<link rel="index" href="ix01.html" title="Index">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="SoupServer.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">libsoup Reference Manual</th>
+<td><a accesskey="n" href="SoupSessionAsync.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="SoupSession"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">SoupSession</span></h2>
+<p>SoupSession &#8212; Soup session state object</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+struct      <a href="SoupSession.html#SoupSession-struct">SoupSession</a>;
+void        <a href="SoupSession.html#soup-session-queue-message">soup_session_queue_message</a>      (<a href="SoupSession.html" title="SoupSession">SoupSession</a> *session,
+                                             <a href="SoupMessage.html" title="SoupMessage">SoupMessage</a> *msg,
+                                             <a href="SoupMessage.html#SoupMessageCallbackFn">SoupMessageCallbackFn</a> callback,
+                                             gpointer user_data);
+void        <a href="SoupSession.html#soup-session-requeue-message">soup_session_requeue_message</a>    (<a href="SoupSession.html" title="SoupSession">SoupSession</a> *session,
+                                             <a href="SoupMessage.html" title="SoupMessage">SoupMessage</a> *msg);
+guint       <a href="SoupSession.html#soup-session-send-message">soup_session_send_message</a>       (<a href="SoupSession.html" title="SoupSession">SoupSession</a> *session,
+                                             <a href="SoupMessage.html" title="SoupMessage">SoupMessage</a> *msg);
+void        <a href="SoupSession.html#soup-session-abort">soup_session_abort</a>              (<a href="SoupSession.html" title="SoupSession">SoupSession</a> *session);
+void        <a href="SoupSession.html#soup-session-add-filter">soup_session_add_filter</a>         (<a href="SoupSession.html" title="SoupSession">SoupSession</a> *session,
+                                             SoupMessageFilter *filter);
+void        <a href="SoupSession.html#soup-session-cancel-message">soup_session_cancel_message</a>     (<a href="SoupSession.html" title="SoupSession">SoupSession</a> *session,
+                                             <a href="SoupMessage.html" title="SoupMessage">SoupMessage</a> *msg);
+<a href="SoupConnection.html" title="SoupConnection">SoupConnection</a>* <a href="SoupSession.html#soup-session-get-connection">soup_session_get_connection</a> (<a href="SoupSession.html" title="SoupSession">SoupSession</a> *session,
+                                             <a href="SoupMessage.html" title="SoupMessage">SoupMessage</a> *msg,
+                                             gboolean *try_pruning,
+                                             gboolean *is_new);
+void        <a href="SoupSession.html#soup-session-remove-filter">soup_session_remove_filter</a>      (<a href="SoupSession.html" title="SoupSession">SoupSession</a> *session,
+                                             SoupMessageFilter *filter);
+gboolean    <a href="SoupSession.html#soup-session-try-prune-connection">soup_session_try_prune_connection</a>
+                                            (<a href="SoupSession.html" title="SoupSession">SoupSession</a> *session);
+#define     <a href="SoupSession.html#SOUP-SESSION-PROXY-URI:CAPS">SOUP_SESSION_PROXY_URI</a>
+#define     <a href="SoupSession.html#SOUP-SESSION-MAX-CONNS:CAPS">SOUP_SESSION_MAX_CONNS</a>
+#define     <a href="SoupSession.html#SOUP-SESSION-MAX-CONNS-PER-HOST:CAPS">SOUP_SESSION_MAX_CONNS_PER_HOST</a>
+#define     <a href="SoupSession.html#SOUP-SESSION-USE-NTLM:CAPS">SOUP_SESSION_USE_NTLM</a>
+#define     <a href="SoupSession.html#SOUP-SESSION-SSL-CA-FILE:CAPS">SOUP_SESSION_SSL_CA_FILE</a>
+
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2575747"></a><h2>Object Hierarchy</h2>
+<pre class="synopsis">
+
+  GObject
+   +----SoupSession
+         +----<a href="SoupSessionSync.html" title="SoupSessionSync">SoupSessionSync</a>
+         +----<a href="SoupSessionAsync.html" title="SoupSessionAsync">SoupSessionAsync</a>
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2565710"></a><h2>Implemented Interfaces</h2>
+<p>
+SoupSession implements
+ SoupMessageFilter.</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2565727"></a><h2>Properties</h2>
+<pre class="synopsis">
+
+  "<a href="SoupSession.html#SoupSession--max-conns">max-conns</a>"            gint                  : Read / Write
+  "<a href="SoupSession.html#SoupSession--max-conns-per-host">max-conns-per-host</a>"   gint                  : Read / Write
+  "<a href="SoupSession.html#SoupSession--proxy-uri">proxy-uri</a>"            gpointer              : Read / Write
+  "<a href="SoupSession.html#SoupSession--ssl-ca-file">ssl-ca-file</a>"          gchararray            : Read / Write
+  "<a href="SoupSession.html#SoupSession--use-ntlm">use-ntlm</a>"             gboolean              : Read / Write
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2565799"></a><h2>Signal Prototypes</h2>
+<pre class="synopsis">
+
+"<a href="SoupSession.html#SoupSession-authenticate">authenticate</a>"
+            void        user_function      (<a href="SoupSession.html" title="SoupSession">SoupSession</a> *session,
+                                            <a href="SoupMessage.html" title="SoupMessage">SoupMessage</a> *msg,
+                                            gchar *auth_type,
+                                            gchar *auth_realm,
+                                            gpointer username,
+                                            gpointer password,
+                                            gpointer user_data);
+"<a href="SoupSession.html#SoupSession-reauthenticate">reauthenticate</a>"
+            void        user_function      (<a href="SoupSession.html" title="SoupSession">SoupSession</a> *session,
+                                            <a href="SoupMessage.html" title="SoupMessage">SoupMessage</a> *msg,
+                                            gchar *auth_type,
+                                            gchar *auth_realm,
+                                            gpointer username,
+                                            gpointer password,
+                                            gpointer user_data);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2565931"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2565942"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2565948"></a><h3>
+<a name="SoupSession-struct"></a>struct SoupSession</h3>
+<a class="indexterm" name="id2565958"></a><pre class="programlisting">struct SoupSession;</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2565974"></a><h3>
+<a name="soup-session-queue-message"></a>soup_session_queue_message ()</h3>
+<a class="indexterm" name="id2578739"></a><pre class="programlisting">void        soup_session_queue_message      (<a href="SoupSession.html" title="SoupSession">SoupSession</a> *session,
+                                             <a href="SoupMessage.html" title="SoupMessage">SoupMessage</a> *msg,
+                                             <a href="SoupMessage.html#SoupMessageCallbackFn">SoupMessageCallbackFn</a> callback,
+                                             gpointer user_data);</pre>
+<p>
+Queues the message <em class="parameter"><code>msg</code></em> for sending. All messages are processed
+while the glib main loop runs. If <em class="parameter"><code>msg</code></em> has been processed before,
+any resources related to the time it was last sent are freed.
+</p>
+<p>
+Upon message completion, the callback specified in <em class="parameter"><code>callback</code></em> will
+be invoked. If after returning from this callback the message has
+not been requeued, <em class="parameter"><code>msg</code></em> will be unreffed.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>session</code></em>&#160;:</span></td>
+<td> a <a href="SoupSession.html" title="SoupSession"><span class="type">SoupSession</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>msg</code></em>&#160;:</span></td>
+<td> the message to queue
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>callback</code></em>&#160;:</span></td>
+<td> a <a href="SoupMessage.html#SoupMessageCallbackFn"><span class="type">SoupMessageCallbackFn</span></a> which will be called after the
+message completes or when an unrecoverable error occurs.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user_data</code></em>&#160;:</span></td>
+<td> a pointer passed to <em class="parameter"><code>callback</code></em>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578902"></a><h3>
+<a name="soup-session-requeue-message"></a>soup_session_requeue_message ()</h3>
+<a class="indexterm" name="id2578913"></a><pre class="programlisting">void        soup_session_requeue_message    (<a href="SoupSession.html" title="SoupSession">SoupSession</a> *session,
+                                             <a href="SoupMessage.html" title="SoupMessage">SoupMessage</a> *msg);</pre>
+<p>
+This causes <em class="parameter"><code>msg</code></em> to be placed back on the queue to be attempted
+again.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>session</code></em>&#160;:</span></td>
+<td> a <a href="SoupSession.html" title="SoupSession"><span class="type">SoupSession</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>msg</code></em>&#160;:</span></td>
+<td> the message to requeue
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578997"></a><h3>
+<a name="soup-session-send-message"></a>soup_session_send_message ()</h3>
+<a class="indexterm" name="id2579006"></a><pre class="programlisting">guint       soup_session_send_message       (<a href="SoupSession.html" title="SoupSession">SoupSession</a> *session,
+                                             <a href="SoupMessage.html" title="SoupMessage">SoupMessage</a> *msg);</pre>
+<p>
+Synchronously send <em class="parameter"><code>msg</code></em>. This call will not return until the
+transfer is finished successfully or there is an unrecoverable
+error.
+</p>
+<p>
+<em class="parameter"><code>msg</code></em> is not freed upon return.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>session</code></em>&#160;:</span></td>
+<td> a <a href="SoupSession.html" title="SoupSession"><span class="type">SoupSession</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>msg</code></em>&#160;:</span></td>
+<td> the message to send
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the HTTP status code of the response
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2565302"></a><h3>
+<a name="soup-session-abort"></a>soup_session_abort ()</h3>
+<a class="indexterm" name="id2565312"></a><pre class="programlisting">void        soup_session_abort              (<a href="SoupSession.html" title="SoupSession">SoupSession</a> *session);</pre>
+<p>
+Cancels all pending requests in <em class="parameter"><code>session</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>session</code></em>&#160;:</span></td>
+<td> the session
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2565368"></a><h3>
+<a name="soup-session-add-filter"></a>soup_session_add_filter ()</h3>
+<a class="indexterm" name="id2565377"></a><pre class="programlisting">void        soup_session_add_filter         (<a href="SoupSession.html" title="SoupSession">SoupSession</a> *session,
+                                             SoupMessageFilter *filter);</pre>
+<p>
+Adds <em class="parameter"><code>filter</code></em> to <em class="parameter"><code>session</code></em>'s list of message filters to be applied to
+all messages.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>session</code></em>&#160;:</span></td>
+<td> a <a href="SoupSession.html" title="SoupSession"><span class="type">SoupSession</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>filter</code></em>&#160;:</span></td>
+<td> an object implementing the <span class="type">SoupMessageFilter</span> interface
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2565475"></a><h3>
+<a name="soup-session-cancel-message"></a>soup_session_cancel_message ()</h3>
+<a class="indexterm" name="id2565485"></a><pre class="programlisting">void        soup_session_cancel_message     (<a href="SoupSession.html" title="SoupSession">SoupSession</a> *session,
+                                             <a href="SoupMessage.html" title="SoupMessage">SoupMessage</a> *msg);</pre>
+<p>
+Causes <em class="parameter"><code>session</code></em> to immediately finish processing <em class="parameter"><code>msg</code></em>. You should
+set a status code on <em class="parameter"><code>msg</code></em> with <a href="SoupMessage.html#soup-message-set-status"><code class="function">soup_message_set_status()</code></a> before
+calling this function.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>session</code></em>&#160;:</span></td>
+<td> a <a href="SoupSession.html" title="SoupSession"><span class="type">SoupSession</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>msg</code></em>&#160;:</span></td>
+<td> the message to cancel
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2585564"></a><h3>
+<a name="soup-session-get-connection"></a>soup_session_get_connection ()</h3>
+<a class="indexterm" name="id2585573"></a><pre class="programlisting"><a href="SoupConnection.html" title="SoupConnection">SoupConnection</a>* soup_session_get_connection (<a href="SoupSession.html" title="SoupSession">SoupSession</a> *session,
+                                             <a href="SoupMessage.html" title="SoupMessage">SoupMessage</a> *msg,
+                                             gboolean *try_pruning,
+                                             gboolean *is_new);</pre>
+<p>
+Tries to find or create a connection for <em class="parameter"><code>msg</code></em>; this is an internal
+method for <a href="SoupSession.html" title="SoupSession"><span class="type">SoupSession</span></a> subclasses.
+</p>
+<p>
+If there is an idle connection to the relevant host available, then
+that connection will be returned (with *<em class="parameter"><code>is_new</code></em> set to <code class="literal">FALSE</code>). The
+connection will be marked "reserved", so the caller must call
+<a href="SoupConnection.html#soup-connection-release"><code class="function">soup_connection_release()</code></a> if it ends up not using the connection
+right away.
+</p>
+<p>
+If there is no idle connection available, but it is possible to
+create a new connection, then one will be created and returned,
+with *<em class="parameter"><code>is_new</code></em> set to <code class="literal">TRUE</code>. The caller MUST then call
+<a href="SoupConnection.html#soup-connection-connect-sync"><code class="function">soup_connection_connect_sync()</code></a> or <a href="SoupConnection.html#soup-connection-connect-async"><code class="function">soup_connection_connect_async()</code></a>
+to connect it. If the connection attempt succeeds, the connection
+will be marked "reserved" and added to <em class="parameter"><code>session</code></em>'s connection pool
+once it connects. If the connection attempt fails, the connection
+will be unreffed.
+</p>
+<p>
+If no connection is available and a new connection cannot be made,
+<a href="SoupSession.html#soup-session-get-connection"><code class="function">soup_session_get_connection()</code></a> will return <code class="literal">NULL</code>. If <em class="parameter"><code>session</code></em> has
+the maximum number of open connections open, but does not have the
+maximum number of per-host connections open to the relevant host,
+then *<em class="parameter"><code>try_pruning</code></em> will be set to <code class="literal">TRUE</code>. In this case, the caller
+can call <a href="SoupSession.html#soup-session-try-prune-connection"><code class="function">soup_session_try_prune_connection()</code></a> to close an idle
+connection, and then try <a href="SoupSession.html#soup-session-get-connection"><code class="function">soup_session_get_connection()</code></a> again. (If
+calling <a href="SoupSession.html#soup-session-try-prune-connection"><code class="function">soup_session_try_prune_connection()</code></a> wouldn't help, then
+*<em class="parameter"><code>try_pruning</code></em> is left untouched; it is NOT set to <code class="literal">FALSE</code>.)</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>session</code></em>&#160;:</span></td>
+<td> a <a href="SoupSession.html" title="SoupSession"><span class="type">SoupSession</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>msg</code></em>&#160;:</span></td>
+<td> a <a href="SoupMessage.html" title="SoupMessage"><span class="type">SoupMessage</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>try_pruning</code></em>&#160;:</span></td>
+<td> on return, whether or not to try pruning a connection
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>is_new</code></em>&#160;:</span></td>
+<td> on return, <code class="literal">TRUE</code> if the returned connection is new and not
+yet connected
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a <a href="SoupConnection.html" title="SoupConnection"><span class="type">SoupConnection</span></a>, or <code class="literal">NULL</code>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2585851"></a><h3>
+<a name="soup-session-remove-filter"></a>soup_session_remove_filter ()</h3>
+<a class="indexterm" name="id2585860"></a><pre class="programlisting">void        soup_session_remove_filter      (<a href="SoupSession.html" title="SoupSession">SoupSession</a> *session,
+                                             SoupMessageFilter *filter);</pre>
+<p>
+Removes <em class="parameter"><code>filter</code></em> from <em class="parameter"><code>session</code></em>'s list of message filters</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>session</code></em>&#160;:</span></td>
+<td> a <a href="SoupSession.html" title="SoupSession"><span class="type">SoupSession</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>filter</code></em>&#160;:</span></td>
+<td> an object implementing the <span class="type">SoupMessageFilter</span> interface
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2585947"></a><h3>
+<a name="soup-session-try-prune-connection"></a>soup_session_try_prune_connection ()</h3>
+<a class="indexterm" name="id2585958"></a><pre class="programlisting">gboolean    soup_session_try_prune_connection
+                                            (<a href="SoupSession.html" title="SoupSession">SoupSession</a> *session);</pre>
+<p>
+Finds the least-recently-used idle connection in <em class="parameter"><code>session</code></em> and closes
+it.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>session</code></em>&#160;:</span></td>
+<td> a <a href="SoupSession.html" title="SoupSession"><span class="type">SoupSession</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <code class="literal">TRUE</code> if a connection was closed, <code class="literal">FALSE</code> if there are
+no idle connections.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2586036"></a><h3>
+<a name="SOUP-SESSION-PROXY-URI:CAPS"></a>SOUP_SESSION_PROXY_URI</h3>
+<a class="indexterm" name="id2586044"></a><pre class="programlisting">#define SOUP_SESSION_PROXY_URI          "proxy-uri"
+</pre>
+<p>
+An alias for the "proxy-uri" property.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2586060"></a><h3>
+<a name="SOUP-SESSION-MAX-CONNS:CAPS"></a>SOUP_SESSION_MAX_CONNS</h3>
+<a class="indexterm" name="id2586068"></a><pre class="programlisting">#define SOUP_SESSION_MAX_CONNS          "max-conns"
+</pre>
+<p>
+An alias for the "max-conns" property.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2586084"></a><h3>
+<a name="SOUP-SESSION-MAX-CONNS-PER-HOST:CAPS"></a>SOUP_SESSION_MAX_CONNS_PER_HOST</h3>
+<a class="indexterm" name="id2586095"></a><pre class="programlisting">#define SOUP_SESSION_MAX_CONNS_PER_HOST "max-conns-per-host"
+</pre>
+<p>
+An alias for the "max-conns-per-host" property.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2586112"></a><h3>
+<a name="SOUP-SESSION-USE-NTLM:CAPS"></a>SOUP_SESSION_USE_NTLM</h3>
+<a class="indexterm" name="id2586120"></a><pre class="programlisting">#define SOUP_SESSION_USE_NTLM           "use-ntlm"
+</pre>
+<p>
+An alias for the "use-ntlm" property.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2586134"></a><h3>
+<a name="SOUP-SESSION-SSL-CA-FILE:CAPS"></a>SOUP_SESSION_SSL_CA_FILE</h3>
+<a class="indexterm" name="id2586145"></a><pre class="programlisting">#define SOUP_SESSION_SSL_CA_FILE        "ssl-ca-file"
+</pre>
+<p>
+An alias for the "ssl-ca-file" property.
+</p>
+</div>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2586161"></a><h2>Properties</h2>
+<div class="refsect2" lang="en">
+<a name="id2586167"></a><h3>
+<a name="SoupSession--max-conns"></a>The "<code class="literal">max-conns</code>" property</h3>
+<pre class="programlisting">  "max-conns"            gint                  : Read / Write</pre>
+<p>The maximum number of connections that the session can open at once.</p>
+<p>Allowed values: &gt;= 1</p>
+<p>Default value: 10</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2586201"></a><h3>
+<a name="SoupSession--max-conns-per-host"></a>The "<code class="literal">max-conns-per-host</code>" property</h3>
+<pre class="programlisting">  "max-conns-per-host"   gint                  : Read / Write</pre>
+<p>The maximum number of connections that the session can open at once to a given host.</p>
+<p>Allowed values: &gt;= 1</p>
+<p>Default value: 4</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2586237"></a><h3>
+<a name="SoupSession--proxy-uri"></a>The "<code class="literal">proxy-uri</code>" property</h3>
+<pre class="programlisting">  "proxy-uri"            gpointer              : Read / Write</pre>
+<p>The HTTP Proxy to use for this session.</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2586264"></a><h3>
+<a name="SoupSession--ssl-ca-file"></a>The "<code class="literal">ssl-ca-file</code>" property</h3>
+<pre class="programlisting">  "ssl-ca-file"          gchararray            : Read / Write</pre>
+<p>File containing SSL CA certificates.</p>
+<p>Default value: NULL</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2586294"></a><h3>
+<a name="SoupSession--use-ntlm"></a>The "<code class="literal">use-ntlm</code>" property</h3>
+<pre class="programlisting">  "use-ntlm"             gboolean              : Read / Write</pre>
+<p>Whether or not to use NTLM authentication.</p>
+<p>Default value: FALSE</p>
+</div>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2586326"></a><h2>Signals</h2>
+<div class="refsect2" lang="en">
+<a name="id2586332"></a><h3>
+<a name="SoupSession-authenticate"></a>The "authenticate" signal</h3>
+<pre class="programlisting">void        user_function                  (<a href="SoupSession.html" title="SoupSession">SoupSession</a> *session,
+                                            <a href="SoupMessage.html" title="SoupMessage">SoupMessage</a> *msg,
+                                            gchar *auth_type,
+                                            gchar *auth_realm,
+                                            gpointer username,
+                                            gpointer password,
+                                            gpointer user_data);</pre>
+<p>
+Emitted when the session requires authentication. The
+credentials may come from the user, or from cached
+information. If no credentials are available, leave
+<em class="parameter"><code>username</code></em> and <em class="parameter"><code>password</code></em> unchanged.
+</p>
+<p>
+If the provided credentials fail, the <span class="type">reauthenticate</span>
+signal will be emitted.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>session</code></em>&#160;:</span></td>
+<td> the session
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>msg</code></em>&#160;:</span></td>
+<td> the <a href="SoupMessage.html" title="SoupMessage"><span class="type">SoupMessage</span></a> being sent
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>auth_type</code></em>&#160;:</span></td>
+<td> the authentication type
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>auth_realm</code></em>&#160;:</span></td>
+<td> the realm being authenticated to
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>username</code></em>&#160;:</span></td>
+<td> the signal handler should set this to point to
+the provided username
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>password</code></em>&#160;:</span></td>
+<td> the signal handler should set this to point to
+the provided password
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user_data</code></em>&#160;:</span></td>
+<td>user data set when the signal handler was connected.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2586524"></a><h3>
+<a name="SoupSession-reauthenticate"></a>The "reauthenticate" signal</h3>
+<pre class="programlisting">void        user_function                  (<a href="SoupSession.html" title="SoupSession">SoupSession</a> *session,
+                                            <a href="SoupMessage.html" title="SoupMessage">SoupMessage</a> *msg,
+                                            gchar *auth_type,
+                                            gchar *auth_realm,
+                                            gpointer username,
+                                            gpointer password,
+                                            gpointer user_data);</pre>
+<p>
+Emitted when the credentials provided by the application to
+the <span class="type">authenticate</span> signal have failed. This gives the
+application a second chance to provide authentication
+credentials. If the new credentials also fail, <a href="SoupSession.html" title="SoupSession"><span class="type">SoupSession</span></a>
+will emit <span class="type">reauthenticate</span> again, and will continue doing so
+until the provided credentials work, or a <span class="type">reauthenticate</span>
+signal emission "fails" (because the handler left <em class="parameter"><code>username</code></em>
+and <em class="parameter"><code>password</code></em> unchanged). At that point, the 401 or 407
+error status will be returned to the caller.
+</p>
+<p>
+If your application only uses cached passwords, it should
+only connect to <span class="type">authenticate</span>, and not <span class="type">reauthenticate</span>.
+</p>
+<p>
+If your application always prompts the user for a password,
+and never uses cached information, then you can connect the
+same handler to <span class="type">authenticate</span> and <span class="type">reauthenticate</span>.
+</p>
+<p>
+To get standard web-browser behavior, return either cached
+information or a user-provided password (whichever is
+available) from the <span class="type">authenticate</span> handler, but return only
+user-provided information from the <span class="type">reauthenticate</span> handler.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>session</code></em>&#160;:</span></td>
+<td> the session
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>msg</code></em>&#160;:</span></td>
+<td> the <a href="SoupMessage.html" title="SoupMessage"><span class="type">SoupMessage</span></a> being sent
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>auth_type</code></em>&#160;:</span></td>
+<td> the authentication type
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>auth_realm</code></em>&#160;:</span></td>
+<td> the realm being authenticated to
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>username</code></em>&#160;:</span></td>
+<td> the signal handler should set this to point to
+the provided username
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>password</code></em>&#160;:</span></td>
+<td> the signal handler should set this to point to
+the provided password
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user_data</code></em>&#160;:</span></td>
+<td>user data set when the signal handler was connected.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="SoupServer.html"><b>&lt;&lt;&#160;SoupServer</b></a></td>
+<td align="right"><a accesskey="n" href="SoupSessionAsync.html"><b>SoupSessionAsync&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

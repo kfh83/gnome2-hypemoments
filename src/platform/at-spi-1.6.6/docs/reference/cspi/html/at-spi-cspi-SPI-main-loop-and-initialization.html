@@ -1,0 +1,217 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>SPI main loop and initialization</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="AT-SPI C Bindings Reference Manual">
+<link rel="up" href="spi-main.html" title="SPI Main Event Loop and Registry">
+<link rel="prev" href="spi-main.html" title="SPI Main Event Loop and Registry">
+<link rel="next" href="at-spi-cspi-Event-Listener-Support.html" title="Event Listener Support">
+<meta name="generator" content="GTK-Doc V1.4 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="spi-main.html" title="SPI Main Event Loop and Registry">
+<link rel="chapter" href="spi-application.html" title="AccessibleApplication Methods">
+<link rel="chapter" href="spi-accessible.html" title="Basic Accessible Object Methods and Interface Query">
+<link rel="chapter" href="spi-component.html" title="Subinterface Methods">
+<link rel="chapter" href="ch05.html" title="Auxiliary Types">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="spi-main.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="spi-main.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">AT-SPI C Bindings Reference Manual</th>
+<td><a accesskey="n" href="at-spi-cspi-Event-Listener-Support.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="at-spi-cspi-SPI-main-loop-and-initialization"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">SPI main loop and initialization</span></h2>
+<p>SPI main loop and initialization &#8212; </p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+int         <a href="at-spi-cspi-SPI-main-loop-and-initialization.html#SPI-init">SPI_init</a>                        (void);
+void        <a href="at-spi-cspi-SPI-main-loop-and-initialization.html#SPI-event-main">SPI_event_main</a>                  (void);
+void        <a href="at-spi-cspi-SPI-main-loop-and-initialization.html#SPI-event-quit">SPI_event_quit</a>                  (void);
+SPIBoolean  <a href="at-spi-cspi-SPI-main-loop-and-initialization.html#SPI-eventIsReady">SPI_eventIsReady</a>                (void);
+<a href="at-spi-cspi-Event-Listener-Support.html#AccessibleEvent">AccessibleEvent</a>* <a href="at-spi-cspi-SPI-main-loop-and-initialization.html#SPI-nextEvent">SPI_nextEvent</a>              (SPIBoolean waitForEvent);
+int         <a href="at-spi-cspi-SPI-main-loop-and-initialization.html#SPI-exit">SPI_exit</a>                        (void);
+
+void        <a href="at-spi-cspi-SPI-main-loop-and-initialization.html#SPI-freeString">SPI_freeString</a>                  (char *s);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2470401"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2470411"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2470416"></a><h3>
+<a name="SPI-init"></a>SPI_init ()</h3>
+<a class="indexterm" name="id2470426"></a><pre class="programlisting">int         SPI_init                        (void);</pre>
+<p>
+Connects to the accessibility registry and initializes the SPI.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> 0 on success, otherwise an integer error code.  
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2470518"></a><h3>
+<a name="SPI-event-main"></a>SPI_event_main ()</h3>
+<a class="indexterm" name="id2470461"></a><pre class="programlisting">void        SPI_event_main                  (void);</pre>
+<p>
+Starts/enters the main event loop for the SPI services.
+</p>
+<p>
+(NOTE: This method does not return control, it is exited via a call to
+ <a href="at-spi-cspi-SPI-main-loop-and-initialization.html#SPI-event-quit"><code class="function">SPI_event_quit()</code></a> from within an event handler).</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2470501"></a><h3>
+<a name="SPI-event-quit"></a>SPI_event_quit ()</h3>
+<a class="indexterm" name="id2514483"></a><pre class="programlisting">void        SPI_event_quit                  (void);</pre>
+<p>
+Quits the last main event loop for the SPI services,
+see SPI_event_main</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2514509"></a><h3>
+<a name="SPI-eventIsReady"></a>SPI_eventIsReady ()</h3>
+<a class="indexterm" name="id2514519"></a><pre class="programlisting">SPIBoolean  SPI_eventIsReady                (void);</pre>
+<p>
+Checks to see if an SPI event is waiting in the event queue.
+Used by clients that don't wish to use <a href="at-spi-cspi-SPI-main-loop-and-initialization.html#SPI-event-main"><code class="function">SPI_event_main()</code></a>.
+</p>
+<p>
+Not Yet Implemented.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <span class="type">TRUE</span> if an event is waiting, otherwise <span class="type">FALSE</span>.
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2514590"></a><h3>
+<a name="SPI-nextEvent"></a>SPI_nextEvent ()</h3>
+<a class="indexterm" name="id2514600"></a><pre class="programlisting"><a href="at-spi-cspi-Event-Listener-Support.html#AccessibleEvent">AccessibleEvent</a>* SPI_nextEvent              (SPIBoolean waitForEvent);</pre>
+<p>
+Gets the next event in the SPI event queue; blocks if no event
+is pending and <em class="parameter"><code>waitForEvent</code></em> is <span class="type">TRUE</span>.
+Used by clients that don't wish to use <a href="at-spi-cspi-SPI-main-loop-and-initialization.html#SPI-event-main"><code class="function">SPI_event_main()</code></a>.
+</p>
+<p>
+Not Yet Implemented.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>waitForEvent</code></em>&#160;:</span></td>
+<td> a <span class="type">SPIBoolean</span> indicating whether to block or not.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the next <a href="at-spi-cspi-Event-Listener-Support.html#AccessibleEvent"><span class="type">AccessibleEvent</span></a> in the SPI event queue.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2514706"></a><h3>
+<a name="SPI-exit"></a>SPI_exit ()</h3>
+<a class="indexterm" name="id2514716"></a><pre class="programlisting">int         SPI_exit                        (void);</pre>
+<p>
+Disconnects from the Accessibility Registry and releases 
+any floating resources. Call only once at exit.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> 0 if there were no leaks, otherwise non zero.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2514757"></a><h3>
+<a name="SPI-freeString"></a>SPI_freeString ()</h3>
+<a class="indexterm" name="id2514767"></a><pre class="programlisting">void        SPI_freeString                  (char *s);</pre>
+<p>
+Free a character string returned from an at-spi call.  Clients of
+at-spi should use this function instead of <code class="function">free()</code> or <a
+href="/usr/share/gtk-doc/html/glib/glib-Memory-Allocation.html#g-free"
+><code class="function">g_free()</code></a>.
+A NULL string <em class="parameter"><code>s</code></em> will be silently ignored.
+This API should not be used to free strings
+from other libraries or allocated by the client.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>s</code></em>&#160;:</span></td>
+<td> a character string returned from another at-spi call.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="spi-main.html"><b>&lt;&lt;&#160;SPI Main Event Loop and Registry</b></a></td>
+<td align="right"><a accesskey="n" href="at-spi-cspi-Event-Listener-Support.html"><b>Event Listener Support&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

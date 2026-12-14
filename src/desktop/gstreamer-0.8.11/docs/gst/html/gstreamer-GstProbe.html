@@ -1,0 +1,153 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>GstProbe</title><meta name="generator" content="DocBook XSL Stylesheets V1.68.1"><link rel="start" href="index.html" title="GStreamer 0.8 Core Reference Manual"><link rel="up" href="gstreamer.html" title="GStreamer Core Library"><link rel="prev" href="GstPluginFeature.html" title="GstPluginFeature"><link rel="next" href="gstreamer-GstQuery.html" title="GstQuery"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="gstreamer.html" title="GStreamer Core Library"><link rel="chapter" href="gstreamer-support.html" title="GStreamer Core Support"><link rel="chapter" href="gstreamer-compat.html" title="GStreamer Core Compatibility"><link rel="chapter" href="gstreamer-hierarchy.html" title="Object Hierarchy"><link rel="index" href="api-index.html" title="API Index"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="GstPluginFeature.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="gstreamer.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">GStreamer 0.8 Core Reference Manual</th><td><a accesskey="n" href="gstreamer-GstQuery.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="gstreamer-GstProbe"></a><div class="titlepage"></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">GstProbe</span></h2><p>GstProbe &#8212; Receive callbacks of data passing</p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+#include &lt;gst/gst.h&gt;
+
+
+            <a href="gstreamer-GstProbe.html#GstProbe">GstProbe</a>;
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    (<a href="gstreamer-GstProbe.html#GstProbeCallback">*GstProbeCallback</a>)             (<a href="gstreamer-GstProbe.html#GstProbe">GstProbe</a> *probe,
+                                             <a href="gstreamer-GstData.html#GstData">GstData</a> **data,
+                                             <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+<a href="gstreamer-GstProbe.html#GstProbe">GstProbe</a>*   <a href="gstreamer-GstProbe.html#gst-probe-new">gst_probe_new</a>                   (<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> single_shot,
+                                             <a href="gstreamer-GstProbe.html#GstProbeCallback">GstProbeCallback</a> callback,
+                                             <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+void        <a href="gstreamer-GstProbe.html#gst-probe-destroy">gst_probe_destroy</a>               (<a href="gstreamer-GstProbe.html#GstProbe">GstProbe</a> *probe);
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="gstreamer-GstProbe.html#gst-probe-perform">gst_probe_perform</a>               (<a href="gstreamer-GstProbe.html#GstProbe">GstProbe</a> *probe,
+                                             <a href="gstreamer-GstData.html#GstData">GstData</a> **data);
+            <a href="gstreamer-GstProbe.html#GstProbeDispatcher">GstProbeDispatcher</a>;
+<a href="gstreamer-GstProbe.html#GstProbeDispatcher">GstProbeDispatcher</a>* <a href="gstreamer-GstProbe.html#gst-probe-dispatcher-new">gst_probe_dispatcher_new</a>
+                                            (void);
+void        <a href="gstreamer-GstProbe.html#gst-probe-dispatcher-destroy">gst_probe_dispatcher_destroy</a>    (<a href="gstreamer-GstProbe.html#GstProbeDispatcher">GstProbeDispatcher</a> *disp);
+void        <a href="gstreamer-GstProbe.html#gst-probe-dispatcher-init">gst_probe_dispatcher_init</a>       (<a href="gstreamer-GstProbe.html#GstProbeDispatcher">GstProbeDispatcher</a> *disp);
+void        <a href="gstreamer-GstProbe.html#gst-probe-dispatcher-set-active">gst_probe_dispatcher_set_active</a> (<a href="gstreamer-GstProbe.html#GstProbeDispatcher">GstProbeDispatcher</a> *disp,
+                                             <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> active);
+void        <a href="gstreamer-GstProbe.html#gst-probe-dispatcher-add-probe">gst_probe_dispatcher_add_probe</a>  (<a href="gstreamer-GstProbe.html#GstProbeDispatcher">GstProbeDispatcher</a> *disp,
+                                             <a href="gstreamer-GstProbe.html#GstProbe">GstProbe</a> *probe);
+void        <a href="gstreamer-GstProbe.html#gst-probe-dispatcher-remove-probe">gst_probe_dispatcher_remove_probe</a>
+                                            (<a href="gstreamer-GstProbe.html#GstProbeDispatcher">GstProbeDispatcher</a> *disp,
+                                             <a href="gstreamer-GstProbe.html#GstProbe">GstProbe</a> *probe);
+<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="gstreamer-GstProbe.html#gst-probe-dispatcher-dispatch">gst_probe_dispatcher_dispatch</a>   (<a href="gstreamer-GstProbe.html#GstProbeDispatcher">GstProbeDispatcher</a> *disp,
+                                             <a href="gstreamer-GstData.html#GstData">GstData</a> **data);
+
+
+</pre></div><div class="refsect1" lang="en"><a name="id2693269"></a><h2>Description</h2><p>
+PadProbes are used to be signalled with a callback when certain GstData
+passes through pads.
+</p><p>
+Probes are usually used in combination with a probe dispatcher that will
+enumerate all registered probes to signal them.
+</p></div><div class="refsect1" lang="en"><a name="id2693286"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2693291"></a><h3><a name="GstProbe"></a>GstProbe</h3><a class="indexterm" name="id2693302"></a><pre class="programlisting">typedef struct {
+  gboolean		single_shot;
+
+  GstProbeCallback	callback;
+  gpointer		user_data;
+} GstProbe;
+</pre><p>
+The probe structure
+</p></div><hr><div class="refsect2" lang="en"><a name="id2693319"></a><h3><a name="GstProbeCallback"></a>GstProbeCallback ()</h3><a class="indexterm" name="id2693329"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    (*GstProbeCallback)             (<a href="gstreamer-GstProbe.html#GstProbe">GstProbe</a> *probe,
+                                             <a href="gstreamer-GstData.html#GstData">GstData</a> **data,
+                                             <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre><p>
+The function that will be called when a probe is activated.
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>probe</code></em> :</span></td><td>The probe that signalled the callback
+</td></tr><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td>The GstData that triggered the probe
+</td></tr><tr><td><span class="term"><em class="parameter"><code>user_data</code></em> :</span></td><td>user data
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>FALSE if the GstData should be removed from the stream.
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2693432"></a><h3><a name="gst-probe-new"></a>gst_probe_new ()</h3><a class="indexterm" name="id2693443"></a><pre class="programlisting"><a href="gstreamer-GstProbe.html#GstProbe">GstProbe</a>*   gst_probe_new                   (<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> single_shot,
+                                             <a href="gstreamer-GstProbe.html#GstProbeCallback">GstProbeCallback</a> callback,
+                                             <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre><p>
+Create a new probe with the specified parameters</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>single_shot</code></em> :</span></td><td> TRUE if a single shot probe is required
+</td></tr><tr><td><span class="term"><em class="parameter"><code>callback</code></em> :</span></td><td> the function to call when the probe is triggered
+</td></tr><tr><td><span class="term"><em class="parameter"><code>user_data</code></em> :</span></td><td> data passed to the callback function
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> a new <a href="gstreamer-GstProbe.html#GstProbe"><span class="type">GstProbe</span></a>.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2693556"></a><h3><a name="gst-probe-destroy"></a>gst_probe_destroy ()</h3><a class="indexterm" name="id2693567"></a><pre class="programlisting">void        gst_probe_destroy               (<a href="gstreamer-GstProbe.html#GstProbe">GstProbe</a> *probe);</pre><p>
+Free the memory associated with the probe.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>probe</code></em> :</span></td><td> The probe to destroy
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2693617"></a><h3><a name="gst-probe-perform"></a>gst_probe_perform ()</h3><a class="indexterm" name="id2693629"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gst_probe_perform               (<a href="gstreamer-GstProbe.html#GstProbe">GstProbe</a> *probe,
+                                             <a href="gstreamer-GstData.html#GstData">GstData</a> **data);</pre><p>
+Perform the callback associated with the given probe.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>probe</code></em> :</span></td><td> The probe to trigger
+</td></tr><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td> the GstData that triggered the probe.
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the result of the probe callback function.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2693712"></a><h3><a name="GstProbeDispatcher"></a>GstProbeDispatcher</h3><a class="indexterm" name="id2693723"></a><pre class="programlisting">typedef struct {
+  gboolean		active;
+
+  GSList		*probes;
+} GstProbeDispatcher;
+</pre><p>
+The structure of the probe dispatcher
+</p></div><hr><div class="refsect2" lang="en"><a name="id2693740"></a><h3><a name="gst-probe-dispatcher-new"></a>gst_probe_dispatcher_new ()</h3><a class="indexterm" name="id2693751"></a><pre class="programlisting"><a href="gstreamer-GstProbe.html#GstProbeDispatcher">GstProbeDispatcher</a>* gst_probe_dispatcher_new
+                                            (void);</pre><p>
+Create a new probe dispatcher</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> a new probe dispatcher.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2693792"></a><h3><a name="gst-probe-dispatcher-destroy"></a>gst_probe_dispatcher_destroy ()</h3><a class="indexterm" name="id2693803"></a><pre class="programlisting">void        gst_probe_dispatcher_destroy    (<a href="gstreamer-GstProbe.html#GstProbeDispatcher">GstProbeDispatcher</a> *disp);</pre><p>
+Free the memory allocated by the probe dispatcher. All pending
+probes are removed first.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>disp</code></em> :</span></td><td> the dispatcher to destroy
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2693855"></a><h3><a name="gst-probe-dispatcher-init"></a>gst_probe_dispatcher_init ()</h3><a class="indexterm" name="id2693867"></a><pre class="programlisting">void        gst_probe_dispatcher_init       (<a href="gstreamer-GstProbe.html#GstProbeDispatcher">GstProbeDispatcher</a> *disp);</pre><p>
+Initialize the dispatcher. Useful for statically allocated probe
+dispatchers.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>disp</code></em> :</span></td><td> the dispatcher to initialize
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2693918"></a><h3><a name="gst-probe-dispatcher-set-active"></a>gst_probe_dispatcher_set_active ()</h3><a class="indexterm" name="id2693930"></a><pre class="programlisting">void        gst_probe_dispatcher_set_active (<a href="gstreamer-GstProbe.html#GstProbeDispatcher">GstProbeDispatcher</a> *disp,
+                                             <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> active);</pre><p>
+Activate or deactivate the given dispatcher
+dispatchers.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>disp</code></em> :</span></td><td> the dispatcher to activate
+</td></tr><tr><td><span class="term"><em class="parameter"><code>active</code></em> :</span></td><td> boolean to indicate activation or deactivation
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2694003"></a><h3><a name="gst-probe-dispatcher-add-probe"></a>gst_probe_dispatcher_add_probe ()</h3><a class="indexterm" name="id2694015"></a><pre class="programlisting">void        gst_probe_dispatcher_add_probe  (<a href="gstreamer-GstProbe.html#GstProbeDispatcher">GstProbeDispatcher</a> *disp,
+                                             <a href="gstreamer-GstProbe.html#GstProbe">GstProbe</a> *probe);</pre><p>
+Adds the given probe to the dispatcher.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>disp</code></em> :</span></td><td> the dispatcher to add the probe to
+</td></tr><tr><td><span class="term"><em class="parameter"><code>probe</code></em> :</span></td><td> the probe to add to the dispatcher
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2694088"></a><h3><a name="gst-probe-dispatcher-remove-probe"></a>gst_probe_dispatcher_remove_probe ()</h3><a class="indexterm" name="id2694100"></a><pre class="programlisting">void        gst_probe_dispatcher_remove_probe
+                                            (<a href="gstreamer-GstProbe.html#GstProbeDispatcher">GstProbeDispatcher</a> *disp,
+                                             <a href="gstreamer-GstProbe.html#GstProbe">GstProbe</a> *probe);</pre><p>
+Removes the given probe from the dispatcher.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>disp</code></em> :</span></td><td> the dispatcher to remove the probe from
+</td></tr><tr><td><span class="term"><em class="parameter"><code>probe</code></em> :</span></td><td> the probe to remove from the dispatcher
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2694174"></a><h3><a name="gst-probe-dispatcher-dispatch"></a>gst_probe_dispatcher_dispatch ()</h3><a class="indexterm" name="id2694185"></a><pre class="programlisting"><a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gst_probe_dispatcher_dispatch   (<a href="gstreamer-GstProbe.html#GstProbeDispatcher">GstProbeDispatcher</a> *disp,
+                                             <a href="gstreamer-GstData.html#GstData">GstData</a> **data);</pre><p>
+Trigger all registered probes on the given dispatcher.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>disp</code></em> :</span></td><td> the dispatcher to dispatch
+</td></tr><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td> the data that triggered the dispatch
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> TRUE if all callbacks returned TRUE.
+</td></tr></tbody></table></div></div></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="GstPluginFeature.html"><b>&lt;&lt; GstPluginFeature</b></a></td><td align="right"><a accesskey="n" href="gstreamer-GstQuery.html"><b>GstQuery &gt;&gt;</b></a></td></tr></table></body></html>

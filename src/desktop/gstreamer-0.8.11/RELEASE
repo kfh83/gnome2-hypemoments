@@ -1,0 +1,89 @@
+
+GStreamer: Release notes for GStreamer 0.8.10 "So Long ..."
+        
+
+The GStreamer team is happy to announce a new release
+in the 0.8.x stable series of the GStreamer streaming media framework.
+
+
+The 0.8.x series is a stable series aimed at end users.
+It is not API or ABI compatible with the stable 0.6.x series.
+It is, however, parallel installable with the 0.6.x series.
+
+
+This module only contains core functionality.  For actual media playback,
+you will need other modules.  GStreamer Plugins contains a huge set of
+additional plugins.  GStreamer FFmpeg contains a plugin based on the popular
+FFmpeg decoding library.  These modules need not have the same source version
+as the core, as long as they are in the 0.8.x series.
+
+
+A special "thank you" to Ronald Bultje, who has done most of the work on 0.8
+in the past year.  We wish him luck on his new adventure in NYC.  Thanks for
+all the fix !
+
+  
+Features of this release
+    
+      * Parallel installability with 0.6.x series
+      * Internationalization
+
+Bugs fixed in this release
+    
+      * 170809 : Error compiling on Solaris 9 x86
+      * 304123 : update to POTFILES.in
+      * 305653 : build fixes for gstreamer and gst-plugins
+      * 307352 : PATCH: pass the --libdir argument to autogen
+      * 308067 : GST_TYPE_BUFFER crashes in gstvalue handling
+      * 308438 : Registering the same tag twice leads to assertion warnings
+      * 308559 : gst_value_deserialize to a gint64 does not work
+      * 308647 : [filesink] not handling errors properly?
+      * 308766 : gst_element_factory_create() may invalidate pad templates...
+      * 309125 : [patch] memleak in gst/gstvalues.c
+
+Download
+
+You can find source releases of gstreamer in the download directory:
+http://gstreamer.freedesktop.org/src/gstreamer/
+
+GStreamer Homepage
+
+More details can be found on the project's website:
+http://gstreamer.freedesktop.org/
+
+Support and Bugs
+
+We use GNOME's bugzilla for bug reports and feature requests:
+http://bugzilla.gnome.org/enter_bug.cgi?product=GStreamer
+
+Developers
+
+CVS is hosted on cvs.freedesktop.org.
+All code is in CVS and can be checked out from there.
+Interested developers of the core library, plug-ins, and applications should
+subscribe to the gstreamer-devel list. If there is sufficient interest we
+will create more lists as necessary.
+
+        
+Applications
+
+Applications already ported to use GStreamer 0.8.x include the GNOME
+desktop components like gnome-media and nautilus-media, as well as other
+GNOME applications including sound-juicer, totem and RhythmBox.
+
+  
+Contributors to this release
+    
+      * Akos Maroy
+      * Andreas Schwab
+      * Antoine Tremblay
+      * Benjamin Otte
+      * David Schleef
+      * Jan Schmidt
+      * Luca Ognibene
+      * Ronald Bultje
+      * Stefan Kost
+      * Thomas Vander Stichele
+      * Tim-Philipp Müller
+      * Torsten Schoenfeld
+ 

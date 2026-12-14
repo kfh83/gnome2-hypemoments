@@ -1,0 +1,230 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>switchapi</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="GOK - Gnome Onscreen Keyboard">
+<link rel="up" href="ch01.html" title="GOK Internal API">
+<link rel="prev" href="gok-support.html" title="support">
+<link rel="next" href="gok-word-complete.html" title="word-complete">
+<meta name="generator" content="GTK-Doc V1.6 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="GOK Internal API">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" id="top" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2">
+<tr valign="middle">
+<td><a accesskey="p" href="gok-support.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">GOK - Gnome Onscreen Keyboard</th>
+<td><a accesskey="n" href="gok-word-complete.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr>
+<tr><td colspan="5" class="shortcuts"><nobr><a href="#top_of_page" class="shortcut">Top</a>
+                  &#160;|&#160;
+                  <a href="#desc" class="shortcut">Description</a></nobr></td></tr>
+</table>
+<div class="refentry" lang="en">
+<a name="gok-switchapi"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle"><a name="top_of_page"></a>switchapi</span></h2>
+<p>switchapi &#8212; </p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<a name="synopsis"></a><h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+gint        <a href="gok-switchapi.html#initSwitchApi">initSwitchApi</a>                   ();
+gint        <a href="gok-switchapi.html#closeSwitchApi">closeSwitchApi</a>                  ();
+gint        <a href="gok-switchapi.html#registerSwitchDownListener">registerSwitchDownListener</a>      (gint switch_num,
+                                             void *callback);
+gint        <a href="gok-switchapi.html#registerSwitchUpListener">registerSwitchUpListener</a>        (gint switch_num,
+                                             void *callback);
+gint        <a href="gok-switchapi.html#deregisterSwitchDownListener">deregisterSwitchDownListener</a>    (gint switch_num);
+gint        <a href="gok-switchapi.html#deregisterSwitchUpListener">deregisterSwitchUpListener</a>      (gint switch_num);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="desc"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="details"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2646895"></a><h3>
+<a name="initSwitchApi"></a>initSwitchApi ()</h3>
+<a class="indexterm" name="id2646906"></a><pre class="programlisting">gint        initSwitchApi                   ();</pre>
+<p>
+Initializes the swithc API. This must be called before using the switches.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> The number of switches that the device can possibly use. Returns -1  
+if the switch API can't be initialized (so don't use it). 
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2646948"></a><h3>
+<a name="closeSwitchApi"></a>closeSwitchApi ()</h3>
+<a class="indexterm" name="id2646961"></a><pre class="programlisting">gint        closeSwitchApi                  ();</pre>
+<p>
+Closes the switch API. This must be called at the end of the program.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> Always zero. 
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2647002"></a><h3>
+<a name="registerSwitchDownListener"></a>registerSwitchDownListener ()</h3>
+<a class="indexterm" name="id2647015"></a><pre class="programlisting">gint        registerSwitchDownListener      (gint switch_num,
+                                             void *callback);</pre>
+<p>
+Registers a switch down listener.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>switch_num</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>callback</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> Always zero. 
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2647097"></a><h3>
+<a name="registerSwitchUpListener"></a>registerSwitchUpListener ()</h3>
+<a class="indexterm" name="id2647110"></a><pre class="programlisting">gint        registerSwitchUpListener        (gint switch_num,
+                                             void *callback);</pre>
+<p>
+Registers a switch up listener.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>switch_num</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>callback</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> Always zero. 
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2647192"></a><h3>
+<a name="deregisterSwitchDownListener"></a>deregisterSwitchDownListener ()</h3>
+<a class="indexterm" name="id2647205"></a><pre class="programlisting">gint        deregisterSwitchDownListener    (gint switch_num);</pre>
+<p>
+Removes a switch down listener.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>switch_num</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> Always zero. 
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2647266"></a><h3>
+<a name="deregisterSwitchUpListener"></a>deregisterSwitchUpListener ()</h3>
+<a class="indexterm" name="id2647280"></a><pre class="programlisting">gint        deregisterSwitchUpListener      (gint switch_num);</pre>
+<p>
+Removes a switch up listener.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>switch_num</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> Always zero. 
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+</body>
+</html>

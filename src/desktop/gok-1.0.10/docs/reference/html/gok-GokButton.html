@@ -1,0 +1,262 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>GokButton</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="GOK - Gnome Onscreen Keyboard">
+<link rel="up" href="ch01.html" title="GOK Internal API">
+<link rel="prev" href="gok-gok-branchback-stack.html" title="gok-branchback-stack">
+<link rel="next" href="gok-gok-chunker.html" title="gok-chunker">
+<meta name="generator" content="GTK-Doc V1.6 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="GOK Internal API">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" id="top" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2">
+<tr valign="middle">
+<td><a accesskey="p" href="gok-gok-branchback-stack.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">GOK - Gnome Onscreen Keyboard</th>
+<td><a accesskey="n" href="gok-gok-chunker.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr>
+<tr><td colspan="5" class="shortcuts"><nobr><a href="#top_of_page" class="shortcut">Top</a>
+                  &#160;|&#160;
+                  <a href="#desc" class="shortcut">Description</a></nobr></td></tr>
+</table>
+<div class="refentry" lang="en">
+<a name="gok-GokButton"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle"><a name="top_of_page"></a>GokButton</span></h2>
+<p>GokButton &#8212; </p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<a name="synopsis"></a><h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+#define     <a href="gok-GokButton.html#GOK-TYPE-BUTTON:CAPS">GOK_TYPE_BUTTON</a>
+#define     <a href="gok-GokButton.html#GOK-BUTTON-CLASS:CAPS">GOK_BUTTON_CLASS</a>                (klass)
+GtkType     <a href="gok-GokButton.html#gok-button-get-type">gok_button_get_type</a>             (void);
+GtkWidget*  <a href="gok-GokButton.html#gok-button-new-with-label">gok_button_new_with_label</a>       (const gchar *pText,
+                                             GokImagePlacementPolicy align);
+gint        <a href="gok-GokButton.html#gok-button-enter-notify">gok_button_enter_notify</a>         (GtkWidget *widget,
+                                             GdkEventCrossing *event);
+gint        <a href="gok-GokButton.html#gok-button-leave-notify">gok_button_leave_notify</a>         (GtkWidget *widget,
+                                             GdkEventCrossing *event);
+void        <a href="gok-GokButton.html#gok-button-state-changed">gok_button_state_changed</a>        (GtkWidget *widget,
+                                             GtkStateType state,
+                                             gpointer user_data);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="desc"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="details"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2562178"></a><h3>
+<a name="GOK-TYPE-BUTTON:CAPS"></a>GOK_TYPE_BUTTON</h3>
+<a class="indexterm" name="id2562190"></a><pre class="programlisting">#define GOK_TYPE_BUTTON                  (gok_button_get_type ())
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2562206"></a><h3>
+<a name="GOK-BUTTON-CLASS:CAPS"></a>GOK_BUTTON_CLASS()</h3>
+<a class="indexterm" name="id2562219"></a><pre class="programlisting">#define GOK_BUTTON_CLASS(klass)  G_TYPE_CHECK_CLASS_CAST (klass, GOK_TYPE_BUTTON, GokButtonClass)
+</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>klass</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2562253"></a><h3>
+<a name="gok-button-get-type"></a>gok_button_get_type ()</h3>
+<a class="indexterm" name="id2562265"></a><pre class="programlisting">GtkType     gok_button_get_type             (void);</pre>
+<p>
+</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the gok button type
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2562304"></a><h3>
+<a name="gok-button-new-with-label"></a>gok_button_new_with_label ()</h3>
+<a class="indexterm" name="id2562318"></a><pre class="programlisting">GtkWidget*  gok_button_new_with_label       (const gchar *pText,
+                                             GokImagePlacementPolicy align);</pre>
+<p>
+Creates a new GOK button with a label.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>pText</code></em>&#160;:</span></td>
+<td> Text string for the button's label.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>align</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> A pointer to the new button, NULL if it could not be created.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2562402"></a><h3>
+<a name="gok-button-enter-notify"></a>gok_button_enter_notify ()</h3>
+<a class="indexterm" name="id2562414"></a><pre class="programlisting">gint        gok_button_enter_notify         (GtkWidget *widget,
+                                             GdkEventCrossing *event);</pre>
+<p>
+This handler is called whenever a widget on the keyboard is entered.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>widget</code></em>&#160;:</span></td>
+<td> Pointer to the widget that has just been entered.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>event</code></em>&#160;:</span></td>
+<td> Not sure?
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> TRUE if the given widget is associated with a GOK key, FALSE if
+the given button is not associated with a GOK key.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2562500"></a><h3>
+<a name="gok-button-leave-notify"></a>gok_button_leave_notify ()</h3>
+<a class="indexterm" name="id2562513"></a><pre class="programlisting">gint        gok_button_leave_notify         (GtkWidget *widget,
+                                             GdkEventCrossing *event);</pre>
+<p>
+This handler is called whenever a widget on the keyboard has been left.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>widget</code></em>&#160;:</span></td>
+<td> Pointer to the widget that has just been left.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>event</code></em>&#160;:</span></td>
+<td> Not sure?
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> TRUE if the given widget is associated with a GOK key, FALSE if
+the given button is not associated with a GOK key.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2562599"></a><h3>
+<a name="gok-button-state-changed"></a>gok_button_state_changed ()</h3>
+<a class="indexterm" name="id2562612"></a><pre class="programlisting">void        gok_button_state_changed        (GtkWidget *widget,
+                                             GtkStateType state,
+                                             gpointer user_data);</pre>
+<p>
+This is called each time the button state is changed. We handle this call
+and make sure the button is set to the state we want.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>widget</code></em>&#160;:</span></td>
+<td> The button that has just changed state.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>state</code></em>&#160;:</span></td>
+<td> State requested (not necessarily the state we set it).
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user_data</code></em>&#160;:</span></td>
+<td> Any user data associated with the widget (ignored by us).
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>gok-page-keysizespace</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="GOK - Gnome Onscreen Keyboard">
+<link rel="up" href="ch01.html" title="GOK Internal API">
+<link rel="prev" href="gok-gok-page-feedbacks.html" title="gok-page-feedbacks">
+<link rel="next" href="gok-gok-page-wordcomplete.html" title="gok-page-wordcomplete">
+<meta name="generator" content="GTK-Doc V1.6 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="GOK Internal API">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" id="top" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2">
+<tr valign="middle">
+<td><a accesskey="p" href="gok-gok-page-feedbacks.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">GOK - Gnome Onscreen Keyboard</th>
+<td><a accesskey="n" href="gok-gok-page-wordcomplete.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr>
+<tr><td colspan="5" class="shortcuts"><nobr><a href="#top_of_page" class="shortcut">Top</a>
+                  &#160;|&#160;
+                  <a href="#desc" class="shortcut">Description</a></nobr></td></tr>
+</table>
+<div class="refentry" lang="en">
+<a name="gok-gok-page-keysizespace"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle"><a name="top_of_page"></a>gok-page-keysizespace</span></h2>
+<p>gok-page-keysizespace &#8212; </p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<a name="synopsis"></a><h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+gboolean    <a href="gok-gok-page-keysizespace.html#gok-settings-page-keysizespace-initialize">gok_settings_page_keysizespace_initialize</a>
+                                            (GladeXML *xml);
+void        <a href="gok-gok-page-keysizespace.html#gok-settings-page-keysizespace-refresh">gok_settings_page_keysizespace_refresh</a>
+                                            (void);
+gboolean    <a href="gok-gok-page-keysizespace.html#gok-settings-page-keysizespace-ok">gok_settings_page_keysizespace_ok</a>
+                                            (void);
+gboolean    <a href="gok-gok-page-keysizespace.html#gok-settings-page-keysizespace-revert">gok_settings_page_keysizespace_revert</a>
+                                            (void);
+void        <a href="gok-gok-page-keysizespace.html#gok-settings-page-keysizespace-backup">gok_settings_page_keysizespace_backup</a>
+                                            (void);
+void        <a href="gok-gok-page-keysizespace.html#gok-settings-page-keysizespace-display-keysizespacing">gok_settings_page_keysizespace_display_keysizespacing</a>
+                                            (gint KeyWidth,
+                                             gint KeyHeight,
+                                             gint Space);
+void        <a href="gok-gok-page-keysizespace.html#gok-settings-page-keysizespace-set-label-name">gok_settings_page_keysizespace_set_label_name</a>
+                                            (GtkWidget *pWidget);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="desc"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="details"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2618904"></a><h3>
+<a name="gok-settings-page-keysizespace-initialize"></a>gok_settings_page_keysizespace_initialize ()</h3>
+<a class="indexterm" name="id2618918"></a><pre class="programlisting">gboolean    gok_settings_page_keysizespace_initialize
+                                            (GladeXML *xml);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>xml</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2618974"></a><h3>
+<a name="gok-settings-page-keysizespace-refresh"></a>gok_settings_page_keysizespace_refresh ()</h3>
+<a class="indexterm" name="id2618988"></a><pre class="programlisting">void        gok_settings_page_keysizespace_refresh
+                                            (void);</pre>
+<p>
+Refreshes the key size and key spacing controls on the key size/spacing page 
+from the gok_data.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2619015"></a><h3>
+<a name="gok-settings-page-keysizespace-ok"></a>gok_settings_page_keysizespace_ok ()</h3>
+<a class="indexterm" name="id2619029"></a><pre class="programlisting">gboolean    gok_settings_page_keysizespace_ok
+                                            (void);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2619065"></a><h3>
+<a name="gok-settings-page-keysizespace-revert"></a>gok_settings_page_keysizespace_revert ()</h3>
+<a class="indexterm" name="id2619079"></a><pre class="programlisting">gboolean    gok_settings_page_keysizespace_revert
+                                            (void);</pre>
+<p>
+Revert to the backup settings for this page and store them in the gok_data.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> TRUE if any of the settings have changed, FALSE 
+if they are all still the same.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2619122"></a><h3>
+<a name="gok-settings-page-keysizespace-backup"></a>gok_settings_page_keysizespace_backup ()</h3>
+<a class="indexterm" name="id2619137"></a><pre class="programlisting">void        gok_settings_page_keysizespace_backup
+                                            (void);</pre>
+<p>
+Copies all the member settings to backup.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2619163"></a><h3>
+<a name="gok-settings-page-keysizespace-display-keysizespacing"></a>gok_settings_page_keysizespace_display_keysizespacing ()</h3>
+<a class="indexterm" name="id2619178"></a><pre class="programlisting">void        gok_settings_page_keysizespace_display_keysizespacing
+                                            (gint KeyWidth,
+                                             gint KeyHeight,
+                                             gint Space);</pre>
+<p>
+Displays the example key size and key spacing.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>KeyWidth</code></em>&#160;:</span></td>
+<td> Width of the example keys.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>KeyHeight</code></em>&#160;:</span></td>
+<td> Height of the example keys.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>Space</code></em>&#160;:</span></td>
+<td> Spacing between the example keys.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2619274"></a><h3>
+<a name="gok-settings-page-keysizespace-set-label-name"></a>gok_settings_page_keysizespace_set_label_name ()</h3>
+<a class="indexterm" name="id2619288"></a><pre class="programlisting">void        gok_settings_page_keysizespace_set_label_name
+                                            (GtkWidget *pWidget);</pre>
+<p>
+Helper function that sets the 'name' of the button label.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>pWidget</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+</div>
+</div>
+</body>
+</html>

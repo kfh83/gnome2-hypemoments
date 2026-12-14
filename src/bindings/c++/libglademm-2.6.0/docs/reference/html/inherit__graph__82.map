@@ -1,9 +1,0 @@
-base referer
-rect gtkmm_doxygen_tags$classGtk_1_1Menu__Helpers_1_1Element.html 17,151 193,174
-rect gtkmm_doxygen_tags$classGtk_1_1Menu__Helpers_1_1CheckMenuElem.html 241,7 468,31
-rect gtkmm_doxygen_tags$classGtk_1_1Menu__Helpers_1_1ImageMenuElem.html 243,55 466,79
-rect gtkmm_doxygen_tags$classGtk_1_1Menu__Helpers_1_1MenuElem.html 260,103 449,127
-rect gtkmm_doxygen_tags$classGtk_1_1Menu__Helpers_1_1RadioMenuElem.html 244,151 465,174
-rect gtkmm_doxygen_tags$classGtk_1_1Menu__Helpers_1_1SeparatorElem.html 248,198 461,222
-rect gtkmm_doxygen_tags$classGtk_1_1Menu__Helpers_1_1StockMenuElem.html 243,246 466,270
-rect gtkmm_doxygen_tags$classGtk_1_1Menu__Helpers_1_1TearoffMenuElem.html 241,294 468,318

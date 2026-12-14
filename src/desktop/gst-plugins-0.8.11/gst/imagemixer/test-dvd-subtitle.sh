@@ -1,0 +1,1 @@
+gst-launch-0.8 dvdreadsrc ! dvddemux name=d .video_00 ! mpeg2dec ! videoscale ! queue max-size-buffers=0 max-size-bytes=100000000 max-size-time=0 ! { imagemixer name=i ! ffmpegcolorspace ! ximagesink } d.subtitle_1 ! dvdsubdec ! queue ! i.subpicture_sink_%d --gst-debug=imagemixer:5 --gst-debug-no-color

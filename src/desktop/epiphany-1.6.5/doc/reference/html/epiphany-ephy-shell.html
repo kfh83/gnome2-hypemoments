@@ -1,0 +1,588 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>ephy-shell</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Epiphany Reference Manual">
+<link rel="up" href="ch02.html" title="Incomplete">
+<link rel="prev" href="epiphany-ephy-session.html" title="ephy-session">
+<meta name="generator" content="GTK-Doc V1.4 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Epiphany">
+<link rel="chapter" href="ch02.html" title="Incomplete">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="epiphany-ephy-session.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch02.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Epiphany Reference Manual</th>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="epiphany-ephy-shell"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">ephy-shell</span></h2>
+<p>ephy-shell &#8212; </p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+extern      EphyShell *<a href="epiphany-ephy-shell.html#ephy-shell">ephy_shell</a>;
+#define     <a href="epiphany-ephy-shell.html#EPHY-SHELL-ERROR:CAPS">EPHY_SHELL_ERROR</a>
+enum        <a href="epiphany-ephy-shell.html#EphyShellError">EphyShellError</a>;
+enum        <a href="epiphany-ephy-shell.html#EphyShellStartupFlags">EphyShellStartupFlags</a>;
+enum        <a href="epiphany-ephy-shell.html#EphyNewTabFlags">EphyNewTabFlags</a>;
+GQuark      <a href="epiphany-ephy-shell.html#ephy-shell-error-quark">ephy_shell_error_quark</a>          (void);
+EphyShell*  <a href="epiphany-ephy-shell.html#ephy-shell-new">ephy_shell_new</a>                  (void);
+gboolean    <a href="epiphany-ephy-shell.html#ephy-shell-startup">ephy_shell_startup</a>              (EphyShell *shell,
+                                             <a href="epiphany-ephy-shell.html#EphyShellStartupFlags">EphyShellStartupFlags</a> flags,
+                                             guint32 user_time,
+                                             const char **args,
+                                             const char *string_arg,
+                                             GError **error);
+<a href="EphyTab.html" title="EphyTab">EphyTab</a>*    <a href="epiphany-ephy-shell.html#ephy-shell-new-tab">ephy_shell_new_tab</a>              (EphyShell *shell,
+                                             <a href="EphyWindow.html" title="EphyWindow">EphyWindow</a> *parent_window,
+                                             <a href="EphyTab.html" title="EphyTab">EphyTab</a> *previous_tab,
+                                             const char *url,
+                                             <a href="epiphany-ephy-shell.html#EphyNewTabFlags">EphyNewTabFlags</a> flags);
+GObject*    <a href="epiphany-ephy-shell.html#ephy-shell-get-session">ephy_shell_get_session</a>          (EphyShell *shell);
+EphyBookmarks* <a href="epiphany-ephy-shell.html#ephy-shell-get-bookmarks">ephy_shell_get_bookmarks</a>     (EphyShell *shell);
+GObject*    <a href="epiphany-ephy-shell.html#ephy-shell-get-toolbars-model">ephy_shell_get_toolbars_model</a>   (EphyShell *shell,
+                                             gboolean fullscreen);
+GObject*    <a href="epiphany-ephy-shell.html#ephy-shell-get-extensions-manager">ephy_shell_get_extensions_manager</a>
+                                            (EphyShell *shell);
+GtkWidget*  <a href="epiphany-ephy-shell.html#ephy-shell-get-bookmarks-editor">ephy_shell_get_bookmarks_editor</a> (EphyShell *shell);
+GtkWidget*  <a href="epiphany-ephy-shell.html#ephy-shell-get-history-window">ephy_shell_get_history_window</a>   (EphyShell *shell);
+GObject*    <a href="epiphany-ephy-shell.html#ephy-shell-get-pdm-dialog">ephy_shell_get_pdm_dialog</a>       (EphyShell *shell);
+GObject*    <a href="epiphany-ephy-shell.html#ephy-shell-get-prefs-dialog">ephy_shell_get_prefs_dialog</a>     (EphyShell *shell);
+GObject*    <a href="epiphany-ephy-shell.html#ephy-shell-get-print-setup-dialog">ephy_shell_get_print_setup_dialog</a>
+                                            (EphyShell *shell);
+
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2578356"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2578368"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2578374"></a><h3>
+<a name="ephy-shell"></a>ephy_shell</h3>
+<a class="indexterm" name="id2578384"></a><pre class="programlisting">extern EphyShell *ephy_shell;
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578399"></a><h3>
+<a name="EPHY-SHELL-ERROR:CAPS"></a>EPHY_SHELL_ERROR</h3>
+<a class="indexterm" name="id2578408"></a><pre class="programlisting">#define EPHY_SHELL_ERROR ephy_shell_error_quark ()
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578425"></a><h3>
+<a name="EphyShellError"></a>enum EphyShellError</h3>
+<a class="indexterm" name="id2578435"></a><pre class="programlisting">typedef enum
+{
+	EPHY_SHELL_ERROR_MISSING_SERVER,
+	EPHY_SHELL_ERROR_OBJECT_REG_FAILED,
+	EPHY_SHELL_ERROR_FACTORY_REG_FAILED
+} EphyShellError;
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578453"></a><h3>
+<a name="EphyShellStartupFlags"></a>enum EphyShellStartupFlags</h3>
+<a class="indexterm" name="id2578462"></a><pre class="programlisting">typedef enum
+{
+	EPHY_SHELL_STARTUP_TABS			= 1 &lt;&lt; 0,
+	EPHY_SHELL_STARTUP_EXISTING_WINDOW	= 1 &lt;&lt; 2,
+	EPHY_SHELL_STARTUP_FULLSCREEN		= 1 &lt;&lt; 3,
+	EPHY_SHELL_STARTUP_BOOKMARKS_EDITOR	= 1 &lt;&lt; 4,
+	EPHY_SHELL_STARTUP_SESSION		= 1 &lt;&lt; 5,
+	EPHY_SHELL_STARTUP_IMPORT_BOOKMARKS	= 1 &lt;&lt; 6,
+	EPHY_SHELL_STARTUP_ADD_BOOKMARK		= 1 &lt;&lt; 7
+} EphyShellStartupFlags;
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2576159"></a><h3>
+<a name="EphyNewTabFlags"></a>enum EphyNewTabFlags</h3>
+<a class="indexterm" name="id2576169"></a><pre class="programlisting">typedef enum
+{
+	/* Page types */
+	EPHY_NEW_TAB_HOME_PAGE		= 1 &lt;&lt; 0,
+	EPHY_NEW_TAB_NEW_PAGE		= 1 &lt;&lt; 1,
+	EPHY_NEW_TAB_OPEN_PAGE		= 1 &lt;&lt; 2,
+
+	/* Page mode */
+	EPHY_NEW_TAB_FULLSCREEN_MODE	= 1 &lt;&lt; 4,
+	EPHY_NEW_TAB_DONT_SHOW_WINDOW	= 1 &lt;&lt; 5,
+
+	/* Tabs */
+	EPHY_NEW_TAB_APPEND_LAST	= 1 &lt;&lt; 7,
+	EPHY_NEW_TAB_APPEND_AFTER	= 1 &lt;&lt; 8,
+	EPHY_NEW_TAB_JUMP		= 1 &lt;&lt; 9,
+	EPHY_NEW_TAB_IN_NEW_WINDOW	= 1 &lt;&lt; 10,
+	EPHY_NEW_TAB_IN_EXISTING_WINDOW	= 1 &lt;&lt; 11,
+} EphyNewTabFlags;
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2576192"></a><h3>
+<a name="ephy-shell-error-quark"></a>ephy_shell_error_quark ()</h3>
+<a class="indexterm" name="id2576200"></a><pre class="programlisting">GQuark      ephy_shell_error_quark          (void);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2576236"></a><h3>
+<a name="ephy-shell-new"></a>ephy_shell_new ()</h3>
+<a class="indexterm" name="id2576247"></a><pre class="programlisting">EphyShell*  ephy_shell_new                  (void);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2576282"></a><h3>
+<a name="ephy-shell-startup"></a>ephy_shell_startup ()</h3>
+<a class="indexterm" name="id2576292"></a><pre class="programlisting">gboolean    ephy_shell_startup              (EphyShell *shell,
+                                             <a href="epiphany-ephy-shell.html#EphyShellStartupFlags">EphyShellStartupFlags</a> flags,
+                                             guint32 user_time,
+                                             const char **args,
+                                             const char *string_arg,
+                                             GError **error);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>shell</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>flags</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user_time</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>args</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>string_arg</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>error</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2576453"></a><h3>
+<a name="ephy-shell-new-tab"></a>ephy_shell_new_tab ()</h3>
+<a class="indexterm" name="id2576463"></a><pre class="programlisting"><a href="EphyTab.html" title="EphyTab">EphyTab</a>*    ephy_shell_new_tab              (EphyShell *shell,
+                                             <a href="EphyWindow.html" title="EphyWindow">EphyWindow</a> *parent_window,
+                                             <a href="EphyTab.html" title="EphyTab">EphyTab</a> *previous_tab,
+                                             const char *url,
+                                             <a href="epiphany-ephy-shell.html#EphyNewTabFlags">EphyNewTabFlags</a> flags);</pre>
+<p>
+Create a new tab and the parent window when necessary.
+Use this function to open urls in new window/tabs.
+</p>
+<p>
+ReturnValue: the created <a href="EphyTab.html" title="EphyTab"><span class="type">EphyTab</span></a></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>shell</code></em>&#160;:</span></td>
+<td> a <span class="type">EphyShell</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>parent_window</code></em>&#160;:</span></td>
+<td> the target <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a> or <code class="literal">NULL</code>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>previous_tab</code></em>&#160;:</span></td>
+<td> the referrer tab or <code class="literal">NULL</code>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>url</code></em>&#160;:</span></td>
+<td> an url to load or <code class="literal">NULL</code>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>flags</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579607"></a><h3>
+<a name="ephy-shell-get-session"></a>ephy_shell_get_session ()</h3>
+<a class="indexterm" name="id2579616"></a><pre class="programlisting">GObject*    ephy_shell_get_session          (EphyShell *shell);</pre>
+<p>
+Returns current session.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>shell</code></em>&#160;:</span></td>
+<td> the <span class="type">EphyShell</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the current session.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579674"></a><h3>
+<a name="ephy-shell-get-bookmarks"></a>ephy_shell_get_bookmarks ()</h3>
+<a class="indexterm" name="id2579683"></a><pre class="programlisting">EphyBookmarks* ephy_shell_get_bookmarks     (EphyShell *shell);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>shell</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579739"></a><h3>
+<a name="ephy-shell-get-toolbars-model"></a>ephy_shell_get_toolbars_model ()</h3>
+<a class="indexterm" name="id2579750"></a><pre class="programlisting">GObject*    ephy_shell_get_toolbars_model   (EphyShell *shell,
+                                             gboolean fullscreen);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>shell</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>fullscreen</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579828"></a><h3>
+<a name="ephy-shell-get-extensions-manager"></a>ephy_shell_get_extensions_manager ()</h3>
+<a class="indexterm" name="id2579839"></a><pre class="programlisting">GObject*    ephy_shell_get_extensions_manager
+                                            (EphyShell *shell);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>shell</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579896"></a><h3>
+<a name="ephy-shell-get-bookmarks-editor"></a>ephy_shell_get_bookmarks_editor ()</h3>
+<a class="indexterm" name="id2579907"></a><pre class="programlisting">GtkWidget*  ephy_shell_get_bookmarks_editor (EphyShell *shell);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>shell</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579964"></a><h3>
+<a name="ephy-shell-get-history-window"></a>ephy_shell_get_history_window ()</h3>
+<a class="indexterm" name="id2579975"></a><pre class="programlisting">GtkWidget*  ephy_shell_get_history_window   (EphyShell *shell);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>shell</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2580032"></a><h3>
+<a name="ephy-shell-get-pdm-dialog"></a>ephy_shell_get_pdm_dialog ()</h3>
+<a class="indexterm" name="id2580041"></a><pre class="programlisting">GObject*    ephy_shell_get_pdm_dialog       (EphyShell *shell);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>shell</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2580098"></a><h3>
+<a name="ephy-shell-get-prefs-dialog"></a>ephy_shell_get_prefs_dialog ()</h3>
+<a class="indexterm" name="id2580107"></a><pre class="programlisting">GObject*    ephy_shell_get_prefs_dialog     (EphyShell *shell);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>shell</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2580163"></a><h3>
+<a name="ephy-shell-get-print-setup-dialog"></a>ephy_shell_get_print_setup_dialog ()</h3>
+<a class="indexterm" name="id2580175"></a><pre class="programlisting">GObject*    ephy_shell_get_print_setup_dialog
+                                            (EphyShell *shell);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>shell</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="epiphany-ephy-session.html"><b>&lt;&lt;&#160;ephy-session</b></a></td>
+<td align="right"></td>
+</tr></table>
+</body>
+</html>

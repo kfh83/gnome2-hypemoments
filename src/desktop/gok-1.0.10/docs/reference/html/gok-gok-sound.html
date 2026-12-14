@@ -1,0 +1,102 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>gok-sound</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="GOK - Gnome Onscreen Keyboard">
+<link rel="up" href="ch01.html" title="GOK Internal API">
+<link rel="prev" href="gok-gok-settings-dialog.html" title="gok-settings-dialog">
+<link rel="next" href="gok-gok-spy-priv.html" title="gok-spy-priv">
+<meta name="generator" content="GTK-Doc V1.6 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="GOK Internal API">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" id="top" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2">
+<tr valign="middle">
+<td><a accesskey="p" href="gok-gok-settings-dialog.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">GOK - Gnome Onscreen Keyboard</th>
+<td><a accesskey="n" href="gok-gok-spy-priv.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr>
+<tr><td colspan="5" class="shortcuts"><nobr><a href="#top_of_page" class="shortcut">Top</a>
+                  &#160;|&#160;
+                  <a href="#desc" class="shortcut">Description</a></nobr></td></tr>
+</table>
+<div class="refentry" lang="en">
+<a name="gok-gok-sound"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle"><a name="top_of_page"></a>gok-sound</span></h2>
+<p>gok-sound &#8212; </p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<a name="synopsis"></a><h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+void        <a href="gok-gok-sound.html#gok-sound-initialize">gok_sound_initialize</a>            ();
+void        <a href="gok-gok-sound.html#gok-sound-shutdown">gok_sound_shutdown</a>              ();
+void        <a href="gok-gok-sound.html#gok-sound-play">gok_sound_play</a>                  (gchar *soundfile);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="desc"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="details"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2636413"></a><h3>
+<a name="gok-sound-initialize"></a>gok_sound_initialize ()</h3>
+<a class="indexterm" name="id2636425"></a><pre class="programlisting">void        gok_sound_initialize            ();</pre>
+<p>
+Initialises gok-sound.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2636449"></a><h3>
+<a name="gok-sound-shutdown"></a>gok_sound_shutdown ()</h3>
+<a class="indexterm" name="id2636463"></a><pre class="programlisting">void        gok_sound_shutdown              ();</pre>
+<p>
+Shuts down gok-sound and frees any loaded sounds.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2636488"></a><h3>
+<a name="gok-sound-play"></a>gok_sound_play ()</h3>
+<a class="indexterm" name="id2636501"></a><pre class="programlisting">void        gok_sound_play                  (gchar *soundfile);</pre>
+<p>
+Plays the sound file <em class="parameter"><code>soundfile</code></em>. The <em class="parameter"><code>soundfile</code></em> is stored in a cache
+the first time that it is played and from then on the sound is played
+from the cache.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>soundfile</code></em>&#160;:</span></td>
+<td> The sound file to play.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+</div>
+</div>
+</body>
+</html>

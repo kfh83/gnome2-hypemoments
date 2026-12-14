@@ -1,0 +1,305 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>command-edge</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="GOK - Gnome Onscreen Keyboard">
+<link rel="up" href="ch01.html" title="GOK Internal API">
+<link rel="prev" href="gok-command-edge-data.html" title="command-edge-data">
+<link rel="next" href="gok-command-graph.html" title="command-graph">
+<meta name="generator" content="GTK-Doc V1.6 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="GOK Internal API">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" id="top" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2">
+<tr valign="middle">
+<td><a accesskey="p" href="gok-command-edge-data.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">GOK - Gnome Onscreen Keyboard</th>
+<td><a accesskey="n" href="gok-command-graph.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr>
+<tr><td colspan="5" class="shortcuts"><nobr><a href="#top_of_page" class="shortcut">Top</a>
+                  &#160;|&#160;
+                  <a href="#desc" class="shortcut">Description</a></nobr></td></tr>
+</table>
+<div class="refentry" lang="en">
+<a name="gok-command-edge"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle"><a name="top_of_page"></a>command-edge</span></h2>
+<p>command-edge &#8212; </p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<a name="synopsis"></a><h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+const <a href="gok-arraylist.html#Boolean">Boolean</a> <a href="gok-command-edge.html#command-edge-equals">command_edge_equals</a>           (const <a href="gok-arraylist.html#Object">Object</a> edge_1,
+                                             const <a href="gok-arraylist.html#Object">Object</a> edge_2);
+void        <a href="gok-command-edge.html#command-edge-free">command_edge_free</a>               (const Command_Edge edge);
+Command_Edge <a href="gok-command-edge.html#command-edge-create">command_edge_create</a>            (const Command_Vertex next_vertex,
+                                             const Command_Edge_Data edge_data);
+void        <a href="gok-command-edge.html#command-edge-set-edge-data">command_edge_set_edge_data</a>      (const Command_Edge edge,
+                                             const Command_Edge_Data edge_data);
+const Command_Edge_Data <a href="gok-command-edge.html#command-edge-get-edge-data">command_edge_get_edge_data</a>
+                                            (const Command_Edge edge);
+const Command_Vertex <a href="gok-command-edge.html#command-edge-get-next-vertex">command_edge_get_next_vertex</a>
+                                            (const Command_Edge edge);
+void        <a href="gok-command-edge.html#command-edge-dump-text">command_edge_dump_text</a>          (const Command_Edge edge,
+                                             FILE *stream);
+void        <a href="gok-command-edge.html#command-edge-dump-binary">command_edge_dump_binary</a>        (const Command_Edge edge,
+                                             FILE *stream);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="desc"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="details"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2545851"></a><h3>
+<a name="command-edge-equals"></a>command_edge_equals ()</h3>
+<a class="indexterm" name="id2545863"></a><pre class="programlisting">const <a href="gok-arraylist.html#Boolean">Boolean</a> command_edge_equals           (const <a href="gok-arraylist.html#Object">Object</a> edge_1,
+                                             const <a href="gok-arraylist.html#Object">Object</a> edge_2);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>edge_1</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>edge_2</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2545941"></a><h3>
+<a name="command-edge-free"></a>command_edge_free ()</h3>
+<a class="indexterm" name="id2545954"></a><pre class="programlisting">void        command_edge_free               (const Command_Edge edge);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>edge</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2546000"></a><h3>
+<a name="command-edge-create"></a>command_edge_create ()</h3>
+<a class="indexterm" name="id2546013"></a><pre class="programlisting">Command_Edge command_edge_create            (const Command_Vertex next_vertex,
+                                             const Command_Edge_Data edge_data);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>next_vertex</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>edge_data</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2546091"></a><h3>
+<a name="command-edge-set-edge-data"></a>command_edge_set_edge_data ()</h3>
+<a class="indexterm" name="id2546105"></a><pre class="programlisting">void        command_edge_set_edge_data      (const Command_Edge edge,
+                                             const Command_Edge_Data edge_data);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>edge</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>edge_data</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2546173"></a><h3>
+<a name="command-edge-get-edge-data"></a>command_edge_get_edge_data ()</h3>
+<a class="indexterm" name="id2546186"></a><pre class="programlisting">const Command_Edge_Data command_edge_get_edge_data
+                                            (const Command_Edge edge);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>edge</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2546245"></a><h3>
+<a name="command-edge-get-next-vertex"></a>command_edge_get_next_vertex ()</h3>
+<a class="indexterm" name="id2546259"></a><pre class="programlisting">const Command_Vertex command_edge_get_next_vertex
+                                            (const Command_Edge edge);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>edge</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2546318"></a><h3>
+<a name="command-edge-dump-text"></a>command_edge_dump_text ()</h3>
+<a class="indexterm" name="id2546330"></a><pre class="programlisting">void        command_edge_dump_text          (const Command_Edge edge,
+                                             FILE *stream);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>edge</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>stream</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2546398"></a><h3>
+<a name="command-edge-dump-binary"></a>command_edge_dump_binary ()</h3>
+<a class="indexterm" name="id2546411"></a><pre class="programlisting">void        command_edge_dump_binary        (const Command_Edge edge,
+                                             FILE *stream);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>edge</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>stream</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+</body>
+</html>

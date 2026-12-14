@@ -1,0 +1,44 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>GstVersion</title><meta name="generator" content="DocBook XSL Stylesheets V1.68.1"><link rel="start" href="index.html" title="GStreamer 0.8 Core Reference Manual"><link rel="up" href="gstreamer.html" title="GStreamer Core Library"><link rel="prev" href="gstreamer-GstValue.html" title="GstValue"><link rel="next" href="GstXML.html" title="GstXML"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="gstreamer.html" title="GStreamer Core Library"><link rel="chapter" href="gstreamer-support.html" title="GStreamer Core Support"><link rel="chapter" href="gstreamer-compat.html" title="GStreamer Core Compatibility"><link rel="chapter" href="gstreamer-hierarchy.html" title="Object Hierarchy"><link rel="index" href="api-index.html" title="API Index"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="gstreamer-GstValue.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="gstreamer.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">GStreamer 0.8 Core Reference Manual</th><td><a accesskey="n" href="GstXML.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="gstreamer-GstVersion"></a><div class="titlepage"></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">GstVersion</span></h2><p>GstVersion &#8212; GStreamer version macros.</p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+#include &lt;gst/gst.h&gt;
+
+
+#define     <a href="gstreamer-GstVersion.html#GST-VERSION-MAJOR:CAPS">GST_VERSION_MAJOR</a>
+#define     <a href="gstreamer-GstVersion.html#GST-VERSION-MINOR:CAPS">GST_VERSION_MINOR</a>
+#define     <a href="gstreamer-GstVersion.html#GST-VERSION-MICRO:CAPS">GST_VERSION_MICRO</a>
+void        <a href="gstreamer-GstVersion.html#gst-version">gst_version</a>                     (<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a> *major,
+                                             <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a> *minor,
+                                             <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a> *micro);
+</pre></div><div class="refsect1" lang="en"><a name="id2772824"></a><h2>Description</h2><p>
+Use these macros e.g. when defining own plugins.
+The version macros get defined by including "gst/gst.h".
+</p></div><div class="refsect1" lang="en"><a name="id2772836"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2772841"></a><h3><a name="GST-VERSION-MAJOR:CAPS"></a>GST_VERSION_MAJOR</h3><a class="indexterm" name="id2772853"></a><pre class="programlisting">#define GST_VERSION_MAJOR (0)
+</pre><p>
+The major version of GStreamer at compile time
+</p></div><hr><div class="refsect2" lang="en"><a name="id2772869"></a><h3><a name="GST-VERSION-MINOR:CAPS"></a>GST_VERSION_MINOR</h3><a class="indexterm" name="id2772880"></a><pre class="programlisting">#define GST_VERSION_MINOR (8)
+</pre><p>
+The minor version of GStreamer at compile time
+</p></div><hr><div class="refsect2" lang="en"><a name="id2772896"></a><h3><a name="GST-VERSION-MICRO:CAPS"></a>GST_VERSION_MICRO</h3><a class="indexterm" name="id2772907"></a><pre class="programlisting">#define GST_VERSION_MICRO (10)
+</pre><p>
+The micro version of GStreamer at compile time
+</p></div><hr><div class="refsect2" lang="en"><a name="id2772923"></a><h3><a name="gst-version"></a>gst_version ()</h3><a class="indexterm" name="id2772933"></a><pre class="programlisting">void        gst_version                     (<a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a> *major,
+                                             <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a> *minor,
+                                             <a
+href="/usr/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a> *micro);</pre><p>
+Gets the version number of the GStreamer library.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>major</code></em> :</span></td><td> pointer to a guint to store the major version number
+</td></tr><tr><td><span class="term"><em class="parameter"><code>minor</code></em> :</span></td><td> pointer to a guint to store the minor version number
+</td></tr><tr><td><span class="term"><em class="parameter"><code>micro</code></em> :</span></td><td> pointer to a guint to store the micro version number
+</td></tr></tbody></table></div></div></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="gstreamer-GstValue.html"><b>&lt;&lt; GstValue</b></a></td><td align="right"><a accesskey="n" href="GstXML.html"><b>GstXML &gt;&gt;</b></a></td></tr></table></body></html>
