@@ -227,6 +227,9 @@ bonobo_activation_server_by_forking (
         GSource *source;
         GMainContext *context;
         char **newenv = NULL;
+        const char *fd_format = NULL;
+        char *fd_option = NULL;
+        gboolean spawned;
 
 #if defined(__APPLE__) && defined(HAVE_NSGETENVIRON) && defined(HAVE_CRT_EXTERNS_H)
 # include <crt_externs.h>
@@ -322,8 +325,10 @@ bonobo_activation_server_by_forking (
         }
 
         /* Pass the IOR pipe's write end to the child */ 
-        if (fd_arg != 0)
-                cmd[fd_arg] = g_strdup_printf (cmd[fd_arg], iopipes[1]);
+        if (fd_arg != 0) {
+                fd_format = cmd[fd_arg];
+                cmd[fd_arg] = fd_option = g_strdup_printf (fd_format, iopipes[1]);
+        }
 
         ai.iorbuf[0] = '\0';
         ai.done = FALSE;
@@ -331,13 +336,20 @@ bonobo_activation_server_by_forking (
         running_activations = g_slist_prepend (running_activations, &ai);
 
 	/* Spawn */
-        if (!g_spawn_async (NULL, (gchar **) cmd, newenv,
+        spawned = g_spawn_async (NULL, (gchar **) cmd, newenv,
                             G_SPAWN_LEAVE_DESCRIPTORS_OPEN |
                             G_SPAWN_SEARCH_PATH |
                             G_SPAWN_CHILD_INHERITS_STDIN,
                             NULL, NULL,
                             NULL,
-                            &error)) {
+                            &error);
+
+        /* The caller uses the command again the next time. */
+        if (fd_arg != 0)
+                cmd[fd_arg] = fd_format;
+        g_free (fd_option);
+
+        if (!spawned) {
                 Bonobo_GeneralError *errval;
                 gchar *error_message = g_strconcat (_("Couldn't spawn a new process"),
                                                     ":",
@@ -377,9 +389,6 @@ bonobo_activation_server_by_forking (
                 }
                 g_free (newenv);
         }
-
-        if (fd_arg != 0)
-                g_free ((char *) cmd[fd_arg]);
 
         /* Get the IOR from the pipe */
         while (!ai.done) {

@@ -9,6 +9,7 @@ foreach name : [
 	'test-properties-client',
 	'test-properties-server',
 	'test-registration-env',
+	'test-server-restart',
 	'test-storage-mem',
 	'test-stream-mem',
 	'test-thread',
@@ -48,7 +49,7 @@ activation_env.set('BONOBO_ACTIVATION_PATH',
 activation_env.prepend('PATH', meson.current_build_dir(), meson.current_build_dir() / 'test-activation')
 activation_env.prepend('LD_LIBRARY_PATH', meson.current_build_dir() / 'test-activation')
 
-foreach name : ['event-source', 'main-loop', 'moniker', 'object', 'registration-env', 'storage-mem', 'stream-cache', 'stream-mem', 'thread', 'types']
+foreach name : ['event-source', 'main-loop', 'moniker', 'object', 'registration-env', 'server-restart', 'storage-mem', 'stream-cache', 'stream-mem', 'thread', 'types']
 	test(name, python,
 		args: [run_test, test_programs['test-' + name]],
 		env: activation_env,

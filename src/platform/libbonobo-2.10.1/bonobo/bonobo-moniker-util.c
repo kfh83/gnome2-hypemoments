@@ -697,7 +697,8 @@ async_parse_cb (CORBA_Object          object,
 		ctx->cb (ctx->moniker, ev, ctx->user_data);
 	}
 
-	bonobo_object_release_unref (ctx->moniker, ev);
+	/* The call would drop the exception that ev holds without freeing it. */
+	bonobo_object_release_unref (ctx->moniker, NULL);
 
 	parse_async_ctx_free (ctx);
 }
@@ -835,7 +836,8 @@ resolve_async_cb (CORBA_Object          object,
 		ctx->cb (object, ev, ctx->user_data);
 	}
 
-	bonobo_object_release_unref (ctx->moniker, ev);
+	/* The call would drop the exception that ev holds without freeing it. */
+	bonobo_object_release_unref (ctx->moniker, NULL);
 	g_free (ctx);
 }
 
