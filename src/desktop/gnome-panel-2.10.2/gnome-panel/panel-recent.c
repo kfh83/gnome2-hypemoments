@@ -29,16 +29,17 @@
 #include <glib/gi18n.h>
 #include <libgnomevfs/gnome-vfs-mime-handlers.h>
 #include <libgnomevfs/gnome-vfs-utils.h>
-#include "egg-recent-model.h"
-#include "egg-recent-view.h"
-#include "egg-recent-view-gtk.h"
-#include "egg-recent-item.h"
 #include "menu.h"
+#include "panel-gconf.h"
 #include "panel-util.h"
 #include "panel-globals.h"
 #include "panel-recent.h"
 #include "panel-stock-icons.h"
 #include "panel-multiscreen.h"
+
+/* The number of documents in the menu, for which 0 stands for the default */
+#define RECENT_LIMIT_KEY     "/desktop/gnome/recent_files/default_limit"
+#define RECENT_LIMIT_DEFAULT 10
 
 static gboolean
 show_uri (const char *uri, const char *mime_type, GdkScreen *screen,
@@ -73,20 +74,22 @@ show_uri (const char *uri, const char *mime_type, GdkScreen *screen,
 
 
 static void
-recent_documents_activate_cb (EggRecentViewGtk *view, EggRecentItem *item,
-			      GtkWidget *widget)
+recent_documents_activate_cb (GtkRecentChooser *chooser,
+			      gpointer          dummy)
 {
-	char   *uri, *uri_utf8, *mime_type;
-	GError *error = NULL;
-	GdkScreen *screen;
+	GtkRecentInfo *info;
+	GdkScreen     *screen;
+	const char    *uri;
+	GError        *error = NULL;
 
-	screen = gtk_widget_get_screen (widget);
-	
-	uri = egg_recent_item_get_uri (item);
-	uri_utf8 = egg_recent_item_get_uri_utf8 (item);
-	mime_type = egg_recent_item_get_mime_type (item);
+	info = gtk_recent_chooser_get_current_item (chooser);
+	if (!info)
+		return;
 
-	if (show_uri (uri, mime_type, screen, &error) != TRUE) {
+	screen = gtk_widget_get_screen (GTK_WIDGET (chooser));
+	uri = gtk_recent_info_get_uri (info);
+
+	if (!show_uri (uri, gtk_recent_info_get_mime_type (info), screen, &error)) {
 		if (error != NULL) {
 			panel_error_dialog (screen,
 					    "cannot_open_recent_doc", TRUE,
@@ -94,47 +97,73 @@ recent_documents_activate_cb (EggRecentViewGtk *view, EggRecentItem *item,
 					    "%s",
 					    error->message);
 			g_error_free (error);
-		} else
+		} else {
+			char *display_uri;
+
+			display_uri = gtk_recent_info_get_uri_display (info);
 			panel_error_dialog (screen,
 					    "cannot_open_recent_doc_unknown",
 					    TRUE,
 					    _("Cannot open recently used document"),
 					    _("An unknown error occurred while trying to open %s"),
-					    uri_utf8);
+					    display_uri ? display_uri : uri);
+			g_free (display_uri);
+		}
 	}
 
-	g_free (uri);
-	g_free (uri_utf8);
-	g_free (mime_type);
+	gtk_recent_info_unref (info);
 }
 
-static void
-panel_recent_model_changed_cb (EggRecentModel *model,
-                               GList          *list,
-                               GtkWidget      *menu_item)
+static gboolean
+is_public (const GtkRecentFilterInfo *filter_info,
+	   gpointer                   dummy)
 {
-	if (list)
-		gtk_widget_set_sensitive (menu_item, TRUE);
-	else
-		gtk_widget_set_sensitive (menu_item, FALSE);
+	GtkRecentInfo *info;
+	gboolean       retval;
+
+	info = gtk_recent_manager_lookup_item (gtk_recent_manager_get_default (),
+					       filter_info->uri, NULL);
+	if (!info)
+		return FALSE;
+
+	retval = !gtk_recent_info_get_private_hint (info);
+	gtk_recent_info_unref (info);
+
+	return retval;
+}
+
+/* The menu leaves out private documents, so they don't count. */
+static void
+update_sensitivity (GtkRecentManager *manager,
+		    GtkWidget        *menu_item)
+{
+	GList    *items, *l;
+	gboolean  found = FALSE;
+
+	items = gtk_recent_manager_get_items (manager);
+	for (l = items; l && !found; l = l->next)
+		found = !gtk_recent_info_get_private_hint (l->data);
+	g_list_free_full (items, (GDestroyNotify) gtk_recent_info_unref);
+
+	gtk_widget_set_sensitive (menu_item, found);
 }
 
 static GtkWidget *clear_recent_dialog = NULL;
 
 static void
-clear_dialog_response (GtkWidget      *widget,
-		       int             response,
-		       EggRecentModel *model)
+clear_dialog_response (GtkWidget *widget,
+		       int        response,
+		       gpointer   dummy)
 {
         if (response == GTK_RESPONSE_ACCEPT)
-		egg_recent_model_clear (model);
+		gtk_recent_manager_purge_items (gtk_recent_manager_get_default (), NULL);
 
 	gtk_widget_destroy (widget);
 }
 
 static void
-recent_documents_clear_cb (GtkMenuItem    *menuitem,
-                           EggRecentModel *model)
+recent_documents_clear_cb (GtkMenuItem *menuitem,
+			   gpointer     dummy)
 {
 	gpointer tmp;
 
@@ -165,7 +194,7 @@ recent_documents_clear_cb (GtkMenuItem    *menuitem,
 	gtk_dialog_set_default_response (GTK_DIALOG (clear_recent_dialog), GTK_RESPONSE_ACCEPT);
 
 	g_signal_connect (clear_recent_dialog, "response",
-			  G_CALLBACK (clear_dialog_response), model);
+			  G_CALLBACK (clear_dialog_response), NULL);
 
 	tmp = &clear_recent_dialog;
 	g_object_add_weak_pointer (G_OBJECT (clear_recent_dialog), tmp);
@@ -175,41 +204,47 @@ recent_documents_clear_cb (GtkMenuItem    *menuitem,
 	gtk_widget_show (clear_recent_dialog);
 }
 
-static void
-recent_documents_tooltip_func (GtkTooltips   *tooltips,
-			       GtkWidget     *menu_item,
-			       EggRecentItem *item,
-			       gpointer       user_data)
+static GtkWidget *
+create_recent_menu (void)
 {
-	char *uri;
-	char *tooltip;
-	int   offset;
+	GtkWidget       *menu;
+	GtkRecentFilter *filter;
+	int              limit;
 
-	uri = egg_recent_item_get_uri_for_display (item);
-	g_return_if_fail (uri != NULL);
+	limit = gconf_client_get_int (panel_gconf_get_client (),
+				      RECENT_LIMIT_KEY, NULL);
 
-	if (g_str_has_prefix (uri, g_get_home_dir ()))
-		offset = strlen (g_get_home_dir ()) + 1;
-	else
-		offset = 0;
+	/* GTK's menu doesn't leave out private documents by itself.
+	 * GTK 2.24 only passes the URI when the display name is wanted too. */
+	filter = gtk_recent_filter_new ();
+	gtk_recent_filter_add_custom (filter,
+				      GTK_RECENT_FILTER_URI | GTK_RECENT_FILTER_DISPLAY_NAME,
+				      is_public, NULL, NULL);
 
-	/* Translators: %s is a URI */
-	tooltip = g_strdup_printf (_("Open '%s'"), uri + offset);
+	menu = gtk_recent_chooser_menu_new_for_manager (gtk_recent_manager_get_default ());
+	g_object_set (menu,
+		      "filter", filter,
+		      "limit", limit > 0 ? limit : RECENT_LIMIT_DEFAULT,
+		      "show-tips", TRUE,
+		      "sort-type", GTK_RECENT_SORT_MRU,
+		      NULL);
 
-	g_free (uri);
+	g_signal_connect (menu, "item_activated",
+			  G_CALLBACK (recent_documents_activate_cb), NULL);
+	g_signal_connect (menu, "button_press_event",
+			  G_CALLBACK (menu_dummy_button_press_event), NULL);
 
-	gtk_tooltips_set_tip (tooltips, menu_item, tooltip, NULL);
-
-	g_free (tooltip);
+	return menu;
 }
 
-EggRecentViewGtk *
-panel_recent_append_documents_menu (GtkWidget        *top_menu,
-				    EggRecentViewGtk *view)
+void
+panel_recent_append_documents_menu (GtkWidget *top_menu)
 {
-	GtkWidget      *menu;
-	GtkWidget      *menu_item;
-	EggRecentModel *model;
+	GtkRecentManager *manager;
+	GtkWidget        *menu;
+	GtkWidget        *menu_item;
+
+	manager = gtk_recent_manager_get_default ();
 
 	menu_item = gtk_image_menu_item_new ();
 	setup_menu_item_with_icon (menu_item,
@@ -218,37 +253,16 @@ panel_recent_append_documents_menu (GtkWidget        *top_menu,
 				   GTK_STOCK_OPEN,
 				   _("Recent Documents"),
 				   TRUE);
-	menu = panel_create_menu ();
+	menu = create_recent_menu ();
 	gtk_menu_item_set_submenu (GTK_MENU_ITEM (menu_item), menu);
-
-	g_signal_connect (G_OBJECT (menu), "button_press_event",
-			  G_CALLBACK (menu_dummy_button_press_event), NULL);
 
 	gtk_menu_shell_append (GTK_MENU_SHELL (top_menu), menu_item);
 	gtk_widget_show_all (menu_item);
-	
-	if (!view) {
-		/* a model that shows the global recent doc list */
-		model = egg_recent_model_new (EGG_RECENT_MODEL_SORT_MRU);
-		view = egg_recent_view_gtk_new (menu, NULL);
 
-		egg_recent_view_gtk_set_tooltip_func (view,
-						      recent_documents_tooltip_func,
-						      NULL);
-
-		egg_recent_view_gtk_show_numbers (view, FALSE);
-		egg_recent_view_set_model (EGG_RECENT_VIEW (view), model);
-		egg_recent_view_gtk_set_icon_size (view, panel_menu_icon_get_size ());
-	} else {
-		egg_recent_view_gtk_set_menu (view, menu);
-		model = egg_recent_view_get_model (EGG_RECENT_VIEW (view));
-		g_object_ref (model);
-	}
-
-	g_signal_connect_object (model, "changed",
-				 G_CALLBACK (panel_recent_model_changed_cb),
+	g_signal_connect_object (manager, "changed",
+				 G_CALLBACK (update_sensitivity),
 				 menu_item, 0);
-	g_object_unref (model);
+	update_sensitivity (manager, menu_item);
 
 	add_menu_separator (menu);
 
@@ -266,12 +280,5 @@ panel_recent_append_documents_menu (GtkWidget        *top_menu,
 	gtk_menu_shell_append (GTK_MENU_SHELL (menu), menu_item);
 
 	g_signal_connect (menu_item, "activate",
-			  G_CALLBACK (recent_documents_clear_cb),
-			  model);
-
-	g_signal_connect_object (view, "activate",
-				 G_CALLBACK (recent_documents_activate_cb),
-				 menu, 0);
-
-	return view;
+			  G_CALLBACK (recent_documents_clear_cb), NULL);
 }

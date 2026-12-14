@@ -1,122 +1,157 @@
-/* The list of recent files in the private home folder */
-#include <libgnomevfs/gnome-vfs.h>
+/* The menu of recent documents, which other programs add to */
+#include <glib/gstdio.h>
 #include <string.h>
-#include "egg-recent-model.h"
+#include "panel-recent.h"
+#include "session.h"
 
-#define ITEM(uri, time, more) "<RecentItem><URI>" uri "</URI><Mime-Type>text/plain</Mime-Type><Timestamp>" time "</Timestamp>" more "</RecentItem>"
-
-static char *path;
-
-/* Returns the addresses in the list, separated by spaces, when the file holds the items. */
-static char *
-list_of (const char *items, EggRecentModelSort sort)
+/* Adds a document as another program does. */
+static void
+add_document (const char *uri, gboolean is_private)
 {
-	g_autofree char *text = g_strconcat ("<?xml version=\"1.0\"?>\n<RecentFiles>", items, "</RecentFiles>", NULL);
-	EggRecentModel *model;
-	GString *uris = g_string_new (NULL);
-	GList *list;
+	GtkRecentData data = {
+		.mime_type = "text/x-panel-test",
+		.app_name = "another program",
+		.app_exec = "another-program %u",
+		.is_private = is_private
+	};
 
-	g_assert_true (g_file_set_contents (path, text, -1, NULL));
-	model = egg_recent_model_new (sort);
-	list = egg_recent_model_get_list (model);
-	for (GList *l = list; l; l = l->next)
-		g_string_append_printf (uris, "%s%s", l == list ? "" : " ", egg_recent_item_peek_uri (l->data));
-	g_list_free_full (list, (GDestroyNotify) egg_recent_item_unref);
-	g_object_unref (model);
-	return g_string_free (uris, FALSE);
+	g_assert_true (gtk_recent_manager_add_full (gtk_recent_manager_get_default (), uri, &data));
+}
+
+static gboolean
+has_count (gconstpointer count)
+{
+	int size;
+
+	g_object_get (gtk_recent_manager_get_default (), "size", &size, NULL);
+	return size == GPOINTER_TO_INT (count);
 }
 
 static void
-test_order (void)
+clear_documents (void)
 {
-	const char *items = ITEM ("file:///b", "20", "") ITEM ("file:///c", "30", "") ITEM ("file:///a", "10", "")
-		/* after the year 2038 */
-		ITEM ("file:///d", "5000000000", "");
-	g_autofree char *newest_first = list_of (items, EGG_RECENT_MODEL_SORT_MRU);
-	g_autofree char *oldest_first = list_of (items, EGG_RECENT_MODEL_SORT_LRU);
+	gtk_recent_manager_purge_items (gtk_recent_manager_get_default (), NULL);
+	session_wait (has_count, GINT_TO_POINTER (0));
+}
 
-	g_assert_cmpstr (newest_first, ==, "file:///d file:///c file:///b file:///a");
-	g_assert_cmpstr (oldest_first, ==, "file:///a file:///b file:///c file:///d");
+static GtkWidget *
+get_recent_menu (GtkWidget *menu)
+{
+	GtkWidget *item;
+
+	panel_recent_append_documents_menu (menu);
+	item = session_find_widget (menu, GTK_TYPE_MENU_ITEM, "Recent Documents");
+	g_assert_nonnull (item);
+	return item;
+}
+
+typedef struct {
+	GtkWidget *menu;
+	const char *text;
+} Entry;
+
+static gboolean
+has_entry (gconstpointer data)
+{
+	const Entry *entry = data;
+
+	return session_find_widget (entry->menu, GTK_TYPE_MENU_ITEM, entry->text) != NULL;
+}
+
+static gboolean
+is_insensitive (gconstpointer widget)
+{
+	return !gtk_widget_get_sensitive ((GtkWidget *) widget);
 }
 
 static void
-test_private (void)
+test_menu (void)
 {
-	g_autofree char *some = list_of (ITEM ("file:///a", "10", "<Private/><Groups><Group>G</Group></Groups>")
-	                                 ITEM ("file:///b", "20", ""), EGG_RECENT_MODEL_SORT_MRU);
-	g_autofree char *all = list_of (ITEM ("file:///a", "10", "<Private/><Groups><Group>G</Group></Groups>"),
-	                                EGG_RECENT_MODEL_SORT_MRU);
+	GtkWidget *menu = g_object_ref_sink (gtk_menu_new ());
+	GtkWidget *item = get_recent_menu (menu), *submenu = gtk_menu_item_get_submenu (GTK_MENU_ITEM (item));
 
-	g_assert_cmpstr (some, ==, "file:///b");
-	g_assert_cmpstr (all, ==, "");
+	g_assert_false (gtk_widget_get_sensitive (item));
+	add_document ("file:///a%20letter", FALSE);
+	add_document ("file:///hidden", TRUE);
+	session_wait (has_count, GINT_TO_POINTER (2));
+	session_wait (has_entry, &(Entry) { submenu, "a letter" });
+	g_assert_true (gtk_widget_get_sensitive (item));
+	g_assert_false (has_entry (&(Entry) { submenu, "hidden" }));
+	g_assert_true (has_entry (&(Entry) { submenu, "Clear Recent Documents" }));
+	clear_documents ();
+	session_wait (is_insensitive, item);
+	gtk_widget_destroy (menu);
+	g_object_unref (menu);
 }
 
-/* Elements outside an item are skipped, and so is an item without an address. */
-static void
-test_bad_file (void)
+static gboolean
+has_file (gconstpointer path)
 {
-	g_autofree char *uris = NULL;
+	return g_file_test (path, G_FILE_TEST_EXISTS);
+}
 
-	uris = list_of ("<URI>file:///x</URI><Private/><Timestamp>1</Timestamp>" ITEM ("file:///a", "10", "<New>x</New>"),
-	                EGG_RECENT_MODEL_SORT_MRU);
-	g_assert_cmpstr (uris, ==, "file:///a");
-	g_free (uris);
+/* The program for the document's type gets it. */
+static void
+test_open (void)
+{
+	GtkWidget *menu = g_object_ref_sink (gtk_menu_new ());
+	GtkWidget *submenu = gtk_menu_item_get_submenu (GTK_MENU_ITEM (get_recent_menu (menu)));
+	g_autofree char *document = g_build_filename (g_get_home_dir (), "a letter", NULL);
+	g_autofree char *copy = g_strconcat (document, ".opened", NULL);
+	g_autofree char *uri = g_filename_to_uri (document, NULL, NULL);
 
-	g_test_expect_message (NULL, G_LOG_LEVEL_WARNING, "Recent item without a URI");
-	uris = list_of ("<RecentItem/>" ITEM ("file:///a", "10", ""), EGG_RECENT_MODEL_SORT_MRU);
-	g_test_assert_expected_messages ();
-	g_assert_cmpstr (uris, ==, "file:///a");
-	g_free (uris);
-
-	g_test_expect_message (NULL, G_LOG_LEVEL_WARNING, "Error in parse*");
-	uris = list_of (ITEM ("file:///a", "10", "") "<Recent", EGG_RECENT_MODEL_SORT_MRU);
-	g_test_assert_expected_messages ();
-	g_assert_cmpstr (uris, ==, "file:///a");
+	g_assert_true (g_file_set_contents (document, "text", -1, NULL));
+	add_document (uri, FALSE);
+	session_wait (has_entry, &(Entry) { submenu, "a letter" });
+	gtk_menu_item_activate (GTK_MENU_ITEM (session_find_widget (submenu, GTK_TYPE_MENU_ITEM, "a letter")));
+	session_wait (has_file, copy);
+	clear_documents ();
+	gtk_widget_destroy (menu);
+	g_object_unref (menu);
 }
 
 static void
-test_change (void)
+test_clear (void)
 {
-	EggRecentModel *model;
-	g_autofree char *text = NULL;
-	GList *list;
+	GtkWidget *menu = g_object_ref_sink (gtk_menu_new ());
+	GtkWidget *submenu = gtk_menu_item_get_submenu (GTK_MENU_ITEM (get_recent_menu (menu))), *dialog;
 
-	g_assert_true (g_file_set_contents (path, "", 0, NULL));
-	model = egg_recent_model_new (EGG_RECENT_MODEL_SORT_MRU);
-	g_assert_true (egg_recent_model_add (model, "file:///a"));
-	g_assert_true (egg_recent_model_add (model, "file:///a%20long%20name"));
-	g_assert_true (egg_recent_model_add (model, "file:///a"));
-	list = egg_recent_model_get_list (model);
-	g_assert_cmpuint (g_list_length (list), ==, 2);
-	g_list_free_full (list, (GDestroyNotify) egg_recent_item_unref);
+	add_document ("file:///a", FALSE);
+	session_wait (has_count, GINT_TO_POINTER (1));
+	gtk_menu_item_activate (GTK_MENU_ITEM (session_find_widget (submenu, GTK_TYPE_MENU_ITEM, "Clear Recent Documents")));
+	dialog = session_find_window ("Clear the Recent Documents list?");
+	g_assert_nonnull (dialog);
+	gtk_dialog_response (GTK_DIALOG (dialog), GTK_RESPONSE_ACCEPT);
+	session_wait (has_count, GINT_TO_POINTER (0));
+	gtk_widget_destroy (menu);
+	g_object_unref (menu);
+}
 
-	/* The file gets shorter. */
-	g_assert_true (egg_recent_model_delete (model, "file:///a%20long%20name"));
-	g_assert_false (egg_recent_model_delete (model, "file:///other"));
-	g_assert_true (g_file_get_contents (path, &text, NULL, NULL));
-	g_assert_null (strstr (text, "long"));
-	g_assert_true (g_str_has_suffix (text, "</RecentFiles>"));
+/* A program for the test's own file type */
+static void
+add_program (void)
+{
+	g_autofree char *folder = g_build_filename (g_get_home_dir (), ".local/share/applications", NULL);
+	g_autofree char *entry = g_build_filename (folder, "opener.desktop", NULL);
+	g_autofree char *defaults = g_build_filename (folder, "defaults.list", NULL);
+	g_autofree char *cache = g_build_filename (folder, "mimeinfo.cache", NULL);
 
-	egg_recent_model_clear (model);
-	g_assert_null (egg_recent_model_get_list (model));
-	g_object_unref (model);
+	g_assert_cmpint (g_mkdir_with_parents (folder, 0700), ==, 0);
+	g_assert_true (g_file_set_contents (entry,
+		"[Desktop Entry]\nType=Application\nName=Opener\nMimeType=text/x-panel-test;\n"
+		"Exec=sh -c 'cp \"$0\" \"$0.opened\"' %f\n", -1, NULL));
+	g_assert_true (g_file_set_contents (defaults, "[Default Applications]\ntext/x-panel-test=opener.desktop\n", -1, NULL));
+	g_assert_true (g_file_set_contents (cache, "[MIME Cache]\ntext/x-panel-test=opener.desktop;\n", -1, NULL));
 }
 
 int
 main (int argc, char **argv)
 {
-	int result;
+	add_program ();
+	session_start (&argc, &argv, "failed to load applet");
 
-	g_test_init (&argc, &argv, NULL);
-	g_assert_true (gnome_vfs_init ());
-	path = g_build_filename (g_get_home_dir (), ".recently-used", NULL);
-
-	g_test_add_func ("/recent/order", test_order);
-	g_test_add_func ("/recent/private", test_private);
-	g_test_add_func ("/recent/bad-file", test_bad_file);
-	g_test_add_func ("/recent/change", test_change);
-	result = g_test_run ();
-	g_free (path);
-	gnome_vfs_shutdown ();
-	return result;
+	g_test_add_func ("/recent/menu", test_menu);
+	g_test_add_func ("/recent/open", test_open);
+	g_test_add_func ("/recent/clear", test_clear);
+	return session_run ();
 }

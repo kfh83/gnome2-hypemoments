@@ -20,6 +20,9 @@ def main():
 		for name in ("home", "tmp"):
 			pathlib.Path(tmp, name).mkdir(mode=0o700)
 		env = dict(os.environ, HOME=f"{tmp}/home", TMPDIR=f"{tmp}/tmp", GCONF_DEBUG_OUTPUT="1")
+		# These would lead programs to the user's own files.
+		for name in ("XDG_CACHE_HOME", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_STATE_HOME"):
+			env.pop(name, None)
 		# The backends are in the build folder next to the daemon's.
 		env["GCONF_BACKEND_DIR"] = str(pathlib.Path(args.gconfd).resolve().parent.parent / "backends")
 

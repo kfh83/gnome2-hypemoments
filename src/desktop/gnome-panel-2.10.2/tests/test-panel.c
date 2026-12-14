@@ -115,21 +115,13 @@ static void
 test_places (void)
 {
 	g_autofree char *bookmarks = g_build_filename (g_get_home_dir (), ".gtk-bookmarks", NULL);
-	g_autofree char *recent = g_build_filename (g_get_home_dir (), ".recently-used", NULL);
 	GtkWidget *item, *menu;
 
 	g_assert_true (g_file_set_contents (bookmarks, "http://example.org/ A bookmark\n", -1, NULL));
-	g_assert_true (g_file_set_contents (recent,
-		"<?xml version=\"1.0\"?><RecentFiles><RecentItem><URI>file:///etc/fstab</URI><Mime-Type>text/plain</Mime-Type>"
-		"<Timestamp>1000</Timestamp></RecentItem></RecentFiles>", -1, NULL));
-
 	item = g_object_ref_sink (panel_place_menu_item_new (TRUE));
 	menu = gtk_menu_item_get_submenu (GTK_MENU_ITEM (item));
 	g_assert_nonnull (session_find_widget (menu, GTK_TYPE_MENU_ITEM, "A bookmark"));
-	item = session_find_widget (menu, GTK_TYPE_MENU_ITEM, "Recent Documents");
-	g_assert_nonnull (item);
-	menu = gtk_menu_item_get_submenu (GTK_MENU_ITEM (item));
-	g_assert_nonnull (session_find_widget (menu, GTK_TYPE_MENU_ITEM, "fstab"));
+	gtk_widget_destroy (item);
 }
 
 static gboolean

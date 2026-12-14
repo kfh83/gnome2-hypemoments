@@ -83,15 +83,8 @@ test_panel = static_library('test-panel', 'session.c', panel_interface_sources, 
 	dependencies: panel_deps,
 	link_with: libpanel,
 )
-test_programs = {
-	'recent': executable('test-recent', 'test-recent.c',
-		'../gnome-panel/egg-recent-item.c',
-		'../gnome-panel/egg-recent-model.c',
-		include_directories: [root_inc, panel_inc],
-		dependencies: [gtk_dep, gconf_dep, vfs_dep],
-	),
-}
-foreach name : ['dialogs', 'panel']
+test_programs = {}
+foreach name : ['dialogs', 'panel', 'recent']
 	test_programs += {name: executable('test-' + name, 'test-' + name + '.c', panel_generated,
 		c_args: '-DMENU_I_KNOW_THIS_IS_UNSTABLE',
 		include_directories: [root_inc, idl_inc, panel_inc],
