@@ -45,6 +45,10 @@ int gnome_sound_sample_load(const char *sample_name, const char *filename);
 /* Plays a file and returns at once */
 void gnome_sound_play (const char * filename);
 
+/* Wait until the sounds that this program plays have finished, at most the given time.
+ * Returns whether they have */
+gboolean gnome_sound_wait (guint milliseconds);
+
 G_END_DECLS
 
 #endif /* __GNOME_SOUND_H__ */

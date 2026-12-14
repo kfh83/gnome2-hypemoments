@@ -43,6 +43,20 @@ static gboolean sound_enabled = FALSE;
 #ifdef HAVE_CANBERRA
 static ca_context *context = NULL;
 
+/* The number of sounds that are playing. A thread of libcanberra counts it down. */
+static guint playing = 0;
+static GMutex playing_lock;
+static GCond playing_changed;
+
+static void
+sound_finished (ca_context *c, uint32_t id, int error, void *data)
+{
+	g_mutex_lock (&playing_lock);
+	playing--;
+	g_cond_broadcast (&playing_changed);
+	g_mutex_unlock (&playing_lock);
+}
+
 /* Connects to the sound system when the first sound plays. */
 static ca_context *
 get_context (void)
@@ -97,9 +111,51 @@ gnome_sound_play (const char * filename)
 	g_return_if_fail (filename != NULL);
 
 	c = get_context ();
-	if (c != NULL)
-		ca_context_play (c, 0, CA_PROP_MEDIA_FILENAME, filename, NULL);
+	if (c != NULL) {
+		ca_proplist *properties;
+		gboolean started = FALSE;
+
+		if (ca_proplist_create (&properties) != CA_SUCCESS)
+			return;
+
+		/* The sound can finish before the call returns. */
+		g_mutex_lock (&playing_lock);
+		playing++;
+		g_mutex_unlock (&playing_lock);
+
+		if (ca_proplist_sets (properties, CA_PROP_MEDIA_FILENAME, filename) == CA_SUCCESS)
+			started = ca_context_play_full (c, 0, properties, sound_finished, NULL) == CA_SUCCESS;
+		if (!started)
+			sound_finished (c, 0, CA_SUCCESS, NULL);
+		ca_proplist_destroy (properties);
+	}
 #endif
+}
+
+/**
+ * gnome_sound_wait:
+ * @milliseconds: The longest time to wait.
+ *
+ * Waits until the sounds that this program started have finished. A program
+ * that exits while a sound is playing cuts the sound off.
+ *
+ * Returns: %TRUE if no sound is playing any more.
+ */
+gboolean
+gnome_sound_wait (guint milliseconds)
+{
+	gboolean finished = TRUE;
+#ifdef HAVE_CANBERRA
+	gint64 end = g_get_monotonic_time () + milliseconds * G_TIME_SPAN_MILLISECOND;
+
+	g_mutex_lock (&playing_lock);
+	while (playing > 0 && g_cond_wait_until (&playing_changed, &playing_lock, end))
+		;
+	finished = playing == 0;
+	g_mutex_unlock (&playing_lock);
+#endif
+
+	return finished;
 }
 
 /* Whether the user wants sounds on events. */

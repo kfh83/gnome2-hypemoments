@@ -81,6 +81,27 @@ test_trigger (void)
 }
 
 static void
+test_wait (void)
+{
+	g_autofree char *path = in_home ("file.wav");
+	gint64 start;
+
+	g_assert_true (gnome_sound_wait (0));
+
+	write_wav ("file.wav", 800);
+	gnome_sound_play (path);
+	g_assert_false (gnome_sound_wait (0));
+	start = g_get_monotonic_time ();
+	g_assert_true (gnome_sound_wait (5000));
+	g_assert_cmpint (g_get_monotonic_time () - start, <, 4 * G_TIME_SPAN_SECOND);
+	g_assert_cmpint (wait_for_sound (300), ==, 800);
+
+	/* A sound that can't play doesn't count. */
+	gnome_sound_play ("/nonexistent.wav");
+	g_assert_true (gnome_sound_wait (5000));
+}
+
+static void
 test_shutdown (void)
 {
 	g_autofree char *path = in_home ("file.wav");
@@ -116,6 +137,7 @@ main (int argc, char **argv)
 	g_test_add_func ("/sound/event-off", test_event_off);
 	g_test_add_func ("/sound/user-list", test_user_list);
 	g_test_add_func ("/sound/trigger", test_trigger);
+	g_test_add_func ("/sound/wait", test_wait);
 	g_test_add_func ("/sound/shutdown", test_shutdown);
 	result = g_test_run ();
 
