@@ -45,7 +45,7 @@ msgstr "பெரிய வெளுப்பின் மிது கறுப
 
 #: HighContrastLargePrintInverse/index.theme.in.in.h:1
 msgid "High Contrast Large Print Inverse"
-msgstr " உயர்ந்த  மாறுபாடு உள்ள அச்சின் எதிர்மறை "
+msgstr "உயர்ந்த  மாறுபாடு உள்ள அச்சின் எதிர்மறை "
 
 #: HighContrastLargePrintInverse/index.theme.in.in.h:2
 msgid "Large white-on-black text and icons"
@@ -149,7 +149,7 @@ msgstr "சாண்டி"
 
 #: icon-themes/Smokey-Blue/index.theme.in.h:1
 msgid "Smokey-Blue"
-msgstr " புகை படிந்த நிலம்"
+msgstr "புகை படிந்த நிலம்"
 
 #: icon-themes/Smokey-Red/index.theme.in.h:1
 msgid "Smokey-Red"

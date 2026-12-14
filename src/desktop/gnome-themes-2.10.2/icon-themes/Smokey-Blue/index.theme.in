@@ -1,6 +1,6 @@
 [Icon Theme]
-_Name=Smokey-Blue
-_Comment=Smokey-Blue
+Name=Smokey-Blue
+Comment=Smokey-Blue
 Inherits=gnome
 Directories=48x48/emblems,64x64/filesystems,72x72/filesystems,96x96/filesystems
 

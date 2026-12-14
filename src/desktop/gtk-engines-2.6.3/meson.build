@@ -20,6 +20,8 @@ engine_dir = libdir / 'gtk-2.0' / gtk_dep.get_variable('gtk_binary_version') / '
 
 subdir('engines')
 
+engine_themes = meson.current_source_dir() / 'themes'
+
 foreach theme : ['Clearlooks', 'Crux', 'Industrial', 'LighthouseBlue', 'Metal', 'Mist', 'Redmond', 'ThinIce']
 	install_data('themes' / theme / 'gtk-2.0/gtkrc', install_dir: theme_dir / theme / 'gtk-2.0')
 endforeach

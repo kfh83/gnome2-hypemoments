@@ -1,6 +1,6 @@
 [Icon Theme]
-_Name=Flat-Blue
-_Comment=Flat-Blue
+Name=Flat-Blue
+Comment=Flat-Blue
 Inherits=gnome
 Directories=20x20/filesystems,48x48/filesystems,48x48/devices,48x48/emblems,72x72/filesystems,72x72/devices,24x24/filesystems,24x24/emblems,192x192/filesystems,scalable/emblems,36x36/filesystems,36x36/emblems,12x12/filesystems,12x12/emblems,96x96/filesystems
 

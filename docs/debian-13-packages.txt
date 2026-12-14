@@ -102,6 +102,9 @@ hicolor-icon-theme
 # Loads the SVG images of modern icon themes
 librsvg2-common
 
+# The engine of the themes Smokey-Blue and Grand-Canyon
+gtk2-engines-pixbuf
+
 # Accessibility modules that programs load
 libatk-adaptor
 libgail-common

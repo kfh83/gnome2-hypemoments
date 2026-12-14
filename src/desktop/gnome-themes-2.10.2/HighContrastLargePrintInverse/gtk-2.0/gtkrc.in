@@ -6,7 +6,7 @@
 # primarily the one for the metal theme.
 # email: bill.haneman@sun.com
 
-pixmap_path "@prefix@/share/themes/HighContrastLargePrintInverse/pixmaps"
+pixmap_path "@theme_dir@/HighContrastLargePrintInverse/pixmaps"
 
 gtk-icon-sizes = "@LARGEPRINT_ICON_SIZES@"
 
@@ -75,5 +75,3 @@ style "default"
 @gtk_stock_icons_rc@
 @panel_stock_icons_rc@
 @media_stock_icons_rc@
-@capplet_stock_icons_rc@
-@metacity_stock_icons_rc@

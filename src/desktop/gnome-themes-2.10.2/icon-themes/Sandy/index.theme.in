@@ -1,6 +1,6 @@
 [Icon Theme]
-_Name=Sandy
-_Comment=Sandy
+Name=Sandy
+Comment=Sandy
 Inherits=gnome
 Directories=36x36/filesystems,12x12/filesystems,48x48/filesystems,96x96/filesystems,72x72/filesystems,24x24/filesystems
 

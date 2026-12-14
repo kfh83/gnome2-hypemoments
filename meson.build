@@ -21,6 +21,7 @@ foreach component : [
 	'libgnomeui',
 	'gnome-icon-theme',
 	'gtk-engines',
+	'gnome-themes',
 ]
 	subproject(component)
 endforeach

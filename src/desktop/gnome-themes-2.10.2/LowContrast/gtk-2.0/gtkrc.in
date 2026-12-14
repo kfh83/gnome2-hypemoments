@@ -13,7 +13,7 @@
 # Note: this theme is deliberately using the icons from the
 # LowContrastLargePrint theme at the moment, until we have
 # some hand-crafted icons at a smaller size to use here. -CB.
-pixmap_path "@prefix@/share/themes/LowContrastLargePrint/pixmaps"
+pixmap_path "@theme_dir@/LowContrastLargePrint/pixmaps"
 
 style "default"
 {
@@ -53,5 +53,3 @@ style "default"
 @gtk_stock_icons_rc@
 @panel_stock_icons_rc@
 @media_stock_icons_rc@
-@capplet_stock_icons_rc@
-@metacity_stock_icons_rc@

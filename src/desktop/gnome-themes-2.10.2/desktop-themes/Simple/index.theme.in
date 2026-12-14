@@ -1,7 +1,7 @@
 [Desktop Entry]
-_Name=Simple
+Name=Simple
 Type=X-GNOME-Metatheme
-_Comment=Thin appearance, high performance
+Comment=Thin appearance, high performance
 Encoding=UTF-8
 
 [X-GNOME-Metatheme]

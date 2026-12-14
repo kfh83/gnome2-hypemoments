@@ -1,6 +1,6 @@
 [Icon Theme]
-_Name=Crux
-_Comment=Crux
+Name=Crux
+Comment=Crux
 Inherits=gnome
 Directories=20x20/filesystems,48x48/filesystems,48x48/emblems,24x24/filesystems,72x72/filesystems,72x72/emblems,192x192/filesystems,36x36/filesystems,12x12/filesystems,96x96/filesystems,96x96/emblems
 

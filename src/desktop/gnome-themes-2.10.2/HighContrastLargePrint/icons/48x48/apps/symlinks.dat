@@ -18,7 +18,7 @@ gnome-globe.png: stock_proxy.png
 gnome-folder-generic.png: gnome-applications.png gnome-folder.png
 #
 # System Preferences
-advanced-directory.png: config-language.png stock_timezone.png gnome-lockscreen.png gnome-modem.png xsane.png serviceconf.png config-users.png gnome-lockscreen.png administration.png config-xfree.png gnome-ftp.png gnome-desktop-config.png
+advanced-directory.png: config-language.png stock_timezone.png gnome-modem.png xsane.png config-users.png gnome-lockscreen.png config-xfree.png gnome-ftp.png gnome-desktop-config.png
 #
 gnome-application-generic.png: serviceconf.png disks.png logviewer.png administration.png
 #
