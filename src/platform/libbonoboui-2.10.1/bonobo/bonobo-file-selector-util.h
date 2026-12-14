@@ -12,7 +12,7 @@
 #ifndef _BONOBO_FILE_SELECTOR_UTIL_H_
 #define _BONOBO_FILE_SELECTOR_UTIL_H_
 
-#include <glib/gmacros.h>
+#include <glib.h>
 #include <gtk/gtkwindow.h>
 
 G_BEGIN_DECLS

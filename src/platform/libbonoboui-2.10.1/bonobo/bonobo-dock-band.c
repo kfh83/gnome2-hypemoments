@@ -311,14 +311,11 @@ size_allocate_small (BonoboDockBand *band,
 {
   GtkAllocation child_allocation;
   GList *lp;
-  guint max_space_requisition;
 
   DEBUG (("entering function"));
 
   child_allocation.x = allocation->x;
   child_allocation.y = allocation->y;
-
-  max_space_requisition = band->max_space_requisition;
 
   for (lp = band->children; lp != NULL; lp = lp->next)
     {
@@ -344,7 +341,6 @@ size_allocate_small (BonoboDockBand *band,
 	  
 	  space -= child->max_space_requisition;
 	  requested_space -= child_requested_space;
-	  max_space_requisition -= child->max_space_requisition;
 	  
 	  size_allocate_child (band, child,
 			       child->max_space_requisition,
@@ -597,12 +593,9 @@ bonobo_dock_band_remove (GtkContainer *container, GtkWidget *widget)
   child = find_child (band, widget);
   if (child != NULL)
     {
-      gboolean was_visible;
-
       if (child == band->floating_child)
         band->floating_child = NULL;
 
-      was_visible = GTK_WIDGET_VISIBLE (widget);
       gtk_widget_unparent (widget);
 
       band->children = g_list_remove_link (band->children, child);
@@ -751,7 +744,6 @@ prev_not_floating (BonoboDockBand *band, GList *c)
 static GList *
 find_where (BonoboDockBand *band, gint offset, gboolean *is_empty)
 {
-  guint count;                  /* FIXME: used for debugging only */
   gint offs;
   GList *lp;
 
@@ -759,7 +751,6 @@ find_where (BonoboDockBand *band, gint offset, gboolean *is_empty)
     offset = 0;
 
   offs = 0;
-  count = 0;                    /* FIXME */
   for (lp = band->children; lp != NULL; lp = lp->next)
     {
       BonoboDockBandChild *child;
@@ -770,17 +761,17 @@ find_where (BonoboDockBand *band, gint offset, gboolean *is_empty)
         {
           if (lp->next == NULL)
             {
-              DEBUG (("empty last %d", count));
+              DEBUG (("empty last"));
               *is_empty = TRUE;
 
               return lp == band->floating_child ? lp->prev : lp;
             }
-          DEBUG (("%d: is floating or dragged.", count++));
+          DEBUG (("is floating or dragged."));
           continue;
         }
 
-      DEBUG (("%d: Checking for x %d, width %d, offs %d (%d)",
-              count, child->drag_allocation.x,
+      DEBUG (("Checking for x %d, width %d, offs %d (%d)",
+              child->drag_allocation.x,
               child->drag_allocation.width, offs, offset));
 
       if (band->orientation == GTK_ORIENTATION_HORIZONTAL)
@@ -788,8 +779,8 @@ find_where (BonoboDockBand *band, gint offset, gboolean *is_empty)
           if (offset >= offs && offset <= child->drag_allocation.x)
             {
               *is_empty = TRUE;
-              DEBUG (("empty %d (allocation.x %d)",
-                      count, child->drag_allocation.x));
+              DEBUG (("empty (allocation.x %d)",
+                      child->drag_allocation.x));
 
               return prev_if_floating (band, lp->prev);
             }
@@ -798,7 +789,6 @@ find_where (BonoboDockBand *band, gint offset, gboolean *is_empty)
           if (offset > child->drag_allocation.x && offset < offs)
             {
               *is_empty = FALSE;
-              DEBUG (("%d", count));
               return lp->prev;
             }
         }
@@ -807,8 +797,8 @@ find_where (BonoboDockBand *band, gint offset, gboolean *is_empty)
           if (offset >= offs && offset <= child->drag_allocation.y)
             {
               *is_empty = TRUE;
-              DEBUG (("empty %d (allocation.y %d)",
-                      count, child->drag_allocation.y));
+              DEBUG (("empty (allocation.y %d)",
+                      child->drag_allocation.y));
 
               return prev_if_floating (band, lp->prev);
             }
@@ -817,19 +807,17 @@ find_where (BonoboDockBand *band, gint offset, gboolean *is_empty)
           if (offset > child->drag_allocation.y && offset < offs)
             {
               *is_empty = FALSE;
-              DEBUG (("%d", count));
               return lp->prev;
             }
         }
 
       if (lp->next == NULL)
         {
-          DEBUG (("empty last %d", count));
+          DEBUG (("empty last"));
           *is_empty = TRUE;
           return lp;
         }
 
-      count++;                  /* FIXME */
     }
 
   DEBUG (("nothing done."));
@@ -1518,17 +1506,7 @@ bonobo_dock_band_insert (BonoboDockBand *band,
   band_child->offset = offset;
   band_child->real_offset = 0;
 
-  if (position == 0)
-    band->children = g_list_prepend (band->children, band_child);
-  else if ((guint) position == band->num_children)
-    band->children = g_list_append (band->children, band_child);
-  else
-    {
-      GList *p;
-
-      p = g_list_nth (band->children, position);
-      g_list_prepend (p, band_child);
-    }
+  band->children = g_list_insert (band->children, band_child, position);
 
   gtk_widget_set_parent (child, GTK_WIDGET (band));
 

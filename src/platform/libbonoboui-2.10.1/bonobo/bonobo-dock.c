@@ -233,7 +233,7 @@ size_request_v (GList *list, GtkRequisition *requisition)
 static void
 size_request_h (GList *list, GtkRequisition *requisition)
 {
-  for (list = list; list != NULL; list = list->next)
+  for (; list != NULL; list = list->next)
     {
       GtkWidget *w;
       GtkRequisition req;
@@ -749,10 +749,8 @@ drag_new (BonoboDock *dock,
 
       if (where == NULL)
         *area = where = g_list_prepend (*area, new_band);
-      else if (where->next == NULL)
-        g_list_append (where, new_band);
       else
-        g_list_prepend (where->next, new_band);
+        *area = g_list_insert_before (*area, where->next, new_band);
 
       new_band_setup (dock, GTK_WIDGET (new_band),
 		      is_vertical ? GTK_ORIENTATION_VERTICAL

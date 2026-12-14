@@ -8,7 +8,7 @@
  * Copyright 2002 Sun Microsystems, Inc.
  */
 #include "config.h"
-#include <glib/garray.h>
+#include <glib.h>
 #include <atk/atkregistry.h>
 #include <atk/atkobjectfactory.h>
 #include <gtk/gtkwidget.h>
@@ -36,7 +36,7 @@ bonobo_a11y_get_derived_type_for (GType                 widget_type,
 	 */
 	g_type_query (parent_atk_type, &query);
 
-	tinfo.class_init    = (GClassInitFunc) class_init;
+	tinfo.class_init    = (GClassInitFunc) G_CALLBACK (class_init);
 	tinfo.class_size    = query.class_size;
 	tinfo.instance_size = query.instance_size;
 
@@ -169,7 +169,7 @@ bonobo_a11y_action_get_type (void)
 			sizeof (BonoboActionInterface),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-
+			NULL, NULL, NULL, 0, 0, NULL, NULL
 		};
 
 		type = g_type_register_static (
@@ -200,7 +200,7 @@ bonobo_a11y_action_do (AtkAction *action,
 static gint
 bonobo_a11y_action_get_n (AtkAction *action)
 {
-	int i, count;
+	guint i, count;
 	BonoboActionInterface *aif = 
 		G_TYPE_INSTANCE_GET_INTERFACE (
 			action, BONOBO_TYPE_ACTION, BonoboActionInterface);
@@ -216,7 +216,7 @@ bonobo_a11y_action_get_n (AtkAction *action)
 	return count;
 }
 
-static G_CONST_RETURN gchar *
+static const gchar *
 bonobo_a11y_action_get_description (AtkAction *action,
 				    gint       i)
 {
@@ -228,14 +228,14 @@ bonobo_a11y_action_get_description (AtkAction *action,
 		return aif->chain.get_description (action, i);
 
 	/* I refuse to handle set_description it seems uber ugly */
-	if (i >= 0 && i < aif->actions->len &&
+	if (i >= 0 && (guint) i < aif->actions->len &&
 	    g_array_index (aif->actions, BonoboAction, i).description)
 		return g_array_index (aif->actions, BonoboAction, i).description;
 	else
 		return NULL;
 }
 
-static G_CONST_RETURN gchar *
+static const gchar *
 bonobo_a11y_action_get_name (AtkAction *action,
 			     gint       i)
 {
@@ -246,14 +246,14 @@ bonobo_a11y_action_get_name (AtkAction *action,
 	if (aif->chain.get_name)
 		return aif->chain.get_name (action, i);
 
-	if (i >= 0 && i < aif->actions->len &&
+	if (i >= 0 && (guint) i < aif->actions->len &&
 	    g_array_index (aif->actions, BonoboAction, i).name)
 		return g_array_index (aif->actions, BonoboAction, i).name;
 	else
 		return NULL;
 }
 
-static G_CONST_RETURN gchar *
+static const gchar *
 bonobo_a11y_action_get_keybinding (AtkAction *action,
 				   gint       i)
 {
@@ -264,7 +264,7 @@ bonobo_a11y_action_get_keybinding (AtkAction *action,
 	if (aif->chain.get_keybinding)
 		return aif->chain.get_keybinding (action, i);
 
-	if (i >= 0 && i < aif->actions->len &&
+	if (i >= 0 && (guint) i < aif->actions->len &&
 	    g_array_index (aif->actions, BonoboAction, i).keybinding)
 		return g_array_index (aif->actions, BonoboAction, i).keybinding;
 	else
@@ -341,7 +341,7 @@ bonobo_a11y_add_actions_interface (GType           a11y_object_type,
 	aifd->actions = g_array_new (FALSE, TRUE, sizeof (BonoboAction));
 
 	for (id = first_id; id >= 0; id = va_arg (args, int)) {
-		if (id >= aifd->actions->len)
+		if ((guint) id >= aifd->actions->len)
 			g_array_set_size (aifd->actions, id + 2);
 
 		g_array_index (aifd->actions, BonoboAction, id).name =
@@ -370,6 +370,3 @@ bonobo_a11y_add_actions_interface (GType           a11y_object_type,
 
 	va_end (args);
 }
-
-
-

@@ -81,7 +81,7 @@ add_debug_menu (BonoboUIEngine *engine)
 	char *xml;
 	BonoboUINode *node;
 
-	xml = g_strdup_printf (
+	xml = g_markup_printf_escaped (
 		"<menu>"
 		"  <submenu name=\"BonoboDebug\" label=\"%s\">"
 		"      <menuitem name=\"BonoboUIDump\" verb=\"\""
@@ -362,7 +362,8 @@ info_free_fn (BonoboUIXmlData *data)
 	NodeInfo *info = (NodeInfo *) data;
 
 	if (info->object != CORBA_OBJECT_NIL) {
-		dprintf ("** Releasing object %p on info %p\n", info->object, info);
+		bonobo_ui_trace ("** Releasing object %p on info %p\n",
+				 (void *) info->object, (void *) info);
 		bonobo_object_release_unref (info->object, NULL);
 		info->object = CORBA_OBJECT_NIL;
 	}
@@ -700,7 +701,7 @@ static SubComponent *
 sub_component_get_by_ref (BonoboUIEngine *engine, CORBA_Object obj)
 {
 	GSList *l;
-	SubComponent *component = NULL;
+	SubComponent *match = NULL;
 	CORBA_Environment ev;
 
 	g_return_val_if_fail (obj != CORBA_OBJECT_NIL, NULL);
@@ -709,21 +710,23 @@ sub_component_get_by_ref (BonoboUIEngine *engine, CORBA_Object obj)
 	CORBA_exception_init (&ev);
 
 	for (l = engine->priv->components; l; l = l->next) {
+		SubComponent *component = l->data;
 		gboolean equiv;
-		component = l->data;
 
 		equiv = CORBA_Object_is_equivalent (component->object, obj, &ev);
 
-		if (BONOBO_EX (&ev)) { /* Something very badly wrong */
-			component = NULL;
+		if (BONOBO_EX (&ev)) /* Something very badly wrong */
 			break;
-		} else if (equiv)
+
+		if (equiv) {
+			match = component;
 			break;
+		}
 	}
 
 	CORBA_exception_free (&ev);
 
-	return component;
+	return match;
 }
 
 static Bonobo_Unknown
@@ -1168,14 +1171,14 @@ bonobo_ui_engine_object_set (BonoboUIEngine   *engine,
 
 	info = bonobo_ui_xml_get_data (engine->priv->tree, node);
 
-	if (info->object != CORBA_OBJECT_NIL) {
-		bonobo_object_release_unref (info->object, ev);
+	if (info->object != CORBA_OBJECT_NIL || NODE_IS_CUSTOM_WIDGET (info)) {
+		info->object = bonobo_object_release_unref (info->object, ev);
 		if (info->widget)
 			gtk_widget_destroy (info->widget);
 		widget_unref (&info->widget);
 	}
 	
-	dprintf ("** Setting object %p on info %p\n", object, info);
+	bonobo_ui_trace ("** Setting object %p on info %p\n", (void *) object, (void *) info);
 	info->object = bonobo_object_dup_ref (object, ev);
 
 	bonobo_ui_xml_set_dirty (engine->priv->tree, node);
@@ -1202,21 +1205,25 @@ bonobo_ui_engine_widget_set (BonoboUIEngine    *engine,
 
 	g_return_if_fail (widget != NULL);
 
+	node = bonobo_ui_engine_get_path (engine, path);
+	g_return_if_fail (node != NULL);
+	g_return_if_fail (!strcmp (bonobo_ui_node_get_name (node), "control"));
+
+	info = bonobo_ui_xml_get_data (engine->priv->tree, node);
+	if (info->widget &&
+	    (info->widget == widget || gtk_widget_is_ancestor (widget, info->widget)))
+		return;
+
 	bonobo_ui_engine_freeze (engine);
 
 	bonobo_ui_engine_object_set (
 		engine, path, CORBA_OBJECT_NIL, NULL);
-
-	node = bonobo_ui_engine_get_path (engine, path);
-	g_return_if_fail (node != NULL);
-	g_return_if_fail (!strcmp (bonobo_ui_node_get_name (node), "control"));
 
 	sync = find_sync_for_node (engine, node);
 
 	custom_widget = bonobo_ui_sync_wrap_widget (sync, widget);
 
 	if (custom_widget) {
-		info = bonobo_ui_xml_get_data (engine->priv->tree, node);
 		info->widget = gtk_widget_ref (custom_widget);
 		gtk_object_sink (GTK_OBJECT (custom_widget));
 
@@ -1592,52 +1599,6 @@ impl_emit_verb_on (BonoboUIEngine *engine,
 	}
 }
 
-static BonoboUINode *
-cmd_get_node (BonoboUIEngine *engine,
-	      BonoboUINode   *from_node)
-{
-	char         *path;
-	BonoboUINode *ret;
-	const char   *cmd_name;
-
-	g_return_val_if_fail (engine != NULL, NULL);
-
-	if (!from_node)
-		return NULL;
-
-	if (!(cmd_name = node_get_id (from_node)))
-		return NULL;
-
-	path = g_strconcat ("/commands/", cmd_name, NULL);
-	ret  = bonobo_ui_xml_get_path (engine->priv->tree, path);
-
-	if (!ret) {
-		BonoboUIXmlData *data_from;
-		BonoboUINode *commands;
-		BonoboUINode *node;
-
-		commands = bonobo_ui_node_new ("commands");
-		node     = bonobo_ui_node_new_child (commands, "cmd");
-
-		bonobo_ui_node_set_attr (node, "name", cmd_name);
-
-		data_from = bonobo_ui_xml_get_data (
-			engine->priv->tree, from_node);
-
-		bonobo_ui_xml_merge (
-			engine->priv->tree, "/",
-			commands, data_from->id);
-		
-		ret = bonobo_ui_xml_get_path (
-			engine->priv->tree, path);
-		g_assert (ret != NULL);
-	}
-
-	g_free (path);
-
-	return ret;
-}
-
 static GSList *
 make_updates_for_command (BonoboUIEngine *engine,
 			  GSList         *list,
@@ -1716,7 +1677,7 @@ set_cmd_attr (BonoboUIEngine *engine,
 	g_return_if_fail (value != NULL);
 	g_return_if_fail (BONOBO_IS_UI_ENGINE (engine));
 
-	if (!(cmd_node = cmd_get_node (engine, node))) { /* A non cmd widget */
+	if (!(cmd_node = bonobo_ui_engine_get_cmd_node (engine, node))) { /* A non cmd widget */
 		NodeInfo *info = bonobo_ui_xml_get_data (
 			engine->priv->tree, node);
 
@@ -1780,6 +1741,8 @@ real_emit_ui_event (BonoboUIEngine *engine,
 
 		CORBA_exception_init (&ev);
 
+		CORBA_Object_duplicate (component, &ev);
+
 		Bonobo_UIComponent_uiEvent (
 			component, id, type, new_state, &ev);
 
@@ -1793,7 +1756,9 @@ real_emit_ui_event (BonoboUIEngine *engine,
 				   "major %d, %s",
 				   type, id, new_state, ev._major,
 				   BONOBO_EX_REPOID (&ev));
-		
+
+		CORBA_Object_release (component, &ev);
+
 		CORBA_exception_free (&ev);
 	}
 
@@ -1850,7 +1815,7 @@ bonobo_ui_engine_dispose (BonoboUIEngine *engine)
 	GSList *l;
 	BonoboUIEnginePrivate *priv = engine->priv;
 
-	dprintf ("bonobo_ui_engine_dispose %p\n", engine);
+	bonobo_ui_trace ("bonobo_ui_engine_dispose %p\n", (void *) engine);
 
 	bonobo_ui_engine_freeze (engine);
 
@@ -1899,7 +1864,7 @@ impl_finalize (GObject *object)
 {
 	BonoboUIEngine *engine;
 
-	dprintf ("bonobo_ui_engine_finalize %p\n", object);
+	bonobo_ui_trace ("bonobo_ui_engine_finalize %p\n", (void *) object);
        
 	engine = BONOBO_UI_ENGINE (object);
 
@@ -2001,12 +1966,13 @@ bonobo_ui_engine_get_type (void)
 			sizeof (BonoboUIEngineClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) class_init,
+			(GClassInitFunc) G_CALLBACK (class_init),
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (BonoboUIEngine),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) init
+			(GInstanceInitFunc) G_CALLBACK (init),
+			NULL /* value_table */
 		};
 		
 		type = g_type_register_static (PARENT_TYPE, "BonoboUIEngine",
@@ -2267,7 +2233,7 @@ bonobo_ui_engine_sync (BonoboUIEngine   *engine,
 				(*pos)++;
 			} else {
 				NodeInfo   *info;
-				GtkWidget  *widget;
+				GtkWidget  *widget, *old_widget;
 
 				info = bonobo_ui_xml_get_data (
 					engine->priv->tree, a);
@@ -2283,7 +2249,10 @@ bonobo_ui_engine_sync (BonoboUIEngine   *engine,
 					widget, bonobo_ui_node_get_name (a), *pos);
 #endif
 
+				/* A custom widget is built from the one that is held already */
+				old_widget = info->widget;
 				info->widget = widget ? gtk_widget_ref (widget) : NULL;
+				widget_unref (&old_widget);
 				if (widget) {
 					bonobo_ui_engine_widget_set_node (
 						sync->engine, widget, a);
@@ -2314,7 +2283,6 @@ bonobo_ui_engine_sync (BonoboUIEngine   *engine,
 					 */
 					nextb = b;
 					(*pos)--;
-					g_assert (info->type | CUSTOM_WIDGET);
 #ifdef WIDGET_SYNC_DEBUG
 					printf ("not dirty & not same, but has no widget\n");
 #endif
@@ -2362,6 +2330,7 @@ check_excess_widgets (BonoboUISync *sync, GList *wptr)
 
 		for (b = wptr; b; b = b->next) {
 			BonoboUINode *node;
+			char *path;
 
 			if (bonobo_ui_sync_ignore_widget (sync, b->data))
 				continue;
@@ -2371,9 +2340,11 @@ check_excess_widgets (BonoboUISync *sync, GList *wptr)
 					   "end of the container; weird");
 
 			node = bonobo_ui_engine_widget_get_node (b->data);
+			path = node ? bonobo_ui_xml_make_path (node) : NULL;
 			g_message ("Widget type '%s' with node: '%s'",
-				   G_OBJECT_CLASS_NAME (b->data) ? G_OBJECT_CLASS_NAME (b->data) : "NULL",
-				   node ? bonobo_ui_xml_make_path (node) : "NULL");
+				   G_OBJECT_TYPE_NAME (b->data),
+				   path ? path : "NULL");
+			g_free (path);
 		}
 	}
 }

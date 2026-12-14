@@ -115,7 +115,7 @@ on_destroy  (GtkWidget *app, void *data)
 }
 
 
-GnomeCanvasItem* get_square(GnomeCanvasGroup* group)
+static GnomeCanvasItem* get_square(GnomeCanvasGroup* group)
 {
         CORBA_Object server;
         GnomeCanvasItem *item;
@@ -145,7 +145,7 @@ GnomeCanvasItem* get_square(GnomeCanvasGroup* group)
         return item;
 }
 
-GnomeCanvasItem* get_circle(GnomeCanvasGroup* group)
+static GnomeCanvasItem* get_circle(GnomeCanvasGroup* group)
 {
         CORBA_Object server;
         GnomeCanvasItem *item;
@@ -178,11 +178,10 @@ GnomeCanvasItem* get_circle(GnomeCanvasGroup* group)
         return item;
 }
 
-static guint
-create_app (void)
+static gboolean
+create_app (gpointer data)
 {
 	GtkWidget *canvas, *window, *box, *hbox, *control; 
-        GnomeCanvasGroup *group;
 	
         window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
 	gtk_signal_connect (GTK_OBJECT(window), "destroy", 
@@ -214,12 +213,10 @@ create_app (void)
 int 
 main (int argc, char** argv)
 {
-	CORBA_ORB orb;
-	
         if (!bonobo_ui_init (argv[0], VERSION, &argc, argv))
                 g_error ("Could not initialize libbonoboui!\n");
 
-	gtk_idle_add ((GtkFunction) create_app, NULL);
+	g_idle_add (create_app, NULL);
 
 	bonobo_main ();
 

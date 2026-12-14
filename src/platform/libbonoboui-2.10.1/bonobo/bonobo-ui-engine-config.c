@@ -12,7 +12,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include <glib/gmacros.h>
+#include <glib.h>
 #include <gtk/gtk.h>
 
 #include <bonobo/bonobo-i18n.h>
@@ -106,8 +106,7 @@ bonobo_ui_engine_config_serialize (BonoboUIEngineConfig *config)
 		client, config->priv->path,
 		GCONF_VALUE_STRING, values, NULL);
 
-	g_slist_foreach (values, (GFunc) g_free, NULL);
-	g_slist_free (values);
+	g_slist_free_full (values, g_free);
 
 	gconf_client_suggest_sync (client, NULL);
 
@@ -265,7 +264,15 @@ emit_event_on_cb (BonoboUIEngine *engine,
 			    c->path, state, engine, popup_node);
 }
 
-static BonoboUIEngine *
+static void
+popup_engine_unref (GtkWidget      *menu,
+		    BonoboUIEngine *engine)
+{
+	g_object_unref (engine);
+}
+
+/* The engine lives until the menu is destroyed */
+static void
 create_popup_engine (closure_t *c,
 		     GtkMenu   *menu)
 {
@@ -287,9 +294,14 @@ create_popup_engine (closure_t *c,
 	else
 		str = NULL;
 
-	g_return_val_if_fail (str != NULL, NULL);
+	if (str == NULL) {
+		g_warning ("No popup menu for '%s'", c->path);
+		g_object_unref (engine);
+		return;
+	}
 
 	node = bonobo_ui_node_from_string (str);
+	g_free (str);
 	bonobo_ui_util_translate_ui (node);
 	bonobo_ui_engine_xml_merge_tree (
 		engine, "/", node, "popup");
@@ -306,9 +318,19 @@ create_popup_engine (closure_t *c,
 			  "emit_event_on",
 			  (GCallback) emit_event_on_cb, c);
 
-	bonobo_ui_engine_update (engine);
+	g_signal_connect (menu, "destroy",
+			  G_CALLBACK (popup_engine_unref), engine);
 
-	return engine;
+	bonobo_ui_engine_update (engine);
+}
+
+/* Emitted after the chosen item has been activated */
+static void
+popup_done (GtkWidget *menu,
+	    gpointer   user_data)
+{
+	gtk_widget_destroy (menu);
+	g_object_unref (menu);
 }
 
 static int
@@ -319,9 +341,12 @@ config_button_pressed (GtkWidget      *widget,
 	if (event->button == 3) {
 		GtkWidget *menu;
 
-		menu = gtk_menu_new ();
+		menu = g_object_ref_sink (gtk_menu_new ());
 
 		create_popup_engine (c, GTK_MENU (menu));
+
+		g_signal_connect (menu, "selection_done",
+				  G_CALLBACK (popup_done), NULL);
 
 		gtk_widget_show (GTK_WIDGET (menu));
 
@@ -357,7 +382,7 @@ bonobo_ui_engine_config_connect (GtkWidget      *widget,
 		widget, "button_press_event",
 		G_CALLBACK (config_button_pressed),
 		c,
-		(GClosureNotify) closure_destroy, 0);
+		(GClosureNotify) G_CALLBACK (closure_destroy), 0);
 }
 
 static void
@@ -369,8 +394,6 @@ bonobo_ui_engine_config_watch (BonoboUIXml    *xml,
 	clobber_t *cl = user_data;
 
 	if (opt_node) {
-/*		g_warning ("Setting attr '%s' to '%s' on '%s",
-		cl->attr, cl->value, path);*/
 		bonobo_ui_node_set_attr (opt_node, cl->attr, cl->value);
 	} else
 		g_warning ("Stamp new config data onto NULL @ '%s'", path);
@@ -429,12 +452,13 @@ bonobo_ui_engine_config_get_type (void)
 			sizeof (BonoboUIEngineConfigClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) class_init,
+			(GClassInitFunc) G_CALLBACK (class_init),
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (BonoboUIEngineConfig),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) init
+			(GInstanceInitFunc) G_CALLBACK (init),
+			NULL /* value_table */
 		};
 
 		type = g_type_register_static (PARENT_TYPE, "BonoboUIEngineConfig",
@@ -533,7 +557,8 @@ dialog_new (BonoboUIEngineConfig *config)
 	gtk_container_add (GTK_CONTAINER (GTK_DIALOG (window)->vbox), cwidget);
 
 	gtk_window_add_accel_group (GTK_WINDOW (window), accel_group);
-	
+	g_object_unref (accel_group);
+
 	return window;
 }
 

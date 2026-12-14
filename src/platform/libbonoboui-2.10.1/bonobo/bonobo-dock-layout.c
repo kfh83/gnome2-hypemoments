@@ -76,7 +76,7 @@ bonobo_dock_layout_class_init (BonoboDockLayoutClass  *class)
 
   gobject_class->finalize = bonobo_dock_layout_finalize;
 
-  parent_class = g_type_class_ref (G_TYPE_OBJECT);
+  parent_class = g_type_class_peek_parent (class);
 }
 
 static void
@@ -143,7 +143,7 @@ compare_item_by_name (gconstpointer a, gconstpointer b)
   item = b;
   name = a;
 
-  return strcmp (name, item->name);
+  return g_strcmp0 (name, item->name);
 }
 
 static gint
@@ -197,11 +197,12 @@ bonobo_dock_layout_get_type (void)
       GTypeInfo layout_info = {
 	sizeof (BonoboDockLayoutClass),
 	NULL, NULL,
-	(GClassInitFunc)bonobo_dock_layout_class_init,
+	(GClassInitFunc) G_CALLBACK (bonobo_dock_layout_class_init),
 	NULL, NULL,
 	sizeof (BonoboDockLayout),
 	0,
-	(GInstanceInitFunc)bonobo_dock_layout_instance_init
+	(GInstanceInitFunc) G_CALLBACK (bonobo_dock_layout_instance_init),
+	NULL
       };
 
       layout_type = g_type_register_static (G_TYPE_OBJECT, "BonoboDockLayout", &layout_info, 0);
@@ -579,8 +580,11 @@ bonobo_dock_layout_parse_string (BonoboDockLayout *layout,
               && p1 != (gint) BONOBO_DOCK_LEFT
               && p1 != (gint) BONOBO_DOCK_RIGHT
               && p1 != (gint) BONOBO_DOCK_FLOATING)
-            return FALSE;
-          
+            {
+              g_strfreev (tmp);
+              return FALSE;
+            }
+
           i = lp->data;
 
           i->placement = (BonoboDockPlacement) p1;

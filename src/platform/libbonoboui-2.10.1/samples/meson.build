@@ -1,0 +1,5 @@
+subdir('bonoboui')
+subdir('canvdemo')
+subdir('compound-doc/container')
+subdir('container')
+subdir('controls')

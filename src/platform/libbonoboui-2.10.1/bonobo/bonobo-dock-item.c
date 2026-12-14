@@ -137,6 +137,15 @@ static guint        dock_item_signals[LAST_SIGNAL] = { 0 };
 
 /* Helper functions.  */
 
+/* Toolbars follow the orientation of the item, most other widgets have none.  */
+static void
+update_child_orientation (BonoboDockItem *dock_item,
+			  GtkWidget      *child)
+{
+  if (g_object_class_find_property (G_OBJECT_GET_CLASS (child), "orientation"))
+    g_object_set (child, "orientation", dock_item->orientation, NULL);
+}
+
 static gboolean
 check_guint_arg (GObject *object,
 		 const gchar *name,
@@ -589,13 +598,11 @@ static void
 bonobo_dock_item_unrealize (GtkWidget *widget)
 {
   BonoboDockItem *di;
-  BonoboDockItemPrivate *priv;
 
   g_return_if_fail (widget != NULL);
   g_return_if_fail (BONOBO_IS_DOCK_ITEM (widget));
 
   di = BONOBO_DOCK_ITEM (widget);
-  priv = di->_priv;
 
   gdk_window_set_user_data (di->bin_window, NULL);
   gdk_window_destroy (di->bin_window);
@@ -820,11 +827,9 @@ bonobo_dock_item_size_allocate (GtkWidget     *widget,
 
   if (bin->child && GTK_WIDGET_VISIBLE (bin->child))
     {
-      GtkWidget *child;
       GtkAllocation child_allocation;
       int border_width;
 
-      child = bin->child;
       border_width = GTK_CONTAINER (widget)->border_width;
 
       child_allocation.x = border_width;
@@ -1158,7 +1163,6 @@ bonobo_dock_item_add (GtkContainer *container,
 {
   BonoboDockItem *dock_item;
   BonoboDockItemPrivate *priv;
-  GParamSpec *pspec;
 
   dock_item = BONOBO_DOCK_ITEM (container);
   priv = dock_item->_priv;
@@ -1184,16 +1188,7 @@ bonobo_dock_item_add (GtkContainer *container,
   dock_item->_priv->child = widget;
   GNOME_CALL_PARENT (GTK_CONTAINER_CLASS, add, (container, widget));
 
-  pspec = g_object_class_find_property (G_OBJECT_GET_CLASS (widget),
-					"orientation");
-  if (pspec != NULL) {
-    GValue value = { 0, };
-
-    g_value_init (&value, GTK_TYPE_ORIENTATION);
-    g_value_set_enum (&value, dock_item->orientation);
-    g_object_set_property (G_OBJECT (widget), "orientation", &value);
-    g_value_unset (&value);
-  }
+  update_child_orientation (dock_item, widget);
 }
 
 static void
@@ -1441,15 +1436,8 @@ bonobo_dock_item_set_orientation (BonoboDockItem *dock_item,
 
       dock_item->orientation = orientation;
 
-      if (dock_item->bin.child != NULL) {
-	GValue value = { 0, };
-
-	g_value_init (&value, GTK_TYPE_ORIENTATION);
-	g_value_set_enum (&value, orientation);
-	g_object_set_property (G_OBJECT (dock_item->bin.child),
-			       "orientation", &value);
-	g_value_unset (&value);
-      }
+      if (dock_item->bin.child != NULL)
+	update_child_orientation (dock_item, dock_item->bin.child);
       if (GTK_WIDGET_DRAWABLE (dock_item))
         gtk_widget_queue_draw (GTK_WIDGET (dock_item));
       gtk_widget_queue_resize (GTK_WIDGET (dock_item));

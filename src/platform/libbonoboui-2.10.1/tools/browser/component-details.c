@@ -227,11 +227,12 @@ component_details_get_type (void)
                                 sizeof (ComponentDetailsClass),
                                 (GBaseInitFunc) NULL,
                                 (GBaseFinalizeFunc) NULL,
-                                (GClassInitFunc) component_details_class_init,
+                                (GClassInitFunc) G_CALLBACK (component_details_class_init),
                                 NULL, NULL,
                                 sizeof (ComponentDetails),
                                 0,
-                                (GInstanceInitFunc) component_details_init
+                                (GInstanceInitFunc) G_CALLBACK (component_details_init),
+			NULL /* value_table */
                         };
                         type = g_type_register_static (PARENT_TYPE,
 						       "ComponentDetails",

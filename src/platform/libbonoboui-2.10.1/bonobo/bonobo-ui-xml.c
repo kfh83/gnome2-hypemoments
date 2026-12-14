@@ -665,7 +665,8 @@ do_insert (BonoboUINode *parent,
 	const char *pos;
 	gboolean    added = FALSE;
 
-	if ((pos = bonobo_ui_node_get_attr_by_id (child, pos_id))) {
+	if (bonobo_ui_node_children (parent) &&
+	    (pos = bonobo_ui_node_get_attr_by_id (child, pos_id))) {
 		if (pos [0] == 't') {
 			bonobo_ui_node_insert_before (
 				bonobo_ui_node_children (parent),
@@ -690,8 +691,8 @@ merge (BonoboUIXml *tree, BonoboUINode *current, BonoboUINode **new)
 
 	for (a = current->children; a; a = nexta) {
 		BonoboUINode *result;
-		const xmlChar *a_name;
-		const xmlChar *b_name = NULL;
+		const char *a_name;
+		const char *b_name = NULL;
 			
 		nexta = a->next;
 		nextb = NULL;
@@ -948,12 +949,13 @@ bonobo_ui_xml_get_type (void)
 			sizeof (BonoboUIXmlClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) bonobo_ui_xml_class_init,
+			(GClassInitFunc) G_CALLBACK (bonobo_ui_xml_class_init),
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (BonoboUIXml),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) NULL
+			(GInstanceInitFunc) NULL,
+			NULL /* value_table */
 		};
 
 		type = g_type_register_static (G_TYPE_OBJECT, "BonoboUIXml",

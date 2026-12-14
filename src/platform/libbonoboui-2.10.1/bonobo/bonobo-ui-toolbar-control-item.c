@@ -71,7 +71,7 @@ get_parent_toolbar (BonoboUIToolbarControlItem *control_item)
 
 	toolbar = GTK_WIDGET (control_item)->parent;
 	if (!GTK_IS_TOOLBAR (toolbar)) {
-		g_warning ("Non-toolbar parent '%s'", g_type_name_from_instance (toolbar));
+		g_warning ("Non-toolbar parent '%s'", toolbar ? G_OBJECT_TYPE_NAME (toolbar) : "none");
 		return NULL;
 	}
 
@@ -157,6 +157,11 @@ impl_dispose (GObject *object)
 		control_item->widget = NULL;
 	}
 
+	if (control_item->button) {
+		g_object_unref (control_item->button);
+		control_item->button = NULL;
+	}
+
 	GNOME_CALL_PARENT (G_OBJECT_CLASS, dispose, (object));
 }
 
@@ -205,8 +210,8 @@ impl_create_menu_proxy (GtkToolItem *tool_item)
 	menu_item = gtk_menu_item_new ();
 
 	/* This sucks, but the best we can do */
-	g_signal_connect (menu_item, "map", G_CALLBACK (menu_item_map), tool_item);
-	g_signal_connect (menu_item, "destroy", G_CALLBACK (menu_item_return_control), tool_item);
+	g_signal_connect_object (menu_item, "map", G_CALLBACK (menu_item_map), tool_item, 0);
+	g_signal_connect_object (menu_item, "destroy", G_CALLBACK (menu_item_return_control), tool_item, 0);
 	gtk_tool_item_set_proxy_menu_item (tool_item,
 					   "bonobo-control-button-menu-id",
 					   menu_item);
@@ -223,7 +228,7 @@ impl_notify (GObject    *object,
 	if (control_item->control && !strcmp (pspec->name, "sensitive"))
 		bonobo_control_frame_control_set_state
 			(bonobo_widget_get_control_frame (control_item->control),
-			 GTK_WIDGET_SENSITIVE (control_item) ? Bonobo_Gtk_StateNormal : Bonobo_Gtk_StateInsensitive);
+			 GTK_WIDGET_SENSITIVE (control_item) ? GTK_STATE_NORMAL : GTK_STATE_INSENSITIVE);
 
 	GNOME_CALL_PARENT (G_OBJECT_CLASS, notify, (object, pspec));
 }
@@ -265,10 +270,8 @@ bonobo_ui_toolbar_control_item_instance_init (BonoboUIToolbarControlItem *contro
 
 	control_item->button = GTK_BIN (control_item)->child;
 	g_object_ref (control_item->button);
-	gtk_object_sink (GTK_OBJECT (control_item->button));
 	gtk_container_remove (GTK_CONTAINER (control_item), control_item->button);
 	gtk_container_add (GTK_CONTAINER (control_item->box), control_item->button);
-	g_object_ref (control_item->button);
 
 	gtk_container_add (GTK_CONTAINER (control_item), control_item->box);
 	gtk_widget_show (control_item->box);

@@ -95,7 +95,11 @@ bonobo_dep = declare_dependency(
 	link_with: libbonobo,
 	dependencies: activation_dep,
 	version: meson.project_version(),
-	variables: {'idldir': meson.project_source_root() / 'idl'},
+	variables: {
+		'idldir': meson.project_source_root() / 'idl',
+		# The .server files for tests that run from the build folder
+		'test_servers': meson.project_build_root() / 'tests',
+	},
 )
 meson.override_dependency('libbonobo-2.0', bonobo_dep)
 

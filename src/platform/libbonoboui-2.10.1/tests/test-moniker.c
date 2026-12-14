@@ -45,7 +45,7 @@ typedef struct {
 	int async, ps, pr, pc;
 } MonikerTestOptions;
 
-MonikerTestOptions global_mto = { NULL };
+MonikerTestOptions global_mto;
 
 struct poptOption moniker_test_options [] = {
 	{ "interface", 'i', POPT_ARG_STRING, &global_mto.requested_interface, 'i', "request specific interface", "interface" },
@@ -54,7 +54,7 @@ struct poptOption moniker_test_options [] = {
 	{ "storage",   'r', POPT_ARG_NONE, &global_mto.pr, 'r', "request Bonobo/Storage", NULL },
 	{ "control",   'c', POPT_ARG_NONE, &global_mto.pc, 'c', "request Bonobo/Control", NULL },
 	POPT_AUTOHELP
-	{ NULL, 0, 0, NULL, 0, NULL }
+	{ NULL, 0, 0, NULL, 0, NULL, NULL }
 };
 
 static void
@@ -145,7 +145,7 @@ display_as_storage_file_list (const char *moniker, CORBA_Environment *ev)
     Bonobo_Storage the_storage;
     Bonobo_Storage_DirectoryList *storage_contents;
     Bonobo_StorageInfo *bsi;
-    int i;
+    CORBA_unsigned_long i;
 
     the_storage = bonobo_get_object (moniker, "IDL:Bonobo/Storage:1.0", ev);
     if (BONOBO_EX (ev) || !the_storage) {
@@ -166,7 +166,7 @@ display_as_storage_file_list (const char *moniker, CORBA_Environment *ev)
     printf ("Storage List\n");
     printf ("------------\n");
     for (i = 0; i < storage_contents->_length; i++) {
-        printf ("% 3d: %20s % 10d %c %15s\n",
+        printf ("%3u: %20s % 10d %c %15s\n",
                 i,
                 bsi[i].name,
                 bsi[i].size,
@@ -328,7 +328,7 @@ main (int argc, char **argv)
 	fprintf (stderr, "Resolving moniker '%s' as ", global_mto.requested_moniker);
 	switch (global_mto.display_as) {
         case AS_INTERFACE:
-		fprintf (stderr, global_mto.requested_interface);
+		fputs (global_mto.requested_interface, stderr);
 		break;
         case AS_STREAM:
 		fprintf (stderr, "IDL:Bonobo/Stream:1.0");

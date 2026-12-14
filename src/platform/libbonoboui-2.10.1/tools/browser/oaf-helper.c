@@ -22,6 +22,7 @@
 
 #include <stdlib.h>
 #include <bonobo/bonobo-exception.h>
+#include <string.h>
 #include "oaf-helper.h"
 
 /*
@@ -38,7 +39,7 @@ get_string_value (GList *properties_list,
 
 	for (temp = properties_list; temp; temp = temp->next) {
                 property = temp->data;
-                if (!g_strcasecmp (property_name, property->property_name) &&
+                if (!g_ascii_strcasecmp (property_name, property->property_name) &&
                         property->property_type == PROPERTY_TYPE_STRING) {
                            description = g_strdup_printf (
 				"%s", property->property_value.value_string);
@@ -53,21 +54,15 @@ get_string_value (GList *properties_list,
  * I have no clue if this is the right way to do this or not.
  */
 static gchar *
-get_lang () {
-	gchar *lang, *ret;
-	gchar **search;
+get_lang (void)
+{
+	const gchar *lang;
 
-	lang = getenv ("LANG");
+	lang = g_getenv ("LANG");
+	if (!lang)
+		return g_strdup ("");
 
-	search = g_strsplit (lang, "_", 1);
-	if (!search)
-		return "";
-
-	ret = g_strdup_printf ("%s", search[0]);
-
-	g_strfreev (search);
-
-	return (ret);
+	return g_strndup (lang, strcspn (lang, "_.@"));
 }
 
 /*
@@ -83,12 +78,11 @@ bonobo_component_get_locale_name (GList *property_list, gchar *lang)
 	e_lang = g_strdup_printf ("name-%s", lang);
 	
 	name = get_string_value (property_list, e_lang);
+	g_free (e_lang);
 	if (name != NULL) {
 		/* We found a name property for this locale, return it. */
 		return (name);
 	}
-
-	g_free (e_lang);
 
 	/* Use the default property. */
 	name = get_string_value (property_list, "name");
@@ -114,13 +108,12 @@ bonobo_component_get_locale_desc (GList *property_list, gchar *lang)
 	e_lang = g_strdup_printf ("description-%s", lang);
 
 	description = get_string_value (property_list, e_lang);
+	g_free (e_lang);
 	if (description != NULL) {
 		/* We found a description property so return it. */
 		return (description);
 	}
 
-	g_free (e_lang);
-	
 	/* Use the default description. */
 	description = get_string_value (property_list, "description");
 	if (description == NULL) {
@@ -138,7 +131,7 @@ get_properties_list (Bonobo_ServerInfo *server_info)
         BonoboComponentProperty *property;
         GList *component_property_list = NULL;
         Bonobo_StringList stringlist;
-        int i, j;
+        CORBA_unsigned_long i, j;
 
         property_list =
 		(Bonobo_ActivationProperty *) server_info->props._buffer;
@@ -235,7 +228,7 @@ convert_query_to_list (GList *list, const gchar *query)
 	Bonobo_ServerInfoList *server_info_list;
 	Bonobo_ServerInfo *server_info;
 	CORBA_Environment ev;
-	gint i;
+	CORBA_unsigned_long i;
 	gchar *lang;
 
 	g_return_val_if_fail (query != NULL, list);
@@ -298,7 +291,7 @@ bonobo_browser_get_components_list (const gchar *query)
 
 	/* prepare queries */
 	if (query == NULL) {
-		query = g_strdup ("_active == FALSE || _active");
+		query = "_active == FALSE || _active";
 	}
 
 	list = convert_query_to_list (NULL, query);
@@ -337,7 +330,7 @@ bonobo_component_get_repoids (BonoboComponentInfo *info)
 		prop = (BonoboComponentProperty *) temp->data;
 		
 		/* We only want repo_ids */
-		if (g_strcasecmp (prop->property_name, "repo_ids") == 0) {
+		if (g_ascii_strcasecmp (prop->property_name, "repo_ids") == 0) {
 			
 			prop_temp = prop->property_value.value_stringlist;
 			while (prop_temp != NULL) {
@@ -349,9 +342,10 @@ bonobo_component_get_repoids (BonoboComponentInfo *info)
 
 				prop_temp = prop_temp->next;
 			}
+
+			/* We got what we want. */
+			break;
 		}
-		/* We got what we want. */
-		break;
 
 		temp = temp->next;
 	}
@@ -364,11 +358,6 @@ bonobo_component_get_repoids (BonoboComponentInfo *info)
 /*
  * Debugging functions.
  */
-static void
-bonobo_component_print_properties ()
-{
-}
-
 void
 bonobo_component_list_print (GList *list)
 {

@@ -12,6 +12,7 @@
 
 #include <gtk/gtkmisc.h>
 #include <gdk-pixbuf/gdk-pixbuf.h>
+#include <stdio.h>
 #include <gtk/gtkimage.h>
 #include <bonobo/bonobo-ui-node.h>
 #include <bonobo/bonobo-ui-engine.h>
@@ -19,12 +20,6 @@
 #include <bonobo/bonobo-ui-toolbar-control-item.h>
 
 G_BEGIN_DECLS
-
-/* To dump lots of sequence information */
-#define noDEBUG_UI
-
-/* To debug render issues in plug/socket/control */
-#define noDEBUG_CONTROL
 
 void       bonobo_socket_add_id           (BonoboSocket   *socket,
 					   GdkNativeWindow xid);
@@ -56,17 +51,9 @@ const char *_bonobo_ui_get_uidir	  (void);
 
 #endif
 
-#ifndef   DEBUG_UI
-
-static inline void dprintf (const char *format, ...) { };
-
-#else  /* DEBUG_UI */
-
-#include <stdio.h>
-
-#define dprintf(format...) fprintf(stderr, format)
-
-#endif /* DEBUG_UI */
+/* Prints what the controls and the UI engine do, when the build option for it is on. */
+#define bonobo_ui_trace(...) \
+	G_STMT_START { if (DEBUG_UI) fprintf (stderr, __VA_ARGS__); } G_STMT_END
 
 G_END_DECLS
 

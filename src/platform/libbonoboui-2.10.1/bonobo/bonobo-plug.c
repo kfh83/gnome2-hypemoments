@@ -90,7 +90,7 @@ bonobo_plug_new_for_display (GdkDisplay *display,
 
 	bonobo_plug_construct_full (plug, display, socket_id);
 
-	dprintf ("bonobo_plug_new => %p\n", plug);
+	bonobo_ui_trace ("bonobo_plug_new => %p\n", (void *) plug);
 
 	return GTK_WIDGET (plug);
 }
@@ -130,8 +130,8 @@ bonobo_plug_set_control (BonoboPlug    *plug,
 	if (plug->control == control)
 		return;
 
-	dprintf ("bonobo_plug_set_control (%p, %p) [%p]\n",
-		 plug, control, plug->control);
+	bonobo_ui_trace ("bonobo_plug_set_control (%p, %p) [%p]\n",
+		 (void *) plug, (void *) control, (void *) plug->control);
 
 	old_control = plug->control;
 
@@ -153,7 +153,7 @@ static gboolean
 bonobo_plug_delete_event (GtkWidget   *widget,
 			  GdkEventAny *event)
 {
-	dprintf ("bonobo_plug_delete_event %p\n", widget);
+	bonobo_ui_trace ("bonobo_plug_delete_event %p\n", (void *) widget);
 
 	return FALSE;
 }
@@ -163,7 +163,7 @@ bonobo_plug_realize (GtkWidget *widget)
 {
 	BonoboPlug *plug = (BonoboPlug *) widget;
 
-	dprintf ("bonobo_plug_realize %p\n", plug);
+	bonobo_ui_trace ("bonobo_plug_realize %p\n", (void *) plug);
 
 	GTK_WIDGET_CLASS (parent_class)->realize (widget);
 }
@@ -173,7 +173,7 @@ bonobo_plug_unrealize (GtkWidget *widget)
 {
 	BonoboPlug *plug = (BonoboPlug *) widget;
 
-	dprintf ("bonobo_plug_unrealize %p\n", plug);
+	bonobo_ui_trace ("bonobo_plug_unrealize %p\n", (void *) plug);
 
 	GTK_WIDGET_CLASS (parent_class)->unrealize (widget);
 }
@@ -181,8 +181,8 @@ bonobo_plug_unrealize (GtkWidget *widget)
 static void
 bonobo_plug_map (GtkWidget *widget)
 {
-	dprintf ("bonobo_plug_map %p at size %d, %d\n",
-		 widget, widget->allocation.width,
+	bonobo_ui_trace ("bonobo_plug_map %p at size %d, %d\n",
+		 (void *) widget, widget->allocation.width,
 		 widget->allocation.height);
 	GTK_WIDGET_CLASS (parent_class)->map (widget);
 }
@@ -193,12 +193,12 @@ bonobo_plug_dispose (GObject *object)
 	BonoboPlug *plug = (BonoboPlug *) object;
 	GtkBin *bin_plug = (GtkBin *) object;
 
-	dprintf ("bonobo_plug_dispose %p\n", object);
+	bonobo_ui_trace ("bonobo_plug_dispose %p\n", (void *) object);
 
 	if (bin_plug->child) {
 		gtk_container_remove (
 			&bin_plug->container, bin_plug->child);
-		dprintf ("Removing child ...");
+		bonobo_ui_trace ("Removing child ...");
 	}
 
 	if (plug->control)
@@ -266,8 +266,8 @@ static void
 bonobo_plug_size_allocate (GtkWidget     *widget,
 			   GtkAllocation *allocation)
 {
-	dprintf ("bonobo_plug_size_allocate %p: (%d, %d), (%d, %d) %d! %s\n",
-		 widget,
+	bonobo_ui_trace ("bonobo_plug_size_allocate %p: (%d, %d), (%d, %d) %d! %s\n",
+		 (void *) widget,
 		 allocation->x, allocation->y,
 		 allocation->width, allocation->height,
 		 GTK_WIDGET_TOPLEVEL (widget),
@@ -284,8 +284,8 @@ bonobo_plug_size_request (GtkWidget      *widget,
 {
 	GTK_WIDGET_CLASS (parent_class)->size_request (widget, requisition);
 
-	dprintf ("bonobo_plug_size_request %p: %d, %d\n",
-		 widget, requisition->width, requisition->height);
+	bonobo_ui_trace ("bonobo_plug_size_request %p: %d, %d\n",
+		 (void *) widget, requisition->width, requisition->height);
 }
 
 static gboolean
@@ -296,31 +296,15 @@ bonobo_plug_expose_event (GtkWidget      *widget,
 
 	retval = GTK_WIDGET_CLASS (parent_class)->expose_event (widget, event);
 
-	dprintf ("bonobo_plug_expose_event %p (%d, %d), (%d, %d)"
+	bonobo_ui_trace ("bonobo_plug_expose_event %p (%d, %d), (%d, %d)"
 		 "%s (%d && %d == %d)\n",
-		 widget,
+		 (void *) widget,
 		 event->area.x, event->area.y,
 		 event->area.width, event->area.height,
 		 GTK_WIDGET_TOPLEVEL (widget) ? "toplevel" : "bin class",
 		 GTK_WIDGET_VISIBLE (widget),
 		 GTK_WIDGET_MAPPED (widget),
 		 GTK_WIDGET_DRAWABLE (widget));
-
-#ifdef DEBUG_CONTROL
-	gdk_draw_line (widget->window,
-		       widget->style->black_gc,
-		       event->area.x + event->area.width,
-		       event->area.y,
-		       event->area.x, 
-		       event->area.y + event->area.height);
-
-	gdk_draw_line (widget->window,
-		       widget->style->black_gc,
-		       widget->allocation.x,
-		       widget->allocation.y,
-		       widget->allocation.x + widget->allocation.width,
-		       widget->allocation.y + widget->allocation.height);
-#endif
 
 	return retval;
 }
@@ -335,10 +319,13 @@ bonobo_plug_button_event (GtkWidget      *widget,
 
 	g_return_val_if_fail (BONOBO_IS_PLUG (widget), FALSE);
 
-	if (!BONOBO_PLUG (widget)->priv->forward_events || !GTK_WIDGET_TOPLEVEL (widget))
+	if (!BONOBO_PLUG (widget)->priv->forward_events || !GTK_WIDGET_TOPLEVEL (widget) ||
+	    !GTK_PLUG (widget)->socket_window)
 		return FALSE;
 
 #if defined (GDK_WINDOWING_X11)
+
+	memset (&xevent, 0, sizeof (xevent));
 
 	if (event->type == GDK_BUTTON_PRESS) {
 		xevent.xbutton.type = ButtonPress;
@@ -366,6 +353,7 @@ bonobo_plug_button_event (GtkWidget      *widget,
 	xevent.xbutton.y           = 0;
 	xevent.xbutton.x_root      = 0;
 	xevent.xbutton.y_root      = 0;
+	xevent.xbutton.time        = event->time;
 	xevent.xbutton.state       = event->state;
 	xevent.xbutton.button      = event->button;
 	xevent.xbutton.same_screen = TRUE; /* FIXME ? */

@@ -32,6 +32,13 @@ activation_env = environment({
 	'BONOBO_ACTIVATION_SERVER': activation_server.full_path(),
 	'BONOBO_ACTIVATION_DEBUG_OUTPUT': '1',
 })
+# For the tests of other components that name an object by its moniker
+configure_file(
+	input: '../monikers/Bonobo_Moniker_std.server.in',
+	output: 'Bonobo_Moniker_std.server',
+	configuration: {'monikerdir': meson.project_build_root() / 'monikers'},
+)
+
 # Where the .server files are, and where the programs and modules they name are.
 activation_env.set('BONOBO_ACTIVATION_PATH',
 	meson.current_source_dir(),

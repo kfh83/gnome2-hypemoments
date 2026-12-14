@@ -11,7 +11,7 @@
 #ifndef _BONOBO_CONTROL_FRAME_H_
 #define _BONOBO_CONTROL_FRAME_H_
 
-#include <glib/gmacros.h>
+#include <glib.h>
 #include <gtk/gtkwidget.h>
 #include <bonobo/bonobo-object.h>
 #include <bonobo/bonobo-ui-component.h>

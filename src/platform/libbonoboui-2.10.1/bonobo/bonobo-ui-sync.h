@@ -15,7 +15,7 @@
 #ifdef BONOBO_UI_INTERNAL
 
 #include <stdio.h>
-#include <glib/gmacros.h>
+#include <glib.h>
 #include <gtk/gtkcontainer.h>
 #include <bonobo/bonobo-ui-node.h>
 

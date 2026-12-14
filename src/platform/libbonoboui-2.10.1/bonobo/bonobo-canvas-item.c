@@ -74,6 +74,7 @@ art_svp_segment_to_CORBA_SVP_Segment (ArtSVPSeg *seg, Bonobo_Canvas_SVPSegment *
 	segment->points._buffer = CORBA_sequence_Bonobo_Canvas_Point_allocbuf (seg->n_points);
 	if (segment->points._buffer == NULL)
 		return FALSE;
+	CORBA_sequence_set_release (&segment->points, TRUE);
 
 	segment->points._maximum = seg->n_points;
 	segment->points._length = seg->n_points;
@@ -117,6 +118,7 @@ art_svp_to_CORBA_SVP (ArtSVP *art_svp)
 			svp->_maximum = 0;
 			return svp;
 		}
+		CORBA_sequence_set_release (svp, TRUE);
 		svp->_maximum = art_svp->n_segs;
 		svp->_length = art_svp->n_segs;
 
@@ -126,10 +128,6 @@ art_svp_to_CORBA_SVP (ArtSVP *art_svp)
 			ok = art_svp_segment_to_CORBA_SVP_Segment (
 				&art_svp->segs [i], &svp->_buffer [i]);
 			if (!ok){
-				int j;
-				
-				for (j = 0; j < i; j++)
-					CORBA_free (&svp->_buffer [j]);
 				CORBA_free (svp);
 				return NULL;
 			}
@@ -146,6 +144,11 @@ static ArtUta *
 uta_from_cuta (Bonobo_Canvas_ArtUTA *cuta)
 {
 	ArtUta *uta;
+
+	/* The component runs in another program, so its sizes are checked */
+	if (cuta->width <= 0 || cuta->height <= 0 ||
+	    (guint64) cuta->width * (guint64) cuta->height > cuta->utiles._length)
+		return NULL;
 
 	uta = art_uta_new (cuta->x0, cuta->y0, cuta->x0 + cuta->width, cuta->y0 + cuta->height);
 	memcpy (uta->utiles, cuta->utiles._buffer, cuta->width * cuta->height * sizeof (ArtUtaBbox));
@@ -207,13 +210,10 @@ gbi_update (GnomeCanvasItem *item, double *item_affine,
 		&ev);
 
 	if (!BONOBO_EX (&ev)){
-		if (cuta->width > 0 && cuta->height > 0){
+		ArtUta *uta = uta_from_cuta (cuta);
 
-			ArtUta *uta;
-
-			uta = uta_from_cuta (cuta);
+		if (uta)
 			gnome_canvas_request_redraw_uta (item->canvas, uta);
-		}
 
 		item->x1 = x1;
 		item->y1 = y1;
@@ -296,6 +296,10 @@ gbi_unrealize (GnomeCanvasItem *item)
 	
 	if (getenv ("DEBUG_BI"))
 		g_message ("gbi_unrealize");
+
+	g_signal_handlers_disconnect_by_func (
+		item->canvas, G_CALLBACK (proxy_size_allocate), item);
+	gbi->priv->realize_pending = 0;
 
 	if (gbi->priv->object != CORBA_OBJECT_NIL){
 		CORBA_exception_init (&ev);
@@ -402,16 +406,6 @@ gbi_render (GnomeCanvasItem *item, GnomeCanvasBuf *buf)
 	if (!cbuf)
 		return;
 
-	cbuf->rgb_buf._buffer = buf->buf;
-
-#if 0
-	/*
-	 * Inneficient!
-	 */
-	if (!buf->is_buf)
-		gnome_canvas_buf_ensure_buf (buf);
-#endif
-	
 	if (buf->is_buf){
 		cbuf->rgb_buf._maximum = buf->buf_rowstride * (buf->rect.y1 - buf->rect.y0);
 		cbuf->rgb_buf._length = buf->buf_rowstride * (buf->rect.y1 - buf->rect.y0);
@@ -437,13 +431,18 @@ gbi_render (GnomeCanvasItem *item, GnomeCanvasBuf *buf)
 	Bonobo_Canvas_Component_render (gbi->priv->object, cbuf, &ev);
 	if (BONOBO_EX (&ev)){
 		CORBA_exception_free (&ev);
+		CORBA_free (cbuf);
 		return;
 	}
 	CORBA_exception_free (&ev);
-	
-	memcpy (buf->buf, cbuf->rgb_buf._buffer, cbuf->rgb_buf._length);
-	buf->is_bg  = (cbuf->flags & Bonobo_Canvas_IS_BG) != 0;
-	buf->is_buf = (cbuf->flags & Bonobo_Canvas_IS_BUF) != 0;
+
+	if (cbuf->rgb_buf._length ==
+	    (CORBA_unsigned_long) (buf->buf_rowstride * (buf->rect.y1 - buf->rect.y0))) {
+		memcpy (buf->buf, cbuf->rgb_buf._buffer, cbuf->rgb_buf._length);
+		buf->is_bg  = (cbuf->flags & Bonobo_Canvas_IS_BG) != 0;
+		buf->is_buf = (cbuf->flags & Bonobo_Canvas_IS_BUF) != 0;
+	} else
+		g_warning ("The canvas component returned an image of the wrong size");
 	
 	CORBA_free (cbuf);
 }
@@ -540,12 +539,21 @@ gdk_event_to_bonobo_event (GdkEvent *event)
 		case GDK_CROSSING_UNGRAB:
 			e->_u.crossing.mode = Bonobo_Gdk_UNGRAB;
 			break;
+
+		default:
+			e->_u.crossing.mode = Bonobo_Gdk_NORMAL;
+			break;
 		}
 		return e;
 
 	default:
 		g_warning ("Unsupported event received");
 	}
+
+	/* Give the union a valid member, so that it can be freed */
+	e->_d = Bonobo_Gdk_FOCUS;
+	CORBA_free (e);
+
 	return NULL;
 }
 
@@ -610,13 +618,15 @@ gbi_set_property (GObject      *object,
 
 		if (ev._major != CORBA_NO_EXCEPTION)
 			gbi->priv->object = CORBA_OBJECT_NIL;
+		CORBA_exception_free (&ev);
 
-		CORBA_Object_release (factory, &ev);
+		CORBA_Object_release (proxy_ref, &ev);
+		bonobo_object_release_unref (factory, &ev);
 
 		CORBA_exception_free (&ev);
 
 		if (gbi->priv->object == CORBA_OBJECT_NIL) {
-			g_object_unref (gbi);
+			g_warning ("The factory did not create a canvas component");
 			return;
 		}
 
@@ -627,6 +637,7 @@ gbi_set_property (GObject      *object,
 		break;
 
 	case PROP_CORBA_UI_CONTAINER:
+		bonobo_object_release_unref (gbi->priv->proxy->ui_container, NULL);
 		gbi->priv->proxy->ui_container = bonobo_value_get_unknown (value);
 
 		g_return_if_fail (gbi->priv->proxy->ui_container != CORBA_OBJECT_NIL);
@@ -655,7 +666,8 @@ gbi_finalize (GObject *object)
 		ComponentProxyServant *proxy = gbi->priv->proxy;
 		
 		PortableServer_POA_deactivate_object (bonobo_poa (), proxy->oid, &ev);
-		POA_Bonobo_Unknown__fini ((void *) proxy, &ev);
+		POA_Bonobo_Canvas_ComponentProxy__fini ((void *) proxy, &ev);
+		bonobo_object_release_unref (proxy->ui_container, &ev);
 		CORBA_free (proxy->oid);
 		g_free (proxy);
 	}
@@ -708,7 +720,7 @@ bonobo_canvas_item_class_init (BonoboCanvasItemClass *object_class)
 }
 
 static gboolean
-gbi_idle_handler (GnomeCanvasItem *item)
+gbi_idle_handler (gpointer item)
 {
 	gnome_canvas_item_request_update (item);
         return FALSE;
@@ -740,8 +752,9 @@ impl_Bonobo_Canvas_ComponentProxy_requestUpdate (PortableServer_Servant servant,
                  */
 
                  g_idle_add_full(GDK_PRIORITY_REDRAW-6,
-                                 (GSourceFunc)gbi_idle_handler, 
-                                 item_proxy->item_bound, NULL);
+                                 gbi_idle_handler,
+                                 g_object_ref (item_proxy->item_bound),
+                                 g_object_unref);
         }
 
 }
@@ -761,6 +774,7 @@ impl_Bonobo_Canvas_ComponentProxy_grabFocus (PortableServer_Servant servant,
 		 (GdkCursorType) cursor_type);
 
 	gnome_canvas_item_grab (item_proxy->item_bound, mask, cursor, time);
+	gdk_cursor_unref (cursor);
 }
 
 static void

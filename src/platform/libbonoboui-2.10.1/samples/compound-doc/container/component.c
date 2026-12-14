@@ -70,12 +70,13 @@ sample_component_get_type (void)
 			sizeof (SampleComponentClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) sample_component_class_init,
+			(GClassInitFunc) G_CALLBACK (sample_component_class_init),
 			NULL,
 			NULL, /* class_data */
 			sizeof (SampleComponent),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) sample_component_instance_init
+			(GInstanceInitFunc) G_CALLBACK (sample_component_instance_init),
+			NULL /* value_table */
 		};
 		
 		type = g_type_register_static (G_TYPE_OBJECT, 
@@ -176,7 +177,7 @@ sample_component_is_dirty (SampleComponent *comp)
 	}
 
 	CORBA_exception_free (&ev);
-	return FALSE;
+	return dirty;
 }
 
 void

@@ -1,7 +1,7 @@
 <oaf_info>
 
 <oaf_server iid="OAFIID:CircleItem_Factory" type="exe"
-	location="@LIBEXECDIR@/circle">
+	location="@SAMPLESDIR@/circle">
 	<oaf_attribute name="repo_ids" type="stringv">
 		<item value="IDL:Bonobo/GenericFactory:1.0"/>
                 <item value="IDL:Bonobo/Unknown:1.0"/>
@@ -21,7 +21,7 @@
 </oaf_server>
 
 <oaf_server iid="OAFIID:Circle_ControllerFactory" type="exe"
-	location="@LIBEXECDIR@/circle">
+	location="@SAMPLESDIR@/circle">
 	<oaf_attribute name="repo_ids" type="stringv">
 		<item value="IDL:Bonobo/GenericFactory:1.0"/>
 	</oaf_attribute>
@@ -40,7 +40,7 @@
 </oaf_server>
 
 <oaf_server iid="OAFIID:SquareItem_Factory" type="exe"
-	location="@LIBEXECDIR@/square">
+	location="@SAMPLESDIR@/square">
 	<oaf_attribute name="repo_ids" type="stringv">
 		<item value="IDL:Bonobo/GenericFactory:1.0"/>
                 <item value="IDL:Bonobo/Unknown:1.0"/>
@@ -60,7 +60,7 @@
 </oaf_server>
 
 <oaf_server iid="OAFIID:Square_ControllerFactory" type="exe"
-	location="@LIBEXECDIR@/square">
+	location="@SAMPLESDIR@/square">
 	<oaf_attribute name="repo_ids" type="stringv">
 		<item value="IDL:Bonobo/GenericFactory:1.0"/>
 	</oaf_attribute>

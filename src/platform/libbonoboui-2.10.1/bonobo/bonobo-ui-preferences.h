@@ -26,7 +26,7 @@ void bonobo_ui_preferences_add_engine    (BonoboUIEngine *engine);
 void bonobo_ui_preferences_remove_engine (BonoboUIEngine *engine);
 
 /* Default toolbar style */
-BonoboUIToolbarStyle bonobo_ui_preferences_get_toolbar_style (void);
+GtkToolbarStyle bonobo_ui_preferences_get_toolbar_style (void);
 /* Whether menus have icons */
 gboolean bonobo_ui_preferences_get_menus_have_icons   (void);
 /* Whether menus can be torn off */

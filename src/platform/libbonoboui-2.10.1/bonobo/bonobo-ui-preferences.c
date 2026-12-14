@@ -152,10 +152,10 @@ bonobo_ui_preferences_get_ ## c_name (void)                      \
 }
 
 
-BonoboUIToolbarStyle
+GtkToolbarStyle
 bonobo_ui_preferences_get_toolbar_style (void)
 {
-	BonoboUIToolbarStyle style;
+	GtkToolbarStyle style;
 	char *str;
 
 	if (!client)

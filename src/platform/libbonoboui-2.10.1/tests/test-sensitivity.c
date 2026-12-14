@@ -52,8 +52,8 @@ make_inprocess_control (BonoboUIContainer *uic)
 }
 
 
-static guint
-container_create (void)
+static gboolean
+container_create (gpointer data)
 {
 	GtkWidget       *control;
 	GtkWidget       *box;
@@ -187,7 +187,6 @@ int
 main (int argc, char **argv)
 {
 	CORBA_Environment ev;
-	CORBA_ORB orb;
 	CORBA_exception_init (&ev);
 
 	/* Encorage -lefence to play ball */
@@ -197,13 +196,11 @@ main (int argc, char **argv)
 			    LIBBONOBOUI_MODULE,
 			    argc, argv, NULL);
 
-	orb = bonobo_orb ();
-
 	/*
 	 * We can't make any CORBA calls unless we're in the main
 	 * loop.  So we delay creating the container here.
 	 */
-	gtk_idle_add ((GtkFunction) container_create, NULL);
+	g_idle_add (container_create, NULL);
 
 	bonobo_main ();
 

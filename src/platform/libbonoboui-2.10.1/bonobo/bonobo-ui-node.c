@@ -99,6 +99,7 @@ bonobo_ui_node_copy (BonoboUINode *node,
 			BonoboUINode *child;
 			
 			child = bonobo_ui_node_copy (l, TRUE);
+			child->parent = copy;
 
 			if (!last)
 				copy->children = child;
@@ -258,7 +259,7 @@ bonobo_ui_node_move_children (BonoboUINode *from, BonoboUINode *to)
 static void
 node_free_attrs (BonoboUINode *node)
 {
-	int    i;
+	guint  i;
 
 	for (i = 0; i < node->attrs->len; i++)
 		if (attr (node, i).value)
@@ -351,7 +352,7 @@ bonobo_ui_node_get_data (BonoboUINode *node)
 static BonoboUIAttr *
 get_attr (BonoboUINode *node, GQuark  id, BonoboUIAttr **opt_space)
 {
-	int i;
+	guint i;
 	BonoboUIAttr *a;
 
 	if (opt_space)
@@ -383,7 +384,7 @@ do_set_attr (BonoboUINode *node,
 	a = get_attr (node, id, &space);
 
 	if (a) {
-		different = !value || strcmp (a->value, value);
+		different = !value || strcmp ((char *) a->value, value);
 
 		if (different) {
 			xmlFree (a->value);
@@ -392,7 +393,7 @@ do_set_attr (BonoboUINode *node,
 			if (!value) /* Unset the attribute */
 				a->id = 0;
 			else {
-				a->value = xmlStrdup (value);
+				a->value = xmlStrdup (BAD_CAST value);
 			}
 		}
 	} else {
@@ -401,12 +402,12 @@ do_set_attr (BonoboUINode *node,
 
 		if (space) {
 			space->id = id;
-			space->value = xmlStrdup (value);
+			space->value = xmlStrdup (BAD_CAST value);
 		} else {
 			BonoboUIAttr na;
 
 			na.id = id;
-			na.value = xmlStrdup (value);
+			na.value = xmlStrdup (BAD_CAST value);
 
 			g_array_append_val (node->attrs, na);
 		}
@@ -461,7 +462,7 @@ bonobo_ui_node_get_attr_by_id (BonoboUINode *node,
 	
 	a = get_attr (node, id, NULL);
 
-	return a ? a->value : NULL;
+	return a ? (const char *) a->value : NULL;
 }
 
 /**
@@ -478,8 +479,8 @@ char*
 bonobo_ui_node_get_attr (BonoboUINode *node,
                          const char   *name)
 {
-	return xmlStrdup (
-		bonobo_ui_node_get_attr_by_id (
+	return (char *) xmlStrdup (
+		BAD_CAST bonobo_ui_node_get_attr_by_id (
 			node, g_quark_from_string (name)));
 }
 
@@ -546,7 +547,7 @@ bonobo_ui_node_peek_content (BonoboUINode *node)
 char *
 bonobo_ui_node_get_content (BonoboUINode *node)
 {
-	return xmlStrdup (bonobo_ui_node_peek_content (node));
+	return (char *) xmlStrdup (BAD_CAST bonobo_ui_node_peek_content (node));
 }
 
 /**
@@ -657,7 +658,8 @@ bonobo_ui_node_free_string (char *str)
 gboolean
 bonobo_ui_node_transparent (BonoboUINode *node)
 {
-	gboolean ret = FALSE;
+	guint i;
+	gboolean has_name = FALSE;
 	static GQuark  name_id = 0;
 	static GQuark  separator_id;
 
@@ -670,19 +672,18 @@ bonobo_ui_node_transparent (BonoboUINode *node)
 	}
 
 	if (node->content)
-		ret = FALSE;
+		return FALSE;
 
-	else if (node->attrs->len == 0)
+	for (i = 0; i < node->attrs->len; i++) {
+		if (attr (node, i).id == name_id)
+			has_name = TRUE;
 
-		if (node->name_id == separator_id)
-			ret = FALSE;
-		else
-			ret = TRUE;
+		/* A removed attribute leaves an entry without an id */
+		else if (attr (node, i).id != 0)
+			return FALSE;
+	}
 
-	else if (node->attrs->len == 1 && attr (node, 0).id == name_id)
-		ret = TRUE;
-
-	return ret;
+	return has_name || node->name_id != separator_id;
 }
 
 /**
@@ -697,7 +698,7 @@ void
 bonobo_ui_node_copy_attrs (const BonoboUINode *src,
 			   BonoboUINode       *dest)
 {
-	int i;
+	guint i;
 
 	if (dest->attrs)
 		node_free_attrs (dest);
@@ -787,14 +788,14 @@ uiStartElement (ParseState     *ps,
 	/* FIXME: we want to keep a stack of list end nodes
 	   here for speed ... */
 
-	node = bonobo_ui_node_new_child (ps->cur, name);
+	node = bonobo_ui_node_new_child (ps->cur, (const char *) name);
 
 	ps->cur = node;
 
 	for (i = 0; attrs && attrs [i]; i++) {
 		BonoboUIAttr a;
 
-		a.id = g_quark_from_string (attrs [i++]);
+		a.id = g_quark_from_string ((const char *) attrs [i++]);
 		a.value = xmlStrdup (attrs [i]);
 
 		g_array_append_val (node->attrs, a);
@@ -832,7 +833,7 @@ uiEndElement (ParseState *ps, const xmlChar *name)
 static void
 uiCharacters (ParseState *ps, const xmlChar *chars, int len)
 {
-	g_string_append_len (ps->content, chars, len);
+	g_string_append_len (ps->content, (const char *) chars, len);
 }
 
 static void
@@ -890,6 +891,14 @@ static xmlSAXHandler bonoboSAXParser = {
 	(warningSAXFunc) uiWarning, /* warning */
 	(errorSAXFunc) uiError, /* error */
 	(fatalErrorSAXFunc) uiFatalError, /* fatalError */
+	NULL, /* getParameterEntity */
+	NULL, /* cdataBlock */
+	NULL, /* externalSubset */
+	0, /* initialized */
+	NULL, /* _private */
+	NULL, /* startElementNs */
+	NULL, /* endElementNs */
+	NULL  /* serror */
 };
 
 static BonoboUINode *
@@ -1020,7 +1029,7 @@ internal_to_string (GString      *str,
 		    BonoboUINode *node,
 		    gboolean      recurse)
 {
-	int         i;
+	guint       i;
 	gboolean    contains;
 	const char *tag_name;
 
@@ -1040,7 +1049,7 @@ internal_to_string (GString      *str,
 		g_string_append   (str, g_quark_to_string (a->id));
 		g_string_append_c (str, '=');
 		g_string_append_c (str, '\"');
-		append_escaped_text (str, a->value);
+		append_escaped_text (str, (const char *) a->value);
 		g_string_append_c (str, '\"');
 	}
 
@@ -1066,31 +1075,6 @@ internal_to_string (GString      *str,
 		g_string_append   (str, "/>\n");
 }
 
-#if 0
-static void
-validate_tree (BonoboUINode *node)
-{
-	BonoboUINode *l, *last = NULL;
-
-	if (!node)
-		return;
-
-	for (l = node->children; l; l = l->next) {
-
-		if (l->parent != node)
-			g_warning ("Parent chaining error on '%p' parent %p should be %p",
-				   l, l->parent, node);
-
-		if (l->prev != last)
-			g_warning ("Previous chaining error on '%p' prev %p should be %p",
-				   l, l->prev, last);
-		validate_tree (l);
-		
-		last = l;
-	}
-}
-#endif
-
 /**
  * bonobo_ui_node_to_string:
  * @node: the node tree
@@ -1105,14 +1089,12 @@ char *
 bonobo_ui_node_to_string (BonoboUINode *node,
 			  gboolean      recurse)
 {
-	GString *str = g_string_sized_new (64);
+	GString *str;
 
 	g_return_val_if_fail (node != NULL, NULL);
 
+	str = g_string_sized_new (64);
 	internal_to_string (str, node, recurse);
-
-/*	fprintf (stderr, "nodes to string: '%s'", str->str); */
-/*	validate_tree (node); */
 
 	return g_string_free (str, FALSE);
 }
@@ -1153,7 +1135,7 @@ bonobo_ui_node_get_path_child (BonoboUINode *node,
 		BonoboUIAttr *a;
 
 		if ((a = get_attr (l, name_string_id, NULL)) && a->value &&
-		    !strcmp (a->value, name))
+		    !strcmp ((const char *) a->value, name))
 			return l;
 
 		if (l->name_id && l->name_id == name_as_quark)

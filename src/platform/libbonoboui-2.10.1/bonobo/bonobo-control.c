@@ -89,7 +89,7 @@ control_frame_connection_died_cb (gpointer connection,
 
 	bonobo_control_disconnected (control);
 
-	dprintf ("The remote control frame died unexpectedly");
+	bonobo_ui_trace ("The remote control frame died unexpectedly");
 	bonobo_object_unref (BONOBO_OBJECT (control));
 }
 
@@ -111,7 +111,7 @@ bonobo_control_add_listener (CORBA_Object        object,
 	case ORBIT_CONNECTION_CONNECTED:
 		break;
 	default:
-		dprintf ("premature CORBA_Object death");
+		bonobo_ui_trace ("premature CORBA_Object death");
 		bonobo_exception_general_error_set (
 			ev, NULL, "Control died prematurely");
 		break;
@@ -127,10 +127,9 @@ bonobo_control_add_listener (CORBA_Object        object,
 Bonobo_Gdk_WindowId
 bonobo_control_window_id_from_x11 (guint32 x11_id)
 {
-	guchar str[32];
+	char str[32];
 
-	snprintf (str, 31, "%d", x11_id);
-	str[31] = '\0';
+	snprintf (str, sizeof (str), "%u", x11_id);
 
 /*	printf ("Mangled %d to '%s'\n", x11_id, str);*/
 
@@ -157,7 +156,7 @@ bonobo_control_x11_from_window_id (const CORBA_char *id)
 
 	elements = g_strsplit (id, ":", -1);
 	if (elements && elements [0])
-		x11_id = strtol (elements [0], NULL, 10);
+		x11_id = strtoul (elements [0], NULL, 10);
 	else {
 #if defined (GDK_WINDOWING_X11)
 		g_warning ("Serious X id mangling error");
@@ -384,7 +383,7 @@ impl_Bonobo_Control_getWindowId (PortableServer_Servant servant,
 
 	x11_id = gtk_plug_get_id (GTK_PLUG (control->priv->plug));
 		
-	dprintf ("plug id %d\n", x11_id);
+	bonobo_ui_trace ("plug id %u\n", x11_id);
 
 	return bonobo_control_window_id_from_x11 (x11_id);
 }
@@ -606,9 +605,12 @@ bonobo_control_life_set_purge (long ms)
 static gboolean
 never_got_frame_timeout (gpointer user_data)
 {
+	BonoboControl *control = user_data;
+
 	g_warning ("Never got frame, control died - abnormal exit condition");
 
-	bonobo_control_disconnected (user_data);
+	control->priv->no_frame_timeout_id = 0;
+	bonobo_control_disconnected (control);
 	
 	return FALSE;
 }
@@ -731,7 +733,7 @@ bonobo_control_destroy (BonoboObject *object)
 {
 	BonoboControl *control = (BonoboControl *) object;
 
-	dprintf ("bonobo_control_destroy %p\n", object);
+	bonobo_ui_trace ("bonobo_control_destroy %p\n", (void *) object);
 
 	if (control->priv->plug)
 		bonobo_control_set_plug (control, NULL);
@@ -768,7 +770,7 @@ bonobo_control_finalize (GObject *object)
 {
 	BonoboControl *control = BONOBO_CONTROL (object);
 
-	dprintf ("bonobo_control_finalize %p\n", object);
+	bonobo_ui_trace ("bonobo_control_finalize %p\n", (void *) object);
 
 	g_free (control->priv);
 
@@ -1193,23 +1195,8 @@ window_transient_realize_gdk_cb (GtkWidget *widget)
 static void
 window_transient_unrealize_gdk_cb (GtkWidget *widget)
 {
-	GdkWindow *win;
-
-	win = g_object_get_data (G_OBJECT (widget), "transient");
-	g_return_if_fail (win != NULL);
-
 	gdk_property_delete (
-		win, gdk_atom_intern ("WM_TRANSIENT_FOR", FALSE));
-}
-
-
-static void
-window_transient_destroy_gdk_cb (GtkWidget *widget)
-{
-	GdkWindow *win;
-	
-	if ((win = g_object_get_data (G_OBJECT (widget), "transient")))
-		g_object_unref (win);
+		widget->window, gdk_atom_intern ("WM_TRANSIENT_FOR", FALSE));
 }
 
 static void       
@@ -1220,9 +1207,8 @@ window_set_transient_for_gdk (GtkWindow *window,
 	g_return_if_fail (g_object_get_data (
 		G_OBJECT (window), "transient") == NULL);
 
-	g_object_ref (parent);
-
-	g_object_set_data (G_OBJECT (window), "transient", parent);
+	g_object_set_data_full (G_OBJECT (window), "transient",
+				g_object_ref (parent), g_object_unref);
 
 	if (GTK_WIDGET_REALIZED (window)) {
 #ifdef TRANSIENT_DEBUG
@@ -1245,10 +1231,6 @@ window_set_transient_for_gdk (GtkWindow *window,
 	g_signal_connect (
 		window, "unrealize",
 		G_CALLBACK (window_transient_unrealize_gdk_cb), NULL);
-	
-	g_signal_connect (
-		window, "destroy",
-		G_CALLBACK (window_transient_destroy_gdk_cb), NULL);
 }
 
 /**
@@ -1342,10 +1324,10 @@ bonobo_control_unset_transient_for (BonoboControl     *control,
 	g_signal_handlers_disconnect_by_func (
 		window, G_CALLBACK (window_transient_unrealize_gdk_cb), NULL);
 	
-	g_signal_handlers_disconnect_by_func (
-		window, G_CALLBACK (window_transient_destroy_gdk_cb), NULL);
+	if (GTK_WIDGET_REALIZED (window))
+		window_transient_unrealize_gdk_cb (GTK_WIDGET (window));
 
-	window_transient_unrealize_gdk_cb (GTK_WIDGET (window));
+	g_object_set_data (G_OBJECT (window), "transient", NULL);
 }
 
 void
@@ -1359,13 +1341,13 @@ bonobo_control_set_plug (BonoboControl *control,
 	if ((BonoboPlug *) control->priv->plug == plug)
 		return;
 
-	dprintf ("bonobo_control_set_plug (%p, %p) [%p]\n",
-		 control, plug, control->priv->plug);
+	bonobo_ui_trace ("bonobo_control_set_plug (%p, %p) [%p]\n",
+		 (void *) control, (void *) plug, (void *) control->priv->plug);
 
 	old_plug = (BonoboPlug *) control->priv->plug;
 
 	if (plug)
-		control->priv->plug = g_object_ref (plug);
+		control->priv->plug = GTK_WIDGET (g_object_ref (plug));
 	else
 		control->priv->plug = NULL;
 

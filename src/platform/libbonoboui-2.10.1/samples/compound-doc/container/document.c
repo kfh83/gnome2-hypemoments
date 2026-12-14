@@ -20,7 +20,7 @@ enum SIGNALS {
 };
 static guint signals [LAST_SIGNAL] = { 0 };
 
-void
+static void
 sample_doc_finalize (GObject *obj)
 {
 	SampleDoc *doc = SAMPLE_DOC (obj);
@@ -83,12 +83,13 @@ sample_doc_get_type (void)
 			sizeof (SampleDocClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) sample_doc_class_init,
+			(GClassInitFunc) G_CALLBACK (sample_doc_class_init),
 			NULL,
 			NULL, /* class_data */
 			sizeof (SampleDoc),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) sample_doc_instance_init
+			(GInstanceInitFunc) G_CALLBACK (sample_doc_instance_init),
+			NULL /* value_table */
 		};
 		
 		type = g_type_register_static (G_TYPE_OBJECT, "SampleDoc",

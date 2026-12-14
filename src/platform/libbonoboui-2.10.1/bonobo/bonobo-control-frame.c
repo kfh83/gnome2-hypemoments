@@ -70,7 +70,7 @@ control_connection_died_cb (gpointer connection,
 
 	g_return_if_fail (frame != NULL);
 
-	dprintf ("The remote control end died unexpectedly");
+	bonobo_ui_trace ("The remote control end died unexpectedly\n");
 
 	CORBA_exception_init (&ev);
 
@@ -108,7 +108,7 @@ impl_Bonobo_ControlFrame_getToplevelId (PortableServer_Servant  servant,
 
 	if (BONOBO_IS_PLUG (toplev)) { 
 		BonoboControl      *control;
-		Bonobo_ControlFrame frame;
+		Bonobo_ControlFrame parent_frame;
 
 		control = bonobo_plug_get_control (BONOBO_PLUG (toplev));
 		if (!control) {
@@ -117,14 +117,20 @@ impl_Bonobo_ControlFrame_getToplevelId (PortableServer_Servant  servant,
 			return CORBA_string_dup ("");
 		}
 
-		frame = bonobo_control_get_control_frame (control, ev);
-		if (frame == CORBA_OBJECT_NIL) {
+		parent_frame = bonobo_control_get_control_frame (control, ev);
+		if (parent_frame == CORBA_OBJECT_NIL) {
 			g_warning ("No control frame associated with control from "
 				   "which to get transient parent");
 			return CORBA_string_dup ("");
 		}
 
-		id = Bonobo_ControlFrame_getToplevelId (frame, ev);
+		id = Bonobo_ControlFrame_getToplevelId (parent_frame, ev);
+		CORBA_Object_release (parent_frame, NULL);
+
+	} else if (toplev->window == NULL) {
+		g_warning ("The toplevel window has no X window yet");
+		return CORBA_string_dup ("");
+
 	} else
 #if defined (GDK_WINDOWING_X11)
 		id = bonobo_control_window_id_from_x11 (
@@ -207,53 +213,6 @@ impl_Bonobo_ControlFrame_activateURI (PortableServer_Servant  servant,
 		       (const char *) uri, (gboolean) relative);
 }
 
-#ifdef DEBUG_CONTROL
-static void
-dump_geom (GdkWindow *window)
-{
-	gint x, y, width, height, depth;
-	
-	gdk_window_get_geometry (window, &x, &y,
-				 &width, &height, &depth);
-	
-	fprintf (stderr, "geom (%d, %d), (%d, %d), %d ",
-		 x, y, width, height, depth);
-}
-
-static void
-dump_gdk_tree (GdkWindow *window)
-{
-	GList     *l;
-	GtkWidget *widget = NULL;
-
-	gdk_window_get_user_data (window, (gpointer) &widget);
-
-	fprintf (stderr, "Window %p (parent %p) ", window,
-		 gdk_window_get_parent (window));
-
-	dump_geom (window);
-
-	if (widget) {
-		fprintf (stderr, "has widget '%s' %s ",
-			 g_type_name_from_instance ((gpointer) widget),
-			 GTK_WIDGET_VISIBLE (widget) ? "visible" : "hidden");
-	} else
-		fprintf (stderr, "No widget ");
-
-	fprintf (stderr, "gdk: %s %s ", 
-		 gdk_window_is_visible (window) ? "visible" : "invisible",
-		 gdk_window_is_viewable (window) ? "viewable" : "not viewable");
-	
-	l = gdk_window_peek_children (window);
-	fprintf (stderr, "%d children:\n", g_list_length (l));
-
-	for (; l; l = l->next)
-		dump_gdk_tree (l->data);
-
-	fprintf (stderr, "\n");
-}
-#endif
-
 static CORBA_char *
 bonobo_control_frame_get_remote_window_id (BonoboControlFrame *frame,
 					   CORBA_Environment  *ev)
@@ -285,15 +244,13 @@ bonobo_control_frame_get_remote_window (BonoboControlFrame *frame,
 
 	g_return_if_fail (BONOBO_IS_CONTROL_FRAME (frame));
 
-	dprintf ("bonobo_control_frame_get_remote_window "
-		 "%p %p %d %p\n", frame->priv, frame->priv->socket,
-		 GTK_WIDGET_REALIZED (frame->priv->socket),
-		 frame->priv->control);
-
 	if (!frame->priv || !frame->priv->socket ||
 	    !GTK_WIDGET_REALIZED (frame->priv->socket) ||
 	    frame->priv->control == CORBA_OBJECT_NIL)
 		return;
+
+	bonobo_ui_trace ("bonobo_control_frame_get_remote_window %p %p\n",
+			 (void *) frame->priv->socket, (void *) frame->priv->control);
 
 	if (!opt_ev) {
 		CORBA_exception_init (&tmp_ev);
@@ -304,7 +261,7 @@ bonobo_control_frame_get_remote_window (BonoboControlFrame *frame,
 	/* Introduce ourselves to the Control. */
 	id = bonobo_control_frame_get_remote_window_id (frame, ev);
 	if (BONOBO_EX (ev)) {
-		dprintf ("getWindowId exception\n");
+		bonobo_ui_trace ("getWindowId exception\n");
 		bonobo_object_check_env (BONOBO_OBJECT (frame),
 					 frame->priv->control, ev);
 
@@ -313,7 +270,7 @@ bonobo_control_frame_get_remote_window (BonoboControlFrame *frame,
 		BonoboPlug *plug = NULL;
 
 		xid = bonobo_control_x11_from_window_id (id);
-		dprintf ("setFrame id '%s' (=%d)\n", id, xid);
+		bonobo_ui_trace ("setFrame id '%s' (=%lu)\n", id, (gulong) xid);
 		CORBA_free (id);
 
 		{
@@ -393,7 +350,7 @@ bonobo_control_frame_dispose (GObject *object)
 {
 	BonoboControlFrame *frame = BONOBO_CONTROL_FRAME (object);
 
-	dprintf ("bonobo_control_frame_dispose %p\n", object);
+	bonobo_ui_trace ("bonobo_control_frame_dispose %p\n", (void *) object);
 
 	if (frame->priv->socket)
 		bonobo_control_frame_set_socket (frame, NULL);
@@ -414,7 +371,7 @@ bonobo_control_frame_finalize (GObject *object)
 {
 	BonoboControlFrame *frame = BONOBO_CONTROL_FRAME (object);
 
-	dprintf ("bonobo_control_frame_finalize %p\n", object);
+	bonobo_ui_trace ("bonobo_control_frame_finalize %p\n", (void *) object);
 
 	g_free (frame->priv);
 	
@@ -798,6 +755,7 @@ bonobo_control_frame_bind_to_control (BonoboControlFrame *frame,
 		/* Unset ourselves as the frame */
 		Bonobo_Control_setFrame (frame->priv->control,
 					 CORBA_OBJECT_NIL, ev);
+		CORBA_exception_free (ev);
 
 		if (frame->priv->control != CORBA_OBJECT_NIL)
 			bonobo_object_release_unref (frame->priv->control, ev);
@@ -1089,7 +1047,7 @@ bonobo_control_frame_set_socket (BonoboControlFrame *frame,
 	old_socket = (BonoboSocket *) frame->priv->socket;
 
 	if (socket)
-		frame->priv->socket = g_object_ref (socket);
+		frame->priv->socket = GTK_WIDGET (g_object_ref (socket));
 	else
 		frame->priv->socket = NULL;
 
@@ -1124,8 +1082,6 @@ bonobo_control_frame_get_popup_component (BonoboControlFrame *control_frame,
 	if (control_frame->priv->control == CORBA_OBJECT_NIL)
 		return NULL;
 
-	ui_component = bonobo_ui_component_new_default ();
-
 	if (!opt_ev) {
 		CORBA_exception_init (&tmp_ev);
 		ev = &tmp_ev;
@@ -1135,21 +1091,24 @@ bonobo_control_frame_get_popup_component (BonoboControlFrame *control_frame,
 	popup_container = Bonobo_Control_getPopupContainer (
 		control_frame->priv->control, ev);
 
-	if (BONOBO_EX (ev))
+	if (BONOBO_EX (ev)) {
+		if (!opt_ev)
+			CORBA_exception_free (ev);
 		return NULL;
+	}
 
+	ui_component = bonobo_ui_component_new_default ();
 	bonobo_ui_component_set_container (ui_component, popup_container, ev);
 
-	Bonobo_Unknown_unref (popup_container, ev);
-
-	if (ev->_major != CORBA_NO_EXCEPTION) {
+	if (BONOBO_EX (ev)) {
 		bonobo_object_unref (BONOBO_OBJECT (ui_component));
 		ui_component = NULL;
 	}
 
-	if (!opt_ev) {
+	bonobo_object_release_unref (popup_container, NULL);
+
+	if (!opt_ev)
 		CORBA_exception_free (ev);
-	}
 
 	return ui_component;
 }

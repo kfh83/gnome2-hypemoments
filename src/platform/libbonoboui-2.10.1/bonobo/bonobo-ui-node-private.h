@@ -20,7 +20,7 @@ struct _BonoboUINode {
 	/* The useful bits */
 	GQuark        name_id;
 	int           ref_count;
-	xmlChar      *content;
+	char         *content;
 	GArray       *attrs;
 	gpointer      user_data;
 };

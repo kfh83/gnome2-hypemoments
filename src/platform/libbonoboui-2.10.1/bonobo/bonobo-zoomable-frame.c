@@ -377,7 +377,7 @@ bonobo_zoomable_frame_get_preferred_zoom_levels (BonoboZoomableFrame *zoomable_f
 	CORBA_Environment ev;
 	Bonobo_ZoomLevelList *zoom_levels;
 	GList *list = NULL;
-	int i;
+	CORBA_unsigned_long i;
 
 	g_return_val_if_fail (BONOBO_IS_ZOOMABLE_FRAME (zoomable_frame), NULL);
 
@@ -418,7 +418,7 @@ bonobo_zoomable_frame_get_preferred_zoom_level_names (BonoboZoomableFrame *zooma
 	CORBA_Environment ev;
 	Bonobo_ZoomLevelNameList *zoom_level_names;
 	GList *list = NULL;
-	int i;
+	CORBA_unsigned_long i;
 
 	g_return_val_if_fail (BONOBO_IS_ZOOMABLE_FRAME (zoomable_frame), NULL);
 

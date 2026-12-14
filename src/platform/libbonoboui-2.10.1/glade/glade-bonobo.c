@@ -76,7 +76,7 @@ glade_bonobo_widget_new (GladeXML        *xml,
 	GObjectClass *oclass;
 	BonoboControlFrame *cf;
 	Bonobo_PropertyBag pb;
-	gint i;
+	guint i;
 
 	for (i = 0; i < info->n_properties; i++) {
 		if (!strcmp (info->properties[i].name, "moniker")) {
@@ -131,6 +131,9 @@ glade_bonobo_widget_new (GladeXML        *xml,
 			CORBA_TypeCode tc =
 				bonobo_property_bag_client_get_property_type (pb, name, NULL);
 
+			if (!tc)
+				continue;
+
 			switch (tc->kind) {
 			case CORBA_tk_boolean:
 				bonobo_property_bag_client_set_value_gboolean (pb, name,
@@ -157,6 +160,7 @@ glade_bonobo_widget_new (GladeXML        *xml,
 				g_warning ("Unhandled type %d for `%s'", tc->kind, name);
 				break;
 			}
+			CORBA_Object_release ((CORBA_Object) tc, NULL);
 		} else {
 			g_warning ("could not handle property `%s'", name);
 		}
@@ -203,7 +207,7 @@ add_dock_item (GladeXML *xml,
 	BonoboDockPlacement placement;
 	guint band, offset;
 	int position;
-	int i;
+	guint i;
 	GtkWidget *child;
 	
 	band = offset = position = 0;
@@ -237,7 +241,7 @@ add_dock_item (GladeXML *xml,
 static void
 dock_build_children (GladeXML *xml, GtkWidget *w, GladeWidgetInfo *info)
 {
-	int i;
+	guint i;
 	GtkWidget *child;
 	GladeChildInfo *childinfo;
 

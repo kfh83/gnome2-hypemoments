@@ -34,13 +34,16 @@ enum {
 	LAST_SIGNAL
 };
 
-static gint gcc_signals [LAST_SIGNAL] = { 0, 0, };
+static guint gcc_signals [LAST_SIGNAL] = { 0, 0, };
 
 typedef BonoboCanvasComponent Gcc;
 #define GCC(x) BONOBO_CANVAS_COMPONENT(x)
 
 struct _BonoboCanvasComponentPrivate {
 	GnomeCanvasItem   *item;
+
+	/* The window of the canvas itself, while it draws on the container's */
+	GdkWindow         *own_window;
 };
 
 #define PARENT_TYPE BONOBO_TYPE_OBJECT
@@ -52,12 +55,15 @@ static GObjectClass *gcc_parent_class;
 
 static gboolean do_update_flag = FALSE;
 
-typedef struct
-{
-        gpointer *arg1;
-        gpointer *arg2;
-} EmitLater;
+typedef struct {
+	GtkWidget *canvas;
+	GdkEvent  *event;
+} EventLater;
 
+typedef struct {
+	BonoboCanvasComponent *component;
+	Bonobo_Canvas_DRect    bbox;
+} BoundsLater;
 
 static gboolean
 CORBA_SVP_Segment_to_SVPSeg (Bonobo_Canvas_SVPSegment *seg, ArtSVPSeg *art_seg)
@@ -85,12 +91,13 @@ CORBA_SVP_Segment_to_SVPSeg (Bonobo_Canvas_SVPSegment *seg, ArtSVPSeg *art_seg)
 }
 
 static void
-free_seg (ArtSVPSeg *seg)
+free_svp (ArtSVP *svp)
 {
-	g_assert (seg != NULL);
-	g_assert (seg->points != NULL);
-	
-	art_free (seg->points);
+	int i;
+
+	for (i = 0; i < svp->n_segs; i++)
+		art_free (svp->segs [i].points);
+	art_free (svp);
 }
 
 /*
@@ -120,6 +127,7 @@ CORBA_UTA (ArtUta *uta)
 		CORBA_free (cuta);
 		return NULL;
 	}
+	CORBA_sequence_set_release (&cuta->utiles, TRUE);
 		
 	cuta->x0 = uta->x0;
 	cuta->y0 = uta->y0;
@@ -222,32 +230,18 @@ impl_Bonobo_Canvas_Component_update (PortableServer_Servant     servant,
 		if (svp == NULL)
 			goto fail;
 
-		svp->n_segs = clip_path->_length;
-		
-		for (i = 0; svp->n_segs; i++) {
-			gboolean ok;
-		
-			ok = CORBA_SVP_Segment_to_SVPSeg (&clip_path->_buffer [i], &svp->segs [i]);
-
-			if (!ok) {
-				int j;
-
-				for (j = 0; j < i; j++) {
-					free_seg (&svp->segs [j]);
-					art_free (svp);
-					goto fail;
-				}
+		for (svp->n_segs = 0; svp->n_segs < (int) clip_path->_length; svp->n_segs++) {
+			if (!CORBA_SVP_Segment_to_SVPSeg (
+				&clip_path->_buffer [svp->n_segs],
+				&svp->segs [svp->n_segs])) {
+				free_svp (svp);
+				svp = NULL;
+				goto fail;
 			}
 		}
 	}
 
 	invoke_update (item, (double *)aff, svp, flags);
-
-	if (svp){
-		for (i = 0; i < svp->n_segs; i++)
-			free_seg (&svp->segs [i]);
-		art_free (svp);
-	}
 
  fail:
 	if (getenv ("CC_DEBUG"))
@@ -259,6 +253,8 @@ impl_Bonobo_Canvas_Component_update (PortableServer_Servant     servant,
 
 	cuta = CORBA_UTA (item->canvas->redraw_area);
 	if (cuta == NULL) {
+		if (svp)
+			free_svp (svp);
 		CORBA_exception_set_system (ev, ex_CORBA_NO_MEMORY, CORBA_COMPLETED_NO);
 		return NULL;
 	}
@@ -270,6 +266,9 @@ impl_Bonobo_Canvas_Component_update (PortableServer_Servant     servant,
         /* Clears flags for root item. */
 	(* gci_class->update) (item->canvas->root, affine, svp, flags);
 
+	if (svp)
+		free_svp (svp);
+
 	if (item->canvas->redraw_area) {
 		art_uta_free (item->canvas->redraw_area);
 		item->canvas->redraw_area = NULL;
@@ -278,8 +277,6 @@ impl_Bonobo_Canvas_Component_update (PortableServer_Servant     servant,
 	
 	return cuta;
 }
-
-static GdkGC *the_gc;
 
 static void
 impl_Bonobo_Canvas_Component_realize (PortableServer_Servant  servant,
@@ -297,7 +294,14 @@ impl_Bonobo_Canvas_Component_realize (PortableServer_Servant  servant,
 		return;
 	}
 
-	the_gc = gdk_gc_new (gdk_window);
+	/* The item is realized since its creation, on the window of the local canvas */
+	if (GTK_OBJECT_FLAGS (item) & GNOME_CANVAS_ITEM_REALIZED)
+		ICLASS (item)->unrealize (item);
+
+	if (gcc->priv->own_window)
+		g_object_unref (item->canvas->layout.bin_window);
+	else
+		gcc->priv->own_window = item->canvas->layout.bin_window;
 	item->canvas->layout.bin_window = gdk_window;
 	ICLASS (item)->realize (item);
 }
@@ -311,9 +315,10 @@ impl_Bonobo_Canvas_Component_unrealize (PortableServer_Servant servant,
 
 	ICLASS (item)->unrealize (item);
 
-	if (item->canvas->layout.bin_window) {
+	if (gcc->priv->own_window) {
 		g_object_unref (item->canvas->layout.bin_window);
-		item->canvas->layout.bin_window = NULL;
+		item->canvas->layout.bin_window = gcc->priv->own_window;
+		gcc->priv->own_window = NULL;
 	}
 }
 
@@ -338,23 +343,6 @@ impl_Bonobo_Canvas_Component_unmap (PortableServer_Servant servant,
 }
 
 static void
-my_gdk_pixmap_foreign_release (GdkPixmap *pixmap)
-{
-	GdkWindowObject *priv = (GdkWindowObject *) pixmap;
-
-	if (G_OBJECT (priv)->ref_count != 1){
-		g_warning ("This item is keeping a refcount to a foreign pixmap");
-		return;
-	}
-
-#ifdef FIXME
-	gdk_xid_table_remove (priv->xwindow);
-	g_dataset_destroy (priv);
-	g_free (priv);
-#endif
-}
-
-static void
 impl_Bonobo_Canvas_Component_draw (PortableServer_Servant        servant,
 				   const Bonobo_Canvas_State    *state,
 				   const CORBA_char             *drawable_id,
@@ -366,12 +354,18 @@ impl_Bonobo_Canvas_Component_draw (PortableServer_Servant        servant,
 {
 	Gcc *gcc = GCC (bonobo_object_from_servant (servant));
 	GnomeCanvasItem *item = GNOME_CANVAS_ITEM (gcc->priv->item);
+	GdkDisplay *display = gtk_widget_get_display (GTK_WIDGET (item->canvas));
+	GdkNativeWindow xid = bonobo_control_x11_from_window_id (drawable_id);
 	GdkPixmap *pix;
-	
+
 	gdk_flush ();
-	pix = gdk_pixmap_foreign_new_for_display
-		(gtk_widget_get_display (GTK_WIDGET (item->canvas)),
-		 bonobo_control_x11_from_window_id (drawable_id));
+
+	/* A container in the same process has the pixmap already */
+	pix = gdk_pixmap_lookup_for_display (display, xid);
+	if (pix)
+		g_object_ref (pix);
+	else
+		pix = gdk_pixmap_foreign_new_for_display (display, xid);
 
 	if (pix == NULL){
 		g_warning ("Invalid window id passed='%s'", drawable_id);
@@ -381,8 +375,8 @@ impl_Bonobo_Canvas_Component_draw (PortableServer_Servant        servant,
 	restore_state (item, state);
 	ICLASS (item)->draw (item, pix, x, y, width, height);
 
-	my_gdk_pixmap_foreign_release (pix);
 	gdk_flush ();
+	g_object_unref (pix);
 }
 
 static void
@@ -627,7 +621,7 @@ handle_event(GtkWidget *canvas, GdkEvent *ev)
                         retval = (klass->key_release_event)(canvas, &ev->key);
                         break;
                 case GDK_FOCUS_CHANGE:
-                        if (&ev->focus_change.in)
+                        if (ev->focus_change.in)
                                 retval = (klass->focus_in_event)(canvas,
                                         &ev->focus_change);
                         else
@@ -643,15 +637,18 @@ handle_event(GtkWidget *canvas, GdkEvent *ev)
 }
 
 static gboolean
-handle_event_later (EmitLater *data)
+handle_event_later (gpointer user_data)
 {
-        GtkWidget *canvas = GTK_WIDGET(data->arg1);
-        GdkEvent *event = (GdkEvent *)data->arg2;
+	EventLater *data = user_data;
 
-        handle_event(canvas, event);
-        gdk_event_free(event);
-        g_free(data);
-        return FALSE;
+	if (GTK_WIDGET_REALIZED (data->canvas))
+		handle_event (data->canvas, data->event);
+
+	gdk_event_free (data->event);
+	g_object_unref (data->canvas);
+	g_free (data);
+
+	return FALSE;
 }
 
 /*
@@ -666,12 +663,13 @@ impl_Bonobo_Canvas_Component_event (PortableServer_Servant     servant,
 {
 	Gcc *gcc = GCC (bonobo_object_from_servant (servant));
 	GnomeCanvasItem *item = GNOME_CANVAS_ITEM (gcc->priv->item);
-	GdkEvent *gdk_event = gdk_event_new(GDK_NOTHING);
+	GdkEvent *gdk_event;
 	CORBA_boolean retval = FALSE;
-        EmitLater *data;
+        EventLater *data;
 
 	restore_state (item, state);
-        
+
+        gdk_event = gdk_event_new(GDK_NOTHING);
         gdk_event->any.window = item->canvas->layout.bin_window;
         g_object_ref(gdk_event->any.window);
 
@@ -695,12 +693,12 @@ impl_Bonobo_Canvas_Component_event (PortableServer_Servant     servant,
                 gdk_event_free(gdk_event);
         }
         else {
-                data = g_new0(EmitLater, 1);
-                data->arg1 = (gpointer)item->canvas;
-                data->arg2 = (gpointer)gdk_event;
+                data = g_new0(EventLater, 1);
+                data->canvas = g_object_ref(GTK_WIDGET(item->canvas));
+                data->event = gdk_event;
                 /* has a higher priority then do_update*/
                 g_idle_add_full(GDK_PRIORITY_REDRAW-10,
-                                (GSourceFunc)handle_event_later, data, NULL);
+                                handle_event_later, data, NULL);
         }
 
 	return retval;
@@ -726,18 +724,23 @@ impl_Bonobo_Canvas_Component_setCanvasSize (PortableServer_Servant servant,
 	gtk_widget_size_allocate (GTK_WIDGET (item->canvas), &alloc);
 }
 
-static void
-set_bounds_later(EmitLater *data)
+static gboolean
+set_bounds_later (gpointer user_data)
 {
-        CORBA_Environment ev;
+	BoundsLater *data = user_data;
+	CORBA_Environment ev;
 
-        CORBA_exception_init (&ev);
+	CORBA_exception_init (&ev);
 
-        g_signal_emit(GCC(data->arg1), gcc_signals [SET_BOUNDS], 0, (const
-                                Bonobo_Canvas_DRect *) data->arg2, &ev);
+	g_signal_emit (data->component, gcc_signals [SET_BOUNDS], 0,
+		       &data->bbox, &ev);
 
-        g_free(data);
-        CORBA_exception_free(&ev);
+	CORBA_exception_free (&ev);
+
+	bonobo_object_unref (BONOBO_OBJECT (data->component));
+	g_free (data);
+
+	return FALSE;
 }
 
 static void
@@ -746,17 +749,17 @@ impl_Bonobo_Canvas_Component_setBounds (PortableServer_Servant     servant,
 					CORBA_Environment         *ev)
 {
 	Gcc *gcc = GCC (bonobo_object_from_servant (servant));
-        EmitLater *data;
+        BoundsLater *data;
 
         if (!do_update_flag) {
-                g_signal_emit (gcc, gcc_signals [SET_BOUNDS], 0, bbox, &ev);
+                g_signal_emit (gcc, gcc_signals [SET_BOUNDS], 0, bbox, ev);
         }
         else {
-                data = g_new0(EmitLater, 1);
-                data->arg1 = (gpointer)gcc;
-                data->arg2 = (gpointer)bbox;
+                data = g_new0(BoundsLater, 1);
+                data->component = bonobo_object_ref(gcc);
+                data->bbox = *bbox;
                 g_idle_add_full(GDK_PRIORITY_REDRAW-10,
-                                (GSourceFunc)set_bounds_later, data, NULL);
+                                set_bounds_later, data, NULL);
         }
 }
 
@@ -766,7 +769,8 @@ gcc_finalize (GObject *object)
 	Gcc *gcc = GCC (object);
 	GnomeCanvasItem *item = BONOBO_CANVAS_COMPONENT (object)->priv->item;
 
-	gtk_object_destroy (GTK_OBJECT (item->canvas));
+	/* The window that bonobo_canvas_new() made for the canvas */
+	gtk_widget_destroy (gtk_widget_get_toplevel (GTK_WIDGET (item->canvas)));
 	g_free (gcc->priv);
 
 	gcc_parent_class->finalize (object);
@@ -950,10 +954,15 @@ rih_dispose (GObject *obj)
 {
 	RootItemHack *rih = ROOT_ITEM_HACK (obj);
 
-	rih->proxy = bonobo_object_release_unref (rih->proxy, NULL);
+	/* The proxy has no reference count of its own */
+	CORBA_Object_release (rih->proxy, NULL);
+	rih->proxy = CORBA_OBJECT_NIL;
 
-	if (rih->orig_root)
+	/* The canvas's reference came along with its old root */
+	if (rih->orig_root) {
 		gtk_object_destroy (GTK_OBJECT (rih->orig_root));
+		g_object_unref (rih->orig_root);
+	}
 	rih->orig_root = NULL;
 
 	G_OBJECT_CLASS (rih_parent_class)->dispose (obj);
@@ -999,13 +1008,13 @@ rih_class_init (GObjectClass *klass)
 static GType
 root_item_hack_get_type (void)
 {
-	static GtkType type = 0;
+	static GType type = 0;
 
 	if (!type) {
 		GTypeInfo info = {
 			sizeof (RootItemHackClass),
 			NULL, NULL,
-			(GClassInitFunc) rih_class_init,
+			(GClassInitFunc) G_CALLBACK (rih_class_init),
 			NULL, NULL,
 			sizeof (RootItemHack),
 			0,
@@ -1044,16 +1053,16 @@ GnomeCanvas *
 bonobo_canvas_new (gboolean is_aa, Bonobo_Canvas_ComponentProxy proxy)
 {
 	GnomeCanvas *canvas;
-	GnomeCanvasItem *orig_root;
 
 	if (is_aa)
 		canvas = GNOME_CANVAS (gnome_canvas_new_aa ());
 	else
 		canvas = GNOME_CANVAS (gnome_canvas_new ());
 
-	orig_root = canvas->root;
-
-	canvas->root = GNOME_CANVAS_ITEM (root_item_hack_new (canvas, proxy));
+	/* The canvas would look for its handler on the new root */
+	g_signal_handler_disconnect (canvas->root, canvas->root_destroy_id);
+	canvas->root_destroy_id = 0;
+	canvas->root = GNOME_CANVAS_ITEM (g_object_ref_sink (root_item_hack_new (canvas, proxy)));
 
         /* A hack to prevent gtkwidget from issuing a warning about there not
            being a parent class. */
@@ -1208,7 +1217,16 @@ impl_Bonobo_canvas_component_factory_createCanvasItem (
         component = (*factory->priv->item_creator)(
                 /*factory,*/ pseudo_canvas, factory->priv->item_creator_data);
 
-        return bonobo_object_dup_ref (BONOBO_OBJREF (component), ev);
+	/* The caller gets the reference of the new component */
+        return CORBA_Object_duplicate (BONOBO_OBJREF (component), ev);
+}
+
+static void
+gccf_finalize (GObject *object)
+{
+	g_free (((BonoboCanvasComponentFactory *) object)->priv);
+
+	gccf_parent_class->finalize (object);
 }
 
 static void
@@ -1218,6 +1236,7 @@ bonobo_canvas_component_factory_class_init (
         POA_Bonobo_CanvasComponentFactory__epv *epv = &klass->epv;
 
         gccf_parent_class = g_type_class_peek_parent(klass);
+	G_OBJECT_CLASS (klass)->finalize = gccf_finalize;
         epv->createCanvasComponent = 
            impl_Bonobo_canvas_component_factory_createCanvasItem;
 }
@@ -1231,7 +1250,7 @@ bonobo_canvas_component_factory_init (BonoboCanvasComponentFactory *factory)
 BONOBO_TYPE_FUNC_FULL (BonoboCanvasComponentFactory,
                        Bonobo_CanvasComponentFactory,
                        BONOBO_TYPE_X_OBJECT,
-                       bonobo_canvas_component_factory);
+                       bonobo_canvas_component_factory)
 
 /**
  * bonobo_canvas_component_factory_new:

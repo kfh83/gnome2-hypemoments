@@ -7,6 +7,7 @@
  * Copyright 2000, 2001 Ximian, Inc.
  */
 #include <config.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include <gtk/gtkstock.h>
@@ -21,6 +22,9 @@
 #include <bonobo/bonobo-ui-util.h>
 #include <bonobo/bonobo-i18n.h>
 #include <bonobo/bonobo-ui-private.h>
+
+/* The placeholder that the help menu goes into */
+#define HELP_PLACEHOLDER "BuiltMenuItems"
 
 static gchar *find_pixmap_in_path (const gchar *filename);
 
@@ -79,14 +83,13 @@ read_byte (const char *start)
 	byte1 = start[0];
 	byte2 = start[1];
 
-	if (byte1 >= 128 || byte2 >= 128)
-		read_warning (start);
+	nibble1 = byte1 < 128 ? read_lut[byte1] : -1;
+	nibble2 = byte2 < 128 ? read_lut[byte2] : -1;
 
-	nibble1 = read_lut[byte1];
-	nibble2 = read_lut[byte2];
-
-	if (nibble1 < 0 || nibble2 < 0)
+	if (nibble1 < 0 || nibble2 < 0) {
 		read_warning (start);
+		return 0;
+	}
 
 	return (nibble1 << 4) + nibble2;
 }
@@ -94,8 +97,8 @@ read_byte (const char *start)
 static inline guint32
 read_four_bytes (const char *pos)
 {
-	return ((read_byte (pos) << 24) |
-		(read_byte (pos + 2) << 16) |
+	return (((guint32) read_byte (pos) << 24) |
+		((guint32) read_byte (pos + 2) << 16) |
 		(read_byte (pos + 4) << 8) |
 		(read_byte (pos + 6)));
 }
@@ -113,7 +116,8 @@ read_four_bytes (const char *pos)
 char *
 bonobo_ui_util_pixbuf_to_xml (GdkPixbuf *pixbuf)
 {
-	char   *xml, *dst, *src;
+	char   *xml, *dst;
+	const guchar *src;
 	int 	size, width, height, row, row_stride, col, byte_width;
 	gboolean has_alpha;
 			
@@ -174,8 +178,10 @@ GdkPixbuf *
 bonobo_ui_util_xml_to_pixbuf (const char *xml)
 {
 	GdkPixbuf 	*pixbuf;
-	int 		width, height, byte_width;
-	int             length, row_stride, col, row;
+	guint32		width, height;
+	gsize		length, byte_width, col;
+	guint32		row;
+	int		row_stride;
 	gboolean 	has_alpha;
 	guint8         *dst;
 
@@ -202,10 +208,17 @@ bonobo_ui_util_xml_to_pixbuf (const char *xml)
 	}
 	xml++;
 
-	byte_width = width * (3 + (has_alpha ? 1 : 0));
-	g_return_val_if_fail (length >= (byte_width * height * 2 + 4 * 2 * 2 + 1), NULL);
+	/* The text can come from another process, so its size is not trusted */
+	length -= 4 * 2 * 2 + 1;
+	g_return_val_if_fail (width > 0 && height > 0, NULL);
+	g_return_val_if_fail (width <= G_MAXINT && height <= G_MAXINT, NULL);
+
+	byte_width = (gsize) width * (has_alpha ? 4 : 3);
+	g_return_val_if_fail (byte_width <= length / 2 / height, NULL);
 
 	pixbuf = gdk_pixbuf_new (GDK_COLORSPACE_RGB, has_alpha, 8, width, height);
+	if (pixbuf == NULL)
+		return NULL;
 
 	dst        = gdk_pixbuf_get_pixels    (pixbuf);
 	row_stride = gdk_pixbuf_get_rowstride (pixbuf);
@@ -296,13 +309,17 @@ lookup_stock_compat (const char *id)
 	return NULL;
 }
 
+/* Takes over the caller's reference to the pixbuf */
 void
 bonobo_ui_image_set_pixbuf (GtkImage *image, GdkPixbuf *pixbuf)
 {
-	if (gtk_image_get_pixbuf (image) != pixbuf)
+	GtkImageType type = gtk_image_get_storage_type (image);
+
+	if ((type != GTK_IMAGE_EMPTY && type != GTK_IMAGE_PIXBUF) ||
+	    gtk_image_get_pixbuf (image) != pixbuf)
 		gtk_image_set_from_pixbuf (image, pixbuf);
 
-	else if (pixbuf)
+	if (pixbuf)
 		g_object_unref (pixbuf);
 }
 
@@ -359,9 +376,12 @@ bonobo_ui_util_xml_set_image (GtkImage     *image,
 		return;
 
 	if (!text) {
-		if (g_getenv ("BONOBO_DEBUG"))
-			g_warning ("Missing pixname on '%s'",
-				    bonobo_ui_xml_make_path (node));
+		if (g_getenv ("BONOBO_DEBUG")) {
+			char *path = bonobo_ui_xml_make_path (node);
+
+			g_warning ("Missing pixname on '%s'", path);
+			g_free (path);
+		}
 		return;
 	}
 
@@ -707,7 +727,7 @@ void
 bonobo_ui_util_translate_ui (BonoboUINode *node)
 {
         BonoboUINode *l;
-	int           i;
+	guint         i;
 
 	if (!node)
 		return;
@@ -723,16 +743,13 @@ bonobo_ui_util_translate_ui (BonoboUINode *node)
 
 		str = g_quark_to_string (a->id);
 		if (str [0] == '_') {
-			char *old;
+			xmlChar *old;
 
 			a->id = g_quark_from_static_string (str + 1);
 
 			old = a->value;
-#ifdef ENABLE_NLS
-			a->value = xmlStrdup (gettext(a->value));
-#else
-			a->value = xmlStrdup (a->value);
-#endif
+			/* The translation of an empty string is the header of the catalog */
+			a->value = xmlStrdup (*old ? BAD_CAST gettext ((char *) old) : old);
 			xmlFree (old);
 		}
 	}
@@ -767,7 +784,7 @@ bonobo_ui_util_fixup_help (BonoboUIComponent *component,
 		const char *txt;
 
 		if ((txt = bonobo_ui_node_peek_attr (node, "name")))
-			build_here = !strcmp (txt, "BuiltMenuItems");
+			build_here = !strcmp (txt, HELP_PLACEHOLDER);
 	}
 
 	if (build_here) {
@@ -891,8 +908,10 @@ node_equal (gconstpointer a, gconstpointer b)
 static GHashTable *loaded_node_cache = NULL;
 
 static void
-free_node_cache_entry (BonoboUINodeCacheEntry *entry)
+free_node_cache_entry (gpointer data)
 {
+	BonoboUINodeCacheEntry *entry = data;
+
 	g_free (entry->file_name);
 	g_free (entry->app_name);
 	g_free (entry->tree);
@@ -903,10 +922,8 @@ static void
 free_loaded_node_cache (void)
 {
 	if (loaded_node_cache) {
-		g_hash_table_foreach (loaded_node_cache,
-				      (GHFunc) free_node_cache_entry,
-				      NULL);
 		g_hash_table_destroy (loaded_node_cache);
+		loaded_node_cache = NULL;
 	}
 }
 
@@ -929,13 +946,15 @@ bonobo_ui_util_set_ui (BonoboUIComponent *component,
 		       const char        *app_name,
 		       CORBA_Environment *opt_ev)
 {
-	char                  *fname, *ui;
+	char                  *fname, *ui, *uncached_ui = NULL;
 	BonoboUINodeCacheEntry entry, *cached;
 
+	g_return_if_fail (app_name != NULL);
+
 	if (!loaded_node_cache) {
-		loaded_node_cache = g_hash_table_new (node_hash,
-						      node_equal);
-		g_atexit (free_loaded_node_cache);
+		loaded_node_cache = g_hash_table_new_full (node_hash, node_equal,
+							   free_node_cache_entry, NULL);
+		atexit (free_loaded_node_cache);
 	}
 
 	if (bonobo_ui_component_get_container (component) == CORBA_OBJECT_NIL) {
@@ -963,24 +982,32 @@ bonobo_ui_util_set_ui (BonoboUIComponent *component,
 		node = bonobo_ui_util_new_ui (
 			component, fname, app_datadir, app_name);
 
-		ui = bonobo_ui_node_to_string (node, TRUE);
-		if (!ui)
+		if (!node) {
+			g_warning ("Can't load the ui from '%s'", fname);
+			g_free (fname);
 			return;
+		}
 
+		ui = bonobo_ui_node_to_string (node, TRUE);
 		bonobo_ui_node_free (node);
-		
-		cached = g_new (BonoboUINodeCacheEntry, 1);
-		
-		cached->file_name = g_strdup (fname);
-		cached->app_name  = g_strdup (app_name);
-		cached->tree      = ui;
-		
-		g_hash_table_insert (loaded_node_cache, cached, cached);
+
+		/* The verbs of the help menu belong to this one component */
+		if (strstr (ui, HELP_PLACEHOLDER))
+			uncached_ui = ui;
+		else {
+			cached = g_new (BonoboUINodeCacheEntry, 1);
+
+			cached->file_name = g_strdup (fname);
+			cached->app_name  = g_strdup (app_name);
+			cached->tree      = ui;
+
+			g_hash_table_insert (loaded_node_cache, cached, cached);
+		}
 	}
-	
-	if (ui)
-		bonobo_ui_component_set (component, "/", ui, opt_ev);
-	
+
+	bonobo_ui_component_set (component, "/", ui, opt_ev);
+
+	g_free (uncached_ui);
 	g_free (fname);
 }
 
@@ -1181,12 +1208,13 @@ bonobo_ui_util_accel_parse (const char        *accelerator,
 			}
 			else
 			{
-				gchar last_ch;
-	      
-				last_ch = *accelerator;
-				while (last_ch && last_ch != DELIM_POST)
-				{
-					last_ch = *accelerator;
+				/* Skip a modifier that isn't known */
+				do {
+					accelerator += 1;
+					len -= 1;
+				} while (len && *accelerator != DELIM_POST);
+
+				if (len) {
 					accelerator += 1;
 					len -= 1;
 				}

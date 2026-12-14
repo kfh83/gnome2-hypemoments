@@ -66,12 +66,13 @@ bonobo_ui_sync_get_type (void)
 			sizeof (BonoboUISyncClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) class_init,
+			(GClassInitFunc) G_CALLBACK (class_init),
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (BonoboUISync),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) NULL
+			(GInstanceInitFunc) NULL,
+			NULL /* value_table */
 		};
 
 		type = g_type_register_static (PARENT_TYPE, "BonoboUISync",

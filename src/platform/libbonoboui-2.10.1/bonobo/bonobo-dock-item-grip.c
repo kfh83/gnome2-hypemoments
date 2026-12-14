@@ -160,7 +160,7 @@ bonobo_dock_item_grip_dock (BonoboDockItemGrip *grip)
 static void
 bonobo_dock_item_grip_undock (BonoboDockItemGrip *grip)
 {
-	guint x, y;
+	gint x, y;
 
 	g_return_if_fail (BONOBO_IS_DOCK_ITEM_GRIP (grip));
 

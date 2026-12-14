@@ -123,11 +123,10 @@ impl_bonobo_ui_sync_status_state (BonoboUISync     *sync,
 		if (has_item_to_the_right (GTK_BOX (parent), widget))
 			has_grip = FALSE;
 
-		gtk_statusbar_set_has_resize_grip (msync->main_status, has_grip);
-		
-		id_str = bonobo_ui_engine_node_get_id (sync->engine, node);
-
 		msync->main_status = GTK_STATUSBAR (widget);
+		gtk_statusbar_set_has_resize_grip (msync->main_status, has_grip);
+
+		id_str = bonobo_ui_engine_node_get_id (sync->engine, node);
 			
 		if (id_str) {
 			guint id;
@@ -387,12 +386,13 @@ bonobo_ui_sync_status_get_type (void)
 			sizeof (BonoboUISyncStatusClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) class_init,
+			(GClassInitFunc) G_CALLBACK (class_init),
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (BonoboUISyncStatus),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) init
+			(GInstanceInitFunc) G_CALLBACK (init),
+			NULL /* value_table */
 		};
 
 		type = g_type_register_static (PARENT_TYPE, "BonoboUISyncStatus",

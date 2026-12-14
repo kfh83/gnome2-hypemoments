@@ -144,12 +144,10 @@ item_destroy_cb (GtkObject *object,
 {
 	BonoboUIToolbar *toolbar;
 	BonoboUIToolbarPrivate *priv;
-	GtkWidget *widget;
 
 	toolbar = BONOBO_UI_TOOLBAR (data);
 	priv = toolbar->priv;
 
-	widget = GTK_WIDGET (object);
 	priv->items = g_list_remove (priv->items, object);
 	g_object_unref (object);
 }
@@ -287,10 +285,6 @@ static void
 popup_window_map_cb (GtkWidget *widget,
 		     void *data)
 {
-	BonoboUIToolbar *toolbar;
-
-	toolbar = BONOBO_UI_TOOLBAR (data);
-
 	if (gdk_pointer_grab (widget->window, TRUE,
 			      (GDK_BUTTON_PRESS_MASK
 			       | GDK_BUTTON_RELEASE_MASK
@@ -351,11 +345,9 @@ popup_item_toggled_cb (BonoboUIToolbarToggleButtonItem *toggle_button_item,
 		       void *data)
 {
 	BonoboUIToolbar *toolbar;
-	BonoboUIToolbarPrivate *priv;
 	gboolean active;
 
 	toolbar = BONOBO_UI_TOOLBAR (data);
-	priv = toolbar->priv;
 
 	active = bonobo_ui_toolbar_toggle_button_item_get_active (toggle_button_item);
 
@@ -576,7 +568,10 @@ size_allocate_helper (BonoboUIToolbar *toolbar,
 	}
 
 	/* first, make a pass through the items to layout the ones that are packed on the right */
-	priv->end_position = allocation->x + available_space;
+	if (priv->orientation == GTK_ORIENTATION_HORIZONTAL)
+		priv->end_position = allocation->x + border_width + available_space;
+	else
+		priv->end_position = allocation->y + border_width + available_space;
 	acc_space = 0;
 	for (p = g_list_last (priv->items); p != NULL; p = p->prev) {
 
@@ -588,7 +583,6 @@ size_allocate_helper (BonoboUIToolbar *toolbar,
 
 		if (priv->orientation == GTK_ORIENTATION_HORIZONTAL) {
 			acc_space += child_requisition.width;
-			item_size_left_to_place -= child_requisition.width;
 			priv->end_position -= child_requisition.width;
 			
 			child_allocation.x = priv->end_position;
@@ -804,13 +798,7 @@ static void
 impl_size_allocate (GtkWidget *widget,
 		    GtkAllocation *allocation)
 {
-	BonoboUIToolbar *toolbar;
-	BonoboUIToolbarPrivate *priv;
-
-	toolbar = BONOBO_UI_TOOLBAR (widget);
-	priv = toolbar->priv;
-
-	size_allocate_helper (toolbar, allocation);
+	size_allocate_helper (BONOBO_UI_TOOLBAR (widget), allocation);
 }
 
 static void

@@ -74,15 +74,12 @@ int
 main (int argc, char **argv)
 {
 	SampleDoc *doc;
-	SampleApp *app;
-
-	free (malloc (8));
 
 	if (!bonobo_ui_init ("container", VERSION, &argc, argv))
 		g_error ("Could not initialize libbonoboui!\n");
 
 	doc = sample_doc_new ();
-	app = sample_app_new (doc);
+	sample_app_new (doc);
 
 	bonobo_main ();
 

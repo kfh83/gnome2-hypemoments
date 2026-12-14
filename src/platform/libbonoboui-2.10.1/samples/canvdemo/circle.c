@@ -2,9 +2,8 @@
 #include "config.h"
 #include <gdk/gdkkeysyms.h>
 #include <string.h>
-#include <glib/gmacros.h>
 #include <gtk/gtk.h>
-#include <libgnomecanvas/gnome-canvas.h>
+#include <libgnomecanvas/libgnomecanvas.h>
 #include <bonobo/Bonobo.h>
 #include <bonobo.h>
 
@@ -52,7 +51,7 @@ move_all_components(CommonData *com)
                 if (com->pos > 50 || com->pos < -50) com->inc *= -1.0;
                 if (com->inc >= 0) com->color = "blue";
                 else com->color = "green";
-                g_slist_foreach(com->list, (GFunc)move_component, com);
+                g_slist_foreach(com->list, (GFunc) G_CALLBACK (move_component), com);
         }
 
         return 1;
@@ -74,7 +73,7 @@ on_press (GtkWidget *button, CommonData *com)
         GSList *list = com->list;
         com->state = !com->state;
 
-        g_slist_foreach(list, (GFunc)update_button, com);
+        g_slist_foreach(list, (GFunc) G_CALLBACK (update_button), com);
 }
 
 static void
@@ -97,16 +96,16 @@ set_speed(GtkAdjustment *adj, CommonData *com)
 
                 if (speed > 0)
                         com->timer = g_timeout_add(speed,
-                                (GSourceFunc)move_all_components, com);
+                                (GSourceFunc) G_CALLBACK (move_all_components), com);
 
                 com->speed = speed;
 
-                g_slist_foreach(com->list, (GFunc)update_speed_label, 
+                g_slist_foreach(com->list, (GFunc) G_CALLBACK (update_speed_label), 
                                 GINT_TO_POINTER((int)adj->value));
         }
 }
 
-BonoboObject *
+static BonoboObject *
 circle_control_new (CommonData *com)
 {
         BonoboPropertyBag  *pb;
@@ -163,6 +162,8 @@ circle_control_new (CommonData *com)
 
         object->button = button;
         object->adj = GTK_ADJUSTMENT(adj);
+        g_object_add_weak_pointer (G_OBJECT (button), (gpointer *) &object->button);
+        g_object_add_weak_pointer (G_OBJECT (adj), (gpointer *) &object->adj);
 
         update_button(object, com);
         set_speed(GTK_ADJUSTMENT(adj), com);
@@ -226,7 +227,7 @@ item_event (GnomeCanvasItem *item, GdkEvent *event, CommonData *com)
                 if (com->dragging && (event->motion.state & GDK_BUTTON1_MASK)) {
                         com->last_x = item_x - com->last_x;
                         com->last_y = item_y - com->last_y;
-                        g_slist_foreach(com->list, (GFunc)drag_component, com);
+                        g_slist_foreach(com->list, (GFunc) G_CALLBACK (drag_component), com);
                         com->last_x = item_x;
                         com->last_y = item_y;
                 }
@@ -236,6 +237,8 @@ item_event (GnomeCanvasItem *item, GdkEvent *event, CommonData *com)
                 com->dragging = FALSE;
                 break;
 
+        default:
+                break;
         }
 
         return FALSE;
@@ -277,6 +280,7 @@ canvas_item_new(GnomeCanvas *canvas, gpointer data)
         }
 
         object->item = item;
+        g_object_add_weak_pointer (G_OBJECT (item), (gpointer *) &object->item);
 
         g_signal_connect(G_OBJECT(item), "event",
                          G_CALLBACK (item_event),

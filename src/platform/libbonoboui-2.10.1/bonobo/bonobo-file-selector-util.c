@@ -75,10 +75,7 @@ listener_cb (BonoboListener *listener,
 
 	if (GET_MODE (dialog) == FILESEL_OPEN_MULTI) {
 		char **strv;
-		int i;
-
-		if (seq->_length == 0)
-			goto cancel_clicked;
+		CORBA_unsigned_long i;
 
 		strv = g_new (char *, seq->_length + 1);
 		for (i = 0; i < seq->_length; i++)

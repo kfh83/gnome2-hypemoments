@@ -11,7 +11,7 @@
 #ifndef _BONOBO_WIDGET_H_
 #define _BONOBO_WIDGET_H_
 
-#include <glib/gmacros.h>
+#include <glib.h>
 #include <gtk/gtkbin.h>
 #include <bonobo/Bonobo.h>
 #include <bonobo/bonobo-object.h>

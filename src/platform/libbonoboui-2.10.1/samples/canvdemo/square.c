@@ -7,9 +7,8 @@
 #define WITH_BONOBO
 
 #include <string.h>
-#include <glib/gmacros.h>
 #include <gtk/gtk.h>
-#include <libgnomecanvas/gnome-canvas.h>
+#include <libgnomecanvas/libgnomecanvas.h>
 
 #ifdef WITH_BONOBO
 #include <bonobo/Bonobo.h>
@@ -74,7 +73,7 @@ set_speed(GtkAdjustment *adj, ObjectData *object)
                                 (GSourceFunc)move_component, object);
 }
 
-GtkWidget *
+static GtkWidget *
 square_control_new (ObjectData *object)
 {
         GtkWidget *button, *frame, *spin, *hbox, *spin_label;
@@ -94,6 +93,7 @@ square_control_new (ObjectData *object)
         gtk_widget_show_all(frame);
 
         object->button = button;
+        g_object_add_weak_pointer (G_OBJECT (button), (gpointer *) &object->button);
 
         g_signal_connect(button, "clicked", G_CALLBACK(on_press), object);
         g_signal_connect(adj, "value_changed", G_CALLBACK(set_speed), object);
@@ -185,6 +185,7 @@ canvas_item_new (GnomeCanvas *canvas, ObjectData *object)
 		"fill_color", "brown",
 		NULL);
 
+        g_object_add_weak_pointer (G_OBJECT (object->item), (gpointer *) &object->item);
         g_signal_connect(G_OBJECT(object->item), "event",
                          G_CALLBACK (item_event),
                          object);

@@ -273,7 +273,6 @@ component_list_init (ComponentList *comp_list, ComponentListClass *klass)
 	gint w, h;
 	GdkPixbuf *scaled;
 	GtkWidget *hbox;
-	GtkTreeSelection *selection;
 	GtkTreeViewColumn *column;
 	GtkCellRenderer *text_renderer;
 	GtkCellRenderer *pixbuf_renderer = NULL;
@@ -329,8 +328,6 @@ component_list_init (ComponentList *comp_list, ComponentListClass *klass)
 
 	gtk_tree_view_set_rules_hint (GTK_TREE_VIEW (comp_list->priv->list),
 				      TRUE);
-	selection = gtk_tree_view_get_selection (
-		GTK_TREE_VIEW (comp_list->priv->list));
 
 	/* Connect the row_activated signal */
 	g_signal_connect (G_OBJECT (comp_list->priv->list),
@@ -438,11 +435,12 @@ component_list_get_type (void)
                                 sizeof (ComponentListClass),
                                 (GBaseInitFunc) NULL,
                                 (GBaseFinalizeFunc) NULL,
-                                (GClassInitFunc) component_list_class_init,
+                                (GClassInitFunc) G_CALLBACK (component_list_class_init),
                                 NULL, NULL,
                                 sizeof (ComponentList),
                                 0,
-                                (GInstanceInitFunc) component_list_init
+                                (GInstanceInitFunc) G_CALLBACK (component_list_init),
+			NULL /* value_table */
                         };
                         type = g_type_register_static (PARENT_TYPE,
 						       "ComponentList",
@@ -468,15 +466,12 @@ component_list_get_selected_iid (ComponentList *comp_list)
 	gchar *iid;
 	GtkTreeSelection *selection;
 	GtkTreeIter iter;
-	GtkListStore *model;
 	gboolean isSelected;
 
 	g_assert (IS_COMPONENT_LIST (comp_list));
 
 	selection = gtk_tree_view_get_selection (
 		GTK_TREE_VIEW (comp_list->priv->list));
-
-	model = g_new0 (GtkListStore, 1);
 
 	isSelected = gtk_tree_selection_get_selected (selection,
 						      NULL, &iter);

@@ -234,7 +234,7 @@ toolbar_build_control (BonoboUISync     *sync,
 		g_assert (bonobo_item->parent == NULL);
 		if (!GTK_IS_TOOL_ITEM (bonobo_item))
 			g_warning ("Serious oddness not a toolbar item: '%s'",
-				   g_type_name_from_instance (bonobo_item));
+				   G_OBJECT_TYPE_NAME (bonobo_item));
 	} else {
 		Bonobo_Control control;
 
@@ -281,10 +281,12 @@ toolbar_build_widget (BonoboUISync *sync,
 		GtkStockItem  stock_item;
 		GtkIconSet   *icon_set;
 
-		if (!gtk_stock_lookup (stock_id, &stock_item))
-			g_warning ("Unknown stock id '%s' on %s", stock_id,
-				   bonobo_ui_xml_make_path (node));
-		else {
+		if (!gtk_stock_lookup (stock_id, &stock_item)) {
+			char *path = bonobo_ui_xml_make_path (node);
+
+			g_warning ("Unknown stock id '%s' on %s", stock_id, path);
+			g_free (path);
+		} else {
 			gchar *label;
 			int i, len;
 
@@ -309,6 +311,8 @@ toolbar_build_widget (BonoboUISync *sync,
 			bonobo_ui_node_set_attr (node, "pixtype", "stock");
 			bonobo_ui_node_set_attr (node, "pixname", stock_id);
 		}
+
+		bonobo_ui_node_free_string (stock_id);
 	}
 
 	if (bonobo_ui_node_has_name (node, "separator")) {
@@ -328,6 +332,7 @@ toolbar_build_widget (BonoboUISync *sync,
 
 	else {
 		g_warning ("Invalid type '%s'", type);
+		bonobo_ui_node_free_string (type);
 		return NULL;
 	}
 
@@ -494,7 +499,7 @@ bonobo_ui_sync_toolbar_get_look (BonoboUIEngine *engine,
 				 BonoboUINode   *node)
 {
 	const char *txt;
-	BonoboUIToolbarStyle look;
+	GtkToolbarStyle look;
 
 	if ((txt = bonobo_ui_node_peek_attr (node, "look")))
 		look = parse_look (txt);
@@ -504,7 +509,7 @@ bonobo_ui_sync_toolbar_get_look (BonoboUIEngine *engine,
 
 		widget = bonobo_ui_engine_node_get_widget (engine, node);
 
-		if (!widget || !BONOBO_IS_UI_TOOLBAR (widget) ||
+		if (!widget || !GTK_IS_TOOLBAR (widget) ||
 		    gtk_toolbar_get_orientation (GTK_TOOLBAR (widget)) ==
 		    GTK_ORIENTATION_HORIZONTAL) {
 			txt = bonobo_ui_node_peek_attr (node, "hlook");
@@ -526,7 +531,7 @@ do_config_popup (BonoboUIEngineConfig *config,
 	char *ret;
 	gboolean tip;
 	const char *txt;
-	BonoboUIToolbarStyle style;
+	GtkToolbarStyle style;
 	
 	tip = TRUE;
 	if ((txt = bonobo_ui_node_peek_attr (config_node, "tips")))
@@ -560,9 +565,9 @@ do_config_popup (BonoboUIEngineConfig *config,
 		"</popup>"
 		"</popups>"
 		"</Root>",
-		style == BONOBO_UI_TOOLBAR_STYLE_ICONS_AND_TEXT,
-		style == BONOBO_UI_TOOLBAR_STYLE_ICONS_ONLY,
-		style == BONOBO_UI_TOOLBAR_STYLE_PRIORITY_TEXT,
+		style == GTK_TOOLBAR_BOTH,
+		style == GTK_TOOLBAR_ICONS,
+		style == GTK_TOOLBAR_TEXT,
 		_("Look"), _("B_oth"), _("_Icon"), _("T_ext"),
 		tip ? _("Hide t_ips") :  _("Show t_ips"), !tip,
 		_("_Hide toolbar"), _("Customi_ze"),
@@ -747,7 +752,7 @@ impl_bonobo_ui_sync_toolbar_update_root (BonoboUISync *sync,
 	gboolean    detachable;
 	BonoboDockItem *item;
 	GtkToolbar  *toolbar;
-	BonoboUIToolbarStyle look;
+	GtkToolbarStyle look;
 
 	dockname = bonobo_ui_node_peek_attr (node, "name");
 
@@ -853,12 +858,13 @@ bonobo_ui_sync_toolbar_get_type (void)
 			sizeof (BonoboUISyncToolbarClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) bonobo_ui_sync_toolbar_class_init,
+			(GClassInitFunc) G_CALLBACK (bonobo_ui_sync_toolbar_class_init),
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (BonoboUISyncToolbar),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) bonobo_ui_sync_toolbar_init
+			(GInstanceInitFunc) G_CALLBACK (bonobo_ui_sync_toolbar_init),
+			NULL /* value_table */
 		};
 
 		type = g_type_register_static (PARENT_TYPE, "BonoboUISyncToolbar",

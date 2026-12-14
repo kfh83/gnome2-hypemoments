@@ -336,9 +336,8 @@ test_ui_performance (CORBA_Environment *ev)
 
 	g_timer_reset (timer);
 	for (i = 0; i < 10000; i++) {
-		BonoboUINode *node;
 		char *path = g_strdup_printf ("/menu/%d", i % 14);
-		node = bonobo_ui_engine_get_path (engine, path);
+		bonobo_ui_engine_get_path (engine, path);
 		g_free (path);
 	}
 	fprintf (stderr, "  path lookup: %g(ns)\n",

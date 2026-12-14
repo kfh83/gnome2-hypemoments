@@ -214,12 +214,13 @@ bonobo_ui_sync_keys_get_type (void)
 			sizeof (BonoboUISyncKeysClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) class_init,
+			(GClassInitFunc) G_CALLBACK (class_init),
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (BonoboUISyncKeys),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) init
+			(GInstanceInitFunc) G_CALLBACK (init),
+			NULL /* value_table */
 		};
 
 		type = g_type_register_static (PARENT_TYPE, "BonoboUISyncKeys",

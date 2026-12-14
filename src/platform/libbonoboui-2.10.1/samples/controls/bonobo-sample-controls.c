@@ -31,7 +31,7 @@ activate_cb (GtkEditable *editable, BonoboControl *control)
 	gtk_widget_destroy (dialog);
 }
 
-BonoboObject *
+static BonoboObject *
 bonobo_entry_control_new (void)
 {
 	BonoboPropertyBag  *pb;

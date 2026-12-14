@@ -254,7 +254,7 @@ radio_group_add (BonoboUISyncMenu *menu_sync,
 			       "destroy", 
 			       G_CALLBACK (radio_group_remove),
 			       g_strdup (group_name),
-			       (GClosureNotify) g_free, 0);
+			       (GClosureNotify) G_CALLBACK (g_free), 0);
 }
 
 static GtkWidget *
@@ -385,18 +385,15 @@ impl_bonobo_ui_sync_menu_state (BonoboUISync *sync,
 		guint           key;
 		GdkModifierType mods;
 
-/*		fprintf (stderr, "Accel name is afterwards '%s'\n", text); */
 		bonobo_ui_util_accel_parse (txt, &key, &mods);
 		bonobo_ui_node_free_string (txt);
 
-		if (!key) /* FIXME: this looks strange */
-			return;
-
-		gtk_widget_add_accelerator (menu_widget,
-					    "activate",
-					    sync_menu->accel_group,
-					    key, mods,
-					    GTK_ACCEL_VISIBLE);
+		if (key)
+			gtk_widget_add_accelerator (menu_widget,
+						    "activate",
+						    sync_menu->accel_group,
+						    key, mods,
+						    GTK_ACCEL_VISIBLE);
 	}
 
 	bonobo_ui_engine_queue_update (
@@ -420,10 +417,6 @@ put_hint_in_statusbar (GtkWidget      *menuitem,
 
 	hint = bonobo_ui_engine_get_attr (node, cmd_node, "tip");
 
-/*	g_warning ("Getting tooltip on '%s', '%s' : '%s'",
-		   bonobo_ui_xml_make_path (node),
-		   cmd_node ? bonobo_ui_xml_make_path (cmd_node) : "no cmd",
-		   hint);*/
 	if (!hint)
 		return;
 
@@ -530,10 +523,12 @@ impl_bonobo_ui_sync_menu_build (BonoboUISync     *sync,
 			GtkStockItem  stock_item;
 			GtkIconSet   *icon_set;
 
-			if (!gtk_stock_lookup (stock_id, &stock_item))
-				g_warning ("Unknown stock id '%s' on %s", stock_id,
-					   bonobo_ui_xml_make_path (node));
-			else {
+			if (!gtk_stock_lookup (stock_id, &stock_item)) {
+				char *path = bonobo_ui_xml_make_path (node);
+
+				g_warning ("Unknown stock id '%s' on %s", stock_id, path);
+				g_free (path);
+			} else {
 				gchar *label, *accel;
 
 				if (!bonobo_ui_node_has_attr (node, "label") &&
@@ -561,7 +556,7 @@ impl_bonobo_ui_sync_menu_build (BonoboUISync     *sync,
 					bonobo_ui_node_set_attr (node, "pixname", stock_id);
 			}
 
-			g_free (stock_id);
+			bonobo_ui_node_free_string (stock_id);
 		}
 
 		/* Create menu item */
@@ -580,8 +575,11 @@ impl_bonobo_ui_sync_menu_build (BonoboUISync     *sync,
 			} else if (!strcmp (type, "toggle"))
 				menu_widget = gtk_check_menu_item_new ();
 			
-			else
-				menu_widget = NULL;
+			else {
+				g_warning ("Invalid type '%s'", type);
+				bonobo_ui_node_free_string (type);
+				return NULL;
+			}
 
 			g_signal_connect (menu_widget, "toggled",
 					  G_CALLBACK (menu_toggle_emit_ui_event),
@@ -593,9 +591,6 @@ impl_bonobo_ui_sync_menu_build (BonoboUISync     *sync,
 			menu_widget = gtk_image_menu_item_new ();
 		}
 
-		if (!menu_widget)
-			return NULL;
-			
 		g_signal_connect (GTK_OBJECT (menu_widget),
 				    "select",
 				    G_CALLBACK (put_hint_in_statusbar),
@@ -718,6 +713,17 @@ static void
 impl_dispose (GObject *object)
 {
 	BonoboUISyncMenu *sync = (BonoboUISyncMenu *) object;
+
+	while (sync->popups) {
+		Popup *popup = sync->popups->data;
+
+		g_signal_handlers_disconnect_matched (
+			popup->menu, G_SIGNAL_MATCH_DATA,
+			0, 0, NULL, NULL, popup);
+		sync->popups = g_slist_remove (sync->popups, popup);
+		g_free (popup->path);
+		g_free (popup);
+	}
 
 	if (sync->menu) {
 		gtk_widget_destroy (GTK_WIDGET (sync->menu));
@@ -891,12 +897,13 @@ bonobo_ui_sync_menu_get_type (void)
 			sizeof (BonoboUISyncMenuClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) class_init,
+			(GClassInitFunc) G_CALLBACK (class_init),
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (BonoboUISyncMenu),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) init
+			(GInstanceInitFunc) G_CALLBACK (init),
+			NULL /* value_table */
 		};
 
 		type = g_type_register_static (PARENT_TYPE, "BonoboUISyncMenu",

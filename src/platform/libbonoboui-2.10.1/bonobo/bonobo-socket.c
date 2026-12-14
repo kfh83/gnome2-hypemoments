@@ -24,10 +24,6 @@
 #include <libgnome/gnome-macros.h>
 
 
-/* Used to turn on any socket sizing
- * bits layered over gtk we have */
-#undef DEBUG_RAW_GTK
-
 /* Private part of the BonoboSocket structure */
 typedef struct {
 	/* Signal handler ID for the toplevel's GtkWindow::set_focus() */
@@ -48,7 +44,7 @@ bonobo_socket_finalize (GObject *object)
 	BonoboSocket *socket;
 	BonoboSocketPrivate *priv;
 
-	dprintf ("bonobo_socket_finalize %p\n", object);
+	bonobo_ui_trace ("bonobo_socket_finalize %p\n", (void *) object);
 
 	socket = BONOBO_SOCKET (object);
 	priv = socket->priv;
@@ -73,7 +69,7 @@ bonobo_socket_dispose (GObject *object)
 	BonoboSocket *socket = (BonoboSocket *) object;
 	BonoboSocketPrivate *priv;
 
-	dprintf ("bonobo_socket_dispose %p\n", object);
+	bonobo_ui_trace ("bonobo_socket_dispose %p\n", (void *) object);
 
 	priv = socket->priv;
 
@@ -101,7 +97,7 @@ bonobo_socket_realize (GtkWidget *widget)
 
 	socket = BONOBO_SOCKET (widget);
 
-	dprintf ("bonobo_socket_realize %p\n", widget);
+	bonobo_ui_trace ("bonobo_socket_realize %p\n", (void *) widget);
 
 	GNOME_CALL_PARENT (GTK_WIDGET_CLASS, realize, (widget));
 
@@ -117,7 +113,7 @@ bonobo_socket_realize (GtkWidget *widget)
 static void
 bonobo_socket_unrealize (GtkWidget *widget)
 {
-	dprintf ("unrealize %p\n", widget);
+	bonobo_ui_trace ("unrealize %p\n", (void *) widget);
 
 	g_assert (GTK_WIDGET_REALIZED (widget));
 	g_assert (GTK_WIDGET (widget)->window);
@@ -136,18 +132,10 @@ bonobo_socket_expose_event (GtkWidget      *widget,
 
 	retval = GTK_WIDGET_CLASS (parent_class)->expose_event (widget, event);
 
-	dprintf ("bonobo_socket_expose_event %p (%d, %d), (%d, %d)\n",
-		 widget,
+	bonobo_ui_trace ("bonobo_socket_expose_event %p (%d, %d), (%d, %d)\n",
+		 (void *) widget,
 		 event->area.x, event->area.y,
 		 event->area.width, event->area.height);
-
-#ifdef DEBUG_CONTROL
-	gdk_draw_line (widget->window,
-		       widget->style->black_gc,
-		       event->area.x, event->area.y,
-		       event->area.x + event->area.width,
-		       event->area.y + event->area.height);
-#endif
 
 	return retval;
 }
@@ -248,7 +236,7 @@ bonobo_socket_focus_in (GtkWidget     *widget,
 	    bonobo_control_frame_get_autoactivate (socket->frame))
 		bonobo_control_frame_control_activate (socket->frame);
 	else
-		dprintf ("No activate on focus in");
+		bonobo_ui_trace ("No activate on focus in");
 
 	return GTK_WIDGET_CLASS (parent_class)->focus_in_event (widget, focus);
 }
@@ -266,7 +254,7 @@ bonobo_socket_focus_out (GtkWidget     *widget,
 	    bonobo_control_frame_get_autoactivate (socket->frame))
 		bonobo_control_frame_control_deactivate (socket->frame);
 	else
-		dprintf ("No de-activate on focus out");
+		bonobo_ui_trace ("No de-activate on focus out");
 
 	return GTK_WIDGET_CLASS (parent_class)->focus_out_event (widget, focus);
 }
@@ -277,10 +265,10 @@ bonobo_socket_size_allocate (GtkWidget     *widget,
 {
 	GtkSocket *socket = (GtkSocket *) widget;
 
-	dprintf ("bonobo_socket_size_allocate %p: (%d, %d), (%d, %d), %p, %p\n",
-		 widget, allocation->x, allocation->y,
+	bonobo_ui_trace ("bonobo_socket_size_allocate %p: (%d, %d), (%d, %d), %p, %p\n",
+		 (void *) widget, allocation->x, allocation->y,
 		 allocation->width, allocation->height,
-		 socket->plug_widget, socket->plug_window);
+		 (void *) socket->plug_widget, (void *) socket->plug_window);
 
 	GNOME_CALL_PARENT (GTK_WIDGET_CLASS, size_allocate, (widget, allocation));
 }
@@ -292,20 +280,17 @@ bonobo_socket_size_request (GtkWidget      *widget,
 	BonoboSocket *socket = (BonoboSocket *) widget;
 	GtkSocket    *gtk_socket = (GtkSocket *) widget;
 
-	dprintf ("pre bonobo_socket_size_request %p: realized %d, %s frame, %d %d\n",
-		 widget, GTK_WIDGET_REALIZED (widget) ? 1:0,
+	bonobo_ui_trace ("pre bonobo_socket_size_request %p: realized %d, %s frame, %d %d\n",
+		 (void *) widget, GTK_WIDGET_REALIZED (widget) ? 1:0,
 		 socket->frame ? "has" : "no",
 		 gtk_socket->is_mapped, gtk_socket->have_size);
 
-#ifndef DEBUG_RAW_GTK
 	if (GTK_WIDGET_REALIZED (widget) ||
 	    !socket->frame ||
 	    (gtk_socket->is_mapped && gtk_socket->have_size))
-#endif
 		GNOME_CALL_PARENT (GTK_WIDGET_CLASS, size_request,
 				   (widget, requisition));
 
-#ifndef DEBUG_RAW_GTK
 	else if (gtk_socket->have_size &&
 		 GTK_WIDGET_VISIBLE (gtk_socket)) {
 
@@ -328,16 +313,15 @@ bonobo_socket_size_request (GtkWidget      *widget,
 
 		CORBA_exception_free (ev);
 	}
-#endif
 
-	dprintf ("bonobo_socket_size_request %p: %d, %d\n",
-		 widget, requisition->width, requisition->height);
+	bonobo_ui_trace ("bonobo_socket_size_request %p: %d, %d\n",
+		 (void *) widget, requisition->width, requisition->height);
 }
 
 static void
 bonobo_socket_show (GtkWidget *widget)
 {
-	dprintf ("bonobo_socket_show %p\n", widget);
+	bonobo_ui_trace ("bonobo_socket_show %p\n", (void *) widget);
 
 	/* We do a check_resize here, since if we're in-proc we
 	 * want to force a size_allocate on the contained GtkPlug,
@@ -359,7 +343,7 @@ bonobo_socket_show_all (GtkWidget *widget)
 static gboolean
 bonobo_socket_plug_removed (GtkSocket *socket)
 {
-	dprintf ("bonobo_socket_plug_removed %p\n", socket);
+	bonobo_ui_trace ("bonobo_socket_plug_removed %p\n", (void *) socket);
 
 	return TRUE;
 }

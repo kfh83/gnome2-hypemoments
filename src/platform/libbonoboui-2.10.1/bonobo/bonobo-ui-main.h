@@ -19,10 +19,10 @@
 G_BEGIN_DECLS
 
 #define LIBBONOBOUI_MODULE libbonobo_ui_module_info_get()
-const GnomeModuleInfo * libbonobo_ui_module_info_get (void) G_GNUC_CONST;
+const GnomeModuleInfo * libbonobo_ui_module_info_get (void);
 
 #define BONOBO_UI_GTK_MODULE bonobo_ui_gtk_module_info_get()
-const GnomeModuleInfo * bonobo_ui_gtk_module_info_get (void) G_GNUC_CONST;
+const GnomeModuleInfo * bonobo_ui_gtk_module_info_get (void);
 
 
 gboolean   bonobo_ui_is_initialized     (void);

@@ -267,7 +267,7 @@ static void
 bonobo_zoomable_free_preferred_zoom_level_arrays (BonoboZoomable *zoomable)
 {
 	if (zoomable->priv->pref_names) {
-		int        i;
+		guint      i;
 		GPtrArray *array;
 
 		array = zoomable->priv->pref_names;

@@ -36,7 +36,7 @@ bonobo_ui_gtk_post_args_parse (GnomeProgram    *program,
 	g_ptr_array_add (init_info->gtk_args, NULL);
 
 	final_argc = init_info->gtk_args->len - 1;
-	final_argv = g_memdup (init_info->gtk_args->pdata,
+	final_argv = g_memdup2 (init_info->gtk_args->pdata,
 			       sizeof (char *) * init_info->gtk_args->len);
 
 	gtk_init (&final_argc, &final_argv);
@@ -127,13 +127,6 @@ static struct poptOption bonobo_ui_gtk_options [] = {
 	{ "sync", '\0', POPT_ARG_NONE, NULL, 0,
 	  N_("Make X calls synchronous"), NULL},
 
-	/* FIXME: this doesn't seem to exist */
-#if 0
-	/* X11 only */
-	{ "no-xshm", '\0', POPT_ARG_NONE, NULL, 0,
-	  N_("Don't use X shared memory extension"), NULL},
-#endif
-
 	{ "name", '\0', POPT_ARG_STRING, NULL, 0,
 	  N_("Program name as used by the window manager"), N_("NAME")},
 
@@ -152,7 +145,7 @@ static struct poptOption bonobo_ui_gtk_options [] = {
 	{ "gtk-module", '\0', POPT_ARG_STRING, NULL, 0,
 	  N_("Load an additional Gtk module"), N_("MODULE")},
 
-	{ NULL, '\0', 0, NULL, 0}
+	{ NULL, '\0', 0, NULL, 0, NULL, NULL }
 };
 
 const GnomeModuleInfo *

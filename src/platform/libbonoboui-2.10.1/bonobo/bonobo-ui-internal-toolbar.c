@@ -177,6 +177,7 @@ impl_style_changed (GtkToolbar *toolbar,
 		if (BONOBO_IS_UI_TOOLBAR_ITEM (l->data))
 			set_attributes_on_child (l->data, orientation, style);
 	}
+	g_list_free (items);
 
 	gtk_widget_queue_resize (GTK_WIDGET (toolbar));
 
