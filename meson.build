@@ -15,6 +15,7 @@ foreach component : [
 	'gnome-mime-data',
 	'gnome-vfs',
 	'libglade',
+	'libgnome',
 ]
 	subproject(component)
 endforeach

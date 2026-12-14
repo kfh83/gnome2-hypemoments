@@ -25,8 +25,6 @@
   @NOTATION@
  */
 
-#undef TIME_INIT
-
 #define GNOME_ACCESSIBILITY_ENV "GNOME_ACCESSIBILITY"
 #define GNOME_ACCESSIBILITY_KEY "/desktop/gnome/interface/accessibility"
 
@@ -303,7 +301,8 @@ static void
 add_to_module_list (GPtrArray *module_list, const gchar *module_name)
 {
     char **modnames;
-    int i, j;
+    int i;
+    guint j;
 
     if (!module_name)
 	return;
@@ -312,9 +311,10 @@ add_to_module_list (GPtrArray *module_list, const gchar *module_name)
     for (i = 0; modnames && modnames[i]; i++) {
 	for (j = 0; j < module_list->len; j++)
 	    if (strcmp (modnames[i], (char *) g_ptr_array_index (module_list, j)) == 0)
-		return;
+		break;
 
-	g_ptr_array_add (module_list, g_strdup (modnames[i]));
+	if (j == module_list->len)
+	    g_ptr_array_add (module_list, g_strdup (modnames[i]));
     }
     g_strfreev (modnames);
 }
@@ -383,7 +383,7 @@ gnome_program_module_addtolist (GnomeModuleInfo **new_list,
 static void
 gnome_program_module_list_order (void)
 {
-    int i;
+    guint i;
     GnomeModuleInfo **new_list;
     int *times_visited; /* Detects dependency loops */
     int num_items_used;
@@ -608,17 +608,7 @@ gnome_program_instance_init (GnomeProgram *program)
 	GnomeModuleInfo *a_module = g_ptr_array_index (program_modules, i);
 
 	if (a_module && a_module->instance_init) {
-#ifdef TIME_INIT
-	    GTimer *timer = g_timer_new ();
-	    g_timer_start (timer);
-	    g_print ("Running class_init for: %s ...", a_module->name); 
-#endif
 	    a_module->instance_init (program, a_module);
-#ifdef TIME_INIT
-	    g_timer_stop (timer);
-	    g_print ("done (%f seconds)\n", g_timer_elapsed (timer, NULL));
-	    g_timer_destroy (timer);
-#endif
 	}
     }
 }
@@ -673,6 +663,9 @@ gnome_program_finalize (GObject* object)
 		g_array_free (self->_priv->top_options_table, TRUE);
 	self->_priv->top_options_table = NULL;
 
+	g_slist_free (self->_priv->accessibility_modules);
+	self->_priv->accessibility_modules = NULL;
+
 	g_free (self->_priv);
 	self->_priv = NULL;
 
@@ -682,7 +675,7 @@ gnome_program_finalize (GObject* object)
 static gpointer
 gnome_module_info_copy (gpointer boxed)
 {
-    return g_memdup (boxed, sizeof (GnomeModuleInfo));
+    return g_memdup2 (boxed, sizeof (GnomeModuleInfo));
 }
 
 static void
@@ -886,6 +879,8 @@ gnome_program_locate_file (GnomeProgram *program, GnomeFileDomain domain,
       {
         if (!only_if_exists || g_file_test (file_name, G_FILE_TEST_EXISTS))
           ADD_FILENAME (file_name);
+        if (retval != NULL)
+          return retval;
       }
     
     switch (domain) {
@@ -1140,7 +1135,7 @@ gnome_program_version_check (const char *required_version,
 gboolean
 gnome_program_module_registered (const GnomeModuleInfo *module_info)
 {
-    int i;
+    guint i;
     GnomeModuleInfo *curmod;
 
     g_return_val_if_fail (module_info, FALSE);
@@ -1316,17 +1311,7 @@ gnome_program_preinit (GnomeProgram *program,
     /* 3. call the pre-init functions */
     for (i = 0; (a_module = g_ptr_array_index (program_modules, i)); i++) {
 	if (a_module->pre_args_parse) {
-#ifdef TIME_INIT
-	    GTimer *timer = g_timer_new ();
-	    g_timer_start (timer);
-	    g_print ("Running pre_args_parse for: %s ...", a_module->name); 
-#endif
 	    a_module->pre_args_parse (program, a_module);
-#ifdef TIME_INIT
-	    g_timer_stop (timer);
-	    g_print ("done (%f seconds)\n", g_timer_elapsed (timer, NULL));
-	    g_timer_destroy (timer);
-#endif
 	}
     }
 
@@ -1371,8 +1356,10 @@ gnome_program_preinit (GnomeProgram *program,
 	    }
 	}
 
+	/* gnome_program_init() has read the value already. */
 	includer.longName = "load-modules";
 	includer.argInfo = POPT_ARG_STRING;
+	includer.arg = NULL;
 	includer.descrip = _("Dynamic modules to load");
 	includer.argDescrip = _("MODULE1,MODULE2,...");
 	g_array_append_val (program->_priv->top_options_table, includer);
@@ -1410,12 +1397,15 @@ gnome_program_module_load (const char *mod_name)
 
     g_snprintf (tbuf, sizeof(tbuf), "lib%s.so.0", mod_name);
 
-    mh = g_module_open (mod_name, G_MODULE_BIND_LAZY);
+    mh = g_module_open (tbuf, G_MODULE_BIND_LAZY);
     if(!mh) {
 	g_snprintf (tbuf, sizeof(tbuf), "lib%s.so", mod_name);
 
-	mh = g_module_open (mod_name, G_MODULE_BIND_LAZY);
+	mh = g_module_open (tbuf, G_MODULE_BIND_LAZY);
     }
+    /* The name may also be a whole path. */
+    if (!mh)
+	mh = g_module_open (mod_name, G_MODULE_BIND_LAZY);
 
     if (!mh)
 	return NULL;
@@ -1569,7 +1559,7 @@ accessibility_invoke (GnomeProgram *program, gboolean init)
 static void
 accessibility_init (GnomeProgram *program)
 {
-	int i;
+	guint i;
 	gboolean do_init;
 	const char *env_var;
 	GSList *list = NULL;
@@ -1594,10 +1584,12 @@ accessibility_init (GnomeProgram *program)
 
 	if ((env_var = g_getenv (GNOME_ACCESSIBILITY_ENV)))
 		do_init = atoi (env_var);
-	else
-		do_init = gconf_client_get_bool (
-			gconf_client_get_default (),
-			GNOME_ACCESSIBILITY_KEY, NULL);
+	else {
+		GConfClient *client = gconf_client_get_default ();
+
+		do_init = gconf_client_get_bool (client, GNOME_ACCESSIBILITY_KEY, NULL);
+		g_object_unref (client);
+	}
 
 	if (do_init)
 		accessibility_invoke (program, TRUE);
@@ -1625,17 +1617,7 @@ gnome_program_postinit (GnomeProgram *program)
     /* Call post-parse functions */
     for (i = 0; (a_module = g_ptr_array_index(program_modules, i)); i++) {
 	if (a_module->post_args_parse) {
-#ifdef TIME_INIT
-	    GTimer *timer = g_timer_new ();
-	    g_timer_start (timer);
-	    g_print ("Running post_args_parse for: %s ...", a_module->name); 
-#endif
 	    a_module->post_args_parse (program, a_module);
-#ifdef TIME_INIT
-	    g_timer_stop (timer);
-	    g_print ("done (%f seconds)\n", g_timer_elapsed (timer, NULL));
-	    g_timer_destroy (timer);
-#endif
 	}
     }
 
@@ -1646,8 +1628,6 @@ gnome_program_postinit (GnomeProgram *program)
 
     /* Note! we cannot kill the program_modules array as that
      * may be needed later */
-
-    g_blow_chunks(); /* Try to compact memory usage a bit */
 
     program->_priv->state = APP_POSTINIT_DONE;
 }
@@ -1677,8 +1657,6 @@ gnome_program_init (const char *app_id, const char *app_version,
     GnomeProgram *program;
     va_list args;
 
-    g_type_init ();
-
     va_start(args, first_property_name);
     program = gnome_program_initv (GNOME_TYPE_PROGRAM,
 				   app_id, app_version, module_info,
@@ -1689,32 +1667,22 @@ gnome_program_init (const char *app_id, const char *app_version,
 }
 
 
-static GnomeProgram*
-gnome_program_init_common (GType type,
-			   const char *app_id, const char *app_version,
-			   const GnomeModuleInfo *module_info,
-			   int argc, char **argv,
-			   const char *first_property_name, va_list args,
-			   gint nparams, GParameter *params)
+/* Registers and orders the modules, which have to be known before the program
+ * object is made. */
+static void
+gnome_program_init_modules (GType type, const GnomeModuleInfo *module_info,
+			    int argc, char **argv)
 {
-    GnomeProgram *program;
     GnomeProgramClass *klass;
-    int i;
+    guint i;
 
-#ifdef TIME_INIT
-    GTimer *global_timer = g_timer_new ();
-
-    g_timer_start (global_timer);
-    g_print ("Starting gnome_program_init:\n\n");
-#endif
-
-    g_type_init ();
-
+    /* Never released, because the modules add their properties to the class. */
     klass = g_type_class_ref (type);
 
     if (!program_initialized) {
 	const char *ctmp;
 	const GnomeModuleInfo *libgnome_module;
+	int arg;
 
 	if (!program_module_list)
 	    program_module_list = g_ptr_array_new ();
@@ -1739,13 +1707,13 @@ gnome_program_init_common (GType type,
 	if (geteuid () == getuid () &&
 	    getegid () == getgid ()) {
 	    /* We have to handle --load-modules=foo,bar,baz specially */
-	    for (i = 0; i < argc; i++) {
+	    for (arg = 0; arg < argc; arg++) {
 	        /* the --foo=bar format */
-	        if (strncmp (argv[i], "--load-modules=", strlen ("--load-modules=")) == 0)
-		    add_to_module_list (program_module_list, argv[i] + strlen("--load-modules="));
+	        if (strncmp (argv[arg], "--load-modules=", strlen ("--load-modules=")) == 0)
+		    add_to_module_list (program_module_list, argv[arg] + strlen("--load-modules="));
 	        /* the --foo bar format */
-	        if (strcmp (argv[i], "--load-modules") == 0 && i+1 < argc)
-		    add_to_module_list (program_module_list, argv[i+1]);
+	        if (strcmp (argv[arg], "--load-modules") == 0 && arg+1 < argc)
+		    add_to_module_list (program_module_list, argv[arg+1]);
 	    }
 
 	    ctmp = g_getenv ("GNOME_MODULES");
@@ -1766,17 +1734,7 @@ gnome_program_init_common (GType type,
 	    GnomeModuleInfo *a_module = g_ptr_array_index (program_modules, i);
 
 	    if (a_module && a_module->init_pass) {
-#ifdef TIME_INIT
-	        GTimer *timer = g_timer_new ();
-	        g_timer_start (timer);
-	        g_print ("Running init_pass for: %s ...", a_module->name); 
-#endif
 		a_module->init_pass (a_module);
-#ifdef TIME_INIT
-		g_timer_stop (timer);
-		g_print ("done (%f seconds)\n", g_timer_elapsed (timer, NULL));
-		g_timer_destroy (timer);
-#endif
 	    }
 	}
 
@@ -1787,17 +1745,7 @@ gnome_program_init_common (GType type,
 	    GnomeModuleInfo *a_module = g_ptr_array_index (program_modules, i);
 
 	    if (a_module && a_module->class_init) {
-#ifdef TIME_INIT
-	        GTimer *timer = g_timer_new ();
-	        g_timer_start (timer);
-	        g_print ("Running class_init for: %s ...", a_module->name); 
-#endif
 		a_module->class_init (klass, a_module);
-#ifdef TIME_INIT
-		g_timer_stop (timer);
-		g_print ("done (%f seconds)\n", g_timer_elapsed (timer, NULL));
-		g_timer_destroy (timer);
-#endif
 	    }
 	}
     } else if ( ! gnome_program_module_registered (module_info)) {
@@ -1810,17 +1758,7 @@ gnome_program_init_common (GType type,
 	    GnomeModuleInfo *a_module = g_ptr_array_index (program_modules, i);
 
 	    if (a_module && a_module->init_pass) {
-#ifdef TIME_INIT
-	        GTimer *timer = g_timer_new ();
-	        g_timer_start (timer);
-	        g_print ("Running init_pass for: %s ...", a_module->name); 
-#endif
 		a_module->init_pass (a_module);
-#ifdef TIME_INIT
-		g_timer_stop (timer);
-		g_print ("done (%f seconds)\n", g_timer_elapsed (timer, NULL));
-		g_timer_destroy (timer);
-#endif
 	    }
 	}
 
@@ -1832,27 +1770,17 @@ gnome_program_init_common (GType type,
 	    GnomeModuleInfo *a_module = g_ptr_array_index (program_modules, i);
 
 	    if (a_module && a_module->class_init) {
-#ifdef TIME_INIT
-	        GTimer *timer = g_timer_new ();
-	        g_timer_start (timer);
-	        g_print ("Running class_init for: %s ...", a_module->name); 
-#endif
 		a_module->class_init (klass, a_module);
-#ifdef TIME_INIT
-		g_timer_stop (timer);
-		g_print ("done (%f seconds)\n", g_timer_elapsed (timer, NULL));
-		g_timer_destroy (timer);
-#endif
 	    }
 	}
     }
+}
 
-    if (nparams == -1)
-        program = (GnomeProgram *) g_object_new_valist (type,
-                                                        first_property_name, args);
-    else
-        program = (GnomeProgram *) g_object_newv (type, nparams, params);
-
+static void
+gnome_program_run_init (GnomeProgram *program,
+			const char *app_id, const char *app_version,
+			int argc, char **argv)
+{
     if (!program_initialized) {
 	global_program = program;
 	g_object_ref (G_OBJECT (global_program));
@@ -1863,14 +1791,6 @@ gnome_program_init_common (GType type,
     gnome_program_preinit (program, app_id, app_version, argc, argv);
     gnome_program_parse_args (program);
     gnome_program_postinit (program);
-
-#ifdef TIME_INIT
-    g_timer_stop (global_timer);
-    g_print ("\nGlobal init done in: %f seconds\n\n", g_timer_elapsed (global_timer, NULL));
-    g_timer_destroy (global_timer);
-#endif
-
-    return program;
 }
 
 /**
@@ -1899,11 +1819,17 @@ gnome_program_initv (GType type,
 		     int argc, char **argv,
 		     const char *first_property_name, va_list args)
 {
-    return gnome_program_init_common (type, app_id, app_version, module_info,
-				      argc, argv, first_property_name, args,
-				      -1, NULL);
+    GnomeProgram *program;
+
+    gnome_program_init_modules (type, module_info, argc, argv);
+    program = (GnomeProgram *) g_object_new_valist (type, first_property_name, args);
+    gnome_program_run_init (program, app_id, app_version, argc, argv);
+
+    return program;
 }
 
+/* GParameter is deprecated, but this function is public. */
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 /**
  * gnome_program_init_paramv:
  * @type: The type of application to be initialized (usually
@@ -1928,11 +1854,26 @@ gnome_program_init_paramv (GType type,
                            int argc, char **argv,
                            guint nparams, GParameter *params)
 {
-    va_list args;
+    GnomeProgram *program;
+    const char **names;
+    GValue *values;
+    guint i;
 
-    g_return_val_if_fail (nparams >= 0, NULL);
+    gnome_program_init_modules (type, module_info, argc, argv);
 
-    return gnome_program_init_common (type, app_id, app_version, module_info,
-				      argc, argv, NULL, args, nparams, params);
+    names = g_new (const char *, nparams);
+    values = g_new (GValue, nparams);
+    for (i = 0; i < nparams; i++) {
+	names[i] = params[i].name;
+	/* The object only reads the values, so they stay the caller's. */
+	values[i] = params[i].value;
+    }
+    program = (GnomeProgram *) g_object_new_with_properties (type, nparams, names, values);
+    g_free (names);
+    g_free (values);
 
+    gnome_program_run_init (program, app_id, app_version, argc, argv);
+
+    return program;
 }
+G_GNUC_END_IGNORE_DEPRECATIONS

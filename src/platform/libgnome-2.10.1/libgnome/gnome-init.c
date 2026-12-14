@@ -63,7 +63,7 @@ bonobo_post_args_parse (GnomeProgram *program, GnomeModuleInfo *mod_info)
 	int dumb_argc = 1;
 	char *dumb_argv[] = {NULL};
 
-	dumb_argv[0] = g_get_prgname ();
+	dumb_argv[0] = (char *) g_get_prgname ();
 
 	bonobo_init (&dumb_argc, dumb_argv);
 }
@@ -83,12 +83,11 @@ const GnomeModuleInfo *
 gnome_bonobo_module_info_get (void)
 {
 	static GnomeModuleInfo module_info = {
-		"bonobo",
-		/* FIXME: get this from bonobo */"1.101.2",
-		N_("Bonobo Support"),
-		NULL, NULL,
-		NULL, bonobo_post_args_parse,
-		NULL, NULL, NULL, NULL
+		.name = "bonobo",
+		/* FIXME: get this from bonobo */
+		.version = "1.101.2",
+		.description = N_("Bonobo Support"),
+		.post_args_parse = bonobo_post_args_parse,
 	};
 
 	if (module_info.requirements == NULL) {
@@ -113,9 +112,6 @@ gnome_bonobo_module_info_get (void)
 static void
 bonobo_activation_pre_args_parse (GnomeProgram *program, GnomeModuleInfo *mod_info)
 {
-        if (!g_thread_supported ())
-		g_thread_init (NULL);
-
 	if (!bonobo_activation_is_initialized ())
 		bonobo_activation_preinit (program, mod_info);
 }
@@ -127,7 +123,7 @@ bonobo_activation_post_args_parse (GnomeProgram *program, GnomeModuleInfo *mod_i
 		int dumb_argc = 1;
 		char *dumb_argv[] = {NULL};
 
-		dumb_argv[0] = g_get_prgname ();
+		dumb_argv[0] = (char *) g_get_prgname ();
 		(void) bonobo_activation_orb_init (&dumb_argc, dumb_argv);
 		
 		bonobo_activation_postinit (program, mod_info);
@@ -139,10 +135,11 @@ static const GnomeModuleInfo *
 gnome_bonobo_activation_module_info_get (void)
 {
 	static GnomeModuleInfo module_info = {
-		"bonobo-activation", NULL, N_("Bonobo activation Support"),
-		NULL, NULL,
-		bonobo_activation_pre_args_parse, bonobo_activation_post_args_parse,
-		bonobo_activation_popt_options
+		.name = "bonobo-activation",
+		.description = N_("Bonobo activation Support"),
+		.pre_args_parse = bonobo_activation_pre_args_parse,
+		.post_args_parse = bonobo_activation_post_args_parse,
+		.options = bonobo_activation_popt_options,
 	};
 	if (module_info.version == NULL) {
 		module_info.version = g_strdup_printf
@@ -226,7 +223,7 @@ libgnome_option_cb (poptContext ctx, enum poptCallbackReason reason,
 		switch(opt->val) {
 		case ARG_ESPEAKER:
 			g_value_init (&value, G_TYPE_STRING);
-			g_value_set_string (&value, opt->arg);
+			g_value_set_string (&value, arg);
 			g_object_set_property (G_OBJECT (program),
 					       GNOME_PARAM_ESPEAKER, &value);
 			g_value_unset (&value);
@@ -389,6 +386,7 @@ libgnome_post_args_parse (GnomeProgram *program,
 	if (enable_val) {
 		gnome_sound_init(espeaker_val);
 	}
+	g_free (espeaker_val);
 
 	libgnome_userdir_setup (create_dirs_val);
 
@@ -428,12 +426,10 @@ static const GnomeModuleInfo *
 gnome_vfs_module_info_get (void)
 {
 	static GnomeModuleInfo module_info = {
-		"gnome-vfs", GNOMEVFSVERSION, N_("GNOME Virtual Filesystem"),
-		NULL, NULL,
-		NULL, gnome_vfs_post_args_parse,
-		NULL,
-		NULL,
-		NULL
+		.name = "gnome-vfs",
+		.version = GNOMEVFSVERSION,
+		.description = N_("GNOME Virtual Filesystem"),
+		.post_args_parse = gnome_vfs_post_args_parse,
 	};
 	return &module_info;
 }

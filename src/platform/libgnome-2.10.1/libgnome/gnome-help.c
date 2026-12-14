@@ -28,6 +28,7 @@
 #include <unistd.h>
 
 #include <string.h>
+#include <sys/stat.h>
 #include <glib.h>
 
 #include "gnome-i18nP.h"
@@ -127,6 +128,7 @@ gnome_help_display_with_doc_id_and_env (GnomeProgram  *program,
 	struct stat local_help_st;
 	struct stat global_help_st;
 	gchar *uri;
+	gboolean have_local_help;
 	gboolean retval;
 
 	g_return_val_if_fail (file_name != NULL, FALSE);
@@ -162,7 +164,7 @@ gnome_help_display_with_doc_id_and_env (GnomeProgram  *program,
 
 	global_help_path = gnome_program_locate_file (program,
 						      GNOME_FILE_DOMAIN_HELP,
-						      "",
+						      doc_id,
 						      FALSE /* only_if_exists */,
 						      NULL /* ret_locations */);
 	if (global_help_path == NULL) {
@@ -177,7 +179,8 @@ gnome_help_display_with_doc_id_and_env (GnomeProgram  *program,
 	 * and then falling back to the global help path if the first one fails.
 	 */
 
-	if (stat (local_help_path, &local_help_st) == 0) {
+	have_local_help = stat (local_help_path, &local_help_st) == 0;
+	if (have_local_help) {
 		if (!S_ISDIR (local_help_st.st_mode)) {
 			g_set_error (error,
 				     GNOME_HELP_ERROR,
@@ -213,7 +216,8 @@ gnome_help_display_with_doc_id_and_env (GnomeProgram  *program,
 			goto out;
 		}
 
-		if (!(local_help_st.st_dev == global_help_st.st_dev
+		if (!(have_local_help
+		      && local_help_st.st_dev == global_help_st.st_dev
 		      && local_help_st.st_ino == global_help_st.st_ino))
 			file = locate_help_file (global_help_path, file_name);
 	}
@@ -350,8 +354,7 @@ gnome_help_display_desktop_with_env (GnomeProgram  *program,
 			break;
 	}
 
-	g_slist_foreach (ret_locations, (GFunc)g_free, NULL);
-	g_slist_free (ret_locations);
+	g_slist_free_full (ret_locations, g_free);
 
 	if (file == NULL) {
 		g_set_error (error,

@@ -30,10 +30,14 @@ main (int argc, char *argv[])
 						 GNOME_VFS_MAKE_URI_DIR_CURRENT);
 
   if (gnome_url_show (uri, &err))
-    return 0;
+    {
+      g_free (uri);
+      return 0;
+    }
 
   fprintf (stderr, _("Error showing url: %s\n"), err->message);
   g_error_free (err);
+  g_free (uri);
 
   return 1;
 }

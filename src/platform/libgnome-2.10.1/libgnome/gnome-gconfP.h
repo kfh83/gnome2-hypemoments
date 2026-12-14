@@ -35,6 +35,6 @@
 void			_gnome_gconf_lazy_init		(void);
 
 #define gnome_gconf_module_info_get _gnome_gconf_module_info_get
-const GnomeModuleInfo *	_gnome_gconf_module_info_get	(void) G_GNUC_CONST;
+const GnomeModuleInfo *	_gnome_gconf_module_info_get	(void);
 
 #endif /* GNOME_GCONFP_H */

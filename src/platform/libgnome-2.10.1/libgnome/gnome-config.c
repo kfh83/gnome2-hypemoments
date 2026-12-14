@@ -180,7 +180,7 @@ is_loaded (const char *filename, TSecHeader **section)
 	 * if the last one we accessed was this one we don't want to
 	 * search
 	 */
-	if (Current && strcasecmp (filename, Current->filename) == 0){
+	if (Current && strcmp (filename, Current->filename) == 0){
 		if (Current->last_checked != time (NULL)){
 			if (stat (filename, &st) == -1)
 				st.st_mtime = 0;
@@ -210,7 +210,7 @@ is_loaded (const char *filename, TSecHeader **section)
 			g_free(p->filename);
 			g_free(p);
 			p = next;
-		} else if (strcasecmp (filename, p->filename) == 0){
+		} else if (strcmp (filename, p->filename) == 0){
 			if (p->last_checked != time (NULL)){
 				if (stat (filename, &st) == -1)
 					st.st_mtime = 0;
@@ -235,6 +235,13 @@ is_loaded (const char *filename, TSecHeader **section)
 		}
 	}
 	return 0;
+}
+
+static gboolean
+section_is (const TSecHeader *section, const char *name)
+{
+	return section->section_name && *section->section_name &&
+		strcasecmp (section->section_name, name) == 0;
 }
 
 static char *
@@ -362,6 +369,8 @@ load (const char *file)
 				temp = SecHeader;
 				SecHeader = (TSecHeader *) g_malloc (sizeof (TSecHeader));
 				SecHeader->link = temp;
+				/* Stays empty when the file ends inside the header. */
+				SecHeader->section_name = NULL;
 				SecHeader->keys = NULL;
 				state = OnSecHeader;
 				next = CharBuffer;
@@ -466,9 +475,7 @@ access_config (access_type mode, const char *section_name,
 	for (; section; section = section->link){
 		/*if section name empty or deleted or not the one we're
 		  looking for, then search on*/
-		if (!section->section_name ||
-		    !*section->section_name ||
-		    strcasecmp (section->section_name, section_name))
+		if (!section_is (section, section_name))
 			continue;
 		
 		for (key = section->keys; key; key = key->link){
@@ -535,7 +542,7 @@ access_config_extended (access_type mode, const char *section_name,
 	switch (mode) {
 	case SET:
 		/* fall through to normal behaviour */
-		filename = gnome_util_home_file (rel_file);
+		filename = g_build_filename (gnome_user_dir_get (), rel_file, NULL);
 		ret_val = access_config (mode, section_name, key_name, def,
 					 filename, def_used);
 		g_free(filename);
@@ -561,7 +568,7 @@ access_config_extended (access_type mode, const char *section_name,
 			    (gnome_program_get (), GNOME_FILE_DOMAIN_CONFIG,
 			     tmp, TRUE, NULL);
  			g_free (tmp);
- 			cache_overrride_filename = filename ? g_strdup (filename) : NULL;
+ 			cache_overrride_filename = filename;
 			
  			if (cache_global_filename)
 				g_free (cache_global_filename);
@@ -571,7 +578,7 @@ access_config_extended (access_type mode, const char *section_name,
 			    (gnome_program_get (), GNOME_FILE_DOMAIN_CONFIG,
 			     tmp, TRUE, NULL);
  			g_free (tmp);
-			cache_global_filename = filename ? g_strdup (filename) : NULL;
+			cache_global_filename = filename;
  		}
 
 		if (cache_overrride_filename) {
@@ -589,7 +596,7 @@ access_config_extended (access_type mode, const char *section_name,
 		}
 
 		/* fall through to the user config section */
-		filename = gnome_util_home_file (rel_file);
+		filename = g_build_filename (gnome_user_dir_get (), rel_file, NULL);
 		ret_val = access_config (mode, section_name, key_name, NULL,
 					 filename, &internal_def);
 		g_free (filename);
@@ -858,7 +865,7 @@ gnome_config_sync_file_ (char *path, gboolean priv)
 			break;
 		if(!dump_profile (p, TRUE))
 			ret = FALSE;
-		gnome_config_drop_file(path);
+		gnome_config_drop_file_ (path, priv);
 		break;
 	}
 	release_path (pp);
@@ -1020,7 +1027,7 @@ gnome_config_init_iterator_ (const char *path, gboolean priv)
 		Current = New;
 	}
 	for (; section; section = section->link){
-		if (strcasecmp (section->section_name, pp->section))
+		if (!section_is (section, pp->section))
 			continue;
 		iter = g_new (iterator_type, 1);
 		iter->type = 0;
@@ -1128,6 +1135,9 @@ gnome_config_iterator_next (void *iterator_handle, char **key, char **value)
 	if (iter->type == 0){
 		TKeys *keys;
 		keys = iter->value;
+		/* A removed key stays in the list without its name. */
+		while (keys && !*keys->key_name)
+			keys = keys->link;
 		if (keys){
 			if (key)
 				*key   = g_strdup (keys->key_name);
@@ -1143,6 +1153,9 @@ gnome_config_iterator_next (void *iterator_handle, char **key, char **value)
 	} else {
 		TSecHeader *section;
 		section = iter->value;
+		/* So does a removed section. */
+		while (section && !(section->section_name && *section->section_name))
+			section = section->link;
 
 		if (section){
 			if (key)
@@ -1207,7 +1220,7 @@ gnome_config_clean_section_ (const char *path, gboolean priv)
 	/* won't be found by further walks of the structure */
 
 	for (; section; section = section->link){
-		if (strcasecmp (section->section_name, pp->section))
+		if (!section_is (section, pp->section))
 			continue;
 		section->section_name [0] = '\0';
 		Current->written_to = TRUE;
@@ -1262,7 +1275,7 @@ gnome_config_clean_key_ (const char *path, gboolean priv)
 		Current = New;
 	}
 	for (; section; section = section->link){
-	        if (strcasecmp (section->section_name, pp->section))
+	        if (!section_is (section, pp->section))
 		        continue;
 		for (key = section->keys; key; key = key->link){
 			if (strcasecmp (key->key_name, pp->key))
@@ -1324,7 +1337,7 @@ gnome_config_has_section_ (const char *path, gboolean priv)
 		Current = New;
 	}
 	for (; section; section = section->link){
-		if (strcasecmp (section->section_name, pp->section))
+		if (!section_is (section, pp->section))
 			continue;
 		release_path (pp);
 		return 1;
@@ -1818,10 +1831,8 @@ gnome_config_make_vector (const char *string, int *argcp, char ***argvp)
 		char *s, *tmp = p;
 
 		esc_spcs = 0;
-		while (*p && (esc_spcs ? 1 : (*p != ' '))){
-			esc_spcs = 0;
-			if (*p == '\\')
-				esc_spcs = 1;
+		while (*p && (esc_spcs || *p != ' ')){
+			esc_spcs = !esc_spcs && *p == '\\';
 			p++;
 		}
 
@@ -1969,10 +1980,9 @@ void
 gnome_config_set_string_ (const char *path, const char *new_value, gboolean priv)
 {
 	ParsedPath *pp;
-	const char *r;
 	
 	pp = parse_path (path, priv);
-	r = access_config (SET, pp->section, pp->key, new_value, pp->file,
+	access_config (SET, pp->section, pp->key, new_value, pp->file,
 			   NULL);
 	release_path (pp);
 }
@@ -1999,12 +2009,10 @@ gnome_config_set_int_ (const char *path, int new_value, gboolean priv)
 {
 	ParsedPath *pp;
 	char intbuf [40];
-	const char *r;
 	
 	pp = parse_path (path, priv);
 	g_snprintf (intbuf, sizeof(intbuf), "%d", new_value);
-	r = access_config (SET, pp->section, pp->key, intbuf, pp->file,
-			   NULL);
+	access_config (SET, pp->section, pp->key, intbuf, pp->file, NULL);
 	release_path (pp);
 }
 
@@ -2030,7 +2038,6 @@ gnome_config_set_float_ (const char *path, gdouble new_value, gboolean priv)
 {
 	ParsedPath *pp;
 	char floatbuf [40];
-	const char *r;
 	
 	pp = parse_path (path, priv);
 
@@ -2039,8 +2046,7 @@ gnome_config_set_float_ (const char *path, gdouble new_value, gboolean priv)
 	g_snprintf (floatbuf, sizeof(floatbuf), "%.17g", new_value);
 	gnome_i18n_pop_c_numeric_locale ();
 
-	r = access_config (SET, pp->section, pp->key, floatbuf, pp->file,
-			   NULL);
+	access_config (SET, pp->section, pp->key, floatbuf, pp->file, NULL);
 	release_path (pp);
 }
 
@@ -2064,10 +2070,9 @@ void
 gnome_config_set_bool_ (const char *path, gboolean new_value, gboolean priv)
 {
 	ParsedPath *pp;
-	const char *r;
 	
 	pp = parse_path (path, priv);
-	r = access_config (SET, pp->section, pp->key,
+	access_config (SET, pp->section, pp->key,
 			   new_value ? "true" : "false", pp->file, NULL);
 	release_path (pp);
 }
@@ -2206,32 +2211,3 @@ gnome_config_set_sync_handler(void (*func)(void *),void *data)
 {
 	g_warning("gnome_config_set_sync_handler is obscolete and has no replacement");
 }
-
-#ifdef TEST
-
-static
-x (char *str, char *file, char *sec, char *key, char *val)
-{
-	ParsedPath *pp;
-
-	printf ("%s\n", str);
-	pp = parse_path (str, FALSE);
-	printf ("   file: %s [%s]\n", pp->file, file);
-	printf ("   sect: %s [%s]\n", pp->section, sec);
-	printf ("   key:  %s [%s]\n", pp->key, key);
-	printf ("   def:  %s [%s]\n", pp->def, val);
-}
-
-
-main ()
-{
-	gnome_user_dir = "USERDIR";
-	x ("=/tmp/file=seccion/llave=valor", "/tmp/file", "seccion", "llave", "valor");
-	x ("=/tmp/file=seccion/llave", "/tmp/file", "seccion", "llave", NULL);
-	x ("/file/seccion/llave=valor", "USERDIR/file", "seccion", "llave", "valor");
-	x ("/file/seccion/llave", "USERDIR/file", "seccion", "llave", NULL);
-	x ("/file/archivo/archivo/seccion/llave", "USERDIR/file/archivo/archivo", "seccion", "llave", NULL);
-	x ("/file/archivo/archivo/seccion/llave=valor", "USERDIR/file/archivo/archivo", "seccion", "llave", "valor");
-	
-}
-#endif

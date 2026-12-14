@@ -45,9 +45,6 @@
 #include <popt.h>
 
 #include <errno.h>
-#ifndef errno
-extern int errno;
-#endif
 
 static void
 set_cloexec (gint fd)
@@ -117,8 +114,6 @@ gnome_execute_async_with_env_fds (const char *dir, int argc,
       child_pid = -1; /* simplify parent code */
       write(parent_comm_pipes[1], &child_pid, sizeof(child_pid));
       write(parent_comm_pipes[1], &itmp, sizeof(itmp));
-      close(child_comm_pipes[0]);
-      close(child_comm_pipes[1]);
       _exit(0); break;      /* END PROCESS 1: monkey in the middle dies */
 
     default:
@@ -389,7 +384,6 @@ gnome_prepend_terminal_to_vector (int *argc, char ***argv)
 
 	client = gconf_client_get_default ();
 	terminal = gconf_client_get_string (client, "/desktop/gnome/applications/terminal/exec", NULL);
-	g_object_unref (G_OBJECT (client));
 	
 	if (terminal) {
 		gchar *exec_flag;
@@ -407,12 +401,9 @@ gnome_prepend_terminal_to_vector (int *argc, char ***argv)
 			term_argv[1] = exec_flag;
 			term_argv[2] = NULL;
 		}
-#if 0
-	    poptParseArgvString (terminal, &term_argc, &temp_argv);
-	    term_argv = g_strdupv ((gchar **) temp_argv);
-	    g_free (terminal);
-#endif
 	}
+
+	g_object_unref (G_OBJECT (client));
 
 	if (term_argv == NULL) {
 		char *check;

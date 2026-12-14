@@ -1,0 +1,7 @@
+{
+	global:
+		g_extension_pointer;
+		gnome_*;
+		libgnome_*;
+	local: *;
+};

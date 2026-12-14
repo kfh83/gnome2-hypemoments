@@ -39,10 +39,12 @@ bonobo_moniker_conf_indirect_resolve (BonoboMoniker *moniker,
 	g_object_unref (G_OBJECT (conf_client));
 
 	if (!oiid) {
-		bonobo_exception_general_error_set (
-			ev, NULL,
-			err ? err->message : _("Key %s not found in configuration"), key);
-		g_error_free (err);
+		if (err)
+			bonobo_exception_general_error_set (ev, NULL, "%s", err->message);
+		else
+			bonobo_exception_general_error_set (
+				ev, NULL, _("Key %s not found in configuration"), key);
+		g_clear_error (&err);
 		return CORBA_OBJECT_NIL;
 	}
 
@@ -50,6 +52,7 @@ bonobo_moniker_conf_indirect_resolve (BonoboMoniker *moniker,
 	object = bonobo_get_object ((const CORBA_char *) oiid,
 				    requested_interface,
 				    ev);
+	g_free (oiid);
 
 	return object;
 }

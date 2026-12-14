@@ -225,12 +225,14 @@ gnome_program_initv (GType type,
 		     const GnomeModuleInfo *module_info,
 		     int argc, char **argv,
 		     const char *first_property_name, va_list args);
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 GnomeProgram*
 gnome_program_init_paramv (GType type,
                            const char *app_id, const char *app_version,
                            const GnomeModuleInfo *module_info,
                            int argc, char **argv,
                            guint nparams, GParameter *params);
+G_GNUC_END_IGNORE_DEPRECATIONS
 
 G_END_DECLS
 

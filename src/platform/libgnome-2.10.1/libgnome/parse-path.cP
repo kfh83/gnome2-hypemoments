@@ -94,7 +94,7 @@ parse_path (const char *path, gboolean priv)
 	}
 	if (p->file    == GNOME_CONFIG_PARSE_ERROR ||
 	    p->section == GNOME_CONFIG_PARSE_ERROR ||
-	    p->section == GNOME_CONFIG_PARSE_ERROR) {
+	    p->key     == GNOME_CONFIG_PARSE_ERROR) {
 		g_warning ("invalid gnome config path \'%s\'\n", path);
 	}
 	return p;

@@ -33,10 +33,6 @@
  */
 #include <config.h>
 
-/* needed for S_ISLNK with 'gcc -ansi -pedantic' on GNU/Linux */
-#ifndef _BSD_SOURCE
-#  define _BSD_SOURCE 1
-#endif
 #include <sys/types.h>
 
 #include <errno.h>
@@ -149,10 +145,8 @@ g_extension_pointer (const char * path)
  * @overwrite: If %TRUE, overwrite the existing @name variable in the
  * environment.
  * 
- * Adds "@name=@value" to the environment. Note that on systems without setenv,
- * this leaks memory so please do not use inside a loop or anything like that.
- * The semantics are the same as the glibc setenv() (if setenv() exists, it is
- * used).
+ * Adds "@name=@value" to the environment. The semantics are the same as the
+ * POSIX setenv(), except that a %NULL @value counts as an empty one.
  *
  * If @overwrite is %FALSE and the variable already exists in the environment,
  * then %0 is returned and the value is not changed.
@@ -163,22 +157,7 @@ g_extension_pointer (const char * path)
 int
 gnome_setenv (const char *name, const char *value, gboolean overwrite)
 {
-#if defined (HAVE_SETENV)
 	return setenv (name, value != NULL ? value : "", overwrite);
-#else
-	char *string;
-	
-	if (! overwrite && g_getenv (name) != NULL) {
-		return 0;
-	}
-	
-	/* This results in a leak when you overwrite existing
-	 * settings. It would be fairly easy to fix this by keeping
-	 * our own parallel array or hash table.
-	 */
-	string = g_strconcat (name, "=", value, NULL);
-	return putenv (string);
-#endif
 }
 
 /**
@@ -186,36 +165,11 @@ gnome_setenv (const char *name, const char *value, gboolean overwrite)
  * @name: The environment variable to unset.
  * 
  * Description: Removes @name from the environment.
- * In case there is no native implementation of unsetenv,
- * this could cause leaks depending on the implementation of
- * environment.
- * 
  **/
 void
 gnome_unsetenv (const char *name)
 {
-#if defined (HAVE_UNSETENV)
 	unsetenv (name);
-#else
-	extern char **environ;
-	int i, len;
-
-	len = strlen (name);
-	
-	/* Mess directly with the environ array.
-	 * This seems to be the only portable way to do this.
-	 */
-	for (i = 0; environ[i] != NULL; i++) {
-		if (strncmp (environ[i], name, len) == 0
-		    && environ[i][len + 1] == '=') {
-			break;
-		}
-	}
-	while (environ[i] != NULL) {
-		environ[i] = environ[i + 1];
-		i++;
-	}
-#endif
 }
 
 /**

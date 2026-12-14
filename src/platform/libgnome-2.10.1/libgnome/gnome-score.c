@@ -93,10 +93,30 @@ print_ascore (struct ascore_t *ascore, FILE * outfile)
 }
 
 static void
-free_ascore(struct ascore_t *data)
+free_ascore(gpointer user_data)
 {
+   struct ascore_t *data = user_data;
+
    g_free(data->username);
    g_free(data);
+}
+
+/* Splits a line of a score file in place.  Returns FALSE if it isn't one.
+ * This must be wrapped in push_c_locale on the caller */
+static gboolean
+parse_score_line (gchar *line, gfloat *score, time_t *scoretime, gchar **username)
+{
+   gchar *score_text, *time_text, *tokp;
+
+   score_text = strtok_r (g_strchomp (line), " ", &tokp);
+   time_text = strtok_r (NULL, " ", &tokp);
+   *username = strtok_r (NULL, "\n", &tokp);
+   if (*username == NULL)
+     return FALSE;
+
+   *score = atof (score_text);
+   *scoretime = strtoll (time_text, NULL, 10);
+   return TRUE;
 }
 
 /**** log_score
@@ -123,7 +143,6 @@ log_score (const gchar * progname, const gchar * level, gchar * username,
    gchar *game_score_file;
    gfloat ascore;
    struct ascore_t *anitem, *curscore;
-   int i;
    gint retval = 1;
    gint pos;
 
@@ -136,28 +155,15 @@ log_score (const gchar * progname, const gchar * level, gchar * username,
        gnome_i18n_push_c_numeric_locale ();
        while(fgets(buf, sizeof(buf), infile))
 	 {
-	     long ltime;
-	     i = strlen (buf) - 1;	/* Chomp */
-	     while (g_ascii_isspace (buf[i]))
-	       buf[i--] = '\0';
+	     time_t scoretime;
 
-  	     {
-	        char *tokp;
-
-	        if((buf2 = strtok_r (buf, " ", &tokp)) == NULL)
-		  break;
-	        ascore = atof (buf2);
-	        if((buf2 = strtok_r (NULL, " ", &tokp)) == NULL)
-		  break;
-	        ltime = atoi (buf2);
-	        if((buf2 = strtok_r (NULL, "\n", &tokp)) == NULL)
-		  break;
-	     }
+	     if (!parse_score_line (buf, &ascore, &scoretime, &buf2))
+	       break;
 
 	     anitem = g_new(struct ascore_t, 1);
 	     anitem->score = ascore;
 	     anitem->username = g_strdup (buf2);
-	     anitem->scoretime = (time_t)ltime;
+	     anitem->scoretime = scoretime;
 	     scores = g_list_append (scores, (gpointer) anitem);
 	  }
         gnome_i18n_pop_c_numeric_locale ();
@@ -199,7 +205,10 @@ log_score (const gchar * progname, const gchar * level, gchar * username,
 	retval = pos + 1;
      }
    else
-     retval = 0;
+     {
+	free_ascore (anitem);
+	retval = 0;
+     }
    
    /* we dont create the file; it must already exist */
    truncate (game_score_file, 0);
@@ -208,7 +217,7 @@ log_score (const gchar * progname, const gchar * level, gchar * username,
    if (outfile)
      {
 	gnome_i18n_push_c_numeric_locale ();
-	g_list_foreach (scores, (GFunc) print_ascore, outfile);
+	g_list_foreach (scores, (GFunc) G_CALLBACK (print_ascore), outfile);
 	gnome_i18n_pop_c_numeric_locale ();
 	fclose (outfile);
      }
@@ -217,8 +226,7 @@ log_score (const gchar * progname, const gchar * level, gchar * username,
 
    g_free (game_score_file);
    
-   g_list_foreach (scores, (GFunc) free_ascore, NULL);
-   g_list_free (scores);
+   g_list_free_full (scores, free_ascore);
    
    return retval;
 }
@@ -427,6 +435,7 @@ gnome_score_get_notable (const gchar * gamename,
    
    g_return_val_if_fail (names != NULL, 0);
    g_return_val_if_fail (scores != NULL, 0);
+   g_return_val_if_fail (scoretimes != NULL, 0);
    
    if (gamename == NULL)
      realname = defgamename;
@@ -447,17 +456,12 @@ gnome_score_get_notable (const gchar * gamename,
         gnome_i18n_push_c_numeric_locale ();
 
 	for (retval = 0;
-	     fgets (buf, sizeof (buf), infile) && retval < NSCORES;
+	     retval < NSCORES && fgets (buf, sizeof (buf), infile);
 	     retval++)
 	  {
-	     char *tokp;
-
-	     buf[strlen (buf) - 1] = 0;
-	     buf2 = strtok_r (buf, " ", &tokp);
-	     (*scores)[retval] = atof (buf2);
-	     buf2 = strtok_r (NULL, " ", &tokp);
-	     (*scoretimes)[retval] = atoi (buf2);
-	     buf2 = strtok_r (NULL, "\n", &tokp);
+	     if (!parse_score_line (buf, &(*scores)[retval],
+				    &(*scoretimes)[retval], &buf2))
+	       break;
 	     (*names)[retval] = g_strdup (buf2);
 	  }
 	(*names)[retval] = NULL;
