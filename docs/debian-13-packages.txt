@@ -56,6 +56,7 @@ libxres-dev
 libxtst-dev
 
 # System services
+ca-certificates
 libasound2-dev
 libavahi-client-dev
 libcdparanoia-dev
@@ -89,4 +90,5 @@ libxslt1-dev
 # Tests
 libclang-rt-19-dev
 openssh-sftp-server
+openssl
 xvfb

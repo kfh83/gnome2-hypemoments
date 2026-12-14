@@ -1,5 +1,6 @@
 test_programs = {}
 foreach name : [
+	'address',
 	'async',
 	'async-cancel',
 	'async-directory',
@@ -66,6 +67,7 @@ foreach name, arguments : {
 	'process': [],
 	'queue': [],
 	'seek': [files('test.input', 'test.input')],
+	'address': [],
 	'socket-buffer': [],
 	'types': [],
 	'uri': [],
@@ -86,6 +88,17 @@ foreach name : ['archives', 'file', 'http', 'mime', 'nntp']
 		timeout: 120,
 	)
 endforeach
+
+# The test makes its certificates with the openssl program.
+openssl = find_program('openssl', required: false)
+if openssl_dep.found() and openssl.found()
+	test('https-module', run_gconf,
+		args: [gconfd, gconftool, python, files('check_https.py')],
+		env: vfs_env,
+		depends: [modules, vfs_programs],
+		timeout: 120,
+	)
+endif
 
 # The tests start the daemon from the build folder.
 configure_file(

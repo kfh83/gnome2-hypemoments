@@ -34,11 +34,13 @@
 #include "gnome-vfs-private-utils.h"
 #include "gnome-vfs-resolve.h"
 #include <glib.h>
+#include "gnome-vfs-i18n.h"
 #include <string.h>
 
 #ifdef HAVE_OPENSSL
 #include <openssl/ssl.h>
 #include <openssl/x509.h>
+#include <openssl/x509v3.h>
 #include <openssl/err.h>
 #include <sys/time.h>
 #include <sys/types.h>
@@ -150,6 +152,44 @@ handle_ssl_read_write (int fd, int error, struct timeval *timeout,
 	return GNOME_VFS_ERROR_INTERNAL;
 }
 
+/* All connections share one context, so the system's certificates are read once.
+ * Returns NULL when OpenSSL can't create it. */
+static SSL_CTX *
+get_client_context (void)
+{
+	static gsize initialized = 0;
+	static SSL_CTX *context;
+
+	if (g_once_init_enter (&initialized)) {
+		/* Negotiates the newest version that both sides know. */
+		context = SSL_CTX_new (TLS_client_method ());
+		if (context != NULL) {
+#ifdef SSL_OP_IGNORE_UNEXPECTED_EOF
+			/* Many HTTP servers close the connection without ending the TLS session first. */
+			SSL_CTX_set_options (context, SSL_OP_IGNORE_UNEXPECTED_EOF);
+#endif
+			SSL_CTX_set_verify (context, SSL_VERIFY_PEER, NULL);
+			if (SSL_CTX_set_default_verify_paths (context) != 1)
+				g_warning (_("[!] Cannot read the system's list of trusted certificates."));
+		}
+		g_once_init_leave (&initialized, 1);
+	}
+
+	return context;
+}
+
+/* Makes the handshake fail unless the server's certificate is for @host. */
+static gboolean
+expect_host (SSL *ssl, const char *host)
+{
+	if (g_hostname_is_ip_address (host))
+		return X509_VERIFY_PARAM_set1_ip_asc (SSL_get0_param (ssl), host) == 1;
+
+	/* The TLS server name extension doesn't allow addresses. */
+	return SSL_set_tlsext_host_name (ssl, host) == 1
+		&& SSL_set1_host (ssl, host) == 1;
+}
+
 #endif
 
 /**
@@ -161,7 +201,8 @@ handle_ssl_read_write (int fd, int error, struct timeval *timeout,
  * @cancellation: handle allowing cancellation of the operation.
  *
  * Creates an SSL socket connection at @handle_return to @host using
- * port @port.
+ * port @port. The connection fails when the server's certificate is not valid
+ * for @host or no certificate authority that the system trusts has signed it.
  *
  * Return value: GnomeVFSResult indicating the success of the operation
  **/
@@ -171,7 +212,6 @@ gnome_vfs_ssl_create (GnomeVFSSSL **handle_return,
 		      unsigned int  port,
 		      GnomeVFSCancellation *cancellation)
 {
-/* FIXME: add *some* kind of cert verification! */
 #ifdef HAVE_OPENSSL
 	GnomeVFSResolveHandle *rh;
 	GnomeVFSAddress *address;
@@ -232,7 +272,8 @@ gnome_vfs_ssl_create (GnomeVFSSSL **handle_return,
 
 
 
-/* The server uses @host to choose its certificate. @host may be NULL. */
+/* The certificate has to be valid for @host. When @host is NULL, a trusted
+ * certificate for any host is accepted. */
 GnomeVFSResult
 _gnome_vfs_ssl_create_for_host (GnomeVFSSSL **handle_return,
 				gint fd,
@@ -241,7 +282,7 @@ _gnome_vfs_ssl_create_for_host (GnomeVFSSSL **handle_return,
 {
 #ifdef HAVE_OPENSSL
 	GnomeVFSSSL *ssl;
-	SSL_CTX *ssl_ctx = NULL;
+	SSL_CTX *ssl_ctx;
 	int ret;
 	int error;
 	GnomeVFSResult res;
@@ -250,23 +291,14 @@ _gnome_vfs_ssl_create_for_host (GnomeVFSSSL **handle_return,
 	ssl->private = g_new0 (GnomeVFSSSLPrivate, 1);
 	ssl->private->sockfd = fd;
 
-	/* Negotiates the newest version that both sides know. */
-	ssl_ctx = SSL_CTX_new (TLS_client_method ());
-
+	ssl_ctx = get_client_context ();
 	if (ssl_ctx == NULL) {
 		g_free (ssl->private);
 		g_free (ssl);
 		return GNOME_VFS_ERROR_INTERNAL;
 	}
-#ifdef SSL_OP_IGNORE_UNEXPECTED_EOF
-	/* Many HTTP servers close the connection without ending the TLS session first. */
-	SSL_CTX_set_options (ssl_ctx, SSL_OP_IGNORE_UNEXPECTED_EOF);
-#endif
 
-        /* FIXME: SSL_CTX_set_verify (ssl_ctx, SSL_VERIFY_PEER, &ssl_verify);*/
 	ssl->private->ssl = SSL_new (ssl_ctx);
-	/* The connection holds its own reference. */
-	SSL_CTX_free (ssl_ctx);
 
 	if (ssl->private->ssl == NULL) {
 		g_free (ssl->private);
@@ -275,9 +307,12 @@ _gnome_vfs_ssl_create_for_host (GnomeVFSSSL **handle_return,
 	}
 
 	SSL_set_fd (ssl->private->ssl, fd);
-	/* The TLS server name extension doesn't allow addresses. */
-	if (host != NULL && !g_hostname_is_ip_address (host))
-		SSL_set_tlsext_host_name (ssl->private->ssl, host);
+	if (host != NULL && !expect_host (ssl->private->ssl, host)) {
+		SSL_free (ssl->private->ssl);
+		g_free (ssl->private);
+		g_free (ssl);
+		return GNOME_VFS_ERROR_INTERNAL;
+	}
 
  retry:
 	ERR_clear_error ();
@@ -293,6 +328,14 @@ _gnome_vfs_ssl_create_for_host (GnomeVFSSSL **handle_return,
 			} 
 		} else if (error == SSL_ERROR_SYSCALL && ret != 0) {
 			res = gnome_vfs_result_from_errno ();
+		} else if (SSL_get_verify_result (ssl->private->ssl) != X509_V_OK) {
+			const char *reason = X509_verify_cert_error_string (
+				SSL_get_verify_result (ssl->private->ssl));
+
+			if (host != NULL)
+				g_warning (_("[!] The certificate of %s is not trusted: %s"), host, reason);
+			else
+				g_warning (_("[!] The server's certificate is not trusted: %s"), reason);
 		}
 
 	retry_shutdown:
@@ -330,7 +373,9 @@ _gnome_vfs_ssl_create_for_host (GnomeVFSSSL **handle_return,
  * @cancellation: handle allowing cancellation of the operation.
 
  *
- * Try to establish an SSL connection over the file descriptor @fd.
+ * Try to establish an SSL connection over the file descriptor @fd. The server's
+ * certificate must be signed by a certificate authority that the system trusts,
+ * but the host it was made for is not checked. gnome_vfs_ssl_create() checks both.
  *
  * Return value: a GnomeVFSResult indicating the success of the operation
  **/

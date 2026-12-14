@@ -356,21 +356,6 @@ http_session_uri_hash (gconstpointer v)
 	return hash;
 }
 
-#if 0
-static gboolean
-g_str_equal_allow_nulls (const char *s1, const char *s2)
-{
-	return g_str_equal (s1 == NULL ? "" : s1, s2 == NULL ? "" : s2);
-}
-
-
-/* Allow all certificates. */
-static int ignore_verify (void *ud, int fs, const ne_ssl_certificate *cert)
-{
-	return 0;
-}
-#endif
-
 static gboolean   
 http_session_uri_equal (gconstpointer v, gconstpointer v2)
 {

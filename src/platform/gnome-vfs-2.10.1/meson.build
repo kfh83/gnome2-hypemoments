@@ -28,6 +28,7 @@ modulesconfdir = sysconfdir / 'gnome-vfs-2.0/modules'
 add_project_arguments(
 	cc.get_supported_arguments('-Wmissing-declarations', '-Wmissing-prototypes', '-Wno-unused-parameter'),
 	'-fno-strict-aliasing',
+	'-DHAVE_CONFIG_H',
 	'-D_GNU_SOURCE',
 	# The header for module writers refuses to compile without it.
 	'-D_LARGEFILE64_SOURCE',
