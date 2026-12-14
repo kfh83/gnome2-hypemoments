@@ -53,7 +53,6 @@
 #include "panel-applet-marshal.h"
 #include "panel-applet-enums.h"
 
-#define PANEL_APPLET_GET_PRIVATE(o) (G_TYPE_INSTANCE_GET_PRIVATE ((o), PANEL_TYPE_APPLET, PanelAppletPrivate))
 
 struct _PanelAppletPrivate {
 	PanelAppletShell           *shell;
@@ -80,7 +79,7 @@ struct _PanelAppletPrivate {
 	gboolean                    locked_down;
 };
 
-static GObjectClass *parent_class;
+G_DEFINE_TYPE_WITH_PRIVATE (PanelApplet, panel_applet, GTK_TYPE_EVENT_BOX)
 
 enum {
         CHANGE_ORIENT,
@@ -552,7 +551,7 @@ panel_applet_finalize (GObject *object)
 		g_closure_unref (applet->priv->closure);
 	applet->priv->closure = NULL;
 
-	parent_class->finalize (object);
+	G_OBJECT_CLASS (panel_applet_parent_class)->finalize (object);
 }
 
 static gboolean
@@ -703,7 +702,7 @@ panel_applet_size_request (GtkWidget *widget, GtkRequisition *requisition)
 {
 	int focus_width = 0;
 
-	GTK_WIDGET_CLASS (parent_class)->size_request (widget, requisition);
+	GTK_WIDGET_CLASS (panel_applet_parent_class)->size_request (widget, requisition);
 
 	if (!panel_applet_can_focus (widget))
 		return;
@@ -730,7 +729,7 @@ panel_applet_size_allocate (GtkWidget     *widget,
 	int            focus_width = 0;
 
 	if (!panel_applet_can_focus (widget)) {
-		GTK_WIDGET_CLASS (parent_class)->size_allocate (widget, allocation);
+		GTK_WIDGET_CLASS (panel_applet_parent_class)->size_allocate (widget, allocation);
 		return;
 	}
 
@@ -778,7 +777,7 @@ panel_applet_expose (GtkWidget      *widget,
 	g_return_val_if_fail (PANEL_IS_APPLET (widget), FALSE);
 	g_return_val_if_fail (event != NULL, FALSE);
 
-	GTK_WIDGET_CLASS (parent_class)->expose_event (widget, event);
+	GTK_WIDGET_CLASS (panel_applet_parent_class)->expose_event (widget, event);
 
         if (!GTK_WIDGET_HAS_FOCUS (widget))
 		return FALSE;
@@ -839,7 +838,7 @@ panel_applet_focus (GtkWidget        *widget,
 			return TRUE;
 		}
 	}
-	ret = GTK_WIDGET_CLASS (parent_class)->focus (widget, dir);
+	ret = GTK_WIDGET_CLASS (panel_applet_parent_class)->focus (widget, dir);
 	if (!ret && !previous_focus_child) {
  		if (!GTK_WIDGET_HAS_FOCUS (widget))  {
 			/*
@@ -1174,14 +1173,14 @@ panel_applet_set_prop (BonoboPropertyBag *sack,
 		break;
 	case PROPERTY_SIZE_HINTS_IDX: {
 		CORBA_sequence_CORBA_long *seq = arg->_value;
-		int                        i;
+		CORBA_unsigned_long        i;
 
 		applet->priv->size_hints = g_realloc (applet->priv->size_hints,
 						      seq->_length * sizeof (int));
 		for (i = 0; i < seq->_length; i++)
 			applet->priv->size_hints [i] = seq->_buffer [i];
 		
-		applet->priv->size_hints_len = seq->_length;;
+		applet->priv->size_hints_len = seq->_length;
 	}
 		break;
 	case PROPERTY_LOCKED_DOWN_IDX:
@@ -1256,7 +1255,7 @@ panel_applet_property_bag (PanelApplet *applet)
 static void
 panel_applet_realize (GtkWidget *widget)
 {
-	GTK_WIDGET_CLASS (parent_class)->realize (widget);
+	GTK_WIDGET_CLASS (panel_applet_parent_class)->realize (widget);
 
 	if (PANEL_APPLET (widget)->priv->background)
 		panel_applet_handle_background (PANEL_APPLET (widget));
@@ -1428,7 +1427,6 @@ panel_applet_class_init (PanelAppletClass *klass)
 	GtkWidgetClass *widget_class = (GtkWidgetClass *) klass;
 	GtkBindingSet *binding_set;
 
-	parent_class = g_type_class_peek_parent (klass);
 
 	klass->move_focus_out_of_applet = panel_applet_move_focus_out_of_applet;
 
@@ -1441,7 +1439,6 @@ panel_applet_class_init (PanelAppletClass *klass)
 
 	gobject_class->finalize = panel_applet_finalize;
 
-	g_type_class_add_private (klass, sizeof (PanelAppletPrivate));
 
 	panel_applet_signals [CHANGE_ORIENT] =
                 g_signal_new ("change_orient",
@@ -1501,10 +1498,9 @@ panel_applet_class_init (PanelAppletClass *klass)
 }
 
 static void
-panel_applet_instance_init (PanelApplet      *applet,
-			    PanelAppletClass *klass)
+panel_applet_init (PanelApplet *applet)
 {
-	applet->priv = PANEL_APPLET_GET_PRIVATE (applet);
+	applet->priv = panel_applet_get_instance_private (applet);
 
 	applet->priv->client = gconf_client_get_default ();
 
@@ -1519,31 +1515,6 @@ panel_applet_instance_init (PanelApplet      *applet,
 			       GDK_BUTTON_PRESS_MASK | GDK_BUTTON_RELEASE_MASK);
 }
 
-GType
-panel_applet_get_type (void)
-{
-	static GType type = 0;
-
-	if (!type) {
-		static const GTypeInfo info = {
-			sizeof (PanelAppletClass),
-			NULL,
-			NULL,
-			(GClassInitFunc) panel_applet_class_init,
-			NULL,
-			NULL,
-			sizeof (PanelApplet),
-			0,
-			(GInstanceInitFunc) panel_applet_instance_init,
-			NULL
-		};
-
-		type = g_type_register_static (GTK_TYPE_EVENT_BOX, "PanelApplet",
-					       &info, 0);
-	}
-
-	return type;
-}
 
 static void
 panel_applet_setup (PanelApplet *applet)
@@ -1615,6 +1586,13 @@ panel_applet_callback_data_free (PanelAppletCallBackData *data)
 {
 	g_closure_unref (data->closure);
 	g_free (data);
+}
+
+static void
+panel_applet_callback_data_notify (gpointer  data,
+				   GClosure *closure)
+{
+	panel_applet_callback_data_free (data);
 }
 
 static BonoboObject *
@@ -1719,7 +1697,7 @@ panel_applet_shlib_factory_closure (const char         *iid,
 			iid, poa, impl_ptr,
 			g_cclosure_new (G_CALLBACK (panel_applet_factory_callback),
 					panel_applet_callback_data_new (applet_type, closure),
-					(GClosureNotify) panel_applet_callback_data_free));
+					panel_applet_callback_data_notify));
 
         return CORBA_Object_duplicate (BONOBO_OBJREF (factory), ev);
 }

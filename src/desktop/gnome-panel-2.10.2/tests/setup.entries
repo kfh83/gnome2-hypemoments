@@ -1,0 +1,76 @@
+<gconfentryfile>
+  <entrylist base="/apps/panel">
+    <entry><key>general/toplevel_id_list</key><value><list type="string"><value><string>edge</string></value></list></value></entry>
+    <entry><key>general/object_id_list</key><value><list type="string"><value><string>menus</string></value></list></value></entry>
+    <entry>
+      <key>general/applet_id_list</key>
+      <value>
+        <list type="string">
+          <value><string>clock</string></value>
+          <value><string>fish</string></value>
+          <value><string>missing</string></value>
+          <value><string>tray</string></value>
+          <value><string>desktop</string></value>
+          <value><string>windows</string></value>
+          <value><string>workspaces</string></value>
+          <value><string>window-menu</string></value>
+        </list>
+      </value>
+    </entry>
+    <entry><key>toplevels/edge/expand</key><value><bool>true</bool></value></entry>
+    <entry><key>toplevels/edge/orientation</key><value><string>top</string></value></entry>
+    <entry><key>toplevels/edge/size</key><value><int>24</int></value></entry>
+    <entry><key>toplevels/edge/enable_animations</key><value><bool>false</bool></value></entry>
+    <entry><key>objects/menus/object_type</key><value><string>menu-bar</string></value></entry>
+    <entry><key>objects/menus/toplevel_id</key><value><string>edge</string></value></entry>
+    <entry><key>objects/menus/position</key><value><int>0</int></value></entry>
+  </entrylist>
+  <entrylist base="/apps/panel/applets/clock">
+    <entry><key>object_type</key><value><string>bonobo-applet</string></value></entry>
+    <entry><key>toplevel_id</key><value><string>edge</string></value></entry>
+    <entry><key>position</key><value><int>300</int></value></entry>
+    <entry><key>bonobo_iid</key><value><string>OAFIID:GNOME_ClockApplet</string></value></entry>
+  </entrylist>
+  <entrylist base="/apps/panel/applets/fish">
+    <entry><key>object_type</key><value><string>bonobo-applet</string></value></entry>
+    <entry><key>toplevel_id</key><value><string>edge</string></value></entry>
+    <entry><key>position</key><value><int>400</int></value></entry>
+    <entry><key>bonobo_iid</key><value><string>OAFIID:GNOME_FishApplet</string></value></entry>
+  </entrylist>
+  <entrylist base="/apps/panel/applets/missing">
+    <entry><key>object_type</key><value><string>bonobo-applet</string></value></entry>
+    <entry><key>toplevel_id</key><value><string>edge</string></value></entry>
+    <entry><key>position</key><value><int>500</int></value></entry>
+    <entry><key>bonobo_iid</key><value><string>OAFIID:GNOME_MissingApplet</string></value></entry>
+  </entrylist>
+  <entrylist base="/apps/panel/applets/tray">
+    <entry><key>object_type</key><value><string>bonobo-applet</string></value></entry>
+    <entry><key>toplevel_id</key><value><string>edge</string></value></entry>
+    <entry><key>position</key><value><int>550</int></value></entry>
+    <entry><key>bonobo_iid</key><value><string>OAFIID:GNOME_NotificationAreaApplet</string></value></entry>
+  </entrylist>
+  <entrylist base="/apps/panel/applets/desktop">
+    <entry><key>object_type</key><value><string>bonobo-applet</string></value></entry>
+    <entry><key>toplevel_id</key><value><string>edge</string></value></entry>
+    <entry><key>position</key><value><int>600</int></value></entry>
+    <entry><key>bonobo_iid</key><value><string>OAFIID:GNOME_ShowDesktopApplet</string></value></entry>
+  </entrylist>
+  <entrylist base="/apps/panel/applets/windows">
+    <entry><key>object_type</key><value><string>bonobo-applet</string></value></entry>
+    <entry><key>toplevel_id</key><value><string>edge</string></value></entry>
+    <entry><key>position</key><value><int>650</int></value></entry>
+    <entry><key>bonobo_iid</key><value><string>OAFIID:GNOME_WindowListApplet</string></value></entry>
+  </entrylist>
+  <entrylist base="/apps/panel/applets/workspaces">
+    <entry><key>object_type</key><value><string>bonobo-applet</string></value></entry>
+    <entry><key>toplevel_id</key><value><string>edge</string></value></entry>
+    <entry><key>position</key><value><int>800</int></value></entry>
+    <entry><key>bonobo_iid</key><value><string>OAFIID:GNOME_WorkspaceSwitcherApplet</string></value></entry>
+  </entrylist>
+  <entrylist base="/apps/panel/applets/window-menu">
+    <entry><key>object_type</key><value><string>bonobo-applet</string></value></entry>
+    <entry><key>toplevel_id</key><value><string>edge</string></value></entry>
+    <entry><key>position</key><value><int>900</int></value></entry>
+    <entry><key>bonobo_iid</key><value><string>OAFIID:GNOME_WindowMenuApplet</string></value></entry>
+  </entrylist>
+</gconfentryfile>

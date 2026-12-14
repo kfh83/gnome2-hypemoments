@@ -89,6 +89,7 @@ panel_a11y_set_atk_relation (GtkWidget *widget,
 	relation = atk_relation_new (targets, 1, ATK_RELATION_LABELLED_BY);
 	atk_relation_set_add (relation_set, relation);
 	g_object_unref (relation);
+	g_object_unref (relation_set);
 }
 
 /**

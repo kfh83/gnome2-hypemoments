@@ -134,5 +134,5 @@ egg_recent_util_get_unique_id (void)
 	rand = g_random_int ();
 	pid = getpid ();
 
-	return g_strdup_printf ("%s-%d-%d-%d", hostname, (int)time, (int)rand, (int)pid);
+	return g_strdup_printf ("%s-%d-%d-%d", hostname, (int)the_time, (int)rand, pid);
 }

@@ -54,8 +54,6 @@
 #define DESKTOP_IS_HOME_DIR_KEY "/apps/nautilus/preferences/desktop_is_home_dir"
 #define MAX_ITEMS_OR_SUBMENU    5
 
-#define PANEL_PLACE_MENU_ITEM_GET_PRIVATE(o) (G_TYPE_INSTANCE_GET_PRIVATE ((o), PANEL_TYPE_PLACE_MENU_ITEM, PanelPlaceMenuItemPrivate))
-#define PANEL_DESKTOP_MENU_ITEM_GET_PRIVATE(o) (G_TYPE_INSTANCE_GET_PRIVATE ((o), PANEL_TYPE_DESKTOP_MENU_ITEM, PanelDesktopMenuItemPrivate))
 
 struct _PanelPlaceMenuItemPrivate {
 	GtkWidget   *menu;
@@ -79,8 +77,8 @@ struct _PanelDesktopMenuItemPrivate {
 	guint        append_lock_logout : 1;
 };
 
-static GObjectClass *place_parent_class;
-static GObjectClass *desktop_parent_class;
+G_DEFINE_TYPE_WITH_PRIVATE (PanelPlaceMenuItem, panel_place_menu_item, GTK_TYPE_IMAGE_MENU_ITEM)
+G_DEFINE_TYPE_WITH_PRIVATE (PanelDesktopMenuItem, panel_desktop_menu_item, GTK_TYPE_IMAGE_MENU_ITEM)
 
 static GnomeVFSVolumeMonitor *volume_monitor = NULL;
 
@@ -91,7 +89,6 @@ activate_uri (GtkWidget *menuitem,
 	GError    *error = NULL;
 	GdkScreen *screen;
 	char      *url;
-	char      *escaped;
 
 	screen = menuitem_to_screen (menuitem);
 
@@ -100,15 +97,13 @@ activate_uri (GtkWidget *menuitem,
 	gnome_url_show_on_screen (url, screen, &error);
 
 	if (error) {
-		escaped = g_markup_escape_text (url, -1);
 		panel_error_dialog (screen, "cannot_show_url", TRUE,
 				    _("Cannot display location '%s'"),
 				    "%s",
-				    escaped,
+				    url,
 				    error->message);
 
 		g_error_free (error);
-		g_free (escaped);
 	}
 	g_free (url);
 }
@@ -182,7 +177,7 @@ panel_menu_items_append_from_desktop (GtkWidget *menu,
 	g_signal_connect_data (item, "activate",
 			       G_CALLBACK (panel_menu_item_activate_desktop_file),
 			       g_strdup (full_path),
-			       (GClosureNotify) g_free, 0);
+			       panel_closure_notify_free, 0);
 	g_signal_connect (G_OBJECT (item), "button_press_event",
 			  G_CALLBACK (menu_dummy_button_press_event), NULL);
 	setup_uri_drag (item, full_path, icon);
@@ -230,7 +225,7 @@ panel_menu_items_append_place_item (const char *icon_name,
 
 	user_data = g_strdup (uri);
 	g_signal_connect_data (item, "activate", callback, user_data,
-			       (GClosureNotify) g_free, 0);
+			       panel_closure_notify_free, 0);
 
 	g_signal_connect (G_OBJECT (item), "button_press_event",
 			  G_CALLBACK (menu_dummy_button_press_event), NULL);
@@ -358,8 +353,7 @@ panel_place_menu_item_append_gtk_bookmarks (GtkWidget *menu)
 			char *buffer;
 
 			if (gnome_vfs_uri_is_local (bookmark->uri)) {
-				buffer = gnome_vfs_uri_get_path (bookmark->uri);
-				label = g_filename_display_basename (buffer);
+				label = g_filename_display_basename (gnome_vfs_uri_get_path (bookmark->uri));
 			} else {
 				buffer = gnome_vfs_uri_extract_short_name (bookmark->uri);
 				label = g_filename_display_name (buffer);
@@ -461,8 +455,7 @@ panel_place_menu_item_append_volumes (GtkWidget *menu,
 
 	g_slist_free (add_volumes);
 
-	g_list_foreach (volumes, (GFunc) gnome_vfs_volume_unref, NULL);
-	g_list_free (volumes);
+	g_list_free_full (volumes, (GDestroyNotify) gnome_vfs_volume_unref);
 }
 
 
@@ -660,7 +653,7 @@ panel_place_menu_item_finalize (GObject *object)
 					     menuitem->priv->volume_unmounted_id);
 	menuitem->priv->volume_unmounted_id = 0;
 
-	place_parent_class->finalize (object);
+	G_OBJECT_CLASS (panel_place_menu_item_parent_class)->finalize (object);
 }
 
 static void
@@ -671,17 +664,16 @@ panel_desktop_menu_item_finalize (GObject *object)
 	if (menuitem->priv->append_lock_logout)
 		panel_lockdown_notify_remove (G_CALLBACK (panel_desktop_menu_item_recreate_menu),
 					      menuitem);
-	desktop_parent_class->finalize (object);
+	G_OBJECT_CLASS (panel_desktop_menu_item_parent_class)->finalize (object);
 }
 
 static void
-panel_place_menu_item_instance_init (PanelPlaceMenuItem      *menuitem,
-				     PanelPlaceMenuItemClass *klass)
+panel_place_menu_item_init (PanelPlaceMenuItem *menuitem)
 {
 	char *bookmarks_filename;
 	char *bookmarks_uri;
 
-	menuitem->priv = PANEL_PLACE_MENU_ITEM_GET_PRIVATE (menuitem);
+	menuitem->priv = panel_place_menu_item_get_instance_private (menuitem);
 
 	gconf_client_add_dir (panel_gconf_get_client (),
 			      DESKTOP_IS_HOME_DIR_DIR,
@@ -730,10 +722,9 @@ panel_place_menu_item_instance_init (PanelPlaceMenuItem      *menuitem,
 }
 
 static void
-panel_desktop_menu_item_instance_init (PanelDesktopMenuItem      *menuitem,
-				       PanelDesktopMenuItemClass *klass)
+panel_desktop_menu_item_init (PanelDesktopMenuItem *menuitem)
 {
-	menuitem->priv = PANEL_DESKTOP_MENU_ITEM_GET_PRIVATE (menuitem);
+	menuitem->priv = panel_desktop_menu_item_get_instance_private (menuitem);
 }
 
 static void
@@ -741,10 +732,8 @@ panel_place_menu_item_class_init (PanelPlaceMenuItemClass *klass)
 {
 	GObjectClass *gobject_class = (GObjectClass   *) klass;
 
-	place_parent_class = g_type_class_peek_parent (klass);
 	gobject_class->finalize  = panel_place_menu_item_finalize;
 
-	g_type_class_add_private (klass, sizeof (PanelPlaceMenuItemPrivate));
 }
 
 static void
@@ -752,63 +741,11 @@ panel_desktop_menu_item_class_init (PanelDesktopMenuItemClass *klass)
 {
 	GObjectClass *gobject_class = (GObjectClass   *) klass;
 
-	desktop_parent_class = g_type_class_peek_parent (klass);
 	gobject_class->finalize  = panel_desktop_menu_item_finalize;
 
-	g_type_class_add_private (klass, sizeof (PanelDesktopMenuItemPrivate));
 }
 
-GType
-panel_place_menu_item_get_type (void)
-{
-	static GType type = 0;
 
-	if (!type) {
-		static const GTypeInfo info = {
-			sizeof (PanelPlaceMenuItemClass),
-			NULL,
-			NULL,
-			(GClassInitFunc) panel_place_menu_item_class_init,
-			NULL,
-			NULL,
-			sizeof (PanelPlaceMenuItem),
-			0,
-			(GInstanceInitFunc) panel_place_menu_item_instance_init,
-			NULL
-		};
-
-		type = g_type_register_static (GTK_TYPE_IMAGE_MENU_ITEM,
-					       "PanelPlaceMenuItem", &info, 0);
-	}
-
-	return type;
-}
-
-GType
-panel_desktop_menu_item_get_type (void)
-{
-	static GType type = 0;
-
-	if (!type) {
-		static const GTypeInfo info = {
-			sizeof (PanelDesktopMenuItemClass),
-			NULL,
-			NULL,
-			(GClassInitFunc) panel_desktop_menu_item_class_init,
-			NULL,
-			NULL,
-			sizeof (PanelDesktopMenuItem),
-			0,
-			(GInstanceInitFunc) panel_desktop_menu_item_instance_init,
-			NULL
-		};
-
-		type = g_type_register_static (GTK_TYPE_IMAGE_MENU_ITEM,
-					       "PanelDesktopMenuItem", &info, 0);
-	}
-
-	return type;
-}
 
 
 GtkWidget *

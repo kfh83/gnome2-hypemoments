@@ -100,6 +100,13 @@ ditem_properties_changed (GtkWidget *dedit,
 
 
 static void
+ditem_closure_notify_unref (gpointer  ditem,
+			    GClosure *closure)
+{
+	gnome_desktop_item_unref (ditem);
+}
+
+static void
 ditem_properties_close (GtkWidget *dialog,
 			GtkWidget *dedit)
 {
@@ -231,7 +238,7 @@ panel_edit_dentry (const char *loc,
 		g_signal_connect_data (G_OBJECT (dialog), "response",
 				       G_CALLBACK (ditem_properties_clicked),
 				       ditem,
-				       (GClosureNotify) gnome_desktop_item_unref,
+				       ditem_closure_notify_unref,
 				       0 /* connect_flags */);
 	} else {
 		g_signal_connect (G_OBJECT (dialog), "response",
@@ -340,7 +347,7 @@ panel_edit_direntry (const char *dir,
 		g_signal_connect_data (G_OBJECT (dialog), "response",
 				       G_CALLBACK (ditem_properties_clicked),
 				       ditem,
-				       (GClosureNotify) gnome_desktop_item_unref,
+				       ditem_closure_notify_unref,
 				       0 /* connect_flags */);
 	} else {
 		g_signal_connect (G_OBJECT (dialog), "response",

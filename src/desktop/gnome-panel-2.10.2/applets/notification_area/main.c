@@ -175,10 +175,13 @@ message_sent (EggTrayManager *manager, GtkWidget *icon, const char *text, glong 
 {
   /* FIXME multihead */
   int x, y;
+  char *markup;
 
   gdk_window_get_origin (icon->window, &x, &y);
+  markup = g_markup_escape_text (text, -1);
   
-  fixed_tip_show (0, x, y, FALSE, gdk_screen_height () - 50, text);
+  fixed_tip_show (0, x, y, FALSE, gdk_screen_height () - 50, markup);
+  g_free (markup);
 }
 
 static void

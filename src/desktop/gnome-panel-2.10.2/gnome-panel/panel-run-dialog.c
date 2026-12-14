@@ -32,7 +32,6 @@
 #include "panel-run-dialog.h"
 
 #include <string.h>
-#include <dirent.h>
 #include <errno.h>
 #include <sys/types.h>
 #include <unistd.h>
@@ -58,6 +57,7 @@
 #include "panel-multiscreen.h"
 #include "menu.h"
 #include "panel-lockdown.h"
+#include "panel-run-completion.h"
 #include "panel-xutils.h"
 
 #define ICON_SIZE 48.0
@@ -80,10 +80,7 @@ typedef struct {
 	
 	GtkListStore     *program_list_store;
 
-	GHashTable       *dir_hash;
-	GList		 *possible_executables;
-	GList		 *completion_items;
-	GCompletion      *completion;
+	PanelRunCompletion *completion;
 	
 	GSList           *add_icon_paths;
 	int	          add_icons_idle_id;
@@ -112,12 +109,9 @@ static PanelRunDialog *static_dialog = NULL;
 static void
 panel_run_dialog_destroy (PanelRunDialog *dialog)
 {
-	GList *l;
-	
 	g_object_unref (dialog->program_list_box);
 	
-	g_slist_foreach (dialog->add_icon_paths, (GFunc) gtk_tree_path_free, NULL);
-	g_slist_free (dialog->add_icon_paths);
+	g_slist_free_full (dialog->add_icon_paths, (GDestroyNotify) gtk_tree_path_free);
 	dialog->add_icon_paths = NULL;
 
 	g_free (dialog->icon_path);
@@ -140,22 +134,7 @@ panel_run_dialog_destroy (PanelRunDialog *dialog)
 					    dialog->content_notify_id);
 	dialog->content_notify_id = 0;
 
-	if (dialog->dir_hash)
-		g_hash_table_destroy (dialog->dir_hash);
-	dialog->dir_hash = NULL;
-
-	for (l = dialog->possible_executables; l; l = l->next)
-		g_free (l->data);
-	g_list_free (dialog->possible_executables);
-	dialog->possible_executables = NULL;
-	
-	for (l = dialog->completion_items; l; l = l->next)
-		g_free (l->data);
-	g_list_free (dialog->completion_items);
-	dialog->completion_items = NULL;
-	
-	if (dialog->completion)
-		g_completion_free (dialog->completion);
+	panel_run_completion_free (dialog->completion);
 	dialog->completion = NULL;
 	
 	g_free (dialog);
@@ -167,12 +146,12 @@ panel_run_dialog_set_icon (PanelRunDialog *dialog,
 {
 	GdkPixbuf *pixbuf = NULL;
 
-	g_free (dialog->icon_path);
-	dialog->icon_path = NULL;
-		
 	if (icon_path && dialog->icon_path &&
 	    !strcmp (icon_path, dialog->icon_path))
 		return;
+
+	g_free (dialog->icon_path);
+	dialog->icon_path = NULL;
 
 	if (icon_path)
 		pixbuf = panel_load_icon (gtk_icon_theme_get_default (),
@@ -246,8 +225,7 @@ command_is_executable (const char *command)
 
 static gboolean
 panel_run_dialog_launch_command (PanelRunDialog *dialog,
-				 const char     *command,
-				 const char     *escaped)
+				 const char     *command)
 {
 	GdkScreen  *screen;
 	gboolean    result;	
@@ -283,7 +261,7 @@ panel_run_dialog_launch_command (PanelRunDialog *dialog,
 		panel_error_dialog (screen, "cannot_spawn_command", TRUE,
 				    _("Cannot launch command '%s'"),
 				    "%s",
-				    escaped,
+				    command,
 				    error->message);
 
 		g_error_free (error);
@@ -296,8 +274,7 @@ panel_run_dialog_launch_command (PanelRunDialog *dialog,
 
 static gboolean
 panel_run_dialog_show_url (PanelRunDialog *dialog,
-	                   const char     *url,
-	                   const char     *escaped)
+	                   const char     *url)
 {
 	GError    *error = NULL;
 	GdkScreen *screen;
@@ -309,7 +286,7 @@ panel_run_dialog_show_url (PanelRunDialog *dialog,
 		panel_error_dialog (screen, "cannot_show_url", TRUE,
 				    _("Cannot display location '%s'"),
 				    "%s",
-				    escaped,
+				    url,
 				    error->message);
 
 		g_error_free (error);
@@ -326,7 +303,6 @@ panel_run_dialog_execute (PanelRunDialog *dialog)
 	GError    *error;
 	gboolean   result;
 	char      *command;
-	char      *escaped;
 	char      *disk, *url;
 	char      *scheme;	
 	
@@ -365,12 +341,12 @@ panel_run_dialog_execute (PanelRunDialog *dialog)
 				    error->message);
 
 		g_error_free (error);
+		g_free (command);
 		return;
 	}
 
 	url = gnome_vfs_make_uri_from_input_with_dirs (command,
 						       GNOME_VFS_MAKE_URI_DIR_HOMEDIR);
-	escaped = g_markup_escape_text (url, -1);
 	scheme = gnome_vfs_get_uri_scheme (url);
 	result = FALSE;
 	
@@ -382,10 +358,10 @@ panel_run_dialog_execute (PanelRunDialog *dialog)
 		 * command in the user's shell so that it can do all the parameter
 		 * expansion and other magic for us.
 		 */
-		result = panel_run_dialog_launch_command (dialog, disk, escaped);
+		result = panel_run_dialog_launch_command (dialog, disk);
 	
 	if (!result)
-		result = panel_run_dialog_show_url (dialog, url, escaped);
+		result = panel_run_dialog_show_url (dialog, url);
 		
 	if (result) {
 		/* only save working commands in history */
@@ -400,7 +376,6 @@ panel_run_dialog_execute (PanelRunDialog *dialog)
 	g_free (command);
 	g_free (disk);
 	g_free (url);
-	g_free (escaped);
 	g_free (scheme);
 }
 
@@ -1094,207 +1069,6 @@ panel_run_dialog_setup_file_button (PanelRunDialog *dialog,
 			  dialog);
 }
 
-static GList *
-fill_files_from (const char *dirname,
-		 const char *dirprefix,
-		 char        prefix,
-		 GList      *existing_items)
-{
-	GList         *list;
-	DIR           *dir;
-	struct dirent *dent;
-	
-	list = NULL;
-	dir = opendir (dirname);
-	
-	if (!dir)
-		return list;
-	
-	while ((dent = readdir (dir))) {
-		char       *file;
-		char       *item;
-		const char *suffix;
-		
-		if (!dent->d_name ||
-		    dent->d_name [0] != prefix)
-			continue;
-
-		file = g_build_filename (dirname, dent->d_name, NULL);
-		
-		suffix = NULL;
-		if (
-#ifdef HAVE_STRUCT_DIRENT_D_TYPE
-		/* don't use g_file_test at first so we don't stat() */
-		    dent->d_type == DT_DIR ||
-		    (dent->d_type == DT_LNK &&
-		     g_file_test (file, G_FILE_TEST_IS_DIR))
-#else
-		    g_file_test (file, G_FILE_TEST_IS_DIR)
-#endif
-		   )
-			suffix = "/";
-		
-		g_free (file);
-		
-		item = g_build_filename (dirprefix, dent->d_name, suffix, NULL);
-		
-		list = g_list_prepend (list, item);
-	}
-
-	closedir (dir);
-	
-	return list;
-}	
-
-static GList *
-fill_possible_executables (void)
-{
-	GList         *list;
-	const char    *path;
-	char         **pathv;
-	int            i;
-	
-	list = NULL;
-	path = g_getenv ("PATH");
-
-	if (!path || !path [0])
-		return list;
-
-	pathv = g_strsplit (path, ":", 0);
-	
-	for (i = 0; pathv [i]; i++) {
-		const char *file;
-		char       *filename;
-		GDir       *dir;
-
-		dir = g_dir_open (pathv [i], 0, NULL);
-
-		if (!dir)
-			continue;
-
-		while ((file = g_dir_read_name (dir))) {
-			filename = g_build_filename (pathv [i], file, NULL);
-			list = g_list_prepend (list, filename);
-		}
-
-		g_dir_close (dir);
-	}
-	
-	g_strfreev (pathv);
-	
-	return list;
-}
-
-static GList *
-fill_executables (GList *possible_executables,
-		  GList *existing_items,
-		  char   prefix)
-{
-	GList *list;
-	GList *l;
-	
-	list = NULL;	
-	
-	for (l = possible_executables; l; l = l->next) {
-		const char *filename;
-		char       *basename;
-			
-		filename = l->data;
-		basename = g_path_get_basename (filename);
-			
-		if (basename [0] == prefix &&
-		    g_file_test (filename, G_FILE_TEST_IS_REGULAR) &&
-		    g_file_test (filename, G_FILE_TEST_IS_EXECUTABLE)) {
-			    
-			if (g_list_find_custom (existing_items, basename,
-						(GCompareFunc) strcmp)) {
-				g_free (basename);
-				return NULL;
-			}
-
-			list = g_list_prepend (list, basename);
-		 } else {
-			g_free (basename);
-		 }
-	}
-	
-	return list;
-}
-
-static void
-panel_run_dialog_update_completion (PanelRunDialog *dialog,
-				    const char     *text)
-{
-	GList *list;
-	GList *executables;
-	char   prefix;
-	char  *buf;
-	char  *dirname;
-	char  *dirprefix;
-	char  *key;
-
-	g_assert (text != NULL && *text != '\0' && !g_ascii_isspace (*text));
-
-	list = NULL;
-	executables = NULL;
-
-	if (!dialog->completion) {
-		dialog->completion = g_completion_new (NULL);
-		dialog->possible_executables = fill_possible_executables ();
-		dialog->dir_hash = g_hash_table_new_full (g_str_hash,
-							  g_str_equal,
-							  g_free, NULL);
-	}
-	
-	buf = g_path_get_basename (text);
-	prefix = buf[0];
-	g_free (buf);
-	if (prefix == '/' || prefix == '.')
-		return;
-
-	if (text [0] == '/') {
-		/* complete against absolute path */
-		dirname = g_path_get_dirname (text);
-		dirprefix = g_strdup (dirname);
-	} else {
-		/* complete against relative path and executable name */
-		if (!strchr (text, '/')) {
-			executables = fill_executables (dialog->possible_executables,
-							dialog->completion_items,
-							text [0]);
-			dirprefix = g_strdup ("");
-		} else {
-			dirprefix = g_path_get_dirname (text);
-		}
-
-		dirname = g_build_filename (g_get_home_dir (), dirprefix, NULL);
-	}
-
-	key = g_strdup_printf ("%s%c%c", dirprefix, G_DIR_SEPARATOR, prefix);
-
-	if (!g_hash_table_lookup (dialog->dir_hash, key)) {
-		g_hash_table_insert (dialog->dir_hash, key, dialog);
-
-		list = fill_files_from (dirname, dirprefix, prefix,
-					dialog->completion_items);
-	} else {
-		g_free (key);
-	}
-
-	list = g_list_concat (list, executables);
-
-	g_free (dirname);
-	g_free (dirprefix);
-
-	if (list == NULL)
-		return;
-		
-	g_completion_add_items (dialog->completion, list);
-		
-	dialog->completion_items = g_list_concat (dialog->completion_items,
-						  list);	
-}
-
 static gboolean
 entry_event (GtkEditable    *entry,
 	     GdkEventKey    *event,
@@ -1305,12 +1079,15 @@ entry_event (GtkEditable    *entry,
 	char *nprefix;
 	char *temp;
 	int   pos, tmp;
+	int   length;
 
 	if (event->type != GDK_KEY_PRESS)
 		return FALSE;
 
 	/* if user typed something we're not using the list anymore */
 	dialog->use_program_list = FALSE;
+
+	length = gtk_entry_get_text_length (GTK_ENTRY (entry));
 
 	/* tab completion */
 	if (event->keyval == GDK_Tab) {
@@ -1319,7 +1096,7 @@ entry_event (GtkEditable    *entry,
 		if (dialog->completion_started &&
 		    pos != tmp &&
 		    pos != 1 &&
-		    tmp == strlen (gtk_entry_get_text (GTK_ENTRY (entry)))) {
+		    tmp == length) {
 	    		gtk_editable_select_region (entry, 0, 0);		
 			gtk_editable_set_position (entry, -1);
 			
@@ -1332,12 +1109,12 @@ entry_event (GtkEditable    *entry,
 		if (dialog->completion_started &&
 		    pos != tmp &&
 		    pos != 0 &&
-		    tmp == strlen (gtk_entry_get_text (GTK_ENTRY (entry)))) {
+		    tmp == length) {
 			temp = gtk_editable_get_chars (entry, 0, pos);
 			prefix = g_strconcat (temp, event->string, NULL);
 			g_free (temp);
 		} else if (pos == tmp &&
-			   tmp == strlen (gtk_entry_get_text (GTK_ENTRY (entry)))) {
+			   tmp == length) {
 			prefix = g_strconcat (gtk_entry_get_text (GTK_ENTRY (entry)),
 					      event->string, NULL);
 		} else {
@@ -1348,27 +1125,24 @@ entry_event (GtkEditable    *entry,
 		while (*nospace_prefix != '\0' &&
 		       g_ascii_isspace (*nospace_prefix))
 			nospace_prefix++;
-		if (*nospace_prefix == '\0')
-			return FALSE;
-
-		panel_run_dialog_update_completion (dialog, nospace_prefix);
-		
-		if (!dialog->completion) {
+		if (*nospace_prefix == '\0') {
 			g_free (prefix);
 			return FALSE;
 		}
-		
-		pos = strlen (prefix);
-		nprefix = NULL;
 
-		g_completion_complete (dialog->completion, nospace_prefix,
-				       &nprefix);
+		if (!dialog->completion)
+			dialog->completion = panel_run_completion_new ();
+		
+		pos = g_utf8_strlen (prefix, -1);
+		nprefix = panel_run_completion_complete (dialog->completion,
+							 nospace_prefix);
 
 		if (nprefix) {
 			temp = g_strndup (prefix, nospace_prefix - prefix);
 			g_free (prefix);
 
 			prefix = g_strconcat (temp, nprefix, NULL);
+			g_free (temp);
 		    	gtk_entry_set_text (GTK_ENTRY (entry), prefix);
  			gtk_editable_set_position (entry, pos);
 			gtk_editable_select_region (entry, pos, -1);
@@ -1465,7 +1239,7 @@ entry_drag_data_received (GtkEditable      *entry,
 		return;
         }
 
-	uri_list = g_strndup (selection_data->data, selection_data->length);
+	uri_list = g_strndup ((const char *)selection_data->data, selection_data->length);
 	uris = g_strsplit (uri_list, "\r\n", -1);
 
 	if (!uris) {
@@ -1591,7 +1365,7 @@ pixmap_drag_data_get (GtkWidget          *run_dialog,
 	if (gnome_desktop_item_save (ditem, NULL, FALSE, NULL))
 		gtk_selection_data_set (selection_data,
 					selection_data->target, 8,
-					uri, strlen (uri));
+					(const guchar *)uri, strlen (uri));
 	gnome_desktop_item_unref (ditem);
 
 	g_free (uri);

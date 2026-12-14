@@ -175,7 +175,7 @@ panel_bindings_initialise (void)
 {
 	GConfClient *client;
 	GError      *error;
-	int          i;
+	gsize        i;
 
 	client = panel_gconf_get_client ();
 
@@ -212,7 +212,7 @@ panel_bindings_initialise (void)
 void
 panel_bindings_set_entries (GtkBindingSet *binding_set)
 {
-	int i;
+	gsize i;
 
 	if (!initialised) {
 		panel_bindings_initialise ();

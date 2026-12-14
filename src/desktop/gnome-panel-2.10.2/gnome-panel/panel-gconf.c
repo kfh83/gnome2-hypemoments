@@ -191,13 +191,14 @@ panel_gconf_dirname (const char *key)
 }
 
 static void
-panel_notify_object_dead (guint notify_id)
+panel_notify_object_dead (gpointer  data,
+			  GObject  *object)
 {
 	GConfClient *client;
 
 	client = panel_gconf_get_client ();
 
-	gconf_client_notify_remove (client, notify_id);
+	gconf_client_notify_remove (client, GPOINTER_TO_UINT (data));
 }
 
 guint
@@ -217,7 +218,7 @@ panel_gconf_notify_add_while_alive (const char            *key,
 
 	if (notify_id > 0)
 		g_object_weak_ref (alive_object,
-				   (GWeakNotify) panel_notify_object_dead,
+				   panel_notify_object_dead,
 				   GUINT_TO_POINTER (notify_id));
 
 	return notify_id;

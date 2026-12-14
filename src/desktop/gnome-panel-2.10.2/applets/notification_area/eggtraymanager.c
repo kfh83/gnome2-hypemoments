@@ -67,7 +67,10 @@ typedef struct
   char *str;
 } PendingMessage;
 
-static GObjectClass *parent_class = NULL;
+/* The longest message in bytes that a program may send */
+#define MAX_MESSAGE_LENGTH 65536
+
+G_DEFINE_TYPE (EggTrayManager, egg_tray_manager, G_TYPE_OBJECT)
 static guint manager_signals[LAST_SIGNAL] = { 0 };
 
 #define SYSTEM_TRAY_REQUEST_DOCK    0
@@ -93,33 +96,8 @@ static void egg_tray_manager_get_property (GObject      *object,
 					   GParamSpec   *pspec);
 
 static void egg_tray_manager_unmanage (EggTrayManager *manager);
+static void pending_message_free (PendingMessage *message);
 
-GType
-egg_tray_manager_get_type (void)
-{
-  static GType our_type = 0;
-
-  if (our_type == 0)
-    {
-      static const GTypeInfo our_info =
-      {
-	sizeof (EggTrayManagerClass),
-	(GBaseInitFunc) NULL,
-	(GBaseFinalizeFunc) NULL,
-	(GClassInitFunc) egg_tray_manager_class_init,
-	NULL, /* class_finalize */
-	NULL, /* class_data */
-	sizeof (EggTrayManager),
-	0,    /* n_preallocs */
-	(GInstanceInitFunc) egg_tray_manager_init
-      };
-
-      our_type = g_type_register_static (G_TYPE_OBJECT, "EggTrayManager", &our_info, 0);
-    }
-
-  return our_type;
-
-}
 
 static void
 egg_tray_manager_init (EggTrayManager *manager)
@@ -132,7 +110,6 @@ egg_tray_manager_class_init (EggTrayManagerClass *klass)
 {
   GObjectClass *gobject_class;
   
-  parent_class = g_type_class_peek_parent (klass);
   gobject_class = (GObjectClass *)klass;
 
   gobject_class->finalize = egg_tray_manager_finalize;
@@ -208,8 +185,10 @@ egg_tray_manager_finalize (GObject *object)
   manager = EGG_TRAY_MANAGER (object);
 
   egg_tray_manager_unmanage (manager);
+  g_list_free_full (manager->messages, (GDestroyNotify) pending_message_free);
+  g_hash_table_destroy (manager->socket_table);
   
-  G_OBJECT_CLASS (parent_class)->finalize (object);
+  G_OBJECT_CLASS (egg_tray_manager_parent_class)->finalize (object);
 }
 
 static void
@@ -260,6 +239,32 @@ egg_tray_manager_new (void)
   return manager;
 }
 
+static void
+pending_message_free (PendingMessage *message)
+{
+  g_free (message->str);
+  g_free (message);
+}
+
+static void
+egg_tray_manager_forget_messages (EggTrayManager *manager,
+				  Window          window)
+{
+  GList *p, *next;
+
+  for (p = manager->messages; p; p = next)
+    {
+      PendingMessage *msg = p->data;
+
+      next = p->next;
+      if (msg->window == window)
+	{
+	  pending_message_free (msg);
+	  manager->messages = g_list_delete_link (manager->messages, p);
+	}
+    }
+}
+
 static gboolean
 egg_tray_manager_plug_removed (GtkSocket       *socket,
 			       EggTrayManager  *manager)
@@ -269,6 +274,7 @@ egg_tray_manager_plug_removed (GtkSocket       *socket,
   window = g_object_get_data (G_OBJECT (socket), "egg-tray-child-window");
 
   g_hash_table_remove (manager->socket_table, GINT_TO_POINTER (*window));
+  egg_tray_manager_forget_messages (manager, *window);
   g_object_set_data (G_OBJECT (socket), "egg-tray-child-window",
 		     NULL);
   
@@ -303,22 +309,23 @@ egg_tray_manager_handle_dock_request (EggTrayManager       *manager,
   /* Add the socket only if it's been attached */
   if (GTK_IS_WINDOW (gtk_widget_get_toplevel (GTK_WIDGET (socket))))
     {
-      g_signal_connect (socket, "plug_removed",
-			G_CALLBACK (egg_tray_manager_plug_removed), manager);
+      g_signal_connect_object (socket, "plug_removed",
+			       G_CALLBACK (egg_tray_manager_plug_removed), manager, 0);
       
       gtk_socket_add_id (GTK_SOCKET (socket), xevent->data.l[2]);
+
+      /* The icon may have closed its window since it asked. */
+      if (!gtk_socket_get_plug_window (GTK_SOCKET (socket)))
+	{
+	  g_signal_emit (manager, manager_signals[TRAY_ICON_REMOVED], 0, socket);
+	  gtk_widget_destroy (socket);
+	  return;
+	}
 
       g_hash_table_insert (manager->socket_table, GINT_TO_POINTER (xevent->data.l[2]), socket);
     }
   else
     gtk_widget_destroy (socket);
-}
-
-static void
-pending_message_free (PendingMessage *message)
-{
-  g_free (message->str);
-  g_free (message);
 }
 
 static void
@@ -355,7 +362,7 @@ egg_tray_manager_handle_message_data (EggTrayManager       *manager,
 		  g_signal_emit (manager, manager_signals[MESSAGE_SENT], 0,
 				 socket, msg->str, msg->id, msg->timeout);
 		}
-	      manager->messages = g_list_remove_link (manager->messages,
+	      manager->messages = g_list_delete_link (manager->messages,
 						      p);
 	      
 	      pending_message_free (msg);
@@ -373,6 +380,10 @@ egg_tray_manager_handle_begin_message (EggTrayManager       *manager,
   GList *p;
   PendingMessage *msg;
 
+  /* The length comes from another program. */
+  if (xevent->data.l[3] <= 0 || xevent->data.l[3] > MAX_MESSAGE_LENGTH)
+    return;
+
   /* Check if the same message is
    * already in the queue and remove it if so
    */
@@ -385,7 +396,7 @@ egg_tray_manager_handle_begin_message (EggTrayManager       *manager,
 	{
 	  /* Hmm, we found it, now remove it */
 	  pending_message_free (msg);
-	  manager->messages = g_list_remove_link (manager->messages, p);
+	  manager->messages = g_list_delete_link (manager->messages, p);
 	  break;
 	}
     }
@@ -459,7 +470,9 @@ egg_tray_manager_window_filter (GdkXEvent *xev, GdkEvent *event, gpointer data)
 	  return GDK_FILTER_REMOVE;
 	}
     }
-  else if (xevent->type == SelectionClear)
+  else if (xevent->type == SelectionClear &&
+	   xevent->xselectionclear.window == GDK_WINDOW_XWINDOW (manager->invisible->window) &&
+	   xevent->xselectionclear.selection == manager->selection_atom)
     {
       g_signal_emit (manager, manager_signals[LOST_SELECTION], 0);
       egg_tray_manager_unmanage (manager);
@@ -492,7 +505,7 @@ egg_tray_manager_unmanage (EggTrayManager *manager)
       XSetSelectionOwner (display, manager->selection_atom, None, timestamp);
     }
 
-  gdk_window_remove_filter (invisible->window, egg_tray_manager_window_filter, manager);  
+  gdk_window_remove_filter (NULL, egg_tray_manager_window_filter, manager);  
 
   manager->invisible = NULL; /* prior to destroy for reentrancy paranoia */
   gtk_widget_destroy (invisible);
@@ -556,8 +569,7 @@ egg_tray_manager_manage_xscreen (EggTrayManager *manager, Screen *xscreen)
   manager->orientation_atom = XInternAtom (DisplayOfScreen (xscreen),
 					   "_NET_SYSTEM_TRAY_ORIENTATION",
 					   FALSE);
-  egg_tray_manager_set_orientation_property (manager);
-  
+
   timestamp = gdk_x11_get_server_time (invisible->window);
   XSetSelectionOwner (DisplayOfScreen (xscreen), manager->selection_atom,
 		      GDK_WINDOW_XWINDOW (invisible->window), timestamp);
@@ -585,7 +597,8 @@ egg_tray_manager_manage_xscreen (EggTrayManager *manager, Screen *xscreen)
 
       manager->invisible = invisible;
       g_object_ref (G_OBJECT (manager->invisible));
-      
+      egg_tray_manager_set_orientation_property (manager);
+
       manager->opcode_atom = XInternAtom (DisplayOfScreen (xscreen),
 					  "_NET_SYSTEM_TRAY_OPCODE",
 					  False);
@@ -594,8 +607,8 @@ egg_tray_manager_manage_xscreen (EggTrayManager *manager, Screen *xscreen)
 						"_NET_SYSTEM_TRAY_MESSAGE_DATA",
 						False);
 
-      /* Add a window filter */
-      gdk_window_add_filter (invisible->window, egg_tray_manager_window_filter, manager);
+      /* An icon's messages carry its own window, so the filter sees every event. */
+      gdk_window_add_filter (NULL, egg_tray_manager_window_filter, manager);
       return TRUE;
     }
   else
@@ -686,13 +699,13 @@ egg_tray_manager_get_child_title (EggTrayManager *manager,
       return NULL;
     }
 
-  if (!g_utf8_validate (val, nitems, NULL))
+  if (!g_utf8_validate ((char *)val, nitems, NULL))
     {
       XFree (val);
       return NULL;
     }
 
-  retval = g_strndup (val, nitems);
+  retval = g_strndup ((char *)val, nitems);
 
   XFree (val);
 

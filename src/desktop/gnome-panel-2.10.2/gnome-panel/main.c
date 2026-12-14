@@ -32,7 +32,6 @@
 #include "panel-action-protocol.h"
 #include "panel-lockdown.h"
 
-#include "nothing.cP"
 
 /* globals */
 GSList *panels = NULL;
@@ -41,7 +40,7 @@ GSList *panel_list = NULL;
 GtkTooltips *panel_tooltips = NULL;
 
 static const struct poptOption options[] = {
-  {NULL, '\0', 0, NULL, 0}
+  POPT_TABLEEND
 };
 
 int
@@ -83,9 +82,8 @@ main (int argc, char **argv)
 	panel_profile_load ();
 
 	/*add forbidden lists to ALL panels*/
-	g_slist_foreach (panels,
-			 (GFunc)panel_widget_add_forbidden,
-			 NULL);
+	for (GSList *l = panels; l; l = l->next)
+		panel_widget_add_forbidden (l->data);
 
 	gtk_main ();
 

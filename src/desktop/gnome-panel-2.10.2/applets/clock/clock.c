@@ -142,7 +142,7 @@ struct _ClockData {
 	char              *timeformat;
 	guint              timeout;
 	PanelAppletOrient  orient;
-	int                size;
+	guint              size;
 
 	int fixed_width;
 	int fixed_height;
@@ -1785,7 +1785,7 @@ config_date (BonoboUIComponent *uic,
 {
 	GtkWidget *dialog;
 	GdkScreen *screen;
-	int i;
+	gsize i;
 
 	screen = gtk_widget_get_screen (cd->applet);
 
@@ -1838,7 +1838,7 @@ format_changed (GConfClient  *client,
 
 	value = gconf_value_get_string (entry->value);
 	if (!gconf_string_to_enum (format_type_enum_map, value, &new_format) ||
-	    new_format == clock->format)
+	    (ClockFormat) new_format == clock->format)
 		return;
 
 	clock->format = new_format;
@@ -2186,7 +2186,7 @@ fill_clock_applet (PanelApplet *applet)
 		config_tool = g_find_program_in_path (cd->config_tool);
 
         if (!config_tool) {
-                int i;
+                gsize i;
 
                 for (i = 0; i < G_N_ELEMENTS (clock_config_tools); i++)
                         if ((config_tool = g_find_program_in_path (clock_config_tools [i])))

@@ -58,7 +58,7 @@ get_typed_property_data (Display *xdisplay,
 			 Atom     property,
 			 Atom     requested_type,
 			 gint    *size_p,
-			 guint    expected_format)
+			 int      expected_format)
 {
   static const guint prop_buffer_lengh = 1024 * 1024;
   unsigned char *prop_data = NULL;
@@ -90,18 +90,18 @@ get_typed_property_data (Display *xdisplay,
       requested_type != AnyPropertyType &&
       requested_type != type_returned)
     {
-      g_warning (G_GNUC_PRETTY_FUNCTION "(): Property has wrong type, probably on crack");
+      g_warning ("%s(): Property has wrong type, probably on crack", G_STRFUNC);
       abort++;
     }
   if (!abort && bytes_after_return)
     {
-      g_warning (G_GNUC_PRETTY_FUNCTION "(): Eeek, property has more than %u bytes, stored on harddisk?",
+      g_warning ("%s(): Eeek, property has more than %u bytes, stored on harddisk?", G_STRFUNC,
 		 prop_buffer_lengh);
       abort++;
     }
   if (!abort && expected_format && expected_format != format_returned)
     {
-      g_warning (G_GNUC_PRETTY_FUNCTION "(): Expected format (%u) unmatched (%d), programmer was drunk?",
+      g_warning ("%s(): Expected format (%d) unmatched (%d), programmer was drunk?", G_STRFUNC,
 		 expected_format, format_returned);
       abort++;
     }
@@ -113,10 +113,11 @@ get_typed_property_data (Display *xdisplay,
 	  *size_p = nitems_return * 4;
 	  if (sizeof (gulong) == 8)
 	    {
-	      guint32 i, *mem = g_malloc0 (*size_p + 1);
+	      gulong i;
+	      guint32 *mem = g_malloc0 (*size_p + 1);
 	      gulong *prop_longs = (gulong*) prop_data;
 
-	      for (i = 0; i < *size_p / 4; i++)
+	      for (i = 0; i < nitems_return; i++)
 		mem[i] = prop_longs[i];
 	      data = mem;
 	    }
@@ -297,7 +298,7 @@ draw_zoom_animation (GdkScreen *gscreen,
 	int i, j;
 	GC frame_gc;
 	XGCValues gcv;
-	GdkColor color = { 65535, 65535, 65535 };
+	GdkColor color = { .red = 65535, .green = 65535, .blue = 65535 };
 	Display *dpy;
 	Window root_win;
 	int screen;

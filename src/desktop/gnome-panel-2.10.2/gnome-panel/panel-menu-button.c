@@ -38,7 +38,6 @@
 #include "panel-lockdown.h"
 #include "panel-a11y.h"
 
-#define PANEL_MENU_BUTTON_GET_PRIVATE(o) (G_TYPE_INSTANCE_GET_PRIVATE ((o), PANEL_TYPE_MENU_BUTTON, PanelMenuButtonPrivate))
 
 enum {
 	PROP_0,
@@ -92,13 +91,13 @@ static void panel_menu_button_set_icon              (PanelMenuButton *button);
 
 static AtkObject *panel_menu_button_get_accessible  (GtkWidget       *widget);
 
-static GObjectClass *parent_class;
+G_DEFINE_TYPE_WITH_PRIVATE (PanelMenuButton, panel_menu_button, BUTTON_TYPE_WIDGET)
 
 static const char *
 panel_menu_path_root_to_filename (MenuPathRoot path_root)
 {
 	const char *retval;
-	int         i;
+	gsize       i;
 
 	retval = NULL;
 
@@ -116,7 +115,7 @@ static const char *
 panel_menu_filename_to_scheme (const char *filename)
 {
 	const char *retval;
-	int         i;
+	gsize       i;
 
 	retval = NULL;
 	
@@ -139,7 +138,7 @@ static MenuPathRoot
 panel_menu_scheme_to_path_root (const char *scheme)
 {
 	MenuPathRoot retval;
-	int          i;
+	gsize        i;
 
 	retval = LAST_MENU;
 	
@@ -159,10 +158,9 @@ panel_menu_scheme_to_path_root (const char *scheme)
 }
 
 static void
-panel_menu_button_instance_init (PanelMenuButton      *button,
-				 PanelMenuButtonClass *klass)
+panel_menu_button_init (PanelMenuButton *button)
 {
-	button->priv = PANEL_MENU_BUTTON_GET_PRIVATE (button);
+	button->priv = panel_menu_button_get_instance_private (button);
 
 	button->priv->applet_id    = NULL;
 	button->priv->toplevel     = NULL;
@@ -205,7 +203,7 @@ panel_menu_button_finalize (GObject *object)
 	g_free (button->priv->tooltip);
 	button->priv->tooltip = NULL;
 
-	parent_class->finalize (object);
+	G_OBJECT_CLASS (panel_menu_button_parent_class)->finalize (object);
 }
 
 static void
@@ -312,8 +310,8 @@ panel_menu_button_parent_set (GtkWidget *widget,
 	panel_menu_button_associate_panel (button);
 	panel_menu_button_set_icon (button);
 
-	if (GTK_WIDGET_CLASS (parent_class)->parent_set)
-		GTK_WIDGET_CLASS (parent_class)->parent_set (widget, previous_parent);
+	if (GTK_WIDGET_CLASS (panel_menu_button_parent_class)->parent_set)
+		GTK_WIDGET_CLASS (panel_menu_button_parent_class)->parent_set (widget, previous_parent);
 }
 
 static void
@@ -323,12 +321,9 @@ panel_menu_button_drag_data_get (GtkWidget        *widget,
 				 guint             info,
 				 guint             time)
 {
-	PanelMenuButton *button;
-	char            *drag_data;
+	char *drag_data;
 
 	g_return_if_fail (PANEL_IS_MENU_BUTTON (widget));
-
-	button = PANEL_MENU_BUTTON (widget);
 
 	drag_data = g_strdup_printf ("MENU:%d", panel_find_applet_index (widget));
 
@@ -350,8 +345,11 @@ panel_menu_button_menu_deactivated (PanelMenuButton *button)
 }
 
 static void 
-panel_menu_button_menu_detacher	(PanelMenuButton *button)
+panel_menu_button_menu_detacher	(GtkWidget *widget,
+				 GtkMenu   *menu)
 {
+	PanelMenuButton *button = PANEL_MENU_BUTTON (widget);
+
 	/*
 	 * just in case someone still owns a reference to the
 	 * menu (the menu may be up or some such other nonsense)
@@ -389,7 +387,7 @@ panel_menu_button_create_menu (PanelMenuButton *button)
 
 	gtk_menu_attach_to_widget (GTK_MENU (button->priv->menu),
 				   GTK_WIDGET (button),
-				   (GtkMenuDetachFunc) panel_menu_button_menu_detacher);
+				   panel_menu_button_menu_detacher);
 
 	panel_menu_button_associate_panel (button);
 
@@ -444,8 +442,8 @@ panel_menu_button_pressed (GtkButton *gtk_button)
 
 	button = PANEL_MENU_BUTTON (gtk_button);
 
-	if (GTK_BUTTON_CLASS (parent_class)->pressed)
-		GTK_BUTTON_CLASS (parent_class)->pressed (gtk_button);
+	if (GTK_BUTTON_CLASS (panel_menu_button_parent_class)->pressed)
+		GTK_BUTTON_CLASS (panel_menu_button_parent_class)->pressed (gtk_button);
 
 	panel_menu_button_popup_menu (button, 0, gtk_get_current_event_time());
 }
@@ -460,8 +458,8 @@ panel_menu_button_clicked (GtkButton *gtk_button)
 
 	button = PANEL_MENU_BUTTON (gtk_button);
 
-	if (GTK_BUTTON_CLASS (parent_class)->clicked)
-		GTK_BUTTON_CLASS (parent_class)->clicked (gtk_button);
+	if (GTK_BUTTON_CLASS (panel_menu_button_parent_class)->clicked)
+		GTK_BUTTON_CLASS (panel_menu_button_parent_class)->clicked (gtk_button);
 
 	if ((event = gtk_get_current_event ())) {
 		panel_menu_button_popup_menu (button,
@@ -480,7 +478,6 @@ panel_menu_button_class_init (PanelMenuButtonClass *klass)
 	GtkWidgetClass *widget_class  = (GtkWidgetClass *) klass;
 	GtkButtonClass *button_class  = (GtkButtonClass *) klass;
 
-	parent_class = g_type_class_peek_parent (klass);
 
 	gobject_class->finalize     = panel_menu_button_finalize;
 	gobject_class->get_property = panel_menu_button_get_property;
@@ -493,7 +490,6 @@ panel_menu_button_class_init (PanelMenuButtonClass *klass)
 	button_class->clicked = panel_menu_button_clicked;
 	button_class->pressed = panel_menu_button_pressed;
 
-	g_type_class_add_private (klass, sizeof (PanelMenuButtonPrivate));
 
 	g_object_class_install_property (
 			gobject_class,
@@ -550,31 +546,6 @@ panel_menu_button_class_init (PanelMenuButtonClass *klass)
 					      G_PARAM_READWRITE));
 }
 
-GType
-panel_menu_button_get_type (void)
-{
-	static GType type = 0;
-
-	if (!type) {
-		static const GTypeInfo info = {
-			sizeof (PanelMenuButtonClass),
-			NULL,
-			NULL,
-			(GClassInitFunc) panel_menu_button_class_init,
-			NULL,
-			NULL,
-			sizeof (PanelMenuButton),
-			0,
-			(GInstanceInitFunc) panel_menu_button_instance_init,
-			NULL
-		};
-
-		type = g_type_register_static (
-				BUTTON_TYPE_WIDGET, "PanelMenuButton", &info, 0);
-	}
-
-	return type;
-}
 
 static void
 panel_menu_button_gconf_notify (GConfClient     *client,
@@ -1071,8 +1042,11 @@ panel_menu_button_accessible_ref_child (AtkObject *obj,
 }
 
 static void
-panel_menu_button_accessible_class_init (AtkObjectClass *klass)
+panel_menu_button_accessible_class_init (gpointer g_class,
+					 gpointer class_data)
 {
+	AtkObjectClass *klass = g_class;
+
 	klass->get_n_children = panel_menu_button_accessible_get_n_children;
 	klass->ref_child      = panel_menu_button_accessible_ref_child; 
 }
@@ -1086,8 +1060,7 @@ panel_menu_button_accessible_get_type (void)
 		GTypeInfo type_info = { 0 };
 		GType     accessible_parent_type;
 
-		type_info.class_init =
-			(GClassInitFunc) panel_menu_button_accessible_class_init;
+		type_info.class_init = panel_menu_button_accessible_class_init;
 
 		accessible_parent_type =
 			panel_a11y_query_accessible_parent_type (PANEL_TYPE_MENU_BUTTON,
@@ -1114,39 +1087,25 @@ panel_menu_button_accessible_new (GObject *obj)
 	return accessible;
 }
 
+typedef AtkObjectFactory      PanelMenuButtonAccessibleFactory;
+typedef AtkObjectFactoryClass PanelMenuButtonAccessibleFactoryClass;
+
+static GType panel_menu_button_accessible_factory_get_type (void);
+
+G_DEFINE_TYPE (PanelMenuButtonAccessibleFactory, panel_menu_button_accessible_factory, ATK_TYPE_OBJECT_FACTORY)
+
 static void
-panel_menu_button_accessible_factory_class_init (AtkObjectFactoryClass *klass)
+panel_menu_button_accessible_factory_class_init (PanelMenuButtonAccessibleFactoryClass *klass)
 {
 	klass->create_accessible   = panel_menu_button_accessible_new;
 	klass->get_accessible_type = panel_menu_button_accessible_get_type;
 }
 
-static GType
-panel_menu_button_accessible_factory_get_type (void)
+static void
+panel_menu_button_accessible_factory_init (PanelMenuButtonAccessibleFactory *factory)
 {
-	static GType type = 0;
-
-	if (!type) {
-		static const GTypeInfo info = {
-			sizeof (AtkObjectFactoryClass),
-			NULL,
-			NULL,
-			(GClassInitFunc) panel_menu_button_accessible_factory_class_init,
-			NULL,
-			NULL,
-			sizeof (AtkObjectFactory),
-			0,
-			NULL,
-			NULL
-		};
-
-		type = g_type_register_static (ATK_TYPE_OBJECT_FACTORY, 
-					       "PanelMenuButtonAccessibleFactory",
-					       &info, 0);
-	}
-
-	return type;
 }
+
 
 static AtkObject *
 panel_menu_button_get_accessible (GtkWidget *widget)
@@ -1162,5 +1121,5 @@ panel_menu_button_get_accessible (GtkWidget *widget)
 
 	first_time = FALSE;
 	 
-	return GTK_WIDGET_CLASS (parent_class)->get_accessible (widget);
+	return GTK_WIDGET_CLASS (panel_menu_button_parent_class)->get_accessible (widget);
 }

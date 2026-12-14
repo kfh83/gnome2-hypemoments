@@ -45,7 +45,6 @@
 #include "panel-a11y.h"
 #include "panel-lockdown.h"
 
-#define PANEL_ACTION_BUTTON_GET_PRIVATE(o) (G_TYPE_INSTANCE_GET_PRIVATE ((o), PANEL_TYPE_ACTION_BUTTON, PanelActionButtonPrivate))
 
 enum {
 	PROP_0,
@@ -62,7 +61,7 @@ struct _PanelActionButtonPrivate {
 	guint                  dnd_enabled : 1;
 };
 
-static GObjectClass *parent_class;
+G_DEFINE_TYPE_WITH_PRIVATE (PanelActionButton, panel_action_button, BUTTON_TYPE_WIDGET)
 
 static GConfEnumStringPair panel_action_type_map [] = {
 	{ PANEL_ACTION_NONE,           "none"           },
@@ -274,13 +273,11 @@ panel_action_connect_server (GtkWidget *widget)
 					  &error);
 
 	if (error) {
-		GtkWidget *error_dialog;
-
-		error_dialog = panel_error_dialog (screen,
-						   "cannot_connect_server",
-						   TRUE,
-						   _("Cannot connect to server"),
-						   "%s", error->message);
+		panel_error_dialog (screen,
+				    "cannot_connect_server",
+				    TRUE,
+				    _("Cannot connect to server"),
+				    "%s", error->message);
 		g_clear_error (&error);
 	}
 }
@@ -399,7 +396,7 @@ panel_action_get_invoke (PanelActionButtonType type)
 	return G_CALLBACK (actions[type].invoke);
 }
 
-G_CONST_RETURN char*
+const char*
 panel_action_get_icon_name (PanelActionButtonType type)
 {
 	g_return_val_if_fail (type > PANEL_ACTION_NONE && type < PANEL_ACTION_LAST, NULL);
@@ -407,7 +404,7 @@ panel_action_get_icon_name (PanelActionButtonType type)
 	return actions[type].icon_name;
 }
 
-G_CONST_RETURN char*
+const char*
 panel_action_get_text (PanelActionButtonType type)
 {
 	g_return_val_if_fail (type > PANEL_ACTION_NONE && type < PANEL_ACTION_LAST, NULL);
@@ -415,7 +412,7 @@ panel_action_get_text (PanelActionButtonType type)
 	return _(actions[type].text);
 }
 
-G_CONST_RETURN char*
+const char*
 panel_action_get_tooltip (PanelActionButtonType type)
 {
 	g_return_val_if_fail (type > PANEL_ACTION_NONE && type < PANEL_ACTION_LAST, NULL);
@@ -423,7 +420,7 @@ panel_action_get_tooltip (PanelActionButtonType type)
 	return _(actions[type].tooltip);
 }
 
-G_CONST_RETURN char*
+const char*
 panel_action_get_drag_id (PanelActionButtonType type)
 {
 	g_return_val_if_fail (type > PANEL_ACTION_NONE && type < PANEL_ACTION_LAST, NULL);
@@ -454,7 +451,7 @@ panel_action_button_finalize (GObject *object)
 				    button->priv->gconf_notify);
 	button->priv->gconf_notify = 0;
 
-	parent_class->finalize (object);
+	G_OBJECT_CLASS (panel_action_button_parent_class)->finalize (object);
 }
 
 static void
@@ -566,7 +563,6 @@ panel_action_button_class_init (PanelActionButtonClass *klass)
 	GtkWidgetClass *widget_class  = (GtkWidgetClass *) klass;
 	GtkButtonClass *button_class  = (GtkButtonClass *) klass;
 
-	parent_class = g_type_class_peek_parent (klass);
 
 	gobject_class->finalize     = panel_action_button_finalize;
 	gobject_class->get_property = panel_action_button_get_property;
@@ -576,7 +572,6 @@ panel_action_button_class_init (PanelActionButtonClass *klass)
 
 	button_class->clicked       = panel_action_button_clicked;
 
-	g_type_class_add_private (klass, sizeof (PanelActionButtonPrivate));
 
 	g_object_class_install_property (
 			gobject_class,
@@ -599,10 +594,9 @@ panel_action_button_class_init (PanelActionButtonClass *klass)
 }
 
 static void
-panel_action_button_instance_init (PanelActionButton      *button,
-				   PanelActionButtonClass *klass)
+panel_action_button_init (PanelActionButton *button)
 {
-	button->priv = PANEL_ACTION_BUTTON_GET_PRIVATE (button);
+	button->priv = panel_action_button_get_instance_private (button);
 
 	button->priv->type = PANEL_ACTION_NONE;
 	button->priv->info = NULL;
@@ -611,31 +605,6 @@ panel_action_button_instance_init (PanelActionButton      *button,
 	button->priv->dnd_enabled  = FALSE;
 }
 
-GType
-panel_action_button_get_type (void)
-{
-	static GType type = 0;
-
-	if (!type) {
-		static const GTypeInfo info = {
-			sizeof (PanelActionButtonClass),
-			NULL,
-			NULL,
-			(GClassInitFunc) panel_action_button_class_init,
-			NULL,
-			NULL,
-			sizeof (PanelActionButton),
-			0,
-			(GInstanceInitFunc) panel_action_button_instance_init,
-			NULL
-		};
-
-		type = g_type_register_static (
-				BUTTON_TYPE_WIDGET, "PanelActionButton", &info, 0);
-	}
-
-	return type;
-}
 
 void
 panel_action_button_set_type (PanelActionButton     *button,

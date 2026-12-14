@@ -73,13 +73,15 @@ struct _EggRecentModelPrivate {
 	guint changed_timeout;
 };
 
+G_DEFINE_TYPE (EggRecentModel, egg_recent_model, G_TYPE_OBJECT)
+
 /* signals */
 enum {
 	CHANGED,
 	LAST_SIGNAL
 };
 
-static GType model_signals[LAST_SIGNAL] = { 0 };
+static guint model_signals[LAST_SIGNAL] = { 0 };
 
 /* properties */
 enum {
@@ -161,7 +163,7 @@ egg_recent_model_string_match (const GSList *list, const gchar *str)
 	tmp = list;
 	
 	while (tmp) {
-		if (g_pattern_match_string (tmp->data, str))
+		if (g_pattern_spec_match_string (tmp->data, str))
 			return TRUE;
 		
 		tmp = tmp->next;
@@ -174,23 +176,15 @@ static gboolean
 egg_recent_model_write_raw (EggRecentModel *model, FILE *file,
 			      const gchar *content)
 {
-	int len;
 	int fd;
-	struct stat sbuf;
 
 	rewind (file);
-
-	len = strlen (content);
 	fd = fileno (file);
 
-	if (fstat (fd, &sbuf) < 0)
-		g_warning ("Couldn't stat XML document.");
+	if (ftruncate (fd, 0) < 0)
+		return FALSE;
 
-	if ((off_t)len < sbuf.st_size) {
-		ftruncate (fd, len);
-	}
-
-	if (fputs (content, file) == EOF)
+	if (fputs (content, file) == EOF || fflush (file) == EOF)
 		return FALSE;
 
 	fsync (fd);
@@ -297,13 +291,16 @@ egg_recent_model_read_raw (EggRecentModel *model, FILE *file)
 static void
 parse_info_init (ParseInfo *info)
 {
-	info->states = g_slist_prepend (NULL, STATE_START);
+	info->states = g_slist_prepend (NULL, GINT_TO_POINTER (STATE_START));
 	info->items = NULL;
+	info->current_item = NULL;
 }
 
 static void
 parse_info_free (ParseInfo *info)
 {
+	if (info->current_item)
+		egg_recent_item_unref (info->current_item);
 	g_slist_free (info->states);
 }
 
@@ -345,9 +342,14 @@ start_element_handler (GMarkupParseContext *context,
 	if (ELEMENT_IS (TAG_RECENT_FILES))
 		push_state (info, STATE_RECENT_FILES);
 	else if (ELEMENT_IS (TAG_RECENT_ITEM)) {
+		if (info->current_item)
+			egg_recent_item_unref (info->current_item);
 		info->current_item = egg_recent_item_new ();
 		push_state (info, STATE_RECENT_ITEM);
-	} else if (ELEMENT_IS (TAG_URI))
+	} else if (info->current_item == NULL)
+		/* the other elements only mean something in an item */
+		push_state (info, STATE_START);
+	else if (ELEMENT_IS (TAG_URI))
 		push_state (info, STATE_URI);
 	else if (ELEMENT_IS (TAG_MIME_TYPE))
 		push_state (info, STATE_MIME_TYPE);
@@ -360,24 +362,23 @@ start_element_handler (GMarkupParseContext *context,
 		push_state (info, STATE_GROUPS);
 	else if (ELEMENT_IS (TAG_GROUP)) 
 		push_state (info, STATE_GROUP);
+	else
+		push_state (info, STATE_START);
 }
 
 static gint
-list_compare_func_mru (gpointer a, gpointer b)
+list_compare_func_mru (gconstpointer a, gconstpointer b)
 {
-	EggRecentItem *item_a = (EggRecentItem *)a;
-	EggRecentItem *item_b = (EggRecentItem *)b;
+	const EggRecentItem *item_a = a;
+	const EggRecentItem *item_b = b;
 
-	return item_a->timestamp < item_b->timestamp;
+	return (item_a->timestamp < item_b->timestamp) - (item_a->timestamp > item_b->timestamp);
 }
 
 static gint
-list_compare_func_lru (gpointer a, gpointer b)
+list_compare_func_lru (gconstpointer a, gconstpointer b)
 {
-	EggRecentItem *item_a = (EggRecentItem *)a;
-	EggRecentItem *item_b = (EggRecentItem *)b;
-
-	return item_a->timestamp > item_b->timestamp;
+	return list_compare_func_mru (b, a);
 }
 
 
@@ -392,11 +393,16 @@ end_element_handler (GMarkupParseContext *context,
 
 	switch (peek_state (info)) {
 		case STATE_RECENT_ITEM:
-			info->items = g_list_append (info->items,
-						    info->current_item);
+			if (info->current_item == NULL)
+				break;
 			if (info->current_item->uri == NULL ||
-			    strlen (info->current_item->uri) == 0)
-				g_warning ("URI NOT LOADED");
+			    info->current_item->uri [0] == '\0') {
+				g_warning ("Recent item without a URI");
+				egg_recent_item_unref (info->current_item);
+			} else
+				info->items = g_list_append (info->items,
+							     info->current_item);
+			info->current_item = NULL;
 		break;
 		default:
 		break;
@@ -430,7 +436,7 @@ text_handler (GMarkupParseContext *context,
 		break;
 		case STATE_TIMESTAMP:
 			egg_recent_item_set_timestamp (info->current_item,
-							 (time_t)atoi (text));
+							 (time_t)g_ascii_strtoll (text, NULL, 10));
 		break;
 		case STATE_GROUP:
 			egg_recent_item_add_group (info->current_item,
@@ -468,7 +474,7 @@ egg_recent_model_enforce_limit (GList *list, int limit)
 
 		end->next = NULL;
 
-		EGG_RECENT_ITEM_LIST_UNREF (next);
+		egg_recent_item_list_unref (next);
 	}
 }
 
@@ -478,11 +484,11 @@ egg_recent_model_sort (EggRecentModel *model, GList *list)
 	switch (model->priv->sort_type) {
 		case EGG_RECENT_MODEL_SORT_MRU:
 			list = g_list_sort (list,
-					(GCompareFunc)list_compare_func_mru);	
+					list_compare_func_mru);	
 		break;
 		case EGG_RECENT_MODEL_SORT_LRU:
 			list = g_list_sort (list,
-					(GCompareFunc)list_compare_func_lru);
+					list_compare_func_lru);
 		break;
 		case EGG_RECENT_MODEL_SORT_NONE:
 		break;
@@ -515,6 +521,7 @@ egg_recent_model_filter (EggRecentModel *model,
 				GList *list)
 {
 	EggRecentItem *item;
+	GList *unfiltered = list;
 	GList *newlist = NULL;
 	gchar *mime_type;
 	gchar *uri;
@@ -570,75 +577,16 @@ egg_recent_model_filter (EggRecentModel *model,
 
 		if (pass_mime_test && pass_group_test && pass_scheme_test)
 			newlist = g_list_prepend (newlist, item);
+		else
+			egg_recent_item_unref (item);
 
 		g_free (uri);
 	}
 
-	if (newlist) {
-		newlist = g_list_reverse (newlist);
-		g_list_free (list);
-	}
+	g_list_free (unfiltered);
 
-	
-	return newlist;
+	return g_list_reverse (newlist);
 }
-
-
-
-#if 0
-static void
-egg_recent_model_monitor_list_cb (GnomeVFSMonitorHandle *handle,
-			       const gchar *monitor_uri,
-			       const gchar *info_uri,
-			       GnomeVFSMonitorEventType event_type,
-			       gpointer user_data)
-{
-	EggRecentModel *model;
-
-	model = EGG_RECENT_MODEL (user_data);
-
-	if (event_type == GNOME_VFS_MONITOR_EVENT_DELETED) {
-		egg_recent_model_delete (model, monitor_uri);
-		g_hash_table_remove (model->priv->monitors, monitor_uri);
-	}
-}
-
-
-
-static void
-egg_recent_model_monitor_list (EggRecentModel *model, GList *list)
-{
-	GList *tmp;
-
-	tmp = list;
-	while (tmp) {
-		EggRecentItem *item = (EggRecentItem *)tmp->data;
-		GnomeVFSMonitorHandle *handle;
-		GnomeVFSResult res;
-		gchar *uri;
-
-		tmp = tmp->next;
-		
-		uri = egg_recent_item_get_uri (item);
-		if (g_hash_table_lookup (model->priv->monitors, uri)) {
-			/* already monitoring this one */
-			g_free (uri);
-			continue;
-		}
-
-		res = gnome_vfs_monitor_add (&handle, uri,
-					     GNOME_VFS_MONITOR_FILE,
-					     egg_recent_model_monitor_list_cb,
-					     model);
-		
-		if (res == GNOME_VFS_OK)
-			g_hash_table_insert (model->priv->monitors, uri, handle);
-		else
-			g_free (uri);
-	}
-}
-#endif
-
 
 static gboolean
 egg_recent_model_changed_timeout (EggRecentModel *model)
@@ -737,18 +685,12 @@ egg_recent_model_read (EggRecentModel *model, FILE *file)
 	error = NULL;
 	if (!g_markup_parse_context_parse (ctx, content, strlen (content),
 					   &error)) {
-		g_warning (error->message);
-		g_error_free (error);
-		error = NULL;
-		goto out;
-	}
+		/* error_handler() has told the user */
+		g_clear_error (&error);
+	} else if (!g_markup_parse_context_end_parse (ctx, &error))
+		g_clear_error (&error);
 
-	error = NULL;
-	if (!g_markup_parse_context_end_parse (ctx, &error))
-		goto out;
-	
 	g_markup_parse_context_free (ctx);
-out:
 	list = info.items;
 
 	parse_info_free (&info);
@@ -770,13 +712,11 @@ egg_recent_model_write (EggRecentModel *model, FILE *file, GList *list)
 	gchar *data;
 	EggRecentItem *item;
 	const GList *groups;
-	int i;
 	int ret;
 	
 	string = g_string_new ("<?xml version=\"1.0\"?>\n");
 	string = g_string_append (string, "<" TAG_RECENT_FILES ">\n");
 
-	i=0;
 	while (list) {
 		gchar *uri;
 		gchar *mime_type;
@@ -788,7 +728,6 @@ egg_recent_model_write (EggRecentModel *model, FILE *file, GList *list)
 		uri = egg_recent_item_get_uri_utf8 (item);
 		escaped_uri = g_markup_escape_text (uri,
 						    strlen (uri));
-		g_free (uri);
 
 		mime_type = egg_recent_item_get_mime_type (item);
 		timestamp = egg_recent_item_get_timestamp (item);
@@ -807,7 +746,7 @@ egg_recent_model_write (EggRecentModel *model, FILE *file, GList *list)
 
 		
 		g_string_append_printf (string,
-				"    <" TAG_TIMESTAMP ">%d</" TAG_TIMESTAMP ">\n", (int)timestamp);
+				"    <" TAG_TIMESTAMP ">%" G_GINT64_FORMAT "</" TAG_TIMESTAMP ">\n", (gint64)timestamp);
 
 		if (egg_recent_item_get_private (item))
 			string = g_string_append (string,
@@ -820,7 +759,8 @@ egg_recent_model_write (EggRecentModel *model, FILE *file, GList *list)
 
 		if (groups == NULL && egg_recent_item_get_private (item))
 			g_warning ("Item with URI \"%s\" marked as private, but"
-				   " does not belong to any groups.\n", uri);
+				   " does not belong to any groups.", uri);
+		g_free (uri);
 		
 		while (groups) {
 			const gchar *group = (const gchar *)groups->data;
@@ -846,7 +786,6 @@ egg_recent_model_write (EggRecentModel *model, FILE *file, GList *list)
 		g_free (escaped_uri);
 
 		list = list->next;
-		i++;
 	}
 
 	string = g_string_append (string, "</" TAG_RECENT_FILES ">");
@@ -938,26 +877,20 @@ egg_recent_model_finalize (GObject *object)
 	egg_recent_model_monitor (model, FALSE);
 
 
-	g_slist_foreach (model->priv->mime_filter_values,
-			 (GFunc) g_pattern_spec_free, NULL);
-	g_slist_free (model->priv->mime_filter_values);
+	g_slist_free_full (model->priv->mime_filter_values, (GDestroyNotify) g_pattern_spec_free);
 	model->priv->mime_filter_values = NULL;
 
-	g_slist_foreach (model->priv->scheme_filter_values,
-			 (GFunc) g_pattern_spec_free, NULL);
-	g_slist_free (model->priv->scheme_filter_values);
+	g_slist_free_full (model->priv->scheme_filter_values, (GDestroyNotify) g_pattern_spec_free);
 	model->priv->scheme_filter_values = NULL;
 
-	g_slist_foreach (model->priv->group_filter_values,
-			 (GFunc) g_free, NULL);
-	g_slist_free (model->priv->group_filter_values);
+	g_slist_free_full (model->priv->group_filter_values, g_free);
 	model->priv->group_filter_values = NULL;
 
 
 	if (model->priv->limit_change_notify_id)
 		gconf_client_notify_remove (model->priv->client,
 					    model->priv->limit_change_notify_id);
-	model->priv->expiration_change_notify_id = 0;
+	model->priv->limit_change_notify_id = 0;
 
 	if (model->priv->expiration_change_notify_id)
 		gconf_client_notify_remove (model->priv->client,
@@ -976,6 +909,8 @@ egg_recent_model_finalize (GObject *object)
 
 
 	g_free (model->priv);
+
+	G_OBJECT_CLASS (egg_recent_model_parent_class)->finalize (object);
 }
 
 static void
@@ -1133,16 +1068,15 @@ egg_recent_model_limit_changed (GConfClient *client, guint cnxn_id,
 		return; /* ignore this key */
 
 	/* the key was unset, and the schema has apparently failed */
-	if (entry == NULL)
+	value = entry ? gconf_entry_get_value (entry) : NULL;
+	if (value == NULL)
 		return;
-
-	value = gconf_entry_get_value (entry);
 
 	if (value->type != GCONF_VALUE_INT) {
 		g_warning ("Expected GConfValue of type integer, "
 			   "got something else");
+		return;
 	}
-
 
 	egg_recent_model_set_limit_internal (model, gconf_value_get_int (value));
 }
@@ -1152,6 +1086,12 @@ egg_recent_model_expiration_changed (GConfClient *client, guint cnxn_id,
 				     GConfEntry *entry, gpointer user_data)
 {
 
+}
+
+static void
+monitor_free (GnomeVFSMonitorHandle *handle)
+{
+	gnome_vfs_monitor_cancel (handle);
 }
 
 static void
@@ -1205,8 +1145,8 @@ egg_recent_model_init (EggRecentModel * model)
 
 	model->priv->monitors = g_hash_table_new_full (
 					g_str_hash, g_str_equal,
-					(GDestroyNotify) g_free,
-					(GDestroyNotify) gnome_vfs_monitor_cancel);
+					g_free,
+					(GDestroyNotify) monitor_free);
 
 	model->priv->monitor = NULL;
 	egg_recent_model_monitor (model, TRUE);
@@ -1280,7 +1220,7 @@ egg_recent_model_add_full (EggRecentModel * model, EggRecentItem *item)
 		updated = egg_recent_model_update_item (list, item);
 
 		if (!updated) {
-			list = g_list_prepend (list, item);
+			list = g_list_prepend (list, egg_recent_item_ref (item));
 
 			egg_recent_model_enforce_limit (list,
 						EGG_RECENT_MODEL_MAX_ITEMS);
@@ -1290,10 +1230,7 @@ egg_recent_model_add_full (EggRecentModel * model, EggRecentItem *item)
 		if (!egg_recent_model_write (model, file, list))
 			g_warning ("Write failed: %s", strerror (errno));
 
-		if (!updated)
-			list = g_list_remove (list, item);
-
-		EGG_RECENT_ITEM_LIST_UNREF (list);
+		egg_recent_item_list_unref (list);
 		ret = TRUE;
 	} else {
 		g_warning ("Failed to lock:  %s", strerror (errno));
@@ -1383,15 +1320,16 @@ egg_recent_model_delete (EggRecentModel * model, const gchar * uri)
 		
 		if (length == g_list_length (list)) {
 			/* nothing was deleted */
-			EGG_RECENT_ITEM_LIST_UNREF (list);
+			egg_recent_item_list_unref (list);
 		} else {
 			egg_recent_model_write (model, file, list);
-			EGG_RECENT_ITEM_LIST_UNREF (list);
+			egg_recent_item_list_unref (list);
 			ret = TRUE;
 
 		}
 	} else {
 		g_warning ("Failed to lock:  %s", strerror (errno));
+		fclose (file);
 		return FALSE;
 	}
 
@@ -1512,9 +1450,11 @@ egg_recent_model_clear (EggRecentModel *model)
 	fd = fileno (file);
 
 	if (egg_recent_model_lock_file (file)) {
-		ftruncate (fd, 0);
+		if (ftruncate (fd, 0) < 0)
+			g_warning ("Failed to clear the list: %s", strerror (errno));
 	} else {
 		g_warning ("Failed to lock:  %s", strerror (errno));
+		fclose (file);
 		return;
 	}
 
@@ -1544,9 +1484,7 @@ egg_recent_model_set_filter_mime_types (EggRecentModel *model,
 	g_return_if_fail (model != NULL);
 
 	if (model->priv->mime_filter_values != NULL) {
-		g_slist_foreach (model->priv->mime_filter_values,
-				 (GFunc) g_pattern_spec_free, NULL);
-		g_slist_free (model->priv->mime_filter_values);
+		g_slist_free_full (model->priv->mime_filter_values, (GDestroyNotify) g_pattern_spec_free);
 		model->priv->mime_filter_values = NULL;
 	}
 
@@ -1584,8 +1522,7 @@ egg_recent_model_set_filter_groups (EggRecentModel *model,
 	g_return_if_fail (model != NULL);
 
 	if (model->priv->group_filter_values != NULL) {
-		g_slist_foreach (model->priv->group_filter_values, (GFunc)g_free, NULL);
-		g_slist_free (model->priv->group_filter_values);
+		g_slist_free_full (model->priv->group_filter_values, g_free);
 		model->priv->group_filter_values = NULL;
 	}
 
@@ -1622,9 +1559,7 @@ egg_recent_model_set_filter_uri_schemes (EggRecentModel *model, ...)
 	g_return_if_fail (model != NULL);
 
 	if (model->priv->scheme_filter_values != NULL) {
-		g_slist_foreach (model->priv->scheme_filter_values,
-				(GFunc) g_pattern_spec_free, NULL);
-		g_slist_free (model->priv->scheme_filter_values);
+		g_slist_free_full (model->priv->scheme_filter_values, (GDestroyNotify) g_pattern_spec_free);
 		model->priv->scheme_filter_values = NULL;
 	}
 
@@ -1683,7 +1618,7 @@ egg_recent_model_changed (EggRecentModel *model)
 	}
 
 	if (list)
-		EGG_RECENT_ITEM_LIST_UNREF (list);
+		egg_recent_item_list_unref (list);
 }
 
 static void
@@ -1693,7 +1628,7 @@ egg_recent_model_remove_expired_list (EggRecentModel *model, GList *list)
 	time_t day_seconds;
 
 	time (&current_time);
-	day_seconds = model->priv->expire_days*24*60*60;
+	day_seconds = (time_t)model->priv->expire_days*24*60*60;
 
 	while (list != NULL) {
 		EggRecentItem *item = list->data;
@@ -1705,7 +1640,7 @@ egg_recent_model_remove_expired_list (EggRecentModel *model, GList *list)
 			gchar *uri = egg_recent_item_get_uri (item);
 			egg_recent_model_delete (model, uri);
 
-			g_strdup (uri);
+			g_free (uri);
 		}
 
 		list = list->next;
@@ -1738,6 +1673,7 @@ egg_recent_model_remove_expired (EggRecentModel *model)
 		
 	} else {
 		g_warning ("Failed to lock:  %s", strerror (errno));
+		fclose (file);
 		return;
 	}
 
@@ -1746,42 +1682,10 @@ egg_recent_model_remove_expired (EggRecentModel *model)
 
 	if (list != NULL) {
 		egg_recent_model_remove_expired_list (model, list);
-		EGG_RECENT_ITEM_LIST_UNREF (list);
+		egg_recent_item_list_unref (list);
 	}
 
 	fclose (file);
 }
 
-/**
- * egg_recent_model_get_type:
- *
- * This returns a GType representing a EggRecentModel object.
- *
- * Returns: a GType
- */
-GType
-egg_recent_model_get_type (void)
-{
-	static GType egg_recent_model_type = 0;
-
-	if(!egg_recent_model_type) {
-		static const GTypeInfo egg_recent_model_info = {
-			sizeof (EggRecentModelClass),
-			NULL, /* base init */
-			NULL, /* base finalize */
-			(GClassInitFunc)egg_recent_model_class_init, /* class init */
-			NULL, /* class finalize */
-			NULL, /* class data */
-			sizeof (EggRecentModel),
-			0,
-			(GInstanceInitFunc) egg_recent_model_init
-		};
-
-		egg_recent_model_type = g_type_register_static (G_TYPE_OBJECT,
-							"EggRecentModel",
-							&egg_recent_model_info, 0);
-	}
-
-	return egg_recent_model_type;
-}
 

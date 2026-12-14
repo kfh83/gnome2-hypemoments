@@ -34,7 +34,7 @@ static const struct poptOption options [] = {
 	{ "size", '\0', POPT_ARG_STRING, &cli_size, 0, N_("Specify the initial size of the applet (xx-small, medium, large etc.)"), NULL},
 	POPT_AUTOHELP
 	{ "orient", '\0', POPT_ARG_STRING, &cli_orient, 0, N_("Specify the initial orientation of the applet (top, bottom, left or right)"), NULL},
-	{NULL, '\0', 0, NULL, 0}
+	POPT_TABLEEND
 };
 
 enum {
@@ -48,7 +48,7 @@ typedef struct {
 	const char *value;
 } ComboItem;
 
-static ComboItem size_items [] = {
+static ComboItem orient_items [] = {
 	{ N_("Top"),    "top"    },
 	{ N_("Bottom"), "bottom" },
 	{ N_("Left"),   "left"   },
@@ -56,7 +56,7 @@ static ComboItem size_items [] = {
 };
 
 
-static ComboItem orient_items [] = {
+static ComboItem size_items [] = {
 	{ N_("XX Small"), "xx-small" },
 	{ N_("X Small"),  "x-small"  },
 	{ N_("Small"),    "small"    },

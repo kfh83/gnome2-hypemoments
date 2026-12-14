@@ -453,7 +453,7 @@ drag_data_get_cb (GtkWidget          *widget,
 	} else if (info == TARGET_ICON_INTERNAL)
 		gtk_selection_data_set (selection_data,
 					selection_data->target, 8,
-					location, strlen (location));
+					(guchar *)location, strlen (location));
 }
 
 static Launcher *
@@ -725,8 +725,6 @@ create_properties_dialog (Launcher  *launcher,
 			  GdkScreen *screen)
 {
 	GtkWidget *dialog;
-        GtkWidget *help;
-        GtkWidget *close;
         GtkWidget *revert;
 
 	dialog = gtk_dialog_new ();
@@ -737,14 +735,14 @@ create_properties_dialog (Launcher  *launcher,
 	gtk_box_set_spacing (GTK_BOX (GTK_DIALOG (dialog)->vbox), 2);
 	gtk_dialog_set_has_separator (GTK_DIALOG (dialog), FALSE);
 
-	help = gtk_dialog_add_button (
+	gtk_dialog_add_button (
 			GTK_DIALOG (dialog), GTK_STOCK_HELP, GTK_RESPONSE_HELP);
 
 	revert = gtk_dialog_add_button (
 			GTK_DIALOG (dialog), GTK_STOCK_REVERT_TO_SAVED, REVERT_BUTTON);
         gtk_widget_set_sensitive (revert, FALSE);
 
-	close = gtk_dialog_add_button (
+	gtk_dialog_add_button (
 			GTK_DIALOG (dialog), GTK_STOCK_CLOSE, GTK_RESPONSE_CLOSE);
 
 	launcher->dedit = gnome_ditem_edit_new ();

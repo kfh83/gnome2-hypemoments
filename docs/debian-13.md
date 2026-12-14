@@ -28,6 +28,25 @@ meson test -C build
 sudo meson install -C build
 ```
 
+[!] To install into `/usr/local` instead, set the prefix before the build, and let the linker find the new libraries after the install:
+
+```sh
+meson configure build -Dprefix=/usr/local
+ninja -C build
+sudo meson install -C build
+sudo ldconfig
+```
+
+[!] Programs in `/usr/local/bin` run in place of Debian's programs with the same name.
+
+## [!] Try the panel in a window
+
+[!] Xephyr shows a second X display in a window. Install it with:
+
+```sh
+sudo apt install xserver-xephyr
+```
+
 ## [!] Modern icon themes
 
 [!] GNOME 2.10 programs ask for other icon names than modern themes have. Make a modern theme such as Breeze usable for them with this command. It prints the name of the icon theme to choose:

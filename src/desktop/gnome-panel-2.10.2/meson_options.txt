@@ -1,0 +1,1 @@
+option('eds', type: 'feature', value: 'auto', description: '[!] Appointments and tasks in the clock, from Evolution Data Server')

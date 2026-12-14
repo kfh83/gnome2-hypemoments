@@ -294,7 +294,7 @@ panel_error_dialog (GdkScreen  *screen,
 		}
 
 		va_start (ap, secondary_format);
-		s = g_strdup_vprintf (format, ap);
+		s = g_markup_vprintf_escaped (format, ap);
 		va_end (ap);
 
 		if (format != primary_format)
@@ -304,6 +304,13 @@ panel_error_dialog (GdkScreen  *screen,
 	w = panel_dialog (screen, GTK_MESSAGE_ERROR, class, s, auto_destroy);
 	g_free (s);
 	return w;
+}
+
+void
+panel_closure_notify_free (gpointer  data,
+			   GClosure *closure)
+{
+	g_free (data);
 }
 
 int

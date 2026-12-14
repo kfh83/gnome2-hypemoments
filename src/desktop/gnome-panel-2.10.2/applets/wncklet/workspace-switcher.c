@@ -197,10 +197,11 @@ applet_scroll (PanelApplet    *applet,
 	case GDK_SCROLL_UP:
 		if (index - n_columns >= 0)
 			index -= n_columns;
-		else if (index > 0)
+		else if (index > 0) {
 			index = ((pager->n_rows - 1) * n_columns) + (index % n_columns) - 1;
 			if (index >= n_workspaces)
 				index -= n_columns;
+		}
 		break;
 
 	case GDK_SCROLL_LEFT:

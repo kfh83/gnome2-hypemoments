@@ -90,6 +90,7 @@ panel_action_protocol_filter (GdkXEvent *gdk_xevent,
 	GdkWindow *window;
 	GdkScreen *screen;
 	XEvent    *xevent = (XEvent *) gdk_xevent;
+	Atom       action;
 
 	if (xevent->type != ClientMessage)
 		return GDK_FILTER_CONTINUE;
@@ -103,9 +104,10 @@ panel_action_protocol_filter (GdkXEvent *gdk_xevent,
 
 	screen = gdk_drawable_get_screen (window);
 
-	if (xevent->xclient.data.l [0] == atom_gnome_panel_action_main_menu)
+	action = xevent->xclient.data.l [0];
+	if (action == atom_gnome_panel_action_main_menu)
 		panel_action_protocol_main_menu (screen, xevent->xclient.data.l [1]);
-	else if (xevent->xclient.data.l [0] == atom_gnome_panel_action_run_dialog)
+	else if (action == atom_gnome_panel_action_run_dialog)
 		panel_action_protocol_run_dialog (screen, xevent->xclient.data.l [1]);
 	else
 		return GDK_FILTER_CONTINUE;

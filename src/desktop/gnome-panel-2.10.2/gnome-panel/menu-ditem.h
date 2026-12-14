@@ -1,7 +1,7 @@
 #ifndef __MENU_DITEM_H__
 #define __MENU_DITEM_H__
 
-#include <glib/gmacros.h>
+#include <glib.h>
 #include <gdk/gdk.h>
 
 G_BEGIN_DECLS

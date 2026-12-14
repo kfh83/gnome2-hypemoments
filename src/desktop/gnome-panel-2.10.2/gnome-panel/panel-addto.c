@@ -195,7 +195,7 @@ static GSList *
 panel_addto_prepend_internal_applets (GSList *list)
 {
 	static gboolean translated = FALSE;
-	int             i;
+	gsize           i;
 
 	for (i = 0; i < G_N_ELEMENTS (internal_addto_items); i++) {
 		if (!translated) {
@@ -339,7 +339,7 @@ panel_addto_setup_drag (GtkTreeView          *tree_view,
 	g_signal_connect_data (G_OBJECT (tree_view), "drag_data_get",
 			       G_CALLBACK (panel_addto_drag_data_get_cb),
 			       g_strdup (text),
-			       (GClosureNotify) g_free,
+			       panel_closure_notify_free,
 			       0 /* connect_flags */);
 	g_signal_connect_after (G_OBJECT (tree_view), "drag-begin",
 	                        G_CALLBACK (panel_addto_drag_begin_cb),
@@ -389,7 +389,7 @@ panel_addto_query_applets (GSList *list)
 	CORBA_Environment   env;
 	const char * const *langs;
 	GSList             *langs_gslist;
-	int                 i;
+	guint               i;
 
 	CORBA_exception_init (&env);
 
@@ -503,7 +503,7 @@ panel_addto_append_special_applets (PanelAddtoDialog *dialog,
 				    GtkListStore *model)
 {
 	static gboolean translated = FALSE;
-	int i;
+	gsize i;
 	
 	for (i = 0; i < G_N_ELEMENTS (special_addto_items); i++) {
 		if (!translated) {

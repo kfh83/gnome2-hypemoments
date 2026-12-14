@@ -47,7 +47,6 @@
 #include "panel-config-global.h"
 #include "panel-lockdown.h"
 
-#define PANEL_TOPLEVEL_GET_PRIVATE(o) (G_TYPE_INSTANCE_GET_PRIVATE ((o), PANEL_TYPE_TOPLEVEL, PanelToplevelPrivate))
 
 #define DEFAULT_SIZE              48
 #define DEFAULT_AUTO_HIDE_SIZE    6
@@ -124,8 +123,9 @@ struct _PanelToplevelPrivate {
 	int                     animation_end_y;
 	int                     animation_end_width;
 	int                     animation_end_height;
-	GTimeVal                animation_start_time;
-	long                    animation_end_time;
+	/* in microseconds of the monotonic clock */
+	gint64                  animation_start_time;
+	gint64                  animation_end_time;
 	guint                   animation_timeout;
 
 	PanelWidget            *panel_widget;
@@ -212,7 +212,7 @@ enum {
 	PROP_ARROWS_ENABLED
 };
 
-static GObjectClass *parent_class;
+G_DEFINE_TYPE_WITH_PRIVATE (PanelToplevel, panel_toplevel, GTK_TYPE_WINDOW)
 static guint         toplevel_signals [LAST_SIGNAL] = { 0 };
 static GSList       *toplevel_list = NULL;
 
@@ -746,15 +746,9 @@ panel_toplevel_rotate_to_pointer (PanelToplevel *toplevel,
 				  int            pointer_x,
 				  int            pointer_y)
 {
-	GtkWidget *widget;
-	GdkScreen *screen;
 	int        x_diff, y_diff;
 	int        x, y;
 	int        snap_tolerance;
-
-	widget = GTK_WIDGET (toplevel);
-
-	screen = gtk_window_get_screen (GTK_WINDOW (toplevel));
 
 	x = toplevel->priv->geometry.x;
 	y = toplevel->priv->geometry.y;
@@ -1599,7 +1593,6 @@ panel_toplevel_update_attached_position (PanelToplevel *toplevel,
 	GdkRectangle      toplevel_box;
 	GdkRectangle      parent_box;
 	GdkRectangle      attach_box;
-	GdkScreen        *screen;
 	int               x_origin = 0, y_origin = 0;
 	int               monitor_x, monitor_y;
 	int               monitor_width, monitor_height;
@@ -1668,11 +1661,11 @@ panel_toplevel_update_attached_position (PanelToplevel *toplevel,
 		break;
 	}
 
-	screen = panel_toplevel_get_monitor_geometry (toplevel,
-						      &monitor_x,
-						      &monitor_y,
-						      &monitor_width,
-						      &monitor_height);
+	panel_toplevel_get_monitor_geometry (toplevel,
+					     &monitor_x,
+					     &monitor_y,
+					     &monitor_width,
+					     &monitor_height);
                                                                                 
 	*x -= monitor_x;
 	*y -= monitor_y;
@@ -1690,7 +1683,6 @@ panel_toplevel_update_normal_position (PanelToplevel *toplevel,
 				       int           *w,
 				       int           *h)
 {
-	GtkWidget *widget;
 	int        monitor_width, monitor_height;
 	int        width, height;
 	int        snap_tolerance;
@@ -1701,8 +1693,6 @@ panel_toplevel_update_normal_position (PanelToplevel *toplevel,
 		panel_toplevel_update_attached_position (toplevel, FALSE, x, y, w, h);
 		return;
 	}
-
-	widget = GTK_WIDGET (toplevel);
 
 	panel_toplevel_get_monitor_geometry (
 			toplevel, NULL, NULL, &monitor_width, &monitor_height);
@@ -1891,9 +1881,9 @@ panel_toplevel_update_hidden_position (PanelToplevel *toplevel,
 static int
 get_delta (int  src,
 	   int  dest,
-	   long start_time,
-	   long end_time,
-	   long cur_time)
+	   gint64 start_time,
+	   gint64 end_time,
+	   gint64 cur_time)
 {
 	double x, n, d, percentage;
 
@@ -1921,15 +1911,11 @@ static void
 panel_toplevel_update_animating_position (PanelToplevel *toplevel)
 {
 	GdkScreen *screen;
-	GTimeVal   time_val;
-	long       current_time;
+	gint64     current_time;
 	int        deltax, deltay, deltaw = 0, deltah = 0;
 	int        monitor_offset_x, monitor_offset_y;
 
-	g_get_current_time (&time_val);
-
-	current_time =  (time_val.tv_sec - toplevel->priv->animation_start_time.tv_sec)
-					* 1000000 + time_val.tv_usec;
+	current_time = g_get_monotonic_time ();
 
 	screen = gtk_window_get_screen (GTK_WINDOW (toplevel));
 
@@ -1939,26 +1925,26 @@ panel_toplevel_update_animating_position (PanelToplevel *toplevel)
 	if (toplevel->priv->animation_end_width != -1)
 		deltaw = get_delta (toplevel->priv->geometry.width,
 				    toplevel->priv->animation_end_width,
-				    toplevel->priv->animation_start_time.tv_usec,
+				    toplevel->priv->animation_start_time,
 				    toplevel->priv->animation_end_time,
 				    current_time);
 
 	if (toplevel->priv->animation_end_height != -1)
 		deltah = get_delta (toplevel->priv->geometry.height,
 				    toplevel->priv->animation_end_height,
-				    toplevel->priv->animation_start_time.tv_usec,
+				    toplevel->priv->animation_start_time,
 				    toplevel->priv->animation_end_time,
 				    current_time);
 
 	deltax = get_delta (toplevel->priv->geometry.x - monitor_offset_x,
 			    toplevel->priv->animation_end_x,
-			    toplevel->priv->animation_start_time.tv_usec,
+			    toplevel->priv->animation_start_time,
 			    toplevel->priv->animation_end_time,
 			    current_time);
 
 	deltay = get_delta (toplevel->priv->geometry.y - monitor_offset_y,
 			    toplevel->priv->animation_end_y,
-			    toplevel->priv->animation_start_time.tv_usec,
+			    toplevel->priv->animation_start_time,
 			    toplevel->priv->animation_end_time,
 			    current_time);
 
@@ -1990,7 +1976,6 @@ panel_toplevel_update_animating_position (PanelToplevel *toplevel)
 static void
 panel_toplevel_update_expanded_position (PanelToplevel *toplevel)
 {
-	GtkWidget *widget;
 	GdkScreen *screen;
 	int        monitor_width, monitor_height;
 	int        screen_width, screen_height;
@@ -2000,8 +1985,6 @@ panel_toplevel_update_expanded_position (PanelToplevel *toplevel)
 
 	if (!toplevel->priv->expand)
 		return;
-
-	widget = GTK_WIDGET (toplevel);
 
 	screen = panel_toplevel_get_screen_geometry (
 			toplevel, &screen_width, &screen_height);
@@ -2063,14 +2046,11 @@ static void
 panel_toplevel_update_position (PanelToplevel *toplevel)
 {
 	PanelBackground *background;
-	GtkWidget       *widget;
 	GdkScreen       *screen;
 	int              x, y;
 	int              w, h;
 	int              screen_width, screen_height;
 	int              monitor_width, monitor_height;
-
-	widget = GTK_WIDGET (toplevel);
 
 	screen = panel_toplevel_get_screen_geometry (
 			toplevel, &screen_width, &screen_height);
@@ -2678,8 +2658,8 @@ panel_toplevel_realize (GtkWidget *widget)
 	gtk_window_set_decorated (GTK_WINDOW (widget), FALSE);
 	gtk_window_stick (GTK_WINDOW (widget));
 
-	if (GTK_WIDGET_CLASS (parent_class)->realize)
-		GTK_WIDGET_CLASS (parent_class)->realize (widget);
+	if (GTK_WIDGET_CLASS (panel_toplevel_parent_class)->realize)
+		GTK_WIDGET_CLASS (panel_toplevel_parent_class)->realize (widget);
 
 	panel_struts_set_window_hint (toplevel);
 	panel_xutils_set_window_type (widget->window, PANEL_XUTILS_TYPE_DOCK);
@@ -2711,8 +2691,8 @@ panel_toplevel_unrealize (GtkWidget *widget)
 {
 	panel_toplevel_disconnect_timeouts (PANEL_TOPLEVEL (widget));
 
-	if (GTK_WIDGET_CLASS (parent_class)->unrealize)
-		GTK_WIDGET_CLASS (parent_class)->unrealize (widget);
+	if (GTK_WIDGET_CLASS (panel_toplevel_parent_class)->unrealize)
+		GTK_WIDGET_CLASS (panel_toplevel_parent_class)->unrealize (widget);
 }
 
 static void
@@ -2730,8 +2710,8 @@ panel_toplevel_destroy (GtkObject *widget)
 
 	panel_toplevel_disconnect_timeouts (toplevel);
 
-	if (GTK_OBJECT_CLASS (parent_class)->destroy)
-		GTK_OBJECT_CLASS (parent_class)->destroy (widget);
+	if (GTK_OBJECT_CLASS (panel_toplevel_parent_class)->destroy)
+		GTK_OBJECT_CLASS (panel_toplevel_parent_class)->destroy (widget);
 }
 
 static void
@@ -2865,8 +2845,8 @@ panel_toplevel_expose (GtkWidget      *widget,
 	if (!GTK_WIDGET_DRAWABLE (widget))
 		return retval;
 
-	if (GTK_WIDGET_CLASS (parent_class)->expose_event)
-		retval = GTK_WIDGET_CLASS (parent_class)->expose_event (widget, event);
+	if (GTK_WIDGET_CLASS (panel_toplevel_parent_class)->expose_event)
+		retval = GTK_WIDGET_CLASS (panel_toplevel_parent_class)->expose_event (widget, event);
 
 	edges = toplevel->priv->edges;
 	panel_frame_draw (widget, edges);
@@ -3020,8 +3000,8 @@ panel_toplevel_key_press_event (GtkWidget   *widget,
 	    panel_toplevel_handle_grab_op_key_event (toplevel, event))
 		return TRUE;
 
-	if (GTK_WIDGET_CLASS (parent_class)->key_press_event)
-		return GTK_WIDGET_CLASS (parent_class)->key_press_event (widget, event);
+	if (GTK_WIDGET_CLASS (panel_toplevel_parent_class)->key_press_event)
+		return GTK_WIDGET_CLASS (panel_toplevel_parent_class)->key_press_event (widget, event);
 
 	return FALSE;
 }
@@ -3048,16 +3028,15 @@ panel_toplevel_animation_timeout (PanelToplevel *toplevel)
 		toplevel->priv->animation_end_y              = 0xdead;
 		toplevel->priv->animation_end_width          = 0xdead;
 		toplevel->priv->animation_end_height         = 0xdead;
-		toplevel->priv->animation_start_time.tv_sec  = 0xdead;
-		toplevel->priv->animation_start_time.tv_usec = 0xdead;
-		toplevel->priv->animation_end_time           = 0xdead;
-		toplevel->priv->animation_timeout            = 0;
+		toplevel->priv->animation_start_time = 0;
+		toplevel->priv->animation_end_time   = 0;
+		toplevel->priv->animation_timeout    = 0;
 	}
 
 	return toplevel->priv->animating;
 }
 
-static long
+static gint64
 panel_toplevel_get_animation_time (PanelToplevel *toplevel,
 				   int            delta)
 {
@@ -3071,9 +3050,9 @@ panel_toplevel_get_animation_time (PanelToplevel *toplevel,
 #define ANIMATION_TIME_MEDIUM 1.2
 #define ANIMATION_TIME_SLOW   2.0
 
-	long t;
+	gint64 t;
 
-	t = toplevel->priv->animation_start_time.tv_usec;
+	t = toplevel->priv->animation_start_time;
 
 	switch (toplevel->priv->animation_speed) {
 	case PANEL_ANIMATION_SLOW:
@@ -3104,7 +3083,7 @@ panel_toplevel_start_animation (PanelToplevel *toplevel)
 	int        monitor_width, monitor_height;
 	int        deltax, deltay, deltaw = 0, deltah = 0;
 	int        cur_x = -1, cur_y = -1;
-	long       t1, t2;
+	gint64     t1, t2;
 
 	screen = panel_toplevel_get_monitor_geometry (
 				toplevel, NULL, NULL, &monitor_width, &monitor_height);
@@ -3115,10 +3094,6 @@ panel_toplevel_start_animation (PanelToplevel *toplevel)
 	toplevel->priv->animation_end_height = -1;
 
 	if (!toplevel->priv->expand) {
-		GtkWidget *widget;
-
-		widget = GTK_WIDGET (toplevel);
-
 		if (toplevel->priv->x_centered)
 			toplevel->priv->animation_end_x =
 				(monitor_width - toplevel->priv->geometry.width) / 2;
@@ -3189,7 +3164,7 @@ panel_toplevel_start_animation (PanelToplevel *toplevel)
 		gtk_window_present (GTK_WINDOW (toplevel->priv->attach_toplevel));
 	}
 
-	g_get_current_time (&toplevel->priv->animation_start_time);
+	toplevel->priv->animation_start_time = g_get_monotonic_time ();
 
 	t1 = panel_toplevel_get_animation_time (toplevel, deltax);
 	t2 = panel_toplevel_get_animation_time (toplevel, deltay);
@@ -3226,7 +3201,7 @@ panel_toplevel_hide (PanelToplevel    *toplevel,
 	if (auto_hide)
 		toplevel->priv->state = PANEL_STATE_AUTO_HIDDEN;
 	else {
-		if (direction == -1) {
+		if ((int) direction == -1) {
 			if (toplevel->priv->orientation & PANEL_VERTICAL_MASK)
 				direction = GTK_DIR_UP;
 			else
@@ -3411,8 +3386,8 @@ panel_toplevel_enter_notify_event (GtkWidget        *widget,
 	if (toplevel->priv->auto_hide && event->detail != GDK_NOTIFY_INFERIOR)
 		panel_toplevel_queue_auto_unhide (toplevel);
 
-	if (GTK_WIDGET_CLASS (parent_class)->enter_notify_event)
-		return GTK_WIDGET_CLASS (parent_class)->enter_notify_event (widget, event);
+	if (GTK_WIDGET_CLASS (panel_toplevel_parent_class)->enter_notify_event)
+		return GTK_WIDGET_CLASS (panel_toplevel_parent_class)->enter_notify_event (widget, event);
 
 	return FALSE;
 }
@@ -3430,8 +3405,8 @@ panel_toplevel_leave_notify_event (GtkWidget        *widget,
 	if (toplevel->priv->auto_hide && event->detail != GDK_NOTIFY_INFERIOR)
 		panel_toplevel_queue_auto_hide (toplevel);
 
-	if (GTK_WIDGET_CLASS (parent_class)->leave_notify_event)
-		return GTK_WIDGET_CLASS (parent_class)->leave_notify_event (widget, event);
+	if (GTK_WIDGET_CLASS (panel_toplevel_parent_class)->leave_notify_event)
+		return GTK_WIDGET_CLASS (panel_toplevel_parent_class)->leave_notify_event (widget, event);
 
 	return FALSE;
 }
@@ -3445,8 +3420,8 @@ panel_toplevel_focus_in_event (GtkWidget     *widget,
 	if (toplevel->priv->state == PANEL_STATE_AUTO_HIDDEN)
 		panel_toplevel_unhide (toplevel);
 
-	if (GTK_WIDGET_CLASS (parent_class)->focus_in_event)
-		return GTK_WIDGET_CLASS (parent_class)->focus_in_event (widget, event);
+	if (GTK_WIDGET_CLASS (panel_toplevel_parent_class)->focus_in_event)
+		return GTK_WIDGET_CLASS (panel_toplevel_parent_class)->focus_in_event (widget, event);
 
 	return FALSE;
 }
@@ -3463,8 +3438,8 @@ panel_toplevel_focus_out_event (GtkWidget     *widget,
 	if (toplevel->priv->auto_hide)
 		panel_toplevel_queue_auto_hide (toplevel);
 
-	if (GTK_WIDGET_CLASS (parent_class)->focus_out_event)
-		return GTK_WIDGET_CLASS (parent_class)->focus_out_event (widget, event);
+	if (GTK_WIDGET_CLASS (panel_toplevel_parent_class)->focus_out_event)
+		return GTK_WIDGET_CLASS (panel_toplevel_parent_class)->focus_out_event (widget, event);
 
 	return FALSE;
 }
@@ -3475,8 +3450,8 @@ panel_toplevel_style_set (GtkWidget *widget,
 {
 	panel_toplevel_update_hide_buttons (PANEL_TOPLEVEL (widget));
 
-	if (GTK_WIDGET_CLASS (parent_class)->style_set)
-		GTK_WIDGET_CLASS (parent_class)->style_set (widget, previous_style);
+	if (GTK_WIDGET_CLASS (panel_toplevel_parent_class)->style_set)
+		GTK_WIDGET_CLASS (panel_toplevel_parent_class)->style_set (widget, previous_style);
 }
 
 static void
@@ -3517,8 +3492,8 @@ panel_toplevel_screen_changed (GtkWidget *widget,
 {
 	panel_toplevel_update_gtk_settings (PANEL_TOPLEVEL (widget));
 
-	if (GTK_WIDGET_CLASS (parent_class)->screen_changed)
-		GTK_WIDGET_CLASS (parent_class)->screen_changed (widget, previous_screen);
+	if (GTK_WIDGET_CLASS (panel_toplevel_parent_class)->screen_changed)
+		GTK_WIDGET_CLASS (panel_toplevel_parent_class)->screen_changed (widget, previous_screen);
 
 	gtk_widget_queue_resize (widget);
 }
@@ -3704,7 +3679,7 @@ panel_toplevel_finalize (GObject *object)
 		g_free (toplevel->priv->name);
 	toplevel->priv->name = NULL;
 
-	parent_class->finalize (object);
+	G_OBJECT_CLASS (panel_toplevel_parent_class)->finalize (object);
 }
 
 static void
@@ -3718,7 +3693,6 @@ panel_toplevel_class_init (PanelToplevelClass *klass)
 
         binding_set = gtk_binding_set_by_class (klass);
 
-	parent_class = g_type_class_peek_parent (klass);
 
 	gobject_class->set_property = panel_toplevel_set_property;
         gobject_class->get_property = panel_toplevel_get_property;
@@ -3754,7 +3728,6 @@ panel_toplevel_class_init (PanelToplevelClass *klass)
 	klass->begin_move       = panel_toplevel_begin_move;
 	klass->begin_resize     = panel_toplevel_begin_resize;
 
-	g_type_class_add_private (klass, sizeof (PanelToplevelPrivate));
 
 	g_object_class_install_property (
 		gobject_class,
@@ -4115,12 +4088,11 @@ panel_toplevel_setup_widgets (PanelToplevel *toplevel)
 }
 
 static void
-panel_toplevel_instance_init (PanelToplevel      *toplevel,
-			      PanelToplevelClass *klass)
+panel_toplevel_init (PanelToplevel *toplevel)
 {
 	int i;
 
-	toplevel->priv = PANEL_TOPLEVEL_GET_PRIVATE (toplevel);
+	toplevel->priv = panel_toplevel_get_instance_private (toplevel);
 
 	toplevel->priv->expand          = TRUE;
 	toplevel->priv->orientation     = PANEL_ORIENTATION_BOTTOM;
@@ -4161,9 +4133,8 @@ panel_toplevel_instance_init (PanelToplevel      *toplevel,
 	toplevel->priv->animation_end_y              = 0;
 	toplevel->priv->animation_end_width          = 0;
 	toplevel->priv->animation_end_height         = 0;
-	toplevel->priv->animation_start_time.tv_sec  = 0;
-	toplevel->priv->animation_start_time.tv_usec = 0;
-	toplevel->priv->animation_end_time           = 0;
+	toplevel->priv->animation_start_time = 0;
+	toplevel->priv->animation_end_time   = 0;
 	toplevel->priv->animation_timeout            = 0;
 
 	toplevel->priv->panel_widget       = NULL;
@@ -4217,31 +4188,6 @@ panel_toplevel_instance_init (PanelToplevel      *toplevel,
 	                  NULL);
 }
 
-GType
-panel_toplevel_get_type (void)
-{
-	static GType type = 0;
-
-	if (!type) {
-		static const GTypeInfo info = {
-			sizeof (PanelToplevelClass),
-			NULL,
-			NULL,
-			(GClassInitFunc) panel_toplevel_class_init,
-			NULL,
-			NULL,
-			sizeof (PanelToplevel),
-			0,
-			(GInstanceInitFunc) panel_toplevel_instance_init,
-			NULL
-		};
-
-		type = g_type_register_static (
-				GTK_TYPE_WINDOW, "PanelToplevel", &info, 0);
-	}
-
-	return type;
-}
 
 PanelWidget *
 panel_toplevel_get_panel_widget (PanelToplevel *toplevel)
@@ -4292,7 +4238,7 @@ panel_toplevel_set_name (PanelToplevel *toplevel,
 	g_object_notify (G_OBJECT (toplevel), "name");
 }
 
-G_CONST_RETURN char *
+const char *
 panel_toplevel_get_name (PanelToplevel *toplevel)
 {
 	g_return_val_if_fail (PANEL_IS_TOPLEVEL (toplevel), NULL);
@@ -4300,7 +4246,7 @@ panel_toplevel_get_name (PanelToplevel *toplevel)
 	return toplevel->priv->name;
 }
 
-G_CONST_RETURN char *
+const char *
 panel_toplevel_get_description (PanelToplevel *toplevel)
 {
 	g_return_val_if_fail (PANEL_IS_TOPLEVEL (toplevel), NULL);
@@ -4355,7 +4301,6 @@ void
 panel_toplevel_set_orientation (PanelToplevel    *toplevel,
 				PanelOrientation  orientation)
 {
-	GtkWidget *widget;
 	gboolean   rotate;
 	int        monitor_width;
 	int        monitor_height;
@@ -4364,8 +4309,6 @@ panel_toplevel_set_orientation (PanelToplevel    *toplevel,
 
 	if (toplevel->priv->orientation == orientation)
 		return;
-
-	widget = GTK_WIDGET (toplevel);
 
 	g_object_freeze_notify (G_OBJECT (toplevel));
 

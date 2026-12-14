@@ -347,7 +347,7 @@ group_windows_changed (GConfClient  *client,
 		return;
 
 	type = get_grouping_type (entry->value);
-	if (type == -1) {
+	if ((int) type == -1) {
 		g_warning ("tasklist: Unknown value for GConf key 'group_windows'");
 		return;
 	}
@@ -899,7 +899,6 @@ setup_dialog (GladeXML     *xml,
 	GConfClient *client;
 	GtkWidget *button;
 	gint sizepref;
-	GError *error;
 	
 	client = gconf_client_get_default ();
 
@@ -955,7 +954,6 @@ setup_dialog (GladeXML     *xml,
 			   "group_value", "auto");
 	g_object_set_data (G_OBJECT (tasklist->always_group_radio),
 			   "group_value", "always");
-	error = NULL;
 	/* FIXME: what does one do in case of errors here ? */
 	sizepref = panel_applet_gconf_get_int (PANEL_APPLET (tasklist->applet), 
 	    				       "minimum_size", NULL);

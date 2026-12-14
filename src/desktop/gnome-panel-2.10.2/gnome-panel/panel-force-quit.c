@@ -144,7 +144,7 @@ find_managed_window (Window window)
 	Window  parent;
 	Window *kids = NULL;
 	Window  retval;
-	int     nkids, i;
+	guint   nkids, i;
 	int     result;
 
 	if (wm_state_set (window))

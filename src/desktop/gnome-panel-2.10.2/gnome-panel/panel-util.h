@@ -41,12 +41,17 @@ GSList *panel_g_slist_make_unique (GSList       *list,
 				   GCompareFunc  compare,
 				   gboolean      free_data);
 
+/* The formats are markup, and the values after them are plain text. */
 GtkWidget      *panel_error_dialog      (GdkScreen  *screen,
 					 const char *class,
 					 gboolean    auto_destroy,
 					 const char *primary_format,
 					 const char *secondary_format,
 					 ...);
+
+/* Frees the data of a signal handler when the handler goes away. */
+void            panel_closure_notify_free (gpointer  data,
+					   GClosure *closure);
 
 int		panel_find_applet_index	(GtkWidget *widget);
 

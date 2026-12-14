@@ -58,7 +58,7 @@ static void
 panel_init_stock_icons (GtkIconFactory *factory)
 {
 	GtkIconSource *source;
-	int            i;
+	gsize          i;
 
 
 	source = gtk_icon_source_new ();
@@ -96,7 +96,7 @@ static void
 panel_init_stock_items (GtkIconFactory *factory)
 {
 	GtkStockItem *items;
-	int           i;
+	gsize         i;
 
 	items = g_new (GtkStockItem, G_N_ELEMENTS (stock_items));
 

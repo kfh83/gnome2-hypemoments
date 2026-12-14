@@ -116,7 +116,7 @@ static void     set_tooltip              (FishApplet *fish);
 
 static GType fish_applet_get_type (void);
 
-static GObjectClass *parent_class;
+G_DEFINE_TYPE (FishApplet, fish_applet, PANEL_TYPE_APPLET)
 
 static int fools_day        = 0;
 static int fools_month      = 0;
@@ -553,7 +553,7 @@ something_fishy_going_on (FishApplet *fish,
 					 GTK_DIALOG_DESTROY_WITH_PARENT,
 					 GTK_MESSAGE_ERROR,
 					 GTK_BUTTONS_OK,
-					 message);
+					 "%s", message);
 
 	g_signal_connect (dialog, "response",
 			  G_CALLBACK (gtk_widget_destroy),
@@ -1922,12 +1922,11 @@ fish_applet_destroy (GtkObject *object)
 
 	destroy_tooltip (fish);
 
-	GTK_OBJECT_CLASS (parent_class)->destroy (object);
+	GTK_OBJECT_CLASS (fish_applet_parent_class)->destroy (object);
 }
 
 static void
-fish_applet_instance_init (FishApplet      *fish,
-			   FishAppletClass *klass)
+fish_applet_init (FishApplet *fish)
 {
 	int i;
 
@@ -1992,7 +1991,6 @@ fish_applet_class_init (FishAppletClass *klass)
 	PanelAppletClass *applet_class    = (PanelAppletClass *) klass;
 	GtkObjectClass   *gtkobject_class = (GtkObjectClass *) klass;
 
-	parent_class = g_type_class_peek_parent (klass);
 
 	applet_class->change_orient = fish_applet_change_orient;
 	applet_class->change_background = fish_applet_change_background;
@@ -2002,29 +2000,6 @@ fish_applet_class_init (FishAppletClass *klass)
 	init_fools_day ();
 }
 
-static GType
-fish_applet_get_type (void)
-{
-	static GType type = 0;
-
-	if (!type) {
-		static const GTypeInfo info = {
-			sizeof (PanelAppletClass),
-			NULL, NULL,
-			(GClassInitFunc) fish_applet_class_init,
-			NULL, NULL,
-			sizeof (FishApplet),
-			0,
-			(GInstanceInitFunc) fish_applet_instance_init,
-			NULL
-		};
-
-		type = g_type_register_static (
-				PANEL_TYPE_APPLET, "FishApplet", &info, 0);
-	}
-
-	return type;
-}
 
 PANEL_APPLET_BONOBO_FACTORY ("OAFIID:GNOME_FishApplet_Factory",
 			     fish_applet_get_type (),

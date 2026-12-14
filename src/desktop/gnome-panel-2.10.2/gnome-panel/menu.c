@@ -308,6 +308,13 @@ icon_to_load_free (IconToLoad *icon)
 	g_free (icon);
 }
 
+static void
+icon_to_load_closure_notify (gpointer  data,
+			     GClosure *closure)
+{
+	icon_to_load_free (data);
+}
+
 static IconToLoad *
 icon_to_load_copy (IconToLoad *icon)
 {
@@ -1135,7 +1142,7 @@ setup_uri_drag (GtkWidget  *menuitem,
 	g_signal_connect_data (G_OBJECT (menuitem), "drag_data_get",
 			       G_CALLBACK (drag_data_get_string_cb),
 			       g_strdup (uri),
-			       (GClosureNotify)g_free,
+			       panel_closure_notify_free,
 			       0 /* connect_flags */);
 	g_signal_connect (G_OBJECT (menuitem), "drag_end",
 			  G_CALLBACK (drag_end_menu_cb), NULL);
@@ -1166,7 +1173,7 @@ setup_internal_applet_drag (GtkWidget             *menuitem,
 	g_signal_connect_data (G_OBJECT (menuitem), "drag_data_get",
 			       G_CALLBACK (drag_data_get_string_cb),
 			       g_strdup (panel_action_get_drag_id (type)),
-			       (GClosureNotify)g_free,
+			       panel_closure_notify_free,
 			       0 /* connect_flags */);
 	g_signal_connect (G_OBJECT (menuitem), "drag_end",
 			  G_CALLBACK (drag_end_menu_cb), NULL);
@@ -1585,8 +1592,7 @@ panel_load_menu_image_deferred (GtkWidget   *image_menu_item,
 	image->requisition.height = icon_height;
 
 	/* this takes over the floating ref */
-	icon->pixmap = g_object_ref (G_OBJECT (image));
-	gtk_object_sink (GTK_OBJECT (image));
+	icon->pixmap = g_object_ref_sink (image);
 
 	icon->stock_id       = stock_id;
 	icon->image          = g_strdup (image_filename);
@@ -1606,7 +1612,7 @@ panel_load_menu_image_deferred (GtkWidget   *image_menu_item,
 
 	g_signal_connect_data (image, "map",
 			       G_CALLBACK (image_menu_shown), icon,
-			       (GClosureNotify) icon_to_load_free, 0);
+			       icon_to_load_closure_notify, 0);
 
 	g_signal_connect (image, "destroy",
 			  G_CALLBACK (image_menu_destroy), NULL);
@@ -1627,10 +1633,13 @@ panel_menu_key_press_handler (GtkWidget   *widget,
 
 		if (menu_shell->active_menu_item &&
 		    GTK_MENU_ITEM (menu_shell->active_menu_item)->submenu == NULL) {
-			GdkEventButton bevent;
+			GdkEventButton bevent = {
+				.type   = GDK_BUTTON_PRESS,
+				.window = event->window,
+				.button = 3,
+				.time   = GDK_CURRENT_TIME
+			};
 
-			bevent.button = 3;
-			bevent.time = GDK_CURRENT_TIME;
 			retval = show_item_menu (menu_shell->active_menu_item,
 						 &bevent);
 		}

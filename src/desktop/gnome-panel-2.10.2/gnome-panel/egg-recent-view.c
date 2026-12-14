@@ -28,26 +28,11 @@
 #include "egg-recent-view.h"
 
 
-GtkType
-egg_recent_view_get_type (void)
+G_DEFINE_INTERFACE (EggRecentView, egg_recent_view, G_TYPE_OBJECT)
+
+static void
+egg_recent_view_default_init (EggRecentViewInterface *iface)
 {
-	static GtkType view_type = 0;
-
-	if (!view_type)
-	{
-		static const GTypeInfo view_info =
-		{
-			sizeof (EggRecentViewClass),  /* class_size */
-			NULL,			    /* base_init */
-			NULL,			    /* base_finalize */
-		};
-
-		view_type = g_type_register_static (G_TYPE_INTERFACE,
-						    "EggRecentView",
-						    &view_info, 0);
-	}
-
-	return view_type;
 }
 
 EggRecentModel *

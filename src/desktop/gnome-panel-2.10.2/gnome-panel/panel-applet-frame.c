@@ -41,7 +41,6 @@
 #include "panel-lockdown.h"
 #include "panel-stock-icons.h"
 
-#define PANEL_APPLET_FRAME_GET_PRIVATE(o) (G_TYPE_INSTANCE_GET_PRIVATE ((o), PANEL_TYPE_APPLET_FRAME, PanelAppletFramePrivate))
 
 #undef PANEL_APPLET_FRAME_DEBUG
 
@@ -72,6 +71,7 @@ struct _PanelAppletFramePrivate {
 	GdkRectangle                    handle_rect;
 
 	guint                           has_handle : 1;
+	guint                           lockdown_notify : 1;
 };
 
 typedef struct {
@@ -82,7 +82,7 @@ typedef struct {
 	char             *id;
 } PanelAppletFrameActivating;
 
-static GObjectClass *parent_class;
+G_DEFINE_TYPE_WITH_PRIVATE (PanelAppletFrame, panel_applet_frame, GTK_TYPE_EVENT_BOX)
 
 /* Keep in sync with panel-applet.h. Uggh.
  */	
@@ -196,7 +196,7 @@ panel_applet_frame_set_size_hints_from_any (PanelAppletFrame *frame,
 	CORBA_sequence_CORBA_long *seq;
 	int                       *size_hints;
 	int                        extra_size;
-	int                        i;
+	guint                      i;
 
 	seq = any->_value;
 
@@ -508,8 +508,9 @@ panel_applet_frame_finalize (GObject *object)
 {
 	PanelAppletFrame *frame = PANEL_APPLET_FRAME (object);
 
-	panel_lockdown_notify_remove (G_CALLBACK (panel_applet_frame_sync_menu_state),
-				      frame);
+	if (frame->priv->lockdown_notify)
+		panel_lockdown_notify_remove (G_CALLBACK (panel_applet_frame_sync_menu_state),
+					      frame);
 
 	if (frame->priv->property_bag)
 		bonobo_object_release_unref (
@@ -533,7 +534,7 @@ panel_applet_frame_finalize (GObject *object)
 	g_free (frame->priv->iid);
 	frame->priv->iid = NULL;
 
-        parent_class->finalize (object);
+        G_OBJECT_CLASS (panel_applet_frame_parent_class)->finalize (object);
 }
 
 static void
@@ -582,7 +583,7 @@ panel_applet_frame_expose (GtkWidget      *widget,
 			   GdkEventExpose *event)
 {
 	if (GTK_WIDGET_DRAWABLE (widget)) {
-		GTK_WIDGET_CLASS (parent_class)->expose_event (widget, event);
+		GTK_WIDGET_CLASS (panel_applet_frame_parent_class)->expose_event (widget, event);
 
 		panel_applet_frame_paint (widget, &event->area);
 
@@ -625,7 +626,7 @@ panel_applet_frame_size_request (GtkWidget      *widget,
 	bin = GTK_BIN (widget);
 
 	if (!frame->priv->has_handle) {
-		GTK_WIDGET_CLASS (parent_class)->size_request (widget, requisition);
+		GTK_WIDGET_CLASS (panel_applet_frame_parent_class)->size_request (widget, requisition);
 		return;
 	}
   
@@ -675,7 +676,7 @@ panel_applet_frame_size_allocate (GtkWidget     *widget,
 	bin = GTK_BIN (widget);
 
 	if (!frame->priv->has_handle) {
-		GTK_WIDGET_CLASS (parent_class)->size_allocate (widget,
+		GTK_WIDGET_CLASS (panel_applet_frame_parent_class)->size_allocate (widget,
 								allocation);
 		panel_applet_frame_update_background_size (frame,
 							   &old_allocation,
@@ -936,7 +937,7 @@ panel_applet_frame_cnx_broken (ORBitConnection  *cnx,
 
 	dialog = gtk_message_dialog_new (NULL, GTK_DIALOG_DESTROY_WITH_PARENT,
 					 GTK_MESSAGE_WARNING, GTK_BUTTONS_NONE,
-					 dialog_txt, applet_name ? applet_name : NULL);
+					 "%s", dialog_txt);
 
 	gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
 						  _("If you reload a panel object, it will automatically "
@@ -999,7 +1000,7 @@ panel_applet_frame_loading_failed (PanelAppletFrame  *frame,
 	dialog = gtk_message_dialog_new (NULL, 0,
 					 locked_down ? GTK_MESSAGE_INFO : GTK_MESSAGE_QUESTION,
 					 GTK_BUTTONS_NONE,
-					 problem_txt);
+					 "%s", problem_txt);
 	g_free (problem_txt);
 
 	if (locked_down) {
@@ -1027,18 +1028,17 @@ panel_applet_frame_loading_failed (PanelAppletFrame  *frame,
 
 	gtk_widget_show_all (dialog);
 
-	g_free (frame->priv->iid);
-	g_free (frame);
+	/* The frame isn't in the panel yet, so nothing else refers to it. */
+	g_object_ref_sink (frame);
+	g_object_unref (frame);
 }
 
 static void
-panel_applet_frame_class_init (PanelAppletFrameClass *klass,
-			       gpointer               dummy)
+panel_applet_frame_class_init (PanelAppletFrameClass *klass)
 {
 	GObjectClass   *gobject_class = (GObjectClass *) klass;
 	GtkWidgetClass *widget_class = (GtkWidgetClass *) klass;
 
-	parent_class = g_type_class_peek_parent (klass);
 
 	gobject_class->finalize = panel_applet_frame_finalize;
 
@@ -1048,14 +1048,12 @@ panel_applet_frame_class_init (PanelAppletFrameClass *klass,
 	widget_class->button_press_event   = panel_applet_frame_button_changed;
 	widget_class->button_release_event = panel_applet_frame_button_changed;
 
-	g_type_class_add_private (klass, sizeof (PanelAppletFramePrivate));
 }
 
 static void
-panel_applet_frame_instance_init (PanelAppletFrame      *frame,
-				  PanelAppletFrameClass *klass)
+panel_applet_frame_init (PanelAppletFrame *frame)
 {
-	frame->priv = PANEL_APPLET_FRAME_GET_PRIVATE (frame);
+	frame->priv = panel_applet_frame_get_instance_private (frame);
 
 	frame->priv->applet_shell     = CORBA_OBJECT_NIL;
 	frame->priv->property_bag     = CORBA_OBJECT_NIL;
@@ -1067,32 +1065,6 @@ panel_applet_frame_instance_init (PanelAppletFrame      *frame,
 	frame->priv->has_handle       = FALSE;
 }
 
-GType
-panel_applet_frame_get_type (void)
-{
-	static GType type = 0;
-
-	if (!type) {
-		static const GTypeInfo info = {
-			sizeof (PanelAppletFrameClass),
-			NULL,
-			NULL,
-			(GClassInitFunc) panel_applet_frame_class_init,
-			NULL,
-			NULL,
-			sizeof (PanelAppletFrame),
-			0,
-			(GInstanceInitFunc) panel_applet_frame_instance_init,
-			NULL
-		};
-
-		type = g_type_register_static (GTK_TYPE_EVENT_BOX,
-					       "PanelAppletFrame",
-					       &info, 0);
-	}
-
-	return type;
-}
 
 static GNOME_Vertigo_PanelAppletShell
 panel_applet_frame_get_applet_shell (Bonobo_Control control)
@@ -1116,7 +1088,7 @@ panel_applet_frame_get_applet_shell (Bonobo_Control control)
 	return retval;
 }
 
-static G_CONST_RETURN char *
+static const char *
 panel_applet_frame_get_orient_string (PanelAppletFrame *frame,
 				      PanelWidget      *panel)
 {
@@ -1146,7 +1118,7 @@ panel_applet_frame_get_orient_string (PanelAppletFrame *frame,
 	return retval;
 }
 
-static G_CONST_RETURN char *
+static const char *
 panel_applet_frame_get_size_string (PanelAppletFrame *frame,
 				    PanelWidget      *panel)
 {
@@ -1231,6 +1203,7 @@ panel_applet_frame_activated (Bonobo_Unknown     object,
 
 	frame_act = (PanelAppletFrameActivating *) data;
 	frame = frame_act->frame;
+	CORBA_exception_init (&corba_ev);
 
 	/* according to the source of bonobo control == NULL && no
 	   exception can happen, so handle it */
@@ -1371,6 +1344,7 @@ panel_applet_frame_activated (Bonobo_Unknown     object,
 
 	panel_lockdown_notify_add (G_CALLBACK (panel_applet_frame_sync_menu_state),
 				   frame);
+	frame->priv->lockdown_notify = TRUE;
 
 	g_free (frame_act->id);
 	g_free (frame_act);

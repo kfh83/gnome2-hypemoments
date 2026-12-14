@@ -38,32 +38,8 @@ static void tray_obox_size_allocate (GtkWidget       *widget,
 				     GtkAllocation   *allocation);
 
 
-GType
-tray_obox_get_type (void)
-{
-  static GType obox_type = 0;
 
-  if (!obox_type)
-    {
-      static const GTypeInfo obox_info =
-      {
-        sizeof (TrayOBoxClass),
-        (GBaseInitFunc)         NULL,
-        (GBaseFinalizeFunc)     NULL,
-        (GClassInitFunc)        tray_obox_class_init,
-        NULL,                   /* class_finalize */
-        NULL,                   /* class_data */
-        sizeof (TrayOBox),
-        0,                      /* n_preallocs */
-        (GInstanceInitFunc)     tray_obox_init 
-      };
-
-      obox_type = g_type_register_static (GTK_TYPE_BOX, "TrayOBox",
-                                          &obox_info, 0);
-    }
-
-  return obox_type;
-}
+G_DEFINE_TYPE (TrayOBox, tray_obox, GTK_TYPE_BOX)
 
 static void
 tray_obox_class_init (TrayOBoxClass *class)

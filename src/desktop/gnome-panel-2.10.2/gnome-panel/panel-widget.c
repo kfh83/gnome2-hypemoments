@@ -56,7 +56,7 @@ static gboolean panel_applet_in_drag = FALSE;
 static GtkWidget *saved_focus_widget = NULL;
 
 static void panel_widget_class_init     (PanelWidgetClass *klass);
-static void panel_widget_instance_init  (PanelWidget      *panel_widget);
+static void panel_widget_init  (PanelWidget      *panel_widget);
 static void panel_widget_size_request   (GtkWidget        *widget,
 					 GtkRequisition   *requisition);
 static void panel_widget_size_allocate  (GtkWidget        *widget,
@@ -118,32 +118,8 @@ emit_applet_moved (PanelWidget *panel_widget,
  widget core
  ************************/
 
-static GtkFixedClass *panel_widget_parent_class = NULL;
+G_DEFINE_TYPE (PanelWidget, panel_widget, GTK_TYPE_FIXED)
 
-GType
-panel_widget_get_type (void)
-{
-	static GType object_type= 0;
-
-	if (object_type == 0) {
-		static const GTypeInfo object_info = {
-                    sizeof (PanelWidgetClass),
-                    (GBaseInitFunc)         NULL,
-                    (GBaseFinalizeFunc)     NULL,
-                    (GClassInitFunc)        panel_widget_class_init,
-                    NULL,                   /* class_finalize */
-                    NULL,                   /* class_data */
-                    sizeof (PanelWidget),
-                    0,                      /* n_preallocs */
-                    (GInstanceInitFunc)     panel_widget_instance_init 
-		};
-
-		object_type = g_type_register_static (GTK_TYPE_FIXED , "PanelWidget", &object_info, 0);
-		panel_widget_parent_class = g_type_class_ref (GTK_TYPE_FIXED);
-	}
-
-	return object_type;
-}
 
 static void
 add_tab_bindings (GtkBindingSet    *binding_set,
@@ -1322,8 +1298,6 @@ panel_widget_size_allocate(GtkWidget *widget, GtkAllocation *allocation)
 	GList *list;
 	int i;
 	int old_size;
-	int old_thick;
-	GtkAllocation old_alloc;
 
 	g_return_if_fail(PANEL_IS_WIDGET(widget));
 	g_return_if_fail(allocation!=NULL);
@@ -1331,10 +1305,6 @@ panel_widget_size_allocate(GtkWidget *widget, GtkAllocation *allocation)
 	panel = PANEL_WIDGET(widget);
 
 	old_size = panel->size;
-	old_thick = panel->thick;
-	
-	old_alloc = widget->allocation;
-
 	widget->allocation = *allocation;
 	if (GTK_WIDGET_REALIZED (widget))
 		gdk_window_move_resize (widget->window,
@@ -1683,7 +1653,7 @@ panel_widget_destroy (GtkObject *obj)
 }
 
 static void
-panel_widget_instance_init (PanelWidget *panel)
+panel_widget_init (PanelWidget *panel)
 {
 	GtkWidget *widget = (GtkWidget *) panel;
 
@@ -2006,9 +1976,6 @@ panel_widget_nice_move (PanelWidget *panel,
 			AppletData  *ad,
 			int          pos)
 {
-	AppletData *pad1 = NULL, *pad2 = NULL;
-	GList      *l;
-	
 	g_return_if_fail (PANEL_IS_WIDGET (panel));
 	g_return_if_fail (ad != NULL);
 
@@ -2016,21 +1983,11 @@ panel_widget_nice_move (PanelWidget *panel,
 	if (pos < 0 || pos == ad->pos)
 		return;
 
-	l = g_list_find (panel->applet_list, ad);
-	if (l && l->prev) {
-		pad1 = l->prev->data;
-	}
-
 	ad->pos = ad->constrained = pos;
 
 	panel->applet_list =
 		panel_g_list_resort_item (panel->applet_list, ad,
 					  (GCompareFunc)applet_data_compare);
-
-	l = g_list_find (panel->applet_list, ad);
-	if (l && l->prev) {
-		pad2 = l->prev->data;
-	}
 
 	gtk_widget_queue_resize (GTK_WIDGET (panel));
 

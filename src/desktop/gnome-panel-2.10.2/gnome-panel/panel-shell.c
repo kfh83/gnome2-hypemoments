@@ -109,10 +109,6 @@ impl_displayRunDialog (PortableServer_Servant  servant,
 		       const CORBA_char       *initial_string,
 		       CORBA_Environment      *ev)
 {
-	PanelShell *shell;
-
-	shell = PANEL_SHELL (bonobo_object (servant));
-
 	g_message ("displayRunDialog: %s\n", initial_string);
 }
 

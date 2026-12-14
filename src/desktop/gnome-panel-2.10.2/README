@@ -29,7 +29,13 @@ subject "subscribe".
 Installation
 ============
 
-See the file 'INSTALL'
+[!] Build and install gnome-panel with Meson. ScrollKeeper has to be on PATH:
+
+	meson setup build --prefix=/opt/gnome-2.10
+	meson install -C build
+
+[!] The clock can show appointments when evolution-data-server is there at
+build time.
 
 How to report bugs
 ==================

@@ -72,6 +72,8 @@ static PanelBackgroundMonitor **global_background_monitors = NULL;
 
 static guint signals [LAST_SIGNAL] = { 0 };
 
+G_DEFINE_TYPE (PanelBackgroundMonitor, panel_background_monitor, G_TYPE_OBJECT)
+
 static void
 panel_background_monitor_finalize (GObject *object)
 {
@@ -125,30 +127,6 @@ panel_background_monitor_init (PanelBackgroundMonitor *monitor)
 	monitor->display_grabbed = FALSE;
 }
 
-GType
-panel_background_monitor_get_type (void)
-{
-	static GType object_type = 0;
-
-	if (!object_type) {
-		static const GTypeInfo object_info = {
-			sizeof (PanelBackgroundMonitorClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) panel_background_monitor_class_init,
-			NULL,           /* class_finalize */
-			NULL,           /* class_data */
-			sizeof (PanelBackgroundMonitor),
-			0,              /* n_preallocs */
-			(GInstanceInitFunc) panel_background_monitor_init,
-		};
-
-		object_type = g_type_register_static (
-					G_TYPE_OBJECT, "PanelBackgroundMonitor", &object_info, 0);
-	}
-
-	return object_type;
-}
 
 static void
 panel_background_monitor_connect_to_screen (PanelBackgroundMonitor *monitor,

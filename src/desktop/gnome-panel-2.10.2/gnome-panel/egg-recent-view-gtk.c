@@ -91,6 +91,11 @@ enum {
 static guint view_signals[LAST_SIGNAL] = { 0 };
 
 
+static void egg_recent_view_init (EggRecentViewInterface *iface);
+
+G_DEFINE_TYPE_WITH_CODE (EggRecentViewGtk, egg_recent_view_gtk, G_TYPE_OBJECT,
+			 G_IMPLEMENT_INTERFACE (EGG_TYPE_RECENT_VIEW, egg_recent_view_init))
+
 static void
 egg_recent_view_gtk_clear (EggRecentViewGtk *view)
 {
@@ -119,6 +124,7 @@ egg_recent_view_gtk_clear (EggRecentViewGtk *view)
 		
 		p = p->next;
 	}
+	g_list_free (menu_children);
 }
 
 
@@ -280,7 +286,7 @@ egg_recent_view_gtk_new_menu_item (EggRecentViewGtk *view,
 	g_signal_connect_data (G_OBJECT (menu_item), "activate",
 			       G_CALLBACK (egg_recent_view_gtk_menu_cb),
 			       md,
-			       (GClosureNotify)egg_recent_view_gtk_destroy_cb,
+			       egg_recent_view_gtk_destroy_cb,
 			       0);
 
 	g_free (mime_type);
@@ -391,9 +397,9 @@ egg_recent_view_gtk_set_model (EggRecentView *view_parent,
 	view = EGG_RECENT_VIEW_GTK (view_parent);
 
 	if (view->model != NULL) {
-		g_object_unref (view->model);
-		g_signal_handler_disconnect (G_OBJECT (model),
+		g_signal_handler_disconnect (G_OBJECT (view->model),
 					     view->changed_cb_id);
+		g_object_unref (view->model);
 	}
 	
 	view->model = model;
@@ -563,7 +569,7 @@ egg_recent_view_gtk_class_init (EggRecentViewGtkClass * klass)
 }
 
 static void
-egg_recent_view_init (EggRecentViewClass *iface)
+egg_recent_view_init (EggRecentViewInterface *iface)
 {
 	iface->do_get_model = egg_recent_view_gtk_get_model;
 	iface->do_set_model = egg_recent_view_gtk_set_model;
@@ -782,39 +788,4 @@ egg_recent_view_gtk_new (GtkWidget *menu, GtkWidget *start_menu_item)
  *
  * Returns: a GType
  */
-GType
-egg_recent_view_gtk_get_type (void)
-{
-	static GType egg_recent_view_gtk_type = 0;
-
-	if(!egg_recent_view_gtk_type) {
-		static const GTypeInfo egg_recent_view_gtk_info = {
-			sizeof (EggRecentViewGtkClass),
-			NULL, /* base init */
-			NULL, /* base finalize */
-			(GClassInitFunc)egg_recent_view_gtk_class_init, /* class init */
-			NULL, /* class finalize */
-			NULL, /* class data */
-			sizeof (EggRecentViewGtk),
-			0,
-			(GInstanceInitFunc) egg_recent_view_gtk_init
-		};
-
-		static const GInterfaceInfo view_info =
-		{
-			(GInterfaceInitFunc) egg_recent_view_init,
-			NULL,
-			NULL
-		};
-
-		egg_recent_view_gtk_type = g_type_register_static (G_TYPE_OBJECT,
-							"EggRecentViewGtk",
-							&egg_recent_view_gtk_info, 0);
-		g_type_add_interface_static (egg_recent_view_gtk_type,
-					     EGG_TYPE_RECENT_VIEW,
-					     &view_info);
-	}
-
-	return egg_recent_view_gtk_type;
-}
 

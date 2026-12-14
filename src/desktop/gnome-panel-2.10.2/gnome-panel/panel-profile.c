@@ -946,7 +946,7 @@ panel_profile_queue_toplevel_location_change (PanelToplevel          *toplevel,
 	static void                                                               \
 	panel_profile_toplevel_##c##_changed (PanelToplevel *toplevel)            \
 	{                                                                         \
-		ToplevelLocationChange change = { NULL };                           \
+		ToplevelLocationChange change = { .screen = NULL };               \
 		change.c##_changed = TRUE;                                        \
 		change.c = panel_toplevel_get_##c (toplevel);                     \
 		panel_profile_queue_toplevel_location_change (toplevel, &change); \
@@ -962,7 +962,7 @@ TOPLEVEL_LOCATION_CHANGED_HANDLER(y_centered)
 	static void                                                               \
 	panel_profile_toplevel_##c##_changed (PanelToplevel *toplevel)            \
 	{                                                                         \
-		ToplevelLocationChange change = { NULL };                           \
+		ToplevelLocationChange change = { .screen = NULL };               \
 		int                    x, y;                                      \
 		change.c##_changed = TRUE;                                        \
 		panel_toplevel_get_position (toplevel, &x, &y);                   \
@@ -976,7 +976,7 @@ TOPLEVEL_POSITION_CHANGED_HANDLER(y)
 static void
 panel_profile_toplevel_screen_changed (PanelToplevel *toplevel)
 {
-	ToplevelLocationChange change = { NULL };
+	ToplevelLocationChange change = { .screen = NULL };
 
 	change.screen_changed = TRUE;
 	change.screen = gtk_window_get_screen (GTK_WINDOW (toplevel));
@@ -1151,10 +1151,7 @@ panel_profile_background_change_notify (GConfClient   *client,
 
 	if (!strcmp (key, "type")) {
 		if (value->type == GCONF_VALUE_STRING) {
-			PanelBackgroundType  background_type;
-			const char          *str;
-
-			str = gconf_value_get_string (value);
+			PanelBackgroundType background_type;
 
 			if (panel_profile_map_background_type_string (
 						gconf_value_get_string (value),
@@ -1261,8 +1258,7 @@ panel_profile_save_id_list (PanelGConfKeyType  type,
 
 	gconf_client_set_list (client, key, GCONF_VALUE_STRING, list, NULL);
 
-	g_slist_foreach (list, (GFunc) g_free, NULL);
-	g_slist_free (list);
+	g_slist_free_full (list, g_free);
 }
 
 static inline void
@@ -1576,6 +1572,8 @@ panel_profile_load_toplevel (GConfClient       *client,
 			      NULL);
 
 	if (!(screen = get_toplevel_screen (client, toplevel_dir))) {
+		/* get_toplevel_screen () reused the buffer of the key. */
+		key = panel_gconf_sprintf ("%s/background", toplevel_dir);
 		gconf_client_remove_dir (client, key, NULL);
 		gconf_client_remove_dir (client, toplevel_dir, NULL);
 		g_free (toplevel_dir);
@@ -1817,8 +1815,8 @@ panel_profile_load_object (GConfClient       *client,
         
 	if (!panel_profile_map_object_type_string (type_string, &object_type)) {
 		g_free (type_string);
-		g_free (object_dir);
 		gconf_client_remove_dir (client, object_dir, NULL);
+		g_free (object_dir);
 		return;
 	}
 	
@@ -2003,7 +2001,8 @@ panel_profile_delete_removed_ids (GConfClient             *client,
 static void
 panel_profile_toplevel_id_list_notify (GConfClient *client,
 				       guint        cnxn_id,
-				       GConfEntry  *entry)
+				       GConfEntry  *entry,
+				       gpointer     data)
 {
 	GConfValue *value;
 	GSList     *l, *existing_toplevels;
@@ -2374,17 +2373,17 @@ panel_profile_load (void)
 				 PANEL_CONFIG_DIR,
 				 PANEL_GCONF_TOPLEVELS,
 				 panel_profile_load_and_show_toplevel,
-				 (GConfClientNotifyFunc) panel_profile_toplevel_id_list_notify);
+				 panel_profile_toplevel_id_list_notify);
 	panel_profile_load_list (client,
 				 PANEL_CONFIG_DIR,
 				 PANEL_GCONF_OBJECTS,
 				 panel_profile_load_object,
-				 (GConfClientNotifyFunc) panel_profile_object_id_list_notify);
+				 panel_profile_object_id_list_notify);
 	panel_profile_load_list (client,
 				 PANEL_CONFIG_DIR,
 				 PANEL_GCONF_APPLETS,
 				 panel_profile_load_object,
-				 (GConfClientNotifyFunc) panel_profile_object_id_list_notify);
+				 panel_profile_object_id_list_notify);
 
 	panel_profile_ensure_toplevel_per_screen (client, PANEL_CONFIG_DIR);
 

@@ -1,0 +1,28 @@
+/*** BEGIN file-header ***/
+#include "panel-typebuiltins.h"
+/*** END file-header ***/
+/*** BEGIN file-production ***/
+#include "@basename@"
+/*** END file-production ***/
+/*** BEGIN value-header ***/
+
+GType
+@enum_name@_get_type (void)
+{
+	static gsize type = 0;
+
+	if (g_once_init_enter (&type)) {
+		static const GEnumValue values[] = {
+/*** END value-header ***/
+/*** BEGIN value-production ***/
+			{ @VALUENAME@, "@VALUENAME@", "@valuenick@" },
+/*** END value-production ***/
+/*** BEGIN value-tail ***/
+			{ 0, NULL, NULL }
+		};
+		g_once_init_leave (&type, g_enum_register_static ("@EnumName@", values));
+	}
+
+	return type;
+}
+/*** END value-tail ***/

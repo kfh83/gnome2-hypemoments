@@ -13,7 +13,6 @@
 #include "menu-ditem.h"
 #include "panel-util.h"
 
-#include "nothing.cP"
 
 /* Symbol needed by panel-util.c - sucky */
 #include "applet.h"
@@ -26,7 +25,7 @@ static struct poptOption options [] = {
 	{ "create-new", '\0', POPT_ARG_NONE,
 	  &create_new, 0, N_("Create new file in the given directory"), NULL },
         POPT_AUTOHELP
-	{ NULL, 0, 0, NULL, 0}
+	POPT_TABLEEND
 };
 
 

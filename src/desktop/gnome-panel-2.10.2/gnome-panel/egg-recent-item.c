@@ -40,6 +40,7 @@ egg_recent_item_new (void)
 	item->uri = NULL;
 	item->mime_type = NULL;
 	item->mime_type_is_explicit = FALSE;
+	item->timestamp = 0;
 
 	item->refcount = 1;
 
@@ -56,8 +57,7 @@ egg_recent_item_free (EggRecentItem *item)
 		g_free (item->mime_type);
 
 	if (item->groups) {
-		g_list_foreach (item->groups, (GFunc)g_free, NULL);
-		g_list_free (item->groups);
+		g_list_free_full (item->groups, g_free);
 		item->groups = NULL;
 	}
 
@@ -71,7 +71,7 @@ egg_recent_item_ref (EggRecentItem *item)
 	return item;
 }
 
-EggRecentItem *
+void
 egg_recent_item_unref (EggRecentItem *item)
 {
 	item->refcount--;
@@ -79,8 +79,12 @@ egg_recent_item_unref (EggRecentItem *item)
 	if (item->refcount == 0) {
 		egg_recent_item_free (item);
 	}
+}
 
-	return item;
+void
+egg_recent_item_list_unref (GList *list)
+{
+	g_list_free_full (list, (GDestroyNotify) egg_recent_item_unref);
 }
 
 
@@ -101,84 +105,6 @@ egg_recent_item_new_from_uri (const gchar *uri)
 	return item;
 }
 
-/*
-static GList *
-egg_recent_item_copy_groups (const GList *list)
-{
-	GList *newlist = NULL;
-
-	while (list) {
-		gchar *group = (gchar *)list->data;
-
-		newlist = g_list_prepend (newlist, g_strdup (group));
-
-		list = list->next;
-	}
-
-	return newlist;
-}
-
-
-EggRecentItem *
-egg_recent_item_copy (const EggRecentItem *item)
-{
-	EggRecentItem *newitem;
-
-	newitem = egg_recent_item_new ();
-	newitem->uri = g_strdup (item->uri);
-	if (item->mime_type)
-		newitem->mime_type = g_strdup (item->mime_type);
-	newitem->mime_type_is_explicit = item->mime_type_is_explicit
-	newitem->timestamp = item->timestamp;
-	newitem->private_data = item->private_data;
-	newitem->groups = egg_recent_item_copy_groups (item->groups);
-
-	return newitem;
-}
-*/
-
-/*
-EggRecentItem *
-egg_recent_item_new_valist (const gchar *uri, va_list args)
-{
-	EggRecentItem *item;
-	EggRecentArg arg;
-	gchar *str1;
-	gchar *str2;
-	gboolean priv;
-
-	item = egg_recent_item_new ();
-
-	arg = va_arg (args, EggRecentArg);
-
-	while (arg != EGG_RECENT_ARG_NONE) {
-		switch (arg) {
-			case EGG_RECENT_ARG_MIME_TYPE:
-				str1 = va_arg (args, gchar*);
-
-				egg_recent_item_set_mime_type (item, str1);
-			break;
-			case EGG_RECENT_ARG_GROUP:
-				str1 = va_arg (args, gchar*);
-
-				egg_recent_item_add_group (item, str1);
-			break;
-			case EGG_RECENT_ARG_PRIVATE:
-				priv = va_arg (args, gboolean);
-
-				egg_recent_item_set_private (item, priv);
-			break;
-			default:
-			break;
-		}
-
-		arg = va_arg (args, EggRecentArg);
-	}
-
-	return item;
-}
-*/
-
 static void
 egg_recent_item_update_mime_type (EggRecentItem *item)
 {
@@ -198,6 +124,9 @@ gboolean
 egg_recent_item_set_uri (EggRecentItem *item, const gchar *uri)
 {
 	gchar *utf8_uri;
+
+	g_free (item->uri);
+	item->uri = NULL;
 
 	/* if G_BROKEN_FILENAMES is not set, this should succede */
 	if (g_utf8_validate (uri, -1, NULL)) {
@@ -229,7 +158,7 @@ egg_recent_item_get_uri (const EggRecentItem *item)
 	return g_strdup (item->uri);
 }
 
-G_CONST_RETURN gchar * 
+const gchar * 
 egg_recent_item_peek_uri (const EggRecentItem *item)
 {
 	return item->uri;
@@ -385,7 +314,7 @@ egg_recent_item_get_timestamp (const EggRecentItem *item)
 	return item->timestamp;
 }
 
-G_CONST_RETURN GList *
+const GList *
 egg_recent_item_get_groups (const EggRecentItem *item)
 {
 	return item->groups;
@@ -452,16 +381,4 @@ egg_recent_item_get_private (const EggRecentItem *item)
 	return item->private_data;
 }
 
-GType
-egg_recent_item_get_type (void)
-{
-	static GType boxed_type = 0;
-	
-	if (!boxed_type) {
-		boxed_type = g_boxed_type_register_static ("EggRecentItem",
-					(GBoxedCopyFunc)egg_recent_item_ref,
-					(GBoxedFreeFunc)egg_recent_item_unref);
-	}
-	
-	return boxed_type;
-}
+G_DEFINE_BOXED_TYPE (EggRecentItem, egg_recent_item, egg_recent_item_ref, egg_recent_item_unref)

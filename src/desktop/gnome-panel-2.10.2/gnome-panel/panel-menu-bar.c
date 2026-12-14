@@ -42,7 +42,6 @@
 #include "panel-lockdown.h"
 #include "panel-stock-icons.h"
 
-#define PANEL_MENU_BAR_GET_PRIVATE(o) (G_TYPE_INSTANCE_GET_PRIVATE ((o), PANEL_TYPE_MENU_BAR, PanelMenuBarPrivate))
 
 struct _PanelMenuBarPrivate {
 	AppletInfo  *info;
@@ -54,7 +53,7 @@ struct _PanelMenuBarPrivate {
 	GtkWidget   *desktop_item;
 };
 
-static GObjectClass *parent_class;
+G_DEFINE_TYPE_WITH_PRIVATE (PanelMenuBar, panel_menu_bar, GTK_TYPE_MENU_BAR)
 static GtkWidget *panel_menu_bar_create_applications_menu (PanelMenuBar *menubar);
 
 static void
@@ -119,12 +118,11 @@ panel_menu_bar_create_applications_menu (PanelMenuBar *menubar)
 }
 
 static void
-panel_menu_bar_instance_init (PanelMenuBar      *menubar,
-			      PanelMenuBarClass *klass)
+panel_menu_bar_init (PanelMenuBar *menubar)
 {
 	GtkWidget *image;
 
-	menubar->priv = PANEL_MENU_BAR_GET_PRIVATE (menubar);
+	menubar->priv = panel_menu_bar_get_instance_private (menubar);
 
 	menubar->priv->info = NULL;
 
@@ -186,7 +184,7 @@ panel_menu_bar_size_allocate (GtkWidget     *widget,
 	old_allocation.width  = widget->allocation.width;
 	old_allocation.height = widget->allocation.height;
 
-	GTK_WIDGET_CLASS (parent_class)->size_allocate (widget, allocation);
+	GTK_WIDGET_CLASS (panel_menu_bar_parent_class)->size_allocate (widget, allocation);
 
 	if (old_allocation.x      == allocation->x &&
 	    old_allocation.y      == allocation->y &&
@@ -205,7 +203,7 @@ panel_menu_bar_finalize (GObject *object)
 	panel_lockdown_notify_remove (G_CALLBACK (panel_menu_bar_recreate_menus),
 				      menubar);
 
-	parent_class->finalize (object);
+	G_OBJECT_CLASS (panel_menu_bar_parent_class)->finalize (object);
 }
 
 static void
@@ -214,13 +212,11 @@ panel_menu_bar_class_init (PanelMenuBarClass *klass)
 	GObjectClass   *gobject_class = (GObjectClass   *) klass;
 	GtkWidgetClass *widget_class  = (GtkWidgetClass *) klass;
 
-	parent_class = g_type_class_peek_parent (klass);
 
 	gobject_class->finalize  = panel_menu_bar_finalize;
 	widget_class->parent_set = panel_menu_bar_parent_set;
 	widget_class->size_allocate = panel_menu_bar_size_allocate;
 
-	g_type_class_add_private (klass, sizeof (PanelMenuBarPrivate));
 
 	gtk_rc_parse_string (
 		"style \"panel-menubar-style\"\n"
@@ -231,31 +227,6 @@ panel_menu_bar_class_init (PanelMenuBarClass *klass)
 		"class \"PanelMenuBar\" style \"panel-menubar-style\"");
 }
 
-GType
-panel_menu_bar_get_type (void)
-{
-	static GType type = 0;
-
-	if (!type) {
-		static const GTypeInfo info = {
-			sizeof (PanelMenuBarClass),
-			NULL,
-			NULL,
-			(GClassInitFunc) panel_menu_bar_class_init,
-			NULL,
-			NULL,
-			sizeof (PanelMenuBar),
-			0,
-			(GInstanceInitFunc) panel_menu_bar_instance_init,
-			NULL
-		};
-
-		type = g_type_register_static (
-				GTK_TYPE_MENU_BAR, "PanelMenuBar", &info, 0);
-	}
-
-	return type;
-}
 
 static gboolean
 panel_menu_bar_on_expose (GtkWidget      *widget,
