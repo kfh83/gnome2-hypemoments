@@ -1,0 +1,4 @@
+{
+	global: menu_tree_*;
+	local: *;
+};

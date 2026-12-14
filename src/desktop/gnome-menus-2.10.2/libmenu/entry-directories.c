@@ -22,13 +22,11 @@
 #include "entry-directories.h"
 
 #include <string.h>
-#include <errno.h>
 #include <sys/types.h>
 #include <dirent.h>
 #include <libgnomevfs/gnome-vfs.h>
 
 #include "menu-util.h"
-#include "canonicalize.h"
 
 typedef struct CachedDir CachedDir;
 typedef struct CachedDirMonitor CachedDirMonitor;
@@ -72,7 +70,6 @@ struct CachedDirMonitor
   gpointer                   user_data;
 };
 
-static void     cached_dir_free                   (CachedDir  *dir);
 static gboolean cached_dir_load_entries_recursive (CachedDir  *dir,
                                                    const char *dirname);
 
@@ -97,39 +94,29 @@ cached_dir_new (const char *name)
 static void
 cached_dir_clear_entries (CachedDir *dir)
 {
-  g_slist_foreach (dir->entries,
-                   (GFunc) desktop_entry_unref,
-                   NULL);
-  g_slist_free (dir->entries);
+  g_slist_free_full (dir->entries, (GDestroyNotify) desktop_entry_unref);
   dir->entries = NULL;
 }
 
+/* Drops what was read from a folder that is gone. Entry directories may
+ * still refer to it, and the folder may come back, so it stays in the cache.
+ */
 static void
-cached_dir_clear_subdirs (CachedDir *dir)
+cached_dir_forget (CachedDir *dir)
 {
-  g_slist_foreach (dir->subdirs,
-                   (GFunc) cached_dir_free,
-                   NULL);
-  g_slist_free (dir->subdirs);
-  dir->subdirs = NULL;
-}
+  GSList *tmp;
 
-static void
-cached_dir_free (CachedDir *dir)
-{
   cached_dir_clear_entries (dir);
-  cached_dir_clear_subdirs (dir);
 
   if (dir->monitor)
     gnome_vfs_monitor_cancel (dir->monitor);
   dir->monitor = NULL;
 
-  g_slist_foreach (dir->monitors, (GFunc) g_free, NULL);
-  g_slist_free (dir->monitors);
-  dir->monitors = NULL;
+  dir->have_read_entries = FALSE;
+  dir->no_monitor_support = FALSE;
 
-  g_free (dir->name);
-  g_free (dir);
+  for (tmp = dir->subdirs; tmp != NULL; tmp = tmp->next)
+    cached_dir_forget (tmp->data);
 }
 
 static inline CachedDir *
@@ -180,8 +167,7 @@ cached_dir_find_relative_path (CachedDir  *dir,
 
   split = g_strsplit (relative_path, "/", -1);
 
-  i = 0;
-  while (split[i] != NULL)
+  for (i = 0; split[i] != NULL; i++)
     {
       if (*(split[i]) == '\0')
         continue;
@@ -196,79 +182,9 @@ cached_dir_find_relative_path (CachedDir  *dir,
           retval = find_entry (dir, split[i]);
           break;
         }
-
-      ++i;
     }
 
   g_strfreev (split);
-
-  return retval;
-}
-
-static DesktopEntry *
-cached_dir_find_file_id (CachedDir  *dir,
-                         const char *file_id,
-                         gboolean    legacy)
-{
-  DesktopEntry *retval = NULL;
-
-  if (!legacy)
-    {
-      char *p;
-      char *freeme;
-
-      p = freeme = g_strdup (file_id);
-      while (p != NULL)
-        {
-          char *q;
-
-          if ((retval = find_entry (dir, p)))
-            break;
-
-          q = strchr (p, '-');
-          if (q)
-            {
-              CachedDir *subdir;
-
-              *(q++) = '\0';
-
-              if ((subdir = find_subdir (dir, p)))
-                {
-                  retval = cached_dir_find_file_id (subdir, q, legacy);
-                  if (retval)
-                    break;
-                }
-            }
-
-          p = q;
-        }
-
-      g_free (freeme);
-    }
-  else /* legacy */
-    {
-      retval = find_entry (dir, file_id);
-
-      /* Ignore entries with categories in legacy trees
-       */
-      if (retval && desktop_entry_has_categories (retval))
-        retval = NULL;
-
-      if (!retval)
-        {
-          GSList *tmp;
-
-          tmp = dir->subdirs;
-          while (tmp != NULL)
-            {
-              retval = cached_dir_find_file_id (tmp->data, file_id, legacy);
-              if (retval)
-                break;
-
-              tmp = tmp->next;
-            }
-        }
-    }
 
   return retval;
 }
@@ -290,8 +206,7 @@ cached_dir_lookup (const char *canonical)
 
   split = g_strsplit (canonical + 1, "/", -1);
 
-  i = 0;
-  while (split[i] != NULL)
+  for (i = 0; split[i] != NULL; i++)
     {
       CachedDir *subdir;
 
@@ -306,8 +221,6 @@ cached_dir_lookup (const char *canonical)
         }
 
       dir = subdir;
-
-      ++i;
     }
 
   g_strfreev (split);
@@ -319,7 +232,6 @@ cached_dir_lookup (const char *canonical)
 
 static gboolean
 cached_dir_add_entry (CachedDir  *dir,
-                      const char *basename,
                       const char *path)
 {
   DesktopEntry *entry;
@@ -356,7 +268,7 @@ cached_dir_update_entry (CachedDir  *dir,
       tmp = tmp->next;
     }
 
-  return cached_dir_add_entry (dir, basename, path);
+  return cached_dir_add_entry (dir, path);
 }
 
 static gboolean
@@ -388,11 +300,15 @@ cached_dir_add_subdir (CachedDir  *dir,
 {
   CachedDir *subdir;
 
+  if ((subdir = find_subdir (dir, basename)) != NULL)
+    return cached_dir_load_entries_recursive (subdir, path);
+
   subdir = cached_dir_new (basename);
 
   if (!cached_dir_load_entries_recursive (subdir, path))
     {
-      cached_dir_free (subdir);
+      g_free (subdir->name);
+      g_free (subdir);
       return FALSE;
     }
 
@@ -408,24 +324,15 @@ static gboolean
 cached_dir_remove_subdir (CachedDir  *dir,
                           const char *basename)
 {
-  GSList *tmp;
+  CachedDir *subdir;
 
-  tmp = dir->subdirs;
-  while (tmp != NULL)
-    {
-      CachedDir *subdir = tmp->data;
+  subdir = find_subdir (dir, basename);
+  if (subdir == NULL || !subdir->have_read_entries)
+    return FALSE;
 
-      if (strcmp (subdir->name, basename) == 0)
-        {
-	  cached_dir_free (tmp->data);
-          dir->subdirs = g_slist_delete_link (dir->subdirs, tmp);
-          return TRUE;
-        }
+  cached_dir_forget (subdir);
 
-      tmp = tmp->next;
-    }
-
-  return FALSE;
+  return TRUE;
 }
 
 static void
@@ -482,10 +389,8 @@ handle_cached_dir_changed (GnomeVFSMonitorHandle    *handle,
     {
       switch (event)
         {
+        /* A new file may have been read already. */
         case GNOME_VFS_MONITOR_EVENT_CREATED:
-          handled = cached_dir_add_entry (dir, basename, path);
-          break;
-
         case GNOME_VFS_MONITOR_EVENT_CHANGED:
           handled = cached_dir_update_entry (dir, basename, path);
           break;
@@ -600,7 +505,7 @@ cached_dir_load_entries_recursive (CachedDir  *dir,
       if (g_str_has_suffix (dent->d_name, ".desktop") ||
           g_str_has_suffix (dent->d_name, ".directory"))
         {
-          cached_dir_add_entry (dir, dent->d_name, fullpath->str);
+          cached_dir_add_entry (dir, fullpath->str);
         }
       else /* Try recursing */
         {
@@ -771,11 +676,10 @@ entry_directory_new_full (DesktopEntryType  entry_type,
                 path,
                 is_legacy ? "<yes>" : "<no>");
 
-  canonical = menu_canonicalize_file_name (path, FALSE);
+  canonical = menu_canonicalize_file_name (path);
   if (canonical == NULL)
     {
-      menu_verbose ("Failed to canonicalize \"%s\": %s\n",
-                    path, g_strerror (errno));
+      menu_verbose ("\"%s\" doesn't exist\n", path);
       return NULL;
     }
 
@@ -854,47 +758,6 @@ entry_directory_remove_monitor (EntryDirectory            *ed,
                                 gpointer                   user_data)
 {
   cached_dir_remove_monitor (ed->dir, ed, callback, user_data);
-}
-
-static DesktopEntry *
-entry_directory_get_desktop (EntryDirectory *ed,
-                             const char     *file_id)
-{
-  DesktopEntry *entry;
-  const char   *unprefixed_id;
-
-  if (ed->entry_type != DESKTOP_ENTRY_DESKTOP)
-    return NULL;
-
-  unprefixed_id = NULL;
-
-  if (ed->is_legacy && ed->legacy_prefix)
-    {
-      if (!g_str_has_prefix (file_id, ed->legacy_prefix))
-        return NULL;
-
-      unprefixed_id = file_id + strlen (ed->legacy_prefix);
-
-      if (unprefixed_id[0] != '-')
-	return NULL;
-
-      unprefixed_id++;
-    }
-
-  entry = cached_dir_find_file_id (ed->dir,
-                                   unprefixed_id ? unprefixed_id : file_id,
-                                   ed->is_legacy);
-  if (entry == NULL || desktop_entry_get_type (entry) != DESKTOP_ENTRY_DESKTOP)
-    return NULL;
-
-  if (ed->is_legacy && !desktop_entry_has_categories (entry))
-    {
-      entry = desktop_entry_copy (entry);
-      desktop_entry_add_legacy_category (entry);
-      return entry;
-    }
-
-  return desktop_entry_ref (entry);
 }
 
 static DesktopEntry *
@@ -1075,7 +938,7 @@ entry_directory_get_flat_contents (EntryDirectory   *ed,
         {
           desktop_entry_set_add_entry (directory_entries,
                                        entry,
-                                       g_strdup (basename));
+                                       basename);
         }
 
       tmp = tmp->next;
@@ -1088,7 +951,8 @@ entry_directory_get_flat_contents (EntryDirectory   *ed,
         {
           CachedDir *cd = tmp->data;
 
-          *subdirs = g_slist_prepend (*subdirs, g_strdup (cd->name));
+          if (cd->have_read_entries)
+            *subdirs = g_slist_prepend (*subdirs, g_strdup (cd->name));
 
           tmp = tmp->next;
         }
@@ -1136,8 +1000,7 @@ entry_directory_list_unref (EntryDirectoryList *list)
   list->refcount -= 1;
   if (list->refcount == 0)
     {
-      g_list_foreach (list->dirs, (GFunc) entry_directory_unref, NULL);
-      g_list_free (list->dirs);
+      g_list_free_full (list->dirs, (GDestroyNotify) entry_directory_unref);
       list->dirs = NULL;
       list->length = 0;
       g_free (list);
@@ -1181,25 +1044,6 @@ entry_directory_list_append_list (EntryDirectoryList *list,
 
   new_dirs   = g_list_reverse (new_dirs);
   list->dirs = g_list_concat (list->dirs, new_dirs);
-}
-
-DesktopEntry *
-entry_directory_list_get_desktop (EntryDirectoryList *list,
-                                  const char         *file_id)
-{
-  DesktopEntry *retval = NULL;
-  GList        *tmp;
-
-  tmp = list->dirs;
-  while (tmp != NULL)
-    {
-      if ((retval = entry_directory_get_desktop (tmp->data, file_id)) != NULL)
-        break;
-
-      tmp = tmp->next;
-    }
-
-  return retval;
 }
 
 DesktopEntry *

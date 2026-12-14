@@ -205,7 +205,9 @@ desktop_entry_load (DesktopEntry *entry)
   GError       *error;
   const char   *desktop_entry_group;
   char         *type_str;
+  char         *name;
 
+  type_str = NULL;
   key_file = g_key_file_new ();
 
   error = NULL;
@@ -223,13 +225,13 @@ desktop_entry_load (DesktopEntry *entry)
     }
   else
     {
-      menu_verbose ("\%s\" contains no \"" DESKTOP_ENTRY_GROUP "\" group\n",
+      menu_verbose ("\"%s\" contains no \"" DESKTOP_ENTRY_GROUP "\" group\n",
                     entry->path);
 
       if (g_key_file_has_group (key_file, KDE_DESKTOP_ENTRY_GROUP))
         {
           desktop_entry_group = KDE_DESKTOP_ENTRY_GROUP;
-          menu_verbose ("\%s\" contains deprecated \"" KDE_DESKTOP_ENTRY_GROUP "\" group\n",
+          menu_verbose ("\"%s\" contains deprecated \"" KDE_DESKTOP_ENTRY_GROUP "\" group\n",
                         entry->path);
         }
       else
@@ -238,40 +240,40 @@ desktop_entry_load (DesktopEntry *entry)
         }
     }
 
-  if (!g_key_file_has_key (key_file, desktop_entry_group, "Name", NULL))
+#define GET_LOCALE_STRING(n) g_key_file_get_locale_string (key_file, desktop_entry_group, (n), NULL, NULL)
+
+  /* A name in another encoding than UTF-8 counts as missing. */
+  name = GET_LOCALE_STRING ("Name");
+  if (!name)
     {
-      menu_verbose ("\%s\" contains no \"Name\" key\n", entry->path);
+      menu_verbose ("\"%s\" contains no valid \"Name\" key\n", entry->path);
       goto out;
     }
+  entry->name = name;
 
   type_str = g_key_file_get_string (key_file, desktop_entry_group, "Type", NULL);
   if (!type_str)
     {
-      menu_verbose ("\%s\" contains no \"Type\" key\n", entry->path);
+      menu_verbose ("\"%s\" contains no \"Type\" key\n", entry->path);
       goto out;
     }
 
   if ((entry->type == DESKTOP_ENTRY_DESKTOP && strcmp (type_str, "Application") != 0) ||
       (entry->type == DESKTOP_ENTRY_DIRECTORY && strcmp (type_str, "Directory") != 0))
     {
-      menu_verbose ("\%s\" does not contain the correct \"Type\" value\n", entry->path);
+      menu_verbose ("\"%s\" does not contain the correct \"Type\" value\n", entry->path);
       goto out;
     }
 
   if (entry->type == DESKTOP_ENTRY_DESKTOP &&
       !g_key_file_has_key (key_file, desktop_entry_group, "Exec", NULL))
     {
-      menu_verbose ("\%s\" does not contain an \"Exec\" key\n", entry->path);
+      menu_verbose ("\"%s\" does not contain an \"Exec\" key\n", entry->path);
       goto out;
     }
 
-  g_free (type_str);
-
   retval = entry;
 
-#define GET_LOCALE_STRING(n) g_key_file_get_locale_string (key_file, desktop_entry_group, (n), NULL, NULL)
-
-  retval->name       = GET_LOCALE_STRING ("Name");
   retval->comment    = GET_LOCALE_STRING ("Comment");
   retval->icon       = GET_LOCALE_STRING ("Icon");
   retval->flags      = get_flags_from_key_file (retval, key_file, desktop_entry_group);
@@ -293,6 +295,7 @@ desktop_entry_load (DesktopEntry *entry)
                 retval->flags & DESKTOP_ENTRY_TRYEXEC_FAILED ? "(true)" : "(false)");
 
  out:
+  g_free (type_str);
   g_key_file_free (key_file);
 
   if (!retval)
@@ -554,7 +557,8 @@ desktop_entry_add_legacy_category (DesktopEntry *entry)
       for (; entry->categories[i]; i++);
     }
 
-  categories = g_new0 (GQuark, i + 1);
+  /* The new category and the 0 that ends the list */
+  categories = g_new0 (GQuark, i + 2);
 
   i = 0;
   if (entry->categories != NULL)

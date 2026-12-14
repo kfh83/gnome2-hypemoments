@@ -28,7 +28,6 @@
 #include <unistd.h>
 #include <errno.h>
 
-#include "canonicalize.h"
 #include "entry-directories.h"
 #include "menu-util.h"
 
@@ -196,8 +195,7 @@ menu_layout_node_unref (MenuLayoutNode *node)
         {
           MenuLayoutNodeRoot *nr = (MenuLayoutNodeRoot*) node;
 
-          g_slist_foreach (nr->monitors, (GFunc) g_free, NULL);
-          g_slist_free (nr->monitors);
+          g_slist_free_full (nr->monitors, g_free);
 
           g_free (nr->basedir);
           g_free (nr->name);
@@ -393,7 +391,7 @@ menu_layout_node_get_content_as_path (MenuLayoutNode *node)
                    "while not rooted in a tree\n");               \
         return;                                                   \
       }                                                           \
-  } G_STMT_END                                                    \
+  } G_STMT_END
 
 void
 menu_layout_node_insert_before (MenuLayoutNode *node,
@@ -1004,7 +1002,7 @@ static void passthrough_handler   (GMarkupParseContext  *context,
                                    GError              **error);
 
 
-static GMarkupParser menu_funcs = {
+static const GMarkupParser menu_funcs = {
   start_element_handler,
   end_element_handler,
   text_handler,
@@ -1532,7 +1530,7 @@ start_layout_child_element (MenuParser           *parser,
           set_error (error, context,
                      G_MARKUP_ERROR, G_MARKUP_ERROR_UNKNOWN_ELEMENT,
                      "Element <%s> may not appear below <%s>\n",
-                     element_name, "Move");
+                     element_name, "Layout");
         }
     }
 }
@@ -1656,8 +1654,7 @@ fixup_move_node (GMarkupParseContext   *context,
 
           break;
 
-        default:
-          g_assert_not_reached ();
+        default: /* comments */
           break;
         }
 
@@ -1678,7 +1675,6 @@ fixup_move_node (GMarkupParseContext   *context,
   if (n_new > 1)
     {
       MenuLayoutNode *prev;
-      MenuLayoutNode *parent;
       MenuLayoutNode *append_after;
 
       /* Need to split the <Move> into multiple <Move> */
@@ -1686,7 +1682,6 @@ fixup_move_node (GMarkupParseContext   *context,
       n_old = 0;
       n_new = 0;
       prev = NULL;
-      parent = node->parent;
       append_after = node;
 
       child = node->children;
@@ -1706,9 +1701,9 @@ fixup_move_node (GMarkupParseContext   *context,
               n_new += 1;
               break;
 
-            default:
-              g_assert_not_reached ();
-              break;
+            default: /* comments */
+              child = next;
+              continue;
             }
 
           if (n_old == n_new &&
@@ -1875,9 +1870,16 @@ text_handler (GMarkupParseContext  *context,
     case MENU_LAYOUT_NODE_OLD:
     case MENU_LAYOUT_NODE_NEW:
     case MENU_LAYOUT_NODE_MENUNAME:
-      g_assert (menu_layout_node_get_content (parser->stack_top) == NULL);
+      {
+        const char *content;
+        char       *joined;
 
-      menu_layout_node_set_content (parser->stack_top, text);
+        /* A comment splits the text. */
+        content = menu_layout_node_get_content (parser->stack_top);
+        joined = g_strdup_printf ("%s%.*s", content ? content : "", (int) text_len, text);
+        menu_layout_node_set_content (parser->stack_top, joined);
+        g_free (joined);
+      }
       break;
 
     case MENU_LAYOUT_NODE_ROOT:

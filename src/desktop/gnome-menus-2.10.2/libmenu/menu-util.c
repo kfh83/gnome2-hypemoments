@@ -27,6 +27,18 @@
 #include <stdarg.h>
 
 
+char *
+menu_canonicalize_file_name (const char *name)
+{
+  char *canonical;
+
+  canonical = g_canonicalize_filename (name, NULL);
+  if (!g_file_test (canonical, G_FILE_TEST_EXISTS))
+    g_clear_pointer (&canonical, g_free);
+
+  return canonical;
+}
+
 #ifdef G_ENABLE_DEBUG
 
 static gboolean verbose = FALSE;

@@ -1,6 +1,6 @@
 [Desktop Entry]
-_Name=Graphics
-_Comment=Graphics applications
+Name=Graphics
+Comment=Graphics applications
 Icon=gnome-graphics
 Type=Directory
 Encoding=UTF-8

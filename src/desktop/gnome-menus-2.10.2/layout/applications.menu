@@ -143,9 +143,9 @@
     <OnlyUnallocated/>
     <Include>
       <And>
-        <Category>Application</Category>
         <Not><Category>Core</Category></Not>
         <Not><Category>Settings</Category></Not>
+        <Not><Category>Screensaver</Category></Not>
       </And>
     </Include>
   </Menu> <!-- End Other -->

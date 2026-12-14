@@ -22,13 +22,11 @@
 #include "menu-tree.h"
 
 #include <string.h>
-#include <errno.h>
 #include <libgnomevfs/gnome-vfs.h>
 
 
 #include "menu-layout.h"
 #include "menu-util.h"
-#include "canonicalize.h"
 
 /*
  * FIXME: it might be useful to be able to construct a menu
@@ -57,6 +55,11 @@ struct MenuTree
   MenuTreeDirectory *root;
 
   GSList *monitors;
+
+  /* The menu files being loaded, each merged into the next one */
+  GSList *loading;
+
+  guint changed_idle;
 
   guint canonical : 1;
 };
@@ -92,8 +95,7 @@ struct MenuTreeEntry
 };
 
 static MenuTree *menu_tree_new                  (MenuTreeType    type,
-						 const char     *menu_file,
-						 gboolean        canonical);
+						 const char     *menu_file);
 static void      menu_tree_load_layout          (MenuTree       *tree);
 static void      menu_tree_force_reload         (MenuTree       *tree);
 static void      menu_tree_build_from_layout    (MenuTree       *tree);
@@ -101,7 +103,7 @@ static void      menu_tree_force_rebuild        (MenuTree       *tree);
 static void      menu_tree_resolve_files        (MenuTree       *tree,
 						 MenuLayoutNode *layout);
 static void      menu_tree_force_recanonicalize (MenuTree       *tree);
-static void      menu_tree_invoke_monitors      (MenuTree       *tree);
+static void      menu_tree_queue_changed        (MenuTree       *tree);
 
 static void menu_tree_entry_unref_and_unset_parent     (MenuTreeEntry     *entry);
 static void menu_tree_directory_unref_and_unset_parent (MenuTreeDirectory *directory);
@@ -125,7 +127,7 @@ get_cache_key (MenuTree *tree)
   switch (tree->type)
     {
     case MENU_TREE_ABSOLUTE:
-      return tree->canonical ? tree->canonical_path : tree->absolute_path;
+      return tree->absolute_path;
 
     case MENU_TREE_BASENAME:
       return tree->basename;
@@ -193,7 +195,7 @@ handle_nonexistent_menu_file_changed (GnomeVFSMonitorHandle    *handle,
                     event == GNOME_VFS_MONITOR_EVENT_CREATED ? "created" : "changed");
 
       menu_tree_force_recanonicalize (tree);
-      menu_tree_invoke_monitors (tree);
+      menu_tree_queue_changed (tree);
     }
 }
 
@@ -215,7 +217,7 @@ handle_menu_file_changed (GnomeVFSMonitorHandle    *handle,
 		event == GNOME_VFS_MONITOR_EVENT_CHANGED ? "changed" : "deleted");
 
   menu_tree_force_recanonicalize (tree);
-  menu_tree_invoke_monitors (tree);
+  menu_tree_queue_changed (tree);
 }
 
 static void
@@ -239,7 +241,7 @@ handle_menu_file_directory_changed (GnomeVFSMonitorHandle    *handle,
 		event == GNOME_VFS_MONITOR_EVENT_CHANGED ? "changed" : "deleted");
 
   menu_tree_force_recanonicalize (tree);
-  menu_tree_invoke_monitors (tree);
+  menu_tree_queue_changed (tree);
 }
 
 static void
@@ -309,11 +311,12 @@ menu_tree_add_menu_file_monitor (MenuTree            *tree,
 static void
 menu_tree_remove_menu_file_monitors (MenuTree *tree)
 {
+  GSList *tmp;
+
   menu_verbose ("Removing all menu file monitors\n");
 
-  g_slist_foreach (tree->menu_file_monitors,
-                   (GFunc) gnome_vfs_monitor_cancel,
-                   NULL);
+  for (tmp = tree->menu_file_monitors; tmp != NULL; tmp = tmp->next)
+    gnome_vfs_monitor_cancel (tmp->data);
   g_slist_free (tree->menu_file_monitors);
   tree->menu_file_monitors = NULL;
 }
@@ -321,34 +324,20 @@ menu_tree_remove_menu_file_monitors (MenuTree *tree)
 static MenuTree *
 menu_tree_lookup_absolute (const char *absolute)
 {
-  MenuTree   *tree;
-  gboolean    canonical;
-  const char *canonical_path;
-  char       *freeme;
+  MenuTree *tree;
+  char     *path;
 
   menu_verbose ("Looking up absolute path in tree cache: \"%s\"\n", absolute);
 
+  path = g_canonicalize_filename (absolute, NULL);
+
   if (menu_tree_cache != NULL &&
-      (tree = g_hash_table_lookup (menu_tree_cache, absolute)) != NULL)
-    return menu_tree_ref (tree);
+      (tree = g_hash_table_lookup (menu_tree_cache, path)) != NULL)
+    menu_tree_ref (tree);
+  else
+    tree = menu_tree_new (MENU_TREE_ABSOLUTE, path);
 
-  canonical = TRUE;
-  canonical_path = freeme = menu_canonicalize_file_name (absolute, FALSE);
-  if (canonical_path == NULL)
-    {
-      menu_verbose ("Failed to canonicalize absolute menu path \"%s\": %s\n",
-                    absolute, g_strerror (errno));
-      canonical = FALSE;
-      canonical_path = absolute;
-    }
-
-  if (menu_tree_cache &&
-      (tree = g_hash_table_lookup (menu_tree_cache, canonical_path)) != NULL)
-    return menu_tree_ref (tree);
-
-  tree = menu_tree_new (MENU_TREE_ABSOLUTE, canonical_path, canonical);
-
-  g_free (freeme);
+  g_free (path);
 
   return tree;
 }
@@ -364,7 +353,7 @@ menu_tree_lookup_basename (const char *basename)
       (tree = g_hash_table_lookup (menu_tree_cache, basename)) != NULL)
     return menu_tree_ref (tree);
 
-  return menu_tree_new (MENU_TREE_BASENAME, basename, FALSE);
+  return menu_tree_new (MENU_TREE_BASENAME, basename);
 }
 
 static gboolean
@@ -376,7 +365,7 @@ canonicalize_basename_with_config_dir (MenuTree   *tree,
 
   path = g_build_filename (config_dir, "menus",  basename,  NULL);
 
-  tree->canonical_path = menu_canonicalize_file_name (path, FALSE);
+  tree->canonical_path = menu_canonicalize_file_name (path);
   if (tree->canonical_path)
     {
       tree->canonical = TRUE;
@@ -404,10 +393,10 @@ menu_tree_canonicalize_path (MenuTree *tree)
 
   g_assert (tree->canonical_path == NULL);
 
+  menu_tree_remove_menu_file_monitors (tree);
+
   if (tree->type == MENU_TREE_BASENAME)
     {
-      menu_tree_remove_menu_file_monitors (tree);
-
       if (!canonicalize_basename_with_config_dir (tree,
 						  tree->basename,
 						  g_get_user_config_dir ()))
@@ -439,30 +428,24 @@ menu_tree_canonicalize_path (MenuTree *tree)
   else /* if (tree->type == MENU_TREE_ABSOLUTE) */
     {
       tree->canonical_path =
-        menu_canonicalize_file_name (tree->absolute_path, FALSE);
+        menu_canonicalize_file_name (tree->absolute_path);
       if (tree->canonical_path != NULL)
         {
           menu_verbose ("Successfully looked up menu_file for \"%s\": %s\n",
                         tree->absolute_path, tree->canonical_path);
 
-	  /*
-	   * Replace the cache entry with the canonicalized version
-	   */
-          menu_tree_remove_from_cache (tree);
-
-          menu_tree_remove_menu_file_monitors (tree);
           menu_tree_add_menu_file_monitor (tree,
                                            tree->canonical_path,
-					   MENU_FILE_MONITOR_FILE);
-
+                                           MENU_FILE_MONITOR_FILE);
           tree->canonical = TRUE;
-
-          menu_tree_add_to_cache (tree);
         }
       else
         {
           menu_verbose ("Failed to look up menu_file for \"%s\"\n",
                         tree->absolute_path);
+          menu_tree_add_menu_file_monitor (tree,
+                                           tree->absolute_path,
+                                           MENU_FILE_MONITOR_NONEXISTENT_FILE);
         }
     }
 
@@ -504,8 +487,7 @@ menu_tree_lookup (const char *menu_file)
 
 static MenuTree *
 menu_tree_new (MenuTreeType  type,
-               const char   *menu_file,
-               gboolean      canonical)
+               const char   *menu_file)
 {
   MenuTree *tree;
 
@@ -516,27 +498,12 @@ menu_tree_new (MenuTreeType  type,
 
   if (tree->type == MENU_TREE_BASENAME)
     {
-      g_assert (canonical == FALSE);
       tree->basename = g_strdup (menu_file);
     }
   else
     {
-      tree->canonical     = canonical != FALSE;
       tree->absolute_path = g_strdup (menu_file);
-
-      if (tree->canonical)
-	{
-	  tree->canonical_path = g_strdup (menu_file);
-	  menu_tree_add_menu_file_monitor (tree,
-					   tree->canonical_path,
-					   MENU_FILE_MONITOR_FILE);
-	}
-      else
-	{
-	  menu_tree_add_menu_file_monitor (tree,
-					   tree->absolute_path,
-					   MENU_FILE_MONITOR_NONEXISTENT_FILE);
-	}
+      menu_tree_canonicalize_path (tree);
     }
 
   menu_tree_add_to_cache (tree);
@@ -576,8 +543,7 @@ menu_tree_unref (MenuTree *tree)
     g_free (tree->absolute_path);
   tree->absolute_path = NULL;
 
-  g_slist_foreach (tree->monitors, (GFunc) g_free, NULL);
-  g_slist_free (tree->monitors);
+  g_slist_free_full (tree->monitors, g_free);
   tree->monitors = NULL;
 
   g_free (tree);
@@ -736,18 +702,43 @@ menu_tree_remove_monitor (MenuTree            *tree,
 static void
 menu_tree_invoke_monitors (MenuTree *tree)
 {
+  GSList *monitors;
   GSList *tmp;
 
-  tmp = tree->monitors;
-  while (tmp != NULL)
+  /* A callback may remove any of the monitors. */
+  monitors = g_slist_copy (tree->monitors);
+
+  for (tmp = monitors; tmp != NULL; tmp = tmp->next)
     {
       MenuTreeMonitor *monitor = tmp->data;
-      GSList          *next    = tmp->next;
 
-      monitor->callback (tree, monitor->user_data);
-
-      tmp = next;
+      if (g_slist_find (tree->monitors, monitor) != NULL)
+        monitor->callback (tree, monitor->user_data);
     }
+
+  g_slist_free (monitors);
+}
+
+static gboolean
+handle_changed_idle (gpointer data)
+{
+  MenuTree *tree = data;
+
+  tree->changed_idle = 0;
+  menu_tree_invoke_monitors (tree);
+  menu_tree_unref (tree);
+
+  return FALSE;
+}
+
+/* A single change is often seen in several menus and files. The callbacks
+ * run once for all of them, when no list of monitors is in use.
+ */
+static void
+menu_tree_queue_changed (MenuTree *tree)
+{
+  if (tree->changed_idle == 0 && tree->monitors != NULL)
+    tree->changed_idle = g_idle_add (handle_changed_idle, menu_tree_ref (tree));
 }
 
 GSList *
@@ -965,16 +956,12 @@ menu_tree_directory_unref (MenuTreeDirectory *directory)
 
   if (--directory->refcount == 0)
     {
-      g_slist_foreach (directory->subdirs,
-                       (GFunc) menu_tree_directory_unref_and_unset_parent,
-                       NULL);
-      g_slist_free (directory->subdirs);
+      g_slist_free_full (directory->subdirs,
+                         (GDestroyNotify) menu_tree_directory_unref_and_unset_parent);
       directory->subdirs = NULL;
 
-      g_slist_foreach (directory->entries,
-                       (GFunc) menu_tree_entry_unref_and_unset_parent,
-                       NULL);
-      g_slist_free (directory->entries);
+      g_slist_free_full (directory->entries,
+                         (GDestroyNotify) menu_tree_entry_unref_and_unset_parent);
       directory->entries = NULL;
 
       if (directory->directory_entry)
@@ -1083,8 +1070,13 @@ static int
 menu_tree_entry_compare (MenuTreeEntry *a,
                          MenuTreeEntry *b)
 {
-  return g_utf8_collate (desktop_entry_get_name (a->desktop_entry),
-                         desktop_entry_get_name (b->desktop_entry));
+  int order;
+
+  order = g_utf8_collate (desktop_entry_get_name (a->desktop_entry),
+                          desktop_entry_get_name (b->desktop_entry));
+
+  /* Entries with the same name keep their places when the menu changes. */
+  return order != 0 ? order : strcmp (a->desktop_file_id, b->desktop_file_id);
 }
 
 static MenuLayoutNode *
@@ -1151,41 +1143,29 @@ merge_resolved_children (MenuTree       *tree,
 static gboolean
 load_merge_file (MenuTree       *tree,
                  const char     *filename,
-                 gboolean        is_canonical,
 		 gboolean        add_monitor,
                  MenuLayoutNode *where)
 {
   MenuLayoutNode *to_merge;
-  const char     *canonical;
-  char           *freeme = NULL;
+  char           *canonical;
+  gboolean        loaded;
 
-  if (!is_canonical)
+  canonical = menu_canonicalize_file_name (filename);
+  if (canonical == NULL)
     {
-      canonical = freeme = menu_canonicalize_file_name (filename, FALSE);
-      if (canonical == NULL)
-        {
-	  if (add_monitor)
-	    menu_tree_add_menu_file_monitor (tree,
-					     filename,
-					     MENU_FILE_MONITOR_NONEXISTENT_FILE);
-
-          menu_verbose ("Failed to canonicalize merge file path \"%s\": %s\n",
-                        filename, g_strerror (errno));
-          return FALSE;
-        }
-    }
-  else
-    {
-      canonical = filename;
+      if (add_monitor)
+	menu_tree_add_menu_file_monitor (tree,
+					 filename,
+					 MENU_FILE_MONITOR_NONEXISTENT_FILE);
+      menu_verbose ("Merge file \"%s\" doesn't exist\n", filename);
+      return FALSE;
     }
 
-  menu_verbose ("Merging file \"%s\"\n", canonical);
-
-  to_merge = menu_layout_load (canonical, NULL);
-  if (to_merge == NULL)
+  if (g_slist_find_custom (tree->loading, canonical, (GCompareFunc) strcmp) != NULL)
     {
-      menu_verbose ("No menu for file \"%s\" found when merging\n",
-                    canonical);
+      g_warning ("[!] Not merging \"%s\", because it is being merged already. The menu files merge each other in a loop.",
+                 canonical);
+      g_free (canonical);
       return FALSE;
     }
 
@@ -1194,14 +1174,28 @@ load_merge_file (MenuTree       *tree,
 				     canonical,
 				     MENU_FILE_MONITOR_FILE);
 
-  merge_resolved_children (tree, where, to_merge);
+  menu_verbose ("Merging file \"%s\"\n", canonical);
 
-  menu_layout_node_unref (to_merge);
+  loaded = FALSE;
+  to_merge = menu_layout_load (canonical, NULL);
+  if (to_merge == NULL)
+    {
+      menu_verbose ("No menu for file \"%s\" found when merging\n",
+                    canonical);
+    }
+  else
+    {
+      tree->loading = g_slist_prepend (tree->loading, canonical);
+      merge_resolved_children (tree, where, to_merge);
+      tree->loading = g_slist_delete_link (tree->loading, tree->loading);
 
-  if (freeme)
-    g_free (freeme);
+      menu_layout_node_unref (to_merge);
+      loaded = TRUE;
+    }
 
-  return TRUE;
+  g_free (canonical);
+
+  return loaded;
 }
 
 static gboolean
@@ -1217,7 +1211,7 @@ load_merge_file_with_config_dir (MenuTree       *tree,
 
   merge_file = g_build_filename (config_dir, "menus", menu_file, NULL);
 
-  if (load_merge_file (tree, merge_file, FALSE, TRUE, where))
+  if (load_merge_file (tree, merge_file, TRUE, where))
     loaded = TRUE;
 
   g_free (merge_file);
@@ -1240,7 +1234,7 @@ compare_basedir_to_config_dir (const char *canonical_basedir,
 
   retval = FALSE;
 
-  canonical_menus_dir = menu_canonicalize_file_name (dirname, FALSE);
+  canonical_menus_dir = menu_canonicalize_file_name (dirname);
   if (canonical_menus_dir != NULL &&
       strcmp (canonical_basedir, canonical_menus_dir) == 0)
     {
@@ -1271,7 +1265,7 @@ load_parent_merge_file (MenuTree       *tree,
   basedir   = menu_layout_node_root_get_basedir (root);
   menu_name = menu_layout_node_root_get_name (root);
 
-  canonical_basedir = menu_canonicalize_file_name (basedir, FALSE);
+  canonical_basedir = menu_canonicalize_file_name (basedir);
   if (canonical_basedir == NULL)
     {
       menu_verbose ("Menu basedir '%s' no longer exists, not merging parent\n",
@@ -1342,7 +1336,7 @@ load_merge_dir (MenuTree       *tree,
 
           full_path = g_build_filename (dirname, menu_file, NULL);
 
-          load_merge_file (tree, full_path, TRUE, FALSE, where);
+          load_merge_file (tree, full_path, FALSE, where);
 
           g_free (full_path);
         }
@@ -1375,7 +1369,10 @@ resolve_merge_file (MenuTree         *tree,
   if (menu_layout_node_merge_file_get_type (layout) == MENU_MERGE_FILE_TYPE_PARENT)
     {
       if (load_parent_merge_file (tree, layout))
-        return;
+        {
+          menu_layout_node_unlink (layout);
+          return;
+        }
     }
 
   filename = menu_layout_node_get_content_as_path (layout);
@@ -1385,7 +1382,7 @@ resolve_merge_file (MenuTree         *tree,
     }
   else
     {
-      load_merge_file (tree, filename, FALSE, TRUE, layout);
+      load_merge_file (tree, filename, TRUE, layout);
 
       g_free (filename);
     }
@@ -1683,14 +1680,14 @@ add_menu_for_legacy_dir (MenuLayoutNode *parent,
         }
 
       g_string_free (subdir_path, TRUE);
+      g_string_free (subdir_relative, TRUE);
 
       menu_layout_node_unref (menu);
     }
 
   desktop_entry_set_unref (desktop_entries);
 
-  g_slist_foreach (subdirs, (GFunc) g_free, NULL);
-  g_slist_free (subdirs);
+  g_slist_free_full (subdirs, g_free);
 
   return menu_added;
 }
@@ -1701,14 +1698,16 @@ resolve_legacy_dir (MenuTree       *tree,
 {
   MenuLayoutNode *to_merge;
   MenuLayoutNode *menu;
+  char           *path;
 
   to_merge = menu_layout_node_new (MENU_LAYOUT_NODE_ROOT);
+  path = menu_layout_node_get_content_as_path (legacy);
 
   menu = menu_layout_node_get_parent (legacy);
   g_assert (menu_layout_node_get_type (menu) == MENU_LAYOUT_NODE_MENU);
 
   if (add_menu_for_legacy_dir (to_merge,
-                               menu_layout_node_get_content (legacy),
+                               path,
 			       NULL,
                                menu_layout_node_legacy_dir_get_prefix (legacy),
                                menu_layout_node_menu_get_name (menu)))
@@ -1716,6 +1715,7 @@ resolve_legacy_dir (MenuTree       *tree,
       merge_resolved_children (tree, legacy, to_merge);
     }
 
+  g_free (path);
   menu_layout_node_unref (to_merge);
 }
 
@@ -1773,12 +1773,6 @@ resolve_kde_legacy_dirs (MenuTree       *tree,
   menu_layout_node_unlink (layout);
 }
 
-/* FIXME
- * if someone does <MergeFile>A.menu</MergeFile> inside
- * A.menu, or a more elaborate loop involving multiple
- * files, we'll just get really hosed and eat all the RAM
- * we can find
- */
 static void
 menu_tree_resolve_files (MenuTree       *tree,
                          MenuLayoutNode *layout)
@@ -1865,14 +1859,10 @@ move_children (MenuLayoutNode *from,
       else if (insert_before)
         {
           menu_layout_node_insert_before (insert_before, from_child);
-          g_assert (menu_layout_node_get_next (from_child) == insert_before);
-          insert_before = from_child;
         }
       else
         {
-          menu_layout_node_prepend_child (to, from_child);
-          g_assert (menu_layout_node_get_children (to) == from_child);
-          insert_before = from_child;
+          menu_layout_node_append_child (to, from_child);
         }
 
       menu_layout_node_unref (from_child);
@@ -2224,6 +2214,16 @@ find_submenu (MenuLayoutNode *layout,
     }
 }
 
+static gboolean
+is_same_or_inside (MenuLayoutNode *node,
+                   MenuLayoutNode *menu)
+{
+  while (node != NULL && node != menu)
+    node = menu_layout_node_get_parent (node);
+
+  return node != NULL;
+}
+
 /* To call this you first have to strip duplicate children once,
  * otherwise when you move a menu Foo to Bar then you may only
  * move one of Foo, not all the merged Foo.
@@ -2236,7 +2236,6 @@ menu_tree_execute_moves (MenuTree       *tree,
   MenuLayoutNode *child;
   gboolean        need_remove_dups;
   GSList         *move_nodes;
-  GSList         *prev;
   GSList         *tmp;
 
   need_remove_dups = FALSE;
@@ -2266,7 +2265,9 @@ menu_tree_execute_moves (MenuTree       *tree,
       child = menu_layout_node_get_next (child);
     }
 
-  prev = NULL;
+  /* They run in the order of the file. */
+  move_nodes = g_slist_reverse (move_nodes);
+
   tmp = move_nodes;
   while (tmp != NULL)
     {
@@ -2288,20 +2289,26 @@ menu_tree_execute_moves (MenuTree       *tree,
         {
           MenuLayoutNode *new_node;
 
-          /* here we can create duplicates anywhere below the
-           * node
-           */
-          need_remove_dups = TRUE;
-
           /* look up new node creating it and its parents if
            * required
            */
           new_node = find_submenu (layout, new, TRUE);
-          g_assert (new_node != NULL);
 
-          move_children (old_node, new_node);
+          if (new_node == NULL || is_same_or_inside (new_node, old_node))
+            {
+              menu_verbose ("Can't move \"%s\" to \"%s\"\n", old, new);
+            }
+          else
+            {
+              /* here we can create duplicates anywhere below the
+               * node
+               */
+              need_remove_dups = TRUE;
 
-          menu_layout_node_unlink (old_node);
+              move_children (old_node, new_node);
+
+              menu_layout_node_unlink (old_node);
+            }
         }
 
       menu_layout_node_unlink (move_node);
@@ -2316,7 +2323,7 @@ menu_tree_execute_moves (MenuTree       *tree,
    * and over.
    */
   if (need_remove_dups_p)
-    *need_remove_dups_p = need_remove_dups;
+    *need_remove_dups_p |= need_remove_dups;
   else if (need_remove_dups)
     menu_tree_strip_duplicate_children (tree, layout);
 }
@@ -2345,7 +2352,10 @@ menu_tree_load_layout (MenuTree *tree)
       return;
     }
 
+  tree->loading = g_slist_prepend (NULL, tree->canonical_path);
   menu_tree_resolve_files (tree, tree->layout);
+  g_clear_slist (&tree->loading, NULL);
+
   menu_tree_strip_duplicate_children (tree, tree->layout);
   menu_tree_execute_moves (tree, tree->layout, NULL);
 }
@@ -2895,7 +2905,7 @@ handle_entries_changed (MenuLayoutNode *layout,
   if (tree->layout == layout)
     {
       menu_tree_force_rebuild (tree);
-      menu_tree_invoke_monitors (tree);
+      menu_tree_queue_changed (tree);
     }
 }
 

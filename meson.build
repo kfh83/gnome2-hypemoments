@@ -28,6 +28,7 @@ foreach component : [
 	'gnome-desktop',
 	'libwnck',
 	'gnome-backgrounds',
+	'gnome-menus',
 ]
 	subproject(component)
 endforeach

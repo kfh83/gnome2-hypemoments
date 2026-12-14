@@ -64,8 +64,6 @@ void entry_directory_list_remove_monitors (EntryDirectoryList        *list,
                                            EntryDirectoryChangedFunc  callback,
                                            gpointer                   user_data);
 
-DesktopEntry* entry_directory_list_get_desktop   (EntryDirectoryList *list,
-                                                  const char         *file_id);
 DesktopEntry* entry_directory_list_get_directory (EntryDirectoryList *list,
                                                   const char         *relative_path);
 

@@ -28,7 +28,7 @@ static gboolean monitor = FALSE;
 
 static GOptionEntry options[] = {
   { "monitor", 'm', 0, G_OPTION_ARG_NONE, &monitor, "Monitor for menu changes", NULL },
-  { NULL }
+  G_OPTION_ENTRY_NULL
 };
 
 static void
@@ -120,7 +120,8 @@ print_directory (MenuTreeDirectory *directory)
 }
 
 static void
-handle_tree_changed (MenuTree *tree)
+handle_tree_changed (MenuTree *tree,
+                     gpointer  user_data)
 {
   MenuTreeDirectory *root;
 
@@ -143,12 +144,22 @@ main (int argc, char **argv)
   GOptionContext    *options_context;
   MenuTree          *tree;
   MenuTreeDirectory *root;
-
-  gnome_vfs_init ();
+  GError            *error = NULL;
 
   options_context = g_option_context_new ("- test GNOME's implementation of the Desktop Menu Specification");
   g_option_context_add_main_entries (options_context, options, GETTEXT_PACKAGE);
-  g_option_context_parse (options_context, &argc, &argv, NULL);
+  if (!g_option_context_parse (options_context, &argc, &argv, &error))
+    {
+      g_printerr ("%s\n", error->message);
+      g_error_free (error);
+      g_option_context_free (options_context);
+      return 1;
+    }
+  g_option_context_free (options_context);
+
+  /* gnome-vfs prints the reason. */
+  if (!gnome_vfs_init ())
+    return 1;
 
   tree = menu_tree_lookup ("applications.menu");
   if (tree == NULL)
@@ -174,7 +185,7 @@ main (int argc, char **argv)
       GMainLoop *main_loop;
 
       menu_tree_add_monitor (tree,
-			     (MenuTreeChangedFunc) handle_tree_changed,
+			     handle_tree_changed,
 			     NULL);
 
       main_loop = g_main_loop_new (NULL, FALSE);
@@ -182,7 +193,7 @@ main (int argc, char **argv)
       g_main_loop_unref (main_loop);
 
       menu_tree_remove_monitor (tree,
-				(MenuTreeChangedFunc) handle_tree_changed,
+				handle_tree_changed,
 				NULL);
 
     }

@@ -28,6 +28,11 @@
 
 G_BEGIN_DECLS
 
+/* Returns the absolute path without "." and "..", or NULL if there is no such
+ * file. Symbolic links stay as they are.
+ */
+char *menu_canonicalize_file_name (const char *name);
+
 #ifdef G_ENABLE_DEBUG
 
 void menu_verbose (const char *format, ...) G_GNUC_PRINTF (1, 2);

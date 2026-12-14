@@ -1,6 +1,6 @@
 [Desktop Entry]
-_Name=Programming
-_Comment=Tools for software development
+Name=Programming
+Comment=Tools for software development
 Icon=gnome-devel
 Type=Directory
 Encoding=UTF-8
