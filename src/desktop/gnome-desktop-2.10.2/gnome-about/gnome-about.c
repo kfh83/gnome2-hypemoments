@@ -28,14 +28,10 @@
 
 #include <config.h>
 
-
+#include <glib/gi18n.h>
 #include <libgnome/libgnome.h>
 #include <libgnomeui/libgnomeui.h>
 #include <libgnomecanvas/libgnomecanvas.h>
-
-/* for parsing gnome-version.xml */
-#include <libxml/tree.h>
-#include <libxml/parser.h>
 
 /* for readdir */
 #include <sys/types.h>
@@ -46,6 +42,7 @@
 #include <time.h>
 
 #include "contributors.h"
+#include "version-info.h"
 
 /* pick some good defaults */
 static gdouble canvas_width = 550.0;
@@ -55,8 +52,8 @@ static gdouble canvas_height = 350.0;
 static char             **introduction_messages = NULL;
 static GnomeCanvasItem   *subheader = NULL;
 static gdouble            version_info_height = 0.0;
-static gint               contrib_i = 0;
-static gint              *contrib_order;
+static guint              contrib_i = 0;
+static guint             *contrib_order;
 
 /* funky animations */
 typedef struct {
@@ -65,6 +62,13 @@ typedef struct {
 } AnimationData;
 
 /* contributors */
+static char *
+contributor_markup (void)
+{
+	return g_markup_printf_escaped ("<b>%s</b>",
+					_(contributors[contrib_order[contrib_i]]));
+}
+
 static gboolean   display_contributors (gpointer data);
 
 static gboolean
@@ -138,8 +142,7 @@ canvas_button_press_event (GtkWidget      *widget,
 	if (contrib_i >= G_N_ELEMENTS (contributors))
 		contrib_i = 0;
 
-	text = g_strdup_printf ("<b>%s</b>", 
-				contributors[contrib_order[contrib_i]]);
+	text = contributor_markup ();
 	contrib_i++;
 
 	gnome_canvas_item_set (GNOME_CANVAS_ITEM (user_data),
@@ -157,7 +160,6 @@ display_contributors (gpointer data)
 	AnimationData *ani_data;
 
 	static GnomeCanvasItem *contributor = NULL;
-	static GnomeCanvasItem *contributor_rect = NULL;
 	static GnomeCanvasItem *contributor_text = NULL;
 
 	if (contrib_i >= G_N_ELEMENTS (contributors))
@@ -171,14 +173,13 @@ display_contributors (gpointer data)
 					       gnome_canvas_group_get_type (),
 					       NULL);
 
-		contributor_rect =
-			gnome_canvas_item_new (GNOME_CANVAS_GROUP (contributor),
-					       gnome_canvas_rect_get_type (),
-					       "fill_color", "White",
-					       NULL);
+		/* the white rectangle behind the name */
+		gnome_canvas_item_new (GNOME_CANVAS_GROUP (contributor),
+				       gnome_canvas_rect_get_type (),
+				       "fill_color", "White",
+				       NULL);
 
-		text = g_strdup_printf ("<b>%s</b>", 
-					contributors[contrib_order[contrib_i]]);
+		text = contributor_markup ();
 		contributor_text =
 			gnome_canvas_item_new (GNOME_CANVAS_GROUP (contributor),
 					       gnome_canvas_text_get_type (),
@@ -198,8 +199,7 @@ display_contributors (gpointer data)
 	} else {
 		gchar *text;
 
-		text = g_strdup_printf ("<b>%s</b>", 
-					contributors[contrib_order[contrib_i]]);
+		text = contributor_markup ();
 		gnome_canvas_item_set (contributor_text,
 				       "markup", text,
 				       "fill_color_rgba", 0xffffffff,
@@ -295,7 +295,6 @@ display_introduction_message (gpointer data)
 	AnimationData *ani_data;
 
 	static GnomeCanvasItem *intro = NULL;
-	static GnomeCanvasItem *intro_rect = NULL;
 	static GnomeCanvasItem *intro_text = NULL;
 	static gint intro_i = 0;
 
@@ -320,15 +319,15 @@ display_introduction_message (gpointer data)
 					       gnome_canvas_group_get_type (),
 					       NULL);
 
-		intro_rect =
-			gnome_canvas_item_new (GNOME_CANVAS_GROUP (intro),
-					       gnome_canvas_rect_get_type (),
-					       "fill_color", "White",
-					       "x1", -4.0,
-					       "y1", -4.0,
-					       "x2", 304.0,
-					       "y2", 84.0,
-					       NULL);
+		/* the white rectangle behind the text */
+		gnome_canvas_item_new (GNOME_CANVAS_GROUP (intro),
+				       gnome_canvas_rect_get_type (),
+				       "fill_color", "White",
+				       "x1", -4.0,
+				       "y1", -4.0,
+				       "x2", 304.0,
+				       "y2", 84.0,
+				       NULL);
 
 		intro_text =
 			gnome_canvas_item_new (GNOME_CANVAS_GROUP (intro),
@@ -392,7 +391,7 @@ show_error_dialog (const gchar *message)
 					 GTK_DIALOG_DESTROY_WITH_PARENT,
 					 GTK_MESSAGE_ERROR,
 					 GTK_BUTTONS_CLOSE,
-					 message);
+					 "%s", message);
 
 	gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
 	gtk_widget_show (dialog);
@@ -445,6 +444,13 @@ load_random_header (void)
 	}
 
 	closedir (dir);
+
+	if (!files) {
+		show_error_dialog (_("Could not locate the directory with header images."));
+		g_free (directory);
+
+		return NULL;
+	}
 
 	selected = g_random_int_range (0, g_list_length (files));
 
@@ -601,7 +607,7 @@ href_item_new (GnomeCanvasGroup *group,
 	return item;
 }
 
-static GnomeCanvasItem *
+static void
 create_dot (GnomeCanvasGroup *group,
 	    gdouble          *current_x,
 	    gdouble          *current_y,
@@ -622,179 +628,42 @@ create_dot (GnomeCanvasGroup *group,
 
 	g_object_get (item, "text_width", &tmp, NULL);
 	*current_x += tmp + 5.0;
-
-	return item;
 }
 
 /* the canvas */
-static char *
-strip_newlines (const char *str)
-{
-	char **strv;
-	char *tmp;
 
-	if (!str)
-		return NULL;
-
-	strv = g_strsplit (str, "\n", -1);
-	tmp = g_strjoinv (" ", strv);
-	g_strfreev (strv);
-	tmp = g_strchug (tmp);
-
-	return tmp;
-}
-
-/* FIXME: This could possibly be done more smoothly. The locale matching stuff
- * needs to be abstracted out, since it must be useful in a number of places. */
-
-/* The language selection stuff here is not blindingly efficient, but it is
- * only done once for a small number of paragraphs, so I (Malcolm) think we can
- * just pay the penalty rather than going for something more complex.
- *
- * The problem we are solving here is, for each paragraph, find the translated
- * version that matches the highest preference possible from amongst the user's
- * LC_MESSAGES settings. Note that the translated paragraphs may not appear in
- * the same order as the LC_MESSAGE preferences, so a certain amount of messing
- * around is required (in particular, we cannot quit after finding the first
- * match).
- */
-
-/* FIXME: this code is atrocious */
-
+/* A line of version information, below the ones before it */
 static void
-get_description_messages (xmlNodePtr node)
+add_version_line (GnomeCanvasGroup *group, const char *name, const char *value, gdouble *height)
 {
-	xmlNodePtr paras;
-	GSList *list = NULL, *l;
-	const GList *langs = NULL;
-	gint i;
-	gboolean started = FALSE;
-	char *best_value = NULL;
+	GnomeCanvasItem *item;
+	gdouble text_height;
+	gchar *text;
 
-	langs = gnome_i18n_get_language_list ("LC_MESSAGES");
-	paras = node->children;
+	if (!value)
+		return;
 
-	while (paras) {
-		while (paras) {
-			char *value = (char *)xmlNodeGetContent (paras);
-			char *tmp;
-			xmlChar *cur, *best = NULL;
-			const GList *t;
+	text = g_markup_printf_escaped ("<b>%s: </b>%s", name, value);
+	item = gnome_canvas_item_new (group,
+				      gnome_canvas_text_get_type (),
+				      "markup", text,
+				      "anchor", GTK_ANCHOR_NW,
+				      "x", 0.0,
+				      "y", *height,
+				      NULL);
+	g_free (text);
 
-			if (paras->type == XML_ELEMENT_NODE &&
-					xmlStrEqual (paras->name, "p") &&
-					value && value[0]) {
-				cur = xmlNodeGetLang (paras);
-
-				tmp = strip_newlines (value);
-
-				if (!started) {
-					started = TRUE;
-					if (!cur) {
-						best = xmlCharStrdup ("C");
-					}
-					else {
-						best = xmlStrdup (cur);
-					}
-					best_value = g_strdup (tmp);
-				}
-				else {
-					if (!cur || xmlStrEqual (cur, "C")) {
-						break;
-					}
-					/* See if the current lanaguage occurs
-					 * earlier than the previous best. */
-					for (t = langs; t; t = t->next) {
-						if (xmlStrEqual (t->data,
-								best)) {
-							break;
-						}
-						else if (xmlStrEqual (t->data,
-									cur)) {
-							xmlFree (best);
-							best = xmlStrdup (cur);
-							g_free (best_value);
-							best_value = g_strdup (tmp);
-							/* If this is the first
-							 * language on the
-							 * list of choices,
-							 * stop. We are not
-							 * going to go any
-							 * better. */
-							if (t == langs) {
-								break;
-							}
-						}
-					}
-				}
-				g_free (tmp);
-				xmlFree (cur);
-				xmlFree (best);
-			}
-
-			paras = paras->next;
-			xmlFree (value);
-		}
-		list = g_slist_prepend (list, best_value);
-		started = FALSE;
-	}
-
-	list = g_slist_reverse (list);
-
-	introduction_messages = g_new (char *, g_slist_length (list) + 1);
-
-	for (i = 0, l = list; l; l = l->next, i++)
-		introduction_messages[i] = l->data;
-
-	introduction_messages[i] = NULL;
-
-	g_slist_free (list);
-}
-
-static char*
-create_date_string (const char *value)
-{
-	char  *result;
-	GDate *date;
-	int    day;
-	int    month;
-	int    year;
-
-	/* YYYY-MM-DD */
-	if (sscanf (value, "%d-%d-%d", &year, &month, &day) < 3)
-		return NULL;
-
-	date = g_date_new ();
-
-	g_date_set_dmy (date, day, month, year);
-
-	result = g_new0 (char, 24);
-	g_date_strftime (result, 24, "%x", date);
-
-	g_date_free (date);
-
-	return result;
+	g_object_get (item, "text_height", &text_height, NULL);
+	*height += text_height + 4.0;
 }
 
 static void
 display_version_info (GnomeCanvasGroup *group)
 {
-	xmlDocPtr about;
-	xmlNodePtr node;
-	xmlNodePtr bits;
-
-	gchar *file;
-
-	char *platform = NULL;
-	char *minor = NULL;
-	char *micro = NULL;
-	char *version_string = NULL;
-	char *distributor_string = NULL;
-	char *build_date_string = NULL;
-	char *text = NULL;
-
+	VersionInfo *version;
 	GnomeCanvasItem *info;
 	gdouble height = 0.0;
+	gchar *file;
 
 	file = gnome_program_locate_file (NULL,
 					  GNOME_FILE_DOMAIN_DATADIR,
@@ -802,129 +671,25 @@ display_version_info (GnomeCanvasGroup *group)
 					  TRUE, NULL);
 	if (!file) {
 		show_error_dialog (_("Could not locate the file with GNOME version information."));
+		return;
 	}
 
-	about = xmlParseFile (file);
+	version = version_info_load (file);
 	g_free (file);
-
-	if (!about)
+	if (!version)
 		return;
-
-	node = about->children;
-
-	if (g_ascii_strcasecmp (node->name, "gnome-version")) {
-		xmlFreeDoc (about);
-		return;
-	}
-
-	bits = node->children;
-
-	while (bits) {
-		char *name = (char *)bits->name;
-		char *value;
-
-		if (!g_ascii_strcasecmp (name, "description"))
-			get_description_messages (bits);
-
-		value = (char *)xmlNodeGetContent (bits);
-
-		if (!g_ascii_strcasecmp (name, "platform")
-		    && value && value[0])
-			platform = g_strdup (value);
-		if (!g_ascii_strcasecmp (name, "minor") && value && value[0])
-			minor = g_strdup (value);
-		if (!g_ascii_strcasecmp (name, "micro") && value && value[0])
-			micro = g_strdup (value);
-		if (!g_ascii_strcasecmp (name, "distributor") && value && value[0])
-			distributor_string = g_strdup (value);
-		if (!g_ascii_strcasecmp (name, "date") && value && value[0])
-			build_date_string = create_date_string (value);
-
-		bits = bits->next;
-		xmlFree (value);
-	}
-
-	xmlFreeDoc (about);
-
-	if (!minor)
-		version_string = g_strconcat (platform, NULL);
-
-	if (!version_string && !micro)
-		version_string = g_strconcat (platform, ".", minor, NULL);
-
-	if (!version_string)
-		version_string = g_strconcat (platform, ".", minor, ".",
-					      micro, NULL);
-
-	g_free (platform);
-	g_free (minor);
-	g_free (micro);
 
 	info = gnome_canvas_item_new (group,
 				      gnome_canvas_group_get_type (),
 				      "x", 10.0,
 				      NULL);
+	add_version_line (GNOME_CANVAS_GROUP (info), _("Version"), version->version, &height);
+	add_version_line (GNOME_CANVAS_GROUP (info), _("Distributor"), version->distributor, &height);
+	add_version_line (GNOME_CANVAS_GROUP (info), _("Build Date"), version->date, &height);
 
-	if (version_string && version_string[0]) {
-		gdouble tmp;
-		GnomeCanvasItem *item;
-
-		text = g_strdup_printf ("<b>%s: </b>%s",
-					_("Version"), version_string);
-		item = gnome_canvas_item_new (GNOME_CANVAS_GROUP (info),
-					      gnome_canvas_text_get_type (),
-					      "markup", text,
-					      "anchor", GTK_ANCHOR_NW,
-					      "x", 0.0,
-					      "y", height,
-					      NULL);
-		g_free (text);
-
-		g_object_get (item, "text_height", &tmp, NULL);
-		height += tmp + 4.0;
-	}
-
-	if (distributor_string && distributor_string[0]) {
-		gdouble tmp;
-		GnomeCanvasItem *item;
-
-		text = g_strdup_printf ("<b>%s: </b>%s",
-					_("Distributor"), distributor_string);
-		item = gnome_canvas_item_new (GNOME_CANVAS_GROUP (info),
-					      gnome_canvas_text_get_type (),
-					      "markup", text,
-					      "anchor", GTK_ANCHOR_NW,
-					      "x", 0.0,
-					      "y", height,
-					      NULL);
-		g_free (text);
-
-		g_object_get (item, "text_height", &tmp, NULL);
-		height += tmp + 4.0;
-	}
-
-	if (build_date_string && build_date_string[0]) {
-		gdouble tmp;
-		GnomeCanvasItem *item;
-
-		text = g_strdup_printf ("<b>%s: </b>%s",
-					_("Build Date"), build_date_string);
-		item = gnome_canvas_item_new (GNOME_CANVAS_GROUP (info),
-					      gnome_canvas_text_get_type (),
-					      "markup", text,
-					      "anchor", GTK_ANCHOR_NW,
-					      "x", 0.0,
-					      "y", height,
-					      NULL);
-		g_free (text);
-
-		g_object_get (item, "text_height", &tmp, NULL);
-		height += tmp + 4.0;
-	}
-
-	g_free (version_string);
-	g_free (distributor_string);
-	g_free (build_date_string);
+	introduction_messages = version->description;
+	version->description = NULL;
+	version_info_free (version);
 
 	gnome_canvas_item_set (info, "y", canvas_height - height, NULL);
 	version_info_height = height;
@@ -999,7 +764,7 @@ create_canvas (void)
 	dot_delta = tmp / 4.5;
 
 	/* draw a dot */
-	item = create_dot (root, &current_x, &current_y, dot_delta);
+	create_dot (root, &current_x, &current_y, dot_delta);
 
 	/* and more items on a likewise way.
 	 */
@@ -1007,7 +772,7 @@ create_canvas (void)
 			      _("News"),
 			      "http://news.gnome.org",
 			      &current_x, &current_y);
-	item = create_dot (root, &current_x, &current_y, dot_delta);
+	create_dot (root, &current_x, &current_y, dot_delta);
 
 	/*
 	 * FIXME: this used to be 'users' and it would be great to make it
@@ -1017,19 +782,19 @@ create_canvas (void)
 			      _("Software"),
 			      "http://www.gnome.org/softwaremap",
 			      &current_x, &current_y);
-	item = create_dot (root, &current_x, &current_y, dot_delta);
+	create_dot (root, &current_x, &current_y, dot_delta);
 
 	href = href_item_new (root,
 			      _("Developers"),
 			      "http://developer.gnome.org/",
 			      &current_x, &current_y);
-	item = create_dot (root, &current_x, &current_y, dot_delta);
+	create_dot (root, &current_x, &current_y, dot_delta);
 
 	href = href_item_new (root,
 			      _("Friends of GNOME"),
 			      "http://www.gnome.org/friends/",
 			      &current_x, &current_y);
-	item = create_dot (root, &current_x, &current_y, dot_delta);
+	create_dot (root, &current_x, &current_y, dot_delta);
 
 	href = href_item_new (root,
 			      _("Contact"),
@@ -1174,17 +939,17 @@ create_about_dialog (void)
 static void
 generate_randomness (void)
 {
-	gint i;
-	gint random_number;
-	gint tmp;
-	gint num_contributors;
+	guint i;
+	guint random_number;
+	guint tmp;
+	guint num_contributors;
 	GRand *generator;
 
 	generator = g_rand_new ();
 
 	num_contributors = G_N_ELEMENTS (contributors);
 
-	contrib_order = g_malloc (num_contributors * sizeof (gint));
+	contrib_order = g_new (guint, num_contributors);
 
 	for (i = 0; i < num_contributors; i++) {
 		contrib_order[i]=i;
@@ -1220,7 +985,7 @@ main (int argc, char **argv)
 
 	dialog = create_about_dialog ();
 	if (!dialog)
-		return -1;
+		return 1;
 
 	generate_randomness ();
 

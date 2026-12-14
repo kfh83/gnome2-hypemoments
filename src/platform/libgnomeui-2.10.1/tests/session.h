@@ -10,7 +10,8 @@ start_session (const char *name, int argc, char **argv)
 {
 	g_test_init (&argc, &argv, NULL);
 	return gnome_program_init (name, "1", LIBGNOMEUI_MODULE, argc, argv,
-				   LIBGNOMEUI_PARAM_CRASH_DIALOG, FALSE, NULL);
+				   LIBGNOMEUI_PARAM_CRASH_DIALOG, FALSE,
+				   GNOME_PARAM_APP_DATADIR, "/usr/share", NULL);
 }
 
 static inline void

@@ -27,7 +27,12 @@ with the subject "subscribe".
 Installation
 ============
 
-See the file 'INSTALL'
+[!] Build and install gnome-desktop with Meson. ScrollKeeper has to be on PATH:
+
+	meson setup build --prefix=/opt/gnome-2.10
+	meson install -C build
+
+[!] The option -Ddistributor=NAME sets the distributor that gnome-about shows.
 
 How to report bugs
 ==================

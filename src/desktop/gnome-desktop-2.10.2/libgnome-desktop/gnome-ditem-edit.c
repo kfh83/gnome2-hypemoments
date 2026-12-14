@@ -55,6 +55,10 @@ struct _GnomeDItemEditPrivate {
         GtkWidget *name_entry;
         GtkWidget *generic_name_entry;
         GtkWidget *comment_entry;
+	/* the languages of the texts in these entries, NULL for untranslated */
+	const char *name_locale;
+	const char *generic_name_locale;
+	const char *comment_locale;
         GtkWidget *exec_label;
         GtkWidget *exec_entry;
         GtkWidget *tryexec_label;
@@ -67,6 +71,7 @@ struct _GnomeDItemEditPrivate {
         GtkWidget *terminal_button;  
 
         GtkWidget *icon_entry;
+	gboolean icon_changed; /* TRUE if an icon was picked since the ditem was shown */
 
 	/* the directory of the theme for the icon, see bug #119208 */
 	char *icon_theme_dir;
@@ -103,7 +108,7 @@ enum {
         LAST_SIGNAL
 };
 
-static gint ditem_edit_signals[LAST_SIGNAL] = { 0 };
+static guint ditem_edit_signals[LAST_SIGNAL] = { 0 };
 
 /* The following defines the get_type */
 
@@ -125,9 +130,7 @@ gnome_ditem_edit_class_init (GnomeDItemEditClass *klass)
         gobject_class = (GObjectClass*) klass;
 
         bindtextdomain (GETTEXT_PACKAGE, GNOMELOCALEDIR);
-#    ifdef HAVE_BIND_TEXTDOMAIN_CODESET
         bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
-#    endif
 
         ditem_edit_signals[CHANGED] =
                 g_signal_new ("changed",
@@ -448,42 +451,6 @@ make_easy_page (GnomeDItemEdit *dee)
 	return table;
 }
 
-static GtkTreeIter*
-return_iter_nth_row(GtkTreeView  *tree_view,
-                    GtkTreeModel *tree_model,
-                    GtkTreeIter  *iter,
-                    gint         increment,
-                    gint         row)
-{
-        GtkTreePath *current_path;
-        gboolean row_expanded;
-        gboolean children_present;
-        gboolean next_iter;
-        gboolean parent_iter;
-        gboolean parent_next_iter;
-
-        current_path = gtk_tree_model_get_path (tree_model, iter);
-
-        if (increment == row)
-            return iter;
-
-        row_expanded = gtk_tree_view_row_expanded (tree_view, current_path);
-        gtk_tree_path_free (current_path);
-        children_present = gtk_tree_model_iter_children (tree_model, iter, iter);
-        next_iter = gtk_tree_model_iter_next (tree_model, iter);
-        parent_iter = gtk_tree_model_iter_parent (tree_model, iter, iter);
-        parent_next_iter = gtk_tree_model_iter_next (tree_model, iter);
-
-        if ((row_expanded && children_present) ||
-            (next_iter) ||
-            (parent_iter && parent_next_iter)){
-               return return_iter_nth_row (tree_view, tree_model, iter,
-                      ++increment, row);
-        }
-
-        return NULL;
-}
-
 static void
 translations_select_row (GtkTreeSelection *selection,
 			 GnomeDItemEdit   *dee)
@@ -521,6 +488,20 @@ translations_select_row (GtkTreeSelection *selection,
         g_free (name);
 }
 
+static gboolean
+is_untranslated (const char *locale)
+{
+	return locale == NULL || strcmp (locale, "C") == 0;
+}
+
+/* Puts a translation on the basic page too when that page shows its language */
+static void
+show_if_current (GtkWidget *entry, const char *locale, const char *lang, const char *text)
+{
+	if (strcmp (is_untranslated (locale) ? "C" : locale, lang) == 0)
+		gtk_entry_set_text (GTK_ENTRY (entry), text);
+}
+
 static void
 translations_add (GtkWidget      *button,
 		  GnomeDItemEdit *dee)
@@ -533,7 +514,6 @@ translations_add (GtkWidget      *button,
 	const char   *generic_name;
 	const char   *comment;
 	char         *lang;
-	const char   *locale;
 	gboolean      ret;
 
 	tmp     = gtk_entry_get_text (GTK_ENTRY (dee->_priv->transl_lang_entry));
@@ -550,21 +530,9 @@ translations_add (GtkWidget      *button,
 		return;
 	}
 
-	/*
-	 * If we are editing the current language, change the name and
-	 * comment entries on the easy page as well.
-	 */
-	locale = gnome_desktop_item_get_attr_locale (gnome_ditem_edit_get_ditem (dee),
-						     "Name");
-
-	if ((locale && !strcmp (locale, lang)) || (!locale && !strcmp (lang, "C"))) {
-		gtk_entry_set_text (
-			GTK_ENTRY (dee->_priv->name_entry), name);
-		gtk_entry_set_text (
-			GTK_ENTRY (dee->_priv->generic_name_entry), generic_name);
-		gtk_entry_set_text (
-			GTK_ENTRY (dee->_priv->comment_entry), comment);
-	}
+	show_if_current (dee->_priv->name_entry, dee->_priv->name_locale, lang, name);
+	show_if_current (dee->_priv->generic_name_entry, dee->_priv->generic_name_locale, lang, generic_name);
+	show_if_current (dee->_priv->comment_entry, dee->_priv->comment_locale, lang, comment);
 
 	tree  = GTK_TREE_VIEW (dee->_priv->translations);
 	model = gtk_tree_view_get_model (tree);
@@ -871,7 +839,8 @@ gnome_ditem_edit_finalize (GObject *object)
 
         de = GNOME_DITEM_EDIT (object);
 
-	g_free(de->_priv);
+	g_free (de->_priv->icon_theme_dir);
+	g_free (de->_priv);
 	de->_priv = NULL;
 
 	GNOME_CALL_PARENT (G_OBJECT_CLASS, finalize, (object));
@@ -895,6 +864,16 @@ gnome_ditem_set_directory_sensitive (GnomeDItemEdit *dee,
 	gtk_widget_set_sensitive (dee->_priv->tryexec_entry, ! is_directory);
 }
 
+/* Shows the best text for the user's language and returns that text's language */
+static const char *
+show_text (const GnomeDesktopItem *ditem, const char *attr, GtkWidget *entry)
+{
+	const char *text = gnome_desktop_item_get_localestring (ditem, attr);
+
+	gtk_entry_set_text (GTK_ENTRY (entry), text ? text : "");
+	return g_intern_string (gnome_desktop_item_get_attr_locale (ditem, attr));
+}
+
 /* Conform display to ditem */
 static void
 gnome_ditem_edit_sync_display (GnomeDItemEdit *dee)
@@ -906,9 +885,6 @@ gnome_ditem_edit_sync_display (GnomeDItemEdit *dee)
         GList                *i18n_list;
         GList                *li;
         const char           *cs;
-        const char           *name;
-        const char           *generic_name;
-        const char           *comment;
         char                 *tmpstr;
 
         g_return_if_fail (dee != NULL);
@@ -933,20 +909,9 @@ gnome_ditem_edit_sync_display (GnomeDItemEdit *dee)
 		setup_option (dee, ALL_EXCEPT_DIRECTORY, cs);
 	}
 
-        name = gnome_desktop_item_get_localestring (
-			ditem, GNOME_DESKTOP_ITEM_NAME);
-        gtk_entry_set_text (GTK_ENTRY (dee->_priv->name_entry), 
-			    name ? name : "");
-
-        generic_name = gnome_desktop_item_get_localestring (
-				ditem, GNOME_DESKTOP_ITEM_GENERIC_NAME);
-        gtk_entry_set_text (GTK_ENTRY (dee->_priv->generic_name_entry), 
-			    generic_name ? generic_name : "");
-
-        comment = gnome_desktop_item_get_localestring (
-				ditem, GNOME_DESKTOP_ITEM_COMMENT);
-        gtk_entry_set_text (GTK_ENTRY (dee->_priv->comment_entry),
-			    comment ? comment : "");
+	dee->_priv->name_locale = show_text (ditem, GNOME_DESKTOP_ITEM_NAME, dee->_priv->name_entry);
+	dee->_priv->generic_name_locale = show_text (ditem, GNOME_DESKTOP_ITEM_GENERIC_NAME, dee->_priv->generic_name_entry);
+	dee->_priv->comment_locale = show_text (ditem, GNOME_DESKTOP_ITEM_COMMENT, dee->_priv->comment_entry);
 
 	if (type == GNOME_DESKTOP_ITEM_TYPE_LINK) {
 		cs = gnome_desktop_item_get_string (ditem,
@@ -970,7 +935,7 @@ gnome_ditem_edit_sync_display (GnomeDItemEdit *dee)
 	g_free (dee->_priv->icon_theme_dir);
 	if (cs != NULL &&  ! g_path_is_absolute (cs)) {
 		/* this is a themed icon, see bug #119208 */
-		dee->_priv->icon_theme_dir = g_path_get_dirname (tmpstr);
+		dee->_priv->icon_theme_dir = tmpstr != NULL ? g_path_get_dirname (tmpstr) : NULL;
 		/* FIXME: what about theme changes when the dialog is up */
 	} else {
 		/* use the default pixmap directory as the standard icon_theme_dir,
@@ -980,6 +945,7 @@ gnome_ditem_edit_sync_display (GnomeDItemEdit *dee)
 	}
 
 	g_free (tmpstr);
+	dee->_priv->icon_changed = FALSE;
 
         cs = gnome_desktop_item_get_string (ditem, "X-GNOME-DocPath");
         gtk_entry_set_text (GTK_ENTRY (dee->_priv->doc_entry), cs ? cs : "");
@@ -1029,19 +995,48 @@ gnome_ditem_edit_sync_display (GnomeDItemEdit *dee)
 	dee->_priv->ui_dirty = FALSE;
 }
 
-static const char *
-get_language (void)
+/* An item without a name, so that the first one becomes the untranslated name */
+static GnomeDesktopItem *
+new_ditem (void)
 {
-	const char * const *languages;
-        int                 i;
+	GnomeDesktopItem *ditem = gnome_desktop_item_new ();
 
-        languages = g_get_language_names ();
+	gnome_desktop_item_set_string (ditem, GNOME_DESKTOP_ITEM_NAME, NULL);
+	return ditem;
+}
 
-	for (i = 0; languages[i] != NULL; i++)
-		if (!strchr (languages[i], '.'))
-			return languages[i];
+static const char *
+text_or_null (const char *text)
+{
+	return text != NULL && text[0] != '\0' ? text : NULL;
+}
 
-	return NULL;
+static const char *
+get_entry_text (GtkWidget *entry)
+{
+	return text_or_null (gtk_entry_get_text (GTK_ENTRY (entry)));
+}
+
+/* Removes the translations, which the list holds, and keeps the untranslated text */
+static void
+clear_translations (GnomeDesktopItem *ditem, const char *attr)
+{
+	char *untranslated = g_strdup (gnome_desktop_item_get_string (ditem, attr));
+
+	gnome_desktop_item_clear_localestring (ditem, attr);
+	gnome_desktop_item_set_string (ditem, attr, untranslated);
+	g_free (untranslated);
+}
+
+/* Stores a text of the basic page in the language that it was shown in */
+static void
+set_shown_text (GnomeDesktopItem *ditem, const char *attr, const char *locale, GtkWidget *entry)
+{
+	/* An empty translation stays, or the untranslated text would come back. */
+	if (is_untranslated (locale))
+		gnome_desktop_item_set_string (ditem, attr, get_entry_text (entry));
+	else
+		gnome_desktop_item_set_localestring_lang (ditem, attr, locale, gtk_entry_get_text (GTK_ENTRY (entry)));
 }
 
 static void
@@ -1054,20 +1049,19 @@ gnome_ditem_edit_sync_ditem (GnomeDItemEdit *dee)
 	const char       *type;
 	const char       *uri;
 	const char       *attr;
-	char             *file;
 	gboolean          ret;
 
 	g_return_if_fail (dee != NULL);
 	g_return_if_fail (GNOME_IS_DITEM_EDIT (dee));
 
 	if (!dee->_priv->ditem)
-		dee->_priv->ditem = gnome_desktop_item_new ();
+		dee->_priv->ditem = new_ditem ();
 
 	ditem = dee->_priv->ditem;
 
 	entry = gnome_file_entry_gtk_entry
 		(GNOME_FILE_ENTRY (dee->_priv->exec_entry));
-	uri = gtk_entry_get_text (GTK_ENTRY (entry));
+	uri = get_entry_text (entry);
 
 	type = get_type_from_option (dee);
 	gnome_desktop_item_set_string (ditem, GNOME_DESKTOP_ITEM_TYPE, type);
@@ -1082,40 +1076,39 @@ gnome_ditem_edit_sync_ditem (GnomeDItemEdit *dee)
 
 	gnome_desktop_item_set_string (
 		ditem, GNOME_DESKTOP_ITEM_TRY_EXEC,
-		gtk_entry_get_text (GTK_ENTRY (dee->_priv->tryexec_entry)));
+		get_entry_text (dee->_priv->tryexec_entry));
   
-	file = gnome_icon_entry_get_filename (
-			GNOME_ICON_ENTRY (dee->_priv->icon_entry));
-	if (file != NULL && file[0] != '\0') {
-		/* if the icon_theme_dir is the same as the directory name of this
-		   icon, then just use the basename as we've just picked another
-		   icon from the theme.  See bug #119208 */
-		char *dn = g_path_get_dirname (file);
-		if (dee->_priv->icon_theme_dir != NULL &&
-		    strcmp (dn, dee->_priv->icon_theme_dir) == 0) {
-			char *base = g_path_get_basename (file);
-			g_free (file);
-			file = base;
+	if (dee->_priv->icon_changed) {
+		char *file = gnome_icon_entry_get_filename (
+				GNOME_ICON_ENTRY (dee->_priv->icon_entry));
+		if (file != NULL && file[0] != '\0') {
+			/* if the icon_theme_dir is the same as the directory name of this
+			   icon, then just use the basename as we've just picked another
+			   icon from the theme.  See bug #119208 */
+			char *dn = g_path_get_dirname (file);
+			if (dee->_priv->icon_theme_dir != NULL &&
+			    strcmp (dn, dee->_priv->icon_theme_dir) == 0) {
+				char *base = g_path_get_basename (file);
+				g_free (file);
+				file = base;
+			}
+			g_free (dn);
 		}
-		g_free (dn);
+		gnome_desktop_item_set_string (ditem, GNOME_DESKTOP_ITEM_ICON, file);
+		g_free (file);
 	}
-	gnome_desktop_item_set_string (ditem, GNOME_DESKTOP_ITEM_ICON, file);
-	g_free (file);
 
 	gnome_desktop_item_set_string (
 			ditem, GNOME_DESKTOP_ITEM_DOC_PATH,
-			gtk_entry_get_text (GTK_ENTRY (dee->_priv->doc_entry)));
+			get_entry_text (dee->_priv->doc_entry));
 
 	gnome_desktop_item_set_boolean (
 			ditem, GNOME_DESKTOP_ITEM_TERMINAL,
 			GTK_TOGGLE_BUTTON (dee->_priv->terminal_button)->active);
 
-	gnome_desktop_item_clear_localestring (
-			ditem, GNOME_DESKTOP_ITEM_NAME);
-	gnome_desktop_item_clear_localestring (
-			ditem, GNOME_DESKTOP_ITEM_GENERIC_NAME);
-	gnome_desktop_item_clear_localestring (
-			ditem, GNOME_DESKTOP_ITEM_COMMENT);
+	clear_translations (ditem, GNOME_DESKTOP_ITEM_NAME);
+	clear_translations (ditem, GNOME_DESKTOP_ITEM_GENERIC_NAME);
+	clear_translations (ditem, GNOME_DESKTOP_ITEM_COMMENT);
 
 	model = gtk_tree_view_get_model (
 			GTK_TREE_VIEW (dee->_priv->translations));
@@ -1130,21 +1123,12 @@ gnome_ditem_edit_sync_ditem (GnomeDItemEdit *dee)
 		gtk_tree_model_get (
 			model, &iter, 0, &lang, 1, &name, 2, &generic_name, 3, &comment, -1);
 
-		if (!name && !comment) {
-			g_free (lang);
-			ret = gtk_tree_model_iter_next (model, &iter);
-			continue;
-		}
-
-		if (!lang)
-			lang = g_strdup (get_language ());
-
 		gnome_desktop_item_set_localestring_lang (
-			ditem, GNOME_DESKTOP_ITEM_NAME, lang, name);
+			ditem, GNOME_DESKTOP_ITEM_NAME, lang, text_or_null (name));
 		gnome_desktop_item_set_localestring_lang (
-			ditem, GNOME_DESKTOP_ITEM_GENERIC_NAME, lang, generic_name);
+			ditem, GNOME_DESKTOP_ITEM_GENERIC_NAME, lang, text_or_null (generic_name));
 		gnome_desktop_item_set_localestring_lang (
-			ditem, GNOME_DESKTOP_ITEM_COMMENT, lang, comment);
+			ditem, GNOME_DESKTOP_ITEM_COMMENT, lang, text_or_null (comment));
 		
 		g_free (name);
 		g_free (generic_name);
@@ -1154,18 +1138,10 @@ gnome_ditem_edit_sync_ditem (GnomeDItemEdit *dee)
 		ret = gtk_tree_model_iter_next (model, &iter);
 	}
 
-	gnome_desktop_item_set_localestring (
-			ditem, GNOME_DESKTOP_ITEM_NAME,
-			gtk_entry_get_text (GTK_ENTRY(dee->_priv->name_entry)));
+	set_shown_text (ditem, GNOME_DESKTOP_ITEM_NAME, dee->_priv->name_locale, dee->_priv->name_entry);
+	set_shown_text (ditem, GNOME_DESKTOP_ITEM_GENERIC_NAME, dee->_priv->generic_name_locale, dee->_priv->generic_name_entry);
+	set_shown_text (ditem, GNOME_DESKTOP_ITEM_COMMENT, dee->_priv->comment_locale, dee->_priv->comment_entry);
 
-	gnome_desktop_item_set_localestring (
-			ditem, GNOME_DESKTOP_ITEM_GENERIC_NAME,
-			gtk_entry_get_text (GTK_ENTRY(dee->_priv->generic_name_entry)));
-
-	gnome_desktop_item_set_localestring (
-			ditem, GNOME_DESKTOP_ITEM_COMMENT,
-			gtk_entry_get_text (GTK_ENTRY(dee->_priv->comment_entry)));
-			
 	dee->_priv->ui_dirty = FALSE;
 }
 
@@ -1253,7 +1229,7 @@ gnome_ditem_edit_get_ditem (GnomeDItemEdit *dee)
         g_return_val_if_fail (GNOME_IS_DITEM_EDIT (dee), NULL);
 
 	if (!dee->_priv->ditem) {
-		dee->_priv->ditem = gnome_desktop_item_new ();
+		dee->_priv->ditem = new_ditem ();
 		dee->_priv->ui_dirty = TRUE;
 	}
 
@@ -1283,11 +1259,15 @@ gnome_ditem_edit_clear (GnomeDItemEdit *dee)
 		gnome_desktop_item_unref (dee->_priv->ditem);
 	dee->_priv->ditem = NULL;
 	dee->_priv->ui_dirty = TRUE;
+	dee->_priv->name_locale = NULL;
+	dee->_priv->generic_name_locale = NULL;
+	dee->_priv->comment_locale = NULL;
 
         gtk_entry_set_text(GTK_ENTRY(dee->_priv->name_entry), "");
         gtk_entry_set_text(GTK_ENTRY(dee->_priv->generic_name_entry), "");
         gtk_entry_set_text(GTK_ENTRY(dee->_priv->comment_entry),"");
-        gtk_entry_set_text(GTK_ENTRY(dee->_priv->exec_entry), "");  
+	gnome_file_entry_set_filename (GNOME_FILE_ENTRY (dee->_priv->exec_entry), "");
+	gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (dee->_priv->terminal_button), FALSE);
         gtk_entry_set_text(GTK_ENTRY(dee->_priv->tryexec_entry), "");
         gtk_entry_set_text(GTK_ENTRY(dee->_priv->doc_entry), "");
         gnome_icon_entry_set_filename (GNOME_ICON_ENTRY (dee->_priv->icon_entry), "");
@@ -1315,6 +1295,7 @@ static void
 gnome_ditem_edit_icon_changed (GnomeDItemEdit *dee)
 {
 	dee->_priv->ui_dirty = TRUE;
+	dee->_priv->icon_changed = TRUE;
         g_signal_emit (G_OBJECT (dee), ditem_edit_signals[ICON_CHANGED], 0);
 }
 
@@ -1398,6 +1379,8 @@ gnome_ditem_edit_set_entry_type (GnomeDItemEdit *dee,
 	if (prev != NULL &&
 	    strcmp (prev, type) == 0)
 		return;
+
+	dee->_priv->ui_dirty = TRUE;
 
 	if (dee->_priv->directory_only) {
 		gnome_ditem_set_directory_sensitive (dee, TRUE);

@@ -24,6 +24,7 @@ test_env.set('GNOME_VFS_MODULE_PATH', vfs_dep.get_variable('modules', default_va
 test_env.set('GNOME_VFS_MODULE_CONFIG_PATH', vfs_dep.get_variable('module_config', default_value: ''))
 test_env.unset('SESSION_MANAGER')
 
+test_headers = include_directories('.')
 test_programs = {}
 foreach name : ['about', 'drop', 'icon-list', 'mdi', 'menus', 'start', 'thumbnail']
 	test_programs += {name: executable('test-' + name, 'test-' + name + '.c', dependencies: [gnomeui_dep, vfs_dep])}

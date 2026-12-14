@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<locatingRules>
+  <locatingRule name="GNOME version" pattern="gnome-version.xml*">
+    <documentRule localName="gnome-version" target="gnome-version.its"/>
+  </locatingRule>
+</locatingRules>

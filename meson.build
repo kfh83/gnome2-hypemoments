@@ -6,6 +6,8 @@ project('gnome-2.10', 'c',
 
 # Runs a test on a display of its own, so no window appears on the user's.
 meson.override_find_program('with-display', files('tools/with_display.py'))
+# Adds the translations to an XML file.
+meson.override_find_program('merge-xml', files('tools/merge_xml.py'))
 
 # Each entry under subprojects/ links to a component in src/. A component comes after the ones it uses.
 foreach component : [
@@ -23,6 +25,7 @@ foreach component : [
 	'gtk-engines',
 	'gnome-themes',
 	'scrollkeeper',
+	'gnome-desktop',
 ]
 	subproject(component)
 endforeach

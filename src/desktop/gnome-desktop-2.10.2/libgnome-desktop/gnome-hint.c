@@ -31,8 +31,6 @@
 #define GH_TEXTVIEW_WIDTH 280.0
 #define GH_TEXTVIEW_HEIGHT 70.0
 
-static int hintnum = 0;
-
 struct _GnomeHintPrivate {
 	GConfClient* client;
 	gchar *startupkey;
@@ -43,10 +41,6 @@ struct _GnomeHintPrivate {
 	GtkWidget *canvas;
 	GtkWidget *checkbutton;
 
-	GnomeCanvasItem *background_image;
-	GnomeCanvasItem *logo_image;
-
-	GnomeCanvasItem *title_text;
 	GnomeCanvasItem *hint_text;
 };
 
@@ -117,16 +111,13 @@ static void
 gnome_hint_finalize (GObject *object)
 {
 	GnomeHint *gnome_hint;
-	GList     *l;
 
 	g_return_if_fail (GNOME_IS_HINT (object));
 
 	gnome_hint = GNOME_HINT (object);
 
-	for (l = gnome_hint->_priv->hintlist; l; l = l->next)
-		g_free (l->data);
-	g_list_free (gnome_hint->_priv->hintlist);
-
+	g_list_free_full (gnome_hint->_priv->hintlist, g_free);
+	g_object_unref (gnome_hint->_priv->client);
 	g_free (gnome_hint->_priv->startupkey);
 
 	g_free  (gnome_hint->_priv);
@@ -148,7 +139,7 @@ gnome_hint_instance_init (GnomeHint *gnome_hint) {
 
 	GtkWidget *sw;
 
-	gnome_hint->_priv = g_new (GnomeHintPrivate, 1);
+	gnome_hint->_priv = g_new0 (GnomeHintPrivate, 1);
 
 	sw = gtk_scrolled_window_new (NULL, NULL);
 	gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (sw),
@@ -196,8 +187,8 @@ gnome_hint_instance_init (GnomeHint *gnome_hint) {
 			GTK_STOCK_OK,
 			GTK_RESPONSE_OK);
   
-	g_signal_connect_swapped (
-			gnome_hint, "response", 
+	g_signal_connect (
+			gnome_hint, "response",
 			G_CALLBACK (dialog_response), NULL);
 }
 
@@ -217,6 +208,17 @@ find_lang (const char * const *langs_pointer, const char *gotlang, const char *l
 }
 
 /*parse all children and pick out the best language one*/
+/* The text in a node, which the caller frees with g_free */
+static char *
+get_node_text (xmlDocPtr doc, xmlNodePtr node)
+{
+        xmlChar *text = xmlNodeListGetString (doc, node->xmlChildrenNode, 1);
+        char *copy = g_strdup ((const char *) text);
+
+        xmlFree (text);
+        return copy;
+}
+
 static char *
 get_i18n_string (xmlDocPtr doc, xmlNodePtr child, const char *name)
 {
@@ -231,12 +233,12 @@ get_i18n_string (xmlDocPtr doc, xmlNodePtr child, const char *name)
 
         /*find C the locale string*/
         for(cur = child->xmlChildrenNode; cur; cur = cur->next) {
-                char *lang;
+                xmlChar *lang;
                 if (cur->name == NULL ||
-                    g_strcasecmp (cur->name, name) != 0)
+                    g_ascii_strcasecmp ((const char *) cur->name, name) != 0)
                         continue;
 
-                lang = xmlGetProp (cur, "xml:lang");
+                lang = xmlNodeGetLang (cur);
                 if (lang == NULL ||
                     lang[0] == '\0') {
                         if (lang != NULL)
@@ -244,16 +246,16 @@ get_i18n_string (xmlDocPtr doc, xmlNodePtr child, const char *name)
                         if (gotlang != NULL)
                                 continue;
                         if (current != NULL)
-                                xmlFree (current);
-                        current = xmlNodeListGetString (doc, cur->xmlChildrenNode, 1);
+                                g_free (current);
+                        current = get_node_text (doc, cur);
                 } else {
-                        const char *ll = find_lang (langs_pointer, gotlang, lang);
+                        const char *ll = find_lang (langs_pointer, gotlang, (const char *) lang);
                         xmlFree (lang);
                         if (ll != NULL) {
                                 if (current != NULL)
-                                        xmlFree (current);
+                                        g_free (current);
 
-                                current = xmlNodeListGetString (doc, cur->xmlChildrenNode, 1);
+                                current = get_node_text (doc, cur);
                                 gotlang = ll;
                                 if (ll == langs_pointer[0]) /*we can't get any better then this*/
                                         break;
@@ -264,8 +266,9 @@ get_i18n_string (xmlDocPtr doc, xmlNodePtr child, const char *name)
 }
 
 static GList*
-read_hints_from_file (const char *file, GList *hintlist)
+read_hints_from_file (const char *file)
 {
+        GList *hintlist = NULL;
         xmlNodePtr cur, root;
         xmlDocPtr  doc;
 
@@ -280,13 +283,11 @@ read_hints_from_file (const char *file, GList *hintlist)
         for (cur = root->xmlChildrenNode; cur; cur = cur->next) {
                 char *str;
                 if (cur->name == NULL ||
-                    g_strcasecmp (cur->name, "Hint") != 0)
+                    g_ascii_strcasecmp ((const char *) cur->name, "Hint") != 0)
                         continue;
                 str = get_i18n_string (doc, cur, "Content");
-                if (str != NULL) {
+                if (str != NULL)
                         hintlist = g_list_prepend (hintlist, str);
-                        hintnum++;
-                }
         }
 
         xmlFreeDoc (doc);
@@ -296,7 +297,7 @@ read_hints_from_file (const char *file, GList *hintlist)
 static void
 pick_random_hint(GnomeHint *gh)
 {
-	int rnd = g_random_int_range (0, hintnum);
+	int rnd = g_random_int_range (0, g_list_length (gh->_priv->hintlist));
         gh->_priv->curhint = g_list_nth (gh->_priv->hintlist, rnd);
 }
 
@@ -308,12 +309,17 @@ gnome_hint_new (const gchar *hintfile,
 		const gchar *startupkey) 
 {
   GnomeHint *gnome_hint;
+  GList *hintlist;
   GdkPixbuf *im;
 
   if (!g_file_test(hintfile,G_FILE_TEST_EXISTS)) return NULL;
 
+  hintlist = read_hints_from_file (hintfile);
+  if (!hintlist) return NULL;
+
   gnome_hint = g_object_new (GNOME_TYPE_HINT, NULL);
 
+  gnome_hint->_priv->hintlist = hintlist;
   gnome_hint->_priv->startupkey = g_strdup(startupkey);
 
   gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(gnome_hint->_priv->checkbutton)
@@ -324,31 +330,31 @@ gnome_hint_new (const gchar *hintfile,
   if (background_image){
   	im = gdk_pixbuf_new_from_file(background_image, NULL);
   	if (im){
-  		gnome_hint->_priv->background_image = gnome_canvas_item_new(
+  		gnome_canvas_item_new(
 		  gnome_canvas_root(GNOME_CANVAS(gnome_hint->_priv->canvas)),
         	  gnome_canvas_pixbuf_get_type (),
 		  "pixbuf", im, "x", 0.0, "y", 0.0,
                   "width", (double) gdk_pixbuf_get_width(im),
                   "height", (double) gdk_pixbuf_get_height(im),
                   NULL);
-       	gdk_pixbuf_unref(im);
+       	g_object_unref(im);
   	}
   }
   if (logo_image){
   	im = gdk_pixbuf_new_from_file(logo_image, NULL);
   	if (im){
-        	gnome_hint->_priv->background_image = gnome_canvas_item_new(
+        	gnome_canvas_item_new(
                   gnome_canvas_root(GNOME_CANVAS(gnome_hint->_priv->canvas)),
                   gnome_canvas_pixbuf_get_type (),
                   "pixbuf", im, "x", (double)(MINIMUM_WIDTH -75), "y", 0.0,
                   "width", (double) gdk_pixbuf_get_width(im),
                   "height", (double) gdk_pixbuf_get_height(im),
                   NULL);
-       	gdk_pixbuf_unref(im);
+       	g_object_unref(im);
   	}
   }
   if (!title) title="Gnome Hints";
-  gnome_hint->_priv->title_text = gnome_canvas_item_new(
+  gnome_canvas_item_new(
         gnome_canvas_root(GNOME_CANVAS(gnome_hint->_priv->canvas)),
         gnome_canvas_text_get_type (),
         "x", GH_TITLE_POS_X, "y", GH_TITLE_POS_Y,
@@ -360,10 +366,6 @@ gnome_hint_new (const gchar *hintfile,
 
   gtk_window_set_title (GTK_WINDOW (gnome_hint),title);
 
-  /* Now load up the hints into gnome_hint->_priv->hintlist*/
-
-  gnome_hint->_priv->hintlist = read_hints_from_file(hintfile,
-        gnome_hint->_priv->hintlist);
   pick_random_hint(gnome_hint);
 
   gnome_hint->_priv->hint_text = gnome_canvas_item_new(

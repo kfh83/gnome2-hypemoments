@@ -51,17 +51,11 @@
 
 #include <libgnome/gnome-desktop-item.h>
 
-#ifdef HAVE_STARTUP_NOTIFICATION
 #define SN_API_NOT_YET_FROZEN
 #include <libsn/sn.h>
 #include <gdk/gdk.h>
 #include <gdk/gdkx.h>
 #include <gtk/gtk.h>
-#endif
-
-#define sure_string(s) ((s)!=NULL?(s):"")
-
-extern char **environ;
 
 struct _GnomeDesktopItem {
 	int refcount;
@@ -119,6 +113,7 @@ typedef struct {
 	gboolean buf_needs_free;
 	gboolean past_first_read;
 	gboolean eof;
+	GnomeVFSResult result;
 	gsize size;
 	gsize pos;
 } ReadBuf;
@@ -138,15 +133,18 @@ readbuf_getc (ReadBuf *rb)
 
 	if (rb->size == 0 ||
 	    rb->pos == rb->size) {
-		GnomeVFSFileSize bytes_read;
+		GnomeVFSFileSize bytes_read = 0;
 
-		/* FIXME: handle errors other than EOF */
-		if (rb->handle == NULL
-		    || gnome_vfs_read (rb->handle,
-				       rb->buf,
-				       READ_BUF_SIZE,
-				       &bytes_read) != GNOME_VFS_OK) {
-			bytes_read = 0;
+		if (rb->handle != NULL) {
+			GnomeVFSResult result;
+
+			result = gnome_vfs_read (rb->handle, rb->buf,
+						 READ_BUF_SIZE, &bytes_read);
+			if (result != GNOME_VFS_OK) {
+				bytes_read = 0;
+				if (result != GNOME_VFS_ERROR_EOF)
+					rb->result = result;
+			}
 		}
 
 		if (bytes_read == 0) {
@@ -164,32 +162,23 @@ readbuf_getc (ReadBuf *rb)
 	return (guchar) rb->buf[rb->pos++];
 }
 
-/* Note, does not include the trailing \n */
-static char *
-readbuf_gets (char *buf, gsize bufsize, ReadBuf *rb)
+/* Reads a line without its end. Returns FALSE when there is none left. */
+static gboolean
+readbuf_read_line (ReadBuf *rb, GString *line)
 {
 	int c;
-	gsize pos;
 
-	g_return_val_if_fail (buf != NULL, NULL);
-	g_return_val_if_fail (rb != NULL, NULL);
+	g_string_truncate (line, 0);
+	while ((c = readbuf_getc (rb)) != EOF && c != '\n')
+		g_string_append_c (line, c);
 
-	pos = 0;
-	buf[0] = '\0';
+	if (c == EOF && line->len == 0)
+		return FALSE;
 
-	do {
-		c = readbuf_getc (rb);
-		if (c == EOF || c == '\n')
-			break;
-		buf[pos++] = c;
-	} while (pos < bufsize-1);
+	if (line->len > 0 && line->str[line->len - 1] == '\r')
+		g_string_truncate (line, line->len - 1);
 
-	if (c == EOF && pos == 0)
-		return NULL;
-
-	buf[pos++] = '\0';
-
-	return buf;
+	return TRUE;
 }
 
 static ReadBuf *
@@ -232,7 +221,6 @@ readbuf_new_from_string (const char *uri, const char *string, gssize length)
 	ReadBuf *rb;
 
 	g_return_val_if_fail (string != NULL, NULL);
-	g_return_val_if_fail (length >= 0, NULL);
 
 	rb = g_new0 (ReadBuf, 1);
 	/* rb->handle = NULL; */
@@ -241,7 +229,7 @@ readbuf_new_from_string (const char *uri, const char *string, gssize length)
 	/* rb->buf_needs_free = FALSE; */
 	/* rb->past_first_read = FALSE; */
 	/* rb->eof = FALSE; */
-	rb->size = length;
+	rb->size = length >= 0 ? (gsize) length : strlen (string);
 	/* rb->pos = 0; */
 
 	return rb;
@@ -343,11 +331,24 @@ init_i18n (void) {
 	
 	if (!initialized) {
 		bindtextdomain (GETTEXT_PACKAGE, GNOMELOCALEDIR);
-#ifdef HAVE_BIND_TEXTDOMAIN_CODESET
 		bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
-#endif
 		initialized = TRUE;
 	}
+}
+
+static GnomeDesktopItem *
+new_empty_item (void)
+{
+	GnomeDesktopItem *item;
+
+	init_i18n ();
+
+	item = g_new0 (GnomeDesktopItem, 1);
+	item->refcount = 1;
+	item->main_hash = g_hash_table_new_full (g_str_hash, g_str_equal,
+						 g_free, g_free);
+
+	return item;
 }
 
 /**
@@ -362,16 +363,8 @@ gnome_desktop_item_new (void)
 {
 	GnomeDesktopItem *retval;
 
-	init_i18n ();
+	retval = new_empty_item ();
 
-	retval = g_new0 (GnomeDesktopItem, 1);
-
-	retval->refcount++;
-
-	retval->main_hash = g_hash_table_new_full (g_str_hash, g_str_equal,
-						   (GDestroyNotify) g_free,
-						   (GDestroyNotify) g_free);
-	
 	/* These are guaranteed to be set */
 	gnome_desktop_item_set_string (retval,
 				       GNOME_DESKTOP_ITEM_NAME,
@@ -382,8 +375,6 @@ gnome_desktop_item_new (void)
 	gnome_desktop_item_set_string (retval,
 				       GNOME_DESKTOP_ITEM_VERSION,
 				       "1.0");
-
-	retval->launch_time = 0;
 
 	return retval;
 }
@@ -431,7 +422,7 @@ gnome_desktop_item_copy (const GnomeDesktopItem *item)
 	g_return_val_if_fail (item != NULL, NULL);
 	g_return_val_if_fail (item->refcount > 0, NULL);
 
-	retval = gnome_desktop_item_new ();
+	retval = new_empty_item ();
 
 	retval->type = item->type;
 	retval->modified = item->modified;
@@ -454,10 +445,6 @@ gnome_desktop_item_copy (const GnomeDesktopItem *item)
 	for (li = retval->sections; li != NULL; li = li->next)
 		li->data = dup_section (li->data);
 
-	retval->main_hash = g_hash_table_new_full (g_str_hash, g_str_equal,
-						   (GDestroyNotify) g_free,
-						   (GDestroyNotify) g_free);
-
 	g_hash_table_foreach (item->main_hash,
 			      copy_string_hash,
 			      retval->main_hash);
@@ -469,8 +456,7 @@ static void
 read_sort_order (GnomeDesktopItem *item, const char *dir)
 {
 	char *file;
-	char buf[BUFSIZ];
-	GString *str;
+	GString *line, *str;
 	ReadBuf *rb;
 
 	file = g_build_filename (dir, ".order", NULL);
@@ -480,20 +466,18 @@ read_sort_order (GnomeDesktopItem *item, const char *dir)
 	if (rb == NULL)
 		return;
 
-	str = NULL;
-	while (readbuf_gets (buf, sizeof (buf), rb) != NULL) {
-		if (str == NULL)
-			str = g_string_new (buf);
-		else
-			g_string_append (str, buf);
+	line = g_string_new (NULL);
+	str = g_string_new (NULL);
+	while (readbuf_read_line (rb, line)) {
+		g_string_append_len (str, line->str, line->len);
 		g_string_append_c (str, ';');
 	}
 	readbuf_close (rb);
-	if (str != NULL) {
+	if (str->len > 0)
 		gnome_desktop_item_set_string (item, GNOME_DESKTOP_ITEM_SORT_ORDER,
 					       str->str);
-		g_string_free (str, TRUE);
-	}
+	g_string_free (str, TRUE);
+	g_string_free (line, TRUE);
 }
 
 static GnomeDesktopItem *
@@ -552,16 +536,22 @@ gnome_desktop_item_new_from_file (const char *file,
 }
 
 static char *
-get_dirname (const char *uri)
+get_parent_uri (const char *uri)
 {
-	GnomeVFSURI *vfsuri = gnome_vfs_uri_new (uri);
-	char *dirname;
+	GnomeVFSURI *vfsuri, *parent;
+	char *parent_uri = NULL;
 
+	vfsuri = gnome_vfs_uri_new (uri);
 	if (vfsuri == NULL)
 		return NULL;
-	dirname = gnome_vfs_uri_extract_dirname (vfsuri);
+
+	parent = gnome_vfs_uri_get_parent (vfsuri);
+	if (parent != NULL) {
+		parent_uri = gnome_vfs_uri_to_string (parent, GNOME_VFS_URI_HIDE_NONE);
+		gnome_vfs_uri_unref (parent);
+	}
 	gnome_vfs_uri_unref (vfsuri);
-	return dirname;
+	return parent_uri;
 }
 
 /**
@@ -677,7 +667,7 @@ gnome_desktop_item_new_from_uri (const char *uri,
 	gnome_desktop_item_set_location (retval, subfn);
 	retval->mtime = mtime;
 
-	dir = get_dirname (retval->location);
+	dir = get_parent_uri (retval->location);
 	if (dir != NULL) {
 		read_sort_order (retval, dir);
 		g_free (dir);
@@ -690,6 +680,7 @@ gnome_desktop_item_new_from_uri (const char *uri,
 
 /**
  * gnome_desktop_item_new_from_string:
+ * @uri: the place that the string came from, or %NULL
  * @string: string to load the GnomeDesktopItem from
  * @length: length of string, or -1 to use strlen
  * @flags: Flags to influence the loading process
@@ -730,13 +721,12 @@ gnome_desktop_item_new_from_string (const char *uri,
 /**
  * gnome_desktop_item_save:
  * @item: A desktop item
- * @under: A new uri (location) for this #GnomeDesktopItem
+ * @under: The uri to save to, or %NULL for the location of the item
  * @force: Save even if it wasn't modified
  * @error: #GError return
  *
  * Writes the specified item to disk.  If the 'under' is NULL, the original
- * location is used.  It sets the location of this entry to point to the
- * new location.
+ * location is used.  The location of the item stays the same.
  *
  * Returns: boolean. %TRUE if the file was saved, %FALSE otherwise
  */
@@ -794,15 +784,14 @@ gnome_desktop_item_ref (GnomeDesktopItem *item)
 }
 
 static void
-free_section (gpointer data, gpointer user_data)
+free_section (gpointer data)
 {
 	Section *section = data;
 
 	g_free (section->name);
 	section->name = NULL;
 
-	g_list_foreach (section->keys, (GFunc)g_free, NULL);
-	g_list_free (section->keys);
+	g_list_free_full (section->keys, g_free);
 	section->keys = NULL;
 
 	g_free (section);
@@ -825,16 +814,13 @@ gnome_desktop_item_unref (GnomeDesktopItem *item)
 	if(item->refcount != 0)
 		return;
 
-	g_list_foreach (item->languages, (GFunc)g_free, NULL);
-	g_list_free (item->languages);
+	g_list_free_full (item->languages, g_free);
 	item->languages = NULL;
 
-	g_list_foreach (item->keys, (GFunc)g_free, NULL);
-	g_list_free (item->keys);
+	g_list_free_full (item->keys, g_free);
 	item->keys = NULL;
 
-	g_list_foreach (item->sections, free_section, NULL);
-	g_list_free (item->sections);
+	g_list_free_full (item->sections, free_section);
 	item->sections = NULL;
 
 	g_hash_table_destroy (item->main_hash);
@@ -998,6 +984,15 @@ set (GnomeDesktopItem *item, const char *key, const char *value)
 }
 
 static void
+add_language (GnomeDesktopItem *item, const char *language)
+{
+	if (g_list_find_custom (item->languages, language,
+				(GCompareFunc)strcmp) == NULL)
+		item->languages = g_list_prepend (item->languages,
+						  g_strdup (language));
+}
+
+static void
 set_locale (GnomeDesktopItem *item, const char *key,
 	    const char *locale, const char *value)
 {
@@ -1008,6 +1003,8 @@ set_locale (GnomeDesktopItem *item, const char *key,
 		char *full = g_strdup_printf ("%s[%s]", key, locale);
 		set (item, full, value);
 		g_free (full);
+		if (value != NULL)
+			add_language (item, locale);
 	}
 }
 
@@ -1041,7 +1038,7 @@ make_args (GList *files)
 		GnomeVFSURI *uri;
 		const char *file = li->data;
 		if (file == NULL)
-			continue;;
+			continue;
 		uri = gnome_vfs_uri_new (file);
 		if (uri)
 			list = g_slist_prepend (list, uri);
@@ -1155,8 +1152,7 @@ append_all_converted (GString        *str,
 		      ConversionType  conversion,
 		      GSList         *args,
 		      gboolean        in_single_quotes,
-		      gboolean        in_double_quotes,
-		      AddedStatus     added_status)
+		      gboolean        in_double_quotes)
 {
 	GSList *l;
 
@@ -1237,32 +1233,28 @@ do_percent_subst (const GnomeDesktopItem  *item,
 						      URI_TO_STRING,
 						      args,
 						      in_single_quotes,
-						      in_double_quotes,
-						      *added_status);
+						      in_double_quotes);
 		break;
 	case 'F':
 		*added_status = append_all_converted (str,
 						      URI_TO_LOCAL_PATH,
 						      args,
 						      in_single_quotes,
-						      in_double_quotes,
-						      *added_status);
+						      in_double_quotes);
 		break;
 	case 'N':
 		*added_status = append_all_converted (str,
 						      URI_TO_LOCAL_BASENAME,
 						      args,
 						      in_single_quotes,
-						      in_double_quotes,
-						      *added_status);
+						      in_double_quotes);
 		break;
 	case 'D':
 		*added_status = append_all_converted (str,
 						      URI_TO_LOCAL_DIRNAME,
 						      args,
 						      in_single_quotes,
-						      in_double_quotes,
-						      *added_status);
+						      in_double_quotes);
 		break;
 	case 'f':
 		*added_status = append_first_converted (str,
@@ -1304,6 +1296,7 @@ do_percent_subst (const GnomeDesktopItem  *item,
 			g_string_append (str, "--miniicon=");
 			esc = escape_single_quotes (cs, in_single_quotes, in_double_quotes);
 			g_string_append (str, esc);
+			g_free (esc);
 		}
 		break;
 	case 'i':
@@ -1314,6 +1307,7 @@ do_percent_subst (const GnomeDesktopItem  *item,
 			g_string_append (str, "--icon=");
 			esc = escape_single_quotes (cs, in_single_quotes, in_double_quotes);
 			g_string_append (str, esc);
+			g_free (esc);
 		}
 		break;
 	case 'c':
@@ -1402,7 +1396,6 @@ expand_string (const GnomeDesktopItem  *item,
 	return g_string_free (gs, FALSE);
 }
 
-#ifdef HAVE_STARTUP_NOTIFICATION
 static void
 sn_error_trap_push (SnDisplay *display,
 		    Display   *xdisplay)
@@ -1415,40 +1408,6 @@ sn_error_trap_pop (SnDisplay *display,
 		   Display   *xdisplay)
 {
 	gdk_error_trap_pop ();
-}
-
-static char **
-make_spawn_environment_for_sn_context (SnLauncherContext *sn_context,
-				       char             **envp)
-{
-	char **retval = NULL;
-	int    i, j;
-	int    desktop_startup_id_len;
-
-	if (envp == NULL)
-		envp = environ;
-	
-	for (i = 0; envp[i]; i++)
-		;
-
-	retval = g_new (char *, i + 2);
-
-	desktop_startup_id_len = strlen ("DESKTOP_STARTUP_ID");
-	
-	for (i = 0, j = 0; envp[i]; i++) {
-		if (strncmp (envp[i], "DESKTOP_STARTUP_ID", desktop_startup_id_len) != 0)
-		{
-			retval[j] = g_strdup (envp[i]);
-			++j;
-	        }
-	}
-
-	retval[j] = g_strdup_printf ("DESKTOP_STARTUP_ID=%s",
-				     sn_launcher_context_get_startup_id (sn_context));
-	++j;
-	retval[j] = NULL;
-
-	return retval;
 }
 
 /* This should be fairly long, as it's confusing to users if a startup
@@ -1476,10 +1435,8 @@ free_startup_timeout (void *data)
 {
 	StartupTimeoutData *std = data;
 
-	g_slist_foreach (std->contexts,
-			 (GFunc) sn_launcher_context_unref,
-			 NULL);
-	g_slist_free (std->contexts);
+	g_slist_free_full (std->contexts,
+			   (GDestroyNotify) sn_launcher_context_unref);
 
 	if (std->timeout_id != 0) {
 		g_source_remove (std->timeout_id);
@@ -1494,12 +1451,12 @@ startup_timeout (void *data)
 {
 	StartupTimeoutData *std = data;
 	GSList *tmp;
-	GTimeVal now;
-	int min_timeout;
+	gint64 now;
+	guint min_timeout;
 
 	min_timeout = STARTUP_TIMEOUT_LENGTH;
 	
-	g_get_current_time (&now);
+	now = g_get_real_time ();
 	
 	tmp = std->contexts;
 	while (tmp != NULL) {
@@ -1512,8 +1469,7 @@ startup_timeout (void *data)
 							  &tv_sec, &tv_usec);
 
 		elapsed =
-			((((double)now.tv_sec - tv_sec) * G_USEC_PER_SEC +
-			  (now.tv_usec - tv_usec))) / 1000.0;
+			(now - ((gint64) tv_sec * G_USEC_PER_SEC + tv_usec)) / 1000.0;
 
 		if (elapsed >= STARTUP_TIMEOUT_LENGTH) {
 			std->contexts = g_slist_remove (std->contexts,
@@ -1565,7 +1521,6 @@ add_startup_timeout (GdkScreen         *screen,
 						  data);		
 	}
 }
-#endif /* HAVE_STARTUP_NOTIFICATION */
 
 static inline char *
 stringify_uris (GSList *args)
@@ -1574,7 +1529,7 @@ stringify_uris (GSList *args)
 
 	str = g_string_new (NULL);
 
-	append_all_converted (str, URI_TO_STRING, args, FALSE, FALSE, ADDED_NONE);
+	append_all_converted (str, URI_TO_STRING, args, FALSE, FALSE);
 
 	return g_string_free (str, FALSE);
 }
@@ -1586,45 +1541,9 @@ stringify_files (GSList *args)
 
 	str = g_string_new (NULL);
 
-	append_all_converted (str, URI_TO_LOCAL_PATH, args, FALSE, FALSE, ADDED_NONE);
+	append_all_converted (str, URI_TO_LOCAL_PATH, args, FALSE, FALSE);
 
 	return g_string_free (str, FALSE);
-}
-
-static char **
-make_environment_for_screen (GdkScreen  *screen,
-			     char      **envp)
-{
-	char **retval = NULL;
-	char  *display_name;
-	int    display_index = -1;
-	int    i, env_len;
-
-	g_return_val_if_fail (GDK_IS_SCREEN (screen), NULL);
-
-	if (envp == NULL)
-		envp = environ;
-
-	for (env_len = 0; envp [env_len]; env_len++)
-		if (strncmp (envp [env_len], "DISPLAY", strlen ("DISPLAY")) == 0)
-			display_index = env_len;
-
-	retval = g_new (char *, env_len + 1);
-	retval [env_len] = NULL;
-
-	display_name = gdk_screen_make_display_name (screen);
-
-	for (i = 0; i < env_len; i++)
-		if (i == display_index)
-			retval [i] = g_strconcat ("DISPLAY=", display_name, NULL);
-		else
-			retval [i] = g_strdup (envp[i]);
-
-	g_assert (i == env_len);
-
-	g_free (display_name);
-
-	return retval;
 }
 
 static int
@@ -1640,9 +1559,9 @@ ditem_execute (const GnomeDesktopItem *item,
 	       gboolean append_paths,
 	       GError **error)
 {
-	char **free_me = NULL;
+	char **spawn_envp;
 	char **real_argv;
-	int i, ret;
+	int i, ret = -1;
 	char **term_argv = NULL;
 	int term_argc = 0;
 	GSList *vector_list;
@@ -1654,12 +1573,10 @@ ditem_execute (const GnomeDesktopItem *item,
 	char *new_exec, *uris, *temp;
 	char *exec_locale;
 	int launched = 0;
-#ifdef HAVE_STARTUP_NOTIFICATION
-	SnLauncherContext *sn_context;
-	SnDisplay *sn_display;
+	SnLauncherContext *sn_context = NULL;
+	SnDisplay *sn_display = NULL;
 	const char *startup_class;
-#endif
-	
+
 	g_return_val_if_fail (item, -1);
 
 	if (!use_current_dir)
@@ -1681,14 +1598,13 @@ ditem_execute (const GnomeDesktopItem *item,
 	}
 
 	args = make_args (file_list);
-	arg_ptr = make_args (file_list);
+	arg_ptr = args;
 
-#ifdef HAVE_STARTUP_NOTIFICATION
-	sn_display = sn_display_new (gdk_display,
-				     sn_error_trap_push,
-				     sn_error_trap_pop);
+	if (gdk_display_get_default () != NULL)
+		sn_display = sn_display_new (gdk_x11_get_default_xdisplay (),
+					     sn_error_trap_push,
+					     sn_error_trap_pop);
 
-	
 	/* Only initiate notification if desktop file supports it.
 	 * (we could avoid setting up the SnLauncherContext if we aren't going
 	 * to initiate, but why bother)
@@ -1696,14 +1612,14 @@ ditem_execute (const GnomeDesktopItem *item,
 
 	startup_class = gnome_desktop_item_get_string (item,
 						       "StartupWMClass");
-	if (startup_class ||
-	    gnome_desktop_item_get_boolean (item, "StartupNotify")) {
+	if (sn_display != NULL &&
+	    (startup_class ||
+	     gnome_desktop_item_get_boolean (item, "StartupNotify"))) {
 		const char *name;
 		const char *icon;
 
 		sn_context = sn_launcher_context_new (sn_display,
-						      screen ? gdk_screen_get_number (screen) :
-						      DefaultScreen (gdk_display));
+						      gdk_screen_get_number (screen ? screen : gdk_screen_get_default ()));
 		
 		name = gnome_desktop_item_get_localestring (item,
 							    GNOME_DESKTOP_ITEM_NAME);
@@ -1735,16 +1651,14 @@ ditem_execute (const GnomeDesktopItem *item,
 		if (startup_class != NULL)
 			sn_launcher_context_set_wmclass (sn_context,
 							 startup_class);
-	} else {
-		sn_context = NULL;
 	}
-#endif
 
+	spawn_envp = envp != NULL ? g_strdupv (envp) : g_get_environ ();
 	if (screen) {
-		envp = make_environment_for_screen (screen, envp);
-		if (free_me)
-			g_strfreev (free_me);
-		free_me = envp;
+		char *display_name = gdk_screen_make_display_name (screen);
+
+		spawn_envp = g_environ_setenv (spawn_envp, "DISPLAY", display_name, TRUE);
+		g_free (display_name);
 	}
 	
 	exec_locale = g_filename_from_utf8 (exec, -1, NULL, NULL, NULL);
@@ -1804,10 +1718,8 @@ ditem_execute (const GnomeDesktopItem *item,
 		g_strfreev (temp_argv);
 
 		real_argv = list_to_vector (vector_list);
-		g_slist_foreach (vector_list, (GFunc)g_free, NULL);
-		g_slist_free (vector_list);
+		g_slist_free_full (vector_list, g_free);
 
-#ifdef HAVE_STARTUP_NOTIFICATION
 		if (sn_context != NULL &&
 		    !sn_launcher_context_get_initiated (sn_context)) {
 			guint32 launch_time;
@@ -1835,17 +1747,14 @@ ditem_execute (const GnomeDesktopItem *item,
 			/* Don't allow accidental reuse of same timestamp */
 			((GnomeDesktopItem *)item)->launch_time = 0;
 
-			envp = make_spawn_environment_for_sn_context (sn_context, envp);
-			if (free_me)
-				g_strfreev (free_me);
-			free_me = envp;
+			spawn_envp = g_environ_setenv (spawn_envp, "DESKTOP_STARTUP_ID",
+						       sn_launcher_context_get_startup_id (sn_context),
+						       TRUE);
 		}
-#endif
-		
-		
+
 		if ( ! g_spawn_async (working_dir,
 				      real_argv,
-				      envp,
+				      spawn_envp,
 				      G_SPAWN_SEARCH_PATH /* flags */,
 				      NULL, /* child_setup_func */
 				      NULL, /* child_setup_func_data */
@@ -1871,27 +1780,25 @@ ditem_execute (const GnomeDesktopItem *item,
 		 ! launch_only_one);
 
 	g_free (exec_locale);
-#ifdef HAVE_STARTUP_NOTIFICATION
 	if (sn_context != NULL) {
 		if (ret < 0)
 			sn_launcher_context_complete (sn_context); /* end sequence */
 		else
 			add_startup_timeout (screen ? screen :
-					     gdk_display_get_default_screen (gdk_display_get_default ()),
+					     gdk_screen_get_default (),
 					     sn_context);
 		sn_launcher_context_unref (sn_context);
 	}
 	
-	sn_display_unref (sn_display);
-#endif /* HAVE_STARTUP_NOTIFICATION */
-	
+	if (sn_display != NULL)
+		sn_display_unref (sn_display);
+
 	free_args (args);
 	
 	if (term_argv)
 		g_strfreev (term_argv);
 
-	if (free_me)
-		g_strfreev (free_me);
+	g_strfreev (spawn_envp);
 
 	return ret;
 }
@@ -2124,8 +2031,7 @@ gnome_desktop_item_drop_uri_list (const GnomeDesktopItem *item,
 
 	ret = gnome_desktop_item_launch (item, list, flags, error);
 
-	g_list_foreach (list, (GFunc)g_free, NULL);
-	g_list_free (list);
+	g_list_free_full (list, g_free);
 
 	return ret;
 }
@@ -2166,8 +2072,7 @@ gnome_desktop_item_drop_uri_list_with_env (const GnomeDesktopItem *item,
 	ret =  gnome_desktop_item_launch_with_env (
 			item, list, flags, envp, error);
 
-	g_list_foreach (list, (GFunc)g_free, NULL);
-	g_list_free (list);
+	g_list_free_full (list, g_free);
 
 	return ret;
 }
@@ -2213,7 +2118,7 @@ gnome_desktop_item_exists (const GnomeDesktopItem *item)
 
 	try_exec = lookup (item, GNOME_DESKTOP_ITEM_TRY_EXEC);
 
-	if (try_exec != NULL &&
+	if (try_exec != NULL && try_exec[0] != '\0' &&
 	    ! exec_exists (try_exec)) {
 		return FALSE;
 	}
@@ -2352,13 +2257,6 @@ static GSList *hicolor_kde_48 = NULL;
 static GSList *hicolor_kde_32 = NULL;
 static GSList *hicolor_kde_22 = NULL;
 static GSList *hicolor_kde_16 = NULL;
-/* XXX: maybe we don't care about locolor
-static GSList *locolor_kde_48 = NULL;
-static GSList *locolor_kde_32 = NULL;
-static GSList *locolor_kde_22 = NULL;
-static GSList *locolor_kde_16 = NULL;
-*/
-
 static GSList *
 add_dirs (GSList *list, const char *dirname)
 {
@@ -2380,11 +2278,9 @@ add_dirs (GSList *list, const char *dirname)
 
 		full = g_build_filename (dirname, dent->d_name, NULL);
 		if (g_file_test (full, G_FILE_TEST_IS_DIR)) {
-			list = g_slist_prepend (list, full);
 			list = add_dirs (list, full);
-		} else {
-			g_free (full);
 		}
+		g_free (full);
 	}
 	closedir (dir);
 
@@ -2409,12 +2305,6 @@ init_kde_dirs (void)
 	ADD_DIRS (hicolor, 32);
 	ADD_DIRS (hicolor, 22);
 	ADD_DIRS (hicolor, 16);
-
-/* XXX: maybe we don't care about locolor
-	ADD_DIRS (locolor, 48);
-	ADD_DIRS (locolor, 32);
-	ADD_DIRS (locolor, 22);
-	*/
 
 #undef ADD_DIRS
 }
@@ -2472,7 +2362,7 @@ find_kde_directory (void)
 {
 	int i;
 	const char *kdedir;
-	char *try_prefixes[] = {
+	const char *try_prefixes[] = {
 		"/usr",
 		"/opt/kde",
 		"/opt/kde2",
@@ -3059,55 +2949,33 @@ gnome_desktop_item_clear_section (GnomeDesktopItem *item,
  * Parser:                                                  *
  ************************************************************/
 
-static gboolean G_GNUC_CONST
+static gboolean
 standard_is_boolean (const char * key)
 {
-	static GHashTable *bools = NULL;
+	static const char * const bools[] = {
+		GNOME_DESKTOP_ITEM_NO_DISPLAY,
+		GNOME_DESKTOP_ITEM_HIDDEN,
+		GNOME_DESKTOP_ITEM_TERMINAL,
+		GNOME_DESKTOP_ITEM_READ_ONLY,
+		NULL
+	};
 
-	if (bools == NULL) {
-		bools = g_hash_table_new (g_str_hash, g_str_equal);
-		g_hash_table_insert (bools,
-				     GNOME_DESKTOP_ITEM_NO_DISPLAY,
-				     GNOME_DESKTOP_ITEM_NO_DISPLAY);
-		g_hash_table_insert (bools,
-				     GNOME_DESKTOP_ITEM_HIDDEN,
-				     GNOME_DESKTOP_ITEM_HIDDEN);
-		g_hash_table_insert (bools,
-				     GNOME_DESKTOP_ITEM_TERMINAL,
-				     GNOME_DESKTOP_ITEM_TERMINAL);
-		g_hash_table_insert (bools,
-				     GNOME_DESKTOP_ITEM_READ_ONLY,
-				     GNOME_DESKTOP_ITEM_READ_ONLY);
-	}
-
-	return g_hash_table_lookup (bools, key) != NULL;
+	return g_strv_contains (bools, key);
 }
 
-static gboolean G_GNUC_CONST
+static gboolean
 standard_is_strings (const char *key)
 {
-	static GHashTable *strings = NULL;
+	static const char * const strings[] = {
+		GNOME_DESKTOP_ITEM_FILE_PATTERN,
+		GNOME_DESKTOP_ITEM_ACTIONS,
+		GNOME_DESKTOP_ITEM_MIME_TYPE,
+		GNOME_DESKTOP_ITEM_PATTERNS,
+		GNOME_DESKTOP_ITEM_SORT_ORDER,
+		NULL
+	};
 
-	if (strings == NULL) {
-		strings = g_hash_table_new (g_str_hash, g_str_equal);
-		g_hash_table_insert (strings,
-				     GNOME_DESKTOP_ITEM_FILE_PATTERN,
-				     GNOME_DESKTOP_ITEM_FILE_PATTERN);
-		g_hash_table_insert (strings,
-				     GNOME_DESKTOP_ITEM_ACTIONS,
-				     GNOME_DESKTOP_ITEM_ACTIONS);
-		g_hash_table_insert (strings,
-				     GNOME_DESKTOP_ITEM_MIME_TYPE,
-				     GNOME_DESKTOP_ITEM_MIME_TYPE);
-		g_hash_table_insert (strings,
-				     GNOME_DESKTOP_ITEM_PATTERNS,
-				     GNOME_DESKTOP_ITEM_PATTERNS);
-		g_hash_table_insert (strings,
-				     GNOME_DESKTOP_ITEM_SORT_ORDER,
-				     GNOME_DESKTOP_ITEM_SORT_ORDER);
-	}
-
-	return g_hash_table_lookup (strings, key) != NULL;
+	return g_strv_contains (strings, key);
 }
 
 /* If no need to cannonize, returns NULL */
@@ -3183,7 +3051,10 @@ escape_string_and_dup (const char *s)
 
 	if (s == NULL)
 		return g_strdup("");
-	
+
+	/* Space after the equals sign isn't part of the value */
+	if (*s == ' ')
+		len++;
 	q = s;
 	while (*q){
 		len++;
@@ -3192,6 +3063,11 @@ escape_string_and_dup (const char *s)
 		q++;
 	}
 	return_value = p = (char *) g_malloc (len + 1);
+	if (*s == ' ') {
+		*p++ = '\\';
+		*p++ = 's';
+		s++;
+	}
 	do {
 		switch (*s){
 		case '\t':
@@ -3228,7 +3104,7 @@ check_locale (const char *locale)
 }
 
 static void
-insert_locales (GHashTable *encodings, char *enc, ...)
+insert_locales (GHashTable *encodings, const char *enc, ...)
 {
 	va_list args;
 	char *s;
@@ -3238,7 +3114,7 @@ insert_locales (GHashTable *encodings, char *enc, ...)
 		s = va_arg (args, char *);
 		if (s == NULL)
 			break;
-		g_hash_table_insert (encodings, s, enc);
+		g_hash_table_insert (encodings, s, (gpointer) enc);
 	}
 	va_end (args);
 }
@@ -3319,39 +3195,41 @@ get_encoding_from_locale (const char *locale)
 static Encoding
 get_encoding (ReadBuf *rb)
 {
+	GString *line;
 	gboolean old_kde = FALSE;
-	char     buf [BUFSIZ];
 	gboolean all_valid_utf8 = TRUE;
 
-	while (readbuf_gets (buf, sizeof (buf), rb) != NULL) {
-		if (strncmp (GNOME_DESKTOP_ITEM_ENCODING,
-			     buf,
-			     strlen (GNOME_DESKTOP_ITEM_ENCODING)) == 0) {
-			char *p = &buf[strlen (GNOME_DESKTOP_ITEM_ENCODING)];
-			if (*p == ' ')
-				p++;
+	line = g_string_new (NULL);
+	while (readbuf_read_line (rb, line)) {
+		if (g_str_has_prefix (line->str, GNOME_DESKTOP_ITEM_ENCODING)) {
+			Encoding encoding;
+			const char *p = line->str + strlen (GNOME_DESKTOP_ITEM_ENCODING);
+
+			p += strspn (p, " \t");
 			if (*p != '=')
 				continue;
 			p++;
-			if (*p == ' ')
-				p++;
+			p += strspn (p, " \t");
 			if (strcmp (p, "UTF-8") == 0) {
-				return ENCODING_UTF8;
+				encoding = ENCODING_UTF8;
 			} else if (strcmp (p, "Legacy-Mixed") == 0) {
-				return ENCODING_LEGACY_MIXED;
+				encoding = ENCODING_LEGACY_MIXED;
 			} else {
 				/* According to the spec we're not supposed
 				 * to read a file like this */
-				return ENCODING_UNKNOWN;
+				encoding = ENCODING_UNKNOWN;
 			}
-		} else if (strcmp ("[KDE Desktop Entry]", buf) == 0) {
+			g_string_free (line, TRUE);
+			return encoding;
+		} else if (strcmp ("[KDE Desktop Entry]", line->str) == 0) {
 			old_kde = TRUE;
 			/* don't break yet, we still want to support
 			 * Encoding even here */
 		}
-		if (all_valid_utf8 && ! g_utf8_validate (buf, -1, NULL))
+		if (all_valid_utf8 && ! g_utf8_validate (line->str, -1, NULL))
 			all_valid_utf8 = FALSE;
 	}
+	g_string_free (line, TRUE);
 
 	if (old_kde)
 		return ENCODING_LEGACY_MIXED;
@@ -3441,6 +3319,8 @@ insert_key (GnomeDesktopItem *item,
 {
 	char *k;
 	char *val;
+	char *hash_key;
+	GList **keys;
 	/* we always store everything in UTF-8 */
 	if (cur_section == NULL &&
 	    strcmp (key, GNOME_DESKTOP_ITEM_ENCODING) == 0) {
@@ -3504,13 +3384,8 @@ insert_key (GnomeDesktopItem *item,
 			if (p != NULL)
 				*p = '\0';
 				
-			if (g_list_find_custom (item->languages, locale,
-						(GCompareFunc)strcmp) == NULL) {
-				item->languages = g_list_prepend
-					(item->languages, locale);
-			} else {
-				g_free (locale);
-			}
+			add_language (item, locale);
+			g_free (locale);
 
 			/* Whack encoding from encoding in the key */ 
 			brace = strchr (k, '[');
@@ -3524,26 +3399,20 @@ insert_key (GnomeDesktopItem *item,
 
 
 	if (cur_section == NULL) {
-		/* only add to list if we haven't seen it before */
-		if (g_hash_table_lookup (item->main_hash, k) == NULL) {
-			item->keys = g_list_prepend (item->keys,
-						     g_strdup (k));
-		}
-		/* later duplicates override earlier ones */
-		g_hash_table_replace (item->main_hash, k, val);
+		hash_key = g_strdup (k);
+		keys = &item->keys;
 	} else {
-		char *full = g_strdup_printf
-			("%s/%s",
-			 cur_section->name, k);
-		/* only add to list if we haven't seen it before */
-		if (g_hash_table_lookup (item->main_hash, full) == NULL) {
-			cur_section->keys =
-				g_list_prepend (cur_section->keys, k);
-		}
-		/* later duplicates override earlier ones */
-		g_hash_table_replace (item->main_hash,
-				      full, val);
+		hash_key = g_strdup_printf ("%s/%s", cur_section->name, k);
+		keys = &cur_section->keys;
 	}
+
+	/* only add to list if we haven't seen it before */
+	if (g_hash_table_lookup (item->main_hash, hash_key) == NULL)
+		*keys = g_list_prepend (*keys, k);
+	else
+		g_free (k);
+	/* later duplicates override earlier ones */
+	g_hash_table_replace (item->main_hash, hash_key, val);
 }
 
 static void
@@ -3576,7 +3445,7 @@ static char *
 try_english_key (GnomeDesktopItem *item, const char *key)
 {
 	char *str;
-	char *locales[] = { "en_US", "en_GB", "en_AU", "en", NULL };
+	const char *locales[] = { "en_US", "en_GB", "en_AU", "en", NULL };
 	int i;
 
 	str = NULL;
@@ -3663,8 +3532,7 @@ ditem_load (ReadBuf *rb,
 	    GError **error)
 {
 	int state;
-	char CharBuffer [1024];
-	char *next = CharBuffer;
+	GString *text;
 	int c;
 	Encoding encoding;
 	GnomeDesktopItem *item;
@@ -3674,30 +3542,27 @@ ditem_load (ReadBuf *rb,
 
 	encoding = get_encoding (rb);
 	if (encoding == ENCODING_UNKNOWN) {
-		readbuf_close (rb);
 		/* spec says, don't read this file */
 		g_set_error (error,
 			     GNOME_DESKTOP_ITEM_ERROR,
 			     GNOME_DESKTOP_ITEM_ERROR_UNKNOWN_ENCODING,
 			     _("Unknown encoding of: %s"),
-			     rb->uri);
+			     rb->uri != NULL ? rb->uri : "");
+		readbuf_close (rb);
 		return NULL;
 	}
 
 	/* Rewind since get_encoding goes through the file */
 	if (! readbuf_rewind (rb, error)) {
 		readbuf_close (rb);
-		/* spec says, don't read this file */
 		return NULL;
 	}
 
-	item = gnome_desktop_item_new ();
-	item->modified = FALSE;
+	item = new_empty_item ();
+	text = g_string_new (NULL);
 
 	/* Note: location and mtime are filled in by the new_from_file
 	 * function since it has those values */
-
-#define OVERFLOW (next == &CharBuffer [sizeof(CharBuffer)-1])
 
 	state = FirstBrace;
 	while ((c = readbuf_getc (rb)) != EOF) {
@@ -3707,38 +3572,36 @@ ditem_load (ReadBuf *rb,
 		switch (state) {
 
 		case OnSecHeader:
-			if (c == ']' || OVERFLOW) {
-				*next = '\0';
-				next = CharBuffer;
-
+			if (c == ']' || c == '\n') {
 				/* keys were inserted in reverse */
 				if (cur_section != NULL &&
 				    cur_section->keys != NULL) {
 					cur_section->keys = g_list_reverse
 						(cur_section->keys);
 				}
-				if (strcmp (CharBuffer,
+				if (strcmp (text->str,
 					    "KDE Desktop Entry") == 0) {
 					/* Main section */
 					cur_section = NULL;
 					old_kde = TRUE;
-				} else if (strcmp (CharBuffer,
+				} else if (strcmp (text->str,
 						   "Desktop Entry") == 0) {
 					/* Main section */
 					cur_section = NULL;
 				} else {
 					cur_section = g_new0 (Section, 1);
 					cur_section->name =
-						g_strdup (CharBuffer);
+						g_strdup (text->str);
 					cur_section->keys = NULL;
 					item->sections = g_list_prepend
 						(item->sections, cur_section);
 				}
-				state = IgnoreToEOL;
+				g_string_truncate (text, 0);
+				state = c == '\n' ? KeyDef : IgnoreToEOL;
 			} else if (c == '[') {
 				/* FIXME: probably error out instead of ignoring this */
 			} else {
-				*next++ = c;
+				g_string_append_c (text, c);
 			}
 			break;
 
@@ -3749,7 +3612,7 @@ ditem_load (ReadBuf *rb,
 					state = FirstBrace;
 				else
 					state = KeyDef;
-				next = CharBuffer;
+				g_string_truncate (text, 0);
 			}
 			break;
 
@@ -3766,7 +3629,7 @@ ditem_load (ReadBuf *rb,
 
 			if (c == '[' && state != KeyDefOnKey){
 				state = OnSecHeader;
-				next = CharBuffer;
+				g_string_truncate (text, 0);
 				g_free (key);
 				key = NULL;
 				break;
@@ -3778,58 +3641,61 @@ ditem_load (ReadBuf *rb,
 			if ((c == ' ' && state != KeyDefOnKey) || c == '\t')
 				break;
 	    
-			if (c == '\n' || OVERFLOW) { /* Abort Definition */
-				next = CharBuffer;
+			if (c == '\n') { /* Abort Definition */
+				g_string_truncate (text, 0);
 				state = KeyDef;
 				break;
 			}
 	    
-			if (c == '=' || OVERFLOW){
-				*next = '\0';
-
+			if (c == '='){
 				g_free (key);
-				key = g_strdup (CharBuffer);
+				key = g_strchomp (g_strdup (text->str));
 				state = KeyValue;
-				next = CharBuffer;
+				g_string_truncate (text, 0);
 			} else {
-				*next++ = c;
+				g_string_append_c (text, c);
 				state = KeyDefOnKey;
 			}
 			break;
 
 		case KeyValue:
-			if (OVERFLOW || c == '\n'){
-				*next = '\0';
-
+			if (c == '\n'){
 				insert_key (item, cur_section, encoding,
-					    key, CharBuffer, old_kde,
+					    key, text->str, old_kde,
 					    no_translations);
 
 				g_free (key);
 				key = NULL;
 
-				state = (c == '\n') ? KeyDef : IgnoreToEOL;
-				next = CharBuffer;
-			} else {
-				*next++ = c;
+				state = KeyDef;
+				g_string_truncate (text, 0);
+			} else if (text->len > 0 || (c != ' ' && c != '\t')) {
+				g_string_append_c (text, c);
 			}
 			break;
 
 		} /* switch */
 	
-	} /* while ((c = getc_unlocked (f)) != EOF) */
-	if (c == EOF && state == KeyValue) {
-		*next = '\0';
-
+	}
+	if (state == KeyValue) {
 		insert_key (item, cur_section, encoding,
-			    key, CharBuffer, old_kde,
+			    key, text->str, old_kde,
 			    no_translations);
 
-		g_free (key);
-		key = NULL;
 	}
+	g_free (key);
+	g_string_free (text, TRUE);
 
-#undef OVERFLOW
+	if (rb->result != GNOME_VFS_OK) {
+		g_set_error (error,
+			     GNOME_DESKTOP_ITEM_ERROR,
+			     GNOME_DESKTOP_ITEM_ERROR_CANNOT_OPEN,
+			     _("Error reading file '%s': %s"),
+			     rb->uri, gnome_vfs_result_to_string (rb->result));
+		readbuf_close (rb);
+		gnome_desktop_item_unref (item);
+		return NULL;
+	}
 
 	/* keys were inserted in reverse */
 	if (cur_section != NULL &&
@@ -3846,64 +3712,93 @@ ditem_load (ReadBuf *rb,
 
 	/* make sure that we set up the type */
 	setup_type (item, rb->uri);
+	item->modified = FALSE;
 
 	readbuf_close (rb);
 
 	return item;
 }
 
-static void vfs_printf (GnomeVFSHandle *handle,
-			const char *format, ...) G_GNUC_PRINTF (2, 3);
-
 static void
-vfs_printf (GnomeVFSHandle *handle, const char *format, ...)
+dump_key (GString *text, const char *key, const char *value)
 {
-    va_list args;
-    gchar *s;
-    GnomeVFSFileSize bytes_written;
-
-    va_start (args, format);
-    s = g_strdup_vprintf (format, args);
-    va_end (args);
-
-    /* FIXME: what about errors */
-    gnome_vfs_write (handle, s, strlen (s), &bytes_written);
-    g_free (s);
+	if (value != NULL) {
+		char *val = escape_string_and_dup (value);
+		g_string_append_printf (text, "%s=%s\n", key, val);
+		g_free (val);
+	}
 }
 
-static void 
-dump_section (GnomeDesktopItem *item, GnomeVFSHandle *handle, Section *section)
+static void
+dump_section (GnomeDesktopItem *item, GString *text, Section *section)
 {
 	GList *li;
 
-	vfs_printf (handle, "[%s]\n", section->name);
+	g_string_append_printf (text, "[%s]\n", section->name);
 	for (li = section->keys; li != NULL; li = li->next) {
 		const char *key = li->data;
 		char *full = g_strdup_printf ("%s/%s", section->name, key);
-		const char *value = g_hash_table_lookup (item->main_hash, full);
-		if (value != NULL) {
-			char *val = escape_string_and_dup (value);
-			vfs_printf (handle, "%s=%s\n", key, val);
-			g_free (val);
-		}
+		dump_key (text, key, g_hash_table_lookup (item->main_hash, full));
 		g_free (full);
 	}
 }
 
-static gboolean
-ditem_save (GnomeDesktopItem *item, const char *uri, GError **error)
+static GnomeVFSResult
+write_text (const char *uri, const char *text, gsize length)
 {
-	GList *li;
-	GnomeVFSHandle *handle;
-	GnomeVFSResult result;
+	GnomeVFSHandle *handle = NULL;
+	GnomeVFSResult result, close_result;
 
-	handle = NULL;
 	result = gnome_vfs_open (&handle, uri, GNOME_VFS_OPEN_WRITE);
 	if (result == GNOME_VFS_ERROR_NOT_FOUND) {
 		result = gnome_vfs_create (&handle, uri, GNOME_VFS_OPEN_WRITE, TRUE, GNOME_VFS_PERM_USER_ALL);
 	} else if (result == GNOME_VFS_OK) {
 		result = gnome_vfs_truncate_handle (handle, 0);
 	}
+
+	while (result == GNOME_VFS_OK && length > 0) {
+		GnomeVFSFileSize bytes_written = 0;
+
+		result = gnome_vfs_write (handle, text, length, &bytes_written);
+		if (result == GNOME_VFS_OK && bytes_written == 0)
+			result = GNOME_VFS_ERROR_IO;
+		text += bytes_written;
+		length -= bytes_written;
+	}
+
+	if (handle != NULL) {
+		close_result = gnome_vfs_close (handle);
+		if (result == GNOME_VFS_OK)
+			result = close_result;
+	}
+
+	return result;
+}
+
+static gboolean
+ditem_save (GnomeDesktopItem *item, const char *uri, GError **error)
+{
+	GList *li;
+	GString *text;
+	GnomeVFSResult result;
+
+	text = g_string_new ("[Desktop Entry]\n");
+	for (li = item->keys; li != NULL; li = li->next)
+		dump_key (text, li->data, lookup (item, li->data));
+
+	for (li = item->sections; li != NULL; li = li->next) {
+		Section *section = li->data;
+
+		/* Don't write empty sections */
+		if (section->keys == NULL)
+			continue;
+
+		g_string_append_c (text, '\n');
+		dump_section (item, text, section);
+	}
+
+	result = write_text (uri, text->str, text->len);
+	g_string_free (text, TRUE);
 
 	if (result != GNOME_VFS_OK) {
 		g_set_error (error,
@@ -3915,35 +3810,6 @@ ditem_save (GnomeDesktopItem *item, const char *uri, GError **error)
 
 		return FALSE;
 	}
-
-	vfs_printf (handle, "[Desktop Entry]\n");
-	for (li = item->keys; li != NULL; li = li->next) {
-		const char *key = li->data;
-		const char *value = g_hash_table_lookup (item->main_hash, key);
-		if (value != NULL) {
-			char *val = escape_string_and_dup (value);
-			vfs_printf (handle, "%s=%s\n", key, val);
-			g_free (val);
-		}
-	}
-
-	if (item->sections != NULL)
-		vfs_printf (handle, "\n");
-
-	for (li = item->sections; li != NULL; li = li->next) {
-		Section *section = li->data;
-
-		/* Don't write empty sections */
-		if (section->keys == NULL)
-			continue;
-
-		dump_section (item, handle, section);
-
-		if (li->next != NULL)
-			vfs_printf (handle, "\n");
-	}
-
-	gnome_vfs_close (handle);
 
 	return TRUE;
 }

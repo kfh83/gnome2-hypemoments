@@ -1,0 +1,2 @@
+option('distributor', type: 'string', value: 'GNOME.Org', description: '[!] Distributor that gnome-about shows')
+option('kde_datadir', type: 'string', value: '/usr/share', description: '[!] Data folder of KDE, whose icons launchers can use')
