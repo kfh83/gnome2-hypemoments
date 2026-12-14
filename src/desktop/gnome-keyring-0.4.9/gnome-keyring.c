@@ -1,5 +1,5 @@
 /* -*- Mode: C; indent-tabs-mode: t; c-basic-offset: 8; tab-width: 8 -*- */
-/* gnome-keyring.c - library for talking to the keyring daemon.
+/* gnome-keyring.c - library to talk to the password service: the keyrings
 
    Copyright (C) 2003 Red Hat, Inc
 
@@ -21,545 +21,53 @@
    Author: Alexander Larsson <alexl@redhat.com>
 */
 
-#include "config.h"
+#include <gio/gio.h>
 
 #include "gnome-keyring.h"
+#include "gnome-keyring-operation.h"
 #include "gnome-keyring-private.h"
-#include "gnome-keyring-proto.h"
-
-#include <time.h>
-#include <unistd.h>
-#include <fcntl.h>
-#include <errno.h>
-#include <stdlib.h>
-#include <stdio.h>
-#include <string.h>
-#include <sys/types.h>
-#include <sys/socket.h>
-#include <sys/un.h>
-#include <stdarg.h>
-
-typedef enum {
-	CALLBACK_DONE,
-	CALLBACK_GET_STRING,
-	CALLBACK_GET_INT,
-	CALLBACK_GET_LIST,
-	CALLBACK_GET_KEYRING_INFO,
-	CALLBACK_GET_ITEM_INFO,
-	CALLBACK_GET_ATTRIBUTES,
-	CALLBACK_GET_ACL
-} KeyringCallbackType;
-
-typedef enum {
-	STATE_FAILED,
-	STATE_WRITING_CREDS,
-	STATE_WRITING_PACKET,
-	STATE_READING_REPLY
-} KeyringState;
-
-typedef struct GnomeKeyringOperation GnomeKeyringOperation;
-
-typedef void (*KeyringHandleReply) (GnomeKeyringOperation *op);
-
-struct GnomeKeyringOperation {
-	int socket;
-
-	KeyringState state;
-	GnomeKeyringResult result;
-
-	guint io_watch;
-	
-	GString *send_buffer;
-	gsize send_pos;
-
-	GString *receive_buffer;
-	gsize receive_pos;
-	
-	KeyringCallbackType user_callback_type;
-	gpointer user_callback;
-	gpointer user_data;
-	GDestroyNotify destroy_user_data;
-
-	KeyringHandleReply reply_handler;
-};
-
-static int
-connect_to_daemon (gboolean non_blocking)
-{
-	const char *socket_file;
-	struct sockaddr_un addr;
-	int sock;
-	int val;
-
-	socket_file = g_getenv ("GNOME_KEYRING_SOCKET");
-	
-	if (socket_file == NULL) {
-		return -1;
-	}
-
-	addr.sun_family = AF_UNIX;
-	strncpy (addr.sun_path, socket_file, sizeof (addr.sun_path));
-	
-	sock = socket (AF_UNIX, SOCK_STREAM, 0);
-	if (sock < 0) {
-		return -1;
-	}
-
-	/* close on exec */
-	if (fcntl (sock, F_SETFD, 1) == -1) {
-		close (sock);
-		return -1;
-	}
-
-	if (connect (sock, (struct sockaddr *) &addr, sizeof (addr)) < 0) {
-		close (sock);
-		return -1;
-	}
-
-	val = fcntl (sock, F_GETFL, 0);
-	if (val < 0) {
-		close (sock);
-		return -1;
-	}
-
-	if (non_blocking) {
-		if (fcntl (sock, F_SETFL, val | O_NONBLOCK) < 0) {
-			close (sock);
-			return -1;
-		}
-	}
-	
-	return sock;
-}
-
-
-static void
-gnome_keyring_operation_free (GnomeKeyringOperation *op)
-{
-	if (op->io_watch != 0) {
-		g_source_remove (op->io_watch);
-		op->io_watch = 0;
-	}
-	if (op->destroy_user_data != NULL) {
-		(*op->destroy_user_data) (op->user_data);
-	}
-	if (op->send_buffer != NULL) {
-		g_string_free (op->send_buffer, TRUE);
-	}
-	if (op->receive_buffer != NULL) {
-		g_string_free (op->receive_buffer, TRUE);
-	}
-	close (op->socket);
-	g_free (op);
-}
-
-static gboolean
-op_failed (gpointer data)
-{
-	GnomeKeyringOperation *op;
-
-	op = data;
-
-	switch (op->user_callback_type) {
-	case CALLBACK_DONE:
-		((GnomeKeyringOperationDoneCallback)op->user_callback) (op->result, op->user_data);
-		break;
-	case CALLBACK_GET_STRING:
-		((GnomeKeyringOperationGetStringCallback)op->user_callback) (op->result, NULL, op->user_data);
-		break;
-	case CALLBACK_GET_INT:
-		((GnomeKeyringOperationGetIntCallback)op->user_callback) (op->result, 0, op->user_data);
-		break;
-	case CALLBACK_GET_LIST:
-		((GnomeKeyringOperationGetListCallback)op->user_callback) (op->result, NULL, op->user_data);
-		break;
-	case CALLBACK_GET_KEYRING_INFO:
-		((GnomeKeyringOperationGetKeyringInfoCallback)op->user_callback) (op->result, NULL, op->user_data);
-		break;
-	case CALLBACK_GET_ITEM_INFO:
-		((GnomeKeyringOperationGetItemInfoCallback)op->user_callback) (op->result, NULL, op->user_data);
-		break;
-	case CALLBACK_GET_ATTRIBUTES:
-		((GnomeKeyringOperationGetAttributesCallback)op->user_callback) (op->result, NULL, op->user_data);
-		break;
-	case CALLBACK_GET_ACL:
-		((GnomeKeyringOperationGetListCallback)op->user_callback) (op->result, NULL, op->user_data);
-		break;
-	}
-
-	gnome_keyring_operation_free (op);
-	
-	return FALSE;
-}
-
-
-static void
-schedule_op_failed (GnomeKeyringOperation *op,
-		    GnomeKeyringResult result)
-{
-	if (op->io_watch != 0) {
-		g_source_remove (op->io_watch);
-		op->io_watch = 0;
-	}
-	op->state = STATE_FAILED;
-	op->result = result;
-	g_idle_add (op_failed, op);
-}
-
-static int
-read_all (int fd, char *buf, size_t len)
-{
-	size_t bytes;
-	ssize_t res;
-	
-	bytes = 0;
-	while (bytes < len) {
-		res = read (fd, buf + bytes, len - bytes);
-		if (res <= 0) {
-			if (res == 0)
-				res = -1;
-			return res;
-		}
-		bytes += res;
-	}
-	return 0;
-}
-
-
-static int
-write_all (int fd, const char *buf, size_t len)
-{
-	size_t bytes;
-	ssize_t res;
-
-	bytes = 0;
-	while (bytes < len) {
-		res = write (fd, buf + bytes, len - bytes);
-		if (res < 0) {
-			if (errno != EINTR &&
-			    errno != EAGAIN) {
-				perror ("write_all write failure:");
-				return -1;
-			}
-		} else {
-			bytes += res;
-		}
-	}
-	return 0;
-}
-
-static GnomeKeyringResult
-write_credentials_byte_sync (int socket)
-{
-  char buf;
-  int bytes_written;
-
- again:
-
-  buf = 0;
-  bytes_written = write (socket, &buf, 1);
-
-  if (bytes_written < 0 && errno == EINTR)
-    goto again;
-
-  if (bytes_written <= 0) {
-	  return GNOME_KEYRING_RESULT_IO_ERROR;
-  } else {
-	  return GNOME_KEYRING_RESULT_OK;
-  }
-}
-  
-
-static void
-write_credentials_byte (GnomeKeyringOperation *op)
-{
-  char buf;
-  int bytes_written;
-
- again:
-
-  buf = 0;
-  bytes_written = write (op->socket, &buf, 1);
-
-  if (bytes_written < 0 && errno == EINTR)
-    goto again;
-
-  if (bytes_written <= 0) {
-	  if (errno == EAGAIN) {
-		  return;
-	  }
-	  schedule_op_failed (op, GNOME_KEYRING_RESULT_IO_ERROR);
-	  return;
-  } else {
-	  op->state = STATE_WRITING_PACKET;
-	  return;
-  }
-}
-
-
-
-static gboolean
-operation_io (GIOChannel  *io_channel,
-	      GIOCondition cond,
-	      gpointer     callback_data)
-{
-	GIOChannel *channel;
-	GnomeKeyringOperation *op;
-	int res;
-	guint32 packet_size;
-
-	op = callback_data;
-
-	if (cond & G_IO_HUP && !(cond & G_IO_IN)) {
-		schedule_op_failed (op, GNOME_KEYRING_RESULT_IO_ERROR);
-	}
-
-	if (op->state == STATE_WRITING_CREDS && (cond & G_IO_OUT)) {
-		write_credentials_byte (op);
-	}
-	if (op->state == STATE_WRITING_PACKET && (cond & G_IO_OUT)) {
-		res = write (op->socket,
-			     op->send_buffer->str + op->send_pos,
-			     op->send_buffer->len - op->send_pos);
-		if (res <= 0) {
-			if (errno != EAGAIN &&
-			    errno != EINTR) {
-				schedule_op_failed (op, GNOME_KEYRING_RESULT_IO_ERROR);
-			} 
-		} else {
-			op->send_pos += res;
-
-			if (op->send_pos == op->send_buffer->len) {
-				op->state = STATE_READING_REPLY;
-				op->receive_buffer = g_string_new (NULL);
-				op->receive_pos = 0;
-				
-				g_source_remove (op->io_watch);
-				channel = g_io_channel_unix_new (op->socket);
-				op->io_watch = g_io_add_watch (channel,
-							       G_IO_IN | G_IO_HUP,
-							       operation_io, op);
-				g_io_channel_unref (channel);
-			}
-		}
-	}
-
-	if (op->state == STATE_READING_REPLY && (cond & G_IO_IN)) {
-		if (op->receive_pos < 4) {
-			g_string_set_size (op->receive_buffer, 4);
-			res = read (op->socket,
-				    op->receive_buffer->str + op->receive_pos,
-				    4 - op->receive_pos);
-			if (res <= 0) {
-				if (errno != EAGAIN &&
-				    errno != EINTR) {
-					schedule_op_failed (op, GNOME_KEYRING_RESULT_IO_ERROR);
-				}
-			} else {
-				op->receive_pos += res;
-			}
-		}
-		
-		if (op->receive_pos >= 4) {
-			if (!gnome_keyring_proto_decode_packet_size (op->receive_buffer,
-								     &packet_size) ||
-			    packet_size < 4) {
-				schedule_op_failed (op, GNOME_KEYRING_RESULT_IO_ERROR);
-			}
-		
-			g_assert (op->receive_pos <= packet_size);
-			g_string_set_size (op->receive_buffer, packet_size);
-
-			res = read (op->socket, op->receive_buffer->str + op->receive_pos,
-				    packet_size - op->receive_pos);
-			if (res <= 0) {
-				if (errno != EAGAIN &&
-				    errno != EINTR) {
-					schedule_op_failed (op, GNOME_KEYRING_RESULT_IO_ERROR);
-				}
-			} else {
-				op->receive_pos += res;
-				
-				if (op->receive_pos == packet_size) {
-					g_source_remove (op->io_watch);
-					op->io_watch = 0;
-					op->result = GNOME_KEYRING_RESULT_OK;
-					
-					(*op->reply_handler) (op);
-					gnome_keyring_operation_free (op);
-				}
-			}
-		}
-	}
-	
-
-	return TRUE;
-}
-
-
-static GnomeKeyringOperation *
-start_operation (gpointer callback, KeyringCallbackType callback_type,
-		 gpointer user_data, GDestroyNotify destroy_user_data)
-{
-	GnomeKeyringOperation *op;
-	GIOChannel *channel;
-
-	op = g_new0 (GnomeKeyringOperation, 1);
-
-	/* Start in failed mode */
-	op->state = STATE_FAILED;
-	op->result = GNOME_KEYRING_RESULT_OK;
-
-	op->user_callback_type = callback_type;
-	op->user_callback = callback;
-	op->user_data = user_data;
-	op->destroy_user_data = destroy_user_data;
-	
-	op->socket = connect_to_daemon (TRUE);
-
-	if (op->socket < 0) {
-		schedule_op_failed (op, GNOME_KEYRING_RESULT_NO_KEYRING_DAEMON);
-	} else  {
-		op->state = STATE_WRITING_CREDS;
-		op->send_buffer = g_string_new (NULL);
-		op->send_pos = 0;
-		
-		channel = g_io_channel_unix_new (op->socket);
-		op->io_watch = g_io_add_watch (channel,
-					       G_IO_OUT | G_IO_HUP,
-					       operation_io, op);
-		g_io_channel_unref (channel);
-	} 
-	
-	return op;
-}
-
-static GnomeKeyringResult
-run_sync_operation (GString *buffer,
-		    GString *receive_buffer)
-{
-	GnomeKeyringResult res;
-	int socket;
-	guint32 packet_size;
-
-	g_assert (buffer != NULL);
-	g_assert (receive_buffer != NULL);
-
-	socket = connect_to_daemon (FALSE);
-	if (socket < 0) {
-		return GNOME_KEYRING_RESULT_NO_KEYRING_DAEMON;
-	}
-	res = write_credentials_byte_sync (socket);
-	if (res != GNOME_KEYRING_RESULT_OK) {
-		close (socket);
-		return res;
-	}
-
-	if (write_all (socket,
-		       buffer->str, buffer->len) < 0) {
-		close (socket);
-		return GNOME_KEYRING_RESULT_IO_ERROR;
-	}
-
-	g_string_set_size (receive_buffer, 4);
-	if (read_all (socket, receive_buffer->str, 4) < 0) {
-		close (socket);
-		return GNOME_KEYRING_RESULT_IO_ERROR;
-	}
-
-	if (!gnome_keyring_proto_decode_packet_size (receive_buffer,
-						     &packet_size) ||
-	    packet_size < 4) {
-		close (socket);
-		return GNOME_KEYRING_RESULT_IO_ERROR;
-	}
-	
-	g_string_set_size (receive_buffer, packet_size);
-	if (read_all (socket, receive_buffer->str + 4, packet_size - 4) < 0) {
-		close (socket);
-		return GNOME_KEYRING_RESULT_IO_ERROR;
-	}
-	close (socket);
-	
-	return GNOME_KEYRING_RESULT_OK;
-}
+#include "gnome-keyring-service.h"
 
 gboolean
 gnome_keyring_is_available (void)
 {
-	int socket;
-	
-	socket = connect_to_daemon (FALSE);
-	if (socket < 0) {
+	SecretService *service;
+	GnomeKeyringResult result;
+
+	service = keyring_service_open (SECRET_SERVICE_OPEN_SESSION, NULL, &result);
+	if (service == NULL)
 		return FALSE;
-	}
-	close (socket);
+	keyring_service_close (service);
 	return TRUE;
 }
 
-
-void
-gnome_keyring_cancel_request (gpointer request)
+static GnomeKeyringResult
+set_default_keyring (const KeyringRequest *request, KeyringReply *reply, GCancellable *cancellable)
 {
-	GnomeKeyringOperation *op;
-
-	op = request;
-
-	schedule_op_failed (op, GNOME_KEYRING_RESULT_CANCELLED);
-}
-
-static void
-gnome_keyring_standard_reply (GnomeKeyringOperation *op)
-{
+	SecretService *service;
 	GnomeKeyringResult result;
-	GnomeKeyringOperationDoneCallback callback;
+	GVariant *answer;
+	GError *error = NULL;
+	char *path = NULL;
 
-	g_assert (op->user_callback_type == CALLBACK_DONE);
-	
-	callback = op->user_callback;
-	
-	if (!gnome_keyring_proto_decode_result_reply (op->receive_buffer, &result)) {
-		(*callback) (GNOME_KEYRING_RESULT_IO_ERROR, op->user_data);
-	} else {
-		(*callback) (result, op->user_data);
+	service = keyring_service_open (SECRET_SERVICE_NONE, cancellable, &result);
+	if (service == NULL)
+		return result;
+
+	if (request->keyring != NULL)
+		result = keyring_find_path (service, request->keyring, cancellable, &path);
+	if (result == GNOME_KEYRING_RESULT_OK) {
+		answer = keyring_service_call (service, SERVICE_PATH, SERVICE_INTERFACE, "SetAlias",
+					       g_variant_new ("(so)", "default", path != NULL ? path : "/"), cancellable, &error);
+		if (answer != NULL)
+			g_variant_unref (answer);
+		else
+			result = keyring_result_from_error (error);
 	}
-}
 
-static void
-gnome_keyring_string_reply (GnomeKeyringOperation *op)
-{
-	GnomeKeyringResult result;
-	GnomeKeyringOperationGetStringCallback callback;
-	char *string;
-
-	g_assert (op->user_callback_type == CALLBACK_GET_STRING);
-
-	callback = op->user_callback;
-	
-	if (!gnome_keyring_proto_decode_result_string_reply (op->receive_buffer, &result, &string)) {
-		(*callback) (GNOME_KEYRING_RESULT_IO_ERROR, NULL, op->user_data);
-	} else {
-		(*callback) (result, string, op->user_data);
-		g_free (string);
-	}
-}
-
-static void
-gnome_keyring_int_reply (GnomeKeyringOperation *op)
-{
-	GnomeKeyringResult result;
-	GnomeKeyringOperationGetIntCallback callback;
-	guint32 integer;
-
-	g_assert (op->user_callback_type == CALLBACK_GET_INT);
-
-	callback = op->user_callback;
-	
-	if (!gnome_keyring_proto_decode_result_integer_reply (op->receive_buffer, &result, &integer)) {
-		(*callback) (GNOME_KEYRING_RESULT_IO_ERROR, 0, op->user_data);
-	} else {
-		(*callback) (result, integer, op->user_data);
-	}
+	g_free (path);
+	keyring_service_close (service);
+	return result;
 }
 
 gpointer
@@ -568,53 +76,42 @@ gnome_keyring_set_default_keyring (const char                             *keyri
 				   gpointer                                data,
 				   GDestroyNotify                          destroy_data)
 {
-	GnomeKeyringOperation *op;
-	
-	op = start_operation (callback, CALLBACK_DONE, data, destroy_data);
-	if (op->state == STATE_FAILED) {
-		return op;
-	}
+	const KeyringRequest request = { .keyring = (char *) keyring };
 
-	if (!gnome_keyring_proto_encode_op_string (op->send_buffer,
-						   GNOME_KEYRING_OP_SET_DEFAULT_KEYRING,
-						   keyring)) {
-		schedule_op_failed (op, GNOME_KEYRING_RESULT_BAD_ARGUMENTS);
-	}
-
-	op->reply_handler = gnome_keyring_standard_reply;
-	return op;
+	return keyring_start (set_default_keyring, &request, keyring_deliver_done, G_CALLBACK (callback), data, destroy_data);
 }
 
-GnomeKeyringResult 
+GnomeKeyringResult
 gnome_keyring_set_default_keyring_sync (const char *keyring)
 {
-	GString *send, *receive;
-	GnomeKeyringResult res;
+	const KeyringRequest request = { .keyring = (char *) keyring };
 
-	send = g_string_new (NULL);
-	
-	if (!gnome_keyring_proto_encode_op_string (send,
-						   GNOME_KEYRING_OP_SET_DEFAULT_KEYRING,
-						   keyring)) {
-		g_string_free (send, TRUE);
-		return GNOME_KEYRING_RESULT_BAD_ARGUMENTS;
+	return keyring_run (set_default_keyring, &request, NULL);
+}
+
+static GnomeKeyringResult
+get_default_keyring (const KeyringRequest *request, KeyringReply *reply, GCancellable *cancellable)
+{
+	SecretService *service;
+	GnomeKeyringResult result;
+	char *path;
+
+	service = keyring_service_open (SECRET_SERVICE_NONE, cancellable, &result);
+	if (service == NULL)
+		return result;
+
+	result = keyring_find_path (service, NULL, cancellable, &path);
+	if (result == GNOME_KEYRING_RESULT_OK) {
+		reply->value = keyring_name_from_path (path);
+		reply->free_value = g_free;
+		g_free (path);
+	} else if (result == GNOME_KEYRING_RESULT_NO_SUCH_KEYRING) {
+		/* The name is NULL when there is no default keyring. */
+		result = GNOME_KEYRING_RESULT_OK;
 	}
 
-	receive = g_string_new (NULL);
-	res = run_sync_operation (send, receive);
-	g_string_free (send, TRUE);
-	if (res != GNOME_KEYRING_RESULT_OK) {
-		g_string_free (receive, TRUE);
-		return res;
-	}
-
-	if (!gnome_keyring_proto_decode_result_reply (receive, &res)) {
-		g_string_free (receive, TRUE);
-		return GNOME_KEYRING_RESULT_IO_ERROR;
-	}
- 	g_string_free (receive, TRUE);
-
-	return res;
+	keyring_service_close (service);
+	return result;
 }
 
 gpointer
@@ -622,186 +119,221 @@ gnome_keyring_get_default_keyring (GnomeKeyringOperationGetStringCallback  callb
 				   gpointer                                data,
 				   GDestroyNotify                          destroy_data)
 {
-	GnomeKeyringOperation *op;
-	
-	op = start_operation (callback, CALLBACK_GET_STRING, data, destroy_data);
-	if (op->state == STATE_FAILED) {
-		return op;
-	}
+	const KeyringRequest request = { 0 };
 
-	if (!gnome_keyring_proto_encode_op_only (op->send_buffer,
-						 GNOME_KEYRING_OP_GET_DEFAULT_KEYRING)) {
-		schedule_op_failed (op, GNOME_KEYRING_RESULT_BAD_ARGUMENTS);
-	}
-
-	op->reply_handler = gnome_keyring_string_reply;
-	return op;
+	return keyring_start (get_default_keyring, &request, keyring_deliver_string, G_CALLBACK (callback), data, destroy_data);
 }
 
-GnomeKeyringResult 
+GnomeKeyringResult
 gnome_keyring_get_default_keyring_sync (char **keyring)
 {
-	GString *send;
-	GString *receive;
-	GnomeKeyringResult res;
+	const KeyringRequest request = { 0 };
+	KeyringReply reply = { 0 };
+	GnomeKeyringResult result;
 
-	send = g_string_new (NULL);
-	
-	*keyring = NULL;
-
-	if (!gnome_keyring_proto_encode_op_only (send,
-						 GNOME_KEYRING_OP_GET_DEFAULT_KEYRING)) {
-		g_string_free (send, TRUE);
-		return GNOME_KEYRING_RESULT_BAD_ARGUMENTS;
-	}
-
-	receive = g_string_new (NULL);
-
-	res = run_sync_operation (send, receive);
-	g_string_free (send, TRUE);
-	if (res != GNOME_KEYRING_RESULT_OK) {
-		g_string_free (receive, TRUE);
-		return res;
-	}
-
-	if (!gnome_keyring_proto_decode_result_string_reply (receive, &res, keyring)) {
-		g_string_free (receive, TRUE);
-		return GNOME_KEYRING_RESULT_IO_ERROR;
-	}
-	g_string_free (receive, TRUE);
-	
-	return res;
+	result = keyring_run (get_default_keyring, &request, &reply);
+	*keyring = reply.value;
+	return result;
 }
 
 static void
-gnome_keyring_list_keyring_names_reply (GnomeKeyringOperation *op)
+free_names (gpointer names)
 {
-	GnomeKeyringResult result;
-	GnomeKeyringOperationGetListCallback callback;
-	GList *names;
+	g_list_free_full (names, g_free);
+}
 
-	callback = op->user_callback;
-	
-	if (!gnome_keyring_proto_decode_result_string_list_reply (op->receive_buffer, &result, &names)) {
-		(*callback) (GNOME_KEYRING_RESULT_IO_ERROR, NULL, op->user_data);
-	} else {
-		(*callback) (result, names, op->user_data);
-		g_list_foreach (names, (GFunc) g_free, NULL);
-		g_list_free (names);
+static GnomeKeyringResult
+get_collections (SecretService *service, GCancellable *cancellable, GVariant **paths)
+{
+	GVariant *properties;
+	GError *error = NULL;
+
+	properties = keyring_service_get_properties (service, SERVICE_PATH, SERVICE_INTERFACE, cancellable, &error);
+	if (properties == NULL)
+		return keyring_result_from_error (error);
+	*paths = g_variant_lookup_value (properties, "Collections", G_VARIANT_TYPE_OBJECT_PATH_ARRAY);
+	g_variant_unref (properties);
+	return *paths != NULL ? GNOME_KEYRING_RESULT_OK : GNOME_KEYRING_RESULT_IO_ERROR;
+}
+
+static GnomeKeyringResult
+list_keyring_names (const KeyringRequest *request, KeyringReply *reply, GCancellable *cancellable)
+{
+	SecretService *service;
+	GnomeKeyringResult result;
+	GVariant *paths;
+	GVariantIter iter;
+	const char *path;
+	char *name;
+	GList *names = NULL;
+
+	service = keyring_service_open (SECRET_SERVICE_NONE, cancellable, &result);
+	if (service == NULL)
+		return result;
+
+	result = get_collections (service, cancellable, &paths);
+	if (result == GNOME_KEYRING_RESULT_OK) {
+		g_variant_iter_init (&iter, paths);
+		while (g_variant_iter_next (&iter, "&o", &path)) {
+			name = keyring_name_from_path (path);
+			if (name != NULL)
+				names = g_list_prepend (names, name);
+		}
+		reply->value = g_list_reverse (names);
+		reply->free_value = free_names;
+		g_variant_unref (paths);
 	}
+
+	keyring_service_close (service);
+	return result;
 }
 
 gpointer
-gnome_keyring_list_keyring_names  (GnomeKeyringOperationGetListCallback    callback,
-				   gpointer                                data,
-				   GDestroyNotify                          destroy_data)
+gnome_keyring_list_keyring_names (GnomeKeyringOperationGetListCallback    callback,
+				  gpointer                                data,
+				  GDestroyNotify                          destroy_data)
 {
-	GnomeKeyringOperation *op;
-	
-	op = start_operation (callback, CALLBACK_GET_LIST, data, destroy_data);
-	if (op->state == STATE_FAILED) {
-		return op;
-	}
+	const KeyringRequest request = { 0 };
 
-	if (!gnome_keyring_proto_encode_op_only (op->send_buffer,
-						 GNOME_KEYRING_OP_LIST_KEYRINGS)) {
-		schedule_op_failed (op, GNOME_KEYRING_RESULT_BAD_ARGUMENTS);
-	}
-
-	op->reply_handler = gnome_keyring_list_keyring_names_reply;
-	return op;
+	return keyring_start (list_keyring_names, &request, keyring_deliver_list, G_CALLBACK (callback), data, destroy_data);
 }
 
-GnomeKeyringResult 
+GnomeKeyringResult
 gnome_keyring_list_keyring_names_sync (GList **keyrings)
 {
-	GString *send;
-	GString *receive;
-	GnomeKeyringResult res;
+	const KeyringRequest request = { 0 };
+	KeyringReply reply = { 0 };
+	GnomeKeyringResult result;
 
-	send = g_string_new (NULL);
-	
-	*keyrings = NULL;
-
-	if (!gnome_keyring_proto_encode_op_only (send,
-						 GNOME_KEYRING_OP_LIST_KEYRINGS)) {
-		g_string_free (send, TRUE);
-		return GNOME_KEYRING_RESULT_BAD_ARGUMENTS;
-	}
-
-	receive = g_string_new (NULL);
-
-	res = run_sync_operation (send, receive);
-	g_string_free (send, TRUE);
-	if (res != GNOME_KEYRING_RESULT_OK) {
-		g_string_free (receive, TRUE);
-		return res;
-	}
-
-	if (!gnome_keyring_proto_decode_result_string_list_reply (receive, &res, keyrings)) {
-		g_string_free (receive, TRUE);
-		return GNOME_KEYRING_RESULT_IO_ERROR;
-	}
-	g_string_free (receive, TRUE);
-	
-	return res;
+	result = keyring_run (list_keyring_names, &request, &reply);
+	*keyrings = reply.value;
+	return result;
 }
- 
+
+static GnomeKeyringResult
+lock_paths (SecretService *service, const char **paths, GCancellable *cancellable)
+{
+	GError *error = NULL;
+	char **locked = NULL;
+
+	secret_service_lock_dbus_paths_sync (service, paths, cancellable, &locked, &error);
+	g_strfreev (locked);
+	return error != NULL ? keyring_result_from_error (error) : GNOME_KEYRING_RESULT_OK;
+}
+
+static GnomeKeyringResult
+lock_all (const KeyringRequest *request, KeyringReply *reply, GCancellable *cancellable)
+{
+	SecretService *service;
+	GnomeKeyringResult result;
+	GVariant *paths;
+	const char **path_array;
+
+	service = keyring_service_open (SECRET_SERVICE_NONE, cancellable, &result);
+	if (service == NULL)
+		return result;
+
+	result = get_collections (service, cancellable, &paths);
+	if (result == GNOME_KEYRING_RESULT_OK) {
+		path_array = g_variant_get_objv (paths, NULL);
+		if (path_array[0] != NULL)
+			result = lock_paths (service, path_array, cancellable);
+		g_free (path_array);
+		g_variant_unref (paths);
+	}
+
+	keyring_service_close (service);
+	return result;
+}
+
 gpointer
 gnome_keyring_lock_all (GnomeKeyringOperationDoneCallback       callback,
 			gpointer                                data,
 			GDestroyNotify                          destroy_data)
 {
-	GnomeKeyringOperation *op;
-	
-	op = start_operation (callback, CALLBACK_DONE, data, destroy_data);
-	if (op->state == STATE_FAILED) {
-		return op;
-	}
+	const KeyringRequest request = { 0 };
 
-	if (!gnome_keyring_proto_encode_op_only (op->send_buffer,
-						 GNOME_KEYRING_OP_LOCK_ALL)) {
-		schedule_op_failed (op, GNOME_KEYRING_RESULT_BAD_ARGUMENTS);
-	}
-
-	op->reply_handler = gnome_keyring_standard_reply;
-	return op;
+	return keyring_start (lock_all, &request, keyring_deliver_done, G_CALLBACK (callback), data, destroy_data);
 }
 
-GnomeKeyringResult 
+GnomeKeyringResult
 gnome_keyring_lock_all_sync (void)
 {
-	GString *send, *receive;
-	GnomeKeyringResult res;
+	const KeyringRequest request = { 0 };
 
-	send = g_string_new (NULL);
-
-	if (!gnome_keyring_proto_encode_op_only (send,
-						 GNOME_KEYRING_OP_LOCK_ALL)) {
-		g_string_free (send, TRUE);
-		return GNOME_KEYRING_RESULT_BAD_ARGUMENTS;
-	}
-
- 	receive = g_string_new (NULL);
-	res = run_sync_operation (send, receive);
-	g_string_free (send, TRUE);
-	if (res != GNOME_KEYRING_RESULT_OK) {
-		g_string_free (receive, TRUE);
-		return res;
-	}
-
-        if (!gnome_keyring_proto_decode_result_reply (receive, &res)) {
-                g_string_free (receive, TRUE);
-                return GNOME_KEYRING_RESULT_IO_ERROR;
-        }
-        g_string_free (receive, TRUE);
-
-        return res;
+	return keyring_run (lock_all, &request, NULL);
 }
 
+static GVariant *
+encode_password (SecretService *service, const char *password)
+{
+	SecretValue *value = secret_value_new (password, -1, "text/plain");
+	GVariant *encoded = g_variant_ref_sink (secret_service_encode_dbus_secret (service, value));
 
+	secret_value_unref (value);
+	return encoded;
+}
 
-/* NULL password means ask user */
+/* Only GNOME's service takes a password from a program. Frees the error when it returns TRUE. */
+static gboolean
+password_unsupported (GError **error)
+{
+	if (!g_error_matches (*error, G_DBUS_ERROR, G_DBUS_ERROR_UNKNOWN_METHOD) &&
+	    !g_error_matches (*error, G_DBUS_ERROR, G_DBUS_ERROR_UNKNOWN_INTERFACE))
+		return FALSE;
+	g_clear_error (error);
+	return TRUE;
+}
+
+static GnomeKeyringResult
+create_keyring (const KeyringRequest *request, KeyringReply *reply, GCancellable *cancellable)
+{
+	SecretService *service;
+	GnomeKeyringResult result;
+	char *path = NULL;
+	gboolean with_prompt = request->secret == NULL;
+
+	if (request->keyring == NULL)
+		return GNOME_KEYRING_RESULT_BAD_ARGUMENTS;
+
+	service = keyring_service_open (SECRET_SERVICE_OPEN_SESSION, cancellable, &result);
+	if (service == NULL)
+		return result;
+
+	result = keyring_find_path (service, request->keyring, cancellable, &path);
+	g_clear_pointer (&path, g_free);
+	if (result != GNOME_KEYRING_RESULT_NO_SUCH_KEYRING) {
+		keyring_service_close (service);
+		return result == GNOME_KEYRING_RESULT_OK ? GNOME_KEYRING_RESULT_ALREADY_EXISTS : result;
+	}
+	result = GNOME_KEYRING_RESULT_OK;
+
+	if (!with_prompt) {
+		GVariantBuilder builder;
+		GVariant *password, *answer;
+		GError *error = NULL;
+
+		g_variant_builder_init (&builder, G_VARIANT_TYPE ("a{sv}"));
+		g_variant_builder_add (&builder, "{sv}", COLLECTION_INTERFACE ".Label", g_variant_new_string (request->keyring));
+		password = encode_password (service, request->secret);
+		answer = keyring_service_call (service, SERVICE_PATH, PASSWORD_INTERFACE, "CreateWithMasterPassword",
+					       g_variant_new ("(a{sv}@(oayays))", &builder, password), cancellable, &error);
+		g_variant_unref (password);
+		if (answer != NULL)
+			g_variant_unref (answer);
+		else if (password_unsupported (&error))
+			with_prompt = TRUE;
+		else
+			result = keyring_result_from_error (error);
+	}
+	if (with_prompt)
+		result = keyring_create_with_prompt (service, request->keyring, NULL, cancellable, &path);
+
+	g_free (path);
+	keyring_service_close (service);
+	return result;
+}
+
 gpointer
 gnome_keyring_create (const char                                  *keyring_name,
 		      const char                                  *password,
@@ -809,55 +341,82 @@ gnome_keyring_create (const char                                  *keyring_name,
 		      gpointer                                     data,
 		      GDestroyNotify                               destroy_data)
 {
-	GnomeKeyringOperation *op;
-	
-	op = start_operation (callback, CALLBACK_DONE, data, destroy_data);
-	if (op->state == STATE_FAILED) {
-		return op;
-	}
-	
-	if (!gnome_keyring_proto_encode_op_string_string (op->send_buffer,
-							  GNOME_KEYRING_OP_CREATE_KEYRING,
-							  keyring_name, password)) {
-		schedule_op_failed (op, GNOME_KEYRING_RESULT_BAD_ARGUMENTS);
-	}
+	const KeyringRequest request = { .keyring = (char *) keyring_name, .secret = (char *) password };
 
-	op->reply_handler = gnome_keyring_standard_reply;
-	
-	return op;
+	return keyring_start (create_keyring, &request, keyring_deliver_done, G_CALLBACK (callback), data, destroy_data);
 }
 
 GnomeKeyringResult
 gnome_keyring_create_sync (const char *keyring_name,
 			   const char *password)
 {
-	GString *send, *receive;
-	GnomeKeyringResult res;
-	
-	send = g_string_new (NULL);
-	
-	if (!gnome_keyring_proto_encode_op_string_string (send,
-							  GNOME_KEYRING_OP_CREATE_KEYRING,
-							  keyring_name, password)) {
-		g_string_free (send, TRUE);
-		return GNOME_KEYRING_RESULT_BAD_ARGUMENTS;
-	}
-	
- 	receive = g_string_new (NULL);
-	res = run_sync_operation (send, receive);
-	g_string_free (send, TRUE);
-	if (res != GNOME_KEYRING_RESULT_OK) {
-		g_string_free (receive, TRUE);
-		return res;
-	}
+	const KeyringRequest request = { .keyring = (char *) keyring_name, .secret = (char *) password };
 
-        if (!gnome_keyring_proto_decode_result_reply (receive, &res)) {
-                g_string_free (receive, TRUE);
-                return GNOME_KEYRING_RESULT_IO_ERROR;
-        }
-        g_string_free (receive, TRUE);
+	return keyring_run (create_keyring, &request, NULL);
+}
 
-        return res;
+static GnomeKeyringResult
+get_info (SecretService *service, const char *path, GCancellable *cancellable, GnomeKeyringInfo **info)
+{
+	GVariant *properties;
+	GError *error = NULL;
+	guint64 created = 0, modified = 0;
+
+	properties = keyring_service_get_properties (service, path, COLLECTION_INTERFACE, cancellable, &error);
+	if (properties == NULL)
+		return keyring_result_from_error (error);
+
+	*info = g_new0 (GnomeKeyringInfo, 1);
+	g_variant_lookup (properties, "Locked", "b", &(*info)->is_locked);
+	g_variant_lookup (properties, "Created", "t", &created);
+	g_variant_lookup (properties, "Modified", "t", &modified);
+	(*info)->ctime = (time_t) created;
+	(*info)->mtime = (time_t) modified;
+	g_variant_unref (properties);
+	return GNOME_KEYRING_RESULT_OK;
+}
+
+static GnomeKeyringResult
+unlock_keyring (const KeyringRequest *request, KeyringReply *reply, GCancellable *cancellable)
+{
+	SecretService *service;
+	GnomeKeyringResult result;
+	GnomeKeyringInfo *info = NULL;
+	char *path;
+	gboolean with_prompt = request->secret == NULL;
+
+	service = keyring_service_open (SECRET_SERVICE_OPEN_SESSION, cancellable, &result);
+	if (service == NULL)
+		return result;
+
+	result = keyring_find_path (service, request->keyring, cancellable, &path);
+	if (result == GNOME_KEYRING_RESULT_OK)
+		result = get_info (service, path, cancellable, &info);
+	if (result == GNOME_KEYRING_RESULT_OK && !info->is_locked)
+		result = GNOME_KEYRING_RESULT_ALREADY_UNLOCKED;
+
+	if (result == GNOME_KEYRING_RESULT_OK && !with_prompt) {
+		GVariant *password, *answer;
+		GError *error = NULL;
+
+		password = encode_password (service, request->secret);
+		answer = keyring_service_call (service, SERVICE_PATH, PASSWORD_INTERFACE, "UnlockWithMasterPassword",
+					       g_variant_new ("(o@(oayays))", path, password), cancellable, &error);
+		g_variant_unref (password);
+		if (answer != NULL)
+			g_variant_unref (answer);
+		else if (password_unsupported (&error))
+			with_prompt = TRUE;
+		else
+			result = keyring_result_from_error (error);
+	}
+	if (result == GNOME_KEYRING_RESULT_OK && with_prompt)
+		result = keyring_unlock_path (service, path, cancellable);
+
+	g_clear_pointer (&info, gnome_keyring_info_free);
+	g_free (path);
+	keyring_service_close (service);
+	return result;
 }
 
 gpointer
@@ -867,55 +426,41 @@ gnome_keyring_unlock (const char                                  *keyring,
 		      gpointer                                     data,
 		      GDestroyNotify                               destroy_data)
 {
-	GnomeKeyringOperation *op;
-	
-	op = start_operation (callback, CALLBACK_DONE, data, destroy_data);
-	if (op->state == STATE_FAILED) {
-		return op;
-	}
-	
-	if (!gnome_keyring_proto_encode_op_string_string (op->send_buffer,
-							  GNOME_KEYRING_OP_UNLOCK_KEYRING,
-							  keyring, password)) {
-		schedule_op_failed (op, GNOME_KEYRING_RESULT_BAD_ARGUMENTS);
-	}
+	const KeyringRequest request = { .keyring = (char *) keyring, .secret = (char *) password };
 
-	op->reply_handler = gnome_keyring_standard_reply;
-	
-	return op;
+	return keyring_start (unlock_keyring, &request, keyring_deliver_done, G_CALLBACK (callback), data, destroy_data);
 }
 
 GnomeKeyringResult
 gnome_keyring_unlock_sync (const char *keyring,
 			   const char *password)
 {
-	GString *send, *receive;
-	GnomeKeyringResult res;
-	
-	send = g_string_new (NULL);
-	
-	if (!gnome_keyring_proto_encode_op_string_string (send,
-							  GNOME_KEYRING_OP_UNLOCK_KEYRING,
-							  keyring, password)) {
-		g_string_free (send, TRUE);
-		return GNOME_KEYRING_RESULT_BAD_ARGUMENTS;
-	}
-	
- 	receive = g_string_new (NULL);
-	res = run_sync_operation (send, receive);
-	g_string_free (send, TRUE);
-	if (res != GNOME_KEYRING_RESULT_OK) {
-		g_string_free (receive, TRUE);
-		return res;
+	const KeyringRequest request = { .keyring = (char *) keyring, .secret = (char *) password };
+
+	return keyring_run (unlock_keyring, &request, NULL);
+}
+
+static GnomeKeyringResult
+lock_keyring (const KeyringRequest *request, KeyringReply *reply, GCancellable *cancellable)
+{
+	SecretService *service;
+	GnomeKeyringResult result;
+	char *path;
+
+	service = keyring_service_open (SECRET_SERVICE_NONE, cancellable, &result);
+	if (service == NULL)
+		return result;
+
+	result = keyring_find_path (service, request->keyring, cancellable, &path);
+	if (result == GNOME_KEYRING_RESULT_OK) {
+		const char *paths[] = { path, NULL };
+
+		result = lock_paths (service, paths, cancellable);
+		g_free (path);
 	}
 
-        if (!gnome_keyring_proto_decode_result_reply (receive, &res)) {
-                g_string_free (receive, TRUE);
-                return GNOME_KEYRING_RESULT_IO_ERROR;
-        }
-        g_string_free (receive, TRUE);
-
-	return res;
+	keyring_service_close (service);
+	return result;
 }
 
 gpointer
@@ -924,54 +469,41 @@ gnome_keyring_lock (const char                                  *keyring,
 		    gpointer                                     data,
 		    GDestroyNotify                               destroy_data)
 {
-	GnomeKeyringOperation *op;
-	
-	op = start_operation (callback, CALLBACK_DONE, data, destroy_data);
-	if (op->state == STATE_FAILED) {
-		return op;
-	}
-	
-	if (!gnome_keyring_proto_encode_op_string (op->send_buffer,
-						   GNOME_KEYRING_OP_LOCK_KEYRING,
-						   keyring)) {
-		schedule_op_failed (op, GNOME_KEYRING_RESULT_BAD_ARGUMENTS);
-	}
-	
-	op->reply_handler = gnome_keyring_standard_reply;
-	
-	return op;
+	const KeyringRequest request = { .keyring = (char *) keyring };
+
+	return keyring_start (lock_keyring, &request, keyring_deliver_done, G_CALLBACK (callback), data, destroy_data);
 }
 
 GnomeKeyringResult
 gnome_keyring_lock_sync (const char *keyring)
 {
-	GString *send, *receive;
-	GnomeKeyringResult res;
-	
-	send = g_string_new (NULL);
-	
-	if (!gnome_keyring_proto_encode_op_string (send,
-						   GNOME_KEYRING_OP_LOCK_KEYRING,
-						   keyring)) {
-		g_string_free (send, TRUE);
+	const KeyringRequest request = { .keyring = (char *) keyring };
+
+	return keyring_run (lock_keyring, &request, NULL);
+}
+
+static GnomeKeyringResult
+delete_keyring (const KeyringRequest *request, KeyringReply *reply, GCancellable *cancellable)
+{
+	SecretService *service;
+	GnomeKeyringResult result;
+	char *path;
+
+	if (request->keyring == NULL)
 		return GNOME_KEYRING_RESULT_BAD_ARGUMENTS;
-	}
-	
- 	receive = g_string_new (NULL);
-	res = run_sync_operation (send, receive);
-	g_string_free (send, TRUE);
-	if (res != GNOME_KEYRING_RESULT_OK) {
-		g_string_free (receive, TRUE);
-		return res;
+
+	service = keyring_service_open (SECRET_SERVICE_NONE, cancellable, &result);
+	if (service == NULL)
+		return result;
+
+	result = keyring_find_path (service, request->keyring, cancellable, &path);
+	if (result == GNOME_KEYRING_RESULT_OK) {
+		result = keyring_delete_object (service, path, COLLECTION_INTERFACE, cancellable);
+		g_free (path);
 	}
 
-        if (!gnome_keyring_proto_decode_result_reply (receive, &res)) {
-                g_string_free (receive, TRUE);
-                return GNOME_KEYRING_RESULT_IO_ERROR;
-        }
-        g_string_free (receive, TRUE);
-
-        return res;
+	keyring_service_close (service);
+	return result;
 }
 
 gpointer
@@ -980,71 +512,47 @@ gnome_keyring_delete (const char                                  *keyring,
 		      gpointer                                     data,
 		      GDestroyNotify                               destroy_data)
 {
-	GnomeKeyringOperation *op;
-	
-	op = start_operation (callback, CALLBACK_DONE, data, destroy_data);
-	if (op->state == STATE_FAILED) {
-		return op;
-	}
-	
-	if (!gnome_keyring_proto_encode_op_string (op->send_buffer,
-						   GNOME_KEYRING_OP_DELETE_KEYRING,
-						   keyring)) {
-		schedule_op_failed (op, GNOME_KEYRING_RESULT_BAD_ARGUMENTS);
-	}
-	
-	op->reply_handler = gnome_keyring_standard_reply;
-	
-	return op;
+	const KeyringRequest request = { .keyring = (char *) keyring };
+
+	return keyring_start (delete_keyring, &request, keyring_deliver_done, G_CALLBACK (callback), data, destroy_data);
 }
 
 GnomeKeyringResult
 gnome_keyring_delete_sync (const char *keyring)
 {
-	GString *send, *receive;
-	GnomeKeyringResult res;
-	
-	send = g_string_new (NULL);
-	
-	if (!gnome_keyring_proto_encode_op_string (send,
-						   GNOME_KEYRING_OP_DELETE_KEYRING,
-						   keyring)) {
-		g_string_free (send, TRUE);
-		return GNOME_KEYRING_RESULT_BAD_ARGUMENTS;
-	}
-	
- 	receive = g_string_new (NULL);
-	res = run_sync_operation (send, receive);
-	g_string_free (send, TRUE);
-	if (res != GNOME_KEYRING_RESULT_OK) {
-		g_string_free (receive, TRUE);
-		return res;
-	}
+	const KeyringRequest request = { .keyring = (char *) keyring };
 
-        if (!gnome_keyring_proto_decode_result_reply (receive, &res)) {
-                g_string_free (receive, TRUE);
-                return GNOME_KEYRING_RESULT_IO_ERROR;
-        }
-        g_string_free (receive, TRUE);
-
-        return res;
+	return keyring_run (delete_keyring, &request, NULL);
 }
 
 static void
-gnome_keyring_get_keyring_info_reply (GnomeKeyringOperation *op)
+free_info (gpointer info)
 {
-	GnomeKeyringResult result;
-	GnomeKeyringOperationGetKeyringInfoCallback callback;
-	GnomeKeyringInfo *info;
+	gnome_keyring_info_free (info);
+}
 
-	callback = op->user_callback;
-	
-	if (!gnome_keyring_proto_decode_get_keyring_info_reply (op->receive_buffer, &result, &info)) {
-		(*callback) (GNOME_KEYRING_RESULT_IO_ERROR, NULL, op->user_data);
-	} else {
-		(*callback) (result, info, op->user_data);
-		gnome_keyring_info_free (info);
+static GnomeKeyringResult
+get_keyring_info (const KeyringRequest *request, KeyringReply *reply, GCancellable *cancellable)
+{
+	SecretService *service;
+	GnomeKeyringResult result;
+	GnomeKeyringInfo *info = NULL;
+	char *path;
+
+	service = keyring_service_open (SECRET_SERVICE_NONE, cancellable, &result);
+	if (service == NULL)
+		return result;
+
+	result = keyring_find_path (service, request->keyring, cancellable, &path);
+	if (result == GNOME_KEYRING_RESULT_OK) {
+		result = get_info (service, path, cancellable, &info);
+		reply->value = info;
+		reply->free_value = free_info;
+		g_free (path);
 	}
+
+	keyring_service_close (service);
+	return result;
 }
 
 gpointer
@@ -1053,58 +561,39 @@ gnome_keyring_get_info (const char                                  *keyring,
 			gpointer                                     data,
 			GDestroyNotify                               destroy_data)
 {
-	GnomeKeyringOperation *op;
-	
-	op = start_operation (callback, CALLBACK_GET_KEYRING_INFO, data, destroy_data);
-	if (op->state == STATE_FAILED) {
-		return op;
-	}
-	
-	if (!gnome_keyring_proto_encode_op_string (op->send_buffer,
-						   GNOME_KEYRING_OP_GET_KEYRING_INFO,
-						   keyring)) {
-		schedule_op_failed (op, GNOME_KEYRING_RESULT_BAD_ARGUMENTS);
-	}
-	
-	op->reply_handler = gnome_keyring_get_keyring_info_reply;
-	
-	return op;
+	const KeyringRequest request = { .keyring = (char *) keyring };
+
+	return keyring_start (get_keyring_info, &request, keyring_deliver_keyring_info, G_CALLBACK (callback), data, destroy_data);
 }
 
 GnomeKeyringResult
 gnome_keyring_get_info_sync (const char        *keyring,
 			     GnomeKeyringInfo **info)
 {
-	GString *send;
-	GString *receive;
-	GnomeKeyringResult res;
+	const KeyringRequest request = { .keyring = (char *) keyring };
+	KeyringReply reply = { 0 };
+	GnomeKeyringResult result;
 
-	send = g_string_new (NULL);
-	
-	*info = NULL;
+	result = keyring_run (get_keyring_info, &request, &reply);
+	*info = reply.value;
+	return result;
+}
 
-	if (!gnome_keyring_proto_encode_op_only (send,
-						 GNOME_KEYRING_OP_GET_KEYRING_INFO)) {
-		g_string_free (send, TRUE);
-		return GNOME_KEYRING_RESULT_BAD_ARGUMENTS;
-	}
+/* The service has its own settings for locking, so there is nothing to set. */
+static GnomeKeyringResult
+check_keyring (const KeyringRequest *request, KeyringReply *reply, GCancellable *cancellable)
+{
+	SecretService *service;
+	GnomeKeyringResult result;
+	char *path;
 
-	receive = g_string_new (NULL);
-
-	res = run_sync_operation (send, receive);
-	g_string_free (send, TRUE);
-	if (res != GNOME_KEYRING_RESULT_OK) {
-		g_string_free (receive, TRUE);
-		return res;
-	}
-
-	if (!gnome_keyring_proto_decode_get_keyring_info_reply (receive, &res, info)) {
-		g_string_free (receive, TRUE);
-		return GNOME_KEYRING_RESULT_IO_ERROR;
-	}
-	g_string_free (receive, TRUE);
-	
-	return res;
+	service = keyring_service_open (SECRET_SERVICE_NONE, cancellable, &result);
+	if (service == NULL)
+		return result;
+	result = keyring_find_path (service, request->keyring, cancellable, &path);
+	g_free (path);
+	keyring_service_close (service);
+	return result;
 }
 
 gpointer
@@ -1114,61 +603,66 @@ gnome_keyring_set_info (const char                                  *keyring,
 			gpointer                                     data,
 			GDestroyNotify                               destroy_data)
 {
-	GnomeKeyringOperation *op;
-	
-	op = start_operation (callback, CALLBACK_DONE, data, destroy_data);
-	if (op->state == STATE_FAILED) {
-		return op;
-	}
-	
-	if (!gnome_keyring_proto_encode_set_keyring_info (op->send_buffer,
-							  keyring, info)) {
-		schedule_op_failed (op, GNOME_KEYRING_RESULT_BAD_ARGUMENTS);
-	}
-	
-	op->reply_handler = gnome_keyring_standard_reply;
-	
-	return op;
+	const KeyringRequest request = { .keyring = (char *) keyring };
+
+	return keyring_start (check_keyring, &request, keyring_deliver_done, G_CALLBACK (callback), data, destroy_data);
 }
 
 GnomeKeyringResult
 gnome_keyring_set_info_sync (const char       *keyring,
 			     GnomeKeyringInfo *info)
 {
-	GString *send, *receive;
-	GnomeKeyringResult res;
-	
-	send = g_string_new (NULL);
-	
-	if (!gnome_keyring_proto_encode_set_keyring_info (send,
-							  keyring, info)) {
-		g_string_free (send, TRUE);
-		return GNOME_KEYRING_RESULT_BAD_ARGUMENTS;
-	}
-	
- 	receive = g_string_new (NULL);
-	res = run_sync_operation (send, receive);
-	g_string_free (send, TRUE);
-	g_string_free (receive, TRUE);
-	
-	return res;
+	const KeyringRequest request = { .keyring = (char *) keyring };
+
+	return keyring_run (check_keyring, &request, NULL);
 }
 
 static void
-gnome_keyring_list_item_ids_reply (GnomeKeyringOperation *op)
+free_ids (gpointer ids)
 {
-	GnomeKeyringResult result;
-	GnomeKeyringOperationGetListCallback callback;
-	GList *items;
+	g_list_free (ids);
+}
 
-	callback = op->user_callback;
-	
-	if (!gnome_keyring_proto_decode_result_int_list_reply (op->receive_buffer, &result, &items)) {
-		(*callback) (GNOME_KEYRING_RESULT_IO_ERROR, NULL, op->user_data);
-	} else {
-		(*callback) (result, items, op->user_data);
-		g_list_free (items);
+static GnomeKeyringResult
+list_item_ids (const KeyringRequest *request, KeyringReply *reply, GCancellable *cancellable)
+{
+	SecretService *service;
+	GnomeKeyringResult result;
+	GVariant *properties;
+	GVariantIter *items = NULL;
+	GError *error = NULL;
+	GList *ids = NULL;
+	const char *item;
+	char *path;
+	guint32 id;
+
+	service = keyring_service_open (SECRET_SERVICE_NONE, cancellable, &result);
+	if (service == NULL)
+		return result;
+
+	result = keyring_find_path (service, request->keyring, cancellable, &path);
+	if (result == GNOME_KEYRING_RESULT_OK) {
+		properties = keyring_service_get_properties (service, path, COLLECTION_INTERFACE, cancellable, &error);
+		g_free (path);
+		if (properties == NULL) {
+			result = keyring_result_from_error (error);
+		} else {
+			if (g_variant_lookup (properties, "Items", "ao", &items)) {
+				while (g_variant_iter_next (items, "&o", &item)) {
+					id = keyring_id_from_path (item);
+					if (id != 0)
+						ids = g_list_prepend (ids, GUINT_TO_POINTER (id));
+				}
+				g_variant_iter_free (items);
+			}
+			reply->value = g_list_reverse (ids);
+			reply->free_value = free_ids;
+			g_variant_unref (properties);
+		}
 	}
+
+	keyring_service_close (service);
+	return result;
 }
 
 gpointer
@@ -1177,1244 +671,20 @@ gnome_keyring_list_item_ids (const char                                  *keyrin
 			     gpointer                                     data,
 			     GDestroyNotify                               destroy_data)
 {
-	GnomeKeyringOperation *op;
-	
-	op = start_operation (callback, CALLBACK_GET_LIST, data, destroy_data);
-	if (op->state == STATE_FAILED) {
-		return op;
-	}
+	const KeyringRequest request = { .keyring = (char *) keyring };
 
-	if (!gnome_keyring_proto_encode_op_string (op->send_buffer,
-						   GNOME_KEYRING_OP_LIST_ITEMS,
-						   keyring)) {
-		schedule_op_failed (op, GNOME_KEYRING_RESULT_BAD_ARGUMENTS);
-	}
-
-	op->reply_handler = gnome_keyring_list_item_ids_reply;
-	return op;
+	return keyring_start (list_item_ids, &request, keyring_deliver_list, G_CALLBACK (callback), data, destroy_data);
 }
 
 GnomeKeyringResult
 gnome_keyring_list_item_ids_sync (const char  *keyring,
 				  GList      **ids)
 {
-	GString *send;
-	GString *receive;
-	GnomeKeyringResult res;
-
-	send = g_string_new (NULL);
-	
-	*ids = NULL;
-
-	if (!gnome_keyring_proto_encode_op_string (send,
-						   GNOME_KEYRING_OP_LIST_ITEMS,
-						   keyring)) {
-		g_string_free (send, TRUE);
-		return GNOME_KEYRING_RESULT_BAD_ARGUMENTS;
-	}
-
-	receive = g_string_new (NULL);
-
-	res = run_sync_operation (send, receive);
-	g_string_free (send, TRUE);
-	if (res != GNOME_KEYRING_RESULT_OK) {
-		g_string_free (receive, TRUE);
-		return res;
-	}
-
-	if (!gnome_keyring_proto_decode_result_int_list_reply (receive, &res, ids)) {
-		g_string_free (receive, TRUE);
-		return GNOME_KEYRING_RESULT_IO_ERROR;
-	}
-	g_string_free (receive, TRUE);
-	
-	return res;
-}
-
-void
-gnome_keyring_info_set_lock_on_idle (GnomeKeyringInfo *keyring_info,
-				     gboolean          value)
-{
-	keyring_info->lock_on_idle = value;
-}
-
-gboolean
-gnome_keyring_info_get_lock_on_idle (GnomeKeyringInfo *keyring_info)
-{
-	return keyring_info->lock_on_idle;
-}
-
-void
-gnome_keyring_info_set_lock_timeout (GnomeKeyringInfo *keyring_info,
-				     guint32           value)
-{
-	keyring_info->lock_timeout = value;
-}
-
-guint32
-gnome_keyring_info_get_lock_timeout (GnomeKeyringInfo *keyring_info)
-{
-	return keyring_info->lock_timeout;
-}
-
-time_t
-gnome_keyring_info_get_mtime (GnomeKeyringInfo *keyring_info)
-{
-	return keyring_info->mtime;
-}
-
-time_t
-gnome_keyring_info_get_ctime (GnomeKeyringInfo *keyring_info)
-{
-	return keyring_info->ctime;
-}
-
-gboolean
-gnome_keyring_info_get_is_locked (GnomeKeyringInfo *keyring_info)
-{
-	return keyring_info->is_locked;
-}
-
-static void
-gnome_keyring_find_items_reply (GnomeKeyringOperation *op)
-{
+	const KeyringRequest request = { .keyring = (char *) keyring };
+	KeyringReply reply = { 0 };
 	GnomeKeyringResult result;
-	GnomeKeyringOperationGetListCallback callback;
-	GList *found_items;
 
-	callback = op->user_callback;
-	
-	if (!gnome_keyring_proto_decode_find_reply (op->receive_buffer, &result, &found_items)) {
-		(*callback) (GNOME_KEYRING_RESULT_IO_ERROR, NULL, op->user_data);
-	} else {
-		(*callback) (result, found_items, op->user_data);
-		gnome_keyring_found_list_free (found_items);
-	}
-}
-     
-gpointer
-gnome_keyring_find_items  (GnomeKeyringItemType                  type,
-			   GnomeKeyringAttributeList            *attributes,
-			   GnomeKeyringOperationGetListCallback  callback,
-			   gpointer                              data,
-			   GDestroyNotify                        destroy_data)
-{
-	GnomeKeyringOperation *op;
-	
-	op = start_operation (callback, CALLBACK_GET_LIST, data, destroy_data);
-	if (op->state == STATE_FAILED) {
-		return op;
-	}
-
-	if (!gnome_keyring_proto_encode_find (op->send_buffer,
-					      type,
-					      attributes)) {
-		schedule_op_failed (op, GNOME_KEYRING_RESULT_BAD_ARGUMENTS);
-	}
-
-	op->reply_handler = gnome_keyring_find_items_reply;
-	return op;
-}
-
-
-static GnomeKeyringAttributeList *
-make_attribute_list_va (va_list args)
-{
-	GnomeKeyringAttributeList *attributes;
-	GnomeKeyringAttribute attribute;
-	char *str;
-	guint32 val;
-	
-	attributes = g_array_new (FALSE, FALSE, sizeof (GnomeKeyringAttribute));
-	
-	while ((attribute.name = va_arg (args, char *)) != NULL) {
-		attribute.type = va_arg (args, GnomeKeyringAttributeType);
-		
-		switch (attribute.type) {
-		case GNOME_KEYRING_ATTRIBUTE_TYPE_STRING:
-			str = va_arg (args, char *);
-			attribute.value.string = str;
-			g_array_append_val (attributes, attribute);
-			break;
-		case GNOME_KEYRING_ATTRIBUTE_TYPE_UINT32:
-			val = va_arg (args, guint32);
-			attribute.value.integer = val;
-			g_array_append_val (attributes, attribute);
-			break;
-		default:
-			g_array_free (attributes, TRUE);
-			return NULL;
-		}
-	}
-	return attributes;
-}
-
-
-gpointer
-gnome_keyring_find_itemsv (GnomeKeyringItemType                  type,
-			   GnomeKeyringOperationGetListCallback  callback,
-			   gpointer                              data,
-			   GDestroyNotify                        destroy_data,
-			   ...)
-{
-	GnomeKeyringOperation *op;
-	GnomeKeyringAttributeList *attributes;
-	va_list args;
-	
-	op = start_operation (callback, CALLBACK_GET_LIST, data, destroy_data);
-	if (op->state == STATE_FAILED) {
-		return op;
-	}
-
-	va_start (args, destroy_data);
-	attributes = make_attribute_list_va (args);
-	va_end (args);
-	if (attributes == NULL) {
-		schedule_op_failed (op, GNOME_KEYRING_RESULT_BAD_ARGUMENTS);
-		return op;
-	}
-	
-	if (!gnome_keyring_proto_encode_find (op->send_buffer,
-					      type,
-					      attributes))  {
-		schedule_op_failed (op, GNOME_KEYRING_RESULT_BAD_ARGUMENTS);
-	}
-	g_array_free (attributes, TRUE);
-
-	op->reply_handler = gnome_keyring_find_items_reply;
-	return op;
-}
-
-GnomeKeyringResult
-gnome_keyring_find_items_sync (GnomeKeyringItemType        type,
-			       GnomeKeyringAttributeList  *attributes,
-			       GList                     **found)
-{
-	GString *send;
-	GString *receive;
-	GnomeKeyringResult res;
-
-	send = g_string_new (NULL);
-
-	*found = NULL;
-	
-	if (!gnome_keyring_proto_encode_find (send, type,
-					      attributes)) {
-		g_string_free (send, TRUE);
-		return GNOME_KEYRING_RESULT_BAD_ARGUMENTS;
-	}
-	
-	receive = g_string_new (NULL);
-
-	res = run_sync_operation (send, receive);
-	g_string_free (send, TRUE);
-	if (res != GNOME_KEYRING_RESULT_OK) {
-		g_string_free (receive, TRUE);
-		return res;
-	}
-	
-	if (!gnome_keyring_proto_decode_find_reply (receive, &res, found)) {
-		g_string_free (receive, TRUE);
-		return GNOME_KEYRING_RESULT_IO_ERROR;
-	}
-	g_string_free (receive, TRUE);
-	
-	return res;
-}
-
-GnomeKeyringResult
-gnome_keyring_find_itemsv_sync  (GnomeKeyringItemType        type,
-				 GList                     **found,
-				 ...)
-{
-	GnomeKeyringAttributeList *attributes;
-	GnomeKeyringResult res;
-	va_list args;
-
-	va_start (args, found);
-	attributes = make_attribute_list_va (args);
-	va_end (args);
-	if (attributes == NULL) {
-		return  GNOME_KEYRING_RESULT_BAD_ARGUMENTS;
-	}
-
-	res = gnome_keyring_find_items_sync (type, attributes, found);
-	g_array_free (attributes, TRUE);
-	return res;
-}
-
-
-gpointer
-gnome_keyring_item_create (const char                          *keyring,
-			   GnomeKeyringItemType                 type,
-			   const char                          *display_name,
-			   GnomeKeyringAttributeList           *attributes,
-			   const char                          *secret,
-			   gboolean                             update_if_exists,
-			   GnomeKeyringOperationGetIntCallback  callback,
-			   gpointer                             data,
-			   GDestroyNotify                       destroy_data)
-{
-	GnomeKeyringOperation *op;
-	
-	op = start_operation (callback, CALLBACK_GET_INT, data, destroy_data);
-	if (op->state == STATE_FAILED) {
-		return op;
-	}
-	
-	if (!gnome_keyring_proto_encode_create_item (op->send_buffer,
-						     keyring,
-						     display_name,
-						     attributes,
-						     secret,
-						     type,
-						     update_if_exists)) {
-		schedule_op_failed (op, GNOME_KEYRING_RESULT_BAD_ARGUMENTS);
-	}
-
-	op->reply_handler = gnome_keyring_int_reply;
-	
-	return op;
-}
-
-GnomeKeyringResult
-gnome_keyring_item_create_sync    (const char                                 *keyring,
-				   GnomeKeyringItemType                        type,
-				   const char                                 *display_name,
-				   GnomeKeyringAttributeList                  *attributes,
-				   const char                                 *secret,
-				   gboolean                                    update_if_exists,
-				   guint32                                    *item_id)
-{
-	GString *send;
-	GString *receive;
-	GnomeKeyringResult res;
-
-	send = g_string_new (NULL);
-
-	*item_id = 0;
-	
-	if (!gnome_keyring_proto_encode_create_item (send,
-						     keyring,
-						     display_name,
-						     attributes,
-						     secret,
-						     type,
-						     update_if_exists)) {
-		g_string_free (send, TRUE);
-		return GNOME_KEYRING_RESULT_BAD_ARGUMENTS;
-	}
-
-	receive = g_string_new (NULL);
-
-	res = run_sync_operation (send, receive);
-	g_string_free (send, TRUE);
-	if (res != GNOME_KEYRING_RESULT_OK) {
-		g_string_free (receive, TRUE);
-		return res;
-	}
-
-	if (!gnome_keyring_proto_decode_result_integer_reply (receive, &res, item_id)) {
-		g_string_free (receive, TRUE);
-		return GNOME_KEYRING_RESULT_IO_ERROR;
-	}
-	g_string_free (receive, TRUE);
-	
-	return res;
-}
-
-gpointer
-gnome_keyring_item_delete (const char                                 *keyring,
-			   guint32                                     id,
-			   GnomeKeyringOperationDoneCallback           callback,
-			   gpointer                                    data,
-			   GDestroyNotify                              destroy_data)
-{
-	GnomeKeyringOperation *op;
-	
-	op = start_operation (callback, CALLBACK_DONE, data, destroy_data);
-	if (op->state == STATE_FAILED) {
-		return op;
-	}
-	
-	if (!gnome_keyring_proto_encode_op_string_int (op->send_buffer,
-						       GNOME_KEYRING_OP_DELETE_ITEM,
-						       keyring, id)) {
-		schedule_op_failed (op, GNOME_KEYRING_RESULT_BAD_ARGUMENTS);
-	}
-	
-	op->reply_handler = gnome_keyring_standard_reply;
-	
-	return op;
-}
-
-GnomeKeyringResult
-gnome_keyring_item_delete_sync (const char *keyring,
-				guint32     id)
-{
-	GString *send, *receive;
-	GnomeKeyringResult res;
-
-	send = g_string_new (NULL);
-	
-	if (!gnome_keyring_proto_encode_op_string_int (send,
-						       GNOME_KEYRING_OP_DELETE_ITEM,
-						       keyring,
-						       id)) {
-		g_string_free (send, TRUE);
-		return GNOME_KEYRING_RESULT_BAD_ARGUMENTS;
-	}
-
- 	receive = g_string_new (NULL);
-	res = run_sync_operation (send, receive);
-	g_string_free (send, TRUE);
-	g_string_free (receive, TRUE);
-
-	return res;
-}
-
-static void
-gnome_keyring_get_item_info_reply (GnomeKeyringOperation *op)
-{
-	GnomeKeyringResult result;
-	GnomeKeyringOperationGetItemInfoCallback callback;
-	GnomeKeyringItemInfo *info;
-
-	callback = op->user_callback;
-	
-	if (!gnome_keyring_proto_decode_get_item_info_reply (op->receive_buffer, &result, &info)) {
-		(*callback) (GNOME_KEYRING_RESULT_IO_ERROR, NULL, op->user_data);
-	} else {
-		(*callback) (result, info, op->user_data);
-		gnome_keyring_item_info_free (info);
-	}
-}
-
-gpointer
-gnome_keyring_item_get_info (const char                                 *keyring,
-			     guint32                                     id,
-			     GnomeKeyringOperationGetItemInfoCallback    callback,
-			     gpointer                                    data,
-			     GDestroyNotify                              destroy_data)
-{
-	GnomeKeyringOperation *op;
-	
-	op = start_operation (callback, CALLBACK_GET_ITEM_INFO, data, destroy_data);
-	if (op->state == STATE_FAILED) {
-		return op;
-	}
-	
-	if (!gnome_keyring_proto_encode_op_string_int (op->send_buffer,
-						       GNOME_KEYRING_OP_GET_ITEM_INFO,
-						       keyring, id)) {
-		schedule_op_failed (op, GNOME_KEYRING_RESULT_BAD_ARGUMENTS);
-	}
-	
-	op->reply_handler = gnome_keyring_get_item_info_reply;
-	
-	return op;
-}
-
-GnomeKeyringResult 
-gnome_keyring_item_get_info_sync (const char            *keyring,
-				  guint32                id,
-				  GnomeKeyringItemInfo **info)
-{
-	GString *send;
-	GString *receive;
-	GnomeKeyringResult res;
-
-	send = g_string_new (NULL);
-
-	*info = NULL;
-	
-	if (!gnome_keyring_proto_encode_op_string_int (send, 
-						       GNOME_KEYRING_OP_GET_ITEM_INFO,
-						       keyring, id)) {
-		g_string_free (send, TRUE);
-		return GNOME_KEYRING_RESULT_BAD_ARGUMENTS;
-	}
-	
-	receive = g_string_new (NULL);
-
-	res = run_sync_operation (send, receive);
-	g_string_free (send, TRUE);
-	if (res != GNOME_KEYRING_RESULT_OK) {
-		g_string_free (receive, TRUE);
-		return res;
-	}
-	
-	if (!gnome_keyring_proto_decode_get_item_info_reply (receive, &res, info)) {
-		g_string_free (receive, TRUE);
-		return GNOME_KEYRING_RESULT_IO_ERROR;
-	}
-	g_string_free (receive, TRUE);
-	
-	return res;
-}
-
-gpointer
-gnome_keyring_item_set_info (const char                                 *keyring,
-			     guint32                                     id,
-			     GnomeKeyringItemInfo                       *info,
-			     GnomeKeyringOperationDoneCallback           callback,
-			     gpointer                                    data,
-			     GDestroyNotify                              destroy_data)
-{
-	GnomeKeyringOperation *op;
-	
-	op = start_operation (callback, CALLBACK_DONE, data, destroy_data);
-	if (op->state == STATE_FAILED) {
-		return op;
-	}
-	
-	if (!gnome_keyring_proto_encode_set_item_info (op->send_buffer,
-						       keyring, id, info)) {
-		schedule_op_failed (op, GNOME_KEYRING_RESULT_BAD_ARGUMENTS);
-	}
-	
-	op->reply_handler = gnome_keyring_standard_reply;
-	
-	return op;
-}
-
-GnomeKeyringResult 
-gnome_keyring_item_set_info_sync (const char           *keyring,
-				  guint32               id,
-				  GnomeKeyringItemInfo *info)
-{
-	GString *send, *receive;
-	GnomeKeyringResult res;
-	
-	send = g_string_new (NULL);
-	
-	if (!gnome_keyring_proto_encode_set_item_info (send,
-						       keyring, id, info)) {
-		g_string_free (send, TRUE);
-		return GNOME_KEYRING_RESULT_BAD_ARGUMENTS;
-	}
-	
- 	receive = g_string_new (NULL);
-	res = run_sync_operation (send, receive);
-	g_string_free (send, TRUE);
-	g_string_free (receive, TRUE);
-	
-	return res;
-}
-
-static void
-gnome_keyring_get_attributes_reply (GnomeKeyringOperation *op)
-{
-	GnomeKeyringResult result;
-	GnomeKeyringOperationGetAttributesCallback callback;
-	GnomeKeyringAttributeList *attributes;
-
-	callback = op->user_callback;
-	
-	if (!gnome_keyring_proto_decode_get_attributes_reply (op->receive_buffer, &result, &attributes)) {
-		(*callback) (GNOME_KEYRING_RESULT_IO_ERROR, NULL, op->user_data);
-	} else {
-		(*callback) (result, attributes, op->user_data);
-		gnome_keyring_attribute_list_free (attributes);
-	}
-}
-
-static void
-gnome_keyring_get_acl_reply (GnomeKeyringOperation *op)
-{
-	GnomeKeyringResult result;
-	GnomeKeyringOperationGetListCallback callback;
-	GList *acl;
-
-	callback = op->user_callback;
-	
-	if (!gnome_keyring_proto_decode_get_acl_reply (op->receive_buffer, &result, &acl)) {
-		(*callback) (GNOME_KEYRING_RESULT_IO_ERROR, NULL, op->user_data);
-	} else {
-		(*callback) (result, acl, op->user_data);
-		g_list_free (acl);
-	}
-}
-
-
-gpointer
-gnome_keyring_item_get_attributes (const char                                 *keyring,
-				   guint32                                     id,
-				   GnomeKeyringOperationGetAttributesCallback  callback,
-				   gpointer                                    data,
-				   GDestroyNotify                              destroy_data)
-{
-	GnomeKeyringOperation *op;
-	
-	op = start_operation (callback, CALLBACK_GET_ATTRIBUTES, data, destroy_data);
-	if (op->state == STATE_FAILED) {
-		return op;
-	}
-	
-	if (!gnome_keyring_proto_encode_op_string_int (op->send_buffer,
-						       GNOME_KEYRING_OP_GET_ITEM_ATTRIBUTES,
-						       keyring, id)) {
-		schedule_op_failed (op, GNOME_KEYRING_RESULT_BAD_ARGUMENTS);
-	}
-	
-	op->reply_handler = gnome_keyring_get_attributes_reply;
-	
-	return op;
-}
-
-GnomeKeyringResult
-gnome_keyring_item_get_attributes_sync (const char                 *keyring,
-					guint32                     id,
-					GnomeKeyringAttributeList **attributes)
-{
-	GString *send;
-	GString *receive;
-	GnomeKeyringResult res;
-
-	send = g_string_new (NULL);
-
-	*attributes = NULL;
-	
-	if (!gnome_keyring_proto_encode_op_string_int (send, 
-						       GNOME_KEYRING_OP_GET_ITEM_ATTRIBUTES,
-						       keyring, id)) {
-		g_string_free (send, TRUE);
-		return GNOME_KEYRING_RESULT_BAD_ARGUMENTS;
-	}
-	
-	receive = g_string_new (NULL);
-
-	res = run_sync_operation (send, receive);
-	g_string_free (send, TRUE);
-	if (res != GNOME_KEYRING_RESULT_OK) {
-		g_string_free (receive, TRUE);
-		return res;
-	}
-	
-	if (!gnome_keyring_proto_decode_get_attributes_reply (receive, &res, attributes)) {
-		g_string_free (receive, TRUE);
-		return GNOME_KEYRING_RESULT_IO_ERROR;
-	}
-	g_string_free (receive, TRUE);
-	
-	return res;
-}
-
-gpointer
-gnome_keyring_item_set_attributes (const char                                 *keyring,
-				   guint32                                     id,
-				   GnomeKeyringAttributeList                  *attributes,
-				   GnomeKeyringOperationDoneCallback           callback,
-				   gpointer                                    data,
-				   GDestroyNotify                              destroy_data)
-{
-	GnomeKeyringOperation *op;
-	
-	op = start_operation (callback, CALLBACK_DONE, data, destroy_data);
-	if (op->state == STATE_FAILED) {
-		return op;
-	}
-	
-	if (!gnome_keyring_proto_encode_set_attributes (op->send_buffer,
-							keyring, id,
-							attributes)) {
-		schedule_op_failed (op, GNOME_KEYRING_RESULT_BAD_ARGUMENTS);
-	}
-	
-	op->reply_handler = gnome_keyring_standard_reply;
-	
-	return op;
-}
-
-GnomeKeyringResult
-gnome_keyring_item_set_attributes_sync (const char                *keyring,
-					guint32                    id,
-					GnomeKeyringAttributeList *attributes)
-{
-	GString *send, *receive;
-	GnomeKeyringResult res;
-	
-	send = g_string_new (NULL);
-	
-	if (!gnome_keyring_proto_encode_set_attributes (send,
-							keyring, id, 
-							attributes)) {
-		g_string_free (send, TRUE);
-		return GNOME_KEYRING_RESULT_BAD_ARGUMENTS;
-	}
-	
- 	receive = g_string_new (NULL);
-	res = run_sync_operation (send, receive);
-	g_string_free (send, TRUE);
-	g_string_free (receive, TRUE);
-	
-	return res;
-
-}
-
-gpointer
-gnome_keyring_item_get_acl (const char                                 *keyring,
-			    guint32                                     id,
-			    GnomeKeyringOperationGetListCallback        callback,
-			    gpointer                                    data,
-			    GDestroyNotify                              destroy_data)
-{
-	GnomeKeyringOperation *op;
-	
-	op = start_operation (callback, CALLBACK_GET_ACL, data, destroy_data);
-	if (op->state == STATE_FAILED) {
-		return op;
-	}
-	
-	if (!gnome_keyring_proto_encode_op_string_int (op->send_buffer,
-						       GNOME_KEYRING_OP_GET_ITEM_ACL,
-						       keyring, id)) {
-		schedule_op_failed (op, GNOME_KEYRING_RESULT_BAD_ARGUMENTS);
-	}
-	
-	op->reply_handler = gnome_keyring_get_acl_reply;
-	
-	return op;
-}
-
-GnomeKeyringResult
-gnome_keyring_item_get_acl_sync (const char  *keyring,
-				 guint32      id,
-				 GList      **acl)
-{
-	GString *send;
-	GString *receive;
-	GnomeKeyringResult res;
-
-	send = g_string_new (NULL);
-
-	*acl = NULL;
-	
-	if (!gnome_keyring_proto_encode_op_string_int (send, 
-						       GNOME_KEYRING_OP_GET_ITEM_ACL,
-						       keyring, id)) {
-		g_string_free (send, TRUE);
-		return GNOME_KEYRING_RESULT_BAD_ARGUMENTS;
-	}
-	
-	receive = g_string_new (NULL);
-
-	res = run_sync_operation (send, receive);
-	g_string_free (send, TRUE);
-	if (res != GNOME_KEYRING_RESULT_OK) {
-		g_string_free (receive, TRUE);
-		return res;
-	}
-	
-	if (!gnome_keyring_proto_decode_get_acl_reply (receive, &res, acl)) {
-		g_string_free (receive, TRUE);
-		return GNOME_KEYRING_RESULT_IO_ERROR;
-	}
-	g_string_free (receive, TRUE);
-	
-	return res;
-}
-
-gpointer
-gnome_keyring_item_set_acl (const char                                 *keyring,
-			    guint32                                     id,
-			    GList                                      *acl,
-			    GnomeKeyringOperationDoneCallback           callback,
-			    gpointer                                    data,
-			    GDestroyNotify                              destroy_data)
-{
-	GnomeKeyringOperation *op;
-	
-	op = start_operation (callback, CALLBACK_DONE, data, destroy_data);
-	if (op->state == STATE_FAILED) {
-		return op;
-	}
-	
-	if (!gnome_keyring_proto_encode_set_acl (op->send_buffer,
-						 keyring, id,
-						 acl)) {
-		schedule_op_failed (op, GNOME_KEYRING_RESULT_BAD_ARGUMENTS);
-	}
-	
-	op->reply_handler = gnome_keyring_standard_reply;
-	
-	return op;
-}
-
-GnomeKeyringResult 
-gnome_keyring_item_set_acl_sync (const char *keyring,
-				 guint32     id,
-				 GList      *acl)
-{
-	GString *send, *receive;
-	GnomeKeyringResult res;
-	
-	send = g_string_new (NULL);
-	
-	if (!gnome_keyring_proto_encode_set_acl (send,
-						 keyring, id, 
-						 acl)) {
-		g_string_free (send, TRUE);
-		return GNOME_KEYRING_RESULT_BAD_ARGUMENTS;
-	}
-	
- 	receive = g_string_new (NULL);
-	res = run_sync_operation (send, receive);
-	g_string_free (send, TRUE);
-	g_string_free (receive, TRUE);
-	
-	return res;
-}
-
-GnomeKeyringItemType
-gnome_keyring_item_info_get_type (GnomeKeyringItemInfo *item_info)
-{
-	return item_info->type;
-}
-
-void
-gnome_keyring_item_info_set_type (GnomeKeyringItemInfo *item_info,
-				  GnomeKeyringItemType  type)
-{
-	item_info->type = type;
-}
-
-char *
-gnome_keyring_item_info_get_secret (GnomeKeyringItemInfo *item_info)
-{
-	return g_strdup (item_info->secret);
-}
-
-void
-gnome_keyring_item_info_set_secret (GnomeKeyringItemInfo *item_info,
-				    const char           *value)
-{
-	g_free (item_info->secret);
-	item_info->secret = g_strdup (value);
-}
-
-char *
-gnome_keyring_item_info_get_display_name (GnomeKeyringItemInfo *item_info)
-{
-	return g_strdup (item_info->display_name);
-}
-
-void
-gnome_keyring_item_info_set_display_name (GnomeKeyringItemInfo *item_info,
-					  const char           *value)
-{
-	g_free (item_info->display_name);
-	item_info->display_name = g_strdup (value);
-}
-
-time_t
-gnome_keyring_item_info_get_mtime (GnomeKeyringItemInfo *item_info)
-{
-	return item_info->mtime;
-}
-
-time_t
-gnome_keyring_item_info_get_ctime (GnomeKeyringItemInfo *item_info)
-{
-	return item_info->ctime;
-}
-
-char *
-gnome_keyring_item_ac_get_display_name (GnomeKeyringAccessControl *ac)
-{
-	return g_strdup (ac->application->display_name);
-}
-
-void
-gnome_keyring_item_ac_set_display_name (GnomeKeyringAccessControl *ac,
-					const char                *value)
-{
-	g_free (ac->application->display_name);
-	ac->application->display_name = g_strdup (value);
-}
-
-char *
-gnome_keyring_item_ac_get_path_name (GnomeKeyringAccessControl *ac)
-{
-	return g_strdup (ac->application->pathname);
-}
-
-void
-gnome_keyring_item_ac_set_path_name (GnomeKeyringAccessControl *ac,
-				     const char                *value)
-{
-	g_free (ac->application->pathname);
-	ac->application->pathname = g_strdup (value);
-}
-
-GnomeKeyringAccessType
-gnome_keyring_item_ac_get_access_type (GnomeKeyringAccessControl *ac)
-{
-	return ac->types_allowed;
-}
-
-void
-gnome_keyring_item_ac_set_access_type (GnomeKeyringAccessControl *ac,
-				       const GnomeKeyringAccessType value)
-{
-	ac->types_allowed = value;
-}
-
-
-struct FindNetworkPasswordInfo {
-	GnomeKeyringOperationGetListCallback callback;
-	gpointer                             data;
-	GDestroyNotify                       destroy_data;
-};
-
-static void
-free_find_network_password_info (struct FindNetworkPasswordInfo *info)
-{
-	if (info->destroy_data != NULL) {
-		info->destroy_data (info->data);
-	}
-	g_free (info);
-}
-
-static GList *
-found_list_to_nework_password_list (GList *found_list)
-{
-	GnomeKeyringNetworkPasswordData *data;
-	GnomeKeyringFound *found;
-	GnomeKeyringAttribute *attributes;
-	GList *result, *l;
-	int i;
-	
-	result = NULL;
-	for (l = found_list; l != NULL; l = l->next) {
-		found = l->data;
-		
-		data = g_new0 (GnomeKeyringNetworkPasswordData, 1);
-
-		result = g_list_prepend (result, data);
-
-		data->keyring = g_strdup (found->keyring);
-		data->item_id = found->item_id;
-		data->password = g_strdup (found->secret);
-
-		attributes = (GnomeKeyringAttribute *) found->attributes->data;
-		for (i = 0; i < found->attributes->len; i++) {
-			if (strcmp (attributes[i].name, "user") == 0 &&
-			    attributes[i].type == GNOME_KEYRING_ATTRIBUTE_TYPE_STRING) {
-				data->user = g_strdup (attributes[i].value.string);
-			} else if (strcmp (attributes[i].name, "domain") == 0 &&
-				   attributes[i].type == GNOME_KEYRING_ATTRIBUTE_TYPE_STRING) {
-				data->domain = g_strdup (attributes[i].value.string);
-			} else if (strcmp (attributes[i].name, "server") == 0 &&
-				   attributes[i].type == GNOME_KEYRING_ATTRIBUTE_TYPE_STRING) {
-				data->server = g_strdup (attributes[i].value.string);
-			} else if (strcmp (attributes[i].name, "object") == 0 &&
-				   attributes[i].type == GNOME_KEYRING_ATTRIBUTE_TYPE_STRING) {
-				data->object = g_strdup (attributes[i].value.string);
-			} else if (strcmp (attributes[i].name, "protocol") == 0 &&
-				   attributes[i].type == GNOME_KEYRING_ATTRIBUTE_TYPE_STRING) {
-				data->protocol = g_strdup (attributes[i].value.string);
-			} else if (strcmp (attributes[i].name, "authtype") == 0 &&
-				   attributes[i].type == GNOME_KEYRING_ATTRIBUTE_TYPE_STRING) {
-				data->authtype = g_strdup (attributes[i].value.string);
-			} else if (strcmp (attributes[i].name, "port") == 0 &&
-				   attributes[i].type == GNOME_KEYRING_ATTRIBUTE_TYPE_UINT32) {
-				data->port = attributes[i].value.integer;
-			} 
-		}
-	}
-	
-	return g_list_reverse (result);
-}
-
-void
-gnome_keyring_network_password_free (GnomeKeyringNetworkPasswordData *data)
-{
-	g_free (data->keyring);
-	g_free (data->protocol);
-	g_free (data->server);
-	g_free (data->object);
-	g_free (data->authtype);
-	g_free (data->user);
-	g_free (data->domain);
-	g_free (data->password);
-	
-	g_free (data);
-}
-
-void
-gnome_keyring_network_password_list_free (GList *list)
-{
-	g_list_foreach (list, (GFunc)gnome_keyring_network_password_free, NULL);
-	g_list_free (list);
-}
-
-static void
-find_network_password_callback (GnomeKeyringResult result,
-				GList             *list,
-				gpointer           data)
-{
-	struct FindNetworkPasswordInfo *info;
-	GList *data_list;
-
-	info = data;
-	
-	data_list = NULL;
-	if (result == GNOME_KEYRING_RESULT_OK) {
-		data_list = found_list_to_nework_password_list (list);
-	}
-	info->callback (result, data_list, info->data);
-	gnome_keyring_network_password_list_free (data_list);
-	return;
-}
-
-void
-gnome_keyring_attribute_list_append_string (GnomeKeyringAttributeList *attributes,
-					    const char *attributename, const char *value)
-{
-	GnomeKeyringAttribute attribute;
-
-	attribute.name = g_strdup (attributename);
-	attribute.type = GNOME_KEYRING_ATTRIBUTE_TYPE_STRING;
-	attribute.value.string = g_strdup (value);
-	
-	g_array_append_val (attributes, attribute);
-}
-
-void
-gnome_keyring_attribute_list_append_uint32 (GnomeKeyringAttributeList *attributes,
-					    const char *attributename, guint32 value)
-{
-	GnomeKeyringAttribute attribute;
-	
-	attribute.name = g_strdup (attributename);
-	attribute.type = GNOME_KEYRING_ATTRIBUTE_TYPE_UINT32;
-	attribute.value.integer = value;
-	g_array_append_val (attributes, attribute);
-}
-
-static GnomeKeyringAttributeList *
-make_attribute_list_for_network_password (const char                            *user,
-					  const char                            *domain,
-					  const char                            *server,
-					  const char                            *object,
-					  const char                            *protocol,
-					  const char                            *authtype,
-					  guint32                                port)
-{
-	GnomeKeyringAttributeList *attributes;
-	
-	attributes = g_array_new (FALSE, FALSE, sizeof (GnomeKeyringAttribute));
-
-	if (user != NULL) {
-		gnome_keyring_attribute_list_append_string (attributes, "user", user);
-	}
-	if (domain != NULL) {
-		gnome_keyring_attribute_list_append_string (attributes, "domain", domain);
-	}
-	if (server != NULL) {
-		gnome_keyring_attribute_list_append_string (attributes, "server", server);
-	}
-	if (object != NULL) {
-		gnome_keyring_attribute_list_append_string (attributes, "object", object);
-	}
-	if (protocol != NULL) {
-		gnome_keyring_attribute_list_append_string (attributes, "protocol", protocol);
-	}
-	if (authtype != NULL) {
-		gnome_keyring_attribute_list_append_string (attributes, "authtype", authtype);
-	}
-	if (port != 0) {
-		gnome_keyring_attribute_list_append_uint32 (attributes, "port", port);
-	}
-	return attributes;
-}
-
-
-gpointer
-gnome_keyring_find_network_password      (const char                            *user,
-					  const char                            *domain,
-					  const char                            *server,
-					  const char                            *object,
-					  const char                            *protocol,
-					  const char                            *authtype,
-					  guint32                                port,
-					  GnomeKeyringOperationGetListCallback   callback,
-					  gpointer                               user_data,
-					  GDestroyNotify                         destroy_data)
-{
-	GnomeKeyringAttributeList *attributes;
-	gpointer request;
-	struct FindNetworkPasswordInfo *info;
-
-	info = g_new0 (struct FindNetworkPasswordInfo, 1);
-	info->callback = callback;
-	info->data = user_data;
-	info->destroy_data = destroy_data;
-
-	attributes = make_attribute_list_for_network_password (user,
-							       domain,
-							       server,
-							       object,
-							       protocol,
-							       authtype,
-							       port);
-	
-	request = gnome_keyring_find_items (GNOME_KEYRING_ITEM_NETWORK_PASSWORD,
-					    attributes,
-					    find_network_password_callback,
-					    info,
-					    (GDestroyNotify)free_find_network_password_info);
-
-	gnome_keyring_attribute_list_free (attributes);
-	return request;
-}
-
-
-
-GnomeKeyringResult
-gnome_keyring_find_network_password_sync (const char                            *user,
-					  const char                            *domain,
-					  const char                            *server,
-					  const char                            *object,
-					  const char                            *protocol,
-					  const char                            *authtype,
-					  guint32                                port,
-					  GList                                **out_list)
-{
-	GnomeKeyringAttributeList *attributes;
-	GnomeKeyringResult result;
-	GList *found;
-	
-	attributes = make_attribute_list_for_network_password (user,
-							       domain,
-							       server,
-							       object,
-							       protocol,
-							       authtype,
-							       port);
-	
-	result = gnome_keyring_find_items_sync (GNOME_KEYRING_ITEM_NETWORK_PASSWORD,
-						 attributes,
-						 &found);
-
-	gnome_keyring_attribute_list_free (attributes);
-
-	if (result == GNOME_KEYRING_RESULT_OK) {
-		*out_list = found_list_to_nework_password_list (found);
-		gnome_keyring_found_list_free (found);
-	}
-
+	result = keyring_run (list_item_ids, &request, &reply);
+	*ids = reply.value;
 	return result;
-}
-
-static char *
-get_network_password_display_name (const char *user,
-				   const char *server,
-				   const char *object,
-				   guint32  port)
-{
-	GString *s;
-	char *name;
-
-	if (server != NULL) {
-		s = g_string_new (NULL);
-		if (user != NULL) {
-			g_string_append_printf (s, "%s@", user);
-		}
-		g_string_append (s, server);
-		if (port != 0) {
-			g_string_append_printf (s, ":%d", port);
-		}
-		if (object != NULL) {
-			g_string_append_printf (s, "/%s", object);
-		}
-		name = g_string_free (s, FALSE);
-	} else {
-		name = g_strdup ("network password");
-	}
-	return name;
-}
-				   
-
-
-gpointer
-gnome_keyring_set_network_password      (const char                            *keyring,
-					 const char                            *user,
-					 const char                            *domain,
-					 const char                            *server,
-					 const char                            *object,
-					 const char                            *protocol,
-					 const char                            *authtype,
-					 guint32                                port,
-					 const char                            *password,
-					 GnomeKeyringOperationGetIntCallback    callback,
-					 gpointer                               data,
-					 GDestroyNotify                         destroy_data)
-{
-	GnomeKeyringAttributeList *attributes;
-	gpointer req;
-	char *name;
-
-	name = get_network_password_display_name (user, server, object, port);
-
-	attributes = make_attribute_list_for_network_password (user,
-							       domain,
-							       server,
-							       object,
-							       protocol,
-							       authtype,
-							       port);
-	
-	req = gnome_keyring_item_create (keyring,
-					 GNOME_KEYRING_ITEM_NETWORK_PASSWORD,
-					 name,
-					 attributes,
-					 password,
-					 TRUE,
-					 callback, data, destroy_data);
-	
-	gnome_keyring_attribute_list_free (attributes);
-	g_free (name);
-	
-	return req;
-}
-
-GnomeKeyringResult
-gnome_keyring_set_network_password_sync (const char                            *keyring,
-					 const char                            *user,
-					 const char                            *domain,
-					 const char                            *server,
-					 const char                            *object,
-					 const char                            *protocol,
-					 const char                            *authtype,
-					 guint32                                port,
-					 const char                            *password,
-					 guint32                               *item_id)
-{
-	GnomeKeyringAttributeList *attributes;
-	char *name;
-	GnomeKeyringResult res;
-
-	name = get_network_password_display_name (user, server, object, port);
-	attributes = make_attribute_list_for_network_password (user,
-							       domain,
-							       server,
-							       object,
-							       protocol,
-							       authtype,
-							       port);
-	
-	res = gnome_keyring_item_create_sync (keyring,
-					      GNOME_KEYRING_ITEM_NETWORK_PASSWORD,
-					      name,
-					      attributes,
-					      password,
-					      TRUE,
-					      item_id);
-	
-	gnome_keyring_attribute_list_free (attributes);
-	g_free (name);
-	
-	return res;
 }

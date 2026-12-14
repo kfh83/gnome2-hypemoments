@@ -82,6 +82,7 @@ libgtk2.0-dev
 libgtop2-dev
 libidl-dev
 librsvg2-dev
+libsecret-1-dev
 libstartup-notification0-dev
 libvte-dev
 libxklavier-dev
@@ -94,6 +95,9 @@ libcanberra-pulse
 # Services that gnome-vfs uses when they run
 avahi-daemon
 udisks2
+
+# Password service
+gnome-keyring
 
 # Tests
 dbus-daemon

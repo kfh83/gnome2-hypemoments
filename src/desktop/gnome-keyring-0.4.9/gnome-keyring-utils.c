@@ -1,5 +1,5 @@
 /* -*- Mode: C; indent-tabs-mode: t; c-basic-offset: 8; tab-width: 8 -*- */
-/* gnome-keyring-proto.c - shared utility functions
+/* gnome-keyring-utils.c - the types that programs pass to and get from the library
 
    Copyright (C) 2003 Red Hat, Inc
 
@@ -20,20 +20,17 @@
 
    Author: Alexander Larsson <alexl@redhat.com>
 */
-#include "config.h"
-
 #include <string.h>
-#include <glib.h>
+#include <glib-object.h>
 
 #include "gnome-keyring-private.h"
-
-/* Functions used by both the library and the daemon */
 
 void
 gnome_keyring_free_password (char *str)
 {
 	if (str != NULL) {
-		memset (str, 0, strlen (str));
+		/* The compiler may drop a memset of memory that is freed next. */
+		explicit_bzero (str, strlen (str));
 		g_free  (str);
 	}
 }
@@ -42,7 +39,7 @@ void
 gnome_keyring_found_free (GnomeKeyringFound *found)
 {
 	g_free (found->keyring);
-	g_free (found->secret);
+	gnome_keyring_free_password (found->secret);
 	gnome_keyring_attribute_list_free (found->attributes);
 	g_free (found);
 }
@@ -50,15 +47,14 @@ gnome_keyring_found_free (GnomeKeyringFound *found)
 void
 gnome_keyring_found_list_free (GList *found_list)
 {
-	g_list_foreach (found_list, (GFunc) gnome_keyring_found_free, NULL);
-	g_list_free (found_list);
+	g_list_free_full (found_list, (GDestroyNotify) G_CALLBACK (gnome_keyring_found_free));
 }
 
 void
 gnome_keyring_attribute_list_free (GnomeKeyringAttributeList *attributes)
 {
 	GnomeKeyringAttribute *array;
-	int i;
+	guint i;
 
 	if (attributes == NULL) {
 		return;
@@ -80,16 +76,14 @@ gnome_keyring_attribute_list_copy (GnomeKeyringAttributeList *attributes)
 {
 	GnomeKeyringAttribute *array;
 	GnomeKeyringAttributeList *copy;
-	int i;
+	guint i;
 
 	if (attributes == NULL) {
 		return NULL;
 	}
 
-	copy = g_array_sized_new (FALSE, FALSE, sizeof (GnomeKeyringAttribute), attributes->len);
-	
-	copy->len = attributes->len;
-	memcpy (copy->data, attributes->data, sizeof (GnomeKeyringAttribute) * attributes->len);
+	copy = gnome_keyring_attribute_list_new ();
+	g_array_append_vals (copy, attributes->data, attributes->len);
 	
 	array = (GnomeKeyringAttribute *)copy->data;
 	for (i = 0; i < copy->len; i++) {
@@ -124,11 +118,7 @@ gnome_keyring_item_info_free (GnomeKeyringItemInfo *item_info)
 {
 	if (item_info != NULL) {
 		g_free (item_info->display_name);
-		if (item_info->secret != NULL) {
-			/* clear the secret on free */
-			memset (item_info->secret, 0, strlen (item_info->secret));
-			g_free (item_info->secret);
-		}
+		gnome_keyring_free_password (item_info->secret);
 		g_free (item_info);
 	}
 }
@@ -214,7 +204,7 @@ gnome_keyring_access_control_copy (GnomeKeyringAccessControl *ac)
 {
 	GnomeKeyringAccessControl *ret;
 
-	ret = gnome_keyring_access_control_new (gnome_keyring_application_ref_copy (ac->application), ac->types_allowed);
+	ret = gnome_keyring_access_control_new (ac->application, ac->types_allowed);
 
 	return ret;
 }
@@ -235,7 +225,168 @@ gnome_keyring_acl_copy (GList *list)
 void
 gnome_keyring_acl_free (GList *acl)
 {
-	g_list_foreach (acl, (GFunc)gnome_keyring_access_control_free, NULL);
-	g_list_free (acl);
+	g_list_free_full (acl, (GDestroyNotify) G_CALLBACK (gnome_keyring_access_control_free));
 }
 
+void
+gnome_keyring_info_set_lock_on_idle (GnomeKeyringInfo *keyring_info,
+				     gboolean          value)
+{
+	keyring_info->lock_on_idle = value;
+}
+
+gboolean
+gnome_keyring_info_get_lock_on_idle (GnomeKeyringInfo *keyring_info)
+{
+	return keyring_info->lock_on_idle;
+}
+
+void
+gnome_keyring_info_set_lock_timeout (GnomeKeyringInfo *keyring_info,
+				     guint32           value)
+{
+	keyring_info->lock_timeout = value;
+}
+
+guint32
+gnome_keyring_info_get_lock_timeout (GnomeKeyringInfo *keyring_info)
+{
+	return keyring_info->lock_timeout;
+}
+
+time_t
+gnome_keyring_info_get_mtime (GnomeKeyringInfo *keyring_info)
+{
+	return keyring_info->mtime;
+}
+
+time_t
+gnome_keyring_info_get_ctime (GnomeKeyringInfo *keyring_info)
+{
+	return keyring_info->ctime;
+}
+
+gboolean
+gnome_keyring_info_get_is_locked (GnomeKeyringInfo *keyring_info)
+{
+	return keyring_info->is_locked;
+}
+
+GnomeKeyringItemType
+gnome_keyring_item_info_get_type (GnomeKeyringItemInfo *item_info)
+{
+	return item_info->type;
+}
+
+void
+gnome_keyring_item_info_set_type (GnomeKeyringItemInfo *item_info,
+				  GnomeKeyringItemType  type)
+{
+	item_info->type = type;
+}
+
+char *
+gnome_keyring_item_info_get_secret (GnomeKeyringItemInfo *item_info)
+{
+	return g_strdup (item_info->secret);
+}
+
+void
+gnome_keyring_item_info_set_secret (GnomeKeyringItemInfo *item_info,
+				    const char           *value)
+{
+	gnome_keyring_free_password (item_info->secret);
+	item_info->secret = g_strdup (value);
+}
+
+char *
+gnome_keyring_item_info_get_display_name (GnomeKeyringItemInfo *item_info)
+{
+	return g_strdup (item_info->display_name);
+}
+
+void
+gnome_keyring_item_info_set_display_name (GnomeKeyringItemInfo *item_info,
+					  const char           *value)
+{
+	g_free (item_info->display_name);
+	item_info->display_name = g_strdup (value);
+}
+
+time_t
+gnome_keyring_item_info_get_mtime (GnomeKeyringItemInfo *item_info)
+{
+	return item_info->mtime;
+}
+
+time_t
+gnome_keyring_item_info_get_ctime (GnomeKeyringItemInfo *item_info)
+{
+	return item_info->ctime;
+}
+
+char *
+gnome_keyring_item_ac_get_display_name (GnomeKeyringAccessControl *ac)
+{
+	return g_strdup (ac->application->display_name);
+}
+
+void
+gnome_keyring_item_ac_set_display_name (GnomeKeyringAccessControl *ac,
+					const char                *value)
+{
+	g_free (ac->application->display_name);
+	ac->application->display_name = g_strdup (value);
+}
+
+char *
+gnome_keyring_item_ac_get_path_name (GnomeKeyringAccessControl *ac)
+{
+	return g_strdup (ac->application->pathname);
+}
+
+void
+gnome_keyring_item_ac_set_path_name (GnomeKeyringAccessControl *ac,
+				     const char                *value)
+{
+	g_free (ac->application->pathname);
+	ac->application->pathname = g_strdup (value);
+}
+
+GnomeKeyringAccessType
+gnome_keyring_item_ac_get_access_type (GnomeKeyringAccessControl *ac)
+{
+	return ac->types_allowed;
+}
+
+void
+gnome_keyring_item_ac_set_access_type (GnomeKeyringAccessControl *ac,
+				       const GnomeKeyringAccessType value)
+{
+	ac->types_allowed = value;
+}
+
+void
+gnome_keyring_attribute_list_append_string (GnomeKeyringAttributeList *attributes,
+					    const char *attributename, const char *value)
+{
+	GnomeKeyringAttribute attribute;
+
+	attribute.name = g_strdup (attributename);
+	attribute.type = GNOME_KEYRING_ATTRIBUTE_TYPE_STRING;
+	attribute.value.string = g_strdup (value);
+	
+	g_array_append_val (attributes, attribute);
+}
+
+void
+gnome_keyring_attribute_list_append_uint32 (GnomeKeyringAttributeList *attributes,
+					    const char *attributename, guint32 value)
+{
+	GnomeKeyringAttribute attribute;
+	
+	attribute.name = g_strdup (attributename);
+	attribute.type = GNOME_KEYRING_ATTRIBUTE_TYPE_UINT32;
+	attribute.value.integer = value;
+	g_array_append_val (attributes, attribute);
+}

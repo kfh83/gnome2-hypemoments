@@ -7,9 +7,7 @@ use, but there is a "default" one. There is also a special "session" keyring
 which is not stored on disk and goes away when you log out.
 
 When a user logs into GNOME, the keyrings are locked and a master keyring
-password has to be provided in order to unlock each of them. A keyring can be
-configured to be locked automatically after a period of inactivity (This isn't
-actually implemented yet but is coming soon)
+password has to be provided in order to unlock each of them.
 
 The data inside a keyring is stored in "items". An item can be of these types:
 
@@ -116,24 +114,21 @@ password, however, there is a convenience function that can be used instead:
 In this example, list is a GList containing GnomeKeyringNetworkPasswordData
 entries.
 
-The search is performed by the GNOME Keyring daemon, which looks through the
-passwords on every keyring. The daemon gathers a list of all of the items
+[!] The search looks through the passwords on every keyring. The library gathers a list of all of the items
 (passwords) that match the specified criteria. The returned list can contain
-several matches, for instance {server=foo, user=bar} and {server=foo}. The 
-daemon always orders these such that the ones that match the least of the 
-query are returned first.
+several matches, for instance {server=foo, user=bar} and {server=foo}.
+
+[!] The items with the fewest attributes besides the ones searched for come
+first.
 
 This is so that you can for instance have two passwords on the same
 machine, but say on different ports, and one is the default port (not
 set). Then just querying for the server will give you the one without
 the additional port.
 
-For each item, it then asks the user whether to allow the application that 
-requested the item to receive it. Only the items allowed by the user are 
-given to the application.
-
-Note that multiple ways of approving key usage are provided to the user, such
-as "Deny", "Allow this time", "Allow always".
+[!] If a match is in a locked keyring, the user is asked to unlock it. Items in
+keyrings that stay locked are not returned. Any application of the user can read
+the items of an unlocked keyring.
 
 
 Some notes about gnome-keyring API
