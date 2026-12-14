@@ -47,6 +47,15 @@ sudo ldconfig
 sudo apt install xserver-xephyr
 ```
 
+## [!] Log in to the desktop
+
+[!] The login screen lists the installed desktop as "GNOME 2.10". Login screens don't look for sessions in `/opt`, so an installation there needs a link:
+
+```sh
+sudo mkdir -p /usr/local/share/xsessions
+sudo ln -s /opt/gnome-2.10/share/xsessions/gnome-2.10.desktop /usr/local/share/xsessions/
+```
+
 ## [!] Modern icon themes
 
 [!] GNOME 2.10 programs ask for other icon names than modern themes have. Make a modern theme such as Breeze usable for them with this command. It prints the name of the icon theme to choose:

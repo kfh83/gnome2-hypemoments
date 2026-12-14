@@ -111,6 +111,13 @@ foreach input, output : {'default.in': 'default.session', 'default.wm.in': 'defa
 		install_dir: defaultdir,
 	)
 endforeach
+# Display managers list the sessions of this folder. They don't have the prefix in their PATH.
+session_entry = configure_file(
+	input: 'gnome-2.10.desktop.in',
+	output: 'gnome-2.10.desktop',
+	configuration: {'BINDIR': bindir},
+	install_dir: datadir / 'xsessions',
+)
 install_data('gnome-splash.png', install_dir: datadir / 'pixmaps/splash')
 
 custom_target(
