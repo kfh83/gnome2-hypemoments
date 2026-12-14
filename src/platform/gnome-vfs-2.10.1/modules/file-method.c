@@ -36,6 +36,7 @@
 #include <libgnomevfs/gnome-vfs-utils.h>
 #include <libgnomevfs/gnome-vfs-mime.h>
 #include <libgnomevfs/gnome-vfs-monitor-private.h>
+#include <gio/gio.h>
 #include <libgnomevfs/gnome-vfs-private-utils.h>
 #include <libgnomevfs/gnome-vfs-ops.h>
 #include <dirent.h>
@@ -51,22 +52,15 @@
 #include <unistd.h>
 #include <utime.h>
 #include <string.h>
-#ifdef HAVE_FAM
-#include <fam.h>
-#endif
-
-#ifdef HAVE_FAM
-static FAMConnection *fam_connection = NULL;
-static gint fam_watch_id = 0;
-G_LOCK_DEFINE_STATIC (fam_connection);
 
 typedef struct {
-	FAMRequest request;
+	GFileMonitor *monitor;
+	GFile *file;
 	GnomeVFSURI *uri;
-	gboolean     cancelled;
+	gboolean cancelled;
 } FileMonitorHandle;
 
-#endif
+G_LOCK_DEFINE_STATIC (file_monitors);
 
 #ifdef PATH_MAX
 #define	GET_PATH_MAX()	PATH_MAX
@@ -2058,132 +2052,56 @@ do_set_file_info (GnomeVFSMethod *method,
 	return GNOME_VFS_OK;
 }
 
-#ifdef HAVE_FAM
-static gboolean
-fam_do_iter_unlocked (void)
+static void
+file_monitor_changed (GFileMonitor *monitor, GFile *file, GFile *other_file,
+		      GFileMonitorEvent event, gpointer data)
 {
-	while (fam_connection != NULL && FAMPending(fam_connection)) {
-		FAMEvent ev;
-		FileMonitorHandle *handle;
-		gboolean cancelled;
-		GnomeVFSMonitorEventType event_type;
+	FileMonitorHandle *handle = data;
+	GnomeVFSMonitorEventType event_type;
+	GnomeVFSURI *info_uri;
+	char *name;
 
-		if (FAMNextEvent(fam_connection, &ev) != 1) {
-			FAMClose(fam_connection);
-			g_free(fam_connection);
-			g_source_remove (fam_watch_id);
-			fam_watch_id = 0;
-			fam_connection = NULL;
-			return FALSE;
-		}
-
-		handle = (FileMonitorHandle *)ev.userdata;
-		cancelled = handle->cancelled;
-		event_type = -1;
-
-		switch (ev.code) {
-			case FAMChanged:
-				event_type = GNOME_VFS_MONITOR_EVENT_CHANGED;
-				break;
-			case FAMDeleted:
-				event_type = GNOME_VFS_MONITOR_EVENT_DELETED;
-				break;
-			case FAMStartExecuting:
-				event_type = GNOME_VFS_MONITOR_EVENT_STARTEXECUTING;
-				break;
-			case FAMStopExecuting:
-				event_type = GNOME_VFS_MONITOR_EVENT_STOPEXECUTING;
-				break;
-			case FAMCreated:
-				event_type = GNOME_VFS_MONITOR_EVENT_CREATED;
-				break;
-			case FAMAcknowledge:
-				if (handle->cancelled) {
-					gnome_vfs_uri_unref (handle->uri);
-					g_free (handle);
-				}
-				break;
-			case FAMExists:
-			case FAMEndExist:
-			case FAMMoved:
-				/* Not supported */
-				break;
-		}
-
-		if (event_type != -1 && !cancelled) {
-			GnomeVFSURI *info_uri;
-			gchar *info_str;
-
-			/* 
-			 * FAM can send events with either a absolute or
-			 * relative (from the monitored URI) path, so check if
-			 * the filename starts with '/'.  
-			 */
-			if (ev.filename[0] == '/') {
-				info_str = gnome_vfs_get_uri_from_local_path (ev.filename);
-				info_uri = gnome_vfs_uri_new (info_str);
-				g_free (info_str);
-			} else
-				info_uri = gnome_vfs_uri_append_file_name (handle->uri, ev.filename);
-
-			/* This queues an idle, so there are no reentrancy issues */
-			gnome_vfs_monitor_callback ((GnomeVFSMethodHandle *)handle,
-						    info_uri, 
-						    event_type);
-			gnome_vfs_uri_unref (info_uri);
-		}
+	switch (event) {
+	case G_FILE_MONITOR_EVENT_CHANGED:
+	case G_FILE_MONITOR_EVENT_ATTRIBUTE_CHANGED:
+		event_type = GNOME_VFS_MONITOR_EVENT_CHANGED;
+		break;
+	case G_FILE_MONITOR_EVENT_DELETED:
+		event_type = GNOME_VFS_MONITOR_EVENT_DELETED;
+		break;
+	case G_FILE_MONITOR_EVENT_CREATED:
+		event_type = GNOME_VFS_MONITOR_EVENT_CREATED;
+		break;
+	default:
+		return;
 	}
 
-	return TRUE;
-}
-
-static gboolean
-fam_callback (GIOChannel *source,
-	      GIOCondition condition,
-	      gpointer data)
-{
-	gboolean res;
-	G_LOCK (fam_connection);
-
-	res = fam_do_iter_unlocked ();
-
-	G_UNLOCK (fam_connection);
-
-	return res;
-}
-
-
-
-static gboolean
-monitor_setup (void)
-{
-	GIOChannel *ioc;
-
-	G_LOCK (fam_connection);
-
-	if (fam_connection == NULL) {
-		fam_connection = g_malloc0(sizeof(FAMConnection));
-		if (FAMOpen2(fam_connection, "gnome-vfs user") != 0) {
-#ifdef DEBUG_FAM
-			g_print ("FAMOpen failed, FAMErrno=%d\n", FAMErrno);
-#endif
-			g_free(fam_connection);
-			fam_connection = NULL;
-			G_UNLOCK (fam_connection);
-			return FALSE;
-		}
-		ioc = g_io_channel_unix_new (FAMCONNECTION_GETFD(fam_connection));
-		fam_watch_id = g_io_add_watch (ioc,
-					       G_IO_IN | G_IO_HUP | G_IO_ERR,
-					       fam_callback, fam_connection);
-		g_io_channel_unref (ioc);
+	if (g_file_equal (file, handle->file)) {
+		info_uri = gnome_vfs_uri_ref (handle->uri);
+	} else {
+		name = g_file_get_basename (file);
+		info_uri = gnome_vfs_uri_append_file_name (handle->uri, name);
+		g_free (name);
 	}
 
-	G_UNLOCK (fam_connection);
-
-	return TRUE;
+	/* This queues an idle, so there are no reentrancy issues. The lock keeps
+	   another thread from cancelling in between. */
+	G_LOCK (file_monitors);
+	if (!handle->cancelled)
+		gnome_vfs_monitor_callback ((GnomeVFSMethodHandle *) handle, info_uri, event_type);
+	G_UNLOCK (file_monitors);
+	gnome_vfs_uri_unref (info_uri);
 }
-#endif
+
+static void
+free_file_monitor (gpointer data, GClosure *closure)
+{
+	FileMonitorHandle *handle = data;
+
+	g_object_unref (handle->file);
+	gnome_vfs_uri_unref (handle->uri);
+	g_free (handle);
+}
 
 static GnomeVFSResult
 do_monitor_add (GnomeVFSMethod *method,
@@ -2191,87 +2109,54 @@ do_monitor_add (GnomeVFSMethod *method,
 		GnomeVFSURI *uri,
 		GnomeVFSMonitorType monitor_type)
 {
-#ifdef HAVE_FAM
 	FileMonitorHandle *handle;
+	GFileMonitor *monitor;
+	GFile *file;
 	char *filename;
-
-	if (!monitor_setup ()) {
-		return GNOME_VFS_ERROR_NOT_SUPPORTED;
-	}
 
 	filename = get_path_from_uri (uri);
 	if (filename == NULL) {
 		return GNOME_VFS_ERROR_INVALID_URI;
 	}
-	
-	handle = g_new0 (FileMonitorHandle, 1);
-	handle->uri = uri;
-	handle->cancelled = FALSE;
-	gnome_vfs_uri_ref (uri);
-
-	G_LOCK (fam_connection);
-	/* We need to queue up incoming messages to avoid blocking on write
-	   if there are many monitors being added */
-	fam_do_iter_unlocked ();
-
-	if (fam_connection == NULL) {
-		G_UNLOCK (fam_connection);
-		return GNOME_VFS_ERROR_NOT_SUPPORTED;
-	}
-	
-	if (monitor_type == GNOME_VFS_MONITOR_FILE) {
-		FAMMonitorFile (fam_connection, filename, 
-			&handle->request, handle);
-	} else {
-		FAMMonitorDirectory (fam_connection, filename, 
-			&handle->request, handle);
-	}
-
-	G_UNLOCK (fam_connection);
-	
-	*method_handle_return = (GnomeVFSMethodHandle *)handle;
-
+	file = g_file_new_for_path (filename);
 	g_free (filename);
 
+	if (monitor_type == GNOME_VFS_MONITOR_FILE)
+		monitor = g_file_monitor_file (file, G_FILE_MONITOR_NONE, NULL, NULL);
+	else
+		monitor = g_file_monitor_directory (file, G_FILE_MONITOR_NONE, NULL, NULL);
+	if (monitor == NULL) {
+		g_object_unref (file);
+		return GNOME_VFS_ERROR_NOT_SUPPORTED;
+	}
+
+	handle = g_new0 (FileMonitorHandle, 1);
+	handle->monitor = monitor;
+	handle->file = file;
+	handle->uri = gnome_vfs_uri_ref (uri);
+	*method_handle_return = (GnomeVFSMethodHandle *) handle;
+
+	/* The connection owns the handle, so an event that is running keeps it. */
+	g_signal_connect_data (monitor, "changed", G_CALLBACK (file_monitor_changed),
+			       handle, free_file_monitor, 0);
 	return GNOME_VFS_OK;
-#else
-	return GNOME_VFS_ERROR_NOT_SUPPORTED;
-#endif
 }
 
 static GnomeVFSResult
 do_monitor_cancel (GnomeVFSMethod *method,
 		   GnomeVFSMethodHandle *method_handle)
 {
-#ifdef HAVE_FAM
-	FileMonitorHandle *handle = (FileMonitorHandle *)method_handle;
+	FileMonitorHandle *handle = (FileMonitorHandle *) method_handle;
+	GFileMonitor *monitor = handle->monitor;
 
-	if (!monitor_setup ()) {
-		return GNOME_VFS_ERROR_NOT_SUPPORTED;
-	}
-
-	if (handle->cancelled)
-		return GNOME_VFS_OK;
-
+	G_LOCK (file_monitors);
 	handle->cancelled = TRUE;
-	G_LOCK (fam_connection);
+	G_UNLOCK (file_monitors);
 
-	/* We need to queue up incoming messages to avoid blocking on write
-	   if there are many monitors being canceled */
-	fam_do_iter_unlocked ();
-
-	if (fam_connection == NULL) {
-		G_UNLOCK (fam_connection);
-		return GNOME_VFS_ERROR_NOT_SUPPORTED;
-	}
-	
-	FAMCancelMonitor (fam_connection, &handle->request);
-	G_UNLOCK (fam_connection);
-
+	g_file_monitor_cancel (monitor);
+	g_signal_handlers_disconnect_by_data (monitor, handle);
+	g_object_unref (monitor);
 	return GNOME_VFS_OK;
-#else
-	return GNOME_VFS_ERROR_NOT_SUPPORTED;
-#endif
 }
 
 static GnomeVFSResult

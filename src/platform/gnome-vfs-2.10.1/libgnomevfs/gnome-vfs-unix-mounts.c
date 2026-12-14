@@ -49,8 +49,8 @@
 #include <libgnomevfs/gnome-vfs.h>
 
 #include "gnome-vfs-unix-mounts.h"
+#include <gio/gunixmounts.h>
 
-#define MOUNT_POLL_INTERVAL 3000
 
 #ifdef HAVE_SYS_MNTTAB_H
 #define MNTOPT_RO	"ro"
@@ -216,16 +216,6 @@ get_mtab_read_file (void)
 # else
 	return _PATH_MOUNTED;
 # endif
-#else	
-	return "/etc/mtab";
-#endif
-}
-
-static char *
-get_mtab_monitor_file (void)
-{
-#ifdef _PATH_MOUNTED
-	return _PATH_MOUNTED;
 #else	
 	return "/etc/mtab";
 #endif
@@ -914,46 +904,9 @@ _gnome_vfs_get_unix_mount_table (GList **return_list)
 #endif
  
 
-static GnomeVFSMonitorHandle *fstab_monitor = NULL;
-static GnomeVFSUnixMountCallback fstab_callback = NULL;
-static GnomeVFSMonitorHandle *mtab_monitor = NULL;
-static GnomeVFSUnixMountCallback mtab_callback = NULL;
-static guint mtab_poll_tag = 0;
-static guint fstab_poll_tag = 0;
-
-static void
-fstab_monitor_callback (GnomeVFSMonitorHandle *handle,
-			const char *monitor_uri,
-			const char *info_uri,
-			GnomeVFSMonitorEventType event_type,
-			gpointer user_data)
-{
-	(*fstab_callback) (user_data);
-}
-
-static void
-mtab_monitor_callback (GnomeVFSMonitorHandle *handle,
-		       const char *monitor_uri,
-		       const char *info_uri,
-		       GnomeVFSMonitorEventType event_type,
-		       gpointer user_data)
-{
-	(*mtab_callback) (user_data);
-}
-
-static gboolean
-poll_fstab (gpointer user_data)
-{
-	(*fstab_callback) (user_data);
-	return TRUE;
-}
-
-static gboolean
-poll_mtab (gpointer user_data)
-{
-	(*mtab_callback) (user_data);
-	return TRUE;
-}
+static GUnixMountMonitor *mount_monitor = NULL;
+static gulong mount_points_changed_id = 0;
+static gulong mounts_changed_id = 0;
 
 void
 _gnome_vfs_monitor_unix_mounts (GnomeVFSUnixMountCallback mount_table_changed,
@@ -961,71 +914,26 @@ _gnome_vfs_monitor_unix_mounts (GnomeVFSUnixMountCallback mount_table_changed,
 				GnomeVFSUnixMountCallback current_mounts_changed,
 				gpointer current_mounts_user_data)
 {
-	char *fstab_file;
-	char *fstab_uri;
-	char *mtab_file;
-	char *mtab_uri;
+	g_assert (mount_monitor == NULL);
 
-	g_assert (fstab_monitor == NULL);
-	g_assert (mtab_monitor == NULL);
-
-	fstab_callback = mount_table_changed;
-	mtab_callback = current_mounts_changed;
-	
-	fstab_file = get_fstab_file ();
-	if (fstab_file != NULL) {
-		fstab_uri = gnome_vfs_get_uri_from_local_path (fstab_file);
-		gnome_vfs_monitor_add (&fstab_monitor,
-				       fstab_uri,
-				       GNOME_VFS_MONITOR_FILE,
-				       fstab_monitor_callback,
-				       mount_table_changed_user_data);
-		g_free (fstab_uri);
-	}
-
-	mtab_file = get_mtab_monitor_file ();
-	if (mtab_file != NULL) {
-		mtab_uri = gnome_vfs_get_uri_from_local_path (mtab_file);
-		gnome_vfs_monitor_add (&mtab_monitor,
-				       mtab_uri,
-				       GNOME_VFS_MONITOR_FILE,
-				       mtab_monitor_callback,
-				       current_mounts_user_data);
-		g_free (mtab_uri);
-	}
-
-	if (fstab_monitor == NULL) {
-		fstab_poll_tag = g_timeout_add (MOUNT_POLL_INTERVAL,
-						poll_fstab,
-						mount_table_changed_user_data);
-	}
-	if (mtab_monitor == NULL) {
-		mtab_poll_tag = g_timeout_add (MOUNT_POLL_INTERVAL,
-					       poll_mtab,
-					       current_mounts_user_data);
-	}	
+	mount_monitor = g_unix_mount_monitor_get ();
+	mount_points_changed_id = g_signal_connect_swapped (mount_monitor, "mountpoints-changed",
+							    G_CALLBACK (mount_table_changed),
+							    mount_table_changed_user_data);
+	mounts_changed_id = g_signal_connect_swapped (mount_monitor, "mounts-changed",
+						      G_CALLBACK (current_mounts_changed),
+						      current_mounts_user_data);
 }
 
 void
 _gnome_vfs_stop_monitoring_unix_mounts (void)
 {
-	if (fstab_monitor != NULL) {
-		gnome_vfs_monitor_cancel (fstab_monitor);
-		fstab_monitor = NULL;
-	}
-	if (mtab_monitor != NULL) {
-		gnome_vfs_monitor_cancel (mtab_monitor);
-		mtab_monitor = NULL;
-	}
+	if (mount_monitor == NULL)
+		return;
 
-	if (mtab_poll_tag != 0) {
-		g_source_remove (mtab_poll_tag);
-		mtab_poll_tag = 0;
-	}
-	if (fstab_poll_tag != 0) {
-		g_source_remove (fstab_poll_tag);
-		fstab_poll_tag = 0;
-	}
+	g_signal_handler_disconnect (mount_monitor, mount_points_changed_id);
+	g_signal_handler_disconnect (mount_monitor, mounts_changed_id);
+	g_clear_object (&mount_monitor);
 }
 
 void
