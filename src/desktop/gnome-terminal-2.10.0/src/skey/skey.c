@@ -4,71 +4,54 @@
  *	      Kazuhiko Yamamoto <kazu@is.aist-nara.ac.jp>
  */
 
-#include "config.h"
-#include "donkey.h"
-#include "md.h"
-#include <stdlib.h>
+#include <string.h>
+#include "btoe.h"
+#include "skey.h"
 
-private void sevenbit PROTO((char *s));
+#define MD5_LEN 16
 
-public int keycrunch(result, seed, passwd)
-char *result;   /* 8-byte result */
-const char *seed;     /* Seed, any length */
-const char *passwd;   /* Password, any length */
+/* Hashes the data and folds the 128 bits of the digest to 64 bits. */
+static void
+hash_to_key (const guint8 *data,
+	     gsize         len,
+	     guint8        key[SKEY_KEY_LEN])
 {
-	char *buf;
-	MDX_CTX md;
-	UINT4 results[4];
-	unsigned int buflen;
-	
-	buflen = strlen(seed) + strlen(passwd);
-	if((buf = malloc(buflen + 1)) == NULL)
-		return(RET_ERROR);
-	strcpy(buf, seed);
-	strcat(buf, passwd);
+	GChecksum *checksum;
+	guint8 digest[MD5_LEN];
+	gsize digest_len = sizeof digest;
+	gsize i;
 
-	/* Crunch the key through MD[45] */
-	sevenbit(buf);
-	(*mdsw[MD].md_init)((POINTER)&md);
-	(*mdsw[MD].md_update)((POINTER)&md, (POINTER)buf, buflen);
-	(*mdsw[MD].md_final)((POINTER)results, (POINTER)&md);
-	free(buf);
+	checksum = g_checksum_new (G_CHECKSUM_MD5);
+	g_checksum_update (checksum, data, (gssize) len);
+	g_checksum_get_digest (checksum, digest, &digest_len);
+	g_checksum_free (checksum);
 
-	results[0] ^= results[2];
-	results[1] ^= results[3];
-
-	memcpy(result,(char *)results,8);
-
-	return(RET_SUCCESS);
+	for (i = 0; i < SKEY_KEY_LEN; i++)
+		key[i] = digest[i] ^ digest[i + SKEY_KEY_LEN];
 }
 
-private void sevenbit(s)
-char *s;
+gchar *
+skey (guint        seq,
+      const gchar *seed,
+      const gchar *password)
 {
-	/* make sure there are only 7 bit code in the line*/
-	while(*s){
-		*s = 0x7f & (*s);
-		s++;
-	}
+	guint8 key[SKEY_KEY_LEN];
+	gchar *text;
+	gsize len, i;
+	guint round;
+
+	text = g_strconcat (seed, password, NULL);
+	len = strlen (text);
+
+	/* The algorithm is defined on 7-bit characters. */
+	for (i = 0; i < len; i++)
+		text[i] &= 0x7f;
+
+	hash_to_key ((const guint8 *) text, len, key);
+	g_free (text);
+
+	for (round = 0; round < seq; round++)
+		hash_to_key (key, sizeof key, key);
+
+	return btoe (key);
 }
-
-public void secure_hash(x)
-char *x;
-{
-	MDX_CTX md;
-	UINT4 results[4];
-
-	(*mdsw[MD].md_init)((POINTER)&md);
-	(*mdsw[MD].md_update)((POINTER)&md,(POINTER)x, 8);
-	(*mdsw[MD].md_final)((POINTER)results, (POINTER)&md);
-	/* Fold 128 to 64 bits */
-	results[0] ^= results[2];
-	results[1] ^= results[3];
-
-	/* Only works on byte-addressed little-endian machines!! */
-	memcpy(x, (char *)results, 8);
-}
-
-/*
- * This code is imported from Bollcore's S/KEY
- */

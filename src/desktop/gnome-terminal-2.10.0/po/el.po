@@ -1658,7 +1658,7 @@ msgstr "Αν θα χρησιμοποιείται η γραμματοσειρά �
 #. left alone.
 #: src/gnome-terminal.schemas.in.h:143
 msgid "[UTF-8,current]"
-msgstr "[UTF-8,τρέχουσα]"
+msgstr "[UTF-8,current]"
 
 #: src/profile-editor.c:47
 msgid "Black on light yellow"

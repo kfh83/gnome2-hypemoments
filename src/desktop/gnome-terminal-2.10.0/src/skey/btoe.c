@@ -4,13 +4,13 @@
  *	      Kazuhiko Yamamoto <kazu@is.aist-nara.ac.jp>
  */
 
-#include "config.h"
-#include "donkey.h"
+#include <string.h>
+#include "btoe.h"
 
-static UINT4 extract PROTO((char *s, int start, int length));
+#define WORD_BITS 11
 
 /* Dictionary for integer-word translations */
-char Wp[2048][4] = { "A", "ABE", "ACE", "ACT", "AD", "ADA", "ADD",
+static const char Wp[1 << WORD_BITS][4] = { "A", "ABE", "ACE", "ACT", "AD", "ADA", "ADD",
 "AGO", "AID", "AIM", "AIR", "ALL", "ALP", "AM", "AMY", "AN", "ANA",
 "AND", "ANN", "ANT", "ANY", "APE", "APS", "APT", "ARC", "ARE", "ARK",
 "ARM", "ART", "AS", "ASH", "ASK", "AT", "ATE", "AUG", "AUK", "AVE",
@@ -234,71 +234,42 @@ char Wp[2048][4] = { "A", "ABE", "ACE", "ACT", "AD", "ADA", "ADD",
 "YEAR", "YELL", "YOGA", "YOKE"
 };
 
-/*
- * Encode 8 bytes in 'c' as a string of English words.
- * Returns a pointer to a static buffer
- */
-
-public char *btoe(md)
-char *md;
+/* Reads the 11 bits that start at the given bit. */
+static guint
+word_index (const guint8 *data,
+	    gsize         start)
 {
-        char cp[9];	/* 64 + 2 = 66 bits */
-        int p, i;
-	static int buf[BUFSIZ];
-	char *engout = (char *)buf;
-	
-        memcpy(cp, md, 8);
-        /* compute parity */
-        for(p = 0, i = 0; i < 64; i += 2)
-                p += extract(cp, i, 2);
-        cp[8] = (char)p << 6;
-	/* now 66 bits */
+	const guint8 *p = data + start / 8;
+	guint32 bits = (guint32) p[0] << 16 | (guint32) p[1] << 8 | p[2];
 
-	engout[0] = '\0';
-        strncat(engout, &Wp[extract(cp,  0, 11)][0], 4);
-        strcat (engout," ");
-        strncat(engout, &Wp[extract(cp, 11, 11)][0], 4);
-        strcat (engout," ");
-        strncat(engout, &Wp[extract(cp, 22, 11)][0], 4);
-        strcat (engout," ");
-        strncat(engout, &Wp[extract(cp, 33, 11)][0], 4);
-        strcat (engout," ");
-        strncat(engout, &Wp[extract(cp, 44, 11)][0], 4);
-        strcat (engout," ");
-        strncat(engout, &Wp[extract(cp, 55, 11)][0], 4);
-        return (engout);
-
+	return bits >> (24 - WORD_BITS - start % 8) & ((1 << WORD_BITS) - 1);
 }
 
-
-/*
- * Extract 'length' bits from the char array 's'
- * starting with bit 'start'
- */
-
-private UINT4 extract(s, start, length)
-char *s;
-int start, length;
+gchar *
+btoe (const guint8 key[SKEY_KEY_LEN])
 {
-        UINT1 cl;
-        UINT1 cc;
-        UINT1 cr;
-        UINT4  x;
+	/* The key, two parity bits and a spare byte for the reads of word_index. */
+	guint8 data[SKEY_KEY_LEN + 2] = { 0 };
+	GString *words;
+	guint parity = 0;
+	gsize i;
 
-	/* 66 = 11 x 6 */
-	
-        assert(length >= 0);	
-        assert(length <= 11);
-        assert(start >= 0);
-        assert(start + length <= 66);
+	for (i = 0; i < SKEY_KEY_LEN; i++) {
+		data[i] = key[i];
+		parity += (key[i] >> 6) + (key[i] >> 4 & 3) + (key[i] >> 2 & 3) + (key[i] & 3);
+	}
+	data[SKEY_KEY_LEN] = (guint8) (parity << 6);
 
-        cl = s[start/8];
-        cc = s[start/8 + 1];
-        cr = s[start/8 + 2];
-        x = (UINT4) ((((cl << 8) | cc) << 8) | cr);	/* 24 bits */
-        x = x >> (24 - (length + (start % 8)));	        /* cut tail */
-        x = (x & (0xffff >> (16 - length)));		/* cut head */
-        return(x);					/* length */
+	words = g_string_new (NULL);
+	for (i = 0; i < 6; i++) {
+		const char *word = Wp[word_index (data, i * WORD_BITS)];
+
+		if (i > 0)
+			g_string_append_c (words, ' ');
+		g_string_append_len (words, word, (gssize) strnlen (word, sizeof Wp[0]));
+	}
+
+	return g_string_free (words, FALSE);
 }
 
 /*

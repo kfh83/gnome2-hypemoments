@@ -24,24 +24,25 @@
 #include "skey-popup.h"
 #include <glade/glade.h>
 #include "skey/skey.h"
-#include <stdlib.h>
 #include <string.h>
 
 #define SKEY_PREFIX "s/key "
 static gboolean
 extract_seq_and_seed (const gchar  *skey_match,
-		      gint         *seq,
+		      guint        *seq,
 		      gchar       **seed)
 {
   gchar *end_ptr = NULL;
+  guint64 value;
 
   if (strncmp (SKEY_PREFIX, skey_match, strlen (SKEY_PREFIX)))
     return FALSE;
 
-  *seq = strtol (skey_match + strlen (SKEY_PREFIX), &end_ptr, 0);
+  value = g_ascii_strtoull (skey_match + strlen (SKEY_PREFIX), &end_ptr, 10);
 
-  if (end_ptr == NULL || *end_ptr == '\000')
+  if (*end_ptr == '\000' || value > G_MAXUINT)
     return FALSE;
+  *seq = (guint) value;
   *seed = g_strdup (end_ptr + 1);
   return TRUE;
 }
@@ -54,7 +55,7 @@ terminal_skey_do_popup (TerminalScreen *screen,
   static GtkWidget *dialog = NULL;
   GtkWidget *entry;
   GtkWidget *ok_button;
-  gint seq;
+  guint seq;
   gchar *seed;
 
   if (!extract_seq_and_seed (skey_match, &seq, &seed))
@@ -73,7 +74,10 @@ terminal_skey_do_popup (TerminalScreen *screen,
                                            transient_parent);
 
       if (xml == NULL)
-        return;
+        {
+          g_free (seed);
+          return;
+        }
       
       dialog = glade_xml_get_widget (xml, "skey-dialog");
       entry = glade_xml_get_widget (xml, "skey-entry");
@@ -103,17 +107,14 @@ terminal_skey_do_popup (TerminalScreen *screen,
       gchar *response;
       
       password = gtk_entry_get_text (GTK_ENTRY (entry));
-      response = skey (MD5, seq, seed, password);
-      if (response)
-	{
-	  terminal_widget_write_data_to_child (terminal_screen_get_widget (screen),
-					       response,
-					       strlen (response));
-	  terminal_widget_write_data_to_child (terminal_screen_get_widget (screen),
-					       "\n",
-					       strlen ("\n"));
-	  free (response);
-	}
+      response = skey (seq, seed, password);
+      terminal_widget_write_data_to_child (terminal_screen_get_widget (screen),
+					   response,
+					   strlen (response));
+      terminal_widget_write_data_to_child (terminal_screen_get_widget (screen),
+					   "\n",
+					   strlen ("\n"));
+      g_free (response);
     }
 
   gtk_widget_destroy (dialog);

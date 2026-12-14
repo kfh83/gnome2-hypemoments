@@ -403,12 +403,6 @@ terminal_accels_init (GConfClient *conf)
 }
 
 GtkAccelGroup*
-terminal_accels_get_accel_group (void)
-{
-  return hack_group;
-}
-
-GtkAccelGroup*
 terminal_accels_get_group_for_widget (GtkWidget *widget)
 {
   GtkAccelGroup *group;
@@ -826,28 +820,7 @@ accel_set_func (GtkTreeViewColumn *tree_column,
 		  NULL);
 }
 
-int
-name_compare_func (GtkTreeModel *model,
-                   GtkTreeIter  *a,
-                   GtkTreeIter  *b,
-                   gpointer      user_data)
-{
-  KeyEntry *ke_a;
-  KeyEntry *ke_b;
-  
-  gtk_tree_model_get (model, a,
-                      ACTION_COLUMN, &ke_a,
-                      -1);
-
-  gtk_tree_model_get (model, b,
-                      ACTION_COLUMN, &ke_b,
-                      -1);
-
-  return g_utf8_collate (_(ke_a->user_visible_name),
-                         _(ke_b->user_visible_name));
-}
-
-int
+static int
 accel_compare_func (GtkTreeModel *model,
                     GtkTreeIter  *a,
                     GtkTreeIter  *b,
@@ -959,7 +932,10 @@ accel_edited_callback (GtkCellRendererText *cell,
 
   /* sanity check */
   if (ke == NULL)
-    return;
+    {
+      gtk_tree_path_free (path);
+      return;
+    }
 
   tmp_key.gconf_keyval = keyval;
   tmp_key.gconf_mask = mask;
@@ -976,7 +952,7 @@ accel_edited_callback (GtkCellRendererText *cell,
           GtkWidget *dialog;
           char *name;
 
-          name = egg_virtual_accelerator_name (keyval, mask);
+          name = egg_virtual_accelerator_name (keyval, (EggVirtualModifierType) mask);
 
           dialog =
             gtk_message_dialog_new (GTK_WINDOW (gtk_widget_get_toplevel (GTK_WIDGET (view))),
@@ -993,7 +969,8 @@ accel_edited_callback (GtkCellRendererText *cell,
 
           /* set it back to its previous value. */
           egg_cell_renderer_keys_set_accelerator (EGG_CELL_RENDERER_KEYS (cell),
-                                                  ke->gconf_keyval, ke->gconf_mask);
+                                                  ke->gconf_keyval,
+                                                  (EggVirtualModifierType) ke->gconf_mask);
           gtk_tree_path_free (path);
 
           return;
@@ -1091,19 +1068,24 @@ typedef struct
 static gboolean
 real_start_editing_cb (IdleData *idle_data)
 {
-  gtk_widget_grab_focus (GTK_WIDGET (idle_data->tree_view));
-  gtk_tree_view_set_cursor (idle_data->tree_view,
-                            idle_data->path,
-			    gtk_tree_view_get_column (idle_data->tree_view, 1),
-			    TRUE);
+  /* The dialog may have been closed since the click. */
+  if (gtk_widget_get_realized (GTK_WIDGET (idle_data->tree_view)))
+    {
+      gtk_widget_grab_focus (GTK_WIDGET (idle_data->tree_view));
+      gtk_tree_view_set_cursor (idle_data->tree_view,
+                                idle_data->path,
+                                gtk_tree_view_get_column (idle_data->tree_view, 1),
+                                TRUE);
+    }
 
+  g_object_unref (idle_data->tree_view);
   gtk_tree_path_free (idle_data->path);
   g_free (idle_data);
 
   return FALSE;
 }
 
-gboolean
+static gboolean
 start_editing_cb (GtkTreeView    *tree_view,
                   GdkEventButton *event,
 		  gpointer        data)
@@ -1128,7 +1110,7 @@ start_editing_cb (GtkTreeView    *tree_view,
 	}
 
       idle_data = g_new (IdleData, 1);
-      idle_data->tree_view = tree_view;
+      idle_data->tree_view = g_object_ref (tree_view);
       idle_data->path = path;
       g_signal_stop_emission_by_name (G_OBJECT (tree_view), "button_press_event");
       g_idle_add ((GSourceFunc) real_start_editing_cb, idle_data);
@@ -1168,8 +1150,8 @@ terminal_edit_keys_dialog_new (GtkWindow *transient_parent)
                     NULL);
 
   w = glade_xml_get_widget (xml, "disable-menu-accel-checkbutton");
-  living_mnemonics_checkbuttons = g_slist_prepend (living_menu_accel_checkbuttons,
-                                                   w);
+  living_menu_accel_checkbuttons = g_slist_prepend (living_menu_accel_checkbuttons,
+                                                    w);
   g_signal_connect (G_OBJECT (w), "destroy",
                     G_CALLBACK (remove_from_list_callback),
                     &living_menu_accel_checkbuttons);
@@ -1253,6 +1235,7 @@ terminal_edit_keys_dialog_new (GtkWindow *transient_parent)
                                    KEYVAL_COLUMN, accel_compare_func,
                                    NULL, NULL);
   gtk_tree_view_set_model (GTK_TREE_VIEW (w), sort_model);
+  g_object_unref (G_OBJECT (sort_model));
 
   gtk_tree_view_expand_all (GTK_TREE_VIEW (w));
   g_object_unref (G_OBJECT (tree));

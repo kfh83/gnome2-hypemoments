@@ -90,10 +90,7 @@ enum {
 };
 
 static GConfClient *client = NULL;
-static guint notify;
 
-static void terminal_window_init        (TerminalWindow      *window);
-static void terminal_window_class_init  (TerminalWindowClass *klass);
 static void terminal_window_finalize    (GObject             *object);
 static void terminal_window_destroy     (GtkObject           *object);
 
@@ -211,37 +208,8 @@ static void terminal_window_show (GtkWidget *widget);
 
 static gboolean confirm_close_window (TerminalWindow *window);
 
-static gpointer parent_class;
 
-GType
-terminal_window_get_type (void)
-{
-  static GType object_type = 0;
-
-  g_type_init ();
-  
-  if (!object_type)
-    {
-      static const GTypeInfo object_info =
-      {
-        sizeof (TerminalWindowClass),
-        (GBaseInitFunc) NULL,
-        (GBaseFinalizeFunc) NULL,
-        (GClassInitFunc) terminal_window_class_init,
-        NULL,           /* class_finalize */
-        NULL,           /* class_data */
-        sizeof (TerminalWindow),
-        0,              /* n_preallocs */
-        (GInstanceInitFunc) terminal_window_init,
-      };
-      
-      object_type = g_type_register_static (GTK_TYPE_WINDOW,
-                                            "TerminalWindow",
-                                            &object_info, 0);      
-    }
-  
-  return object_type;
-}
+G_DEFINE_TYPE (TerminalWindow, terminal_window, GTK_TYPE_WINDOW)
 
 static GtkWidget*
 append_menuitem (GtkWidget  *menu,
@@ -303,10 +271,10 @@ menuitem_icon_visibility_notify (GConfClient *client,
     menuitem_icon_visibility (user_data, gconf_value_get_bool (value));
 }
 
-void
+static void
 remove_notify (gpointer data)
 {
-  gconf_client_notify_remove (client, GPOINTER_TO_INT (data));
+  gconf_client_notify_remove (client, GPOINTER_TO_UINT (data));
 }
 
 static GtkWidget*
@@ -317,15 +285,12 @@ append_stock_menuitem (GtkWidget  *menu,
                        gpointer    data)
 {
   GtkWidget *menu_item;
-  GtkWidget *image;
   GError *error;
+  guint notify;
 
   menu_item = gtk_image_menu_item_new_from_stock (text, NULL);
-  image = gtk_image_menu_item_get_image (GTK_IMAGE_MENU_ITEM (menu_item));
 
   error = NULL;
-  notify = 0;
-
   notify = gconf_client_notify_add (client, "/desktop/gnome/interface/menus_have_icons",
                            menuitem_icon_visibility_notify,
                            menu_item,
@@ -336,7 +301,7 @@ append_stock_menuitem (GtkWidget  *menu,
       g_error_free (error);
     }
 
-  g_object_set_data_full (G_OBJECT (menu_item), "notify-id", GINT_TO_POINTER (notify), remove_notify);
+  g_object_set_data_full (G_OBJECT (menu_item), "notify-id", GUINT_TO_POINTER (notify), remove_notify);
 
   if (accel_path)
     gtk_menu_item_set_accel_path (GTK_MENU_ITEM (menu_item),
@@ -476,7 +441,6 @@ fill_in_new_term_submenus (TerminalWindow *window)
   GtkWidget *menu_item;
   GList *profiles;
   GList *tmp;
-  GSList *group;
   GtkAccelGroup *accel_group;
   char *str;
   TerminalProfile *current_profile;
@@ -573,7 +537,6 @@ fill_in_new_term_submenus (TerminalWindow *window)
   g_free (str);
 
   i = 1;
-  group = NULL;
   profiles = terminal_profile_get_list ();
   tmp = profiles;
   while (tmp != NULL)
@@ -704,10 +667,7 @@ fill_in_encoding_menu (TerminalWindow *window)
       tmp = tmp->next;
     }
 
-  g_slist_foreach (encodings,
-                   (GFunc) terminal_encoding_free,
-                   NULL);
-  g_slist_free (encodings);
+  g_slist_free_full (encodings, (GDestroyNotify) terminal_encoding_free);
 
   menu_item = gtk_separator_menu_item_new ();
   gtk_menu_shell_append (GTK_MENU_SHELL (menu), menu_item);
@@ -746,14 +706,15 @@ update_zoom_items (TerminalWindow *window)
 
 static void
 update_edit_menu (GtkClipboard *clipboard,
-                  const  gchar *text,
-                  gpointer     *user_data)
+                  const gchar  *text,
+                  gpointer      user_data)
 {
-  TerminalWindow *window;
+  TerminalWindow *window = user_data;
 
-  window = (TerminalWindow *) user_data;
-
-  gtk_widget_set_sensitive (window->priv->paste_menuitem, text != NULL);
+  /* The window may have been closed while the clipboard was read. */
+  if (window->priv->paste_menuitem != NULL)
+    gtk_widget_set_sensitive (window->priv->paste_menuitem, text != NULL);
+  g_object_unref (window);
 }
 
 static void
@@ -764,7 +725,7 @@ edit_menu_activate_callback (GtkMenuItem *menuitem,
 
   window = (TerminalWindow *) user_data;
 
-  gtk_clipboard_request_text (window->priv->clipboard, (GtkClipboardTextReceivedFunc) update_edit_menu, window);
+  gtk_clipboard_request_text (window->priv->clipboard, update_edit_menu, g_object_ref (window));
 }
 
 static void
@@ -781,7 +742,8 @@ terminal_window_init (TerminalWindow *window)
                     NULL);
 
   gtk_window_set_title (GTK_WINDOW (window), _("Terminal"));
-  client = gconf_client_get_default();
+  if (client == NULL)
+    client = gconf_client_get_default ();
   
   window->priv = g_new0 (TerminalWindowPrivate, 1);
   window->priv->terms = NULL;
@@ -932,7 +894,8 @@ terminal_window_init (TerminalWindow *window)
 
   mi = append_check_menuitem (menu, _("_Full Screen"), ACCEL_PATH_FULL_SCREEN, FALSE,
                         G_CALLBACK (fullscreen_callback), window);
-  if (!gdk_net_wm_supports (gdk_atom_intern ("_NET_WM_STATE_FULLSCREEN", FALSE)))
+  if (!gdk_x11_screen_supports_net_wm_hint (gtk_widget_get_screen (GTK_WIDGET (window)),
+                                            gdk_atom_intern ("_NET_WM_STATE_FULLSCREEN", FALSE)))
     gtk_widget_set_sensitive (mi, FALSE);
   else
     g_signal_connect (G_OBJECT (window), "window-state-event", G_CALLBACK (window_state_event_callback), mi);
@@ -1063,8 +1026,6 @@ terminal_window_class_init (TerminalWindowClass *klass)
   GtkObjectClass *gtk_object_class = GTK_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
   
-  parent_class = g_type_class_peek_parent (klass);
-  
   object_class->finalize = terminal_window_finalize;
   gtk_object_class->destroy = terminal_window_destroy;
   widget_class->show = terminal_window_show;
@@ -1091,7 +1052,7 @@ terminal_window_finalize (GObject *object)
   
   g_free (window->priv);
   
-  G_OBJECT_CLASS (parent_class)->finalize (object);
+  G_OBJECT_CLASS (terminal_window_parent_class)->finalize (object);
 }
 
 static void
@@ -1117,7 +1078,7 @@ terminal_window_destroy (GtkObject *object)
   window->priv->choose_config_menuitem = NULL;
   window->priv->encoding_menuitem = NULL;
   
-  GTK_OBJECT_CLASS (parent_class)->destroy (object);  
+  GTK_OBJECT_CLASS (terminal_window_parent_class)->destroy (object);  
 }
 
 static gboolean
@@ -1196,7 +1157,7 @@ terminal_window_show (GtkWidget *widget)
         }
     }
   
-  GTK_WIDGET_CLASS (parent_class)->show (widget);
+  GTK_WIDGET_CLASS (terminal_window_parent_class)->show (widget);
 
   if (context != NULL)
     {
@@ -1206,7 +1167,8 @@ terminal_window_show (GtkWidget *widget)
     }
 }
 
-void terminal_window_realized_callback (GtkWidget *window,
+static void
+terminal_window_realized_callback (GtkWidget *window,
                                         gpointer   user_data)
 {
   gdk_window_set_group (window->window, window->window);
@@ -1522,6 +1484,10 @@ terminal_window_remove_screen (TerminalWindow *window,
   gtk_container_remove (GTK_CONTAINER (window->priv->notebook),
                         screen_get_hbox (screen));
 
+  /* A new widget can get the address of this one. */
+  if (window->priv->old_geometry_widget == terminal_screen_get_widget (screen))
+    window->priv->old_geometry_widget = NULL;
+
   screen_set_hbox (screen, NULL);
   screen_set_label (screen, NULL);
   screen_set_scrollbar (screen, NULL);
@@ -1694,14 +1660,11 @@ terminal_window_set_active (TerminalWindow *window,
                             TerminalScreen *screen)
 {
   GtkWidget *widget;
-  TerminalProfile *profile;
   
   if (window->priv->active_term == screen)
     return;
   
   widget = terminal_screen_get_widget (screen);
-  
-  profile = terminal_screen_get_profile (screen);
   
   if (!GTK_WIDGET_REALIZED (widget))
     gtk_widget_realize (widget); /* we need this for the char width */
@@ -2306,7 +2269,6 @@ static gboolean
 confirm_close_window (TerminalWindow *window)
 {
   GtkWidget *dialog;
-  GError *error;
   gboolean result;
   char *msg, *msg1;
   int n;
@@ -2315,8 +2277,7 @@ confirm_close_window (TerminalWindow *window)
   if (n <= 1)
     return TRUE;
 
-  error = NULL;
-  if (!gconf_client_get_bool (window->priv->conf, CONF_GLOBAL_PREFIX "/confirm_window_close", &error))
+  if (!gconf_client_get_bool (window->priv->conf, CONF_GLOBAL_PREFIX "/confirm_window_close", NULL))
     return TRUE;
 
   msg1 = g_strdup_printf (ngettext ("This window has one tab open. Closing the window will close it.",
@@ -2331,7 +2292,8 @@ confirm_close_window (TerminalWindow *window)
                                    GTK_DIALOG_DESTROY_WITH_PARENT,
                                    GTK_MESSAGE_WARNING,
                                    GTK_BUTTONS_NONE,
-                                   msg);
+                                   NULL);
+  gtk_message_dialog_set_markup (GTK_MESSAGE_DIALOG (dialog), msg);
   g_free (msg);
   g_free (msg1);
 

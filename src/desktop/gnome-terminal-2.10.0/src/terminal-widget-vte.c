@@ -25,8 +25,6 @@
 #include <string.h>
 #include <vte/vte.h>
 
-#define UNIMPLEMENTED /* g_warning (G_STRLOC": unimplemented") */
-
 typedef struct
 {
   int tag;
@@ -46,11 +44,8 @@ free_vte_data (gpointer data)
 
   vte = data;
 
-  g_slist_foreach (vte->url_tags, (GFunc) g_free, NULL);
-  g_slist_free(vte->url_tags);
-
-  g_slist_foreach (vte->skey_tags, (GFunc) g_free, NULL);
-  g_slist_free(vte->skey_tags);
+  g_slist_free_full (vte->url_tags, g_free);
+  g_slist_free_full (vte->skey_tags, g_free);
   
   g_free (vte);
 }
@@ -119,7 +114,40 @@ terminal_widget_get_padding                (GtkWidget            *widget,
 					    int                  *xpad,
 					    int                  *ypad)
 {
-  vte_terminal_get_padding(VTE_TERMINAL(widget), xpad, ypad);
+  GtkBorder *border = NULL;
+
+  *xpad = 0;
+  *ypad = 0;
+
+  gtk_widget_style_get (widget, "inner-border", &border, NULL);
+  if (border == NULL)
+    return;
+
+  *xpad = border->left + border->right;
+  *ypad = border->top + border->bottom;
+  gtk_border_free (border);
+}
+
+static GSList *
+add_match (GtkWidget  *widget,
+           GSList     *tags,
+           const char *pattern,
+           int         flavor)
+{
+  TagData *tag_data;
+  GRegex *regex;
+  GError *error = NULL;
+
+  regex = g_regex_new (pattern, G_REGEX_OPTIMIZE, 0, &error);
+  if (regex == NULL)
+    g_error ("[!] The pattern \"%s\" is not valid: %s", pattern, error->message);
+
+  tag_data = g_new0 (TagData, 1);
+  tag_data->tag = vte_terminal_match_add_gregex (VTE_TERMINAL (widget), regex, 0);
+  tag_data->flavor = flavor;
+  g_regex_unref (regex);
+
+  return g_slist_append (tags, tag_data);
 }
 
 void
@@ -127,19 +155,10 @@ terminal_widget_match_add                  (GtkWidget            *widget,
 					    const char           *regexp,
                                             int                   flavor)
 {
-  TagData *tag_data;
   VteData *data;
-  int tag;
   
   data = g_object_get_data (G_OBJECT (widget), "terminal-widget-data");
-
-  tag = vte_terminal_match_add (VTE_TERMINAL (widget), regexp);
-
-  tag_data = g_new0 (TagData, 1);
-  tag_data->tag = tag;
-  tag_data->flavor = flavor;
-
-  data->url_tags = g_slist_append (data->url_tags, tag_data);
+  data->url_tags = add_match (widget, data->url_tags, regexp, flavor);
 }
 
 void
@@ -147,19 +166,10 @@ terminal_widget_skey_match_add             (GtkWidget            *widget,
 					    const char           *regexp,
                                             int                   flavor)
 {
-  TagData *tag_data;
   VteData *data;
-  int tag;
   
   data = g_object_get_data (G_OBJECT (widget), "terminal-widget-data");
-
-  tag = vte_terminal_match_add(VTE_TERMINAL(widget), regexp);
-
-  tag_data = g_new0 (TagData, 1);
-  tag_data->tag = tag;
-  tag_data->flavor = flavor;
-
-  data->skey_tags = g_slist_append (data->skey_tags, tag_data);
+  data->skey_tags = add_match (widget, data->skey_tags, regexp, flavor);
 }
 
 void
@@ -172,11 +182,40 @@ terminal_widget_skey_match_remove          (GtkWidget            *widget)
 
   for (tags = data->skey_tags; tags != NULL; tags = g_slist_next(tags))
     vte_terminal_match_remove(VTE_TERMINAL(widget),
-   			      GPOINTER_TO_INT(((TagData*)tags->data)->tag));
+   			      ((TagData*)tags->data)->tag);
 
-  g_slist_foreach (data->skey_tags, (GFunc) g_free, NULL);
-  g_slist_free(data->skey_tags);
+  g_slist_free_full (data->skey_tags, g_free);
   data->skey_tags = NULL;
+}
+
+static char *
+check_match (GtkWidget *widget,
+             GSList    *tags,
+             int        column,
+             int        row,
+             int       *flavor)
+{
+  gint tag;
+  char *match;
+
+  match = vte_terminal_match_check (VTE_TERMINAL (widget), column, row, &tag);
+  if (match == NULL)
+    return NULL;
+
+  for (; tags != NULL; tags = tags->next)
+    {
+      const TagData *tag_data = tags->data;
+
+      if (tag_data->tag == tag)
+        {
+          if (flavor)
+            *flavor = tag_data->flavor;
+          return match;
+        }
+    }
+
+  g_free (match);
+  return NULL;
 }
 
 char*
@@ -185,24 +224,9 @@ terminal_widget_check_match (GtkWidget *widget,
 			     int        row,
                              int       *flavor)
 {
-  VteData *data;
-  GSList *tags;
-  gint tag;
-  char *match;
-   
-  data = g_object_get_data (G_OBJECT (widget), "terminal-widget-data");
+  VteData *data = g_object_get_data (G_OBJECT (widget), "terminal-widget-data");
 
-  match = vte_terminal_match_check(VTE_TERMINAL(widget), column, row, &tag);
-  for (tags = data->url_tags; tags != NULL; tags = g_slist_next(tags))
-    if (GPOINTER_TO_INT(((TagData*)tags->data)->tag) == tag)
-      {
-        if (flavor)
-          *flavor = tag;
-        return match;
-      }
-
-  g_free (match);
-  return NULL;
+  return check_match (widget, data->url_tags, column, row, flavor);
 }
 
 char*
@@ -211,24 +235,9 @@ terminal_widget_skey_check_match (GtkWidget *widget,
 				  int        row,
                                   int       *flavor)
 {
-  VteData *data;
-  GSList *tags;
-  gint tag;
-  char *match;
-   
-  data = g_object_get_data (G_OBJECT (widget), "terminal-widget-data");
+  VteData *data = g_object_get_data (G_OBJECT (widget), "terminal-widget-data");
 
-  match = vte_terminal_match_check(VTE_TERMINAL(widget), column, row, &tag);
-  for (tags = data->skey_tags; tags != NULL; tags = g_slist_next(tags))
-    if (GPOINTER_TO_INT(((TagData*)tags->data)->tag) == tag)
-      {
-        if (flavor)
-          *flavor = tag;
-        return match;
-      }
-
-  g_free (match);
-  return NULL;
+  return check_match (widget, data->skey_tags, column, row, flavor);
 }
 
 void
@@ -291,7 +300,8 @@ terminal_widget_set_cursor_blinks (GtkWidget *widget,
 				   gboolean   setting)
 {
   g_return_if_fail(VTE_IS_TERMINAL(widget));
-  vte_terminal_set_cursor_blinks(VTE_TERMINAL(widget), setting);
+  vte_terminal_set_cursor_blink_mode(VTE_TERMINAL(widget),
+				     setting ? VTE_CURSOR_BLINK_ON : VTE_CURSOR_BLINK_OFF);
 }
 
 void
@@ -368,20 +378,6 @@ terminal_widget_set_background_scrolls (GtkWidget *widget,
 {
   g_return_if_fail(VTE_IS_TERMINAL(widget));
   vte_terminal_set_scroll_background(VTE_TERMINAL(widget), setting);
-}
-
-void
-terminal_widget_set_normal_gdk_font (GtkWidget *widget,
-				     GdkFont   *font)
-{
-  UNIMPLEMENTED;
-}
-
-void
-terminal_widget_set_bold_gdk_font (GtkWidget *widget,
-				   GdkFont   *font)
-{
-  UNIMPLEMENTED;
 }
 
 void
@@ -562,21 +558,32 @@ terminal_widget_fork_command (GtkWidget   *widget,
                               int         *child_pid,
 			      GError     **err)
 {
-  *child_pid = vte_terminal_fork_command (VTE_TERMINAL (widget),
-		 			  path, argv, envp, working_dir,
-					  lastlog, update_records, update_records);
+  VtePtyFlags flags = VTE_PTY_DEFAULT;
+  char **file_and_argv;
+  GPid pid;
+  guint n_args;
+  gboolean started;
 
-  if (*child_pid == -1)
-    {
-      g_set_error (err,
-                   G_SPAWN_ERROR,
-                   G_SPAWN_ERROR_FAILED,
-                   _("There was an error creating the child process for this terminal")
-                   );
-      return FALSE;
-    }
+  if (!lastlog)
+    flags |= VTE_PTY_NO_LASTLOG;
+  if (!update_records)
+    flags |= VTE_PTY_NO_UTMP | VTE_PTY_NO_WTMP;
 
-  return TRUE;
+  /* The program's file comes first, then its argv[0], which is "-bash" for a login shell. */
+  n_args = g_strv_length (argv);
+  file_and_argv = g_new0 (char *, n_args + 2);
+  file_and_argv[0] = (char *) path;
+  memcpy (file_and_argv + 1, argv, n_args * sizeof *argv);
+
+  started = vte_terminal_fork_command_full (VTE_TERMINAL (widget), flags, working_dir,
+                                            file_and_argv, envp,
+                                            G_SPAWN_SEARCH_PATH | G_SPAWN_FILE_AND_ARGV_ZERO,
+                                            NULL, NULL, &pid, err);
+  g_free (file_and_argv);
+
+  *child_pid = started ? pid : -1;
+
+  return started;
 }
 
 
@@ -603,12 +610,6 @@ terminal_widget_set_pango_font (GtkWidget                  *widget,
 {
   g_return_if_fail (font_desc != NULL);
   vte_terminal_set_font (VTE_TERMINAL (widget), font_desc);
-}
-
-gboolean
-terminal_widget_supports_pango_fonts (void)
-{
-  return TRUE;
 }
 
 const char*

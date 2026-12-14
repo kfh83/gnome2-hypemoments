@@ -4,6 +4,14 @@ only the shell (menubar, prefs dialog); the terminal emulation ("stuff
 in the middle") comes from the VTE widget. Remember this when 
 choosing a bugzilla component. ;-)
 
+Installation
+===
+
+[!] Build and install gnome-terminal with Meson:
+
+  meson setup build --prefix=/opt/gnome-2.10
+  meson install -C build
+
 How it works
 ===
 

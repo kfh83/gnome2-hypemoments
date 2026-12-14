@@ -24,8 +24,6 @@
 #undef GDK_DISABLE_DEPRECATED
 #include <gtk/gtkstyle.h>
 #include <gdk/gdkx.h>
-#define GTK_DISABLE_DEPRECATED
-#define GDK_DISABLE_DEPRECATED
 
 #include "terminal-intl.h"
 #include "terminal-accels.h"
@@ -88,8 +86,6 @@ enum
   FLAVOR_SKEY
 };
 
-static void terminal_screen_init        (TerminalScreen      *screen);
-static void terminal_screen_class_init  (TerminalScreenClass *klass);
 static void terminal_screen_finalize    (GObject             *object);
 static void terminal_screen_update_on_realize (GtkWidget      *widget,
                                                TerminalScreen *screen);
@@ -129,46 +125,11 @@ static void monospace_font_change_notify (GConfClient *client,
 					  GConfEntry  *entry,
 					  gpointer     user_data);
 
-static gboolean xfont_is_monospace                   (const char *fontname);
-static char*    make_xfont_monospace                 (const char *fontname);
-static char*    make_xfont_char_cell                 (const char *fontname);
-static char*    make_xfont_have_size_from_other_font (const char *fontname,
-                                                     const char *other_font);
 
-static GdkFont* load_fonset_without_error (const gchar *fontset_name);
 
-static gpointer parent_class;
 static guint signals[LAST_SIGNAL] = { 0 };
 
-GType
-terminal_screen_get_type (void)
-{
-  static GType object_type = 0;
-
-  g_type_init ();
-  
-  if (!object_type)
-    {
-      static const GTypeInfo object_info =
-      {
-        sizeof (TerminalScreenClass),
-        (GBaseInitFunc) NULL,
-        (GBaseFinalizeFunc) NULL,
-        (GClassInitFunc) terminal_screen_class_init,
-        NULL,           /* class_finalize */
-        NULL,           /* class_data */
-        sizeof (TerminalScreen),
-        0,              /* n_preallocs */
-        (GInstanceInitFunc) terminal_screen_init,
-      };
-      
-      object_type = g_type_register_static (G_TYPE_OBJECT,
-                                            "TerminalScreen",
-                                            &object_info, 0);
-    }
-  
-  return object_type;
-}
+G_DEFINE_TYPE (TerminalScreen, terminal_screen, G_TYPE_OBJECT)
 
 
 static void
@@ -236,28 +197,27 @@ terminal_screen_init (TerminalScreen *screen)
 
   screen->priv->font_scale = PANGO_SCALE_MEDIUM;
   
-  g_object_ref (G_OBJECT (screen->priv->term));
-  gtk_object_sink (GTK_OBJECT (screen->priv->term));
+  g_object_ref_sink (screen->priv->term);
 
 #define USERCHARS "-A-Za-z0-9"
 #define PASSCHARS "-A-Za-z0-9,?;.:/!%$^*&~\"#'"
 #define HOSTCHARS "-A-Za-z0-9"
-#define SCHEME    "(news|telnet|nttp|file|https?|ftps?|webcal)"
+#define SCHEME    "(news|telnet|nntp|file|https?|ftps?|webcal)"
 #define USER      "[" USERCHARS "]+(:["PASSCHARS "]+)?"
 
   terminal_widget_match_add (screen->priv->term,
-      "\\<(" SCHEME "://(" USER "@)?)[" HOSTCHARS ".]+(:[0-9]+)?"
-      "(/[-A-Za-z0-9_$.+!*(),;:@&=?/~#%]*[^]'.}>) \t\r\n,\\\"])?\\>", FLAVOR_AS_IS);
+      "\\b(" SCHEME "://(" USER "@)?)[" HOSTCHARS ".]+(:[0-9]+)?"
+      "(/[-A-Za-z0-9_$.+!*(),;:@&=?/~#%]*[^]'.}>) \t\r\n,\\\"])?\\b", FLAVOR_AS_IS);
 
   terminal_widget_match_add (screen->priv->term,
-      "\\<(www|ftp)[" HOSTCHARS "]*\\.[" HOSTCHARS ".]+(:[0-9]+)?"
-      "(/[-A-Za-z0-9_$.+!*(),;:@&=?/~#%]*[^]'.}>) \t\r\n,\\\"])?\\>", FLAVOR_DEFAULT_TO_HTTP);
+      "\\b(www|ftp)[" HOSTCHARS "]*\\.[" HOSTCHARS ".]+(:[0-9]+)?"
+      "(/[-A-Za-z0-9_$.+!*(),;:@&=?/~#%]*[^]'.}>) \t\r\n,\\\"])?\\b", FLAVOR_DEFAULT_TO_HTTP);
 
   terminal_widget_match_add (screen->priv->term,       
-      "\\<(mailto:)?[a-z0-9][a-z0-9.-]*@[a-z0-9][a-z0-9-]*(\\.[a-z0-9][a-z0-9-]*)+\\>", FLAVOR_MAILTO);
+      "\\b(mailto:)?[a-z0-9][a-z0-9.-]*@[a-z0-9][a-z0-9-]*(\\.[a-z0-9][a-z0-9-]*)+\\b", FLAVOR_MAILTO);
 	  
   terminal_widget_match_add (screen->priv->term,
-      "\\<news:[-A-Z\\^_a-z{|}~!\"#$%&'()*+,./0-9;:=?`]+@[" HOSTCHARS ".]+(:[0-9]+)?\\>", FLAVOR_AS_IS);
+      "\\bnews:[-A-Z\\^_a-z{|}~!\"#$%&'()*+,./0-9;:=?`]+@[" HOSTCHARS ".]+(:[0-9]+)?\\b", FLAVOR_AS_IS);
 
 
   terminal_screen_setup_dnd (screen);
@@ -315,8 +275,6 @@ static void
 terminal_screen_class_init (TerminalScreenClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
-  
-  parent_class = g_type_class_peek_parent (klass);
   
   object_class->finalize = terminal_screen_finalize;
   
@@ -391,6 +349,9 @@ terminal_screen_finalize (GObject *object)
   
   terminal_screen_set_profile (screen, NULL);
   
+  /* The widget outlives the screen when its container is still taking it down. */
+  g_signal_handlers_disconnect_matched (screen->priv->term, G_SIGNAL_MATCH_DATA,
+                                        0, 0, NULL, NULL, screen);
   g_object_unref (G_OBJECT (screen->priv->term));
 
   if (screen->priv->recheck_working_dir_idle)
@@ -406,7 +367,7 @@ terminal_screen_finalize (GObject *object)
   
   g_free (screen->priv);
   
-  G_OBJECT_CLASS (parent_class)->finalize (object);
+  G_OBJECT_CLASS (terminal_screen_parent_class)->finalize (object);
 }
 
 static int
@@ -534,15 +495,11 @@ reread_profile (TerminalScreen *screen)
   terminal_widget_set_scrollback_lines (term,
                                         terminal_profile_get_scrollback_lines (profile));
 
-  if (terminal_profile_get_use_skey (screen->priv->profile))
-    {
-      terminal_widget_skey_match_add (screen->priv->term,
-				      "s/key [0-9]* [-A-Za-z0-9]*", FLAVOR_SKEY);
-    }
-  else
-    {
-      terminal_widget_skey_match_remove (screen->priv->term);
-    }
+  terminal_widget_skey_match_remove (term);
+  if (terminal_profile_get_use_skey (profile))
+    terminal_widget_skey_match_add (term,
+                                    "s/key [0-9]* [-A-Za-z0-9]*", FLAVOR_SKEY);
+
   bg_type = terminal_profile_get_background_type (profile);
   
   if (bg_type == TERMINAL_BACKGROUND_IMAGE)
@@ -590,20 +547,27 @@ static gboolean
 cook_title  (TerminalScreen *screen, const char *raw_title, char **old_cooked_title)
 {
   TerminalTitleMode mode;
+  const char *profile_title;
   char *new_cooked_title = NULL;
 
   g_return_val_if_fail (old_cooked_title != NULL, FALSE);
 
   if (screen->priv->profile)
-    mode = terminal_profile_get_title_mode (screen->priv->profile);
+    {
+      mode = terminal_profile_get_title_mode (screen->priv->profile);
+      profile_title = terminal_profile_get_title (screen->priv->profile);
+    }
   else
-    mode = TERMINAL_TITLE_REPLACE;
+    {
+      mode = TERMINAL_TITLE_REPLACE;
+      profile_title = "";
+    }
 
   switch (mode)
     {
     case TERMINAL_TITLE_AFTER:
       new_cooked_title =
-        g_strconcat (terminal_profile_get_title (screen->priv->profile),
+        g_strconcat (profile_title,
                      (raw_title && *raw_title) ? " - " : "",
                      raw_title,
                      NULL);
@@ -612,17 +576,17 @@ cook_title  (TerminalScreen *screen, const char *raw_title, char **old_cooked_ti
       new_cooked_title =
         g_strconcat (raw_title ? raw_title : "",
                      (raw_title && *raw_title) ? " - " : "",
-                     terminal_profile_get_title (screen->priv->profile),
+                     profile_title,
                      NULL);
       break;
     case TERMINAL_TITLE_REPLACE:
       if (raw_title)
         new_cooked_title = g_strdup (raw_title);
       else
-        new_cooked_title = g_strdup (terminal_profile_get_title (screen->priv->profile));
+        new_cooked_title = g_strdup (profile_title);
       break;
     case TERMINAL_TITLE_IGNORE:
-      new_cooked_title = g_strdup (terminal_profile_get_title (screen->priv->profile));
+      new_cooked_title = g_strdup (profile_title);
       break;
     /* no default so we get missing cases statically */
     }
@@ -707,7 +671,7 @@ monospace_font_change_notify (GConfClient *client,
     terminal_screen_update_on_realize (widget, screen);
 }
 
-PangoFontDescription *
+static PangoFontDescription *
 get_system_monospace_font (void)
 {
   GConfClient *conf;
@@ -716,6 +680,7 @@ get_system_monospace_font (void)
 
   conf = gconf_client_get_default ();
   name = gconf_client_get_string (conf, MONOSPACE_FONT_KEY, NULL);
+  g_object_unref (conf);
 
   if (name)
     {
@@ -734,106 +699,24 @@ terminal_screen_update_on_realize (GtkWidget      *term,
                                    TerminalScreen *screen)
 {
   TerminalProfile *profile;
+  PangoFontDescription *desc;
   
   profile = screen->priv->profile;
   
   update_color_scheme (screen);
 
-  if (terminal_widget_supports_pango_fonts ())
-    {
-      PangoFontDescription *desc;
-
-      if (terminal_profile_get_use_system_font (profile))
-        desc = get_system_monospace_font ();
-      else
-        desc = pango_font_description_copy (terminal_profile_get_font (profile));
-
-      pango_font_description_set_size (desc,
-                                       screen->priv->font_scale *
-                                       pango_font_description_get_size (desc));
-
-      terminal_widget_set_pango_font (term, desc);
-
-      pango_font_description_free (desc);
-    }
+  if (terminal_profile_get_use_system_font (profile))
+    desc = get_system_monospace_font ();
   else
-    {
-      /* font_scale is not supported in X fonts mode */
-      
-      GdkFont *font;
+    desc = pango_font_description_copy (terminal_profile_get_font (profile));
 
-      font = NULL;
-      
-       if (terminal_profile_get_use_system_font (screen->priv->profile))
-         {
-	    PangoFontDescription *desc;
-            GdkFont *from_desc;
+  pango_font_description_set_size (desc,
+                                   screen->priv->font_scale *
+                                   pango_font_description_get_size (desc));
 
-	    desc = get_system_monospace_font ();
-            from_desc = gdk_font_from_description (desc);
-            
-            if (from_desc != NULL)
-              {
-                char *font_name;
-                
-                font_name = g_strdup (gdk_x11_font_get_name (from_desc));
+  terminal_widget_set_pango_font (term, desc);
 
-                g_assert (font_name);
-                
-                if (!xfont_is_monospace (font_name));
-                {
-                  /* Can't use the system font as-is */
-                  char *fallback;
-
-                  fallback = make_xfont_monospace (font_name);
-
-                  g_assert (fallback);
-                  
-                  font = load_fonset_without_error (fallback);
-
-                  if (font == NULL)
-                    {
-                      g_free (fallback);
-                      fallback = make_xfont_char_cell (font_name);
-                      font = load_fonset_without_error (fallback);
-                    }
-                
-                  if (font == NULL)
-                    {
-                      g_free (fallback);
-                      fallback =
-                        make_xfont_have_size_from_other_font (terminal_profile_get_x_font (profile),
-                                                              font_name);
-                      font = load_fonset_without_error (fallback);
-                    }
-                
-                  g_free (fallback);
-                }
-                
-                g_free (font_name);
-                gdk_font_unref (from_desc);
-              }
-
-	    pango_font_description_free (desc);
-         }
-       
-       if (font == NULL)
-         {
-           font = gdk_fontset_load (terminal_profile_get_x_font (profile));
-           if (font == NULL)
-             {
-               g_printerr (_("Could not load font \"%s\"\n"),
-                           terminal_profile_get_x_font (profile));
-             }
-         }
-
-       if (font)
-         {
-           terminal_widget_set_normal_gdk_font (term, font);
-           terminal_widget_set_bold_gdk_font (term, font);
-           gdk_font_unref (font);
-         }
-    }
+  pango_font_description_free (desc);
   
   terminal_widget_set_allow_bold (term,
                                   terminal_profile_get_allow_bold (profile));
@@ -1035,13 +918,10 @@ get_child_environment (GtkWidget      *term,
                        TerminalScreen *screen)
 {
   /* code from gnome-terminal, sort of. */
-  TerminalProfile *profile;
   char **p;
   int i;
   char **retval;
 #define EXTRA_ENV_VARS 7
-  
-  profile = screen->priv->profile;
 
   /* count env vars that are set */
   for (p = environ; *p; p++)
@@ -1263,7 +1143,7 @@ open_url (TerminalScreen *screen,
   switch (flavor)
     {
     case FLAVOR_DEFAULT_TO_HTTP:
-      url = g_strdup_printf ("http:%s", orig_url);
+      url = g_strdup_printf ("http://%s", orig_url);
       break;
     case FLAVOR_MAILTO:
       if (strncmp ("mailto:", orig_url, 7) != 0)
@@ -1405,6 +1285,7 @@ append_stock_menuitem (GtkWidget  *menu,
       else
         gtk_widget_hide (image);
     }
+  g_object_unref (client);
 
   gtk_widget_show (menu_item);
   gtk_menu_shell_append (GTK_MENU_SHELL (menu),
@@ -1815,7 +1696,8 @@ terminal_screen_get_working_dir (TerminalScreen *screen)
                 {
                   g_free (screen->priv->working_dir);
                   screen->priv->working_dir = g_get_current_dir ();
-                  chdir (cwd);
+                  if (chdir (cwd) != 0)
+                    g_warning ("[!] Could not return to the folder %s", cwd);
                 }
               g_free (cwd);
             }
@@ -2058,6 +1940,26 @@ enum
   TARGET_MOZ_URL
 };
 
+/* Types a dropped address at the shell prompt. A local file is given by its
+ * name. The shell sees one word whatever characters the address has.
+ */
+static void
+append_dropped_uri (GString    *command,
+                    const char *uri)
+{
+  char *filename;
+  char *quoted;
+
+  filename = g_filename_from_uri (uri, NULL, NULL);
+  quoted = g_shell_quote (filename ? filename : uri);
+
+  g_string_append (command, quoted);
+  g_string_append_c (command, ' ');
+
+  g_free (quoted);
+  g_free (filename);
+}
+
 static void  
 drag_data_received  (GtkWidget *widget, GdkDragContext *context, 
 		     gint x, gint y,
@@ -2068,23 +1970,6 @@ drag_data_received  (GtkWidget *widget, GdkDragContext *context,
   TerminalScreen *screen;
 
   screen = TERMINAL_SCREEN (data);
-
-#if 0
-  {
-    GList *tmp;
-    char *str;
-    
-    tmp = context->targets;
-    while (tmp != NULL)
-      {
-        GdkAtom atom = GPOINTER_TO_UINT (tmp->data);
-
-        g_print ("Target: %s\n", gdk_atom_name (atom));        
-        
-        tmp = tmp->next;
-      }
-  }
-#endif
   
   switch (info)
     {
@@ -2095,7 +1980,7 @@ drag_data_received  (GtkWidget *widget, GdkDragContext *context,
       {
         char *str;
         
-        str = gtk_selection_data_get_text (selection_data);
+        str = (char *) gtk_selection_data_get_text (selection_data);
 
         /*
 	 * pass UTF-8 to the terminal widget. The terminal widget
@@ -2122,7 +2007,7 @@ drag_data_received  (GtkWidget *widget, GdkDragContext *context,
         
         /* FIXME just brazenly ignoring encoding issues... */
         terminal_widget_write_data_to_child (screen->priv->term,
-                                             selection_data->data,
+                                             (const char *) selection_data->data,
                                              selection_data->length);
       }
       break;
@@ -2166,10 +2051,10 @@ drag_data_received  (GtkWidget *widget, GdkDragContext *context,
     case TARGET_MOZ_URL:
       {
         GString *str;
+        GString *command;
         int i;
         const guint16 *char_data;
         int char_len;
-        char *filename;
         
         /* MOZ_URL is in UCS-2 but in format 8. BROKEN!
          *
@@ -2201,27 +2086,23 @@ drag_data_received  (GtkWidget *widget, GdkDragContext *context,
             ++i;
           }
 
-        /* drop file:///, else paste in URI literally */
-        filename = g_filename_from_uri (str->str, NULL, NULL);
-        
+        command = g_string_new (NULL);
+        append_dropped_uri (command, str->str);
+
         /* FIXME just brazenly ignoring encoding issues, sending
          * child some UTF-8
          */
-        if (filename)
-          terminal_widget_write_data_to_child (screen->priv->term,
-                                               filename, strlen (filename));
-        else
-          terminal_widget_write_data_to_child (screen->priv->term,
-                                               str->str,
-                                               str->len);
+        terminal_widget_write_data_to_child (screen->priv->term,
+                                             command->str, command->len);
 
-        g_free (filename);        
+        g_string_free (command, TRUE);
         g_string_free (str, TRUE);
       }
       break;
       
     case TARGET_URI_LIST:
       {
+        GString *command;
         char *uri_list;
         char **uris;
         int i;
@@ -2235,41 +2116,19 @@ drag_data_received  (GtkWidget *widget, GdkDragContext *context,
             return;
           }
         
-        uri_list = g_strndup (selection_data->data,
+        uri_list = g_strndup ((const char *) selection_data->data,
                               selection_data->length);
+        uris = g_uri_list_extract_uris (uri_list);
+        g_free (uri_list);
 
-	uris = g_strsplit (uri_list, "\r\n", 0);
+        command = g_string_new (NULL);
+        for (i = 0; uris[i] != NULL; i++)
+          append_dropped_uri (command, uris[i]);
 
-        i = 0;
-        while (uris && uris[i])
-          {
-            char *old;
-            
-            old = uris[i];
+        terminal_widget_write_data_to_child (screen->priv->term,
+                                             command->str, command->len);
 
-            uris[i] = g_filename_from_uri (old, NULL, NULL);
-
-            /* If the URI wasn't a filename, then pass it through
-             * as a URI, so you can DND from Mozilla or whatever
-             */
-            if (uris[i] == NULL)
-              uris[i] = old;
-            else
-              g_free (old);
-            
-            ++i;
-          }
-
-        if (uris)
-          {
-            char *flat;
-            
-            flat = g_strjoinv (" ", uris);
-            terminal_widget_write_data_to_child (screen->priv->term,
-                                                 flat, strlen (flat));
-            g_free (flat);
-          }
-
+        g_string_free (command, TRUE);
         g_strfreev (uris);
       }
       break;
@@ -2289,7 +2148,7 @@ drag_data_received  (GtkWidget *widget, GdkDragContext *context,
             return;
           }
         
-        uri_list = g_strndup (selection_data->data,
+        uri_list = g_strndup ((const char *) selection_data->data,
                               selection_data->length);
 
 	uris = g_strsplit (uri_list, "\r\n", 0);
@@ -2377,207 +2236,4 @@ terminal_screen_setup_dnd (TerminalScreen *screen)
                      GTK_DEST_DEFAULT_DROP,
                      target_table, G_N_ELEMENTS (target_table),
                      GDK_ACTION_COPY);
-}
-
-/* Indices of some xlfd string entries.  The first entry is 1 */
-#define XLFD_WEIGHT_INDEX			3
-#define XLFD_SLANT_INDEX			4	
-#define XLFD_SIZE_IN_PIXELS_INDEX		7	
-#define XLFD_SIZE_IN_POINTS_INDEX		8	
-#define XLFD_HORIZONTAL_RESOLUTION_INDEX	9	
-#define XLFD_VERTICAL_RESOLUTION_INDEX		10	
-#define XLFD_SPACING_INDEX		        11
-
-#define XLFD_N_FIELDS 14
-
-static char*
-xlfd_get_nth_field (const char *xlfd,
-                    int         n)
-{
-  char **split;
-  char *ret;
-  int i;
-  
-  /* Remember fontsets with the appended ",-*-" and stuff
-   * like that...
-   */
-  
-  split = g_strsplit (xlfd, "-", XLFD_N_FIELDS);
-
-  i = 0;
-  while (i < n)
-    {
-      if (split[i] == NULL)
-        return NULL;
-
-      ++i;
-    }
-  
-  ret = g_strdup (split[n]);
-  
-  g_strfreev (split);
-
-  return ret;
-}
-
-static char*
-xlfd_replace_nth_field (const char *xlfd,
-                        int         n,
-                        const char *new_value)
-{
-  char **split;
-  char *ret;
-  int i;
-  
-  /* Remember fontsets with the appended ",-*-" and stuff
-   * like that...
-   */
-  
-  split = g_strsplit (xlfd, "-", XLFD_N_FIELDS);
-
-  i = 0;
-  while (i < n)
-    {
-      if (split[i] == NULL)
-        return NULL;
-
-      ++i;
-    }
-
-  g_free (split[n]);
-  split[n] = g_strdup (new_value);
-  
-  ret = g_strjoinv ("-", split);
-  
-  g_strfreev (split);
-
-  return ret;
-}
-
-static gboolean
-xfont_is_monospace (const char *fontname)
-{
-  char *spacing;
-  gboolean ret;
-  
-  spacing = xlfd_get_nth_field (fontname, XLFD_SPACING_INDEX);
-
-  if (spacing == NULL)
-    return FALSE;
-
-  ret = (*spacing == 'm' || *spacing == 'c');
-
-  g_free (spacing);
-
-  return ret;
-}
-
-static char*
-make_xfont_monospace (const char *fontname)
-{
-  char *ret;
-  
-  ret = xlfd_replace_nth_field (fontname, XLFD_SPACING_INDEX, "m");
-  if (ret == NULL)
-    ret = g_strdup (fontname);
-
-  return ret;
-}
-
-static char*
-make_xfont_char_cell (const char *fontname)
-{
-  char *ret;
-  
-  ret = xlfd_replace_nth_field (fontname, XLFD_SPACING_INDEX, "c");
-  if (ret == NULL)
-    ret = g_strdup (fontname);
-
-  return ret;
-}
-
-static char*
-make_xfont_have_size_from_other_font (const char *fontname,
-                                      const char *other_font)
-{
-  char *size_pixels;
-  char *size_points;
-  char *ret;
-
-  ret = NULL;
-  size_pixels = xlfd_get_nth_field (other_font, XLFD_SIZE_IN_PIXELS_INDEX);
-  size_points = xlfd_get_nth_field (other_font, XLFD_SIZE_IN_POINTS_INDEX);
-
-  if (size_pixels && size_points)
-    {
-      ret = xlfd_replace_nth_field (fontname, XLFD_SIZE_IN_PIXELS_INDEX,
-                                    size_pixels);
-      if (ret)
-        {
-          char *tmp;
-
-          tmp = xlfd_replace_nth_field (ret, XLFD_SIZE_IN_POINTS_INDEX,
-                                        size_points);
-
-          if (tmp)
-            {
-              g_free (ret);
-              ret = tmp;
-            }
-        }
-    }
-
-  g_free (size_pixels);
-  g_free (size_points);
-
-  return ret;
-}
-
-static GdkFont*
-load_fonset_without_error (const gchar *fontset_name)
-{
-  XFontSet fontset;
-  int  missing_charset_count;
-  char **missing_charset_list;
-  char *def_string;
-  GdkFont *ret;
-  
-  fontset = XCreateFontSet (GDK_DISPLAY (), fontset_name,
-			    &missing_charset_list, &missing_charset_count,
-			    &def_string);
-
-  if (missing_charset_count)
-    {
-      /* The whole point of this function is not to print the below stuff,
-       * it's just here because I might change the function to optionally
-       * return these things in a GError
-       */
-      
-      int i;
-      GString *str;
-
-      str = g_string_new (NULL);
-      g_string_append_printf (str,
-                              "The font \"%s\" does not support all the required character sets for the current locale \"%s\"\n",
-                              fontset_name, setlocale (LC_ALL, NULL));
-      for (i=0;i<missing_charset_count;i++)
-	g_string_append_printf (str,
-                                "  (Missing character set \"%s\")\n",
-                                missing_charset_list[i]);
-      XFreeStringList (missing_charset_list);
-      
-      /* g_printerr ("%s", str->str); */
-
-      g_string_free (str, TRUE);
-    }
-
-  if (fontset == NULL)
-    return NULL;
-  
-  /* This should succeed, and be fast since we still have "fontset" open */     
-  ret = gdk_fontset_load (fontset_name);
-
-  XFreeFontSet (GDK_DISPLAY (), fontset);
-  
-  return ret;
 }

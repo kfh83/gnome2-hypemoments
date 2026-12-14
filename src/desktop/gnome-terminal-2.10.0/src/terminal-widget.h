@@ -92,10 +92,6 @@ void       terminal_widget_set_background_darkness    (GtkWidget            *wid
                                                        double                factor);
 void       terminal_widget_set_background_scrolls     (GtkWidget            *widget,
                                                        gboolean              setting);
-void       terminal_widget_set_normal_gdk_font        (GtkWidget            *widget,
-                                                       GdkFont              *font);
-void       terminal_widget_set_bold_gdk_font          (GtkWidget            *widget,
-                                                       GdkFont              *font);
 void       terminal_widget_set_allow_bold             (GtkWidget            *widget,
                                                        gboolean              setting);
 void       terminal_widget_set_colors                 (GtkWidget            *widget,
@@ -163,7 +159,6 @@ void terminal_widget_write_data_to_child (GtkWidget  *widget,
 void terminal_widget_set_pango_font (GtkWidget                  *widget,
                                      const PangoFontDescription *font_desc);
 
-gboolean terminal_widget_supports_pango_fonts (void);
 
 const char* terminal_widget_get_encoding (GtkWidget  *widget);
 void        terminal_widget_set_encoding (GtkWidget  *widget,

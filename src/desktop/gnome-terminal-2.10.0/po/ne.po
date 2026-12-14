@@ -1215,7 +1215,7 @@ msgstr "सिस्टम वर्ण प्रयोग गर्ने क�
 #. Translators: Please note that this has to be a list of
 #: src/gnome-terminal.schemas.in.h:143
 msgid "[UTF-8,current]"
-msgstr "(युटिएफ-८,वर्तमान)"
+msgstr "[UTF-8,current]"
 
 #: src/profile-editor.c:47
 msgid "Black on light yellow"

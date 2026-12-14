@@ -28,7 +28,6 @@
 #include <libgnomeui/gnome-icon-entry.h>
 #include <string.h>
 #include <math.h>
-#include "simple-x-font-selector.h"
 #include "terminal-widget.h"
 
 #define BYTES_PER_LINE (terminal_widget_get_estimated_bytes_per_scrollback_line ())
@@ -115,8 +114,6 @@ static void       profile_editor_update_use_custom_command   (GtkWidget       *w
 static void       profile_editor_update_custom_command       (GtkWidget       *widget,
                                                               TerminalProfile *profile);
 static void       profile_editor_update_palette              (GtkWidget       *widget,
-                                                              TerminalProfile *profile);
-static void       profile_editor_update_x_font               (GtkWidget       *widget,
                                                               TerminalProfile *profile);
 static void       profile_editor_update_background_type      (GtkWidget       *widget,
                                                               TerminalProfile *profile);
@@ -309,9 +306,6 @@ profile_changed (TerminalProfile           *profile,
   if (mask->palette)
     profile_editor_update_palette (editor, profile);
 
-  if (mask->x_font)
-    profile_editor_update_x_font (editor, profile);
-
   if (mask->background_type)
     profile_editor_update_background_type (editor, profile);
   
@@ -425,7 +419,7 @@ color_scheme_changed (GtkWidget       *option_menu,
   
   i = gtk_option_menu_get_history (GTK_OPTION_MENU (option_menu));
   
-  if (i < G_N_ELEMENTS (color_schemes))
+  if (i < (int) G_N_ELEMENTS (color_schemes))
     terminal_profile_set_color_scheme (profile,
                                        &color_schemes[i].foreground,
                                        &color_schemes[i].background);
@@ -484,15 +478,6 @@ word_chars_changed (GtkWidget       *entry,
   terminal_profile_set_word_chars (profile, text);
 
   g_free (text);
-}
-
-static void 
-font_changed (EggXFontSelector *selector, TerminalProfile *profile)
-{
-  gchar *name = egg_xfont_selector_get_font_name (selector);
-  if (name)
-    terminal_profile_set_x_font (profile, name);
-  g_free (name);
 }
 
 static void
@@ -601,7 +586,7 @@ palette_scheme_changed (GtkWidget       *option_menu,
   
   i = gtk_option_menu_get_history (GTK_OPTION_MENU (option_menu));
   
-  if (i < G_N_ELEMENTS (palette_schemes))
+  if (i < (int) G_N_ELEMENTS (palette_schemes))
     terminal_profile_set_palette (profile,
                                   palette_schemes[i].palette);
   else
@@ -777,7 +762,7 @@ init_color_scheme_menu (GtkWidget *option_menu)
   menu = gtk_menu_new ();
 
   i = 0;
-  while (i < G_N_ELEMENTS (color_schemes))
+  while (i < (int) G_N_ELEMENTS (color_schemes))
     {
       menu_item = gtk_menu_item_new_with_label (_(color_schemes[i].name));
       gtk_widget_show (menu_item);
@@ -807,7 +792,7 @@ init_palette_scheme_menu (GtkWidget *option_menu)
   menu = gtk_menu_new ();
 
   i = 0;
-  while (i < G_N_ELEMENTS (palette_schemes))
+  while (i < (int) G_N_ELEMENTS (palette_schemes))
     {
       menu_item = gtk_menu_item_new_with_label (_(palette_schemes[i].name));
       gtk_widget_show (menu_item);
@@ -872,6 +857,7 @@ terminal_profile_edit (TerminalProfile *profile,
       double num1, num2;
       gint i;
       GtkSizeGroup *size_group;
+      GtkWidget *font_label;
 
       xml = terminal_util_load_glade_file (TERM_GLADE_FILE,
                                            "profile-editor-dialog",
@@ -1169,67 +1155,39 @@ terminal_profile_edit (TerminalProfile *profile,
 
       w = glade_xml_get_widget (xml, "font-hbox");
 
-      if (terminal_widget_supports_pango_fonts ())
-        {
-          GtkWidget *font_label;
+      font_label = gtk_label_new_with_mnemonic (_("_Font:"));
+      fontsel = gtk_font_button_new ();
+      g_object_set_data (G_OBJECT (editor), "font-selector", fontsel);
+
+      gtk_font_button_set_title (GTK_FONT_BUTTON (fontsel), _("Choose a terminal font"));
+      gtk_font_button_set_show_size (GTK_FONT_BUTTON (fontsel), TRUE);
+      gtk_font_button_set_show_style (GTK_FONT_BUTTON (fontsel), FALSE);
+      gtk_font_button_set_use_font (GTK_FONT_BUTTON (fontsel), TRUE);
+      gtk_font_button_set_use_size (GTK_FONT_BUTTON (fontsel), FALSE);
+
+      profile_editor_update_font (editor, profile);
+      g_signal_connect (G_OBJECT (fontsel), "font_set",
+                        G_CALLBACK (font_set),
+                        profile);
+
+      gtk_misc_set_alignment (GTK_MISC (font_label), 0.0, 0.5);
+      gtk_label_set_mnemonic_widget (GTK_LABEL (font_label), fontsel);
+
+      gtk_box_set_spacing (GTK_BOX (w), 12);
           
-          fontsel = gtk_font_button_new ();
-          g_object_set_data (G_OBJECT (editor), "font-selector", fontsel);
+      gtk_box_pack_start (GTK_BOX (w), GTK_WIDGET (font_label), FALSE, FALSE, 0);
+      gtk_box_pack_start (GTK_BOX (w), GTK_WIDGET (fontsel), FALSE, FALSE, 0);
 
-          gtk_font_button_set_title (GTK_FONT_BUTTON (fontsel), _("Choose a terminal font"));
-          gtk_font_button_set_show_size (GTK_FONT_BUTTON (fontsel), TRUE);
-          gtk_font_button_set_show_style (GTK_FONT_BUTTON (fontsel), FALSE);
-          gtk_font_button_set_use_font (GTK_FONT_BUTTON (fontsel), TRUE);
-          gtk_font_button_set_use_size (GTK_FONT_BUTTON (fontsel), FALSE);
-
-          profile_editor_update_font (editor, profile);
-          g_signal_connect (G_OBJECT (fontsel), "font_set",
-                            G_CALLBACK (font_set),
-                            profile);
-
-          font_label = gtk_label_new_with_mnemonic (_("_Font:"));
-          gtk_misc_set_alignment (GTK_MISC (font_label), 0.0, 0.5);
-          gtk_label_set_mnemonic_widget (GTK_LABEL (font_label), fontsel);
-
-          gtk_box_set_spacing (GTK_BOX (w), 12);
-          
-          gtk_box_pack_start (GTK_BOX (w), GTK_WIDGET (font_label), FALSE, FALSE, 0);
-          gtk_box_pack_start (GTK_BOX (w), GTK_WIDGET (fontsel), FALSE, FALSE, 0);
-
-          size_group = gtk_size_group_new (GTK_SIZE_GROUP_HORIZONTAL);
-          gtk_size_group_add_widget (size_group,
-                                     font_label);
-          gtk_size_group_add_widget (size_group,
-                                     glade_xml_get_widget (xml,
-                                                           "profile-name-label"));
-          gtk_size_group_add_widget (size_group,
-                                     glade_xml_get_widget (xml,
-                                                           "profile-icon-label"));
-          g_object_unref (G_OBJECT (size_group));
-        }
-      else
-        {
-          fontsel = egg_xfont_selector_new (_("Choose a terminal font"));
-          g_object_set_data (G_OBJECT (editor), "font-selector", fontsel);
- 
-          profile_editor_update_x_font (editor, profile);
-      
-          g_signal_connect (fontsel, "changed",
-                            G_CALLBACK (font_changed), profile);
-
-          size_group = gtk_size_group_new (GTK_SIZE_GROUP_HORIZONTAL);
-          gtk_size_group_add_widget (size_group,
-                                     EGG_XFONT_SELECTOR (fontsel)->family_label);
-          gtk_size_group_add_widget (size_group,
-                                     glade_xml_get_widget (xml,
-                                                           "profile-name-label"));
-          gtk_size_group_add_widget (size_group,
-                                     glade_xml_get_widget (xml,
-                                                           "profile-icon-label"));
-          g_object_unref (G_OBJECT (size_group));
-
-          gtk_box_pack_start (GTK_BOX (w), GTK_WIDGET (fontsel), TRUE, TRUE, 0);
-        }
+      size_group = gtk_size_group_new (GTK_SIZE_GROUP_HORIZONTAL);
+      gtk_size_group_add_widget (size_group,
+                                 font_label);
+      gtk_size_group_add_widget (size_group,
+                                 glade_xml_get_widget (xml,
+                                                       "profile-name-label"));
+      gtk_size_group_add_widget (size_group,
+                                 glade_xml_get_widget (xml,
+                                                       "profile-icon-label"));
+      g_object_unref (G_OBJECT (size_group));
       
       gtk_widget_show_all (w);
       
@@ -1326,10 +1284,7 @@ profile_editor_update_sensitivity (GtkWidget       *editor,
 
   if (!terminal_profile_get_use_system_font (profile))
     {
-      if (terminal_widget_supports_pango_fonts ())
-        set_insensitive (editor, "font-hbox", mask->font);
-      else
-        set_insensitive (editor, "font-hbox", mask->x_font);
+      set_insensitive (editor, "font-hbox", mask->font);
     }
   else
     {
@@ -1494,7 +1449,10 @@ profile_editor_update_icon (GtkWidget       *editor,
   
   if (current_filename && profile_filename &&
       strcmp (current_filename, profile_filename) == 0)
-    return;
+    {
+      g_free (current_filename);
+      return;
+    }
 
   g_free (current_filename);
   
@@ -1553,7 +1511,7 @@ profile_editor_update_color_scheme_menu (GtkWidget       *editor,
   terminal_profile_get_color_scheme (profile, &fg, &bg);
 
   i = 0;
-  while (i < G_N_ELEMENTS (color_schemes))
+  while (i < (int) G_N_ELEMENTS (color_schemes))
     {
       if (gdk_color_equal (&color_schemes[i].foreground,
                            &fg) &&
@@ -1793,7 +1751,7 @@ profile_editor_update_palette (GtkWidget       *editor,
   w = profile_editor_get_widget (editor, "palette-optionmenu");
 
   i = 0;
-  while (i < G_N_ELEMENTS (palette_schemes))
+  while (i < (int) G_N_ELEMENTS (palette_schemes))
     {
       int j;
       gboolean match;
@@ -1822,51 +1780,6 @@ profile_editor_update_palette (GtkWidget       *editor,
    * menu item which is "custom"
    */
   gtk_option_menu_set_history (GTK_OPTION_MENU (w), i);
-}
-
-static void
-profile_editor_update_x_font (GtkWidget       *editor,
-                              TerminalProfile *profile)
-{
-  GtkWidget *fontsel;
-  char *spacings[] = { "m", "c", NULL };
-  char *slants[] = { "r", "ot", NULL };
-  char *weights[] = { "medium", "regular", "demibold", NULL };
-  gchar *name;
-
-  if (terminal_widget_supports_pango_fonts ())
-    return;
-  
-  fontsel = g_object_get_data (G_OBJECT (editor), "font-selector");
-
-  /* If the current selector font is the same as the new font,
-   * don't do any work.
-   */
-  name = egg_xfont_selector_get_font_name (EGG_XFONT_SELECTOR (fontsel));
-  
-  if (name == NULL)
-    return;
-
-  if (strcmp (name, terminal_profile_get_x_font (profile)) == 0)
-    {
-      g_free (name);
-      return;
-    }
-  
-  g_free (name);
-  
-  egg_xfont_selector_set_font_name (EGG_XFONT_SELECTOR (fontsel),
-				    terminal_profile_get_x_font (profile));
-
-  egg_xfont_selector_set_filter (EGG_XFONT_SELECTOR (fontsel),
-				 EGG_XFONT_FILTER_BASE,
-				 EGG_XFONT_ALL,
-				 NULL,
-				 weights,
-				 slants,
-				 NULL,
-				 spacings,
-				 NULL);
 }
 
 static void
@@ -1984,9 +1897,6 @@ profile_editor_update_font (GtkWidget       *editor,
 {
   GtkWidget *w;
 
-  if (!terminal_widget_supports_pango_fonts ())
-    return;
-  
   w = g_object_get_data (G_OBJECT (editor), "font-selector");
 
   fontpicker_set_if_changed (w,

@@ -1,13 +1,14 @@
 #ifndef __SKEY_H__
 #define __SKEY_H__
 
-#define MD2 0
-#define MD4 1
-#define MD5 2
+#include <glib.h>
 
-char *skey (int         md,
-	    int         seq,
-	    const char *seed,
-	    const char *password);
+/*
+ * Computes the one-time password with the given sequence number, as six
+ * English words. Free the result with g_free().
+ */
+gchar *skey (guint        seq,
+	     const gchar *seed,
+	     const gchar *password);
 
 #endif

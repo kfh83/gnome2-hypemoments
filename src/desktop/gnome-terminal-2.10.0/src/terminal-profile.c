@@ -201,8 +201,6 @@ enum {
   LAST_SIGNAL
 };
 
-static void terminal_profile_init        (TerminalProfile      *profile);
-static void terminal_profile_class_init  (TerminalProfileClass *klass);
 static void terminal_profile_finalize    (GObject              *object);
 
 static void profile_change_notify        (GConfClient *client,
@@ -222,38 +220,9 @@ static void emit_changed (TerminalProfile           *profile,
                           const TerminalSettingMask *mask);
 
 
-static gpointer parent_class;
 static guint signals[LAST_SIGNAL] = { 0 };
 
-GType
-terminal_profile_get_type (void)
-{
-  static GType object_type = 0;
-
-  g_type_init ();
-  
-  if (!object_type)
-    {
-      static const GTypeInfo object_info =
-      {
-        sizeof (TerminalProfileClass),
-        (GBaseInitFunc) NULL,
-        (GBaseFinalizeFunc) NULL,
-        (GClassInitFunc) terminal_profile_class_init,
-        NULL,           /* class_finalize */
-        NULL,           /* class_data */
-        sizeof (TerminalProfile),
-        0,              /* n_preallocs */
-        (GInstanceInitFunc) terminal_profile_init,
-      };
-      
-      object_type = g_type_register_static (G_TYPE_OBJECT,
-                                            "TerminalProfile",
-                                            &object_info, 0);
-    }
-  
-  return object_type;
-}
+G_DEFINE_TYPE (TerminalProfile, terminal_profile, G_TYPE_OBJECT)
 
 static void
 terminal_profile_init (TerminalProfile *profile)
@@ -304,8 +273,6 @@ terminal_profile_class_init (TerminalProfileClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   
-  parent_class = g_type_class_peek_parent (klass);
-  
   object_class->finalize = terminal_profile_finalize;
 
   signals[CHANGED] =
@@ -350,6 +317,8 @@ terminal_profile_finalize (GObject *object)
   if (profile->priv->icon)
     g_object_unref (G_OBJECT (profile->priv->icon));
   g_free (profile->priv->x_font);
+  g_free (profile->priv->word_chars);
+  g_free (profile->priv->custom_command);
 
   g_free (profile->priv->background_image_file);
   if (profile->priv->background_image)
@@ -359,7 +328,7 @@ terminal_profile_finalize (GObject *object)
   
   g_free (profile->priv);
   
-  G_OBJECT_CLASS (parent_class)->finalize (object);
+  G_OBJECT_CLASS (terminal_profile_parent_class)->finalize (object);
 }
 
 TerminalProfile*
@@ -1218,6 +1187,8 @@ terminal_profile_get_background_image (TerminalProfile *profile)
         }
 
       profile->priv->background_image = pixbuf;
+
+      g_free (filename);
     }
 
  out:
@@ -1583,7 +1554,7 @@ set_title_mode (TerminalProfile *profile,
   
   if (str_val &&
       gconf_string_to_enum (title_modes, str_val, &mode) &&
-      mode != profile->priv->title_mode)
+      (TerminalTitleMode) mode != profile->priv->title_mode)
     {
       profile->priv->title_mode = mode;
       return TRUE;
@@ -1621,7 +1592,7 @@ set_scrollbar_position (TerminalProfile *profile,
   
   if (str_val &&
       gconf_string_to_enum (scrollbar_positions, str_val, &pos) &&
-      pos != profile->priv->scrollbar_position)
+      (TerminalScrollbarPosition) pos != profile->priv->scrollbar_position)
     {
       profile->priv->scrollbar_position = pos;
       return TRUE;
@@ -1656,7 +1627,7 @@ set_exit_action (TerminalProfile *profile,
   
   if (str_val &&
       gconf_string_to_enum (exit_actions, str_val, &action) &&
-      action != profile->priv->exit_action)
+      (TerminalExitAction) action != profile->priv->exit_action)
     {
       profile->priv->exit_action = action;
       return TRUE;
@@ -1768,7 +1739,7 @@ set_background_type (TerminalProfile *profile,
   
   if (str_val &&
       gconf_string_to_enum (background_types, str_val, &type) &&
-      type != profile->priv->background_type)
+      (TerminalBackgroundType) type != profile->priv->background_type)
     {
       profile->priv->background_type = type;
       return TRUE;
@@ -1815,7 +1786,7 @@ set_backspace_binding (TerminalProfile *profile,
   
   if (str_val &&
       gconf_string_to_enum (erase_bindings, str_val, &binding) &&
-      binding != profile->priv->backspace_binding)
+      (TerminalEraseBinding) binding != profile->priv->backspace_binding)
     {
       profile->priv->backspace_binding = binding;
       return TRUE;
@@ -1834,7 +1805,7 @@ set_delete_binding (TerminalProfile *profile,
   
   if (str_val &&
       gconf_string_to_enum (erase_bindings, str_val, &binding) &&
-      binding != profile->priv->delete_binding)
+      (TerminalEraseBinding) binding != profile->priv->delete_binding)
     {
       profile->priv->delete_binding = binding;
       return TRUE;
@@ -1982,6 +1953,7 @@ terminal_profile_update (TerminalProfile *profile)
   UPDATE_STRING  (KEY_DELETE_BINDING,       delete_binding);
   UPDATE_BOOLEAN (KEY_USE_THEME_COLORS,     use_theme_colors);
   UPDATE_BOOLEAN (KEY_USE_SYSTEM_FONT,      use_system_font);
+  UPDATE_BOOLEAN (KEY_USE_SKEY,             use_skey);
   UPDATE_STRING  (KEY_FONT,                 font);
   
 #undef UPDATE_BOOLEAN
@@ -2128,6 +2100,7 @@ else if (strcmp (key, KName) == 0)                                      \
      UPDATE_STRING  (KEY_DELETE_BINDING,         delete_binding,         NULL);
      UPDATE_BOOLEAN (KEY_USE_THEME_COLORS,       use_theme_colors,       TRUE);
      UPDATE_BOOLEAN (KEY_USE_SYSTEM_FONT,        use_system_font,        TRUE);
+     UPDATE_BOOLEAN (KEY_USE_SKEY,               use_skey,               TRUE);
      UPDATE_STRING  (KEY_FONT,                   font,                   NULL);
    }
   
@@ -2468,7 +2441,7 @@ emit_changed (TerminalProfile           *profile,
 }
 
 /* Function I'm cut-and-pasting everywhere, this is from msm */
-void
+static void
 dialog_add_details (GtkDialog  *dialog,
                     const char *details)
 {
@@ -2521,7 +2494,7 @@ dialog_add_details (GtkDialog  *dialog,
   gtk_widget_hide (label);
 }
 
-void
+char*
 terminal_profile_create (TerminalProfile *base_profile,
                          const char      *visible_name,
                          GtkWindow       *transient_parent)
@@ -2536,6 +2509,7 @@ terminal_profile_create (TerminalProfile *base_profile,
   GList *profiles = NULL;
   GSList *name_list = NULL;
   GList *tmp;  
+  gboolean created = FALSE;
 
   /* This is for extra bonus paranoia against CORBA reentrancy */
   g_object_ref (G_OBJECT (base_profile));
@@ -2717,7 +2691,7 @@ terminal_profile_create (TerminalProfile *base_profile,
   key = gconf_concat_dir_and_key (profile_dir,
                                   KEY_EXIT_ACTION);
 
-  cs = gconf_enum_to_string (scrollbar_positions,
+  cs = gconf_enum_to_string (exit_actions,
                              base_profile->priv->exit_action);
   
   gconf_client_set_string (base_profile->priv->conf,
@@ -2863,6 +2837,14 @@ terminal_profile_create (TerminalProfile *base_profile,
 
   g_free (key);
   key = gconf_concat_dir_and_key (profile_dir,
+                                  KEY_USE_SKEY);
+  gconf_client_set_bool (base_profile->priv->conf,
+                         key, base_profile->priv->use_skey,
+                         &err);
+  BAIL_OUT_CHECK ();
+
+  g_free (key);
+  key = gconf_concat_dir_and_key (profile_dir,
                                   KEY_FONT);
   s = pango_font_description_to_string (base_profile->priv->font);
   gconf_client_set_string (base_profile->priv->conf,
@@ -2896,19 +2878,16 @@ terminal_profile_create (TerminalProfile *base_profile,
                          &err);
 
   BAIL_OUT_CHECK ();
+
+  created = TRUE;
   
  cleanup:
-  g_free (profile_name);
   g_free (profile_dir);
   g_free (key);
 
   g_list_free (profiles);
 
-  if (name_list)
-    {
-      g_slist_foreach (name_list, (GFunc) g_free, NULL);
-      g_slist_free (name_list);
-    }
+  g_slist_free_full (name_list, g_free);
   
   if (err)
     {
@@ -2939,6 +2918,14 @@ terminal_profile_create (TerminalProfile *base_profile,
   
   g_object_unref (G_OBJECT (base_profile));
   g_object_unref (G_OBJECT (transient_parent));
+
+  if (!created)
+    {
+      g_free (profile_name);
+      return NULL;
+    }
+
+  return profile_name;
 }
 
 void
@@ -2987,8 +2974,7 @@ terminal_profile_delete_list (GConfClient *conf,
                          name_list,
                          &err);
 
-  g_slist_foreach (name_list, (GFunc) g_free, NULL);
-  g_slist_free (name_list);
+  g_slist_free_full (name_list, g_free);
 
   if (err)
     {
@@ -3052,7 +3038,7 @@ terminal_profile_get_for_new_term (TerminalProfile *current)
  * does not carry all the bytes, and xterm's palette is messed up...
  */
 
-gchar*
+static gchar*
 color_selection_palette_to_string (const GdkColor *colors, gint n_colors)
 {
   gint i;

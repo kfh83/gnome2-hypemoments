@@ -326,7 +326,7 @@ egg_accelerator_parse_virtual (const gchar            *accelerator,
   if (accelerator_key)
     *accelerator_key = gdk_keyval_to_lower (keyval);
   if (accelerator_mods)
-    *accelerator_mods = mods;
+    *accelerator_mods = (EggVirtualModifierType) mods;
 
   return !bad_keyval;
 }
@@ -527,14 +527,14 @@ egg_keymap_virtualize_modifiers (GdkKeymap              *keymap,
               /* Rather than dropping mod2->mod5 if not bound,
                * go ahead and use the concrete names
                */
-              virtual |= modmap->mapping[i];
+              virtual |= (EggVirtualModifierType) modmap->mapping[i];
             }
         }
       
       ++i;
     }
   
-  *virtual_mods = virtual;
+  *virtual_mods = (EggVirtualModifierType) virtual;
 }
 
 static void

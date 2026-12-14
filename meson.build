@@ -34,6 +34,7 @@ foreach component : [
 	'gnome-menus',
 	'gnome-panel',
 	'gnome-session',
+	'gnome-terminal',
 ]
 	subproject(component)
 endforeach

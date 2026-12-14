@@ -316,11 +316,7 @@ update_active_encodings_from_string_list (GSList *strings)
   GHashTable *table;
   const char *charset;
 
-#if 1
-  g_slist_foreach (active_encodings, (GFunc) terminal_encoding_free,
-                   NULL);
-  g_slist_free (active_encodings);
-#endif
+  g_slist_free_full (active_encodings, (GDestroyNotify) terminal_encoding_free);
   active_encodings = NULL;
 
   table = g_hash_table_new (g_direct_hash, g_direct_equal);
@@ -615,11 +611,9 @@ add_button_clicked_callback (GtkWidget *button,
                          new_active_list,
                          NULL);
 
-  g_slist_foreach (new_active_list, (GFunc) g_free, NULL);
-  g_slist_free (new_active_list);
+  g_slist_free_full (new_active_list, g_free);
   
-  g_slist_foreach (encodings, (GFunc) g_free, NULL);
-  g_slist_free (encodings);
+  g_slist_free_full (encodings, g_free);
 }
 
 static void
@@ -666,11 +660,9 @@ remove_button_clicked_callback (GtkWidget *button,
                          new_active_list,
                          NULL);
 
-  g_slist_foreach (new_active_list, (GFunc) g_free, NULL);
-  g_slist_free (new_active_list);  
+  g_slist_free_full (new_active_list, g_free);  
   
-  g_slist_foreach (encodings, (GFunc) g_free, NULL);
-  g_slist_free (encodings);
+  g_slist_free_full (encodings, g_free);
 }
 
 GtkWidget*
@@ -774,6 +766,7 @@ terminal_encoding_dialog_new (GtkWindow *transient_parent)
                                         GTK_SORT_ASCENDING);
   
   gtk_tree_view_set_model (GTK_TREE_VIEW (w), sort_model);
+  g_object_unref (G_OBJECT (sort_model));
   g_object_unref (G_OBJECT (tree));
 
   selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (w));    
@@ -823,6 +816,7 @@ terminal_encoding_dialog_new (GtkWindow *transient_parent)
                                         GTK_SORT_ASCENDING);
   
   gtk_tree_view_set_model (GTK_TREE_VIEW (w), sort_model);
+  g_object_unref (G_OBJECT (sort_model));
   g_object_unref (G_OBJECT (tree));  
 
   selection = gtk_tree_view_get_selection (GTK_TREE_VIEW (w));    
@@ -915,7 +909,7 @@ terminal_encoding_init (GConfClient *conf)
 
   /* Initialize the sample text with all of the printing ASCII characters
    * from space (32) to the tilde (126), 95 in all. */ 
-  for (i = 0; i < sizeof (ascii_sample); i++) 
+  for (i = 0; i < (int) sizeof (ascii_sample); i++) 
     ascii_sample[i] = i + 32;
 
   ascii_sample[sizeof(ascii_sample) - 1] = '\0';
@@ -985,8 +979,7 @@ terminal_encoding_init (GConfClient *conf)
 
   update_active_encodings_from_string_list (strings);
 
-  g_slist_foreach (strings, (GFunc) g_free, NULL);
-  g_slist_free (strings);                                   
+  g_slist_free_full (strings, g_free);                                   
 }
 
 char*

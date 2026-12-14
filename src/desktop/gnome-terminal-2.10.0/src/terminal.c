@@ -98,6 +98,7 @@ typedef struct
   gboolean default_start_fullscreen;
   char *default_geometry;
   char *default_working_dir;
+  char *default_role;
   char **post_execute_args;
 } OptionParsingResults;
 
@@ -170,7 +171,7 @@ enum {
   OPTION_LAST
 };  
 
-struct poptOption options[] = {  
+static struct poptOption options[] = {  
   {
     NULL, 
     '\0', 
@@ -367,7 +368,7 @@ struct poptOption options[] = {
     NULL,
     OPTION_ACTIVE,
     N_("Set the last specified tab as the active one in its window"),
-    N_("ZOOMFACTOR")
+    NULL
   },
   
   /*
@@ -629,8 +630,7 @@ initial_window_new (const char *profile,
 static void
 initial_window_free (InitialWindow *iw)
 {
-  g_list_foreach (iw->tabs, (GFunc) initial_tab_free, NULL);
-  g_list_free (iw->tabs);
+  g_list_free_full (iw->tabs, (GDestroyNotify) initial_tab_free);
   g_free (iw->geometry);
   g_free (iw->role);
   g_free (iw);
@@ -657,6 +657,10 @@ apply_defaults (OptionParsingResults *results,
     }
 
   iw->start_fullscreen = results->default_start_fullscreen;
+  results->default_start_fullscreen = FALSE;
+
+  iw->role = results->default_role;
+  results->default_role = NULL;
 }
 
 static InitialWindow*
@@ -763,7 +767,7 @@ parse_options_callback (poptContext              ctx,
   else if (reason != POPT_CALLBACK_REASON_OPTION)
     return;
 
-  switch (opt->val & POPT_ARG_MASK)
+  switch (opt->val)
     {
     case OPTION_COMMAND:
       {
@@ -830,7 +834,6 @@ parse_options_callback (poptContext              ctx,
     case OPTION_WINDOW_WITH_PROFILE:
     case OPTION_WINDOW_WITH_PROFILE_ID:
       {
-        InitialWindow *iw;
         const char *profile;
 
 
@@ -845,8 +848,8 @@ parse_options_callback (poptContext              ctx,
         else
           profile = arg;
 
-        iw = add_new_window (results, profile,
-                             opt->val == OPTION_WINDOW_WITH_PROFILE_ID);
+        add_new_window (results, profile,
+                        opt->val == OPTION_WINDOW_WITH_PROFILE_ID);
       }
       break;
 
@@ -880,8 +883,8 @@ parse_options_callback (poptContext              ctx,
           }
         else
           {
-            iw = add_new_window (results, profile, 
-                                 opt->val == OPTION_TAB_WITH_PROFILE_ID);
+            add_new_window (results, profile, 
+                            opt->val == OPTION_TAB_WITH_PROFILE_ID);
           }
       }
       break;
@@ -976,6 +979,15 @@ parse_options_callback (poptContext              ctx,
               }
 
             iw->role = g_strdup (arg);
+          }
+        else if (results->default_role)
+          {
+            g_printerr (_("Two roles given for one window\n"));
+            exit (1);
+          }
+        else
+          {
+            results->default_role = g_strdup (arg);
           }
       }
       break;
@@ -1186,10 +1198,10 @@ parse_options_callback (poptContext              ctx,
 static void
 option_parsing_results_free (OptionParsingResults *results)
 {
-  g_list_foreach (results->initial_windows, (GFunc) initial_window_free, NULL);
-  g_list_free (results->initial_windows);
+  g_list_free_full (results->initial_windows, (GDestroyNotify) initial_window_free);
 
   g_free (results->default_geometry);
+  g_free (results->default_role);
   g_free (results->default_working_dir);
 
   if (results->post_execute_args)
@@ -1202,7 +1214,7 @@ option_parsing_results_free (OptionParsingResults *results)
 }
 
 static GnomeModuleInfo module_info = {
-  PACKAGE, VERSION, N_("Terminal"),
+  "gnome-terminal", VERSION, N_("Terminal"),
   NULL,
   NULL,
   NULL,
@@ -1265,92 +1277,90 @@ static void
 option_parsing_results_check_for_display_name (OptionParsingResults *results,
                                                int *argc, char **argv)
 {
-  int i;
+  int from, to;
   
   /* The point here is to strip --display, in the case where we
    * aren't going via gtk_init()
    */
-  i = 1;
-  while (i < *argc)
+  from = 1;
+  to = 1;
+  while (from < *argc)
     {
-      gboolean remove_two = FALSE;
-      
-      if (strcmp (argv[i], "-x") == 0 ||
-          strcmp (argv[i], "--execute") == 0)
-        {
-          return; /* We can't have --display or --screen past here,
-                   * unless intended for the child process.
-                   */
-        }
-      else if (strcmp (argv[i], "--display") == 0)
-        {          
-          if ((i + 1) >= *argc)
-            {
-              g_printerr (_("No argument given to \"%s\" option\n"), "--display");
-              return; /* popt will die on this later, plus it shouldn't happen
-                       * because normally gtk_init() parses --display
-                       * when not using factory mode.
-                       */
-            }
-          
-          if (results->display_name)
-            g_free (results->display_name);
+      char *arg = argv[from];
+      const char *name = NULL;
+      const char *value = NULL;
+      int n_used = 1;
 
-          g_assert (i+1 < *argc);
-          results->display_name = g_strdup (argv[i+1]);
-          
-          remove_two = TRUE;
-        }
-      else if (strcmp (argv[i], "--screen") == 0)
+      if (strcmp (arg, "-x") == 0 ||
+          strcmp (arg, "--execute") == 0)
         {
-          int n;
-          char *end;
-          
-          if ((i + 1) >= *argc)
-            {
-              g_printerr (_("\"%s\" option requires an argument\n"), "--screen");
-              return; /* popt will die on this later, plus it shouldn't happen
-                       * because normally gtk_init() parses --display
-                       * when not using factory mode.
-                       */
-            }
-
-          g_assert (i+1 < *argc);
-          
-          errno = 0;
-          end = argv[i+1];
-          n = strtoul (argv[i+1], &end, 0);
-          if (errno == 0 && argv[i+1] != end)
-            results->screen_number = n;
-          
-          remove_two = TRUE;
+          break; /* We can't have --display or --screen past here,
+                  * unless intended for the child process.
+                  */
         }
 
-      if (remove_two)
+      if (strcmp (arg, "--display") == 0 || strcmp (arg, "--screen") == 0)
         {
-          int n_to_move;
-          
-          n_to_move = *argc - i - 2;
-          g_assert (n_to_move >= 0);
-          
-          if (n_to_move > 0)
+          if (from + 1 >= *argc)
             {
-              g_memmove (&argv[i], &argv[i+2],
-                         sizeof (argv[0]) * n_to_move);
-              argv[*argc-1] = NULL;
-              argv[*argc-2] = NULL;
-            }
-          else
-            {
-              argv[i] = NULL;
+              g_printerr (_("No argument given to \"%s\" option\n"), arg);
+              break; /* popt will die on this later, plus it shouldn't happen
+                      * because normally gtk_init() parses --display
+                      * when not using factory mode.
+                      */
             }
 
-          *argc -= 2;
+          name = arg;
+          value = argv[from + 1];
+          n_used = 2;
+        }
+      else if (g_str_has_prefix (arg, "--display="))
+        {
+          name = "--display";
+          value = arg + strlen ("--display=");
+        }
+      else if (g_str_has_prefix (arg, "--screen="))
+        {
+          name = "--screen";
+          value = arg + strlen ("--screen=");
+        }
+
+      if (name == NULL)
+        {
+          argv[to] = arg;
+          ++to;
+          ++from;
+          continue;
+        }
+
+      if (strcmp (name, "--display") == 0)
+        {
+          g_free (results->display_name);
+          results->display_name = g_strdup (value);
         }
       else
         {
-          ++i;
+          char *end = NULL;
+          gint64 n = g_ascii_strtoll (value, &end, 10);
+
+          if (end != value && *end == '\0' && n >= 0 && n <= G_MAXINT)
+            results->screen_number = (int) n;
         }
+
+      from += n_used;
+    }
+
+  while (from < *argc)
+    {
+      argv[to] = argv[from];
+      ++to;
+      ++from;
+    }
+
+  while (*argc > to)
+    {
+      --*argc;
+      argv[*argc] = NULL;
     }
 }
 
@@ -1375,7 +1385,18 @@ option_parsing_results_apply_directory_defaults (OptionParsingResults *results)
           tab = (InitialTab*) t->data;
 
           if (tab->working_dir == NULL)
-            tab->working_dir = g_strdup (results->default_working_dir);
+            {
+              tab->working_dir = g_strdup (results->default_working_dir);
+            }
+          else if (!g_path_is_absolute (tab->working_dir))
+            {
+              /* It was given relative to the folder of the new command. */
+              char *absolute = g_build_filename (results->default_working_dir,
+                                                 tab->working_dir, NULL);
+
+              g_free (tab->working_dir);
+              tab->working_dir = absolute;
+            }
         }
     }
 }
@@ -1549,7 +1570,7 @@ slowly_and_stupidly_obtain_timestamp (Display *xdisplay)
 		XChangeProperty (xdisplay, 
 				 xwindow, atom_name,
 				 atom_type,
-				 8, PropModeReplace, name, strlen (name));
+				 8, PropModeReplace, (const unsigned char *) name, strlen (name));
 	}
 	
 	XWindowEvent (xdisplay,
@@ -1571,8 +1592,10 @@ main (int argc, char **argv)
   int argc_copy;
   char **argv_copy;
   const char **args;
-  const char *startup_id;
+  char *startup_id;
   const char *display_name;
+  gboolean forward_startup_id;
+  gboolean forward_working_dir;
   GdkDisplay *display;
   GnomeModuleRequirement reqs[] = {
     { "2.0.0", NULL },
@@ -1611,28 +1634,14 @@ main (int argc, char **argv)
   argv_copy [i] = NULL;
 
   results = option_parsing_results_init (&argc, argv);
-  startup_id = g_getenv ("DESKTOP_STARTUP_ID");
-  if (startup_id != NULL && *startup_id != '\0')
-    {
-      results->startup_id = g_strdup (startup_id);
-      putenv ("DESKTOP_STARTUP_ID=");
-    }
+  startup_id = g_strdup (g_getenv ("DESKTOP_STARTUP_ID"));
+  g_setenv ("DESKTOP_STARTUP_ID", "", TRUE);
   
   gtk_window_set_auto_startup_notification (FALSE); /* we'll do it ourselves due
                                                      * to complicated factory setup
                                                      */
   
   gtk_init (&argc, &argv);
-
-  /* Do this here so that gdk_display is initialized */
-  if (results->startup_id == NULL)
-    {
-      /* Create a fake one containing a timestamp that we can use */
-      Time timestamp;
-      timestamp = slowly_and_stupidly_obtain_timestamp (gdk_display);
-      results->startup_id = g_strdup_printf ("_TIME%lu",
-                                             timestamp);
-    }
 
   display = gdk_display_get_default ();
   display_name = gdk_display_get_name (display);
@@ -1643,7 +1652,7 @@ main (int argc, char **argv)
   options[0].descrip = (void*) results; /* I hate GnomeProgram, popt, and their
                                          * mutant spawn
                                          */
-  program = gnome_program_init (PACKAGE, VERSION,
+  program = gnome_program_init ("gnome-terminal", VERSION,
                                 &module_info,
                                 argc,
                                 argv,
@@ -1667,6 +1676,24 @@ main (int argc, char **argv)
     }
   poptFreeContext (ctx);
 
+  /* The arguments that get forwarded already hold what the user gave. */
+  forward_startup_id = results->startup_id == NULL;
+  forward_working_dir = results->default_working_dir == NULL;
+
+  if (results->startup_id == NULL && startup_id != NULL && *startup_id != '\0')
+    {
+      results->startup_id = g_strdup (startup_id);
+    }
+  else if (results->startup_id == NULL)
+    {
+      /* Create a fake one containing a timestamp that we can use */
+      Time timestamp;
+      timestamp = slowly_and_stupidly_obtain_timestamp (gdk_x11_display_get_xdisplay (display));
+      results->startup_id = g_strdup_printf ("_TIME%lu",
+                                             timestamp);
+    }
+  g_free (startup_id);
+
   option_parsing_results_apply_directory_defaults (results);
   
   gtk_rc_parse_string ("style \"hig-dialog\" {\n"
@@ -1676,9 +1703,7 @@ main (int argc, char **argv)
 
   if (!terminal_factory_disabled)
     {
-      char *cwd;
-      
-      if (results->startup_id != NULL)
+      if (forward_startup_id)
         {
           /* we allocated argv_copy with extra space so we could do this */
           insert_args (&argc_copy, argv_copy,
@@ -1690,10 +1715,14 @@ main (int argc, char **argv)
                    "--display", results->display_name);
       
       /* Forward out working directory */
-      cwd = g_get_current_dir ();
-      insert_args (&argc_copy, argv_copy,
-                   "--default-working-directory", cwd);
-      g_free (cwd);
+      if (forward_working_dir)
+        {
+          char *cwd = g_get_current_dir ();
+
+          insert_args (&argc_copy, argv_copy,
+                       "--default-working-directory", cwd);
+          g_free (cwd);
+        }
 
       if (terminal_invoke_factory (argc_copy, argv_copy))
         {
@@ -1795,6 +1824,16 @@ terminal_window_destroyed (TerminalWindow *window,
     gtk_main_quit ();
 }
 
+/* The length of a display name such as "host:0.1" without its screen number. */
+static gsize
+display_name_length (const char *display_name)
+{
+  const char *colon = strrchr (display_name, ':');
+  const char *period = colon ? strchr (colon, '.') : NULL;
+
+  return period ? (gsize) (period - display_name) : strlen (display_name);
+}
+
 static GdkScreen*
 find_screen_by_display_name (const char *display_name,
                              int         screen_number)
@@ -1807,7 +1846,8 @@ find_screen_by_display_name (const char *display_name,
   
   if (display_name == NULL)
     {
-      if (screen_number >= 0)
+      if (screen_number >= 0 &&
+          screen_number < gdk_display_get_n_screens (gdk_display_get_default ()))
         screen = gdk_display_get_screen (gdk_display_get_default (), screen_number);
 
       if (screen == NULL)
@@ -1819,38 +1859,33 @@ find_screen_by_display_name (const char *display_name,
     {
       GSList *displays;
       GSList *tmp;
-      const char *period;
       GdkDisplay *display;
-        
-      period = strrchr (display_name, '.');
-      if (period)
+      gsize name_length;
+
+      name_length = display_name_length (display_name);
+      if (display_name[name_length] == '.')
         {
-          unsigned long n;
-          char *end;
-          
-          errno = 0;
-          end = (char*) period + 1;
-          n = strtoul (period + 1, &end, 0);
-          if (errno == 0 && (period + 1) != end)
-            screen_number = n;
+          const char *number = display_name + name_length + 1;
+          char *end = NULL;
+          gint64 n = g_ascii_strtoll (number, &end, 10);
+
+          if (end != number && n >= 0 && n <= G_MAXINT)
+            screen_number = (int) n;
         }
       
       displays = gdk_display_manager_list_displays (gdk_display_manager_get ());
 
       display = NULL;
-      tmp = displays;
-      while (tmp != NULL)
+      for (tmp = displays; tmp != NULL; tmp = tmp->next)
         {
-          const char *this_name;
-
-          display = tmp->data;
-          this_name = gdk_display_get_name (display);
+          const char *this_name = gdk_display_get_name (tmp->data);
           
-          /* compare without the screen number part */
-          if (strncmp (this_name, display_name, period - display_name) == 0)
-            break;
-
-          tmp = tmp->next;
+          if (display_name_length (this_name) == name_length &&
+              strncmp (this_name, display_name, name_length) == 0)
+            {
+              display = tmp->data;
+              break;
+            }
         }
       
       g_slist_free (displays);
@@ -1860,7 +1895,8 @@ find_screen_by_display_name (const char *display_name,
       
       if (display != NULL)
         {
-          if (screen_number >= 0)
+          if (screen_number >= 0 &&
+              screen_number < gdk_display_get_n_screens (display))
             screen = gdk_display_get_screen (display, screen_number);
           
           if (screen == NULL)
@@ -2066,7 +2102,7 @@ sync_profile_list (gboolean use_this_list,
 
   fallback = NULL;
   if (terminal_profile_get_count () == 0 ||
-      terminal_profile_get_count () <= g_list_length (known))
+      terminal_profile_get_count () <= (int) g_list_length (known))
     {
       /* We are going to run out, so create the fallback
        * to be sure we always have one. Must be done
@@ -2098,6 +2134,8 @@ sync_profile_list (gboolean use_this_list,
             need_new_default = TRUE;
           
           terminal_profile_forget (forgotten);
+          /* The users of the profile have their own references. */
+          g_object_unref (forgotten);
         }
       
       tmp_list = tmp_list->next;
@@ -2176,8 +2214,7 @@ profile_list_notify (GConfClient *client,
   
   sync_profile_list (TRUE, string_list);
 
-  g_slist_foreach (string_list, (GFunc) g_free, NULL);
-  g_slist_free (string_list);
+  g_slist_free_full (string_list, g_free);
 }
 
 TerminalApp*
@@ -2306,31 +2343,20 @@ new_profile_response_callback (GtkWidget *new_profile_dialog,
       char *name;
       GtkWidget *base_option_menu;
       TerminalProfile *base_profile = NULL;
-      TerminalProfile *new_profile;
-      GList *profiles;
-      GList *tmp;
-      GSList n;
+      TerminalProfile *new_profile = NULL;
+      char *profile_id;
       GtkWindow *transient_parent;
       
       name_entry = g_object_get_data (G_OBJECT (new_profile_dialog), "name_entry");
       name = gtk_editable_get_chars (GTK_EDITABLE (name_entry), 0, -1);
       g_strstrip (name); /* name will be non empty after stripping */
       
-      profiles = terminal_profile_get_list ();
-      for (tmp = profiles; tmp != NULL; tmp = tmp->next)
-        {
-          TerminalProfile *profile = tmp->data;
-
-          if (strcmp (name, terminal_profile_get_visible_name (profile)) == 0)
-            break;
-        }
-      if (tmp)
+      if (terminal_profile_lookup_by_visible_name (name) != NULL)
         {
           terminal_util_show_error_dialog (GTK_WINDOW (new_profile_dialog), NULL, 
                                            _("You already have a profile called \"%s\""), name);
           goto cleanup;
         }
-      g_list_free (profiles);
 
       base_option_menu = g_object_get_data (G_OBJECT (new_profile_dialog), "base_option_menu");
       base_profile = profile_optionmenu_get_selected (base_option_menu);
@@ -2346,21 +2372,21 @@ new_profile_response_callback (GtkWidget *new_profile_dialog,
       
       gtk_widget_destroy (new_profile_dialog);
       
-      terminal_profile_create (base_profile, name, transient_parent);
-
-      n.next = NULL;
-      n.data = gconf_escape_key (name, -1);
-      sync_profile_list (TRUE, &n);
-      g_free (n.data);
-      
-      new_profile = terminal_profile_lookup_by_visible_name (name);
-
-      if (new_profile == NULL)
+      profile_id = terminal_profile_create (base_profile, name, transient_parent);
+      if (profile_id != NULL)
         {
-          terminal_util_show_error_dialog (transient_parent, NULL, 
-                                           _("There was an error creating the profile \"%s\""), name);
+          sync_profile_list (FALSE, NULL);
+          new_profile = terminal_profile_lookup (profile_id);
+          g_free (profile_id);
+
+          if (new_profile == NULL)
+            {
+              terminal_util_show_error_dialog (transient_parent, NULL, 
+                                               _("There was an error creating the profile \"%s\""), name);
+            }
         }
-      else 
+      
+      if (new_profile != NULL)
         {
           terminal_profile_edit (new_profile, transient_parent);
         }
@@ -2504,10 +2530,7 @@ list_selected_profiles_func (GtkTreeModel      *model,
 static void
 free_profiles_list (gpointer data)
 {
-  GList *profiles = data;
-  
-  g_list_foreach (profiles, (GFunc) g_object_unref, NULL);
-  g_list_free (profiles);
+  g_list_free_full (data, g_object_unref);
 }
 
 static void
@@ -2553,6 +2576,7 @@ refill_profile_treeview (GtkWidget *tree_view)
     
       tmp = tmp->next;
     }
+  g_list_free (profiles);
 
   if (selected_profiles == NULL)
     {
@@ -2764,8 +2788,7 @@ edit_button_clicked (GtkWidget   *button,
        */
     }
   
-  g_list_foreach (profiles, (GFunc) g_object_unref, NULL);
-  g_list_free (profiles);
+  free_profiles_list (profiles);
 }
 
 static void
@@ -2915,9 +2938,12 @@ profile_activated_callback (GtkTreeView       *tree_view,
                       -1);
 
   if (profile)
-    terminal_app_edit_profile (app,
-                               profile,
-                               GTK_WINDOW (app->manage_profiles_dialog));
+    {
+      terminal_app_edit_profile (app,
+                                 profile,
+                                 GTK_WINDOW (app->manage_profiles_dialog));
+      g_object_unref (profile);
+    }
 }
 
 
@@ -3237,75 +3263,41 @@ profile_optionmenu_set_selected (GtkWidget       *option_menu,
   gtk_option_menu_set_history (GTK_OPTION_MENU (option_menu), i);
 }
 
+/* One string that g_shell_parse_argv() turns back into the same arguments. */
+static char*
+quote_command (const char **command)
+{
+  GString *str = g_string_new (NULL);
+
+  for (; *command != NULL; command++)
+    {
+      char *quoted = g_shell_quote (*command);
+
+      if (str->len > 0)
+        g_string_append_c (str, ' ');
+      g_string_append (str, quoted);
+      g_free (quoted);
+    }
+
+  return g_string_free (str, FALSE);
+}
+
+/* The command line that opens the same windows and tabs again. */
 static void
 terminal_app_get_clone_command (TerminalApp *app,
                                 int         *argcp,
                                 char      ***argvp)
 {
-  int n_windows;
-  int n_tabs;
+  GPtrArray *args;
   GList *tmp;
-  int argc;
-  char **argv;
-  int i;
-  
-  n_windows = g_list_length (app->windows);
 
-  n_tabs = 0;
-  tmp = app->windows;
-  while (tmp != NULL)
-    {
-      GList *tabs = terminal_window_list_screens (tmp->data);
-
-      n_tabs += g_list_length (tabs);
-
-      g_list_free (tabs);
-      
-      tmp = tmp->next;
-    }
-  
-  argc = 1; /* argv[0] */
+  args = g_ptr_array_new ();
+  g_ptr_array_add (args, g_strdup (EXECUTABLE_NAME));
 
   if (terminal_factory_disabled)
-    argc += 1; /* --disable-factory */
+    g_ptr_array_add (args, g_strdup ("--disable-factory"));
   
-  argc += n_windows; /* one --with-window-profile-internal-id per window,
-                      * for the first tab in that window
-                      */
-  argc += n_windows; /* one --show-menubar or --hide-menubar per window */
-
-  argc += n_windows; /* one --role per window */
-
-  argc += n_windows; /* one --active per window */
-
-  argc += n_tabs - n_windows; /* one --with-tab-profile-internal-id
-                               * per extra tab
-                               */
-
-  argc += n_tabs * 2; /* one "--command foo" per tab */
-
-  argc += n_tabs * 2; /* one "--title foo" per tab */
-
-  argc += n_tabs * 2; /* one "--working-directory foo" per tab */
-
-  argc += n_tabs * 2; /* one "--zoom" per tab */
-  
-  argc += 2; /* one "--geometry" per active tab */
-  
-  argv = g_new0 (char*, argc + 1);
-
-  i = 0;
-  argv[i] = g_strdup (EXECUTABLE_NAME);
-  ++i;
-
-  if (terminal_factory_disabled)
-    {
-      argv[i] = g_strdup ("--disable-factory");
-      ++i;
-    }
-  
-  tmp = app->windows;
-  while (tmp != NULL)
+  for (tmp = app->windows; tmp != NULL; tmp = tmp->next)
     {
       GList *tabs;
       GList *tmp2;
@@ -3316,36 +3308,30 @@ terminal_app_get_clone_command (TerminalApp *app,
       
       tabs = terminal_window_list_screens (window);
 
-      tmp2 = tabs;
-      while (tmp2 != NULL)
+      for (tmp2 = tabs; tmp2 != NULL; tmp2 = tmp2->next)
         {
           TerminalScreen *screen = tmp2->data;
           const char *profile_id;
           const char **override_command;
           const char *title;
+          const char *dir;
           double zoom;
           
           profile_id = terminal_profile_get_name (terminal_screen_get_profile (screen));
           
           if (tmp2 == tabs)
             {
-              argv[i] = g_strdup_printf ("--window-with-profile-internal-id=%s",
-                                         profile_id);
-              ++i;
-              if (terminal_window_get_menubar_visible (window))
-                argv[i] = g_strdup ("--show-menubar");
-              else
-                argv[i] = g_strdup ("--hide-menubar");
-              ++i;
-              argv[i] = g_strdup_printf ("--role=%s",
-                                         gtk_window_get_role (GTK_WINDOW (window)));
-              ++i;
+              g_ptr_array_add (args, g_strdup_printf ("--window-with-profile-internal-id=%s",
+                                                      profile_id));
+              g_ptr_array_add (args, g_strdup (terminal_window_get_menubar_visible (window) ?
+                                               "--show-menubar" : "--hide-menubar"));
+              g_ptr_array_add (args, g_strdup_printf ("--role=%s",
+                                                      gtk_window_get_role (GTK_WINDOW (window))));
             }
           else
             {
-              argv[i] = g_strdup_printf ("--tab-with-profile-internal-id=%s",
-                                         profile_id);
-              ++i;
+              g_ptr_array_add (args, g_strdup_printf ("--tab-with-profile-internal-id=%s",
+                                                      profile_id));
             }
 
           if (screen == active_screen)
@@ -3353,74 +3339,51 @@ terminal_app_get_clone_command (TerminalApp *app,
               int w, h;
 
               /* FIXME saving the geometry is not great :-/ */
-              argv[i] = g_strdup ("--active");
-              ++i;
-              argv[i] = g_strdup ("--geometry");
-              ++i;
               terminal_widget_get_size (terminal_screen_get_widget (screen), &w, &h);
-              argv[i] = g_strdup_printf ("%dx%d", w, h);
-              ++i;
+              g_ptr_array_add (args, g_strdup ("--active"));
+              g_ptr_array_add (args, g_strdup ("--geometry"));
+              g_ptr_array_add (args, g_strdup_printf ("%dx%d", w, h));
             }
 
           override_command = terminal_screen_get_override_command (screen);
           if (override_command)
             {
-              char *flattened;
-
-              argv[i] = g_strdup ("--command");
-              ++i;
-              
-              flattened = g_strjoinv (" ", (char**) override_command);
-              argv[i] = flattened;
-              ++i;
+              g_ptr_array_add (args, g_strdup ("--command"));
+              g_ptr_array_add (args, quote_command (override_command));
             }
 
           title = terminal_screen_get_dynamic_title (screen);
           if (title)
             {
-              argv[i] = g_strdup ("--title");
-              ++i;
-              argv[i] = g_strdup (title);
-              ++i;
+              g_ptr_array_add (args, g_strdup ("--title"));
+              g_ptr_array_add (args, g_strdup (title));
             }
 
-          {
-            const char *dir;
-
-            dir = terminal_screen_get_working_dir (screen);
-
-            if (dir != NULL && *dir != '\0') /* should always be TRUE anyhow */
-              {
-                argv[i] = g_strdup ("--working-directory");
-                ++i;
-                argv[i] = g_strdup (dir);
-                ++i;
-              }
-          }
+          dir = terminal_screen_get_working_dir (screen);
+          if (dir != NULL && *dir != '\0') /* should always be TRUE anyhow */
+            {
+              g_ptr_array_add (args, g_strdup ("--working-directory"));
+              g_ptr_array_add (args, g_strdup (dir));
+            }
 
           zoom = terminal_screen_get_font_scale (screen);
-          if (zoom < -1e-6 || zoom > 1e-6) /* if not 1.0 */
+          if (zoom < 1.0 - 1e-6 || zoom > 1.0 + 1e-6)
             {
               char buf[G_ASCII_DTOSTR_BUF_SIZE];
 
               g_ascii_dtostr (buf, sizeof (buf), zoom);
               
-              argv[i] = g_strdup ("--zoom");
-              ++i;
-              argv[i] = g_strdup (buf);
-              ++i;
+              g_ptr_array_add (args, g_strdup ("--zoom"));
+              g_ptr_array_add (args, g_strdup (buf));
             }
-          
-          tmp2 = tmp2->next;
         }
       
       g_list_free (tabs);
-      
-      tmp = tmp->next;
     }
 
-  *argvp = argv;
-  *argcp = i;
+  *argcp = (int) args->len;
+  g_ptr_array_add (args, NULL);
+  *argvp = (char **) g_ptr_array_free (args, FALSE);
 }
 
 static gboolean
@@ -3435,7 +3398,6 @@ save_yourself_callback (GnomeClient        *client,
   char **clone_command;
   TerminalApp *app;
   int argc;
-  int i;
   
   app = data;
   
@@ -3443,16 +3405,6 @@ save_yourself_callback (GnomeClient        *client,
 
   /* GnomeClient builds the clone command from the restart command */
   gnome_client_set_restart_command (client, argc, clone_command);
-
-  /* Debug spew */
-  g_print ("Saving session: ");
-  i = 0;
-  while (clone_command[i])
-    {
-      g_print ("%s ", clone_command[i]);
-      ++i;
-    }
-  g_print ("\n");
 
   g_strfreev (clone_command);
   
@@ -3500,13 +3452,9 @@ terminal_util_show_error_dialog (GtkWindow *transient_parent, GtkWidget **weak_p
   char *message;
   va_list args;
 
-  if (message_format)
-    {
-      va_start (args, message_format);
-      message = g_strdup_vprintf (message_format, args);
-      va_end (args);
-    }
-  else message = NULL;
+  va_start (args, message_format);
+  message = g_strdup_vprintf (message_format, args);
+  va_end (args);
 
   if (weak_ptr == NULL || *weak_ptr == NULL)
     {
@@ -3515,7 +3463,7 @@ terminal_util_show_error_dialog (GtkWindow *transient_parent, GtkWidget **weak_p
                                        GTK_DIALOG_DESTROY_WITH_PARENT,
                                        GTK_MESSAGE_ERROR,
                                        GTK_BUTTONS_OK,
-                                       message);
+                                       "%s", message);
 
       g_signal_connect (G_OBJECT (dialog), "response", G_CALLBACK (gtk_widget_destroy), NULL);
 
@@ -3537,7 +3485,9 @@ terminal_util_show_error_dialog (GtkWindow *transient_parent, GtkWidget **weak_p
 
       gtk_window_present (GTK_WINDOW (*weak_ptr));
     }
-  }
+
+  g_free (message);
+}
 
 void
 terminal_util_show_help (const char *topic, 
@@ -3572,7 +3522,7 @@ terminal_util_set_atk_name_description (GtkWidget  *widget,
   if (obj == NULL)
     {
       g_warning ("%s: for some reason widget has no GtkAccessible",
-                 G_GNUC_FUNCTION);
+                 G_STRFUNC);
       return;
     }
 
@@ -3595,28 +3545,8 @@ terminal_util_load_glade_file (const char *filename,
   char *path;
   GladeXML *xml;
 
-  xml = NULL;
-  path = g_strconcat ("./", filename, NULL);
-  
-  if (g_file_test (path,
-                   G_FILE_TEST_EXISTS))
-    {
-      /* Try current dir, for debugging */
-      xml = glade_xml_new (path,
-                           widget_root,
-                           GETTEXT_PACKAGE);
-    }
-  
-  if (xml == NULL)
-    {
-      g_free (path);
-      
-      path = g_build_filename (TERM_GLADE_DIR, filename, NULL);
-
-      xml = glade_xml_new (path,
-                           widget_root,
-                           GETTEXT_PACKAGE);
-    }
+  path = g_build_filename (TERM_GLADE_DIR, filename, NULL);
+  xml = glade_xml_new (path, widget_root, GETTEXT_PACKAGE);
 
   if (xml == NULL)
     {
@@ -3647,8 +3577,14 @@ handle_new_terminal_event (int          argc,
   poptContext ctx;
   const void *store;
   OptionParsingResults *results;
+  char **all_args;
 
   g_assert (initialization_complete);
+
+  /* Options get dropped from the list, whose strings belong to the caller. */
+  all_args = argv;
+  argv = g_new0 (char *, argc + 1);
+  memcpy (argv, all_args, argc * sizeof *argv);
   
   results = option_parsing_results_init (&argc, argv);
   
@@ -3661,7 +3597,7 @@ handle_new_terminal_event (int          argc,
   options[0].descrip = (void*) results; /* I hate GnomeProgram, popt, and their
                                          * mutant spawn
                                          */
-  ctx = poptGetContext (PACKAGE,
+  ctx = poptGetContext ("gnome-terminal",
                         argc,
                         (const char**)argv,
 			options, 0);
@@ -3678,6 +3614,7 @@ handle_new_terminal_event (int          argc,
 	       poptStrerror (nextopt));
 
   poptFreeContext (ctx);
+  g_free (argv);
   options[0].descrip = store;
 
   option_parsing_results_apply_directory_defaults (results);
@@ -3732,7 +3669,7 @@ terminal_new_event (BonoboListener    *listener,
   
   tmp_argv = g_new0 (char*, args->_length + 1);
   i = 0;
-  while (i < args->_length)
+  while (i < (int) args->_length)
     {
       tmp_argv[i] = g_strdup (((const char**)args->_buffer)[i]);
       ++i;
@@ -3763,7 +3700,7 @@ terminal_register_as_factory (void)
   listener = bonobo_listener_new (terminal_new_event, NULL);
 
   per_display_iid = bonobo_activation_make_registration_id (
-    ACT_IID, DisplayString (gdk_display));
+    ACT_IID, gdk_display_get_name (gdk_display_get_default ()));
 
   result = bonobo_activation_active_server_register (
     per_display_iid, BONOBO_OBJREF (listener));
@@ -3813,9 +3750,12 @@ terminal_invoke_factory (int argc, char **argv)
       any._value = &args;
 
       args._length = argc;
+      args._maximum = argc;
+      args._release = CORBA_FALSE;
       args._buffer = g_newa (CORBA_char *, args._length);
+      any._release = CORBA_FALSE;
 
-      for (i = 0; i < args._length; i++)
+      for (i = 0; i < argc; i++)
         args._buffer [i] = argv [i];
       
       Bonobo_Listener_event (listener, "new_terminal", &any, &ev);

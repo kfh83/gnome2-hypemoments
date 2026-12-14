@@ -65,6 +65,7 @@ typedef struct
   unsigned int delete_binding : 1;
   unsigned int use_theme_colors : 1;
   unsigned int use_system_font : 1;
+  unsigned int use_skey : 1;
   unsigned int font : 1;
 } TerminalSettingMask;
 
@@ -281,9 +282,12 @@ const TerminalSettingMask* terminal_profile_get_locked_settings (TerminalProfile
 
 void terminal_profile_update (TerminalProfile *profile);
 
-void terminal_profile_create (TerminalProfile *base_profile,
-                              const char      *visible_name,
-                              GtkWindow       *transient_parent);
+/* Stores a copy of the profile under a new name. Returns the id of the copy,
+ * or NULL after showing an error. Free the id with g_free().
+ */
+char* terminal_profile_create (TerminalProfile *base_profile,
+                               const char      *visible_name,
+                               GtkWindow       *transient_parent);
 
 void terminal_profile_delete_list (GConfClient *conf,
                                    GList      *list,
