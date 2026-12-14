@@ -28,6 +28,16 @@ meson test -C build
 sudo meson install -C build
 ```
 
+## [!] Modern icon themes
+
+[!] GNOME 2.10 programs ask for other icon names than modern themes have. Make a modern theme such as Breeze usable for them with this command. It prints the name of the icon theme to choose:
+
+```sh
+/opt/gnome-2.10/bin/gnome-icon-theme-bridge breeze
+```
+
+[!] Run it again after an update of the theme.
+
 ## [!] System libraries
 
 [!] The desktop uses Debian's own GLib, GTK 2, libxml2, libpng and other libraries wherever Debian 13 has them. Only the components Debian lacks are built from `src/`.

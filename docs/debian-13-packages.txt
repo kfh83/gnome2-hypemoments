@@ -99,6 +99,9 @@ udisks2
 # The index of the hicolor icon theme, where programs install their icons
 hicolor-icon-theme
 
+# Loads the SVG images of modern icon themes
+librsvg2-common
+
 # Accessibility modules that programs load
 libatk-adaptor
 libgail-common

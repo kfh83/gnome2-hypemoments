@@ -1,6 +1,7 @@
-project('gnome-icon-theme',
+project('gnome-icon-theme', 'c',
 	version: '2.10.1',
-	meson_version: '>= 1.3.0',
+	meson_version: '>= 1.6.0',
+	default_options: ['buildtype=debugoptimized', 'c_std=gnu17', 'warning_level=2', 'werror=true'],
 )
 
 fs = import('fs')
@@ -114,6 +115,19 @@ foreach size : ['16x16', '24x24']
 	endforeach
 endforeach
 
+theme_folders = installed_folders
+
+# The modern names of the icons. Reading the table makes a change to it set up the build again.
+icon_names = files('icon-names.txt')
+fs.read(icon_names[0])
+foreach line : run_command(python, files('modern_links.py'), icon_names, theme_folders, check: true).stdout().strip().splitlines()
+	link = line.split()
+	install_symlink(link[1], pointing_to: link[2], install_dir: icon_dir / link[0])
+	if link[0] not in installed_folders
+		installed_folders += link[0]
+	endif
+endforeach
+
 configure_file(
 	input: 'gnome-icon-theme.pc.in',
 	output: 'gnome-icon-theme.pc',
@@ -130,4 +144,5 @@ configure_file(
 # Configure checks of other components ask for it by name.
 meson.override_dependency('gnome-icon-theme', declare_dependency(version: meson.project_version()))
 
-test('folders', python, args: [files('tests/check_folders.py'), index, installed_folders])
+subdir('bridge')
+subdir('tests')
