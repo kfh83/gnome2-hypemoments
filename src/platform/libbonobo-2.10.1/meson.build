@@ -30,6 +30,7 @@ samplesdir = libdir / 'bonobo-2.0/samples'
 add_project_arguments(
 	cc.get_supported_arguments('-Wmissing-declarations', '-Wmissing-prototypes', '-Wno-unused-parameter'),
 	'-fno-strict-aliasing',
+	'-DHAVE_CONFIG_H',
 	language: 'c',
 )
 
