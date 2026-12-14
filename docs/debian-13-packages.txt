@@ -96,6 +96,9 @@ libcanberra-pulse
 avahi-daemon
 udisks2
 
+# The index of the hicolor icon theme, where programs install their icons
+hicolor-icon-theme
+
 # Accessibility modules that programs load
 libatk-adaptor
 libgail-common
