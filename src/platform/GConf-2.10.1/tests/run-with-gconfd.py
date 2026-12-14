@@ -23,6 +23,11 @@ def main():
 		# The backends are in the build folder next to the daemon's.
 		env["GCONF_BACKEND_DIR"] = str(pathlib.Path(args.gconfd).resolve().parent.parent / "backends")
 
+		# Leave out the settings that an installed desktop adds.
+		path = pathlib.Path(tmp, "path")
+		path.write_text("xml:readwrite:$(HOME)/.gconf\n")
+		env["GCONF_DEFAULT_SOURCE_PATH"] = str(path)
+
 		# gconfd writes one byte to this pipe once it accepts calls.
 		ready, notify = os.pipe()
 		with open(f"{tmp}/gconfd.log", "w") as log:

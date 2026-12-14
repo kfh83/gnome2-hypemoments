@@ -147,6 +147,7 @@ gnomeui_dep = declare_dependency(
 	link_with: libgnomeui,
 	dependencies: common_deps,
 	version: meson.project_version(),
+	variables: {'glade_modules': meson.project_build_root() / 'glade'},
 )
 meson.override_dependency('libgnomeui-2.0', gnomeui_dep)
 

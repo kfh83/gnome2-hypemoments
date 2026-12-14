@@ -308,11 +308,13 @@ gconf_server_load_sources(void)
   GSList* addresses;
   GList* tmp;
   gboolean have_writable = FALSE;
+  const gchar* chosen_file;
   gchar* conffile;
   GConfSources* sources = NULL;
   GError* error = NULL;
   
-  conffile = g_strconcat(GCONF_CONFDIR, "/path", NULL);
+  chosen_file = g_getenv ("GCONF_DEFAULT_SOURCE_PATH");
+  conffile = g_strdup(chosen_file ? chosen_file : GCONF_CONFDIR "/path");
 
   addresses = gconf_load_source_path(conffile, NULL);
 
