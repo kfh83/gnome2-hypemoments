@@ -69,7 +69,6 @@ colorize_bit (unsigned char *bit,
 	const guchar *src, *asrc;
 	guchar *dest;
 	int dest_rowstride;
-	int width, height;
 	guchar *dest_pixels;
 	
 	pixbuf = gdk_pixbuf_new (GDK_COLORSPACE_RGB, TRUE, 8, RADIO_SIZE, RADIO_SIZE);
@@ -78,8 +77,6 @@ colorize_bit (unsigned char *bit,
 		return NULL;
 	
 	dest_rowstride = gdk_pixbuf_get_rowstride (pixbuf);
-	width = gdk_pixbuf_get_width (pixbuf);
-	height = gdk_pixbuf_get_height (pixbuf);
 	dest_pixels = gdk_pixbuf_get_pixels (pixbuf);
 	
 	for (y = 0; y < RADIO_SIZE; y++)
@@ -509,18 +506,19 @@ calculate_arrow_geometry (GtkArrowType  arrow_type,
 void gtk_treeview_get_header_index (GtkWidget *tv, GtkWidget *header,
                                            gint *column_index, gint *columns)
 {
-	GList *list;
+	GList *columns_list, *list;
 	*column_index = *columns = 0;
-	list = gtk_tree_view_get_columns (GTK_TREE_VIEW (tv));
+	columns_list = gtk_tree_view_get_columns (GTK_TREE_VIEW (tv));
 
-	do
+	for (list = columns_list; list; list = list->next)
 	{
 		GtkTreeViewColumn *column = GTK_TREE_VIEW_COLUMN(list->data);
 		if ( column->button == header )
 			*column_index = *columns;
 		if ( column->visible )
 			(*columns)++;
-	} while ((list = g_list_next(list)));
+	}
+	g_list_free (columns_list);
 }
 
 gboolean
@@ -698,7 +696,6 @@ internal_create_vertical_gradient_image_buffer (gint width, gint height,
 	GdkPixbuf *buffer;
 	
 	guchar *ptr;
-	guchar point[4];
 
 	guchar r0, g0, b0;
 	guchar rf, gf, bf;

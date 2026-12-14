@@ -1,4 +1,5 @@
 #include "crux-rc-parser.h"
+#include "skip-option.h"
 #include "crux-common.h"
 #include "crux-gradient.h"
 #include "crux-pixmaps.h"
@@ -156,7 +157,17 @@ static guint n_stock_symbols = (sizeof(stock_symbols) / sizeof(stock_symbols[0])
 static eazel_theme_data *default_theme_data;
 static eazel_engine_stock_table *default_stock_data;
 
-static eazel_theme_data original_theme_data = DEFAULT_THEME_DATA;
+static eazel_theme_data original_theme_data = {
+    .thickness = 2,
+    .focus_thickness = 2,
+    .default_thickness = 3,
+    .outline_shadow = TRUE,
+    .focus_color = { 0, 0x4a4a, 0x7d7d, 0x8484 },
+    .insensitive_colors = {
+	{ 0, 0x6363, 0x6565, 0x6363 },
+	{ 0, 0xcfcf, 0xd0d0, 0xcfcf },
+    },
+};
 
 void crux_rc_parser_init_gradients (void)
 {
@@ -208,17 +219,29 @@ read_line_from_file (char *filename)
     return ret;
 }
 
+static void
+warn_palette_size (GScanner *scanner)
+{
+    g_scanner_warn (scanner, "[!] The palette of the crux engine has %d colors.", EAZEL_ENGINE_PALETTE_SIZE);
+}
+
+static void
+warn_palette_hole (GScanner *scanner, int index)
+{
+    g_scanner_warn (scanner, "[!] The palette has no color %d.", index);
+}
+
+/* Returns -1 for an unknown symbol. */
 static int
 stock_index (const char *symbol)
 {
-    int i;
+    guint i;
     for (i = 0; i < n_stock_symbols; i++)
     {
 	if (strcmp (symbol, stock_symbols[i].name) == 0)
 	    return i;
     }
-    g_error ("Unknown stock symbol: `%s'\n", symbol);
-    exit (1);
+    return -1;
 }
 
 void
@@ -230,6 +253,8 @@ theme_data_ref (eazel_theme_data *theme_data)
 void
 theme_data_unref (eazel_theme_data *theme_data)
 {
+    if (theme_data == NULL)
+	return;
     theme_data->refcount--;
     if (theme_data->refcount == 0)
     {
@@ -239,7 +264,13 @@ theme_data_unref (eazel_theme_data *theme_data)
 	    if (theme_data->gradients[i] != NULL)
 		eazel_engine_gradient_unref (theme_data->gradients[i]);
 	}
-	eazel_engine_stock_table_unref (theme_data->stock);
+	for (i = 0; i < EAZEL_ENGINE_PALETTE_SIZE; i++)
+	{
+	    if (theme_data->palette[i] != NULL)
+		eazel_engine_gradient_unref (theme_data->palette[i]);
+	}
+	if (theme_data->stock != NULL)
+	    eazel_engine_stock_table_unref (theme_data->stock);
 	g_free (theme_data);
     }
 }
@@ -264,7 +295,7 @@ parse_int_assign (GScanner *scanner, guint *value)
 }
 
 static guint
-parse_int_array_assign (GScanner *scanner, guint *value, int size)
+parse_int_array_assign (GScanner *scanner, int *value, int size)
 {
     guint token;
     int i;
@@ -343,17 +374,18 @@ parse_color (eazel_theme_data *theme_data, GScanner *scanner, GdkColor *color)
 
 	    if (index < 0 || index >= EAZEL_ENGINE_PALETTE_SIZE)
 	    {
-		g_error ("Palette only has %d entries\n",
-			 EAZEL_ENGINE_PALETTE_SIZE);
+		warn_palette_size (scanner);
+		return G_TOKEN_INT;
 	    }
-		    
-	    index = CLAMP (index, 0, EAZEL_ENGINE_PALETTE_SIZE - 1);
 
 	    /* XXX just taking the first color of the gradient.. */
 	    if (theme_data->palette[index] != 0)
 		*color = theme_data->palette[index]->from;
 	    else
-		g_error ("No color in palette with index %d", index);
+	    {
+		warn_palette_hole (scanner, index);
+		return G_TOKEN_INT;
+	    }
 
 	    token = g_scanner_peek_next_token (scanner);
 	    if (token == G_TOKEN_COMMA)
@@ -506,14 +538,19 @@ parse_gradient (eazel_theme_data *theme_data, GScanner *scanner,
 	index = scanner->value.v_int;
 	if (index < 0 || index >= EAZEL_ENGINE_PALETTE_SIZE)
 	{
-	    g_error ("Palette only has %d entries\n",
-		     EAZEL_ENGINE_PALETTE_SIZE);
+	    warn_palette_size (scanner);
+	    return G_TOKEN_INT;
 	}
-		    
-	if (theme_data->palette[index] != 0)
-	    *gradient = eazel_engine_gradient_ref (theme_data->palette[index]);
-	else
-	    g_error ("No color in palette with index %d", index);
+
+	if (theme_data->palette[index] == 0)
+	{
+	    warn_palette_hole (scanner, index);
+	    return G_TOKEN_INT;
+	}
+	eazel_engine_gradient_ref (theme_data->palette[index]);
+	if (*gradient != NULL)
+	    eazel_engine_gradient_unref (*gradient);
+	*gradient = theme_data->palette[index];
 
 	token = g_scanner_get_next_token (scanner);
 	if (token != '>')
@@ -649,22 +686,6 @@ parse_1_gradient_assign (eazel_theme_data *theme_data, GScanner *scanner,
     return G_TOKEN_NONE;
 }
 
-static gchar*
-gtk_rc_check_pixmap_dir (const gchar *dir, 
-			 const gchar *pixmap_file)
-{
-  gchar *buf;
-
-  buf = g_build_filename (dir, pixmap_file, NULL);
-
-  if (g_file_test (buf, G_FILE_TEST_EXISTS))
-    return buf;
-   
-  g_free (buf);
- 
-   return NULL;
- }
-
 static guint
 parse_stock_stmt (GScanner *scanner, GtkSettings  *settings, eazel_theme_data *theme_data,
 		  eazel_engine_stock_table **table_ptr)
@@ -685,13 +706,19 @@ parse_stock_stmt (GScanner *scanner, GtkSettings  *settings, eazel_theme_data *t
     {
 	switch (token)
 	{
-	    guint stock;
+	    int stock;
 	    eazel_engine_image *image;
 
 	case G_TOKEN_STRING:
 	    (void) g_scanner_get_next_token (scanner);
 
 	    stock = stock_index (scanner->value.v_string);
+	    if (stock < 0)
+	    {
+		g_scanner_warn (scanner, "[!] The crux engine has no image %s.", scanner->value.v_string);
+		token = G_TOKEN_STRING;
+		goto out;
+	    }
 	    image = &table->images[stock];
 
 	    token = g_scanner_get_next_token (scanner);
@@ -714,6 +741,7 @@ parse_stock_stmt (GScanner *scanner, GtkSettings  *settings, eazel_theme_data *t
 
 		    token = g_scanner_get_next_token (scanner);
 		    		    
+		    g_free (image->filename);
 		    if ((token == G_TOKEN_STRING) && (scanner->value.v_string))
 		    	image->filename = gtk_rc_find_pixmap_in_path(settings, scanner, scanner->value.v_string);
 		    else
@@ -760,7 +788,7 @@ parse_stock_stmt (GScanner *scanner, GtkSettings  *settings, eazel_theme_data *t
     out:
 	if (token != G_TOKEN_NONE)
 	{
-	    g_free (table);
+	    eazel_engine_stock_table_unref (table);
 	    return token;
 	}
 
@@ -794,8 +822,8 @@ parse_palette_assign (GScanner *scanner, eazel_theme_data *theme_data)
     index = scanner->value.v_int;
     if (index < 0 || index >= EAZEL_ENGINE_PALETTE_SIZE)
     {
-	g_error ("Only %d colors are allowed in the palette",
-		 EAZEL_ENGINE_PALETTE_SIZE);
+	warn_palette_size (scanner);
+	return G_TOKEN_INT;
     }
 
     token = g_scanner_get_next_token (scanner);
@@ -823,7 +851,7 @@ crux_parse_rc_style  (GtkRcStyle   *rc_style,
     guint old_scope;
     guint token;
     eazel_theme_data *theme_data;
-    gint i;
+    guint i;
     gboolean had_stock_table = FALSE;
 
     /* Set up a new scope in this scanner. */
@@ -841,14 +869,12 @@ crux_parse_rc_style  (GtkRcStyle   *rc_style,
 
     if (!g_scanner_lookup_symbol (scanner, theme_symbols[0].name))
     {
-	g_scanner_freeze_symbol_table(scanner);
 	for (i = 0; i < n_theme_symbols; i++)
 	{
 	    g_scanner_scope_add_symbol (scanner, scope_id,
 					theme_symbols[i].name,
 					GINT_TO_POINTER(theme_symbols[i].token));
 	}
-	g_scanner_thaw_symbol_table (scanner);
     }
 
     /* We're ready to go, now parse the top level */
@@ -971,14 +997,13 @@ crux_parse_rc_style  (GtkRcStyle   *rc_style,
 	    break;
 
 	default:
-	    g_scanner_get_next_token (scanner);
-	    token = G_TOKEN_RIGHT_CURLY;
+	    token = skip_option (scanner);
 	    break;
 	}
 
 	if (token != G_TOKEN_NONE)
 	{
-	    g_free (theme_data);
+	    theme_data_unref (theme_data);
 	    return token;
 	}
 
@@ -986,9 +1011,6 @@ crux_parse_rc_style  (GtkRcStyle   *rc_style,
     }
 
     g_scanner_get_next_token(scanner);
-
-    if (theme_data->stock == 0)
-	g_error ("First `engine' section must include a `stock' section.");
 
     if (had_stock_table)
     {
@@ -1011,6 +1033,7 @@ crux_parse_rc_style  (GtkRcStyle   *rc_style,
 	default_theme_data = theme_data;
     }
 
+    theme_data_unref (CRUX_RC_STYLE(rc_style)->theme_data);
     CRUX_RC_STYLE(rc_style)->theme_data = theme_data;
     g_scanner_set_scope (scanner, old_scope);
 

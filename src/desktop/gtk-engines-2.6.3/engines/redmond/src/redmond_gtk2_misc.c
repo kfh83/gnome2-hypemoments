@@ -49,17 +49,17 @@ static struct
 } parts[] =
 {
   {
-  radio_base_bits, NULL},
+  (gchar *) radio_base_bits, NULL},
   {
-  radio_black_bits, NULL},
+  (gchar *) radio_black_bits, NULL},
   {
-  radio_dark_bits, NULL},
+  (gchar *) radio_dark_bits, NULL},
   {
-  radio_light_bits, NULL},
+  (gchar *) radio_light_bits, NULL},
   {
-  radio_mid_bits, NULL},
+  (gchar *) radio_mid_bits, NULL},
   {
-  radio_text_bits, NULL}
+  (gchar *) radio_text_bits, NULL}
 };
  
  
@@ -98,7 +98,7 @@ is_combo_box_entry (GtkWidget * widget)
   return result;
 }
  
-gboolean
+static gboolean
 combo_box_is_using_list (GtkWidget * widget)
 {
   gboolean result = FALSE;
@@ -163,6 +163,7 @@ is_toolbar_item (GtkWidget * widget)
   gboolean result = FALSE;
  
   if ((widget) && (widget->parent))
+  {
     if ((IS_BONOBO_TOOLBAR (widget->parent))
 	|| (IS_BONOBO_DOCK_ITEM (widget->parent))
 	|| (IS_EGG_TOOLBAR (widget->parent))
@@ -171,6 +172,7 @@ is_toolbar_item (GtkWidget * widget)
       result = TRUE;
     else
       result = is_toolbar_item (widget->parent);
+  }
  
   return result;
 }
@@ -946,11 +948,10 @@ gtk_menu_shell_setup_signals(GtkWidget *widget)
 {
   if (IS_MENU_BAR(widget))
     {
-      gint id = 0;
+      gulong id;
  
       if (!g_object_get_data(G_OBJECT(widget), "REDMOND_MENU_SHELL_HACK_SET"))
       {
-        GList *list = NULL;
  
         id = g_signal_connect(G_OBJECT(widget), "motion-notify-event",
                                              (GtkSignalFunc)gtk_menu_shell_motion,
@@ -988,19 +989,18 @@ gtk_menu_shell_cleanup_signals(GtkWidget *widget)
 {
   if (IS_MENU_BAR(widget))
     {
-      gint id = 0;
-      GList *list = NULL, *item = NULL;
+      gulong id;
  
-      id = (gint)g_object_steal_data (G_OBJECT(widget), "REDMOND_MENU_SHELL_MOTION_ID");
+      id = (gulong)g_object_steal_data (G_OBJECT(widget), "REDMOND_MENU_SHELL_MOTION_ID");
       g_signal_handler_disconnect(G_OBJECT(widget), id);
                                              
-      id = (gint)g_object_steal_data (G_OBJECT(widget), "REDMOND_MENU_SHELL_LEAVE_ID");
+      id = (gulong)g_object_steal_data (G_OBJECT(widget), "REDMOND_MENU_SHELL_LEAVE_ID");
       g_signal_handler_disconnect(G_OBJECT(widget), id);
      
-      id = (gint)g_object_steal_data (G_OBJECT(widget), "REDMOND_MENU_SHELL_DESTROY_ID");
+      id = (gulong)g_object_steal_data (G_OBJECT(widget), "REDMOND_MENU_SHELL_DESTROY_ID");
       g_signal_handler_disconnect(G_OBJECT(widget), id);
        
-      id = (gint)g_object_steal_data (G_OBJECT(widget), "REDMOND_MENU_SHELL_STYLE_SET_ID");
+      id = (gulong)g_object_steal_data (G_OBJECT(widget), "REDMOND_MENU_SHELL_STYLE_SET_ID");
       g_signal_handler_disconnect(G_OBJECT(widget), id);
        
       g_object_steal_data (G_OBJECT(widget), "REDMOND_MENU_SHELL_HACK_SET");      

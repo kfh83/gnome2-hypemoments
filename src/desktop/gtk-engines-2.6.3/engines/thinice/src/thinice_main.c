@@ -1,4 +1,4 @@
-#include <gmodule.h>
+#include "theme-engine.h"
 #include "thinice_rc_style.h"
 #include "thinice_style.h"
 
@@ -27,7 +27,6 @@ theme_create_rc_style (void)
  * version of GTK+ that loads us.
  */
 #if 0
-G_MODULE_EXPORT const gchar* g_module_check_init (GModule *module);
 const gchar*
 g_module_check_init (GModule *module)
 {

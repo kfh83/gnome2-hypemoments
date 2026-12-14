@@ -27,6 +27,7 @@
 /*   Johan Hanson <misagon@bahnhof.se>                                        */
 /******************************************************************************/
 #include ENGINE_HEADER
+#include "smooth_gtk_misc.h"
 
 /* This function is based on a portion of Xenophilia's xeno_draw_extension */
 gboolean

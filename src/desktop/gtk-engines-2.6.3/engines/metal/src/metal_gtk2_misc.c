@@ -58,7 +58,7 @@ is_combo_box_entry (GtkWidget * widget)
   return result;
 }
  
-gboolean
+static gboolean
 combo_box_is_using_list (GtkWidget * widget)
 {
   gboolean result = FALSE;
@@ -183,46 +183,6 @@ reverse_engineer_stepper_box (GtkWidget    *range,
   *height = box_height;
 }
 
-/***********************************************
- * option_menu_get_props -
- *  
- *   Find Option Menu Size and Spacing
- *
- *   Taken from Smooth
- ***********************************************/ 
-static GtkRequisition default_option_indicator_size = { 9, 5 }; 
-static GtkBorder default_option_indicator_spacing = { 7, 5, 2, 2 }; 
- 
-void
-option_menu_get_props (GtkWidget * widget,
-		       GtkRequisition * indicator_size,
-		       GtkBorder * indicator_spacing)
-{
-  GtkRequisition *tmp_size = NULL;
-  GtkBorder *tmp_spacing = NULL;
- 
-  if ((widget) && IS_OPTION_MENU(widget))
-    gtk_widget_style_get (widget,
-			  "indicator_size", &tmp_size,
-			  "indicator_spacing", &tmp_spacing, NULL);
- 
-  if (tmp_size)
-    {
-      *indicator_size = *tmp_size;
-      g_free (tmp_size);
-    }
-  else
-    *indicator_size = default_option_indicator_size;
- 
-  if (tmp_spacing)
-    {
-      *indicator_spacing = *tmp_spacing;
-      g_free (tmp_spacing);
-    }
-  else
-    *indicator_spacing = default_option_indicator_spacing;
-}
-
 void
 do_metal_draw_arrow (GdkWindow * window,
                GtkWidget  * widget,
@@ -296,6 +256,8 @@ do_metal_draw_arrow (GdkWindow * window,
 	  gdk_draw_line (window, gc, x + xoffset - i, y + yoffset + i,
 			 x + xoffset - i, y + yoffset + base - 1 - i);
 	}
+      break;
+    default:
       break;
     }
 }

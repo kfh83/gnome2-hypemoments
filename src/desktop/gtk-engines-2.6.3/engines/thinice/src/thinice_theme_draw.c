@@ -1132,7 +1132,6 @@ draw_box(GtkStyle * style,
          gint height)
 {
   GdkGC *light_gc, *dark_gc;
-  GtkOrientation      orientation;
 
   g_return_if_fail(style != NULL);
   g_return_if_fail(window != NULL);
@@ -1142,18 +1141,14 @@ draw_box(GtkStyle * style,
   light_gc = style->light_gc[state_type];
   dark_gc = style->dark_gc[state_type];
 
-  orientation = GTK_ORIENTATION_HORIZONTAL;
-  if (height > width)
-    orientation = GTK_ORIENTATION_VERTICAL;
-
 #ifdef DEBUG
-  printf("%p %s %i %i state_type = %d (%d)\n", detail, detail, width, height, state_type, orientation);
+  printf("%p %s %i %i state_type = %d\n", detail, detail, width, height, state_type);
 #endif
 
   if (DETAIL("optionmenutab"))
     {
 #ifdef DEBUG
-  printf("%p %s %ix%i @ +%i+%i state_type = %d (%d)\n", detail, detail, width, height, x, y, state_type, orientation);
+  printf("%p %s %ix%i @ +%i+%i state_type = %d\n", detail, detail, width, height, x, y, state_type);
 #endif
       if (area)
         {
@@ -2088,7 +2083,7 @@ draw_handle(GtkStyle * style,
 
   if (DETAIL("paned")) 
     {
-      int i, w, h;
+      int i, w;
       int start_i, end_i;
 
       dest.x = x;
@@ -2402,12 +2397,13 @@ thinice_style_register_type (GTypeModule *module)
     sizeof (ThiniceStyleClass),
     (GBaseInitFunc) NULL,
     (GBaseFinalizeFunc) NULL,
-    (GClassInitFunc) thinice_style_class_init,
+    (GClassInitFunc) G_CALLBACK (thinice_style_class_init),
     NULL,           /* class_finalize */
     NULL,           /* class_data */
     sizeof (ThiniceStyle),
     0,              /* n_preallocs */
-    (GInstanceInitFunc) thinice_style_init,
+    (GInstanceInitFunc) G_CALLBACK (thinice_style_init),
+		NULL
   };
   
   thinice_type_style = g_type_module_register_type (module,

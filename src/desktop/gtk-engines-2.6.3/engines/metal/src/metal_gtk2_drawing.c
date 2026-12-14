@@ -468,7 +468,7 @@ metal_draw_polygon (GtkStyle * style,
     }
 }
 
-void
+static void
 scrollbar_stepper (GtkStyle     *style,
 		   GdkWindow    *window,
 		   GtkStateType  state_type,
@@ -510,6 +510,8 @@ scrollbar_stepper (GtkStyle     *style,
       /* fall through */
     case GTK_ARROW_UP:
       height += 2;
+      break;
+    default:
       break;
     }
 
@@ -916,7 +918,7 @@ metal_draw_box (GtkStyle      *style,
     }
 }
 /**************************************************************************/
-void
+static void
 metal_scrollbar_slider (GtkStyle * style,
 			GdkWindow * window,
 			GtkStateType state_type,
@@ -1056,7 +1058,7 @@ metal_scrollbar_slider (GtkStyle * style,
     }
 }
 /**************************************************************************/
-void
+static void
 metal_scale_slider (GtkStyle * style,
 		    GdkWindow * window,
 		    GtkStateType state_type,
@@ -1073,7 +1075,7 @@ metal_scale_slider (GtkStyle * style,
   GdkPixmap *pm;
   GdkGC *fillgc;
   GdkGCValues values;
-  GdkGC *lightgc, *midgc, *darkgc, *whitegc, *blackgc;
+  GdkGC *lightgc, *midgc, *darkgc, *whitegc;
   int w, h;
 
   /* Get colors */
@@ -1081,7 +1083,6 @@ metal_scale_slider (GtkStyle * style,
   midgc = style->bg_gc[GTK_STATE_SELECTED];
   darkgc = style->fg_gc[GTK_STATE_PRELIGHT];
   whitegc = style->white_gc;
-  blackgc = style->black_gc;
 
 #if 1
   /* Create pixmap for drawing textured surface; we need to do this before
@@ -1102,10 +1103,6 @@ metal_scale_slider (GtkStyle * style,
       gdk_gc_set_clip_rectangle (midgc, area);
       gdk_gc_set_clip_rectangle (darkgc, area);
       gdk_gc_set_clip_rectangle (whitegc, area);
-#if 0      
-      gdk_gc_set_clip_rectangle (blackgc, area);
-      gdk_gc_set_clip_rectangle (metal_style->light_gray_gc, area);
-#endif
     }
 
   /* Draw backgound */
@@ -1333,10 +1330,6 @@ metal_scale_slider (GtkStyle * style,
       gdk_gc_set_clip_rectangle (midgc, NULL);
       gdk_gc_set_clip_rectangle (darkgc, NULL);
       gdk_gc_set_clip_rectangle (whitegc, NULL);
-#if 0      
-      gdk_gc_set_clip_rectangle (blackgc, NULL);
-      gdk_gc_set_clip_rectangle (metal_style->light_gray_gc, NULL);
-#endif      
     }
 }
 /**************************************************************************/
@@ -1720,7 +1713,7 @@ metal_draw_extension (GtkStyle * style,
 		 x, y, width, height);
 }
 /**************************************************************************/
-void
+static void
 metal_draw_notebook_focus (GtkWidget *widget,
 		     GdkWindow *window,
 		     GdkGC     *gc,
@@ -1853,7 +1846,7 @@ metal_draw_slider (GtkStyle * style,
 			area, widget, detail, x, y, width, height, orientation);
 }
 /**************************************************************************/
-void
+static void
 metal_draw_paned_handle (GtkStyle      *style,
 		   GdkWindow     *window,
 		   GtkStateType   state_type,

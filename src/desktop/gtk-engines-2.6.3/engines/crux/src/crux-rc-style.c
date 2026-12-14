@@ -67,12 +67,13 @@ crux_rc_style_register_type (GTypeModule *module)
     sizeof (CruxRcStyleClass),
     (GBaseInitFunc) NULL,
     (GBaseFinalizeFunc) NULL,
-    (GClassInitFunc) crux_rc_style_class_init,
+    (GClassInitFunc) G_CALLBACK (crux_rc_style_class_init),
     NULL,           /* class_finalize */
     NULL,           /* class_data */
     sizeof (CruxRcStyle),
     0,              /* n_preallocs */
-    (GInstanceInitFunc) crux_rc_style_init,
+    (GInstanceInitFunc) G_CALLBACK (crux_rc_style_init),
+		NULL
   };
   
   crux_type_rc_style = g_type_module_register_type (module,
@@ -108,5 +109,10 @@ crux_rc_style_merge (GtkRcStyle *dest,
 static GtkStyle *
 crux_rc_style_create_style (GtkRcStyle *rc_style)
 {
+  eazel_theme_data *theme_data = CRUX_RC_STYLE (rc_style)->theme_data;
+
+  /* A theme without images for this engine looks as it does without an engine. */
+  if (theme_data == NULL || theme_data->stock == NULL)
+    return g_object_new (GTK_TYPE_STYLE, NULL);
   return GTK_STYLE (g_object_new (CRUX_TYPE_STYLE, NULL));
 }

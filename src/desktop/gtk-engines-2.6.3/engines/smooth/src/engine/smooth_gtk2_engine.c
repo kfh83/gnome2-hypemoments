@@ -32,6 +32,7 @@
 #include "smooth_gtk2_drawing.h"
 #include "smooth_gtk2_misc.h"
 #include "smooth_gtk2_rc.h"
+#include "theme-engine.h"
 
 static gboolean smooth_finalized = FALSE;
 
@@ -96,10 +97,7 @@ smooth_rc_style_parse (GtkRcStyle *rc_style,
       token = smooth_gtkrc_parse(scanner, settings, smooth_style, token);
 
       if (token != G_TOKEN_NONE)
-	{
-          g_free (smooth_style);
-	  return token;
-	}
+	return token;
 
       token = g_scanner_peek_next_token (scanner);
     }
@@ -228,12 +226,13 @@ static void smooth_rc_style_register_type (GTypeModule *module)
     sizeof (SmoothRcStyleClass),
     (GBaseInitFunc) NULL,
     (GBaseFinalizeFunc) NULL,
-    (GClassInitFunc) smooth_rc_style_class_init,
+    (GClassInitFunc) G_CALLBACK (smooth_rc_style_class_init),
     NULL,           /* class_finalize */
     NULL,           /* class_data */
     sizeof (SmoothRcStyle),
     0,              /* n_preallocs */
-    (GInstanceInitFunc) smooth_rc_style_init,
+    (GInstanceInitFunc) G_CALLBACK (smooth_rc_style_init),
+		NULL
   };
   
   smooth_type_rc_style = g_type_module_register_type (module,
@@ -287,12 +286,13 @@ smooth_style_register_type (GTypeModule *module)
     sizeof (SmoothStyleClass),
     (GBaseInitFunc) NULL,
     (GBaseFinalizeFunc) NULL,
-    (GClassInitFunc) smooth_style_class_init,
+    (GClassInitFunc) G_CALLBACK (smooth_style_class_init),
     NULL,           /* class_finalize */
     NULL,           /* class_data */
     sizeof (SmoothStyle),
     0,              /* n_preallocs */
     (GInstanceInitFunc) NULL,
+		NULL
   };
   
   smooth_type_style = g_type_module_register_type (module,

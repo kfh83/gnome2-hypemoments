@@ -1,9 +1,9 @@
 #include "mist-rc-style.h"
+#include "skip-option.h"
 #include "mist-style.h"
 
 static void      mist_rc_style_init         (MistRcStyle      *style);
 static void      mist_rc_style_class_init   (MistRcStyleClass *klass);
-static void      mist_rc_style_finalize     (GObject          *object);
 static guint     mist_rc_style_parse        (GtkRcStyle       *rc_style,
 					     GtkSettings      *settings,
 					     GScanner         *scanner);
@@ -23,12 +23,13 @@ mist_rc_style_register_type (GTypeModule *module)
 			sizeof (MistRcStyleClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) mist_rc_style_class_init,
+			(GClassInitFunc) G_CALLBACK (mist_rc_style_class_init),
 			NULL,           /* class_finalize */
 			NULL,           /* class_data */
 			sizeof (MistRcStyle),
 			0,              /* n_preallocs */
-			(GInstanceInitFunc) mist_rc_style_init,
+			(GInstanceInitFunc) G_CALLBACK (mist_rc_style_init),
+		NULL
 		};
 	
 	mist_type_rc_style = g_type_module_register_type (module,
@@ -65,7 +66,7 @@ mist_rc_style_parse (GtkRcStyle *rc_style,
 	/* Set up a new scope in this scanner. */
 	
 	if (!scope_id)
-		scope_id = g_quark_from_string("theme_engine");
+		scope_id = g_quark_from_string("mist_theme_engine");
 	
 	/* If we bail out due to errors, we *don't* reset the scope, so the
 	 * error messaging code can make sense of our tokens.
@@ -76,14 +77,10 @@ mist_rc_style_parse (GtkRcStyle *rc_style,
 	
 	token = g_scanner_peek_next_token(scanner);
 	while (token != G_TOKEN_RIGHT_CURLY) {
-		switch (token) {
-		default :
-			token = G_TOKEN_RIGHT_CURLY;
-		}
-		token = g_scanner_peek_next_token (scanner);
-		if (token != G_TOKEN_NONE) {
+		token = skip_option (scanner);
+		if (token != G_TOKEN_NONE)
 			return token;
-		}
+		token = g_scanner_peek_next_token (scanner);
 	}
 	
 	g_scanner_get_next_token(scanner);

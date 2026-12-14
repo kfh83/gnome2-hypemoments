@@ -230,7 +230,7 @@ shade_color (GdkColor * a, GdkColor *fg, GdkColor * b, float k)
 }
 
 #define TOHEX(x) (CLAMP ((int) ((x) * 255.0), 0, 255))
-#define FROMHEX(x) (((x) >= '0' && (x) <= '9') ? ((x) - '0') : (tolower(x) - 'a' + 10))
+#define FROMHEX(x) (((x) >= '0' && (x) <= '9') ? ((x) - '0') : (g_ascii_tolower(x) - 'a' + 10))
 
 static void
 shade_hex (GdkColor * a, GdkColor *fg, char hex[6])
@@ -425,8 +425,8 @@ static guint
 hash_colors (gconstpointer key)
 {
   GdkColor **colors = (GdkColor **) key;
-  return colors[0]->red ^ (colors[0]->green << 8) ^ (colors[0]->blue << 16) ^
-    (colors[1]->red) << 12 ^ (colors[1]->green << 20) ^ (colors[1]->blue << 4);
+  return colors[0]->red ^ ((guint) colors[0]->green << 8) ^ ((guint) colors[0]->blue << 16) ^
+    ((guint) colors[1]->red << 12) ^ ((guint) colors[1]->green << 20) ^ ((guint) colors[1]->blue << 4);
 }
 
 static gboolean
@@ -443,7 +443,6 @@ equal_colors (gconstpointer key1, gconstpointer key2)
     colors1[1]->blue == colors2[1]->blue;
 }
 
-#if 0
 static void
 free_colors (gpointer data)
 {
@@ -460,11 +459,16 @@ free_shading (gpointer data)
   Shading *shading = data;
   for (i = 0; i < SHADE_COUNT; i++) {
     if (shading->gcs[i])
-      g_object_unref (shading->gcs[i]);
+      gtk_gc_release (shading->gcs[i]);
+  }
+  for (i = 0; i < PIXMAP_COUNT; i++) {
+    if (shading->pixmaps[i])
+      g_object_unref (shading->pixmaps[i]);
+    if (shading->masks[i])
+      g_object_unref (shading->masks[i]);
   }
   g_free (shading);
 }
-#endif
 
 static Shading *
 get_shading (GtkStyle *style, GdkColor *bg_color, GdkColor *fg_color)
@@ -473,7 +477,7 @@ get_shading (GtkStyle *style, GdkColor *bg_color, GdkColor *fg_color)
   GdkColor *colors[2] = {bg_color, fg_color};
 
   if (GET_SHADING_HASH (style) == NULL)
-    GET_SHADING_HASH (style) = g_hash_table_new (hash_colors, equal_colors);
+    GET_SHADING_HASH (style) = g_hash_table_new_full (hash_colors, equal_colors, free_colors, free_shading);
 
   shading = g_hash_table_lookup (GET_SHADING_HASH (style), colors);
 
@@ -489,6 +493,7 @@ get_shading (GtkStyle *style, GdkColor *bg_color, GdkColor *fg_color)
     }
     for (i = 0; i < PIXMAP_COUNT; i++) {
       shading->pixmaps[i] = NULL;
+      shading->masks[i] = NULL;
     }
     colors[0] = gdk_color_copy (bg_color);
     colors[1] = gdk_color_copy (fg_color);
@@ -528,13 +533,11 @@ ensure_pixmap (GtkStyle *style, GdkWindow *window, Shading *shading, int pixmap)
     char **xpm_copy;
     int colors;
     int height;
-    int width;
     int i;
 
     xpm = pixmaps[pixmap];
     first_line = g_strsplit (xpm[0], " ", 0);
 
-    width = atoi (first_line[0]);
     height = atoi (first_line[1]);
     colors = atoi (first_line[2]);
 
@@ -595,18 +598,6 @@ get_color (GtkStyle *style, GdkColor *bg_color, GdkColor *fg_color, int shade)
   Shading *shading = get_shading (style, bg_color, fg_color);
   ensure_shade (style, shading, shade);
   return &shading->colors[shade];
-}
-
-static GdkGC *
-get_gray_gc (GtkStyle *style, int shade)
-{
-  return get_gc (style, &style->bg[GTK_STATE_NORMAL], &style->fg[GTK_STATE_NORMAL], shade);
-}
-
-static GdkColor *
-get_gray_color (GtkStyle *style, int shade)
-{
-  return get_color (style, &style->bg[GTK_STATE_NORMAL], &style->fg[GTK_STATE_NORMAL], shade);
 }
 
 static gboolean 
@@ -902,28 +893,6 @@ draw_rounded_rect_two_pixel (GdkWindow *window,
 
   /* Draw +s */
   kaleidoscope_point (window, corner_gc, area, x, y, width, height, 0, 1);
-}
-
-static void
-draw_dot (GdkWindow *window,
-	  GdkGC *gc,
-	  GtkOrientation orientation,
-	  int x_base,
-	  int y_base,
-	  int first_offset,
-	  int second_offset)
-{
-  if (orientation == GTK_ORIENTATION_HORIZONTAL) {
-    gdk_draw_point (window,
-		    gc,
-		    x_base + first_offset,
-		    y_base + second_offset);
-  } else {
-    gdk_draw_point (window,
-		    gc,
-		    x_base + second_offset,
-		    y_base + first_offset);
-  }
 }
 
   /* #define names assume vertical */
@@ -1341,7 +1310,6 @@ real_draw_box (GtkStyle      *style,
 
     GdkGC *gc;
     GdkColor *color;
-    int gradient_lines = 7;
 
     if (! (GTK_WIDGET_HAS_DEFAULT (widget) &&
 	   GTK_IS_BUTTON (widget) && 
@@ -1688,10 +1656,10 @@ real_draw_box (GtkStyle      *style,
 	     DETAIL("dockitem") ||
 	     WIDGET_TYPE_NAME("PanelAppletFrame")) {
     GdkGC *bg_gc = NULL;
-    GdkGC *fg_gc;
+    GdkGC *fg_gc = NULL;
     GdkColor *bg_color;
     GdkColor *fg_color;
-    GdkGC *corner_gc;
+    GdkGC *corner_gc = NULL;
 
 
     if (fill) {

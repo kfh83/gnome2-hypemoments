@@ -454,8 +454,8 @@ struct _DrawingInterfaceClass
 /* ABSTRACT MUST BE DECLARED BY     */
 /* Specific Drawing Interface       */
 /************************************/
-void SmoothDrawingInterfaceInitialize();
-void SmoothDrawingInterfaceFinalize();
+void SmoothDrawingInterfaceInitialize(void);
+void SmoothDrawingInterfaceFinalize(void);
 
 
 /**********************************************/
@@ -466,14 +466,14 @@ void 			SmoothDrawingInterfaceSetup		(
 										SmoothBool(* FinalizeInterface)(DrawingInterfaceClass *SmoothDrawingInterface)
 									);
 									
-void 			SmoothDrawingInterfaceCleanup			();
+void 			SmoothDrawingInterfaceCleanup			(void);
 
 /*************************/
 /* Function Declarations */
 /*************************/
 
 /* Callback to Initialize Interface if Required - Always First in Struct*/
-SmoothBool 		SmoothInitializeInterface();
+SmoothBool 		SmoothInitializeInterface(void);
 
 /* Color Value Getions */
 SmoothBool		SmoothColorGetRedValue				(SmoothColor *Color,
@@ -807,6 +807,6 @@ SmoothBool		SmoothCanvasFillChord				(SmoothCanvas Canvas,
 										SmoothDouble AngleLength);
 
 /* Callback to Finalize Interface if Required - Always Last in Struct*/
-SmoothBool		SmoothFinalizeInterface();
+SmoothBool		SmoothFinalizeInterface(void);
 
 #endif /* DRAWING_INTERFACE_H */

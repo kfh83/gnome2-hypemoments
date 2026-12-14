@@ -1,4 +1,4 @@
-#include <gmodule.h>
+#include "theme-engine.h"
 
 #include "mist-rc-style.h"
 #include "mist-style.h"

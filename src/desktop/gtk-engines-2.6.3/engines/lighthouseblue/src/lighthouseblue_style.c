@@ -251,8 +251,6 @@ static void draw_arrow (GtkStyle *style,
 						gboolean fill, gint x, gint y, gint width, gint height)
 {
 	GdkGC *fg_gc;
-	gint orig_width;
-	gint orig_height;
 	
 	g_return_if_fail (LIGHTHOUSEBLUE_IS_STYLE (style));
 	g_return_if_fail (window != NULL);
@@ -1544,13 +1542,6 @@ static void draw_handle (GtkStyle *style,
 	}
 }
 	
-static void draw_expander (GtkStyle * style,
-			 GdkWindow * window,
-			 GtkStateType state_type,
-			 GdkRectangle * area,
-			 GtkWidget * widget,
-			 const gchar * detail,
-			 gint x, gint y, GtkExpanderStyle expander_style){}
 				 
 static void draw_layout (GtkStyle *style,
 						 GdkWindow *window,
@@ -1837,7 +1828,6 @@ static void lighthouseblue_style_class_init (LighthouseBlueStyleClass *klass)
 
   style_class->draw_focus = draw_focus;
 
-  /*style_class->draw_expander = draw_expander;*/
   style_class->draw_layout = draw_layout;
 
   style_class->draw_resize_grip = draw_resize_grip;
@@ -1852,12 +1842,13 @@ void lighthouseblue_style_register_type (GTypeModule *module)
     sizeof (LighthouseBlueStyleClass),
     (GBaseInitFunc) NULL,
     (GBaseFinalizeFunc) NULL,
-    (GClassInitFunc) lighthouseblue_style_class_init,
+    (GClassInitFunc) G_CALLBACK (lighthouseblue_style_class_init),
     NULL,           /* class_finalize */
     NULL,           /* class_data */
     sizeof (LighthouseBlueStyle),
     0,              /* n_preallocs */
-    (GInstanceInitFunc) lighthouseblue_style_init,
+    (GInstanceInitFunc) G_CALLBACK (lighthouseblue_style_init),
+    NULL
   };
   
   lighthouseblue_type_style = g_type_module_register_type (module, GTK_TYPE_STYLE,

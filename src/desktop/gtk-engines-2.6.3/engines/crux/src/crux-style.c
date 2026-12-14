@@ -24,12 +24,13 @@ crux_style_register_type (GTypeModule *module)
     sizeof (CruxStyleClass),
     (GBaseInitFunc) NULL,
     (GBaseFinalizeFunc) NULL,
-    (GClassInitFunc) crux_style_class_init,
+    (GClassInitFunc) G_CALLBACK (crux_style_class_init),
     NULL,           /* class_finalize */
     NULL,           /* class_data */
     sizeof (CruxStyle),
     0,              /* n_preallocs */
-    (GInstanceInitFunc) crux_style_init,
+    (GInstanceInitFunc) G_CALLBACK (crux_style_init),
+		NULL
   };
   
   crux_type_style = g_type_module_register_type (module,

@@ -58,7 +58,7 @@ internal_create_horizontal_gradient_image_buffer (SmoothInt Width, SmoothInt Hei
 							SmoothBool QuadraticGradientRange)
 {    
 	int i;
-	long r, g, b, a, dr, dg, db, da;
+	long r, g, b, dr, dg, db;
 	SmoothImageBuffer buffer;
 	SmoothUChar *ptr;
 	SmoothUChar *pixels;
@@ -80,12 +80,10 @@ internal_create_horizontal_gradient_image_buffer (SmoothInt Width, SmoothInt Hei
 	r = r0 << 16;
 	g = g0 << 16;
 	b = b0 << 16;
-	a = a0 << 16;
     
-	dr = ((rf-r0)<<16)/(int)Width;
-	dg = ((gf-g0)<<16)/(int)Width;
-	db = ((bf-b0)<<16)/(int)Width;
-	da = ((af-a0)<<16)/(int)Width;
+	dr = ((rf-r0)*65536)/(int)Width;
+	dg = ((gf-g0)*65536)/(int)Width;
+	db = ((bf-b0)*65536)/(int)Width;
 
 	/* render the first line */
 	for (i=0; i<Width; i++)
@@ -93,7 +91,6 @@ internal_create_horizontal_gradient_image_buffer (SmoothInt Width, SmoothInt Hei
 		*(ptr++) = (SmoothUChar)(r>>16);
 		*(ptr++) = (SmoothUChar)(g>>16);
 		*(ptr++) = (SmoothUChar)(b>>16);
-/*		*(ptr++) = (SmoothUChar)(a>>16);*/
 
 		if (QuadraticGradientRange) 
 		{
@@ -109,14 +106,12 @@ internal_create_horizontal_gradient_image_buffer (SmoothInt Width, SmoothInt Hei
 			r = (SmoothUChar)(r0 + ((rf - r0) * delta)) << 16;
 			g = (SmoothUChar)(g0 + ((gf - g0) * delta)) << 16;
 			b = (SmoothUChar)(b0 + ((bf - b0) * delta)) << 16;
-			a = (SmoothUChar)(a0 + ((af - a0) * delta)) << 16;
 		} 
 		else
 		{
 			r += dr;
 			g += dg;
 			b += db;
-			a += da;
 		}
 	}
 
@@ -136,11 +131,10 @@ internal_create_vertical_gradient_image_buffer (SmoothInt Width, SmoothInt Heigh
 						SmoothBool QuadraticGradientRange)
 {
 	SmoothInt i, j, max_block, last_block;
-	long r, g, b, a, dr, dg, db, da;
+	long r, g, b, dr, dg, db;
 	SmoothImageBuffer buffer;
 	
 	SmoothUChar *ptr;
-	SmoothUChar point[4];
 
 	SmoothUChar r0, g0, b0, a0;
 	SmoothUChar rf, gf, bf, af;
@@ -161,12 +155,10 @@ internal_create_vertical_gradient_image_buffer (SmoothInt Width, SmoothInt Heigh
 	r = r0<<16;
 	g = g0<<16;
 	b = b0<<16;
-	a = a0<<16;
 
-	dr = ((rf-r0)<<16)/(int)Height;
-	dg = ((gf-g0)<<16)/(int)Height;
-	db = ((bf-b0)<<16)/(int)Height;
-	da = ((af-a0)<<16)/(int)Height;
+	dr = ((rf-r0)*65536)/(int)Height;
+	dg = ((gf-g0)*65536)/(int)Height;
+	db = ((bf-b0)*65536)/(int)Height;
 
 	max_block = Width/2;
 
@@ -212,14 +204,12 @@ internal_create_vertical_gradient_image_buffer (SmoothInt Width, SmoothInt Heigh
 			r = (SmoothUChar)(r0 + ((rf - r0) * delta)) << 16;
 			g = (SmoothUChar)(g0 + ((gf - g0) * delta)) << 16;
 			b = (SmoothUChar)(b0 + ((bf - b0) * delta)) << 16;
-			a = (SmoothUChar)(a0 + ((af - a0) * delta)) << 16;
 		} 
 		else
 		{
 			r += dr;
 			g += dg;
 			b += db;
-			a += da;
 		}
 	}
 	
@@ -307,7 +297,6 @@ GDK2CanvasRenderGradient(SmoothCanvas Canvas,
 				SmoothInt Height)
 
 {	
-	SmoothGDKPrivateCanvas *GDKPrivateCanvas = Canvas;
 
 	SmoothBool result = SmoothFalse;
 	SmoothRectangle clip;
@@ -315,9 +304,6 @@ GDK2CanvasRenderGradient(SmoothCanvas Canvas,
 	SmoothBool horizontal = (Gradient.Type == SMOOTH_GRADIENT_HORIZONTAL);
 	SmoothBool northern   = (Gradient.Type == SMOOTH_GRADIENT_NORTHERN_DIAGONAL);
 	SmoothBool diagonal   = ((Gradient.Type == SMOOTH_GRADIENT_NORTHERN_DIAGONAL) || (Gradient.Type == SMOOTH_GRADIENT_SOUTHERN_DIAGONAL));
-	
-	SmoothInt depth = GDKPrivateCanvas->Depth;
-	SmoothInt ditherdepth = GDKPrivateCanvas->DitherDepth;
 	
 	#ifdef ALWAYSDITHER
 	SmoothBool dither = (!diagonal);

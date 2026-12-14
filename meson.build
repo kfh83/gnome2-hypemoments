@@ -20,6 +20,7 @@ foreach component : [
 	'gnome-keyring',
 	'libgnomeui',
 	'gnome-icon-theme',
+	'gtk-engines',
 ]
 	subproject(component)
 endforeach

@@ -51,7 +51,7 @@ theme_parse_named_double(GScanner     *scanner,
 static guint
 theme_parse_boolean(GScanner *scanner,
                     GTokenType wanted_token,
-                    guint *retval)
+                    gboolean *retval)
 {
   guint token;
   
@@ -104,12 +104,10 @@ parse_rc_style (GScanner   *scanner,
 
   if (!g_scanner_lookup_symbol(scanner, theme_symbols[0].name))
     {
-      g_scanner_freeze_symbol_table(scanner);
       for (i = 0; i < G_N_ELEMENTS (theme_symbols); i++)
 	g_scanner_scope_add_symbol(scanner, scope_id,
 				   theme_symbols[i].name,
 				   GINT_TO_POINTER(theme_symbols[i].token));
-      g_scanner_thaw_symbol_table(scanner);
     }
 
   /* We're ready to go, now parse the top level */
@@ -136,8 +134,7 @@ parse_rc_style (GScanner   *scanner,
 	  *fields |= INDUSTRIAL_FIELDS_WIDE;
 	  break;
 	default:
-	  g_scanner_get_next_token(scanner);
-	  token = G_TOKEN_RIGHT_CURLY;
+	  token = skip_option (scanner);
 	  break;
 	}
 

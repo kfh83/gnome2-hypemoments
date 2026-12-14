@@ -244,11 +244,6 @@ hc_draw_shadow(GtkStyle * style,
 	       gint width,
 	       gint height)
 {
-  GdkGC *gc1 = NULL;
-  GdkGC *gc2 = NULL;
-  gint thickness_light;
-  gint thickness_dark;
-  gint i;
   
   g_return_if_fail (GTK_IS_STYLE (style));
   g_return_if_fail (window != NULL);
@@ -1624,12 +1619,13 @@ hc_style_register_type (GTypeModule *module)
     sizeof (HcStyleClass),
     (GBaseInitFunc) NULL,
     (GBaseFinalizeFunc) NULL,
-    (GClassInitFunc) hc_style_class_init,
+    (GClassInitFunc) G_CALLBACK (hc_style_class_init),
     NULL,           /* class_finalize */
     NULL,           /* class_data */
     sizeof (HcStyle),
     0,              /* n_preallocs */
     (GInstanceInitFunc) NULL,
+    NULL
   };
   
   hc_type_style = g_type_module_register_type (module,

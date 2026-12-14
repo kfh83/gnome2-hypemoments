@@ -362,7 +362,7 @@ gboolean TranslateGripStyleName (gchar * str, gint *retval);
 gboolean TranslateCheckStyleName (gchar * str, gint *retval);
 gboolean TranslateEdgeStyleName (gchar * str, gint *retval);
 gboolean TranslateArrowStyleName (gchar * str, SmoothArrowStyle *retval);
-gboolean TranslateArrowTypeName (gchar * str, SmoothArrowStyle *retval);
+gboolean TranslateArrowTypeName (gchar * str, SmoothArrowType *retval);
 gboolean TranslateStateName (gchar * str, int *retval);
 gboolean TranslateBooleanName (gchar * str, gint *retval);
 
@@ -388,13 +388,13 @@ theme_parse_custom_enum (GScanner *scanner,
                          GTokenType wanted_token, 
 			 SmoothTranslateEnumFunc translate_enum,
 			 guint return_default,
-			 guint *retval);
+			 gint *retval);
 
 guint 
 theme_parse_boolean(GScanner *scanner,  
                     GTokenType wanted_token, 
 		    gboolean return_default, 
-		    guint *retval);
+		    gint *retval);
 
 guint 
 theme_parse_line (GScanner *scanner, 

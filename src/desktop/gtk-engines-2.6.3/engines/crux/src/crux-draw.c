@@ -13,24 +13,7 @@
 
 #define DETAIL(xx) ((detail) != 0 && strcmp (xx, detail) == 0)
 
-/* Focus change hooks */
-#define WINDOW_FOCUS_DATA_KEY "eazel-engine-focus-data"
-static GQuark window_focus_data_key;
 GtkStyleClass *parent_style_class;
-
-typedef struct focus_change_data_struct focus_change_data;
-struct focus_change_data_struct {
-    GtkWidget *widget;
-
-    gboolean is_focused;
-    gboolean connected;
-
-    guint focus_in_signal_id;
-    guint focus_out_signal_id;
-    guint destroyed_signal_id;
-};
-
-static GSList *focus_data_list = NULL;
 
 static void
 draw_hline (GtkStyle *style,
@@ -96,30 +79,12 @@ draw_diamond (GtkStyle *style,
 	      const gchar *detail, gint x, gint y, gint width, gint height);
 
 static void
-draw_oval (GtkStyle *style,
-	   GdkWindow *window,
-	   GtkStateType state_type,
-	   GtkShadowType shadow_type,
-	   GdkRectangle *area,
-	   GtkWidget *widget,
-	   const gchar *detail, gint x, gint y, gint width, gint height);
-
-static void
 draw_string (GtkStyle *style,
 	     GdkWindow *window,
 	     GtkStateType state_type,
 	     GdkRectangle *area,
 	     GtkWidget *widget,
 	     const gchar *detail, gint x, gint y, const gchar *string);
-static void
-draw_flat_box (GtkStyle *style,
-	       GdkWindow *window,
-	       GtkStateType state_type,
-	       GtkShadowType shadow_type,
-	       GdkRectangle *area,
-	       GtkWidget *widget,
-	       const gchar *detail, gint x, gint y, gint width, gint height);
-
 static void
 draw_check (GtkStyle *style,
 	    GdkWindow *window,
@@ -136,25 +101,6 @@ draw_option (GtkStyle *style,
 	     GdkRectangle *area,
 	     GtkWidget *widget,
 	     const gchar *detail, gint x, gint y, gint width, gint height);
-
-static void
-draw_cross (GtkStyle *style,
-	    GdkWindow *window,
-	    GtkStateType state_type,
-	    GtkShadowType shadow_type,
-	    GdkRectangle *area,
-	    GtkWidget *widget,
-	    const gchar *detail, gint x, gint y, gint width, gint height);
-
-static void
-draw_ramp (GtkStyle *style,
-	   GdkWindow *window,
-	   GtkStateType state_type,
-	   GtkShadowType shadow_type,
-	   GdkRectangle *area,
-	   GtkWidget *widget,
-	   const gchar *detail,
-	   GtkArrowType arrow_type, gint x, gint y, gint width, gint height);
 
 static void
 draw_tab (GtkStyle *style,
@@ -239,141 +185,14 @@ draw_handle (GtkStyle *style,
 	     gint y, gint width, gint height, GtkOrientation orientation);
 
 
-static focus_change_data *
-get_focus_data (GtkWidget *widget, gboolean add)
-{
-    GtkWidget *toplevel = gtk_widget_get_toplevel (widget);
-    focus_change_data *data = gtk_object_get_data_by_id (GTK_OBJECT (toplevel),
-							 window_focus_data_key);
-    if (data == 0 && add)
-    {
-	data = g_new0 (focus_change_data, 1);
-	data->widget = widget;
-	gtk_object_set_data_by_id_full (GTK_OBJECT (toplevel),
-					window_focus_data_key,
-					data, g_free);
-	focus_data_list = g_slist_prepend (focus_data_list, data);
-    }
-
-    return data;
-}
-
-static void
-focus_change_helper (GtkWidget *widget, gpointer data)
-{
-    if (GTK_IS_CONTAINER (widget))
-    {
-	gtk_container_forall (GTK_CONTAINER (widget),
-			      focus_change_helper, NULL);
-    }
-    else if (GTK_IS_RANGE (widget))
-    {
-	gtk_widget_queue_draw (widget);
-    }
-    else if (GTK_IS_PROGRESS (widget))
-    {
-	/* This is horrible. But the GtkProgress widget stores the
-	   progress bar in a pixmap, then blits it on expose. But
-	   it will refresh the pixmap when asked to resize.. */
-	if (GTK_WIDGET_DRAWABLE (widget))
-	    gtk_widget_queue_resize (widget);
-    }
-}
-
-static void
-window_focus_in_callback (GtkWidget *window, GdkEventFocus *event,
-			  focus_change_data *data)
-{
-  printf ("focus in\n");
-    data->is_focused = TRUE;
-    gtk_container_forall (GTK_CONTAINER (window),
-			  focus_change_helper, NULL);
-}
-
-static void
-window_focus_out_callback (GtkWidget *window, GdkEventFocus *event,
-			   focus_change_data *data)
-{
-  printf ("focus out\n");
-    data->is_focused = FALSE;
-    gtk_container_forall (GTK_CONTAINER (window),
-			  focus_change_helper, NULL);
-}
-
-static void
-window_destroyed_callback (GtkWidget *window, focus_change_data *data)
-{
-    focus_data_list = g_slist_remove (focus_data_list, data);
-}
-
+/* Which window has the focus isn't tracked, so everything looks focused. */
 gboolean
 eazel_engine_widget_in_focused_window_p (GtkWidget *widget)
 {
-  focus_change_data *data = get_focus_data (widget, FALSE);
   return TRUE;
-
-  if (data) {
-    printf ("there was data\n");
-    printf ("data->is_focused: %d\n", data->is_focused);
-  } else {
-    printf ("there was no data\n");
-  }
-  return (data != 0) ? data->is_focused : FALSE;
 }
 
-static void
-install_focus_hooks (GdkWindow *window)
-{
-    /* Evilness */
-    GtkWidget *widget;
-    gdk_window_get_user_data (window, (gpointer *) &widget);
 
-    printf ("installing focus hooks\n");
-    if (widget != NULL && GTK_IS_WINDOW (widget))
-    {
-	focus_change_data *data = get_focus_data (widget, TRUE);
-	if (!data->connected)
-	{
-	    /* Connect to this window so we get focus-in/out events */
-	    data->focus_in_signal_id
-		= g_signal_connect (GTK_OBJECT (widget), "focus_in_event",
-				      GTK_SIGNAL_FUNC(window_focus_in_callback), data);
-	    data->focus_out_signal_id
-		= g_signal_connect (GTK_OBJECT (widget), "focus_out_event",
-				      GTK_SIGNAL_FUNC(window_focus_out_callback), data);
-	    data->destroyed_signal_id
-		= g_signal_connect (GTK_OBJECT (widget), "destroy",
-				      GTK_SIGNAL_FUNC(window_destroyed_callback), data);
-
-	    data->connected = TRUE;
-	}
-    }
-}
-
-void
-uninstall_all_focus_hooks (void)
-{
-    GSList *ptr;
-    for (ptr = focus_data_list; ptr != 0; ptr = ptr->next)
-    {
-	focus_change_data *data = ptr->data;
-	if (data->connected)
-	{
-	    gtk_signal_disconnect (GTK_OBJECT (data->widget),
-				   data->focus_in_signal_id);
-	    gtk_signal_disconnect (GTK_OBJECT (data->widget),
-			       data->focus_out_signal_id);
-	    gtk_signal_disconnect (GTK_OBJECT (data->widget),
-				   data->destroyed_signal_id);
-	}
-	gtk_object_remove_data_by_id (GTK_OBJECT (data->widget),
-				      window_focus_data_key);
-    }
-    g_slist_free (focus_data_list);
-    focus_data_list = NULL;
-}
-
-
 /* utility functions */
 
 static inline void
@@ -432,12 +251,18 @@ paint_stock_image (eazel_theme_data *theme_data,
 {
     GdkPixmap *pixmap, *mask;
 
+    if (!eazel_engine_stock_has_image (theme_data->stock, type))
+	return;
+
     if (width == -1 || height == -1)
     {
 	eazel_engine_stock_get_size (theme_data->stock, type,
 				     width == -1 ? &width : NULL,
 				     height == -1 ? &height : NULL);
     }
+
+    if (width <= 0 || height <= 0)
+	return;
 
     if (scaled)
     {
@@ -480,8 +305,7 @@ paint_stock_image (eazel_theme_data *theme_data,
 	    /* clip by hand to leave gc's clipping for the possible mask */
 	    GdkRectangle src = { x, y, width, height }, dest;
 
-	    if (!gdk_rectangle_intersect (&src, area, &dest))
-		return;
+	    gdk_rectangle_intersect (&src, area, &dest);
 
 	    xsrc -= x - dest.x;
 	    ysrc -= y - dest.y;
@@ -853,6 +677,9 @@ paint_arrow (GdkWindow *window, GdkGC *gc, GtkArrowType arrow_type,
 			   center_x + 2 - i,
 			   center_y + offset[i] + length[i]);
 	}
+	break;
+
+    default:
 	break;
     }
 }
@@ -1710,6 +1537,9 @@ draw_arrow (GtkStyle *style,
 	case GTK_ARROW_RIGHT:
 	    type = EAZEL_ENGINE_ARROW_RIGHT;
 	    break;
+
+	default:
+	    return;
 	}
 
 	type += (state_type == GTK_STATE_ACTIVE ? 2
@@ -1910,19 +1740,6 @@ draw_diamond (GtkStyle *style,
 }
 
 static void
-draw_oval (GtkStyle *style,
-	   GdkWindow *window,
-	   GtkStateType state_type,
-	   GtkShadowType shadow_type,
-	   GdkRectangle *area,
-	   GtkWidget *widget,
-	   const gchar *detail, gint x, gint y, gint width, gint height)
-{
-    g_return_if_fail (style != NULL);
-    g_return_if_fail (window != NULL);
-}
-
-static void
 draw_string (GtkStyle *style,
 	     GdkWindow *window,
 	     GtkStateType state_type,
@@ -1954,67 +1771,6 @@ draw_string (GtkStyle *style,
 	gdk_gc_set_clip_rectangle (style->white_gc, NULL);
 	gdk_gc_set_clip_rectangle (style->fg_gc[state_type], NULL);
     }
-}
-
-static void
-draw_flat_box (GtkStyle *style,
-	       GdkWindow *window,
-	       GtkStateType state_type,
-	       GtkShadowType shadow_type,
-	       GdkRectangle *area,
-	       GtkWidget *widget,
-	       const gchar *detail, gint x, gint y, gint width, gint height)
-{
-    GdkGC *gc1;
-
-    g_return_if_fail (style != NULL);
-    g_return_if_fail (window != NULL);
-
-    /* Protection against broken GTK+ widgets */
-    g_return_if_fail (width < 32768);
-    g_return_if_fail (height < 32768);
-    g_return_if_fail (width >= -1);
-    g_return_if_fail (height >= -1);
-
-    if ((width == -1) && (height == -1))
-	gdk_window_get_size (window, &width, &height);
-    else if (width == -1)
-	gdk_window_get_size (window, &width, NULL);
-    else if (height == -1)
-	gdk_window_get_size (window, NULL, &height);
-
-    debug ("draw_flat_box: detail=%s state=%d shadow=%d x=%d y=%d w=%d h=%d\n",
-	    detail, state_type, shadow_type, x, y, width, height);
-
-    gc1 = style->bg_gc[state_type];
-
-    if (DETAIL ("text") && (state_type == GTK_STATE_SELECTED))
-	gc1 = style->bg_gc[GTK_STATE_SELECTED];
-    else if (DETAIL ("viewportbin"))
-	gc1 = style->bg_gc[GTK_STATE_NORMAL];
-    else if (DETAIL ("entry_bg"))
-	gc1 = style->white_gc;
-
-    if ((!style->bg_pixmap[state_type])
-	|| (gc1 != style->bg_gc[state_type])
-	/* FIXME GNOME2 || (gdk_window_get_type (window) == GDK_WINDOW_PIXMAP)*/ )
-    {
-	if (area)
-	{
-	    gdk_gc_set_clip_rectangle (gc1, area);
-	}
-	gdk_draw_rectangle (window, gc1, TRUE, x, y, width, height);
-	if ((detail) && (!strcmp ("tooltip", detail)))
-	    gdk_draw_rectangle (window, style->black_gc, FALSE,
-				x, y, width - 1, height - 1);
-	if (area)
-	{
-	    gdk_gc_set_clip_rectangle (gc1, NULL);
-	}
-    }
-    else
-	gtk_style_apply_default_pixmap (style, window, state_type, area, x,
-					y, width, height);
 }
 
 static void
@@ -2138,33 +1894,6 @@ draw_option (GtkStyle *style,
 {
     paint_check (style, window, state_type, shadow_type, area,
 		 widget, detail, x, y, width, height, EAZEL_ENGINE_OPTION);
-}
-
-static void
-draw_cross (GtkStyle *style,
-	    GdkWindow *window,
-	    GtkStateType state_type,
-	    GtkShadowType shadow_type,
-	    GdkRectangle *area,
-	    GtkWidget *widget,
-	    const gchar *detail, gint x, gint y, gint width, gint height)
-{
-    g_return_if_fail (style != NULL);
-    g_return_if_fail (window != NULL);
-}
-
-static void
-draw_ramp (GtkStyle *style,
-	   GdkWindow *window,
-	   GtkStateType state_type,
-	   GtkShadowType shadow_type,
-	   GdkRectangle *area,
-	   GtkWidget *widget,
-	   const gchar *detail,
-	   GtkArrowType arrow_type, gint x, gint y, gint width, gint height)
-{
-    g_return_if_fail (style != NULL);
-    g_return_if_fail (window != NULL);
 }
 
 static void

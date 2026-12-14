@@ -19,6 +19,9 @@ extern void eazel_engine_stock_pixmap_and_mask_scaled (eazel_engine_stock_table 
 extern void eazel_engine_stock_free_pixmaps (eazel_engine_stock_table *table,
 					     eazel_engine_stock_image type,
 					     GdkPixmap *image, GdkPixmap *mask);
+/* FALSE when the theme names no image for the type, or when the image can't be loaded */
+extern gboolean eazel_engine_stock_has_image (eazel_engine_stock_table *table,
+					      eazel_engine_stock_image type);
 extern void eazel_engine_stock_get_size (eazel_engine_stock_table *table,
 					 eazel_engine_stock_image type,
 					 int *width, int *height);

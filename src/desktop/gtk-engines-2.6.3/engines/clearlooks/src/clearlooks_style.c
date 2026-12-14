@@ -9,7 +9,6 @@
 
 #include "bits.c"
 #include "support.h"
-#include "config.h"
 
 /* #define DEBUG 1 */
 
@@ -32,67 +31,6 @@
 
 static GdkGC *realize_color (GtkStyle * style, GdkColor * color);
 static GtkStyleClass *parent_class;
-static GList *progressbars = NULL;
-static gint8 pboffset = 10;
-static int timer_id = 0;
-
-static void cl_progressbar_remove (gpointer data)
-{
-	if (g_list_find (progressbars, data) == NULL)
-		return;
-
-	progressbars = g_list_remove (progressbars, data);
-	g_object_unref (data);
-	
-	if (g_list_first(progressbars) == NULL) {
-		g_source_remove(timer_id);
-		timer_id = 0;
-	}
-}
-
-static void update_progressbar (gpointer data, gpointer user_data)
-{
-	gfloat fraction;
-
-	if (data == NULL)
-		return;
-
-	fraction = gtk_progress_bar_get_fraction (GTK_PROGRESS_BAR (data));
-	
-	/* update only if not filled */
-	if (fraction < 1.0)
-		gtk_widget_queue_resize ((GtkWidget*)data);
-	
-	if (fraction >= 1.0 || GTK_PROGRESS (data)->activity_mode)
-		cl_progressbar_remove (data);
-}
-
-static gboolean timer_func (gpointer data)
-{
-	g_list_foreach (progressbars, update_progressbar, NULL);
-	if (--pboffset < 0) pboffset = 9;
-	return (g_list_first(progressbars) != NULL);
-}
-
-static gboolean cl_progressbar_known(gconstpointer data)
-{
-	return (g_list_find (progressbars, data) != NULL);
-}
-
-
-static void cl_progressbar_add (gpointer data)
-{
-	if (!GTK_IS_PROGRESS_BAR (data))
-		return;
-
-	progressbars = g_list_append (progressbars, data);
-
-	g_object_ref (data);
-	g_signal_connect ((GObject*)data, "unrealize", G_CALLBACK (cl_progressbar_remove), data);
-	
-	if (timer_id == 0)
-		timer_id = g_timeout_add (100, timer_func, NULL);
-}
 
 static GdkColor *
 clearlooks_get_spot_color (ClearlooksRcStyle *clearlooks_rc)
@@ -124,7 +62,6 @@ draw_tab (GtkStyle      *style,
 #define ARROW_SPACE 2
 #define ARROW_LINE_HEIGHT 2
 #define ARROW_LINE_WIDTH 5
-	ClearlooksStyle *clearlooks_style = CLEARLOOKS_STYLE (style);
 	GtkRequisition indicator_size;
 	GtkBorder indicator_spacing;
 	gint arrow_height;
@@ -172,7 +109,6 @@ clearlooks_draw_arrow (GtkStyle      *style,
                        gint           width,
                        gint           height)
 {
-	ClearlooksStyle *clearlooks_style = CLEARLOOKS_STYLE (style);
 	gint original_width, original_x;
 	GdkGC *gc;
 	
@@ -316,10 +252,6 @@ draw_shadow (DRAW_ARGS)
 	CLRectangle r;
 	
 	GdkGC *outer_gc = clearlooks_style->shade_gc[4];
-	GdkGC *gc1 = NULL;
-	GdkGC *gc2 = NULL;
-	gint thickness_light;
-	gint thickness_dark;
 
 #if DEBUG
 		printf("draw_shadow: %s %d %d %d %d\n", detail, x, y, width, height);
@@ -921,7 +853,6 @@ draw_box (DRAW_ARGS)
 {
 	ClearlooksStyle *clearlooks_style = CLEARLOOKS_STYLE (style);
 	CLRectangle r;
-	gboolean false_size = FALSE;
 
 #ifdef DEBUG
 		printf("draw_box: %s %d %d %d %d\n", detail, x, y, width, height);
@@ -930,9 +861,6 @@ draw_box (DRAW_ARGS)
 	g_return_if_fail (style != NULL);
 	g_return_if_fail (window != NULL);
 
-	if (width == -1 || height == -1)
-		false_size = TRUE;
-		
 	if ((width == -1) && (height == -1))
 		gdk_window_get_size (window, &width, &height);
 	else if (width == -1)
@@ -1293,7 +1221,6 @@ draw_box (DRAW_ARGS)
 	}
 	else if (DETAIL ("menubar") && (clearlooks_style->sunkenmenubar || clearlooks_style->menubarstyle > 0))
 	{
-		GdkGC *dark = clearlooks_style->shade_gc[2];
 		GdkColor upper_color, lower_color;
 		
 		/* don't draw sunken menubar on gnome panel
@@ -1346,25 +1273,11 @@ draw_box (DRAW_ARGS)
 	}
 	else if (DETAIL ("bar") && widget && GTK_IS_PROGRESS_BAR (widget))
 	{
-		GdkColor upper_color = *clearlooks_get_spot_color (CLEARLOOKS_RC_STYLE (style->rc_style)),
-		         lower_color,
-		         prev_foreground;
-		gboolean activity_mode = GTK_PROGRESS (widget)->activity_mode;
+		GdkColor prev_foreground;
 		
-#ifdef HAVE_ANIMATION
-		if (!activity_mode && gtk_progress_bar_get_fraction (widget) != 1.0 &&
-			!cl_progressbar_known((gconstpointer)widget))
-		{
-			cl_progressbar_add ((gpointer)widget);
-		}
-#endif		
 		cl_progressbar_fill (window, widget, style, style->black_gc,
 		                     x, y, width, height,
-#ifdef HAVE_ANIMATION
-		                     activity_mode ? 0 : pboffset,
-#else
-		                     0,		
-#endif
+		                     0,
 		                     area);
 		
 		cl_rectangle_set_corners (&r, CL_CORNER_NONE, CL_CORNER_NONE,
@@ -1847,6 +1760,11 @@ draw_shadow_gap (DRAW_ARGS,
 		gdk_gc_set_clip_region (r.topleft,     NULL);
 		gdk_gc_set_clip_region (r.bottomright, NULL);
 	}
+
+	if (area_region)
+		gdk_region_destroy (area_region);
+	if (gap_region)
+		gdk_region_destroy (gap_region);
 }
 
 /**************************************************************************/
@@ -1905,8 +1823,6 @@ draw_vline (GtkStyle     *style,
             gint          x)
 {
 	ClearlooksStyle *clearlooks_style = CLEARLOOKS_STYLE (style);
-	gint thickness_light;
-	gint thickness_dark;
 
 #if DEBUG
 		printf("draw_vline\n");
@@ -1914,9 +1830,6 @@ draw_vline (GtkStyle     *style,
 
 	g_return_if_fail (GTK_IS_STYLE (style));
 	g_return_if_fail (window != NULL);
-	
-	thickness_light = style->xthickness / 2;
-	thickness_dark = style->xthickness - thickness_light;
 	
 	if (area)
 		gdk_gc_set_clip_rectangle (clearlooks_style->shade_gc[2], area);
@@ -2003,7 +1916,7 @@ draw_focus (GtkStyle      *style,
 		dash_len = strlen (dash_list);
 		
 		if (dash_list[0])
-			gdk_gc_set_dashes (gc, 0, dash_list, dash_len);
+			gdk_gc_set_dashes (gc, 0, (gint8 *) dash_list, dash_len);
 		
 		gdk_draw_lines (window, gc, points, 3);
 		
@@ -2025,7 +1938,7 @@ draw_focus (GtkStyle      *style,
 		
 			gdk_gc_set_dashes (gc,
 							dash_pixels - (width + height - 2 * line_width) % dash_pixels,
-							dash_list, dash_len);
+							(gint8 *) dash_list, dash_len);
 		}
 		
 		gdk_draw_lines (window, gc, points + 2, 3);
@@ -2049,8 +1962,6 @@ draw_layout(GtkStyle * style,
             GtkWidget * widget,
             const gchar * detail, gint x, gint y, PangoLayout * layout)
 {
-	ClearlooksStyle *clearlooks_style = CLEARLOOKS_STYLE (style);
-	
 	g_return_if_fail(GTK_IS_STYLE (style));
 	g_return_if_fail(window != NULL);
 
@@ -2466,15 +2377,6 @@ clearlooks_style_unrealize (GtkStyle * style)
 		
 	clearlooks_style->radio_pixmap_mask = NULL;
 
-	while (progressbars = g_list_first (progressbars))
-		cl_progressbar_remove (progressbars->data);
-	
-	if (timer_id != 0)
-	{
-		g_source_remove(timer_id);
-		timer_id = 0;		
-	}
-	
 	parent_class->unrealize (style);
 }
 
@@ -2659,12 +2561,12 @@ clearlooks_style_register_type (GTypeModule * module)
 		sizeof (ClearlooksStyleClass),
 		(GBaseInitFunc) NULL,
 		(GBaseFinalizeFunc) NULL,
-		(GClassInitFunc) clearlooks_style_class_init,
+		(GClassInitFunc) G_CALLBACK (clearlooks_style_class_init),
 		NULL,         /* class_finalize */
 		NULL,         /* class_data */
 		sizeof (ClearlooksStyle),
 		0,            /* n_preallocs */
-		(GInstanceInitFunc) clearlooks_style_init,
+		(GInstanceInitFunc) G_CALLBACK (clearlooks_style_init),
 		NULL
 	};
 

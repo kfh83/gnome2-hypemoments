@@ -23,6 +23,7 @@
 
 #include "clearlooks_style.h"
 #include "clearlooks_rc_style.h"
+#include "skip-option.h"
 
 static void      clearlooks_rc_style_init         (ClearlooksRcStyle      *style);
 static void      clearlooks_rc_style_class_init   (ClearlooksRcStyleClass *klass);
@@ -74,12 +75,12 @@ clearlooks_rc_style_register_type (GTypeModule *module)
     sizeof (ClearlooksRcStyleClass),
     (GBaseInitFunc) NULL,
     (GBaseFinalizeFunc) NULL,
-    (GClassInitFunc) clearlooks_rc_style_class_init,
+    (GClassInitFunc) G_CALLBACK (clearlooks_rc_style_class_init),
     NULL,           /* class_finalize */
     NULL,           /* class_data */
     sizeof (ClearlooksRcStyle),
     0,              /* n_preallocs */
-    (GInstanceInitFunc) clearlooks_rc_style_init,
+    (GInstanceInitFunc) G_CALLBACK (clearlooks_rc_style_init),
     NULL
   };
   
@@ -298,12 +299,10 @@ clearlooks_rc_style_parse (GtkRcStyle *rc_style,
 
   if (!g_scanner_lookup_symbol(scanner, theme_symbols[0].name))
     {
-      g_scanner_freeze_symbol_table(scanner);
       for (i = 0; i < G_N_ELEMENTS (theme_symbols); i++)
 	g_scanner_scope_add_symbol(scanner, scope_id,
 				   theme_symbols[i].name,
 				   GINT_TO_POINTER(theme_symbols[i].token));
-      g_scanner_thaw_symbol_table(scanner);
     }
 
   /* We're ready to go, now parse the top level */
@@ -336,8 +335,7 @@ clearlooks_rc_style_parse (GtkRcStyle *rc_style,
 	  token = theme_parse_listviewitemstyle(settings, scanner, &clearlooks_style->listviewitemstyle);
 	  break;
 	default:
-	  g_scanner_get_next_token(scanner);
-	  token = G_TOKEN_RIGHT_CURLY;
+	  token = skip_option (scanner);
 	  break;
 	}
 

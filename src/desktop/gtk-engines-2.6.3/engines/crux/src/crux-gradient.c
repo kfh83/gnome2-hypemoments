@@ -158,7 +158,7 @@ eazel_engine_fill_gradient_rgb_buffer (const eazel_engine_gradient *gradient,
     }
     else
     {
-	float total_weight, weight_ptr;
+	float total_weight;
 	int rgb_ptr;
 	GSList *x;
 	const GdkColor *pred;
@@ -171,7 +171,6 @@ eazel_engine_fill_gradient_rgb_buffer (const eazel_engine_gradient *gradient,
 	}
 
 	rgb_ptr = 0;
-	weight_ptr = 0.0;
 	pred = &gradient->from;
 	for (x = gradient->components; x != 0; x = x->next)
 	{
@@ -194,7 +193,6 @@ eazel_engine_fill_gradient_rgb_buffer (const eazel_engine_gradient *gradient,
 	    }
 
 	    pred = &c->color;
-	    weight_ptr += c->weight;
 	    rgb_ptr += rgb_chunk;
 	}
     }
@@ -331,7 +329,7 @@ eazel_engine_set_bg_gradient (GdkWindow *window,
     /* Render a tile of the specified gradient to a pixmap, then
        set it as the background pixmap of the window. */
 
-    GdkRectangle area = { 0, 0 };
+    GdkRectangle area = { 0 };
     GdkPixmap *pixmap;
     GdkGC *pixmap_gc;
 

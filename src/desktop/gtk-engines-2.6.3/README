@@ -28,45 +28,23 @@ Requirements
 
 To compile this package, you must have:
 
- GTK+, version 2.6.0 or better
-
-   http://www.gtk.org/
-   ftp://ftp.gtk.org/pub/gtk/
+ [!] GTK+ 2, version 2.24 or better
+ [!] Meson, Ninja and a C compiler
 
 Installation
 ============
 
- ./configure 
- make
- [ become root ]
- make install
+[!] Build and install the package with:
 
+ meson setup build --prefix=/opt/gnome-2.10
+ ninja -C build
+ meson install -C build
 
-If you configured GTK+ in a non-default prefix, you should
-configure this package the same way. For instance:
+[!] GTK+ finds the engines when the GTK_PATH environment variable names the folder gtk-2.0 below the library folder of the prefix. On 64-bit Debian that is:
 
- ./configure --prefix=/opt/gtk+
+ export GTK_PATH=/opt/gnome-2.10/lib/x86_64-linux-gnu/gtk-2.0
 
-If you need to install this package in a different prefix
-from GTK+, then you'll have to set your GTK_PATH environment
-variable to point to the installed prefix. For instance,
-if this package was configured with:
-
- ./configure --prefix=/home/john.doe/gtk-engines/
-
-Then you'd set:
-
- GTK_PATH=/home/john.doe/gtk-engines/lib/gtk-2.0/
- export GTK_PATH
-
-This will allow GTK+ to find the newly installed theme
-engines. To use the default themes (installed into 
-$prefix/share/themes), you'll need to copy or link them 
-into your  ~/.themes directory.
-
-If you need to skip an engine/theme (for example if installed by another package on which this should depend) configure with --disable-<engine>. 
-
-To skip all default themes pass --disable-themes
+[!] GTK+ looks for themes in ~/.themes. Link a theme from /opt/gnome-2.10/share/themes into that folder to use it.
 
 Purpose
 =======

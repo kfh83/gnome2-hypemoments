@@ -73,7 +73,7 @@ static SmoothDouble default_shades_table[] =
 /* THE BELOW IS WHATS LEFT OF smooth_style.c CLEAN IT UP/GET RID OF IT SOON                             */
 /********************************************************************************************************/
 
-void
+static void
 smooth_draw_slider_grip(SmoothCanvas Canvas,
 
 	 		   GtkStyle *style,
@@ -244,7 +244,7 @@ do_smooth_draw_focus(SmoothCanvas Canvas,
            SmoothInt height)
 {
 	gboolean free_dash_list = FALSE;
-	gint8 *dash_list = "";
+	gchar *dash_list = "";
 
 	SmoothColor color;
 
@@ -278,7 +278,7 @@ do_smooth_draw_focus(SmoothCanvas Canvas,
 			/* Fallback on GTK's Line Pattern */
 			if (widget)
 			{
-				gtk_widget_style_get (widget, "focus-line-pattern", (gchar *)&dash_list, NULL);
+				gtk_widget_style_get (widget, "focus-line-pattern", &dash_list, NULL);
 		
 				free_dash_list = TRUE;
 			}
@@ -308,8 +308,8 @@ do_smooth_draw_focus(SmoothCanvas Canvas,
 		}
 
 		SmoothCanvasSetPenValues(Canvas, color, line_width, 
-						dash_pattern.Pattern[0] ? GDK_LINE_ON_OFF_DASH : GDK_LINE_SOLID,
-						GDK_JOIN_MITER, GDK_CAP_NOT_LAST);
+						dash_pattern.Pattern[0] ? SMOOTH_LINE_ON_OFF_DASH : SMOOTH_LINE_SOLID,
+						SMOOTH_CAP_NOT_LAST, SMOOTH_JOIN_MITER);
 	}
 
 	dash_pattern.Length = strlen(dash_pattern.Pattern);
@@ -914,7 +914,7 @@ smooth_draw_spinbutton_stepper (SmoothCanvas Canvas,
     }
 }
 
-void
+static void
 do_smooth_draw_box(SmoothCanvas Canvas,
 
 		GtkStyle * style,
@@ -970,7 +970,6 @@ do_smooth_draw_box(SmoothCanvas Canvas,
     } else if (CHECK_DETAIL(detail, "trough")) {
         if (GTK_IS_SCALE (widget) && REAL_SLIDERS(style)) {
 		SmoothLineBevel line_bevel;
-		SmoothColor base;
 
 	  if (!part) part = THEME_PART(BACKGROUND_PART(style));
 
@@ -1446,20 +1445,15 @@ SmoothColor base_color;
   GdkPoint	 fill_points[8], edge_points[8];
   GdkRectangle tab_area, smooth_draw_area;
   GtkStyle	 *parent_style;
-  gint		 x2, y2;
-  gint 		 orientation=0, selected=0;
+  gint 		 selected=0;
   GtkNotebook *notebook=NULL;
-  SmoothRcStyleData *data = NULL;
   smooth_part_style * tab;
 
   g_return_if_fail(sanitize_parameters(style, window, &width, &height));
     
 
-  data = THEME_DATA(style); 
-  
   if (GTK_IS_NOTEBOOK(widget)) {
     notebook = GTK_NOTEBOOK(widget);
-    orientation = notebook->tab_pos;
     selected = (state_type == GTK_STATE_NORMAL);
   }  
 
@@ -1475,8 +1469,6 @@ SmoothColor base_color;
     area = &tab_area;
   }
 	
-  x2 = x + width -1;
-  y2 = y + height - !selected;
 	  
   tab = smooth_tab_part(style, selected);
   
@@ -1791,7 +1783,7 @@ smooth_draw_box(GtkStyle * style,
 	{
 		SmoothColor fill;
 		SmoothBorder border;
-		SmoothColor base;
+		SmoothColor base = COLOR_CUBE(style).Interaction[GDKSmoothWidgetState(state_type)].Background;
 		smooth_part_style *part = NULL;
 		SmoothDouble roundness = 0.0;
 
@@ -1811,9 +1803,9 @@ smooth_draw_box(GtkStyle * style,
 		SmoothCanvasUnCacheColor(da, &fill);
 
 		if (!(widget) || (gtk_widget_get_direction (widget) == GTK_TEXT_DIR_LTR)) 
-			SmoothDrawBorderWithGap(&border, da, base, x, y, width, height, GTK_POS_RIGHT, 0, height);
+			SmoothDrawBorderWithGap(&border, da, base, x, y, width, height, SMOOTH_POSITION_RIGHT, 0, height);
 		else
-			SmoothDrawBorderWithGap(&border, da, base, x, y, width, height, GTK_POS_LEFT, 0, height);
+			SmoothDrawBorderWithGap(&border, da, base, x, y, width, height, SMOOTH_POSITION_LEFT, 0, height);
 
 		GDKFinalizeCanvas(&da);
 	}
@@ -1953,7 +1945,7 @@ smooth_draw_box_gap (GtkStyle * style,
 	FLAT_FILL_BACKGROUND(da, style, state_type, NULL, x, y, width, height);
 
 	smooth_style_get_border(style, state_type, shadow_type, detail, part, 0.0, &border);
-	SmoothDrawBorderWithGap(&border, da, base, x, y, width, height, gap_side, gap_pos - 1, gap_width + 1);
+	SmoothDrawBorderWithGap(&border, da, base, x, y, width, height, (SmoothPositionSide) gap_side, gap_pos - 1, gap_width + 1);
 
 	GDKFinalizeCanvas(&da);
 }
@@ -1989,7 +1981,7 @@ smooth_draw_shadow_gap (GtkStyle * style,
 	FLAT_FILL_BACKGROUND(da, style, state_type,  NULL, x, y, width, height);
 
 	smooth_style_get_border(style, state_type, shadow_type, detail, part, 0.0, &border);
-	SmoothDrawBorderWithGap(&border, da, base, x, y, width, height, gap_side, gap_pos, gap_width);
+	SmoothDrawBorderWithGap(&border, da, base, x, y, width, height, (SmoothPositionSide) gap_side, gap_pos, gap_width);
 
 	GDKFinalizeCanvas(&da);
 }
@@ -2089,7 +2081,7 @@ smooth_draw_option(GtkStyle * style,
 	GDKFinalizeCanvas(&da);
 }
 
-void
+static void
 smooth_style_get_checkmark(GtkStyle * style,
 				SmoothCheckMark *CheckMark)
 {
@@ -2461,26 +2453,11 @@ smooth_draw_handle(GtkStyle * style,
 	else
 		gap_size = 0;    
 
-	SmoothDrawBorderWithGap(&border, da, base, x, y, width+horiz*thick, height+vert*thick, vert?GTK_POS_BOTTOM:GTK_POS_RIGHT, 0, gap_size);
+	SmoothDrawBorderWithGap(&border, da, base, x, y, width+horiz*thick, height+vert*thick, vert?SMOOTH_POSITION_BOTTOM:SMOOTH_POSITION_RIGHT, 0, gap_size);
 
 	GDKFinalizeCanvas(&da);
 }
 
-static void make_square(gint * value1, gint * value2) 
-{ 
-  if (*value1 < *value2) 
-    *value2 = *value1;
-}
-
-static void make_square_offset(gint * value1, gint * value2, gint * value3) 
-{ 
-  if (*value1 < *value2) 
-  {
-    *value3 += (*value1 - *value2);
-    *value2 = *value1;
-  }
-}
-   
 void
 smooth_draw_resize_grip (GtkStyle       *style,
                               GdkWindow      *window,

@@ -1,4 +1,5 @@
 #include "lighthouseblue_rc_style.h"
+#include "skip-option.h"
 #include "lighthouseblue_style.h"
 
 static void   lighthouseblue_rc_style_init (LighthouseBlueRcStyle *style);
@@ -47,12 +48,13 @@ void lighthouseblue_rc_style_register_type (GTypeModule *module)
     sizeof (LighthouseBlueRcStyleClass),
     (GBaseInitFunc) NULL,
     (GBaseFinalizeFunc) NULL,
-    (GClassInitFunc) lighthouseblue_rc_style_class_init,
+    (GClassInitFunc) G_CALLBACK (lighthouseblue_rc_style_class_init),
     NULL,           /* class_finalize */
     NULL,           /* class_data */
     sizeof (LighthouseBlueRcStyle),
     0,              /* n_preallocs */
-    (GInstanceInitFunc) lighthouseblue_rc_style_init,
+    (GInstanceInitFunc) G_CALLBACK (lighthouseblue_rc_style_init),
+		NULL
   };
   
   lighthouseblue_type_rc_style = g_type_module_register_type (module,
@@ -79,7 +81,7 @@ static void lighthouseblue_rc_style_class_init (LighthouseBlueRcStyleClass *klas
   rc_style_class->create_style = lighthouseblue_rc_style_create_style;
 }
 
-static guint theme_parse_boolean (GScanner *scanner, GTokenType wanted_token, guint *retval)
+static guint theme_parse_boolean (GScanner *scanner, GTokenType wanted_token, gboolean *retval)
 {
   guint token;
 
@@ -136,13 +138,11 @@ static guint lighthouseblue_rc_style_parse (GtkRcStyle *rc_style,
   /* Check if we already added our symbols to this scope */
   if (!g_scanner_lookup_symbol (scanner, theme_symbols[0].name))
     {
-      g_scanner_freeze_symbol_table (scanner);
       for (i = 0; i < G_N_ELEMENTS (theme_symbols); i++)
 	{
 	  g_scanner_scope_add_symbol (scanner, scope_id, theme_symbols[i].name, 
 				      GINT_TO_POINTER (theme_symbols[i].token));
 	}
-      g_scanner_thaw_symbol_table (scanner);
     }
 
   /* Read to go, now parse the top level */
@@ -161,8 +161,7 @@ static guint lighthouseblue_rc_style_parse (GtkRcStyle *rc_style,
 	  token = theme_parse_boolean (scanner, TOKEN_BOLDFRAMELABELS, &lighthouseblue_style->make_frame_labels_bold);
 	  break;
 	default:
-	  g_scanner_get_next_token (scanner);
-	  token = G_TOKEN_RIGHT_CURLY;
+	  token = skip_option (scanner);
 	  break;
 	}
 

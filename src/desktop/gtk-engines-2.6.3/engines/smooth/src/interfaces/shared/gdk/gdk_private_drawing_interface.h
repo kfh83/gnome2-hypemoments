@@ -175,4 +175,9 @@ typedef struct
 	/************************************************/
 } SmoothGDKPrivateCanvas;
 
+GdkGC *internal_drawing_area_use_pen_gc(SmoothGDKPrivateCanvas *Canvas, SmoothBool RequireValidColor);
+void internal_drawing_area_unuse_pen_gc(SmoothGDKPrivateCanvas *Canvas, GdkGC * GC);
+GdkGC * internal_drawing_area_use_brush_gc(SmoothGDKPrivateCanvas *Canvas, SmoothBool RequireValidColor);
+void internal_drawing_area_unuse_brush_gc(SmoothGDKPrivateCanvas *Canvas, GdkGC * GC);
+
 #endif /* GDK_PRIVATE_DRAWING_INTERFACE_H */

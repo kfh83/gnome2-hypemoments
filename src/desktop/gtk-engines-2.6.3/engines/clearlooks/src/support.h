@@ -102,3 +102,10 @@ GdkColor *get_parent_bgcolor (GtkWidget *widget);
 gboolean is_combo_box (GtkWidget * widget);
 
 GtkWidget *find_combo_box_widget (GtkWidget * widget);
+
+void option_menu_get_props (GtkWidget      *widget,
+                            GtkRequisition *indicator_size,
+                            GtkBorder      *indicator_spacing);
+
+void gtk_treeview_get_header_index (GtkWidget *tv, GtkWidget *header,
+                                    gint *column_index, gint *columns);

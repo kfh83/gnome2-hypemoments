@@ -71,13 +71,13 @@ void cl_rectangle_set_gradient (CLGradient *g, GdkColor *from, GdkColor *to);
 
 void cl_rectangle_set_button (CLRectangle *r, GtkStyle *style,
                              GtkStateType state_type, gboolean hasdefault,
-                             CLBorderType tl, CLBorderType tr,
-                             CLBorderType bl, CLBorderType br);
+                             CLCornerSharpness tl, CLCornerSharpness tr,
+                             CLCornerSharpness bl, CLCornerSharpness br);
 
 void cl_rectangle_set_entry (CLRectangle *r, GtkStyle *style,
                             GtkStateType state_type,
-                            CLBorderType tl, CLBorderType tr,
-                            CLBorderType bl, CLBorderType br,
+                            CLCornerSharpness tl, CLCornerSharpness tr,
+                            CLCornerSharpness bl, CLCornerSharpness br,
                             gboolean has_focus);
 							
 void cl_draw_shadow(GdkWindow *window, GtkWidget *widget, GtkStyle *style,

@@ -140,13 +140,6 @@ typedef struct {
 
 } eazel_theme_data;
 
-#define DEFAULT_THEME_DATA {			\
-  0, 2, 2, 3, FALSE, FALSE, TRUE,		\
-  { 0, 0x4a4a, 0x7d7d, 0x8484 },		\
-  { { 0, 0x6363, 0x6565, 0x6363 },		\
-    { 0, 0xcfcf, 0xd0d0, 0xcfcf } },		\
- }
-
 #endif
 
 

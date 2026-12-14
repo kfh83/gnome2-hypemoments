@@ -24,6 +24,7 @@
 
 #include "industrial_style.h"
 #include "industrial_rc_style.h"
+#include "skip-option.h"
 
 static GtkRcStyleClass *parent_class;
 
@@ -107,12 +108,12 @@ industrial_rc_style_register_type (GTypeModule *module)
     sizeof (IndustrialRcStyleClass),
     (GBaseInitFunc) NULL,
     (GBaseFinalizeFunc) NULL,
-    (GClassInitFunc) industrial_rc_style_class_init,
+    (GClassInitFunc) G_CALLBACK (industrial_rc_style_class_init),
     NULL,           /* class_finalize */
     NULL,           /* class_data */
     sizeof (IndustrialRcStyle),
     0,              /* n_preallocs */
-    (GInstanceInitFunc) industrial_rc_style_init,
+    (GInstanceInitFunc) G_CALLBACK (industrial_rc_style_init),
     NULL
   };
   

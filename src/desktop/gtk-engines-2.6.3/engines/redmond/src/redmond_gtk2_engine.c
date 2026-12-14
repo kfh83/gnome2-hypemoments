@@ -23,6 +23,7 @@
 #include "redmond_gtk2_engine.h"
 #include "redmond_gtk2_drawing.h"
 #include "redmond_gtk2_misc.h"
+#include "theme-engine.h"
  
 /**********************************/ 
 /* Register & Initialize RC Style */ 
@@ -44,19 +45,20 @@ redmond_rc_style_class_init (RedmondRcStyleClass * klass)
   rc_style_class->create_style = redmond_rc_style_create_style;
 }
  
-void
+static void
 redmond_rc_style_register_type (GTypeModule * module)
 {
   static const GTypeInfo object_info = {
     sizeof (RedmondRcStyleClass),
     (GBaseInitFunc) NULL,
     (GBaseFinalizeFunc) NULL,
-    (GClassInitFunc) redmond_rc_style_class_init,
+    (GClassInitFunc) G_CALLBACK (redmond_rc_style_class_init),
     NULL,			/* class_finalize */
     NULL,			/* class_data */
     sizeof (RedmondRcStyle),
     0,				/* n_preallocs */
     (GInstanceInitFunc) NULL,
+		NULL
   };
  
   redmond_type_rc_style = g_type_module_register_type (module,
@@ -130,19 +132,20 @@ redmond_style_class_init (RedmondStyleClass * klass)
   style_class->draw_handle = redmond_draw_handle;
 }
   
-void
+static void
 redmond_style_register_type (GTypeModule * module)
 {
   static const GTypeInfo object_info = {
     sizeof (RedmondStyleClass),
     (GBaseInitFunc) NULL,
     (GBaseFinalizeFunc) NULL,
-    (GClassInitFunc) redmond_style_class_init,
+    (GClassInitFunc) G_CALLBACK (redmond_style_class_init),
     NULL,			/* class_finalize */
     NULL,			/* class_data */
     sizeof (RedmondStyle),
     0,				/* n_preallocs */
     (GInstanceInitFunc) NULL,
+		NULL
   };
  
   redmond_type_style = g_type_module_register_type (module,

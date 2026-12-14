@@ -56,12 +56,13 @@ void hc_rc_style_register_type (GTypeModule *module)
     sizeof (HcRcStyleClass),
     (GBaseInitFunc) NULL,
     (GBaseFinalizeFunc) NULL,
-    (GClassInitFunc) hc_rc_style_class_init,
+    (GClassInitFunc) G_CALLBACK (hc_rc_style_class_init),
     NULL,           /* class_finalize */
     NULL,           /* class_data */
     sizeof (HcRcStyle),
     0,              /* n_preallocs */
-    (GInstanceInitFunc) hc_rc_style_init,
+    (GInstanceInitFunc) G_CALLBACK (hc_rc_style_init),
+		NULL
   };
   
   hc_type_rc_style = g_type_module_register_type (module,

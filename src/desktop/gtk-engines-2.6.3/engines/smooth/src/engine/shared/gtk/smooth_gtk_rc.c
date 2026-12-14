@@ -638,7 +638,7 @@ TranslateArrowStyleName (gchar * str, SmoothArrowStyle *retval)
 }
 
 gboolean 
-TranslateArrowTypeName (gchar * str, SmoothArrowStyle *retval)
+TranslateArrowTypeName (gchar * str, SmoothArrowType *retval)
 {
   if (is_enum(str, "up"))
     *retval = SMOOTH_ARROW_TYPE_UP;
@@ -782,7 +782,7 @@ theme_parse_custom_enum (GScanner *scanner,
                          GTokenType wanted_token, 
 			 SmoothTranslateEnumFunc translate_enum,
 			 guint return_default,
-			 guint *retval)
+			 gint *retval)
 {
   guint token;
    
@@ -818,7 +818,7 @@ guint
 theme_parse_boolean(GScanner *scanner,  
                     GTokenType wanted_token, 
 		    gboolean return_default, 
-		    guint *retval)
+		    gint *retval)
 {
   guint token;
   gint result=0;
@@ -855,7 +855,7 @@ theme_parse_line(GScanner *scanner,
   while (token != G_TOKEN_RIGHT_CURLY) {
     switch (token) {
     case TOKEN_STYLE:
-      token = theme_parse_custom_enum(scanner, TOKEN_STYLE, (SmoothTranslateEnumFunc)TranslateLineStyleName, SMOOTH_BEVEL_STYLE_DEFAULT,  &retval->style);
+      token = theme_parse_custom_enum(scanner, TOKEN_STYLE, (SmoothTranslateEnumFunc)TranslateLineStyleName, SMOOTH_BEVEL_STYLE_DEFAULT,  (gint *) &retval->style);
       break;
     case TOKEN_THICKNESS:
       token = theme_parse_int (scanner, TOKEN_THICKNESS, 2, &retval->thickness, 1, 10);
@@ -931,7 +931,6 @@ theme_parse_focus(GScanner *scanner,
         if (token != G_TOKEN_EQUAL_SIGN)
           return G_TOKEN_EQUAL_SIGN;
 
-        token = g_scanner_get_next_token (scanner);
         if (g_scanner_peek_next_token (scanner) == '-')
         {
           g_scanner_get_next_token (scanner); /* eat sign */
@@ -1001,7 +1000,7 @@ theme_parse_arrow(GScanner *scanner,
   while (token != G_TOKEN_RIGHT_CURLY) {
     switch (token) {
       case TOKEN_STYLE:
-	token = theme_parse_custom_enum(scanner, TOKEN_STYLE, (SmoothTranslateEnumFunc)TranslateArrowStyleName, SMOOTH_ARROW_STYLE_DEFAULT, &retval->Style);
+	token = theme_parse_custom_enum(scanner, TOKEN_STYLE, (SmoothTranslateEnumFunc)TranslateArrowStyleName, SMOOTH_ARROW_STYLE_DEFAULT, (gint *) &retval->Style);
 	retval->HasStyle = SmoothTrue;
 
 	switch (retval->Style)
@@ -1089,7 +1088,7 @@ theme_parse_arrow_part(GScanner *scanner,
 	if (!retval->DefaultStyle)
 		retval->DefaultStyle = g_new0(SmoothArrow, 1);
 
-	token = theme_parse_custom_enum(scanner, TOKEN_STYLE, (SmoothTranslateEnumFunc)TranslateArrowStyleName, SMOOTH_ARROW_STYLE_DEFAULT, &retval->DefaultStyle->Style);
+	token = theme_parse_custom_enum(scanner, TOKEN_STYLE, (SmoothTranslateEnumFunc)TranslateArrowStyleName, SMOOTH_ARROW_STYLE_DEFAULT, (gint *) &retval->DefaultStyle->Style);
 	retval->DefaultStyle->HasStyle = SmoothTrue;
 
 	switch (retval->DefaultStyle->Style)
@@ -1182,9 +1181,9 @@ theme_parse_arrow_part(GScanner *scanner,
 		{		
 			token = g_scanner_get_next_token(scanner);
 		
-			if ((token == G_TOKEN_LEFT_BRACE))
+			if (token == G_TOKEN_LEFT_BRACE)
 			{
-		        	GtkStateType state;
+		        	gint state;
 		  
 				token = g_scanner_get_next_token(scanner);
 				
@@ -1194,7 +1193,9 @@ theme_parse_arrow_part(GScanner *scanner,
 	
 				if (token != G_TOKEN_RIGHT_BRACE)
 					return token;
-	  
+				if (state == -1)
+					return G_TOKEN_IDENTIFIER;
+
 				token = g_scanner_peek_next_token (scanner);
 	
 				if (token != G_TOKEN_LEFT_CURLY)
@@ -1214,7 +1215,7 @@ theme_parse_arrow_part(GScanner *scanner,
 							if (!retval->DefaultTypeStyles)
 								retval->DefaultTypeStyles = g_new0(SmoothArrow, SMOOTH_ARROW_TYPE_COUNT);
 
-							token = theme_parse_custom_enum(scanner, TOKEN_STYLE, (SmoothTranslateEnumFunc)TranslateArrowStyleName, SMOOTH_ARROW_STYLE_DEFAULT, 	&retval->DefaultTypeStyles[type].Style);
+							token = theme_parse_custom_enum(scanner, TOKEN_STYLE, (SmoothTranslateEnumFunc)TranslateArrowStyleName, SMOOTH_ARROW_STYLE_DEFAULT, 	(gint *) &retval->DefaultTypeStyles[type].Style);
 							retval->DefaultTypeStyles[type].HasStyle = SmoothTrue;
 	
 							switch (retval->DefaultTypeStyles[type].Style)
@@ -1268,7 +1269,7 @@ theme_parse_arrow_part(GScanner *scanner,
 	
 						case G_TOKEN_IDENTIFIER:
 						{
-					        	GtkStateType state;
+					        	gint state;
 		  
 							token = theme_parse_custom_enum(scanner, G_TOKEN_IDENTIFIER, (SmoothTranslateEnumFunc)TranslateStateName, -1, &state);
 
@@ -2353,6 +2354,9 @@ smooth_style_get_arrow(SmoothArrowPart *Part,
 		case GTK_ARROW_RIGHT : 
 			type = SMOOTH_ARROW_TYPE_RIGHT;
 		break;
+
+		default :
+		break;
 	}
 
 	if (Part->CompositeArrowsSet[State][type])
@@ -2461,7 +2465,7 @@ smooth_style_get_arrow(SmoothArrowPart *Part,
 				for (type = 0; type < SMOOTH_ARROW_TYPE_COUNT; type++)
 				{
 					if (!Part->CompositeArrowsSet[State][type])
-						smooth_style_get_arrow(Part, State, type, &dummy);
+						smooth_style_get_arrow(Part, State, (GtkArrowType) type, &dummy);
 				}
 			}
 

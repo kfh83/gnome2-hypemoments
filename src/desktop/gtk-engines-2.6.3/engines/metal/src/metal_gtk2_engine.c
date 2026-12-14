@@ -22,6 +22,7 @@
 #include "metal_gtk2_engine.h"
 #include "metal_gtk2_drawing.h"
 #include "metal_gtk2_misc.h"
+#include "theme-engine.h"
  
 /**********************************/ 
 /* Register & Initialize RC Style */ 
@@ -43,19 +44,20 @@ metal_rc_style_class_init (MetalRcStyleClass * klass)
   rc_style_class->create_style = metal_rc_style_create_style;
 }
  
-void
+static void
 metal_rc_style_register_type (GTypeModule * module)
 {
   static const GTypeInfo object_info = {
     sizeof (MetalRcStyleClass),
     (GBaseInitFunc) NULL,
     (GBaseFinalizeFunc) NULL,
-    (GClassInitFunc) metal_rc_style_class_init,
+    (GClassInitFunc) G_CALLBACK (metal_rc_style_class_init),
     NULL,			/* class_finalize */
     NULL,			/* class_data */
     sizeof (MetalRcStyle),
     0,				/* n_preallocs */
     (GInstanceInitFunc) NULL,
+		NULL
   };
  
   metal_type_rc_style = g_type_module_register_type (module,
@@ -166,19 +168,20 @@ metal_style_class_init (MetalStyleClass * klass)
   style_class->draw_handle = metal_draw_handle;
 }
   
-void
+static void
 metal_style_register_type (GTypeModule * module)
 {
   static const GTypeInfo object_info = {
     sizeof (MetalStyleClass),
     (GBaseInitFunc) NULL,
     (GBaseFinalizeFunc) NULL,
-    (GClassInitFunc) metal_style_class_init,
+    (GClassInitFunc) G_CALLBACK (metal_style_class_init),
     NULL,			/* class_finalize */
     NULL,			/* class_data */
     sizeof (MetalStyle),
     0,				/* n_preallocs */
     (GInstanceInitFunc) NULL,
+		NULL
   };
  
   metal_type_style = g_type_module_register_type (module,

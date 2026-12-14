@@ -1,4 +1,4 @@
-#include <gmodule.h>
+#include "theme-engine.h"
 #include <gtk/gtk.h>
 
 #include "lighthouseblue_rc_style.h"

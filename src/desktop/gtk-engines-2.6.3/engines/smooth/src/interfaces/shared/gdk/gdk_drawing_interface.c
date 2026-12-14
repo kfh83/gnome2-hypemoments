@@ -419,16 +419,16 @@ GDKCanvasDeallocateColor(SmoothGDKPrivateCanvas *Canvas,
 }
 
 /* Canvas cache/uncache a _Color */
-SmoothInt
+static SmoothInt
 cached_color_hash(SmoothColor *_Color, SmoothDouble Shade)
 {
-	SmoothInt hash = 0;
+	guint hash;
 
-	hash = (SmoothInt)(Shade*255/3);
-	hash = ((SmoothInt)(_Color->RGB.red) >> 8) + (hash << 6) + (hash << 16) - hash; 
-	hash = ((SmoothInt)(_Color->RGB.green) >> 8) + (hash << 6) + (hash << 16) - hash; 
-	hash = ((SmoothInt)(_Color->RGB.blue) >> 8) + (hash << 6) + (hash << 16) - hash; 
-	hash = ((SmoothInt)(_Color->Alpha) >> 8) + (hash << 6) + (hash << 16) - hash; 
+	hash = (guint)(SmoothInt)(Shade*255/3);
+	hash = ((guint)(_Color->RGB.red) >> 8) + (hash << 6) + (hash << 16) - hash; 
+	hash = ((guint)(_Color->RGB.green) >> 8) + (hash << 6) + (hash << 16) - hash; 
+	hash = ((guint)(_Color->RGB.blue) >> 8) + (hash << 6) + (hash << 16) - hash; 
+	hash = ((guint)(_Color->Alpha) >> 8) + (hash << 6) + (hash << 16) - hash; 
 
 	return (hash & 0x7FFFFFFF);
 }
@@ -602,14 +602,14 @@ internal_drawing_area_use_pen_gc(SmoothGDKPrivateCanvas *Canvas, SmoothBool Requ
 			
 			if (Canvas->Pen.UseStyle)
 			{
-				gc_values.line_style = Canvas->Pen.Style;
+				gc_values.line_style = (GdkLineStyle) Canvas->Pen.Style;
 
 				flags |=  GDK_GC_LINE_STYLE;
 			}
 
 			if (Canvas->Pen.UseJoin)
 			{
-				gc_values.join_style = Canvas->Pen.Join;
+				gc_values.join_style = (GdkJoinStyle) Canvas->Pen.Join;
 
 				flags |=  GDK_GC_JOIN_STYLE;
 			}
@@ -617,7 +617,7 @@ internal_drawing_area_use_pen_gc(SmoothGDKPrivateCanvas *Canvas, SmoothBool Requ
 
 			if (Canvas->Pen.UseCap)
 			{
-				gc_values.cap_style = Canvas->Pen.Cap;
+				gc_values.cap_style = (GdkCapStyle) Canvas->Pen.Cap;
 
 				flags |=  GDK_GC_CAP_STYLE;
 			}
@@ -629,7 +629,7 @@ internal_drawing_area_use_pen_gc(SmoothGDKPrivateCanvas *Canvas, SmoothBool Requ
 
 			if (result && Canvas->Pen.UsePattern)
 			{
-				 gdk_gc_set_dashes(result, Canvas->Pen.Pattern.Offset, Canvas->Pen.Pattern.Pattern, Canvas->Pen.Pattern.Length); 
+				 gdk_gc_set_dashes(result, Canvas->Pen.Pattern.Offset, (gint8 *) Canvas->Pen.Pattern.Pattern, Canvas->Pen.Pattern.Length); 
 			}
 		}	
 	}	

@@ -1,4 +1,4 @@
-#include <gmodule.h>
+#include "theme-engine.h"
 #include <gtk/gtk.h>
 
 #include "industrial_style.h"
@@ -26,7 +26,6 @@ theme_create_rc_style (void)
  * is loaded and checks to see if we are compatible with the
  * version of GTK+ that loads us.
  */
-G_MODULE_EXPORT const gchar* g_module_check_init (GModule *module);
 const gchar*
 g_module_check_init (GModule *module)
 {

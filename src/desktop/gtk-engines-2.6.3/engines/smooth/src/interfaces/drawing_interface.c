@@ -56,7 +56,7 @@ void SmoothDrawingInterfaceSetup	(
 };
 
 /* Cleanup drawingInterface, aka reset to initial Values */
-void SmoothDrawingInterfaceCleanup()
+void SmoothDrawingInterfaceCleanup(void)
 {
 	/* Call to Implementation specific finalize if one exists */
 	if (drawingInterface.FinalizeInterface)

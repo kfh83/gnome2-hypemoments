@@ -251,7 +251,7 @@ map_pixbuf (GdkPixbuf *pixbuf, void (*fun)(pixbuf_pixel *, void *), void *data)
     if (gdk_pixbuf_get_n_channels (pixbuf) == 3)
 	pixbuf = gdk_pixbuf_add_alpha (pixbuf, FALSE, 0, 0, 0);
     else
-	gdk_pixbuf_ref (pixbuf);
+	g_object_ref (pixbuf);
 
     width = gdk_pixbuf_get_width (pixbuf);
     height = gdk_pixbuf_get_height (pixbuf);
@@ -329,14 +329,15 @@ recolor_pixbuf (GdkPixbuf *pixbuf, eazel_engine_gradient *gradient)
 static GdkPixbuf *
 load_image (const char *file)
 {
-    GdkPixbuf *pixbuf = gdk_pixbuf_new_from_file (file, NULL);
-    if (pixbuf != 0)
-      return pixbuf;
-      
-    /* XXX error handling here */
-    g_error ("No such image: %s", file);
-    
-    return NULL;
+    GError *error = NULL;
+    GdkPixbuf *pixbuf = gdk_pixbuf_new_from_file (file, &error);
+
+    if (pixbuf == NULL)
+    {
+	g_warning ("[!] The theme's image can't be loaded: %s", error->message);
+	g_error_free (error);
+    }
+    return pixbuf;
 }
 
 static GdkPixbuf *
@@ -344,11 +345,17 @@ eazel_engine_image_get_pixbuf (eazel_engine_image *p)
 {
     if (p->pixbuf == 0)
     {
-	g_assert (p->filename != 0);
+	if (p->filename == 0)
+	    return NULL;
 	p->pixbuf = load_image (p->filename);
 
 	if (p->pixbuf == 0)
+	{
+	    /* Don't try again on each draw. */
+	    g_free (p->filename);
+	    p->filename = NULL;
 	    return NULL;
+	}
 
 	if (p->recolor != 0)
 	{
@@ -356,7 +363,7 @@ eazel_engine_image_get_pixbuf (eazel_engine_image *p)
 	    new = recolor_pixbuf (p->pixbuf, p->recolor);
 	    if (new != NULL)
 	    {
-		gdk_pixbuf_unref (p->pixbuf);
+		g_object_unref (p->pixbuf);
 		p->pixbuf = new;
 	    }
 	}
@@ -523,7 +530,7 @@ eazel_engine_image_render (eazel_engine_image *image, int width, int height,
 
     gdk_pixbuf_render_pixmap_and_mask (scaled, pixmap, mask, 128);
     if (need_to_unref)
-	gdk_pixbuf_unref (scaled);
+	g_object_unref (scaled);
 
     pixmap_cache_set (image, width, height, *pixmap, *mask);
 }
@@ -549,8 +556,11 @@ eazel_engine_stock_table_unref (eazel_engine_stock_table *table)
 	for (i = 0; i < EAZEL_ENGINE_STOCK_MAX; i++)
 	{
 	    if (table->images[i].pixbuf != 0)
-		gdk_pixbuf_unref (table->images[i].pixbuf);
+		g_object_unref (table->images[i].pixbuf);
 	    pixmap_cache_flush_image (&table->images[i]);
+	    g_free (table->images[i].filename);
+	    if (table->images[i].recolor != NULL)
+		eazel_engine_gradient_unref (table->images[i].recolor);
 	}
 	g_free (table);
     }
@@ -570,6 +580,13 @@ get_stock_image (eazel_engine_stock_table *table,
     g_assert (type >= 0 && type < EAZEL_ENGINE_STOCK_MAX);
 
     return &table->images[type];
+}
+
+gboolean
+eazel_engine_stock_has_image (eazel_engine_stock_table *table,
+			      eazel_engine_stock_image type)
+{
+    return eazel_engine_image_get_pixbuf (get_stock_image (table, type)) != NULL;
 }
 
 void

@@ -56,6 +56,7 @@
 #include ENGINE_HEADER
 #include ENGINE_RC_HEADER
 #include ENGINE_MISC_HEADER
+#include "smooth_gtk_drawing.h"
 
 static SmoothDouble default_shades_table[] = 
 {
@@ -571,7 +572,7 @@ do_smooth_draw_shadow(SmoothCanvas Canvas,
 	{
 		gint thick = EDGE_LINE_THICKNESS(style, NULL);
 
-		SmoothDrawBorderWithGap(&border, Canvas, base, x-thick, y, width+thick, height, GTK_POS_LEFT, 0, height);
+		SmoothDrawBorderWithGap(&border, Canvas, base, x-thick, y, width+thick, height, SMOOTH_POSITION_LEFT, 0, height);
 	}
 	else if (((CHECK_DETAIL (detail, "entry"))
 		|| (CHECK_DETAIL (detail, "frame"))) &&
@@ -593,12 +594,12 @@ do_smooth_draw_shadow(SmoothCanvas Canvas,
 		if ((!widget) || (gtk_widget_get_direction (widget) == GTK_TEXT_DIR_LTR))
 #		endif
 		{
-			SmoothDrawBorderWithGap(&border, Canvas, base, x, y, width+thick, height, GTK_POS_RIGHT, 0, height);
+			SmoothDrawBorderWithGap(&border, Canvas, base, x, y, width+thick, height, SMOOTH_POSITION_RIGHT, 0, height);
 		}
 #		ifdef GTK2
 		else
 		{
-			SmoothDrawBorderWithGap(&border, Canvas, base, x-thick, y, width+thick, height, GTK_POS_LEFT, 0, height);
+			SmoothDrawBorderWithGap(&border, Canvas, base, x-thick, y, width+thick, height, SMOOTH_POSITION_LEFT, 0, height);
 		}
 #		endif
 	}
@@ -609,9 +610,9 @@ do_smooth_draw_shadow(SmoothCanvas Canvas,
 		gint thick = EDGE_LINE_THICKNESS(style, NULL);  
 	
 		if (horiz)
-			SmoothDrawBorderWithGap(&border, Canvas, base, x-thick, y, width+thick, height, GTK_POS_LEFT, 0, height);
+			SmoothDrawBorderWithGap(&border, Canvas, base, x-thick, y, width+thick, height, SMOOTH_POSITION_LEFT, 0, height);
 		else
-			SmoothDrawBorderWithGap(&border, Canvas, base, x, y-thick, width, height+thick, GTK_POS_TOP, 0, width);
+			SmoothDrawBorderWithGap(&border, Canvas, base, x, y-thick, width, height+thick, SMOOTH_POSITION_TOP, 0, width);
 	}
 	else if (CHECK_DETAIL(detail, "trough"))
 	{
@@ -666,7 +667,7 @@ smooth_draw_button_default(SmoothCanvas Canvas,
 
 			/*paint fill with a gradient, invert if GTK_SHADOW_IN */
 			if (!part) part = THEME_PART(BACKGROUND_PART(style));
-			gradient_fill_background(Canvas, style, GTK_SHADOW_IN, part, x, y, width, height, TRUE, FALSE);
+			gradient_fill_background(Canvas, style, GTK_STATE_ACTIVE, part, x, y, width, height, TRUE, FALSE);
 
 			/* paint shadow */
 		 	base = COLOR_CUBE(style).Interaction[GDKSmoothWidgetState(state_type)].Background;

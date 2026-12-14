@@ -1,9 +1,9 @@
 #include "thinice_rc_style.h"
+#include "skip-option.h"
 #include "thinice_style.h"
 
 static void      thinice_rc_style_init         (ThiniceRcStyle      *style);
 static void      thinice_rc_style_class_init   (ThiniceRcStyleClass *klass);
-static void      thinice_rc_style_finalize     (GObject             *object);
 static guint     thinice_rc_style_parse        (GtkRcStyle          *rc_style,
 					       GtkSettings          *settings,
 					       GScanner             *scanner);
@@ -58,12 +58,13 @@ thinice_rc_style_register_type (GTypeModule *module)
     sizeof (ThiniceRcStyleClass),
     (GBaseInitFunc) NULL,
     (GBaseFinalizeFunc) NULL,
-    (GClassInitFunc) thinice_rc_style_class_init,
+    (GClassInitFunc) G_CALLBACK (thinice_rc_style_class_init),
     NULL,           /* class_finalize */
     NULL,           /* class_data */
     sizeof (ThiniceRcStyle),
     0,              /* n_preallocs */
-    (GInstanceInitFunc) thinice_rc_style_init,
+    (GInstanceInitFunc) G_CALLBACK (thinice_rc_style_init),
+		NULL
   };
   
   thinice_type_rc_style = g_type_module_register_type (module,
@@ -81,7 +82,6 @@ static void
 thinice_rc_style_class_init (ThiniceRcStyleClass *klass)
 {
   GtkRcStyleClass *rc_style_class = GTK_RC_STYLE_CLASS (klass);
-  GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
   parent_class = g_type_class_peek_parent (klass);
 
@@ -236,7 +236,7 @@ thinice_rc_style_parse (GtkRcStyle *rc_style,
   g_print("theme_parse_rc_style(\"%s\")\n", rc_style->name);
   */
   if (!scope_id)
-    scope_id = g_quark_from_string("theme_engine");
+    scope_id = g_quark_from_string("thinice_theme_engine");
 
   /* If we bail out due to errors, we *don't* reset the scope, so the
    * error messaging code can make sense of our tokens.
@@ -250,14 +250,12 @@ thinice_rc_style_parse (GtkRcStyle *rc_style,
 
   if (!g_scanner_lookup_symbol(scanner, theme_symbols[0].name))
     {
-      g_scanner_freeze_symbol_table(scanner);
       for (i = 0; i < n_theme_symbols; i++)
         {
           g_scanner_scope_add_symbol(scanner, scope_id,
               theme_symbols[i].name,
               GINT_TO_POINTER(theme_symbols[i].token));
         }
-      g_scanner_thaw_symbol_table(scanner);
     }
 
   /* We're ready to go, now parse the top level */
@@ -349,16 +347,12 @@ thinice_rc_style_parse (GtkRcStyle *rc_style,
           break;
 
 	default:
-	  g_scanner_get_next_token(scanner);
-	  token = G_TOKEN_RIGHT_CURLY;
+	  token = skip_option (scanner);
 	  break;
 	}
 
       if (token != G_TOKEN_NONE)
-	{
-	  g_free(theme_data);
-	  return token;
-	}
+	return token;
       token = g_scanner_peek_next_token(scanner);
     }
 

@@ -36,8 +36,9 @@
 #include "smooth_gtk2_drawing.h"
 #include "smooth_gtk2_misc.h"
 #include "smooth_gtk2_rc.h"
+#include "skip-option.h"
 
-void smooth_rc_style_init_data (SmoothRcStyleData *style)
+static void smooth_rc_style_init_data (SmoothRcStyleData *style)
 {
   gint i;
 
@@ -260,7 +261,7 @@ smooth_gtkrc_parse(GScanner   *Scanner,
 			Token = theme_parse_custom_enum(Scanner, TOKEN_DEPRECATED_ARROWSTYLE, 
 							(SmoothTranslateEnumFunc)TranslateArrowStyleName, 
 							SMOOTH_ARROW_STYLE_DEFAULT, 
-							&SMOOTH_RC_DATA(Style)->arrow.DefaultStyle->Style);
+							(gint *) &SMOOTH_RC_DATA(Style)->arrow.DefaultStyle->Style);
 			SMOOTH_RC_DATA(Style)->arrow.DefaultStyle->HasStyle = SmoothTrue;
 
 			switch (SMOOTH_RC_DATA(Style)->arrow.DefaultStyle->Style)
@@ -332,8 +333,7 @@ smooth_gtkrc_parse(GScanner   *Scanner,
 		break;
 
 		default:
-			g_scanner_get_next_token (Scanner);
-			Token = G_TOKEN_RIGHT_CURLY;
+			Token = skip_option (Scanner);
 		break;
 	}
 

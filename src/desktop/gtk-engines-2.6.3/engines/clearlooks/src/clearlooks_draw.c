@@ -113,8 +113,8 @@ static void cl_draw_line (GdkWindow *window, GtkWidget *widget, GtkStyle *style,
 	{
 		GdkColor tmp_color = cl_gc_get_foreground (r->bordergc);
 
-		if (r->gradient_type == CL_GRADIENT_HORIZONTAL && border == CL_BORDER_LEFT ||
-			r->gradient_type == CL_GRADIENT_VERTICAL && border == CL_BORDER_TOP)
+		if ((r->gradient_type == CL_GRADIENT_HORIZONTAL && border == CL_BORDER_LEFT) ||
+			(r->gradient_type == CL_GRADIENT_VERTICAL && border == CL_BORDER_TOP))
 			gdk_gc_set_foreground (r->bordergc, r->border_gradient.from);
 		else
 			gdk_gc_set_foreground (r->bordergc, r->border_gradient.to);				
@@ -243,12 +243,11 @@ static void cl_draw_fill (GdkWindow *window, GtkWidget *widget, GtkStyle *style,
 
 void cl_rectangle_set_button(CLRectangle *r, GtkStyle *style,
                             GtkStateType state_type,  gboolean has_default, 
-                            CLBorderType tl, CLBorderType tr,
-                            CLBorderType bl, CLBorderType br)
+                            CLCornerSharpness tl, CLCornerSharpness tr,
+                            CLCornerSharpness bl, CLCornerSharpness br)
 {
 	ClearlooksStyle *clearlooks_style = CLEARLOOKS_STYLE (style);
 	int              my_state_type = (state_type == GTK_STATE_ACTIVE) ? 2 : 0;
-	GdkGC           *border_gc = clearlooks_style->border_gc[CL_BORDER_UPPER+my_state_type];
 	
 	
 	cl_rectangle_init (r, style->bg_gc[state_type],
@@ -281,8 +280,8 @@ void cl_rectangle_set_button(CLRectangle *r, GtkStyle *style,
 
 void cl_rectangle_set_entry (CLRectangle *r, GtkStyle *style,
                             GtkStateType state_type,
-                            CLBorderType tl, CLBorderType tr,
-                            CLBorderType bl, CLBorderType br,
+                            CLCornerSharpness tl, CLCornerSharpness tr,
+                            CLCornerSharpness bl, CLCornerSharpness br,
                             gboolean has_focus)
 {
 	ClearlooksStyle *clearlooks_style = CLEARLOOKS_STYLE (style);
@@ -311,7 +310,6 @@ void cl_rectangle_set_entry (CLRectangle *r, GtkStyle *style,
 void cl_draw_shadow(GdkWindow *window, GtkWidget *widget, GtkStyle *style,
                     int x, int y, int width, int height, CLRectangle *r)
 {
-	ClearlooksStyle *clearlooks_style = CLEARLOOKS_STYLE (style);
 	int x1, y1, x2, y2;
 
 	if (r->bottomright != NULL)
@@ -388,7 +386,7 @@ void cl_rectangle_set_corners (CLRectangle *r, int tl, int tr, int bl, int br)
 
 void cl_set_corner_sharpness (const gchar *detail, GtkWidget *widget, CLRectangle *r)
 {
-	if (widget->parent && GTK_IS_COMBO_BOX_ENTRY (widget->parent) || GTK_IS_COMBO (widget->parent))
+	if (widget->parent && (GTK_IS_COMBO_BOX_ENTRY (widget->parent) || GTK_IS_COMBO (widget->parent)))
 	{
 		gboolean rtl = get_direction (widget->parent) == GTK_TEXT_DIR_RTL;
 		int cl = rtl ? CL_CORNER_ROUND : CL_CORNER_NONE;
@@ -479,8 +477,6 @@ GdkPixmap* cl_progressbar_tile_new (GdkDrawable *drawable, GtkWidget *widget,
 {
 	ClearlooksStyle *clearlooks_style = CLEARLOOKS_STYLE (style);
 	int width = height;
-	int line = 0;
-	int center = width/2;
 	int xdir = 1;
 	int trans;
 
@@ -691,7 +687,6 @@ void cl_draw_menuitem_flat (GdkDrawable *window, GtkWidget *widget, GtkStyle *st
                               GdkRectangle *area, GtkStateType state_type, 
                               int x, int y, int width, int height, CLRectangle *r)
 {
-	ClearlooksStyle *clearlooks_style = (ClearlooksStyle*)style;
 	gboolean menubar  = (widget->parent && GTK_IS_MENU_BAR(widget->parent)) ? TRUE : FALSE;
 	GdkColor tmp;
 	
@@ -717,7 +712,6 @@ void cl_draw_menuitem_gradient (GdkDrawable *window, GtkWidget *widget, GtkStyle
                                 GdkRectangle *area, GtkStateType state_type, 
                                 int x, int y, int width, int height, CLRectangle *r)
 {
-	ClearlooksStyle *clearlooks_style = (ClearlooksStyle*)style;
 	gboolean menubar  = (widget->parent && GTK_IS_MENU_BAR(widget->parent)) ? TRUE : FALSE;
 	GdkColor tmp;
 	GdkColor lower_color;

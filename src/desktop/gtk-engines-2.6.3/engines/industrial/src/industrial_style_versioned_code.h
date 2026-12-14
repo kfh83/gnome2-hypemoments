@@ -40,6 +40,19 @@ industrial_style_init (IndustrialStyle * style)
   style->rounded_buttons = TRUE;
 }
 
+/* The colors and images are made for the screen that the style leaves here. */
+static void
+industrial_style_unrealize (GtkStyle *style)
+{
+  IndustrialStyle *industrial_style = INDUSTRIAL_STYLE (style);
+
+  if (industrial_style->shading_hash != NULL)
+    g_hash_table_destroy (industrial_style->shading_hash);
+  industrial_style->shading_hash = NULL;
+
+  parent_class->unrealize (style);
+}
+
 static void
 industrial_style_class_init (IndustrialStyleClass * klass)
 {
@@ -47,10 +60,7 @@ industrial_style_class_init (IndustrialStyleClass * klass)
 
   parent_class = g_type_class_peek_parent (klass);
 
-#if 0
-  style_class->realize = industrial_style_realize;
   style_class->unrealize = industrial_style_unrealize;
-#endif
   style_class->init_from_rc = industrial_style_init_from_rc;
 
   /*
@@ -91,12 +101,12 @@ industrial_style_register_type (GTypeModule * module)
     sizeof (IndustrialStyleClass),
     (GBaseInitFunc) NULL,
     (GBaseFinalizeFunc) NULL,
-    (GClassInitFunc) industrial_style_class_init,
+    (GClassInitFunc) G_CALLBACK (industrial_style_class_init),
     NULL,			/* class_finalize */
     NULL,			/* class_data */
     sizeof (IndustrialStyle),
     0,				/* n_preallocs */
-    (GInstanceInitFunc) industrial_style_init,
+    (GInstanceInitFunc) G_CALLBACK (industrial_style_init),
     NULL
   };
 

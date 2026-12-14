@@ -1,7 +1,7 @@
 #include "debug.h"
 
-#include <glib/glist.h>
-#include <glib/gmessages.h>
+#include <glib.h>
+#include <glib.h>
 
 #include <signal.h>
 #include <stdio.h>
@@ -83,7 +83,7 @@ make_warnings_and_criticals_stop_in_debugger (void)
 		"Nautilus",
 		"Nautilus-Adapter",
 		"Nautilus-Authenticate",
-		"Nautilus-Hardware"
+		"Nautilus-Hardware",
 		"Nautilus-Mozilla",
 		"Nautilus-Music",
 		"Nautilus-Notes",
