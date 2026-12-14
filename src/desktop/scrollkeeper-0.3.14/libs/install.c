@@ -46,9 +46,10 @@ get_child_property (xmlNodePtr parent, const char *name, const char *property)
 	return node != NULL ? (char *) xmlGetProp (node, (const xmlChar *) property) : NULL;
 }
 
-/* The database's directory for the locale, or for the locale without its encoding and its country */
+/* The database's directory for the locale, or for the locale without its encoding and its country. A language that has neither gets
+ * a directory of its own. NULL when the locale is not a usable name. */
 static char *
-get_best_locale (const char *database_dir, const char *locale)
+get_locale (const char *database_dir, const char *locale, SkOutput output)
 {
 	static const char separators[] = { '.', '_' };
 	char *best = g_strdup (locale);
@@ -68,6 +69,11 @@ get_best_locale (const char *database_dir, const char *locale)
 		if (end != NULL)
 			*end = '\0';
 	}
+
+	g_free (best);
+	best = g_strndup (locale, strcspn (locale, "."));
+	if (best[0] != '\0' && strchr (best, '/') == NULL && sk_database_add_language (database_dir, best, output))
+		return best;
 
 	g_free (best);
 	return NULL;
@@ -231,7 +237,7 @@ install_resource (xmlNodePtr resource, const char *omf_name, const char *databas
 	DocEntry entry = { .omf_name = omf_name };
 	xmlNodePtr title = sk_find_child (resource, "title");
 	char *language = get_child_property (resource, "language", "code");
-	char *locale = language != NULL ? get_best_locale (database_dir, language) : NULL;
+	char *locale = language != NULL ? get_locale (database_dir, language, output) : NULL;
 	xmlDocPtr toc = NULL;
 	gboolean installed = FALSE;
 
@@ -241,7 +247,7 @@ install_resource (xmlNodePtr resource, const char *omf_name, const char *databas
 	entry.title = title != NULL ? (char *) xmlNodeGetContent (title) : NULL;
 
 	if (locale == NULL) {
-		sk_message (output, SK_OUTPUT_VERBOSE, "(install)", _("[!] %s: no categories for the language: %s\n"), omf_name, language != NULL ? language : "");
+		sk_message (output, SK_OUTPUT_VERBOSE, "(install)", _("[!] %s: cannot be listed under the language: %s\n"), omf_name, language != NULL ? language : "");
 		installed = TRUE;
 		goto done;
 	}

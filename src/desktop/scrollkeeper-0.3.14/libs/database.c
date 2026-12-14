@@ -54,6 +54,28 @@ copy_file (const char *source, const char *dir, const char *name, SkOutput outpu
 	return copied;
 }
 
+/* Copies the category trees of one language. */
+static gboolean
+copy_template (const char *database_dir, const char *template, const char *language, SkOutput output)
+{
+	char *source = g_build_filename (sk_template_dir, template, "scrollkeeper_cl.xml", NULL);
+	char *target = g_build_filename (database_dir, language, NULL);
+	gboolean copied;
+
+	copied = make_directory (target, output) &&
+		copy_file (source, target, "scrollkeeper_cl.xml", output) &&
+		copy_file (source, target, "scrollkeeper_extended_cl.xml", output);
+	g_free (source);
+	g_free (target);
+	return copied;
+}
+
+gboolean
+sk_database_add_language (const char *database_dir, const char *language, SkOutput output)
+{
+	return copy_template (database_dir, "C", language, output);
+}
+
 /* Fills an empty database with the category trees of every language. */
 gboolean
 sk_database_create (const char *database_dir, SkOutput output)
@@ -81,16 +103,8 @@ sk_database_create (const char *database_dir, SkOutput output)
 		return FALSE;
 	}
 
-	while (created && (name = g_dir_read_name (dir)) != NULL) {
-		char *source = g_build_filename (sk_template_dir, name, "scrollkeeper_cl.xml", NULL);
-		char *target = g_build_filename (database_dir, name, NULL);
-
-		created = make_directory (target, output) &&
-			copy_file (source, target, "scrollkeeper_cl.xml", output) &&
-			copy_file (source, target, "scrollkeeper_extended_cl.xml", output);
-		g_free (source);
-		g_free (target);
-	}
+	while (created && (name = g_dir_read_name (dir)) != NULL)
+		created = copy_template (database_dir, name, name, output);
 	g_dir_close (dir);
 
 	for (gsize i = 0; created && i < G_N_ELEMENTS (document_dirs); i++) {

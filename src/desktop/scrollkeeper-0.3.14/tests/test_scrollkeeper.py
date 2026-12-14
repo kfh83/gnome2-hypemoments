@@ -114,12 +114,20 @@ class ScrollKeeperTest(unittest.TestCase):
 	def test_unlisted_manuals_are_reported(self):
 		self.omf("category.omf", category="GNOME|Spiele")
 		self.omf("series.omf", series=None)
-		self.omf("language.omf", language="tlh")
+		self.omf("language.omf", language="../de")
 		messages = self.run_program("scrollkeeper-update", "-v").stderr
 		self.assertEqual(self.docs(), [])
 		self.assertRegex(messages, r"category\.omf: unknown category: GNOME\|Spiele")
 		self.assertRegex(messages, r"series\.omf: not listed")
-		self.assertRegex(messages, r"language\.omf: no categories for the language: tlh")
+		self.assertRegex(messages, r"language\.omf: cannot be listed under the language: \.\./de")
+
+	def test_language_without_category_names(self):
+		self.omf("a.omf", title="Eskuliburua", language="eu")
+		self.omf("b.omf", title="Second", language="eu.UTF-8")
+		self.run_program("scrollkeeper-update")
+		path = self.run_program("scrollkeeper-get-content-list", "eu_ES.UTF-8", LC_ALL="", LANGUAGE="eu_ES.UTF-8").stdout.strip()
+		self.assertCountEqual(self.titles(path), ["Eskuliburua", "Second"])
+		self.assertIn("Games", [title.text for title in ElementTree.parse(path).iter("title")])
 
 	def test_invalid_omf_file(self):
 		path = self.omf()

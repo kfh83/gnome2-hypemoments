@@ -74,6 +74,8 @@ gboolean sk_docs_write (const char *database_dir, GPtrArray *docs);
 SkDocId sk_docs_add (const char *database_dir, const char *omf_name, const char *url, const char *locale);
 
 gboolean sk_database_create (const char *database_dir, SkOutput output);
+/* Adds a language whose category names aren't translated. It gets the English ones. */
+gboolean sk_database_add_language (const char *database_dir, const char *language, SkOutput output);
 gboolean sk_install (const char *omf_name, const char *database_dir, SkOutput output);
 void sk_uninstall (const char *omf_name, const char *database_dir, SkOutput output);
 xmlDocPtr sk_merge_content_lists (const char *database_dir, const char *base_locale, const char *basename);
