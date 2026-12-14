@@ -1,0 +1,1100 @@
+# Thai translation for yelp.
+# Copyright (C) 2003 Free Software Foundation, Inc.
+# This file is distributed under the same license as the yelp package.
+# Paisa Seeluangsawat <paisa@users.sf.net>, 2003, 2004.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: yelp\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-01-13 18:12-0600\n"
+"PO-Revision-Date: 2004-03-10 00:18-0600\n"
+"Last-Translator: Paisa Seeluangsawat <paisa@users.sf.net>\n"
+"Language-Team: Thai <L10n@opentle.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data/man.xml.in.h:1 data/toc.xml.in.h:4
+msgid "Applications"
+msgstr "โปรแกรมใช้งาน"
+
+#: data/man.xml.in.h:2
+msgid "Configuration Files"
+msgstr "แฟ้มปรับแต่งค่า"
+
+#: data/man.xml.in.h:3
+msgid "Development"
+msgstr "เขียนโปรแกรม"
+
+#: data/man.xml.in.h:4
+msgid "FORTRAN Functions"
+msgstr ""
+
+#: data/man.xml.in.h:5 data/toc.xml.in.h:7
+msgid "Games"
+msgstr "เกม"
+
+#: data/man.xml.in.h:6
+msgid "Hardware Devices"
+msgstr "ชิ้นส่วนอุปกรณ์"
+
+#: data/man.xml.in.h:7
+msgid "Kernel Routines"
+msgstr "Kernel Routines"
+
+#: data/man.xml.in.h:8
+msgid "Library Functions"
+msgstr "Library Functions"
+
+# This is Manual as in "man page"...shouldn't be translated
+#: data/man.xml.in.h:9 src/yelp-toc-pager.c:785
+#, fuzzy
+msgid "Man Pages"
+msgstr "Manual Pages"
+
+#: data/man.xml.in.h:10
+#, fuzzy
+msgid "OpenSSL Applications"
+msgstr "โปรแกรมใน X"
+
+#: data/man.xml.in.h:11
+#, fuzzy
+msgid "OpenSSL Configuration"
+msgstr "แฟ้มปรับแต่งค่า"
+
+#: data/man.xml.in.h:12
+#, fuzzy
+msgid "OpenSSL Overviews"
+msgstr "ภาพรวม"
+
+#: data/man.xml.in.h:13
+msgid "Overviews"
+msgstr "ภาพรวม"
+
+#: data/man.xml.in.h:14
+#, fuzzy
+msgid "Perl Functions"
+msgstr "Library Functions"
+
+#: data/man.xml.in.h:15
+#, fuzzy
+msgid "Qt Functions"
+msgstr "Library Functions"
+
+#: data/man.xml.in.h:16
+msgid "System Administration"
+msgstr "การดูแลระบบ"
+
+#: data/man.xml.in.h:17
+msgid "System Calls"
+msgstr "System Calls"
+
+#: data/man.xml.in.h:18
+#, fuzzy
+msgid "Termcap Applications"
+msgstr "โปรแกรมใน X"
+
+#: data/man.xml.in.h:19
+#, fuzzy
+msgid "X11 Applications"
+msgstr "โปรแกรมใน X"
+
+#: data/man.xml.in.h:20
+#, fuzzy
+msgid "X11 Configuration"
+msgstr "แฟ้มปรับแต่งค่า"
+
+#: data/man.xml.in.h:21
+msgid "X11 Devices"
+msgstr ""
+
+#: data/man.xml.in.h:22
+#, fuzzy
+msgid "X11 Functions"
+msgstr "Library Functions"
+
+#: data/man.xml.in.h:23
+#, fuzzy
+msgid "X11 Games"
+msgstr "เกม"
+
+#: data/man.xml.in.h:24
+#, fuzzy
+msgid "X11 Overviews"
+msgstr "ภาพรวม"
+
+#: data/toc.xml.in.h:1
+msgid "Accessibility"
+msgstr ""
+
+#: data/toc.xml.in.h:2
+msgid "Accessories"
+msgstr ""
+
+#: data/toc.xml.in.h:3
+msgid "Applets"
+msgstr "แอพเพล็ต"
+
+#: data/toc.xml.in.h:5
+msgid "Desktop"
+msgstr "พื้นโต๊ะ"
+
+#: data/toc.xml.in.h:6
+msgid "Education Applications"
+msgstr "โปรแกรมช่วยเรียนรู้"
+
+#: data/toc.xml.in.h:8
+msgid "Graphics"
+msgstr ""
+
+#: data/toc.xml.in.h:9 src/yelp-bookmarks.c:326
+#, fuzzy
+msgid "Help Topics"
+msgstr "ตัวอ่านวิธีใช้"
+
+#: data/toc.xml.in.h:10
+#, fuzzy
+msgid "Internet"
+msgstr "สารบัญ"
+
+#: data/toc.xml.in.h:11
+msgid "KDE"
+msgstr "KDE"
+
+#: data/toc.xml.in.h:12
+msgid "Office"
+msgstr ""
+
+#: data/toc.xml.in.h:13
+msgid "Other"
+msgstr ""
+
+# There should be a better translation.
+#: data/toc.xml.in.h:14
+#, fuzzy
+msgid "Other Documentation"
+msgstr "ประกาศวันเผยแพร่"
+
+#: data/toc.xml.in.h:15
+msgid "Programming"
+msgstr ""
+
+#: data/toc.xml.in.h:16
+#, fuzzy
+msgid "Scientific"
+msgstr "โปรแกรมวิทยาศาสตร์"
+
+#: data/toc.xml.in.h:17
+msgid "Sound &amp; Video"
+msgstr ""
+
+#: data/toc.xml.in.h:18
+#, fuzzy
+msgid "System Tools"
+msgstr "System Calls"
+
+#: data/toc.xml.in.h:19
+msgid "X Applications"
+msgstr "โปรแกรมใน X"
+
+#: data/ui/yelp.glade.h:1
+msgid "<b>Accessibility</b>"
+msgstr ""
+
+#: data/ui/yelp.glade.h:2
+msgid "<b>Fonts</b>"
+msgstr ""
+
+#: data/ui/yelp.glade.h:3
+#, fuzzy
+msgid "<b>_Bookmarks:</b>"
+msgstr "หนังสือ"
+
+#: data/ui/yelp.glade.h:4
+msgid "<b>_Title:</b>"
+msgstr ""
+
+#: data/ui/yelp.glade.h:5
+msgid "Add Bookmark"
+msgstr ""
+
+#: data/ui/yelp.glade.h:6
+#, fuzzy
+msgid "Bookmarks"
+msgstr "หนังสือ"
+
+#: data/ui/yelp.glade.h:7
+msgid "C_ase sensitive"
+msgstr "ต_รงตัวอักษรใหญ่เล็ก"
+
+#: data/ui/yelp.glade.h:8
+msgid "Find"
+msgstr "หา"
+
+#: data/ui/yelp.glade.h:9
+#, fuzzy
+msgid "Open Location"
+msgstr "อุทิศแด่"
+
+#: data/ui/yelp.glade.h:10
+#, fuzzy
+msgid "Preferences"
+msgstr "อ้างอิง"
+
+#: data/ui/yelp.glade.h:11
+msgid "Re_name"
+msgstr ""
+
+#: data/ui/yelp.glade.h:12
+msgid "_Browse with caret"
+msgstr ""
+
+#: data/ui/yelp.glade.h:13
+msgid "_Find: "
+msgstr "_หา: "
+
+#: data/ui/yelp.glade.h:14
+msgid "_Fixed width:"
+msgstr ""
+
+#: data/ui/yelp.glade.h:15
+#, fuzzy
+msgid "_Location:"
+msgstr "อุทิศแด่"
+
+#: data/ui/yelp.glade.h:16
+msgid "_Next"
+msgstr "ถั_ดไป"
+
+#: data/ui/yelp.glade.h:17
+msgid "_Previous"
+msgstr "อัน_ก่อน"
+
+#: data/ui/yelp.glade.h:18
+msgid "_Use system fonts"
+msgstr ""
+
+#: data/ui/yelp.glade.h:19
+msgid "_Variable width:"
+msgstr ""
+
+#: data/ui/yelp.glade.h:20
+msgid "_Wrap around"
+msgstr "ห_มดแล้วเริ่มใหม่"
+
+#: data/yelp.schemas.in.h:1
+msgid "Font for fixed text"
+msgstr ""
+
+#: data/yelp.schemas.in.h:2
+msgid "Font for text"
+msgstr ""
+
+#: data/yelp.schemas.in.h:3
+msgid "Font for text with fixed width."
+msgstr ""
+
+#: data/yelp.schemas.in.h:4
+msgid "Font for text with variable width."
+msgstr ""
+
+#: data/yelp.schemas.in.h:5
+msgid "Use a keyboard-controllable caret when viewing pages."
+msgstr ""
+
+#: data/yelp.schemas.in.h:6
+msgid "Use caret"
+msgstr ""
+
+#: data/yelp.schemas.in.h:7
+msgid "Use system fonts"
+msgstr ""
+
+#: data/yelp.schemas.in.h:8
+msgid "Use the default fonts set for the system."
+msgstr ""
+
+#: src/GNOME_Yelp.server.in.h:1 src/yelp-window.c:2169
+msgid "Yelp"
+msgstr "Yelp"
+
+#: src/GNOME_Yelp.server.in.h:2
+msgid "Yelp Factory"
+msgstr "โรงงาน Yelp"
+
+#: src/yelp-bookmarks.c:241 src/yelp-bookmarks.c:313
+#, c-format
+msgid "A bookmark titled <b>%s</b> already exists for this page."
+msgstr ""
+
+# There should be a better translation.
+#: src/yelp-bookmarks.c:341
+#, fuzzy
+msgid "Document Sections"
+msgstr "ประกาศวันเผยแพร่"
+
+#: src/yelp-db-pager.c:238
+#, c-format
+msgid ""
+"The file ‘%s’ could not be parsed. Either the file does not exist, or it is "
+"not well-formed XML."
+msgstr ""
+
+#: src/yelp-db-pager.c:486
+msgid "Unknown"
+msgstr "ไม่รู้จัก"
+
+#: src/yelp-error.c:42 src/yelp-error.c:58
+msgid "An unknown error occured"
+msgstr ""
+
+#: src/yelp-error.c:46
+#, fuzzy
+msgid "Could not load document"
+msgstr "เอกสารเพิ่มเติม"
+
+#: src/yelp-error.c:48
+#, fuzzy
+msgid "Could not load section"
+msgstr "เปิดหน้าต่างใหม่ไม่สำเร็จ"
+
+#: src/yelp-error.c:50
+#, fuzzy
+msgid "Could not read the table of contents"
+msgstr "ไม่สามารถอ่านแฟ้ม OMF: '%s'"
+
+#: src/yelp-error.c:52
+msgid "Unsupported Format"
+msgstr ""
+
+#: src/yelp-error.c:54
+msgid "Could not read document"
+msgstr ""
+
+#: src/yelp-error.c:56
+msgid "Could not process document"
+msgstr ""
+
+#: src/yelp-error.c:66
+msgid "No information is available about the error."
+msgstr ""
+
+#: src/yelp-io-channel.c:98
+#, c-format
+msgid ""
+"The file ‘%s’ could not be read and decoded. The file may be compressed in "
+"an unsupported format."
+msgstr ""
+
+#: src/yelp-main.c:95
+msgid "Define which cache directory to use"
+msgstr "ตั้งโฟลเดอร์สำหรับเก็บข้อมูลชั่วคราว"
+
+#: src/yelp-main.c:129
+#, c-format
+msgid "Could not activate Yelp: '%s'"
+msgstr "เรียกใช้ Yelp ไม่สำเร็จ: '%s'"
+
+#: src/yelp-main.c:148
+msgid "Could not open new window."
+msgstr "เปิดหน้าต่างใหม่ไม่สำเร็จ"
+
+#: src/yelp-main.c:326 yelp.desktop.in.in.h:2
+msgid "Help"
+msgstr "วิธีใช้"
+
+#: src/yelp-man-pager.c:164
+#, c-format
+msgid ""
+"The file ‘%s’ could not be parsed.  Either the file does not exist, or it is "
+"formatted incorrectly."
+msgstr ""
+
+# There should be a better translation.
+#: src/yelp-pager.c:120
+#, fuzzy
+msgid "Document Information"
+msgstr "ประกาศวันเผยแพร่"
+
+#: src/yelp-pager.c:121
+msgid "The YelpDocInfo struct of the document"
+msgstr ""
+
+#. TRANSLATORS:
+#. This is an image of the opening quote character used to watermark
+#. blockquote elements.  Different languages use different opening
+#. quote characters, so the icon name is translatable.  The name of
+#. the icon should be "yelp-watermark-blockquote-XXXX", where XXXX
+#. is the Unicode code point of the opening quote character.   For
+#. example, some languages use the double angle quotation mark, so
+#. those would use "yelp-watermark-blockquote-00AB".  However, the
+#. image is not automagically created.  Do not translate this to a
+#. value if there isn't a corresponding icon in yelp/data/icons.
+#. If you need an image created, contact the maintainers.
+#.
+#. Phew, now some notes on which character to use.  Languages that
+#. use guillemets (angle quotations) should use either 00AB or AABB,
+#. depending on whether the opening quotation is the left guillemet
+#. or the right guillemet.  Languages that use inverted comma style
+#. quotations should use 201C, 201D, or 201E.  Note that single
+#. quotation marks don't make very nice watermarks.  So if you use
+#. single quotes as your primary (outer) quotation marks, you should
+#. just use the corresponding double quote watermark.
+#.
+#: src/yelp-settings.c:151
+msgid "yelp-watermark-blockquote-201C"
+msgstr ""
+
+#: src/yelp-toc-pager.c:268
+msgid "YelpTocPager: Pause count is negative."
+msgstr "YelpTocPager: จำนวนหน้าเป็นลบ"
+
+#: src/yelp-toc-pager.c:491
+#, c-format
+msgid "Could not load the OMF file '%s'."
+msgstr "ไม่สามารถอ่านแฟ้ม OMF: '%s'"
+
+#: src/yelp-toc-pager.c:680
+#, c-format
+msgid "Read man page for %s"
+msgstr ""
+
+#: src/yelp-toc-pager.c:765
+#, c-format
+msgid ""
+"The table of contents could not be loaded. The file ‘%s’ is either missing "
+"or is not well-formed XML."
+msgstr ""
+
+#: src/yelp-toc-pager.c:873
+#, c-format
+msgid ""
+"The table of contents could not be processed. The file ‘%s’ is either "
+"missing or is not a valid XSLT stylesheet."
+msgstr ""
+
+#: src/yelp-toc-pager.c:1024 src/yelp-xslt-pager.c:365
+msgid "No href attribute found on yelp:document"
+msgstr ""
+
+#: src/yelp-toc-pager.c:1038 src/yelp-xslt-pager.c:381
+msgid "Out of memory"
+msgstr "หน่วยความจำหมด"
+
+#: src/yelp-toc-pager.c:1079
+msgid "Help Contents"
+msgstr "สารบัญวิธีใช้"
+
+#: src/yelp-window.c:302
+#, fuzzy
+msgid "_File"
+msgstr "/แ_ฟ้ม"
+
+#: src/yelp-window.c:303
+#, fuzzy
+msgid "_Edit"
+msgstr "/แ_ก้ไข"
+
+#: src/yelp-window.c:304
+#, fuzzy
+msgid "_Go"
+msgstr "/ไ_ป"
+
+#: src/yelp-window.c:305
+msgid "_Bookmarks"
+msgstr ""
+
+#: src/yelp-window.c:306
+#, fuzzy
+msgid "_Help"
+msgstr "/_วิธีใช้"
+
+#: src/yelp-window.c:309
+#, fuzzy
+msgid "_New Window"
+msgstr "/แฟ้ม/หน้าต่างใ_หม่"
+
+#: src/yelp-window.c:314
+#, fuzzy
+msgid "About This Document"
+msgstr "เกี่ยวกับชุดนี้"
+
+#: src/yelp-window.c:319
+msgid "Open _Location"
+msgstr ""
+
+#: src/yelp-window.c:324
+#, fuzzy
+msgid "_Close Window"
+msgstr "/แฟ้ม/ปิ_ดหน้าต่าง"
+
+#: src/yelp-window.c:330
+msgid "_Copy"
+msgstr ""
+
+#: src/yelp-window.c:336
+msgid "_Select All"
+msgstr ""
+
+#: src/yelp-window.c:341
+#, fuzzy
+msgid "_Find..."
+msgstr "/แก้ไข/_หา"
+
+#: src/yelp-window.c:346
+#, fuzzy
+msgid "_Preferences"
+msgstr "อ้างอิง"
+
+#: src/yelp-window.c:351
+msgid "_Reload"
+msgstr ""
+
+#: src/yelp-window.c:357
+#, fuzzy
+msgid "_Back"
+msgstr "ถอย"
+
+#: src/yelp-window.c:359
+msgid "Show previous page in history"
+msgstr "ไปหน้าก่อนหน้านี้ในประวัติการใช้"
+
+#: src/yelp-window.c:362
+#, fuzzy
+msgid "_Forward"
+msgstr "เดินหน้า"
+
+#: src/yelp-window.c:364
+msgid "Show next page in history"
+msgstr "ไปหน้าถัดไปในประวัติการใช้"
+
+#: src/yelp-window.c:367
+msgid "_Help Topics"
+msgstr ""
+
+#: src/yelp-window.c:369
+msgid "Go to the listing of help topics"
+msgstr ""
+
+#: src/yelp-window.c:372
+#, fuzzy
+msgid "_Previous Section"
+msgstr "/ไป/หน้า_ก่อน"
+
+#: src/yelp-window.c:377
+#, fuzzy
+msgid "_Next Section"
+msgstr "ส่วน"
+
+#: src/yelp-window.c:382
+#, fuzzy
+msgid "_Contents"
+msgstr "สารบัญ"
+
+#: src/yelp-window.c:388
+msgid "_Add Bookmark"
+msgstr ""
+
+#: src/yelp-window.c:393
+msgid "_Edit Bookmarks..."
+msgstr ""
+
+#: src/yelp-window.c:399
+msgid "_Open Link"
+msgstr ""
+
+#: src/yelp-window.c:404
+msgid "Open Link in _New Window"
+msgstr ""
+
+#: src/yelp-window.c:409
+msgid "_Copy Link Address"
+msgstr ""
+
+#: src/yelp-window.c:415
+#, fuzzy
+msgid "_About"
+msgstr "/วิธีใช้/เ_กี่ยวกับ"
+
+#: src/yelp-window.c:466
+msgid "Help Browser"
+msgstr "ตัวอ่านวิธีใช้"
+
+#: src/yelp-window.c:697 src/yelp-window.c:830
+msgid "The Uniform Resource Identifier for the file is invalid."
+msgstr ""
+
+#: src/yelp-window.c:709 src/yelp-window.c:825
+#, c-format
+msgid ""
+"The Uniform Resource Identifier ‘%s’ is invalid or does not point to an "
+"actual file."
+msgstr ""
+
+#: src/yelp-window.c:786 src/yelp-window.c:1140
+msgid "Man pages are not supported in this version."
+msgstr ""
+
+#: src/yelp-window.c:796 src/yelp-window.c:1131
+msgid "GNU info pages are not supported in this version"
+msgstr ""
+
+#: src/yelp-window.c:806
+msgid ""
+"SGML documents are no longer supported. Please ask the author of the "
+"document to convert to XML."
+msgstr ""
+
+#: src/yelp-window.c:1024
+#, fuzzy
+msgid "Find:"
+msgstr "หา"
+
+#: src/yelp-window.c:1040
+#, fuzzy
+msgid "Find _Next"
+msgstr "หาข้อความ..."
+
+#: src/yelp-window.c:1052
+#, fuzzy
+msgid "Find _Previous"
+msgstr "อัน_ก่อน"
+
+#: src/yelp-window.c:1157
+#, c-format
+msgid ""
+"A transformation context could not be created for the file ‘%s’. The format "
+"may not be supported."
+msgstr ""
+
+#: src/yelp-window.c:1187 src/yelp-window.c:1601 src/yelp-window.c:1668
+#, c-format
+msgid ""
+"The section ‘%s’ does not exist in this document. If you were directed to "
+"this section from a Help button in an application, please report this to the "
+"maintainers of that application."
+msgstr ""
+
+#: src/yelp-window.c:1302
+#, c-format
+msgid ""
+"The file ‘%s’ could not be read.  This file might be missing, or you might "
+"not have permissions to read it."
+msgstr ""
+
+#: src/yelp-window.c:1336
+msgid "Loading..."
+msgstr "กำลังเรียก..."
+
+#. Note to translators: put here your name (and address) so it
+#. * will shop up in the "about" box
+#: src/yelp-window.c:2166
+#, fuzzy
+msgid "translator-credits"
+msgstr ""
+"ไพศาข์ สีเหลือกสวัสดิ์\n"
+"\n"
+"ถ้ามีเวลาโปรดมาช่วยกันแปล ;-)\n"
+"http://gnome-th.sf.net"
+
+#: src/yelp-window.c:2171
+msgid "A documentation browser and viewer for the Gnome Desktop."
+msgstr ""
+
+#: src/yelp-xslt-pager.c:194
+#, c-format
+msgid ""
+"The file ‘%s’ could not be parsed. Either the file does not exist, or it is "
+"improperly formatted."
+msgstr ""
+
+#: src/yelp-xslt-pager.c:215
+#, c-format
+msgid ""
+"The document ‘%s’ could not be processed. The file ‘%s’ is either missing, "
+"or it is not a valid XSLT stylesheet."
+msgstr ""
+
+#: src/yelp-xslt-pager.c:228
+#, c-format
+msgid ""
+"The document ‘%s’could not be processed. The file ‘%s’ is either missing or "
+"is not a valid XSLT stylesheet."
+msgstr ""
+
+#: yelp.desktop.in.in.h:1
+msgid "Get help with GNOME"
+msgstr "วิธีการใช้ GNOME"
+
+# This is not help's home, not user's home (~)
+#, fuzzy
+#~ msgid "_Home"
+#~ msgstr "หน้าเริ่มต้น"
+
+#~ msgid "Go to home view"
+#~ msgstr "ไปที่หน้าเริ่มต้น"
+
+#, fuzzy
+#~ msgid "Fin_d"
+#~ msgstr "หา"
+
+#~ msgid "Development Environments"
+#~ msgstr "สภาพแวดล้อมการเขียนโปรแกรม"
+
+#~ msgid "Development Tools"
+#~ msgstr "เครื่องมือเขียนโปรแกรม"
+
+#~ msgid "Editors"
+#~ msgstr "ตัวแก้ไข"
+
+#~ msgid "Games and Entertainment"
+#~ msgstr "เกมและพักผ่อน"
+
+#~ msgid "General"
+#~ msgstr "ทั่วไป"
+
+#~ msgid "Internet Applications"
+#~ msgstr "โปรแกรมอินเทอร์เน็ต"
+
+#~ msgid "Kernels"
+#~ msgstr "เคอร์เนล"
+
+#~ msgid "Multimedia Applications"
+#~ msgstr "โปรแกรมสื่อผสม"
+
+#~ msgid "Office and Productivity Applications"
+#~ msgstr "โปรแกรมสำนักงาน"
+
+#~ msgid "Securities"
+#~ msgstr "ระบบความปลอดภัย"
+
+#~ msgid "System"
+#~ msgstr "ระบบ"
+
+#~ msgid "Utilities"
+#~ msgstr "อรรถประโยชน์"
+
+#~ msgid "*"
+#~ msgstr "*"
+
+# Note from Paisa:
+# This lists author, publisher, legal notice, revision history.
+# It's not หน้าปก, ปกใน, หัวเรื่อง.  So I just make it up.
+#~ msgid "Titlepage"
+#~ msgstr "เกี่ยวกับเอกสารนี้"
+
+#~ msgid "The selected document could not be opened"
+#~ msgstr "เปิดเอกสารที่เลือกไม่สำเร็จ"
+
+#~ msgid "The selected page could not be found in this document."
+#~ msgstr "ไม่พบหน้าที่เลือกในเอกสารนี้"
+
+#~ msgid "The table of contents could not be read."
+#~ msgstr "อ่านสารบัญไม่สำเร็จ"
+
+#~ msgid "DocBook SGML documents are no longer supported."
+#~ msgstr "เอกสารชนิด DocBook SGML ไม่ได้รับการรองรับแล้ว"
+
+#~ msgid "The selected file could not be read."
+#~ msgstr "เปิดเอกสารที่เลือกไม่สำเร็จ"
+
+#, fuzzy
+#~ msgid "The file could not be processed."
+#~ msgstr "เปิดเอกสารที่เลือกไม่สำเร็จ"
+
+#~ msgid "X11"
+#~ msgstr "X11"
+
+#~ msgid "OpenSSL"
+#~ msgstr "OpenSSL"
+
+#~ msgid "Termcap"
+#~ msgstr "Termcap"
+
+#~ msgid "Perl"
+#~ msgstr "Perl"
+
+#~ msgid "Qt"
+#~ msgstr "Qt"
+
+#~ msgid "TIFF"
+#~ msgstr "TIFF"
+
+#~ msgid "PThreads"
+#~ msgstr "PThreads"
+
+#~ msgid "Categories"
+#~ msgstr "ประเภท"
+
+#~ msgid "Documents"
+#~ msgstr "เอกสาร"
+
+#, fuzzy
+#~ msgid "_Next Page"
+#~ msgstr "/ไป/หน้าถั_ดไป"
+
+#~ msgid "&#8216;"
+#~ msgstr "&#8216;"
+
+#~ msgid "&#8217;"
+#~ msgstr "&#8217;"
+
+#~ msgid "&#8220;"
+#~ msgstr "&#8220;"
+
+#~ msgid "&#8221;"
+#~ msgstr "&#8221;"
+
+#~ msgid "About This Article"
+#~ msgstr "เกี่ยวกับเอกสารนี้"
+
+#~ msgid "About This Bibliography"
+#~ msgstr "เกี่ยวกับบรรณานุกรมนี้"
+
+#~ msgid "About This Book"
+#~ msgstr "เกี่ยวกับหนังสือนี้"
+
+#~ msgid "About This Chapter"
+#~ msgstr "เกี่ยวกับบทนี้"
+
+#~ msgid "About This Entry"
+#~ msgstr "เกี่ยวกับรายการบันทึกนี้"
+
+#~ msgid "About This Glossary"
+#~ msgstr "เกี่ยวกับอภิธานศัพท์นี้"
+
+#~ msgid "About This Index"
+#~ msgstr "เกี่ยวกับดัชนีนี้"
+
+#~ msgid "About This Part"
+#~ msgstr "เกี่ยวกับส่วนนี้"
+
+#~ msgid "About This Preface"
+#~ msgstr "เกี่ยวกับคำนำนี้"
+
+#~ msgid "About This Reference"
+#~ msgstr "เกี่ยวกับส่วนอ้างอิงนี้"
+
+#~ msgid "About This Section"
+#~ msgstr "เกี่ยวกับส่วนนี้"
+
+#~ msgid "Affiliation"
+#~ msgstr "ผูกพันกับ"
+
+#~ msgid "Appendix"
+#~ msgstr "ภาคผนวก"
+
+#~ msgid "Article"
+#~ msgstr "เอกสาร"
+
+# ผู้รับฟัง might sound out of context
+#~ msgid "Audience"
+#~ msgstr "ผู้อ่าน"
+
+#~ msgid "Author"
+#~ msgstr "ผู้เขียน"
+
+#~ msgid "Authors"
+#~ msgstr "ผู้เขียน"
+
+#~ msgid "Bibliography"
+#~ msgstr "บรรณานุกรม"
+
+#~ msgid "Caution"
+#~ msgstr "คำเตือน"
+
+#~ msgid "Chapter"
+#~ msgstr "บท"
+
+#~ msgid "Collaborator"
+#~ msgstr "ผู้ร่วมมือ"
+
+#~ msgid "Collaborators"
+#~ msgstr "ผู้ร่วมมือ"
+
+#~ msgid "Colophon"
+#~ msgstr "ข้อมูลการผลิต"
+
+#~ msgid "Copyright"
+#~ msgstr "ลิขสิทธิ์"
+
+#~ msgid "Copyrights"
+#~ msgstr "ลิขสิทธิ์"
+
+#~ msgid "Date"
+#~ msgstr "วันที่"
+
+#~ msgid "Dedication"
+#~ msgstr "อุทิศแด่"
+
+#~ msgid "Editor"
+#~ msgstr "บรรณาธิการ"
+
+#~ msgid "Email"
+#~ msgstr "อีเมล"
+
+#~ msgid "Example"
+#~ msgstr "ตัวอย่าง"
+
+#~ msgid "Figure"
+#~ msgstr "รูป"
+
+#~ msgid "Glossary"
+#~ msgstr "อภิธาน"
+
+#~ msgid "Important"
+#~ msgstr "สำคัญ"
+
+#~ msgid "Index"
+#~ msgstr "ดัชนี"
+
+#~ msgid "Legal Notice"
+#~ msgstr "ประกาศด้านกฏหมาย"
+
+#~ msgid "Level"
+#~ msgstr "ระดับ"
+
+#~ msgid "Message Level"
+#~ msgstr "ระดับข้อความ"
+
+#~ msgid "Message Origin"
+#~ msgstr "ที่มาของข้อความ"
+
+#~ msgid "Note"
+#~ msgstr "หมายเหตุ"
+
+#~ msgid "Origin"
+#~ msgstr "ที่มา"
+
+#~ msgid "Other Contributor"
+#~ msgstr "ผู้ให้ความช่วยเหลือ"
+
+#~ msgid "Other Contributors"
+#~ msgstr "ผู้ให้ความช่วยเหลือ"
+
+#~ msgid "Part"
+#~ msgstr "ส่วน"
+
+#~ msgid "Preface"
+#~ msgstr "คำนำ"
+
+#~ msgid "Publisher"
+#~ msgstr "สำนักพิมพ์"
+
+#~ msgid "Publishers"
+#~ msgstr "สำนักพิมพ์"
+
+#~ msgid "Reference"
+#~ msgstr "อ้างอิง"
+
+#~ msgid "Reference Entry"
+#~ msgstr "เอกสารอ้างอิง"
+
+#~ msgid "Reference Section"
+#~ msgstr "ส่วนอ้างอิง"
+
+# There should be a better translation.
+#~ msgid "Release Information"
+#~ msgstr "ประกาศวันเผยแพร่"
+
+#~ msgid "Revision History"
+#~ msgstr "ประวัติการแก้ไข"
+
+#~ msgid "Set Index"
+#~ msgstr "ดัชนีของชุด"
+
+#~ msgid "Table"
+#~ msgstr "ตาราง"
+
+#~ msgid "Table of Contents"
+#~ msgstr "สารบัญ"
+
+# Is this too long?
+#~ msgid "Tip"
+#~ msgstr "คำแนะนำ"
+
+#~ msgid "Title"
+#~ msgstr "ชื่อเอกสาร"
+
+#~ msgid "Warning"
+#~ msgstr "คำเตือน"
+
+#~ msgid "Document URI"
+#~ msgstr "URI ของเอกสาร"
+
+#~ msgid "The URI of the document to be processed"
+#~ msgstr "URI ของเอกสารที่จะอ่าน"
+
+#~ msgid "/Edit/Find Ne_xt"
+#~ msgstr "/แก้ไข/หา_อีก"
+
+#~ msgid "/Edit/Find Pre_vious"
+#~ msgstr "/แก้ไข/หาอัน_ก่อน"
+
+#~ msgid "/Go/_Back"
+#~ msgstr "/ไป/ถ_อย"
+
+#~ msgid "/Go/_Forward"
+#~ msgstr "/ไป/เดินห_น้า"
+
+#~ msgid "/Go/_Home"
+#~ msgstr "/ไป/_บ้าน"
+
+#~ msgid "/Go/"
+#~ msgstr "/ไ_ป/"
+
+#~ msgid "/Go/_Contents"
+#~ msgstr "/ไป/_สารบัญ"
+
+#~ msgid "A Help Browser for GNOME"
+#~ msgstr "ตัวแสดงวิธีใช้ของ GNOME"
+
+#~ msgid "The document '%s' does not exist"
+#~ msgstr "เอกสาร '%s' ไม่มีอยู่"
+
+#~ msgid "<b>Find text in the document:</b>"
+#~ msgstr "<b>หาข้อความในเอกสาร:</b>"
+
+#~ msgid "Automatically _wrap around"
+#~ msgstr "เริ่มต้นใหม่เมื่อสุดเอกสาร (_W)"
+
+#~ msgid "Match _entire word"
+#~ msgstr "ตรงกับทั้งคำ (_E)"
+
+#~ msgid "_Match upper/lower case"
+#~ msgstr "ตรงอักษรตัวใหญ่เล็ก (_M)"
+
+#~ msgid "_Search for:"
+#~ msgstr "ค้นหา (_S):"
+
+#~ msgid "GNOME - Desktop"
+#~ msgstr "GNOME - Desktop"
+
+# Info as in "Emacs info page"
+#~ msgid "Info Pages"
+#~ msgstr "Info Pages"
+
+#~ msgid "Manual pages"
+#~ msgstr "Manual pages"
+
+#~ msgid "GNOME is"
+#~ msgstr "GNOME คือ"
+
+#~ msgid "Free Software"
+#~ msgstr "Free Software"
+
+#~ msgid "(C)"
+#~ msgstr "(C)"
+
+#~ msgid "Loading&nbsp;&nbsp;&nbsp;"
+#~ msgstr "กำลังอ่าน&nbsp;&nbsp;&nbsp;"
+
+#~ msgid "Loading.&nbsp;&nbsp;"
+#~ msgstr "กำลังอ่าน.&nbsp;&nbsp;"
+
+#~ msgid "Loading..&nbsp;"
+#~ msgstr "กำลังอ่าน..&nbsp;"
+
+#~ msgid "Search in the index"
+#~ msgstr "หาในดัชนี"

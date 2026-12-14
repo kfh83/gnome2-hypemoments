@@ -1,0 +1,486 @@
+# Irish translation of gpdf
+# Copyright (C) 2003 Free Software Foundation, Inc.
+# Paul Duffy <dubhthach@zion.nuigalway.ie>, 2003
+# David O'Callaghan <david.ocallaghan@cs.tcd.ie>, 2003
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: gpdf head\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2003-11-01 19:14+0000\n"
+"PO-Revision-Date:  2003-10-28 21:28+0000\n"
+"Last-Translator: David O'Callaghan <david.ocallaghan@cs.tcd.ie>\n"
+"Language-Team: Irish\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: gpdf.desktop.in.h:1
+msgid "PDF file viewer"
+msgstr "Amharcóir comhad PDF"
+
+#: gpdf.desktop.in.h:2
+msgid "Tool for viewing PDF files"
+msgstr "Uirlis le haighaidh feicaint ar comhad PDF"
+
+#: shell/eel-vfs-extensions.c:691
+msgid " (invalid Unicode)"
+msgstr " (unicód mícheart)"
+
+#: shell/gpdf-recent-view-toolitem.c:191
+msgid "Open a recently used file"
+msgstr "D'oscail Comhad a bhí tú ag úsáid le deireanas"
+
+#: shell/gpdf-window-ui.xml.h:1
+msgid "About this application"
+msgstr "Faoi an chlár seo"
+
+#: shell/gpdf-window-ui.xml.h:2
+msgid "Close window"
+msgstr "Dún an fhuinneog"
+
+#: shell/gpdf-window-ui.xml.h:3
+msgid "Online manual for this application"
+msgstr "Lámhleabhar ar Líon le haighaidh an clár seo"
+
+#: shell/gpdf-window-ui.xml.h:4
+msgid "Open"
+msgstr "Oscail"
+
+#: shell/gpdf-window-ui.xml.h:5
+msgid "Open a file"
+msgstr "D'oscail Comhad"
+
+#: shell/gpdf-window-ui.xml.h:6
+msgid "Quit the program"
+msgstr "Ealu ó an clár"
+
+#: shell/gpdf-window-ui.xml.h:7
+msgid "_About"
+msgstr "_Faoi"
+
+#: shell/gpdf-window-ui.xml.h:8
+msgid "_Close"
+msgstr "_Dún"
+
+#: shell/gpdf-window-ui.xml.h:9
+msgid "_Contents"
+msgstr "_Ábhar"
+
+#: shell/gpdf-window-ui.xml.h:10 xpdf/gpdf-control-ui.xml.h:31
+msgid "_File"
+msgstr "_Comhad"
+
+#: shell/gpdf-window-ui.xml.h:11
+msgid "_Help"
+msgstr "_Cabhair"
+
+#: shell/gpdf-window-ui.xml.h:12
+msgid "_Open..."
+msgstr "_Oscail..."
+
+#: shell/gpdf-window-ui.xml.h:13
+msgid "_Quit"
+msgstr "_Ealu"
+
+#: shell/gpdf.c:141
+msgid "Could not initialize Bonobo!\n"
+msgstr "Theip ag thosaigh Bonobo!\n"
+
+#: shell/gpdf.c:264 shell/gpdf.c:267 xpdf/GNOME_PDF.server.in.in.h:4
+#: xpdf/gpdf-control.cc:1060 xpdf/gpdf-control.cc:1103
+#: xpdf/gpdf-control.cc:1122 xpdf/gpdf-control.cc:1386
+msgid "PDF Document"
+msgstr "Dócimead PDF"
+
+#: shell/gpdf.c:434
+msgid "Load file"
+msgstr "Lódail Comhad"
+
+#: shell/gpdf.c:544
+msgid "Derek B. Noonburg, Xpdf author."
+msgstr "Derek B. Noonburg, t'Údar Xpdf."
+
+#: shell/gpdf.c:545
+msgid "Martin Kretzschmar, GNOME port maintainer."
+msgstr ""
+
+#: shell/gpdf.c:546
+msgid "Michael Meeks, GNOME port creator."
+msgstr "Michael Meeks, Bunatóir an iompar-trasna do GNOME"
+
+#. please localize as R&eacute;mi (R\303\251mi)
+#: shell/gpdf.c:548
+msgid "Remi Cohen-Scali."
+msgstr "Remi Cohen-Scali."
+
+#: shell/gpdf.c:549
+msgid "Miguel de Icaza."
+msgstr "Miguel de Icaza."
+
+#: shell/gpdf.c:550
+msgid "Nat Friedman."
+msgstr "Nat Friedman."
+
+#: shell/gpdf.c:551
+msgid "Ravi Pratap."
+msgstr "Ravi Pratap."
+
+#: shell/gpdf.c:556
+msgid "Chee Bin HOH <cbhoh@mimos.my>"
+msgstr "Chee Bin HOH <cbhoh@mimos.my>"
+
+#: shell/gpdf.c:557
+msgid "Breda McColgan <BredaMcColgan@sun.com>"
+msgstr "Breda McColgan <BredaMcColgan@sun.com>"
+
+#: shell/gpdf.c:571
+msgid "translator-credits"
+msgstr "Pól Ó Dubhthaigh <dubhthach@compsoc.nuigalway.ie>"
+
+#: shell/gpdf.c:574
+msgid "Glyph & Cog, LLC and authors"
+msgstr "Glyph & Cog, LLC agus t'údar"
+
+#: shell/gpdf.c:578 shell/gpdf.c:793 xpdf/GNOME_PDF.server.in.in.h:1
+msgid "GNOME PDF Viewer"
+msgstr "Amharcóir PDF le haighaidh GNOME"
+
+#: shell/gpdf.c:581
+msgid "A PDF viewer based on Xpdf"
+msgstr "Amharcóir PDF atá bunáit ar Xpdf"
+
+#: xpdf/GNOME_PDF.server.in.in.h:2
+msgid "GNOME PDF viewer factory"
+msgstr "Monarcha do Amharcóir PDF le haighaidh GNOME"
+
+#: xpdf/GNOME_PDF.server.in.in.h:3
+msgid "Nautilus PDF Property Page"
+msgstr ""
+
+#: xpdf/GNOME_PDF.server.in.in.h:5
+msgid "PDF document viewer factory"
+msgstr "Monarcha le haighaidh Amharcóir PDF"
+
+#: xpdf/gpdf-control-ui.xml.h:1
+msgid "Back"
+msgstr "Ar áis"
+
+#: xpdf/gpdf-control-ui.xml.h:2
+msgid "Best Fit"
+msgstr "an Feisteas is Fearr"
+
+#: xpdf/gpdf-control-ui.xml.h:3
+msgid "Best _Fit"
+msgstr "an _Feisteas is Fearr"
+
+#: xpdf/gpdf-control-ui.xml.h:4
+msgid "Expand to a larger size"
+msgstr "Craobhaigh go meid níos mó"
+
+#: xpdf/gpdf-control-ui.xml.h:5
+msgid "First"
+msgstr "Cead ceann"
+
+#: xpdf/gpdf-control-ui.xml.h:6
+msgid "Fit Width"
+msgstr "Feistigh go dtí an leithead"
+
+#: xpdf/gpdf-control-ui.xml.h:7
+msgid "Fit page _width"
+msgstr "Feistigh go dtí _leithead an leathnach"
+
+#: xpdf/gpdf-control-ui.xml.h:8
+msgid "Fo_rward"
+msgstr "chun Tho_saí"
+
+#: xpdf/gpdf-control-ui.xml.h:9
+msgid "Forward"
+msgstr "chun Thosaí"
+
+#: xpdf/gpdf-control-ui.xml.h:10
+msgid "Go backward in history"
+msgstr "Dul arais sa stair"
+
+#: xpdf/gpdf-control-ui.xml.h:11
+msgid "Go forward in history"
+msgstr "Dul chun thosaigh sa stair"
+
+#: xpdf/gpdf-control-ui.xml.h:12
+msgid "In"
+msgstr "Isteach"
+
+#: xpdf/gpdf-control-ui.xml.h:13
+msgid "Last"
+msgstr "Ceann Deireadh"
+
+#: xpdf/gpdf-control-ui.xml.h:14
+msgid "Next"
+msgstr "Tosaí"
+
+#: xpdf/gpdf-control-ui.xml.h:15
+msgid "Out"
+msgstr "Amach"
+
+#: xpdf/gpdf-control-ui.xml.h:16
+msgid "Previous"
+msgstr "Cionn Roimhe"
+
+#: xpdf/gpdf-control-ui.xml.h:17 xpdf/gpdf-control.cc:381
+msgid "Print"
+msgstr "Priontáil"
+
+#: xpdf/gpdf-control-ui.xml.h:18
+msgid "Print the current file"
+msgstr "Priontáil an comhad seo"
+
+#: xpdf/gpdf-control-ui.xml.h:19
+msgid "Proper_ties"
+msgstr ""
+
+#: xpdf/gpdf-control-ui.xml.h:20
+msgid "Shrink to a smaller size"
+msgstr ""
+
+#: xpdf/gpdf-control-ui.xml.h:21
+msgid "Size to fit the page"
+msgstr ""
+
+#: xpdf/gpdf-control-ui.xml.h:22
+msgid "Size to fit the page width"
+msgstr ""
+
+#: xpdf/gpdf-control-ui.xml.h:23
+msgid "View properties of the displayed document"
+msgstr ""
+
+#: xpdf/gpdf-control-ui.xml.h:24
+msgid "View the first page"
+msgstr "Feach ar an cead leathnach"
+
+#: xpdf/gpdf-control-ui.xml.h:25
+msgid "View the last page"
+msgstr "Feach ar an leathnach deireadh"
+
+#: xpdf/gpdf-control-ui.xml.h:26
+msgid "View the next page"
+msgstr "Feach ar an leathnach chun thosaigh"
+
+#: xpdf/gpdf-control-ui.xml.h:27
+msgid "View the previous page"
+msgstr "Feach ar an leathnach roimhe"
+
+#: xpdf/gpdf-control-ui.xml.h:28
+msgid "Zoom _In"
+msgstr "Súmáil _Istach"
+
+#: xpdf/gpdf-control-ui.xml.h:29
+msgid "Zoom _Out"
+msgstr "Súmáil _Amach"
+
+#: xpdf/gpdf-control-ui.xml.h:30
+msgid "_Back"
+msgstr "ar _Áis"
+
+#: xpdf/gpdf-control-ui.xml.h:32
+msgid "_First Page"
+msgstr "_Cead Leathnach"
+
+#: xpdf/gpdf-control-ui.xml.h:33
+msgid "_Go"
+msgstr "_Go dtí"
+
+#: xpdf/gpdf-control-ui.xml.h:34
+msgid "_Last Page"
+msgstr "Leathnach _Deireadh"
+
+#: xpdf/gpdf-control-ui.xml.h:35
+msgid "_Next Page"
+msgstr "Leathnach chu_n Thosaigh"
+
+#: xpdf/gpdf-control-ui.xml.h:36
+msgid "_Previous Page"
+msgstr "Leathnach _Roimhe"
+
+#: xpdf/gpdf-control-ui.xml.h:37
+msgid "_Print..."
+msgstr "_Priontáil"
+
+#: xpdf/gpdf-control-ui.xml.h:38
+msgid "_View"
+msgstr "_Feach ar"
+
+#: xpdf/gpdf-control.cc:190
+#, c-format
+msgid "Printing: Page %d."
+msgstr "Priontáil: Leathnach %d."
+
+#: xpdf/gpdf-control.cc:312
+msgid "Print preview is not available in this program."
+msgstr "Níl aon Réamhamharc priontála sa clár seo."
+
+#: xpdf/gpdf-control.cc:335
+#, c-format
+msgid ""
+"You were trying to print to a printer using the \"%s\" driver. This program "
+"requires a PostScript printer driver."
+msgstr ""
+
+#: xpdf/gpdf-control.cc:338
+msgid ""
+"You were trying to print to a printer that does not use PostScript. This "
+"program requires a PostScript printer driver."
+msgstr ""
+
+#: xpdf/gpdf-control.cc:342
+msgid "Printing is not supported on this printer."
+msgstr "Níl tú in ann Priontáil ar an phrintéara seo."
+
+#: xpdf/gpdf-control.cc:384
+msgid "_Pages"
+msgstr "_Leathnaigh"
+
+#: xpdf/gpdf-control.cc:495
+msgid "PDF Properties"
+msgstr ""
+
+#: xpdf/gpdf-control.cc:1126
+#, c-format
+msgid "Loading of %s failed."
+msgstr "Theip ag lódáil %s"
+
+#: xpdf/gpdf-link-canvas-item.cc:257 xpdf/gpdf-link-canvas-item.cc:258
+msgid "Link"
+msgstr "Nasc"
+
+#: xpdf/gpdf-link-canvas-item.cc:264 xpdf/gpdf-link-canvas-item.cc:265
+msgid "UsingHandCursor"
+msgstr "Úsaidlaimhcúrsóir"
+
+#: xpdf/gpdf-links-canvas-layer.cc:195 xpdf/gpdf-links-canvas-layer.cc:196
+msgid "Links"
+msgstr "Naisc"
+
+#. translators: page catalog is a part of the PDF file
+#. The last period (.) is missing on purpose
+#: xpdf/gpdf-persist-file.cc:144
+msgid "The PDF file is damaged. Its page catalog could not be read"
+msgstr "Tá an comhad PDF seo briste. Theip ag léigh an catalóg-leathnach"
+
+#: xpdf/gpdf-persist-file.cc:147
+msgid ""
+"The PDF file is damaged or it is not a PDF file. It could not be repaired"
+msgstr "Tá an comhad PDF seo briste nó níl sé comhad PDF. Theip ar deisiú"
+
+#: xpdf/gpdf-persist-file.cc:150
+msgid ""
+"The PDF file is encrypted and requires a password. This program does not "
+"support password-protected files"
+msgstr ""
+"Tá rúnscríobh ar an comhad pdf seo agus caithteoir passfhocal. Níl an cláir "
+"so in ann oscail comhad atá rúnscríobh ar"
+
+#: xpdf/gpdf-print-progress-dialog.glade.h:1
+msgid "Printing"
+msgstr "Ag Priontáil"
+
+#: xpdf/gpdf-print-progress-dialog.glade.h:2
+msgid "Printing: Preparing."
+msgstr ""
+
+#: xpdf/gpdf-properties-dialog.glade.h:1
+msgid "Author:"
+msgstr "Údar:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:2
+msgid "Created:"
+msgstr "Cruthaigh ar:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:3
+msgid "Creator:"
+msgstr "Cruthaitheoir:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:4
+msgid "Keywords:"
+msgstr ""
+
+#: xpdf/gpdf-properties-dialog.glade.h:5
+msgid "Modified:"
+msgstr "Modhnach:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:6
+msgid "Number of Pages:"
+msgstr "Meid Leathnach:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:7
+msgid "Optimized:"
+msgstr ""
+
+#: xpdf/gpdf-properties-dialog.glade.h:8
+msgid "PDF Version:"
+msgstr "Leagan PDF:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:9
+msgid "Producer:"
+msgstr "Léiritheoir:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:10
+msgid "Security:"
+msgstr "Slándáil:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:11
+msgid "Subject:"
+msgstr "Ábhar:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:12
+msgid "Title:"
+msgstr "Teidel:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:13 xpdf/pdf-info-dict-util.cc:49
+#: xpdf/pdf-properties-display.c:225 xpdf/pdf-properties-display.c:233
+#: xpdf/pdf-properties-display.c:241 xpdf/pdf-properties-display.c:249
+#: xpdf/pdf-properties-display.c:258 xpdf/pdf-properties-display.c:267
+#: xpdf/pdf-properties-display.c:275 xpdf/pdf-properties-display.c:284
+#: xpdf/pdf-properties-display.c:292 xpdf/pdf-properties-display.c:301
+#: xpdf/pdf-properties-display.c:309 xpdf/pdf-properties-display.c:317
+msgid "Unknown"
+msgstr "Gan Aithne"
+
+#: xpdf/nautilus-pdf-property-page.cc:146
+msgid "URI currently displayed"
+msgstr ""
+
+#: xpdf/page-control.c:101
+#, c-format
+msgid " of %d"
+msgstr "do %d"
+
+#: xpdf/page-control.c:187
+msgid "Current page"
+msgstr "Leathanach Reatha"
+
+#: xpdf/page-control.c:188
+msgid ""
+"This shows the current page number. To jump to another page, enter its "
+"number."
+msgstr ""
+"Taispáin é seo uimhir an leathnach seo. Chun léim go leathnach eile,"
+"chuir isteach uimhir an leathnach sin."
+
+#: xpdf/pdf-info-dict-util.cc:203
+msgid "Encrypted"
+msgstr "Rúnscríobh"
+
+#: xpdf/pdf-info-dict-util.cc:203
+msgid "None"
+msgstr "Tada"
+
+#. Yes/No will be displayed in the pdf properties dialog
+#. in a table as "Optimized: No"
+#: xpdf/pdf-info-dict-util.cc:219
+msgid "Yes"
+msgstr "Sea"
+
+#: xpdf/pdf-info-dict-util.cc:219
+msgid "No"
+msgstr "Ní shea"

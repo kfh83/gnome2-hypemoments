@@ -1,0 +1,73 @@
+/* $Id: moduleinfo.hg,v 1.5 2002/04/01 16:54:24 murrayc Exp $ */
+
+/* moduleinfo.h
+ *
+ * Copyright 2001      Free Software Foundation
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Library General Public
+ * License as published by the Free Software Foundation; either
+ * version 2 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Library General Public License for more details.
+ *
+ * You should have received a copy of the GNU Library General Public
+ * License along with this library; if not, write to the Free
+ * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ */
+
+#include <glibmm/containers.h>
+#include <libgnome/gnome-program.h>
+
+_DEFS(libgnomemm,libgnome)
+
+namespace Gnome
+{
+
+#ifndef DOXYGEN_SHOULD_SKIP_THIS
+//The C copy and free functions are hidden, but they are registered:
+GnomeModuleInfo* gnomemm_module_info_copy(const GnomeModuleInfo* src);
+void gnomemm_module_info_free(GnomeModuleInfo* src);
+#endif //DOXYGEN_SHOULD_SKIP_THIS
+
+class ModuleInfo
+{
+  _CLASS_BOXEDTYPE(ModuleInfo, GnomeModuleInfo, NONE, gnomemm_module_info_copy, gnomemm_module_info_free)
+public:
+
+  _CUSTOM_DEFAULT_CTOR
+  ModuleInfo();
+
+  ///The strings must be statically allocated - i.e. string literals.
+  ModuleInfo(const gchar* name, const gchar* version, const gchar* description);
+
+
+  _MEMBER_GET(name, name, Glib::ustring, const-gchar*)
+  _MEMBER_GET(version, version, Glib::ustring, const-gchar*)
+  _MEMBER_GET(description, description, Glib::ustring, const-gchar*)
+
+  //requirements array must be statically allocated.
+  //last element has NULL version
+  void set_requirements(GnomeModuleRequirement* requirements);
+
+  void set_post_args_parse(GnomeModuleHook function);
+
+//
+//   GnomeModuleHook instance_init;
+//   GnomeModuleHook pre_args_parse, post_args_parse;
+//
+//   struct poptOption *options;
+//
+//   GnomeModuleInitHook init_pass;
+//
+//   GnomeModuleClassInitHook class_init;
+
+
+};
+
+} //namespace Gnome
+
+

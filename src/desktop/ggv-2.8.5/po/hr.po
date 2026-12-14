@@ -1,0 +1,1208 @@
+# Translation of ggv to Croatiann
+# Copyright (C) Croatiann team
+# Translators: Automatski Prijevod <>,Denis Lackovic <delacko@fly.srk.fer.hr>,Mato Kutlić <mate@iskraemeco.hr>,Robert Sedak <robert.sedak@sk.tel.hr>,
+msgid ""
+msgstr ""
+"Project-Id-Version: ggv 0\n"
+"POT-Creation-Date: 2004-03-28 22:32+0200\n"
+"PO-Revision-Date: 2004-03-28 22:32+CEST\n"
+"Last-Translator: auto\n"
+"Language-Team: Croatian <lokalizacija@linux.hr>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: TransDict server\n"
+
+#: bonobo/GNOME_GGV.server.in.in.h:1
+msgid "GGV PostScript Document Control"
+msgstr "GGV PostSript kontrola dokumenta"
+
+#: bonobo/GNOME_GGV.server.in.in.h:2
+msgid "GGV PostScript View"
+msgstr "GGV PostScript pregled"
+
+#: bonobo/GNOME_GGV.server.in.in.h:3
+msgid "GGV PostScript viewer factory"
+msgstr "GGV PostScript tvornica pregleda"
+
+#: bonobo/ggv-control-ui.xml.h:2
+#, no-c-format
+msgid "15_0%"
+msgstr "15_0%"
+
+#: bonobo/ggv-control-ui.xml.h:3
+msgid "1:1"
+msgstr "1:1"
+
+#: bonobo/ggv-control-ui.xml.h:5
+#, no-c-format
+msgid "25%"
+msgstr "25%"
+
+#: bonobo/ggv-control-ui.xml.h:6
+msgid "Change zoom factor to default"
+msgstr "Postavi faktor uvećanja na početnu vrijednost."
+
+#: bonobo/ggv-control-ui.xml.h:7
+msgid "Decrease zoom factor"
+msgstr "Umanji faktor uvećanja"
+
+#: bonobo/ggv-control-ui.xml.h:8
+msgid "Fit"
+msgstr "Prilagodi"
+
+#: bonobo/ggv-control-ui.xml.h:9
+msgid "Fit Width"
+msgstr "Prilagodi širinu"
+
+#: bonobo/ggv-control-ui.xml.h:10
+msgid "Fit _Width"
+msgstr "Prilagodi _širinu"
+
+#: bonobo/ggv-control-ui.xml.h:11
+msgid "Fit to Page _Size"
+msgstr "Prilagodi prema veličini stranice"
+
+#: bonobo/ggv-control-ui.xml.h:12
+msgid "Fit to Page _Width"
+msgstr "Prilagodi prema _širini stranice"
+
+#: bonobo/ggv-control-ui.xml.h:13
+msgid "In"
+msgstr "Ulaz"
+
+#: bonobo/ggv-control-ui.xml.h:14
+msgid "Increase zoom factor"
+msgstr "Povećaj faktor uvećanja"
+
+#: bonobo/ggv-control-ui.xml.h:15
+msgid "Other"
+msgstr "Ostalo"
+
+#: bonobo/ggv-control-ui.xml.h:16
+msgid "Out"
+msgstr "Izlaz"
+
+#: bonobo/ggv-control-ui.xml.h:17
+msgid "Zoom _In"
+msgstr "U_većaj"
+
+#: bonobo/ggv-control-ui.xml.h:18
+msgid "Zoom _Out"
+msgstr "U_manji"
+
+#: bonobo/ggv-control-ui.xml.h:19
+msgid "Zoom the page to be as wide as the window"
+msgstr "Uvećaj/umanji stranicu na širinu prozora."
+
+#: bonobo/ggv-control-ui.xml.h:20
+msgid "Zoom the page to fit in the window"
+msgstr "Uvećaj/umanji stranicu da stane u prozor"
+
+#: bonobo/ggv-control-ui.xml.h:22
+#, no-c-format
+msgid "_100%"
+msgstr "_100%"
+
+#: bonobo/ggv-control-ui.xml.h:24
+#, no-c-format
+msgid "_200%"
+msgstr "_200%"
+
+#: bonobo/ggv-control-ui.xml.h:26
+#, no-c-format
+msgid "_400%"
+msgstr "_400%"
+
+#: bonobo/ggv-control-ui.xml.h:28
+#, no-c-format
+msgid "_50%"
+msgstr "_50%"
+
+#: bonobo/ggv-control-ui.xml.h:30
+#, no-c-format
+msgid "_75%"
+msgstr "_75%"
+
+#: bonobo/ggv-control-ui.xml.h:31
+msgid "_Auto-fit"
+msgstr "_Automatska prilagodba"
+
+#: bonobo/ggv-control-ui.xml.h:32
+msgid "_Default Zoom"
+msgstr "_Uobičajeno uvećanje"
+
+#: bonobo/ggv-control-ui.xml.h:33
+msgid "_Fit Window"
+msgstr "_Prilagodi prozor"
+
+#: bonobo/ggv-control-ui.xml.h:34
+msgid "_No Auto-fit"
+msgstr "Bez automatske prilagodbe"
+
+#: bonobo/ggv-control-ui.xml.h:35
+msgid "_Zoom"
+msgstr "_Uvećaj/umanji"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:1 src/ggvutils.c:40
+msgid "10x14"
+msgstr "10x14"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:2 src/ggvutils.c:30
+msgid "A0"
+msgstr "A0"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:3 src/ggvutils.c:31
+msgid "A1"
+msgstr "A1"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:4 src/ggvutils.c:32
+msgid "A2"
+msgstr "A2"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:5 src/ggvutils.c:33
+msgid "A3"
+msgstr "A3"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:6 src/ggvutils.c:34
+msgid "A4"
+msgstr "A4"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:7 src/ggvutils.c:35
+msgid "A5"
+msgstr "A5"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:8 src/ggvutils.c:36
+msgid "B4"
+msgstr "B4"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:9 src/ggvutils.c:37
+msgid "B5"
+msgstr "B5"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:10 src/ggvutils.c:23
+msgid "BBox"
+msgstr "BBox"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:11 src/ggvutils.c:29
+msgid "Executive"
+msgstr "Izvršni"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:12
+msgid "First"
+msgstr "Prvi"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:13 src/ggvutils.c:38
+msgid "Folio"
+msgstr "Folio"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:14
+msgid "Go to first page"
+msgstr "Idi na prvu stranicu"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:15
+msgid "Go to last page"
+msgstr "Idi na zadnju stranicu"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:16
+msgid "Go to next page"
+msgstr "Idi na sljedeću stranicu"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:17
+msgid "Go to previous page"
+msgstr "Idi na prethodnu stranicu"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:18
+msgid "Last"
+msgstr "Zadnji"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:19 src/ggvutils.c:26
+msgid "Ledger"
+msgstr "Prag"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:20 src/ggvutils.c:27
+msgid "Legal"
+msgstr "Pravne stvari"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:21 src/ggvutils.c:24
+msgid "Letter"
+msgstr "Pismo"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:22
+msgid "Next"
+msgstr "Dalje"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:23
+msgid "Open the preferences dialog"
+msgstr "Otvori dijalog za podešavanja"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:24
+msgid "Post_Script Viewer Preferences"
+msgstr "Postavke Post_Script preglednika"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:25
+msgid "Prev"
+msgstr "Pret"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:26
+msgid "Print marked pages"
+msgstr "Ispiši označene stranice"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:27
+msgid "Print the whole document"
+msgstr "Ispiši cijeli dokument"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:28 src/ggvutils.c:39
+msgid "Quarto"
+msgstr "Quarto"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:29
+msgid "Save marked pages to a file"
+msgstr "Spremi označene stranice u datoteku"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:30 src/ggvutils.c:28
+msgid "Statement"
+msgstr "Izjava"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:31 src/ggvutils.c:25
+msgid "Tabloid"
+msgstr "Tabloid"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:32
+msgid "_Document Orientation"
+msgstr "_Orijentacija dokumenta"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:33
+msgid "_Document Size"
+msgstr "Veličina _dokumenta"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:34 src/ggv-ui.xml.h:23
+msgid "_Edit"
+msgstr "_Uredi"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:35 src/ggv-ui.xml.h:24
+msgid "_File"
+msgstr "_Datoteka"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:36
+msgid "_First page"
+msgstr "_Prva stranica"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:37
+msgid "_Go"
+msgstr "_Idi"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:38
+msgid "_Landscape"
+msgstr "_Položeno"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:39
+msgid "_Last page"
+msgstr "_Zadnja stranica"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:40
+msgid "_Next page"
+msgstr "_Sljedeća stranica"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:41
+msgid "_Orientation"
+msgstr "_Orijentacija"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:42
+msgid "_Portrait"
+msgstr "_Uspravno"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:43
+msgid "_Previous page"
+msgstr "_Prethodna stranica"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:44
+msgid "_Print document"
+msgstr "Ispiši dokument"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:45
+msgid "_Print marked pages"
+msgstr "_Ispis označenih stranica"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:46
+msgid "_Save marked pages"
+msgstr "_Spremi označene stranice"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:47
+msgid "_Seascape"
+msgstr "_Morski krajolik"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:48
+msgid "_Size"
+msgstr "_Veličina"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:49
+msgid "_Upside down"
+msgstr "_Naopačke"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:50 src/ggv-ui.xml.h:30
+msgid "_View"
+msgstr "P_ogled"
+
+#: bonobo/ggv-postscript-view.c:812
+#, c-format
+msgid ""
+"Unable to execute print command:\n"
+"%s"
+msgstr ""
+"Ne mogu izvršiti naredbu za ispis:\n"
+"%s"
+
+#: bonobo/ggv-postscript-view.c:872
+msgid ""
+"No pages have been marked.\n"
+"Do you want to save the whole document?"
+msgstr ""
+"Nema označenih stranica.\n"
+"Želite li spremiti cijeli dokument?"
+
+#: bonobo/ggv-postscript-view.c:900
+msgid "Select a file to save pages as"
+msgstr "Odaberite datoteku u koju će se spremiti stranice"
+
+#: bonobo/ggv-postscript-view.c:938
+msgid ""
+"A file with this name already exists.\n"
+"Do you want to overwrite it?"
+msgstr ""
+"Datoteka sa istim imenom već postoji.\n"
+"Želite li je prebrisati?"
+
+#: bonobo/ggv-postscript-view.c:983
+msgid ""
+"No pages have been marked.\n"
+"Do you want to print the whole document?"
+msgstr ""
+"Nema označenih stranica.\n"
+"Želite li ispisati cijeli dokument?"
+
+#: bonobo/ggv-postscript-view.c:2038
+msgid "GhostScript output"
+msgstr "GhostScript izlaz"
+
+#: bonobo/ggv-postscript-view.c:2070
+msgid "Document title"
+msgstr "Naslov dokumenta"
+
+#: bonobo/ggv-postscript-view.c:2074
+msgid "GGV control status"
+msgstr "GGV kontrolno stanje"
+
+#: bonobo/ggv-postscript-view.c:2078
+msgid "Number of pages"
+msgstr "Broj stranica"
+
+#: bonobo/ggv-postscript-view.c:2082
+msgid "Page names"
+msgstr "Imena stranica"
+
+#: bonobo/ggv-postscript-view.c:2086
+msgid "Current page number"
+msgstr "Trenutni broj stranice"
+
+#: bonobo/ggv-postscript-view.c:2090
+msgid "Document width"
+msgstr "Širina dokumenta"
+
+#: bonobo/ggv-postscript-view.c:2094
+msgid "Document height"
+msgstr "Visina dokumenta"
+
+#: bonobo/ggv-postscript-view.c:2098
+msgid "Document orientation"
+msgstr "Orijentacija dokumenta"
+
+#: bonobo/ggv-postscript-view.c:2102
+msgid "Default orientation"
+msgstr "Uobičajena orijentacija"
+
+#: bonobo/ggv-postscript-view.c:2106
+msgid "Default size"
+msgstr "Uobičajena veličina"
+
+#: bonobo/ggv-postscript-view.c:2110
+msgid "Override document orientation"
+msgstr "Preinači orijentaciju dokumenta"
+
+#: bonobo/ggv-postscript-view.c:2114
+msgid "Override document size"
+msgstr "Preinači veličinu dokumenta"
+
+#: bonobo/ggv-postscript-view.c:2118 ggv.schemas.in.h:21
+msgid "Respect EOF comment"
+msgstr "Poštuj EOF komentar"
+
+#: bonobo/ggv-postscript-view.c:2122
+msgid "Antialiasing"
+msgstr "Antialiasing"
+
+#: bonobo/ggv-sidebar.c:331
+msgid "Toggle marked state of all pages"
+msgstr "Preklopi označeno stanje svih stranica"
+
+#: bonobo/ggv-sidebar.c:332
+msgid ""
+"Toggle marked state of all pages: previously marked pages will be unmarked "
+"and unmarked ones will become marked."
+msgstr ""
+"Preklopi označeno stanje svih stranica: ranije označene stranice će biti "
+"neoznačene i obrnuto."
+
+#: bonobo/ggv-sidebar.c:344
+msgid "Toggle marked state of odd pages"
+msgstr "Preklopi označeno stanje neparnih stranica"
+
+#: bonobo/ggv-sidebar.c:345
+msgid ""
+"Toggle marked state of odd pages: previously marked odd pages will be "
+"unmarked and unmarked ones will become marked."
+msgstr ""
+"Preklopi označeno stanje neparnih stranica: ranije označene neparne stranice "
+"će biti neoznačene i obrnuto."
+
+#: bonobo/ggv-sidebar.c:358
+msgid "Toggle marked state of even pages"
+msgstr "Preklopi označeno stanje parnih stranica"
+
+#: bonobo/ggv-sidebar.c:359
+msgid ""
+"Toggle marked state of even pages: previously marked even pages will be "
+"unmarked and unmarked ones will become marked."
+msgstr ""
+"Preklopi označeno stanje parnih stranica: ranije označene parne stranice će "
+"biti neoznačene i obrnuto."
+
+#: bonobo/ggv-sidebar.c:372
+msgid "Clear marked state of all pages"
+msgstr "Očisti označeno stanje svih stranica"
+
+#: bonobo/ggv-sidebar.c:373
+msgid "Clear marked state of all pages: all pages will be unmarked."
+msgstr "Očisti označeno stanje svih stranica: sve stranice će biti neoznačene."
+
+#: ggv.desktop.in.h:1
+msgid "A Ghostscript frontend to visualize PostScript files"
+msgstr "Ghostscript sučelje za prikaz PostScript datoteka"
+
+#: ggv.desktop.in.h:2
+msgid "GGV PostScript Viewer"
+msgstr "GGV PostScript preglednik"
+
+#: ggv.schemas.in.h:1
+msgid "Antialiased rendering"
+msgstr "Antialiasing iscrtavanje"
+
+#: ggv.schemas.in.h:2
+msgid "Antialiasing arguments"
+msgstr "Argumenti za antialiasing"
+
+#: ggv.schemas.in.h:3
+msgid "Autojump"
+msgstr "Automatski skok"
+
+#: ggv.schemas.in.h:4
+msgid "Command line arguments for antialiasing."
+msgstr "Argumenti naredbene linije za antialiasing."
+
+#: ggv.schemas.in.h:5
+msgid "Command line used to execute the PostScript interpreter."
+msgstr "Naredba kojom se izvršava PostScript interpreter."
+
+#: ggv.schemas.in.h:6
+msgid "Coordinate units"
+msgstr "Jedinice koordinata"
+
+#: ggv.schemas.in.h:7
+msgid "Default document orientation"
+msgstr "Uobičajena orijentacija dokumenta"
+
+#: ggv.schemas.in.h:8
+msgid "Default page size"
+msgstr "Uobičajena veličina stranice"
+
+#: ggv.schemas.in.h:9
+msgid "Default zoom factor"
+msgstr "Uobičajeni faktor uvećanja"
+
+#: ggv.schemas.in.h:10
+msgid ""
+"If true, the orientation specified by the document will be overriden with "
+"the default orientation."
+msgstr ""
+"Ukoliko je postavljeno, orijentacija navedena u dokumentu biti će zanemare i koristiti"
+"će se uobičajena orijentacija."
+
+#: ggv.schemas.in.h:11
+msgid "Override document specified orientation"
+msgstr "Zanemari orijentaciju navedenu u dokumentu"
+
+#: ggv.schemas.in.h:12
+msgid "Override document specified page size"
+msgstr "Zanemari veličinu stranice navedene u dokumentu"
+
+#: ggv.schemas.in.h:13
+msgid "PDF to DSC conversion command"
+msgstr "Naredba za pretvaranje PDF-a u DSC"
+
+#: ggv.schemas.in.h:14
+msgid "PDF to PS conversion command"
+msgstr "Naredba za pretvaranje PDF-a u PS"
+
+#: ggv.schemas.in.h:15
+msgid "Page flip"
+msgstr "Okreni stranicu"
+
+#: ggv.schemas.in.h:16
+msgid "Panel on right-hand side"
+msgstr "Ploča s desne strane"
+
+#: ggv.schemas.in.h:17
+msgid "Percentage of the viewable area to move when scrolling."
+msgstr "Postotak vidljive površine koji treba pomaknuti prilikom skrolanja."
+
+#: ggv.schemas.in.h:18
+msgid "Percentage of the viewable area to scroll"
+msgstr "Postotak vidljive površine koji treba pomaknuti."
+
+#: ggv.schemas.in.h:19
+msgid "PostScript interpreter command"
+msgstr "Naredba za PostScript interpreter"
+
+#: ggv.schemas.in.h:20
+msgid "Printing command"
+msgstr "Naredba za ispis"
+
+#: ggv.schemas.in.h:22
+msgid "Save window geometry"
+msgstr "Spremi geometriju prozora"
+
+#: ggv.schemas.in.h:23
+msgid "Show menubar"
+msgstr "Pokaži traku s izbornicima"
+
+#: ggv.schemas.in.h:24
+msgid "Show previous visible area when scrolling"
+msgstr "Pokaži prethodno vidljiv dio površine prilikom skrolanja"
+
+#: ggv.schemas.in.h:25
+msgid "Show side panel"
+msgstr "Pokaži rubnu ploču"
+
+#: ggv.schemas.in.h:26
+msgid "Show statusbar"
+msgstr "Pokaži statusnu traku"
+
+#: ggv.schemas.in.h:27
+msgid "Show toolbar"
+msgstr "Pokaži alatnu traku"
+
+#: ggv.schemas.in.h:28
+msgid "The command line used to convert PDF files to PostScript."
+msgstr "Naredba kojom se PDF datoteke pretvaraju  u PostScript."
+
+#: ggv.schemas.in.h:29
+msgid "The command line used to create PostScript DSC files from PDF files."
+msgstr "Naredba kojom se PDF datoteke pretvaraju  u PostScript DSC datoteke."
+
+#: ggv.schemas.in.h:30
+msgid "The command used to unpack files compressed with bzip2."
+msgstr "Naredba kojom se otpakiravaju datoteke sažete sa bzip2-om."
+
+#: ggv.schemas.in.h:31
+msgid "The command used to unpack files compressed with gzip."
+msgstr "Naredba kojom se otpakiravaju datoteke sažete sa gzip-om."
+
+#: ggv.schemas.in.h:32
+msgid ""
+"The default page size to use when no page size is specified by the document "
+"or when the user wishes to override the size specified in the document."
+msgstr ""
+"Uobičajena veličina stranice koja se koristi kada veličina stranice nije "
+"navedena u dokumentu ili kada korisnik želi zanemariti veličinu datu u "
+"dokumentu."
+
+#: ggv.schemas.in.h:33
+msgid ""
+"The default zoom factor for the document. The value should belong to the "
+"interval [0.05, 30.0]."
+msgstr ""
+"Podrazumevana faktor uvećanja dokumenta. Vrijednost mora biti u rasponu "
+" [0,05;  30,0]."
+
+#: ggv.schemas.in.h:34
+msgid "The height of the viewer's window."
+msgstr "Visina prozora preglednika."
+
+#: ggv.schemas.in.h:35
+msgid ""
+"The orientation to use when the document defines no orientation or when the "
+"user wishes to override the document specified orientation."
+msgstr ""
+"Orijentacija koja se koristi kada orijentacija nije navedena u dokumentu ili "
+"kada korisnik želi da zanemariti orijentaciju datu u dokumentu."
+
+#: ggv.schemas.in.h:36
+msgid "The shell command used to print files."
+msgstr "Naredba ljuske kojom se ispisuju datoteke."
+
+#: ggv.schemas.in.h:37
+msgid "The width of the viewer's window."
+msgstr "Širina prozora preglednika."
+
+#: ggv.schemas.in.h:38
+msgid "Toolbar style"
+msgstr "Stil trake s alatima"
+
+#: ggv.schemas.in.h:39
+msgid "Unbzip2 command"
+msgstr "bzip2 naredba za otpakiravanje"
+
+#: ggv.schemas.in.h:40
+msgid "Ungzip command"
+msgstr "gzip naredba za otpakiravanje"
+
+#: ggv.schemas.in.h:41
+msgid "Units for the coordinate display."
+msgstr "Jedinice za prikaz koordinata."
+
+#: ggv.schemas.in.h:42
+msgid "Viewer window height"
+msgstr "Visina prozora preglednika"
+
+#: ggv.schemas.in.h:43
+msgid "Viewer window width"
+msgstr "Širina prozora preglednika"
+
+#: ggv.schemas.in.h:44
+msgid "Watch document for changes"
+msgstr "Praćenje promijena u dokumentu"
+
+#: ggv.schemas.in.h:45
+msgid "Whether GGV should automatically flip pages when you scroll to the edge."
+msgstr "Treba li GGV automatski okretati stranicu kada se dođe do ruba."
+
+#: ggv.schemas.in.h:46
+msgid ""
+"Whether the PostScript display widget should poll the viewed file for "
+"changes and reload it if it changes."
+msgstr ""
+"Treba li PostScript program za prikaz pratiti promijene na učitanoj datoteci i ponovo je učitati "
+"ako se promijeni."
+
+#: ggv.schemas.in.h:47
+msgid ""
+"Whether the PostScript display widget should use its default page size "
+"instead of the one specified in the document."
+msgstr ""
+"Treba li PostScript program za prikaz koristiti uobičajenu veličinu stranice umjesto one "
+"navedene u dokumentu."
+
+#: ggv.schemas.in.h:48
+msgid ""
+"Whether the PostScript display widget will respect the End Of File comment. "
+"If true, the widget will only parse the document until EOF comment."
+msgstr ""
+"Treba li PostScript program za prikaz poštivati End Of File komentar."
+"Ako treba, program će učitavati dokument sve do EOF komentara."
+
+#: ggv.schemas.in.h:49
+msgid "Whether the control should jump to next page when using keyboard to scroll."
+msgstr "Treba li se prebaci na sljedeću stranicu kada se za pomicanje koristi tipkovnica."
+
+#: ggv.schemas.in.h:50
+msgid "Whether the document should be rendered in an antialiased mode."
+msgstr "Treba li dokument iscrtavati u antialiasing načinu rada."
+
+#: ggv.schemas.in.h:51
+msgid "Whether the menubar should be visible by default."
+msgstr "Treba li traka izbornika uobičajeno biti prikazana."
+
+#: ggv.schemas.in.h:52
+msgid "Whether the side panel should appear on the right of the display area."
+msgstr "Treba li se rubna ploča prikazivati s desne strane prikazne površine."
+
+#: ggv.schemas.in.h:53
+msgid "Whether the side panel should be visible by default."
+msgstr "Treba li rubna ploča uobičajeno biti vidljiva."
+
+#: ggv.schemas.in.h:54
+msgid "Whether the statusbar should be visible by default."
+msgstr "Treba li statusna traka uobičajeno biti vidljiva."
+
+#: ggv.schemas.in.h:55
+msgid ""
+"Whether the toolbar buttons show icons, text, both or use the GNOME-wide "
+"default."
+msgstr ""
+"Trebaju li gumbi alatne trake prikazivati sličice, tekst, oboje ili koristiti postavke koje vrijede "
+"u cijelom GNOME-u."
+
+#: ggv.schemas.in.h:56
+msgid "Whether the toolbar should be visible by default."
+msgstr "Treba li alatna traka uobičajeno biti vidljiva."
+
+#: ggv.schemas.in.h:57
+msgid ""
+"Whether the user wants to see a rectangle outlining the previously visible "
+"area when scrolling."
+msgstr "Želi li korisnik vidjeti okvir koji ističe prethodno vidljivo područje prilikom pomicanja."
+
+#: ggv.schemas.in.h:58
+msgid "Whether the viewer should save and restore the window geometry."
+msgstr "Treba li preglednik spremati i koristiti geometriju prozora."
+
+#: src/ggv-prefs-ui.c:516
+msgid "_Use GNOME defaults"
+msgstr "_Koristi Gnomove uobičajene postavke"
+
+#: src/ggv-prefs-ui.c:517
+msgid "Show _both icons and text"
+msgstr "Pokaži i sličice i tekst"
+
+#: src/ggv-prefs-ui.c:518
+msgid "Show only _icons"
+msgstr "Pokaži samo sličice"
+
+#: src/ggv-prefs-ui.c:519
+msgid "Show only t_ext"
+msgstr "Pokaži samo tekst"
+
+#: src/ggv-prefs-ui.c:555
+msgid "GGV Preferences"
+msgstr "GGV postavke"
+
+#. zoom choice menu
+#: src/ggv-prefs-ui.c:561
+msgid "_Default Zoom:"
+msgstr "_Uobičajeno uvećanje:"
+
+#. auto-fit choice menu
+#: src/ggv-prefs-ui.c:591
+msgid "A_uto-fit mode:"
+msgstr "Automatska prilagodba:"
+
+#. units choice menu
+#: src/ggv-prefs-ui.c:618
+msgid "_Coordinate units:"
+msgstr "Jedinice koordinata:"
+
+#. size choice menu
+#: src/ggv-prefs-ui.c:645
+msgid "_Fallback page size:"
+msgstr "_Polazna veličina stranice:"
+
+#. override media size
+#: src/ggv-prefs-ui.c:670
+msgid "Override _document size"
+msgstr "Preinači veličinu dokumenta"
+
+#. orientation choice menu
+#: src/ggv-prefs-ui.c:681
+msgid "Fallback _media orientation:"
+msgstr "Predefinirana orijentacija _medija:"
+
+#. override orientation media
+#: src/ggv-prefs-ui.c:706
+msgid "O_verride document orientation"
+msgstr "Pređi preko orijentacije dokumenta"
+
+#. antialiasing
+#: src/ggv-prefs-ui.c:717
+msgid "A_ntialiasing"
+msgstr "A_ntialiasing"
+
+#. respect EOF
+#: src/ggv-prefs-ui.c:728
+msgid "_Respect EOF comments"
+msgstr "_Poštuj EOF komentare"
+
+#. watch file
+#: src/ggv-prefs-ui.c:739
+msgid "_Watch file"
+msgstr "_Prati datoteku"
+
+#: src/ggv-prefs-ui.c:749
+msgid "Document"
+msgstr "Dokument"
+
+#. show side panel
+#: src/ggv-prefs-ui.c:758
+msgid "_Show side panel"
+msgstr "_Pokaži bočnu ploču"
+
+#: src/ggv-prefs-ui.c:768
+msgid "_Put side panel on the right-hand side"
+msgstr "_Postavi bočnu ploču na desnu stranu"
+
+#. show menubar
+#: src/ggv-prefs-ui.c:779
+msgid "Show _menubar"
+msgstr "Pokaži traku sa _izbornicima"
+
+#. show toolbar
+#: src/ggv-prefs-ui.c:789
+msgid "Show _toolbar"
+msgstr "Pokaži traku s _alatima"
+
+#. show statusbar
+#: src/ggv-prefs-ui.c:800
+msgid "Show statusba_r"
+msgstr "Pokaži statusnu traku"
+
+#. save geometry
+#: src/ggv-prefs-ui.c:811
+msgid "Save _geometry"
+msgstr "Spremi geometriju"
+
+#: src/ggv-prefs-ui.c:821
+msgid "Layout"
+msgstr "Izgled"
+
+#. auto jump to beginning of page
+#: src/ggv-prefs-ui.c:831
+msgid "_Jump to beginning of page"
+msgstr "_Skoči na početak stranice"
+
+#. automatically flip pages
+#: src/ggv-prefs-ui.c:841
+msgid "Automatically _flip pages"
+msgstr "Automatski zrcali stranice"
+
+#. show previously visible part
+#: src/ggv-prefs-ui.c:852
+msgid "Outline _last visible part when scrolling"
+msgstr "Uokviri posljednji vidljivi dio prilikom skrolanja"
+
+#: src/ggv-prefs-ui.c:866
+msgid "Amount of _visible area to scroll"
+msgstr "Količina vidljive površi za skrolanje"
+
+#: src/ggv-prefs-ui.c:883
+msgid "Navigation"
+msgstr "Navigacija"
+
+#. interpreter
+#: src/ggv-prefs-ui.c:892
+msgid "_Interpreter:"
+msgstr "_Tumač:"
+
+#. antialiasing
+#: src/ggv-prefs-ui.c:914
+msgid "A_ntialiasing:"
+msgstr "A_ntialiasing:"
+
+#. PDF->DSC command
+#: src/ggv-prefs-ui.c:936
+msgid "Convert _PDF to DSC file:"
+msgstr "Kovnerzija PDF u DSC datoteku:"
+
+#. scan PDF command
+#: src/ggv-prefs-ui.c:958
+msgid "Convert _PDF to PS:"
+msgstr "Konverzija _PDF-a u PS:"
+
+#. unzip command: gzip
+#: src/ggv-prefs-ui.c:980
+msgid "_Gzip:"
+msgstr "_Gzip:"
+
+#. unzip command: bzip2
+#: src/ggv-prefs-ui.c:1002
+msgid "_Bzip2:"
+msgstr "_Bzip2:"
+
+#: src/ggv-prefs-ui.c:1023
+msgid "Ghostscript"
+msgstr "Ghostscript"
+
+#. print command
+#: src/ggv-prefs-ui.c:1032
+msgid "_Print command:"
+msgstr "_Naredba za ispis:"
+
+#: src/ggv-prefs-ui.c:1052
+msgid "Printing"
+msgstr "Ispisivanje"
+
+#: src/ggv-ui.xml.h:1
+msgid "About this application"
+msgstr "O ovoj aplikaciji"
+
+#: src/ggv-ui.xml.h:2
+msgid "Cancel"
+msgstr "Odustani"
+
+#: src/ggv-ui.xml.h:3
+msgid "Close this window"
+msgstr "Zatvori ovaj prozor"
+
+#: src/ggv-ui.xml.h:4
+msgid "Help for this application"
+msgstr "Pomoć za ovu aplikaciju"
+
+#: src/ggv-ui.xml.h:5
+msgid "Open"
+msgstr "Otvori"
+
+#: src/ggv-ui.xml.h:6
+msgid "Open a new PostScript document"
+msgstr "Otvori novi PostScript dokument"
+
+#: src/ggv-ui.xml.h:7
+msgid "Open in new window"
+msgstr "Otvori u novom prozoru"
+
+#: src/ggv-ui.xml.h:8
+msgid "Open in this window"
+msgstr "Otvori u ovom prozoru"
+
+#: src/ggv-ui.xml.h:9
+msgid "Reload"
+msgstr "Ponovno učitavanje"
+
+#: src/ggv-ui.xml.h:10
+msgid "Reload current document"
+msgstr "Ponovno učitavanje trenutnog dokumenta"
+
+#: src/ggv-ui.xml.h:11
+msgid "Show Side_bar"
+msgstr "Pokaži rubnu traku"
+
+#: src/ggv-ui.xml.h:12
+msgid "Show _Menus"
+msgstr "Pokaži _izbornike"
+
+#: src/ggv-ui.xml.h:13
+msgid "Show _Statusbar"
+msgstr "Pokaži statusnu traku"
+
+#: src/ggv-ui.xml.h:14
+msgid "Show _Toolbar"
+msgstr "Pokaži alatnu traku"
+
+#: src/ggv-ui.xml.h:15
+msgid "Show/hide the menus"
+msgstr "Pokaži/sakrij izbornike"
+
+#: src/ggv-ui.xml.h:16
+msgid "Show/hide the sidebar"
+msgstr "Pokaži/sakrij rubnu traku"
+
+#: src/ggv-ui.xml.h:17
+msgid "Show/hide the statusbar"
+msgstr "Pokaži/sakrij statusnu traku"
+
+#: src/ggv-ui.xml.h:18
+msgid "Show/hide the toolbar"
+msgstr "Pokaži/sakrij alatnu traku"
+
+#: src/ggv-ui.xml.h:19
+msgid "Toggle fullscreen mode"
+msgstr "Preklapanje na način rada preko cijelog zaslona"
+
+#: src/ggv-ui.xml.h:20
+msgid "_About"
+msgstr "_O"
+
+#: src/ggv-ui.xml.h:21
+msgid "_Close"
+msgstr "_Zatvori"
+
+#: src/ggv-ui.xml.h:22
+msgid "_Contents"
+msgstr "_Sadržaj"
+
+#: src/ggv-ui.xml.h:25
+msgid "_Fullscreen mode"
+msgstr "Cijeli zaslon mod"
+
+#: src/ggv-ui.xml.h:26
+msgid "_Help"
+msgstr "_Pomoć"
+
+#: src/ggv-ui.xml.h:27
+msgid "_Layout"
+msgstr "Iz_gled"
+
+#: src/ggv-ui.xml.h:28
+msgid "_Open"
+msgstr "_Otvori"
+
+#: src/ggv-ui.xml.h:29
+msgid "_Reload"
+msgstr "_Ponovno učitavanje"
+
+#: src/ggv-window.c:273 src/ggv-window.c:373 src/ggv-window.c:601
+#: src/ggv-window.c:641 src/ggv-window.c:951 src/ggv-window.c:1286
+#, c-format
+msgid ""
+"Unable to load file:\n"
+"%s"
+msgstr ""
+"Ne mogu učitati datoteku:\n"
+"%s"
+
+#: src/ggv-window.c:312 src/ggv-window.c:1031
+msgid "GGV: no document loaded"
+msgstr "GGV: dokument nije učitan"
+
+#: src/ggv-window.c:327
+msgid "Select a PostScript document"
+msgstr "Odaberite PostScript dokument"
+
+#: src/ggv-window.c:513
+msgid "Jaka Mocnik (current maintainer)"
+msgstr "Jaka Moćnik (trenutno održava)"
+
+#: src/ggv-window.c:523
+msgid "And many more..."
+msgstr "I mnogi drugi..."
+
+#: src/ggv-window.c:530
+msgid "translator_credits"
+msgstr "lokalizacija@linux.hr"
+
+#: src/ggv-window.c:547
+msgid "Gnome Ghostview"
+msgstr "Gnome Ghostview"
+
+#: src/ggv-window.c:550
+msgid "The GNOME PostScript document previewer"
+msgstr "Gnomov preglednik PostScript dokumente"
+
+#: src/ggv-window.c:1077
+msgid "Open a file."
+msgstr "Otvori datoteku."
+
+#: src/ggv-window.c:1229
+msgid "GGV: "
+msgstr "GGV: "
+
+#: src/ggvutils.c:52
+msgid "Portrait"
+msgstr "Portret"
+
+#: src/ggvutils.c:53
+msgid "Landscape"
+msgstr "Položeno"
+
+#: src/ggvutils.c:54
+msgid "Upside Down"
+msgstr "Naopačke"
+
+#: src/ggvutils.c:55
+msgid "Seascape"
+msgstr "Morski krajolik"
+
+#: src/ggvutils.c:63
+msgid "inch"
+msgstr "palac"
+
+#: src/ggvutils.c:64
+msgid "mm"
+msgstr "mm"
+
+#: src/ggvutils.c:65
+msgid "cm"
+msgstr "cm"
+
+#: src/ggvutils.c:66
+msgid "point"
+msgstr "točka"
+
+#: src/ggvutils.c:89
+msgid "None"
+msgstr "Nijedan"
+
+#: src/ggvutils.c:89
+msgid "Fit to page width"
+msgstr "Prilagodi prema širini stranice"
+
+#: src/ggvutils.c:89
+msgid "Fit to page size"
+msgstr "Prilagodi prema veličini stranice"
+
+#: src/ggvutils.c:297
+#, c-format
+msgid "Unable to load ggv stock icon '%s'\n"
+msgstr "Ne mogu učitati ggv sličicu '%s'\n"
+
+#: src/gtkgs.c:358
+msgid "No document loaded."
+msgstr "Dokument nije učitan."
+
+#: src/gtkgs.c:476
+msgid "File is not a valid PostScript document."
+msgstr "Ova datoteka nije valjani PostScript dokument"
+
+#: src/gtkgs.c:1021
+msgid "Broken pipe."
+msgstr "Prekinuti cjevovod."
+
+#: src/gtkgs.c:1210
+msgid "Interpreter failed."
+msgstr "Greška interpretera."
+
+#. report error
+#: src/gtkgs.c:1314
+#, c-format
+msgid "Error while decompressing file %s:\n"
+msgstr "Greška pri otpakiravanju datoteke %s:\n"
+
+#: src/gtkgs.c:1424
+#, c-format
+msgid "Error while converting pdf file %s:\n"
+msgstr "Greška pri konverziji pdf datoteke %s:\n"
+
+#: src/gtkgs.c:1758
+#, c-format
+msgid "Cannot open file %s.\n"
+msgstr "Ne mogu otvoriti datoteku %s.\n"
+
+#: src/gtkgs.c:1760
+msgid "File is not readable."
+msgstr "Datoteka nije čitljiva."
+
+#: src/gtkgs.c:1780
+#, c-format
+msgid "Error while scanning file %s\n"
+msgstr "Greška pri skeniranju datoteke %s\n"
+
+#: src/gtkgs.c:1783
+msgid "The file is not a PostScript document."
+msgstr "Ova datoteka nije PostScript dokument."
+
+#: src/gtkgs.c:1814
+msgid "Document loaded."
+msgstr "Dokument učitan."
+
+#: src/main.c:64
+#, c-format
+msgid "Invalid geometry string \"%s\"\n"
+msgstr "Neispravan znakovni niz za geometriju \"%s\"\n"
+
+#: src/main.c:183
+msgid "Specify the number of empty windows to open."
+msgstr "Navedite broj praznih prozora koje treba otvoriti."
+
+#: src/main.c:184
+msgid "Number of empty windows"
+msgstr "Broj praznih prozora"
+
+#: src/main.c:186
+msgid "X geometry specification (see \"X\" man page)."
+msgstr "Specifikacije X geometrije (pogledajte \"X\" man stranicu)."
+
+#: src/main.c:187
+msgid "GEOMETRY"
+msgstr "GEOMETRIJA"
+
+#: src/main.c:233
+msgid "Could not initialize Bonobo!\n"
+msgstr "Ne mogu inicijalizirati Bonobo!\n"
+

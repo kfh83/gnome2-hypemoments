@@ -1,0 +1,370 @@
+# gnome-volume-manager Finnish Translation
+# Suomennos: http://gnome-fi.org/
+# Copyright (C) 2004-2005 Free Software Foundation, Inc.
+# Tommi Vainikainen <Tommi.Vainikainen@iki.fi>, 2004-2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-volume-manager\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-04-04 14:26+0300\n"
+"PO-Revision-Date: 2005-04-04 14:27+0300\n"
+"Last-Translator: Tommi Vainikainen <Tommi.Vainikainen@iki.fi>\n"
+"Language-Team: Finnish <gnome-fi-laatu@lists.sourceforge.net>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../gnome-volume-manager.schemas.in.h:1
+msgid "':' delimited list of paths to check for autorun binaries and scripts."
+msgstr ""
+"\":\"-eroteltu luettelo poluista, joista itsekäynnistyviä binäärejä ja "
+"komentotiedostoja haetaan."
+
+#: ../gnome-volume-manager.schemas.in.h:2
+msgid "Automount removable drives"
+msgstr "Liitä irrotettavat asemat automaattisesti"
+
+#: ../gnome-volume-manager.schemas.in.h:3
+msgid "Automount removable media"
+msgstr "Liitä irrotettavat mediat automaattisesti"
+
+#: ../gnome-volume-manager.schemas.in.h:4
+msgid "Autorun nautilus"
+msgstr "Itsekäynnistä nautilus"
+
+#: ../gnome-volume-manager.schemas.in.h:5
+msgid "Autorun path"
+msgstr "Itsekäynnistyspolku"
+
+#: ../gnome-volume-manager.schemas.in.h:6
+msgid "CD burn command"
+msgstr "CD-polttokomento"
+
+#: ../gnome-volume-manager.schemas.in.h:7
+msgid "CD play command"
+msgstr "CD-soittokomento"
+
+#: ../gnome-volume-manager.schemas.in.h:8
+msgid ""
+"Command to run when a digital camera is connected or media from a digital "
+"camera is inserted."
+msgstr ""
+"Digikamera yhdistettäessä tai digikameran media lisättäessä suoritettava "
+"komento."
+
+#: ../gnome-volume-manager.schemas.in.h:9
+msgid "Command to run when a video DVD is inserted."
+msgstr "Video-DVD:n lisäämisessä suoritettava komento."
+
+#: ../gnome-volume-manager.schemas.in.h:10
+msgid "Command to run when an audio CD is inserted."
+msgstr "Ääni-CD:n lisäämisessä suoritettava komento."
+
+#: ../gnome-volume-manager.schemas.in.h:11
+msgid "Command to run when an empty CD is inserted."
+msgstr "Tyhjän CD:n lisäämisessä suoritettava komento."
+
+#: ../gnome-volume-manager.schemas.in.h:12
+msgid "Command to run when the eject button on a optical drive is pressed."
+msgstr "Optisen aseman avauspainiketta painettaessa suoritettava komento."
+
+#: ../gnome-volume-manager.schemas.in.h:13
+msgid "DVD play command"
+msgstr "DVD:n toistokomento"
+
+#: ../gnome-volume-manager.schemas.in.h:14
+msgid "Eject command"
+msgstr "Avauskomento"
+
+#: ../gnome-volume-manager.schemas.in.h:15
+msgid "Open nautilus on removeable media insert."
+msgstr "Avaa nautilus irrotettavaa mediaa lisättäessä."
+
+#: ../gnome-volume-manager.schemas.in.h:16
+msgid "Perform autorun"
+msgstr "Suorita itsekäynnistys"
+
+#: ../gnome-volume-manager.schemas.in.h:17
+msgid "Photo management command"
+msgstr "Valokuvien hallintakomento"
+
+#: ../gnome-volume-manager.schemas.in.h:18
+msgid "Play inserted audio CD's"
+msgstr "Toista lisätyt ääni-CD:t"
+
+#: ../gnome-volume-manager.schemas.in.h:19
+msgid "Play inserted video DVDs"
+msgstr "Toista lisätyt video-DVD:t"
+
+#: ../gnome-volume-manager.schemas.in.h:20
+msgid "Run CD burn command"
+msgstr "Suorita CD-polttokomento"
+
+#: ../gnome-volume-manager.schemas.in.h:21
+msgid "Run photo management command"
+msgstr "Suorita valokuvien hallintakomento"
+
+#: ../gnome-volume-manager.schemas.in.h:22
+msgid ""
+"Whether autorun programs (binaries and scripts located in 'autorun_path') "
+"are run on newly mounted media."
+msgstr ""
+"Suoritetaanko uudella liitetyllä medialla sijaitsevat itsekäynnistyvät "
+"ohjelmat (binäärit ja komentotiedostot, jotka löytyvät itsekäynnistys-"
+"polusta, \"autorun_path\")."
+
+#: ../gnome-volume-manager.schemas.in.h:23
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"drives when they are inserted."
+msgstr ""
+"Liittääkö gnome-volume-manager irrotettavat massamuistiasemat itsestään."
+
+#: ../gnome-volume-manager.schemas.in.h:24
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"media when they are inserted."
+msgstr ""
+"Liittääkö gnome-volume-manager irrotettavat massamuistimediat itsestään."
+
+#: ../gnome-volume-manager.schemas.in.h:25
+msgid ""
+"Whether, when a blank CD is inserted, gnome-volume-manager should run "
+"'autoburn_cdr_command'."
+msgstr ""
+"Suorittaako gnome-volume-manager itsepolttokomennon (\"autoburn_cdr_command"
+"\"), kun tyhjä CD laitetaan asemaan."
+
+#: ../gnome-volume-manager.schemas.in.h:26
+msgid ""
+"Whether, when a digital camera is connected or media from a digital camera "
+"is inserted, gnome-volume-manager should run 'autophoto_command'."
+msgstr ""
+"Suorittaako gnome-volume-manager valokuvakomennon (\"autophoto_command\") "
+"yhdistettäessä digikamera tai lisättäessä digikameran media."
+
+#: ../gnome-volume-manager.schemas.in.h:27
+msgid ""
+"Whether, when a video DVD is inserted, gnome-volume-manager should run "
+"'autoplay_dvd_command'."
+msgstr ""
+"Suorittaako gnome-volume-manager dvd:n toistokomennon (\"autoplay_dvd_command"
+"\") lisättäessä video-DVD."
+
+#: ../gnome-volume-manager.schemas.in.h:28
+msgid ""
+"Whether, when an audio CD is inserted, gnome-volume-manager should run "
+"'autoplay_cda_command'."
+msgstr ""
+"Suorittaako gnome-volume-manager CD:n toistokomennon (\"autoplay_cda_command"
+"\") lisättäessä ääni-CD."
+
+#: ../gnome-volume-properties.desktop.in.h:1
+msgid "Configure management of removable drives and media"
+msgstr "Muokkaa irrotettavien asemien ja medioiden hallinta-asetuksia"
+
+#: ../gnome-volume-properties.desktop.in.h:2
+msgid "Removable Drives and Media"
+msgstr "Irrotettavat asemat ja mediat"
+
+#: ../gnome-volume-properties.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: ../gnome-volume-properties.glade.h:2
+msgid "*"
+msgstr "×"
+
+#: ../gnome-volume-properties.glade.h:3
+msgid "<b>Audio CD Discs</b>"
+msgstr "<b>Ääni-CD-levyt</b>"
+
+#: ../gnome-volume-properties.glade.h:4
+msgid "<b>Blank CD and DVD Discs</b>"
+msgstr "<b>Tyhjät CD- ja DVD-levyt</b>"
+
+#: ../gnome-volume-properties.glade.h:5
+msgid "<b>Digital Camera</b>"
+msgstr "<b>Digikamera</b>"
+
+#: ../gnome-volume-properties.glade.h:6
+msgid "<b>Removable Storage</b>"
+msgstr "<b>Irrotettava massamuisti</b>"
+
+#: ../gnome-volume-properties.glade.h:7
+msgid "<b>Video DVD Discs</b>"
+msgstr "<b>DVD-videolevyt</b>"
+
+#: ../gnome-volume-properties.glade.h:8
+msgid "Browse _removable media when inserted"
+msgstr "Selaa _irrotettavaa mediaa lisättäessä"
+
+#: ../gnome-volume-properties.glade.h:9
+msgid "C_ommand:"
+msgstr "K_omento:"
+
+#: ../gnome-volume-properties.glade.h:10
+msgid "Co_mmand:"
+msgstr "Ko_mento:"
+
+#: ../gnome-volume-properties.glade.h:11
+msgid "Comman_d:"
+msgstr "Koment_o:"
+
+#: ../gnome-volume-properties.glade.h:12
+msgid "Command:"
+msgstr "Komento:"
+
+#: ../gnome-volume-properties.glade.h:13
+msgid "Drives and Media Preferences"
+msgstr "Asemien ja medioiden asetukset"
+
+#: ../gnome-volume-properties.glade.h:14
+msgid "Import digital _photographs when connected"
+msgstr "Tuo digitaaliset _valokuvat yhdistettäessä"
+
+#: ../gnome-volume-properties.glade.h:15
+msgid "Mount removable media when _inserted"
+msgstr "Liitä irrotettavat _mediat lisättäessä"
+
+#: ../gnome-volume-properties.glade.h:16
+msgid "Multimedia"
+msgstr "Multimedia"
+
+#: ../gnome-volume-properties.glade.h:17
+msgid "Perform action on _blank discs when inserted"
+msgstr " Suorita toiminto _tyhjälle levylle lisättäessä"
+
+#: ../gnome-volume-properties.glade.h:18
+msgid "Play _audio CD discs when inserted"
+msgstr "Toista _ääni-CD:t lisättäessä"
+
+#: ../gnome-volume-properties.glade.h:19
+msgid "Play _video DVD disks when inserted"
+msgstr "Toista _DVD-videot lisättäessä"
+
+#: ../gnome-volume-properties.glade.h:20
+msgid "Removable Drives and Media Preferences"
+msgstr "Irrotettavien asemien ja medioiden asetukset"
+
+#: ../gnome-volume-properties.glade.h:21
+msgid "Storage"
+msgstr "Tallennus"
+
+#: ../gnome-volume-properties.glade.h:22
+msgid "_Auto-run programs on new drives and media"
+msgstr "Käynnistä ohjelmat uusilta asemilta ja medioilta _automaattisesti"
+
+#: ../gnome-volume-properties.glade.h:23
+msgid "_Mount removable drives when hot-plugged"
+msgstr "_Liitä irrotettavat asemat lennossa kiinnitettäessä"
+
+#: ../src/manager.c:229
+msgid "Run command from inserted media?"
+msgstr "Suorita komento liitetyltä medialta?"
+
+#: ../src/manager.c:231
+#, c-format
+msgid "The file \"%s\" on the inserted media is an auto-run file."
+msgstr "Tiedosto \"%s\" liitetyllä medialla on automaattisuoritustiedosto."
+
+#: ../src/manager.c:236
+msgid "_Run Command"
+msgstr "_Suorita komento"
+
+#: ../src/manager.c:319
+msgid "Import photos from device?"
+msgstr "Tuo valokuvat laitteelta?"
+
+#: ../src/manager.c:322
+msgid ""
+"There are photos on the inserted media. Would you like to import these "
+"photos into your photo album?"
+msgstr ""
+"Lisätyllä medialla on valokuvia. Tuodaanko nämä valokuvat sinun valokuva-"
+"albumiisi?"
+
+#: ../src/manager.c:328 ../src/manager.c:375
+msgid "_Import Photos"
+msgstr "_Tuo valokuvat"
+
+#: ../src/manager.c:367
+msgid "Import photos from camera?"
+msgstr "Tuo valokuvat kamerasta?"
+
+#: ../src/manager.c:370
+msgid ""
+"There are photos on the plugged-in camera. Would you like to import these "
+"photos into your photo album?"
+msgstr ""
+"Liitetyssä kamerassa on valokuvia. Tuodaanko nämä valokuvat sinun valokuva-"
+"albumiisi?"
+
+#: ../src/manager.c:558
+msgid "Browse files or play tracks from disc?"
+msgstr "Selaa tiedostoja tai toista levyn raitoja?"
+
+#: ../src/manager.c:562
+msgid ""
+"There are both audio tracks and data files on the inserted disc. Choose if "
+"you want to play the audio tracks to listen to music or browse the files to "
+"manage the stored data."
+msgstr ""
+"Lisätyllä levyllä on sekä ääniraitoja että tiedostoja. Haluatko toistaa "
+"ääniraitoja kuunnellaksesi musiikkia vai selata tallennettuja tiedostoja?"
+
+#: ../src/manager.c:568
+msgid "_Browse Files"
+msgstr "S_elaa tiedostoja"
+
+#: ../src/manager.c:570
+msgid "_Play Tracks"
+msgstr "_Toista raitoja"
+
+#: ../src/properties.c:187
+#, c-format
+msgid ""
+"Error starting gnome-volume-manager daemon:\n"
+"%s"
+msgstr ""
+"Virhe käynnistettäessä gnome-volume-manager-palvelua:\n"
+"%s"
+
+#: ../src/properties.c:375
+msgid "Volume management not supported"
+msgstr "Taltioden hallinta ei tuettu"
+
+#: ../src/properties.c:377
+msgid ""
+"The \"hald\" service is required but not currently running. Enable the "
+"service and rerun this applet, or contact your system administrator."
+msgstr ""
+"\"hald\"-palvelu tarvitaan, mutta se ei ole käynnissä. Ota palvelu käyttöön "
+"ja käynnistä tämä sovelma uudelleen, tai ota yhteys järjestelmän "
+"ylläpitäjään."
+
+#: ../src/properties.c:400
+msgid "Could not load the main interface"
+msgstr "Pääkäyttöliittymää ei voitu ladata"
+
+#: ../src/properties.c:403
+msgid "Please make sure that the volume manager is properly installed"
+msgstr "Varmista, että taltionhallinta on oikein asennettu"
+
+#~ msgid ""
+#~ "The file \"%s\" on inserted media is auto-run file. It will run some "
+#~ "command for you, usually open folders or start application."
+#~ msgstr ""
+#~ "Tiedosto \"%s\" lisätyllä medialla on automaattisuoritustiedosto. Se "
+#~ "suorittaa jonkin komennon sinulle yleensä avatakseen kansioita tai "
+#~ "käynnistääkseen sovelluksen."
+
+#~ msgid "Play DVD Videos when inserted"
+#~ msgstr "Toista DVD-videot lisättäessä"
+
+#~ msgid "Do you want to run %s?"
+#~ msgstr "Haluatko suorittaa ohjelman %s?"
+
+#~ msgid "Auto-run programs on new drives and media"
+#~ msgstr "Käynnistä ohjelmat uusilta asemilta ja medioilta automaattisesti"

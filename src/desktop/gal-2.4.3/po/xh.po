@@ -1,0 +1,1106 @@
+# Xhosa translation of gal
+# Copyright (C) 2005 Canonical Ltd.
+# This file is distributed under the same license as the gal package.
+# Translation by Canonical Ltd <translations@canonical.com> with thanks to
+# Translation World CC in South Africa, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gal\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-04-01 13:02+0200\n"
+"PO-Revision-Date: 2005-03-30 21:55+0200\n"
+"Last-Translator: Canonical Ltd <translations@canonical.com>\n"
+"Language-Team: Xhosa <xh-translate@ubuntu.com>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../gal/a11y/e-table/gal-a11y-e-cell-popup.c:122
+msgid "popup"
+msgstr "qhashumbisa"
+
+#. action name
+#: ../gal/a11y/e-table/gal-a11y-e-cell-popup.c:123
+msgid "popup a child"
+msgstr "qhashumbisa inkqubo engumntwana"
+
+#: ../gal/a11y/e-table/gal-a11y-e-cell-text.c:612
+msgid "edit"
+msgstr "hlela"
+
+#: ../gal/a11y/e-table/gal-a11y-e-cell-text.c:613
+msgid "begin editing this cell"
+msgstr "qalisa ukuhlela le seli"
+
+#: ../gal/a11y/e-table/gal-a11y-e-cell-toggle.c:150
+msgid "toggle"
+msgstr "sebenzisa njengeqhosha"
+
+#. action name
+#: ../gal/a11y/e-table/gal-a11y-e-cell-toggle.c:151
+msgid "toggle the cell"
+msgstr "sebenzisa njengeqhosha i-cell"
+
+#: ../gal/a11y/e-table/gal-a11y-e-cell-tree.c:168
+msgid "expand"
+msgstr "yandisa"
+
+#: ../gal/a11y/e-table/gal-a11y-e-cell-tree.c:169
+msgid "expands the row in the ETree containing this cell"
+msgstr "yandisa umgca kwi ETree equlethe le cell"
+
+#: ../gal/a11y/e-table/gal-a11y-e-cell-tree.c:174
+msgid "collapse"
+msgstr "dilika"
+
+#: ../gal/a11y/e-table/gal-a11y-e-cell-tree.c:175
+msgid "collapses the row in the ETree containing this cell"
+msgstr "idiliza umgca kwi ETree equletha le-cell"
+
+#: ../gal/a11y/e-table/gal-a11y-e-cell.c:107
+msgid "Table Cell"
+msgstr "i-Cell yeTheyibhile"
+
+#: ../gal/a11y/e-table/gal-a11y-e-table-click-to-add.c:42
+#: ../gal/a11y/e-table/gal-a11y-e-table-click-to-add.c:117
+#: ../gal/e-table/e-table-click-to-add.c:575
+msgid "click to add"
+msgstr "cofa ukudibanisa"
+
+#: ../gal/a11y/e-table/gal-a11y-e-table-click-to-add.c:51
+msgid "click"
+msgstr "cofa"
+
+#: ../gal/e-table/e-cell-combo.c:173
+msgid "popup list"
+msgstr "uluhlu lokuqhushumbisa"
+
+#: ../gal/e-table/e-cell-date.c:51
+msgid "?"
+msgstr "?"
+
+#: ../gal/e-table/e-cell-date.c:58
+msgid "%l:%M %p"
+msgstr "i-%l:%M %p"
+
+#: ../gal/e-table/e-cell-date.c:66
+msgid "Today %l:%M %p"
+msgstr "Namhlanje %l:%M %p"
+
+#: ../gal/e-table/e-cell-date.c:76
+msgid "Yesterday %l:%M %p"
+msgstr "Izolo %l:%M %p"
+
+#: ../gal/e-table/e-cell-date.c:88
+msgid "%a %l:%M %p"
+msgstr "i-%a %l:%M %p"
+
+#: ../gal/e-table/e-cell-date.c:96
+msgid "%b %d %l:%M %p"
+msgstr "i-%b %d %l:%M %p"
+
+#: ../gal/e-table/e-cell-date.c:98
+msgid "%b %d %Y"
+msgstr "i-%b %d %Y"
+
+#: ../gal/e-table/e-cell-pixbuf.c:392
+msgid "Selected Column"
+msgstr "Ikholam Ekhethiweyo"
+
+#: ../gal/e-table/e-cell-pixbuf.c:399
+msgid "Focused Column"
+msgstr "Ikholam Engqaliweyo"
+
+#: ../gal/e-table/e-cell-pixbuf.c:406
+msgid "Unselected Column"
+msgstr "Ikholam Engakhethwanga"
+
+#: ../gal/e-table/e-cell-text.c:1737
+msgid "Strikeout Column"
+msgstr "Ikholam Ekrweliweyo"
+
+#: ../gal/e-table/e-cell-text.c:1744
+msgid "Underline Column"
+msgstr "Krwela ngaphantsi kweKholam"
+
+#: ../gal/e-table/e-cell-text.c:1751
+msgid "Bold Column"
+msgstr "Ikholam Engqindilili"
+
+#: ../gal/e-table/e-cell-text.c:1758
+msgid "Color Column"
+msgstr "Ikholam Yombala"
+
+#: ../gal/e-table/e-cell-text.c:1765 ../gal/e-text/e-text.c:3596
+#: ../gal/e-text/e-text.c:3597 ../gal/menus/gal-define-views-model.c:178
+msgid "Editable"
+msgstr "Ehlelekayo"
+
+#: ../gal/e-table/e-cell-text.c:1772
+msgid "BG Color Column"
+msgstr "Ikholam Yombala we BG"
+
+#: ../gal/e-table/e-table-click-to-add.c:496
+#: ../gal/e-table/e-table-field-chooser-dialog.c:88
+#: ../gal/e-table/e-table-field-chooser-item.c:660
+#: ../gal/e-table/e-table-field-chooser.c:91
+#: ../gal/e-table/e-table-header-item.c:1830
+#: ../gal/e-table/e-table-selection-model.c:316
+#: ../gal/widgets/e-categories.c:123 ../gal/widgets/e-categories.c:124
+msgid "Header"
+msgstr "Okubhalwe emantla ephepha"
+
+#: ../gal/e-table/e-table-click-to-add.c:503
+#: ../gal/e-table/e-table-selection-model.c:309 ../gal/e-table/e-table.c:3341
+#: ../gal/e-table/e-tree-selection-model.c:795 ../gal/e-text/e-text.c:3460
+#: ../gal/e-text/e-text.c:3461
+msgid "Model"
+msgstr "iModeli"
+
+#: ../gal/e-table/e-table-click-to-add.c:510
+msgid "Message"
+msgstr "Umyalezo"
+
+#: ../gal/e-table/e-table-click-to-add.c:517
+#: ../gal/e-table/e-table-field-chooser-item.c:667
+#: ../gal/e-table/e-table-group-container.c:967
+#: ../gal/e-table/e-table-group-container.c:968 ../gal/e-text/e-text.c:3638
+#: ../gal/e-text/e-text.c:3639
+msgid "Width"
+msgstr "Ububanzi"
+
+#: ../gal/e-table/e-table-click-to-add.c:524
+#: ../gal/e-table/e-table-field-chooser-item.c:674
+#: ../gal/e-table/e-table-group-container.c:960
+#: ../gal/e-table/e-table-group-container.c:961 ../gal/e-text/e-text.c:3646
+#: ../gal/e-text/e-text.c:3647
+msgid "Height"
+msgstr "Umphakamo"
+
+#: ../gal/e-table/e-table-config-no-group.glade.h:1
+#: ../gal/e-table/e-table-config.glade.h:1
+msgid "<- _Remove"
+msgstr "<- _Shenxisa"
+
+#: ../gal/e-table/e-table-config-no-group.glade.h:2
+#: ../gal/e-table/e-table-config.glade.h:2
+msgid "A_vailable Fields:"
+msgstr "Iindawo Ezifu_manekayo:"
+
+#: ../gal/e-table/e-table-config-no-group.glade.h:3
+#: ../gal/e-table/e-table-config.glade.h:3
+msgid "Ascending"
+msgstr "Enyukayo"
+
+#: ../gal/e-table/e-table-config-no-group.glade.h:4
+#: ../gal/e-table/e-table-config.glade.h:4
+msgid "Clear All"
+msgstr "Cima Konke"
+
+#: ../gal/e-table/e-table-config-no-group.glade.h:5
+#: ../gal/e-table/e-table-config.glade.h:5
+msgid "Descending"
+msgstr "Iyehla"
+
+#: ../gal/e-table/e-table-config-no-group.glade.h:6
+#: ../gal/e-table/e-table-config.glade.h:6
+msgid "Description"
+msgstr "Inkcazo"
+
+#: ../gal/e-table/e-table-config-no-group.glade.h:7
+#: ../gal/e-table/e-table-config.glade.h:7
+msgid "Group"
+msgstr "Iqela"
+
+#: ../gal/e-table/e-table-config-no-group.glade.h:8
+#: ../gal/e-table/e-table-config.glade.h:8
+msgid "Group Items By"
+msgstr "Hlanganisa Izinto Nge"
+
+#: ../gal/e-table/e-table-config-no-group.glade.h:9
+#: ../gal/e-table/e-table-config.glade.h:9
+msgid "Move _Down"
+msgstr "Shenxisela _Phantsi"
+
+#: ../gal/e-table/e-table-config-no-group.glade.h:10
+#: ../gal/e-table/e-table-config.glade.h:10
+msgid "Move _Up"
+msgstr "Shenxisela Phez_ulu"
+
+#: ../gal/e-table/e-table-config-no-group.glade.h:11
+msgid "Sh_ow these fields in order:"
+msgstr "B_onisa ezi ndawo ngolungelelwano:"
+
+#: ../gal/e-table/e-table-config-no-group.glade.h:12
+#: ../gal/e-table/e-table-config.glade.h:11
+msgid "Show Fields"
+msgstr "Bonisa Iindawo"
+
+#: ../gal/e-table/e-table-config-no-group.glade.h:13
+#: ../gal/e-table/e-table-config.glade.h:12
+msgid "Show field in View"
+msgstr "Bonisa indawo kokuBonakalayo"
+
+#: ../gal/e-table/e-table-config-no-group.glade.h:14
+#: ../gal/e-table/e-table-config.glade.h:13
+msgid "Sort"
+msgstr "Hlela"
+
+#: ../gal/e-table/e-table-config-no-group.glade.h:15
+#: ../gal/e-table/e-table-config.glade.h:14
+msgid "Sort Items By"
+msgstr "Hlela Izinto Nge"
+
+#: ../gal/e-table/e-table-config-no-group.glade.h:16
+#: ../gal/e-table/e-table-config.glade.h:15
+msgid "Then By"
+msgstr "Kuze Nge"
+
+#: ../gal/e-table/e-table-config-no-group.glade.h:17
+#: ../gal/e-table/e-table-config.glade.h:16
+msgid "_Add ->"
+msgstr "_Dibanisa ->"
+
+#: ../gal/e-table/e-table-config-no-group.glade.h:18
+#: ../gal/e-table/e-table-config.glade.h:17
+msgid "_Fields Shown..."
+msgstr "_Iindawo Ezibonisiweyo..."
+
+#: ../gal/e-table/e-table-config-no-group.glade.h:19
+#: ../gal/e-table/e-table-config.glade.h:20
+msgid "_Sort..."
+msgstr "_Hlela..."
+
+#: ../gal/e-table/e-table-config-no-group.glade.h:20
+#: ../gal/e-table/e-table-config.glade.h:21
+msgid "dialog1"
+msgstr "unxibelelwano1"
+
+#: ../gal/e-table/e-table-config.c:152
+msgid "State"
+msgstr "Isimo"
+
+#: ../gal/e-table/e-table-config.c:309 ../gal/e-table/e-table-config.c:351
+msgid "(Ascending)"
+msgstr "(Iyenyuka)"
+
+#: ../gal/e-table/e-table-config.c:309 ../gal/e-table/e-table-config.c:351
+msgid "(Descending)"
+msgstr "(Iyehla)"
+
+#: ../gal/e-table/e-table-config.c:316
+msgid "Not sorted"
+msgstr "Azihlelwanga"
+
+#: ../gal/e-table/e-table-config.c:357
+msgid "No grouping"
+msgstr "Akukho kuhlanganiswa"
+
+#: ../gal/e-table/e-table-config.glade.h:18
+msgid "_Group By..."
+msgstr "_Hlanganisa Nge..."
+
+#: ../gal/e-table/e-table-config.glade.h:19
+msgid "_Show these fields in order:"
+msgstr "_Bonisa ezi ndawo ngolungelelwano:"
+
+#: ../gal/e-table/e-table-field-chooser-dialog.c:74
+#: ../gal/e-table/e-table-field-chooser-item.c:646
+#: ../gal/e-table/e-table-field-chooser.c:77
+#: ../gal/e-table/e-table-header-item.c:1809
+msgid "DnD code"
+msgstr "ikhowudi ye DnD"
+
+#: ../gal/e-table/e-table-field-chooser-dialog.c:81
+#: ../gal/e-table/e-table-field-chooser-item.c:653
+#: ../gal/e-table/e-table-field-chooser.c:84
+#: ../gal/e-table/e-table-header-item.c:1823
+msgid "Full Header"
+msgstr "Okubhalwe emantla ephepha Okuzeleyo"
+
+#: ../gal/e-table/e-table-field-chooser-dialog.c:123
+msgid "Add a column..."
+msgstr "Dibanisa umqulu..."
+
+#: ../gal/e-table/e-table-field-chooser.glade.h:1
+msgid "Field Chooser"
+msgstr "Isikhethi-Ndawo"
+
+#: ../gal/e-table/e-table-field-chooser.glade.h:2
+msgid ""
+"To add a column to your table, drag it into\n"
+"the location in which you want it to appear."
+msgstr ""
+"Ukuze udibanise ikholam kwitheyibhile yakho, yitsalele kwi\n"
+"ndawo apho ufuna ivele khona."
+
+#: ../gal/e-table/e-table-group-container.c:346
+#, c-format
+msgid "%s : %s (%d item)"
+msgstr "%s : %s (%d into)"
+
+#: ../gal/e-table/e-table-group-container.c:347
+#, c-format
+msgid "%s : %s (%d items)"
+msgstr "%s : %s (%d izinto)"
+
+#: ../gal/e-table/e-table-group-container.c:352
+#, c-format
+msgid "%s (%d item)"
+msgstr "%s (%d into)"
+
+#: ../gal/e-table/e-table-group-container.c:353
+#, c-format
+msgid "%s (%d items)"
+msgstr "%s (%d izinto)"
+
+#: ../gal/e-table/e-table-group-container.c:897
+#: ../gal/e-table/e-table-group-container.c:898
+msgid "Alternating Row Colors"
+msgstr "Imibala Yemigca Ebolekisanayo"
+
+#: ../gal/e-table/e-table-group-container.c:904
+#: ../gal/e-table/e-table-group-container.c:905 ../gal/e-table/e-tree.c:3267
+#: ../gal/e-table/e-tree.c:3268
+msgid "Horizontal Draw Grid"
+msgstr "iGridi Yomzobo Ethe tyaba"
+
+#: ../gal/e-table/e-table-group-container.c:911
+#: ../gal/e-table/e-table-group-container.c:912 ../gal/e-table/e-tree.c:3273
+#: ../gal/e-table/e-tree.c:3274
+msgid "Vertical Draw Grid"
+msgstr "iGridi Yomzobo Ethe nkqo"
+
+#: ../gal/e-table/e-table-group-container.c:918
+#: ../gal/e-table/e-table-group-container.c:919 ../gal/e-table/e-tree.c:3279
+#: ../gal/e-table/e-tree.c:3280
+msgid "Draw focus"
+msgstr "Zoba incam"
+
+#: ../gal/e-table/e-table-group-container.c:925
+#: ../gal/e-table/e-table-group-container.c:926
+msgid "Cursor mode"
+msgstr "Imkqubo yekhesa"
+
+#: ../gal/e-table/e-table-group-container.c:932
+#: ../gal/e-table/e-table-group-container.c:933
+msgid "Selection model"
+msgstr "Imodeli yokhetho"
+
+#: ../gal/e-table/e-table-group-container.c:939
+#: ../gal/e-table/e-table-group-container.c:940 ../gal/e-table/e-table.c:3313
+#: ../gal/e-table/e-tree.c:3261 ../gal/e-table/e-tree.c:3262
+msgid "Length Threshold"
+msgstr "Umda Wobude"
+
+#: ../gal/e-table/e-table-group-container.c:946
+#: ../gal/e-table/e-table-group-container.c:947 ../gal/e-table/e-table.c:3320
+#: ../gal/e-table/e-tree.c:3293 ../gal/e-table/e-tree.c:3294
+msgid "Uniform row height"
+msgstr "Umphakamo womgca ofanayo"
+
+#: ../gal/e-table/e-table-group-container.c:953
+#: ../gal/e-table/e-table-group-container.c:954
+msgid "Frozen"
+msgstr "Igodole"
+
+#: ../gal/e-table/e-table-group-container.c:974
+msgid "Minimum width"
+msgstr "Ubuncinane bobubanzi"
+
+#: ../gal/e-table/e-table-group-container.c:975
+msgid "Minimum Width"
+msgstr "Ubuncinane Bobubanzi"
+
+#: ../gal/e-table/e-table-header-item.c:1471
+msgid "Customize Current View"
+msgstr "Zilungiselele ngendlela oyithandayo Okubonakalayo Okuqhubekayo"
+
+#: ../gal/e-table/e-table-header-item.c:1491
+msgid "Sort Ascending"
+msgstr "Hlela Ngokunyuka"
+
+#: ../gal/e-table/e-table-header-item.c:1492
+msgid "Sort Descending"
+msgstr "Hlela Ngokuhlayo"
+
+#: ../gal/e-table/e-table-header-item.c:1493
+msgid "Unsort"
+msgstr "Musa ukuhlela"
+
+#: ../gal/e-table/e-table-header-item.c:1495
+msgid "Group By This Field"
+msgstr "Hlanganisa Ngale Ndawo"
+
+#: ../gal/e-table/e-table-header-item.c:1496
+msgid "Group By Box"
+msgstr "Hlanganisa NgeBhokisi"
+
+#: ../gal/e-table/e-table-header-item.c:1498
+msgid "Remove This Column"
+msgstr "Shenxisa Lo Mqulu"
+
+#: ../gal/e-table/e-table-header-item.c:1499
+msgid "Add a Column..."
+msgstr "Dibanisa Umqulu..."
+
+#: ../gal/e-table/e-table-header-item.c:1501
+msgid "Alignment"
+msgstr "Ulungelelaniso"
+
+#: ../gal/e-table/e-table-header-item.c:1502
+msgid "Best Fit"
+msgstr "Okona Kulunga"
+
+#: ../gal/e-table/e-table-header-item.c:1503
+msgid "Format Columns..."
+msgstr "Iikholam Zokulungiselela..."
+
+#: ../gal/e-table/e-table-header-item.c:1505
+msgid "Customize Current View..."
+msgstr "Zilungisele ngendlela oyithandayo Okubonakalayo Okuqhubekayo..."
+
+#: ../gal/e-table/e-table-header-item.c:1816
+msgid "Fontset"
+msgstr "i-Fontset"
+
+#: ../gal/e-table/e-table-header-item.c:1837
+#: ../gal/e-table/e-table-sorter.c:172
+msgid "Sort Info"
+msgstr "Hlela i-Info"
+
+#: ../gal/e-table/e-table-header-item.c:1844
+#: ../gal/menus/gal-view-factory-etable.c:37
+msgid "Table"
+msgstr "iTheyibhile"
+
+#: ../gal/e-table/e-table-header-item.c:1851
+msgid "Tree"
+msgstr "Ubekelo lweenkqutyana ngokwemo-mthi"
+
+#: ../gal/e-table/e-table.c:3327
+msgid "Always Search"
+msgstr "Soloko Ukhangela"
+
+#: ../gal/e-table/e-table.c:3334
+msgid "Use click to add"
+msgstr "Sebenzisa ukucofa ukwenzela ukudibanisa"
+
+#: ../gal/e-table/e-tree-selection-model.c:781
+#: ../gal/widgets/e-selection-model-array.c:543
+msgid "Cursor Row"
+msgstr "Umgca weKhesa"
+
+#: ../gal/e-table/e-tree-selection-model.c:788
+#: ../gal/widgets/e-selection-model-array.c:550
+msgid "Cursor Column"
+msgstr "Umqulu weKhesa"
+
+#: ../gal/e-table/e-tree.c:3286 ../gal/e-table/e-tree.c:3287
+msgid "ETree table adapter"
+msgstr "Isilungisi setheybhile ye-ETree"
+
+#: ../gal/e-table/e-tree.c:3300 ../gal/e-table/e-tree.c:3301
+msgid "Always search"
+msgstr "Soloko ukhangela"
+
+#: ../gal/e-table/e-tree.c:3307
+msgid "Retro Look"
+msgstr "Inkangeleko ye-Retro"
+
+#: ../gal/e-table/e-tree.c:3308
+msgid "Draw lines and +/- expanders."
+msgstr "Zoba imigca kunye +/- nezandisi."
+
+#: ../gal/e-table/e-tree.c:3314
+msgid "Expander Size"
+msgstr "Ubungakanani Besandisi"
+
+#: ../gal/e-table/e-tree.c:3315
+msgid "Size of the expander arrow"
+msgstr "Ubungakanani besalathisa sesandisi"
+
+#: ../gal/e-text/e-text.c:2696
+msgid "Select All"
+msgstr "Khetha Konke"
+
+#: ../gal/e-text/e-text.c:2708
+msgid "Input Methods"
+msgstr "Iindlela Zongeniso"
+
+#: ../gal/e-text/e-text.c:3467 ../gal/e-text/e-text.c:3468
+msgid "Event Processor"
+msgstr "Isixhobo sokusebenza Sesehlo"
+
+#: ../gal/e-text/e-text.c:3474 ../gal/e-text/e-text.c:3475
+msgid "Text"
+msgstr "Umbhalo"
+
+#: ../gal/e-text/e-text.c:3481 ../gal/e-text/e-text.c:3482
+msgid "Bold"
+msgstr "Engqindilili"
+
+#: ../gal/e-text/e-text.c:3488 ../gal/e-text/e-text.c:3489
+msgid "Strikeout"
+msgstr "Krwela"
+
+#: ../gal/e-text/e-text.c:3495 ../gal/e-text/e-text.c:3496
+msgid "Anchor"
+msgstr "i-Ankile"
+
+#: ../gal/e-text/e-text.c:3503 ../gal/e-text/e-text.c:3504
+msgid "Justification"
+msgstr "Ulungelelaniso"
+
+#: ../gal/e-text/e-text.c:3510 ../gal/e-text/e-text.c:3511
+msgid "Clip Width"
+msgstr "Ububanzi be-Clip"
+
+#: ../gal/e-text/e-text.c:3517 ../gal/e-text/e-text.c:3518
+msgid "Clip Height"
+msgstr "Umphakamo we-Clip"
+
+#: ../gal/e-text/e-text.c:3524 ../gal/e-text/e-text.c:3525
+msgid "Clip"
+msgstr "i-Clip"
+
+#: ../gal/e-text/e-text.c:3531 ../gal/e-text/e-text.c:3532
+msgid "Fill clip rectangle"
+msgstr "Zalisa uxande lwe-clip"
+
+#: ../gal/e-text/e-text.c:3538 ../gal/e-text/e-text.c:3539
+msgid "X Offset"
+msgstr "i-X Offset"
+
+#: ../gal/e-text/e-text.c:3545 ../gal/e-text/e-text.c:3546
+msgid "Y Offset"
+msgstr "i-Y Offset"
+
+#: ../gal/e-text/e-text.c:3552 ../gal/e-text/e-text.c:3553
+msgid "Fill color"
+msgstr "Zalisa umbala"
+
+#: ../gal/e-text/e-text.c:3559 ../gal/e-text/e-text.c:3560
+#: ../gal/e-text/e-text.c:3567 ../gal/e-text/e-text.c:3568
+msgid "GDK fill color"
+msgstr "GDK zalisa umbala"
+
+#: ../gal/e-text/e-text.c:3574 ../gal/e-text/e-text.c:3575
+msgid "Fill stipple"
+msgstr "Zalisa umzobo ngokuchokoza"
+
+#: ../gal/e-text/e-text.c:3581 ../gal/e-text/e-text.c:3582
+msgid "Text width"
+msgstr "Ububanzi bombhalo"
+
+#: ../gal/e-text/e-text.c:3588 ../gal/e-text/e-text.c:3589
+msgid "Text height"
+msgstr "Umphakamo wombhalo"
+
+#: ../gal/e-text/e-text.c:3603 ../gal/e-text/e-text.c:3604
+msgid "Use ellipsis"
+msgstr "Sebenzisa ukushiywa kwamagama kwisivakalisi"
+
+#: ../gal/e-text/e-text.c:3610 ../gal/e-text/e-text.c:3611
+msgid "Ellipsis"
+msgstr "Ukushiywa kwamagama kwisivakalisi"
+
+#: ../gal/e-text/e-text.c:3617 ../gal/e-text/e-text.c:3618
+msgid "Line wrap"
+msgstr "Uqhubekeko lwamagama lomgca"
+
+#: ../gal/e-text/e-text.c:3624 ../gal/e-text/e-text.c:3625
+msgid "Break characters"
+msgstr "Yaphula iimpawu"
+
+#: ../gal/e-text/e-text.c:3631 ../gal/e-text/e-text.c:3632
+msgid "Max lines"
+msgstr "Imigca ye-Max"
+
+#: ../gal/e-text/e-text.c:3653 ../gal/e-text/e-text.c:3654
+msgid "Draw borders"
+msgstr "Zoba imida"
+
+#: ../gal/e-text/e-text.c:3660 ../gal/e-text/e-text.c:3661
+msgid "Allow newlines"
+msgstr "Vumela imigca imitsha"
+
+#: ../gal/e-text/e-text.c:3667 ../gal/e-text/e-text.c:3668
+msgid "Draw background"
+msgstr "Zoba okungasemva"
+
+#: ../gal/e-text/e-text.c:3674 ../gal/e-text/e-text.c:3675
+msgid "Draw button"
+msgstr "Zoba iqhosha"
+
+#: ../gal/e-text/e-text.c:3681 ../gal/e-text/e-text.c:3682
+msgid "Cursor position"
+msgstr "Indawo yekhesa"
+
+#: ../gal/e-text/e-text.c:3688 ../gal/e-text/e-text.c:3689
+msgid "IM Context"
+msgstr "Imeko emalunga ne-IM"
+
+#: ../gal/e-text/e-text.c:3695 ../gal/e-text/e-text.c:3696
+msgid "Handle Popup"
+msgstr "Isiqhashumbi Sesikhombisi"
+
+#: ../gal/menus/gal-define-views-dialog.c:74
+#: ../gal/menus/gal-define-views-model.c:185
+msgid "Collection"
+msgstr "Ingqokekelela"
+
+#: ../gal/menus/gal-define-views-dialog.c:312
+#: ../gal/menus/gal-define-views.glade.h:4
+#, no-c-format
+msgid "Define Views for %s"
+msgstr "Chaza Okubonakalayo kwe %s"
+
+#: ../gal/menus/gal-define-views-dialog.c:320
+#: ../gal/menus/gal-define-views-dialog.c:322
+msgid "Define Views"
+msgstr "Chaza Okubonakalayo"
+
+#: ../gal/menus/gal-define-views.glade.h:2
+#, no-c-format
+msgid "Define Views for \"%s\""
+msgstr "Chaza Okubonakalayo kwe \"%s\""
+
+#: ../gal/menus/gal-define-views.glade.h:5
+msgid "_Edit..."
+msgstr "_Hlela..."
+
+#: ../gal/menus/gal-view-instance-save-as-dialog.c:183
+msgid "Instance"
+msgstr "Umzekelo"
+
+#: ../gal/menus/gal-view-instance-save-as-dialog.c:229
+msgid "Save Current View"
+msgstr "Gcina Okubonakalayo Okuqhubekayo"
+
+#: ../gal/menus/gal-view-instance-save-as-dialog.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: ../gal/menus/gal-view-instance-save-as-dialog.glade.h:2
+#: ../gal/menus/gal-view-new-dialog.glade.h:1
+#: ../gal/widgets/e-categories-master-list-dialog.glade.h:1
+#: ../gal/widgets/gal-categories.glade.h:1
+msgid "*"
+msgstr "*"
+
+#: ../gal/menus/gal-view-instance-save-as-dialog.glade.h:3
+msgid "_Create new view"
+msgstr "_Dala okubonakalayo okutsha"
+
+#: ../gal/menus/gal-view-instance-save-as-dialog.glade.h:4
+msgid "_Name:"
+msgstr "_Igama:"
+
+#: ../gal/menus/gal-view-instance-save-as-dialog.glade.h:5
+msgid "_Replace existing view"
+msgstr "_Beka endaweni yokubonakalayo okukhoyo"
+
+#: ../gal/menus/gal-view-instance.c:574
+msgid "Custom View"
+msgstr "Okubonakalayo Ozenzeleyo"
+
+#: ../gal/menus/gal-view-instance.c:575
+msgid "Save Custom View"
+msgstr "Gcina Okubonakalayo Ozenzeleyo"
+
+#: ../gal/menus/gal-view-instance.c:579
+msgid "Define Views..."
+msgstr "Chaza Okubonakalayo..."
+
+#: ../gal/menus/gal-view-new-dialog.c:70
+msgid "Name"
+msgstr "Igama"
+
+#: ../gal/menus/gal-view-new-dialog.c:77
+msgid "Factory"
+msgstr "Ifektri"
+
+#: ../gal/menus/gal-view-new-dialog.c:108
+msgid "Define New View"
+msgstr "Chaza Okubonakalayo Okutsha"
+
+#: ../gal/menus/gal-view-new-dialog.glade.h:2
+msgid "Name of new view:"
+msgstr "Igama lokubonakalayo okutsha:"
+
+#: ../gal/menus/gal-view-new-dialog.glade.h:3
+msgid "Type of view:"
+msgstr "Uhlobo lokubonakalayo:"
+
+#: ../gal/shortcut-bar/e-group-bar.c:541
+#, c-format
+msgid "Group %i"
+msgstr "Iqela %i"
+
+#. This is the default custom color
+#: ../gal/widgets/color-palette.c:394
+msgid "custom"
+msgstr "ozenzeleyo"
+
+#. "Custom" color - we'll pop up a GnomeColorPicker
+#: ../gal/widgets/color-palette.c:436
+msgid "Custom Color:"
+msgstr "Umbala Ozenzeleyo:"
+
+#: ../gal/widgets/color-palette.c:444
+msgid "Choose Custom Color"
+msgstr "Khetha Umbala Ozenzeleyo"
+
+#: ../gal/widgets/color-palette.c:577
+msgid "black"
+msgstr "emnyama"
+
+#: ../gal/widgets/color-palette.c:578
+msgid "light brown"
+msgstr "umdaka onzulu"
+
+#: ../gal/widgets/color-palette.c:579
+msgid "brown gold"
+msgstr "ugolide omdaka"
+
+#: ../gal/widgets/color-palette.c:580
+msgid "dark green #2"
+msgstr "uluhlaza onzulu #2"
+
+#: ../gal/widgets/color-palette.c:581
+msgid "navy"
+msgstr "e-navy"
+
+#: ../gal/widgets/color-palette.c:582 ../gal/widgets/color-palette.c:638
+msgid "dark blue"
+msgstr "ubhlowu onzulu"
+
+#: ../gal/widgets/color-palette.c:583
+msgid "purple #2"
+msgstr "emfusa #2"
+
+#: ../gal/widgets/color-palette.c:584
+msgid "very dark gray"
+msgstr "engwevu ngokunzulu kakhulu"
+
+#: ../gal/widgets/color-palette.c:587 ../gal/widgets/color-palette.c:643
+msgid "dark red"
+msgstr "ebomvu nzulu"
+
+#: ../gal/widgets/color-palette.c:588
+msgid "red-orange"
+msgstr "e-orenji-bomvu"
+
+#: ../gal/widgets/color-palette.c:589
+msgid "gold"
+msgstr "egolide"
+
+#: ../gal/widgets/color-palette.c:590
+msgid "dark green"
+msgstr "eluhlaza nzulu"
+
+#: ../gal/widgets/color-palette.c:591 ../gal/widgets/color-palette.c:644
+msgid "dull blue"
+msgstr "ebhlowu mfiliba"
+
+#: ../gal/widgets/color-palette.c:592 ../gal/widgets/color-palette.c:645
+msgid "blue"
+msgstr "ebhlowu"
+
+#: ../gal/widgets/color-palette.c:593
+msgid "dull purple"
+msgstr "emfusa mfiliba"
+
+#: ../gal/widgets/color-palette.c:594
+msgid "dark grey"
+msgstr "engwevu nzulu"
+
+#: ../gal/widgets/color-palette.c:597
+msgid "red"
+msgstr "ebomvu"
+
+#: ../gal/widgets/color-palette.c:598
+msgid "orange"
+msgstr "e-orenji"
+
+#: ../gal/widgets/color-palette.c:599
+msgid "lime"
+msgstr "e-lime"
+
+#: ../gal/widgets/color-palette.c:600
+msgid "dull green"
+msgstr "eluhlaza mfiliba"
+
+#: ../gal/widgets/color-palette.c:601
+msgid "dull blue #2"
+msgstr "ebhlowu mfiliba #2"
+
+#: ../gal/widgets/color-palette.c:602
+msgid "sky blue #2"
+msgstr "ebhlowu njengesibhakabhaka #2"
+
+#: ../gal/widgets/color-palette.c:603 ../gal/widgets/color-palette.c:642
+msgid "purple"
+msgstr "emfusa"
+
+#: ../gal/widgets/color-palette.c:604
+msgid "gray"
+msgstr "engwevu"
+
+#: ../gal/widgets/color-palette.c:607 ../gal/widgets/color-palette.c:639
+msgid "magenta"
+msgstr "ngokwedayi ebomvu"
+
+#: ../gal/widgets/color-palette.c:608
+msgid "bright orange"
+msgstr "e-orenji ngokuqaqambileyo"
+
+#: ../gal/widgets/color-palette.c:609 ../gal/widgets/color-palette.c:640
+msgid "yellow"
+msgstr "etyheli"
+
+#: ../gal/widgets/color-palette.c:610
+msgid "green"
+msgstr "eluhlaza"
+
+#: ../gal/widgets/color-palette.c:611 ../gal/widgets/color-palette.c:641
+msgid "cyan"
+msgstr "e-cyan"
+
+#: ../gal/widgets/color-palette.c:612
+msgid "bright blue"
+msgstr "ebhlowu ngokuqaqambileyo"
+
+#: ../gal/widgets/color-palette.c:613 ../gal/widgets/color-palette.c:630
+msgid "red purple"
+msgstr "emfusa bomvu"
+
+#: ../gal/widgets/color-palette.c:614
+msgid "light grey"
+msgstr "engwevu ngokukhanyayo"
+
+#: ../gal/widgets/color-palette.c:617 ../gal/widgets/color-palette.c:634
+msgid "pink"
+msgstr "epinki"
+
+#: ../gal/widgets/color-palette.c:618
+msgid "light orange"
+msgstr "e-orenji ngokukhanyayo"
+
+#: ../gal/widgets/color-palette.c:619 ../gal/widgets/color-palette.c:631
+msgid "light yellow"
+msgstr "etyheli ngokukhanyayo"
+
+#: ../gal/widgets/color-palette.c:620
+msgid "light green"
+msgstr "eluhlaza ngokukhanya"
+
+#: ../gal/widgets/color-palette.c:621
+msgid "light cyan"
+msgstr "e-cyan ngokukhanyayo"
+
+#: ../gal/widgets/color-palette.c:622 ../gal/widgets/color-palette.c:632
+msgid "light blue"
+msgstr "ebhlowu ngokukhanyayo"
+
+#: ../gal/widgets/color-palette.c:623 ../gal/widgets/color-palette.c:636
+msgid "light purple"
+msgstr "emfusa ngokukhanyayo"
+
+#: ../gal/widgets/color-palette.c:624
+msgid "white"
+msgstr "emhlophe"
+
+#: ../gal/widgets/color-palette.c:629
+msgid "purplish blue"
+msgstr "ebhlowu okumfusa"
+
+#: ../gal/widgets/color-palette.c:633
+msgid "dark purple"
+msgstr "emfusa ntsundu"
+
+#: ../gal/widgets/color-palette.c:635
+msgid "sky blue"
+msgstr "bhlowu njengesibhakabhaka"
+
+#: ../gal/widgets/e-categories-master-list-array.c:67
+msgid "Birthday"
+msgstr "Umhla wokuzalwa"
+
+#: ../gal/widgets/e-categories-master-list-array.c:68
+msgid "Business"
+msgstr "Umsebenzi"
+
+#: ../gal/widgets/e-categories-master-list-array.c:69
+msgid "Competition"
+msgstr "Ukhuphiswano"
+
+#: ../gal/widgets/e-categories-master-list-array.c:70
+msgid "Favorites"
+msgstr "Izinqumli"
+
+#: ../gal/widgets/e-categories-master-list-array.c:71
+msgid "Gifts"
+msgstr "Izipho"
+
+#: ../gal/widgets/e-categories-master-list-array.c:72
+msgid "Goals/Objectives"
+msgstr "Iinjongo/Izimvo"
+
+#: ../gal/widgets/e-categories-master-list-array.c:73
+msgid "Holiday"
+msgstr "Iholide"
+
+#: ../gal/widgets/e-categories-master-list-array.c:74
+msgid "Holiday Cards"
+msgstr "Iikhadi zeHolide"
+
+#: ../gal/widgets/e-categories-master-list-array.c:75
+msgid "Hot Contacts"
+msgstr "Odibana nabo Beshushu"
+
+#: ../gal/widgets/e-categories-master-list-array.c:76
+msgid "Ideas"
+msgstr "Amacebo"
+
+#: ../gal/widgets/e-categories-master-list-array.c:77
+msgid "International"
+msgstr "Yezizwe"
+
+#: ../gal/widgets/e-categories-master-list-array.c:78
+msgid "Key Customer"
+msgstr "Umthengi Obalulekileyo"
+
+#: ../gal/widgets/e-categories-master-list-array.c:79
+msgid "Miscellaneous"
+msgstr "Eentlobo ngeentlobo"
+
+#: ../gal/widgets/e-categories-master-list-array.c:80
+msgid "Personal"
+msgstr "Eyomntu othile"
+
+#: ../gal/widgets/e-categories-master-list-array.c:81
+msgid "Phone Calls"
+msgstr "Iminxeba"
+
+#: ../gal/widgets/e-categories-master-list-array.c:82
+msgid "Status"
+msgstr "Ubume"
+
+#: ../gal/widgets/e-categories-master-list-array.c:83
+msgid "Strategies"
+msgstr "Izicwangciso"
+
+#: ../gal/widgets/e-categories-master-list-array.c:84
+msgid "Suppliers"
+msgstr "Ababoneleli"
+
+#: ../gal/widgets/e-categories-master-list-array.c:85
+msgid "Time & Expenses"
+msgstr "Ixesha & Iinkcitho"
+
+#: ../gal/widgets/e-categories-master-list-array.c:86
+msgid "VIP"
+msgstr "i-VIP"
+
+#: ../gal/widgets/e-categories-master-list-array.c:87
+msgid "Waiting"
+msgstr "Ilindile"
+
+#: ../gal/widgets/e-categories-master-list-dialog-model.c:192
+#: ../gal/widgets/e-categories-master-list-dialog.c:143
+#: ../gal/widgets/e-categories-master-list-option-menu.c:168
+msgid "ECML"
+msgstr "i-ECML"
+
+#: ../gal/widgets/e-categories-master-list-dialog-model.c:193
+#: ../gal/widgets/e-categories-master-list-dialog.c:144
+#: ../gal/widgets/e-categories-master-list-option-menu.c:169
+msgid "ECategoriesMasterListCombo"
+msgstr "ECategoriesMasterListCombo"
+
+#: ../gal/widgets/e-categories-master-list-dialog.c:213
+msgid "* Click here to add a category *"
+msgstr "* Cofa apha ukwenzela ukudibanisa udidi *"
+
+#: ../gal/widgets/e-categories-master-list-dialog.c:214
+msgid "Category"
+msgstr "Udidi"
+
+#: ../gal/widgets/e-categories-master-list-dialog.glade.h:2
+msgid "Add Category"
+msgstr "Dibanisa Udidi"
+
+#: ../gal/widgets/e-categories-master-list-dialog.glade.h:3
+msgid "Edit Category"
+msgstr "Hlela Udidi"
+
+#: ../gal/widgets/e-categories-master-list-dialog.glade.h:4
+msgid "Edit Global Category List"
+msgstr "Hlela Uluhlu Lodidi Losondelelwano"
+
+#: ../gal/widgets/e-categories-master-list-dialog.glade.h:5
+msgid "_Edit category:"
+msgstr "_Hlela udidi:"
+
+#: ../gal/widgets/e-categories-master-list-dialog.glade.h:6
+msgid "_New category:"
+msgstr "Udidi _olutsha:"
+
+#: ../gal/widgets/e-categories-master-list-option-menu.c:69
+msgid "All Categories"
+msgstr "Zonke Iindidi"
+
+#: ../gal/widgets/e-categories.c:116 ../gal/widgets/e-categories.c:117
+msgid "Categories"
+msgstr "Iindidi"
+
+#: ../gal/widgets/e-categories.c:394
+msgid "Add to global category list"
+msgstr "Dibanisa kuluhlu lodidi losondelelwano"
+
+#: ../gal/widgets/e-categories.c:395
+msgid "Add all to global category list"
+msgstr "Dibanisa konke kuluhlu lodidi losondelelwano"
+
+#: ../gal/widgets/e-categories.c:396
+msgid "Remove from global category list"
+msgstr "Shenxisa kuluhlu lodidi losondelelwano"
+
+#: ../gal/widgets/e-categories.c:397
+msgid "Remove all from global category list"
+msgstr "Shenxisa konke kuluhlu lodidi losondelelwano"
+
+#: ../gal/widgets/e-categories.c:542
+msgid "Edit Categories"
+msgstr "Hlela Iindidi"
+
+#: ../gal/widgets/e-selection-model.c:210
+msgid "Sorter"
+msgstr "Isihleli"
+
+#: ../gal/widgets/e-selection-model.c:217
+msgid "Selection Mode"
+msgstr "Inkqubo Yokhetho"
+
+#: ../gal/widgets/e-selection-model.c:225
+msgid "Cursor Mode"
+msgstr "Inkqubo yeKhesa"
+
+#: ../gal/widgets/gal-categories.glade.h:2
+msgid "Edit Master Category List..."
+msgstr "Hlela Uluhlu Lodidi Oluyintloko..."
+
+#: ../gal/widgets/gal-categories.glade.h:3
+msgid "Item(s) belong to these _categories:"
+msgstr "Into(izinto) zezezi _ndidi:"
+
+#: ../gal/widgets/gal-categories.glade.h:4
+msgid "_Available Categories:"
+msgstr "Iindidi _Ezifumanekayo:"
+
+#: ../gal/widgets/gal-categories.glade.h:5
+msgid "categories"
+msgstr "iindidi"

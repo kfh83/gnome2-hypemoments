@@ -1,0 +1,721 @@
+# Беларускі пераклад libgnomeprintui.HEAD.
+# Copyright (C) 2001-2002,2003, 2004 Free Software Foundation, Inc.
+# Vital Khilko <dojlid@mova.org>, 2003.
+# Ales Nyakhaychyk <nab@mail.by>, 2004.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: libgnomeprintui.HEAD\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-03-23 13:01-0500\n"
+"PO-Revision-Date: 2004-03-08 13:05+0200\n"
+"Last-Translator: Ales Nyakhaychyk <nab@mail.by>\n"
+"Language-Team: Belarusian <i18n@mova.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.0.2\n"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:128
+msgid "Text"
+msgstr "Тэкст"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:129
+msgid "Text to render"
+msgstr "Тэкст для адлюстраваньня"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:148
+#: libgnomeprintui/gnome-canvas-hacktext.c:149
+msgid "Glyphlist"
+msgstr "Сьпіс гліфаў"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:155
+#: libgnomeprintui/gnome-canvas-hacktext.c:163
+msgid "Color"
+msgstr "Колер"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:156
+msgid "Text color, as string"
+msgstr "Колер тэкста, як радок"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:164
+msgid "Text color, as an R/G/B/A combined integer"
+msgstr "Колер тэкста, як R/G/B/A камбінаваная цэлая"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:171
+msgid "Font"
+msgstr "Шрыфт"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:172
+msgid "Font as a GnomeFont struct"
+msgstr "Шрыфт як структура GnomeFont"
+
+#. Family frame
+#: libgnomeprintui/gnome-font-dialog.c:164
+#: libgnomeprintui/gnome-font-dialog.c:199
+msgid "Font family"
+msgstr "Сямейства шрыфта"
+
+#: libgnomeprintui/gnome-font-dialog.c:200
+msgid "The list of font families available"
+msgstr "Сьпіс даступных сямействаў шрыфта"
+
+#. Style frame
+#: libgnomeprintui/gnome-font-dialog.c:209
+msgid "Style"
+msgstr "Стыль"
+
+#: libgnomeprintui/gnome-font-dialog.c:250
+msgid "Font style"
+msgstr "Стыль шрыфта:"
+
+#: libgnomeprintui/gnome-font-dialog.c:251
+msgid "The list of styles available for the selected font family"
+msgstr "Сьпіс стыляў, якія даступны для выбранага сямейства шрыфта"
+
+#: libgnomeprintui/gnome-font-dialog.c:281
+msgid "Font _size:"
+msgstr "_Памер шрыфта:"
+
+#: libgnomeprintui/gnome-font-dialog.c:773
+msgid "This font does not have sample"
+msgstr "Гэты шрыфт ня мае ўзору"
+
+#: libgnomeprintui/gnome-font-dialog.c:880
+msgid "Font Preview"
+msgstr "Перадпрагляд шрыфта"
+
+#: libgnomeprintui/gnome-font-dialog.c:881
+msgid "Displays some example text in the selected font"
+msgstr "Адлюстроўвае выбраным шрыфтам пэўны тэкст"
+
+#: libgnomeprintui/gnome-font-dialog.c:896
+msgid "Font Selection"
+msgstr "Выбар шрыфта"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:252
+msgid "Default Settings"
+msgstr "Дапомныя ўсталёўкі"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:278
+msgid "Image showing pages being printed in duplex."
+msgstr "Відарыс паказвае старонкі, якія будуць друкавацца ў двубаковым рэжыме."
+
+#: libgnomeprintui/gnome-print-config-dialog.c:282
+msgid "_Duplex"
+msgstr "_Двубаковы рэжым"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:288
+msgid "Pages are printed in duplex."
+msgstr "Стронкі для друку ў двубаковым рэжыме."
+
+#: libgnomeprintui/gnome-print-config-dialog.c:296
+msgid ""
+"Image showing the second page of a duplex printed sequence to be printed "
+"upside down."
+msgstr "Відарыс паказвае другую старонку пасьлядоўнасьці двубаковага друку."
+
+#: libgnomeprintui/gnome-print-config-dialog.c:301
+msgid "_Tumble"
+msgstr "Ба_рдак"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:307
+msgid ""
+"If copies of the document are printed in duplex, the second page is flipped "
+"upside down,"
+msgstr ""
+"Калі копіі дакумэнта друкуюцца ў двубаковым рэжыме, другая старонка "
+"перагортваецца вонкавым бокам да долу,"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:327
+msgid "_Printing Time:"
+msgstr "_Час друку:"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:353
+#: libgnomeprintui/gnome-print-dialog.c:389
+msgid "Error while loading printer configuration"
+msgstr "Памылка загрузкі наладак друкаркі"
+
+#: libgnomeprintui/gnome-print-copies.c:261
+msgid "Copies"
+msgstr "Копіі"
+
+#: libgnomeprintui/gnome-print-copies.c:274
+msgid "N_umber of copies:"
+msgstr "Ко_лькасьць копіяў:"
+
+#: libgnomeprintui/gnome-print-copies.c:292
+msgid ""
+"Image showing the collation sequence when multiple copies of the document "
+"are printed"
+msgstr ""
+"Відарыс паказывае пасьлядоўнасьць супастаўленьня, калі некалькі копіяў "
+"дакумэнта друкуюцца"
+
+#: libgnomeprintui/gnome-print-copies.c:294
+msgid "_Collate"
+msgstr "_Разьбіць па копіях"
+
+#: libgnomeprintui/gnome-print-copies.c:299
+msgid ""
+"If copies of the document are printed separately, one after another, rather "
+"than being interleaved"
+msgstr ""
+"Калі копіі дакумэнта друкуюцца асобна, адна пасьля другой, а ня перамешваюцца"
+
+#: libgnomeprintui/gnome-print-dialog.c:199
+msgid "Print Range"
+msgstr "Прамежак друку"
+
+#: libgnomeprintui/gnome-print-dialog.c:246
+msgid "_All"
+msgstr "_Усе"
+
+#: libgnomeprintui/gnome-print-dialog.c:268
+msgid "_Selection"
+msgstr "_Вылучэньне"
+
+#: libgnomeprintui/gnome-print-dialog.c:345
+#: libgnomeprintui/gnome-print-job-preview.c:2206
+msgid "Job"
+msgstr "Заданьне"
+
+#: libgnomeprintui/gnome-print-dialog.c:372
+#: libgnomeprintui/gpaui/gpa-printer-selector.c:166
+msgid "Printer"
+msgstr "Друкарка"
+
+#: libgnomeprintui/gnome-print-dialog.c:382
+msgid "Paper"
+msgstr "Папера"
+
+#: libgnomeprintui/gnome-print-dialog.c:396
+msgid "Gnome Print Dialog"
+msgstr "Дыялёг друку Gnome"
+
+#: libgnomeprintui/gnome-print-dialog.c:546
+msgid "_From:"
+msgstr "_Ад:"
+
+#: libgnomeprintui/gnome-print-dialog.c:559
+msgid "Sets the start of the range of pages to be printed"
+msgstr "Усталёўвае пачатак дыяпазона друку"
+
+#: libgnomeprintui/gnome-print-dialog.c:561
+msgid "_To:"
+msgstr "_Да:"
+
+#: libgnomeprintui/gnome-print-dialog.c:574
+msgid "Sets the end of the range of pages to be printed"
+msgstr "Усталёўвае канец дыяпазона друку"
+
+#: libgnomeprintui/gnome-print-job-preview.c:531
+msgid "No visible output was created."
+msgstr "Бачны вывад ня быў створаны."
+
+#: libgnomeprintui/gnome-print-job-preview.c:1534
+msgid "all"
+msgstr ""
+
+#: libgnomeprintui/gnome-print-job-preview.c:2198
+#: libgnomeprintui/gnome-print-job-preview.c:2199
+msgid "Number of pages horizontally"
+msgstr "Гарызантальная колькасьць старонак"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2202
+#: libgnomeprintui/gnome-print-job-preview.c:2203
+msgid "Number of pages vertically"
+msgstr "Вэртыкальная колькасьць старонак"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2206
+#, fuzzy
+msgid "Print job"
+msgstr "Друкарка"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2278
+#, fuzzy
+msgid "Print"
+msgstr "Друкарка"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2278
+msgid "Prints the current file"
+msgstr "Друкуе бягучы файл"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2279
+#, fuzzy
+msgid "Close"
+msgstr "Колер"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2279
+msgid "Closes print preview window"
+msgstr "Зачыняе вакно перадпрагляду"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2286
+msgid "Cut"
+msgstr ""
+
+#: libgnomeprintui/gnome-print-job-preview.c:2287
+#, fuzzy
+msgid "Copy"
+msgstr "Копіі"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2288
+#, fuzzy
+msgid "Paste"
+msgstr "Стан:"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2296
+msgid "Undo"
+msgstr ""
+
+#: libgnomeprintui/gnome-print-job-preview.c:2296
+#, fuzzy
+msgid "Undo the last action"
+msgstr "Адлюстраваць апошняю старонку"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2297
+msgid "Redo"
+msgstr ""
+
+#: libgnomeprintui/gnome-print-job-preview.c:2297
+msgid "Redo the undone action"
+msgstr ""
+
+#: libgnomeprintui/gnome-print-job-preview.c:2306
+msgid "First"
+msgstr ""
+
+#: libgnomeprintui/gnome-print-job-preview.c:2306
+msgid "Shows the first page"
+msgstr "Адлюстраваць першую старонку"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2307
+#, fuzzy
+msgid "Previous"
+msgstr "Прагледзіць"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2307
+#, fuzzy
+msgid "Shows previous page"
+msgstr "Адлюстраваць папярэдняю старонку"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2308
+#, fuzzy
+msgid "Next"
+msgstr "Тэкст"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2308
+msgid "Shows the next page"
+msgstr "Адлюстраваць наступную старонку"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2309
+msgid "Last"
+msgstr ""
+
+#: libgnomeprintui/gnome-print-job-preview.c:2309
+msgid "Shows the last page"
+msgstr "Адлюстраваць апошняю старонку"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2319
+#, no-c-format
+msgid "100%"
+msgstr ""
+
+#: libgnomeprintui/gnome-print-job-preview.c:2319
+msgid "Zooms 1:1"
+msgstr "Маштабаваць 1:1"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2320
+#, fuzzy
+msgid "Zoom to fit"
+msgstr "/Прагляд/Маштабаваць да найлепшага"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2320
+msgid "Zooms to fit the whole page"
+msgstr "Маштабаваць на ўсю старонку"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2321
+#, fuzzy
+msgid "Zoom in"
+msgstr "Маштабаваць 1:1"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2321
+msgid "Zooms the page in"
+msgstr "Павялічыць маштаб старонкі"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2322
+#, fuzzy
+msgid "Zoom out"
+msgstr "Паменьшыць маштаб старонкі"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2322
+msgid "Zooms the page out"
+msgstr "Паменьшыць маштаб старонкі"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2331
+#, fuzzy
+msgid "Show multiple pages"
+msgstr "Прагляд некалькіх старонак"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2332
+msgid "Edit"
+msgstr ""
+
+#: libgnomeprintui/gnome-print-job-preview.c:2333
+msgid "Use theme"
+msgstr ""
+
+#: libgnomeprintui/gnome-print-job-preview.c:2333
+msgid "Use _theme colors for content"
+msgstr "Ужываць колеры _тэмы для зьместу"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2356
+msgid "Page Preview"
+msgstr "Перадпрагляд старонкі"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2357
+msgid "The preview of a page in the document to be printed"
+msgstr "Прагляд выгляд старонкі для друку"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2381
+#, fuzzy
+msgid "_Page: "
+msgstr "С_таронка:"
+
+#. xgettext : There are a set of labels and a GtkEntry of the form _Page: <entry> of {total pages}
+#: libgnomeprintui/gnome-print-job-preview.c:2389
+msgid "of"
+msgstr "з"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2396
+msgid "Page total"
+msgstr "Агулам старонак"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2397
+msgid "The total number of pages in the document"
+msgstr "Агульная колькасьць старонак ў дакумэнце"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2516
+msgid "Gnome Print Preview"
+msgstr "Перадпрагляд друку Gnome"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:443
+msgid "Paper and Layout"
+msgstr "Папера й разьмеркаваньне"
+
+#. Paper size selector
+#: libgnomeprintui/gnome-print-paper-selector.c:460
+msgid "Paper _size:"
+msgstr "Памер _паперы:"
+
+#. Custom paper Width
+#: libgnomeprintui/gnome-print-paper-selector.c:471
+msgid "_Width:"
+msgstr "_Шырыня:"
+
+#. Custom paper Height
+#: libgnomeprintui/gnome-print-paper-selector.c:485
+msgid "_Height:"
+msgstr "_Вышыня:"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:503
+msgid "Metric selector"
+msgstr "Выбар адзінак вымярэньня"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:504
+msgid ""
+"Specifies the metric to use when setting the width and height of the paper"
+msgstr "Вызначае адзінкі вымярэньня для вызначэньня шырыні й вышыні паперы"
+
+#. Feed orientation
+#: libgnomeprintui/gnome-print-paper-selector.c:507
+msgid "_Feed orientation:"
+msgstr "Спагляданьне _падачы:"
+
+#. Page orientation
+#: libgnomeprintui/gnome-print-paper-selector.c:521
+msgid "Page _orientation:"
+msgstr "_Спагляданьне паперы:"
+
+#. Layout
+#: libgnomeprintui/gnome-print-paper-selector.c:532
+msgid "_Layout:"
+msgstr "Разь_меркаваньне:"
+
+#. Paper source
+#: libgnomeprintui/gnome-print-paper-selector.c:543
+msgid "Paper _tray:"
+msgstr "Сподак _паперы:"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:557
+#: libgnomeprintui/gnome-print-paper-selector.c:571
+msgid "Preview"
+msgstr "Прагледзіць"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:572
+msgid "Preview of the page size, orientation and layout"
+msgstr "Прагледзіць памер паперы, арыентацыю й разьмяшчэньне"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:578
+msgid "Margins"
+msgstr "Палі"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:612
+msgid "Top"
+msgstr "Верхняе"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:615
+msgid "Bottom"
+msgstr "Ніжняе"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:618
+msgid "Left"
+msgstr "Левае"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:621
+msgid "Right"
+msgstr "Правае"
+
+#: libgnomeprintui/gnome-printer-selector.c:162
+msgid "Co_nfigure"
+msgstr "_Наладзіць"
+
+#: libgnomeprintui/gnome-printer-selector.c:171
+msgid "Adjust the settings of the selected printer"
+msgstr "Наладзіць выбраную друкарку"
+
+#: libgnomeprintui/gnome-printer-selector.c:195
+msgid "_Settings:"
+msgstr "_Усталёўкі:"
+
+#: libgnomeprintui/gnome-printer-selector.c:204
+msgid "_Location:"
+msgstr "_Разьмяшчэньне:"
+
+#: libgnomeprintui/gpaui/gpa-option-menu.c:179
+#: libgnomeprintui/gpaui/gpa-option-menu.c:229
+msgid "No options are defined"
+msgstr "Няма вызначаных выбараў"
+
+#: libgnomeprintui/gpaui/gpa-print-to-file.c:258
+msgid "Print to _file"
+msgstr "Надрукаваць у _файл"
+
+#: libgnomeprintui/gpaui/gpa-printer-selector.c:178
+#, fuzzy
+msgid "State"
+msgstr "Стан:"
+
+#: libgnomeprintui/gpaui/gpa-printer-selector.c:185
+#, fuzzy
+msgid "Jobs"
+msgstr "Заданьне"
+
+#: libgnomeprintui/gpaui/gpa-printer-selector.c:192
+#, fuzzy
+msgid "Location"
+msgstr "_Разьмяшчэньне:"
+
+#: libgnomeprintui/gpaui/gpa-settings-selector.c:180
+msgid "No printer selected"
+msgstr "Друкарка не выбрана"
+
+#: libgnomeprintui/gpaui/gpa-settings-selector.c:191
+msgid "No settings available"
+msgstr "Усталёўкі недаступныя"
+
+#: libgnomeprintui/gpaui/gpa-settings-selector.c:234
+msgid "Add new settings"
+msgstr "Дадаць новыя ўсталёўкі"
+
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:315
+msgid "%"
+msgstr "%"
+
+#. Percent must be first
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:316
+msgid "Pt"
+msgstr "Кропкі"
+
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:317
+msgid "mm"
+msgstr "мм"
+
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:318
+msgid "cm"
+msgstr "см"
+
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:319
+msgid "m"
+msgstr "м"
+
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:320
+msgid "in"
+msgstr "цаляў"
+
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:184
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:532
+#, c-format
+msgid "The specified filename \"%s\" is an existing directory."
+msgstr "Заданая назва файла \"%s\" - гэта існуючая тэчка."
+
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:203
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:554
+#, c-format
+msgid "Should the file %s be overwritten?"
+msgstr "Замяніць зьмест файла %s?"
+
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:248
+msgid "Please specify the location and filename of the output file:"
+msgstr "Калі ласка, задайце знаходжаньне й назву файла вываду:"
+
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:272
+msgid "All Files"
+msgstr "Усе файлы"
+
+#~ msgid "Other"
+#~ msgstr "Іншы"
+
+#~ msgid "Type:"
+#~ msgstr "Тып:"
+
+#~ msgid "Comment:"
+#~ msgstr "Камэнтар:"
+
+#~ msgid "Pr_inter:"
+#~ msgstr "Друка_рка:"
+
+#~ msgid "No printers could be loaded"
+#~ msgstr "Няма друкарак для загрузкі"
+
+#~ msgid ""
+#~ "<markup>1   <span foreground=\"red\" weight=\"ultrabold\" background="
+#~ "\"white\">No visible output was created.</span></markup>"
+#~ msgstr ""
+#~ "<markup>1   <span foreground=\"red\" weight=\"ultrabold\" background="
+#~ "\"white\">Не было створана бачнага вываду.</span></markup>"
+
+#, fuzzy
+#~ msgid "<b>Preview</b>"
+#~ msgstr "Прагледзіць"
+
+#, fuzzy
+#~ msgid "<b>Printer</b>"
+#~ msgstr "Друкарка"
+
+#~ msgid "Select Printer"
+#~ msgstr "Выбраць друкарку"
+
+#~ msgid "Portrait"
+#~ msgstr "Партрэт"
+
+#~ msgid "Landscape"
+#~ msgstr "Альбом"
+
+#~ msgid "Rotate 180"
+#~ msgstr "Паварот на 180"
+
+#~ msgid "Manage printers"
+#~ msgstr "Кіраваньне друкаркамі"
+
+#~ msgid "Add new printer"
+#~ msgstr "Дадаць новую друкарку"
+
+#~ msgid "P_rinter"
+#~ msgstr "_Друкарка"
+
+#~ msgid "/_Preview"
+#~ msgstr "/Перадпра_гляд"
+
+#~ msgid "/Preview/_Print"
+#~ msgstr "/Перадпрагляд/_Друк"
+
+#~ msgid "/Preview/_Close"
+#~ msgstr "/Перадпрагляд/_Зачыніць"
+
+#~ msgid "/_View"
+#~ msgstr "/Праг_ляд"
+
+#~ msgid "/View/Zoom _1:1"
+#~ msgstr "/Прагляд/Маштабаваць _1:1"
+
+#~ msgid "/View/Zoom _In"
+#~ msgstr "/Прагляд/Маштаб _+"
+
+#~ msgid "/View/Zoom _Out"
+#~ msgstr "/Прагляд/Маштаб _-"
+
+#~ msgid "/_Go"
+#~ msgstr "/_Ісьці"
+
+#~ msgid "/Go/_First Page"
+#~ msgstr "/Ісьці/Да _першае старонкі"
+
+#~ msgid "/Go/_Previous Page"
+#~ msgstr "/Ісьці/Да папя_рэдняе старонкі"
+
+#~ msgid "/Go/_Next Page"
+#~ msgstr "/Ісьці/Да _наступнае старонкі"
+
+#~ msgid "/Go/_Last Page"
+#~ msgstr "/Ісьці/Да _апошняе старонкі"
+
+#~ msgid "No papers defined"
+#~ msgstr "Ня вызначаны фармат"
+
+#~ msgid "No layouts defined"
+#~ msgstr "Ня вызначана разьмяшчэньне"
+
+#~ msgid "Select printer model"
+#~ msgstr "Выбраць мадэль друкаркі"
+
+#~ msgid "Manufacturer"
+#~ msgstr "Вытворца"
+
+#~ msgid "Model"
+#~ msgstr "Мадэль"
+
+#~ msgid "Name"
+#~ msgstr "Назоў"
+
+#~ msgid "Add printer"
+#~ msgstr "Дадаць друкарку"
+
+#~ msgid "From PPD..."
+#~ msgstr "З PPD..."
+
+#~ msgid "My App Print Preview"
+#~ msgstr "Мой перадпрагляд друку"
+
+#~ msgid "extracts the first font from output.pdf and places it in font.dump."
+#~ msgstr "вылучае першы шрыфт з файлу output.pdf й устаўляе ў файл font.dump."
+
+#~ msgid "extracts the font header from font.dump"
+#~ msgstr "вылучае загаловак шрыфту з файлу font.dump."
+
+#~ msgid "extracts the font body "
+#~ msgstr "вылучае цела шрыфту"
+
+#~ msgid "decrypts the font body "
+#~ msgstr "расшыфроўвае цела шрыфту"
+
+#~ msgid "Render from metafile"
+#~ msgstr "Адлюстроўвае з мэтафайлу"
+
+#~ msgid "PATH"
+#~ msgstr "ШЛЯХ"
+
+#~ msgid "Bring up font dialog"
+#~ msgstr "Выводзіць дыялёг шрыфту"
+
+#~ msgid "Bring up printer dialog"
+#~ msgstr "Выводзіць дыялёг друкаркі"
+
+#~ msgid "Bring up print dialog"
+#~ msgstr "Выводзіць дыялёг друку"
+
+#~ msgid "Use GnomePrintMasterPreview"
+#~ msgstr "Выкарыстоўваць GnomePrintMasterPreview"
+
+#~ msgid "Show paper dialog"
+#~ msgstr "Паказываць дыялёг выбару паперы"

@@ -1,0 +1,1263 @@
+# Brazilian Translation of Gnome Ghostview
+# Copyright (C) 1999,2000,2001,2003,2004 Free Software Foundation, Inc.
+# Lalo Martins <lalo@webcom.com>, 1999
+# Gustavo Maciel Dias Vieira <gustavo@sagui.org>, 2000,2001,2003,2004.
+# Gustavo Noronha Silva <kov@debian.org>, 2002.
+# Alexandre Folle de Menezes <afmenez@terra.com.br>, 2002.
+# David Barzilay <barzilay@redhat.com>, 2003
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ggv 2.7.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-01-07 12:44+0100\n"
+"PO-Revision-Date: 2005-01-10 10:55-0200\n"
+"Last-Translator: Gustavo Maciel Dias Vieira <gustavo@sagui.org>\n"
+"Language-Team: Brazilian Portuguese <gnome-l10n-br@listas.cipsga.org.br>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit"
+
+#: bonobo/GNOME_GGV.server.in.in.h:1
+msgid "GGV PostScript Document Control"
+msgstr "Controle de documento PostScript do GGV"
+
+#: bonobo/GNOME_GGV.server.in.in.h:2
+msgid "GGV PostScript View"
+msgstr "Visão PostScript do GGV"
+
+#: bonobo/GNOME_GGV.server.in.in.h:3
+msgid "GGV PostScript viewer factory"
+msgstr "Fábrica de visualizador PostScript do GGV"
+
+#: bonobo/ggv-control-ui.xml.h:2
+#, no-c-format
+msgid "15_0%"
+msgstr "15_0%"
+
+#: bonobo/ggv-control-ui.xml.h:3
+msgid "1:1"
+msgstr "1:1"
+
+#: bonobo/ggv-control-ui.xml.h:5
+#, no-c-format
+msgid "25%"
+msgstr "25%"
+
+#: bonobo/ggv-control-ui.xml.h:6
+msgid "Change zoom factor to default"
+msgstr "Mudar o fator de zoom para o padrão"
+
+#: bonobo/ggv-control-ui.xml.h:7
+msgid "Decrease zoom factor"
+msgstr "Reduzir o fator de ampliação"
+
+#: bonobo/ggv-control-ui.xml.h:8
+msgid "Fit"
+msgstr "Ajustar"
+
+#: bonobo/ggv-control-ui.xml.h:9
+msgid "Fit Width"
+msgstr "Ajustar à Largura"
+
+#: bonobo/ggv-control-ui.xml.h:10
+msgid "Fit _Width"
+msgstr "Ajustar à _Largura"
+
+#: bonobo/ggv-control-ui.xml.h:11
+msgid "Fit to Page _Size"
+msgstr "Ajustar ao _Tamanho da Página"
+
+#: bonobo/ggv-control-ui.xml.h:12
+msgid "Fit to Page _Width"
+msgstr "Ajustar à _Largura da Página"
+
+#: bonobo/ggv-control-ui.xml.h:13
+msgid "In"
+msgstr "Aproximar"
+
+#: bonobo/ggv-control-ui.xml.h:14
+msgid "Increase zoom factor"
+msgstr "Aumentar o fator de zoom"
+
+#: bonobo/ggv-control-ui.xml.h:15
+msgid "Other"
+msgstr "Outro"
+
+#: bonobo/ggv-control-ui.xml.h:16
+msgid "Out"
+msgstr "Afastar"
+
+#: bonobo/ggv-control-ui.xml.h:17
+msgid "Zoom _In"
+msgstr "A_proximar"
+
+#: bonobo/ggv-control-ui.xml.h:18
+msgid "Zoom _Out"
+msgstr "A_fastar"
+
+#: bonobo/ggv-control-ui.xml.h:19
+msgid "Zoom the page to be as wide as the window"
+msgstr "Ampliar a página para a largura da janela"
+
+#: bonobo/ggv-control-ui.xml.h:20
+msgid "Zoom the page to fit in the window"
+msgstr "Ampliar a página para o tamanho da janela"
+
+#: bonobo/ggv-control-ui.xml.h:22
+#, no-c-format
+msgid "_100%"
+msgstr "_100%"
+
+#: bonobo/ggv-control-ui.xml.h:24
+#, no-c-format
+msgid "_200%"
+msgstr "_200%"
+
+#: bonobo/ggv-control-ui.xml.h:26
+#, no-c-format
+msgid "_400%"
+msgstr "_400%"
+
+#: bonobo/ggv-control-ui.xml.h:28
+#, no-c-format
+msgid "_50%"
+msgstr "_50%"
+
+#: bonobo/ggv-control-ui.xml.h:30
+#, no-c-format
+msgid "_75%"
+msgstr "_75%"
+
+#: bonobo/ggv-control-ui.xml.h:31
+msgid "_Auto-fit"
+msgstr "Ajuste A_utomático"
+
+#: bonobo/ggv-control-ui.xml.h:32
+msgid "_Default Zoom"
+msgstr "Zoom _Padrão"
+
+#: bonobo/ggv-control-ui.xml.h:33
+msgid "_Fit Window"
+msgstr "Ajustar à _Janela"
+
+#: bonobo/ggv-control-ui.xml.h:34
+msgid "_No Auto-fit"
+msgstr "_Sem Ajuste Automático"
+
+#: bonobo/ggv-control-ui.xml.h:35
+msgid "_Zoom"
+msgstr "_Zoom"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:1 src/ggvutils.c:59
+msgid "10x14"
+msgstr "10x14"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:2 src/ggvutils.c:49
+msgid "A0"
+msgstr "A0"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:3 src/ggvutils.c:50
+msgid "A1"
+msgstr "A1"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:4 src/ggvutils.c:51
+msgid "A2"
+msgstr "A2"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:5 src/ggvutils.c:52
+msgid "A3"
+msgstr "A3"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:6 src/ggvutils.c:53
+msgid "A4"
+msgstr "A4"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:7 src/ggvutils.c:54
+msgid "A5"
+msgstr "A5"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:8 src/ggvutils.c:55
+msgid "B4"
+msgstr "B4"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:9 src/ggvutils.c:56
+msgid "B5"
+msgstr "B5"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:10 src/ggvutils.c:42
+msgid "BBox"
+msgstr "BBox"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:11 src/ggvutils.c:48
+msgid "Executive"
+msgstr "Executivo"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:12
+msgid "First"
+msgstr "Primeira"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:13 src/ggvutils.c:57
+msgid "Folio"
+msgstr "Fólio"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:14
+msgid "Go to first page"
+msgstr "Ir para a primeira página"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:15
+msgid "Go to last page"
+msgstr "Ir para a última página"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:16
+msgid "Go to next page"
+msgstr "Ir para a página seguinte"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:17
+msgid "Go to previous page"
+msgstr "Ir para a página anterior"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:18
+msgid "Last"
+msgstr "Última"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:19 src/ggvutils.c:45
+msgid "Ledger"
+msgstr "Ledger"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:20 src/ggvutils.c:46
+msgid "Legal"
+msgstr "Legal"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:21 src/ggvutils.c:43
+msgid "Letter"
+msgstr "Carta"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:22
+msgid "Next"
+msgstr "Próxima"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:23
+msgid "Open the preferences dialog"
+msgstr "Abrir o diálogo de preferências"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:24
+msgid "Post_Script Viewer Preferences"
+msgstr "Preferências do Visualizador Post_Script"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:25
+msgid "Prev"
+msgstr "Anterior"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:26
+msgid "Print"
+msgstr "Imprimir"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:27
+msgid "Print marked pages"
+msgstr "Imprimir as páginas marcadas"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:28
+msgid "Print the whole document"
+msgstr "Imprimir todo o documento"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:29 src/ggvutils.c:58
+msgid "Quarto"
+msgstr "Quarto"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:30
+msgid "Save marked pages to a file"
+msgstr "Salvar as páginas marcadas para um arquivo"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:31 src/ggvutils.c:47
+msgid "Statement"
+msgstr "Statement"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:32 src/ggvutils.c:44
+msgid "Tabloid"
+msgstr "Tablóide"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:33
+msgid "_Document Orientation"
+msgstr "Orientação do _documento"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:34
+msgid "_Document Size"
+msgstr "Tamanho do _documento"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:35 src/ggv-ui.xml.h:23
+msgid "_Edit"
+msgstr "_Editar"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:36 src/ggv-ui.xml.h:24
+msgid "_File"
+msgstr "_Arquivo"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:37
+msgid "_First page"
+msgstr "P_rimeira página"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:38
+msgid "_Go"
+msgstr "_Ir"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:39
+msgid "_Landscape"
+msgstr "_Paisagem"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:40
+msgid "_Last page"
+msgstr "Ú_ltima página"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:41
+msgid "_Next page"
+msgstr "Página _seguinte"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:42
+msgid "_Orientation"
+msgstr "_Orientação"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:43
+msgid "_Portrait"
+msgstr "_Retrato"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:44
+msgid "_Previous page"
+msgstr "_Página anterior"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:45
+msgid "_Print document"
+msgstr "_Imprimir documento"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:46
+msgid "_Print marked pages"
+msgstr "_Imprimir páginas marcadas"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:47
+msgid "_Save marked pages"
+msgstr "_Salvar páginas marcadas"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:48
+msgid "_Seascape"
+msgstr "Pai_sagem invertida"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:49
+msgid "_Size"
+msgstr "_Tamanho"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:50
+msgid "_Upside down"
+msgstr "_Invertida"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:51 src/ggv-ui.xml.h:30
+msgid "_View"
+msgstr "_Ver"
+
+#: bonobo/ggv-postscript-view.c:875
+#, c-format
+msgid ""
+"Unable to execute print command:\n"
+"%s"
+msgstr ""
+"Impossível executar o comando de impressão:\n"
+"%s"
+
+#: bonobo/ggv-postscript-view.c:932
+msgid ""
+"No pages have been marked.\n"
+"Do you want to save the whole document?"
+msgstr ""
+"Não existem páginas marcadas.\n"
+"Você deseja salvar o documento inteiro?"
+
+#: bonobo/ggv-postscript-view.c:957
+msgid "Select a file to save pages as"
+msgstr "Selecione um arquivo para salvar as páginas"
+
+#: bonobo/ggv-postscript-view.c:965 src/ggv-window.c:329
+msgid "PostScript Documents"
+msgstr "Documentos PostScript"
+
+#: bonobo/ggv-postscript-view.c:971 src/ggv-window.c:335
+msgid "All Files"
+msgstr "Todos os arquivos"
+
+#: bonobo/ggv-postscript-view.c:1010
+msgid ""
+"A file with this name already exists.\n"
+"Do you want to overwrite it?"
+msgstr ""
+"Um arquivo com esse nome já existe.\n"
+"Você quer sobrescrevê-lo?"
+
+#: bonobo/ggv-postscript-view.c:1051
+msgid ""
+"No pages have been marked.\n"
+"Do you want to print the whole document?"
+msgstr ""
+"Não existem páginas marcadas.\n"
+"Você deseja imprimir o documento inteiro?"
+
+#: bonobo/ggv-postscript-view.c:2118
+msgid "GhostScript output"
+msgstr "Saída do Ghostscript"
+
+#: bonobo/ggv-postscript-view.c:2150
+msgid "Document title"
+msgstr "Título do documento"
+
+#: bonobo/ggv-postscript-view.c:2153
+msgid "GGV control status"
+msgstr "Estado do controle do GGV"
+
+#: bonobo/ggv-postscript-view.c:2156
+msgid "Number of pages"
+msgstr "Número de páginas"
+
+#: bonobo/ggv-postscript-view.c:2159
+msgid "Page names"
+msgstr "Nomes das páginas"
+
+#: bonobo/ggv-postscript-view.c:2162
+msgid "Current page number"
+msgstr "Número da página atual"
+
+#: bonobo/ggv-postscript-view.c:2165
+msgid "Document width"
+msgstr "Largura do documento"
+
+#: bonobo/ggv-postscript-view.c:2168
+msgid "Document height"
+msgstr "Altura do documento"
+
+#: bonobo/ggv-postscript-view.c:2172
+msgid "Document orientation"
+msgstr "Orientação do documento"
+
+#: bonobo/ggv-postscript-view.c:2175
+msgid "Default orientation"
+msgstr "Orientação padrão"
+
+#: bonobo/ggv-postscript-view.c:2179
+msgid "Default size"
+msgstr "Tamanho padrão"
+
+#: bonobo/ggv-postscript-view.c:2184
+msgid "Override document orientation"
+msgstr "Ignorar a orientação do documento"
+
+#: bonobo/ggv-postscript-view.c:2188
+msgid "Override document size"
+msgstr "Ignorar tamanho do documento"
+
+#: bonobo/ggv-postscript-view.c:2192 ggv.schemas.in.h:21
+msgid "Respect EOF comment"
+msgstr "Respeitar comentário de EOF"
+
+#: bonobo/ggv-postscript-view.c:2196
+msgid "Antialiasing"
+msgstr "Antialiasamento"
+
+#: bonobo/ggv-sidebar.c:358
+msgid "Toggle marked state of all pages"
+msgstr "Alternar a marca de todas as páginas"
+
+#: bonobo/ggv-sidebar.c:359
+msgid ""
+"Toggle marked state of all pages: previously marked pages will be unmarked "
+"and unmarked ones will become marked."
+msgstr ""
+"Alternar marca de todas as páginas: as páginas previamente marcadas serão "
+"desmarcadas, e as desmarcadas serão marcadas."
+
+#: bonobo/ggv-sidebar.c:371
+msgid "Toggle marked state of odd pages"
+msgstr "Alternar a marca das páginas ímpares"
+
+#: bonobo/ggv-sidebar.c:372
+msgid ""
+"Toggle marked state of odd pages: previously marked odd pages will be "
+"unmarked and unmarked ones will become marked."
+msgstr ""
+"Alternar marca de todas as páginas ímpares: as páginas ímpares previamente "
+"marcadas serão desmarcadas, e as desmarcadas serão marcadas."
+
+#: bonobo/ggv-sidebar.c:386
+msgid "Toggle marked state of even pages"
+msgstr "Alternar a marca das páginas pares"
+
+#: bonobo/ggv-sidebar.c:387
+msgid ""
+"Toggle marked state of even pages: previously marked even pages will be "
+"unmarked and unmarked ones will become marked."
+msgstr ""
+"Alternar marca de todas as páginas pares: as páginas pares previamente "
+"marcadas serão desmarcadas, e as desmarcadas serão marcadas."
+
+#: bonobo/ggv-sidebar.c:401
+msgid "Clear marked state of all pages"
+msgstr "Limpar marca de todas as páginas"
+
+#: bonobo/ggv-sidebar.c:402
+msgid "Clear marked state of all pages: all pages will be unmarked."
+msgstr "Limpar marca de todas as páginas: todas as páginas serão desmarcadas."
+
+#: ggv.desktop.in.h:1
+msgid "PostScript Viewer"
+msgstr "Visualizador de PostScript"
+
+#: ggv.desktop.in.h:2
+msgid "View PostScript files"
+msgstr "Ver arquivos PostScript"
+
+#: ggv.schemas.in.h:1
+msgid "Antialiased rendering"
+msgstr "Exibição com antialiasing"
+
+#: ggv.schemas.in.h:2
+msgid "Antialiasing arguments"
+msgstr "Argumentos do antialiasing"
+
+#: ggv.schemas.in.h:3
+msgid "Autojump"
+msgstr "Pular automático"
+
+#: ggv.schemas.in.h:4
+msgid "Command line arguments for antialiasing."
+msgstr "Argumentos de linha de comando para antialiasing."
+
+#: ggv.schemas.in.h:5
+msgid "Command line used to execute the PostScript interpreter."
+msgstr "Linha de comando usada para executar o interpretador do PostScript."
+
+#: ggv.schemas.in.h:6
+msgid "Coordinate units"
+msgstr "Unidade das coordenadas"
+
+#: ggv.schemas.in.h:7
+msgid "Default document orientation"
+msgstr "Orientação padrão de documento"
+
+#: ggv.schemas.in.h:8
+msgid "Default page size"
+msgstr "Tamanho padrão de página"
+
+#: ggv.schemas.in.h:9
+msgid "Default zoom factor"
+msgstr "Fator padrão de zoom"
+
+#: ggv.schemas.in.h:10
+msgid ""
+"If true, the orientation specified by the document will be overriden with "
+"the default orientation."
+msgstr ""
+"Se for verdade, a orientação especificada pelo documento será sobreposta "
+"pela orientação padrão."
+
+#: ggv.schemas.in.h:11
+msgid "Override document specified orientation"
+msgstr "Anular a orientação especificada no documento"
+
+#: ggv.schemas.in.h:12
+msgid "Override document specified page size"
+msgstr "Anular tamanho da página especificada no documento"
+
+#: ggv.schemas.in.h:13
+msgid "PDF to DSC conversion command"
+msgstr "Comando de conversão PDF para DSC"
+
+#: ggv.schemas.in.h:14
+msgid "PDF to PS conversion command"
+msgstr "Comando de conversão PDF para PS"
+
+#: ggv.schemas.in.h:15
+msgid "Page flip"
+msgstr "Troca de página"
+
+#: ggv.schemas.in.h:16
+msgid "Panel on right-hand side"
+msgstr "Painel no lado direito"
+
+#: ggv.schemas.in.h:17
+msgid "Percentage of the viewable area to move when scrolling."
+msgstr "Porcentagem da área visível a movimentar na rolagem."
+
+#: ggv.schemas.in.h:18
+msgid "Percentage of the viewable area to scroll"
+msgstr "Porcentagem da área visível na rolagem"
+
+#: ggv.schemas.in.h:19
+msgid "PostScript interpreter command"
+msgstr "Comando do interpretador do PostScript"
+
+#: ggv.schemas.in.h:20
+msgid "Printing command"
+msgstr "Comando de impressão"
+
+#: ggv.schemas.in.h:22
+msgid "Save window geometry"
+msgstr "Salvar geometria da janela"
+
+#: ggv.schemas.in.h:23
+msgid "Show menubar"
+msgstr "Exibir barra do menu"
+
+#: ggv.schemas.in.h:24
+msgid "Show previous visible area when scrolling"
+msgstr "Exibir a área visível anterior na rolagem"
+
+#: ggv.schemas.in.h:25
+msgid "Show side panel"
+msgstr "Exibir painel lateral"
+
+#: ggv.schemas.in.h:26
+msgid "Show statusbar"
+msgstr "Exibir barra de estado"
+
+#: ggv.schemas.in.h:27
+msgid "Show toolbar"
+msgstr "Exibir barra de ferramentas"
+
+#: ggv.schemas.in.h:28
+msgid "The command line used to convert PDF files to PostScript."
+msgstr "O comando de linha usado para converter arquivos PDF para PostScript."
+
+#: ggv.schemas.in.h:29
+msgid "The command line used to create PostScript DSC files from PDF files."
+msgstr ""
+"O comando de linha usado para criar arquivos PostScript DSC a partir de "
+"arquivos PDF."
+
+#: ggv.schemas.in.h:30
+msgid "The command used to unpack files compressed with bzip2."
+msgstr "O comando usado para descomprimir arquivos comprimidos com bzip2."
+
+#: ggv.schemas.in.h:31
+msgid "The command used to unpack files compressed with gzip."
+msgstr "O comando usado para descomprimir arquivos comprimidos com gzip."
+
+#: ggv.schemas.in.h:32
+msgid ""
+"The default page size to use when no page size is specified by the document "
+"or when the user wishes to override the size specified in the document."
+msgstr ""
+"O tamanho padrão de página a ser usado quando nenhum tamanho de página for "
+"especificado pelo documento ou quando o usuário desejar sobrepor o tamanho "
+"especificado no documento."
+
+#: ggv.schemas.in.h:33
+msgid ""
+"The default zoom factor for the document. The value should belong to the "
+"interval [0.05, 30.0]."
+msgstr ""
+"O fator padrão de ampliação para o documento. O valor deve estar no "
+"intervalo [0.05, 30.0]."
+
+#: ggv.schemas.in.h:34
+msgid "The height of the viewer's window."
+msgstr "A altura da janela do visualizador."
+
+#: ggv.schemas.in.h:35
+msgid ""
+"The orientation to use when the document defines no orientation or when the "
+"user wishes to override the document specified orientation."
+msgstr ""
+"A orientação a usar quando o documento não definir a orientação ou quando o "
+"usuário desejar sobrepor a orientação especificada no documento."
+
+#: ggv.schemas.in.h:36
+msgid "The shell command used to print files."
+msgstr "O comando shell usado para imprimir arquivos."
+
+#: ggv.schemas.in.h:37
+msgid "The width of the viewer's window."
+msgstr "A largura da janela do visualizador."
+
+#: ggv.schemas.in.h:38
+msgid "Toolbar style"
+msgstr "Estilo de barra de ferramentas"
+
+#: ggv.schemas.in.h:39
+msgid "Unbzip2 command"
+msgstr "Comando Unbzip2"
+
+#: ggv.schemas.in.h:40
+msgid "Ungzip command"
+msgstr "Comando Ungzip"
+
+#: ggv.schemas.in.h:41
+msgid "Units for the coordinate display."
+msgstr "Unidades para a exibição coordenada."
+
+#: ggv.schemas.in.h:42
+msgid "Viewer window height"
+msgstr "Altura da janela de visualização"
+
+#: ggv.schemas.in.h:43
+msgid "Viewer window width"
+msgstr "Largura da janela de visualização"
+
+#: ggv.schemas.in.h:44
+msgid "Watch document for changes"
+msgstr "Monitirar alterações no documento"
+
+#: ggv.schemas.in.h:45
+msgid ""
+"Whether GGV should automatically flip pages when you scroll to the edge."
+msgstr ""
+"Se o GGV deve trocar as páginas automaticamente quando você rolar até o "
+"final."
+
+#: ggv.schemas.in.h:46
+msgid ""
+"Whether the PostScript display widget should poll the viewed file for "
+"changes and reload it if it changes."
+msgstr ""
+"Se o botão de exibição do PostScript deve investigar alterações no arquivo "
+"visualizado e recarregá-lo se for alterado."
+
+#: ggv.schemas.in.h:47
+msgid ""
+"Whether the PostScript display widget should use its default page size "
+"instead of the one specified in the document."
+msgstr ""
+"Se o botão de exibição do PostScript deve usar seu tamanho padrão de página "
+"ao invés daquele especificado no documento."
+
+#: ggv.schemas.in.h:48
+msgid ""
+"Whether the PostScript display widget will respect the End Of File comment. "
+"If true, the widget will only parse the document until EOF comment."
+msgstr ""
+"Se o botão de exibição do PostScript respeitará o comentário 'End Of File'."
+"Se for verdade, o botão analisará o documento somente até o comentário EOF."
+
+#: ggv.schemas.in.h:49
+msgid ""
+"Whether the control should jump to next page when using keyboard to scroll."
+msgstr ""
+"Se o controle deve pular para a próxima página ao usar o teclado para "
+"rolagem ."
+
+#: ggv.schemas.in.h:50
+msgid "Whether the document should be rendered in an antialiased mode."
+msgstr "Se o documento deve ser exibido com antialiasing."
+
+#: ggv.schemas.in.h:51
+msgid "Whether the menubar should be visible by default."
+msgstr "Se a barra do menu deve ser visível por padrão."
+
+#: ggv.schemas.in.h:52
+msgid "Whether the side panel should appear on the right of the display area."
+msgstr "Se o painel lateral deve aparecer à direita da área de exibição."
+
+#: ggv.schemas.in.h:53
+msgid "Whether the side panel should be visible by default."
+msgstr "Se o painel lateral deve ser visível por padrão."
+
+#: ggv.schemas.in.h:54
+msgid "Whether the statusbar should be visible by default."
+msgstr "Se a barra de estado deve ser visível por padrão."
+
+#: ggv.schemas.in.h:55
+msgid ""
+"Whether the toolbar buttons show icons, text, both or use the GNOME-wide "
+"default."
+msgstr ""
+"Se os botões da barra de ferramentas exibem ícones, texto, ambos ou se "
+"utilizam o padrão válido para todo o Gnome."
+
+#: ggv.schemas.in.h:56
+msgid "Whether the toolbar should be visible by default."
+msgstr "Se a barra de ferramentas deve ser visível por padrão."
+
+#: ggv.schemas.in.h:57
+msgid ""
+"Whether the user wants to see a rectangle outlining the previously visible "
+"area when scrolling."
+msgstr ""
+"Se o usuário deseja ver um retângulo descrevendo a área anteriormente "
+"visível ao rolar."
+
+#: ggv.schemas.in.h:58
+msgid "Whether the viewer should save and restore the window geometry."
+msgstr "Se o usuário deve salvar e restaurar a geometria da janela."
+
+#: src/ggv-prefs-ui.c:523
+msgid "_Use GNOME defaults"
+msgstr "_Usar o padrão do Gnome"
+
+#: src/ggv-prefs-ui.c:524
+msgid "Show _both icons and text"
+msgstr "Mostrar _tanto ícones quanto textos"
+
+#: src/ggv-prefs-ui.c:525
+msgid "Show only _icons"
+msgstr "Mostrar apenas _ícones"
+
+#: src/ggv-prefs-ui.c:526
+msgid "Show only t_ext"
+msgstr "Mostrar apenas t_exto"
+
+#: src/ggv-prefs-ui.c:559
+msgid "GGV Preferences"
+msgstr "Preferências do GGV"
+
+#. zoom choice menu
+#: src/ggv-prefs-ui.c:565
+msgid "Default _Zoom:"
+msgstr "_Zoom Padrão:"
+
+#. auto-fit choice menu
+#: src/ggv-prefs-ui.c:593
+msgid "A_uto-fit mode:"
+msgstr "Modo do ajuste a_utomático:"
+
+#. units choice menu
+#: src/ggv-prefs-ui.c:618
+msgid "Coordinate _units:"
+msgstr "Unidades de _coordenada:"
+
+#. size choice menu
+#: src/ggv-prefs-ui.c:642
+msgid "_Fallback page size:"
+msgstr "Tamanho _padrão do papel:"
+
+#: src/ggv-prefs-ui.c:665
+msgid "Override _document size"
+msgstr "Ignorar tamanho do _documento"
+
+#. orientation choice menu
+#: src/ggv-prefs-ui.c:674
+msgid "Fallback _media orientation:"
+msgstr "Orie_ntação padrão do papel:"
+
+#: src/ggv-prefs-ui.c:698
+msgid "O_verride document orientation"
+msgstr "I_gnorar a orientação do documento"
+
+#. antialiasing
+#: src/ggv-prefs-ui.c:707
+msgid "A_ntialiasing"
+msgstr "A_ntialisamento"
+
+#: src/ggv-prefs-ui.c:718
+msgid "_Respect EOF comments"
+msgstr "_Respeitar comentários de EOF"
+
+#. watch file
+#: src/ggv-prefs-ui.c:727
+msgid "_Watch file"
+msgstr "Observar _modificações no arquivo"
+
+#: src/ggv-prefs-ui.c:736
+msgid "Document"
+msgstr "Documento"
+
+#. show side panel
+#: src/ggv-prefs-ui.c:745
+msgid "_Show side panel"
+msgstr "E_xibir painel lateral"
+
+#: src/ggv-prefs-ui.c:756
+msgid "_Put side panel on the right-hand side"
+msgstr "_Colocar o painel lateral no lado direito"
+
+#. show menubar
+#: src/ggv-prefs-ui.c:765
+msgid "Show _menubar"
+msgstr "Exibir barra de _menus"
+
+#. show toolbar
+#: src/ggv-prefs-ui.c:774
+msgid "Show _toolbar"
+msgstr "Exibir barra de ferramen_tas"
+
+#. show statusbar
+#: src/ggv-prefs-ui.c:784
+msgid "Show statusba_r"
+msgstr "Mostrar barra de e_stado"
+
+#. save geometry
+#: src/ggv-prefs-ui.c:794
+msgid "Save _geometry"
+msgstr "Salvar _geometria"
+
+#: src/ggv-prefs-ui.c:803
+msgid "Layout"
+msgstr "Aparência"
+
+#: src/ggv-prefs-ui.c:814
+msgid "_Jump to beginning of page"
+msgstr "_Pular para o começo da página"
+
+#: src/ggv-prefs-ui.c:823
+msgid "Automatically _flip pages"
+msgstr "_Trocar páginas automaticamente"
+
+#: src/ggv-prefs-ui.c:834
+msgid "Outline _last visible part when scrolling"
+msgstr "Realçar a ú_ltima parte visível ao rolar o texto"
+
+#: src/ggv-prefs-ui.c:845
+msgid "Amount of _visible area to scroll"
+msgstr "Quantidade de área _visível a rolar"
+
+#: src/ggv-prefs-ui.c:858
+msgid "Navigation"
+msgstr "Navegação"
+
+#. interpreter
+#: src/ggv-prefs-ui.c:867
+msgid "_Interpreter:"
+msgstr "_Interpretador:"
+
+#. antialiasing
+#: src/ggv-prefs-ui.c:887
+msgid "A_ntialiasing:"
+msgstr "A_ntialisamento:"
+
+#. PDF->DSC command
+#: src/ggv-prefs-ui.c:907
+msgid "Convert _PDF to DSC file:"
+msgstr "Converter _PDF para arquivo DSC:"
+
+#. scan PDF command
+#: src/ggv-prefs-ui.c:931
+msgid "Convert _PDF to PS:"
+msgstr "Converter _PDF para PS:"
+
+#. unzip command: gzip
+#: src/ggv-prefs-ui.c:955
+msgid "_Gzip:"
+msgstr "_Gzip:"
+
+#. unzip command: bzip2
+#: src/ggv-prefs-ui.c:975
+msgid "_Bzip2:"
+msgstr "_Bzip2:"
+
+#: src/ggv-prefs-ui.c:994
+msgid "Ghostscript"
+msgstr "Ghostscript"
+
+#. print command
+#: src/ggv-prefs-ui.c:1003
+msgid "_Print command:"
+msgstr "Comando de im_pressão:"
+
+#: src/ggv-prefs-ui.c:1021
+msgid "Printing"
+msgstr "Impressão"
+
+#: src/ggv-ui.xml.h:1
+msgid "About this application"
+msgstr "Sobre este aplicativo"
+
+#: src/ggv-ui.xml.h:2
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: src/ggv-ui.xml.h:3
+msgid "Close this window"
+msgstr "Fecha esta janela"
+
+#: src/ggv-ui.xml.h:4
+msgid "Help for this application"
+msgstr "Ajuda para este aplicativo"
+
+#: src/ggv-ui.xml.h:5
+msgid "Open"
+msgstr "Abrir"
+
+#: src/ggv-ui.xml.h:6
+msgid "Open a new PostScript document"
+msgstr "Abrir um novo documento PostScript"
+
+#: src/ggv-ui.xml.h:7
+msgid "Open in new window"
+msgstr "Abrir em uma nova janela"
+
+#: src/ggv-ui.xml.h:8
+msgid "Open in this window"
+msgstr "Abrir nessa janela"
+
+#: src/ggv-ui.xml.h:9
+msgid "Reload"
+msgstr "Recarregar"
+
+#: src/ggv-ui.xml.h:10
+msgid "Reload current document"
+msgstr "Recarregar o documento atual"
+
+#: src/ggv-ui.xml.h:11
+msgid "Show Side_bar"
+msgstr "Exibir _Barra Lateral"
+
+#: src/ggv-ui.xml.h:12
+msgid "Show _Menus"
+msgstr "Exibir _Menus"
+
+#: src/ggv-ui.xml.h:13
+msgid "Show _Statusbar"
+msgstr "Exibir Barra de E_stado"
+
+#: src/ggv-ui.xml.h:14
+msgid "Show _Toolbar"
+msgstr "Exibir Barra de _Ferramentas"
+
+#: src/ggv-ui.xml.h:15
+msgid "Show/hide the menus"
+msgstr "Exibir/esconder os menus"
+
+#: src/ggv-ui.xml.h:16
+msgid "Show/hide the sidebar"
+msgstr "Exibir/esconder a barra lateral"
+
+#: src/ggv-ui.xml.h:17
+msgid "Show/hide the statusbar"
+msgstr "Exibir/esconder a barra de estado"
+
+#: src/ggv-ui.xml.h:18
+msgid "Show/hide the toolbar"
+msgstr "Exibir/esconder a barra de ferramentas"
+
+#: src/ggv-ui.xml.h:19
+msgid "Toggle fullscreen mode"
+msgstr "Alternar modo de tela inteira"
+
+#: src/ggv-ui.xml.h:20
+msgid "_About"
+msgstr "_Sobre"
+
+#: src/ggv-ui.xml.h:21
+msgid "_Close"
+msgstr "_Fechar"
+
+#: src/ggv-ui.xml.h:22
+msgid "_Contents"
+msgstr "_Conteúdo"
+
+#: src/ggv-ui.xml.h:25
+msgid "_Full Screen"
+msgstr "_Tela inteira"
+
+#: src/ggv-ui.xml.h:26
+msgid "_Help"
+msgstr "A_juda"
+
+#: src/ggv-ui.xml.h:27
+msgid "_Layout"
+msgstr "A_parência"
+
+#: src/ggv-ui.xml.h:28
+msgid "_Open"
+msgstr "_Abrir"
+
+#: src/ggv-ui.xml.h:29
+msgid "_Reload"
+msgstr "_Recarregar"
+
+#: src/ggv-window.c:266 src/ggv-window.c:375 src/ggv-window.c:606
+#: src/ggv-window.c:646 src/ggv-window.c:954
+#, c-format
+msgid ""
+"Unable to load file:\n"
+"%s"
+msgstr ""
+"Não foi possível carregar arquivo:\n"
+"%s"
+
+#: src/ggv-window.c:302 src/ggv-window.c:1036
+msgid "GGV: no document loaded"
+msgstr "GGV: não há documentos carregados"
+
+#: src/ggv-window.c:318
+msgid "Select a PostScript document"
+msgstr "Selecionar um documento PostScript"
+
+#: src/ggv-window.c:410
+#, c-format
+msgid ""
+"Unable to reload file:\n"
+"%s"
+msgstr ""
+"Impossível recarregar arquivo:\n"
+"%s"
+
+#: src/ggv-window.c:521
+msgid "Jaka Mocnik (current maintainer)"
+msgstr "Jaka Mocnik (responsável atual)"
+
+#: src/ggv-window.c:531
+msgid "And many more..."
+msgstr "E muitos outros..."
+
+#: src/ggv-window.c:538
+msgid "translator-credits"
+msgstr ""
+"Gustavo Maciel Dias Vieira <gdvieira@zaz.com.br>\n"
+"David Barzilay <barzilay@redhat.com>\n"
+"Alexandre Folle de Menezes <menezes@terra.com.br>\n"
+"Gustavo Noronha Silva <kov@debian.org>\n"
+"Lalo Martins <lalo@webcom.com>"
+
+#: src/ggv-window.c:552
+msgid "Gnome Ghostview"
+msgstr "Gnome Ghostview"
+
+#: src/ggv-window.c:555
+msgid "The GNOME PostScript document previewer"
+msgstr "O visualizador de documento PostScript do GNOME"
+
+#: src/ggv-window.c:979
+msgid "Open recent files"
+msgstr "Abrir arquivos recentes"
+
+#: src/ggv-window.c:1079
+msgid "Open a file."
+msgstr "Abrir um arquivo."
+
+#: src/ggv-window.c:1231
+msgid " - GGV"
+msgstr " - GGV"
+
+#: src/ggv-window.c:1322
+#, c-format
+msgid ""
+"Unable to reload file after it changed:\n"
+"%s"
+msgstr ""
+"Impossível recarregar oarquivo depois dele ter sido alterado:\n"
+"%s"
+
+#: src/ggvutils.c:71
+msgid "Portrait"
+msgstr "Retrato"
+
+#: src/ggvutils.c:72
+msgid "Landscape"
+msgstr "Paisagem"
+
+#: src/ggvutils.c:73
+msgid "Upside Down"
+msgstr "Invertida"
+
+#: src/ggvutils.c:74
+msgid "Seascape"
+msgstr "Paisagem invertida"
+
+#: src/ggvutils.c:82
+msgid "inch"
+msgstr "polegada"
+
+#: src/ggvutils.c:83
+msgid "mm"
+msgstr "mm"
+
+#: src/ggvutils.c:84
+msgid "cm"
+msgstr "cm"
+
+#: src/ggvutils.c:85
+msgid "point"
+msgstr "ponto"
+
+#: src/ggvutils.c:107
+msgid "None"
+msgstr "Nenhum"
+
+#: src/ggvutils.c:107
+msgid "Fit to page width"
+msgstr "Ajustar à largura da página"
+
+#: src/ggvutils.c:107
+msgid "Fit to page size"
+msgstr "Ajustar ao tamanho da página"
+
+#: src/ggvutils.c:317
+#, c-format
+msgid "Unable to load ggv stock icon '%s'\n"
+msgstr "Não foi possível carregar ícone padrão do ggv '%s'\n"
+
+#: src/gtkgs.c:379
+msgid "No document loaded."
+msgstr "Não há documento carregado."
+
+#: src/gtkgs.c:492
+msgid "File is not a valid PostScript document."
+msgstr "O arquivo não é um documento PostScript válido"
+
+#: src/gtkgs.c:1019
+msgid "Broken pipe."
+msgstr "Pipe interrompido."
+
+#: src/gtkgs.c:1208
+msgid "Interpreter failed."
+msgstr "Interpretador falhou."
+
+#. report error
+#: src/gtkgs.c:1312
+#, c-format
+msgid "Error while decompressing file %s:\n"
+msgstr "Erro ao descomprimir arquivo %s:\n"
+
+#: src/gtkgs.c:1418
+#, c-format
+msgid "Error while converting pdf file %s:\n"
+msgstr "Erro ao converter arquivo pdf %s:\n"
+
+#: src/gtkgs.c:1744
+#, c-format
+msgid "Cannot open file %s.\n"
+msgstr "Não foi possível abrir arquivo %s.\n"
+
+#: src/gtkgs.c:1746
+msgid "File is not readable."
+msgstr "O arquivo não pode ser lido."
+
+#: src/gtkgs.c:1765
+#, c-format
+msgid "Error while scanning file %s\n"
+msgstr "Erro ao varrer arquivo %s\n"
+
+#: src/gtkgs.c:1768
+msgid "The file is not a PostScript document."
+msgstr "O arquivo não é um documento PostScript."
+
+#: src/gtkgs.c:1800
+msgid "Document loaded."
+msgstr "Documento carregado."
+
+#: src/main.c:75
+#, c-format
+msgid "Invalid geometry string \"%s\"\n"
+msgstr "Geometria inválida \"%s\"\n"
+
+#: src/main.c:199
+msgid "Specify the number of empty windows to open."
+msgstr "Especifica o número de janelas vazias a abrir."
+
+#: src/main.c:200
+msgid "Number of empty windows"
+msgstr "Número de janelas vazias"
+
+#: src/main.c:202
+msgid "X geometry specification (see \"X\" man page)."
+msgstr "Especificação de geometria X (veja a página de manual \"X\")."
+
+#: src/main.c:203
+msgid "GEOMETRY"
+msgstr "GEOMETRIA"
+
+#: src/main.c:242
+#, c-format
+msgid "Failed to initialize GConf subsystem: %s"
+msgstr "Falha ao inicializar um subsistema do GConf: %s"
+
+#: src/main.c:248
+msgid "Failed to initialize Bonobo!\n"
+msgstr "Falha ao inicializar o Bonobo!\n"
+
+#~ msgid "A Ghostscript frontend to visualize PostScript files"
+#~ msgstr "Uma interface Ghostscript para visualizar arquivos em PostScript."

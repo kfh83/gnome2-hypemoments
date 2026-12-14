@@ -1,0 +1,785 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FSF-India <locale@gnu.org.in>, 2003.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: libgtop 2.0.x\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-06-13 11:49+0200\n"
+"PO-Revision-Date: 2003-03-05 10:29+0530\n"
+"Last-Translator: FSF-India <locale@gnu.org.in>\n"
+"Language-Team: Malayalam <locale@gnu.org.in>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: lib/read.c:65
+#, fuzzy, c-format
+msgid "read %d byte"
+msgid_plural "read %d bytes"
+msgstr[0] "%d ബൈറ്റ്സ് വായിക്കുക"
+msgstr[1] "%d ബൈറ്റ്സ് വായിക്കുക"
+
+#: lib/read_data.c:53
+msgid "read data size"
+msgstr "വസ്തുതയുടെ വലിപ്പം വായിക്കുക"
+
+#: lib/read_data.c:72
+#, fuzzy, c-format
+msgid "read %lu byte of data"
+msgid_plural "read %lu bytes of data"
+msgstr[0] "%d ബൈറ്റ്സ് വായിക്കുക"
+msgstr[1] "%d ബൈറ്റ്സ് വായിക്കുക"
+
+#: lib/write.c:52
+#, fuzzy, c-format
+msgid "wrote %d byte"
+msgid_plural "wrote %d bytes"
+msgstr[0] "%d ബൈറ്റ്സ് എഴുതുക"
+msgstr[1] "%d ബൈറ്റ്സ് എഴുതുക"
+
+#: src/daemon/gnuserv.c:460
+#, fuzzy
+msgid "Enable debugging"
+msgstr "സ്വയം വിടവുണ്ടാക്കല് സജീവമാക്കുക"
+
+#: src/daemon/gnuserv.c:460
+#, fuzzy
+msgid "DEBUG"
+msgstr "ഡി."
+
+#: src/daemon/gnuserv.c:462
+#, fuzzy
+msgid "Enable verbose output"
+msgstr "സ്വയം വിടവുണ്ടാക്കല് സജീവമാക്കുക"
+
+#: src/daemon/gnuserv.c:462
+msgid "VERBOSE"
+msgstr ""
+
+#: src/daemon/gnuserv.c:464
+#, fuzzy
+msgid "Don't fork into background"
+msgstr "അണിയറയില് പ്രവ‍ര്ത്തിക്കുക"
+
+#: src/daemon/gnuserv.c:464
+msgid "NO-DAEMON"
+msgstr ""
+
+#: src/daemon/gnuserv.c:466
+msgid "Invoked from inetd"
+msgstr ""
+
+#: src/daemon/gnuserv.c:466
+msgid "INETD"
+msgstr "BIND"
+
+#: src/daemon/gnuserv.c:500
+#, c-format
+msgid ""
+"Error on option %s: %s.\n"
+"Run '%s --help' to see a full list of available command line options.\n"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:28 sysdeps/sun4/siglist.c:28
+msgid "Hangup"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:29 sysdeps/sun4/siglist.c:29
+#, fuzzy
+msgid "Interrupt"
+msgstr "വിവരമണ്ഡലം"
+
+#: sysdeps/osf1/siglist.c:30 sysdeps/sun4/siglist.c:30
+msgid "Quit"
+msgstr "പുറത്ത് കടക്കുക"
+
+#: sysdeps/osf1/siglist.c:31 sysdeps/sun4/siglist.c:31
+msgid "Illegal instruction"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:32 sysdeps/sun4/siglist.c:32
+#, fuzzy
+msgid "Trace trap"
+msgstr "അക്ഷര പടം"
+
+#: sysdeps/osf1/siglist.c:33 sysdeps/sun4/siglist.c:33
+msgid "Abort"
+msgstr "നിര്ത്തലാക്കി"
+
+#: sysdeps/osf1/siglist.c:34 sysdeps/sun4/siglist.c:34
+#, fuzzy
+msgid "EMT error"
+msgstr "പിശക്"
+
+#: sysdeps/osf1/siglist.c:35 sysdeps/sun4/siglist.c:35
+msgid "Floating-point exception"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:36 sysdeps/sun4/siglist.c:36
+msgid "Kill"
+msgstr "അവസാനിപ്പിക്കുക"
+
+#: sysdeps/osf1/siglist.c:37 sysdeps/sun4/siglist.c:37
+#, fuzzy
+msgid "Bus error"
+msgstr "പ്രശ്നം ഇല്ല"
+
+#: sysdeps/osf1/siglist.c:38 sysdeps/sun4/siglist.c:38
+#, fuzzy
+msgid "Segmentation violation"
+msgstr "ചലനചിത്രം തിരഞ്ഞെടുക്കുക:"
+
+#: sysdeps/osf1/siglist.c:39 sysdeps/sun4/siglist.c:39
+msgid "Bad argument to system call"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:40 sysdeps/sun4/siglist.c:40
+#, fuzzy
+msgid "Broken pipe"
+msgstr "പൊട്ടിയ കണ്ണി"
+
+#: sysdeps/osf1/siglist.c:41 sysdeps/sun4/siglist.c:41
+#, fuzzy
+msgid "Alarm clock"
+msgstr "സൂചകധ്വനി"
+
+#: sysdeps/osf1/siglist.c:42 sysdeps/sun4/siglist.c:42
+#, fuzzy
+msgid "Termination"
+msgstr "ടെ‍ര്മിനല്"
+
+#: sysdeps/osf1/siglist.c:43 sysdeps/sun4/siglist.c:43
+#, fuzzy
+msgid "Urgent condition on socket"
+msgstr "ഇപ്പോഴത്തെ അവസ്ഥ"
+
+#: sysdeps/osf1/siglist.c:44 sysdeps/sun4/siglist.c:44
+msgid "Stop"
+msgstr "നിര്‌ത്തുക"
+
+#: sysdeps/osf1/siglist.c:45 sysdeps/sun4/siglist.c:45
+#, fuzzy
+msgid "Keyboard stop"
+msgstr "സൂചകവാക്കുകള്"
+
+#: sysdeps/osf1/siglist.c:46 sysdeps/sun4/siglist.c:46
+msgid "Continue"
+msgstr "തുടരൂ"
+
+#: sysdeps/osf1/siglist.c:47 sysdeps/sun4/siglist.c:47
+#, fuzzy
+msgid "Child status has changed"
+msgstr "മാറിയ തീയതി"
+
+#: sysdeps/osf1/siglist.c:48 sysdeps/sun4/siglist.c:48
+#, fuzzy
+msgid "Background read from tty"
+msgstr "പശ്ചാത്തലം"
+
+#: sysdeps/osf1/siglist.c:49 sysdeps/sun4/siglist.c:49
+#, fuzzy
+msgid "Background write to tty"
+msgstr "പശ്ചാത്തലം"
+
+#: sysdeps/osf1/siglist.c:50 sysdeps/sun4/siglist.c:50
+msgid "I/O now possible"
+msgstr "I/O ഇപ്പോള് സാധ്യമാണ‌്‌"
+
+#: sysdeps/osf1/siglist.c:51 sysdeps/sun4/siglist.c:51
+msgid "CPU limit exceeded"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:52 sysdeps/sun4/siglist.c:52
+msgid "File size limit exceeded"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:53 sysdeps/sun4/siglist.c:53
+msgid "Virtual alarm clock"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:54 sysdeps/sun4/siglist.c:54
+msgid "Profiling alarm clock"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:55 sysdeps/sun4/siglist.c:55
+#, fuzzy
+msgid "Window size change"
+msgstr "ജീലക ഉപയോഗം"
+
+#: sysdeps/osf1/siglist.c:56 sysdeps/sun4/siglist.c:56
+#, fuzzy
+msgid "Information request"
+msgstr "വിവര സന്ദേശങ്ങള്"
+
+#: sysdeps/osf1/siglist.c:57 sysdeps/sun4/siglist.c:57
+#, fuzzy
+msgid "User defined signal 1"
+msgstr "ഉപയോക്തൃ നാമം"
+
+#: sysdeps/osf1/siglist.c:58 sysdeps/sun4/siglist.c:58
+#, fuzzy
+msgid "User defined signal 2"
+msgstr "ഉപയോക്തൃ നാമം"
+
+#~ msgid "Total"
+#~ msgstr "മൊത്തം"
+
+#~ msgid "User"
+#~ msgstr "ഉപയോക്താവ്"
+
+#, fuzzy
+#~ msgid "Nice"
+#~ msgstr "ശ്രദ്ദിക്കുക"
+
+#, fuzzy
+#~ msgid "Sys"
+#~ msgstr "ശരി"
+
+#~ msgid "Idle"
+#~ msgstr "അനക്കമില്ല:"
+
+#~ msgid "Percent:"
+#~ msgstr "ശതമാനം:"
+
+#~ msgid "Total (%)"
+#~ msgstr "മൊത്തം (%)"
+
+#~ msgid "User (%)"
+#~ msgstr "ഉപയോക്താവ് (%)"
+
+#, fuzzy
+#~ msgid "Nice (%)"
+#~ msgstr "1 രചന (%s)"
+
+#, fuzzy
+#~ msgid "Sys (%)"
+#~ msgstr "ഉപയോക്താവ് (%)"
+
+#~ msgid "Idle (%)"
+#~ msgstr "അനക്കമില്ല (%)"
+
+#, fuzzy
+#~ msgid "Spin:"
+#~ msgstr "സ്‌പെയിന്"
+
+#, fuzzy
+#~ msgid "read data %d byte"
+#~ msgid_plural "read data %d bytes"
+#~ msgstr[0] "%d ബൈറ്റ്സ് വായിക്കുക"
+#~ msgstr[1] "%d ബൈറ്റ്സ് വായിക്കുക"
+
+#~ msgid "Total CPU Time"
+#~ msgstr "ആകെ സി.പി.യു സമയം"
+
+#, fuzzy
+#~ msgid "Tick Frequency"
+#~ msgstr "ആവൃതി"
+
+#, fuzzy
+#~ msgid "SMP Total CPU Time"
+#~ msgstr "ആകെ സി.പി.യു സമയം"
+
+#, fuzzy
+#~ msgid "Total blocks"
+#~ msgstr "ആകെ പ്രക്രിയകളുടെ എണ്ണം"
+
+#, fuzzy
+#~ msgid "Available blocks"
+#~ msgstr "ലഭ്യമായ മൊട്ടുകള്‌"
+
+#, fuzzy
+#~ msgid "Total file nodes"
+#~ msgstr "പ്രാദേശിക രചനകള്"
+
+#, fuzzy
+#~ msgid "Free file nodes"
+#~ msgstr "ഡിസ്ക്കിലെ ആദ്യ രചന"
+
+#, fuzzy
+#~ msgid "Block size"
+#~ msgstr "തടസപ്പെടുത്തിയ"
+
+#, fuzzy
+#~ msgid "Load Average"
+#~ msgstr "ശരാശരി"
+
+#~ msgid "Running Tasks"
+#~ msgstr "നടന്നുകൊണ്ടിരിക്കുന്ന പ്രക്രിയകള്"
+
+#~ msgid "Number of Tasks"
+#~ msgstr "പ്രക്രിയകളുടെ എണ്ണം"
+
+#, fuzzy
+#~ msgid "Last PID"
+#~ msgstr "അവസാനം"
+
+#~ msgid "Total number of tasks"
+#~ msgstr "ആകെ പ്രക്രിയകളുടെ എണ്ണം"
+
+#~ msgid "Total Memory"
+#~ msgstr "ആകെ ഓര്മ്മ"
+
+#~ msgid "Used Memory"
+#~ msgstr "ഉപയോഗിച്ച ഓര്മ്മ"
+
+#~ msgid "Free Memory"
+#~ msgstr "സ്വതന്ത്രമായ ഓര്മ്മ"
+
+#, fuzzy
+#~ msgid "Shared Memory"
+#~ msgstr "ഉപയോഗിച്ച ഓര്മ്മ"
+
+#, fuzzy
+#~ msgid "Buffers"
+#~ msgstr "ബഫര്"
+
+#, fuzzy
+#~ msgid "Cached"
+#~ msgstr "കലവറ"
+
+#~ msgid "Locked"
+#~ msgstr "പൂട്ടി"
+
+#, fuzzy
+#~ msgid "Used memory size in kB"
+#~ msgstr "ഉപയോഗിച്ച ഓര്മ്മ"
+
+#, fuzzy
+#~ msgid "Free memory size in kB"
+#~ msgstr "സ്വതന്ത്രമായ ഓര്മ്മ"
+
+#, fuzzy
+#~ msgid "Size of buffers kB"
+#~ msgstr "പണിയറകളുടെ എണ്ണം"
+
+#~ msgid "Number of list elements"
+#~ msgstr "നാമാവലിയിലെ ഇനങ്ങളുടെ എണ്ണം"
+
+#~ msgid "Total size of list"
+#~ msgstr "നാമാവലിയുടെ ആകെ വലിപ്പം"
+
+#~ msgid "Size of a single list element"
+#~ msgstr "നാമാവലിയിലെ ഒരിനത്തിന്റെ എണ്ണം"
+
+#~ msgid "Max size of message"
+#~ msgstr "സന്ദേശ പരമാവധി വലിപ്പം"
+
+#, fuzzy
+#~ msgid "Default max size of queue"
+#~ msgstr "സ്വതേയുള്ള വലിപ്പം"
+
+#, fuzzy
+#~ msgid "Message segment size"
+#~ msgstr "കത്തുകളുടെ വിവരം"
+
+#, fuzzy
+#~ msgid "Number of system message headers"
+#~ msgstr "നാമാവലിയിലെ ഇനങ്ങളുടെ എണ്ണം"
+
+#, fuzzy
+#~ msgid "Interface Flags"
+#~ msgstr "മുഖരൂപം"
+
+#, fuzzy
+#~ msgid "IPv4 Subnet"
+#~ msgstr "വിഷയം"
+
+#, fuzzy
+#~ msgid "IPv4 Address"
+#~ msgstr "വിലാസം"
+
+#, fuzzy
+#~ msgid "Packets Total"
+#~ msgstr "ആകെ താളുകള്"
+
+#, fuzzy
+#~ msgid "Bytes In"
+#~ msgstr "Bytes"
+
+#, fuzzy
+#~ msgid "Bytes Out"
+#~ msgstr "Bytes"
+
+#, fuzzy
+#~ msgid "Bytes Total"
+#~ msgstr "മൊത്തം"
+
+#, fuzzy
+#~ msgid "Errors In"
+#~ msgstr "പിശക്:"
+
+#, fuzzy
+#~ msgid "Errors Out"
+#~ msgstr "ആകെ പിശകുകള്:"
+
+#~ msgid "Errors Total"
+#~ msgstr "ആകെ പിശകുകള്:"
+
+#~ msgid "Collisions"
+#~ msgstr "സംഘട്ടനം"
+
+#, fuzzy
+#~ msgid "IPv6 Address"
+#~ msgstr "വിലാസം"
+
+#, fuzzy
+#~ msgid "Maximum Transfer Unit"
+#~ msgstr "ഏറ്റവും കൂടിയ നീളം‌"
+
+#, fuzzy
+#~ msgid "PPP State"
+#~ msgstr "അവസ്ഥ"
+
+#, fuzzy
+#~ msgid "Input bytes"
+#~ msgstr "%u ബൈറ്റ്സ്"
+
+#, fuzzy
+#~ msgid "Output bytes"
+#~ msgstr "നിര്ഗ്ഗമ വരികള്"
+
+#, fuzzy
+#~ msgid "Number of input bytes"
+#~ msgstr "വരികളുടെ എണ്ണം"
+
+#, fuzzy
+#~ msgid "Number of output bytes"
+#~ msgstr "താളുകളുടെ എണ്ണം"
+
+#~ msgid "Size"
+#~ msgstr "വലിപ്പം"
+
+#, fuzzy
+#~ msgid "K_Flags"
+#~ msgstr "പതാക"
+
+#, fuzzy
+#~ msgid "Maj_Flt"
+#~ msgstr "മാള്‌ട്ട"
+
+#, fuzzy
+#~ msgid "CMaj_Flt"
+#~ msgstr "മാള്‌ട്ട"
+
+#, fuzzy
+#~ msgid "NWChan"
+#~ msgstr "മാറ്റം "
+
+#, fuzzy
+#~ msgid "WChan"
+#~ msgstr "മാറ്റം "
+
+#~ msgid "Virtual"
+#~ msgstr "അയഥാര്ത്ഥ"
+
+#, fuzzy
+#~ msgid "Resident"
+#~ msgstr "പുനഃസ്ഥാപിക്കുക"
+
+#~ msgid "Share"
+#~ msgstr "പങ്ക്"
+
+#, fuzzy
+#~ msgid "Number of pages of virtual memory"
+#~ msgstr "താളുകളുടെ എണ്ണം"
+
+#, fuzzy
+#~ msgid "Text_RSS"
+#~ msgstr "വാചകം"
+
+#, fuzzy
+#~ msgid "Data_RSS"
+#~ msgstr "വസ്തുത"
+
+#, fuzzy
+#~ msgid "Dirty Size"
+#~ msgstr "വലുപ്പമനുസരിച്ച്‌"
+
+#, fuzzy
+#~ msgid "Start_Code"
+#~ msgstr "തുടങ്ങിയ സമയം"
+
+#, fuzzy
+#~ msgid "Start_Stack"
+#~ msgstr "തുടങ്ങുക"
+
+#, fuzzy
+#~ msgid "Text resident set size"
+#~ msgstr "ചിഹ്നങ്ങളുടെ അരികില് വാചകം"
+
+#, fuzzy
+#~ msgid "Data resident set size"
+#~ msgstr "സ്വതേ പാര്ശ്വപ്പട്ട വലിപ്പം"
+
+#, fuzzy
+#~ msgid "Total size of dirty pages"
+#~ msgstr "നാമാവലിയുടെ ആകെ വലിപ്പം"
+
+#, fuzzy
+#~ msgid "Signal"
+#~ msgstr "വികര്ണം"
+
+#~ msgid "Blocked"
+#~ msgstr "തടസപ്പെടുത്തിയ"
+
+#, fuzzy
+#~ msgid "SigIgnore"
+#~ msgstr "അവഗണന"
+
+#, fuzzy
+#~ msgid "SigCatch"
+#~ msgstr "വൈദ്യുതപ്രാവഹനിയമാകം"
+
+#~ msgid "State"
+#~ msgstr "അവസ്ഥ"
+
+#~ msgid "UID"
+#~ msgstr "UID"
+
+#~ msgid "GID"
+#~ msgstr "GID"
+
+#, fuzzy
+#~ msgid "Processor"
+#~ msgstr "പ്രവ‍ര്ത്തന ഐ.ഡി:"
+
+#~ msgid "Start_Time"
+#~ msgstr "തുടങ്ങിയ സമയം"
+
+#, fuzzy
+#~ msgid "RTime"
+#~ msgstr "സമയം"
+
+#, fuzzy
+#~ msgid "UTime"
+#~ msgstr "സമയം"
+
+#, fuzzy
+#~ msgid "STime"
+#~ msgstr "സമയം"
+
+#, fuzzy
+#~ msgid "CUTime"
+#~ msgstr "സമയം"
+
+#, fuzzy
+#~ msgid "CSTime"
+#~ msgstr "സമയം"
+
+#, fuzzy
+#~ msgid "TimeOut"
+#~ msgstr "സമയം"
+
+#, fuzzy
+#~ msgid "It_Real_Value"
+#~ msgstr "യഥാര്ത്ഥ മൂല്യം"
+
+#~ msgid "Frequency"
+#~ msgstr "ആവൃതി"
+
+#, fuzzy
+#~ msgid "XCPU_UTime"
+#~ msgstr "ടൈംസ്"
+
+#, fuzzy
+#~ msgid "XCPU_STime"
+#~ msgstr "ടൈംസ്"
+
+#, fuzzy
+#~ msgid "Tick frequency"
+#~ msgstr "ആവൃതി"
+
+#, fuzzy
+#~ msgid "PGrp"
+#~ msgstr "കൂട്ടം"
+
+#, fuzzy
+#~ msgid "Session"
+#~ msgstr "X-അവസ്ഥകള്"
+
+#, fuzzy
+#~ msgid "Priority"
+#~ msgstr "കുത്തനെയുള്ള"
+
+#, fuzzy
+#~ msgid "NGroups"
+#~ msgstr "കൂട്ടത്തിന്റെ ID"
+
+#, fuzzy
+#~ msgid "Groups"
+#~ msgstr "കൂട്ടത്തിന്റെ ID"
+
+#~ msgid "User ID"
+#~ msgstr "ഉപയോക്താവിന്റെ ID"
+
+#, fuzzy
+#~ msgid "Effective User ID"
+#~ msgstr "ഉപയോക്തൃ ഐ.ഡി സ്ഥാപിക്കുക"
+
+#~ msgid "Group ID"
+#~ msgstr "കൂട്ടത്തിന്റെ ID"
+
+#, fuzzy
+#~ msgid "Effective Group ID"
+#~ msgstr "കൂട്ടാളി ഐ.ഡി സ്ഥാപിക്കുക"
+
+#, fuzzy
+#~ msgid "Set User ID"
+#~ msgstr "ഉപയോക്താവിന്റെ ID"
+
+#, fuzzy
+#~ msgid "Set Group ID"
+#~ msgstr "കൂട്ടത്തിന്റെ ID"
+
+#, fuzzy
+#~ msgid "Filesystem User ID"
+#~ msgstr "രചനാസംവിധാനങ്ങള്‌"
+
+#, fuzzy
+#~ msgid "Filesystem Group ID"
+#~ msgstr "കൂട്ടാളി ഐ.ഡി സ്ഥാപിക്കുക"
+
+#, fuzzy
+#~ msgid "Process ID"
+#~ msgstr "പ്രവ‍ര്ത്തന ഐ.ഡി:"
+
+#, fuzzy
+#~ msgid "Process group ID"
+#~ msgstr "പ്രവ‍ര്ത്തന ഐ.ഡി:"
+
+#, fuzzy
+#~ msgid "Session ID"
+#~ msgstr "X-അവസ്ഥകള്"
+
+#, fuzzy
+#~ msgid "Max number of arrays"
+#~ msgstr "ആകെ പ്രക്രിയകളുടെ എണ്ണം"
+
+#, fuzzy
+#~ msgid "Max segment size"
+#~ msgstr "ഏറ്റവും കൂടിയ നവരചനകള്‌"
+
+#, fuzzy
+#~ msgid "Min segment size"
+#~ msgstr "ഏറ്റവും ചെറിയ അക്ഷരരൂപം"
+
+#, fuzzy
+#~ msgid "Max number of segments"
+#~ msgstr "നാമാവലിയിലെ ഇനങ്ങളുടെ എണ്ണം"
+
+#, fuzzy
+#~ msgid "Max total shared memory"
+#~ msgstr "ഒര്മ നീക്കി വെയ്‍ക്കാന്‌ കഴിയില്ല"
+
+#, fuzzy
+#~ msgid "Free Swap Space"
+#~ msgstr "സ്വതന്ത്ര സോഫ്റ്റ്‍വെയര്"
+
+#, fuzzy
+#~ msgid "Page In"
+#~ msgstr "താള്"
+
+#, fuzzy
+#~ msgid "Page Out"
+#~ msgstr "താള് :%u"
+
+#, fuzzy
+#~ msgid "Server Features"
+#~ msgstr "പ്രത്യേകതകള്"
+
+#, fuzzy
+#~ msgid "CPU Usage"
+#~ msgstr "താള്"
+
+#, fuzzy
+#~ msgid "Memory Usage"
+#~ msgstr "ഓര്‌മ്മച്ചെപ്പ്"
+
+#, fuzzy
+#~ msgid "Swap Usage"
+#~ msgstr "ഛായാപട തലം"
+
+#, fuzzy
+#~ msgid "System Uptime"
+#~ msgstr "വ്യ‍ൂഹ പട്ടിക"
+
+#, fuzzy
+#~ msgid "Load Averange"
+#~ msgstr "ശരാശരി"
+
+#, fuzzy
+#~ msgid "Message Queue Limits"
+#~ msgstr "സന്ദേശമൊട്ടുകള്‌"
+
+#, fuzzy
+#~ msgid "Process Status information"
+#~ msgstr "വിവരം"
+
+#, fuzzy
+#~ msgid "Process Memory information"
+#~ msgstr "വിവരം"
+
+#, fuzzy
+#~ msgid "Process Time information"
+#~ msgstr "വിവരം"
+
+#, fuzzy
+#~ msgid "Process Signal information"
+#~ msgstr "വിവരം"
+
+#, fuzzy
+#~ msgid "Process Segment information"
+#~ msgstr "വിവരം"
+
+#, fuzzy
+#~ msgid "Process Arguments"
+#~ msgstr "ക്രിയാങ്കം"
+
+#, fuzzy
+#~ msgid "Process Memory Map"
+#~ msgstr "സ്വതന്ത്രമായ ഓര്മ്മ"
+
+#, fuzzy
+#~ msgid "Mount List"
+#~ msgstr "അടയാളങ്ങളുടെ നാമാവലി"
+
+#, fuzzy
+#~ msgid "File System Usage"
+#~ msgstr "രചനാസംവിധാനങ്ങള്‌"
+
+#, fuzzy
+#~ msgid "Network Load"
+#~ msgstr "വലക്കെട്ട്"
+
+#, fuzzy
+#~ msgid "PPP Statistics"
+#~ msgstr "പ്രസ്താവ സ്ഥിതിവിവരം"
+
+#, fuzzy
+#~ msgid "List of currently mounted filesystems"
+#~ msgstr "ഇപ്പോള്‌ തെരഞ്ഞെടുത്ത സന്ദേശങ്ങള്‌ അച്ചടിക്കുക"
+
+#, fuzzy
+#~ msgid "Uptime"
+#~ msgstr "പരിഷ്ക്കരിക്കുക"
+
+#, fuzzy
+#~ msgid "Idletime"
+#~ msgstr "അനക്കമില്ല:"
+
+#, fuzzy
+#~ msgid "BootTime"
+#~ msgstr "സമയം"
+
+#, fuzzy
+#~ msgid "Unknown system error"
+#~ msgstr "അറിയാത്ത ഏതോ പ്രശ്നം"
+
+#~ msgid "Show this help message"
+#~ msgstr "ഈ സഹായ സന്ദേശം കാണി‍ക്കുക"
+
+#~ msgid "Display brief usage message"
+#~ msgstr "ഉപയോഗത്തെക്കുറിച്ച് ലഘുവിവരണം"

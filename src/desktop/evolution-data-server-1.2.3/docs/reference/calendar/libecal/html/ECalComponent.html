@@ -1,0 +1,4357 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>ECalComponent</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Evolution API Reference: libecal, the Calendar Library">
+<link rel="up" href="ch01.html" title="Evolution API Reference: libecal, the Calendar Library">
+<link rel="prev" href="ch01.html" title="Evolution API Reference: libecal, the Calendar Library">
+<link rel="next" href="libecal-ECalListener.html" title="ECalListener">
+<meta name="generator" content="GTK-Doc V1.4 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Evolution API Reference: libecal, the Calendar Library">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="ch01.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Evolution API Reference: libecal, the Calendar Library</th>
+<td><a accesskey="n" href="libecal-ECalListener.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="ECalComponent"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">ECalComponent</span></h2>
+<p>ECalComponent &#8212; Typically an appointment or task, part of the ECal object.</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+            <a href="ECalComponent.html#ECalComponent-struct">ECalComponent</a>;
+enum        <a href="ECalComponent.html#ECalComponentVType">ECalComponentVType</a>;
+enum        <a href="ECalComponent.html#ECalComponentField">ECalComponentField</a>;
+enum        <a href="ECalComponent.html#ECalComponentClassification">ECalComponentClassification</a>;
+            <a href="ECalComponent.html#ECalComponentDateTime">ECalComponentDateTime</a>;
+enum        <a href="ECalComponent.html#ECalComponentPeriodType">ECalComponentPeriodType</a>;
+            <a href="ECalComponent.html#ECalComponentPeriod">ECalComponentPeriod</a>;
+enum        <a href="ECalComponent.html#ECalComponentRangeType">ECalComponentRangeType</a>;
+            <a href="ECalComponent.html#ECalComponentRange">ECalComponentRange</a>;
+            <a href="ECalComponent.html#ECalComponentText">ECalComponentText</a>;
+enum        <a href="ECalComponent.html#ECalComponentTransparency">ECalComponentTransparency</a>;
+            <a href="ECalComponent.html#ECalComponentAttendee">ECalComponentAttendee</a>;
+            <a href="ECalComponent.html#ECalComponentOrganizer">ECalComponentOrganizer</a>;
+char*       <a href="ECalComponent.html#e-cal-component-gen-uid">e_cal_component_gen_uid</a>         (void);
+<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a>* <a href="ECalComponent.html#e-cal-component-new">e_cal_component_new</a>          (void);
+<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a>* <a href="ECalComponent.html#e-cal-component-clone">e_cal_component_clone</a>        (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);
+void        <a href="ECalComponent.html#e-cal-component-set-new-vtype">e_cal_component_set_new_vtype</a>   (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentVType">ECalComponentVType</a> type);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECalComponent.html#e-cal-component-set-icalcomponent">e_cal_component_set_icalcomponent</a>
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             icalcomponent *icalcomp);
+icalcomponent* <a href="ECalComponent.html#e-cal-component-get-icalcomponent">e_cal_component_get_icalcomponent</a>
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);
+void        <a href="ECalComponent.html#e-cal-component-rescan">e_cal_component_rescan</a>          (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);
+void        <a href="ECalComponent.html#e-cal-component-strip-errors">e_cal_component_strip_errors</a>    (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);
+<a href="ECalComponent.html#ECalComponentVType">ECalComponentVType</a> <a href="ECalComponent.html#e-cal-component-get-vtype">e_cal_component_get_vtype</a>
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);
+char*       <a href="ECalComponent.html#e-cal-component-get-as-string">e_cal_component_get_as_string</a>   (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);
+void        <a href="ECalComponent.html#e-cal-component-commit-sequence">e_cal_component_commit_sequence</a> (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);
+void        <a href="ECalComponent.html#e-cal-component-abort-sequence">e_cal_component_abort_sequence</a>  (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);
+void        <a href="ECalComponent.html#e-cal-component-get-uid">e_cal_component_get_uid</a>         (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             const char **uid);
+void        <a href="ECalComponent.html#e-cal-component-set-uid">e_cal_component_set_uid</a>         (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             const char *uid);
+void        <a href="ECalComponent.html#e-cal-component-get-categories">e_cal_component_get_categories</a>  (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             const char **categories);
+void        <a href="ECalComponent.html#e-cal-component-set-categories">e_cal_component_set_categories</a>  (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             const char *categories);
+void        <a href="ECalComponent.html#e-cal-component-get-categories-list">e_cal_component_get_categories_list</a>
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> **categ_list);
+void        <a href="ECalComponent.html#e-cal-component-set-categories-list">e_cal_component_set_categories_list</a>
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *categ_list);
+void        <a href="ECalComponent.html#e-cal-component-get-classification">e_cal_component_get_classification</a>
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentClassification">ECalComponentClassification</a> *classif);
+void        <a href="ECalComponent.html#e-cal-component-set-classification">e_cal_component_set_classification</a>
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentClassification">ECalComponentClassification</a> classif);
+void        <a href="ECalComponent.html#e-cal-component-get-comment-list">e_cal_component_get_comment_list</a>
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> **text_list);
+void        <a href="ECalComponent.html#e-cal-component-set-comment-list">e_cal_component_set_comment_list</a>
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *text_list);
+void        <a href="ECalComponent.html#e-cal-component-get-completed">e_cal_component_get_completed</a>   (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             struct icaltimetype **t);
+void        <a href="ECalComponent.html#e-cal-component-set-completed">e_cal_component_set_completed</a>   (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             struct icaltimetype *t);
+void        <a href="ECalComponent.html#e-cal-component-get-contact-list">e_cal_component_get_contact_list</a>
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> **text_list);
+void        <a href="ECalComponent.html#e-cal-component-set-contact-list">e_cal_component_set_contact_list</a>
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *text_list);
+void        <a href="ECalComponent.html#e-cal-component-get-created">e_cal_component_get_created</a>     (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             struct icaltimetype **t);
+void        <a href="ECalComponent.html#e-cal-component-set-created">e_cal_component_set_created</a>     (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             struct icaltimetype *t);
+void        <a href="ECalComponent.html#e-cal-component-get-description-list">e_cal_component_get_description_list</a>
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> **text_list);
+void        <a href="ECalComponent.html#e-cal-component-set-description-list">e_cal_component_set_description_list</a>
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *text_list);
+void        <a href="ECalComponent.html#e-cal-component-get-dtend">e_cal_component_get_dtend</a>       (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentDateTime">ECalComponentDateTime</a> *dt);
+void        <a href="ECalComponent.html#e-cal-component-set-dtend">e_cal_component_set_dtend</a>       (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentDateTime">ECalComponentDateTime</a> *dt);
+void        <a href="ECalComponent.html#e-cal-component-get-dtstamp">e_cal_component_get_dtstamp</a>     (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             struct icaltimetype *t);
+void        <a href="ECalComponent.html#e-cal-component-set-dtstamp">e_cal_component_set_dtstamp</a>     (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             struct icaltimetype *t);
+void        <a href="ECalComponent.html#e-cal-component-get-dtstart">e_cal_component_get_dtstart</a>     (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentDateTime">ECalComponentDateTime</a> *dt);
+void        <a href="ECalComponent.html#e-cal-component-set-dtstart">e_cal_component_set_dtstart</a>     (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentDateTime">ECalComponentDateTime</a> *dt);
+void        <a href="ECalComponent.html#e-cal-component-get-due">e_cal_component_get_due</a>         (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentDateTime">ECalComponentDateTime</a> *dt);
+void        <a href="ECalComponent.html#e-cal-component-set-due">e_cal_component_set_due</a>         (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentDateTime">ECalComponentDateTime</a> *dt);
+void        <a href="ECalComponent.html#e-cal-component-get-exdate-list">e_cal_component_get_exdate_list</a> (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> **exdate_list);
+void        <a href="ECalComponent.html#e-cal-component-set-exdate-list">e_cal_component_set_exdate_list</a> (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *exdate_list);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECalComponent.html#e-cal-component-has-exdates">e_cal_component_has_exdates</a>     (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);
+void        <a href="ECalComponent.html#e-cal-component-get-exrule-list">e_cal_component_get_exrule_list</a> (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> **recur_list);
+void        <a href="ECalComponent.html#e-cal-component-get-exrule-property-list">e_cal_component_get_exrule_property_list</a>
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> **recur_list);
+void        <a href="ECalComponent.html#e-cal-component-set-exrule-list">e_cal_component_set_exrule_list</a> (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *recur_list);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECalComponent.html#e-cal-component-has-exrules">e_cal_component_has_exrules</a>     (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECalComponent.html#e-cal-component-has-exceptions">e_cal_component_has_exceptions</a>  (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);
+void        <a href="ECalComponent.html#e-cal-component-get-geo">e_cal_component_get_geo</a>         (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             struct icalgeotype **geo);
+void        <a href="ECalComponent.html#e-cal-component-set-geo">e_cal_component_set_geo</a>         (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             struct icalgeotype *geo);
+void        <a href="ECalComponent.html#e-cal-component-get-last-modified">e_cal_component_get_last_modified</a>
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             struct icaltimetype **t);
+void        <a href="ECalComponent.html#e-cal-component-set-last-modified">e_cal_component_set_last_modified</a>
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             struct icaltimetype *t);
+void        <a href="ECalComponent.html#e-cal-component-get-organizer">e_cal_component_get_organizer</a>   (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentOrganizer">ECalComponentOrganizer</a> *organizer);
+void        <a href="ECalComponent.html#e-cal-component-set-organizer">e_cal_component_set_organizer</a>   (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentOrganizer">ECalComponentOrganizer</a> *organizer);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECalComponent.html#e-cal-component-has-organizer">e_cal_component_has_organizer</a>   (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);
+void        <a href="ECalComponent.html#e-cal-component-get-percent">e_cal_component_get_percent</a>     (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             int **percent);
+void        <a href="ECalComponent.html#e-cal-component-set-percent">e_cal_component_set_percent</a>     (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             int *percent);
+void        <a href="ECalComponent.html#e-cal-component-get-priority">e_cal_component_get_priority</a>    (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             int **priority);
+void        <a href="ECalComponent.html#e-cal-component-set-priority">e_cal_component_set_priority</a>    (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             int *priority);
+void        <a href="ECalComponent.html#e-cal-component-get-recurid">e_cal_component_get_recurid</a>     (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentRange">ECalComponentRange</a> *recur_id);
+void        <a href="ECalComponent.html#e-cal-component-set-recurid">e_cal_component_set_recurid</a>     (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentRange">ECalComponentRange</a> *recur_id);
+void        <a href="ECalComponent.html#e-cal-component-get-rdate-list">e_cal_component_get_rdate_list</a>  (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> **period_list);
+void        <a href="ECalComponent.html#e-cal-component-set-rdate-list">e_cal_component_set_rdate_list</a>  (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *period_list);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECalComponent.html#e-cal-component-has-rdates">e_cal_component_has_rdates</a>      (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);
+void        <a href="ECalComponent.html#e-cal-component-get-rrule-list">e_cal_component_get_rrule_list</a>  (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> **recur_list);
+void        <a href="ECalComponent.html#e-cal-component-get-rrule-property-list">e_cal_component_get_rrule_property_list</a>
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> **recur_list);
+void        <a href="ECalComponent.html#e-cal-component-set-rrule-list">e_cal_component_set_rrule_list</a>  (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *recur_list);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECalComponent.html#e-cal-component-has-rrules">e_cal_component_has_rrules</a>      (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECalComponent.html#e-cal-component-has-recurrences">e_cal_component_has_recurrences</a> (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECalComponent.html#e-cal-component-has-simple-recurrence">e_cal_component_has_simple_recurrence</a>
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECalComponent.html#e-cal-component-is-instance">e_cal_component_is_instance</a>     (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);
+void        <a href="ECalComponent.html#e-cal-component-get-sequence">e_cal_component_get_sequence</a>    (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             int **sequence);
+void        <a href="ECalComponent.html#e-cal-component-set-sequence">e_cal_component_set_sequence</a>    (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             int *sequence);
+void        <a href="ECalComponent.html#e-cal-component-get-status">e_cal_component_get_status</a>      (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             icalproperty_status *status);
+void        <a href="ECalComponent.html#e-cal-component-set-status">e_cal_component_set_status</a>      (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             icalproperty_status status);
+void        <a href="ECalComponent.html#e-cal-component-get-summary">e_cal_component_get_summary</a>     (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentText">ECalComponentText</a> *summary);
+void        <a href="ECalComponent.html#e-cal-component-set-summary">e_cal_component_set_summary</a>     (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentText">ECalComponentText</a> *summary);
+void        <a href="ECalComponent.html#e-cal-component-get-transparency">e_cal_component_get_transparency</a>
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentTransparency">ECalComponentTransparency</a> *transp);
+void        <a href="ECalComponent.html#e-cal-component-set-transparency">e_cal_component_set_transparency</a>
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentTransparency">ECalComponentTransparency</a> transp);
+void        <a href="ECalComponent.html#e-cal-component-get-url">e_cal_component_get_url</a>         (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             const char **url);
+void        <a href="ECalComponent.html#e-cal-component-set-url">e_cal_component_set_url</a>         (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             const char *url);
+void        <a href="ECalComponent.html#e-cal-component-get-attendee-list">e_cal_component_get_attendee_list</a>
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> **attendee_list);
+void        <a href="ECalComponent.html#e-cal-component-set-attendee-list">e_cal_component_set_attendee_list</a>
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *attendee_list);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECalComponent.html#e-cal-component-has-attendees">e_cal_component_has_attendees</a>   (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);
+void        <a href="ECalComponent.html#e-cal-component-get-location">e_cal_component_get_location</a>    (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             const char **location);
+void        <a href="ECalComponent.html#e-cal-component-set-location">e_cal_component_set_location</a>    (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             const char *location);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECalComponent.html#e-cal-component-event-dates-match">e_cal_component_event_dates_match</a>
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp1,
+                                             <a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp2);
+void        <a href="ECalComponent.html#e-cal-component-free-categories-list">e_cal_component_free_categories_list</a>
+                                            (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *categ_list);
+void        <a href="ECalComponent.html#e-cal-component-free-datetime">e_cal_component_free_datetime</a>   (<a href="ECalComponent.html#ECalComponentDateTime">ECalComponentDateTime</a> *dt);
+void        <a href="ECalComponent.html#e-cal-component-free-range">e_cal_component_free_range</a>      (<a href="ECalComponent.html#ECalComponentRange">ECalComponentRange</a> *range);
+void        <a href="ECalComponent.html#e-cal-component-free-exdate-list">e_cal_component_free_exdate_list</a>
+                                            (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *exdate_list);
+void        <a href="ECalComponent.html#e-cal-component-free-geo">e_cal_component_free_geo</a>        (struct icalgeotype *geo);
+void        <a href="ECalComponent.html#e-cal-component-free-icaltimetype">e_cal_component_free_icaltimetype</a>
+                                            (struct icaltimetype *t);
+void        <a href="ECalComponent.html#e-cal-component-free-percent">e_cal_component_free_percent</a>    (int *percent);
+void        <a href="ECalComponent.html#e-cal-component-free-priority">e_cal_component_free_priority</a>   (int *priority);
+void        <a href="ECalComponent.html#e-cal-component-free-period-list">e_cal_component_free_period_list</a>
+                                            (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *period_list);
+void        <a href="ECalComponent.html#e-cal-component-free-recur-list">e_cal_component_free_recur_list</a> (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *recur_list);
+void        <a href="ECalComponent.html#e-cal-component-free-sequence">e_cal_component_free_sequence</a>   (int *sequence);
+void        <a href="ECalComponent.html#e-cal-component-free-text-list">e_cal_component_free_text_list</a>  (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *text_list);
+void        <a href="ECalComponent.html#e-cal-component-free-attendee-list">e_cal_component_free_attendee_list</a>
+                                            (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *attendee_list);
+            <a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a>;
+            <a href="ECalComponent.html#ECalComponentAlarmInstance">ECalComponentAlarmInstance</a>;
+            <a href="ECalComponent.html#ECalComponentAlarms">ECalComponentAlarms</a>;
+enum        <a href="ECalComponent.html#ECalComponentAlarmAction">ECalComponentAlarmAction</a>;
+enum        <a href="ECalComponent.html#ECalComponentAlarmTriggerType">ECalComponentAlarmTriggerType</a>;
+            <a href="ECalComponent.html#ECalComponentAlarmTrigger">ECalComponentAlarmTrigger</a>;
+            <a href="ECalComponent.html#ECalComponentAlarmRepeat">ECalComponentAlarmRepeat</a>;
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECalComponent.html#e-cal-component-has-alarms">e_cal_component_has_alarms</a>      (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);
+void        <a href="ECalComponent.html#e-cal-component-add-alarm">e_cal_component_add_alarm</a>       (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm);
+void        <a href="ECalComponent.html#e-cal-component-remove-alarm">e_cal_component_remove_alarm</a>    (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             const char *auid);
+void        <a href="ECalComponent.html#e-cal-component-remove-all-alarms">e_cal_component_remove_all_alarms</a>
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a>*      <a href="ECalComponent.html#e-cal-component-get-alarm-uids">e_cal_component_get_alarm_uids</a>  (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);
+<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a>* <a href="ECalComponent.html#e-cal-component-get-alarm">e_cal_component_get_alarm</a>
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             const char *auid);
+void        <a href="ECalComponent.html#e-cal-component-alarms-free">e_cal_component_alarms_free</a>     (<a href="ECalComponent.html#ECalComponentAlarms">ECalComponentAlarms</a> *alarms);
+<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a>* <a href="ECalComponent.html#e-cal-component-alarm-new">e_cal_component_alarm_new</a>
+                                            (void);
+<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a>* <a href="ECalComponent.html#e-cal-component-alarm-clone">e_cal_component_alarm_clone</a>
+                                            (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm);
+void        <a href="ECalComponent.html#e-cal-component-alarm-free">e_cal_component_alarm_free</a>      (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm);
+const char* <a href="ECalComponent.html#e-cal-component-alarm-get-uid">e_cal_component_alarm_get_uid</a>   (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm);
+void        <a href="ECalComponent.html#e-cal-component-alarm-get-action">e_cal_component_alarm_get_action</a>
+                                            (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm,
+                                             <a href="ECalComponent.html#ECalComponentAlarmAction">ECalComponentAlarmAction</a> *action);
+void        <a href="ECalComponent.html#e-cal-component-alarm-set-action">e_cal_component_alarm_set_action</a>
+                                            (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm,
+                                             <a href="ECalComponent.html#ECalComponentAlarmAction">ECalComponentAlarmAction</a> action);
+void        <a href="ECalComponent.html#e-cal-component-alarm-get-attach">e_cal_component_alarm_get_attach</a>
+                                            (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm,
+                                             icalattach **attach);
+void        <a href="ECalComponent.html#e-cal-component-alarm-set-attach">e_cal_component_alarm_set_attach</a>
+                                            (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm,
+                                             icalattach *attach);
+void        <a href="ECalComponent.html#e-cal-component-alarm-get-description">e_cal_component_alarm_get_description</a>
+                                            (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm,
+                                             <a href="ECalComponent.html#ECalComponentText">ECalComponentText</a> *description);
+void        <a href="ECalComponent.html#e-cal-component-alarm-set-description">e_cal_component_alarm_set_description</a>
+                                            (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm,
+                                             <a href="ECalComponent.html#ECalComponentText">ECalComponentText</a> *description);
+void        <a href="ECalComponent.html#e-cal-component-alarm-get-repeat">e_cal_component_alarm_get_repeat</a>
+                                            (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm,
+                                             <a href="ECalComponent.html#ECalComponentAlarmRepeat">ECalComponentAlarmRepeat</a> *repeat);
+void        <a href="ECalComponent.html#e-cal-component-alarm-set-repeat">e_cal_component_alarm_set_repeat</a>
+                                            (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm,
+                                             <a href="ECalComponent.html#ECalComponentAlarmRepeat">ECalComponentAlarmRepeat</a> repeat);
+void        <a href="ECalComponent.html#e-cal-component-alarm-get-trigger">e_cal_component_alarm_get_trigger</a>
+                                            (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm,
+                                             <a href="ECalComponent.html#ECalComponentAlarmTrigger">ECalComponentAlarmTrigger</a> *trigger);
+void        <a href="ECalComponent.html#e-cal-component-alarm-set-trigger">e_cal_component_alarm_set_trigger</a>
+                                            (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm,
+                                             <a href="ECalComponent.html#ECalComponentAlarmTrigger">ECalComponentAlarmTrigger</a> trigger);
+void        <a href="ECalComponent.html#e-cal-component-alarm-get-attendee-list">e_cal_component_alarm_get_attendee_list</a>
+                                            (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> **attendee_list);
+void        <a href="ECalComponent.html#e-cal-component-alarm-set-attendee-list">e_cal_component_alarm_set_attendee_list</a>
+                                            (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *attendee_list);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECalComponent.html#e-cal-component-alarm-has-attendees">e_cal_component_alarm_has_attendees</a>
+                                            (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm);
+icalcomponent* <a href="ECalComponent.html#e-cal-component-alarm-get-icalcomponent">e_cal_component_alarm_get_icalcomponent</a>
+                                            (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm);
+
+
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2571336"></a><h2>Object Hierarchy</h2>
+<pre class="synopsis">
+
+  <a
+href="/opt/gnome/share/gtk-doc/html/gobject/gobject-The-Base-Object-Type.html#GObject"
+>GObject</a>
+   +----ECalComponent
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2571353"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2571363"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2571368"></a><h3>
+<a name="ECalComponent-struct"></a>ECalComponent</h3>
+<a class="indexterm" name="id2571377"></a><pre class="programlisting">typedef struct _ECalComponent ECalComponent;</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2571391"></a><h3>
+<a name="ECalComponentVType"></a>enum ECalComponentVType</h3>
+<a class="indexterm" name="id2571400"></a><pre class="programlisting">typedef enum {
+	E_CAL_COMPONENT_NO_TYPE,
+	E_CAL_COMPONENT_EVENT,
+	E_CAL_COMPONENT_TODO,
+	E_CAL_COMPONENT_JOURNAL,
+	E_CAL_COMPONENT_FREEBUSY,
+	E_CAL_COMPONENT_TIMEZONE
+} ECalComponentVType;
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2571416"></a><h3>
+<a name="ECalComponentField"></a>enum ECalComponentField</h3>
+<a class="indexterm" name="id2571425"></a><pre class="programlisting">typedef enum {
+	E_CAL_COMPONENT_FIELD_CATEGORIES,		/* concatenation of the categories list */
+	E_CAL_COMPONENT_FIELD_CLASSIFICATION,
+	E_CAL_COMPONENT_FIELD_COMPLETED,
+	E_CAL_COMPONENT_FIELD_DTEND,
+	E_CAL_COMPONENT_FIELD_DTSTART,
+	E_CAL_COMPONENT_FIELD_DUE,
+	E_CAL_COMPONENT_FIELD_GEO,
+	E_CAL_COMPONENT_FIELD_PERCENT,
+	E_CAL_COMPONENT_FIELD_PRIORITY,
+	E_CAL_COMPONENT_FIELD_SUMMARY,
+	E_CAL_COMPONENT_FIELD_TRANSPARENCY,
+	E_CAL_COMPONENT_FIELD_URL,
+	E_CAL_COMPONENT_FIELD_HAS_ALARMS,		/* not a real field */
+	E_CAL_COMPONENT_FIELD_ICON,		/* not a real field */
+	E_CAL_COMPONENT_FIELD_COMPLETE,		/* not a real field */
+	E_CAL_COMPONENT_FIELD_RECURRING,		/* not a real field */
+	E_CAL_COMPONENT_FIELD_OVERDUE,		/* not a real field */
+	E_CAL_COMPONENT_FIELD_COLOR,		/* not a real field */
+	E_CAL_COMPONENT_FIELD_STATUS,
+	E_CAL_COMPONENT_FIELD_COMPONENT,		/* not a real field */
+	E_CAL_COMPONENT_FIELD_LOCATION,
+	E_CAL_COMPONENT_FIELD_NUM_FIELDS
+} ECalComponentField;
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2571455"></a><h3>
+<a name="ECalComponentClassification"></a>enum ECalComponentClassification</h3>
+<a class="indexterm" name="id2571464"></a><pre class="programlisting">typedef enum {
+	E_CAL_COMPONENT_CLASS_NONE,
+	E_CAL_COMPONENT_CLASS_PUBLIC,
+	E_CAL_COMPONENT_CLASS_PRIVATE,
+	E_CAL_COMPONENT_CLASS_CONFIDENTIAL,
+	E_CAL_COMPONENT_CLASS_UNKNOWN
+} ECalComponentClassification;
+</pre>
+<p>
+These values determine the privacy classification of the event.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2571482"></a><h3>
+<a name="ECalComponentDateTime"></a>ECalComponentDateTime</h3>
+<a class="indexterm" name="id2571490"></a><pre class="programlisting">typedef struct {
+	/* Actual date/time value */
+	struct icaltimetype *value;
+
+	/* Timezone ID */
+	const char *tzid;
+} ECalComponentDateTime;
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2571507"></a><h3>
+<a name="ECalComponentPeriodType"></a>enum ECalComponentPeriodType</h3>
+<a class="indexterm" name="id2571516"></a><pre class="programlisting">typedef enum {
+	E_CAL_COMPONENT_PERIOD_DATETIME,
+	E_CAL_COMPONENT_PERIOD_DURATION
+} ECalComponentPeriodType;
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2571531"></a><h3>
+<a name="ECalComponentPeriod"></a>ECalComponentPeriod</h3>
+<a class="indexterm" name="id2571540"></a><pre class="programlisting">typedef struct {
+	ECalComponentPeriodType type;
+
+	struct icaltimetype start;
+
+	union {
+		struct icaltimetype end;
+		struct icaldurationtype duration;
+	} u;
+} ECalComponentPeriod;
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2571556"></a><h3>
+<a name="ECalComponentRangeType"></a>enum ECalComponentRangeType</h3>
+<a class="indexterm" name="id2571565"></a><pre class="programlisting">typedef enum {
+	E_CAL_COMPONENT_RANGE_SINGLE,
+	E_CAL_COMPONENT_RANGE_THISPRIOR,
+	E_CAL_COMPONENT_RANGE_THISFUTURE
+} ECalComponentRangeType;
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2571581"></a><h3>
+<a name="ECalComponentRange"></a>ECalComponentRange</h3>
+<a class="indexterm" name="id2571589"></a><pre class="programlisting">typedef struct {
+	ECalComponentRangeType type;
+	
+	ECalComponentDateTime datetime;
+} ECalComponentRange;
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2571605"></a><h3>
+<a name="ECalComponentText"></a>ECalComponentText</h3>
+<a class="indexterm" name="id2571613"></a><pre class="programlisting">typedef struct {
+	/* Description string */
+	const char *value;
+
+	/* Alternate representation URI */
+	const char *altrep;
+} ECalComponentText;
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2571629"></a><h3>
+<a name="ECalComponentTransparency"></a>enum ECalComponentTransparency</h3>
+<a class="indexterm" name="id2571638"></a><pre class="programlisting">typedef enum {
+	E_CAL_COMPONENT_TRANSP_NONE,
+	E_CAL_COMPONENT_TRANSP_TRANSPARENT,
+	E_CAL_COMPONENT_TRANSP_OPAQUE,
+	E_CAL_COMPONENT_TRANSP_UNKNOWN
+} ECalComponentTransparency;
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2571655"></a><h3>
+<a name="ECalComponentAttendee"></a>ECalComponentAttendee</h3>
+<a class="indexterm" name="id2571663"></a><pre class="programlisting">typedef struct {
+	const char *value;
+	
+	const char *member;
+	icalparameter_cutype cutype;
+	icalparameter_role role;
+	icalparameter_partstat status;
+	gboolean rsvp;
+	
+	const char *delto;
+	const char *delfrom;
+	const char *sentby;
+	const char *cn;
+	const char *language;
+} ECalComponentAttendee;
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2571682"></a><h3>
+<a name="ECalComponentOrganizer"></a>ECalComponentOrganizer</h3>
+<a class="indexterm" name="id2571690"></a><pre class="programlisting">typedef struct {
+	const char *value;
+	const char *sentby;
+	const char *cn;
+	const char *language;
+} ECalComponentOrganizer;
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2571706"></a><h3>
+<a name="e-cal-component-gen-uid"></a>e_cal_component_gen_uid ()</h3>
+<a class="indexterm" name="id2571715"></a><pre class="programlisting">char*       e_cal_component_gen_uid         (void);</pre>
+<p>
+Generates a unique identifier suitable for calendar components.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> A unique identifier string.  Every time this function is called
+a different string is returned.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2571753"></a><h3>
+<a name="e-cal-component-new"></a>e_cal_component_new ()</h3>
+<a class="indexterm" name="id2571762"></a><pre class="programlisting"><a href="ECalComponent.html" title="ECalComponent">ECalComponent</a>* e_cal_component_new          (void);</pre>
+<p>
+Creates a new empty calendar component object.  You should set it from an
+<span class="type">icalcomponent</span> structure by using <a href="ECalComponent.html#e-cal-component-set-icalcomponent"><code class="function">e_cal_component_set_icalcomponent()</code></a> or with a
+new empty component type by using <a href="ECalComponent.html#e-cal-component-set-new-vtype"><code class="function">e_cal_component_set_new_vtype()</code></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> A newly-created calendar component object.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2571826"></a><h3>
+<a name="e-cal-component-clone"></a>e_cal_component_clone ()</h3>
+<a class="indexterm" name="id2571834"></a><pre class="programlisting"><a href="ECalComponent.html" title="ECalComponent">ECalComponent</a>* e_cal_component_clone        (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);</pre>
+<p>
+Creates a new calendar component object by copying the information from
+another one.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> A newly-created calendar component with the same values as the
+original one.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2571891"></a><h3>
+<a name="e-cal-component-set-new-vtype"></a>e_cal_component_set_new_vtype ()</h3>
+<a class="indexterm" name="id2571902"></a><pre class="programlisting">void        e_cal_component_set_new_vtype   (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentVType">ECalComponentVType</a> type);</pre>
+<p>
+Clears any existing component data from a calendar component object and
+creates a new <span class="type">icalcomponent</span> of the specified type for it.  The only property
+that will be set in the new component will be its unique identifier.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>type</code></em>&#160;:</span></td>
+<td> Type of calendar component to create.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2571976"></a><h3>
+<a name="e-cal-component-set-icalcomponent"></a>e_cal_component_set_icalcomponent ()</h3>
+<a class="indexterm" name="id2571988"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_component_set_icalcomponent
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             icalcomponent *icalcomp);</pre>
+<p>
+Sets the contents of a calendar component object from an <span class="type">icalcomponent</span>
+structure.  If the <em class="parameter"><code>comp</code></em> already had an <span class="type">icalcomponent</span> set into it, it will
+will be freed automatically if the <span class="type">icalcomponent</span> does not have a parent
+component itself.
+</p>
+<p>
+Supported component types are VEVENT, VTODO, VJOURNAL, VFREEBUSY, and VTIMEZONE.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>icalcomp</code></em>&#160;:</span></td>
+<td> An <span class="type">icalcomponent</span>.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> TRUE on success, FALSE if <em class="parameter"><code>icalcomp</code></em> is an unsupported component
+type.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2572105"></a><h3>
+<a name="e-cal-component-get-icalcomponent"></a>e_cal_component_get_icalcomponent ()</h3>
+<a class="indexterm" name="id2572116"></a><pre class="programlisting">icalcomponent* e_cal_component_get_icalcomponent
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);</pre>
+<p>
+Queries the <span class="type">icalcomponent</span> structure that a calendar component object is
+wrapping.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> An <span class="type">icalcomponent</span> structure, or NULL if the <em class="parameter"><code>comp</code></em> has no
+<span class="type">icalcomponent</span> set to it.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2572196"></a><h3>
+<a name="e-cal-component-rescan"></a>e_cal_component_rescan ()</h3>
+<a class="indexterm" name="id2572204"></a><pre class="programlisting">void        e_cal_component_rescan          (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2572245"></a><h3>
+<a name="e-cal-component-strip-errors"></a>e_cal_component_strip_errors ()</h3>
+<a class="indexterm" name="id2572255"></a><pre class="programlisting">void        e_cal_component_strip_errors    (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2572296"></a><h3>
+<a name="e-cal-component-get-vtype"></a>e_cal_component_get_vtype ()</h3>
+<a class="indexterm" name="id2572305"></a><pre class="programlisting"><a href="ECalComponent.html#ECalComponentVType">ECalComponentVType</a> e_cal_component_get_vtype
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);</pre>
+<p>
+Queries the type of a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> The type of the component, as defined by RFC 2445.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2572362"></a><h3>
+<a name="e-cal-component-get-as-string"></a>e_cal_component_get_as_string ()</h3>
+<a class="indexterm" name="id2572372"></a><pre class="programlisting">char*       e_cal_component_get_as_string   (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);</pre>
+<p>
+Gets the iCalendar string representation of a calendar component.  You should
+call <a href="ECalComponent.html#e-cal-component-commit-sequence"><code class="function">e_cal_component_commit_sequence()</code></a> before this function to ensure that the
+component's sequence number is consistent with the state of the object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> String representation of the calendar component according to
+RFC 2445.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2572441"></a><h3>
+<a name="e-cal-component-commit-sequence"></a>e_cal_component_commit_sequence ()</h3>
+<a class="indexterm" name="id2572451"></a><pre class="programlisting">void        e_cal_component_commit_sequence (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);</pre>
+<p>
+Increments the sequence number property in a calendar component object if it
+needs it.  This needs to be done when any of a number of properties listed in
+RFC 2445 change values, such as the start and end dates of a component.
+</p>
+<p>
+This function must be called before calling <a href="ECalComponent.html#e-cal-component-get-as-string"><code class="function">e_cal_component_get_as_string()</code></a> to
+ensure that the component is fully consistent.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2572514"></a><h3>
+<a name="e-cal-component-abort-sequence"></a>e_cal_component_abort_sequence ()</h3>
+<a class="indexterm" name="id2572525"></a><pre class="programlisting">void        e_cal_component_abort_sequence  (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2572566"></a><h3>
+<a name="e-cal-component-get-uid"></a>e_cal_component_get_uid ()</h3>
+<a class="indexterm" name="id2572574"></a><pre class="programlisting">void        e_cal_component_get_uid         (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             const char **uid);</pre>
+<p>
+Queries the unique identifier of a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>uid</code></em>&#160;:</span></td>
+<td> Return value for the UID string.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2572640"></a><h3>
+<a name="e-cal-component-set-uid"></a>e_cal_component_set_uid ()</h3>
+<a class="indexterm" name="id2572648"></a><pre class="programlisting">void        e_cal_component_set_uid         (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             const char *uid);</pre>
+<p>
+Sets the unique identifier string of a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>uid</code></em>&#160;:</span></td>
+<td> Unique identifier.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2572712"></a><h3>
+<a name="e-cal-component-get-categories"></a>e_cal_component_get_categories ()</h3>
+<a class="indexterm" name="id2572723"></a><pre class="programlisting">void        e_cal_component_get_categories  (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             const char **categories);</pre>
+<p>
+</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>categories</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2572787"></a><h3>
+<a name="e-cal-component-set-categories"></a>e_cal_component_set_categories ()</h3>
+<a class="indexterm" name="id2572797"></a><pre class="programlisting">void        e_cal_component_set_categories  (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             const char *categories);</pre>
+<p>
+</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>categories</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2572861"></a><h3>
+<a name="e-cal-component-get-categories-list"></a>e_cal_component_get_categories_list ()</h3>
+<a class="indexterm" name="id2572872"></a><pre class="programlisting">void        e_cal_component_get_categories_list
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> **categ_list);</pre>
+<p>
+Queries the list of categories of a calendar component object.  Each element
+in the returned categ_list is a string with the corresponding category.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>categ_list</code></em>&#160;:</span></td>
+<td> Return value for the list of strings, where each string is a
+category.  This should be freed using <a href="ECalComponent.html#e-cal-component-free-categories-list"><code class="function">e_cal_component_free_categories_list()</code></a>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2572951"></a><h3>
+<a name="e-cal-component-set-categories-list"></a>e_cal_component_set_categories_list ()</h3>
+<a class="indexterm" name="id2572962"></a><pre class="programlisting">void        e_cal_component_set_categories_list
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *categ_list);</pre>
+<p>
+Sets the list of categories of a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>categ_list</code></em>&#160;:</span></td>
+<td> List of strings, one for each category.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2573028"></a><h3>
+<a name="e-cal-component-get-classification"></a>e_cal_component_get_classification ()</h3>
+<a class="indexterm" name="id2573040"></a><pre class="programlisting">void        e_cal_component_get_classification
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentClassification">ECalComponentClassification</a> *classif);</pre>
+<p>
+Queries the classification of a calendar component object.  If the
+classification property is not set on this component, this function returns
+<span class="type">E_CAL_COMPONENT_CLASS_NONE</span>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>classif</code></em>&#160;:</span></td>
+<td> Return value for the classification.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2573114"></a><h3>
+<a name="e-cal-component-set-classification"></a>e_cal_component_set_classification ()</h3>
+<a class="indexterm" name="id2573125"></a><pre class="programlisting">void        e_cal_component_set_classification
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentClassification">ECalComponentClassification</a> classif);</pre>
+<p>
+Sets the classification property of a calendar component object.  To unset
+the property, specify E_CAL_COMPONENT_CLASS_NONE for <em class="parameter"><code>classif</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>classif</code></em>&#160;:</span></td>
+<td> Classification to use.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2573197"></a><h3>
+<a name="e-cal-component-get-comment-list"></a>e_cal_component_get_comment_list ()</h3>
+<a class="indexterm" name="id2573207"></a><pre class="programlisting">void        e_cal_component_get_comment_list
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> **text_list);</pre>
+<p>
+Queries the comment of a calendar component object.  The comment property can
+appear several times inside a calendar component, and so a list of
+<a href="ECalComponent.html#ECalComponentText"><span class="type">ECalComponentText</span></a> is returned.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>text_list</code></em>&#160;:</span></td>
+<td> Return value for the comment properties and their parameters, as
+a list of <a href="ECalComponent.html#ECalComponentText"><span class="type">ECalComponentText</span></a> structures.  This should be freed using the
+<a href="ECalComponent.html#e-cal-component-free-text-list"><code class="function">e_cal_component_free_text_list()</code></a> function.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2573299"></a><h3>
+<a name="e-cal-component-set-comment-list"></a>e_cal_component_set_comment_list ()</h3>
+<a class="indexterm" name="id2573309"></a><pre class="programlisting">void        e_cal_component_set_comment_list
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *text_list);</pre>
+<p>
+Sets the comment of a calendar component object.  The comment property can
+appear several times inside a calendar component, and so a list of
+<a href="ECalComponent.html#ECalComponentText"><span class="type">ECalComponentText</span></a> structures is used.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>text_list</code></em>&#160;:</span></td>
+<td> List of <a href="ECalComponent.html#ECalComponentText"><span class="type">ECalComponentText</span></a> structures.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2573389"></a><h3>
+<a name="e-cal-component-get-completed"></a>e_cal_component_get_completed ()</h3>
+<a class="indexterm" name="id2573400"></a><pre class="programlisting">void        e_cal_component_get_completed   (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             struct icaltimetype **t);</pre>
+<p>
+Queries the date at which a calendar compoment object was completed.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>t</code></em>&#160;:</span></td>
+<td> Return value for the completion date.  This should be freed using the
+<a href="ECalComponent.html#e-cal-component-free-icaltimetype"><code class="function">e_cal_component_free_icaltimetype()</code></a> function.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2573479"></a><h3>
+<a name="e-cal-component-set-completed"></a>e_cal_component_set_completed ()</h3>
+<a class="indexterm" name="id2573490"></a><pre class="programlisting">void        e_cal_component_set_completed   (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             struct icaltimetype *t);</pre>
+<p>
+Sets the date at which a calendar component object was completed.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>t</code></em>&#160;:</span></td>
+<td> Value for the completion date.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2573564"></a><h3>
+<a name="e-cal-component-get-contact-list"></a>e_cal_component_get_contact_list ()</h3>
+<a class="indexterm" name="id2573575"></a><pre class="programlisting">void        e_cal_component_get_contact_list
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> **text_list);</pre>
+<p>
+Queries the contact of a calendar component object.  The contact property can
+appear several times inside a calendar component, and so a list of
+<a href="ECalComponent.html#ECalComponentText"><span class="type">ECalComponentText</span></a> is returned.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>text_list</code></em>&#160;:</span></td>
+<td> Return value for the contact properties and their parameters, as
+a list of <a href="ECalComponent.html#ECalComponentText"><span class="type">ECalComponentText</span></a> structures.  This should be freed using the
+<a href="ECalComponent.html#e-cal-component-free-text-list"><code class="function">e_cal_component_free_text_list()</code></a> function.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2573677"></a><h3>
+<a name="e-cal-component-set-contact-list"></a>e_cal_component_set_contact_list ()</h3>
+<a class="indexterm" name="id2573688"></a><pre class="programlisting">void        e_cal_component_set_contact_list
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *text_list);</pre>
+<p>
+Sets the contact of a calendar component object.  The contact property can
+appear several times inside a calendar component, and so a list of
+<a href="ECalComponent.html#ECalComponentText"><span class="type">ECalComponentText</span></a> structures is used.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>text_list</code></em>&#160;:</span></td>
+<td> List of <a href="ECalComponent.html#ECalComponentText"><span class="type">ECalComponentText</span></a> structures.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2573778"></a><h3>
+<a name="e-cal-component-get-created"></a>e_cal_component_get_created ()</h3>
+<a class="indexterm" name="id2573790"></a><pre class="programlisting">void        e_cal_component_get_created     (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             struct icaltimetype **t);</pre>
+<p>
+Queries the date in which a calendar component object was created in the
+calendar store.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>t</code></em>&#160;:</span></td>
+<td> Return value for the creation date.  This should be freed using the
+<a href="ECalComponent.html#e-cal-component-free-icaltimetype"><code class="function">e_cal_component_free_icaltimetype()</code></a> function.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2573874"></a><h3>
+<a name="e-cal-component-set-created"></a>e_cal_component_set_created ()</h3>
+<a class="indexterm" name="id2573885"></a><pre class="programlisting">void        e_cal_component_set_created     (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             struct icaltimetype *t);</pre>
+<p>
+Sets the date in which a calendar component object is created in the calendar
+store.  This should only be used inside a calendar store application, i.e.
+not by calendar user agents.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>t</code></em>&#160;:</span></td>
+<td> Value for the creation date.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2573960"></a><h3>
+<a name="e-cal-component-get-description-list"></a>e_cal_component_get_description_list ()</h3>
+<a class="indexterm" name="id2573972"></a><pre class="programlisting">void        e_cal_component_get_description_list
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> **text_list);</pre>
+<p>
+Queries the description of a calendar component object.  Journal components
+may have more than one description, and as such this function returns a list
+of <a href="ECalComponent.html#ECalComponentText"><span class="type">ECalComponentText</span></a> structures.  All other types of components can have at
+most one description.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>text_list</code></em>&#160;:</span></td>
+<td> Return value for the description properties and their parameters,
+as a list of <a href="ECalComponent.html#ECalComponentText"><span class="type">ECalComponentText</span></a> structures.  This should be freed using the
+<a href="ECalComponent.html#e-cal-component-free-text-list"><code class="function">e_cal_component_free_text_list()</code></a> function.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2574075"></a><h3>
+<a name="e-cal-component-set-description-list"></a>e_cal_component_set_description_list ()</h3>
+<a class="indexterm" name="id2574087"></a><pre class="programlisting">void        e_cal_component_set_description_list
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *text_list);</pre>
+<p>
+Sets the description of a calendar component object.  Journal components may
+have more than one description, and as such this function takes in a list of
+<span class="type">ECalComponentDescription</span> structures.  All other types of components can have
+at most one description.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>text_list</code></em>&#160;:</span></td>
+<td> List of <span class="type">ECalComponentSummary</span> structures.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2574179"></a><h3>
+<a name="e-cal-component-get-dtend"></a>e_cal_component_get_dtend ()</h3>
+<a class="indexterm" name="id2574191"></a><pre class="programlisting">void        e_cal_component_get_dtend       (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentDateTime">ECalComponentDateTime</a> *dt);</pre>
+<p>
+Queries the date/time end of a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>dt</code></em>&#160;:</span></td>
+<td> Return value for the date/time end.  This should be freed with the
+<a href="ECalComponent.html#e-cal-component-free-datetime"><code class="function">e_cal_component_free_datetime()</code></a> function.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2574274"></a><h3>
+<a name="e-cal-component-set-dtend"></a>e_cal_component_set_dtend ()</h3>
+<a class="indexterm" name="id2574286"></a><pre class="programlisting">void        e_cal_component_set_dtend       (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentDateTime">ECalComponentDateTime</a> *dt);</pre>
+<p>
+Sets the date/time end property of a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>dt</code></em>&#160;:</span></td>
+<td> End date/time.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2574358"></a><h3>
+<a name="e-cal-component-get-dtstamp"></a>e_cal_component_get_dtstamp ()</h3>
+<a class="indexterm" name="id2574370"></a><pre class="programlisting">void        e_cal_component_get_dtstamp     (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             struct icaltimetype *t);</pre>
+<p>
+Queries the date/timestamp property of a calendar component object, which is
+the last time at which the object was modified by a calendar user agent.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>t</code></em>&#160;:</span></td>
+<td> A value for the date/timestamp.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2574444"></a><h3>
+<a name="e-cal-component-set-dtstamp"></a>e_cal_component_set_dtstamp ()</h3>
+<a class="indexterm" name="id2574456"></a><pre class="programlisting">void        e_cal_component_set_dtstamp     (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             struct icaltimetype *t);</pre>
+<p>
+Sets the date/timestamp of a calendar component object.  This should be
+called whenever a calendar user agent makes a change to a component's
+properties.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>t</code></em>&#160;:</span></td>
+<td> Date/timestamp value.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2574530"></a><h3>
+<a name="e-cal-component-get-dtstart"></a>e_cal_component_get_dtstart ()</h3>
+<a class="indexterm" name="id2574542"></a><pre class="programlisting">void        e_cal_component_get_dtstart     (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentDateTime">ECalComponentDateTime</a> *dt);</pre>
+<p>
+Queries the date/time start of a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>dt</code></em>&#160;:</span></td>
+<td> Return value for the date/time start.  This should be freed with the
+<a href="ECalComponent.html#e-cal-component-free-datetime"><code class="function">e_cal_component_free_datetime()</code></a> function.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2574625"></a><h3>
+<a name="e-cal-component-set-dtstart"></a>e_cal_component_set_dtstart ()</h3>
+<a class="indexterm" name="id2574637"></a><pre class="programlisting">void        e_cal_component_set_dtstart     (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentDateTime">ECalComponentDateTime</a> *dt);</pre>
+<p>
+Sets the date/time start property of a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>dt</code></em>&#160;:</span></td>
+<td> Start date/time.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2574710"></a><h3>
+<a name="e-cal-component-get-due"></a>e_cal_component_get_due ()</h3>
+<a class="indexterm" name="id2574721"></a><pre class="programlisting">void        e_cal_component_get_due         (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentDateTime">ECalComponentDateTime</a> *dt);</pre>
+<p>
+Queries the due date/time of a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>dt</code></em>&#160;:</span></td>
+<td> Return value for the due date/time.  This should be freed with the
+<a href="ECalComponent.html#e-cal-component-free-datetime"><code class="function">e_cal_component_free_datetime()</code></a> function.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2574805"></a><h3>
+<a name="e-cal-component-set-due"></a>e_cal_component_set_due ()</h3>
+<a class="indexterm" name="id2574816"></a><pre class="programlisting">void        e_cal_component_set_due         (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentDateTime">ECalComponentDateTime</a> *dt);</pre>
+<p>
+Sets the due date/time property of a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>dt</code></em>&#160;:</span></td>
+<td> End date/time.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2574889"></a><h3>
+<a name="e-cal-component-get-exdate-list"></a>e_cal_component_get_exdate_list ()</h3>
+<a class="indexterm" name="id2574901"></a><pre class="programlisting">void        e_cal_component_get_exdate_list (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> **exdate_list);</pre>
+<p>
+Queries the list of exception date properties in a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>exdate_list</code></em>&#160;:</span></td>
+<td> Return value for the list of exception dates, as a list of
+<a href="ECalComponent.html#ECalComponentDateTime"><span class="type">ECalComponentDateTime</span></a> structures.  This should be freed using the
+<a href="ECalComponent.html#e-cal-component-free-exdate-list"><code class="function">e_cal_component_free_exdate_list()</code></a> function.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2574994"></a><h3>
+<a name="e-cal-component-set-exdate-list"></a>e_cal_component_set_exdate_list ()</h3>
+<a class="indexterm" name="id2575005"></a><pre class="programlisting">void        e_cal_component_set_exdate_list (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *exdate_list);</pre>
+<p>
+Sets the list of exception dates in a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>exdate_list</code></em>&#160;:</span></td>
+<td> List of <a href="ECalComponent.html#ECalComponentDateTime"><span class="type">ECalComponentDateTime</span></a> structures.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2575085"></a><h3>
+<a name="e-cal-component-has-exdates"></a>e_cal_component_has_exdates ()</h3>
+<a class="indexterm" name="id2575097"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_component_has_exdates     (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);</pre>
+<p>
+Queries whether a calendar component object has any exception dates defined
+for it.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> TRUE if the component has exception dates, FALSE otherwise.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2575160"></a><h3>
+<a name="e-cal-component-get-exrule-list"></a>e_cal_component_get_exrule_list ()</h3>
+<a class="indexterm" name="id2575172"></a><pre class="programlisting">void        e_cal_component_get_exrule_list (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> **recur_list);</pre>
+<p>
+Queries the list of exception rule properties of a calendar component
+object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>recur_list</code></em>&#160;:</span></td>
+<td> List of exception rules as struct <span class="type">icalrecurrencetype</span>
+structures.  This should be freed using the <a href="ECalComponent.html#e-cal-component-free-recur-list"><code class="function">e_cal_component_free_recur_list()</code></a>
+function.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2575263"></a><h3>
+<a name="e-cal-component-get-exrule-property-list"></a>e_cal_component_get_exrule_property_list ()</h3>
+<a class="indexterm" name="id2575275"></a><pre class="programlisting">void        e_cal_component_get_exrule_property_list
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> **recur_list);</pre>
+<p>
+Queries the list of exception rule properties of a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>recur_list</code></em>&#160;:</span></td>
+<td> Returns a list of exception rule properties.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2575350"></a><h3>
+<a name="e-cal-component-set-exrule-list"></a>e_cal_component_set_exrule_list ()</h3>
+<a class="indexterm" name="id2575362"></a><pre class="programlisting">void        e_cal_component_set_exrule_list (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *recur_list);</pre>
+<p>
+Sets the list of exception rules in a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>recur_list</code></em>&#160;:</span></td>
+<td> List of struct <span class="type">icalrecurrencetype</span> structures.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2575442"></a><h3>
+<a name="e-cal-component-has-exrules"></a>e_cal_component_has_exrules ()</h3>
+<a class="indexterm" name="id2575454"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_component_has_exrules     (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);</pre>
+<p>
+Queries whether a calendar component object has any exception rules defined
+for it.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> TRUE if the component has exception rules, FALSE otherwise.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2575517"></a><h3>
+<a name="e-cal-component-has-exceptions"></a>e_cal_component_has_exceptions ()</h3>
+<a class="indexterm" name="id2575528"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_component_has_exceptions  (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);</pre>
+<p>
+Queries whether a calendar component object has any exception dates
+or exception rules.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> TRUE if the component has exceptions, FALSE otherwise.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2575592"></a><h3>
+<a name="e-cal-component-get-geo"></a>e_cal_component_get_geo ()</h3>
+<a class="indexterm" name="id2575603"></a><pre class="programlisting">void        e_cal_component_get_geo         (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             struct icalgeotype **geo);</pre>
+<p>
+Sets the geographic position property of a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>geo</code></em>&#160;:</span></td>
+<td> Return value for the geographic position property.  This should be
+freed using the <a href="ECalComponent.html#e-cal-component-free-geo"><code class="function">e_cal_component_free_geo()</code></a> function.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2575687"></a><h3>
+<a name="e-cal-component-set-geo"></a>e_cal_component_set_geo ()</h3>
+<a class="indexterm" name="id2575698"></a><pre class="programlisting">void        e_cal_component_set_geo         (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             struct icalgeotype *geo);</pre>
+<p>
+Sets the geographic position property on a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>geo</code></em>&#160;:</span></td>
+<td> Value for the geographic position property.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2575771"></a><h3>
+<a name="e-cal-component-get-last-modified"></a>e_cal_component_get_last_modified ()</h3>
+<a class="indexterm" name="id2575784"></a><pre class="programlisting">void        e_cal_component_get_last_modified
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             struct icaltimetype **t);</pre>
+<p>
+Queries the time at which a calendar component object was last modified in
+the calendar store.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>t</code></em>&#160;:</span></td>
+<td> Return value for the last modified time value.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2575858"></a><h3>
+<a name="e-cal-component-set-last-modified"></a>e_cal_component_set_last_modified ()</h3>
+<a class="indexterm" name="id2575871"></a><pre class="programlisting">void        e_cal_component_set_last_modified
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             struct icaltimetype *t);</pre>
+<p>
+Sets the time at which a calendar component object was last stored in the
+calendar store.  This should not be called by plain calendar user agents.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>t</code></em>&#160;:</span></td>
+<td> Value for the last time modified.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2575946"></a><h3>
+<a name="e-cal-component-get-organizer"></a>e_cal_component_get_organizer ()</h3>
+<a class="indexterm" name="id2575958"></a><pre class="programlisting">void        e_cal_component_get_organizer   (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentOrganizer">ECalComponentOrganizer</a> *organizer);</pre>
+<p>
+Queries the organizer property of a calendar component object</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td>  A calendar component object
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>organizer</code></em>&#160;:</span></td>
+<td> A value for the organizer
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2576031"></a><h3>
+<a name="e-cal-component-set-organizer"></a>e_cal_component_set_organizer ()</h3>
+<a class="indexterm" name="id2576043"></a><pre class="programlisting">void        e_cal_component_set_organizer   (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentOrganizer">ECalComponentOrganizer</a> *organizer);</pre>
+<p>
+Sets the organizer of a calendar component object</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td>  A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>organizer</code></em>&#160;:</span></td>
+<td> Value for the organizer property
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2576116"></a><h3>
+<a name="e-cal-component-has-organizer"></a>e_cal_component_has_organizer ()</h3>
+<a class="indexterm" name="id2576128"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_component_has_organizer   (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);</pre>
+<p>
+</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> 
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2576189"></a><h3>
+<a name="e-cal-component-get-percent"></a>e_cal_component_get_percent ()</h3>
+<a class="indexterm" name="id2576202"></a><pre class="programlisting">void        e_cal_component_get_percent     (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             int **percent);</pre>
+<p>
+Queries the percent-complete property of a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>percent</code></em>&#160;:</span></td>
+<td> Return value for the percent-complete property.  This should be
+freed using the <a href="ECalComponent.html#e-cal-component-free-percent"><code class="function">e_cal_component_free_percent()</code></a> function.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2576285"></a><h3>
+<a name="e-cal-component-set-percent"></a>e_cal_component_set_percent ()</h3>
+<a class="indexterm" name="id2576297"></a><pre class="programlisting">void        e_cal_component_set_percent     (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             int *percent);</pre>
+<p>
+Sets the percent-complete property of a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>percent</code></em>&#160;:</span></td>
+<td> Value for the percent-complete property.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2576369"></a><h3>
+<a name="e-cal-component-get-priority"></a>e_cal_component_get_priority ()</h3>
+<a class="indexterm" name="id2576381"></a><pre class="programlisting">void        e_cal_component_get_priority    (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             int **priority);</pre>
+<p>
+Queries the priority property of a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>priority</code></em>&#160;:</span></td>
+<td> Return value for the priority property.  This should be freed using
+the <a href="ECalComponent.html#e-cal-component-free-priority"><code class="function">e_cal_component_free_priority()</code></a> function.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2576465"></a><h3>
+<a name="e-cal-component-set-priority"></a>e_cal_component_set_priority ()</h3>
+<a class="indexterm" name="id2576476"></a><pre class="programlisting">void        e_cal_component_set_priority    (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             int *priority);</pre>
+<p>
+Sets the priority property of a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>priority</code></em>&#160;:</span></td>
+<td> Value for the priority property.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2576549"></a><h3>
+<a name="e-cal-component-get-recurid"></a>e_cal_component_get_recurid ()</h3>
+<a class="indexterm" name="id2576561"></a><pre class="programlisting">void        e_cal_component_get_recurid     (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentRange">ECalComponentRange</a> *recur_id);</pre>
+<p>
+Queries the recurrence id property of a calendar component object</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>recur_id</code></em>&#160;:</span></td>
+<td> Return value for the recurrence id property
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2576634"></a><h3>
+<a name="e-cal-component-set-recurid"></a>e_cal_component_set_recurid ()</h3>
+<a class="indexterm" name="id2576646"></a><pre class="programlisting">void        e_cal_component_set_recurid     (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentRange">ECalComponentRange</a> *recur_id);</pre>
+<p>
+Sets the recurrence id property of a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>recur_id</code></em>&#160;:</span></td>
+<td> Value for the recurrence id property.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2576719"></a><h3>
+<a name="e-cal-component-get-rdate-list"></a>e_cal_component_get_rdate_list ()</h3>
+<a class="indexterm" name="id2576730"></a><pre class="programlisting">void        e_cal_component_get_rdate_list  (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> **period_list);</pre>
+<p>
+Queries the list of recurrence date properties in a calendar component
+object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>period_list</code></em>&#160;:</span></td>
+<td> Return value for the list of recurrence dates, as a list of
+<a href="ECalComponent.html#ECalComponentPeriod"><span class="type">ECalComponentPeriod</span></a> structures.  This should be freed using the
+<a href="ECalComponent.html#e-cal-component-free-period-list"><code class="function">e_cal_component_free_period_list()</code></a> function.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2576822"></a><h3>
+<a name="e-cal-component-set-rdate-list"></a>e_cal_component_set_rdate_list ()</h3>
+<a class="indexterm" name="id2576834"></a><pre class="programlisting">void        e_cal_component_set_rdate_list  (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *period_list);</pre>
+<p>
+Sets the list of recurrence dates in a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>period_list</code></em>&#160;:</span></td>
+<td> List of <a href="ECalComponent.html#ECalComponentPeriod"><span class="type">ECalComponentPeriod</span></a> structures.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2576914"></a><h3>
+<a name="e-cal-component-has-rdates"></a>e_cal_component_has_rdates ()</h3>
+<a class="indexterm" name="id2576926"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_component_has_rdates      (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);</pre>
+<p>
+Queries whether a calendar component object has any recurrence dates defined
+for it.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> TRUE if the component has recurrence dates, FALSE otherwise.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2576989"></a><h3>
+<a name="e-cal-component-get-rrule-list"></a>e_cal_component_get_rrule_list ()</h3>
+<a class="indexterm" name="id2577001"></a><pre class="programlisting">void        e_cal_component_get_rrule_list  (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> **recur_list);</pre>
+<p>
+Queries the list of recurrence rule properties of a calendar component
+object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>recur_list</code></em>&#160;:</span></td>
+<td> List of recurrence rules as struct <span class="type">icalrecurrencetype</span>
+structures.  This should be freed using the <a href="ECalComponent.html#e-cal-component-free-recur-list"><code class="function">e_cal_component_free_recur_list()</code></a>
+function.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2577092"></a><h3>
+<a name="e-cal-component-get-rrule-property-list"></a>e_cal_component_get_rrule_property_list ()</h3>
+<a class="indexterm" name="id2577104"></a><pre class="programlisting">void        e_cal_component_get_rrule_property_list
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> **recur_list);</pre>
+<p>
+Queries a list of recurrence rule properties of a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>recur_list</code></em>&#160;:</span></td>
+<td> Returns a list of recurrence rule properties.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2577179"></a><h3>
+<a name="e-cal-component-set-rrule-list"></a>e_cal_component_set_rrule_list ()</h3>
+<a class="indexterm" name="id2577190"></a><pre class="programlisting">void        e_cal_component_set_rrule_list  (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *recur_list);</pre>
+<p>
+Sets the list of recurrence rules in a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>recur_list</code></em>&#160;:</span></td>
+<td> List of struct <span class="type">icalrecurrencetype</span> structures.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2577271"></a><h3>
+<a name="e-cal-component-has-rrules"></a>e_cal_component_has_rrules ()</h3>
+<a class="indexterm" name="id2577282"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_component_has_rrules      (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);</pre>
+<p>
+Queries whether a calendar component object has any recurrence rules defined
+for it.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> TRUE if the component has recurrence rules, FALSE otherwise.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2577345"></a><h3>
+<a name="e-cal-component-has-recurrences"></a>e_cal_component_has_recurrences ()</h3>
+<a class="indexterm" name="id2577357"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_component_has_recurrences (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);</pre>
+<p>
+Queries whether a calendar component object has any recurrence dates or
+recurrence rules.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> TRUE if the component has recurrences, FALSE otherwise.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2577420"></a><h3>
+<a name="e-cal-component-has-simple-recurrence"></a>e_cal_component_has_simple_recurrence ()</h3>
+<a class="indexterm" name="id2577432"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_component_has_simple_recurrence
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2577490"></a><h3>
+<a name="e-cal-component-is-instance"></a>e_cal_component_is_instance ()</h3>
+<a class="indexterm" name="id2577502"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_component_is_instance     (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2577558"></a><h3>
+<a name="e-cal-component-get-sequence"></a>e_cal_component_get_sequence ()</h3>
+<a class="indexterm" name="id2577570"></a><pre class="programlisting">void        e_cal_component_get_sequence    (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             int **sequence);</pre>
+<p>
+Queries the sequence number of a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>sequence</code></em>&#160;:</span></td>
+<td> Return value for the sequence number.  This should be freed using
+<a href="ECalComponent.html#e-cal-component-free-sequence"><code class="function">e_cal_component_free_sequence()</code></a>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2577654"></a><h3>
+<a name="e-cal-component-set-sequence"></a>e_cal_component_set_sequence ()</h3>
+<a class="indexterm" name="id2577665"></a><pre class="programlisting">void        e_cal_component_set_sequence    (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             int *sequence);</pre>
+<p>
+Sets the sequence number of a calendar component object.  Normally this
+function should not be called, since the sequence number is incremented
+automatically at the proper times.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>sequence</code></em>&#160;:</span></td>
+<td> Sequence number value.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2577740"></a><h3>
+<a name="e-cal-component-get-status"></a>e_cal_component_get_status ()</h3>
+<a class="indexterm" name="id2577752"></a><pre class="programlisting">void        e_cal_component_get_status      (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             icalproperty_status *status);</pre>
+<p>
+Queries the status property of a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>status</code></em>&#160;:</span></td>
+<td> Return value for the status value.  It is set to <span class="type">ICAL_STATUS_NONE</span>
+if the component has no status property.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2577833"></a><h3>
+<a name="e-cal-component-set-status"></a>e_cal_component_set_status ()</h3>
+<a class="indexterm" name="id2577845"></a><pre class="programlisting">void        e_cal_component_set_status      (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             icalproperty_status status);</pre>
+<p>
+Sets the status property of a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>status</code></em>&#160;:</span></td>
+<td> Status value.  You should use <span class="type">ICAL_STATUS_NONE</span> if you want to unset
+this property.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2577925"></a><h3>
+<a name="e-cal-component-get-summary"></a>e_cal_component_get_summary ()</h3>
+<a class="indexterm" name="id2577937"></a><pre class="programlisting">void        e_cal_component_get_summary     (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentText">ECalComponentText</a> *summary);</pre>
+<p>
+Queries the summary of a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>summary</code></em>&#160;:</span></td>
+<td> Return value for the summary property and its parameters.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578010"></a><h3>
+<a name="e-cal-component-set-summary"></a>e_cal_component_set_summary ()</h3>
+<a class="indexterm" name="id2578022"></a><pre class="programlisting">void        e_cal_component_set_summary     (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentText">ECalComponentText</a> *summary);</pre>
+<p>
+Sets the summary of a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>summary</code></em>&#160;:</span></td>
+<td> Summary property and its parameters.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578094"></a><h3>
+<a name="e-cal-component-get-transparency"></a>e_cal_component_get_transparency ()</h3>
+<a class="indexterm" name="id2578106"></a><pre class="programlisting">void        e_cal_component_get_transparency
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentTransparency">ECalComponentTransparency</a> *transp);</pre>
+<p>
+Queries the time transparency of a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>transp</code></em>&#160;:</span></td>
+<td> Return value for the time transparency.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578180"></a><h3>
+<a name="e-cal-component-set-transparency"></a>e_cal_component_set_transparency ()</h3>
+<a class="indexterm" name="id2578192"></a><pre class="programlisting">void        e_cal_component_set_transparency
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentTransparency">ECalComponentTransparency</a> transp);</pre>
+<p>
+Sets the time transparency of a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>transp</code></em>&#160;:</span></td>
+<td> Time transparency value.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578266"></a><h3>
+<a name="e-cal-component-get-url"></a>e_cal_component_get_url ()</h3>
+<a class="indexterm" name="id2578277"></a><pre class="programlisting">void        e_cal_component_get_url         (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             const char **url);</pre>
+<p>
+Queries the uniform resource locator property of a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>url</code></em>&#160;:</span></td>
+<td> Return value for the URL.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578350"></a><h3>
+<a name="e-cal-component-set-url"></a>e_cal_component_set_url ()</h3>
+<a class="indexterm" name="id2578361"></a><pre class="programlisting">void        e_cal_component_set_url         (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             const char *url);</pre>
+<p>
+Sets the uniform resource locator property of a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>url</code></em>&#160;:</span></td>
+<td> URL value.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578433"></a><h3>
+<a name="e-cal-component-get-attendee-list"></a>e_cal_component_get_attendee_list ()</h3>
+<a class="indexterm" name="id2578446"></a><pre class="programlisting">void        e_cal_component_get_attendee_list
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> **attendee_list);</pre>
+<p>
+Queries the attendee properties of the calendar component object</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object. 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>attendee_list</code></em>&#160;:</span></td>
+<td> Return value for the attendee property.
+This should be freed using the <a href="ECalComponent.html#e-cal-component-free-attendee-list"><code class="function">e_cal_component_free_attendee_list()</code></a>
+function.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578530"></a><h3>
+<a name="e-cal-component-set-attendee-list"></a>e_cal_component_set_attendee_list ()</h3>
+<a class="indexterm" name="id2578542"></a><pre class="programlisting">void        e_cal_component_set_attendee_list
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *attendee_list);</pre>
+<p>
+Sets the attendees of a calendar component object</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object. 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>attendee_list</code></em>&#160;:</span></td>
+<td> Values for attendee properties
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578615"></a><h3>
+<a name="e-cal-component-has-attendees"></a>e_cal_component_has_attendees ()</h3>
+<a class="indexterm" name="id2578627"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_component_has_attendees   (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578684"></a><h3>
+<a name="e-cal-component-get-location"></a>e_cal_component_get_location ()</h3>
+<a class="indexterm" name="id2578695"></a><pre class="programlisting">void        e_cal_component_get_location    (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             const char **location);</pre>
+<p>
+Queries the location property of a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>location</code></em>&#160;:</span></td>
+<td> Return value for the location.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578768"></a><h3>
+<a name="e-cal-component-set-location"></a>e_cal_component_set_location ()</h3>
+<a class="indexterm" name="id2578780"></a><pre class="programlisting">void        e_cal_component_set_location    (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             const char *location);</pre>
+<p>
+Sets the location property of a calendar component object.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>location</code></em>&#160;:</span></td>
+<td> Location value.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578852"></a><h3>
+<a name="e-cal-component-event-dates-match"></a>e_cal_component_event_dates_match ()</h3>
+<a class="indexterm" name="id2578865"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_component_event_dates_match
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp1,
+                                             <a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp2);</pre>
+<p>
+Checks if the DTSTART and DTEND properties of the 2 components match.
+Note that the events may have different recurrence properties which are not
+taken into account here.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp1</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp2</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> TRUE if the DTSTART and DTEND properties of the 2 components match.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578952"></a><h3>
+<a name="e-cal-component-free-categories-list"></a>e_cal_component_free_categories_list ()</h3>
+<a class="indexterm" name="id2578964"></a><pre class="programlisting">void        e_cal_component_free_categories_list
+                                            (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *categ_list);</pre>
+<p>
+Frees a list of category strings.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>categ_list</code></em>&#160;:</span></td>
+<td> List of category strings.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579015"></a><h3>
+<a name="e-cal-component-free-datetime"></a>e_cal_component_free_datetime ()</h3>
+<a class="indexterm" name="id2579027"></a><pre class="programlisting">void        e_cal_component_free_datetime   (<a href="ECalComponent.html#ECalComponentDateTime">ECalComponentDateTime</a> *dt);</pre>
+<p>
+Frees a date/time structure.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>dt</code></em>&#160;:</span></td>
+<td> A date/time structure.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579078"></a><h3>
+<a name="e-cal-component-free-range"></a>e_cal_component_free_range ()</h3>
+<a class="indexterm" name="id2579090"></a><pre class="programlisting">void        e_cal_component_free_range      (<a href="ECalComponent.html#ECalComponentRange">ECalComponentRange</a> *range);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>range</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579135"></a><h3>
+<a name="e-cal-component-free-exdate-list"></a>e_cal_component_free_exdate_list ()</h3>
+<a class="indexterm" name="id2579147"></a><pre class="programlisting">void        e_cal_component_free_exdate_list
+                                            (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *exdate_list);</pre>
+<p>
+Frees a list of <a href="ECalComponent.html#ECalComponentDateTime"><span class="type">ECalComponentDateTime</span></a> structures as returned by the
+<a href="ECalComponent.html#e-cal-component-get-exdate-list"><code class="function">e_cal_component_get_exdate_list()</code></a> function.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>exdate_list</code></em>&#160;:</span></td>
+<td> List of <a href="ECalComponent.html#ECalComponentDateTime"><span class="type">ECalComponentDateTime</span></a> structures.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579224"></a><h3>
+<a name="e-cal-component-free-geo"></a>e_cal_component_free_geo ()</h3>
+<a class="indexterm" name="id2579235"></a><pre class="programlisting">void        e_cal_component_free_geo        (struct icalgeotype *geo);</pre>
+<p>
+Frees a struct <span class="type">icalgeotype</span> structure as returned by the calendar component
+functions.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>geo</code></em>&#160;:</span></td>
+<td> An <span class="type">icalgeotype</span> structure.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579300"></a><h3>
+<a name="e-cal-component-free-icaltimetype"></a>e_cal_component_free_icaltimetype ()</h3>
+<a class="indexterm" name="id2579312"></a><pre class="programlisting">void        e_cal_component_free_icaltimetype
+                                            (struct icaltimetype *t);</pre>
+<p>
+Frees a struct <span class="type">icaltimetype</span> value as returned by the calendar component
+functions.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>t</code></em>&#160;:</span></td>
+<td> An <span class="type">icaltimetype</span> structure.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579378"></a><h3>
+<a name="e-cal-component-free-percent"></a>e_cal_component_free_percent ()</h3>
+<a class="indexterm" name="id2579390"></a><pre class="programlisting">void        e_cal_component_free_percent    (int *percent);</pre>
+<p>
+Frees a percent value as returned by the <a href="ECalComponent.html#e-cal-component-get-percent"><code class="function">e_cal_component_get_percent()</code></a>
+function.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>percent</code></em>&#160;:</span></td>
+<td> Percent value.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579450"></a><h3>
+<a name="e-cal-component-free-priority"></a>e_cal_component_free_priority ()</h3>
+<a class="indexterm" name="id2579462"></a><pre class="programlisting">void        e_cal_component_free_priority   (int *priority);</pre>
+<p>
+Frees a priority value as returned by the <a href="ECalComponent.html#e-cal-component-get-priority"><code class="function">e_cal_component_get_priority()</code></a>
+function.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>priority</code></em>&#160;:</span></td>
+<td> Priority value.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579522"></a><h3>
+<a name="e-cal-component-free-period-list"></a>e_cal_component_free_period_list ()</h3>
+<a class="indexterm" name="id2579534"></a><pre class="programlisting">void        e_cal_component_free_period_list
+                                            (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *period_list);</pre>
+<p>
+Frees a list of <a href="ECalComponent.html#ECalComponentPeriod"><span class="type">ECalComponentPeriod</span></a> structures.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>period_list</code></em>&#160;:</span></td>
+<td> List of <a href="ECalComponent.html#ECalComponentPeriod"><span class="type">ECalComponentPeriod</span></a> structures.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579600"></a><h3>
+<a name="e-cal-component-free-recur-list"></a>e_cal_component_free_recur_list ()</h3>
+<a class="indexterm" name="id2579611"></a><pre class="programlisting">void        e_cal_component_free_recur_list (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *recur_list);</pre>
+<p>
+Frees a list of struct <span class="type">icalrecurrencetype</span> structures.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>recur_list</code></em>&#160;:</span></td>
+<td> List of struct <span class="type">icalrecurrencetype</span> structures.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579677"></a><h3>
+<a name="e-cal-component-free-sequence"></a>e_cal_component_free_sequence ()</h3>
+<a class="indexterm" name="id2579688"></a><pre class="programlisting">void        e_cal_component_free_sequence   (int *sequence);</pre>
+<p>
+Frees a sequence number value.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>sequence</code></em>&#160;:</span></td>
+<td> Sequence number value.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579739"></a><h3>
+<a name="e-cal-component-free-text-list"></a>e_cal_component_free_text_list ()</h3>
+<a class="indexterm" name="id2579751"></a><pre class="programlisting">void        e_cal_component_free_text_list  (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *text_list);</pre>
+<p>
+Frees a list of <a href="ECalComponent.html#ECalComponentText"><span class="type">ECalComponentText</span></a> structures.  This function should only be
+used to free lists of text values as returned by the other getter functions
+of <a href="ECalComponent.html" title="ECalComponent"><span class="type">ECalComponent</span></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>text_list</code></em>&#160;:</span></td>
+<td> List of <a href="ECalComponent.html#ECalComponentText"><span class="type">ECalComponentText</span></a> structures.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579825"></a><h3>
+<a name="e-cal-component-free-attendee-list"></a>e_cal_component_free_attendee_list ()</h3>
+<a class="indexterm" name="id2579838"></a><pre class="programlisting">void        e_cal_component_free_attendee_list
+                                            (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *attendee_list);</pre>
+<p>
+</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>attendee_list</code></em>&#160;:</span></td>
+<td> 
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579888"></a><h3>
+<a name="ECalComponentAlarm"></a>ECalComponentAlarm</h3>
+<a class="indexterm" name="id2579899"></a><pre class="programlisting">typedef struct _ECalComponentAlarm ECalComponentAlarm;</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579915"></a><h3>
+<a name="ECalComponentAlarmInstance"></a>ECalComponentAlarmInstance</h3>
+<a class="indexterm" name="id2579927"></a><pre class="programlisting">typedef struct {
+	/* UID of the alarm that triggered */
+	const char *auid;
+
+	/* Trigger time, i.e. "5 minutes before the appointment" */
+	time_t trigger;
+
+	/* Actual event occurrence to which this trigger corresponds */
+	time_t occur_start;
+	time_t occur_end;
+} ECalComponentAlarmInstance;
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579947"></a><h3>
+<a name="ECalComponentAlarms"></a>ECalComponentAlarms</h3>
+<a class="indexterm" name="id2579958"></a><pre class="programlisting">typedef struct {
+	/* The actual component */
+	ECalComponent *comp;
+
+	/* List of ECalComponentAlarmInstance structures */
+	GSList *alarms;
+} ECalComponentAlarms;
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579976"></a><h3>
+<a name="ECalComponentAlarmAction"></a>enum ECalComponentAlarmAction</h3>
+<a class="indexterm" name="id2579988"></a><pre class="programlisting">typedef enum {
+	E_CAL_COMPONENT_ALARM_NONE,
+	E_CAL_COMPONENT_ALARM_AUDIO,
+	E_CAL_COMPONENT_ALARM_DISPLAY,
+	E_CAL_COMPONENT_ALARM_EMAIL,
+	E_CAL_COMPONENT_ALARM_PROCEDURE,
+	E_CAL_COMPONENT_ALARM_UNKNOWN
+} ECalComponentAlarmAction;
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2580007"></a><h3>
+<a name="ECalComponentAlarmTriggerType"></a>enum ECalComponentAlarmTriggerType</h3>
+<a class="indexterm" name="id2580018"></a><pre class="programlisting">typedef enum {
+	E_CAL_COMPONENT_ALARM_TRIGGER_NONE,
+	E_CAL_COMPONENT_ALARM_TRIGGER_RELATIVE_START,
+	E_CAL_COMPONENT_ALARM_TRIGGER_RELATIVE_END,
+	E_CAL_COMPONENT_ALARM_TRIGGER_ABSOLUTE
+} ECalComponentAlarmTriggerType;
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2580038"></a><h3>
+<a name="ECalComponentAlarmTrigger"></a>ECalComponentAlarmTrigger</h3>
+<a class="indexterm" name="id2580049"></a><pre class="programlisting">typedef struct {
+	ECalComponentAlarmTriggerType type;
+
+	union {
+		struct icaldurationtype rel_duration;
+		struct icaltimetype abs_time;
+	} u;
+} ECalComponentAlarmTrigger;
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2580068"></a><h3>
+<a name="ECalComponentAlarmRepeat"></a>ECalComponentAlarmRepeat</h3>
+<a class="indexterm" name="id2580079"></a><pre class="programlisting">typedef struct {
+	/* Number of extra repetitions, zero for none */
+	int repetitions;
+
+	/* Interval between repetitions */
+	struct icaldurationtype duration;
+} ECalComponentAlarmRepeat;
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2580097"></a><h3>
+<a name="e-cal-component-has-alarms"></a>e_cal_component_has_alarms ()</h3>
+<a class="indexterm" name="id2580109"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_component_has_alarms      (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);</pre>
+<p>
+Checks whether the component has any alarms.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> TRUE if the component has any alarms.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2580171"></a><h3>
+<a name="e-cal-component-add-alarm"></a>e_cal_component_add_alarm ()</h3>
+<a class="indexterm" name="id2580183"></a><pre class="programlisting">void        e_cal_component_add_alarm       (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             <a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm);</pre>
+<p>
+Adds an alarm subcomponent to a calendar component.  You should have created
+the <em class="parameter"><code>alarm</code></em> by using <a href="ECalComponent.html#e-cal-component-alarm-new"><code class="function">e_cal_component_alarm_new()</code></a>; it is invalid to use a
+<a href="ECalComponent.html#ECalComponentAlarm"><span class="type">ECalComponentAlarm</span></a> structure that came from <a href="ECalComponent.html#e-cal-component-get-alarm"><code class="function">e_cal_component_get_alarm()</code></a>.  After
+adding the alarm, the <em class="parameter"><code>alarm</code></em> structure is no longer valid because the
+internal structures may change and you should get rid of it by using
+<a href="ECalComponent.html#e-cal-component-alarm-free"><code class="function">e_cal_component_alarm_free()</code></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>alarm</code></em>&#160;:</span></td>
+<td> An alarm.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2580307"></a><h3>
+<a name="e-cal-component-remove-alarm"></a>e_cal_component_remove_alarm ()</h3>
+<a class="indexterm" name="id2580319"></a><pre class="programlisting">void        e_cal_component_remove_alarm    (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             const char *auid);</pre>
+<p>
+Removes an alarm subcomponent from a calendar component.  If the alarm that
+corresponds to the specified <em class="parameter"><code>auid</code></em> had been fetched with
+<a href="ECalComponent.html#e-cal-component-get-alarm"><code class="function">e_cal_component_get_alarm()</code></a>, then those alarm structures will be invalid; you
+should get rid of them with <a href="ECalComponent.html#e-cal-component-alarm-free"><code class="function">e_cal_component_alarm_free()</code></a> before using this
+function.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>auid</code></em>&#160;:</span></td>
+<td> UID of the alarm to remove.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2580420"></a><h3>
+<a name="e-cal-component-remove-all-alarms"></a>e_cal_component_remove_all_alarms ()</h3>
+<a class="indexterm" name="id2580432"></a><pre class="programlisting">void        e_cal_component_remove_all_alarms
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);</pre>
+<p>
+Remove all alarms from the calendar component</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2580483"></a><h3>
+<a name="e-cal-component-get-alarm-uids"></a>e_cal_component_get_alarm_uids ()</h3>
+<a class="indexterm" name="id2580495"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a>*      e_cal_component_get_alarm_uids  (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp);</pre>
+<p>
+Builds a list of the unique identifiers of the alarm subcomponents inside a
+calendar component.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> List of unique identifiers for alarms.  This should be freed
+using <a href="libecal-e-cal-util.html#cal-obj-uid-list-free"><code class="function">cal_obj_uid_list_free()</code></a>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2580568"></a><h3>
+<a name="e-cal-component-get-alarm"></a>e_cal_component_get_alarm ()</h3>
+<a class="indexterm" name="id2580580"></a><pre class="programlisting"><a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a>* e_cal_component_get_alarm
+                                            (<a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             const char *auid);</pre>
+<p>
+Queries a particular alarm subcomponent of a calendar component.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> A calendar component.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>auid</code></em>&#160;:</span></td>
+<td> Unique identifier for the sought alarm subcomponent.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> The alarm subcomponent that corresponds to the specified <em class="parameter"><code>auid</code></em>,
+or <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Standard-Macros.html#NULL:CAPS"
+><span class="type">NULL</span></a> if no alarm exists with that UID.  This should be freed using
+<a href="ECalComponent.html#e-cal-component-alarm-free"><code class="function">e_cal_component_alarm_free()</code></a>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2580689"></a><h3>
+<a name="e-cal-component-alarms-free"></a>e_cal_component_alarms_free ()</h3>
+<a class="indexterm" name="id2580701"></a><pre class="programlisting">void        e_cal_component_alarms_free     (<a href="ECalComponent.html#ECalComponentAlarms">ECalComponentAlarms</a> *alarms);</pre>
+<p>
+Frees a <a href="ECalComponent.html#ECalComponentAlarms"><span class="type">ECalComponentAlarms</span></a> structure.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>alarms</code></em>&#160;:</span></td>
+<td> Component alarms structure.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2580758"></a><h3>
+<a name="e-cal-component-alarm-new"></a>e_cal_component_alarm_new ()</h3>
+<a class="indexterm" name="id2580770"></a><pre class="programlisting"><a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a>* e_cal_component_alarm_new
+                                            (void);</pre>
+<p>
+</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a new alarm component
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2580811"></a><h3>
+<a name="e-cal-component-alarm-clone"></a>e_cal_component_alarm_clone ()</h3>
+<a class="indexterm" name="id2580822"></a><pre class="programlisting"><a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a>* e_cal_component_alarm_clone
+                                            (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm);</pre>
+<p>
+Creates a new alarm subcomponent by copying the information from another one.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>alarm</code></em>&#160;:</span></td>
+<td> An alarm subcomponent.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> A newly-created alarm subcomponent with the same values as the
+original one.  Should be freed with <a href="ECalComponent.html#e-cal-component-alarm-free"><code class="function">e_cal_component_alarm_free()</code></a>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2580896"></a><h3>
+<a name="e-cal-component-alarm-free"></a>e_cal_component_alarm_free ()</h3>
+<a class="indexterm" name="id2580909"></a><pre class="programlisting">void        e_cal_component_alarm_free      (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm);</pre>
+<p>
+Frees an alarm structure.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>alarm</code></em>&#160;:</span></td>
+<td> A calendar alarm.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2580959"></a><h3>
+<a name="e-cal-component-alarm-get-uid"></a>e_cal_component_alarm_get_uid ()</h3>
+<a class="indexterm" name="id2580971"></a><pre class="programlisting">const char* e_cal_component_alarm_get_uid   (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm);</pre>
+<p>
+Queries the unique identifier of an alarm subcomponent.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>alarm</code></em>&#160;:</span></td>
+<td> An alarm subcomponent.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> UID of the alarm.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2581034"></a><h3>
+<a name="e-cal-component-alarm-get-action"></a>e_cal_component_alarm_get_action ()</h3>
+<a class="indexterm" name="id2581046"></a><pre class="programlisting">void        e_cal_component_alarm_get_action
+                                            (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm,
+                                             <a href="ECalComponent.html#ECalComponentAlarmAction">ECalComponentAlarmAction</a> *action);</pre>
+<p>
+Queries the action type of an alarm.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>alarm</code></em>&#160;:</span></td>
+<td> An alarm.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>action</code></em>&#160;:</span></td>
+<td> Return value for the alarm's action type.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2581119"></a><h3>
+<a name="e-cal-component-alarm-set-action"></a>e_cal_component_alarm_set_action ()</h3>
+<a class="indexterm" name="id2581131"></a><pre class="programlisting">void        e_cal_component_alarm_set_action
+                                            (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm,
+                                             <a href="ECalComponent.html#ECalComponentAlarmAction">ECalComponentAlarmAction</a> action);</pre>
+<p>
+Sets the action type for an alarm.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>alarm</code></em>&#160;:</span></td>
+<td> An alarm.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>action</code></em>&#160;:</span></td>
+<td> Action type.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2581204"></a><h3>
+<a name="e-cal-component-alarm-get-attach"></a>e_cal_component_alarm_get_attach ()</h3>
+<a class="indexterm" name="id2581215"></a><pre class="programlisting">void        e_cal_component_alarm_get_attach
+                                            (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm,
+                                             icalattach **attach);</pre>
+<p>
+Queries the attachment property of an alarm.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>alarm</code></em>&#160;:</span></td>
+<td> An alarm.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>attach</code></em>&#160;:</span></td>
+<td> Return value for the attachment; should be freed using <code class="function">icalattach_unref()</code>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2581298"></a><h3>
+<a name="e-cal-component-alarm-set-attach"></a>e_cal_component_alarm_set_attach ()</h3>
+<a class="indexterm" name="id2581310"></a><pre class="programlisting">void        e_cal_component_alarm_set_attach
+                                            (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm,
+                                             icalattach *attach);</pre>
+<p>
+Sets the attachment property of an alarm.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>alarm</code></em>&#160;:</span></td>
+<td> An alarm.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>attach</code></em>&#160;:</span></td>
+<td> Attachment property or NULL to remove an existing property.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2581383"></a><h3>
+<a name="e-cal-component-alarm-get-description"></a>e_cal_component_alarm_get_description ()</h3>
+<a class="indexterm" name="id2581396"></a><pre class="programlisting">void        e_cal_component_alarm_get_description
+                                            (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm,
+                                             <a href="ECalComponent.html#ECalComponentText">ECalComponentText</a> *description);</pre>
+<p>
+Queries the description property of an alarm.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>alarm</code></em>&#160;:</span></td>
+<td> An alarm.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>description</code></em>&#160;:</span></td>
+<td> Return value for the description property and its parameters.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2581470"></a><h3>
+<a name="e-cal-component-alarm-set-description"></a>e_cal_component_alarm_set_description ()</h3>
+<a class="indexterm" name="id2581482"></a><pre class="programlisting">void        e_cal_component_alarm_set_description
+                                            (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm,
+                                             <a href="ECalComponent.html#ECalComponentText">ECalComponentText</a> *description);</pre>
+<p>
+Sets the description property of an alarm.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>alarm</code></em>&#160;:</span></td>
+<td> An alarm.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>description</code></em>&#160;:</span></td>
+<td> Description property and its parameters, or NULL for no description.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2581556"></a><h3>
+<a name="e-cal-component-alarm-get-repeat"></a>e_cal_component_alarm_get_repeat ()</h3>
+<a class="indexterm" name="id2581568"></a><pre class="programlisting">void        e_cal_component_alarm_get_repeat
+                                            (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm,
+                                             <a href="ECalComponent.html#ECalComponentAlarmRepeat">ECalComponentAlarmRepeat</a> *repeat);</pre>
+<p>
+Queries the repeat/duration properties of an alarm.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>alarm</code></em>&#160;:</span></td>
+<td> An alarm.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>repeat</code></em>&#160;:</span></td>
+<td> Return value for the repeat/duration properties.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2581642"></a><h3>
+<a name="e-cal-component-alarm-set-repeat"></a>e_cal_component_alarm_set_repeat ()</h3>
+<a class="indexterm" name="id2581654"></a><pre class="programlisting">void        e_cal_component_alarm_set_repeat
+                                            (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm,
+                                             <a href="ECalComponent.html#ECalComponentAlarmRepeat">ECalComponentAlarmRepeat</a> repeat);</pre>
+<p>
+Sets the repeat/duration values for an alarm.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>alarm</code></em>&#160;:</span></td>
+<td> An alarm.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>repeat</code></em>&#160;:</span></td>
+<td> Repeat/duration values.  To remove any repetitions from the alarm,
+set the <em class="parameter"><code>repeat.repetitions</code></em> to 0.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2581735"></a><h3>
+<a name="e-cal-component-alarm-get-trigger"></a>e_cal_component_alarm_get_trigger ()</h3>
+<a class="indexterm" name="id2581748"></a><pre class="programlisting">void        e_cal_component_alarm_get_trigger
+                                            (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm,
+                                             <a href="ECalComponent.html#ECalComponentAlarmTrigger">ECalComponentAlarmTrigger</a> *trigger);</pre>
+<p>
+Queries the trigger time for an alarm.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>alarm</code></em>&#160;:</span></td>
+<td> An alarm.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>trigger</code></em>&#160;:</span></td>
+<td> Return value for the trigger time.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2581821"></a><h3>
+<a name="e-cal-component-alarm-set-trigger"></a>e_cal_component_alarm_set_trigger ()</h3>
+<a class="indexterm" name="id2581834"></a><pre class="programlisting">void        e_cal_component_alarm_set_trigger
+                                            (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm,
+                                             <a href="ECalComponent.html#ECalComponentAlarmTrigger">ECalComponentAlarmTrigger</a> trigger);</pre>
+<p>
+Sets the trigger time of an alarm.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>alarm</code></em>&#160;:</span></td>
+<td> An alarm.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>trigger</code></em>&#160;:</span></td>
+<td> Trigger time structure.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2581906"></a><h3>
+<a name="e-cal-component-alarm-get-attendee-list"></a>e_cal_component_alarm_get_attendee_list ()</h3>
+<a class="indexterm" name="id2581918"></a><pre class="programlisting">void        e_cal_component_alarm_get_attendee_list
+                                            (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> **attendee_list);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>alarm</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>attendee_list</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2581987"></a><h3>
+<a name="e-cal-component-alarm-set-attendee-list"></a>e_cal_component_alarm_set_attendee_list ()</h3>
+<a class="indexterm" name="id2581999"></a><pre class="programlisting">void        e_cal_component_alarm_set_attendee_list
+                                            (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *attendee_list);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>alarm</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>attendee_list</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2582068"></a><h3>
+<a name="e-cal-component-alarm-has-attendees"></a>e_cal_component_alarm_has_attendees ()</h3>
+<a class="indexterm" name="id2582080"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_component_alarm_has_attendees
+                                            (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>alarm</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2582137"></a><h3>
+<a name="e-cal-component-alarm-get-icalcomponent"></a>e_cal_component_alarm_get_icalcomponent ()</h3>
+<a class="indexterm" name="id2582149"></a><pre class="programlisting">icalcomponent* e_cal_component_alarm_get_icalcomponent
+                                            (<a href="ECalComponent.html#ECalComponentAlarm">ECalComponentAlarm</a> *alarm);</pre>
+<p>
+Get the icalcomponent associated with the given <a href="ECalComponent.html#ECalComponentAlarm"><span class="type">ECalComponentAlarm</span></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>alarm</code></em>&#160;:</span></td>
+<td> An alarm.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the icalcomponent.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="ch01.html"><b>&lt;&lt;&#160;Evolution API Reference: libecal, the Calendar Library</b></a></td>
+<td align="right"><a accesskey="n" href="libecal-ECalListener.html"><b>ECalListener&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

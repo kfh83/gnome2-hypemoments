@@ -1,0 +1,511 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>E2kSid</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual">
+<link rel="up" href="ch03.html" title="libexchange public API reference">
+<link rel="prev" href="E2kSecurityDescriptor.html" title="E2kSecurityDescriptor">
+<link rel="next" href="ximian-connector-e2k-uri.html" title="E2kUri">
+<meta name="generator" content="GTK-Doc V1.3 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="chapter" href="ch02.html" title="Implementation of Connector Features">
+<link rel="chapter" href="ch03.html" title="libexchange public API reference">
+<link rel="chapter" href="ch04.html" title="libexchange private API reference">
+<link rel="chapter" href="ch05.html" title="libxntlm API reference">
+<link rel="chapter" href="ch06.html" title="libexchange vaporware API reference">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="E2kSecurityDescriptor.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch03.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual</th>
+<td><a accesskey="n" href="ximian-connector-e2k-uri.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="E2kSid"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">E2kSid</span></h2>
+<p>E2kSid &#8212; Windows Security Identifiers</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+struct      <a href="E2kSid.html#E2kSid-struct">E2kSid</a>;
+enum        <a href="E2kSid.html#E2kSidType">E2kSidType</a>;
+
+<a href="E2kSid.html" title="E2kSid">E2kSid</a>*     <a href="E2kSid.html#e2k-sid-new-from-string-sid">e2k_sid_new_from_string_sid</a>     (<a href="E2kSid.html#E2kSidType">E2kSidType</a> type,
+                                             const char *string_sid,
+                                             const char *display_name);
+<a href="E2kSid.html" title="E2kSid">E2kSid</a>*     <a href="E2kSid.html#e2k-sid-new-from-binary-sid">e2k_sid_new_from_binary_sid</a>     (<a href="E2kSid.html#E2kSidType">E2kSidType</a> type,
+                                             const <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> *binary_sid,
+                                             const char *display_name);
+#define     <a href="E2kSid.html#E2K-SID-WKS-EVERYONE:CAPS">E2K_SID_WKS_EVERYONE</a>
+#define     <a href="E2kSid.html#E2K-SID-WKS-ANONYMOUS:CAPS">E2K_SID_WKS_ANONYMOUS</a>
+
+<a href="E2kSid.html#E2kSidType">E2kSidType</a>  <a href="E2kSid.html#e2k-sid-get-sid-type">e2k_sid_get_sid_type</a>            (<a href="E2kSid.html" title="E2kSid">E2kSid</a> *sid);
+const char* <a href="E2kSid.html#e2k-sid-get-string-sid">e2k_sid_get_string_sid</a>          (<a href="E2kSid.html" title="E2kSid">E2kSid</a> *sid);
+const <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a>* <a href="E2kSid.html#e2k-sid-get-binary-sid">e2k_sid_get_binary_sid</a>        (<a href="E2kSid.html" title="E2kSid">E2kSid</a> *sid);
+const char* <a href="E2kSid.html#e2k-sid-get-display-name">e2k_sid_get_display_name</a>        (<a href="E2kSid.html" title="E2kSid">E2kSid</a> *sid);
+
+#define     <a href="E2kSid.html#E2K-SID-BINARY-SID-LEN:CAPS">E2K_SID_BINARY_SID_LEN</a>          (bsid)
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a>       <a href="E2kSid.html#e2k-sid-binary-sid-hash">e2k_sid_binary_sid_hash</a>         (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gconstpointer"
+>gconstpointer</a> key);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gint"
+>gint</a>        <a href="E2kSid.html#e2k-sid-binary-sid-equal">e2k_sid_binary_sid_equal</a>        (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gconstpointer"
+>gconstpointer</a> a,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gconstpointer"
+>gconstpointer</a> b);
+
+
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2567335"></a><h2>Object Hierarchy</h2>
+<pre class="synopsis">
+
+  <a
+href="/opt/gnome/share/gtk-doc/html/gobject/gobject-The-Base-Object-Type.html#GObject"
+>GObject</a>
+   +----E2kSid
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2567355"></a><h2>Description</h2>
+<p>
+Every user in a Windows domain has a list of Security Identifiers, or
+SIDs, associated with them. This includes:
+</p>
+<div class="itemizedlist"><ul type="disc">
+<li><p>their own personal SID</p></li>
+<li><p>the SID representing &#8220;all users in the local domain&#8221;</p></li>
+<li><p>the SID representing &#8220;Default&#8221;</p></li>
+<li><p>the SIDs for any Windows security groups that they are members of</p></li>
+</ul></div>
+<p>
+The user&#8217;s personal SID is stored in the
+<code class="literal">objectSid</code> property of their Active Directory entry.
+Unfortunately, we have no way of retrieving the complete list of SIDs
+associated with a user.
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2567405"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2567411"></a><h3>
+<a name="E2kSid-struct"></a>struct E2kSid</h3>
+<a class="indexterm" name="id2567421"></a><pre class="programlisting">struct E2kSid;</pre>
+<p>
+This corresponds to a Windows <span class="structname">SID</span>, as defined
+in <code class="filename">WinNT.h</code>:
+</p>
+<div class="informalexample"><pre class="programlisting">
+typedef struct {
+    BYTE  Value[6];                             // Big-Endian
+} SID_IDENTIFIER_AUTHORITY;
+
+typedef struct {
+   BYTE  Revision;
+   BYTE  SubAuthorityCount;
+   SID_IDENTIFIER_AUTHORITY IdentifierAuthority;
+   DWORD SubAuthority[ANYSIZE_ARRAY];
+} SID;
+
+#define SID_REVISION                     (1)    // Current revision level
+</pre></div>
+<p>
+SIDs are also sometimes expressed in string form as:
+</p>
+<div class="blockquote"><blockquote class="blockquote"><p>
+"S-<span class="emphasis"><em>Revision</em></span>-<span class="emphasis"><em>IdentifierAuthority</em></span>-<span class="emphasis"><em>SubAuthority[0]</em></span>-<span class="emphasis"><em>SubAuthority[1]</em></span>-..."
+</p></blockquote></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2576169"></a><h3>
+<a name="E2kSidType"></a>enum E2kSidType</h3>
+<a class="indexterm" name="id2576179"></a><pre class="programlisting">typedef enum {
+	E2K_SID_TYPE_INVALID,
+	E2K_SID_TYPE_USER,
+	E2K_SID_TYPE_ALIAS,
+	E2K_SID_TYPE_GROUP,
+	E2K_SID_TYPE_WELL_KNOWN_GROUP,
+	E2K_SID_TYPE_DOMAIN,
+	E2K_SID_TYPE_DELETED_ACCOUNT,
+	E2K_SID_TYPE_UNKNOWN,
+	E2K_SID_TYPE_COMPUTER
+} E2kSidType;
+</pre>
+<p>
+This indicates what kind of object the SID refers to. Connector only
+uses the values <code class="literal">E2K_SID_TYPE_USER</code>, <code class="literal">E2K_SID_TYPE_GROUP</code>, and
+<code class="literal">E2K_SID_TYPE_WELL_KNOWN_GROUP</code> (for things like &#8220;Default&#8221;)
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2576218"></a><h3>
+<a name="e2k-sid-new-from-string-sid"></a>e2k_sid_new_from_string_sid ()</h3>
+<a class="indexterm" name="id2576227"></a><pre class="programlisting"><a href="E2kSid.html" title="E2kSid">E2kSid</a>*     e2k_sid_new_from_string_sid     (<a href="E2kSid.html#E2kSidType">E2kSidType</a> type,
+                                             const char *string_sid,
+                                             const char *display_name);</pre>
+<p>
+Creates an <code class="literal">E2kSid</code> from the given information</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>type</code></em>&#160;:</span></td>
+<td> the type of SID that <em class="parameter"><code>string_sid</code></em> is
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>string_sid</code></em>&#160;:</span></td>
+<td> the string form of a Windows Security Identifier
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>display_name</code></em>&#160;:</span></td>
+<td> UTF-8 display name of the user/group/etc identified
+by <em class="parameter"><code>string_sid</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new SID
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2576348"></a><h3>
+<a name="e2k-sid-new-from-binary-sid"></a>e2k_sid_new_from_binary_sid ()</h3>
+<a class="indexterm" name="id2576356"></a><pre class="programlisting"><a href="E2kSid.html" title="E2kSid">E2kSid</a>*     e2k_sid_new_from_binary_sid     (<a href="E2kSid.html#E2kSidType">E2kSidType</a> type,
+                                             const <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> *binary_sid,
+                                             const char *display_name);</pre>
+<p>
+Creates an <code class="literal">E2kSid</code> from the given information</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>type</code></em>&#160;:</span></td>
+<td> the type of SID that <em class="parameter"><code>binary_sid</code></em> is
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>binary_sid</code></em>&#160;:</span></td>
+<td> the binary form of a Windows Security Identifier
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>display_name</code></em>&#160;:</span></td>
+<td> UTF-8 display name of the user/group/etc identified
+by <em class="parameter"><code>string_sid</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new SID
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2584976"></a><h3>
+<a name="E2K-SID-WKS-EVERYONE:CAPS"></a>E2K_SID_WKS_EVERYONE</h3>
+<a class="indexterm" name="id2584985"></a><pre class="programlisting">#define E2K_SID_WKS_EVERYONE       "S-1-1-0"
+</pre>
+<p>
+This can be passed as the <em class="parameter"><code>string_sid</code></em> to <a href="E2kSid.html#e2k-sid-new-from-string-sid"><code class="function">e2k_sid_new_from_string_sid()</code></a>
+to create a SID representing default access. You can pass <code class="literal">NULL</code> for
+the <em class="parameter"><code>display_name</code></em>.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2585028"></a><h3>
+<a name="E2K-SID-WKS-ANONYMOUS:CAPS"></a>E2K_SID_WKS_ANONYMOUS</h3>
+<a class="indexterm" name="id2585037"></a><pre class="programlisting">#define E2K_SID_WKS_ANONYMOUS      "S-1-5-7"
+</pre>
+<p>
+This can be passed as the <em class="parameter"><code>string_sid</code></em> to <a href="E2kSid.html#e2k-sid-new-from-string-sid"><code class="function">e2k_sid_new_from_string_sid()</code></a>
+to create a SID representing anonymous access. You can pass <code class="literal">NULL</code> for
+the <em class="parameter"><code>display_name</code></em>.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2585081"></a><h3>
+<a name="e2k-sid-get-sid-type"></a>e2k_sid_get_sid_type ()</h3>
+<a class="indexterm" name="id2585090"></a><pre class="programlisting"><a href="E2kSid.html#E2kSidType">E2kSidType</a>  e2k_sid_get_sid_type            (<a href="E2kSid.html" title="E2kSid">E2kSid</a> *sid);</pre>
+<p>
+Returns the type of <em class="parameter"><code>sid</code></em> (user, group, etc)</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>sid</code></em>&#160;:</span></td>
+<td> a SID
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the <code class="literal">E2kSidType</code>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2585160"></a><h3>
+<a name="e2k-sid-get-string-sid"></a>e2k_sid_get_string_sid ()</h3>
+<a class="indexterm" name="id2585169"></a><pre class="programlisting">const char* e2k_sid_get_string_sid          (<a href="E2kSid.html" title="E2kSid">E2kSid</a> *sid);</pre>
+<p>
+Returns the string form of <em class="parameter"><code>sid</code></em></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>sid</code></em>&#160;:</span></td>
+<td> a SID
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the string SID
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2585234"></a><h3>
+<a name="e2k-sid-get-binary-sid"></a>e2k_sid_get_binary_sid ()</h3>
+<a class="indexterm" name="id2585243"></a><pre class="programlisting">const <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a>* e2k_sid_get_binary_sid        (<a href="E2kSid.html" title="E2kSid">E2kSid</a> *sid);</pre>
+<p>
+Returns the binary form of <em class="parameter"><code>sid</code></em>. Since the SID data is self-delimiting,
+no length value is needed. Use <a href="E2kSid.html#E2K-SID-BINARY-SID-LEN:CAPS"><code class="function">E2K_SID_BINARY_SID_LEN()</code></a> if you need to
+know the size of the binary data.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>sid</code></em>&#160;:</span></td>
+<td> a SID
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the binary SID
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2585320"></a><h3>
+<a name="e2k-sid-get-display-name"></a>e2k_sid_get_display_name ()</h3>
+<a class="indexterm" name="id2585329"></a><pre class="programlisting">const char* e2k_sid_get_display_name        (<a href="E2kSid.html" title="E2kSid">E2kSid</a> *sid);</pre>
+<p>
+Returns the display name of the entity identified by <em class="parameter"><code>sid</code></em></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>sid</code></em>&#160;:</span></td>
+<td> a SID
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the UTF-8 display name
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2585395"></a><h3>
+<a name="E2K-SID-BINARY-SID-LEN:CAPS"></a>E2K_SID_BINARY_SID_LEN()</h3>
+<a class="indexterm" name="id2585404"></a><pre class="programlisting">#define E2K_SID_BINARY_SID_LEN(bsid) (8 + ((guint8 *)bsid)[1] * 4)
+</pre>
+<p>
+Returns the length of <em class="parameter"><code>bsid</code></em>
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>bsid</code></em>&#160;:</span></td>
+<td>the binary form of a SID
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>the length of <em class="parameter"><code>bsid</code></em>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2585461"></a><h3>
+<a name="e2k-sid-binary-sid-hash"></a>e2k_sid_binary_sid_hash ()</h3>
+<a class="indexterm" name="id2585470"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a>       e2k_sid_binary_sid_hash         (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gconstpointer"
+>gconstpointer</a> key);</pre>
+<p>
+Hashes <em class="parameter"><code>key</code></em>, a binary SID. For use with <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Hash-Tables.html#GHashTable"
+><span class="type">GHashTable</span></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td> pointer to a binary SID
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the hash value
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2586963"></a><h3>
+<a name="e2k-sid-binary-sid-equal"></a>e2k_sid_binary_sid_equal ()</h3>
+<a class="indexterm" name="id2586971"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gint"
+>gint</a>        e2k_sid_binary_sid_equal        (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gconstpointer"
+>gconstpointer</a> a,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gconstpointer"
+>gconstpointer</a> b);</pre>
+<p>
+Determines if <em class="parameter"><code>a</code></em> and <em class="parameter"><code>b</code></em> contain the same SID data. For use
+with <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Hash-Tables.html#GHashTable"
+><span class="type">GHashTable</span></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>a</code></em>&#160;:</span></td>
+<td> pointer to a binary SID
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>b</code></em>&#160;:</span></td>
+<td> pointer to another binary SID
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <code class="literal">TRUE</code> or <code class="literal">FALSE</code>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2587074"></a><h2>See Also</h2>
+<p>
+<a href="E2kGlobalCatalog.html#e2k-global-catalog-lookup"><code class="function">e2k_global_catalog_lookup()</code></a>, <a href="E2kSecurityDescriptor.html" title="E2kSecurityDescriptor"><span class="type">E2kSecurityDescriptor</span></a>
+</p>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="E2kSecurityDescriptor.html"><b>&lt;&lt;&#160;E2kSecurityDescriptor</b></a></td>
+<td align="right"><a accesskey="n" href="ximian-connector-e2k-uri.html"><b>E2kUri&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

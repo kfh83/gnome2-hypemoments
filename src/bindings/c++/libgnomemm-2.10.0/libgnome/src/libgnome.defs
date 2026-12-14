@@ -1,0 +1,4 @@
+(include libgnome_methods.defs)
+(include libgnome_signals.defs)
+(include libgnome_enums.defs)
+

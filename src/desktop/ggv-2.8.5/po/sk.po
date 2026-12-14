@@ -1,0 +1,1256 @@
+# translation of ggv.HEAD.po to Slovak
+# translation of ggv.gnome-2-4.po to Slovak
+# translation of sk.po to Slovak
+# Slovak translation of sk.po
+# ggv Slovak translation
+# Copyright (C) 2000, 2001, 2002, 2003, 2004, 2005 Free Software Foundation, Inc.
+# Stanislav Visnovsky <visnovsky@nenya.ms.mff.cuni.cz>, 2000,2001,2002,2003, 2004.
+# Stanislav Višňovský <visnovsky@nenya.ms.mff.cuni.cz>, 2002.
+# Stanislav Visnovsky <visnovsky@kde.org>, 2003.
+# Marcel Telka <marcel@telka.sk>, 2005.
+#
+# $Id: sk.po,v 1.42 2005/01/14 05:41:43 marcel Exp $
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ggv\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-01-14 06:33+0100\n"
+"PO-Revision-Date: 2005-01-14 06:40+0100\n"
+"Last-Translator: Marcel Telka <marcel@telka.sk>\n"
+"Language-Team: Slovak <sk-i18n@lists.linux.sk>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: bonobo/GNOME_GGV.server.in.in.h:1
+msgid "GGV PostScript Document Control"
+msgstr "Ovládací prvok pre PostScript dokumenty GGV"
+
+#: bonobo/GNOME_GGV.server.in.in.h:2
+msgid "GGV PostScript View"
+msgstr "Prehliadač pre PostScript GGV"
+
+#: bonobo/GNOME_GGV.server.in.in.h:3
+msgid "GGV PostScript viewer factory"
+msgstr "Vytváracie rozhranie pre prehliadač PostScript dokumentov GGV"
+
+#: bonobo/ggv-control-ui.xml.h:2
+#, no-c-format
+msgid "15_0%"
+msgstr "15_0%"
+
+#: bonobo/ggv-control-ui.xml.h:3
+msgid "1:1"
+msgstr "1:1"
+
+#: bonobo/ggv-control-ui.xml.h:5
+#, no-c-format
+msgid "25%"
+msgstr "25%"
+
+#: bonobo/ggv-control-ui.xml.h:6
+msgid "Change zoom factor to default"
+msgstr "Zmeniť zväčšenie na štandardné"
+
+#: bonobo/ggv-control-ui.xml.h:7
+msgid "Decrease zoom factor"
+msgstr "Zmenšiť"
+
+#: bonobo/ggv-control-ui.xml.h:8
+msgid "Fit"
+msgstr "Prispôsobiť"
+
+#: bonobo/ggv-control-ui.xml.h:9
+msgid "Fit Width"
+msgstr "Podľa šírky stránky"
+
+#: bonobo/ggv-control-ui.xml.h:10
+msgid "Fit _Width"
+msgstr "Podľa ší_rky stránky"
+
+#: bonobo/ggv-control-ui.xml.h:11
+msgid "Fit to Page _Size"
+msgstr "Podľa celej _stránky"
+
+#: bonobo/ggv-control-ui.xml.h:12
+msgid "Fit to Page _Width"
+msgstr "Podľa ší_rky stránky"
+
+#: bonobo/ggv-control-ui.xml.h:13
+msgid "In"
+msgstr "Zväčšiť"
+
+#: bonobo/ggv-control-ui.xml.h:14
+msgid "Increase zoom factor"
+msgstr "Zväčšiť"
+
+#: bonobo/ggv-control-ui.xml.h:15
+msgid "Other"
+msgstr "Iný"
+
+#: bonobo/ggv-control-ui.xml.h:16
+msgid "Out"
+msgstr "Zmenšiť"
+
+#: bonobo/ggv-control-ui.xml.h:17
+msgid "Zoom _In"
+msgstr "Z_väčšiť"
+
+#: bonobo/ggv-control-ui.xml.h:18
+msgid "Zoom _Out"
+msgstr "Z_menšiť"
+
+#: bonobo/ggv-control-ui.xml.h:19
+msgid "Zoom the page to be as wide as the window"
+msgstr "Zväčšiť stránku tak, aby bola široká ako okno"
+
+#: bonobo/ggv-control-ui.xml.h:20
+msgid "Zoom the page to fit in the window"
+msgstr "Zväčšiť stránku na veľkosť okna"
+
+#: bonobo/ggv-control-ui.xml.h:22
+#, no-c-format
+msgid "_100%"
+msgstr "_100%"
+
+#: bonobo/ggv-control-ui.xml.h:24
+#, no-c-format
+msgid "_200%"
+msgstr "_200%"
+
+#: bonobo/ggv-control-ui.xml.h:26
+#, no-c-format
+msgid "_400%"
+msgstr "_400%"
+
+#: bonobo/ggv-control-ui.xml.h:28
+#, no-c-format
+msgid "_50%"
+msgstr "_50%"
+
+#: bonobo/ggv-control-ui.xml.h:30
+#, no-c-format
+msgid "_75%"
+msgstr "_75%"
+
+#: bonobo/ggv-control-ui.xml.h:31
+msgid "_Auto-fit"
+msgstr "_Automaticky prispôsobiť"
+
+#: bonobo/ggv-control-ui.xml.h:32
+msgid "_Default Zoom"
+msgstr "Š_tandardne"
+
+#: bonobo/ggv-control-ui.xml.h:33
+msgid "_Fit Window"
+msgstr "Podľa _okna"
+
+#: bonobo/ggv-control-ui.xml.h:34
+msgid "_No Auto-fit"
+msgstr "_Neprispôsobiť"
+
+#: bonobo/ggv-control-ui.xml.h:35
+msgid "_Zoom"
+msgstr "_Lupa"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:1 src/ggvutils.c:59
+msgid "10x14"
+msgstr "10x14"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:2 src/ggvutils.c:49
+msgid "A0"
+msgstr "A0"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:3 src/ggvutils.c:50
+msgid "A1"
+msgstr "A1"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:4 src/ggvutils.c:51
+msgid "A2"
+msgstr "A2"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:5 src/ggvutils.c:52
+msgid "A3"
+msgstr "A3"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:6 src/ggvutils.c:53
+msgid "A4"
+msgstr "A4"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:7 src/ggvutils.c:54
+msgid "A5"
+msgstr "A5"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:8 src/ggvutils.c:55
+msgid "B4"
+msgstr "B4"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:9 src/ggvutils.c:56
+msgid "B5"
+msgstr "B5"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:10 src/ggvutils.c:42
+msgid "BBox"
+msgstr "BBox"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:11 src/ggvutils.c:48
+msgid "Executive"
+msgstr "Executive"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:12
+msgid "First"
+msgstr "Prvá"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:13 src/ggvutils.c:57
+msgid "Folio"
+msgstr "Folio"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:14
+msgid "Go to first page"
+msgstr "Zobrazí prvú stránku"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:15
+msgid "Go to last page"
+msgstr "Zobrazí poslednú stránku"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:16
+msgid "Go to next page"
+msgstr "Prejsť na nasledujúcu stránku"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:17
+msgid "Go to previous page"
+msgstr "Prejsť na predchádzajúcu stránku"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:18
+msgid "Last"
+msgstr "Posledná"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:19 src/ggvutils.c:45
+msgid "Ledger"
+msgstr "Ledger"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:20 src/ggvutils.c:46
+msgid "Legal"
+msgstr "Legal"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:21 src/ggvutils.c:43
+msgid "Letter"
+msgstr "Letter"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:22
+msgid "Next"
+msgstr "Nasledujúca"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:23
+msgid "Open the preferences dialog"
+msgstr "Otvorí dialóg s nastavením"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:24
+msgid "Post_Script Viewer Preferences"
+msgstr "Nas_tavenie prehliadač pre PostScript"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:25
+msgid "Prev"
+msgstr "Predch"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:26
+msgid "Print"
+msgstr "Tlačiť"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:27
+msgid "Print marked pages"
+msgstr "Vytlačí označené stránky"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:28
+msgid "Print the whole document"
+msgstr "Vytlačí celý dokument"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:29 src/ggvutils.c:58
+msgid "Quarto"
+msgstr "Quarto"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:30
+msgid "Save marked pages to a file"
+msgstr "Uloží označené stránky do súboru"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:31 src/ggvutils.c:47
+msgid "Statement"
+msgstr "Statement"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:32 src/ggvutils.c:44
+msgid "Tabloid"
+msgstr "Tabloid"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:33
+msgid "_Document Orientation"
+msgstr "Orientácia _dokumentu"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:34
+msgid "_Document Size"
+msgstr "_Veľkosť dokument"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:35 src/ggv-ui.xml.h:23
+msgid "_Edit"
+msgstr "_Upraviť"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:36 src/ggv-ui.xml.h:24
+msgid "_File"
+msgstr "_Súbor"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:37
+msgid "_First page"
+msgstr "_Prvá stránka"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:38
+msgid "_Go"
+msgstr "_Prejsť na"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:39
+msgid "_Landscape"
+msgstr "Na ší_rku"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:40
+msgid "_Last page"
+msgstr "P_osledná stránka"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:41
+msgid "_Next page"
+msgstr "_Nasledujúca stránka"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:42
+msgid "_Orientation"
+msgstr "_Orientácia"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:43
+msgid "_Portrait"
+msgstr "Na _výšku"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:44
+msgid "_Previous page"
+msgstr "_Predchádzajúca stránka"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:45
+msgid "_Print document"
+msgstr "_Tlačiť dokument"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:46
+msgid "_Print marked pages"
+msgstr "_Tlačiť označené stránky"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:47
+msgid "_Save marked pages"
+msgstr "Uložiť ozn_ačené stránky"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:48
+msgid "_Seascape"
+msgstr "Na šírku (s_prava)"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:49
+msgid "_Size"
+msgstr "Veľkosť"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:50
+msgid "_Upside down"
+msgstr "_Hore nohami"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:51 src/ggv-ui.xml.h:30
+msgid "_View"
+msgstr "_Zobraziť"
+
+#: bonobo/ggv-postscript-view.c:875
+#, c-format
+msgid ""
+"Unable to execute print command:\n"
+"%s"
+msgstr ""
+"Nepodarilo sa spustiť tlačový príkaz:\n"
+"%s"
+
+#: bonobo/ggv-postscript-view.c:932
+msgid ""
+"No pages have been marked.\n"
+"Do you want to save the whole document?"
+msgstr ""
+"Žiadne stránky nie sú označené.\n"
+"Chcete uložiť celý dokument?"
+
+#: bonobo/ggv-postscript-view.c:957
+msgid "Select a file to save pages as"
+msgstr "Vyberte súbor, do ktorého sa má ukladať"
+
+#: bonobo/ggv-postscript-view.c:965 src/ggv-window.c:329
+msgid "PostScript Documents"
+msgstr "Postskriptové dokumenty"
+
+#: bonobo/ggv-postscript-view.c:971 src/ggv-window.c:335
+msgid "All Files"
+msgstr "Všetky súbory"
+
+#: bonobo/ggv-postscript-view.c:1010
+msgid ""
+"A file with this name already exists.\n"
+"Do you want to overwrite it?"
+msgstr ""
+"Súbor s týmto menom už existuje.\n"
+"Chcete ho prepísať?"
+
+#: bonobo/ggv-postscript-view.c:1051
+msgid ""
+"No pages have been marked.\n"
+"Do you want to print the whole document?"
+msgstr ""
+"Žiadne stránky nie sú označené.\n"
+"Chcete vytlačiť celý dokument?"
+
+#: bonobo/ggv-postscript-view.c:2118
+msgid "GhostScript output"
+msgstr "Výstup Ghostscript"
+
+#: bonobo/ggv-postscript-view.c:2150
+msgid "Document title"
+msgstr "Titulok dokument"
+
+#: bonobo/ggv-postscript-view.c:2153
+msgid "GGV control status"
+msgstr "Stav GGV"
+
+#: bonobo/ggv-postscript-view.c:2156
+msgid "Number of pages"
+msgstr "Počet stránok"
+
+#: bonobo/ggv-postscript-view.c:2159
+msgid "Page names"
+msgstr "Mená stránok"
+
+#: bonobo/ggv-postscript-view.c:2162
+msgid "Current page number"
+msgstr "Číslo aktuálnej stránky"
+
+#: bonobo/ggv-postscript-view.c:2165
+msgid "Document width"
+msgstr "Šírka dokumentu"
+
+#: bonobo/ggv-postscript-view.c:2168
+msgid "Document height"
+msgstr "Výška dokumentu"
+
+#: bonobo/ggv-postscript-view.c:2172
+msgid "Document orientation"
+msgstr "Orientácia dokumentu"
+
+#: bonobo/ggv-postscript-view.c:2175
+msgid "Default orientation"
+msgstr "Štandardná orientácia"
+
+#: bonobo/ggv-postscript-view.c:2179
+msgid "Default size"
+msgstr "Štandardná veľkosť"
+
+#: bonobo/ggv-postscript-view.c:2184
+msgid "Override document orientation"
+msgstr "Ignorovať orientáciu dokumentu"
+
+#: bonobo/ggv-postscript-view.c:2188
+msgid "Override document size"
+msgstr "Ignorovať veľkosť v dokumente"
+
+#: bonobo/ggv-postscript-view.c:2192 ggv.schemas.in.h:21
+msgid "Respect EOF comment"
+msgstr "Rešpektovať EOF komentáre"
+
+#: bonobo/ggv-postscript-view.c:2196
+msgid "Antialiasing"
+msgstr "Antialiasing"
+
+#: bonobo/ggv-sidebar.c:358
+msgid "Toggle marked state of all pages"
+msgstr "Prepnúť označenie všetkých stránok"
+
+#: bonobo/ggv-sidebar.c:359
+msgid ""
+"Toggle marked state of all pages: previously marked pages will be unmarked "
+"and unmarked ones will become marked."
+msgstr ""
+"Prepne označenie všetkých stránok tak, že tie, ktoré boli označené, označené "
+"nebudú a naopak."
+
+#: bonobo/ggv-sidebar.c:371
+msgid "Toggle marked state of odd pages"
+msgstr "Prepnúť označenie nepárnych stránok"
+
+#: bonobo/ggv-sidebar.c:372
+msgid ""
+"Toggle marked state of odd pages: previously marked odd pages will be "
+"unmarked and unmarked ones will become marked."
+msgstr ""
+"Prepne označenie všetkých nepárnych stránok tak, že tie, ktoré boli "
+"označené, označené nebudú a naopak."
+
+#: bonobo/ggv-sidebar.c:386
+msgid "Toggle marked state of even pages"
+msgstr "Prepnúť označenie párnych stránok"
+
+#: bonobo/ggv-sidebar.c:387
+msgid ""
+"Toggle marked state of even pages: previously marked even pages will be "
+"unmarked and unmarked ones will become marked."
+msgstr ""
+"Prepne označenie všetkých párnych stránok tak, že tie, ktoré boli označené, "
+"označené nebudú a naopak."
+
+#: bonobo/ggv-sidebar.c:401
+msgid "Clear marked state of all pages"
+msgstr "Zrušiť označenie všetkých stránok"
+
+#: bonobo/ggv-sidebar.c:402
+msgid "Clear marked state of all pages: all pages will be unmarked."
+msgstr "Zruší označenie všetkých stránok, takže žiadna nebude označená."
+
+#: ggv.desktop.in.h:1
+msgid "PostScript Viewer"
+msgstr "Prehliadač pre PostScript"
+
+#: ggv.desktop.in.h:2
+msgid "View PostScript files"
+msgstr "Zobraziť postskriptové súbory"
+
+#: ggv.schemas.in.h:1
+msgid "Antialiased rendering"
+msgstr "Vyhladzovanie"
+
+#: ggv.schemas.in.h:2
+msgid "Antialiasing arguments"
+msgstr "Argumenty pre vyhladzovanie"
+
+#: ggv.schemas.in.h:3
+msgid "Autojump"
+msgstr "Automatický prechod"
+
+#: ggv.schemas.in.h:4
+msgid "Command line arguments for antialiasing."
+msgstr "Argumenty príkazového riadku pre vyhladzovanie."
+
+#: ggv.schemas.in.h:5
+msgid "Command line used to execute the PostScript interpreter."
+msgstr "Príkazový riadok spustený pre interpreter Postscriptu."
+
+#: ggv.schemas.in.h:6
+msgid "Coordinate units"
+msgstr "Jednotky súradníc"
+
+#: ggv.schemas.in.h:7
+msgid "Default document orientation"
+msgstr "Štandardná orientácia dokumentu"
+
+#: ggv.schemas.in.h:8
+msgid "Default page size"
+msgstr "Štandardná veľkosť papiera"
+
+#: ggv.schemas.in.h:9
+msgid "Default zoom factor"
+msgstr "Štandardné zväčšenie"
+
+#: ggv.schemas.in.h:10
+msgid ""
+"If true, the orientation specified by the document will be overriden with "
+"the default orientation."
+msgstr ""
+"Ak je toto true, použije sa štandardná orientácia dokumentu namiesto "
+"orientácie uvedenej v dokumente."
+
+#: ggv.schemas.in.h:11
+msgid "Override document specified orientation"
+msgstr "Ignorovať orientáciu dokumentu"
+
+#: ggv.schemas.in.h:12
+msgid "Override document specified page size"
+msgstr "Ignorovať veľkosť papiera v dokumente"
+
+#: ggv.schemas.in.h:13
+msgid "PDF to DSC conversion command"
+msgstr "Príkaz pre prevod z PDF do DSC"
+
+#: ggv.schemas.in.h:14
+msgid "PDF to PS conversion command"
+msgstr "Príkaz pre prevod z PDF do PS"
+
+#: ggv.schemas.in.h:15
+msgid "Page flip"
+msgstr "Prevrátenie stránky"
+
+#: ggv.schemas.in.h:16
+msgid "Panel on right-hand side"
+msgstr "Umiestniť bočný panel vpravo"
+
+#: ggv.schemas.in.h:17
+msgid "Percentage of the viewable area to move when scrolling."
+msgstr ""
+"Veľkosť zobrazenej oblasti v percentách, ktorá sa má pri posune zmeniť."
+
+#: ggv.schemas.in.h:18
+msgid "Percentage of the viewable area to scroll"
+msgstr "Veľkosť viditeľnej časti pri posune"
+
+#: ggv.schemas.in.h:19
+msgid "PostScript interpreter command"
+msgstr "Príkaz pre interpreter PostScriptu"
+
+#: ggv.schemas.in.h:20
+msgid "Printing command"
+msgstr "Príkaz tlače"
+
+#: ggv.schemas.in.h:22
+msgid "Save window geometry"
+msgstr "Uložiť umiestnenie okna"
+
+#: ggv.schemas.in.h:23
+msgid "Show menubar"
+msgstr "Zobraziť menu"
+
+#: ggv.schemas.in.h:24
+msgid "Show previous visible area when scrolling"
+msgstr "Ohraničiť poslednú zobrazenú časť pri posune"
+
+#: ggv.schemas.in.h:25
+msgid "Show side panel"
+msgstr "Zobraziť bočný panel"
+
+#: ggv.schemas.in.h:26
+msgid "Show statusbar"
+msgstr "Zobraziť stavový riadok"
+
+#: ggv.schemas.in.h:27
+msgid "Show toolbar"
+msgstr "Zobraziť panel nástrojov"
+
+#: ggv.schemas.in.h:28
+msgid "The command line used to convert PDF files to PostScript."
+msgstr "Príkaz pre prevod súborov PDF na PostScript."
+
+#: ggv.schemas.in.h:29
+msgid "The command line used to create PostScript DSC files from PDF files."
+msgstr "Príkaz pre prevod vytvorenie súborov PostScript DSC zo súborov PDF."
+
+#: ggv.schemas.in.h:30
+msgid "The command used to unpack files compressed with bzip2."
+msgstr "Príkaz pre rozbalenie súborov komprimovaných pomocou bzip2."
+
+#: ggv.schemas.in.h:31
+msgid "The command used to unpack files compressed with gzip."
+msgstr "Príkaz pre rozbalenie súborov komprimovaných pomocou gzip."
+
+#: ggv.schemas.in.h:32
+msgid ""
+"The default page size to use when no page size is specified by the document "
+"or when the user wishes to override the size specified in the document."
+msgstr ""
+"Štandardná veľkosť papiera používaná ak dokument nedefinuje veľkosť papiera "
+"alebo ak sa má táto veľkosť v dokumente ignorovať."
+
+#: ggv.schemas.in.h:33
+msgid ""
+"The default zoom factor for the document. The value should belong to the "
+"interval [0.05, 30.0]."
+msgstr ""
+"Štandardné zväčšenie dokumentu pre zobrazenie. Hodnota má byť medzi [0.05, "
+"30.0]."
+
+#: ggv.schemas.in.h:34
+msgid "The height of the viewer's window."
+msgstr "Výška okna prehliadača."
+
+#: ggv.schemas.in.h:35
+msgid ""
+"The orientation to use when the document defines no orientation or when the "
+"user wishes to override the document specified orientation."
+msgstr ""
+"Orientácia používaná ak dokument nedefinuje orientáciu alebo ak sa má "
+"orientácia v dokumente ignorovať."
+
+#: ggv.schemas.in.h:36
+msgid "The shell command used to print files."
+msgstr "Príkaz pre tlač súborov."
+
+#: ggv.schemas.in.h:37
+msgid "The width of the viewer's window."
+msgstr "Šírka okna prehliadača."
+
+#: ggv.schemas.in.h:38
+msgid "Toolbar style"
+msgstr "Štýl panelu nástrojov"
+
+#: ggv.schemas.in.h:39
+msgid "Unbzip2 command"
+msgstr "Príkaz pre unbzip2"
+
+#: ggv.schemas.in.h:40
+msgid "Ungzip command"
+msgstr "Príkaz pre ungzip"
+
+#: ggv.schemas.in.h:41
+msgid "Units for the coordinate display."
+msgstr "Jednotky pre zobrazenie."
+
+#: ggv.schemas.in.h:42
+msgid "Viewer window height"
+msgstr "Výška okna"
+
+#: ggv.schemas.in.h:43
+msgid "Viewer window width"
+msgstr "Šírka okna"
+
+#: ggv.schemas.in.h:44
+msgid "Watch document for changes"
+msgstr "Obnovovať zobrazenie pri zmene súboru"
+
+#: ggv.schemas.in.h:45
+msgid ""
+"Whether GGV should automatically flip pages when you scroll to the edge."
+msgstr "Či má GGV automaticky prevracať stránky pre posune za okraj."
+
+#: ggv.schemas.in.h:46
+msgid ""
+"Whether the PostScript display widget should poll the viewed file for "
+"changes and reload it if it changes."
+msgstr ""
+"Či má prehliadač kontrolovať, či sa súbor na disku nezmenil a ak áno, znovu "
+"ho načítal."
+
+#: ggv.schemas.in.h:47
+msgid ""
+"Whether the PostScript display widget should use its default page size "
+"instead of the one specified in the document."
+msgstr ""
+"Či má prehliadač používať štandardná veľkosť papiera namiesto veľkosti "
+"definovanej v dokumente."
+
+#: ggv.schemas.in.h:48
+msgid ""
+"Whether the PostScript display widget will respect the End Of File comment. "
+"If true, the widget will only parse the document until EOF comment."
+msgstr ""
+"Či má prehliadač rešpektovať komentár Koniec súboru. Ak áno, dokument sa "
+"bude spracovávať až do komentára Koniec súboru."
+
+#: ggv.schemas.in.h:49
+msgid ""
+"Whether the control should jump to next page when using keyboard to scroll."
+msgstr ""
+"Či sa má automaticky prejsť na nasledujúcu stránku pomocou klávesnice alebo "
+"posuvníka."
+
+#: ggv.schemas.in.h:50
+msgid "Whether the document should be rendered in an antialiased mode."
+msgstr "Či sa má dokument zobrazovať vyhladzovaný."
+
+#: ggv.schemas.in.h:51
+msgid "Whether the menubar should be visible by default."
+msgstr "Či má byť štandardne zobrazené menu."
+
+#: ggv.schemas.in.h:52
+msgid "Whether the side panel should appear on the right of the display area."
+msgstr "Či sa má bočný panel zobrazovať v pravej časti okna."
+
+#: ggv.schemas.in.h:53
+msgid "Whether the side panel should be visible by default."
+msgstr "Či má byť štandardne zobrazený bočný panel."
+
+#: ggv.schemas.in.h:54
+msgid "Whether the statusbar should be visible by default."
+msgstr "Či má byť štandardne zobrazený stavový riadok."
+
+#: ggv.schemas.in.h:55
+msgid ""
+"Whether the toolbar buttons show icons, text, both or use the GNOME-wide "
+"default."
+msgstr ""
+"Či má panel nástrojov obsahovať ikony, text, text aj ikony alebo použiť "
+"štandardné nastavenie systému."
+
+#: ggv.schemas.in.h:56
+msgid "Whether the toolbar should be visible by default."
+msgstr "Či sa má štandardne zobrazovať panel nástrojov."
+
+#: ggv.schemas.in.h:57
+msgid ""
+"Whether the user wants to see a rectangle outlining the previously visible "
+"area when scrolling."
+msgstr "Či má byť pri posune zobrazený pôvodne viditeľná oblasť."
+
+#: ggv.schemas.in.h:58
+msgid "Whether the viewer should save and restore the window geometry."
+msgstr "Či má prehliadač uložiť a obnoviť veľkosť okna."
+
+#: src/ggv-prefs-ui.c:523
+msgid "_Use GNOME defaults"
+msgstr "Použiť š_tandardné nastavenie GNOME"
+
+#: src/ggv-prefs-ui.c:524
+msgid "Show _both icons and text"
+msgstr "Zobraziť ikony _aj text"
+
+#: src/ggv-prefs-ui.c:525
+msgid "Show only _icons"
+msgstr "Zobraziť iba _ikony"
+
+#: src/ggv-prefs-ui.c:526
+msgid "Show only t_ext"
+msgstr "Zobraziť iba _text"
+
+#: src/ggv-prefs-ui.c:559
+msgid "GGV Preferences"
+msgstr "Nastavenie GGV"
+
+#. zoom choice menu
+#: src/ggv-prefs-ui.c:565
+msgid "Default _Zoom:"
+msgstr "Štandardné _zväčšenie:"
+
+#. auto-fit choice menu
+#: src/ggv-prefs-ui.c:593
+msgid "A_uto-fit mode:"
+msgstr "_Automatické prispôsobenie:"
+
+#. units choice menu
+#: src/ggv-prefs-ui.c:618
+msgid "Coordinate _units:"
+msgstr "Jednotky _súradníc:"
+
+#. size choice menu
+#: src/ggv-prefs-ui.c:642
+msgid "_Fallback page size:"
+msgstr "_Náhradná veľkosť stránky:"
+
+#: src/ggv-prefs-ui.c:665
+msgid "Override _document size"
+msgstr "Ignorovať veľkosť v _dokumente"
+
+#. orientation choice menu
+#: src/ggv-prefs-ui.c:674
+msgid "Fallback _media orientation:"
+msgstr "Náhradná orientácia _papiera:"
+
+#: src/ggv-prefs-ui.c:698
+msgid "O_verride document orientation"
+msgstr "Ignorovať orientáciu _dokumentu"
+
+#. antialiasing
+#: src/ggv-prefs-ui.c:707
+msgid "A_ntialiasing"
+msgstr "Vy_hladenie"
+
+#: src/ggv-prefs-ui.c:718
+msgid "_Respect EOF comments"
+msgstr "_Rešpektovať EOF komentáre"
+
+#. watch file
+#: src/ggv-prefs-ui.c:727
+msgid "_Watch file"
+msgstr "_Sledovať súbor"
+
+#: src/ggv-prefs-ui.c:736
+msgid "Document"
+msgstr "Dokument"
+
+#. show side panel
+#: src/ggv-prefs-ui.c:745
+msgid "_Show side panel"
+msgstr "Zobraziť _bočný panel"
+
+#: src/ggv-prefs-ui.c:756
+msgid "_Put side panel on the right-hand side"
+msgstr "Umiestniť bočný panel v_pravo"
+
+#. show menubar
+#: src/ggv-prefs-ui.c:765
+msgid "Show _menubar"
+msgstr "Zobraziť _menu"
+
+#. show toolbar
+#: src/ggv-prefs-ui.c:774
+msgid "Show _toolbar"
+msgstr "Zobraziť _panel nástrojov"
+
+#. show statusbar
+#: src/ggv-prefs-ui.c:784
+msgid "Show statusba_r"
+msgstr "Zobraziť _stavový riadok"
+
+#. save geometry
+#: src/ggv-prefs-ui.c:794
+msgid "Save _geometry"
+msgstr "Uložiť u_miestnenie okna"
+
+#: src/ggv-prefs-ui.c:803
+msgid "Layout"
+msgstr "Vzhľad"
+
+#: src/ggv-prefs-ui.c:814
+msgid "_Jump to beginning of page"
+msgstr "_Prejsť na začiatok stránky"
+
+#: src/ggv-prefs-ui.c:823
+msgid "Automatically _flip pages"
+msgstr "Automaticky _prevrátiť stránky"
+
+#: src/ggv-prefs-ui.c:834
+msgid "Outline _last visible part when scrolling"
+msgstr "Ohraničiť _poslednú zobrazenú časť pri posune"
+
+#: src/ggv-prefs-ui.c:845
+msgid "Amount of _visible area to scroll"
+msgstr "Veľkosť _viditeľnej časti pri posune"
+
+#: src/ggv-prefs-ui.c:858
+msgid "Navigation"
+msgstr "Navigácia"
+
+#. interpreter
+#: src/ggv-prefs-ui.c:867
+msgid "_Interpreter:"
+msgstr "_Interpreter:"
+
+#. antialiasing
+#: src/ggv-prefs-ui.c:887
+msgid "A_ntialiasing:"
+msgstr "_Vyhladenie:"
+
+#. PDF->DSC command
+#: src/ggv-prefs-ui.c:907
+msgid "Convert _PDF to DSC file:"
+msgstr "Prevod _PDF na DCS:"
+
+#. scan PDF command
+#: src/ggv-prefs-ui.c:931
+msgid "Convert _PDF to PS:"
+msgstr "Previesť _PDF na PS:"
+
+#. unzip command: gzip
+#: src/ggv-prefs-ui.c:955
+msgid "_Gzip:"
+msgstr "_Gzip:"
+
+#. unzip command: bzip2
+#: src/ggv-prefs-ui.c:975
+msgid "_Bzip2:"
+msgstr "_Bzip2:"
+
+#: src/ggv-prefs-ui.c:994
+msgid "Ghostscript"
+msgstr "Ghostscript"
+
+#. print command
+#: src/ggv-prefs-ui.c:1003
+msgid "_Print command:"
+msgstr "Príkaz _tlače:"
+
+#: src/ggv-prefs-ui.c:1021
+msgid "Printing"
+msgstr "Tlač"
+
+#: src/ggv-ui.xml.h:1
+msgid "About this application"
+msgstr "O tejto aplikácii"
+
+#: src/ggv-ui.xml.h:2
+msgid "Cancel"
+msgstr "Zrušiť"
+
+#: src/ggv-ui.xml.h:3
+msgid "Close this window"
+msgstr "Zavrie toto okno"
+
+#: src/ggv-ui.xml.h:4
+msgid "Help for this application"
+msgstr "Pomocník pre túto aplikáciu"
+
+#: src/ggv-ui.xml.h:5
+msgid "Open"
+msgstr "Otvoriť"
+
+#: src/ggv-ui.xml.h:6
+msgid "Open a new PostScript document"
+msgstr "Otvorí nový dokument PostScript"
+
+#: src/ggv-ui.xml.h:7
+msgid "Open in new window"
+msgstr "Otvoriť v novom okne"
+
+#: src/ggv-ui.xml.h:8
+msgid "Open in this window"
+msgstr "Otvoriť v tomto okne"
+
+#: src/ggv-ui.xml.h:9
+msgid "Reload"
+msgstr "Obnoviť"
+
+#: src/ggv-ui.xml.h:10
+msgid "Reload current document"
+msgstr "Znovu načíta aktuálny dokument"
+
+#: src/ggv-ui.xml.h:11
+msgid "Show Side_bar"
+msgstr "Zobraziť _bočný panel"
+
+#: src/ggv-ui.xml.h:12
+msgid "Show _Menus"
+msgstr "Zobraziť _menu"
+
+#: src/ggv-ui.xml.h:13
+msgid "Show _Statusbar"
+msgstr "Zobraziť _stavový riadok"
+
+#: src/ggv-ui.xml.h:14
+msgid "Show _Toolbar"
+msgstr "Zobraziť panel _nástrojov"
+
+#: src/ggv-ui.xml.h:15
+msgid "Show/hide the menus"
+msgstr "Zobraziť/skryť _menu"
+
+#: src/ggv-ui.xml.h:16
+msgid "Show/hide the sidebar"
+msgstr "Zobraziť/skryť bočný panel"
+
+#: src/ggv-ui.xml.h:17
+msgid "Show/hide the statusbar"
+msgstr "Zobraziť/skryť stavový riadok"
+
+#: src/ggv-ui.xml.h:18
+msgid "Show/hide the toolbar"
+msgstr "Zobraziť/skryť panely nástrojov"
+
+#: src/ggv-ui.xml.h:19
+msgid "Toggle fullscreen mode"
+msgstr "Prepnúť celú obrazovku"
+
+#: src/ggv-ui.xml.h:20
+msgid "_About"
+msgstr "_O programe"
+
+#: src/ggv-ui.xml.h:21
+msgid "_Close"
+msgstr "_Zavrieť"
+
+#: src/ggv-ui.xml.h:22
+msgid "_Contents"
+msgstr "O_bsah"
+
+#: src/ggv-ui.xml.h:25
+msgid "_Full Screen"
+msgstr "_Celá obrazovka"
+
+#: src/ggv-ui.xml.h:26
+msgid "_Help"
+msgstr "_Pomocník"
+
+#: src/ggv-ui.xml.h:27
+msgid "_Layout"
+msgstr "_Rozloženie"
+
+#: src/ggv-ui.xml.h:28
+msgid "_Open"
+msgstr "_Otvoriť"
+
+#: src/ggv-ui.xml.h:29
+msgid "_Reload"
+msgstr "_Obnoviť"
+
+#: src/ggv-window.c:266 src/ggv-window.c:375 src/ggv-window.c:606
+#: src/ggv-window.c:646 src/ggv-window.c:954
+#, c-format
+msgid ""
+"Unable to load file:\n"
+"%s"
+msgstr ""
+"Nepodarilo sa načítať súbor:\n"
+"%s"
+
+#: src/ggv-window.c:302 src/ggv-window.c:1036
+msgid "GGV: no document loaded"
+msgstr "GGV: Nenačítaný žiadny dokument"
+
+#: src/ggv-window.c:318
+msgid "Select a PostScript document"
+msgstr "Vyberte postskriptový dokument"
+
+#: src/ggv-window.c:410
+#, c-format
+msgid ""
+"Unable to reload file:\n"
+"%s"
+msgstr ""
+"Nepodarilo sa opätovne načítať súbor:\n"
+"%s"
+
+#: src/ggv-window.c:521
+msgid "Jaka Mocnik (current maintainer)"
+msgstr "Jaka Mocnik (aktuálny správca)"
+
+#: src/ggv-window.c:531
+msgid "And many more..."
+msgstr "A veľa ďalších..."
+
+#: src/ggv-window.c:538
+msgid "translator-credits"
+msgstr ""
+"Stanislav Višňovský <visnovsky@nenya.ms.mff.cuni.cz>\n"
+"Marcel Telka <marcel@telka.sk>"
+
+#: src/ggv-window.c:552
+msgid "Gnome Ghostview"
+msgstr "Gnome Ghostview"
+
+#: src/ggv-window.c:555
+msgid "The GNOME PostScript document previewer"
+msgstr "GNOME prehliadač dokumentov PostScript"
+
+#: src/ggv-window.c:979
+msgid "Open recent files"
+msgstr "Otvoriť nedávne súbory"
+
+#: src/ggv-window.c:1079
+msgid "Open a file."
+msgstr "Otvoriť súbor."
+
+#: src/ggv-window.c:1231
+msgid " - GGV"
+msgstr " - GGV"
+
+#: src/ggv-window.c:1322
+#, c-format
+msgid ""
+"Unable to reload file after it changed:\n"
+"%s"
+msgstr ""
+"Nepodarilo sa opätovne načítať súbor po jeho zmene:\n"
+"%s"
+
+#: src/ggvutils.c:71
+msgid "Portrait"
+msgstr "Na výšku"
+
+#: src/ggvutils.c:72
+msgid "Landscape"
+msgstr "Na šírku"
+
+#: src/ggvutils.c:73
+msgid "Upside Down"
+msgstr "Hore nohami"
+
+#: src/ggvutils.c:74
+msgid "Seascape"
+msgstr "Na šírku"
+
+#: src/ggvutils.c:82
+msgid "inch"
+msgstr "palec"
+
+#: src/ggvutils.c:83
+msgid "mm"
+msgstr "mm"
+
+#: src/ggvutils.c:84
+msgid "cm"
+msgstr "cm"
+
+#: src/ggvutils.c:85
+msgid "point"
+msgstr "bod"
+
+#: src/ggvutils.c:107
+msgid "None"
+msgstr "Žiadne"
+
+#: src/ggvutils.c:107
+msgid "Fit to page width"
+msgstr "Podľa šírky stránky"
+
+#: src/ggvutils.c:107
+msgid "Fit to page size"
+msgstr "Podľa veľkosti stránky"
+
+#: src/ggvutils.c:317
+#, c-format
+msgid "Unable to load ggv stock icon '%s'\n"
+msgstr "Nepodarilo sa načítať ikonu ggv:'%s'\n"
+
+#: src/gtkgs.c:379
+msgid "No document loaded."
+msgstr "Nenačítaný žiadny dokument."
+
+#: src/gtkgs.c:492
+msgid "File is not a valid PostScript document."
+msgstr "Súbor nie je platný dokument PostScript."
+
+#: src/gtkgs.c:1019
+msgid "Broken pipe."
+msgstr "Prerušená rúra."
+
+#: src/gtkgs.c:1208
+msgid "Interpreter failed."
+msgstr "Interpreter zlyhal."
+
+#. report error
+#: src/gtkgs.c:1312
+#, c-format
+msgid "Error while decompressing file %s:\n"
+msgstr "Chyba pri rozbaľovaní súboru %s:\n"
+
+#: src/gtkgs.c:1418
+#, c-format
+msgid "Error while converting pdf file %s:\n"
+msgstr "Chyba pri prevode PDF súboru %s:\n"
+
+#: src/gtkgs.c:1744
+#, c-format
+msgid "Cannot open file %s.\n"
+msgstr "Nemôžem otvoriť súbor %s.\n"
+
+#: src/gtkgs.c:1746
+msgid "File is not readable."
+msgstr "Súbor nie je možné prečítať."
+
+#: src/gtkgs.c:1765
+#, c-format
+msgid "Error while scanning file %s\n"
+msgstr "Chyba pri spracovávaní PDF súboru %s\n"
+
+#: src/gtkgs.c:1768
+msgid "The file is not a PostScript document."
+msgstr "Súbor nie je dokument PostScript."
+
+#: src/gtkgs.c:1800
+msgid "Document loaded."
+msgstr "Dokument načítaný."
+
+#: src/main.c:75
+#, c-format
+msgid "Invalid geometry string \"%s\"\n"
+msgstr "Neplatný reťazec geometrie \"%s\"\n"
+
+#: src/main.c:199
+msgid "Specify the number of empty windows to open."
+msgstr "Nastavuje počet otvorených prázdnych okien."
+
+#: src/main.c:200
+msgid "Number of empty windows"
+msgstr "Počet prázdnych okien"
+
+#: src/main.c:202
+msgid "X geometry specification (see \"X\" man page)."
+msgstr "Špecifikácie geometrie pre X (viď. manuálová stránka \"X\")."
+
+#: src/main.c:203
+msgid "GEOMETRY"
+msgstr "GEOMETRY"
+
+#: src/main.c:242
+#, c-format
+msgid "Failed to initialize GConf subsystem: %s"
+msgstr "Nepodarilo sa inicializovať podsystém GConf: %s"
+
+#: src/main.c:248
+msgid "Failed to initialize Bonobo!\n"
+msgstr "Nepodarilo sa inicializovať Bonobo!\n"

@@ -1,0 +1,69 @@
+// -*- C++ -*-
+/* $Id: appbar.hg,v 1.11 2002/09/15 12:12:37 murrayc Exp $ */
+
+/* appbar.h
+ * 
+ * Copyright (C) 1998 EMC Capital Management Inc.
+ * Developed by Havoc Pennington <hp@pobox.com>
+ *
+ * Copyright (C) 1999 The Gtk-- Development Team
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Library General Public
+ * License as published by the Free Software Foundation; either
+ * version 2 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Library General Public License for more details.
+ *
+ * You should have received a copy of the GNU Library General Public
+ * License along with this library; if not, write to the Free
+ * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ */
+
+#include <libgnomeui/gnome-appbar.h>
+#include <gtkmm/box.h>
+#include <gtkmm/progressbar.h>
+_DEFS(libgnomeuimm,libgnomeui)
+_PINCLUDE(gtkmm/private/box_p.h)
+
+namespace Gnome
+{
+
+namespace UI
+{
+
+_CC_INCLUDE(libgnomeui/gnometypebuiltins.h)
+_WRAP_ENUM(PreferencesType, GnomePreferencesType)
+
+class AppBar : public Gtk::HBox
+{
+   _CLASS_GTKOBJECT(AppBar, GnomeAppBar, GNOME_APPBAR, Gtk::HBox, GtkHBox)
+public:
+
+  _WRAP_CTOR(AppBar(bool has_progress = false, bool has_status = true, PreferencesType interactivity = PREFERENCES_NEVER), gnome_appbar_new)
+
+  _WRAP_METHOD(Gtk::ProgressBar* get_progress(), gnome_appbar_get_progress)
+
+  _WRAP_METHOD(Gtk::Widget* get_status(), gnome_appbar_get_status)
+  _WRAP_METHOD(const Gtk::Widget* get_status() const, gnome_appbar_get_status)
+
+  _WRAP_METHOD(void set_default(const Glib::ustring& default_status), gnome_appbar_set_default)
+  _WRAP_METHOD(void set_status(const Glib::ustring& status), gnome_appbar_set_status)
+  _WRAP_METHOD(void push(const Glib::ustring& status), gnome_appbar_push)
+  _WRAP_METHOD(void pop(), gnome_appbar_pop)
+  _WRAP_METHOD(void clear_stack(), gnome_appbar_clear_stack)
+  _WRAP_METHOD(void set_progress_percentage(gfloat percentage), gnome_appbar_set_progress_percentage)
+  _WRAP_METHOD(void refresh(), gnome_appbar_refresh)
+  _WRAP_METHOD(void prompt(const Glib::ustring& message, bool modal = true), gnome_appbar_set_prompt)
+  _WRAP_METHOD(void clear_prompt(), gnome_appbar_clear_prompt)
+  _WRAP_METHOD(Glib::ustring get_response() const, gnome_appbar_get_response)
+
+  _WRAP_SIGNAL(void clear_prompt(), "clear_prompt")
+  _WRAP_SIGNAL(void user_response(), "user_response")
+};
+
+} /* namespace UI */
+} /* namespace Gnome */

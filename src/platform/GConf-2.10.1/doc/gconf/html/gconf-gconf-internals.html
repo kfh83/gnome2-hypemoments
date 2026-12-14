@@ -1,0 +1,616 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>gconf-internals</title><meta name="generator" content="DocBook XSL Stylesheets V1.68.1"><link rel="start" href="index.html" title="GConf Reference Manual"><link rel="up" href="ch01.html" title="Using the GConf library"><link rel="prev" href="gconf-gconf-error.html" title="GError"><link rel="next" href="gconf-gconf-listeners.html" title="gconf-listeners"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="ch01.html" title="Using the GConf library"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="gconf-gconf-error.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">GConf Reference Manual</th><td><a accesskey="n" href="gconf-gconf-listeners.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="gconf-gconf-internals"></a><div class="titlepage"></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">gconf-internals</span></h2><p>gconf-internals &#8212; </p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+
+
+<a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a>*      <a href="gconf-gconf-internals.html#gconf-key-directory">gconf_key_directory</a>             (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *key);
+const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a>* <a href="gconf-gconf-internals.html#gconf-key-key">gconf_key_key</a>                  (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *key);
+<a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="gconf-gconf-internals.html#gconf-file-test">gconf_file_test</a>                 (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *filename,
+                                             int test);
+<a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="gconf-gconf-internals.html#gconf-file-exists">gconf_file_exists</a>               (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *filename);
+<a href="gconf-gconf-value.html#GConfValue">GConfValue</a>* <a href="gconf-gconf-internals.html#gconf-value-from-corba-value">gconf_value_from_corba_value</a>    (const ConfigValue *value);
+<a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a>* <a href="gconf-gconf-internals.html#gconf-schema-from-corba-schema">gconf_schema_from_corba_schema</a> (const ConfigSchema *cs);
+const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a>* <a href="gconf-gconf-internals.html#gconf-value-type-to-string">gconf_value_type_to_string</a>     (<a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> type);
+<a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> <a href="gconf-gconf-internals.html#gconf-value-type-from-string">gconf_value_type_from_string</a> (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *str);
+<a
+href="../glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a>*     <a href="gconf-gconf-internals.html#gconf-load-source-path">gconf_load_source_path</a>          (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *filename,
+                                             <a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **err);
+void        <a href="gconf-gconf-internals.html#gconf-shutdown-daemon">gconf_shutdown_daemon</a>           (<a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **err);
+<a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="gconf-gconf-internals.html#gconf-ping-daemon">gconf_ping_daemon</a>               (void);
+<a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="gconf-gconf-internals.html#gconf-spawn-daemon">gconf_spawn_daemon</a>              (<a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **err);
+<a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a>*      <a href="gconf-gconf-internals.html#gconf-concat-dir-and-key">gconf_concat_dir_and_key</a>        (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *dir,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *key);
+<a
+href="../glib/glib-Basic-Types.html#gulong"
+>gulong</a>      <a href="gconf-gconf-internals.html#gconf-string-to-gulong">gconf_string_to_gulong</a>          (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *str);
+const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a>* <a href="gconf-gconf-internals.html#gconf-current-locale">gconf_current_locale</a>           (void);
+enum        <a href="gconf-gconf-internals.html#GConfLogPriority">GConfLogPriority</a>;
+void        <a href="gconf-gconf-internals.html#gconf-log">gconf_log</a>                       (<a href="gconf-gconf-internals.html#GConfLogPriority">GConfLogPriority</a> pri,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *format,
+                                             ...);
+<a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="gconf-gconf-internals.html#gconf-key-check">gconf_key_check</a>                 (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *key,
+                                             <a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **err);
+<a href="gconf-gconf-value.html#GConfValue">GConfValue</a>* <a href="gconf-gconf-internals.html#gconf-value-new-from-string">gconf_value_new_from_string</a>     (<a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> type,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *str,
+                                             <a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **err);
+<a href="gconf-gconf-value.html#GConfValue">GConfValue</a>* <a href="gconf-gconf-internals.html#gconf-value-new-list-from-string">gconf_value_new_list_from_string</a>
+                                            (<a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> list_type,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *str,
+                                             <a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **err);
+<a href="gconf-gconf-value.html#GConfValue">GConfValue</a>* <a href="gconf-gconf-internals.html#gconf-value-new-pair-from-string">gconf_value_new_pair_from_string</a>
+                                            (<a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> car_type,
+                                             <a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> cdr_type,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *str,
+                                             <a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **err);
+<a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a>*      <a href="gconf-gconf-internals.html#gconf-quote-string">gconf_quote_string</a>              (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *str);
+<a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a>*      <a href="gconf-gconf-internals.html#gconf-unquote-string">gconf_unquote_string</a>            (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *str,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> **end,
+                                             <a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **err);
+void        <a href="gconf-gconf-internals.html#gconf-unquote-string-inplace">gconf_unquote_string_inplace</a>    (<a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *str,
+                                             <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> **end,
+                                             <a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **err);
+<a href="gconf-gconf-value.html#GConfValue">GConfValue</a>* <a href="gconf-gconf-internals.html#gconf-value-decode">gconf_value_decode</a>              (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *encoded);
+<a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a>*      <a href="gconf-gconf-internals.html#gconf-value-encode">gconf_value_encode</a>              (<a href="gconf-gconf-value.html#GConfValue">GConfValue</a> *val);
+<a href="gconf-gconf-value.html#GConfValue">GConfValue</a>* <a href="gconf-gconf-internals.html#gconf-value-list-from-primitive-list">gconf_value_list_from_primitive_list</a>
+                                            (<a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> list_type,
+                                             <a
+href="../glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *list,
+                                             <a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **err);
+<a href="gconf-gconf-value.html#GConfValue">GConfValue</a>* <a href="gconf-gconf-internals.html#gconf-value-pair-from-primitive-pair">gconf_value_pair_from_primitive_pair</a>
+                                            (<a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> car_type,
+                                             <a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> cdr_type,
+                                             <a
+href="../glib/glib-Basic-Types.html#gconstpointer"
+>gconstpointer</a> address_of_car,
+                                             <a
+href="../glib/glib-Basic-Types.html#gconstpointer"
+>gconstpointer</a> address_of_cdr,
+                                             <a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **err);
+<a
+href="../glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a>*     <a href="gconf-gconf-internals.html#gconf-value-list-to-primitive-list-destructive">gconf_value_list_to_primitive_list_destructive</a>
+                                            (<a href="gconf-gconf-value.html#GConfValue">GConfValue</a> *val,
+                                             <a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> list_type,
+                                             <a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **err);
+<a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="gconf-gconf-internals.html#gconf-value-pair-to-primitive-pair-destructive">gconf_value_pair_to_primitive_pair_destructive</a>
+                                            (<a href="gconf-gconf-value.html#GConfValue">GConfValue</a> *val,
+                                             <a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> car_type,
+                                             <a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> cdr_type,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> car_retloc,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> cdr_retloc,
+                                             <a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **err);
+void        <a href="gconf-gconf-internals.html#gconf-set-daemon-mode">gconf_set_daemon_mode</a>           (<a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> setting);
+<a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="gconf-gconf-internals.html#gconf-handle-oaf-exception">gconf_handle_oaf_exception</a>      (CORBA_Environment *ev,
+                                             <a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **err);
+<a href="gconf-gconf-value.html#GConfValue">GConfValue</a>* <a href="gconf-gconf-internals.html#gconf-engine-get-full">gconf_engine_get_full</a>           (<a href="gconf-gconf-engine.html#GConfEngine">GConfEngine</a> *conf,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *key,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *locale,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> use_schema_default,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> *is_default_p,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> *is_writable_p,
+                                             <a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **err);
+</pre></div><div class="refsect1" lang="en"><a name="id2596338"></a><h2>Description</h2><p>
+
+</p></div><div class="refsect1" lang="en"><a name="id2592950"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2592956"></a><h3><a name="gconf-key-directory"></a>gconf_key_directory ()</h3><a class="indexterm" name="id2592966"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a>*      gconf_key_directory             (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *key);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>key</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2593022"></a><h3><a name="gconf-key-key"></a>gconf_key_key ()</h3><a class="indexterm" name="id2593032"></a><pre class="programlisting">const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a>* gconf_key_key                  (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *key);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>key</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2593090"></a><h3><a name="gconf-file-test"></a>gconf_file_test ()</h3><a class="indexterm" name="id2593100"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gconf_file_test                 (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *filename,
+                                             int test);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>filename</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>test</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2593178"></a><h3><a name="gconf-file-exists"></a>gconf_file_exists ()</h3><a class="indexterm" name="id2593188"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gconf_file_exists               (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *filename);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>filename</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2593244"></a><h3><a name="gconf-value-from-corba-value"></a>gconf_value_from_corba_value ()</h3><a class="indexterm" name="id2593255"></a><pre class="programlisting"><a href="gconf-gconf-value.html#GConfValue">GConfValue</a>* gconf_value_from_corba_value    (const ConfigValue *value);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>value</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2593312"></a><h3><a name="gconf-schema-from-corba-schema"></a>gconf_schema_from_corba_schema ()</h3><a class="indexterm" name="id2593323"></a><pre class="programlisting"><a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a>* gconf_schema_from_corba_schema (const ConfigSchema *cs);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>cs</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2593380"></a><h3><a name="gconf-value-type-to-string"></a>gconf_value_type_to_string ()</h3><a class="indexterm" name="id2593390"></a><pre class="programlisting">const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a>* gconf_value_type_to_string     (<a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> type);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>type</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2593447"></a><h3><a name="gconf-value-type-from-string"></a>gconf_value_type_from_string ()</h3><a class="indexterm" name="id2593458"></a><pre class="programlisting"><a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> gconf_value_type_from_string (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *str);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>str</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2593515"></a><h3><a name="gconf-load-source-path"></a>gconf_load_source_path ()</h3><a class="indexterm" name="id2593524"></a><pre class="programlisting"><a
+href="../glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a>*     gconf_load_source_path          (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *filename,
+                                             <a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **err);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>filename</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>err</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2593602"></a><h3><a name="gconf-shutdown-daemon"></a>gconf_shutdown_daemon ()</h3><a class="indexterm" name="id2593610"></a><pre class="programlisting">void        gconf_shutdown_daemon           (<a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **err);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>err</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2593656"></a><h3><a name="gconf-ping-daemon"></a>gconf_ping_daemon ()</h3><a class="indexterm" name="id2593666"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gconf_ping_daemon               (void);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2593702"></a><h3><a name="gconf-spawn-daemon"></a>gconf_spawn_daemon ()</h3><a class="indexterm" name="id2593712"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gconf_spawn_daemon              (<a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **err);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>err</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2593768"></a><h3><a name="gconf-concat-dir-and-key"></a>gconf_concat_dir_and_key ()</h3><a class="indexterm" name="id2593777"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a>*      gconf_concat_dir_and_key        (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *dir,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *key);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>dir</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>key</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2593854"></a><h3><a name="gconf-string-to-gulong"></a>gconf_string_to_gulong ()</h3><a class="indexterm" name="id2593863"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gulong"
+>gulong</a>      gconf_string_to_gulong          (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *str);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>str</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2593920"></a><h3><a name="gconf-current-locale"></a>gconf_current_locale ()</h3><a class="indexterm" name="id2593929"></a><pre class="programlisting">const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a>* gconf_current_locale           (void);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2593966"></a><h3><a name="GConfLogPriority"></a>enum GConfLogPriority</h3><a class="indexterm" name="id2593976"></a><pre class="programlisting">typedef enum {
+  GCL_EMERG,
+  GCL_ALERT,
+  GCL_CRIT,
+  GCL_ERR,
+  GCL_WARNING,
+  GCL_NOTICE,
+  GCL_INFO,
+  GCL_DEBUG
+} GConfLogPriority;
+</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2593993"></a><h3><a name="gconf-log"></a>gconf_log ()</h3><a class="indexterm" name="id2594003"></a><pre class="programlisting">void        gconf_log                       (<a href="gconf-gconf-internals.html#GConfLogPriority">GConfLogPriority</a> pri,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *format,
+                                             ...);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>pri</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>format</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>...</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2594086"></a><h3><a name="gconf-key-check"></a>gconf_key_check ()</h3><a class="indexterm" name="id2594096"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gconf_key_check                 (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *key,
+                                             <a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **err);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>key</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>err</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2594173"></a><h3><a name="gconf-value-new-from-string"></a>gconf_value_new_from_string ()</h3><a class="indexterm" name="id2594183"></a><pre class="programlisting"><a href="gconf-gconf-value.html#GConfValue">GConfValue</a>* gconf_value_new_from_string     (<a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> type,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *str,
+                                             <a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **err);</pre><p>
+Tries to parse a string and create a primitive <a href="gconf-gconf-value.html#GConfValue"><span class="type">GConfValue</span></a> from
+it. Only works on primitive types.
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>type</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>str</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>err</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2594290"></a><h3><a name="gconf-value-new-list-from-string"></a>gconf_value_new_list_from_string ()</h3><a class="indexterm" name="id2594300"></a><pre class="programlisting"><a href="gconf-gconf-value.html#GConfValue">GConfValue</a>* gconf_value_new_list_from_string
+                                            (<a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> list_type,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *str,
+                                             <a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **err);</pre><p>
+This function does not work. Don't use it.
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>list_type</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>str</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>err</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2594401"></a><h3><a name="gconf-value-new-pair-from-string"></a>gconf_value_new_pair_from_string ()</h3><a class="indexterm" name="id2594412"></a><pre class="programlisting"><a href="gconf-gconf-value.html#GConfValue">GConfValue</a>* gconf_value_new_pair_from_string
+                                            (<a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> car_type,
+                                             <a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> cdr_type,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *str,
+                                             <a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **err);</pre><p>
+This function does not work. Don't use it.
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>car_type</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>cdr_type</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>str</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>err</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2594534"></a><h3><a name="gconf-quote-string"></a>gconf_quote_string ()</h3><a class="indexterm" name="id2594544"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a>*      gconf_quote_string              (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *str);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>str</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2594600"></a><h3><a name="gconf-unquote-string"></a>gconf_unquote_string ()</h3><a class="indexterm" name="id2594609"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a>*      gconf_unquote_string            (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *str,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> **end,
+                                             <a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **err);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>str</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>end</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>err</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2594708"></a><h3><a name="gconf-unquote-string-inplace"></a>gconf_unquote_string_inplace ()</h3><a class="indexterm" name="id2594719"></a><pre class="programlisting">void        gconf_unquote_string_inplace    (<a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *str,
+                                             <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> **end,
+                                             <a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **err);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>str</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>end</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>err</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2648686"></a><h3><a name="gconf-value-decode"></a>gconf_value_decode ()</h3><a class="indexterm" name="id2648694"></a><pre class="programlisting"><a href="gconf-gconf-value.html#GConfValue">GConfValue</a>* gconf_value_decode              (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *encoded);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>encoded</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2648744"></a><h3><a name="gconf-value-encode"></a>gconf_value_encode ()</h3><a class="indexterm" name="id2648754"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a>*      gconf_value_encode              (<a href="gconf-gconf-value.html#GConfValue">GConfValue</a> *val);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>val</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2648810"></a><h3><a name="gconf-value-list-from-primitive-list"></a>gconf_value_list_from_primitive_list ()</h3><a class="indexterm" name="id2648821"></a><pre class="programlisting"><a href="gconf-gconf-value.html#GConfValue">GConfValue</a>* gconf_value_list_from_primitive_list
+                                            (<a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> list_type,
+                                             <a
+href="../glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *list,
+                                             <a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **err);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>list_type</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>list</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>err</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2648921"></a><h3><a name="gconf-value-pair-from-primitive-pair"></a>gconf_value_pair_from_primitive_pair ()</h3><a class="indexterm" name="id2648933"></a><pre class="programlisting"><a href="gconf-gconf-value.html#GConfValue">GConfValue</a>* gconf_value_pair_from_primitive_pair
+                                            (<a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> car_type,
+                                             <a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> cdr_type,
+                                             <a
+href="../glib/glib-Basic-Types.html#gconstpointer"
+>gconstpointer</a> address_of_car,
+                                             <a
+href="../glib/glib-Basic-Types.html#gconstpointer"
+>gconstpointer</a> address_of_cdr,
+                                             <a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **err);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>car_type</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>cdr_type</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>address_of_car</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>address_of_cdr</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>err</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2649076"></a><h3><a name="gconf-value-list-to-primitive-list-destructive"></a>gconf_value_list_to_primitive_list_destructive ()</h3><a class="indexterm" name="id2649088"></a><pre class="programlisting"><a
+href="../glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a>*     gconf_value_list_to_primitive_list_destructive
+                                            (<a href="gconf-gconf-value.html#GConfValue">GConfValue</a> *val,
+                                             <a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> list_type,
+                                             <a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **err);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>val</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>list_type</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>err</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2649188"></a><h3><a name="gconf-value-pair-to-primitive-pair-destructive"></a>gconf_value_pair_to_primitive_pair_destructive ()</h3><a class="indexterm" name="id2649200"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gconf_value_pair_to_primitive_pair_destructive
+                                            (<a href="gconf-gconf-value.html#GConfValue">GConfValue</a> *val,
+                                             <a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> car_type,
+                                             <a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> cdr_type,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> car_retloc,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> cdr_retloc,
+                                             <a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **err);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>val</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>car_type</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>cdr_type</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>car_retloc</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>cdr_retloc</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>err</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2649364"></a><h3><a name="gconf-set-daemon-mode"></a>gconf_set_daemon_mode ()</h3><a class="indexterm" name="id2649373"></a><pre class="programlisting">void        gconf_set_daemon_mode           (<a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> setting);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>setting</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2649418"></a><h3><a name="gconf-handle-oaf-exception"></a>gconf_handle_oaf_exception ()</h3><a class="indexterm" name="id2649428"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gconf_handle_oaf_exception      (CORBA_Environment *ev,
+                                             <a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **err);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>ev</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>err</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2649505"></a><h3><a name="gconf-engine-get-full"></a>gconf_engine_get_full ()</h3><a class="indexterm" name="id2649514"></a><pre class="programlisting"><a href="gconf-gconf-value.html#GConfValue">GConfValue</a>* gconf_engine_get_full           (<a href="gconf-gconf-engine.html#GConfEngine">GConfEngine</a> *conf,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *key,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *locale,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> use_schema_default,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> *is_default_p,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> *is_writable_p,
+                                             <a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **err);</pre><p>
+This function is basically for internal use.
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>conf</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>key</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>locale</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>use_schema_default</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>is_default_p</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>is_writable_p</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>err</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+</td></tr></tbody></table></div></div></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="gconf-gconf-error.html"><b>&lt;&lt; GError</b></a></td><td align="right"><a accesskey="n" href="gconf-gconf-listeners.html"><b>gconf-listeners &gt;&gt;</b></a></td></tr></table></body></html>

@@ -1,0 +1,1040 @@
+# yelp.po yn Gymraeg.
+# This file is distributed under the same license as the yelp package.
+# Chris Jackson <chris@www.linux.org.uk>, 2003.
+# Rhys Jones <rhys@sucs.org>, 2004.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: yelp\n"
+"POT-Creation-Date: 2005-02-24 07:35+0100\n"
+"PO-Revision-Date: 2005-02-28 07:03+0100\n"
+"Last-Translator: Rhys Jones <rhys@sucs.org>\n"
+"Language-Team: Welsh <gnome-cy@pengwyn.linux.org.uk>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data/man.xml.in.h:1
+#: data/toc.xml.in.h:4
+msgid "Applications"
+msgstr "Rhaglenni"
+
+#: data/man.xml.in.h:2
+msgid "Configuration Files"
+msgstr "Ffeiliau Cyfluniad"
+
+#: data/man.xml.in.h:3
+msgid "Development"
+msgstr "Datblygu"
+
+#: data/man.xml.in.h:4
+msgid "FORTRAN Functions"
+msgstr "Ffwythiannau FORTRAN"
+
+#: data/man.xml.in.h:5
+#: data/toc.xml.in.h:7
+msgid "Games"
+msgstr "Gêmau"
+
+#: data/man.xml.in.h:6
+msgid "Hardware Devices"
+msgstr "Dyfeisiau Caledwedd"
+
+#: data/man.xml.in.h:7
+msgid "Kernel Routines"
+msgstr "Ffwythiannau'r Cnewyllyn"
+
+# 'llyfrgell' ddefnyddir yng ngweddill y cyfieithiadau GNOME, mae'n debyg
+#: data/man.xml.in.h:8
+msgid "Library Functions"
+msgstr "Ffwythiannau'r Llyfrgell"
+
+#: data/man.xml.in.h:9
+#: src/yelp-toc-pager.c:787
+msgid "Man Pages"
+msgstr "Man Pages"
+
+#: data/man.xml.in.h:10
+msgid "OpenSSL Applications"
+msgstr "Rhaglenni OpenSSL"
+
+#: data/man.xml.in.h:11
+msgid "OpenSSL Configuration"
+msgstr "Cyfluniad OpenSSL"
+
+#: data/man.xml.in.h:12
+msgid "OpenSSL Overviews"
+msgstr "Trosolygon OpenSSL"
+
+#: data/man.xml.in.h:13
+msgid "Overviews"
+msgstr "Trosolygon"
+
+# 'llyfrgell' ddefnyddir yng ngweddill y cyfieithiadau GNOME, mae'n debyg
+#: data/man.xml.in.h:14
+msgid "Perl Functions"
+msgstr "Ffwythiannau Perl"
+
+# 'llyfrgell' ddefnyddir yng ngweddill y cyfieithiadau GNOME, mae'n debyg
+#: data/man.xml.in.h:15
+msgid "Qt Functions"
+msgstr "Ffwythiannau Qt"
+
+#: data/man.xml.in.h:16
+msgid "System Administration"
+msgstr "Gweinyddiaeth System"
+
+#: data/man.xml.in.h:17
+msgid "System Calls"
+msgstr "Galwadau System"
+
+#: data/man.xml.in.h:18
+msgid "Termcap Applications"
+msgstr "Rhaglenni Termcap"
+
+#: data/man.xml.in.h:19
+msgid "X11 Applications"
+msgstr "Rhaglenni X11"
+
+#: data/man.xml.in.h:20
+msgid "X11 Configuration"
+msgstr "Cyfluniad X11"
+
+#: data/man.xml.in.h:21
+msgid "X11 Devices"
+msgstr "Dyfeisiau X11"
+
+# 'llyfrgell' ddefnyddir yng ngweddill y cyfieithiadau GNOME, mae'n debyg
+#: data/man.xml.in.h:22
+msgid "X11 Functions"
+msgstr "Ffwythiannau X11"
+
+#: data/man.xml.in.h:23
+msgid "X11 Games"
+msgstr "Gêmau X11"
+
+#: data/man.xml.in.h:24
+msgid "X11 Overviews"
+msgstr "Trosolygon X11"
+
+#: data/toc.xml.in.h:1
+msgid "Accessibility"
+msgstr "Hygyrchedd"
+
+#: data/toc.xml.in.h:2
+msgid "Accessories"
+msgstr "Ategynnau"
+
+#: data/toc.xml.in.h:3
+msgid "Administration"
+msgstr "Gweinyddiaeth"
+
+#: data/toc.xml.in.h:5
+msgid "Desktop"
+msgstr "Penbwrdd"
+
+#: data/toc.xml.in.h:6
+msgid "Education Applications"
+msgstr "Rhaglenni Addysg"
+
+#: data/toc.xml.in.h:8
+msgid "Graphics"
+msgstr "Graffeg"
+
+#: data/toc.xml.in.h:9
+#: src/yelp-bookmarks.c:391
+msgid "Help Topics"
+msgstr "Testunau Cymorth"
+
+#: data/toc.xml.in.h:10
+msgid "Internet"
+msgstr "Rhyngrwyd"
+
+#: data/toc.xml.in.h:11
+msgid "KDE"
+msgstr "KDE"
+
+#: data/toc.xml.in.h:12
+msgid "Multimedia"
+msgstr "Amlgyfrwng"
+
+#: data/toc.xml.in.h:13
+msgid "Office"
+msgstr "Swyddfa"
+
+#: data/toc.xml.in.h:14
+msgid "Other"
+msgstr "Arall"
+
+#: data/toc.xml.in.h:15
+msgid "Other Documentation"
+msgstr "Dogfennaeth Arall"
+
+#: data/toc.xml.in.h:16
+msgid "Panel Applets"
+msgstr "Rhaglennigion Panel"
+
+#: data/toc.xml.in.h:17
+#: data/ui/yelp.glade.h:10
+msgid "Preferences"
+msgstr "Hoffterau"
+
+#: data/toc.xml.in.h:18
+msgid "Programming"
+msgstr "Rhaglenni"
+
+#: data/toc.xml.in.h:19
+msgid "Scientific"
+msgstr "Gwyddonol"
+
+#: data/toc.xml.in.h:20
+msgid "System Tools"
+msgstr "Erfynnau System"
+
+#: data/toc.xml.in.h:21
+msgid "X Applications"
+msgstr "Rhaglenni X"
+
+#: data/ui/yelp.glade.h:1
+msgid "<b>Accessibility</b>"
+msgstr "<b>Hygyrchedd</b>"
+
+#: data/ui/yelp.glade.h:2
+msgid "<b>Fonts</b>"
+msgstr "<b>Ffontiau</b>"
+
+#: data/ui/yelp.glade.h:3
+msgid "<b>_Bookmarks:</b>"
+msgstr "<b>_Llyfrnodau:</b>"
+
+#: data/ui/yelp.glade.h:4
+msgid "<b>_Title:</b>"
+msgstr "<b>_Teitl:</b>"
+
+#: data/ui/yelp.glade.h:5
+msgid "Add Bookmark"
+msgstr "Ychwanegu Llyfrnod"
+
+#: data/ui/yelp.glade.h:6
+msgid "Bookmarks"
+msgstr "Llyfrnodau"
+
+#: data/ui/yelp.glade.h:7
+msgid "C_ase sensitive"
+msgstr "Yn ymateb i _gês"
+
+#: data/ui/yelp.glade.h:8
+msgid "Find"
+msgstr "Chwilio"
+
+#: data/ui/yelp.glade.h:9
+msgid "Open Location"
+msgstr "Agor Lleoliad"
+
+#: data/ui/yelp.glade.h:11
+msgid "Re_name"
+msgstr "Ail_enwi"
+
+#: data/ui/yelp.glade.h:12
+msgid "_Browse with caret"
+msgstr "_Pori gyda lleolnod"
+
+#: data/ui/yelp.glade.h:13
+msgid "_Find: "
+msgstr "_Chwilio: "
+
+#: data/ui/yelp.glade.h:14
+msgid "_Fixed width:"
+msgstr "_Lled benodol:"
+
+#: data/ui/yelp.glade.h:15
+msgid "_Location:"
+msgstr "_Lleoliad:"
+
+#: data/ui/yelp.glade.h:16
+msgid "_Next"
+msgstr "_Nesaf"
+
+#: data/ui/yelp.glade.h:17
+msgid "_Previous"
+msgstr "_Blaenorol"
+
+#: data/ui/yelp.glade.h:18
+msgid "_Use system fonts"
+msgstr "_Defnyddio ffontiau system"
+
+#: data/ui/yelp.glade.h:19
+msgid "_Variable width:"
+msgstr "_Lled amrywiol:"
+
+#: data/ui/yelp.glade.h:20
+msgid "_Wrap around"
+msgstr "_Amlapio"
+
+#: data/yelp.schemas.in.h:1
+msgid "Font for fixed text"
+msgstr "Ffont ar gyfer testun penodol"
+
+#: data/yelp.schemas.in.h:2
+msgid "Font for text"
+msgstr "Ffont ar gyfer testun"
+
+#: data/yelp.schemas.in.h:3
+msgid "Font for text with fixed width."
+msgstr "Ffont ar gyfer testun â lled benodol."
+
+#: data/yelp.schemas.in.h:4
+msgid "Font for text with variable width."
+msgstr "Ffont ar gyfer testun â lled amrywiol."
+
+#: data/yelp.schemas.in.h:5
+msgid "Use a keyboard-controllable caret when viewing pages."
+msgstr "Defnyddio lleolnod y gellir ei reoli â'r bysellfwrdd wrth wylio tudalennau."
+
+#: data/yelp.schemas.in.h:6
+msgid "Use caret"
+msgstr "Defnyddio lleolnod"
+
+#: data/yelp.schemas.in.h:7
+msgid "Use system fonts"
+msgstr "Defnyddio ffontiau system"
+
+#: data/yelp.schemas.in.h:8
+msgid "Use the default fonts set for the system."
+msgstr "Defnyddio'r ffontiau rhagosodedig, wedi eu gosod ar gyfer y system."
+
+#: src/GNOME_Yelp.server.in.h:1
+#: src/yelp-window.c:2169
+msgid "Yelp"
+msgstr "Yelp"
+
+#: src/GNOME_Yelp.server.in.h:2
+msgid "Yelp Factory"
+msgstr "Ffatri Yelp"
+
+#: src/yelp-bookmarks.c:155
+msgid "Open Bookmark in New Window"
+msgstr "Agor Llyfnod mewn Ffenest Newydd"
+
+#: src/yelp-bookmarks.c:159
+msgid "Rename Bookmark"
+msgstr "Ailenwi Llyfrnod"
+
+#: src/yelp-bookmarks.c:163
+msgid "Remove Bookmark"
+msgstr "Tynnu Llyfrnod"
+
+#: src/yelp-bookmarks.c:306
+#: src/yelp-bookmarks.c:378
+#, c-format
+msgid "A bookmark titled <b>%s</b> already exists for this page."
+msgstr "Mae llyfrnod o'r enw <b>%s</b> yn bodoli eisoes ar gyfer y dudalen."
+
+#: src/yelp-bookmarks.c:406
+msgid "Document Sections"
+msgstr "Adrannau Dogfen"
+
+#: src/yelp-db-pager.c:242
+#, c-format
+msgid "The file ‘%s’ could not be parsed. Either the file does not exist, or it is not well-formed XML."
+msgstr "Methwyd gramadegu'r ffeil ‘%s’. Naill ai nid yw'n bodoli, neu nid yw'n XML da."
+
+#: src/yelp-db-pager.c:486
+msgid "Unknown Section"
+msgstr "Adran Anhysbys"
+
+#: src/yelp-error.c:42
+#: src/yelp-error.c:58
+msgid "An unknown error occured"
+msgstr "Digwyddodd gwall anhysbys"
+
+#: src/yelp-error.c:46
+msgid "Could not load document"
+msgstr "Methu llwytho dogfen"
+
+#: src/yelp-error.c:48
+msgid "Could not load section"
+msgstr "Methu llwytho adran"
+
+#: src/yelp-error.c:50
+msgid "Could not read the table of contents"
+msgstr "Methwyd darllen tabl cynnwys"
+
+#: src/yelp-error.c:52
+msgid "Unsupported Format"
+msgstr "Fformat na gynhelir"
+
+#: src/yelp-error.c:54
+msgid "Could not read document"
+msgstr "Methu darllen y ddogfen"
+
+#: src/yelp-error.c:56
+msgid "Could not process document"
+msgstr "Methu prosesu'r ddogfen"
+
+#: src/yelp-error.c:66
+msgid "No information is available about the error."
+msgstr "Does dim gwybodaeth ar gael am y gwall."
+
+#: src/yelp-io-channel.c:98
+#, c-format
+msgid "The file ‘%s’ could not be read and decoded. The file may be compressed in an unsupported format."
+msgstr "Methwyd darllen a dadgodio'r ffeil ‘%s’. Mae'n bosib bod y ffeil wedi ei chywasgu mewn modd na gynhelir."
+
+#: src/yelp-main.c:95
+msgid "Define which cache directory to use"
+msgstr "Diffinio pa gyfeiriadur storio i'w ddefnyddio"
+
+#: src/yelp-main.c:129
+#, c-format
+msgid "Could not activate Yelp: '%s'"
+msgstr "Methu rhedeg Yelp: '%s'"
+
+#: src/yelp-main.c:148
+msgid "Could not open new window."
+msgstr "Methu agor ffenestr newydd."
+
+#: src/yelp-main.c:326
+#: yelp.desktop.in.in.h:2
+msgid "Help"
+msgstr "Cymorth"
+
+#: src/yelp-man-pager.c:164
+#, c-format
+msgid "The file ‘%s’ could not be parsed.  Either the file does not exist, or it is formatted incorrectly."
+msgstr "Methwyd gramadegu'r ffeil ‘%s’. Naill ai nid yw'n bodoli, neu mae wedi ei fformatio'n anghywir."
+
+#: src/yelp-pager.c:120
+msgid "Document Information"
+msgstr "Gwybodaeth Dogfen"
+
+#: src/yelp-pager.c:121
+msgid "The YelpDocInfo struct of the document"
+msgstr "Strwythur YelpDocInfo y ddogfen"
+
+#. TRANSLATORS:
+#. the icon should be "yelp-watermark-blockquote-XXXX", where XXXX
+#. image is not automagically created.  Do not translate this to a
+#. Phew, now some notes on which character to use.  Languages that
+#. quotations should use 201C, 201D, or 201E.  Note that single
+#: src/yelp-settings.c:153
+msgid "yelp-watermark-blockquote-201C"
+msgstr "yelp-watermark-blockquote-201C"
+
+#: src/yelp-toc-pager.c:268
+msgid "YelpTocPager: Pause count is negative."
+msgstr "YelpTocPager: Cyfrif seibiau yn negatif."
+
+#: src/yelp-toc-pager.c:491
+#, c-format
+msgid "Could not load the OMF file '%s'."
+msgstr "Methwyd llwytho'r ffeil OMF '%s'."
+
+#: src/yelp-toc-pager.c:682
+#, c-format
+msgid "Read man page for %s"
+msgstr "Darllen y dudalen 'man' ar gyfer %s "
+
+#: src/yelp-toc-pager.c:767
+#, c-format
+msgid "The table of contents could not be loaded. The file ‘%s’ is either missing or is not well-formed XML."
+msgstr "Methu llwytho'r tabl cynnwys. Naill ai bod y ffeil ‘%s’ ar goll, neu nid yw'n XML dilys."
+
+#: src/yelp-toc-pager.c:878
+#, c-format
+msgid "The table of contents could not be processed. The file ‘%s’ is either missing or is not a valid XSLT stylesheet."
+msgstr "Methu prosesu'r tabl cynnwys. Naill ai bod y ffeil ‘%s’ ar goll, neu nid yw'n daflen arddull XSLT dilys."
+
+# Neu '...yn y yelp:document' efallai?
+#: src/yelp-toc-pager.c:1029
+#: src/yelp-xslt-pager.c:365
+msgid "No href attribute found on yelp:document"
+msgstr "Heb ddarganfod priodoledd href yn y ddogfen yelp:"
+
+#: src/yelp-toc-pager.c:1043
+#: src/yelp-xslt-pager.c:381
+msgid "Out of memory"
+msgstr "Dim cof ar ôl"
+
+#: src/yelp-toc-pager.c:1084
+msgid "Help Contents"
+msgstr "Cynnwys Help"
+
+#: src/yelp-window.c:292
+msgid "_File"
+msgstr "_Ffeil"
+
+#: src/yelp-window.c:293
+msgid "_Edit"
+msgstr "_Golygu"
+
+#: src/yelp-window.c:294
+msgid "_Go"
+msgstr "_Mynd"
+
+#: src/yelp-window.c:295
+msgid "_Bookmarks"
+msgstr "_Llyfrnodau"
+
+#: src/yelp-window.c:296
+msgid "_Help"
+msgstr "_Cymorth"
+
+#: src/yelp-window.c:299
+msgid "_New Window"
+msgstr "_Ffenestr newydd"
+
+#: src/yelp-window.c:304
+msgid "About This Document"
+msgstr "Ynghylch y Ddogfen"
+
+#: src/yelp-window.c:309
+msgid "Open _Location"
+msgstr "Agor _Lleoliad"
+
+#: src/yelp-window.c:314
+msgid "_Close Window"
+msgstr "_Cau ffenestr"
+
+#: src/yelp-window.c:320
+msgid "_Copy"
+msgstr "_Copïo"
+
+#: src/yelp-window.c:326
+msgid "_Select All"
+msgstr "_Dewis Popeth"
+
+#: src/yelp-window.c:331
+msgid "_Find..."
+msgstr "_Canfod..."
+
+#: src/yelp-window.c:336
+msgid "_Preferences"
+msgstr "_Hoffterau"
+
+#: src/yelp-window.c:341
+msgid "_Reload"
+msgstr "_Ail-lwytho"
+
+#: src/yelp-window.c:347
+msgid "_Back"
+msgstr "_Yn ôl"
+
+#: src/yelp-window.c:349
+msgid "Show previous page in history"
+msgstr "Dangos y dudalen flaenorol yn yr hanes"
+
+#: src/yelp-window.c:352
+msgid "_Forward"
+msgstr "Y_mlaen"
+
+#: src/yelp-window.c:354
+msgid "Show next page in history"
+msgstr "Dangos y dudalen nesaf"
+
+#: src/yelp-window.c:357
+msgid "_Help Topics"
+msgstr "Pynciau _Cymorth"
+
+#: src/yelp-window.c:359
+msgid "Go to the listing of help topics"
+msgstr "Mynd at y rhestr o bynciau cymorth"
+
+#: src/yelp-window.c:362
+msgid "_Previous Section"
+msgstr "Adran _Flaenorol"
+
+#: src/yelp-window.c:367
+msgid "_Next Section"
+msgstr "Adran _Nesaf"
+
+#: src/yelp-window.c:372
+msgid "_Contents"
+msgstr "_Cynnwys"
+
+#: src/yelp-window.c:378
+msgid "_Add Bookmark"
+msgstr "_Ychwanegu Llyfrnod"
+
+#: src/yelp-window.c:383
+msgid "_Edit Bookmarks..."
+msgstr "_Golygu Llyfrnodau..."
+
+#: src/yelp-window.c:389
+msgid "_Open Link"
+msgstr "_Agor Cyswllt"
+
+#: src/yelp-window.c:394
+msgid "Open Link in _New Window"
+msgstr "Agor Cyswllt mewn _Ffenestr Newydd"
+
+#: src/yelp-window.c:399
+msgid "_Copy Link Address"
+msgstr "_Copïo Cyfeiriad y Cyswllt"
+
+#: src/yelp-window.c:405
+msgid "_About"
+msgstr "_Ynghylch"
+
+#: src/yelp-window.c:456
+msgid "Help Browser"
+msgstr "Porwr Cymorth"
+
+#: src/yelp-window.c:687
+#: src/yelp-window.c:820
+msgid "The Uniform Resource Identifier for the file is invalid."
+msgstr "Mae'r URI ar gyfer y ffeil yn annilys."
+
+#: src/yelp-window.c:699
+#: src/yelp-window.c:815
+#, c-format
+msgid "The Uniform Resource Identifier ‘%s’ is invalid or does not point to an actual file."
+msgstr "Mae'r URI ‘%s’ naill ai'n annilys, neu nid yw'n pwyntio at ffeil go iawn."
+
+#: src/yelp-window.c:775
+#: src/yelp-window.c:1130
+msgid "Man pages are not supported in this version."
+msgstr "Ni chynhelir tudalennau 'man' yn y fersiwn hon."
+
+#: src/yelp-window.c:785
+#: src/yelp-window.c:1121
+msgid "GNU info pages are not supported in this version"
+msgstr "Ni chynhelir tudalennau info GNU yn y fersiwn hon."
+
+#: src/yelp-window.c:795
+msgid "SGML documents are no longer supported. Please ask the author of the document to convert to XML."
+msgstr "Ni chynhelir dogfennau SGML bellach. Gofynnwch i awdur y ddogfen ei throsi i XML."
+
+#: src/yelp-window.c:1014
+msgid "Find:"
+msgstr "Chwilio am:"
+
+#: src/yelp-window.c:1030
+msgid "Find _Next"
+msgstr "Chwilio am y _Nesaf"
+
+#: src/yelp-window.c:1042
+msgid "Find _Previous"
+msgstr "Chwilio am y _Blaenorol"
+
+#: src/yelp-window.c:1147
+#, c-format
+msgid "A transformation context could not be created for the file ‘%s’. The format may not be supported."
+msgstr "Methwyd creu cyd-destun trawsffurfio ar gyfer y ffeil ‘%s’. Efallai na chynhelir ffurf y ffeil."
+
+#: src/yelp-window.c:1177
+#: src/yelp-window.c:1601
+#: src/yelp-window.c:1668
+#, c-format
+msgid "The section ‘%s’ does not exist in this document. If you were directed to this section from a Help button in an application, please report this to the maintainers of that application."
+msgstr ""
+
+#: src/yelp-window.c:1292
+#, c-format
+msgid "The file ‘%s’ could not be read.  This file might be missing, or you might not have permissions to read it."
+msgstr ""
+
+#: src/yelp-window.c:1336
+msgid "Loading..."
+msgstr "Yn Llwytho..."
+
+#  Note to translators: put here your name (and address) so it
+#: src/yelp-window.c:2166
+msgid "translator-credits"
+msgstr ""
+"Chris M. Jackson <chris@www.linux.org.uk>\n"
+"Dafydd Harries <daf@parnassus.ath.cx>\n"
+"Rhys Jones <rhys@sucs.org>"
+
+#: src/yelp-window.c:2171
+msgid "A documentation browser and viewer for the Gnome Desktop."
+msgstr "Yn eich galluogi i ddarllen a phori dogfennaeth, ar gyfer Penbwrdd Gnome."
+
+#: src/yelp-xslt-pager.c:194
+#, c-format
+msgid "The file ‘%s’ could not be parsed. Either the file does not exist, or it is improperly formatted."
+msgstr ""
+
+#: src/yelp-xslt-pager.c:215
+#: src/yelp-xslt-pager.c:228
+#, c-format
+msgid "The document ‘%s’ could not be processed. The file ‘%s’ is either missing, or it is not a valid XSLT stylesheet."
+msgstr ""
+
+#: yelp.desktop.in.in.h:1
+msgid "Get help with GNOME"
+msgstr "Cael cymorth â GNOME"
+
+#, fuzzy
+#~ msgid "_Home"
+#~ msgstr "Cartref"
+
+#~ msgid "Go to home view"
+#~ msgstr "Ewch i'r olygfa cartref"
+
+#, fuzzy
+#~ msgid "Fin_d"
+#~ msgstr "Chwilio"
+
+#~ msgid "Development Environments"
+#~ msgstr "Amgylcheddau Datblygu"
+
+#~ msgid "Development Tools"
+#~ msgstr "Offer Datblygu"
+
+#~ msgid "Editors"
+#~ msgstr "Golygyddion"
+
+#~ msgid "Games and Entertainment"
+#~ msgstr "Gêmau a Difyrrwch"
+
+#~ msgid "General"
+#~ msgstr "Cyffredinol"
+
+#~ msgid "Internet Applications"
+#~ msgstr "Rhaglenni Rhyngrwyd"
+
+#~ msgid "Kernels"
+#~ msgstr "Cnewyllynnau"
+
+#~ msgid "Multimedia Applications"
+#~ msgstr "Rhaglenni Amlgyfrwng"
+
+#~ msgid "Office and Productivity Applications"
+#~ msgstr "Rhaglenni Swyddfa a Chynhyrchiant"
+
+#~ msgid "Securities"
+#~ msgstr "Diogeliadau"
+
+#~ msgid "System"
+#~ msgstr "System"
+
+#~ msgid "Utilities"
+#~ msgstr "Cyfleusterau"
+
+#~ msgid "*"
+#~ msgstr "*"
+
+#~ msgid "Titlepage"
+#~ msgstr "Tudalen deitl"
+
+#~ msgid "The selected document could not be opened"
+#~ msgstr "Methwyd agor y ddogfen ddewiswyd"
+
+#~ msgid "The selected page could not be found in this document."
+#~ msgstr "Ni ddarganfyddwyd yn y ddogfen hon y dudalen ddewiswyd."
+
+#~ msgid "The table of contents could not be read."
+#~ msgstr "Methwyd a darllen y tabl cynnwys."
+
+#~ msgid "DocBook SGML documents are no longer supported."
+#~ msgstr "Ni gynhelir dogfennau SGML DocBook bellach."
+
+#~ msgid "The selected file could not be read."
+#~ msgstr "Methwyd a darllen y ffeil ddewiswyd."
+
+#, fuzzy
+#~ msgid "The file could not be processed."
+#~ msgstr "Methwyd a darllen y ffeil ddewiswyd."
+
+#~ msgid "X11"
+#~ msgstr "X11"
+
+#~ msgid "OpenSSL"
+#~ msgstr "OpenSSL"
+
+#~ msgid "Termcap"
+#~ msgstr "Termcap"
+
+#~ msgid "Perl"
+#~ msgstr "Perl"
+
+#~ msgid "Qt"
+#~ msgstr "Qt"
+
+#~ msgid "TIFF"
+#~ msgstr "TIFF"
+
+#~ msgid "PThreads"
+#~ msgstr "PThreads"
+
+#~ msgid "Categories"
+#~ msgstr "Categorïau"
+
+#~ msgid "Documents"
+#~ msgstr "Dogfennau"
+
+#, fuzzy
+#~ msgid "_Next Page"
+#~ msgstr "/Mynd/Tudalen _Nesaf"
+
+#~ msgid "&#8216;"
+#~ msgstr "&#8216;"
+
+#~ msgid "&#8217;"
+#~ msgstr "&#8217;"
+
+#~ msgid "&#8220;"
+#~ msgstr "&#8220;"
+
+#~ msgid "&#8221;"
+#~ msgstr "&#8221;"
+
+#~ msgid "About This Article"
+#~ msgstr "Ynghylch yr Erthygl Hon"
+
+#~ msgid "About This Bibliography"
+#~ msgstr "Ynghylch y Llyfryddiaeth Hon"
+
+#~ msgid "About This Book"
+#~ msgstr "Ynghylch y Llyfr Hwn"
+
+#~ msgid "About This Chapter"
+#~ msgstr "Ynghylch y Bennod Hon"
+
+#~ msgid "About This Entry"
+#~ msgstr "Ynghylch y Gofnod Hwn"
+
+#~ msgid "About This Glossary"
+#~ msgstr "Ynghylch yr Eirfa Hon"
+
+#~ msgid "About This Index"
+#~ msgstr "Ynghylch y Mynegai Hwn"
+
+#~ msgid "About This Part"
+#~ msgstr "Ynghylch y Rhan Hon"
+
+#~ msgid "About This Preface"
+#~ msgstr "Ynghylch y Rhagymadrodd Hwn"
+
+#~ msgid "About This Reference"
+#~ msgstr "Ynghylch y Cyfeiriad Hwn"
+
+#~ msgid "About This Section"
+#~ msgstr "Ynghylch yr Adran Hon"
+
+#~ msgid "Affiliation"
+#~ msgstr "Mabwysiad"
+
+#~ msgid "Appendix"
+#~ msgstr "Atodiad"
+
+#~ msgid "Article"
+#~ msgstr "Erthygl"
+
+#~ msgid "Audience"
+#~ msgstr "Cynulleidfa"
+
+#~ msgid "Author"
+#~ msgstr "Awdur"
+
+#~ msgid "Authors"
+#~ msgstr "Awduron"
+
+#~ msgid "Bibliography"
+#~ msgstr "Llyfryddiaeth"
+
+#~ msgid "Caution"
+#~ msgstr "Rhybudd"
+
+#~ msgid "Chapter"
+#~ msgstr "Pennod"
+
+#~ msgid "Collaborator"
+#~ msgstr "Cydweithiwr"
+
+#~ msgid "Collaborators"
+#~ msgstr "Cydweithwyr"
+
+#~ msgid "Colophon"
+#~ msgstr "Coloffon"
+
+#~ msgid "Copyright"
+#~ msgstr "Hawlfraint"
+
+#~ msgid "Copyrights"
+#~ msgstr "Hawlfreintiau"
+
+#~ msgid "Date"
+#~ msgstr "Dyddiad"
+
+#~ msgid "Dedication"
+#~ msgstr "Cyflwyniad"
+
+#~ msgid "Editor"
+#~ msgstr "Golygydd"
+
+#~ msgid "Email"
+#~ msgstr "Ebost"
+
+#~ msgid "Example"
+#~ msgstr "Esiampl"
+
+#~ msgid "Figure"
+#~ msgstr "Ffigur"
+
+#~ msgid "Glossary"
+#~ msgstr "Geirfa"
+
+#~ msgid "Important"
+#~ msgstr "Pwysig"
+
+#~ msgid "Index"
+#~ msgstr "Mynegai"
+
+#~ msgid "Legal Notice"
+#~ msgstr "Rhybudd Cyfreithiol"
+
+#~ msgid "Level"
+#~ msgstr "Lefel"
+
+#~ msgid "Message Audience"
+#~ msgstr "Cynulleidfa Neges"
+
+#~ msgid "Message Level"
+#~ msgstr "Lefel Neges"
+
+#~ msgid "Message Origin"
+#~ msgstr "Gwraidd Neges"
+
+# Neu 'sylwer'? Mae'n dibynnu ar y cyd-destun...
+#~ msgid "Note"
+#~ msgstr "Nodyn"
+
+#~ msgid "Origin"
+#~ msgstr "Gwraidd"
+
+#~ msgid "Other Contributor"
+#~ msgstr "Cyfrannwr Arall"
+
+#~ msgid "Other Contributors"
+#~ msgstr "Cyfranwyr Eraill"
+
+#~ msgid "Part"
+#~ msgstr "Rhan"
+
+#~ msgid "Preface"
+#~ msgstr "Rhagymadrodd"
+
+#~ msgid "Publisher"
+#~ msgstr "Cyhoeddwr"
+
+#~ msgid "Publishers"
+#~ msgstr "Cyhoeddwyr"
+
+#~ msgid "Reference"
+#~ msgstr "Cyfeiriad"
+
+#~ msgid "Reference Entry"
+#~ msgstr "Cofnod Cyfeiriad"
+
+#~ msgid "Reference Section"
+#~ msgstr "Adran Gyfeiriad"
+
+#~ msgid "Release Information"
+#~ msgstr "Gwybodaeth Rhyddhad"
+
+#~ msgid "Revision History"
+#~ msgstr "Hanes Adolygiadau"
+
+#~ msgid "See"
+#~ msgstr "Gweler"
+
+# Rwy'n tybio mai ystyr 'Set Index' yw 'Set an Index' yn hytrach na
+# 'The Index of the Set'
+#~ msgid "Set Index"
+#~ msgstr "Gosod Mynegai"
+
+#~ msgid "Table"
+#~ msgstr "Tabl"
+
+#~ msgid "Table of Contents"
+#~ msgstr "Tabl Cynnwys"
+
+#~ msgid "Tip"
+#~ msgstr "Cyngor"
+
+#~ msgid "Title"
+#~ msgstr "Teitl"
+
+#~ msgid "Warning"
+#~ msgstr "Rhybudd"
+
+#~ msgid "Document URI"
+#~ msgstr "URI'r Ddogfen"
+
+#~ msgid "The URI of the document to be processed"
+#~ msgstr "URI y ddogfen sydd i'w phrosesu"
+
+#~ msgid "/Edit/Find Ne_xt"
+#~ msgstr "/Golygu/Canfod _Nesaf"
+
+#~ msgid "/Edit/Find Pre_vious"
+#~ msgstr "/Golygu/Canfod _Blaenorol"
+
+#~ msgid "/Go/_Back"
+#~ msgstr "/Mynd/Yn _ôl"
+
+#~ msgid "/Go/_Forward"
+#~ msgstr "/Mynd/_Ymlaen"
+
+#~ msgid "/Go/_Home"
+#~ msgstr "/Mynd/_Adre"
+
+#~ msgid "/Go/"
+#~ msgstr "/Mynd/"
+
+#~ msgid "/Go/_Contents"
+#~ msgstr "/Mynd/_Cynnwys"
+
+#~ msgid "A Help Browser for GNOME"
+#~ msgstr "Porwr Cymorth ar gyfer GNOME"
+
+#~ msgid "The document '%s' does not exist"
+#~ msgstr "Dydy'r ddogfen '%s' ddim yn bodoli"
+
+#~ msgid "<b>Find text in the document:</b>"
+#~ msgstr "<b>Chwilio am destun yn y dogfen:</b>"
+
+#~ msgid "Automatically _wrap around"
+#~ msgstr "_Amlapio o gwmpas yn awtomatig"
+
+#~ msgid "Match _entire word"
+#~ msgstr "Cydweddu _gair cyfan"
+
+#~ msgid "_Match upper/lower case"
+#~ msgstr "_Cydweddu'r prif lythyrau a llythrennau bach"
+
+#~ msgid "_Search for:"
+#~ msgstr "_Chwilio am:"
+
+#~ msgid "GNOME - Desktop"
+#~ msgstr "GNOME - Penbwrdd"
+
+#~ msgid "Info Pages"
+#~ msgstr "Tudalennau Info"
+
+#~ msgid "Manual pages"
+#~ msgstr "Tudalennau'r lawlyfr"
+
+#~ msgid "GNOME is"
+#~ msgstr "Mae GNOME yn"
+
+#~ msgid "Free Software"
+#~ msgstr "Feddalwedd Rhydd"
+
+#~ msgid "(C)"
+#~ msgstr "(H)"
+
+#, fuzzy
+#~ msgid "Loading..&nbsp;"
+#~ msgstr "Yn Llwytho..."
+
+#~ msgid "Previous"
+#~ msgstr "Blaenorol"
+
+#~ msgid "Next"
+#~ msgstr "Nesaf"
+
+#~ msgid "Search in the index"
+#~ msgstr "Chwilio'r mynegai"

@@ -1,0 +1,1166 @@
+# Danish translation of GNOME Application Library.
+# Copyright (C) 1999, 2000, 01, 02, 03 Free Software Foundation, Inc.
+# This file is distributed under the same license as the gal package.
+# Kenneth Christiansen <kenneth@ripen.dk>, 2000.
+# Keld Simonsen <keld@dkuug.dk>, 2000.
+# Ole Laursen <olau@hardworking.dk>, 2001, 02, 03.
+# Martin Willemoes Hansen <mwh@sysrq.dk>, 2004, 05.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gal\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-02-21 12:43+0100\n"
+"PO-Revision-Date: 2005-02-21 12:48+0100\n"
+"Last-Translator: Martin Willemoes Hansen <mwh@sysrq.dk>\n"
+"Language-Team: Danish <dansk@klid.dk>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: gal/a11y/e-table/gal-a11y-e-cell-popup.c:122
+msgid "popup"
+msgstr "pop op"
+
+#. action name
+#: gal/a11y/e-table/gal-a11y-e-cell-popup.c:123
+msgid "popup a child"
+msgstr "pop et barn op"
+
+#: gal/a11y/e-table/gal-a11y-e-cell-text.c:612
+msgid "edit"
+msgstr "redigér"
+
+#: gal/a11y/e-table/gal-a11y-e-cell-text.c:613
+msgid "begin editing this cell"
+msgstr "begynd at redigere denne celle"
+
+#: gal/a11y/e-table/gal-a11y-e-cell-toggle.c:150
+msgid "toggle"
+msgstr "slå til og fra"
+
+#. action name
+#: gal/a11y/e-table/gal-a11y-e-cell-toggle.c:151
+msgid "toggle the cell"
+msgstr "slå cellen til og fra"
+
+#: gal/a11y/e-table/gal-a11y-e-cell-tree.c:168
+msgid "expand"
+msgstr "udvid"
+
+#: gal/a11y/e-table/gal-a11y-e-cell-tree.c:169
+msgid "expands the row in the ETree containing this cell"
+msgstr "udvid rækken i ETree'et der indeholder denne celle"
+
+#: gal/a11y/e-table/gal-a11y-e-cell-tree.c:174
+msgid "collapse"
+msgstr "sammenfolde"
+
+#: gal/a11y/e-table/gal-a11y-e-cell-tree.c:175
+msgid "collapses the row in the ETree containing this cell"
+msgstr "sammenfolder rækken i ETree'et der indeholder denne celle"
+
+#: gal/a11y/e-table/gal-a11y-e-cell.c:106
+msgid "Table Cell"
+msgstr "Tabelcelle"
+
+#: gal/a11y/e-table/gal-a11y-e-table-click-to-add.c:42
+#: gal/a11y/e-table/gal-a11y-e-table-click-to-add.c:117
+#: gal/e-table/e-table-click-to-add.c:575
+msgid "click to add"
+msgstr "tilføj ved at klikke"
+
+#: gal/a11y/e-table/gal-a11y-e-table-click-to-add.c:51
+msgid "click"
+msgstr "klik"
+
+#: gal/e-table/e-cell-combo.c:173
+msgid "popup list"
+msgstr "pop op-liste"
+
+#: gal/e-table/e-cell-date.c:51
+msgid "?"
+msgstr "?"
+
+#: gal/e-table/e-cell-date.c:58
+msgid "%l:%M %p"
+msgstr "%H:%M"
+
+#: gal/e-table/e-cell-date.c:66
+msgid "Today %l:%M %p"
+msgstr "I dag kl. %H:%M"
+
+#: gal/e-table/e-cell-date.c:76
+msgid "Yesterday %l:%M %p"
+msgstr "I går kl. %H:%M"
+
+#: gal/e-table/e-cell-date.c:88
+msgid "%a %l:%M %p"
+msgstr "%a. %H:%M"
+
+#: gal/e-table/e-cell-date.c:96
+msgid "%b %d %l:%M %p"
+msgstr "%-d. %b. %H:%M"
+
+#: gal/e-table/e-cell-date.c:98
+msgid "%b %d %Y"
+msgstr "%-d. %b %Y"
+
+#: gal/e-table/e-cell-pixbuf.c:392
+msgid "Selected Column"
+msgstr "Markeret kolonne"
+
+#: gal/e-table/e-cell-pixbuf.c:399
+msgid "Focused Column"
+msgstr "Fokuseret kolonne"
+
+#: gal/e-table/e-cell-pixbuf.c:406
+msgid "Unselected Column"
+msgstr "Umarkeret kolonne"
+
+#: gal/e-table/e-cell-text.c:1737
+msgid "Strikeout Column"
+msgstr "Udstreget kolonne"
+
+#: gal/e-table/e-cell-text.c:1744
+msgid "Underline Column"
+msgstr "Understreget kolonne"
+
+#: gal/e-table/e-cell-text.c:1751
+msgid "Bold Column"
+msgstr "Fed kolonne"
+
+#: gal/e-table/e-cell-text.c:1758
+msgid "Color Column"
+msgstr "Farvet kolonne"
+
+#: gal/e-table/e-cell-text.c:1765 gal/e-text/e-text.c:3596
+#: gal/e-text/e-text.c:3597 gal/menus/gal-define-views-model.c:178
+msgid "Editable"
+msgstr "Kan redigeres"
+
+#: gal/e-table/e-cell-text.c:1772
+msgid "BG Color Column"
+msgstr "Kolonnebaggrundsfarve"
+
+#: gal/e-table/e-table-click-to-add.c:496
+#: gal/e-table/e-table-field-chooser-dialog.c:88
+#: gal/e-table/e-table-field-chooser-item.c:660
+#: gal/e-table/e-table-field-chooser.c:91
+#: gal/e-table/e-table-header-item.c:1830
+#: gal/e-table/e-table-selection-model.c:316 gal/widgets/e-categories.c:123
+#: gal/widgets/e-categories.c:124
+msgid "Header"
+msgstr "Hoved"
+
+#: gal/e-table/e-table-click-to-add.c:503
+#: gal/e-table/e-table-selection-model.c:309 gal/e-table/e-table.c:3341
+#: gal/e-table/e-tree-selection-model.c:795 gal/e-text/e-text.c:3460
+#: gal/e-text/e-text.c:3461
+msgid "Model"
+msgstr "Model"
+
+#: gal/e-table/e-table-click-to-add.c:510
+msgid "Message"
+msgstr "Meddelelse"
+
+#: gal/e-table/e-table-click-to-add.c:517
+#: gal/e-table/e-table-field-chooser-item.c:667
+#: gal/e-table/e-table-group-container.c:967
+#: gal/e-table/e-table-group-container.c:968 gal/e-text/e-text.c:3638
+#: gal/e-text/e-text.c:3639
+msgid "Width"
+msgstr "Bredde"
+
+#: gal/e-table/e-table-click-to-add.c:524
+#: gal/e-table/e-table-field-chooser-item.c:674
+#: gal/e-table/e-table-group-container.c:960
+#: gal/e-table/e-table-group-container.c:961 gal/e-text/e-text.c:3646
+#: gal/e-text/e-text.c:3647
+msgid "Height"
+msgstr "Højde"
+
+#: gal/e-table/e-table-config-no-group.glade.h:1
+#: gal/e-table/e-table-config.glade.h:1
+msgid "<- _Remove"
+msgstr "<- _Fjern"
+
+#: gal/e-table/e-table-config-no-group.glade.h:2
+#: gal/e-table/e-table-config.glade.h:2
+msgid "A_vailable Fields:"
+msgstr "_Tilgængelige felter:"
+
+#: gal/e-table/e-table-config-no-group.glade.h:3
+#: gal/e-table/e-table-config.glade.h:3
+msgid "Ascending"
+msgstr "Stigende"
+
+#: gal/e-table/e-table-config-no-group.glade.h:4
+#: gal/e-table/e-table-config.glade.h:4
+msgid "Clear All"
+msgstr "Ryd alle"
+
+#: gal/e-table/e-table-config-no-group.glade.h:5
+#: gal/e-table/e-table-config.glade.h:5
+msgid "Descending"
+msgstr "Faldende"
+
+#: gal/e-table/e-table-config-no-group.glade.h:6
+#: gal/e-table/e-table-config.glade.h:6
+msgid "Description"
+msgstr "Beskrivelse"
+
+#: gal/e-table/e-table-config-no-group.glade.h:7
+#: gal/e-table/e-table-config.glade.h:7
+msgid "Group"
+msgstr "Gruppér"
+
+#: gal/e-table/e-table-config-no-group.glade.h:8
+#: gal/e-table/e-table-config.glade.h:8
+msgid "Group Items By"
+msgstr "Gruppér punkter efter"
+
+#: gal/e-table/e-table-config-no-group.glade.h:9
+#: gal/e-table/e-table-config.glade.h:9
+msgid "Move _Down"
+msgstr "Flyt ne_d"
+
+#: gal/e-table/e-table-config-no-group.glade.h:10
+#: gal/e-table/e-table-config.glade.h:10
+msgid "Move _Up"
+msgstr "Flyt _op"
+
+#: gal/e-table/e-table-config-no-group.glade.h:11
+msgid "Sh_ow these fields in order:"
+msgstr "_Vis disse felter i rækkefølge:"
+
+#: gal/e-table/e-table-config-no-group.glade.h:12
+#: gal/e-table/e-table-config.glade.h:11
+msgid "Show Fields"
+msgstr "Vis felter"
+
+#: gal/e-table/e-table-config-no-group.glade.h:13
+#: gal/e-table/e-table-config.glade.h:12
+msgid "Show field in View"
+msgstr "Vis felt i visning"
+
+#: gal/e-table/e-table-config-no-group.glade.h:14
+#: gal/e-table/e-table-config.glade.h:13
+msgid "Sort"
+msgstr "Sortér"
+
+#: gal/e-table/e-table-config-no-group.glade.h:15
+#: gal/e-table/e-table-config.glade.h:14
+msgid "Sort Items By"
+msgstr "Sortér punkter efter"
+
+#: gal/e-table/e-table-config-no-group.glade.h:16
+#: gal/e-table/e-table-config.glade.h:15
+msgid "Then By"
+msgstr "Så efter"
+
+#: gal/e-table/e-table-config-no-group.glade.h:17
+#: gal/e-table/e-table-config.glade.h:16
+msgid "_Add ->"
+msgstr "_Tilføj ->"
+
+#: gal/e-table/e-table-config-no-group.glade.h:18
+#: gal/e-table/e-table-config.glade.h:17
+msgid "_Fields Shown..."
+msgstr "_Felter vist..."
+
+#: gal/e-table/e-table-config-no-group.glade.h:19
+#: gal/e-table/e-table-config.glade.h:20
+msgid "_Sort..."
+msgstr "_Sortér..."
+
+#: gal/e-table/e-table-config-no-group.glade.h:20
+#: gal/e-table/e-table-config.glade.h:21
+msgid "dialog1"
+msgstr "dialog1"
+
+#: gal/e-table/e-table-config.c:152
+msgid "State"
+msgstr "Tilstand"
+
+#: gal/e-table/e-table-config.c:309 gal/e-table/e-table-config.c:351
+msgid "(Ascending)"
+msgstr "(stigende)"
+
+#: gal/e-table/e-table-config.c:309 gal/e-table/e-table-config.c:351
+msgid "(Descending)"
+msgstr "(faldende)"
+
+#: gal/e-table/e-table-config.c:316
+msgid "Not sorted"
+msgstr "Ikke sorteret"
+
+#: gal/e-table/e-table-config.c:357
+msgid "No grouping"
+msgstr "Ingen gruppering"
+
+#: gal/e-table/e-table-config.glade.h:18
+msgid "_Group By..."
+msgstr "_Gruppér efter..."
+
+#: gal/e-table/e-table-config.glade.h:19
+msgid "_Show these fields in order:"
+msgstr "_Vis disse felter i rækkefølge:"
+
+#: gal/e-table/e-table-field-chooser-dialog.c:74
+#: gal/e-table/e-table-field-chooser-item.c:646
+#: gal/e-table/e-table-field-chooser.c:77
+#: gal/e-table/e-table-header-item.c:1809
+msgid "DnD code"
+msgstr "Træk og slip-kode"
+
+#: gal/e-table/e-table-field-chooser-dialog.c:81
+#: gal/e-table/e-table-field-chooser-item.c:653
+#: gal/e-table/e-table-field-chooser.c:84
+#: gal/e-table/e-table-header-item.c:1823
+msgid "Full Header"
+msgstr "Komplet hoved"
+
+#: gal/e-table/e-table-field-chooser-dialog.c:123
+msgid "Add a column..."
+msgstr "Tilføj en kolonne..."
+
+#: gal/e-table/e-table-field-chooser.glade.h:1
+msgid "Field Chooser"
+msgstr "Feltvælger"
+
+#: gal/e-table/e-table-field-chooser.glade.h:2
+msgid ""
+"To add a column to your table, drag it into\n"
+"the location in which you want it to appear."
+msgstr ""
+"For at tilføje en kolonne i din tabel, træk\n"
+"den hen til stedet hvor du vil have den."
+
+#: gal/e-table/e-table-group-container.c:346
+#, c-format
+msgid "%s : %s (%d item)"
+msgstr "%s: %s (%d punkt)"
+
+#: gal/e-table/e-table-group-container.c:347
+#, c-format
+msgid "%s : %s (%d items)"
+msgstr "%s: %s (%d punkter)"
+
+#: gal/e-table/e-table-group-container.c:352
+#, c-format
+msgid "%s (%d item)"
+msgstr "%s (%d punkt)"
+
+#: gal/e-table/e-table-group-container.c:353
+#, c-format
+msgid "%s (%d items)"
+msgstr "%s (%d punkter)"
+
+#: gal/e-table/e-table-group-container.c:897
+#: gal/e-table/e-table-group-container.c:898
+msgid "Alternating Row Colors"
+msgstr "Skiftende rækkefarver"
+
+#: gal/e-table/e-table-group-container.c:904
+#: gal/e-table/e-table-group-container.c:905 gal/e-table/e-tree.c:3267
+#: gal/e-table/e-tree.c:3268
+msgid "Horizontal Draw Grid"
+msgstr "Vandret tegnegitter"
+
+#: gal/e-table/e-table-group-container.c:911
+#: gal/e-table/e-table-group-container.c:912 gal/e-table/e-tree.c:3273
+#: gal/e-table/e-tree.c:3274
+msgid "Vertical Draw Grid"
+msgstr "Lodret tegnegitter"
+
+#: gal/e-table/e-table-group-container.c:918
+#: gal/e-table/e-table-group-container.c:919 gal/e-table/e-tree.c:3279
+#: gal/e-table/e-tree.c:3280
+msgid "Draw focus"
+msgstr "Tegn fokus"
+
+#: gal/e-table/e-table-group-container.c:925
+#: gal/e-table/e-table-group-container.c:926
+msgid "Cursor mode"
+msgstr "Markørtilstand"
+
+#: gal/e-table/e-table-group-container.c:932
+#: gal/e-table/e-table-group-container.c:933
+msgid "Selection model"
+msgstr "Markeringsmodel"
+
+#: gal/e-table/e-table-group-container.c:939
+#: gal/e-table/e-table-group-container.c:940 gal/e-table/e-table.c:3313
+#: gal/e-table/e-tree.c:3261 gal/e-table/e-tree.c:3262
+msgid "Length Threshold"
+msgstr "Længdetærskel"
+
+#: gal/e-table/e-table-group-container.c:946
+#: gal/e-table/e-table-group-container.c:947 gal/e-table/e-table.c:3320
+#: gal/e-table/e-tree.c:3293 gal/e-table/e-tree.c:3294
+msgid "Uniform row height"
+msgstr "Ens rækkehøjde"
+
+#: gal/e-table/e-table-group-container.c:953
+#: gal/e-table/e-table-group-container.c:954
+msgid "Frozen"
+msgstr "Fryst"
+
+#: gal/e-table/e-table-group-container.c:974
+msgid "Minimum width"
+msgstr "Min. bredde"
+
+#: gal/e-table/e-table-group-container.c:975
+msgid "Minimum Width"
+msgstr "Minimumsbredde"
+
+#: gal/e-table/e-table-header-item.c:1471
+msgid "Customize Current View"
+msgstr "Tilpas aktuel visning"
+
+#: gal/e-table/e-table-header-item.c:1491
+msgid "Sort Ascending"
+msgstr "Sortér stigende"
+
+#: gal/e-table/e-table-header-item.c:1492
+msgid "Sort Descending"
+msgstr "Sortér faldende"
+
+#: gal/e-table/e-table-header-item.c:1493
+msgid "Unsort"
+msgstr "Rod rundt"
+
+#: gal/e-table/e-table-header-item.c:1495
+msgid "Group By This Field"
+msgstr "Gruppér efter dette felt"
+
+#: gal/e-table/e-table-header-item.c:1496
+msgid "Group By Box"
+msgstr "Gruppér efter boks"
+
+#: gal/e-table/e-table-header-item.c:1498
+msgid "Remove This Column"
+msgstr "Fjern denne kolonne"
+
+#: gal/e-table/e-table-header-item.c:1499
+msgid "Add a Column..."
+msgstr "Tilføj kolonne..."
+
+#: gal/e-table/e-table-header-item.c:1501
+msgid "Alignment"
+msgstr "Justering"
+
+#: gal/e-table/e-table-header-item.c:1502
+msgid "Best Fit"
+msgstr "Bedste tilpasning"
+
+#: gal/e-table/e-table-header-item.c:1503
+msgid "Format Columns..."
+msgstr "Formatér kolonner..."
+
+#: gal/e-table/e-table-header-item.c:1505
+msgid "Customize Current View..."
+msgstr "Tilpas aktuel visning..."
+
+#: gal/e-table/e-table-header-item.c:1816
+msgid "Fontset"
+msgstr "Skrifttype"
+
+#: gal/e-table/e-table-header-item.c:1837 gal/e-table/e-table-sorter.c:172
+msgid "Sort Info"
+msgstr "Sortér info"
+
+#: gal/e-table/e-table-header-item.c:1844
+#: gal/menus/gal-view-factory-etable.c:37
+msgid "Table"
+msgstr "Tabel"
+
+#: gal/e-table/e-table-header-item.c:1851
+msgid "Tree"
+msgstr "Træ"
+
+#: gal/e-table/e-table.c:3327
+msgid "Always Search"
+msgstr "Søg altid"
+
+#: gal/e-table/e-table.c:3334
+msgid "Use click to add"
+msgstr "Tilføj ved at klikke"
+
+#: gal/e-table/e-tree-selection-model.c:781
+#: gal/widgets/e-selection-model-array.c:543
+msgid "Cursor Row"
+msgstr "Markørrække"
+
+#: gal/e-table/e-tree-selection-model.c:788
+#: gal/widgets/e-selection-model-array.c:550
+msgid "Cursor Column"
+msgstr "Markørkolonne"
+
+#: gal/e-table/e-tree.c:3286 gal/e-table/e-tree.c:3287
+msgid "ETree table adapter"
+msgstr "ETree-tabel-adapter"
+
+#: gal/e-table/e-tree.c:3300 gal/e-table/e-tree.c:3301
+msgid "Always search"
+msgstr "Søg altid"
+
+#: gal/e-table/e-tree.c:3307
+msgid "Retro Look"
+msgstr "Retro-udseende"
+
+#: gal/e-table/e-tree.c:3308
+msgid "Draw lines and +/- expanders."
+msgstr "Tegn linjer og \"+/-\"-udviderere."
+
+#: gal/e-table/e-tree.c:3314
+msgid "Expander Size"
+msgstr "Udviderstørrelse"
+
+#: gal/e-table/e-tree.c:3315
+msgid "Size of the expander arrow"
+msgstr "Størrelse på udvider-pilen"
+
+#: gal/e-text/e-text.c:2696
+msgid "Select All"
+msgstr "Markér alt"
+
+#: gal/e-text/e-text.c:2708
+msgid "Input Methods"
+msgstr "Indtastningsmetoder"
+
+#: gal/e-text/e-text.c:3467 gal/e-text/e-text.c:3468
+msgid "Event Processor"
+msgstr "Hændelsesbehandler"
+
+#: gal/e-text/e-text.c:3474 gal/e-text/e-text.c:3475
+msgid "Text"
+msgstr "Tekst"
+
+#: gal/e-text/e-text.c:3481 gal/e-text/e-text.c:3482
+msgid "Bold"
+msgstr "Fed"
+
+#: gal/e-text/e-text.c:3488 gal/e-text/e-text.c:3489
+msgid "Strikeout"
+msgstr "Udstreget"
+
+#: gal/e-text/e-text.c:3495 gal/e-text/e-text.c:3496
+msgid "Anchor"
+msgstr "Anker"
+
+#: gal/e-text/e-text.c:3503 gal/e-text/e-text.c:3504
+msgid "Justification"
+msgstr "Justering"
+
+#: gal/e-text/e-text.c:3510 gal/e-text/e-text.c:3511
+msgid "Clip Width"
+msgstr "Klipbredde"
+
+#: gal/e-text/e-text.c:3517 gal/e-text/e-text.c:3518
+msgid "Clip Height"
+msgstr "Kliphøjde"
+
+#: gal/e-text/e-text.c:3524 gal/e-text/e-text.c:3525
+msgid "Clip"
+msgstr "Klip"
+
+#: gal/e-text/e-text.c:3531 gal/e-text/e-text.c:3532
+msgid "Fill clip rectangle"
+msgstr "Udfyld kliprektangel"
+
+#: gal/e-text/e-text.c:3538 gal/e-text/e-text.c:3539
+msgid "X Offset"
+msgstr "Vandret afstand"
+
+#: gal/e-text/e-text.c:3545 gal/e-text/e-text.c:3546
+msgid "Y Offset"
+msgstr "Lodret afstand"
+
+#: gal/e-text/e-text.c:3552 gal/e-text/e-text.c:3553
+msgid "Fill color"
+msgstr "Udfyldningsfarve"
+
+#: gal/e-text/e-text.c:3559 gal/e-text/e-text.c:3560 gal/e-text/e-text.c:3567
+#: gal/e-text/e-text.c:3568
+msgid "GDK fill color"
+msgstr "GDK-udfyldningsfarve"
+
+#: gal/e-text/e-text.c:3574 gal/e-text/e-text.c:3575
+msgid "Fill stipple"
+msgstr "Udfyldningssting"
+
+#: gal/e-text/e-text.c:3581 gal/e-text/e-text.c:3582
+msgid "Text width"
+msgstr "Tekstbredde"
+
+#: gal/e-text/e-text.c:3588 gal/e-text/e-text.c:3589
+msgid "Text height"
+msgstr "Teksthøjde"
+
+#: gal/e-text/e-text.c:3603 gal/e-text/e-text.c:3604
+msgid "Use ellipsis"
+msgstr "Benyt tre prikker"
+
+#: gal/e-text/e-text.c:3610 gal/e-text/e-text.c:3611
+msgid "Ellipsis"
+msgstr "Tre prikker"
+
+#: gal/e-text/e-text.c:3617 gal/e-text/e-text.c:3618
+msgid "Line wrap"
+msgstr "Linjeombrydning"
+
+#: gal/e-text/e-text.c:3624 gal/e-text/e-text.c:3625
+msgid "Break characters"
+msgstr "Ombryd tegn"
+
+#: gal/e-text/e-text.c:3631 gal/e-text/e-text.c:3632
+msgid "Max lines"
+msgstr "Maks. linjer"
+
+#: gal/e-text/e-text.c:3653 gal/e-text/e-text.c:3654
+msgid "Draw borders"
+msgstr "Tegn kanter"
+
+#: gal/e-text/e-text.c:3660 gal/e-text/e-text.c:3661
+msgid "Allow newlines"
+msgstr "Tillad linjeskift"
+
+#: gal/e-text/e-text.c:3667 gal/e-text/e-text.c:3668
+msgid "Draw background"
+msgstr "Tegn baggrund"
+
+#: gal/e-text/e-text.c:3674 gal/e-text/e-text.c:3675
+msgid "Draw button"
+msgstr "Tegn knap"
+
+#: gal/e-text/e-text.c:3681 gal/e-text/e-text.c:3682
+msgid "Cursor position"
+msgstr "Markørposition"
+
+#: gal/e-text/e-text.c:3688 gal/e-text/e-text.c:3689
+msgid "IM Context"
+msgstr "IM-kontekst"
+
+#: gal/e-text/e-text.c:3695 gal/e-text/e-text.c:3696
+msgid "Handle Popup"
+msgstr "Håndtagspopop"
+
+#: gal/menus/gal-define-views-dialog.c:74
+#: gal/menus/gal-define-views-model.c:185
+msgid "Collection"
+msgstr "Samling"
+
+#: gal/menus/gal-define-views-dialog.c:312
+#: gal/menus/gal-define-views.glade.h:4
+#, no-c-format
+msgid "Define Views for %s"
+msgstr "Definér visninger for %s"
+
+#: gal/menus/gal-define-views-dialog.c:320
+#: gal/menus/gal-define-views-dialog.c:322
+msgid "Define Views"
+msgstr "Definér visninger"
+
+#: gal/menus/gal-define-views.glade.h:2
+#, no-c-format
+msgid "Define Views for \"%s\""
+msgstr "Definér visninger for '%s'"
+
+#: gal/menus/gal-define-views.glade.h:5
+msgid "_Edit..."
+msgstr "_Redigér..."
+
+#: gal/menus/gal-view-instance-save-as-dialog.c:183
+msgid "Instance"
+msgstr "Instans"
+
+#: gal/menus/gal-view-instance-save-as-dialog.c:229
+msgid "Save Current View"
+msgstr "Gem nuværende visning"
+
+#: gal/menus/gal-view-instance-save-as-dialog.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: gal/menus/gal-view-instance-save-as-dialog.glade.h:2
+#: gal/menus/gal-view-new-dialog.glade.h:1
+#: gal/widgets/e-categories-master-list-dialog.glade.h:1
+#: gal/widgets/gal-categories.glade.h:1
+msgid "*"
+msgstr "*"
+
+#: gal/menus/gal-view-instance-save-as-dialog.glade.h:3
+msgid "_Create new view"
+msgstr "_Opret ny visning"
+
+#: gal/menus/gal-view-instance-save-as-dialog.glade.h:4
+msgid "_Name:"
+msgstr "_Navn:"
+
+#: gal/menus/gal-view-instance-save-as-dialog.glade.h:5
+msgid "_Replace existing view"
+msgstr "_Erstat eksisterende visning"
+
+#: gal/menus/gal-view-instance.c:574
+msgid "Custom View"
+msgstr "Tilpasset visning"
+
+#: gal/menus/gal-view-instance.c:575
+msgid "Save Custom View"
+msgstr "Gem tilpasset visning"
+
+#: gal/menus/gal-view-instance.c:579
+msgid "Define Views..."
+msgstr "Definér visninger..."
+
+#: gal/menus/gal-view-new-dialog.c:70
+msgid "Name"
+msgstr "Navn"
+
+#: gal/menus/gal-view-new-dialog.c:77
+msgid "Factory"
+msgstr "Fabrik"
+
+#: gal/menus/gal-view-new-dialog.c:108
+msgid "Define New View"
+msgstr "Definér ny visning"
+
+#: gal/menus/gal-view-new-dialog.glade.h:2
+msgid "Name of new view:"
+msgstr "Navn på ny visning:"
+
+#: gal/menus/gal-view-new-dialog.glade.h:3
+msgid "Type of view:"
+msgstr "Type af visning:"
+
+#: gal/shortcut-bar/e-group-bar.c:541
+#, c-format
+msgid "Group %i"
+msgstr "Gruppe %i"
+
+#. This is the default custom color
+#: gal/widgets/color-palette.c:394
+msgid "custom"
+msgstr "egendefineret"
+
+#. "Custom" color - we'll pop up a GnomeColorPicker
+#: gal/widgets/color-palette.c:436
+msgid "Custom Color:"
+msgstr "Egendefineret farve:"
+
+#: gal/widgets/color-palette.c:444
+msgid "Choose Custom Color"
+msgstr "Vælg egen farve"
+
+#: gal/widgets/color-palette.c:577
+msgid "black"
+msgstr "sort"
+
+#: gal/widgets/color-palette.c:578
+msgid "light brown"
+msgstr "lysebrun"
+
+#: gal/widgets/color-palette.c:579
+msgid "brown gold"
+msgstr "gyldenbrun"
+
+#: gal/widgets/color-palette.c:580
+msgid "dark green #2"
+msgstr "mørkegrøn 2"
+
+#: gal/widgets/color-palette.c:581
+msgid "navy"
+msgstr "marine"
+
+#: gal/widgets/color-palette.c:582 gal/widgets/color-palette.c:638
+msgid "dark blue"
+msgstr "mørkeblå"
+
+#: gal/widgets/color-palette.c:583
+msgid "purple #2"
+msgstr "lilla 2"
+
+#: gal/widgets/color-palette.c:584
+msgid "very dark gray"
+msgstr "meget mørkegrå"
+
+#: gal/widgets/color-palette.c:587 gal/widgets/color-palette.c:643
+msgid "dark red"
+msgstr "mørkerød"
+
+#: gal/widgets/color-palette.c:588
+msgid "red-orange"
+msgstr "rødorange"
+
+#: gal/widgets/color-palette.c:589
+msgid "gold"
+msgstr "gylden"
+
+#: gal/widgets/color-palette.c:590
+msgid "dark green"
+msgstr "mørkegrøn"
+
+#: gal/widgets/color-palette.c:591 gal/widgets/color-palette.c:644
+msgid "dull blue"
+msgstr "sløv blå"
+
+#: gal/widgets/color-palette.c:592 gal/widgets/color-palette.c:645
+msgid "blue"
+msgstr "blå"
+
+#: gal/widgets/color-palette.c:593
+msgid "dull purple"
+msgstr "sløv lilla"
+
+#: gal/widgets/color-palette.c:594
+msgid "dark grey"
+msgstr "mørkegrå"
+
+#: gal/widgets/color-palette.c:597
+msgid "red"
+msgstr "rød"
+
+#: gal/widgets/color-palette.c:598
+msgid "orange"
+msgstr "orange"
+
+#: gal/widgets/color-palette.c:599
+msgid "lime"
+msgstr "lime"
+
+#: gal/widgets/color-palette.c:600
+msgid "dull green"
+msgstr "sløv grøn"
+
+#: gal/widgets/color-palette.c:601
+msgid "dull blue #2"
+msgstr "sløv blå 2"
+
+#: gal/widgets/color-palette.c:602
+msgid "sky blue #2"
+msgstr "himmelblå 2"
+
+#: gal/widgets/color-palette.c:603 gal/widgets/color-palette.c:642
+msgid "purple"
+msgstr "lilla"
+
+#: gal/widgets/color-palette.c:604
+msgid "gray"
+msgstr "grå"
+
+#: gal/widgets/color-palette.c:607 gal/widgets/color-palette.c:639
+msgid "magenta"
+msgstr "magenta"
+
+#: gal/widgets/color-palette.c:608
+msgid "bright orange"
+msgstr "klar orange"
+
+#: gal/widgets/color-palette.c:609 gal/widgets/color-palette.c:640
+msgid "yellow"
+msgstr "gul"
+
+#: gal/widgets/color-palette.c:610
+msgid "green"
+msgstr "grøn"
+
+#: gal/widgets/color-palette.c:611 gal/widgets/color-palette.c:641
+msgid "cyan"
+msgstr "turkis"
+
+#: gal/widgets/color-palette.c:612
+msgid "bright blue"
+msgstr "klar blå"
+
+#: gal/widgets/color-palette.c:613 gal/widgets/color-palette.c:630
+msgid "red purple"
+msgstr "rødlilla"
+
+#: gal/widgets/color-palette.c:614
+msgid "light grey"
+msgstr "lysegrå"
+
+#: gal/widgets/color-palette.c:617 gal/widgets/color-palette.c:634
+msgid "pink"
+msgstr "pink"
+
+#: gal/widgets/color-palette.c:618
+msgid "light orange"
+msgstr "lyseorange"
+
+#: gal/widgets/color-palette.c:619 gal/widgets/color-palette.c:631
+msgid "light yellow"
+msgstr "lysegul"
+
+#: gal/widgets/color-palette.c:620
+msgid "light green"
+msgstr "lysegrøn"
+
+#: gal/widgets/color-palette.c:621
+msgid "light cyan"
+msgstr "lyseturkis"
+
+#: gal/widgets/color-palette.c:622 gal/widgets/color-palette.c:632
+msgid "light blue"
+msgstr "lyseblå"
+
+#: gal/widgets/color-palette.c:623 gal/widgets/color-palette.c:636
+msgid "light purple"
+msgstr "lyslilla"
+
+#: gal/widgets/color-palette.c:624
+msgid "white"
+msgstr "hvid"
+
+#: gal/widgets/color-palette.c:629
+msgid "purplish blue"
+msgstr "purpurblå"
+
+#: gal/widgets/color-palette.c:633
+msgid "dark purple"
+msgstr "mørklilla"
+
+#: gal/widgets/color-palette.c:635
+msgid "sky blue"
+msgstr "himmelblå"
+
+#: gal/widgets/e-categories-master-list-array.c:67
+msgid "Birthday"
+msgstr "Fødselsdag"
+
+#: gal/widgets/e-categories-master-list-array.c:68
+msgid "Business"
+msgstr "Forretning"
+
+#: gal/widgets/e-categories-master-list-array.c:69
+msgid "Competition"
+msgstr "Konkurrence"
+
+#: gal/widgets/e-categories-master-list-array.c:70
+msgid "Favorites"
+msgstr "Favoritter"
+
+#: gal/widgets/e-categories-master-list-array.c:71
+msgid "Gifts"
+msgstr "Gaver"
+
+#: gal/widgets/e-categories-master-list-array.c:72
+msgid "Goals/Objectives"
+msgstr "Mål"
+
+#: gal/widgets/e-categories-master-list-array.c:73
+msgid "Holiday"
+msgstr "Ferie"
+
+#: gal/widgets/e-categories-master-list-array.c:74
+msgid "Holiday Cards"
+msgstr "Feriekort"
+
+#: gal/widgets/e-categories-master-list-array.c:75
+msgid "Hot Contacts"
+msgstr "Hotte kontakter"
+
+#: gal/widgets/e-categories-master-list-array.c:76
+msgid "Ideas"
+msgstr "Ideér"
+
+#: gal/widgets/e-categories-master-list-array.c:77
+msgid "International"
+msgstr "Internationalt"
+
+#: gal/widgets/e-categories-master-list-array.c:78
+msgid "Key Customer"
+msgstr "Nøglekunde"
+
+#: gal/widgets/e-categories-master-list-array.c:79
+msgid "Miscellaneous"
+msgstr "Diverse"
+
+#: gal/widgets/e-categories-master-list-array.c:80
+msgid "Personal"
+msgstr "Personligt"
+
+#: gal/widgets/e-categories-master-list-array.c:81
+msgid "Phone Calls"
+msgstr "Telefonopkald"
+
+#: gal/widgets/e-categories-master-list-array.c:82
+msgid "Status"
+msgstr "Status"
+
+#: gal/widgets/e-categories-master-list-array.c:83
+msgid "Strategies"
+msgstr "Strategier"
+
+#: gal/widgets/e-categories-master-list-array.c:84
+msgid "Suppliers"
+msgstr "Leverandører"
+
+#: gal/widgets/e-categories-master-list-array.c:85
+msgid "Time & Expenses"
+msgstr "Tid og udgifter"
+
+#: gal/widgets/e-categories-master-list-array.c:86
+msgid "VIP"
+msgstr "VIP"
+
+#: gal/widgets/e-categories-master-list-array.c:87
+msgid "Waiting"
+msgstr "Ventende"
+
+#: gal/widgets/e-categories-master-list-dialog-model.c:192
+#: gal/widgets/e-categories-master-list-dialog.c:143
+#: gal/widgets/e-categories-master-list-option-menu.c:168
+msgid "ECML"
+msgstr "ECML"
+
+#: gal/widgets/e-categories-master-list-dialog-model.c:193
+#: gal/widgets/e-categories-master-list-dialog.c:144
+#: gal/widgets/e-categories-master-list-option-menu.c:169
+msgid "ECategoriesMasterListCombo"
+msgstr "ECategoriesMasterListCombo"
+
+#: gal/widgets/e-categories-master-list-dialog.c:213
+msgid "* Click here to add a category *"
+msgstr "* Klik her for at tilføje en kategori *"
+
+#: gal/widgets/e-categories-master-list-dialog.c:214
+msgid "Category"
+msgstr "kategori"
+
+#: gal/widgets/e-categories-master-list-dialog.glade.h:2
+msgid "Add Category"
+msgstr "Tilføj kategori"
+
+#: gal/widgets/e-categories-master-list-dialog.glade.h:3
+msgid "Edit Category"
+msgstr "Redigér kategori"
+
+#: gal/widgets/e-categories-master-list-dialog.glade.h:4
+msgid "Edit Global Category List"
+msgstr "Redigér global kategoriliste"
+
+#: gal/widgets/e-categories-master-list-dialog.glade.h:5
+msgid "_Edit category:"
+msgstr "_Redigér kategori:"
+
+#: gal/widgets/e-categories-master-list-dialog.glade.h:6
+msgid "_New category:"
+msgstr "_Ny kategori:"
+
+#: gal/widgets/e-categories-master-list-option-menu.c:69
+msgid "All Categories"
+msgstr "Alle kategorier"
+
+#: gal/widgets/e-categories.c:116 gal/widgets/e-categories.c:117
+msgid "Categories"
+msgstr "Kategorier"
+
+#: gal/widgets/e-categories.c:394
+msgid "Add to global category list"
+msgstr "Tilføj til global kategoriliste"
+
+#: gal/widgets/e-categories.c:395
+msgid "Add all to global category list"
+msgstr "Tilføj alt til global kategoriliste"
+
+#: gal/widgets/e-categories.c:396
+msgid "Remove from global category list"
+msgstr "Fjern fra global kategoriliste"
+
+#: gal/widgets/e-categories.c:397
+msgid "Remove all from global category list"
+msgstr "Fjern alt fra global kategoriliste"
+
+#: gal/widgets/e-categories.c:542
+msgid "Edit Categories"
+msgstr "Redigér kategorier"
+
+#: gal/widgets/e-selection-model.c:210
+msgid "Sorter"
+msgstr "Sortér"
+
+#: gal/widgets/e-selection-model.c:217
+msgid "Selection Mode"
+msgstr "Markeringstilstand"
+
+#: gal/widgets/e-selection-model.c:225
+msgid "Cursor Mode"
+msgstr "Markørtilstand"
+
+#: gal/widgets/gal-categories.glade.h:2
+msgid "Edit Master Category List..."
+msgstr "Redigér hovedkategorilisten..."
+
+#: gal/widgets/gal-categories.glade.h:3
+msgid "Item(s) belong to these _categories:"
+msgstr "Elementer tilhører disse _kategorier:"
+
+#: gal/widgets/gal-categories.glade.h:4
+msgid "_Available Categories:"
+msgstr "_Tilgængelige kategorier:"
+
+#: gal/widgets/gal-categories.glade.h:5
+msgid "categories"
+msgstr "kategorier"
+
+#~ msgid "Handle Size"
+#~ msgstr "Håndtagsstørrelse"
+
+#~ msgid "Quantum"
+#~ msgstr "Kvantum"
+
+#~ msgid ""
+#~ "The current view will replace the given view.  Any folders\n"
+#~ "set to this view wil be replaced with the current view."
+#~ msgstr ""
+#~ "Den aktuelle visning vil erstatte den givne visning. Alle\n"
+#~ "mapper der er sat til denne visning vil blive erstattet med\n"
+#~ "den aktuelle visning."
+
+#~ msgid "This will create a new View."
+#~ msgstr "Dette vil oprette en ny visning."
+
+#~ msgid "Baltic"
+#~ msgstr "Baltisk"
+
+#~ msgid "Central European"
+#~ msgstr "Centraleuropæisk"
+
+#~ msgid "Chinese"
+#~ msgstr "Kinesisk"
+
+#~ msgid "Cyrillic"
+#~ msgstr "Kyrillisk"
+
+#~ msgid "Japanese"
+#~ msgstr "Japansk"
+
+#~ msgid "Korean"
+#~ msgstr "Koreansk"
+
+#~ msgid "Turkish"
+#~ msgstr "Tyrkisk"
+
+#~ msgid "Western European"
+#~ msgstr "Vesteuropæisk"
+
+#~ msgid "Traditional"
+#~ msgstr "Traditionelt"
+
+#~ msgid "Simplified"
+#~ msgstr "Forenklet"
+
+#~ msgid "Ukrainian"
+#~ msgstr "Ukrainsk"
+
+#~ msgid "Unknown character set: %s"
+#~ msgstr "Ukendt tegnsæt: %s"
+
+#~ msgid "Enter the character set to use"
+#~ msgstr "Indtast det tegnsæt der skal benyttes"
+
+#~ msgid "Other..."
+#~ msgstr "Andet..."

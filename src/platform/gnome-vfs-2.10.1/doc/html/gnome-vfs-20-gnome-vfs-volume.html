@@ -1,0 +1,274 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>GnomeVFSVolume</title><meta name="generator" content="DocBook XSL Stylesheets V1.65.1"><link rel="home" href="index.html" title="GnomeVFS - Filesystem Abstraction library"><link rel="up" href="volumes.html" title="Volumes and Drives Handling"><link rel="previous" href="volumes.html" title="Volumes and Drives Handling"><link rel="next" href="gnome-vfs-20-gnome-vfs-drive.html" title="GnomeVFSDrive"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="about.html" title="Introduction to GnomeVFS"><link rel="chapter" href="data-types.html" title="Basic Data Types"><link rel="chapter" href="gnome-vfs-file-and-dirs-ops.html" title="Files and Directories Manipulation"><link rel="chapter" href="volumes.html" title="Volumes and Drives Handling"><link rel="chapter" href="networking.html" title="Networking"><link rel="chapter" href="mime-registry.html" title="MIME Registry"><link rel="chapter" href="modules.html" title="Filesystem Modules"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="volumes.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="volumes.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">GnomeVFS - Filesystem Abstraction library</th><td><a accesskey="n" href="gnome-vfs-20-gnome-vfs-drive.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="gnome-vfs-20-gnome-vfs-volume"></a><div class="titlepage"><div></div><div></div></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">GnomeVFSVolume</span></h2><p>GnomeVFSVolume &#8212; Abstraction for a mounted file system or a network location.</p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><a name="GnomeVFSVolume"></a><pre class="synopsis">
+
+
+
+#define     <a href="gnome-vfs-20-gnome-vfs-volume.html#GNOME-IS-VFS-VOLUME:CAPS">GNOME_IS_VFS_VOLUME</a>             (o)
+#define     <a href="gnome-vfs-20-gnome-vfs-volume.html#GNOME-IS-VFS-VOLUME-CLASS:CAPS">GNOME_IS_VFS_VOLUME_CLASS</a>       (k)
+#define     <a href="gnome-vfs-20-gnome-vfs-volume.html#GNOME-VFS-TYPE-VOLUME:CAPS">GNOME_VFS_TYPE_VOLUME</a>
+#define     <a href="gnome-vfs-20-gnome-vfs-volume.html#GNOME-VFS-VOLUME:CAPS">GNOME_VFS_VOLUME</a>                (o)
+#define     <a href="gnome-vfs-20-gnome-vfs-volume.html#GNOME-VFS-VOLUME-CLASS:CAPS">GNOME_VFS_VOLUME_CLASS</a>          (k)
+            <a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume-struct">GnomeVFSVolume</a>;
+            <a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolumeClass">GnomeVFSVolumeClass</a>;
+void        (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolumeOpCallback">*GnomeVFSVolumeOpCallback</a>)     (gboolean succeeded,
+                                             char *error,
+                                             char *detailed_error,
+                                             gpointer data);
+enum        <a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolumeType">GnomeVFSVolumeType</a>;
+gint        <a href="gnome-vfs-20-gnome-vfs-volume.html#gnome-vfs-volume-compare">gnome_vfs_volume_compare</a>        (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *a,
+                                             <a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *b);
+void        <a href="gnome-vfs-20-gnome-vfs-volume.html#gnome-vfs-volume-eject">gnome_vfs_volume_eject</a>          (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume,
+                                             <a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolumeOpCallback">GnomeVFSVolumeOpCallback</a> callback,
+                                             gpointer user_data);
+char*       <a href="gnome-vfs-20-gnome-vfs-volume.html#gnome-vfs-volume-get-activation-uri">gnome_vfs_volume_get_activation_uri</a>
+                                            (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);
+char*       <a href="gnome-vfs-20-gnome-vfs-volume.html#gnome-vfs-volume-get-device-path">gnome_vfs_volume_get_device_path</a>
+                                            (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);
+<a href="gnome-vfs-20-gnome-vfs-drive.html#GnomeVFSDeviceType">GnomeVFSDeviceType</a> <a href="gnome-vfs-20-gnome-vfs-volume.html#gnome-vfs-volume-get-device-type">gnome_vfs_volume_get_device_type</a>
+                                            (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);
+char*       <a href="gnome-vfs-20-gnome-vfs-volume.html#gnome-vfs-volume-get-display-name">gnome_vfs_volume_get_display_name</a>
+                                            (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);
+<a href="gnome-vfs-20-gnome-vfs-drive.html#GnomeVFSDrive">GnomeVFSDrive</a>* <a href="gnome-vfs-20-gnome-vfs-volume.html#gnome-vfs-volume-get-drive">gnome_vfs_volume_get_drive</a>   (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);
+char*       <a href="gnome-vfs-20-gnome-vfs-volume.html#gnome-vfs-volume-get-filesystem-type">gnome_vfs_volume_get_filesystem_type</a>
+                                            (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);
+char*       <a href="gnome-vfs-20-gnome-vfs-volume.html#gnome-vfs-volume-get-hal-udi">gnome_vfs_volume_get_hal_udi</a>    (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);
+char*       <a href="gnome-vfs-20-gnome-vfs-volume.html#gnome-vfs-volume-get-icon">gnome_vfs_volume_get_icon</a>       (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);
+gulong      <a href="gnome-vfs-20-gnome-vfs-volume.html#gnome-vfs-volume-get-id">gnome_vfs_volume_get_id</a>         (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);
+GType       <a href="gnome-vfs-20-gnome-vfs-volume.html#gnome-vfs-volume-get-type">gnome_vfs_volume_get_type</a>       (void);
+<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolumeType">GnomeVFSVolumeType</a> <a href="gnome-vfs-20-gnome-vfs-volume.html#gnome-vfs-volume-get-volume-type">gnome_vfs_volume_get_volume_type</a>
+                                            (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);
+gboolean    <a href="gnome-vfs-20-gnome-vfs-volume.html#gnome-vfs-volume-handles-trash">gnome_vfs_volume_handles_trash</a>  (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);
+gboolean    <a href="gnome-vfs-20-gnome-vfs-volume.html#gnome-vfs-volume-is-mounted">gnome_vfs_volume_is_mounted</a>     (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);
+gboolean    <a href="gnome-vfs-20-gnome-vfs-volume.html#gnome-vfs-volume-is-read-only">gnome_vfs_volume_is_read_only</a>   (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);
+gboolean    <a href="gnome-vfs-20-gnome-vfs-volume.html#gnome-vfs-volume-is-user-visible">gnome_vfs_volume_is_user_visible</a>
+                                            (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);
+<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a>* <a href="gnome-vfs-20-gnome-vfs-volume.html#gnome-vfs-volume-ref">gnome_vfs_volume_ref</a>        (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);
+GType       <a href="gnome-vfs-20-gnome-vfs-volume.html#gnome-vfs-volume-type-get-type">gnome_vfs_volume_type_get_type</a>  (void);
+void        <a href="gnome-vfs-20-gnome-vfs-volume.html#gnome-vfs-volume-unmount">gnome_vfs_volume_unmount</a>        (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume,
+                                             <a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolumeOpCallback">GnomeVFSVolumeOpCallback</a> callback,
+                                             gpointer user_data);
+void        <a href="gnome-vfs-20-gnome-vfs-volume.html#gnome-vfs-volume-unref">gnome_vfs_volume_unref</a>          (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);
+void        <a href="gnome-vfs-20-gnome-vfs-volume.html#gnome-vfs-connect-to-server">gnome_vfs_connect_to_server</a>     (char *uri,
+                                             char *display_name,
+                                             char *icon);
+</pre></div><div class="refsect1" lang="en"><a name="id2892784"></a><h2>Object Hierarchy</h2><pre class="synopsis">
+
+  GObject
+   +----GnomeVFSVolume
+</pre></div><div class="refsect1" lang="en"><a name="id2892804"></a><h2>Description</h2><p>
+
+</p></div><div class="refsect1" lang="en"><a name="id2892814"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2892820"></a><h3><a name="GNOME-IS-VFS-VOLUME:CAPS"></a>GNOME_IS_VFS_VOLUME()</h3><a class="indexterm" name="id2892831"></a><pre class="programlisting">#define GNOME_IS_VFS_VOLUME(o)       (G_TYPE_CHECK_INSTANCE_TYPE ((o), GNOME_VFS_TYPE_VOLUME))
+</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>o</tt></i> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2892865"></a><h3><a name="GNOME-IS-VFS-VOLUME-CLASS:CAPS"></a>GNOME_IS_VFS_VOLUME_CLASS()</h3><a class="indexterm" name="id2892876"></a><pre class="programlisting">#define GNOME_IS_VFS_VOLUME_CLASS(k) (G_TYPE_CHECK_CLASS_TYPE ((k), GNOME_VFS_TYPE_VOLUME))
+</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>k</tt></i> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2892910"></a><h3><a name="GNOME-VFS-TYPE-VOLUME:CAPS"></a>GNOME_VFS_TYPE_VOLUME</h3><a class="indexterm" name="id2892921"></a><pre class="programlisting">#define GNOME_VFS_TYPE_VOLUME        (gnome_vfs_volume_get_type ())
+</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2892937"></a><h3><a name="GNOME-VFS-VOLUME:CAPS"></a>GNOME_VFS_VOLUME()</h3><a class="indexterm" name="id2892948"></a><pre class="programlisting">#define GNOME_VFS_VOLUME(o)          (G_TYPE_CHECK_INSTANCE_CAST ((o), GNOME_VFS_TYPE_VOLUME, GnomeVFSVolume))
+</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>o</tt></i> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2892982"></a><h3><a name="GNOME-VFS-VOLUME-CLASS:CAPS"></a>GNOME_VFS_VOLUME_CLASS()</h3><a class="indexterm" name="id2892993"></a><pre class="programlisting">#define GNOME_VFS_VOLUME_CLASS(k)    (G_TYPE_CHECK_CLASS_CAST((k), GNOME_VFS_TYPE_VOLUME, GnomeVFSVolumeClass))
+</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>k</tt></i> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2893027"></a><h3><a name="GnomeVFSVolume-struct"></a>GnomeVFSVolume</h3><a class="indexterm" name="id2893039"></a><pre class="programlisting">typedef struct _GnomeVFSVolume GnomeVFSVolume;</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2893054"></a><h3><a name="GnomeVFSVolumeClass"></a>GnomeVFSVolumeClass</h3><a class="indexterm" name="id2893064"></a><pre class="programlisting">typedef struct {
+	GObjectClass parent_class;
+} GnomeVFSVolumeClass;
+</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2893080"></a><h3><a name="GnomeVFSVolumeOpCallback"></a>GnomeVFSVolumeOpCallback ()</h3><a class="indexterm" name="id2893091"></a><pre class="programlisting">void        (*GnomeVFSVolumeOpCallback)     (gboolean succeeded,
+                                             char *error,
+                                             char *detailed_error,
+                                             gpointer data);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>succeeded</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>error</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>detailed_error</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>data</tt></i> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2893201"></a><h3><a name="GnomeVFSVolumeType"></a>enum GnomeVFSVolumeType</h3><a class="indexterm" name="id2893212"></a><pre class="programlisting">typedef enum {
+	GNOME_VFS_VOLUME_TYPE_MOUNTPOINT,
+	GNOME_VFS_VOLUME_TYPE_VFS_MOUNT,
+	GNOME_VFS_VOLUME_TYPE_CONNECTED_SERVER
+} GnomeVFSVolumeType;
+</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2893229"></a><h3><a name="gnome-vfs-volume-compare"></a>gnome_vfs_volume_compare ()</h3><a class="indexterm" name="id2893240"></a><pre class="programlisting">gint        gnome_vfs_volume_compare        (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *a,
+                                             <a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *b);</pre><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>a</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>b</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+</td></tr></tbody></table></div><p>Since  2.6
+</p></div><hr><div class="refsect2" lang="en"><a name="id2893325"></a><h3><a name="gnome-vfs-volume-eject"></a>gnome_vfs_volume_eject ()</h3><a class="indexterm" name="id2893336"></a><pre class="programlisting">void        gnome_vfs_volume_eject          (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume,
+                                             <a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolumeOpCallback">GnomeVFSVolumeOpCallback</a> callback,
+                                             gpointer user_data);</pre><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>volume</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>callback</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>user_data</tt></i> :</span></td><td>
+</td></tr></tbody></table></div><p>Since  2.6
+</p></div><hr><div class="refsect2" lang="en"><a name="id2893433"></a><h3><a name="gnome-vfs-volume-get-activation-uri"></a>gnome_vfs_volume_get_activation_uri ()</h3><a class="indexterm" name="id2893445"></a><pre class="programlisting">char*       gnome_vfs_volume_get_activation_uri
+                                            (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);</pre><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>volume</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> a newly allocated string
+
+</td></tr></tbody></table></div><p>Since  2.6
+</p></div><hr><div class="refsect2" lang="en"><a name="id2893510"></a><h3><a name="gnome-vfs-volume-get-device-path"></a>gnome_vfs_volume_get_device_path ()</h3><a class="indexterm" name="id2893521"></a><pre class="programlisting">char*       gnome_vfs_volume_get_device_path
+                                            (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);</pre><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>volume</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> a newly allocated string
+
+</td></tr></tbody></table></div><p>Since  2.6
+</p></div><hr><div class="refsect2" lang="en"><a name="id2893586"></a><h3><a name="gnome-vfs-volume-get-device-type"></a>gnome_vfs_volume_get_device_type ()</h3><a class="indexterm" name="id2893598"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-drive.html#GnomeVFSDeviceType">GnomeVFSDeviceType</a> gnome_vfs_volume_get_device_type
+                                            (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);</pre><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>volume</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+</td></tr></tbody></table></div><p>Since  2.6
+</p></div><hr><div class="refsect2" lang="en"><a name="id2893663"></a><h3><a name="gnome-vfs-volume-get-display-name"></a>gnome_vfs_volume_get_display_name ()</h3><a class="indexterm" name="id2893676"></a><pre class="programlisting">char*       gnome_vfs_volume_get_display_name
+                                            (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);</pre><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>volume</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> a newly allocated string
+
+</td></tr></tbody></table></div><p>Since  2.6
+</p></div><hr><div class="refsect2" lang="en"><a name="id2893740"></a><h3><a name="gnome-vfs-volume-get-drive"></a>gnome_vfs_volume_get_drive ()</h3><a class="indexterm" name="id2893752"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-drive.html#GnomeVFSDrive">GnomeVFSDrive</a>* gnome_vfs_volume_get_drive   (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);</pre><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>volume</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+</td></tr></tbody></table></div><p>Since  2.6
+</p></div><hr><div class="refsect2" lang="en"><a name="id2893816"></a><h3><a name="gnome-vfs-volume-get-filesystem-type"></a>gnome_vfs_volume_get_filesystem_type ()</h3><a class="indexterm" name="id2893827"></a><pre class="programlisting">char*       gnome_vfs_volume_get_filesystem_type
+                                            (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);</pre><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>volume</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> a newly allocated string
+
+</td></tr></tbody></table></div><p>Since  2.6
+</p></div><hr><div class="refsect2" lang="en"><a name="id2893893"></a><h3><a name="gnome-vfs-volume-get-hal-udi"></a>gnome_vfs_volume_get_hal_udi ()</h3><a class="indexterm" name="id2893904"></a><pre class="programlisting">char*       gnome_vfs_volume_get_hal_udi    (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);</pre><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>volume</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> a newly allocated string
+
+</td></tr></tbody></table></div><p>Since  2.6
+</p></div><hr><div class="refsect2" lang="en"><a name="id2893969"></a><h3><a name="gnome-vfs-volume-get-icon"></a>gnome_vfs_volume_get_icon ()</h3><a class="indexterm" name="id2893980"></a><pre class="programlisting">char*       gnome_vfs_volume_get_icon       (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);</pre><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>volume</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> a newly allocated string
+
+</td></tr></tbody></table></div><p>Since  2.6
+</p></div><hr><div class="refsect2" lang="en"><a name="id2894044"></a><h3><a name="gnome-vfs-volume-get-id"></a>gnome_vfs_volume_get_id ()</h3><a class="indexterm" name="id2894055"></a><pre class="programlisting">gulong      gnome_vfs_volume_get_id         (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);</pre><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>volume</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+</td></tr></tbody></table></div><p>Since  2.6
+</p></div><hr><div class="refsect2" lang="en"><a name="id2894119"></a><h3><a name="gnome-vfs-volume-get-type"></a>gnome_vfs_volume_get_type ()</h3><a class="indexterm" name="id2894130"></a><pre class="programlisting">GType       gnome_vfs_volume_get_type       (void);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2894165"></a><h3><a name="gnome-vfs-volume-get-volume-type"></a>gnome_vfs_volume_get_volume_type ()</h3><a class="indexterm" name="id2894177"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolumeType">GnomeVFSVolumeType</a> gnome_vfs_volume_get_volume_type
+                                            (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);</pre><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>volume</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+</td></tr></tbody></table></div><p>Since  2.6
+</p></div><hr><div class="refsect2" lang="en"><a name="id2894242"></a><h3><a name="gnome-vfs-volume-handles-trash"></a>gnome_vfs_volume_handles_trash ()</h3><a class="indexterm" name="id2894254"></a><pre class="programlisting">gboolean    gnome_vfs_volume_handles_trash  (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);</pre><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>volume</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+</td></tr></tbody></table></div><p>Since  2.6
+</p></div><hr><div class="refsect2" lang="en"><a name="id2894318"></a><h3><a name="gnome-vfs-volume-is-mounted"></a>gnome_vfs_volume_is_mounted ()</h3><a class="indexterm" name="id2894330"></a><pre class="programlisting">gboolean    gnome_vfs_volume_is_mounted     (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);</pre><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>volume</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+</td></tr></tbody></table></div><p>Since  2.6
+</p></div><hr><div class="refsect2" lang="en"><a name="id2894393"></a><h3><a name="gnome-vfs-volume-is-read-only"></a>gnome_vfs_volume_is_read_only ()</h3><a class="indexterm" name="id2894404"></a><pre class="programlisting">gboolean    gnome_vfs_volume_is_read_only   (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);</pre><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>volume</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+</td></tr></tbody></table></div><p>Since  2.6
+</p></div><hr><div class="refsect2" lang="en"><a name="id2894468"></a><h3><a name="gnome-vfs-volume-is-user-visible"></a>gnome_vfs_volume_is_user_visible ()</h3><a class="indexterm" name="id2894480"></a><pre class="programlisting">gboolean    gnome_vfs_volume_is_user_visible
+                                            (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);</pre><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>volume</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+</td></tr></tbody></table></div><p>Since  2.6
+</p></div><hr><div class="refsect2" lang="en"><a name="id2894545"></a><h3><a name="gnome-vfs-volume-ref"></a>gnome_vfs_volume_ref ()</h3><a class="indexterm" name="id2894556"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a>* gnome_vfs_volume_ref        (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);</pre><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>volume</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+</td></tr></tbody></table></div><p>Since  2.6
+</p></div><hr><div class="refsect2" lang="en"><a name="id2894620"></a><h3><a name="gnome-vfs-volume-type-get-type"></a>gnome_vfs_volume_type_get_type ()</h3><a class="indexterm" name="id2894632"></a><pre class="programlisting">GType       gnome_vfs_volume_type_get_type  (void);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2894668"></a><h3><a name="gnome-vfs-volume-unmount"></a>gnome_vfs_volume_unmount ()</h3><a class="indexterm" name="id2894678"></a><pre class="programlisting">void        gnome_vfs_volume_unmount        (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume,
+                                             <a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolumeOpCallback">GnomeVFSVolumeOpCallback</a> callback,
+                                             gpointer user_data);</pre><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>volume</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>callback</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>user_data</tt></i> :</span></td><td>
+</td></tr></tbody></table></div><p>Since  2.6
+</p></div><hr><div class="refsect2" lang="en"><a name="id2894776"></a><h3><a name="gnome-vfs-volume-unref"></a>gnome_vfs_volume_unref ()</h3><a class="indexterm" name="id2894787"></a><pre class="programlisting">void        gnome_vfs_volume_unref          (<a href="gnome-vfs-20-gnome-vfs-volume.html#GnomeVFSVolume">GnomeVFSVolume</a> *volume);</pre><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>volume</tt></i> :</span></td><td>
+</td></tr></tbody></table></div><p>Since  2.6
+</p></div><hr><div class="refsect2" lang="en"><a name="id2894841"></a><h3><a name="gnome-vfs-connect-to-server"></a>gnome_vfs_connect_to_server ()</h3><a class="indexterm" name="id2894852"></a><pre class="programlisting">void        gnome_vfs_connect_to_server     (char *uri,
+                                             char *display_name,
+                                             char *icon);</pre><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>uri</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>display_name</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>icon</tt></i> :</span></td><td>
+</td></tr></tbody></table></div><p>Since  2.6
+</p></div></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="volumes.html"><b>&lt;&lt; Volumes and Drives Handling</b></a></td><td align="right"><a accesskey="n" href="gnome-vfs-20-gnome-vfs-drive.html"><b>GnomeVFSDrive &gt;&gt;</b></a></td></tr></table></body></html>

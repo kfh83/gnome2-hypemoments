@@ -1,0 +1,143 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>xntlm-des</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual">
+<link rel="up" href="ch05.html" title="libxntlm API reference">
+<link rel="prev" href="ximian-connector-xntlm.html" title="xntlm">
+<link rel="next" href="ximian-connector-xntlm-md4.html" title="xntlm-md4">
+<meta name="generator" content="GTK-Doc V1.3 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="chapter" href="ch02.html" title="Implementation of Connector Features">
+<link rel="chapter" href="ch03.html" title="libexchange public API reference">
+<link rel="chapter" href="ch04.html" title="libexchange private API reference">
+<link rel="chapter" href="ch05.html" title="libxntlm API reference">
+<link rel="chapter" href="ch06.html" title="libexchange vaporware API reference">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="ximian-connector-xntlm.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch05.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual</th>
+<td><a accesskey="n" href="ximian-connector-xntlm-md4.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="ximian-connector-xntlm-des"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">xntlm-des</span></h2>
+<p>xntlm-des &#8212; DES encryption/decryption</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+typedef     <a href="ximian-connector-xntlm-des.html#XNTLM-DES-KS:CAPS">XNTLM_DES_KS</a>;
+void        <a href="ximian-connector-xntlm-des.html#xntlm-deskey">xntlm_deskey</a>                    (<a href="ximian-connector-xntlm-des.html#XNTLM-DES-KS:CAPS">XNTLM_DES_KS</a> ks,
+                                             unsigned char *key,
+                                             int decrypt);
+void        <a href="ximian-connector-xntlm-des.html#xntlm-des">xntlm_des</a>                       (<a href="ximian-connector-xntlm-des.html#XNTLM-DES-KS:CAPS">XNTLM_DES_KS</a> ks,
+                                             unsigned char block[8]);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2597960"></a><h2>Description</h2>
+<p>
+These routines implement DES encryption and decryption. They are here
+primarly for xntlm-internal use, but can also be used by other code.
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2597973"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2597979"></a><h3>
+<a name="XNTLM-DES-KS:CAPS"></a>XNTLM_DES_KS</h3>
+<a class="indexterm" name="id2597989"></a><pre class="programlisting">typedef guint32 XNTLM_DES_KS[16][2];
+</pre>
+<p>
+This represents a DES key schedule. After initializing it with
+<a href="ximian-connector-xntlm-des.html#xntlm-deskey"><code class="function">xntlm_deskey()</code></a>, you can then pass it to <a href="ximian-connector-xntlm-des.html#xntlm-des"><code class="function">xntlm_des()</code></a> as many time as
+you need.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2596758"></a><h3>
+<a name="xntlm-deskey"></a>xntlm_deskey ()</h3>
+<a class="indexterm" name="id2596768"></a><pre class="programlisting">void        xntlm_deskey                    (<a href="ximian-connector-xntlm-des.html#XNTLM-DES-KS:CAPS">XNTLM_DES_KS</a> ks,
+                                             unsigned char *key,
+                                             int decrypt);</pre>
+<p>
+Sets up <em class="parameter"><code>ks</code></em> based on <em class="parameter"><code>key</code></em>. You must call this to initialize the key
+schedule before calling <a href="ximian-connector-xntlm-des.html#xntlm-des"><code class="function">xntlm_des()</code></a>.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ks</code></em>&#160;:</span></td>
+<td>key schedule to fill in
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td>the encryption key
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>decrypt</code></em>&#160;:</span></td>
+<td>0 for encryption, 1 for decryption
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2596878"></a><h3>
+<a name="xntlm-des"></a>xntlm_des ()</h3>
+<a class="indexterm" name="id2596888"></a><pre class="programlisting">void        xntlm_des                       (<a href="ximian-connector-xntlm-des.html#XNTLM-DES-KS:CAPS">XNTLM_DES_KS</a> ks,
+                                             unsigned char block[8]);</pre>
+<p>
+DES encrypts/decrypts (according to <em class="parameter"><code>ks</code></em>) a single block in ECB mode.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ks</code></em>&#160;:</span></td>
+<td>the key schedule to use
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>block</code></em>&#160;:</span></td>
+<td>the block of data to encrypt or decrypt
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="ximian-connector-xntlm.html"><b>&lt;&lt;&#160;xntlm</b></a></td>
+<td align="right"><a accesskey="n" href="ximian-connector-xntlm-md4.html"><b>xntlm-md4&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

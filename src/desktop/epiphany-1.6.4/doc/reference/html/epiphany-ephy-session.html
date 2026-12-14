@@ -1,0 +1,80 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>ephy-session</title><meta name="generator" content="DocBook XSL Stylesheets V1.66.1"><link rel="start" href="index.html" title="Epiphany Reference Manual"><link rel="up" href="ch02.html" title="Incomplete"><link rel="prev" href="epiphany-ephy-password-manager.html" title="ephy-password-manager"><link rel="next" href="epiphany-ephy-shell.html" title="ephy-shell"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="ch01.html" title="Epiphany"><link rel="chapter" href="ch02.html" title="Incomplete"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="epiphany-ephy-password-manager.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="ch02.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">Epiphany Reference Manual</th><td><a accesskey="n" href="epiphany-ephy-shell.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="epiphany-ephy-session"></a><div class="titlepage"></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">ephy-session</span></h2><p>ephy-session &#8212; </p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+
+
+<a href="EphyWindow.html" title="EphyWindow">EphyWindow</a>* <a href="epiphany-ephy-session.html#ephy-session-get-active-window">ephy_session_get_active_window</a>  (EphySession *session);
+gboolean    <a href="epiphany-ephy-session.html#ephy-session-save">ephy_session_save</a>               (EphySession *session,
+                                             const char *filename);
+gboolean    <a href="epiphany-ephy-session.html#ephy-session-load">ephy_session_load</a>               (EphySession *session,
+                                             const char *filename,
+                                             guint32 user_time);
+gboolean    <a href="epiphany-ephy-session.html#ephy-session-autoresume">ephy_session_autoresume</a>         (EphySession *session,
+                                             guint32 user_time);
+void        <a href="epiphany-ephy-session.html#ephy-session-close">ephy_session_close</a>              (EphySession *session);
+GList*      <a href="epiphany-ephy-session.html#ephy-session-get-windows">ephy_session_get_windows</a>        (EphySession *session);
+void        <a href="epiphany-ephy-session.html#ephy-session-add-window">ephy_session_add_window</a>         (EphySession *session,
+                                             GtkWindow *window);
+void        <a href="epiphany-ephy-session.html#ephy-session-remove-window">ephy_session_remove_window</a>      (EphySession *session,
+                                             GtkWindow *window);
+
+</pre></div><div class="refsect1" lang="en"><a name="id2589407"></a><h2>Description</h2><p>
+
+</p></div><div class="refsect1" lang="en"><a name="id2589416"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2589422"></a><h3><a name="ephy-session-get-active-window"></a>ephy_session_get_active_window ()</h3><a class="indexterm" name="id2589430"></a><pre class="programlisting"><a href="EphyWindow.html" title="EphyWindow">EphyWindow</a>* ephy_session_get_active_window  (EphySession *session);</pre><p>
+Get the current active browser window. Use it when you
+need to take an action (like opening an url) on
+a window but you dont have a target window.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>session</tt></i> :</span></td><td> a <span class="type">EphySession</span>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the current active browser window, or NULL of there is none.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2589486"></a><h3><a name="ephy-session-save"></a>ephy_session_save ()</h3><a class="indexterm" name="id2589495"></a><pre class="programlisting">gboolean    ephy_session_save               (EphySession *session,
+                                             const char *filename);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>session</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>filename</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2588662"></a><h3><a name="ephy-session-load"></a>ephy_session_load ()</h3><a class="indexterm" name="id2588670"></a><pre class="programlisting">gboolean    ephy_session_load               (EphySession *session,
+                                             const char *filename,
+                                             guint32 user_time);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>session</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>filename</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>user_time</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2588748"></a><h3><a name="ephy-session-autoresume"></a>ephy_session_autoresume ()</h3><a class="indexterm" name="id2588756"></a><pre class="programlisting">gboolean    ephy_session_autoresume         (EphySession *session,
+                                             guint32 user_time);</pre><p>
+Resume a crashed session when necessary (interactive)</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>session</tt></i> :</span></td><td> a <span class="type">EphySession</span>
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>user_time</tt></i> :</span></td><td> a timestamp, or 0
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> TRUE if handled; windows have actually
+been opened or the dialog from a previous instance
+has been re-presented to the user.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2588829"></a><h3><a name="ephy-session-close"></a>ephy_session_close ()</h3><a class="indexterm" name="id2588837"></a><pre class="programlisting">void        ephy_session_close              (EphySession *session);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>session</tt></i> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2588871"></a><h3><a name="ephy-session-get-windows"></a>ephy_session_get_windows ()</h3><a class="indexterm" name="id2588880"></a><pre class="programlisting">GList*      ephy_session_get_windows        (EphySession *session);</pre><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>session</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the list of open <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a>:s.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2589616"></a><h3><a name="ephy-session-add-window"></a>ephy_session_add_window ()</h3><a class="indexterm" name="id2589624"></a><pre class="programlisting">void        ephy_session_add_window         (EphySession *session,
+                                             GtkWindow *window);</pre><p>
+Add a tool window to the session. <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a> take care of adding
+itself to session.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>session</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>window</tt></i> :</span></td><td> a <a href="EphyWindow.html" title="EphyWindow"><span class="type">EphyWindow</span></a>
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2589692"></a><h3><a name="ephy-session-remove-window"></a>ephy_session_remove_window ()</h3><a class="indexterm" name="id2589700"></a><pre class="programlisting">void        ephy_session_remove_window      (EphySession *session,
+                                             GtkWindow *window);</pre><p>
+Remove a tool window from the session.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>session</tt></i> :</span></td><td> a <span class="type">EphySession</span>.
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>window</tt></i> :</span></td><td> a <span class="type">GtkWindow</span>, which must be either the bookmarks editor or the
+history window.
+</td></tr></tbody></table></div></div></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="epiphany-ephy-password-manager.html"><b>&lt;&lt; ephy-password-manager</b></a></td><td align="right"><a accesskey="n" href="epiphany-ephy-shell.html"><b>ephy-shell &gt;&gt;</b></a></td></tr></table></body></html>

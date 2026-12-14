@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<book xmlns="http://www.devhelp.net/book" title="Ximian Connector for Microsoft Exchange Programmer’s Reference Manual" link="index.html" author="" name="ximian-connector">
+  <chapters>
+    <sub name="Exchange Architectural Notes" link="ch01.html">
+      <sub name="Private Item Handling" link="ximian-connector-bug-private.html"/>
+      <sub name="Bugs in Exchange's XML handling" link="ximian-connector-bug-xml.html"/>
+      <sub name="Calendar Architecture" link="ximian-connector-calendar.html"/>
+      <sub name="Mail Architecture" link="ximian-connector-mail.html"/>
+      <sub name="NTLM Authentication Overview" link="ximian-connector-ntlm.html"/>
+    </sub>
+    <sub name="Implementation of Connector Features" link="ch02.html">
+      <sub name="Account Autoconfiguration" link="ximian-connector-autoconfig.html"/>
+      <sub name="Direct Booking of Resource Calendars" link="ximian-connnector-booking.html"/>
+      <sub name="Delegation" link="ximian-connector-delegation.html"/>
+      <sub name="Favorite Public Folders" link="ximian-connector-favorites.html"/>
+      <sub name="Exchange 2003 Forms-Based Authentication" link="ximian-connector-fba.html"/>
+      <sub name="Free/Busy Searches" link="ximian-connector-freebusy.html"/>
+      <sub name="Out of Office" link="ximian-connector-oof.html"/>
+      <sub name="Other Users' Folders" link="ximian-connector-other-users.html"/>
+      <sub name="Folder Permissions" link="ximian-connector-permissions.html"/>
+      <sub name="Message Threading in Public Folders" link="ximian-connector-mail-threading.html"/>
+    </sub>
+    <sub name="libexchange public API reference" link="ch03.html">
+      <sub name="E2kAutoconfig" link="ximian-connector-E2kAutoconfig.html"/>
+      <sub name="E2kContext" link="E2kContext.html"/>
+      <sub name="E2kGlobalCatalog" link="E2kGlobalCatalog.html"/>
+      <sub name="E2kOperation" link="ximian-connector-E2kOperation.html"/>
+      <sub name="E2kProperties" link="ximian-connector-E2kProperties.html"/>
+      <sub name="E2kRestriction" link="ximian-connector-e2k-restriction.html"/>
+      <sub name="E2kResult" link="ximian-connector-e2k-result.html"/>
+      <sub name="E2kSecurityDescriptor" link="E2kSecurityDescriptor.html"/>
+      <sub name="E2kSid" link="E2kSid.html"/>
+      <sub name="E2kUri" link="ximian-connector-e2k-uri.html"/>
+      <sub name="E2kUserDialog" link="E2kUserDialog.html"/>
+      <sub name="e2k-encoding-utils" link="ximian-connector-e2k-encoding-utils.html"/>
+      <sub name="e2k-http-utils" link="ximian-connector-e2k-http-utils.html"/>
+      <sub name="e2k-kerberos" link="ximian-connector-e2k-kerberos.html"/>
+      <sub name="e2k-utils" link="ximian-connector-e2k-utils.html"/>
+      <sub name="e2k-xml-utils" link="ximian-connector-e2k-xml-utils.html"/>
+      <sub name="MAPI" link="ximian-connector-MAPI.html"/>
+    </sub>
+    <sub name="libexchange private API reference" link="ch04.html">
+      <sub name="E2kContext (private)" link="ximian-connector-E2kContext-(private).html"/>
+      <sub name="E2kOperation (private)" link="ximian-connector-E2kOperation-(private).html"/>
+      <sub name="E2kResult (private)" link="ximian-connector-E2kResult-(private).html"/>
+      <sub name="test-utils" link="ximian-connector-test-utils.html"/>
+    </sub>
+    <sub name="libxntlm API reference" link="ch05.html">
+      <sub name="xntlm" link="ximian-connector-xntlm.html"/>
+      <sub name="xntlm-des" link="ximian-connector-xntlm-des.html"/>
+      <sub name="xntlm-md4" link="ximian-connector-xntlm-md4.html"/>
+    </sub>
+    <sub name="libexchange vaporware API reference" link="ch06.html">
+      <sub name="E2kAction" link="ximian-connector-e2k-action.html"/>
+      <sub name="E2kFreebusy" link="ximian-connector-e2k-freebusy.html"/>
+      <sub name="E2kRestriction (vaporware)" link="ximian-connector-E2kRestriction-(vaporware).html"/>
+      <sub name="E2kRule" link="ximian-connector-e2k-rule.html"/>
+    </sub>
+  </chapters>
+  <functions>
+    <function name="Illegal characters" link="ximian-connector-bug-xml.html#id2535817"/>
+    <function name="Illegal tag names" link="ximian-connector-bug-xml.html#id2546549"/>
+    <function name="The Negotiate message" link="ximian-connector-ntlm.html#id2514597"/>
+    <function name="The Challenge message" link="ximian-connector-ntlm.html#id2514683"/>
+    <function name="The Authenticate message" link="ximian-connector-ntlm.html#id2538369"/>
+    <function name="The Initial WebDAV Connection" link="ximian-connector-autoconfig.html#id2523413"/>
+    <function name="Further WebDAV Probes" link="ximian-connector-autoconfig.html#id2548480"/>
+    <function name="The Global Catalog Server" link="ximian-connector-autoconfig.html#id2516747"/>
+    <function name="Autoconfiguration Hints" link="ximian-connector-autoconfig.html#id2516814"/>
+    <function name="Creating a Resource" link="ximian-connnector-booking.html#id2540751"/>
+    <function name="Booking a Resource" link="ximian-connnector-booking.html#id2526142"/>
+    <function name="Cancelation" link="ximian-connnector-booking.html#id2534700"/>
+    <function name="Public Free/Busy file" link="ximian-connector-freebusy.html#id2517104"/>
+    <function name="Personal Free/Busy file" link="ximian-connector-freebusy.html#id2516365"/>
+    <function name="Private items" link="ximian-connector-other-users.html#id2528036"/>
+    <function name="Exchange Permissions" link="ximian-connector-permissions.html#id2469295"/>
+    <function name="SIDs and Security Descriptors" link="ximian-connector-permissions.html#id2551986"/>
+    <function name="Order of ACEs" link="ximian-connector-permissions.html#id2545189"/>
+    <function name="E2kAutoconfig" link="ximian-connector-E2kAutoconfig.html#E2kAutoconfig"/>
+    <function name="enum E2kExchangeVersion" link="ximian-connector-E2kAutoconfig.html#E2kExchangeVersion"/>
+    <function name="enum E2kAutoconfigAuthPref" link="ximian-connector-E2kAutoconfig.html#E2kAutoconfigAuthPref"/>
+    <function name="enum E2kAutoconfigResult" link="ximian-connector-E2kAutoconfig.html#E2kAutoconfigResult"/>
+    <function name="e2k_autoconfig_new ()" link="ximian-connector-E2kAutoconfig.html#e2k-autoconfig-new"/>
+    <function name="e2k_autoconfig_free ()" link="ximian-connector-E2kAutoconfig.html#e2k-autoconfig-free"/>
+    <function name="e2k_autoconfig_set_owa_uri ()" link="ximian-connector-E2kAutoconfig.html#e2k-autoconfig-set-owa-uri"/>
+    <function name="e2k_autoconfig_set_gc_server ()" link="ximian-connector-E2kAutoconfig.html#e2k-autoconfig-set-gc-server"/>
+    <function name="e2k_autoconfig_set_username ()" link="ximian-connector-E2kAutoconfig.html#e2k-autoconfig-set-username"/>
+    <function name="e2k_autoconfig_set_password ()" link="ximian-connector-E2kAutoconfig.html#e2k-autoconfig-set-password"/>
+    <function name="e2k_autoconfig_get_context ()" link="ximian-connector-E2kAutoconfig.html#e2k-autoconfig-get-context"/>
+    <function name="e2k_autoconfig_check_exchange ()" link="ximian-connector-E2kAutoconfig.html#e2k-autoconfig-check-exchange"/>
+    <function name="e2k_autoconfig_get_global_catalog ()" link="ximian-connector-E2kAutoconfig.html#e2k-autoconfig-get-global-catalog"/>
+    <function name="e2k_autoconfig_check_global_catalog ()" link="ximian-connector-E2kAutoconfig.html#e2k-autoconfig-check-global-catalog"/>
+    <function name="e2k_autoconfig_lookup_option ()" link="ximian-connector-E2kAutoconfig.html#e2k-autoconfig-lookup-option"/>
+    <function name="struct E2kContext" link="E2kContext.html#E2kContext-struct"/>
+    <function name="e2k_context_new ()" link="E2kContext.html#e2k-context-new"/>
+    <function name="e2k_context_set_auth ()" link="E2kContext.html#e2k-context-set-auth"/>
+    <function name="e2k_context_get ()" link="E2kContext.html#e2k-context-get"/>
+    <function name="e2k_context_get_owa ()" link="E2kContext.html#e2k-context-get-owa"/>
+    <function name="e2k_context_put ()" link="E2kContext.html#e2k-context-put"/>
+    <function name="e2k_context_post ()" link="E2kContext.html#e2k-context-post"/>
+    <function name="e2k_context_proppatch ()" link="E2kContext.html#e2k-context-proppatch"/>
+    <function name="e2k_context_bproppatch_start ()" link="E2kContext.html#e2k-context-bproppatch-start"/>
+    <function name="E2kContextTestCallback ()" link="E2kContext.html#E2kContextTestCallback"/>
+    <function name="e2k_context_put_new ()" link="E2kContext.html#e2k-context-put-new"/>
+    <function name="e2k_context_proppatch_new ()" link="E2kContext.html#e2k-context-proppatch-new"/>
+    <function name="e2k_context_propfind ()" link="E2kContext.html#e2k-context-propfind"/>
+    <function name="e2k_context_bpropfind_start ()" link="E2kContext.html#e2k-context-bpropfind-start"/>
+    <function name="e2k_context_search_start ()" link="E2kContext.html#e2k-context-search-start"/>
+    <function name="e2k_context_delete ()" link="E2kContext.html#e2k-context-delete"/>
+    <function name="e2k_context_bdelete_start ()" link="E2kContext.html#e2k-context-bdelete-start"/>
+    <function name="e2k_context_mkcol ()" link="E2kContext.html#e2k-context-mkcol"/>
+    <function name="e2k_context_transfer_start ()" link="E2kContext.html#e2k-context-transfer-start"/>
+    <function name="e2k_context_transfer_dir ()" link="E2kContext.html#e2k-context-transfer-dir"/>
+    <function name="enum E2kContextChangeType" link="E2kContext.html#E2kContextChangeType"/>
+    <function name="E2kContextChangeCallback ()" link="E2kContext.html#E2kContextChangeCallback"/>
+    <function name="e2k_context_subscribe ()" link="E2kContext.html#e2k-context-subscribe"/>
+    <function name="e2k_context_unsubscribe ()" link="E2kContext.html#e2k-context-unsubscribe"/>
+    <function name="The &quot;redirect&quot; signal" link="E2kContext.html#E2kContext-redirect"/>
+    <function name="struct E2kGlobalCatalog" link="E2kGlobalCatalog.html#E2kGlobalCatalog-struct"/>
+    <function name="e2k_global_catalog_new ()" link="E2kGlobalCatalog.html#e2k-global-catalog-new"/>
+    <function name="e2k_global_catalog_get_ldap ()" link="E2kGlobalCatalog.html#e2k-global-catalog-get-ldap"/>
+    <function name="enum E2kGlobalCatalogStatus" link="E2kGlobalCatalog.html#E2kGlobalCatalogStatus"/>
+    <function name="enum E2kGlobalCatalogLookupType" link="E2kGlobalCatalog.html#E2kGlobalCatalogLookupType"/>
+    <function name="enum E2kGlobalCatalogLookupFlags" link="E2kGlobalCatalog.html#E2kGlobalCatalogLookupFlags"/>
+    <function name="E2kGlobalCatalogEntry" link="E2kGlobalCatalog.html#E2kGlobalCatalogEntry"/>
+    <function name="e2k_global_catalog_lookup ()" link="E2kGlobalCatalog.html#e2k-global-catalog-lookup"/>
+    <function name="e2k_global_catalog_entry_free()" link="E2kGlobalCatalog.html#e2k-global-catalog-entry-free"/>
+    <function name="E2kGlobalCatalogCallback ()" link="E2kGlobalCatalog.html#E2kGlobalCatalogCallback"/>
+    <function name="e2k_global_catalog_async_lookup ()" link="E2kGlobalCatalog.html#e2k-global-catalog-async-lookup"/>
+    <function name="e2k_global_catalog_add_delegate ()" link="E2kGlobalCatalog.html#e2k-global-catalog-add-delegate"/>
+    <function name="e2k_global_catalog_remove_delegate ()" link="E2kGlobalCatalog.html#e2k-global-catalog-remove-delegate"/>
+    <function name="struct E2kOperation" link="ximian-connector-E2kOperation.html#E2kOperation"/>
+    <function name="e2k_operation_init ()" link="ximian-connector-E2kOperation.html#e2k-operation-init"/>
+    <function name="e2k_operation_cancel ()" link="ximian-connector-E2kOperation.html#e2k-operation-cancel"/>
+    <function name="e2k_operation_is_cancelled ()" link="ximian-connector-E2kOperation.html#e2k-operation-is-cancelled"/>
+    <function name="e2k_operation_free ()" link="ximian-connector-E2kOperation.html#e2k-operation-free"/>
+    <function name="E2kProperties" link="ximian-connector-E2kProperties.html#E2kProperties"/>
+    <function name="e2k_properties_new ()" link="ximian-connector-E2kProperties.html#e2k-properties-new"/>
+    <function name="e2k_properties_copy ()" link="ximian-connector-E2kProperties.html#e2k-properties-copy"/>
+    <function name="e2k_properties_empty ()" link="ximian-connector-E2kProperties.html#e2k-properties-empty"/>
+    <function name="e2k_properties_free ()" link="ximian-connector-E2kProperties.html#e2k-properties-free"/>
+    <function name="e2k_properties_get_prop ()" link="ximian-connector-E2kProperties.html#e2k-properties-get-prop"/>
+    <function name="e2k_properties_remove ()" link="ximian-connector-E2kProperties.html#e2k-properties-remove"/>
+    <function name="enum E2kPropType" link="ximian-connector-E2kProperties.html#E2kPropType"/>
+    <function name="E2K_PROP_TYPE_IS_ARRAY()" link="ximian-connector-E2kProperties.html#E2K-PROP-TYPE-IS-ARRAY:CAPS"/>
+    <function name="e2k_properties_set_string ()" link="ximian-connector-E2kProperties.html#e2k-properties-set-string"/>
+    <function name="e2k_properties_set_string_array ()" link="ximian-connector-E2kProperties.html#e2k-properties-set-string-array"/>
+    <function name="e2k_properties_set_binary ()" link="ximian-connector-E2kProperties.html#e2k-properties-set-binary"/>
+    <function name="e2k_properties_set_binary_array ()" link="ximian-connector-E2kProperties.html#e2k-properties-set-binary-array"/>
+    <function name="e2k_properties_set_int ()" link="ximian-connector-E2kProperties.html#e2k-properties-set-int"/>
+    <function name="e2k_properties_set_int_array ()" link="ximian-connector-E2kProperties.html#e2k-properties-set-int-array"/>
+    <function name="e2k_properties_set_xml ()" link="ximian-connector-E2kProperties.html#e2k-properties-set-xml"/>
+    <function name="e2k_properties_set_bool ()" link="ximian-connector-E2kProperties.html#e2k-properties-set-bool"/>
+    <function name="e2k_properties_set_float ()" link="ximian-connector-E2kProperties.html#e2k-properties-set-float"/>
+    <function name="e2k_properties_set_date ()" link="ximian-connector-E2kProperties.html#e2k-properties-set-date"/>
+    <function name="e2k_properties_set_type_as_string ()" link="ximian-connector-E2kProperties.html#e2k-properties-set-type-as-string"/>
+    <function name="e2k_properties_set_type_as_string_array ()" link="ximian-connector-E2kProperties.html#e2k-properties-set-type-as-string-array"/>
+    <function name="E2kPropertiesForeachFunc ()" link="ximian-connector-E2kProperties.html#E2kPropertiesForeachFunc"/>
+    <function name="e2k_properties_foreach ()" link="ximian-connector-E2kProperties.html#e2k-properties-foreach"/>
+    <function name="e2k_properties_foreach_removed ()" link="ximian-connector-E2kProperties.html#e2k-properties-foreach-removed"/>
+    <function name="E2kPropertiesForeachNamespaceFunc ()" link="ximian-connector-E2kProperties.html#E2kPropertiesForeachNamespaceFunc"/>
+    <function name="e2k_properties_foreach_namespace ()" link="ximian-connector-E2kProperties.html#e2k-properties-foreach-namespace"/>
+    <function name="e2k_prop_namespace_name ()" link="ximian-connector-E2kProperties.html#e2k-prop-namespace-name"/>
+    <function name="e2k_prop_namespace_abbrev ()" link="ximian-connector-E2kProperties.html#e2k-prop-namespace-abbrev"/>
+    <function name="e2k_prop_property_name ()" link="ximian-connector-E2kProperties.html#e2k-prop-property-name"/>
+    <function name="e2k_prop_proptag ()" link="ximian-connector-E2kProperties.html#e2k-prop-proptag"/>
+    <function name="e2k_proptag_prop ()" link="ximian-connector-E2kProperties.html#e2k-proptag-prop"/>
+    <function name="E2K_PROPTAG_TYPE()" link="ximian-connector-E2kProperties.html#E2K-PROPTAG-TYPE:CAPS"/>
+    <function name="E2K_PROPTAG_ID()" link="ximian-connector-E2kProperties.html#E2K-PROPTAG-ID:CAPS"/>
+    <function name="struct E2kRestriction" link="ximian-connector-e2k-restriction.html#E2kRestriction"/>
+    <function name="e2k_restriction_and ()" link="ximian-connector-e2k-restriction.html#e2k-restriction-and"/>
+    <function name="e2k_restriction_andv ()" link="ximian-connector-e2k-restriction.html#e2k-restriction-andv"/>
+    <function name="e2k_restriction_or ()" link="ximian-connector-e2k-restriction.html#e2k-restriction-or"/>
+    <function name="e2k_restriction_orv ()" link="ximian-connector-e2k-restriction.html#e2k-restriction-orv"/>
+    <function name="e2k_restriction_not ()" link="ximian-connector-e2k-restriction.html#e2k-restriction-not"/>
+    <function name="enum E2kRestrictionFuzzyLevel" link="ximian-connector-e2k-restriction.html#E2kRestrictionFuzzyLevel"/>
+    <function name="E2K_FL_MATCH_TYPE()" link="ximian-connector-e2k-restriction.html#E2K-FL-MATCH-TYPE:CAPS"/>
+    <function name="e2k_restriction_content ()" link="ximian-connector-e2k-restriction.html#e2k-restriction-content"/>
+    <function name="enum E2kRestrictionRelop" link="ximian-connector-e2k-restriction.html#E2kRestrictionRelop"/>
+    <function name="e2k_restriction_prop_bool ()" link="ximian-connector-e2k-restriction.html#e2k-restriction-prop-bool"/>
+    <function name="e2k_restriction_prop_int ()" link="ximian-connector-e2k-restriction.html#e2k-restriction-prop-int"/>
+    <function name="e2k_restriction_prop_date ()" link="ximian-connector-e2k-restriction.html#e2k-restriction-prop-date"/>
+    <function name="e2k_restriction_prop_string ()" link="ximian-connector-e2k-restriction.html#e2k-restriction-prop-string"/>
+    <function name="e2k_restriction_prop_binary ()" link="ximian-connector-e2k-restriction.html#e2k-restriction-prop-binary"/>
+    <function name="e2k_restriction_compare ()" link="ximian-connector-e2k-restriction.html#e2k-restriction-compare"/>
+    <function name="enum E2kRestrictionBitop" link="ximian-connector-e2k-restriction.html#E2kRestrictionBitop"/>
+    <function name="e2k_restriction_bitmask ()" link="ximian-connector-e2k-restriction.html#e2k-restriction-bitmask"/>
+    <function name="e2k_restriction_size ()" link="ximian-connector-e2k-restriction.html#e2k-restriction-size"/>
+    <function name="e2k_restriction_exist ()" link="ximian-connector-e2k-restriction.html#e2k-restriction-exist"/>
+    <function name="e2k_restriction_sub ()" link="ximian-connector-e2k-restriction.html#e2k-restriction-sub"/>
+    <function name="e2k_restriction_ref ()" link="ximian-connector-e2k-restriction.html#e2k-restriction-ref"/>
+    <function name="e2k_restriction_unref ()" link="ximian-connector-e2k-restriction.html#e2k-restriction-unref"/>
+    <function name="e2k_restriction_to_sql ()" link="ximian-connector-e2k-restriction.html#e2k-restriction-to-sql"/>
+    <function name="E2kResult" link="ximian-connector-e2k-result.html#E2kResult"/>
+    <function name="e2k_results_free ()" link="ximian-connector-e2k-result.html#e2k-results-free"/>
+    <function name="E2kResultIter" link="ximian-connector-e2k-result.html#E2kResultIter"/>
+    <function name="e2k_result_iter_next ()" link="ximian-connector-e2k-result.html#e2k-result-iter-next"/>
+    <function name="e2k_result_iter_get_total ()" link="ximian-connector-e2k-result.html#e2k-result-iter-get-total"/>
+    <function name="e2k_result_iter_get_index ()" link="ximian-connector-e2k-result.html#e2k-result-iter-get-index"/>
+    <function name="e2k_result_iter_free ()" link="ximian-connector-e2k-result.html#e2k-result-iter-free"/>
+    <function name="struct E2kSecurityDescriptor" link="E2kSecurityDescriptor.html#E2kSecurityDescriptor-struct"/>
+    <function name="e2k_security_descriptor_new ()" link="E2kSecurityDescriptor.html#e2k-security-descriptor-new"/>
+    <function name="e2k_security_descriptor_to_binary ()" link="E2kSecurityDescriptor.html#e2k-security-descriptor-to-binary"/>
+    <function name="e2k_security_descriptor_get_sids ()" link="E2kSecurityDescriptor.html#e2k-security-descriptor-get-sids"/>
+    <function name="e2k_security_descriptor_get_default ()" link="E2kSecurityDescriptor.html#e2k-security-descriptor-get-default"/>
+    <function name="e2k_security_descriptor_remove_sid ()" link="E2kSecurityDescriptor.html#e2k-security-descriptor-remove-sid"/>
+    <function name="enum E2kPermissionsRole" link="E2kSecurityDescriptor.html#E2kPermissionsRole"/>
+    <function name="e2k_permissions_role_get_name ()" link="E2kSecurityDescriptor.html#e2k-permissions-role-get-name"/>
+    <function name="e2k_permissions_role_get_perms ()" link="E2kSecurityDescriptor.html#e2k-permissions-role-get-perms"/>
+    <function name="e2k_permissions_role_find ()" link="E2kSecurityDescriptor.html#e2k-permissions-role-find"/>
+    <function name="e2k_security_descriptor_get_permissions ()" link="E2kSecurityDescriptor.html#e2k-security-descriptor-get-permissions"/>
+    <function name="e2k_security_descriptor_set_permissions ()" link="E2kSecurityDescriptor.html#e2k-security-descriptor-set-permissions"/>
+    <function name="E2K_PERMISSION_READ_ANY" link="E2kSecurityDescriptor.html#E2K-PERMISSION-READ-ANY:CAPS"/>
+    <function name="E2K_PERMISSION_CREATE" link="E2kSecurityDescriptor.html#E2K-PERMISSION-CREATE:CAPS"/>
+    <function name="E2K_PERMISSION_EDIT_OWNED" link="E2kSecurityDescriptor.html#E2K-PERMISSION-EDIT-OWNED:CAPS"/>
+    <function name="E2K_PERMISSION_DELETE_OWNED" link="E2kSecurityDescriptor.html#E2K-PERMISSION-DELETE-OWNED:CAPS"/>
+    <function name="E2K_PERMISSION_EDIT_ANY" link="E2kSecurityDescriptor.html#E2K-PERMISSION-EDIT-ANY:CAPS"/>
+    <function name="E2K_PERMISSION_DELETE_ANY" link="E2kSecurityDescriptor.html#E2K-PERMISSION-DELETE-ANY:CAPS"/>
+    <function name="E2K_PERMISSION_CREATE_SUBFOLDER" link="E2kSecurityDescriptor.html#E2K-PERMISSION-CREATE-SUBFOLDER:CAPS"/>
+    <function name="E2K_PERMISSION_OWNER" link="E2kSecurityDescriptor.html#E2K-PERMISSION-OWNER:CAPS"/>
+    <function name="E2K_PERMISSION_CONTACT" link="E2kSecurityDescriptor.html#E2K-PERMISSION-CONTACT:CAPS"/>
+    <function name="E2K_PERMISSION_FOLDER_VISIBLE" link="E2kSecurityDescriptor.html#E2K-PERMISSION-FOLDER-VISIBLE:CAPS"/>
+    <function name="E2K_PERMISSION_EDIT_MASK" link="E2kSecurityDescriptor.html#E2K-PERMISSION-EDIT-MASK:CAPS"/>
+    <function name="E2K_PERMISSION_DELETE_MASK" link="E2kSecurityDescriptor.html#E2K-PERMISSION-DELETE-MASK:CAPS"/>
+    <function name="struct E2kSid" link="E2kSid.html#E2kSid-struct"/>
+    <function name="enum E2kSidType" link="E2kSid.html#E2kSidType"/>
+    <function name="e2k_sid_new_from_string_sid ()" link="E2kSid.html#e2k-sid-new-from-string-sid"/>
+    <function name="e2k_sid_new_from_binary_sid ()" link="E2kSid.html#e2k-sid-new-from-binary-sid"/>
+    <function name="E2K_SID_WKS_EVERYONE" link="E2kSid.html#E2K-SID-WKS-EVERYONE:CAPS"/>
+    <function name="E2K_SID_WKS_ANONYMOUS" link="E2kSid.html#E2K-SID-WKS-ANONYMOUS:CAPS"/>
+    <function name="e2k_sid_get_sid_type ()" link="E2kSid.html#e2k-sid-get-sid-type"/>
+    <function name="e2k_sid_get_string_sid ()" link="E2kSid.html#e2k-sid-get-string-sid"/>
+    <function name="e2k_sid_get_binary_sid ()" link="E2kSid.html#e2k-sid-get-binary-sid"/>
+    <function name="e2k_sid_get_display_name ()" link="E2kSid.html#e2k-sid-get-display-name"/>
+    <function name="E2K_SID_BINARY_SID_LEN()" link="E2kSid.html#E2K-SID-BINARY-SID-LEN:CAPS"/>
+    <function name="e2k_sid_binary_sid_hash ()" link="E2kSid.html#e2k-sid-binary-sid-hash"/>
+    <function name="e2k_sid_binary_sid_equal ()" link="E2kSid.html#e2k-sid-binary-sid-equal"/>
+    <function name="E2kUri" link="ximian-connector-e2k-uri.html#E2kUri"/>
+    <function name="e2k_uri_new ()" link="ximian-connector-e2k-uri.html#e2k-uri-new"/>
+    <function name="e2k_uri_free ()" link="ximian-connector-e2k-uri.html#e2k-uri-free"/>
+    <function name="e2k_uri_get_param ()" link="ximian-connector-e2k-uri.html#e2k-uri-get-param"/>
+    <function name="e2k_uri_decode ()" link="ximian-connector-e2k-uri.html#e2k-uri-decode"/>
+    <function name="e2k_uri_encode ()" link="ximian-connector-e2k-uri.html#e2k-uri-encode"/>
+    <function name="e2k_uri_append_encoded ()" link="ximian-connector-e2k-uri.html#e2k-uri-append-encoded"/>
+    <function name="e2k_uri_path ()" link="ximian-connector-e2k-uri.html#e2k-uri-path"/>
+    <function name="e2k_uri_concat ()" link="ximian-connector-e2k-uri.html#e2k-uri-concat"/>
+    <function name="e2k_uri_relative ()" link="ximian-connector-e2k-uri.html#e2k-uri-relative"/>
+    <function name="E2kUserDialog" link="E2kUserDialog.html#E2kUserDialog-struct"/>
+    <function name="e2k_user_dialog_new ()" link="E2kUserDialog.html#e2k-user-dialog-new"/>
+    <function name="e2k_user_dialog_get_user ()" link="E2kUserDialog.html#e2k-user-dialog-get-user"/>
+    <function name="e2k_base64_encode ()" link="ximian-connector-e2k-encoding-utils.html#e2k-base64-encode"/>
+    <function name="e2k_base64_decode ()" link="ximian-connector-e2k-encoding-utils.html#e2k-base64-decode"/>
+    <function name="E2kHTTPStatus" link="ximian-connector-e2k-http-utils.html#E2kHTTPStatus"/>
+    <function name="E2K_HTTP_STATUS_IS_TRANSPORT_ERROR()" link="ximian-connector-e2k-http-utils.html#E2K-HTTP-STATUS-IS-TRANSPORT-ERROR:CAPS"/>
+    <function name="E2K_HTTP_STATUS_IS_INFORMATIONAL()" link="ximian-connector-e2k-http-utils.html#E2K-HTTP-STATUS-IS-INFORMATIONAL:CAPS"/>
+    <function name="E2K_HTTP_STATUS_IS_SUCCESSFUL()" link="ximian-connector-e2k-http-utils.html#E2K-HTTP-STATUS-IS-SUCCESSFUL:CAPS"/>
+    <function name="E2K_HTTP_STATUS_IS_REDIRECTION()" link="ximian-connector-e2k-http-utils.html#E2K-HTTP-STATUS-IS-REDIRECTION:CAPS"/>
+    <function name="E2K_HTTP_STATUS_IS_CLIENT_ERROR()" link="ximian-connector-e2k-http-utils.html#E2K-HTTP-STATUS-IS-CLIENT-ERROR:CAPS"/>
+    <function name="E2K_HTTP_STATUS_IS_SERVER_ERROR()" link="ximian-connector-e2k-http-utils.html#E2K-HTTP-STATUS-IS-SERVER-ERROR:CAPS"/>
+    <function name="e2k_http_parse_date ()" link="ximian-connector-e2k-http-utils.html#e2k-http-parse-date"/>
+    <function name="e2k_http_parse_status ()" link="ximian-connector-e2k-http-utils.html#e2k-http-parse-status"/>
+    <function name="e2k_http_accept_language ()" link="ximian-connector-e2k-http-utils.html#e2k-http-accept-language"/>
+    <function name="enum E2kKerberosResult" link="ximian-connector-e2k-kerberos.html#E2kKerberosResult"/>
+    <function name="e2k_kerberos_change_password ()" link="ximian-connector-e2k-kerberos.html#e2k-kerberos-change-password"/>
+    <function name="e2k_kerberos_check_password ()" link="ximian-connector-e2k-kerberos.html#e2k-kerberos-check-password"/>
+    <function name="e2k_parse_timestamp ()" link="ximian-connector-e2k-utils.html#e2k-parse-timestamp"/>
+    <function name="e2k_make_timestamp ()" link="ximian-connector-e2k-utils.html#e2k-make-timestamp"/>
+    <function name="e2k_make_timestamp_rfc822 ()" link="ximian-connector-e2k-utils.html#e2k-make-timestamp-rfc822"/>
+    <function name="e2k_systime_to_time_t ()" link="ximian-connector-e2k-utils.html#e2k-systime-to-time-t"/>
+    <function name="e2k_systime_from_time_t ()" link="ximian-connector-e2k-utils.html#e2k-systime-from-time-t"/>
+    <function name="e2k_filetime_to_time_t ()" link="ximian-connector-e2k-utils.html#e2k-filetime-to-time-t"/>
+    <function name="e2k_filetime_from_time_t ()" link="ximian-connector-e2k-utils.html#e2k-filetime-from-time-t"/>
+    <function name="e2k_lf_to_crlf ()" link="ximian-connector-e2k-utils.html#e2k-lf-to-crlf"/>
+    <function name="e2k_crlf_to_lf ()" link="ximian-connector-e2k-utils.html#e2k-crlf-to-lf"/>
+    <function name="e2k_strdup_with_trailing_slash ()" link="ximian-connector-e2k-utils.html#e2k-strdup-with-trailing-slash"/>
+    <function name="e2k_entryid_to_dn ()" link="ximian-connector-e2k-utils.html#e2k-entryid-to-dn"/>
+    <function name="e2k_ascii_strcase_equal ()" link="ximian-connector-e2k-utils.html#e2k-ascii-strcase-equal"/>
+    <function name="e2k_ascii_strcase_hash ()" link="ximian-connector-e2k-utils.html#e2k-ascii-strcase-hash"/>
+    <function name="e2k_restriction_folders_only ()" link="ximian-connector-e2k-utils.html#e2k-restriction-folders-only"/>
+    <function name="e2k_entryid_generate_oneoff ()" link="ximian-connector-e2k-utils.html#e2k-entryid-generate-oneoff"/>
+    <function name="e2k_entryid_generate_local ()" link="ximian-connector-e2k-utils.html#e2k-entryid-generate-local"/>
+    <function name="e2k_entryid_generate_contact ()" link="ximian-connector-e2k-utils.html#e2k-entryid-generate-contact"/>
+    <function name="e2k_search_key_generate ()" link="ximian-connector-e2k-utils.html#e2k-search-key-generate"/>
+    <function name="e2k_entryid_to_permanenturl ()" link="ximian-connector-e2k-utils.html#e2k-entryid-to-permanenturl"/>
+    <function name="e2k_permanenturl_to_entryid ()" link="ximian-connector-e2k-utils.html#e2k-permanenturl-to-entryid"/>
+    <function name="e2k_parse_xml ()" link="ximian-connector-e2k-xml-utils.html#e2k-parse-xml"/>
+    <function name="e2k_parse_html ()" link="ximian-connector-e2k-xml-utils.html#e2k-parse-html"/>
+    <function name="E2K_IS_NODE()" link="ximian-connector-e2k-xml-utils.html#E2K-IS-NODE:CAPS"/>
+    <function name="E2K_XML_HEADER" link="ximian-connector-e2k-xml-utils.html#E2K-XML-HEADER:CAPS"/>
+    <function name="e2k_g_string_append_xml_escaped ()" link="ximian-connector-e2k-xml-utils.html#e2k-g-string-append-xml-escaped"/>
+    <function name="e2k_xml_find ()" link="ximian-connector-e2k-xml-utils.html#e2k-xml-find"/>
+    <function name="e2k_xml_find_in ()" link="ximian-connector-e2k-xml-utils.html#e2k-xml-find-in"/>
+    <function name="enum MapiAccess" link="ximian-connector-MAPI.html#MapiAccess"/>
+    <function name="enum CdoInstanceTypes" link="ximian-connector-MAPI.html#CdoInstanceTypes"/>
+    <function name="enum MapiObjectType" link="ximian-connector-MAPI.html#MapiObjectType"/>
+    <function name="enum MapiPrDisplayType" link="ximian-connector-MAPI.html#MapiPrDisplayType"/>
+    <function name="enum MapiPrRecipientType" link="ximian-connector-MAPI.html#MapiPrRecipientType"/>
+    <function name="enum MapiPrMessageFlags" link="ximian-connector-MAPI.html#MapiPrMessageFlags"/>
+    <function name="enum MapiPrAction" link="ximian-connector-MAPI.html#MapiPrAction"/>
+    <function name="enum MapiPrActionFlag" link="ximian-connector-MAPI.html#MapiPrActionFlag"/>
+    <function name="enum MapiPrFlagStatus" link="ximian-connector-MAPI.html#MapiPrFlagStatus"/>
+    <function name="enum MapiPrPriority" link="ximian-connector-MAPI.html#MapiPrPriority"/>
+    <function name="enum MapiPrSensitivity" link="ximian-connector-MAPI.html#MapiPrSensitivity"/>
+    <function name="enum MapiPrImportance" link="ximian-connector-MAPI.html#MapiPrImportance"/>
+    <function name="e2k_soup_message_new ()" link="ximian-connector-E2kContext-(private).html#e2k-soup-message-new"/>
+    <function name="e2k_soup_message_new_full ()" link="ximian-connector-E2kContext-(private).html#e2k-soup-message-new-full"/>
+    <function name="e2k_context_queue_message ()" link="ximian-connector-E2kContext-(private).html#e2k-context-queue-message"/>
+    <function name="e2k_context_send_message ()" link="ximian-connector-E2kContext-(private).html#e2k-context-send-message"/>
+    <function name="e2k_context_fba ()" link="ximian-connector-E2kContext-(private).html#e2k-context-fba"/>
+    <function name="e2k_context_get_last_timestamp ()" link="ximian-connector-E2kContext-(private).html#e2k-context-get-last-timestamp"/>
+    <function name="E2kOperationCancelFunc ()" link="ximian-connector-E2kOperation-(private).html#E2kOperationCancelFunc"/>
+    <function name="e2k_operation_start ()" link="ximian-connector-E2kOperation-(private).html#e2k-operation-start"/>
+    <function name="e2k_operation_finish ()" link="ximian-connector-E2kOperation-(private).html#e2k-operation-finish"/>
+    <function name="e2k_results_array_new ()" link="ximian-connector-E2kResult-(private).html#e2k-results-array-new"/>
+    <function name="e2k_results_array_add_from_multistatus ()" link="ximian-connector-E2kResult-(private).html#e2k-results-array-add-from-multistatus"/>
+    <function name="e2k_results_array_free ()" link="ximian-connector-E2kResult-(private).html#e2k-results-array-free"/>
+    <function name="e2k_results_from_multistatus ()" link="ximian-connector-E2kResult-(private).html#e2k-results-from-multistatus"/>
+    <function name="e2k_results_copy ()" link="ximian-connector-E2kResult-(private).html#e2k-results-copy"/>
+    <function name="E2kResultIterFetchFunc ()" link="ximian-connector-E2kResult-(private).html#E2kResultIterFetchFunc"/>
+    <function name="E2kResultIterFreeFunc ()" link="ximian-connector-E2kResult-(private).html#E2kResultIterFreeFunc"/>
+    <function name="e2k_result_iter_new ()" link="ximian-connector-E2kResult-(private).html#e2k-result-iter-new"/>
+    <function name="test_main ()" link="ximian-connector-test-utils.html#test-main"/>
+    <function name="test_quit ()" link="ximian-connector-test-utils.html#test-quit"/>
+    <function name="test_abort_if_http_error ()" link="ximian-connector-test-utils.html#test-abort-if-http-error"/>
+    <function name="test_ask_password ()" link="ximian-connector-test-utils.html#test-ask-password"/>
+    <function name="test_get_password ()" link="ximian-connector-test-utils.html#test-get-password"/>
+    <function name="test_get_context ()" link="ximian-connector-test-utils.html#test-get-context"/>
+    <function name="test_get_gc ()" link="ximian-connector-test-utils.html#test-get-gc"/>
+    <function name="xntlm_negotiate ()" link="ximian-connector-xntlm.html#xntlm-negotiate"/>
+    <function name="xntlm_parse_challenge ()" link="ximian-connector-xntlm.html#xntlm-parse-challenge"/>
+    <function name="xntlm_authenticate ()" link="ximian-connector-xntlm.html#xntlm-authenticate"/>
+    <function name="XNTLM_DES_KS" link="ximian-connector-xntlm-des.html#XNTLM-DES-KS:CAPS"/>
+    <function name="xntlm_deskey ()" link="ximian-connector-xntlm-des.html#xntlm-deskey"/>
+    <function name="xntlm_des ()" link="ximian-connector-xntlm-des.html#xntlm-des"/>
+    <function name="xntlm_md4sum ()" link="ximian-connector-xntlm-md4.html#xntlm-md4sum"/>
+    <function name="struct E2kAction" link="ximian-connector-e2k-action.html#E2kAction"/>
+    <function name="enum E2kActionType" link="ximian-connector-e2k-action.html#E2kActionType"/>
+    <function name="e2k_action_move ()" link="ximian-connector-e2k-action.html#e2k-action-move"/>
+    <function name="e2k_action_copy ()" link="ximian-connector-e2k-action.html#e2k-action-copy"/>
+    <function name="enum E2kActionReplyFlavor" link="ximian-connector-e2k-action.html#E2kActionReplyFlavor"/>
+    <function name="e2k_action_reply ()" link="ximian-connector-e2k-action.html#e2k-action-reply"/>
+    <function name="e2k_action_oof_reply ()" link="ximian-connector-e2k-action.html#e2k-action-oof-reply"/>
+    <function name="e2k_action_defer ()" link="ximian-connector-e2k-action.html#e2k-action-defer"/>
+    <function name="enum E2kActionBounceCode" link="ximian-connector-e2k-action.html#E2kActionBounceCode"/>
+    <function name="e2k_action_bounce ()" link="ximian-connector-e2k-action.html#e2k-action-bounce"/>
+    <function name="struct E2kAddrList" link="ximian-connector-e2k-action.html#E2kAddrList"/>
+    <function name="enum E2kActionForwardFlavor" link="ximian-connector-e2k-action.html#E2kActionForwardFlavor"/>
+    <function name="e2k_action_forward ()" link="ximian-connector-e2k-action.html#e2k-action-forward"/>
+    <function name="e2k_action_delegate ()" link="ximian-connector-e2k-action.html#e2k-action-delegate"/>
+    <function name="e2k_action_tag ()" link="ximian-connector-e2k-action.html#e2k-action-tag"/>
+    <function name="e2k_action_delete ()" link="ximian-connector-e2k-action.html#e2k-action-delete"/>
+    <function name="e2k_actions_extract ()" link="ximian-connector-e2k-action.html#e2k-actions-extract"/>
+    <function name="e2k_actions_append ()" link="ximian-connector-e2k-action.html#e2k-actions-append"/>
+    <function name="e2k_actions_free ()" link="ximian-connector-e2k-action.html#e2k-actions-free"/>
+    <function name="e2k_action_free ()" link="ximian-connector-e2k-action.html#e2k-action-free"/>
+    <function name="e2k_addr_list_new ()" link="ximian-connector-e2k-action.html#e2k-addr-list-new"/>
+    <function name="e2k_addr_list_set_local ()" link="ximian-connector-e2k-action.html#e2k-addr-list-set-local"/>
+    <function name="e2k_addr_list_set_oneoff ()" link="ximian-connector-e2k-action.html#e2k-addr-list-set-oneoff"/>
+    <function name="e2k_addr_list_free ()" link="ximian-connector-e2k-action.html#e2k-addr-list-free"/>
+    <function name="E2kFreebusy" link="ximian-connector-e2k-freebusy.html#E2kFreebusy"/>
+    <function name="enum E2kBusyStatus" link="ximian-connector-e2k-freebusy.html#E2kBusyStatus"/>
+    <function name="E2kFreebusyEvent" link="ximian-connector-e2k-freebusy.html#E2kFreebusyEvent"/>
+    <function name="e2k_freebusy_new ()" link="ximian-connector-e2k-freebusy.html#e2k-freebusy-new"/>
+    <function name="e2k_freebusy_reset ()" link="ximian-connector-e2k-freebusy.html#e2k-freebusy-reset"/>
+    <function name="e2k_freebusy_add_interval ()" link="ximian-connector-e2k-freebusy.html#e2k-freebusy-add-interval"/>
+    <function name="e2k_freebusy_clear_interval ()" link="ximian-connector-e2k-freebusy.html#e2k-freebusy-clear-interval"/>
+    <function name="e2k_freebusy_add_from_calendar_uri ()" link="ximian-connector-e2k-freebusy.html#e2k-freebusy-add-from-calendar-uri"/>
+    <function name="e2k_freebusy_save ()" link="ximian-connector-e2k-freebusy.html#e2k-freebusy-save"/>
+    <function name="e2k_freebusy_destroy ()" link="ximian-connector-e2k-freebusy.html#e2k-freebusy-destroy"/>
+    <function name="enum E2kRestrictionType" link="ximian-connector-E2kRestriction-(vaporware).html#E2kRestrictionType"/>
+    <function name="e2k_restriction_extract ()" link="ximian-connector-E2kRestriction-(vaporware).html#e2k-restriction-extract"/>
+    <function name="e2k_restriction_append ()" link="ximian-connector-E2kRestriction-(vaporware).html#e2k-restriction-append"/>
+    <function name="E2kRule" link="ximian-connector-e2k-rule.html#E2kRule"/>
+    <function name="E2kRules" link="ximian-connector-e2k-rule.html#E2kRules"/>
+    <function name="enum E2kRuleState" link="ximian-connector-e2k-rule.html#E2kRuleState"/>
+    <function name="e2k_rules_from_binary ()" link="ximian-connector-e2k-rule.html#e2k-rules-from-binary"/>
+    <function name="e2k_rules_to_binary ()" link="ximian-connector-e2k-rule.html#e2k-rules-to-binary"/>
+    <function name="e2k_rules_to_xml ()" link="ximian-connector-e2k-rule.html#e2k-rules-to-xml"/>
+    <function name="e2k_rules_free ()" link="ximian-connector-e2k-rule.html#e2k-rules-free"/>
+    <function name="e2k_rule_free ()" link="ximian-connector-e2k-rule.html#e2k-rule-free"/>
+    <function name="E2kRuleProp" link="ximian-connector-e2k-rule.html#E2kRuleProp"/>
+    <function name="e2k_rule_prop_set ()" link="ximian-connector-e2k-rule.html#e2k-rule-prop-set"/>
+    <function name="E2kPropValue" link="ximian-connector-e2k-rule.html#E2kPropValue"/>
+    <function name="e2k_rule_append_proptag ()" link="ximian-connector-e2k-rule.html#e2k-rule-append-proptag"/>
+    <function name="e2k_rule_extract_proptag ()" link="ximian-connector-e2k-rule.html#e2k-rule-extract-proptag"/>
+    <function name="e2k_rule_append_propvalue ()" link="ximian-connector-e2k-rule.html#e2k-rule-append-propvalue"/>
+    <function name="e2k_rule_extract_propvalue ()" link="ximian-connector-e2k-rule.html#e2k-rule-extract-propvalue"/>
+    <function name="e2k_rule_free_propvalue ()" link="ximian-connector-e2k-rule.html#e2k-rule-free-propvalue"/>
+    <function name="e2k_rule_write_uint32 ()" link="ximian-connector-e2k-rule.html#e2k-rule-write-uint32"/>
+    <function name="e2k_rule_append_uint32 ()" link="ximian-connector-e2k-rule.html#e2k-rule-append-uint32"/>
+    <function name="e2k_rule_read_uint32 ()" link="ximian-connector-e2k-rule.html#e2k-rule-read-uint32"/>
+    <function name="e2k_rule_extract_uint32 ()" link="ximian-connector-e2k-rule.html#e2k-rule-extract-uint32"/>
+    <function name="e2k_rule_write_uint16 ()" link="ximian-connector-e2k-rule.html#e2k-rule-write-uint16"/>
+    <function name="e2k_rule_append_uint16 ()" link="ximian-connector-e2k-rule.html#e2k-rule-append-uint16"/>
+    <function name="e2k_rule_read_uint16 ()" link="ximian-connector-e2k-rule.html#e2k-rule-read-uint16"/>
+    <function name="e2k_rule_extract_uint16 ()" link="ximian-connector-e2k-rule.html#e2k-rule-extract-uint16"/>
+    <function name="e2k_rule_append_byte ()" link="ximian-connector-e2k-rule.html#e2k-rule-append-byte"/>
+    <function name="e2k_rule_extract_byte ()" link="ximian-connector-e2k-rule.html#e2k-rule-extract-byte"/>
+    <function name="e2k_rule_append_string ()" link="ximian-connector-e2k-rule.html#e2k-rule-append-string"/>
+    <function name="e2k_rule_extract_string ()" link="ximian-connector-e2k-rule.html#e2k-rule-extract-string"/>
+    <function name="e2k_rule_append_unicode ()" link="ximian-connector-e2k-rule.html#e2k-rule-append-unicode"/>
+    <function name="e2k_rule_extract_unicode ()" link="ximian-connector-e2k-rule.html#e2k-rule-extract-unicode"/>
+    <function name="e2k_rule_append_binary ()" link="ximian-connector-e2k-rule.html#e2k-rule-append-binary"/>
+    <function name="e2k_rule_extract_binary ()" link="ximian-connector-e2k-rule.html#e2k-rule-extract-binary"/>
+  </functions>
+</book>

@@ -1,0 +1,155 @@
+# translation of evolution-webcal.HEAD.az.po to Azerbaijani
+# translation of evolution-webcal.HEAD.po to Azerbaijani
+# Copyright (C) 2004 Free Software Foundation, Inc.
+# Mətin Əmirov <metin@karegen.com>, 2004.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: evolution-webcal.HEAD.az\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-01-10 11:55-0500\n"
+"PO-Revision-Date: 2004-08-18 20:22+0300\n"
+"Last-Translator: Mətin Əmirov <metin@karegen.com>\n"
+"Language-Team: Azerbaijani <translation-team-az@lists.sourceforge.net>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.3.1\n"
+
+#: evolution-webcal.schemas.in.in.h:1
+msgid "How to handle webcal URLs"
+msgstr "webcal URL-lərinin necə açılacağı"
+
+#: evolution-webcal.schemas.in.in.h:2
+msgid "Run program in terminal"
+msgstr "Proqramı terminalda icra et"
+
+#: evolution-webcal.schemas.in.in.h:3
+msgid "Set to true to have a program specified in command handle webcal URLs"
+msgstr "webcal URL-lərini açan əmri təyin etmək üçün buranı true seçin"
+
+#: evolution-webcal.schemas.in.in.h:4
+msgid "True if the program to handle this URL should be run in a terminal"
+msgstr "Bu URL-ni açan proqram terminalda icra edilməlidirsə, true"
+
+#: evolution-webcal.schemas.in.in.h:5
+msgid "URL handler for webcal uris"
+msgstr "webcal uri-ləri üçün URL tutucusu"
+
+#: src/evolution-webcal-main.c:53
+#, c-format
+msgid ""
+"There was an error parsing the calendar, \"%s\". Please verify that it is a "
+"valid calendar, and try again."
+msgstr ""
+"\"%s\" təqvimi oxunurkən xəta yarandı. Xahiş edirik, onun düzgün təqvim "
+"olduğunu yoxlayıb yenidən sınayın."
+
+#: src/evolution-webcal-main.c:58
+msgid "Error Parsing Calendar"
+msgstr "Təqvimi Oxuma Xətası"
+
+#: src/evolution-webcal-main.c:124
+#, c-format
+msgid "Access to the calendar, \"%s\", is forbidden."
+msgstr "\"%s\" təqviminə icazə bağlanıb."
+
+#: src/evolution-webcal-main.c:129
+#, c-format
+msgid "The calendar, \"%s\", was not found on the server."
+msgstr "\"%s\" təqvimi vericidə tapıla bilmədi."
+
+#: src/evolution-webcal-main.c:134
+#, c-format
+msgid "There was an internal server error while trying to load \"%s\"."
+msgstr "\"%s\" yüklənirkən daxili xəta baş verdi."
+
+#: src/evolution-webcal-main.c:139
+#, c-format
+msgid "There was an error loading the calendar, \"%s\"."
+msgstr "Təqvim yüklənirkən xəta yarandı, \"%s\"."
+
+#: src/evolution-webcal-main.c:144
+msgid "Error Loading Calendar"
+msgstr "Təqvimi Yükləmə Xətası"
+
+#: src/evolution-webcal-main.c:173
+#, c-format
+msgid "The URI \"%s\" is invalid."
+msgstr "\"%s\" URI ünvanı səhvdir."
+
+#: src/evolution-webcal-main.c:174
+msgid "Invalid URI Specified"
+msgstr "Səhv URI Bildirilib"
+
+#: src/evolution-webcal-main.c:220
+msgid "No URI Specified"
+msgstr "URI Bildirilməyib"
+
+#: src/evolution-webcal-main.c:221
+msgid ""
+"No URI to load was specified. You need to pass the URI of the calendar to "
+"subscribe to, as an argument on the command line."
+msgstr ""
+"Yüklənəcək URI verilməyib. Abunə olmaq üçün təqvimin URI ünvanını arqument "
+"olaraq verməlisiniz."
+
+#: src/evolution-webcal-notify.c:270
+#, fuzzy, c-format
+msgid "No events or tasks were found in the calendar \"%s\"."
+msgstr "Təqvim yüklənirkən xəta yarandı, \"%s\"."
+
+#: src/evolution-webcal-notify.c:273
+msgid "<b>No Tasks or Events Found</b>"
+msgstr ""
+
+#: src/evolution-webcal-notify.c:329
+#, fuzzy, c-format
+msgid ""
+"You are already subscribed to the calendar \"%s\". Please subscribe to "
+"another calendar."
+msgstr ""
+"Təqvimə onsuzda abunəsiniz, \"%s\". Xahiş edirik, başqa təqvimə abunə olun."
+
+#: src/evolution-webcal-notify.c:332
+msgid "<b>Already Subscribed</b>"
+msgstr "<b>Onsuzda Abunəsiniz</b>"
+
+#: src/evolution-webcal-notify.c:357
+msgid "Subscribe to Calendar"
+msgstr "Təqvimə Abunə Ol"
+
+#: src/evolution-webcal-notify.c:402
+msgid "_Subscribe"
+msgstr "_Abunə Ol"
+
+#. Description
+#: src/evolution-webcal-notify.c:441
+msgid "No Description"
+msgstr "İzahat Yoxdur"
+
+#. Refresh entry label
+#: src/evolution-webcal-notify.c:459
+msgid "_Refresh Every:"
+msgstr "_Təzələmə Aralığı:"
+
+#. Color picker label
+#: src/evolution-webcal-notify.c:465
+msgid "C_olor:"
+msgstr "_Rəng:"
+
+#: src/evolution-webcal-notify.c:494
+msgid "Days"
+msgstr "Gün"
+
+#: src/evolution-webcal-notify.c:498
+msgid "Hours"
+msgstr "Saat"
+
+#: src/evolution-webcal-notify.c:502
+msgid "Minutes"
+msgstr "Dəqiqə"
+
+#: src/evolution-webcal-notify.c:506
+msgid "Weeks"
+msgstr "Həftə"

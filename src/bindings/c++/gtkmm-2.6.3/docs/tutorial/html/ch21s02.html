@@ -1,0 +1,231 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>Custom Widgets</title><meta name="generator" content="DocBook XSL Stylesheets V1.65.1"><link rel="home" href="index.html" title="Programming with gtkmm"><link rel="up" href="ch21.html" title="Chapter 21. Custom Widgets"><link rel="previous" href="ch21.html" title="Chapter 21. Custom Widgets"><link rel="next" href="ch22.html" title="Chapter 22. Recommended Techniques"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Custom Widgets</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="ch21.html">Prev</a> </td><th width="60%" align="center">Chapter 21. Custom Widgets</th><td width="20%" align="right"> <a accesskey="n" href="ch22.html">Next</a></td></tr></table><hr></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="id2509719"></a>Custom Widgets</h2></div></div><div></div></div><p>By deriving directly from <tt class="literal">Gtk::Widget</tt> you can do all the drawing for your widget directly, instead of just arranging child widgets. For instance, a Gtk::Label draws the text of the label, but does not do this by using other widgets.</p><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2509737"></a>Example</h3></div></div><div></div></div><p>This example implements a widget which draws a square.</p><div class="figure"><a name="figure-custom-widget"></a><p class="title"><b>Figure 21.2. Custom Widget</b></p><div class="screenshot"><div><img src="../figures/custom_widget.png" alt="Custom Widget"></div></div></div><p><a href="../../../examples/book/custom/custom_widget/" target="_top">Source Code</a></p><p>File: examplewindow.h
+</p><pre class="programlisting">
+#ifndef GTKMM_EXAMPLEWINDOW_H
+#define GTKMM_EXAMPLEWINDOW_H
+
+#include &lt;gtkmm.h&gt;
+#include "mywidget.h"
+
+class ExampleWindow : public Gtk::Window
+{
+public:
+  ExampleWindow();
+  virtual ~ExampleWindow();
+
+protected:
+  //Signal handlers:
+  virtual void on_button_quit();
+
+  //Child widgets:
+  Gtk::VBox m_VBox;
+  MyWidget m_MyWidget;
+  Gtk::HButtonBox m_ButtonBox;
+  Gtk::Button m_Button_Quit;
+};
+
+#endif //GTKMM_EXAMPLEWINDOW_H
+</pre><p>
+</p><p>File: mywidget.h
+</p><pre class="programlisting">
+#ifndef GTKMM_CUSTOM_WIDGET_MYWIDGET_H
+#define GTKMM_CUSTOM_WIDGET_MYWIDGET_H
+
+#include &lt;gtkmm/widget.h&gt;
+
+class MyWidget : public Gtk::Widget
+{
+public:
+  MyWidget();
+  virtual ~MyWidget();
+
+protected:
+
+  //Overrides:
+  virtual void on_size_request(Gtk::Requisition* requisition);
+  virtual void on_size_allocate(Gtk::Allocation&amp; allocation);
+  virtual void on_map();
+  virtual void on_unmap();
+  virtual void on_realize();
+  virtual void on_unrealize();
+  virtual bool on_expose_event(GdkEventExpose* event);
+
+  Glib::RefPtr&lt;Gdk::Window&gt; m_refGdkWindow;
+  Glib::RefPtr&lt;Gdk::GC&gt; m_refGC;
+};
+
+#endif //GTKMM_CUSTOM_WIDGET_MYWIDGET_H
+</pre><p>
+</p><p>File: main.cc
+</p><pre class="programlisting">
+#include &lt;gtkmm/main.h&gt;
+#include "examplewindow.h"
+
+int main(int argc, char *argv[])
+{
+  Gtk::Main kit(argc, argv);
+
+  ExampleWindow window;
+  Gtk::Main::run(window); //Shows the window and returns when it is closed.
+
+  return 0;
+}
+</pre><p>
+</p><p>File: examplewindow.cc
+</p><pre class="programlisting">
+#include "examplewindow.h"
+
+ExampleWindow::ExampleWindow()
+: m_Button_Quit("Quit")
+{
+  set_title("Custom Widget example");
+  set_border_width(6);
+  set_default_size(400, 200);
+
+  add(m_VBox);
+  m_VBox.pack_start(m_MyWidget, Gtk::PACK_EXPAND_WIDGET);
+  m_MyWidget.show();
+
+  m_VBox.pack_start(m_ButtonBox, Gtk::PACK_SHRINK);
+
+  m_ButtonBox.pack_start(m_Button_Quit, Gtk::PACK_SHRINK);
+  m_ButtonBox.set_border_width(6);
+  m_ButtonBox.set_layout(Gtk::BUTTONBOX_END);
+  m_Button_Quit.signal_clicked().connect( sigc::mem_fun(*this, &amp;ExampleWindow::on_button_quit) );
+
+  show_all_children();
+}
+
+ExampleWindow::~ExampleWindow()
+{
+}
+
+void ExampleWindow::on_button_quit()
+{
+  hide();
+}
+</pre><p>
+</p><p>File: mywidget.cc
+</p><pre class="programlisting">
+#include "mywidget.h"
+
+MyWidget::MyWidget()
+{
+  set_flags(Gtk::NO_WINDOW);
+}
+
+MyWidget::~MyWidget()
+{
+}
+
+void MyWidget::on_size_request(Gtk::Requisition* requisition)
+{
+  //Initialize the output parameter:
+  *requisition = Gtk::Requisition();
+
+  //Discover the total amount of minimum space needed by this widget.
+  
+  //Let's make this simple example widget always need 50 by 50:
+  requisition-&gt;height = 50;
+  requisition-&gt;width = 50;
+}
+
+void MyWidget::on_size_allocate(Gtk::Allocation&amp; allocation)
+{
+  //Do something with the space that we have actually been given:
+  //(We will not be given heights or widths less than we have requested, though we might get more)
+
+  //Use the offered allocation for this container:
+  set_allocation(allocation);
+
+  if(m_refGdkWindow)
+    m_refGdkWindow-&gt;move_resize( allocation.get_x(), allocation.get_y(), allocation.get_width(), allocation.get_height() );
+}
+
+void MyWidget::on_map()
+{
+  //Call base class:
+  Gtk::Widget::on_map();
+}
+
+void MyWidget::on_unmap()
+{
+  //Call base class:
+  Gtk::Widget::on_unmap();
+}
+
+void MyWidget::on_realize()
+{
+  //Call base class:
+  Gtk::Widget::on_realize();
+
+  if(!m_refGdkWindow)
+  {
+    //Create the GdkWindow:
+
+    GdkWindowAttr attributes;
+    memset(&amp;attributes, 0, sizeof(attributes));
+
+    Gtk::Allocation allocation = get_allocation();
+
+    //Set initial position and size of the Gdk::Window:
+    attributes.x = allocation.get_x();
+    attributes.y = allocation.get_y();
+    attributes.width = allocation.get_width();
+    attributes.height = allocation.get_height();
+
+    attributes.event_mask = get_events () | Gdk::EXPOSURE_MASK; 
+    attributes.window_type = GDK_WINDOW_CHILD;
+    attributes.wclass = GDK_INPUT_OUTPUT;
+
+    
+    m_refGdkWindow = Gdk::Window::create(get_window() /* parent */, &amp;attributes, GDK_WA_X | GDK_WA_Y);
+    unset_flags(Gtk::NO_WINDOW);
+    set_window(m_refGdkWindow);
+
+    //set colors
+    modify_bg(Gtk::STATE_NORMAL , Gdk::Color("red"));
+    modify_fg(Gtk::STATE_NORMAL , Gdk::Color("blue"));
+
+    //make the widget receive expose events
+    m_refGdkWindow-&gt;set_user_data(gobj());
+    
+    //Allocate a GC for use in on_expose_event():
+    m_refGC = Gdk::GC::create(m_refGdkWindow);
+  }
+}
+
+void MyWidget::on_unrealize()
+{
+  m_refGdkWindow.clear();
+  m_refGC.clear();
+
+  //Call base class:
+  Gtk::Widget::on_unrealize();
+}
+
+bool MyWidget::on_expose_event(GdkEventExpose* /* event */)
+{
+  if(m_refGdkWindow)
+  {
+    //Draw on the Gdk::Window:
+    m_refGdkWindow-&gt;clear();
+    double scale_x = (double)get_allocation().get_width() /1000;
+    double scale_y = (double)get_allocation().get_height() /1000;
+
+    m_refGdkWindow-&gt;draw_line(m_refGC, (int)(155*scale_x), (int)(165*scale_y), (int)(155*scale_x), (int)(838*scale_y));
+    m_refGdkWindow-&gt;draw_line(m_refGC, (int)(155*scale_x), (int)(838*scale_y), (int)(265*scale_x), (int)(900*scale_y));
+    m_refGdkWindow-&gt;draw_line(m_refGC, (int)(265*scale_x), (int)(900*scale_y), (int)(849*scale_x), (int)(564*scale_y));
+    m_refGdkWindow-&gt;draw_line(m_refGC, (int)(849*scale_x), (int)(564*scale_y), (int)(849*scale_x), (int)(438*scale_y));
+    m_refGdkWindow-&gt;draw_line(m_refGC, (int)(849*scale_x), (int)(438*scale_y), (int)(265*scale_x), (int)(100*scale_y));
+    m_refGdkWindow-&gt;draw_line(m_refGC, (int)(265*scale_x), (int)(100*scale_y), (int)(155*scale_x), (int)(165*scale_y));
+    m_refGdkWindow-&gt;draw_line(m_refGC, (int)(265*scale_x), (int)(100*scale_y), (int)(265*scale_x), (int)(652*scale_y));
+    m_refGdkWindow-&gt;draw_line(m_refGC, (int)(265*scale_x), (int)(652*scale_y), (int)(526*scale_x), (int)(502*scale_y));
+    m_refGdkWindow-&gt;draw_line(m_refGC, (int)(369*scale_x), (int)(411*scale_y), (int)(633*scale_x), (int)(564*scale_y));
+    m_refGdkWindow-&gt;draw_line(m_refGC, (int)(369*scale_x), (int)(286*scale_y), (int)(369*scale_x), (int)(592*scale_y));
+    m_refGdkWindow-&gt;draw_line(m_refGC, (int)(369*scale_x), (int)(286*scale_y), (int)(849*scale_x), (int)(564*scale_y));
+    m_refGdkWindow-&gt;draw_line(m_refGC, (int)(633*scale_x), (int)(564*scale_y), (int)(155*scale_x), (int)(838*scale_y));
+  }
+  return true;
+}
+</pre><p>
+</p></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ch21.html">Prev</a> </td><td width="20%" align="center"><a accesskey="u" href="ch21.html">Up</a></td><td width="40%" align="right"> <a accesskey="n" href="ch22.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter 21. Custom Widgets </td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top"> Chapter 22. Recommended Techniques</td></tr></table></div></body></html>

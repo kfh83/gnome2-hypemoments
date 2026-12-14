@@ -1,0 +1,367 @@
+<section id="section-db2html-table">
+  <title>Tables</title>
+  <variablelist>
+    <title>Parameters</title>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.table.rule_color">
+          <parameter>db2html.table.rule_color</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The color used for alternating-color rules on table rows
+  </para>
+      </listitem>
+    </varlistentry>
+  </variablelist>
+  <variablelist>
+    <title>Templates</title>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.table.css">
+          <function role="template">db2html.table.css</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Create CSS for the table elements
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.entry.colnum">
+          <function role="template">db2html.entry.colnum</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Calculate the column number for an entry element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.colspec.colnum">
+          <function role="template">db2html.colspec.colnum</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Calculate the column number for a colspec element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.entry.colspan">
+          <function role="template">db2html.entry.colspan</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Calculate the colspan for an
+    entry element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.entry.style">
+          <function role="template">db2html.entry.style</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Generate the style attribute for an
+    entry element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.spanstr.pop">
+          <function role="template">db2html.spanstr.pop</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Calculate the remaining spans after an entry element
+  </para>
+      </listitem>
+    </varlistentry>
+  </variablelist>
+  <refentry id="db2html.table.rule_color">
+    <indexterm>
+      <primary>db2html.table.rule_color</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.table.rule_color</refname>
+      <refpurpose>
+    The color used for alternating-color rules on table rows
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Description</title>
+      <para>This parameter has no description</para>
+    </refsection>
+  </refentry>
+  <refentry id="db2html.table.css">
+    <indexterm>
+      <primary>db2html.table.css</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.table.css</refname>
+      <refpurpose>
+    Create CSS for the table elements
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Parameters</title>
+      <para>This template has no parameters.</para>
+    </refsection>
+  </refentry>
+  <refentry id="db2html.entry.colnum">
+    <indexterm>
+      <primary>db2html.entry.colnum</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.entry.colnum</refname>
+      <refpurpose>
+    Calculate the column number for an <sgmltag>entry</sgmltag> element
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Parameters</title>
+      <variablelist>
+        <varlistentry>
+          <term>
+            <parameter>colspecs</parameter>
+          </term>
+          <listitem>
+            <para>
+      The <sgmltag>colspec</sgmltag> elements in scope
+    </para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>
+            <parameter>spanspecs</parameter>
+          </term>
+          <listitem>
+            <para>
+      The <sgmltag>spanspec</sgmltag> elements in scope
+    </para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>
+            <parameter>entry</parameter>
+          </term>
+          <listitem>
+            <para>
+      The <sgmltag>entry</sgmltag> element to process
+    </para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>
+            <parameter>col</parameter>
+          </term>
+          <listitem>
+            <para>
+      The default column number as passed by the preceding sibling
+    </para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+    </refsection>
+  </refentry>
+  <refentry id="db2html.colspec.colnum">
+    <indexterm>
+      <primary>db2html.colspec.colnum</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.colspec.colnum</refname>
+      <refpurpose>
+    Calculate the column number for a <sgmltag>colspec</sgmltag> element
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Parameters</title>
+      <variablelist>
+        <varlistentry>
+          <term>
+            <parameter>colspecs</parameter>
+          </term>
+          <listitem>
+            <para>
+      The <sgmltag>colspec</sgmltag> elements in scope
+    </para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>
+            <parameter>spanspecs</parameter>
+          </term>
+          <listitem>
+            <para>
+      The <sgmltag>spanspec</sgmltag> elements in scope
+    </para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>
+            <parameter>colspec</parameter>
+          </term>
+          <listitem>
+            <para>
+      The <sgmltag>colspec</sgmltag> element to process
+    </para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+    </refsection>
+  </refentry>
+  <refentry id="db2html.entry.colspan">
+    <indexterm>
+      <primary>db2html.entry.colspan</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.entry.colspan</refname>
+      <refpurpose>
+    Calculate the <sgmltag role="attribute">colspan</sgmltag> for an
+    <sgmltag>entry</sgmltag> element
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Parameters</title>
+      <variablelist>
+        <varlistentry>
+          <term>
+            <parameter>colspecs</parameter>
+          </term>
+          <listitem>
+            <para>
+      The <sgmltag>colspec</sgmltag> elements in scope
+    </para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>
+            <parameter>spanspecs</parameter>
+          </term>
+          <listitem>
+            <para>
+      The <sgmltag>spanspec</sgmltag> elements in scope
+    </para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>
+            <parameter>entry</parameter>
+          </term>
+          <listitem>
+            <para>
+      The <sgmltag>entry</sgmltag> element to process
+    </para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+    </refsection>
+  </refentry>
+  <refentry id="db2html.entry.style">
+    <indexterm>
+      <primary>db2html.entry.style</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.entry.style</refname>
+      <refpurpose>
+    Generate the <sgmltag role="attribute">style</sgmltag> attribute for an
+    <sgmltag>entry</sgmltag> element
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Parameters</title>
+      <variablelist>
+        <varlistentry>
+          <term>
+            <parameter>colspecs</parameter>
+          </term>
+          <listitem>
+            <para>
+      The <sgmltag>colspec</sgmltag> elements in scope
+    </para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>
+            <parameter>spanspecs</parameter>
+          </term>
+          <listitem>
+            <para>
+      The <sgmltag>spanspec</sgmltag> elements in scope
+    </para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+    </refsection>
+  </refentry>
+  <refentry id="db2html.spanstr.pop">
+    <indexterm>
+      <primary>db2html.spanstr.pop</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.spanstr.pop</refname>
+      <refpurpose>
+    Calculate the remaining spans after an <sgmltag>entry</sgmltag> element
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Parameters</title>
+      <variablelist>
+        <varlistentry>
+          <term>
+            <parameter>colspecs</parameter>
+          </term>
+          <listitem>
+            <para>
+      The <sgmltag>colspec</sgmltag> elements in scope
+    </para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>
+            <parameter>spanspecs</parameter>
+          </term>
+          <listitem>
+            <para>
+      The <sgmltag>spanspec</sgmltag> elements in scope
+    </para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>
+            <parameter>colspan</parameter>
+          </term>
+          <listitem>
+            <para>
+      The number of columns to pop
+    </para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>
+            <parameter>spans</parameter>
+          </term>
+          <listitem>
+            <para>
+      The string representation of the column spans
+    </para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+    </refsection>
+  </refentry>
+</section>

@@ -1,0 +1,202 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="ximian-connector-e2k-xml-utils">
+<refmeta>
+<refentrytitle>e2k-xml-utils</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>XIMIAN-CONNECTOR Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>e2k-xml-utils</refname><refpurpose>XML utility functions</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+
+<link linkend="xmlDoc">xmlDoc</link>*     <link linkend="e2k-parse-xml">e2k_parse_xml</link>                   (const <link linkend="char">char</link> *buf,
+                                             <link linkend="int">int</link> len);
+<link linkend="xmlDoc">xmlDoc</link>*     <link linkend="e2k-parse-html">e2k_parse_html</link>                  (const <link linkend="char">char</link> *buf,
+                                             <link linkend="int">int</link> len);
+#define     <link linkend="E2K-IS-NODE:CAPS">E2K_IS_NODE</link>                     (node, nspace, nname)
+
+#define     <link linkend="E2K-XML-HEADER:CAPS">E2K_XML_HEADER</link>
+<link linkend="void">void</link>        <link linkend="e2k-g-string-append-xml-escaped">e2k_g_string_append_xml_escaped</link> (<link linkend="GString">GString</link> *string,
+                                             const <link linkend="char">char</link> *value);
+
+<link linkend="xmlNode">xmlNode</link>*    <link linkend="e2k-xml-find">e2k_xml_find</link>                    (<link linkend="xmlNode">xmlNode</link> *node,
+                                             const <link linkend="char">char</link> *name);
+<link linkend="xmlNode">xmlNode</link>*    <link linkend="e2k-xml-find-in">e2k_xml_find_in</link>                 (<link linkend="xmlNode">xmlNode</link> *node,
+                                             <link linkend="xmlNode">xmlNode</link> *top,
+                                             const <link linkend="char">char</link> *name);
+</synopsis>
+</refsynopsisdiv>
+
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+
+</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="e2k-parse-xml"/>e2k_parse_xml ()</title>
+<indexterm><primary>e2k_parse_xml</primary></indexterm><programlisting><link linkend="xmlDoc">xmlDoc</link>*     e2k_parse_xml                   (const <link linkend="char">char</link> *buf,
+                                             <link linkend="int">int</link> len);</programlisting>
+<para>
+Parses the XML document in <parameter>buf</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>buf</parameter>&nbsp;:</term>
+<listitem><simpara> the data to parse
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>len</parameter>&nbsp;:</term>
+<listitem><simpara> the length of the buffer, or -1 if it is '\0'-terminated
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> a pointer to an <link linkend="xmlDoc"><type>xmlDoc</type></link>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-parse-html"/>e2k_parse_html ()</title>
+<indexterm><primary>e2k_parse_html</primary></indexterm><programlisting><link linkend="xmlDoc">xmlDoc</link>*     e2k_parse_html                  (const <link linkend="char">char</link> *buf,
+                                             <link linkend="int">int</link> len);</programlisting>
+<para>
+Parses the HTML document in <parameter>buf</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>buf</parameter>&nbsp;:</term>
+<listitem><simpara> the data to parse
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>len</parameter>&nbsp;:</term>
+<listitem><simpara> the length of the buffer, or -1 if it is '\0'-terminated
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> a pointer to an <link linkend="xmlDoc"><type>xmlDoc</type></link>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2K-IS-NODE:CAPS"/>E2K_IS_NODE()</title>
+<indexterm><primary>E2K_IS_NODE</primary></indexterm><programlisting>#define E2K_IS_NODE(node, nspace, nname) (!strcmp (node-&gt;name, nname) &amp;&amp; node-&gt;ns &amp;&amp; !strcmp (node-&gt;ns-&gt;href, nspace))
+</programlisting>
+<para>
+Utility macro for checking the name and namespace of an <link linkend="xmlNode"><type>xmlNode</type></link>.
+</para><variablelist role="params">
+<varlistentry><term><parameter>node</parameter>&nbsp;:</term>
+<listitem><simpara>an <link linkend="xmlNode"><type>xmlNode</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>nspace</parameter>&nbsp;:</term>
+<listitem><simpara>the namespace name
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>nname</parameter>&nbsp;:</term>
+<listitem><simpara>the non-namespace portion of the name
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara><literal>TRUE</literal> if <parameter>node</parameter>'s name and namespace match <parameter>nname</parameter> and <parameter>nspace</parameter>
+
+
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2K-XML-HEADER:CAPS"/>E2K_XML_HEADER</title>
+<indexterm><primary>E2K_XML_HEADER</primary></indexterm><programlisting>#define E2K_XML_HEADER "&lt;?xml version=\"1.0\" encoding=\"utf-8\" ?&gt;"
+</programlisting>
+<para>
+This can be used when creating an XML document
+</para></refsect2>
+<refsect2>
+<title><anchor id="e2k-g-string-append-xml-escaped"/>e2k_g_string_append_xml_escaped ()</title>
+<indexterm><primary>e2k_g_string_append_xml_escaped</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_g_string_append_xml_escaped (<link linkend="GString">GString</link> *string,
+                                             const <link linkend="char">char</link> *value);</programlisting>
+<para>
+Appends <parameter>value</parameter> to <parameter>string</parameter>, escaping any characters that can't appear
+unencoded in XML text (eg, "&lt;").</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>string</parameter>&nbsp;:</term>
+<listitem><simpara> a <literal>GString</literal> containing XML data
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>value</parameter>&nbsp;:</term>
+<listitem><simpara> data to append to <parameter>string</parameter>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-xml-find"/>e2k_xml_find ()</title>
+<indexterm><primary>e2k_xml_find</primary></indexterm><programlisting><link linkend="xmlNode">xmlNode</link>*    e2k_xml_find                    (<link linkend="xmlNode">xmlNode</link> *node,
+                                             const <link linkend="char">char</link> *name);</programlisting>
+<para>
+Starts or continues a pre-order depth-first search of an xml
+document for an element named <parameter>name</parameter>. <parameter>node</parameter> is used as the starting
+point of the search, but is not examined itself.
+</para>
+<para>
+To search the complete document, pass the root node of the document
+as <parameter>node</parameter> on the first call, and then on each successive call,
+pass the previous match as <parameter>node</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>node</parameter>&nbsp;:</term>
+<listitem><simpara> a node of an xml document
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>name</parameter>&nbsp;:</term>
+<listitem><simpara> the name of the element to find
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the first matching element after <parameter>node</parameter>, or <literal>NULL</literal> when
+there are no more matches.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-xml-find-in"/>e2k_xml_find_in ()</title>
+<indexterm><primary>e2k_xml_find_in</primary></indexterm><programlisting><link linkend="xmlNode">xmlNode</link>*    e2k_xml_find_in                 (<link linkend="xmlNode">xmlNode</link> *node,
+                                             <link linkend="xmlNode">xmlNode</link> *top,
+                                             const <link linkend="char">char</link> *name);</programlisting>
+<para>
+Starts or continues a pre-order depth-first search of a subset of
+an xml document for an element named <parameter>name</parameter>. <parameter>node</parameter> is used as the
+starting point of the search, but is not examined itself. <parameter>top</parameter> is
+the upper-most node that will be examined.
+</para>
+<para>
+To search the complete tree under a given node, pass that node as
+both <parameter>node</parameter> and <parameter>top</parameter> on the first call, and then on each successive
+call, pass the previous match as <parameter>node</parameter> (with the original node
+still as <parameter>top</parameter>).</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>node</parameter>&nbsp;:</term>
+<listitem><simpara> a node of an xml document
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>top</parameter>&nbsp;:</term>
+<listitem><simpara> top of the search space
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>name</parameter>&nbsp;:</term>
+<listitem><simpara> the name of the element to find
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the first matching element after <parameter>node</parameter>, or <literal>NULL</literal> when
+there are no more matches.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+
+
+
+</refentry>

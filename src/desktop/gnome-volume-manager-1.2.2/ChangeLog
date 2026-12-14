@@ -1,0 +1,587 @@
+2005-05-11  Robert Love  <rml@novell.com>
+
+	* src/manager.c: eek a leak!
+
+2005-04-06  Roozbeh Pournader  <roozbeh@farsiweb.info>
+
+	* configure.in: Added "fa" (Persian) to ALL_LINGUAS.
+
+2005-04-02  Robert Love  <rml@novell.com>
+
+	* src/manager.c: more string crap
+
+2005-04-01  Steve Murphy  <murf@e-tools.com>
+
+	* configure.in: Added "rw" to ALL_LINGUAS.
+
+2005-03-31  Robert Love  <rml@novell.com>
+
+	* src/manager.c: string freeze police strike me down.
+
+2005-03-30  Robert Love  <rml@novell.com>
+
+	* gnome-volume-manager.schemas.in: fix bug #172035
+	* src/properties.c, src/manager.c: misc. cleanup and warning fixes
+	* gnome-volume-manager.spec.in: update
+	* configure.in: bump version to 1.2.1
+	* po/id.po: convert to UTF-8
+
+2005-03-23  Adi Attar  <aattar@cvs.gnome.org>
+
+	* configure.in: Added 'xh' to ALL_LINGUAS.
+
+2005-03-22  Rajesh Ranjan  <rranjan@redhat.com>
+
+	* configure.in: Added "hi" in ALL_LINGUAS
+
+2005-03-07  Robert Love  <rml@novell.com>
+
+	* configure.in: bump version to 1.2.0
+	* HACKING: update, this is now the stable branch
+
+2005-02-01  Dennis Cranston <dennis_cranston@yahoo.com>
+
+	* gnome-volume-properties.glade:  Two HIG corrections:  Padding 
+	between dialog's action area and dialog's vbox should be 12 pixels. 
+	Small capitalization fix, "discs" -> "Discs".
+
+2005-02-01  Robert Love  <rml@novell.com>
+
+	* configure.in: bump version to 1.1.3
+	* README: changes
+	* src/manager.c: consistently use "photos" not "photographs" (#165783);
+	  better wording (#165789, #165787, #165785, #165784)
+	* NEWS: update
+
+2005-01-23  Luca Ferretti  <elle.uca@libero.it>
+
+	* Fix name and comment in .desktop
+	* Fix spacing, layout, icons and maybe labels in capplet
+	* Switch to GtkMessageDialog API and use HIG compliant
+	  primary/secondary messages
+	* Switch to gtk_window_set_default_icon_name
+	* maybe other :-)
+
+2005-01-14  Pawan Chitrakar  <pawan@nplinux.org>
+
+	* configure.in: Added ne "Nepali" in ALL_LINGUAS
+
+2004-11-09  Mark McLoughlin  <mark@skynet.ie>
+
+	* Makefile.am: install gnome-volume-properties.desktop in
+	$(datadir)/applications.
+
+2004-10-25  John (J5) Palmieri  <johnp@redhat.com>
+
+	* src/manager.c: Rearchitect g-v-m to only run policy if 
+	g-v-m explicitly mounts a storage device.
+	(gvm_ask_mixed, gvm_media_changed, gvm_cdrom_policy,hal_device_added): 
+	Add device to the policy list after explicit mount
+	(hal_property_modified): remove device ignore code.  Run policy
+	on device if it is in the policy list.
+	(mount_all): Remove device ignore code.  Mount device but do
+	not add it to the policy list.
+
+2004-10-25  Sanlig Badral  <badral@openmn.org>
+	
+	* configure.in: Added "mn" (MONGOLIAN) to ALL_LINGUAS.
+
+2004-10-16  Robert Love  <rml@novell.com>
+
+	* configure.in: bump version to 1.1.1
+
+2004-10-13  Abel Cheung  <maddog@linuxhall.org>
+
+	* configure.in: Added "vi" to ALL_LINGUAS.
+
+2004-10-12  Mitch  <mitch@0bits.com>
+
+	* configure.in, src/manager.c: tweak Marcin's changes
+
+2004-10-12  Marcin Krzyzanowski  <krzak@linux.net.pl>
+
+	* configure.in: find executables via configure
+	* src/manager.c: do not hardcode executable paths
+
+2004-10-12  Mohammad DAMT  <mdamt@bisnisweb.com>
+
+	* configure.in: Added "id" (Indonesian) to ALL_LINGUAS
+	* po/id.po: Added Indonesian translation
+
+2004-10-04  David Lodge <dave@cirt.net>
+
+	* configure.in (ALL_LINGUAS): Added ang.
+
+2004-10-04  Marcel Telka  <marcel@telka.sk>
+
+	* configure.in (ALL_LINGUAS): Added sk.
+
+2004-10-03  Jesus Bravo Alvarez  <suso@trasno.net>
+
+	* configure.in: Added 'gl' (Galician) to ALL_LINGUAS.
+
+2004-09-20  David Zeuthen  <david@fubar.dk>
+
+	* configure.in: Update hal version requirement to 0.2.98
+
+	* src/manager.c (gvm_media_changed): Now that HAL supports locking
+	of devices (thanks to Joe Shaw) we refuse to enforce policy for
+	removable media if the drive is locked by another application
+
+2004-09-13  Robert Love  <rml@ximian.com>
+
+	* configure.in: update HAL dep
+	* gnome-volume-manager.spec.in: update HAL dep
+	* README: update HAL dep
+	* NEWS: new file
+	* HACKING: add note about unstable branch (which, you know, this is)
+
+2004-09-12  Abel Cheung  <maddog@linuxhall.org>
+
+	* configure.in: Added "mk" "ru" "zh_CN" "zh_TW" to ALL_LINGUAS.
+
+2004-09-10  Theppitak Karoonboonyanan  <thep@linux.thai.net>
+
+	* configure.in: Added "th" to ALL_LINGUAS
+
+2004-09-09  Baris Cicek <baris@teamforce.name.tr>
+
+	* configure.in: Added "tr" to ALL_LINGUAS
+
+2004-09-09  Robert Love  <rml@ximian.com>
+
+	* configure.in: bump version to 1.1.0, this is the development branch
+
+2004-09-09  Mugurel Tudor  <mugurelu@go.ro>
+
+	* configure.in: Added "ro" to ALL_LINGUAS
+
+2004-09-04  Gora Mohanty  <gmohanty@cvs.gnome.org>                                                                           
+	* configure.in: Added 'or' to ALL_LINGUAS.
+
+2004-09-01  David Zeuthen  <david@fubar.dk>
+
+	* src/manager.c: 
+	(gvm_media_changed): Take device parameter and just mount anything 
+	that is not a disc; fixes issue where hal says drive supports removable
+	media when not sure (as opposed to earlier where hal said nonremovable
+	media)
+	(hal_device_added): Pass device parameter
+	(mount_all): volume.is_filesystem is replaced by volume.fsusage in hal
+
+2004-09-01  Jayaradha  <njaya@redhat.com>
+
+	* configure.in: Added 'ta' to ALL_LINGUAS.
+
+2004-08-30  Robert Love  <rml@ximian.com>
+
+	* configure.in: bump version to 0.9.10
+
+2004-08-30  David Zeuthen  <david@fubar.dk>
+
+	* src/manager.c: 
+	(gvm_run_command): Accept UDI; bail out if required parameter in 
+	command is NULL
+	(gvm_check_dvd): Accept and pass UDI
+	(gvm_check_photos): Pass UDI
+	(gvm_check_camera): New function; check if UDI got capability camera
+	(gvm_device_autorun): Pass UDI
+	(gvm_run_cdplayer): Accept and pass UDI
+	(gvm_ask_mixed): Accept and pass UDI
+	(gvm_run_cdburner): Accept and pass UDI
+	(gvm_cdrom_policy): Pass UDI
+	(hal_device_added): Also do gvm_check_camera
+
+2004-08-28  Akagic Amila  <bono@linux.org.ba>
+
+	* configure.in: Added 'bs' to ALL_LINGUAS.
+
+2004-08-27  Kostas Papadimas  <pkst@gnome.org>
+
+	* configure.in: Added "el" to ALL_LINGUAS.
+
+2004-08-27  Žygimantas Beručka  <uid0@akl.lt>
+
+	* configure.in: Added "lt" to ALL_LINGUAS.
+
+2004-08-25  Maxim Dziumanenko <mvd@mylinux.com.ua>
+
+	* configure.in: Add "uk" (Ukrainian) to ALL_LINGUAS.
+
+2004-08-18  Kjartan Maraas  <kmaraas@gnome.org>
+
+	* configure.in: Add «nb» to ALL_LINGUAS.
+
+2004-08-17  David Zeuthen  <david@fubar.dk>
+
+	* src/manager.c
+	(gvm_device_mount): Mount synchronously so we know whether it
+	fails and can report
+	(gvm_device_unmount): New function
+	(hal_property_modified): Respect the list of ignored UDI's.
+	Maintain the list of volumes that have been mounted during our
+	lifetime
+	(hal_device_condition): Don't listen for the EjectPressed
+	condition; HAL no longer emits it (it only works on a tiny
+	fraction of devices)
+	(mount_all): New function
+	(unmount_all): New function
+	(handle_sigterm): New function
+	(sigterm_iochn_data): New function
+	(gvm_die): New function
+	(main): Setup handler for 'die' signal. Setup SIGTERM handler and
+	create a pipe and integrate this pipe into the mainloop. Invoke
+	mount_all
+
+2004-08-13  Adam Roben  <aroben@fas.harvard.edu>
+
+	* src/manager.c: storage.drive_type belongs to the media's parent in
+	  current HAL
+
+2004-08-13  Robert Love  <rml@novell.com>
+
+	* configure.in: version++, twice
+	* src/manager.c: exit gracefully and politely if hald is not running
+	* src/properties.c: ditto
+
+2004-08-13  Nathaniel McCallum  <npmccallum@gentoo.org>
+
+	* gnome-volume-manager.schemas.in: add option for opening in Nautilus
+	  mounted media on insertion
+	* gnome-volume-properties.glade: ditto
+	* src/gvm.h: ditto
+	* src/manager.c: ditto
+	* src/properties.c: again, ditto
+
+2004-08-12  Robert Love  <rml@novell.com>
+
+	* configure.in: bump version to 0.9.6
+
+2004-08-12  Martin Lexa  <martin@martinlexa.cz>
+
+	* gnome-volume-manager.schemas.in: add eject_command
+	* src/manager.c: handle EjectPressed event
+
+2004-08-12  Tommi Vainikainen  <thv@iki.fi>
+
+	* configure.in (ALL_LINGUAS): Added "fi" (Finnish)
+
+2004-08-05  Samúel Jón Gunnarsson  <sammi@techattack.nu>
+
+	* configure.inn: Added "is" (Icelandic) to ALL_LINGUAS.
+	
+2004-08-01  Sayamindu Dasgupta <sayamindu@gnome.org>
+
+	* configure.in (ALL_LINGUAS): Added "bn" (Bengali)
+
+2004-07-24  Alexander Shopov  <ash@contact.bg>
+
+	* configure.in (ALL_LINGUAS): Added "bg" (Bulgarian)
+
+2004-07-18  Jordi Mallach  <jordi@sindominio.net>
+
+	* gnome-volume-manager.schemas.in: Fix typo.
+
+2004-07-15  Sjoerd Simons  <sjoerd@spring.luon.net>
+
+	* gnome-volume-manager.schemas.in: fix descriptions
+
+2004-07-07  Ole Laursen  <olau@hardworking.dk>
+
+	* gnome-volume-manager.schemas.in: Fixed two spelling errors.
+
+2004-07-06  Ole Laursen  <olau@hardworking.dk>
+
+	* configure.in: Added "da" (Danish) to ALL_LINGUAS.
+
+2004-07-06  Jordi Mallach  <jordi@sindominio.net>
+
+	* configure.in (ALL_LINGUAS): added "ca" (Catalan).
+
+2004-06-22  Arafat Medini <lumina@silverpen.de>
+
+	* configure.in: Added "ar" (Arabic) to ALL_LINGUAS.
+
+2004-06-13  Metin Amiroff  <metin@karegen.com>
+
+	* configure.in: Added "az" (Azerbaijani) to ALL_LINGUAS.
+
+2004-06-08  Robert Love  <rml@ximian.com>
+
+	* src/manager.c: disable DEBUG by default; misc. clean up
+	* src/properties.c: misc clean up
+	* README: updated
+	* configure.in: bump version to 0.9.5
+
+2004-06-08  Fernando Herrera  <fherrera@onirica.com>
+
+	* gnome-volume-properties.glade: Use GtkFileChooser in GnomeFileEntry
+
+2004-06-07  Robert Love  <rml@ximian.com>
+
+	* configure.in: bump version to 0.9.4
+
+2004-05-29  Christophe Merlet  <redfox@redfoxcenter.org>
+
+	* configure.in: Added "fr" (French) to ALL_LINGUAS.
+
+2004-05-25  Alessio Frusciante  <algol@firenze.linux.it>
+
+	* configure.in: Added "it" (Italian) to ALL_LINGUAS.
+
+2004-05-21  Sjoerd Simons  <sjoerd@luon.net>
+
+	* src/manager.c: gvm_device_is_writer() expects a UDI, not a dev node
+
+2004-05-13  David Zeuthen  <david@fubar.dk>
+
+	* src/manager.c (gvm_cdrom_policy): use new volume.disc properties
+	from HAL cvs
+
+2004-05-11  Robert Love  <rml@ximian.com>
+
+	* configure.in: bump version to 0.9.3
+	* Makefile.am: add mkinstalldirs to EXTRA_DIST
+	* mkinstalldirs: new file, to get around automake/intltools bug
+
+2004-05-08  Iñaki Larrañaga  <dooteo@euskalgnu.org>
+
+	* configure.in: Added "eu" (Basque) to ALL_LINGUAS.
+
+2004-05-05  David Zeuthen  <david@fubar.dk>
+
+	* src/manager.c: update the property names as hal has changed
+	(gvm_device_is_writer): properties are bool, not int. also support
+	dvd+r(w)
+	(gvm_cdrom_policy): also mount dvd discs now hal has a separate
+	disc_type for these; also see TODO note..
+	(hal_device_added): use a hal utility to determine whether it's a
+	block device
+	(gvm_check_photos): add capability content.photos instead of
+	capability camera
+
+2004-05-01  Adam Weinberger  <adamw@gnome.org>
+
+	* configure.in: Added en_CA to ALL_LINGUAS.
+
+2004-04-18  Robert Love  <rml@ximian.com>
+
+	* configure.in: correctly case-out the warning flags;
+	  update required HAL package version
+
+2004-04-12  Robert Love  <rml@ximian.com>
+
+	* src/manager.c: use "__attribute__((__unused__))" on function
+	  parameters as appropriate in lieu of "(void) foo"
+	* src/clipboard.c: ditto
+	* src/properties.c: ditto;
+	  don't call update_widgets() twice
+	* README: updated
+	* INSTALL: remove - just use the default that autogen installs
+	* Makefile.am: add HACKING to EXTRA_DIST
+	* TODO: update
+
+2004-04-12  Crispin Flowerday  <gnome@flowerday.cx>
+
+	* src/manager.c: prevent expanding both %m and %d in gvm_run_command
+
+2004-04-12  Robert Love  <rml@ximian.com>
+
+	* configure.in: bump version to 0.9.2
+
+2004-04-12  David Zeuthen  <david@fubar.dk>
+
+	* src/manager.c: update for new HAL API and use HAL callbacks instead
+	  of directly listening on to DBUS
+
+2004-04-10  Gareth Owen  <gowen72@yahoo.com>
+
+	* configure.in: Added en_GB to ALL_LINGUAS
+
+2004-04-08  Robert Love  <rml@ximian.com>
+
+	* configure.in: bump version to 0.9.1
+
+2004-04-05  sjoerd  <sjoerd@luon.net>
+
+	* src/manager.c: fix crash when autorun is set but autorun_path is NULL
+
+2004-04-05  Artur Flinta <aflinta@cvs.gnome.org>
+
+	* configure.in: Added 'pl' into ALL_LINGUAS.
+
+2004-04-01  Matthew Schick  <matt@breakmygentoo.net>
+
+	* src/manager.c: s/iso9660/data/ as possible storage.cdrom.media_type
+	  reply
+
+2004-03-29  Robert Love  <rml@ximian.com>
+
+	* src/manager.c: gvm_device_is_writer(): check explicitly for "1" and
+	  not just true as "hal_device_get_property_int()" can return a
+	  value of "-1".  Thanks to Chris Rivera.
+	* gnome-volume-manager.schemas.in: make default camera action
+	  "gthumb --import-photos" now that gthumb supports that flag
+
+2004-03-24  Robert Love  <rml@ximian.com>
+
+	* src/manager.c: use "storage.cdrom.media_type" from HAL to ascertain
+	  the disc type instead of ioctl().
+	* src/manager.c: use HAL's storage properties instead of trying to
+	  guess whether a device is capable of writing or not
+	* src/manager.c: there is no need for "gvm_cdrom_has_media()". axe it.
+	* src/manager.c: move the X clipboard hack out of here
+	* src/clipboard.c: new file
+	* configure.in: add a bunch of anal warnings (that right now result in
+	  a warning-free compile -- keep it that way!)
+	* configure.in: bump version to 0.9
+
+2004-03-23  Takeshi AIHANA <aihana@gnome.gr.jp>
+
+	* configure.in: Added 'ja' (Japanese) into ALL_LINGUAS.
+
+2004-03-21  Robert Love  <rml@ximian.com>
+
+	* README: update requirement
+	* src/manager.c: misc. cleanup
+
+2004-03-20  Robert Love  <rml@ximian.com>
+
+	* configure.in: bump release to 0.8.1
+	* configure.in: bump release to 0.8.2
+
+2004-03-18  Robert Love  <rml@ximian.com>
+
+	* configure.in: bump release to 0.8
+
+2004-03-17  Gustavo Noronha Silva  <kov@debian.org>
+
+	* configure.in: Added Brazilian Portuguese (pt_BR) to ALL_LINGUAS.
+
+2004-03-15  Rob Adams  <readams@hmc.edu>
+	* src/properties.c: prevent segfault if gnome-icon-theme is not
+	  installed
+
+2004-02-21  Duarte Loreto <happyguy_pt@hotmail.com>
+
+	* configure.in: Added Portuguese (pt) to ALL_LINGUAS.
+
+2004-02-07  Robert Sedak  <robert.sedak@sk.htnet.hr>
+
+	* configure.in: Added "hr" (Croatian) to ALL_LINGUAS.
+
+2004-02-04  Christian Neumair  <chris@gnome-de.org>
+
+	* configure.in: Added German (de) to ALL_LINGUAS.
+
+2004-02-03  Hasbullah Bin Pit <sebol@my-penguin.org>
+
+	* configure.in: Added Malay (ms)to ALL_LINGUAS.
+
+2004-01-26  Ross Burton  <ross@burtonini.com>
+
+	* Makefile.am: Clean the generated .desktop and .schema files on clean,
+	and clean the intltool files on distclean.
+
+	* src/Makefile.am: Add gvm.h to _SOURCES so they get included in the
+	dist, and, well	they are sources.
+	
+2004-01-24  Robert Love  <rml@tech9.net>
+
+	* gnome-volume-manager.spec.in: support for translation files and
+	general cleanup
+
+2004-01-24  Francisco Javier F. Serrador  <serrador@cvs.gnome.org>
+
+	* configure.in: Added "es" to ALL_LINGUAS.
+
+2004-01-23  Kjartan Maraas  <kmaraas@gnome.org>
+
+	* configure.in: Added "no" to ALL_LINGUAS.
+
+2004-01-21  Miloslav Trmac  <mitr@volny.cz>
+
+	* configure.in: Added cs (Czech) to ALL_LINGUAS.
+
+2004-01-19  Robert Love  <rml@ximian.com>
+
+	* configure.in: 0.7
+
+2004-01-15  Danilo Segan  <dsegan@gmx.net>
+
+	* src/manager.c: config.h to the top, include libintl.h.
+	(main): Bind a gettext domain.
+
+	* src/properties.c: config.h to the top, include libintl.h.
+	(init_capplet): Use PACKAGE for domain in glade_xml_new call.
+	(main): Bind a gettext domain.
+
+	* src/Makefile.am (INCLUDES): Added GNOMELOCALEDIR.
+
+	* Makefile.am: Add "po" to SUBDIRS;
+	Use ".schemas.in", and change variable names from capplet* to
+	desktop (required by INTLTOOL_DESKTOP_RULE);
+	Expand EXTRA_DIST to include all needed stuff.
+
+	* configure.in: Remove *.desktop from AC_OUTPUT.
+
+2004-01-15  <clarkbw@cvs.gnome.org>
+
+	* gnome-volume-properties.desktop.in: 
+	Changed name to remove 'Preferences'
+	Change comment to remove word 'volume' as it can be confusing
+	Compromised with Robert on Comment :-)
+
+2004-01-15  Robert Love  <rml@ximian.com>
+
+	* src/manager.c: add the "camera" capability to devices that have a
+	  DCIM tree
+	* call-chain.gif: remove
+
+2004-01-15  Danilo Šegan  <dsegan@gmx.net>
+
+	* configure.in: Added "sr" and "sr@Latn" to ALL_LINGUAS.
+
+2004-01-14  Robert Love  <rml@tech9.net>
+
+	* manager.c: fix issue with mixed mode CDs
+	* HACKING: update
+
+2004-01-14  Christian - Manny Calavera - Neumair <chris@gnome-de.org>
+
+	* Makefile.am, configure.in, gnome-volume-schemas.in: intltool
+	* gnome-volume-manger.schemas: rename
+	* po/POTFILES.in: intltool
+
+2004-01-14  Christian Rose  <menthos@menthos.com>
+
+	* po: Added this directory.
+
+2004-01-13  Bastien Nocera  <hadess@hadess.net>
+
+	* properties.c: properly handle a missing glade XML markup
+
+2004-01-13  Robert Love  <rml@ximian.com>
+
+	* src/manager.c: add support for HAL media change
+	* src/manager.c: use new "storage.removable" signal
+	* src/manager.c: update for HAL 0.2.4
+	* gnome-volume-manager.spec.in: update BuildPrereq and Requires
+	* configure.in: 0.6, baby
+
+2004-01-12  Joe Shaw  <joe@ximian.com>
+
+	* autogen.sh, Makefile.am, manager.c: build fixes
+	* src/manager.c, gnome-volume-manager.schemas: autophoto fixes
+
+2004-01-10  Robert Love  <rml@ximian.com>
+
+	* all: 0.3
+
+2004-01-03  Robert Love  <rml@ximian.com>
+
+	* all: 0.2
+
+2003-12-28  Robert Love  <rml@ximian.com>
+
+	* all: first release, yo

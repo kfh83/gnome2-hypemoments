@@ -1,0 +1,5 @@
+base referer
+rect $classxmlpp_1_1internal__error.html 7,155 140,174
+rect $classxmlpp_1_1parse__error.html 164,155 289,174
+rect libstdc++.tag.xml$classstd_1_1exception.html 103,17 196,35
+rect $classxmlpp_1_1validity__error.html 160,225 293,243

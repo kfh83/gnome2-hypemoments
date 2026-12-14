@@ -1,0 +1,133 @@
+// -*- C++ -*-
+/* $Id: app.ccg,v 1.9 2002/12/25 20:33:57 murrayc Exp $ */
+
+/* app.cc
+ *
+ * Copyright (C) 2000 The Gtk-- Development Team
+ * Copyright (C) 1998 EMC Capital Management Inc.
+ * Developed by Havoc Pennington <hp@pobox.com>
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Library General Public
+ * License as published by the Free Software Foundation; either
+ * version 2 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Library General Public License for more details.
+ *
+ * You should have received a copy of the GNU Library General Public
+ * License along with this library; if not, write to the Free
+ * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ */
+
+#include <libgnomeuimm/app-callback.h>
+#include <gtkmm/menubar.h>
+#include <gtkmm/accelgroup.h>
+#include <gtkmm/toolbar.h>
+#include <gtkmm/togglebutton.h>
+#include <libgnomeuimm/app.h>
+//#include <libgnomeuimm/dock-item.h>
+//#include <libgnomeui/gnome-stock.h>
+#include <libgnomeui/gnome-uidefs.h>
+//#include <libgnome/gnome-i18n.h>
+
+namespace Gnome
+{
+
+namespace UI
+{
+
+App::App(const Glib::ustring& appname)
+  : Gtk::Window(GTK_WINDOW(g_object_new(get_type(),0)))
+{
+  gnome_app_construct(gobj(),
+		      appname.c_str(),
+		      0);
+}
+
+App::App(const Glib::ustring& appname, const Glib::ustring& title)
+  : Gtk::Window(GTK_WINDOW(g_object_new(get_type(),0)))
+{
+  gnome_app_construct(gobj(),
+		      appname.c_str(),
+		      title.c_str());
+}
+
+void App::add(Gtk::Widget&)
+{
+  //overriden as private, so this should never be called.
+}
+
+Items::Array<Items::SubTree>&
+App::create_menus(const Items::Array<Items::SubTree> &info)
+{
+  menus_=info; //Copy for use later by install_menu_hints();.
+  gnome_app_create_menus(gobj(), menus_.gobj());
+    
+  return menus_;
+}
+
+Items::Array<Items::Info>&
+App::insert_menus(const Glib::ustring& path, const Items::Array<Items::Info> &menuinfo)
+{
+  //Items::Info must continue to exist while the menu item exists.
+  //because GNOME does not make its own copies of some data.
+  //This memory will not be released when remove_menus() is called.
+
+  //Because Array is created implicitly by converting from list/vector/whatever,
+  //we can not ask the calling code to do its own memory management.
+  //This memory accumulation is unpleasant, 
+  //but we live in hope that the GNOME menu api will be fixed one day.
+  
+  listUIArray_.push_back(menuinfo);
+  Items::Array<Items::Info>& refArray = listUIArray_.back();
+  
+  gnome_app_insert_menus(gobj(), path.c_str(), refArray.gobj());
+
+  return refArray;
+} 
+
+
+void
+App::install_menu_hints()
+{
+  gnome_app_install_menu_hints(gobj(), menus_.gobj());
+}
+
+Items::Array<Items::Info>&
+App::create_toolbar(const Items::Array<Items::Info>& info)
+{
+  toolbars_ = info;
+
+  /* //debug stuff:
+  GnomeUIInfo* pArray = info.gobj();
+  bool bContinue = true;
+  int i = 0;
+  while(bContinue)
+  {
+    GnomeUIInfo* pInfo = (pArray + i);
+    g_warning("appdebug item: %d", pInfo->type);
+    if(pInfo->type == GNOME_APP_UI_ENDOFINFO)
+      bContinue = false;
+    else
+    {
+      if(pInfo->type == GNOME_APP_UI_ITEM)
+      {
+        const char* pchIcon = (const char*)pInfo->pixmap_info;
+        g_warning("  debug: icon=%s", pchIcon);
+      }
+
+      i++;
+    }
+  }
+  */
+  
+  gnome_app_create_toolbar(gobj(), toolbars_.gobj());
+
+  return toolbars_;
+}
+
+} /* namespace UI */
+} /* namespace Gnome */

@@ -1,0 +1,257 @@
+# translation of gnome-volume-manager.HEAD.po to Bangla
+# This file is distributed under the same license as the gnome-volume-manager package.
+# Copyright (C) 2004 Free Software Foundation.
+# Runa Bhattacharjee <runa@bengalinux.org>, 2004.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-volume-manager\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-07-13 04:29+0200\n"
+"PO-Revision-Date: 2004-08-31 09:37+0530\n"
+"Last-Translator: Runa Bhattacharjee <runa@bengalinux.org>\n"
+"Language-Team: bangla <gnome-translation@bengalinux.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.3.1\n"
+"Plural-Forms: Plural-Forms: nplurals=2; plural=(n != 1);\n\n"
+
+#: gnome-volume-manager.schemas.in.h:1
+msgid "':' delimited list of paths to check for autorun binaries and scripts."
+msgstr "':' দ্বারা বিভাজিত পাথের তালিকা, যেখানে অটোরান করবার জন্য বাইনারি এবং স্ক্রিপ্ট অনুসন্ধান করা হবে।"
+
+#: gnome-volume-manager.schemas.in.h:2
+msgid "Automount Removable Drives"
+msgstr "অপসারণযোগ্য ড্রাইভকে অটোমাউন্ট করো"
+
+#: gnome-volume-manager.schemas.in.h:3
+msgid "Automount Removable Media"
+msgstr "অপসারণযোগ্য মিডিয়াকে অটোমউন্ট করো"
+
+#: gnome-volume-manager.schemas.in.h:4
+msgid "Autorun path"
+msgstr "অটোরান প্রোগ্রামটির পাথ"
+
+#msgstr "অটোরান করবার পাথ"
+#: gnome-volume-manager.schemas.in.h:5
+msgid "CD Burn Command"
+msgstr "CD বার্ণ করবার জন্য কমান্ড"
+
+#: gnome-volume-manager.schemas.in.h:6
+msgid "CD Play Command"
+msgstr "CD চালানোর জন্য কমান্ড"
+
+#: gnome-volume-manager.schemas.in.h:7
+msgid ""
+"Command to run when a digital camera or media from a a digital camera is "
+"inserted."
+msgstr "কোনো ডিজিট্যাল ক্যামেরা অথবা তার কোনো মিডিয়া ঢোকানো হলে যে কমান্ডটি চালানো হবে।"
+
+#: gnome-volume-manager.schemas.in.h:8
+msgid "Command to run when a video DVD is inserted."
+msgstr "কোনো ভিডিও DVD ঢোকানো হলে যে কমান্ডটি চালানো হবে।"
+
+#: gnome-volume-manager.schemas.in.h:9
+msgid "Command to run when an audio CD is inserted."
+msgstr "কোনো অডিও CD ঢোকানো হলে যে কমান্ডটি চালানো হবে।"
+
+#: gnome-volume-manager.schemas.in.h:10
+msgid "Command to run when an empty CD is inserted."
+msgstr "কোনো ফাঁকা CD ঢোকানো হলে যে কমান্ডটি চালানো হবে।"
+
+#: gnome-volume-manager.schemas.in.h:11
+msgid "DVD Play Command"
+msgstr "ডিভিডি চালানোর কমান্ড"
+
+#msgstr "DVD চালানোর কমান্ড"
+#: gnome-volume-manager.schemas.in.h:12
+msgid "Perform Autorun"
+msgstr "অটোরান করো"
+
+#: gnome-volume-manager.schemas.in.h:13
+msgid "Photo Management Command"
+msgstr "ফটো পরিচালনার কমান্ড"
+
+#: gnome-volume-manager.schemas.in.h:14
+msgid "Play inserted audio CD's"
+msgstr "যে অডিও সিডিগুলো ঢোকানো হয়েছে সেগুলোকে চালাও"
+
+#msgstr "যে অডিও CD-গুলো ঢোকানো হয়েছে সেগুলোকে চালাও"
+#: gnome-volume-manager.schemas.in.h:15
+msgid "Play inserted video DVDs"
+msgstr "যে ভিডিও ডিভিডিগুলো ঢোকানো হয়েছে সেগুলোকে চালাও"
+
+#msgstr "যে ভিডিও DVD-গুলো ঢোকানো হয়েছে সেগুলোকে চালাও"
+#: gnome-volume-manager.schemas.in.h:16
+msgid "Run CD burn command"
+msgstr "সিডি বার্ণ করবার কমান্ডটি চালাও"
+
+#msgstr "CD বার্ণ করবার কমান্ডটি চালাও"
+#: gnome-volume-manager.schemas.in.h:17
+msgid ""
+"Whether autorun programs (binaries and scripts located in 'autorun_path') "
+"are run on newly mounted media."
+msgstr "যে প্রোগ্রামগুলো অটোরান করা হবে (autorun_path-এ যে বাইনারি এবং স্ক্রিপ্টগুলো রাখা অাছে) সেগুলো নতুন মাউন্ট করা মিডিয়াতে চালানো হবে কি না।"
+
+#: gnome-volume-manager.schemas.in.h:18
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"drives when they are inserted."
+msgstr "অপসারণযোগ্য সংরক্ষণস্থলের ড্রাইভ ঢোকানো হলে gnome-volume-manager স্বয়ংক্রীয়ভাবে তা মাউন্ট করবে কিনা।"
+
+### FIXME: স্থানান্তরযোগ্য সংরক্ষণস্থলের ড্রাইভ Sounds weird.
+#: gnome-volume-manager.schemas.in.h:19
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"media when they are inserted."
+msgstr "অপসারণযোগ্য সংরক্ষণের মিডিয়া ঢোকানো হলে gnome-volume-manager স্বয়ংক্রীয়ভাবে তা মাউন্ট করবে কিনা।"
+
+#: gnome-volume-manager.schemas.in.h:20
+msgid ""
+"Whether, when a blank CD is inserted, gnome-volume-manager should run "
+"'autoburn_cdr_command'"
+msgstr "ফাঁকা সিডি ঢোকানো হলে gnome-volume-manager autoburn_cdr_command চালাবে কিনা"
+
+#: gnome-volume-manager.schemas.in.h:21
+msgid ""
+"Whether, when a digital camera is connected or media from a digital camera "
+"is inserted, gnome-volume-manager should run 'autophoto_command'"
+msgstr "কোনো ডিজিট্যাল ক্যামেরা সংযুক্ত করা হলে অথবা তার কোনো মিডিয়া ঢোকানো হলে gnome-volume-manager 'autophoto_command' চালাবে কি না"
+
+#: gnome-volume-manager.schemas.in.h:22
+msgid ""
+"Whether, when a video DVD is inserted, gnome-volume-manager should run "
+"'autoplay_dvd_command'"
+msgstr ""
+"কোনো ভিডিও ডিভিডি ঢোকানো হলে, gnome-volume-manager "
+"'autoplay_dvd_command' চালাবে কি না"
+
+#: gnome-volume-manager.schemas.in.h:23
+msgid ""
+"Whether, when an audio CD is inserted, gnome-volume-manager should run "
+"'autoplay_cda_command'."
+msgstr ""
+"কোনো অডিও সিডি ঢোকানো হলে, gnome-volume-manager "
+"'autoplay_cda_command' চালাবে কি না।"
+
+#: gnome-volume-properties.desktop.in.h:1
+msgid "Configure Management of Removable Devices"
+msgstr "অপসারণযোগ্য ডিভাইস পরিচালনা সংক্রান্ত বিষয় কনফিগার করুন"
+
+#: gnome-volume-properties.desktop.in.h:2
+msgid "Removable Storage"
+msgstr "অপসারণযোগ্য সংরক্ষণস্থল"
+
+#: gnome-volume-properties.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: gnome-volume-properties.glade.h:2
+msgid " Perform action on _blank CDs when inserted"
+msgstr "ফাঁকা CD ঢোকানো হলে যে কর্ম নির্বাহ করা হবে (_ফ)"
+
+#: gnome-volume-properties.glade.h:3
+msgid "*"
+msgstr "*"
+
+#: gnome-volume-properties.glade.h:4
+msgid "<b>Audio CDs</b>"
+msgstr "<b>অডিও সিডি</b>"
+
+#: gnome-volume-properties.glade.h:5
+msgid "<b>Blank CDs</b>"
+msgstr "<b>ফাঁকা সিডি</b>"
+
+#: gnome-volume-properties.glade.h:6
+msgid "<b>DVD Videos</b>"
+msgstr "<b>ডিভিডি ভিডিও</b>"
+
+#: gnome-volume-properties.glade.h:7
+msgid "<b>Digital Camera</b>"
+msgstr "<b>ডিজিট্যাল ক্যামেরা</b>"
+
+#: gnome-volume-properties.glade.h:8
+msgid "<b>Removable Storage</b>"
+msgstr "<b>অপসারণযোগ্য সংরক্ষণস্থল</b>"
+
+#: gnome-volume-properties.glade.h:9
+msgid "Auto-run programs on new drives and media"
+msgstr "নতুন ড্রাইভ এবং মিডিয়ার জন্য অটোরান করবে, এমন প্রোগ্রাম নির্ধারণ করুন"
+
+#msgstr "নতুন ড্রাইভ এবং মিডিয়ার জন্য যে প্রোগ্রাম অটোরান করা হবে"
+#: gnome-volume-properties.glade.h:10
+msgid "Command:"
+msgstr "কমান্ড:"
+
+#: gnome-volume-properties.glade.h:11
+msgid "Drives and Media Preferences"
+msgstr "ড্রাইভ এবং মিডিয়া সংক্রান্ত পছন্দতালিকা"
+
+#: gnome-volume-properties.glade.h:12
+msgid "Import digital _photo albums when connected"
+msgstr "সংযোগ করা হলে ডিজিট্যাল ফটো অ্যালবাম ইম্পোর্ট করো (_ফ)"
+
+#: gnome-volume-properties.glade.h:13
+msgid "Mount removable media when _inserted"
+msgstr "অপসারণযোগ্য মিডিয়া ঢোকানো হলে মাউন্ট করো (_ঢ)"
+
+#: gnome-volume-properties.glade.h:14
+msgid "Play DVD Videos when inserted"
+msgstr "ডিভিডি ভিডিও ঢোকানো হলে চালাও"
+
+#: gnome-volume-properties.glade.h:15
+msgid "Play _DVD Videos when inserted"
+msgstr "ডিভিডি ভিডিও ঢোকানো হলে চালাও (_ঢ)"
+
+#: gnome-volume-properties.glade.h:16
+msgid "Play a_udio CDs when inserted"
+msgstr "অডিও সিডি ঢোকানো হলে চালাও (_ড)"
+
+#FIXME: চালাও না বাজাও ??
+#: gnome-volume-properties.glade.h:17
+msgid "Play audio CDs when inserted"
+msgstr "অডিও সিডি ঢোকানো হলে চালাও"
+
+#: gnome-volume-properties.glade.h:18
+msgid "_Auto-run programs on new drives and media"
+msgstr "নতুন ড্রাইভ এবং মিডিয়ার জন্য যে প্রোগ্রাম অটোরান করা হবে (_ট)"
+
+#: gnome-volume-properties.glade.h:19
+msgid "_Mount removable drives when hot-plugged"
+msgstr "হট-প্লাগ করা হলে অপসারণযোগ্য ড্রাইভ মাউন্ট করো (_ম)"
+
+#: src/manager.c:192
+#, c-format
+msgid "Do you want to run %s?"
+msgstr "অাপনি কি %s চালাতে ইচ্ছুক?"
+
+#: src/manager.c:280
+msgid "_Import"
+msgstr "ইম্পোর্ট করো (_ম)"
+
+#: src/manager.c:429
+msgid "_Play"
+msgstr "চালাও (_চ)"
+
+#: src/manager.c:430
+msgid "_Browse"
+msgstr "ব্রাউজ করো (_ব)"
+
+#: src/properties.c:181
+#, c-format
+msgid ""
+"Error starting gnome-volume-manager daemon:\n"
+"%s"
+msgstr ""
+"gnome-volume-manager -এর ডেমন অারম্ভ করতে সমস্যা হয়েছে:\n"
+"%s"
+
+#: src/properties.c:340
+msgid "Could not load the main interface"
+msgstr "মূল ইন্টারফেস লোড করা সম্ভব হয় নি"
+
+#: src/properties.c:342
+msgid "Please make sure that the volume manager is properly installed"
+msgstr "অাপনার ভলিউম ম্যানেজার সঠিকভাবে ইনস্টল করা হয়েছে কি না অনুগ্রহ করে তা পরীক্ষা করুন"
+

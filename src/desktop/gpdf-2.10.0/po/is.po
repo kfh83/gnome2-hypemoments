@@ -1,0 +1,658 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gpdf\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-04-04 00:20+0000\n"
+"PO-Revision-Date: 2004-03-13 06:32-0000\n"
+"Last-Translator: helgi <helgi@trance.is>\n"
+"Language-Team: Icelandic <gnome@techattack.nu>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: gpdf.desktop.in.h:1 xpdf/GNOME_PDF.server.in.in.h:5
+#, fuzzy
+msgid "PDF Viewer"
+msgstr "PDF rýnir fyrir GNOME"
+
+#: gpdf.desktop.in.h:2
+#, fuzzy
+msgid "View PDF files"
+msgstr "Verkfæri til að skoða PDF skrár"
+
+#: gpdf.schemas.in.h:1
+msgid "Default sidebar page"
+msgstr ""
+
+#: gpdf.schemas.in.h:2
+msgid "Default sidebar size"
+msgstr ""
+
+#: gpdf.schemas.in.h:3
+msgid "Show sidebar by default"
+msgstr ""
+
+#: shell/eel-vfs-extensions.c:691
+msgid " (invalid Unicode)"
+msgstr " (ógilt Unicode)"
+
+#: shell/gpdf-recent-view-toolitem.c:195
+#, fuzzy
+msgid "Open a recently used file"
+msgstr "Opna skrá"
+
+#: shell/gpdf-recent-view-toolitem.c:199
+msgid "Recent"
+msgstr ""
+
+#: shell/gpdf-window-ui.xml.h:1
+msgid "About this application"
+msgstr "Um þetta forrit"
+
+#: shell/gpdf-window-ui.xml.h:2
+msgid "Close window"
+msgstr "Loka glugga"
+
+#: shell/gpdf-window-ui.xml.h:3
+#, fuzzy
+msgid "Online manual for this application"
+msgstr "Um þetta forrit"
+
+#: shell/gpdf-window-ui.xml.h:4
+msgid "Open"
+msgstr "Opna"
+
+#: shell/gpdf-window-ui.xml.h:5
+msgid "Open a file"
+msgstr "Opna skrá"
+
+#: shell/gpdf-window-ui.xml.h:6
+msgid "Quit the program"
+msgstr "Loka forritinu"
+
+#: shell/gpdf-window-ui.xml.h:7
+msgid "Toggle fullscreen mode"
+msgstr ""
+
+#: shell/gpdf-window-ui.xml.h:8
+msgid "_About"
+msgstr "_Um"
+
+#: shell/gpdf-window-ui.xml.h:9
+msgid "_Close"
+msgstr "_Loka"
+
+#: shell/gpdf-window-ui.xml.h:10
+msgid "_Contents"
+msgstr "_Innihald"
+
+#: shell/gpdf-window-ui.xml.h:11 xpdf/gpdf-control-ui.xml.h:34
+msgid "_File"
+msgstr "_Skrá"
+
+#: shell/gpdf-window-ui.xml.h:12
+msgid "_Full Screen"
+msgstr "_Heilskjásýn"
+
+#: shell/gpdf-window-ui.xml.h:13
+msgid "_Help"
+msgstr "_Hjálp"
+
+#: shell/gpdf-window-ui.xml.h:14
+msgid "_Open..."
+msgstr "_Opna..."
+
+#: shell/gpdf-window-ui.xml.h:15
+msgid "_Quit"
+msgstr "_Hætta"
+
+#: shell/gpdf-window-ui.xml.h:16 xpdf/gpdf-control-ui.xml.h:43
+msgid "_View"
+msgstr "Sý_n"
+
+#: shell/gpdf.c:142
+msgid "Could not initialize Bonobo!\n"
+msgstr "Ekki tókst að virkja Bonobo!\n"
+
+#: shell/gpdf.c:263 shell/gpdf.c:266 xpdf/GNOME_PDF.server.in.in.h:4
+#: xpdf/gpdf-control.cc:1850 xpdf/gpdf-control.cc:1893
+#: xpdf/gpdf-control.cc:1912 xpdf/gpdf-control.cc:2395
+msgid "PDF Document"
+msgstr "PDF Skjal"
+
+#: shell/gpdf.c:464
+msgid "Exit Full Screen"
+msgstr ""
+
+#: shell/gpdf.c:536
+msgid "Load file"
+msgstr "Hlaða skrá"
+
+#: shell/gpdf.c:675
+msgid "Derek B. Noonburg, Xpdf author."
+msgstr "Derek B. Noonburg, Höfundur Xpdf."
+
+#: shell/gpdf.c:676
+msgid "Martin Kretzschmar, GNOME port maintainer."
+msgstr "Martin Kretzschmar, viðhaldsstjóri GNOME ports."
+
+#: shell/gpdf.c:677
+msgid "Michael Meeks, GNOME port creator."
+msgstr "Michael Meeks, höfundur GNOME ports."
+
+#  please localize as R&eacute;mi (R\303\251mi)
+#. please localize as R&eacute;mi (R\303\251mi)
+#: shell/gpdf.c:679
+msgid "Remi Cohen-Scali."
+msgstr ""
+
+#: shell/gpdf.c:680
+msgid "Miguel de Icaza."
+msgstr "Miguel de Icaza."
+
+#: shell/gpdf.c:681
+msgid "Nat Friedman."
+msgstr "Nat Friedman."
+
+#: shell/gpdf.c:682
+msgid "Ravi Pratap."
+msgstr "Ravi Pratap."
+
+#: shell/gpdf.c:687
+msgid "Chee Bin HOH <cbhoh@mimos.my>"
+msgstr ""
+
+#: shell/gpdf.c:688
+msgid "Breda McColgan <BredaMcColgan@sun.com>"
+msgstr ""
+
+#: shell/gpdf.c:702
+msgid "translator-credits"
+msgstr "Samúel Jón Gunnarsson <sammi@techattack.nu>"
+
+#: shell/gpdf.c:705
+msgid "Glyph & Cog, LLC and authors"
+msgstr "Höfundaréttur áskilin (C) 1996-2002 Glyph & Cog, LLC og höfundar"
+
+#: shell/gpdf.c:709 shell/gpdf.c:930 xpdf/GNOME_PDF.server.in.in.h:1
+msgid "GNOME PDF Viewer"
+msgstr "PDF rýnir fyrir GNOME"
+
+#: shell/gpdf.c:712
+msgid "A PDF viewer based on Xpdf"
+msgstr "PDF rýnir byggður á Xpdf rýninum"
+
+#: xpdf/GNOME_PDF.server.in.in.h:2
+msgid "GNOME PDF viewer factory"
+msgstr "Verksmiðja GNOME PDF rýnis"
+
+#: xpdf/GNOME_PDF.server.in.in.h:3
+#, fuzzy
+msgid "Nautilus PDF Property Page"
+msgstr "Nautilus PDF Property Page"
+
+#: xpdf/GNOME_PDF.server.in.in.h:6
+msgid "PDF document viewer factory"
+msgstr "Verksmiðja PDF skráarrýnis"
+
+#: xpdf/GNOME_PDF.server.in.in.h:7
+#, fuzzy
+msgid "View as PDF Document"
+msgstr "PDF Skjal"
+
+#: xpdf/eel-gconf-extensions.c:74
+msgid ""
+"Cannot find a schema for gpdf preferences. \n"
+"Check your gconf setup, look at gpdf FAQ for \n"
+"more info"
+msgstr ""
+
+#: xpdf/eel-gconf-extensions.c:101
+#, c-format
+msgid ""
+"GConf error:\n"
+"  %s"
+msgstr ""
+"GConf villa:\n"
+"  %s"
+
+#: xpdf/gpdf-annots-view.cc:860
+msgid "Owner/Title"
+msgstr ""
+
+#: xpdf/gpdf-annots-view.cc:869
+msgid "Opened"
+msgstr "Opnað"
+
+#: xpdf/gpdf-annots-view.cc:1014 xpdf/gpdf-annots-view.cc:1030
+#: xpdf/gpdf-thumbnails-view.cc:1330 xpdf/gpdf-thumbnails-view.cc:1346
+msgid "Not yet implemented!"
+msgstr "Aðferð ekki enn útfærð"
+
+#: xpdf/gpdf-annots-view.cc:1015
+msgid "Annotations Filter feature not yet implemented... Sorry."
+msgstr ""
+
+#: xpdf/gpdf-annots-view.cc:1031
+msgid "Annotations Plug-ins management feature not yet implemented... Sorry."
+msgstr ""
+
+#: xpdf/gpdf-bookmarks-view.cc:902
+msgid "Title"
+msgstr "Titill"
+
+#: xpdf/gpdf-bookmarks-view.cc:908 xpdf/page-control.c:230
+msgid "Page"
+msgstr "Síða"
+
+#: xpdf/gpdf-control-ui.xml.h:1
+msgid "Back"
+msgstr "Til baka"
+
+#: xpdf/gpdf-control-ui.xml.h:2
+msgid "Best Fit"
+msgstr "Besta Snið"
+
+#: xpdf/gpdf-control-ui.xml.h:3
+msgid "Best _Fit"
+msgstr "Besta Sni_ð"
+
+#: xpdf/gpdf-control-ui.xml.h:4
+msgid "Change the visibility of the sidebar"
+msgstr ""
+
+#: xpdf/gpdf-control-ui.xml.h:5
+msgid "Expand to a larger size"
+msgstr "Víkka út í stærri sýn"
+
+#: xpdf/gpdf-control-ui.xml.h:6
+msgid "First"
+msgstr "Fyrst"
+
+#: xpdf/gpdf-control-ui.xml.h:7
+msgid "Fit Width"
+msgstr "Falla að breidd glugga"
+
+#: xpdf/gpdf-control-ui.xml.h:8
+msgid "Fit page _width"
+msgstr "Falla að _breidd"
+
+#: xpdf/gpdf-control-ui.xml.h:9
+msgid "Fo_rward"
+msgstr "_Áfram"
+
+#: xpdf/gpdf-control-ui.xml.h:10
+msgid "Forward"
+msgstr "Áfram"
+
+#: xpdf/gpdf-control-ui.xml.h:11
+msgid "Go backward in history"
+msgstr ""
+
+#: xpdf/gpdf-control-ui.xml.h:12
+msgid "Go forward in history"
+msgstr ""
+
+#: xpdf/gpdf-control-ui.xml.h:13
+msgid "In"
+msgstr "Inn"
+
+#: xpdf/gpdf-control-ui.xml.h:14
+msgid "Last"
+msgstr "Síðasta"
+
+#: xpdf/gpdf-control-ui.xml.h:15
+msgid "Next"
+msgstr "Næsta"
+
+#: xpdf/gpdf-control-ui.xml.h:16
+msgid "Out"
+msgstr "Út"
+
+#: xpdf/gpdf-control-ui.xml.h:17
+msgid "Previous"
+msgstr "Fyrra"
+
+#: xpdf/gpdf-control-ui.xml.h:18 xpdf/gpdf-control.cc:909
+msgid "Print"
+msgstr "Prenta"
+
+#: xpdf/gpdf-control-ui.xml.h:19
+msgid "Print the current file"
+msgstr "Prenta núverandi skrá"
+
+#: xpdf/gpdf-control-ui.xml.h:20
+msgid "Proper_ties"
+msgstr "S_tillingar"
+
+#: xpdf/gpdf-control-ui.xml.h:21 xpdf/gpdf-control.cc:1015
+msgid "Save a Copy"
+msgstr "Vista Afrit"
+
+#: xpdf/gpdf-control-ui.xml.h:22
+msgid "Save the current PDF document with a new filename"
+msgstr ""
+
+#: xpdf/gpdf-control-ui.xml.h:23
+msgid "Shrink to a smaller size"
+msgstr "Falla að minni stærð"
+
+#: xpdf/gpdf-control-ui.xml.h:24
+msgid "Size to fit the page"
+msgstr "Falla að stærð síðu"
+
+#: xpdf/gpdf-control-ui.xml.h:25
+msgid "Size to fit the page width"
+msgstr "Breyta sýn skjals svo það falli að breidd glugga"
+
+#: xpdf/gpdf-control-ui.xml.h:26
+msgid "View properties of the displayed document"
+msgstr "Skoða eigindi þess skjals sem nú er til skoðunar"
+
+#: xpdf/gpdf-control-ui.xml.h:27
+msgid "View the first page"
+msgstr "Skoða fyrstu síðu skjalsins"
+
+#: xpdf/gpdf-control-ui.xml.h:28
+msgid "View the last page"
+msgstr "Skoða síðustu síðu skjalsins"
+
+#: xpdf/gpdf-control-ui.xml.h:29
+msgid "View the next page"
+msgstr "Skoða næstu síðu"
+
+#: xpdf/gpdf-control-ui.xml.h:30
+#, fuzzy
+msgid "View the previous page"
+msgstr "Skoða fyrri síðu"
+
+#: xpdf/gpdf-control-ui.xml.h:31
+msgid "Zoom _In"
+msgstr "Súma _Inn"
+
+#: xpdf/gpdf-control-ui.xml.h:32
+msgid "Zoom _Out"
+msgstr "Súma _Út"
+
+#: xpdf/gpdf-control-ui.xml.h:33
+msgid "_Back"
+msgstr "_Til baka"
+
+#: xpdf/gpdf-control-ui.xml.h:35
+msgid "_First Page"
+msgstr "_Fyrsta síða"
+
+#: xpdf/gpdf-control-ui.xml.h:36
+msgid "_Go"
+msgstr "_Fram"
+
+#: xpdf/gpdf-control-ui.xml.h:37
+msgid "_Last Page"
+msgstr "_Lokasíða"
+
+#: xpdf/gpdf-control-ui.xml.h:38
+msgid "_Next Page"
+msgstr "Næs_tasíða"
+
+#: xpdf/gpdf-control-ui.xml.h:39
+msgid "_Previous Page"
+msgstr "F_yrrisíða"
+
+#: xpdf/gpdf-control-ui.xml.h:40
+msgid "_Print..."
+msgstr "_Prenta..."
+
+#: xpdf/gpdf-control-ui.xml.h:41
+msgid "_Save a Copy..."
+msgstr "Vis_ta Afrit"
+
+#: xpdf/gpdf-control-ui.xml.h:42
+msgid "_Sidebar"
+msgstr ""
+
+#: xpdf/gpdf-control.cc:536
+msgid "Documentation Error"
+msgstr ""
+
+#: xpdf/gpdf-control.cc:739
+#, c-format
+msgid "Printing: Page %d."
+msgstr "Prenta: Síðu %d."
+
+#: xpdf/gpdf-control.cc:867
+#, c-format
+msgid ""
+"You were trying to print to a printer using the \"%s\" driver. This program "
+"requires a PostScript printer driver."
+msgstr ""
+
+#: xpdf/gpdf-control.cc:870
+msgid ""
+"You were trying to print to a printer that does not use PostScript. This "
+"program requires a PostScript printer driver."
+msgstr ""
+
+#: xpdf/gpdf-control.cc:874
+msgid "Printing is not supported on this printer."
+msgstr ""
+
+#: xpdf/gpdf-control.cc:912
+#, fuzzy
+msgid "_Pages"
+msgstr "_Lokasíða"
+
+#: xpdf/gpdf-control.cc:1066
+msgid "PDF Properties"
+msgstr "PDF Eigindi"
+
+#: xpdf/gpdf-control.cc:1916
+#, c-format
+msgid "Loading of %s failed."
+msgstr "Hleðsla á %s mistókst."
+
+#: xpdf/gpdf-control.cc:2255
+msgid "Bookmarks"
+msgstr "Bókamerki"
+
+#: xpdf/gpdf-control.cc:2259
+msgid "Pages"
+msgstr "Síður"
+
+#: xpdf/gpdf-control.cc:2264
+msgid "Annotations"
+msgstr ""
+
+#: xpdf/gpdf-link-canvas-item.cc:257 xpdf/gpdf-link-canvas-item.cc:258
+msgid "Link"
+msgstr "Tengill"
+
+#: xpdf/gpdf-link-canvas-item.cc:264 xpdf/gpdf-link-canvas-item.cc:265
+msgid "UsingHandCursor"
+msgstr ""
+
+#: xpdf/gpdf-links-canvas-layer.cc:195 xpdf/gpdf-links-canvas-layer.cc:196
+msgid "Links"
+msgstr "Tenglar"
+
+#: xpdf/gpdf-persist-file.cc:224 xpdf/gpdf-persist-stream.cc:213
+#, fuzzy
+msgid "_Open Document"
+msgstr "PDF Skjal"
+
+#: xpdf/gpdf-persist-file.cc:251 xpdf/gpdf-persist-stream.cc:240
+msgid "Enter document password:"
+msgstr ""
+
+#: xpdf/gpdf-persist-file.cc:252 xpdf/gpdf-persist-stream.cc:241
+msgid ""
+"This document is encrypted and this operation requires the document's "
+"password"
+msgstr ""
+
+#. translators: page catalog is a part of the PDF file
+#. The last period (.) is missing on purpose
+#: xpdf/gpdf-persist-file.cc:337
+msgid "The PDF file is damaged. Its page catalog could not be read"
+msgstr ""
+
+#: xpdf/gpdf-persist-file.cc:341
+msgid ""
+"The PDF file is damaged or it is not a PDF file. It could not be repaired"
+msgstr ""
+
+#: xpdf/gpdf-persist-file.cc:345
+msgid "The PDF document is encrypted and you didn't enter the correct password"
+msgstr ""
+
+#: xpdf/gpdf-print-progress-dialog.glade.h:1
+msgid "Printing"
+msgstr "Prentun"
+
+#: xpdf/gpdf-print-progress-dialog.glade.h:2
+msgid "Printing: Preparing."
+msgstr "Prentun: Undirbúa."
+
+#: xpdf/gpdf-properties-dialog.glade.h:1
+msgid "Author:"
+msgstr "Höfundur:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:2
+msgid "Created:"
+msgstr "Stofnað:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:3
+msgid "Creator:"
+msgstr "Stofnandi:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:4
+msgid "Keywords:"
+msgstr "Stikkorð:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:5
+msgid "Modified:"
+msgstr "Breytt:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:6
+msgid "Number of Pages:"
+msgstr "Fjöldi síða:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:7
+msgid "Optimized:"
+msgstr "Optimized:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:8
+msgid "PDF Version:"
+msgstr "PDF útgáfa:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:9
+msgid "Producer:"
+msgstr "Framleiðandi:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:10
+msgid "Security:"
+msgstr "Öryggi:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:11
+msgid "Subject:"
+msgstr "Efni:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:12
+msgid "Title:"
+msgstr "Titill:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:13 xpdf/pdf-info-dict-util.cc:49
+#: xpdf/pdf-properties-display.c:225 xpdf/pdf-properties-display.c:233
+#: xpdf/pdf-properties-display.c:241 xpdf/pdf-properties-display.c:249
+#: xpdf/pdf-properties-display.c:258 xpdf/pdf-properties-display.c:267
+#: xpdf/pdf-properties-display.c:275 xpdf/pdf-properties-display.c:284
+#: xpdf/pdf-properties-display.c:292 xpdf/pdf-properties-display.c:301
+#: xpdf/pdf-properties-display.c:309 xpdf/pdf-properties-display.c:317
+msgid "Unknown"
+msgstr "Óþekkt"
+
+#: xpdf/gpdf-sidebar.c:316 xpdf/gpdf-sidebar.c:339
+msgid "Select sidebar page by title for displaying it"
+msgstr ""
+
+#: xpdf/gpdf-sidebar.c:371 xpdf/gpdf-sidebar.c:388
+msgid "Click to open page tools menu"
+msgstr ""
+
+#: xpdf/gpdf-sidebar.c:407
+msgid "Remove page if it is removeable"
+msgstr ""
+
+#: xpdf/gpdf-sidebar.c:434
+#, fuzzy
+msgid "Close sidebar"
+msgstr "Loka glugga"
+
+#: xpdf/gpdf-thumbnails-view.cc:1331
+msgid "Thumbnail Generation feature not yet implemented... Sorry."
+msgstr ""
+
+#: xpdf/gpdf-thumbnails-view.cc:1347
+msgid "All Thumbnails Generation feature not yet implemented... Sorry."
+msgstr ""
+
+#: xpdf/gpdf-view.cc:372
+#, c-format
+msgid "Failed to launch %s for URI: %s"
+msgstr ""
+
+#: xpdf/gpdf-view.cc:376
+msgid "Application Launch Failure!"
+msgstr ""
+
+#: xpdf/gpdf-view.cc:388
+msgid "Application Launch notification!"
+msgstr ""
+
+#: xpdf/gpdf-view.cc:1388
+#, fuzzy
+msgid "Document View"
+msgstr "PDF Skjal"
+
+#: xpdf/nautilus-pdf-property-page.cc:146
+msgid "URI currently displayed"
+msgstr "URI slóð "
+
+#: xpdf/page-control.c:101
+#, c-format
+msgid " of %d"
+msgstr "af %d"
+
+#: xpdf/page-control.c:219 xpdf/page-control.c:233
+msgid "Current page"
+msgstr "Núverandi síða"
+
+#: xpdf/page-control.c:220
+msgid ""
+"This shows the current page number. To jump to another page, enter its "
+"number."
+msgstr ""
+"Sýnir núverandi síðunúmer. Sláðu inn síðunúmer þeirrar síðu sem þú vilt fara "
+"á."
+
+#: xpdf/pdf-info-dict-util.cc:203
+msgid "Encrypted"
+msgstr "Dulkóðað"
+
+#: xpdf/pdf-info-dict-util.cc:203
+msgid "None"
+msgstr "Ekkert"
+
+#. Yes/No will be displayed in the pdf properties dialog
+#. in a table as "Optimized: No"
+#: xpdf/pdf-info-dict-util.cc:219
+msgid "Yes"
+msgstr "Já"
+
+#: xpdf/pdf-info-dict-util.cc:219
+msgid "No"
+msgstr "Nei"

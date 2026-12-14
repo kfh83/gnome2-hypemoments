@@ -1,0 +1,55 @@
+/* $Id: program.hg,v 1.7 2002/11/28 12:10:06 murrayc Exp $ */
+// -*- C++ -*- // this is for the .hg, I realize gensig puts one in
+
+/* program.h
+ * 
+ * Copyright 2001      Free Software Foundation
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Library General Public
+ * License as published by the Free Software Foundation; either
+ * version 2 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Library General Public License for more details.
+ *
+ * You should have received a copy of the GNU Library General Public
+ * License along with this library; if not, write to the Free
+ * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ */
+
+#include <glibmm/object.h>
+#include <glibmm/slisthandle.h>
+//#include <libgnome/libgnome.h>
+_DEFS(libgnomemm,libgnome)
+_PINCLUDE(glibmm/private/object_p.h)
+
+namespace Gnome
+{
+
+_CC_INCLUDE(libgnome/libgnometypebuiltins.h)
+_WRAP_ENUM(FileDomain, GnomeFileDomain)
+
+/** Initialize and retrieve information about a GNOME application.
+ * This is a singleton - Use Program::get() to retrieve an instance on which to call the other methods.
+ */
+class Program : public Glib::Object
+{
+  _CLASS_GOBJECT(Program, GnomeProgram, GNOME_PROGRAM, Glib::Object, GObject)
+public:
+
+  _WRAP_METHOD(static Glib::RefPtr<Program> get(), gnome_program_get)
+
+  _WRAP_METHOD(Glib::ustring get_human_readable_name() const, gnome_program_get_human_readable_name)
+  _WRAP_METHOD(Glib::ustring get_app_id() const, gnome_program_get_app_id)
+  _WRAP_METHOD(Glib::ustring get_app_version() const, gnome_program_get_app_version)
+
+  Glib::ustring locate_file(FileDomain domain, const Glib::ustring& file_name, bool only_if_exists = true);
+  Glib::SListHandle<Glib::ustring> locate_file_multiple(FileDomain domain, const Glib::ustring& file_name, bool only_if_exists = true);
+  _IGNORE(gnome_program_locate_file)
+};
+
+} /* namespace Gnome */
+

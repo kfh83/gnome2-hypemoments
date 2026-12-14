@@ -1,0 +1,1002 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>e-book-async</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Evolution API Reference: libebook, the Addressbook Library">
+<link rel="up" href="ch01.html" title="Evolution API Reference: libebook, the Addressbook Library">
+<link rel="prev" href="EBookViewListener.html" title="EBookViewListener">
+<link rel="next" href="libebook-e-book-types.html" title="e-book-types">
+<meta name="generator" content="GTK-Doc V1.4 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Evolution API Reference: libebook, the Addressbook Library">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="EBookViewListener.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Evolution API Reference: libebook, the Addressbook Library</th>
+<td><a accesskey="n" href="libebook-e-book-types.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="libebook-e-book-async"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">e-book-async</span></h2>
+<p>e-book-async &#8212; 
+Handles asynchronous interactions with the EBook.</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+void        (<a href="libebook-e-book-async.html#EBookCallback">*EBookCallback</a>)                (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             <a href="libebook-e-book-types.html#EBookStatus">EBookStatus</a> status,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);
+void        (<a href="libebook-e-book-async.html#EBookOpenProgressCallback">*EBookOpenProgressCallback</a>)    (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             const char *status_message,
+                                             short           percent,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);
+void        (<a href="libebook-e-book-async.html#EBookIdCallback">*EBookIdCallback</a>)              (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             <a href="libebook-e-book-types.html#EBookStatus">EBookStatus</a> status,
+                                             const char *id,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);
+void        (<a href="libebook-e-book-async.html#EBookContactCallback">*EBookContactCallback</a>)         (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             <a href="libebook-e-book-types.html#EBookStatus">EBookStatus</a> status,
+                                             <a href="EContact.html" title="EContact">EContact</a> *contact,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);
+void        (<a href="libebook-e-book-async.html#EBookBookViewCallback">*EBookBookViewCallback</a>)        (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             <a href="libebook-e-book-types.html#EBookStatus">EBookStatus</a> status,
+                                             <a href="EBookView.html" title="EBookView">EBookView</a> *book_view,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a>       <a href="libebook-e-book-async.html#e-book-async-get-supported-fields">e_book_async_get_supported_fields</a>
+                                            (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             EBookEListCallback cb,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a>       <a href="libebook-e-book-async.html#e-book-async-get-supported-auth-methods">e_book_async_get_supported_auth_methods</a>
+                                            (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             EBookEListCallback cb,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a>       <a href="libebook-e-book-async.html#e-book-async-authenticate-user">e_book_async_authenticate_user</a>  (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             const char *user,
+                                             const char *passwd,
+                                             const char *auth_method,
+                                             <a href="libebook-e-book-async.html#EBookCallback">EBookCallback</a> cb,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a>       <a href="libebook-e-book-async.html#e-book-async-get-contact">e_book_async_get_contact</a>        (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             const char *id,
+                                             <a href="libebook-e-book-async.html#EBookContactCallback">EBookContactCallback</a> cb,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a>       <a href="libebook-e-book-async.html#e-book-async-get-contacts">e_book_async_get_contacts</a>       (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             <a href="libebook-e-book-query.html#EBookQuery">EBookQuery</a> *query,
+                                             EBookListCallback cb,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a>       <a href="libebook-e-book-async.html#e-book-async-remove-contact">e_book_async_remove_contact</a>     (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             <a href="EContact.html" title="EContact">EContact</a> *contact,
+                                             <a href="libebook-e-book-async.html#EBookCallback">EBookCallback</a> cb,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a>       <a href="libebook-e-book-async.html#e-book-async-remove-contact-by-id">e_book_async_remove_contact_by_id</a>
+                                            (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             const char *id,
+                                             <a href="libebook-e-book-async.html#EBookCallback">EBookCallback</a> cb,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a>       <a href="libebook-e-book-async.html#e-book-async-remove-contacts">e_book_async_remove_contacts</a>    (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a> *id_list,
+                                             <a href="libebook-e-book-async.html#EBookCallback">EBookCallback</a> cb,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="libebook-e-book-async.html#e-book-async-add-contact">e_book_async_add_contact</a>        (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             <a href="EContact.html" title="EContact">EContact</a> *contact,
+                                             <a href="libebook-e-book-async.html#EBookIdCallback">EBookIdCallback</a> cb,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a>       <a href="libebook-e-book-async.html#e-book-async-commit-contact">e_book_async_commit_contact</a>     (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             <a href="EContact.html" title="EContact">EContact</a> *contact,
+                                             <a href="libebook-e-book-async.html#EBookCallback">EBookCallback</a> cb,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a>       <a href="libebook-e-book-async.html#e-book-async-get-book-view">e_book_async_get_book_view</a>      (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             <a href="libebook-e-book-query.html#EBookQuery">EBookQuery</a> *query,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a> *requested_fields,
+                                             int max_results,
+                                             <a href="libebook-e-book-async.html#EBookBookViewCallback">EBookBookViewCallback</a> cb,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2520640"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2520652"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2520658"></a><h3>
+<a name="EBookCallback"></a>EBookCallback ()</h3>
+<a class="indexterm" name="id2520668"></a><pre class="programlisting">void        (*EBookCallback)                (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             <a href="libebook-e-book-types.html#EBookStatus">EBookStatus</a> status,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>book</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>status</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>closure</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2520756"></a><h3>
+<a name="EBookOpenProgressCallback"></a>EBookOpenProgressCallback ()</h3>
+<a class="indexterm" name="id2520765"></a><pre class="programlisting">void        (*EBookOpenProgressCallback)    (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             const char *status_message,
+                                             short           percent,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>book</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>status_message</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>Param3</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>closure</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578494"></a><h3>
+<a name="EBookIdCallback"></a>EBookIdCallback ()</h3>
+<a class="indexterm" name="id2578502"></a><pre class="programlisting">void        (*EBookIdCallback)              (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             <a href="libebook-e-book-types.html#EBookStatus">EBookStatus</a> status,
+                                             const char *id,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>book</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>status</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>id</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>closure</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578600"></a><h3>
+<a name="EBookContactCallback"></a>EBookContactCallback ()</h3>
+<a class="indexterm" name="id2578608"></a><pre class="programlisting">void        (*EBookContactCallback)         (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             <a href="libebook-e-book-types.html#EBookStatus">EBookStatus</a> status,
+                                             <a href="EContact.html" title="EContact">EContact</a> *contact,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>book</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>status</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>contact</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>closure</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578715"></a><h3>
+<a name="EBookBookViewCallback"></a>EBookBookViewCallback ()</h3>
+<a class="indexterm" name="id2578724"></a><pre class="programlisting">void        (*EBookBookViewCallback)        (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             <a href="libebook-e-book-types.html#EBookStatus">EBookStatus</a> status,
+                                             <a href="EBookView.html" title="EBookView">EBookView</a> *book_view,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>book</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>status</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>book_view</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>closure</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578832"></a><h3>
+<a name="e-book-async-get-supported-fields"></a>e_book_async_get_supported_fields ()</h3>
+<a class="indexterm" name="id2578843"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a>       e_book_async_get_supported_fields
+                                            (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             EBookEListCallback cb,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>book</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>cb</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>closure</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578942"></a><h3>
+<a name="e-book-async-get-supported-auth-methods"></a>e_book_async_get_supported_auth_methods ()</h3>
+<a class="indexterm" name="id2578953"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a>       e_book_async_get_supported_auth_methods
+                                            (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             EBookEListCallback cb,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>book</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>cb</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>closure</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579053"></a><h3>
+<a name="e-book-async-authenticate-user"></a>e_book_async_authenticate_user ()</h3>
+<a class="indexterm" name="id2579064"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a>       e_book_async_authenticate_user  (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             const char *user,
+                                             const char *passwd,
+                                             const char *auth_method,
+                                             <a href="libebook-e-book-async.html#EBookCallback">EBookCallback</a> cb,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>book</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>passwd</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>auth_method</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>cb</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>closure</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579227"></a><h3>
+<a name="e-book-async-get-contact"></a>e_book_async_get_contact ()</h3>
+<a class="indexterm" name="id2579236"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a>       e_book_async_get_contact        (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             const char *id,
+                                             <a href="libebook-e-book-async.html#EBookContactCallback">EBookContactCallback</a> cb,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>book</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>id</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>cb</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>closure</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579354"></a><h3>
+<a name="e-book-async-get-contacts"></a>e_book_async_get_contacts ()</h3>
+<a class="indexterm" name="id2579364"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a>       e_book_async_get_contacts       (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             <a href="libebook-e-book-query.html#EBookQuery">EBookQuery</a> *query,
+                                             EBookListCallback cb,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>book</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>query</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>cb</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>closure</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579483"></a><h3>
+<a name="e-book-async-remove-contact"></a>e_book_async_remove_contact ()</h3>
+<a class="indexterm" name="id2579493"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a>       e_book_async_remove_contact     (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             <a href="EContact.html" title="EContact">EContact</a> *contact,
+                                             <a href="libebook-e-book-async.html#EBookCallback">EBookCallback</a> cb,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>book</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>contact</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>cb</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>closure</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579612"></a><h3>
+<a name="e-book-async-remove-contact-by-id"></a>e_book_async_remove_contact_by_id ()</h3>
+<a class="indexterm" name="id2579624"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a>       e_book_async_remove_contact_by_id
+                                            (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             const char *id,
+                                             <a href="libebook-e-book-async.html#EBookCallback">EBookCallback</a> cb,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>book</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>id</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>cb</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>closure</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579744"></a><h3>
+<a name="e-book-async-remove-contacts"></a>e_book_async_remove_contacts ()</h3>
+<a class="indexterm" name="id2579755"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a>       e_book_async_remove_contacts    (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a> *id_list,
+                                             <a href="libebook-e-book-async.html#EBookCallback">EBookCallback</a> cb,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>book</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>id_list</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>cb</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>closure</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579875"></a><h3>
+<a name="e-book-async-add-contact"></a>e_book_async_add_contact ()</h3>
+<a class="indexterm" name="id2579884"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_book_async_add_contact        (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             <a href="EContact.html" title="EContact">EContact</a> *contact,
+                                             <a href="libebook-e-book-async.html#EBookIdCallback">EBookIdCallback</a> cb,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>book</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>contact</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>cb</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>closure</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579981"></a><h3>
+<a name="e-book-async-commit-contact"></a>e_book_async_commit_contact ()</h3>
+<a class="indexterm" name="id2579990"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a>       e_book_async_commit_contact     (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             <a href="EContact.html" title="EContact">EContact</a> *contact,
+                                             <a href="libebook-e-book-async.html#EBookCallback">EBookCallback</a> cb,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>book</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>contact</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>cb</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>closure</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2580097"></a><h3>
+<a name="e-book-async-get-book-view"></a>e_book_async_get_book_view ()</h3>
+<a class="indexterm" name="id2580106"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a>       e_book_async_get_book_view      (<a href="EBook.html" title="EBook">EBook</a> *book,
+                                             <a href="libebook-e-book-query.html#EBookQuery">EBookQuery</a> *query,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a> *requested_fields,
+                                             int max_results,
+                                             <a href="libebook-e-book-async.html#EBookBookViewCallback">EBookBookViewCallback</a> cb,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> closure);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>book</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>query</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>requested_fields</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>max_results</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>cb</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>closure</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="EBookViewListener.html"><b>&lt;&lt;&#160;EBookViewListener</b></a></td>
+<td align="right"><a accesskey="n" href="libebook-e-book-types.html"><b>e-book-types&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

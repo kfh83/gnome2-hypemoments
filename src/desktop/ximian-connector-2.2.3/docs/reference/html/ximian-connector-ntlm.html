@@ -1,0 +1,405 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>NTLM Authentication Overview</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual">
+<link rel="up" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="prev" href="ximian-connector-mail.html" title="Mail Architecture">
+<link rel="next" href="ch02.html" title="Implementation of Connector Features">
+<meta name="generator" content="GTK-Doc V1.3 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="chapter" href="ch02.html" title="Implementation of Connector Features">
+<link rel="chapter" href="ch03.html" title="libexchange public API reference">
+<link rel="chapter" href="ch04.html" title="libexchange private API reference">
+<link rel="chapter" href="ch05.html" title="libxntlm API reference">
+<link rel="chapter" href="ch06.html" title="libexchange vaporware API reference">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="ximian-connector-mail.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual</th>
+<td><a accesskey="n" href="ch02.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="ximian-connector-ntlm"></a><div class="titlepage"></div>
+<div class="refsect1" lang="en">
+<a name="id2537085"></a><h2>Basic NTLM Protocol</h2>
+<p>
+NTLM auth takes three steps:
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term">Client &#8594; Server:</span></td>
+<td><p>Negotiate message</p></td>
+</tr>
+<tr>
+<td>
+<span class="term">Server &#8594; Client:</span></td>
+<td><p>Challenge message</p></td>
+</tr>
+<tr>
+<td>
+<span class="term">Client &#8594; Server:</span></td>
+<td><p>Authenticate message</p></td>
+</tr>
+</tbody>
+</table></div>
+<p>
+The message header is the same in each step. The packet starts with
+<code class="literal">"NTLMSSP\0"</code>, followed by the 4-byte message type
+(of which only the first byte is significant: 1 for Negotiate, 2 for
+Challenge, 3 for Authenticate).
+</p>
+<p>
+The structure definitions below assume x86 conventions: all fields are
+little-endian. Also, the "<em class="structfield"><code>max_len</code></em>" fields
+<span class="emphasis"><em>always</em></span> contain the same values as their
+corresponding "<em class="structfield"><code>len</code></em>" fields. The distinction
+is presumably historical.
+</p>
+<div class="refsect2" lang="en">
+<a name="id2514597"></a><h3>The Negotiate message</h3>
+<p>
+In <span class="application">Samba</span>, this looks like this:
+</p>
+<div class="informalexample"><pre class="programlisting">
+struct {
+        char    protocol[8];     // 'N', 'T', 'L', 'M', 'S', 'S', 'P', '\0'
+        guint32 type;            // 0x00000001
+        guint32 flags;           // 0x0000b203
+
+        guint16 dom_len;         // NT domain name length
+        guint16 dom_max_len;     // NT domain name max length
+        guint32 dom_off;         // NT domain name offset
+
+        guint16 host_len;        // local workstation name length
+        guint16 host_max_len;    // local workstation name max length
+        guint32 host_off;        // local workstation offset
+
+        char    host[];          // local workstation name (ASCII)
+        char    domain[];        // NT domain name (ASCII)
+};
+</pre></div>
+<p>
+The request <a href="ximian-connector-xntlm.html#xntlm-negotiate"><code class="function">xntlm_negotiate()</code></a>
+creates is slightly different from this: we pass
+<code class="constant">0x00008206</code> for the flags, <code class="constant">0</code>
+for all of the domain and hostname lengths and offsets, and two more
+"<em class="structfield"><code>len</code></em>, <em class="structfield"><code>max_len</code></em>,
+<em class="structfield"><code>offset</code></em>" pairs (with lengths
+<code class="constant">0</code> and offset <code class="constant">0x30</code>). I don't
+know exactly what that all means.
+</p>
+<p>
+The meanings of the flags, from
+<a href="http://www.opengroup.org/comsource/techref2/NCH1222X.HTM" target="_top">http://www.opengroup.org/comsource/techref2/NCH1222X.HTM:</a>:
+</p>
+<div class="informalexample"><pre class="programlisting">
+#define NTLMSSP_NEGOTIATE_UNICODE     0x0001  // Text strings are in unicode
+#define NTLMSSP_NEGOTIATE_OEM         0x0002  // Text strings are in OEM
+#define NTLMSSP_REQUEST_TARGET        0x0004  // Server return its auth realm
+#define NTLMSSP_NEGOTIATE_SIGN        0x0010  // Request signature capability  
+#define NTLMSSP_NEGOTIATE_SEAL        0x0020  // Request confidentiality
+#define NTLMSSP_NEGOTIATE_LM_KEY      0x0080  // Generate session key
+#define NTLMSSP_NEGOTIATE_NTLM        0x0200  // NTLM authentication
+#define NTLMSSP_NEGOTIATE_LOCAL_CALL  0x4000  // client/server on same machine
+#define NTLMSSP_NEGOTIATE_ALWAYS_SIGN 0x8000  // Sign for all security levels
+</pre></div>
+<p>
+<code class="literal">NTLMSSP_NEGOTIATE_LOCAL_CALL</code> is a no-op if the
+client sets it (which <span class="application">Samba</span> does). If it's
+set in the server's response it means that the client and server are
+on the same machine. The <code class="constant">0x06</code> at the end of the
+flags says we only support 8-bit ("OEM") encoding (which means we
+don't have to gratuitously convert the username to UTF-16), and we
+want the server to tell us its auth realm, which is very useful to us
+because otherwise we generally don't know it.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2514683"></a><h3>The Challenge message</h3>
+<p>
+The server's response to the negotiate packet looks like:
+</p>
+<div class="informalexample"><pre class="programlisting">
+struct {
+        char    protocol[8];     // 'N', 'T', 'L', 'M', 'S', 'S', 'P', '\0'
+        guint32 type;            // 0x00000002
+
+	guint16 dom_len;         // NT domain name length
+	guint16 dom_max_len;     // NT domain name max length
+        guint32 dom_off;         // NT domain name offset (always 0x0030)
+
+        guint32 flags;
+
+        char    nonce[8];        // nonce
+        char    zero[8];
+
+	guint16 data_len;        // length of data following domain
+	guint16 data_max_len;    // length of data following domain
+        guint32 data_off;        // offset of data following domain
+
+	char    domain[];        // NT domain name
+
+        // The following piece occurs multiple times
+	guint16 type;            // Type of this data item
+	guint16 length;          // Length in bytes of this data item
+	char    data[];          // Data
+	...
+};
+</pre></div>
+<p>
+The flags basically echo the request flags, but may also contain:
+</p>
+<div class="informalexample"><pre class="programlisting">
+#define NTLMSSP_TARGET_TYPE_DOMAIN  0x10000 // Server is a DC/AD
+#define NTLMSSP_TARGET_TYPE_SERVER  0x20000 // Server is just a server
+</pre></div>
+<p>
+Our server returns <code class="constant">0x00818206</code>. I'm not sure what
+the <code class="constant">0x008000000</code> means.
+</p>
+<p>
+<a href="ximian-connector-xntlm.html#xntlm-parse-challenge"><code class="function">xntlm_parse_challenge()</code></a>
+extracts the <em class="structfield"><code>nonce</code></em>, to be used as described
+below. The <em class="structfield"><code>domain</code></em> field contains the NT
+domain name of the server, which is also needed for the response
+packet.
+</p>
+<p>
+The additional data item types are:
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="constant">0x01</code></span></td>
+<td><p>WINS name of server (eg, <code class="literal">SHREWDNESS</code>)</p></td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="constant">0x02</code></span></td>
+<td><p>NT domain name (eg, <code class="literal">XCS</code>)</p></td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="constant">0x03</code></span></td>
+<td><p>DNS name of server (eg, <code class="literal">shrewdness.xcs.ximian.com</code>)</p></td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="constant">0x04</code></span></td>
+<td><p>Windows 2000 domain name (eg, <code class="literal">xcs.ximian.com</code>)</p></td>
+</tr>
+</tbody>
+</table></div>
+<p>
+However, they may occur in any order. Note that they're returned in
+Unicode (UTF-16LE) even though we said we don't speak Unicode. The
+packet is terminated by an item with type and length
+<code class="constant">0</code>.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2538369"></a><h3>The Authenticate message</h3>
+<p>
+The final message, generated by
+<a href="ximian-connector-xntlm.html#xntlm-authenticate"><code class="function">xntlm_authenticate()</code></a>
+looks like:
+</p>
+<div class="informalexample"><pre class="programlisting">
+struct {
+        char    protocol[8];     // 'N', 'T', 'L', 'M', 'S', 'S', 'P', '\0'
+        guint32 type;            // 0x00000003
+
+        guint16 lm_resp_len;     // LanManager response length (always 0x18)
+        guint16 lm_resp_max_len; // LanManager response max length
+        guint32 lm_resp_off;     // LanManager response offset
+
+        guint16 nt_resp_len;     // NT response length (always 0x18)
+        guint16 nt_resp_max_len; // NT response max length
+        guint32 nt_resp_off;     // NT response offset
+
+        guint16 dom_len;         // NT domain name length
+        guint16 dom_max_len;     // NT domain name max length
+        guint32 dom_off;         // NT domain name offset (always 0x0040)
+
+        guint16 user_len;        // username length
+        guint16 user_max_len;    // username max length
+        guint32 user_off;        // username offset
+
+        guint16 host_len;        // local workstation name length
+        guint16 host_max_len;    // local workstation name max length
+        guint32 host_off;        // local workstation name offset
+
+        guint16 session_len;     // session key length
+        guint16 session_max_len; // session key max length
+        guint32 session_off;     // session key offset
+
+        guint32 flags;           // 0x00008201
+
+        char    domain[];        // NT domain name (UCS-16LE)
+        char    user[];          // username (UCS-16LE)
+        char    host[];          // local workstation name (UCS-16LE)
+        char    lm_resp[];       // LanManager response
+        char    nt_resp[];       // NT response
+};
+</pre></div>
+<p>
+It seems to always be acceptable to leave
+"<em class="structfield"><code>host</code></em>" blank.
+</p>
+<p>
+The LanManager and NT responses are computed from the user's password
+and the <em class="structfield"><code>nonce</code></em> from the Challenge message
+using an arcane series of computations too dull to get into here.
+UTSL.
+</p>
+</div>
+</div>
+<div class="refsect1" lang="en">
+<a name="ximian-connector-ntlm-http"></a><h2>NTLM over HTTP</h2>
+<p>
+<span class="application">IIS</span> abuses the HTTP auth mechanism slightly
+for NTLM. The important bits are:
+</p>
+<div class="orderedlist"><ol type="1">
+<li><p>
+	The HTTP connection must be kept open during the auth
+	exchange.
+    </p></li>
+<li><p>
+	If the connection is closed, you have to start over. You
+	can't just present the reponse packet again.
+    </p></li>
+<li><p>
+	Once you've successfully authenticated, the connection remains
+	authenticated until it's closed, without you needing to keep
+	sending the <code class="literal">Authorization</code> header.
+	(Normally, you authenticate only single requests, not entire
+	connections.)
+    </p></li>
+</ol></div>
+<p>
+Certain HTTP proxies will break NTLM authentication, presumably by not
+allowing persistent connections. In these cases, the user will have to
+use "Plaintext Password" authentication (which uses the HTTP Basic
+auth mechanism).
+</p>
+<p>
+<span class="application">IIS</span> also supports a third auth mechanism,
+"Negotiate", which is based on <a href="" target="_top">RFC 2478</a>. It's basically
+SASL inside GSSAPI. It presumably allows you to use GSSAPI-based
+Kerberos 5 authentication. Since this is standards-based, we could
+theoretically support it. However, GSS is a big mess of ASN1 encoded
+gunk, so it would probably really suck a lot.
+</p>
+<p>
+Each of the three auth mechanisms can be turned on and off
+independently on the server (on a per-user basis even). We know that
+there are sites that don't allow Basic, and sites that only allow
+Basic.
+</p>
+<p>
+It is possible for <code class="literal">/exchange</code> and
+<code class="literal">/public</code> to have different settings. (It's
+theoretically possible for one to allow only Basic and the other to
+allow only NTLM, which Connector would not like very much.)
+</p>
+<p>
+There are a handful of methods for which IIS does not return a 401
+when it should:
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><span><strong class="command">POLL</strong></span></span></td>
+<td><p><span class="errorcode">207</span>
+	<span class="errorname">Multi-Status</span> with a
+	<span class="errorcode">409</span> <span class="errorname">Conflict</span>
+	inside</p></td>
+</tr>
+<tr>
+<td>
+<span class="term"><span><strong class="command">BPROPPATCH</strong></span></span></td>
+<td><p><span class="errorcode">207</span>
+	<span class="errorname">Multi-Status</span> with a
+	<span class="errorcode">401</span> <span class="errorname">Unauthorized</span>
+	inside</p></td>
+</tr>
+<tr>
+<td>
+<span class="term"><span><strong class="command">PUT</strong></span> to <code class="literal">sendmsg</code> URI</span></td>
+<td><p><span class="errorcode">404</span> <span class="errorname">Not
+	Found</span></p></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<div class="refsect1" lang="en">
+<a name="ximian-connector-ntlm-ldap"></a><h2>NTLM over LDAP</h2>
+<p>
+Meanwhile, <span class="application">Active Directory</span> (and presumably
+<span class="application">Exchange 5.5</span> as well) abuses LDAP auth
+somewhat to support NTLM. <a href="" target="_top">RFC 2251</a> says:
+</p>
+<div class="informalexample"><pre class="programlisting">
+        BindRequest ::= [APPLICATION 0] SEQUENCE {
+                version                 INTEGER (1 .. 127),
+                name                    LDAPDN,
+                authentication          AuthenticationChoice }
+
+        AuthenticationChoice ::= CHOICE {
+                simple                  [0] OCTET STRING,
+                                         -- 1 and 2 reserved
+                sasl                    [3] SaslCredentials }
+
+        BindResponse ::= [APPLICATION 1] SEQUENCE {
+             COMPONENTS OF LDAPResult,
+             serverSaslCreds    [7] OCTET STRING OPTIONAL }
+
+        LDAPResult ::= SEQUENCE {
+                resultCode      ENUMERATED {
+                             success                      (0),
+                             ...
+                             other                        (80) },
+                matchedDN       LDAPDN,
+                errorMessage    LDAPString,
+                referral        [3] Referral OPTIONAL }
+</pre></div>
+<p>
+First, the client sends a <code class="literal">BindRequest</code> with
+"<code class="literal">NTLM</code>" for the name and an
+<code class="literal">AuthenticationChoice</code> with a tag value of
+<code class="constant">10</code> followed by the NTLM request packet in an
+<code class="literal">OCTET STRING</code>. The server responds with a
+<code class="literal">BindResponse</code> containing the challenge packet in the
+<code class="literal">matchedDN</code> field. The client then sends another
+<code class="literal">BindRequest</code> with no name and an
+<code class="literal">AuthenticationChoice</code> of <code class="constant">11</code>
+followed by the response packet, and the server (hopefully) responds
+with a successful <code class="literal">BindResponse</code>.
+</p>
+<p>
+This is implemented in Connector by <a href="E2kGlobalCatalog.html" title="E2kGlobalCatalog"><code class="classname">E2kGlobalCatalog</code></a>.
+</p>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="ximian-connector-mail.html"><b>&lt;&lt;&#160;Mail Architecture</b></a></td>
+<td align="right"><a accesskey="n" href="ch02.html"><b>Implementation of Connector Features&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

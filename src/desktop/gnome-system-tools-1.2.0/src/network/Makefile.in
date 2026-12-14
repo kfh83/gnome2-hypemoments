@@ -1,0 +1,593 @@
+# Makefile.in generated automatically by automake 1.4-p6 from Makefile.am
+
+# Copyright (C) 1994, 1995-8, 1999, 2001 Free Software Foundation, Inc.
+# This Makefile.in is free software; the Free Software Foundation
+# gives unlimited permission to copy and/or distribute it,
+# with or without modifications, as long as this notice is preserved.
+
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY, to the extent permitted by law; without
+# even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+# PARTICULAR PURPOSE.
+
+
+
+SHELL = @SHELL@
+
+srcdir = @srcdir@
+top_srcdir = @top_srcdir@
+VPATH = @srcdir@
+prefix = @prefix@
+exec_prefix = @exec_prefix@
+
+bindir = @bindir@
+sbindir = @sbindir@
+libexecdir = @libexecdir@
+datadir = @datadir@
+sysconfdir = @sysconfdir@
+sharedstatedir = @sharedstatedir@
+localstatedir = @localstatedir@
+libdir = @libdir@
+infodir = @infodir@
+mandir = @mandir@
+includedir = @includedir@
+oldincludedir = /usr/include
+
+DESTDIR =
+
+pkgdatadir = $(datadir)/@PACKAGE@
+pkglibdir = $(libdir)/@PACKAGE@
+pkgincludedir = $(includedir)/@PACKAGE@
+
+top_builddir = ../..
+
+ACLOCAL = @ACLOCAL@
+AUTOCONF = @AUTOCONF@
+AUTOMAKE = @AUTOMAKE@
+AUTOHEADER = @AUTOHEADER@
+
+INSTALL = @INSTALL@
+INSTALL_PROGRAM = @INSTALL_PROGRAM@ $(AM_INSTALL_PROGRAM_FLAGS)
+INSTALL_DATA = @INSTALL_DATA@
+INSTALL_SCRIPT = @INSTALL_SCRIPT@
+transform = @program_transform_name@
+
+NORMAL_INSTALL = :
+PRE_INSTALL = :
+POST_INSTALL = :
+NORMAL_UNINSTALL = :
+PRE_UNINSTALL = :
+POST_UNINSTALL = :
+host_alias = @host_alias@
+host_triplet = @host@
+AR = @AR@
+AS = @AS@
+CATALOGS = @CATALOGS@
+CATOBJEXT = @CATOBJEXT@
+CC = @CC@
+CXX = @CXX@
+CXXCPP = @CXXCPP@
+DATADIRNAME = @DATADIRNAME@
+DLLTOOL = @DLLTOOL@
+ECHO = @ECHO@
+EGREP = @EGREP@
+EXEEXT = @EXEEXT@
+F77 = @F77@
+GCJ = @GCJ@
+GCJFLAGS = @GCJFLAGS@
+GCONFTOOL = @GCONFTOOL@
+GCONF_SCHEMA_CONFIG_SOURCE = @GCONF_SCHEMA_CONFIG_SOURCE@
+GCONF_SCHEMA_FILE_DIR = @GCONF_SCHEMA_FILE_DIR@
+GETTEXT_PACKAGE = @GETTEXT_PACKAGE@
+GLIB_GENMARSHAL = @GLIB_GENMARSHAL@
+GMOFILES = @GMOFILES@
+GMSGFMT = @GMSGFMT@
+GST_CFLAGS = @GST_CFLAGS@
+GST_LIBS = @GST_LIBS@
+GST_TOOL_CFLAGS = @GST_TOOL_CFLAGS@
+GST_TOOL_CLEANFILES = @GST_TOOL_CLEANFILES@
+GST_TOOL_DEPENDENCIES = @GST_TOOL_DEPENDENCIES@
+GST_TOOL_EXTRA_DIST = @GST_TOOL_EXTRA_DIST@
+GST_TOOL_LIBS = @GST_TOOL_LIBS@
+HAVE_LIB = @HAVE_LIB@
+INSTOBJEXT = @INSTOBJEXT@
+INTLLIBS = @INTLLIBS@
+INTLTOOL_CAVES_RULE = @INTLTOOL_CAVES_RULE@
+INTLTOOL_DESKTOP_RULE = @INTLTOOL_DESKTOP_RULE@
+INTLTOOL_DIRECTORY_RULE = @INTLTOOL_DIRECTORY_RULE@
+INTLTOOL_EXTRACT = @INTLTOOL_EXTRACT@
+INTLTOOL_ICONV = @INTLTOOL_ICONV@
+INTLTOOL_KBD_RULE = @INTLTOOL_KBD_RULE@
+INTLTOOL_KEYS_RULE = @INTLTOOL_KEYS_RULE@
+INTLTOOL_MERGE = @INTLTOOL_MERGE@
+INTLTOOL_MSGFMT = @INTLTOOL_MSGFMT@
+INTLTOOL_MSGMERGE = @INTLTOOL_MSGMERGE@
+INTLTOOL_OAF_RULE = @INTLTOOL_OAF_RULE@
+INTLTOOL_PERL = @INTLTOOL_PERL@
+INTLTOOL_PONG_RULE = @INTLTOOL_PONG_RULE@
+INTLTOOL_PROP_RULE = @INTLTOOL_PROP_RULE@
+INTLTOOL_SCHEMAS_RULE = @INTLTOOL_SCHEMAS_RULE@
+INTLTOOL_SERVER_RULE = @INTLTOOL_SERVER_RULE@
+INTLTOOL_SHEET_RULE = @INTLTOOL_SHEET_RULE@
+INTLTOOL_SOUNDLIST_RULE = @INTLTOOL_SOUNDLIST_RULE@
+INTLTOOL_THEME_RULE = @INTLTOOL_THEME_RULE@
+INTLTOOL_UI_RULE = @INTLTOOL_UI_RULE@
+INTLTOOL_UPDATE = @INTLTOOL_UPDATE@
+INTLTOOL_XAM_RULE = @INTLTOOL_XAM_RULE@
+INTLTOOL_XGETTEXT = @INTLTOOL_XGETTEXT@
+INTLTOOL_XML_NOMERGE_RULE = @INTLTOOL_XML_NOMERGE_RULE@
+INTLTOOL_XML_RULE = @INTLTOOL_XML_RULE@
+LIB = @LIB@
+LIBTOOL = @LIBTOOL@
+LN_S = @LN_S@
+LTLIB = @LTLIB@
+MAINT = @MAINT@
+MAKEINFO = @MAKEINFO@
+MKINSTALLDIRS = @MKINSTALLDIRS@
+NAUTILUS_CFLAGS = @NAUTILUS_CFLAGS@
+NAUTILUS_LIBS = @NAUTILUS_LIBS@
+OBJDUMP = @OBJDUMP@
+OBJEXT = @OBJEXT@
+PACKAGE = @PACKAGE@
+PKG_CONFIG = @PKG_CONFIG@
+POFILES = @POFILES@
+POSUB = @POSUB@
+PO_IN_DATADIR_FALSE = @PO_IN_DATADIR_FALSE@
+PO_IN_DATADIR_TRUE = @PO_IN_DATADIR_TRUE@
+RANLIB = @RANLIB@
+RC = @RC@
+SSH_TOOL = @SSH_TOOL@
+STB_SCRIPTS_DIR = @STB_SCRIPTS_DIR@
+STRIP = @STRIP@
+SU_TOOL = @SU_TOOL@
+USE_NLS = @USE_NLS@
+VERSION = @VERSION@
+gnomelocaledir = @gnomelocaledir@
+interfacesdir = @interfacesdir@
+mkdir_p = @mkdir_p@
+pixmapsdir = @pixmapsdir@
+scriptsdir = @scriptsdir@
+
+desktop = $(toolname).desktop
+desktopdir = $(datadir)/applications/
+desktop_in_files = $(desktop).in
+desktop_DATA = $(desktop_in_files:.desktop.in=.desktop)
+
+toolname = network
+bin_PROGRAMS = network-admin
+
+INCLUDES = $(GST_TOOL_CFLAGS)
+CLEANFILES = $(GST_TOOL_CLEANFILES)
+EXTRA_DIST = $(GST_TOOL_EXTRA_DIST)
+
+network_admin_LDADD = $(GST_TOOL_LIBS) 
+network_admin_DEPENDENCIES = $(GST_TOOL_DEPENDENCIES)
+network_admin_SOURCES =  	address-list.c	address-list.h			gst-network-tool.c gst-network-tool.h		transfer.c transfer.h				network-iface.c network-iface.h			network-iface-ethernet.c network-iface-ethernet.h		network-iface-wireless.c network-iface-wireless.h		network-iface-irlan.c network-iface-irlan.h			network-iface-plip.c network-iface-plip.h			network-iface-modem.c network-iface-modem.h			network-iface-isdn.c network-iface-isdn.h			ifaces-list.c ifaces-list.h			callbacks.c callbacks.h				connection.c connection.h			hosts.c hosts.h					location.c location.h				main.c 
+
+
+toolpixmaps = 
+mkinstalldirs = $(SHELL) $(top_srcdir)/mkinstalldirs
+CONFIG_HEADER = ../../config.h
+CONFIG_CLEAN_FILES =  network.desktop.in
+bin_PROGRAMS =  network-admin$(EXEEXT)
+PROGRAMS =  $(bin_PROGRAMS)
+
+
+DEFS = @DEFS@ -I. -I$(srcdir) -I../..
+CPPFLAGS = @CPPFLAGS@
+LDFLAGS = @LDFLAGS@
+LIBS = @LIBS@
+network_admin_OBJECTS =  address-list.$(OBJEXT) \
+gst-network-tool.$(OBJEXT) transfer.$(OBJEXT) network-iface.$(OBJEXT) \
+network-iface-ethernet.$(OBJEXT) network-iface-wireless.$(OBJEXT) \
+network-iface-irlan.$(OBJEXT) network-iface-plip.$(OBJEXT) \
+network-iface-modem.$(OBJEXT) network-iface-isdn.$(OBJEXT) \
+ifaces-list.$(OBJEXT) callbacks.$(OBJEXT) connection.$(OBJEXT) \
+hosts.$(OBJEXT) location.$(OBJEXT) main.$(OBJEXT)
+network_admin_LDFLAGS = 
+CFLAGS = @CFLAGS@
+COMPILE = $(CC) $(DEFS) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS)
+LTCOMPILE = $(LIBTOOL) --mode=compile $(CC) $(DEFS) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS)
+CCLD = $(CC)
+LINK = $(LIBTOOL) --mode=link $(CCLD) $(AM_CFLAGS) $(CFLAGS) $(LDFLAGS) -o $@
+DATA =  $(desktop_DATA)
+
+DIST_COMMON =  ChangeLog Makefile.am Makefile.in TODO \
+network.desktop.in.in
+
+
+DISTFILES = $(DIST_COMMON) $(SOURCES) $(HEADERS) $(TEXINFOS) $(EXTRA_DIST)
+
+TAR = tar
+GZIP_ENV = --best
+SOURCES = $(network_admin_SOURCES)
+OBJECTS = $(network_admin_OBJECTS)
+
+all: all-redirect
+.SUFFIXES:
+.SUFFIXES: .S .c .lo .o .obj .s
+$(srcdir)/Makefile.in: @MAINTAINER_MODE_TRUE@ Makefile.am $(top_srcdir)/configure.in $(ACLOCAL_M4) $(srcdir)/../common/CommonMakefile
+	cd $(top_srcdir) && $(AUTOMAKE) --gnu --include-deps src/network/Makefile
+
+Makefile: $(srcdir)/Makefile.in  $(top_builddir)/config.status
+	cd $(top_builddir) \
+	  && CONFIG_FILES=$(subdir)/$@ CONFIG_HEADERS= $(SHELL) ./config.status
+
+network.desktop.in: $(top_builddir)/config.status network.desktop.in.in
+	cd $(top_builddir) && CONFIG_FILES=$(subdir)/$@ CONFIG_HEADERS= $(SHELL) ./config.status
+
+mostlyclean-binPROGRAMS:
+
+clean-binPROGRAMS:
+	-test -z "$(bin_PROGRAMS)" || rm -f $(bin_PROGRAMS)
+
+distclean-binPROGRAMS:
+
+maintainer-clean-binPROGRAMS:
+
+install-binPROGRAMS: $(bin_PROGRAMS)
+	@$(NORMAL_INSTALL)
+	$(mkinstalldirs) $(DESTDIR)$(bindir)
+	@list='$(bin_PROGRAMS)'; for p in $$list; do \
+	  if test -f $$p; then \
+	    echo " $(LIBTOOL)  --mode=install $(INSTALL_PROGRAM) $$p $(DESTDIR)$(bindir)/`echo $$p|sed 's/$(EXEEXT)$$//'|sed '$(transform)'|sed 's/$$/$(EXEEXT)/'`"; \
+	    $(LIBTOOL)  --mode=install $(INSTALL_PROGRAM) $$p $(DESTDIR)$(bindir)/`echo $$p|sed 's/$(EXEEXT)$$//'|sed '$(transform)'|sed 's/$$/$(EXEEXT)/'`; \
+	  else :; fi; \
+	done
+
+uninstall-binPROGRAMS:
+	@$(NORMAL_UNINSTALL)
+	list='$(bin_PROGRAMS)'; for p in $$list; do \
+	  rm -f $(DESTDIR)$(bindir)/`echo $$p|sed 's/$(EXEEXT)$$//'|sed '$(transform)'|sed 's/$$/$(EXEEXT)/'`; \
+	done
+
+.c.o:
+	$(COMPILE) -c $<
+
+# FIXME: We should only use cygpath when building on Windows,
+# and only if it is available.
+.c.obj:
+	$(COMPILE) -c `cygpath -w $<`
+
+.s.o:
+	$(COMPILE) -c $<
+
+.S.o:
+	$(COMPILE) -c $<
+
+mostlyclean-compile:
+	-rm -f *.o core *.core
+	-rm -f *.$(OBJEXT)
+
+clean-compile:
+
+distclean-compile:
+	-rm -f *.tab.c
+
+maintainer-clean-compile:
+
+.c.lo:
+	$(LIBTOOL) --mode=compile $(COMPILE) -c $<
+
+.s.lo:
+	$(LIBTOOL) --mode=compile $(COMPILE) -c $<
+
+.S.lo:
+	$(LIBTOOL) --mode=compile $(COMPILE) -c $<
+
+mostlyclean-libtool:
+	-rm -f *.lo
+
+clean-libtool:
+	-rm -rf .libs _libs
+
+distclean-libtool:
+
+maintainer-clean-libtool:
+
+network-admin$(EXEEXT): $(network_admin_OBJECTS) $(network_admin_DEPENDENCIES)
+	@rm -f network-admin$(EXEEXT)
+	$(LINK) $(network_admin_LDFLAGS) $(network_admin_OBJECTS) $(network_admin_LDADD) $(LIBS)
+
+install-desktopDATA: $(desktop_DATA)
+	@$(NORMAL_INSTALL)
+	$(mkinstalldirs) $(DESTDIR)$(desktopdir)
+	@list='$(desktop_DATA)'; for p in $$list; do \
+	  if test -f $(srcdir)/$$p; then \
+	    echo " $(INSTALL_DATA) $(srcdir)/$$p $(DESTDIR)$(desktopdir)/$$p"; \
+	    $(INSTALL_DATA) $(srcdir)/$$p $(DESTDIR)$(desktopdir)/$$p; \
+	  else if test -f $$p; then \
+	    echo " $(INSTALL_DATA) $$p $(DESTDIR)$(desktopdir)/$$p"; \
+	    $(INSTALL_DATA) $$p $(DESTDIR)$(desktopdir)/$$p; \
+	  fi; fi; \
+	done
+
+uninstall-desktopDATA:
+	@$(NORMAL_UNINSTALL)
+	list='$(desktop_DATA)'; for p in $$list; do \
+	  rm -f $(DESTDIR)$(desktopdir)/$$p; \
+	done
+
+tags: TAGS
+
+ID: $(HEADERS) $(SOURCES) $(LISP)
+	list='$(SOURCES) $(HEADERS)'; \
+	unique=`for i in $$list; do echo $$i; done | \
+	  awk '    { files[$$0] = 1; } \
+	       END { for (i in files) print i; }'`; \
+	here=`pwd` && cd $(srcdir) \
+	  && mkid -f$$here/ID $$unique $(LISP)
+
+TAGS:  $(HEADERS) $(SOURCES)  $(TAGS_DEPENDENCIES) $(LISP)
+	tags=; \
+	here=`pwd`; \
+	list='$(SOURCES) $(HEADERS)'; \
+	unique=`for i in $$list; do echo $$i; done | \
+	  awk '    { files[$$0] = 1; } \
+	       END { for (i in files) print i; }'`; \
+	test -z "$(ETAGS_ARGS)$$unique$(LISP)$$tags" \
+	  || (cd $(srcdir) && etags $(ETAGS_ARGS) $$tags  $$unique $(LISP) -o $$here/TAGS)
+
+mostlyclean-tags:
+
+clean-tags:
+
+distclean-tags:
+	-rm -f TAGS ID
+
+maintainer-clean-tags:
+
+distdir = $(top_builddir)/$(PACKAGE)-$(VERSION)/$(subdir)
+
+subdir = src/network
+
+distdir: $(DISTFILES)
+	@for file in $(DISTFILES); do \
+	  d=$(srcdir); \
+	  if test -d $$d/$$file; then \
+	    cp -pr $$d/$$file $(distdir)/$$file; \
+	  else \
+	    test -f $(distdir)/$$file \
+	    || ln $$d/$$file $(distdir)/$$file 2> /dev/null \
+	    || cp -p $$d/$$file $(distdir)/$$file || :; \
+	  fi; \
+	done
+address-list.o: address-list.c ../../config.h address-list.h \
+	../../src/common/gst-tool.h ../../src/common/gst-types.h \
+	../../src/common/gst-filter.h callbacks.h
+callbacks.o: callbacks.c ../../src/common/gst.h ../../src/common/text.h \
+	../../config.h ../../src/common/gst-types.h \
+	../../src/common/gst-report-hook.h \
+	../../src/common/gst-report-line.h ../../src/common/gst-tool.h \
+	../../src/common/gst-xml.h ../../src/common/gst-widget.h \
+	../../src/common/gst-dialog.h ../../src/common/gst-ui.h \
+	../../src/common/gst-util.h ../../src/common/gst-conf.h \
+	../../src/common/gst-filter.h gst-network-tool.h address-list.h \
+	network-iface.h network-iface-ethernet.h \
+	network-iface-wireless.h network-iface-plip.h \
+	network-iface-irlan.h network-iface-isdn.h \
+	network-iface-modem.h connection.h location.h ifaces-list.h \
+	callbacks.h
+connection.o: connection.c ../../src/common/gst.h \
+	../../src/common/text.h ../../config.h \
+	../../src/common/gst-types.h ../../src/common/gst-report-hook.h \
+	../../src/common/gst-report-line.h ../../src/common/gst-tool.h \
+	../../src/common/gst-xml.h ../../src/common/gst-widget.h \
+	../../src/common/gst-dialog.h ../../src/common/gst-ui.h \
+	../../src/common/gst-util.h ../../src/common/gst-conf.h \
+	../../src/common/gst-filter.h gst-network-tool.h address-list.h \
+	network-iface.h network-iface-ethernet.h \
+	network-iface-wireless.h network-iface-plip.h \
+	network-iface-irlan.h network-iface-isdn.h \
+	network-iface-modem.h connection.h location.h
+gst-network-tool.o: gst-network-tool.c ../../src/common/gst.h \
+	../../src/common/text.h ../../config.h \
+	../../src/common/gst-types.h ../../src/common/gst-report-hook.h \
+	../../src/common/gst-report-line.h ../../src/common/gst-tool.h \
+	../../src/common/gst-xml.h ../../src/common/gst-widget.h \
+	../../src/common/gst-dialog.h ../../src/common/gst-ui.h \
+	../../src/common/gst-util.h ../../src/common/gst-conf.h \
+	../../src/common/gst-filter.h gst-network-tool.h address-list.h \
+	network-iface.h network-iface-ethernet.h \
+	network-iface-wireless.h network-iface-plip.h \
+	network-iface-irlan.h network-iface-isdn.h \
+	network-iface-modem.h connection.h location.h ifaces-list.h \
+	hosts.h
+hosts.o: hosts.c ../../config.h hosts.h ../../src/common/gst.h \
+	../../src/common/text.h ../../src/common/gst-types.h \
+	../../src/common/gst-report-hook.h \
+	../../src/common/gst-report-line.h ../../src/common/gst-tool.h \
+	../../src/common/gst-xml.h ../../src/common/gst-widget.h \
+	../../src/common/gst-dialog.h ../../src/common/gst-ui.h \
+	../../src/common/gst-util.h ../../src/common/gst-conf.h \
+	../../src/common/gst-filter.h gst-network-tool.h address-list.h \
+	network-iface.h network-iface-ethernet.h \
+	network-iface-wireless.h network-iface-plip.h \
+	network-iface-irlan.h network-iface-isdn.h \
+	network-iface-modem.h connection.h location.h callbacks.h
+ifaces-list.o: ifaces-list.c ../../src/common/gst.h \
+	../../src/common/text.h ../../config.h \
+	../../src/common/gst-types.h ../../src/common/gst-report-hook.h \
+	../../src/common/gst-report-line.h ../../src/common/gst-tool.h \
+	../../src/common/gst-xml.h ../../src/common/gst-widget.h \
+	../../src/common/gst-dialog.h ../../src/common/gst-ui.h \
+	../../src/common/gst-util.h ../../src/common/gst-conf.h \
+	../../src/common/gst-filter.h network-iface.h callbacks.h \
+	ifaces-list.h gst-network-tool.h address-list.h \
+	network-iface-ethernet.h network-iface-wireless.h \
+	network-iface-plip.h network-iface-irlan.h network-iface-isdn.h \
+	network-iface-modem.h connection.h location.h
+location.o: location.c gst-network-tool.h address-list.h network-iface.h \
+	../../src/common/gst-xml.h network-iface-ethernet.h \
+	network-iface-wireless.h network-iface-plip.h \
+	network-iface-irlan.h network-iface-isdn.h \
+	network-iface-modem.h connection.h location.h \
+	../../src/common/gst.h ../../src/common/text.h ../../config.h \
+	../../src/common/gst-types.h ../../src/common/gst-report-hook.h \
+	../../src/common/gst-report-line.h ../../src/common/gst-tool.h \
+	../../src/common/gst-widget.h ../../src/common/gst-dialog.h \
+	../../src/common/gst-ui.h ../../src/common/gst-util.h \
+	../../src/common/gst-conf.h ../../src/common/gst-filter.h \
+	ifaces-list.h
+main.o: main.c ../../config.h ../../src/common/gst.h \
+	../../src/common/text.h ../../src/common/gst-types.h \
+	../../src/common/gst-report-hook.h \
+	../../src/common/gst-report-line.h ../../src/common/gst-tool.h \
+	../../src/common/gst-xml.h ../../src/common/gst-widget.h \
+	../../src/common/gst-dialog.h ../../src/common/gst-ui.h \
+	../../src/common/gst-util.h ../../src/common/gst-conf.h \
+	../../src/common/gst-filter.h gst-network-tool.h address-list.h \
+	network-iface.h network-iface-ethernet.h \
+	network-iface-wireless.h network-iface-plip.h \
+	network-iface-irlan.h network-iface-isdn.h \
+	network-iface-modem.h connection.h location.h transfer.h \
+	ifaces-list.h callbacks.h
+network-iface-ethernet.o: network-iface-ethernet.c \
+	network-iface-ethernet.h network-iface.h \
+	../../src/common/gst-xml.h ../../src/common/gst.h \
+	../../src/common/text.h ../../config.h \
+	../../src/common/gst-types.h ../../src/common/gst-report-hook.h \
+	../../src/common/gst-report-line.h ../../src/common/gst-tool.h \
+	../../src/common/gst-widget.h ../../src/common/gst-dialog.h \
+	../../src/common/gst-ui.h ../../src/common/gst-util.h \
+	../../src/common/gst-conf.h ../../src/common/gst-filter.h
+network-iface-irlan.o: network-iface-irlan.c network-iface-irlan.h \
+	network-iface-ethernet.h network-iface.h \
+	../../src/common/gst-xml.h ../../src/common/gst.h \
+	../../src/common/text.h ../../config.h \
+	../../src/common/gst-types.h ../../src/common/gst-report-hook.h \
+	../../src/common/gst-report-line.h ../../src/common/gst-tool.h \
+	../../src/common/gst-widget.h ../../src/common/gst-dialog.h \
+	../../src/common/gst-ui.h ../../src/common/gst-util.h \
+	../../src/common/gst-conf.h ../../src/common/gst-filter.h
+network-iface-isdn.o: network-iface-isdn.c network-iface-isdn.h \
+	network-iface.h ../../src/common/gst-xml.h \
+	../../src/common/gst.h ../../src/common/text.h ../../config.h \
+	../../src/common/gst-types.h ../../src/common/gst-report-hook.h \
+	../../src/common/gst-report-line.h ../../src/common/gst-tool.h \
+	../../src/common/gst-widget.h ../../src/common/gst-dialog.h \
+	../../src/common/gst-ui.h ../../src/common/gst-util.h \
+	../../src/common/gst-conf.h ../../src/common/gst-filter.h
+network-iface-modem.o: network-iface-modem.c network-iface-modem.h \
+	network-iface-isdn.h network-iface.h ../../src/common/gst-xml.h \
+	../../src/common/gst.h ../../src/common/text.h ../../config.h \
+	../../src/common/gst-types.h ../../src/common/gst-report-hook.h \
+	../../src/common/gst-report-line.h ../../src/common/gst-tool.h \
+	../../src/common/gst-widget.h ../../src/common/gst-dialog.h \
+	../../src/common/gst-ui.h ../../src/common/gst-util.h \
+	../../src/common/gst-conf.h ../../src/common/gst-filter.h
+network-iface-plip.o: network-iface-plip.c network-iface-plip.h \
+	network-iface.h ../../src/common/gst-xml.h \
+	../../src/common/gst.h ../../src/common/text.h ../../config.h \
+	../../src/common/gst-types.h ../../src/common/gst-report-hook.h \
+	../../src/common/gst-report-line.h ../../src/common/gst-tool.h \
+	../../src/common/gst-widget.h ../../src/common/gst-dialog.h \
+	../../src/common/gst-ui.h ../../src/common/gst-util.h \
+	../../src/common/gst-conf.h ../../src/common/gst-filter.h
+network-iface-wireless.o: network-iface-wireless.c \
+	network-iface-wireless.h network-iface-ethernet.h \
+	network-iface.h ../../src/common/gst-xml.h \
+	../../src/common/gst.h ../../src/common/text.h ../../config.h \
+	../../src/common/gst-types.h ../../src/common/gst-report-hook.h \
+	../../src/common/gst-report-line.h ../../src/common/gst-tool.h \
+	../../src/common/gst-widget.h ../../src/common/gst-dialog.h \
+	../../src/common/gst-ui.h ../../src/common/gst-util.h \
+	../../src/common/gst-conf.h ../../src/common/gst-filter.h
+network-iface.o: network-iface.c ../../src/common/gst-xml.h \
+	../../src/common/gst-tool.h ../../src/common/gst-types.h \
+	network-iface.h
+transfer.o: transfer.c ../../src/common/gst.h ../../src/common/text.h \
+	../../config.h ../../src/common/gst-types.h \
+	../../src/common/gst-report-hook.h \
+	../../src/common/gst-report-line.h ../../src/common/gst-tool.h \
+	../../src/common/gst-xml.h ../../src/common/gst-widget.h \
+	../../src/common/gst-dialog.h ../../src/common/gst-ui.h \
+	../../src/common/gst-util.h ../../src/common/gst-conf.h \
+	../../src/common/gst-filter.h address-list.h gst-network-tool.h \
+	network-iface.h network-iface-ethernet.h \
+	network-iface-wireless.h network-iface-plip.h \
+	network-iface-irlan.h network-iface-isdn.h \
+	network-iface-modem.h connection.h location.h ifaces-list.h \
+	hosts.h
+
+info-am:
+info: info-am
+dvi-am:
+dvi: dvi-am
+check-am: all-am
+check: check-am
+installcheck-am:
+installcheck: installcheck-am
+install-exec-am: install-binPROGRAMS
+install-exec: install-exec-am
+
+install-data-am: install-desktopDATA
+install-data: install-data-am
+
+install-am: all-am
+	@$(MAKE) $(AM_MAKEFLAGS) install-exec-am install-data-am
+install: install-am
+uninstall-am: uninstall-binPROGRAMS uninstall-desktopDATA
+uninstall: uninstall-am
+all-am: Makefile $(PROGRAMS) $(DATA)
+all-redirect: all-am
+install-strip:
+	$(MAKE) $(AM_MAKEFLAGS) AM_INSTALL_PROGRAM_FLAGS=-s install
+installdirs:
+	$(mkinstalldirs)  $(DESTDIR)$(bindir) $(DESTDIR)$(desktopdir)
+
+
+mostlyclean-generic:
+
+clean-generic:
+	-test -z "$(CLEANFILES)" || rm -f $(CLEANFILES)
+
+distclean-generic:
+	-rm -f Makefile $(CONFIG_CLEAN_FILES)
+	-rm -f config.cache config.log stamp-h stamp-h[0-9]*
+
+maintainer-clean-generic:
+mostlyclean-am:  mostlyclean-binPROGRAMS mostlyclean-compile \
+		mostlyclean-libtool mostlyclean-tags \
+		mostlyclean-generic
+
+mostlyclean: mostlyclean-am
+
+clean-am:  clean-binPROGRAMS clean-compile clean-libtool clean-tags \
+		clean-generic mostlyclean-am
+
+clean: clean-am
+
+distclean-am:  distclean-binPROGRAMS distclean-compile distclean-libtool \
+		distclean-tags distclean-generic clean-am
+	-rm -f libtool
+
+distclean: distclean-am
+
+maintainer-clean-am:  maintainer-clean-binPROGRAMS \
+		maintainer-clean-compile maintainer-clean-libtool \
+		maintainer-clean-tags maintainer-clean-generic \
+		distclean-am
+	@echo "This command is intended for maintainers to use;"
+	@echo "it deletes files that may require special tools to rebuild."
+
+maintainer-clean: maintainer-clean-am
+
+.PHONY: mostlyclean-binPROGRAMS distclean-binPROGRAMS clean-binPROGRAMS \
+maintainer-clean-binPROGRAMS uninstall-binPROGRAMS install-binPROGRAMS \
+mostlyclean-compile distclean-compile clean-compile \
+maintainer-clean-compile mostlyclean-libtool distclean-libtool \
+clean-libtool maintainer-clean-libtool uninstall-desktopDATA \
+install-desktopDATA tags mostlyclean-tags distclean-tags clean-tags \
+maintainer-clean-tags distdir info-am info dvi-am dvi check check-am \
+installcheck-am installcheck install-exec-am install-exec \
+install-data-am install-data install-am install uninstall-am uninstall \
+all-redirect all-am all installdirs mostlyclean-generic \
+distclean-generic clean-generic maintainer-clean-generic clean \
+mostlyclean distclean maintainer-clean
+
+@INTLTOOL_DESKTOP_RULE@
+
+# Tell versions [3.59,3.63) of GNU make to not export all variables.
+# Otherwise a system limit (for SysV at least) may be exceeded.
+.NOEXPORT:

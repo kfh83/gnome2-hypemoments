@@ -1,0 +1,69 @@
+/* $Id: pixmap-entry.hg,v 1.15 2004/04/07 14:18:45 murrayc Exp $ */
+
+
+/* pixmap-entry.hg
+ * 
+ * Copyright (C) 1999 The Gtk-- Development Team
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Library General Public
+ * License as published by the Free Software Foundation; either
+ * version 2 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Library General Public License for more details.
+ *
+ * You should have received a copy of the GNU Library General Public
+ * License along with this library; if not, write to the Free
+ * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ */
+
+#include <gtkmm/box.h>
+#include <libgnomeuimm/file-entry.h>
+#include <libgnomeuimm/entry.h>
+#include <gtkmm/entry.h>
+#include <gtkmm/scrolledwindow.h>
+//#include <libgnomeui/gnome-pixmap-entry.h>
+_DEFS(libgnomeuimm,libgnomeui)
+_PINCLUDE(gtkmm/private/box_p.h)
+_PINCLUDE(libgnomeuimm/private/file-entry_p.h)
+
+namespace Gnome
+{
+
+namespace UI
+{
+
+class PixmapEntry : public FileEntry
+{
+  _CLASS_GTKOBJECT(PixmapEntry, GnomePixmapEntry, GNOME_PIXMAP_ENTRY, Gnome::UI::FileEntry, GnomeFileEntry);
+  // These are deprecated
+  _IGNORE(gnome_pixmap_entry_gnome_file_entry, gnome_pixmap_entry_gtk_entry,
+          gnome_pixmap_entry_gnome_entry)
+public:
+  _CTOR_DEFAULT;
+
+  PixmapEntry(const Glib::ustring& history_id, const Glib::ustring& browse_dialog_title, bool do_preview);
+  _IGNORE(gnome_pixmap_entry_construct)
+
+  _WRAP_METHOD(void set_pixmap_subdir(const Glib::ustring& subdir), gnome_pixmap_entry_set_pixmap_subdir)
+
+  _WRAP_METHOD(Gtk::ScrolledWindow* get_scrolled_window(), gnome_pixmap_entry_scrolled_window)
+  _WRAP_METHOD(const Gtk::ScrolledWindow* get_scrolled_window() const, gnome_pixmap_entry_scrolled_window)
+
+  _WRAP_METHOD(Gtk::Widget* get_preview_widget(), gnome_pixmap_entry_preview_widget)
+  _WRAP_METHOD(const Gtk::Widget* get_preview_widget() const, gnome_pixmap_entry_preview_widget)
+
+  _WRAP_METHOD(void set_preview(bool do_preview = true), gnome_pixmap_entry_set_preview)
+  _WRAP_METHOD(void set_preview_size(gint preview_w, gint preview_h), gnome_pixmap_entry_set_preview_size)
+  _WRAP_METHOD(Glib::ustring get_filename() const, gnome_pixmap_entry_get_filename)
+};
+
+} /* namespace UI */
+} /* namespace Gnome */
+
+
+
+

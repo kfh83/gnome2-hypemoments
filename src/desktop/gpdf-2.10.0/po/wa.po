@@ -1,0 +1,506 @@
+# translation of xpdf.po to Walon
+# Copyright (C) 2002 Free Software Foundation, Inc.
+# Pablo Saratxaga <pablo@mandrakesoft.com>, 2002
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: xpdf VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2003-08-25 19:55+0200\n"
+"PO-Revision-Date: 2002-12-29 14:06+0100\n"
+"Last-Translator: Pablo Saratxaga <pablo@mandrakesoft.com>\n"
+"Language-Team: Walon <linux-wa@chanae.alphanet.ch>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: gpdf.desktop.in.h:1
+msgid "PDF file viewer"
+msgstr ""
+
+#: gpdf.desktop.in.h:2
+msgid "Tool for viewing PDF files"
+msgstr ""
+
+#: shell/eel-vfs-extensions.c:691
+msgid " (invalid Unicode)"
+msgstr ""
+
+#: shell/gpdf-recent-view-toolitem.c:191
+#, fuzzy
+msgid "Open a recently used file"
+msgstr "Drovi on fitchî"
+
+#: shell/gpdf-window-ui.xml.h:1
+msgid "About this application"
+msgstr "Å dfait di ç' programe chal"
+
+#: shell/gpdf-window-ui.xml.h:2
+msgid "Close window"
+msgstr "Clôre li purnea"
+
+#: shell/gpdf-window-ui.xml.h:3
+msgid "Open"
+msgstr "Drovi"
+
+#: shell/gpdf-window-ui.xml.h:4
+msgid "Open a file"
+msgstr "Drovi on fitchî"
+
+#: shell/gpdf-window-ui.xml.h:5
+msgid "Quit the program"
+msgstr "Moussî foû di ci programe chal"
+
+#: shell/gpdf-window-ui.xml.h:6
+msgid "_About"
+msgstr "Å _dfait"
+
+#: shell/gpdf-window-ui.xml.h:7
+msgid "_Close"
+msgstr "_Clôre"
+
+#: shell/gpdf-window-ui.xml.h:8 xpdf/gpdf-control-ui.xml.h:29
+msgid "_File"
+msgstr "_Fitchî"
+
+#: shell/gpdf-window-ui.xml.h:9
+msgid "_Help"
+msgstr "_Aidance"
+
+#: shell/gpdf-window-ui.xml.h:10
+msgid "_Open..."
+msgstr "_Drovi..."
+
+#: shell/gpdf-window-ui.xml.h:11
+msgid "_Quit"
+msgstr "Moussî _foû"
+
+#: shell/gpdf.c:141
+msgid "Could not initialize Bonobo!\n"
+msgstr "Dji n' a savou inicyî Bonobo!\n"
+
+#: shell/gpdf.c:264 shell/gpdf.c:267 xpdf/GNOME_PDF.server.in.in.h:4
+#: xpdf/gpdf-control.cc:694 xpdf/gpdf-control.cc:728 xpdf/gpdf-control.cc:747
+#: xpdf/gpdf-control.cc:1003
+msgid "PDF Document"
+msgstr "Documint PDF"
+
+#: shell/gpdf.c:434
+msgid "Load file"
+msgstr "Tcherdjî fitchî"
+
+#: shell/gpdf.c:535
+msgid "Derek B. Noonburg, Xpdf author."
+msgstr "Derek B. Noonburg, oteur di Xpdf."
+
+#: shell/gpdf.c:536
+msgid "Martin Kretzschmar, GNOME port maintainer."
+msgstr "Michael Meeks, mintneu do poirtaedje GNOME."
+
+#: shell/gpdf.c:537
+msgid "Michael Meeks, GNOME port creator."
+msgstr "Michael Meeks, askepieu do poirtaedje GNOME."
+
+#. please localize as R&eacute;mi (R\303\251mi)
+#: shell/gpdf.c:539
+msgid "Remi Cohen-Scali."
+msgstr ""
+
+#: shell/gpdf.c:540
+msgid "Miguel de Icaza."
+msgstr "Miguel de Icaza."
+
+#: shell/gpdf.c:541
+msgid "Nat Friedman."
+msgstr "Nat Friedman."
+
+#: shell/gpdf.c:542
+msgid "Ravi Pratap."
+msgstr "Ravi Pratap."
+
+#: shell/gpdf.c:556
+msgid "translator-credits"
+msgstr "Pablo Saratxaga <pablo@walon.org>"
+
+#: shell/gpdf.c:559
+#, fuzzy
+msgid "Glyph & Cog, LLC and authors"
+msgstr "Copyright © 1996-2002 Glyph & Cog, LLC eyet les oteurs"
+
+#: shell/gpdf.c:563 shell/gpdf.c:777 xpdf/GNOME_PDF.server.in.in.h:1
+msgid "GNOME PDF Viewer"
+msgstr "Håyneu di documints PDF di Gnome"
+
+#: shell/gpdf.c:566
+msgid "A PDF viewer based on Xpdf"
+msgstr "On håyneu di documints PDF båzé so Xpdf"
+
+#: xpdf/GNOME_PDF.server.in.in.h:2
+#, fuzzy
+msgid "GNOME PDF viewer factory"
+msgstr "Oujhene di håyneus di documints PDF di Gnome"
+
+#: xpdf/GNOME_PDF.server.in.in.h:3
+msgid "Nautilus PDF Property Page"
+msgstr ""
+
+#: xpdf/GNOME_PDF.server.in.in.h:5
+msgid "PDF document viewer factory"
+msgstr "Oujhene di håyneus di documints PDF"
+
+#: xpdf/gpdf-control-ui.xml.h:1
+msgid "Back"
+msgstr ""
+
+#: xpdf/gpdf-control-ui.xml.h:2
+msgid "Best Fit"
+msgstr "Meyeu rimplixhaedje"
+
+#: xpdf/gpdf-control-ui.xml.h:3
+msgid "Best _Fit"
+msgstr "_Meyeu rimplixhaedje"
+
+#: xpdf/gpdf-control-ui.xml.h:4
+msgid "Expand to a larger size"
+msgstr "Ragrandi"
+
+#: xpdf/gpdf-control-ui.xml.h:5
+msgid "First"
+msgstr "Prumire"
+
+#: xpdf/gpdf-control-ui.xml.h:6
+msgid "Fit Width"
+msgstr "Rimpli l' lårdjeu"
+
+#: xpdf/gpdf-control-ui.xml.h:7
+msgid "Fit page _width"
+msgstr "Rimpli l' _lårdjeu del pådje"
+
+#: xpdf/gpdf-control-ui.xml.h:8
+msgid "Fo_rward"
+msgstr ""
+
+#: xpdf/gpdf-control-ui.xml.h:9
+msgid "Forward"
+msgstr ""
+
+#: xpdf/gpdf-control-ui.xml.h:10
+msgid "Go backward in history"
+msgstr ""
+
+#: xpdf/gpdf-control-ui.xml.h:11
+msgid "Go forward in history"
+msgstr ""
+
+#: xpdf/gpdf-control-ui.xml.h:12
+msgid "In"
+msgstr "Zoumer"
+
+#: xpdf/gpdf-control-ui.xml.h:13
+msgid "Last"
+msgstr "Dierinne"
+
+#: xpdf/gpdf-control-ui.xml.h:14
+msgid "Next"
+msgstr "Shuvante"
+
+#: xpdf/gpdf-control-ui.xml.h:15
+msgid "Out"
+msgstr "Diszoumer"
+
+#: xpdf/gpdf-control-ui.xml.h:16
+msgid "Previous"
+msgstr "Di dvant"
+
+#: xpdf/gpdf-control-ui.xml.h:17
+msgid "Proper_ties"
+msgstr ""
+
+#: xpdf/gpdf-control-ui.xml.h:18
+msgid "Shrink to a smaller size"
+msgstr "Raptiti"
+
+#: xpdf/gpdf-control-ui.xml.h:19
+msgid "Size to fit the page"
+msgstr "Grandeu po forrimpli l' pådje"
+
+#: xpdf/gpdf-control-ui.xml.h:20
+msgid "Size to fit the page width"
+msgstr "Grandeu po rimpli l' lårdjeu del pådje"
+
+#: xpdf/gpdf-control-ui.xml.h:21
+msgid "View properties of the displayed document"
+msgstr ""
+
+#: xpdf/gpdf-control-ui.xml.h:22
+msgid "View the first page"
+msgstr "Vey li prumire pådje"
+
+#: xpdf/gpdf-control-ui.xml.h:23
+msgid "View the last page"
+msgstr "Vey li dierinne pådje"
+
+#: xpdf/gpdf-control-ui.xml.h:24
+msgid "View the next page"
+msgstr "Vey li pådje shuvante"
+
+#: xpdf/gpdf-control-ui.xml.h:25
+msgid "View the previous page"
+msgstr "Vey li pådje di dvant"
+
+#: xpdf/gpdf-control-ui.xml.h:26
+msgid "Zoom _In"
+msgstr "_Zoumer"
+
+#: xpdf/gpdf-control-ui.xml.h:27
+msgid "Zoom _Out"
+msgstr "_Diszoumer"
+
+#: xpdf/gpdf-control-ui.xml.h:28
+msgid "_Back"
+msgstr ""
+
+#: xpdf/gpdf-control-ui.xml.h:30
+msgid "_First Page"
+msgstr "_Prumire pådje"
+
+#: xpdf/gpdf-control-ui.xml.h:31
+msgid "_Go"
+msgstr "_Potchî a"
+
+#: xpdf/gpdf-control-ui.xml.h:32
+msgid "_Last Page"
+msgstr "_Dierinne pådje"
+
+#: xpdf/gpdf-control-ui.xml.h:33
+msgid "_Next Page"
+msgstr "Pådje _shuvante"
+
+#: xpdf/gpdf-control-ui.xml.h:34
+msgid "_Previous Page"
+msgstr "Pådje di d_vant"
+
+#: xpdf/gpdf-control-ui.xml.h:35
+msgid "_View"
+msgstr "_Vey"
+
+#: xpdf/gpdf-control.cc:143
+msgid "PDF Properties"
+msgstr ""
+
+#: xpdf/gpdf-control.cc:751
+#, fuzzy, c-format
+msgid "Loading of %s failed."
+msgstr "Tcherdjî fitchî"
+
+#: xpdf/gpdf-link-canvas-item.cc:257 xpdf/gpdf-link-canvas-item.cc:258
+msgid "Link"
+msgstr ""
+
+#: xpdf/gpdf-link-canvas-item.cc:264 xpdf/gpdf-link-canvas-item.cc:265
+msgid "UsingHandCursor"
+msgstr ""
+
+#: xpdf/gpdf-links-canvas-layer.cc:195 xpdf/gpdf-links-canvas-layer.cc:196
+msgid "Links"
+msgstr ""
+
+#. translators: page catalog is a part of the PDF file
+#. The last period (.) is missing on purpose
+#: xpdf/gpdf-persist-file.cc:144
+msgid "The PDF file is damaged. Its page catalog could not be read"
+msgstr ""
+
+#: xpdf/gpdf-persist-file.cc:147
+msgid ""
+"The PDF file is damaged or it is not a PDF file. It could not be repaired"
+msgstr ""
+
+#: xpdf/gpdf-persist-file.cc:150
+msgid ""
+"The PDF file is encrypted and requires a password. This program does not "
+"support password-protected files"
+msgstr ""
+
+#: xpdf/gpdf-properties-dialog.glade.h:1
+msgid "Author:"
+msgstr ""
+
+#: xpdf/gpdf-properties-dialog.glade.h:2
+msgid "Created:"
+msgstr ""
+
+#: xpdf/gpdf-properties-dialog.glade.h:3
+msgid "Creator:"
+msgstr ""
+
+#: xpdf/gpdf-properties-dialog.glade.h:4
+msgid "Keywords:"
+msgstr ""
+
+#: xpdf/gpdf-properties-dialog.glade.h:5
+msgid "Modified:"
+msgstr ""
+
+#: xpdf/gpdf-properties-dialog.glade.h:6
+msgid "Number of Pages:"
+msgstr ""
+
+#: xpdf/gpdf-properties-dialog.glade.h:7
+msgid "Optimized:"
+msgstr ""
+
+#: xpdf/gpdf-properties-dialog.glade.h:8
+msgid "PDF Version:"
+msgstr ""
+
+#: xpdf/gpdf-properties-dialog.glade.h:9
+msgid "Producer:"
+msgstr ""
+
+#: xpdf/gpdf-properties-dialog.glade.h:10
+msgid "Security:"
+msgstr ""
+
+#: xpdf/gpdf-properties-dialog.glade.h:11
+msgid "Subject:"
+msgstr ""
+
+#: xpdf/gpdf-properties-dialog.glade.h:12
+msgid "Title:"
+msgstr ""
+
+#: xpdf/gpdf-properties-dialog.glade.h:13 xpdf/pdf-info-dict-util.cc:49
+#: xpdf/pdf-properties-display.c:225 xpdf/pdf-properties-display.c:233
+#: xpdf/pdf-properties-display.c:241 xpdf/pdf-properties-display.c:249
+#: xpdf/pdf-properties-display.c:258 xpdf/pdf-properties-display.c:267
+#: xpdf/pdf-properties-display.c:275 xpdf/pdf-properties-display.c:284
+#: xpdf/pdf-properties-display.c:292 xpdf/pdf-properties-display.c:301
+#: xpdf/pdf-properties-display.c:309 xpdf/pdf-properties-display.c:317
+msgid "Unknown"
+msgstr ""
+
+#: xpdf/nautilus-pdf-property-page.cc:146
+#, fuzzy
+msgid "URI currently displayed"
+msgstr "Definixhe li pådje håynêye pol moumint"
+
+#: xpdf/page-control.c:101
+#, c-format
+msgid " of %d"
+msgstr ""
+
+#: xpdf/page-control.c:187
+msgid "Current page"
+msgstr ""
+
+#: xpdf/page-control.c:188
+msgid ""
+"This shows the current page number. To jump to another page, enter its "
+"number."
+msgstr ""
+
+#: xpdf/pdf-info-dict-util.cc:203
+msgid "Encrypted"
+msgstr ""
+
+#: xpdf/pdf-info-dict-util.cc:203
+msgid "None"
+msgstr ""
+
+#. Yes/No will be displayed in the pdf properties dialog
+#. in a table as "Optimized: No"
+#: xpdf/pdf-info-dict-util.cc:219
+msgid "Yes"
+msgstr ""
+
+#: xpdf/pdf-info-dict-util.cc:219
+msgid "No"
+msgstr ""
+
+#~ msgid "Could not open %s"
+#~ msgstr "Dji n' a savou drovi %s"
+
+#~ msgid "Can't open a directory"
+#~ msgstr "Dji n' a savou drovi on ridant"
+
+#~ msgid "Gnome PDF Viewer"
+#~ msgstr "Håyneu di documints PDF di Gnome"
+
+#~ msgid "_First"
+#~ msgstr "_Prumî"
+
+#~ msgid "_Last"
+#~ msgstr "_Dierin"
+
+#~ msgid "_Next"
+#~ msgstr "_Shuvant"
+
+#~ msgid "_Page"
+#~ msgstr "_Pådje"
+
+#~ msgid "_Prev"
+#~ msgstr "Di _dvant"
+
+#~ msgid "About gpdf"
+#~ msgstr "Å dfait di gpdf"
+
+#~ msgid "About..."
+#~ msgstr "Å dfait..."
+
+#~ msgid "Change the size of the page"
+#~ msgstr "Candjî li grandeu del pådje"
+
+#~ msgid "goto the first page"
+#~ msgstr "potchî al prumire pådje"
+
+#~ msgid "goto the previous page"
+#~ msgstr "potchî al pådje di dvant"
+
+#~ msgid "goto the next page"
+#~ msgstr "potchî al pådje shuvante"
+
+#~ msgid "goto the last page"
+#~ msgstr "potchî al dierinne pådje"
+
+#~ msgid "I could not initialize Bonobo"
+#~ msgstr "Dji n' a savou inicyî Bonobo"
+
+#~ msgid "Close"
+#~ msgstr "Clôre"
+
+#~ msgid "Close the current file"
+#~ msgstr "Clôre ci fitchî chal"
+
+#~ msgid "Exit"
+#~ msgstr "Moussî foû"
+
+#~ msgid "Print"
+#~ msgstr "Eprimî"
+
+#~ msgid "Print S_etup..."
+#~ msgstr "A_pontiaedje del sicrirece..."
+
+#~ msgid "Print Setup"
+#~ msgstr "Apontiaedje del sicrirece"
+
+#~ msgid "Print the current file"
+#~ msgstr "Eprimî li fitchî do moumint"
+
+#~ msgid "Setup the page settings for your current printer"
+#~ msgstr "Apontyî li pådje po vosse sicrirece do moumint"
+
+#~ msgid "_Debug"
+#~ msgstr "_Disbuguer"
+
+#~ msgid "_Print"
+#~ msgstr "_Eprimî"
+
+#~ msgid "LEVEL"
+#~ msgstr "LIVEA"
+
+#~ msgid "Could not launch bonobo object."
+#~ msgstr "Dji n' pout nén enonder l' objet bonobo."
+
+#~ msgid "(C) 1996-1999 Derek B. Noonburg."
+#~ msgstr "© 1996-1999 Derek B. Noonburg."

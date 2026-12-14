@@ -1,0 +1,34 @@
+2005-02-24  Kjartan Maraas  <kmaraas@gnome.org>
+
+	* null_applet.c: (applet_factory):  Don't mix code and decl.
+
+2005-01-07  Kjartan Maraas  <kmaraas@gnome.org>
+
+	* Makefile.am: Don't remove $(server_in_files) on make clean.
+	Just remove GNOME_NullApplet_Factory.server.in exlicitly so
+	that make clean; make works.
+
+2005-01-06  Mark McLoughlin  <mark@skynet.ie>
+
+	* GNOME_NullApplet_Factory.server.in.in: remove mailcheck
+	and cdplayer servers and ...
+	
+	* GNOME_CDPlayerApplet.server.in,
+	  GNOME_MailcheckApplet_Factory.server.in: move them to here
+	so we're sure that the old .server files aren't left lying
+	around.
+	
+	* GNOME_Panel_WirelessApplet.server.in: point the wireless
+	applet OAFIID at gnome-netstatus.
+	
+	* Makefile.am: upd.
+	
+	* README: blurb.
+
+2004-10-26  Davyd Madeley  <davyd@madeley.id.au>
+
+	* README:
+	* GNOME_NullApplet_Factory.server.in.in:
+	* Makefile.am:
+	* null_applet.c: Initial version: specifically for deprecating the
+	  mailcheck applet.

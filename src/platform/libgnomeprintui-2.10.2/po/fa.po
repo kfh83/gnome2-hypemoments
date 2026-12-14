@@ -1,0 +1,572 @@
+# Persian translation of libgnomeprintui.
+# Copyright (C) 2003, 2005 Sharif FarsiWeb, Inc.
+# Roozbeh Pournader <roozbeh@farsiweb.info>, 2003.
+# Niousha Blandzadeh <bolandzadeh@cs.sharif.edu>, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: libgnomeprintui HEAD\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-03-23 13:01-0500\n"
+"PO-Revision-Date: 2005-02-16 13:40+0330\n"
+"Last-Translator: Niousha Bolandzadeh <bolandzadeh@cs.sharif.edu>\n"
+"Language-Team: Persian <farsi@lists.sharif.edu>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:128
+msgid "Text"
+msgstr "متن"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:129
+msgid "Text to render"
+msgstr "متن نمایشی"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:148
+#: libgnomeprintui/gnome-canvas-hacktext.c:149
+msgid "Glyphlist"
+msgstr "فهرست شکل‌ها"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:155
+#: libgnomeprintui/gnome-canvas-hacktext.c:163
+msgid "Color"
+msgstr "رنگ"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:156
+msgid "Text color, as string"
+msgstr "رنگ متن، به شکل رشته"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:164
+msgid "Text color, as an R/G/B/A combined integer"
+msgstr "رنگ متن، به شکل یک عدد صحیح سرهم R/G/B/A"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:171
+msgid "Font"
+msgstr "قلم"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:172
+msgid "Font as a GnomeFont struct"
+msgstr "قلم به شکل یک ساختار GnomeFont"
+
+#. Family frame
+#: libgnomeprintui/gnome-font-dialog.c:164
+#: libgnomeprintui/gnome-font-dialog.c:199
+msgid "Font family"
+msgstr "خانواده‌ی قلم"
+
+#: libgnomeprintui/gnome-font-dialog.c:200
+msgid "The list of font families available"
+msgstr "فهرست خانواده‌های قلم موجود"
+
+#. Style frame
+#: libgnomeprintui/gnome-font-dialog.c:209
+msgid "Style"
+msgstr "سبک"
+
+#: libgnomeprintui/gnome-font-dialog.c:250
+msgid "Font style"
+msgstr "سبک قلم"
+
+#: libgnomeprintui/gnome-font-dialog.c:251
+msgid "The list of styles available for the selected font family"
+msgstr "فهرست سبک‌های موجود برای خانواده‌ی قلم انتخاب‌شده"
+
+#: libgnomeprintui/gnome-font-dialog.c:281
+msgid "Font _size:"
+msgstr "اندازه‌ی قلم:"
+
+#: libgnomeprintui/gnome-font-dialog.c:773
+msgid "This font does not have sample"
+msgstr "این قلم نمونه ندارد"
+
+#: libgnomeprintui/gnome-font-dialog.c:880
+msgid "Font Preview"
+msgstr "پیش‌نمایش قلم"
+
+#: libgnomeprintui/gnome-font-dialog.c:881
+msgid "Displays some example text in the selected font"
+msgstr "یک متن نمونه را با قلم انتخاب‌شده نمایش می‌دهد"
+
+#: libgnomeprintui/gnome-font-dialog.c:896
+msgid "Font Selection"
+msgstr "انتخاب قلم"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:252
+msgid "Default Settings"
+msgstr "تنظیمات پیش‌فرض"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:278
+msgid "Image showing pages being printed in duplex."
+msgstr "تصویر نمایش دهنده‌ی صفحاتی که به صورت دوتایی چاپ می‌شوند."
+
+#: libgnomeprintui/gnome-print-config-dialog.c:282
+msgid "_Duplex"
+msgstr "دو_تایی"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:288
+msgid "Pages are printed in duplex."
+msgstr "صفحه‌ها به صورت دو‌تایی چاپ شده‌اند"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:296
+msgid ""
+"Image showing the second page of a duplex printed sequence to be printed "
+"upside down."
+msgstr ""
+"تصویر نمایش دهنده‌ی صفحه‌ی دوم یک دنباله‌ی چاپ دوتایی که سر و ته چاپ می‌شود."
+
+#: libgnomeprintui/gnome-print-config-dialog.c:301
+msgid "_Tumble"
+msgstr "روی هم ریختن"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:307
+msgid ""
+"If copies of the document are printed in duplex, the second page is flipped "
+"upside down,"
+msgstr ""
+"اگر نسخه‌‌های نوشتار به صورت دوتایی چاپ شوند ، دومین صفحه ورق می‌خورد و سر و ته "
+"قرار می‌گیرد،"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:327
+msgid "_Printing Time:"
+msgstr "زمان_ چاپ:"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:353
+#: libgnomeprintui/gnome-print-dialog.c:389
+msgid "Error while loading printer configuration"
+msgstr "خطا در حین بار کردن پیکربندی چاپگر"
+
+#: libgnomeprintui/gnome-print-copies.c:261
+msgid "Copies"
+msgstr "نسخه‌ها"
+
+#: libgnomeprintui/gnome-print-copies.c:274
+msgid "N_umber of copies:"
+msgstr "تعداد نسخه‌ها:"
+
+#: libgnomeprintui/gnome-print-copies.c:292
+msgid ""
+"Image showing the collation sequence when multiple copies of the document "
+"are printed"
+msgstr ""
+"تصویر نمایش دهنده‌ی دنباله‌ی تلفیقی هنگامی که چندین نسخه از نوشتار چاپ می‌شوند"
+
+#: libgnomeprintui/gnome-print-copies.c:294
+msgid "_Collate"
+msgstr "تلفیق_"
+
+#: libgnomeprintui/gnome-print-copies.c:299
+msgid ""
+"If copies of the document are printed separately, one after another, rather "
+"than being interleaved"
+msgstr ""
+"که نسخه‌های نوشتار به جای چند در میان شدن، جداگانه، یکی بعد از دیگری چاپ شوند"
+
+#: libgnomeprintui/gnome-print-dialog.c:199
+msgid "Print Range"
+msgstr "محدوده‌ی چاپ"
+
+#: libgnomeprintui/gnome-print-dialog.c:246
+msgid "_All"
+msgstr "_همه"
+
+#: libgnomeprintui/gnome-print-dialog.c:268
+msgid "_Selection"
+msgstr "_انتخاب"
+
+#: libgnomeprintui/gnome-print-dialog.c:345
+#: libgnomeprintui/gnome-print-job-preview.c:2206
+msgid "Job"
+msgstr "کار"
+
+#: libgnomeprintui/gnome-print-dialog.c:372
+#: libgnomeprintui/gpaui/gpa-printer-selector.c:166
+msgid "Printer"
+msgstr "چاپگر"
+
+#: libgnomeprintui/gnome-print-dialog.c:382
+msgid "Paper"
+msgstr "کاغذ"
+
+#: libgnomeprintui/gnome-print-dialog.c:396
+msgid "Gnome Print Dialog"
+msgstr "محاوره‌ی چاپ گنوم"
+
+#: libgnomeprintui/gnome-print-dialog.c:546
+msgid "_From:"
+msgstr "_از:"
+
+#: libgnomeprintui/gnome-print-dialog.c:559
+msgid "Sets the start of the range of pages to be printed"
+msgstr "آغاز محدوده‌ی صفحات چاپی را تنظیم می‌کند"
+
+#: libgnomeprintui/gnome-print-dialog.c:561
+msgid "_To:"
+msgstr "_تا:"
+
+#: libgnomeprintui/gnome-print-dialog.c:574
+msgid "Sets the end of the range of pages to be printed"
+msgstr "پایان  محدوده‌ی صفحات چاپی را تنظیم می‌کند"
+
+#: libgnomeprintui/gnome-print-job-preview.c:531
+msgid "No visible output was created."
+msgstr "هیچ خروجی قابل دیدنی ایجاد نشد."
+
+#: libgnomeprintui/gnome-print-job-preview.c:1534
+msgid "all"
+msgstr "همه"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2198
+#: libgnomeprintui/gnome-print-job-preview.c:2199
+msgid "Number of pages horizontally"
+msgstr "تعداد صفحات به صورت افقی "
+
+#: libgnomeprintui/gnome-print-job-preview.c:2202
+#: libgnomeprintui/gnome-print-job-preview.c:2203
+msgid "Number of pages vertically"
+msgstr "تعداد صفحات به صورت عمودی"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2206
+msgid "Print job"
+msgstr "کار چاپی"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2278
+msgid "Print"
+msgstr "چاپ"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2278
+msgid "Prints the current file"
+msgstr "پرونده‌ی فعلی را چاپ می‌کند"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2279
+msgid "Close"
+msgstr "بستن"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2279
+msgid "Closes print preview window"
+msgstr "پنجره‌ی پیش‌نمایش چاپ را می‌بندد"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2286
+msgid "Cut"
+msgstr "برش"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2287
+msgid "Copy"
+msgstr "نسخه‌برداری"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2288
+msgid "Paste"
+msgstr "چسباندن"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2296
+msgid "Undo"
+msgstr "برگردان"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2296
+msgid "Undo the last action"
+msgstr "برگرداندن آخرین عمل "
+
+#: libgnomeprintui/gnome-print-job-preview.c:2297
+msgid "Redo"
+msgstr "دوباره"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2297
+msgid "Redo the undone action"
+msgstr "انجام دوباره‌ی عمل برگردانده شده"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2306
+msgid "First"
+msgstr "اول"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2306
+msgid "Shows the first page"
+msgstr "صفحه‌ی اول را نمایش می‌دهد"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2307
+msgid "Previous"
+msgstr "قبلی"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2307
+msgid "Shows previous page"
+msgstr "صفحه‌ی قبل را نمایش می‌دهد"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2308
+msgid "Next"
+msgstr "بعدی"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2308
+msgid "Shows the next page"
+msgstr "صفحه‌ی بعد را نمایش می‌دهد"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2309
+msgid "Last"
+msgstr "آخر"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2309
+msgid "Shows the last page"
+msgstr "صفحه‌ی آخر را نمایش می‌دهد"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2319
+#, no-c-format
+msgid "100%"
+msgstr "۱۰۰٪"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2319
+msgid "Zooms 1:1"
+msgstr "۱:۱ زوم می‌کند"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2320
+msgid "Zoom to fit"
+msgstr "زوم به اندازه‌ی صفحه"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2320
+msgid "Zooms to fit the whole page"
+msgstr "به اندازه‌ای که تمام صفحه جا شود زوم می‌کند"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2321
+msgid "Zoom in"
+msgstr "زوم به داخل"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2321
+msgid "Zooms the page in"
+msgstr "صفحه را به داخل زوم می‌کند"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2322
+msgid "Zoom out"
+msgstr "زوم به خارج"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2322
+msgid "Zooms the page out"
+msgstr "صفحه را به خارج زوم می‌کند"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2331
+msgid "Show multiple pages"
+msgstr "نشان دادن صفحات متعدد"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2332
+msgid "Edit"
+msgstr "ویرایش"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2333
+msgid "Use theme"
+msgstr "استفاده از تم"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2333
+msgid "Use _theme colors for content"
+msgstr "استفاده از رنگ‌های _تم برای محتوا"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2356
+msgid "Page Preview"
+msgstr "پیش‌نمایش صفحه"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2357
+msgid "The preview of a page in the document to be printed"
+msgstr "پیش‌نمایش صفحه‌ای از نوشتار که باید چاپ شود"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2381
+msgid "_Page: "
+msgstr "_‌صفحه‌ی: "
+
+#. xgettext : There are a set of labels and a GtkEntry of the form _Page: <entry> of {total pages}
+#: libgnomeprintui/gnome-print-job-preview.c:2389
+msgid "of"
+msgstr "از"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2396
+msgid "Page total"
+msgstr "کل صفحات"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2397
+msgid "The total number of pages in the document"
+msgstr "تعداد کل صفحات موجود در نوشتار"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2516
+msgid "Gnome Print Preview"
+msgstr "پیش‌نمایش چاپ گنوم"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:443
+msgid "Paper and Layout"
+msgstr "کاغذ و صفحه‌بندی"
+
+#. Paper size selector
+#: libgnomeprintui/gnome-print-paper-selector.c:460
+msgid "Paper _size:"
+msgstr "اندازه‌ی _کاغذ:"
+
+#. Custom paper Width
+#: libgnomeprintui/gnome-print-paper-selector.c:471
+msgid "_Width:"
+msgstr "_عرض:"
+
+#. Custom paper Height
+#: libgnomeprintui/gnome-print-paper-selector.c:485
+msgid "_Height:"
+msgstr "_ارتفاع:"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:503
+msgid "Metric selector"
+msgstr "انتخاب‌کننده‌ی واحد اندازه‌گیری"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:504
+msgid ""
+"Specifies the metric to use when setting the width and height of the paper"
+msgstr "واحد اندازه‌گیری مورد استفاده هنگام تنظیم طول و عرض کاغذ را تعیین می‌کند"
+
+#. Feed orientation
+#: libgnomeprintui/gnome-print-paper-selector.c:507
+msgid "_Feed orientation:"
+msgstr "جهت ورود کاغذ:"
+
+#. Page orientation
+#: libgnomeprintui/gnome-print-paper-selector.c:521
+msgid "Page _orientation:"
+msgstr "جهت_ صفحه:"
+
+#. Layout
+#: libgnomeprintui/gnome-print-paper-selector.c:532
+msgid "_Layout:"
+msgstr "_صفحه‌بندی:"
+
+#. Paper source
+#: libgnomeprintui/gnome-print-paper-selector.c:543
+msgid "Paper _tray:"
+msgstr "_سینی کاغذ:"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:557
+#: libgnomeprintui/gnome-print-paper-selector.c:571
+msgid "Preview"
+msgstr "پیش‌نمایش"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:572
+msgid "Preview of the page size, orientation and layout"
+msgstr "پیش‌نمایش اندازه‌ی صفحه، جهت و صفحه‌بندی"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:578
+msgid "Margins"
+msgstr "حاشیه‌ها"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:612
+msgid "Top"
+msgstr "بالا"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:615
+msgid "Bottom"
+msgstr "پایین"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:618
+msgid "Left"
+msgstr "چپ"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:621
+msgid "Right"
+msgstr "راست"
+
+#: libgnomeprintui/gnome-printer-selector.c:162
+msgid "Co_nfigure"
+msgstr "_پیکربندی"
+
+#: libgnomeprintui/gnome-printer-selector.c:171
+msgid "Adjust the settings of the selected printer"
+msgstr "میزان کردن تنظیمات چا‍گر انتخاب‌شده"
+
+#: libgnomeprintui/gnome-printer-selector.c:195
+msgid "_Settings:"
+msgstr "_تنظیمات:"
+
+#: libgnomeprintui/gnome-printer-selector.c:204
+msgid "_Location:"
+msgstr "_مکان:"
+
+#: libgnomeprintui/gpaui/gpa-option-menu.c:179
+#: libgnomeprintui/gpaui/gpa-option-menu.c:229
+msgid "No options are defined"
+msgstr "گزینه‌ای تعریف نشده است"
+
+#: libgnomeprintui/gpaui/gpa-print-to-file.c:258
+msgid "Print to _file"
+msgstr "چاپ در _پرونده"
+
+#: libgnomeprintui/gpaui/gpa-printer-selector.c:178
+msgid "State"
+msgstr "وضعیت"
+
+#: libgnomeprintui/gpaui/gpa-printer-selector.c:185
+msgid "Jobs"
+msgstr "کارها"
+
+#: libgnomeprintui/gpaui/gpa-printer-selector.c:192
+msgid "Location"
+msgstr "مکان"
+
+#: libgnomeprintui/gpaui/gpa-settings-selector.c:180
+msgid "No printer selected"
+msgstr "چاپگری انتخاب نشده است"
+
+#: libgnomeprintui/gpaui/gpa-settings-selector.c:191
+msgid "No settings available"
+msgstr "تنظیمی موجود نیست"
+
+#: libgnomeprintui/gpaui/gpa-settings-selector.c:234
+msgid "Add new settings"
+msgstr "افزودن تنظیمات جدید"
+
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:315
+msgid "%"
+msgstr "٪"
+
+#. Percent must be first
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:316
+msgid "Pt"
+msgstr "پونت"
+
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:317
+msgid "mm"
+msgstr "میل"
+
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:318
+msgid "cm"
+msgstr "سانت"
+
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:319
+msgid "m"
+msgstr "متر"
+
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:320
+msgid "in"
+msgstr "اینچ"
+
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:184
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:532
+#, c-format
+msgid "The specified filename \"%s\" is an existing directory."
+msgstr "نام پرونده‌ی مشخص شده «%s» یک شاخه‌ی موجود است."
+
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:203
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:554
+#, c-format
+msgid "Should the file %s be overwritten?"
+msgstr "آیا پرونده‌ی %sدوباره نویسی شود؟"
+
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:248
+msgid "Please specify the location and filename of the output file:"
+msgstr "لطفاً مکان و نام پرونده‌ی خروجی را مشخص کنید:"
+
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:272
+msgid "All Files"
+msgstr "همه‌ی پرونده‌ها"
+
+#~ msgid "Type:"
+#~ msgstr "نوع:"
+
+#~ msgid "Comment:"
+#~ msgstr "توضیح:"
+
+#~ msgid "Pr_inter:"
+#~ msgstr "_چاپگر:"
+
+#, fuzzy
+#~ msgid "<b>Preview</b>"
+#~ msgstr "<b>پیش‌نمایش</b>"
+
+#~ msgid "<b>Printer</b>"
+#~ msgstr "<b>چاپگر</b>"

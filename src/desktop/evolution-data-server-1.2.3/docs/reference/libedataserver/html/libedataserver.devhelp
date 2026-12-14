@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<book xmlns="http://www.devhelp.net/book" title="Evolution API Reference: libedataserver, utility library" link="index.html" author="" name="libedataserver">
+  <chapters>
+    <sub name="Evolution API Reference: libedataserver, utility library" link="ch01.html">
+      <sub name="Time-Related Utility Functions" link="libedataserver-Time-Related-Utility-Functions.html"/>
+      <sub name="ETrie" link="libedataserver-ETrie.html"/>
+      <sub name="Utility Functions" link="libedataserver-Utility-Functions.html"/>
+      <sub name="EUrl" link="libedataserver-EUrl.html"/>
+      <sub name="EXMLHash" link="libedataserver-EXMLHash.html"/>
+      <sub name="MD5 Utility Functions" link="libedataserver-MD5-Utility-Functions.html"/>
+    </sub>
+  </chapters>
+  <functions>
+    <function name="enum ETimeParseStatus" link="libedataserver-Time-Related-Utility-Functions.html#ETimeParseStatus"/>
+    <function name="e_time_parse_date_and_time ()" link="libedataserver-Time-Related-Utility-Functions.html#e-time-parse-date-and-time"/>
+    <function name="e_time_parse_date ()" link="libedataserver-Time-Related-Utility-Functions.html#e-time-parse-date"/>
+    <function name="e_time_parse_time ()" link="libedataserver-Time-Related-Utility-Functions.html#e-time-parse-time"/>
+    <function name="e_time_format_date_and_time ()" link="libedataserver-Time-Related-Utility-Functions.html#e-time-format-date-and-time"/>
+    <function name="e_time_format_time ()" link="libedataserver-Time-Related-Utility-Functions.html#e-time-format-time"/>
+    <function name="e_mktime_utc ()" link="libedataserver-Time-Related-Utility-Functions.html#e-mktime-utc"/>
+    <function name="e_localtime_with_offset ()" link="libedataserver-Time-Related-Utility-Functions.html#e-localtime-with-offset"/>
+    <function name="ETrie" link="libedataserver-ETrie.html#ETrie"/>
+    <function name="e_trie_new ()" link="libedataserver-ETrie.html#e-trie-new"/>
+    <function name="e_trie_free ()" link="libedataserver-ETrie.html#e-trie-free"/>
+    <function name="e_trie_add ()" link="libedataserver-ETrie.html#e-trie-add"/>
+    <function name="e_trie_search ()" link="libedataserver-ETrie.html#e-trie-search"/>
+    <function name="e_util_mkdir_hier ()" link="libedataserver-Utility-Functions.html#e-util-mkdir-hier"/>
+    <function name="e_util_strstrcase ()" link="libedataserver-Utility-Functions.html#e-util-strstrcase"/>
+    <function name="e_util_unicode_get_utf8 ()" link="libedataserver-Utility-Functions.html#e-util-unicode-get-utf8"/>
+    <function name="e_util_utf8_strstrcase ()" link="libedataserver-Utility-Functions.html#e-util-utf8-strstrcase"/>
+    <function name="e_util_utf8_strstrcasedecomp ()" link="libedataserver-Utility-Functions.html#e-util-utf8-strstrcasedecomp"/>
+    <function name="e_strftime ()" link="libedataserver-Utility-Functions.html#e-strftime"/>
+    <function name="e_utf8_strftime ()" link="libedataserver-Utility-Functions.html#e-utf8-strftime"/>
+    <function name="EUri" link="libedataserver-EUrl.html#EUri"/>
+    <function name="e_url_shroud ()" link="libedataserver-EUrl.html#e-url-shroud"/>
+    <function name="e_url_equal ()" link="libedataserver-EUrl.html#e-url-equal"/>
+    <function name="e_uri_new ()" link="libedataserver-EUrl.html#e-uri-new"/>
+    <function name="e_uri_free ()" link="libedataserver-EUrl.html#e-uri-free"/>
+    <function name="e_uri_get_param ()" link="libedataserver-EUrl.html#e-uri-get-param"/>
+    <function name="e_uri_copy ()" link="libedataserver-EUrl.html#e-uri-copy"/>
+    <function name="e_uri_to_string ()" link="libedataserver-EUrl.html#e-uri-to-string"/>
+    <function name="EXmlHash" link="libedataserver-EXMLHash.html#EXmlHash"/>
+    <function name="enum EXmlHashType" link="libedataserver-EXMLHash.html#EXmlHashType"/>
+    <function name="enum EXmlHashStatus" link="libedataserver-EXMLHash.html#EXmlHashStatus"/>
+    <function name="EXmlHashFunc ()" link="libedataserver-EXMLHash.html#EXmlHashFunc"/>
+    <function name="e_xml_to_hash ()" link="libedataserver-EXMLHash.html#e-xml-to-hash"/>
+    <function name="e_xml_from_hash ()" link="libedataserver-EXMLHash.html#e-xml-from-hash"/>
+    <function name="e_xml_destroy_hash ()" link="libedataserver-EXMLHash.html#e-xml-destroy-hash"/>
+    <function name="e_xmlhash_new ()" link="libedataserver-EXMLHash.html#e-xmlhash-new"/>
+    <function name="e_xmlhash_add ()" link="libedataserver-EXMLHash.html#e-xmlhash-add"/>
+    <function name="e_xmlhash_remove ()" link="libedataserver-EXMLHash.html#e-xmlhash-remove"/>
+    <function name="e_xmlhash_compare ()" link="libedataserver-EXMLHash.html#e-xmlhash-compare"/>
+    <function name="e_xmlhash_foreach_key ()" link="libedataserver-EXMLHash.html#e-xmlhash-foreach-key"/>
+    <function name="e_xmlhash_write ()" link="libedataserver-EXMLHash.html#e-xmlhash-write"/>
+    <function name="e_xmlhash_destroy ()" link="libedataserver-EXMLHash.html#e-xmlhash-destroy"/>
+    <function name="MD5Context" link="libedataserver-MD5-Utility-Functions.html#MD5Context"/>
+    <function name="md5_get_digest ()" link="libedataserver-MD5-Utility-Functions.html#md5-get-digest"/>
+    <function name="md5_get_digest_from_file ()" link="libedataserver-MD5-Utility-Functions.html#md5-get-digest-from-file"/>
+    <function name="md5_init ()" link="libedataserver-MD5-Utility-Functions.html#md5-init"/>
+    <function name="md5_update ()" link="libedataserver-MD5-Utility-Functions.html#md5-update"/>
+    <function name="md5_final ()" link="libedataserver-MD5-Utility-Functions.html#md5-final"/>
+  </functions>
+</book>

@@ -1,0 +1,610 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="E2kGlobalCatalog">
+<refmeta>
+<refentrytitle>E2kGlobalCatalog</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>XIMIAN-CONNECTOR Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>E2kGlobalCatalog</refname><refpurpose>Connection to the local Active Directory Global Catalog replica server</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+struct      <link linkend="E2kGlobalCatalog-struct">E2kGlobalCatalog</link>;
+<link linkend="E2kGlobalCatalog">E2kGlobalCatalog</link>* <link linkend="e2k-global-catalog-new">e2k_global_catalog_new</link>    (const <link linkend="char">char</link> *server,
+                                             <link linkend="int">int</link> response_limit,
+                                             const <link linkend="char">char</link> *user,
+                                             const <link linkend="char">char</link> *domain,
+                                             const <link linkend="char">char</link> *password);
+<link linkend="LDAP:CAPS">LDAP</link>*       <link linkend="e2k-global-catalog-get-ldap">e2k_global_catalog_get_ldap</link>     (<link linkend="E2kGlobalCatalog">E2kGlobalCatalog</link> *gc,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op);
+
+enum        <link linkend="E2kGlobalCatalogStatus">E2kGlobalCatalogStatus</link>;
+enum        <link linkend="E2kGlobalCatalogLookupType">E2kGlobalCatalogLookupType</link>;
+enum        <link linkend="E2kGlobalCatalogLookupFlags">E2kGlobalCatalogLookupFlags</link>;
+            <link linkend="E2kGlobalCatalogEntry">E2kGlobalCatalogEntry</link>;
+<link linkend="E2kGlobalCatalogStatus">E2kGlobalCatalogStatus</link> <link linkend="e2k-global-catalog-lookup">e2k_global_catalog_lookup</link>
+                                            (<link linkend="E2kGlobalCatalog">E2kGlobalCatalog</link> *gc,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             <link linkend="E2kGlobalCatalogLookupType">E2kGlobalCatalogLookupType</link> type,
+                                             const <link linkend="char">char</link> *key,
+                                             <link linkend="E2kGlobalCatalogLookupFlags">E2kGlobalCatalogLookupFlags</link> flags,
+                                             <link linkend="E2kGlobalCatalogEntry">E2kGlobalCatalogEntry</link> **entry_p);
+#define     <link linkend="e2k-global-catalog-entry-free">e2k_global_catalog_entry_free</link>   (gc, entry)
+<link linkend="void">void</link>        (<link linkend="E2kGlobalCatalogCallback">*E2kGlobalCatalogCallback</link>)     (<link linkend="E2kGlobalCatalog">E2kGlobalCatalog</link> *gc,
+                                             <link linkend="E2kGlobalCatalogStatus">E2kGlobalCatalogStatus</link> status,
+                                             <link linkend="E2kGlobalCatalogEntry">E2kGlobalCatalogEntry</link> *entry,
+                                             <link linkend="gpointer">gpointer</link> user_data);
+<link linkend="void">void</link>        <link linkend="e2k-global-catalog-async-lookup">e2k_global_catalog_async_lookup</link> (<link linkend="E2kGlobalCatalog">E2kGlobalCatalog</link> *gc,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             <link linkend="E2kGlobalCatalogLookupType">E2kGlobalCatalogLookupType</link> type,
+                                             const <link linkend="char">char</link> *key,
+                                             <link linkend="E2kGlobalCatalogLookupFlags">E2kGlobalCatalogLookupFlags</link> flags,
+                                             <link linkend="E2kGlobalCatalogCallback">E2kGlobalCatalogCallback</link> callback,
+                                             <link linkend="gpointer">gpointer</link> user_data);
+
+<link linkend="E2kGlobalCatalogStatus">E2kGlobalCatalogStatus</link> <link linkend="e2k-global-catalog-add-delegate">e2k_global_catalog_add_delegate</link>
+                                            (<link linkend="E2kGlobalCatalog">E2kGlobalCatalog</link> *gc,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *self_dn,
+                                             const <link linkend="char">char</link> *delegate_dn);
+<link linkend="E2kGlobalCatalogStatus">E2kGlobalCatalogStatus</link> <link linkend="e2k-global-catalog-remove-delegate">e2k_global_catalog_remove_delegate</link>
+                                            (<link linkend="E2kGlobalCatalog">E2kGlobalCatalog</link> *gc,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *self_dn,
+                                             const <link linkend="char">char</link> *delegate_dn);
+
+</synopsis>
+</refsynopsisdiv>
+
+<refsect1>
+<title>Object Hierarchy</title>
+<synopsis>
+
+  <link linkend="GObject">GObject</link>
+   +----E2kGlobalCatalog
+</synopsis>
+
+</refsect1>
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+<link linkend="E2kGlobalCatalog"><type>E2kGlobalCatalog</type></link> represents a connection to the local Active
+Directory Global Catalog replica. The Global Catalog is replicated at
+each site in a Windows domain, and contains a subset of Active
+Directory information for every object in the entire Active Directory
+tree. (As opposed to the regular Active Directory servers, which
+contain complete information about only the local portion of the
+tree.)
+</para>
+
+<para>
+Connector uses the global catalog for two major purposes:
+</para>
+
+<itemizedlist>
+<listitem><para>To populate the Global Address List</para></listitem>
+<listitem><para>To look up information about other users, such as what
+Exchange server their mail is on, or what their SID is.</para></listitem>
+</itemizedlist>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="E2kGlobalCatalog-struct"/>struct E2kGlobalCatalog</title>
+<indexterm><primary>E2kGlobalCatalog</primary></indexterm><programlisting>struct E2kGlobalCatalog;</programlisting>
+<para>
+<link linkend="E2kGlobalCatalog"><type>E2kGlobalCatalog</type></link> manages connections to the Global Catalog server.
+</para></refsect2>
+<refsect2>
+<title><anchor id="e2k-global-catalog-new"/>e2k_global_catalog_new ()</title>
+<indexterm><primary>e2k_global_catalog_new</primary></indexterm><programlisting><link linkend="E2kGlobalCatalog">E2kGlobalCatalog</link>* e2k_global_catalog_new    (const <link linkend="char">char</link> *server,
+                                             <link linkend="int">int</link> response_limit,
+                                             const <link linkend="char">char</link> *user,
+                                             const <link linkend="char">char</link> *domain,
+                                             const <link linkend="char">char</link> *password);</programlisting>
+<para>
+Create an object for communicating with the Windows Global Catalog
+via LDAP.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>server</parameter>&nbsp;:</term>
+<listitem><simpara> the GC server name
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>response_limit</parameter>&nbsp;:</term>
+<listitem><simpara> the maximum number of responses to return from a search
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user</parameter>&nbsp;:</term>
+<listitem><simpara> username to authenticate with
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>domain</parameter>&nbsp;:</term>
+<listitem><simpara> NT domain of <parameter>user</parameter>, or <literal>NULL</literal> to autodetect.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>password</parameter>&nbsp;:</term>
+<listitem><simpara> password to authenticate with
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new E2kGlobalCatalog. (This call will always succeed.
+If the passed-in data is bad, it will fail on a later call.)
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-global-catalog-get-ldap"/>e2k_global_catalog_get_ldap ()</title>
+<indexterm><primary>e2k_global_catalog_get_ldap</primary></indexterm><programlisting><link linkend="LDAP:CAPS">LDAP</link>*       e2k_global_catalog_get_ldap     (<link linkend="E2kGlobalCatalog">E2kGlobalCatalog</link> *gc,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op);</programlisting>
+<para>
+Returns a new LDAP handle. The caller must <link linkend="ldap-unbind"><function>ldap_unbind()</function></link> it when it
+is done.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>gc</parameter>&nbsp;:</term>
+<listitem><simpara> the global catalog
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to an initialized <link linkend="E2kOperation"><type>E2kOperation</type></link> to use for cancellation
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> an LDAP handle, or <literal>NULL</literal> if it can't connect
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2kGlobalCatalogStatus"/>enum E2kGlobalCatalogStatus</title>
+<indexterm><primary>E2kGlobalCatalogStatus</primary></indexterm><programlisting>typedef enum {
+	E2K_GLOBAL_CATALOG_OK,
+	E2K_GLOBAL_CATALOG_NO_SUCH_USER,
+	E2K_GLOBAL_CATALOG_NO_DATA,
+	E2K_GLOBAL_CATALOG_BAD_DATA,
+	E2K_GLOBAL_CATALOG_EXISTS,
+	E2K_GLOBAL_CATALOG_AUTH_FAILED,
+	E2K_GLOBAL_CATALOG_CANCELLED,
+	E2K_GLOBAL_CATALOG_ERROR
+} E2kGlobalCatalogStatus;
+</programlisting>
+<para>
+The return status from an <link linkend="E2kGlobalCatalog"><type>E2kGlobalCatalog</type></link> function.
+</para><variablelist role="enum">
+<varlistentry>
+<term><literal>E2K_GLOBAL_CATALOG_OK</literal></term>
+<listitem><simpara>Success
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_GLOBAL_CATALOG_NO_SUCH_USER</literal></term>
+<listitem><simpara>User does not exist in Global Catalog
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_GLOBAL_CATALOG_NO_DATA</literal></term>
+<listitem><simpara>User exists, but the requested data does
+not. (Eg, if you ask for the email address of a non-mail-enabled user.)
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_GLOBAL_CATALOG_BAD_DATA</literal></term>
+<listitem><simpara>Data provided by caller was invalid
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_GLOBAL_CATALOG_EXISTS</literal></term>
+<listitem><simpara>Entry already exists (eg, when adding a delegate)
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_GLOBAL_CATALOG_AUTH_FAILED</literal></term>
+<listitem><simpara>Could not authenticate to Global Catalog
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_GLOBAL_CATALOG_CANCELLED</literal></term>
+<listitem><simpara>User cancelled request
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_GLOBAL_CATALOG_ERROR</literal></term>
+<listitem><simpara>Other error
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2kGlobalCatalogLookupType"/>enum E2kGlobalCatalogLookupType</title>
+<indexterm><primary>E2kGlobalCatalogLookupType</primary></indexterm><programlisting>typedef enum {
+	E2K_GLOBAL_CATALOG_LOOKUP_BY_EMAIL,
+	E2K_GLOBAL_CATALOG_LOOKUP_BY_DN,
+	E2K_GLOBAL_CATALOG_LOOKUP_BY_LEGACY_EXCHANGE_DN
+} E2kGlobalCatalogLookupType;
+</programlisting>
+<para>
+This indicates what field to compare the search key against when doing
+a lookup:
+</para><variablelist role="enum">
+<varlistentry>
+<term><literal>E2K_GLOBAL_CATALOG_LOOKUP_BY_EMAIL</literal></term>
+<listitem><simpara>Compare against the SMTP email address
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_GLOBAL_CATALOG_LOOKUP_BY_DN</literal></term>
+<listitem><simpara>Compare against the Active Directory
+Distinguished Name. (This is the fastest search key.)
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_GLOBAL_CATALOG_LOOKUP_BY_LEGACY_EXCHANGE_DN</literal></term>
+<listitem><simpara>Compare against the
+Exchange 5.5-style DN
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2kGlobalCatalogLookupFlags"/>enum E2kGlobalCatalogLookupFlags</title>
+<indexterm><primary>E2kGlobalCatalogLookupFlags</primary></indexterm><programlisting>typedef enum {
+	E2K_GLOBAL_CATALOG_LOOKUP_SID                = (1 &lt;&lt; 0),
+	E2K_GLOBAL_CATALOG_LOOKUP_EMAIL              = (1 &lt;&lt; 1),
+	E2K_GLOBAL_CATALOG_LOOKUP_MAILBOX            = (1 &lt;&lt; 2),
+	E2K_GLOBAL_CATALOG_LOOKUP_LEGACY_EXCHANGE_DN = (1 &lt;&lt; 3),
+	E2K_GLOBAL_CATALOG_LOOKUP_DELEGATES          = (1 &lt;&lt; 4),
+	E2K_GLOBAL_CATALOG_LOOKUP_DELEGATORS         = (1 &lt;&lt; 5),
+	E2K_GLOBAL_CATALOG_LOOKUP_QUOTA		     = (1 &lt;&lt; 6),
+	E2K_GLOBAL_CATALOG_LOOKUP_ACCOUNT_CONTROL    = (1 &lt;&lt; 7)
+} E2kGlobalCatalogLookupFlags;
+</programlisting>
+<para>
+This bitfield is used to indicate what data should be returned from a
+lookup:
+</para><variablelist role="enum">
+<varlistentry>
+<term><literal>E2K_GLOBAL_CATALOG_LOOKUP_SID</literal></term>
+<listitem><simpara>Look up the user&rsquo;s SID
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_GLOBAL_CATALOG_LOOKUP_EMAIL</literal></term>
+<listitem><simpara>Look up the user&rsquo;s email address
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_GLOBAL_CATALOG_LOOKUP_MAILBOX</literal></term>
+<listitem><simpara>Look up the location of the user&rsquo;s
+Exchange mailbox
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_GLOBAL_CATALOG_LOOKUP_LEGACY_EXCHANGE_DN</literal></term>
+<listitem><simpara>Look up the user&rsquo;s
+Exchange 5.5-style DN
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_GLOBAL_CATALOG_LOOKUP_DELEGATES</literal></term>
+<listitem><simpara>Look up the list of the user&rsquo;s
+Exchange delegates
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_GLOBAL_CATALOG_LOOKUP_DELEGATORS</literal></term>
+<listitem><simpara>Look up the list of users who
+have made the indicated user their delegate
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_GLOBAL_CATALOG_LOOKUP_QUOTA</literal></term>
+<listitem><simpara>Look up the user's Exchange quote information
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_GLOBAL_CATALOG_LOOKUP_ACCOUNT_CONTROL</literal></term>
+<listitem><simpara>
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2kGlobalCatalogEntry"/>E2kGlobalCatalogEntry</title>
+<indexterm><primary>E2kGlobalCatalogEntry</primary></indexterm><programlisting>typedef struct {
+	char *dn, *display_name;
+	E2kSid *sid;
+	char *email, *exchange_server, *mailbox, *legacy_exchange_dn;
+	GPtrArray *delegates, *delegators;
+	int quota_warn, quota_nosend, quota_norecv; 
+	int user_account_control;
+
+	E2kGlobalCatalogLookupFlags mask;
+} E2kGlobalCatalogEntry;
+</programlisting>
+<para>
+This represents the returned data from <link linkend="e2k-global-catalog-lookup"><function>e2k_global_catalog_lookup()</function></link> or
+<link linkend="e2k-global-catalog-async-lookup"><function>e2k_global_catalog_async_lookup()</function></link>.
+</para>
+
+<para>
+The <structfield>dn</structfield>,
+<structfield>display_name</structfield>,
+<structfield>email</structfield>, and
+<structfield>legacy_exchange_dn</structfield> fields will be filled
+regardless of what fields are queried for. Other fields will only be
+filled in based on the <parameter>flags</parameter> passed to the lookup function.
+</para><variablelist role="struct">
+<varlistentry>
+<term><link linkend="char">char</link>&nbsp;*<structfield>dn</structfield>;</term>
+<listitem><simpara>
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="char">char</link>&nbsp;*<structfield>display_name</structfield>;</term>
+<listitem><simpara>
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="E2kSid">E2kSid</link>&nbsp;*<structfield>sid</structfield>;</term>
+<listitem><simpara>The SID (Windows Security Identifier) of the user.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="char">char</link>&nbsp;*<structfield>email</structfield>;</term>
+<listitem><simpara>
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="char">char</link>&nbsp;*<structfield>exchange_server</structfield>;</term>
+<listitem><simpara>
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="char">char</link>&nbsp;*<structfield>mailbox</structfield>;</term>
+<listitem><simpara>
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="char">char</link>&nbsp;*<structfield>legacy_exchange_dn</structfield>;</term>
+<listitem><simpara>
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="GPtrArray">GPtrArray</link>&nbsp;*<structfield>delegates</structfield>;</term>
+<listitem><simpara>
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="GPtrArray">GPtrArray</link>&nbsp;*<structfield>delegators</structfield>;</term>
+<listitem><simpara>
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="int">int</link>&nbsp;<structfield>quota_warn</structfield>;</term>
+<listitem><simpara>the mailbox size (in kilobytes) at which the user should
+be warned about quota usage
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="int">int</link>&nbsp;<structfield>quota_nosend</structfield>;</term>
+<listitem><simpara>the mailbox size (in kilobytes) at which the user will
+no longer be allowed to send mail
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="int">int</link>&nbsp;<structfield>quota_norecv</structfield>;</term>
+<listitem><simpara>the mailbox size (in kilobytes) at which the user will
+no longer be able to receive mail.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="int">int</link>&nbsp;<structfield>user_account_control</structfield>;</term>
+<listitem><simpara>
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="E2kGlobalCatalogLookupFlags">E2kGlobalCatalogLookupFlags</link>&nbsp;<structfield>mask</structfield>;</term>
+<listitem><simpara>indicates which other fields contain valid data
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-global-catalog-lookup"/>e2k_global_catalog_lookup ()</title>
+<indexterm><primary>e2k_global_catalog_lookup</primary></indexterm><programlisting><link linkend="E2kGlobalCatalogStatus">E2kGlobalCatalogStatus</link> e2k_global_catalog_lookup
+                                            (<link linkend="E2kGlobalCatalog">E2kGlobalCatalog</link> *gc,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             <link linkend="E2kGlobalCatalogLookupType">E2kGlobalCatalogLookupType</link> type,
+                                             const <link linkend="char">char</link> *key,
+                                             <link linkend="E2kGlobalCatalogLookupFlags">E2kGlobalCatalogLookupFlags</link> flags,
+                                             <link linkend="E2kGlobalCatalogEntry">E2kGlobalCatalogEntry</link> **entry_p);</programlisting>
+<para>
+Look up the indicated user in the global catalog and
+return their information in *<parameter>entry_p</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>gc</parameter>&nbsp;:</term>
+<listitem><simpara> the global catalog
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to an <link linkend="E2kOperation"><type>E2kOperation</type></link> to use for cancellation
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>type</parameter>&nbsp;:</term>
+<listitem><simpara> the type of information in <parameter>key</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>key</parameter>&nbsp;:</term>
+<listitem><simpara> email address or DN to look up
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>flags</parameter>&nbsp;:</term>
+<listitem><simpara> the information to look up
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>entry_p</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to a variable to return the entry in.
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the status of the lookup
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-global-catalog-entry-free"/>e2k_global_catalog_entry_free()</title>
+<indexterm><primary>e2k_global_catalog_entry_free</primary></indexterm><programlisting>#define e2k_global_catalog_entry_free(gc, entry)
+</programlisting>
+<para>
+Frees <parameter>entry</parameter>. (This is currently actually a no-op, because <parameter>gc</parameter> caches
+the data forever.)
+</para><variablelist role="params">
+<varlistentry><term><parameter>gc</parameter>&nbsp;:</term>
+<listitem><simpara>the global catalog
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>entry</parameter>&nbsp;:</term>
+<listitem><simpara>an entry
+
+
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2kGlobalCatalogCallback"/>E2kGlobalCatalogCallback ()</title>
+<indexterm><primary>E2kGlobalCatalogCallback</primary></indexterm><programlisting><link linkend="void">void</link>        (*E2kGlobalCatalogCallback)     (<link linkend="E2kGlobalCatalog">E2kGlobalCatalog</link> *gc,
+                                             <link linkend="E2kGlobalCatalogStatus">E2kGlobalCatalogStatus</link> status,
+                                             <link linkend="E2kGlobalCatalogEntry">E2kGlobalCatalogEntry</link> *entry,
+                                             <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+The prototype of the callback function passed in to
+<link linkend="e2k-global-catalog-async-lookup"><function>e2k_global_catalog_async_lookup()</function></link>.
+</para><variablelist role="params">
+<varlistentry><term><parameter>gc</parameter>&nbsp;:</term>
+<listitem><simpara>the global catalog
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>status</parameter>&nbsp;:</term>
+<listitem><simpara>the result of the lookup
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>entry</parameter>&nbsp;:</term>
+<listitem><simpara>on success, the requested data
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara>the <parameter>user_data</parameter> passed to <link linkend="e2k-global-catalog-async-lookup"><function>e2k_global_catalog_async_lookup()</function></link>
+
+
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-global-catalog-async-lookup"/>e2k_global_catalog_async_lookup ()</title>
+<indexterm><primary>e2k_global_catalog_async_lookup</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_global_catalog_async_lookup (<link linkend="E2kGlobalCatalog">E2kGlobalCatalog</link> *gc,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             <link linkend="E2kGlobalCatalogLookupType">E2kGlobalCatalogLookupType</link> type,
+                                             const <link linkend="char">char</link> *key,
+                                             <link linkend="E2kGlobalCatalogLookupFlags">E2kGlobalCatalogLookupFlags</link> flags,
+                                             <link linkend="E2kGlobalCatalogCallback">E2kGlobalCatalogCallback</link> callback,
+                                             <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+Asynchronously look up the indicated user in the global catalog and
+return the requested information to the callback.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>gc</parameter>&nbsp;:</term>
+<listitem><simpara> the global catalog
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to an <link linkend="E2kOperation"><type>E2kOperation</type></link> to use for cancellation
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>type</parameter>&nbsp;:</term>
+<listitem><simpara> the type of information in <parameter>key</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>key</parameter>&nbsp;:</term>
+<listitem><simpara> email address or DN to look up
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>flags</parameter>&nbsp;:</term>
+<listitem><simpara> the information to look up
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>callback</parameter>&nbsp;:</term>
+<listitem><simpara> the callback to invoke after finding the user
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara> data to pass to callback
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-global-catalog-add-delegate"/>e2k_global_catalog_add_delegate ()</title>
+<indexterm><primary>e2k_global_catalog_add_delegate</primary></indexterm><programlisting><link linkend="E2kGlobalCatalogStatus">E2kGlobalCatalogStatus</link> e2k_global_catalog_add_delegate
+                                            (<link linkend="E2kGlobalCatalog">E2kGlobalCatalog</link> *gc,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *self_dn,
+                                             const <link linkend="char">char</link> *delegate_dn);</programlisting>
+<para>
+Attempts to make <parameter>delegate_dn</parameter> a delegate of <parameter>self_dn</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>gc</parameter>&nbsp;:</term>
+<listitem><simpara> the global catalog
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to an <link linkend="E2kOperation"><type>E2kOperation</type></link> to use for cancellation
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>self_dn</parameter>&nbsp;:</term>
+<listitem><simpara> Active Directory DN of the user to add a delegate to
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>delegate_dn</parameter>&nbsp;:</term>
+<listitem><simpara> Active Directory DN of the new delegate
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> <literal>E2K_GLOBAL_CATALOG_OK</literal> on success,
+<literal>E2K_GLOBAL_CATALOG_NO_SUCH_USER</literal> if <parameter>self_dn</parameter> is invalid,
+<literal>E2K_GLOBAL_CATALOG_BAD_DATA</literal> if <parameter>delegate_dn</parameter> is invalid,
+<literal>E2K_GLOBAL_CATALOG_EXISTS</literal> if <parameter>delegate_dn</parameter> is already a delegate,
+<literal>E2K_GLOBAL_CATALOG_ERROR</literal> on other errors.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-global-catalog-remove-delegate"/>e2k_global_catalog_remove_delegate ()</title>
+<indexterm><primary>e2k_global_catalog_remove_delegate</primary></indexterm><programlisting><link linkend="E2kGlobalCatalogStatus">E2kGlobalCatalogStatus</link> e2k_global_catalog_remove_delegate
+                                            (<link linkend="E2kGlobalCatalog">E2kGlobalCatalog</link> *gc,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *self_dn,
+                                             const <link linkend="char">char</link> *delegate_dn);</programlisting>
+<para>
+Attempts to remove <parameter>delegate_dn</parameter> as a delegate of <parameter>self_dn</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>gc</parameter>&nbsp;:</term>
+<listitem><simpara> the global catalog
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to an <link linkend="E2kOperation"><type>E2kOperation</type></link> to use for cancellation
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>self_dn</parameter>&nbsp;:</term>
+<listitem><simpara> Active Directory DN of the user to remove a delegate from
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>delegate_dn</parameter>&nbsp;:</term>
+<listitem><simpara> Active Directory DN of the delegate to remove
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> <literal>E2K_GLOBAL_CATALOG_OK</literal> on success,
+<literal>E2K_GLOBAL_CATALOG_NO_SUCH_USER</literal> if <parameter>self_dn</parameter> is invalid,
+<literal>E2K_GLOBAL_CATALOG_NO_DATA</literal> if <parameter>delegate_dn</parameter> is not a delegate of <parameter>self_dn</parameter>,
+<literal>E2K_GLOBAL_CATALOG_ERROR</literal> on other errors.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+
+
+<refsect1>
+<title>See Also</title>
+<para>
+<link linkend="E2kAutoconfig"><type>E2kAutoconfig</type></link>,
+<link linkend="E2kSid"><type>E2kSid</type></link>
+</para>
+</refsect1>
+
+</refentry>

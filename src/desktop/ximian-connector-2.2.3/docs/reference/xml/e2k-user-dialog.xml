@@ -1,0 +1,119 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="E2kUserDialog">
+<refmeta>
+<refentrytitle>E2kUserDialog</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>XIMIAN-CONNECTOR Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>E2kUserDialog</refname><refpurpose>User-selection dialog</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+            <link linkend="E2kUserDialog-struct">E2kUserDialog</link>;
+<link linkend="GtkWidget">GtkWidget</link>*  <link linkend="e2k-user-dialog-new">e2k_user_dialog_new</link>             (<link linkend="GtkWidget">GtkWidget</link> *parent_window,
+                                             const <link linkend="char">char</link> *label_text,
+                                             const <link linkend="char">char</link> *section_name);
+<link linkend="char">char</link>*       <link linkend="e2k-user-dialog-get-user">e2k_user_dialog_get_user</link>        (<link linkend="E2kUserDialog">E2kUserDialog</link> *dialog);
+
+</synopsis>
+</refsynopsisdiv>
+
+<refsect1>
+<title>Object Hierarchy</title>
+<synopsis>
+
+  <link linkend="GObject">GObject</link>
+   +----<link linkend="GtkObject">GtkObject</link>
+         +----<link linkend="GtkWidget">GtkWidget</link>
+               +----<link linkend="GtkContainer">GtkContainer</link>
+                     +----<link linkend="GtkBin">GtkBin</link>
+                           +----<link linkend="GtkWindow">GtkWindow</link>
+                                 +----<link linkend="GtkDialog">GtkDialog</link>
+                                       +----E2kUserDialog
+</synopsis>
+
+</refsect1>
+
+
+
+<refsect1>
+<title>Implemented Interfaces</title>
+<para>
+E2kUserDialog implements
+ <link linkend="AtkImplementorIface">AtkImplementorIface</link>.</para>
+
+</refsect1>
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+<link linkend="E2kUserDialog"><type>E2kUserDialog</type></link> is a dialog for selecting a single user via the
+addressbook's "selectnames" interface.
+</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="E2kUserDialog-struct"/>E2kUserDialog</title>
+<indexterm><primary>E2kUserDialog</primary></indexterm><programlisting>typedef struct _E2kUserDialog E2kUserDialog;</programlisting>
+<para>
+The dialog widget.
+</para></refsect2>
+<refsect2>
+<title><anchor id="e2k-user-dialog-new"/>e2k_user_dialog_new ()</title>
+<indexterm><primary>e2k_user_dialog_new</primary></indexterm><programlisting><link linkend="GtkWidget">GtkWidget</link>*  e2k_user_dialog_new             (<link linkend="GtkWidget">GtkWidget</link> *parent_window,
+                                             const <link linkend="char">char</link> *label_text,
+                                             const <link linkend="char">char</link> *section_name);</programlisting>
+<para>
+Creates a new user selection dialog.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>parent_window</parameter>&nbsp;:</term>
+<listitem><simpara> The window invoking the dialog.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>label_text</parameter>&nbsp;:</term>
+<listitem><simpara> Text to label the entry in the initial dialog with
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>section_name</parameter>&nbsp;:</term>
+<listitem><simpara> The section name for the select-names dialog
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> A newly-created user selection dialog, or <literal>NULL</literal> if
+the dialog could not be created.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-user-dialog-get-user"/>e2k_user_dialog_get_user ()</title>
+<indexterm><primary>e2k_user_dialog_get_user</primary></indexterm><programlisting><link linkend="char">char</link>*       e2k_user_dialog_get_user        (<link linkend="E2kUserDialog">E2kUserDialog</link> *dialog);</programlisting>
+<para>
+Gets the email address of the selected user from the dialog.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>dialog</parameter>&nbsp;:</term>
+<listitem><simpara> the dialog
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the email address, which must be freed with <link linkend="g-free"><function>g_free()</function></link>.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+
+
+
+</refentry>

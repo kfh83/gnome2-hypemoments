@@ -1,0 +1,154 @@
+gnome-nettool 1.2.0, 2005-03-03
+-------------------------------
+
+ - #152296: It crashes when copy from Devices (William)
+ - #165905: Missing NULL in one glib call (Meissner)
+ - Updated translations:
+        - bg (Alexander)
+	- ca (Jordi)
+        - fa (Roozbeh)
+	- it (Alessio)
+	- ja (Takeshi)
+	- ko (Changwoo)
+	- ro (Dan)
+	- th (Theppitak)
+	- uk (Maxim)
+        - zh_TW (Abel)
+
+gnome-nettool 1.1.0, 2005-01-24
+-------------------------------
+
+ - Use GTK 2.5's about dialog and HIG message dialog (William)
+ - Updated translations:
+        - ca (Jordi)
+	- el (Kostas)
+	- nb (Kjartan)
+	- ne (Pawan)
+	- no (Kjartan)
+	- sk (Marcel)
+        - th (Theppitak)
+
+gnome-nettool 1.0.0, 2004-12-22
+-------------------------------
+
+ - Fix usage of automake-1.7 (Germán)
+ - Cleaned IFCONFIG dependencies (Germán)
+ - Fixed resolving of IPv4/IPv6 hosts (Germán)
+ - #143933: gnome-nettool message needs translator comment (Germán)
+ - #151913: "Transmision" typo in gnome-nettool (Germán)
+ - Fixed disabling/enabling of widgets for the ping tool (Mario)
+ - #151915: Don't include surrounding markup in gnome-nettool message (Rodrigo)
+ - #153184: nettool should appear in the System Tools menu, not Internet (Rodrigo)
+ - Resized icon to 16x16 (Germán)
+ - #154070: use of combobox breaks command line handling (William)
+ - #157167: Add startup-notification (William)
+ - #157498: Traceroute multi-tasking (William)
+ - Updated translations:
+        - ar (Arafat)
+	- az (Metin)
+	- bg (Alexander)
+	- ca (Jordi)
+	- cs (Miroslav)
+	- da (Martin)
+	- de (Hendrik)
+	- el (Kostas, Nikos)
+	- en_CA (Adam)
+	- en_GB (David)
+	- es (Francisco)
+	- fi (Tommi)
+	- fr (Christophe)
+	- hu (Laszlo)
+	- id (Mohammad)
+	- it (Alessio)
+	- lt (Zygimantas)
+	- mn (Sanlig)
+	- nl (Vincent)
+	- pl (Artur)
+	- pt (Duarte)
+	- pt_BR (Raphael)
+	- ro (Mugurel)
+	- sk (Stanislav)
+	- sq (Laurent)
+	- sv (Christian)
+	- tr (Baris)
+	- zh_CN (Funda)
+	- zh_TW (Abel)
+
+gnome-nettool 0.99.3, 2004-08-30
+--------------------------------
+
+ - #144364: Crash on exit (William)
+ - Fixed English sentences (Rodrigo)
+ - Updated translations:
+        - bn (Runa)
+        - bs (Akagic)
+	- da (Martin)
+	- el (Nikos)
+        - eu (Iñaki)
+        - fi (Tommi)
+	- ja (Takeshi)
+	- ko (Changwoo)
+	- ms (Hasbullah)
+        - nb (Kjartan)
+	- no (Kjartan)
+        - ta (Jayaradha)
+
+gnome-nettool 0.99.2, 2004-08-20
+--------------------------------
+
+ - #144278: Fixed crash on startup (Jürg)
+ - #144300: Check ifa_addr before using it (Fernando)
+ - Added status bar messages and tooltips (Carlos)
+ - GUI tweaks (William, Carlos)
+ - Fixed installation of pixmaps (Rodrigo)
+ - Updated translations:
+        - az (Metin)
+	- bn (Sayamindu)
+	- ca (Jordi)
+        - cs (Miroslav)
+	- de (Hendrik)
+	- en_CA (Adam)
+	- en_GB (Gareth, David)
+	- es (Francisco)
+	- gu (Ankit)
+	- hu (Andras, Laszlo)
+        - ja (Takeshi)
+	- nl (Vincent)
+	- no (Kjartan)
+	- pa (Amanpreet)
+	- pl (Artur)
+	- pt (Duarte)
+        - pt_BR (Gustavo, Estevao, Raphael)
+	- sq (Laurent)
+	- sr (Danilo)
+	- zh_CN (Funda)
+
+gnome-nettool 0.99.1, 2004-06-07
+--------------------------------
+
+ - Renamed to gnome-nettool.
+ - Added IPv6 support (Carlos)
+ - Use GDK_WATCH cursors when tools are running (Carlos)
+ - Fixed #136241 (Billy)
+ - Add Bugzilla info to desktop file (Fernando)
+ - Use icon them for the window icon (Fernando)
+ - Removed usage of deprecated auto* macros (William)
+ - Mark desktop file strings for translation (Sebastian)
+ - HIG-ification (William)
+ - Added support for configuring network interfaces via GST's
+   network-admin tool (Garnacho)
+ - Updated translations:
+	- az (Metin)
+        - cs (Miroslav)
+        - en_CA (Adam)
+        - en_GB (Gareth)
+	- nl (Vincent)
+	- pl (Artur)
+	- pt_BR (Raphael)
+        - sv (Christian)
+	- zh_CN (Funda)
+
+gnome-netinfo 0.99.0, 2004-03-14
+--------------------------------
+
+  First release separated from GNOME Network.

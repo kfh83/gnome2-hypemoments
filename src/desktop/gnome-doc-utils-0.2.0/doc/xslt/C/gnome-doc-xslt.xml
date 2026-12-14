@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?><!-- -*- indent-tabs-mode: nil -*- -->
+<!DOCTYPE article PUBLIC "-//OASIS//DTD DocBook XML V4.3//EN"
+"http://www.oasis-open.org/docbook/xml/4.3/docbookx.dtd" [
+]>
+
+<article id="index" lang="en">
+  <articleinfo>
+    <title>GNOME Documentation XSLT Manual</title>
+    <copyright>
+      <year>2004</year>
+      <holder>Shaun McCance</holder>
+    </copyright>
+    <publisher>
+      <publishername>GNOME Documentation Project</publishername>
+    </publisher>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+    <authorgroup>
+      <author role="maintainer">
+        <firstname>Shaun</firstname>
+        <surname>McCance</surname>
+	<affiliation>
+          <orgname>GNOME Documentation Project</orgname>
+	</affiliation>
+	<email>shaunm@gnome.org</email>
+      </author>
+    </authorgroup>
+    <revhistory>
+      <revision>
+        <revnumber>0.1</revnumber>
+        <date>2004-03-31</date>
+      </revision>
+    </revhistory>
+  </articleinfo>
+
+  <section id="intro">
+    <title>Introduction</title>
+
+    <para>Foo</para>
+  </section>
+
+  <include href="db2html.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+  <include href="db-chunk.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+  <include href="db-common.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+  <include href="db-label.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+  <include href="db-title.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+  <include href="db-xref.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+  <include href="db2omf.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+  <include href="gettext.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+  <include href="db-format.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+  <include href="translating.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+
+</article>

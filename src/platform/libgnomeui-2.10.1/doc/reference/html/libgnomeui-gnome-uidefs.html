@@ -1,0 +1,265 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>gnome-uidefs</title><meta name="generator" content="DocBook XSL Stylesheets V1.68.1"><link rel="start" href="index.html" title="GNOME UI Library Reference Manual"><link rel="up" href="miscellaneous.html" title="Miscellaneous utility functions and macros"><link rel="prev" href="libgnomeui-gnome-types.html" title="gnome-types"><link rel="next" href="libgnomeui-gnome-vfs-util.html" title="gnome-vfs-util"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="ch01.html" title="GNOME UI Library (libgnomeui)"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="libgnomeui-gnome-types.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="miscellaneous.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">GNOME UI Library Reference Manual</th><td><a accesskey="n" href="libgnomeui-gnome-vfs-util.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="libgnomeui-gnome-uidefs"></a><div class="titlepage"></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">gnome-uidefs</span></h2><p>gnome-uidefs &#8212; Standard defines used throughout libgnomeui.</p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+#include &lt;libgnomeui/libgnomeui.h&gt;
+
+
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-PAD:CAPS">GNOME_PAD</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-PAD-SMALL:CAPS">GNOME_PAD_SMALL</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-PAD-BIG:CAPS">GNOME_PAD_BIG</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-YES:CAPS">GNOME_YES</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-NO:CAPS">GNOME_NO</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-OK:CAPS">GNOME_OK</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-CANCEL:CAPS">GNOME_CANCEL</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-QUIT:CAPS">GNOME_KEY_NAME_QUIT</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-MOD-QUIT:CAPS">GNOME_KEY_MOD_QUIT</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-EXIT:CAPS">GNOME_KEY_NAME_EXIT</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-MOD-EXIT:CAPS">GNOME_KEY_MOD_EXIT</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-CLOSE:CAPS">GNOME_KEY_NAME_CLOSE</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-MOD-CLOSE:CAPS">GNOME_KEY_MOD_CLOSE</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-CUT:CAPS">GNOME_KEY_NAME_CUT</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-MOD-CUT:CAPS">GNOME_KEY_MOD_CUT</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-COPY:CAPS">GNOME_KEY_NAME_COPY</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-MOD-COPY:CAPS">GNOME_KEY_MOD_COPY</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-PASTE:CAPS">GNOME_KEY_NAME_PASTE</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-MOD-PASTE:CAPS">GNOME_KEY_MOD_PASTE</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-SELECT-ALL:CAPS">GNOME_KEY_NAME_SELECT_ALL</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-MOD-SELECT-ALL:CAPS">GNOME_KEY_MOD_SELECT_ALL</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-CLEAR:CAPS">GNOME_KEY_NAME_CLEAR</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-MOD-CLEAR:CAPS">GNOME_KEY_MOD_CLEAR</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-UNDO:CAPS">GNOME_KEY_NAME_UNDO</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-MOD-UNDO:CAPS">GNOME_KEY_MOD_UNDO</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-REDO:CAPS">GNOME_KEY_NAME_REDO</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-MOD-REDO:CAPS">GNOME_KEY_MOD_REDO</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-SAVE:CAPS">GNOME_KEY_NAME_SAVE</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-MOD-SAVE:CAPS">GNOME_KEY_MOD_SAVE</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-OPEN:CAPS">GNOME_KEY_NAME_OPEN</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-MOD-OPEN:CAPS">GNOME_KEY_MOD_OPEN</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-SAVE-AS:CAPS">GNOME_KEY_NAME_SAVE_AS</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-MOD-SAVE-AS:CAPS">GNOME_KEY_MOD_SAVE_AS</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-NEW:CAPS">GNOME_KEY_NAME_NEW</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-MOD-NEW:CAPS">GNOME_KEY_MOD_NEW</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-PRINT:CAPS">GNOME_KEY_NAME_PRINT</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-MOD-PRINT:CAPS">GNOME_KEY_MOD_PRINT</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-PRINT-SETUP:CAPS">GNOME_KEY_NAME_PRINT_SETUP</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-MOD-PRINT-SETUP:CAPS">GNOME_KEY_MOD_PRINT_SETUP</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-FIND:CAPS">GNOME_KEY_NAME_FIND</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-MOD-FIND:CAPS">GNOME_KEY_MOD_FIND</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-FIND-AGAIN:CAPS">GNOME_KEY_NAME_FIND_AGAIN</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-MOD-FIND-AGAIN:CAPS">GNOME_KEY_MOD_FIND_AGAIN</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-REPLACE:CAPS">GNOME_KEY_NAME_REPLACE</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-MOD-REPLACE:CAPS">GNOME_KEY_MOD_REPLACE</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-NEW-WINDOW:CAPS">GNOME_KEY_NAME_NEW_WINDOW</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-MOD-NEW-WINDOW:CAPS">GNOME_KEY_MOD_NEW_WINDOW</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-CLOSE-WINDOW:CAPS">GNOME_KEY_NAME_CLOSE_WINDOW</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-MOD-CLOSE-WINDOW:CAPS">GNOME_KEY_MOD_CLOSE_WINDOW</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-REDO-MOVE:CAPS">GNOME_KEY_NAME_REDO_MOVE</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-MOD-REDO-MOVE:CAPS">GNOME_KEY_MOD_REDO_MOVE</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-UNDO-MOVE:CAPS">GNOME_KEY_NAME_UNDO_MOVE</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-MOD-UNDO-MOVE:CAPS">GNOME_KEY_MOD_UNDO_MOVE</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-PAUSE-GAME:CAPS">GNOME_KEY_NAME_PAUSE_GAME</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-MOD-PAUSE-GAME:CAPS">GNOME_KEY_MOD_PAUSE_GAME</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-NEW-GAME:CAPS">GNOME_KEY_NAME_NEW_GAME</a>
+#define     <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-MOD-NEW-GAME:CAPS">GNOME_KEY_MOD_NEW_GAME</a>
+</pre></div><div class="refsect1" lang="en"><a name="id2746137"></a><h2>Description</h2><p>
+
+</p></div><div class="refsect1" lang="en"><a name="id2746147"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2746152"></a><h3><a name="GNOME-PAD:CAPS"></a>GNOME_PAD</h3><a class="indexterm" name="id2746162"></a><pre class="programlisting">#define GNOME_PAD          8
+</pre><p>
+A sensible amount of padding (in pixels) to put around objects.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2746177"></a><h3><a name="GNOME-PAD-SMALL:CAPS"></a>GNOME_PAD_SMALL</h3><a class="indexterm" name="id2746186"></a><pre class="programlisting">#define GNOME_PAD_SMALL    4
+</pre><p>
+A smaller amount of padding than <a href="libgnomeui-gnome-uidefs.html#GNOME-PAD:CAPS"><span class="type">GNOME_PAD</span></a>.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2746211"></a><h3><a name="GNOME-PAD-BIG:CAPS"></a>GNOME_PAD_BIG</h3><a class="indexterm" name="id2746220"></a><pre class="programlisting">#define GNOME_PAD_BIG      12
+</pre><p>
+A larger amount of padding then <a href="libgnomeui-gnome-uidefs.html#GNOME-PAD:CAPS"><span class="type">GNOME_PAD</span></a>.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2746244"></a><h3><a name="GNOME-YES:CAPS"></a>GNOME_YES</h3><a class="indexterm" name="id2746254"></a><pre class="programlisting">#define GNOME_YES 0 
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_YES</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Old way to specify the "yes" button in a yes-no dialog box. New code should use
+the constants in GTK+ to do this now.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2746282"></a><h3><a name="GNOME-NO:CAPS"></a>GNOME_NO</h3><a class="indexterm" name="id2746292"></a><pre class="programlisting">#define GNOME_NO 1 
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_NO</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Old way to specify the "no" button in a yes-no dialog box. New code should use
+the constants in GTK+ to do this now.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2746321"></a><h3><a name="GNOME-OK:CAPS"></a>GNOME_OK</h3><a class="indexterm" name="id2746331"></a><pre class="programlisting">#define GNOME_OK 0
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_OK</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Old way to specify the "ok" button in a ok-cancel dialog box. New code should
+use the constants in GTK+ to do this now.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2746360"></a><h3><a name="GNOME-CANCEL:CAPS"></a>GNOME_CANCEL</h3><a class="indexterm" name="id2746369"></a><pre class="programlisting">#define GNOME_CANCEL 1
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_CANCEL</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Old way to specify the "cancel" button in a ok-cancel dialog box. New code
+should use the constants in GTK+ to do this now.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2746399"></a><h3><a name="GNOME-KEY-NAME-QUIT:CAPS"></a>GNOME_KEY_NAME_QUIT</h3><a class="indexterm" name="id2746408"></a><pre class="programlisting">#define GNOME_KEY_NAME_QUIT 	        'q'
+</pre><p>
+The default key used to select the <span class="emphasis"><em>quit</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2746428"></a><h3><a name="GNOME-KEY-MOD-QUIT:CAPS"></a>GNOME_KEY_MOD_QUIT</h3><a class="indexterm" name="id2746437"></a><pre class="programlisting">#define GNOME_KEY_MOD_QUIT	        (GDK_CONTROL_MASK)
+</pre><p>
+The default modifier used in conjunction with <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-QUIT:CAPS"><span class="type">GNOME_KEY_NAME_QUIT</span></a> to select
+the <span class="emphasis"><em>quit</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2746465"></a><h3><a name="GNOME-KEY-NAME-EXIT:CAPS"></a>GNOME_KEY_NAME_EXIT</h3><a class="indexterm" name="id2746474"></a><pre class="programlisting">#define GNOME_KEY_NAME_EXIT	GNOME_KEY_NAME_QUIT
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_KEY_NAME_EXIT</code> is deprecated and should not be used in newly-written code.</p></div><p>
+The default key used to select the <span class="emphasis"><em>exit</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2746506"></a><h3><a name="GNOME-KEY-MOD-EXIT:CAPS"></a>GNOME_KEY_MOD_EXIT</h3><a class="indexterm" name="id2746515"></a><pre class="programlisting">#define GNOME_KEY_MOD_EXIT	GNOME_KEY_MOD_QUIT
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_KEY_MOD_EXIT</code> is deprecated and should not be used in newly-written code.</p></div><p>
+The default modifier used in conjunction with <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-EXIT:CAPS"><span class="type">GNOME_KEY_NAME_EXIT</span></a> to select
+the <span class="emphasis"><em>exit</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2746556"></a><h3><a name="GNOME-KEY-NAME-CLOSE:CAPS"></a>GNOME_KEY_NAME_CLOSE</h3><a class="indexterm" name="id2746564"></a><pre class="programlisting">#define GNOME_KEY_NAME_CLOSE 	        'w'
+</pre><p>
+The default key used to select the <span class="emphasis"><em>close</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2746584"></a><h3><a name="GNOME-KEY-MOD-CLOSE:CAPS"></a>GNOME_KEY_MOD_CLOSE</h3><a class="indexterm" name="id2746593"></a><pre class="programlisting">#define	GNOME_KEY_MOD_CLOSE	        (GDK_CONTROL_MASK)
+</pre><p>
+The default modifier used in conjunction with <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-CLOSE:CAPS"><span class="type">GNOME_KEY_NAME_CLOSE</span></a> to select
+the <span class="emphasis"><em>close</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2746621"></a><h3><a name="GNOME-KEY-NAME-CUT:CAPS"></a>GNOME_KEY_NAME_CUT</h3><a class="indexterm" name="id2746630"></a><pre class="programlisting">#define GNOME_KEY_NAME_CUT 	        'x'
+</pre><p>
+The default key used to select the <span class="emphasis"><em>cut</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2746649"></a><h3><a name="GNOME-KEY-MOD-CUT:CAPS"></a>GNOME_KEY_MOD_CUT</h3><a class="indexterm" name="id2746658"></a><pre class="programlisting">#define GNOME_KEY_MOD_CUT 	        (GDK_CONTROL_MASK)
+</pre><p>
+The default modifier used in conjunction with <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-CUT:CAPS"><span class="type">GNOME_KEY_NAME_CUT</span></a> to select
+the <span class="emphasis"><em>cut</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2746686"></a><h3><a name="GNOME-KEY-NAME-COPY:CAPS"></a>GNOME_KEY_NAME_COPY</h3><a class="indexterm" name="id2746695"></a><pre class="programlisting">#define GNOME_KEY_NAME_COPY	        'c'
+</pre><p>
+The default key used to select the <span class="emphasis"><em>copy</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2746714"></a><h3><a name="GNOME-KEY-MOD-COPY:CAPS"></a>GNOME_KEY_MOD_COPY</h3><a class="indexterm" name="id2746723"></a><pre class="programlisting">#define GNOME_KEY_MOD_COPY	        (GDK_CONTROL_MASK)
+</pre><p>
+The default modifier used in conjunction with <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-COPY:CAPS"><span class="type">GNOME_KEY_NAME_COPY</span></a> to select
+the <span class="emphasis"><em>copy</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2746748"></a><h3><a name="GNOME-KEY-NAME-PASTE:CAPS"></a>GNOME_KEY_NAME_PASTE</h3><a class="indexterm" name="id2746756"></a><pre class="programlisting">#define GNOME_KEY_NAME_PASTE 	        'v'
+</pre><p>
+The default key used to select the <span class="emphasis"><em>paste</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2746775"></a><h3><a name="GNOME-KEY-MOD-PASTE:CAPS"></a>GNOME_KEY_MOD_PASTE</h3><a class="indexterm" name="id2746783"></a><pre class="programlisting">#define GNOME_KEY_MOD_PASTE 	        (GDK_CONTROL_MASK)
+</pre><p>
+The default modifier used in conjunction with <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-PASTE:CAPS"><span class="type">GNOME_KEY_NAME_PASTE</span></a> to select
+the <span class="emphasis"><em>paste</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2746808"></a><h3><a name="GNOME-KEY-NAME-SELECT-ALL:CAPS"></a>GNOME_KEY_NAME_SELECT_ALL</h3><a class="indexterm" name="id2746819"></a><pre class="programlisting">#define GNOME_KEY_NAME_SELECT_ALL       'a'
+</pre><p>
+The default key used to select the <span class="emphasis"><em>select all</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2746837"></a><h3><a name="GNOME-KEY-MOD-SELECT-ALL:CAPS"></a>GNOME_KEY_MOD_SELECT_ALL</h3><a class="indexterm" name="id2746847"></a><pre class="programlisting">#define GNOME_KEY_MOD_SELECT_ALL        (GDK_CONTROL_MASK)
+</pre><p>
+The default modifier used in conjunction with <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-SELECT-ALL:CAPS"><span class="type">GNOME_KEY_NAME_SELECT_ALL</span></a> to
+select the <span class="emphasis"><em>select all</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2746873"></a><h3><a name="GNOME-KEY-NAME-CLEAR:CAPS"></a>GNOME_KEY_NAME_CLEAR</h3><a class="indexterm" name="id2746882"></a><pre class="programlisting">#define GNOME_KEY_NAME_CLEAR 	        0
+</pre><p>
+The default key used to select the <span class="emphasis"><em>clear</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2746900"></a><h3><a name="GNOME-KEY-MOD-CLEAR:CAPS"></a>GNOME_KEY_MOD_CLEAR</h3><a class="indexterm" name="id2746908"></a><pre class="programlisting">#define GNOME_KEY_MOD_CLEAR 	        (0)
+</pre><p>
+The default modifier used in conjunction with <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-CLEAR:CAPS"><span class="type">GNOME_KEY_NAME_CLEAR</span></a> to select
+the <span class="emphasis"><em>clear</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2746933"></a><h3><a name="GNOME-KEY-NAME-UNDO:CAPS"></a>GNOME_KEY_NAME_UNDO</h3><a class="indexterm" name="id2746942"></a><pre class="programlisting">#define GNOME_KEY_NAME_UNDO  	        'z'
+</pre><p>
+The default key used to select the <span class="emphasis"><em>undo</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2746960"></a><h3><a name="GNOME-KEY-MOD-UNDO:CAPS"></a>GNOME_KEY_MOD_UNDO</h3><a class="indexterm" name="id2746968"></a><pre class="programlisting">#define GNOME_KEY_MOD_UNDO  	        (GDK_CONTROL_MASK)
+</pre><p>
+The default modifier used in conjunction with <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-UNDO:CAPS"><span class="type">GNOME_KEY_NAME_UNDO</span></a> to select
+the <span class="emphasis"><em>undo</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2746994"></a><h3><a name="GNOME-KEY-NAME-REDO:CAPS"></a>GNOME_KEY_NAME_REDO</h3><a class="indexterm" name="id2561669"></a><pre class="programlisting">#define GNOME_KEY_NAME_REDO	        'z'
+</pre><p>
+The default key used to select the <span class="emphasis"><em>redo</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2561689"></a><h3><a name="GNOME-KEY-MOD-REDO:CAPS"></a>GNOME_KEY_MOD_REDO</h3><a class="indexterm" name="id2561698"></a><pre class="programlisting">#define GNOME_KEY_MOD_REDO	        (GDK_CONTROL_MASK | GDK_SHIFT_MASK)
+</pre><p>
+The default modifier used in conjunction with <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-REDO:CAPS"><span class="type">GNOME_KEY_NAME_REDO</span></a> to select
+the <span class="emphasis"><em>redo</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2561726"></a><h3><a name="GNOME-KEY-NAME-SAVE:CAPS"></a>GNOME_KEY_NAME_SAVE</h3><a class="indexterm" name="id2561735"></a><pre class="programlisting">#define GNOME_KEY_NAME_SAVE	        's'
+</pre><p>
+The default key used to select the <span class="emphasis"><em>save</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2561755"></a><h3><a name="GNOME-KEY-MOD-SAVE:CAPS"></a>GNOME_KEY_MOD_SAVE</h3><a class="indexterm" name="id2561764"></a><pre class="programlisting">#define GNOME_KEY_MOD_SAVE	        (GDK_CONTROL_MASK)
+</pre><p>
+The default modifier used in conjunction with <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-SAVE:CAPS"><span class="type">GNOME_KEY_NAME_SAVE</span></a> to select
+the <span class="emphasis"><em>save</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2747840"></a><h3><a name="GNOME-KEY-NAME-OPEN:CAPS"></a>GNOME_KEY_NAME_OPEN</h3><a class="indexterm" name="id2747848"></a><pre class="programlisting">#define GNOME_KEY_NAME_OPEN	        'o'
+</pre><p>
+The default key used to select the <span class="emphasis"><em>open</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2747867"></a><h3><a name="GNOME-KEY-MOD-OPEN:CAPS"></a>GNOME_KEY_MOD_OPEN</h3><a class="indexterm" name="id2747875"></a><pre class="programlisting">#define GNOME_KEY_MOD_OPEN	        (GDK_CONTROL_MASK)
+</pre><p>
+The default modifier used in conjunction with <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-OPEN:CAPS"><span class="type">GNOME_KEY_NAME_OPEN</span></a> to select
+the <span class="emphasis"><em>open</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2747900"></a><h3><a name="GNOME-KEY-NAME-SAVE-AS:CAPS"></a>GNOME_KEY_NAME_SAVE_AS</h3><a class="indexterm" name="id2747909"></a><pre class="programlisting">#define GNOME_KEY_NAME_SAVE_AS	        's'
+</pre><p>
+The default key used to select the <span class="emphasis"><em>save as</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2747927"></a><h3><a name="GNOME-KEY-MOD-SAVE-AS:CAPS"></a>GNOME_KEY_MOD_SAVE_AS</h3><a class="indexterm" name="id2747936"></a><pre class="programlisting">#define GNOME_KEY_MOD_SAVE_AS           (GDK_CONTROL_MASK | GDK_SHIFT_MASK)
+</pre><p>
+The default modifier used in conjunction with <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-SAVE-AS:CAPS"><span class="type">GNOME_KEY_NAME_SAVE_AS</span></a> to select
+the <span class="emphasis"><em>save as</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2747961"></a><h3><a name="GNOME-KEY-NAME-NEW:CAPS"></a>GNOME_KEY_NAME_NEW</h3><a class="indexterm" name="id2747969"></a><pre class="programlisting">#define GNOME_KEY_NAME_NEW	        'n'
+</pre><p>
+The default key used to select the <span class="emphasis"><em>new</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2747988"></a><h3><a name="GNOME-KEY-MOD-NEW:CAPS"></a>GNOME_KEY_MOD_NEW</h3><a class="indexterm" name="id2747996"></a><pre class="programlisting">#define GNOME_KEY_MOD_NEW	        (GDK_CONTROL_MASK)
+</pre><p>
+The default modifier used in conjunction with <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-NEW:CAPS"><span class="type">GNOME_KEY_NAME_NEW</span></a> to select
+the <span class="emphasis"><em>new</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2748021"></a><h3><a name="GNOME-KEY-NAME-PRINT:CAPS"></a>GNOME_KEY_NAME_PRINT</h3><a class="indexterm" name="id2748030"></a><pre class="programlisting">#define GNOME_KEY_NAME_PRINT            'p'
+</pre><p>
+The default key used to select the <span class="emphasis"><em>print</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2748048"></a><h3><a name="GNOME-KEY-MOD-PRINT:CAPS"></a>GNOME_KEY_MOD_PRINT</h3><a class="indexterm" name="id2748057"></a><pre class="programlisting">#define GNOME_KEY_MOD_PRINT             (GDK_CONTROL_MASK)
+</pre><p>
+The default modifier used in conjunction with <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-PRINT:CAPS"><span class="type">GNOME_KEY_NAME_PRINT</span></a> to select
+the <span class="emphasis"><em>print</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2748082"></a><h3><a name="GNOME-KEY-NAME-PRINT-SETUP:CAPS"></a>GNOME_KEY_NAME_PRINT_SETUP</h3><a class="indexterm" name="id2748091"></a><pre class="programlisting">#define GNOME_KEY_NAME_PRINT_SETUP      0
+</pre><p>
+The default key used to select the <span class="emphasis"><em>print setup</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2748110"></a><h3><a name="GNOME-KEY-MOD-PRINT-SETUP:CAPS"></a>GNOME_KEY_MOD_PRINT_SETUP</h3><a class="indexterm" name="id2748120"></a><pre class="programlisting">#define GNOME_KEY_MOD_PRINT_SETUP       (0)
+</pre><p>
+The default modifier used in conjunction with <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-PRINT-SETUP:CAPS"><span class="type">GNOME_KEY_NAME_PRINT_SETUP</span></a> to
+select the <span class="emphasis"><em>print setup</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2748146"></a><h3><a name="GNOME-KEY-NAME-FIND:CAPS"></a>GNOME_KEY_NAME_FIND</h3><a class="indexterm" name="id2748154"></a><pre class="programlisting">#define GNOME_KEY_NAME_FIND             'f'
+</pre><p>
+The default key used to select the <span class="emphasis"><em>find</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2748173"></a><h3><a name="GNOME-KEY-MOD-FIND:CAPS"></a>GNOME_KEY_MOD_FIND</h3><a class="indexterm" name="id2748181"></a><pre class="programlisting">#define GNOME_KEY_MOD_FIND              (GDK_CONTROL_MASK)
+</pre><p>
+The default modifier used in conjunction with <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-FIND:CAPS"><span class="type">GNOME_KEY_NAME_FIND</span></a> to select
+the <span class="emphasis"><em>find</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2748206"></a><h3><a name="GNOME-KEY-NAME-FIND-AGAIN:CAPS"></a>GNOME_KEY_NAME_FIND_AGAIN</h3><a class="indexterm" name="id2748216"></a><pre class="programlisting">#define GNOME_KEY_NAME_FIND_AGAIN       'g'
+</pre><p>
+The default key used to select the <span class="emphasis"><em>find again</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2748234"></a><h3><a name="GNOME-KEY-MOD-FIND-AGAIN:CAPS"></a>GNOME_KEY_MOD_FIND_AGAIN</h3><a class="indexterm" name="id2748244"></a><pre class="programlisting">#define GNOME_KEY_MOD_FIND_AGAIN        (GDK_CONTROL_MASK)
+</pre><p>
+The default modifier used in conjunction with <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-FIND-AGAIN:CAPS"><span class="type">GNOME_KEY_NAME_FIND_AGAIN</span></a> to
+select the <span class="emphasis"><em>find again</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2748271"></a><h3><a name="GNOME-KEY-NAME-REPLACE:CAPS"></a>GNOME_KEY_NAME_REPLACE</h3><a class="indexterm" name="id2748279"></a><pre class="programlisting">#define GNOME_KEY_NAME_REPLACE          'r'
+</pre><p>
+The default key used to select the <span class="emphasis"><em>replace</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2748298"></a><h3><a name="GNOME-KEY-MOD-REPLACE:CAPS"></a>GNOME_KEY_MOD_REPLACE</h3><a class="indexterm" name="id2748306"></a><pre class="programlisting">#define GNOME_KEY_MOD_REPLACE           (GDK_CONTROL_MASK)
+</pre><p>
+The default modifier used in conjunction with <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-REPLACE:CAPS"><span class="type">GNOME_KEY_NAME_REPLACE</span></a> to select
+the <span class="emphasis"><em>replace</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2748331"></a><h3><a name="GNOME-KEY-NAME-NEW-WINDOW:CAPS"></a>GNOME_KEY_NAME_NEW_WINDOW</h3><a class="indexterm" name="id2748341"></a><pre class="programlisting">#define GNOME_KEY_NAME_NEW_WINDOW       0
+</pre><p>
+The default key used to select the <span class="emphasis"><em>new window</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2748359"></a><h3><a name="GNOME-KEY-MOD-NEW-WINDOW:CAPS"></a>GNOME_KEY_MOD_NEW_WINDOW</h3><a class="indexterm" name="id2748369"></a><pre class="programlisting">#define GNOME_KEY_MOD_NEW_WINDOW        (0)
+</pre><p>
+The default modifier used in conjunction with <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-NEW-WINDOW:CAPS"><span class="type">GNOME_KEY_NAME_NEW_WINDOW</span></a> to
+select the <span class="emphasis"><em>new window</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2748395"></a><h3><a name="GNOME-KEY-NAME-CLOSE-WINDOW:CAPS"></a>GNOME_KEY_NAME_CLOSE_WINDOW</h3><a class="indexterm" name="id2748405"></a><pre class="programlisting">#define GNOME_KEY_NAME_CLOSE_WINDOW     0
+</pre><p>
+The default key used to select the <span class="emphasis"><em>close window</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2748423"></a><h3><a name="GNOME-KEY-MOD-CLOSE-WINDOW:CAPS"></a>GNOME_KEY_MOD_CLOSE_WINDOW</h3><a class="indexterm" name="id2748433"></a><pre class="programlisting">#define GNOME_KEY_MOD_CLOSE_WINDOW      (0)
+</pre><p>
+The default modifier used in conjunction with <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-CLOSE-WINDOW:CAPS"><span class="type">GNOME_KEY_NAME_CLOSE_WINDOW</span></a> to
+select the <span class="emphasis"><em>close window</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2748459"></a><h3><a name="GNOME-KEY-NAME-REDO-MOVE:CAPS"></a>GNOME_KEY_NAME_REDO_MOVE</h3><a class="indexterm" name="id2748469"></a><pre class="programlisting">#define GNOME_KEY_NAME_REDO_MOVE        'z'
+</pre><p>
+The default key used to select the <span class="emphasis"><em>redo move</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2748488"></a><h3><a name="GNOME-KEY-MOD-REDO-MOVE:CAPS"></a>GNOME_KEY_MOD_REDO_MOVE</h3><a class="indexterm" name="id2748497"></a><pre class="programlisting">#define GNOME_KEY_MOD_REDO_MOVE         (GDK_CONTROL_MASK | GDK_SHIFT_MASK)
+</pre><p>
+The default modifier used in conjunction with <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-REDO-MOVE:CAPS"><span class="type">GNOME_KEY_NAME_REDO_MOVE</span></a> to
+select the <span class="emphasis"><em>redo move</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2748524"></a><h3><a name="GNOME-KEY-NAME-UNDO-MOVE:CAPS"></a>GNOME_KEY_NAME_UNDO_MOVE</h3><a class="indexterm" name="id2748534"></a><pre class="programlisting">#define GNOME_KEY_NAME_UNDO_MOVE        'z'
+</pre><p>
+The default key used to select the <span class="emphasis"><em>undo move</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2748552"></a><h3><a name="GNOME-KEY-MOD-UNDO-MOVE:CAPS"></a>GNOME_KEY_MOD_UNDO_MOVE</h3><a class="indexterm" name="id2748562"></a><pre class="programlisting">#define GNOME_KEY_MOD_UNDO_MOVE         (GDK_CONTROL_MASK)
+</pre><p>
+The default modifier used in conjunction with <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-UNDO-MOVE:CAPS"><span class="type">GNOME_KEY_NAME_UNDO_MOVE</span></a> to
+select the <span class="emphasis"><em>undo move</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2748588"></a><h3><a name="GNOME-KEY-NAME-PAUSE-GAME:CAPS"></a>GNOME_KEY_NAME_PAUSE_GAME</h3><a class="indexterm" name="id2748598"></a><pre class="programlisting">#define GNOME_KEY_NAME_PAUSE_GAME       GDK_Pause
+</pre><p>
+The default key used to select the <span class="emphasis"><em>pause game</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2748617"></a><h3><a name="GNOME-KEY-MOD-PAUSE-GAME:CAPS"></a>GNOME_KEY_MOD_PAUSE_GAME</h3><a class="indexterm" name="id2748626"></a><pre class="programlisting">#define GNOME_KEY_MOD_PAUSE_GAME        (0)
+</pre><p>
+The default modifier used in conjunction with <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-PAUSE-GAME:CAPS"><span class="type">GNOME_KEY_NAME_PAUSE_GAME</span></a> to
+select the <span class="emphasis"><em>pause game</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2748653"></a><h3><a name="GNOME-KEY-NAME-NEW-GAME:CAPS"></a>GNOME_KEY_NAME_NEW_GAME</h3><a class="indexterm" name="id2748662"></a><pre class="programlisting">#define GNOME_KEY_NAME_NEW_GAME         'n'
+</pre><p>
+The default key used to select the <span class="emphasis"><em>new game</em></span> menu item.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2748681"></a><h3><a name="GNOME-KEY-MOD-NEW-GAME:CAPS"></a>GNOME_KEY_MOD_NEW_GAME</h3><a class="indexterm" name="id2748689"></a><pre class="programlisting">#define GNOME_KEY_MOD_NEW_GAME          (GDK_CONTROL_MASK)
+</pre><p>
+The default modifier used in conjunction with <a href="libgnomeui-gnome-uidefs.html#GNOME-KEY-NAME-NEW-GAME:CAPS"><span class="type">GNOME_KEY_NAME_NEW_GAME</span></a> to
+select the <span class="emphasis"><em>new game</em></span> menu item.
+</p></div></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="libgnomeui-gnome-types.html"><b>&lt;&lt; gnome-types</b></a></td><td align="right"><a accesskey="n" href="libgnomeui-gnome-vfs-util.html"><b>gnome-vfs-util &gt;&gt;</b></a></td></tr></table></body></html>

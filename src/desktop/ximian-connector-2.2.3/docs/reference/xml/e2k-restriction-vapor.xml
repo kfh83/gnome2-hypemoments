@@ -1,0 +1,117 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="ximian-connector-E2kRestriction-(vaporware)">
+<refmeta>
+<refentrytitle>E2kRestriction (vaporware)</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>XIMIAN-CONNECTOR Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>E2kRestriction (vaporware)</refname><refpurpose></refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+enum        <link linkend="E2kRestrictionType">E2kRestrictionType</link>;
+<link linkend="gboolean">gboolean</link>    <link linkend="e2k-restriction-extract">e2k_restriction_extract</link>         (<link linkend="guint8">guint8</link> **data,
+                                             <link linkend="int">int</link> *len,
+                                             <link linkend="E2kRestriction">E2kRestriction</link> **rn);
+<link linkend="void">void</link>        <link linkend="e2k-restriction-append">e2k_restriction_append</link>          (<link linkend="GByteArray">GByteArray</link> *ba,
+                                             <link linkend="E2kRestriction">E2kRestriction</link> *rn);
+</synopsis>
+</refsynopsisdiv>
+
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+
+</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="E2kRestrictionType"/>enum E2kRestrictionType</title>
+<indexterm><primary>E2kRestrictionType</primary></indexterm><programlisting>typedef enum {
+	E2K_RESTRICTION_AND		= 0,
+	E2K_RESTRICTION_OR		= 1,
+	E2K_RESTRICTION_NOT		= 2,
+	E2K_RESTRICTION_CONTENT		= 3,
+	E2K_RESTRICTION_PROPERTY	= 4,
+	E2K_RESTRICTION_COMPAREPROPS	= 5,
+	E2K_RESTRICTION_BITMASK		= 6,
+	E2K_RESTRICTION_SIZE		= 7,
+	E2K_RESTRICTION_EXIST		= 8,
+	E2K_RESTRICTION_SUBRESTRICTION	= 9,
+	E2K_RESTRICTION_COMMENT		= 10
+} E2kRestrictionType;
+</programlisting>
+<para>
+This indicates the type of restriction. See the descriptions of the
+various <link linkend="E2kRestriction"><type>E2kRestriction</type></link> constructors for more information.
+</para></refsect2>
+<refsect2>
+<title><anchor id="e2k-restriction-extract"/>e2k_restriction_extract ()</title>
+<indexterm><primary>e2k_restriction_extract</primary></indexterm><programlisting><link linkend="gboolean">gboolean</link>    e2k_restriction_extract         (<link linkend="guint8">guint8</link> **data,
+                                             <link linkend="int">int</link> *len,
+                                             <link linkend="E2kRestriction">E2kRestriction</link> **rn);</programlisting>
+<para>
+Attempts to extract a restriction from *<parameter>data</parameter>, which contains
+a binary-encoded restriction from a server-side rule.
+</para>
+<para>
+On success, *<parameter>rn</parameter> will contain the extracted restriction, *<parameter>data</parameter>
+will be advanced past the end of the restriction data, and *<parameter>len</parameter>
+will be decremented accordingly.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>data</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to data pointer
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>len</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to data length
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>rn</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to variable to store the extracted restriction in
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> success or failure
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-restriction-append"/>e2k_restriction_append ()</title>
+<indexterm><primary>e2k_restriction_append</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_restriction_append          (<link linkend="GByteArray">GByteArray</link> *ba,
+                                             <link linkend="E2kRestriction">E2kRestriction</link> *rn);</programlisting>
+<para>
+Appends <parameter>rn</parameter> to <parameter>ba</parameter> as part of a server-side rule.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ba</parameter>&nbsp;:</term>
+<listitem><simpara> a buffer into which a server-side rule is being constructed
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>rn</parameter>&nbsp;:</term>
+<listitem><simpara> the restriction to append to <parameter>ba</parameter>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+
+
+
+</refentry>

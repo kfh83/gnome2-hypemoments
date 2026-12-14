@@ -1,0 +1,167 @@
+# Dutch translation of evolution-webcal.
+# Copyright (C) 2004 The Free Software Foundation
+# This file is distributed under the same license as the evolution-webcal package.
+# Tino Meinen <a.t.meinen@chello.nl>, 2004.
+#
+# Woordenlijst:
+# calendar		agenda
+# events		gebeurtenissen/?acties
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: GNOME 2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-01-10 11:55-0500\n"
+"PO-Revision-Date: 2004-11-11 22:20+0100\n"
+"Last-Translator: Tino Meinen <a.t.meinen@chello.nl>\n"
+"Language-Team: Dutch <vertaling@nl.linux.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: evolution-webcal.schemas.in.in.h:1
+msgid "How to handle webcal URLs"
+msgstr "Wat te doen met webcal URLs"
+
+#: evolution-webcal.schemas.in.in.h:2
+msgid "Run program in terminal"
+msgstr "Programma uitvoeren in een terminal"
+
+#: evolution-webcal.schemas.in.in.h:3
+msgid "Set to true to have a program specified in command handle webcal URLs"
+msgstr ""
+"Instellen op 'waar' om met het programma dat opgegeven is in 'opdracht' "
+"webcal URLs te openen"
+
+#: evolution-webcal.schemas.in.in.h:4
+msgid "True if the program to handle this URL should be run in a terminal"
+msgstr ""
+"Waar, indien het programma voor deze URL, uitgevoerd moet worden in een "
+"terminal"
+
+#: evolution-webcal.schemas.in.in.h:5
+msgid "URL handler for webcal uris"
+msgstr "URL programma voor webcal uris"
+
+#: src/evolution-webcal-main.c:53
+#, c-format
+msgid ""
+"There was an error parsing the calendar, \"%s\". Please verify that it is a "
+"valid calendar, and try again."
+msgstr ""
+"Er is een fout opgetreden bij het verwerken van de agenda, \"%s\". "
+"Controleer dat het een geldige agenda is en probeer opnieuw."
+
+#: src/evolution-webcal-main.c:58
+msgid "Error Parsing Calendar"
+msgstr "Fout bij verwerken agenda"
+
+#: src/evolution-webcal-main.c:124
+#, c-format
+msgid "Access to the calendar, \"%s\", is forbidden."
+msgstr "Toegang tot de agenda \"%s\" is verboden."
+
+#: src/evolution-webcal-main.c:129
+#, c-format
+msgid "The calendar, \"%s\", was not found on the server."
+msgstr "De agenda \"%s\" is niet op de server aangetroffen."
+
+# 'trying to' niet meevertaald
+#: src/evolution-webcal-main.c:134
+#, c-format
+msgid "There was an internal server error while trying to load \"%s\"."
+msgstr "Er was een interne server-fout bij het laden van \"%s\"."
+
+#: src/evolution-webcal-main.c:139
+#, c-format
+msgid "There was an error loading the calendar, \"%s\"."
+msgstr "Er was een fout bij het laden van de agenda \"%s\"."
+
+#: src/evolution-webcal-main.c:144
+msgid "Error Loading Calendar"
+msgstr "Fout bij laden agenda"
+
+# ongeldig/onjuist
+#: src/evolution-webcal-main.c:173
+#, c-format
+msgid "The URI \"%s\" is invalid."
+msgstr "De URI \"%s\" is ongeldig."
+
+#: src/evolution-webcal-main.c:174
+msgid "Invalid URI Specified"
+msgstr "Ongeldige URI opgegeven"
+
+#: src/evolution-webcal-main.c:220
+msgid "No URI Specified"
+msgstr "Geen URI gegeven"
+
+#: src/evolution-webcal-main.c:221
+msgid ""
+"No URI to load was specified. You need to pass the URI of the calendar to "
+"subscribe to, as an argument on the command line."
+msgstr ""
+"Geen URI opgegeven om te laden. U moet de URI van de agenda waarop u zich "
+"wilt abonneren, op de opdrachtregel geven als een argument."
+
+#: src/evolution-webcal-notify.c:270
+#, c-format
+msgid "No events or tasks were found in the calendar \"%s\"."
+msgstr "Geen gebeurtenissen of taken gevonden in de agenda \"%s\"."
+
+#: src/evolution-webcal-notify.c:273
+msgid "<b>No Tasks or Events Found</b>"
+msgstr "<b>Geen taken of gebeurtenissen gevonden</b>"
+
+# een beetje vrij vertaald.
+#: src/evolution-webcal-notify.c:329
+#, c-format
+msgid ""
+"You are already subscribed to the calendar \"%s\". Please subscribe to "
+"another calendar."
+msgstr "U bent reeds geabonneerd op de agenda \"%s\". Kies een andere agenda."
+
+# al geabonneerd
+#: src/evolution-webcal-notify.c:332
+msgid "<b>Already Subscribed</b>"
+msgstr "<b>Reeds geabonneerd</b>"
+
+#: src/evolution-webcal-notify.c:357
+msgid "Subscribe to Calendar"
+msgstr "Abonneren op agenda"
+
+#: src/evolution-webcal-notify.c:402
+msgid "_Subscribe"
+msgstr "_Abonneren"
+
+#. Description
+#: src/evolution-webcal-notify.c:441
+msgid "No Description"
+msgstr "Geen beschrijving"
+
+#. Refresh entry label
+#: src/evolution-webcal-notify.c:459
+msgid "_Refresh Every:"
+msgstr "_Verversen elke:"
+
+#. Color picker label
+#: src/evolution-webcal-notify.c:465
+msgid "C_olor:"
+msgstr "_Kleur:"
+
+#: src/evolution-webcal-notify.c:494
+msgid "Days"
+msgstr "Dagen"
+
+# enkelvoud:
+# 5 uur en 10 minuten
+#: src/evolution-webcal-notify.c:498
+msgid "Hours"
+msgstr "Uur"
+
+#: src/evolution-webcal-notify.c:502
+msgid "Minutes"
+msgstr "Minuten"
+
+#: src/evolution-webcal-notify.c:506
+msgid "Weeks"
+msgstr "Weken"

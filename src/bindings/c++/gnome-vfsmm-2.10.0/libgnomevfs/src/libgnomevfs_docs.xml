@@ -1,0 +1,6780 @@
+<root>
+<function name="gnome_vfs_uri_get_scheme">
+<description>
+Retrieve the scheme used for @uri
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> A GnomeVFSURI
+</parameter_description>
+</parameter>
+</parameters>
+<return> A string representing the scheme
+</return>
+</function>
+
+<function name="gnome_vfs_uri_extract_dirname">
+<description>
+Extract the name of the directory in which the file pointed to by @uri is
+stored as a newly allocated string.  The string will end with a
+GNOME_VFS_URI_PATH_CHR.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> A GnomeVFSURI
+</parameter_description>
+</parameter>
+</parameters>
+<return> A pointer to the newly allocated string representing the
+parent directory.
+</return>
+</function>
+
+<function name="gnome_vfs_application_registry_get_mime_types">
+<description>
+This function returns a list of strings that represent the mime
+types that can be handled by an application.
+
+
+</description>
+<parameters>
+<parameter name="app_id">
+<parameter_description> registry id of application
+</parameter_description>
+</parameter>
+</parameters>
+<return> a list of the mime types supported
+
+</return>
+</function>
+
+<function name="gnome_vfs_socket_new">
+<description>
+Creates a new GnomeVFS Socket using the specific implementation
+@impl.
+
+
+</description>
+<parameters>
+<parameter name="impl">
+<parameter_description> an implementation of a socket, e.g. GnomeVFSSSL
+</parameter_description>
+</parameter>
+<parameter name="connection">
+<parameter_description> pointer to a connection object used by @impl to track
+state (the exact nature of @connection varies from implementation to
+implementation)
+</parameter_description>
+</parameter>
+</parameters>
+<return> a newly created socket
+</return>
+</function>
+
+<function name="gnome_vfs_find_directory">
+<description>
+Used to return well known directories such as Trash, Desktop, etc. from different
+file systems.
+
+There is quite a complicated logic behind finding/creating a Trash directory
+and you need to be aware of some implications:
+Finding the Trash the first time when using the file method may be pretty 
+expensive. A cache file is used to store the location of that Trash file
+for next time.
+If @ceate_if_needed is specified without @find_if_needed, you may end up
+creating a Trash file when there already is one. Your app should start out
+by doing a gnome_vfs_find_directory with the @find_if_needed to avoid this
+and then use the @create_if_needed flag to create Trash lazily when it is
+needed for throwing away an item on a given disk.
+
+
+</description>
+<parameters>
+<parameter name="near_uri">
+<parameter_description> find a well known directory on the same volume as @near_uri
+</parameter_description>
+</parameter>
+<parameter name="kind">
+<parameter_description> kind of well known directory
+</parameter_description>
+</parameter>
+<parameter name="result">
+<parameter_description> newly created URI of the directory we found
+</parameter_description>
+</parameter>
+<parameter name="create_if_needed">
+<parameter_description> If directory we are looking for does not exist, try to create it
+</parameter_description>
+</parameter>
+<parameter name="find_if_needed">
+<parameter_description> If we don&apos;t know where trash is yet, look for it.
+</parameter_description>
+</parameter>
+<parameter name="permissions">
+<parameter_description> If creating, use these permissions
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_uri_append_path">
+<description>
+Create a new URI obtained by appending @path to @uri.  This will take care
+of adding an appropriate directory separator between the end of @uri and
+the start of @path if necessary as well as escaping @path as necessary.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> A GnomeVFSURI.
+</parameter_description>
+</parameter>
+<parameter name="path">
+<parameter_description> A non-escaped file path
+</parameter_description>
+</parameter>
+</parameters>
+<return> The new URI obtained by combining @uri and @path.
+</return>
+</function>
+
+<function name="gnome_vfs_async_open_uri_as_channel">
+<description>
+Open @uri as a #GIOChannel. Once the channel has been established
+@callback will be called with @callback_data, the result of the operation,
+and if the result was %GNOME_VFS_OK, a reference to a #GIOChannel pointing
+at @uri in @open_mode.
+
+</description>
+<parameters>
+<parameter name="handle_return">
+<parameter_description> A pointer to a pointer to a GnomeVFSHandle object
+</parameter_description>
+</parameter>
+<parameter name="uri">
+<parameter_description> URI to open as a #GIOChannel
+</parameter_description>
+</parameter>
+<parameter name="open_mode">
+<parameter_description> open for reading, writing, random, etc
+</parameter_description>
+</parameter>
+<parameter name="advised_block_size">
+<parameter_description> the preferred block size for #GIOChannel to read
+</parameter_description>
+</parameter>
+<parameter name="priority">
+<parameter_description> a value from %GNOME_VFS_PRIORITY_MIN to %GNOME_VFS_PRIORITY_MAX (normally
+should be %GNOME_VFS_PRIORITY_DEFAULT) indicating the priority to assign this job
+in allocating threads from the thread pool.
+</parameter_description>
+</parameter>
+<parameter name="callback">
+<parameter_description> function to be called when the operation is complete
+</parameter_description>
+</parameter>
+<parameter name="callback_data">
+<parameter_description> data to pass @callback
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="_gnome_vfs_process_free">
+<description>
+Free @process.  This will not kill the process, but will prevent the
+associated callbacks to be called.
+
+</description>
+<parameters>
+<parameter name="process">
+<parameter_description> An existing process.
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_metadata_get_int">
+<description>
+Gets the piece of integer metadata associated with @key.
+
+
+</description>
+<parameters>
+<parameter name="self">
+<parameter_description> Metadata object to get the property of
+</parameter_description>
+</parameter>
+<parameter name="key">
+<parameter_description> key to retrieve
+</parameter_description>
+</parameter>
+</parameters>
+<return> the integer associated with @key
+</return>
+</function>
+
+<function name="gnome_vfs_file_info_get_mime_type">
+<description>
+Retrieve MIME type from @info. There is no need to free the return
+value.
+
+
+</description>
+<parameters>
+<parameter name="info">
+<parameter_description> A pointer to a file information struct
+</parameter_description>
+</parameter>
+</parameters>
+<return> A pointer to a string representing the MIME type.
+</return>
+</function>
+
+<function name="gnome_vfs_cancellation_check">
+<description>
+Check for pending cancellation.
+
+
+</description>
+<parameters>
+<parameter name="cancellation">
+<parameter_description> A GnomeVFSCancellation object
+</parameter_description>
+</parameter>
+</parameters>
+<return> %TRUE if the operation should be interrupted.
+</return>
+</function>
+
+<function name="gnome_vfs_unescape_string">
+<description>
+Decodes escaped characters (i.e. PERCENTxx sequences) in @escaped_string.
+Characters are encoded in PERCENTxy form, where xy is the ASCII hex code 
+for character 16x+y.
+
+
+</description>
+<parameters>
+<parameter name="escaped_string">
+<parameter_description> an escaped URI, path, or other string
+</parameter_description>
+</parameter>
+<parameter name="illegal_characters">
+<parameter_description> a string containing a sequence of characters
+considered &quot;illegal&quot;, &apos;\0&apos; is automatically in this list.
+</parameter_description>
+</parameter>
+</parameters>
+<return> a newly allocated string with the unescaped equivalents, 
+or %NULL if @escaped_string contained one of the characters 
+in @illegal_characters.
+</return>
+</function>
+
+<function name="gnome_vfs_mime_get_short_list_applications">
+<description>
+Return an alphabetically sorted list of GnomeVFSMimeApplication
+data structures for the requested mime type.	The short list contains
+&quot;select&quot; applications recommended for handling this MIME type, appropriate for
+display to the user.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> A const char * containing a mime type, e.g. &quot;image/png&quot;
+</parameter_description>
+</parameter>
+</parameters>
+<return> A GList * where the elements are GnomeVFSMimeApplication *
+representing various applications to display in the short list for @mime_type.
+</return>
+</function>
+
+<function name="gnome_vfs_async_create">
+<description>
+Create a file at @uri according to mode @open_mode, with permissions @perm (in
+the standard UNIX packed bit permissions format). When the create has been completed
+@callback will be called with the result code and @callback_data.
+
+</description>
+<parameters>
+<parameter name="handle_return">
+<parameter_description> A pointer to a pointer to a GnomeVFSHandle object
+</parameter_description>
+</parameter>
+<parameter name="text_uri">
+<parameter_description> String representing the URI to create
+</parameter_description>
+</parameter>
+<parameter name="open_mode">
+<parameter_description> mode to leave the file opened in after creation (or %GNOME_VFS_OPEN_MODE_NONE
+to leave the file closed after creation)
+</parameter_description>
+</parameter>
+<parameter name="exclusive">
+<parameter_description> Whether the file should be created in &quot;exclusive&quot; mode:
+i.e. if this flag is nonzero, operation will fail if a file with the
+same name already exists.
+</parameter_description>
+</parameter>
+<parameter name="perm">
+<parameter_description> Bitmap representing the permissions for the newly created file
+(Unix style).
+</parameter_description>
+</parameter>
+<parameter name="priority">
+<parameter_description> a value from %GNOME_VFS_PRIORITY_MIN to %GNOME_VFS_PRIORITY_MAX (normally
+should be %GNOME_VFS_PRIORITY_DEFAULT) indicating the priority to assign this job
+in allocating threads from the thread pool.
+</parameter_description>
+</parameter>
+<parameter name="callback">
+<parameter_description> function to be called when the operation is complete
+</parameter_description>
+</parameter>
+<parameter name="callback_data">
+<parameter_description> data to pass @callback
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_mime_remove_from_all_applications">
+<description>
+Remove @mime_type as a handled type from every application in @application_ids
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> A const char * containing a mime type, e.g. &quot;application/x-php&quot;
+</parameter_description>
+</parameter>
+<parameter name="application_ids">
+<parameter_description> a GList of const char * containing application ids
+</parameter_description>
+</parameter>
+</parameters>
+<return> A GnomeVFSResult indicating the success of the operation or reporting 
+any errors encountered.
+</return>
+</function>
+
+<function name="gnome_vfs_uri_get_path">
+<description>
+Retrieve full path name for @uri.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> A GnomeVFSURI
+</parameter_description>
+</parameter>
+</parameters>
+<return> A pointer to the full path name in @uri.  Notice that the
+pointer points to the name store in @uri, so the name returned must not
+be modified nor freed.
+</return>
+</function>
+
+<function name="gnome_vfs_application_registry_shutdown">
+<description>
+Synchronize gnome-vfs application registry data to disk, and free
+resources.
+
+
+</description>
+<parameters>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_directory_visit">
+<description>
+Visit @uri, retrieving information as specified by @info_options.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> URI to start from
+</parameter_description>
+</parameter>
+<parameter name="info_options">
+<parameter_description> Options specifying what kind of file information must be
+retrieved
+</parameter_description>
+</parameter>
+<parameter name="visit_options">
+<parameter_description> Options specifying the type of visit
+</parameter_description>
+</parameter>
+<parameter name="callback">
+<parameter_description> Callback to be called for every visited file
+</parameter_description>
+</parameter>
+<parameter name="data">
+<parameter_description> Data to be passed to @callback at each iteration
+</parameter_description>
+</parameter>
+</parameters>
+<return> 
+</return>
+</function>
+
+<function name="gnome_vfs_mime_set_registered_type_key">
+<description>
+This function sets the key data for the registered mime
+type&apos;s hash table.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> 	Mime type to set key for
+</parameter_description>
+</parameter>
+<parameter name="key">
+<parameter_description> 	The key to set
+</parameter_description>
+</parameter>
+<parameter name="data">
+<parameter_description> 	The data to set for the key
+</parameter_description>
+</parameter>
+</parameters>
+<return> GNOME_VFS_OK if the operation succeeded, otherwise an error code
+</return>
+</function>
+
+<function name="gnome_vfs_inet_connection_get_fd">
+<description>
+Retrieve the UNIX file descriptor corresponding to @connection.
+
+
+</description>
+<parameters>
+<parameter name="connection">
+<parameter_description> connection to get the file descriptor from
+</parameter_description>
+</parameter>
+</parameters>
+<return> file descriptor
+</return>
+</function>
+
+<function name="gnome_vfs_mime_registered_mime_type_delete">
+<description>
+Delete a mime type for the user which runs this command.
+You can undo this only by calling gnome_vfs_mime_reset
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> string representing the existing type to delete
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_unlink_from_uri">
+<description>
+Unlink @uri (i.e. delete the file).
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> URI of the file to be unlinked
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_async_read">
+<description>
+Read @bytes bytes from the file pointed to be @handle into @buffer.
+When the operation is complete, @callback will be called with the
+result of the operation and @callback_data.
+
+</description>
+<parameters>
+<parameter name="handle">
+<parameter_description> handle for the file to be read
+</parameter_description>
+</parameter>
+<parameter name="buffer">
+<parameter_description> allocated block of memory to read into
+</parameter_description>
+</parameter>
+<parameter name="bytes">
+<parameter_description> number of bytes to read
+</parameter_description>
+</parameter>
+<parameter name="callback">
+<parameter_description> function to be called when the operation is complete
+</parameter_description>
+</parameter>
+<parameter name="callback_data">
+<parameter_description> data to pass @callback
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_uri_get_parent">
+<description>
+Retrieve @uri&apos;s parent URI.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> A GnomeVFSURI.
+</parameter_description>
+</parameter>
+</parameters>
+<return> A pointer to @uri&apos;s parent URI.
+</return>
+</function>
+
+<function name="gnome_vfs_remove_directory_from_uri">
+<description>
+Remove @uri.  @uri must be an empty directory.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> URI of the directory to be removed
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_get_uri_scheme">
+<description>
+Retrieve the scheme used in @uri 
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> a stringified URI
+</parameter_description>
+</parameter>
+</parameters>
+<return> A string containing the scheme
+
+Since: 2.2
+</return>
+</function>
+
+<function name="gnome_vfs_mime_get_short_list_components">
+<description>
+Return an unsorted sorted list of Bonobo_ServerInfo *
+data structures for the requested mime type.	The short list contains
+&quot;select&quot; components recommended for handling this MIME type, appropriate for
+display to the user.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> A const char * containing a mime type, e.g. &quot;image/png&quot;
+</parameter_description>
+</parameter>
+</parameters>
+<return> A GList * where the elements are Bonobo_ServerInfo *
+representing various components to display in the short list for @mime_type.
+</return>
+</function>
+
+<function name="gnome_vfs_async_create_as_channel">
+<description>
+Open @text_uri as a #GIOChannel, creating it as necessary. Once the channel has 
+been established @callback will be called with @callback_data, the result of the 
+operation, and if the result was %GNOME_VFS_OK, a reference to a #GIOChannel pointing
+at @text_uri in @open_mode.
+
+</description>
+<parameters>
+<parameter name="handle_return">
+<parameter_description> A pointer to a pointer to a GnomeVFSHandle object
+</parameter_description>
+</parameter>
+<parameter name="text_uri">
+<parameter_description> string of the URI to open as a #GIOChannel, creating it as necessary
+</parameter_description>
+</parameter>
+<parameter name="open_mode">
+<parameter_description> open for reading, writing, random, etc
+</parameter_description>
+</parameter>
+<parameter name="exclusive">
+<parameter_description> replace the file if it already exists
+</parameter_description>
+</parameter>
+<parameter name="perm">
+<parameter_description> standard POSIX-style permissions bitmask, permissions of created file
+</parameter_description>
+</parameter>
+<parameter name="priority">
+<parameter_description> a value from %GNOME_VFS_PRIORITY_MIN to %GNOME_VFS_PRIORITY_MAX (normally
+should be %GNOME_VFS_PRIORITY_DEFAULT) indicating the priority to assign this job
+in allocating threads from the thread pool.
+</parameter_description>
+</parameter>
+<parameter name="callback">
+<parameter_description> function to be called when the operation is complete
+</parameter_description>
+</parameter>
+<parameter name="callback_data">
+<parameter_description> data to pass @callback
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_application_registry_set_bool_value">
+<description>
+This function will modify those registry values that are of type boolean to
+a value specified by the user.  You will need to call
+gnome_vfs_application_registry_sync to save your changes.
+
+
+</description>
+<parameters>
+<parameter name="app_id">
+<parameter_description>  registry id of the application
+</parameter_description>
+</parameter>
+<parameter name="key">
+<parameter_description> target key
+</parameter_description>
+</parameter>
+<parameter name="value">
+<parameter_description> value you want to set the target key to
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_mime_add_component_to_short_list">
+<description>
+Add a component to the short list for MIME type @mime_type. The short list contains
+components recommended for display as choices to the user for a particular MIME type.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> A const char * containing a mime type, e.g. &quot;application/x-php&quot;
+</parameter_description>
+</parameter>
+<parameter name="iid">
+<parameter_description> const char * containing the component&apos;s OAF IID
+</parameter_description>
+</parameter>
+</parameters>
+<return> A GnomeVFSResult indicating the success of the operation or reporting 
+any errors encountered.
+</return>
+</function>
+
+<function name="load_application_info_from">
+<description>
+filename:  Target filename to application info from.
+user_owned: if application is user owned or not.
+
+This function will load application info from a file and parse through the
+application loading the registry with the information contained in the file.
+
+
+
+</description>
+<parameters>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_mime_add_application_to_short_list">
+<description>
+Add an application to the short list for MIME type @mime_type. The short list contains
+applications recommended for display as choices to the user for a particular MIME type.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> A const char * containing a mime type, e.g. &quot;application/x-php&quot;
+</parameter_description>
+</parameter>
+<parameter name="application_id">
+<parameter_description> const char * containing the application&apos;s id in the MIME database
+</parameter_description>
+</parameter>
+</parameters>
+<return> A GnomeVFSResult indicating the success of the operation or reporting 
+any errors encountered.
+</return>
+</function>
+
+<function name="gnome_vfs_xfer_uri_list">
+<description>
+This function will transfer multiple files to a multiple targets.  Given a
+a source uri(s) and a destination uri(s).   There are a list of options that
+your application can use to control how the transfer is done.
+
+
+</description>
+<parameters>
+<parameter name="source_uri_list">
+<parameter_description> A Glist of uris  (ie file;//)
+</parameter_description>
+</parameter>
+<parameter name="target_uri_list">
+<parameter_description> A GList of uris  
+</parameter_description>
+</parameter>
+<parameter name="xfer_options">
+<parameter_description> These are options you wish to set for the transfer. For
+instance by setting the xfer behavior you can either make a copy or a 
+move.  
+</parameter_description>
+</parameter>
+<parameter name="error_mode">
+<parameter_description>  Decide how to behave if the xfer is interrupted.  For instance
+you could set your application to return an error code in case of an
+interuption.
+</parameter_description>
+</parameter>
+<parameter name="overwrite_mode">
+<parameter_description> How to react if a file your copying is being overwritten.
+</parameter_description>
+</parameter>
+<parameter name="progress_callback">
+<parameter_description>  This is used to monitor the progress of a transfer.
+Common use would be to check to see if the transfer is asking for permission
+to overwrite a file.
+</parameter_description>
+</parameter>
+<parameter name="data">
+<parameter_description> Data to be want passed back in callbacks from the xfer engine
+</parameter_description>
+</parameter>
+</parameters>
+<return> If all goes well it returns GNOME_VFS_OK.  Check GnomeVFSResult for
+other values.
+</return>
+</function>
+
+<function name="gnome_vfs_result_from_errno_code">
+<description>
+Converts a system errno value to a GnomeVFSResult.
+
+
+</description>
+<parameters>
+<parameter name="errno_code">
+<parameter_description> integer of the same type as the system &quot;errno&quot;
+</parameter_description>
+</parameter>
+</parameters>
+<return> a GnomeVFSResult equivalent to @errno_code
+</return>
+</function>
+
+<function name="gnome_vfs_ssl_create">
+<description>
+Creates an SSL socket connection at @handle_return to @host using
+port @port.
+
+
+</description>
+<parameters>
+<parameter name="handle_return">
+<parameter_description> pointer to a GnmoeVFSSSL struct, which will
+contain an allocated GnomeVFSSSL object on return.
+</parameter_description>
+</parameter>
+<parameter name="host">
+<parameter_description> string indicating the host to establish an SSL connection with
+</parameter_description>
+</parameter>
+<parameter name="port">
+<parameter_description> the port number to connect to
+</parameter_description>
+</parameter>
+</parameters>
+<return> GnomeVFSResult indicating the success of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_mime_application_list_free">
+<description>
+Frees lists of GnomeVFSApplications, as returned from functions such
+as gnome_vfs_get_all_applications().
+
+
+</description>
+<parameters>
+<parameter name="list">
+<parameter_description> a GList of GnomeVFSApplication * to be freed
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_async_module_callback_pop">
+<description>
+Remove the temporary async handler for @callback_name most recently
+set with gnome_vfs_async_module_callback_push().  If another
+temporary async handler was previously set on the same thread, it
+becomes the current handler. Otherwise, the default async handler,
+if any, becomes current.
+
+The temporary async handlers are treated as a first-in first-out
+stack.
+
+
+</description>
+<parameters>
+<parameter name="callback_name">
+<parameter_description> The name of the module callback to remove a temporary handler for
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_uri_resolve_relative">
+<description>
+Create a new URI from @relative_reference, relative to @base.
+
+
+</description>
+<parameters>
+<parameter name="base">
+<parameter_description> The base URI.
+</parameter_description>
+</parameter>
+<parameter name="relative_reference">
+<parameter_description> A string representing a possibly relative URI reference
+</parameter_description>
+</parameter>
+</parameters>
+<return> The new URI.
+</return>
+</function>
+
+<function name="gnome_vfs_application_registry_remove_application">
+<description>
+Given the registry id this function will remove all applications that has
+been set by the user.  You will need to call
+gnome_vfs_application_registry_sync to save the changes.
+
+
+</description>
+<parameters>
+<parameter name="app_id">
+<parameter_description>  registry id of the application
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_application_registry_clear_mime_types">
+<description>
+This function will remove the mime types associated with the application.
+Changes are not realized until the  gnome_vfs_application_registry_sync
+function is called to save the changes to the file.
+
+
+</description>
+<parameters>
+<parameter name="app_id">
+<parameter_description> Application id
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_open_uri">
+<description>
+Open @uri according to mode @open_mode.  On return, @handle will then
+contain a pointer to a handle for the open file.
+
+
+</description>
+<parameters>
+<parameter name="handle">
+<parameter_description> A pointer to a pointer to a GnomeVFSHandle object
+</parameter_description>
+</parameter>
+<parameter name="uri">
+<parameter_description> URI to open
+</parameter_description>
+</parameter>
+<parameter name="open_mode">
+<parameter_description> Open mode
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_inet_connection_write">
+<description>
+Write @bytes bytes of data from @buffer to @connection.
+
+
+</description>
+<parameters>
+<parameter name="connection">
+<parameter_description> connection to write data to
+</parameter_description>
+</parameter>
+<parameter name="buffer">
+<parameter_description> data to write to the connection
+</parameter_description>
+</parameter>
+<parameter name="bytes">
+<parameter_description> number of bytes from @buffer to write to @socket
+</parameter_description>
+</parameter>
+<parameter name="bytes_written">
+<parameter_description> pointer to a GnomeVFSFileSize, will contain
+the number of bytes actually written to the connection on return.
+</parameter_description>
+</parameter>
+</parameters>
+<return> GnomeVFSResult indicating the success of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_uri_append_file_name">
+<description>
+Create a new URI obtained by appending @file_name to @uri.  This will take care
+of adding an appropriate directory separator between the end of @uri and
+the start of @file_name if necessary.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> A GnomeVFSURI.
+</parameter_description>
+</parameter>
+<parameter name="filename">
+<parameter_description> any &quot;regular&quot; file name (can include #, /, etc)
+</parameter_description>
+</parameter>
+</parameters>
+<return> The new URI obtained by combining @uri and @path.
+</return>
+</function>
+
+<function name="gnome_vfs_file_info_ref">
+<description>
+Increment reference count
+
+</description>
+<parameters>
+<parameter name="info">
+<parameter_description> Pointer to a file information struct
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_initialized">
+<description>
+Detects if GnomeVFS has already been initialized (GnomeVFS must be
+initialized prior to using any methods or operations).
+
+
+</description>
+<parameters>
+</parameters>
+<return> %TRUE if GnomeVFS has already been initialized
+</return>
+</function>
+
+<function name="gnome_vfs_directory_close">
+<description>
+Close @handle.
+
+
+</description>
+<parameters>
+<parameter name="handle">
+<parameter_description> A directory handle.
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation.
+</return>
+</function>
+
+<function name="gnome_vfs_file_control">
+<description>
+Execute a backend dependent operation specified by the string @operation.
+This is typically used for specialized vfs backends that need additional
+operations that gnome-vfs doesn&apos;t have. Compare it to the unix call ioctl().
+The format of @operation_data depends on the operation. Operation that are
+backend specific are normally namespaced by their module name.
+
+
+</description>
+<parameters>
+<parameter name="handle">
+<parameter_description> handle of the file to affect
+</parameter_description>
+</parameter>
+<parameter name="operation">
+<parameter_description> The operation to execute
+</parameter_description>
+</parameter>
+<parameter name="operation_data">
+<parameter_description> The data needed to execute the operation
+</parameter_description>
+</parameter>
+</parameters>
+<return> an integer representing the success of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_mime_extend_all_applications">
+<description>
+Register @mime_type as being handled by all applications list in @application_ids.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> A const char * containing a mime type, e.g. &quot;application/x-php&quot;
+</parameter_description>
+</parameter>
+<parameter name="application_ids">
+<parameter_description> a GList of const char * containing application ids
+</parameter_description>
+</parameter>
+</parameters>
+<return> A GnomeVFSResult indicating the success of the operation or reporting 
+any errors encountered.
+</return>
+</function>
+
+<function name="gnome_vfs_uri_hash">
+<description>
+Creates an integer value from a GnomeVFSURI, appropriate
+for using as the key to a hash table entry.
+
+
+</description>
+<parameters>
+<parameter name="p">
+<parameter_description> a pointer to a GnomeVFSURI
+</parameter_description>
+</parameter>
+</parameters>
+<return> a hash key corresponding to @p
+</return>
+</function>
+
+<function name="gnome_vfs_close">
+<description>
+Close file associated with @handle.
+
+
+</description>
+<parameters>
+<parameter name="handle">
+<parameter_description> A pointer to a GnomeVFSHandle object
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation.
+</return>
+</function>
+
+<function name="gnome_vfs_get_uri_from_local_path">
+<description>
+Returns a file:/// URI for the local path @local_full_path.
+
+
+</description>
+<parameters>
+<parameter name="local_full_path">
+<parameter_description> a full local filesystem path (i.e. not relative)
+</parameter_description>
+</parameter>
+</parameters>
+<return> the URI corresponding to @local_full_path 
+(NULL for some bad errors).
+</return>
+</function>
+
+<function name="gnome_vfs_async_get_job_limit">
+<description>
+Get the current maximuum allowable number of
+worker threads for Asynch operations.
+
+
+</description>
+<parameters>
+</parameters>
+<return> current maximuum number of threads
+</return>
+</function>
+
+<function name="gnome_vfs_escape_host_and_path_string">
+<description>
+Escapes @path, replacing only special characters that would not
+be found in paths or host name (so &apos;/&apos;, &apos;&amp;&apos;, &apos;=&apos;, &apos;:&apos;, &apos;@&apos; 
+and &apos;?&apos; will not be escaped by this function).
+
+
+</description>
+<parameters>
+<parameter name="path">
+<parameter_description> string to be escaped
+</parameter_description>
+</parameter>
+</parameters>
+<return> a newly allocated string equivalent to @path but
+with non-path/host characters escaped
+</return>
+</function>
+
+<function name="gnome_vfs_create">
+<description>
+Create @uri according to mode @open_mode.  On return, @handle will then
+contain a pointer to a handle for the open file.
+
+
+</description>
+<parameters>
+<parameter name="handle">
+<parameter_description> A pointer to a pointer to a GnomeVFSHandle object
+</parameter_description>
+</parameter>
+<parameter name="text_uri">
+<parameter_description> String representing the URI to create
+</parameter_description>
+</parameter>
+<parameter name="open_mode">
+<parameter_description> mode to leave the file opened in after creation (or %GNOME_VFS_OPEN_MODE_NONE
+to leave the file closed after creation)
+</parameter_description>
+</parameter>
+<parameter name="exclusive">
+<parameter_description> Whether the file should be created in &quot;exclusive&quot; mode:
+i.e. if this flag is nonzero, operation will fail if a file with the
+same name already exists.
+</parameter_description>
+</parameter>
+<parameter name="perm">
+<parameter_description> Bitmap representing the permissions for the newly created file
+(Unix style).
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_mime_set_value">
+<description>
+This function is going to set the value
+associated to the key and it will save it
+to the user&apos; file if necessary.
+You should not free the key/values passed to
+this function. They are used internally.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> a mime type.
+</parameter_description>
+</parameter>
+<parameter name="key">
+<parameter_description> a key to store the value in.
+</parameter_description>
+</parameter>
+<parameter name="value">
+<parameter_description> the value to store in the key.
+</parameter_description>
+</parameter>
+</parameters>
+<return> GNOME_VFS_OK if the operation succeeded, otherwise an error code
+
+</return>
+</function>
+
+<function name="gnome_vfs_mime_remove_component_from_list">
+<description>
+Remove a component specified by iid from a list of Bonobo_ServerInfos.
+
+
+</description>
+<parameters>
+<parameter name="components">
+<parameter_description> A GList * whose nodes are Bonobo_ServerInfos, such as the
+result of gnome_vfs_mime_get_short_list_components().
+</parameter_description>
+</parameter>
+<parameter name="iid">
+<parameter_description> The iid of a component to remove from @components.
+</parameter_description>
+</parameter>
+<parameter name="did_remove">
+<parameter_description> If non-NULL, this is filled in with TRUE if the component
+was found in the list, FALSE otherwise.
+</parameter_description>
+</parameter>
+</parameters>
+<return> The modified list. If the component is not found, the list will 
+be unchanged.
+</return>
+</function>
+
+<function name="gnome_vfs_is_executable_command_string">
+<description>
+Checks if @command_string starts with the full path of an executable file
+or an executable in $PATH.
+
+
+</description>
+<parameters>
+<parameter name="command_string">
+<parameter_description>
+</parameter_description>
+</parameter>
+</parameters>
+<return> TRUE if command_string started with and executable file, 
+FALSE otherwise.
+</return>
+</function>
+
+<function name="gnome_vfs_uri_set_user_name">
+<description>
+Set @user_name as the user name for @uri.
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> A GnomeVFSURI.
+</parameter_description>
+</parameter>
+<parameter name="user_name">
+<parameter_description> A string representing a user name on the host accessed by @uri.
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_uri_ref">
+<description>
+Increment @uri&apos;s reference count.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> A GnomeVFSURI.
+</parameter_description>
+</parameter>
+</parameters>
+<return> @uri.
+</return>
+</function>
+
+<function name="gnome_vfs_write">
+<description>
+Write @bytes into the file opened through @handle.  As with Unix system
+calls, the number of bytes written can effectively be less than @bytes on
+return and will be stored in @bytes_written.
+
+
+</description>
+<parameters>
+<parameter name="handle">
+<parameter_description> Handle of the file to write data to
+</parameter_description>
+</parameter>
+<parameter name="buffer">
+<parameter_description> Pointer to the buffer containing the data to be written
+</parameter_description>
+</parameter>
+<parameter name="bytes">
+<parameter_description> Number of bytes to write
+</parameter_description>
+</parameter>
+<parameter name="bytes_written">
+<parameter_description> Pointer to a variable that will hold the number of bytes
+effectively written on return.
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_application_registry_sync">
+<description>
+This function will sync the registry.  Typically you would use this function
+after a modification of the registry.  When you modify the registry a dirty
+flag is set.  Calling this function will save your modifications to disk and
+reset the flag.
+
+If successful, will return GNOME_VFS_OK
+
+
+</description>
+<parameters>
+</parameters>
+<return> GnomeVFSResult
+
+</return>
+</function>
+
+<function name="gnome_vfs_uri_list_copy">
+<description>
+Creates a duplicate of @list, and references each member of
+that list.
+
+
+</description>
+<parameters>
+<parameter name="list">
+<parameter_description> list of GnomeVFSURI elements
+</parameter_description>
+</parameter>
+</parameters>
+<return> a newly referenced duplicate of @list
+</return>
+</function>
+
+<function name="gnome_vfs_mime_remove_component_from_short_list">
+<description>
+Remove a component from the short list for MIME type @mime_type. The short list contains
+components recommended for display as choices to the user for a particular MIME type.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> A const char * containing a mime type, e.g. &quot;application/x-php&quot;
+</parameter_description>
+</parameter>
+<parameter name="iid">
+<parameter_description> const char * containing the component&apos;s OAF IID
+</parameter_description>
+</parameter>
+</parameters>
+<return> A GnomeVFSResult indicating the success of the operation or reporting 
+any errors encountered.
+</return>
+</function>
+
+<function name="gnome_vfs_uri_list_unref">
+<description>
+Decrements the reference count of the items in @list by one.
+Note that the list is *not freed* even if each member of the list
+is freed.
+
+
+</description>
+<parameters>
+<parameter name="list">
+<parameter_description> list of GnomeVFSURI elements
+</parameter_description>
+</parameter>
+</parameters>
+<return> @list
+</return>
+</function>
+
+<function name="gnome_vfs_application_registry_reload">
+<description>
+If this function is called for the first time it will initialize the
+registry.  Subsequent calls to the function will clear out the current
+registry contents and load registry contents from the save file.  Make
+certain that you&apos;ve saved your registry before calling this function.  It
+will destroy unsaved changes.
+
+
+</description>
+<parameters>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_context_peek_current">
+<description>
+Get the currently active context. It shouldn&apos;t be
+manipulated but can be compared to context&apos;s the module
+holds to determine whether they are active.
+
+
+</description>
+<parameters>
+</parameters>
+<return> the currently active #GnomeVFSContext
+</return>
+</function>
+
+<function name="gnome_vfs_file_info_copy">
+<description>
+Copy information from @src into @dest.
+
+</description>
+<parameters>
+<parameter name="dest">
+<parameter_description> Pointer to a struct to copy @src&apos;s information into
+</parameter_description>
+</parameter>
+<parameter name="src">
+<parameter_description> Pointer to the information to be copied into @dest
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="hack_file_exists">
+<description>
+
+</description>
+<parameters>
+<parameter name="filename">
+<parameter_description> pathname to test for existance.
+</parameter_description>
+</parameter>
+</parameters>
+<return>true if filename exists
+</return>
+</function>
+
+<function name="get_keys_foreach">
+<description>
+key:
+user_data:
+
+FIXME: I have no idea what this function does.
+
+</description>
+<parameters>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_mime_id_list_from_component_list">
+<description>
+Create a list of component iids from a list of Bonobo_ServerInfos.
+
+
+</description>
+<parameters>
+<parameter name="components">
+<parameter_description> A GList * whose nodes are Bonobo_ServerInfos, such as the
+result of gnome_vfs_mime_get_short_list_components().
+</parameter_description>
+</parameter>
+</parameters>
+<return> A new list where each Bonobo_ServerInfo in the original
+list is replaced by a char * with the component&apos;s iid. The original list is
+not modified.
+</return>
+</function>
+
+<function name="gnome_vfs_metadata_get_string">
+<description>
+Gets the piece of string metadata associated with @key.
+
+
+</description>
+<parameters>
+<parameter name="self">
+<parameter_description> Metadata object to get the property of
+</parameter_description>
+</parameter>
+<parameter name="key">
+<parameter_description> key to retrieve
+</parameter_description>
+</parameter>
+</parameters>
+<return> the string associated with @key
+</return>
+</function>
+
+<function name="gnome_vfs_async_create_uri">
+<description>
+Create a file at @uri according to mode @open_mode, with permissions @perm (in
+the standard UNIX packed bit permissions format). When the create has been completed
+@callback will be called with the result code and @callback_data.
+
+</description>
+<parameters>
+<parameter name="handle_return">
+<parameter_description> A pointer to a pointer to a GnomeVFSHandle object
+</parameter_description>
+</parameter>
+<parameter name="uri">
+<parameter_description> the URI to create a file at
+</parameter_description>
+</parameter>
+<parameter name="open_mode">
+<parameter_description> mode to leave the file opened in after creation (or %GNOME_VFS_OPEN_MODE_NONE
+to leave the file closed after creation)
+</parameter_description>
+</parameter>
+<parameter name="exclusive">
+<parameter_description> Whether the file should be created in &quot;exclusive&quot; mode:
+i.e. if this flag is nonzero, operation will fail if a file with the
+same name already exists.
+</parameter_description>
+</parameter>
+<parameter name="perm">
+<parameter_description> Bitmap representing the permissions for the newly created file
+(Unix style).
+</parameter_description>
+</parameter>
+<parameter name="priority">
+<parameter_description> a value from %GNOME_VFS_PRIORITY_MIN to %GNOME_VFS_PRIORITY_MAX (normally
+should be %GNOME_VFS_PRIORITY_DEFAULT) indicating the priority to assign this job
+in allocating threads from the thread pool.
+</parameter_description>
+</parameter>
+<parameter name="callback">
+<parameter_description> function to be called when the operation is complete
+</parameter_description>
+</parameter>
+<parameter name="callback_data">
+<parameter_description> data to pass @callback
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_application_registry_init">
+<description>
+This function initializes the gnome-vfs application registry.  
+
+</description>
+<parameters>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_application_registry_supports_mime_type">
+<description>
+Use this function to see if there is an application associated with a given
+mime type.  The function will return true or false.
+
+
+</description>
+<parameters>
+<parameter name="app_id">
+<parameter_description> registry id of application
+</parameter_description>
+</parameter>
+<parameter name="mime_type">
+<parameter_description> mime type string
+</parameter_description>
+</parameter>
+</parameters>
+<return> TRUE if @app_id supports @mime_type, otherwise FALSE.
+
+</return>
+</function>
+
+<function name="gnome_vfs_mime_get_value">
+<description>
+This function retrieves the value associated with @key in
+the given GnomeMimeContext.  The string is private, you
+should not free the result.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> a mime type.
+</parameter_description>
+</parameter>
+<parameter name="key">
+<parameter_description> A key to lookup for the given mime-type
+</parameter_description>
+</parameter>
+</parameters>
+<return> GNOME_VFS_OK if the operation succeeded, otherwise an error code
+</return>
+</function>
+
+<function name="_gnome_vfs_process_signal">
+<description>
+Send signal @signal_number to the specified @process.
+
+
+</description>
+<parameters>
+<parameter name="process">
+<parameter_description> A launched process
+</parameter_description>
+</parameter>
+<parameter name="signal_number">
+<parameter_description> A signal number
+</parameter_description>
+</parameter>
+</parameters>
+<return> A numeric value reporting the result of the operation.
+</return>
+</function>
+
+<function name="gnome_vfs_truncate_handle">
+<description>
+Truncate the file pointed to be @handle to be only @length bytes. 
+Data past @length bytes will be discarded.
+
+
+</description>
+<parameters>
+<parameter name="handle">
+<parameter_description> a handle to the file to be truncated
+</parameter_description>
+</parameter>
+<parameter name="length">
+<parameter_description> length of the new file the handle is open to
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_application_registry_peek_value">
+<description>
+This will return the value associated with @key for @app_id in the
+application registry. There is no need to free the return value.
+
+
+</description>
+<parameters>
+<parameter name="app_id">
+<parameter_description> the application ID for which to look up a value
+</parameter_description>
+</parameter>
+<parameter name="key">
+<parameter_description> the key to look up
+</parameter_description>
+</parameter>
+</parameters>
+<return> the value associated with the key, or NULL if there is no
+associated value
+
+</return>
+</function>
+
+<function name="gnome_vfs_async_load_directory">
+<description>
+Read the contents of the directory at @text_uri, passing back GnomeVFSFileInfo 
+structs about each file in the directory to @callback. @items_per_notification
+files will be processed between each call to @callback.
+
+</description>
+<parameters>
+<parameter name="handle_return">
+<parameter_description> when the function returns will point to a handle for
+the async operation.
+</parameter_description>
+</parameter>
+<parameter name="text_uri">
+<parameter_description> string representing the URI of the directory to be loaded
+</parameter_description>
+</parameter>
+<parameter name="options">
+<parameter_description> packed boolean type providing control over various details
+of the get_file_info operation.
+</parameter_description>
+</parameter>
+<parameter name="items_per_notification">
+<parameter_description> number of files to process in a row before calling @callback
+</parameter_description>
+</parameter>
+<parameter name="priority">
+<parameter_description> a value from %GNOME_VFS_PRIORITY_MIN to %GNOME_VFS_PRIORITY_MAX (normally
+should be %GNOME_VFS_PRIORITY_DEFAULT) indicating the priority to assign this job
+in allocating threads from the thread pool.
+</parameter_description>
+</parameter>
+<parameter name="callback">
+<parameter_description> function to be called when the operation is complete
+</parameter_description>
+</parameter>
+<parameter name="callback_data">
+<parameter_description> data to pass @callback
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_module_callback_push">
+<description>
+Set @callback as a temprary handler for @callback_name. @callback
+will be called with @callback_data on the same thread as the
+gnome-vfs operation that invokes it. The temporary handler is set
+per-thread.
+
+gnome_vfs_module_callback_pop() removes the most recently set
+temporary handler. The temporary handlers are treated as a first-in
+first-out stack.
+
+Use this function to set a temporary callback handler for a single
+call or a few calls. You can use
+gnome_vfs_module_callback_set_default() to set a callback function
+that will establish a permanent global setting for all threads
+instead.
+
+Note: @destroy_notify may be called on any thread - it is not
+guaranteed to be called on the main thread.
+
+
+</description>
+<parameters>
+<parameter name="callback_name">
+<parameter_description> The name of the module callback to set temporarily
+</parameter_description>
+</parameter>
+<parameter name="callback">
+<parameter_description> The function to call when the callback is invoked
+</parameter_description>
+</parameter>
+<parameter name="callback_data">
+<parameter_description> Pointer to pass as the @callback_data argument to @callback
+</parameter_description>
+</parameter>
+<parameter name="destroy_notify">
+<parameter_description> Function to call when @callback_data is to be freed.
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_get_mime_type_from_uri">
+<description>
+Tries to guess the mime type of the file @uri by
+checking the file name extension. Works on non-existent
+files.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> A file uri.
+</parameter_description>
+</parameter>
+</parameters>
+<return>the mime-type for this filename.
+</return>
+</function>
+
+<function name="gnome_vfs_uri_get_toplevel">
+<description>
+Retrieve the toplevel URI in @uri.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> A GnomeVFSURI.
+</parameter_description>
+</parameter>
+</parameters>
+<return> A pointer to the toplevel URI object.
+</return>
+</function>
+
+<function name="gnome_vfs_file_info_list_unref">
+<description>
+Decrements the reference count of the items in @list by one.
+Note that the list is *not freed* even if each member of the list
+is freed.
+
+
+</description>
+<parameters>
+<parameter name="list">
+<parameter_description> list of GnomeVFSFileInfo elements
+</parameter_description>
+</parameter>
+</parameters>
+<return> @list
+</return>
+</function>
+
+<function name="gnome_vfs_mime_get_icon">
+<description>
+Query the MIME database for an icon representing the specified MIME type.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> A const char * containing a  MIME type
+</parameter_description>
+</parameter>
+</parameters>
+<return> The filename of the icon as listed in the MIME database. This is
+usually a filename without path information, e.g. &quot;i-chardev.png&quot;, and sometimes
+does not have an extension, e.g. &quot;i-regular&quot; if the icon is supposed to be image
+type agnostic between icon themes. Icons are generic, and not theme specific. These
+will not necessarily match with the icons a user sees in Nautilus, you have been warned.
+</return>
+</function>
+
+<function name="gnome_vfs_get_file_info_from_handle">
+<description>
+Retrieve information about an open file.  The information will be stored in
+@info.
+
+
+</description>
+<parameters>
+<parameter name="handle">
+<parameter_description> Handle of the file for which information must be retrieved
+</parameter_description>
+</parameter>
+<parameter name="info">
+<parameter_description> Pointer to a GnomeVFSFileInfo object that will hold the information
+for the file on return
+</parameter_description>
+</parameter>
+<parameter name="options">
+<parameter_description> Options for retrieving file information
+to retrieve for the file
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_application_registry_get_applications">
+<description>
+This will return all applications from the registry that are associated with
+the given mime type string, if NULL it returns all applications.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description>  mime type string
+</parameter_description>
+</parameter>
+</parameters>
+<return> a list of the application IDs for all applications which
+support the given mime type.
+
+</return>
+</function>
+
+<function name="gnome_vfs_open">
+<description>
+Open @text_uri according to mode @open_mode.  On return, @handle will then
+contain a pointer to a handle for the open file.
+
+
+</description>
+<parameters>
+<parameter name="handle">
+<parameter_description> A pointer to a pointer to a GnomeVFSHandle object
+</parameter_description>
+</parameter>
+<parameter name="text_uri">
+<parameter_description> String representing the URI to open
+</parameter_description>
+</parameter>
+<parameter name="open_mode">
+<parameter_description> Open mode
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_mime_remove_extension">
+<description>
+Removes a file extension from the specificed MIME type in the MIME database.
+
+
+</description>
+<parameters>
+<parameter name="extension">
+<parameter_description> The extension to remove
+</parameter_description>
+</parameter>
+<parameter name="mime_type">
+<parameter_description> The mime type to remove the extension from
+</parameter_description>
+</parameter>
+</parameters>
+<return> GnomeVFSResult indicating the success of the operation or any
+errors that may have occurred.
+</return>
+</function>
+
+<function name="gnome_vfs_async_open">
+<description>
+Open @text_uri according to mode @open_mode.  On return, @handle_return will
+contain a pointer to the operation. Once the file has been successfully opened,
+@callback will be called with the GnomeVFSResult.
+
+
+</description>
+<parameters>
+<parameter name="handle_return">
+<parameter_description> A pointer to a pointer to a GnomeVFSHandle object
+</parameter_description>
+</parameter>
+<parameter name="text_uri">
+<parameter_description> string of the URI to open
+</parameter_description>
+</parameter>
+<parameter name="open_mode">
+<parameter_description> Open mode
+</parameter_description>
+</parameter>
+<parameter name="priority">
+<parameter_description> a value from %GNOME_VFS_PRIORITY_MIN to %GNOME_VFS_PRIORITY_MAX (normally
+should be %GNOME_VFS_PRIORITY_DEFAULT) indicating the priority to assign this job
+in allocating threads from the thread pool.
+</parameter_description>
+</parameter>
+<parameter name="callback">
+<parameter_description> function to be called when the operation is complete
+</parameter_description>
+</parameter>
+<parameter name="callback_data">
+<parameter_description> data to pass @callback
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_get_volume_free_space">
+<description>
+Stores in @size the amount of free space on a volume.
+This only works for local file systems with the file: scheme.
+
+
+</description>
+<parameters>
+<parameter name="vfs_uri">
+<parameter_description>
+</parameter_description>
+</parameter>
+<parameter name="size">
+<parameter_description>
+</parameter_description>
+</parameter>
+</parameters>
+<return> GNOME_VFS_OK on success, otherwise an error code
+</return>
+</function>
+
+<function name="gnome_vfs_get_mime_type_for_data">
+<description>
+Tries to guess the mime type of the data in @data
+using the magic patterns.
+
+
+</description>
+<parameters>
+<parameter name="data">
+<parameter_description> A pointer to data in memory.
+</parameter_description>
+</parameter>
+<parameter name="data_size">
+<parameter_description> Size of the data.
+</parameter_description>
+</parameter>
+</parameters>
+<return>the mime-type for this filename.
+</return>
+</function>
+
+<function name="gnome_vfs_module_callback_pop">
+<description>
+Remove the temporary handler for @callback_name most recently set
+with gnome_vfs_module_callback_push().  If another temporary
+handler was previously set on the same thread, it becomes the
+current handler. Otherwise, the default handler, if any, becomes
+current. 
+
+The temporary handlers are treated as a first-in first-out
+stack.
+
+
+</description>
+<parameters>
+<parameter name="callback_name">
+<parameter_description> The name of the module callback to remove a temporary handler for
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_uri_set_host_name">
+<description>
+Set @host_name as the host name accessed by @uri.
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> A GnomeVFSURI.
+</parameter_description>
+</parameter>
+<parameter name="host_name">
+<parameter_description> A string representing a host name.
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="get_key_name">
+<description>
+Hash table function that adds the name of the mime type
+to the supplied GList.
+
+
+</description>
+<parameters>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_check_same_fs">
+<description>
+Return %TRUE if @source and @target are on the same file system.
+
+
+</description>
+<parameters>
+<parameter name="source">
+<parameter_description> A URI
+</parameter_description>
+</parameter>
+<parameter name="target">
+<parameter_description> Another URI
+</parameter_description>
+</parameter>
+<parameter name="same_fs_return">
+<parameter_description> Pointer to a boolean variable which will be set to %TRUE
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation.
+</return>
+</function>
+
+<function name="gnome_vfs_ssl_to_socket">
+<description>
+Wrapper an SSL socket inside a standard GnomeVFSSocket.
+
+
+</description>
+<parameters>
+<parameter name="ssl">
+<parameter_description> SSL socket to convert into a standard socket
+</parameter_description>
+</parameter>
+</parameters>
+<return> a newly allocated GnomeVFSSocket corresponding to @ssl.
+</return>
+</function>
+
+<function name="real_peek_value">
+<description>
+@application: registry application
+@key: target key
+
+
+</description>
+<parameters>
+</parameters>
+<return> the value associated with the key, or NULL if there is no
+associated value.
+
+This function looks and returns the value of the target key in the registry
+application
+
+</return>
+</function>
+
+<function name="gnome_vfs_is_primary_thread">
+<description>
+Check if the current thread is the thread with the main glib event loop.
+
+
+</description>
+<parameters>
+</parameters>
+<return> %TRUE if the current thread is the thread with the 
+main glib event loop
+</return>
+</function>
+
+<function name="gnome_vfs_truncate_uri">
+<description>
+Truncate the file at @uri to be only @length bytes. Data past @length
+bytes will be discarded.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> URI of the file to be truncated
+</parameter_description>
+</parameter>
+<parameter name="length">
+<parameter_description> length of the new file at @uri
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_xfer_delete_list">
+<description>
+Unlink items in the list @source_uri_list from their filesystems.
+
+
+</description>
+<parameters>
+<parameter name="source_uri_list">
+<parameter_description>  This is a list containing uris
+</parameter_description>
+</parameter>
+<parameter name="error_mode">
+<parameter_description>  Decide how you want to deal with interruptions
+</parameter_description>
+</parameter>
+<parameter name="xfer_options">
+<parameter_description> Set whatever transfer options you need.
+</parameter_description>
+</parameter>
+<parameter name="progress_callback">
+<parameter_description> Callback to check on progress of transfer.
+</parameter_description>
+</parameter>
+<parameter name="data">
+<parameter_description> Data to be want passed back in callbacks from the xfer engine
+</parameter_description>
+</parameter>
+</parameters>
+<return> %GNOME_VFS_OK if successful, or the appropriate error code otherwise
+</return>
+</function>
+
+<function name="gnome_vfs_socket_buffer_flush">
+<description>
+Write all outstanding data to @socket_buffer.
+
+
+</description>
+<parameters>
+<parameter name="socket_buffer">
+<parameter_description> buffer to flush
+</parameter_description>
+</parameter>
+</parameters>
+<return> GnomeVFSResult indicating the success of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_file_info_new">
+<description>
+Allocate and initialize a new file information struct.
+
+
+</description>
+<parameters>
+</parameters>
+<return> A pointer to the new file information struct.
+</return>
+</function>
+
+<function name="gnome_vfs_async_set_file_info">
+<description>
+Set &quot;file info&quot; details about the file at @uri, such as permissions, name,
+owner, and modification time.
+
+</description>
+<parameters>
+<parameter name="handle_return">
+<parameter_description> when the function returns will point to a handle for
+the async operation.
+</parameter_description>
+</parameter>
+<parameter name="uri">
+<parameter_description> the URI to set the file info of
+</parameter_description>
+</parameter>
+<parameter name="info">
+<parameter_description> the struct containing new information about the file
+</parameter_description>
+</parameter>
+<parameter name="mask">
+<parameter_description> control which fields of @info are changed about the file at @uri
+</parameter_description>
+</parameter>
+<parameter name="options">
+<parameter_description> packed boolean type providing control over various details
+of the set_file_info operation.
+</parameter_description>
+</parameter>
+<parameter name="priority">
+<parameter_description> a value from %GNOME_VFS_PRIORITY_MIN to %GNOME_VFS_PRIORITY_MAX (normally
+should be %GNOME_VFS_PRIORITY_DEFAULT) indicating the priority to assign this job
+in allocating threads from the thread pool.
+</parameter_description>
+</parameter>
+<parameter name="callback">
+<parameter_description> function to be called when the operation is complete
+</parameter_description>
+</parameter>
+<parameter name="callback_data">
+<parameter_description> data to pass @callback
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_directory_visit_uri">
+<description>
+Visit @uri, retrieving information as specified by @info_options. 
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> URI to start from
+</parameter_description>
+</parameter>
+<parameter name="info_options">
+<parameter_description> Options specifying what kind of file information must be
+retrieved
+</parameter_description>
+</parameter>
+<parameter name="visit_options">
+<parameter_description> Options specifying the type of visit
+</parameter_description>
+</parameter>
+<parameter name="callback">
+<parameter_description> Callback to be called for every visited file
+</parameter_description>
+</parameter>
+<parameter name="data">
+<parameter_description> Data to be passed to @callback at each iteration
+</parameter_description>
+</parameter>
+</parameters>
+<return> A result code indicating whether the operation succeeded. 
+
+</return>
+</function>
+
+<function name="gnome_vfs_read_entire_file">
+<description>
+Reads an entire file into memory for convenience. Beware accidentally
+loading large files into memory with this function.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> URI of the file to read
+</parameter_description>
+</parameter>
+<parameter name="file_size">
+<parameter_description> after reading the file, contains the size of the file read
+</parameter_description>
+</parameter>
+<parameter name="file_contents">
+<parameter_description> contains the file_size bytes, the contents of the file at @uri.
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation
+
+Since: 2.2
+</return>
+</function>
+
+<function name="gnome_vfs_uri_unref">
+<description>
+Decrement @uri&apos;s reference count.  If the reference count reaches zero,
+@uri is destroyed.
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> A GnomeVFSURI.
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_check_same_fs_uris">
+<description>
+Check if @source_uri and @target_uri are on the same file system.
+
+
+</description>
+<parameters>
+<parameter name="source_uri">
+<parameter_description> A URI
+</parameter_description>
+</parameter>
+<parameter name="target_uri">
+<parameter_description> Another URI
+</parameter_description>
+</parameter>
+<parameter name="same_fs_return">
+<parameter_description> Pointer to a boolean variable which will be set to %TRUE
+if @source_uri and @target_uri are on the same file system on return.
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation.
+</return>
+</function>
+
+<function name="gnome_vfs_tell">
+<description>
+Return the current position on @handle. This is the point in the file
+pointed to by handle that reads and writes will occur on.
+
+
+</description>
+<parameters>
+<parameter name="handle">
+<parameter_description> Handle for which the current position must be retrieved
+</parameter_description>
+</parameter>
+<parameter name="offset_return">
+<parameter_description> Pointer to a variable that will contain the current position
+on return
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_uri_dup">
+<description>
+Duplicate @uri.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> A GnomeVFSURI.
+</parameter_description>
+</parameter>
+</parameters>
+<return> A pointer to a new URI that is exactly the same as @uri.
+</return>
+</function>
+
+<function name="gnome_vfs_file_info_list_free">
+<description>
+Decrements the reference count of each member of @list by one,
+and frees the list itself.
+
+</description>
+<parameters>
+<parameter name="list">
+<parameter_description> list of GnomeVFSFileInfo elements
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_mime_get_default_action">
+<description>
+Query the MIME database for default action associated with a particular MIME type @mime_type.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> A const char * containing a mime type, e.g. &quot;application/x-php&quot;
+</parameter_description>
+</parameter>
+</parameters>
+<return> A GnomeVFSMimeAction representing the default action to perform upon
+file of type @mime_type.
+</return>
+</function>
+
+<function name="gnome_vfs_mime_get_key_list">
+<description>
+Gets a list of all keys associated with @mime_type.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> the MIME type to lookup
+</parameter_description>
+</parameter>
+</parameters>
+<return> a GList of const char * representing keys associated
+with @mime_type
+</return>
+</function>
+
+<function name="gnome_vfs_async_load_directory_uri">
+<description>
+Read the contents of the directory at @uri, passing back GnomeVFSFileInfo structs
+about each file in the directory to @callback. @items_per_notification
+files will be processed between each call to @callback.
+
+</description>
+<parameters>
+<parameter name="handle_return">
+<parameter_description> when the function returns will point to a handle for
+the async operation.
+</parameter_description>
+</parameter>
+<parameter name="uri">
+<parameter_description> string representing the URI of the directory to be loaded
+</parameter_description>
+</parameter>
+<parameter name="options">
+<parameter_description> packed boolean type providing control over various details
+of the get_file_info operation.
+</parameter_description>
+</parameter>
+<parameter name="items_per_notification">
+<parameter_description> number of files to process in a row before calling @callback
+</parameter_description>
+</parameter>
+<parameter name="priority">
+<parameter_description> a value from %GNOME_VFS_PRIORITY_MIN to %GNOME_VFS_PRIORITY_MAX (normally
+should be %GNOME_VFS_PRIORITY_DEFAULT) indicating the priority to assign this job
+in allocating threads from the thread pool.
+</parameter_description>
+</parameter>
+<parameter name="callback">
+<parameter_description> function to be called when the operation is complete
+</parameter_description>
+</parameter>
+<parameter name="callback_data">
+<parameter_description> data to pass @callback
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_uri_exists">
+<description>
+Check if the URI points to an existing entity.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> A URI
+</parameter_description>
+</parameter>
+</parameters>
+<return> TRUE if URI exists.
+</return>
+</function>
+
+<function name="gnome_vfs_cancellation_destroy">
+<description>
+Destroy @cancellation.
+
+</description>
+<parameters>
+<parameter name="cancellation">
+<parameter_description> A GnomeVFSCancellation object
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_mime_shutdown">
+<description>
+Unload the MIME database from memory.
+
+</description>
+<parameters>
+</parameters>
+<return></return>
+</function>
+
+<function name="_gnome_vfs_process_new">
+<description>
+Launch a new process.  @init_func is called immediately after calling
+fork(), and before closing the file descriptors and executing the program in
+the new process.
+
+
+</description>
+<parameters>
+<parameter name="file_name">
+<parameter_description> Name of the executable.
+</parameter_description>
+</parameter>
+<parameter name="argv">
+<parameter_description> NULL-terminated parameter list.
+</parameter_description>
+</parameter>
+<parameter name="use_search_path">
+<parameter_description> If TRUE, use the `PATH&apos; environment variable to locate
+the executable.
+</parameter_description>
+</parameter>
+<parameter name="close_file_descriptors">
+<parameter_description> If TRUE, close all the open file descriptors.
+except stdio, stdin and stderr before launching the process.
+</parameter_description>
+</parameter>
+<parameter name="init_func">
+<parameter_description> Function to be called before launching the process.
+</parameter_description>
+</parameter>
+<parameter name="init_data">
+<parameter_description> Value to pass to @init_func.
+</parameter_description>
+</parameter>
+<parameter name="callback">
+<parameter_description> Function to invoke when the process die.
+</parameter_description>
+</parameter>
+<parameter name="callback_data">
+<parameter_description> Data to pass to @callback when the process dies.
+</parameter_description>
+</parameter>
+</parameters>
+<return> An opaque structure describing the launched process.
+</return>
+</function>
+
+<function name="gnome_vfs_file_info_clear">
+<description>
+Clear @info so that it&apos;s ready to accept new data. This is
+supposed to be used when @info already contains meaningful information which
+we want to replace.
+
+</description>
+<parameters>
+<parameter name="info">
+<parameter_description> Pointer to a file information struct
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_mime_id_in_component_list">
+<description>
+Check whether a component iid is in a list of Bonobo_ServerInfos.
+
+
+</description>
+<parameters>
+<parameter name="iid">
+<parameter_description> A component iid.
+</parameter_description>
+</parameter>
+<parameter name="components">
+<parameter_description> A GList * whose nodes are Bonobo_ServerInfos, such as the
+result of gnome_vfs_mime_get_short_list_components().
+</parameter_description>
+</parameter>
+</parameters>
+<return> TRUE if a component whose iid matches @iid is in @components.
+</return>
+</function>
+
+<function name="gnome_vfs_inet_connection_to_socket_buffer">
+<description>
+Wrapper @connection inside a standard GnomeVFSSocketBuffer for convenience.
+
+
+</description>
+<parameters>
+<parameter name="connection">
+<parameter_description> connection to convert to wrapper in a GnomeVFSSocketBuffer
+</parameter_description>
+</parameter>
+</parameters>
+<return> a newly created GnomeVFSSocketBuffer around @connection.
+</return>
+</function>
+
+<function name="gnome_vfs_mime_id_in_application_list">
+<description>
+Check whether an application id is in a list of GnomeVFSMimeApplications.
+
+
+</description>
+<parameters>
+<parameter name="id">
+<parameter_description> An application id.
+</parameter_description>
+</parameter>
+<parameter name="applications">
+<parameter_description> A GList * whose nodes are GnomeVFSMimeApplications, such as the
+result of gnome_vfs_mime_get_short_list_applications().
+</parameter_description>
+</parameter>
+</parameters>
+<return> TRUE if an application whose id matches @id is in @applications.
+</return>
+</function>
+
+<function name="gnome_vfs_inet_connection_close">
+<description>
+Closes @connection, freeing all used resources.
+
+</description>
+<parameters>
+<parameter name="connection">
+<parameter_description> connection to close
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_ssl_enabled">
+<description>
+Checks whether GnomeVFS was compiled with SSL support.
+
+
+</description>
+<parameters>
+</parameters>
+<return> %TRUE if GnomeVFS was compiled with SSL support,
+otherwise %FALSE.
+</return>
+</function>
+
+<function name="gnome_vfs_async_close">
+<description>
+Close a handle opened with gnome_vfs_async_open(). When the close
+has completed, @callback will be called with @callback_data and
+the result of the operation.
+
+</description>
+<parameters>
+<parameter name="handle">
+<parameter_description> async handle to close
+</parameter_description>
+</parameter>
+<parameter name="callback">
+<parameter_description> function to be called when the operation is complete
+</parameter_description>
+</parameter>
+<parameter name="callback_data">
+<parameter_description> data to pass @callback
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_mime_type_from_name_or_default">
+<description>
+This routine tries to determine the mime-type of the filename
+only by looking at the filename from the GNOME database of mime-types.
+
+
+</description>
+<parameters>
+<parameter name="filename">
+<parameter_description> A filename (the file does not necesarily exist).
+</parameter_description>
+</parameter>
+<parameter name="defaultv">
+<parameter_description> A default value to be returned if no match is found
+</parameter_description>
+</parameter>
+</parameters>
+<return>the mime-type of the @filename.  If no value could be
+determined, it will return @defaultv.
+</return>
+</function>
+
+<function name="gnome_vfs_uri_list_parse">
+<description>
+Extracts a list of #GnomeVFSURI objects from a standard text/uri-list,
+such as one you would get on a drop operation.  Use
+#gnome_vfs_uri_list_free when you are done with the list.
+
+
+</description>
+<parameters>
+<parameter name="uri_list">
+<parameter_description>
+</parameter_description>
+</parameter>
+</parameters>
+<return> A GList of GnomeVFSURIs
+</return>
+</function>
+
+<function name="gnome_vfs_directory_open">
+<description>
+Open directory @text_uri for reading.  On return, @*handle will point to
+a %GnomeVFSDirectoryHandle object which can be used to read the directory
+entries one by one.
+
+
+</description>
+<parameters>
+<parameter name="handle">
+<parameter_description> A pointer to a pointer to a GnomeVFSDirectoryHandle object
+</parameter_description>
+</parameter>
+<parameter name="text_uri">
+<parameter_description> String representing the URI to open
+</parameter_description>
+</parameter>
+<parameter name="options">
+<parameter_description> Options for reading file information
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_mime_remove_application_from_list">
+<description>
+Remove an application specified by id from a list of GnomeVFSMimeApplications.
+
+
+</description>
+<parameters>
+<parameter name="applications">
+<parameter_description> A GList * whose nodes are GnomeVFSMimeApplications, such as the
+result of gnome_vfs_mime_get_short_list_applications().
+</parameter_description>
+</parameter>
+<parameter name="application_id">
+<parameter_description> The id of an application to remove from @applications.
+</parameter_description>
+</parameter>
+<parameter name="did_remove">
+<parameter_description> If non-NULL, this is filled in with TRUE if the application
+was found in the list, FALSE otherwise.
+</parameter_description>
+</parameter>
+</parameters>
+<return> The modified list. If the application is not found, the list will 
+be unchanged.
+</return>
+</function>
+
+<function name="gnome_vfs_application_registry_add_mime_type">
+<description>
+This function will associate a mime type with an application given the   
+application registry id and the mime type.  Changes are not realized until
+the gnome_vfs_application_registry_sync function is called to save the
+changes to the file.
+
+
+</description>
+<parameters>
+<parameter name="app_id">
+<parameter_description> registry id of application
+</parameter_description>
+</parameter>
+<parameter name="mime_type">
+<parameter_description> mime type string
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_get_local_path_from_uri">
+<description>
+Create a local path for a file:/// URI. Do not use with URIs
+of other methods.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> URI to convert to a local path
+</parameter_description>
+</parameter>
+</parameters>
+<return> the local path 
+NULL is returned on error or if the uri isn&apos;t a file: URI
+without a fragment identifier (or chained URI).
+</return>
+</function>
+
+<function name="gnome_vfs_mime_get_all_applications">
+<description>
+Return an alphabetically sorted list of GnomeVFSMimeApplication
+data structures representing all applications in the MIME database registered
+to handle files of MIME type @mime_type (and supertypes).
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> A const char * containing a mime type, e.g. &quot;image/png&quot;
+</parameter_description>
+</parameter>
+</parameters>
+<return> A GList * where the elements are GnomeVFSMimeApplication *
+representing applications that handle MIME type @mime_type.
+</return>
+</function>
+
+<function name="gnome_vfs_mime_get_default_application">
+<description>
+Query the MIME database for the application to be executed on files of MIME type
+@mime_type by default.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> A const char * containing a mime type, e.g. &quot;image/png&quot;
+</parameter_description>
+</parameter>
+</parameters>
+<return> A GnomeVFSMimeApplication representing the default handler of @mime_type
+</return>
+</function>
+
+<function name="gnome_vfs_context_new">
+<description>
+Creates a new context and cancellation object. Must be called
+from the main glib event loop.
+
+
+</description>
+<parameters>
+</parameters>
+<return> a newly allocated #GnomeVFSContext
+</return>
+</function>
+
+<function name="gnome_vfs_application_registry_get_keys">
+<description>
+This function wil return a list of strings which is the list of
+keys set for @app_id in the application registry.
+
+
+</description>
+<parameters>
+<parameter name="app_id">
+<parameter_description> the application ID for which to get keys
+</parameter_description>
+</parameter>
+</parameters>
+<return> A list of the keys set for @app_id
+
+</return>
+</function>
+
+<function name="gnome_vfs_process_run_cancellable">
+<description>
+Run @file_name with argument list @argv, according to the specified
+@options.
+
+
+</description>
+<parameters>
+<parameter name="file_name">
+<parameter_description> Name of the executable to run
+</parameter_description>
+</parameter>
+<parameter name="argv">
+<parameter_description> NULL-terminated argument list
+</parameter_description>
+</parameter>
+<parameter name="options">
+<parameter_description> Options
+</parameter_description>
+</parameter>
+<parameter name="cancellation">
+<parameter_description> Cancellation object
+</parameter_description>
+</parameter>
+<parameter name="return_value">
+<parameter_description> Pointer to an integer that will contain the exit value
+on return.
+</parameter_description>
+</parameter>
+</parameters>
+<return> 
+</return>
+</function>
+
+<function name="gnome_vfs_mime_thaw">
+<description>
+UnFreezes the mime data so that you can do multiple
+updates to the dat in one batch without needing
+to back the files to disk or readind them
+
+</description>
+<parameters>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_make_directory_for_uri">
+<description>
+Create a directory at @uri. Only succeeds if a file or directory
+does not already exist at @uri.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> URI of the directory to be created
+</parameter_description>
+</parameter>
+<parameter name="perm">
+<parameter_description> Unix-style permissions for the newly created directory
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_result_from_h_errno">
+<description>
+Converts the system &quot;h_errno&quot; to a GnomeVFSResult (h_errno represents errors
+accessing and finding internet hosts)
+
+
+</description>
+<parameters>
+</parameters>
+<return> a GnomeVFSResult equivalent to the current system &quot;h_errno&quot;
+</return>
+</function>
+
+<function name="gnome_vfs_application_registry_set_value">
+<description>
+This function will set values pertaining to registry entry pointed to by
+app_id.  You will need to call gnome_vfs_application_registry_sync to
+realize the changes.
+
+
+</description>
+<parameters>
+<parameter name="app_id">
+<parameter_description>  registry id of the application
+</parameter_description>
+</parameter>
+<parameter name="key">
+<parameter_description> target key
+</parameter_description>
+</parameter>
+<parameter name="value">
+<parameter_description> value to set the target key to
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_module_callback_set_default">
+<description>
+Set the default callback for @callback_name to
+@callback. @callback will be called with @callback_data on the
+same thread as the gnome-vfs operation that invokes it. The default
+value is shared for all threads, but setting it is thread-safe.
+
+Use this function if you want to set a handler to be used by your
+whole application. You can use gnome_vfs_module_callback_push() to
+set a callback function that will temporarily override the default
+on the current thread instead. Or you can also use
+gnome_vfs_async_module_callback_set_default() to set an async
+callback function.
+
+Note: @destroy_notify may be called on any thread - it is not
+guaranteed to be called on the main thread.
+
+
+</description>
+<parameters>
+<parameter name="callback_name">
+<parameter_description> The name of the module callback to set
+</parameter_description>
+</parameter>
+<parameter name="callback">
+<parameter_description> The function to call when the callback is invoked
+</parameter_description>
+</parameter>
+<parameter name="callback_data">
+<parameter_description> Pointer to pass as the @callback_data argument to @callback
+</parameter_description>
+</parameter>
+<parameter name="destroy_notify">
+<parameter_description> Function to call when @callback_data is to be freed.
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_unlink">
+<description>
+Unlink @text_uri (i.e. delete the file).
+
+
+</description>
+<parameters>
+<parameter name="text_uri">
+<parameter_description> URI of the file to be unlinked
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation
+</return>
+</function>
+
+<function name="real_get_bool_value">
+<description>
+application:  Application structure
+key: taget key
+got_key: actual key stored in application if key exists.
+
+This function will try to determine whether a key exists in the application.
+It first checks the user applications and then the system applications and
+then returns whether the key exists and what the value is from the value of
+got_key.
+
+
+</description>
+<parameters>
+</parameters>
+<return> gboolean
+</return>
+</function>
+
+<function name="gnome_vfs_directory_visit_files_at_uri">
+<description>
+Fetches information about a list of files in a base URI @uri.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> URI of a directory to &quot;visit&quot; the files in
+</parameter_description>
+</parameter>
+<parameter name="file_list">
+<parameter_description> GList of char *s of file names in @uri to visit
+</parameter_description>
+</parameter>
+<parameter name="info_options">
+<parameter_description> bitmask controlling the type of information to fetch
+</parameter_description>
+</parameter>
+<parameter name="visit_options">
+<parameter_description> options controlling e.g. loop prevention, and filesystem checks.
+Affects the way visiting is done.
+</parameter_description>
+</parameter>
+<parameter name="callback">
+<parameter_description> function to call with the file info structs
+</parameter_description>
+</parameter>
+<parameter name="data">
+<parameter_description> data to pass to @callback.
+</parameter_description>
+</parameter>
+</parameters>
+<return> a GnomeVFSResult indication the success of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_directory_list_load">
+<description>
+Load a directory from @text_uri with the specified @options
+into a list.
+
+
+</description>
+<parameters>
+<parameter name="list">
+<parameter_description> An address of a pointer to a list of GnomeVFSFileInfo
+</parameter_description>
+</parameter>
+<parameter name="text_uri">
+<parameter_description> A text URI
+</parameter_description>
+</parameter>
+<parameter name="options">
+<parameter_description> Options for loading the directory 
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation.
+</return>
+</function>
+
+<function name="gnome_vfs_monitor_cancel">
+<description>
+Cancel the monitor pointed to be @handle.
+
+
+</description>
+<parameters>
+<parameter name="handle">
+<parameter_description> handle of the monitor to cancel
+</parameter_description>
+</parameter>
+</parameters>
+<return> an integer representing the success of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_unescape_for_display">
+<description>
+Similar to gnome_vfs_unescape_string, but it returns something
+semi-intelligable to a user even upon receiving traumatic input
+such as %00 or URIs in bad form.
+
+See also: gnome_vfs_unescape_string.
+
+
+</description>
+<parameters>
+<parameter name="escaped">
+<parameter_description> The string encoded with escaped sequences
+</parameter_description>
+</parameter>
+</parameters>
+<return> A pointer to a g_malloc&apos;d string with all characters
+replacing their escaped hex values
+
+WARNING: You should never use this function on a whole URI!  It
+unescapes reserved characters, and can result in a mangled URI
+that can not be re-entered.  For example, it unescapes &quot;#&quot; &quot;&amp;&quot; and &quot;?&quot;,
+which have special meanings in URI strings.
+</return>
+</function>
+
+<function name="gnome_vfs_make_uri_canonical">
+<description>
+Standarizes the format of the uri being passed, so that it can be used
+later in other functions that expect a canonical URI.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> and absolute or relative URI, it might have scheme.
+</parameter_description>
+</parameter>
+</parameters>
+<return> a newly allocated string that contains the canonical 
+representation of @uri.
+
+Since: 2.2
+</return>
+</function>
+
+<function name="gnome_vfs_mime_set_default_application">
+<description>
+Sets the default application to be run on files of MIME type @mime_type.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> A const char * containing a mime type, e.g. &quot;application/x-php&quot;
+</parameter_description>
+</parameter>
+<parameter name="application_id">
+<parameter_description> A key representing an application in the MIME database 
+(GnomeVFSMimeApplication-&amp;gt;id, for example)
+</parameter_description>
+</parameter>
+</parameters>
+<return> A GnomeVFSResult indicating the success of the operation or reporting 
+any errors encountered.
+</return>
+</function>
+
+<function name="gnome_vfs_get_mime_type_common">
+<description>
+Tries to guess the mime type of the file represented by @uir.
+Favors using the file data to the @uri extension.
+Handles passing @uri of a non-existent file by falling back
+on returning a type based on the extension.
+
+FIXME: This function will not necessarily return the same mime type as doing a
+get file info on the text uri.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> a real file or a non-existent uri.
+</parameter_description>
+</parameter>
+</parameters>
+<return> the mime-type for this uri.
+
+</return>
+</function>
+
+<function name="gnome_vfs_escape_slashes">
+<description>
+Escapes only &apos;/&apos; and &apos;%&apos; characters in @string, replacing
+them with their escape sequence equivalents.
+
+
+</description>
+<parameters>
+<parameter name="string">
+<parameter_description> string to be escaped
+</parameter_description>
+</parameter>
+</parameters>
+<return> a newly allocated string equivalent to @string,
+but with no unescaped &apos;/&apos; or &apos;%&apos; characters
+</return>
+</function>
+
+<function name="gnome_vfs_read">
+<description>
+Read @bytes from @handle.  As with Unix system calls, the number of
+bytes read can effectively be less than @bytes on return and will be
+stored in @bytes_read.
+
+
+</description>
+<parameters>
+<parameter name="handle">
+<parameter_description> Handle of the file to read data from
+</parameter_description>
+</parameter>
+<parameter name="buffer">
+<parameter_description> Pointer to a buffer that must be at least @bytes bytes large
+</parameter_description>
+</parameter>
+<parameter name="bytes">
+<parameter_description> Number of bytes to read
+</parameter_description>
+</parameter>
+<parameter name="bytes_read">
+<parameter_description> Pointer to a variable that will hold the number of bytes
+effectively read on return.
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_create_uri">
+<description>
+Create @uri according to mode @open_mode.  On return, @handle will then
+contain a pointer to a handle for the open file.
+
+
+</description>
+<parameters>
+<parameter name="handle">
+<parameter_description> A pointer to a pointer to a GnomeVFSHandle object
+</parameter_description>
+</parameter>
+<parameter name="uri">
+<parameter_description> URI for the file to create
+</parameter_description>
+</parameter>
+<parameter name="open_mode">
+<parameter_description> Open mode
+</parameter_description>
+</parameter>
+<parameter name="exclusive">
+<parameter_description> Whether the file should be created in &quot;exclusive&quot; mode:
+i.e. if this flag is nonzero, operation will fail if a file with the
+same name already exists.
+</parameter_description>
+</parameter>
+<parameter name="perm">
+<parameter_description> Bitmap representing the permissions for the newly created file
+(Unix style).
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_application_registry_get_mime_application">
+<description>
+Returns a structure that contains the application that handles
+the mime type associated by the application referred by app_id.
+
+
+</description>
+<parameters>
+<parameter name="app_id">
+<parameter_description>  registry id of the application
+</parameter_description>
+</parameter>
+</parameters>
+<return> GnomeVFSMimeApplication
+
+</return>
+</function>
+
+<function name="gnome_vfs_format_file_size_for_display">
+<description>
+Formats the file size passed in @bytes in a way that is easy for
+the user to read. Gives the size in bytes, kilobytes, megabytes or
+gigabytes, choosing whatever is appropriate.
+
+
+</description>
+<parameters>
+<parameter name="size">
+<parameter_description>
+</parameter_description>
+</parameter>
+</parameters>
+<return> a newly allocated string with the size ready to be shown.
+</return>
+</function>
+
+<function name="gnome_vfs_mime_monitor_get">
+<description>
+Get access to the single global monitor. 
+
+
+</description>
+<parameters>
+</parameters>
+<return> the global #GnomeVFSMIMEMonitor
+</return>
+</function>
+
+<function name="gnome_vfs_uri_list_ref">
+<description>
+Increments the reference count of the items in @list by one.
+
+
+</description>
+<parameters>
+<parameter name="list">
+<parameter_description> list of GnomeVFSURI elements
+</parameter_description>
+</parameter>
+</parameters>
+<return> @list
+</return>
+</function>
+
+<function name="gnome_vfs_async_set_job_limit">
+<description>
+Restrict the number of worker threads used by Async operations
+to @limit.
+
+</description>
+<parameters>
+<parameter name="limit">
+<parameter_description> maximuum number of allowable threads
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_mime_application_new_from_id">
+<description>
+Fetches the GnomeVFSMimeApplication associated with the specified
+application ID from the MIME database.
+
+
+</description>
+<parameters>
+<parameter name="id">
+<parameter_description> A const char * containing an application id
+</parameter_description>
+</parameter>
+</parameters>
+<return> GnomeVFSMimeApplication * corresponding to @id
+</return>
+</function>
+
+<function name="gnome_vfs_inet_connection_create">
+<description>
+Creates a connection at @handle_return to @host_name using
+port @port.
+
+
+</description>
+<parameters>
+<parameter name="connection_return">
+<parameter_description> pointer to a GnomeVFSInetConnection, which will
+contain an allocated GnomeVFSInetConnection object on return.
+</parameter_description>
+</parameter>
+<parameter name="host_name">
+<parameter_description> string indicating the host to establish an internet connection with
+</parameter_description>
+</parameter>
+<parameter name="host_port">
+<parameter_description> the port number to connect to
+</parameter_description>
+</parameter>
+<parameter name="cancellation">
+<parameter_description> handle allowing cancellation of the operation
+</parameter_description>
+</parameter>
+</parameters>
+<return> GnomeVFSResult indicating the success of the operation
+</return>
+</function>
+
+<function name="application_info_load">
+<description>
+source:
+
+
+
+</description>
+<parameters>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_i18n_get_language_list">
+<description>
+This computes a list of language strings.  It searches in the
+standard environment variables to find the list, which is sorted
+in order from most desirable to least desirable.  The `C&apos; locale
+is appended to the list if it does not already appear (other
+routines depend on this behaviour).
+If @category_name is %NULL, then LC_ALL is assumed.
+
+
+</description>
+<parameters>
+<parameter name="category_name">
+<parameter_description> Name of category to look up, e.g. &quot;LC_MESSAGES&quot;.
+</parameter_description>
+</parameter>
+</parameters>
+<return> a copy of the list of languages (which you need to free).
+</return>
+</function>
+
+<function name="gnome_vfs_async_module_callback_set_default">
+<description>
+Set the default async callback for @callback_name to
+@callback. @callback will be called with @callback_data
+from a callback on the main thread. It will be passed a response
+function which should be called to signal completion of the callback.
+The callback function itself may return in the meantime.
+
+The default value is shared for all threads, but setting it is
+thread-safe.
+
+Use this function if you want to globally set a callback handler
+for use with async operations.
+
+You can use gnome_vfs_async_module_callback_push() to set an async
+callback function that will temporarily override the default on the
+current thread instead. Or you can also use
+gnome_vfs_module_callback_set_default() to set a regular callback
+function.
+
+Note: @destroy_notify may be called on any thread - it is not
+guaranteed to be called on the main thread.
+
+
+</description>
+<parameters>
+<parameter name="callback_name">
+<parameter_description> The name of the async module callback to set
+</parameter_description>
+</parameter>
+<parameter name="callback">
+<parameter_description> The function to call when the callback is invoked
+</parameter_description>
+</parameter>
+<parameter name="callback_data">
+<parameter_description> Pointer to pass as the @callback_data argument to @callback
+</parameter_description>
+</parameter>
+<parameter name="destroy_notify">
+<parameter_description> Function to call when @callback_data is to be freed.
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_application_registry_save_mime_application">
+<description>
+This will save to the registry the application that will be associated with
+a defined mime type.  The defined mime type is located within the
+GnomeVFSMimeApplication structure.  Changes are not realized until the
+gnome_vfs_application_registry_sync function is called.
+
+
+</description>
+<parameters>
+<parameter name="application">
+<parameter_description> application associated with the mime type
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_uri_to_string">
+<description>
+Translate @uri into a printable string.  The string will not contain the
+URI elements specified by @hide_options.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> A GnomeVFSURI.
+</parameter_description>
+</parameter>
+<parameter name="hide_options">
+<parameter_description> Bitmask specifying what URI elements (e.g. password,
+user name etc.) should not be represented in the returned string.
+</parameter_description>
+</parameter>
+</parameters>
+<return> A malloced printable string representing @uri.
+</return>
+</function>
+
+<function name="gnome_vfs_get_file_info_uri">
+<description>
+Retrieve information about @text_uri.  The information will be stored in
+@info.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> URI of the file for which information will be retrieved
+</parameter_description>
+</parameter>
+<parameter name="info">
+<parameter_description> Pointer to a GnomeVFSFileInfo object that will hold the information
+for the file on return
+</parameter_description>
+</parameter>
+<parameter name="options">
+<parameter_description> Options for retrieving file information
+to retrieve for the file
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation
+</return>
+</function>
+
+<function name="_gnome_vfs_sniff_buffer_looks_like_text">
+<description>
+
+</description>
+<parameters>
+<parameter name="sniff_buffer">
+<parameter_description> buffer to examine
+</parameter_description>
+</parameter>
+</parameters>
+<return> returns %TRUE if the contents of @sniff_buffer appear to
+be text.
+</return>
+</function>
+
+<function name="gnome_vfs_create_symbolic_link">
+<description>
+Creates a symbolic link, or eventually, a URI link (as necessary) 
+at @uri pointing to @target_reference
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> URI to create a link at
+</parameter_description>
+</parameter>
+<parameter name="target_reference">
+<parameter_description> URI &quot;reference&quot; to point the link to (URI or relative path)
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation
+</return>
+</function>
+
+<function name="GnomeVFSModuleCallback">
+<description>
+This is the type of a callback function that gets set for a module
+callback. 
+
+When the callback is invoked, the user function is called with an
+@in argument, the exact type of which depends on the specific
+callback. It is generally a pointer to a struct with several fields
+that provide information to the callback.
+
+The @out argument is used to return a values from the
+callback. Once again the exact type depends on the specific
+callback. It is generally a pointer to a pre-allocated struct with
+several fields that the callback function should fill in before
+returning.
+
+
+</description>
+<parameters>
+<parameter name="in">
+<parameter_description> The in argument for this callback; the exact type depends on the specific callback
+</parameter_description>
+</parameter>
+<parameter name="in_size">
+<parameter_description> Size of the in argument; useful for sanity-checking
+</parameter_description>
+</parameter>
+<parameter name="out">
+<parameter_description> The out argument for this callback; the exact type depends on the specific callback
+</parameter_description>
+</parameter>
+<parameter name="out_size">
+<parameter_description> Size of the out argument; useful for sanity-checking
+</parameter_description>
+</parameter>
+<parameter name="callback_data">
+<parameter_description> The @callback_data specified when this callback was set
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_uri_new">
+<description>
+Create a new URI from @text_uri.
+
+
+</description>
+<parameters>
+<parameter name="text_uri">
+<parameter_description> A string representing a URI.
+</parameter_description>
+</parameter>
+</parameters>
+<return> The new URI.
+</return>
+</function>
+
+<function name="gnome_vfs_socket_write">
+<description>
+Write @bytes bytes of data from @buffer to @socket.
+
+
+</description>
+<parameters>
+<parameter name="socket">
+<parameter_description> socket to write data to
+</parameter_description>
+</parameter>
+<parameter name="buffer">
+<parameter_description> data to write to the socket
+</parameter_description>
+</parameter>
+<parameter name="bytes">
+<parameter_description> number of bytes from @buffer to write to @socket
+</parameter_description>
+</parameter>
+<parameter name="bytes_written">
+<parameter_description> pointer to a GnomeVFSFileSize, will contain
+the number of bytes actually written to the socket on return.
+</parameter_description>
+</parameter>
+</parameters>
+<return> GnomeVFSResult indicating the success of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_create_temp">
+<description>
+Create a temporary file whose name is prefixed with @prefix, and return an
+open file handle for it in @*handle_return.
+
+
+</description>
+<parameters>
+<parameter name="prefix">
+<parameter_description> Prefix for the name of the temporary file
+</parameter_description>
+</parameter>
+<parameter name="name_return">
+<parameter_description> Pointer to a pointer that, on return, will point to
+the dynamically allocated name for the new temporary file created.
+</parameter_description>
+</parameter>
+<parameter name="handle_return">
+<parameter_description> Pointer to a variable that will hold a file handle for
+the new temporary file on return.
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer value representing the result of the operation
+</return>
+</function>
+
+<function name="GnomeVFSModuleCallbackResponse">
+<description>
+This is the type of the response function passed to a
+GnomeVFSAsyncModuleCallback(). It should be called when the async
+callback has completed.  
+
+</description>
+<parameters>
+<parameter name="response_data">
+<parameter_description> Pass the @response_data argument originally passed to the async callback
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_uri_get_user_name">
+<description>
+Retrieve the user name in @uri.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> A GnomeVFSURI.
+</parameter_description>
+</parameter>
+</parameters>
+<return> A string representing the user name in @uri.
+</return>
+</function>
+
+<function name="gnome_vfs_open_fs">
+<description>
+Converts an open unix file descript into a GnomeVFSHandle that 
+can be used with the normal GnomeVFS file operations. When the
+handle is closed the file descriptor will also be closed.
+
+
+</description>
+<parameters>
+<parameter name="handle">
+<parameter_description> A pointer to a pointer to a GnomeVFSHandle object
+</parameter_description>
+</parameter>
+<parameter name="filedes">
+<parameter_description> a UNIX file descriptor
+</parameter_description>
+</parameter>
+</parameters>
+<return> %GNOME_VFS_OK if the open was ok, a suitable error otherwise.
+
+Since 2.2
+</return>
+</function>
+
+<function name="_gnome_vfs_sniff_buffer_looks_like_mp3">
+<description>
+
+</description>
+<parameters>
+<parameter name="sniff_buffer">
+<parameter_description> buffer to examine
+</parameter_description>
+</parameter>
+</parameters>
+<return> returns %TRUE if the contents of @sniff_buffer appear to
+be an MP3.
+</return>
+</function>
+
+<function name="gnome_vfs_uri_get_host_name">
+<description>
+Retrieve the host name for @uri.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> A GnomeVFSURI.
+</parameter_description>
+</parameter>
+</parameters>
+<return> A string representing the host name.
+</return>
+</function>
+
+<function name="gnome_vfs_application_registry_exists">
+<description>
+This function will return TRUE if there is an entry for @app_id in
+the registry, otherwise FALSE.
+
+
+</description>
+<parameters>
+<parameter name="app_id">
+<parameter_description> an application ID
+</parameter_description>
+</parameter>
+</parameters>
+<return> TRUE if the application is in the registry, FALSE if not 
+
+</return>
+</function>
+
+<function name="gnome_vfs_cancellation_cancel">
+<description>
+Send a cancellation request through @cancellation.
+
+</description>
+<parameters>
+<parameter name="cancellation">
+<parameter_description> A GnomeVFSCancellation object
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_make_uri_canonical_strip_fragment">
+<description>
+If the @uri passed contains a fragment (anything after a &apos;#&apos;) strips if,
+then makes the URI canonical.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description>
+</parameter_description>
+</parameter>
+</parameters>
+<return> a newly allocated string containing a canonical URI.
+
+Since: 2.2
+</return>
+</function>
+
+<function name="gnome_vfs_mime_type_is_known">
+<description>
+This function returns TRUE if @mime_type is in the MIME database at all.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> a mime type.
+</parameter_description>
+</parameter>
+</parameters>
+<return> TRUE if anything is known about @mime_type, otherwise FALSE
+</return>
+</function>
+
+<function name="gnome_vfs_init">
+<description>
+If GnomeVFS is not already initialized, initialize it. This must be
+called prior to performing any other GnomeVFS operations, and may
+be called multiple times without error.
+
+
+</description>
+<parameters>
+</parameters>
+<return> %TRUE if GnomeVFS is successfully initialized (or was
+already initialized)
+</return>
+</function>
+
+<function name="gnome_vfs_cancellation_get_fd">
+<description>
+Get a file descriptor -based notificator for @cancellation.  When
+@cancellation receives a cancellation request, a character will be made
+available on the returned file descriptor for input.
+
+This is very useful for detecting cancellation during I/O operations: you
+can use the `select()&apos; call to check for available input/output on the file
+you are reading/writing, and on the notificator&apos;s file descriptor at the
+same time.  If a data is available on the notificator&apos;s file descriptor, you
+know you have to cancel the read/write operation.
+
+
+</description>
+<parameters>
+<parameter name="cancellation">
+<parameter_description> A GnomeVFSCancellation object
+</parameter_description>
+</parameter>
+</parameters>
+<return> the notificator&apos;s file descriptor, or -1 if starved of
+file descriptors.
+</return>
+</function>
+
+<function name="gnome_vfs_mime_remove_application_from_short_list">
+<description>
+Remove an application from the short list for MIME type @mime_type. The short list contains
+applications recommended for display as choices to the user for a particular MIME type.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> A const char * containing a mime type, e.g. &quot;application/x-php&quot;
+</parameter_description>
+</parameter>
+<parameter name="application_id">
+<parameter_description> const char * containing the application&apos;s id in the MIME database
+</parameter_description>
+</parameter>
+</parameters>
+<return> A GnomeVFSResult indicating the success of the operation or reporting 
+any errors encountered.
+</return>
+</function>
+
+<function name="gnome_vfs_async_open_as_channel">
+<description>
+Open @text_uri as a #GIOChannel. Once the channel has been established
+@callback will be called with @callback_data, the result of the operation,
+and if the result was %GNOME_VFS_OK, a reference to a #GIOChannel pointing
+at @text_uri in @open_mode.
+
+</description>
+<parameters>
+<parameter name="handle_return">
+<parameter_description> A pointer to a pointer to a GnomeVFSHandle object
+</parameter_description>
+</parameter>
+<parameter name="text_uri">
+<parameter_description> string of the URI to open as a #GIOChannel
+</parameter_description>
+</parameter>
+<parameter name="open_mode">
+<parameter_description> open for reading, writing, random, etc
+</parameter_description>
+</parameter>
+<parameter name="advised_block_size">
+<parameter_description> the preferred block size for #GIOChannel to read
+</parameter_description>
+</parameter>
+<parameter name="priority">
+<parameter_description> a value from %GNOME_VFS_PRIORITY_MIN to %GNOME_VFS_PRIORITY_MAX (normally
+should be %GNOME_VFS_PRIORITY_DEFAULT) indicating the priority to assign this job
+in allocating threads from the thread pool.
+</parameter_description>
+</parameter>
+<parameter name="callback">
+<parameter_description> function to be called when the operation is complete
+</parameter_description>
+</parameter>
+<parameter name="callback_data">
+<parameter_description> data to pass @callback
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_file_info_list_copy">
+<description>
+Creates a duplicate of @list, and references each member of
+that list.
+
+
+</description>
+<parameters>
+<parameter name="list">
+<parameter_description> list of GnomeVFSFileInfo elements
+</parameter_description>
+</parameter>
+</parameters>
+<return> a newly referenced duplicate of @list
+</return>
+</function>
+
+<function name="gnome_vfs_mime_get_extensions_string">
+<description>
+Retrieves the extensions associated with @mime_type as a single
+space seperated string.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> the mime type
+</parameter_description>
+</parameter>
+</parameters>
+<return> a string containing space seperated extensions for @mime_type
+</return>
+</function>
+
+<function name="gnome_vfs_ssl_write">
+<description>
+Write @bytes bytes of data from @buffer to @ssl.
+
+
+</description>
+<parameters>
+<parameter name="ssl">
+<parameter_description> SSL socket to write data to
+</parameter_description>
+</parameter>
+<parameter name="buffer">
+<parameter_description> data to write to the socket
+</parameter_description>
+</parameter>
+<parameter name="bytes">
+<parameter_description> number of bytes from @buffer to write to @ssl
+</parameter_description>
+</parameter>
+<parameter name="bytes_written">
+<parameter_description> pointer to a GnomeVFSFileSize, will contain
+the number of bytes actually written to the socket on return.
+</parameter_description>
+</parameter>
+</parameters>
+<return> GnomeVFSResult indicating the success of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_application_registry_clear">
+<description>
+This will wipe the registry clean removing everything from the registry.
+This is different from gnome_vfs_application_registry_shutdown which will
+actually delete the registry and leave it in an uninitialized state.
+
+
+</description>
+<parameters>
+</parameters>
+<return></return>
+</function>
+
+<function name="remove_apps">
+<description>
+key: 
+value:
+user_data:
+
+FIXME: I need a clearer explanation on what this does.
+
+
+</description>
+<parameters>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_context_free">
+<description>
+Free @ctx and destroy the associated #GnomeVFSCancellation.
+
+</description>
+<parameters>
+<parameter name="ctx">
+<parameter_description> context to be freed
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_async_cancel">
+<description>
+Cancel an asynchronous operation and close all its callbacks.
+Its possible to still receive another call or two on the callback.
+
+</description>
+<parameters>
+<parameter name="handle">
+<parameter_description> handle of the async operation to be cancelled
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_inet_connection_to_socket">
+<description>
+Wrapper @connection inside a standard GnomeVFSSocket for convenience.
+
+
+</description>
+<parameters>
+<parameter name="connection">
+<parameter_description> connection to convert to wrapper in a GnomeVFSSocket
+</parameter_description>
+</parameter>
+</parameters>
+<return> a newly created GnomeVFSSocket around @connection.
+</return>
+</function>
+
+<function name="gnome_vfs_list_deep_free">
+<description>
+Free @list, and call g_free() on all data members.
+
+</description>
+<parameters>
+<parameter name="list">
+<parameter_description> list to be freed
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_escape_string">
+<description>
+Escapes @string, replacing any and all special characters 
+with equivalent escape sequences.
+
+
+</description>
+<parameters>
+<parameter name="string">
+<parameter_description> string to be escaped
+</parameter_description>
+</parameter>
+</parameters>
+<return> a newly allocated string equivalent to @string
+but with all special characters escaped
+</return>
+</function>
+
+<function name="gnome_vfs_mime_set_short_list_components">
+<description>
+Set the short list of components for the specified MIME type. The short list
+contains companents recommended for possible selection by the user. * 
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> A const char * containing a mime type, e.g. &quot;application/x-php&quot;
+</parameter_description>
+</parameter>
+<parameter name="component_iids">
+<parameter_description> GList of const char * OAF IIDs
+</parameter_description>
+</parameter>
+</parameters>
+<return> A GnomeVFSResult indicating the success of the operation or reporting 
+any errors encountered.
+</return>
+</function>
+
+<function name="gnome_vfs_socket_buffer_read">
+<description>
+Read @bytes bytes of data from the @socket into @socket_buffer.
+
+
+</description>
+<parameters>
+<parameter name="socket_buffer">
+<parameter_description> buffered socket to read data from
+</parameter_description>
+</parameter>
+<parameter name="buffer">
+<parameter_description> allocated buffer of at least @bytes bytes to be read into
+</parameter_description>
+</parameter>
+<parameter name="bytes">
+<parameter_description> number of bytes to read from @socket into @socket_buffer
+</parameter_description>
+</parameter>
+<parameter name="bytes_read">
+<parameter_description> pointer to a GnomeVFSFileSize, will contain
+the number of bytes actually read from the socket on return.
+</parameter_description>
+</parameter>
+</parameters>
+<return> GnomeVFSResult indicating the success of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_mime_component_list_free">
+<description>
+Frees lists of Bonobo_ServerInfo * (as returned from functions such
+as @gnome_vfs_get_all_components)
+
+
+</description>
+<parameters>
+<parameter name="list">
+<parameter_description> a GList of Bonobo_ServerInfo * to be freed
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_uri_hequal">
+<description>
+Function intended for use as a hash table &quot;are these two items
+the same&quot; comparison. Useful for creating a hash table of URIs.
+
+
+</description>
+<parameters>
+<parameter name="a">
+<parameter_description> a pointer to a GnomeVFSURI
+</parameter_description>
+</parameter>
+<parameter name="b">
+<parameter_description> a pointer to a GnomeVFSURI
+</parameter_description>
+</parameter>
+</parameters>
+<return> %TRUE if the URIs are the same
+</return>
+</function>
+
+<function name="gnome_vfs_escape_path_string">
+<description>
+Escapes @path, replacing only special characters that would not
+be found in paths (so &apos;/&apos;, &apos;&amp;&apos;, &apos;=&apos;, and &apos;?&apos; will not be escaped by
+this function).
+
+
+</description>
+<parameters>
+<parameter name="path">
+<parameter_description> string to be escaped
+</parameter_description>
+</parameter>
+</parameters>
+<return> a newly allocated string equivalent to @path but
+with non-path characters escaped
+</return>
+</function>
+
+<function name="gnome_vfs_ssl_destroy">
+<description>
+Free resources used by @ssl and close the connection.
+
+</description>
+<parameters>
+<parameter name="ssl">
+<parameter_description> SSL socket to be closed and destroyed
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_make_uri_from_shell_arg">
+<description>
+Similar to gnome_vfs_make_uri_from_input, except that:
+
+1) guesses relative paths instead of http domains
+2) doesn&apos;t bother stripping leading/trailing white space
+3) doesn&apos;t bother with ~ expansion--that&apos;s done by the shell
+
+
+</description>
+<parameters>
+<parameter name="location">
+<parameter_description> a possibly mangled &quot;uri&quot;
+</parameter_description>
+</parameter>
+</parameters>
+<return> a newly allocated uri
+
+Since: 2.2
+</return>
+</function>
+
+<function name="gnome_vfs_socket_buffer_new">
+<description>
+Create a socket buffer around @socket. A buffered
+socket allows data to be poked at without reading it
+as it will be buffered. A future read will retrieve
+the data again.
+
+
+</description>
+<parameters>
+<parameter name="socket">
+<parameter_description> socket to be buffered
+</parameter_description>
+</parameter>
+</parameters>
+<return> a newly allocated GnomeVFSSocketBuffer
+</return>
+</function>
+
+<function name="gnome_vfs_truncate">
+<description>
+Truncate the file at @text_uri to @length bytes.
+
+
+</description>
+<parameters>
+<parameter name="text_uri">
+<parameter_description> URI of the file to be truncated
+</parameter_description>
+</parameter>
+<parameter name="length">
+<parameter_description> length of the new file at @text_uri
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_mime_set_short_list_applications">
+<description>
+Set the short list of applications for the specified MIME type. The short list
+contains applications recommended for possible selection by the user.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> A const char * containing a mime type, e.g. &quot;application/x-php&quot;
+</parameter_description>
+</parameter>
+<parameter name="application_ids">
+<parameter_description> GList of const char * application ids
+</parameter_description>
+</parameter>
+</parameters>
+<return> A GnomeVFSResult indicating the success of the operation or reporting 
+any errors encountered.
+</return>
+</function>
+
+<function name="gnome_vfs_mime_get_extensions_pretty_string">
+<description>
+Returns the supported extensions for @mime_type as a comma-seperated list.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> the mime type
+</parameter_description>
+</parameter>
+</parameters>
+<return> a string containing comma seperated extensions for this mime-type
+</return>
+</function>
+
+<function name="gnome_vfs_mime_set_can_be_executable">
+<description>
+Set whether files of this MIME type might conceivably be executable.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> A const char * containing a mime type
+</parameter_description>
+</parameter>
+<parameter name="new_value">
+<parameter_description> A boolean value indicating whether @mime_type could be executable.
+</parameter_description>
+</parameter>
+</parameters>
+<return> GnomeVFSResult indicating the success of the operation or any
+errors that may have occurred.
+</return>
+</function>
+
+<function name="gnome_vfs_mime_get_default_component">
+<description>
+Query the MIME database for the default Bonobo component to be activated to 
+view files of MIME type @mime_type.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> A const char * containing a mime type, e.g. &quot;image/png&quot;
+</parameter_description>
+</parameter>
+</parameters>
+<return> An Bonobo_ServerInfo * representing the OAF server to be activated
+to get a reference to the proper component.
+</return>
+</function>
+
+<function name="gnome_vfs_mime_extensions_list_free">
+<description>
+Call this function on the list returned by gnome_vfs_mime_extensions
+to free the list and all of its elements.
+
+</description>
+<parameters>
+<parameter name="list">
+<parameter_description> the extensions list
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_move">
+<description>
+Move a file from URI @old_text_uri to @new_text_uri.  This will only work 
+if @old_text_uri and @new_text_uri are on the same file system.  Otherwise,
+it is necessary to use the more general %gnome_vfs_xfer_uri() function.
+
+
+</description>
+<parameters>
+<parameter name="old_text_uri">
+<parameter_description> Source URI
+</parameter_description>
+</parameter>
+<parameter name="new_text_uri">
+<parameter_description> Destination URI
+</parameter_description>
+</parameter>
+<parameter name="force_replace">
+<parameter_description> if %TRUE, perform the operation even if it unlinks an existing
+file at @new_text_uri
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation.
+</return>
+</function>
+
+<function name="gnome_vfs_socket_buffer_write">
+<description>
+Write @bytes bytes of data from @buffer to @socket_buffer.
+
+
+</description>
+<parameters>
+<parameter name="socket_buffer">
+<parameter_description> buffered socket to write data to
+</parameter_description>
+</parameter>
+<parameter name="buffer">
+<parameter_description> data to write to the socket
+</parameter_description>
+</parameter>
+<parameter name="bytes">
+<parameter_description> number of bytes from @buffer to write to @socket_buffer
+</parameter_description>
+</parameter>
+<parameter name="bytes_written">
+<parameter_description> pointer to a GnomeVFSFileSize, will contain
+the number of bytes actually written to the socket on return.
+</parameter_description>
+</parameter>
+</parameters>
+<return> GnomeVFSResult indicating the success of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_set_file_info">
+<description>
+Set file information for @uri; only the information for which the
+corresponding bit in @mask is set is actually modified.
+
+
+</description>
+<parameters>
+<parameter name="text_uri">
+<parameter_description> A URI
+</parameter_description>
+</parameter>
+<parameter name="info">
+<parameter_description> Information that must be set for the file
+</parameter_description>
+</parameter>
+<parameter name="mask">
+<parameter_description> Bit mask representing which fields of @info need to be set 
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation.
+</return>
+</function>
+
+<function name="gnome_vfs_mime_reset">
+<description>
+resets the user&apos;s mime database to the system defaults.
+
+</description>
+<parameters>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_get_file_info">
+<description>
+Retrieve information about @text_uri.  The information will be stored in
+@info.
+
+
+</description>
+<parameters>
+<parameter name="text_uri">
+<parameter_description> URI of the file for which information will be retrieved
+</parameter_description>
+</parameter>
+<parameter name="info">
+<parameter_description> Pointer to a GnomeVFSFileInfo object that will hold the information
+for the file on return
+</parameter_description>
+</parameter>
+<parameter name="options">
+<parameter_description> Options for retrieving file information
+to retrieve for the file
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_uri_get_host_port">
+<description>
+Retrieve the host port number in @uri.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> A GnomeVFSURI.
+</parameter_description>
+</parameter>
+</parameters>
+<return> The host port number used by @uri.  If the value is zero, the
+default port value for the specified toplevel access method is used.
+</return>
+</function>
+
+<function name="gnome_vfs_module_callback_invoke">
+<description>
+Invoke a default callback for @callback_name, with in arguments
+specified by @in and @in_size, and out arguments specified by @out
+and @out_size.
+
+This function should only be called by gnome-vfs modules.
+
+If this function is called from an async job thread, it will invoke
+the current async handler for @callback_name, if any. If no async
+handler is set, or the function is not called from an async job
+thread, the regular handler, if any, will be invoked instead. If no
+handler at all is found for @callback_name, the function returns
+FALSE.
+
+
+</description>
+<parameters>
+<parameter name="callback_name">
+<parameter_description> The name of the module callback to set
+</parameter_description>
+</parameter>
+<parameter name="in">
+<parameter_description> In argument - type dependent on the specific callback
+</parameter_description>
+</parameter>
+<parameter name="in_size">
+<parameter_description> Size of the in argument
+</parameter_description>
+</parameter>
+<parameter name="out">
+<parameter_description> Out argument - type dependent on the specific callback
+</parameter_description>
+</parameter>
+<parameter name="out_size">
+<parameter_description> Size of the out argument
+</parameter_description>
+</parameter>
+</parameters>
+<return> TRUE if a callback was invoked, FALSE if none was set.
+
+</return>
+</function>
+
+<function name="gnome_vfs_uri_get_fragment_id">
+<description>
+Retrieve the optional fragment identifier for @uri.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> A GnomeVFSURI
+</parameter_description>
+</parameter>
+</parameters>
+<return> A pointer to the fragment identifier for the uri or NULL.
+</return>
+</function>
+
+<function name="gnome_vfs_mime_get_default_action_type">
+<description>
+Query the MIME database for the type of action to be performed on a particular MIME type by default.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> A const char * containing a mime type, e.g. &quot;application/x-php&quot;
+</parameter_description>
+</parameter>
+</parameters>
+<return> The type of action to be performed on a file of 
+MIME type, @mime_type by default.
+</return>
+</function>
+
+<function name="gnome_vfs_mime_set_icon">
+<description>
+Set the icon entry for a particular MIME type in the MIME database. Note that
+icon entries need not necessarily contain the full path, and do not necessarily need to
+specify an extension. So &quot;i-regular&quot;, &quot;my-special-icon.png&quot;, and &quot;some-icon&quot;
+are all valid icon filenames.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> A const char * containing a  MIME type
+</parameter_description>
+</parameter>
+<parameter name="filename">
+<parameter_description> a const char * containing an image filename
+</parameter_description>
+</parameter>
+</parameters>
+<return> A GnomeVFSResult indicating the success of the operation
+or any errors that may have occurred.
+</return>
+</function>
+
+<function name="gnome_vfs_socket_read">
+<description>
+Read @bytes bytes of data from the @socket into @buffer.
+
+
+</description>
+<parameters>
+<parameter name="socket">
+<parameter_description> socket to read data from
+</parameter_description>
+</parameter>
+<parameter name="buffer">
+<parameter_description> allocated buffer of at least @bytes bytes to be read into
+</parameter_description>
+</parameter>
+<parameter name="bytes">
+<parameter_description> number of bytes to read from @socket into @buffer
+</parameter_description>
+</parameter>
+<parameter name="bytes_read">
+<parameter_description> pointer to a GnomeVFSFileSize, will contain
+the number of bytes actually read from the socket on return.
+</parameter_description>
+</parameter>
+</parameters>
+<return> GnomeVFSResult indicating the success of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_async_find_directory">
+<description>
+There is quite a complicated logic behind finding/creating a Trash directory
+and you need to be aware of some implications:
+Finding the Trash the first time when using the file method may be pretty 
+expensive. A cache file is used to store the location of that Trash file
+for next time.
+If @ceate_if_needed is specified without @find_if_needed, you may end up
+creating a Trash file when there already is one. Your app should start out
+by doing a gnome_vfs_find_directory with the @find_if_needed to avoid this
+and then use the @create_if_needed flag to create Trash lazily when it is
+needed for throwing away an item on a given disk.
+
+When the operation has completed, @callback will be called with the result
+of the operation and @user_data.
+
+</description>
+<parameters>
+<parameter name="handle_return">
+<parameter_description> when the function returns will point to a handle for
+</parameter_description>
+</parameter>
+<parameter name="near_uri_list">
+<parameter_description> a GList of GnomeVFSURIs, find a special directory on the same 
+volume as @uris
+</parameter_description>
+</parameter>
+<parameter name="kind">
+<parameter_description> kind of special directory
+</parameter_description>
+</parameter>
+<parameter name="create_if_needed">
+<parameter_description> If directory we are looking for does not exist, try to create it
+</parameter_description>
+</parameter>
+<parameter name="find_if_needed">
+<parameter_description> If we don&apos;t know where the directory is yet, look for it.
+</parameter_description>
+</parameter>
+<parameter name="permissions">
+<parameter_description> If creating, use these permissions
+</parameter_description>
+</parameter>
+<parameter name="priority">
+<parameter_description> a value from %GNOME_VFS_PRIORITY_MIN to %GNOME_VFS_PRIORITY_MAX (normally
+should be %GNOME_VFS_PRIORITY_DEFAULT) indicating the priority to assign this job
+in allocating threads from the thread pool.
+</parameter_description>
+</parameter>
+<parameter name="callback">
+<parameter_description> function to be called when the operation is complete
+</parameter_description>
+</parameter>
+<parameter name="user_data">
+<parameter_description> data to pass @callback * 
+Used to return special directories such as Trash and Desktop from different
+file systems.
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="_gnome_vfs_mime_info_shutdown">
+<description>
+Remove the MIME database from memory.
+
+</description>
+<parameters>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_monitor_add">
+<description>
+Watch the file or directory at @text_uri for changes (or the creation/deletion of the file)
+and call @callback when there is a change. If a directory monitor is added, @callback is
+notified when any file in the directory changes.
+
+
+</description>
+<parameters>
+<parameter name="handle">
+<parameter_description> after the call, @handle will be a pointer to an operation handle
+</parameter_description>
+</parameter>
+<parameter name="text_uri">
+<parameter_description> URI to monitor
+</parameter_description>
+</parameter>
+<parameter name="monitor_type">
+<parameter_description> add a directory or file monitor
+</parameter_description>
+</parameter>
+<parameter name="callback">
+<parameter_description> function to call when the monitor is tripped
+</parameter_description>
+</parameter>
+<parameter name="user_data">
+<parameter_description> data to pass to @callback
+</parameter_description>
+</parameter>
+</parameters>
+<return> an integer representing the success of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_shutdown">
+<description>
+Cease all active GnomeVFS operations and unload the MIME
+database from memory.
+
+
+</description>
+<parameters>
+</parameters>
+<return></return>
+</function>
+
+<function name="GnomeVFSAsyncModuleCallback">
+<description>
+This is the type of a callback function that gets set for an async
+module callback. 
+
+Such callbacks are useful when you are using the API and want
+callbacks to be handled from the main thread, for instance if they
+need to put up a dialog.
+
+Like a GnomeVFSModuleCallback(), an async callback has @in and @out
+arguments for passing data into and out of the callback. However,
+an async callback does not need to fill in the @out argument before
+returning. Instead, it can arrange to have the work done from a
+callback on the main loop, from another thread, etc. The @response
+function should be called by whatever code finishes the work of the
+callback with @response_data as an argument once the @out argument
+is filled in and the callback is done.
+
+The @in and @out arguments are guaranteed to remain valid until the
+@response function is called.
+
+
+</description>
+<parameters>
+<parameter name="in">
+<parameter_description> The in argument for this callback; the exact type depends on the specific callback
+</parameter_description>
+</parameter>
+<parameter name="in_size">
+<parameter_description> Size of the in argument; useful for sanity-checking
+</parameter_description>
+</parameter>
+<parameter name="out">
+<parameter_description> The out argument for this callback; the exact type depends on the specific callback
+</parameter_description>
+</parameter>
+<parameter name="out_size">
+<parameter_description> Size of the out argument; useful for sanity-checking
+</parameter_description>
+</parameter>
+<parameter name="callback_data">
+<parameter_description> The @callback_data specified when this callback was set
+</parameter_description>
+</parameter>
+<parameter name="response">
+<parameter_description> Response function to call when the callback is completed
+</parameter_description>
+</parameter>
+<parameter name="response_data">
+<parameter_description> Argument to pass to @response
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_cancellation_ack">
+<description>
+Acknowledge a cancellation.  This should be called if
+`gnome_vfs_cancellation_check()&apos; returns %TRUE or if `select()&apos; reports that
+input is available on the file descriptor returned by
+`gnome_vfs_cancellation_get_fd()&apos;.
+
+</description>
+<parameters>
+<parameter name="cancellation">
+<parameter_description> A GnomeVFSCancellation object
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_context_check_cancellation_current">
+<description>
+Check to see if the currently active context has been cancelled.
+
+
+</description>
+<parameters>
+</parameters>
+<return> %TRUE if the currently active context has been cancelled, otherwise %FALSE
+</return>
+</function>
+
+<function name="gnome_vfs_async_file_control">
+<description>
+Execute a backend dependent operation specified by the string @operation.
+This is typically used for specialized vfs backends that need additional
+operations that gnome-vfs doesn&apos;t have. Compare it to the unix call ioctl().
+The format of @operation_data depends on the operation. Operation that are
+backend specific are normally namespaced by their module name.
+
+When the operation is complete, @callback will be called with the
+result of the operation, @operation_data and @callback_data.
+
+Since: 2.2
+
+</description>
+<parameters>
+<parameter name="handle">
+<parameter_description> handle of the file to affect
+</parameter_description>
+</parameter>
+<parameter name="operation">
+<parameter_description> The operation to execute
+</parameter_description>
+</parameter>
+<parameter name="operation_data">
+<parameter_description> The data needed to execute the operation
+</parameter_description>
+</parameter>
+<parameter name="operation_data_destroy_func">
+<parameter_description> Called to destroy operation_data when its no longer needed
+</parameter_description>
+</parameter>
+<parameter name="callback">
+<parameter_description> function to be called when the operation is complete
+</parameter_description>
+</parameter>
+<parameter name="callback_data">
+<parameter_description> data to pass @callback
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_socket_close">
+<description>
+Close @socket, freeing any resources it may be using.
+
+
+</description>
+<parameters>
+<parameter name="socket">
+<parameter_description> the socket to be closed
+</parameter_description>
+</parameter>
+</parameters>
+<return> GnomeVFSResult indicating the success of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_uri_extract_short_name">
+<description>
+Retrieve base file name for @uri, ignoring any trailing path separators.
+This matches the XPG definition of basename, but not g_basename. This is
+often useful when you want the name of something that&apos;s pointed to by a
+uri, and don&apos;t care whether the uri has a directory or file form.
+If @uri points to the root of a domain, returns the host name. If there&apos;s
+no host name, returns GNOME_VFS_URI_PATH_STR.
+
+See also: gnome_vfs_uri_extract_short_path_name.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> A GnomeVFSURI
+</parameter_description>
+</parameter>
+</parameters>
+<return> A pointer to the newly allocated string representing the
+unescaped short form of the name.
+</return>
+</function>
+
+<function name="gnome_vfs_mime_add_extension">
+<description>
+Add a file extension to the specificed MIME type in the MIME database.
+
+
+</description>
+<parameters>
+<parameter name="extension">
+<parameter_description> The extension to add (e.g. &quot;txt&quot;)
+</parameter_description>
+</parameter>
+<parameter name="mime_type">
+<parameter_description> The mime type to add the mapping to.
+</parameter_description>
+</parameter>
+</parameters>
+<return> GnomeVFSResult indicating the success of the operation or any
+errors that may have occurred.
+</return>
+</function>
+
+<function name="gnome_vfs_uri_is_parent">
+<description>
+Check if @possible_child is contained by @possible_parent.
+If @recursive is FALSE, just try the immediate parent directory, else
+search up through the hierarchy.
+
+
+</description>
+<parameters>
+<parameter name="possible_parent">
+<parameter_description> A GnomeVFSURI.
+</parameter_description>
+</parameter>
+<parameter name="possible_child">
+<parameter_description> A GnomeVFSURI.
+</parameter_description>
+</parameter>
+<parameter name="recursive">
+<parameter_description> a flag to turn recursive check on.
+</parameter_description>
+</parameter>
+</parameters>
+<return> %TRUE if @possible_child is contained in  @possible_child.
+</return>
+</function>
+
+<function name="gnome_vfs_application_registry_supports_uri_scheme">
+<description>
+Given the id of the application this function will determine if the
+uri scheme will given is supported.
+
+
+</description>
+<parameters>
+<parameter name="app_id">
+<parameter_description> registry id of application
+</parameter_description>
+</parameter>
+<parameter name="uri_scheme">
+<parameter_description> uri schme string
+</parameter_description>
+</parameter>
+</parameters>
+<return> TRUE if @app_id supports @uri_scheme, otherwise FALSE
+
+</return>
+</function>
+
+<function name="gnome_vfs_get_file_mime_type">
+<description>
+Tries to guess the mime type of the file represented by @path.
+If @suffix_only is false, uses the mime-magic based lookup first.
+Handles passing @path of a non-existent file by falling back
+on returning a type based on the extension.
+
+
+</description>
+<parameters>
+<parameter name="path">
+<parameter_description> a path of a file.
+</parameter_description>
+</parameter>
+<parameter name="optional_stat_info">
+<parameter_description> optional stat buffer.
+</parameter_description>
+</parameter>
+<parameter name="suffix_only">
+<parameter_description> whether or not to do a magic-based lookup.
+</parameter_description>
+</parameter>
+</parameters>
+<return> the mime-type for this path
+</return>
+</function>
+
+<function name="gnome_vfs_get_special_mime_type">
+<description>
+Gets the MIME type for @uri, this function only returns the type
+when the URI points to a file that can&apos;t be sniffed (sockets, 
+directories, devices, and fifos).
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description>
+</parameter_description>
+</parameter>
+</parameters>
+<return> a string containing the mime type, NULL if the @uri doesn&apos;t 
+present an special file.
+</return>
+</function>
+
+<function name="gnome_vfs_inet_connection_destroy">
+<description>
+Closes/Destroys @connection.
+
+</description>
+<parameters>
+<parameter name="connection">
+<parameter_description> connection to destroy
+</parameter_description>
+</parameter>
+<parameter name="cancellation">
+<parameter_description> handle for cancelling the operation
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_uri_list_free">
+<description>
+Decrements the reference count of each member of @list by one,
+and frees the list itself.
+
+</description>
+<parameters>
+<parameter name="list">
+<parameter_description> list of GnomeVFSURI elements
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_mime_action_free">
+<description>
+Frees a GnomeVFSMimeAction *.
+
+
+</description>
+<parameters>
+<parameter name="action">
+<parameter_description> The GnomeVFSMimeAction to be freed
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_mime_get_registered_mime_type_key">
+<description>
+This function retrieves the value associated with @key in
+the given GnomeMimeContext.  The string is private, you
+should not free the result.
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> a mime type.
+</parameter_description>
+</parameter>
+<parameter name="key">
+<parameter_description> A key to lookup for the given mime-type
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_make_uri_from_input">
+<description>
+Takes a user input path/URI and makes a valid URI out of it.
+
+This function is the reverse of gnome_vfs_format_uri_for_display
+but it also handles the fact that the user could have typed
+arbitrary UTF8 in the entry showing the string.
+
+
+</description>
+<parameters>
+<parameter name="location">
+<parameter_description> a possibly mangled &quot;uri&quot;, in UTF8
+</parameter_description>
+</parameter>
+</parameters>
+<return> a newly allocated uri.
+
+Since: 2.2
+</return>
+</function>
+
+<function name="gnome_vfs_mime_freeze">
+<description>
+Freezes the mime data so that you can do multiple
+updates to the dat in one batch without needing
+to back the files to disk or readind them
+
+</description>
+<parameters>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_async_open_uri">
+<description>
+Open @uri according to mode @open_mode.  On return, @handle_return will
+contain a pointer to the operation. Once the file has been successfully opened,
+@callback will be called with the GnomeVFSResult.
+
+
+</description>
+<parameters>
+<parameter name="handle_return">
+<parameter_description> A pointer to a pointer to a GnomeVFSHandle object
+</parameter_description>
+</parameter>
+<parameter name="uri">
+<parameter_description> URI to open
+</parameter_description>
+</parameter>
+<parameter name="open_mode">
+<parameter_description> Open mode
+</parameter_description>
+</parameter>
+<parameter name="priority">
+<parameter_description> a value from %GNOME_VFS_PRIORITY_MIN to %GNOME_VFS_PRIORITY_MAX (normally
+should be %GNOME_VFS_PRIORITY_DEFAULT) indicating the priority to assign this job
+in allocating threads from the thread pool.
+</parameter_description>
+</parameter>
+<parameter name="callback">
+<parameter_description> function to be called when the operation is complete
+</parameter_description>
+</parameter>
+<parameter name="callback_data">
+<parameter_description> data to pass @callback
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="strip_trailing_whitespace">
+<description>
+string
+
+strips the white space from a string.
+
+
+</description>
+<parameters>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_uri_has_parent">
+<description>
+Check if URI has a parent or not.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> A GnomeVFSURI.
+</parameter_description>
+</parameter>
+</parameters>
+<return> %TRUE if @uri has a parent, %FALSE otherwise.
+</return>
+</function>
+
+<function name="gnome_vfs_mime_get_description">
+<description>
+Query the MIME database for a description of the specified MIME type.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> the mime type
+</parameter_description>
+</parameter>
+</parameters>
+<return> A description of MIME type @mime_type
+</return>
+</function>
+
+<function name="gnome_vfs_uri_equal">
+<description>
+Compare @a and @b.
+
+
+</description>
+<parameters>
+<parameter name="a">
+<parameter_description> A GnomeVFSURI.
+</parameter_description>
+</parameter>
+<parameter name="b">
+<parameter_description> A GnomeVFSURI.
+</parameter_description>
+</parameter>
+</parameters>
+<return> %TRUE if @a and @b are equal, %FALSE otherwise.
+
+FIXME: This comparison should take into account the possiblity
+that unreserved characters may be escaped.
+...or perhaps gnome_vfs_uri_new should unescape unreserved characters?
+</return>
+</function>
+
+<function name="gnome_vfs_mime_type_from_name">
+<description>
+Determined the mime type for @filename.
+
+
+</description>
+<parameters>
+<parameter name="filename">
+<parameter_description> A filename (the file does not necessarily exist).
+</parameter_description>
+</parameter>
+</parameters>
+<return>the mime-type for this filename.
+</return>
+</function>
+
+<function name="gnome_vfs_mime_get_all_components">
+<description>
+Return an alphabetically sorted list of Bonobo_ServerInfo
+data structures representing all Bonobo components registered
+to handle files of MIME type @mime_type (and supertypes).
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> A const char * containing a mime type, e.g. &quot;image/png&quot;
+</parameter_description>
+</parameter>
+</parameters>
+<return> A GList * where the elements are Bonobo_ServerInfo *
+representing components that can handle MIME type @mime_type.
+</return>
+</function>
+
+<function name="gnome_vfs_mime_application_copy">
+<description>
+Creates a newly referenced copy of a GnomeVFSMimeApplication object.
+
+
+</description>
+<parameters>
+<parameter name="application">
+<parameter_description> The GnomeVFSMimeApplication to be duplicated.
+</parameter_description>
+</parameter>
+</parameters>
+<return> A copy of @application
+</return>
+</function>
+
+<function name="gnome_vfs_make_directory">
+<description>
+Create @text_uri as a directory.
+
+
+</description>
+<parameters>
+<parameter name="text_uri">
+<parameter_description> URI of the directory to be created
+</parameter_description>
+</parameter>
+<parameter name="perm">
+<parameter_description> Unix-style permissions for the newly created directory
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_async_get_file_info">
+<description>
+Fetch information about the files indicated in @uris and return the
+information progressively to @callback.
+
+</description>
+<parameters>
+<parameter name="handle_return">
+<parameter_description> when the function returns will point to a handle for
+the async operation.
+</parameter_description>
+</parameter>
+<parameter name="uri_list">
+<parameter_description> a GList of GnomeVFSURIs to fetch information about
+</parameter_description>
+</parameter>
+<parameter name="options">
+<parameter_description> packed boolean type providing control over various details
+of the get_file_info operation.
+</parameter_description>
+</parameter>
+<parameter name="priority">
+<parameter_description> a value from %GNOME_VFS_PRIORITY_MIN to %GNOME_VFS_PRIORITY_MAX (normally
+should be %GNOME_VFS_PRIORITY_DEFAULT) indicating the priority to assign this job
+in allocating threads from the thread pool.
+</parameter_description>
+</parameter>
+<parameter name="callback">
+<parameter_description> function to be called when the operation is complete
+</parameter_description>
+</parameter>
+<parameter name="callback_data">
+<parameter_description> data to pass @callback
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_mime_id_list_from_application_list">
+<description>
+Create a list of application ids from a list of GnomeVFSMimeApplications.
+
+
+</description>
+<parameters>
+<parameter name="applications">
+<parameter_description> A GList * whose nodes are GnomeVFSMimeApplications, such as the
+result of gnome_vfs_mime_get_short_list_applications().
+</parameter_description>
+</parameter>
+</parameters>
+<return> A new list where each GnomeVFSMimeApplication in the original
+list is replaced by a char * with the application&apos;s id. The original list is
+not modified.
+</return>
+</function>
+
+<function name="gnome_vfs_mime_info_reload">
+<description>
+Reload the MIME database from disk and notify any listeners
+holding active #GnomeVFSMIMEMonitor objects.
+
+</description>
+<parameters>
+</parameters>
+<return></return>
+</function>
+
+<function name="load_application_info">
+<description>
+This function will load the registry for an application from disk.
+
+</description>
+<parameters>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_format_uri_for_display">
+<description>
+Filter, modify, unescape and change URIs to make them appropriate
+to display to users. The conversion is done such that the roundtrip
+to UTF-8 is reversible.
+
+Rules:
+file: URI&apos;s without fragments should appear as local paths
+file: URI&apos;s with fragments should appear as file: URI&apos;s
+All other URI&apos;s appear as expected
+
+@uri: a URI
+
+
+</description>
+<parameters>
+</parameters>
+<return> a newly allocated UTF-8 string
+
+Since: 2.2
+</return>
+</function>
+
+<function name="gnome_vfs_uri_make_full_from_relative">
+<description>
+Returns a full URI given a full base URI, and a secondary URI which may
+be relative.
+
+
+</description>
+<parameters>
+<parameter name="base_uri">
+<parameter_description> a string representing the base URI
+</parameter_description>
+</parameter>
+<parameter name="relative_uri">
+<parameter_description> a URI fragment/reference to be appended to @base_uri
+</parameter_description>
+</parameter>
+</parameters>
+<return> the URI (NULL for some bad errors).
+</return>
+</function>
+
+<function name="gnome_vfs_mime_keys_list_free">
+<description>
+Frees the mime type list.
+
+</description>
+<parameters>
+<parameter name="mime_type_list">
+<parameter_description> A mime type list to free.
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_mime_registered_mime_type_list_free">
+<description>
+Call this function on the list returned by gnome_vfs_get_registered_mime_types
+to free the list and all of its elements.
+
+</description>
+<parameters>
+<parameter name="list">
+<parameter_description> the extensions list
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_make_uri_full_from_relative">
+<description>
+Returns a full URI given a full base URI, and a secondary URI which may
+be relative.
+
+
+</description>
+<parameters>
+</parameters>
+<return> the URI (NULL for some bad errors).
+
+Since: 2.2
+</return>
+</function>
+
+<function name="gnome_vfs_uri_is_local">
+<description>
+Check if @uri is a local (native) file system.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> A GnomeVFSURI.
+</parameter_description>
+</parameter>
+</parameters>
+<return> %FALSE if @uri is not a local file system, %TRUE otherwise.
+</return>
+</function>
+
+<function name="gnome_vfs_async_xfer">
+<description>
+Perform a copy operation in a seperate thread. @progress_update_callback will be periodically
+polled with status of the operation (percent done, the current phase of operation, the
+current file being operated upon). If the xfer engine needs to query the caller to make
+a decision or report on important error it will do so on @progress_sync_callback.
+
+
+</description>
+<parameters>
+<parameter name="handle_return">
+<parameter_description> when the function returns will point to a handle for
+</parameter_description>
+</parameter>
+<parameter name="source_uri_list">
+<parameter_description> #GList of #GnomeVFSURI representing the files to be transferred
+</parameter_description>
+</parameter>
+<parameter name="target_uri_list">
+<parameter_description> #GList of #GnomeVFSURI, the target locations for the elements
+in @source_uri_list
+</parameter_description>
+</parameter>
+<parameter name="xfer_options">
+<parameter_description> various options controlling the details of the transfer. 
+Use %GNOME_VFS_XFER_REMOUVESOURCE to make the operation a move rather than a copy.
+</parameter_description>
+</parameter>
+<parameter name="error_mode">
+<parameter_description> report errors to the @progress_sync_callback, or simply abort
+</parameter_description>
+</parameter>
+<parameter name="overwrite_mode">
+<parameter_description> controls whether the xfer engine will overwrite automatically, 
+skip the file, abort the operation, or query @progress_sync_callback
+</parameter_description>
+</parameter>
+<parameter name="priority">
+<parameter_description> a value from %GNOME_VFS_PRIORITY_MIN to %GNOME_VFS_PRIORITY_MAX (normally
+should be %GNOME_VFS_PRIORITY_DEFAULT) indicating the priority to assign this job
+in allocating threads from the thread pool.
+</parameter_description>
+</parameter>
+<parameter name="progress_update_callback">
+<parameter_description> called periodically to keep the client appraised of progress
+in completing the XFer operation, and the current phase of operation.
+</parameter_description>
+</parameter>
+<parameter name="update_callback_data">
+<parameter_description> user data passed to @progress_update_callback
+</parameter_description>
+</parameter>
+<parameter name="progress_sync_callback">
+<parameter_description> called when the program requires responses to interactive queries
+(e.g. overwriting files, handling errors, etc)
+</parameter_description>
+</parameter>
+<parameter name="sync_callback_data">
+<parameter_description> user data passed to @progress_sync_callback
+</parameter_description>
+</parameter>
+</parameters>
+<return> %GNOME_VFS_OK if the paramaters were in order, 
+or %GNOME_VFS_ERROR_BAD_PARAMETERS if something was wrong in the passed in arguments.
+</return>
+</function>
+
+<function name="gnome_vfs_make_path_name_canonical">
+<description>
+Calls _gnome_vfs_canonicalize_pathname, allocating storage for the 
+result and providing for a cleaner memory management.
+
+
+</description>
+<parameters>
+<parameter name="path">
+<parameter_description> a file path, relative or absolute
+</parameter_description>
+</parameter>
+</parameters>
+<return> a canonical version of @path
+</return>
+</function>
+
+<function name="gnome_vfs_async_create_symbolic_link">
+<description>
+Create a symbolic link at @uri pointing to @uri_reference. When the operation
+has complete @callback will be called with the result of the operation and
+@callback_data.
+
+</description>
+<parameters>
+<parameter name="handle_return">
+<parameter_description> when the function returns will point to a handle for
+the async operation.
+</parameter_description>
+</parameter>
+<parameter name="uri">
+<parameter_description> location to create the link at
+</parameter_description>
+</parameter>
+<parameter name="uri_reference">
+<parameter_description> location to point @uri to (can be a URI fragment, i.e. relative)
+</parameter_description>
+</parameter>
+<parameter name="priority">
+<parameter_description> a value from %GNOME_VFS_PRIORITY_MIN to %GNOME_VFS_PRIORITY_MAX (normally
+should be %GNOME_VFS_PRIORITY_DEFAULT) indicating the priority to assign this job
+in allocating threads from the thread pool.
+</parameter_description>
+</parameter>
+<parameter name="callback">
+<parameter_description> function to be called when the operation is complete
+</parameter_description>
+</parameter>
+<parameter name="callback_data">
+<parameter_description> data to pass @callback
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_get_mime_type_for_buffer">
+<description>
+This routine uses a magic database to guess the mime type of the
+data represented by @buffer.
+
+
+</description>
+<parameters>
+<parameter name="buffer">
+<parameter_description> a sniff buffer referencing either a file or data in memory
+</parameter_description>
+</parameter>
+</parameters>
+<return>a pointer to an internal copy of the mime-type for @buffer.
+</return>
+</function>
+
+<function name="gnome_vfs_socket_buffer_peekc">
+<description>
+Peek at the next character in @socket_buffer without actually reading
+the character in. The next read will retrieve @c (as well as any following
+data if requested).
+
+
+</description>
+<parameters>
+<parameter name="socket_buffer">
+<parameter_description> the socket buffer to read from
+</parameter_description>
+</parameter>
+<parameter name="character">
+<parameter_description> pointer to a char, will contain a character on return from
+a successful &quot;peek&quot;
+</parameter_description>
+</parameter>
+</parameters>
+<return> GnomeVFSResult indicating the success of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_ssl_create_from_fd">
+<description>
+Try to establish an SSL connection over the file descriptor @fd.
+
+
+</description>
+<parameters>
+<parameter name="handle_return">
+<parameter_description> pointer to a GnmoeVFSSSL struct, which will
+contain an allocated GnomeVFSSSL object on return.
+</parameter_description>
+</parameter>
+<parameter name="fd">
+<parameter_description> file descriptior to try and establish an SSL connection over
+</parameter_description>
+</parameter>
+</parameters>
+<return> a GnomeVFSResult indicating the success of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_uri_set_password">
+<description>
+Set @password as the password for @uri.
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> A GnomeVFSURI.
+</parameter_description>
+</parameter>
+<parameter name="password">
+<parameter_description> A password string.
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_remove_optional_escapes">
+<description>
+Scans the uri and converts characters that do not have to be 
+escaped into an un-escaped form. The characters that get treated this
+way are defined as unreserved by the RFC.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> an escaped uri
+</parameter_description>
+</parameter>
+</parameters>
+<return> an error value if the uri is found to be malformed.
+</return>
+</function>
+
+<function name="gnome_vfs_cancellation_new">
+<description>
+Create a new GnomeVFSCancellation object for reporting cancellation to a
+GNOME VFS module.
+
+
+</description>
+<parameters>
+</parameters>
+<return> A pointer to the new GnomeVFSCancellation object.
+</return>
+</function>
+
+<function name="gnome_vfs_application_registry_unset_key">
+<description>
+This function given the application and the target will wipe the current
+value that the key contains.
+
+
+</description>
+<parameters>
+<parameter name="app_id">
+<parameter_description> registry id of the application
+</parameter_description>
+</parameter>
+<parameter name="key">
+<parameter_description> search key
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_xfer_uri">
+<description>
+This function will allow a person to copy data from one location to another.
+The location is specified using a URIs as the means to describe the location
+of the data.  Like any copy there are several options that can be set.
+These can be set using the xfer_options.    In addition there are callback
+mechanisms and error codes to provide feedback in the copy
+process.
+
+
+</description>
+<parameters>
+<parameter name="source_uri">
+<parameter_description> This is the location of where your data resides.  
+</parameter_description>
+</parameter>
+<parameter name="target_uri">
+<parameter_description> This is the location of where you want your data to go.
+</parameter_description>
+</parameter>
+<parameter name="xfer_options">
+<parameter_description> Set the kind of transfers you want.  These are:
+GNOME_VFS_XFER_DEFAULT:  Default behavior.  Which is to do a straight one to
+one copy.
+GNOME_VFS_XFER_FOLLOW_LINKS:  This means follow the value of the symbolic
+link when copying.  (ie treat a symbolic link as a directory)
+GNOME_VFS_RECURSIVE:  Do a recursive copy of the source to the destination.
+Equivalent to the cp -r option in GNU cp.
+GNOME_VFS_XFER_SAME_FS:  This only allows copying onto the same filesystem.
+GNOME_VFS_DELETE_ITEM: This is equivalent to a mv.  Where you will copy the
+contents of the source to the destination and then remove data from the
+source URI.
+GNOME_VFS_XFER_EMPTY_DIRECTORIES: &amp;lt;TBA&amp;gt;
+GNOME_VFS_XFER_NEW_UNIQUE_DIRECTORY:  This will create a directory if it
+doesn&apos;t exist in the destination area.  Useful with the
+GNOME_VFS_XFER_RECURSIVE xfer option.
+GNOME_VFS_XFER_REMOVESOURCE: This option will remove the source data after
+whatever xfer option has been taken.
+GNOME_VFS_USE_UNIQUE_NAMES:  This is a check ot make sure that what you copy
+onto the destination is not overwritten.  It will only copy the unique items
+from the source to the destjnation.
+GNOME_VFS_XFER_LINK_ITEMS: &amp;lt;TBA&amp;gt;
+</parameter_description>
+</parameter>
+<parameter name="error_mode">
+<parameter_description>  When this function returns you need to check the error code
+for the results of the copy.  The results are generally:
+GNOME_VFS_XFER_ERROR_MODE_ABORT: This means that the operation was aborted
+by some sort of signal that interrupted the transfer.
+GNOME_VFS_ERROR_MODE_QUERY: This means that no error has occured and that
+you should query with the GNOME_VFS_XFER_PROGRESS_STATUS_VFSERROR.  See
+</parameter_description>
+</parameter>
+<parameter name="overwrite_mode">
+<parameter_description>  This sets the options to deal with data that are duplicate
+between the source and the destination.  Your choices are:
+GNOME_VFS_XFER_OVERWRITE_MODE_ABORT:  This means abort the transfer if you
+see duplicate data.
+GNOME_VFS_XFER_OVERWRITE_MODE_REPLACE: Replace the files silently.  Don&apos;t
+worry be happy.
+GNOME_VFS_XFER_OVERWRITE_MODE_SKIP: Skip duplicate files silenty.
+target.
+</parameter_description>
+</parameter>
+<parameter name="progress_callback">
+<parameter_description>  This is an important call back because this is how you
+communicate with your copy process.  
+</parameter_description>
+</parameter>
+<parameter name="data">
+<parameter_description> Data to be want passed back in callbacks from the xfer engine
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation.
+
+</return>
+</function>
+
+<function name="gnome_vfs_inet_connection_read">
+<description>
+Read @bytes bytes of data from @connection into @buffer.
+
+
+</description>
+<parameters>
+<parameter name="connection">
+<parameter_description> connection to read data from
+</parameter_description>
+</parameter>
+<parameter name="buffer">
+<parameter_description> allocated buffer of at least @bytes bytes to be read into
+</parameter_description>
+</parameter>
+<parameter name="bytes">
+<parameter_description> number of bytes to read from @socket into @buffer
+</parameter_description>
+</parameter>
+<parameter name="bytes_read">
+<parameter_description> pointer to a GnomeVFSFileSize, will contain
+the number of bytes actually read from the socket on return.
+</parameter_description>
+</parameter>
+</parameters>
+<return> GnomeVFSResult indicating the success of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_directory_visit_files">
+<description>
+Fetches information about a list of files in a base URI @uri.
+
+
+</description>
+<parameters>
+<parameter name="text_uri">
+<parameter_description> string representing the URI of a directory to &quot;visit&quot; the files in
+</parameter_description>
+</parameter>
+<parameter name="file_list">
+<parameter_description> GList of char *s of file names in @uri to visit
+</parameter_description>
+</parameter>
+<parameter name="info_options">
+<parameter_description> bitmask controlling the type of information to fetch
+</parameter_description>
+</parameter>
+<parameter name="visit_options">
+<parameter_description> options controlling e.g. loop prevention, and filesystem checks.
+Affects the way visiting is done.
+</parameter_description>
+</parameter>
+<parameter name="callback">
+<parameter_description> function to call with the file info structs
+</parameter_description>
+</parameter>
+<parameter name="data">
+<parameter_description> data to pass to @callback.
+</parameter_description>
+</parameter>
+</parameters>
+<return> a GnomeVFSResult indication the success of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_mime_get_extensions_list">
+<description>
+Get the file extensions associated with mime type @mime_type.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> type to get the extensions of
+</parameter_description>
+</parameter>
+</parameters>
+<return> a GList of char *s
+</return>
+</function>
+
+<function name="gnome_vfs_uri_append_string">
+<description>
+Create a new URI obtained by appending @path to @uri.  This will take care
+of adding an appropriate directory separator between the end of @uri and
+the start of @path if necessary.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> A GnomeVFSURI.
+</parameter_description>
+</parameter>
+<parameter name="uri_fragment">
+<parameter_description> A piece of a URI (ie a fully escaped partial path)
+</parameter_description>
+</parameter>
+</parameters>
+<return> The new URI obtained by combining @uri and @path.
+</return>
+</function>
+
+<function name="gnome_vfs_socket_buffer_destroy">
+<description>
+Free the socket buffer.
+
+
+</description>
+<parameters>
+<parameter name="socket_buffer">
+<parameter_description> buffered socket to destray
+</parameter_description>
+</parameter>
+<parameter name="close_socket">
+<parameter_description> if %TRUE the socket being buffered will be closed too
+</parameter_description>
+</parameter>
+</parameters>
+<return> GnomeVFSResult indicating the success of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_directory_open_from_uri">
+<description>
+Open directory @text_uri for reading.  On return, @*handle will point to
+a %GnomeVFSDirectoryHandle object which can be used to read the directory
+entries one by one.
+
+
+</description>
+<parameters>
+<parameter name="handle">
+<parameter_description> A pointer to a pointer to a GnomeVFSDirectoryHandle object
+</parameter_description>
+</parameter>
+<parameter name="uri">
+<parameter_description> URI to open
+</parameter_description>
+</parameter>
+<parameter name="options">
+<parameter_description> Options for reading file information
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation.
+</return>
+</function>
+
+<function name="gnome_vfs_mime_set_default_action_type">
+<description>
+Sets the default action type to be performed on files of MIME type @mime_type.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> A const char * containing a mime type, e.g. &quot;image/png&quot;
+</parameter_description>
+</parameter>
+<parameter name="action_type">
+<parameter_description> A GnomeVFSMimeActionType containing the action to perform by default
+</parameter_description>
+</parameter>
+</parameters>
+<return> A GnomeVFSResult indicating the success of the operation or reporting 
+any errors encountered.
+</return>
+</function>
+
+<function name="gnome_vfs_expand_initial_tilde">
+<description>
+If @path starts with a ~, representing the user&apos;s home
+directory, expand it to the actual path location.
+
+
+</description>
+<parameters>
+<parameter name="path">
+<parameter_description> a local file path which may start with a &apos;~&apos;
+</parameter_description>
+</parameter>
+</parameters>
+<return> a newly allocated string with the initial
+tilde (if there was one) converted to an actual path
+</return>
+</function>
+
+<function name="gnome_vfs_seek">
+<description>
+Set the current position for reading/writing through @handle.
+
+
+</description>
+<parameters>
+<parameter name="handle">
+<parameter_description> Handle for which the current position must be changed
+</parameter_description>
+</parameter>
+<parameter name="whence">
+<parameter_description> Integer value representing the starting position
+</parameter_description>
+</parameter>
+<parameter name="offset">
+<parameter_description> Number of bytes to skip from the position specified by @whence
+(a positive value means to move forward; a negative one to move backwards)
+</parameter_description>
+</parameter>
+</parameters>
+<return> 
+</return>
+</function>
+
+<function name="gnome_vfs_set_file_info_uri">
+<description>
+Set file information for @uri; only the information for which the
+corresponding bit in @mask is set is actually modified.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> A URI
+</parameter_description>
+</parameter>
+<parameter name="info">
+<parameter_description> Information that must be set for the file
+</parameter_description>
+</parameter>
+<parameter name="mask">
+<parameter_description> Bit mask representing which fields of @info need to be set 
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation.
+</return>
+</function>
+
+<function name="gnome_vfs_application_registry_remove_mime_type">
+<description>
+This function will de-associate a mime type from an application registry.  
+Given the application registry id and the mime type.  Changes are not
+realized until the gnome_vfs_application_registry_sync function is called to
+save the changes to the file.
+
+
+</description>
+<parameters>
+<parameter name="app_id">
+<parameter_description> registry id of the application
+</parameter_description>
+</parameter>
+<parameter name="mime_type">
+<parameter_description> mime type string
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_remove_directory">
+<description>
+Remove @text_uri.  @text_uri must be an empty directory.
+
+
+</description>
+<parameters>
+<parameter name="text_uri">
+<parameter_description> URI of the directory to be removed
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_ssl_read">
+<description>
+Read @bytes bytes of data from the SSL socket @ssl into @buffer.
+
+
+</description>
+<parameters>
+<parameter name="ssl">
+<parameter_description> SSL socket to read data from
+</parameter_description>
+</parameter>
+<parameter name="buffer">
+<parameter_description> allocated buffer of at least @bytes bytes to be read into
+</parameter_description>
+</parameter>
+<parameter name="bytes">
+<parameter_description> number of bytes to read from @ssl into @buffer
+</parameter_description>
+</parameter>
+<parameter name="bytes_read">
+<parameter_description> pointer to a GnomeVFSFileSize, will contain
+the number of bytes actually read from the socket on return.
+</parameter_description>
+</parameter>
+</parameters>
+<return> GnomeVFSResult indicating the success of the operation
+</return>
+</function>
+
+<function name="gnome_vfs_mime_application_free">
+<description>
+Frees a GnomeVFSMimeApplication *.
+
+
+</description>
+<parameters>
+<parameter name="application">
+<parameter_description> The GnomeVFSMimeApplication to be freed
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_file_info_list_ref">
+<description>
+Increments the reference count of the items in @list by one.
+
+
+</description>
+<parameters>
+<parameter name="list">
+<parameter_description> list of GnomeVFSFileInfo elements
+</parameter_description>
+</parameter>
+</parameters>
+<return> @list
+</return>
+</function>
+
+<function name="gnome_vfs_get_mime_type">
+<description>
+Determine the mime type of @text_uri. The mime type is determined
+in the same way as by gnome_vfs_get_file_info(). This is meant as
+a convenience function for times when you only want the mime type.
+
+
+</description>
+<parameters>
+<parameter name="text_uri">
+<parameter_description> URI of the file for which to get the mime type
+</parameter_description>
+</parameter>
+</parameters>
+<return> The mime type, or NULL if there is an error reading 
+the file.
+</return>
+</function>
+
+<function name="gnome_vfs_directory_read_next">
+<description>
+Read the next directory entry from @handle.
+
+
+</description>
+<parameters>
+<parameter name="handle">
+<parameter_description> A directory handle
+</parameter_description>
+</parameter>
+<parameter name="file_info">
+<parameter_description> Pointer to a %GnomeVFSFileInfo struct where the data about
+the entry will be stored
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer value representing the result of the operation.
+</return>
+</function>
+
+<function name="gnome_vfs_application_is_user_owned_application">
+<description>
+This function will determine if a mime application is user owned or not.  By
+user ownered this means that the application is not a system application
+located in the prerequisite /usr area but rather in the user&apos;s area.
+
+
+</description>
+<parameters>
+<parameter name="application">
+<parameter_description>  data structure of the mime application
+</parameter_description>
+</parameter>
+</parameters>
+<return> gboolean
+</return>
+</function>
+
+<function name="gnome_vfs_mime_type_from_mode">
+<description>
+Returns a MIME type based on the mode passed. It only works when mode
+references a special file (directory, device, fifo, socket or symlink)
+
+Returns: a string containing the MIME type, if @mode is a normal file
+
+</description>
+<parameters>
+<parameter name="mode">
+<parameter_description>
+</parameter_description>
+</parameter>
+</parameters>
+<return>NULL.
+</return>
+</function>
+
+<function name="gnome_vfs_file_info_unref">
+<description>
+Destroy @info
+
+</description>
+<parameters>
+<parameter name="info">
+<parameter_description> Pointer to a file information struct
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_result_from_errno">
+<description>
+Converts the system errno to a GnomeVFSResult.
+
+
+</description>
+<parameters>
+</parameters>
+<return> a GnomeVFSResult equivalent to the current system errno
+</return>
+</function>
+
+<function name="gnome_vfs_uris_match">
+<description>
+Compare two URIs.
+
+
+</description>
+<parameters>
+<parameter name="uri_1">
+<parameter_description> stringified URI to compare with @uri_2.
+</parameter_description>
+</parameter>
+<parameter name="uri_2">
+<parameter_description> stringified URI to compare with @uri_1.
+</parameter_description>
+</parameter>
+</parameters>
+<return> TRUE if they are the same, FALSE otherwise.
+
+Since: 2.2
+</return>
+</function>
+
+<function name="gnome_vfs_move_uri">
+<description>
+Move a file from URI @old_uri to @new_uri.  This will only work if @old_uri 
+and @new_uri are on the same file system.  Otherwise, it is necessary 
+to use the more general %gnome_vfs_xfer_uri() function.
+
+
+</description>
+<parameters>
+<parameter name="old_uri">
+<parameter_description> Source URI
+</parameter_description>
+</parameter>
+<parameter name="new_uri">
+<parameter_description> Destination URI
+</parameter_description>
+</parameter>
+<parameter name="force_replace">
+<parameter_description> If %TRUE, move target to @new_uri even if there 
+is already a file at @new_uri. If there is a file, it will be discarded.
+</parameter_description>
+</parameter>
+</parameters>
+<return> An integer representing the result of the operation.
+</return>
+</function>
+
+<function name="gnome_vfs_context_get_cancellation">
+<description>
+Retrieve the #GnomeVFSCancellation associated with @ctx.
+
+
+</description>
+<parameters>
+<parameter name="ctx">
+<parameter_description> context to get the #GnomeVFSCancellation from
+</parameter_description>
+</parameter>
+</parameters>
+<return> @ctx &apos;s #GnomeVFSCancellation
+</return>
+</function>
+
+<function name="gnome_vfs_async_module_callback_push">
+<description>
+Set @callback_func as a temprary async handler for
+@callback_name. @callback will be called with @callback_data
+from a callback on the main thread. It will be passed a response
+function which should be called to signal completion of the
+callback. The callback function itself may return in the meantime.
+
+The temporary async handler is set per-thread.
+
+gnome_vfs_async_module_callback_pop() removes the most recently set
+temporary temporary handler. The temporary async handlers are
+treated as a first-in first-out stack.
+
+Use this function to set a temporary async callback handler for a
+single call or a few calls. You can use
+gnome_vfs_async_module_callback_set_default() to set an async
+callback function that will establish a permanent global setting
+for all threads instead.
+
+Note: @destroy_notify may be called on any thread - it is not
+guaranteed to be called on the main thread.
+
+
+</description>
+<parameters>
+<parameter name="callback_name">
+<parameter_description> The name of the module callback to set temporarily
+</parameter_description>
+</parameter>
+<parameter name="callback">
+<parameter_description> The function to call when the callback is invoked
+</parameter_description>
+</parameter>
+<parameter name="callback_data">
+<parameter_description> Pointer to pass as the @callback_data argument to @callback
+</parameter_description>
+</parameter>
+<parameter name="destroy_notify">
+<parameter_description> Function to call when @callback_data is to be freed.
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_mime_set_description">
+<description>
+Set the description of this MIME type in the MIME database. The description
+should be something like &quot;Gnumeric spreadsheet&quot;.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> A const char * containing a mime type
+</parameter_description>
+</parameter>
+<parameter name="description">
+<parameter_description> A description of this MIME type
+</parameter_description>
+</parameter>
+</parameters>
+<return> GnomeVFSResult indicating the success of the operation or any
+errors that may have occurred.
+</return>
+</function>
+
+<function name="gnome_vfs_get_mime_type_from_file_data">
+<description>
+Tries to guess the mime type of the file @uri by
+checking the file data using the magic patterns. Does not handle text files properly
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> A file uri.
+</parameter_description>
+</parameter>
+</parameters>
+<return>the mime-type for this filename.
+</return>
+</function>
+
+<function name="gnome_vfs_mime_set_extensions_list">
+<description>
+Sets the extensions for a given mime type. Overrides
+the previously set extensions.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> the mime type.
+</parameter_description>
+</parameter>
+<parameter name="extensions_list">
+<parameter_description> a whitespace-separated list of the
+extensions to set for this mime type.
+</parameter_description>
+</parameter>
+</parameters>
+<return> GNOME_VFS_OK if the operation succeeded, otherwise an error code.
+</return>
+</function>
+
+<function name="gnome_vfs_uri_get_password">
+<description>
+Retrieve the password for @uri.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> A GnomeVFSURI.
+</parameter_description>
+</parameter>
+</parameters>
+<return> The password for @uri.
+</return>
+</function>
+
+<function name="gnome_vfs_uri_extract_short_path_name">
+<description>
+Retrieve base file name for @uri, ignoring any trailing path separators.
+This matches the XPG definition of basename, but not g_basename. This is
+often useful when you want the name of something that&apos;s pointed to by a
+uri, and don&apos;t care whether the uri has a directory or file form.
+If @uri points to the root (including the root of any domain),
+returns GNOME_VFS_URI_PATH_STR.
+
+See also: gnome_vfs_uri_extract_short_name.
+
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> A GnomeVFSURI
+</parameter_description>
+</parameter>
+</parameters>
+<return> A pointer to the newly allocated string representing the
+escaped short form of the name.
+</return>
+</function>
+
+<function name="gnome_vfs_result_to_string">
+<description>
+Returns a string representation of @result, useful for debugging
+purposes, but probably not appropriate for passing to the user.
+
+
+</description>
+<parameters>
+<parameter name="result">
+<parameter_description> the result to convert to a string
+</parameter_description>
+</parameter>
+</parameters>
+<return> a string representing @result
+</return>
+</function>
+
+<function name="gnome_vfs_mime_can_be_executable">
+<description>
+Check whether files of this MIME type might conceivably be executable.
+Default for known types if FALSE. Default for unknown types is TRUE.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> A const char * containing a mime type
+</parameter_description>
+</parameter>
+</parameters>
+<return> gboolean containing TRUE if some files of this MIME type
+are registered as being executable, and false otherwise.
+</return>
+</function>
+
+<function name="gnome_vfs_uri_set_host_port">
+<description>
+Set the host port number in @uri.  If @host_port is zero, the default port
+for @uri&apos;s toplevel access method is used.
+
+</description>
+<parameters>
+<parameter name="uri">
+<parameter_description> A GnomeVFSURI.
+</parameter_description>
+</parameter>
+<parameter name="host_port">
+<parameter_description> A TCP/IP port number.
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_file_info_dup">
+<description>
+Duplicates @orig and returns it.
+
+
+</description>
+<parameters>
+<parameter name="orig">
+<parameter_description> Pointer to a file information structure to duplicate
+</parameter_description>
+</parameter>
+</parameters>
+<return> a new file information struct that duplicates the information in @orig.
+</return>
+</function>
+
+<function name="gnome_vfs_application_registry_get_bool_value">
+<description>
+This will look up a key in the structure pointed to by app_id and return the
+boolean value of that key.  It will return false if there are no
+applications associated with the app_id.
+
+
+</description>
+<parameters>
+<parameter name="app_id">
+<parameter_description>  registry id of the application
+</parameter_description>
+</parameter>
+<parameter name="key">
+<parameter_description> key to look up
+</parameter_description>
+</parameter>
+<parameter name="got_key">
+<parameter_description> TRUE if a setting was dound, otherwise FALSE
+</parameter_description>
+</parameter>
+</parameters>
+<return> TRUE if @key is set to &quot;true&quot; or &quot;yes&quot; for @app_id, otherwise FALSE
+
+</return>
+</function>
+
+<function name="gnome_vfs_async_write">
+<description>
+Write @bytes bytes from @buffer into the file pointed to be @handle.
+When the operation is complete, @callback will be called with the
+result of the operation and @callback_data.
+
+</description>
+<parameters>
+<parameter name="handle">
+<parameter_description> handle for the file to be written
+</parameter_description>
+</parameter>
+<parameter name="buffer">
+<parameter_description> block of memory containing data to be written
+</parameter_description>
+</parameter>
+<parameter name="bytes">
+<parameter_description> number of bytes to write
+</parameter_description>
+</parameter>
+<parameter name="callback">
+<parameter_description> function to be called when the operation is complete
+</parameter_description>
+</parameter>
+<parameter name="callback_data">
+<parameter_description> data to pass @callback
+</parameter_description>
+</parameter>
+</parameters>
+<return></return>
+</function>
+
+<function name="gnome_vfs_mime_set_default_component">
+<description>
+Sets the default component to be activated for files of MIME type @mime_type.
+
+
+</description>
+<parameters>
+<parameter name="mime_type">
+<parameter_description> A const char * containing a mime type, e.g. &quot;application/x-php&quot;
+</parameter_description>
+</parameter>
+<parameter name="component_iid">
+<parameter_description> The OAFIID of a component
+</parameter_description>
+</parameter>
+</parameters>
+<return> A GnomeVFSResult indicating the success of the operation or reporting 
+any errors encountered.
+</return>
+</function>
+
+<function name="gnome_vfs_file_info_matches">
+<description>
+Compare the two file info structs, return TRUE if they match.
+
+
+</description>
+<parameters>
+<parameter name="a">
+<parameter_description> first GnomeVFSFileInfo struct to compare
+</parameter_description>
+</parameter>
+<parameter name="b">
+<parameter_description> second GnomeVFSFileInfo struct to compare
+</parameter_description>
+</parameter>
+</parameters>
+<return> TRUE if the two GnomeVFSFileInfos match, otherwise return FALSE.
+</return>
+</function>
+
+</root>

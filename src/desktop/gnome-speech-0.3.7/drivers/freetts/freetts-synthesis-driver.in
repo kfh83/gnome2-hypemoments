@@ -1,0 +1,22 @@
+#!/bin/sh
+
+CLASSPATH=@GNOME_SPEECH_INSTALLED_CLASSPATH@:@FREETTS_CLASSPATH@:@FREETTS_DRIVER_CLASSPATH@
+LD_LIBRARY_PATH=@prefix@/lib
+export CLASSPATH
+export LD_LIBRARY_PATH
+
+# Find Java
+
+if test "x$JAVA_HOME" != "x";  then
+	JAVA="$JAVA_HOME/bin/java"
+else
+	JAVA="`which java`"
+fi
+
+if test "`uname -s`" = "SunOS"; then
+    AUDIOPLAYER="-Dft_audio_player=streaming -Dcom.sun.speech.freetts.audio.AudioPlayer.drainDelay=0"
+else
+    AUDIOPLAYER="-Dft_audio_player=clip"
+fi
+
+$JAVA $AUDIOPLAYER  -Dcom.sun.speech.freetts.audio.AudioPlayer.openFailDelayMs=100 -Dcom.sun.speech.freetts.audio.AudioPlayer.totalOpenFailDelayMs=1500 -Dcom.sun.speech.freetts.lexicon.userAddenda=file://@FREETTS_DRIVER_DATA_DIR@/user_addenda.txt org.GNOME.Speech.FreeTTSSynthesisDriver $1 $2

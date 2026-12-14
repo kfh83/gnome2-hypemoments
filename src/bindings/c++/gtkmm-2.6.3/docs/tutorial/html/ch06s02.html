@@ -1,0 +1,24 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>Entry</title><meta name="generator" content="DocBook XSL Stylesheets V1.65.1"><link rel="home" href="index.html" title="Programming with gtkmm"><link rel="up" href="ch06.html" title="Chapter 6. Miscellaneous Widgets"><link rel="previous" href="ch06.html" title="Chapter 6. Miscellaneous Widgets"><link rel="next" href="ch06s03.html" title="Combo"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Entry</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="ch06.html">Prev</a> </td><th width="60%" align="center">Chapter 6. Miscellaneous Widgets</th><td width="20%" align="right"> <a accesskey="n" href="ch06s03.html">Next</a></td></tr></table><hr></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="sec-TextEntries"></a>Entry</h2></div></div><div></div></div><p>
+Entry widgets allow the user to enter text (surprisingly
+enough).
+</p><p>
+You can change the contents with the <tt class="literal">set_text()</tt> method, and read the current contents with the <tt class="literal">get_text()</tt> method.
+</p><p>
+Occasionally you might want to make an <tt class="literal">Entry</tt> widget read-only.
+This can be done by passing <tt class="literal">false</tt> to the <tt class="literal">set_editable()</tt> method.
+</p><p>
+For the input of
+passwords, passphrases and other information you don't want echoed
+on the screen,  calling <tt class="literal">set_visibility()</tt> with <tt class="literal">false</tt> will cause the text to be hidden.
+</p><p>
+You might want to be notified whenever the user types in a text entry
+widget.  <tt class="literal">Gtk::Entry</tt> provides two signals, <tt class="literal">activate</tt> and
+<tt class="literal">changed</tt>, for just this purpose.  <tt class="literal">activate</tt> is emitted when
+the user presses the enter key in a text-entry widget; <tt class="literal">changed</tt> is
+emitted when the text in the widget changes.  You can use these, for instance, to
+validate or filter the text the user types.
+</p><p><a href="../../reference/html/classGtk_1_1Entry.html" target="_top">Reference</a></p><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2494139"></a>Example</h3></div></div><div></div></div><p>
+Here is an example using <tt class="literal">Gtk::Entry</tt>.  As well as a
+<tt class="literal">Gtk::Entry</tt> widget, it has two <tt class="literal">CheckButton</tt>s, with which you can toggle the
+editable and visible flags.
+</p><div class="figure"><a name="figure-entry"></a><p class="title"><b>Figure 6.2. Entry</b></p><div class="screenshot"><div><img src="../figures/entry.png" alt="Entry"></div></div></div><p><a href="../../../examples/book/entry" target="_top">Source Code</a></p></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ch06.html">Prev</a> </td><td width="20%" align="center"><a accesskey="u" href="ch06.html">Up</a></td><td width="40%" align="right"> <a accesskey="n" href="ch06s03.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter 6. Miscellaneous Widgets </td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top"> Combo</td></tr></table></div></body></html>

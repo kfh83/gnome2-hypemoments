@@ -1,0 +1,98 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="epiphany-EphyGlade">
+<refmeta>
+<refentrytitle>EphyGlade</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>EPIPHANY Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>EphyGlade</refname><refpurpose>Load a glade XML definition</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+<link linkend="GladeXML">GladeXML</link>*   <link linkend="ephy-glade-widget-new">ephy_glade_widget_new</link>           (const <link linkend="char">char</link> *file,
+                                             const <link linkend="char">char</link> *widget_name,
+                                             <link linkend="GtkWidget">GtkWidget</link> **root,
+                                             <link linkend="gpointer">gpointer</link> data,
+                                             const <link linkend="char">char</link> *domain);
+</synopsis>
+</refsynopsisdiv>
+
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+Epiphany has its own convenience wrapper around <link linkend="glade-xml-new"><function>glade_xml_new()</function></link> which will
+automatically connect all a widget's signals and return the <link linkend="GtkWidget"><type>GtkWidget</type></link> root
+object.
+</para>
+<para>
+After retrieving a <link linkend="GladeXML"><type>GladeXML</type></link> object from <link linkend="ephy-glade-widget-new"><function>ephy_glade_widget_new()</function></link>, regular
+<link linkend="GladeXML"><type>GladeXML</type></link> functions can be called on that object.
+</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="ephy-glade-widget-new"/>ephy_glade_widget_new ()</title>
+<indexterm><primary>ephy_glade_widget_new</primary></indexterm><programlisting><link linkend="GladeXML">GladeXML</link>*   ephy_glade_widget_new           (const <link linkend="char">char</link> *file,
+                                             const <link linkend="char">char</link> *widget_name,
+                                             <link linkend="GtkWidget">GtkWidget</link> **root,
+                                             <link linkend="gpointer">gpointer</link> data,
+                                             const <link linkend="char">char</link> *domain);</programlisting>
+<para>
+Builds a new <link linkend="GladeXML"><type>GladeXML</type></link> object from the given <parameter>file</parameter> with root widget
+<parameter>widget_name</parameter>. The widget can also be aquired by passing <parameter>root</parameter>, a pointer
+to a <link linkend="GtkWidget"><type>GtkWidget</type></link> pointer.
+</para>
+<para>
+The signal callbacks underneath the desired root widget in <parameter>file</parameter> will all be
+automatically connected; the callback data will be <parameter>data</parameter>.
+</para>
+<para>
+Libglade automatically caches <parameter>file</parameter>; it is not inefficient to call
+<link linkend="ephy-glade-widget-new"><function>ephy_glade_widget_new()</function></link> several times on the same XML file.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>file</parameter>&nbsp;:</term>
+<listitem><simpara> a Glade XML file
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>widget_name</parameter>&nbsp;:</term>
+<listitem><simpara> the name of a widget within <parameter>file</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>root</parameter>&nbsp;:</term>
+<listitem><simpara> the returned root <link linkend="GtkWidget"><type>GtkWidget</type></link> pointer, or <literal>NULL</literal> if not wanted
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>data</parameter>&nbsp;:</term>
+<listitem><simpara> callback data to connect to all <parameter>root</parameter>'s signal callbacks
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>domain</parameter>&nbsp;:</term>
+<listitem><simpara> the translation domain for the XML file (or <literal>NULL</literal> for default)
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the desired <link linkend="GladeXML"><type>GladeXML</type></link> object, or <literal>NULL</literal> on failure
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+
+
+
+</refentry>

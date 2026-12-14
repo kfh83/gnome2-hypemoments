@@ -1,0 +1,230 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>bonobo-listener</title><meta name="generator" content="DocBook XSL Stylesheets V1.68.1"><link rel="start" href="index.html" title="Libbonobo Reference Manual"><link rel="up" href="property-bags.html" title="Property Bags, Events, Listeners"><link rel="prev" href="libbonobo-bonobo-event-source.html" title="bonobo-event-source"><link rel="next" href="libbonobo-bonobo-property-bag.html" title="BonoboPropertyBag"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="general.html" title="General"><link rel="chapter" href="factories.html" title="Objects, Factories, Reference Counting"><link rel="chapter" href="property-bags.html" title="Property Bags, Events, Listeners"><link rel="chapter" href="monikers.html" title="Monikers"><link rel="chapter" href="streams.html" title="Storages and Streams"><link rel="chapter" href="persist.html" title="Persistency"><link rel="chapter" href="misc.html" title="Miscellaneous"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="libbonobo-bonobo-event-source.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="property-bags.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">Libbonobo Reference Manual</th><td><a accesskey="n" href="libbonobo-bonobo-property-bag.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="libbonobo-bonobo-listener"></a><div class="titlepage"></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">bonobo-listener</span></h2><p>bonobo-listener &#8212; An Event Listener (an implementation of Bonobo::Listener)</p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><a name="BonoboListener"></a><pre class="synopsis">
+
+
+
+            <a href="libbonobo-bonobo-listener.html#BonoboListener-struct">BonoboListener</a>;
+            <a href="libbonobo-bonobo-listener.html#BonoboListenerClass">BonoboListenerClass</a>;
+void        (<a href="libbonobo-bonobo-listener.html#BonoboListenerCallbackFn">*BonoboListenerCallbackFn</a>)     (<a href="libbonobo-bonobo-listener.html#BonoboListener">BonoboListener</a> *listener,
+                                             const char *event_name,
+                                             const CORBA_any *any,
+                                             CORBA_Environment *ev,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+<a href="libbonobo-bonobo-listener.html#BonoboListener">BonoboListener</a>* <a href="libbonobo-bonobo-listener.html#bonobo-listener-new">bonobo_listener_new</a>         (<a href="libbonobo-bonobo-listener.html#BonoboListenerCallbackFn">BonoboListenerCallbackFn</a> event_cb,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+<a href="libbonobo-bonobo-listener.html#BonoboListener">BonoboListener</a>* <a href="libbonobo-bonobo-listener.html#bonobo-listener-new-closure">bonobo_listener_new_closure</a> (<a
+href="../gobject/gobject-Closures.html#GClosure"
+>GClosure</a> *event_closure);
+char*       <a href="libbonobo-bonobo-listener.html#bonobo-event-make-name">bonobo_event_make_name</a>          (const char *idl_path,
+                                             const char *kind,
+                                             const char *subtype);
+char*       <a href="libbonobo-bonobo-listener.html#bonobo-event-type">bonobo_event_type</a>               (const char *event_name);
+char*       <a href="libbonobo-bonobo-listener.html#bonobo-event-subtype">bonobo_event_subtype</a>            (const char *event_name);
+char*       <a href="libbonobo-bonobo-listener.html#bonobo-event-kind">bonobo_event_kind</a>               (const char *event_name);
+char*       <a href="libbonobo-bonobo-listener.html#bonobo-event-idl-path">bonobo_event_idl_path</a>           (const char *event_name);
+
+
+</pre></div><div class="refsect1" lang="en"><a name="id2782858"></a><h2>Object Hierarchy</h2><pre class="synopsis">
+
+  <a
+href="../gobject/gobject-The-Base-Object-Type.html#GObject"
+>GObject</a>
+   +----<a href="libbonobo-bonobo-object.html#BonoboObject">BonoboObject</a>
+         +----BonoboListener
+</pre></div><div class="refsect1" lang="en"><a name="id2782885"></a><h2>Signal Prototypes</h2><pre class="synopsis">
+
+"<a href="libbonobo-bonobo-listener.html#BonoboListener-event-notify">event-notify</a>"
+            void        user_function      (<a href="libbonobo-bonobo-listener.html#BonoboListener">BonoboListener</a> *bonobolistener,
+                                            <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *arg1,
+                                            BonoboCorbaAny *arg2,
+                                            BonoboCorbaException *arg3,
+                                            <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+</pre></div><div class="refsect1" lang="en"><a name="id2782955"></a><h2>Description</h2><p>
+   The BonoboListener object is a CORBA server used to receive events
+   emitted by a remote Bonobo::EventSource server.  The combination
+   EventSource/Listener is used to notify one or more client
+   applications of events that happen in a component.    Think of the
+   EventSource/Listener as a notification/callback system that allows
+   multiple clients to be informed of events.
+</p><p>
+   Once created, the BonoboListener object needs to be attached to a
+   remote IDL:Bonobo/EventSource:1.0 server.  This is done by passing the
+   CORBA Object reference of the BonoboListener to the addListener
+   method in the IDL:Bonobo/EventSource:1.0.  
+</p><p>
+   The BonoboListener object allows the user to specify a callback
+   function to be invoked when an event is emitted by the
+   IDL:Bonobo/EventSource:1.0 server.  The BonoboListener object also
+   emits the "event_notify" Gtk+ signal, which allows you to connect
+   multiple code segments to the same event notification. 
+</p><p>
+    Here is a sample client application that registers interest in
+    being notified of events from the fictional "Keyboard" event
+    source:
+
+    </p><div class="informalexample"><pre class="programlisting">
+BonoboListener *keyboard_listener;
+
+my_listener_function (BonoboListener *l, char *event_name,
+                      CORBA_any value, CORBA_Environment *ev,
+                      gpointer user_data)
+{
+	printf ("Received event named: <code class="literal">s</code>\n", event_name);
+}
+
+connect_to_keyboard_source (Bonobo_EventSource *keyboard)
+{
+        Bonobo_Unknown reference;
+
+        /*
+         * First, create the listener Bonobo server.
+         */
+	keyboard_listener = bonobo_listener_new (my_listener_function, NULL);
+
+        /*
+         * Now, register our listener with the EventSource
+         */
+        reference = bonobo_object_corba_objref (keyboard_listener);
+        Bonobo_EventSource_addListener (keyboard, reference);
+}
+      </pre></div><p>
+
+</p><p>
+  The CORBA::any value passed to the listener function is defined by
+  the contract between the EventSource's event you are using and you.
+  To manipulate the value, you can use the CORBA DynamicAny interface
+  to introspect the value and extract the information you need. 
+</p></div><div class="refsect1" lang="en"><a name="id2783034"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2783040"></a><h3><a name="BonoboListener-struct"></a>BonoboListener</h3><a class="indexterm" name="id2783052"></a><pre class="programlisting">typedef struct _BonoboListener BonoboListener;</pre><p>
+Implementents Bonobo::Listener.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2783068"></a><h3><a name="BonoboListenerClass"></a>BonoboListenerClass</h3><a class="indexterm" name="id2783077"></a><pre class="programlisting">typedef struct {
+	BonoboObjectClass     parent_class;
+
+	POA_Bonobo_Listener__epv epv;
+
+	/* Signals */
+	void (* event_notify) (BonoboListener    *listener, 
+			       char              *event_name,
+			       BonoboArg         *event_data, 
+			       CORBA_Environment *ev);
+} BonoboListenerClass;
+</pre><p>
+<a href="libbonobo-bonobo-listener.html#BonoboListener"><span class="type">BonoboListener</span></a>'s class
+</p></div><hr><div class="refsect2" lang="en"><a name="id2783106"></a><h3><a name="BonoboListenerCallbackFn"></a>BonoboListenerCallbackFn ()</h3><a class="indexterm" name="id2783117"></a><pre class="programlisting">void        (*BonoboListenerCallbackFn)     (<a href="libbonobo-bonobo-listener.html#BonoboListener">BonoboListener</a> *listener,
+                                             const char *event_name,
+                                             const CORBA_any *any,
+                                             CORBA_Environment *ev,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre><p>
+   The signature for the callback function invoked when an event is
+   delivered to the BonoboListener object.  
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>listener</code></em> :</span></td><td>a pointer to the BonoboListener.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>event_name</code></em> :</span></td><td>the event name that was emitted.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>any</code></em> :</span></td><td>The value (A CORBA Any) that was passed by the EventSource.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>ev</code></em> :</span></td><td>Environment for returning CORBA errors.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>user_data</code></em> :</span></td><td>the data pointer specified when you called bonobo_listener_new
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2783254"></a><h3><a name="bonobo-listener-new"></a>bonobo_listener_new ()</h3><a class="indexterm" name="id2783265"></a><pre class="programlisting"><a href="libbonobo-bonobo-listener.html#BonoboListener">BonoboListener</a>* bonobo_listener_new         (<a href="libbonobo-bonobo-listener.html#BonoboListenerCallbackFn">BonoboListenerCallbackFn</a> event_cb,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre><p>
+Creates a generic event listener.  The listener calls the <em class="parameter"><code>event_callback</code></em> 
+function and emits an "event_notify" signal when notified of an event.  
+The signal callback should be of the form:
+</p><p>
+</p><div class="informalexample"><pre class="programlisting">
+     void some_callback (BonoboListener *listener,
+                         char *event_name, 
+		    CORBA_any *any,
+		    CORBA_Environment *ev,
+		    gpointer user_data);
+</pre></div><p>
+</p><p>
+You will typically pass the CORBA_Object reference in the return value
+to an EventSource (by invoking EventSource::addListener).</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>event_cb</code></em> :</span></td><td> function to be invoked when an event is emitted by the EventSource.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>user_data</code></em> :</span></td><td> data passed to the functioned pointed by <em class="parameter"><code>event_call</code></em>.
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> A BonoboListener object.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2783384"></a><h3><a name="bonobo-listener-new-closure"></a>bonobo_listener_new_closure ()</h3><a class="indexterm" name="id2783396"></a><pre class="programlisting"><a href="libbonobo-bonobo-listener.html#BonoboListener">BonoboListener</a>* bonobo_listener_new_closure (<a
+href="../gobject/gobject-Closures.html#GClosure"
+>GClosure</a> *event_closure);</pre><p>
+Creates a generic event listener.  The listener invokes the <em class="parameter"><code>event_closure</code></em> 
+closure and emits an "event_notify" signal when notified of an event.  
+The signal callback should be of the form:
+</p><p>
+</p><div class="informalexample"><pre class="programlisting">
+     void some_callback (BonoboListener *listener,
+                         char *event_name, 
+		    CORBA_any *any,
+		    CORBA_Environment *ev,
+		    gpointer user_data);
+</pre></div><p>
+</p><p>
+You will typically pass the CORBA_Object reference in the return value
+to an EventSource (by invoking EventSource::addListener).</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>event_closure</code></em> :</span></td><td> closure to be invoked when an event is emitted by the EventSource.
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> A BonoboListener object.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2783486"></a><h3><a name="bonobo-event-make-name"></a>bonobo_event_make_name ()</h3><a class="indexterm" name="id2783498"></a><pre class="programlisting">char*       bonobo_event_make_name          (const char *idl_path,
+                                             const char *kind,
+                                             const char *subtype);</pre><p>
+Creates an event name. Event names consist of three parts. The <em class="parameter"><code>idl_path</code></em> is
+mainly to create a unique namespace, and should identify the interface 
+which triggered the event, for example "Bonobo/Property". The <em class="parameter"><code>kind</code></em> denotes
+what happened, for example "change". Finally you can use the optional 
+<em class="parameter"><code>subtype</code></em> to make events more specific. All three parts of the name are 
+joined together separated by colons. "Bonobo/Property:change" or 
+"Bonobo/Property:change:autosave" are examples of valid event names.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>idl_path</code></em> :</span></td><td> the IDL part of the event name.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>kind</code></em> :</span></td><td> the kind of the event
+</td></tr><tr><td><span class="term"><em class="parameter"><code>subtype</code></em> :</span></td><td> an optional subtype
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> A valid event_name, or NULL on error.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2783628"></a><h3><a name="bonobo-event-type"></a>bonobo_event_type ()</h3><a class="indexterm" name="id2783639"></a><pre class="programlisting">char*       bonobo_event_type               (const char *event_name);</pre><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>event_name</code></em> :</span></td><td> the event name
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> The event subtype, or NULL on error.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2783699"></a><h3><a name="bonobo-event-subtype"></a>bonobo_event_subtype ()</h3><a class="indexterm" name="id2783710"></a><pre class="programlisting">char*       bonobo_event_subtype            (const char *event_name);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>event_name</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2783767"></a><h3><a name="bonobo-event-kind"></a>bonobo_event_kind ()</h3><a class="indexterm" name="id2783778"></a><pre class="programlisting">char*       bonobo_event_kind               (const char *event_name);</pre><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>event_name</code></em> :</span></td><td> the event name
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> The event kind, or NULL on error.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2783838"></a><h3><a name="bonobo-event-idl-path"></a>bonobo_event_idl_path ()</h3><a class="indexterm" name="id2783849"></a><pre class="programlisting">char*       bonobo_event_idl_path           (const char *event_name);</pre><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>event_name</code></em> :</span></td><td> the event name
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> The event idl path, or NULL on error.
+</td></tr></tbody></table></div></div></div><div class="refsect1" lang="en"><a name="id2783911"></a><h2>Signals</h2><div class="refsect2" lang="en"><a name="id2783917"></a><h3><a name="BonoboListener-event-notify"></a>The "event-notify" signal</h3><pre class="programlisting">void        user_function                  (<a href="libbonobo-bonobo-listener.html#BonoboListener">BonoboListener</a> *bonobolistener,
+                                            <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *arg1,
+                                            BonoboCorbaAny *arg2,
+                                            BonoboCorbaException *arg3,
+                                            <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>bonobolistener</code></em> :</span></td><td>the object which received the signal.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>arg1</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>arg2</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>arg3</code></em> :</span></td><td>
+
+</td></tr><tr><td><span class="term"><em class="parameter"><code>user_data</code></em> :</span></td><td>user data set when the signal handler was connected.</td></tr></tbody></table></div></div></div><div class="refsect1" lang="en"><a name="id2784057"></a><h2>See Also</h2><p>
+   <span class="type">BonoboEventSource</span> <a href="libbonobo-bonobo-arg.html#BonoboArg"><span class="type">BonoboArg</span></a>
+</p></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="libbonobo-bonobo-event-source.html"><b>&lt;&lt; bonobo-event-source</b></a></td><td align="right"><a accesskey="n" href="libbonobo-bonobo-property-bag.html"><b>BonoboPropertyBag &gt;&gt;</b></a></td></tr></table></body></html>

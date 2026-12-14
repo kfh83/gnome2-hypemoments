@@ -1,0 +1,337 @@
+# Simplified Chinese translation of gnome-volume-manager
+# Copyright (C) 2004 Free Software Foundation, Inc.
+# This file is distributed under the same license as the PACKAGE package.
+# Funda Wang <fundawang@linux.net.cn>, 2004.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-volume-manager\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-04-04 04:48+0200\n"
+"PO-Revision-Date: 2005-02-02 17:41+0800\n"
+"Last-Translator: Funda Wang <fundawang@linux.net.cn>\n"
+"Language-Team: zh_CN <i18n-translation@lists.linux.net.cn>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: gnome-volume-manager.schemas.in.h:1
+msgid "':' delimited list of paths to check for autorun binaries and scripts."
+msgstr "由“:”分隔的列表，其中包含了要检查自动运行的二进制和脚本路径。"
+
+#: gnome-volume-manager.schemas.in.h:2
+msgid "Automount removable drives"
+msgstr "自动挂载可移动驱动器"
+
+#: gnome-volume-manager.schemas.in.h:3
+msgid "Automount removable media"
+msgstr "自动挂载可移动介质"
+
+#: gnome-volume-manager.schemas.in.h:4
+msgid "Autorun nautilus"
+msgstr "自动运行 nautilus"
+
+#: gnome-volume-manager.schemas.in.h:5
+msgid "Autorun path"
+msgstr "自动运行路径"
+
+#: gnome-volume-manager.schemas.in.h:6
+msgid "CD burn command"
+msgstr "光盘刻录命令"
+
+#: gnome-volume-manager.schemas.in.h:7
+msgid "CD play command"
+msgstr "CD 播放命令"
+
+#: gnome-volume-manager.schemas.in.h:8
+msgid ""
+"Command to run when a digital camera is connected or media from a digital "
+"camera is inserted."
+msgstr "数码相机连接好或数码相机介质插入时要执行的命令。"
+
+#: gnome-volume-manager.schemas.in.h:9
+msgid "Command to run when a video DVD is inserted."
+msgstr "插入视频 DVD 时要运行的命令。"
+
+#: gnome-volume-manager.schemas.in.h:10
+msgid "Command to run when an audio CD is inserted."
+msgstr "插入音频 CD 时要运行的命令。"
+
+#: gnome-volume-manager.schemas.in.h:11
+msgid "Command to run when an empty CD is inserted."
+msgstr "插入空 CD 时要运行的命令。"
+
+#: gnome-volume-manager.schemas.in.h:12
+msgid "Command to run when the eject button on a optical drive is pressed."
+msgstr "按下光存储设备弹出按钮时要运行的命令。"
+
+#: gnome-volume-manager.schemas.in.h:13
+msgid "DVD play command"
+msgstr "DVD 播放命令"
+
+#: gnome-volume-manager.schemas.in.h:14
+msgid "Eject command"
+msgstr "弹出命令"
+
+#: gnome-volume-manager.schemas.in.h:15
+msgid "Open nautilus on removeable media insert."
+msgstr "可移动介质插入时打开 Nautilus。"
+
+#: gnome-volume-manager.schemas.in.h:16
+msgid "Perform autorun"
+msgstr "执行自动运行"
+
+#: gnome-volume-manager.schemas.in.h:17
+msgid "Photo management command"
+msgstr "相片管理命令"
+
+#: gnome-volume-manager.schemas.in.h:18
+msgid "Play inserted audio CD's"
+msgstr "播放插入的音频 CD"
+
+#: gnome-volume-manager.schemas.in.h:19
+msgid "Play inserted video DVDs"
+msgstr "播放插入的视频 DVD"
+
+#: gnome-volume-manager.schemas.in.h:20
+msgid "Run CD burn command"
+msgstr "运行光盘刻录命令"
+
+#: gnome-volume-manager.schemas.in.h:21
+msgid "Run photo management command"
+msgstr "运行相片管理命令"
+
+#: gnome-volume-manager.schemas.in.h:22
+msgid ""
+"Whether autorun programs (binaries and scripts located in 'autorun_path') "
+"are run on newly mounted media."
+msgstr ""
+"是否要在新挂载的介质上运行自动运行程序(“autorun_path”中指定的二进制和脚本)。"
+
+#: gnome-volume-manager.schemas.in.h:23
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"drives when they are inserted."
+msgstr "gnome-volume-manager 是否要在插入可移动存储驱动器时自动挂载驱动器。"
+
+#: gnome-volume-manager.schemas.in.h:24
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"media when they are inserted."
+msgstr "gnome-volume-manager 是否要在插入可移动存储介质时自动挂载介质。"
+
+#: gnome-volume-manager.schemas.in.h:25
+msgid ""
+"Whether, when a blank CD is inserted, gnome-volume-manager should run "
+"'autoburn_cdr_command'."
+msgstr ""
+"插入空 CD 时，gnome-volume-manager 是否要应该运行“autoburn_cdr_command”。"
+
+#: gnome-volume-manager.schemas.in.h:26
+msgid ""
+"Whether, when a digital camera is connected or media from a digital camera "
+"is inserted, gnome-volume-manager should run 'autophoto_command'."
+msgstr ""
+"数码相机连接好或数码相机介质插入时，gnome-volume-manager 是否应该运"
+"行“autophoto_command”。"
+
+#: gnome-volume-manager.schemas.in.h:27
+msgid ""
+"Whether, when a video DVD is inserted, gnome-volume-manager should run "
+"'autoplay_dvd_command'."
+msgstr ""
+"插入视频 DVD 时，gnome-volume-manager 是否应该运行“autoplay_dvd_command”。"
+
+#: gnome-volume-manager.schemas.in.h:28
+msgid ""
+"Whether, when an audio CD is inserted, gnome-volume-manager should run "
+"'autoplay_cda_command'."
+msgstr ""
+"插入音频 CD 时，gnome-volume-manager 是否应该运行“autoplay_cda_command”。"
+
+#: gnome-volume-properties.desktop.in.h:1
+msgid "Configure management of removable drives and media"
+msgstr "可移动驱动器和介质管理"
+
+#: gnome-volume-properties.desktop.in.h:2
+msgid "Removable Drives and Media"
+msgstr "可移动驱动器和介质"
+
+#: gnome-volume-properties.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: gnome-volume-properties.glade.h:2
+msgid "*"
+msgstr "*"
+
+#: gnome-volume-properties.glade.h:3
+msgid "<b>Audio CD Discs</b>"
+msgstr "<b>音频 CD</b>"
+
+#: gnome-volume-properties.glade.h:4
+msgid "<b>Blank CD and DVD Discs</b>"
+msgstr "<b>空 CD 和 DVD 碟片</b>"
+
+#: gnome-volume-properties.glade.h:5
+msgid "<b>Digital Camera</b>"
+msgstr "<b>数码相机</b>"
+
+#: gnome-volume-properties.glade.h:6
+msgid "<b>Removable Storage</b>"
+msgstr "<b>可移动存储</b>"
+
+#: gnome-volume-properties.glade.h:7
+msgid "<b>Video DVD Discs</b>"
+msgstr "<b>DVD 影碟</b>"
+
+#: gnome-volume-properties.glade.h:8
+msgid "Browse _removable media when inserted"
+msgstr "插入时浏览可移动介质(_R)"
+
+#: gnome-volume-properties.glade.h:9
+msgid "C_ommand:"
+msgstr "命令(_O)："
+
+#: gnome-volume-properties.glade.h:10
+msgid "Co_mmand:"
+msgstr "命令(_M)："
+
+#: gnome-volume-properties.glade.h:11
+msgid "Comman_d:"
+msgstr "命令(_D)："
+
+#: gnome-volume-properties.glade.h:12
+msgid "Command:"
+msgstr "命令："
+
+#: gnome-volume-properties.glade.h:13
+msgid "Drives and Media Preferences"
+msgstr "驱动器和介质的首选项"
+
+#: gnome-volume-properties.glade.h:14
+msgid "Import digital _photographs when connected"
+msgstr "连接时导入数码照片(_P)"
+
+#: gnome-volume-properties.glade.h:15
+msgid "Mount removable media when _inserted"
+msgstr "插入时挂载可移动介质(_I)"
+
+#: gnome-volume-properties.glade.h:16
+msgid "Multimedia"
+msgstr "多媒体"
+
+#: gnome-volume-properties.glade.h:17
+msgid "Perform action on _blank discs when inserted"
+msgstr "插入空盘片时执行动作(_B)"
+
+#: gnome-volume-properties.glade.h:18
+msgid "Play _audio CD discs when inserted"
+msgstr "插入时播放音频 CD(_A)"
+
+#: gnome-volume-properties.glade.h:19
+msgid "Play _video DVD disks when inserted"
+msgstr "插入时播放 DVD 视频(_V)"
+
+#: gnome-volume-properties.glade.h:20
+msgid "Removable Drives and Media Preferences"
+msgstr "可移动驱动器和介质的首选项"
+
+#: gnome-volume-properties.glade.h:21
+msgid "Storage"
+msgstr "存储"
+
+#: gnome-volume-properties.glade.h:22
+msgid "_Auto-run programs on new drives and media"
+msgstr "新驱动器和介质上的自动运行程序(_A)"
+
+#: gnome-volume-properties.glade.h:23
+msgid "_Mount removable drives when hot-plugged"
+msgstr "热插拔时挂载可移动驱动器(_M)"
+
+#: src/manager.c:229
+msgid "Run command from inserted media?"
+msgstr "从插入的介质中运行命令吗？"
+
+#: src/manager.c:231
+#, c-format
+msgid "The file \"%s\" on the inserted media is an auto-run file."
+msgstr "所插入介质中的文件“%s”是自动运行文件。"
+
+#: src/manager.c:236
+msgid "_Run Command"
+msgstr "运行命令(_R)"
+
+#: src/manager.c:319
+msgid "Import photos from device?"
+msgstr "从设备中导入照片吗？"
+
+#: src/manager.c:322
+msgid ""
+"There are photos on the inserted media. Would you like to import these "
+"photos into your photo album?"
+msgstr "插入的介质中有照片。您是否想要立即将这些照片导入到您的相册？"
+
+#: src/manager.c:328 src/manager.c:375
+msgid "_Import Photos"
+msgstr "导入照片(_I)"
+
+#: src/manager.c:367
+msgid "Import photos from camera?"
+msgstr "从相机导入照片吗？"
+
+#: src/manager.c:370
+msgid ""
+"There are photos on the plugged-in camera. Would you like to import these "
+"photos into your photo album?"
+msgstr "插入的相机中有照片。您是否想要立即将这些照片导入到您的相册？"
+
+#: src/manager.c:558
+msgid "Browse files or play tracks from disc?"
+msgstr "浏览文件还是播放音轨？"
+
+#: src/manager.c:562
+msgid ""
+"There are both audio tracks and data files on the inserted disc. Choose if "
+"you want to play the audio tracks to listen to music or browse the files to "
+"manage the stored data."
+msgstr ""
+"插入的盘片中既有音轨也有数据文件。请选择您是想要播放音轨听音乐，还是要浏览文"
+"件来管理存储的数据。"
+
+#: src/manager.c:568
+msgid "_Browse Files"
+msgstr "浏览文件(_B)"
+
+#: src/manager.c:570
+msgid "_Play Tracks"
+msgstr "播放音轨(_P)"
+
+#: src/properties.c:187
+#, c-format
+msgid ""
+"Error starting gnome-volume-manager daemon:\n"
+"%s"
+msgstr ""
+"启动 gnome-volume-manager 守护程序时出错：\n"
+"%s"
+
+#: src/properties.c:375
+msgid "Volume management not supported"
+msgstr "卷管理不支持"
+
+#: src/properties.c:377
+msgid ""
+"The \"hald\" service is required but not currently running. Enable the "
+"service and rerun this applet, or contact your system administrator."
+msgstr ""
+"需要“hald”服务，但该服务尚未运行。请启用此服务然后再次运行本小程序，或者联系"
+"您的系统管理员。"
+
+#: src/properties.c:400
+msgid "Could not load the main interface"
+msgstr "无法装入主界面"
+
+#: src/properties.c:403
+msgid "Please make sure that the volume manager is properly installed"
+msgstr "请确认卷管理器已经正确安装"

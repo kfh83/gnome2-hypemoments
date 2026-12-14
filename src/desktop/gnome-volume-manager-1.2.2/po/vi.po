@@ -1,0 +1,262 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-volume-manager VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-10-05 13:07+0200\n"
+"PO-Revision-Date: 2004-10-05 18:47+0700\n"
+"Last-Translator: pclouds <pclouds@vnlinux.org>\n"
+"Language-Team: Vietnamese <gnomevi-list@lists.sourceforge.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: gnome-volume-manager.schemas.in.h:1
+msgid "':' delimited list of paths to check for autorun binaries and scripts."
+msgstr "Danh sách ngăn cách bởi ':' những đường dẫn cần kiểm tra chương trình chạy tự động."
+
+#: gnome-volume-manager.schemas.in.h:2
+msgid "Automount removable drives"
+msgstr "Tự động gắn kết các ổ đĩa rời"
+
+#: gnome-volume-manager.schemas.in.h:3
+msgid "Automount removable media"
+msgstr "Từ động gắn kết các thiết bị rời"
+
+#: gnome-volume-manager.schemas.in.h:4
+msgid "Autorun nautilus"
+msgstr "Tự động chạy Nautilus"
+
+#: gnome-volume-manager.schemas.in.h:5
+msgid "Autorun path"
+msgstr "Đường dẫn Chạy tự động"
+
+#: gnome-volume-manager.schemas.in.h:6
+msgid "CD burn command"
+msgstr "Lệnh ghi CD"
+
+#: gnome-volume-manager.schemas.in.h:7
+msgid "CD play command"
+msgstr "Lệnh chơi CD"
+
+#: gnome-volume-manager.schemas.in.h:8
+msgid ""
+"Command to run when a digital camera is connected or media from a digital "
+"camera is inserted."
+msgstr "Lệnh cần thực hiện khi camera số hoặc một thiết bị từ camera được gắn vào."
+
+#: gnome-volume-manager.schemas.in.h:9
+msgid "Command to run when a video DVD is inserted."
+msgstr "Lệnh cần thực hiện khi chèn DVD Hình vào."
+
+#: gnome-volume-manager.schemas.in.h:10
+msgid "Command to run when an audio CD is inserted."
+msgstr "Lệnh cần thực hiện khi chèn CD Nhạc vào."
+
+#: gnome-volume-manager.schemas.in.h:11
+msgid "Command to run when an empty CD is inserted."
+msgstr "Lệnh cần thực hiện khi chèn CD trắng vào."
+
+#: gnome-volume-manager.schemas.in.h:12
+msgid "Command to run when the eject button on a optical drive is pressed."
+msgstr "Lệnh cần thực hiện khi nhấn nút đẩy ra trên ổ đĩa quang."
+
+#: gnome-volume-manager.schemas.in.h:13
+msgid "DVD play command"
+msgstr "Lệnh chơi DVD"
+
+#: gnome-volume-manager.schemas.in.h:14
+msgid "Eject command"
+msgstr "Lệnh đẩy ra"
+
+#: gnome-volume-manager.schemas.in.h:15
+msgid "Open nautilus on removeable media insert."
+msgstr "Mở nautilus trên thiết bị rời khi được chèn vào."
+
+#: gnome-volume-manager.schemas.in.h:16
+msgid "Perform autorun"
+msgstr "Thực hiện chạy tự động"
+
+#: gnome-volume-manager.schemas.in.h:17
+msgid "Photo management command"
+msgstr "Lệnh quản lý hình"
+
+#: gnome-volume-manager.schemas.in.h:18
+msgid "Play inserted audio CD's"
+msgstr "Chơi CD nhạc được chèn vào"
+
+#: gnome-volume-manager.schemas.in.h:19
+msgid "Play inserted video DVDs"
+msgstr "Chơi DVD hình được chèn vào"
+
+#: gnome-volume-manager.schemas.in.h:20
+msgid "Run CD burn command"
+msgstr "Thực hiện lệnh ghi CD"
+
+#: gnome-volume-manager.schemas.in.h:21
+msgid "Run photo management command"
+msgstr "Chạy lệnh quản lý hình"
+
+#: gnome-volume-manager.schemas.in.h:22
+msgid ""
+"Whether autorun programs (binaries and scripts located in 'autorun_path') "
+"are run on newly mounted media."
+msgstr "Có tự động chạy chương trình hay không (chương trình và script nằm trong 'autorun_path') khi thiết bị mới được gắn vào."
+
+#: gnome-volume-manager.schemas.in.h:23
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"drives when they are inserted."
+msgstr ""
+
+#: gnome-volume-manager.schemas.in.h:24
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"media when they are inserted."
+msgstr ""
+
+#: gnome-volume-manager.schemas.in.h:25
+msgid ""
+"Whether, when a blank CD is inserted, gnome-volume-manager should run "
+"'autoburn_cdr_command'."
+msgstr ""
+
+#: gnome-volume-manager.schemas.in.h:26
+msgid ""
+"Whether, when a digital camera is connected or media from a digital camera "
+"is inserted, gnome-volume-manager should run 'autophoto_command'."
+msgstr ""
+
+#: gnome-volume-manager.schemas.in.h:27
+msgid ""
+"Whether, when a video DVD is inserted, gnome-volume-manager should run "
+"'autoplay_dvd_command'."
+msgstr ""
+
+#: gnome-volume-manager.schemas.in.h:28
+msgid ""
+"Whether, when an audio CD is inserted, gnome-volume-manager should run "
+"'autoplay_cda_command'."
+msgstr ""
+
+#: gnome-volume-properties.desktop.in.h:1
+msgid "Configure Management of Removable Devices"
+msgstr "Cấu hình quản lý thiết bị rời"
+
+#: gnome-volume-properties.desktop.in.h:2
+msgid "Removable Storage"
+msgstr "Thiết bị lưu trữ rời"
+
+#: gnome-volume-properties.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: gnome-volume-properties.glade.h:2
+msgid " Perform action on _blank CDs when inserted"
+msgstr " Thực hiện hành động khi chèn CD _trắng"
+
+#: gnome-volume-properties.glade.h:3
+msgid "*"
+msgstr "*"
+
+#: gnome-volume-properties.glade.h:4
+msgid "<b>Audio CDs</b>"
+msgstr "<b>CD nhạc</b>"
+
+#: gnome-volume-properties.glade.h:5
+msgid "<b>Blank CDs</b>"
+msgstr "<b>CD trắng</b>"
+
+#: gnome-volume-properties.glade.h:6
+msgid "<b>DVD Videos</b>"
+msgstr "<b>DVD phim</b>"
+
+#: gnome-volume-properties.glade.h:7
+msgid "<b>Digital Camera</b>"
+msgstr "<b>Camera số</b>"
+
+#: gnome-volume-properties.glade.h:8
+msgid "<b>Removable Storage</b>"
+msgstr "<b>Thiết bị lưu trữ rời</b>"
+
+#: gnome-volume-properties.glade.h:9
+msgid "Browse _removable media when inserted"
+msgstr "Duyệt thiết bị _rời khi được chèn vào"
+
+#: gnome-volume-properties.glade.h:10
+msgid "Command:"
+msgstr "Lệnh:"
+
+#: gnome-volume-properties.glade.h:11
+msgid "Drives and Media Preferences"
+msgstr "Tùy thích Thiết bị và Ổ đĩa"
+
+#: gnome-volume-properties.glade.h:12
+msgid "Import digital _photo albums when connected"
+msgstr "_Nhập album hình khi được kết nối"
+
+#: gnome-volume-properties.glade.h:13
+msgid "Mount removable media when _inserted"
+msgstr "_Gắn kết thiết bị rời khi được chèn vào"
+
+#: gnome-volume-properties.glade.h:14
+msgid "Play DVD Videos when inserted"
+msgstr "Chơi DVD hình khi chèn vào"
+
+#: gnome-volume-properties.glade.h:15
+msgid "Play _DVD Videos when inserted"
+msgstr "Chơi _DVD hình khi chèn vào"
+
+#: gnome-volume-properties.glade.h:16
+msgid "Play a_udio CDs when inserted"
+msgstr "Chơi _CD nhạc khi chèn vào"
+
+#: gnome-volume-properties.glade.h:17
+msgid "Play audio CDs when inserted"
+msgstr "Chơi CD nhạc khi chèn vào"
+
+#: gnome-volume-properties.glade.h:18
+msgid "_Auto-run programs on new drives and media"
+msgstr "_Tự động chạy chương trình trên đĩa và thiết bị mới"
+
+#: gnome-volume-properties.glade.h:19
+msgid "_Mount removable drives when hot-plugged"
+msgstr "_Gắn kết ổ đĩa rời khi được cắm nóng vào"
+
+#: src/manager.c:230
+#, c-format
+msgid "Do you want to run %s?"
+msgstr "Bạn có muốn chạy %s không?"
+
+#: src/manager.c:318 src/manager.c:361
+msgid "_Import"
+msgstr "_Nhập"
+
+#: src/manager.c:551
+msgid "_Play"
+msgstr "_Chơi"
+
+#: src/manager.c:552
+msgid "_Browse"
+msgstr "_Duyệt"
+
+#: src/properties.c:187
+#, c-format
+msgid ""
+"Error starting gnome-volume-manager daemon:\n"
+"%s"
+msgstr ""
+"Lỗi khởi động gnome-volume-manager daemon:\n"
+"%s"
+
+#: src/properties.c:400
+msgid "Could not load the main interface"
+msgstr "Không thể nạp giao diện chính"
+
+#: src/properties.c:402
+msgid "Please make sure that the volume manager is properly installed"
+msgstr "Vui lòng kiểm tra và bảo đảm rằng trình quản lý khối được cài đặt đúng"

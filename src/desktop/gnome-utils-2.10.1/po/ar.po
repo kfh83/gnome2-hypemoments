@@ -1,0 +1,2533 @@
+# translation of gnome-utils.po to Arabic
+# This file is distributed under the same license as the PACKAGE package.
+# Copyright (C) 2004 THE PACKAGE'S COPYRIGHT HOLDER
+# Sayed Jaffer Al-Mosawi <mosawi@arabeyes.org>, 2002.
+# Abdulaziz Al-Arfaj <alarfaj0@yahoo.com>, 2004.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-utils\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-04-06 09:36-0400\n"
+"PO-Revision-Date: 2004-09-04 17:47+0300\n"
+"Last-Translator: Abdulaziz Al-Arfaj <alarfaj0@yahoo.com>\n"
+"Language-Team: Arabic <support@arabeyes.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.3\n"
+"Plural-Forms: nplurals=4; plural=n==1 ? 0 : n==2 ? 1 : n>=3 && n<=10 ? 2 : "
+"3\n"
+"\n"
+
+#: gdictsrc/GNOME_GDictApplet.server.in.in.h:1 gdictsrc/gdict-applet.c:146
+msgid "Dictionary Lookup"
+msgstr "بحث في المعجم"
+
+#: gdictsrc/GNOME_GDictApplet.server.in.in.h:2 gdictsrc/gdict-applet.c:27
+#: gdictsrc/gnome-dictionary.desktop.in.h:2
+msgid "Lookup words in an online dictionary"
+msgstr "بحث عن كلمات في قاموس إنترنت"
+
+#: gdictsrc/GNOME_GDictApplet.xml.h:1 gdictsrc/gdict-app.c:650
+#: logview/logview.c:111
+msgid "_About"
+msgstr "_حول"
+
+#: gdictsrc/GNOME_GDictApplet.xml.h:2 logview/logview.c:88
+msgid "_Help"
+msgstr "_مساعدة"
+
+#: gdictsrc/GNOME_GDictApplet.xml.h:3
+msgid "_Look Up Selected Text"
+msgstr "_بحث في القاموس عن النص المنتقى..."
+
+#: gdictsrc/GNOME_GDictApplet.xml.h:4
+msgid "_Preferences"
+msgstr "تفضيلات"
+
+#. Could not look up search strategies, so just display a
+#. * label; FIXME: Memory leak
+#.
+#: gdictsrc/dict.c:676 gdictsrc/gdict-pref-dialog.c:664
+#: gdictsrc/gdict-pref-dialog.c:713
+msgid "Cannot connect to server"
+msgstr "تعذر الاتصال بالخادم"
+
+#: gdictsrc/dict.c:689
+#, fuzzy
+msgid "Server Error"
+msgstr "خانة خادم"
+
+#: gdictsrc/dict.c:690
+msgid ""
+"A serious error occured. Please check that your server and port are correct. "
+"For reference the default server is dict.org and the port 2628"
+msgstr ""
+"حدث خطأ فادح. رجاء تأكد من كون خادمك والمنفذ صحيين. للعلم، فإن الخادم "
+"الافتراضي هو dict.org بالمنفذ 2628"
+
+#. Translator credits
+#: gdictsrc/gdict-about.c:42 logview/about.c:43
+#, fuzzy
+msgid "translator-credits"
+msgstr ""
+"عرفات المديني، تونس <lumina@silverpen.de>عصام بيازيدي، الاردن سيد جعفر "
+"الموسوي، البحرين محمد جمال، مصر "
+
+#: gdictsrc/gdict-about.c:44
+msgid "A client for the MIT dictionary server."
+msgstr "عميل لنادل قواميس MIT."
+
+#: gdictsrc/gdict-about.c:47 gdictsrc/gdict-defbox.c:82
+#: gdictsrc/gdict-defbox.c:94 gdictsrc/gdict-pref-dialog.c:470
+#: gdictsrc/gnome-dictionary.desktop.in.h:1
+msgid "Dictionary"
+msgstr "معجم"
+
+#: gdictsrc/gdict-app.c:87
+#, fuzzy
+msgid "Connection error"
+msgstr "تعذر الاتصال بالخادم"
+
+#: gdictsrc/gdict-app.c:134
+msgid "Unable to perform requested operation."
+msgstr ""
+
+#: gdictsrc/gdict-app.c:135
+#, fuzzy
+msgid ""
+"Either the server you are using is not available \n"
+"or you are not connected to the Internet."
+msgstr ""
+"لم أستطع القيام بالعملية المطلوبة.\n"
+"إما أن الخادم الذي تستخدمه غير موجود \n"
+"أو أنك غير متصل باﻹنترنت."
+
+#: gdictsrc/gdict-app.c:301
+msgid "Print Word Definition"
+msgstr ""
+
+#: gdictsrc/gdict-app.c:416
+msgid "Find"
+msgstr "ابحث"
+
+#: gdictsrc/gdict-app.c:426
+msgid "_Search for:"
+msgstr "_بحث عن:"
+
+#: gdictsrc/gdict-app.c:496 gdictsrc/gdict-applet.c:314
+#: gdictsrc/gdict-pref-dialog.c:863
+#, fuzzy
+msgid "Could not display help"
+msgstr "لا يمكن فتح مستند المساعدة."
+
+#. Top
+#: gdictsrc/gdict-app.c:626
+msgid "_Dictionary"
+msgstr "المعجم"
+
+#. Dictionary menu
+#: gdictsrc/gdict-app.c:632 gdictsrc/gdict-app.c:763
+msgid "_Look Up Word"
+msgstr "ابحث عن كلمة"
+
+#: gdictsrc/gdict-app.c:633
+msgid "Lookup word in dictionary"
+msgstr "ابحث عن كلمة في المعجم"
+
+#: gdictsrc/gdict-app.c:634
+#, fuzzy
+msgid "_Print"
+msgstr "المنفذ:"
+
+#: gdictsrc/gdict-app.c:635
+msgid "Print the current definition"
+msgstr ""
+
+#: gdictsrc/gdict-app.c:636
+#, fuzzy
+msgid "_Close"
+msgstr "_غلق الكل"
+
+#: gdictsrc/gdict-app.c:637
+#, fuzzy
+msgid "Close the application"
+msgstr "إ_خفاء تطبيق"
+
+#. Edit menu, see below for cut, paste etc.
+#: gdictsrc/gdict-app.c:640 logview/logview.c:103
+#, fuzzy
+msgid "_Find..."
+msgstr "ابحث"
+
+#: gdictsrc/gdict-app.c:641
+#, fuzzy
+msgid "Find a word in the text"
+msgstr "يحوي ال_نص"
+
+#: gdictsrc/gdict-app.c:642
+#, fuzzy
+msgid "Find Ne_xt"
+msgstr "ابحث"
+
+#: gdictsrc/gdict-app.c:643
+msgid "Find next occurrence of the word"
+msgstr ""
+
+#: gdictsrc/gdict-app.c:644
+#, fuzzy
+msgid "P_references"
+msgstr "تفضيلات"
+
+#: gdictsrc/gdict-app.c:645
+#, fuzzy
+msgid "Configure the application"
+msgstr "إ_خفاء تطبيق"
+
+#. Help menu
+#: gdictsrc/gdict-app.c:648 logview/logview.c:109
+msgid "_Contents"
+msgstr ""
+
+#: gdictsrc/gdict-app.c:649
+msgid "View help for this application"
+msgstr ""
+
+#: gdictsrc/gdict-app.c:651
+#, fuzzy
+msgid "About this application"
+msgstr "إ_خفاء تطبيق"
+
+#: gdictsrc/gdict-app.c:657
+#, fuzzy
+msgid "On a Dictionary Server"
+msgstr "نادل المعجم"
+
+#: gdictsrc/gdict-app.c:659
+msgid "On a Web Site"
+msgstr ""
+
+#: gdictsrc/gdict-app.c:665
+msgid "Cu_t"
+msgstr ""
+
+#: gdictsrc/gdict-app.c:666
+msgid "Cut the selection"
+msgstr ""
+
+#: gdictsrc/gdict-app.c:667
+msgid "_Copy"
+msgstr ""
+
+#: gdictsrc/gdict-app.c:668 logview/logview.c:99
+msgid "Copy the selection"
+msgstr ""
+
+#: gdictsrc/gdict-app.c:669
+#, fuzzy
+msgid "_Paste"
+msgstr "التاريخ"
+
+#: gdictsrc/gdict-app.c:670
+msgid "Paste clipboard"
+msgstr ""
+
+#: gdictsrc/gdict-app.c:671
+msgid "Select _All"
+msgstr ""
+
+#: gdictsrc/gdict-app.c:672
+msgid "Select everything"
+msgstr ""
+
+#: gdictsrc/gdict-app.c:677
+#, fuzzy
+msgid "_Spellings"
+msgstr "تدقيق إملائي"
+
+#: gdictsrc/gdict-app.c:678
+msgid "View alternate spellings"
+msgstr ""
+
+#: gdictsrc/gdict-app.c:760
+msgid "_Word:"
+msgstr "الكلمة:"
+
+#: gdictsrc/gdict-app.c:788
+msgid "Word"
+msgstr "كلمة"
+
+#: gdictsrc/gdict-app.c:789 gdictsrc/gdict-app.c:791
+msgid "Word Entry"
+msgstr "خانة كلمة"
+
+#: gdictsrc/gdict-app.c:790
+msgid "Enter a Word or select one from the list below"
+msgstr "أدخل كلمة أو اختر واحدة من القائمة السفلى"
+
+#: gdictsrc/gdict-app.c:794
+msgid "Look Up for a Word"
+msgstr "ابحث عن كلمة في المعجم"
+
+#: gdictsrc/gdict-applet.c:152
+msgid "Dictionary word entry"
+msgstr "إدخال كلمة القاموس"
+
+#: gdictsrc/gdict-defbox.c:83
+msgid "Looking up word..."
+msgstr "بحث عن كلمة..."
+
+#: gdictsrc/gdict-defbox.c:100
+msgid "Lookup done"
+msgstr "تم البحث"
+
+#: gdictsrc/gdict-defbox.c:112 gdictsrc/gdict-speller.c:253
+msgid "No matches found"
+msgstr "لا توجد متطابقات"
+
+#: gdictsrc/gdict-defbox.c:122
+msgid "String not found"
+msgstr "لم يتم العثور على النص"
+
+#: gdictsrc/gdict-defbox.c:542
+msgid "Definition preview"
+msgstr ""
+
+#: gdictsrc/gdict-defbox.c:902 gdictsrc/gdict-speller.c:293
+#, fuzzy
+msgid "Error invoking query"
+msgstr "خطأ تنفيذ الاستعلام: %s"
+
+#: gdictsrc/gdict-pref-dialog.c:254
+msgid "De_fault Server"
+msgstr "النادل الإ_فتراضي"
+
+#: gdictsrc/gdict-pref-dialog.c:265
+msgid "_Server:"
+msgstr "الخادم:"
+
+#: gdictsrc/gdict-pref-dialog.c:273
+msgid "Reset server to default"
+msgstr "اعادة تعيين الخادم للافتراضيات"
+
+#: gdictsrc/gdict-pref-dialog.c:275
+msgid "_Port:"
+msgstr "المنفذ:"
+
+#: gdictsrc/gdict-pref-dialog.c:285
+msgid "Def_ault Port"
+msgstr "المنفذ الإ_فتراضي"
+
+#: gdictsrc/gdict-pref-dialog.c:300
+msgid "Reset port to default"
+msgstr "اعادة تعيين المنفذ للافتراضيات"
+
+#: gdictsrc/gdict-pref-dialog.c:301
+msgid "Server"
+msgstr "خادم"
+
+#: gdictsrc/gdict-pref-dialog.c:303
+msgid "Server Entry"
+msgstr "خانة خادم"
+
+#: gdictsrc/gdict-pref-dialog.c:303
+msgid "Enter the Server Name"
+msgstr "أدخل اسم الخادم"
+
+#: gdictsrc/gdict-pref-dialog.c:304
+msgid "Port"
+msgstr "منفذ"
+
+#: gdictsrc/gdict-pref-dialog.c:306
+msgid "Port Entry"
+msgstr "خانة منفذ"
+
+#: gdictsrc/gdict-pref-dialog.c:306
+msgid "Enter the Port Number"
+msgstr "أدخل رقم المنفذ"
+
+#: gdictsrc/gdict-pref-dialog.c:309
+msgid "_Database:"
+msgstr "قاعدة البيانات:"
+
+#: gdictsrc/gdict-pref-dialog.c:316
+#, fuzzy
+msgid "Strat_egy:"
+msgstr "إ_ستراتيجية البحث:"
+
+#: gdictsrc/gdict-pref-dialog.c:342
+msgid "Web Site"
+msgstr ""
+
+#: gdictsrc/gdict-pref-dialog.c:342
+#, fuzzy
+msgid "Search Address"
+msgstr "_نتائج البحث:"
+
+#: gdictsrc/gdict-pref-dialog.c:462
+msgid "Dictionary Preferences"
+msgstr "تفضيلات المعجم"
+
+#: gdictsrc/gdict-pref-dialog.c:474
+msgid "Web Sites"
+msgstr ""
+
+#: gdictsrc/gdict-pref-dialog.c:656
+msgid "Search all databases"
+msgstr "ابحث في كل قواعد البيانات"
+
+#: gdictsrc/gdict-pref-dialog.c:817
+msgid "Database"
+msgstr "قاعدة بيانات"
+
+#: gdictsrc/gdict-pref-dialog.c:817
+msgid "Database Name"
+msgstr "اسم قاعدة البيانات"
+
+#: gdictsrc/gdict-pref-dialog.c:834
+msgid "Default Strategy"
+msgstr "استراتيجية افتراضية"
+
+#: gdictsrc/gdict-speller.c:114
+#, fuzzy
+msgid "Spellings"
+msgstr "تدقيق إملائي"
+
+#: gdictsrc/gdict-speller.c:234
+msgid "Spell-checking..."
+msgstr "تدقيق إملائي..."
+
+#: gdictsrc/gdict-speller.c:243
+msgid "Spell check done"
+msgstr "تم التدقيق الإملائي"
+
+#: gdictsrc/gdict.schemas.in.h:1
+msgid "Dictionary server"
+msgstr "نادل المعجم"
+
+#: gdictsrc/gdict.schemas.in.h:2
+msgid "Port used to connect to server"
+msgstr "المنفذ المستخدم للإتصال بالنادل"
+
+#: gdictsrc/gdict.schemas.in.h:3
+msgid ""
+"Specify whether to use smart lookup. This key is dependant on whether the "
+"dictionary server supports this option. The default is TRUE"
+msgstr ""
+"يحدّد فيما ﻹذا سيستخدم البحث الحاذق. يتوقّف هذا على دعم نادل القاموس لهذا "
+"الخيار. الإفتراض هو TRUE"
+
+#: gdictsrc/gdict.schemas.in.h:4
+msgid "The database to use in the dictionary server."
+msgstr "قاعدة البيانات التي ستستعمل في نادل القاموس."
+
+#: gdictsrc/gdict.schemas.in.h:5
+msgid ""
+"The dictionary server to connect to. The default server is dict.org. See "
+"http://www.dict.org for details on other servers"
+msgstr ""
+"نادل القاموس الذي سيتّصل به. النادل الإفتراضي هو dict.org. راجع http://www."
+"dict.org لتفاصيل عن نوادل آخرين"
+
+#: gdictsrc/gdict.schemas.in.h:6
+msgid ""
+"The name of the individual database to use in the dictionary server. ! "
+"specifies that gnome-dictionary should search all databases in a given server"
+msgstr ""
+"إسم قاعدة البيانات الفرديّة لإستعمال نادل القاموس. ! يحدّد أن يبحث قاموس-جنوم "
+"جميع قواعد البيانات في نادل معيّن"
+
+#: gdictsrc/gdict.schemas.in.h:7
+msgid "The port number to connect to. The default port is 2628."
+msgstr "رقم المنفذ للإتصال به. المنفذ الإفتراضي هو 2628."
+
+#: gdictsrc/gdict.schemas.in.h:8
+msgid "The search strategy to use"
+msgstr "استراتيجية البحث للإستخدام"
+
+#: gdictsrc/gdict.schemas.in.h:9
+msgid ""
+"The search strategy to use. This is dependant on the search strategy that "
+"the dictionary server supports. The default strategy is 'lev' - Match words "
+"within Levenshtein distance one"
+msgstr ""
+"إستراتيجية البحث للإستخدام. يتوقّف هذا على إستراتيجيّة البحث التي يدعمها نادل "
+"القاموس. الإستراتيجيّة الإفتراضيّة هي 'lev' - مطابقة الكلمات بمسافة ليفنشتاين "
+"الأوليّة"
+
+#: gdictsrc/gdict.schemas.in.h:10
+msgid "Use smart lookup"
+msgstr "إستخدام البحث حاذق"
+
+#: gdictsrc/main.c:90
+#, fuzzy
+msgid "Gnome Dictionary"
+msgstr "معجم"
+
+#: gfloppy/gfloppy.desktop.in.h:1 gfloppy/src/gfloppy2.glade.h:9
+msgid "Floppy Formatter"
+msgstr "مهيىء الأقراص المرنة"
+
+#: gfloppy/gfloppy.desktop.in.h:2
+msgid "Format Floppy Disks"
+msgstr "تهيئة اﻷقراص المرنة"
+
+#: gfloppy/gfloppy.schemas.in.h:1
+msgid ""
+"0 for the quick format, 1 for a standard one (adds a low-level format) and "
+"finally 2 for a thorough format (adds a bad blocks scan)."
+msgstr ""
+"0 لتهيئة سريعة و 1 للتهيئة القياسيّة (تضيف تهيئة مستوا سفلي) و آخيرا 2 لتهيئة "
+"دقيقة (تضيف مسحا للقوالب المعطوبة)."
+
+#: gfloppy/gfloppy.schemas.in.h:2
+msgid "ADVANCED USERS ONLY - Default backend for FAT formatting"
+msgstr "للمستخدمين المتقدّمين فقط - الخلفيّة الإفتراضيّة لتهيئة FAT"
+
+#: gfloppy/gfloppy.schemas.in.h:3
+msgid "Default filesystem type"
+msgstr "نوع نظام الملفات الإفتراضي"
+
+#: gfloppy/gfloppy.schemas.in.h:4
+msgid "Default formatting mode"
+msgstr "استراتيجية التهيئة الإفتراضيّة"
+
+#: gfloppy/gfloppy.schemas.in.h:5
+msgid ""
+"TRUE to set mkdosfs as the preferred FAT formatting backend or FALSE to set "
+"mtools as the preferred FAT formatting backend."
+msgstr ""
+"TRUE لضبط mkdosfs كخلفية تهيئة FAT المفضّلة أو FALSE لضبط mtools كخلفيّة تهيئة "
+"FAT المفضّلة."
+
+#: gfloppy/gfloppy.schemas.in.h:6
+msgid "ext2 for the linux native filesystem or fat for the DOS filesystem."
+msgstr "ext2 لنظام ملفّات لينكس الأصلي أو fat لنظام ملفّات دوس."
+
+#: gfloppy/src/badblocks.c:84
+msgid "Internal Error: Unable to seek to the correct location."
+msgstr "خطأ داخلي: لا يمكن البحث عن الموقع الصحيح."
+
+#: gfloppy/src/badblocks.c:93
+#, c-format
+msgid "Internal Error: Weird value (%ld) in do_test\n"
+msgstr "خطأ داخلي: قيمة (%ld) غريبة في do_test\n"
+
+#. while (!i)
+#. ;
+#: gfloppy/src/badblocks.c:251
+msgid "Checking for bad blocks..."
+msgstr "جاري فحص المربعات المعطوبة..."
+
+#: gfloppy/src/badblocks.c:263
+#, c-format
+msgid "Failed to open device %s for badblock checking\n"
+msgstr "فشل فتح الجهاز %s لفحص المربعات المعطوبة\n"
+
+#: gfloppy/src/badblocks.c:283 gfloppy/src/gfloppy.c:527
+msgid "Checking for bad blocks... Done"
+msgstr "فحص المربعات المعطوبة... تم"
+
+#: gfloppy/src/fdformat.c:42
+msgid "Formatting the disk..."
+msgstr "جاري تهيئة القرص..."
+
+#: gfloppy/src/fdformat.c:45
+msgid "I don't know what this is, but it's very wrong."
+msgstr "لا أعلم ما هذا، لكنه خطأ كبير."
+
+#: gfloppy/src/fdformat.c:53 gfloppy/src/fdformat.c:66
+#, c-format
+msgid "Error formatting track #%d"
+msgstr "خطأ عند تهيئة المقطوعة #%d"
+
+#: gfloppy/src/fdformat.c:75
+msgid "Error during completion of formatting"
+msgstr "خطأ أثناء إتمام التهيئة"
+
+#. XXXX - need to tell parent we're finished
+#: gfloppy/src/fdformat.c:79
+msgid "Formatting the disk... Done"
+msgstr "جاري تهيئة القرص... تم"
+
+#. XXXX - tell parent we're starting verify stage
+#: gfloppy/src/fdformat.c:95
+msgid "Verifying the format..."
+msgstr "جاري التأكد من التهيئة..."
+
+#: gfloppy/src/fdformat.c:100 gfloppy/src/fdformat.c:185
+msgid ""
+"Unable to write to the floppy.\n"
+"\n"
+"Please confirm that it is not write-protected."
+msgstr ""
+"تعذرت الكتابة في القرص المرن.\n"
+"\n"
+"الرجاء التأكد من عدم كونه محميا ضد الكتابة."
+
+#: gfloppy/src/fdformat.c:103 gfloppy/src/fdformat.c:188
+#, c-format
+msgid "Insufficient permissions to open floppy device %s."
+msgstr "تصاريح غير كافية لفتح أداة القرص المرن %s."
+
+#: gfloppy/src/fdformat.c:107 gfloppy/src/fdformat.c:192
+msgid ""
+"Unable to access the floppy disk.\n"
+"\n"
+"Please confirm that it is in the drive\n"
+"with the drive door shut."
+msgstr ""
+"لا يمكن النفاذ إلى القرص المرن.\n"
+"\n"
+"الرجاء تأكد من أنه في السواقة\n"
+"وأن باب السواقة مغلق."
+
+#: gfloppy/src/fdformat.c:110
+#, c-format
+msgid ""
+"Generic error accessing floppy device %s.\n"
+"\n"
+"Error code %s:%d"
+msgstr ""
+"خطأ عام أثناء النفاذ إلى جهاز القرص المرن %s.\n"
+"\n"
+"شفرة الخطأ %s:%d"
+
+#: gfloppy/src/fdformat.c:133
+#, c-format
+msgid ""
+"Read Error:\n"
+"Problem reading cylinder %d, expected %d, read %d"
+msgstr ""
+"خطأ قراءة:\n"
+"مشكلة عند قراءة اﻷسطوانة %d، المترقّب %d، المقروء %d"
+
+#: gfloppy/src/fdformat.c:136
+#, c-format
+msgid "Problem reading cylinder %d, expected %d, read %d"
+msgstr "مشكلة عند قراءة اﻷسطوانة %d، المتوقع %d، المقروء %d"
+
+#: gfloppy/src/fdformat.c:147
+#, c-format
+msgid "Bad data in cyl %d.  Continuing... "
+msgstr "بيانات خاطئة في الأسطوانة %d.  متابعة... "
+
+#: gfloppy/src/fdformat.c:156
+#, c-format
+msgid "Error closing device %s"
+msgstr "خطأ عند غلق الجهاز %s"
+
+#: gfloppy/src/fdformat.c:163
+msgid "Verifying the format... Done"
+msgstr "التأكد من التهيئة... تم"
+
+#: gfloppy/src/fdformat.c:175
+#, c-format
+msgid "Unable to write to device %s"
+msgstr "لا يمكن الكتابة على الجهاز %s"
+
+#: gfloppy/src/fdformat.c:195
+#, c-format
+msgid ""
+"Generic error accessing floppy device %s.\n"
+"\n"
+"Error code %s"
+msgstr ""
+"خطأ عام أثناء النفاذ إلى جهاز القرص المرن %s.\n"
+"\n"
+"شفرة الخطأ %s"
+
+#: gfloppy/src/fdformat.c:207
+msgid "Could not determine current floppy geometry."
+msgstr "لم يمكن تحديد فندسة التهيئة الحاليّة."
+
+#: gfloppy/src/gfloppy.c:215
+msgid "Error while creating a unique filename for the bad blocks list file."
+msgstr "خطأ إنشاء إسم أوحد لملف قائمة القوالب المعطوبة."
+
+#: gfloppy/src/gfloppy.c:235
+msgid "Error while filling the bad blocks list file."
+msgstr "خطأ عند ملأ ملف قائمة القوالب المعطوبة."
+
+#: gfloppy/src/gfloppy.c:298
+#, c-format
+msgid "Error while spawning the (%s) command: %s."
+msgstr "خطأ أثناء توليد الأمر (%s): %s."
+
+#: gfloppy/src/gfloppy.c:324
+msgid "Unknown mke2fs starting signature, cancelling."
+msgstr "بصمة بدأ مجهولة لـ mke2fs، إلغاء."
+
+#: gfloppy/src/gfloppy.c:338
+#, c-format
+msgid ""
+"The filesystem creation utility (%s) reported the following errors:\n"
+"\n"
+"%s (%d)"
+msgstr ""
+"أبلغت أدات إنشاء نظم الملفّات (%s) الأخطاء التالية:\n"
+"\n"
+"%s (%d)"
+
+#: gfloppy/src/gfloppy.c:355
+msgid "Abnormal child process termination."
+msgstr "إنتهاء غير عادي للعمليّة الأبنة."
+
+#: gfloppy/src/gfloppy.c:380
+#, c-format
+msgid "Error while spawning the mbadblocks command: %s."
+msgstr "خطأ أثناء توليد أمر mbadblocks: %s."
+
+#: gfloppy/src/gfloppy.c:392
+#, c-format
+msgid ""
+"The bad blocks checking utility (mbadblocks) reported the following errors:\n"
+"%s."
+msgstr ""
+"أبلغت أدات التثبت من القوالب المعطوبة (mbadblocks) الأخطاء التالية:\n"
+"%s."
+
+#: gfloppy/src/gfloppy.c:435
+msgid "Abnormal mbadblocks child process termination."
+msgstr "إنتهاء غير عادي للعمليّة الإبنة لـ mbadblocks."
+
+#. make the filesystem
+#: gfloppy/src/gfloppy.c:461 gfloppy/src/gfloppy.c:501
+msgid "Making filesystem on disk..."
+msgstr "جاري تركيب نظام الملفات على القرص..."
+
+#: gfloppy/src/gfloppy.c:469
+msgid "Unable to create filesystem correctly."
+msgstr "لا يمكن إنشاء نظام الملفات بشكل صحيح."
+
+#: gfloppy/src/gfloppy.c:474 gfloppy/src/gfloppy.c:513
+msgid "Making filesystem on disk... Done"
+msgstr "تركيب نظام الملفات على القرص... تم"
+
+#: gfloppy/src/gfloppy.c:518
+msgid "Checking for bad blocks... (this might take a while)"
+msgstr "جاري الفحص عن المربعات المعطوبة... (قد يستغرق هذا وقتا)"
+
+#: gfloppy/src/gfloppy.c:523
+msgid "Error while checking the bad blocks."
+msgstr "خطأ أثناء الفحص عن المربّعات المعطوبة."
+
+#: gfloppy/src/gfloppy2.glade.h:1
+#: gnome-screenshot/gnome-panel-screenshot.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: gfloppy/src/gfloppy2.glade.h:2 gnome-screenshot/gnome-screenshot.glade.h:1
+msgid "*"
+msgstr "*"
+
+#: gfloppy/src/gfloppy2.glade.h:3
+msgid ""
+"<small><i><b>Note</b>: The mbadblocks utility isn't installed on this "
+"system.  It must be installed in order to perform a thorough DOS (fat) "
+"formatting.</i></small>"
+msgstr ""
+"<small><i><b>ملاحظة:</b>: أدات mbadblocks غير مثبّتة على هذا النظام. يجب أن "
+"تكون مثبّتة حتى يمكن تأدية تهيئة دوس (fat) دقيقة.</i></small>"
+
+#: gfloppy/src/gfloppy2.glade.h:4
+msgid "DOS (FAT)"
+msgstr "دوس (FAT)"
+
+#: gfloppy/src/gfloppy2.glade.h:5
+msgid "Double Density 3.5\" (720KB)"
+msgstr "كثافة مزدوجة 3.5\" (720 كيلوبايت)"
+
+#: gfloppy/src/gfloppy2.glade.h:6
+msgid "Double Density 5.25\" (360KB)"
+msgstr "كثافة مزدوجة 5.25\" (360 كيلوبايت)"
+
+#: gfloppy/src/gfloppy2.glade.h:7
+msgid "File system _type:"
+msgstr "_نوع نظام الملفات:"
+
+#: gfloppy/src/gfloppy2.glade.h:8
+#, fuzzy
+msgid "Filesystem Settings"
+msgstr "_نوع نظام الملفات:"
+
+#: gfloppy/src/gfloppy2.glade.h:10
+msgid "Floppy _density:"
+msgstr "_كثافة القرص المرن:"
+
+#: gfloppy/src/gfloppy2.glade.h:11
+msgid "Floppy de_vice:"
+msgstr "_جهاز القرص المرن:"
+
+#: gfloppy/src/gfloppy2.glade.h:12
+#, fuzzy
+msgid "Formatting Mode"
+msgstr "استراتيجية التهيئة الإفتراضيّة"
+
+#: gfloppy/src/gfloppy2.glade.h:13
+msgid "High Density 3.5\" (1.44MB)"
+msgstr "كثافة مرتفعة 3.5\" (1.44 ميغابيت)"
+
+#: gfloppy/src/gfloppy2.glade.h:14
+msgid "High Density 5.25\" (1.2MB)"
+msgstr "كثافة مرتفعة 5.25\" (1.2 ميغابيت)"
+
+#: gfloppy/src/gfloppy2.glade.h:15
+msgid "Linux Native (ext2)"
+msgstr "الطبيعي في لينكس (ext2)"
+
+#: gfloppy/src/gfloppy2.glade.h:16
+msgid "Physical Settings"
+msgstr ""
+
+#: gfloppy/src/gfloppy2.glade.h:17
+msgid "Thorou_gh (adds a bad blocks check to the standard mode)"
+msgstr "د_قيق (يضيف تثبّت من القوالب المعطوبة للنسق القياسي)"
+
+#: gfloppy/src/gfloppy2.glade.h:18
+msgid "Volume _name:"
+msgstr "إسم ال_حجم:"
+
+#: gfloppy/src/gfloppy2.glade.h:19
+msgid "_Format"
+msgstr "ال_تهيئة"
+
+#: gfloppy/src/gfloppy2.glade.h:20
+msgid "_Quick (only creates the filesystem)"
+msgstr "_سريع (يقع إنشاء نظام الملفّات فقط)"
+
+#: gfloppy/src/gfloppy2.glade.h:21
+msgid "_Standard (adds a low-level format to the quick mode)"
+msgstr "_قياسي (يضيف تهيئة مستوا سفلي للنسق السريع)"
+
+#: gfloppy/src/main.c:224
+#, fuzzy
+msgid "Cannot Format"
+msgstr "ال_تهيئة"
+
+#: gfloppy/src/main.c:225
+msgid ""
+"Neither the mke2fs nor the mkdosfs/mformat applications are installed. You "
+"can't format a floppy without one of them."
+msgstr ""
+"التطبيقان mke2fs أو mkdosfs/mformat غير مثبّتين. لا يمكنك تهيئة قرص مرن بدون "
+"واحد منهما."
+
+#: gfloppy/src/main.c:245
+#, c-format
+msgid "Unable to open the device %s, formatting cannot continue."
+msgstr "تعذر فتح اﻷداة %s، لن تستمر التهيئة."
+
+#: gfloppy/src/main.c:248 gfloppy/src/main.c:311
+#, c-format
+msgid ""
+"The device %s is disconnected.\n"
+"Please attach device to continue."
+msgstr ""
+"اﻷداة %s غير موصلة.\n"
+"رجاء وصّل اﻷداة ثم تابع."
+
+#: gfloppy/src/main.c:251 gfloppy/src/main.c:314
+#, c-format
+msgid ""
+"You do not have the proper permissions to write to %s, formatting will not "
+"be possible.\n"
+"Contact your system administrator about getting write permissions."
+msgstr ""
+"ليست لديك التصاريح الكافية للكتابة في %s، لذلك لن تكون التهيئة متاحة.\n"
+"اتصل بمدير نظامك حول الحصول على تصاريح الكتابة."
+
+#: gfloppy/src/main.c:258 gfloppy/src/main.c:322
+#, fuzzy
+msgid "Cannot initialize device"
+msgstr "تعذرت تهيئة بونوبو"
+
+#: gfloppy/src/main.c:308
+msgid "Unable to open any device, formatting cannot continue."
+msgstr "لا يمكن فتح أيّ جهاز، لن تستمر التهيئة."
+
+#: gfloppy/src/main.c:311 gfloppy/src/main.c:314
+msgid "/dev/floppy/0 or /dev/fd0"
+msgstr "/dev/floppy/0 أو /dev/fd0"
+
+#: gfloppy/src/main.c:475
+#, fuzzy
+msgid "Could not display help for the floppy formatter."
+msgstr ""
+"تعذر عرض المساعدة لمهيئ اﻷقراص المرنة.\n"
+"%s"
+
+#: gfloppy/src/main.c:494
+msgid "Incorrect volume name"
+msgstr ""
+
+#: gfloppy/src/main.c:495
+msgid "The volume name can't contain any blank space."
+msgstr "لا يمكن أن يحتوي إسم الحجم فراغات."
+
+#: gfloppy/src/main.c:544
+msgid "The device to format"
+msgstr "أداة التهيئة"
+
+#: gfloppy/src/main.c:545
+msgid "DEVICE"
+msgstr "DEVICE"
+
+#: gfloppy/src/progress.c:122
+#, c-format
+msgid ""
+"The floppy has been formatted, but <b>%d bad block</b> (out of %d) has been "
+"found and marked."
+msgid_plural ""
+"The floppy has been formatted, but <b>%d bad blocks</b> (out of %d) have "
+"been found and marked."
+msgstr[0] "هيّء القرص المرن، لكن <b>قالبا معطوبا</b> واحداً (من %d) وجد و علّم."
+msgstr[1] "هيّء القرص المرن، لكن <b>قالبين معطوبين</b> (من %d) وجدا و علّما."
+msgstr[2] "هيّء القرص المرن، لكن <b>%dقوالب معطوبة</b> (من %d) وجدت و علّمت."
+msgstr[3] "هيّء القرص المرن، لكن <b>%dقالبا معطوبا</b> (من %d) وجدت و علّمت."
+
+#: gfloppy/src/progress.c:125
+msgid "Floppy formatted successfully."
+msgstr "تمت تهيئة القرص المرن بنجاح."
+
+#: gfloppy/src/progress.c:131
+msgid "Floppy formatting cancelled."
+msgstr "تم إلغاء تهيئة القرص المرن."
+
+#: gfloppy/src/progress.c:174
+msgid "Format Progress"
+msgstr "تقدّم التهيئة"
+
+#: gnome-screenshot/gnome-egg-xfer-dialog.c:191
+msgid " (invalid Unicode)"
+msgstr ""
+
+#: gnome-screenshot/gnome-egg-xfer-dialog.c:471
+#, c-format
+msgid "(%d:%02d:%d Remaining)"
+msgstr ""
+
+#: gnome-screenshot/gnome-egg-xfer-dialog.c:476
+#, c-format
+msgid "(%d:%02d Remaining)"
+msgstr ""
+
+#: gnome-screenshot/gnome-egg-xfer-dialog.c:587
+#, c-format
+msgid "%ld of %ld"
+msgstr ""
+
+#: gnome-screenshot/gnome-panel-screenshot.c:86
+#, fuzzy
+msgid "Error loading help"
+msgstr "خطأ عند غلق الجهاز %s"
+
+#: gnome-screenshot/gnome-panel-screenshot.c:87
+#, fuzzy
+msgid "There was an error displaying the help pages for this dialog:"
+msgstr ""
+"حذث خطأ في عرض المساعدة:  \n"
+"%s"
+
+#. translators: this is the name of the file that gets made up
+#. * with the screenshot if a specific window is taken
+#: gnome-screenshot/gnome-panel-screenshot.c:111
+#, c-format
+msgid "Screenshot-%s.png"
+msgstr ""
+
+#. translators: this is the name of the file that gets made up
+#. * with the screenshot if the entire screen is taken
+#: gnome-screenshot/gnome-panel-screenshot.c:117
+msgid "Screenshot.png"
+msgstr ""
+
+#. translators: this is the name of the file that gets
+#. * made up with the screenshot if a specific window is
+#. * taken
+#: gnome-screenshot/gnome-panel-screenshot.c:155
+#, c-format
+msgid "Screenshot-%s-%d.png"
+msgstr ""
+
+#. translators: this is the name of the file that gets
+#. * made up with the screenshot if the entire screen is
+#. * taken
+#: gnome-screenshot/gnome-panel-screenshot.c:163
+#, c-format
+msgid "Screenshot-%d.png"
+msgstr ""
+
+#: gnome-screenshot/gnome-panel-screenshot.c:338
+msgid "Unable to take a screenshot of the current desktop."
+msgstr ""
+
+#: gnome-screenshot/gnome-panel-screenshot.c:410
+msgid "Grab a window instead of the entire screen"
+msgstr ""
+
+#: gnome-screenshot/gnome-panel-screenshot.c:411
+msgid "Include the window border with the screenshot"
+msgstr ""
+
+#: gnome-screenshot/gnome-panel-screenshot.c:412
+msgid "Take screenshot after specified delay [in seconds]"
+msgstr ""
+
+#: gnome-screenshot/gnome-panel-screenshot.c:413
+msgid "Effect to add to the window border"
+msgstr ""
+
+#: gnome-screenshot/gnome-panel-screenshot.glade.h:2
+msgid "<b>Options</b>"
+msgstr ""
+
+#: gnome-screenshot/gnome-panel-screenshot.glade.h:3
+msgid "<b>Preview</b>"
+msgstr ""
+
+#: gnome-screenshot/gnome-panel-screenshot.glade.h:4
+#: gnome-screenshot/gnome-screenshot.glade.h:2
+msgid "Save Screenshot"
+msgstr ""
+
+#: gnome-screenshot/gnome-screenshot.glade.h:3
+#, fuzzy
+msgid "Save in _folder:"
+msgstr "_مراجعة المجلد:"
+
+#: gnome-screenshot/gnome-screenshot.glade.h:4
+#, fuzzy
+msgid "_Name:"
+msgstr "الاسم"
+
+#: gnome-screenshot/gnome-screenshot.schemas.in.h:1
+msgid "Border Effect"
+msgstr ""
+
+#: gnome-screenshot/gnome-screenshot.schemas.in.h:2
+msgid "Directory that the screenshooter last used to save in"
+msgstr ""
+
+#: gnome-screenshot/gnome-screenshot.schemas.in.h:3
+msgid ""
+"Effect to add to the outside of a border. Possible values are \"shadow\", "
+"\"none\", and \"black-line\"."
+msgstr ""
+
+#: gnome-screenshot/gnome-screenshot.schemas.in.h:4
+msgid "Include Border"
+msgstr ""
+
+#: gnome-screenshot/gnome-screenshot.schemas.in.h:5
+msgid "Include the window manager border along with the screenshot"
+msgstr ""
+
+#: gnome-screenshot/gnome-screenshot.schemas.in.h:6
+msgid "Web directory"
+msgstr ""
+
+#: gnome-screenshot/screenshot-dialog.c:194
+msgid ""
+"Glade file for the screenshot program is missing.\n"
+"Please check your installation of gnome-panel"
+msgstr ""
+
+#: gnome-screenshot/screenshot-dialog.c:213
+msgid "Select a directory"
+msgstr ""
+
+#: gnome-screenshot/screenshot-save.c:40
+#, fuzzy, c-format
+msgid ""
+"Unable to clear the temporary directory:\n"
+"%s"
+msgstr "لا يمكن إنشاء نظام الملفات بشكل صحيح."
+
+#: gnome-screenshot/screenshot-save.c:78
+msgid ""
+"The child save process unexpectedly exited.  We are unable to write the "
+"screenshot to disk."
+msgstr ""
+
+#: gnome-screenshot/screenshot-save.c:188
+msgid "Unknown error saving screenshot to disk"
+msgstr ""
+
+#: gnome-screenshot/screenshot-utils.c:611
+msgid "Untitled Window"
+msgstr ""
+
+#: gnome-screenshot/screenshot-xfer.c:103
+msgid "Preparing to copy"
+msgstr ""
+
+#: gnome-screenshot/screenshot-xfer.c:181
+#, fuzzy
+msgid "File already exists"
+msgstr "الملف مفتوح مسبقا"
+
+#: gnome-screenshot/screenshot-xfer.c:184
+#, fuzzy, c-format
+msgid "The file \"%s\" already exists.  Would you like to replace it?"
+msgstr "المستند \"%s\" موجود.  هل تريد إستبداله؟"
+
+#: gnome-screenshot/screenshot-xfer.c:190
+#: gsearchtool/gsearchtool-callbacks.c:1271
+msgid "_Replace"
+msgstr "إ_ستبدال"
+
+#: gnome-screenshot/screenshot-xfer.c:230
+#, c-format
+msgid "Unknown GnomeVFSXferProgressStatus %d"
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.desktop.in.h:1
+msgid "Find files, folders, and documents on your computer"
+msgstr "إيجاد ملفّات و مجلّدات و مستندات على حاسوبك"
+
+#: gsearchtool/gnome-search-tool.desktop.in.h:2
+#, fuzzy
+msgid "Search for Files..."
+msgstr "ابحث عن ملفات"
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:1
+#, fuzzy
+msgid "Disable Quick Search"
+msgstr "تعطيل البحث ال_سّريع"
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:2
+#, fuzzy
+msgid "Disable Quick Search Second Scan"
+msgstr "تعطيل البحث ال_سّريع"
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:3
+msgid "Quick Search Excluded Paths"
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:4
+msgid "Quick Search Second Scan Excluded Paths"
+msgstr ""
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:7
+#, fuzzy
+msgid "Select the search option \"Contains the text\""
+msgstr "يحوي ال_نص"
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:10
+#, fuzzy
+msgid "Select the search option \"Date modified less than\""
+msgstr "_تاريخ التّعديل أقل من"
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:13
+#, fuzzy
+msgid "Select the search option \"Date modified more than\""
+msgstr "تاريخ التّعديل أكثر من"
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:16
+#, fuzzy
+msgid "Select the search option \"File is empty\""
+msgstr "ملف فارغ"
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:19
+#, fuzzy
+msgid "Select the search option \"Follow symbolic links\""
+msgstr "تتبع الوصلات الرمزية"
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:22
+#, fuzzy
+msgid "Select the search option \"Include other filesystems\""
+msgstr "تضمين نظم ملفّات آخرى"
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:25
+#, fuzzy
+msgid "Select the search option \"Name does not contain\""
+msgstr "لا يحوي الإ_سم"
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:28
+#, fuzzy
+msgid "Select the search option \"Name matches regular expression\""
+msgstr "يطابق الإسم التعبير المنتظم"
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:31
+#, fuzzy
+msgid "Select the search option \"Owned by group\""
+msgstr "مملوك من طرف الم_جموعة"
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:34
+#, fuzzy
+msgid "Select the search option \"Owned by user\""
+msgstr "مملوك من طرف ال_مستخدم"
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:37
+#, fuzzy
+msgid "Select the search option \"Owner is unrecognized\""
+msgstr "المالك مجهول"
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:40
+msgid "Select the search option \"Show hidden files and folders\""
+msgstr ""
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:43
+#, fuzzy
+msgid "Select the search option \"Size at least\""
+msgstr "ال_حجم على الأقل"
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:46
+msgid "Select the search option \"Size at most\""
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:47
+#, fuzzy
+msgid "Show Additional Options"
+msgstr "عرض خصائص أكثر"
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:48
+msgid ""
+"This key defines the paths the search tool will exclude from a quick search. "
+"The wildcards '*' and '?' are supported. The default values are /mnt/*, /"
+"media/*, /dev/*, /tmp/*, /proc/*, and /var/*."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:49
+msgid ""
+"This key defines the paths the search tool will exclude from a second scan "
+"when performing a quick search. The second scan uses the find command to "
+"search for files. The purpose of the second scan is to find files that have "
+"not been indexed. The wildcards '*' and '?' are supported. The default value "
+"is /."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:50
+msgid ""
+"This key determines if the \"Contains the text\" search option is selected "
+"when the search tool is started."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:51
+msgid ""
+"This key determines if the \"Date modified less than\" search option is "
+"selected when the search tool is started."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:52
+msgid ""
+"This key determines if the \"Date modified more than\" search option is "
+"selected when the search tool is started."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:53
+msgid ""
+"This key determines if the \"File is empty\" search option is selected when "
+"the search tool is started."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:54
+msgid ""
+"This key determines if the \"Follow symbolic links\" search option is "
+"selected when the search tool is started."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:55
+msgid ""
+"This key determines if the \"Include other filesystems\" search option is "
+"selected when the search tool is started."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:56
+msgid ""
+"This key determines if the \"Name does not contain\" search option is "
+"selected when the search tool is started."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:57
+msgid ""
+"This key determines if the \"Name matches regular expression\" search option "
+"is selected when the search tool is started."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:58
+msgid ""
+"This key determines if the \"Owned by group\" search option is selected when "
+"the search tool is started."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:59
+msgid ""
+"This key determines if the \"Owned by user\" search option is selected when "
+"the search tool is started."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:60
+msgid ""
+"This key determines if the \"Owner is unrecognized\" search option is "
+"selected when the search tool is started."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:61
+msgid ""
+"This key determines if the \"Show hidden files and folders\" search option "
+"is selected when the search tool is started."
+msgstr ""
+
+#. Translators: The quoted text is the label of the additional
+#. options expander that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:64
+msgid ""
+"This key determines if the \"Show more options\" section is expanded when "
+"the search tool is started."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:65
+msgid ""
+"This key determines if the \"Size at least\" search option is selected when "
+"the search tool is started."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:66
+msgid ""
+"This key determines if the \"Size at most\" search option is selected when "
+"the search tool is started."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:67
+msgid ""
+"This key determines if the search tool disables the use of the find command "
+"after performing a quick search."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:68
+msgid ""
+"This key determines if the search tool disables the use of the locate "
+"command when performing simple file name searches."
+msgstr ""
+
+#: gsearchtool/gsearchtool-callbacks.c:165
+msgid "Could not open help document."
+msgstr "لا يمكن فتح مستند المساعدة."
+
+#: gsearchtool/gsearchtool-callbacks.c:300
+#, c-format
+msgid "Are you sure you want to open %d document?"
+msgid_plural "Are you sure you want to open %d documents?"
+msgstr[0] "هل أنت متأكّدٌ أنّك تريد فتح مستندٍ واحد؟"
+msgstr[1] "هل أنت متأكّدٌ أنّك تريد فتح مستندين؟"
+msgstr[2] "هل أنت متأكّدٌ أنّك تريد فتح %d مستندات؟"
+msgstr[3] "هل أنت متأكّدٌ أنّك تريد فتح %d مستنداً؟"
+
+#: gsearchtool/gsearchtool-callbacks.c:305
+#: gsearchtool/gsearchtool-callbacks.c:493
+#, c-format
+msgid "This will open %d separate window."
+msgid_plural "This will open %d separate windows."
+msgstr[0] "سيفتح هذا نافذةً واحدة منفصلة."
+msgstr[1] "سيفتح هذا نافذتين منفصلتين."
+msgstr[2] "سيفتح هذا %d نوافذ منفصلة."
+msgstr[3] "سيفتح هذا %d نافذةً منفصلة."
+
+#: gsearchtool/gsearchtool-callbacks.c:345
+#, c-format
+msgid "Could not open document \"%s\"."
+msgstr "لم يمكن فتح المستند \"%s\"."
+
+#: gsearchtool/gsearchtool-callbacks.c:374
+#, c-format
+msgid "Could not open folder \"%s\"."
+msgstr "لايمكن فتح المجلّد \"%s\"."
+
+#: gsearchtool/gsearchtool-callbacks.c:382
+msgid "The nautilus file manager is not running."
+msgstr "مدير الملفّات نوتلس لا يعمل."
+
+#: gsearchtool/gsearchtool-callbacks.c:449
+#: gsearchtool/gsearchtool-callbacks.c:763
+msgid "The document does not exist."
+msgstr "المستند غير موجود."
+
+#: gsearchtool/gsearchtool-callbacks.c:464
+msgid "There is no installed viewer capable of displaying the document."
+msgstr "لا يوجد عارض مثبّت قادى على عرض المستند."
+
+#: gsearchtool/gsearchtool-callbacks.c:488
+#, c-format
+msgid "Are you sure you want to open %d folder?"
+msgid_plural "Are you sure you want to open %d folders?"
+msgstr[0] "هل أنت متأكدٌ أنّك تريد فتح مجلّدٍ واحد؟"
+msgstr[1] "هل أنت متأكدٌ أنّك تريد فتح مجلّدين؟"
+msgstr[2] "هل أنت متأكدٌ أنّك تريد فتح %d مجلّدات؟"
+msgstr[3] "هل أنت متأكدٌ أنّك تريد فتح %d مجلّداً؟"
+
+#: gsearchtool/gsearchtool-callbacks.c:589
+#, c-format
+msgid "Could not move \"%s\" to trash."
+msgstr "لم يمكن نقل \"%s\" إلى سلة المهملات."
+
+#: gsearchtool/gsearchtool-callbacks.c:620
+#, c-format
+msgid "Do you want to delete \"%s\" permanently?"
+msgstr "هل تريد حذف \"%s\" نهائيّا؟"
+
+#: gsearchtool/gsearchtool-callbacks.c:623
+#, c-format
+msgid "Trash is unavailable.  Could not move \"%s\" to the trash."
+msgstr "سلة المهملات غير متوفّرة.  لم يمكن نقل \"%s\"·إلى سلة المهملات."
+
+#: gsearchtool/gsearchtool-callbacks.c:662
+#, c-format
+msgid "Could not delete \"%s\"."
+msgstr "لم يمكن حذف \"%s\"."
+
+#: gsearchtool/gsearchtool-callbacks.c:782
+#, c-format
+msgid "Moving \"%s\" failed: %s."
+msgstr "فشل نقل \"%s\": %s."
+
+#: gsearchtool/gsearchtool-callbacks.c:814
+#, c-format
+msgid "Deleting \"%s\" failed: %s."
+msgstr "فشل حذف \"%s\": %s."
+
+#: gsearchtool/gsearchtool-callbacks.c:1160
+msgid "Save Search Results As..."
+msgstr "حفظ نتائج البحث كـ..."
+
+#: gsearchtool/gsearchtool-callbacks.c:1188
+msgid "Could not save document."
+msgstr "لايمكن حفظ المستند."
+
+#: gsearchtool/gsearchtool-callbacks.c:1189
+msgid "You did not select a document name."
+msgstr "لم تنتقي إسم مستند."
+
+#: gsearchtool/gsearchtool-callbacks.c:1219
+#, c-format
+msgid "Could not save \"%s\" document to \"%s\"."
+msgstr "لم يمكن حفظ المستند \"%s\" في \"%s\"."
+
+#: gsearchtool/gsearchtool-callbacks.c:1252
+#, c-format
+msgid "The document \"%s\" already exists.  Would you like to replace it?"
+msgstr "المستند \"%s\" موجود.  هل تريد إستبداله؟"
+
+#: gsearchtool/gsearchtool-callbacks.c:1256
+msgid "If you replace an existing file, its contents will be overwritten."
+msgstr "ستنمّق محتويات الملف إذا أستبدلته."
+
+#: gsearchtool/gsearchtool-callbacks.c:1320
+msgid "The document name you selected is a folder."
+msgstr "إسم المستند الدي إنتقيته إسم مجلّد."
+
+#: gsearchtool/gsearchtool-callbacks.c:1371
+msgid "You may not have write permissions to the document."
+msgstr "قد لا تكون لديك تصاريح الكتابة لهذا المستند."
+
+#: gsearchtool/gsearchtool-support.c:69
+#, c-format
+msgid ""
+"GConf error:\n"
+"  %s"
+msgstr ""
+"خطأ GConf:\n"
+"··%s"
+
+#. Translators:  Below are the strings displayed in the 'Date Modified'
+#. column of the list view.  The format of this string can vary depending
+#. on age of a file.  Please modify the format of the timestamp to match
+#. your locale.  For example, to display 24 hour time replace the '%-I'
+#. with '%-H' and remove the '%p'.  (See bugzilla report #120434.)
+#: gsearchtool/gsearchtool-support.c:520
+msgid "today at %-I:%M %p"
+msgstr "اليوم عند %-I:%M %p"
+
+#: gsearchtool/gsearchtool-support.c:522
+msgid "yesterday at %-I:%M %p"
+msgstr "أمس عند %-I:%M %p"
+
+#: gsearchtool/gsearchtool-support.c:524 gsearchtool/gsearchtool-support.c:526
+msgid "%A, %B %-d %Y at %-I:%M:%S %p"
+msgstr "%A, %B %-d %Y عند %-I:%M:%S %p"
+
+#: gsearchtool/gsearchtool-support.c:710
+msgid "link (broken)"
+msgstr "الوصلة (مكسورة)"
+
+#: gsearchtool/gsearchtool-support.c:716
+#, c-format
+msgid "link to %s"
+msgstr "وصل بـ %s"
+
+#: gsearchtool/gsearchtool.c:81
+msgid "Contains the _text"
+msgstr "يحوي ال_نص"
+
+#: gsearchtool/gsearchtool.c:83
+msgid "_Date modified less than"
+msgstr "_تاريخ التّعديل أقل من"
+
+#: gsearchtool/gsearchtool.c:83 gsearchtool/gsearchtool.c:84
+msgid "days"
+msgstr "أيّام"
+
+#: gsearchtool/gsearchtool.c:84
+msgid "Date modified more than"
+msgstr "تاريخ التّعديل أكثر من"
+
+#: gsearchtool/gsearchtool.c:86
+msgid "S_ize at least"
+msgstr "ال_حجم على الأقل"
+
+#: gsearchtool/gsearchtool.c:86 gsearchtool/gsearchtool.c:87
+msgid "kilobytes"
+msgstr "كيلوبايت"
+
+#: gsearchtool/gsearchtool.c:87
+msgid "Si_ze at most"
+msgstr "الح_جم على الأكثر"
+
+#: gsearchtool/gsearchtool.c:88
+msgid "File is empty"
+msgstr "ملف فارغ"
+
+#: gsearchtool/gsearchtool.c:90
+msgid "Owned by _user"
+msgstr "مملوك من طرف ال_مستخدم"
+
+#: gsearchtool/gsearchtool.c:91
+msgid "Owned by _group"
+msgstr "مملوك من طرف الم_جموعة"
+
+#: gsearchtool/gsearchtool.c:92
+msgid "Owner is unrecognized"
+msgstr "المالك مجهول"
+
+#: gsearchtool/gsearchtool.c:94
+msgid "Na_me does not contain"
+msgstr "لا يحوي الإ_سم"
+
+#: gsearchtool/gsearchtool.c:95
+msgid "Name matches regular e_xpression"
+msgstr "يطابق الإسم التعبير المنتظم"
+
+#: gsearchtool/gsearchtool.c:97
+msgid "Show hidden and backup files"
+msgstr "إظهار الملفّات المخفية و ملفّات الإسناد"
+
+#: gsearchtool/gsearchtool.c:98
+msgid "Follow symbolic links"
+msgstr "تتبع الوصلات الرمزية"
+
+#: gsearchtool/gsearchtool.c:99
+msgid "Include other filesystems"
+msgstr "تضمين نظم ملفّات آخرى"
+
+#: gsearchtool/gsearchtool.c:180
+msgid "_Open"
+msgstr "_فتح"
+
+#: gsearchtool/gsearchtool.c:181
+msgid "O_pen Folder"
+msgstr "_فتح المجلّد"
+
+#: gsearchtool/gsearchtool.c:182
+msgid "Mo_ve to Trash"
+msgstr "_نقل لسلة المهملات"
+
+#: gsearchtool/gsearchtool.c:183
+msgid "_Save Results As..."
+msgstr "_حفظ النتائج كـ..."
+
+#: gsearchtool/gsearchtool.c:249 gsearchtool/gsearchtool.c:266
+msgid "A locate database has probably not been created."
+msgstr ""
+
+#: gsearchtool/gsearchtool.c:369
+#, c-format
+msgid "Character set conversion failed for \"%s\""
+msgstr ""
+
+#: gsearchtool/gsearchtool.c:735 gsearchtool/gsearchtool.c:764
+msgid "No files found"
+msgstr "لم يتم العثور على ملفات"
+
+#: gsearchtool/gsearchtool.c:757
+msgid "(stopped)"
+msgstr "(أوقف)"
+
+#: gsearchtool/gsearchtool.c:763
+msgid "No Files Found"
+msgstr "لم يعثر على ملفات"
+
+#: gsearchtool/gsearchtool.c:768
+#, c-format
+msgid "%d File Found"
+msgid_plural "%d Files Found"
+msgstr[0] "عثر على ملفٍّ واحد"
+msgstr[1] "عثر على ملفّين"
+msgstr[2] "عثر على %d ملفّات"
+msgstr[3] "عثر على %d ملفّاً"
+
+#: gsearchtool/gsearchtool.c:772 gsearchtool/gsearchtool.c:810
+#, c-format
+msgid "%d file found"
+msgid_plural "%d files found"
+msgstr[0] "عثر على ملفٍّ واحد"
+msgstr[1] "عثر على ملفّين"
+msgstr[2] "عثر على %d ملفّات"
+msgstr[3] "عثر على %d ملفّاً"
+
+#: gsearchtool/gsearchtool.c:789 gsearchtool/gsearchtool.c:1048
+#: gsearchtool/gsearchtool.c:1134 gsearchtool/gsearchtool.c:2804
+msgid "Search for Files"
+msgstr "ابحث عن ملفات"
+
+#: gsearchtool/gsearchtool.c:882
+msgid "Entry changed called for a non entry option!"
+msgstr "تم استدعاء الخانة changed لخيار ليس مدخلة!"
+
+#: gsearchtool/gsearchtool.c:1134
+msgid "Searching..."
+msgstr "جاري البحث..."
+
+#: gsearchtool/gsearchtool.c:1157
+#, fuzzy
+msgid "Set the text of \"Name contains\" search option"
+msgstr "ضبط نص 'يحوي الإسم'"
+
+#: gsearchtool/gsearchtool.c:1158
+#, fuzzy
+msgid "Set the text of \"Look in folder\" search option"
+msgstr "ضبط نص 'مراجعة المجلّد'"
+
+#: gsearchtool/gsearchtool.c:1159
+msgid "Sort files by one of the following: name, folder, size, type, or date"
+msgstr ""
+"ترتيب الملفات بحسب إسم من هذه الأسماء: الإسم أو المجلّد أو الحجم أو النوع أو "
+"التاريخ"
+
+#: gsearchtool/gsearchtool.c:1160
+msgid "Set sort order to descending, the default is ascending"
+msgstr "ضبط إتجاه الترتيب لتنازلي، الإفتراض تصاعدي"
+
+#: gsearchtool/gsearchtool.c:1161
+msgid "Automatically start a search"
+msgstr "بدأ البحث آليّا"
+
+#: gsearchtool/gsearchtool.c:1167
+#, fuzzy, c-format
+msgid "Select the \"%s\" search option"
+msgstr "إنتقاء القيد '%s'"
+
+#: gsearchtool/gsearchtool.c:1170
+#, fuzzy, c-format
+msgid "Select and set the \"%s\" search option"
+msgstr "يطابق الإسم التعبير المنتظم"
+
+#: gsearchtool/gsearchtool.c:1277
+msgid "Invalid option passed to sortby command line argument."
+msgstr "مرّر خيار غير صحيح لمتغيّر سطر الأوامر sortby."
+
+#: gsearchtool/gsearchtool.c:1573
+msgid ""
+"\n"
+"... Too many errors to display ..."
+msgstr ""
+"\n"
+"... أخطاء كثيرة على العرض ..."
+
+#: gsearchtool/gsearchtool.c:1587
+msgid ""
+"The search results may be invalid.  There were errors while performing this "
+"search."
+msgstr "قد تكون نتائج البحث غير صحيحة. حدثت أخطاءٌ أثناء أداء هذا البحث."
+
+#: gsearchtool/gsearchtool.c:1599 gsearchtool/gsearchtool.c:1639
+msgid "Show more _details"
+msgstr "إظهار _تفاصيل أكثر"
+
+#: gsearchtool/gsearchtool.c:1627
+msgid ""
+"The search results may be invalid.  Do you want to disable the quick search "
+"feature?"
+msgstr "قد تكون نتائج البحث غير صحيحة. هل تريد تعطيل ميّزة البحث السّريع؟"
+
+#: gsearchtool/gsearchtool.c:1650
+msgid "Disable _Quick Search"
+msgstr "تعطيل البحث ال_سّريع"
+
+#: gsearchtool/gsearchtool.c:1677
+#, c-format
+msgid "Failed to set process group id of child %d: %s.\n"
+msgstr ""
+
+#: gsearchtool/gsearchtool.c:1704
+msgid "Error parsing the search command."
+msgstr "خطأ أثناء إعراب أمر البحث."
+
+#: gsearchtool/gsearchtool.c:1737
+msgid "Error running the search command."
+msgstr "خطأ أثناء تنفيذ أمر البحث."
+
+#: gsearchtool/gsearchtool.c:1884
+#, fuzzy, c-format
+msgid "Enter a text value for the \"%s\" search option."
+msgstr "يطابق الإسم التعبير المنتظم"
+
+#. Translators:  Below is a string displaying the search options name
+#. and unit value.  For example, "\"Date modified less than\" in days".
+#: gsearchtool/gsearchtool.c:1889
+#, c-format
+msgid "\"%s\" in %s"
+msgstr ""
+
+#: gsearchtool/gsearchtool.c:1891
+#, fuzzy, c-format
+msgid "Enter a value in %s for the \"%s\" search option."
+msgstr "يطابق الإسم التعبير المنتظم"
+
+#: gsearchtool/gsearchtool.c:1950
+#, fuzzy, c-format
+msgid "Remove \"%s\""
+msgstr "احذف"
+
+#: gsearchtool/gsearchtool.c:1951
+#, fuzzy, c-format
+msgid "Click to remove the \"%s\" search option."
+msgstr "إنتقاء القيد '%s'"
+
+#: gsearchtool/gsearchtool.c:2044
+msgid "A_vailable options:"
+msgstr "الخيارات ال_متوفّرة:"
+
+#: gsearchtool/gsearchtool.c:2073
+#, fuzzy
+msgid "Available options"
+msgstr "الخيارات ال_متوفّرة:"
+
+#: gsearchtool/gsearchtool.c:2074
+#, fuzzy
+msgid "Select a search option from the drop-down list."
+msgstr "اختر قاعدة للبحث من القائمة"
+
+#: gsearchtool/gsearchtool.c:2086
+#, fuzzy
+msgid "Add search option"
+msgstr "إضافة حدث"
+
+#: gsearchtool/gsearchtool.c:2087
+msgid "Click to add the selected available search option."
+msgstr ""
+
+#: gsearchtool/gsearchtool.c:2108
+msgid "S_earch results:"
+msgstr "نتائج ال_بحث:"
+
+#: gsearchtool/gsearchtool.c:2144
+msgid "List View"
+msgstr ""
+
+#: gsearchtool/gsearchtool.c:2194
+msgid "Name"
+msgstr "الاسم"
+
+#: gsearchtool/gsearchtool.c:2214
+msgid "Folder"
+msgstr "المجلد"
+
+#: gsearchtool/gsearchtool.c:2225
+msgid "Size"
+msgstr "الحجم"
+
+#: gsearchtool/gsearchtool.c:2235
+msgid "Type"
+msgstr "النوع"
+
+#: gsearchtool/gsearchtool.c:2245
+msgid "Date Modified"
+msgstr "تاريخ التعديل"
+
+#: gsearchtool/gsearchtool.c:2613
+msgid "_Name contains:"
+msgstr "يحوي الإ_سم:"
+
+#: gsearchtool/gsearchtool.c:2627 gsearchtool/gsearchtool.c:2628
+msgid "Enter a filename or partial filename with or without wildcards."
+msgstr ""
+
+#: gsearchtool/gsearchtool.c:2628
+#, fuzzy
+msgid "Name contains"
+msgstr "يحوي الإ_سم:"
+
+#: gsearchtool/gsearchtool.c:2634
+msgid "_Look in folder:"
+msgstr "_مراجعة المجلد:"
+
+#: gsearchtool/gsearchtool.c:2640
+msgid "Browse"
+msgstr "استعراض"
+
+#: gsearchtool/gsearchtool.c:2645
+#, fuzzy
+msgid "Look in folder"
+msgstr "_مراجعة المجلد:"
+
+#: gsearchtool/gsearchtool.c:2645
+#, fuzzy
+msgid "Select the folder or device from which you want to begin the search."
+msgstr "أدخل اسم المجلد الذي تريد بدء البحث فيه"
+
+#: gsearchtool/gsearchtool.c:2656
+msgid "Show more _options"
+msgstr "عرض خصائص أ_كثر"
+
+#: gsearchtool/gsearchtool.c:2665
+msgid "Show more options"
+msgstr "عرض خصائص أكثر"
+
+#: gsearchtool/gsearchtool.c:2665
+#, fuzzy
+msgid "Click to expand or collapse the list of available options."
+msgstr "توسيع أو إنهيار قائمة لخيارات البحث."
+
+#: gsearchtool/gsearchtool.c:2689
+#, fuzzy
+msgid "Click to display the help manual."
+msgstr "لا يمكن فتح مستند المساعدة."
+
+#: gsearchtool/gsearchtool.c:2697
+#, fuzzy
+msgid "Click to close \"Search for Files\"."
+msgstr "ابحث عن ملفات"
+
+#: gsearchtool/gsearchtool.c:2723
+#, fuzzy
+msgid "Click to perform a search."
+msgstr "انقر لتوقف البحث"
+
+#: gsearchtool/gsearchtool.c:2724
+#, fuzzy
+msgid "Click to stop a search."
+msgstr "انقر لتوقف البحث"
+
+#: gsearchtool/gsearchtool.c:2824
+msgid "Cannot initialize bonobo."
+msgstr "تعذرت تهيئة بونوبو"
+
+#: logview/about.c:47 logview/logview.c:47
+msgid "System Log Viewer"
+msgstr "معاين سجلات النظام"
+
+#: logview/about.c:50
+msgid "A system log viewer for GNOME."
+msgstr "عارض سجلّات النظام لجنوم."
+
+#: logview/actions.c:85
+msgid "Action Database"
+msgstr "قاعدة بيانات الأحداث"
+
+#: logview/actions.c:96
+msgid "Actions"
+msgstr "أحداث"
+
+#: logview/actions.c:168
+msgid "_Add"
+msgstr "إ_ضافة"
+
+#: logview/actions.c:173
+msgid "Add an action"
+msgstr "إضافة حدث"
+
+#: logview/actions.c:175 logview/logview.c:86
+msgid "_Edit"
+msgstr "_تحرير"
+
+#: logview/actions.c:180
+msgid "Edit an action"
+msgstr "تحرير حدث"
+
+#: logview/actions.c:182
+msgid "_Remove"
+msgstr "احذف"
+
+#: logview/actions.c:187
+msgid "Remove an action"
+msgstr "حذف حدث"
+
+#: logview/actions.c:274
+#, c-format
+msgid "Cannot open action data base <%s>! Open failed."
+msgstr "تعذر فتح قاعدة بيانات الحدث <%s>! فشل الفتح."
+
+#: logview/actions.c:309 logview/actions.c:322 logview/actions.c:333
+#: logview/actions.c:344 logview/actions.c:355 logview/actions.c:366
+msgid "Error parsing actions data base"
+msgstr "حدث خطأ في ترجمة قاعدة بيانات الأحداث"
+
+#: logview/actions.c:400
+msgid "Can't write to actions database!"
+msgstr "تعذرت الكتابة في قاعدة بيانات الأحداث!"
+
+#: logview/actions.c:498
+#, c-format
+msgid "Error while executing specified action: %s"
+msgstr "خطأ عند تنفيذ العمل المحدّد: %s"
+
+#: logview/actions.c:521
+msgid "<empty>"
+msgstr "<فارغ>"
+
+#: logview/actions.c:522
+msgid "log name regexp"
+msgstr "التعبير الانتظامي لاسم السجل"
+
+#: logview/actions.c:523
+msgid "process regexp"
+msgstr "معالجة التعبير الانتظامي"
+
+#: logview/actions.c:524
+msgid "message regexp"
+msgstr "التعبير الانتظامي للرسالة"
+
+#: logview/actions.c:525
+msgid "action to execute when regexps are TRUE"
+msgstr "الفعل المنفذ حينما تكون التعابير الانتظامية صحيحة"
+
+#: logview/actions.c:526
+msgid "description"
+msgstr "وصف"
+
+#: logview/actions.c:662
+msgid "Edit Action"
+msgstr "تحرير حدث"
+
+#: logview/actions.c:698
+msgid "_Tag:"
+msgstr "_شارة:"
+
+#: logview/actions.c:707
+msgid "Tag that identifies the log file."
+msgstr "شارة تحدّد ملف التسجيل."
+
+#: logview/actions.c:716
+msgid "_Log name:"
+msgstr "إسم ال_تسجيل:"
+
+#: logview/actions.c:725
+msgid "Regular expression that will match the log name."
+msgstr "التعبير·الإنتظامي·الديس·سيطابق·إسم السجّل."
+
+#: logview/actions.c:735
+msgid "_Process:"
+msgstr "ال_عملية:"
+
+#: logview/actions.c:744
+msgid "Regular expression that will match process part of message."
+msgstr "التعبير·الإنتظامي·الديس·سيطابق الجزء العملي من·الرسالة."
+
+#: logview/actions.c:754
+msgid "_Message:"
+msgstr "ال_رسالة:"
+
+#: logview/actions.c:763
+msgid "Regular expression that will match the message."
+msgstr "التعبير الإنتظامي الديس سيطابق الرسالة."
+
+#: logview/actions.c:773
+msgid "_Action:"
+msgstr "ال_حدث:"
+
+#: logview/actions.c:782
+msgid ""
+"Action that will be executed if all previous regexps. are matched. This is "
+"executed by a system command: system (action)."
+msgstr ""
+"الحدث الذي سينفذّ عند تقابل جميع regexps السابقة. ينفذّ هذا من قبل نظام نظام "
+"الملفّات (حدث)."
+
+#: logview/actions.c:792
+msgid "_Description:"
+msgstr "ال_وصف:"
+
+#: logview/actions.c:801
+msgid "Description of this entry."
+msgstr "وصف هذه الخانة."
+
+#: logview/actions.c:825
+#, c-format
+msgid ""
+"tag: [%s]\n"
+"log_name: [%s]\n"
+"process: [%s]\n"
+"message: [%s]\n"
+"description: [%s]\n"
+"action: [%s]\n"
+msgstr ""
+"العلامة: [%s]\n"
+"اسم_السجل: [%s]\n"
+"العملية: [%s]\n"
+"الرسالة: [%s]\n"
+"الوصف: [%s]\n"
+"الحدث: [%s]\n"
+
+#: logview/calendar.c:55
+msgid "Calendar"
+msgstr "التقويم"
+
+#: logview/desc_db.c:66
+#, c-format
+msgid "Cannot open regexp data base <%s>! Open failed."
+msgstr "تعذر فتح قاعدة بيانات التعبير الانتظامي <%s>! فشل الفتح."
+
+#: logview/desc_db.c:176
+#, c-format
+msgid "Cannot open description data base <%s>! Open failed."
+msgstr "تعذر فتح قاعدة بيانات الوصف <%s>! فشل الفتح."
+
+#. ----------------------------------------------------------------------
+#. NAME:
+#. DESCRIPTION:
+#. ----------------------------------------------------------------------
+#: logview/gnome-system-log.desktop.in.h:1
+msgid "System Log"
+msgstr "سجلات النظام"
+
+#: logview/gnome-system-log.desktop.in.h:2
+msgid "View the system log file"
+msgstr "اعرض ملف سجلات النظام"
+
+#: logview/info.c:47
+msgid "Properties"
+msgstr "خصائص"
+
+#: logview/info.c:95
+#, c-format
+msgid "%ld byte"
+msgid_plural "%ld bytes"
+msgstr[0] "بايت واحد"
+msgstr[1] "بايتان"
+msgstr[2] "%ld بايتات"
+msgstr[3] "%ld بايت"
+
+#: logview/info.c:97
+#, fuzzy, c-format
+msgid "<b>Size</b>: %s"
+msgstr "التعديل:"
+
+#: logview/info.c:102
+#, fuzzy, c-format
+msgid "<b>Modified</b>: %s"
+msgstr "التعديل:"
+
+#: logview/info.c:106
+#, fuzzy, c-format
+msgid "<b>Start Date</b>: %s"
+msgstr "تاريخ البدأ:"
+
+#: logview/info.c:110
+#, fuzzy, c-format
+msgid "<b>Last Date</b>: %s"
+msgstr "التاريخ الأخير:"
+
+#: logview/info.c:114
+#, fuzzy, c-format
+msgid "<b>Number of Lines</b>: %ld"
+msgstr "عدد السطور:"
+
+#: logview/log_repaint.c:36
+msgid "January"
+msgstr "يناير"
+
+#: logview/log_repaint.c:36
+msgid "February"
+msgstr "فبراير"
+
+#: logview/log_repaint.c:36
+msgid "March"
+msgstr "مارس"
+
+#: logview/log_repaint.c:36
+msgid "April"
+msgstr "أبريل"
+
+#: logview/log_repaint.c:36
+msgid "May"
+msgstr "مايو"
+
+#: logview/log_repaint.c:37
+msgid "June"
+msgstr "يونيو"
+
+#: logview/log_repaint.c:37
+msgid "July"
+msgstr "يوليو"
+
+#: logview/log_repaint.c:37
+msgid "August"
+msgstr "أغسطس"
+
+#: logview/log_repaint.c:37
+msgid "September"
+msgstr "سبتمبر"
+
+#: logview/log_repaint.c:37
+msgid "October"
+msgstr "أكتوبر"
+
+#: logview/log_repaint.c:38
+msgid "November"
+msgstr "نوفمبر"
+
+#: logview/log_repaint.c:38
+msgid "December"
+msgstr "ديسمبر"
+
+#. Translators: Date only format, %x should well do really
+#: logview/log_repaint.c:278
+#, c-format
+msgid "%x"
+msgstr "%x"
+
+#: logview/log_repaint.c:297
+#, fuzzy
+msgid "Last Modified:"
+msgstr "آخر تعديل:"
+
+#. Translators: Make sure this is only Month and Day format, year
+#. * will be bogus here
+#: logview/log_repaint.c:326
+msgid "%B %e"
+msgstr "%B %e"
+
+#. Translators: should be only the time, date could be bogus
+#: logview/log_repaint.c:398
+#, c-format
+msgid "%X"
+msgstr "%X"
+
+#: logview/logrtns.c:50
+#, fuzzy
+msgid "The file could not be opened"
+msgstr "لايمكن فتح %s."
+
+#: logview/logrtns.c:216
+msgid "Unable to open logfile!\n"
+msgstr "تعذر فتح ملف السجل!\n"
+
+#: logview/logrtns.c:223
+msgid "Not enough memory!\n"
+msgstr "لا توجد مساحة كافية في الذاكرة!\n"
+
+#: logview/logrtns.c:276
+#, c-format
+msgid ""
+"%s is not user readable. Either run the program as root or ask the sysadmin "
+"to change the permissions on the file."
+msgstr ""
+"%s غير قابل للقراءة من قبل المستخدم. شغل البرنامج كالمستخدم الجذري أو اطلب "
+"مدير النظام أن يغير تصاريح الملف."
+
+#: logview/logrtns.c:281
+#, c-format
+msgid "%s is too big."
+msgstr ""
+
+#: logview/logrtns.c:285
+#, c-format
+msgid "%s could not be opened."
+msgstr "لايمكن فتح %s."
+
+#: logview/logrtns.c:326 logview/logrtns.c:337
+#, c-format
+msgid "%s not a log file."
+msgstr "%s ليس ملف سجل."
+
+#: logview/logrtns.c:588 logview/logrtns.c:612
+msgid "ReadLogStats: out of memory"
+msgstr "ReadLogStats: لامجال في الذاكرة"
+
+#: logview/logview-findbar.c:265
+#, fuzzy
+msgid "Fin_d:"
+msgstr "ابحث"
+
+#: logview/logview-findbar.c:283
+#, fuzzy
+msgid "Find Next"
+msgstr "ابحث"
+
+#: logview/logview-findbar.c:293
+msgid "Find Previous"
+msgstr ""
+
+#: logview/logview.c:85
+msgid "_Log"
+msgstr ""
+
+#: logview/logview.c:87
+msgid "_View"
+msgstr ""
+
+#: logview/logview.c:90
+#, fuzzy
+msgid "_Open..."
+msgstr "_فتح"
+
+#: logview/logview.c:90
+#, fuzzy
+msgid "Open a log from file"
+msgstr "افتح ملف سجل جديد"
+
+#: logview/logview.c:92
+msgid "_Properties"
+msgstr "خصائص"
+
+#: logview/logview.c:92
+msgid "Show Log Properties"
+msgstr "أظهر خصائص السجل"
+
+#: logview/logview.c:94
+#, fuzzy
+msgid "Close"
+msgstr "_غلق الكل"
+
+#: logview/logview.c:94
+msgid "Close this log"
+msgstr ""
+
+#: logview/logview.c:96
+#, fuzzy
+msgid "_Quit"
+msgstr "_تحرير"
+
+#: logview/logview.c:96
+#, fuzzy
+msgid "Quit the log viewer"
+msgstr "معاين سجلات النظام"
+
+#: logview/logview.c:99
+msgid "Copy"
+msgstr ""
+
+#: logview/logview.c:101
+msgid "Select All"
+msgstr ""
+
+#: logview/logview.c:101
+msgid "Select the entire log"
+msgstr ""
+
+#: logview/logview.c:103
+msgid "Find pattern in logs"
+msgstr ""
+
+#: logview/logview.c:106
+#, fuzzy
+msgid "Collapse _All"
+msgstr "إ_نهيار الكل"
+
+#: logview/logview.c:106
+msgid "Collapse all the rows"
+msgstr "إنهيار كل الأعمدة"
+
+#: logview/logview.c:109
+msgid "Open the help contents for the log viewer"
+msgstr ""
+
+#: logview/logview.c:111
+msgid "Show the about dialog for the log viewer"
+msgstr ""
+
+#: logview/logview.c:117
+#, fuzzy
+msgid "_Monitor"
+msgstr "مراقبة..."
+
+#: logview/logview.c:117
+#, fuzzy
+msgid "Monitor Current Log"
+msgstr "مراقبة السجلات"
+
+#: logview/logview.c:119
+#, fuzzy
+msgid "Ca_lendar"
+msgstr "التقويم"
+
+#: logview/logview.c:119
+msgid "Show Calendar Log"
+msgstr "أظهر سجل تقويم"
+
+#: logview/logview.c:121
+msgid "_Entry Detail"
+msgstr "تفاصيل الخانة"
+
+#: logview/logview.c:121
+msgid "Show Entry Detail"
+msgstr "أظهر تفاصيل الخانة"
+
+#: logview/logview.c:386
+msgid "Date"
+msgstr "التاريخ"
+
+#: logview/logview.c:386
+msgid "Host Name"
+msgstr "إسم المضيف"
+
+#: logview/logview.c:387
+msgid "Process"
+msgstr "العملية"
+
+#: logview/logview.c:387
+msgid "Message"
+msgstr "الرسالة"
+
+#: logview/logview.c:580
+msgid "Open new logfile"
+msgstr "افتح ملف سجل جديد"
+
+#: logview/logview.c:876
+#, fuzzy
+msgid "There was an error displaying help."
+msgstr ""
+"حذث خطأ في عرض المساعدة:  \n"
+"%s"
+
+#. For translators : this is the window title that shows the log and
+#. app names : "logname (monitored) - APP_NAME"
+#: logview/logview.c:896
+#, c-format
+msgid "%s (monitored) - %s"
+msgstr ""
+
+#: logview/logview.schemas.in.h:1
+msgid "Log file to open up on startup"
+msgstr "ملف التسجيل الذي سيفتح عند بدأ التشغيل"
+
+#: logview/logview.schemas.in.h:2
+msgid ""
+"Specifies the log file to open up at startup. The default is either /var/adm/"
+"messages or /var/log/messages, depending on your operating system."
+msgstr ""
+"يحدّد ملف التسجيل الذي سيفتح عند بدإ التشغيل. الإفتراض هو /var/adm/messages "
+"أو /var/log/messages، بحسب نظام تشغيلك."
+
+#: logview/zoom.c:71
+msgid "Entry Detail"
+msgstr "تفاصيل الخانة"
+
+#. Translators: do not include year, it would be bogus
+#: logview/zoom.c:135
+msgid "%B %e %X"
+msgstr "%B %e %X"
+
+#~ msgid "'%s' entry"
+#~ msgstr "إدخال '%s'"
+
+#~ msgid "Enter a value for search rule"
+#~ msgstr "أدخل قيمة لقاعدة البحث"
+
+#~ msgid "Click to Remove the '%s' Rule"
+#~ msgstr "نقر لحذف القاعدة '%s'"
+
+#~ msgid "Search Rules Menu"
+#~ msgstr "قائمة قواعد البحث"
+
+#, fuzzy
+#~ msgid "Enter the file name you want to search."
+#~ msgstr "أدخل اسم الملف الذي تريد العثور عليه"
+
+#~ msgid "Name Contains Entry"
+#~ msgstr "يحوي الإسم الخانة"
+
+#~ msgid "Click to Start the search"
+#~ msgstr "انقر لتبدأ البحث"
+
+#~ msgid "<span weight=\"bold\">Filesystem Settings</span>"
+#~ msgstr "<span weight=\"bold\">تعيينات نظام الملفّات</span>"
+
+#~ msgid "<span weight=\"bold\">Formatting Mode</span>"
+#~ msgstr "<span weight=\"bold\">نسق التهيئة</span>"
+
+#~ msgid "<span weight=\"bold\">Physical Settings</span>"
+#~ msgstr "<span weight=\"bold\">التعيينات المادّية</span>"
+
+#~ msgid "_Show Dictionary"
+#~ msgstr "_عرض المعجم"
+
+#~ msgid "Check word spelling"
+#~ msgstr "افحص إملاء كلمة"
+
+#, fuzzy
+#~ msgid "Quit the application"
+#~ msgstr "إ_خفاء تطبيق"
+
+#~ msgid "Smart _lookup"
+#~ msgstr "بحث حاذق"
+
+#~ msgid "D_efault strategy:"
+#~ msgstr "الاستراتيجية الافتراضية:"
+
+#~ msgid "Enter a word to know the spelling"
+#~ msgstr "أدخل كلمة لمعرفة الإملاء"
+
+#~ msgid "Click to do the spell check"
+#~ msgstr "انقر لتنفيذ التدقيق الإملائي"
+
+#~ msgid "Check Spelling"
+#~ msgstr "تدقيق إملائي"
+
+#~ msgid "Search Strategy"
+#~ msgstr "استراتيجية البحث"
+
+#, fuzzy
+#~ msgid "Select Size At Most"
+#~ msgstr "الح_جم على الأكثر"
+
+#~ msgid "Image/label border"
+#~ msgstr "حدّ الصورة/العلامة"
+
+#~ msgid "Width of border around the label and image in the alert dialog"
+#~ msgstr "رض الحدّ حول العلامة و الصورة في حوار التنبيه"
+
+#~ msgid "Alert Type"
+#~ msgstr "نوع التنبيه"
+
+#~ msgid "The type of alert"
+#~ msgstr "نوع التنبيه"
+
+#~ msgid "Alert Buttons"
+#~ msgstr "أزرار التنبيه"
+
+#~ msgid "The buttons shown in the alert dialog"
+#~ msgstr "الأزرار المعروضة في حوار التنبيه"
+
+#~ msgid "Could not move \"%s\" to the trash."
+#~ msgstr "لم يمكن نقل \"%s\" إلى سلة المهملات."
+
+#~ msgid "_Lookup"
+#~ msgstr "ابحث في المعجم"
+
+#~ msgid ""
+#~ "There was an error displaying help: \n"
+#~ "%s"
+#~ msgstr ""
+#~ "حذث خطأ في عرض المساعدة:  \n"
+#~ "%s"
+
+#~ msgid "Size:"
+#~ msgstr "الحجم:"
+
+#~ msgid "Log Information"
+#~ msgstr "معلومات التسجيل"
+
+#~ msgid "<No log loaded>"
+#~ msgstr "<لا سجلّ محمّل>"
+
+#~ msgid "%s is not a regular file."
+#~ msgstr "%s ليس ملفا اعتيادي."
+
+#~ msgid "_Calendar"
+#~ msgstr "التقويم"
+
+#~ msgid "No log files to open"
+#~ msgstr "لا توجد ملفات سجلات للفتح"
+
+#~ msgid "Date:"
+#~ msgstr "التاريخ:"
+
+#~ msgid "Process:"
+#~ msgstr "العملية:"
+
+#~ msgid "Message:"
+#~ msgstr "الرسالة:"
+
+#~ msgid "Description:"
+#~ msgstr "الوصف:"
+
+#~ msgid "Log Line Details"
+#~ msgstr "تفاصيل سطر السجل"
+
+#~ msgid "Accessories"
+#~ msgstr "إكسسوارات"
+
+#~ msgid "Look in Folder Entry"
+#~ msgstr "مراجعة خانة المجلد"
+
+#~ msgid "Cesar Miquel (miquel@df.uba.ar)"
+#~ msgstr "Cesar Miquel (miquel@df.uba.ar)"
+
+#~ msgid "S_witch Log"
+#~ msgstr "تغيير السجل"
+
+#~ msgid "Switch between already opened logs"
+#~ msgstr "التحوّل بين سجلّات مفتوحة مسبقا"
+
+#~ msgid "Close all Log files"
+#~ msgstr "غلق كل ملفات التسجيل"
+
+#~ msgid "Too many open logs. Close one and try again"
+#~ msgstr "سجلات مفتوحة كثيرة. أغلق واحدا منها وعاود المحاولة"
+
+#~ msgid "Error: [%s]\n"
+#~ msgstr "الخطأ: [%s]\n"
+
+#~ msgid "Monitor Options"
+#~ msgstr "خيارات المراقبة"
+
+#~ msgid "Ac_tions..."
+#~ msgstr "أ_حداث..."
+
+#~ msgid "_Select logs to monitor:"
+#~ msgstr "ا_ختيار سجلات لمراقبتها:"
+
+#~ msgid "Currently _monitored logs:"
+#~ msgstr "التسجيلات ال_مراقبة حاليّا:"
+
+#~ msgid "Add logs to monitor"
+#~ msgstr "إضافة سجلّات لمراقبتها"
+
+#~ msgid "Remove logs from monitor"
+#~ msgstr "حذف سجلّات من المراقبة"
+
+#~ msgid "_Execute actions"
+#~ msgstr "_تنفيذ الأحداث"
+
+#~ msgid "Too many logs to monitor. Remove one and try again"
+#~ msgstr "سجلات كثير لمراقبتها. احذف واحدا منها وعاود المحاولة"
+
+#~ msgid "tmp_list is NULL\n"
+#~ msgstr "tmp_list هو NULL\n"
+
+#~ msgid "Monitoring Logs..."
+#~ msgstr "جاري مراقبة السجلّات..."
+
+#~ msgid "TOUCHED!!\n"
+#~ msgstr "ملموس!!\n"

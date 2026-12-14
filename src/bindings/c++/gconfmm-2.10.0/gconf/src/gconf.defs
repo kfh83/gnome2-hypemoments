@@ -1,0 +1,3 @@
+(include gconf_methods.defs)
+(include gconf_signals.defs)
+(include gconf_enums.defs)

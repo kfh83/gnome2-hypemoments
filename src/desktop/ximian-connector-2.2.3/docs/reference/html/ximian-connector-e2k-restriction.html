@@ -1,0 +1,1098 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>E2kRestriction</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual">
+<link rel="up" href="ch03.html" title="libexchange public API reference">
+<link rel="prev" href="ximian-connector-E2kProperties.html" title="E2kProperties">
+<link rel="next" href="ximian-connector-e2k-result.html" title="E2kResult">
+<meta name="generator" content="GTK-Doc V1.3 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="chapter" href="ch02.html" title="Implementation of Connector Features">
+<link rel="chapter" href="ch03.html" title="libexchange public API reference">
+<link rel="chapter" href="ch04.html" title="libexchange private API reference">
+<link rel="chapter" href="ch05.html" title="libxntlm API reference">
+<link rel="chapter" href="ch06.html" title="libexchange vaporware API reference">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="ximian-connector-E2kProperties.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch03.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual</th>
+<td><a accesskey="n" href="ximian-connector-e2k-result.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="ximian-connector-e2k-restriction"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">E2kRestriction</span></h2>
+<p>E2kRestriction &#8212; Search criteria</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+struct      <a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>;
+
+<a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* <a href="ximian-connector-e2k-restriction.html#e2k-restriction-and">e2k_restriction_and</a>         (int nrns,
+                                             <a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a> **rns,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> unref);
+<a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* <a href="ximian-connector-e2k-restriction.html#e2k-restriction-andv">e2k_restriction_andv</a>        (<a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a> *rn,
+                                             ...);
+<a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* <a href="ximian-connector-e2k-restriction.html#e2k-restriction-or">e2k_restriction_or</a>          (int nrns,
+                                             <a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a> **rns,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> unref);
+<a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* <a href="ximian-connector-e2k-restriction.html#e2k-restriction-orv">e2k_restriction_orv</a>         (<a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a> *rn,
+                                             ...);
+<a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* <a href="ximian-connector-e2k-restriction.html#e2k-restriction-not">e2k_restriction_not</a>         (<a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a> *rn,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> unref);
+enum        <a href="ximian-connector-e2k-restriction.html#E2kRestrictionFuzzyLevel">E2kRestrictionFuzzyLevel</a>;
+#define     <a href="ximian-connector-e2k-restriction.html#E2K-FL-MATCH-TYPE:CAPS">E2K_FL_MATCH_TYPE</a>               (fl)
+<a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* <a href="ximian-connector-e2k-restriction.html#e2k-restriction-content">e2k_restriction_content</a>     (const char *propname,
+                                             <a href="ximian-connector-e2k-restriction.html#E2kRestrictionFuzzyLevel">E2kRestrictionFuzzyLevel</a> fuzzy_level,
+                                             const char *value);
+enum        <a href="ximian-connector-e2k-restriction.html#E2kRestrictionRelop">E2kRestrictionRelop</a>;
+<a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* <a href="ximian-connector-e2k-restriction.html#e2k-restriction-prop-bool">e2k_restriction_prop_bool</a>   (const char *propname,
+                                             <a href="ximian-connector-e2k-restriction.html#E2kRestrictionRelop">E2kRestrictionRelop</a> relop,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> value);
+<a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* <a href="ximian-connector-e2k-restriction.html#e2k-restriction-prop-int">e2k_restriction_prop_int</a>    (const char *propname,
+                                             <a href="ximian-connector-e2k-restriction.html#E2kRestrictionRelop">E2kRestrictionRelop</a> relop,
+                                             int value);
+<a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* <a href="ximian-connector-e2k-restriction.html#e2k-restriction-prop-date">e2k_restriction_prop_date</a>   (const char *propname,
+                                             <a href="ximian-connector-e2k-restriction.html#E2kRestrictionRelop">E2kRestrictionRelop</a> relop,
+                                             const char *value);
+<a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* <a href="ximian-connector-e2k-restriction.html#e2k-restriction-prop-string">e2k_restriction_prop_string</a> (const char *propname,
+                                             <a href="ximian-connector-e2k-restriction.html#E2kRestrictionRelop">E2kRestrictionRelop</a> relop,
+                                             const char *value);
+<a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* <a href="ximian-connector-e2k-restriction.html#e2k-restriction-prop-binary">e2k_restriction_prop_binary</a> (const char *propname,
+                                             <a href="ximian-connector-e2k-restriction.html#E2kRestrictionRelop">E2kRestrictionRelop</a> relop,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gconstpointer"
+>gconstpointer</a> data,
+                                             int len);
+<a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* <a href="ximian-connector-e2k-restriction.html#e2k-restriction-compare">e2k_restriction_compare</a>     (const char *propname1,
+                                             <a href="ximian-connector-e2k-restriction.html#E2kRestrictionRelop">E2kRestrictionRelop</a> relop,
+                                             const char *propname2);
+enum        <a href="ximian-connector-e2k-restriction.html#E2kRestrictionBitop">E2kRestrictionBitop</a>;
+<a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* <a href="ximian-connector-e2k-restriction.html#e2k-restriction-bitmask">e2k_restriction_bitmask</a>     (const char *propname,
+                                             <a href="ximian-connector-e2k-restriction.html#E2kRestrictionBitop">E2kRestrictionBitop</a> bitop,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a> mask);
+<a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* <a href="ximian-connector-e2k-restriction.html#e2k-restriction-size">e2k_restriction_size</a>        (const char *propname,
+                                             <a href="ximian-connector-e2k-restriction.html#E2kRestrictionRelop">E2kRestrictionRelop</a> relop,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a> size);
+<a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* <a href="ximian-connector-e2k-restriction.html#e2k-restriction-exist">e2k_restriction_exist</a>       (const char *propname);
+<a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* <a href="ximian-connector-e2k-restriction.html#e2k-restriction-sub">e2k_restriction_sub</a>         (const char *subtable,
+                                             <a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a> *rn,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> unref);
+
+void        <a href="ximian-connector-e2k-restriction.html#e2k-restriction-ref">e2k_restriction_ref</a>             (<a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a> *rn);
+void        <a href="ximian-connector-e2k-restriction.html#e2k-restriction-unref">e2k_restriction_unref</a>           (<a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a> *rn);
+
+char*       <a href="ximian-connector-e2k-restriction.html#e2k-restriction-to-sql">e2k_restriction_to_sql</a>          (<a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a> *rn);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2562832"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2562843"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2562850"></a><h3>
+<a name="E2kRestriction"></a>struct E2kRestriction</h3>
+<a class="indexterm" name="id2562860"></a><pre class="programlisting">struct E2kRestriction {
+};
+</pre>
+<p>
+This represents a MAPI <span class="structname">SRestriction</span> structure.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2562878"></a><h3>
+<a name="e2k-restriction-and"></a>e2k_restriction_and ()</h3>
+<a class="indexterm" name="id2562889"></a><pre class="programlisting"><a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* e2k_restriction_and         (int nrns,
+                                             <a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a> **rns,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> unref);</pre>
+<p>
+Creates a new restriction which is true if all of the restrictions
+in <em class="parameter"><code>rns</code></em> are true.
+</p>
+<p>
+If <em class="parameter"><code>unref</code></em> is <code class="literal">TRUE</code>, then <a href="ximian-connector-e2k-restriction.html#e2k-restriction-and"><code class="function">e2k_restriction_and()</code></a> is essentially
+stealing the caller's references on the restrictions. If it is
+<code class="literal">FALSE</code>, then <a href="ximian-connector-e2k-restriction.html#e2k-restriction-and"><code class="function">e2k_restriction_and()</code></a> will acquire its own references
+to each of the restrictions.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>nrns</code></em>&#160;:</span></td>
+<td> length of <em class="parameter"><code>rns</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>rns</code></em>&#160;:</span></td>
+<td> an array of <a href="ximian-connector-e2k-restriction.html#E2kRestriction"><span class="type">E2kRestriction</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>unref</code></em>&#160;:</span></td>
+<td> whether or not to unref the restrictions when it is done
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new restriction
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2563054"></a><h3>
+<a name="e2k-restriction-andv"></a>e2k_restriction_andv ()</h3>
+<a class="indexterm" name="id2563063"></a><pre class="programlisting"><a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* e2k_restriction_andv        (<a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a> *rn,
+                                             ...);</pre>
+<p>
+Creates a new restriction which is true if all of the passed-in
+restrictions are true. <a href="ximian-connector-e2k-restriction.html#e2k-restriction-andv"><code class="function">e2k_restriction_andv()</code></a> steals the caller's
+reference on each of the passed-in restrictions.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>rn</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-e2k-restriction.html#E2kRestriction"><span class="type">E2kRestriction</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>...</code></em>&#160;:</span></td>
+<td> a <code class="literal">NULL</code>-terminated list of additional <span class="type">E2kRestrictions</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new restriction
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2582345"></a><h3>
+<a name="e2k-restriction-or"></a>e2k_restriction_or ()</h3>
+<a class="indexterm" name="id2582353"></a><pre class="programlisting"><a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* e2k_restriction_or          (int nrns,
+                                             <a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a> **rns,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> unref);</pre>
+<p>
+Creates a new restriction which is true if any of the restrictions
+in <em class="parameter"><code>rns</code></em> are true.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>nrns</code></em>&#160;:</span></td>
+<td> length of <em class="parameter"><code>rns</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>rns</code></em>&#160;:</span></td>
+<td> an array of <a href="ximian-connector-e2k-restriction.html#E2kRestriction"><span class="type">E2kRestriction</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>unref</code></em>&#160;:</span></td>
+<td> see <a href="ximian-connector-e2k-restriction.html#e2k-restriction-and"><code class="function">e2k_restriction_and()</code></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new restriction
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2582474"></a><h3>
+<a name="e2k-restriction-orv"></a>e2k_restriction_orv ()</h3>
+<a class="indexterm" name="id2582484"></a><pre class="programlisting"><a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* e2k_restriction_orv         (<a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a> *rn,
+                                             ...);</pre>
+<p>
+Creates a new restriction which is true if any of the passed-in
+restrictions are true. <a href="ximian-connector-e2k-restriction.html#e2k-restriction-orv"><code class="function">e2k_restriction_orv()</code></a> steals the caller's
+reference on each of the passed-in restrictions.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>rn</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-e2k-restriction.html#E2kRestriction"><span class="type">E2kRestriction</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>...</code></em>&#160;:</span></td>
+<td> a <code class="literal">NULL</code>-terminated list of additional <span class="type">E2kRestrictions</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new restriction
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2582591"></a><h3>
+<a name="e2k-restriction-not"></a>e2k_restriction_not ()</h3>
+<a class="indexterm" name="id2582601"></a><pre class="programlisting"><a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* e2k_restriction_not         (<a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a> *rn,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> unref);</pre>
+<p>
+Creates a new restriction which is true if <em class="parameter"><code>rn</code></em> is false.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>rn</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-e2k-restriction.html#E2kRestriction"><span class="type">E2kRestriction</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>unref</code></em>&#160;:</span></td>
+<td> see <a href="ximian-connector-e2k-restriction.html#e2k-restriction-and"><code class="function">e2k_restriction_and()</code></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new restriction
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2582704"></a><h3>
+<a name="E2kRestrictionFuzzyLevel"></a>enum E2kRestrictionFuzzyLevel</h3>
+<a class="indexterm" name="id2582713"></a><pre class="programlisting">typedef enum {
+	E2K_FL_FULLSTRING     = 0x00000,
+	E2K_FL_SUBSTRING      = 0x00001,
+	E2K_FL_PREFIX         = 0x00002,
+	E2K_FL_SUFFIX         = 0x00003, /* Not a MAPI constant */
+
+	E2K_FL_IGNORECASE     = 0x10000,
+	E2K_FL_IGNORENONSPACE = 0x20000,
+	E2K_FL_LOOSE          = 0x40000
+} E2kRestrictionFuzzyLevel;
+</pre>
+<p>
+This is used in content restrictions to determine how to compare the
+data. See <a href="ximian-connector-e2k-restriction.html#e2k-restriction-content"><code class="function">e2k_restriction_content()</code></a> for more information.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2582743"></a><h3>
+<a name="E2K-FL-MATCH-TYPE:CAPS"></a>E2K_FL_MATCH_TYPE()</h3>
+<a class="indexterm" name="id2582753"></a><pre class="programlisting">#define E2K_FL_MATCH_TYPE(fl) ((fl) &amp; 0x3)
+</pre>
+<p>
+This extracts just the &#8220;match type&#8221; part of the fuzzy
+level. (<code class="literal">E2K_FL_FULLSTRING</code>, <code class="literal">E2K_FL_SUBSTRING</code>, or <code class="literal">E2K_FL_PREFIX</code>)
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>fl</code></em>&#160;:</span></td>
+<td>an <a href="ximian-connector-e2k-restriction.html#E2kRestrictionFuzzyLevel"><span class="type">E2kRestrictionFuzzyLevel</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>the &#8220;match type&#8221; part of <em class="parameter"><code>fl</code></em>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2582829"></a><h3>
+<a name="e2k-restriction-content"></a>e2k_restriction_content ()</h3>
+<a class="indexterm" name="id2582838"></a><pre class="programlisting"><a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* e2k_restriction_content     (const char *propname,
+                                             <a href="ximian-connector-e2k-restriction.html#E2kRestrictionFuzzyLevel">E2kRestrictionFuzzyLevel</a> fuzzy_level,
+                                             const char *value);</pre>
+<p>
+Creates a new restriction that is true for objects where the
+indicated property's value matches <em class="parameter"><code>value</code></em> according to <em class="parameter"><code>fuzzy_level</code></em>.
+</p>
+<p>
+For a WebDAV SEARCH, <em class="parameter"><code>fuzzy_level</code></em> should be <code class="literal">E2K_FL_FULLSTRING</code>,
+<code class="literal">E2K_FL_SUBSTRING</code>, <code class="literal">E2K_FL_PREFIX</code>, or <code class="literal">E2K_FL_SUFFIX</code>.
+</p>
+<p>
+For a MAPI restriction, <em class="parameter"><code>fuzzy_level</code></em> may not be <code class="literal">E2K_FL_SUFFIX</code>, but
+may be ORed with any of the additional values <code class="literal">E2K_FL_IGNORECASE</code>,
+<code class="literal">E2K_FL_IGNORENONSPACE</code>, or <code class="literal">E2K_FL_LOOSE</code>.
+</p>
+<p>
+To compare a property's sort order to another string, use
+<a href="ximian-connector-e2k-restriction.html#e2k-restriction-prop-string"><code class="function">e2k_restriction_prop_string()</code></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>propname</code></em>&#160;:</span></td>
+<td> text property to compare against
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>fuzzy_level</code></em>&#160;:</span></td>
+<td> how to compare
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> value to compare against
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new restriction
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2583034"></a><h3>
+<a name="E2kRestrictionRelop"></a>enum E2kRestrictionRelop</h3>
+<a class="indexterm" name="id2583044"></a><pre class="programlisting">typedef enum {
+	E2K_RELOP_LT = 0,
+	E2K_RELOP_LE = 1,
+	E2K_RELOP_GT = 2,
+	E2K_RELOP_GE = 3,
+	E2K_RELOP_EQ = 4,
+	E2K_RELOP_NE = 5,
+	E2K_RELOP_RE = 6,
+
+	E2K_RELOP_DL_MEMBER = 100
+} E2kRestrictionRelop;
+</pre>
+<p>
+This is used in property restrictions to determine how to compare the
+data:
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_RELOP_LT</code></span></td>
+<td>property value is less than given value
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_RELOP_LE</code></span></td>
+<td>property value is less than or equal to given value
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_RELOP_GT</code></span></td>
+<td>property value is greater than given value
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_RELOP_GE</code></span></td>
+<td>property value is greater than or equal to given value
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_RELOP_EQ</code></span></td>
+<td>property value is equal to given value
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_RELOP_NE</code></span></td>
+<td>property value is not equal to given value
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_RELOP_RE</code></span></td>
+<td>property value matches the given regular expression
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_RELOP_DL_MEMBER</code></span></td>
+<td>property value names a member of the given
+distribution list
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2583198"></a><h3>
+<a name="e2k-restriction-prop-bool"></a>e2k_restriction_prop_bool ()</h3>
+<a class="indexterm" name="id2583207"></a><pre class="programlisting"><a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* e2k_restriction_prop_bool   (const char *propname,
+                                             <a href="ximian-connector-e2k-restriction.html#E2kRestrictionRelop">E2kRestrictionRelop</a> relop,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> value);</pre>
+<p>
+Creates a new restriction that is true for objects where the
+indicated property matches <em class="parameter"><code>relop</code></em> and <em class="parameter"><code>value</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>propname</code></em>&#160;:</span></td>
+<td> boolean property to compare against
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>relop</code></em>&#160;:</span></td>
+<td> <code class="literal">E2K_RELOP_EQ</code> or <code class="literal">E2K_RELOP_NE</code>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> <code class="literal">TRUE</code> or <code class="literal">FALSE</code>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new restriction
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2583348"></a><h3>
+<a name="e2k-restriction-prop-int"></a>e2k_restriction_prop_int ()</h3>
+<a class="indexterm" name="id2583357"></a><pre class="programlisting"><a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* e2k_restriction_prop_int    (const char *propname,
+                                             <a href="ximian-connector-e2k-restriction.html#E2kRestrictionRelop">E2kRestrictionRelop</a> relop,
+                                             int value);</pre>
+<p>
+Creates a new restriction that is true for objects where the
+indicated property matches <em class="parameter"><code>value</code></em> according to <em class="parameter"><code>relop</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>propname</code></em>&#160;:</span></td>
+<td> integer property to compare against
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>relop</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-e2k-restriction.html#E2kRestrictionRelop"><span class="type">E2kRestrictionRelop</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> number to compare against
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new restriction
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2583480"></a><h3>
+<a name="e2k-restriction-prop-date"></a>e2k_restriction_prop_date ()</h3>
+<a class="indexterm" name="id2583490"></a><pre class="programlisting"><a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* e2k_restriction_prop_date   (const char *propname,
+                                             <a href="ximian-connector-e2k-restriction.html#E2kRestrictionRelop">E2kRestrictionRelop</a> relop,
+                                             const char *value);</pre>
+<p>
+Creates a new restriction that is true for objects where the
+indicated property matches <em class="parameter"><code>value</code></em> according to <em class="parameter"><code>relop</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>propname</code></em>&#160;:</span></td>
+<td> date/time property to compare against
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>relop</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-e2k-restriction.html#E2kRestrictionRelop"><span class="type">E2kRestrictionRelop</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> date/time to compare against (as returned by <a href="ximian-connector-e2k-utils.html#e2k-make-timestamp"><code class="function">e2k_make_timestamp()</code></a>)
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new restriction
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2583623"></a><h3>
+<a name="e2k-restriction-prop-string"></a>e2k_restriction_prop_string ()</h3>
+<a class="indexterm" name="id2583633"></a><pre class="programlisting"><a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* e2k_restriction_prop_string (const char *propname,
+                                             <a href="ximian-connector-e2k-restriction.html#E2kRestrictionRelop">E2kRestrictionRelop</a> relop,
+                                             const char *value);</pre>
+<p>
+Creates a new restriction that is true for objects where the
+indicated property matches <em class="parameter"><code>value</code></em> according to <em class="parameter"><code>relop</code></em>.
+</p>
+<p>
+To do a substring match, use <a href="ximian-connector-e2k-restriction.html#e2k-restriction-content"><code class="function">e2k_restriction_content()</code></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>propname</code></em>&#160;:</span></td>
+<td> text property to compare against
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>relop</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-e2k-restriction.html#E2kRestrictionRelop"><span class="type">E2kRestrictionRelop</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> text to compare against
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new restriction
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2583769"></a><h3>
+<a name="e2k-restriction-prop-binary"></a>e2k_restriction_prop_binary ()</h3>
+<a class="indexterm" name="id2583778"></a><pre class="programlisting"><a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* e2k_restriction_prop_binary (const char *propname,
+                                             <a href="ximian-connector-e2k-restriction.html#E2kRestrictionRelop">E2kRestrictionRelop</a> relop,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gconstpointer"
+>gconstpointer</a> data,
+                                             int len);</pre>
+<p>
+Creates a new restriction that is true for objects where the
+indicated property matches <em class="parameter"><code>value</code></em> according to <em class="parameter"><code>relop</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>propname</code></em>&#160;:</span></td>
+<td> binary property to compare against
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>relop</code></em>&#160;:</span></td>
+<td> <code class="literal">E2K_RELOP_EQ</code> or <code class="literal">E2K_RELOP_NE</code>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>data</code></em>&#160;:</span></td>
+<td> data to compare against
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>len</code></em>&#160;:</span></td>
+<td> length of <em class="parameter"><code>data</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new restriction
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2583906"></a><h3>
+<a name="e2k-restriction-compare"></a>e2k_restriction_compare ()</h3>
+<a class="indexterm" name="id2583914"></a><pre class="programlisting"><a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* e2k_restriction_compare     (const char *propname1,
+                                             <a href="ximian-connector-e2k-restriction.html#E2kRestrictionRelop">E2kRestrictionRelop</a> relop,
+                                             const char *propname2);</pre>
+<p>
+Creates a new restriction which is true for objects where
+<em class="parameter"><code>propname1</code></em> and <em class="parameter"><code>propname2</code></em> have the relationship described by
+<em class="parameter"><code>relop</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>propname1</code></em>&#160;:</span></td>
+<td> first property
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>relop</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-e2k-restriction.html#E2kRestrictionRelop"><span class="type">E2kRestrictionRelop</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>propname2</code></em>&#160;:</span></td>
+<td> second property
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new restriction
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2584029"></a><h3>
+<a name="E2kRestrictionBitop"></a>enum E2kRestrictionBitop</h3>
+<a class="indexterm" name="id2584038"></a><pre class="programlisting">typedef enum {
+	E2K_BMR_EQZ = 0,
+	E2K_BMR_NEZ = 1
+} E2kRestrictionBitop;
+</pre>
+<p>
+This is used in bitmask restrictions to determine how to compare the
+data to the mask:
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_BMR_EQZ</code></span></td>
+<td>property value logically ANDed with mask equals 0
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_BMR_NEZ</code></span></td>
+<td>property value logically ANDed with mask does not equal 0
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2584088"></a><h3>
+<a name="e2k-restriction-bitmask"></a>e2k_restriction_bitmask ()</h3>
+<a class="indexterm" name="id2584096"></a><pre class="programlisting"><a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* e2k_restriction_bitmask     (const char *propname,
+                                             <a href="ximian-connector-e2k-restriction.html#E2kRestrictionBitop">E2kRestrictionBitop</a> bitop,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a> mask);</pre>
+<p>
+Creates a new restriction that is true for objects where the
+indicated bits of the value of <em class="parameter"><code>propname</code></em> either are or aren't zero,
+as indicated by <em class="parameter"><code>bitop</code></em>.
+</p>
+<p>
+This cannot be used for WebDAV SEARCH restrictions.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>propname</code></em>&#160;:</span></td>
+<td> integer property to compare
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>bitop</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-e2k-restriction.html#E2kRestrictionBitop"><span class="type">E2kRestrictionBitop</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>mask</code></em>&#160;:</span></td>
+<td> mask of bits to compare against
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new restriction
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2584212"></a><h3>
+<a name="e2k-restriction-size"></a>e2k_restriction_size ()</h3>
+<a class="indexterm" name="id2584221"></a><pre class="programlisting"><a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* e2k_restriction_size        (const char *propname,
+                                             <a href="ximian-connector-e2k-restriction.html#E2kRestrictionRelop">E2kRestrictionRelop</a> relop,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a> size);</pre>
+<p>
+Creates a new restriction which is true for objects where the size
+of the value of <em class="parameter"><code>propname</code></em> matches <em class="parameter"><code>size</code></em> according to <em class="parameter"><code>relop</code></em>.
+</p>
+<p>
+This cannot be used for WebDAV SEARCH restrictions.
+</p>
+<p>
+You probably do not want to use this. The standard idiom for
+checking the size of a message is to use <a href="ximian-connector-e2k-restriction.html#e2k-restriction-prop-int"><code class="function">e2k_restriction_prop_int()</code></a>
+on its <code class="literal">PR_MESSAGE_SIZE</code> property, not to use <a href="ximian-connector-e2k-restriction.html#e2k-restriction-size"><code class="function">e2k_restriction_size()</code></a>
+on its <code class="literal">PR_BODY</code>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>propname</code></em>&#160;:</span></td>
+<td> property to compare
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>relop</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-e2k-restriction.html#E2kRestrictionRelop"><span class="type">E2kRestrictionRelop</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>size</code></em>&#160;:</span></td>
+<td> the size to compare <em class="parameter"><code>propname</code></em> to
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new restriction
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2584377"></a><h3>
+<a name="e2k-restriction-exist"></a>e2k_restriction_exist ()</h3>
+<a class="indexterm" name="id2584385"></a><pre class="programlisting"><a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* e2k_restriction_exist       (const char *propname);</pre>
+<p>
+Creates a new restriction which is true for objects that have
+a <em class="parameter"><code>propname</code></em> property.
+</p>
+<p>
+This cannot be used for WebDAV SEARCH restrictions.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>propname</code></em>&#160;:</span></td>
+<td> property to check
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new restriction
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2584449"></a><h3>
+<a name="e2k-restriction-sub"></a>e2k_restriction_sub ()</h3>
+<a class="indexterm" name="id2584458"></a><pre class="programlisting"><a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>* e2k_restriction_sub         (const char *subtable,
+                                             <a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a> *rn,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> unref);</pre>
+<p>
+Creates a new restriction that is true for objects where <em class="parameter"><code>rn</code></em> is
+true when applied to the value of <em class="parameter"><code>subtable</code></em> on that object.
+</p>
+<p>
+<em class="parameter"><code>subtable</code></em> is generally <code class="literal">PR_MESSAGE_RECIPIENTS</code> (for finding messages
+whose recipients match a given restriction) or
+<code class="literal">PR_MESSAGE_ATTACHMENTS</code> (for finding messages whose attachments
+match a given restriction).
+</p>
+<p>
+This cannot be used for WebDAV SEARCH restrictions.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>subtable</code></em>&#160;:</span></td>
+<td> the WebDAV name of a MAPI property of type PT_OBJECT
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>rn</code></em>&#160;:</span></td>
+<td> the restriction to apply against the values of <em class="parameter"><code>subtable</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>unref</code></em>&#160;:</span></td>
+<td> see <a href="ximian-connector-e2k-restriction.html#e2k-restriction-and"><code class="function">e2k_restriction_and()</code></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new restriction
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2584602"></a><h3>
+<a name="e2k-restriction-ref"></a>e2k_restriction_ref ()</h3>
+<a class="indexterm" name="id2584611"></a><pre class="programlisting">void        e2k_restriction_ref             (<a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a> *rn);</pre>
+<p>
+Refs <em class="parameter"><code>rn</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>rn</code></em>&#160;:</span></td>
+<td> a restriction
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2584660"></a><h3>
+<a name="e2k-restriction-unref"></a>e2k_restriction_unref ()</h3>
+<a class="indexterm" name="id2584668"></a><pre class="programlisting">void        e2k_restriction_unref           (<a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a> *rn);</pre>
+<p>
+Unrefs <em class="parameter"><code>rn</code></em>. If there are no more references to <em class="parameter"><code>rn</code></em>, it is freed.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>rn</code></em>&#160;:</span></td>
+<td> a restriction
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2584723"></a><h3>
+<a name="e2k-restriction-to-sql"></a>e2k_restriction_to_sql ()</h3>
+<a class="indexterm" name="id2584731"></a><pre class="programlisting">char*       e2k_restriction_to_sql          (<a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a> *rn);</pre>
+<p>
+Converts <em class="parameter"><code>rn</code></em> to an SQL WHERE clause to be used with the WebDAV
+SEARCH method. Note that certain restriction types cannot be used
+in SQL, as mentioned in their descriptions above.
+</p>
+<p>
+If the restriction matches all objects, the return value will
+be the empty string. Otherwise it will start with "WHERE ".</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>rn</code></em>&#160;:</span></td>
+<td> a restriction
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the SQL WHERE clause, which the caller must free,
+or <code class="literal">NULL</code> if <em class="parameter"><code>rn</code></em> could not be converted to SQL.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="ximian-connector-E2kProperties.html"><b>&lt;&lt;&#160;E2kProperties</b></a></td>
+<td align="right"><a accesskey="n" href="ximian-connector-e2k-result.html"><b>E2kResult&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

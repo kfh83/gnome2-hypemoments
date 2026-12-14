@@ -1,0 +1,459 @@
+# Swedish messages for gnome-volume-manager.
+# Copyright (C) 2004, 2005 Free Software Foundation, Inc.
+# Christian Rose <menthos@menthos.com>, 2004, 2005.
+#
+# $Id: sv.po,v 1.6.2.1 2005/04/02 13:39:37 menthos Exp $
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-volume-manager\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-04-02 15:38+0200\n"
+"PO-Revision-Date: 2005-04-02 15:38+0200\n"
+"Last-Translator: Christian Rose <menthos@menthos.com>\n"
+"Language-Team: Swedish <sv@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: gnome-volume-manager.schemas.in.h:1
+msgid "':' delimited list of paths to check for autorun binaries and scripts."
+msgstr ""
+"\":\"-separerad lista med sökvägar att söka i efter binärfiler och skript "
+"för automatisk körning."
+
+#: gnome-volume-manager.schemas.in.h:2
+msgid "Automount removable drives"
+msgstr "Montera automatiskt löstagbara enheter"
+
+#: gnome-volume-manager.schemas.in.h:3
+msgid "Automount removable media"
+msgstr "Montera automatiskt löstagbar media"
+
+#: gnome-volume-manager.schemas.in.h:4
+msgid "Autorun nautilus"
+msgstr "Kör Nautilus automatiskt"
+
+#: gnome-volume-manager.schemas.in.h:5
+msgid "Autorun path"
+msgstr "Sökväg för automatisk körning"
+
+#: gnome-volume-manager.schemas.in.h:6
+msgid "CD burn command"
+msgstr "Kommando för cd-bränning"
+
+#: gnome-volume-manager.schemas.in.h:7
+msgid "CD play command"
+msgstr "Kommando för cd-spelning"
+
+#: gnome-volume-manager.schemas.in.h:8
+msgid ""
+"Command to run when a digital camera is connected or media from a digital "
+"camera is inserted."
+msgstr ""
+"Kommando att köra då en digitalkamera ansluts eller media från en "
+"digitalkamera matas in."
+
+#: gnome-volume-manager.schemas.in.h:9
+msgid "Command to run when a video DVD is inserted."
+msgstr "Kommando att köra då en video-dvd matas in."
+
+#: gnome-volume-manager.schemas.in.h:10
+msgid "Command to run when an audio CD is inserted."
+msgstr "Kommando att köra då en ljud-cd matas in."
+
+#: gnome-volume-manager.schemas.in.h:11
+msgid "Command to run when an empty CD is inserted."
+msgstr "Kommando att köra då en tom cd matas in."
+
+#: gnome-volume-manager.schemas.in.h:12
+msgid "Command to run when the eject button on a optical drive is pressed."
+msgstr "Kommando att köra då Eject-knappen på en optisk enhet trycks in."
+
+#: gnome-volume-manager.schemas.in.h:13
+msgid "DVD play command"
+msgstr "Kommando för dvd-spelning"
+
+#: gnome-volume-manager.schemas.in.h:14
+msgid "Eject command"
+msgstr "Utmatningskommando"
+
+#: gnome-volume-manager.schemas.in.h:15
+msgid "Open nautilus on removeable media insert."
+msgstr "Öppna nautilus då löstagbara media matas in."
+
+#: gnome-volume-manager.schemas.in.h:16
+msgid "Perform autorun"
+msgstr "Utför automatisk körning"
+
+#: gnome-volume-manager.schemas.in.h:17
+msgid "Photo management command"
+msgstr "Kommando för fotohantering"
+
+#: gnome-volume-manager.schemas.in.h:18
+msgid "Play inserted audio CD's"
+msgstr "Spela inmatade ljud-cd-skivor"
+
+#: gnome-volume-manager.schemas.in.h:19
+msgid "Play inserted video DVDs"
+msgstr "Spela inmatade video-dvd-skivor"
+
+#: gnome-volume-manager.schemas.in.h:20
+msgid "Run CD burn command"
+msgstr "Kör kommando för cd-bränning"
+
+#: gnome-volume-manager.schemas.in.h:21
+msgid "Run photo management command"
+msgstr "Kör kommando för fotohantering"
+
+#: gnome-volume-manager.schemas.in.h:22
+msgid ""
+"Whether autorun programs (binaries and scripts located in 'autorun_path') "
+"are run on newly mounted media."
+msgstr ""
+"Huruvida program för automatisk körning (binärfiler och skript i sökvägen "
+"\"autorun_path\") körs på nyligen monterade media."
+
+#: gnome-volume-manager.schemas.in.h:23
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"drives when they are inserted."
+msgstr ""
+"Huruvida gnome-volume-manager automatiskt ska montera löstagbara "
+"lagringsenheter när de ansluts."
+
+#: gnome-volume-manager.schemas.in.h:24
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"media when they are inserted."
+msgstr ""
+"Huruvida gnome-volume-manager automatiskt ska montera löstagbara media när "
+"de matas in."
+
+#: gnome-volume-manager.schemas.in.h:25
+msgid ""
+"Whether, when a blank CD is inserted, gnome-volume-manager should run "
+"'autoburn_cdr_command'."
+msgstr ""
+"Huruvida gnome-volume-manager ska köra kommandot \"autoburn_cdr_command\" då "
+"en tom cd-skiva matas in."
+
+#: gnome-volume-manager.schemas.in.h:26
+msgid ""
+"Whether, when a digital camera is connected or media from a digital camera "
+"is inserted, gnome-volume-manager should run 'autophoto_command'."
+msgstr ""
+"Huruvida gnome-volume-manager ska köra kommandot \"autophoto_command\" då en "
+"digitalkamera ansluts eller media från en digitalkamera matas in."
+
+#: gnome-volume-manager.schemas.in.h:27
+msgid ""
+"Whether, when a video DVD is inserted, gnome-volume-manager should run "
+"'autoplay_dvd_command'."
+msgstr ""
+"Huruvida gnome-volume-manager ska köra kommandot \"autoplay_dvd_command\" då "
+"en video-dvd matas in."
+
+#: gnome-volume-manager.schemas.in.h:28
+msgid ""
+"Whether, when an audio CD is inserted, gnome-volume-manager should run "
+"'autoplay_cda_command'."
+msgstr ""
+"Huruvida gnome-volume-manager ska köra kommandot \"autoplay_cda_command\" då "
+"en ljud-cd matas in."
+
+#: gnome-volume-properties.desktop.in.h:1
+msgid "Configure management of removable drives and media"
+msgstr "Konfigurera hantering av löstagbara enheter och media"
+
+#: gnome-volume-properties.desktop.in.h:2
+msgid "Removable Drives and Media"
+msgstr "Löstagbara enheter och media"
+
+#: gnome-volume-properties.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: gnome-volume-properties.glade.h:2
+msgid "*"
+msgstr "*"
+
+#: gnome-volume-properties.glade.h:3
+msgid "<b>Audio CD Discs</b>"
+msgstr "<b>Ljud-cd-skivor</b>"
+
+#: gnome-volume-properties.glade.h:4
+msgid "<b>Blank CD and DVD Discs</b>"
+msgstr "<b>Tomma cd- och dvd-skivor</b>"
+
+#: gnome-volume-properties.glade.h:5
+msgid "<b>Digital Camera</b>"
+msgstr "<b>Digitalkamera</b>"
+
+#: gnome-volume-properties.glade.h:6
+msgid "<b>Removable Storage</b>"
+msgstr "<b>Löstagbara lagringsenheter</b>"
+
+#: gnome-volume-properties.glade.h:7
+msgid "<b>Video DVD Discs</b>"
+msgstr "<b>Dvd-videofilmer</b>"
+
+#: gnome-volume-properties.glade.h:8
+msgid "Browse _removable media when inserted"
+msgstr "Bläddra i _löstagbara media då de matas in"
+
+#: gnome-volume-properties.glade.h:9
+msgid "C_ommand:"
+msgstr "K_ommando:"
+
+#: gnome-volume-properties.glade.h:10
+msgid "Co_mmand:"
+msgstr "Ko_mmando:"
+
+#: gnome-volume-properties.glade.h:11
+msgid "Comman_d:"
+msgstr "Komman_do:"
+
+#: gnome-volume-properties.glade.h:12
+msgid "Command:"
+msgstr "Kommando:"
+
+#: gnome-volume-properties.glade.h:13
+msgid "Drives and Media Preferences"
+msgstr "Inställningar för enheter och media"
+
+#: gnome-volume-properties.glade.h:14
+msgid "Import digital _photographs when connected"
+msgstr "Importera digitala _fotografier när ansluten"
+
+#: gnome-volume-properties.glade.h:15
+msgid "Mount removable media when _inserted"
+msgstr "Montera löstagbara media då de _matas in"
+
+#: gnome-volume-properties.glade.h:16
+msgid "Multimedia"
+msgstr "Multimedia"
+
+#: gnome-volume-properties.glade.h:17
+msgid "Perform action on _blank discs when inserted"
+msgstr "Utför åtgärd på _tomma skivor då de matas in"
+
+#: gnome-volume-properties.glade.h:18
+msgid "Play _audio CD discs when inserted"
+msgstr "Spela _ljud-cd-skivor då de matas in"
+
+#: gnome-volume-properties.glade.h:19
+msgid "Play _video DVD disks when inserted"
+msgstr "Spela _dvd-videofilmer då de matas in"
+
+#: gnome-volume-properties.glade.h:20
+msgid "Removable Drives and Media Preferences"
+msgstr "Inställningar för löstagbara enheter och media"
+
+#: gnome-volume-properties.glade.h:21
+msgid "Storage"
+msgstr "Lagring"
+
+#: gnome-volume-properties.glade.h:22
+msgid "_Auto-run programs on new drives and media"
+msgstr "Kör _automatiskt program på nya enheter och media"
+
+#: gnome-volume-properties.glade.h:23
+msgid "_Mount removable drives when hot-plugged"
+msgstr "_Montera löstagbara enheter då de ansluts under drift"
+
+#: src/manager.c:229
+msgid "Run command from inserted media?"
+msgstr "Köra kommando från media som matats in?"
+
+#: src/manager.c:231
+#, c-format
+msgid "The file \"%s\" on the inserted media is an auto-run file."
+msgstr "Filen \"%s\" på det inmatade mediumet är en fil som automatiskt körs."
+
+#: src/manager.c:236
+msgid "_Run Command"
+msgstr "_Kör kommando"
+
+#: src/manager.c:319
+msgid "Import photos from device?"
+msgstr "Importera foton från enhet?"
+
+#: src/manager.c:322
+msgid ""
+"There are photos on the inserted media. Would you like to import these "
+"photos into your photo album?"
+msgstr ""
+"Det finns foton på det medium som matats in. Vill du importera dessa foton "
+"till ditt fotoalbum?"
+
+#: src/manager.c:328 src/manager.c:375
+msgid "_Import Photos"
+msgstr "_Importera fotografier"
+
+#: src/manager.c:367
+msgid "Import photos from camera?"
+msgstr "Importera foton från kamera?"
+
+#: src/manager.c:370
+#, fuzzy
+msgid ""
+"There are photos on the plugged-in camera. Would you like to import these "
+"photos intointo your photo album?"
+msgstr ""
+"Det finns foton på den anslutna kameran. Vill du importera dessa foton till "
+"ditt fotoalbum?"
+
+#: src/manager.c:558
+msgid "Browse files or play tracks from disc?"
+msgstr "Bläddra bland filer eller spela spår från skivan?"
+
+#: src/manager.c:562
+msgid ""
+"There are both audio tracks and data files on the inserted disc. Choose if "
+"you want to play the audio tracks to listen to music or browse the files to "
+"manage the stored data."
+msgstr ""
+"Det finns både ljudspår och datafiler på den inmatade skivan. Välj om du "
+"vill spela ljudspåren för att lyssna på musik eller bläddra bland filerna "
+"för att hantera de data som lagrats."
+
+#: src/manager.c:568
+msgid "_Browse Files"
+msgstr "_Bläddra bland filer"
+
+#: src/manager.c:570
+msgid "_Play Tracks"
+msgstr "_Spela spår"
+
+#: src/properties.c:187
+#, c-format
+msgid ""
+"Error starting gnome-volume-manager daemon:\n"
+"%s"
+msgstr ""
+"Fel vid start av gnome-volume-manager-demonen:\n"
+"%s"
+
+#: src/properties.c:375
+msgid "Volume management not supported"
+msgstr "Volymhantering stöds inte"
+
+#: src/properties.c:377
+msgid ""
+"The \"hald\" service is required but not currently running. Enable the "
+"service and rerun this applet, or contact your system administrator."
+msgstr ""
+"Tjänsten \"hald\" krävs men körs för tillfället inte. Aktivera tjänsten och "
+"kör detta panelprogram igen, eller kontakta din systemadministratör."
+
+#: src/properties.c:400
+msgid "Could not load the main interface"
+msgstr "Kunde inte läsa in huvudanvändargränssnittet"
+
+#: src/properties.c:403
+msgid "Please make sure that the volume manager is properly installed"
+msgstr "Försäkra dig om att volymhanteraren är korrekt installerad"
+
+#~ msgid "The file \"%s\" on the inserted media is an auto-runfile."
+#~ msgstr ""
+#~ "Filen \"%s\" på det inmatade mediumet är en fil som automatiskt körs."
+
+#~ msgid ""
+#~ "There are photos on the plugged-in camera. Would you like to import these "
+#~ "photos into your photo album?"
+#~ msgstr ""
+#~ "Det finns foton på den anslutna kameran. Vill du importera dessa foton "
+#~ "till ditt fotoalbum?"
+
+#~ msgid "<b>Blank CD and DVD discs</b>"
+#~ msgstr "<b>Tomma cd- och dvd-skivor</b>"
+
+#~ msgid "Blank CD and DVD Discs"
+#~ msgstr "Tomma cd- och dvd-skivor"
+
+#~ msgid ""
+#~ "The file \"%s\" on inserted media is auto-run file. It will run some "
+#~ "command for you, usually open folders or start application."
+#~ msgstr ""
+#~ "Filen \"%s\" på det medium som matats in är en fil som automatiskt körs. "
+#~ "Den kommer att köra något kommando åt dig, vanligtvis öppna mappar eller "
+#~ "starta program."
+
+#~ msgid "Configure management of removable drives"
+#~ msgstr "Konfigurera hantering av löstagbara enheter"
+
+#~ msgid "Removable Drives"
+#~ msgstr "Löstagbara enheter"
+
+#~ msgid "Audio CD Discs"
+#~ msgstr "Ljud-cd-skivor"
+
+#~ msgid "Blank CD and DVD discs"
+#~ msgstr "Tomma cd- och dvd-skivor"
+
+#~ msgid "Video DVD Discs"
+#~ msgstr "Dvd-videofilmer"
+
+#~ msgid "Play audio CD discs when inserted"
+#~ msgstr "Spela ljud-cd-skivor då de matas in"
+
+#~ msgid ""
+#~ "The file \"%s\" on inserted media is auto-run file. It will run some "
+#~ "command for you, usually open folders or start an application."
+#~ msgstr ""
+#~ "Filen \"%s\" på det medium som matats in är en fil som automatiskt körs. "
+#~ "Den kommer att köra något kommando åt dig, vanligtvis öppna mappar eller "
+#~ "starta ett program."
+
+#~ msgid "Run Command"
+#~ msgstr "Kör kommando"
+
+#~ msgid "_Import"
+#~ msgstr "_Importera"
+
+#~ msgid "_Browse"
+#~ msgstr "_Bläddra"
+
+#~ msgid " Perform action on _blank CDs when inserted"
+#~ msgstr " Utför åtgärd på _tomma cd-skivor då de matas in"
+
+#~ msgid "Play DVD Videos when inserted"
+#~ msgstr "Spela dvd-videofilmer då de matas in"
+
+#~ msgid "Play a_udio CDs when inserted"
+#~ msgstr "Spela _ljud-cd-skivor då de matas in"
+
+#~ msgid "Do you want to run %s?"
+#~ msgstr "Vill du köra %s?"
+
+#~ msgid "_Play"
+#~ msgstr "_Spela"
+
+#~ msgid "Command"
+#~ msgstr "Kommando"
+
+#~ msgid ""
+#~ "Command to run when a digital camera or media from a a digital camera is "
+#~ "inserted."
+#~ msgstr ""
+#~ "Kommando att köra då en digitalkamera eller media från en digitalkamera "
+#~ "ansluts."
+
+#~ msgid "Auto-run programs on new drives and media"
+#~ msgstr "Kör automatiskt program på nya enheter och media"
+
+#~ msgid "Path"
+#~ msgstr "Sökväg"
+
+#~ msgid "Audio CDs"
+#~ msgstr "Ljud-cd-skivor"
+
+#~ msgid "Blank CDs"
+#~ msgstr "Tomma cd-skivor"
+
+#~ msgid "DVD Videos"
+#~ msgstr "Dvd-videofilmer"
+
+#~ msgid "Digital Camera"
+#~ msgstr "Digitalkamera"

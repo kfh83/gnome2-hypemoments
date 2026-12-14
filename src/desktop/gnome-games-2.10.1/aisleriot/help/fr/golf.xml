@@ -1,0 +1,97 @@
+<sect1 id="Golf">  <!--<sect1info>
+    <copyright>
+      <year>2001</year>
+      <holder>Rosanna Yuen</holder>
+    </copyright>
+    <author>
+      <firstname>Rosanna</firstname>
+      <surname>Yuen</surname>
+    </author>
+    <address>
+      <email>zana@webwynk.net</email>
+    </address>
+		<copyright>
+			<year>2004</year>
+			<holder>Damien Laniel</holder>
+		</copyright>
+		<author>
+			<firstname>Damien</firstname>
+			<surname>Laniel</surname>
+		</author>
+		<address><email>heretik@tuxfamily.org</email></address>
+  </sect1info>-->
+
+  <title>Golf</title>
+
+ 	<para>Ecrit par Rosanna Yuen</para>
+	<para>Traduit en français par Damien Laniel</para>
+
+	<sect2>Configuration</sect2>
+
+  <informaltable>
+    <tgroup cols="2">
+      <tbody>
+	<row>
+		<entry>Type de Paquet</entry>
+		<entry>Paquet Standard</entry>
+	</row>
+	<row>
+	  <entry>Pioche</entry>
+	  <entry>
+ 	  	Le reste du paquet est placé ici après la distribution.
+			Les cartes sont retournées une par une vers le rebut.
+			Il n'y a pas de redistribution.
+		</entry>
+	</row>
+	<row>
+	  <entry>Rebut</entry>
+	  <entry>
+	  	A prendre depuis la pioche.
+	  	La carte du dessus est disponible pour être jouée.
+	  </entry>
+	</row>
+	<row>
+	  <entry>Tableau</entry>
+	  <entry>
+	  	Sept piles. On distribue cinq cartes face visible sur chaque pile.
+	  </entry>
+	</row>
+      </tbody>
+    </tgroup>
+  </informaltable>
+
+  <sect2>Objectif</sect2>
+  <para>
+  	Déplacer toutes les cartes vers le rebut.
+  </para>
+
+  <sect2>Règles</sect2>
+  <para>
+  	Le rebut peut être construit en montant ou en descendant à partir des
+  	cartes du tableau.
+  	Seuls les Deux peuvent êtres placés sur les As et rien ne peut être
+  	placé sur un Roi.
+  </para>
+  <para>
+  	Les cartes sont distribuées une par une depuis la pioche vers le rebut.
+		Il n'y a pas de redistribution.
+  </para>
+
+  <sect2>Options</sect2>
+  <para>Aucune</para>
+
+  <sect2>Score</sect2>
+  <para>
+  	Chaque carte déplacée depuis le tableau vers le rebut compte un point.
+  </para>
+  <para>
+ 		Score maximum possible : 35
+  </para>
+
+  <sect2>Stratégie</sect2>
+  <para>
+		Souvenez vous que rien ne peut être joué sur un Roi.
+		Essayez de créer des séquences où beaucoup de cartes peuvent être jouées
+		sans nouvelle carte depuis la pioche.
+  </para>
+</sect1>

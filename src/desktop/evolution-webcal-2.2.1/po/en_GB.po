@@ -1,0 +1,155 @@
+# English (British) translation.
+# Copyright (C) 2004 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the evolution-webcal package.
+# Gareth Owen <gowen72@yahoo.com>, 2004.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: evolution-webcal\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-01-10 11:55-0500\n"
+"PO-Revision-Date: 2004-11-14 20:04+0100\n"
+"Last-Translator: David Lodge <dave@cirt.net>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: evolution-webcal.schemas.in.in.h:1
+msgid "How to handle webcal URLs"
+msgstr "How to handle webcal URLs"
+
+#: evolution-webcal.schemas.in.in.h:2
+msgid "Run program in terminal"
+msgstr "Run program in terminal"
+
+#: evolution-webcal.schemas.in.in.h:3
+msgid "Set to true to have a program specified in command handle webcal URLs"
+msgstr "Set to true to have a program specified in command handle webcal URLs"
+
+#: evolution-webcal.schemas.in.in.h:4
+msgid "True if the program to handle this URL should be run in a terminal"
+msgstr "True if the program to handle this URL should be run in a terminal"
+
+#: evolution-webcal.schemas.in.in.h:5
+msgid "URL handler for webcal uris"
+msgstr "URL handler for webcal uris"
+
+#: src/evolution-webcal-main.c:53
+#, c-format
+msgid ""
+"There was an error parsing the calendar, \"%s\". Please verify that it is a "
+"valid calendar, and try again."
+msgstr ""
+"There was an error parsing the calendar, \"%s\". Please verify that it is a "
+"valid calendar, and try again."
+
+#: src/evolution-webcal-main.c:58
+msgid "Error Parsing Calendar"
+msgstr "Error Parsing Calendar"
+
+#: src/evolution-webcal-main.c:124
+#, c-format
+msgid "Access to the calendar, \"%s\", is forbidden."
+msgstr "Access to the calendar, \"%s\", is forbidden."
+
+#: src/evolution-webcal-main.c:129
+#, c-format
+msgid "The calendar, \"%s\", was not found on the server."
+msgstr "The calendar, \"%s\", was not found on the server."
+
+#: src/evolution-webcal-main.c:134
+#, c-format
+msgid "There was an internal server error while trying to load \"%s\"."
+msgstr "There was an internal server error while trying to load \"%s\"."
+
+#: src/evolution-webcal-main.c:139
+#, c-format
+msgid "There was an error loading the calendar, \"%s\"."
+msgstr "There was an error loading the calendar, \"%s\"."
+
+#: src/evolution-webcal-main.c:144
+msgid "Error Loading Calendar"
+msgstr "Error Loading Calendar"
+
+#: src/evolution-webcal-main.c:173
+#, c-format
+msgid "The URI \"%s\" is invalid."
+msgstr "The URI \"%s\" is invalid."
+
+#: src/evolution-webcal-main.c:174
+msgid "Invalid URI Specified"
+msgstr "Invalid URI Specified"
+
+#: src/evolution-webcal-main.c:220
+msgid "No URI Specified"
+msgstr "No URI Specified"
+
+#: src/evolution-webcal-main.c:221
+msgid ""
+"No URI to load was specified. You need to pass the URI of the calendar to "
+"subscribe to, as an argument on the command line."
+msgstr ""
+"No URI to load was specified. You need to pass the URI of the calendar to "
+"subscribe to, as an argument on the command line."
+
+#: src/evolution-webcal-notify.c:270
+#, c-format
+msgid "No events or tasks were found in the calendar \"%s\"."
+msgstr "No events or tasks were found in the calendar \"%s\"."
+
+#: src/evolution-webcal-notify.c:273
+msgid "<b>No Tasks or Events Found</b>"
+msgstr "<b>No Tasks or Events Found</b>"
+
+#: src/evolution-webcal-notify.c:329
+#, c-format
+msgid ""
+"You are already subscribed to the calendar \"%s\". Please subscribe to "
+"another calendar."
+msgstr ""
+"You are already subscribed to the calendar \"%s\". Please subscribe to "
+"another calendar."
+
+#: src/evolution-webcal-notify.c:332
+msgid "<b>Already Subscribed</b>"
+msgstr "<b>Already Subscribed</b>"
+
+#: src/evolution-webcal-notify.c:357
+msgid "Subscribe to Calendar"
+msgstr "Subscribe to Calendar"
+
+#: src/evolution-webcal-notify.c:402
+msgid "_Subscribe"
+msgstr "_Subscribe"
+
+#. Description
+#: src/evolution-webcal-notify.c:441
+msgid "No Description"
+msgstr "No Description"
+
+#. Refresh entry label
+#: src/evolution-webcal-notify.c:459
+msgid "_Refresh Every:"
+msgstr "_Refresh Every:"
+
+#. Color picker label
+#: src/evolution-webcal-notify.c:465
+msgid "C_olor:"
+msgstr "C_olour:"
+
+#: src/evolution-webcal-notify.c:494
+msgid "Days"
+msgstr "Days"
+
+#: src/evolution-webcal-notify.c:498
+msgid "Hours"
+msgstr "Hours"
+
+#: src/evolution-webcal-notify.c:502
+msgid "Minutes"
+msgstr "Minutes"
+
+#: src/evolution-webcal-notify.c:506
+msgid "Weeks"
+msgstr "Weeks"

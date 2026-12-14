@@ -1,0 +1,785 @@
+# Persian translation of libgtop.
+# Copyright (C) 2003, 2005 Sharif FarsiWeb, Inc.
+# Roozbeh Pournader <roozbeh@farsiweb.info>, 2003.
+# Azin Azadi <aazadi@gmail.com>, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: libgtop HEAD\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-06-13 11:49+0200\n"
+"PO-Revision-Date: 2005-02-03 13:40+0330\n"
+"Last-Translator: Azin Azadi <aazadi@gmail.com>\n"
+"Language-Team: Persian <farsi@lists.sharif.edu>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: lib/read.c:65
+#, c-format
+msgid "read %d byte"
+msgid_plural "read %d bytes"
+msgstr[0] "خوانده شد %Id بایت"
+
+#: lib/read_data.c:53
+msgid "read data size"
+msgstr "‌اندازه‌ی داده‌های خوانده شده"
+
+#: lib/read_data.c:72
+#, fuzzy, c-format
+msgid "read %lu byte of data"
+msgid_plural "read %lu bytes of data"
+msgstr[0] "خوانده شد %Id بایت"
+
+#: lib/write.c:52
+#, fuzzy, c-format
+msgid "wrote %d byte"
+msgid_plural "wrote %d bytes"
+msgstr[0] "%Id بایت نوشته شد"
+
+#: src/daemon/gnuserv.c:460
+msgid "Enable debugging"
+msgstr "به کار انداختن اشکال‌زدایی"
+
+#: src/daemon/gnuserv.c:460
+msgid "DEBUG"
+msgstr "اشکال‌زدایی"
+
+#: src/daemon/gnuserv.c:462
+msgid "Enable verbose output"
+msgstr "به کار انداختن خروجی مفصل"
+
+#: src/daemon/gnuserv.c:462
+msgid "VERBOSE"
+msgstr "مفصل"
+
+#: src/daemon/gnuserv.c:464
+msgid "Don't fork into background"
+msgstr "عدم انشعاب در پس‌زمینه"
+
+#: src/daemon/gnuserv.c:464
+msgid "NO-DAEMON"
+msgstr "NO-DAEMON"
+
+#: src/daemon/gnuserv.c:466
+msgid "Invoked from inetd"
+msgstr "از inetd احضار شد"
+
+#: src/daemon/gnuserv.c:466
+msgid "INETD"
+msgstr "INETD"
+
+#: src/daemon/gnuserv.c:500
+#, c-format
+msgid ""
+"Error on option %s: %s.\n"
+"Run '%s --help' to see a full list of available command line options.\n"
+msgstr ""
+"خطا در گزینه‌ی ‎.\n"
+"%s: %sبرای دیدن فهرست کاملی از گزینه‌های موجود برای سطر فرمان، «%s --help» را "
+"اجرا کنید.\n"
+
+#: sysdeps/osf1/siglist.c:28 sysdeps/sun4/siglist.c:28
+msgid "Hangup"
+msgstr "معوق گذاشتن"
+
+#: sysdeps/osf1/siglist.c:29 sysdeps/sun4/siglist.c:29
+msgid "Interrupt"
+msgstr "وقفه"
+
+#: sysdeps/osf1/siglist.c:30 sysdeps/sun4/siglist.c:30
+msgid "Quit"
+msgstr "خروج"
+
+#: sysdeps/osf1/siglist.c:31 sysdeps/sun4/siglist.c:31
+msgid "Illegal instruction"
+msgstr "دستورالعمل غیرمجاز"
+
+#: sysdeps/osf1/siglist.c:32 sysdeps/sun4/siglist.c:32
+msgid "Trace trap"
+msgstr "ردگیری تله"
+
+#: sysdeps/osf1/siglist.c:33 sysdeps/sun4/siglist.c:33
+msgid "Abort"
+msgstr "قطع کردن"
+
+#: sysdeps/osf1/siglist.c:34 sysdeps/sun4/siglist.c:34
+msgid "EMT error"
+msgstr "خطای EMT"
+
+#: sysdeps/osf1/siglist.c:35 sysdeps/sun4/siglist.c:35
+msgid "Floating-point exception"
+msgstr "استثنای ممیز شناور"
+
+#: sysdeps/osf1/siglist.c:36 sysdeps/sun4/siglist.c:36
+msgid "Kill"
+msgstr "خاموش کردن"
+
+#: sysdeps/osf1/siglist.c:37 sysdeps/sun4/siglist.c:37
+msgid "Bus error"
+msgstr "خطای گذرگاه"
+
+#: sysdeps/osf1/siglist.c:38 sysdeps/sun4/siglist.c:38
+msgid "Segmentation violation"
+msgstr "تخلف قطعه قطعه کردن"
+
+#: sysdeps/osf1/siglist.c:39 sysdeps/sun4/siglist.c:39
+msgid "Bad argument to system call"
+msgstr "آرگومان بد به فراخوانی سیستم"
+
+#: sysdeps/osf1/siglist.c:40 sysdeps/sun4/siglist.c:40
+msgid "Broken pipe"
+msgstr "لوله‌ی شکسته"
+
+#: sysdeps/osf1/siglist.c:41 sysdeps/sun4/siglist.c:41
+msgid "Alarm clock"
+msgstr "ساعت زنگی"
+
+#: sysdeps/osf1/siglist.c:42 sysdeps/sun4/siglist.c:42
+msgid "Termination"
+msgstr "پایان دادن"
+
+#: sysdeps/osf1/siglist.c:43 sysdeps/sun4/siglist.c:43
+msgid "Urgent condition on socket"
+msgstr "وضعیت اورژانس برای سوکت"
+
+#: sysdeps/osf1/siglist.c:44 sysdeps/sun4/siglist.c:44
+msgid "Stop"
+msgstr "توقف"
+
+#: sysdeps/osf1/siglist.c:45 sysdeps/sun4/siglist.c:45
+msgid "Keyboard stop"
+msgstr "توقف صفحه‌کلید"
+
+#: sysdeps/osf1/siglist.c:46 sysdeps/sun4/siglist.c:46
+msgid "Continue"
+msgstr "ادامه"
+
+#: sysdeps/osf1/siglist.c:47 sysdeps/sun4/siglist.c:47
+msgid "Child status has changed"
+msgstr "وضعیت بچه عوض شد"
+
+#: sysdeps/osf1/siglist.c:48 sysdeps/sun4/siglist.c:48
+msgid "Background read from tty"
+msgstr "خواندن پس‌زمینه از tty"
+
+#: sysdeps/osf1/siglist.c:49 sysdeps/sun4/siglist.c:49
+msgid "Background write to tty"
+msgstr "نوشتن پس‌زمینه در tty"
+
+#: sysdeps/osf1/siglist.c:50 sysdeps/sun4/siglist.c:50
+msgid "I/O now possible"
+msgstr "ورودی/خروجی اکنون امکان دارد"
+
+#: sysdeps/osf1/siglist.c:51 sysdeps/sun4/siglist.c:51
+msgid "CPU limit exceeded"
+msgstr "بیشتر از محدودیت واحد پردازش مرکزی شد"
+
+#: sysdeps/osf1/siglist.c:52 sysdeps/sun4/siglist.c:52
+msgid "File size limit exceeded"
+msgstr "بیشتر از محدودیت اندازه‌ی پرونده شد"
+
+#: sysdeps/osf1/siglist.c:53 sysdeps/sun4/siglist.c:53
+#, fuzzy
+msgid "Virtual alarm clock"
+msgstr "ساعت هشدار مجازی"
+
+#: sysdeps/osf1/siglist.c:54 sysdeps/sun4/siglist.c:54
+msgid "Profiling alarm clock"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:55 sysdeps/sun4/siglist.c:55
+msgid "Window size change"
+msgstr "تغییر اندازه‌ی پنجره"
+
+#: sysdeps/osf1/siglist.c:56 sysdeps/sun4/siglist.c:56
+msgid "Information request"
+msgstr "درخواست اطلاعات"
+
+#: sysdeps/osf1/siglist.c:57 sysdeps/sun4/siglist.c:57
+msgid "User defined signal 1"
+msgstr "سیگنال تعریف شده توسط کاربر ۱"
+
+#: sysdeps/osf1/siglist.c:58 sysdeps/sun4/siglist.c:58
+msgid "User defined signal 2"
+msgstr "سیگنال تعریف شده توسط کاربر ۲"
+
+#~ msgid "Ticks (%ld per second):"
+#~ msgstr "تیک (%Ild بر ثانیه)"
+
+#~ msgid "Total"
+#~ msgstr "مجموع"
+
+#~ msgid "User"
+#~ msgstr "کاربر"
+
+#~ msgid "Nice"
+#~ msgstr "Nice"
+
+#~ msgid "Sys"
+#~ msgstr "Sys"
+
+#~ msgid "Idle"
+#~ msgstr "عاطل"
+
+#~ msgid ""
+#~ "CPU          (0x%08lx): %12.0f %12.0f %12.0f %12.0f %12.0f\n"
+#~ "\n"
+#~ msgstr ""
+#~ "CPU          (0x%08lx): %12.0f %12.0f %12.0f %12.0f %12.0f\n"
+#~ "\n"
+
+#~ msgid "CPU %3d      (0x%08lx): %12lu %12lu %12lu %12lu %12lu\n"
+#~ msgstr "CPU %3d      (0x%08lx): %12lu %12lu %12lu %12lu %12lu\n"
+
+#~ msgid "Percent:"
+#~ msgstr "درصد:"
+
+#~ msgid "Total (%)"
+#~ msgstr "مجموع (%)"
+
+#~ msgid "User (%)"
+#~ msgstr "کاربر (٪)"
+
+#~ msgid "Nice (%)"
+#~ msgstr "Nice (٪)"
+
+#~ msgid "Sys (%)"
+#~ msgstr "Sys (٪)"
+
+#~ msgid "Idle (%)"
+#~ msgstr "عاطل (%)"
+
+#~ msgid ""
+#~ "CPU          (0x%08lx): %12.3f %12.3f %12.3f %12.3f %12.3f\n"
+#~ "\n"
+#~ msgstr ""
+#~ "CPU          (0x%08lx): %12.3f %12.3f %12.3f %12.3f %12.3f\n"
+#~ "\n"
+
+#~ msgid "CPU %3d      (0x%08lx): %12.3f %12.3f %12.3f %12.3f %12.3f\n"
+#~ msgstr "CPU %3d      (0x%08lx): %12.3f %12.3f %12.3f %12.3f %12.3f\n"
+
+#~ msgid "read data %d byte"
+#~ msgid_plural "read data %d bytes"
+#~ msgstr[0] "داده‌های خوانده شده %Id بایت"
+
+#~ msgid "Total CPU Time"
+#~ msgstr "مجموع زمان واحد پردازش مرکزی"
+
+#~ msgid "CPU Time in User Mode"
+#~ msgstr "زمان واحد پردازش مرکزی در حالت کاربر‍"
+
+#~ msgid "CPU Time in User Mode (nice)"
+#~ msgstr "زمان واحد پردازش مرکزی در حالت کاربر‍ (nice)"
+
+#~ msgid "CPU Time in System Mode"
+#~ msgstr "زمان واحد پردازش مرکزی در حالت سیستم"
+
+#~ msgid "CPU Time in the Idle Task"
+#~ msgstr "زمان واحد پردازش مرکزی در تکلیف عاطل"
+
+#~ msgid "Tick Frequency"
+#~ msgstr "بسامد تیک"
+
+#~ msgid "Number of clock ticks since system boot"
+#~ msgstr "تعداد تیک‌های ساعت از راه‌اندازی سیستم"
+
+#~ msgid "Number of clock ticks the system spent in user mode"
+#~ msgstr "تعداد تیک‌های ساعتی که سیستم در حالت کاربر صرف کرده است"
+
+#~ msgid "Number of clock ticks the system spent in user mode (nice)"
+#~ msgstr "تعداد تیک‌های ساعتی که سیستم در حالت کاربر صرف کرده است (nice)"
+
+#~ msgid "Number of clock ticks the system spent in system mode"
+#~ msgstr "تعداد تیک‌های ساعتی که سیستم در حالت سیستم صرف کرده است"
+
+#~ msgid "Number of clock ticks the system spent in the idle task"
+#~ msgstr "تعداد تیک‌های ساعتی که سیستم در حالت تکلیف عاطل صرف کرده است"
+
+#~ msgid "Tick frequency (default is 100)"
+#~ msgstr "بسامد تیک (پیش‌فرض ۱۰۰ است)"
+
+#~ msgid "Bit field indicating which CPU is currently running"
+#~ msgstr "فیلد بیتی که نشان می‌دهند کدام واحد پردازش مرکزی در حال اجرا است"
+
+#~ msgid "Total blocks"
+#~ msgstr "مجموع بلوک‌ها"
+
+#~ msgid "Free blocks"
+#~ msgstr "بلوک‌های آزاد"
+
+#~ msgid "Available blocks"
+#~ msgstr "بلوک‌های موجود"
+
+#~ msgid "Total file nodes"
+#~ msgstr "جمع کل گره‌های پرونده‌ای"
+
+#~ msgid "Free file nodes"
+#~ msgstr "گره‌های پرونده‌ای آزاد"
+
+#~ msgid "Block size"
+#~ msgstr "اندازه‌ی بلوک"
+
+#~ msgid "Free blocks available to the superuser"
+#~ msgstr "بلوک‌های آزاد موجود برای فوق‌کاربر"
+
+#~ msgid "Load Average"
+#~ msgstr "میانگین بار"
+
+#~ msgid "Running Tasks"
+#~ msgstr "تکالیف در حال اجرا"
+
+#~ msgid "Number of Tasks"
+#~ msgstr "تعداد تکالیف"
+
+#~ msgid "Last PID"
+#~ msgstr "آخرین PID"
+
+#~ msgid "Number of tasks currently running"
+#~ msgstr "تعداد تکلیف‌های درحال اجرا"
+
+#~ msgid "Total number of tasks"
+#~ msgstr "تعداد کل تکلیف‌ها"
+
+#~ msgid "Total Memory"
+#~ msgstr "کل حافظه"
+
+#~ msgid "Used Memory"
+#~ msgstr "حافظه‌ی مصرف شده"
+
+#~ msgid "Free Memory"
+#~ msgstr "حافظه‌ی آزاد"
+
+#~ msgid "Shared Memory"
+#~ msgstr "حافظه‌ی اشتراکی"
+
+#~ msgid "Buffers"
+#~ msgstr "میانگیرها"
+
+#~ msgid "Cached"
+#~ msgstr "حافظه‌ی نهان"
+
+#~ msgid "Locked"
+#~ msgstr "قفل شده"
+
+#~ msgid "Total physical memory in kB"
+#~ msgstr "کل حافظه‌ی فیزیکی به کیلوبایت"
+
+#~ msgid "Used memory size in kB"
+#~ msgstr "اندازه‌ی حافظه‌ی مصرف شده به کیلوبایت"
+
+#~ msgid "Free memory size in kB"
+#~ msgstr "اندازه‌ی حافظه‌ی آزاد به کیلوبایت"
+
+#~ msgid "Shared memory size in kB"
+#~ msgstr "اندازه‌ی حافظه‌ی اشتراکی به کیلوبایت"
+
+#~ msgid "Size of buffers kB"
+#~ msgstr "اندازه‌‌ی میانگیر به کیلوبایت"
+
+#~ msgid "Size of cached memory in kB"
+#~ msgstr "اندازه‌ی حافظه‌ی نهان به کلیوبایت"
+
+#~ msgid "Memory used from user processes in kB"
+#~ msgstr "اندازه‌ی حافظه‌ی مصرف شده در فراروندهای کاربر به کیلوبایت"
+
+#~ msgid "Memory in locked pages in kB"
+#~ msgstr "حافظه‌ی صفحه‌های قفل شده به کلیوبایت"
+
+#~ msgid "Number of list elements"
+#~ msgstr "تعداد عناصر فهرست"
+
+#~ msgid "Total size of list"
+#~ msgstr "مجموع اندازه‌ی فهرست"
+
+#~ msgid "Size of a single list element"
+#~ msgstr "اندازه یک تک عنصر فهرست"
+
+#~ msgid "Max size of message"
+#~ msgstr "حداکثر اندازه‌ی پیغام"
+
+#~ msgid "Default max size of queue"
+#~ msgstr "پیش‌فرض حداکثر اندازه‌ی صف"
+
+#~ msgid "Message segment size"
+#~ msgstr "اندازه هر قطعه‌ی پیام"
+
+#~ msgid "Number of system message headers"
+#~ msgstr "تعداد سرصفحه‌های پیغام‌های سیستم"
+
+#~ msgid "Interface Flags"
+#~ msgstr "پرچم‌های واسط"
+
+#~ msgid "MTU"
+#~ msgstr "MTU"
+
+#~ msgid "IPv4 Subnet"
+#~ msgstr "زیرشبکه‌ی IPv4"
+
+#~ msgid "IPv4 Address"
+#~ msgstr "نشانی IPv4"
+
+#~ msgid "Packets In"
+#~ msgstr "بسته‌های ورودی"
+
+#~ msgid "Packets Out"
+#~ msgstr "بسته‌های خروجی"
+
+#~ msgid "Packets Total"
+#~ msgstr "کل بسته‌ها"
+
+#~ msgid "Bytes In"
+#~ msgstr "بایت ورودی"
+
+#~ msgid "Bytes Out"
+#~ msgstr "بایت خروجی"
+
+#~ msgid "Bytes Total"
+#~ msgstr "کل بایت‌ها"
+
+#~ msgid "Errors In"
+#~ msgstr "خطا‌های ورودی"
+
+#~ msgid "Errors Out"
+#~ msgstr "خطاهای خروجی"
+
+#~ msgid "Errors Total"
+#~ msgstr "کل خطاها"
+
+#~ msgid "Collisions"
+#~ msgstr "برخوردها"
+
+#~ msgid "IPv6 Address"
+#~ msgstr "نشانی IPv6"
+
+#~ msgid "IPv6 Prefix"
+#~ msgstr "پیشوند IPv6"
+
+#~ msgid "PPP State"
+#~ msgstr "وضعیت PPP"
+
+#~ msgid "Input bytes"
+#~ msgstr "بایت‌های ورودی"
+
+#~ msgid "Output bytes"
+#~ msgstr "بایت‌های خروجی"
+
+#~ msgid "Number of input bytes"
+#~ msgstr "تعداد بایت‌های ورودی"
+
+#~ msgid "Number of output bytes"
+#~ msgstr "تعداد بایت‌های خروجی"
+
+#~ msgid "Size"
+#~ msgstr "اندازه"
+
+#~ msgid "Length in bytes of the returned string."
+#~ msgstr "طول در بایت‌های رشته‌ی برگشت داده شده"
+
+#~ msgid "Virtual"
+#~ msgstr "مجازی"
+
+#~ msgid "Resident"
+#~ msgstr "مقیم"
+
+#~ msgid "Share"
+#~ msgstr "به اشتراک گذاشتن"
+
+#~ msgid "Resident Set Size"
+#~ msgstr "اندازه مجموعه‌ی مقیم"
+
+#~ msgid "Resident Set Size Limit"
+#~ msgstr "محدودیت اندازه‌ی مجموعه‌ی مقیم"
+
+#~ msgid "Total # of pages of memory"
+#~ msgstr "تعداد کلی صفحه‌های حافظه"
+
+#~ msgid "Number of pages of virtual memory"
+#~ msgstr "تعداد صفحه‌های حافظه‌ی مجازی"
+
+#~ msgid "Number of resident set (non-swapped) pages"
+#~ msgstr "تعداد صفحه‌های مجموعه‌های مقیم (تعویض نشده‌ی)"
+
+#, fuzzy
+#~ msgid ""
+#~ "Number of pages the process has in real memory, minus 3 for "
+#~ "administrative purposes. This is just the pages which count towards text, "
+#~ "data, or stack space. This does not include pages which have not been "
+#~ "demand-loaded in, or which are swapped out."
+#~ msgstr ""
+#~ "تعداد صفحه‌‌هایی که فراروند در حافظه‌ی واقعی دارد، منهای ۳ برای کاربردهای "
+#~ "مدیریتی.فقط شامل صفحه‌هایی است که در رابطه با متن، داده یا فضای پشته به "
+#~ "حساب می‌آیند. شامل صفحه‌هایی که demand-load نشده‌اند و یا بیرون رفته‌اند "
+#~ "نمیشود."
+
+#~ msgid "Text resident set size"
+#~ msgstr "اندازه‌ی مجموعه‌ی مقیم متنی"
+
+#~ msgid "Data resident set size"
+#~ msgstr "اندازه‌ی مجموعه‌ی مقیم داده‌ای"
+
+#~ msgid "Stack resident set size"
+#~ msgstr "اندازه‌ی مجموعه‌ی مقیم پشته‌ای"
+
+#~ msgid "Total size of dirty pages"
+#~ msgstr "کل اندازه‌ی صفحه‌های کثیف"
+
+#~ msgid "Address of beginning of code segment"
+#~ msgstr "نشانی ابتدای قطعه‌ی کد"
+
+#~ msgid "Address of end of code segment"
+#~ msgstr "نشانی انتهای قطعه‌ی کد"
+
+#~ msgid "Address of the bottom of stack segment"
+#~ msgstr "نشانی وسط قطعه‌ی پشته"
+
+#~ msgid "Signal"
+#~ msgstr "سیگنال"
+
+#~ msgid "Blocked"
+#~ msgstr "بلوکه‌شده"
+
+#~ msgid "Mask of pending signals"
+#~ msgstr "نقاب سیگنال‌های معلق"
+
+#~ msgid "Mask of blocked signals"
+#~ msgstr "نقاب سیگنال‌های بلوکه شده"
+
+#~ msgid "Mask of ignored signals"
+#~ msgstr "نقاب سیگنال‌های نادیده گرفته شده"
+
+#~ msgid "Mask of caught signals"
+#~ msgstr "نقاب سیگنال‌های گرفته شده"
+
+#~ msgid "State"
+#~ msgstr "وضعیت"
+
+#~ msgid "Basename of executable file in call to exec()"
+#~ msgstr "اسم اصلی پرونده‌ی اجرایی در فراخوانی exec()"
+
+#~ msgid "Processor"
+#~ msgstr "پردازنده"
+
+#~ msgid "Last Processor"
+#~ msgstr "پردازنده‌ی آخر"
+
+#~ msgid "Start_Time"
+#~ msgstr "زمان آغاز"
+
+#~ msgid "TimeOut"
+#~ msgstr "انقضای مدت"
+
+#~ msgid "Frequency"
+#~ msgstr "بسامد"
+
+#~ msgid "Tick frequency"
+#~ msgstr "بسامد تیک"
+
+#~ msgid "Session"
+#~ msgstr "نشست"
+
+#~ msgid "Tty"
+#~ msgstr "Tty"
+
+#~ msgid "TPGid"
+#~ msgstr "TPGid"
+
+#~ msgid "Priority"
+#~ msgstr "اولویت"
+
+#~ msgid "Groups"
+#~ msgstr "گروه‌ها"
+
+#~ msgid "User ID"
+#~ msgstr "شناسه‌ی کاربر"
+
+#~ msgid "Group ID"
+#~ msgstr "شناسه‌ی گروه"
+
+#~ msgid "Set User ID"
+#~ msgstr "تنظیم شناسه‌ی کاربر"
+
+#~ msgid "Set Group ID"
+#~ msgstr "تنظیم شناسه‌ی گروه"
+
+#~ msgid "Filesystem User ID"
+#~ msgstr "شناسه‌ی کابر سیستم پرونده‌ها"
+
+#~ msgid "Filesystem Group ID"
+#~ msgstr "شناسه‌ی گروه سیستم پرونده‌ها"
+
+#~ msgid "Process ID"
+#~ msgstr "شناسه‌ی فراروند"
+
+#~ msgid "PID of parent process"
+#~ msgstr "شناسه‌ی کاربر فراروند ولی"
+
+#~ msgid "Process group ID"
+#~ msgstr "شناسه‌ی گروه فراروند"
+
+#~ msgid "Session ID"
+#~ msgstr "شناسه‌ی نشست"
+
+#~ msgid "Terminal process group ID"
+#~ msgstr "شناسه‌ی گروه فراروند پایانه"
+
+#~ msgid "Kernel scheduling priority"
+#~ msgstr "اولویت زمان‌بندی هسته"
+
+#~ msgid "Number of additional process groups"
+#~ msgstr "تعداد گروه‌های فراروند اضافی"
+
+#~ msgid "Array of additional process groups"
+#~ msgstr "آرایه از گروه‌های فراروند اضافی"
+
+#~ msgid "Number of entries in semaphore map"
+#~ msgstr "تعداد داده‌ها در نقشه‌ی نشان‌بر"
+
+#~ msgid "Max number of arrays"
+#~ msgstr "حداکثر تعداد آرایه‌ها"
+
+#~ msgid "Max semaphores system wide"
+#~ msgstr "حداکثر نشان‌برهای در سراسر سیستم"
+
+#~ msgid "Max semaphores per array"
+#~ msgstr "حداکثر نشان‌برها برای هر آرایه"
+
+#~ msgid "Max number of undo entries per process"
+#~ msgstr "حداکثر تعداد مدخل‌های برگردان برای هر فراروند"
+
+#~ msgid "Semaphore max value"
+#~ msgstr "مقدار حداکثر نشان‌برها"
+
+#~ msgid "Max segment size"
+#~ msgstr "حداکثر اندازه‌ی پشته"
+
+#~ msgid "Min segment size"
+#~ msgstr "حداقل اندازه‌ی پشته"
+
+#~ msgid "Max number of segments"
+#~ msgstr "حداکثر تعداد قطعه‌ها"
+
+#~ msgid "Max shared segments per process"
+#~ msgstr "حداکثر قطعه‌های مشترک برای هر فراروند"
+
+#~ msgid "Max total shared memory"
+#~ msgstr "حداکثر کل حافظه‌ی مشترک"
+
+#~ msgid "Total Swap Space"
+#~ msgstr "کل فضای مبادله"
+
+#~ msgid "Used Swap Space"
+#~ msgstr "فضای مبادله‌ی مصرف شده"
+
+#~ msgid "Free Swap Space"
+#~ msgstr "فضای مصرف شده‌ی آزاد"
+
+#~ msgid "Page In"
+#~ msgstr "صفحه‌ی ورودی"
+
+#~ msgid "Page Out"
+#~ msgstr "صفحه‌ی خروجی"
+
+#~ msgid ""
+#~ "Total number of swap pages that have been brought in since system boot"
+#~ msgstr "تعداد کل صفحه‌های مبادله که از زمان بارگذاری سیستم وارد شده‌اند"
+
+#~ msgid ""
+#~ "Total number of swap pages that have been brought out since system boot"
+#~ msgstr "تعداد کل صفحه‌های مبادله که از زمان بارگذاری سیسنم خارج شده‌اند"
+
+#~ msgid "Server Features"
+#~ msgstr "امکانات کارگزار"
+
+#~ msgid "CPU Usage"
+#~ msgstr "کاربرد واحد پردازش مرکزی"
+
+#~ msgid "Memory Usage"
+#~ msgstr "کاربرد حافظه"
+
+#~ msgid "Swap Usage"
+#~ msgstr "کاربرد مبادله"
+
+#~ msgid "System Uptime"
+#~ msgstr "زمان کار سیستم"
+
+#~ msgid "Load Averange"
+#~ msgstr "بار میانگین"
+
+#~ msgid "Shared Memory Limits"
+#~ msgstr "محدودیت‌های حافظه‌ی اشتراکی"
+
+#~ msgid "Message Queue Limits"
+#~ msgstr "محدودیت‌های صف پیام‌ها"
+
+#~ msgid "Semaphore Set Limits"
+#~ msgstr "محدودیت‌های مجموعه‌های نشان‌بر"
+
+#~ msgid "List of running Processes"
+#~ msgstr "فهرست فراروندهای در حال اجرا"
+
+#~ msgid "Process Status information"
+#~ msgstr "اطلاعات وضعیت فراروند"
+
+#~ msgid "Process UID and TTY information"
+#~ msgstr "اطلاعات UID و  TTY فراروند"
+
+#~ msgid "Process Memory information"
+#~ msgstr "اطلاعات حافظه‌ی فراروند"
+
+#~ msgid "Process Time information"
+#~ msgstr "اطلاعات زمانی فراروند"
+
+#~ msgid "Process Signal information"
+#~ msgstr "اطلاعات سیگنال فراروند"
+
+#~ msgid "Process Kernel Data information"
+#~ msgstr "اطلاعات داده‌‌های هسته‌ی فراروند"
+
+#~ msgid "Process Segment information"
+#~ msgstr "اطلاعات قطعه‌ی فراروند"
+
+#~ msgid "Process Arguments"
+#~ msgstr "آرگومان‌های فراروند"
+
+#~ msgid "Process Memory Map"
+#~ msgstr "نقشه‌ی حافظه‌ی فراروند"
+
+#~ msgid "Mount List"
+#~ msgstr "فهرست سوار شده‌ها"
+
+#~ msgid "File System Usage"
+#~ msgstr "میزان کاربرد سیستم پرونده‌ها"
+
+#~ msgid "Network Load"
+#~ msgstr "بار شبکه"
+
+#~ msgid "PPP Statistics"
+#~ msgstr "آمار PPP"
+
+#~ msgid "Command line arguments of the process"
+#~ msgstr "آرگومان‌های خط فرمان فراروند"
+
+#~ msgid "List of currently mounted filesystems"
+#~ msgstr "فهرست سیستم پرونده‌های سوار شده"
+
+#~ msgid "Uptime"
+#~ msgstr "زمان کار"
+
+#~ msgid "Idletime"
+#~ msgstr "زمان عاطل بودن"
+
+#~ msgid "BootTime"
+#~ msgstr "زمان راه‌اندازی"
+
+#~ msgid "Time in seconds since system boot"
+#~ msgstr "زمان به ثانیه از هنگام راه‌اندازی سیستم"
+
+#~ msgid "Time in seconds the system spent in the idle task since system boot"
+#~ msgstr ""
+#~ "زمانی به ثانیه که سیستم از هنگام راه‌اندازی در تکلیف عاطل صرف کرده است"
+
+#~ msgid "Show this help message"
+#~ msgstr "نمایش این پیغام راهنما"

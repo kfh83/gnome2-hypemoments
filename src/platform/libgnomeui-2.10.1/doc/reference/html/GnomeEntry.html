@@ -1,0 +1,197 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>GnomeEntry</title><meta name="generator" content="DocBook XSL Stylesheets V1.68.1"><link rel="start" href="index.html" title="GNOME UI Library Reference Manual"><link rel="up" href="fixme.html" title="Miscellaneous Widgets"><link rel="prev" href="libgnomeui-gnome-dialog-util.html" title="gnome-dialog-util"><link rel="next" href="GnomeFileEntry.html" title="GnomeFileEntry"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="ch01.html" title="GNOME UI Library (libgnomeui)"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="libgnomeui-gnome-dialog-util.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="fixme.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">GNOME UI Library Reference Manual</th><td><a accesskey="n" href="GnomeFileEntry.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="GnomeEntry"></a><div class="titlepage"></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">GnomeEntry</span></h2><p>GnomeEntry &#8212; </p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+#include &lt;libgnomeui/libgnomeui.h&gt;
+
+
+            <a href="GnomeEntry.html#GnomeEntryPrivate">GnomeEntryPrivate</a>;
+            <a href="GnomeEntry.html#GnomeEntry-struct">GnomeEntry</a>;
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="GnomeEntry.html#gnome-entry-new">gnome_entry_new</a>                 (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *history_id);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="GnomeEntry.html#gnome-entry-gtk-entry">gnome_entry_gtk_entry</a>           (<a href="GnomeEntry.html" title="GnomeEntry">GnomeEntry</a> *gentry);
+const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a>* <a href="GnomeEntry.html#gnome-entry-get-history-id">gnome_entry_get_history_id</a>     (<a href="GnomeEntry.html" title="GnomeEntry">GnomeEntry</a> *gentry);
+void        <a href="GnomeEntry.html#gnome-entry-set-history-id">gnome_entry_set_history_id</a>      (<a href="GnomeEntry.html" title="GnomeEntry">GnomeEntry</a> *gentry,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *history_id);
+void        <a href="GnomeEntry.html#gnome-entry-set-max-saved">gnome_entry_set_max_saved</a>       (<a href="GnomeEntry.html" title="GnomeEntry">GnomeEntry</a> *gentry,
+                                             <a
+href="../glib/glib-Basic-Types.html#guint"
+>guint</a> max_saved);
+<a
+href="../glib/glib-Basic-Types.html#guint"
+>guint</a>       <a href="GnomeEntry.html#gnome-entry-get-max-saved">gnome_entry_get_max_saved</a>       (<a href="GnomeEntry.html" title="GnomeEntry">GnomeEntry</a> *gentry);
+void        <a href="GnomeEntry.html#gnome-entry-prepend-history">gnome_entry_prepend_history</a>     (<a href="GnomeEntry.html" title="GnomeEntry">GnomeEntry</a> *gentry,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> save,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *text);
+void        <a href="GnomeEntry.html#gnome-entry-append-history">gnome_entry_append_history</a>      (<a href="GnomeEntry.html" title="GnomeEntry">GnomeEntry</a> *gentry,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> save,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *text);
+void        <a href="GnomeEntry.html#gnome-entry-clear-history">gnome_entry_clear_history</a>       (<a href="GnomeEntry.html" title="GnomeEntry">GnomeEntry</a> *gentry);
+
+</pre></div><div class="refsect1" lang="en"><a name="id2662640"></a><h2>Object Hierarchy</h2><pre class="synopsis">
+
+  <a
+href="../gobject/gobject-The-Base-Object-Type.html#GObject"
+>GObject</a>
+   +----<a
+href="../gtk/GtkObject.html"
+>GtkObject</a>
+         +----<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>
+               +----<a
+href="../gtk/GtkContainer.html"
+>GtkContainer</a>
+                     +----<a
+href="../gtk/GtkBox.html"
+>GtkBox</a>
+                           +----<a
+href="../gtk/GtkHBox.html"
+>GtkHBox</a>
+                                 +----<a
+href="../gtk/GtkCombo.html"
+>GtkCombo</a>
+                                       +----GnomeEntry
+</pre></div><div class="refsect1" lang="en"><a name="id2662704"></a><h2>Implemented Interfaces</h2><p>
+GnomeEntry implements
+ AtkImplementorIface and  <a
+href="../gtk/GtkEditable.html"
+>GtkEditable</a>.</p></div><div class="refsect1" lang="en"><a name="id2662730"></a><h2>Properties</h2><pre class="synopsis">
+
+  "<a href="GnomeEntry.html#GnomeEntry--gtk-entry">gtk-entry</a>"            <a
+href="../gtk/GtkEntry.html"
+>GtkEntry</a>              : Read
+  "<a href="GnomeEntry.html#GnomeEntry--history-id">history-id</a>"           <a
+href="../gobject/gobject-Standard-Parameter-and-Value-Types.html#gchararray"
+>gchararray</a>            : Read / Write
+</pre></div><div class="refsect1" lang="en"><a name="id2662776"></a><h2>Signal Prototypes</h2><pre class="synopsis">
+
+"<a href="GnomeEntry.html#GnomeEntry-activate">activate</a>"  void        user_function      (<a href="GnomeEntry.html" title="GnomeEntry">GnomeEntry</a> *entry,
+                                            <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+</pre></div><div class="refsect1" lang="en"><a name="id2662820"></a><h2>Description</h2><p>
+
+</p></div><div class="refsect1" lang="en"><a name="id2662830"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2662835"></a><h3><a name="GnomeEntryPrivate"></a>GnomeEntryPrivate</h3><a class="indexterm" name="id2662845"></a><pre class="programlisting">typedef struct _GnomeEntryPrivate GnomeEntryPrivate;</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GnomeEntryPrivate</code> is deprecated and should not be used in newly-written code.</p></div><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2662874"></a><h3><a name="GnomeEntry-struct"></a>GnomeEntry</h3><a class="indexterm" name="id2662884"></a><pre class="programlisting">typedef struct _GnomeEntry GnomeEntry;</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GnomeEntry</code> is deprecated and should not be used in newly-written code.</p></div><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2662912"></a><h3><a name="gnome-entry-new"></a>gnome_entry_new ()</h3><a class="indexterm" name="id2662922"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_entry_new                 (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *history_id);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_entry_new</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Creates a new GnomeEntry widget.  If  <em class="parameter"><code>history_id</code></em> is
+not <code class="literal">NULL</code>, then the history list will be saved and restored between
+uses under the given id.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>history_id</code></em> :</span></td><td> If not <code class="literal">NULL</code>, the text id under which history data is stored
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> Newly-created GnomeEntry widget.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2663016"></a><h3><a name="gnome-entry-gtk-entry"></a>gnome_entry_gtk_entry ()</h3><a class="indexterm" name="id2663027"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_entry_gtk_entry           (<a href="GnomeEntry.html" title="GnomeEntry">GnomeEntry</a> *gentry);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_entry_gtk_entry</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Obtain pointer to GnomeEntry's internal text entry</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>gentry</code></em> :</span></td><td> Pointer to GnomeEntry object.
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> Pointer to GtkEntry widget.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2663101"></a><h3><a name="gnome-entry-get-history-id"></a>gnome_entry_get_history_id ()</h3><a class="indexterm" name="id2663113"></a><pre class="programlisting">const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a>* gnome_entry_get_history_id     (<a href="GnomeEntry.html" title="GnomeEntry">GnomeEntry</a> *gentry);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_entry_get_history_id</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Returns the current history id of the GnomeEntry widget.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>gentry</code></em> :</span></td><td> Pointer to GnomeEntry object.
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> The current history id.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2663188"></a><h3><a name="gnome-entry-set-history-id"></a>gnome_entry_set_history_id ()</h3><a class="indexterm" name="id2663199"></a><pre class="programlisting">void        gnome_entry_set_history_id      (<a href="GnomeEntry.html" title="GnomeEntry">GnomeEntry</a> *gentry,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *history_id);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_entry_set_history_id</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Set the id of the history list. This function cannot be
+used to change and already existing id.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>gentry</code></em> :</span></td><td> Pointer to GnomeEntry object.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>history_id</code></em> :</span></td><td> the text id under which history data is stored
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2663285"></a><h3><a name="gnome-entry-set-max-saved"></a>gnome_entry_set_max_saved ()</h3><a class="indexterm" name="id2663297"></a><pre class="programlisting">void        gnome_entry_set_max_saved       (<a href="GnomeEntry.html" title="GnomeEntry">GnomeEntry</a> *gentry,
+                                             <a
+href="../glib/glib-Basic-Types.html#guint"
+>guint</a> max_saved);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_entry_set_max_saved</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Set internal limit on number of history items saved
+to the config file.
+Zero is an acceptable value for <em class="parameter"><code>max_saved</code></em>, but the same thing is
+accomplished by setting the history id of <em class="parameter"><code>gentry</code></em> to <code class="literal">NULL</code>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>gentry</code></em> :</span></td><td> Pointer to GnomeEntry object.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>max_saved</code></em> :</span></td><td> Maximum number of history items to save
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2663402"></a><h3><a name="gnome-entry-get-max-saved"></a>gnome_entry_get_max_saved ()</h3><a class="indexterm" name="id2663413"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#guint"
+>guint</a>       gnome_entry_get_max_saved       (<a href="GnomeEntry.html" title="GnomeEntry">GnomeEntry</a> *gentry);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_entry_get_max_saved</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Get internal limit on number of history items saved
+to the config file
+See #<a href="GnomeEntry.html#gnome-entry-set-max-saved"><code class="function">gnome_entry_set_max_saved()</code></a>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>gentry</code></em> :</span></td><td> Pointer to GnomeEntry object.
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> An unsigned integer
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2663498"></a><h3><a name="gnome-entry-prepend-history"></a>gnome_entry_prepend_history ()</h3><a class="indexterm" name="id2663510"></a><pre class="programlisting">void        gnome_entry_prepend_history     (<a href="GnomeEntry.html" title="GnomeEntry">GnomeEntry</a> *gentry,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> save,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *text);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_entry_prepend_history</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Adds a history item of the given <em class="parameter"><code>text</code></em> to the head of
+the history list inside <em class="parameter"><code>gentry</code></em>.  If <em class="parameter"><code>save</code></em> is <code class="literal">TRUE</code>, the history
+item will be saved in the config file (assuming that <em class="parameter"><code>gentry</code></em>'s
+history id is not <code class="literal">NULL</code>).
+Duplicates are automatically removed from the history list.
+The history list is automatically saved if needed.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>gentry</code></em> :</span></td><td> Pointer to GnomeEntry object.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>save</code></em> :</span></td><td> If <code class="literal">TRUE</code>, history entry will be saved to config file
+</td></tr><tr><td><span class="term"><em class="parameter"><code>text</code></em> :</span></td><td> Text to add
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2663661"></a><h3><a name="gnome-entry-append-history"></a>gnome_entry_append_history ()</h3><a class="indexterm" name="id2663673"></a><pre class="programlisting">void        gnome_entry_append_history      (<a href="GnomeEntry.html" title="GnomeEntry">GnomeEntry</a> *gentry,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> save,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *text);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_entry_append_history</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Adds a history item of the given <em class="parameter"><code>text</code></em> to the tail
+of the history list inside <em class="parameter"><code>gentry</code></em>.  If <em class="parameter"><code>save</code></em> is <code class="literal">TRUE</code>, the
+history item will be saved in the config file (assuming that
+<em class="parameter"><code>gentry</code></em>'s history id is not <code class="literal">NULL</code>).
+Duplicates are automatically removed from the history list.
+The history list is automatically saved if needed.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>gentry</code></em> :</span></td><td> Pointer to GnomeEntry object.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>save</code></em> :</span></td><td> If <code class="literal">TRUE</code>, history entry will be saved to config file
+</td></tr><tr><td><span class="term"><em class="parameter"><code>text</code></em> :</span></td><td> Text to add
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2663825"></a><h3><a name="gnome-entry-clear-history"></a>gnome_entry_clear_history ()</h3><a class="indexterm" name="id2663837"></a><pre class="programlisting">void        gnome_entry_clear_history       (<a href="GnomeEntry.html" title="GnomeEntry">GnomeEntry</a> *gentry);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_entry_clear_history</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Clears the history.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>gentry</code></em> :</span></td><td> Pointer to GnomeEntry object.
+</td></tr></tbody></table></div></div></div><div class="refsect1" lang="en"><a name="id2663900"></a><h2>Properties</h2><div class="refsect2" lang="en"><a name="id2663906"></a><h3><a name="GnomeEntry--gtk-entry"></a>The "<code class="literal">gtk-entry</code>" property</h3><pre class="programlisting">  "gtk-entry"            <a
+href="../gtk/GtkEntry.html"
+>GtkEntry</a>              : Read</pre><p>The GTK entry.</p></div><hr><div class="refsect2" lang="en"><a name="id2663938"></a><h3><a name="GnomeEntry--history-id"></a>The "<code class="literal">history-id</code>" property</h3><pre class="programlisting">  "history-id"           <a
+href="../gobject/gobject-Standard-Parameter-and-Value-Types.html#gchararray"
+>gchararray</a>            : Read / Write</pre><p>History id.</p><p>Default value: NULL</p></div></div><div class="refsect1" lang="en"><a name="id2663976"></a><h2>Signals</h2><div class="refsect2" lang="en"><a name="id2663982"></a><h3><a name="GnomeEntry-activate"></a>The "activate" signal</h3><pre class="programlisting">void        user_function                  (<a href="GnomeEntry.html" title="GnomeEntry">GnomeEntry</a> *entry,
+                                            <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>entry</code></em> :</span></td><td>the object which received the signal.
+
+</td></tr><tr><td><span class="term"><em class="parameter"><code>user_data</code></em> :</span></td><td>user data set when the signal handler was connected.</td></tr></tbody></table></div></div></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="libgnomeui-gnome-dialog-util.html"><b>&lt;&lt; gnome-dialog-util</b></a></td><td align="right"><a accesskey="n" href="GnomeFileEntry.html"><b>GnomeFileEntry &gt;&gt;</b></a></td></tr></table></body></html>

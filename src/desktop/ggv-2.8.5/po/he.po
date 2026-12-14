@@ -1,0 +1,1245 @@
+# translation of ggv.HEAD.he.po to Hebrew
+# translation of ggv.HEAD.po to Hebrew
+# This file is distributed under the same license as the PACKAGE package.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# Gil 'Dolfin' Osher <dolfin@rpg.org.il>, 2003
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ggv.HEAD.he\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2003-07-19 04:52+0200\n"
+"PO-Revision-Date: 2003-08-02 01:52+0300\n"
+"Last-Translator: Gil 'Dolfin' Osher <dolfin@rpg.org.il>\n"
+"Language-Team: Hebrew <he@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.0.1\n"
+
+#: bonobo/GNOME_GGV.server.in.in.h:1
+msgid "GGV PostScript Document Control"
+msgstr "בקרת מסמך GGV PostScript"
+
+#: bonobo/GNOME_GGV.server.in.in.h:2
+msgid "GGV PostScript View"
+msgstr "תצוגת GGV PostScript"
+
+#: bonobo/GNOME_GGV.server.in.in.h:3
+msgid "GGV PostScript viewer factory"
+msgstr "יצרן מציג GGV PostScript"
+
+#: bonobo/ggv-control-ui.xml.h:2
+#, no-c-format
+msgid "15_0%"
+msgstr "15_0%"
+
+#: bonobo/ggv-control-ui.xml.h:3
+msgid "1:1"
+msgstr "1:1"
+
+#: bonobo/ggv-control-ui.xml.h:5
+#, no-c-format
+msgid "25%"
+msgstr "25%"
+
+#: bonobo/ggv-control-ui.xml.h:6
+msgid "Change zoom factor to default"
+msgstr "שנה את פקטור ההגדלה לברירת המחדל"
+
+#: bonobo/ggv-control-ui.xml.h:7
+msgid "Decrease zoom factor"
+msgstr "הקטן את פקטור ההגדלה"
+
+#: bonobo/ggv-control-ui.xml.h:8
+msgid "Fit"
+msgstr "התאם"
+
+#: bonobo/ggv-control-ui.xml.h:9
+msgid "Fit Width"
+msgstr "התאם רוחב"
+
+#: bonobo/ggv-control-ui.xml.h:10
+msgid "Fit _Width"
+msgstr "התאם _רוחב"
+
+#: bonobo/ggv-control-ui.xml.h:11
+msgid "Fit to Page _Size"
+msgstr "בתאם ל_גודל העמוד"
+
+#: bonobo/ggv-control-ui.xml.h:12
+msgid "Fit to Page _Width"
+msgstr "התאם ל_רוחב העמוד"
+
+#: bonobo/ggv-control-ui.xml.h:13
+msgid "In"
+msgstr "פנימה"
+
+#: bonobo/ggv-control-ui.xml.h:14
+msgid "Increase zoom factor"
+msgstr "הגדל את פקטור ההתקרבות"
+
+#: bonobo/ggv-control-ui.xml.h:15
+msgid "Other"
+msgstr "אחר"
+
+#: bonobo/ggv-control-ui.xml.h:16
+msgid "Out"
+msgstr "החוצה"
+
+#: bonobo/ggv-control-ui.xml.h:17
+msgid "Zoom _In"
+msgstr "הת_קרב"
+
+#: bonobo/ggv-control-ui.xml.h:18
+msgid "Zoom _Out"
+msgstr "הת_רחק"
+
+#: bonobo/ggv-control-ui.xml.h:19
+msgid "Zoom the page to be as wide as the window"
+msgstr "התקרב לעמוד כך שיהיה רחב כגודל החלון"
+
+#: bonobo/ggv-control-ui.xml.h:20
+msgid "Zoom the page to fit in the window"
+msgstr "התקרב לעמוד כך שיתאים לגודל החלון"
+
+#: bonobo/ggv-control-ui.xml.h:22
+#, no-c-format
+msgid "_100%"
+msgstr "_100%"
+
+#: bonobo/ggv-control-ui.xml.h:24
+#, no-c-format
+msgid "_200%"
+msgstr "_200%"
+
+#: bonobo/ggv-control-ui.xml.h:26
+#, no-c-format
+msgid "_400%"
+msgstr "_400%"
+
+#: bonobo/ggv-control-ui.xml.h:28
+#, no-c-format
+msgid "_50%"
+msgstr "_50%"
+
+#: bonobo/ggv-control-ui.xml.h:30
+#, no-c-format
+msgid "_75%"
+msgstr "_75%"
+
+#: bonobo/ggv-control-ui.xml.h:31
+msgid "_Auto-fit"
+msgstr "התאם _אוטומטית"
+
+#: bonobo/ggv-control-ui.xml.h:32
+msgid "_Default Zoom"
+msgstr "הגדלה _ברירת מחדל"
+
+#: bonobo/ggv-control-ui.xml.h:33
+msgid "_Fit Window"
+msgstr "ה_תאם לחלון"
+
+#: bonobo/ggv-control-ui.xml.h:34
+msgid "_No Auto-fit"
+msgstr "_ללא התאמה אוטומטית"
+
+#: bonobo/ggv-control-ui.xml.h:35
+msgid "_Zoom"
+msgstr "_הגדלה"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:1 src/ggvutils.c:40
+msgid "10x14"
+msgstr "10x14"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:2 src/ggvutils.c:30
+msgid "A0"
+msgstr "A0"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:3 src/ggvutils.c:31
+msgid "A1"
+msgstr "A1"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:4 src/ggvutils.c:32
+msgid "A2"
+msgstr "A2"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:5 src/ggvutils.c:33
+msgid "A3"
+msgstr "A3"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:6 src/ggvutils.c:34
+msgid "A4"
+msgstr "A4"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:7 src/ggvutils.c:35
+msgid "A5"
+msgstr "A5"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:8 src/ggvutils.c:36
+msgid "B4"
+msgstr "B4"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:9 src/ggvutils.c:37
+msgid "B5"
+msgstr "B5"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:10 src/ggvutils.c:23
+msgid "BBox"
+msgstr "BBox"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:11 src/ggvutils.c:29
+msgid "Executive"
+msgstr "מנהלי"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:12
+msgid "First"
+msgstr "ראשון"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:13 src/ggvutils.c:38
+msgid "Folio"
+msgstr "פוליו"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:14
+msgid "Go to first page"
+msgstr "לך לעמוד הראשון"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:15
+msgid "Go to last page"
+msgstr "לך לעמוד האחרון"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:16
+msgid "Go to next page"
+msgstr "לך לעמוד הבא"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:17
+msgid "Go to previous page"
+msgstr "לך לעמוד הקודם"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:18
+msgid "Last"
+msgstr "אחרון"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:19 src/ggvutils.c:26
+msgid "Ledger"
+msgstr "ספר חשבונות"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:20 src/ggvutils.c:27
+msgid "Legal"
+msgstr "משפטי"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:21 src/ggvutils.c:24
+msgid "Letter"
+msgstr "מכתב"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:22
+msgid "Next"
+msgstr "הבא"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:23
+msgid "Open the preferences dialog"
+msgstr "פתח את תיבת דו-שיח העדפות"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:24
+msgid "Post_Script Viewer Preferences"
+msgstr "העדפות מציג GGV Post_Script"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:25
+msgid "Prev"
+msgstr "הקודם"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:26
+msgid "Print marked pages"
+msgstr "הדפס דפים מסומנים"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:27
+msgid "Print the whole document"
+msgstr "הדפס את כל המסמך"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:28 src/ggvutils.c:39
+msgid "Quarto"
+msgstr "קוורטו"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:29
+msgid "Save marked pages to a file"
+msgstr "שמור עמודים מסומנים לקובץ"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:30 src/ggvutils.c:28
+msgid "Statement"
+msgstr "הצהרה"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:31 src/ggvutils.c:25
+msgid "Tabloid"
+msgstr "צהובון"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:32
+msgid "_Document Orientation"
+msgstr "יישור _מסמך"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:33
+msgid "_Document Size"
+msgstr "גודל ה_מסמך"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:34 src/ggv-ui.xml.h:30
+msgid "_Edit"
+msgstr "_עריכה"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:35 src/ggv-ui.xml.h:31
+msgid "_File"
+msgstr "_קובץ"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:36
+msgid "_First page"
+msgstr "עמוד _ראשון"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:37
+msgid "_Go"
+msgstr "_מעבר"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:38
+msgid "_Landscape"
+msgstr "ל_רוחב"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:39
+msgid "_Last page"
+msgstr "עמוד _אחרון"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:40
+msgid "_Next page"
+msgstr "עמוד ה_בא"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:41
+msgid "_Orientation"
+msgstr "_יישור"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:42
+msgid "_Portrait"
+msgstr "ל_אורך"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:43
+msgid "_Previous page"
+msgstr "העמוד ה_קודם"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:44
+msgid "_Print document"
+msgstr "ה_דפס מסמך"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:45
+msgid "_Print marked pages"
+msgstr "ה_דפס עמודים מסומנים"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:46
+msgid "_Save marked pages"
+msgstr "_שמור עמודים מסומנים"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:47
+msgid "_Seascape"
+msgstr "_נוף ימי"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:48
+msgid "_Size"
+msgstr "_גודל"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:49
+msgid "_Upside down"
+msgstr "_הפוך"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:50 src/ggv-ui.xml.h:36
+msgid "_View"
+msgstr "_תצוגה"
+
+#: bonobo/ggv-postscript-view.c:754
+#, c-format
+msgid ""
+"Unable to execute print command:\n"
+"%s"
+msgstr ""
+"לא ניתן להפעיל את פקודת ההדפסה:\n"
+"%s"
+
+#: bonobo/ggv-postscript-view.c:808
+msgid ""
+"No pages have been marked.\n"
+"Do you want to save the whole document?"
+msgstr ""
+"לא סומנו עמודים.\n"
+"האם ברצונך לשמור את כל המסמך?"
+
+#: bonobo/ggv-postscript-view.c:828
+msgid "Select a file to save pages as"
+msgstr "בחר קובץ כדי לשמור בשמו את העמודים"
+
+#: bonobo/ggv-postscript-view.c:840
+msgid ""
+"A file with this name already exists.\n"
+"Do you want to overwrite it?"
+msgstr ""
+"קובץ בשם זה כבר קיים.\n"
+"האם ברצונך להחליפו?"
+
+#: bonobo/ggv-postscript-view.c:879
+msgid ""
+"No pages have been marked.\n"
+"Do you want to print the whole document?"
+msgstr ""
+"לא סומנו עמודים.\n"
+"האם ברצונך להדפיס את כל המסמך?"
+
+#: bonobo/ggv-postscript-view.c:1790
+msgid "Display"
+msgstr "תצוגה"
+
+#: bonobo/ggv-postscript-view.c:1979
+msgid "GhostScript output"
+msgstr "פלט GhostScript"
+
+#: bonobo/ggv-postscript-view.c:2011
+msgid "Document title"
+msgstr "כותרת המסמך"
+
+#: bonobo/ggv-postscript-view.c:2015
+msgid "GGV control status"
+msgstr "מצב בקרה GGV"
+
+#: bonobo/ggv-postscript-view.c:2019
+msgid "Number of pages"
+msgstr "מספר עמודים"
+
+#: bonobo/ggv-postscript-view.c:2023
+msgid "Page names"
+msgstr "שמות העמודים"
+
+#: bonobo/ggv-postscript-view.c:2027
+msgid "Current page number"
+msgstr "מספר העמוד הנוכחי"
+
+#: bonobo/ggv-postscript-view.c:2031
+msgid "Document width"
+msgstr "רוחב המסמך"
+
+#: bonobo/ggv-postscript-view.c:2035
+msgid "Document height"
+msgstr "גובה המסמך"
+
+#: bonobo/ggv-postscript-view.c:2039
+msgid "Document orientation"
+msgstr "יישור המסמך"
+
+#: bonobo/ggv-postscript-view.c:2043
+msgid "Default orientation"
+msgstr "יישור ברירת מחדל"
+
+#: bonobo/ggv-postscript-view.c:2047
+msgid "Default size"
+msgstr "גודל ברירת מחדל"
+
+#: bonobo/ggv-postscript-view.c:2051
+msgid "Override document orientation"
+msgstr "החלף יישור מסמך"
+
+#: bonobo/ggv-postscript-view.c:2055
+msgid "Override document size"
+msgstr "החלף גודל מסמך"
+
+#: bonobo/ggv-postscript-view.c:2059 ggv.schemas.in.h:21
+msgid "Respect EOF comment"
+msgstr "כבד הערות EOF"
+
+#: bonobo/ggv-postscript-view.c:2063
+msgid "Antialiasing"
+msgstr "החלקת קצוות"
+
+#: bonobo/ggv-sidebar.c:328
+msgid "Toggle marked state of all pages"
+msgstr "מתג את מצב הסימון של כל העמודים"
+
+#: bonobo/ggv-sidebar.c:329
+msgid ""
+"Toggle marked state of all pages: previously marked pages will be unmarked "
+"and unmarked ones will become marked."
+msgstr ""
+"מתג את מצב הסימון של כל העמודים: העמודים שבעבר היו מסומנים יהיו לא מסומנים "
+"והלא מסומנים יהיו מסומנים."
+
+#: bonobo/ggv-sidebar.c:341
+msgid "Toggle marked state of odd pages"
+msgstr "מתג את מצב הסימון של העמודים האי-זוגיים"
+
+#: bonobo/ggv-sidebar.c:342
+msgid ""
+"Toggle marked state of odd pages: previously marked odd pages will be "
+"unmarked and unmarked ones will become marked."
+msgstr ""
+"מתג את מצב הסימון של העמודים האי-זוגיים.  העמודים האי-זוגיים שבעבר היו מסומנים לא "
+"יהיו מסומנים והלא מסומנים יהיו מסומנים."
+
+#: bonobo/ggv-sidebar.c:355
+msgid "Toggle marked state of even pages"
+msgstr "מתג את מצב הסימון של העמודים הזוגיים"
+
+#: bonobo/ggv-sidebar.c:356
+msgid ""
+"Toggle marked state of even pages: previously marked even pages will be "
+"unmarked and unmarked ones will become marked."
+msgstr ""
+"מתג את מצב הסימון של העמודים הזוגיים.  העמודים הזוגיים שבעבר היו מסומנים יהיו "
+"לא מסומנים והלא מסומנים יהיו מסומנים."
+
+#: bonobo/ggv-sidebar.c:369
+msgid "Clear marked state of all pages"
+msgstr "נקה את סימון המצב של כל העמודים"
+
+#: bonobo/ggv-sidebar.c:370
+msgid "Clear marked state of all pages: all pages will be unmarked."
+msgstr "נקה את סימון המצב של כל העמודים: כל העמודים יהיו לא מסומנים."
+
+#: ggv.desktop.in.h:1
+msgid "A Ghostscript frontend to visualize PostScript files"
+msgstr "חזית Ghostscrip להצגת קבצי PostScript"
+
+#: ggv.desktop.in.h:2
+msgid "GGV PostScript Viewer"
+msgstr "מציג GGV PostScript"
+
+#: ggv.schemas.in.h:1
+msgid "Antialiased rendering"
+msgstr "יצירת החלקת קצוות"
+
+#: ggv.schemas.in.h:2
+msgid "Antialiasing arguments"
+msgstr "ארגומנטי החלקת קצוות"
+
+#: ggv.schemas.in.h:3
+msgid "Autojump"
+msgstr "קפיצה אוטומטית"
+
+#: ggv.schemas.in.h:4
+msgid "Command line arguments for antialiasing."
+msgstr "ארגומנטי שורת הפקודה להחלקת הקצוות."
+
+#: ggv.schemas.in.h:5
+msgid "Command line used to execute the PostScript interpreter."
+msgstr "שורת הפקודה לשימוש להפעלת מפרש PostScript."
+
+#: ggv.schemas.in.h:6
+msgid "Coordinate units"
+msgstr "יחידות קואורדינטה"
+
+#: ggv.schemas.in.h:7
+msgid "Default document orientation"
+msgstr "יישור המסמך ברירת המחדל"
+
+#: ggv.schemas.in.h:8
+msgid "Default page size"
+msgstr "גודל העמוד ברירת מחדל"
+
+#: ggv.schemas.in.h:9
+msgid "Default zoom factor"
+msgstr "פקטור ההגדלה ברירת המחדל"
+
+#: ggv.schemas.in.h:10
+msgid ""
+"If true, the orientation specified by the document will be overriden with "
+"the default orientation."
+msgstr ""
+"אם אמת, היישור המצוין לפי המסמך יוחלף ביישור "
+"ברירת המחדל."
+
+#: ggv.schemas.in.h:11
+msgid "Override document specified orientation"
+msgstr "החלף את היישור המצוין במסמך"
+
+#: ggv.schemas.in.h:12
+msgid "Override document specified page size"
+msgstr "החלף את גודל העמוד המצוין במסמך"
+
+#: ggv.schemas.in.h:13
+msgid "PDF to DSC conversion command"
+msgstr "פקודת המרת PDF ל DSC"
+
+#: ggv.schemas.in.h:14
+msgid "PDF to PS conversion command"
+msgstr "פקודת המרת PDF ל PS"
+
+#: ggv.schemas.in.h:15
+msgid "Page flip"
+msgstr "היפוך עמוד"
+
+#: ggv.schemas.in.h:16
+msgid "Panel on right-hand side"
+msgstr "לוח בצד ימין"
+
+#: ggv.schemas.in.h:17
+msgid "Percentage of the viewable area to move when scrolling."
+msgstr "אחוז מהאזור הנראה להזזה בזמן גלילה."
+
+#: ggv.schemas.in.h:18
+msgid "Percentage of the viewable area to scroll"
+msgstr "אחוז מהאזור הנראה לגלילה"
+
+#: ggv.schemas.in.h:19
+msgid "PostScript interpreter command"
+msgstr "פקודת מפרש PostScript"
+
+#: ggv.schemas.in.h:20
+msgid "Printing command"
+msgstr "פקודת הדפסה"
+
+#: ggv.schemas.in.h:22
+msgid "Save window geometry"
+msgstr "שמור גאומטריית חלון"
+
+#: ggv.schemas.in.h:23
+msgid "Show menubar"
+msgstr "הצג שורת תפריטים"
+
+#: ggv.schemas.in.h:24
+msgid "Show previous visible area when scrolling"
+msgstr "הצג את החלק הנראה האחרון בזמן גלילה"
+
+#: ggv.schemas.in.h:25
+msgid "Show side panel"
+msgstr "הצג לוח צד"
+
+#: ggv.schemas.in.h:26
+msgid "Show statusbar"
+msgstr "הצג שורת מצב"
+
+#: ggv.schemas.in.h:27
+msgid "Show toolbar"
+msgstr "הצג סרגל כלים"
+
+#: ggv.schemas.in.h:28
+msgid "The command line used to convert PDF files to PostScript."
+msgstr "שורת הפקודה המשמשת להמרת קבצי PDF ל PostScript."
+
+#: ggv.schemas.in.h:29
+msgid "The command line used to create PostScript DSC files from PDF files."
+msgstr "שורת הפקודה המשמשת ליצירת קבצי PostScript DSC מקבצי PDF."
+
+#: ggv.schemas.in.h:30
+msgid "The command used to unpack files compressed with bzip2."
+msgstr "הפקודה המשמשת לפתיחת קבצים המכווצים עם bzip2."
+
+#: ggv.schemas.in.h:31
+msgid "The command used to unpack files compressed with gzip."
+msgstr "הפקודה המשמשת לפתיחת קבצים המכווצים עם gzip."
+
+#: ggv.schemas.in.h:32
+msgid ""
+"The default page size to use when no page size is specified by the document "
+"or when the user wishes to override the size specified in the document."
+msgstr ""
+"גודל העמוד ברירת המחדל לשימוש כאשר אף גודל עמוד לא מצוין על-ידי המסמך "
+"או כאשר המשתמש רוצה להחליף את הגודל המצוין במסמך."
+
+#: ggv.schemas.in.h:33
+msgid ""
+"The default zoom factor for the document. The value should belong to the "
+"interval [0.05, 30.0]."
+msgstr ""
+"פקטור הקירוב ברירת המחדל למסמך. הערך צריך להיות שייך "
+"לטווח [0.05, 30.0]."
+
+#: ggv.schemas.in.h:34
+msgid "The height of the viewer's window."
+msgstr "הגובה של חלון המציג."
+
+#: ggv.schemas.in.h:35
+msgid ""
+"The orientation to use when the document defines no orientation or when the "
+"user wishes to override the document specified orientation."
+msgstr ""
+"היישור לשימוש כאשר המסמך לא מגדיר יישור או כאשר המשתמש "
+"רוצה להחליף את היישור המצוין במסמך."
+
+#: ggv.schemas.in.h:36
+msgid "The shell command used to print files."
+msgstr "פקודת המעטפת המשמשת להדפסת קבצים."
+
+#: ggv.schemas.in.h:37
+msgid "The width of the viewer's window."
+msgstr "הרוחב של חלון המציג."
+
+#. toolbar style
+#: ggv.schemas.in.h:38 src/ggv-prefs-ui.c:828
+msgid "Toolbar style"
+msgstr "סגנון סרגל כלים"
+
+#: ggv.schemas.in.h:39
+msgid "Unbzip2 command"
+msgstr "פקודת Unbzip2"
+
+#: ggv.schemas.in.h:40
+msgid "Ungzip command"
+msgstr "פקודת Ungzip"
+
+#: ggv.schemas.in.h:41
+msgid "Units for the coordinate display."
+msgstr "יחידות לקואורדינטת התצוגה."
+
+#: ggv.schemas.in.h:42
+msgid "Viewer window height"
+msgstr "גובה חלון המציג"
+
+#: ggv.schemas.in.h:43
+msgid "Viewer window width"
+msgstr "רוחב חלון המציג"
+
+#: ggv.schemas.in.h:44
+msgid "Watch document for changes"
+msgstr "עקוב אחר המסמך לשינויים"
+
+#: ggv.schemas.in.h:45
+msgid "Whether GGV should automatically flip pages when you scroll to the edge."
+msgstr "האם GGV צריך אוטומטית להפוך עמודים כאשר אתה גולל לקצה."
+
+#: ggv.schemas.in.h:46
+msgid ""
+"Whether the PostScript display widget should poll the viewed file for "
+"changes and reload it if it changes."
+msgstr ""
+"האם פריט התצוגה של PostScript צריך לבדוק את הקובץ המוצג "
+"לשינויים ולטעון אותו מחדש אם הוא משתנה."
+
+#: ggv.schemas.in.h:47
+msgid ""
+"Whether the PostScript display widget should use its default page size "
+"instead of the one specified in the document."
+msgstr ""
+"האם פריט התצוגה של PostScript צריך להשתמש בגודל העמוד ברירת המחדל שלו "
+"במקום בזה שצוין במסמך."
+
+#: ggv.schemas.in.h:48
+msgid ""
+"Whether the PostScript display widget will respect the End Of File comment. "
+"If true, the widget will only parse the document until EOF comment."
+msgstr ""
+"האם פריט התצוגה של PostScript יכבד את פקודת End Of File (סוף הקובץ). "
+"אם אמת, הפריט יפרש את הקובץ רק עד הערת EOF."
+
+#: ggv.schemas.in.h:49
+msgid "Whether the control should jump to next page when using keyboard to scroll."
+msgstr "האם הבקר צריך לקפוץ לעמוד הבא כאשר משתמשים במקלדת לגלילה."
+
+#: ggv.schemas.in.h:50
+msgid "Whether the document should be rendered in an antialiased mode."
+msgstr "האם המסמך צריך להצטייר במצב החלקת קצוות."
+
+#: ggv.schemas.in.h:51
+msgid "Whether the menubar should be visible by default."
+msgstr "האם שורת התפריטים צריכה להיות נראית כברירת מחדל."
+
+#: ggv.schemas.in.h:52
+msgid "Whether the side panel should appear on the right of the display area."
+msgstr "האם לוח הצד צריך להופיע מימין לאזור ההצגה."
+
+#: ggv.schemas.in.h:53
+msgid "Whether the side panel should be visible by default."
+msgstr "האם לוח הצד צריך להיות נראה כברירת מחדל."
+
+#: ggv.schemas.in.h:54
+msgid "Whether the statusbar should be visible by default."
+msgstr "האם שורת המצב צריכה להיות נראית כברירת מחדל."
+
+#: ggv.schemas.in.h:55
+msgid ""
+"Whether the toolbar buttons show icons, text, both or use the GNOME-wide "
+"default."
+msgstr ""
+"האם כפתורי סרגל הכלים מראים סמלים, טקסט, שניהם או שמשתמשים בהגדרה "
+"ברירת המחדל הרחבה של GNOME."
+
+#: ggv.schemas.in.h:56
+msgid "Whether the toolbar should be visible by default."
+msgstr "האם סרגל הכלים צריך להיות נראה כברירת מחדל."
+
+#: ggv.schemas.in.h:57
+msgid ""
+"Whether the user wants to see a rectangle outlining the previously visible "
+"area when scrolling."
+msgstr ""
+"האם המשתמש רוצה לראות מלבן המתאר את האזור הנראה הקודם "
+"בזמן גלילה."
+
+#: ggv.schemas.in.h:58
+msgid "Whether the viewer should save and restore the window geometry."
+msgstr "האם המציג צריך לשמור ולשחזר את גאומטריית החלון."
+
+#: src/ggv-prefs-ui.c:513
+msgid "_Use GNOME defaults"
+msgstr "_השתמש בברירת המחדל של GNOME"
+
+#: src/ggv-prefs-ui.c:514
+msgid "Show _both icons and text"
+msgstr "הצג _גם סמלים וגם טקסט"
+
+#: src/ggv-prefs-ui.c:515
+msgid "Show only _icons"
+msgstr "הצג רק _סמלים"
+
+#: src/ggv-prefs-ui.c:516
+msgid "Show only t_ext"
+msgstr "הצג רק _טקסט"
+
+#: src/ggv-prefs-ui.c:552
+msgid "GGV Preferences"
+msgstr "העדפות GGV"
+
+#. zoom choice menu
+#: src/ggv-prefs-ui.c:563
+msgid "_Default Zoom:"
+msgstr "הגדלה _ברירת מחדל:"
+
+#. auto-fit choice menu
+#: src/ggv-prefs-ui.c:598
+msgid "A_uto-fit mode:"
+msgstr "מצב התאמה _אוטומטית:"
+
+#. units choice menu
+#: src/ggv-prefs-ui.c:630
+msgid "_Coordinate units:"
+msgstr "יחידות _שוות ערך:"
+
+#. size choice menu
+#: src/ggv-prefs-ui.c:662
+msgid "_Fallback page size:"
+msgstr "_שחזור גודל עמוד:"
+
+#. override media size
+#: src/ggv-prefs-ui.c:693
+msgid "Override _document size"
+msgstr "החלף גודל _מסמך"
+
+#. orientation choice menu
+#: src/ggv-prefs-ui.c:704
+msgid "Fallback _media orientation:"
+msgstr "שחזור יישור _מדיה:"
+
+#. override orientation media
+#: src/ggv-prefs-ui.c:734
+msgid "O_verride document orientation"
+msgstr "ה_חלף יישור מסמך"
+
+#. antialiasing
+#: src/ggv-prefs-ui.c:745
+msgid "A_ntialiasing"
+msgstr "ה_חלקת קצוות"
+
+#. respect EOF
+#: src/ggv-prefs-ui.c:756
+msgid "_Respect EOF comments"
+msgstr "_כבד הערות EOF"
+
+#. watch file
+#: src/ggv-prefs-ui.c:767
+msgid "_Watch file"
+msgstr "_צפה בקובץ"
+
+#: src/ggv-prefs-ui.c:777
+msgid "Document"
+msgstr "מסמך"
+
+#. show side panel
+#: src/ggv-prefs-ui.c:786
+msgid "_Show side panel"
+msgstr "_הצג לוח צד"
+
+#: src/ggv-prefs-ui.c:796
+msgid "_Put side panel on the right-hand side"
+msgstr "_שים את לוח הצד בצד ימין"
+
+#. show menubar
+#: src/ggv-prefs-ui.c:807
+msgid "Show _menubar"
+msgstr "הצג _תפריט"
+
+#. show toolbar
+#: src/ggv-prefs-ui.c:817
+msgid "Show _toolbar"
+msgstr "הצג _סרגל כלים"
+
+#. show statusbar
+#: src/ggv-prefs-ui.c:850
+msgid "Show statusba_r"
+msgstr "הצג _שורת מצב"
+
+#. save geometry
+#: src/ggv-prefs-ui.c:861
+msgid "Save _geometry"
+msgstr "שמור _גאומטריה"
+
+#: src/ggv-prefs-ui.c:871
+msgid "Layout"
+msgstr "סידור"
+
+#. auto jump to beginning of page
+#: src/ggv-prefs-ui.c:881
+msgid "_Jump to beginning of page"
+msgstr "_קפוץ להתחלת העמוד"
+
+#. automatically flip pages
+#: src/ggv-prefs-ui.c:891
+msgid "Automatically _flip pages"
+msgstr "ה_פוך עמודים אוטומטית"
+
+#. show previously visible part
+#: src/ggv-prefs-ui.c:902
+msgid "Outline _last visible part when scrolling"
+msgstr "מתאר החלק הנראה ה_אחרון בזמן הגלילה"
+
+#: src/ggv-prefs-ui.c:916
+msgid "Amount of _visible area to scroll"
+msgstr "כמות האזור ה_נראה לגלילה"
+
+#: src/ggv-prefs-ui.c:933
+msgid "Navigation"
+msgstr "ניווט"
+
+#. interpreter
+#: src/ggv-prefs-ui.c:942
+msgid "_Interpreter:"
+msgstr "_מפרש:"
+
+#. antialiasing
+#: src/ggv-prefs-ui.c:962
+msgid "A_ntialiasing:"
+msgstr "ה_חלקת קצוות:"
+
+#. PDF->DSC command
+#: src/ggv-prefs-ui.c:982
+msgid "Convert _PDF to DSC file:"
+msgstr "המר _PDF לקובץ DSC:"
+
+#. scan PDF command
+#: src/ggv-prefs-ui.c:1002
+msgid "Convert _PDF to PS:"
+msgstr "המר _PDF ל PS:"
+
+#. unzip command: gzip
+#: src/ggv-prefs-ui.c:1022
+msgid "_Gzip:"
+msgstr "_Gzip:"
+
+#. unzip command: bzip2
+#: src/ggv-prefs-ui.c:1042
+msgid "_Bzip2:"
+msgstr "_Bzip2:"
+
+#: src/ggv-prefs-ui.c:1061
+msgid "Ghostscript"
+msgstr "Ghostscript"
+
+#. print command
+#: src/ggv-prefs-ui.c:1070
+msgid "_Print command:"
+msgstr "פקודת ה_דפסה:"
+
+#: src/ggv-prefs-ui.c:1092
+msgid "Printing"
+msgstr "הדפסה"
+
+#: src/ggv-ui.xml.h:1
+msgid "About this application"
+msgstr "אודות יישום זה"
+
+#: src/ggv-ui.xml.h:2
+msgid "Cancel"
+msgstr "ביטול"
+
+#: src/ggv-ui.xml.h:3
+msgid "Close"
+msgstr "סגור"
+
+#: src/ggv-ui.xml.h:4
+msgid "Close this window"
+msgstr "סגור חלון זה"
+
+#: src/ggv-ui.xml.h:5
+msgid "E_xit"
+msgstr "_יציאה"
+
+#: src/ggv-ui.xml.h:6
+msgid "Exit the program"
+msgstr "צא מהתוכנית"
+
+#: src/ggv-ui.xml.h:7
+msgid "Fullscreen mode"
+msgstr "מצב מסך מלא"
+
+#: src/ggv-ui.xml.h:8
+msgid "Help for this application"
+msgstr "עזרה ליישום זה"
+
+#: src/ggv-ui.xml.h:9
+msgid "New _window"
+msgstr "_חלון חדש"
+
+#: src/ggv-ui.xml.h:10
+msgid "New window"
+msgstr "חלון חדש"
+
+#: src/ggv-ui.xml.h:11
+msgid "Open"
+msgstr "פתיחה"
+
+#: src/ggv-ui.xml.h:12
+msgid "Open a new PostScript document"
+msgstr "פתח מסמך PostScript חדש"
+
+#: src/ggv-ui.xml.h:13
+msgid "Open a new window"
+msgstr "פתח חלון חדש"
+
+#: src/ggv-ui.xml.h:14
+msgid "Open in new window"
+msgstr "פתח בחלון חדש"
+
+#: src/ggv-ui.xml.h:15
+msgid "Open in this window"
+msgstr "פתח בחלון הנוכחי"
+
+#: src/ggv-ui.xml.h:16
+msgid "Reload"
+msgstr "טען מחדש"
+
+#: src/ggv-ui.xml.h:17
+msgid "Reload current document"
+msgstr "טען מחדש את המסמך הנוכחי"
+
+#: src/ggv-ui.xml.h:18
+msgid "Show Side_bar"
+msgstr "הצג סרגל _צד"
+
+#: src/ggv-ui.xml.h:19
+msgid "Show _Menus"
+msgstr "הצג _תפריטים"
+
+#: src/ggv-ui.xml.h:20
+msgid "Show _Statusbar"
+msgstr "הצג _שורת מצב"
+
+#: src/ggv-ui.xml.h:21
+msgid "Show _Toolbar"
+msgstr "הצג _סרגל כלים"
+
+#: src/ggv-ui.xml.h:22
+msgid "Show/hide the menus"
+msgstr "הצג/הסתר תפריטים"
+
+#: src/ggv-ui.xml.h:23
+msgid "Show/hide the sidebar"
+msgstr "הצג/הסתר סרגל צד"
+
+#: src/ggv-ui.xml.h:24
+msgid "Show/hide the statusbar"
+msgstr "הצג/הסתר את שורת המצב"
+
+#: src/ggv-ui.xml.h:25
+msgid "Show/hide the toolbar"
+msgstr "הצג/הסתר סרגל כלים"
+
+#: src/ggv-ui.xml.h:26
+msgid "Toggle fullscreen mode"
+msgstr "מתג מצב מסך-מלא"
+
+#: src/ggv-ui.xml.h:27
+msgid "_About..."
+msgstr "_אודות..."
+
+#: src/ggv-ui.xml.h:28
+msgid "_Close"
+msgstr "_סגור"
+
+#: src/ggv-ui.xml.h:29
+msgid "_Contents"
+msgstr "_תכנים"
+
+#: src/ggv-ui.xml.h:32
+msgid "_Help"
+msgstr "_עזרה"
+
+#: src/ggv-ui.xml.h:33
+msgid "_Layout"
+msgstr "_סידור"
+
+#: src/ggv-ui.xml.h:34
+msgid "_Open"
+msgstr "_פתיחה"
+
+#: src/ggv-ui.xml.h:35
+msgid "_Reload"
+msgstr "_טעינה מחדש"
+
+#: src/ggv-window.c:402 src/ggv-window.c:951
+msgid "GGV: no document loaded"
+msgstr "GGV: לא נטענו מסמכים"
+
+#: src/ggv-window.c:434
+msgid "Select a PostScript document"
+msgstr "בחר מסמך PostScript"
+
+#: src/ggv-window.c:443
+#, c-format
+msgid ""
+"Unable to load file:\n"
+"%s"
+msgstr ""
+"לא ניתן לטעון קובץ:\n"
+"%s"
+
+#: src/ggv-window.c:612
+msgid "Jaka Mocnik (current maintainer)"
+msgstr "Jaka Mocnik (מתחזק נוכחי)"
+
+#: src/ggv-window.c:622
+msgid "And many more..."
+msgstr "ועוד רבים אחרים..."
+
+#: src/ggv-window.c:629
+msgid "translator_credits"
+msgstr ""
+"גיל אשר\n"
+"dolfin@rpg.org.il\n"
+"\n"
+"פרויקט linBrew\n"
+"http://linbrew.sourceforge.net"
+
+#: src/ggv-window.c:646
+msgid "Gnome Ghostview"
+msgstr "Gnome Ghostview"
+
+#: src/ggv-window.c:649
+msgid "The GNOME PostScript document previewer"
+msgstr "מציג מסמכי PostScript של GNOME"
+
+#: src/ggv-window.c:1131
+msgid "GGV: "
+msgstr "GGV: "
+
+#: src/ggvutils.c:52
+msgid "Portrait"
+msgstr "לאורך"
+
+#: src/ggvutils.c:53
+msgid "Landscape"
+msgstr "לרוחב"
+
+#: src/ggvutils.c:54
+msgid "Upside Down"
+msgstr "הפוך"
+
+#: src/ggvutils.c:55
+msgid "Seascape"
+msgstr "נוף ימי"
+
+#: src/ggvutils.c:63
+msgid "inch"
+msgstr "אינץ'"
+
+#: src/ggvutils.c:64
+msgid "mm"
+msgstr "מ\"מ"
+
+#: src/ggvutils.c:65
+msgid "cm"
+msgstr "ס\"מ"
+
+#: src/ggvutils.c:66
+msgid "point"
+msgstr "נקודה"
+
+#: src/ggvutils.c:89
+msgid "None"
+msgstr "ללא"
+
+#: src/ggvutils.c:89
+msgid "Fit to page width"
+msgstr "התאם לרוחב העמוד"
+
+#: src/ggvutils.c:89
+msgid "Fit to page size"
+msgstr "התאם לגודל העמוד"
+
+#: src/ggvutils.c:297
+#, c-format
+msgid "Unable to load ggv stock icon '%s'\n"
+msgstr "לא ניתן לטעון את מלאי הסמלים של ggv '%s'\n"
+
+#: src/gtkgs.c:357
+msgid "No document loaded."
+msgstr "לא נטענו מסמכים."
+
+#: src/gtkgs.c:475
+msgid "File is not a valid PostScript document."
+msgstr "הקובץ איננו מסמך PostScript תקני."
+
+#: src/gtkgs.c:1020
+msgid "Broken pipe."
+msgstr "צינור שבור."
+
+#: src/gtkgs.c:1209
+msgid "Interpreter failed."
+msgstr "המפרש נכשל."
+
+#. report error
+#: src/gtkgs.c:1312
+#, c-format
+msgid "Error while decompressing file %s:\n"
+msgstr "שגיאה בזמן הרחבת הקובץ %s:\n"
+
+#: src/gtkgs.c:1424
+#, c-format
+msgid "Error while converting pdf file %s:\n"
+msgstr "שגיאה בזמן המרת קובץ PDF %s:\n"
+
+#: src/gtkgs.c:1758
+#, c-format
+msgid "Cannot open file %s.\n"
+msgstr "לא ניתן לפתוח הקובץ %s.\n"
+
+#: src/gtkgs.c:1760
+msgid "File is not readable."
+msgstr "הקובץ אינו קריא."
+
+#: src/gtkgs.c:1781
+#, c-format
+msgid "Error while scanning file %s\n"
+msgstr "שגיאה בזמן סריקת הקובץ %s\n"
+
+#: src/gtkgs.c:1784
+msgid "The file is not a PostScript document."
+msgstr "הקובץ איננו מסמך PostScript."
+
+#: src/gtkgs.c:1815
+msgid "Document loaded."
+msgstr "המסמך נטען."
+
+#: src/main.c:57
+#, c-format
+msgid "Invalid geometry string \"%s\"\n"
+msgstr "מחרוזת גאומטריה שגויה \"%s\"\n"
+
+#: src/main.c:175
+msgid "Specify the number of empty windows to open."
+msgstr "ציין את מספר החלונות הריקים לפתיחה."
+
+#: src/main.c:176
+msgid "Number of empty windows"
+msgstr "מספר חלונות ריקים"
+
+#: src/main.c:178
+msgid "X geometry specification (see \"X\" man page)."
+msgstr "מפרט גאומטרית X (ראה עמודי המדריך של \"X\")."
+
+#: src/main.c:179
+msgid "GEOMETRY"
+msgstr "גאומטריה"
+
+#: src/main.c:225
+msgid "Could not initialize Bonobo!\n"
+msgstr "לא ניתן לאתחל את Bonobo!\n"
+
+#~ msgid "GGV _Preferences"
+#~ msgstr "_העדפות GGV"
+

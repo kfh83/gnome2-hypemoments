@@ -1,0 +1,141 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="libedataserver-ETrie">
+<refmeta>
+<refentrytitle>ETrie</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>LIBEDATASERVER Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>ETrie</refname><refpurpose>A trie data structure.</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+#include &lt;libedataserver/e-trie.h&gt;
+
+
+            <link linkend="ETrie">ETrie</link>;
+
+<link linkend="ETrie">ETrie</link>*      <link linkend="e-trie-new">e_trie_new</link>                      (<link linkend="gboolean">gboolean</link> icase);
+<link linkend="void">void</link>        <link linkend="e-trie-free">e_trie_free</link>                     (<link linkend="ETrie">ETrie</link> *trie);
+
+<link linkend="void">void</link>        <link linkend="e-trie-add">e_trie_add</link>                      (<link linkend="ETrie">ETrie</link> *trie,
+                                             const <link linkend="char">char</link> *pattern,
+                                             <link linkend="int">int</link> pattern_id);
+const <link linkend="char">char</link>* <link linkend="e-trie-search">e_trie_search</link>                   (<link linkend="ETrie">ETrie</link> *trie,
+                                             const <link linkend="char">char</link> *buffer,
+                                             <link linkend="size-t">size_t</link> buflen,
+                                             <link linkend="int">int</link> *matched_id);
+</synopsis>
+</refsynopsisdiv>
+
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+
+</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="ETrie"/>ETrie</title>
+<indexterm><primary>ETrie</primary></indexterm><programlisting>typedef struct _ETrie ETrie;</programlisting>
+<para>
+A trie data structure.</para>
+<para>
+
+</para></refsect2>
+<refsect2>
+<title><anchor id="e-trie-new"/>e_trie_new ()</title>
+<indexterm><primary>e_trie_new</primary></indexterm><programlisting><link linkend="ETrie">ETrie</link>*      e_trie_new                      (<link linkend="gboolean">gboolean</link> icase);</programlisting>
+<para>
+Creates a new <link linkend="ETrie"><type>ETrie</type></link>. If <parameter>icase</parameter> is <literal>TRUE</literal>, then pattern matching
+done by the ETrie will be case insensitive.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>icase</parameter>&nbsp;:</term>
+<listitem><simpara> Case sensitivity for the <link linkend="ETrie"><type>ETrie</type></link>.
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> The newly-created <link linkend="ETrie"><type>ETrie</type></link>.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e-trie-free"/>e_trie_free ()</title>
+<indexterm><primary>e_trie_free</primary></indexterm><programlisting><link linkend="void">void</link>        e_trie_free                     (<link linkend="ETrie">ETrie</link> *trie);</programlisting>
+<para>
+Frees the memory associated with the <link linkend="ETrie"><type>ETrie</type></link> <parameter>trie</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>trie</parameter>&nbsp;:</term>
+<listitem><simpara> The <link linkend="ETrie"><type>ETrie</type></link> to free.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e-trie-add"/>e_trie_add ()</title>
+<indexterm><primary>e_trie_add</primary></indexterm><programlisting><link linkend="void">void</link>        e_trie_add                      (<link linkend="ETrie">ETrie</link> *trie,
+                                             const <link linkend="char">char</link> *pattern,
+                                             <link linkend="int">int</link> pattern_id);</programlisting>
+<para>
+Add a new pattern to the <link linkend="ETrie"><type>ETrie</type></link> <parameter>trie</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>trie</parameter>&nbsp;:</term>
+<listitem><simpara> The <link linkend="ETrie"><type>ETrie</type></link> to add a pattern to.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>pattern</parameter>&nbsp;:</term>
+<listitem><simpara> The pattern to add.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>pattern_id</parameter>&nbsp;:</term>
+<listitem><simpara> The id to use for the pattern.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e-trie-search"/>e_trie_search ()</title>
+<indexterm><primary>e_trie_search</primary></indexterm><programlisting>const <link linkend="char">char</link>* e_trie_search                   (<link linkend="ETrie">ETrie</link> *trie,
+                                             const <link linkend="char">char</link> *buffer,
+                                             <link linkend="size-t">size_t</link> buflen,
+                                             <link linkend="int">int</link> *matched_id);</programlisting>
+<para>
+Try to match the string <parameter>buffer</parameter> with a pattern in <parameter>trie</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>trie</parameter>&nbsp;:</term>
+<listitem><simpara> The <link linkend="ETrie"><type>ETrie</type></link> to search in.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>buffer</parameter>&nbsp;:</term>
+<listitem><simpara> The string to match against a pattern in <parameter>trie</parameter>.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>buflen</parameter>&nbsp;:</term>
+<listitem><simpara> The length of <parameter>buffer</parameter>.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>matched_id</parameter>&nbsp;:</term>
+<listitem><simpara> An integer address to store the matched pattern id in.
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> The matched pattern, or <literal>NULL</literal> if no pattern is matched.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+
+
+
+</refentry>

@@ -1,0 +1,82 @@
+<refentry id="libbonobo-bonobo-moniker-context">
+<refmeta>
+<refentrytitle>bonobo-moniker-context</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>LIBBONOBO Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>bonobo-moniker-context</refname><refpurpose></refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+            <link linkend="BonoboMonikerContext">BonoboMonikerContext</link>;
+            <link linkend="BonoboMonikerContextClass">BonoboMonikerContextClass</link>;
+<link linkend="BonoboObject">BonoboObject</link>* <link linkend="bonobo-moniker-context-new">bonobo_moniker_context_new</link>    (void);
+
+
+</synopsis>
+</refsynopsisdiv>
+
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+
+</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="BonoboMonikerContext"/>BonoboMonikerContext</title>
+<indexterm><primary>BonoboMonikerContext</primary></indexterm><programlisting>typedef struct {
+	BonoboObject parent;
+
+	BonoboMonikerContextPrivate *priv;
+} BonoboMonikerContext;
+</programlisting>
+<para>
+
+</para></refsect2>
+<refsect2>
+<title><anchor id="BonoboMonikerContextClass"/>BonoboMonikerContextClass</title>
+<indexterm><primary>BonoboMonikerContextClass</primary></indexterm><programlisting>typedef struct {
+	BonoboObjectClass parent;
+
+	POA_Bonobo_MonikerContext__epv epv;
+} BonoboMonikerContextClass;
+</programlisting>
+<para>
+
+</para></refsect2>
+<refsect2>
+<title><anchor id="bonobo-moniker-context-new"/>bonobo_moniker_context_new ()</title>
+<indexterm><primary>bonobo_moniker_context_new</primary></indexterm><programlisting><link linkend="BonoboObject">BonoboObject</link>* bonobo_moniker_context_new    (void);</programlisting>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara>
+
+
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+
+
+
+</refentry>

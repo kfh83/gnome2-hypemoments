@@ -1,0 +1,1248 @@
+# translation of ggv.HEAD.hi.po to Hindi
+# translation of ggv.hi.po to Hindi
+# Ghost View PDF reader hindi Translation.
+# Copyright (C) 2003 Ambuj Varshney
+# This file is distributed under the same license as the Indlinux files package.
+# Ambuj Varshney <ambuj_v@users.sourceforge.net>, 2003.
+# G Karunakar <karunakar@freedomink.org>, 2003.
+# Ravishankar Shrivastava <raviratlami@yahoo.com>, 2004.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ggv.HEAD.hi\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-07-21 18:13+0530\n"
+"PO-Revision-Date: 2004-07-03 12:42+0530\n"
+"Last-Translator: Ravishankar Shrivastava <raviratlami@yahoo.com>\n"
+"Language-Team: Hindi <indlinux-hindi@lists.sourceforge.net>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.3\n"
+
+#: bonobo/GNOME_GGV.server.in.in.h:1
+msgid "GGV PostScript Document Control"
+msgstr "जीजीवी पोस्टस्क्रिप्ट दस्तावेज़ नियंत्रण"
+
+#: bonobo/GNOME_GGV.server.in.in.h:2
+msgid "GGV PostScript View"
+msgstr "जीजीवी पोस्टस्क्रिप्ट दृश्य"
+
+#: bonobo/GNOME_GGV.server.in.in.h:3
+msgid "GGV PostScript viewer factory"
+msgstr "जीजीवी पोस्टस्क्रिप्ट प्रदर्शक फैक्टरी"
+
+#: bonobo/ggv-control-ui.xml.h:2
+#, no-c-format
+msgid "15_0%"
+msgstr "१५_०%"
+
+#: bonobo/ggv-control-ui.xml.h:3
+msgid "1:1"
+msgstr "१:१"
+
+#: bonobo/ggv-control-ui.xml.h:5
+#, no-c-format
+msgid "25%"
+msgstr "२५%"
+
+#: bonobo/ggv-control-ui.xml.h:6
+msgid "Change zoom factor to default"
+msgstr "ज़ूम फैक्टर डिफ़ॉल्ट पर बदलें"
+
+#: bonobo/ggv-control-ui.xml.h:7
+msgid "Decrease zoom factor"
+msgstr "ज़ूम फैक्टर कम करें"
+
+#: bonobo/ggv-control-ui.xml.h:8
+msgid "Fit"
+msgstr "अनुरूप"
+
+#: bonobo/ggv-control-ui.xml.h:9
+msgid "Fit Width"
+msgstr "चौड़ाई अनुरूप करें"
+
+#: bonobo/ggv-control-ui.xml.h:10
+msgid "Fit _Width"
+msgstr "चौड़ाई अनुरूप करें (_W)"
+
+#: bonobo/ggv-control-ui.xml.h:11
+msgid "Fit to Page _Size"
+msgstr "पृष्ठ आकार में अनुरूप करें (_S)"
+
+#: bonobo/ggv-control-ui.xml.h:12
+msgid "Fit to Page _Width"
+msgstr "पृष्ठ चौड़ाई में अनुरूप करें (_W)"
+
+#: bonobo/ggv-control-ui.xml.h:13
+msgid "In"
+msgstr "अन्दर"
+
+#: bonobo/ggv-control-ui.xml.h:14
+msgid "Increase zoom factor"
+msgstr "ज़ूम फ़ैक्टर बढ़ाएँ"
+
+#: bonobo/ggv-control-ui.xml.h:15
+msgid "Other"
+msgstr "अन्य"
+
+#: bonobo/ggv-control-ui.xml.h:16
+msgid "Out"
+msgstr "बाहर"
+
+#: bonobo/ggv-control-ui.xml.h:17
+msgid "Zoom _In"
+msgstr "बड़ा आकार (_I)"
+
+#: bonobo/ggv-control-ui.xml.h:18
+msgid "Zoom _Out"
+msgstr "छोटा आकार (_O)"
+
+#: bonobo/ggv-control-ui.xml.h:19
+msgid "Zoom the page to be as wide as the window"
+msgstr "जितना चौड़ा विंडो है पृष्ठ उतना ही ज़ूम करें"
+
+#: bonobo/ggv-control-ui.xml.h:20
+msgid "Zoom the page to fit in the window"
+msgstr "पृष्ठ ज़ूम करें ताकि विंडो के अनुरूप हो जाए"
+
+#: bonobo/ggv-control-ui.xml.h:22
+#, no-c-format
+msgid "_100%"
+msgstr "_१००%"
+
+#: bonobo/ggv-control-ui.xml.h:24
+#, no-c-format
+msgid "_200%"
+msgstr "_200%"
+
+#: bonobo/ggv-control-ui.xml.h:26
+#, no-c-format
+msgid "_400%"
+msgstr "_४००%"
+
+#: bonobo/ggv-control-ui.xml.h:28
+#, no-c-format
+msgid "_50%"
+msgstr "_५०%"
+
+#: bonobo/ggv-control-ui.xml.h:30
+#, no-c-format
+msgid "_75%"
+msgstr "_७५%"
+
+#: bonobo/ggv-control-ui.xml.h:31
+msgid "_Auto-fit"
+msgstr "स्वचालित अनुरूप (_A)"
+
+#: bonobo/ggv-control-ui.xml.h:32
+msgid "_Default Zoom"
+msgstr "डिफ़ॉल्ट ज़ूम (_D)"
+
+#: bonobo/ggv-control-ui.xml.h:33
+msgid "_Fit Window"
+msgstr "विंडो अनुरूप करें (_F)"
+
+#: bonobo/ggv-control-ui.xml.h:34
+msgid "_No Auto-fit"
+msgstr "स्वचालित अनुरूप नहीं करें (_N)"
+
+#: bonobo/ggv-control-ui.xml.h:35
+msgid "_Zoom"
+msgstr "ज़ूम (_Z)"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:1 src/ggvutils.c:40
+msgid "10x14"
+msgstr "१०X१४"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:2 src/ggvutils.c:30
+msgid "A0"
+msgstr "ए0"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:3 src/ggvutils.c:31
+msgid "A1"
+msgstr "ए१"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:4 src/ggvutils.c:32
+msgid "A2"
+msgstr "ए२"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:5 src/ggvutils.c:33
+msgid "A3"
+msgstr "ए३"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:6 src/ggvutils.c:34
+msgid "A4"
+msgstr "ए४"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:7 src/ggvutils.c:35
+msgid "A5"
+msgstr "ए५"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:8 src/ggvutils.c:36
+msgid "B4"
+msgstr "बी४"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:9 src/ggvutils.c:37
+msgid "B5"
+msgstr "बी५"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:10 src/ggvutils.c:23
+msgid "BBox"
+msgstr "बी-बाक्स"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:11 src/ggvutils.c:29
+msgid "Executive"
+msgstr "एक्ज़ीक्यूटिव"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:12
+msgid "First"
+msgstr "प्रथम"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:13 src/ggvutils.c:38
+msgid "Folio"
+msgstr "फ़ोलिओ"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:14
+msgid "Go to first page"
+msgstr "प्रथम पृष्ठ में जाएँ"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:15
+msgid "Go to last page"
+msgstr "अंतिम पृष्ठ में जाएँ"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:16
+msgid "Go to next page"
+msgstr "अगले पृष्ठ में जाएँ"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:17
+msgid "Go to previous page"
+msgstr "पिछ्ले पृष्ठ में जाएँ"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:18
+msgid "Last"
+msgstr "अंतिम"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:19 src/ggvutils.c:26
+msgid "Ledger"
+msgstr "लेजर"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:20 src/ggvutils.c:27
+msgid "Legal"
+msgstr "लीगल"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:21 src/ggvutils.c:24
+msgid "Letter"
+msgstr "लैटर"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:22
+msgid "Next"
+msgstr "अगला"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:23
+msgid "Open the preferences dialog"
+msgstr "वरीयताएँ संवाद खोलें"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:24
+msgid "Post_Script Viewer Preferences"
+msgstr "पोस्टस्क्रिप्ट प्रदर्शक वरीयताएँ (_S)"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:25
+msgid "Prev"
+msgstr "पिछला"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:26
+#, fuzzy
+msgid "Print"
+msgstr "मुद्रण कर रहे"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:27
+msgid "Print marked pages"
+msgstr "चिह्नित पृष्ठ मुद्रित करें"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:28
+msgid "Print the whole document"
+msgstr "पूरा दस्तावेज़ मुद्रित करें"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:29 src/ggvutils.c:39
+msgid "Quarto"
+msgstr "क्वार्टो"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:30
+msgid "Save marked pages to a file"
+msgstr "चिह्नित पृष्ठों को फ़ाइल में सहेजें"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:31 src/ggvutils.c:28
+msgid "Statement"
+msgstr "स्टेटमेन्ट"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:32 src/ggvutils.c:25
+msgid "Tabloid"
+msgstr "टेबलायड"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:33
+msgid "_Document Orientation"
+msgstr "दस्तावेज़ दिशानिर्धारण (_D)"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:34
+msgid "_Document Size"
+msgstr "दास्तावेज़ आकार (_D)"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:35 src/ggv-ui.xml.h:23
+msgid "_Edit"
+msgstr "संपादन (_E)"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:36 src/ggv-ui.xml.h:24
+msgid "_File"
+msgstr "फ़ाइल (_F)"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:37
+msgid "_First page"
+msgstr "प्रथम पृष्ठ (_F)"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:38
+msgid "_Go"
+msgstr "जाएँ (_G)"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:39
+msgid "_Landscape"
+msgstr "आड़ा (_L)"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:40
+msgid "_Last page"
+msgstr "पिछला पृष्ठ (_L)"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:41
+msgid "_Next page"
+msgstr "अगला पृष्ठ (_N)"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:42
+msgid "_Orientation"
+msgstr "दिशा निर्धारण (_O)"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:43
+msgid "_Portrait"
+msgstr "खड़ा (_P)"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:44
+msgid "_Previous page"
+msgstr "पिछला पृष्ठ (_P)"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:45
+msgid "_Print document"
+msgstr "दास्तावेज़ मुद्रित करें (_P)"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:46
+msgid "_Print marked pages"
+msgstr "चिह्नित पृष्ठों को मुद्रित करें (_P)"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:47
+msgid "_Save marked pages"
+msgstr "चिह्नित पृष्ठों को सहेजें (_S)"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:48
+msgid "_Seascape"
+msgstr "सीस्केप (_S)"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:49
+msgid "_Size"
+msgstr "आकार (_S)"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:50
+msgid "_Upside down"
+msgstr "ऊपर का नीचे (_U)"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:51 src/ggv-ui.xml.h:30
+msgid "_View"
+msgstr "देखें (_V)"
+
+#: bonobo/ggv-postscript-view.c:816
+#, c-format
+msgid ""
+"Unable to execute print command:\n"
+"%s"
+msgstr ""
+"मुद्रण कमांड कार्यान्वित नहीं किया जा सका:\n"
+"%s"
+
+#: bonobo/ggv-postscript-view.c:877
+msgid ""
+"No pages have been marked.\n"
+"Do you want to save the whole document?"
+msgstr ""
+"कोई पृष्ठ पर चिह्नित नहीं है.\n"
+"क्या आप पूरा दस्तावेज़ सहेजना चाह्ते हैं?"
+
+#: bonobo/ggv-postscript-view.c:906
+msgid "Select a file to save pages as"
+msgstr "फ़ाइल चुनें जिसमें पृष्ठ के रूप में सहेजना है"
+
+#: bonobo/ggv-postscript-view.c:914 src/ggv-window.c:339
+msgid "PostScript Documents"
+msgstr "पोस्टस्क्रिप्ट दस्तावेज़"
+
+#: bonobo/ggv-postscript-view.c:920 src/ggv-window.c:345
+msgid "All Files"
+msgstr "सभी फ़ाइलें"
+
+#: bonobo/ggv-postscript-view.c:959
+msgid ""
+"A file with this name already exists.\n"
+"Do you want to overwrite it?"
+msgstr ""
+"इस नाम की फ़ाइल पहले से मौज़ूद है.\n"
+" क्या आप उसके उपर लिखना चाह्ते हैं?"
+
+#: bonobo/ggv-postscript-view.c:1004
+msgid ""
+"No pages have been marked.\n"
+"Do you want to print the whole document?"
+msgstr ""
+"कोई पृष्ठ पर चिह्नित नहीं है.\n"
+" क्या आप पूरा दस्तावेज़ मुद्रित करना चाह्ते हैं?"
+
+#: bonobo/ggv-postscript-view.c:2059
+msgid "GhostScript output"
+msgstr "घोस्टस्क्रिप्ट आउटपुट"
+
+#: bonobo/ggv-postscript-view.c:2091
+msgid "Document title"
+msgstr "दास्तावेज़ शीर्षक"
+
+#: bonobo/ggv-postscript-view.c:2095
+msgid "GGV control status"
+msgstr "जीजीवी कंट्रोल स्थिति"
+
+#: bonobo/ggv-postscript-view.c:2099
+msgid "Number of pages"
+msgstr "पृष्ठों की संख्या"
+
+#: bonobo/ggv-postscript-view.c:2103
+msgid "Page names"
+msgstr "पृष्ठ नाम"
+
+#: bonobo/ggv-postscript-view.c:2107
+msgid "Current page number"
+msgstr "वर्तमान पृष्ठ क्रमांक"
+
+#: bonobo/ggv-postscript-view.c:2111
+msgid "Document width"
+msgstr "दास्तावेज़ चौड़ाई"
+
+#: bonobo/ggv-postscript-view.c:2115
+msgid "Document height"
+msgstr "दस्तावेज़ ऊँचाई"
+
+#: bonobo/ggv-postscript-view.c:2119
+msgid "Document orientation"
+msgstr "दस्तावेज़ दिशानिर्धारण"
+
+#: bonobo/ggv-postscript-view.c:2123
+msgid "Default orientation"
+msgstr "डिफ़ॉल्ट दिशानिर्धारण"
+
+#: bonobo/ggv-postscript-view.c:2127
+msgid "Default size"
+msgstr "डिफ़ॉल्ट आकार"
+
+#: bonobo/ggv-postscript-view.c:2131
+msgid "Override document orientation"
+msgstr "दस्तावेज़ दिशानिर्धारण ओवरराइड करें"
+
+#: bonobo/ggv-postscript-view.c:2135
+msgid "Override document size"
+msgstr "दस्तावेज़ आकार ओवरराइड करें"
+
+#: bonobo/ggv-postscript-view.c:2139 ggv.schemas.in.h:21
+msgid "Respect EOF comment"
+msgstr "ईओएफ़ टिप्पणी का आदर करें"
+
+#: bonobo/ggv-postscript-view.c:2143
+msgid "Antialiasing"
+msgstr "एन्टीअलियासिंग"
+
+#: bonobo/ggv-sidebar.c:331
+msgid "Toggle marked state of all pages"
+msgstr "सभी पृष्ठों के चिह्नित स्थिति टॉगल करें"
+
+#: bonobo/ggv-sidebar.c:332
+msgid ""
+"Toggle marked state of all pages: previously marked pages will be unmarked "
+"and unmarked ones will become marked."
+msgstr ""
+"सभी पृष्ठों के चिह्नित स्थिति टॉगल करें: पिछले चिह्नित पृष्ठ अचिह्नित होंगे तथा अचिह्नित हो "
+"जाएँगे चिह्नित."
+
+#: bonobo/ggv-sidebar.c:344
+msgid "Toggle marked state of odd pages"
+msgstr "विषम पृष्ठों के चिह्नित स्थिति टॉगल करें"
+
+#: bonobo/ggv-sidebar.c:345
+msgid ""
+"Toggle marked state of odd pages: previously marked odd pages will be "
+"unmarked and unmarked ones will become marked."
+msgstr ""
+"विषम पृष्ठों के चिह्नित स्थिति टॉगल करें: पिछला चिह्नित विषम पृष्ठ अचिह्नित होंगे तथा "
+"अचिह्नित हो जाएँगे चिह्नित."
+
+#: bonobo/ggv-sidebar.c:358
+msgid "Toggle marked state of even pages"
+msgstr "सम पृष्ठों के चिह्नित स्थिति टॉगल करें"
+
+#: bonobo/ggv-sidebar.c:359
+msgid ""
+"Toggle marked state of even pages: previously marked even pages will be "
+"unmarked and unmarked ones will become marked."
+msgstr ""
+"सम पृष्ठों के चिह्नित स्थिति टॉगल करें: पिछला चिह्नित सम पृष्ठ अचिह्नित होंगे तथा अचिह्नित "
+"हो जाएँगे चिह्नित."
+
+#: bonobo/ggv-sidebar.c:372
+msgid "Clear marked state of all pages"
+msgstr "सभी पृष्ठों से चिह्नित स्थिति साफ करें"
+
+#: bonobo/ggv-sidebar.c:373
+msgid "Clear marked state of all pages: all pages will be unmarked."
+msgstr "सभी पृष्ठों से चिह्नित स्थिति साफ करें: सभी पृष्ठ अचिह्नित होंगे."
+
+#: ggv.desktop.in.h:1
+msgid "A Ghostscript frontend to visualize PostScript files"
+msgstr "पोस्टस्क्रिप्ट फ़ाइलें दिखाने हेतु घोस्टस्क्रिप्ट फ्रन्टएण्ड"
+
+#: ggv.desktop.in.h:2
+msgid "GGV PostScript Viewer"
+msgstr "जीजीवी पोस्टस्क्रिप्ट प्रदर्शक"
+
+#: ggv.schemas.in.h:1
+msgid "Antialiased rendering"
+msgstr "एन्टीअलियास्ड रेंडरिंग"
+
+#: ggv.schemas.in.h:2
+msgid "Antialiasing arguments"
+msgstr "एन्टीअलियासिंग आर्गुमेंट्स"
+
+#: ggv.schemas.in.h:3
+msgid "Autojump"
+msgstr "ऑटोजम्प"
+
+#: ggv.schemas.in.h:4
+msgid "Command line arguments for antialiasing."
+msgstr "एन्टीअलियासिंग हेतु कमांड लाइन आर्गुमेंट्स."
+
+#: ggv.schemas.in.h:5
+msgid "Command line used to execute the PostScript interpreter."
+msgstr "पोस्टस्क्रिप्ट इंटरप्रेटर चलाने हेतु कमांड पंक्ति"
+
+#: ggv.schemas.in.h:6
+msgid "Coordinate units"
+msgstr "निर्देशांक इकाईयां"
+
+#: ggv.schemas.in.h:7
+msgid "Default document orientation"
+msgstr "डिफ़ॉल्ट दस्तावेज़ दिशा-निर्धारण"
+
+#: ggv.schemas.in.h:8
+msgid "Default page size"
+msgstr "डिफ़ॉल्ट पृष्ठ आकार"
+
+#: ggv.schemas.in.h:9
+msgid "Default zoom factor"
+msgstr "डिफ़ॉल्ट ज़ूम फैक्टर"
+
+#: ggv.schemas.in.h:10
+msgid ""
+"If true, the orientation specified by the document will be overriden with "
+"the default orientation."
+msgstr ""
+
+#: ggv.schemas.in.h:11
+msgid "Override document specified orientation"
+msgstr "दस्तावेज़ निर्रदिष्ट दिशानिर्धारण ओवरराइड करें"
+
+#: ggv.schemas.in.h:12
+msgid "Override document specified page size"
+msgstr "दस्तावेज़ निर्दिष्ट कागज आकार ओवरराइड करें"
+
+#: ggv.schemas.in.h:13
+msgid "PDF to DSC conversion command"
+msgstr "पीडीएफ़ को डीएससी परिवर्तन कमांड"
+
+#: ggv.schemas.in.h:14
+msgid "PDF to PS conversion command"
+msgstr "पीडीएफ़ को डीएससी मे परिवर्तन हेतु कमांड"
+
+#: ggv.schemas.in.h:15
+msgid "Page flip"
+msgstr "पृष्ठ फ्लिप करें"
+
+#: ggv.schemas.in.h:16
+msgid "Panel on right-hand side"
+msgstr "पटल दाएँ-हाथ की तरफ"
+
+#: ggv.schemas.in.h:17
+msgid "Percentage of the viewable area to move when scrolling."
+msgstr "जब स्क्रॉल कर रहे हों तो दृष्टिगत क्षेत्र का प्रतिशत जिसे खिसकाना है."
+
+#: ggv.schemas.in.h:18
+msgid "Percentage of the viewable area to scroll"
+msgstr "स्क्रॉल करने हेतु दृष्टिगत क्षेत्र का प्रतिशत"
+
+#: ggv.schemas.in.h:19
+msgid "PostScript interpreter command"
+msgstr "पोस्टस्क्रिप्ट इंटरप्रेटर कमांड"
+
+#: ggv.schemas.in.h:20
+msgid "Printing command"
+msgstr "मुद्रण कमांड"
+
+#: ggv.schemas.in.h:22
+msgid "Save window geometry"
+msgstr "विंडो ज्यामिति सहेजें"
+
+#: ggv.schemas.in.h:23
+msgid "Show menubar"
+msgstr "मेनू-पट्टी दिखाएँ"
+
+#: ggv.schemas.in.h:24
+msgid "Show previous visible area when scrolling"
+msgstr "जब स्क्रॉल कर रहे हों तो पिछला दृष्टिगोचर क्षेत्र दिखाएँ"
+
+#: ggv.schemas.in.h:25
+msgid "Show side panel"
+msgstr "बाजू पटल दिखाएँ"
+
+#: ggv.schemas.in.h:26
+msgid "Show statusbar"
+msgstr "स्थिति-पट्टी दिखाएँ"
+
+#: ggv.schemas.in.h:27
+msgid "Show toolbar"
+msgstr "उपकरण-पट्टी दिखाएँ"
+
+#: ggv.schemas.in.h:28
+msgid "The command line used to convert PDF files to PostScript."
+msgstr "पीडीएफ़ फ़ाइलों को पोस्टस्क्रिप्ट में परिवर्तित करने हेतु कमांड पंक्ति"
+
+#: ggv.schemas.in.h:29
+msgid "The command line used to create PostScript DSC files from PDF files."
+msgstr "पीडीएफ़ फ़ाइलों से पोस्टस्क्रिप्ट डीएससी फ़ाइलों में परिवर्तित करने हेतु कमांड पंक्ति"
+
+#: ggv.schemas.in.h:30
+msgid "The command used to unpack files compressed with bzip2."
+msgstr "बीज़िप2 से संपीडित फ़ाइलों को असंपीडित करने हेतु कमांड"
+
+#: ggv.schemas.in.h:31
+msgid "The command used to unpack files compressed with gzip."
+msgstr "जीज़िप से संपीडित फ़ाइलों को असंपीडित करने हेतु कमांड"
+
+#: ggv.schemas.in.h:32
+msgid ""
+"The default page size to use when no page size is specified by the document "
+"or when the user wishes to override the size specified in the document."
+msgstr ""
+
+#: ggv.schemas.in.h:33
+msgid ""
+"The default zoom factor for the document. The value should belong to the "
+"interval [0.05, 30.0]."
+msgstr ""
+
+#: ggv.schemas.in.h:34
+msgid "The height of the viewer's window."
+msgstr "प्रदर्शक विंडो की उँचाई."
+
+#: ggv.schemas.in.h:35
+msgid ""
+"The orientation to use when the document defines no orientation or when the "
+"user wishes to override the document specified orientation."
+msgstr ""
+
+#: ggv.schemas.in.h:36
+msgid "The shell command used to print files."
+msgstr "फ़ाइलों को मुद्रित करने हेतु शैल कमांड"
+
+#: ggv.schemas.in.h:37
+msgid "The width of the viewer's window."
+msgstr "प्रदर्शक विंडो की चौड़ाई."
+
+#: ggv.schemas.in.h:38
+msgid "Toolbar style"
+msgstr "उपकरण-पट्टी शैली"
+
+#: ggv.schemas.in.h:39
+msgid "Unbzip2 command"
+msgstr "अनबीज़िप2 कमांड"
+
+#: ggv.schemas.in.h:40
+msgid "Ungzip command"
+msgstr "अनगज़िप कमांड"
+
+#: ggv.schemas.in.h:41
+msgid "Units for the coordinate display."
+msgstr "निर्देशांक प्रदर्शक हेतु इकाईयाँ"
+
+#: ggv.schemas.in.h:42
+msgid "Viewer window height"
+msgstr "प्रदर्शक विंडो उँचाई"
+
+#: ggv.schemas.in.h:43
+msgid "Viewer window width"
+msgstr "प्रदर्शक विंडो चौड़ाई"
+
+#: ggv.schemas.in.h:44
+msgid "Watch document for changes"
+msgstr "दस्तावेज़ को परिवर्तनों हेतु अवलोकन करे"
+
+#: ggv.schemas.in.h:45
+msgid ""
+"Whether GGV should automatically flip pages when you scroll to the edge."
+msgstr "क्या जीजीवी स्वचालित रूप से पृष्ठों को पलटे जब आप किनारे पर स्क्रॉल करें."
+
+#: ggv.schemas.in.h:46
+msgid ""
+"Whether the PostScript display widget should poll the viewed file for "
+"changes and reload it if it changes."
+msgstr ""
+
+#: ggv.schemas.in.h:47
+msgid ""
+"Whether the PostScript display widget should use its default page size "
+"instead of the one specified in the document."
+msgstr ""
+
+#: ggv.schemas.in.h:48
+msgid ""
+"Whether the PostScript display widget will respect the End Of File comment. "
+"If true, the widget will only parse the document until EOF comment."
+msgstr ""
+
+#: ggv.schemas.in.h:49
+msgid ""
+"Whether the control should jump to next page when using keyboard to scroll."
+msgstr ""
+
+#: ggv.schemas.in.h:50
+msgid "Whether the document should be rendered in an antialiased mode."
+msgstr ""
+
+#: ggv.schemas.in.h:51
+msgid "Whether the menubar should be visible by default."
+msgstr "क्या मेनू-पट्टी डिफ़ॉल्ट से दिखाई दे."
+
+#: ggv.schemas.in.h:52
+msgid "Whether the side panel should appear on the right of the display area."
+msgstr "क्या बाजू पटल प्रदर्शक क्षेत्र के दाएँ तरफ प्रकट हो."
+
+#: ggv.schemas.in.h:53
+msgid "Whether the side panel should be visible by default."
+msgstr "क्या बाज़ू पटल डिफ़ॉल्ट से दिखाई दे."
+
+#: ggv.schemas.in.h:54
+msgid "Whether the statusbar should be visible by default."
+msgstr "क्या स्थिति-पट्टी डिफ़ॉल्ट से दिखाई दे."
+
+#: ggv.schemas.in.h:55
+msgid ""
+"Whether the toolbar buttons show icons, text, both or use the GNOME-wide "
+"default."
+msgstr "क्या उपकरण-पट्टी बटन चिह्न, पाठ, दोनों दिखाए या गनोम डिफ़ॉल्ट का उपयोग करे."
+
+#: ggv.schemas.in.h:56
+msgid "Whether the toolbar should be visible by default."
+msgstr "क्या डिफ़ॉल्ट से उपकरण-पट्टी दिखाई दे."
+
+#: ggv.schemas.in.h:57
+msgid ""
+"Whether the user wants to see a rectangle outlining the previously visible "
+"area when scrolling."
+msgstr ""
+
+#: ggv.schemas.in.h:58
+msgid "Whether the viewer should save and restore the window geometry."
+msgstr "क्या प्रदर्शक विंडो ज्यामिती को सहेजे तथा पुनर्स्थापित करे."
+
+#: src/ggv-prefs-ui.c:516
+msgid "_Use GNOME defaults"
+msgstr "गनोम डिफ़ॉल्ट्स उपयोग करें (_U)"
+
+#: src/ggv-prefs-ui.c:517
+msgid "Show _both icons and text"
+msgstr "पाठ तथा चिह्न दोनों दिखाएँ (_b)"
+
+#: src/ggv-prefs-ui.c:518
+msgid "Show only _icons"
+msgstr "सिर्फ चिह्न दिखाएँ (_i)"
+
+#: src/ggv-prefs-ui.c:519
+msgid "Show only t_ext"
+msgstr "सिर्फ पाठ दिखाएँ (_e)"
+
+#: src/ggv-prefs-ui.c:555
+msgid "GGV Preferences"
+msgstr "जीजीवी वरीयताएँ"
+
+#  zoom choice menu
+#. zoom choice menu
+#: src/ggv-prefs-ui.c:561
+msgid "Default _Zoom:"
+msgstr "डिफ़ॉल्ट ज़ूम: (_Z)"
+
+#  auto-fit choice menu
+#. auto-fit choice menu
+#: src/ggv-prefs-ui.c:591
+msgid "A_uto-fit mode:"
+msgstr "स्वचालित अनुरूप मोडः (_u)"
+
+#  units choice menu
+#. units choice menu
+#: src/ggv-prefs-ui.c:618
+msgid "Coordinate _units:"
+msgstr "निर्देशांक इकाईयां: (_u)"
+
+#  size choice menu
+#. size choice menu
+#: src/ggv-prefs-ui.c:645
+msgid "_Fallback page size:"
+msgstr "फालबैक पृष्ठ आकारः (_F)"
+
+#  override media size
+#. override media size
+#: src/ggv-prefs-ui.c:670
+msgid "Override _document size"
+msgstr "दस्तावेज़ आकर ओवरराइड करें (_d)"
+
+#  orientation choice menu
+#. orientation choice menu
+#: src/ggv-prefs-ui.c:681
+msgid "Fallback _media orientation:"
+msgstr "फालबैक मीडिया ओरिएंटेशनः (_m)"
+
+#  override orientation media
+#. override orientation media
+#: src/ggv-prefs-ui.c:706
+msgid "O_verride document orientation"
+msgstr "दस्तावेज़ दिशा-निर्धारण ओवरराइड करें (_v)"
+
+#  antialiasing
+#. antialiasing
+#: src/ggv-prefs-ui.c:717
+msgid "A_ntialiasing"
+msgstr "एन्टीअलियासिंग (_n)"
+
+#  respect EOF
+#. respect EOF
+#: src/ggv-prefs-ui.c:728
+msgid "_Respect EOF comments"
+msgstr "ईओएफ़ टिप्पणियों का आदर करें (_R)"
+
+#  watch file
+#. watch file
+#: src/ggv-prefs-ui.c:739
+msgid "_Watch file"
+msgstr "फ़ाइल देखें (_W)"
+
+#: src/ggv-prefs-ui.c:749
+msgid "Document"
+msgstr "दस्तावेज़"
+
+#  show side panel
+#. show side panel
+#: src/ggv-prefs-ui.c:758
+msgid "_Show side panel"
+msgstr "बाजू पटल दिखाएँ (_S)"
+
+#: src/ggv-prefs-ui.c:768
+msgid "_Put side panel on the right-hand side"
+msgstr "बाजू पटल को दाएँ-हाथ की तरफ़ लगाएँ (_P)"
+
+#  show menubar
+#. show menubar
+#: src/ggv-prefs-ui.c:779
+msgid "Show _menubar"
+msgstr "मेनू-पट्टी दिखाएँ (_m)"
+
+#  show toolbar
+#. show toolbar
+#: src/ggv-prefs-ui.c:789
+msgid "Show _toolbar"
+msgstr "उपकरण-पट्टी दिखाएँ (_t)"
+
+#  show statusbar
+#. show statusbar
+#: src/ggv-prefs-ui.c:800
+msgid "Show statusba_r"
+msgstr "स्थिति-पट्टी दिखाएँ (_r)"
+
+#  save geometry
+#. save geometry
+#: src/ggv-prefs-ui.c:811
+msgid "Save _geometry"
+msgstr "ज्यामिती सहेजें (_g)"
+
+#: src/ggv-prefs-ui.c:821
+msgid "Layout"
+msgstr "अभिन्यास"
+
+#  auto jump to beginning of page
+#. auto jump to beginning of page
+#: src/ggv-prefs-ui.c:831
+msgid "_Jump to beginning of page"
+msgstr "पृष्ठ के प्रारंभ में जाएँ (_J)"
+
+#  automatically flip pages
+#. automatically flip pages
+#: src/ggv-prefs-ui.c:841
+msgid "Automatically _flip pages"
+msgstr "पृष्ठों को स्वचालित बदलें (_f)"
+
+#  show previously visible part
+#. show previously visible part
+#: src/ggv-prefs-ui.c:852
+msgid "Outline _last visible part when scrolling"
+msgstr "जब स्क्रॉल कर रहे हों तो अंतिम प्रदर्शित भाग रेखांकित करें (_l)"
+
+#: src/ggv-prefs-ui.c:866
+msgid "Amount of _visible area to scroll"
+msgstr "स्क्रॉल करने हेतु दृष्टिगोचर क्षेत्र की मात्रा (_v)"
+
+#: src/ggv-prefs-ui.c:883
+msgid "Navigation"
+msgstr "नेविगेशन"
+
+#  interpreter
+#. interpreter
+#: src/ggv-prefs-ui.c:892
+msgid "_Interpreter:"
+msgstr "इन्टरप्रेटर: (_I)"
+
+#  antialiasing
+#. antialiasing
+#: src/ggv-prefs-ui.c:914
+msgid "A_ntialiasing:"
+msgstr "एन्टीअलियासिंग: (_n)"
+
+#  PDF->DSC command
+#. PDF->DSC command
+#: src/ggv-prefs-ui.c:936
+msgid "Convert _PDF to DSC file:"
+msgstr "पीडीएफ़ को डीएससी फ़ाइल मे बद्लें: (_P)"
+
+#  scan PDF command
+#. scan PDF command
+#: src/ggv-prefs-ui.c:958
+msgid "Convert _PDF to PS:"
+msgstr "पीडीएफ़ को पीएस मे बद्लें: (_P)"
+
+#  unzip command: gzip
+#. unzip command: gzip
+#: src/ggv-prefs-ui.c:980
+msgid "_Gzip:"
+msgstr "जीजिप: (_G)"
+
+#  unzip command: bzip2
+#. unzip command: bzip2
+#: src/ggv-prefs-ui.c:1002
+msgid "_Bzip2:"
+msgstr "बीजिप2: (_B)"
+
+#: src/ggv-prefs-ui.c:1023
+msgid "Ghostscript"
+msgstr "घोस्टस्क्रिप्ट"
+
+#  print command
+#. print command
+#: src/ggv-prefs-ui.c:1032
+msgid "_Print command:"
+msgstr "मुद्रण कमांडः (_P)"
+
+#: src/ggv-prefs-ui.c:1052
+msgid "Printing"
+msgstr "मुद्रण कर रहे"
+
+#: src/ggv-ui.xml.h:1
+msgid "About this application"
+msgstr "इस अनुप्रयोग के बारे में"
+
+#: src/ggv-ui.xml.h:2
+msgid "Cancel"
+msgstr "रद्द"
+
+#: src/ggv-ui.xml.h:3
+msgid "Close this window"
+msgstr "इस विंडो को बन्द करें"
+
+#: src/ggv-ui.xml.h:4
+msgid "Help for this application"
+msgstr "इस अनुप्रयोग हेतु मदद"
+
+#: src/ggv-ui.xml.h:5
+msgid "Open"
+msgstr "खोलें"
+
+#: src/ggv-ui.xml.h:6
+msgid "Open a new PostScript document"
+msgstr "एक नया पोस्टस्क्रिप्ट दस्तावेज़ खोले"
+
+#: src/ggv-ui.xml.h:7
+msgid "Open in new window"
+msgstr "नए विंडो में खोलें"
+
+#: src/ggv-ui.xml.h:8
+msgid "Open in this window"
+msgstr "इस विंडो में खोलें"
+
+#: src/ggv-ui.xml.h:9
+msgid "Reload"
+msgstr "पुनः लोड करें"
+
+#: src/ggv-ui.xml.h:10
+msgid "Reload current document"
+msgstr "वर्तमान दस्तावेज़ पुन:लोड करें"
+
+#: src/ggv-ui.xml.h:11
+msgid "Show Side_bar"
+msgstr "बाजू-पट्टी दिखाएँ (_b)"
+
+#: src/ggv-ui.xml.h:12
+msgid "Show _Menus"
+msgstr "मेनू दिखाएँ (_M)"
+
+#: src/ggv-ui.xml.h:13
+msgid "Show _Statusbar"
+msgstr "स्थिति-पट्टी दिखाएँ (_S)"
+
+#: src/ggv-ui.xml.h:14
+msgid "Show _Toolbar"
+msgstr "उपकरण-पट्टी दिखाएँ (_T)"
+
+#: src/ggv-ui.xml.h:15
+msgid "Show/hide the menus"
+msgstr "मेनू छुपाएँ/दिखाएँ"
+
+#: src/ggv-ui.xml.h:16
+msgid "Show/hide the sidebar"
+msgstr "बाजू पट्टी छुपाएँ/दिखाएँ"
+
+#: src/ggv-ui.xml.h:17
+msgid "Show/hide the statusbar"
+msgstr "स्थिति-पट्टी छुपाएँ/दिखाएँ"
+
+#: src/ggv-ui.xml.h:18
+msgid "Show/hide the toolbar"
+msgstr "उपकरण-पट्टी छुपाएँ/दिखाएँ"
+
+#: src/ggv-ui.xml.h:19
+msgid "Toggle fullscreen mode"
+msgstr "पूरा स्क्रीन मोड टॉगल करें"
+
+#: src/ggv-ui.xml.h:20
+msgid "_About"
+msgstr "के बारे में (_A)"
+
+#: src/ggv-ui.xml.h:21
+msgid "_Close"
+msgstr "बंद करें (_C)"
+
+#: src/ggv-ui.xml.h:22
+msgid "_Contents"
+msgstr "विषय सूची (_C)"
+
+#: src/ggv-ui.xml.h:25
+#, fuzzy
+msgid "_Full Screen"
+msgstr "पूरा स्क्रीन मोड (_F)"
+
+#: src/ggv-ui.xml.h:26
+msgid "_Help"
+msgstr "मदद (_H)"
+
+#: src/ggv-ui.xml.h:27
+msgid "_Layout"
+msgstr "अभिन्यास (_L)"
+
+#: src/ggv-ui.xml.h:28
+msgid "_Open"
+msgstr "खोलें (_O)"
+
+#: src/ggv-ui.xml.h:29
+msgid "_Reload"
+msgstr "पुनः लोड करें (_R)"
+
+#: src/ggv-window.c:273 src/ggv-window.c:388 src/ggv-window.c:615
+#: src/ggv-window.c:655 src/ggv-window.c:971 src/ggv-window.c:1319
+#, c-format
+msgid ""
+"Unable to load file:\n"
+"%s"
+msgstr ""
+"फ़ाइल लोड करने में अक्षम:\n"
+"%s"
+
+#: src/ggv-window.c:312 src/ggv-window.c:1055
+msgid "GGV: no document loaded"
+msgstr "जीजीवी: कोई दस्तावेज़ खुला नहीं है"
+
+#: src/ggv-window.c:328
+msgid "Select a PostScript document"
+msgstr "पोस्टस्क्रिप्ट दस्तावेज़ चुनें"
+
+#: src/ggv-window.c:527
+msgid "Jaka Mocnik (current maintainer)"
+msgstr "जाका मोक्निक (वर्तमान मेंटेनर)"
+
+#: src/ggv-window.c:537
+msgid "And many more..."
+msgstr "और बहुत से..."
+
+#: src/ggv-window.c:544
+msgid "translator_credits"
+msgstr ""
+"अम्बुज वार्ष्णेय<ambuj_v@users.sourceforge.net>, जी. करूणाकर "
+"<gkarunakar@freedomink.org>, रविशंकर श्रीवास्तव<raviratlami@yahoo.com>"
+
+#: src/ggv-window.c:561
+msgid "Gnome Ghostview"
+msgstr "गनोम घोस्टव्यू"
+
+#: src/ggv-window.c:564
+msgid "The GNOME PostScript document previewer"
+msgstr "गनोम पोस्टस्क्रिप्ट दस्तावेज़ प्रदर्शक"
+
+#: src/ggv-window.c:997
+msgid "Open recent files"
+msgstr "हालिया फ़ाइलें खोलें"
+
+#: src/ggv-window.c:1101
+msgid "Open a file."
+msgstr "एक फ़ाइल खोलें."
+
+#: src/ggv-window.c:1262
+msgid " - GGV"
+msgstr ""
+
+#: src/ggvutils.c:52
+msgid "Portrait"
+msgstr "खड़ा "
+
+#: src/ggvutils.c:53
+msgid "Landscape"
+msgstr "आड़ा"
+
+#: src/ggvutils.c:54
+msgid "Upside Down"
+msgstr "ऊपर से नीचे"
+
+#: src/ggvutils.c:55
+msgid "Seascape"
+msgstr "सीस्केप"
+
+#: src/ggvutils.c:63
+msgid "inch"
+msgstr "इंच"
+
+#: src/ggvutils.c:64
+msgid "mm"
+msgstr "मिमी"
+
+#: src/ggvutils.c:65
+msgid "cm"
+msgstr "सेमी"
+
+#: src/ggvutils.c:66
+msgid "point"
+msgstr "पाइंट"
+
+#: src/ggvutils.c:89
+msgid "None"
+msgstr "कुछ नही"
+
+#: src/ggvutils.c:89
+msgid "Fit to page width"
+msgstr "पृष्ठ चौड़ाई में अनुरूप करें"
+
+#: src/ggvutils.c:89
+msgid "Fit to page size"
+msgstr "पृष्ठ आकार में अनुरूप करें"
+
+#: src/ggvutils.c:297
+#, c-format
+msgid "Unable to load ggv stock icon '%s'\n"
+msgstr "जीजीवी स्टॉक चिह्न '%s' लोड करने में अक्षम\n"
+
+#: src/gtkgs.c:358
+msgid "No document loaded."
+msgstr "कोई दस्तावेज़ लोडेड नहीं."
+
+#: src/gtkgs.c:476
+msgid "File is not a valid PostScript document."
+msgstr "फ़ाइल एक वैध पोस्टस्क्रिप्ट दस्तावेज़ नहीं है."
+
+#: src/gtkgs.c:1021
+msgid "Broken pipe."
+msgstr "टूटा पाइप."
+
+#: src/gtkgs.c:1210
+msgid "Interpreter failed."
+msgstr "इन्टरप्रेटर असफल"
+
+#  report error
+#. report error
+#: src/gtkgs.c:1314
+#, c-format
+msgid "Error while decompressing file %s:\n"
+msgstr "फ़ाइल असंपीडित करने में त्रुटि: %s\n"
+
+#: src/gtkgs.c:1424
+#, c-format
+msgid "Error while converting pdf file %s:\n"
+msgstr "पीडीएफ़ फ़ाइल %s बदलने में त्रुटि\n"
+
+#: src/gtkgs.c:1758
+#, c-format
+msgid "Cannot open file %s.\n"
+msgstr "फ़ाइल %s खोल नहीं सका.\n"
+
+#: src/gtkgs.c:1760
+msgid "File is not readable."
+msgstr "फ़ाइल पढ़ने योग्य नहीं है."
+
+#: src/gtkgs.c:1780
+#, c-format
+msgid "Error while scanning file %s\n"
+msgstr "फ़ाइल %s स्केन करने में त्रुटि\n"
+
+#: src/gtkgs.c:1783
+msgid "The file is not a PostScript document."
+msgstr "फ़ाइल एक पोस्टस्क्रिप्ट दस्तावेज़ नहीं है."
+
+#: src/gtkgs.c:1814
+msgid "Document loaded."
+msgstr "दास्तावेज़ लोड किया."
+
+#: src/main.c:64
+#, c-format
+msgid "Invalid geometry string \"%s\"\n"
+msgstr "अवैध ज्यामिति स्ट्रिंग \"%s\"\n"
+
+#: src/main.c:183
+msgid "Specify the number of empty windows to open."
+msgstr "खोलने हेतु खाली विंडोज़ की संख्या निर्दिष्ट करें."
+
+#: src/main.c:184
+msgid "Number of empty windows"
+msgstr "खाली विंडोज़ की संख्या"
+
+#: src/main.c:186
+msgid "X geometry specification (see \"X\" man page)."
+msgstr "X ज्यामिति विशिष्टता (इस हेतु \"X\" मेनुअल पृष्ठ देखें)."
+
+#: src/main.c:187
+msgid "GEOMETRY"
+msgstr "ज्यामिति"
+
+#: src/main.c:233
+msgid "Could not initialize Bonobo!\n"
+msgstr "बोनोबो प्रारंभ नही कर पाए\n"
+
+#~ msgid "GGV: "
+#~ msgstr "जीजीवी:"

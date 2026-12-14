@@ -1,0 +1,90 @@
+<sect1 id="Chessboard">  <!--<sect1info>
+    <copyright>
+      <year>2001</year>
+      <holder>Rosanna Yuen</holder>
+    </copyright>
+    <author>
+      <firstname>Rosanna</firstname>
+      <surname>Yuen</surname></author>
+    <address><email>zana@webwynk.net</email></address>
+		<copyright>
+			<year>2004</year>
+			<holder>Damien Laniel</holder>
+		</copyright>
+		<author>
+			<firstname>Damien</firstname>
+			<surname>Laniel</surname>
+		</author>
+		<address><email>heretik@tuxfamily.org</email></address>
+  </sect1info>-->
+
+  <title>Plateau d'échecs</title>
+
+  <para>Ecrit par Rosanna Yuen</para>
+  <para>Traduit en français par Damien Laniel</para>
+
+  <sect2>Configuration</sect2>
+
+  <informaltable>
+    <tgroup cols="2">
+      <tbody>
+	<row>
+		<entry>Type de Paquet</entry>
+		<entry>Paquet Standard</entry>
+	</row>
+	<row>
+	  <entry>Fondations</entry>
+	  <entry>
+	  	Quatre piles au milieu. A construire par suite à partir de la carte de
+	  	base de votre choix, en passant du Roi à l'As si nécessaire.
+	  	Les cartes dans les fondations ne sont plus en jeu.
+	  </entry>
+	</row>
+	<row>
+	  <entry>Tableau</entry>
+	  <entry>
+	  	Cinq piles de chaque côté de la fondation. On distribue cinq  cartes
+	  	face visible sur chacune de ces piles et une supplémentaire sur les deux
+	  	piles du haut. La carte du haut de chaque pile est disponible pour
+	  	être jouée.
+	  </entry>
+	</row>
+      </tbody>
+    </tgroup>
+  </informaltable>
+
+  <sect2>Objectif</sect2>
+  <para>
+  	Déplacer toutes les cartes vers les fondations.
+  </para>
+
+	<sect2>Règles</sect2>
+  <para>
+  	Les cartes dans les piles du tableau sont construites en montant ou
+  	en descendant, par suite.
+  	Seule la carte du dessus de chaque pile est	disponible pour être jouée.
+  	Les piles vides peuvent être remplies avec n'importe quelle carte.
+  </para>
+  <para>
+  	Les fondations sont à construire en montant à partie de la carte de base
+  	de votre choix, en passant du Roi à l'As si nécessaire.
+  	Les cartes dans les fondations ne sont plus en jeu.
+  </para>
+
+  <sect2>Options</sect2>
+  <para>Aucune</para>
+
+  <sect2>Score</sect2>
+  <para>
+   	Chaque carte dans les fondations compte un point.
+  </para>
+  <para>
+  	Score maximum possible : 52
+  </para>
+
+  <sect2>Stratégie</sect2>
+  <para>
+  	Choisissez votre carte de base sagement. Le choix évident peut vous
+  	conduire dans une impasse.
+  </para>
+</sect1>

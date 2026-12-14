@@ -1,0 +1,433 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>EBookView</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Evolution API Reference: libebook, the Addressbook Library">
+<link rel="up" href="ch01.html" title="Evolution API Reference: libebook, the Addressbook Library">
+<link rel="prev" href="EBookListener.html" title="EBookListener">
+<link rel="next" href="EBookViewListener.html" title="EBookViewListener">
+<meta name="generator" content="GTK-Doc V1.4 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Evolution API Reference: libebook, the Addressbook Library">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="EBookListener.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Evolution API Reference: libebook, the Addressbook Library</th>
+<td><a accesskey="n" href="EBookViewListener.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="EBookView"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">EBookView</span></h2>
+<p>EBookView &#8212; Represents a search against an EBook.</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+            <a href="EBookView.html#EBookView-struct">EBookView</a>;
+<a href="EBookView.html" title="EBookView">EBookView</a>*  <a href="EBookView.html#e-book-view-new">e_book_view_new</a>                 (GNOME_Evolution_Addressbook_BookView corba_book_view,
+                                             <a href="EBookViewListener.html" title="EBookViewListener">EBookViewListener</a> *listener);
+void        <a href="EBookView.html#e-book-view-set-book">e_book_view_set_book</a>            (<a href="EBookView.html" title="EBookView">EBookView</a> *book_view,
+                                             struct <a href="EBook.html" title="EBook">_EBook</a> *book);
+void        <a href="EBookView.html#e-book-view-start">e_book_view_start</a>               (<a href="EBookView.html" title="EBookView">EBookView</a> *book_view);
+void        <a href="EBookView.html#e-book-view-stop">e_book_view_stop</a>                (<a href="EBookView.html" title="EBookView">EBookView</a> *book_view);
+
+
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2527922"></a><h2>Object Hierarchy</h2>
+<pre class="synopsis">
+
+  <a
+href="/opt/gnome/share/gtk-doc/html/gobject/gobject-The-Base-Object-Type.html#GObject"
+>GObject</a>
+   +----EBookView
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2527942"></a><h2>Signal Prototypes</h2>
+<pre class="synopsis">
+
+"<a href="EBookView.html#EBookView-contacts-added">contacts-added</a>"
+            void        user_function      (<a href="EBookView.html" title="EBookView">EBookView</a> *ebookview,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> arg1,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+"<a href="EBookView.html#EBookView-contacts-changed">contacts-changed</a>"
+            void        user_function      (<a href="EBookView.html" title="EBookView">EBookView</a> *ebookview,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> arg1,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+"<a href="EBookView.html#EBookView-contacts-removed">contacts-removed</a>"
+            void        user_function      (<a href="EBookView.html" title="EBookView">EBookView</a> *ebookview,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> arg1,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+"<a href="EBookView.html#EBookView-sequence-complete">sequence-complete</a>"
+            void        user_function      (<a href="EBookView.html" title="EBookView">EBookView</a> *ebookview,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gint"
+>gint</a> arg1,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+"<a href="EBookView.html#EBookView-status-message">status-message</a>"
+            void        user_function      (<a href="EBookView.html" title="EBookView">EBookView</a> *ebookview,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *arg1,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2525560"></a><h2>Description</h2>
+<p>
+Event notifications and callbacks from EBookView go to the
+<span class="type">e-book-view-listener</span>. Contrast EBookView with <span class="type">e-book</span>, which represents the
+addressbook itself.
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2564248"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2564254"></a><h3>
+<a name="EBookView-struct"></a>EBookView</h3>
+<a class="indexterm" name="id2564265"></a><pre class="programlisting">typedef struct _EBookView EBookView;</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2564280"></a><h3>
+<a name="e-book-view-new"></a>e_book_view_new ()</h3>
+<a class="indexterm" name="id2564290"></a><pre class="programlisting"><a href="EBookView.html" title="EBookView">EBookView</a>*  e_book_view_new                 (GNOME_Evolution_Addressbook_BookView corba_book_view,
+                                             <a href="EBookViewListener.html" title="EBookViewListener">EBookViewListener</a> *listener);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>corba_book_view</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>listener</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2564369"></a><h3>
+<a name="e-book-view-set-book"></a>e_book_view_set_book ()</h3>
+<a class="indexterm" name="id2564378"></a><pre class="programlisting">void        e_book_view_set_book            (<a href="EBookView.html" title="EBookView">EBookView</a> *book_view,
+                                             struct <a href="EBook.html" title="EBook">_EBook</a> *book);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>book_view</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>book</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2564445"></a><h3>
+<a name="e-book-view-start"></a>e_book_view_start ()</h3>
+<a class="indexterm" name="id2564455"></a><pre class="programlisting">void        e_book_view_start               (<a href="EBookView.html" title="EBookView">EBookView</a> *book_view);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>book_view</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2563422"></a><h3>
+<a name="e-book-view-stop"></a>e_book_view_stop ()</h3>
+<a class="indexterm" name="id2563432"></a><pre class="programlisting">void        e_book_view_stop                (<a href="EBookView.html" title="EBookView">EBookView</a> *book_view);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>book_view</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2563479"></a><h2>Signals</h2>
+<div class="refsect2" lang="en">
+<a name="id2563485"></a><h3>
+<a name="EBookView-contacts-added"></a>The "contacts-added" signal</h3>
+<pre class="programlisting">void        user_function                  (<a href="EBookView.html" title="EBookView">EBookView</a> *ebookview,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> arg1,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre>
+<p>
+Fired when more contacts are found.  Each contact in the list will be unref'd
+when done, and the list freed, so simply reference any contacts you want to
+keep.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ebookview</code></em>&#160;:</span></td>
+<td>the object which received the signal.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>arg1</code></em>&#160;:</span></td>
+<td>
+
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user_data</code></em>&#160;:</span></td>
+<td>user data set when the signal handler was connected.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2563577"></a><h3>
+<a name="EBookView-contacts-changed"></a>The "contacts-changed" signal</h3>
+<pre class="programlisting">void        user_function                  (<a href="EBookView.html" title="EBookView">EBookView</a> *ebookview,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> arg1,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ebookview</code></em>&#160;:</span></td>
+<td>the object which received the signal.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>arg1</code></em>&#160;:</span></td>
+<td>
+
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user_data</code></em>&#160;:</span></td>
+<td>user data set when the signal handler was connected.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2563667"></a><h3>
+<a name="EBookView-contacts-removed"></a>The "contacts-removed" signal</h3>
+<pre class="programlisting">void        user_function                  (<a href="EBookView.html" title="EBookView">EBookView</a> *ebookview,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> arg1,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ebookview</code></em>&#160;:</span></td>
+<td>the object which received the signal.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>arg1</code></em>&#160;:</span></td>
+<td>
+
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user_data</code></em>&#160;:</span></td>
+<td>user data set when the signal handler was connected.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2516279"></a><h3>
+<a name="EBookView-sequence-complete"></a>The "sequence-complete" signal</h3>
+<pre class="programlisting">void        user_function                  (<a href="EBookView.html" title="EBookView">EBookView</a> *ebookview,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gint"
+>gint</a> arg1,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ebookview</code></em>&#160;:</span></td>
+<td>the object which received the signal.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>arg1</code></em>&#160;:</span></td>
+<td>
+
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user_data</code></em>&#160;:</span></td>
+<td>user data set when the signal handler was connected.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2516369"></a><h3>
+<a name="EBookView-status-message"></a>The "status-message" signal</h3>
+<pre class="programlisting">void        user_function                  (<a href="EBookView.html" title="EBookView">EBookView</a> *ebookview,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *arg1,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ebookview</code></em>&#160;:</span></td>
+<td>the object which received the signal.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>arg1</code></em>&#160;:</span></td>
+<td>
+
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user_data</code></em>&#160;:</span></td>
+<td>user data set when the signal handler was connected.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2516461"></a><h2>See Also</h2>
+<p>
+<span class="type">e-book-view-listener</span>, <span class="type">e-book</span>
+</p>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="EBookListener.html"><b>&lt;&lt;&#160;EBookListener</b></a></td>
+<td align="right"><a accesskey="n" href="EBookViewListener.html"><b>EBookViewListener&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

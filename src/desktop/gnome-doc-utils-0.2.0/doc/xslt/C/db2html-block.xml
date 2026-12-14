@@ -1,0 +1,263 @@
+<section id="section-db2html-block">
+  <title>Block-Level Elements</title>
+  <variablelist>
+    <title>Parameters</title>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.programlisting.background_color">
+          <parameter>db2html.programlisting.background_color</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The background color for programlisting elements
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.programlisting.border_color">
+          <parameter>db2html.programlisting.border_color</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The border color for programlisting elements
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.screen.background_color">
+          <parameter>db2html.screen.background_color</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The background color for screen elements
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.screen.border_color">
+          <parameter>db2html.screen.border_color</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The border color for screen elements
+  </para>
+      </listitem>
+    </varlistentry>
+  </variablelist>
+  <variablelist>
+    <title>Templates</title>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.block">
+          <function role="template">db2html.block</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Format a block-level element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.blockquote">
+          <function role="template">db2html.blockquote</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Render a blockquote for an element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.para">
+          <function role="template">db2html.para</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Format an element as a paragraph
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.pre">
+          <function role="template">db2html.pre</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Format an element in a pre tag
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.block.css">
+          <function role="template">db2html.block.css</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Create CSS for the block elements
+  </para>
+      </listitem>
+    </varlistentry>
+  </variablelist>
+  <refentry id="db2html.programlisting.background_color">
+    <indexterm>
+      <primary>db2html.programlisting.background_color</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.programlisting.background_color</refname>
+      <refpurpose>
+    The background color for <sgmltag>programlisting</sgmltag> elements
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Description</title>
+      <para>This parameter has no description</para>
+    </refsection>
+  </refentry>
+  <refentry id="db2html.programlisting.border_color">
+    <indexterm>
+      <primary>db2html.programlisting.border_color</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.programlisting.border_color</refname>
+      <refpurpose>
+    The border color for <sgmltag>programlisting</sgmltag> elements
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Description</title>
+      <para>This parameter has no description</para>
+    </refsection>
+  </refentry>
+  <refentry id="db2html.screen.background_color">
+    <indexterm>
+      <primary>db2html.screen.background_color</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.screen.background_color</refname>
+      <refpurpose>
+    The background color for <sgmltag>screen</sgmltag> elements
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Description</title>
+      <para>This parameter has no description</para>
+    </refsection>
+  </refentry>
+  <refentry id="db2html.screen.border_color">
+    <indexterm>
+      <primary>db2html.screen.border_color</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.screen.border_color</refname>
+      <refpurpose>
+    The border color for <sgmltag>screen</sgmltag> elements
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Description</title>
+      <para>This parameter has no description</para>
+    </refsection>
+  </refentry>
+  <refentry id="db2html.block">
+    <indexterm>
+      <primary>db2html.block</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.block</refname>
+      <refpurpose>
+    Format a block-level element
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Parameters</title>
+      <variablelist>
+        <varlistentry>
+          <term>
+            <parameter>verbatim</parameter>
+          </term>
+          <listitem>
+            <para>
+      Whether to maintain whitespace verbatim
+    </para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+    </refsection>
+  </refentry>
+  <refentry id="db2html.blockquote">
+    <indexterm>
+      <primary>db2html.blockquote</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.blockquote</refname>
+      <refpurpose>
+    Render a blockquote for an element
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Parameters</title>
+      <para>This template has no parameters.</para>
+    </refsection>
+  </refentry>
+  <refentry id="db2html.para">
+    <indexterm>
+      <primary>db2html.para</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.para</refname>
+      <refpurpose>
+    Format an element as a paragraph
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Parameters</title>
+      <para>This template has no parameters.</para>
+    </refsection>
+  </refentry>
+  <refentry id="db2html.pre">
+    <indexterm>
+      <primary>db2html.pre</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.pre</refname>
+      <refpurpose>
+    Format an element in a <sgmltag>pre</sgmltag> tag
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Parameters</title>
+      <para>This template has no parameters.</para>
+    </refsection>
+  </refentry>
+  <refentry id="db2html.block.css">
+    <indexterm>
+      <primary>db2html.block.css</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.block.css</refname>
+      <refpurpose>
+    Create CSS for the block elements
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Parameters</title>
+      <para>This template has no parameters.</para>
+    </refsection>
+  </refentry>
+</section>

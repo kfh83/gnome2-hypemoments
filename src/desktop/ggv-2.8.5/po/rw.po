@@ -1,0 +1,1526 @@
+# translation of ggv to Kinyarwanda.
+# Copyright (C) 2005 Free Software Foundation, Inc.
+# This file is distributed under the same license as the ggv package.
+# Steve Murphy <murf@e-tools.com>, 2005
+# Steve performed initial rough translation from compendium built from translations provided by the following translators:
+# Philibert Ndandali  <ndandali@yahoo.fr>, 2005.
+# Viateur MUGENZI <muvia1@yahoo.fr>, 2005.
+# Noëlla Mupole <s24211045@tuks.co.za>, 2005.
+# Carole Karema <karemacarole@hotmail.com>, 2005.
+# JEAN BAPTISTE NGENDAHAYO <ngenda_denis@yahoo.co.uk>, 2005.
+# Augustin KIBERWA  <akiberwa@yahoo.co.uk>, 2005.
+# Donatien NSENGIYUMVA <ndonatienuk@yahoo.co.uk>, 2005..
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ggv 2.12\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-03-31 17:08-0700\n"
+"PO-Revision-Date: 2005-03-28 19:34-0700\n"
+"Last-Translator: Steve Murphy <murf@e-tools.com>\n"
+"Language-Team: Kinyarwanda <translation-team-rw@lists.sourceforge.net>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: bonobo/GNOME_GGV.server.in.in.h:1
+msgid "GGV PostScript Document Control"
+msgstr ""
+
+#: bonobo/GNOME_GGV.server.in.in.h:2
+msgid "GGV PostScript View"
+msgstr ""
+
+#: bonobo/GNOME_GGV.server.in.in.h:3
+msgid "GGV PostScript viewer factory"
+msgstr ""
+
+#: bonobo/ggv-control-ui.xml.h:2
+#, no-c-format
+msgid "15_0%"
+msgstr ""
+
+#: bonobo/ggv-control-ui.xml.h:3
+#, fuzzy
+msgid "1:1"
+msgstr "1. 1."
+
+#: bonobo/ggv-control-ui.xml.h:5
+#, no-c-format
+msgid "25%"
+msgstr "25%"
+
+#: bonobo/ggv-control-ui.xml.h:6
+#, fuzzy
+msgid "Change zoom factor to default"
+msgstr "Ihindurangano Umubarwa Kuri Mburabuzi"
+
+#: bonobo/ggv-control-ui.xml.h:7
+#, fuzzy
+msgid "Decrease zoom factor"
+msgstr "Ihindurangano Umubarwa"
+
+#: bonobo/ggv-control-ui.xml.h:8
+msgid "Fit"
+msgstr ""
+
+#: bonobo/ggv-control-ui.xml.h:9
+msgid "Fit Width"
+msgstr ""
+
+#: bonobo/ggv-control-ui.xml.h:10
+msgid "Fit _Width"
+msgstr ""
+
+#: bonobo/ggv-control-ui.xml.h:11
+#, fuzzy
+msgid "Fit to Page _Size"
+msgstr "Kuri"
+
+#: bonobo/ggv-control-ui.xml.h:12
+#, fuzzy
+msgid "Fit to Page _Width"
+msgstr "Kuri"
+
+#: bonobo/ggv-control-ui.xml.h:13
+msgid "In"
+msgstr "Imbere"
+
+#: bonobo/ggv-control-ui.xml.h:14
+#, fuzzy
+msgid "Increase zoom factor"
+msgstr "Ihindurangano Umubarwa"
+
+# framework/source\classes\fltdlg.src:STR_FILTER_OTHERS.text
+#: bonobo/ggv-control-ui.xml.h:15
+msgid "Other"
+msgstr "Ikindi"
+
+#: bonobo/ggv-control-ui.xml.h:16
+msgid "Out"
+msgstr "Inyuma"
+
+# sc/sdi\scslots.src:SID_PREVIEW_ZOOMIN.text
+#: bonobo/ggv-control-ui.xml.h:17
+#, fuzzy
+msgid "Zoom _In"
+msgstr "Ihindurangano wongera"
+
+# sc/sdi\scslots.src:SID_PREVIEW_ZOOMOUT.text
+#: bonobo/ggv-control-ui.xml.h:18
+#, fuzzy
+msgid "Zoom _Out"
+msgstr "Ihindurangano ugabanya"
+
+#: bonobo/ggv-control-ui.xml.h:19
+#, fuzzy
+msgid "Zoom the page to be as wide as the window"
+msgstr "Ipaji Kuri Nka Nka Idirishya"
+
+#: bonobo/ggv-control-ui.xml.h:20
+#, fuzzy
+msgid "Zoom the page to fit in the window"
+msgstr "Ipaji Kuri in Idirishya"
+
+#: bonobo/ggv-control-ui.xml.h:22
+#, no-c-format
+msgid "_100%"
+msgstr ""
+
+#: bonobo/ggv-control-ui.xml.h:24
+#, no-c-format
+msgid "_200%"
+msgstr ""
+
+#: bonobo/ggv-control-ui.xml.h:26
+#, no-c-format
+msgid "_400%"
+msgstr ""
+
+#: bonobo/ggv-control-ui.xml.h:28
+#, no-c-format
+msgid "_50%"
+msgstr ""
+
+#: bonobo/ggv-control-ui.xml.h:30
+#, no-c-format
+msgid "_75%"
+msgstr ""
+
+#: bonobo/ggv-control-ui.xml.h:31
+msgid "_Auto-fit"
+msgstr ""
+
+#: bonobo/ggv-control-ui.xml.h:32
+msgid "_Default Zoom"
+msgstr ""
+
+#: bonobo/ggv-control-ui.xml.h:33
+msgid "_Fit Window"
+msgstr ""
+
+#: bonobo/ggv-control-ui.xml.h:34
+msgid "_No Auto-fit"
+msgstr ""
+
+#: bonobo/ggv-control-ui.xml.h:35
+#, fuzzy
+msgid "_Zoom"
+msgstr "Ihindurangano"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:1 src/ggvutils.c:59
+msgid "10x14"
+msgstr ""
+
+# svx/source\dialog\page.src:RID_SVXSTRARY_PAPERSIZE_DRAW.1.text
+#: bonobo/ggv-postscript-view-ui.xml.h:2 src/ggvutils.c:49
+msgid "A0"
+msgstr "A0"
+
+# svx/source\dialog\page.src:RID_SVXSTRARY_PAPERSIZE_DRAW.2.text
+#: bonobo/ggv-postscript-view-ui.xml.h:3 src/ggvutils.c:50
+msgid "A1"
+msgstr "A1"
+
+# svx/source\dialog\page.src:RID_SVXSTRARY_PAPERSIZE_DRAW.3.text
+#: bonobo/ggv-postscript-view-ui.xml.h:4 src/ggvutils.c:51
+msgid "A2"
+msgstr "A2"
+
+# #-#-#-#-#  svx.pot (Gnome 2.12)  #-#-#-#-#
+# svx/source\dialog\page.src:RID_SVXSTRARY_PAPERSIZE_STD.1.text
+# #-#-#-#-#  svx.pot (Gnome 2.12)  #-#-#-#-#
+# svx/source\dialog\page.src:RID_SVXSTRARY_PAPERSIZE_DRAW.4.text
+#: bonobo/ggv-postscript-view-ui.xml.h:5 src/ggvutils.c:52
+msgid "A3"
+msgstr "A3"
+
+# #-#-#-#-#  svx.pot (Gnome 2.12)  #-#-#-#-#
+# svx/source\dialog\page.src:RID_SVXSTRARY_PAPERSIZE_STD.2.text
+# #-#-#-#-#  svx.pot (Gnome 2.12)  #-#-#-#-#
+# svx/source\dialog\page.src:RID_SVXSTRARY_PAPERSIZE_DRAW.5.text
+#: bonobo/ggv-postscript-view-ui.xml.h:6 src/ggvutils.c:53
+msgid "A4"
+msgstr "A4"
+
+# #-#-#-#-#  svx.pot (Gnome 2.12)  #-#-#-#-#
+# svx/source\dialog\page.src:RID_SVXSTRARY_PAPERSIZE_STD.3.text
+# #-#-#-#-#  svx.pot (Gnome 2.12)  #-#-#-#-#
+# svx/source\dialog\page.src:RID_SVXSTRARY_PAPERSIZE_DRAW.6.text
+#: bonobo/ggv-postscript-view-ui.xml.h:7 src/ggvutils.c:54
+msgid "A5"
+msgstr "A5"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:8 src/ggvutils.c:55
+msgid "B4"
+msgstr ""
+
+#: bonobo/ggv-postscript-view-ui.xml.h:9 src/ggvutils.c:56
+msgid "B5"
+msgstr ""
+
+#: bonobo/ggv-postscript-view-ui.xml.h:10 src/ggvutils.c:42
+msgid "BBox"
+msgstr ""
+
+#: bonobo/ggv-postscript-view-ui.xml.h:11 src/ggvutils.c:48
+msgid "Executive"
+msgstr ""
+
+#: bonobo/ggv-postscript-view-ui.xml.h:12
+msgid "First"
+msgstr "Itangira"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:13 src/ggvutils.c:57
+msgid "Folio"
+msgstr ""
+
+#: bonobo/ggv-postscript-view-ui.xml.h:14
+#, fuzzy
+msgid "Go to first page"
+msgstr "Kuri Itangira Ipaji"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:15
+#, fuzzy
+msgid "Go to last page"
+msgstr "Kuri Iheruka Ipaji"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:16
+#, fuzzy
+msgid "Go to next page"
+msgstr "Kuri Komeza>> Ipaji"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:17
+#, fuzzy
+msgid "Go to previous page"
+msgstr "Kuri Ibanjirije Ipaji"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:18
+msgid "Last"
+msgstr "Iheruka"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:19 src/ggvutils.c:45
+msgid "Ledger"
+msgstr ""
+
+# #-#-#-#-#  svx.pot (Gnome 2.12)  #-#-#-#-#
+# svx/source\dialog\page.src:RID_SVXSTRARY_PAPERSIZE_STD.11.text
+# #-#-#-#-#  svx.pot (Gnome 2.12)  #-#-#-#-#
+# svx/source\dialog\page.src:RID_SVXSTRARY_PAPERSIZE_DRAW.14.text
+#: bonobo/ggv-postscript-view-ui.xml.h:20 src/ggvutils.c:46
+msgid "Legal"
+msgstr "By'amategeko"
+
+# #-#-#-#-#  svx.pot (Gnome 2.12)  #-#-#-#-#
+# svx/source\dialog\page.src:RID_SVXSTRARY_PAPERSIZE_STD.10.text
+# #-#-#-#-#  svx.pot (Gnome 2.12)  #-#-#-#-#
+# svx/source\dialog\page.src:RID_SVXSTRARY_PAPERSIZE_DRAW.13.text
+#: bonobo/ggv-postscript-view-ui.xml.h:21 src/ggvutils.c:43
+msgid "Letter"
+msgstr "Ibaruwa"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:22
+msgid "Next"
+msgstr "Ikurikira"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:23
+#, fuzzy
+msgid "Open the preferences dialog"
+msgstr "Ibyahiswemo Ikiganiro"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:24
+msgid "Post_Script Viewer Preferences"
+msgstr ""
+
+#: bonobo/ggv-postscript-view-ui.xml.h:25
+msgid "Prev"
+msgstr ""
+
+# #-#-#-#-#  dbaccess.pot (Gnome 2.12)  #-#-#-#-#
+# #-#-#-#-#  dbaccess.pot (Gnome 2.12)  #-#-#-#-#
+#: bonobo/ggv-postscript-view-ui.xml.h:26
+msgid "Print"
+msgstr "Gucapa"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:27
+#, fuzzy
+msgid "Print marked pages"
+msgstr "cy/ byagarajwe Amapaji"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:28
+#, fuzzy
+msgid "Print the whole document"
+msgstr "Inyandiko"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:29 src/ggvutils.c:58
+msgid "Quarto"
+msgstr ""
+
+#: bonobo/ggv-postscript-view-ui.xml.h:30
+#, fuzzy
+msgid "Save marked pages to a file"
+msgstr "Kubika cy/ byagarajwe Amapaji Kuri a IDOSIYE"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:31 src/ggvutils.c:47
+msgid "Statement"
+msgstr "Inyandiko"
+
+# #-#-#-#-#  svx.pot (Gnome 2.12)  #-#-#-#-#
+# svx/source\dialog\page.src:RID_SVXSTRARY_PAPERSIZE_STD.12.text
+# #-#-#-#-#  svx.pot (Gnome 2.12)  #-#-#-#-#
+# svx/source\dialog\page.src:RID_SVXSTRARY_PAPERSIZE_DRAW.15.text
+#: bonobo/ggv-postscript-view-ui.xml.h:32 src/ggvutils.c:44
+msgid "Tabloid"
+msgstr "Imiterere binyamakuru"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:33
+msgid "_Document Orientation"
+msgstr ""
+
+#: bonobo/ggv-postscript-view-ui.xml.h:34
+msgid "_Document Size"
+msgstr ""
+
+# #-#-#-#-#  basctl.pot (Gnome 2.12)  #-#-#-#-#
+# basctl/source\basicide\basidesh.src:RID_BASICMENU.MN_EDIT.text
+# #-#-#-#-#  basctl.pot (Gnome 2.12)  #-#-#-#-#
+# basctl/source\basicide\basidesh.src:RID_BASICPLUGINMENU.MN_PLEDIT.text
+# #-#-#-#-#  basctl.pot (Gnome 2.12)  #-#-#-#-#
+# basctl/source\basicide\macrodlg.src:RID_MACROCHOOSER.RID_PB_EDIT.text
+# #-#-#-#-#  basctl.pot (Gnome 2.12)  #-#-#-#-#
+# basctl/source\basicide\moduldlg.src:RID_TP_MODULS.RID_PB_EDIT.text
+# #-#-#-#-#  basctl.pot (Gnome 2.12)  #-#-#-#-#
+# basctl/source\basicide\moduldlg.src:RID_TP_LIBS.RID_PB_EDIT.text
+#: bonobo/ggv-postscript-view-ui.xml.h:35 src/ggv-ui.xml.h:23
+#, fuzzy
+msgid "_Edit"
+msgstr "Guhindura"
+
+# sc/source\ui\src\globstr.src:RID_GLOBSTR.STR_HFCMD_FILE.text
+#: bonobo/ggv-postscript-view-ui.xml.h:36 src/ggv-ui.xml.h:24
+#, fuzzy
+msgid "_File"
+msgstr "IDOSIYE"
+
+# #-#-#-#-#  officecfg.pot (Gnome 2.12)  #-#-#-#-#
+# officecfg/registry\schema\org\openoffice\Office\Writer.xcs:....Wizard.Letter.Print.Sender..1.text
+# #-#-#-#-#  officecfg.pot (Gnome 2.12)  #-#-#-#-#
+# officecfg/registry\schema\org\openoffice\Office\Writer.xcs:....Wizard.Letter.Print.Logo..1.text
+# #-#-#-#-#  officecfg.pot (Gnome 2.12)  #-#-#-#-#
+# officecfg/registry\schema\org\openoffice\Office\Writer.xcs:....Wizard.Letter.Print.Tray.Page1.text
+#: bonobo/ggv-postscript-view-ui.xml.h:37
+#, fuzzy
+msgid "_First page"
+msgstr "Ipaji ibanza"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:38
+#, fuzzy
+msgid "_Go"
+msgstr "Gyayo"
+
+# svx/source\dialog\page.src:RID_SVXPAGE_PAGE.RB_LANDSCAPE.text
+#: bonobo/ggv-postscript-view-ui.xml.h:39
+#, fuzzy
+msgid "_Landscape"
+msgstr "Urupapuro- ntambike"
+
+# sc/sdi\scslots.src:SID_PREVIEW_LAST.text
+#: bonobo/ggv-postscript-view-ui.xml.h:40
+#, fuzzy
+msgid "_Last page"
+msgstr "Ipaji ya nyuma"
+
+# sc/sdi\scslots.src:SID_PREVIEW_NEXT.text
+#: bonobo/ggv-postscript-view-ui.xml.h:41
+#, fuzzy
+msgid "_Next page"
+msgstr "Ipaji ikurikira"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:42
+#, fuzzy
+msgid "_Orientation"
+msgstr "Icyerekezo"
+
+# svx/source\dialog\page.src:RID_SVXPAGE_PAGE.RB_PORTRAIT.text
+#: bonobo/ggv-postscript-view-ui.xml.h:43
+#, fuzzy
+msgid "_Portrait"
+msgstr "Urupapuro- mpagarike"
+
+# sc/sdi\scslots.src:SID_PREVIEW_PREVIOUS.text
+#: bonobo/ggv-postscript-view-ui.xml.h:44
+#, fuzzy
+msgid "_Previous page"
+msgstr "Ipaji ibanje"
+
+# sfx2/source\appl\app.src:STR_EVENT_PRINTDOC.text
+#: bonobo/ggv-postscript-view-ui.xml.h:45
+#, fuzzy
+msgid "_Print document"
+msgstr "Gucapa Inyandiko"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:46
+#, fuzzy
+msgid "_Print marked pages"
+msgstr "cy/ byagarajwe Amapaji"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:47
+#, fuzzy
+msgid "_Save marked pages"
+msgstr "Kubika cy/ byagarajwe Amapaji"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:48
+msgid "_Seascape"
+msgstr ""
+
+# #-#-#-#-#  goodies.pot (Gnome 2.12)  #-#-#-#-#
+# goodies/source\filter.vcl\eos2met\dlgeos2.src:DLG_EXPORT_EMET.GRP_SIZE.text
+# #-#-#-#-#  goodies.pot (Gnome 2.12)  #-#-#-#-#
+# goodies/source\filter.vcl\epict\dlgepct.src:DLG_EXPORT_EPCT.GRP_SIZE.text
+#: bonobo/ggv-postscript-view-ui.xml.h:49
+#, fuzzy
+msgid "_Size"
+msgstr "Ingano"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:50
+#, fuzzy
+msgid "_Upside down"
+msgstr "Hasi"
+
+# #-#-#-#-#  basctl.pot (Gnome 2.12)  #-#-#-#-#
+# basctl/source\basicide\basidesh.src:RID_BASICMENU.MN_VIEW.text
+# #-#-#-#-#  basctl.pot (Gnome 2.12)  #-#-#-#-#
+# basctl/source\basicide\basidesh.src:RID_BASICPLUGINMENU.MN_PLVIEW.text
+#: bonobo/ggv-postscript-view-ui.xml.h:51 src/ggv-ui.xml.h:30
+#, fuzzy
+msgid "_View"
+msgstr "Kureba"
+
+#: bonobo/ggv-postscript-view.c:874
+#, fuzzy, c-format
+msgid ""
+"Unable to execute print command:\n"
+"%s"
+msgstr "Kuri Gukora Gucapa Komandi:"
+
+#: bonobo/ggv-postscript-view.c:931
+#, fuzzy
+msgid ""
+"No pages have been marked.\n"
+"Do you want to save the whole document?"
+msgstr "Amapaji cy/ byagarajwe Kuri Kubika Inyandiko"
+
+#: bonobo/ggv-postscript-view.c:956
+#, fuzzy
+msgid "Select a file to save pages as"
+msgstr "a IDOSIYE Kuri Kubika Amapaji Nka"
+
+#: bonobo/ggv-postscript-view.c:964 src/ggv-window.c:330
+msgid "PostScript Documents"
+msgstr ""
+
+#: bonobo/ggv-postscript-view.c:970 src/ggv-window.c:336
+msgid "All Files"
+msgstr "Amadosiye yose"
+
+#: bonobo/ggv-postscript-view.c:1009
+#, fuzzy
+msgid ""
+"A file with this name already exists.\n"
+"Do you want to overwrite it?"
+msgstr "Wifuzakurisimbura."
+
+#: bonobo/ggv-postscript-view.c:1050
+#, fuzzy
+msgid ""
+"No pages have been marked.\n"
+"Do you want to print the whole document?"
+msgstr "Amapaji cy/ byagarajwe Kuri Gucapa Inyandiko"
+
+#: bonobo/ggv-postscript-view.c:2117
+#, fuzzy
+msgid "GhostScript output"
+msgstr "Ibisohoka"
+
+# 1747
+#: bonobo/ggv-postscript-view.c:2149
+msgid "Document title"
+msgstr "Umutwe-Nyandiko"
+
+#: bonobo/ggv-postscript-view.c:2152
+#, fuzzy
+msgid "GGV control status"
+msgstr "Igenzura Imimerere"
+
+# 4290
+#: bonobo/ggv-postscript-view.c:2155
+msgid "Number of pages"
+msgstr "umubare w'impapuro"
+
+#: bonobo/ggv-postscript-view.c:2158
+#, fuzzy
+msgid "Page names"
+msgstr "Amazina"
+
+#: bonobo/ggv-postscript-view.c:2161
+#, fuzzy
+msgid "Current page number"
+msgstr "Ipaji Umubare"
+
+#: bonobo/ggv-postscript-view.c:2164
+#, fuzzy
+msgid "Document width"
+msgstr "Ubugari"
+
+#: bonobo/ggv-postscript-view.c:2167
+#, fuzzy
+msgid "Document height"
+msgstr "Ubuhagarike"
+
+#: bonobo/ggv-postscript-view.c:2171
+#, fuzzy
+msgid "Document orientation"
+msgstr "Icyerekezo"
+
+# sc/source\ui\src\scstring.src:SCSTR_ORIENTATION_STANDARD.text
+#: bonobo/ggv-postscript-view.c:2174
+msgid "Default orientation"
+msgstr "Icyerekezo mburabuzi"
+
+#: bonobo/ggv-postscript-view.c:2178
+#, fuzzy
+msgid "Default size"
+msgstr "Ingano"
+
+#: bonobo/ggv-postscript-view.c:2183
+#, fuzzy
+msgid "Override document orientation"
+msgstr "Inyandiko Icyerekezo"
+
+#: bonobo/ggv-postscript-view.c:2187
+#, fuzzy
+msgid "Override document size"
+msgstr "Inyandiko Ingano"
+
+#: bonobo/ggv-postscript-view.c:2191 ggv.schemas.in.h:21
+#, fuzzy
+msgid "Respect EOF comment"
+msgstr "Icyo wongeraho"
+
+#: bonobo/ggv-postscript-view.c:2195
+msgid "Antialiasing"
+msgstr ""
+
+#: bonobo/ggv-sidebar.c:358
+#, fuzzy
+msgid "Toggle marked state of all pages"
+msgstr "cy/ byagarajwe Leta Bya Byose Amapaji"
+
+#: bonobo/ggv-sidebar.c:359
+#, fuzzy
+msgid ""
+"Toggle marked state of all pages: previously marked pages will be unmarked "
+"and unmarked ones will become marked."
+msgstr ""
+"cy/ byagarajwe Leta Bya Byose Amapaji cy/ byagarajwe Amapaji Na cy/ "
+"byagarajwe"
+
+#: bonobo/ggv-sidebar.c:371
+#, fuzzy
+msgid "Toggle marked state of odd pages"
+msgstr "cy/ byagarajwe Leta Bya IGIHARWE Amapaji"
+
+#: bonobo/ggv-sidebar.c:372
+#, fuzzy
+msgid ""
+"Toggle marked state of odd pages: previously marked odd pages will be "
+"unmarked and unmarked ones will become marked."
+msgstr ""
+"cy/ byagarajwe Leta Bya IGIHARWE Amapaji cy/ byagarajwe IGIHARWE Amapaji Na "
+"cy/ byagarajwe"
+
+#: bonobo/ggv-sidebar.c:386
+#, fuzzy
+msgid "Toggle marked state of even pages"
+msgstr "cy/ byagarajwe Leta Bya ATARIIGIHARWE Amapaji"
+
+#: bonobo/ggv-sidebar.c:387
+#, fuzzy
+msgid ""
+"Toggle marked state of even pages: previously marked even pages will be "
+"unmarked and unmarked ones will become marked."
+msgstr ""
+"cy/ byagarajwe Leta Bya ATARIIGIHARWE Amapaji cy/ byagarajwe ATARIIGIHARWE "
+"Amapaji Na cy/ byagarajwe"
+
+#: bonobo/ggv-sidebar.c:401
+#, fuzzy
+msgid "Clear marked state of all pages"
+msgstr "cy/ byagarajwe Leta Bya Byose Amapaji"
+
+#: bonobo/ggv-sidebar.c:402
+#, fuzzy
+msgid "Clear marked state of all pages: all pages will be unmarked."
+msgstr "cy/ byagarajwe Leta Bya Byose Amapaji Byose Amapaji"
+
+#: ggv.desktop.in.h:1
+msgid "PostScript Viewer"
+msgstr ""
+
+#: ggv.desktop.in.h:2
+#, fuzzy
+msgid "View PostScript files"
+msgstr "Idosiye"
+
+#: ggv.schemas.in.h:1
+#, fuzzy
+msgid "Antialiased rendering"
+msgstr "Isubizwa"
+
+#: ggv.schemas.in.h:2
+#, fuzzy
+msgid "Antialiasing arguments"
+msgstr "ingingo"
+
+#: ggv.schemas.in.h:3
+msgid "Autojump"
+msgstr ""
+
+#: ggv.schemas.in.h:4
+#, fuzzy
+msgid "Command line arguments for antialiasing."
+msgstr "Umurongo ingingo kugirango"
+
+#: ggv.schemas.in.h:5
+#, fuzzy
+msgid "Command line used to execute the PostScript interpreter."
+msgstr "Umurongo Kuri Gukora"
+
+#: ggv.schemas.in.h:6
+msgid "Coordinate units"
+msgstr ""
+
+#: ggv.schemas.in.h:7
+#, fuzzy
+msgid "Default document orientation"
+msgstr "Inyandiko Icyerekezo"
+
+#: ggv.schemas.in.h:8
+#, fuzzy
+msgid "Default page size"
+msgstr "Ipaji Ingano"
+
+#: ggv.schemas.in.h:9
+#, fuzzy
+msgid "Default zoom factor"
+msgstr "Ihindurangano Umubarwa"
+
+#: ggv.schemas.in.h:10
+#, fuzzy
+msgid ""
+"If true, the orientation specified by the document will be overriden with "
+"the default orientation."
+msgstr "NIBYO Icyerekezo ku Inyandiko Na: Mburabuzi Icyerekezo"
+
+#: ggv.schemas.in.h:11
+#, fuzzy
+msgid "Override document specified orientation"
+msgstr "Inyandiko Icyerekezo"
+
+#: ggv.schemas.in.h:12
+#, fuzzy
+msgid "Override document specified page size"
+msgstr "Inyandiko Ipaji Ingano"
+
+#: ggv.schemas.in.h:13
+#, fuzzy
+msgid "PDF to DSC conversion command"
+msgstr "Kuri Ihindurangero Komandi:"
+
+#: ggv.schemas.in.h:14
+#, fuzzy
+msgid "PDF to PS conversion command"
+msgstr "Kuri Ihindurangero Komandi:"
+
+#: ggv.schemas.in.h:15
+#, fuzzy
+msgid "Page flip"
+msgstr "Guhindukiza"
+
+#: ggv.schemas.in.h:16
+#, fuzzy
+msgid "Panel on right-hand side"
+msgstr "ku Iburyo:"
+
+#: ggv.schemas.in.h:17
+#, fuzzy
+msgid "Percentage of the viewable area to move when scrolling."
+msgstr "Bya Ubuso Kuri Kwimura Ryari:"
+
+#: ggv.schemas.in.h:18
+#, fuzzy
+msgid "Percentage of the viewable area to scroll"
+msgstr "Bya Ubuso Kuri"
+
+#: ggv.schemas.in.h:19
+#, fuzzy
+msgid "PostScript interpreter command"
+msgstr "Komandi:"
+
+#: ggv.schemas.in.h:20
+#, fuzzy
+msgid "Printing command"
+msgstr "Komandi:"
+
+#: ggv.schemas.in.h:22
+#, fuzzy
+msgid "Save window geometry"
+msgstr "Kubika Idirishya Iyigamashusho"
+
+#: ggv.schemas.in.h:23
+msgid "Show menubar"
+msgstr ""
+
+#: ggv.schemas.in.h:24
+#, fuzzy
+msgid "Show previous visible area when scrolling"
+msgstr "Ibanjirije Kigaragara Ubuso Ryari:"
+
+#: ggv.schemas.in.h:25
+msgid "Show side panel"
+msgstr ""
+
+#: ggv.schemas.in.h:26
+msgid "Show statusbar"
+msgstr ""
+
+#: ggv.schemas.in.h:27
+#, fuzzy
+msgid "Show toolbar"
+msgstr "Erekana UmwanyaBikoresho"
+
+#: ggv.schemas.in.h:28
+#, fuzzy
+msgid "The command line used to convert PDF files to PostScript."
+msgstr "Komandi: Umurongo Kuri GUHINDURA Idosiye Kuri"
+
+#: ggv.schemas.in.h:29
+#, fuzzy
+msgid "The command line used to create PostScript DSC files from PDF files."
+msgstr "Komandi: Umurongo Kuri Kurema Idosiye Bivuye Idosiye"
+
+#: ggv.schemas.in.h:30
+#, fuzzy
+msgid "The command used to unpack files compressed with bzip2."
+msgstr "Komandi: Kuri Idosiye Byegeranijwe Na:"
+
+#: ggv.schemas.in.h:31
+#, fuzzy
+msgid "The command used to unpack files compressed with gzip."
+msgstr "Komandi: Kuri Idosiye Byegeranijwe Na:"
+
+#: ggv.schemas.in.h:32
+#, fuzzy
+msgid ""
+"The default page size to use when no page size is specified by the document "
+"or when the user wishes to override the size specified in the document."
+msgstr ""
+"Mburabuzi Ipaji Ingano Kuri Gukoresha Ryari: Oya Ipaji Ingano ni ku "
+"Inyandiko Cyangwa Ryari: Ukoresha: Kuri Ingano in Inyandiko"
+
+#: ggv.schemas.in.h:33
+#, fuzzy
+msgid ""
+"The default zoom factor for the document. The value should belong to the "
+"interval [0.05, 30.0]."
+msgstr "0."
+
+#: ggv.schemas.in.h:34
+#, fuzzy
+msgid "The height of the viewer's window."
+msgstr "Ubuhagarike Bya Idirishya"
+
+#: ggv.schemas.in.h:35
+#, fuzzy
+msgid ""
+"The orientation to use when the document defines no orientation or when the "
+"user wishes to override the document specified orientation."
+msgstr ""
+"Icyerekezo Kuri Gukoresha Ryari: Inyandiko Oya Icyerekezo Cyangwa Ryari: "
+"Ukoresha: Kuri Inyandiko Icyerekezo"
+
+#: ggv.schemas.in.h:36
+#, fuzzy
+msgid "The shell command used to print files."
+msgstr "Igikonoshwa Komandi: Kuri Gucapa Idosiye"
+
+#: ggv.schemas.in.h:37
+#, fuzzy
+msgid "The width of the viewer's window."
+msgstr "Ubugari Bya Idirishya"
+
+#: ggv.schemas.in.h:38
+#, fuzzy
+msgid "Toolbar style"
+msgstr "IMISUSIRE"
+
+#: ggv.schemas.in.h:39
+#, fuzzy
+msgid "Unbzip2 command"
+msgstr "Komandi:"
+
+#: ggv.schemas.in.h:40
+#, fuzzy
+msgid "Ungzip command"
+msgstr "Komandi:"
+
+#: ggv.schemas.in.h:41
+#, fuzzy
+msgid "Units for the coordinate display."
+msgstr "kugirango Kugaragaza"
+
+#: ggv.schemas.in.h:42
+#, fuzzy
+msgid "Viewer window height"
+msgstr "Idirishya Ubuhagarike"
+
+#: ggv.schemas.in.h:43
+#, fuzzy
+msgid "Viewer window width"
+msgstr "Idirishya Ubugari"
+
+#: ggv.schemas.in.h:44
+#, fuzzy
+msgid "Watch document for changes"
+msgstr "Inyandiko kugirango Amahinduka"
+
+#: ggv.schemas.in.h:45
+#, fuzzy
+msgid ""
+"Whether GGV should automatically flip pages when you scroll to the edge."
+msgstr "ku buryo bwikora Guhindukiza Amapaji Ryari: Kuri"
+
+#: ggv.schemas.in.h:46
+#, fuzzy
+msgid ""
+"Whether the PostScript display widget should poll the viewed file for "
+"changes and reload it if it changes."
+msgstr ""
+"Kugaragaza IDOSIYE kugirango Amahinduka Na Kongera Gutangiza NIBA Amahinduka"
+
+#: ggv.schemas.in.h:47
+#, fuzzy
+msgid ""
+"Whether the PostScript display widget should use its default page size "
+"instead of the one specified in the document."
+msgstr "Kugaragaza Gukoresha Mburabuzi Ipaji Ingano Bya in Inyandiko"
+
+#: ggv.schemas.in.h:48
+#, fuzzy
+msgid ""
+"Whether the PostScript display widget will respect the End Of File comment. "
+"If true, the widget will only parse the document until EOF comment."
+msgstr ""
+"Kugaragaza Impera Idosiye Icyo wongeraho NIBYO Inyandiko Icyo wongeraho"
+
+#: ggv.schemas.in.h:49
+#, fuzzy
+msgid ""
+"Whether the control should jump to next page when using keyboard to scroll."
+msgstr "Igenzura Simbuka Kuri Komeza>> Ipaji Ryari: ikoresha Mwandikisho Kuri"
+
+#: ggv.schemas.in.h:50
+#, fuzzy
+msgid "Whether the document should be rendered in an antialiased mode."
+msgstr "Inyandiko in Ubwoko"
+
+#: ggv.schemas.in.h:51
+#, fuzzy
+msgid "Whether the menubar should be visible by default."
+msgstr "Kigaragara ku Mburabuzi"
+
+#: ggv.schemas.in.h:52
+#, fuzzy
+msgid "Whether the side panel should appear on the right of the display area."
+msgstr "Kugaragara ku Iburyo: Bya Kugaragaza Ubuso"
+
+#: ggv.schemas.in.h:53
+#, fuzzy
+msgid "Whether the side panel should be visible by default."
+msgstr "Kigaragara ku Mburabuzi"
+
+#: ggv.schemas.in.h:54
+#, fuzzy
+msgid "Whether the statusbar should be visible by default."
+msgstr "Kigaragara ku Mburabuzi"
+
+#: ggv.schemas.in.h:55
+#, fuzzy
+msgid ""
+"Whether the toolbar buttons show icons, text, both or use the GNOME-wide "
+"default."
+msgstr ""
+"Umwanyabikoresho Utubuto Garagaza Udushushondanga Umwandiko Byombi Cyangwa "
+"Gukoresha Mburabuzi"
+
+#: ggv.schemas.in.h:56
+#, fuzzy
+msgid "Whether the toolbar should be visible by default."
+msgstr "Umwanyabikoresho Kigaragara ku Mburabuzi"
+
+#: ggv.schemas.in.h:57
+#, fuzzy
+msgid ""
+"Whether the user wants to see a rectangle outlining the previously visible "
+"area when scrolling."
+msgstr "Ukoresha: Kuri a Urukiramende Kigaragara Ubuso Ryari:"
+
+#: ggv.schemas.in.h:58
+#, fuzzy
+msgid "Whether the viewer should save and restore the window geometry."
+msgstr "Kubika Na Kugarura Idirishya Iyigamashusho"
+
+#: src/ggv-prefs-ui.c:541
+msgid "GGV Preferences"
+msgstr ""
+
+#. zoom choice menu
+#: src/ggv-prefs-ui.c:547
+msgid "Default _Zoom:"
+msgstr ""
+
+#. auto-fit choice menu
+#: src/ggv-prefs-ui.c:575
+#, fuzzy
+msgid "A_uto-fit mode:"
+msgstr "Ubwoko"
+
+#. units choice menu
+#: src/ggv-prefs-ui.c:600
+msgid "Coordinate _units:"
+msgstr ""
+
+#. size choice menu
+#: src/ggv-prefs-ui.c:624
+#, fuzzy
+msgid "_Fallback page size:"
+msgstr "Ipaji Ingano"
+
+#: src/ggv-prefs-ui.c:647
+#, fuzzy
+msgid "Override _document size"
+msgstr "Inyandiko Ingano"
+
+#. orientation choice menu
+#: src/ggv-prefs-ui.c:656
+#, fuzzy
+msgid "Fallback _media orientation:"
+msgstr "Ibitangazamakuru Icyerekezo"
+
+#: src/ggv-prefs-ui.c:680
+#, fuzzy
+msgid "O_verride document orientation"
+msgstr "Inyandiko Icyerekezo"
+
+#. antialiasing
+#: src/ggv-prefs-ui.c:689
+msgid "A_ntialiasing"
+msgstr ""
+
+#: src/ggv-prefs-ui.c:700
+#, fuzzy
+msgid "_Respect EOF comments"
+msgstr "Ibisobanuro"
+
+#. watch file
+#: src/ggv-prefs-ui.c:709
+#, fuzzy
+msgid "_Watch file"
+msgstr "IDOSIYE"
+
+# basctl/source\basicide\basidesh.src:RID_STR_DOC.text
+#: src/ggv-prefs-ui.c:718
+msgid "Document"
+msgstr "Inyandiko"
+
+#. show side panel
+#: src/ggv-prefs-ui.c:727
+msgid "_Show side panel"
+msgstr ""
+
+#: src/ggv-prefs-ui.c:738
+#, fuzzy
+msgid "_Put side panel on the right-hand side"
+msgstr "ku Iburyo:"
+
+#. show menubar
+#: src/ggv-prefs-ui.c:747
+msgid "Show _menubar"
+msgstr ""
+
+#. show toolbar
+#: src/ggv-prefs-ui.c:756
+#, fuzzy
+msgid "Show _toolbar"
+msgstr "Erekana UmwanyaBikoresho"
+
+#. show statusbar
+#: src/ggv-prefs-ui.c:766
+msgid "Show statusba_r"
+msgstr ""
+
+#. save geometry
+#: src/ggv-prefs-ui.c:776
+#, fuzzy
+msgid "Save _geometry"
+msgstr "Kubika Iyigamashusho"
+
+# #-#-#-#-#  sch.pot (Gnome 2.12)  #-#-#-#-#
+# sch/source\core\glob.src:STR_LAYOUT.text
+# #-#-#-#-#  sch.pot (Gnome 2.12)  #-#-#-#-#
+# sch/source\ui\dlg\attrib.src:TAB_DATA_POINT.1.TP_LAYOUT.text
+#: src/ggv-prefs-ui.c:785
+msgid "Layout"
+msgstr "Imigaragarire"
+
+#: src/ggv-prefs-ui.c:796
+#, fuzzy
+msgid "_Jump to beginning of page"
+msgstr "Kuri Itangiriro Bya Ipaji"
+
+#: src/ggv-prefs-ui.c:805
+#, fuzzy
+msgid "Automatically _flip pages"
+msgstr "Guhindukiza Amapaji"
+
+#: src/ggv-prefs-ui.c:816
+#, fuzzy
+msgid "Outline _last visible part when scrolling"
+msgstr "Iheruka Kigaragara Ryari:"
+
+#: src/ggv-prefs-ui.c:827
+#, fuzzy
+msgid "Amount of _visible area to scroll"
+msgstr "Bya Kigaragara Ubuso Kuri"
+
+# #-#-#-#-#  svx.pot (Gnome 2.12)  #-#-#-#-#
+# svx/source\form\fmstring.src:RID_STR_NAVIGATION.text
+# #-#-#-#-#  svx.pot (Gnome 2.12)  #-#-#-#-#
+# svx/source\gallery2\galtheme.src:RID_GALLERYSTR_THEME_NAVIGATION.text
+#: src/ggv-prefs-ui.c:840
+msgid "Navigation"
+msgstr "Ibuganya"
+
+#. interpreter
+#: src/ggv-prefs-ui.c:849
+msgid "_Interpreter:"
+msgstr ""
+
+#. antialiasing
+#: src/ggv-prefs-ui.c:869
+msgid "A_ntialiasing:"
+msgstr ""
+
+#. PDF->DSC command
+#: src/ggv-prefs-ui.c:889
+#, fuzzy
+msgid "Convert _PDF to DSC file:"
+msgstr "Kuri IDOSIYE"
+
+#. scan PDF command
+#: src/ggv-prefs-ui.c:913
+#, fuzzy
+msgid "Convert _PDF to PS:"
+msgstr "Kuri"
+
+#. unzip command: gzip
+#: src/ggv-prefs-ui.c:937
+msgid "_Gzip:"
+msgstr ""
+
+#. unzip command: bzip2
+#: src/ggv-prefs-ui.c:957
+msgid "_Bzip2:"
+msgstr ""
+
+#: src/ggv-prefs-ui.c:976
+msgid "Ghostscript"
+msgstr ""
+
+#. print command
+#: src/ggv-prefs-ui.c:985
+#, fuzzy
+msgid "_Print command:"
+msgstr "Amabwiriza y'ishyira ku rupapuro:"
+
+# sfx2/source\view\view.src:STR_PRINTING.text
+#: src/ggv-prefs-ui.c:1003
+msgid "Printing"
+msgstr "Icapa"
+
+#: src/ggv-ui.xml.h:1
+#, fuzzy
+msgid "About this application"
+msgstr "iyi Porogaramu"
+
+# crashrep/source\all\crashrep.lng:%CANCEL_BUTTON%.text
+#: src/ggv-ui.xml.h:2
+msgid "Cancel"
+msgstr "Kureka"
+
+#: src/ggv-ui.xml.h:3
+#, fuzzy
+msgid "Close this window"
+msgstr "Funga iyi Idirishya"
+
+#: src/ggv-ui.xml.h:4
+#, fuzzy
+msgid "Help for this application"
+msgstr "kugirango iyi Porogaramu"
+
+# #-#-#-#-#  sfx2.pot (Gnome 2.12)  #-#-#-#-#
+# sfx2/source\accel\accel.src:STR_OPEN.text
+# #-#-#-#-#  sfx2.pot (Gnome 2.12)  #-#-#-#-#
+# sfx2/source\dialog\cfg.src:STR_OPEN.text
+# #-#-#-#-#  sfx2.pot (Gnome 2.12)  #-#-#-#-#
+# sfx2/source\dialog\versdlg.src:DLG_VERSIONS.PB_OPEN.text
+#: src/ggv-ui.xml.h:5
+msgid "Open"
+msgstr "Gufungura"
+
+#: src/ggv-ui.xml.h:6
+#, fuzzy
+msgid "Open a new PostScript document"
+msgstr "a Gishya Inyandiko"
+
+# svtools/source\uno\unoifac2.src:RID_CONTEXTMENU.RID_OPEN_LINK_NEW.text
+#: src/ggv-ui.xml.h:7
+#, fuzzy
+msgid "Open in new window"
+msgstr "Gufungurira muri New Window"
+
+#: src/ggv-ui.xml.h:8
+#, fuzzy
+msgid "Open in this window"
+msgstr "in iyi Idirishya"
+
+# sfx2/sdi\sfxslots.src:SID_RELOAD.text
+#: src/ggv-ui.xml.h:9
+msgid "Reload"
+msgstr "Kongera Gutangiza"
+
+#: src/ggv-ui.xml.h:10
+#, fuzzy
+msgid "Reload current document"
+msgstr "Kongerakuyitangiza KIGEZWEHO Inyandiko"
+
+#: src/ggv-ui.xml.h:11
+msgid "Show Side_bar"
+msgstr ""
+
+#: src/ggv-ui.xml.h:12
+msgid "Show _Menus"
+msgstr ""
+
+#: src/ggv-ui.xml.h:13
+msgid "Show _Statusbar"
+msgstr ""
+
+#: src/ggv-ui.xml.h:14
+#, fuzzy
+msgid "Show _Toolbar"
+msgstr "Erekana UmwanyaBikoresho"
+
+#: src/ggv-ui.xml.h:15
+#, fuzzy
+msgid "Show/hide the menus"
+msgstr "Gushisha Ibikubiyemo"
+
+#: src/ggv-ui.xml.h:16
+#, fuzzy
+msgid "Show/hide the sidebar"
+msgstr "Gushisha Umurongo wo ku mpande"
+
+#: src/ggv-ui.xml.h:17
+#, fuzzy
+msgid "Show/hide the statusbar"
+msgstr "Gushisha"
+
+#: src/ggv-ui.xml.h:18
+#, fuzzy
+msgid "Show/hide the toolbar"
+msgstr "Gushisha Umwanyabikoresho"
+
+#: src/ggv-ui.xml.h:19
+#, fuzzy
+msgid "Toggle fullscreen mode"
+msgstr "Ubwoko"
+
+#: src/ggv-ui.xml.h:20
+#, fuzzy
+msgid "_About"
+msgstr "Bigyanye"
+
+# #-#-#-#-#  basctl.pot (Gnome 2.12)  #-#-#-#-#
+# basctl/source\basicide\macrodlg.src:RID_MACROCHOOSER.RID_PB_CLOSE.text
+# #-#-#-#-#  basctl.pot (Gnome 2.12)  #-#-#-#-#
+# basctl/source\basicide\macrodlg.src:RID_STR_CLOSE.text
+# #-#-#-#-#  basctl.pot (Gnome 2.12)  #-#-#-#-#
+# basctl/source\basicide\moduldlg.src:RID_TP_MODULS.RID_PB_CLOSE.text
+# #-#-#-#-#  basctl.pot (Gnome 2.12)  #-#-#-#-#
+# basctl/source\basicide\moduldlg.src:RID_TP_LIBS.RID_PB_CLOSE.text
+#: src/ggv-ui.xml.h:21
+#, fuzzy
+msgid "_Close"
+msgstr "Gufunga"
+
+# #-#-#-#-#  sc.pot (Gnome 2.12)  #-#-#-#-#
+# sc/source\ui\dbgui\validate.src:TP_VALIDATION_INPUTHELP.FL_CONTENT.text
+# #-#-#-#-#  sc.pot (Gnome 2.12)  #-#-#-#-#
+# sc/source\ui\dbgui\validate.src:TP_VALIDATION_ERROR.FL_CONTENT.text
+# #-#-#-#-#  sc.pot (Gnome 2.12)  #-#-#-#-#
+# sc/source\ui\navipi\navipi.src:RID_SCDLG_NAVIGATOR.TBX_CMD.IID_ZOOMOUT.text
+# #-#-#-#-#  sc.pot (Gnome 2.12)  #-#-#-#-#
+# sc/source\ui\navipi\navipi.src:SCSTR_CONTENT_ROOT.text
+#: src/ggv-ui.xml.h:22
+#, fuzzy
+msgid "_Contents"
+msgstr "Ibigize"
+
+# svx/inc\globlmn.hrc:ITEM_VIEW_FULLSCREEN.text
+#: src/ggv-ui.xml.h:25
+#, fuzzy
+msgid "_Full Screen"
+msgstr "Mugaragazi yuzuye"
+
+#: src/ggv-ui.xml.h:26
+#, fuzzy
+msgid "_Help"
+msgstr "Ifashayobora"
+
+# #-#-#-#-#  sch.pot (Gnome 2.12)  #-#-#-#-#
+# sch/source\core\glob.src:STR_LAYOUT.text
+# #-#-#-#-#  sch.pot (Gnome 2.12)  #-#-#-#-#
+# sch/source\ui\dlg\attrib.src:TAB_DATA_POINT.1.TP_LAYOUT.text
+#: src/ggv-ui.xml.h:27
+#, fuzzy
+msgid "_Layout"
+msgstr "Imigaragarire"
+
+# #-#-#-#-#  sfx2.pot (Gnome 2.12)  #-#-#-#-#
+# sfx2/source\accel\accel.src:STR_OPEN.text
+# #-#-#-#-#  sfx2.pot (Gnome 2.12)  #-#-#-#-#
+# sfx2/source\dialog\cfg.src:STR_OPEN.text
+# #-#-#-#-#  sfx2.pot (Gnome 2.12)  #-#-#-#-#
+# sfx2/source\dialog\versdlg.src:DLG_VERSIONS.PB_OPEN.text
+#: src/ggv-ui.xml.h:28
+#, fuzzy
+msgid "_Open"
+msgstr "Gufungura"
+
+# sfx2/sdi\sfxslots.src:SID_RELOAD.text
+#: src/ggv-ui.xml.h:29
+#, fuzzy
+msgid "_Reload"
+msgstr "Kongera Gutangiza"
+
+#: src/ggv-window.c:267 src/ggv-window.c:376 src/ggv-window.c:607
+#: src/ggv-window.c:647 src/ggv-window.c:955
+#, fuzzy, c-format
+msgid ""
+"Unable to load file:\n"
+"%s"
+msgstr "Kuri Ibirimo IDOSIYE"
+
+#: src/ggv-window.c:303 src/ggv-window.c:1038
+#, fuzzy
+msgid "GGV: no document loaded"
+msgstr "Oya Inyandiko"
+
+#: src/ggv-window.c:319
+#, fuzzy
+msgid "Select a PostScript document"
+msgstr "a Inyandiko"
+
+#: src/ggv-window.c:411
+#, fuzzy, c-format
+msgid ""
+"Unable to reload file:\n"
+"%s"
+msgstr "Kuri Kongera Gutangiza IDOSIYE"
+
+#: src/ggv-window.c:522
+#, fuzzy
+msgid "Jaka Mocnik (current maintainer)"
+msgstr "KIGEZWEHO"
+
+#: src/ggv-window.c:532
+#, fuzzy
+msgid "And many more..."
+msgstr "Birenzeho"
+
+#: src/ggv-window.c:539
+#, fuzzy
+msgid "translator-credits"
+msgstr "Umusemuzi"
+
+#: src/ggv-window.c:553
+msgid "Gnome Ghostview"
+msgstr ""
+
+#: src/ggv-window.c:556
+#, fuzzy
+msgid "The GNOME PostScript document previewer"
+msgstr "Inyandiko"
+
+#: src/ggv-window.c:981
+#, fuzzy
+msgid "Open recent files"
+msgstr "Idosiye"
+
+#: src/ggv-window.c:1081
+#, fuzzy
+msgid "Open a file."
+msgstr "a IDOSIYE"
+
+#: src/ggv-window.c:1233
+msgid " - GGV"
+msgstr ""
+
+#: src/ggv-window.c:1324
+#, fuzzy, c-format
+msgid ""
+"Unable to reload file after it changed:\n"
+"%s"
+msgstr "Kuri Kongera Gutangiza IDOSIYE Nyuma Byahinduwe"
+
+# svx/source\items\svxitems.src:RID_SVXITEMS_PAGE_LAND_FALSE.text
+#: src/ggvutils.c:71
+msgid "Portrait"
+msgstr "Urupapuro-mpagarike"
+
+# svx/source\items\svxitems.src:RID_SVXITEMS_PAGE_LAND_TRUE.text
+#: src/ggvutils.c:72
+msgid "Landscape"
+msgstr "Urupapuro-ntambike"
+
+#: src/ggvutils.c:73
+msgid "Upside Down"
+msgstr ""
+
+#: src/ggvutils.c:74
+msgid "Seascape"
+msgstr ""
+
+# vcl/source\src\units.src:SV_FUNIT_STRINGS.11.text
+#: src/ggvutils.c:82
+msgid "inch"
+msgstr "inshi"
+
+# vcl/source\src\units.src:SV_FUNIT_STRINGS.1.text
+#: src/ggvutils.c:83
+msgid "mm"
+msgstr "mm"
+
+# vcl/source\src\units.src:SV_FUNIT_STRINGS.2.text
+#: src/ggvutils.c:84
+msgid "cm"
+msgstr "cm"
+
+# #-#-#-#-#  officecfg.pot (Gnome 2.12)  #-#-#-#-#
+# officecfg/registry\schema\org\openoffice\Office\Calc.xcs:....Layout.Other.MeasureUnit.Metric..6.text
+# #-#-#-#-#  officecfg.pot (Gnome 2.12)  #-#-#-#-#
+# officecfg/registry\schema\org\openoffice\Office\Calc.xcs:....Layout.Other.MeasureUnit.NonMetric..6.text
+# #-#-#-#-#  officecfg.pot (Gnome 2.12)  #-#-#-#-#
+# officecfg/registry\schema\org\openoffice\Office\Impress.xcs:....Layout.Other.MeasureUnit.Metric..6.text
+# #-#-#-#-#  officecfg.pot (Gnome 2.12)  #-#-#-#-#
+# officecfg/registry\schema\org\openoffice\Office\Impress.xcs:....Layout.Other.MeasureUnit.NonMetric..6.text
+# #-#-#-#-#  officecfg.pot (Gnome 2.12)  #-#-#-#-#
+# officecfg/registry\schema\org\openoffice\Office\Draw.xcs:....Layout.Other.MeasureUnit.Metric..6.text
+# #-#-#-#-#  officecfg.pot (Gnome 2.12)  #-#-#-#-#
+# officecfg/registry\schema\org\openoffice\Office\Draw.xcs:....Layout.Other.MeasureUnit.NonMetric..6.text
+# #-#-#-#-#  officecfg.pot (Gnome 2.12)  #-#-#-#-#
+# officecfg/registry\schema\org\openoffice\Office\WriterWeb.xcs:....Layout.Window.HorizontalRulerUnit..6.text
+# #-#-#-#-#  officecfg.pot (Gnome 2.12)  #-#-#-#-#
+# officecfg/registry\schema\org\openoffice\Office\WriterWeb.xcs:....Layout.Window.VerticalRulerUnit..6.text
+# #-#-#-#-#  officecfg.pot (Gnome 2.12)  #-#-#-#-#
+# officecfg/registry\schema\org\openoffice\Office\WriterWeb.xcs:....Layout.Other.MeasureUnit..6.text
+# #-#-#-#-#  officecfg.pot (Gnome 2.12)  #-#-#-#-#
+# officecfg/registry\schema\org\openoffice\Office\Writer.xcs:....Layout.Window.HorizontalRulerUnit..6.text
+# #-#-#-#-#  officecfg.pot (Gnome 2.12)  #-#-#-#-#
+# officecfg/registry\schema\org\openoffice\Office\Writer.xcs:....Layout.Window.VerticalRulerUnit..6.text
+# #-#-#-#-#  officecfg.pot (Gnome 2.12)  #-#-#-#-#
+# officecfg/registry\schema\org\openoffice\Office\Writer.xcs:....Layout.Other.MeasureUnit..6.text
+#: src/ggvutils.c:85
+#, fuzzy
+msgid "point"
+msgstr "Akadomo"
+
+# goodies/source\filter.vcl\eps\dlgeps.src:DLG_EXPORT_EPS.RB_COMPRESSION_NONE.text
+#: src/ggvutils.c:107
+msgid "None"
+msgstr "Nta na kimwe"
+
+#: src/ggvutils.c:107
+#, fuzzy
+msgid "Fit to page width"
+msgstr "Kuri Ipaji Ubugari"
+
+#: src/ggvutils.c:107
+#, fuzzy
+msgid "Fit to page size"
+msgstr "Kuri Ipaji Ingano"
+
+#: src/ggvutils.c:317
+#, fuzzy, c-format
+msgid "Unable to load ggv stock icon '%s'\n"
+msgstr "Kuri Ibirimo Agashushondanga"
+
+#: src/gtkgs.c:379
+#, fuzzy
+msgid "No document loaded."
+msgstr "Inyandiko"
+
+#: src/gtkgs.c:492
+#, fuzzy
+msgid "File is not a valid PostScript document."
+msgstr "Idosiye ni OYA a Byemewe Inyandiko"
+
+#: src/gtkgs.c:1019
+msgid "Broken pipe."
+msgstr ""
+
+#: src/gtkgs.c:1208
+#, fuzzy
+msgid "Interpreter failed."
+msgstr "Byanze"
+
+#. report error
+#: src/gtkgs.c:1312
+#, fuzzy, c-format
+msgid "Error while decompressing file %s:\n"
+msgstr "IDOSIYE"
+
+#: src/gtkgs.c:1418
+#, fuzzy, c-format
+msgid "Error while converting pdf file %s:\n"
+msgstr "Guhindura.... IDOSIYE"
+
+#: src/gtkgs.c:1744
+#, fuzzy, c-format
+msgid "Cannot open file %s.\n"
+msgstr "Gufungura IDOSIYE"
+
+#: src/gtkgs.c:1746
+#, fuzzy
+msgid "File is not readable."
+msgstr "Idosiye%S ntirisomeka"
+
+#: src/gtkgs.c:1765
+#, fuzzy, c-format
+msgid "Error while scanning file %s\n"
+msgstr "IDOSIYE"
+
+#: src/gtkgs.c:1768
+#, fuzzy
+msgid "The file is not a PostScript document."
+msgstr "IDOSIYE ni OYA a Inyandiko"
+
+#: src/gtkgs.c:1800
+msgid "Document loaded."
+msgstr ""
+
+#: src/main.c:75
+#, fuzzy, c-format
+msgid "Invalid geometry string \"%s\"\n"
+msgstr "Iyigamashusho Ikurikiranyanyuguti"
+
+#: src/main.c:189
+#, fuzzy
+msgid "Specify the number of empty windows to open."
+msgstr "Umubare Bya ubusa Kuri Gufungura"
+
+#: src/main.c:190
+#, fuzzy
+msgid "Number of empty windows"
+msgstr "Bya ubusa"
+
+#: src/main.c:192
+#, fuzzy
+msgid "X geometry specification (see \"X\" man page)."
+msgstr "Iyigamashusho Ipaji"
+
+#: src/main.c:193
+#, fuzzy
+msgid "GEOMETRY"
+msgstr "Iyigamashusho"
+
+#: src/main.c:232
+#, fuzzy, c-format
+msgid "Failed to initialize GConf subsystem: %s"
+msgstr "Kuri gutangiza"
+
+#: src/main.c:238
+#, fuzzy
+msgid "Failed to initialize Bonobo!\n"
+msgstr "Kuri gutangiza"

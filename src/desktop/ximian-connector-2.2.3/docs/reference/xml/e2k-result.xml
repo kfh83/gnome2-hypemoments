@@ -1,0 +1,176 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="ximian-connector-e2k-result">
+<refmeta>
+<refentrytitle>E2kResult</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>XIMIAN-CONNECTOR Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>E2kResult</refname><refpurpose>WebDAV Multi-Status results</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+            <link linkend="E2kResult">E2kResult</link>;
+<link linkend="void">void</link>        <link linkend="e2k-results-free">e2k_results_free</link>                (<link linkend="E2kResult">E2kResult</link> *results,
+                                             <link linkend="int">int</link> nresults);
+
+typedef     <link linkend="E2kResultIter">E2kResultIter</link>;
+<link linkend="E2kResult">E2kResult</link>*  <link linkend="e2k-result-iter-next">e2k_result_iter_next</link>            (<link linkend="E2kResultIter">E2kResultIter</link> *iter);
+<link linkend="int">int</link>         <link linkend="e2k-result-iter-get-total">e2k_result_iter_get_total</link>       (<link linkend="E2kResultIter">E2kResultIter</link> *iter);
+<link linkend="int">int</link>         <link linkend="e2k-result-iter-get-index">e2k_result_iter_get_index</link>       (<link linkend="E2kResultIter">E2kResultIter</link> *iter);
+<link linkend="E2kHTTPStatus">E2kHTTPStatus</link> <link linkend="e2k-result-iter-free">e2k_result_iter_free</link>          (<link linkend="E2kResultIter">E2kResultIter</link> *iter);
+</synopsis>
+</refsynopsisdiv>
+
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+
+</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="E2kResult"/>E2kResult</title>
+<indexterm><primary>E2kResult</primary></indexterm><programlisting>typedef struct {
+	char *href;
+	int status;
+	E2kProperties *props;
+} E2kResult;
+</programlisting>
+<para>
+This contains the information from a single
+<literal>&lt;response&gt;</literal> element of a WebDAV 207
+Multi-Status response.
+</para><variablelist role="struct">
+<varlistentry>
+<term><link linkend="char">char</link>&nbsp;*<structfield>href</structfield>;</term>
+<listitem><simpara>the URI that this is the result for
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="int">int</link>&nbsp;<structfield>status</structfield>;</term>
+<listitem><simpara>the HTTP status
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="E2kProperties">E2kProperties</link>&nbsp;*<structfield>props</structfield>;</term>
+<listitem><simpara>the properties returned for <parameter>href</parameter>
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-results-free"/>e2k_results_free ()</title>
+<indexterm><primary>e2k_results_free</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_results_free                (<link linkend="E2kResult">E2kResult</link> *results,
+                                             <link linkend="int">int</link> nresults);</programlisting>
+<para>
+Frees the data in <parameter>results</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>results</parameter>&nbsp;:</term>
+<listitem><simpara> a results array
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>nresults</parameter>&nbsp;:</term>
+<listitem><simpara> the length of <parameter>results</parameter>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2kResultIter"/>E2kResultIter</title>
+<indexterm><primary>E2kResultIter</primary></indexterm><programlisting>typedef struct E2kResultIter E2kResultIter;
+</programlisting>
+<para>
+An opaque structure used to iterate through the results of a
+Multi-Status WebDAV method.
+</para></refsect2>
+<refsect2>
+<title><anchor id="e2k-result-iter-next"/>e2k_result_iter_next ()</title>
+<indexterm><primary>e2k_result_iter_next</primary></indexterm><programlisting><link linkend="E2kResult">E2kResult</link>*  e2k_result_iter_next            (<link linkend="E2kResultIter">E2kResultIter</link> *iter);</programlisting>
+<para>
+Returns the next result in the operation being iterated by <parameter>iter</parameter>.
+If there are no more results, or if an error occurs, it will return
+<literal>NULL</literal>. (The return value of <link linkend="e2k-result-iter-free"><function>e2k_result_iter_free()</function></link> distinguishes
+these two cases.)</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>iter</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kResultIter"><type>E2kResultIter</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the result, or <literal>NULL</literal>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-result-iter-get-total"/>e2k_result_iter_get_total ()</title>
+<indexterm><primary>e2k_result_iter_get_total</primary></indexterm><programlisting><link linkend="int">int</link>         e2k_result_iter_get_total       (<link linkend="E2kResultIter">E2kResultIter</link> *iter);</programlisting>
+<para>
+Returns the total number of results expected for <parameter>iter</parameter>. Note that
+in some cases, this may change while the results are being iterated
+(if objects that match the query are added to or removed from the
+folder).</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>iter</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kResultIter"><type>E2kResultIter</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the total number of results expected
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-result-iter-get-index"/>e2k_result_iter_get_index ()</title>
+<indexterm><primary>e2k_result_iter_get_index</primary></indexterm><programlisting><link linkend="int">int</link>         e2k_result_iter_get_index       (<link linkend="E2kResultIter">E2kResultIter</link> *iter);</programlisting>
+<para>
+Returns the index of the current result in the complete list of
+results. Note that for a descending search, <literal>index</literal> will start at
+<literal>total</literal> - 1 and count backwards to 0.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>iter</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kResultIter"><type>E2kResultIter</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the index of the current result
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-result-iter-free"/>e2k_result_iter_free ()</title>
+<indexterm><primary>e2k_result_iter_free</primary></indexterm><programlisting><link linkend="E2kHTTPStatus">E2kHTTPStatus</link> e2k_result_iter_free          (<link linkend="E2kResultIter">E2kResultIter</link> *iter);</programlisting>
+<para>
+Frees <parameter>iter</parameter> and all associated memory, and returns a status code
+indicating whether it ended successfully or not. (Note that the
+status may be <literal>E2K_HTTP_OK</literal> rather than <literal>E2K_HTTP_MULTI_STATUS</literal>.)</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>iter</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kResultIter"><type>E2kResultIter</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the final status
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+
+
+
+</refentry>

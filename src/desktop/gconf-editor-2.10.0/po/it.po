@@ -1,0 +1,447 @@
+# Italian translation of GConf-Editor.
+# Copyright (C) 2002 Free Software Foundation, Inc.
+# Pier Luigi Fiorini <plfiorini@supereva.it>, 2002.
+# Alessio Frusciante <algol@firenze.linux.it>, 2003, 2004.
+msgid ""
+msgstr ""
+"Project-Id-Version: gconf-editor\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-03-01 18:36+0100\n"
+"PO-Revision-Date: 2005-03-01 18:46+0100\n"
+"Last-Translator: Alessio Frusciante <algol@firenze.linux.it>\n"
+"Language-Team: Italiano <tp@lists.linux.it>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../data/gconf-editor.desktop.in.in.h:1 ../src/gconf-editor-window.c:844
+#: ../src/gconf-editor-window.c:1313
+msgid "Configuration Editor"
+msgstr "Editor della configurazione"
+
+#: ../data/gconf-editor.desktop.in.in.h:2
+msgid "Directly edit your entire configuration database"
+msgstr "Modificare direttamente l'intero database della configurazione"
+
+#: ../data/gconf-editor.schemas.in.h:1
+msgid "Bookmarks"
+msgstr "Segnalibri"
+
+#: ../data/gconf-editor.schemas.in.h:2
+msgid "gconf-editor folder bookmarks"
+msgstr "cartella dei segnalibri di gconf-editor"
+
+#: ../src/gconf-bookmarks-dialog.c:207
+msgid "Edit Bookmarks"
+msgstr "Modifica segnalibri"
+
+#: ../src/gconf-editor-window.c:361
+#, c-format
+msgid "Couldn't display help: %s"
+msgstr "Impossibile visualizzare l'aiuto: %s"
+
+#: ../src/gconf-editor-window.c:395
+msgid "translator_credits"
+msgstr "Alessio Frusciante <algol@firenze.linux.it>"
+
+#: ../src/gconf-editor-window.c:400
+msgid "An editor for the GConf configuration system."
+msgstr "Un editor per il sistema di configurazione GConf."
+
+#: ../src/gconf-editor-window.c:427
+#, c-format
+msgid ""
+"Couldn't unset key. Error was:\n"
+"%s"
+msgstr ""
+"Impossibile azzerare la chiave. L'errore è stato:\n"
+"%s"
+
+#: ../src/gconf-editor-window.c:452
+#, c-format
+msgid ""
+"Could not create key. The error is:\n"
+"%s"
+msgstr ""
+"Impossibile creare la chiave. L'errore è:\n"
+"%s"
+
+#: ../src/gconf-editor-window.c:534
+#, c-format
+msgid ""
+"Could not change key value. Error message:\n"
+"%s"
+msgstr ""
+"Impossibile cambiare il valore della chiave. Messaggio d'errore:\n"
+"%s"
+
+#: ../src/gconf-editor-window.c:566
+msgid ""
+"Currently pairs and schemas can't be edited. This will be changed in a later "
+"version."
+msgstr ""
+"Attualmente le coppie e gli schema non possono essere modificati. Ciò "
+"cambierà in una versione futura."
+
+#: ../src/gconf-editor-window.c:670 ../src/gconf-editor-window.c:705
+#, c-format
+msgid ""
+"Could not sync value. Error was:\n"
+"%s"
+msgstr ""
+"Impossibile sincronizzare il valore. L'errore è stato:\n"
+"%s"
+
+#: ../src/gconf-editor-window.c:711
+msgid "_File"
+msgstr "_File"
+
+#: ../src/gconf-editor-window.c:712
+msgid "_Edit"
+msgstr "_Modifica"
+
+#: ../src/gconf-editor-window.c:713
+msgid "_Search"
+msgstr "_Cerca"
+
+#: ../src/gconf-editor-window.c:714
+msgid "_Bookmarks"
+msgstr "_Segnalibri"
+
+#: ../src/gconf-editor-window.c:715
+msgid "_Help"
+msgstr "A_iuto"
+
+#: ../src/gconf-editor-window.c:717
+msgid "New _Settings Window"
+msgstr "Nuova finestra di _impostazioni"
+
+#: ../src/gconf-editor-window.c:718
+msgid "Open a new Configuration Editor window editing current settings"
+msgstr "Apre una nuova finestra dell'editor di configurazione per le impostazioni attuali"
+
+#: ../src/gconf-editor-window.c:720
+msgid "New _Defaults Window"
+msgstr "Nuova finestra delle impostazioni _predefinite"
+
+#: ../src/gconf-editor-window.c:721
+msgid "Open a new Configuration Editor window editing system default settings"
+msgstr "Apre una nuova finestra dell'editor di configurazione per le impostazioni predefinite del sistema"
+
+#: ../src/gconf-editor-window.c:723
+msgid "New _Mandatory Window"
+msgstr "Nuova finestra delle impostazioni _obbligatorie"
+
+#: ../src/gconf-editor-window.c:724
+msgid ""
+"Open a new Configuration Editor window editing system mandatory settings"
+msgstr "Apre una nuova finestra dell'editor di configurazion per le impostazioni obbligatorie"
+
+#: ../src/gconf-editor-window.c:726
+msgid "_Close Window"
+msgstr "_Chiudi finestra"
+
+#: ../src/gconf-editor-window.c:726
+msgid "Close this window"
+msgstr "Chiudi questa finestra"
+
+#: ../src/gconf-editor-window.c:728
+msgid "_Quit"
+msgstr "_Esci"
+
+#: ../src/gconf-editor-window.c:728
+msgid "Quit the Configuration Editor"
+msgstr "Esci dall'editor della configurazione"
+
+#: ../src/gconf-editor-window.c:731
+msgid "_Copy Key Name"
+msgstr "_Copia nome chiave"
+
+#: ../src/gconf-editor-window.c:731
+msgid "Copy the name of the selected key"
+msgstr "Copia il nome della chiave selezionata"
+
+#: ../src/gconf-editor-window.c:733
+msgid "_Find..."
+msgstr "_Trova..."
+
+#: ../src/gconf-editor-window.c:733
+msgid "Find patterns in keys and values"
+msgstr "Trova pattern in chiavi e valori"
+
+#: ../src/gconf-editor-window.c:735
+msgid "_List Recent Keys"
+msgstr "_Elenca chiavi recenti"
+
+#: ../src/gconf-editor-window.c:735
+msgid "Show recently modified keys"
+msgstr "Mostra le chiavi modificate di recente"
+
+#: ../src/gconf-editor-window.c:738
+msgid "_Add Bookmark"
+msgstr "_Aggiungi segnalibro"
+
+#: ../src/gconf-editor-window.c:738
+msgid "Add a bookmark to the selected directory"
+msgstr "Aggiunge un segnalibro alla directory selezionata"
+
+#: ../src/gconf-editor-window.c:740
+msgid "_Edit Bookmarks"
+msgstr "_Modifica segnalibri"
+
+#: ../src/gconf-editor-window.c:740
+msgid "Edit the bookmarks"
+msgstr "Modifica i segnalibri"
+
+#: ../src/gconf-editor-window.c:743
+msgid "_Contents"
+msgstr "_Sommario"
+
+#: ../src/gconf-editor-window.c:743
+msgid "Open the help contents for the Configuration Editor"
+msgstr "Apre il sommario dell'aiuto dell'editor di configurazione"
+
+#: ../src/gconf-editor-window.c:745
+msgid "_About"
+msgstr "_Informazioni"
+
+#: ../src/gconf-editor-window.c:745
+msgid "Show the about dialog for the Configuration Editor"
+msgstr "Mostra la finestra di dialogo di informazioni sull'editor di configurazione"
+
+#: ../src/gconf-editor-window.c:748
+msgid "_New Key..."
+msgstr "_Nuova chiave..."
+
+#: ../src/gconf-editor-window.c:748
+msgid "Create a new key"
+msgstr "Crea una nuova chiave"
+
+#: ../src/gconf-editor-window.c:750
+msgid "_Edit Key..."
+msgstr "_Modifica chiave..."
+
+#: ../src/gconf-editor-window.c:750
+msgid "Edit the selected key"
+msgstr "Modifica la chiave selezionata"
+
+#: ../src/gconf-editor-window.c:752
+msgid "_Unset Key..."
+msgstr "_Azzera chiave..."
+
+#: ../src/gconf-editor-window.c:752
+msgid "Unset the selected key"
+msgstr "Azzera la chiave selezionata"
+
+#: ../src/gconf-editor-window.c:754
+msgid "Set as _Default"
+msgstr "Imposta come _predefinita"
+
+#: ../src/gconf-editor-window.c:754
+msgid "Set the selected key to be the default"
+msgstr "Imposta la chiave selezionata come predefinita"
+
+#: ../src/gconf-editor-window.c:756
+msgid "Set as _Mandatory"
+msgstr "Imposta come _obbligatoria"
+
+#: ../src/gconf-editor-window.c:756
+msgid "Set the selected key to the mandatory"
+msgstr "Imposta la chiave selezionata come obbligatoria"
+
+#: ../src/gconf-editor-window.c:838
+msgid "Configuration Editor (Default Settings)"
+msgstr "Editor della configurazione (impostazioni predefinite)"
+
+#: ../src/gconf-editor-window.c:841
+msgid "Configuration Editor (Mandatory Settings)"
+msgstr "Editor della configurazione (impostazioni obbligatorie)"
+
+#: ../src/gconf-editor-window.c:1048 ../src/gconf-editor-window.c:1049
+#: ../src/gconf-editor-window.c:1050 ../src/gconf-editor-window.c:1051
+#: ../src/gconf-editor-window.c:1080 ../src/gconf-editor-window.c:1088
+#: ../src/gconf-editor-window.c:1097 ../src/gconf-editor-window.c:1632
+#: ../src/gconf-editor-window.c:1644 ../src/gconf-editor-window.c:1656
+#: ../src/gconf-editor-window.c:1671
+msgid "(None)"
+msgstr "(Nessuno)"
+
+#: ../src/gconf-editor-window.c:1263 ../src/gconf-editor-window.c:1278
+#, c-format
+msgid ""
+"Cannot create GConf engine. Error was:\n"
+"%s"
+msgstr ""
+"Impossibile creare il motore di GConf. L'errore è stato:\n"
+"%s"
+
+#: ../src/gconf-editor-window.c:1307
+msgid "Configuration Editor (Defaults settings)"
+msgstr "Editor della configurazione (impostazioni predefinite)"
+
+#: ../src/gconf-editor-window.c:1310
+msgid "Configuration Editor (Mandatory settings)"
+msgstr "Editor della configurazione (impostazioni obbligatorie)"
+
+#: ../src/gconf-editor-window.c:1375
+msgid "Type"
+msgstr "Tipo"
+
+#: ../src/gconf-editor-window.c:1376
+msgid "The Configuration Editor window type."
+msgstr "Il tipo di finestra dell'editor della configurazione"
+
+#: ../src/gconf-editor-window.c:1529
+msgid "Name"
+msgstr "Nome"
+
+#: ../src/gconf-editor-window.c:1552
+msgid "Value"
+msgstr "Valore"
+
+#: ../src/gconf-editor-window.c:1579
+msgid "Key Documentation"
+msgstr "Documentazione della chiave"
+
+#: ../src/gconf-editor-window.c:1608 ../src/gconf-key-editor.c:627
+msgid "This key is not writable"
+msgstr "Questa chiave non è scrivibile"
+
+#: ../src/gconf-editor-window.c:1621
+msgid "This key has no schema"
+msgstr "Questa chiave non ha uno schema"
+
+#: ../src/gconf-editor-window.c:1626
+msgid "Key name:"
+msgstr "Nome della chiave:"
+
+#: ../src/gconf-editor-window.c:1639
+msgid "Key owner:"
+msgstr "Proprietario della chiave:"
+
+#: ../src/gconf-editor-window.c:1651
+msgid "Short description:"
+msgstr "Descrizione breve:"
+
+#: ../src/gconf-editor-window.c:1664
+msgid "Long description:"
+msgstr "Descrizione lunga:"
+
+#: ../src/gconf-key-editor.c:106
+msgid "T_rue"
+msgstr "T_rue"
+
+#: ../src/gconf-key-editor.c:109 ../src/gconf-key-editor.c:267
+#: ../src/gconf-key-editor.c:372 ../src/gconf-key-editor.c:658
+msgid "_False"
+msgstr "_False"
+
+#: ../src/gconf-key-editor.c:145 ../src/gconf-key-editor.c:177
+msgid "Integer"
+msgstr "Intero"
+
+#: ../src/gconf-key-editor.c:147 ../src/gconf-key-editor.c:179
+msgid "Boolean"
+msgstr "Booleano"
+
+#: ../src/gconf-key-editor.c:149 ../src/gconf-key-editor.c:181
+msgid "String"
+msgstr "Stringa"
+
+#: ../src/gconf-key-editor.c:151
+msgid "Float"
+msgstr "Float"
+
+#: ../src/gconf-key-editor.c:153
+msgid "List"
+msgstr "Lista"
+
+#: ../src/gconf-key-editor.c:242
+msgid "Add New List Entry"
+msgstr "Inserisci nuova voce della lista"
+
+#: ../src/gconf-key-editor.c:258
+msgid "_New list value:"
+msgstr "_Nuovo valore della lista:"
+
+#: ../src/gconf-key-editor.c:344
+msgid "Edit List Entry"
+msgstr "Modifica voce della lista"
+
+#: ../src/gconf-key-editor.c:360
+msgid "_Edit list value:"
+msgstr "_Modifica valore della lista:"
+
+#: ../src/gconf-key-editor.c:581
+msgid "Path:"
+msgstr "Percorso:"
+
+#: ../src/gconf-key-editor.c:592
+msgid "_Name:"
+msgstr "_Nome:"
+
+#: ../src/gconf-key-editor.c:604
+msgid "_Type:"
+msgstr "_Tipo:"
+
+#: ../src/gconf-key-editor.c:639 ../src/gconf-key-editor.c:657
+#: ../src/gconf-key-editor.c:676 ../src/gconf-key-editor.c:693
+msgid "_Value:"
+msgstr "_Valore:"
+
+#: ../src/gconf-key-editor.c:716
+msgid "List _type:"
+msgstr "_Tipo di lista:"
+
+#: ../src/gconf-key-editor.c:724
+msgid "_Values:"
+msgstr "_Valori:"
+
+#: ../src/gconf-key-editor.c:826
+msgid "New Key"
+msgstr "Nuova chiave"
+
+#: ../src/gconf-key-editor.c:830
+msgid "Edit Key"
+msgstr "Modifica chiave"
+
+#: ../src/gconf-search-dialog.c:59
+msgid "Pattern not found"
+msgstr "Pattern non trovato"
+
+#: ../src/gconf-search-dialog.c:141
+msgid "Find"
+msgstr "Trova"
+
+#: ../src/gconf-search-dialog.c:143
+msgid "_Search for: "
+msgstr "_Cerca:"
+
+#: ../src/gconf-search-dialog.c:164
+msgid "Search also in key _names"
+msgstr "Cerca anche nei _nomi delle chiavi"
+
+#: ../src/gconf-search-dialog.c:167
+msgid "Search also in key _values"
+msgstr "Cerca anche nei _valori delle chiavi"
+
+#: ../src/gedit-output-window.c:350
+msgid "Close the output window"
+msgstr "Chiudi la finestra di output"
+
+#: ../src/gedit-output-window.c:388
+msgid "Copy selected lines"
+msgstr "Copia le righe selezionate"
+
+#: ../src/gedit-output-window.c:408
+msgid "Clear the output window"
+msgstr "Pulisci la finestra di output"
+
+#: ../src/gedit-output-window.c:448
+msgid "Output Lines"
+msgstr "Linee di output"
+
+#: ../src/main.c:40
+#, c-format
+msgid "Invalid key \"%s\": %s"
+msgstr "Chiave non valida \"%s\": %s"

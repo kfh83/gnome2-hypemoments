@@ -1,0 +1,378 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>EUrl</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Evolution API Reference: libedataserver, utility library">
+<link rel="up" href="ch01.html" title="Evolution API Reference: libedataserver, utility library">
+<link rel="prev" href="libedataserver-Utility-Functions.html" title="Utility Functions">
+<link rel="next" href="libedataserver-EXMLHash.html" title="EXMLHash">
+<meta name="generator" content="GTK-Doc V1.4 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Evolution API Reference: libedataserver, utility library">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="libedataserver-Utility-Functions.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Evolution API Reference: libedataserver, utility library</th>
+<td><a accesskey="n" href="libedataserver-EXMLHash.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="libedataserver-EUrl"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">EUrl</span></h2>
+<p>EUrl &#8212; A URI data structure and associated functions.</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+#include &lt;libedataserver/e-url.h&gt;
+
+
+            <a href="libedataserver-EUrl.html#EUri">EUri</a>;
+
+char*       <a href="libedataserver-EUrl.html#e-url-shroud">e_url_shroud</a>                    (const char *url);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="libedataserver-EUrl.html#e-url-equal">e_url_equal</a>                     (const char *url1,
+                                             const char *url2);
+
+<a href="libedataserver-EUrl.html#EUri">EUri</a>*       <a href="libedataserver-EUrl.html#e-uri-new">e_uri_new</a>                       (const char *uri_string);
+void        <a href="libedataserver-EUrl.html#e-uri-free">e_uri_free</a>                      (<a href="libedataserver-EUrl.html#EUri">EUri</a> *uri);
+
+const char* <a href="libedataserver-EUrl.html#e-uri-get-param">e_uri_get_param</a>                 (<a href="libedataserver-EUrl.html#EUri">EUri</a> *uri,
+                                             const char *name);
+
+<a href="libedataserver-EUrl.html#EUri">EUri</a>*       <a href="libedataserver-EUrl.html#e-uri-copy">e_uri_copy</a>                      (<a href="libedataserver-EUrl.html#EUri">EUri</a> *uri);
+char*       <a href="libedataserver-EUrl.html#e-uri-to-string">e_uri_to_string</a>                 (<a href="libedataserver-EUrl.html#EUri">EUri</a> *uri,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> show_password);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2527953"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2527082"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2527088"></a><h3>
+<a name="EUri"></a>EUri</h3>
+<a class="indexterm" name="id2527098"></a><pre class="programlisting">typedef struct {
+	char  *protocol;
+	char  *user;
+	char  *authmech;
+	char  *passwd;
+	char  *host;
+	int    port;
+	char  *path;
+	GData *params;
+	char  *query;
+	char  *fragment;
+} EUri;
+</pre>
+<p>
+A structure representing a URI.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term">char&#160;*<em class="structfield"><code>protocol</code></em>;</span></td>
+<td> The protocol to use.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term">char&#160;*<em class="structfield"><code>user</code></em>;</span></td>
+<td> A user name.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term">char&#160;*<em class="structfield"><code>authmech</code></em>;</span></td>
+<td> The authentication mechanism.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term">char&#160;*<em class="structfield"><code>passwd</code></em>;</span></td>
+<td> The connection password.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term">char&#160;*<em class="structfield"><code>host</code></em>;</span></td>
+<td> The host name.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term">int&#160;<em class="structfield"><code>port</code></em>;</span></td>
+<td> The port number.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term">char&#160;*<em class="structfield"><code>path</code></em>;</span></td>
+<td> The file path on the host.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Keyed-Data-Lists.html#GData"
+>GData</a>&#160;*<em class="structfield"><code>params</code></em>;</span></td>
+<td> Additional parameters.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term">char&#160;*<em class="structfield"><code>query</code></em>;</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term">char&#160;*<em class="structfield"><code>fragment</code></em>;</span></td>
+<td>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2525450"></a><h3>
+<a name="e-url-shroud"></a>e_url_shroud ()</h3>
+<a class="indexterm" name="id2525460"></a><pre class="programlisting">char*       e_url_shroud                    (const char *url);</pre>
+<p>
+Removes the moniker (i.e. mailto:) from a url.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>url</code></em>&#160;:</span></td>
+<td> The url to shroud.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> The newly-allocated shrouded url.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2525521"></a><h3>
+<a name="e-url-equal"></a>e_url_equal ()</h3>
+<a class="indexterm" name="id2525531"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_url_equal                     (const char *url1,
+                                             const char *url2);</pre>
+<p>
+Checks two urls for equality, after first removing any monikers on
+the urls.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>url1</code></em>&#160;:</span></td>
+<td> The first url to compare.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>url2</code></em>&#160;:</span></td>
+<td> The second url to compare.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <code class="literal">TRUE</code> if the urls are equal, <code class="literal">FALSE</code> if they are not.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2469004"></a><h3>
+<a name="e-uri-new"></a>e_uri_new ()</h3>
+<a class="indexterm" name="id2469014"></a><pre class="programlisting"><a href="libedataserver-EUrl.html#EUri">EUri</a>*       e_uri_new                       (const char *uri_string);</pre>
+<p>
+Creates an <a href="libedataserver-EUrl.html#EUri"><span class="type">EUri</span></a> representation of the uri given in <em class="parameter"><code>uri_string</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>uri_string</code></em>&#160;:</span></td>
+<td> The uri to represent as an <a href="libedataserver-EUrl.html#EUri"><span class="type">EUri</span></a>.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> The newly-allocated <a href="libedataserver-EUrl.html#EUri"><span class="type">EUri</span></a> structure.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2469101"></a><h3>
+<a name="e-uri-free"></a>e_uri_free ()</h3>
+<a class="indexterm" name="id2469111"></a><pre class="programlisting">void        e_uri_free                      (<a href="libedataserver-EUrl.html#EUri">EUri</a> *uri);</pre>
+<p>
+Frees the memory of an <a href="libedataserver-EUrl.html#EUri"><span class="type">EUri</span></a> structure.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>uri</code></em>&#160;:</span></td>
+<td> A pointer to the <a href="libedataserver-EUrl.html#EUri"><span class="type">EUri</span></a> to free.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2469174"></a><h3>
+<a name="e-uri-get-param"></a>e_uri_get_param ()</h3>
+<a class="indexterm" name="id2469184"></a><pre class="programlisting">const char* e_uri_get_param                 (<a href="libedataserver-EUrl.html#EUri">EUri</a> *uri,
+                                             const char *name);</pre>
+<p>
+Retrieves the value of the parameter associated with <em class="parameter"><code>name</code></em> in <em class="parameter"><code>uri</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>uri</code></em>&#160;:</span></td>
+<td> The <a href="libedataserver-EUrl.html#EUri"><span class="type">EUri</span></a> to get the parameter from.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>name</code></em>&#160;:</span></td>
+<td> The name of the parameter to get.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> The value of the parameter.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2558899"></a><h3>
+<a name="e-uri-copy"></a>e_uri_copy ()</h3>
+<a class="indexterm" name="id2558907"></a><pre class="programlisting"><a href="libedataserver-EUrl.html#EUri">EUri</a>*       e_uri_copy                      (<a href="libedataserver-EUrl.html#EUri">EUri</a> *uri);</pre>
+<p>
+Makes a copy of <em class="parameter"><code>uri</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>uri</code></em>&#160;:</span></td>
+<td> The <a href="libedataserver-EUrl.html#EUri"><span class="type">EUri</span></a> to copy.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> The newly-allocated copy of <em class="parameter"><code>uri</code></em>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2558977"></a><h3>
+<a name="e-uri-to-string"></a>e_uri_to_string ()</h3>
+<a class="indexterm" name="id2558986"></a><pre class="programlisting">char*       e_uri_to_string                 (<a href="libedataserver-EUrl.html#EUri">EUri</a> *uri,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> show_password);</pre>
+<p>
+Creates a string representation of <em class="parameter"><code>uri</code></em>. The password will only be
+included in the string if <em class="parameter"><code>show_password</code></em> is set to <code class="literal">TRUE</code>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>uri</code></em>&#160;:</span></td>
+<td> The <a href="libedataserver-EUrl.html#EUri"><span class="type">EUri</span></a> to convert to a string.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>show_password</code></em>&#160;:</span></td>
+<td> Whether or not to show the password in the string.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> The string representation of <em class="parameter"><code>uri</code></em>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="libedataserver-Utility-Functions.html"><b>&lt;&lt;&#160;Utility Functions</b></a></td>
+<td align="right"><a accesskey="n" href="libedataserver-EXMLHash.html"><b>EXMLHash&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

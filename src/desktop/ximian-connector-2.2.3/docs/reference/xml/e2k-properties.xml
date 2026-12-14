@@ -1,0 +1,800 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="ximian-connector-E2kProperties">
+<refmeta>
+<refentrytitle>E2kProperties</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>XIMIAN-CONNECTOR Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>E2kProperties</refname><refpurpose>WebDAV properties</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+typedef     <link linkend="E2kProperties">E2kProperties</link>;
+<link linkend="E2kProperties">E2kProperties</link>* <link linkend="e2k-properties-new">e2k_properties_new</link>           (void);
+<link linkend="E2kProperties">E2kProperties</link>* <link linkend="e2k-properties-copy">e2k_properties_copy</link>          (<link linkend="E2kProperties">E2kProperties</link> *props);
+<link linkend="gboolean">gboolean</link>    <link linkend="e2k-properties-empty">e2k_properties_empty</link>            (<link linkend="E2kProperties">E2kProperties</link> *props);
+<link linkend="void">void</link>        <link linkend="e2k-properties-free">e2k_properties_free</link>             (<link linkend="E2kProperties">E2kProperties</link> *props);
+
+<link linkend="gpointer">gpointer</link>    <link linkend="e2k-properties-get-prop">e2k_properties_get_prop</link>         (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             const <link linkend="char">char</link> *propname);
+<link linkend="void">void</link>        <link linkend="e2k-properties-remove">e2k_properties_remove</link>           (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             const <link linkend="char">char</link> *propname);
+
+enum        <link linkend="E2kPropType">E2kPropType</link>;
+#define     <link linkend="E2K-PROP-TYPE-IS-ARRAY:CAPS">E2K_PROP_TYPE_IS_ARRAY</link>          (type)
+<link linkend="void">void</link>        <link linkend="e2k-properties-set-string">e2k_properties_set_string</link>       (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             const <link linkend="char">char</link> *propname,
+                                             <link linkend="char">char</link> *value);
+<link linkend="void">void</link>        <link linkend="e2k-properties-set-string-array">e2k_properties_set_string_array</link> (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             const <link linkend="char">char</link> *propname,
+                                             <link linkend="GPtrArray">GPtrArray</link> *value);
+<link linkend="void">void</link>        <link linkend="e2k-properties-set-binary">e2k_properties_set_binary</link>       (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             const <link linkend="char">char</link> *propname,
+                                             <link linkend="GByteArray">GByteArray</link> *value);
+<link linkend="void">void</link>        <link linkend="e2k-properties-set-binary-array">e2k_properties_set_binary_array</link> (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             const <link linkend="char">char</link> *propname,
+                                             <link linkend="GPtrArray">GPtrArray</link> *value);
+<link linkend="void">void</link>        <link linkend="e2k-properties-set-int">e2k_properties_set_int</link>          (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             const <link linkend="char">char</link> *propname,
+                                             <link linkend="int">int</link> value);
+<link linkend="void">void</link>        <link linkend="e2k-properties-set-int-array">e2k_properties_set_int_array</link>    (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             const <link linkend="char">char</link> *propname,
+                                             <link linkend="GPtrArray">GPtrArray</link> *value);
+<link linkend="void">void</link>        <link linkend="e2k-properties-set-xml">e2k_properties_set_xml</link>          (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             const <link linkend="char">char</link> *propname,
+                                             <link linkend="xmlNode">xmlNode</link> *value);
+<link linkend="void">void</link>        <link linkend="e2k-properties-set-bool">e2k_properties_set_bool</link>         (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             const <link linkend="char">char</link> *propname,
+                                             <link linkend="gboolean">gboolean</link> value);
+<link linkend="void">void</link>        <link linkend="e2k-properties-set-float">e2k_properties_set_float</link>        (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             const <link linkend="char">char</link> *propname,
+                                             <link linkend="float">float</link> value);
+<link linkend="void">void</link>        <link linkend="e2k-properties-set-date">e2k_properties_set_date</link>         (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             const <link linkend="char">char</link> *propname,
+                                             <link linkend="char">char</link> *value);
+<link linkend="void">void</link>        <link linkend="e2k-properties-set-type-as-string">e2k_properties_set_type_as_string</link>
+                                            (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             const <link linkend="char">char</link> *propname,
+                                             <link linkend="E2kPropType">E2kPropType</link> type,
+                                             <link linkend="char">char</link> *value);
+<link linkend="void">void</link>        <link linkend="e2k-properties-set-type-as-string-array">e2k_properties_set_type_as_string_array</link>
+                                            (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             const <link linkend="char">char</link> *propname,
+                                             <link linkend="E2kPropType">E2kPropType</link> type,
+                                             <link linkend="GPtrArray">GPtrArray</link> *value);
+
+<link linkend="void">void</link>        (<link linkend="E2kPropertiesForeachFunc">*E2kPropertiesForeachFunc</link>)     (const <link linkend="char">char</link> *propname,
+                                             <link linkend="E2kPropType">E2kPropType</link> type,
+                                             <link linkend="gpointer">gpointer</link> value,
+                                             <link linkend="gpointer">gpointer</link> user_data);
+<link linkend="void">void</link>        <link linkend="e2k-properties-foreach">e2k_properties_foreach</link>          (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             <link linkend="E2kPropertiesForeachFunc">E2kPropertiesForeachFunc</link> callback,
+                                             <link linkend="gpointer">gpointer</link> user_data);
+<link linkend="void">void</link>        <link linkend="e2k-properties-foreach-removed">e2k_properties_foreach_removed</link>  (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             <link linkend="E2kPropertiesForeachFunc">E2kPropertiesForeachFunc</link> callback,
+                                             <link linkend="gpointer">gpointer</link> user_data);
+<link linkend="void">void</link>        (<link linkend="E2kPropertiesForeachNamespaceFunc">*E2kPropertiesForeachNamespaceFunc</link>)
+                                            (const <link linkend="char">char</link> *namespace,
+                                             <link linkend="char">char</link> abbrev,
+                                             <link linkend="gpointer">gpointer</link> user_data);
+<link linkend="void">void</link>        <link linkend="e2k-properties-foreach-namespace">e2k_properties_foreach_namespace</link>
+                                            (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             <link linkend="E2kPropertiesForeachNamespaceFunc">E2kPropertiesForeachNamespaceFunc</link> callback,
+                                             <link linkend="gpointer">gpointer</link> user_data);
+
+const <link linkend="char">char</link>* <link linkend="e2k-prop-namespace-name">e2k_prop_namespace_name</link>         (const <link linkend="char">char</link> *prop);
+<link linkend="char">char</link>        <link linkend="e2k-prop-namespace-abbrev">e2k_prop_namespace_abbrev</link>       (const <link linkend="char">char</link> *prop);
+const <link linkend="char">char</link>* <link linkend="e2k-prop-property-name">e2k_prop_property_name</link>          (const <link linkend="char">char</link> *prop);
+
+<link linkend="guint32">guint32</link>     <link linkend="e2k-prop-proptag">e2k_prop_proptag</link>                (const <link linkend="char">char</link> *prop);
+const <link linkend="char">char</link>* <link linkend="e2k-proptag-prop">e2k_proptag_prop</link>                (<link linkend="guint32">guint32</link> proptag);
+#define     <link linkend="E2K-PROPTAG-TYPE:CAPS">E2K_PROPTAG_TYPE</link>                (proptag)
+#define     <link linkend="E2K-PROPTAG-ID:CAPS">E2K_PROPTAG_ID</link>                  (proptag)
+
+</synopsis>
+</refsynopsisdiv>
+
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+
+</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="E2kProperties"/>E2kProperties</title>
+<indexterm><primary>E2kProperties</primary></indexterm><programlisting>typedef struct E2kProperties E2kProperties;
+</programlisting>
+<para>
+An <link linkend="E2kProperties"><type>E2kProperties</type></link> structure represents a set of WebDAV properties;
+either properties that are currently on an object, or a set of
+properties the caller wishes to add to / modify on / delete from an
+object.
+</para></refsect2>
+<refsect2>
+<title><anchor id="e2k-properties-new"/>e2k_properties_new ()</title>
+<indexterm><primary>e2k_properties_new</primary></indexterm><programlisting><link linkend="E2kProperties">E2kProperties</link>* e2k_properties_new           (void);</programlisting>
+<para>
+Creates a new (empty) <link linkend="E2kProperties"><type>E2kProperties</type></link> structure</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the structure
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-properties-copy"/>e2k_properties_copy ()</title>
+<indexterm><primary>e2k_properties_copy</primary></indexterm><programlisting><link linkend="E2kProperties">E2kProperties</link>* e2k_properties_copy          (<link linkend="E2kProperties">E2kProperties</link> *props);</programlisting>
+<para>
+Performs a deep copy of <parameter>props</parameter></para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>props</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kProperties"><type>E2kProperties</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> a new copy of <parameter>props</parameter>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-properties-empty"/>e2k_properties_empty ()</title>
+<indexterm><primary>e2k_properties_empty</primary></indexterm><programlisting><link linkend="gboolean">gboolean</link>    e2k_properties_empty            (<link linkend="E2kProperties">E2kProperties</link> *props);</programlisting>
+<para>
+Tests if <parameter>props</parameter> is empty.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>props</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kProperties"><type>E2kProperties</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> <literal>TRUE</literal> if <parameter>props</parameter> has no properties set, <literal>FALSE</literal> if it
+has at least one value set.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-properties-free"/>e2k_properties_free ()</title>
+<indexterm><primary>e2k_properties_free</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_properties_free             (<link linkend="E2kProperties">E2kProperties</link> *props);</programlisting>
+<para>
+Frees <parameter>props</parameter> and all of the properties it contains.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>props</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kProperties"><type>E2kProperties</type></link>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-properties-get-prop"/>e2k_properties_get_prop ()</title>
+<indexterm><primary>e2k_properties_get_prop</primary></indexterm><programlisting><link linkend="gpointer">gpointer</link>    e2k_properties_get_prop         (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             const <link linkend="char">char</link> *propname);</programlisting>
+<para>
+Retrieves the value of <parameter>propname</parameter> in <parameter>props</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>props</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kProperties"><type>E2kProperties</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>propname</parameter>&nbsp;:</term>
+<listitem><simpara> a property name
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the value of <parameter>propname</parameter> in <parameter>props</parameter>, or <literal>NULL</literal> if it is
+not set. The caller should not free the value; it is owned by
+<parameter>props</parameter>.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-properties-remove"/>e2k_properties_remove ()</title>
+<indexterm><primary>e2k_properties_remove</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_properties_remove           (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             const <link linkend="char">char</link> *propname);</programlisting>
+<para>
+Marks <parameter>propname</parameter> removed in <parameter>props</parameter>, so that the corresponding
+property will be removed from the object on the server if <parameter>props</parameter> is
+used in a PROPPATCH. If the property was formerly set in <parameter>props</parameter>,
+this frees the old value.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>props</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kProperties"><type>E2kProperties</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>propname</parameter>&nbsp;:</term>
+<listitem><simpara> the name of a property
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2kPropType"/>enum E2kPropType</title>
+<indexterm><primary>E2kPropType</primary></indexterm><programlisting>typedef enum {
+	E2K_PROP_TYPE_UNKNOWN,
+
+	E2K_PROP_TYPE_STRING,
+	E2K_PROP_TYPE_BINARY,
+	E2K_PROP_TYPE_STRING_ARRAY,
+	E2K_PROP_TYPE_BINARY_ARRAY,
+	E2K_PROP_TYPE_XML,
+
+	/* These are all stored as STRING or STRING_ARRAY */
+	E2K_PROP_TYPE_INT,
+	E2K_PROP_TYPE_INT_ARRAY,
+	E2K_PROP_TYPE_BOOL,
+	E2K_PROP_TYPE_FLOAT,
+	E2K_PROP_TYPE_DATE
+} E2kPropType;
+</programlisting>
+<para>
+The supported types of properties.
+</para><variablelist role="enum">
+<varlistentry>
+<term><literal>E2K_PROP_TYPE_UNKNOWN</literal></term>
+<listitem><simpara>
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_PROP_TYPE_STRING</literal></term>
+<listitem><simpara>stored as a C string
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_PROP_TYPE_BINARY</literal></term>
+<listitem><simpara>stored as a <structname>GByteArray</structname>
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_PROP_TYPE_STRING_ARRAY</literal></term>
+<listitem><simpara>stored as a
+<structname>GPtrArray</structname> of C strings
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_PROP_TYPE_BINARY_ARRAY</literal></term>
+<listitem><simpara>stored as a
+<structname>GPtrArray</structname> of <structname>GByteArray</structname>s
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_PROP_TYPE_XML</literal></term>
+<listitem><simpara>stored as an <structname>xmlNode</structname>
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_PROP_TYPE_INT</literal></term>
+<listitem><simpara>stored as a string
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_PROP_TYPE_INT_ARRAY</literal></term>
+<listitem><simpara>stored as a string array
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_PROP_TYPE_BOOL</literal></term>
+<listitem><simpara>stored as a string containing "0" or "1"
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_PROP_TYPE_FLOAT</literal></term>
+<listitem><simpara>stored as a string
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_PROP_TYPE_DATE</literal></term>
+<listitem><simpara>stored as a string in <link linkend="e2k-make-timestamp"><function>e2k_make_timestamp()</function></link> format
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2K-PROP-TYPE-IS-ARRAY:CAPS"/>E2K_PROP_TYPE_IS_ARRAY()</title>
+<indexterm><primary>E2K_PROP_TYPE_IS_ARRAY</primary></indexterm><programlisting>#define E2K_PROP_TYPE_IS_ARRAY(type) (((type) == E2K_PROP_TYPE_STRING_ARRAY) || ((type) == E2K_PROP_TYPE_BINARY_ARRAY) || ((type) == E2K_PROP_TYPE_INT_ARRAY))
+</programlisting>
+<para>
+Tests if a property type is an array type
+</para><variablelist role="params">
+<varlistentry><term><parameter>type</parameter>&nbsp;:</term>
+<listitem><simpara>the type
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara><literal>TRUE</literal> if <parameter>type</parameter> is an array type
+
+
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-properties-set-string"/>e2k_properties_set_string ()</title>
+<indexterm><primary>e2k_properties_set_string</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_properties_set_string       (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             const <link linkend="char">char</link> *propname,
+                                             <link linkend="char">char</link> *value);</programlisting>
+<para>
+Sets <parameter>propname</parameter> in <parameter>props</parameter> to <parameter>value</parameter>. <parameter>props</parameter> assumes ownership of
+<parameter>value</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>props</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kProperties"><type>E2kProperties</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>propname</parameter>&nbsp;:</term>
+<listitem><simpara> the name of a property
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>value</parameter>&nbsp;:</term>
+<listitem><simpara> an allocated string
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-properties-set-string-array"/>e2k_properties_set_string_array ()</title>
+<indexterm><primary>e2k_properties_set_string_array</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_properties_set_string_array (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             const <link linkend="char">char</link> *propname,
+                                             <link linkend="GPtrArray">GPtrArray</link> *value);</programlisting>
+<para>
+Sets <parameter>propname</parameter> in <parameter>props</parameter> to <parameter>value</parameter>. <parameter>props</parameter> assumes ownership of
+<parameter>value</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>props</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kProperties"><type>E2kProperties</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>propname</parameter>&nbsp;:</term>
+<listitem><simpara> the name of a property
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>value</parameter>&nbsp;:</term>
+<listitem><simpara> an array of allocated strings
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-properties-set-binary"/>e2k_properties_set_binary ()</title>
+<indexterm><primary>e2k_properties_set_binary</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_properties_set_binary       (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             const <link linkend="char">char</link> *propname,
+                                             <link linkend="GByteArray">GByteArray</link> *value);</programlisting>
+<para>
+Sets <parameter>propname</parameter> in <parameter>props</parameter> to <parameter>value</parameter>. <parameter>props</parameter> assumes ownership of
+<parameter>value</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>props</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kProperties"><type>E2kProperties</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>propname</parameter>&nbsp;:</term>
+<listitem><simpara> the name of a property
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>value</parameter>&nbsp;:</term>
+<listitem><simpara> a byte array
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-properties-set-binary-array"/>e2k_properties_set_binary_array ()</title>
+<indexterm><primary>e2k_properties_set_binary_array</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_properties_set_binary_array (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             const <link linkend="char">char</link> *propname,
+                                             <link linkend="GPtrArray">GPtrArray</link> *value);</programlisting>
+<para>
+Sets <parameter>propname</parameter> in <parameter>props</parameter> to <parameter>value</parameter>. <parameter>props</parameter> assumes ownership of
+<parameter>value</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>props</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kProperties"><type>E2kProperties</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>propname</parameter>&nbsp;:</term>
+<listitem><simpara> the name of a property
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>value</parameter>&nbsp;:</term>
+<listitem><simpara> an array of byte arrays
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-properties-set-int"/>e2k_properties_set_int ()</title>
+<indexterm><primary>e2k_properties_set_int</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_properties_set_int          (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             const <link linkend="char">char</link> *propname,
+                                             <link linkend="int">int</link> value);</programlisting>
+<para>
+Sets <parameter>propname</parameter> in <parameter>props</parameter> to <parameter>value</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>props</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kProperties"><type>E2kProperties</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>propname</parameter>&nbsp;:</term>
+<listitem><simpara> the name of a property
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>value</parameter>&nbsp;:</term>
+<listitem><simpara> an integer
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-properties-set-int-array"/>e2k_properties_set_int_array ()</title>
+<indexterm><primary>e2k_properties_set_int_array</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_properties_set_int_array    (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             const <link linkend="char">char</link> *propname,
+                                             <link linkend="GPtrArray">GPtrArray</link> *value);</programlisting>
+<para>
+Sets <parameter>propname</parameter> in <parameter>props</parameter> to <parameter>value</parameter>. <parameter>props</parameter> assumes ownership of
+<parameter>value</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>props</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kProperties"><type>E2kProperties</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>propname</parameter>&nbsp;:</term>
+<listitem><simpara> the name of a property
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>value</parameter>&nbsp;:</term>
+<listitem><simpara> an array of integers
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-properties-set-xml"/>e2k_properties_set_xml ()</title>
+<indexterm><primary>e2k_properties_set_xml</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_properties_set_xml          (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             const <link linkend="char">char</link> *propname,
+                                             <link linkend="xmlNode">xmlNode</link> *value);</programlisting>
+<para>
+Sets <parameter>propname</parameter> in <parameter>props</parameter> to <parameter>value</parameter>. <parameter>props</parameter> assumes ownership of
+<parameter>value</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>props</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kProperties"><type>E2kProperties</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>propname</parameter>&nbsp;:</term>
+<listitem><simpara> the name of a property
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>value</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="xmlNode"><type>xmlNode</type></link>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-properties-set-bool"/>e2k_properties_set_bool ()</title>
+<indexterm><primary>e2k_properties_set_bool</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_properties_set_bool         (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             const <link linkend="char">char</link> *propname,
+                                             <link linkend="gboolean">gboolean</link> value);</programlisting>
+<para>
+Sets <parameter>propname</parameter> in <parameter>props</parameter> to <parameter>value</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>props</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kProperties"><type>E2kProperties</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>propname</parameter>&nbsp;:</term>
+<listitem><simpara> the name of a property
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>value</parameter>&nbsp;:</term>
+<listitem><simpara> a boolean value
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-properties-set-float"/>e2k_properties_set_float ()</title>
+<indexterm><primary>e2k_properties_set_float</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_properties_set_float        (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             const <link linkend="char">char</link> *propname,
+                                             <link linkend="float">float</link> value);</programlisting>
+<para>
+Sets <parameter>propname</parameter> in <parameter>props</parameter> to <parameter>value</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>props</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kProperties"><type>E2kProperties</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>propname</parameter>&nbsp;:</term>
+<listitem><simpara> the name of a property
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>value</parameter>&nbsp;:</term>
+<listitem><simpara> a floating-point value
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-properties-set-date"/>e2k_properties_set_date ()</title>
+<indexterm><primary>e2k_properties_set_date</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_properties_set_date         (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             const <link linkend="char">char</link> *propname,
+                                             <link linkend="char">char</link> *value);</programlisting>
+<para>
+Sets <parameter>propname</parameter> in <parameter>props</parameter> to <parameter>value</parameter>. <parameter>props</parameter> assumes ownership of
+<parameter>value</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>props</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kProperties"><type>E2kProperties</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>propname</parameter>&nbsp;:</term>
+<listitem><simpara> the name of a property
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>value</parameter>&nbsp;:</term>
+<listitem><simpara> an allocated string containing an Exchange timestamp
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-properties-set-type-as-string"/>e2k_properties_set_type_as_string ()</title>
+<indexterm><primary>e2k_properties_set_type_as_string</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_properties_set_type_as_string
+                                            (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             const <link linkend="char">char</link> *propname,
+                                             <link linkend="E2kPropType">E2kPropType</link> type,
+                                             <link linkend="char">char</link> *value);</programlisting>
+<para>
+Sets <parameter>propname</parameter> in <parameter>props</parameter> to <parameter>value</parameter>, but with type <parameter>type</parameter>. <parameter>props</parameter>
+assumes ownership of <parameter>value</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>props</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kProperties"><type>E2kProperties</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>propname</parameter>&nbsp;:</term>
+<listitem><simpara> the name of a property
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>type</parameter>&nbsp;:</term>
+<listitem><simpara> the type of <parameter>value</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>value</parameter>&nbsp;:</term>
+<listitem><simpara> an allocated string
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-properties-set-type-as-string-array"/>e2k_properties_set_type_as_string_array ()</title>
+<indexterm><primary>e2k_properties_set_type_as_string_array</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_properties_set_type_as_string_array
+                                            (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             const <link linkend="char">char</link> *propname,
+                                             <link linkend="E2kPropType">E2kPropType</link> type,
+                                             <link linkend="GPtrArray">GPtrArray</link> *value);</programlisting>
+<para>
+Sets <parameter>propname</parameter> in <parameter>props</parameter> to <parameter>value</parameter>, but with type <parameter>type</parameter>. <parameter>props</parameter>
+assumes ownership of <parameter>value</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>props</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kProperties"><type>E2kProperties</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>propname</parameter>&nbsp;:</term>
+<listitem><simpara> the name of a property
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>type</parameter>&nbsp;:</term>
+<listitem><simpara> the type of <parameter>value</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>value</parameter>&nbsp;:</term>
+<listitem><simpara> an array of allocated strings
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2kPropertiesForeachFunc"/>E2kPropertiesForeachFunc ()</title>
+<indexterm><primary>E2kPropertiesForeachFunc</primary></indexterm><programlisting><link linkend="void">void</link>        (*E2kPropertiesForeachFunc)     (const <link linkend="char">char</link> *propname,
+                                             <link linkend="E2kPropType">E2kPropType</link> type,
+                                             <link linkend="gpointer">gpointer</link> value,
+                                             <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+The callback for <link linkend="e2k-properties-foreach"><function>e2k_properties_foreach()</function></link> and <link linkend="e2k-properties-foreach-removed"><function>e2k_properties_foreach_removed()</function></link>.
+</para><variablelist role="params">
+<varlistentry><term><parameter>propname</parameter>&nbsp;:</term>
+<listitem><simpara>property name
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>type</parameter>&nbsp;:</term>
+<listitem><simpara>property type
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>value</parameter>&nbsp;:</term>
+<listitem><simpara>property value
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara>user data
+
+
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-properties-foreach"/>e2k_properties_foreach ()</title>
+<indexterm><primary>e2k_properties_foreach</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_properties_foreach          (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             <link linkend="E2kPropertiesForeachFunc">E2kPropertiesForeachFunc</link> callback,
+                                             <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+Calls <parameter>callback</parameter> once for each property that is set in <parameter>props</parameter> (in
+unspecified order), passing it the name of the property, the
+property's type, its value, and <parameter>user_data</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>props</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kProperties"><type>E2kProperties</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>callback</parameter>&nbsp;:</term>
+<listitem><simpara> callback function to call for each set property
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara> data to pass to <parameter>callback</parameter>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-properties-foreach-removed"/>e2k_properties_foreach_removed ()</title>
+<indexterm><primary>e2k_properties_foreach_removed</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_properties_foreach_removed  (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             <link linkend="E2kPropertiesForeachFunc">E2kPropertiesForeachFunc</link> callback,
+                                             <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+Calls <parameter>callback</parameter> once for each property marked removed in <parameter>props</parameter> (in
+unspecified order), passing it the name of the property, the
+property's type (if known), a <literal>NULL</literal> value, and <parameter>user_data</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>props</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kProperties"><type>E2kProperties</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>callback</parameter>&nbsp;:</term>
+<listitem><simpara> callback function to call for each set property
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara> data to pass to <parameter>callback</parameter>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2kPropertiesForeachNamespaceFunc"/>E2kPropertiesForeachNamespaceFunc ()</title>
+<indexterm><primary>E2kPropertiesForeachNamespaceFunc</primary></indexterm><programlisting><link linkend="void">void</link>        (*E2kPropertiesForeachNamespaceFunc)
+                                            (const <link linkend="char">char</link> *namespace,
+                                             <link linkend="char">char</link> abbrev,
+                                             <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+The callback for <link linkend="e2k-properties-foreach-namespace"><function>e2k_properties_foreach_namespace()</function></link>
+</para><variablelist role="params">
+<varlistentry><term><parameter>namespace</parameter>&nbsp;:</term>
+<listitem><simpara>namespace name
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>abbrev</parameter>&nbsp;:</term>
+<listitem><simpara>namespace abbreviation
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara>user data
+
+
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-properties-foreach-namespace"/>e2k_properties_foreach_namespace ()</title>
+<indexterm><primary>e2k_properties_foreach_namespace</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_properties_foreach_namespace
+                                            (<link linkend="E2kProperties">E2kProperties</link> *props,
+                                             <link linkend="E2kPropertiesForeachNamespaceFunc">E2kPropertiesForeachNamespaceFunc</link> callback,
+                                             <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+Calls <parameter>callback</parameter> once for each unique namespace used by the
+properties (set or removed) in <parameter>props</parameter>, passing it the name of the
+namespace, its standard abbreviation, and <parameter>user_data</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>props</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kProperties"><type>E2kProperties</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>callback</parameter>&nbsp;:</term>
+<listitem><simpara> callback function to call for each namespace
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara> data to pass to <parameter>callback</parameter>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-prop-namespace-name"/>e2k_prop_namespace_name ()</title>
+<indexterm><primary>e2k_prop_namespace_name</primary></indexterm><programlisting>const <link linkend="char">char</link>* e2k_prop_namespace_name         (const <link linkend="char">char</link> *prop);</programlisting>
+<para>
+Splits out the namespace portion of <parameter>prop</parameter></para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>prop</parameter>&nbsp;:</term>
+<listitem><simpara> the name of a property
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the URI of <parameter>prop</parameter>'s namespace
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-prop-namespace-abbrev"/>e2k_prop_namespace_abbrev ()</title>
+<indexterm><primary>e2k_prop_namespace_abbrev</primary></indexterm><programlisting><link linkend="char">char</link>        e2k_prop_namespace_abbrev       (const <link linkend="char">char</link> *prop);</programlisting>
+<para>
+Splits out the namespace portion of <parameter>prop</parameter> and assigns a unique
+abbreviation for it.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>prop</parameter>&nbsp;:</term>
+<listitem><simpara> the name of a property
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the abbreviation used for prop's namespace
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-prop-property-name"/>e2k_prop_property_name ()</title>
+<indexterm><primary>e2k_prop_property_name</primary></indexterm><programlisting>const <link linkend="char">char</link>* e2k_prop_property_name          (const <link linkend="char">char</link> *prop);</programlisting>
+<para>
+Splits out the non-namespace portion of <parameter>prop</parameter></para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>prop</parameter>&nbsp;:</term>
+<listitem><simpara> the name of a property
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the non-namespaced name of <parameter>prop</parameter>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-prop-proptag"/>e2k_prop_proptag ()</title>
+<indexterm><primary>e2k_prop_proptag</primary></indexterm><programlisting><link linkend="guint32">guint32</link>     e2k_prop_proptag                (const <link linkend="char">char</link> *prop);</programlisting>
+<para>
+Computes the MAPI proptag value of <parameter>prop</parameter>, which must be the name
+of a MAPI property.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>prop</parameter>&nbsp;:</term>
+<listitem><simpara> the name of a MAPI property
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the MAPI proptag value
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-proptag-prop"/>e2k_proptag_prop ()</title>
+<indexterm><primary>e2k_proptag_prop</primary></indexterm><programlisting>const <link linkend="char">char</link>* e2k_proptag_prop                (<link linkend="guint32">guint32</link> proptag);</programlisting>
+<para>
+Computes the WebDAV property name of the property with the
+given proptag.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>proptag</parameter>&nbsp;:</term>
+<listitem><simpara> a MAPI property
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the WebDAV property name associated with <parameter>proptag</parameter>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2K-PROPTAG-TYPE:CAPS"/>E2K_PROPTAG_TYPE()</title>
+<indexterm><primary>E2K_PROPTAG_TYPE</primary></indexterm><programlisting>#define E2K_PROPTAG_TYPE(proptag) (proptag &amp; 0xFFFF)
+</programlisting>
+<para>
+Returns the MAPI property type of <parameter>proptag</parameter>
+</para><variablelist role="params">
+<varlistentry><term><parameter>proptag</parameter>&nbsp;:</term>
+<listitem><simpara>a MAPI proptag
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara>the MAPI type
+
+
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2K-PROPTAG-ID:CAPS"/>E2K_PROPTAG_ID()</title>
+<indexterm><primary>E2K_PROPTAG_ID</primary></indexterm><programlisting>#define E2K_PROPTAG_ID(proptag) (proptag &amp; 0xFFFF0000)
+</programlisting>
+<para>
+Returns just the ID portion of <parameter>proptag</parameter>
+</para><variablelist role="params">
+<varlistentry><term><parameter>proptag</parameter>&nbsp;:</term>
+<listitem><simpara>a MAPI proptag
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara><parameter>proptag</parameter> with the type cleared out
+
+
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+
+
+
+</refentry>

@@ -1,0 +1,868 @@
+# traducción de es.po al Spanish
+# translation of procman.HEAD.po to Spanish
+# Copyright © 2001,2002,2003 Free Software Foundation, Inc.
+# This file is distributed under the same license as the procman package.
+# Carlos Perelló Marín <carlos@gnome-db.org>, 2001.
+# Héctor García Álvarez <hector@scouts-es.org>, 2002.
+# Pablo Gonzalo del Campo <pablodc@bigfoot.com>,2002,2003.
+# Francisco Javier F. Serrador <serrador@cvs.gnome.org>, 2004, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: es\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-02-08 22:24+0100\n"
+"PO-Revision-Date: 2005-02-08 22:24+0100\n"
+"Last-Translator: Francisco Javier F. Serrador <serrador@cvs.gnome.org>\n"
+"Language-Team: Spanish <traductores@es.gnome.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.9.1\n"
+"Plural-Forms:  nplurals=2; plural=(n != 1);\n"
+
+#: ../gnome-system-monitor.desktop.in.in.h:1 ../src/callbacks.c:142
+#: ../src/interface.c:639
+msgid "System Monitor"
+msgstr "Monitor del sistema"
+
+#: ../gnome-system-monitor.desktop.in.in.h:2 ../src/callbacks.c:143
+msgid "View current processes and monitor system state"
+msgstr "Ver los procesos actuales y monitorizar el estado del sistema"
+
+#: ../src/callbacks.c:127
+msgid "Jorgen Scheibengruber - nicer devices treeview"
+msgstr "Jorgen Scheibengruber - árbol de dispositivos más bonito"
+
+#: ../src/callbacks.c:128
+msgid "Benoît Dejean - maintainer"
+msgstr "Benoît Dejean - mantenedor"
+
+#: ../src/callbacks.c:151
+msgid "translator-credits"
+msgstr ""
+"Francisco Javier F. Serrador <serrador@cvs.gnome.org>\n"
+"Pablo Gonzalo del Campo <pablodc@bigfoot.com>\n"
+"Héctor García Álvarez <hector@scouts-es.org>\n"
+"Carlos Perelló Marín <carlos@gnome-db.org>"
+
+#. translators: primary alert message
+#: ../src/favorites.c:347
+msgid "No hidden processes"
+msgstr "No hay procesos ocultos"
+
+#. translators: secondary alert message
+#: ../src/favorites.c:354
+msgid ""
+"There are no hidden processes in the list. To show all running processes, "
+"select the \"All processes\" option in the main window."
+msgstr ""
+"No hay procesos ocultos en la lista. Para mostrar todos los procesos en "
+"ejecución, seleccione la opción «Todos los procesos» en la ventana principal."
+
+#: ../src/favorites.c:374
+msgid "Hidden Processes"
+msgstr "Procesos ocultos"
+
+#: ../src/favorites.c:398
+msgid "Currently _hidden processes:"
+msgstr "Procesos _ocultos actualmente:"
+
+#: ../src/favorites.c:420
+msgid "_Remove From List"
+msgstr "_Eliminar de la lista"
+
+#: ../src/favorites.c:429 ../src/procdialogs.c:279
+msgid "Note:"
+msgstr "Nota:"
+
+#: ../src/favorites.c:430
+msgid ""
+"These are the processes you have chosen to hide. You can reshow a process by "
+"removing it from this list."
+msgstr ""
+"Estos son los procesos que ha seleccionado para ocultar. Puede volver a "
+"mostrar un proceso eliminándolo de esta lista."
+
+#: ../src/gnome-system-monitor.schemas.in.h:1
+msgid "Column zero saved width"
+msgstr "Anchura guardada para la columna cero"
+
+#: ../src/gnome-system-monitor.schemas.in.h:2
+msgid "Default graph background color"
+msgstr "Color predeterminado del fondo del gráfico"
+
+#: ../src/gnome-system-monitor.schemas.in.h:3
+msgid "Default graph cpu color"
+msgstr "Color predeterminado de la gráfica de la cpu"
+
+#: ../src/gnome-system-monitor.schemas.in.h:4
+msgid "Default graph frame color"
+msgstr "Color predeterminado del gráfico de marcos"
+
+#: ../src/gnome-system-monitor.schemas.in.h:5
+msgid "Default graph mem color"
+msgstr "Color predeterminado del gráfico de memoria"
+
+#: ../src/gnome-system-monitor.schemas.in.h:6
+msgid "Default graph swap color"
+msgstr "Color predeterminado del gráfico de intercambio"
+
+#: ../src/gnome-system-monitor.schemas.in.h:7
+msgid ""
+"Determines which processes to show by default. 0 is All, 1 is user, and 2 is "
+"active"
+msgstr ""
+"Determina qué procesos se mostrarán por omisión. 0 es todos, 1 es usuario, y "
+"2 es activo"
+
+#: ../src/gnome-system-monitor.schemas.in.h:8
+msgid "Main Window height"
+msgstr "Altura de la ventana principal"
+
+#: ../src/gnome-system-monitor.schemas.in.h:9
+msgid "Main Window width"
+msgstr "Anchura de la ventana principal"
+
+#: ../src/gnome-system-monitor.schemas.in.h:10
+msgid "Process view sort column"
+msgstr "Columna de ordenación de la vista de procesos"
+
+#: ../src/gnome-system-monitor.schemas.in.h:11
+msgid "Process view sort order"
+msgstr "Orden de colocación de la vista de procesos"
+
+#: ../src/gnome-system-monitor.schemas.in.h:12
+msgid "Saves the currently viewed tab"
+msgstr "Guarda la solapa actualmente vista"
+
+#: ../src/gnome-system-monitor.schemas.in.h:13
+msgid "Saves the pane position for the system monitor tab"
+msgstr "Guarda la posición del panel para la solapa del monitor del sistema"
+
+#: ../src/gnome-system-monitor.schemas.in.h:14
+msgid "Show advanced info tab on startup"
+msgstr "Mostrar la solapa de información avanzada al inicio"
+
+#: ../src/gnome-system-monitor.schemas.in.h:15
+msgid "Show column zero on startup"
+msgstr "Mostrar la columna cero al inicio"
+
+#: ../src/gnome-system-monitor.schemas.in.h:16
+msgid "Show process dependencies in tree form"
+msgstr "Mostrar las dependencias del proceso en forma de árbol"
+
+#: ../src/gnome-system-monitor.schemas.in.h:17
+msgid "Show process threads"
+msgstr "Mostrar los hilos del proceso"
+
+#: ../src/gnome-system-monitor.schemas.in.h:18
+msgid "Show warning dialog when hiding processes"
+msgstr "Mostrar un diálogo de advertencia al ocultar procesos"
+
+#: ../src/gnome-system-monitor.schemas.in.h:19
+msgid "Show warning dialog when killing processes"
+msgstr "Mostrar un diálogo de advertencia al matar procesos"
+
+#: ../src/gnome-system-monitor.schemas.in.h:20
+msgid "Time in milliseconds between updates of the devices list"
+msgstr "Tiempo en milisegundos entre las actualizaciones de la lista de dispositivos"
+
+#: ../src/gnome-system-monitor.schemas.in.h:21
+msgid "Time in milliseconds between updates of the graphs"
+msgstr "Tiempo en milisegundos entre las actualizaciones de las gráficas"
+
+#: ../src/gnome-system-monitor.schemas.in.h:22
+msgid "Time in milliseconds between updates of the process view"
+msgstr "Tiempo en milisegundos entre las actualizaciones de la vista de procesos"
+
+#: ../src/infoview.c:77
+msgid "Process Info"
+msgstr "Información del proceso"
+
+#: ../src/infoview.c:91
+msgid "Command:"
+msgstr "Comando:"
+
+#: ../src/infoview.c:95
+msgid "Status:"
+msgstr "Estado:"
+
+#: ../src/infoview.c:99
+msgid "Priority:"
+msgstr "Prioridad:"
+
+#: ../src/infoview.c:123
+msgid "Memory Usage"
+msgstr "Uso de memoria"
+
+#: ../src/infoview.c:137
+msgid "Total:"
+msgstr "Total:"
+
+#: ../src/infoview.c:141
+msgid "RSS:"
+msgstr "RSS:"
+
+#: ../src/infoview.c:145
+msgid "Shared:"
+msgstr "Compartida:"
+
+#: ../src/infoview.c:189
+#, c-format
+msgid "Very high - nice %d"
+msgstr "Muy alta - (prioridad %d)"
+
+#: ../src/infoview.c:191
+#, c-format
+msgid "High - nice %d"
+msgstr "Alta - prioridad %d "
+
+#: ../src/infoview.c:193
+#, c-format
+msgid "Normal - nice %d"
+msgstr "Normal - prioridad %d"
+
+#: ../src/infoview.c:195
+#, c-format
+msgid "Low - nice %d"
+msgstr "Baja - prioridad %d"
+
+#: ../src/infoview.c:197
+#, c-format
+msgid "Very low - nice %d"
+msgstr "Muy baja - prioridad %d"
+
+#: ../src/interface.c:55 ../src/interface.c:242
+msgid "End _Process"
+msgstr "Finalizar _proceso"
+
+#: ../src/interface.c:55
+msgid "Force process to finish normally"
+msgstr "Forzar al proceso a finalizar normalmente"
+
+#: ../src/interface.c:60 ../src/interface.c:136 ../src/procdialogs.c:122
+msgid "_Kill Process"
+msgstr "_Matar proceso"
+
+#: ../src/interface.c:60
+msgid "Force process to finish immediately"
+msgstr "Forzar al proceso a finalizar inmediatamente"
+
+#: ../src/interface.c:66 ../src/interface.c:142
+msgid "_Change Priority..."
+msgstr "_Cambiar la prioridad..."
+
+#: ../src/interface.c:66 ../src/interface.c:142
+msgid "Change the order of priority of process"
+msgstr "Cambia el orden de prioridad de proceso"
+
+#: ../src/interface.c:78
+msgid "_Dependencies"
+msgstr "_Dependencias"
+
+#: ../src/interface.c:78
+msgid "Show parent/child relationship between processes"
+msgstr "Mostrar las relaciones de ascendencia entre los procesos"
+
+#: ../src/interface.c:83
+msgid "_Threads"
+msgstr "_Hilos"
+
+#: ../src/interface.c:83
+msgid "Show each thread as a separate process"
+msgstr "Mostrar cada hilo como un proceso separado"
+
+#: ../src/interface.c:89 ../src/interface.c:148 ../src/procdialogs.c:84
+msgid "_Hide Process"
+msgstr "_Ocultar proceso"
+
+#: ../src/interface.c:89 ../src/interface.c:148
+msgid "Hide process from list"
+msgstr "Ocultar proceso de la lista"
+
+#: ../src/interface.c:94
+msgid "_Hidden Processes"
+msgstr "Procesos _ocultos"
+
+#: ../src/interface.c:94
+msgid "Open the list of currently hidden processes"
+msgstr "Abre la lista de procesos ocultos"
+
+#: ../src/interface.c:100 ../src/interface.c:154
+msgid "_Memory Maps"
+msgstr "Mapas de _memoria"
+
+#: ../src/interface.c:100
+msgid "Open the memory maps associated with a process"
+msgstr "Abrir los mapas de memoria asociados con un proceso"
+
+#: ../src/interface.c:105 ../src/interface.c:159
+msgid "Open _Files"
+msgstr "_Archivos abiertos"
+
+#: ../src/interface.c:105
+msgid "View the files opened by a process"
+msgstr "Ver los archivos abiertos por un proceso"
+
+#: ../src/interface.c:131 ../src/procdialogs.c:131
+msgid "_End Process"
+msgstr "_Finalizar proceso"
+
+#: ../src/interface.c:131
+msgid "Force a process to finish normally"
+msgstr "Forzar un proceso a terminar normalmente"
+
+#: ../src/interface.c:136
+msgid "Force a process to finish immediately"
+msgstr "Forzar un proceso a finalizar inmediatamente"
+
+#: ../src/interface.c:154
+msgid "Open the memory maps associated with the process"
+msgstr "Abrir los mapas de memoria asociados con un proceso"
+
+#: ../src/interface.c:159
+msgid "View the files opened by the process"
+msgstr "Ver los archivos abiertos por el proceso"
+
+#: ../src/interface.c:199
+msgid "Sea_rch:"
+msgstr "_Buscar:"
+
+#: ../src/interface.c:211
+msgid "All processes"
+msgstr "Todos los procesos"
+
+#: ../src/interface.c:212
+msgid "My processes"
+msgstr "Mis procesos"
+
+#: ../src/interface.c:213
+msgid "Active processes"
+msgstr "Procesos activos"
+
+#: ../src/interface.c:220
+msgid "Sho_w:"
+msgstr "_Mostrar:"
+
+#: ../src/interface.c:247
+msgid "More _Info"
+msgstr "Más _info"
+
+#: ../src/interface.c:335 ../src/memmaps.c:261
+msgid "Device"
+msgstr "Dispositivo"
+
+#: ../src/interface.c:336
+msgid "Directory"
+msgstr "Directorio"
+
+#: ../src/interface.c:337 ../src/openfiles.c:226
+msgid "Type"
+msgstr "Tipo"
+
+#: ../src/interface.c:338
+msgid "Total"
+msgstr "Total"
+
+#: ../src/interface.c:339
+msgid "Free"
+msgstr "Libre"
+
+#: ../src/interface.c:340
+msgid "Used"
+msgstr "Usada"
+
+#: ../src/interface.c:364
+msgid "CPU History"
+msgstr "Histórico de la CPU"
+
+#: ../src/interface.c:404
+#, c-format
+msgid "CPU%d:"
+msgstr "CPU %d:"
+
+#: ../src/interface.c:423
+msgid "Memory and Swap History"
+msgstr "Histórico de memoria e intercambio"
+
+#: ../src/interface.c:456
+msgid "User memory:"
+msgstr "Memoria de usuario:"
+
+#: ../src/interface.c:465 ../src/interface.c:497
+msgid "of"
+msgstr "de"
+
+#: ../src/interface.c:488
+msgid "Used swap:"
+msgstr "Intercambio usado:"
+
+#: ../src/interface.c:523 ../src/procdialogs.c:754
+msgid "Devices"
+msgstr "Dispositivos"
+
+#: ../src/interface.c:651 ../src/procdialogs.c:579
+msgid "Processes"
+msgstr "Procesos"
+
+#: ../src/interface.c:657 ../src/procdialogs.c:666
+msgid "Resources"
+msgstr "Recursos"
+
+#: ../src/interface.c:709
+msgid "More _Info >>"
+msgstr "Más _info >>"
+
+#: ../src/interface.c:716
+msgid "<< Less _Info"
+msgstr "<< Menos _info"
+
+#: ../src/memmaps.c:255
+msgid "Filename"
+msgstr "Archivo"
+
+#: ../src/memmaps.c:256
+msgid "VM Start"
+msgstr "Inicio MV"
+
+#: ../src/memmaps.c:257
+msgid "VM End"
+msgstr "Fin MV"
+
+#: ../src/memmaps.c:258 ../src/proctable.c:167
+msgid "VM Size"
+msgstr "Tamaño MV"
+
+#: ../src/memmaps.c:259
+msgid "Flags"
+msgstr "Banderas"
+
+#: ../src/memmaps.c:260
+msgid "VM Offset"
+msgstr "Desplazamiento MV"
+
+#: ../src/memmaps.c:262
+msgid "Inode"
+msgstr "Inodo"
+
+#: ../src/memmaps.c:343
+msgid "Memory Maps"
+msgstr "Mapas de memoria"
+
+#: ../src/memmaps.c:361
+#, c-format
+msgid "_Memory maps for process \"%s\":"
+msgstr "Mapas de_memoria para el proceso «%s»:"
+
+#: ../src/openfiles.c:33
+msgid "file"
+msgstr "archivo"
+
+#: ../src/openfiles.c:35
+msgid "pipe"
+msgstr "cauce"
+
+#: ../src/openfiles.c:37
+msgid "network connection"
+msgstr "conexión de red"
+
+#: ../src/openfiles.c:39
+msgid "local socket"
+msgstr "socket local"
+
+#: ../src/openfiles.c:41
+msgid "unknown type"
+msgstr "tipo desconocido"
+
+#. Translators: "FD" here means "File Descriptor". Please use
+#. a very short translation if possible, and at most
+#. 2-3 characters for it to be able to fit in the UI.
+#: ../src/openfiles.c:225
+msgid "FD"
+msgstr "Descriptor"
+
+#: ../src/openfiles.c:227
+msgid "Object"
+msgstr "Objeto"
+
+#: ../src/openfiles.c:305
+msgid "Open Files"
+msgstr "Archivos abiertos"
+
+#: ../src/openfiles.c:326
+#, c-format
+msgid "Files opened by process \"%s\":"
+msgstr "Archivos abiertos por el proceso «%s»:"
+
+#: ../src/procactions.c:53
+msgid "No such process."
+msgstr "No existe ese proceso."
+
+#: ../src/procactions.c:66
+#, c-format
+msgid ""
+"Process Name: %s \n"
+"\n"
+"You do not have permission to change the priority of this process. You can "
+"enter the root password to gain the necessary permission."
+msgstr ""
+"Nombre del proceso : %s \n"
+"\n"
+"No tiene permiso para cambiar la prioridad de este proceso. Puede  "
+"introducir la contraseña de root para obtener los permisos necesarios."
+
+#: ../src/procactions.c:74
+#, c-format
+msgid ""
+"Process Name: %s\n"
+"\n"
+"You must be root to decrease a nice value of this process or set a nice "
+"value less than 0. You can enter the root password to gain the necessary "
+"permission."
+msgstr ""
+"Nombre del proceso : %s\n"
+"\n"
+"Debe ser root para reducir la prioridad de un proceso o establecer una "
+"prioridad por debajo de 0. Puede introducir la contraseña de root para "
+"obtener el permiso necesario."
+
+#: ../src/procactions.c:131
+#, c-format
+msgid ""
+"Process Name: %s \n"
+"\n"
+"You do not have permission to end this process. You can enter the root "
+"password to gain the necessary permission."
+msgstr ""
+"Nombre del proceso : %s \n"
+"\n"
+"No tiene permiso para finalizar este proceso. Puede introducir la contraseña "
+"de root para obtener los permisos necesarios."
+
+#: ../src/procactions.c:150
+msgid "An error occured while killing the process."
+msgstr "Se ha producido un error mientras se mataba el proceso."
+
+#. translators: primary alert message
+#: ../src/procdialogs.c:65
+msgid "Hide the selected process?"
+msgstr "¿Quiere ocultar el proceso seleccionado?"
+
+#. translators: secondary alert messagex
+#: ../src/procdialogs.c:74
+msgid ""
+"Hidden processes are no longer visible in the process list. You can re-"
+"enable them by selecting the \"Hidden Processes\" entry in the View menu."
+msgstr ""
+"Los procesos ocultos no están visibles en la lista de procesos. Puede "
+"reactivarlos seleccionando la entrada «Procesos ocultos» en el menú «Ver»."
+
+#. translators: primary alert message
+#: ../src/procdialogs.c:117
+msgid "Kill the selected process?"
+msgstr "¿Quiere matar el proceso seleccionado?"
+
+#. translators: secondary alert message
+#: ../src/procdialogs.c:119
+msgid ""
+"Killing a process, you could destroy your data, break the working session or "
+"create a security risk. Only misbehaving processes should be killed."
+msgstr ""
+"Al matar un proceso, puede destruir sus datos, romper la sesión de trabajo o "
+"crear un riesgo de seguridad. Sólo los procesos que se comporten "
+"erráticamente deberían matarse."
+
+#. translators: primary alert message
+#: ../src/procdialogs.c:126
+msgid "End the selected process?"
+msgstr "¿Terminar el proceso seleccionado?"
+
+#. translators: secondary alert message
+#: ../src/procdialogs.c:128
+msgid ""
+"Ending a process, you could destroy your data, break the working session or "
+"create a security risk. Only misbehaving processes should be ended."
+msgstr ""
+"Al finalizar un proceso, puede destruir los datos, romper la sesión de "
+"trabajo o crear un riesgo de seguridad. Sólo los procesos que se comporten "
+"erráticamente deberían ser finalizados."
+
+#: ../src/procdialogs.c:160
+msgid "(Very High Priority)"
+msgstr "(Prioridad muy alta)"
+
+#: ../src/procdialogs.c:162
+msgid "(High Priority)"
+msgstr "(Prioridad alta)"
+
+#: ../src/procdialogs.c:164
+msgid "(Normal Priority)"
+msgstr "(Prioridad normal)"
+
+#: ../src/procdialogs.c:166
+msgid "(Low Priority)"
+msgstr "(Prioridad baja)"
+
+#: ../src/procdialogs.c:168
+msgid "(Very Low Priority)"
+msgstr "(Prioridad muy baja)"
+
+#: ../src/procdialogs.c:221
+msgid "Change Priority"
+msgstr "Cambia la prioridad"
+
+#: ../src/procdialogs.c:242
+msgid "Change _Priority"
+msgstr "Cambiar _prioridad"
+
+#: ../src/procdialogs.c:263
+msgid "_Nice value:"
+msgstr "_Prioridad : "
+
+#: ../src/procdialogs.c:280
+msgid ""
+"The priority of a process is given by its nice value. A lower nice value "
+"corresponds to a higher priority."
+msgstr ""
+"La prioridad de un proceso esta dada por su valor nice. Un valor nice bajo "
+"corresponde a una prioridad más alta."
+
+#: ../src/procdialogs.c:465
+msgid "Processes i_nfo showed in list:"
+msgstr "Información de los procesos _mostrados en la lista:"
+
+#: ../src/procdialogs.c:516
+msgid "Icon"
+msgstr "Icono"
+
+#: ../src/procdialogs.c:556
+msgid "System Monitor Preferences"
+msgstr "Preferencias del monitor del sistema"
+
+#: ../src/procdialogs.c:586
+msgid "Behavior"
+msgstr "Comportamiento"
+
+#: ../src/procdialogs.c:605 ../src/procdialogs.c:692
+msgid "_Update interval:"
+msgstr "Intervalo de act_ualización:"
+
+#: ../src/procdialogs.c:621 ../src/procdialogs.c:709 ../src/procdialogs.c:790
+msgid "seconds"
+msgstr "segundos"
+
+#: ../src/procdialogs.c:628
+msgid "Alert before ending or _killing processes"
+msgstr "Alertar antes de finalizar o _matar procesos"
+
+#: ../src/procdialogs.c:638
+msgid "Alert before _hiding processes"
+msgstr "Alertar antes de _ocultar procesos"
+
+#: ../src/procdialogs.c:648
+msgid "Process Fields"
+msgstr "Campos de los procesos"
+
+#: ../src/procdialogs.c:673
+msgid "Graphs"
+msgstr "Gráficos"
+
+#: ../src/procdialogs.c:716
+msgid "_Background color:"
+msgstr "Color del _fondo:"
+
+#: ../src/procdialogs.c:735
+msgid "_Grid color:"
+msgstr "Color de la re_jilla:"
+
+#: ../src/procdialogs.c:773
+msgid "Update _interval:"
+msgstr "_Intervalo de actualización:"
+
+#: ../src/procdialogs.c:831
+#, c-format
+msgid "Cannot kill process with pid %d with signal %d"
+msgstr "No se puede matar un proceso con pid %d con la señal %d"
+
+#: ../src/procdialogs.c:834
+#, c-format
+msgid "Cannot change the priority of process with pid %d to %d"
+msgstr "No se puede cambiar el orden de prioridad del proceso con pid %d a %d"
+
+#: ../src/proctable.c:163
+msgid "Process Name"
+msgstr "Nombre del proceso"
+
+#: ../src/proctable.c:164
+msgid "User"
+msgstr "Usuario"
+
+#: ../src/proctable.c:165
+msgid "Status"
+msgstr "Estado"
+
+#: ../src/proctable.c:166
+msgid "Memory"
+msgstr "Memoria"
+
+#: ../src/proctable.c:168
+msgid "Resident Memory"
+msgstr "Memoria residente"
+
+#: ../src/proctable.c:169
+msgid "Shared Memory"
+msgstr "Memoria compartida"
+
+#: ../src/proctable.c:170
+msgid "RSS Memory"
+msgstr "Memoria RSS"
+
+#: ../src/proctable.c:171
+msgid "X Server Memory"
+msgstr "Memoria del servidor X"
+
+#: ../src/proctable.c:172
+#, no-c-format
+msgid "% CPU"
+msgstr "% CPU"
+
+#: ../src/proctable.c:173
+msgid "Nice"
+msgstr "Prioridad"
+
+#: ../src/proctable.c:174
+msgid "ID"
+msgstr "ID"
+
+#: ../src/proctable.c:175
+msgid "Security Context"
+msgstr "Contexto de seguridad"
+
+#: ../src/proctable.c:176
+msgid "Arguments"
+msgstr "Argumentos"
+
+#: ../src/proctable.c:349
+msgid "Running"
+msgstr "Ejecutándose"
+
+#: ../src/proctable.c:354
+msgid "Stopped"
+msgstr "Parado"
+
+#: ../src/proctable.c:359
+msgid "Zombie"
+msgstr "Zombie"
+
+#: ../src/proctable.c:364
+msgid "Uninterruptible"
+msgstr "Ininterrumplible"
+
+#: ../src/proctable.c:369
+msgid "Sleeping"
+msgstr "Durmiendo"
+
+#: ../src/proctable.c:455
+#, c-format
+msgid "%s (thread)"
+msgstr "%s  (hilo)"
+
+#: ../src/proctable.c:1004
+#, c-format
+msgid "Could not find \"%s\""
+msgstr "No se pudo encontrar «%s»"
+
+#: ../src/proctable.c:1008
+msgid ""
+"There are no processes containing the searched string. Please note that the "
+"search is performed only on processes shown in the process list."
+msgstr ""
+"No hay procesos que contengan la cadena buscada. Tenga en cuenta que la "
+"búsqueda se realiza sólo en los procesos mostrados en la lista de procesos."
+
+#~ msgid "Process name:"
+#~ msgstr "Nombre del proceso:"
+
+#~ msgid "View a process' open files"
+#~ msgstr "Ver los archivos abiertos de un proceso"
+
+#~ msgid "View process' open files"
+#~ msgstr "Ver los archivos abiertos de un proceso"
+
+#~ msgid "%s could not be found."
+#~ msgstr "%s no ha podido ser encontrado."
+
+#~ msgid "No processes are currently hidden."
+#~ msgstr "En estos momentos no hay procesos ocultos."
+
+#~ msgid "Manage Hidden Processes"
+#~ msgstr "Administrar procesos ocultos"
+
+#~ msgid "Force a process to finish now."
+#~ msgstr "Fuerza a un proceso a terminar ahora."
+
+#~ msgid "Display a tree showing process dependencies"
+#~ msgstr "Mostar un árbol indicando las dependencias del proceso"
+
+#~ msgid "Display threads (subprocesses)"
+#~ msgstr "Mostrar los hilos (sub-procesos)"
+
+#~ msgid "Vie_w:"
+#~ msgstr "_Ver:"
+
+#~ msgid "Are you sure you want to hide this process?"
+#~ msgstr "¿Está seguro de que quiere ocultar este proceso?"
+
+#~ msgid ""
+#~ "If you hide a process, you can unhide it by selecting 'Hidden Processes' "
+#~ "in the Edit menu."
+#~ msgstr ""
+#~ "Si oculta un proceso, puede hacer lo visible seleccionando «Procesos "
+#~ "ocultos» en el menú Editar."
+
+#~ msgid "_Show this dialog next time"
+#~ msgstr "_Mostrar este diálogo la próxima vez"
+
+#~ msgid "Are you sure you want to kill this process?"
+#~ msgstr "¿Seguro que quiere matar este proceso?"
+
+#~ msgid "If you kill a process, unsaved data will be lost."
+#~ msgstr "Si mata un proceso, los datos no guardados se perderán."
+
+#~ msgid "Are you sure you want to end this process?"
+#~ msgstr "¿Seguro que quiere terminar este proceso?"
+
+#~ msgid "If you end a process, unsaved data will be lost."
+#~ msgstr "Si termina un proceso, los datos no guardados se perderán."
+
+#~ msgid "Preferences"
+#~ msgstr "Preferencias"
+
+#~ msgid "Kill Process"
+#~ msgstr "Matar proceso"
+
+#~ msgid "End Process"
+#~ msgstr "Finalizar proceso"
+
+#~ msgid "Root Password :"
+#~ msgstr "Contraseña de root :"
+
+#~ msgid "Wrong Password."
+#~ msgstr "Contraseña Incorrecta."
+
+#~ msgid "System resources monitor"
+#~ msgstr "Monitor de recursos del sistema"
+
+#~ msgid "Application Manager"
+#~ msgstr "Gestor de aplicaciones"
+
+#~ msgid "Running Applications"
+#~ msgstr "Aplicaciones ejecutándose"
+
+#~ msgid "_Close Application"
+#~ msgstr "_Cerrar aplicación"
+
+#~ msgid "show simple dialog to end processes and logout"
+#~ msgstr "muestra un diálogo simple para terminar procesos y desconectarse"
+

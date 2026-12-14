@@ -1,0 +1,56 @@
+;; From /gnome/gnome-2-0/cvs/libgnome/libgnome/gnome-help.h
+
+(define-enum-extended HelpError
+  (in-module "Gnome")
+  (c-name "GnomeHelpError")
+  (values
+    '("internal" "GNOME_HELP_ERROR_INTERNAL" "0")
+    '("not-found" "GNOME_HELP_ERROR_NOT_FOUND" "1")
+  )
+)
+
+;; From /gnome/gnome-2-0/cvs/libgnome/libgnome/gnome-program.h
+
+(define-enum-extended FileDomain
+  (in-module "Gnome")
+  (c-name "GnomeFileDomain")
+  (values
+    '("unknown" "GNOME_FILE_DOMAIN_UNKNOWN" "0")
+    '("libdir" "GNOME_FILE_DOMAIN_LIBDIR" "1")
+    '("datadir" "GNOME_FILE_DOMAIN_DATADIR" "2")
+    '("sound" "GNOME_FILE_DOMAIN_SOUND" "3")
+    '("pixmap" "GNOME_FILE_DOMAIN_PIXMAP" "4")
+    '("config" "GNOME_FILE_DOMAIN_CONFIG" "5")
+    '("help" "GNOME_FILE_DOMAIN_HELP" "6")
+    '("app-libdir" "GNOME_FILE_DOMAIN_APP_LIBDIR" "7")
+    '("app-datadir" "GNOME_FILE_DOMAIN_APP_DATADIR" "8")
+    '("app-sound" "GNOME_FILE_DOMAIN_APP_SOUND" "9")
+    '("app-pixmap" "GNOME_FILE_DOMAIN_APP_PIXMAP" "10")
+    '("app-config" "GNOME_FILE_DOMAIN_APP_CONFIG" "11")
+    '("app-help" "GNOME_FILE_DOMAIN_APP_HELP" "12")
+  )
+)
+
+;; From /gnome/gnome-2-0/cvs/libgnome/libgnome/gnome-triggers.h
+
+(define-enum-extended TriggerType
+  (in-module "Gnome")
+  (c-name "GnomeTriggerType")
+  (values
+    '("none" "GTRIG_NONE" "0")
+    '("function" "GTRIG_FUNCTION" "1")
+    '("command" "GTRIG_COMMAND" "2")
+    '("mediaplay" "GTRIG_MEDIAPLAY" "3")
+  )
+)
+
+;; From /gnome/gnome-2-0/cvs/libgnome/libgnome/gnome-url.h
+
+(define-enum-extended URLError
+  (in-module "Gnome")
+  (c-name "GnomeURLError")
+  (values
+    '("e" "GNOME_URL_ERROR_PARSE" "0")
+  )
+)
+

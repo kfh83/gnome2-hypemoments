@@ -1,0 +1,587 @@
+# This file is distributed under the same license as the PACKAGE package.
+# Young-Ho, Cha <ganadist@mizi.com>, 2003.
+# Changwoo Ryu <cwryu@debian.org>, 2004, 2005.
+msgid ""
+msgstr ""
+"Project-Id-Version: nautilus-cd-burner 2.9.6\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-02-18 22:24+0900\n"
+"PO-Revision-Date: 2005-02-18 22:26+0900\n"
+"Last-Translator: Changwoo Ryu <cwryu@debian.org>\n"
+"Language-Team: GNOME Korea <gnome-kr-hackers@lists.kldp.net>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: ../burn-extension.c:64
+msgid "Unable to launch the cd burner application"
+msgstr "CD 굽기 프로그램을 실행할 수 없습니다"
+
+#: ../burn-extension.c:66
+msgid "Can't launch cd burner"
+msgstr "CD 굽기를 실행할 수 없습니다"
+
+#: ../burn-extension.c:146 ../burn-extension.c:173
+msgid "_Write to Disc..."
+msgstr "디스크에 쓰기(_W)..."
+
+#: ../burn-extension.c:147
+msgid "Write disc image to a CD or DVD disc"
+msgstr "디스크 이미지를 CD/DVD 디스크에 쓰기"
+
+#: ../burn-extension.c:174 ../burn-extension.c:203
+msgid "Write contents to a CD or DVD disc"
+msgstr "내용을 CD/DVD 디스크에 쓰기"
+
+#: ../burn-extension.c:202 ../cdburn.glade.h:14
+msgid "Write to Disc"
+msgstr "디스크에 쓰기"
+
+#: ../nautilus-burn-drive-selection.c:176
+msgid "Unnamed CDROM"
+msgstr "이름 없는 CDROM"
+
+#: ../nautilus-burn-drive.c:1166
+#, c-format
+msgid "Unnamed SCSI Drive (%s)"
+msgstr "이름 없는 SCSI 드라이브 (%s)"
+
+#: ../nautilus-burn-drive.c:1735
+msgid "File image"
+msgstr "파일 이미지"
+
+#. This fits the "open64" and "open"-like messages
+#: ../nautilus-burn-recorder.c:396
+msgid "The recorder could not be accessed"
+msgstr "레코더에 접근할 수 없습니다"
+
+#: ../nautilus-burn-recorder.c:399
+msgid "Not enough space available on the disc"
+msgstr "디스크에 충분한 공간이 남아 있지 않습니다"
+
+#: ../nautilus-burn-recorder.c:402 ../nautilus-burn-recorder.c:405
+#: ../nautilus-burn-recorder.c:471
+msgid "The files selected did not fit on the CD"
+msgstr "선택한 파일이 CD에 맞지 않습니다"
+
+#: ../nautilus-burn-recorder.c:413
+msgid "Unhandled error, aborting"
+msgstr "처리되지 않는 오류, 중지합니다"
+
+#: ../nautilus-burn-recorder.c:458
+msgid "The CD has already been recorded"
+msgstr "CD를 이미 기록했습니다"
+
+#: ../nautilus-burn-recorder.c:475
+msgid ""
+"All audio files must be stereo, 16-bit digital audio with 44100Hz samples"
+msgstr ""
+"모든 음악파일은 스테레오, 44100 샘플링된 16비트 디지털 오디오여야 합니다."
+
+#: ../nautilus-burn-recorder.c:489
+msgid ""
+"The system is too slow to write the CD at this speed. Try a lower speed."
+msgstr ""
+"이 속도로 CD를 쓰기에는 시스템이 너무 느립니다. 더 낮은 속도로 해 보십시오."
+
+#: ../nautilus-burn-recorder.c:652
+msgid "You can only burn 99 tracks on one disc"
+msgstr "한 디스크에 99개까지의 트랙만 구울 수 있습니다"
+
+#: ../nautilus-burn-recorder.c:657
+msgid "Burning CD"
+msgstr "CD 굽는 중"
+
+#: ../nautilus-burn-recorder.c:1031
+msgid "Blanking CD"
+msgstr "CD 지우는 중"
+
+#: ../cdburn.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: ../cdburn.glade.h:2
+msgid "<b>After Writing</b>"
+msgstr "<b>쓴 후에</b>"
+
+#: ../cdburn.glade.h:3
+msgid "<b>Information</b>"
+msgstr "<b>정보</b>"
+
+#: ../cdburn.glade.h:4
+msgid "<b>Write Options</b>"
+msgstr "<b>쓰기 옵션</b>"
+
+#: ../cdburn.glade.h:5
+msgid "<big><b>Writing files to disc progress</b></big>"
+msgstr "<big><b>디스크에 파일 쓰기 진행 상태</b></big>"
+
+#: ../cdburn.glade.h:6
+msgid "<i>Initializing...</i>"
+msgstr "<i>초기화하는 중입니다...</i>"
+
+#: ../cdburn.glade.h:7
+msgid "Data size:"
+msgstr "데이터 크기:"
+
+#: ../cdburn.glade.h:8
+msgid "Disc _name:"
+msgstr "디스크 이름(_N):"
+
+#: ../cdburn.glade.h:9
+msgid "E_ject disc"
+msgstr "디스크 빼기(_J)"
+
+#: ../cdburn.glade.h:10
+msgid "Label to identify disc"
+msgstr "디스크를 구분하는 레이블"
+
+#: ../cdburn.glade.h:11
+msgid "Select the speed to use for the write"
+msgstr "구울 속도를 선택하십시오"
+
+#: ../cdburn.glade.h:12
+msgid ""
+"Selected files are to be written to a CD or DVD disc. This operation may "
+"take a long time, depending on data size and write speed."
+msgstr ""
+"선택한 파일을 CD/DVD 디스크에 씁니다. 이 작업은 시간이 데이터의 크기와 쓰기 "
+"속도에 따라 오래 걸릴 수도 있습니다."
+
+#: ../cdburn.glade.h:13
+msgid "Write _speed:"
+msgstr "쓰기 속도(_S):"
+
+#: ../cdburn.glade.h:15
+msgid "Writing Files to Disc Progress"
+msgstr "디스크에 파일 쓰기 진행 상태"
+
+#: ../cdburn.glade.h:16
+msgid "_Dummy write"
+msgstr "가짜로 쓰기(_D)"
+
+#: ../cdburn.glade.h:17
+msgid "_Reuse these files for another disc"
+msgstr "파일을 다른 디스크에서 다시 쓰기(_R)"
+
+#: ../cdburn.glade.h:18
+msgid "_Write"
+msgstr "쓰기(_W)"
+
+#: ../cdburn.glade.h:19
+msgid "_Write disc to:"
+msgstr "디스크 쓰기(_W):"
+
+#: ../make-iso.c:109 ../make-iso.c:773
+msgid "The operation was cancelled by the user."
+msgstr "사용자가 작업을 취소했습니다."
+
+#: ../make-iso.c:291
+msgid "Disable Microsoft Windows compatibility?"
+msgstr "Microsoft Windows 호환 기능을 사용하지 않으시겠습니까?"
+
+#: ../make-iso.c:293
+msgid ""
+"Some files don't have a suitable name for a Windows-compatible CD.\n"
+"Do you want to continue with Windows compatibility disabled?"
+msgstr ""
+"몇몇 파일의 파일이름이 Windows 호환 CD에서 쓸 수 없는 이름입니다.\n"
+"Windows 호환을 사용하지 않고 계속 하시겠습니까?"
+
+#: ../make-iso.c:294
+msgid "Windows compatibility"
+msgstr "Windows 호환"
+
+#: ../make-iso.c:552 ../make-iso.c:562
+msgid "Incorrectly encoded string."
+msgstr "잘못 인코딩된 문자열."
+
+#: ../make-iso.c:571
+msgid "There is no space left on the device."
+msgstr "장치에 공간이 부족합니다."
+
+#: ../make-iso.c:581
+msgid "File too large for filesystem."
+msgstr "파일이 너무 커서 파일시스템에 넣을 수 없습니다."
+
+#: ../make-iso.c:661
+msgid "The label for the image is too long."
+msgstr "이미지의 레이블이 너무 깁니다."
+
+#: ../make-iso.c:678
+#, c-format
+msgid "Unable to create temporary directory: %s."
+msgstr "임시 디렉토리를 만들 수 없습니다: %s."
+
+#: ../make-iso.c:693
+#, c-format
+msgid "Unable to create temporary file: %s."
+msgstr "임시 파일을 만들 수 없습니다: %s."
+
+#: ../make-iso.c:709
+msgid "There are no files to write to disc."
+msgstr "디스크에 쓸 파일이 없습니다."
+
+#: ../make-iso.c:755
+#, c-format
+msgid "Could not run sub process: %s."
+msgstr "하위 프로세스를 실행할 수 없습니다: %s."
+
+#: ../make-iso.c:794
+#, c-format
+msgid ""
+"The selected location does not have enough space to store the disc image (%"
+"ld MiB needed)."
+msgstr "선택한 위치에 디스크 이미지를 저장할 공간이 부족합니다 (%ld MiB 필요)."
+
+#: ../make-iso.c:833
+msgid "Creating CD image"
+msgstr "CD 이미지 만드는 중"
+
+#: ../make-iso.c:849
+#, c-format
+msgid "Command failed: %s"
+msgstr "명령어 실패: %s"
+
+#: ../make-iso.c:900
+msgid "Unknown error"
+msgstr "알 수 없는 오류"
+
+#: ../make-iso.c:941
+msgid " (invalid Unicode)"
+msgstr " (잘못된 유니코드)"
+
+#: ../make-iso.c:1029
+msgid "Not a valid CD image."
+msgstr "올바른 CD 이미지가 아닙니다."
+
+#: ../nautilus-cd-burner.c:251
+msgid "Preparing to write CD"
+msgstr "CD 쓰기 준비 중"
+
+#: ../nautilus-cd-burner.c:253
+msgid "Preparing to write DVD"
+msgstr "DVD 쓰기 준비 중"
+
+#: ../nautilus-cd-burner.c:258
+msgid "Writing CD"
+msgstr "CD 쓰기"
+
+#: ../nautilus-cd-burner.c:260
+msgid "Writing DVD"
+msgstr "DVD 쓰기"
+
+#: ../nautilus-cd-burner.c:265
+msgid "Fixating CD"
+msgstr "CD 고정 시키는 중"
+
+#: ../nautilus-cd-burner.c:267
+msgid "Fixating DVD"
+msgstr "DVD 고정 시키는 중"
+
+#: ../nautilus-cd-burner.c:272
+msgid "Erasing CD"
+msgstr "CD 지우는 중"
+
+#: ../nautilus-cd-burner.c:274
+msgid "Erasing DVD"
+msgstr "DVD 지우는 중"
+
+#: ../nautilus-cd-burner.c:305
+msgid "Please make sure another application is not using the drive."
+msgstr "다른 프로그램에서 이 드라이브를 사용하지 않도록 하십시오."
+
+#: ../nautilus-cd-burner.c:306
+msgid "Drive is busy"
+msgstr "드라이브가 사용중입니다"
+
+#: ../nautilus-cd-burner.c:308
+#, c-format
+msgid ""
+"Please put a rewritable or blank disc, with at least %d MiB free, into the "
+"drive."
+msgstr ""
+"드라이브에 최소한 %d MiB를 쓸 수 있는, 반복해서 쓸 수 있거나 비어 있는 디스크"
+"를 넣으십시오."
+
+#: ../nautilus-cd-burner.c:310
+msgid "Insert rewritable or blank disc"
+msgstr "반복해서 쓸 수 있거나 비어 있는 디스크를 넣으십시오"
+
+#: ../nautilus-cd-burner.c:312
+#, c-format
+msgid "Please put a blank disc, with at least %d MiB free, into the drive."
+msgstr "드라이브에 최소한 %d MiB를 쓸 수 있는 빈 디스크를 넣으십시오."
+
+#: ../nautilus-cd-burner.c:314
+msgid "Insert blank disc"
+msgstr "빈 디스크를 넣으십시오"
+
+#: ../nautilus-cd-burner.c:316
+#, c-format
+msgid ""
+"Please replace the disc in the drive with a rewritable or blank disc, with "
+"at least %d MiB free."
+msgstr ""
+"드라이브에 있는 디스크를 최소한 %d MiB를 쓸 수 있는, 반복해서 쓸 수 있거나 비"
+"어 있는 디스크로 바꾸십시오."
+
+#: ../nautilus-cd-burner.c:318
+msgid "Reload rewritable or blank disc"
+msgstr "반복해서 쓸 수 있거나 비어 있는 디스크로 바꾸기"
+
+#: ../nautilus-cd-burner.c:320
+#, c-format
+msgid ""
+"Please replace the disc in the drive with a blank disc, with at least %d MiB "
+"free."
+msgstr ""
+"드라이브에 있는 디스크를 최소한 %d MiB를 쓸 수 있는, 반복해서 쓸 수 있거나 "
+"빈 디스크로 바꾸십시오."
+
+#: ../nautilus-cd-burner.c:322
+msgid "Reload blank disc"
+msgstr "빈 디스크로 바꾸기"
+
+#: ../nautilus-cd-burner.c:330
+msgid "Retry disc"
+msgstr "디스크 다시 시도"
+
+#: ../nautilus-cd-burner.c:368
+msgid "The inserted disc was already written to."
+msgstr "지금 넣은 디스크는 이미 쓰여진 디스크입니다."
+
+#: ../nautilus-cd-burner.c:369
+msgid "Do you want to insert another disc, or erase this one?"
+msgstr "다른 디스크를 넣으시겠습니까?  아니면 이 디스크를 지우시겠습니까?"
+
+#: ../nautilus-cd-burner.c:371
+msgid "Insert another disc"
+msgstr "다른 디스크를 넣으십시오"
+
+#: ../nautilus-cd-burner.c:372
+msgid "Erase this disc"
+msgstr "디스크 지우기"
+
+#: ../nautilus-cd-burner.c:387
+msgid "Disc writing error details"
+msgstr "디스크 쓰기 오류 상세 정보"
+
+#: ../nautilus-cd-burner.c:393
+msgid "Detailed error output from cdrecord:"
+msgstr "CD 레코더에서 나온 자세한 오류 출력:"
+
+#: ../nautilus-cd-burner.c:434
+#, c-format
+msgid ""
+"There was an error writing to the CD:\n"
+"%s"
+msgstr ""
+"CD를 굽는중 오류가 생겼습니다:\n"
+"%s"
+
+#: ../nautilus-cd-burner.c:435
+msgid "There was an error writing to the CD"
+msgstr "CD를 굽는중 오류가 생겼습니다"
+
+#: ../nautilus-cd-burner.c:436
+msgid "Error writing to CD"
+msgstr "CD 굽는중 오류"
+
+#: ../nautilus-cd-burner.c:442
+msgid "_Details"
+msgstr "자세히 보기(_D)"
+
+#: ../nautilus-cd-burner.c:553
+#, c-format
+msgid "A file named \"%s\" already exists.  Do you want to overwrite it?"
+msgstr "이름이 \"%s\"인 파일이 이미 있습니다.  덮어 쓰시겠습니까?"
+
+#: ../nautilus-cd-burner.c:555
+msgid "Overwrite existing file?"
+msgstr "기존 파일을 덮어 쓰시겠습니까?"
+
+#: ../nautilus-cd-burner.c:564
+msgid "_Overwrite"
+msgstr "덮어쓰기(_O)"
+
+#: ../nautilus-cd-burner.c:583
+msgid "Choose a filename for the cdrom image"
+msgstr "CDROM 이미지의 파일이름 선택"
+
+#: ../nautilus-cd-burner.c:771
+#, c-format
+msgid "You do not have permissions to overwrite that file (%s)."
+msgstr "그 파일을 (%s) 덮어 쓸 권한이 없습니다."
+
+#: ../nautilus-cd-burner.c:772 ../nautilus-cd-burner.c:785
+#: ../nautilus-cd-burner.c:853
+msgid "File image creation failed"
+msgstr "파일 이미지 만들기가 실패했습니다"
+
+#: ../nautilus-cd-burner.c:784
+#, c-format
+msgid "You do not have permissions to create that file (%s)."
+msgstr "그 파일을 (%s) 만들 권한이 없습니다."
+
+#: ../nautilus-cd-burner.c:862
+#, c-format
+msgid "Completed writing %s"
+msgstr "%s 쓰기 완료"
+
+#: ../nautilus-cd-burner.c:927
+msgid "Complete"
+msgstr "완료"
+
+#: ../nautilus-cd-burner.c:988
+msgid "Maximum possible"
+msgstr "최대 가능 속도"
+
+#: ../nautilus-cd-burner.c:1074
+#, c-format
+msgid "%d MiB"
+msgstr "%d MiB"
+
+#.
+#. translators: see strftime man page for meaning of %b, %d and %Y
+#. the maximum length for this field is 32 bytes
+#.
+#: ../nautilus-cd-burner.c:1102
+msgid "Personal Data, %b %d, %Y"
+msgstr "내 CD, %Y년 %b %e일"
+
+#: ../nautilus-cd-burner.c:1137
+msgid "Interrupt writing files to disc?"
+msgstr "디스크에 파일 쓰기를 중단하시겠습니까?"
+
+#: ../nautilus-cd-burner.c:1138
+msgid ""
+"Are you sure you want to interrupt the disc write operation? Some optical "
+"media drives may require that you restart the computer to get them working "
+"again."
+msgstr "디스크 쓰기 작업을 정말로 중단하시겠습니까? 몇몇 광 미디어 드라이브는 컴퓨터를 다시 시작해야 다시 동작합니다."
+
+#: ../nautilus-cd-burner.c:1144 ../nautilus-cd-burner.c:1293
+msgid "Continue"
+msgstr "계속"
+
+#: ../nautilus-cd-burner.c:1145
+msgid "Interrupt"
+msgstr "중단"
+
+#: ../nautilus-cd-burner.c:1199
+#, c-format
+msgid "There was a problem displaying the help contents: %s."
+msgstr "도움말 내용을 표시하는 데 문제가 발생했습니다: %s."
+
+#: ../nautilus-cd-burner.c:1200
+msgid "Cannot display help"
+msgstr "도움말을 표시할 수 없습니다"
+
+#: ../nautilus-cd-burner.c:1239
+msgid "Too many parameters"
+msgstr "너무 많은 파라미터"
+
+#: ../nautilus-cd-burner.c:1240
+msgid "Too many parameters were passed to the application."
+msgstr "프로그램에 넘긴 파라미터가 너무 많습니다."
+
+#: ../nautilus-cd-burner.c:1265
+#, c-format
+msgid "The file '%s' is not a valid CD image."
+msgstr "파일 '%s'은(는) 올바른 CD 이미지가 아닙니다."
+
+#: ../nautilus-cd-burner.c:1288
+msgid "Create disc containing only CD images?"
+msgstr "CD 이미지만 들어 있는 디스크를 만드시겠습니까?"
+
+#: ../nautilus-cd-burner.c:1289
+msgid ""
+"It appears that the disc, when created, will contain only CD images.  Do you "
+"want to continue and write those to the disc?"
+msgstr ""
+"디스크를 만들면 그 안에 CD 이미지만 들어 있게 됩니다.  이대로 계속 디스크에 "
+"쓰시겠습니까?"
+
+#: ../nautilus-cd-burner.c:1307
+#, c-format
+msgid ""
+"The file '%s' is unreadable.  Do you wish to skip this file and continue?"
+msgstr "'%s' 파일을 읽을 수 없습니다.  이 파일을 건너 뛰고 계속 하시겠습니까?"
+
+#: ../nautilus-cd-burner.c:1310
+msgid "Skip unreadable file?"
+msgstr "읽을 수 없는 파일을 건너 뛰시겠습니까?"
+
+#: ../nautilus-cd-burner.c:1315
+msgid "Skip"
+msgstr "건너 뛰기"
+
+#: ../nautilus-cd-burner.c:1315
+msgid "Skip All"
+msgstr "모두 건너 뛰기"
+
+#: ../nautilus-cd-burner.c:1336
+msgid "No files selected"
+msgstr "파일 선택되지 않음"
+
+#: ../nautilus-cd-burner.c:1337
+msgid ""
+"You need to copy the files you want to write to disc to the CD/DVD Creator "
+"window. Would you like to open it now?"
+msgstr ""
+"CD/DVD 만들기 창에서 디스크에 쓸 파일을 파일을 복사해야 합니다. 지금 열겠습니"
+"까?"
+
+#: ../nautilus-cd-burner.c:1340
+msgid "Open CD/DVD Creator"
+msgstr "CD/DVD 만들기 열기"
+
+#: ../ncb.schemas.in.h:1
+msgid "Default burn speed"
+msgstr "기본 굽기 속도"
+
+#: ../ncb.schemas.in.h:2
+msgid "Default speed at which the media will be written."
+msgstr "미디어를 쓸 기본 속도."
+
+#: ../ncb.schemas.in.h:3
+msgid "Directory for the temporary ISO images"
+msgstr "임시 ISO 이미지를 만들 디렉토리"
+
+#: ../ncb.schemas.in.h:4
+msgid ""
+"Directory used for the temporary ISO images, leave blank to use the default "
+"system temporary directory."
+msgstr ""
+"임시 ISO 이미지를 만드는 데 쓸 디렉토리. 시스템 임시 디렉토리 기본값을 사용하"
+"려면 비워 두십시오."
+
+#: ../ncb.schemas.in.h:5
+msgid "Enable Burnproof option"
+msgstr "번프루프(BurnProof) 기능 사용"
+
+#: ../ncb.schemas.in.h:6
+msgid "Enable debug"
+msgstr "디버깅 사용"
+
+#: ../ncb.schemas.in.h:7
+msgid "Enable overburn"
+msgstr "용량 초과 굽기 사용"
+
+#: ../ncb.schemas.in.h:8
+msgid "Whether to allow the data to exceed the size of the physical medium."
+msgstr "물리적인 미디어 크기를 넘어가는 데이터를 쓰도록 허용할 지 여부."
+
+#: ../ncb.schemas.in.h:9
+msgid "Whether to enable the debugging for CD Recording."
+msgstr "CD 리코딩 디버깅을 사용할 지 여부."
+
+#: ../ncb.schemas.in.h:10
+msgid "Whether to use the Burnproof option available on some recorders."
+msgstr ""
+"일부 리코더에서 사용할 수 있는 번프루프(BurnProof) 기능을 사용할 지 여부."
+
+#~ msgid "Cancel write"
+#~ msgstr "쓰기 취소"

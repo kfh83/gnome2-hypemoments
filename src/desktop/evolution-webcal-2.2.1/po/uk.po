@@ -1,0 +1,159 @@
+# Ukrainian translation of evolution-webcal
+# This file is distributed under the same license as the evolution-webcal package.
+# Maxim Dziumanenko <mvd@mylinux.com.ua>, 2004.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: evolution-webcal\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-02-19 14:29+0200\n"
+"PO-Revision-Date: 2005-02-19 17:18+0300\n"
+"Last-Translator: Maxim Dziumanenko <mvd@mylinux.com.ua>\n"
+"Language-Team: Ukrainian <uk@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%"
+"10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: evolution-webcal.schemas.in.in.h:1
+msgid "How to handle webcal URLs"
+msgstr "Як обробляти посилання (URL) типу 'webcal'"
+
+#: evolution-webcal.schemas.in.in.h:2
+msgid "Run program in terminal"
+msgstr "Запускати програму у терміналі"
+
+#: evolution-webcal.schemas.in.in.h:3
+msgid "Set to true to have a program specified in command handle webcal URLs"
+msgstr ""
+"Якщо встановлено, для обробки посилань (URL) типу 'webcal' буде використана "
+"програма, вказана у ключі \"command\""
+
+#: evolution-webcal.schemas.in.in.h:4
+msgid "True if the program to handle this URL should be run in a terminal"
+msgstr ""
+"Якщо встановлено, програма-обробник посилань цього типу буде запускатись у "
+"терміналі"
+
+#: evolution-webcal.schemas.in.in.h:5
+msgid "URL handler for webcal uris"
+msgstr "Обробник посилань (URL) типу 'webcal'"
+
+#: src/evolution-webcal-main.c:53
+#, c-format
+msgid ""
+"There was an error parsing the calendar, \"%s\". Please verify that it is a "
+"valid calendar, and try again."
+msgstr ""
+"Помилка при аналізі календаря \"%s\". Впевніться, що це правильний календар, "
+"та спробуйте ще раз."
+
+#: src/evolution-webcal-main.c:58
+msgid "Error Parsing Calendar"
+msgstr "Помилка при аналізі календаря"
+
+#: src/evolution-webcal-main.c:125
+#, c-format
+msgid "Access to the calendar, \"%s\", is forbidden."
+msgstr "Доступ до календаря \"%s\" заборонений."
+
+#: src/evolution-webcal-main.c:130
+#, c-format
+msgid "The calendar, \"%s\", was not found on the server."
+msgstr "Календар \"%s\" не знайдено на цьому сервері."
+
+#: src/evolution-webcal-main.c:135
+#, c-format
+msgid "There was an internal server error while trying to load \"%s\"."
+msgstr "Внутрішня помилка при завантаженні \"%s\"."
+
+#: src/evolution-webcal-main.c:140
+#, c-format
+msgid "There was an error loading the calendar, \"%s\"."
+msgstr "Помилка при завантаженні календаря \"%s\"."
+
+#: src/evolution-webcal-main.c:145
+msgid "Error Loading Calendar"
+msgstr "Помилка завантаженні календаря"
+
+#: src/evolution-webcal-main.c:176
+#, c-format
+msgid "The URI \"%s\" is invalid."
+msgstr "Адреса (URI) \"%s\" неправильна."
+
+#: src/evolution-webcal-main.c:177
+msgid "Invalid URI Specified"
+msgstr "Вказано неприпустиму адресу"
+
+#: src/evolution-webcal-main.c:223
+msgid "No URI Specified"
+msgstr "Адреса (URI) не вказана"
+
+#: src/evolution-webcal-main.c:224
+msgid ""
+"No URI to load was specified. You need to pass the URI of the calendar to "
+"subscribe to, as an argument on the command line."
+msgstr ""
+"Адреса (URI) для завантаження не вказана. Необхідно вказати адресу календаря "
+"у якості аргументу командного рядка, щоб підписатись на нього."
+
+#: src/evolution-webcal-notify.c:270
+#, c-format
+msgid "No events or tasks were found in the calendar \"%s\"."
+msgstr "Помилка при завантаженні календаря \"%s\"."
+
+#: src/evolution-webcal-notify.c:273
+msgid "<b>No Tasks or Events Found</b>"
+msgstr "<b>Не знайдено завдань або подій</b>"
+
+#: src/evolution-webcal-notify.c:329
+#, c-format
+msgid ""
+"You are already subscribed to the calendar \"%s\". Please subscribe to "
+"another calendar."
+msgstr ""
+"Ви вже підписані на календар \"%s\". Підпишіться на інший календар."
+
+#: src/evolution-webcal-notify.c:332
+msgid "<b>Already Subscribed</b>"
+msgstr "<b>Вже підписаний</b>"
+
+#: src/evolution-webcal-notify.c:357
+msgid "Subscribe to Calendar"
+msgstr "Підписатись на календар"
+
+#: src/evolution-webcal-notify.c:402
+msgid "_Subscribe"
+msgstr "_Підписатись"
+
+#. Description
+#: src/evolution-webcal-notify.c:441
+msgid "No Description"
+msgstr "Опис відсутній"
+
+#. Refresh entry label
+#: src/evolution-webcal-notify.c:459
+msgid "_Refresh Every:"
+msgstr "_Оновлювати кожні:"
+
+#. Color picker label
+#: src/evolution-webcal-notify.c:465
+msgid "C_olor:"
+msgstr "_Колір:"
+
+#: src/evolution-webcal-notify.c:494
+msgid "Days"
+msgstr "Діб"
+
+#: src/evolution-webcal-notify.c:498
+msgid "Hours"
+msgstr "Годин"
+
+#: src/evolution-webcal-notify.c:502
+msgid "Minutes"
+msgstr "Хвилин"
+
+#: src/evolution-webcal-notify.c:506
+msgid "Weeks"
+msgstr "Тижнів"

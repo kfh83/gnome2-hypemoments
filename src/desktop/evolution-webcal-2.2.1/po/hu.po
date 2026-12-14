@@ -1,0 +1,158 @@
+# Hungarian translation of evolution-webcal.
+# Copyright (C) 2004, 2005 Free Software Foundation, Inc.
+# This file is distributed under the same license as the evolution-webcal package.
+# Gabor Kelemen <kelemeng@gnome.hu>, 2004, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: evolution-webcal\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-02-26 14:38+0100\n"
+"PO-Revision-Date: 2005-02-26 16:30+0100\n"
+"Last-Translator: Gabor Kelemen <kelemeng@gnome.hu>\n"
+"Language-Team: Hungarian <gnome@gnome.hu>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: evolution-webcal.schemas.in.in.h:1
+msgid "How to handle webcal URLs"
+msgstr "Hogyan kezelje a webcal URL-eket"
+
+#: evolution-webcal.schemas.in.in.h:2
+msgid "Run program in terminal"
+msgstr "Program futtatása terminálban"
+
+#: evolution-webcal.schemas.in.in.h:3
+msgid "Set to true to have a program specified in command handle webcal URLs"
+msgstr ""
+"Állítsa igazra, ha azt szeretné, hogy a \"command\" -ban megadott program "
+"kezelje a webcal URL-eket"
+
+#: evolution-webcal.schemas.in.in.h:4
+msgid "True if the program to handle this URL should be run in a terminal"
+msgstr ""
+"Állítsa igazra, ha azt szeretné, hogy az ezen URL-eket kezelő program "
+"terminálban fusson"
+
+#: evolution-webcal.schemas.in.in.h:5
+msgid "URL handler for webcal uris"
+msgstr "A webcal URL-ek kezelője"
+
+#: src/evolution-webcal-main.c:53
+#, c-format
+msgid ""
+"There was an error parsing the calendar, \"%s\". Please verify that it is a "
+"valid calendar, and try again."
+msgstr ""
+"Hiba történt \"%s\" naptár feldolgozása közben. Kérem ellenőrizze, hogy ez "
+"egy érvényes naptár-e és próbálja újra."
+
+#: src/evolution-webcal-main.c:58
+msgid "Error Parsing Calendar"
+msgstr "Hiba a naptár feldolgozása közben"
+
+#: src/evolution-webcal-main.c:125
+#, c-format
+msgid "Access to the calendar, \"%s\", is forbidden."
+msgstr "A(z) \"%s\" naptárhoz való hozzáférés le van tiltva."
+
+#: src/evolution-webcal-main.c:130
+#, c-format
+msgid "The calendar, \"%s\", was not found on the server."
+msgstr "\"%s\" naptár nem található ezen a kiszolgálón."
+
+#: src/evolution-webcal-main.c:135
+#, c-format
+msgid "There was an internal server error while trying to load \"%s\"."
+msgstr "Belső kiszolgálóhiba történt \"%s\" betöltése közben."
+
+#: src/evolution-webcal-main.c:140
+#, c-format
+msgid "There was an error loading the calendar, \"%s\"."
+msgstr "Hiba történt \"%s\" naptár betöltése közben."
+
+#: src/evolution-webcal-main.c:145
+msgid "Error Loading Calendar"
+msgstr "Hiba a naptár betöltése közben"
+
+#: src/evolution-webcal-main.c:176
+#, c-format
+msgid "The URI \"%s\" is invalid."
+msgstr "\"%s\" URI érvénytelen."
+
+#: src/evolution-webcal-main.c:177
+msgid "Invalid URI Specified"
+msgstr "A megadott URI érvénytelen"
+
+#: src/evolution-webcal-main.c:223
+msgid "No URI Specified"
+msgstr "Nincs megadva URI"
+
+#: src/evolution-webcal-main.c:224
+msgid ""
+"No URI to load was specified. You need to pass the URI of the calendar to "
+"subscribe to, as an argument on the command line."
+msgstr ""
+"Nem adta meg a betöltendő URI-t. Azon naptár URI-jét, amelyre fel szeretne "
+"iratkozni, parancssori argumentumként kell átadnia."
+
+#: src/evolution-webcal-notify.c:270
+#, c-format
+msgid "No events or tasks were found in the calendar \"%s\"."
+msgstr "Nem találhatóak események vagy feladatok \"%s\" naptárban."
+
+#: src/evolution-webcal-notify.c:273
+msgid "<b>No Tasks or Events Found</b>"
+msgstr "<b>Nem találhatóak események vagy feladatok</b>"
+
+#: src/evolution-webcal-notify.c:329
+#, c-format
+msgid ""
+"You are already subscribed to the calendar \"%s\". Please subscribe to "
+"another calendar."
+msgstr ""
+"Már feliratkozott \"%s\" naptárra. Kérem másik naptárra iratkozzon fel."
+
+#: src/evolution-webcal-notify.c:332
+msgid "<b>Already Subscribed</b>"
+msgstr "<b>Már fel van iratkozva</b>"
+
+#: src/evolution-webcal-notify.c:357
+msgid "Subscribe to Calendar"
+msgstr "Feliratkozás naptárra"
+
+#: src/evolution-webcal-notify.c:402
+msgid "_Subscribe"
+msgstr "_Feliratkozás"
+
+#. Description
+#: src/evolution-webcal-notify.c:441
+msgid "No Description"
+msgstr "Nincs leírás"
+
+#. Refresh entry label
+#: src/evolution-webcal-notify.c:459
+msgid "_Refresh Every:"
+msgstr "_Frissítés minden:"
+
+#. Color picker label
+#: src/evolution-webcal-notify.c:465
+msgid "C_olor:"
+msgstr "_Szín:"
+
+#: src/evolution-webcal-notify.c:494
+msgid "Days"
+msgstr "nap"
+
+#: src/evolution-webcal-notify.c:498
+msgid "Hours"
+msgstr "óra"
+
+#: src/evolution-webcal-notify.c:502
+msgid "Minutes"
+msgstr "perc"
+
+#: src/evolution-webcal-notify.c:506
+msgid "Weeks"
+msgstr "hét"

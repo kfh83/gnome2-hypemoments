@@ -1,0 +1,1046 @@
+# translation of yelp.HEAD.po to Slovak
+# translation of sk.po to Slovak
+# Slovak translation of sk.po
+# translation of @PACKAGE.po to @LANGUAGE
+# yelp Slovak translation.
+# Copyright (C) 2001,2002,2003, 2004 Free Software Foundation, Inc.
+# Stanislav Visnovsky <visnovsky@nenya.ms.mff.cuni.cz>, 2001,2002,2003, 2004.
+# Stanislav Višňovský <visnovsky@nenya.ms.mff.cuni.cz>, 2002.
+# Stanislav Visnovsky <visnovsky@kde.org>, 2003.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: sk\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-01-13 18:12-0600\n"
+"PO-Revision-Date: 2004-09-02 15:33+0200\n"
+"Last-Translator: Stanislav Visnovsky <visnovsky@nenya.ms.mff.cuni.cz>\n"
+"Language-Team: Slovak <sk-i18n@linux.sk>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.9\n"
+"Plural-Forms:  nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%"
+"10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: data/man.xml.in.h:1 data/toc.xml.in.h:4
+msgid "Applications"
+msgstr "Aplikácie"
+
+#: data/man.xml.in.h:2
+msgid "Configuration Files"
+msgstr "Konfiguračné súbory"
+
+#: data/man.xml.in.h:3
+msgid "Development"
+msgstr "Vývoj"
+
+#: data/man.xml.in.h:4
+msgid "FORTRAN Functions"
+msgstr ""
+
+#: data/man.xml.in.h:5 data/toc.xml.in.h:7
+msgid "Games"
+msgstr "Hry"
+
+#: data/man.xml.in.h:6
+msgid "Hardware Devices"
+msgstr "Hardvérové zariadenia"
+
+#: data/man.xml.in.h:7
+msgid "Kernel Routines"
+msgstr "Podprogramy jadra"
+
+#: data/man.xml.in.h:8
+msgid "Library Functions"
+msgstr "Funkcie z knižníc"
+
+#: data/man.xml.in.h:9 src/yelp-toc-pager.c:785
+msgid "Man Pages"
+msgstr ""
+
+#: data/man.xml.in.h:10
+#, fuzzy
+msgid "OpenSSL Applications"
+msgstr "Aplikácie X-Window"
+
+#: data/man.xml.in.h:11
+#, fuzzy
+msgid "OpenSSL Configuration"
+msgstr "Konfiguračné súbory"
+
+#: data/man.xml.in.h:12
+#, fuzzy
+msgid "OpenSSL Overviews"
+msgstr "Prehľady"
+
+#: data/man.xml.in.h:13
+msgid "Overviews"
+msgstr "Prehľady"
+
+#: data/man.xml.in.h:14
+#, fuzzy
+msgid "Perl Functions"
+msgstr "Funkcie z knižníc"
+
+#: data/man.xml.in.h:15
+#, fuzzy
+msgid "Qt Functions"
+msgstr "Funkcie z knižníc"
+
+#: data/man.xml.in.h:16
+msgid "System Administration"
+msgstr "Systémová administrácia"
+
+#: data/man.xml.in.h:17
+msgid "System Calls"
+msgstr "Systémové volania"
+
+#: data/man.xml.in.h:18
+#, fuzzy
+msgid "Termcap Applications"
+msgstr "Aplikácie X-Window"
+
+#: data/man.xml.in.h:19
+#, fuzzy
+msgid "X11 Applications"
+msgstr "Aplikácie X-Window"
+
+#: data/man.xml.in.h:20
+#, fuzzy
+msgid "X11 Configuration"
+msgstr "Konfiguračné súbory"
+
+#: data/man.xml.in.h:21
+msgid "X11 Devices"
+msgstr ""
+
+#: data/man.xml.in.h:22
+#, fuzzy
+msgid "X11 Functions"
+msgstr "Funkcie z knižníc"
+
+#: data/man.xml.in.h:23
+#, fuzzy
+msgid "X11 Games"
+msgstr "Hry"
+
+#: data/man.xml.in.h:24
+#, fuzzy
+msgid "X11 Overviews"
+msgstr "Prehľady"
+
+#: data/toc.xml.in.h:1
+msgid "Accessibility"
+msgstr ""
+
+#: data/toc.xml.in.h:2
+msgid "Accessories"
+msgstr ""
+
+#: data/toc.xml.in.h:3
+msgid "Applets"
+msgstr "Aplety"
+
+#: data/toc.xml.in.h:5
+msgid "Desktop"
+msgstr "Pracovná plocha"
+
+#: data/toc.xml.in.h:6
+msgid "Education Applications"
+msgstr "Vzdelávacie aplikácie"
+
+#: data/toc.xml.in.h:8
+msgid "Graphics"
+msgstr ""
+
+#: data/toc.xml.in.h:9 src/yelp-bookmarks.c:326
+#, fuzzy
+msgid "Help Topics"
+msgstr "Pomocník"
+
+#: data/toc.xml.in.h:10
+#, fuzzy
+msgid "Internet"
+msgstr "Obsah"
+
+#: data/toc.xml.in.h:11
+msgid "KDE"
+msgstr "KDE"
+
+#: data/toc.xml.in.h:12
+msgid "Office"
+msgstr ""
+
+#: data/toc.xml.in.h:13
+msgid "Other"
+msgstr ""
+
+#: data/toc.xml.in.h:14
+#, fuzzy
+msgid "Other Documentation"
+msgstr "Informácie o vydaní"
+
+#: data/toc.xml.in.h:15
+msgid "Programming"
+msgstr ""
+
+#: data/toc.xml.in.h:16
+#, fuzzy
+msgid "Scientific"
+msgstr "Vedecké aplikácie"
+
+#: data/toc.xml.in.h:17
+msgid "Sound &amp; Video"
+msgstr ""
+
+#: data/toc.xml.in.h:18
+#, fuzzy
+msgid "System Tools"
+msgstr "Systémové volania"
+
+#: data/toc.xml.in.h:19
+msgid "X Applications"
+msgstr "Aplikácie X-Window"
+
+#: data/ui/yelp.glade.h:1
+msgid "<b>Accessibility</b>"
+msgstr ""
+
+#: data/ui/yelp.glade.h:2
+msgid "<b>Fonts</b>"
+msgstr ""
+
+#: data/ui/yelp.glade.h:3
+#, fuzzy
+msgid "<b>_Bookmarks:</b>"
+msgstr "Kniha"
+
+#: data/ui/yelp.glade.h:4
+msgid "<b>_Title:</b>"
+msgstr ""
+
+#: data/ui/yelp.glade.h:5
+msgid "Add Bookmark"
+msgstr ""
+
+#: data/ui/yelp.glade.h:6
+#, fuzzy
+msgid "Bookmarks"
+msgstr "Kniha"
+
+#: data/ui/yelp.glade.h:7
+msgid "C_ase sensitive"
+msgstr "Rozlišovať veľké _a malé písmená"
+
+#: data/ui/yelp.glade.h:8
+msgid "Find"
+msgstr "Nájsť"
+
+#: data/ui/yelp.glade.h:9
+#, fuzzy
+msgid "Open Location"
+msgstr "Venovanie"
+
+#: data/ui/yelp.glade.h:10
+#, fuzzy
+msgid "Preferences"
+msgstr "Odkaz"
+
+#: data/ui/yelp.glade.h:11
+msgid "Re_name"
+msgstr ""
+
+#: data/ui/yelp.glade.h:12
+msgid "_Browse with caret"
+msgstr ""
+
+#: data/ui/yelp.glade.h:13
+msgid "_Find: "
+msgstr "_Nájsť:"
+
+#: data/ui/yelp.glade.h:14
+msgid "_Fixed width:"
+msgstr ""
+
+#: data/ui/yelp.glade.h:15
+#, fuzzy
+msgid "_Location:"
+msgstr "Venovanie"
+
+#: data/ui/yelp.glade.h:16
+msgid "_Next"
+msgstr "_Nasledujúci"
+
+#: data/ui/yelp.glade.h:17
+msgid "_Previous"
+msgstr "_Predchádzajúci"
+
+#: data/ui/yelp.glade.h:18
+msgid "_Use system fonts"
+msgstr ""
+
+#: data/ui/yelp.glade.h:19
+msgid "_Variable width:"
+msgstr ""
+
+#: data/ui/yelp.glade.h:20
+msgid "_Wrap around"
+msgstr "_Preskočiť na začiatok"
+
+#: data/yelp.schemas.in.h:1
+msgid "Font for fixed text"
+msgstr ""
+
+#: data/yelp.schemas.in.h:2
+msgid "Font for text"
+msgstr ""
+
+#: data/yelp.schemas.in.h:3
+msgid "Font for text with fixed width."
+msgstr ""
+
+#: data/yelp.schemas.in.h:4
+msgid "Font for text with variable width."
+msgstr ""
+
+#: data/yelp.schemas.in.h:5
+msgid "Use a keyboard-controllable caret when viewing pages."
+msgstr ""
+
+#: data/yelp.schemas.in.h:6
+msgid "Use caret"
+msgstr ""
+
+#: data/yelp.schemas.in.h:7
+msgid "Use system fonts"
+msgstr ""
+
+#: data/yelp.schemas.in.h:8
+msgid "Use the default fonts set for the system."
+msgstr ""
+
+#: src/GNOME_Yelp.server.in.h:1 src/yelp-window.c:2169
+msgid "Yelp"
+msgstr "Yelp"
+
+#: src/GNOME_Yelp.server.in.h:2
+msgid "Yelp Factory"
+msgstr "Vytváracie rozhranie Yelp"
+
+#: src/yelp-bookmarks.c:241 src/yelp-bookmarks.c:313
+#, c-format
+msgid "A bookmark titled <b>%s</b> already exists for this page."
+msgstr ""
+
+#: src/yelp-bookmarks.c:341
+#, fuzzy
+msgid "Document Sections"
+msgstr "Informácie o vydaní"
+
+#: src/yelp-db-pager.c:238
+#, c-format
+msgid ""
+"The file ‘%s’ could not be parsed. Either the file does not exist, or it is "
+"not well-formed XML."
+msgstr ""
+
+#: src/yelp-db-pager.c:486
+msgid "Unknown"
+msgstr "Neznámy"
+
+#: src/yelp-error.c:42 src/yelp-error.c:58
+msgid "An unknown error occured"
+msgstr ""
+
+#: src/yelp-error.c:46
+msgid "Could not load document"
+msgstr ""
+
+#: src/yelp-error.c:48
+#, fuzzy
+msgid "Could not load section"
+msgstr "Nepodarilo sa otvoriť nové okno."
+
+#: src/yelp-error.c:50
+#, fuzzy
+msgid "Could not read the table of contents"
+msgstr "Nepodarilo sa načítať OMF súbor '%s'."
+
+#: src/yelp-error.c:52
+msgid "Unsupported Format"
+msgstr ""
+
+#: src/yelp-error.c:54
+msgid "Could not read document"
+msgstr ""
+
+#: src/yelp-error.c:56
+msgid "Could not process document"
+msgstr ""
+
+#: src/yelp-error.c:66
+msgid "No information is available about the error."
+msgstr ""
+
+#: src/yelp-io-channel.c:98
+#, c-format
+msgid ""
+"The file ‘%s’ could not be read and decoded. The file may be compressed in "
+"an unsupported format."
+msgstr ""
+
+#: src/yelp-main.c:95
+msgid "Define which cache directory to use"
+msgstr "Definujte, ktorý priečinok vyrovnávacej pamäti sa má použiť"
+
+#: src/yelp-main.c:129
+#, c-format
+msgid "Could not activate Yelp: '%s'"
+msgstr "Nepodarilo sa aktivovať Yelp: '%s'"
+
+#: src/yelp-main.c:148
+msgid "Could not open new window."
+msgstr "Nepodarilo sa otvoriť nové okno."
+
+#: src/yelp-main.c:326 yelp.desktop.in.in.h:2
+msgid "Help"
+msgstr "Pomocník"
+
+#: src/yelp-man-pager.c:164
+#, c-format
+msgid ""
+"The file ‘%s’ could not be parsed.  Either the file does not exist, or it is "
+"formatted incorrectly."
+msgstr ""
+
+#: src/yelp-pager.c:120
+#, fuzzy
+msgid "Document Information"
+msgstr "Informácie o vydaní"
+
+#: src/yelp-pager.c:121
+msgid "The YelpDocInfo struct of the document"
+msgstr ""
+
+#. TRANSLATORS:
+#. This is an image of the opening quote character used to watermark
+#. blockquote elements.  Different languages use different opening
+#. quote characters, so the icon name is translatable.  The name of
+#. the icon should be "yelp-watermark-blockquote-XXXX", where XXXX
+#. is the Unicode code point of the opening quote character.   For
+#. example, some languages use the double angle quotation mark, so
+#. those would use "yelp-watermark-blockquote-00AB".  However, the
+#. image is not automagically created.  Do not translate this to a
+#. value if there isn't a corresponding icon in yelp/data/icons.
+#. If you need an image created, contact the maintainers.
+#.
+#. Phew, now some notes on which character to use.  Languages that
+#. use guillemets (angle quotations) should use either 00AB or AABB,
+#. depending on whether the opening quotation is the left guillemet
+#. or the right guillemet.  Languages that use inverted comma style
+#. quotations should use 201C, 201D, or 201E.  Note that single
+#. quotation marks don't make very nice watermarks.  So if you use
+#. single quotes as your primary (outer) quotation marks, you should
+#. just use the corresponding double quote watermark.
+#.
+#: src/yelp-settings.c:151
+msgid "yelp-watermark-blockquote-201C"
+msgstr ""
+
+#: src/yelp-toc-pager.c:268
+msgid "YelpTocPager: Pause count is negative."
+msgstr "YelpTocPager: Počet páuz je záporné číslo."
+
+#: src/yelp-toc-pager.c:491
+#, c-format
+msgid "Could not load the OMF file '%s'."
+msgstr "Nepodarilo sa načítať OMF súbor '%s'."
+
+#: src/yelp-toc-pager.c:680
+#, c-format
+msgid "Read man page for %s"
+msgstr ""
+
+#: src/yelp-toc-pager.c:765
+#, c-format
+msgid ""
+"The table of contents could not be loaded. The file ‘%s’ is either missing "
+"or is not well-formed XML."
+msgstr ""
+
+#: src/yelp-toc-pager.c:873
+#, c-format
+msgid ""
+"The table of contents could not be processed. The file ‘%s’ is either "
+"missing or is not a valid XSLT stylesheet."
+msgstr ""
+
+#: src/yelp-toc-pager.c:1024 src/yelp-xslt-pager.c:365
+msgid "No href attribute found on yelp:document"
+msgstr "Nebol nájdený atribút href v help:document"
+
+#: src/yelp-toc-pager.c:1038 src/yelp-xslt-pager.c:381
+msgid "Out of memory"
+msgstr "Nedostatok pamäti"
+
+#: src/yelp-toc-pager.c:1079
+msgid "Help Contents"
+msgstr "Obsah Pomocníka"
+
+#: src/yelp-window.c:302
+#, fuzzy
+msgid "_File"
+msgstr "/_Súbor"
+
+#: src/yelp-window.c:303
+#, fuzzy
+msgid "_Edit"
+msgstr "/_Upraviť"
+
+#: src/yelp-window.c:304
+#, fuzzy
+msgid "_Go"
+msgstr "/_Prejsť"
+
+#: src/yelp-window.c:305
+msgid "_Bookmarks"
+msgstr ""
+
+#: src/yelp-window.c:306
+#, fuzzy
+msgid "_Help"
+msgstr "/_Pomocník"
+
+#: src/yelp-window.c:309
+#, fuzzy
+msgid "_New Window"
+msgstr "/Súbor/_Nové okno"
+
+#: src/yelp-window.c:314
+#, fuzzy
+msgid "About This Document"
+msgstr "O tejto skupine"
+
+#: src/yelp-window.c:319
+msgid "Open _Location"
+msgstr ""
+
+#: src/yelp-window.c:324
+#, fuzzy
+msgid "_Close Window"
+msgstr "/Súbor/_Zavrieť okno"
+
+#: src/yelp-window.c:330
+msgid "_Copy"
+msgstr ""
+
+#: src/yelp-window.c:336
+#, fuzzy
+msgid "_Select All"
+msgstr "Pozri aj"
+
+#: src/yelp-window.c:341
+#, fuzzy
+msgid "_Find..."
+msgstr "/Upraviť/_Nájsť..."
+
+#: src/yelp-window.c:346
+#, fuzzy
+msgid "_Preferences"
+msgstr "Odkaz"
+
+#: src/yelp-window.c:351
+msgid "_Reload"
+msgstr ""
+
+#: src/yelp-window.c:357
+#, fuzzy
+msgid "_Back"
+msgstr "Dozadu"
+
+#: src/yelp-window.c:359
+msgid "Show previous page in history"
+msgstr "Zobraziť predchádzajúcu stránku histórie"
+
+#: src/yelp-window.c:362
+#, fuzzy
+msgid "_Forward"
+msgstr "Dopredu"
+
+#: src/yelp-window.c:364
+msgid "Show next page in history"
+msgstr "Zobraziť nasledujúcu stránku histórie"
+
+#: src/yelp-window.c:367
+msgid "_Help Topics"
+msgstr ""
+
+#: src/yelp-window.c:369
+msgid "Go to the listing of help topics"
+msgstr ""
+
+#: src/yelp-window.c:372
+#, fuzzy
+msgid "_Previous Section"
+msgstr "/Prejsť/_Predchádzajúca stránka"
+
+#: src/yelp-window.c:377
+#, fuzzy
+msgid "_Next Section"
+msgstr "Kapitola"
+
+#: src/yelp-window.c:382
+#, fuzzy
+msgid "_Contents"
+msgstr "Obsah"
+
+#: src/yelp-window.c:388
+msgid "_Add Bookmark"
+msgstr ""
+
+#: src/yelp-window.c:393
+msgid "_Edit Bookmarks..."
+msgstr ""
+
+#: src/yelp-window.c:399
+msgid "_Open Link"
+msgstr ""
+
+#: src/yelp-window.c:404
+msgid "Open Link in _New Window"
+msgstr ""
+
+#: src/yelp-window.c:409
+msgid "_Copy Link Address"
+msgstr ""
+
+#: src/yelp-window.c:415
+#, fuzzy
+msgid "_About"
+msgstr "/Pomocník/_O aplikácii"
+
+#: src/yelp-window.c:466
+msgid "Help Browser"
+msgstr "Pomocník"
+
+#: src/yelp-window.c:697 src/yelp-window.c:830
+msgid "The Uniform Resource Identifier for the file is invalid."
+msgstr ""
+
+#: src/yelp-window.c:709 src/yelp-window.c:825
+#, c-format
+msgid ""
+"The Uniform Resource Identifier ‘%s’ is invalid or does not point to an "
+"actual file."
+msgstr ""
+
+#: src/yelp-window.c:786 src/yelp-window.c:1140
+msgid "Man pages are not supported in this version."
+msgstr ""
+
+#: src/yelp-window.c:796 src/yelp-window.c:1131
+msgid "GNU info pages are not supported in this version"
+msgstr ""
+
+#: src/yelp-window.c:806
+msgid ""
+"SGML documents are no longer supported. Please ask the author of the "
+"document to convert to XML."
+msgstr ""
+
+#: src/yelp-window.c:1024
+#, fuzzy
+msgid "Find:"
+msgstr "Nájsť"
+
+#: src/yelp-window.c:1040
+#, fuzzy
+msgid "Find _Next"
+msgstr "/Upraviť/Nájsť ďa_lší"
+
+#: src/yelp-window.c:1052
+#, fuzzy
+msgid "Find _Previous"
+msgstr "_Predchádzajúci"
+
+#: src/yelp-window.c:1157
+#, c-format
+msgid ""
+"A transformation context could not be created for the file ‘%s’. The format "
+"may not be supported."
+msgstr ""
+
+#: src/yelp-window.c:1187 src/yelp-window.c:1601 src/yelp-window.c:1668
+#, c-format
+msgid ""
+"The section ‘%s’ does not exist in this document. If you were directed to "
+"this section from a Help button in an application, please report this to the "
+"maintainers of that application."
+msgstr ""
+
+#: src/yelp-window.c:1302
+#, c-format
+msgid ""
+"The file ‘%s’ could not be read.  This file might be missing, or you might "
+"not have permissions to read it."
+msgstr ""
+
+#: src/yelp-window.c:1336
+msgid "Loading..."
+msgstr "Načítavam..."
+
+#. Note to translators: put here your name (and address) so it
+#. * will shop up in the "about" box
+#: src/yelp-window.c:2166
+#, fuzzy
+msgid "translator-credits"
+msgstr "Stanislav Višňovský (visnovsky@nenya.ms.mff.cuni.cz)"
+
+#: src/yelp-window.c:2171
+msgid "A documentation browser and viewer for the Gnome Desktop."
+msgstr ""
+
+#: src/yelp-xslt-pager.c:194
+#, c-format
+msgid ""
+"The file ‘%s’ could not be parsed. Either the file does not exist, or it is "
+"improperly formatted."
+msgstr ""
+
+#: src/yelp-xslt-pager.c:215
+#, c-format
+msgid ""
+"The document ‘%s’ could not be processed. The file ‘%s’ is either missing, "
+"or it is not a valid XSLT stylesheet."
+msgstr ""
+
+#: src/yelp-xslt-pager.c:228
+#, c-format
+msgid ""
+"The document ‘%s’could not be processed. The file ‘%s’ is either missing or "
+"is not a valid XSLT stylesheet."
+msgstr ""
+
+#: yelp.desktop.in.in.h:1
+msgid "Get help with GNOME"
+msgstr "Zobraziť Pomocníka pre GNOME"
+
+#, fuzzy
+#~ msgid "_Home"
+#~ msgstr "Domov"
+
+#~ msgid "Go to home view"
+#~ msgstr "Prejsť na domovský pohľad"
+
+#, fuzzy
+#~ msgid "Fin_d"
+#~ msgstr "Nájsť"
+
+#~ msgid "Development Environments"
+#~ msgstr "Vývojové prostredia"
+
+#~ msgid "Development Tools"
+#~ msgstr "Vývojové nástroje"
+
+#~ msgid "Editors"
+#~ msgstr "Editory"
+
+#~ msgid "Games and Entertainment"
+#~ msgstr "Hry a zábava"
+
+#~ msgid "General"
+#~ msgstr "Všeobecné"
+
+#~ msgid "Internet Applications"
+#~ msgstr "Internetové aplikácie"
+
+#~ msgid "Kernels"
+#~ msgstr "Jadrá"
+
+#~ msgid "Multimedia Applications"
+#~ msgstr "Multimediálne aplikácie"
+
+#~ msgid "Office and Productivity Applications"
+#~ msgstr "Kancelárske aplikácie"
+
+#~ msgid "Securities"
+#~ msgstr "Bezpečnosť"
+
+#~ msgid "System"
+#~ msgstr "Systém"
+
+#~ msgid "Utilities"
+#~ msgstr "Pomôcky"
+
+#~ msgid "*"
+#~ msgstr "*"
+
+#~ msgid "Titlepage"
+#~ msgstr "Úvodná strana"
+
+#~ msgid "The selected document could not be opened"
+#~ msgstr "Vybraný dokument sa nepodarilo otvoriť"
+
+#~ msgid "The selected page could not be found in this document."
+#~ msgstr "Vybraná stránka nebola nájdená v tomto dokumente."
+
+#~ msgid "The table of contents could not be read."
+#~ msgstr "Obsah nemožno čítať."
+
+#~ msgid "DocBook SGML documents are no longer supported."
+#~ msgstr "Dokumenty SGML Docbook už nie sú podporované."
+
+#~ msgid "The selected file could not be read."
+#~ msgstr "Vybraný súbor sa nepodarilo prečítať."
+
+#, fuzzy
+#~ msgid "The file could not be processed."
+#~ msgstr "Vybraný súbor sa nepodarilo prečítať."
+
+#~ msgid "X11"
+#~ msgstr "X11"
+
+#~ msgid "OpenSSL"
+#~ msgstr "OpenSSL"
+
+#~ msgid "Termcap"
+#~ msgstr "Termcap"
+
+#~ msgid "Perl"
+#~ msgstr "Perl"
+
+#~ msgid "Qt"
+#~ msgstr "Qt"
+
+#~ msgid "TIFF"
+#~ msgstr "TIFF"
+
+#~ msgid "PThreads"
+#~ msgstr "PThreads"
+
+#~ msgid "Categories"
+#~ msgstr "Kategórie"
+
+#~ msgid "Documents"
+#~ msgstr "Dokumenty"
+
+#, fuzzy
+#~ msgid "_Next Page"
+#~ msgstr "/Prejsť/_Nasledujúca stránka"
+
+#~ msgid "&#8216;"
+#~ msgstr "&#8216;"
+
+#~ msgid "&#8217;"
+#~ msgstr "&#8217;"
+
+#~ msgid "&#8220;"
+#~ msgstr "&#8220;"
+
+#~ msgid "&#8221;"
+#~ msgstr "&#8221;"
+
+#~ msgid "About This Article"
+#~ msgstr "O tomto článku"
+
+#~ msgid "About This Bibliography"
+#~ msgstr "O tejto bibliografii"
+
+#~ msgid "About This Book"
+#~ msgstr "O tejto knihe"
+
+#~ msgid "About This Chapter"
+#~ msgstr "O tejto kapitole"
+
+#~ msgid "About This Entry"
+#~ msgstr "O tejto položke"
+
+#~ msgid "About This Glossary"
+#~ msgstr "O tomto slovníku"
+
+#~ msgid "About This Index"
+#~ msgstr "O tomto indexe"
+
+#~ msgid "About This Part"
+#~ msgstr "O tejto časti"
+
+#~ msgid "About This Preface"
+#~ msgstr "O tomto predslove"
+
+#~ msgid "About This Reference"
+#~ msgstr "O tomto odkaze"
+
+#~ msgid "About This Section"
+#~ msgstr "O tejto sekcii"
+
+#~ msgid "Affiliation"
+#~ msgstr "Pridruženie"
+
+#~ msgid "Appendix"
+#~ msgstr "Príloha"
+
+#~ msgid "Article"
+#~ msgstr "Článok"
+
+#~ msgid "Audience"
+#~ msgstr "Publikum"
+
+#~ msgid "Author"
+#~ msgstr "Autor"
+
+#~ msgid "Authors"
+#~ msgstr "Autori"
+
+#~ msgid "Bibliography"
+#~ msgstr "Bibliografia"
+
+#~ msgid "Caution"
+#~ msgstr "Pozor"
+
+#~ msgid "Chapter"
+#~ msgstr "Kapitola"
+
+#~ msgid "Collaborator"
+#~ msgstr "Spolupracovník"
+
+#~ msgid "Collaborators"
+#~ msgstr "Spolupracovníci"
+
+#~ msgid "Colophon"
+#~ msgstr "Tiráž"
+
+#~ msgid "Copyright"
+#~ msgstr "Copyright"
+
+#~ msgid "Copyrights"
+#~ msgstr "Copyrights"
+
+#~ msgid "Date"
+#~ msgstr "Dátum"
+
+#~ msgid "Dedication"
+#~ msgstr "Venovanie"
+
+#~ msgid "Editor"
+#~ msgstr "Redaktor"
+
+#~ msgid "Email"
+#~ msgstr "E-mail"
+
+#~ msgid "Example"
+#~ msgstr "Príklad"
+
+#~ msgid "Figure"
+#~ msgstr "Obrázok"
+
+#~ msgid "Glossary"
+#~ msgstr "Slovník"
+
+#~ msgid "Important"
+#~ msgstr "Dôležité"
+
+#~ msgid "Index"
+#~ msgstr "Index"
+
+#~ msgid "Legal Notice"
+#~ msgstr "Právne oznámenie"
+
+#~ msgid "Level"
+#~ msgstr "Úroveň"
+
+#~ msgid "Message Audience"
+#~ msgstr "Adresáti správy"
+
+#~ msgid "Message Level"
+#~ msgstr "Úroveň správy"
+
+#~ msgid "Message Origin"
+#~ msgstr "Pôvod správy"
+
+#~ msgid "Note"
+#~ msgstr "Poznámka"
+
+#~ msgid "Origin"
+#~ msgstr "Pôvod"
+
+#~ msgid "Other Contributor"
+#~ msgstr "Iný prispievateľ"
+
+#~ msgid "Other Contributors"
+#~ msgstr "Iní prispievatelia"
+
+#~ msgid "Part"
+#~ msgstr "Časť"
+
+#~ msgid "Preface"
+#~ msgstr "Predslov"
+
+#~ msgid "Publisher"
+#~ msgstr "Vydavateľ"
+
+#~ msgid "Publishers"
+#~ msgstr "Vydavatelia"
+
+#~ msgid "Reference"
+#~ msgstr "Odkaz"
+
+#~ msgid "Reference Entry"
+#~ msgstr "Položka registra"
+
+#~ msgid "Reference Section"
+#~ msgstr "Register"
+
+#~ msgid "Release Information"
+#~ msgstr "Informácie o vydaní"
+
+#~ msgid "Revision History"
+#~ msgstr "História revízií"
+
+#~ msgid "See"
+#~ msgstr "Pozri"
+
+#~ msgid "Set Index"
+#~ msgstr "Index skupiny"
+
+#~ msgid "Table"
+#~ msgstr "Tabuľka"
+
+#~ msgid "Table of Contents"
+#~ msgstr "Obsah"
+
+#~ msgid "Tip"
+#~ msgstr "Tip"
+
+#~ msgid "Title"
+#~ msgstr "Nadpis"
+
+#~ msgid "Warning"
+#~ msgstr "Varovanie"
+
+#~ msgid "Document URI"
+#~ msgstr "URI dokumentu"
+
+#~ msgid "The URI of the document to be processed"
+#~ msgstr "URI spracovaného dokumentu"
+
+#~ msgid "/Edit/Find Pre_vious"
+#~ msgstr "/Upraviť/Nájsť _predchádzajúci"
+
+#~ msgid "/Go/_Back"
+#~ msgstr "/Prejsť/Do_zadu"
+
+#~ msgid "/Go/_Forward"
+#~ msgstr "/Prejsť/Do_predu"
+
+#~ msgid "/Go/_Home"
+#~ msgstr "/Prejsť/_Domov"
+
+#~ msgid "/Go/"
+#~ msgstr "/Prejsť"
+
+#~ msgid "/Go/_Contents"
+#~ msgstr "/Prejsť/_Obsah"
+
+#~ msgid "A Help Browser for GNOME"
+#~ msgstr "Pomocník pre GNOME"

@@ -1,0 +1,356 @@
+# Russian translation of gnome-volume-manager.
+# Copyright (C) 2004, 2005 Free Software Foundation, Inc.
+# This file is distributed under the same license as the gnome-volume-manager package.
+# Dan Korostelev <dan@ats.energo.ru>, 2004.
+# Leonid Kanter <leon@asplinux.ru>, 2004, 2005.
+#
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-volume-manager.HEAD\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-02-09 07:15+0100\n"
+"PO-Revision-Date: 2005-02-09 15:23+0200\n"
+"Last-Translator: Leonid Kanter <leon@asplinux.ru>\n"
+"Language-Team:  <ru@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.9.1\n"
+"Plural-Forms:  nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%"
+"10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: gnome-volume-manager.schemas.in.h:1
+msgid "':' delimited list of paths to check for autorun binaries and scripts."
+msgstr ""
+"Разделяемый двоеточиями список путей для поиска двоичных программ и "
+"сценариев автозапуска."
+
+#: gnome-volume-manager.schemas.in.h:2
+msgid "Automount removable drives"
+msgstr "Автоматическое подсоединение сменнных устройств"
+
+#: gnome-volume-manager.schemas.in.h:3
+msgid "Automount removable media"
+msgstr "Автоматическое подсоединение сменных носителей"
+
+#: gnome-volume-manager.schemas.in.h:4
+msgid "Autorun nautilus"
+msgstr "Автозапуск Наутилуса"
+
+#: gnome-volume-manager.schemas.in.h:5
+msgid "Autorun path"
+msgstr "Путь автозапуска"
+
+#: gnome-volume-manager.schemas.in.h:6
+msgid "CD burn command"
+msgstr "Команда для записи компакт-дисков"
+
+#: gnome-volume-manager.schemas.in.h:7
+msgid "CD play command"
+msgstr "Команда воспроизведения компакт-дисков"
+
+#: gnome-volume-manager.schemas.in.h:8
+msgid ""
+"Command to run when a digital camera is connected or media from a digital "
+"camera is inserted."
+msgstr ""
+"Команда, запускаемая при подключении цифровой камеры или её мультимедийного "
+"носителя."
+
+#: gnome-volume-manager.schemas.in.h:9
+msgid "Command to run when a video DVD is inserted."
+msgstr "Команда, запускаемая при вставке видео DVD."
+
+#: gnome-volume-manager.schemas.in.h:10
+msgid "Command to run when an audio CD is inserted."
+msgstr "Команда, запускаемая при вставке звукового компакт-диска."
+
+#: gnome-volume-manager.schemas.in.h:11
+msgid "Command to run when an empty CD is inserted."
+msgstr "Команда, запускаемая при вставке пустого компакт-диска."
+
+#: gnome-volume-manager.schemas.in.h:12
+msgid "Command to run when the eject button on a optical drive is pressed."
+msgstr "Команда, выполняемая при нажатии кнопки \"Извлечь\" на оптическом носителе."
+
+#: gnome-volume-manager.schemas.in.h:13
+msgid "DVD play command"
+msgstr "Команда воспроизведения DVD"
+
+#: gnome-volume-manager.schemas.in.h:14
+msgid "Eject command"
+msgstr "Команда извлечения"
+
+#: gnome-volume-manager.schemas.in.h:15
+msgid "Open nautilus on removeable media insert."
+msgstr "Открывать окно Наутилуса при вставке сменного носителя."
+
+#: gnome-volume-manager.schemas.in.h:16
+msgid "Perform autorun"
+msgstr "Выполнять авто-запуск"
+
+#: gnome-volume-manager.schemas.in.h:17
+msgid "Photo management command"
+msgstr "Программа управления фотографиями"
+
+#: gnome-volume-manager.schemas.in.h:18
+msgid "Play inserted audio CD's"
+msgstr "Воспроизводить вставляемые звуковые диски"
+
+#: gnome-volume-manager.schemas.in.h:19
+msgid "Play inserted video DVDs"
+msgstr "Воспроизводить вставляемые видео-DVD"
+
+#: gnome-volume-manager.schemas.in.h:20
+msgid "Run CD burn command"
+msgstr "Запускать программу записи CD"
+
+#: gnome-volume-manager.schemas.in.h:21
+msgid "Run photo management command"
+msgstr "Запускать программу управления фотографиями"
+
+#: gnome-volume-manager.schemas.in.h:22
+msgid ""
+"Whether autorun programs (binaries and scripts located in 'autorun_path') "
+"are run on newly mounted media."
+msgstr ""
+"Должны ли выполняться программы автозапуска (двоичные программы и скрипты, "
+"расположенные в пути 'autorun_path' со вновь подключаемого носителя."
+
+#: gnome-volume-manager.schemas.in.h:23
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"drives when they are inserted."
+msgstr ""
+"Должен ли менеджер томов автоматически подсоединять сменяемые накопительные "
+"устройства при вставке."
+
+#: gnome-volume-manager.schemas.in.h:24
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"media when they are inserted."
+msgstr ""
+"Должен ли менеджер томов автоматически подсоединять сменяемые носители при "
+"вставке."
+
+#: gnome-volume-manager.schemas.in.h:25
+msgid ""
+"Whether, when a blank CD is inserted, gnome-volume-manager should run "
+"'autoburn_cdr_command'."
+msgstr ""
+"Должен ли менеджер томов запускать программу, указанную в ключе "
+"'autoburn_cdr_command' при вставке пустого компакт-диска."
+
+#: gnome-volume-manager.schemas.in.h:26
+msgid ""
+"Whether, when a digital camera is connected or media from a digital camera "
+"is inserted, gnome-volume-manager should run 'autophoto_command'."
+msgstr ""
+"Должен ли менеджер томов запускать программу, указанную в ключе "
+"'autophoto_command' при подключении цифровой камеры или её мультимедийного "
+"носителя."
+
+#: gnome-volume-manager.schemas.in.h:27
+msgid ""
+"Whether, when a video DVD is inserted, gnome-volume-manager should run "
+"'autoplay_dvd_command'."
+msgstr ""
+"Должен ли менеджер томов запускать программу, указанную в ключе "
+"'autoplay_dvd_command' при вставке DVD с видео."
+
+#: gnome-volume-manager.schemas.in.h:28
+msgid ""
+"Whether, when an audio CD is inserted, gnome-volume-manager should run "
+"'autoplay_cda_command'."
+msgstr ""
+"Должен ли менеджер томов запускать программу, указанную в ключе "
+"'autoplay_cda_command' при вставке аудио компакт-диска."
+
+#: gnome-volume-properties.desktop.in.h:1
+msgid "Configure management of removable drives and media"
+msgstr "Управление сменными устройствами и носителями"
+
+#: gnome-volume-properties.desktop.in.h:2
+msgid "Removable Drives and Media"
+msgstr "Сменные устройства и носители"
+
+#: gnome-volume-properties.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: gnome-volume-properties.glade.h:2
+msgid "*"
+msgstr "*"
+
+#: gnome-volume-properties.glade.h:3
+msgid "<b>Audio CD Discs</b>"
+msgstr "<b>Звуковые CD</b>"
+
+#: gnome-volume-properties.glade.h:4
+msgid "<b>Blank CD and DVD Discs</b>"
+msgstr "<b>Чистые диски CD и DVD</b>"
+
+#: gnome-volume-properties.glade.h:5
+msgid "<b>Digital Camera</b>"
+msgstr "<b>Цифровые камеры</b>"
+
+#: gnome-volume-properties.glade.h:6
+msgid "<b>Removable Storage</b>"
+msgstr "<b>Сменные накопители</b>"
+
+#: gnome-volume-properties.glade.h:7
+msgid "<b>Video DVD Discs</b>"
+msgstr "<b>Видеодиски DVD</b>"
+
+#: gnome-volume-properties.glade.h:8
+msgid "Browse _removable media when inserted"
+msgstr "П_росматривать сменные носители при вставке"
+
+#: gnome-volume-properties.glade.h:9
+msgid "C_ommand:"
+msgstr "К_оманда:"
+
+#: gnome-volume-properties.glade.h:10
+msgid "Co_mmand:"
+msgstr "Ко_манда:"
+
+#: gnome-volume-properties.glade.h:11
+msgid "Comman_d:"
+msgstr "Коман_да:"
+
+#: gnome-volume-properties.glade.h:12
+msgid "Command:"
+msgstr "Команда:"
+
+#: gnome-volume-properties.glade.h:13
+msgid "Drives and Media Preferences"
+msgstr "Свойства сменных устройств и носителей"
+
+#: gnome-volume-properties.glade.h:14
+msgid "Import digital _photographs when connected"
+msgstr "Импортировать цифровые фотографии при подключении"
+
+#: gnome-volume-properties.glade.h:15
+msgid "Mount removable media when _inserted"
+msgstr "Подсоединять сменяемые носители при _вставке"
+
+#: gnome-volume-properties.glade.h:16
+msgid "Multimedia"
+msgstr "Мультимедиа"
+
+#: gnome-volume-properties.glade.h:17
+msgid "Perform action on _blank discs when inserted"
+msgstr "Выполнять действие при вставке _чистых дисков"
+
+#: gnome-volume-properties.glade.h:18
+msgid "Play _audio CD discs when inserted"
+msgstr "Воспроизводить _аудио CD при вставке"
+
+#: gnome-volume-properties.glade.h:19
+msgid "Play _video DVD disks when inserted"
+msgstr "Воспроизводить _видеодиски DVD при вставке"
+
+#: gnome-volume-properties.glade.h:20
+msgid "Removable Drives and Media Preferences"
+msgstr "Свойства сменных устройств и носителей"
+
+#: gnome-volume-properties.glade.h:21
+msgid "Storage"
+msgstr "Накопители"
+
+#: gnome-volume-properties.glade.h:22
+msgid "_Auto-run programs on new drives and media"
+msgstr ""
+"_Автоматически запускать программы при обнаружении новых устройств и "
+"носителей"
+
+#: gnome-volume-properties.glade.h:23
+msgid "_Mount removable drives when hot-plugged"
+msgstr "_Подсоединять сменяемые устройства при \"горячем\" подключении"
+
+#: src/manager.c:229
+msgid "Run command from inserted media?"
+msgstr "Выполнить команду с установленного носителя?"
+
+#: src/manager.c:232
+#, c-format
+msgid "The file \"%s\" on the inserted media is an auto-runfile."
+msgstr "Файл \"%s\" на вставленном диске является файлом автозапуска."
+
+#: src/manager.c:237
+msgid "_Run Command"
+msgstr "_Выполнить команду"
+
+#: src/manager.c:319
+msgid "Import photos from device?"
+msgstr "Импортировать фотографии с устройства?"
+
+#: src/manager.c:321
+msgid ""
+"There are photos on the inserted media. Would you like to import these "
+"photos into your photo album?"
+msgstr "На подключенном устройстве есть цифровые фотографии. Импортировать эти фотографии в ваш фотоальбом?"
+
+#: src/manager.c:327 src/manager.c:373
+msgid "_Import Photos"
+msgstr "_Имортировать фотографии"
+
+#: src/manager.c:366
+msgid "Import photos from camera?"
+msgstr "Импортировать фотографии с камеры?"
+
+#: src/manager.c:368
+msgid ""
+"There are photos on the plugged-in camera. Would you like to import these "
+"photos into your photo album?"
+msgstr "На подключенной камере есть фотографии. Импортировать эти фотографии в ваш фотоальбом?"
+
+#: src/manager.c:556
+msgid "Browse files or play tracks from disc?"
+msgstr "Просмотреть файлы или воспроизвести дорожки с этого диска?"
+
+#: src/manager.c:559
+msgid ""
+"There are both audio tracks and data files on the inserted disc. Choose if "
+"you want to play the audio tracks to listen to music or browse the files to "
+"manage the stored data."
+msgstr "На установленном диске есть как звуковые дорожки, так и дорожки данных. Укажите, хотите ли вы воспроизвести звуковые дорожки или просмотреть записанные файлы."
+
+#: src/manager.c:565
+msgid "_Browse Files"
+msgstr "_Просмотреть файлы"
+
+#: src/manager.c:567
+msgid "_Play Tracks"
+msgstr "_Воспроизвести дорожки"
+
+#: src/properties.c:187
+#, c-format
+msgid ""
+"Error starting gnome-volume-manager daemon:\n"
+"%s"
+msgstr ""
+"Ошибка запуска службы gnome-volume-manager:\n"
+"%s"
+
+#: src/properties.c:375
+msgid "Volume management not supported"
+msgstr "Управление томами не поддерживается"
+
+#: src/properties.c:377
+msgid ""
+"The \"hald\" service is required but not currently running. Enable the "
+"service and rerun this applet, or contact your system administrator."
+msgstr ""
+"Необходима служба \"hald\", но она не запущена. Включите службу и "
+"перезапустите этот апплет, или свяжитесь с системным администратором."
+
+#: src/properties.c:400
+msgid "Could not load the main interface"
+msgstr "Не удается загрузить основной интерфейс программы"
+
+#: src/properties.c:403
+msgid "Please make sure that the volume manager is properly installed"
+msgstr "Проверьте правильность установки менеджера томов"
+

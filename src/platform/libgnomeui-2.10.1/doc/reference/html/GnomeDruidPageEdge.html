@@ -1,0 +1,347 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>GnomeDruidPageEdge</title><meta name="generator" content="DocBook XSL Stylesheets V1.68.1"><link rel="start" href="index.html" title="GNOME UI Library Reference Manual"><link rel="up" href="druids.html" title="Druids"><link rel="prev" href="GnomeDruidPage.html" title="GnomeDruidPage"><link rel="next" href="GnomeDruidPageStandard.html" title="GnomeDruidPageStandard"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="ch01.html" title="GNOME UI Library (libgnomeui)"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="GnomeDruidPage.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="druids.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">GNOME UI Library Reference Manual</th><td><a accesskey="n" href="GnomeDruidPageStandard.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="GnomeDruidPageEdge"></a><div class="titlepage"></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">GnomeDruidPageEdge</span></h2><p>GnomeDruidPageEdge &#8212; A widget used to implement first and last pages in a druid's sequence.</p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+#include &lt;libgnomeui/libgnomeui.h&gt;
+
+
+enum        <a href="GnomeDruidPageEdge.html#GnomeEdgePosition">GnomeEdgePosition</a>;
+            <a href="GnomeDruidPageEdge.html#GnomeDruidPageEdge-struct">GnomeDruidPageEdge</a>;
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="GnomeDruidPageEdge.html#gnome-druid-page-edge-new">gnome_druid_page_edge_new</a>       (<a href="GnomeDruidPageEdge.html#GnomeEdgePosition">GnomeEdgePosition</a> position);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="GnomeDruidPageEdge.html#gnome-druid-page-edge-new-aa">gnome_druid_page_edge_new_aa</a>    (<a href="GnomeDruidPageEdge.html#GnomeEdgePosition">GnomeEdgePosition</a> position);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="GnomeDruidPageEdge.html#gnome-druid-page-edge-new-with-vals">gnome_druid_page_edge_new_with_vals</a>
+                                            (<a href="GnomeDruidPageEdge.html#GnomeEdgePosition">GnomeEdgePosition</a> position,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> antialiased,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *title,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *text,
+                                             <a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+>GdkPixbuf</a> *logo,
+                                             <a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+>GdkPixbuf</a> *watermark,
+                                             <a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+>GdkPixbuf</a> *top_watermark);
+void        <a href="GnomeDruidPageEdge.html#gnome-druid-page-edge-set-bg-color">gnome_druid_page_edge_set_bg_color</a>
+                                            (<a href="GnomeDruidPageEdge.html" title="GnomeDruidPageEdge">GnomeDruidPageEdge</a> *druid_page_edge,
+                                             <a
+href="../gdk/gdk-Colormaps-and-Colors.html#GdkColor"
+>GdkColor</a> *color);
+void        <a href="GnomeDruidPageEdge.html#gnome-druid-page-edge-set-textbox-color">gnome_druid_page_edge_set_textbox_color</a>
+                                            (<a href="GnomeDruidPageEdge.html" title="GnomeDruidPageEdge">GnomeDruidPageEdge</a> *druid_page_edge,
+                                             <a
+href="../gdk/gdk-Colormaps-and-Colors.html#GdkColor"
+>GdkColor</a> *color);
+void        <a href="GnomeDruidPageEdge.html#gnome-druid-page-edge-set-logo-bg-color">gnome_druid_page_edge_set_logo_bg_color</a>
+                                            (<a href="GnomeDruidPageEdge.html" title="GnomeDruidPageEdge">GnomeDruidPageEdge</a> *druid_page_edge,
+                                             <a
+href="../gdk/gdk-Colormaps-and-Colors.html#GdkColor"
+>GdkColor</a> *color);
+void        <a href="GnomeDruidPageEdge.html#gnome-druid-page-edge-set-title-color">gnome_druid_page_edge_set_title_color</a>
+                                            (<a href="GnomeDruidPageEdge.html" title="GnomeDruidPageEdge">GnomeDruidPageEdge</a> *druid_page_edge,
+                                             <a
+href="../gdk/gdk-Colormaps-and-Colors.html#GdkColor"
+>GdkColor</a> *color);
+void        <a href="GnomeDruidPageEdge.html#gnome-druid-page-edge-set-text-color">gnome_druid_page_edge_set_text_color</a>
+                                            (<a href="GnomeDruidPageEdge.html" title="GnomeDruidPageEdge">GnomeDruidPageEdge</a> *druid_page_edge,
+                                             <a
+href="../gdk/gdk-Colormaps-and-Colors.html#GdkColor"
+>GdkColor</a> *color);
+void        <a href="GnomeDruidPageEdge.html#gnome-druid-page-edge-set-text">gnome_druid_page_edge_set_text</a>  (<a href="GnomeDruidPageEdge.html" title="GnomeDruidPageEdge">GnomeDruidPageEdge</a> *druid_page_edge,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *text);
+void        <a href="GnomeDruidPageEdge.html#gnome-druid-page-edge-set-title">gnome_druid_page_edge_set_title</a> (<a href="GnomeDruidPageEdge.html" title="GnomeDruidPageEdge">GnomeDruidPageEdge</a> *druid_page_edge,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *title);
+void        <a href="GnomeDruidPageEdge.html#gnome-druid-page-edge-set-logo">gnome_druid_page_edge_set_logo</a>  (<a href="GnomeDruidPageEdge.html" title="GnomeDruidPageEdge">GnomeDruidPageEdge</a> *druid_page_edge,
+                                             <a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+>GdkPixbuf</a> *logo_image);
+void        <a href="GnomeDruidPageEdge.html#gnome-druid-page-edge-set-watermark">gnome_druid_page_edge_set_watermark</a>
+                                            (<a href="GnomeDruidPageEdge.html" title="GnomeDruidPageEdge">GnomeDruidPageEdge</a> *druid_page_edge,
+                                             <a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+>GdkPixbuf</a> *watermark);
+void        <a href="GnomeDruidPageEdge.html#gnome-druid-page-edge-set-top-watermark">gnome_druid_page_edge_set_top_watermark</a>
+                                            (<a href="GnomeDruidPageEdge.html" title="GnomeDruidPageEdge">GnomeDruidPageEdge</a> *druid_page_edge,
+                                             <a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+>GdkPixbuf</a> *top_watermark_image);
+
+
+</pre></div><div class="refsect1" lang="en"><a name="id2635903"></a><h2>Object Hierarchy</h2><pre class="synopsis">
+
+  <a
+href="../gobject/gobject-The-Base-Object-Type.html#GObject"
+>GObject</a>
+   +----<a
+href="../gtk/GtkObject.html"
+>GtkObject</a>
+         +----<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>
+               +----<a
+href="../gtk/GtkContainer.html"
+>GtkContainer</a>
+                     +----<a
+href="../gtk/GtkBin.html"
+>GtkBin</a>
+                           +----<a href="GnomeDruidPage.html" title="GnomeDruidPage">GnomeDruidPage</a>
+                                 +----GnomeDruidPageEdge
+</pre></div><div class="refsect1" lang="en"><a name="id2635960"></a><h2>Implemented Interfaces</h2><p>
+GnomeDruidPageEdge implements
+ AtkImplementorIface.</p></div><div class="refsect1" lang="en"><a name="id2635977"></a><h2>Description</h2><p>
+A druid can be thought of as having a page that starts the sequence, one or
+more pages that end the sequences (there can be multiple end pages if the flow
+of pages diverges at some point) and some pages that are in between the start
+and end pages. 
+</p><p>
+The <a href="GnomeDruidPageEdge.html" title="GnomeDruidPageEdge"><span class="type">GnomeDruidPageEdge</span></a> widget is for the first and last pages in a druid's
+sequence of pages. Pages in the "middle" of a sequence should use
+<a href="GnomeDruidPageStandard.html" title="GnomeDruidPageStandard"><span class="type">GnomeDruidPageStandard</span></a>.
+</p></div><div class="refsect1" lang="en"><a name="id2636014"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2636019"></a><h3><a name="GnomeEdgePosition"></a>enum GnomeEdgePosition</h3><a class="indexterm" name="id2636031"></a><pre class="programlisting">typedef enum {
+  /* update structure when adding enums */
+	GNOME_EDGE_START,
+	GNOME_EDGE_FINISH,
+	GNOME_EDGE_OTHER,
+	GNOME_EDGE_LAST /* for counting purposes */
+} GnomeEdgePosition;
+</pre><p>
+Used to pass around information about the position of a <a href="GnomeDruidPage.html" title="GnomeDruidPage"><span class="type">GnomeDruidPage</span></a>
+within the overall <a href="GnomeDruid.html" title="GnomeDruid"><span class="type">GnomeDruid</span></a>. This enables the correct "surrounding"
+content for the page to be drawn.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><code class="literal">GNOME_EDGE_START</code></span></td><td> The current page is at the beginning of the druid.
+</td></tr><tr><td><span class="term"><code class="literal">GNOME_EDGE_FINISH</code></span></td><td> The current page is at the end of the druid.
+</td></tr><tr><td><span class="term"><code class="literal">GNOME_EDGE_OTHER</code></span></td><td> The current page is neither the first nor the last page
+(usually not required).
+</td></tr><tr><td><span class="term"><code class="literal">GNOME_EDGE_LAST</code></span></td><td> Used internally to indicate the last value of the
+enumeration. This should not be passed in to any function expecting a
+<a href="GnomeDruidPageEdge.html#GnomeEdgePosition"><span class="type">GnomeEdgePosition</span></a> value.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2636146"></a><h3><a name="GnomeDruidPageEdge-struct"></a>GnomeDruidPageEdge</h3><a class="indexterm" name="id2636157"></a><pre class="programlisting">typedef struct {
+	gchar *title;
+	gchar *text;
+	GdkPixbuf *logo_image;
+	GdkPixbuf *watermark_image;
+	GdkPixbuf *top_watermark_image;
+
+	GdkColor background_color;
+	GdkColor textbox_color;
+	GdkColor logo_background_color;
+	GdkColor title_color;
+	GdkColor text_color;
+
+	guint position : 2; /* GnomeEdgePosition */
+} GnomeDruidPageEdge;
+</pre><p>
+A widget holding information about the overall look of the currently
+displaying druid page.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *<em class="structfield"><code>title</code></em>;</span></td><td> The current title of the displayed page.
+</td></tr><tr><td><span class="term"><a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *<em class="structfield"><code>text</code></em>;</span></td><td> The current text of the displayed page.
+</td></tr><tr><td><span class="term"><a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+>GdkPixbuf</a> *<em class="structfield"><code>logo_image</code></em>;</span></td><td> The logo of the displayed page.
+</td></tr><tr><td><span class="term"><a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+>GdkPixbuf</a> *<em class="structfield"><code>watermark_image</code></em>;</span></td><td> The watermark on the left side of the displayed page.
+</td></tr><tr><td><span class="term"><a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+>GdkPixbuf</a> *<em class="structfield"><code>top_watermark_image</code></em>;</span></td><td> The watermark on the top of the displayed page.
+</td></tr><tr><td><span class="term"><a
+href="../gdk/gdk-Colormaps-and-Colors.html#GdkColor"
+>GdkColor</a> <em class="structfield"><code>background_color</code></em>;</span></td><td> The color of the edge of the current page (outside the
+text area).
+</td></tr><tr><td><span class="term"><a
+href="../gdk/gdk-Colormaps-and-Colors.html#GdkColor"
+>GdkColor</a> <em class="structfield"><code>textbox_color</code></em>;</span></td><td> The color of the textbox area of the displayed page.
+</td></tr><tr><td><span class="term"><a
+href="../gdk/gdk-Colormaps-and-Colors.html#GdkColor"
+>GdkColor</a> <em class="structfield"><code>logo_background_color</code></em>;</span></td><td> The background color of the displayed page's logo.
+</td></tr><tr><td><span class="term"><a
+href="../gdk/gdk-Colormaps-and-Colors.html#GdkColor"
+>GdkColor</a> <em class="structfield"><code>title_color</code></em>;</span></td><td> The color of the title text.
+</td></tr><tr><td><span class="term"><a
+href="../gdk/gdk-Colormaps-and-Colors.html#GdkColor"
+>GdkColor</a> <em class="structfield"><code>text_color</code></em>;</span></td><td> The color of the body text.
+</td></tr><tr><td><span class="term"><a
+href="../glib/glib-Basic-Types.html#guint"
+>guint</a> <em class="structfield"><code>position</code></em> : 2;</span></td><td> The position of the current page within the druid (a
+<a href="GnomeDruidPageEdge.html#GnomeEdgePosition"><span class="type">GnomeEdgePosition</span></a> value).
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2636426"></a><h3><a name="gnome-druid-page-edge-new"></a>gnome_druid_page_edge_new ()</h3><a class="indexterm" name="id2636437"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_druid_page_edge_new       (<a href="GnomeDruidPageEdge.html#GnomeEdgePosition">GnomeEdgePosition</a> position);</pre><p>
+Creates a new GnomeDruidPageEdge widget.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>position</code></em> :</span></td><td> Position in druid.
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> <a
+href="../gtk/GtkWidget.html"
+><span class="type">GtkWidget</span></a> pointer to a new <a href="GnomeDruidPageEdge.html" title="GnomeDruidPageEdge"><span class="type">GnomeDruidPageEdge</span></a>.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2636514"></a><h3><a name="gnome-druid-page-edge-new-aa"></a>gnome_druid_page_edge_new_aa ()</h3><a class="indexterm" name="id2636525"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_druid_page_edge_new_aa    (<a href="GnomeDruidPageEdge.html#GnomeEdgePosition">GnomeEdgePosition</a> position);</pre><p>
+Creates a new GnomeDruidPageEdge widget.  The
+internal canvas is created in an antialiased mode.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>position</code></em> :</span></td><td> Position in druid.
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> <a
+href="../gtk/GtkWidget.html"
+><span class="type">GtkWidget</span></a> pointer to a new <a href="GnomeDruidPageEdge.html" title="GnomeDruidPageEdge"><span class="type">GnomeDruidPageEdge</span></a>.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2636604"></a><h3><a name="gnome-druid-page-edge-new-with-vals"></a>gnome_druid_page_edge_new_with_vals ()</h3><a class="indexterm" name="id2636616"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_druid_page_edge_new_with_vals
+                                            (<a href="GnomeDruidPageEdge.html#GnomeEdgePosition">GnomeEdgePosition</a> position,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> antialiased,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *title,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *text,
+                                             <a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+>GdkPixbuf</a> *logo,
+                                             <a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+>GdkPixbuf</a> *watermark,
+                                             <a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+>GdkPixbuf</a> *top_watermark);</pre><p>
+This will create a new GNOME Druid Edge page, with the values given.  It is
+acceptable for any of them to be <code class="literal">NULL</code>.  Position should be
+<code class="literal">GNOME_EDGE_START</code>, <code class="literal">GNOME_EDGE_FINISH</code> or <code class="literal">GNOME_EDGE_OTHER</code>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>position</code></em> :</span></td><td> Position in druid.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>antialiased</code></em> :</span></td><td> Use an antialiased canvas
+</td></tr><tr><td><span class="term"><em class="parameter"><code>title</code></em> :</span></td><td> The title.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>text</code></em> :</span></td><td> The introduction text.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>logo</code></em> :</span></td><td> The logo in the upper right corner.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>watermark</code></em> :</span></td><td> The watermark on the left.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>top_watermark</code></em> :</span></td><td> The watermark on the left.
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> <a
+href="../gtk/GtkWidget.html"
+><span class="type">GtkWidget</span></a> pointer to a new <a href="GnomeDruidPageEdge.html" title="GnomeDruidPageEdge"><span class="type">GnomeDruidPageEdge</span></a>.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2636850"></a><h3><a name="gnome-druid-page-edge-set-bg-color"></a>gnome_druid_page_edge_set_bg_color ()</h3><a class="indexterm" name="id2636862"></a><pre class="programlisting">void        gnome_druid_page_edge_set_bg_color
+                                            (<a href="GnomeDruidPageEdge.html" title="GnomeDruidPageEdge">GnomeDruidPageEdge</a> *druid_page_edge,
+                                             <a
+href="../gdk/gdk-Colormaps-and-Colors.html#GdkColor"
+>GdkColor</a> *color);</pre><p>
+This will set the background color to be the <em class="parameter"><code>color</code></em>.  You do
+not need to allocate the color, as the <em class="parameter"><code>druid_page_edge</code></em> will do it for you.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>druid_page_edge</code></em> :</span></td><td> A <em class="parameter"><code>GnomeDruidPageEdge</code></em> instance.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>color</code></em> :</span></td><td> The new background color.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2636954"></a><h3><a name="gnome-druid-page-edge-set-textbox-color"></a>gnome_druid_page_edge_set_textbox_color ()</h3><a class="indexterm" name="id2636966"></a><pre class="programlisting">void        gnome_druid_page_edge_set_textbox_color
+                                            (<a href="GnomeDruidPageEdge.html" title="GnomeDruidPageEdge">GnomeDruidPageEdge</a> *druid_page_edge,
+                                             <a
+href="../gdk/gdk-Colormaps-and-Colors.html#GdkColor"
+>GdkColor</a> *color);</pre><p>
+Sets the color of the background in the main text area of the page.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>druid_page_edge</code></em> :</span></td><td> A <em class="parameter"><code>GnomeDruidPageEdge</code></em> instance.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>color</code></em> :</span></td><td> The new textbox color.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2637047"></a><h3><a name="gnome-druid-page-edge-set-logo-bg-color"></a>gnome_druid_page_edge_set_logo_bg_color ()</h3><a class="indexterm" name="id2637058"></a><pre class="programlisting">void        gnome_druid_page_edge_set_logo_bg_color
+                                            (<a href="GnomeDruidPageEdge.html" title="GnomeDruidPageEdge">GnomeDruidPageEdge</a> *druid_page_edge,
+                                             <a
+href="../gdk/gdk-Colormaps-and-Colors.html#GdkColor"
+>GdkColor</a> *color);</pre><p>
+Set the color behind the druid page's logo.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>druid_page_edge</code></em> :</span></td><td> A <em class="parameter"><code>GnomeDruidPageEdge</code></em> instance.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>color</code></em> :</span></td><td> The new color of the logo's background.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2637138"></a><h3><a name="gnome-druid-page-edge-set-title-color"></a>gnome_druid_page_edge_set_title_color ()</h3><a class="indexterm" name="id2637150"></a><pre class="programlisting">void        gnome_druid_page_edge_set_title_color
+                                            (<a href="GnomeDruidPageEdge.html" title="GnomeDruidPageEdge">GnomeDruidPageEdge</a> *druid_page_edge,
+                                             <a
+href="../gdk/gdk-Colormaps-and-Colors.html#GdkColor"
+>GdkColor</a> *color);</pre><p>
+Sets the color of the title text on the current page.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>druid_page_edge</code></em> :</span></td><td> A <em class="parameter"><code>GnomeDruidPageEdge</code></em> instance.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>color</code></em> :</span></td><td> The color of the title text.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2637230"></a><h3><a name="gnome-druid-page-edge-set-text-color"></a>gnome_druid_page_edge_set_text_color ()</h3><a class="indexterm" name="id2637241"></a><pre class="programlisting">void        gnome_druid_page_edge_set_text_color
+                                            (<a href="GnomeDruidPageEdge.html" title="GnomeDruidPageEdge">GnomeDruidPageEdge</a> *druid_page_edge,
+                                             <a
+href="../gdk/gdk-Colormaps-and-Colors.html#GdkColor"
+>GdkColor</a> *color);</pre><p>
+Sets the color of the text in the body of the druid page.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>druid_page_edge</code></em> :</span></td><td> A <em class="parameter"><code>GnomeDruidPageEdge</code></em> instance.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>color</code></em> :</span></td><td> The new test color.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2637321"></a><h3><a name="gnome-druid-page-edge-set-text"></a>gnome_druid_page_edge_set_text ()</h3><a class="indexterm" name="id2637333"></a><pre class="programlisting">void        gnome_druid_page_edge_set_text  (<a href="GnomeDruidPageEdge.html" title="GnomeDruidPageEdge">GnomeDruidPageEdge</a> *druid_page_edge,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *text);</pre><p>
+Sets the contents of the text portion of the druid page.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>druid_page_edge</code></em> :</span></td><td> A <em class="parameter"><code>GnomeDruidPageEdge</code></em> instance.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>text</code></em> :</span></td><td> The text contents.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2637412"></a><h3><a name="gnome-druid-page-edge-set-title"></a>gnome_druid_page_edge_set_title ()</h3><a class="indexterm" name="id2637423"></a><pre class="programlisting">void        gnome_druid_page_edge_set_title (<a href="GnomeDruidPageEdge.html" title="GnomeDruidPageEdge">GnomeDruidPageEdge</a> *druid_page_edge,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *title);</pre><p>
+Sets the contents of the page's title text.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>druid_page_edge</code></em> :</span></td><td> A <em class="parameter"><code>GnomeDruidPageEdge</code></em> instance.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>title</code></em> :</span></td><td> The title text
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2637502"></a><h3><a name="gnome-druid-page-edge-set-logo"></a>gnome_druid_page_edge_set_logo ()</h3><a class="indexterm" name="id2637513"></a><pre class="programlisting">void        gnome_druid_page_edge_set_logo  (<a href="GnomeDruidPageEdge.html" title="GnomeDruidPageEdge">GnomeDruidPageEdge</a> *druid_page_edge,
+                                             <a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+>GdkPixbuf</a> *logo_image);</pre><p>
+Sets a <a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+><span class="type">GdkPixbuf</span></a> as the logo in the top right corner.
+If <code class="literal">NULL</code>, then no logo will be displayed.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>druid_page_edge</code></em> :</span></td><td> A <em class="parameter"><code>GnomeDruidPageEdge</code></em> instance.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>logo_image</code></em> :</span></td><td> The <a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+><span class="type">GdkPixbuf</span></a> to use as a logo.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2637614"></a><h3><a name="gnome-druid-page-edge-set-watermark"></a>gnome_druid_page_edge_set_watermark ()</h3><a class="indexterm" name="id2637626"></a><pre class="programlisting">void        gnome_druid_page_edge_set_watermark
+                                            (<a href="GnomeDruidPageEdge.html" title="GnomeDruidPageEdge">GnomeDruidPageEdge</a> *druid_page_edge,
+                                             <a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+>GdkPixbuf</a> *watermark);</pre><p>
+Sets a <a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+><span class="type">GdkPixbuf</span></a> as the watermark on the left strip on the
+druid. If <em class="parameter"><code>watermark</code></em> is <code class="literal">NULL</code>, it is reset to the normal color.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>druid_page_edge</code></em> :</span></td><td> A <em class="parameter"><code>GnomeDruidPageEdge</code></em> instance.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>watermark</code></em> :</span></td><td> The <a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+><span class="type">GdkPixbuf</span></a> to use as a watermark.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2637734"></a><h3><a name="gnome-druid-page-edge-set-top-watermark"></a>gnome_druid_page_edge_set_top_watermark ()</h3><a class="indexterm" name="id2637746"></a><pre class="programlisting">void        gnome_druid_page_edge_set_top_watermark
+                                            (<a href="GnomeDruidPageEdge.html" title="GnomeDruidPageEdge">GnomeDruidPageEdge</a> *druid_page_edge,
+                                             <a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+>GdkPixbuf</a> *top_watermark_image);</pre><p>
+Sets a <a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+><span class="type">GdkPixbuf</span></a> as the watermark on top of the top
+strip on the druid.  If <em class="parameter"><code>top_watermark_image</code></em> is <code class="literal">NULL</code>, it is reset
+to the normal color.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>druid_page_edge</code></em> :</span></td><td> the <a href="GnomeDruidPageEdge.html" title="GnomeDruidPageEdge"><span class="type">GnomeDruidPageEdge</span></a> to work on
+</td></tr><tr><td><span class="term"><em class="parameter"><code>top_watermark_image</code></em> :</span></td><td> The <a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+><span class="type">GdkPixbuf</span></a> to use as a top watermark
+</td></tr></tbody></table></div></div></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="GnomeDruidPage.html"><b>&lt;&lt; GnomeDruidPage</b></a></td><td align="right"><a accesskey="n" href="GnomeDruidPageStandard.html"><b>GnomeDruidPageStandard &gt;&gt;</b></a></td></tr></table></body></html>

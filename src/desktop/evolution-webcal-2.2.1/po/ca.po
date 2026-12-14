@@ -1,0 +1,158 @@
+# Traducció al català d'Evolution Webcal
+# Copyright (C) 2004 Free Software Foundation
+# This file is distributed under the same license as the evolution-webcal package.
+# Xavier Conde Rueda <xaviconde@eresmas.com>, 2004, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: evolution-webcal\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-02-07 14:05+0100\n"
+"PO-Revision-Date: 2005-01-31 13:09+0200\n"
+"Last-Translator: Xavier Conde Rueda <xaviconde@eresmas.com>\n"
+"Language-Team: Catalan <tradgnome@softcatala.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../evolution-webcal.schemas.in.in.h:1
+msgid "How to handle webcal URLs"
+msgstr "Com s'han de gestionar les URL de webcal"
+
+#: ../evolution-webcal.schemas.in.in.h:2
+msgid "Run program in terminal"
+msgstr "Executeu el programa en una terminal"
+
+#: ../evolution-webcal.schemas.in.in.h:3
+msgid "Set to true to have a program specified in command handle webcal URLs"
+msgstr ""
+"Establiu a cert per tenir un programa, especificat en una ordre, que "
+"gestioni URL de webcal"
+
+#: ../evolution-webcal.schemas.in.in.h:4
+msgid "True if the program to handle this URL should be run in a terminal"
+msgstr ""
+"Cert si el programa que ha de gestionar aquesta URL s'ha d'executar en una "
+"terminal"
+
+#: ../evolution-webcal.schemas.in.in.h:5
+msgid "URL handler for webcal uris"
+msgstr "Gestor d'URL per a les uri de webcal"
+
+#: ../src/evolution-webcal-main.c:53
+#, c-format
+msgid ""
+"There was an error parsing the calendar, \"%s\". Please verify that it is a "
+"valid calendar, and try again."
+msgstr ""
+"S'ha produït un error en analitzar el calendari, \"%s\". Assegureu-vos que "
+"el calendari és vàlid, i proveu-ho de nou."
+
+#: ../src/evolution-webcal-main.c:58
+msgid "Error Parsing Calendar"
+msgstr "Error en analitzar el calendari"
+
+#: ../src/evolution-webcal-main.c:124
+#, c-format
+msgid "Access to the calendar, \"%s\", is forbidden."
+msgstr "No es pot accedir al calendari \"%s\"."
+
+#: ../src/evolution-webcal-main.c:129
+#, c-format
+msgid "The calendar, \"%s\", was not found on the server."
+msgstr "No s'ha trobat el calendari \"%s\"."
+
+#: ../src/evolution-webcal-main.c:134
+#, c-format
+msgid "There was an internal server error while trying to load \"%s\"."
+msgstr "S'ha produït un error intern al servidor en intentar carregar \"%s\"."
+
+#: ../src/evolution-webcal-main.c:139
+#, c-format
+msgid "There was an error loading the calendar, \"%s\"."
+msgstr "S'ha produït un error en carregar el calendari \"%s\"."
+
+#: ../src/evolution-webcal-main.c:144
+msgid "Error Loading Calendar"
+msgstr "Error en carregar el calendari"
+
+#: ../src/evolution-webcal-main.c:173
+#, c-format
+msgid "The URI \"%s\" is invalid."
+msgstr "L'URI \"%s\" no és vàlida."
+
+#: ../src/evolution-webcal-main.c:174
+msgid "Invalid URI Specified"
+msgstr "L'URI especificada és invàlida"
+
+#: ../src/evolution-webcal-main.c:220
+msgid "No URI Specified"
+msgstr "No s'ha especificat cap URI"
+
+#: ../src/evolution-webcal-main.c:221
+msgid ""
+"No URI to load was specified. You need to pass the URI of the calendar to "
+"subscribe to, as an argument on the command line."
+msgstr ""
+"No s'ha especificat cap URI per carregar. Heu de passar l'URI del calendari "
+"per a subscriure-us, com a argument en la línia d'ordres."
+
+#: ../src/evolution-webcal-notify.c:270
+#, c-format
+msgid "No events or tasks were found in the calendar \"%s\"."
+msgstr "No s'han trobat tasques ni esdeveniments en el calendari \"%s\"."
+
+#: ../src/evolution-webcal-notify.c:273
+msgid "<b>No Tasks or Events Found</b>"
+msgstr "<b>No s'han trobat tasques ni esdeveniments</b>"
+
+#: ../src/evolution-webcal-notify.c:329
+#, c-format
+msgid ""
+"You are already subscribed to the calendar \"%s\". Please subscribe to "
+"another calendar."
+msgstr ""
+"Ja us heu subscrit al calendari \"%s\". Subscriviu-vos a un altre calendari."
+
+#: ../src/evolution-webcal-notify.c:332
+msgid "<b>Already Subscribed</b>"
+msgstr "<b>Ja us hi heu subscrit</b>"
+
+#: ../src/evolution-webcal-notify.c:357
+msgid "Subscribe to Calendar"
+msgstr "Subscriviu-vos al calendari"
+
+#: ../src/evolution-webcal-notify.c:402
+msgid "_Subscribe"
+msgstr "_Subscriviu-vos"
+
+#. Description
+#: ../src/evolution-webcal-notify.c:441
+msgid "No Description"
+msgstr "Cap descripció"
+
+#. Refresh entry label
+#: ../src/evolution-webcal-notify.c:459
+msgid "_Refresh Every:"
+msgstr "Ac_tualitza cada:"
+
+#. Color picker label
+#: ../src/evolution-webcal-notify.c:465
+msgid "C_olor:"
+msgstr "C_olor:"
+
+#: ../src/evolution-webcal-notify.c:494
+msgid "Days"
+msgstr "Dies"
+
+#: ../src/evolution-webcal-notify.c:498
+msgid "Hours"
+msgstr "Hores"
+
+#: ../src/evolution-webcal-notify.c:502
+msgid "Minutes"
+msgstr "Minuts"
+
+#: ../src/evolution-webcal-notify.c:506
+msgid "Weeks"
+msgstr "Setmanes"

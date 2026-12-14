@@ -1,0 +1,707 @@
+# Vertaling van nautilus-cd-burner
+# Copyright (C) 2002 Free Software Foundation, Inc.
+# Reinout van Schouwen <reinout@cs.vu.nl>, 2002-2005
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: nautilus-cd-burner cvs\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-02-14 05:17+0100\n"
+"PO-Revision-Date: 2005-02-14 12:25+0100\n"
+"Last-Translator: Reinout van Schouwen <reinout@cs.vu.nl>\n"
+"Language-Team: Dutch <vertaling@nl.linux.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: burn-extension.c:64
+msgid "Unable to launch the cd burner application"
+msgstr "Niet in staat CD-branderprogramma te starten"
+
+#: burn-extension.c:66
+msgid "Can't launch cd burner"
+msgstr "Kan CD-brander niet starten"
+
+#: burn-extension.c:146 burn-extension.c:173
+msgid "_Write to Disc..."
+msgstr "Naar CD/DVD _schrijven..."
+
+#: burn-extension.c:147
+msgid "Write disc image to a CD or DVD disc"
+msgstr "Beeldbestand naar een CD- of DVD-schijf schrijven"
+
+#: burn-extension.c:174 burn-extension.c:203
+msgid "Write contents to a CD or DVD disc"
+msgstr "Inhoud naar een CD- of DVD-schijf branden"
+
+#: burn-extension.c:202 cdburn.glade.h:14
+msgid "Write to Disc"
+msgstr "Naar CD/DVD branden"
+
+#: nautilus-burn-drive-selection.c:176
+msgid "Unnamed CDROM"
+msgstr "Naamloze CD-ROM"
+
+#: nautilus-burn-drive.c:1166
+#, c-format
+msgid "Unnamed SCSI Drive (%s)"
+msgstr "Naamloos SCSI-station (%s)"
+
+#: nautilus-burn-drive.c:1735
+msgid "File image"
+msgstr "Beeldbestand"
+
+#. This fits the "open64" and "open"-like messages
+#: nautilus-burn-recorder.c:396
+msgid "The recorder could not be accessed"
+msgstr "De brander is ontoegankelijk"
+
+#: nautilus-burn-recorder.c:399
+msgid "Not enough space available on the disc"
+msgstr "Niet genoeg ruimte beschikbaar op de CD"
+
+# inconsequent disc/CD
+#: nautilus-burn-recorder.c:402 nautilus-burn-recorder.c:405
+#: nautilus-burn-recorder.c:471
+msgid "The files selected did not fit on the CD"
+msgstr "De geselecteerde bestanden passen niet op de CD"
+
+#: nautilus-burn-recorder.c:413
+msgid "Unhandled error, aborting"
+msgstr "Onafgehandelde fout, afgebroken"
+
+#: nautilus-burn-recorder.c:458
+msgid "The CD has already been recorded"
+msgstr "De CD is reeds beschreven"
+
+#: nautilus-burn-recorder.c:475
+msgid ""
+"All audio files must be stereo, 16-bit digital audio with 44100Hz samples"
+msgstr ""
+"Alle audio-bestanden moeten stereo, 16-bit digitale audio zijn met samples "
+"van 44100Hz"
+
+#: nautilus-burn-recorder.c:489
+msgid ""
+"The system is too slow to write the CD at this speed. Try a lower speed."
+msgstr ""
+"Het systeem is te langzaam om de CD op deze snelheid te schrijven. Probeer "
+"een lagere snelheid."
+
+#: nautilus-burn-recorder.c:652
+msgid "You can only burn 99 tracks on one disc"
+msgstr "U kunt slechts 99 sporen op een schijf branden"
+
+#: nautilus-burn-recorder.c:657
+msgid "Burning CD"
+msgstr "CD branden"
+
+#: nautilus-burn-recorder.c:1031
+msgid "Blanking CD"
+msgstr "CD wissen"
+
+#: cdburn.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: cdburn.glade.h:2
+msgid "<b>After Writing</b>"
+msgstr "<b>Na het branden</b>"
+
+#: cdburn.glade.h:3
+msgid "<b>Information</b>"
+msgstr "<b>Informatie</b>"
+
+#: cdburn.glade.h:4
+msgid "<b>Write Options</b>"
+msgstr "<b>Brandopties</b>"
+
+#: cdburn.glade.h:5
+msgid "<big><b>Writing files to disc progress</b></big>"
+msgstr "<big><b>Voortgang van bestanden naar schijf schrijven</b></big>"
+
+#: cdburn.glade.h:6
+msgid "<i>Initializing...</i>"
+msgstr "<i>Initialiseren...</i>"
+
+#: cdburn.glade.h:7
+msgid "Data size:"
+msgstr "Gegevensgrootte:"
+
+#: cdburn.glade.h:8
+msgid "Disc _name:"
+msgstr "CD-_naam:"
+
+#: cdburn.glade.h:9
+msgid "E_ject disc"
+msgstr "CD uit_werpen"
+
+#: cdburn.glade.h:10
+msgid "Label to identify disc"
+msgstr "Label voor CD-identificatie"
+
+#: cdburn.glade.h:11
+msgid "Select the speed to use for the write"
+msgstr "Selecteer de schrijfsnelheid"
+
+#: cdburn.glade.h:12
+msgid ""
+"Selected files are to be written to a CD or DVD disc. This operation may "
+"take a long time, depending on data size and write speed."
+msgstr ""
+"De geselecteerde bestanden worden naar een CD- of DVD-schijf geschreven. "
+"Deze handeling kan lang duren, afhankelijk van de hoeveelheid gegevens en "
+"schrijfsnelheid."
+
+#: cdburn.glade.h:13
+msgid "Write _speed:"
+msgstr "_Schrijfsnelheid:"
+
+#: cdburn.glade.h:15
+msgid "Writing Files to Disc Progress"
+msgstr "Voortgang van bestanden wegschrijven"
+
+#: cdburn.glade.h:16
+msgid "_Dummy write"
+msgstr "_Dummy schrijven"
+
+#: cdburn.glade.h:17
+msgid "_Reuse these files for another disc"
+msgstr "Deze bestanden _hergebruiken voor een andere CD"
+
+#: cdburn.glade.h:18
+msgid "_Write"
+msgstr "S_chrijven"
+
+#: cdburn.glade.h:19
+msgid "_Write disc to:"
+msgstr "_Schrijven naar:"
+
+#: make-iso.c:109 make-iso.c:724
+msgid "The operation was cancelled by the user."
+msgstr "De gebruiker heeft de operatie geannuleerd."
+
+#: make-iso.c:291
+msgid "Disable Microsoft Windows compatibility?"
+msgstr "Microsoft Windows-compatibiliteit uitschakelen?"
+
+#: make-iso.c:293
+msgid ""
+"Some files don't have a suitable name for a Windows-compatible CD.\n"
+"Do you want to continue with Windows compatibility disabled?"
+msgstr ""
+"Sommige bestanden hebben een ongeschikte naam voor een CD die Windows-"
+"compatibel moet zijn.\n"
+"Wilt u doorgaan met Windows-compatibiliteit uitgeschakeld?"
+
+#: make-iso.c:294
+msgid "Windows compatibility"
+msgstr "Windows-compatibiliteit"
+
+#: make-iso.c:545
+msgid "Incorrectly encoded string."
+msgstr "Onjuist gecodeerde tekenreeks."
+
+#: make-iso.c:554
+msgid "There is no space left on the device."
+msgstr "Geen ruimte meer over op het apparaat."
+
+#: make-iso.c:564
+msgid "File too large for filesystem."
+msgstr "Bestand te groot voor bestandssysteem."
+
+#: make-iso.c:615
+msgid "The label for the image is too long."
+msgstr "Het label voor het beeldbestand is te lang."
+
+#: make-iso.c:632
+#, c-format
+msgid "Unable to create temporary directory: %s."
+msgstr "Niet in staat tijdelijke map aan te maken: %s."
+
+#: make-iso.c:647
+#, c-format
+msgid "Unable to create temporary file: %s."
+msgstr "Niet in staat tijdelijk bestand aan te maken: %s."
+
+#: make-iso.c:663
+msgid "There are no files to write to disc."
+msgstr "Er zijn geen bestanden om naar CD/DVD te schrijven."
+
+#: make-iso.c:706
+#, c-format
+msgid "Could not run sub process: %s."
+msgstr "Kan subproces niet uitvoeren: %s."
+
+#: make-iso.c:745
+#, c-format
+msgid ""
+"The selected location does not have enough space to store the disc image (%"
+"ld MiB needed)."
+msgstr ""
+"De geselecteerde lokatie heeft niet genoeg ruimte om het CD/DVD-beeldbestand "
+"op te slaan (%ld MiB benodigd)."
+
+#: make-iso.c:782
+msgid "Creating CD image"
+msgstr "Aanmaken CD-beeldbestand..."
+
+#: make-iso.c:798
+#, c-format
+msgid "Command failed: %s"
+msgstr "Opdracht mislukt: %s"
+
+#: make-iso.c:849
+msgid "Unknown error"
+msgstr "Onbekende fout"
+
+#: make-iso.c:890
+msgid " (invalid Unicode)"
+msgstr " (ongeldige Unicode)"
+
+#: make-iso.c:978
+msgid "Not a valid CD image."
+msgstr "Geen geldig CD-beeldbestand"
+
+#: nautilus-cd-burner.c:251
+msgid "Preparing to write CD"
+msgstr "Klaarmaken om CD te schrijven..."
+
+#: nautilus-cd-burner.c:253
+msgid "Preparing to write DVD"
+msgstr "Klaarmaken om DVD te schrijven..."
+
+#: nautilus-cd-burner.c:258
+msgid "Writing CD"
+msgstr "Schrijven van CD..."
+
+#: nautilus-cd-burner.c:260
+msgid "Writing DVD"
+msgstr "Schrijven van DVD..."
+
+#: nautilus-cd-burner.c:265
+msgid "Fixating CD"
+msgstr "Fixeren van CD..."
+
+#: nautilus-cd-burner.c:267
+msgid "Fixating DVD"
+msgstr "Fixeren van DVD..."
+
+#: nautilus-cd-burner.c:272
+msgid "Erasing CD"
+msgstr "Wissen van CD..."
+
+#: nautilus-cd-burner.c:274
+msgid "Erasing DVD"
+msgstr "Wissen van DVD..."
+
+#: nautilus-cd-burner.c:305
+msgid "Please make sure another application is not using the drive."
+msgstr "Vergewis uzelf ervan dat geen andere toepassing het station gebruikt."
+
+#: nautilus-cd-burner.c:306
+msgid "Drive is busy"
+msgstr "Station is in gebruik"
+
+#: nautilus-cd-burner.c:308
+#, c-format
+msgid ""
+"Please put a rewritable or blank disc, with at least %d MiB free, into the "
+"drive."
+msgstr ""
+"Plaats een herschrijfbare of lege schijf, met tenminste %d MiB vrije ruimte, "
+"in het station."
+
+#: nautilus-cd-burner.c:310
+msgid "Insert rewritable or blank disc"
+msgstr "Plaats herschrijfbare of lege schijf"
+
+#: nautilus-cd-burner.c:312
+#, c-format
+msgid "Please put a blank disc, with at least %d MiB free, into the drive."
+msgstr ""
+"Plaats een lege schijf, met tenminste %d MiB vrije ruimte, in het station."
+
+#: nautilus-cd-burner.c:314
+msgid "Insert blank disc"
+msgstr "Plaats lege schijf"
+
+#: nautilus-cd-burner.c:316
+#, c-format
+msgid ""
+"Please replace the disc in the drive with a rewritable or blank disc, with "
+"at least %d MiB free."
+msgstr ""
+"Vervang de schijf in het station door een herschrijfbare of lege schijf, met "
+"tenminste %d MiB vrije ruimte."
+
+#: nautilus-cd-burner.c:318
+msgid "Reload rewritable or blank disc"
+msgstr "Herschrijfbare of lege schijf herladen"
+
+#: nautilus-cd-burner.c:320
+#, c-format
+msgid ""
+"Please replace the disc in the drive with a blank disc, with at least %d MiB "
+"free."
+msgstr ""
+"Vervang de schijf in het station door een leeg exemplaar, met tenminste %d "
+"MiB vrije ruimte."
+
+#: nautilus-cd-burner.c:322
+msgid "Reload blank disc"
+msgstr "Lege schijf herladen"
+
+#: nautilus-cd-burner.c:330
+msgid "Retry disc"
+msgstr "Opnieuw proberen"
+
+#: nautilus-cd-burner.c:368
+msgid "The inserted disc was already written to."
+msgstr "De geplaatste schijf is reeds beschreven."
+
+#: nautilus-cd-burner.c:369
+msgid "Do you want to insert another disc, or erase this one?"
+msgstr "Wilt u een andere schijf plaatsen, of deze wissen?"
+
+#: nautilus-cd-burner.c:371
+msgid "Insert another disc"
+msgstr "Andere schijf plaatsen"
+
+#: nautilus-cd-burner.c:372
+msgid "Erase this disc"
+msgstr "Deze schijf wissen"
+
+#: nautilus-cd-burner.c:387
+msgid "Disc writing error details"
+msgstr "Details van schrijffouten"
+
+#: nautilus-cd-burner.c:393
+msgid "Detailed error output from cdrecord:"
+msgstr "Gedetailleerde foutuitvoer van cdrecord:"
+
+#: nautilus-cd-burner.c:434
+#, c-format
+msgid ""
+"There was an error writing to the CD:\n"
+"%s"
+msgstr ""
+"Er is een fout opgetreden bij het schrijven naar de CD:\n"
+"%s"
+
+#: nautilus-cd-burner.c:435
+msgid "There was an error writing to the CD"
+msgstr "Er is een fout opgetreden bij het schrijven naar de CD"
+
+#: nautilus-cd-burner.c:436
+msgid "Error writing to CD"
+msgstr "Fout bij schrijven naar CD"
+
+#: nautilus-cd-burner.c:442
+msgid "_Details"
+msgstr "_Details"
+
+#: nautilus-cd-burner.c:553
+#, c-format
+msgid "A file named \"%s\" already exists.  Do you want to overwrite it?"
+msgstr "Een bestand met de naam \"%s\" bestaat al. Wilt u het overschrijven?"
+
+#: nautilus-cd-burner.c:555
+msgid "Overwrite existing file?"
+msgstr "Bestaand bestand overschrijven?"
+
+#: nautilus-cd-burner.c:564
+msgid "_Overwrite"
+msgstr "_Overschrijven"
+
+#: nautilus-cd-burner.c:583
+msgid "Choose a filename for the cdrom image"
+msgstr "Kies een bestandsnaam voor het CDROM-beeldbestand"
+
+#: nautilus-cd-burner.c:771
+#, c-format
+msgid "You do not have permissions to overwrite that file (%s)."
+msgstr "U heeft geen rechten om dat bestand te overschrijven (%s)."
+
+#: nautilus-cd-burner.c:772 nautilus-cd-burner.c:785 nautilus-cd-burner.c:853
+msgid "File image creation failed"
+msgstr "Beeldbestand aanmaken mislukt"
+
+#: nautilus-cd-burner.c:784
+#, c-format
+msgid "You do not have permissions to create that file (%s)."
+msgstr "U heeft geen rechten om dat bestand aan te maken (%s)."
+
+#: nautilus-cd-burner.c:862
+#, c-format
+msgid "Completed writing %s"
+msgstr "Schrijven van %s voltooid"
+
+#: nautilus-cd-burner.c:927
+msgid "Complete"
+msgstr "Voltooid"
+
+#: nautilus-cd-burner.c:988
+msgid "Maximum possible"
+msgstr "Maximum haalbaar"
+
+#: nautilus-cd-burner.c:1072
+#, c-format
+msgid "%d MiB"
+msgstr "%d MiB"
+
+#.
+#. translators: see strftime man page for meaning of %b, %d and %Y
+#. the maximum length for this field is 32 bytes
+#.
+#: nautilus-cd-burner.c:1100
+msgid "Personal Data, %b %d, %Y"
+msgstr "Gegevens van %d %b %Y"
+
+#: nautilus-cd-burner.c:1135
+msgid "Interrupt writing files to disc?"
+msgstr "Branden van bestanden naar schijf onderbreken?"
+
+#: nautilus-cd-burner.c:1136
+msgid ""
+"Are you sure you want to interrupt the disc write operation? Some optical "
+"media drives may require that you restart the computer to get them working "
+"again."
+msgstr ""
+"Weet u zeker dat u de schrijfoperatie wilt onderbreken? "
+"Voor sommige optische media-apparaten dient u de computer opnieuw op te "
+"starten om ze weer aan de praat te krijgen."
+
+#: nautilus-cd-burner.c:1142 nautilus-cd-burner.c:1291
+msgid "Continue"
+msgstr "Doorgaan"
+
+#: nautilus-cd-burner.c:1143
+msgid "Interrupt"
+msgstr "Onderbreken"
+
+#: nautilus-cd-burner.c:1197
+#, c-format
+msgid "There was a problem displaying the help contents: %s."
+msgstr "Er is een fout opgetreden bij het weergeven van de hulp-inhoud: %s."
+
+#: nautilus-cd-burner.c:1198
+msgid "Cannot display help"
+msgstr "Kan hulptekst niet weergeven"
+
+#: nautilus-cd-burner.c:1237
+msgid "Too many parameters"
+msgstr "Te veel parameters"
+
+#: nautilus-cd-burner.c:1238
+msgid "Too many parameters were passed to the application."
+msgstr "Te veel parameters zijn aan de toepassing doorgegeven."
+
+#: nautilus-cd-burner.c:1263
+#, c-format
+msgid "The file '%s' is not a valid CD image."
+msgstr "Het bestand '%s' is geen geldig CD-beeldbestand."
+
+#: nautilus-cd-burner.c:1286
+msgid "Create disc containing only CD images?"
+msgstr "Schijf aanmaken die alleen CD-beeldbestanden bevat?"
+
+#: nautilus-cd-burner.c:1287
+msgid ""
+"It appears that the disc, when created, will contain only CD images.  Do you "
+"want to continue and write those to the disc?"
+msgstr ""
+"Het lijkt erop dat de schijf, wanneer aangemaakt, alleen CD-beeldbestanden "
+"zal bevatten. Wilt u doorgaan en deze naar de schijf schrijven?"
+
+#: nautilus-cd-burner.c:1305
+#, c-format
+msgid ""
+"The file '%s' is unreadable.  Do you wish to skip this file and continue?"
+msgstr ""
+"Het bestand '%s' is onleesbaar. Wilt u dit bestand overslaan en doorgaan?"
+
+#: nautilus-cd-burner.c:1308
+msgid "Skip unreadable file?"
+msgstr "Onleesbaar bestand overslaan?"
+
+#: nautilus-cd-burner.c:1313
+msgid "Skip"
+msgstr "Overslaan"
+
+#: nautilus-cd-burner.c:1313
+msgid "Skip All"
+msgstr "Alle overslaan"
+
+#: nautilus-cd-burner.c:1334
+msgid "No files selected"
+msgstr "Geen bestanden geselecteerd"
+
+#: nautilus-cd-burner.c:1335
+msgid ""
+"You need to copy the files you want to write to disc to the CD/DVD Creator "
+"window. Would you like to open it now?"
+msgstr ""
+"U dient de bestanden die u naar schijf wilt branden te kopiëren naar het CD/"
+"DVD maker-venster."
+
+#: nautilus-cd-burner.c:1338
+msgid "Open CD/DVD Creator"
+msgstr "CD/DVD-maker openen"
+
+#: ncb.schemas.in.h:1
+msgid "Default burn speed"
+msgstr "Standaard brandsnelheid"
+
+#: ncb.schemas.in.h:2
+msgid "Default speed at which the media will be written."
+msgstr "Standaardsnelheid voor beschrijven van de media"
+
+#: ncb.schemas.in.h:3
+msgid "Directory for the temporary ISO images"
+msgstr "Map voor de tijdelijke ISO-beeldbestanden"
+
+#: ncb.schemas.in.h:4
+msgid ""
+"Directory used for the temporary ISO images, leave blank to use the default "
+"system temporary directory."
+msgstr ""
+"Map voor de tijdelijke ISO-beeldbestanden, laat leeg om de standaard "
+"tijdelijke map van het systeem te gebruiken"
+
+#: ncb.schemas.in.h:5
+msgid "Enable Burnproof option"
+msgstr "Burnproof-optie inschakelen"
+
+#: ncb.schemas.in.h:6
+msgid "Enable debug"
+msgstr "Debug inschakelen"
+
+#: ncb.schemas.in.h:7
+msgid "Enable overburn"
+msgstr "Overburn inschakelen"
+
+#: ncb.schemas.in.h:8
+msgid "Whether to allow the data to exceed the size of the physical medium."
+msgstr ""
+"Of de gegevens groter mogen zijn dan de grootte van het fysieke medium."
+
+#: ncb.schemas.in.h:9
+msgid "Whether to enable the debugging for CD Recording."
+msgstr "Of fouten opsporen ingeschakeld moet worden voor het opnemen van CD's."
+
+#: ncb.schemas.in.h:10
+msgid "Whether to use the Burnproof option available on some recorders."
+msgstr "Of de Burnproof-optie op sommige branders gebruikt moet worden."
+
+#~ msgid "Cancel write"
+#~ msgstr "Branden annuleren"
+
+#~ msgid "*"
+#~ msgstr "*"
+
+#~ msgid "Not enough space"
+#~ msgstr "Niet genoeg ruimte"
+
+#~ msgid "<b>Writing to CD. Please wait.</b>"
+#~ msgstr "<b>Bezig met schrijven naar CD. Even geduld.</b>"
+
+#~ msgid "Dummy write (debug build)"
+#~ msgstr "Dummy-schrijven (debug build)"
+
+#~ msgid "Eject CD when done"
+#~ msgstr "CD uitwerpen na voltooiing"
+
+#~ msgid "Erase CD"
+#~ msgstr "CD wissen"
+
+#~ msgid "Erase entire contents of CD before writing"
+#~ msgstr "Gehele inhoud van CD wissen voordat schrijven begint"
+
+#~ msgid "Keep the selected files so that you can use them for another CD"
+#~ msgstr ""
+#~ "De geselecteerde bestanden behouden zodat u ze voor een andere CD kunt "
+#~ "gebruiken"
+
+#~ msgid "Select a CD writer or image file"
+#~ msgstr "Selecteer een CD-schrijver of beeldbestand"
+
+#~ msgid "Target to write to:"
+#~ msgstr "Doel om naartoe te schrijven:"
+
+#~ msgid "When the write is done, eject the CD tray"
+#~ msgstr "CD uitwerpen wanneer schrijfoperatie is voltooid"
+
+#~ msgid "Please reload the CD in the CD writer."
+#~ msgstr "Plaats de CD opnieuw in de CD-schrijver."
+
+#~ msgid "Reload CD"
+#~ msgstr "Plaats CD opnieuw"
+
+#~ msgid "Please insert a blank CD in the CD writer."
+#~ msgstr "Plaats een lege CD in de CD-schrijver."
+
+#~ msgid "Insert blank CD"
+#~ msgstr "Plaats lege CD"
+
+#~ msgid "Please insert a blank CD-RW in the CD writer."
+#~ msgstr "Plaats een lege CD-RW in de CD-brander."
+
+#~ msgid "Insert blank CD-RW"
+#~ msgstr "Plaats lege CD-RW"
+
+#~ msgid "You have selected %d megabyte of files to be written to the CD."
+#~ msgstr ""
+#~ "U heeft %d Megabyte aan bestanden geselecteerd om naar CD te schrijven."
+
+#~ msgid "Are you sure you want to cancel?"
+#~ msgstr "Weet u zeker dat u wilt annuleren?"
+
+#~ msgid "Too many parameters to nautilus-cd-burner"
+#~ msgstr "Te veel parameters voor nautilus-cd-burner"
+
+#~ msgid ""
+#~ "You do not seem to have any CD recorder in your machine. Please verify "
+#~ "your setup."
+#~ msgstr ""
+#~ "Ogenschijnlijk heeft u geen CD-recorder in uw computer. Controller uw "
+#~ "instellingen."
+
+#~ msgid "No CD recorder available"
+#~ msgstr "Geen CD-recorder beschikbaar"
+
+#~ msgid "Create a CD that you can use with ordinary stereo equipment"
+#~ msgstr "Een CD aanmaken die u met gewone stereo-apparatuur kunt gebruiken"
+
+#~ msgid "Create a music CD"
+#~ msgstr "Een muziek-CD maken"
+
+#~ msgid "Factory for the nautilus-cd-burner context menu"
+#~ msgstr "Fabriek voor het nautilus-cd-burner contextmenu"
+
+#~ msgid "Nautilus context menu entries for CD burning"
+#~ msgstr "Nautilus contextmenu-items voor het branden van CD's"
+
+#~ msgid "nautilus-cd-burner context menu"
+#~ msgstr "nautilus-cd-burner contextmenu"
+
+#~ msgid "nautilus-cd-burner context menu factory"
+#~ msgstr "nautilus-cd-burner contextmenu-fabriek"
+
+#~ msgid "CD burning context menu items"
+#~ msgstr "contextmenu-items voor het branden van CD's"
+
+#, fuzzy
+#~ msgid "You have selected 185 megabyte of files to be written to the CD."
+#~ msgstr ""
+#~ "U heeft %d megabyte aan bestanden geselecteerd om naar CD te schrijven."
+
+#~ msgid ""
+#~ "<big>Write files to a CD recorder</big>\n"
+#~ "\n"
+#~ "You have selected 185 megabyte of files to be written to the CD."
+#~ msgstr ""
+#~ "<big>Bestanden naar een CD-recorder schrijven</big>\n"
+#~ "\n"
+#~ "U heeft 185 megabyte aan bestanden geselecteerd om naar CD te schrijven."

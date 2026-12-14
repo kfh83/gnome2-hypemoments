@@ -1,0 +1,30 @@
+;; From GConfClient
+
+(define-signal value-changed
+  (of-object "GConfClient")
+  (return-type "void")
+  (when "last")
+  (parameters
+    '("const-gchar*" "p0")
+    '("GConfValue*" "p1")
+  )
+)
+
+(define-signal unreturned-error
+  (of-object "GConfClient")
+  (return-type "void")
+  (when "last")
+  (parameters
+    '("GError*" "p0")
+  )
+)
+
+(define-signal error
+  (of-object "GConfClient")
+  (return-type "void")
+  (when "last")
+  (parameters
+    '("GError*" "p0")
+  )
+)
+

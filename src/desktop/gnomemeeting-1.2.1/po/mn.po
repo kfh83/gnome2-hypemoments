@@ -1,0 +1,4586 @@
+# translation of mn.po to Mongolian
+# This file is distributed under the same license as the PACKAGE package.
+# Copyright (C) 2004 THE PACKAGE'S COPYRIGHT HOLDER.
+# Sanlig Badral <badral@openmn.org>, 2004.
+# Mungun <d_mungun2000@yahoo.com>, 2004.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: mn\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-03-07 11:39+0100\n"
+"PO-Revision-Date: 2004-02-18 22:05+0100\n"
+"Last-Translator: Sanlig Badral <badral@openmn.org>\n"
+"Language-Team: Mongolian <openmn-gnome@lists.sf.net>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.3\n"
+
+#. Add the window icon and title
+#: gnomemeeting.desktop.in.h:1 src/main_window.cpp:3717
+#: src/main_window.cpp:3909
+msgid "GnomeMeeting"
+msgstr "Гномеуулзалт"
+
+#: gnomemeeting.desktop.in.h:2
+msgid "Talk to people over the Internet"
+msgstr "Интернэтээр хүмүүстэй ярилцах"
+
+#: gnomemeeting.desktop.in.h:3
+msgid "Videoconferencing"
+msgstr "Видео Чуулган"
+
+#: gnomemeeting.schemas.in.in.h:1
+msgid "1: 56Kbps, 2: ISDN, 3:DSL, 4: LAN, 5: Custom"
+msgstr ""
+"1: 56 кб/с, 2: АйЭсДиЭн, 3: ДиЭсЭл, 4: Компьютерийн дотоод сүлжээ ЛАН, 5: "
+"Зуршил"
+
+#: gnomemeeting.schemas.in.in.h:2
+msgid "Address of public IP detector"
+msgstr "Нийтийн АйПи таних хаяг"
+
+#: gnomemeeting.schemas.in.in.h:3
+msgid "Always forward calls to the given host"
+msgstr "Өгөгдсөн хост руу дуудлагыг үргэлж шилжүүл"
+
+#: gnomemeeting.schemas.in.in.h:4
+msgid "Audio input device"
+msgstr "Дууны оролтын төхөөрөмж"
+
+#: gnomemeeting.schemas.in.in.h:5
+msgid "Audio output device"
+msgstr "Дууны гаралтын төхөөрөмж"
+
+#: gnomemeeting.schemas.in.in.h:6
+msgid "Audio plugin"
+msgstr "Дууны залгагч (плуг ин)"
+
+#: gnomemeeting.schemas.in.in.h:7
+msgid "Automatic echo cancellation"
+msgstr "Автомат цуурай (эхо) хүчингүй"
+
+#: gnomemeeting.schemas.in.in.h:8 src/pref_window.cpp:716
+msgid "Automatically clear the text chat at the end of calls"
+msgstr "Дуудлагын төгсгөлд тэкст ярилцлагыг (чатыг) автоматаар устгана"
+
+#: gnomemeeting.schemas.in.in.h:9 src/pref_window.cpp:784
+msgid ""
+"Automatically reject or forward incoming calls if no answer is given after "
+"the specified amount of time (in seconds)"
+msgstr ""
+"Хэрэв тодорхой хугацааны (секунтээр) дараа ямар ч хариу өгөхгүй бол орж ирж "
+"буй дуулагыг автоматаар таслана эсвэл дамжуулна"
+
+#: gnomemeeting.schemas.in.in.h:10
+msgid ""
+"Automatically switch to fullscreen for images displayed in the main GUI at "
+"the beginning of the call"
+msgstr ""
+"Дуудлагын эхэнд үндсэн ГЮИ (график юзэр интерфейс)-д үзүүлсэн зургуудыг "
+"автоматаар дэлгэц дүүрэн болгоно"
+
+#: gnomemeeting.schemas.in.in.h:11
+msgid "Change the control panel section"
+msgstr "Удирдлагын хавтан (панел) хэсгийг солино"
+
+#: gnomemeeting.schemas.in.in.h:12
+msgid ""
+"Change the control panel section (4 means that the control panel is off)"
+msgstr ""
+"Удирдлагын хавтан (панел) хэсгийг солино (4 гэдэг нь удирдлагын хавтан "
+"(панел) ажиллагаагүй байна гэсэн үг)"
+
+#: gnomemeeting.schemas.in.in.h:13
+msgid ""
+"Choose the number of blocks (that have not changed) transmitted with each "
+"frame. These blocks fill in the background"
+msgstr ""
+"Фрэйм тус бүрээр дамжигдах блокын (өөрчлөгдөөгүй) дугаарыг сонгоно. Эдгээр "
+"блокууд нь дэвсгэрийг дүүргэдэг."
+
+#: gnomemeeting.schemas.in.in.h:14
+msgid "Clear inactive calls"
+msgstr "Идэвхигүй дуудлагуудыг цэвэрлэнэ"
+
+#: gnomemeeting.schemas.in.in.h:15 src/addressbook_window.cpp:974
+msgid "Comment"
+msgstr "Санал"
+
+#: gnomemeeting.schemas.in.in.h:16
+msgid ""
+"Connection will be established in Fast Start mode. Fast Start is a new way "
+"to start calls faster that was introduced in H.323v2. It is not supported by "
+"Netmeeting and using both Fast Start and H.245 Tunnelling can crash some "
+"versions of Netmeeting"
+msgstr ""
+"Холболт нь хурдан эхлэх горимд үүсгэгдэнэ. Хурдан эхлэх гэдэг нь H.323в2-т "
+"танилцуулагдсанаас хурдан эхлэх шинэ арга зам юм. Энэ нь СүлжээнийУулзалтаар "
+"(netmeeting) дэмжигддэггүй ба ХурданЭхлэх, H.245 Тунел цугтаа "
+"СүлжээнийУулзалтын зарим хувилбарт хэрэглэгдвэл эвдэрч болзошгүй."
+
+#: gnomemeeting.schemas.in.in.h:17
+msgid "Country code"
+msgstr "Улсын код"
+
+#: gnomemeeting.schemas.in.in.h:18
+msgid "DTMF sending"
+msgstr "ДиТиЭмЭф явуулах"
+
+#: gnomemeeting.schemas.in.in.h:19
+msgid "Display a popup window when receiving a call"
+msgstr "Дуудлага хүлээж авах үед хажуугийн цонхыг (попап) үзүүлнэ"
+
+#: gnomemeeting.schemas.in.in.h:20
+msgid "E-mail address"
+msgstr "И-мэйл хаяг"
+
+#: gnomemeeting.schemas.in.in.h:21
+msgid "Enable 'Fast Start'"
+msgstr "'Хурдан эхлэх'-ийг ажиллуулж эхлэх"
+
+#: gnomemeeting.schemas.in.in.h:22
+msgid "Enable H.245 tunnelling"
+msgstr "Эйч.245 сувагчлалыг ажиллуулж эхлэх"
+
+#: gnomemeeting.schemas.in.in.h:23
+msgid "Enable IP checking"
+msgstr "АйПи шалгалтыг ажиллуулж эхлэх"
+
+#: gnomemeeting.schemas.in.in.h:24
+msgid "Enable IP translation"
+msgstr "АйПи хөрвүүлэлтийг ажиллуулж эхлэх"
+
+#: gnomemeeting.schemas.in.in.h:25
+msgid "Enable STUN Support"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:26
+msgid "Enable bilinear filtering on displayed video"
+msgstr "Үзүүлсэн видео дээр шугаман бус шүүлтүүрийг ажиллуулж эхлэх"
+
+#: gnomemeeting.schemas.in.in.h:27
+msgid "Enable early H.245"
+msgstr "Өмнөх H.245-ийг идэвхтэй"
+
+#: gnomemeeting.schemas.in.in.h:28
+msgid ""
+"Enable or disable bilinear interpolation when rendering video images (this "
+"has no effect in fullscreen mode)"
+msgstr ""
+"Видео дүрсийг үзүүлж байх үеийн давхар шугаман засварыг ажиллуулж эхлэх "
+"эсвэл ажиллахгүй болгох"
+
+#: gnomemeeting.schemas.in.in.h:29
+msgid "Enable registering"
+msgstr "Бүртэлийг ажиллуулж эхлэх"
+
+#: gnomemeeting.schemas.in.in.h:30
+msgid "Enable silence detection"
+msgstr "Чимээгүйг танигчийг ажиллуулж эхлэх"
+
+#: gnomemeeting.schemas.in.in.h:31
+msgid "Enable video reception"
+msgstr "Видео уулзалтыг ажиллуулж эхлэх"
+
+#: gnomemeeting.schemas.in.in.h:32
+msgid "Enable video transmission"
+msgstr "Видео дамжуулалтыг ажиллуулж эхлэх"
+
+#: gnomemeeting.schemas.in.in.h:33
+msgid "Enter a comment about yourself for the user directory"
+msgstr "Хэрэглэгчийн директор дахь өөрийнхөө тухай тайлбарыг оруул"
+
+#: gnomemeeting.schemas.in.in.h:34
+msgid ""
+"Enter a valid URL to connect to a web application that outputs the public IP "
+"of your host"
+msgstr ""
+"Таны компьютерийн нийтийн АйПи хаягыг гаргадаг вэб программд холбогдох зөв "
+"УРЛ-ыг оруул"
+
+#: gnomemeeting.schemas.in.in.h:35
+msgid ""
+"Enter the public IP of your NAT/PAT router if you want to use IP "
+"translation. If you are registered to ils.seconix.com, GnomeMeeting will "
+"automatically fetch the public IP using the ILS service"
+msgstr ""
+"Хэрвээ АйПи хөрвүүлэгчийг ашиглахыг хүсэж байгаа бол таны ЭнЭйТи/ПиЭйТи (NAT/"
+"PAT) чиглүүлэгч (рутер)-ийн нийтийн АйПи хаягийг оруул. Хэрвээ ils.seconix."
+"com-д бүртгүүлсэн бол ГномеУулзалт нь АйЭлЭс (ILS) үйлчилгээг ашиглан "
+"нийтийн АйПи хаягыг автоматаар дуудна."
+
+#: gnomemeeting.schemas.in.in.h:36 src/pref_window.cpp:663
+msgid "Enter your e-mail address"
+msgstr "Өөрийнхөө и-мэйл хаягыг оруул"
+
+#: gnomemeeting.schemas.in.in.h:37 src/pref_window.cpp:649
+msgid "Enter your first name"
+msgstr "Өөрийнхөө нэрийг оруул"
+
+#: gnomemeeting.schemas.in.in.h:38
+msgid "Enter your last name"
+msgstr "Өөрийнхөө эцгийн нэрийг оруул"
+
+#: gnomemeeting.schemas.in.in.h:39
+msgid "Enter your location (country or city) for the user directory"
+msgstr ""
+"Хэрэглэгчийн директорт зориулсан өөрийнхөө байрлалыг (улс эсвэл хот) оруул"
+
+#: gnomemeeting.schemas.in.in.h:40
+msgid "First name"
+msgstr "Өөрийн нэр"
+
+#: gnomemeeting.schemas.in.in.h:41
+msgid "Forward calls to host"
+msgstr "Дуудлагыг хост руу илгээх"
+
+#: gnomemeeting.schemas.in.in.h:42
+msgid "Forward calls to the given host if busy"
+msgstr "Хэрэв завгүй бол дуулдагыг өгөгдсөн хост руу илгээнэ"
+
+#: gnomemeeting.schemas.in.in.h:43
+msgid "Forward calls to the given host if no answer"
+msgstr "Хэрэв хариу өгөхгүй бол дуулдагыг өгөгдсөн хост руу дамжуулна"
+
+#: gnomemeeting.schemas.in.in.h:44 src/pref_window.cpp:986
+msgid "Gatekeeper ID"
+msgstr "Гарц хянагчийн ТТ"
+
+#: gnomemeeting.schemas.in.in.h:45
+msgid "Gatekeeper alias"
+msgstr "Гарц хянагчийн нэршил"
+
+#: gnomemeeting.schemas.in.in.h:46
+msgid "Gatekeeper alias as primary alias"
+msgstr "Анхдагч нэршилтэй гарц хянагч"
+
+#: gnomemeeting.schemas.in.in.h:47 src/pref_window.cpp:985
+msgid "Gatekeeper host"
+msgstr "Гарц хянагчийн хост"
+
+#: gnomemeeting.schemas.in.in.h:48
+msgid "Gatekeeper password"
+msgstr "Гарцхянагчийн нууц үг"
+
+#: gnomemeeting.schemas.in.in.h:49
+msgid "Gateway/proxy host"
+msgstr "Гарц/прокси хост"
+
+#: gnomemeeting.schemas.in.in.h:50 src/pref_window.cpp:701
+msgid ""
+"If enabled, GnomeMeeting will start hidden provided that the notification "
+"area is present in the GNOME panel"
+msgstr ""
+"Хэрэв ажиллахад бэлэн бол ГномэУулзалт нь Гноме самбарт үзүүлсэн мэдэгдлийн "
+"талбар дор нууцлагдмал эхлэх болно. "
+
+#: gnomemeeting.schemas.in.in.h:51
+msgid ""
+"If enabled, a popup window will be displayed when receiving an incoming call"
+msgstr ""
+"Хэрэв ажиллахад бэлэн бол хажуугийн цонх нь орж ирж байгаа дуудлагыг авах "
+"үед дүрслэгддэг."
+
+#: gnomemeeting.schemas.in.in.h:52
+msgid ""
+"If enabled, all incoming calls will be forwarded to the host that is "
+"specified in the field below"
+msgstr ""
+"Хэрэв ажиллахад бэлэн бол доорхи талбарт тодорхойлогдсон хост руу орж ирж "
+"байгаа бүх дуудлага дамжуулагдана. "
+
+#: gnomemeeting.schemas.in.in.h:53
+msgid ""
+"If enabled, all incoming calls will be forwarded to the host that is "
+"specified in the field below if you already are in a call or if you are in "
+"Do Not Disturb mode"
+msgstr ""
+"Хэрэв ажиллахад бэлэн бол, мөн та дуудлаганд байгаа эсвэл саад болохыг "
+"хориглосон горимд байгаа бол хост руу орж ирж байгаа бүх дуудлага "
+"дамжуулагдана."
+
+#: gnomemeeting.schemas.in.in.h:54
+msgid ""
+"If enabled, all incoming calls will be forwarded to the host that is "
+"specified in the field below if you do not answer the call"
+msgstr ""
+"Хэрэв ажиллахад бэлэн бол, мөн та дуудлаганд хариу өгөхгүй байгаа бол хост "
+"руу орж ирж байгаа бүх дуудлага дамжуулагдана. "
+
+#: gnomemeeting.schemas.in.in.h:55
+msgid "If enabled, allows video to be received during a call"
+msgstr ""
+"Хэрэв ажиллахад бэлэн бол дуулагатай байх явцад видеог хүлээн авахыг "
+"зөвшөөрнө."
+
+#: gnomemeeting.schemas.in.in.h:56 src/pref_window.cpp:780
+msgid ""
+"If enabled, calls for which no audio and video has been received in the last "
+"30 seconds are automatically cleared"
+msgstr ""
+"Хэрэв ажиллахад бэлэн бол дуу, видеогүй хамгийн сүүлийн 30-н секундын "
+"дуудлага автоматаар устах болно."
+
+#: gnomemeeting.schemas.in.in.h:57
+msgid "If enabled, register with the selected user directory"
+msgstr ""
+"Хэрэв ажиллахад бэлэн бол сонгогдсон хэрэглэгчийн директороор бүртгэнэ."
+
+#: gnomemeeting.schemas.in.in.h:58 src/pref_window.cpp:699
+msgid ""
+"If enabled, the splash screen will be displayed when GnomeMeeting starts"
+msgstr ""
+"Хэрэв ажиллахад бэлэн бол ГномеУулзалтыг эхлэхэд цацах дэлгэц гарч ирнэ."
+
+#: gnomemeeting.schemas.in.in.h:59 src/pref_window.cpp:716
+msgid ""
+"If enabled, the text chat will automatically be cleared at the end of calls"
+msgstr ""
+"Хэрэв ажиллахад бэлэн бол дуудлагын төгсгөлд текстэн ярилцлага автоматаар "
+"цэвэрлэгдэнэ."
+
+#: gnomemeeting.schemas.in.in.h:60
+msgid "If enabled, use silence detection with the GSM and G.711 codecs"
+msgstr ""
+"Хэрэв ажиллахад бэлэн бол ЖиЭсЭм ба Жи.711 кодтой чимээгүй танигчийг "
+"хэрэглэнэ."
+
+#: gnomemeeting.schemas.in.in.h:61
+msgid "If enabled, video is transmitted during a call"
+msgstr "Хэрэв ажиллахад бэлэн бол дуудлага хийх явцад видео дамжуулагдана."
+
+#: gnomemeeting.schemas.in.in.h:62
+msgid ""
+"If enabled, your details are shown to people browsing the user directory. If "
+"disabled, you are not visible to users browsing the user directory, but they "
+"can still use the callto URL to call you"
+msgstr ""
+"Хэрэв ажиллахад бэлэн бол хэрэглэгчийн директороор хуваарилагдан хүмүүст "
+"таны нарийн мэдээлэл харагдана."
+
+#: gnomemeeting.schemas.in.in.h:63
+msgid "Incoming call mode"
+msgstr "Дуудлага орж ирэх горим"
+
+#: gnomemeeting.schemas.in.in.h:64
+msgid "Kind of network selected in the druid"
+msgstr "Сонгогдсон сүлжээ"
+
+#: gnomemeeting.schemas.in.in.h:65
+msgid "Last name"
+msgstr "Эцгийн нэр"
+
+#: gnomemeeting.schemas.in.in.h:66
+msgid "Listen port"
+msgstr "Чагнах порт"
+
+#: gnomemeeting.schemas.in.in.h:67
+msgid "Local video window size"
+msgstr "Өөрийн видео цонхны хэмжээ"
+
+#: gnomemeeting.schemas.in.in.h:68 src/addressbook_window.cpp:1028
+msgid "Location"
+msgstr "Байрлал"
+
+#: gnomemeeting.schemas.in.in.h:69
+msgid "Maximum jitter buffer"
+msgstr "jitter буферийн дээд хэмжээ"
+
+#: gnomemeeting.schemas.in.in.h:70
+msgid "Maximum video bandwidth"
+msgstr "Хамгийн их видео зурвас"
+
+#: gnomemeeting.schemas.in.in.h:71
+msgid "Minimum jitter buffer"
+msgstr "jitter буферийн доод хэмжээ"
+
+#: gnomemeeting.schemas.in.in.h:72
+msgid "Minimum transmitted video quality"
+msgstr "Хамгийн бага дамжуулагдсан видео чанар"
+
+#: gnomemeeting.schemas.in.in.h:73
+msgid "Missed calls history"
+msgstr "Аваагүй дуудлагын жагсаалт"
+
+#: gnomemeeting.schemas.in.in.h:74
+msgid "No answer timeout"
+msgstr "Хариу өгөөгүй хугацааны завсар"
+
+#: gnomemeeting.schemas.in.in.h:75
+msgid "Number of frames for G.711"
+msgstr "Жи.711-ийн хүрээний дугаар"
+
+#: gnomemeeting.schemas.in.in.h:76
+msgid "Number of frames for GSM"
+msgstr "ЖиЭсЭм-ийн хүрээний дугаар"
+
+#: gnomemeeting.schemas.in.in.h:77
+msgid "Number of frames transmitted in each packet for the G.711 codec"
+msgstr "Жи.711-ийн пакет бүрт дамжуулагддаг хүрээний дугаар"
+
+#: gnomemeeting.schemas.in.in.h:78
+msgid "Number of frames transmitted in each packet for the GSM codec"
+msgstr "ЖиЭсЭм-ийн пакет бүрт дамжуулагддаг хүрээний дугаар"
+
+#: gnomemeeting.schemas.in.in.h:79
+msgid "Output device type"
+msgstr "Гаралтын төхөөрөмжийн төрөл"
+
+#: gnomemeeting.schemas.in.in.h:80 src/pref_window.cpp:709
+msgid "Place windows displaying video above other windows during calls"
+msgstr ""
+"Дуудлагын үед дээрх цонхноос бусад гарч байгаа видео цонхуудыг байрлуул."
+
+#: gnomemeeting.schemas.in.in.h:81
+msgid "Placed calls history"
+msgstr "Байршсан дуудлагын жагсаалт"
+
+#: gnomemeeting.schemas.in.in.h:82 src/pref_window.cpp:1855
+msgid "Play busy tone"
+msgstr "Завгүйн ая эгшиглэнэ"
+
+#: gnomemeeting.schemas.in.in.h:83 src/pref_window.cpp:1846
+msgid "Play ring tone"
+msgstr "Хонхны ая тоглуулна"
+
+#: gnomemeeting.schemas.in.in.h:84 src/pref_window.cpp:1837
+msgid "Play sound on incoming calls"
+msgstr "Ирж буй дуудлагын чимээг тоглуулах"
+
+#: gnomemeeting.schemas.in.in.h:85
+msgid "Position of the local video window"
+msgstr "Өөрийн видео цонхны байршил"
+
+#: gnomemeeting.schemas.in.in.h:86
+msgid "Position on the screen of the PC-To-Phone window"
+msgstr "ПиСи_Утас цонхны дэлгэцэндэх байршил"
+
+#: gnomemeeting.schemas.in.in.h:87
+msgid "Position on the screen of the address book window"
+msgstr "Хаягны дэвтэрийн дэлгэцэндэх байршил"
+
+#: gnomemeeting.schemas.in.in.h:88
+msgid "Position on the screen of the calls history window"
+msgstr "Дэлгэцэн дээрх дуудсан жагсаалтын цонхны байршил"
+
+#: gnomemeeting.schemas.in.in.h:89
+msgid "Position on the screen of the druid window"
+msgstr "Дэлгэцэн дээрх үндсэн цонхны байршил"
+
+#: gnomemeeting.schemas.in.in.h:90
+msgid "Position on the screen of the log window"
+msgstr "Дэлгэцэн дээрх лог цонхны байршил"
+
+#: gnomemeeting.schemas.in.in.h:91
+msgid "Position on the screen of the main window"
+msgstr "Дэлгэцэн дээрх үндсэн цонхны байршил"
+
+#: gnomemeeting.schemas.in.in.h:92
+msgid "Position on the screen of the preferences window"
+msgstr "Дэлгэцэн дээрх давуу эрхтэй цонхны байршил"
+
+#: gnomemeeting.schemas.in.in.h:93
+msgid "Public IP of the NAT/PAT router"
+msgstr "ЭнЭйТи/ПиЭйТи чиглүүлэгчийн нийтийн АйПи"
+
+#: gnomemeeting.schemas.in.in.h:94
+msgid "Received calls history"
+msgstr "Хүлээж авсан дуудлагын жагсаалт"
+
+#: gnomemeeting.schemas.in.in.h:95
+msgid "Registering method"
+msgstr "Бүртгэх арга зам"
+
+#: gnomemeeting.schemas.in.in.h:96
+#, fuzzy
+msgid "Registration timeout"
+msgstr "Бүртгэх арга зам"
+
+#: gnomemeeting.schemas.in.in.h:97
+msgid "Remote video window position"
+msgstr "Нөгөө талын видео цонхны байршил"
+
+#: gnomemeeting.schemas.in.in.h:98
+msgid "Remote video window size"
+msgstr "Нөгөө талын видео цонхны хэмжээ"
+
+#: gnomemeeting.schemas.in.in.h:99
+msgid "Revision of the schema file"
+msgstr "Бүдүүвч файлын шалгалт"
+
+#: gnomemeeting.schemas.in.in.h:100 src/pref_window.cpp:1118
+msgid "Select the audio input device to use"
+msgstr "Хэрэглэх дууны оролтын төхөөрөмжөө сонгоно уу."
+
+#: gnomemeeting.schemas.in.in.h:101 src/pref_window.cpp:1111
+msgid "Select the audio output device to use"
+msgstr "Хэрэглэх дууны гаралтын төхөөрөмжөө сонгоно уу."
+
+#: gnomemeeting.schemas.in.in.h:102
+#, fuzzy
+msgid "Select the audio output device to use for the ring sound event."
+msgstr "Хэрэглэх дууны гаралтын төхөөрөмжөө сонгоно уу."
+
+#: gnomemeeting.schemas.in.in.h:103 src/pref_window.cpp:1195
+msgid ""
+"Select the format for video cameras (does not apply to most USB cameras)"
+msgstr "Видео камерын форматыг сонгоно уу. (Ихэнхи ЮЭсБи камер хамаараагүй)"
+
+#: gnomemeeting.schemas.in.in.h:104 src/pref_window.cpp:1193
+msgid ""
+"Select the transmitted video size: Small (QCIF 176x144) or Large (CIF "
+"352x288)"
+msgstr ""
+"Дамжуулагдах видео хэмжээг сонго: Жижиг (КюСиАйЭф 176х144) эсвэл том (СиАйЭф "
+"352х288)"
+
+#: gnomemeeting.schemas.in.in.h:105 src/pref_window.cpp:1187
+msgid ""
+"Select the video input device to use. If an error occurs when using this "
+"device a test picture will be transmitted."
+msgstr ""
+"Хэрэглэх видео оролтын төхөөрөмжөө сонго. Хэрэв туршилтын зураг дамжуулахад "
+"төхөөрөмжид алдаа гарвал."
+
+#: gnomemeeting.schemas.in.in.h:106
+msgid "Show chat window"
+msgstr "Чатын цонхыг үзүүл"
+
+#: gnomemeeting.schemas.in.in.h:107
+msgid "Show my details to other registered users"
+msgstr "Бусад бүртгэгдсэн хэрэглэгчдэд миний нарийн мэдээллийг үзүүл"
+
+#: gnomemeeting.schemas.in.in.h:108
+msgid "Show splash screen at startup"
+msgstr "Эхлэхэд дэлгэж дүүрэн үзүүл"
+
+#: gnomemeeting.schemas.in.in.h:109
+msgid "Show the chat window in the main window"
+msgstr "Үндсэн цонхонд ярилцлагын цонхыг үзүүл"
+
+#: gnomemeeting.schemas.in.in.h:110
+msgid "Size of the PC-To-Phone window"
+msgstr "ПиСи_Утас цонхны хэмжээ"
+
+#: gnomemeeting.schemas.in.in.h:111
+msgid "Size of the address book window"
+msgstr "Хаягны дэвтэр цонхны хэмжээ"
+
+#: gnomemeeting.schemas.in.in.h:112
+msgid "Size of the calls history window"
+msgstr "Дуудлагын жагсаалтын цонхны хэмжээ"
+
+#: gnomemeeting.schemas.in.in.h:113
+msgid "Size of the druid window"
+msgstr "Лог цонхны хэмжээ"
+
+#: gnomemeeting.schemas.in.in.h:114
+msgid "Size of the log window"
+msgstr "Лог цонхны хэмжээ"
+
+#: gnomemeeting.schemas.in.in.h:115
+msgid "Size of the preferences window"
+msgstr "Давуу эрхтэй цонхны хэмжээ"
+
+#: gnomemeeting.schemas.in.in.h:116
+msgid "Start hidden"
+msgstr "Нууцаар эхэлнэ"
+
+#: gnomemeeting.schemas.in.in.h:117 src/main_window.cpp:1143
+#: src/main_window.cpp:1649 src/main_window.cpp:1674
+msgid "Switch to fullscreen"
+msgstr "Бүтэн дэлгэц рүү шилжүүлнэ"
+
+#: gnomemeeting.schemas.in.in.h:118
+msgid "TCP port range"
+msgstr "ТиСиПи портны хүрээ"
+
+#: gnomemeeting.schemas.in.in.h:119
+msgid "The Audio Codecs List"
+msgstr "Дууны кодлогчийн жагсаалт"
+
+#: gnomemeeting.schemas.in.in.h:120 src/pref_window.cpp:1126
+msgid ""
+"The Automatic Echo Cancellation level: Off, Low, Medium, High, Automatic "
+"Gain Compensation. Choosing Automatic Gain Compensation modulates the volume "
+"for best quality."
+msgstr ""
+"Автомат Цуурай Цуцлах төвшин: хаах, бага, дунд, дээд, Автомат Гайн Нөхвөр. "
+"Автомат Гайн Нөхвөрийг сонгосноор дээд чанарын дууг модуляц хийнэ."
+
+#: gnomemeeting.schemas.in.in.h:121 src/pref_window.cpp:999
+msgid ""
+"The Gatekeeper alias to use when registering (string, or E164 ID if only "
+"0123456789#)"
+msgstr ""
+"Гарц хянагчийн зохиомол нэр нь бүртгэлийн үед ч хэрэглэдэг (тэмдэгт мөр, "
+"эсвэл И164 дугаар зөвхөн 0123456789# үед)"
+
+#: gnomemeeting.schemas.in.in.h:122 src/pref_window.cpp:997
+msgid "The Gatekeeper host to register with"
+msgstr "Гарц хянагч хосттой цуг бүртгэнэ."
+
+#: gnomemeeting.schemas.in.in.h:123 src/pref_window.cpp:995
+msgid "The Gatekeeper identifier to register with"
+msgstr "Гарц хянагч танигчтай цуг бүртгэнэ."
+
+#: gnomemeeting.schemas.in.in.h:124 src/pref_window.cpp:1002
+msgid ""
+"The Gatekeeper password to use for H.235 authentication to the Gatekeeper"
+msgstr ""
+"Гарц хянагчийн нууц үг нь гарц хянагч дахь Эйч.235-ийн хувьд хэрэглэдэг"
+
+#: gnomemeeting.schemas.in.in.h:125 src/pref_window.cpp:1027
+msgid ""
+"The Gateway host is the host to use to do H.323 calls through a gateway that "
+"will relay calls"
+msgstr ""
+"Гарц хянагчийн хост бол дуулага дамжуулах гарцаар дамжиж байгаа Эйч.323 "
+"дуудлагыг хийхэд хэрэглэх хост юм."
+
+#: gnomemeeting.schemas.in.in.h:126
+#, fuzzy
+msgid "The STUN Server"
+msgstr "Шинэ Сервер"
+
+#: gnomemeeting.schemas.in.in.h:127 src/pref_window.cpp:1059
+msgid ""
+"The STUN server to use for STUN Support. STUN is a technic that permits to "
+"go through some types of NAT gateways."
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:128
+msgid ""
+"The audio plugin that will be used to detect the devices and manage them"
+msgstr "Төхөөрөмжүүд, түүний удирдлагыг танихад хэрэглэгдэх аудио залгагч."
+
+#: gnomemeeting.schemas.in.in.h:129
+msgid "The busy tone sound"
+msgstr "Завгүйг илтгэх ая"
+
+#: gnomemeeting.schemas.in.in.h:130
+msgid ""
+"The chosen sound will be played at the end of calls or calling somebody who "
+"is busy, if enabled"
+msgstr ""
+"Хэрэв ажиллах боломжтой бол дуудсан хэрэглэгч завгүй үед эсвэл дуудлагын "
+"төгсгөлд сонгосон ая эгшиглэнэ."
+
+#: gnomemeeting.schemas.in.in.h:131
+msgid "The chosen sound will be played on incoming calls, if enabled"
+msgstr "Хэрэв ажиллах боломжтой бол дуудлага орж ирэхэд сонгосон ая эгшиглэнэ."
+
+#: gnomemeeting.schemas.in.in.h:132
+msgid "The chosen sound will be played when calling somebody, if enabled"
+msgstr ""
+"Хэрэв ажиллах боломжтой бол хэрэглэгчийг дуудах үед сонгосон ая эгшиглэнэ."
+
+#: gnomemeeting.schemas.in.in.h:133
+msgid "The default video view"
+msgstr "Үндсэн видео харагдалт"
+
+#: gnomemeeting.schemas.in.in.h:134
+msgid ""
+"The default video view (0: Local, 1: Remote, 2: Both incrusted, 3: Both with "
+"local video in a separate window, 4: Both)"
+msgstr ""
+"Стандарт видео харагдалт (0: Дотоод, 1: Бусдынх, 2: Хоёулаа ороогүй, 3: "
+"Тусгаарлагдсан цонхонд дотоод видеотой цугтаа, 4: Хоёулаа)"
+
+#: gnomemeeting.schemas.in.in.h:135
+msgid "The history of the last 100 missed calls"
+msgstr "Сүүлийн орхигдсон 100 дуудлагын жагсаалт"
+
+#: gnomemeeting.schemas.in.in.h:136
+msgid "The history of the last 100 placed calls"
+msgstr "Сүүлийн байршсан 100 дуудлагын жагсаалт"
+
+#: gnomemeeting.schemas.in.in.h:137
+msgid "The history of the last 100 received calls"
+msgstr "Сүүлийн хүлээн авсан 100 дуудлагын жагсаалт"
+
+#: gnomemeeting.schemas.in.in.h:138 src/pref_window.cpp:755
+msgid "The host where calls should be forwarded to in the cases selected above"
+msgstr "Дээр сонгогдсон нөхцлүүдэд дамжуулагдах дуудлагын хост."
+
+#: gnomemeeting.schemas.in.in.h:139 src/pref_window.cpp:1198
+msgid ""
+"The image to transmit if \"Picture\" is selected as video plugin or if the "
+"opening of the device fails. Leave blank to use the default GnomeMeeting "
+"logo."
+msgstr ""
+"Дамжуулах дүр нь төхөөрөмжийг нээх явцад бүтэлгүйтэх эсвэл сонгосон \"Зураг"
+"\" нь видео залгагчтай бол ГномеУулзалтын үндсэн лого г ашиглахаар хоосоноор "
+"нь үлдээ. "
+
+#: gnomemeeting.schemas.in.in.h:140
+msgid "The incoming call sound"
+msgstr "Орж ирж байгаа дуудлагын эгшиг"
+
+#: gnomemeeting.schemas.in.in.h:141
+#, fuzzy
+msgid "The local zoom value"
+msgstr "Томруулагч утга"
+
+#: gnomemeeting.schemas.in.in.h:142
+msgid "The maximum jitter buffer size for audio reception (in ms)"
+msgstr "Дуу хүлээн авах jitter буферийн дээд хэмжээ(нэгж мс дэх)"
+
+#: gnomemeeting.schemas.in.in.h:143
+msgid ""
+"The maximum video bandwidth in kbytes/s. The video quality and the number of "
+"transmitted frames per second will be dynamically adjusted above their "
+"minimum during calls to try to minimize the bandwidth to the given value"
+msgstr ""
+"Кбайт/с дэх видео зурвасын дээд хэмжээ. Дуудлагагын явцад нэгж хугацаанд "
+"дамжуулагдсан хүрээний тоо ба видеоний чанар нь өгөгдсөн утгатай динамикаар "
+"тааруулагдаж байна. "
+
+#: gnomemeeting.schemas.in.in.h:144
+msgid "The minimum jitter buffer size for audio reception (in ms)"
+msgstr "Дуу хүлээн авах jitter буферийн доод хэмжээ(нэгж мс дэх)"
+
+#: gnomemeeting.schemas.in.in.h:146
+#, no-c-format
+msgid ""
+"The minimum transmitted video quality to keep when trying to minimize the "
+"used bandwidth: choose 100% on a LAN for the best quality, 1% being the "
+"worst quality"
+msgstr ""
+"Ашигласан зурвасыг багасгах үед үргэлжлүүлэн дамжуулагдсан видеоний доод "
+"чанар. ЛАН ыг ашиглахад 100% дээд чанар, 1% нь доод чанар."
+
+#: gnomemeeting.schemas.in.in.h:147 src/pref_window.cpp:1128
+msgid ""
+"The output device type is the type of device connected to your Quicknet "
+"card. It can be either a POTS (Plain Old Telephone System) or a headset."
+msgstr ""
+"Таны ХурданСүлжээ kартанд холбогдсон төхөөрөмжийн төрөл нь гаралтын "
+"төхөөрөмжийн төрөлийг тодорхойлно. Энэ нь чихэвч эсвэл ПиӨүТиЭс(энгийн "
+"хуучин телефон) байна."
+
+#: gnomemeeting.schemas.in.in.h:148
+msgid ""
+"The port to listen to for incoming connections. GnomeMeeting needs to be "
+"restarted for the new value to take effect."
+msgstr ""
+"Ирж холболтыг чагнах порт.Үр дүнтэй болгохын тулд шинэ утгаар ГномеУулзалтыг "
+"эхлүүлэх хэрэгтэй"
+
+#: gnomemeeting.schemas.in.in.h:149
+msgid "The position of the local video window"
+msgstr "Дотоод видео цонхны байршил"
+
+#: gnomemeeting.schemas.in.in.h:150
+msgid "The position of the remote video window"
+msgstr "Гадаад видео цонхны байршил"
+
+#: gnomemeeting.schemas.in.in.h:151
+msgid ""
+"The prefix that will be used to save pictures of the conversation. That "
+"prefix is followed by the snapshot number."
+msgstr ""
+"Ярилцлагын зургийг хадгалахад үндсэн нэр. Нэрийн дараа зургийн дугаар орж "
+"ирнэ."
+
+#: gnomemeeting.schemas.in.in.h:152
+msgid ""
+"The range of TCP ports beside the listen_port that GnomeMeeting will use for "
+"the H.245 channel. You can change the TCP port range if you are using IP "
+"translation and if you need to have several GnomeMeeting running behind your "
+"NAT/PAT router. GnomeMeeting needs to be restarted for the new values to "
+"take effect. This port range has no effect if both participants to the "
+"conference are using H.245 Tunneling."
+msgstr ""
+"ГномеУулзалт нь H.245 сувгийг ашиглахад чагнах портийн ойролцоох ТиСиПи "
+"хязгаар. Хэрэв та АйПи хөрвүүлэгч ашиглаж байвал эсвэл та ЭнЭйТи/ПиЭйТи "
+"чиглүүлэгчийн ард ажиллаж байх ГномеУулзалт хэрэгтэй бол энэ хязгаарыг "
+"өөрчилж болно. Үр дүнг үзэхийн тулд ГномеУулзалтыг шинэ утгаар эхлүүлнэ үү. "
+"Хэрэв хурлын бүх оролцогч H.245 сувгийг ашиглаж байвал дээрх хязгаар нь "
+"хамааралгүй болно."
+
+#: gnomemeeting.schemas.in.in.h:153
+msgid ""
+"The range of UDP ports that GnomeMeeting will use for RTP (audio and video "
+"communication channels). You can change the UDP port range if you are using "
+"IP translation and if you need to have several GnomeMeeting running behind "
+"your NAT/PAT router. GnomeMeeting needs to be restarted for the new values "
+"to take effect."
+msgstr ""
+"ГномеУулзалт ЭрТиПи(дуу видео холболтын суваг) г ашиглах ЮДиПи портны "
+"хязгаар. Хэрэв та АйПи хөрвүүлэгч ашиглаж байвал эсвэл та НАТ/ПАТ "
+"чиглүүлэгчийн ард ажиллаж байх ГномеУулзалт хэрэгтэй бол ЮДиПи портны "
+"хязгаарыг өөрчилж болно. Үр дүнг үзэхийн тулд ГномеУулзалтыг шинэ утгаар "
+"эхлүүлнэ үү."
+
+#: gnomemeeting.schemas.in.in.h:154
+msgid ""
+"The range of UDP ports that GnomeMeeting will use when registering to "
+"gatekeepers. You can change the UDP port range if you are using IP "
+"translation and if you need to have several GnomeMeeting running behind your "
+"NAT/PAT router. GnomeMeeting needs to be restarted for the new values to "
+"take effect. This port range has no effect if you are not registering to a "
+"gatekeeper."
+msgstr ""
+"ГномеУулзалт нь гарцын хянагчид бүртгүүлэх ЮДиПи портны хязгаар. Хэрэв та "
+"АйПи хөрвүүлэгч ашиглаж байвал эсвэл та НАТ/ПАТ чиглүүлэгчийн ард ажиллаж "
+"байх ГномеУулзалт хэрэгтэй бол ЮДиПи портны хязгаарыг өөрчилж болно. Үр дүнг "
+"үзэхийн тулд ГномеУулзалтыг шинэ утгаар эхлүүлнэ үү. Хэрэв та гарцых "
+"хянагчид бүртгүүлээгүй бол дээрх хязгаар нь хамааралгүй болно."
+
+#: gnomemeeting.schemas.in.in.h:155 src/pref_window.cpp:1010
+msgid "The registering method to use"
+msgstr "Ашиглах бүртгэлийн арга"
+
+#: gnomemeeting.schemas.in.in.h:156
+#, fuzzy
+msgid "The remote zoom value"
+msgstr "Томруулагч утга"
+
+#: gnomemeeting.schemas.in.in.h:157
+msgid "The ring tone sound"
+msgstr "Хонхны ая"
+
+#: gnomemeeting.schemas.in.in.h:158
+msgid "The save prefix"
+msgstr "Угтварыг хадгалах"
+
+#: gnomemeeting.schemas.in.in.h:159
+msgid "The size of the local video window"
+msgstr "Дотоод видео цонхны хэмжээ"
+
+#: gnomemeeting.schemas.in.in.h:160
+msgid "The size of the remote video window"
+msgstr "Нөгөө талын видео цонхны хэмжээ"
+
+#: gnomemeeting.schemas.in.in.h:161
+msgid ""
+"The sound that will be played at the end of calls or when calling somebody "
+"who is busy, if enabled"
+msgstr ""
+"Завгүй хүний дуудлагын үед эсвэл дуудлагын төгсгөлд тоглогдох ая (хэрэв "
+"идэвхжисэн бол)"
+
+#: gnomemeeting.schemas.in.in.h:162
+msgid "The sound that will be played on incoming calls, if enabled"
+msgstr "Ирж буй дуудлагын үед тоглогдох ая."
+
+#: gnomemeeting.schemas.in.in.h:163
+msgid "The sound that will be played when calling somebody, if enabled"
+msgstr "Дуудах үед тоглогдох ая (хэрэв идэвхижсэн бол)"
+
+#: gnomemeeting.schemas.in.in.h:164 src/pref_window.cpp:1006
+msgid ""
+"The time after which GnomeMeeting will renew its registration with the "
+"gatekeeper"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:165
+msgid "The two-letter country code of your country (e.g.: BE, UK, FR, DE, ...)"
+msgstr "Танай улсын 2 тэмдэгт улсын код (ж нь: BE, UK, FR, DE, ...)."
+
+#: gnomemeeting.schemas.in.in.h:166
+msgid "The user directory server to register with"
+msgstr "Сервэрт бүртгэгдэх хэрэглэгчийн директор."
+
+#: gnomemeeting.schemas.in.in.h:167 src/pref_window.cpp:1191
+msgid "The video channel number to use (to select camera, tv or other sources)"
+msgstr "Ашиглах видео сувгийн тоо ( камер, ТV, болон бусад эд )"
+
+#: gnomemeeting.schemas.in.in.h:168 src/pref_window.cpp:1175
+msgid ""
+"The video plugin that will be used to detect the devices and manage them"
+msgstr "Төхөөрөмжийг илрүүлэх болон тэднийг удирдах видео залгагч."
+
+#: gnomemeeting.schemas.in.in.h:169
+msgid ""
+"The way to react to incoming calls: 0 displays a popup, 1 automatically "
+"answers the call, 2 automatically rejects the call and 3 forwards the call "
+"to the given URL, if any"
+msgstr ""
+"Ирж буй дуудлаганд хандах: 0 дэлгэцэнд цонх үүсгэх, 1 автомат хариулт, 2 "
+"автомат татгалзал, 3 өгөгдсөн URL хаягруу илгээх."
+
+#: gnomemeeting.schemas.in.in.h:170
+msgid "The zoom value"
+msgstr "Томруулагч утга"
+
+#: gnomemeeting.schemas.in.in.h:171
+#, fuzzy
+msgid ""
+"The zoom value to apply to images displayed in the local video window (can "
+"be 0.50, 1.00, or 2.00)"
+msgstr "Дүрийг үндсэн ГУИ д үзүүлэх харицаа ( 0.50, 1.00, 2.00)."
+
+#: gnomemeeting.schemas.in.in.h:172
+msgid ""
+"The zoom value to apply to images displayed in the main GUI (can be 0.50, "
+"1.00, or 2.00)"
+msgstr "Дүрийг үндсэн ГУИ д үзүүлэх харицаа ( 0.50, 1.00, 2.00)."
+
+#: gnomemeeting.schemas.in.in.h:173
+#, fuzzy
+msgid ""
+"The zoom value to apply to images displayed in the remote video window (can "
+"be 0.50, 1.00, or 2.00)"
+msgstr "Дүрийг үндсэн ГУИ д үзүүлэх харицаа ( 0.50, 1.00, 2.00)."
+
+#: gnomemeeting.schemas.in.in.h:174
+msgid ""
+"This enables H.245 Tunnelling mode. In H.245 Tunnelling mode H.245 messages "
+"are encapsulated into the the H.225 channel (port 1720). This saves one TCP "
+"connection during calls. H.245 Tunnelling was introduced in H.323v2 and "
+"Netmeeting does not support it. Using both Fast Start and H.245 Tunnelling "
+"can crash some versions of Netmeeting."
+msgstr ""
+"H.245 Tунел горим. Энэ горимд H.245 зурвасууд Н.245 сувгуур (порт 1720) "
+"шахагдана.Дуудлагын үед ТиСиПи холболт хадгалагдана. H.245 Тунел нь Н.323ү2 "
+"д танилцуулагдсан ба СүлжээнийУулзалтаар дэмжигдээгүй. Хурдан эхлэх ба Н.245 "
+"Тунел цугтаа СүлжээнийУулзалтын зарим хувилбарт хэрэглэгдвэл эвдэрч "
+"болзошгүй."
+
+#: gnomemeeting.schemas.in.in.h:175 src/pref_window.cpp:963
+msgid "This enables H.245 early in the setup"
+msgstr "Суулгаж эхлэхэд Н.245 нь идэвхжүүлнэ."
+
+#: gnomemeeting.schemas.in.in.h:176
+msgid ""
+"This enables IP checking from seconix.com and fills the IP in the public IP "
+"of the NAT/PAT gateway field of GnomeMeeting. The returned IP is only used "
+"when IP Translation is enabled. If you disable IP checking, you will have to "
+"manually enter the IP of your gateway in the GnomeMeeting preferences"
+msgstr ""
+"seconix.com ийн АйПи шалгалтын идэвхжүүлэх ба ГномеУулзалтын гарцын талбарын "
+"ЭнЭйТи/ПиЭйТи ын нийтийн АйПи г дүүргэнэ. Буцах АйПи нь АйПи хөрвүүлэлт "
+"идэвхжих үед хэрэглэгдэнэ. Хэрэв АйПи шалгалтыг идэвхгүй болговол "
+"ГномеУулзалтын тохиргоондох гарцын АйПи г оруулах хэрэгтэй."
+
+#: gnomemeeting.schemas.in.in.h:177
+msgid ""
+"This enables IP translation. IP translation is useful if GnomeMeeting is "
+"running behind a NAT/PAT router. You have to put the public IP of the router "
+"in the field below. If you are registered to ils.seconix.com, GnomeMeeting "
+"will automatically fetch the public IP using the ILS service. If your router "
+"natively supports H.323, you can disable this"
+msgstr ""
+"АйПи хөрвүүлэлтийг идэвхжүүлнэ. ГномеУулзалт нь ЭнЭйТи/ПиЭйТи чиглүүлэгчийн "
+"ард ажиллаж байвал АйПи хөрвүүлэгч нь үр дүнтэй. Доорх зайд чиглүүлэгчийн "
+"нийтийн АйПи г оруулах хэрэгтэй. Хэрэв та ils.seconix.com д бүртгэлтэй бол "
+"ГномеУулзалт нь ILS үйлчилгээг хэрэглэж буй нийтийн АйПи г автоматаар олно. "
+"Хэрэв таны чиглүүлэгч Н.323 хэрэглэдэг бол дээрхийг идэвхгүйжүүлнэ үү."
+
+#: gnomemeeting.schemas.in.in.h:178 src/pref_window.cpp:1057
+msgid ""
+"This enables STUN Support. STUN is a technic that permits to go through some "
+"types of NAT gateways."
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:179
+msgid ""
+"This permits to set the mode for DTMFs sending. The values can be \"All"
+"\" (0), \"None\" (1), \"rfc2833\" (2), \"Signal\" (3) or \"String\" (4) "
+"(default is \"All\"). Choosing other values than \"All\", \"String\" or "
+"\"rfc2833\" disables the Text Chat"
+msgstr ""
+"ДиТиЭмЭф ийн явуулах горимын тохиргоог зөвшөөрнө. Даруух утгуудыг авна "
+"\"Бүгд \" (0), \"Хоосон\" (1), \"rfc2833\" (2), \"Дохио\" (3),  \"Тэмдэгт мөр"
+"\" (4) (үндсэн утга \"Бүгд\").  \"Бүгд\", \"Тэмдэгт мөр\" \"rfc2833\" өөс "
+"бусад утгыг сонговол Бичгэн Чат идэвхгүй болно."
+
+#: gnomemeeting.schemas.in.in.h:180
+msgid "Transmitted background blocks"
+msgstr "Дамжуулагдсан дэвсгэр хэсэг"
+
+#: gnomemeeting.schemas.in.in.h:181
+msgid "UDP port range"
+msgstr "UDP порт хязгаар"
+
+#: gnomemeeting.schemas.in.in.h:182
+msgid "Use the gateway"
+msgstr "Гол гарцыг хэрэглэнэ"
+
+#: gnomemeeting.schemas.in.in.h:183 src/pref_window.cpp:1029
+msgid "Use the specified gateway to do calls"
+msgstr "Дуудлага хийхээр тусгайлагдсан гарцыг ашиглах"
+
+#: gnomemeeting.schemas.in.in.h:184
+msgid ""
+"Use this option to ensure the above alias is used as the primary alias when "
+"registering with a gatekeeper. This may be required if your gatekeeper can "
+"only perform authentication using the first alias in the list"
+msgstr ""
+"Дээрх нэршилийг гарцынхянагчид энгийн нэршилээр бүртгүүлэхэд баталгаа болгон "
+"сонголтыг ашиглана. Гарцынхянагч жагсаалтын эхний нэршилээр шалгалтыг "
+"биелүүлдэг бол энэ нь шаардлагатай. "
+
+#: gnomemeeting.schemas.in.in.h:185
+msgid "User directory"
+msgstr "Хэрэглэгчийн директор"
+
+#: gnomemeeting.schemas.in.in.h:186
+msgid "Version"
+msgstr "Хувилбар"
+
+#: gnomemeeting.schemas.in.in.h:187
+msgid "Video channel"
+msgstr "Видео суваг"
+
+#: gnomemeeting.schemas.in.in.h:188
+msgid "Video format"
+msgstr "Видео формат"
+
+#: gnomemeeting.schemas.in.in.h:189
+msgid "Video image"
+msgstr "Видео дүрс"
+
+#: gnomemeeting.schemas.in.in.h:190
+msgid "Video input device"
+msgstr "Видео оролтын төхөөрөмж"
+
+#: gnomemeeting.schemas.in.in.h:191
+msgid "Video plugin"
+msgstr "Видео залгагч (плугин)"
+
+#: gnomemeeting.schemas.in.in.h:192
+msgid "Video preview"
+msgstr "Видеог урьдчилан харах"
+
+#: gnomemeeting.schemas.in.in.h:193
+msgid "Video size"
+msgstr "Видео хэмжээ"
+
+#: lib/about/gnome-about.c:203
+msgid "Credits"
+msgstr ""
+
+#: lib/about/gnome-about.c:235
+msgid "Written by"
+msgstr ""
+
+#: lib/about/gnome-about.c:250
+msgid "Documented by"
+msgstr ""
+
+#: lib/about/gnome-about.c:265
+msgid "Translated by"
+msgstr ""
+
+#. Add the credits button
+#: lib/about/gnome-about.c:326
+#, fuzzy
+msgid "C_redits"
+msgstr "_Засах"
+
+#: lib/about/gnome-about.c:407
+#, fuzzy
+msgid "Authors"
+msgstr "Автомат"
+
+#: lib/about/gnome-about.c:408
+msgid "List of authors of the programs"
+msgstr ""
+
+#: lib/about/gnome-about.c:421
+msgid "Documenter entry"
+msgstr ""
+
+#: lib/about/gnome-about.c:422
+msgid "A single documenter entry"
+msgstr ""
+
+#: lib/about/gnome-about.c:518
+#, fuzzy, c-format
+msgid "About %s"
+msgstr "_Тухай"
+
+#: lib/dialog.c:254
+msgid "Do not show this dialog again"
+msgstr "Цонхыг дахин бүү үзүүл"
+
+#: lib/gm_conf-gconf.c:155
+msgid ""
+"An error has happened in the configuration backend.\n"
+"Maybe some of your settings won't be saved."
+msgstr ""
+"Тохиргооны явцад алдаа үүсэв.\n"
+"Зарим тохиргоо нь хадгалагдахгүй байх болно."
+
+#: lib/stats_drawing_area.c:362
+#, c-format
+msgid "Total: %.2f MB"
+msgstr "Нийт: %.2f MБ"
+
+#: lib/contacts/gm_contacts-zeroconf.cpp:309
+#, fuzzy
+msgid "Contacts Near Me"
+msgstr "Харилцагчийн _Шинж"
+
+#: src/addressbook_window.cpp:774
+#, fuzzy
+msgid "Contact collision"
+msgstr "Харилцагчийн _Шинж"
+
+#: src/addressbook_window.cpp:776
+#, fuzzy, c-format
+msgid ""
+"Another contact with the same speed dial already exists in your address "
+"book:\n"
+"\n"
+"<b>Name</b>: %s\n"
+"<b>URL</b>: %s\n"
+"<b>Speed Dial</b>: %s\n"
+msgstr "Адил утасны хурдтай харилцагч хаягийн дэвтэрт байна."
+
+#: src/addressbook_window.cpp:776 src/addressbook_window.cpp:778
+#: src/druid.cpp:1838 src/pref_window.cpp:948
+msgid "None"
+msgstr "Хоосон"
+
+#: src/addressbook_window.cpp:778
+#, c-format
+msgid ""
+"Another contact with similar information already exists in your address "
+"book:\n"
+"\n"
+"<b>Name</b>: %s\n"
+"<b>URL</b>: %s\n"
+"<b>Speed Dial</b>: %s\n"
+"\n"
+"Do you still want to add the contact?"
+msgstr ""
+
+#. Translators: This is "S" as in "Status"
+#: src/addressbook_window.cpp:949
+msgid "S"
+msgstr "С"
+
+#: src/addressbook_window.cpp:960 src/pref_window.cpp:509
+msgid "Name"
+msgstr "Нэр"
+
+#: src/addressbook_window.cpp:988 src/calls_history_window.cpp:737
+msgid "Software"
+msgstr "Програм хангамж"
+
+#: src/addressbook_window.cpp:1002
+msgid "URL"
+msgstr "URL Хаяг"
+
+#: src/addressbook_window.cpp:1016
+msgid "E-Mail"
+msgstr ""
+
+#: src/addressbook_window.cpp:1042
+msgid "Categories"
+msgstr ""
+
+#: src/addressbook_window.cpp:1056
+msgid "Speed Dial"
+msgstr "Утасны Хурд"
+
+#: src/addressbook_window.cpp:1089
+#, fuzzy
+msgid "Name contains"
+msgstr "Овог агуулсан"
+
+#: src/addressbook_window.cpp:1093
+#, fuzzy
+msgid "URL contains"
+msgstr "И мэйл агуулсан"
+
+#: src/addressbook_window.cpp:1099
+msgid "Belongs to category"
+msgstr ""
+
+#: src/addressbook_window.cpp:1474 src/addressbook_window.cpp:1504
+#: src/addressbook_window.cpp:2276 src/calls_history_window.cpp:284
+msgid "C_all Contact"
+msgstr "Харилцагчийг _Дуудах"
+
+#: src/addressbook_window.cpp:1479 src/addressbook_window.cpp:1509
+#, fuzzy
+msgid "_Copy URL to clipboard"
+msgstr "URL хаягийг клипборд руу хуулах"
+
+#: src/addressbook_window.cpp:1486 src/addressbook_window.cpp:1544
+#: src/addressbook_window.cpp:2262
+#, fuzzy
+msgid "_Properties"
+msgstr "Харилцагчийн _Шинж"
+
+#: src/addressbook_window.cpp:1493 src/addressbook_window.cpp:1551
+#: src/addressbook_window.cpp:2257
+msgid "_Delete"
+msgstr "_Устгах"
+
+#: src/addressbook_window.cpp:1516 src/addressbook_window.cpp:2286
+#: src/calls_history_window.cpp:291
+msgid "Add Contact to _Address Book"
+msgstr "Харилцагчийг _Хаягны дэвтэрт нэмэх"
+
+#: src/addressbook_window.cpp:1776
+#, fuzzy, c-format
+msgid "Error while fetching users list from %s"
+msgstr "%s ээс онлайн хэрэглэгчидийн жагсаалтыг авчирах."
+
+#: src/addressbook_window.cpp:1780
+#, c-format
+msgid "Found %d user in %s"
+msgid_plural "Found %d users in %s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/addressbook_window.cpp:1784
+#, fuzzy, c-format
+msgid "Found %d user in %s for a total of %d users"
+msgid_plural "Found %d users in %s for a total of %d users"
+msgstr[0] ""
+"Хайлт дуусав: %3$s-ийн нийт %2$d хэрэглэгчидээс %1$d хэрэглэгч жагсаалтад "
+"байна."
+msgstr[1] ""
+"Хайлт дуусав: %3$s-ийн нийт %2$d хэрэглэгчидээс %1$d хэрэглэгч жагсаалтад "
+"байна."
+
+#: src/addressbook_window.cpp:2221
+msgid "Address Book"
+msgstr "Хаяг Дэвтэр"
+
+#: src/addressbook_window.cpp:2248
+msgid "_File"
+msgstr "_Файл"
+
+#: src/addressbook_window.cpp:2250
+#, fuzzy
+msgid "New _Address Book"
+msgstr "Хаяг Дэвтэр"
+
+#: src/addressbook_window.cpp:2269 src/main_window.cpp:1018
+msgid "_Close"
+msgstr "_Хаах"
+
+#: src/addressbook_window.cpp:2274
+msgid "C_ontact"
+msgstr "Х_арилцагч"
+
+#: src/addressbook_window.cpp:2282
+msgid "New _Contact"
+msgstr "Шинэ Х_арилцагч"
+
+#: src/addressbook_window.cpp:2359
+#, fuzzy
+msgid "Remote Contacts"
+msgstr "Шинэ Харилцагч"
+
+#: src/addressbook_window.cpp:2367
+#, fuzzy
+msgid "Local Contacts"
+msgstr "Харилцагчийг _Дуудах"
+
+#: src/addressbook_window.cpp:2490
+msgid "Edit the Contact Information"
+msgstr "Харилцагчийн мэдээллийг засах"
+
+#: src/addressbook_window.cpp:2511 src/addressbook_window.cpp:2971
+msgid "Name:"
+msgstr "Нэр:"
+
+#: src/addressbook_window.cpp:2531
+msgid "URL:"
+msgstr "URL хаяг:"
+
+#: src/addressbook_window.cpp:2551
+msgid "Email:"
+msgstr ""
+
+#: src/addressbook_window.cpp:2572
+msgid "Speed Dial:"
+msgstr "Утасны хурд:"
+
+#: src/addressbook_window.cpp:2594
+msgid "Categories:"
+msgstr ""
+
+#: src/addressbook_window.cpp:2619
+#, fuzzy
+msgid "Local Addressbook:"
+msgstr "Хаяг Дэвтэр"
+
+#: src/addressbook_window.cpp:2780 src/addressbook_window.cpp:3274
+#, fuzzy
+msgid "Missing information"
+msgstr "Буруу Мэдээлэл"
+
+#: src/addressbook_window.cpp:2780
+msgid ""
+"Please make sure to provide at least a full name or an URL for the contact."
+msgstr ""
+
+#: src/addressbook_window.cpp:2824
+#, fuzzy, c-format
+msgid "Are you sure you want to delete %s from %s?"
+msgstr "%s сервэрийг устгах уу?"
+
+#: src/addressbook_window.cpp:2950
+#, fuzzy
+msgid "Edit an address book"
+msgstr "Хаягны дэвтэрийг нээх"
+
+#: src/addressbook_window.cpp:2951
+#, fuzzy
+msgid "Add an address book"
+msgstr "Хаягны дэвтэрт нэмэх"
+
+#: src/addressbook_window.cpp:2996
+msgid "Type:"
+msgstr ""
+
+#: src/addressbook_window.cpp:3003
+#, fuzzy
+msgid "Local"
+msgstr "Дотоод Видео"
+
+#: src/addressbook_window.cpp:3008
+#, fuzzy
+msgid "Remote LDAP"
+msgstr "Алсын URL:"
+
+#: src/addressbook_window.cpp:3013
+#, fuzzy
+msgid "Remote ILS"
+msgstr "Алсын URL:"
+
+#: src/addressbook_window.cpp:3046
+#, fuzzy
+msgid "Hostname:"
+msgstr "_Нэр:"
+
+#: src/addressbook_window.cpp:3069
+#, fuzzy
+msgid "Port:"
+msgstr "Хэлбэржүүлэлт:"
+
+#: src/addressbook_window.cpp:3094
+msgid "Base DN:"
+msgstr ""
+
+#: src/addressbook_window.cpp:3117
+msgid "Search Scope:"
+msgstr ""
+
+#: src/addressbook_window.cpp:3124
+msgid "Subtree"
+msgstr ""
+
+#: src/addressbook_window.cpp:3129
+msgid "One Level"
+msgstr ""
+
+#: src/addressbook_window.cpp:3161
+msgid "Search Attribute:"
+msgstr ""
+
+#: src/addressbook_window.cpp:3274
+msgid "Please make sure to fill in all requested fields."
+msgstr ""
+
+#: src/addressbook_window.cpp:3317
+#, fuzzy, c-format
+msgid "Are you sure you want to delete %s and all its contacts?"
+msgstr "%s бүлэг ба доторх бүх харилцагчийг устгах уу?"
+
+#: src/bonobo_component.cpp:114
+msgid "Cannot run GnomeMeeting"
+msgstr "ГномеУулзалт ажиллаж чадахгүй"
+
+#: src/bonobo_component.cpp:114
+msgid ""
+"GnomeMeeting is already running, if you want it to call a given callto or "
+"h323 URL, please use \"gnomemeeting -c URL\"."
+msgstr ""
+"ГномеУулзалт ажиллаж байна. Хэрэв та өгөгдсөн захиалагч руу залгах эсвэл "
+"h323 URL руу залгах бол \"gnomemeeting -c URL\" гэж ашиглана уу. "
+
+#: src/bonobo_component.cpp:167
+msgid ""
+"It appears that you do not have gnomemeeting.server installed in a valid "
+"location. Factory mode disabled.\n"
+msgstr ""
+"ГномеУулзалт.сервэр зөв байрлалдаа суулгагдаагүй үед энэ гарна. Хүчин зүйл "
+"төлөв идэвхгүй.\n"
+
+#: src/bonobo_component.cpp:171
+msgid ""
+"Error registering GnomeMeeting with the activation service; factory mode "
+"disabled.\n"
+msgstr ""
+"ГномеУулзалтыг идэвхтэй үйлчилгээнд бүртгүүлэхэд алдаа үүсэв; хүчин зүйл "
+"төлөв идэвхгүй.\n"
+
+#: src/bonobo_component.cpp:211
+msgid "Failed to retrieve gnomemeeting server from activation server\n"
+msgstr "Идэвхтэй сервэрээс ГномеУулзалт сервэрийг гаргах бүтэлгүйтэв.\n"
+
+#: src/callbacks.cpp:119
+msgid "Code contributors:"
+msgstr "Кодод хамтрагчид:"
+
+#: src/callbacks.cpp:133
+msgid "Artwork:"
+msgstr "Артворк:"
+
+#: src/callbacks.cpp:137
+msgid "Contributors:"
+msgstr "Хамжигч:"
+
+#. Translators: Please write translator credits here, and
+#. * seperate names with \n
+#: src/callbacks.cpp:173
+msgid "translator_credits"
+msgstr ""
+"Д. Мөнгөн <d_mungun2000@yahoo.com> \n"
+"Жаргалсайханы Тамир <tamir_j@yahoo.com>\n"
+"Санлигийн Бадрал <badral@openmn.org>"
+
+#. Translators: Please test to see if your translation
+#. * looks OK and fits within the box
+#: src/callbacks.cpp:184
+msgid ""
+"GnomeMeeting is full-featured H.323 compatible videoconferencing, VoIP and "
+"IP-Telephony application that allows you to make audio and video calls to "
+"remote users with H.323 hardware or software."
+msgstr ""
+"ГномеУулзалт нь H.245 видео хурал, алсын хэрэглэгчтэй Н.323 тоног ба "
+"програмаар дуу болон дүрсний дуудлага хийдэг ВоАйПи ба АйПи телефоны "
+"програмуудийг бүрэн дэмжинэ. "
+
+#: src/calls_history_window.cpp:646
+msgid "Received Calls"
+msgstr "Хүлээн авсан Дуудлага"
+
+#: src/calls_history_window.cpp:646
+msgid "Placed Calls"
+msgstr "Байршсан Дуудлага"
+
+#: src/calls_history_window.cpp:646
+#, fuzzy
+msgid "Missed Calls"
+msgstr "Хүлээн авсан Дуудлага"
+
+#: src/calls_history_window.cpp:658 src/main_window.cpp:1164 src/tray.cpp:302
+msgid "Calls History"
+msgstr "Дуудлагын Жагсаалт"
+
+#: src/calls_history_window.cpp:701
+msgid "Date"
+msgstr "Огноо"
+
+#: src/calls_history_window.cpp:709
+msgid "Remote User"
+msgstr "Алсын Хэрэглэгч"
+
+#: src/calls_history_window.cpp:718
+msgid "Call Duration"
+msgstr "Дуудлагын Үргэлжлэх хугацаа"
+
+#: src/calls_history_window.cpp:728
+msgid "Call End Reason"
+msgstr "Дуудлагын төгсгөлийн Шалтгаан"
+
+#. shouldn't happen...
+#: src/chat_window.cpp:240
+#, c-format
+msgid "---- Call begins at %s\n"
+msgstr ""
+
+#. prepare the message to be displayed
+#: src/chat_window.cpp:275
+#, c-format
+msgid "---- Call ends at %s\n"
+msgstr ""
+
+#: src/chat_window.cpp:408
+msgid "Open URI"
+msgstr "URI г Нээх"
+
+#: src/chat_window.cpp:411 src/chat_window.cpp:427
+msgid "Copy Link Location"
+msgstr "Холболтын Байрлалыг Хуулах"
+
+#: src/chat_window.cpp:423
+msgid "Connect to"
+msgstr "Холбох"
+
+#: src/chat_window.cpp:425
+msgid "Add to Address Book"
+msgstr "Хаягны дэвтэрт нэмэх"
+
+#: src/chat_window.cpp:445
+msgid "Copy Equation"
+msgstr "Тэнцэтгэл хуулах"
+
+#: src/chat_window.cpp:460
+msgid "Send message:"
+msgstr "Зурвас Явуулах:"
+
+#: src/config-tool-i18n.h:1
+msgid "YES"
+msgstr "ТИЙМ"
+
+#: src/config-tool-i18n.h:2
+msgid "Sorry, this script won't work while GnomeMeeting is running"
+msgstr "Уучлаарай, ГномэУулзалтыг уншиж байх зуур энэ скрипт ажиллахгүй"
+
+#: src/config-tool-i18n.h:3
+msgid "  WARNING!!!"
+msgstr "АНХААР!!!"
+
+#: src/config-tool-i18n.h:4
+msgid ""
+"  This script will delete all user GnomeMeeting configuration,\n"
+"  including preferences that may be important! \n"
+"  The GConf daemon will be shut down, so make sure you have no\n"
+"  applications depending on it running.\n"
+"\n"
+"  Do you really want to do this?\n"
+"\n"
+"  If so, say \"YES\".\n"
+"\n"
+msgstr ""
+"Энэ бичлэг нь ГномеУулзалтын тохиргооны бүх хэрэглэгчийг устгана, \n"
+"ГКонф хэвтүүл унтрана, энэтэй холбоотой програм ажиллаж буй\n"
+" эсэхийг шалгана уу.\n"
+"\n"
+"Та үнэхээр хийх үү?\n"
+"\n"
+"Тийм бол \"Тийм\" гэж бичинэ үү.\n"
+"\n"
+
+#: src/config-tool-i18n.h:5
+msgid "Removing $HOME/.gconf/apps/gnomemeeting"
+msgstr "$ГЭР/.гконф/аппс/гномеуулзалтыг устгаж байна"
+
+#: src/config-tool-i18n.h:6 src/config-tool-i18n.h:11
+#: src/config-tool-i18n.h:13
+msgid "Shutting down GConf daemon"
+msgstr "Уншигдах гэж байсан ГКонф программыг унтрааж байна"
+
+#: src/config-tool-i18n.h:7
+msgid "...Done."
+msgstr "...Дууслаа."
+
+#: src/config-tool-i18n.h:8
+msgid "Leaving configuration alone."
+msgstr "Тохиргоог дангаар нь орхив."
+
+#: src/config-tool-i18n.h:9
+msgid "Have a nice day."
+msgstr "Өдрийг сайхан өнгөрөөгөөрэй."
+
+#: src/config-tool-i18n.h:10
+msgid ""
+"  The GConf daemon will be shut down, so make sure you have no\n"
+"  applications depending on it running.\n"
+"\n"
+"  Do you really want to do this?\n"
+"\n"
+"  If so, say \"YES\".\n"
+"\n"
+msgstr ""
+"  ГКонф хэвтүүл унтрана, энэтэй холбоотой програм ажиллаж буй\n"
+"  эсэхийг шалгана уу.\n"
+"\n"
+"Та үнэхээр хийх үү?\n"
+"\n"
+"Тийм бол \"Тийм\" гэж бичинэ үү.\n"
+"\n"
+
+#: src/config-tool-i18n.h:12
+msgid "Removing schemas"
+msgstr "Бүдүүвчийг устгаж байна"
+
+#: src/config-tool-i18n.h:14
+msgid "Installing schemas"
+msgstr "Бүдүүвчийг суулгаж байна"
+
+#: src/config-tool-i18n.h:15
+msgid ""
+"CRITICAL ERROR -- Schema installation failed.\n"
+"Most probably you have the GConf daemon running as root.\n"
+"\n"
+"Run \"gnomemeeting-config-tool --install-schemas\" as root.\n"
+msgstr ""
+"Алдаа -- Бүдүүвч суулгалт бүтэлгүйтэв.\n"
+"Та ГКонф хэвтүүлийг эзэн эрхээр ажилллуулсан байна.\n"
+"\n"
+"\"ГномеУулзалт-тохиргоо-багаж --суулгалт-бүдүүвч\" г эзэн эрхээр ажиллуулах\n"
+
+#: src/config-tool-i18n.h:16
+msgid "Usage:  gnomemeeting-config-tool OPTION"
+msgstr "Хэрэглэх: ГномеУулзалт-тохиргоо-багаж-Сонголт"
+
+#: src/config-tool-i18n.h:17
+msgid "Fixes problems with the GnomeMeeting settings"
+msgstr "ГномеУулзалт-тохиргоо нь алдааг анхаар"
+
+#: src/config-tool-i18n.h:18
+msgid "  --clean                remove all user settings"
+msgstr "  --цэвэрлэх          бүх хэрэглэгчийн тохиргоог устга"
+
+#: src/config-tool-i18n.h:19
+msgid ""
+"  --install-schemas      install schemas with default settings (run as root)"
+msgstr ""
+"  --бүдүүвчийг-суулгах    бүдүүвчийг үндсэн тохиргоотой нь(эзэн эрхний) "
+"суулгах"
+
+#: src/config-tool-i18n.h:20
+msgid ""
+"  --clean-schemas        remove schemas with default settings (run as root)"
+msgstr ""
+"  --бүдүүвчийг-цэвэрлэх   бүдүүвчийг үндсэн тохиргоотой нь(эзэн эрхний) "
+"устгах"
+
+#: src/config-tool-i18n.h:21
+msgid ""
+"  --fix-permissions      fix permissions of GConf repository (run as root)"
+msgstr ""
+"  --эрхийг-товлох     ГКонф ийн(эзэн эрхтэй ажиллаж буй) зөвшөөрлийг товлох"
+
+#: src/config.cpp:230 src/config.cpp:493
+msgid "Changing this setting will only affect new calls"
+msgstr "Зөвхөн шинэ дуудлагийн үед л тохиргооны өөрчлөлтийн үр дүнг үзнэ"
+
+#: src/config.cpp:231 src/config.cpp:494
+msgid ""
+"You have changed a setting that doesn't permit to GnomeMeeting to apply the "
+"new change to the current call. Your new setting will only take effect for "
+"the next call."
+msgstr ""
+"Танд тохиргоогоо өөрчилсөн байна. ГномеУулзалтын одоогийн дуудлагад шинэ "
+"өөрчлөлтийг батлах эрх алга. Дараагийн дуудлагын үед шинэ тохиргоогоог "
+"ажиллана."
+
+#: src/config.cpp:301
+msgid "H.245 Tunneling disabled"
+msgstr "H.245 Тунел идэвхгүй"
+
+#: src/config.cpp:302
+msgid "H.245 Tunneling enabled"
+msgstr "H.245 Тунел идэвхтэй"
+
+#: src/config.cpp:333
+msgid "Early H.245 disabled"
+msgstr "Өмнөх H.245-ийг идэвхгүй"
+
+#: src/config.cpp:334
+msgid "Early H.245 enabled"
+msgstr "Өмнөх H.245-ийг идэвхтэй"
+
+#: src/config.cpp:365
+msgid "Fast Start disabled"
+msgstr "Хурдан Эхэл идэвхгүй"
+
+#: src/config.cpp:366
+msgid "Fast Start enabled"
+msgstr "Хурдан Эхэл идэвхтэй"
+
+#: src/config.cpp:398
+msgid "No gateway or proxy specified"
+msgstr "Сонгосон гарц, прокси алга"
+
+#: src/config.cpp:398
+msgid "You need to specify a host to use as gateway or proxy."
+msgstr "Гарц эсвэл проксигоор ашиглах хост сонгох хэрэгтэй"
+
+#: src/config.cpp:552
+msgid "Disabled silence detection"
+msgstr "Чимээгүйг Илрүүлэгч Идэвхгүй"
+
+#: src/config.cpp:558
+msgid "Enabled silence detection"
+msgstr "Чимээгүй танигчийг ажиллуулж эхлэх"
+
+#: src/config.cpp:1120
+msgid "Forward URL not specified"
+msgstr "URL хаяг илгээлт сонгогдоогүй"
+
+#: src/config.cpp:1121
+msgid ""
+"You need to specify an URL where to forward calls in the call forwarding "
+"section of the preferences!\n"
+"\n"
+"Disabling forwarding."
+msgstr ""
+"Дуудлага илгээхийн тулд та URL хаягаа сонгоно уу.\n"
+"Илгээлт хүчингүй."
+
+#: src/connection.cpp:155
+#, c-format
+msgid "Opened codec %s for transmission"
+msgstr "%s кодлогчийг дамжуулахаар нээв"
+
+#: src/connection.cpp:158
+#, c-format
+msgid "Closed codec %s which was opened for transmission"
+msgstr "Дамжуулахаар нээсэн %s кодлогчийг хаав"
+
+#: src/connection.cpp:162
+#, c-format
+msgid "Opened codec %s for reception"
+msgstr "%s кодлогчийг хүлээн авахаар нээв"
+
+#: src/connection.cpp:165
+#, c-format
+msgid "Closed codec %s which was opened for reception"
+msgstr "Хүлээн авахаар нээсэн %s кодлогчийг хаав"
+
+#: src/connection.cpp:203
+#, c-format
+msgid "Failure opening %s for transmission, will try with next common codec"
+msgstr ""
+"%s г дамжуулахаар нээх бүтэлгүйтэв, дараагийн энгийн кодлогчийг ашиглана уу"
+
+#: src/connection.cpp:204
+#, c-format
+msgid "Failure opening %s for reception, will try with next common codec"
+msgstr ""
+"%s г хүлээн авахаар нээх бүтэлгүйтэв, дараагийн энгийн кодлогчийг ашиглана уу"
+
+#: src/connection.cpp:326 src/connection.cpp:327 src/urlhandler.cpp:77
+#: src/urlhandler.cpp:78
+msgid "Call transfer failed"
+msgstr "Дуудлага зөөх явцад бүтэлгүйтэв"
+
+#: src/connection.cpp:326
+msgid ""
+"The remote user tried to transfer your call to another user, but it failed."
+msgstr ""
+"Алсын хэрэглэгч таны дуудлагыг өөр хэрэглэгч рүү зөөх явцад бүтэлгүйтэв."
+
+#: src/druid.cpp:601
+msgid ""
+"This is the GnomeMeeting general configuration druid. The following steps "
+"will set up GnomeMeeting by asking a few simple questions.\n"
+"\n"
+"Once you have completed these steps, you can always change them later by "
+"selecting Preferences in the Edit menu."
+msgstr ""
+"Энэ нь ГномеУулзалтын ерөнхий нягтлагч тохиргоо юм. Дараах асуултуудыг "
+"бөглөн ГномеУулзалтын тохиргоог хийнэ үү.\n"
+"\n"
+"Хойшид та Засах цэсний Лавлахыг сонгон тохиргоог өөрчилж чадна."
+
+#: src/druid.cpp:613
+#, fuzzy, c-format
+msgid "Configuration Druid - page 1/%d"
+msgstr "Нягтлалын Тохиргоо - хуудас %d/%d"
+
+#: src/druid.cpp:655
+#, c-format
+msgid "Personal Information - page %d/%d"
+msgstr "Хувийн Мэдээлэл - хуудас %d/%d"
+
+#. The user fields
+#: src/druid.cpp:668
+msgid "Please enter your first name and your surname:"
+msgstr "Овог нэрээ оруулна уу:"
+
+#: src/druid.cpp:676
+msgid ""
+"Your first name and surname will be used when connecting to other VoIP and "
+"videoconferencing software."
+msgstr ""
+"Таны овог нэр нь бусад ВоАйПи тай холбогдох болон видео хуралын програмд "
+"хэрэглэгдэнэ."
+
+#: src/druid.cpp:721
+#, c-format
+msgid "Callto URL - page %d/%d"
+msgstr "URL хаяг руу Дуудах - хуудас %d/%d"
+
+#: src/druid.cpp:732
+msgid "Please enter your e-mail address:"
+msgstr "И майл хаягаа оруулна уу:"
+
+#: src/druid.cpp:740
+msgid ""
+"Your e-mail address is used when registering to the GnomeMeeting users "
+"directory. It is used to create a callto address permitting your contacts to "
+"easily call you wherever you are."
+msgstr ""
+"Таны И мэйл хаяг нь ГномеУулзалтын хэрэглэгчидийн директорт бүртгүүлэхэд "
+"хэрэглэгдэнэ. Энэ нь таны харилцагчид тантай хялбар холбогдож байхыг "
+"зөвшөөрөх дуудах хаягийг үүсгэнэ. "
+
+#: src/druid.cpp:749
+msgid ""
+"I don't want to register to the GnomeMeeting users directory and get a "
+"callto address"
+msgstr ""
+"Би ГномеУулзалтын хэрэглэгчидийн директорт бүртгүүлэх болон дуудах хаягтай "
+"болохыг хүсэхгүй байна."
+
+#: src/druid.cpp:798
+#, c-format
+msgid "Connection Type - page %d/%d"
+msgstr "Холболтын Төрөл - хуудас %d/%d"
+
+#. The connection type
+#: src/druid.cpp:810
+msgid "Please choose your connection type:"
+msgstr "Өөрийн холболтын төрөлөө сонгоно уу:"
+
+#: src/druid.cpp:818
+msgid ""
+"The connection type will permit determining the best quality settings that "
+"GnomeMeeting will use during calls. You can later change the settings "
+"individually in the preferences window."
+msgstr ""
+"Холболтын төрөл нь дуудлагын явцад ГномеУулзалтын тохиргоог дээд зэргийн "
+"чанартай байлгана. Та хойшид тохиргоо цонхыг ашиглан тохиргоог өөрчилж болно."
+
+#: src/druid.cpp:856
+#, fuzzy, c-format
+msgid "NAT Type - page %d/%d"
+msgstr "Холболтын Төрөл - хуудас %d/%d"
+
+#: src/druid.cpp:866
+#, fuzzy
+msgid "Click here to detect your NAT Type:"
+msgstr "Энд дарж Гарцынхянагчийн тохиргоог шинэчилнэ үү."
+
+#: src/druid.cpp:870
+msgid "Detect NAT Type"
+msgstr ""
+
+#: src/druid.cpp:874
+msgid ""
+"The NAT type detection will permit to assist you in configuring your NAT "
+"router to be able to do calls with GnomeMeeting."
+msgstr ""
+
+#: src/druid.cpp:915
+#, c-format
+msgid "Audio Manager - page %d/%d"
+msgstr "Дууны Менежер - хуудас %d/%d"
+
+#. The Audio devices
+#: src/druid.cpp:927
+msgid "Please choose your audio manager:"
+msgstr "Дууны менежерээ сонгоно уу:"
+
+#: src/druid.cpp:935
+msgid ""
+"The audio manager is the plugin that will manage your audio devices, ALSA is "
+"probably the best choice when available."
+msgstr ""
+"Дууны менежер нь дууны төхөөрөмжийг удирдах залгагч юм. АЛСА г ашиглаад үзнэ "
+"үү."
+
+#: src/druid.cpp:974
+#, c-format
+msgid "Audio Devices - page %d/%d"
+msgstr "Дууны төхөөрөмж - хуудас %d/%d"
+
+#. The Audio devices
+#: src/druid.cpp:986
+msgid "Please choose the audio output device:"
+msgstr "Дууны гаралтын төхөөрөмжийг сонгоно уу:"
+
+#: src/druid.cpp:994
+msgid ""
+"The audio output device is the device managed by the audio manager that will "
+"be used to play audio."
+msgstr ""
+"Дууны гаралтын төхөөрөмж нь дууны менежерийн удирдлаганд ажилладагдуу "
+"тоглуулагч юм."
+
+#: src/druid.cpp:1004
+msgid "Please choose the audio input device:"
+msgstr "Дууны оролтын төхөөрөмжөө сонгоно уу:"
+
+#: src/druid.cpp:1012
+msgid ""
+"The audio input device is the device managed by the audio manager that will "
+"be used to record your voice."
+msgstr ""
+"Дууны оролтын төхөөрөмж нь дууны менежерийн удирдлаганд ажилладаг дуу бичигч "
+"юм."
+
+#: src/druid.cpp:1025 src/druid.cpp:1159
+msgid "Test Settings"
+msgstr "Туршилт тохиргоо"
+
+#: src/druid.cpp:1069
+#, c-format
+msgid "Video Manager - page %d/%d"
+msgstr "Видео Менежер - хуудас %d/%d"
+
+#. The Audio devices
+#: src/druid.cpp:1081
+msgid "Please choose your video manager:"
+msgstr "Видео менежерээ сонгоно уу:"
+
+#: src/druid.cpp:1089
+msgid ""
+"The video manager is the plugin that will manage your video devices, "
+"Video4Linux is the most common choice if you own a webcam."
+msgstr ""
+"Видео менежер нь видео төхөөрөмжийг удирдах залгагч юм. Хэрэв та өөрийн "
+"вебкамертай бол Video4Linux г сонгоно уу"
+
+#: src/druid.cpp:1127
+#, c-format
+msgid "Video Devices - page %d/%d"
+msgstr "Видео Төхөөрөмж - хуудас %d/%d"
+
+#. The Video devices
+#: src/druid.cpp:1139
+msgid "Please choose the video input device:"
+msgstr "Видео оролтын төхөөрөмжөө сонгоно уу:"
+
+#: src/druid.cpp:1147
+msgid ""
+"The video input device is the device managed by the video manager that will "
+"be used to capture video."
+msgstr ""
+"Видео оролтын төхөөрөмж нь видео менежерийн удирдлаганд  ажилладаг видео "
+"дүрслэгч юм."
+
+#: src/druid.cpp:1195
+#, c-format
+msgid "Configuration complete - page %d/%d"
+msgstr "Тохиргоо бүрэн - хуудас %d/%d"
+
+#: src/druid.cpp:1432 src/druid.cpp:1692 src/druid.cpp:1709 src/druid.cpp:1775
+#: src/endpoint.cpp:1835 src/gnomemeeting.cpp:275 src/gnomemeeting.cpp:277
+#: src/gnomemeeting.cpp:279 src/sound_handling.cpp:564
+#: src/sound_handling.cpp:565 src/videograbber.cpp:310
+#: src/videograbber.cpp:566
+msgid "No device found"
+msgstr "Төхөөрөмж олдсонгүй"
+
+#: src/druid.cpp:1562
+msgid "56k Modem"
+msgstr "56k Модем"
+
+#: src/druid.cpp:1563
+msgid "ISDN"
+msgstr "ISDN"
+
+#: src/druid.cpp:1564
+msgid "xDSL/Cable"
+msgstr "xDSL/Cable"
+
+#: src/druid.cpp:1565
+msgid "T1/LAN"
+msgstr "T1/LAN"
+
+#: src/druid.cpp:1566
+msgid "Keep current settings"
+msgstr "Одоогийн тохиргоог хадгалах"
+
+#: src/druid.cpp:1838
+#, fuzzy, c-format
+msgid ""
+"You have now finished the GnomeMeeting configuration. All the settings can "
+"be changed in the GnomeMeeting preferences. Enjoy!\n"
+"\n"
+"\n"
+"Configuration summary:\n"
+"\n"
+"Username: %s\n"
+"Connection type: %s\n"
+"Audio manager: %s\n"
+"Audio player: %s\n"
+"Audio recorder: %s\n"
+"Video manager: %s\n"
+"Video input: %s\n"
+"Callto URL: %s\n"
+msgstr ""
+"Та ГномеУулзалтын тохиргоог дуусгав. Бүх тохиргоог Лавлахыг ашиглан өөрчилж "
+"болно. \n"
+"\n"
+"\n"
+"Тохиргоо Нийтдээ:\n"
+"\n"
+"Хэрэглэгч:  %s\n"
+"Холболтын төрөл:  %s\n"
+"Дууны менежер: %s\n"
+"Дууны тоглуулагч:  %s\n"
+"Дууны бичигч:  %s\n"
+"Видео менежер: %s\n"
+"Видео тоглуулагч: %s\n"
+"Миний дуудах URL хаяг: %s\n"
+
+#: src/druid.cpp:1887
+msgid "First Time Configuration Druid"
+msgstr "Эхний Нягтлалын Тохиргоо"
+
+#. Update the log and status bar
+#: src/endpoint.cpp:826
+#, c-format
+msgid "Call from %s"
+msgstr "%s-ийн дуудлага"
+
+#: src/endpoint.cpp:838
+#, c-format
+msgid "Forwarding call from %s to %s (Forward all calls)"
+msgstr "%s ээс %s рүү дуудлагыг илгээх (Бүх дуудлагыг илгээх)"
+
+#: src/endpoint.cpp:845
+#, fuzzy, c-format
+msgid "Rejecting call from %s (Do Not Disturb)"
+msgstr "%s ээс ирсэн дуудлагаас татгалзах (Завгүй)"
+
+#: src/endpoint.cpp:857
+#, c-format
+msgid "Forwarding call from %s to %s (Busy)"
+msgstr "%s ээс %s рүү дуудлагыг илгээх (Завгүй)"
+
+#. there is no forwarding, so reject the call
+#: src/endpoint.cpp:866
+#, c-format
+msgid "Rejecting call from %s (Busy)"
+msgstr "%s ээс ирсэн дуудлагаас татгалзах (Завгүй)"
+
+#: src/endpoint.cpp:875
+#, fuzzy, c-format
+msgid "Accepting call from %s (Auto Answer)"
+msgstr "%s ээс ирсэн дуудлагыг зөвшөөрөх(Яриа Чөлөөтэй)"
+
+#: src/endpoint.cpp:900
+msgid "Call rejected"
+msgstr "Татгалзагдсан дуудлага"
+
+#: src/endpoint.cpp:909 src/endpoint.cpp:1313 src/endpoint.cpp:2260
+msgid "Call forwarded"
+msgstr "Илгээгдсэн дуудлага"
+
+#: src/endpoint.cpp:921
+msgid "Call automatically answered"
+msgstr "Дуудлагад автоматаар хариулсан"
+
+#: src/endpoint.cpp:1001
+#, c-format
+msgid "Forwarding call to %s"
+msgstr "%s руу дуудлагыг илгээж байна"
+
+#: src/endpoint.cpp:1012
+#, c-format
+msgid "Error while forwarding call to %s"
+msgstr "%s руу дуудлагыг илгээх явцад алдаа гарлаа"
+
+#: src/endpoint.cpp:1015
+msgid "There was an error when forwarding the call to the given host."
+msgstr "Өгөгдсөн хост руу дуудлагыг илгээх явцад алдаа гарлаа"
+
+#: src/endpoint.cpp:1104
+msgid "Connected"
+msgstr "Холбогдлоо"
+
+#: src/endpoint.cpp:1106
+#, c-format
+msgid "Connected with %s using %s"
+msgstr "%s-г хэрэглэж %s руу холбогдлоо"
+
+#: src/endpoint.cpp:1277
+msgid "Local user cleared the call"
+msgstr "Дотоод хэрэглэгч дуудлагыг устгалаа"
+
+#: src/endpoint.cpp:1280
+msgid "Remote user cleared the call"
+msgstr "Гадны хэрэглэгч дуудлагыг устгалаа"
+
+#: src/endpoint.cpp:1283
+msgid "Remote user did not accept the call"
+msgstr "Алсын хэрэглэгч дуудлагыг зөвшөөрсөнгүй"
+
+#: src/endpoint.cpp:1286 src/endpoint.cpp:1289
+msgid "Local user did not accept the call"
+msgstr "Дотоод хэрэглэгч дуудлагыг зөвшөөрсөнгүй"
+
+#: src/endpoint.cpp:1292
+msgid "The Gatekeeper cleared the call"
+msgstr "Гарц хянагч дуудлагыг устгалаа"
+
+#: src/endpoint.cpp:1295
+msgid "Call not answered in the required time"
+msgstr "Шаардсан хугацаанд дуудлагад хариу өгсөнгүй"
+
+#: src/endpoint.cpp:1298
+msgid "Remote user has stopped calling"
+msgstr "Алсын хэрэглэгч дуудлагаа зогсоочихсон байна."
+
+#: src/endpoint.cpp:1301
+msgid "Abnormal call termination"
+msgstr "Хэвийн бус дуудлагын тасалдал"
+
+#: src/endpoint.cpp:1304
+msgid "Could not connect to remote host"
+msgstr "Алсын хост руу холбогдож чадсангүй"
+
+#: src/endpoint.cpp:1307
+msgid "Insufficient bandwidth"
+msgstr "Хангалтгүй зурвас"
+
+#: src/endpoint.cpp:1310
+msgid "No common codec"
+msgstr "Энгийн бус код"
+
+#: src/endpoint.cpp:1316
+#, fuzzy
+msgid "Security check failed"
+msgstr "Хамгаалалтын шалгалт бүтэлгүйтэв"
+
+#: src/endpoint.cpp:1319
+msgid "Local user is busy"
+msgstr "Дотоод хэрэглэгч завгүй байна"
+
+#: src/endpoint.cpp:1322
+msgid "Remote user is busy"
+msgstr "Алсын хэрэглэгч завгүй байна"
+
+#: src/endpoint.cpp:1325 src/endpoint.cpp:1328
+msgid "Congested link to remote party"
+msgstr "Алсын хэсэг рүү хандсан шигүү холбоос"
+
+#: src/endpoint.cpp:1331 src/endpoint.cpp:1334
+msgid "Remote user is unreachable"
+msgstr "Алсын хэрэглэгч хүрэх боломжгүй байна."
+
+#: src/endpoint.cpp:1337
+msgid "Remote host is offline"
+msgstr "Алсын хэрэглэгч хаалттай горимд байна"
+
+#: src/endpoint.cpp:1340
+msgid "Temporary failure"
+msgstr "Түр хугацааны бүтэлгүйтэл"
+
+#: src/endpoint.cpp:1343 src/urlhandler.cpp:466 src/urlhandler.cpp:471
+msgid "User not found"
+msgstr "Хэрэглэгч олдсонгүй"
+
+#: src/endpoint.cpp:1347
+msgid "Call completed"
+msgstr "Дуудлага дууслаа"
+
+#: src/endpoint.cpp:1370
+#, fuzzy, c-format
+msgid "Missed %d call"
+msgid_plural "Missed %d calls"
+msgstr[0] "Аваагүй дуудлагын жагсаалт"
+msgstr[1] "Аваагүй дуудлагын жагсаалт"
+
+#: src/endpoint.cpp:1670
+msgid "Error while starting the listener"
+msgstr "Сонсогчийг эхлүүлэх явцын алдаа"
+
+#: src/endpoint.cpp:1670
+msgid ""
+"You will not be able to receive incoming calls. Please check that no other "
+"program is already running on the port used by GnomeMeeting."
+msgstr ""
+"Та орж ирж байгаа дуудлагыг авахад бэлэн биш байх болно. ГномеУулзалтын "
+"ашигладаг портыг өөр программ ашиглаж байгаа эсэхийг шалгана уу."
+
+#: src/endpoint.cpp:1821
+msgid "Attaching lid hardware to codec"
+msgstr "Кодлогч тоногийг хавсаргах"
+
+#: src/endpoint.cpp:1855
+#, c-format
+msgid "Opened %s for recording with plugin %s"
+msgstr "%s г %s-залгагчтай бичихээр нээх"
+
+#: src/endpoint.cpp:1856
+#, c-format
+msgid "Opened %s for playing with plugin %s"
+msgstr "%s г %s-залгагчтай тоглуулахаар нээх"
+
+#: src/endpoint.cpp:1892
+msgid "Could not open audio channel for audio transmission"
+msgstr "Дууг дамжуулалах, дууны сувгийг нээж чадахгүй байна"
+
+#: src/endpoint.cpp:1892
+msgid ""
+"An error occured while trying to record from the soundcard for the audio "
+"transmission. Please check that your soundcard is not busy and that your "
+"driver supports full-duplex.\n"
+"The audio transmission has been disabled."
+msgstr ""
+"Дууг дамжуулахаар, дууны картнаас бичих явцад алдаа үүсэв. Дууны карт тань "
+"завгүй эсэх, тоног нь бүтэн хос дамжуулалтай эсэхийг шалгана уу.\n"
+"Дуу дамжуулалт идэвхгүй болов."
+
+#: src/endpoint.cpp:1897
+msgid "Could not open audio channel for audio reception"
+msgstr "Дууг хүлээн авах, дууны сувгийг нээж чадахгүй байна"
+
+#: src/endpoint.cpp:1897
+msgid ""
+"An error occured while trying to play audio to the soundcard for the audio "
+"reception. Please check that your soundcard is not busy and that your driver "
+"supports full-duplex.\n"
+"The audio reception has been disabled."
+msgstr ""
+"Дууг хүлээн авахаар, дууны картруу дууг тоглуулах явцад алдаа үүсэв. Дууны "
+"карт тань завгүй эсэх, тоног нь бүтэн хос дамжуулалтай эсэхийг шалгана уу.\n"
+"Дууг хүлээн авалт идэвхгүй болов."
+
+#: src/endpoint.cpp:2087
+#, c-format
+msgid "%.2ld:%.2ld:%.2ld  A:%.2f/%.2f   V:%.2f/%.2f"
+msgstr "%.2ld:%.2ld:%.2ld  A:%.2f/%.2f   V:%.2f/%.2f"
+
+#: src/endpoint.cpp:2257
+#, c-format
+msgid "Forwarding Call to %s (No Answer)"
+msgstr "%s руу дуудлагыг илгээж байна (Хариу Үгүй)"
+
+#: src/gatekeeper.cpp:132
+#, c-format
+msgid "Unregistered from gatekeeper %s"
+msgstr "%s гарц хянагчаас бүртгүүлээгүй"
+
+#: src/gatekeeper.cpp:148
+msgid "Invalid gatekeeper hostname"
+msgstr "Гарц хянагчийн хостын нэр хуурмаг"
+
+#: src/gatekeeper.cpp:148
+msgid "Please provide a hostname to use for the gatekeeper."
+msgstr "Гарц хянагчаар ашиглах хостыг өгнө үү"
+
+#: src/gatekeeper.cpp:156
+msgid "Invalid gatekeeper ID"
+msgstr "Гарц хянагчийн ТТ хуурмаг"
+
+#: src/gatekeeper.cpp:156
+msgid "Please provide a valid ID for the gatekeeper."
+msgstr "Гарц хянагчийн тохирох ТТ г өгнө үү."
+
+#: src/gatekeeper.cpp:199
+#, fuzzy
+msgid "Gatekeeper registration failed: duplicate alias"
+msgstr "Анхдагч нэршилтэй гарц хянагч"
+
+#: src/gatekeeper.cpp:203
+msgid "Gatekeeper registration failed: bad login/password"
+msgstr ""
+
+#: src/gatekeeper.cpp:206
+msgid "Gatekeeper registration failed: transport error"
+msgstr ""
+
+#: src/gatekeeper.cpp:209 src/gatekeeper.cpp:214
+#, fuzzy
+msgid "Gatekeeper registration failed"
+msgstr "Гарцынхянагч Тохиргоо"
+
+#: src/gatekeeper.cpp:229
+#, c-format
+msgid "Gatekeeper set to %s"
+msgstr "%s нь гарцын хянагч болов"
+
+#: src/gnomemeeting.cpp:89
+msgid "Notification area not detected"
+msgstr "Мэдээллийн муж алга"
+
+#: src/gnomemeeting.cpp:89
+msgid ""
+"You have chosen to start GnomeMeeting hidden, however the notification area "
+"is not present in your panel, GnomeMeeting can thus not start hidden."
+msgstr "Та ГномеУулзалтыг нууцлагдмалаар эхлүүлэхийг сонгов. "
+
+#: src/gnomemeeting.cpp:154
+msgid "Answering incoming call"
+msgstr "Ирж буй дуудлагад хариулах"
+
+#: src/gnomemeeting.cpp:176
+msgid "Trying to stop calling"
+msgstr "Дуудлагыг зогсоохоор оролдох"
+
+#: src/gnomemeeting.cpp:185
+msgid "Stopping current call"
+msgstr "Одоогийн дуудлагыг зогсоох"
+
+#: src/gnomemeeting.cpp:191
+msgid "Refusing Incoming call"
+msgstr "Ирж буй дуудлагаас татгалзах"
+
+#. Init the address book
+#: src/gnomemeeting.cpp:424
+msgid "On This Computer"
+msgstr ""
+
+#: src/gnomemeeting.cpp:424
+#, fuzzy
+msgid "Personal"
+msgstr "Хувийн өгөгдөл"
+
+#: src/gnomemeeting.cpp:482
+#, fuzzy, c-format
+msgid "Started GnomeMeeting %d.%d.%d for user %s"
+msgstr "ГномеУулзалт Хувилбар %d.%d.%d %s-ээр эхэллээ\n"
+
+#: src/ils.cpp:101
+msgid "Invalid parameters"
+msgstr "Хуурмаг хэмжигдэхүүнүүд"
+
+#: src/ils.cpp:101
+#, fuzzy
+msgid ""
+"Please provide your first name and e-mail in the Personal Data section in "
+"order to be able to register to the users directory."
+msgstr ""
+"Хэрэглэгчийн директорт бүртгүүлэхэд хэрэглэхээр Хувийн Мэдээлэл хэсэгт "
+"дарааллын дагуу нэр болон и мэйл хаягаа өгнө үү."
+
+#: src/ils.cpp:140
+#, fuzzy
+msgid "Invalid users directory"
+msgstr "Хэрэглэгчийн директор хуурмаг"
+
+#: src/ils.cpp:140
+#, fuzzy
+msgid "Operation impossible since there is no users directory specified."
+msgstr "Сонгосон хэрэглэгчийн директор байхгүй тул үйлдэл гүйцэтгэх боломжгүй."
+
+#: src/ils.cpp:226
+msgid "Failed to parse XML file"
+msgstr "XML файлыг унших бүтэлгүйтэв."
+
+#: src/ils.cpp:226
+msgid ""
+"There was an error while parsing the XML file. Please make sure that it is "
+"correctly installed in your system."
+msgstr ""
+"XML файлыг унших явцад алдаа гарав. Таны системд зөв суусан эсэхийг шалгана "
+"уу."
+
+#: src/ils.cpp:237
+msgid "Bad information"
+msgstr "Буруу Мэдээлэл"
+
+#: src/ils.cpp:237
+#, c-format
+msgid "Bad LDAP information from XML file: %s."
+msgstr "XML файлаас буруу LDAP мэдээлэл авав:%s."
+
+#: src/ils.cpp:245
+#, c-format
+msgid "ILS registration failed: unable to connect to %s"
+msgstr ""
+
+#: src/ils.cpp:258
+#, fuzzy
+msgid "ILS registration failed: unable to set time limit on operations"
+msgstr "Үйлдэлийн цагийн хязгаарыг тохируулах бүтэлгүйтэв."
+
+#: src/ils.cpp:270
+#, c-format
+msgid "ILS registration failed: failed to bind to %s"
+msgstr ""
+
+#: src/ils.cpp:298
+#, fuzzy, c-format
+msgid "Updated information on %s"
+msgstr "Хэрэглэгчидийн директор %s т мэдээлэл нэмэв."
+
+#: src/ils.cpp:302
+#, fuzzy, c-format
+msgid "Unregistered from %s"
+msgstr "%s гарц хянагчаас бүртгүүлээгүй"
+
+#: src/lid.cpp:114
+#, c-format
+msgid "Opened Quicknet device %s"
+msgstr "%s ХурданСүлжээ төхөөрөмжийг нээх"
+
+#: src/lid.cpp:135
+msgid "Error while opening the Quicknet device."
+msgstr "ХурданСүлжээ төхөөрөмжийг нээх явцад алдаа үүсэв."
+
+#: src/lid.cpp:135
+msgid ""
+"Please check that your driver is correctly installed and that the device is "
+"working correctly."
+msgstr "Таны төхөөрөмж зөв суусан эсэх зөв ажиллаж буй эсэхийг шалгана уу."
+
+#: src/lid.cpp:162
+#, c-format
+msgid "Closed Quicknet device %s"
+msgstr "%s ХурданСүлжээ төхөөрөмжийг хаах"
+
+#: src/lid.cpp:253 src/lid.cpp:254
+msgid "Phone is off hook"
+msgstr "Утас залгаагүй"
+
+#: src/lid.cpp:292 src/lid.cpp:293
+msgid "Phone is on hook"
+msgstr "Утас залгагдсан"
+
+#: src/log_window.cpp:121 src/main_window.cpp:1159
+msgid "General History"
+msgstr "Ерөнхий Жагсаалт"
+
+#: src/main_window.cpp:704
+msgid ""
+"Enter an URL to call on the left, and click on this button to connect to the "
+"given URL"
+msgstr ""
+"Дуудах URL хаягаа зүүн талд оруулна уу, энэ товчийг дарж өгөгдсөн URL "
+"хаягруугаа холбогдоно уу."
+
+#: src/main_window.cpp:756
+msgid "Open text chat"
+msgstr "Бичигт чатыг нээх"
+
+#: src/main_window.cpp:780
+msgid "Open control panel"
+msgstr "Удирдлагын самбарыг нээх"
+
+#: src/main_window.cpp:799
+msgid "Open address book"
+msgstr "Хаягны дэвтэрийг нээх"
+
+#: src/main_window.cpp:820
+msgid "Display images from your camera device"
+msgstr "Камер төхөөрөмжөөс оруулсан дүрийг дэлгэцэнд үзүүлэх"
+
+#: src/main_window.cpp:846
+msgid ""
+"Audio transmission status. During a call, click here to suspend or resume "
+"the audio transmission."
+msgstr ""
+"Дууны дамжууллын явц. Дуудлагын явцад энд дарж дамжууллыг түр зогсоох буюу "
+"үргэлжлүүлнэ үү."
+
+#: src/main_window.cpp:869
+msgid ""
+"Video transmission status. During a call, click here to suspend or resume "
+"the video transmission."
+msgstr ""
+"Видео дамжууллын явц. Дуудлагын явцад энд дарж дамжууллыг түр зогсоох буюу "
+"үргэлжлүүлнэ үү."
+
+#: src/main_window.cpp:944
+msgid "C_all"
+msgstr "_Дуудах"
+
+#: src/main_window.cpp:946
+msgid "C_onnect"
+msgstr "Х_олбох"
+
+#: src/main_window.cpp:946 src/tray.cpp:258
+msgid "Create a new connection"
+msgstr "Шинэ холболт үүсгэх"
+
+#: src/main_window.cpp:949 src/tray.cpp:261
+msgid "_Disconnect"
+msgstr "Холболт _таслах"
+
+#: src/main_window.cpp:950 src/tray.cpp:262
+msgid "Close the current connection"
+msgstr "Одоогийн холболтыг хаах"
+
+#: src/main_window.cpp:956 src/tray.cpp:268
+msgid "_Available"
+msgstr "_Байгаа"
+
+#: src/main_window.cpp:957 src/tray.cpp:269
+msgid "Display a popup to accept the call"
+msgstr "Дуудлагыг зөвшөөрөх цонхыг үзүүлэх"
+
+#: src/main_window.cpp:962 src/tray.cpp:274
+#, fuzzy
+msgid "Aut_o Answer"
+msgstr "Дуудлаганд автоматаар хариулах"
+
+#: src/main_window.cpp:963 src/tray.cpp:275
+msgid "Auto answer calls"
+msgstr "Дуудлаганд автоматаар хариулах"
+
+#: src/main_window.cpp:968 src/tray.cpp:280
+#, fuzzy
+msgid "_Do Not Disturb"
+msgstr "Бүртгэхгүй"
+
+#: src/main_window.cpp:969 src/tray.cpp:281
+msgid "Reject calls"
+msgstr "Дуудлагаас татгалзах"
+
+#: src/main_window.cpp:974 src/tray.cpp:286
+msgid "_Forward"
+msgstr "_Илгээх"
+
+#: src/main_window.cpp:974 src/tray.cpp:286
+msgid "Forward calls"
+msgstr "Дуудлагыг илгээх"
+
+#: src/main_window.cpp:982
+msgid "Speed dials"
+msgstr "Утаснуудын хурд"
+
+#: src/main_window.cpp:986 src/main_window.cpp:2889
+msgid "_Hold Call"
+msgstr "_Дуудлага барих/хүлээлгэх"
+
+#: src/main_window.cpp:986
+msgid "Hold the current call"
+msgstr "Одоогийн дуудлагыг үргэлжлүүлэх"
+
+#: src/main_window.cpp:990
+msgid "_Transfer Call"
+msgstr "_Дуудлагыг Зөөх"
+
+#: src/main_window.cpp:991
+msgid "Transfer the current call"
+msgstr "Одоогийн дуудлагыг зөөх"
+
+#: src/main_window.cpp:998 src/main_window.cpp:2923
+msgid "Suspend _Audio"
+msgstr "_Дууг Таслах"
+
+#: src/main_window.cpp:999
+msgid "Suspend or resume the audio transmission"
+msgstr "Дууны дамжуулал тасалдсан эсвэл үргэлжилсэн"
+
+#: src/main_window.cpp:1003 src/main_window.cpp:2925
+msgid "Suspend _Video"
+msgstr "_Видеог Таслах"
+
+#: src/main_window.cpp:1004
+msgid "Suspend or resume the video transmission"
+msgstr "Видео дамжуулал тасалдсан эсвэл үргэлжилсэн"
+
+#: src/main_window.cpp:1011
+msgid "_Save Current Picture"
+msgstr "_Одоогийн Зургийг Хадгалах"
+
+#: src/main_window.cpp:1012
+msgid "Save a snapshot of the current video"
+msgstr "Одоогийн видеоний агшин зургийг хадгалах"
+
+#: src/main_window.cpp:1018
+msgid "Close the GnomeMeeting window"
+msgstr "ГномеУулзалт цонхыг хаах"
+
+#: src/main_window.cpp:1025 src/tray.cpp:342
+msgid "_Quit"
+msgstr "_Гарах"
+
+#: src/main_window.cpp:1025 src/tray.cpp:343
+msgid "Quit GnomeMeeting"
+msgstr "ГномеУулзалтаас Гарах"
+
+#: src/main_window.cpp:1029
+msgid "_Edit"
+msgstr "_Засах"
+
+#: src/main_window.cpp:1031
+msgid "Configuration Druid"
+msgstr "Нягтлагч Тохиргоо"
+
+#: src/main_window.cpp:1032
+msgid "Run the configuration druid"
+msgstr "Нягтлагч тохиргоог ажиллуулах"
+
+#: src/main_window.cpp:1039 src/tray.cpp:310
+msgid "_Preferences"
+msgstr "_Тохиргоо..."
+
+#: src/main_window.cpp:1040 src/tray.cpp:311
+msgid "Change your preferences"
+msgstr "Лавлахыг солих"
+
+#: src/main_window.cpp:1045
+msgid "_View"
+msgstr "_Харах"
+
+#: src/main_window.cpp:1047 src/pref_window.cpp:714
+msgid "Text Chat"
+msgstr "Бичгэн Чат"
+
+#: src/main_window.cpp:1048
+msgid "View/Hide the text chat window"
+msgstr "Бичгэн Чат цонхыг харах/нуух"
+
+#: src/main_window.cpp:1054
+msgid "Control Panel"
+msgstr "Удирдах Самбар"
+
+#: src/main_window.cpp:1056 src/main_window.cpp:1260
+msgid "Statistics"
+msgstr "Статистик"
+
+#: src/main_window.cpp:1057
+msgid "View audio/video transmission and reception statistics"
+msgstr "Дуу/Видео дамжуулах ба хүлээн авах явцыг харах"
+
+#: src/main_window.cpp:1062
+msgid "_Dialpad"
+msgstr "_Утас"
+
+#: src/main_window.cpp:1062
+msgid "View the dialpad"
+msgstr "Утасыг үзэх"
+
+#: src/main_window.cpp:1067
+msgid "_Audio Settings"
+msgstr "_Дууны Тохиргоо"
+
+#: src/main_window.cpp:1068
+msgid "View audio settings"
+msgstr "Дууны тохиргоог харах"
+
+#: src/main_window.cpp:1073
+msgid "_Video Settings"
+msgstr "_Видео Тохиргоо"
+
+#: src/main_window.cpp:1074
+msgid "View video settings"
+msgstr "Видео тохиргоог харах"
+
+#: src/main_window.cpp:1079 src/pref_window.cpp:1077
+msgid "Off"
+msgstr "Хаах"
+
+#: src/main_window.cpp:1079
+msgid "Hide the control panel"
+msgstr "Удирдах самбарыг нуух"
+
+#: src/main_window.cpp:1087
+msgid "_Clear Text Chat"
+msgstr "_Бичгэн чатыг цэвэрлэх"
+
+#: src/main_window.cpp:1088
+msgid "Clear the text chat"
+msgstr "Бичгэн чатыг цэвэрлэх"
+
+#: src/main_window.cpp:1095 src/main_window.cpp:3861
+msgid "Local Video"
+msgstr "Дотоод Видео"
+
+#: src/main_window.cpp:1096
+msgid "Local video image"
+msgstr "Дотоод видео дүр"
+
+#: src/main_window.cpp:1101 src/main_window.cpp:3867
+msgid "Remote Video"
+msgstr "Алсын Видео"
+
+#: src/main_window.cpp:1102
+msgid "Remote video image"
+msgstr "Алсын видео дүр"
+
+#: src/main_window.cpp:1107
+msgid "Both (Picture-in-Picture)"
+msgstr ""
+
+#: src/main_window.cpp:1108 src/main_window.cpp:1114 src/main_window.cpp:1121
+msgid "Both video images"
+msgstr "Бүх видео дүр"
+
+#: src/main_window.cpp:1113
+msgid "Both (Side-by-Side)"
+msgstr ""
+
+#: src/main_window.cpp:1120
+msgid "Both (Both in New Windows)"
+msgstr "Бүгд (Бүгд Шинэ Цонхонд)"
+
+#: src/main_window.cpp:1129 src/main_window.cpp:1635 src/main_window.cpp:1660
+msgid "Zoom In"
+msgstr "Томсгох"
+
+#: src/main_window.cpp:1129 src/main_window.cpp:1635 src/main_window.cpp:1660
+msgid "Zoom in"
+msgstr "Томруулах"
+
+#: src/main_window.cpp:1133 src/main_window.cpp:1639 src/main_window.cpp:1664
+msgid "Zoom Out"
+msgstr "Багасгах"
+
+#: src/main_window.cpp:1133 src/main_window.cpp:1639 src/main_window.cpp:1664
+msgid "Zoom out"
+msgstr "Бууруулах"
+
+#: src/main_window.cpp:1137 src/main_window.cpp:1643 src/main_window.cpp:1668
+msgid "Normal Size"
+msgstr "Хэвийн Хэмжээ"
+
+#: src/main_window.cpp:1137 src/main_window.cpp:1643 src/main_window.cpp:1668
+msgid "Normal size"
+msgstr "Хэвийн хэмжээ"
+
+#: src/main_window.cpp:1143 src/main_window.cpp:1649 src/main_window.cpp:1674
+msgid "Fullscreen"
+msgstr "Дэлгэц дүүрэн"
+
+#: src/main_window.cpp:1149
+msgid "_Tools"
+msgstr "_Хэрэгсэл"
+
+#: src/main_window.cpp:1151 src/tray.cpp:294
+msgid "Address _Book"
+msgstr "Хаяг _Дэвтэр"
+
+#: src/main_window.cpp:1152 src/tray.cpp:295
+msgid "Open the address book"
+msgstr "Хаягны дэвтэрийг нээх"
+
+#: src/main_window.cpp:1160
+msgid "View the operations history"
+msgstr "Үйлдлийн жагсаалтыг үзэх"
+
+#: src/main_window.cpp:1165 src/tray.cpp:303
+msgid "View the calls history"
+msgstr "Дуудлагын жагсаалтыг үзэх"
+
+#: src/main_window.cpp:1172
+msgid "PC-To-Phone Account"
+msgstr "ПиСи_Утас Эрх"
+
+#: src/main_window.cpp:1173
+msgid "Manage your PC-To-Phone account"
+msgstr "ПиСи_Утас Эрхээ тохируулах"
+
+#: src/main_window.cpp:1178
+msgid "_Help"
+msgstr "_Тусламж"
+
+#: src/main_window.cpp:1181 src/main_window.cpp:1192 src/tray.cpp:319
+#: src/tray.cpp:330
+msgid "_Contents"
+msgstr "_Агуулга"
+
+#: src/main_window.cpp:1182 src/main_window.cpp:1193 src/tray.cpp:320
+#: src/tray.cpp:331
+msgid "Get help by reading the GnomeMeeting manual"
+msgstr "ГномеУулзалт гарын авлага уншиж тусламж авах"
+
+#: src/main_window.cpp:1186 src/main_window.cpp:1197 src/tray.cpp:324
+#: src/tray.cpp:335
+msgid "_About"
+msgstr "_Тухай"
+
+#: src/main_window.cpp:1187 src/main_window.cpp:1198 src/tray.cpp:325
+#: src/tray.cpp:336
+msgid "View information about GnomeMeeting"
+msgstr "ГномеУулзалтын тухай мэдээллийг үзэх"
+
+#: src/main_window.cpp:1255 src/main_window.cpp:4051
+msgid ""
+"Lost packets:\n"
+"Late packets:\n"
+"Round-trip delay:\n"
+"Jitter buffer:"
+msgstr ""
+"Алдагдсан пакетууд:\n"
+"Хоцорсон пакетууд:\n"
+"Орчны саатал:\n"
+"Jitter буфер:"
+
+#: src/main_window.cpp:1324
+msgid "Dialpad"
+msgstr "Утас"
+
+#: src/main_window.cpp:1380
+msgid "Adjust brightness"
+msgstr "Хурцлалыг тааруулах"
+
+#: src/main_window.cpp:1403
+msgid "Adjust whiteness"
+msgstr "Цагаарлыг тааруулах"
+
+#: src/main_window.cpp:1426
+msgid "Adjust color"
+msgstr "Өнгийг тааруулах"
+
+#: src/main_window.cpp:1449
+msgid "Adjust contrast"
+msgstr "Ялгарлыг тааруулах"
+
+#: src/main_window.cpp:1458
+msgid "Video"
+msgstr "Видео"
+
+#: src/main_window.cpp:1536
+msgid "Audio"
+msgstr "Дуу"
+
+#: src/main_window.cpp:2085
+#, fuzzy, c-format
+msgid "Sent DTMF %s"
+msgstr "_ДиТиЭмЭф г дараах нэрээр явуулах:"
+
+#: src/main_window.cpp:2873
+msgid "_Retrieve Call"
+msgstr "_Буцах Дуудлага"
+
+#: src/main_window.cpp:2927
+msgid "Resume _Audio"
+msgstr "_Дууг Үргэлжлүүлэх"
+
+#: src/main_window.cpp:2929
+msgid "Resume _Video"
+msgstr "_Видеог Үргэлжлүүлэх"
+
+#: src/main_window.cpp:3545
+msgid "Transfer call to:"
+msgstr "Дуудлага шилжүүлэх :"
+
+#: src/main_window.cpp:3546 src/main_window.cpp:3619
+msgid "Transfer"
+msgstr "Шилжүүлэх"
+
+#: src/main_window.cpp:3617
+msgid "Reject"
+msgstr "Татагалзах"
+
+#: src/main_window.cpp:3621
+msgid "Accept"
+msgstr "Зөвшөөрөх"
+
+#: src/main_window.cpp:3629
+msgid "Incoming call from"
+msgstr "Дуудлага ирэх"
+
+#: src/main_window.cpp:3642
+msgid "Remote URL:"
+msgstr "Алсын URL:"
+
+#: src/main_window.cpp:3654
+msgid "Remote Application:"
+msgstr "Алсын програм:"
+
+#: src/main_window.cpp:3981
+msgid "Click to clear"
+msgstr ""
+
+#: src/main_window.cpp:4077
+#, c-format
+msgid ""
+"Lost packets: %.1f %%\n"
+"Late packets: %.1f %%\n"
+"Round-trip delay: %d ms\n"
+"Jitter buffer: %d ms"
+msgstr ""
+"Алдсан багц: %.1f %%\n"
+"Хоцорсон багц: %.1f %%\n"
+"Хойшлуулагдсан багц: %d мс\n"
+"Jitter буфер: %d мс"
+
+#: src/main_window.cpp:4189
+msgid "Prints debug messages in the console (level between 1 and 6)"
+msgstr "Консол руу гүйцэтгэлийн зурвасыг хэвлэх (төвшин 1 ээс 6 хүртэл)"
+
+#: src/main_window.cpp:4192
+msgid "Makes GnomeMeeting call the given URL"
+msgstr "Өгөгдсөн URL хаяг руу ГномеУулзалтын дуудлага хийх"
+
+#: src/main_window.cpp:4227
+#, fuzzy
+msgid "No usable audio plugin detected"
+msgstr "Дууны менежер алга"
+
+#: src/main_window.cpp:4227
+#, fuzzy
+msgid ""
+"GnomeMeeting didn't find any usable audio plugin. Make sure that your "
+"installation is correct."
+msgstr ""
+"ГномеУулзалт ауди менежер олсонгүй. Таны суулгалт зөв эсэхийг шалгана уу."
+
+#: src/main_window.cpp:4249
+#, c-format
+msgid ""
+"GnomeMeeting got an invalid value for the GConf key %s.\n"
+"\n"
+"It probably means that your GConf schemas have not been correctly installed "
+"or the that permissions are not correct.\n"
+"\n"
+"Please check the FAQ (http://www.gnomemeeting.org/faq.php), the "
+"throubleshoot section of the GConf site (http://www.gnome.org/projects/"
+"gconf/) or the mailing list archives for more information (http://mail.gnome."
+"org) about this problem."
+msgstr ""
+"ГномеУулзалтад ГКонф ийн түлхүүр %s  ийн хуурмаг утга байна.\n"
+"\n"
+"Энэ нь магадгүй таны ГКонф бүдүүвч буруу суусан, эсвэл зөвшөөрөл нь буруу "
+"байгааг үзүүлж байна.\n"
+"\n"
+"ТАА(http://www.gnomemeeting.org/faq.php) г шалгах, ГКонф хуудасны(http://www."
+"gnome.org/projects/gconf) throubleshoot хэсгийг үзэх, майлын жагсаалт(http://"
+"mail.gnome.org) архиваас үзэх зэргээр энэ асуудлыг шийднэ үү. "
+
+#: src/main_window.cpp:4252
+msgid "Gconf key error"
+msgstr "Гконф түлхүүрийн алдаа"
+
+#: src/misc.cpp:113
+msgid "Generic error"
+msgstr "Ерөнхий алдаа"
+
+#: src/pref_window.cpp:495 src/pref_window.cpp:853
+msgid "A"
+msgstr "А"
+
+#: src/pref_window.cpp:520
+msgid "Bandwidth"
+msgstr "Зурвас"
+
+#: src/pref_window.cpp:642
+msgid "Personal Information"
+msgstr "Хувийн Мэдээлэл"
+
+#: src/pref_window.cpp:647
+msgid "_First name:"
+msgstr "_Нэр:"
+
+#: src/pref_window.cpp:654
+msgid "Sur_name:"
+msgstr "_Овог:"
+
+#: src/pref_window.cpp:656
+msgid "Enter your surname"
+msgstr "Овогоо оруулна уу"
+
+#: src/pref_window.cpp:661
+msgid "E-_mail address:"
+msgstr "Э-_шуудангийн хаяг:"
+
+#: src/pref_window.cpp:668
+msgid "_Comment:"
+msgstr "_Тайлбар"
+
+#: src/pref_window.cpp:670
+msgid "Enter a comment about yourself"
+msgstr "Та өөрийнхөө тухай тайлбар оруулна уу"
+
+#: src/pref_window.cpp:675
+msgid "_Location:"
+msgstr "_Байршил:"
+
+#: src/pref_window.cpp:677
+msgid "Enter your country or city"
+msgstr "Та улс эсвэл хотоо оруулна уу"
+
+#. Add the update button
+#: src/pref_window.cpp:683 src/pref_window.cpp:1012 src/pref_window.cpp:1061
+msgid "_Apply"
+msgstr "_Батлах"
+
+#: src/pref_window.cpp:683
+#, fuzzy
+msgid ""
+"Click here to update the users directory you are registered to with the new "
+"First Name, Last Name, E-Mail, Comment and Location or to update your alias "
+"on the Gatekeeper"
+msgstr ""
+"Энд дарж бүртгүүлсэн хэрэглэгчийн директороо шинэ Овог, Нэр, И мэйл, "
+"Тайлбар, Байрлалаар шинэчилэх эсвэл Гарцынхянагчдах нэршилээ шинэчилж болно."
+
+#: src/pref_window.cpp:697
+msgid "GnomeMeeting GUI"
+msgstr "ГномеУулзалт ГУИ (график юнит интерфэйс)"
+
+#: src/pref_window.cpp:699
+msgid "_Show splash screen"
+msgstr "_Тусгаар дэлгэцийг үзүүлэх"
+
+#: src/pref_window.cpp:701
+msgid "Start _hidden"
+msgstr "_Нууцлагдмалаар эхлүүлэх"
+
+#: src/pref_window.cpp:707
+msgid "Video Display"
+msgstr "Видео Дэлгэц"
+
+#: src/pref_window.cpp:709
+msgid "Place windows displaying video _above other windows"
+msgstr "Видеог үзүүлж байгаа цонхыг _бусад цонхны наана байрлуулах"
+
+#: src/pref_window.cpp:729
+#, fuzzy
+msgid "Users Directory"
+msgstr "Хэрэглэгчийн Директор"
+
+#. Add all the fields
+#: src/pref_window.cpp:733
+#, fuzzy
+msgid "Users directory:"
+msgstr "Хэрэглэгчийн директор:"
+
+#: src/pref_window.cpp:733
+#, fuzzy
+msgid "The users directory server to register with"
+msgstr "Сервэрт бүртгэгдэх хэрэглэгчийн директор."
+
+#: src/pref_window.cpp:735
+msgid "Enable _registering"
+msgstr "_Бүртгэл идэвхтэй"
+
+#: src/pref_window.cpp:735
+#, fuzzy
+msgid "If enabled, register with the selected users directory"
+msgstr ""
+"Хэрэв ажиллахад бэлэн бол сонгогдсон хэрэглэгчийн директороор бүртгэнэ."
+
+#: src/pref_window.cpp:737
+msgid "_Publish my details in the users directory when registering"
+msgstr ""
+"Бүртгүүлж байхад хэрэглэгчидийн директорт байгаа миний мэдээллийг _үзүүлэх"
+
+#: src/pref_window.cpp:737
+#, fuzzy
+msgid ""
+"If enabled, your details are shown to people browsing the users directory. "
+"If disabled, you are not visible to users browsing the users directory, but "
+"they can still use the callto URL to call you."
+msgstr ""
+"Хэрэв ажиллахад бэлэн бол хэрэглэгчийн директороор хуваарилагдан хүмүүст "
+"таны нарийн мэдээлэл харагдана."
+
+#: src/pref_window.cpp:750 src/pref_window.cpp:1931
+msgid "Call Forwarding"
+msgstr "Дуудлагыг Илгээх"
+
+#: src/pref_window.cpp:755
+msgid "Forward calls to _host:"
+msgstr "_Хост руу дуудлага илгээх"
+
+#: src/pref_window.cpp:760
+msgid "_Always forward calls to the given host"
+msgstr "_Үргэлж өгөгдсөн хост руу дуудлагыг илгээх"
+
+#: src/pref_window.cpp:760
+msgid ""
+"If enabled, all incoming calls will be forwarded to the host that is "
+"specified in the field above"
+msgstr ""
+"Идэвхжүүлсэн үед, бүх ирж буй дуудлага нь, дээр үзүүлсэн талбардах сонгосон "
+"хост руу илгээгдэх."
+
+#: src/pref_window.cpp:762
+msgid "Forward calls to the given host if _no answer"
+msgstr "_Хариулт үгүй бол өгөгдсөн хост руу дуудлага илгээх"
+
+#: src/pref_window.cpp:762
+msgid ""
+"If enabled, all incoming calls will be forwarded to the host that is "
+"specified in the field above if you do not answer the call"
+msgstr ""
+"Идэвхжүүлсэн үед, хэрэв та хариулахгүй бол бүх ирж буй дуудлага нь, дээр "
+"үзүүлсэн талбардах сонгосон хост руу илгээгдэх."
+
+#: src/pref_window.cpp:764
+msgid "Forward calls to the given host if _busy"
+msgstr "_Завгүй бол өгөгдсөн хоструу дуудлага илгээх"
+
+#: src/pref_window.cpp:764
+msgid ""
+"If enabled, all incoming calls will be forwarded to the host that is "
+"specified in the field above if you already are in a call or if you are in "
+"Do Not Disturb mode"
+msgstr ""
+"Идэвхжүүлсэн үед, хэрэв та хариулахгүй байх болон Бүү Саад Бол төлөвт байвал "
+"бүх ирж буй дуудлага нь, дээр үзүүлсэн талбардах сонгосон хост руу илгээгдэх"
+
+#: src/pref_window.cpp:776 src/pref_window.cpp:1912
+msgid "Call Options"
+msgstr "Дуудлага Сонголт"
+
+#. Add all the fields
+#: src/pref_window.cpp:780
+msgid "Automatically _clear calls after 30 seconds of inactivity"
+msgstr "Идэвхгүй байхад 30 с дараа автоматаар дуудлагыг _цэвэрлэ"
+
+#. Translators: the full sentence is Reject or forward
+#. unanswered incoming calls after X s (seconds)
+#: src/pref_window.cpp:784
+msgid "Reject or forward unanswered incoming calls after "
+msgstr "Ирж буй дуудлага хариулт өгөөгүй бол татгалзах болон илгээх "
+
+#: src/pref_window.cpp:784
+msgid "seconds"
+msgstr "секунд"
+
+#: src/pref_window.cpp:816
+msgid "GnomeMeeting Sound Events"
+msgstr "ГномеУулзалт Дуу Үйл"
+
+#: src/pref_window.cpp:865 src/pref_window.cpp:874 src/pref_window.cpp:883
+msgid "Event"
+msgstr "Үйл"
+
+#: src/pref_window.cpp:894
+msgid "Sound to play:"
+msgstr "Тоглох дуу:"
+
+#: src/pref_window.cpp:907
+msgid "Play"
+msgstr "Тоглох"
+
+#: src/pref_window.cpp:930
+#, fuzzy
+msgid "Ring Output Device"
+msgstr "Гаралтын төхөөрөмж:"
+
+#: src/pref_window.cpp:936
+#, fuzzy
+msgid "Ring Output device:"
+msgstr "Гаралтын төхөөрөмж:"
+
+#: src/pref_window.cpp:936
+#, fuzzy
+msgid "Select the audio output device to use for the ring sound event"
+msgstr "Хэрэглэх дууны гаралтын төхөөрөмжөө сонгоно уу."
+
+#: src/pref_window.cpp:947
+msgid "All"
+msgstr "Бүх"
+
+#: src/pref_window.cpp:949
+msgid "rfc2833"
+msgstr "rfc2833"
+
+#: src/pref_window.cpp:950
+msgid "Signal"
+msgstr "Дохио"
+
+#: src/pref_window.cpp:951
+msgid "String"
+msgstr "Тэмдэгт мөр"
+
+#: src/pref_window.cpp:958
+msgid "H.323 Version 2 Settings"
+msgstr "H.323 Хувилбар 2 тохиргоо"
+
+#. The toggles
+#: src/pref_window.cpp:961
+msgid "Enable H.245 _tunneling"
+msgstr "H.246 _Тунел идэвхтэй"
+
+#: src/pref_window.cpp:961
+msgid ""
+"This enables H.245 Tunneling mode. In H.245 Tunneling mode H.245 messages "
+"are encapsulated into the the H.225 channel (port 1720). This saves one TCP "
+"connection during calls. H.245 Tunneling was introduced in H.323v2 and "
+"Netmeeting does not support it. Using both Fast Start and H.245 Tunneling "
+"can crash some versions of Netmeeting."
+msgstr ""
+"H.245 Tунел горим. Энэ горимд Н.245 зурвасууд H.245 сувгуур (порт 1720) "
+"шахагдана. Дуудлагын үед ТиСиПи холболт хадгалагдана. H.245 Тунел нь Н.323ү2 "
+"д танилцуулагдсан ба СүлжээнийУулзалтаар дэмжигдээгүй. ХурданЭхлэх ба Н.245 "
+"Тунел цугтаа СүлжээнийУулзалтын зарим хувилбарт хэрэглэгдвэл эвдэрч "
+"болзошгүй."
+
+#: src/pref_window.cpp:963
+msgid "Enable _early H.245"
+msgstr "Өмнөх _H.245-ийг идэвхтэй"
+
+#: src/pref_window.cpp:965
+msgid "Enable fast _start procedure"
+msgstr "хурдан _эхлэх үйлдэл идэвхтэй"
+
+#: src/pref_window.cpp:965
+msgid ""
+"Connection will be established in Fast Start mode. Fast Start is a new way "
+"to start calls faster that was introduced in H.323v2. It is not supported by "
+"Netmeeting and using both Fast Start and H.245 Tunneling can crash some "
+"versions of Netmeeting."
+msgstr ""
+"Холболт нь ХурданЭхлэх горимд үүсгэгдэнэ. ХурданЭхлэх гэдэг нь H.323v3 т "
+"танилцуулагдсанаас хурданаар дуудлагыг эхлэх арга юм. Энэ нь "
+"СүлжээнийУулзалтаат дэмжигддэггүй ба ХурданЭхлэх, H.245 Тунел цугтаа "
+"СүлжээнийУулзалтын зарим хувилбарт хэрэглэгдвэл эвдэрч болзошгүй."
+
+#: src/pref_window.cpp:971
+msgid "DTMF Sending"
+msgstr "ДиТиЭмЭф Явуулах"
+
+#: src/pref_window.cpp:973
+msgid "_Send DTMF as:"
+msgstr "_ДиТиЭмЭф г дараах нэрээр явуулах:"
+
+#: src/pref_window.cpp:973
+msgid ""
+"This permits to set the mode for DTMFs sending. The values can be \"All\", "
+"\"None\", \"rfc2833\", \"Signal\" or \"String\" (default is \"All\"). "
+"Choosing other values than \"All\", \"String\" or \"rfc2833\" disables the "
+"Text Chat."
+msgstr ""
+"ДиТиЭмЭф ийн явуулах горимын тохиргоог зөвшөөрнө. Даруух утгуудыг авна \"Бүгд"
+"\", \"Хоосон\", \"rfc2833\", \"Дохио\", \"Тэмдэгт мөр\" (үндсэн утга \"Бүгд"
+"\").  \"Бүгд\", \"Тэмдэгт мөр\" \"rfc2833\" өөс бусад утгыг сонговол Бичгэн "
+"Чат идэвхгүй болно."
+
+#: src/pref_window.cpp:984
+msgid "Do not register"
+msgstr "Бүртгэхгүй"
+
+#: src/pref_window.cpp:987
+msgid "Automatically discover"
+msgstr "Автоматаар Олох"
+
+#: src/pref_window.cpp:993
+msgid "Gatekeeper"
+msgstr "Гарцынхянагч"
+
+#: src/pref_window.cpp:995
+msgid "Gatekeeper _ID:"
+msgstr "Гарцынхянагч _ТТ:"
+
+#: src/pref_window.cpp:997
+msgid "Gatekeeper _host:"
+msgstr "Гарцынхянагч _хост:"
+
+#: src/pref_window.cpp:999
+msgid "Gatekeeper _alias:"
+msgstr "Гарцынхянагч _нэршил:"
+
+#: src/pref_window.cpp:1002
+msgid "Gatekeeper _password:"
+msgstr "Гарцынхянагч _нууц үг:"
+
+#. Translators: the full sentence is Registration timeout of X minutes
+#: src/pref_window.cpp:1006
+#, fuzzy
+msgid "Registration timeout of"
+msgstr "Бүртгэх арга зам"
+
+#: src/pref_window.cpp:1006
+msgid "minutes"
+msgstr ""
+
+#: src/pref_window.cpp:1008
+msgid "Register this alias as the primary alias with the gatekeeper"
+msgstr "Нэршилийг гарцынхянагчид анхдагч нэршил болгон бүртгүүлэх"
+
+#: src/pref_window.cpp:1008
+msgid ""
+"Use this option to ensure the above alias is used as the primary alias when "
+"registering with a gatekeeper. This may be required if your gatekeeper can "
+"only perform authentication using the first alias in the list."
+msgstr ""
+"Дээрх нэршилийг гарцынхянагчид энгийн нэршилээр бүртгүүлэхэд баталгаа болгон "
+"сонголтыг ашиглана. Гарцынхянагч жагсаалтын эхний нэршилээр шалгалтыг "
+"биелүүлдэг бол энэ нь шаардлагатай. "
+
+#: src/pref_window.cpp:1010
+msgid "Registering method:"
+msgstr "Бүртгэх арга:"
+
+#: src/pref_window.cpp:1012
+msgid "Click here to update your Gatekeeper settings"
+msgstr "Энд дарж Гарцынхянагчийн тохиргоог шинэчилнэ үү."
+
+#: src/pref_window.cpp:1025
+msgid "Gateway/Proxy"
+msgstr "Гарц/Прокси"
+
+#: src/pref_window.cpp:1027
+msgid "Gateway / Proxy host:"
+msgstr "Гарц / Прокси хост:"
+
+#: src/pref_window.cpp:1029
+msgid "Use gateway or proxy"
+msgstr "Гарц эсвэл прокси ашиглах"
+
+#: src/pref_window.cpp:1043
+#, fuzzy
+msgid "IP Translation"
+msgstr "АйПи хөрвүүлэлтийг ажиллуулж эхлэх"
+
+#: src/pref_window.cpp:1045
+msgid "Enable IP _translation"
+msgstr "АйПи _хөрвүүлэлт идэвхтэй"
+
+#: src/pref_window.cpp:1045
+msgid ""
+"This enables IP translation. IP translation is useful if GnomeMeeting is "
+"running behind a NAT/PAT router. You have to put the public IP of the router "
+"in the field below. If you are registered to ils.seconix.com, GnomeMeeting "
+"will automatically fetch the public IP using the ILS service. If your router "
+"natively supports H.323, you can disable this."
+msgstr ""
+"АйПи хөрвүүлэлтийг идэвхжүүлнэ. ГномеУулзалт нь ЭнЭйТи/ПиЭйТи чиглүүлэгчийн "
+"ард ажиллаж байвал АйПи хөрвүүлэгч нь үр дүнтэй. Доорх зайд чиглүүлэгчийн "
+"нийтийн АйПи г оруулах хэрэгтэй. Хэрэв та ils.seconix.com д бүртгэлтэй бол "
+"ГномеУулзалт нь ILS үйлчилгээг хэрэглэж буй нийтийн АйПи г автоматаар олно. "
+"Хэрэв таны чиглүүлэгч Н.323 хэрэглэдэг бол дээрхийг идэвхгүйжүүлнэ үү."
+
+#: src/pref_window.cpp:1047
+msgid "Enable _automatic IP checking"
+msgstr "_Автомат АйПи шалгалт идэвхтэй"
+
+#: src/pref_window.cpp:1047
+msgid ""
+"This enables IP checking from seconix.com and fills the IP in the public IP "
+"of the NAT/PAT gateway field of GnomeMeeting. The returned IP is only used "
+"when IP Translation is enabled. If you disable IP checking, you will have to "
+"manually enter the IP of your gateway in the GnomeMeeting preferences."
+msgstr ""
+"seconix.com ийн АйПи шалгалтын идэвхжүүлэх ба ГномеУулзалтын гарцын талбарын "
+"ЭнЭйТи/ПиЭйТи ын нийтийн АйПи г дүүргэнэ. Буцах АйПи нь АйПи хөрвүүлэлт "
+"идэвхжих үед хэрэглэгдэнэ. Хэрэв АйПи шалгалтыг идэвхгүй болговол "
+"ГномеУулзалтын тохиргоондох гарцын АйПи г оруулах хэрэгтэй."
+
+#: src/pref_window.cpp:1049
+msgid "Public _IP of the NAT/PAT router:"
+msgstr "ЭнЭйТи/ПиЭйТи чиглүүлэгчийн нийтийн _АйПи:"
+
+#: src/pref_window.cpp:1049
+msgid ""
+"Enter the public IP of your NAT/PAT router if you want to use IP "
+"translation. If you are registered to ils.seconix.com, GnomeMeeting will "
+"automatically fetch the public IP using the ILS service."
+msgstr ""
+"Хэрвээ АйПи хөрвүүлэгчийг ашиглахыг хүсэж байгаа бол таны ЭнЭйТи/ПиЭйТи "
+"чиглүүлэгч (рутер)-ийн нийтийн АйПи хаягийг оруул. Хэрвээ ils.seconix.com-д "
+"бүртгүүлсэн бол ГномеУулзалт нь АйЭлЭс үйлчилгээг ашиглан нийтийн АйПи "
+"хаягыг автоматаар дуудна."
+
+#: src/pref_window.cpp:1055
+msgid "STUN Support"
+msgstr ""
+
+#: src/pref_window.cpp:1057
+msgid "Enable _STUN Support"
+msgstr ""
+
+#: src/pref_window.cpp:1059
+#, fuzzy
+msgid "STUN Se_rver:"
+msgstr "Шинэ Сервер"
+
+#: src/pref_window.cpp:1061
+#, fuzzy
+msgid "Click here to update your STUN Server settings"
+msgstr "Энд дарж Гарцынхянагчийн тохиргоог шинэчилнэ үү."
+
+#: src/pref_window.cpp:1078
+msgid "Low"
+msgstr "Нам"
+
+#: src/pref_window.cpp:1079
+msgid "Medium"
+msgstr "Дунд"
+
+#: src/pref_window.cpp:1080
+msgid "High"
+msgstr "Дээд"
+
+#: src/pref_window.cpp:1081
+msgid "AGC"
+msgstr "AGC"
+
+#: src/pref_window.cpp:1084
+msgid "POTS"
+msgstr "POTS"
+
+#: src/pref_window.cpp:1085
+msgid "Headset"
+msgstr "Чихэвч"
+
+#: src/pref_window.cpp:1093
+msgid "Audio Plugin"
+msgstr "Дууны Залгагч"
+
+#: src/pref_window.cpp:1098
+msgid "Audio plugin:"
+msgstr "Дууны залгагч:"
+
+#: src/pref_window.cpp:1098
+msgid ""
+"The audio plugin that will be used to detect the devices and manage them."
+msgstr "Төхөөрөмжүүд, түүний удирдлагыг танихад хэрэглэгдэх аудио залгагч."
+
+#: src/pref_window.cpp:1104 src/pref_window.cpp:1956
+msgid "Audio Devices"
+msgstr "Дууны Төхөөрөмж"
+
+#: src/pref_window.cpp:1111
+msgid "Output device:"
+msgstr "Гаралтын төхөөрөмж:"
+
+#: src/pref_window.cpp:1118 src/pref_window.cpp:1187
+msgid "Input device:"
+msgstr "Оролтын төхөөрөмж:"
+
+#: src/pref_window.cpp:1124
+msgid "Quicknet Hardware"
+msgstr "Хурдансүлжээ ХатууЭд"
+
+#: src/pref_window.cpp:1126
+msgid "Echo _cancellation:"
+msgstr "Цуурай _цуцлах:"
+
+#: src/pref_window.cpp:1128
+msgid "Output device type:"
+msgstr "Гаралтын төхөөрөмжийн төрөл:"
+
+#: src/pref_window.cpp:1131
+msgid "Country _code:"
+msgstr "Улсын _код:"
+
+#: src/pref_window.cpp:1131
+msgid ""
+"The two-letter country code of your country (e.g.: BE, UK, FR, DE, ...)."
+msgstr "Танай улсын 2 тэмдэгт улсын код (ж нь: BE, UK, FR, DE, ...)."
+
+#. That button will refresh the devices list
+#: src/pref_window.cpp:1138 src/pref_window.cpp:1212
+msgid "_Detect devices"
+msgstr "Төхөөрөмжийг _олох"
+
+#: src/pref_window.cpp:1138
+msgid "Click here to refresh the devices list"
+msgstr "Энд дарж төхөөрөмжийг жагсаалтыг шинээр сэргээнэ үү"
+
+#: src/pref_window.cpp:1156
+msgid "Small"
+msgstr "Жижиг"
+
+#: src/pref_window.cpp:1157
+msgid "Large"
+msgstr "Том"
+
+#: src/pref_window.cpp:1159
+msgid "PAL (Europe)"
+msgstr "PAL (Европ)"
+
+#: src/pref_window.cpp:1160
+msgid "NTSC (America)"
+msgstr "NTSC (Америк)"
+
+#: src/pref_window.cpp:1161
+msgid "SECAM (France)"
+msgstr "SECAM (Франц)"
+
+#: src/pref_window.cpp:1162
+msgid "Auto"
+msgstr "Автомат"
+
+#: src/pref_window.cpp:1171
+msgid "Video Plugin"
+msgstr "Видео Залгагч"
+
+#: src/pref_window.cpp:1175
+msgid "Video plugin:"
+msgstr "Видео залгагч:"
+
+#: src/pref_window.cpp:1181 src/pref_window.cpp:1960
+msgid "Video Devices"
+msgstr "Видео Төхөөрөмж"
+
+#. Video Channel
+#: src/pref_window.cpp:1191
+msgid "Channel:"
+msgstr "Суваг:"
+
+#: src/pref_window.cpp:1193
+msgid "Size:"
+msgstr "Хэмжээ:"
+
+#: src/pref_window.cpp:1195
+msgid "Format:"
+msgstr "Хэлбэржүүлэлт:"
+
+#: src/pref_window.cpp:1198
+msgid "Image:"
+msgstr "Зураг:"
+
+#: src/pref_window.cpp:1212
+msgid "Click here to refresh the devices list."
+msgstr "Энд дарж төхөөрөмжийг жагсаалтыг шинээр сэргээнэ үү"
+
+#: src/pref_window.cpp:1235
+msgid "Available Audio Codecs"
+msgstr "Боломжит Дуу Кодлогч"
+
+#: src/pref_window.cpp:1250
+msgid "Audio Codecs Settings"
+msgstr "Дуу Кодлогч Тохиргоо"
+
+#. Translators: the full sentence is Automatically adjust jitter buffer
+#. between X and Y ms
+#: src/pref_window.cpp:1254
+msgid "Automatically adjust _jitter buffer between"
+msgstr "jitter буферийг автоматаар тааруулах"
+
+#: src/pref_window.cpp:1254
+msgid "and"
+msgstr "ба"
+
+#: src/pref_window.cpp:1254
+msgid "ms"
+msgstr "мс"
+
+#: src/pref_window.cpp:1254
+msgid "The minimum jitter buffer size for audio reception (in ms)."
+msgstr "Дуу хүлээн авах jitter буферийн доод хэмжээ(нэгж мс дэх)"
+
+#: src/pref_window.cpp:1254
+msgid "The maximum jitter buffer size for audio reception (in ms)."
+msgstr "Дуу хүлээн авах jitter буферийн дээд хэмжээ(нэгж мс дэх)"
+
+#: src/pref_window.cpp:1256
+msgid "Enable silence _detection"
+msgstr "Чимээгүй _илрүүлэгчийг идэвхжүүлэх"
+
+#: src/pref_window.cpp:1256
+msgid "If enabled, use silence detection with the GSM and G.711 codecs."
+msgstr ""
+"Хэрэв ажиллахад бэлэн бол ЖиЭсЭм ба Жи.711 кодтой чимээгүй танигчийг "
+"хэрэглэнэ."
+
+#: src/pref_window.cpp:1268 src/pref_window.cpp:1903
+msgid "General Settings"
+msgstr "Ерөнхий Тохиргоо"
+
+#. Add fields
+#: src/pref_window.cpp:1272
+msgid "Enable video _transmission"
+msgstr "Видео _дамжуулал идэвхтэй"
+
+#: src/pref_window.cpp:1272
+msgid "If enabled, video is transmitted during a call."
+msgstr "Хэрэв ажиллахад бэлэн бол дуудлага хийх явцад видео дамжуулагдана."
+
+#: src/pref_window.cpp:1274
+msgid "Enable video _reception"
+msgstr "Видео _хүлээн авалт идэвхтэй"
+
+#: src/pref_window.cpp:1274
+msgid "If enabled, allows video to be received during a call."
+msgstr ""
+"Хэрэв ажиллахад бэлэн бол дуулагатай байх явцад видеог хүлээн авахыг "
+"зөвшөөрнө."
+
+#: src/pref_window.cpp:1279
+msgid "Bandwidth Control"
+msgstr "Зурвасын Удирдлага"
+
+#. Translators: the full sentence is Maximum video bandwidth of X kB/s
+#: src/pref_window.cpp:1282
+msgid "Maximum video _bandwidth of"
+msgstr "Хамгийн их видео зурвас "
+
+#: src/pref_window.cpp:1282
+msgid ""
+"The maximum video bandwidth in kbytes/s. The video quality and the number of "
+"transmitted frames per second will be dynamically adjusted above their "
+"minimum during calls to try to minimize the bandwidth to the given value."
+msgstr ""
+"Кбайт/с дэх видео зурвасын дээд хэмжээ. Дуудлагагын явцад нэгж хугацаанд "
+"дамжуулагдсан хүрээний тоо ба видеоний чанар нь өгөгдсөн утгатай динамикаар "
+"тааруулагдаж байна. "
+
+#: src/pref_window.cpp:1282
+msgid "kB/s"
+msgstr "КБ/с"
+
+#: src/pref_window.cpp:1288
+msgid "Advanced Quality Settings"
+msgstr "Өргөтгөсөн Чанартай Тохиргоо"
+
+#. Translators: the full sentence is Keep a minimum video quality of X %
+#: src/pref_window.cpp:1291
+msgid "Frame Rate"
+msgstr ""
+
+#: src/pref_window.cpp:1291
+#, fuzzy
+msgid "Picture Quality"
+msgstr "Зураг"
+
+#: src/pref_window.cpp:1291
+msgid ""
+"Choose if you want to favour speed or quality for the transmitted video."
+msgstr ""
+
+#. Translators: the full sentence is Transmit X background blocks with each
+#. frame
+#: src/pref_window.cpp:1295
+msgid "Transmit"
+msgstr "Дамжуулах"
+
+#: src/pref_window.cpp:1295
+#, fuzzy
+msgid ""
+"Choose the number of blocks (that have not changed) transmitted with each "
+"frame. These blocks fill in the background."
+msgstr ""
+"Фрэйм тус бүрээр дамжигдах блокын (өөрчлөгдөөгүй) дугаарыг сонгоно. Эдгээр "
+"блокууд нь дэвсгэрийг дүүргэдэг."
+
+#: src/pref_window.cpp:1295
+msgid "background _blocks with each frame"
+msgstr "Хүрээний _дэвсгэр"
+
+#: src/pref_window.cpp:1486 src/pref_window.cpp:1514
+msgid "Choose a Picture"
+msgstr "Зураг сонго"
+
+#: src/pref_window.cpp:1883
+#, fuzzy
+msgid "GnomeMeeting Preferences"
+msgstr "Гномеуулзалт"
+
+#: src/pref_window.cpp:1897
+msgid "General"
+msgstr "Ерөнхий"
+
+#: src/pref_window.cpp:1898
+msgid "Personal Data"
+msgstr "Хувийн өгөгдөл"
+
+#: src/pref_window.cpp:1908
+msgid "Directory Settings"
+msgstr "Директорийн Тохиргоо"
+
+#: src/pref_window.cpp:1916
+msgid "NAT Settings"
+msgstr "ЭнЭйTи Тохиргоо"
+
+#: src/pref_window.cpp:1921
+msgid "Sound Events"
+msgstr "Дуу Үйл"
+
+#: src/pref_window.cpp:1925
+msgid "H.323 Settings"
+msgstr "H.323 Тохиргоо"
+
+#: src/pref_window.cpp:1927
+msgid "Advanced Settings"
+msgstr "Өргөтгөсөн Тохиргоо"
+
+#: src/pref_window.cpp:1936
+msgid "Gatekeeper Settings"
+msgstr "Гарцынхянагч Тохиргоо"
+
+#: src/pref_window.cpp:1941
+msgid "Gateway / Proxy Settings"
+msgstr "Гарц / Прокси Тохиргоо"
+
+#: src/pref_window.cpp:1945
+msgid "Codecs"
+msgstr "Кодлогч"
+
+#: src/pref_window.cpp:1947
+msgid "Audio Codecs"
+msgstr "Дууны кодлогч"
+
+#: src/pref_window.cpp:1951
+msgid "Video Codecs"
+msgstr "Видео Кодлогч"
+
+#: src/pref_window.cpp:1955
+msgid "Devices"
+msgstr "Төхөөрөмж"
+
+#: src/sound_handling.cpp:329
+msgid "Opening device for playing"
+msgstr "Төхөөрөмжийг тоглуулахаар нээх"
+
+#: src/sound_handling.cpp:331
+msgid "Opening device for recording"
+msgstr "Төхөөрөмжийг бичихээр нээх"
+
+#: src/sound_handling.cpp:343 src/sound_handling.cpp:345
+#: src/videograbber.cpp:689
+msgid "Failed to open the device"
+msgstr "Төхөөрөмж нээх явцад бүтэлгүйтэв"
+
+#: src/sound_handling.cpp:343
+#, c-format
+msgid ""
+"Impossible to open the selected audio device (%s) for recording. Please "
+"check your audio setup, the permissions and that the device is not busy."
+msgstr ""
+"Бичихээр сонгосон дууны төхөөрөмж (%s) г нээх боломжгүй. Дууны төхөөрөмжийн "
+"суулгалт болон, завгүй эсэх, эрхээ шалгана уу."
+
+#: src/sound_handling.cpp:345
+#, c-format
+msgid ""
+"Impossible to open the selected audio device (%s) for playing. Please check "
+"your audio setup, the permissions and that the device is not busy."
+msgstr ""
+"Тоглуулахаар сонгосон дууны төхөөрөмж (%s) г нээх боломжгүй. Дууны "
+"төхөөрөмжийн суулгалт болон, завгүй эсэх, эрхээ шалгана уу."
+
+#: src/sound_handling.cpp:384 src/sound_handling.cpp:460
+msgid "Cannot use the audio device"
+msgstr "Дууны төхөөрөмжийг ашиглаж чадахгүй"
+
+#: src/sound_handling.cpp:384
+#, c-format
+msgid ""
+"The selected audio device (%s) was successfully opened but it is impossible "
+"to read data from this device. Please check your audio setup."
+msgstr ""
+"Сонгосон дууны төхөөрөмж %s амжилттай нээгдэв, гэвч төхөөрөмжөөс өгөгдөл "
+"унших боломжгүй. Дууны төхөөрөмжийн суулгалтаа шалгана уу."
+
+#: src/sound_handling.cpp:393
+msgid "Recording your voice"
+msgstr "Дуугаа бичих"
+
+#: src/sound_handling.cpp:435
+msgid "Recording and playing back"
+msgstr "Бичих ба буцааж тоглуулах"
+
+#: src/sound_handling.cpp:460
+#, c-format
+msgid ""
+"The selected audio device (%s) was successfully opened but it is impossible "
+"to write data to this device. Please check your audio setup."
+msgstr ""
+"Сонгосон дууны төхөөрөмж %s амжилттай нээгдэв, гэвч төхөөрөмжрүү өгөгдөл "
+"бичих боломжгүй. Дууны төхөөрөмжийн суулгалтаа шалгана уу."
+
+#: src/sound_handling.cpp:583
+#, c-format
+msgid ""
+"GnomeMeeting is now recording from %s and playing back to %s. Please say \"1 "
+"2 3\" in your microphone, you should hear yourself back into the speakers "
+"with a 4 seconds delay."
+msgstr ""
+"ГномеУулзалт одоо %s ээс бичээд %s рүү буцааж тоглуулж байна. \"1 2 3\" гэж "
+"микрофондоо хэлнэ үү, та 4 секундийн дараа өөрийнхөө дууг буцааж сонсоно."
+
+#: src/stunclient.cpp:102
+msgid "Unknown NAT"
+msgstr ""
+
+#: src/stunclient.cpp:102
+#, fuzzy
+msgid "Open NAT"
+msgstr "URI г Нээх"
+
+#: src/stunclient.cpp:103
+msgid "Cone NAT"
+msgstr ""
+
+#: src/stunclient.cpp:103
+msgid "Restricted NAT"
+msgstr ""
+
+#: src/stunclient.cpp:103
+msgid "Port Restricted NAT"
+msgstr ""
+
+#: src/stunclient.cpp:104
+msgid "Symmetric NAT"
+msgstr ""
+
+#: src/stunclient.cpp:104
+msgid "Symmetric Firewall"
+msgstr ""
+
+#: src/stunclient.cpp:104
+msgid "Blocked"
+msgstr ""
+
+#: src/stunclient.cpp:105
+msgid "Partially Blocked"
+msgstr ""
+
+#: src/stunclient.cpp:120 src/stunclient.cpp:243
+#, fuzzy
+msgid "Removed STUN server"
+msgstr "Алсын Хэрэглэгч"
+
+#: src/stunclient.cpp:137
+#, c-format
+msgid "Set STUN server to %s (%s)"
+msgstr ""
+
+#: src/stunclient.cpp:157
+#, c-format
+msgid ""
+"STUN test result: %s.\n"
+"\n"
+"GnomeMeeting could not detect the type of NAT you are using. The most "
+"appropriate method, if your router does not natively support H.323, is "
+"probably to forward the required ports to your internal machine and use IP "
+"translation if you are behind a NAT router. Please also make sure you are "
+"not running a local firewall."
+msgstr ""
+
+#: src/stunclient.cpp:163
+#, c-format
+msgid ""
+"STUN test result: %s.\n"
+"\n"
+"Your system does not need any specific configuration as long as you do not "
+"have a local firewall blocking the ports required by GnomeMeeting."
+msgstr ""
+
+#: src/stunclient.cpp:168
+msgid ""
+"GnomeMeeting detected Symmetric NAT. The most appropriate method, if your "
+"router does not natively support H.323, is to forward the required ports to "
+"your internal machine in order to change your Symmetric NAT into Cone NAT. "
+"Running this test again after the port forwarding has been done should "
+"report Cone NAT and allow GnomeMeeting to be used with STUN support enabled. "
+"If it does not report Cone NAT, then it means that there is a problem in "
+"your forwarding rules."
+msgstr ""
+
+#: src/stunclient.cpp:173
+#, c-format
+msgid ""
+"STUN test result: %s.\n"
+"\n"
+"Using a STUN server is most probably the most appropriate method if your "
+"router does not natively support H.323.\n"
+"Notice that STUN support is not sufficient if you want to contact H.323 "
+"clients that do not support H.245 Tunneling like Netmeeting. In that case "
+"you will have to use the classical IP translation and port forwarding.\n"
+"\n"
+"Enable STUN Support?"
+msgstr ""
+
+#: src/stunclient.cpp:182 src/stunclient.cpp:196
+msgid "NAT Detection Successfull"
+msgstr ""
+
+#: src/stunclient.cpp:207
+msgid "The type of NAT was successfully detected"
+msgstr ""
+
+#: src/stunclient.cpp:232
+#, c-format
+msgid "Set STUN server to %s"
+msgstr ""
+
+#: src/tools.cpp:171 src/tools.cpp:191
+msgid "PC-To-Phone Settings"
+msgstr "ПиCи_Утас тохиргоо"
+
+#: src/tools.cpp:180
+#, fuzzy
+msgid ""
+"You can make calls to regular phones and cell numbers worldwide using "
+"GnomeMeeting. To enable this, you need to register an account using the URL "
+"below, then enter your Account number and PIN, and finally enable "
+"registering to the GnomeMeeting PC-To-Phone service.\n"
+"\n"
+"Please make sure you are using the URL below to get your account otherwise "
+"the service will not work."
+msgstr ""
+"Та ХурданСүлжээ Технологийн МайкроТелко үйлчилгээгээр ГномеУулзалтыг ашиглан "
+"энгийн утас болон гар утаснаас дэлхий дахинтай холбоо бариж чадна. Та "
+"МайкроТелко Эрх болон ПиАйЭн дугаарыг доор оруулан МайкроТелко үйлчилгээнд "
+"бүртгүүлсэнээр энэ боломжийг ашиглаж чадна. ГномеУулзалт хуудсанд морилон "
+"илүү мэдээллийг үзнэ үү."
+
+#: src/tools.cpp:193
+msgid "Account _number:"
+msgstr "Дансны _дугаар:"
+
+#: src/tools.cpp:193
+msgid "Use your MicroTelco account number"
+msgstr "Өөрийн МикроТелко дансны дугаарыг хэрэглэ"
+
+#: src/tools.cpp:196
+msgid "_Pin:"
+msgstr "_Pin:"
+
+#: src/tools.cpp:196
+msgid "Use your MicroTelco PIN"
+msgstr "Өөрийн МикроТелко PIN-г хэрэглэ"
+
+#: src/tools.cpp:202
+msgid "Use PC-To-Phone service"
+msgstr "ПиСи_Утас үйлчилгээ хэрэглэх"
+
+#: src/tools.cpp:215
+#, fuzzy
+msgid ""
+"Click on one of the following links to get more information about your "
+"existing GnomeMeeting PC-To-Phone account, or to create a new account."
+msgstr ""
+"Дараах холбооснуудын нэгийг дарж өөрийн МайкроТелко эрхний талаарх "
+"мэдээллийг авах эсвэл шинэ эрх нээлгэнэ үү."
+
+#: src/tools.cpp:224
+#, fuzzy
+msgid "Get a GnomeMeeting PC-To-Phone account"
+msgstr "ПиСи_Утас Эрхээ тохируулах"
+
+#: src/tools.cpp:238
+msgid "Recharge the account"
+msgstr ""
+
+#: src/tools.cpp:252
+#, fuzzy
+msgid "Consult the balance history"
+msgstr "Дуудлагын жагсаалтыг үзэх"
+
+#: src/tools.cpp:266
+#, fuzzy
+msgid "Consult the calls history"
+msgstr "Дуудлагын жагсаалтыг үзэх"
+
+#: src/tray.cpp:244
+msgid "GnomeMeeting Tray Icon"
+msgstr "ГномеУулзалт Дарцаг"
+
+#: src/tray.cpp:258
+msgid "_Connect"
+msgstr "_Холбох"
+
+#: src/urlhandler.cpp:77
+msgid ""
+"The call transfer failed, the user was either unreachable, or simply busy "
+"when he received the call transfer request."
+msgstr ""
+"Дуудлага зөөх бүтэлгүйтэв, хэрэглэгч хүрч болшгүй эсвэл дуудлага зөөх хүсэлт "
+"хүлээж очиход завгүй байсан байх"
+
+#: src/urlhandler.cpp:385
+#, c-format
+msgid "No contact with speed dial %s# found, will call number %s instead"
+msgstr "%s# утастай харилцагч олдсонгүй, оронд нь %s ээр дуудна уу"
+
+#: src/urlhandler.cpp:401
+msgid "Invalid URL handler"
+msgstr "URL хаяг баригч хуурмаг"
+
+#: src/urlhandler.cpp:401
+msgid ""
+"Please specify a valid URL handler. Currently both h323: and callto: are "
+"supported."
+msgstr "URL хаяг баригчийг сонгоно уу.Одоо h323, ;холбох: хоёр бэлэн байна."
+
+#: src/urlhandler.cpp:413
+#, c-format
+msgid "Calling %s"
+msgstr "%s г дуудаж байна"
+
+#: src/urlhandler.cpp:416
+#, c-format
+msgid "Transferring call to %s"
+msgstr "Дуудлагыг %s руу зөөж байна"
+
+#: src/videograbber.cpp:319
+#, c-format
+msgid "Opening video device %s with plugin %s"
+msgstr "Видео төхөөрөмж %s г %s залгагчтайгаар нээх"
+
+#: src/videograbber.cpp:347
+#, c-format
+msgid "Successfully opened video device %s, channel %d"
+msgstr "Видео төхөөрөмж %s нь %d сувгаар амжилттай нээгдэв"
+
+#: src/videograbber.cpp:358
+#, c-format
+msgid "Error while opening video device %s"
+msgstr "Видео төхөөрөмж %s г нээх явцад алдаа үүсэв"
+
+#. Translators: Do not translate MovingLogo and Picture
+#: src/videograbber.cpp:362
+msgid ""
+"A moving GnomeMeeting logo will be transmitted during calls. Notice that you "
+"can always transmit a given image or the moving GnomeMeeting logo by "
+"choosing \"Picture\" as video plugin and \"MovingLogo\" or \"StaticPicture\" "
+"as device."
+msgstr ""
+"Дуудлагын үед ГномеУулзалтын хөдөлгөөнт лого дамжуулагдана. Та үргэлж "
+"өгөгдсөн дүрийг дамжуулах эсвэл \"Зураг\" г видео залгагчаар, "
+"\"ХөдөлгөөнтЛого\", \"СтатикЗураг\" г төхөөрөмжөөр сонгон ГномеУулзалтын "
+"хөдөлгөөнт лого г дамжуулж болно."
+
+#: src/videograbber.cpp:364
+msgid "Couldn't open the video device"
+msgstr "Видео төхөөрөмжийг нээж чадсангүй"
+
+#: src/videograbber.cpp:368
+msgid ""
+"There was an error while opening the device. Please check your permissions "
+"and make sure that the appropriate driver is loaded."
+msgstr ""
+"Төхөөрөмжийг нээж байхад алдаа гарсан байна. Зөв драйвер ачаалагдсаныг "
+"магадлаж өөрийн зөвшөөрлөө шалгана уу."
+
+#: src/videograbber.cpp:372 src/videograbber.cpp:667
+msgid "Your video driver doesn't support the requested video format."
+msgstr "Шаардлагатай видео форматыг таны видео драйвер дэмжихгүй байна."
+
+#: src/videograbber.cpp:376
+msgid "Could not open the chosen channel."
+msgstr "Сонгосон сувгийг нээж чадсангүй."
+
+#: src/videograbber.cpp:380
+msgid ""
+"Your driver doesn't seem to support any of the colour formats supported by "
+"GnomeMeeting.\n"
+" Please check your kernel driver documentation in order to determine which "
+"Palette is supported."
+msgstr ""
+"ГномеУулзалтаар дэмжигдсэн ямар нэгэн өнгөний форматыг таны драйвер "
+"дэмжсэнгүй. \n"
+"Аль Палетт дэмжигдсэнийг тодорхойлохын тулд цөмийн драйвер баримтаа шалгана "
+"уу."
+
+#: src/videograbber.cpp:384
+msgid "Error while setting the frame rate."
+msgstr "Жаазны түвшинг тохируулах зуур алдаа гарлаа."
+
+#: src/videograbber.cpp:388
+msgid "Error while setting the frame size."
+msgstr "Жаазны хэмжээг тохируулах зуур алдаа гарлаа."
+
+#: src/videograbber.cpp:428
+msgid "Opened the video device using the \"Picture\" video plugin"
+msgstr "\"Зураг\" видео залгагчийг ашиглаж видео төхөөрөмжийг нээсэн"
+
+#: src/videograbber.cpp:567
+msgid "Picture"
+msgstr "Зураг"
+
+#: src/videograbber.cpp:579
+#, c-format
+msgid ""
+"GnomeMeeting is now testing the %s video device. If you experience machine "
+"crashes, then report a bug to the video driver author."
+msgstr ""
+"ГномеУулзалт нь %s видео төхөөрөмжийг шалгаж байна. Хэрэв таны туршилтын "
+"машин эвдэрсэн бол видео драйверийн зохиогч руу алдааг тайлагнадаг."
+
+#: src/videograbber.cpp:641
+#, c-format
+msgid "Test %d done"
+msgstr "Шалгалт %d дууслаа"
+
+#: src/videograbber.cpp:643
+#, c-format
+msgid "Test %d failed"
+msgstr "Шалгалт %d бүтэлгүйтэв"
+
+#: src/videograbber.cpp:662
+#, c-format
+msgid "Error while opening %s."
+msgstr "%s г нээх явцад алдаа үүсэв."
+
+#: src/videograbber.cpp:671
+msgid "Could not open the chosen channel with the chosen video format."
+msgstr "Сонгосон видео форматтай сонгосон сувгийг нээж чадахгүй байна."
+
+#: src/videograbber.cpp:675
+msgid ""
+"Your driver doesn't support any of the color formats tried by GnomeMeeting"
+msgstr ""
+"ГномеУулзалтын оролдлогоор таны драйвер ямар нэгэн өнгөний форматыг "
+"дэмжихгүй байна."
+
+#: src/videograbber.cpp:679
+msgid "Error with the frame rate."
+msgstr "Жаазны түвшингийн алдаа"
+
+#: src/videograbber.cpp:683
+msgid "Error with the frame size."
+msgstr "Жаазны хэмжээний алдаа"
+
+#~ msgid "Fullscreen height"
+#~ msgstr "Дэлгэцийн бүтэн хэмжээний өндөр"
+
+#~ msgid "Fullscreen width"
+#~ msgstr "Дэлгэцийн бүтэн хэмжээний өргөн"
+
+#~ msgid "Minimum transmitted FPS"
+#~ msgstr "Хамгийн бага дамжуулагдах ЭфПиЭс"
+
+#~ msgid "Show a status bar at the bottom of the main window"
+#~ msgstr "Үндсэн цонхны доод хэсэгт явцыг илтгэх цонхыг үзүүл"
+
+#~ msgid "Show status bar"
+#~ msgstr "Явцыг илтгэх цонхыг үзүүл"
+
+#~ msgid "The image height for fullscreen"
+#~ msgstr "Бүтэн дэлгэцний зурагын өндөр"
+
+#~ msgid "The image width for fullscreen"
+#~ msgstr "Бүтэн дэлгэцний зурагын өргөн"
+
+#~ msgid "The list of called URLs"
+#~ msgstr "Дуудагдсан URL-ын жагсаалт"
+
+#~ msgid "The list of groups"
+#~ msgstr "Бүлгүүдийн жагсаалт"
+
+#~ msgid ""
+#~ "The minimum number of video frames to transmit each second when trying to "
+#~ "minimize the bandwidth"
+#~ msgstr ""
+#~ "Зурвасыг багасгах үед нэгж секундэд дамжуулагдах видео хүрээний доод утга."
+
+#~ msgid "Audio transmission: suspended"
+#~ msgstr "Дууны дамжуулал: тасалдав"
+
+#~ msgid "Audio transmission: resumed"
+#~ msgstr "Дууны дамжуулал: үргэлжлүүлэв"
+
+#~ msgid "Video transmission: suspended"
+#~ msgstr "Видео дамжуулал: тасалдсан"
+
+#~ msgid "Video transmission: resumed"
+#~ msgstr "Видео дамжуулал: үргэлүүлэв"
+
+#~ msgid ""
+#~ "iLBC-13k3 (internet Low Bitrate Codec) is a free speech codec suitable "
+#~ "for robust voice communication over IP. The codec is designed for narrow "
+#~ "band speech and results in a payload bit rate of 13.33 kbit/s with an "
+#~ "encoding frame length of 30 ms. The iLBC codec enables graceful speech "
+#~ "quality degradation in the case of lost frames, which occurs in "
+#~ "connection with lost or delayed IP packets."
+#~ msgstr ""
+#~ "АйЭлБиСи 13к3 (интернэт бага битийн кодлогч) нь дуун холболтод "
+#~ "тохиромжтой чөлөөт кодлогч. Кодлогч нь нарийн зурвасын яриа хийхээр "
+#~ "бүтээгдсэн ба 30 мс ийн инкодин хүрээнд 13.33 кбит/с хувьтайг бит "
+#~ "ачааллана. айЭлБиСи кодлогч нь алдсан, хойшлогдсон АйПи багцтай "
+#~ "холболтонд хүрээ алдагдах үед дээд зэргийн чанартайгаар яриаг дамжуулна.  "
+
+#~ msgid "Excellent"
+#~ msgstr "Гайхалтай"
+
+#~ msgid "13.33 Kbps"
+#~ msgstr "13.33 Kbps"
+
+#~ msgid ""
+#~ "iLBC-15k2 (internet Low Bitrate Codec) is a free speech codec suitable "
+#~ "for robust voice communication over IP. The codec is designed for narrow "
+#~ "band speech and results in a payload bitrate of 15.20 kbps with an "
+#~ "encoding length of 20 ms. The iLBC codec enables graceful speech quality "
+#~ "degradation in the case of lost frames, which occurs in connection with "
+#~ "lost or delayed IP packets."
+#~ msgstr ""
+#~ "АйЭлБиСи 15к2 (интернэт бага битийн кодлогч) нь дуун холболтод "
+#~ "тохиромжтой чөлөөт кодлогч. Кодлогч нь нарийн зурвасын яриа хийхээр "
+#~ "бүтээгдсэн ба 20 мс ийн инкодин хүрээнд 15.20 кбит/с хувьтайг бит "
+#~ "ачааллана. айЭлБиСи кодлогч нь алдсан, хойшлогдсон АйПи багцтай "
+#~ "холболтонд хүрээ алдагдах үед дээд зэргийн чанартайгаар яриаг дамжуулна.  "
+
+#~ msgid "15.2 Kbps"
+#~ msgstr "15.2 Kbps"
+
+#~ msgid ""
+#~ "Speex is an Open Source/Free Software patent-free audio compression "
+#~ "format designed for speech. The Speex Project aims to lower the barrier "
+#~ "of entry for voice applications by providing a free alternative to "
+#~ "expensive proprietary speech codecs. Moreover, Speex is well-adapted to "
+#~ "Internet applications and provides useful features that are not present "
+#~ "in most other codecs. Finally, Speex is part of the GNU Project and is "
+#~ "available under the Xiph.org variant of the BSD license. SpeexNarrow-15k "
+#~ "is based on CELP and is designed to compress voice at a payload bitrate "
+#~ "of 15 kbps."
+#~ msgstr ""
+#~ "Спийкс нь ярихад зориулагдсан дууны формат руу хөрвүүлэх чөлөөт патенттай "
+#~ "нээлттэй/үнэгүй программ хангамж юм. Спийкс төсөл үнэт өмчлөл бүхий "
+#~ "ярианы код бүхий чөлөөт сонголтоор хангагдах дуу оруулах программын "
+#~ "хүрээг багасгахыг эрмэлздэг. Үүнээс гадна спийкс нь бусад кодуудад "
+#~ "хараахан байдаггүй ашигтай онцлогуулыг хангадаг бөгөөд интернэтийн "
+#~ "программд илүү тохиромжтой. Эцэст нь спийкс бол ГНУ төслийн нэг хэсэг, "
+#~ "БиЭсДи лицензийн Ксиф.орг хувилбар дор байдаг. СЭЛП-д Нарийн-Спийкс-15к "
+#~ "суурилдаг ба 15 кбпс-ийн хурдаар уншигдах дуу хоолойг хөрвүүлэхээр "
+#~ "загварчлагдсан."
+
+#~ msgid "15 Kbps"
+#~ msgstr "15 Kbps"
+
+#~ msgid ""
+#~ "Speex is an Open Source/Free Software patent-free audio compression "
+#~ "format designed for speech. The Speex Project aims to lower the barrier "
+#~ "of entry for voice applications by providing a free alternative to "
+#~ "expensive proprietary speech codecs. Moreover, Speex is well-adapted to "
+#~ "Internet applications and provides useful features that are not present "
+#~ "in most other codecs. Finally, Speex is part of the GNU Project and is "
+#~ "available under the Xiph.org variant of the BSD license. SpeexNarrow-8k "
+#~ "is based on CELP and is designed to compress voice at a payload bitrate "
+#~ "of 8 kbps."
+#~ msgstr ""
+#~ "Спийкс нь ярихад зориулагдсан дууны формат руу хөрвүүлэх чөдөөт патенттай "
+#~ "нээлттэй/үнэгүй программ хангамж юм. Спийкс төсөл үнэт өмчлөл бүхий "
+#~ "ярианы код бүхий чөлөөт сонголтоор хангагдах дуу оруулах программын "
+#~ "хүрээг багасгахыг эрмэлздэг. Үүнээс гадна спийкс нь бусад кодуудад "
+#~ "хараахан байдаггүй ашигтай онцлогуулыг хангадаг бөгөөд интернэтийн "
+#~ "программд илүү тохиромжтой. Эцэст нь спийкс бол ГНУ төслийн нэг хэсэг, "
+#~ "БиЭсДи лицензийн Ксиф.орг хувилбар дор байдаг. СЭЛП-д Нарийн-Спийкс-8к "
+#~ "суурилдаг ба 8 кбпс-ийн хурдаар уншигдах дуу хоолойг хөрвүүлэхээр "
+#~ "загварчлагдсан."
+
+#~ msgid "Good"
+#~ msgstr "Сайн"
+
+#~ msgid "8 Kbps"
+#~ msgstr "8 Kbps"
+
+#~ msgid ""
+#~ "MS-GSM is the Microsoft version of GSM 06.10. GSM 06.10 is a standardized "
+#~ "lossy speech compression employed by most European wireless telephones. "
+#~ "It uses RPE/LTP (residual pulse excitation/long term prediction) coding "
+#~ "to compress frames of 160 13-bit samples with a frame rate of 50 Hz into "
+#~ "260 bits.  Microsoft's GSM 06.10 codec is not compatible with the "
+#~ "standard frame format, they use 65-byte-frames (2 x 32 1/2) rather than "
+#~ "rounding to 33, and they number the bits in their bytes from the other "
+#~ "end."
+#~ msgstr ""
+#~ "ЭмЭс-ЖиЭсЭм нь ЖиЭсЭм 06.10 нь Майкрософт хувилбар. ЖиЭсЭм 06.10 нь "
+#~ "Европийн ихэнх орны үүрэн телофоны стандарт юм. Энэ нь 50Г давтамжтай 160 "
+#~ "13 битийн хүрээг 260 бит рүү шахдаг ЭрПиИ/ЭлТиПи(residual pulse "
+#~ "excitation term prediction) кодлогчийг ашиглана. "
+
+#~ msgid "13 Kbps"
+#~ msgstr "13 Kbps"
+
+#~ msgid ""
+#~ "G.711 is the international standard for encoding telephone audio on 64 "
+#~ "kbps channel. It is a pulse code modulation (PCM) scheme operating at 8 "
+#~ "kHz sample rate, with 8 bits per sample, fully meeting ITU-T "
+#~ "recommendations. This standard has two forms, A-Law and u-Law. A-Law "
+#~ "G.711 PCM encoder converts 13 bit linear PCM samples into 8 bit "
+#~ "compressed PCM (logarithmic form) samples, and the decoder does the "
+#~ "conversion vice versa."
+#~ msgstr ""
+#~ "G.711 нь 64кбпс сувгийн телефоны дууны кодлогч олон улсын стандарт юм. "
+#~ "Энэ нь 8 битийн ,8кГ д үйлдэл хийдэг пульс кодлогч модулятор(ПиСиЭм) "
+#~ "бүдүүвч ба АйТиЮ-Ти зөвлөмжтэй таарна. Энэ нь А Хууль, Ю Хууль гэсэн 2 "
+#~ "стандарттай. А Хууль нь G.711 кодлогч нь 13 бит шугаман ПиСиЭм г 8 бит "
+#~ "шахагдсан ПиСиЭм рүү хөрвүүлнэ."
+
+#~ msgid "64 Kbps"
+#~ msgstr "64 Kbps"
+
+#~ msgid ""
+#~ "G.711 is the international standard for encoding telephone audio on 64 "
+#~ "kbps channel. It is a pulse code modulation (PCM) scheme operating at 8 "
+#~ "kHz sample rate, with 8 bits per sample, fully meeting ITU-T "
+#~ "recommendations. This standard has two forms, A-Law and u-Law. u-Law "
+#~ "G.711 PCM encoder converts 14 bit linear PCM samples into 8 bit "
+#~ "compressed PCM (logarithmic form) samples, and the decoder does the "
+#~ "conversion vice versa."
+#~ msgstr ""
+#~ "G.711 нь 64кбпс сувгийн телефоны дууны кодлогч олон улсын стандарт юм. "
+#~ "Энэ нь 8 битийн ,8кГ д үйлдэл хийдэг пульс кодлогч модулятор(ПиСиЭм) "
+#~ "бүдүүвч ба АйТиЮ-Ти зөвлөмжтэй таарна. Энэ нь А Хууль, Ю Хууль гэсэн 2 "
+#~ "стандарттай. Ю Хууль нь G.711 кодлогч нь 14 бит шугаман ПиСиЭм г 8 бит "
+#~ "шахагдсан ПиСиЭм рүү хөрвүүлнэ."
+
+#~ msgid ""
+#~ "GSM 06.10 is a standardized lossy speech compression employed by first "
+#~ "generation of digital mobile phones in Europe. It uses RPE/LTP (residual "
+#~ "pulse excitation/long term prediction) coding to compress frames of 20 "
+#~ "ms, achieving a bitrate of 13kbps."
+#~ msgstr ""
+#~ "ЖиЭсЭм 0.6 нь Европийн дижитал хөдөлгөөнт холбооны эхний үеийн стандарт "
+#~ "юм. Энэ нь ЭрПиИ/ЭлТиПи кодыг 20мс хүрээг 13кбпс болгон шахахад ашиглана."
+
+#~ msgid "16.5 Kbps"
+#~ msgstr "16.5 кбпс"
+
+#~ msgid ""
+#~ "G.726 conforms to ITU-T G.726 recommendation that specifies speech "
+#~ "compression and decompression at rates of 16, 24, 32 and 40 Kbps based on "
+#~ "Adaptive Differential Pulse Code Modulation (ADPCM)."
+#~ msgstr ""
+#~ "G.726 нь ЭйДиПиСиЭм(adaptive different pulse code modulation) суурьт 16, "
+#~ "24, 32, 40 Кбпс харицаанд шахалт хийхээр сонгосон АйТиЮ-Ти G.725 "
+#~ "зөвлөгөөг баримтална. "
+
+#~ msgid "32 Kbps"
+#~ msgstr "32 Kbps"
+
+#~ msgid ""
+#~ "G.723.1 conforms to ITU-T G.723.1 recommendation. It was designed for "
+#~ "videoconferencing / telephony over standard phone lines, and is optimized "
+#~ "for realtime encode and decode. That codec is only available in "
+#~ "GnomeMeeting when using Quicknet cards due to patents restrictions."
+#~ msgstr ""
+#~ "G.723.1 нь АйТиЮ-Ти зөвлөгөөг баримтална. Энэ нь видео хурал / телофоны "
+#~ "стандарт шугамд зориулагдан зохиогдсон ба зарим кодлогчоор "
+#~ "сайжруулагдсан. Тэр кодлогч нь ХурданСүлжээ картыг ашиглаж байхад "
+#~ "ГномеУулзалтад ашиглах боломжтой."
+
+#~ msgid "6.3 or 5.7 Kbps"
+#~ msgstr "6.3 эсвэл 5.7 Kbps"
+
+#~ msgid "Welcome to GnomeMeeting 1.00!"
+#~ msgstr "ГномеУулзалт 1.00-д тавтай морил!"
+
+#~ msgid ""
+#~ "Congratulations, you have just successfully launched GnomeMeeting 1.00 "
+#~ "for the first time.\n"
+#~ "GnomeMeeting is the leading VoIP, videoconferencing and telephony "
+#~ "software for Unix.\n"
+#~ "\n"
+#~ "Thanks to all of you who have helped us along the road to our golden 1.00 "
+#~ "release!\n"
+#~ "\n"
+#~ "The GnomeMeeting Team."
+#~ msgstr ""
+#~ "Баяр хүргье, та ГномеУулзалт 1.00-ийг эхний удаа амжилттай эхлүүллээ.\n"
+#~ "ГномеУулзалт VoIP, видио чуулган ба телефоны Юникс зориулсан тэргүүлэх "
+#~ "програм хангамж.\n"
+#~ "\n"
+#~ "Бидний 1.00 алтан хувилбарыг гаргахад тусалсан хэн бүхэнд баярлалаа!\n"
+#~ "\n"
+#~ "ГномеУулзалт баг."
+
+#~ msgid "Friends"
+#~ msgstr "_Найзууд"
+
+#~ msgid "Work"
+#~ msgstr "Ажил"
+
+#~ msgid "Family"
+#~ msgstr "Гэр бүл"
+
+#~ msgid ""
+#~ "Another user already exists with the same alias, please use another alias."
+#~ msgstr "Адил нэртэй хэрэглэгч байна. Өөр нэр өгнө үү."
+
+#~ msgid ""
+#~ "You are not allowed to register to the gatekeeper. Please check your "
+#~ "login, password and firewall."
+#~ msgstr ""
+#~ "Та гарцын хянагчаар бүртгүүлах боломжгүй. Та оролт, нууц үг, галын ханаа "
+#~ "шалгана уу."
+
+#~ msgid "There was a transport error."
+#~ msgstr "Зөөлтийн алдаа"
+
+#~ msgid "No gatekeeper corresponding to your options has been found."
+#~ msgstr "Таны сонголтод таарах гарцын хянагч олдсонгүй."
+
+#~ msgid "Error while registering with gatekeeper"
+#~ msgstr "Гарцын хянагчид бүртгүүлэх явцад алдаа үүсэв"
+
+#~ msgid "Cannot contact the users directory"
+#~ msgstr "Хэрэглэгчидийн директорт холбогдож чадахгүй "
+
+#~ msgid ""
+#~ "Failed to contact the users directory %s:%d. The directory is probably "
+#~ "currently overloaded, please try again later."
+#~ msgstr ""
+#~ "Хэрэглэгчидийн директор %s д холбогдох бүтэлгүйтэв:%d. Директор давхарлан "
+#~ "ачааллагдаж байна, дараа дахин оролдоно уу."
+
+#~ msgid "Cannot contact the user directory"
+#~ msgstr "Хэрэглэгчидийн директорт холбогдож чадахгүй "
+
+#~ msgid "Failed to bind to user directory: %s."
+#~ msgstr "Хэрэглэгчийн директорийг хандах бүтэлгүйтэв:%s."
+
+#~ msgid "Unregistered from the users directory %s."
+#~ msgstr "Хэрэглэгчидийн директор %s т бүртгүүлээгүй."
+
+#~ msgid "Error while registering to %s"
+#~ msgstr "%s т бүртгүүлэх явцад алдаа үүсэв."
+
+#~ msgid "Failed to contact LDAP server %s:%d"
+#~ msgstr "ЭлДиЭйПИ сервэр %s тэй холбогдох бүтэлгүйтэв:%d."
+
+#~ msgid "Failed to set time limit on LDAP operations"
+#~ msgstr "ЭлДиЭйПи үйлдэлийн цагийн хязгаарыг тохируулах бүтэлгүйтэв."
+
+#~ msgid "Failed to contact to LDAP server %s: %s"
+#~ msgstr "ЭлДиЭйПИ сервэр %s тэй холбогдох бүтэлгүйтэв:%s."
+
+#~ msgid "Could not fetch online users list"
+#~ msgstr "онлайн хэрэглэгчидийн жагсаалтыг авчирах чадахгүй."
+
+#~ msgid "Connection to %s lost"
+#~ msgstr "%s тэй холболт тасрав..."
+
+#~ msgid "Search completed: %d user(s) found on %s"
+#~ msgstr "Хайлт дуусав: %d хэрэглэгч %s ээс олдов."
+
+#~ msgid "Groups:"
+#~ msgstr "Бүлэг:"
+
+#~ msgid "Invalid user name or URL"
+#~ msgstr "Хэрэглэгч эсвэл URL хаяг хуурмаг"
+
+#~ msgid ""
+#~ "Please provide a valid name and URL for the contact you want to add to "
+#~ "the address book."
+#~ msgstr "Хаягны дэвтэрт нэмэх харилцагчийнхаа нэр, URL хаягийг өгнө үү"
+
+#~ msgid "Invalid group"
+#~ msgstr "Бүлэг хуурмаг"
+
+#~ msgid "You have to select a group to which you want to add your contact."
+#~ msgstr "Харилцагчиддаа нэмэх бүлгийг сонгох хэрэгтэй."
+
+#~ msgid "Invalid speed dial"
+#~ msgstr "Утасны хурд хуурмаг"
+
+#~ msgid "Invalid URL"
+#~ msgstr "URL хаяг хуурмаг"
+
+#~ msgid ""
+#~ "Another contact with the same URL already exists in the address book."
+#~ msgstr "Адил URL хаягтай харилцагч хаягны дэвтэрт байна."
+
+#~ msgid "Are you sure you want to remove %s [%s] from this group?"
+#~ msgstr "%s [%s] г энэ бүлгээс устгах уу?"
+
+#~ msgid "Add %s to Address Book"
+#~ msgstr "%s г Хаягны дэвтэрт нэмэх"
+
+#~ msgid "_Tranfer Call to Contact"
+#~ msgstr "Харилцагч руу Дуудлагыг _Зөөх"
+
+#~ msgid "Add a New Server"
+#~ msgstr "Шинэ сервэр нэмэх"
+
+#~ msgid "Enter the server name:"
+#~ msgstr "Серверийн нэрийг оруулна уу:"
+
+#~ msgid ""
+#~ "Sorry but there is already a server with the same name in the address "
+#~ "book."
+#~ msgstr "Адил нэртэй сервэр, хаягны дэвтэрт байна."
+
+#~ msgid "Add a New Group"
+#~ msgstr "Шинэ бүлэг нэмэх"
+
+#~ msgid "Enter the group name:"
+#~ msgstr "Шинэ бүлгийн нэр оруулна уу:"
+
+#~ msgid ""
+#~ "Sorry but there is already a group with the same name in the address book."
+#~ msgstr "Адил нэртэй бүлэг хаягны дэвтэрт байна."
+
+#~ msgid "Invalid server or group name"
+#~ msgstr "Сервэр, бүлгийн нэр хуурмаг"
+
+#~ msgid "Please enter a new name for server %s:"
+#~ msgstr "%s сервэрт шинэ нэр өгнө үү:"
+
+#~ msgid "Please enter a new name for group %s:"
+#~ msgstr "%s бүлэгт шинэ нэр өгнө үү:"
+
+#~ msgid "New Group"
+#~ msgstr "Шинэ Бүлэг"
+
+#~ msgid "_Find"
+#~ msgstr "_Хайх"
+
+#~ msgid "_Rename"
+#~ msgstr "_Сольж нэрлэх"
+
+#~ msgid "Delete"
+#~ msgstr "Устгах"
+
+#~ msgid "New _Server"
+#~ msgstr "Шинэ _Сервер"
+
+#~ msgid "New _Group"
+#~ msgstr "Шинэ _Бүлэг"
+
+#~ msgid "V"
+#~ msgstr "В"
+
+#~ msgid "IP"
+#~ msgstr "IP"
+
+#~ msgid "Find all contacts"
+#~ msgstr "Бүгдэнгээс нь хайх"
+
+#~ msgid "First name contains"
+#~ msgstr "Нэр агуулсан"
+
+#~ msgid "Servers"
+#~ msgstr "Серверүүд"
+
+#~ msgid "Groups"
+#~ msgstr "Бүлгүүд"
+
+#~ msgid "Sent dtmf %c"
+#~ msgstr "dtmf %c г явуулах"
+
+#~ msgid "Free for Cha_t"
+#~ msgstr "_Чат Чөлөөтэй"
+
+#~ msgid "_Busy"
+#~ msgstr "_Завгүй"
+
+#~ msgid "Status Bar"
+#~ msgstr "Төлөвийн Самбар"
+
+#~ msgid "View/Hide the status bar"
+#~ msgstr "Төлөвийн самбарыг харах/нуух"
+
+#~ msgid "Both (Local Video Incrusted)"
+#~ msgstr "Бүгд (Дотоод видео хамт)"
+
+#~ msgid "Both (Local Video in New Window)"
+#~ msgstr "Бүгд (Дотоод видео нь шинэ цонхонд)"
+
+#~ msgid "_About GnomeMeeting"
+#~ msgstr "_ГномеУулзалтын Тухай"
+
+#~ msgid "Codec Information"
+#~ msgstr "Kодын Мэдээлэл"
+
+#~ msgid "Use a fullscreen size of"
+#~ msgstr "Бүтэндэлгэц хэмжээг ашиглах"
+
+#~ msgid "by"
+#~ msgstr "аар"
+
+#~ msgid "pixels"
+#~ msgstr "пиксел"
+
+#~ msgid "The image width for fullscreen."
+#~ msgstr "Бүтэн дэлгэцний зурагын өргөн"
+
+#~ msgid "The image height for fullscreen."
+#~ msgstr "Бүтэн дэлгэцний зурагын өндөр"
+
+#~ msgid "NAT/PAT Router Support"
+#~ msgstr "НаЭйТи/ПиЭйТи Чиглүүлэгч Хэрэглэгдэхүүн"
+
+#~ msgid "Info"
+#~ msgstr "Тухай"
+
+#~ msgid "Keep a minimum video _quality of"
+#~ msgstr "Хамгийн бага видео _чанарыг үргэлжлүүлэх"
+
+#~ msgid ""
+#~ "The minimum transmitted video quality to keep when trying to minimize the "
+#~ "used bandwidth:  choose 100% on a LAN for the best quality, 1% being the "
+#~ "worst quality"
+#~ msgstr ""
+#~ "Ашигласан зурвасыг багасгах үед үргэлжлүүлэн дамжуулагдсан видеоний доод "
+#~ "чанар. ЛАН ыг ашиглахад 100% дээд чанар, 1% нь доод чанар."
+
+#~ msgid "%"
+#~ msgstr "%"
+
+#~ msgid "Transmit at least"
+#~ msgstr "Дамжуулах "
+
+#~ msgid "_frames per second"
+#~ msgstr "Нэгж секунддэх _хүрээ"
+
+#~ msgid "Unanswered Calls"
+#~ msgstr "Хариулаагүй Дуудлага"
+
+#~ msgid "Get an account"
+#~ msgstr "Эрх авах"
+
+#~ msgid "Buy a card"
+#~ msgstr "Карт авах"
+
+#~ msgid "Consult my account details"
+#~ msgstr "Эрхийг дэлгэрэнгүйгээр зөвлөгөө өгөх"

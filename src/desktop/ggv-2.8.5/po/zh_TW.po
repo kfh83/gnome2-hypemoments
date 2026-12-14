@@ -1,0 +1,1279 @@
+# traditional Chinese translation of ggv.
+# Copyright (C) 2001, 02, 03, 04 Free Software Foundation, Inc.
+# Li Wei Jih <lwj83@cs.ccu.edu.tw>, 2001.
+# Joe Man <trmetal@yahoo.com.hk>, 2001-2002.
+# Abel Cheung <maddog@linuxhall.org>, 2002-2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ggv 2.8.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-03-04 05:10+0800\n"
+"PO-Revision-Date: 2005-03-04 05:28+0800\n"
+"Last-Translator: Abel Cheung <maddog@linuxhall.org>\n"
+"Language-Team: Chinese (traditional) <zh-l10n@linux.org.tw>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../bonobo/GNOME_GGV.server.in.in.h:1
+msgid "GGV PostScript Document Control"
+msgstr "GGV PostScript 文件元件"
+
+#: ../bonobo/GNOME_GGV.server.in.in.h:2
+msgid "GGV PostScript View"
+msgstr "GGV PostScript 顯示模式"
+
+#: ../bonobo/GNOME_GGV.server.in.in.h:3
+msgid "GGV PostScript viewer factory"
+msgstr "GGV PostScript 顯示模式元件工廠"
+
+#: ../bonobo/ggv-control-ui.xml.h:2
+#, no-c-format
+msgid "15_0%"
+msgstr "15_0%"
+
+#: ../bonobo/ggv-control-ui.xml.h:3
+msgid "1:1"
+msgstr "1:1"
+
+#: ../bonobo/ggv-control-ui.xml.h:5
+#, no-c-format
+msgid "25%"
+msgstr "25%"
+
+#: ../bonobo/ggv-control-ui.xml.h:6
+msgid "Change zoom factor to default"
+msgstr "使用預設的縮放倍率"
+
+#: ../bonobo/ggv-control-ui.xml.h:7
+msgid "Decrease zoom factor"
+msgstr "減低縮放倍率"
+
+#: ../bonobo/ggv-control-ui.xml.h:8
+msgid "Fit"
+msgstr "符合"
+
+#: ../bonobo/ggv-control-ui.xml.h:9
+msgid "Fit Width"
+msgstr "符合寬度"
+
+#: ../bonobo/ggv-control-ui.xml.h:10
+msgid "Fit _Width"
+msgstr "符合寬度(_W)"
+
+#: ../bonobo/ggv-control-ui.xml.h:11
+msgid "Fit to Page _Size"
+msgstr "符合頁面尺寸(_S)"
+
+#: ../bonobo/ggv-control-ui.xml.h:12
+msgid "Fit to Page _Width"
+msgstr "符合頁面寬度(_W)"
+
+#: ../bonobo/ggv-control-ui.xml.h:13
+msgid "In"
+msgstr "放大"
+
+#: ../bonobo/ggv-control-ui.xml.h:14
+msgid "Increase zoom factor"
+msgstr "增加縮放倍率"
+
+#: ../bonobo/ggv-control-ui.xml.h:15
+msgid "Other"
+msgstr "其它"
+
+#: ../bonobo/ggv-control-ui.xml.h:16
+msgid "Out"
+msgstr "縮小"
+
+#: ../bonobo/ggv-control-ui.xml.h:17
+msgid "Zoom _In"
+msgstr "放大(_I)"
+
+#: ../bonobo/ggv-control-ui.xml.h:18
+msgid "Zoom _Out"
+msgstr "縮小(_O)"
+
+#: ../bonobo/ggv-control-ui.xml.h:19
+msgid "Zoom the page to be as wide as the window"
+msgstr "縮放頁面至符合視窗寬度"
+
+#: ../bonobo/ggv-control-ui.xml.h:20
+msgid "Zoom the page to fit in the window"
+msgstr "縮放頁面至完全符合視窗尺寸"
+
+#: ../bonobo/ggv-control-ui.xml.h:22
+#, no-c-format
+msgid "_100%"
+msgstr "_100%"
+
+#: ../bonobo/ggv-control-ui.xml.h:24
+#, no-c-format
+msgid "_200%"
+msgstr "_200%"
+
+#: ../bonobo/ggv-control-ui.xml.h:26
+#, no-c-format
+msgid "_400%"
+msgstr "_400%"
+
+#: ../bonobo/ggv-control-ui.xml.h:28
+#, no-c-format
+msgid "_50%"
+msgstr "_50%"
+
+#: ../bonobo/ggv-control-ui.xml.h:30
+#, no-c-format
+msgid "_75%"
+msgstr "_75%"
+
+#: ../bonobo/ggv-control-ui.xml.h:31
+msgid "_Auto-fit"
+msgstr "自動調整尺寸(_A)"
+
+#: ../bonobo/ggv-control-ui.xml.h:32
+msgid "_Default Zoom"
+msgstr "預設縮放比例(_D)"
+
+#: ../bonobo/ggv-control-ui.xml.h:33
+msgid "_Fit Window"
+msgstr "符合視窗尺寸(_F)"
+
+#: ../bonobo/ggv-control-ui.xml.h:34
+msgid "_No Auto-fit"
+msgstr "不自動調整尺寸(_N)"
+
+#: ../bonobo/ggv-control-ui.xml.h:35
+msgid "_Zoom"
+msgstr "縮放(_Z)"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:1 ../src/ggvutils.c:59
+msgid "10x14"
+msgstr "10x14"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:2 ../src/ggvutils.c:49
+msgid "A0"
+msgstr "A0"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:3 ../src/ggvutils.c:50
+msgid "A1"
+msgstr "A1"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:4 ../src/ggvutils.c:51
+msgid "A2"
+msgstr "A2"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:5 ../src/ggvutils.c:52
+msgid "A3"
+msgstr "A3"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:6 ../src/ggvutils.c:53
+msgid "A4"
+msgstr "A4"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:7 ../src/ggvutils.c:54
+msgid "A5"
+msgstr "A5"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:8 ../src/ggvutils.c:55
+msgid "B4"
+msgstr "B4"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:9 ../src/ggvutils.c:56
+msgid "B5"
+msgstr "B5"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:10 ../src/ggvutils.c:42
+msgid "BBox"
+msgstr "BBox"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:11 ../src/ggvutils.c:48
+msgid "Executive"
+msgstr "Executive"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:12
+msgid "First"
+msgstr "首頁"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:13 ../src/ggvutils.c:57
+msgid "Folio"
+msgstr "Folio"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:14
+msgid "Go to first page"
+msgstr "回到第一頁"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:15
+msgid "Go to last page"
+msgstr "前往最後一頁"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:16
+msgid "Go to next page"
+msgstr "前往下一頁"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:17
+msgid "Go to previous page"
+msgstr "回到上一頁"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:18
+msgid "Last"
+msgstr "最後"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:19 ../src/ggvutils.c:45
+msgid "Ledger"
+msgstr "Ledger"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:20 ../src/ggvutils.c:46
+msgid "Legal"
+msgstr "Legal"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:21 ../src/ggvutils.c:43
+msgid "Letter"
+msgstr "Letter"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:22
+msgid "Next"
+msgstr "下一頁"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:23
+msgid "Open the preferences dialog"
+msgstr "開啟「偏好設定」對話方塊"
+
+# (Abel) 太冗長，用戶已經在用 ggv 了，不需重覆提醒
+#: ../bonobo/ggv-postscript-view-ui.xml.h:24
+msgid "Post_Script Viewer Preferences"
+msgstr "偏好設定(_S)"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:25
+msgid "Prev"
+msgstr "上一頁"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:26
+msgid "Print"
+msgstr "列印"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:27
+msgid "Print marked pages"
+msgstr "列印選定的頁數"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:28
+msgid "Print the whole document"
+msgstr "列印整份文件"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:29 ../src/ggvutils.c:58
+msgid "Quarto"
+msgstr "Quarto"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:30
+msgid "Save marked pages to a file"
+msgstr "將選定頁數另存至新的檔案"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:31 ../src/ggvutils.c:47
+msgid "Statement"
+msgstr "Statement"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:32 ../src/ggvutils.c:44
+msgid "Tabloid"
+msgstr "Tabloid"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:33
+msgid "_Document Orientation"
+msgstr "文件方向(_D)"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:34
+msgid "_Document Size"
+msgstr "文件尺寸(_D)"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:35 ../src/ggv-ui.xml.h:23
+msgid "_Edit"
+msgstr "編輯(_E)"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:36 ../src/ggv-ui.xml.h:24
+msgid "_File"
+msgstr "檔案(_F)"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:37
+msgid "_First page"
+msgstr "首頁(_F)"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:38
+msgid "_Go"
+msgstr "前往(_G)"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:39
+msgid "_Landscape"
+msgstr "右至左橫向(_L)"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:40
+msgid "_Last page"
+msgstr "尾頁(_L)"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:41
+msgid "_Next page"
+msgstr "下一頁(_N)"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:42
+msgid "_Orientation"
+msgstr "文件方向(_O)"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:43
+msgid "_Portrait"
+msgstr "直向(_P)"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:44
+msgid "_Previous page"
+msgstr "上一頁(_P)"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:45
+msgid "_Print document"
+msgstr "列印文件(_P)"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:46
+msgid "_Print marked pages"
+msgstr "列印加上標記的頁數(_P)"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:47
+msgid "_Save marked pages"
+msgstr "儲存加上標記的頁數(_S)"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:48
+msgid "_Seascape"
+msgstr "左至右橫向(_S)"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:49
+msgid "_Size"
+msgstr "尺寸(_S)"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:50
+msgid "_Upside down"
+msgstr "上下倒置(_U)"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:51 ../src/ggv-ui.xml.h:30
+msgid "_View"
+msgstr "顯示(_V)"
+
+#: ../bonobo/ggv-postscript-view.c:874
+#, c-format
+msgid ""
+"Unable to execute print command:\n"
+"%s"
+msgstr ""
+"無法執行列印指令：\n"
+"%s"
+
+#: ../bonobo/ggv-postscript-view.c:931
+msgid ""
+"No pages have been marked.\n"
+"Do you want to save the whole document?"
+msgstr ""
+"尚未選定頁數。\n"
+"是否要儲存整份文件？"
+
+#: ../bonobo/ggv-postscript-view.c:956
+msgid "Select a file to save pages as"
+msgstr "為準備儲存的頁面指定檔案名稱"
+
+#: ../bonobo/ggv-postscript-view.c:964 ../src/ggv-window.c:330
+msgid "PostScript Documents"
+msgstr "PostScript 文件"
+
+#: ../bonobo/ggv-postscript-view.c:970 ../src/ggv-window.c:336
+msgid "All Files"
+msgstr "所有檔案"
+
+#: ../bonobo/ggv-postscript-view.c:1009
+msgid ""
+"A file with this name already exists.\n"
+"Do you want to overwrite it?"
+msgstr ""
+"該名稱的檔案已經存在。\n"
+"是否要覆寫該檔案？"
+
+#: ../bonobo/ggv-postscript-view.c:1050
+msgid ""
+"No pages have been marked.\n"
+"Do you want to print the whole document?"
+msgstr ""
+"尚未選定頁數。\n"
+"是否要列印整份文件？"
+
+#: ../bonobo/ggv-postscript-view.c:2117
+msgid "GhostScript output"
+msgstr "GhostScript 輸出"
+
+#: ../bonobo/ggv-postscript-view.c:2149
+msgid "Document title"
+msgstr "文件標題"
+
+#: ../bonobo/ggv-postscript-view.c:2152
+msgid "GGV control status"
+msgstr "GGV 控制狀況"
+
+#: ../bonobo/ggv-postscript-view.c:2155
+msgid "Number of pages"
+msgstr "頁數"
+
+#: ../bonobo/ggv-postscript-view.c:2158
+msgid "Page names"
+msgstr "頁面名稱"
+
+#: ../bonobo/ggv-postscript-view.c:2161
+msgid "Current page number"
+msgstr "目前頁數"
+
+#: ../bonobo/ggv-postscript-view.c:2164
+msgid "Document width"
+msgstr "文件寬度"
+
+#: ../bonobo/ggv-postscript-view.c:2167
+msgid "Document height"
+msgstr "文件高度"
+
+#: ../bonobo/ggv-postscript-view.c:2171
+msgid "Document orientation"
+msgstr "文件方向"
+
+#: ../bonobo/ggv-postscript-view.c:2174
+msgid "Default orientation"
+msgstr "預設方向"
+
+#: ../bonobo/ggv-postscript-view.c:2178
+msgid "Default size"
+msgstr "預設紙張尺寸"
+
+#: ../bonobo/ggv-postscript-view.c:2183
+msgid "Override document orientation"
+msgstr "自選文件方向"
+
+#: ../bonobo/ggv-postscript-view.c:2187
+msgid "Override document size"
+msgstr "自選頁面尺寸"
+
+#: ../bonobo/ggv-postscript-view.c:2191 ../ggv.schemas.in.h:21
+msgid "Respect EOF comment"
+msgstr "接受 EOF 備註"
+
+#: ../bonobo/ggv-postscript-view.c:2195
+msgid "Antialiasing"
+msgstr "平滑化"
+
+#: ../bonobo/ggv-sidebar.c:358
+msgid "Toggle marked state of all pages"
+msgstr "切換所有頁面的標記狀態"
+
+#: ../bonobo/ggv-sidebar.c:359
+msgid ""
+"Toggle marked state of all pages: previously marked pages will be unmarked "
+"and unmarked ones will become marked."
+msgstr ""
+"切換所有頁面的標記狀態：已標記的頁面會變為未標記的狀態，而未標記的則會加上標"
+"記。"
+
+#: ../bonobo/ggv-sidebar.c:371
+msgid "Toggle marked state of odd pages"
+msgstr "切換奇數頁的標記狀態"
+
+#: ../bonobo/ggv-sidebar.c:372
+msgid ""
+"Toggle marked state of odd pages: previously marked odd pages will be "
+"unmarked and unmarked ones will become marked."
+msgstr ""
+"切換奇數頁的標記狀態：已標記的奇數頁會變為未標記的狀態，而未標記的則會加上標"
+"記。"
+
+#: ../bonobo/ggv-sidebar.c:386
+msgid "Toggle marked state of even pages"
+msgstr "切換偶數頁的標記狀態"
+
+#: ../bonobo/ggv-sidebar.c:387
+msgid ""
+"Toggle marked state of even pages: previously marked even pages will be "
+"unmarked and unmarked ones will become marked."
+msgstr ""
+"切換偶數頁的標記狀態：已標記的偶數頁會變為未標記的狀態，而未標記的則會加上標"
+"記。"
+
+#: ../bonobo/ggv-sidebar.c:401
+msgid "Clear marked state of all pages"
+msgstr "清除所有頁面的標記狀態"
+
+#: ../bonobo/ggv-sidebar.c:402
+msgid "Clear marked state of all pages: all pages will be unmarked."
+msgstr "清除所有頁面的標記狀態：所有頁面都會成為未標記的狀態。"
+
+#: ../ggv.desktop.in.h:1
+msgid "PostScript Viewer"
+msgstr "PostScript 預覽程式"
+
+#: ../ggv.desktop.in.h:2
+msgid "View PostScript files"
+msgstr "預覽 PostScript 檔案"
+
+#: ../ggv.schemas.in.h:1
+msgid "Antialiased rendering"
+msgstr "平滑化顯示"
+
+#: ../ggv.schemas.in.h:2
+msgid "Antialiasing arguments"
+msgstr "平滑化參數"
+
+#: ../ggv.schemas.in.h:3
+msgid "Autojump"
+msgstr "自動換頁"
+
+#: ../ggv.schemas.in.h:4
+msgid "Command line arguments for antialiasing."
+msgstr "平滑化所使用的指令參數。"
+
+#: ../ggv.schemas.in.h:5
+msgid "Command line used to execute the PostScript interpreter."
+msgstr "這裡指定要執行的 PostScript 解譯器。"
+
+#: ../ggv.schemas.in.h:6
+msgid "Coordinate units"
+msgstr "座標單位"
+
+#: ../ggv.schemas.in.h:7
+msgid "Default document orientation"
+msgstr "預設文件方向"
+
+#: ../ggv.schemas.in.h:8
+msgid "Default page size"
+msgstr "預設頁面尺寸。"
+
+#: ../ggv.schemas.in.h:9
+msgid "Default zoom factor"
+msgstr "預設縮放倍率"
+
+#: ../ggv.schemas.in.h:10
+msgid ""
+"If true, the orientation specified by the document will be overriden with "
+"the default orientation."
+msgstr "如選用本選項，文件所指定的頁面方向會被程式預設的頁面方向取代。"
+
+#: ../ggv.schemas.in.h:11
+msgid "Override document specified orientation"
+msgstr "以自選的頁面方向代替文件指定的方向"
+
+#: ../ggv.schemas.in.h:12
+msgid "Override document specified page size"
+msgstr "以自選的頁面尺寸代替文件指定的尺寸"
+
+#: ../ggv.schemas.in.h:13
+msgid "PDF to DSC conversion command"
+msgstr "將 PDF 轉換至 DSC 的指令"
+
+#: ../ggv.schemas.in.h:14
+msgid "PDF to PS conversion command"
+msgstr "將 PDF 轉換至 PS 的指令"
+
+#: ../ggv.schemas.in.h:15
+msgid "Page flip"
+msgstr "自動換頁"
+
+#: ../ggv.schemas.in.h:16
+msgid "Panel on right-hand side"
+msgstr "將側面窗格放在右邊顯示"
+
+#: ../ggv.schemas.in.h:17
+msgid "Percentage of the viewable area to move when scrolling."
+msgstr "捲動時會移動顯示中的面積的指定百分比。"
+
+#: ../ggv.schemas.in.h:18
+msgid "Percentage of the viewable area to scroll"
+msgstr "每次捲動的面積百分比"
+
+#: ../ggv.schemas.in.h:19
+msgid "PostScript interpreter command"
+msgstr "PostScript 解譯器指令"
+
+#: ../ggv.schemas.in.h:20
+msgid "Printing command"
+msgstr "列印指令"
+
+#: ../ggv.schemas.in.h:22
+msgid "Save window geometry"
+msgstr "儲存視窗位置及尺寸"
+
+#: ../ggv.schemas.in.h:23
+msgid "Show menubar"
+msgstr "顯示選單列"
+
+#: ../ggv.schemas.in.h:24
+msgid "Show previous visible area when scrolling"
+msgstr "捲動時顯示原來的顯示面積的邊框"
+
+#: ../ggv.schemas.in.h:25
+msgid "Show side panel"
+msgstr "顯示側面窗格"
+
+#: ../ggv.schemas.in.h:26
+msgid "Show statusbar"
+msgstr "顯示狀態列"
+
+#: ../ggv.schemas.in.h:27
+msgid "Show toolbar"
+msgstr "顯示工具列"
+
+#: ../ggv.schemas.in.h:28
+msgid "The command line used to convert PDF files to PostScript."
+msgstr "用來將 PDF 檔案轉換至 PostScript 檔案的指令。"
+
+#: ../ggv.schemas.in.h:29
+msgid "The command line used to create PostScript DSC files from PDF files."
+msgstr "用來從 PDF 文件產生 PostScript DSC 檔案的指令。"
+
+#: ../ggv.schemas.in.h:30
+msgid "The command used to unpack files compressed with bzip2."
+msgstr "用來將 bzip2 檔解壓的指令"
+
+#: ../ggv.schemas.in.h:31
+msgid "The command used to unpack files compressed with gzip."
+msgstr "用來將 gzip 檔解壓的指令"
+
+#: ../ggv.schemas.in.h:32
+msgid ""
+"The default page size to use when no page size is specified by the document "
+"or when the user wishes to override the size specified in the document."
+msgstr ""
+"當文件沒有指定頁面尺寸，或用戶想自行選擇頁面尺寸時，本設定即是會使用的頁面尺"
+"寸。"
+
+#: ../ggv.schemas.in.h:33
+msgid ""
+"The default zoom factor for the document. The value should belong to the "
+"interval [0.05, 30.0]."
+msgstr "文件的預設縮放倍率。應該在 [0.05, 30.0] 之間。"
+
+#: ../ggv.schemas.in.h:34
+msgid "The height of the viewer's window."
+msgstr "文件視窗的高度。"
+
+#: ../ggv.schemas.in.h:35
+msgid ""
+"The orientation to use when the document defines no orientation or when the "
+"user wishes to override the document specified orientation."
+msgstr ""
+"當文件沒有指定頁面方向，或用戶想自行選擇頁面方向時，本設定即是會使用的頁面方"
+"向。"
+
+#: ../ggv.schemas.in.h:36
+msgid "The shell command used to print files."
+msgstr "用來列印檔案的指令"
+
+#: ../ggv.schemas.in.h:37
+msgid "The width of the viewer's window."
+msgstr "文件視窗的寬度。"
+
+#: ../ggv.schemas.in.h:38
+msgid "Toolbar style"
+msgstr "工具列樣式"
+
+#: ../ggv.schemas.in.h:39
+msgid "Unbzip2 command"
+msgstr "bzip2 解壓指令"
+
+#: ../ggv.schemas.in.h:40
+msgid "Ungzip command"
+msgstr "gzip 解壓指令"
+
+#: ../ggv.schemas.in.h:41
+msgid "Units for the coordinate display."
+msgstr "顯示座標時的單位。"
+
+#: ../ggv.schemas.in.h:42
+msgid "Viewer window height"
+msgstr "文件視窗高度"
+
+#: ../ggv.schemas.in.h:43
+msgid "Viewer window width"
+msgstr "文件視窗寬度"
+
+#: ../ggv.schemas.in.h:44
+msgid "Watch document for changes"
+msgstr "文件更改後自動更新頁面"
+
+#: ../ggv.schemas.in.h:45
+msgid ""
+"Whether GGV should automatically flip pages when you scroll to the edge."
+msgstr "當捲動至頁面邊緣時 GGV 會否自動換頁"
+
+#: ../ggv.schemas.in.h:46
+msgid ""
+"Whether the PostScript display widget should poll the viewed file for "
+"changes and reload it if it changes."
+msgstr ""
+"PostScript 顯示元件應否定時檢查文件內容有沒有更新，而且在內容更新後重新載入文"
+"件。"
+
+#: ../ggv.schemas.in.h:47
+msgid ""
+"Whether the PostScript display widget should use its default page size "
+"instead of the one specified in the document."
+msgstr "PostScript 顯示元件應否使用預設的頁面尺寸代替文件指定的尺寸。"
+
+#: ../ggv.schemas.in.h:48
+msgid ""
+"Whether the PostScript display widget will respect the End Of File comment. "
+"If true, the widget will only parse the document until EOF comment."
+msgstr ""
+"決定 PostScript 顯示元件會否接受 EOF (檔案結束) 備註。如選用本選項，元件會讀"
+"取文件，直至 EOF 備註為止。"
+
+#: ../ggv.schemas.in.h:49
+msgid ""
+"Whether the control should jump to next page when using keyboard to scroll."
+msgstr "當使用鍵盤來捲動頁面至邊緣時，會否自動跳至下一頁。"
+
+#: ../ggv.schemas.in.h:50
+msgid "Whether the document should be rendered in an antialiased mode."
+msgstr "文件會否以平滑化方式顯示。"
+
+#: ../ggv.schemas.in.h:51
+msgid "Whether the menubar should be visible by default."
+msgstr "預設應否顯示選單列。"
+
+#: ../ggv.schemas.in.h:52
+msgid "Whether the side panel should appear on the right of the display area."
+msgstr "側面窗格應否放在視窗右邊顯示。"
+
+#: ../ggv.schemas.in.h:53
+msgid "Whether the side panel should be visible by default."
+msgstr "預設應否顯示側面窗格。"
+
+#: ../ggv.schemas.in.h:54
+msgid "Whether the statusbar should be visible by default."
+msgstr "預設應否顯示狀態列。"
+
+#: ../ggv.schemas.in.h:55
+msgid ""
+"Whether the toolbar buttons show icons, text, both or use the GNOME-wide "
+"default."
+msgstr "工具列按鈕應該顯示圖示、文字、兩者皆顯示、還是使用 GNOME 系統設定。"
+
+#: ../ggv.schemas.in.h:56
+msgid "Whether the toolbar should be visible by default."
+msgstr "預設應否顯示工具列。"
+
+#: ../ggv.schemas.in.h:57
+msgid ""
+"Whether the user wants to see a rectangle outlining the previously visible "
+"area when scrolling."
+msgstr "捲動時會否加上矩形框線來表示未捲動前顯示的頁面部份。"
+
+#: ../ggv.schemas.in.h:58
+msgid "Whether the viewer should save and restore the window geometry."
+msgstr "應否記憶主視窗的位置及尺寸。"
+
+#: ../src/ggv-prefs-ui.c:541
+msgid "GGV Preferences"
+msgstr "GGV 偏好設定"
+
+#. zoom choice menu
+#: ../src/ggv-prefs-ui.c:547
+msgid "Default _Zoom:"
+msgstr "預設縮放倍率(_Z)："
+
+#. auto-fit choice menu
+#: ../src/ggv-prefs-ui.c:575
+msgid "A_uto-fit mode:"
+msgstr "自動調整尺寸模式(_U)："
+
+#. units choice menu
+#: ../src/ggv-prefs-ui.c:600
+msgid "Coordinate _units:"
+msgstr "座標單位(_U)："
+
+#. size choice menu
+#: ../src/ggv-prefs-ui.c:624
+msgid "_Fallback page size:"
+msgstr "預設頁面尺寸(_F)："
+
+#: ../src/ggv-prefs-ui.c:647
+msgid "Override _document size"
+msgstr "自選頁面尺寸(_D)"
+
+#. orientation choice menu
+#: ../src/ggv-prefs-ui.c:656
+msgid "Fallback _media orientation:"
+msgstr "預設文件方向(_M)："
+
+#: ../src/ggv-prefs-ui.c:680
+msgid "O_verride document orientation"
+msgstr "自選文件方向(_V)"
+
+#. antialiasing
+#: ../src/ggv-prefs-ui.c:689
+msgid "A_ntialiasing"
+msgstr "平滑化(_N)"
+
+#: ../src/ggv-prefs-ui.c:700
+msgid "_Respect EOF comments"
+msgstr "接受 EOF 備註(_R)"
+
+#. watch file
+#: ../src/ggv-prefs-ui.c:709
+msgid "_Watch file"
+msgstr "檔案內容更改時重新載入檔案(_W)"
+
+#: ../src/ggv-prefs-ui.c:718
+msgid "Document"
+msgstr "文件"
+
+#. show side panel
+#: ../src/ggv-prefs-ui.c:727
+msgid "_Show side panel"
+msgstr "顯示側面窗格(_S)"
+
+#: ../src/ggv-prefs-ui.c:738
+msgid "_Put side panel on the right-hand side"
+msgstr "將側面窗格放在右邊顯示(_P)"
+
+#. show menubar
+#: ../src/ggv-prefs-ui.c:747
+msgid "Show _menubar"
+msgstr "顯示選單列(_M)"
+
+#. show toolbar
+#: ../src/ggv-prefs-ui.c:756
+msgid "Show _toolbar"
+msgstr "顯示工具列(_T)"
+
+#. show statusbar
+#: ../src/ggv-prefs-ui.c:766
+msgid "Show statusba_r"
+msgstr "顯示狀態列(_R)"
+
+#. save geometry
+#: ../src/ggv-prefs-ui.c:776
+msgid "Save _geometry"
+msgstr "儲存視窗位置及尺寸(_G)"
+
+#: ../src/ggv-prefs-ui.c:785
+msgid "Layout"
+msgstr "視窗配置"
+
+#: ../src/ggv-prefs-ui.c:796
+msgid "_Jump to beginning of page"
+msgstr "自動回到頁面開始部份(_J)"
+
+#: ../src/ggv-prefs-ui.c:805
+msgid "Automatically _flip pages"
+msgstr "自動掀至下一頁(_F)"
+
+#: ../src/ggv-prefs-ui.c:816
+msgid "Outline _last visible part when scrolling"
+msgstr "捲動時顯示舊頁面的邊框(_L)"
+
+#: ../src/ggv-prefs-ui.c:827
+msgid "Amount of _visible area to scroll"
+msgstr "每次捲動頁面的面積百分比(_V)"
+
+#: ../src/ggv-prefs-ui.c:840
+msgid "Navigation"
+msgstr "瀏覽"
+
+#. interpreter
+#: ../src/ggv-prefs-ui.c:849
+msgid "_Interpreter:"
+msgstr "解譯器(_I)："
+
+#. antialiasing
+#: ../src/ggv-prefs-ui.c:869
+msgid "A_ntialiasing:"
+msgstr "平滑化(_N)："
+
+#. PDF->DSC command
+#: ../src/ggv-prefs-ui.c:889
+msgid "Convert _PDF to DSC file:"
+msgstr "將 _PDF 轉換為 DSC："
+
+#. scan PDF command
+#: ../src/ggv-prefs-ui.c:913
+msgid "Convert _PDF to PS:"
+msgstr "將 _PDF 轉換為 PS："
+
+#. unzip command: gzip
+#: ../src/ggv-prefs-ui.c:937
+msgid "_Gzip:"
+msgstr "_Gzip："
+
+#. unzip command: bzip2
+#: ../src/ggv-prefs-ui.c:957
+msgid "_Bzip2:"
+msgstr "_Bzip2："
+
+#: ../src/ggv-prefs-ui.c:976
+msgid "Ghostscript"
+msgstr "Ghostscript"
+
+#. print command
+#: ../src/ggv-prefs-ui.c:985
+msgid "_Print command:"
+msgstr "列印指令(_P)："
+
+#: ../src/ggv-prefs-ui.c:1003
+msgid "Printing"
+msgstr "列印"
+
+#: ../src/ggv-ui.xml.h:1
+msgid "About this application"
+msgstr "關於本程式的資訊"
+
+#: ../src/ggv-ui.xml.h:2
+msgid "Cancel"
+msgstr "取消"
+
+#: ../src/ggv-ui.xml.h:3
+msgid "Close this window"
+msgstr "關閉本視窗"
+
+#: ../src/ggv-ui.xml.h:4
+msgid "Help for this application"
+msgstr "有關本程式的說明文件"
+
+#: ../src/ggv-ui.xml.h:5
+msgid "Open"
+msgstr "開啟"
+
+#: ../src/ggv-ui.xml.h:6
+msgid "Open a new PostScript document"
+msgstr "開啟新的 PostScript 文件"
+
+#: ../src/ggv-ui.xml.h:7
+msgid "Open in new window"
+msgstr "在新視窗開啟"
+
+#: ../src/ggv-ui.xml.h:8
+msgid "Open in this window"
+msgstr "在這個視窗中開啟"
+
+#: ../src/ggv-ui.xml.h:9
+msgid "Reload"
+msgstr "重新載入"
+
+#: ../src/ggv-ui.xml.h:10
+msgid "Reload current document"
+msgstr "重新載入目前的文件"
+
+#: ../src/ggv-ui.xml.h:11
+msgid "Show Side_bar"
+msgstr "顯示側面窗格(_B)"
+
+#: ../src/ggv-ui.xml.h:12
+msgid "Show _Menus"
+msgstr "顯示選單(_M)"
+
+#: ../src/ggv-ui.xml.h:13
+msgid "Show _Statusbar"
+msgstr "顯示狀態列(_S)"
+
+#: ../src/ggv-ui.xml.h:14
+msgid "Show _Toolbar"
+msgstr "顯示工具列(_T)"
+
+#: ../src/ggv-ui.xml.h:15
+msgid "Show/hide the menus"
+msgstr "顯示/隱藏選單"
+
+#: ../src/ggv-ui.xml.h:16
+msgid "Show/hide the sidebar"
+msgstr "顯示/隱藏側面窗格"
+
+#: ../src/ggv-ui.xml.h:17
+msgid "Show/hide the statusbar"
+msgstr "顯示/隱藏狀態列"
+
+#: ../src/ggv-ui.xml.h:18
+msgid "Show/hide the toolbar"
+msgstr "顯示/隱藏工具列"
+
+#: ../src/ggv-ui.xml.h:19
+msgid "Toggle fullscreen mode"
+msgstr "切換全螢幕模式"
+
+#: ../src/ggv-ui.xml.h:20
+msgid "_About"
+msgstr "關於(_A)"
+
+#: ../src/ggv-ui.xml.h:21
+msgid "_Close"
+msgstr "關閉(_C)"
+
+#: ../src/ggv-ui.xml.h:22
+msgid "_Contents"
+msgstr "內容(_C)"
+
+#: ../src/ggv-ui.xml.h:25
+msgid "_Full Screen"
+msgstr "全螢幕模式(_F)"
+
+#: ../src/ggv-ui.xml.h:26
+msgid "_Help"
+msgstr "求助(_H)"
+
+#: ../src/ggv-ui.xml.h:27
+msgid "_Layout"
+msgstr "視窗配置(_L)"
+
+#: ../src/ggv-ui.xml.h:28
+msgid "_Open"
+msgstr "開啟(_O)"
+
+#: ../src/ggv-ui.xml.h:29
+msgid "_Reload"
+msgstr "重新載入(_R)"
+
+#: ../src/ggv-window.c:267 ../src/ggv-window.c:376 ../src/ggv-window.c:607
+#: ../src/ggv-window.c:647 ../src/ggv-window.c:955
+#, c-format
+msgid ""
+"Unable to load file:\n"
+"%s"
+msgstr ""
+"無法載入檔案：\n"
+"%s"
+
+#: ../src/ggv-window.c:303 ../src/ggv-window.c:1038
+msgid "GGV: no document loaded"
+msgstr "GGV：沒有載入任何文件"
+
+#: ../src/ggv-window.c:319
+msgid "Select a PostScript document"
+msgstr "選取 PostScript 文件"
+
+#: ../src/ggv-window.c:411
+#, c-format
+msgid ""
+"Unable to reload file:\n"
+"%s"
+msgstr ""
+"無法重新載入檔案：\n"
+"%s"
+
+#: ../src/ggv-window.c:522
+msgid "Jaka Mocnik (current maintainer)"
+msgstr "Jaka Mocnik (目前的維護者)"
+
+#: ../src/ggv-window.c:532
+msgid "And many more..."
+msgstr "等等..."
+
+#: ../src/ggv-window.c:539
+msgid "translator-credits"
+msgstr ""
+"i18n 程式中文化計劃\n"
+"http://i18n.linux.org.tw/\n"
+"\n"
+"Abel Cheung <maddog@linuxhall.org>, 2002-2005\n"
+"Joe Man <trmetal@yahoo.com.hk>, 2001-2002\n"
+"Li Wei Jih <lwj83@cs.ccu.edu.tw>, 2001"
+
+#: ../src/ggv-window.c:553
+msgid "Gnome Ghostview"
+msgstr "GNOME Ghostview"
+
+#: ../src/ggv-window.c:556
+msgid "The GNOME PostScript document previewer"
+msgstr "適用於 GNOME 的 PostScript 文件預覽程式"
+
+#: ../src/ggv-window.c:981
+msgid "Open recent files"
+msgstr "開啟最近使用的檔案"
+
+#: ../src/ggv-window.c:1081
+msgid "Open a file."
+msgstr "開啟檔案。"
+
+#: ../src/ggv-window.c:1233
+msgid " - GGV"
+msgstr " - GGV"
+
+#: ../src/ggv-window.c:1324
+#, c-format
+msgid ""
+"Unable to reload file after it changed:\n"
+"%s"
+msgstr ""
+"檔案內容更改後無法重新載入：\n"
+"%s"
+
+#: ../src/ggvutils.c:71
+msgid "Portrait"
+msgstr "直向"
+
+#: ../src/ggvutils.c:72
+msgid "Landscape"
+msgstr "右至左橫向"
+
+#: ../src/ggvutils.c:73
+msgid "Upside Down"
+msgstr "上下倒置"
+
+#: ../src/ggvutils.c:74
+msgid "Seascape"
+msgstr "左至右橫向"
+
+#: ../src/ggvutils.c:82
+msgid "inch"
+msgstr "英吋"
+
+#: ../src/ggvutils.c:83
+msgid "mm"
+msgstr "毫米"
+
+#: ../src/ggvutils.c:84
+msgid "cm"
+msgstr "厘米"
+
+#: ../src/ggvutils.c:85
+msgid "point"
+msgstr "點"
+
+#: ../src/ggvutils.c:107
+msgid "None"
+msgstr "無"
+
+#: ../src/ggvutils.c:107
+msgid "Fit to page width"
+msgstr "符合頁面寬度"
+
+#: ../src/ggvutils.c:107
+msgid "Fit to page size"
+msgstr "符合頁面尺寸"
+
+#: ../src/ggvutils.c:317
+#, c-format
+msgid "Unable to load ggv stock icon '%s'\n"
+msgstr "無法載入 ggv 內置圖示‘%s’\n"
+
+#: ../src/gtkgs.c:379
+msgid "No document loaded."
+msgstr "沒有載入任何文件。"
+
+#: ../src/gtkgs.c:492
+msgid "File is not a valid PostScript document."
+msgstr "該檔案不是有效的 PostScript 文件。"
+
+#: ../src/gtkgs.c:1019
+msgid "Broken pipe."
+msgstr "無法連結有關程式進行資料傳送。"
+
+#: ../src/gtkgs.c:1208
+msgid "Interpreter failed."
+msgstr "執行解譯器失敗。"
+
+#. report error
+#: ../src/gtkgs.c:1312
+#, c-format
+msgid "Error while decompressing file %s:\n"
+msgstr "當解壓縮 %s 檔案時發生錯誤：\n"
+
+#: ../src/gtkgs.c:1418
+#, c-format
+msgid "Error while converting pdf file %s:\n"
+msgstr "當轉換 pdf 檔 %s 時發生錯誤：\n"
+
+#: ../src/gtkgs.c:1744
+#, c-format
+msgid "Cannot open file %s.\n"
+msgstr "無法開啟檔案 %s。\n"
+
+#: ../src/gtkgs.c:1746
+msgid "File is not readable."
+msgstr "無法讀入檔案。"
+
+#: ../src/gtkgs.c:1765
+#, c-format
+msgid "Error while scanning file %s\n"
+msgstr "當掃描檔案 %s 時發生錯誤\n"
+
+#: ../src/gtkgs.c:1768
+msgid "The file is not a PostScript document."
+msgstr "該檔案不是 PostScript 文件。"
+
+#: ../src/gtkgs.c:1800
+msgid "Document loaded."
+msgstr "已載入文件。"
+
+#: ../src/main.c:75
+#, c-format
+msgid "Invalid geometry string \"%s\"\n"
+msgstr "指定尺寸及位置的字串“%s”無效\n"
+
+#: ../src/main.c:189
+msgid "Specify the number of empty windows to open."
+msgstr "指定準備開啟的空白視窗的數目。"
+
+#: ../src/main.c:190
+msgid "Number of empty windows"
+msgstr "空白視窗數目"
+
+#: ../src/main.c:192
+msgid "X geometry specification (see \"X\" man page)."
+msgstr "指定視窗尺寸/位置的規格 (請參考“X”的 manpage)"
+
+#: ../src/main.c:193
+msgid "GEOMETRY"
+msgstr "尺寸及位置"
+
+# (Abel) subsystem 沒有適合的中文譯名。用 engine 代替也許可行?
+#: ../src/main.c:232
+#, c-format
+msgid "Failed to initialize GConf subsystem: %s"
+msgstr "無法初始化 GConf 引擎：%s"
+
+#: ../src/main.c:238
+msgid "Failed to initialize Bonobo!\n"
+msgstr "無法初始化 Bonobo！\n"
+
+#~ msgid "A Ghostscript frontend to visualize PostScript files"
+#~ msgstr "瀏覽 PostScript 文件的 Ghostscript 圖形化界面"
+
+#~ msgid "_Use GNOME defaults"
+#~ msgstr "使用 GNOME 預設值(_U)"
+
+#~ msgid "Show _both icons and text"
+#~ msgstr "同時顯示圖示及文字(_B)"
+
+#~ msgid "Show only _icons"
+#~ msgstr "只顯示圖示(_I)"
+
+#~ msgid "Show only t_ext"
+#~ msgstr "只顯示文字(_E)"
+
+#~ msgid "Display"
+#~ msgstr "顯示"
+
+#~ msgid "Close"
+#~ msgstr "關閉"
+
+#~ msgid "E_xit"
+#~ msgstr "離開(_X)"
+
+#~ msgid "Exit the program"
+#~ msgstr "離開程式"
+
+#~ msgid "New _window"
+#~ msgstr "新增視窗(_W)"
+
+#~ msgid "New window"
+#~ msgstr "新增視窗"
+
+#~ msgid "Open a new window"
+#~ msgstr "開啟新的視窗"
+
+#~ msgid "The command for unpacking gzipped files."
+#~ msgstr "用來將 gzip 檔解壓的指令。"
+
+#~ msgid "Edit"
+#~ msgstr "編輯"
+
+#~ msgid "_Override Size"
+#~ msgstr "自選頁面尺寸(_O)"
+
+#~ msgid "Zoom to _Default"
+#~ msgstr "縮放至原來尺寸(_D)"
+
+#~ msgid "Zoom to _Fit"
+#~ msgstr "符合視窗(_F)"

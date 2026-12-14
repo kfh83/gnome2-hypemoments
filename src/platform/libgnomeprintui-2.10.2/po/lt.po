@@ -1,0 +1,559 @@
+# Lithuanian translation of libgnomeprintui
+# Copyright (C) 2000-2005 Free Software Foundation, Inc.
+# Gediminas Paulauskas <menesis@delfi.lt>, 2000.
+# Tomas Kuliavas <tokul@users.sourceforge.net>, 2003-2004.
+# Žygimantas Beručka <uid0@akl.lt>, 2004-2005.
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: libgnomeprintui HEAD\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-03-23 13:01-0500\n"
+"PO-Revision-Date: 2005-01-15 16:25+0200\n"
+"Last-Translator: Žygimantas Beručka <uid0@tuxfamily.org>\n"
+"Language-Team: Lithuanian <komp_lt@konferencijos.lt>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:128
+msgid "Text"
+msgstr "Tekstas"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:129
+msgid "Text to render"
+msgstr "Apdorojamas tekstas"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:148
+#: libgnomeprintui/gnome-canvas-hacktext.c:149
+msgid "Glyphlist"
+msgstr "Atvaizdžių sąrašas"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:155
+#: libgnomeprintui/gnome-canvas-hacktext.c:163
+msgid "Color"
+msgstr "Spalva"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:156
+msgid "Text color, as string"
+msgstr "Teksto spalva simboliniais kodais"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:164
+msgid "Text color, as an R/G/B/A combined integer"
+msgstr "Teksto spalva, R/G/B/A skaitmeniniais kodais"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:171
+msgid "Font"
+msgstr "Šriftas"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:172
+msgid "Font as a GnomeFont struct"
+msgstr "Šriftas aprašytas GnomeFont požymiais"
+
+#. Family frame
+#: libgnomeprintui/gnome-font-dialog.c:164
+#: libgnomeprintui/gnome-font-dialog.c:199
+msgid "Font family"
+msgstr "Šriftų šeima"
+
+#: libgnomeprintui/gnome-font-dialog.c:200
+msgid "The list of font families available"
+msgstr "Galimų šriftų šeimų sąrašas"
+
+#. Style frame
+#: libgnomeprintui/gnome-font-dialog.c:209
+msgid "Style"
+msgstr "Stilius"
+
+#: libgnomeprintui/gnome-font-dialog.c:250
+msgid "Font style"
+msgstr "Šrifto stilius"
+
+#: libgnomeprintui/gnome-font-dialog.c:251
+msgid "The list of styles available for the selected font family"
+msgstr "Galimų pasirinktos šrifto šeimos stilių sąrašas"
+
+#: libgnomeprintui/gnome-font-dialog.c:281
+msgid "Font _size:"
+msgstr "Šrifto _dydis"
+
+#: libgnomeprintui/gnome-font-dialog.c:773
+msgid "This font does not have sample"
+msgstr "Šis šriftas neturi pavyzdžio"
+
+#: libgnomeprintui/gnome-font-dialog.c:880
+msgid "Font Preview"
+msgstr "Šriftų Peržiūra"
+
+#: libgnomeprintui/gnome-font-dialog.c:881
+msgid "Displays some example text in the selected font"
+msgstr "Rodo tam tikrą pavyzdinį tekstą naudojant pasirintą šriftą"
+
+#: libgnomeprintui/gnome-font-dialog.c:896
+msgid "Font Selection"
+msgstr "Šrifto pasirinkimas"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:252
+msgid "Default Settings"
+msgstr "Įprasti nustatymai"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:278
+msgid "Image showing pages being printed in duplex."
+msgstr "Atvaizdas, rodantis puslapius spausdinamus duplekso režimu."
+
+#: libgnomeprintui/gnome-print-config-dialog.c:282
+msgid "_Duplex"
+msgstr "_Dupleksas"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:288
+msgid "Pages are printed in duplex."
+msgstr "Puslapiai yra spausdinami duplekso režimu."
+
+#: libgnomeprintui/gnome-print-config-dialog.c:296
+msgid ""
+"Image showing the second page of a duplex printed sequence to be printed "
+"upside down."
+msgstr ""
+"Atvaizdas, rodantis antrą puslapį duplekso režimu spausdinamoje užduotyje. "
+"kuris yra apverstas aukštyn kojom."
+
+#: libgnomeprintui/gnome-print-config-dialog.c:301
+msgid "_Tumble"
+msgstr "_Apversti"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:307
+msgid ""
+"If copies of the document are printed in duplex, the second page is flipped "
+"upside down,"
+msgstr ""
+"Jei dokumentas spausdinamas duplekso režimu, lyginiai puslapiai yra "
+"apverčiami aukštyn kojom,"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:327
+msgid "_Printing Time:"
+msgstr "S_pausdinimo Laikas:"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:353
+#: libgnomeprintui/gnome-print-dialog.c:389
+msgid "Error while loading printer configuration"
+msgstr "Įvyko klaida apdorojant spausdintuvo nustatymus"
+
+#: libgnomeprintui/gnome-print-copies.c:261
+msgid "Copies"
+msgstr "Kopijos"
+
+#: libgnomeprintui/gnome-print-copies.c:274
+msgid "N_umber of copies:"
+msgstr "Kopijų _skaičius:"
+
+#: libgnomeprintui/gnome-print-copies.c:292
+msgid ""
+"Image showing the collation sequence when multiple copies of the document "
+"are printed"
+msgstr ""
+"Paveikslėlis rodantis lapų spausdinimo eiliškumą, kai spaudžiamos kelios "
+"dokumento kopijos."
+
+#: libgnomeprintui/gnome-print-copies.c:294
+msgid "_Collate"
+msgstr "_Rūšiuoti"
+
+#: libgnomeprintui/gnome-print-copies.c:299
+msgid ""
+"If copies of the document are printed separately, one after another, rather "
+"than being interleaved"
+msgstr ""
+"Ar dokumento kopijos turi būti spausdinamos viena po kitos nemaišant lapų"
+
+#: libgnomeprintui/gnome-print-dialog.c:199
+msgid "Print Range"
+msgstr "Spausdinimo sritis"
+
+#: libgnomeprintui/gnome-print-dialog.c:246
+msgid "_All"
+msgstr "_Visus"
+
+#: libgnomeprintui/gnome-print-dialog.c:268
+msgid "_Selection"
+msgstr "_Pasirinkimas"
+
+#: libgnomeprintui/gnome-print-dialog.c:345
+#: libgnomeprintui/gnome-print-job-preview.c:2206
+msgid "Job"
+msgstr "Užduotis"
+
+#: libgnomeprintui/gnome-print-dialog.c:372
+#: libgnomeprintui/gpaui/gpa-printer-selector.c:166
+msgid "Printer"
+msgstr "Spausdintuvas"
+
+#: libgnomeprintui/gnome-print-dialog.c:382
+msgid "Paper"
+msgstr "Popierius"
+
+#: libgnomeprintui/gnome-print-dialog.c:396
+msgid "Gnome Print Dialog"
+msgstr "Gnome Spausdinimo Langas"
+
+#: libgnomeprintui/gnome-print-dialog.c:546
+msgid "_From:"
+msgstr "_Nuo:"
+
+#: libgnomeprintui/gnome-print-dialog.c:559
+msgid "Sets the start of the range of pages to be printed"
+msgstr "Nustato pirmą iš spausdinamų puslapių"
+
+#: libgnomeprintui/gnome-print-dialog.c:561
+msgid "_To:"
+msgstr "_Iki:"
+
+#: libgnomeprintui/gnome-print-dialog.c:574
+msgid "Sets the end of the range of pages to be printed"
+msgstr "Nustato paskutinį iš spausdinamų puslapių"
+
+#: libgnomeprintui/gnome-print-job-preview.c:531
+msgid "No visible output was created."
+msgstr "Nebuvo sukurta matomos išvesties."
+
+#: libgnomeprintui/gnome-print-job-preview.c:1534
+msgid "all"
+msgstr "visi"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2198
+#: libgnomeprintui/gnome-print-job-preview.c:2199
+msgid "Number of pages horizontally"
+msgstr "Puslapių kiekis horizontaliai"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2202
+#: libgnomeprintui/gnome-print-job-preview.c:2203
+msgid "Number of pages vertically"
+msgstr "Puslapių kiekis vertikaliai"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2206
+msgid "Print job"
+msgstr "Spausdinti užduotį"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2278
+msgid "Print"
+msgstr "Spausdinti"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2278
+msgid "Prints the current file"
+msgstr "Atspausdina esamą bylą"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2279
+msgid "Close"
+msgstr "Uždaryti"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2279
+msgid "Closes print preview window"
+msgstr "Uždaro spausdinimo peržiūros langą"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2286
+msgid "Cut"
+msgstr "Iškirpti"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2287
+msgid "Copy"
+msgstr "Kopijuoti"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2288
+msgid "Paste"
+msgstr "Įdėti"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2296
+msgid "Undo"
+msgstr "Atšaukti"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2296
+msgid "Undo the last action"
+msgstr "Atšaukti paskutinį veiksmą"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2297
+msgid "Redo"
+msgstr "Pakartoti"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2297
+msgid "Redo the undone action"
+msgstr "Pakartoti atšauktą veiksmą"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2306
+msgid "First"
+msgstr "Pirmas"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2306
+msgid "Shows the first page"
+msgstr "Parodo pirmą puslapį"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2307
+msgid "Previous"
+msgstr "Ankstesnis"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2307
+msgid "Shows previous page"
+msgstr "Parodo ankstesnį puslapį"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2308
+msgid "Next"
+msgstr "Sekantis"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2308
+msgid "Shows the next page"
+msgstr "Parodo sekantį puslapį"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2309
+msgid "Last"
+msgstr "Paskutinis"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2309
+msgid "Shows the last page"
+msgstr "Parodo paskutinį puslapį"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2319
+#, no-c-format
+msgid "100%"
+msgstr "100%"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2319
+msgid "Zooms 1:1"
+msgstr "Mastelis 1:1"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2320
+msgid "Zoom to fit"
+msgstr "Pritraukti, kad tilptų"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2320
+msgid "Zooms to fit the whole page"
+msgstr "Sutalpina į langą visą puslapį"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2321
+msgid "Zoom in"
+msgstr "Pritraukti"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2321
+msgid "Zooms the page in"
+msgstr "Pritraukia puslapį artyn"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2322
+msgid "Zoom out"
+msgstr "Atitraukti"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2322
+msgid "Zooms the page out"
+msgstr "Atitraukia puslapį tolyn"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2331
+msgid "Show multiple pages"
+msgstr "Rodyti kelis puslapius"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2332
+msgid "Edit"
+msgstr "Keisti"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2333
+msgid "Use theme"
+msgstr "Naudoti temą"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2333
+msgid "Use _theme colors for content"
+msgstr "Turiniui naudoti _temos spalvas"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2356
+msgid "Page Preview"
+msgstr "Puslapio peržiūra"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2357
+msgid "The preview of a page in the document to be printed"
+msgstr "Spausdinamo dokumento puslapio peržiūra"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2381
+msgid "_Page: "
+msgstr "_Puslapis: "
+
+#. xgettext : There are a set of labels and a GtkEntry of the form _Page: <entry> of {total pages}
+#: libgnomeprintui/gnome-print-job-preview.c:2389
+msgid "of"
+msgstr "iš"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2396
+msgid "Page total"
+msgstr "Viso puslapių"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2397
+msgid "The total number of pages in the document"
+msgstr "Bendras dokumente esančių lapų skaičius"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2516
+msgid "Gnome Print Preview"
+msgstr "GNOME spausdinimo peržiūra"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:443
+msgid "Paper and Layout"
+msgstr "Popierius ir išdėstymas"
+
+#. Paper size selector
+#: libgnomeprintui/gnome-print-paper-selector.c:460
+msgid "Paper _size:"
+msgstr "Lapo _dydis:"
+
+#. Custom paper Width
+#: libgnomeprintui/gnome-print-paper-selector.c:471
+msgid "_Width:"
+msgstr "_Plotis:"
+
+#. Custom paper Height
+#: libgnomeprintui/gnome-print-paper-selector.c:485
+msgid "_Height:"
+msgstr "_Aukštis:"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:503
+msgid "Metric selector"
+msgstr "Mato vienetas"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:504
+msgid ""
+"Specifies the metric to use when setting the width and height of the paper"
+msgstr "Nurodo nustatant lapo išmatavimus naudojamą matavimo vienetą"
+
+#. Feed orientation
+#: libgnomeprintui/gnome-print-paper-selector.c:507
+msgid "_Feed orientation:"
+msgstr "_Padavimo orientacija:"
+
+#. Page orientation
+#: libgnomeprintui/gnome-print-paper-selector.c:521
+msgid "Page _orientation:"
+msgstr "Lapo _orientacija:"
+
+#. Layout
+#: libgnomeprintui/gnome-print-paper-selector.c:532
+msgid "_Layout:"
+msgstr "_Išdėstymas:"
+
+#. Paper source
+#: libgnomeprintui/gnome-print-paper-selector.c:543
+msgid "Paper _tray:"
+msgstr "Popieriaus kon_teineris:"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:557
+#: libgnomeprintui/gnome-print-paper-selector.c:571
+msgid "Preview"
+msgstr "Peržiūra"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:572
+msgid "Preview of the page size, orientation and layout"
+msgstr "Lapo dydžio, orientacijos ir išdėstymo peržiūra"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:578
+msgid "Margins"
+msgstr "Paraštės"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:612
+msgid "Top"
+msgstr "Viršus"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:615
+msgid "Bottom"
+msgstr "Apačia"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:618
+msgid "Left"
+msgstr "Kairė"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:621
+msgid "Right"
+msgstr "Dešinė"
+
+#: libgnomeprintui/gnome-printer-selector.c:162
+msgid "Co_nfigure"
+msgstr "_Konfigūruoti"
+
+#: libgnomeprintui/gnome-printer-selector.c:171
+msgid "Adjust the settings of the selected printer"
+msgstr "Keisti pasirinkto spausdintuvo nustatymus"
+
+#: libgnomeprintui/gnome-printer-selector.c:195
+msgid "_Settings:"
+msgstr "_Nustatymai:"
+
+#: libgnomeprintui/gnome-printer-selector.c:204
+msgid "_Location:"
+msgstr "_Vieta:"
+
+#: libgnomeprintui/gpaui/gpa-option-menu.c:179
+#: libgnomeprintui/gpaui/gpa-option-menu.c:229
+msgid "No options are defined"
+msgstr "Nenurodyta jokių nustatymų"
+
+#: libgnomeprintui/gpaui/gpa-print-to-file.c:258
+msgid "Print to _file"
+msgstr "Spausdinti į _bylą"
+
+#: libgnomeprintui/gpaui/gpa-printer-selector.c:178
+msgid "State"
+msgstr "Būsena"
+
+#: libgnomeprintui/gpaui/gpa-printer-selector.c:185
+msgid "Jobs"
+msgstr "Užduotys"
+
+#: libgnomeprintui/gpaui/gpa-printer-selector.c:192
+msgid "Location"
+msgstr "Vieta"
+
+#: libgnomeprintui/gpaui/gpa-settings-selector.c:180
+msgid "No printer selected"
+msgstr "Nepasirinktas joks spausdintuvas"
+
+#: libgnomeprintui/gpaui/gpa-settings-selector.c:191
+msgid "No settings available"
+msgstr "Nėra jokių galimų nustatymų"
+
+#: libgnomeprintui/gpaui/gpa-settings-selector.c:234
+msgid "Add new settings"
+msgstr "Pridėti naujus nustatymus"
+
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:315
+msgid "%"
+msgstr "%"
+
+#. Percent must be first
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:316
+msgid "Pt"
+msgstr "Pt"
+
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:317
+msgid "mm"
+msgstr "mm"
+
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:318
+msgid "cm"
+msgstr "cm"
+
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:319
+msgid "m"
+msgstr "m"
+
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:320
+msgid "in"
+msgstr "in"
+
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:184
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:532
+#, c-format
+msgid "The specified filename \"%s\" is an existing directory."
+msgstr "Byla, pavadinta „%s“, jau yra pasirinktame aplanke."
+
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:203
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:554
+#, c-format
+msgid "Should the file %s be overwritten?"
+msgstr "Ar byla %s turi būti perrašyta?"
+
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:248
+msgid "Please specify the location and filename of the output file:"
+msgstr "Nurodykite išsaugomos spausdinimo bylos vietą ir vardą:"
+
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:272
+msgid "All Files"
+msgstr "Visos bylos"

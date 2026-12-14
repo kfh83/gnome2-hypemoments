@@ -1,0 +1,71 @@
+// -*- c++ -*-
+/* $Id: moduleinfo.ccg,v 1.6 2002/03/27 19:12:25 murrayc Exp $ */
+
+/*
+ *
+ * Copyright 2001      Free Software Foundation
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Library General Public
+ * License as published by the Free Software Foundation; either
+ * version 2 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Library General Public License for more details.
+ *
+ * You should have received a copy of the GNU Library General Public
+ * License along with this library; if not, write to the Free
+ * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ */
+
+#include <glibmm/utility.h>
+
+namespace Gnome
+{
+
+ModuleInfo::ModuleInfo()
+{
+  GnomeModuleInfo tmp = {0, };
+  gobject_ = gnomemm_module_info_copy(&tmp);
+}
+
+ModuleInfo::ModuleInfo(const gchar* name, const gchar* version, const gchar* description)
+{
+  //These strings should be statically allocated string literals.
+
+  GnomeModuleInfo tmp = {name, version, description, 0};
+  gobject_ = gnomemm_module_info_copy(&tmp);
+}
+
+void ModuleInfo::set_requirements(GnomeModuleRequirement* requirements)
+{
+  if(gobj()->requirements == 0)
+    gobj()->requirements = requirements;
+}
+
+void ModuleInfo::set_post_args_parse(GnomeModuleHook function)
+{
+  gobj()->post_args_parse = function;
+}
+
+
+
+//The copy and free functions are hidden, but they are registered, so we can use them generically:
+GnomeModuleInfo* gnomemm_module_info_copy(const GnomeModuleInfo* src)
+{
+  //Actually, we'll copy the implementation, because g_boxed_* can't be used before the system is initialized:
+  return (GnomeModuleInfo*)g_memdup (src, sizeof (GnomeModuleInfo));
+  //return (GnomeModuleInfo*)g_boxed_copy(GNOME_TYPE_MODULE_INFO, (gconstpointer)src);
+}
+
+void gnomemm_module_info_free(GnomeModuleInfo* src)
+{
+  //Actually, we'll copy the implementation, because g_boxed_* can't be used before the system is initialized:
+  g_free (src);
+  //g_boxed_free(GNOME_TYPE_MODULE_INFO, (gpointer)src);
+}
+
+} //namespace Gnome
+

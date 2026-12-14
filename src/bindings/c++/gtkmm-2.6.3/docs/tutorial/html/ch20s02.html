@@ -1,0 +1,26 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>Expecting UTF8</title><meta name="generator" content="DocBook XSL Stylesheets V1.65.1"><link rel="home" href="index.html" title="Programming with gtkmm"><link rel="up" href="ch20.html" title="Chapter 20. Internationalization and Localization"><link rel="previous" href="ch20.html" title="Chapter 20. Internationalization and Localization"><link rel="next" href="ch20s03.html" title="Pitfalls"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Expecting UTF8</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="ch20.html">Prev</a> </td><th width="60%" align="center">Chapter 20. Internationalization and Localization</th><td width="20%" align="right"> <a accesskey="n" href="ch20s03.html">Next</a></td></tr></table><hr></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="sec-expecting_utf8"></a>Expecting UTF8</h2></div></div><div></div></div><p>
+A properly internationalized application will not make assumptions about the number of bytes in a character. That means that you shouldn't use pointer arithmetic to step through the characters in a string, and it means you shouldn't use std::string or standard C functions such as strlen() because they make the same assumption.
+</p><p>
+However, you probably already avoid bare char* arrays and pointer arithmetic by using std::string, so you just need to start using Glib::ustring instead. See the <a href="ch03s04.html" title="Glib::ustring">Basics</a> chapter about Glib::ustring.
+</p><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2508817"></a>Glib::ustring and std::iostreams</h3></div></div><div></div></div><p>TODO: This section is not clear - it needs to spell things out more clearly and obviously.</p><p>
+Unfortunately, the integration with the standard iostreams is
+not completely foolproof. <tt class="literal">gtkmm</tt> converts
+Glib::ustrings to a locale-specific encoding (which usually is not
+UTF-8) if you output them to an <tt class="literal">ostream</tt> with
+<tt class="literal">operator&lt;&lt;</tt>. Likewise, retrieving
+Glib::ustrings from <tt class="literal">istream</tt> with
+<tt class="literal">operator&gt;&gt;</tt> causes a conversion in the
+opposite direction. But this scheme breaks down if you go through a
+std::string, e.g. by inputting text from a stream to a std::string and
+then implicitly converting it to a Glib::ustring. If the string
+contained non-ASCII characters and the current locale is not UTF-8
+encoded, the result is a corrupted Glib::ustring. You can work around
+this with a manual conversion. For instance, to retrieve the
+std::string from a <tt class="literal">ostringstream</tt>:
+</p><pre class="programlisting">
+std::ostringstream output;
+output.imbue(std::locale("")); // use the user's locale for this stream
+output &lt;&lt; percentage &lt;&lt; " % done";
+label-&gt;set_text(Glib::locale_to_utf8(output.str()));
+</pre><p>
+</p></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ch20.html">Prev</a> </td><td width="20%" align="center"><a accesskey="u" href="ch20.html">Up</a></td><td width="40%" align="right"> <a accesskey="n" href="ch20s03.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter 20. Internationalization and Localization </td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top"> Pitfalls</td></tr></table></div></body></html>

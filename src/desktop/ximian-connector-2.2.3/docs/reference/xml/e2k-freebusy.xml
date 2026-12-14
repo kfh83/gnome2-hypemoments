@@ -1,0 +1,281 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="ximian-connector-e2k-freebusy">
+<refmeta>
+<refentrytitle>E2kFreebusy</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>XIMIAN-CONNECTOR Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>E2kFreebusy</refname><refpurpose>Exchange Free/Busy processing</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+            <link linkend="E2kFreebusy">E2kFreebusy</link>;
+enum        <link linkend="E2kBusyStatus">E2kBusyStatus</link>;
+            <link linkend="E2kFreebusyEvent">E2kFreebusyEvent</link>;
+
+<link linkend="E2kFreebusy">E2kFreebusy</link>* <link linkend="e2k-freebusy-new">e2k_freebusy_new</link>               (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             const <link linkend="char">char</link> *public_uri,
+                                             const <link linkend="char">char</link> *dn);
+<link linkend="void">void</link>        <link linkend="e2k-freebusy-reset">e2k_freebusy_reset</link>              (<link linkend="E2kFreebusy">E2kFreebusy</link> *fb,
+                                             <link linkend="int">int</link> nmonths);
+<link linkend="void">void</link>        <link linkend="e2k-freebusy-add-interval">e2k_freebusy_add_interval</link>       (<link linkend="E2kFreebusy">E2kFreebusy</link> *fb,
+                                             <link linkend="E2kBusyStatus">E2kBusyStatus</link> busystatus,
+                                             <link linkend="time-t">time_t</link> start,
+                                             <link linkend="time-t">time_t</link> end);
+<link linkend="void">void</link>        <link linkend="e2k-freebusy-clear-interval">e2k_freebusy_clear_interval</link>     (<link linkend="E2kFreebusy">E2kFreebusy</link> *fb,
+                                             <link linkend="time-t">time_t</link> start,
+                                             <link linkend="time-t">time_t</link> end);
+<link linkend="E2kHTTPStatus">E2kHTTPStatus</link> <link linkend="e2k-freebusy-add-from-calendar-uri">e2k_freebusy_add_from_calendar_uri</link>
+                                            (<link linkend="E2kFreebusy">E2kFreebusy</link> *fb,
+                                             const <link linkend="char">char</link> *uri,
+                                             <link linkend="time-t">time_t</link> start_tt,
+                                             <link linkend="time-t">time_t</link> end_tt);
+<link linkend="E2kHTTPStatus">E2kHTTPStatus</link> <link linkend="e2k-freebusy-save">e2k_freebusy_save</link>             (<link linkend="E2kFreebusy">E2kFreebusy</link> *fb);
+<link linkend="void">void</link>        <link linkend="e2k-freebusy-destroy">e2k_freebusy_destroy</link>            (<link linkend="E2kFreebusy">E2kFreebusy</link> *fb);
+</synopsis>
+</refsynopsisdiv>
+
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<note><para>
+This code is not currently used.
+</para></note>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="E2kFreebusy"/>E2kFreebusy</title>
+<indexterm><primary>E2kFreebusy</primary></indexterm><programlisting>typedef struct {
+} E2kFreebusy;
+</programlisting>
+<para>
+A structure representing a user's free/busy data.
+</para></refsect2>
+<refsect2>
+<title><anchor id="E2kBusyStatus"/>enum E2kBusyStatus</title>
+<indexterm><primary>E2kBusyStatus</primary></indexterm><programlisting>typedef enum {
+	E2K_BUSYSTATUS_FREE = 0,
+	E2K_BUSYSTATUS_TENTATIVE = 1,
+	E2K_BUSYSTATUS_BUSY = 2,
+	E2K_BUSYSTATUS_OOF = 3,
+
+	E2K_BUSYSTATUS_MAX,
+
+	/* Alias for internal use */
+	E2K_BUSYSTATUS_ALL = E2K_BUSYSTATUS_FREE
+} E2kBusyStatus;
+</programlisting>
+<para>
+These represent the possible states of a free/busy interval:
+</para><variablelist role="enum">
+<varlistentry>
+<term><literal>E2K_BUSYSTATUS_FREE</literal></term>
+<listitem><simpara>The user is free during this interval.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_BUSYSTATUS_TENTATIVE</literal></term>
+<listitem><simpara>The user is tentatively busy during this interval.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_BUSYSTATUS_BUSY</literal></term>
+<listitem><simpara>The user is busy during this interval.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_BUSYSTATUS_OOF</literal></term>
+<listitem><simpara>The user is out of the office during this interval.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_BUSYSTATUS_MAX</literal></term>
+<listitem><simpara>
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_BUSYSTATUS_ALL</literal></term>
+<listitem><simpara>
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2kFreebusyEvent"/>E2kFreebusyEvent</title>
+<indexterm><primary>E2kFreebusyEvent</primary></indexterm><programlisting>typedef struct {
+} E2kFreebusyEvent;
+</programlisting>
+<para>
+Represents a single interval of time in the user's free/busy data.
+</para></refsect2>
+<refsect2>
+<title><anchor id="e2k-freebusy-new"/>e2k_freebusy_new ()</title>
+<indexterm><primary>e2k_freebusy_new</primary></indexterm><programlisting><link linkend="E2kFreebusy">E2kFreebusy</link>* e2k_freebusy_new               (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             const <link linkend="char">char</link> *public_uri,
+                                             const <link linkend="char">char</link> *dn);</programlisting>
+<para>
+Creates a new <link linkend="E2kFreebusy"><type>E2kFreebusy</type></link>, filled in with information from the
+indicated user's published free/busy information. This uses the
+public free/busy folder; the caller does not need permission to
+access the <parameter>dn</parameter>'s Calendar.
+</para>
+<para>
+Note that currently, this will fail and return <literal>NULL</literal> if the user
+does not already have free/busy information stored on the server.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ctx</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kContext"><type>E2kContext</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>public_uri</parameter>&nbsp;:</term>
+<listitem><simpara> the URI of the MAPI public folder tree
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>dn</parameter>&nbsp;:</term>
+<listitem><simpara> the legacy Exchange DN of a user
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the freebusy information
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-freebusy-reset"/>e2k_freebusy_reset ()</title>
+<indexterm><primary>e2k_freebusy_reset</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_freebusy_reset              (<link linkend="E2kFreebusy">E2kFreebusy</link> *fb,
+                                             <link linkend="int">int</link> nmonths);</programlisting>
+<para>
+Clears all existing data in <parameter>fb</parameter> and resets the start and end times
+to a span of <parameter>nmonths</parameter> around the current date.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>fb</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kFreebusy"><type>E2kFreebusy</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>nmonths</parameter>&nbsp;:</term>
+<listitem><simpara> the number of months of info <parameter>fb</parameter> will store
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-freebusy-add-interval"/>e2k_freebusy_add_interval ()</title>
+<indexterm><primary>e2k_freebusy_add_interval</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_freebusy_add_interval       (<link linkend="E2kFreebusy">E2kFreebusy</link> *fb,
+                                             <link linkend="E2kBusyStatus">E2kBusyStatus</link> busystatus,
+                                             <link linkend="time-t">time_t</link> start,
+                                             <link linkend="time-t">time_t</link> end);</programlisting>
+<para>
+This adds an interval of type <parameter>busystatus</parameter> to <parameter>fb</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>fb</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kFreebusy"><type>E2kFreebusy</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>busystatus</parameter>&nbsp;:</term>
+<listitem><simpara> the busy status of the interval
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>start</parameter>&nbsp;:</term>
+<listitem><simpara> the start of the interval
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>end</parameter>&nbsp;:</term>
+<listitem><simpara> the end of the interval
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-freebusy-clear-interval"/>e2k_freebusy_clear_interval ()</title>
+<indexterm><primary>e2k_freebusy_clear_interval</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_freebusy_clear_interval     (<link linkend="E2kFreebusy">E2kFreebusy</link> *fb,
+                                             <link linkend="time-t">time_t</link> start,
+                                             <link linkend="time-t">time_t</link> end);</programlisting>
+<para>
+This removes any events between <parameter>start</parameter> and <parameter>end</parameter> in <parameter>fb</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>fb</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kFreebusy"><type>E2kFreebusy</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>start</parameter>&nbsp;:</term>
+<listitem><simpara> the start of the interval
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>end</parameter>&nbsp;:</term>
+<listitem><simpara> the end of the interval
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-freebusy-add-from-calendar-uri"/>e2k_freebusy_add_from_calendar_uri ()</title>
+<indexterm><primary>e2k_freebusy_add_from_calendar_uri</primary></indexterm><programlisting><link linkend="E2kHTTPStatus">E2kHTTPStatus</link> e2k_freebusy_add_from_calendar_uri
+                                            (<link linkend="E2kFreebusy">E2kFreebusy</link> *fb,
+                                             const <link linkend="char">char</link> *uri,
+                                             <link linkend="time-t">time_t</link> start_tt,
+                                             <link linkend="time-t">time_t</link> end_tt);</programlisting>
+<para>
+This queries the server for events between <parameter>start_tt</parameter> and <parameter>end_tt</parameter> in
+the calendar at <parameter>uri</parameter> (which the caller must have permission to
+read) and adds them <parameter>fb</parameter>. Any previously-existing events during that
+range are removed.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>fb</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kFreebusy"><type>E2kFreebusy</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>uri</parameter>&nbsp;:</term>
+<listitem><simpara> the URI of a calendar folder
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>start_tt</parameter>&nbsp;:</term>
+<listitem><simpara> start of the range to add
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>end_tt</parameter>&nbsp;:</term>
+<listitem><simpara> end of the range to add
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> an HTTP status code.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-freebusy-save"/>e2k_freebusy_save ()</title>
+<indexterm><primary>e2k_freebusy_save</primary></indexterm><programlisting><link linkend="E2kHTTPStatus">E2kHTTPStatus</link> e2k_freebusy_save             (<link linkend="E2kFreebusy">E2kFreebusy</link> *fb);</programlisting>
+<para>
+Saves the data in <parameter>fb</parameter> back to the server.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>fb</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kFreebusy"><type>E2kFreebusy</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> a libsoup or HTTP status code
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-freebusy-destroy"/>e2k_freebusy_destroy ()</title>
+<indexterm><primary>e2k_freebusy_destroy</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_freebusy_destroy            (<link linkend="E2kFreebusy">E2kFreebusy</link> *fb);</programlisting>
+<para>
+Frees <parameter>fb</parameter> and all associated data.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>fb</parameter>&nbsp;:</term>
+<listitem><simpara> the <link linkend="E2kFreebusy"><type>E2kFreebusy</type></link>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+
+
+
+</refentry>

@@ -1,0 +1,3898 @@
+# gnome-games for Latvian.
+# Copyright (C) 2002 Free Software Foundation, Inc.
+# Peteris Krisjanis <peteris.krisjanis@os.lv>, 2002.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-games\n"
+"POT-Creation-Date: 2003-05-18 13:23+1200\n"
+"PO-Revision-Date: 2002-12-24 19:02+0200\n"
+"Last-Translator: Artis Trops <hornet@navigators.lv>\n"
+"Language-Team: Latvian <ll10nt@os.lv>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: aisleriot/SCHEME_GAMES.h:11
+msgid "   "
+msgstr "   "
+
+#: aisleriot/SCHEME_GAMES.h:12
+msgid " of "
+msgstr " no "
+
+#: aisleriot/SCHEME_GAMES.h:13
+msgid "'s"
+msgstr "'s"
+
+#: aisleriot/SCHEME_GAMES.h:14
+msgid "Base Card:  "
+msgstr "Pamatkārts: "
+
+#: aisleriot/SCHEME_GAMES.h:15
+msgid "Base Card:  Ace"
+msgstr "Pamatkārts:  Dūzis"
+
+#: aisleriot/SCHEME_GAMES.h:16
+msgid "Base Card:  Jack"
+msgstr "Pamatkārts:  Kalps"
+
+#: aisleriot/SCHEME_GAMES.h:17
+msgid "Base Card:  King"
+msgstr "Pamatkārts:  Karalis"
+
+#: aisleriot/SCHEME_GAMES.h:18
+msgid "Base Card:  Queen"
+msgstr "Pamatkārts:  Dāma"
+
+#: aisleriot/SCHEME_GAMES.h:19
+msgid "Consider moving something into an empty slot"
+msgstr "Lūdzu ievieto kaut ko tukšajā spraugā"
+
+#: aisleriot/SCHEME_GAMES.h:20
+msgid "Consistency is key"
+msgstr "Konsekvence ir pamatjēga"
+
+#: aisleriot/SCHEME_GAMES.h:21
+msgid "Deal a card"
+msgstr "Izdalīt kārti"
+
+#: aisleriot/SCHEME_GAMES.h:22
+msgid "Deal a card from the deck"
+msgstr "Izdalīt kārti no kavas"
+
+#: aisleriot/SCHEME_GAMES.h:23
+msgid "Deal a new card from the deck"
+msgstr "Izdalīt jaunu karti no kavas"
+
+#: aisleriot/SCHEME_GAMES.h:24
+msgid "Deal another card"
+msgstr "Izdalīt citu kārti"
+
+#: aisleriot/SCHEME_GAMES.h:25
+msgid "Deal another round"
+msgstr "Izdalīt vēlreiz"
+
+#: aisleriot/SCHEME_GAMES.h:26
+msgid "Deal the cards"
+msgstr "Izdalīt kārtis"
+
+#: aisleriot/SCHEME_GAMES.h:27
+msgid "Fishing wire makes bad dental floss"
+msgstr "No makšķerauklas nesanāk labs zobu diegs"
+
+#: aisleriot/SCHEME_GAMES.h:28
+msgid "Have you read the help file?"
+msgstr "Vai tu izlasiji palīdzības failu?"
+
+#: aisleriot/SCHEME_GAMES.h:29
+msgid "I could sure use a backrub right about now..."
+msgstr "Es tieši tagad droši varētu lietot backrub..."
+
+#: aisleriot/SCHEME_GAMES.h:30
+msgid "If you're ever lost and alone in the woods, hug a tree"
+msgstr "Ja kādreiz apmaldies un esi viens pats mežā, apkamp koku"
+
+#: aisleriot/SCHEME_GAMES.h:31
+msgid ""
+"Just because a crosswalk looks like a hopscotch board doesn't mean it is one"
+msgstr ""
+"Tikai tāpēc ka gājēju pāreja izskatās kā 'klasītes', nenozīmē, ka tāda tā "
+"arī ir"
+
+#: aisleriot/SCHEME_GAMES.h:32
+msgid "Look both ways before you cross the street"
+msgstr "Paskaties abos virzienos pirms šķērso ielu"
+
+#: aisleriot/SCHEME_GAMES.h:33
+msgid "Monitors won't give you Vitamin D -- but sunlight will..."
+msgstr "Monitori tev nedos vitamīnu D - bet saule gan..."
+
+#: aisleriot/SCHEME_GAMES.h:34
+msgid "Move card from Waste"
+msgstr "Pārvietot kārti no Purva"
+
+#: aisleriot/SCHEME_GAMES.h:35
+msgid "Move waste back to stock"
+msgstr "Pārvietot purvu atpakaļ uz krājumu"
+
+#: aisleriot/SCHEME_GAMES.h:36
+msgid "Never blow in a dog's ear"
+msgstr "Nekad nepūt sunim ausī"
+
+#: aisleriot/SCHEME_GAMES.h:37
+msgid "Odessa is a better game.  Really."
+msgstr "Odessa ir labāka spēle. Patiešām."
+
+#: aisleriot/SCHEME_GAMES.h:38
+msgid "Place something on empty slot"
+msgstr "Novieto kaut ko tukšajā slotā"
+
+#: aisleriot/SCHEME_GAMES.h:39
+msgid "Please fill in empty pile first."
+msgstr "Lūdzu aizpildi tukšo kaudzīti vispirms."
+
+#: aisleriot/SCHEME_GAMES.h:40
+msgid "Redeals left:  "
+msgstr "Palikušas pārdalīšanas:  "
+
+#: aisleriot/SCHEME_GAMES.h:41
+msgid "Remove the "
+msgstr "Izņemt "
+
+#: aisleriot/SCHEME_GAMES.h:42
+msgid "Reserve left:  "
+msgstr "Atlicis rezervē:  "
+
+#: aisleriot/SCHEME_GAMES.h:43
+msgid "Return cards to Stock"
+msgstr "Atgriezt kārtis Krāvumā"
+
+#: aisleriot/SCHEME_GAMES.h:44
+msgid "Stock left:  "
+msgstr "Krāvumā atlicis:"
+
+#: aisleriot/SCHEME_GAMES.h:45
+msgid "Stock left:  0"
+msgstr "Krāvumā atlicis: 0"
+
+#: aisleriot/SCHEME_GAMES.h:46
+msgid "Three card deals"
+msgstr "Triju kāršu dalījumi"
+
+#: aisleriot/SCHEME_GAMES.h:47
+msgid "Tourniquets are not recommended unless in the direst emergency"
+msgstr "Žņaugi netiek rekomendēti, ja vien tie nav neatlikami gadījumi"
+
+#: aisleriot/SCHEME_GAMES.h:48
+msgid "Try moving cards down from the foundation"
+msgstr "Mēģiniet pārvietot kārtis lejup no fonda"
+
+#: aisleriot/SCHEME_GAMES.h:49
+msgid "Try rearranging the cards"
+msgstr "Mēģiniet pārkārtot kārtis"
+
+#: aisleriot/SCHEME_GAMES.h:50
+msgid "Unknown color"
+msgstr "Nezināma krāsa"
+
+#: aisleriot/SCHEME_GAMES.h:51
+msgid "Unknown suit"
+msgstr "Nezināms komplekts"
+
+#: aisleriot/SCHEME_GAMES.h:52
+msgid "Unknown value"
+msgstr "Nezināma vērtība"
+
+#: aisleriot/SCHEME_GAMES.h:53
+msgid "When without a stapler, a staple and a ruler will work"
+msgstr "-"
+
+#: aisleriot/SCHEME_GAMES.h:54
+msgid "ace"
+msgstr "dūzis"
+
+#: aisleriot/SCHEME_GAMES.h:55
+msgid "aces"
+msgstr "dūži"
+
+#: aisleriot/SCHEME_GAMES.h:56
+msgid "an empty Foundation"
+msgstr "tukšs Pamats"
+
+#: aisleriot/SCHEME_GAMES.h:57
+msgid "an empty Foundation pile"
+msgstr "tukša Pamata kaudze"
+
+#: aisleriot/SCHEME_GAMES.h:58
+msgid "an empty Tableau pile"
+msgstr "tukša Saraksta kaudze"
+
+#: aisleriot/SCHEME_GAMES.h:59
+msgid "an empty Tableau slot"
+msgstr "tukša Saraksta vieta"
+
+#: aisleriot/SCHEME_GAMES.h:60
+msgid "an empty bottom slot"
+msgstr "tukša apakšējā vieta"
+
+#: aisleriot/SCHEME_GAMES.h:61
+msgid "an empty corner slot"
+msgstr "tukša centra vieta"
+
+#: aisleriot/SCHEME_GAMES.h:62
+msgid "an empty left slot"
+msgstr "tukša kreisā vieta"
+
+#: aisleriot/SCHEME_GAMES.h:63
+msgid "an empty right slot"
+msgstr "tukša labā vieta"
+
+#: aisleriot/SCHEME_GAMES.h:64
+msgid "an empty slot"
+msgstr "tukša vieta"
+
+#: aisleriot/SCHEME_GAMES.h:65
+msgid "an empty slot on tableau"
+msgstr "tukša vieta sarakstā"
+
+#: aisleriot/SCHEME_GAMES.h:66
+msgid "an empty top slot"
+msgstr "tukša augšējā vieta"
+
+#: aisleriot/SCHEME_GAMES.h:67
+msgid "appropriate Foundation pile"
+msgstr "atbilstoša Pamata kaudze"
+
+#: aisleriot/SCHEME_GAMES.h:68
+msgid "black joker"
+msgstr "melns kalps"
+
+#. borp = melborp
+#: aisleriot/SCHEME_GAMES.h:70
+msgid "melborp"
+msgstr "melborp"
+
+#: aisleriot/SCHEME_GAMES.h:71
+msgid "clubs"
+msgstr "kreiči"
+
+#: aisleriot/SCHEME_GAMES.h:72
+msgid "diamonds"
+msgstr "kāravi"
+
+#: aisleriot/SCHEME_GAMES.h:73
+msgid "eight"
+msgstr "astoņi"
+
+#: aisleriot/SCHEME_GAMES.h:74
+msgid "empty slot on foundation"
+msgstr "tukša vieta pamatnē"
+
+#: aisleriot/SCHEME_GAMES.h:75
+msgid "empty space on tableau"
+msgstr "tukša vieta sarakstā"
+
+#: aisleriot/SCHEME_GAMES.h:76
+msgid "five"
+msgstr "pieci"
+
+#: aisleriot/SCHEME_GAMES.h:77
+msgid "four"
+msgstr "četri"
+
+#: aisleriot/SCHEME_GAMES.h:78
+msgid "hearts"
+msgstr "sirdis"
+
+#: aisleriot/SCHEME_GAMES.h:79
+msgid "itself"
+msgstr "tas pats"
+
+#: aisleriot/SCHEME_GAMES.h:80
+msgid "jack"
+msgstr "kalps"
+
+#: aisleriot/SCHEME_GAMES.h:81
+msgid "jacks"
+msgstr "kalpi"
+
+#: aisleriot/SCHEME_GAMES.h:82
+msgid "king"
+msgstr "karalis"
+
+#: aisleriot/SCHEME_GAMES.h:83
+msgid "kings"
+msgstr "karaļi"
+
+#: aisleriot/SCHEME_GAMES.h:84
+msgid "nine"
+msgstr "deviņi"
+
+#: aisleriot/SCHEME_GAMES.h:85
+msgid "off the board"
+msgstr "no dēļa"
+
+#: aisleriot/SCHEME_GAMES.h:86
+msgid "queen"
+msgstr "dāma"
+
+#: aisleriot/SCHEME_GAMES.h:87
+msgid "queens"
+msgstr "dāmas"
+
+#: aisleriot/SCHEME_GAMES.h:88
+msgid "seven"
+msgstr "septiņi"
+
+#: aisleriot/SCHEME_GAMES.h:89
+msgid "six"
+msgstr "seši"
+
+#: aisleriot/SCHEME_GAMES.h:90
+msgid "something"
+msgstr "kautkas"
+
+#: aisleriot/SCHEME_GAMES.h:91
+msgid "spades"
+msgstr "pīķi"
+
+#: aisleriot/SCHEME_GAMES.h:92
+msgid "ten"
+msgstr "desmit"
+
+#: aisleriot/SCHEME_GAMES.h:93
+msgid "the appropriate Foundation pile"
+msgstr "atbilstošā Pamata kaudze"
+
+#: aisleriot/SCHEME_GAMES.h:94
+msgid "three"
+msgstr "trīs"
+
+#: aisleriot/SCHEME_GAMES.h:95
+msgid "to an empty foundation"
+msgstr "tukša kaudze"
+
+#: aisleriot/SCHEME_GAMES.h:96
+msgid "two"
+msgstr "divi"
+
+#: aisleriot/dialog.c:41
+msgid ""
+"Congratulations\n"
+"\n"
+"You Won!!!"
+msgstr ""
+"Apsveicu\n"
+"\n"
+"Tu Uzvarēji!!!"
+
+#: aisleriot/dialog.c:43
+msgid ""
+"\n"
+"Game Over.\n"
+msgstr ""
+"\n"
+"Spēles Beigas.\n"
+
+#: aisleriot/dialog.c:55
+msgid "New Game"
+msgstr "Jauna Spēle"
+
+#: aisleriot/dialog.c:131 mahjongg/mahjongg.c:1625
+msgid "Select Game"
+msgstr "Izvēlies Spēli"
+
+#: aisleriot/dialog.c:140
+msgid "Seed"
+msgstr "Atlase"
+
+#: aisleriot/dialog.c:158
+msgid "Rules"
+msgstr "Noteikumi"
+
+#: aisleriot/dialog.c:251
+msgid ""
+"The game is over.\n"
+"No hints are available"
+msgstr ""
+"Spēle ir beigusies.\n"
+"Nekādi padomi nav pieejami"
+
+#: aisleriot/dialog.c:257
+msgid "This game does not have hint support yet."
+msgstr "Šai spēlei vēl nav padomu atbalsta."
+
+#: aisleriot/dialog.c:269
+#, c-format
+msgid "Move the %s on the %s."
+msgstr "Pārvietot %s uz %s."
+
+#: aisleriot/dialog.c:277
+#, c-format
+msgid "Move the %s on %s."
+msgstr "Pārvietot %s uz %s."
+
+#: aisleriot/dialog.c:285
+#, c-format
+msgid "Move the %s %s."
+msgstr "Pārvietot %s %s."
+
+#: aisleriot/dialog.c:292
+#, c-format
+msgid "You are searching for a %s."
+msgstr "Jūs meklējat %s."
+
+#: aisleriot/dialog.c:297
+msgid "This game is unable to provide a hint."
+msgstr "Šī spēle nevar piedāvāt padomu."
+
+#: aisleriot/freecell.desktop.in.h:1
+msgid "FreeCell"
+msgstr "FreeCell"
+
+#: aisleriot/freecell.desktop.in.h:2
+msgid "FreeCell game"
+msgstr "FreeCell spēle"
+
+#: aisleriot/menu.c:75
+msgid "Main program:  Jonathan Blandford (jrb@redhat.com)"
+msgstr "Galvenā programma:  Jonathan Blandford (jrb@redhat.com)"
+
+#: aisleriot/menu.c:76
+msgid "                      Felix Bellaby (felix@pooh.u-net.com)"
+msgstr "                      Felix Bellaby (felix@pooh.u-net.com)"
+
+#: aisleriot/menu.c:77 aisleriot/menu.c:84
+msgid "                      Rosanna Yuen (zana@webwynk.net)"
+msgstr "                      Rosanna Yuen (zana@webwynk.net)"
+
+#: aisleriot/menu.c:78
+msgid "Card Games:    Jonathan Blandford (jrb@redhat.com)"
+msgstr "Kāršu Spēles:    Jonathan Blandford (jrb@redhat.com)"
+
+#: aisleriot/menu.c:79
+msgid "                      W. Borgert (debacle@debian.org)"
+msgstr "                      W. Borgert (debacle@debian.org)"
+
+#: aisleriot/menu.c:80
+msgid "                      Robert Brady (rwb197@ecs.soton.ac.uk)"
+msgstr "                      Robert Brady (rwb197@ecs.soton.ac.uk)"
+
+#: aisleriot/menu.c:81
+msgid "                      Nick Lamb (njl195@zepler.org.uk)"
+msgstr "                      Nick Lamb (njl195@zepler.org.uk)"
+
+#: aisleriot/menu.c:82
+msgid "                      Changwoo Ryu (cwryu@adam.kaist.ac.kr)"
+msgstr "                      Changwoo Ryu (cwryu@adam.kaist.ac.kr)"
+
+#: aisleriot/menu.c:83
+msgid "                      Matthew Wilcox (matthew@wil.cx)"
+msgstr "                      Matthew Wilcox (matthew@wil.cx)"
+
+#. Translator credits
+#: aisleriot/menu.c:92 gataxx/gataxx.c:411 glines/glines.c:764
+#: gnect/src/dialog.c:48 gnibbles/main.c:199 gnobots2/menu.c:210
+#: gnome-stones/main.c:1048 gnometris/tetris.cpp:990 gnomine/gnomine.c:303
+#: gnotravex/gnotravex.c:1108 gnotski/gnotski.c:1018 gtali/gyahtzee.c:354
+#: iagno/gnothello.c:409 mahjongg/mahjongg.c:1341 same-gnome/same-gnome.c:654
+msgid "translator-credits"
+msgstr ""
+"Pēteris Krišjānis <peteris.krisjanis@os.lv>\n"
+"Artis Trops <hornet@navigator.lv>"
+
+#: aisleriot/menu.c:113 aisleriot/sol.desktop.in.h:1 aisleriot/splash.c:90
+msgid "AisleRiot"
+msgstr "AisleRiot"
+
+#. copyright notice
+#: aisleriot/menu.c:115
+msgid "(C) 1998 Jonathan Blandford (jrb@redhat.com)"
+msgstr "© 1998 Jonathan Blandford (jrb@redhat.com)"
+
+#: aisleriot/menu.c:116
+msgid ""
+"AisleRiot provides a rule-based solitaire card engine that allows many "
+"different games to be played"
+msgstr ""
+"AisleRiot ir gājieniem bāzēts solitāres kāršu dzinējs, kas ļauj spēlēt daudz "
+"dažādas spēles"
+
+#: aisleriot/menu.c:145
+msgid "Game _options..."
+msgstr "Spēles _opcijas..."
+
+#: aisleriot/menu.c:146
+msgid "Modify the options for this game"
+msgstr "Izmainīt šīs spēles opcijas"
+
+#: aisleriot/menu.c:168
+msgid "_Select..."
+msgstr "_Izvēlēties..."
+
+#: aisleriot/menu.c:168
+msgid "Choose a different variation of solitaire"
+msgstr ""
+
+#: aisleriot/menu.c:209 gnect/src/gui.c:87 mahjongg/mahjongg.c:401
+msgid "New"
+msgstr "Jauna"
+
+#: aisleriot/menu.c:209
+msgid "Deal a new game"
+msgstr "Izdalīt jaunu spēli"
+
+#: aisleriot/menu.c:212 mahjongg/mahjongg.c:405
+msgid "Restart"
+msgstr "Pārstartēt"
+
+#: aisleriot/menu.c:212
+msgid "Start this game over"
+msgstr "Sākt šo spēli no jauna"
+
+#: aisleriot/menu.c:215
+msgid "Select"
+msgstr "Izvēlēties"
+
+#: aisleriot/menu.c:215
+msgid "Select a new game"
+msgstr "Izvēlēties jaunu spēli"
+
+#: aisleriot/menu.c:220 gnect/src/gui.c:89 mahjongg/mahjongg.c:409
+msgid "Hint"
+msgstr "Padoms"
+
+#: aisleriot/menu.c:220
+msgid "Suggest a move"
+msgstr "Ieteikt gājienu"
+
+#: aisleriot/menu.c:223 gnect/src/gui.c:88 mahjongg/mahjongg.c:413
+msgid "Undo"
+msgstr "Atsaukt"
+
+#: aisleriot/menu.c:223 gnect/src/gui.c:88
+msgid "Undo the last move"
+msgstr "Atsaukt pēdējo gājienu"
+
+#: aisleriot/menu.c:226 mahjongg/mahjongg.c:417
+msgid "Redo"
+msgstr "Pāratsaukt"
+
+#: aisleriot/menu.c:226
+msgid "Redo the last move"
+msgstr "Pāratsaukt pēdējo gājienu"
+
+#: aisleriot/sol.c:153
+#, c-format
+msgid ""
+"Aisleriot can't load the file: \n"
+"%s\n"
+"\n"
+"Please check your Aisleriot installation"
+msgstr ""
+"Aisleriot nevar ielādēt failu: \n"
+"%s\n"
+"\n"
+"Lūdzu pārbaudiet savu Aisleriot instalāciju"
+
+#: aisleriot/sol.c:213 aisleriot/sol.c:232
+msgid "Help"
+msgstr "Palīdzība"
+
+#: aisleriot/sol.c:232 aisleriot/sol.c:400
+msgid "Aisleriot"
+msgstr "Aisleriot"
+
+#: aisleriot/sol.c:374
+msgid "Are you sure you want to quit Aisleriot?"
+msgstr "Jūs patiešām vēlaties iziet no Aisleriot?"
+
+#: aisleriot/sol.c:443
+msgid "Loading images..."
+msgstr "Ielādējam attēlus..."
+
+#: aisleriot/sol.c:449
+msgid "Dealing game..."
+msgstr "Dalām spēli..."
+
+#: aisleriot/sol.c:455 gnometris/scoreframe.cpp:33 same-gnome/same-gnome.c:901
+msgid "Score: "
+msgstr "Rezultāts:"
+
+#: aisleriot/sol.c:459 mahjongg/mahjongg.c:2061
+msgid "Time: "
+msgstr "Laiks:"
+
+#: aisleriot/sol.c:530
+msgid "Variation on game rules"
+msgstr "Spēles noteikumu variācija"
+
+#: aisleriot/sol.c:531 gnobots2/gnobots.c:58 gnobots2/gnobots.c:60
+#: same-gnome/same-gnome.c:834
+msgid "NAME"
+msgstr "NAME"
+
+#: aisleriot/sol.c:550
+msgid "Initializing scheme..."
+msgstr "Inicializēju shēmu..."
+
+#: aisleriot/sol.desktop.in.h:2
+msgid "Card-based solitaire suite"
+msgstr "Uz kārtīm bāzēts solitāres komplekts"
+
+#.
+#. * Translatable strings file generated by get_titles.pl.
+#. * Add this file to your project's POTFILES.in.
+#. * DO NOT compile it as part of your application.
+#.
+#: aisleriot/translatable_game_names.h:7
+msgid "Agnes"
+msgstr "Agnes"
+
+#: aisleriot/translatable_game_names.h:8
+msgid "Auld lang syne"
+msgstr "Auld lang syne"
+
+#: aisleriot/translatable_game_names.h:9
+msgid "Bakers dozen"
+msgstr "Velna ducis"
+
+#: aisleriot/translatable_game_names.h:10
+msgid "Bakers game"
+msgstr "Maiznieka spēle"
+
+#: aisleriot/translatable_game_names.h:11
+msgid "Beleaguered castle"
+msgstr "Aplenktā pils"
+
+#: aisleriot/translatable_game_names.h:12
+msgid "Block ten"
+msgstr "Bloks desmit"
+
+#: aisleriot/translatable_game_names.h:13
+msgid "Bristol"
+msgstr "Bristole"
+
+#: aisleriot/translatable_game_names.h:14
+msgid "Camelot"
+msgstr "Kamelots"
+
+#: aisleriot/translatable_game_names.h:15
+msgid "Canfield"
+msgstr "Canfield"
+
+#: aisleriot/translatable_game_names.h:16
+msgid "Chessboard"
+msgstr "Šaha galdiņš"
+
+#: aisleriot/translatable_game_names.h:17
+msgid "Clock"
+msgstr "Pūlkstenis"
+
+#: aisleriot/translatable_game_names.h:18
+msgid "Cover"
+msgstr "Vāks"
+
+#: aisleriot/translatable_game_names.h:19
+msgid "Diamond mine"
+msgstr "Dimantu šahta"
+
+#: aisleriot/translatable_game_names.h:20
+msgid "Doublets"
+msgstr "Dublikāti"
+
+#: aisleriot/translatable_game_names.h:21
+msgid "Eagle wing"
+msgstr "Ērgļa spārns"
+
+#: aisleriot/translatable_game_names.h:22
+msgid "Easthaven"
+msgstr "Austrumdebesis"
+
+#: aisleriot/translatable_game_names.h:23
+msgid "Eight off"
+msgstr "Astoņi nost"
+
+#: aisleriot/translatable_game_names.h:24
+msgid "Elevator"
+msgstr "Lifts"
+
+#: aisleriot/translatable_game_names.h:25
+msgid "Escalator"
+msgstr "Eskalators"
+
+#: aisleriot/translatable_game_names.h:26
+msgid "First law"
+msgstr "Pirmais likums"
+
+#: aisleriot/translatable_game_names.h:27
+msgid "Fortress"
+msgstr "Cietoksnis"
+
+#: aisleriot/translatable_game_names.h:28
+msgid "Fortunes"
+msgstr "Laimes"
+
+#: aisleriot/translatable_game_names.h:29
+msgid "Fourteen"
+msgstr "Četrpatsmit"
+
+#: aisleriot/translatable_game_names.h:30
+msgid "Freecell"
+msgstr "Freecell"
+
+#: aisleriot/translatable_game_names.h:31
+msgid "Gay gordons"
+msgstr "Gajs Gordons"
+
+#: aisleriot/translatable_game_names.h:32
+msgid "Glenwood"
+msgstr "Glenvuda"
+
+#: aisleriot/translatable_game_names.h:33
+msgid "Golf"
+msgstr "Golfs"
+
+#: aisleriot/translatable_game_names.h:34
+msgid "Gypsy"
+msgstr "Čigāns"
+
+#: aisleriot/translatable_game_names.h:35
+msgid "Helsinki"
+msgstr "Helsinki"
+
+#: aisleriot/translatable_game_names.h:36
+msgid "Hopscotch"
+msgstr "Būdiņu spēle"
+
+#: aisleriot/translatable_game_names.h:37
+msgid "Isabel"
+msgstr "Izabella"
+
+#: aisleriot/translatable_game_names.h:38
+msgid "Jamestown"
+msgstr "Džeimstauna"
+
+#: aisleriot/translatable_game_names.h:39
+msgid "Jumbo"
+msgstr "Džumbo"
+
+#: aisleriot/translatable_game_names.h:40
+msgid "Kansas"
+msgstr "Kanzasa"
+
+#: aisleriot/translatable_game_names.h:41
+msgid "King albert"
+msgstr "Karalis alberts"
+
+#: aisleriot/translatable_game_names.h:42
+msgid "Klondike"
+msgstr "Klondaika"
+
+#: aisleriot/translatable_game_names.h:43
+msgid "Labyrinth"
+msgstr "Labirints"
+
+#: aisleriot/translatable_game_names.h:44
+msgid "Lady jane"
+msgstr "Lēdija Džeina"
+
+#: aisleriot/translatable_game_names.h:45
+msgid "Maze"
+msgstr "Mudžeklis"
+
+#: aisleriot/translatable_game_names.h:46
+msgid "Monte carlo"
+msgstr "Monte Karlo"
+
+#: aisleriot/translatable_game_names.h:47
+msgid "Neighbor"
+msgstr "Kaimiņš"
+
+#: aisleriot/translatable_game_names.h:48
+msgid "Odessa"
+msgstr "Odesa"
+
+#: aisleriot/translatable_game_names.h:49
+msgid "Osmosis"
+msgstr "Osmosis"
+
+#: aisleriot/translatable_game_names.h:50
+msgid "Peek"
+msgstr "Palūrēšana"
+
+#: aisleriot/translatable_game_names.h:51
+msgid "Pileon"
+msgstr "Pileons"
+
+#: aisleriot/translatable_game_names.h:52
+msgid "Plait"
+msgstr "Pīne"
+
+#: aisleriot/translatable_game_names.h:53
+msgid "Poker"
+msgstr "Pokers"
+
+#: aisleriot/translatable_game_names.h:54
+msgid "Quatorze"
+msgstr "Kvatorze"
+
+#: aisleriot/translatable_game_names.h:55
+msgid "Royal east"
+msgstr "Karaliskie Austrumi"
+
+#: aisleriot/translatable_game_names.h:56
+msgid "Scorpion"
+msgstr "Skorpions"
+
+#: aisleriot/translatable_game_names.h:57
+msgid "Scuffle"
+msgstr "Kautiņš"
+
+#: aisleriot/translatable_game_names.h:58
+msgid "Seahaven"
+msgstr "Jūras debesis"
+
+#: aisleriot/translatable_game_names.h:59
+msgid "Sir tommy"
+msgstr "Sers Tomijs"
+
+#: aisleriot/translatable_game_names.h:60
+msgid "Sol"
+msgstr "Sol"
+
+#: aisleriot/translatable_game_names.h:61
+msgid "Spiderette"
+msgstr "Zirneklītis"
+
+#: aisleriot/translatable_game_names.h:62
+msgid "Spider"
+msgstr "Zirneklis"
+
+#: aisleriot/translatable_game_names.h:63
+msgid "Straight up"
+msgstr "Taisni augšup"
+
+#: aisleriot/translatable_game_names.h:64
+msgid "Streets and alleys"
+msgstr "Ielas un alejas"
+
+#: aisleriot/translatable_game_names.h:65
+msgid "Template"
+msgstr "Paraugs"
+
+#: aisleriot/translatable_game_names.h:66
+msgid "Ten across"
+msgstr "Desmit šķērsām"
+
+#: aisleriot/translatable_game_names.h:67
+msgid "Thieves"
+msgstr "Zagļi"
+
+#: aisleriot/translatable_game_names.h:68
+msgid "Thirteen"
+msgstr "Trīspatsmit"
+
+#: aisleriot/translatable_game_names.h:69
+msgid "Thumb and pouch"
+msgstr "Pāršķir un liec"
+
+#: aisleriot/translatable_game_names.h:70
+msgid "Treize"
+msgstr "Treize"
+
+#: aisleriot/translatable_game_names.h:71
+msgid "Union square"
+msgstr "Vienības laukums"
+
+#: aisleriot/translatable_game_names.h:72
+msgid "Valentine"
+msgstr "Valentīns"
+
+#: aisleriot/translatable_game_names.h:73
+msgid "Westhaven"
+msgstr "Rietumdebesis"
+
+#: aisleriot/translatable_game_names.h:74
+msgid "Whitehead"
+msgstr "Baltgalva"
+
+#: aisleriot/translatable_game_names.h:75
+msgid "Will o the wisp"
+msgstr "Will o the wisp"
+
+#: aisleriot/translatable_game_names.h:76
+msgid "Yield"
+msgstr "Raža"
+
+#: aisleriot/translatable_game_names.h:77
+msgid "Yukon"
+msgstr "Jukona"
+
+#: aisleriot/translatable_game_names.h:78
+msgid "Zebra"
+msgstr "Zebra"
+
+#: gataxx/ataxx.c:135 gataxx/gataxx.c:334 gataxx/gataxx.c:693
+#: iagno/gnothello.c:331 iagno/gnothello.c:703 iagno/othello.c:213
+msgid "Dark's move"
+msgstr "Tumšā gājiens"
+
+#: gataxx/ataxx.c:143 gataxx/gataxx.c:332 iagno/gnothello.c:329
+#: iagno/othello.c:221
+msgid "Light's move"
+msgstr "Gaišā gājiens"
+
+#: gataxx/ataxx.c:588 iagno/othello.c:617
+msgid "Light player wins!"
+msgstr "Uzvar gaišais spēlētājs!"
+
+#: gataxx/ataxx.c:590 iagno/othello.c:619
+msgid "Dark player wins!"
+msgstr "Uzvar tumšais spēlētājs!"
+
+#: gataxx/ataxx.c:592 iagno/othello.c:621
+msgid "The game was a draw."
+msgstr "Spēle beidzās neizšķirti."
+
+#: gataxx/ataxx.c:601 iagno/othello.c:631
+msgid "Light must pass, Dark's move"
+msgstr "Gaišajam jāizlaiž, Tumšā gājiens"
+
+#: gataxx/ataxx.c:613 iagno/othello.c:643
+msgid "Dark must pass, Light's move"
+msgstr "Tumšajam jāizlaiž, Gaišā gājiens"
+
+#: gataxx/gataxx.c:236
+msgid "Are you sure you want to quit Gataxx?"
+msgstr "Jūs patiešām vēlaties iziet no Gataxxx?"
+
+#: gataxx/gataxx.c:281 gnect/src/gui.c:180 gnibbles/main.c:159
+#: gnobots2/menu.c:100 mahjongg/mahjongg.c:1461
+msgid "Are you sure you want to start a new game?"
+msgstr "Vai patiešām vēlaties sāknēt jaunu spēli?"
+
+#: gataxx/gataxx.c:431 gataxx/gataxx.c:716 gataxx/gataxx.soundlist.in.h:3
+msgid "gataxx"
+msgstr "gataxx"
+
+#: gataxx/gataxx.c:432
+msgid ""
+"gataxx is a GNOME port of the old game ataxx.  It is derived from Ian "
+"Peters' iagno code."
+msgstr ""
+"gataxx GNOME ports no vecās spēles ataxx.  Tā ir atvasināta no Iana Petersa "
+"iagno koda."
+
+#: gataxx/gataxx.c:571
+#, c-format
+msgid "Could not find '%s' pixmap file for gataxx\n"
+msgstr "Nevarēju atrast '%s' pikseļkartes failu priekš gataxx\n"
+
+#: gataxx/gataxx.c:741 iagno/gnothello.c:755
+msgid "Dark:"
+msgstr "Tumšais:"
+
+#: gataxx/gataxx.c:756 iagno/gnothello.c:770
+msgid "Light:"
+msgstr "Gaišais:"
+
+#: gataxx/gataxx.c:781
+msgid "Welcome to gataxx!"
+msgstr "Sveikti gataxx!"
+
+#: gataxx/gataxx.c:788 gataxx/gataxx.c:790 iagno/gnothello.c:802
+#: iagno/gnothello.c:804
+#, c-format
+msgid "%.2d"
+msgstr "%.2d"
+
+#: gataxx/gataxx.desktop.in.h:1
+msgid "Ataxx game"
+msgstr "Ataxx spēle"
+
+#: gataxx/gataxx.desktop.in.h:2
+msgid "Gataxx"
+msgstr "Gataxx"
+
+#: gataxx/gataxx.schemas.in.h:1 gnect/data/gnect.schemas.in.h:1
+msgid "Animate"
+msgstr "Animēt"
+
+#: gataxx/gataxx.schemas.in.h:2 gataxx/properties.c:511 iagno/properties.c:669
+msgid "Flip final results"
+msgstr "Apmest beigu rezultātus"
+
+#: gataxx/gataxx.schemas.in.h:3
+msgid "Level of black player"
+msgstr "Līmenis melnajam spēlētājam"
+
+#: gataxx/gataxx.schemas.in.h:4
+msgid "Level of white player"
+msgstr "Līmenis baltajam spēlētājam"
+
+#: gataxx/gataxx.schemas.in.h:5
+msgid "Quick moves"
+msgstr "Ātrie gājieni"
+
+#: gataxx/gataxx.schemas.in.h:6
+msgid "Tileset"
+msgstr "Dakstiņkopa"
+
+#: gataxx/gataxx.schemas.in.h:7
+msgid "Tileset to use."
+msgstr "Lietojamā dakstiņkopa."
+
+#: gataxx/gataxx.schemas.in.h:8
+msgid "Whether or not to flip final results."
+msgstr "Vai apmest beigu rezultātus."
+
+#: gataxx/gataxx.schemas.in.h:9
+msgid "Whether or not to use quick moves."
+msgstr "Vai lietot ātros gājienus."
+
+#: gataxx/gataxx.schemas.in.h:10
+msgid ""
+"Zero corresponds to no animations, one is partial animations, two is "
+"complete animations."
+msgstr ""
+"Nulle atbilst nav animācijas, viens ir daļējas animācijas, divi ir pilnīgas "
+"animācijas."
+
+#: gataxx/gataxx.schemas.in.h:11
+msgid ""
+"Zero is human; one through three correspond to the level of the computer "
+"player."
+msgstr "Nulle ir cilvēks, viens līdz trīs atbilst datora spēlētāju līmenim."
+
+#: gataxx/gataxx.soundlist.in.h:1 iagno/iagno.soundlist.in.h:1
+msgid "Game over"
+msgstr "Spēles beigas"
+
+#: gataxx/gataxx.soundlist.in.h:2 iagno/iagno.soundlist.in.h:3
+msgid "Piece flipping"
+msgstr "Monētu apmešana"
+
+#: gataxx/properties.c:314
+msgid "Properties"
+msgstr "Rekvizīti"
+
+#. Players tab
+#: gataxx/properties.c:333 iagno/properties.c:474
+msgid "Players"
+msgstr "Spēlētāji"
+
+#: gataxx/properties.c:340
+msgid "Quick Moves (cut computer delay in half)"
+msgstr "Ātrie Gājieni (samazina datora aizturi uz pusi)"
+
+#: gataxx/properties.c:351 gnect/src/theme.c:386 iagno/properties.c:493
+msgid "Dark"
+msgstr "Tumšie"
+
+#: gataxx/properties.c:358 gataxx/properties.c:412 gnect/src/prefs.c:764
+#: gtali/yahtzee.c:66 iagno/properties.c:500 iagno/properties.c:552
+msgid "Human"
+msgstr "Cilvēks"
+
+#: gataxx/properties.c:369 gataxx/properties.c:421 iagno/properties.c:510
+#: iagno/properties.c:562
+msgid "Level one"
+msgstr "Pirmais līmenis"
+
+#: gataxx/properties.c:379 gataxx/properties.c:430 iagno/properties.c:520
+#: iagno/properties.c:572
+msgid "Level two"
+msgstr "Otrais līmenis"
+
+#: gataxx/properties.c:389 gataxx/properties.c:439 iagno/properties.c:530
+#: iagno/properties.c:582
+msgid "Level three"
+msgstr "Trešais limenis"
+
+#: gataxx/properties.c:405 gnect/src/theme.c:383 iagno/properties.c:545
+msgid "Light"
+msgstr "Gaišie"
+
+#. Animation tab
+#: gataxx/properties.c:458 iagno/properties.c:600
+msgid "Animation"
+msgstr "Animācija"
+
+#: gataxx/properties.c:472 iagno/properties.c:616
+msgid "None"
+msgstr "Nekāda"
+
+#: gataxx/properties.c:483 iagno/properties.c:625
+msgid "Partial"
+msgstr "Daļēja"
+
+#: gataxx/properties.c:493 iagno/properties.c:634
+msgid "Complete"
+msgstr "Pilna"
+
+#: gataxx/properties.c:522 iagno/properties.c:681
+msgid "Tile set:"
+msgstr "Dakstiņu kopa:"
+
+#: gdk-card-image/gdk-card-image.c:109
+msgid "Card back:"
+msgstr "Kārts muguriņa:"
+
+#: gdk-card-image/gdk-card-image.c:110
+msgid "Honor pictures:"
+msgstr "Goda bildes:"
+
+#: gdk-card-image/gdk-card-image.c:111
+msgid "Joker icon:"
+msgstr "Džokera ikona:"
+
+#: gdk-card-image/gdk-card-image.c:112
+msgid "Rank font:"
+msgstr "Pakāpes fonts:"
+
+#: gdk-card-image/gdk-card-image.c:113
+msgid "Suit font (small):"
+msgstr "Komplekta fonts (mazs):"
+
+#: gdk-card-image/gdk-card-image.c:114
+msgid "Suit font (medium):"
+msgstr "Komplekta fonts (vidējs):"
+
+#: gdk-card-image/gdk-card-image.c:115
+msgid "Suit font (large):"
+msgstr "Komplekta fonts (liels):"
+
+#: gdk-card-image/gdk-card-image.c:905
+msgid "Cards"
+msgstr "Kārtis"
+
+#: glines/glines.c:74
+#, c-format
+msgid ""
+"Glines couldn't find pixmap file:\n"
+"%s\n"
+"\n"
+"Please check your Glines installation"
+msgstr ""
+"Glines nevarēja atrast pikseļkartes failu:\n"
+"%s\n"
+"\n"
+"Lūdzu pārbaudiet savu Glines instalāciju"
+
+#: glines/glines.c:147
+msgid "Match five balls of the same color in a row to score!"
+msgstr "Savieto piecas vienādas krāsas bumbiņas vienā rindā, lai uzvarētu!"
+
+#: glines/glines.c:195 glines/glines.c:783 glines/glines.c:1238
+#: glines/glines.desktop.in.h:2
+msgid "Glines"
+msgstr "Glines"
+
+#: glines/glines.c:225
+msgid "Game Over!"
+msgstr "Spēles Beigas!"
+
+#. Can't move there!
+#: glines/glines.c:402
+msgid "Can't move there!"
+msgstr "Navar pārvietot šeit!"
+
+#: glines/glines.c:755
+msgid "Robert Szokovacs <szo@appaloosacorp.hu>"
+msgstr "Robert Szokovacs <szo@appaloosacorp.hu>"
+
+#: glines/glines.c:756
+msgid "Szabolcs Ban <shooby@gnome.hu>"
+msgstr "Szabolcs Ban <shooby@gnome.hu>"
+
+#: glines/glines.c:784
+msgid "(C) 1997-2000 the Free Software Foundation"
+msgstr "© 1997-2000 the Free Software Foundation"
+
+#: glines/glines.c:785
+msgid "GNOME port of the once-popular Color Lines game"
+msgstr "GNOME ports kādreiz tik populārajai Krāsu Līniju spēlei"
+
+#: glines/glines.c:926 mahjongg/mahjongg.c:1125
+msgid "Preferences"
+msgstr "Preferences"
+
+#: glines/glines.c:951 same-gnome/same-gnome.c:605 same-gnome/same-gnome.c:629
+msgid "Theme"
+msgstr "Tēma"
+
+#: glines/glines.c:956
+msgid "Select theme:"
+msgstr "Izvēlies tēmu:"
+
+#: glines/glines.c:968
+msgid "Select background:"
+msgstr "Izvēlies fonu:"
+
+#: glines/glines.c:976
+msgid "Fast moves"
+msgstr "Ātri gājieni"
+
+#: glines/glines.c:985
+msgid "Ask confirmation when quitting"
+msgstr "Vaicāt apstiprinājumu, kad iziet"
+
+#: glines/glines.c:1030
+msgid "Are you sure you want to quit Glines?"
+msgstr "Jūs patiešām vēlaties iziet no Glines?"
+
+#: glines/glines.c:1248
+msgid "Welcome to Glines!"
+msgstr "Esi sveikts Glines!"
+
+#: glines/glines.c:1259
+msgid "Next Balls"
+msgstr "Nākošās Bumbas"
+
+#: glines/glines.c:1272
+msgid "Score"
+msgstr "Rezultāts"
+
+#: glines/glines.desktop.in.h:1
+msgid "Color lines game"
+msgstr "Krāsu līniju spēle"
+
+#: gnect/data/gnect.desktop.in.h:1
+msgid "Four-in-a-row game"
+msgstr "Pieci-rindā spēle"
+
+#: gnect/data/gnect.desktop.in.h:2 gnect/data/gnect.soundlist.in.h:3
+msgid "Gnect"
+msgstr "Gnect"
+
+#: gnect/data/gnect.schemas.in.h:2
+msgid "Draw grid"
+msgstr "Zīmēt režģi"
+
+#: gnect/data/gnect.schemas.in.h:3
+msgid "Drop marble"
+msgstr "Nomest marmoru"
+
+#: gnect/data/gnect.schemas.in.h:4
+msgid "Key press to drop a marble."
+msgstr "Taustiņa nospiediens, lai pārvietotos nomestu marmoru."
+
+#: gnect/data/gnect.schemas.in.h:5
+msgid "Key press to move left."
+msgstr "Taustiņa nospiediens, lai pārvietotos pa kreisi."
+
+#: gnect/data/gnect.schemas.in.h:6
+msgid "Key press to move right."
+msgstr "Taustiņa nospiediens, lai pārvietotos pa labi."
+
+#: gnect/data/gnect.schemas.in.h:7
+msgid "Level of Player One"
+msgstr "Pirmā Spēlētāja Līmenis"
+
+#: gnect/data/gnect.schemas.in.h:8
+msgid "Level of Player Two"
+msgstr "Otrā Spēlētāja Līmenis"
+
+#: gnect/data/gnect.schemas.in.h:9 gnect/src/prefs.c:964
+msgid "Move left"
+msgstr "Iet pa kreisi"
+
+#: gnect/data/gnect.schemas.in.h:10 gnect/src/prefs.c:972
+msgid "Move right"
+msgstr "Iet pa labi"
+
+#: gnect/data/gnect.schemas.in.h:11
+msgid "Name of the theme file to use."
+msgstr "'Lietojamā tēmas faila nosaukums."
+
+#: gnect/data/gnect.schemas.in.h:12
+msgid "One corresponds to speaker beeps, two to audio files."
+msgstr "Viens atbilst skaļruņa pīkstieniem, divi audio failiem."
+
+#: gnect/data/gnect.schemas.in.h:13
+msgid "Show tool bar"
+msgstr "Parādīt rikjoslu"
+
+#: gnect/data/gnect.schemas.in.h:14 gnobots2/properties.c:952
+#: gnome-stones/preferences.c:853 mahjongg/mahjongg.c:431
+msgid "Sound"
+msgstr "Skaņa"
+
+#: gnect/data/gnect.schemas.in.h:15
+msgid "Sound type"
+msgstr "Skaņas tips"
+
+#: gnect/data/gnect.schemas.in.h:16
+msgid "Theme file"
+msgstr "Tēmas fails"
+
+#: gnect/data/gnect.schemas.in.h:17
+msgid "Verify"
+msgstr "Pārbaudīt"
+
+#: gnect/data/gnect.schemas.in.h:18
+msgid "Whether or not to ask before quitting an unfinished game."
+msgstr "Vai pārvaicāt pirms iziešanas no nepabeigtas spēles."
+
+#: gnect/data/gnect.schemas.in.h:19
+msgid "Whether or not to display grid lines on the game board."
+msgstr "Vai parādīt režģa līnijas uz spēles laukuma."
+
+#: gnect/data/gnect.schemas.in.h:20
+msgid "Whether or not to play event sounds."
+msgstr "Vai atskaņot notikumu skaņas."
+
+#: gnect/data/gnect.schemas.in.h:21
+msgid "Whether or not to show the tool bar."
+msgstr "Vai parādīt rīkjoslu."
+
+#: gnect/data/gnect.schemas.in.h:22
+msgid "Whether or not to use animation."
+msgstr "Vai lietot animāciju."
+
+#: gnect/data/gnect.schemas.in.h:23
+msgid "Who starts"
+msgstr "Kurš sāks"
+
+#: gnect/data/gnect.schemas.in.h:24
+msgid ""
+"Zero is Player One, one is Player Two and two corresponds to players taking "
+"turns."
+msgstr ""
+"Nulle ir Pirmais Spēlētājs, viens ir Otrais Spēlētājs un divi attiecas uz "
+"spēlētājiem nomainot citam citu."
+
+#: gnect/data/gnect.schemas.in.h:25
+msgid ""
+"Zero is human; one through four correspond to the level of the computer "
+"player."
+msgstr ""
+"Nulle ir cilvēks; viens līdz četri attiecas uz datora spēlētāja līmeni."
+
+#: gnect/data/gnect.soundlist.in.h:1
+msgid "A counter drops"
+msgstr "Skaitītāja nomešana"
+
+#: gnect/data/gnect.soundlist.in.h:2
+msgid "Drawn game!"
+msgstr "Izdalīt!"
+
+#: gnect/data/gnect.soundlist.in.h:4
+msgid "I win!"
+msgstr "Es uzvarēju!"
+
+#: gnect/data/gnect.soundlist.in.h:5
+msgid "Player wins!"
+msgstr "Spēlētājs uzvar!"
+
+#: gnect/data/gnect.soundlist.in.h:6
+msgid "Sorry, full column"
+msgstr "Atvainojiet, kolonna pilna"
+
+#: gnect/data/gnect.soundlist.in.h:7
+msgid "You win!"
+msgstr "Tu uzvarēji!"
+
+#: gnect/src/dialog.c:64
+msgid ""
+"\"Four in a row\" for GNOME, with a computer player driven by Giuliano "
+"Bertoletti's Velena Engine."
+msgstr ""
+"\"Četri rindā\" priekš GNOME ar datora spēlētāju, ko vada Giuliano "
+"Bertoletti Velena Dzinējs."
+
+#: gnect/src/dialog.c:97 gnect/src/dialog.c:102
+msgid "You"
+msgstr "Tu"
+
+#: gnect/src/dialog.c:98 gnect/src/dialog.c:101
+msgid "Me"
+msgstr "Es"
+
+#: gnect/src/dialog.c:148
+msgid "Scores"
+msgstr "Rezultāti"
+
+#. drawn games
+#: gnect/src/dialog.c:209
+msgid "Drawn"
+msgstr "Dalīt"
+
+#. Velena Engine
+#: gnect/src/gnect.c:275 gnect/src/gnect.c:534
+msgid " Thinking..."
+msgstr " Domāju..."
+
+#: gnect/src/gnect.c:517
+msgid " Sorry, full column"
+msgstr " Atvainojiet, kolonna pilna"
+
+#: gnect/src/gnect.c:538
+#, c-format
+msgid " Hint: Column %d"
+msgstr " Padoms: Kolonna %d"
+
+#: gnect/src/gui.c:64
+msgid "Show _tool bar"
+msgstr "Parādīt _rikjoslu"
+
+#: gnect/src/gui.c:64
+msgid "Show or hide the toolbar"
+msgstr "Parādīt vai paslēpt rīkjoslu"
+
+#: gnect/src/gui.c:65
+msgid "Enable _sound"
+msgstr "Aktivizēt _skaņu"
+
+#: gnect/src/gui.c:65
+msgid "Enable or disable sound"
+msgstr "Aktivizēt vai deaktivizēt skaņu"
+
+#: gnect/src/gui.c:66
+msgid "Draw _grid"
+msgstr "Zīmēt _režģi"
+
+#: gnect/src/gui.c:66
+msgid "Show or hide the grid"
+msgstr "Parādīt vai paslēpt režģi"
+
+#: gnect/src/gui.c:87
+msgid "Start a new game"
+msgstr "Sākt jaunu spēli"
+
+#: gnect/src/gui.c:89
+msgid "Get a hint for your next move"
+msgstr "Palūgt padomu par jūsu nākamo gājienu"
+
+#: gnect/src/gui.c:137
+msgid "Are you sure you want to quit Gnect?"
+msgstr "Jūs patiešām vēlaties iziet no Gnect?"
+
+#: gnect/src/gui.c:471
+msgid " It's a draw!"
+msgstr " Ir neizšķirts!"
+
+#: gnect/src/gui.c:482
+msgid " You win!"
+msgstr " Jūs uzvarējāt!"
+
+#: gnect/src/gui.c:486
+msgid " I win!"
+msgstr "Es uzvaru!"
+
+#: gnect/src/gui.c:497 gnect/src/gui.c:498
+#, c-format
+msgid " %s wins!"
+msgstr "%s uzvar!"
+
+#: gnect/src/gui.c:527
+msgid " Your move..."
+msgstr "Tavs gājiens..."
+
+#: gnect/src/gui.c:552
+msgid " \"Game->New game\" to begin"
+msgstr " \"Spēle->Jauna spēle\", lai sāktu"
+
+#: gnect/src/gui.c:681
+msgid " Welcome to Gnect!"
+msgstr "Laipni aicināti Gnect!"
+
+#: gnect/src/main.c:48
+msgid "Initial window placement"
+msgstr "Sākotnējais loga novietojums"
+
+#: gnect/src/main.c:49
+msgid "GEOMETRY"
+msgstr "GEOMETRY"
+
+#: gnect/src/main.c:55
+msgid "Random number seed"
+msgstr "Gadījuma atlases numurs"
+
+#: gnect/src/main.c:56
+msgid "SEED"
+msgstr "SEED"
+
+#: gnect/src/main.c:62
+msgid "Initial theme file (excluding path)"
+msgstr "Sākuma tēmas fails (neiekļaujot ceļu)"
+
+#: gnect/src/main.c:63 gnome-stones/main.c:103
+msgid "FILENAME"
+msgstr "FILENAME"
+
+#: gnect/src/main.c:69
+msgid "Debugging level (4 for random seed)"
+msgstr "Atkļūdošanas līmenis (4 gadījuma atlasei)"
+
+#: gnect/src/main.c:103
+#, c-format
+msgid "%s: no themes available\n"
+msgstr "%s: neviena tēma nav pieejama\n"
+
+#: gnect/src/prefs.c:334
+#, c-format
+msgid "Player 1 : %s"
+msgstr "Spēlētājs 1 : %s"
+
+#: gnect/src/prefs.c:335
+#, c-format
+msgid "Player 2 : %s"
+msgstr "Spēlētājs 2 : %s"
+
+#: gnect/src/prefs.c:358
+msgid ""
+"Applying this change to Player Selection\n"
+"will end the current game"
+msgstr ""
+"Šīs izmaiņas pielietošana Spēlētāju Izvēlei\n"
+"beigs pašreizējo spēli"
+
+#: gnect/src/prefs.c:607
+msgid "Error loading theme"
+msgstr "Kļūda lādējot tēmu"
+
+#: gnect/src/prefs.c:767
+msgid "Non-Velena / Simple"
+msgstr "Ne-Velena / Vienkāršs"
+
+#: gnect/src/prefs.c:770
+msgid "Velena / Weak"
+msgstr "Velena / Vājš"
+
+#: gnect/src/prefs.c:773
+msgid "Velena / Medium"
+msgstr "Velena / Vidējs"
+
+#: gnect/src/prefs.c:776
+msgid "Velena / Strong"
+msgstr "Velena / Stiprs"
+
+#: gnect/src/prefs.c:789
+msgid "Always Player 1"
+msgstr "Vienmēr Spēlētājs 1"
+
+#: gnect/src/prefs.c:792
+msgid "Always Player 2"
+msgstr "Vienmēr Spēlētājs 2"
+
+#: gnect/src/prefs.c:795
+msgid "Take turns"
+msgstr "Nomainīt citam citu"
+
+#: gnect/src/prefs.c:820
+msgid "Gnect Preferences"
+msgstr "Gnect Preferences"
+
+#: gnect/src/prefs.c:900
+msgid "Who starts?"
+msgstr "Kurš sāks?"
+
+#: gnect/src/prefs.c:918
+msgid "Player Selection"
+msgstr "Spēlētāja Izvēle"
+
+#: gnect/src/prefs.c:936
+msgid "Theme selection:"
+msgstr "Tēmas izvēle:"
+
+#. keyboard
+#: gnect/src/prefs.c:953
+msgid "Keyboard control:"
+msgstr "Tastatūras kontrole:"
+
+#: gnect/src/prefs.c:980
+msgid "Drop counter"
+msgstr "Nomest skaitītāju"
+
+#: gnect/src/prefs.c:1021
+msgid "Animation:"
+msgstr "Animācija:"
+
+#: gnect/src/prefs.c:1026
+msgid "Yes please!"
+msgstr "Jā, lūdzu!"
+
+#. sound
+#: gnect/src/prefs.c:1037
+msgid "Sound type:"
+msgstr "Skaņas tips:"
+
+#: gnect/src/prefs.c:1042
+msgid "Speaker beep"
+msgstr "Pīkstuļa pīkstiens"
+
+#: gnect/src/prefs.c:1047
+msgid "GNOME sound"
+msgstr "GNOME skaņa"
+
+#: gnect/src/prefs.c:1050
+msgid "This can be set up using the GNOME Control Center"
+msgstr "Šis var tikt uzstādīts, lietojot GNOME Kontroles Centru"
+
+#. verify
+#: gnect/src/prefs.c:1060
+msgid "If stopping an unfinished game:"
+msgstr "Ja pārtrauc nepabeigtu spēli:"
+
+#: gnect/src/prefs.c:1065
+msgid "Ask me first"
+msgstr "Jautāt man vispirms"
+
+#: gnect/src/prefs.c:1069
+msgid "Appearance and Behaviour"
+msgstr "Izskats un Uzvedība"
+
+#: gnect/src/theme.c:389
+msgid "Black"
+msgstr "Melns"
+
+#: gnect/src/theme.c:392
+msgid "White"
+msgstr "Balts"
+
+#: gnect/src/theme.c:395
+msgid "Grey"
+msgstr "Pelēks"
+
+#: gnect/src/theme.c:398 gnibbles/preferences.c:650
+msgid "Yellow"
+msgstr "Dzeltens"
+
+#: gnect/src/theme.c:401 gnibbles/preferences.c:632
+msgid "Red"
+msgstr "Sarkans"
+
+#: gnect/src/theme.c:404 gnibbles/preferences.c:644
+msgid "Blue"
+msgstr "Zils"
+
+#: gnect/src/theme.c:407 gnibbles/preferences.c:638
+msgid "Green"
+msgstr "Zaļš"
+
+#: gnect/src/theme.c:410
+msgid "Orange"
+msgstr "Oranžs"
+
+#: gnect/src/theme.c:413 gnibbles/preferences.c:662
+msgid "Purple"
+msgstr "Purpura"
+
+#: gnect/src/theme.c:416
+msgid "Pink"
+msgstr "Rozā"
+
+#: gnect/src/theme.c:419
+msgid "Violet"
+msgstr "Violēts"
+
+#: gnect/src/theme.c:422
+msgid "Brown"
+msgstr "Brūns"
+
+#: gnibbles/gnibbles.c:110
+#, c-format
+msgid ""
+"Gnibbles couldn't find pixmap file:\n"
+"%s\n"
+"\n"
+"Please check your Gnibbles installation"
+msgstr ""
+"Gnibbles nevarēja atrast pikseļkartes failu:\n"
+"%s\n"
+"\n"
+"Lūdzu pārbaudiet savu Gnibbles instalāciju"
+
+#: gnibbles/gnibbles.c:134
+#, c-format
+msgid ""
+"Gnibbles Couldn't find pixmap file:\n"
+"%s\n"
+"\n"
+"Please check your Gnibbles instalation"
+msgstr ""
+"Gnibbles Nevarēja atrast pikseļkartes failu:\n"
+"%s\n"
+"\n"
+"Lūdzu pārbaudiet savu Gnibbles instalāciju"
+
+#: gnibbles/gnibbles.c:169
+#, c-format
+msgid ""
+"Gnibbles couldn't load level file:\n"
+"%s\n"
+"\n"
+"Please check your Gnibbles installation"
+msgstr ""
+"Gnibbles nevarēja ielādēt līmeņa failu:\n"
+"%s\n"
+"\n"
+"Lūdzu pārbaudiet savu Gnibbles instalāciju"
+
+#: gnibbles/gnibbles.desktop.in.h:1 gnibbles/gnibbles.soundlist.in.h:6
+#: gnibbles/main.c:219
+msgid "Gnibbles"
+msgstr "Gnibbles"
+
+#: gnibbles/gnibbles.desktop.in.h:2
+msgid "Nibbles game"
+msgstr "Nibbles Spēle"
+
+#: gnibbles/gnibbles.soundlist.in.h:1
+msgid "Bonus"
+msgstr "Bonuss"
+
+#: gnibbles/gnibbles.soundlist.in.h:2
+msgid "Bonus Appears"
+msgstr "Bonus Parādās"
+
+#: gnibbles/gnibbles.soundlist.in.h:3
+msgid "Eat Bonus"
+msgstr "Ēst Bonusu"
+
+#: gnibbles/gnibbles.soundlist.in.h:4
+msgid "Extra Life"
+msgstr "Papildus Dzīvība"
+
+#: gnibbles/gnibbles.soundlist.in.h:5
+msgid "Game Over"
+msgstr "Spēles Beigas"
+
+#: gnibbles/gnibbles.soundlist.in.h:7
+msgid "Worm Death"
+msgstr "Tārpa Nāve"
+
+#: gnibbles/gnibbles.soundlist.in.h:8
+msgid "Worm Reverse"
+msgstr "Tārps Atpakaļgaitā"
+
+#: gnibbles/gnibbles.soundlist.in.h:9
+msgid "Worm Teleport"
+msgstr "Tārpa teleports"
+
+#: gnibbles/main.c:165
+msgid "Are you sure you want to quit Gnibbles?"
+msgstr "Jūs patiešām vēlaties iziet no Gnibbles?"
+
+#: gnibbles/main.c:221
+msgid "Send comments and bug reports to: sjm@acm.org, itp@gnu.org"
+msgstr "Sūtiet komentārus un kļūdu ziņojumus uz: sjm@acm.org, itp@gnu.org"
+
+#: gnibbles/preferences.c:295
+msgid "Gnibbles Preferences"
+msgstr "Gnibbles Preferences"
+
+#: gnibbles/preferences.c:306 gnome-stones/preferences.c:713
+msgid "Game"
+msgstr "Spēle"
+
+#: gnibbles/preferences.c:313
+msgid "Speed"
+msgstr "Ātrums"
+
+#: gnibbles/preferences.c:323
+msgid "Nibbles newbie"
+msgstr "Nibbles iesācējs"
+
+#: gnibbles/preferences.c:333
+msgid "My second day"
+msgstr "Mana otrā diena"
+
+#: gnibbles/preferences.c:343
+msgid "Not too shabby"
+msgstr "Ne pārāk traki"
+
+#: gnibbles/preferences.c:354
+msgid "Finger-twitching good"
+msgstr "Pirkstu veiklības treniņam"
+
+#: gnibbles/preferences.c:371
+msgid "Starting level: "
+msgstr "Sākuma līmenis:"
+
+#: gnibbles/preferences.c:396
+msgid "Levels in random order"
+msgstr "Līmeņi dažādā secībā"
+
+#: gnibbles/preferences.c:408
+msgid "Fake bonuses"
+msgstr "Neīsti bonusi"
+
+#: gnibbles/preferences.c:420
+msgid "Sounds"
+msgstr "Skaņas"
+
+#: gnibbles/preferences.c:430
+msgid "Number of players: "
+msgstr "Spēlētāju skaits:"
+
+#: gnibbles/preferences.c:456 gnobots2/properties.c:1015
+msgid "Graphics"
+msgstr "Grafika"
+
+#: gnibbles/preferences.c:463
+msgid "Board size"
+msgstr "Laukuma lielums"
+
+#: gnibbles/preferences.c:471
+msgid "Tiny (184x132)"
+msgstr "Maziņš (184x132)"
+
+#: gnibbles/preferences.c:481
+msgid "Small (368x264)"
+msgstr "Mazs (368x264)"
+
+#: gnibbles/preferences.c:491
+msgid "Medium (460x330)"
+msgstr "Vidējs (460x330)"
+
+#: gnibbles/preferences.c:501
+msgid "Large (736x528)"
+msgstr "Liels ((736x528)"
+
+#: gnibbles/preferences.c:511
+msgid "Extra large (920x660)"
+msgstr "Ļoti liels (920x660)"
+
+#: gnibbles/preferences.c:521
+msgid "Huge (1840x1320)"
+msgstr "Milzīgs (1840x1320)"
+
+#: gnibbles/preferences.c:538
+#, c-format
+msgid "Worm %d"
+msgstr "Tārps %d"
+
+#: gnibbles/preferences.c:551
+msgid "Up:"
+msgstr "Augšup:"
+
+#: gnibbles/preferences.c:569
+msgid "Down:"
+msgstr "Lejup:"
+
+#: gnibbles/preferences.c:587
+msgid "Left:"
+msgstr "Kreisi:"
+
+#: gnibbles/preferences.c:605
+msgid "Right:"
+msgstr "Labi:"
+
+#: gnibbles/preferences.c:623
+msgid "Color:"
+msgstr "Krāsa:"
+
+#: gnibbles/preferences.c:656
+msgid "Cyan"
+msgstr "Cyan"
+
+#: gnibbles/preferences.c:668
+msgid "Gray"
+msgstr "Pelēks"
+
+#: gnibbles/preferences.c:685
+msgid "Relative movement"
+msgstr "Relatīva pārvietošanās"
+
+#: gnibbles/scoreboard.c:50
+#, c-format
+msgid "Worm %d:"
+msgstr "Tārps %d:"
+
+#: gnobots2/game.c:119
+#, c-format
+msgid "'%s' with super-safe moves"
+msgstr "'%s' ar sevišķi-drošajiem gājieniem"
+
+#: gnobots2/game.c:122
+#, c-format
+msgid "'%s' with safe moves"
+msgstr "'%s' ar drošiem gājieniem"
+
+#: gnobots2/game.c:347 gnobots2/game.c:362
+msgid ""
+"Congratulations, You Have Defeated the Robots!! \n"
+"But Can You do it Again?"
+msgstr ""
+"Apsveicu, Jūs Esat Sakāvis Robotus!! \n"
+"Bet Vai Varat Izdarīt To Vēlreiz?"
+
+#: gnobots2/game.c:1183
+msgid "There are no teleport locations left!!"
+msgstr "Nav vairāk teleportu vietu!!"
+
+#: gnobots2/game.c:1251
+msgid "There are no safe locations to teleport to!!"
+msgstr "Nav drošu vietu, uz kurām teleportēties!!"
+
+#: gnobots2/gnobots.c:58 same-gnome/same-gnome.c:834
+msgid "Set game scenario"
+msgstr "Uzstādīt spēles scenāriju"
+
+#: gnobots2/gnobots.c:60
+msgid "Set game configuration"
+msgstr "Uzstādīt spēles konfigurāciju"
+
+#: gnobots2/gnobots.c:61 gnomine/gnomine.c:719 gnomine/gnomine.c:724
+msgid "X"
+msgstr "X"
+
+#: gnobots2/gnobots.c:62 gnomine/gnomine.c:720 gnomine/gnomine.c:725
+msgid "Y"
+msgstr "Y"
+
+#: gnobots2/gnobots.c:194 gnobots2/gnobots2.soundlist.in.h:2
+msgid "GNOME Robots II"
+msgstr "GNOME Roboti II"
+
+#. ********************************************************************
+#: gnobots2/gnobots2.desktop.in.h:1 gnobots2/menu.c:229
+msgid "GNOME Robots"
+msgstr "GNOME Roboti"
+
+#: gnobots2/gnobots2.desktop.in.h:2
+msgid "Robots game"
+msgstr "Robotu spēle"
+
+#: gnobots2/gnobots2.soundlist.in.h:1
+msgid "Bad Move"
+msgstr "Slikts Gājiens"
+
+#: gnobots2/gnobots2.soundlist.in.h:3
+msgid "Level Complete"
+msgstr "Līmenis Pabeigts"
+
+#: gnobots2/gnobots2.soundlist.in.h:4
+msgid "Player Dead"
+msgstr "Spēlētājs Miris"
+
+#: gnobots2/gnobots2.soundlist.in.h:5
+msgid "Player Teleport"
+msgstr "Spēlētāja Teleports"
+
+#: gnobots2/gnobots2.soundlist.in.h:6
+msgid "Robot has been Splatted!"
+msgstr "Robots tika Sašķaidīts!"
+
+#: gnobots2/gnobots2.soundlist.in.h:7
+msgid "Victory!!"
+msgstr "Uzvara!!"
+
+#: gnobots2/graphics.c:89
+#, c-format
+msgid "Could not find '%s' pixmap file for GNOME Robots\n"
+msgstr "Nevarēju atrast '%s' pikseļkartes failu GNOME Robotiem\n"
+
+#: gnobots2/menu.c:169
+msgid "Are you sure you want to quit GNOME Robots?"
+msgstr "Jūs patiešām vēlaties iziet no GNOME Robotiem?"
+
+#: gnobots2/menu.c:231
+msgid "GNOME Robots Game"
+msgstr "GNOME Robotu spēle"
+
+#: gnobots2/properties.c:331
+msgid "Initial Number of Type 1 Robots"
+msgstr "Sākotnējais 1. Tipa Robotu Skaits"
+
+#: gnobots2/properties.c:333
+msgid "Initial Number of Robots"
+msgstr "Sākotnējais Robotu Skaits"
+
+#: gnobots2/properties.c:347
+msgid "Initial Number of Type 2 Robots"
+msgstr "Sākotnējais 2. Tipa Robotu Skaits"
+
+#: gnobots2/properties.c:360
+msgid "Increasing Number of Type 1 Robots per Level"
+msgstr "Palielina 1. Tipa Robotu Skaitu ik Līmeni"
+
+#: gnobots2/properties.c:362
+msgid "Increasing Number of Robots per Level"
+msgstr "Palielina Robotu Skaitu ik Līmeni"
+
+#: gnobots2/properties.c:375
+msgid "Increasing Number of Type 2 Robots per Level"
+msgstr "Palielina 2. Tipa Robotu Skaitu ik Līmeni"
+
+#: gnobots2/properties.c:388
+msgid "Maximum Number of Type 1 Robots"
+msgstr "Maksimālais 1. Tipa Robotu Skaits"
+
+#: gnobots2/properties.c:390
+msgid "Maximum Number of Robots"
+msgstr "Maksimālais Robotu Skaits"
+
+#: gnobots2/properties.c:393 gnobots2/properties.c:409
+msgid "Fill Screen"
+msgstr "Aizpildīt Ekrānu"
+
+#: gnobots2/properties.c:407
+msgid "Maximum Number of Type 2 Robots"
+msgstr "Maksimālais 2. Tipa Robotu Skaits"
+
+#: gnobots2/properties.c:424
+msgid "Type 1 Robot Score"
+msgstr "1. Tipa Robotu Rezultāts"
+
+#: gnobots2/properties.c:426
+msgid "Robot Score"
+msgstr "Robotu Rezultāts"
+
+#: gnobots2/properties.c:439
+msgid "Type 2 Robot Score"
+msgstr "2. Tipa Robotu Rezultāts"
+
+#: gnobots2/properties.c:452
+msgid "Type 1 Robot Score When Waiting"
+msgstr "1. Tipa Roboti Uzvar, Kad Gaida"
+
+#: gnobots2/properties.c:454
+msgid "Robot Score When Waiting"
+msgstr "Roboti Uzvar, Kad Gaida"
+
+#: gnobots2/properties.c:467
+msgid "Type 2 Robot Score When Waiting"
+msgstr "2. Tipa Roboti Uzvar, Kad Gaida"
+
+#: gnobots2/properties.c:480
+msgid "Type 1 Robot Score When Splatted"
+msgstr "1. Tipa Robotiem Skaita Punktus, Kad Sašķaidīti"
+
+#: gnobots2/properties.c:482
+msgid "Robot Score When Splatted"
+msgstr "Robotiem Skaita Punktus, kad Sašķaidīti"
+
+#: gnobots2/properties.c:495
+msgid "Type 2 Robot Score When Splatted"
+msgstr "2. Tipa Robotiem Skaita Punktus, Kad Sašķaidīti"
+
+#: gnobots2/properties.c:507
+msgid "Initial Number of Safe Teleports"
+msgstr "Drošo Teleportu Sākotnējais Skaits"
+
+#: gnobots2/properties.c:518
+msgid "Number of Free Safe Teleports per Level"
+msgstr "Drošo Teleportu Skaits Uz Līmeni"
+
+#: gnobots2/properties.c:529
+msgid "Kills Required While Waiting to Get A Safe Teleport"
+msgstr "Npieciešamās Nokaušanas Kamēr Gaida, Lai Saņemtu Drošo Teleportu"
+
+#: gnobots2/properties.c:540
+msgid "Score Required To Get A Safe Teleport"
+msgstr "Nepieciešamais Rezultāts, Lai Dabūtu Drošo Teleportu"
+
+#: gnobots2/properties.c:551
+msgid "Maximum Number of Safe Teleports"
+msgstr "Maksimālais Drošo Teleportu Skaits"
+
+#: gnobots2/properties.c:562
+msgid "Moveable Junkheaps"
+msgstr "Pārvietojami "
+
+#: gnobots2/properties.c:564
+msgid "Yes"
+msgstr "Jā"
+
+#: gnobots2/properties.c:566
+msgid "No"
+msgstr "Nē"
+
+#: gnobots2/properties.c:752
+msgid "classic robots"
+msgstr "klasiskie roboti"
+
+#: gnobots2/properties.c:753
+msgid "robots2"
+msgstr "roboti2"
+
+#: gnobots2/properties.c:754
+msgid "robots2 easy"
+msgstr "roboti2 viegli"
+
+#: gnobots2/properties.c:755
+msgid "robots with safe teleport"
+msgstr "roboti ar drošu teleportu"
+
+#: gnobots2/properties.c:756
+msgid "nightmare"
+msgstr "murgi"
+
+#: gnobots2/properties.c:791
+msgid "robots"
+msgstr "roboti"
+
+#: gnobots2/properties.c:792
+msgid "cows"
+msgstr "govis"
+
+#: gnobots2/properties.c:793
+msgid "eggs"
+msgstr "olas"
+
+#: gnobots2/properties.c:794
+msgid "gnomes"
+msgstr "rūķīši"
+
+#: gnobots2/properties.c:795
+msgid "mice"
+msgstr "pele"
+
+#: gnobots2/properties.c:796
+msgid "windows"
+msgstr "logi"
+
+#: gnobots2/properties.c:845
+msgid "GNOME Robots Preferences"
+msgstr "GNOME Robotu Preferences"
+
+#: gnobots2/properties.c:869
+msgid "Game Type:"
+msgstr "Spēles Tips:"
+
+#: gnobots2/properties.c:895
+msgid "Property"
+msgstr "Rekvizīts"
+
+#: gnobots2/properties.c:902
+msgid "Value"
+msgstr "Vērtība"
+
+#: gnobots2/properties.c:938
+msgid "Safe Moves"
+msgstr "Drošie Gājieni"
+
+#: gnobots2/properties.c:945
+msgid "Super Safe Moves"
+msgstr "Sevišķi Drošie Gājieni"
+
+#: gnobots2/properties.c:959
+msgid "Splats"
+msgstr "Sašķaidīšanas"
+
+#: gnobots2/properties.c:970
+msgid "You Cannot Change the Game Type When Playing"
+msgstr "Jūs Nevarat Pārmainīt Spēles Tipu, Kad Spēlējat"
+
+#: gnobots2/properties.c:977
+msgid "Configuration"
+msgstr "Konfigurācija"
+
+#: gnobots2/properties.c:989
+msgid "Graphics:"
+msgstr "Grafika:"
+
+#. North West
+#: gnobots2/properties.c:1028
+msgid "NW"
+msgstr "ZR"
+
+#. North
+#: gnobots2/properties.c:1041
+msgid "N"
+msgstr "Z"
+
+#. North East
+#: gnobots2/properties.c:1054
+msgid "NE"
+msgstr "ZA"
+
+#. West
+#: gnobots2/properties.c:1067
+msgid "W"
+msgstr "R"
+
+#. East
+#: gnobots2/properties.c:1089
+msgid "E"
+msgstr "A"
+
+#. South West
+#: gnobots2/properties.c:1102
+msgid "SW"
+msgstr "DR"
+
+#. South
+#: gnobots2/properties.c:1115
+msgid "S"
+msgstr "D"
+
+#. South East
+#: gnobots2/properties.c:1128
+msgid "SE"
+msgstr "DA"
+
+#: gnobots2/properties.c:1148
+msgid "Teleport:"
+msgstr "Teleports:"
+
+#: gnobots2/properties.c:1160
+msgid "Random Teleport:"
+msgstr "Gadījuma Teleports:"
+
+#: gnobots2/properties.c:1172
+msgid "Wait:"
+msgstr "Gaidīt:"
+
+#: gnobots2/properties.c:1193
+msgid "Standard Robots Keys"
+msgstr "Standarta Robotu Taustiņi"
+
+#: gnobots2/properties.c:1199
+msgid "Predefined Set 1"
+msgstr "Priekšnoteiktā Kopa 1"
+
+#: gnobots2/properties.c:1205
+msgid "Predefined Set 2"
+msgstr "Priekšnoteiktā Kopa 2"
+
+#: gnobots2/properties.c:1214
+msgid "Keyboard"
+msgstr "Tastatūra"
+
+#: gnobots2/statusbar.c:44 gnome-stones/status.c:71
+msgid "Score:"
+msgstr "Rezultāts:"
+
+#: gnobots2/statusbar.c:54
+msgid "Safe Teleports:"
+msgstr "Drošie Teleporti:"
+
+#: gnobots2/statusbar.c:64
+msgid "Level:"
+msgstr "Līmenis:"
+
+#: gnobots2/statusbar.c:74
+msgid "Remaining:"
+msgstr "Atlicis:"
+
+#. ********************************************************************
+#: gnome-stones/atari.caves.in.h:1 gnome-stones/default.caves.in.h:1
+msgid "Collect all diamonds and find exit"
+msgstr "Savāc visus dimantus un atrodi izeju"
+
+#: gnome-stones/atari.caves.in.h:2
+msgid "Congratulations!!! You have won!"
+msgstr "Apsveicu!!! Tu Uzvarēji!!!"
+
+#: gnome-stones/atari.caves.in.h:3
+msgid "Original Atari caves"
+msgstr "Oriģinālās Atari alas"
+
+#: gnome-stones/atari.caves.in.h:4 gnome-stones/default.caves.in.h:3
+#: gnome-stones/tutorial.caves.in.h:2
+msgid "gnome-stones:empty"
+msgstr "gnome-akmeņi:tukšs"
+
+#: gnome-stones/default.caves.in.h:2
+msgid "Default caves"
+msgstr "Noklusētās alas"
+
+#: gnome-stones/gnome-stones.desktop.in.h:1
+msgid "GNOME Stones"
+msgstr "GNOME Akmeņi"
+
+#: gnome-stones/gnome-stones.desktop.in.h:2
+msgid "GNOME Stones game"
+msgstr "GNOME Akmeņu spēle"
+
+#: gnome-stones/gnomekoban.caves.in.h:1
+msgid "Gnomekoban"
+msgstr "Gnomekoban"
+
+#: gnome-stones/gnomekoban.caves.in.h:2
+msgid "gnomekoban:empty,0"
+msgstr "gnomekoban:tukšs,0"
+
+#. This cave is to big to be played with gnome-stones.
+#: gnome-stones/io.c:332
+msgid "The cave you are trying to load it to big for this game."
+msgstr "Ala, ko vēlaties ielādēt, ir pārāk liela šai spēlei."
+
+#. An object was requested in this cave, that was not
+#. declared in the game file's Object section.
+#: gnome-stones/io.c:366
+msgid ""
+"The cave you are trying to load includes an object, that wasn't declared."
+msgstr "Ala, ko vēlaties ielādēt, ietver objektu, kas netika pieteikts."
+
+#. **************************************************************************
+#. Some constants.
+#. This message will be printed in the statusline, if no message was
+#. specified in a game file.
+#: gnome-stones/main.c:94
+msgid "GNOME-Stones (c) 1998 Carsten Schaar"
+msgstr "GNOME-Stones © 1998 Carsten Schaar"
+
+#: gnome-stones/main.c:103
+msgid "Game to play"
+msgstr "Spēle, ko spēlēt"
+
+#: gnome-stones/main.c:157
+#, c-format
+msgid ""
+"An error occured while loading the image file \"%s\".\n"
+"Please make sure, that GNOME-Stones is correctly installed!"
+msgstr ""
+"Atgadījās kļūda, lādējot attēla failu \"%s\".\n"
+"Lūdzu pārliecinieties, vai GNOME-Akmeņi ir pareizi uzinstalēti!"
+
+#: gnome-stones/main.c:266
+msgid "Game title:"
+msgstr "Spēles nosaukums:"
+
+#: gnome-stones/main.c:267
+msgid "Start cave:"
+msgstr "Sākt alu:"
+
+#. If you change the place for this button, change the index in
+#. the definition of PAUSE_BUTTON below
+#: gnome-stones/main.c:406 gnome-stones/main.c:1003 mahjongg/mahjongg.c:426
+msgid "Pause"
+msgstr "Pauze"
+
+#: gnome-stones/main.c:654
+msgid "Congratulations, you win!"
+msgstr "Apsveicu, jūs uzvarējāt!"
+
+#: gnome-stones/main.c:842 gtali/gyahtzee.c:121
+msgid "Game over!"
+msgstr "Spēle beigusies!"
+
+#: gnome-stones/main.c:1066
+msgid "GNOME-STONES"
+msgstr "GNOME-STONES"
+
+#: gnome-stones/main.c:1068
+msgid "A game."
+msgstr "Spēle."
+
+#: gnome-stones/main.c:1186
+msgid "Scanning private object directory..."
+msgstr "Skanēju privāto objekta direktoriju..."
+
+#: gnome-stones/main.c:1190
+msgid "Scanning public object directory..."
+msgstr "Skanēju publisko objekta direktoriju..."
+
+#: gnome-stones/main.c:1195
+msgid "Filling game widget..."
+msgstr "Aizpildu spēles logdaļu..."
+
+#: gnome-stones/main.c:1200
+msgid "Scanning private game directory..."
+msgstr "Skanēju privāto spēles direktoriju..."
+
+#: gnome-stones/main.c:1204
+msgid "Scanning public game directory..."
+msgstr "Skanēju publisko spēles direktoriju..."
+
+#: gnome-stones/main.c:1208
+msgid "Restoring preferences..."
+msgstr "Atjaunoju preferences..."
+
+#. That's what a gnome application needs:
+#: gnome-stones/main.c:1283
+msgid "GNOME-Stones"
+msgstr "GNOME-Akmeņi"
+
+#: gnome-stones/player.c:77
+msgid "You gained an extra life!"
+msgstr "Jūs ieguvāt papildus dzīvību!"
+
+#: gnome-stones/player.c:121
+#, c-format
+msgid "Seconds left: %d"
+msgstr "Sekundes atlikušas: %d"
+
+#: gnome-stones/preferences.c:593
+msgid "GNOME-Stones Preferences"
+msgstr "GNOME-Akmeņi Preferences"
+
+#: gnome-stones/preferences.c:649
+msgid "Game title"
+msgstr "Spēles nosaukums"
+
+#: gnome-stones/preferences.c:656
+msgid "Caves"
+msgstr "Alas"
+
+#: gnome-stones/preferences.c:662
+msgid "Filename"
+msgstr "Faila nosaukums"
+
+#: gnome-stones/preferences.c:737
+msgid "Device"
+msgstr "Iekārta"
+
+#: gnome-stones/preferences.c:749
+msgid "Joystick device:"
+msgstr "Kursorsviras iekārta:"
+
+#. We definatly have a "disable" entry.
+#: gnome-stones/preferences.c:756
+msgid "disabled"
+msgstr "deaktivizēt"
+
+#: gnome-stones/preferences.c:798
+msgid "Digital joystick emulation"
+msgstr "Digitālā kursorsviras emulācija"
+
+#: gnome-stones/preferences.c:810
+msgid "Switch level:"
+msgstr "Pārslēgt līmeni:"
+
+#: gnome-stones/preferences.c:836
+msgid "Joystick"
+msgstr "Kursorsvira"
+
+#: gnome-stones/preferences.c:846
+msgid "Sound enable/disable. Not yet implemented!"
+msgstr "Skaņas aktivizācija/deaktivizācija. Nav vēl iestrādāta!"
+
+#: gnome-stones/preferences.c:875
+msgid "Scroll method"
+msgstr "Ritināšanas metode"
+
+#: gnome-stones/preferences.c:898
+msgid "Atari like scrolling"
+msgstr "Atrari rindiņu ritināšana"
+
+#: gnome-stones/preferences.c:913
+msgid "Smooth scrolling"
+msgstr "Plūstoša ritināšana"
+
+#: gnome-stones/preferences.c:927
+msgid "Always in the center"
+msgstr "Vienmēr centrā"
+
+#: gnome-stones/preferences.c:955
+msgid "Misc."
+msgstr "Dažādi"
+
+#: gnome-stones/status.c:81
+msgid "Diamonds:"
+msgstr "Dimanti:"
+
+#: gnome-stones/status.c:95
+msgid "Cave:"
+msgstr "Ala:"
+
+#: gnome-stones/status.c:105
+msgid "Lives:"
+msgstr "Dzīvība:"
+
+#. Local Variables:
+#. mode:c
+#. eval:(load-library "time-stamp")
+#. eval:(make-local-variable 'write-file-hooks)
+#. eval:(add-hook 'write-file-hooks 'time-stamp)
+#. eval:(setq time-stamp-format '(time-stamp-yyyy/mm/dd time-stamp-hh:mm:ss user-login-name))
+#. End:
+#: gnome-stones/tutorial.caves.in.h:1
+msgid "Tutorial caves"
+msgstr "Mācību alas"
+
+#: gnometris/gnometris.desktop.in.h:1 gnometris/tetris.cpp:79
+msgid "Gnometris"
+msgstr "Gnometris"
+
+#: gnometris/gnometris.desktop.in.h:2
+msgid "Tetris game"
+msgstr "Tetris spēle"
+
+#: gnometris/gnometris.schemas.in.h:1
+msgid "Image to use as background."
+msgstr "Attēls, ko lietot kā fonu."
+
+#: gnometris/gnometris.schemas.in.h:2
+msgid "Image to use for drawing blocks."
+msgstr "Attēls, ko lietot zīmējot blokus."
+
+#: gnometris/gnometris.schemas.in.h:3
+msgid "Level to start with."
+msgstr "Sākuma līmenis."
+
+#: gnometris/gnometris.schemas.in.h:4
+msgid "Whether to give blocks random colors."
+msgstr "Vai blokiem piešķirt gadījumizvēles krāsas."
+
+#: gnometris/gnometris.schemas.in.h:5
+msgid "Whether to preview the next block."
+msgstr "Vai pirmsapskatīt nākamo bloku."
+
+#: gnometris/gnometris.schemas.in.h:6
+msgid "Whether to rotate counter clock wise."
+msgstr "Vai rotēt pretēji pulsteņa rādītāja virzienam."
+
+#: gnometris/main.cpp:38
+msgid "Set starting level (1-10)"
+msgstr "Iestatiet sākuma līmeni (1-10)"
+
+#: gnometris/main.cpp:38
+msgid "LEVEL"
+msgstr "LEVEL"
+
+#: gnometris/scoreframe.cpp:31
+msgid "Game Status"
+msgstr "Spēles Statuss"
+
+#: gnometris/scoreframe.cpp:37
+msgid "Lines: "
+msgstr "Līnijas:"
+
+#: gnometris/scoreframe.cpp:41
+msgid "Level: "
+msgstr "Līmenis:"
+
+#: gnometris/tetris.cpp:231
+#, c-format
+msgid ""
+"Could not find the theme: \n"
+"%s\n"
+"\n"
+"Please check your gnome-games installation"
+msgstr ""
+"Nevaru atrast tēmu: \n"
+"%s\n"
+"\n"
+"Lūdzu pārbaudi savu gnome-games instalāciju"
+
+#: gnometris/tetris.cpp:246
+#, c-format
+msgid ""
+"Can't load the image: \n"
+"%s\n"
+"\n"
+"Please check your gnome-games installation"
+msgstr ""
+"Nevaru ielādēt attēlu: \n"
+"%s\n"
+"\n"
+"Lūdzu pārbaudi savu gnome-games instalāciju"
+
+#: gnometris/tetris.cpp:539
+msgid "Gnometris preferences"
+msgstr "Gnometris preferences"
+
+#. pre-filled rows
+#: gnometris/tetris.cpp:567
+msgid "Number of pre-filled rows:"
+msgstr "Iepriekš aizpildīto rindu skaits:"
+
+#: gnometris/tetris.cpp:588
+msgid "Density of blocks in a pre-filled row:"
+msgstr "Bloku blīvums iepriekš aizpildītajās rindās:"
+
+#: gnometris/tetris.cpp:609
+msgid "Starting Level:"
+msgstr "Sāku Līmeni:"
+
+#: gnometris/tetris.cpp:626
+msgid "Preview next block"
+msgstr "Pirmsapskatīt nākamo bloku"
+
+#: gnometris/tetris.cpp:636
+msgid "Random block colors"
+msgstr "Radījuma bloka krāsas"
+
+#: gnometris/tetris.cpp:648
+msgid "Rotate counterclockwise"
+msgstr "Rotēt pretēji pulsteņa rādītāja virzienam"
+
+#: gnometris/tetris.cpp:664
+msgid "Block Pixmap: "
+msgstr "Bloka Pikseļkarte: "
+
+#: gnometris/tetris.cpp:681
+msgid "Background Pixmap: "
+msgstr "Fona Pikseļkarte: "
+
+#: gnometris/tetris.cpp:1013
+msgid ""
+"Written for my wife, Matylda\n"
+"Send comments and bug reports to: janusz.gorycki@intel.com"
+msgstr ""
+"Radīts manai sievai, Matildei\n"
+"Sūtiet komentārus un kļūdu paziņojumus uz: janusz.gorycki@intel.com"
+
+#: gnomine/gnomine.c:62 gnomine/gnomine.c:498
+msgid "Small"
+msgstr "Mazs"
+
+#: gnomine/gnomine.c:63 gnomine/gnomine.c:509
+msgid "Medium"
+msgstr "Vidējs"
+
+#: gnomine/gnomine.c:64 gnomine/gnomine.c:520
+msgid "Large"
+msgstr "Liels"
+
+#: gnomine/gnomine.c:65 gnomine/gnomine.c:531
+msgid "Custom"
+msgstr "Pēc izvēles"
+
+#: gnomine/gnomine.c:136 gnomine/gnomine.c:328 gnomine/gnomine.c:803
+#: gnomine/gnomine.desktop.in.h:1
+msgid "GNOME Mines"
+msgstr "GNOME Mīnas"
+
+#: gnomine/gnomine.c:295
+msgid "Code: Pista"
+msgstr "Kods: Pista"
+
+#: gnomine/gnomine.c:296
+msgid "Faces: tigert"
+msgstr "Sejas: tigert"
+
+#: gnomine/gnomine.c:297
+msgid "Score: HoraPe"
+msgstr "Rezultāts: HoraPe"
+
+#: gnomine/gnomine.c:329
+msgid "(C) 1997-1999 the Free Software Foundation"
+msgstr "© 1997-1999 the Free Software Foundation"
+
+#: gnomine/gnomine.c:330
+msgid "Minesweeper clone"
+msgstr "Minesweeper klons"
+
+#: gnomine/gnomine.c:488
+msgid "<b>Field size</b>"
+msgstr "<b>Lauka izmērs</b>"
+
+#: gnomine/gnomine.c:545
+msgid "<b>Custom size</b>"
+msgstr "<b>Pašrocīgs izmērs</b>"
+
+#: gnomine/gnomine.c:557
+msgid "Number of mines:"
+msgstr "Mīnu skaits:"
+
+#: gnomine/gnomine.c:571
+msgid "Horizontal:"
+msgstr "Horizontāli:"
+
+#: gnomine/gnomine.c:585
+msgid "Vertical:"
+msgstr "Vertikāli:"
+
+#: gnomine/gnomine.c:607
+msgid "Mine size:"
+msgstr "Mīnas izmērs:"
+
+#: gnomine/gnomine.c:621
+msgid "GNOME Mines Preferences"
+msgstr "GNOME Mīnu Preferences"
+
+#: gnomine/gnomine.c:719
+msgid "Width of grid"
+msgstr "Režģa platums"
+
+#: gnomine/gnomine.c:720
+msgid "Height of grid"
+msgstr "Režģa augstums"
+
+#: gnomine/gnomine.c:721
+msgid "Size of mines"
+msgstr "Mīnu izmērs"
+
+#: gnomine/gnomine.c:721 gnotravex/gnotravex.c:200
+msgid "SIZE"
+msgstr "SIZE"
+
+#: gnomine/gnomine.c:722
+msgid "Number of mines"
+msgstr "Mīnu skaits"
+
+#: gnomine/gnomine.c:722 gtali/setup.c:81 gtali/setup.c:82
+msgid "NUMBER"
+msgstr "NUMBER"
+
+#: gnomine/gnomine.c:890
+msgid "Flags:"
+msgstr "Karodziņi:"
+
+#: gnomine/gnomine.c:901
+msgid "Time:"
+msgstr "Laiks:"
+
+#: gnomine/gnomine.desktop.in.h:2
+msgid "Mines game"
+msgstr "Mīnu spēle"
+
+#: gnotravex/gnotravex.c:128
+msgid "Sol_ve"
+msgstr "Atr_isināt"
+
+#: gnotravex/gnotravex.c:128
+msgid "Solve the game"
+msgstr "Atrisināt spēli"
+
+#: gnotravex/gnotravex.c:144
+msgid "_2x2"
+msgstr "_2x2"
+
+#: gnotravex/gnotravex.c:144
+msgid "Play on a 2x2 board"
+msgstr "Spēlēt uz 2x2 laukuma"
+
+#: gnotravex/gnotravex.c:147
+msgid "_3x3"
+msgstr "_3x3"
+
+#: gnotravex/gnotravex.c:147
+msgid "Play on a 3x3 board"
+msgstr "Spēlēt uz 3x3 laukuma"
+
+#: gnotravex/gnotravex.c:150
+msgid "_4x4"
+msgstr "_4x4"
+
+#: gnotravex/gnotravex.c:150
+msgid "Play on a 4x4 board"
+msgstr "Spēlēt uz 4x4 laukuma"
+
+#: gnotravex/gnotravex.c:153
+msgid "_5x5"
+msgstr "_5x5"
+
+#: gnotravex/gnotravex.c:153
+msgid "Play on a 5x5 board"
+msgstr "Spēlēt uz 5x5 laukuma"
+
+#: gnotravex/gnotravex.c:156
+msgid "_6x6"
+msgstr "_6x6"
+
+#: gnotravex/gnotravex.c:156
+msgid "Play on a 6x6 board"
+msgstr "Spēlēt uz 6x6 laukuma"
+
+#: gnotravex/gnotravex.c:163
+msgid "_Up"
+msgstr "_Augšup"
+
+#: gnotravex/gnotravex.c:163
+msgid "Move the selected piece up"
+msgstr "Pārvietot izvēlēto gabalu uz augšu"
+
+#: gnotravex/gnotravex.c:166
+msgid "_Left"
+msgstr "Pa _Kreisi"
+
+#: gnotravex/gnotravex.c:166
+msgid "Move the selected piece left"
+msgstr "Pārvietot izvēlēto gabalu pa kreisi"
+
+#: gnotravex/gnotravex.c:169
+msgid "_Right"
+msgstr "Pa _Labi"
+
+#: gnotravex/gnotravex.c:169
+msgid "Move the selected piece right"
+msgstr "Pārvietot izvēlēto gabalu pa labi"
+
+#: gnotravex/gnotravex.c:172
+msgid "_Down"
+msgstr "_Lejup"
+
+#: gnotravex/gnotravex.c:172
+msgid "Move the selected piece down"
+msgstr "Pārvietot izvēlēto gabalu uz leju"
+
+#: gnotravex/gnotravex.c:191
+msgid "_Move"
+msgstr "_Pārvietot"
+
+#: gnotravex/gnotravex.c:200
+msgid "Size of board (2-6)"
+msgstr "Laukuma izmērs (2-6)"
+
+#: gnotravex/gnotravex.c:469
+msgid "Puzzle solved! Well done!"
+msgstr "Mīkla atrisināta! Labi pastrādāts!"
+
+#: gnotravex/gnotravex.c:472
+msgid "Puzzle solved!"
+msgstr "Mīkla atrisināta!"
+
+#: gnotravex/gnotravex.c:673
+msgid "Time : "
+msgstr "Laiks :"
+
+#: gnotravex/gnotravex.c:722 gnotski/gnotski.c:742
+#, c-format
+msgid "Could not find '%s' pixmap file\n"
+msgstr "Nevarēju atrast '%s' pikseļkartes failu\n"
+
+#: gnotravex/gnotravex.c:809 mahjongg/mahjongg.c:1389
+msgid "... Game paused ..."
+msgstr "... Spēle nopauzēta ..."
+
+#: gnotravex/gnotravex.c:925
+#, c-format
+msgid "Playing %dx%d board"
+msgstr "Spēlēju uz %dx%d laukuma"
+
+#: gnotravex/gnotravex.c:1131
+msgid ""
+"Tetravex clone\n"
+"(Comments to: Lars.Rydlinge@HIG.SE)"
+msgstr ""
+"Tetravex klons\n"
+"(Komentāri uz: Lars.Rydlinge@HIG.SE)"
+
+#: gnotravex/gnotravex.desktop.in.h:1
+msgid "GNOME Tetravex"
+msgstr "GNOME Tetravex"
+
+#: gnotravex/gnotravex.desktop.in.h:2
+msgid "Tetravex game"
+msgstr "Tetravex spēle"
+
+#: gnotski/gnotski.c:94 gnotski/gnotski.c:215 gnotski/gnotski.c:327
+msgid "1"
+msgstr "1"
+
+#: gnotski/gnotski.c:109 gnotski/gnotski.c:229 gnotski/gnotski.c:350
+msgid "2"
+msgstr "2"
+
+#. Tiles mismatch
+#. { GNOME_APP_UI_ITEM, N_("X"), NULL, level_cb,
+#. "14#20#12#"     "a     bbbbbb  cccccc"     "a     bbbbbb  cccccc"     "a   -##-#######     "     "    -AAAAABBCC#     "     "   d-   DEFGHI#     "     "    #   DEFGJI#     "     "  e #   KEFGLI#     "     "  e #   KEFG*I#     "     "    #   MM****#     "     "fff ###########     "     "fff  ggghhhiiiii  .j"     "kkkkkggg   iiiii....",
+#. NULL, GNOME_APP_PIXMAP_DATA, NULL, 0, 0, NULL },
+#: gnotski/gnotski.c:124 gnotski/gnotski.c:243 gnotski/gnotski.c:381
+msgid "3"
+msgstr "3"
+
+#: gnotski/gnotski.c:139 gnotski/gnotski.c:258 gnotski/gnotski.c:396
+msgid "4"
+msgstr "4"
+
+#: gnotski/gnotski.c:154 gnotski/gnotski.c:269 gnotski/gnotski.c:411
+msgid "5"
+msgstr "5"
+
+#: gnotski/gnotski.c:169 gnotski/gnotski.c:282 gnotski/gnotski.c:425
+msgid "6"
+msgstr "6"
+
+#. Tiles mismatch
+#. { GNOME_APP_UI_ITEM, N_("7"), NULL, level_cb,
+#. "14#13#11#"     "         ... "     "          .  "     " ########    "     " #abcdde-    "     " #ffcddg-    "     " #hhijkl#    "     " #***jml#    "     " #n*op q#    "     " #nrr s #    "     " ########    "     "             ",
+#. NULL, GNOME_APP_PIXMAP_DATA, NULL, 0, 0, NULL },
+#: gnotski/gnotski.c:184 gnotski/gnotski.c:310
+msgid "7"
+msgstr "7"
+
+#: gnotski/gnotski.c:445
+msgid "_Novice"
+msgstr "_Iesācējs"
+
+#: gnotski/gnotski.c:448
+msgid "_Medium"
+msgstr "_Vidējs"
+
+#: gnotski/gnotski.c:451
+msgid "_Advanced"
+msgstr "_Pieredzējis"
+
+#: gnotski/gnotski.c:579
+msgid "Level completed. Well done."
+msgstr "Līmenis pabeigts. Ļoti labi."
+
+#: gnotski/gnotski.c:703
+msgid "Moves:"
+msgstr "Gājieni:"
+
+#: gnotski/gnotski.c:919
+msgid "Welcome to GNOME Klotski"
+msgstr "Laipni lūgti GNOME Klotski"
+
+#: gnotski/gnotski.c:936
+#, c-format
+msgid "Playing level %s"
+msgstr "Spēlējam līmeni %s"
+
+#: gnotski/gnotski.c:1040
+msgid ""
+"Klotski clone\n"
+"(Comments to: Lars.Rydlinge@HIG.SE)"
+msgstr ""
+"Klotski klons\n"
+"(Komentāri: Lars.Rydlinge@HIG.SE)"
+
+#: gnotski/gnotski.desktop.in.h:1
+msgid "Gnotski"
+msgstr "Gnotski"
+
+#: gnotski/gnotski.desktop.in.h:2
+msgid "Klotski game"
+msgstr "Klotski spēle"
+
+#: gtali/clist.c:138
+msgid "Already used! Where do you want to put that?"
+msgstr "Jau izlietots! Kur jūs vēlaties to novietot?"
+
+#. Arrgh - lets all use the same tabs under emacs:
+#. Local Variables:
+#. tab-width: 8
+#. c-basic-offset: 8
+#. indent-tabs-mode: nil
+#.
+#: gtali/gtali.desktop.in.h:1
+msgid "Dice game"
+msgstr "Kauliņu spēle"
+
+#: gtali/gtali.desktop.in.h:2
+msgid "GTali"
+msgstr "GTali"
+
+#: gtali/gyahtzee.c:60 gtali/gyahtzee.c:372
+msgid "GNOME Tali"
+msgstr "GNOME Tali"
+
+#: gtali/gyahtzee.c:117
+#, c-format
+msgid "%s wins the game with %d points"
+msgstr "%s uzvar spēlē ar %d punktiem"
+
+#: gtali/gyahtzee.c:144
+#, c-format
+msgid "Computer playing for %s"
+msgstr "Dators spēlē priekš %s"
+
+#: gtali/gyahtzee.c:147
+#, c-format
+msgid "%s! -- You're up."
+msgstr "%s! -- Jūsu kārta."
+
+#: gtali/gyahtzee.c:281 gtali/gyahtzee.c:305 gtali/yahtzee.c:187
+msgid "You're only allowed three rolls! Select a score box."
+msgstr "Jums atļauti tikai trīs metieni! Izvēlieties rezultātu lodziņu."
+
+#: gtali/gyahtzee.c:346
+msgid "Scott Heavner"
+msgstr "Scott Heavner"
+
+#: gtali/gyahtzee.c:347
+msgid "Orest Zborowski - Curses Version (C) 1992"
+msgstr "Orest Zborowski - Curses Version © 1992"
+
+#: gtali/gyahtzee.c:371
+msgid "(C) 1998 the Free Software Fundation"
+msgstr "© 1998 the Free Software Fundation"
+
+#: gtali/gyahtzee.c:413
+msgid "Cheater! Any high scores will not be recorded."
+msgstr "Krāpnieks! Nekādi rezultāti netiks pierakstīti."
+
+#: gtali/gyahtzee.c:527
+msgid "Select dice to re-roll, press Roll!, or select score slot."
+msgstr ""
+"Izvēlieties kauliņu, ko pārmest un nospiediet Mest!, vai izvēlieties "
+"rezultātu rindu."
+
+#: gtali/gyahtzee.c:566
+msgid " Roll ! "
+msgstr " Mest ! "
+
+#: gtali/setup.c:72
+msgid "Calculate random die throws (debug)"
+msgstr "Kalkulēt gadījuma tīšos zaudējumus (atkļūdot)"
+
+#: gtali/setup.c:78
+msgid "Delay computer moves"
+msgstr "Aizturēt datora gājienus"
+
+#: gtali/setup.c:79
+msgid "Show high scores and exit"
+msgstr "Parādīt rezultātu tabulu un iziet"
+
+#: gtali/setup.c:80
+msgid "Display computer thoughts"
+msgstr "Parādīt datora domas"
+
+#: gtali/setup.c:81
+msgid "Number of computer opponents"
+msgstr "Datora pretinieku skaits"
+
+#: gtali/setup.c:82
+msgid "Number of human opponents"
+msgstr "Cilvēku pretinieku skaits"
+
+#: gtali/setup.c:94
+msgid "Current game will complete with original number of players."
+msgstr "Pašreizējā spēle tiks izspēlēta ar oriģinālo spēlētāju skaitu."
+
+#: gtali/setup.c:257
+msgid "GTali setup"
+msgstr "GTali Uzstādīšana"
+
+#: gtali/setup.c:264
+msgid "Computer Opponents"
+msgstr "Datoru oponenti"
+
+#: gtali/setup.c:273
+msgid "Delay between rolls"
+msgstr "Aizture starp metieniem"
+
+#: gtali/setup.c:282
+msgid "Show thoughts during turn"
+msgstr "Parādīt datora domas, kad tā kārta"
+
+#: gtali/setup.c:295
+msgid "Number of opponents:"
+msgstr "Pretinieku skaits:"
+
+#: gtali/setup.c:324
+msgid "Human Players"
+msgstr "Cilvēku Spēlētāji"
+
+#: gtali/setup.c:335
+msgid "Number of players:"
+msgstr "Spēlētāju skaits:"
+
+#. --- OPTIONAL RULES FRAME ----
+#: gtali/setup.c:366
+msgid "Optional Rules"
+msgstr "Opcionāli Noteikumi"
+
+#: gtali/setup.c:377
+msgid "Extra Yahtzee Bonus"
+msgstr "Papildus Jatzii Bonuss"
+
+#. --- Button ---
+#: gtali/setup.c:402
+msgid "Enforce Joker Rules"
+msgstr "Ieviest Džokera Noteikumus"
+
+#. --- PLAYER NAMES FRAME ----
+#: gtali/setup.c:416
+msgid "Player Names"
+msgstr "Spēlētāju Vārdi"
+
+#: gtali/yahtzee.c:74
+#, fuzzy
+msgid "1s [total of 1s]"
+msgstr "1 [kopā no 1na]"
+
+#: gtali/yahtzee.c:75
+#, fuzzy
+msgid "2s [total of 2s]"
+msgstr "2 [kopā no 2iem]"
+
+#: gtali/yahtzee.c:76
+#, fuzzy
+msgid "3s [total of 3s]"
+msgstr "3 [kopā no 3iem]"
+
+#: gtali/yahtzee.c:77
+#, fuzzy
+msgid "4s [total of 4s]"
+msgstr "4 [kopā no 4iem]"
+
+#: gtali/yahtzee.c:78
+#, fuzzy
+msgid "5s [total of 5s]"
+msgstr "5 [kopā no 5iem]"
+
+#: gtali/yahtzee.c:79
+#, fuzzy
+msgid "6s [total of 6s]"
+msgstr "6 [kopā no 6iem]"
+
+#. End of upper panel
+#: gtali/yahtzee.c:81
+msgid "3 of a Kind [total]"
+msgstr "3 Vienādi [kopā]"
+
+#: gtali/yahtzee.c:82
+msgid "4 of a Kind [total]"
+msgstr "4 Vienādi [kopā]"
+
+#: gtali/yahtzee.c:83
+msgid "Full House [25]"
+msgstr "Pilna Māja [25]"
+
+#: gtali/yahtzee.c:84
+msgid "Small Straight [30]"
+msgstr "Mazā Taisne [30]"
+
+#: gtali/yahtzee.c:85
+msgid "Large Straight [40]"
+msgstr "Lielā Taisne [40]"
+
+#: gtali/yahtzee.c:86
+msgid "Yahtzee [50]"
+msgstr "Jatzii [50]"
+
+#: gtali/yahtzee.c:87
+msgid "Chance [total]"
+msgstr "Veiksme [kopā]"
+
+#. End of lower panel
+#: gtali/yahtzee.c:89
+msgid "Lower Total"
+msgstr "Apakšā Kopā"
+
+#: gtali/yahtzee.c:90
+msgid "Grand Total"
+msgstr "Kopsumma"
+
+#. Need to squish between upper and lower pannel
+#: gtali/yahtzee.c:92
+msgid "Upper total"
+msgstr "Augšā Kopā"
+
+#: gtali/yahtzee.c:93
+msgid "Bonus if >62"
+msgstr ""
+
+#: gtali/yahtzee.c:502
+msgid "How many times to you wish to roll? "
+msgstr "Cik reizes vēlies mest? "
+
+#: gtali/yahtzee.c:507
+msgid "Generating"
+msgstr "Ģenerēju"
+
+#: gtali/yahtzee.c:542
+msgid "Results"
+msgstr "Rezultāti"
+
+#: gtali/yahtzee.c:542
+msgid "Num Rolls"
+msgstr "Mešanu skaits"
+
+#: gtali/yahtzee.c:542
+msgid "Total"
+msgstr "Kopā"
+
+#: iagno/gnothello.c:110
+msgid "Iagno server to use"
+msgstr "Iagno serveris, ko lietot"
+
+#: iagno/gnothello.c:117
+msgid "New net_work game"
+msgstr "Jauna _tīkla spēle"
+
+#: iagno/gnothello.c:255
+msgid "Are you sure you want to quit Iagno?"
+msgstr "Jūs patiešām vēlaties iziet no Iagno?"
+
+#: iagno/gnothello.c:430 iagno/gnothello.c:726 iagno/iagno.desktop.in.h:1
+#: iagno/iagno.soundlist.in.h:2
+msgid "Iagno"
+msgstr "Iagno"
+
+#: iagno/gnothello.c:431
+msgid "(C) 1998 Ian Peters"
+msgstr "© 1998 Ian Peters"
+
+#: iagno/gnothello.c:432
+msgid ""
+"Send comments and bug reports to: itp@gnu.org\n"
+"Tiles under the General Public License."
+msgstr ""
+"Sūti komentārus un kļūdu paziņojumus uz: itp@gnu.org\n"
+"Dakstiņi zem General Public License."
+
+#: iagno/gnothello.c:546
+#, c-format
+msgid "Could not find '%s' pixmap file for Iagno\n"
+msgstr "Nevarēju atrast '%s' pikseļkartes failu priekš Iagno\n"
+
+#: iagno/gnothello.c:795
+msgid "Welcome to Iagno!"
+msgstr "Laipni aicināti lagno!"
+
+#: iagno/iagno.desktop.in.h:2
+msgid "Reversi game"
+msgstr "Reversi spēle"
+
+#: iagno/network.c:68
+msgid "Network initialization complete."
+msgstr "Tīkla inicializācija pabeigta."
+
+#: iagno/network.c:77
+msgid "Network shutdown in progress."
+msgstr "Tīkla beidzēšana attīstībā."
+
+#. Shut down the connection, either it was broken or someone is messing with us
+#: iagno/network.c:188
+msgid "The remote player disconnected"
+msgstr "Attālinātais spēlētājs atvienojās"
+
+#: iagno/network.c:206
+msgid "Error occurred during connect attempt."
+msgstr "Atgadījās kļuda pieslēgšanās mēģinājuma laikā."
+
+#: iagno/network.c:208 iagno/network.c:356
+msgid "Connection succeeded, waiting for opponent"
+msgstr "Savienojums veiksmīgs, gaidu pretinieku"
+
+#: iagno/network.c:218
+msgid "Error occurred during write."
+msgstr "Atgadījās kļūda rakstīšanas laikā."
+
+#: iagno/network.c:244
+msgid "Invalid move attempted"
+msgstr "Nederīgs gājiens mēģināts"
+
+#: iagno/network.c:250
+msgid "Invalid game data (set_peer)"
+msgstr "Nederīgi spēles dati (set_peer)"
+
+#: iagno/network.c:258
+msgid "Peer introduction complete"
+msgstr "Vienranga ievads pabeigts"
+
+#: iagno/network.c:267
+msgid "Invalid game data (move)"
+msgstr "Nederīgi spēles daiti (gājiens)"
+
+#: iagno/network.c:275
+msgid "New game started"
+msgstr "Sākta jauna spēle"
+
+#: iagno/network.c:336
+msgid "Cleaning up connection"
+msgstr "Organizēju savienojumu"
+
+#: iagno/network.c:348
+msgid "Connection in progress..."
+msgstr "Savienojums attīstībā..."
+
+#: iagno/network.c:352
+msgid "Connection failed"
+msgstr "Savienojums neizdevās"
+
+#: iagno/network.c:369
+msgid "No game server defined"
+msgstr "Neviens spēles serveris nav definēts"
+
+#: iagno/properties.c:483
+msgid "Quick Moves"
+msgstr "Ātrie Gājieni"
+
+#: iagno/properties.c:651
+msgid "Stagger flips"
+msgstr "Zigzagveida pamešana"
+
+#: iagno/properties.c:660
+msgid "Show grid"
+msgstr "Parādīt režģi"
+
+#: libgames-support/games-gconf.c:66
+#, c-format
+msgid "There was an error accessing GConf: %s"
+msgstr "Atgadījās kļūda piekļūstot GConf: %s"
+
+#: libgames-support/games-gconf.c:79
+msgid "The default configuration values could not be retrieved correctly."
+msgstr ""
+
+#: libgames-support/games-gconf.c:80
+#, fuzzy
+msgid ""
+"Please check your GConf configuration, specifically that the schemas have "
+"been installed correctly."
+msgstr ""
+"Noklusētās konfigurācijas vērtības nevar tikt pareizi saņemtas. Lūdzu "
+"pārbaudiet savu GConf konfigurāciju, īpaši to, vai shēmas ir uzinstalētas "
+"pareizi"
+
+#: mahjongg/mahjongg.c:342
+msgid "New game with _seed..."
+msgstr "Jauna spēle ar _atlasi..."
+
+#: mahjongg/mahjongg.c:343
+msgid "Start a new game giving a seed number..."
+msgstr "Sākt jaunu spēli, norādot atlases numuru..."
+
+#: mahjongg/mahjongg.c:356
+msgid "Shu_ffle tiles"
+msgstr "Sa_jaukt dakstiņus"
+
+#: mahjongg/mahjongg.c:356 mahjongg/mahjongg.c:420
+msgid "Shuffle tiles"
+msgstr "Sajaukt dakstiņus"
+
+#: mahjongg/mahjongg.c:371
+msgid "Show _Tool Bar"
+msgstr "Parādīt _Rīku Joslu"
+
+#: mahjongg/mahjongg.c:372
+msgid "Toggle display of the toolbar"
+msgstr "Slēgt rīkjoslas parādīšanu"
+
+#: mahjongg/mahjongg.c:378
+msgid "_Sound"
+msgstr "_Skaņa"
+
+#: mahjongg/mahjongg.c:401
+msgid "New game"
+msgstr "Jauna spēle"
+
+#: mahjongg/mahjongg.c:405
+msgid "Restart game"
+msgstr "Pārstartēt spēli"
+
+#: mahjongg/mahjongg.c:409
+msgid "Get a hint"
+msgstr "Dabūt padomu"
+
+#: mahjongg/mahjongg.c:413
+msgid "Undo previous move"
+msgstr "Atsaukt pēdējo gājienu"
+
+#: mahjongg/mahjongg.c:420
+msgid "Shuffle"
+msgstr "Sajaukt"
+
+#: mahjongg/mahjongg.c:426
+msgid "Pause game"
+msgstr "Pauzēt spēli"
+
+#: mahjongg/mahjongg.c:431
+msgid "Toggle sound"
+msgstr "Slēgt skaņu"
+
+#: mahjongg/mahjongg.c:674
+msgid ""
+"This new mapset will take effect when you start a new game, or when Mahjongg "
+"is restarted."
+msgstr ""
+"Šī jaunā karškopa aktivizēsies tiekai tad, kad sāksiet spēli vai tad, kad "
+"Mahjongg tiks pārsāknēts."
+
+#: mahjongg/mahjongg.c:1021 mahjongg/mahjongg.c:1026
+msgid "These tiles don't match."
+msgstr "Šie dakstiņi nesakrīt."
+
+#: mahjongg/mahjongg.c:1057
+msgid "There are no more moves."
+msgstr "Vairs nav gājienu."
+
+#: mahjongg/mahjongg.c:1142
+msgid "Tiles"
+msgstr "Dakstiņi"
+
+#: mahjongg/mahjongg.c:1149
+#, fuzzy
+msgid "Tile Set"
+msgstr "Dakstiņu kopa:"
+
+#: mahjongg/mahjongg.c:1160
+#, fuzzy
+msgid "Tile Background"
+msgstr "Dakstiņa fons:"
+
+#: mahjongg/mahjongg.c:1175
+msgid "Maps"
+msgstr "Kartes"
+
+#: mahjongg/mahjongg.c:1182
+#, fuzzy
+msgid "Select Map"
+msgstr "Izvēlieties Karti:"
+
+#: mahjongg/mahjongg.c:1197
+msgid "Colours"
+msgstr "Krāsas"
+
+#: mahjongg/mahjongg.c:1204
+#, fuzzy
+msgid "Background Color"
+msgstr "Fons:"
+
+#: mahjongg/mahjongg.c:1224
+msgid "Warnings"
+msgstr "Brīdinājumi"
+
+#: mahjongg/mahjongg.c:1229
+msgid "Warn when tiles don't match"
+msgstr "Brīdināt, kad dakstiņi nesakrīt"
+
+#: mahjongg/mahjongg.c:1234
+msgid "Show confirmation dialogs"
+msgstr "Parādīt apstiprinājuma dialogus"
+
+#: mahjongg/mahjongg.c:1357
+msgid "GNOME Mahjongg"
+msgstr "GNOME Mahjongg"
+
+#: mahjongg/mahjongg.c:1359
+msgid ""
+"Send comments and bug reports to:\n"
+"        pancho@nuclecu.unam.mx or\n"
+"        mmeeks@gnu.org\n"
+"\n"
+"Tiles under the General Public License."
+msgstr ""
+"Sūtīt komentārus un kļūdu paziņojumus uz:\n"
+"        pancho@nuclecu.unam.mx or\n"
+"        mmeeks@gnu.org\n"
+"\n"
+"Dakstiņi zem General Public License."
+
+#: mahjongg/mahjongg.c:1453
+msgid "Are you sure you want to restart this game?"
+msgstr "Vai jūs patiešām vēlaties pārsāknēt šo spēli?"
+
+#. GNOME IS AN ACRONYM, DAMNIT!
+#: mahjongg/mahjongg.c:1457
+msgid "Are you sure you want to quit GNOME Mahjongg?"
+msgstr "Vai patiesi vēlaties izbeigt iziet no GNOME Mahjongg?"
+
+#: mahjongg/mahjongg.c:1464
+msgid "Serious internal error"
+msgstr "Nopietna iekšējā kļūda"
+
+#: mahjongg/mahjongg.c:1641
+msgid "Game Number:"
+msgstr "Spēles Numurs:"
+
+#: mahjongg/mahjongg.c:1805 mahjongg/mahjongg.c:1820
+#, c-format
+msgid "Could not find file %s"
+msgstr "Nevaru atrast failu %s"
+
+#: mahjongg/mahjongg.c:1986
+msgid "Sorry, I was unable to find a playable configuration."
+msgstr "Atvainojiet, nespēju atrast spēlējamu konfigurāciju."
+
+#: mahjongg/mahjongg.c:2047
+msgid "Tiles Left: "
+msgstr "Atlikuši Dakstiņi: "
+
+#: mahjongg/mahjongg.c:2054
+msgid "Moves Left: "
+msgstr "Atlikuši Gājieni:"
+
+#: mahjongg/mahjongg.c:2068
+msgid "Seed: "
+msgstr "Atlase: "
+
+#: mahjongg/mahjongg.c:2118
+msgid "Welcome to GNOME Mahjongg!"
+msgstr "Sveicināti GNOME Mahjongg!"
+
+#: mahjongg/mahjongg.desktop.in.h:1
+msgid "Mahjongg"
+msgstr "Mahjongg"
+
+#: mahjongg/mahjongg.desktop.in.h:2
+msgid "Mahjongg game"
+msgstr "Mahjongg spēle"
+
+#: same-gnome/same-gnome.c:182
+#, c-format
+msgid "%d stones selected"
+msgstr ""
+
+#: same-gnome/same-gnome.c:186
+msgid "No stones selected"
+msgstr ""
+
+#: same-gnome/same-gnome.c:263 same-gnome/same-gnome.c:674
+msgid "The Same GNOME"
+msgstr "The Same GNOME"
+
+#: same-gnome/same-gnome.c:409
+#, c-format
+msgid ""
+"Could not find the theme:\n"
+"%s\n"
+"\n"
+"Please check your Same GNOME installation."
+msgstr ""
+"Nevarēju atrast tēmu:\n"
+"%s\n"
+"\n"
+"Lūdzu pārbaudiet Same GNOME instalāciju"
+
+#: same-gnome/same-gnome.c:438
+#, c-format
+msgid ""
+"Same GNOME can't load the image file:\n"
+"%s\n"
+"\n"
+"Please check your Same GNOME installation"
+msgstr ""
+"Same GNOME nevar ielādēt attēla failu:\n"
+"%s\n"
+"\n"
+"Lūdzu pārbaudiet Same GNOME instalāciju"
+
+#: same-gnome/same-gnome.c:590
+#, fuzzy
+msgid "Same GNOME Preferences"
+msgstr "GNOME Mīnu Preferences"
+
+#: same-gnome/same-gnome.c:676
+msgid "Original idea from KDE's same game program."
+msgstr "Oriģinālā ideja no KDE same spēles programmas."
+
+#: same-gnome/same-gnome.c:873 same-gnome/same-gnome.desktop.in.h:2
+msgid "Same GNOME"
+msgstr "Same GNOME"
+
+#: same-gnome/same-gnome.c:883
+msgid "Welcome to Same GNOME!"
+msgstr "Laipni lūgti Same GNOME!"
+
+#: same-gnome/same-gnome.desktop.in.h:1
+msgid "GNOME SameGame"
+msgstr "GNOME SameGame"
+
+#~ msgid "New _game of..."
+#~ msgstr "Jauna _spēle..."
+
+#~ msgid "Start a new game of a different variation"
+#~ msgstr "Sākt jaunu spēli citādā variācijā"
+
+#~ msgid "Select a new game variation"
+#~ msgstr "Izvēlēties jaunu spēles variāciju"
+
+#~ msgid "Current streaks"
+#~ msgstr "Pašreizējās svītras"
+
+#~ msgid "Current streaks."
+#~ msgstr "Pašreizējās svītras."
+
+#~ msgid "Inform users of invalid moves"
+#~ msgstr "Informēt lietotājus par nepareiziem gājieniem"
+
+#~ msgid "Inform users of invalid moves."
+#~ msgstr "Informēt lietotājus par nepareiziem gājieniem."
+
+#~ msgid "Lose number"
+#~ msgstr "Zaudējuma numurs"
+
+#~ msgid "Lose number - streaks"
+#~ msgstr "Zaudējuma numurs - svītras"
+
+#~ msgid "Lose number - streaks."
+#~ msgstr "Zaudējuma numurs - svītras."
+
+#~ msgid "Lose number."
+#~ msgstr "Zaudējuma numurs."
+
+#~ msgid "Move cards one at a time"
+#~ msgstr "Pārvietot kārtis pa vienai"
+
+#~ msgid "Move cards one at a time."
+#~ msgstr "\"Pārvietot kārtis pa vienai."
+
+#~ msgid "Win number"
+#~ msgstr "Uzvarētāja numurs"
+
+#~ msgid "Win number - streaks"
+#~ msgstr "Uzvarētāja numurs - svītras"
+
+#~ msgid "Win number - streaks."
+#~ msgstr "Uzvarētāja numurs - svītras."
+
+#~ msgid "Win number."
+#~ msgstr "Uzvarētāja numurs."
+
+#~ msgid "Freecell #%d"
+#~ msgstr "Freecell #%d"
+
+#~ msgid "Seed value:"
+#~ msgstr "Atlases vērtība:"
+
+#~ msgid "Sorry, this feature is not (yet) implemented."
+#~ msgstr "Atvainojiet, iespēja (vēl) nav iestrādāta."
+
+#~ msgid "Are you sure you want to quit Freecell?"
+#~ msgstr "Vai patiesi vēlaties iziet no Freecell?"
+
+#~ msgid "Changwoo Ryu."
+#~ msgstr "Changwoo Ryu."
+
+#~ msgid "Reimplement the popular solitaire card game."
+#~ msgstr "Pārstrādāta populārā solitaire kāršu spēle."
+
+#~ msgid "That move is invalid."
+#~ msgstr "Šis gajiens ir nederīgs."
+
+#~ msgid "Sorry, there are no more valid moves."
+#~ msgstr "Atvainojiet, vairs nav derīgu gājienu."
+
+#~ msgid ""
+#~ "Congratulations.  You won.\n"
+#~ "Do you want to play again?"
+#~ msgstr ""
+#~ "Apsveicu. Tu uzvarēji.\n"
+#~ "Vai jūs vēlaties spēlēt vēlreiz?"
+
+#~ msgid "New game with seed..."
+#~ msgstr "Jauna spēle ar atlasi..."
+
+#~ msgid "Start a new game with a different seed"
+#~ msgstr "Sākt jaunu spēli ar atšķirīgu atlasi"
+
+#~ msgid "Freecell Properties"
+#~ msgstr "Freecell Rekvizīti"
+
+#~ msgid "Warn on invalid moves"
+#~ msgstr "Brīdināt pie nepareiziem gājieniem"
+
+#~ msgid "Move stacks one by one"
+#~ msgstr "Pārvieto kaudzes pa vienai"
+
+#~ msgid "This session: %d%%"
+#~ msgstr "Šī sesija: %d%%"
+
+#~ msgid "won: %d, lost: %d"
+#~ msgstr "vinēts: %d, zaudēts: %d"
+
+#~ msgid "Total: %d%%"
+#~ msgstr "Kopā: %d%%"
+
+#~ msgid "Streaks"
+#~ msgstr "Visu laiku"
+
+#~ msgid "wins: %d, losses: %d"
+#~ msgstr "uzvaras: %d, zaudējumi: %d"
+
+#~ msgid "current: %d wins"
+#~ msgstr "pašreiz: %d uzvaras"
+
+#~ msgid "current: %d losses"
+#~ msgstr "pašreiz: %d zaudējumi"
+
+#~ msgid "Not enough lines on the terminal"
+#~ msgstr "Nav pietiekami līniju uz termināļa"
+
+#~ msgid "What dice to roll again (<RETURN> for none)? "
+#~ msgstr "Kuru kaukiņu mest vēlreiz (<Ievades taustiņš> nevienu)? "
+
+#~ msgid "Where do you want to put that? "
+#~ msgstr "Kur jūs vēlaties to novietot?"
+
+#~ msgid "No good! Where do you want to put that? "
+#~ msgstr "Nav labi! Kur jūs vēlaties to novietot?"
+
+#~ msgid "Rolling for %s"
+#~ msgstr "Metu priekš %s"
+
+#~ msgid "Tali top scores"
+#~ msgstr "Tali labākie rezultāti"
+
+#~ msgid "Can't get at score file."
+#~ msgstr "Nevaru iegūt rezultātu failu."
+
+#~ msgid "Hit Return"
+#~ msgstr "Nospiet Ievades taustiņu"
+
+#~ msgid "obsolete function - delay turned off by default)"
+#~ msgstr "novecojusi funkcija - aizture izslēgta pēc noklusējuma)"
+
+#~ msgid "Welcome to the game of Tali"
+#~ msgstr "Laipni lūgti spēlē Tali"
+
+#~ msgid "How many wish to play (max of %d)? "
+#~ msgstr "Cik daudzi vēlas spēlēt (maks. no %d)?"
+
+#~ msgid "What is the name of player #%d ? "
+#~ msgstr "Kāds vārds ir spēlētājam ar #%d ? "
+
+#~ msgid "Boo hoo... I can't play...\n"
+#~ msgstr "Kas tad tas... Es nevaru spēlēt...\n"
+
+#~ msgid "How many computers to play (max of %d) ? "
+#~ msgstr "Cik daudz datoriem spēlēt (maks. no %d) ? "
+
+#~ msgid ""
+#~ "Well, why did you run this anyways???\n"
+#~ "\n"
+#~ msgstr ""
+#~ "Tā, kāpēc tad tu vispār šo te palaidi???\n"
+#~ "\n"
+
+#~ msgid ""
+#~ "Fantastic!  %.2f!\n"
+#~ "You have reached #%d in the Top Ten.\n"
+#~ "\n"
+#~ "Another game?"
+#~ msgstr ""
+#~ "Fantastika!  %.2f!\n"
+#~ "Jūs esat ieguvis %d. vietu Top Desmit.\n"
+#~ "\n"
+#~ "Vēlviena spēle?"
+
+#~ msgid ""
+#~ "Great!\n"
+#~ "You made it in %.2f.\n"
+#~ "\n"
+#~ "Another game?"
+#~ msgstr ""
+#~ "Lieliski\n"
+#~ "Tu to paveici %.2f.\n"
+#~ "\n"
+#~ "Citu spēli?"
+
+#~ msgid "Mahjongg - Preferences"
+#~ msgstr "Mahjongg - Preferences"
+
+#~ msgid "Select scenario:"
+#~ msgstr "Izvēlies scenāriju:"
+
+#~ msgid "Are you sure you want to quit Same GNOME?"
+#~ msgstr "Vai patiesi vēlaties iziet no Same GNOME?"
+
+#~ msgid "Marked: "
+#~ msgstr "Atzīmēts:"
+
+#~ msgid "Bill:%d/%d  System:%d/%d/%d  Level: %d Score:%d"
+#~ msgstr "Bils:%d/%d  Sistēma:%d/%d/%d  Līmenis: %d Rezultāts:%d"
+
+#~ msgid "Start at a different level"
+#~ msgstr "Sākt citu līmeni"
+
+#~ msgid ""
+#~ "             The Story:\n"
+#~ "\n"
+#~ "Yet again, the fate of the world rests\n"
+#~ "in your hands!  An evil computer hacker,\n"
+#~ "known only by his handle 'Bill', has\n"
+#~ "created the ultimate computer virus.  A\n"
+#~ "virus so powerful that it has the power\n"
+#~ "to transmute an ordinary computer into\n"
+#~ "a toaster oven.  (oooh!) 'Bill' has\n"
+#~ "cloned himself into a billion-jillion\n"
+#~ "micro-Bills.  Their sole purpose is to\n"
+#~ "deliver the nefarious virus, which has\n"
+#~ "been cleverly diguised as a popular\n"
+#~ "operating system.\n"
+#~ "\n"
+#~ "As System Administrator/Exterminator,\n"
+#~ "your job is to keep Bill from succeeding\n"
+#~ "at his task."
+#~ msgstr ""
+#~ "             Fabula:\n"
+#~ "\n"
+#~ "Jau atkal pasaules liktenis ir jūsu\n"
+#~ "rokās!  Ļaunais datoru urķis, kurš\n"
+#~ "pazīstams tikai pēc segvārda 'Bils',\n"
+#~ "ir radījis iznīcinošu datorvīrusu.  Vīruss\n"
+#~ "ir tik spēcīgs, ka tam ir spējas pārvērst\n"
+#~ "parastu datoru par grauzdiņu\n"
+#~ "cepeškrāsni.  (vaiii!) 'Bils' ir\n"
+#~ "klonējis sevi milion-trilion\n"
+#~ "mikro-Bilos.  Viņu vienīgais mērķis\n"
+#~ "ir iznēsāt postošo vīrusu, kas ticis\n"
+#~ "gudri pārveidots kā kāda populāra\n"
+#~ "operāciju sistēma.\n"
+#~ "\n"
+#~ "Kā Sistēmas Administrātoram/Iznīcinātājam\n"
+#~ "jūsu uzdevums ir atturēt Bilu no savu uzdevumu\n"
+#~ "izpildes."
+
+#~ msgid ""
+#~ "             The Rules:\n"
+#~ "\n"
+#~ "xBill has been painstakingly designed and\n"
+#~ "researched in order to make it as easy to use\n"
+#~ "for the whole family as it is for little Sally.\n"
+#~ "Years - nay - days of beta testing and \n"
+#~ "consulting with the cheapest of human interface\n"
+#~ "designers have resulted in a game that is easy\n"
+#~ "to use, yet nothing at all like a Macintosh.\n"
+#~ "\n"
+#~ "I.   Whack the Bills (click)\n"
+#~ "II.  Restart the computer (click)\n"
+#~ "III. Pick up stolen OSes & return(drag)\n"
+#~ "     them to their respective computers\n"
+#~ "IV.  Drag the bucket to extinguish sparks\n"
+#~ "V.   Scoring is based on total uptime,\n"
+#~ "     with bonuses for killing Bills.\n"
+#~ "\n"
+#~ "As for the rest, you can probably figure\n"
+#~ "it out.  We did, so it can't be too hard."
+#~ msgstr ""
+#~ "             Noteikumi:\n"
+#~ "\n"
+#~ "xBill ir ticis rūpīgi projektēts un\n"
+#~ "pētīts, lai tas būtu viegli lietojams\n"
+#~ "visai ģimenei, kā tas ir mazajai Indrai.\n"
+#~ "Gadu - nē - dienu beta testēšana un\n"
+#~ "un konsultācijas ar lētākajiem lietotāja\n"
+#~ "saskarnes dizaineriem ir novedušas pie\n"
+#~ "spēles, ko ir viegli lietot, lai arī nelīdzinās Mac.\n"
+#~ "\n"
+#~ "I.   Belz Biliem (klikšķis)\n"
+#~ "II.  Pārsāknē datoru (klikšķis)\n"
+#~ "III. Paņem zagtās OS un atgriez (velc)\n"
+#~ "     tās pie atbilstošajiem datoriem\n"
+#~ "IV. Velc spaini, lai dzēstu dzirksteles\n"
+#~ "V.  Rezultāts tiek bāzēts uz kopējo\n"
+#~ "     darblaiku ar bonusiem par Bilu nokaušanu,.\n"
+#~ "\n"
+#~ "Pārējos tu vari izdomāt arī pats.\n"
+#~ "Mēs varējam, tāpēc tas nevar būt pārāk grūti."
+
+#~ msgid ""
+#~ "Module xBill has caused a segmentation fault\n"
+#~ "at memory address 097E:F1A0.  Core dumped.\n"
+#~ "\n"
+#~ "    We apologize for the inconvenience."
+#~ msgstr ""
+#~ "Modulis xBill ir izraisījis segmentācijas kļūdu\n"
+#~ "atmiņas adresē 097E:F1A0.  Core izmesta.\n"
+#~ "\n"
+#~ "Mēs atvainojamies par sagādātajām neērtībām."
+
+#~ msgid "Warp to level?"
+#~ msgstr "Pāriet uz līmeni?"
+
+#~ msgid "Quit Game?"
+#~ msgstr "Iziet no Spēles?"
+
+#~ msgid "New Game?"
+#~ msgstr "Jauna Spēle?"
+
+#~ msgid "Game paused.  Press Continue to continue."
+#~ msgstr "Spēle nopauzēta.  Nospiediet Turpināt, lai atsāktu."
+
+#~ msgid ""
+#~ "You earned a high score.\n"
+#~ "Enter your name:"
+#~ msgstr ""
+#~ "Jūs sasniedzāt augstu rezultātu.\n"
+#~ "Ievadiet savu vārdu:"
+
+#~ msgid "Pause Game"
+#~ msgstr "Pauzēt Spēli"
+
+#~ msgid "Continue"
+#~ msgstr "Turpināt"
+
+#~ msgid "Warp To Level"
+#~ msgstr "Pāriet Uz Līmeni"
+
+#~ msgid "Story"
+#~ msgstr "Stāsts"
+
+#~ msgid "Endgame"
+#~ msgstr "Beigt spēli"
+
+#~ msgid "Warp to level..."
+#~ msgstr "Pāriet uz līmeni..."
+
+#~ msgid ""
+#~ "Copyright (C) 1994, Psychosoft\n"
+#~ "Computer logos, etc., copyright their respective owners"
+#~ msgstr ""
+#~ "Autortiesības © 1994, Psychosoft\n"
+#~ "Datoru logo, utt., autortiesības pieder to attiecīgajiem īpašniekiem"
+
+#~ msgid "GNOME version of the popular xBill game"
+#~ msgstr "GNOME versija populārajai xBill spēlei"
+
+#~ msgid ""
+#~ "After Level %d:     \n"
+#~ "Your score: %d"
+#~ msgstr ""
+#~ "Pēc Līmeņa %d:     \n"
+#~ "Jūsu rezultāts: %d"
+
+#~ msgid "GNOME xBill Scores"
+#~ msgstr "GNOME xBill Rezultāti"
+
+#~ msgid "Are you sure you want to quit GNOME xBill?"
+#~ msgstr "Jūs patiešām vēlaties iziet no GNOME xBill?"
+
+#~ msgid "GNOME xBill"
+#~ msgstr "GNOME xBill"

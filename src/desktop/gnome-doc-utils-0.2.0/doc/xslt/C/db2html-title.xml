@@ -1,0 +1,353 @@
+<section id="section-db2html-title">
+  <title>Titles and Subtitles</title>
+  <variablelist>
+    <title>Templates</title>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.title.css">
+          <function role="template">db2html.title.css</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Create CSS for the title elements
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.title.label">
+          <function role="template">db2html.title.label</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Generate the label for a title
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.title.block">
+          <function role="template">db2html.title.block</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Generate a labelled block title
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.title.simple">
+          <function role="template">db2html.title.simple</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Generate a simple unlabelled title
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.title.header">
+          <function role="template">db2html.title.header</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Generate a header-level title
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.subtitle.header">
+          <function role="template">db2html.subtitle.header</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Generate a header-level subtitle
+  </para>
+      </listitem>
+    </varlistentry>
+  </variablelist>
+  <refentry id="db2html.title.css">
+    <indexterm>
+      <primary>db2html.title.css</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.title.css</refname>
+      <refpurpose>
+    Create CSS for the title elements
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Parameters</title>
+      <para>This template has no parameters.</para>
+    </refsection>
+  </refentry>
+  <refentry id="db2html.title.label">
+    <indexterm>
+      <primary>db2html.title.label</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.title.label</refname>
+      <refpurpose>
+    Generate the label for a title
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Parameters</title>
+      <variablelist>
+        <varlistentry>
+          <term>
+            <parameter>node</parameter>
+          </term>
+          <listitem>
+            <para>
+      The element for which to generate a label
+    </para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>
+            <parameter>depth_in_chunk</parameter>
+          </term>
+          <listitem>
+            <para>
+      The depth of <parameter>node</parameter> in the containing chunk
+    </para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+    </refsection>
+  </refentry>
+  <refentry id="db2html.title.block">
+    <indexterm>
+      <primary>db2html.title.block</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.title.block</refname>
+      <refpurpose>
+    Generate a labelled block title
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Parameters</title>
+      <variablelist>
+        <varlistentry>
+          <term>
+            <parameter>node</parameter>
+          </term>
+          <listitem>
+            <para>
+      The title element for which to generate a title
+    </para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>
+            <parameter>referent</parameter>
+          </term>
+          <listitem>
+            <para>
+      The element for which this is the title
+    </para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+    </refsection>
+  </refentry>
+  <refentry id="db2html.title.simple">
+    <indexterm>
+      <primary>db2html.title.simple</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.title.simple</refname>
+      <refpurpose>
+    Generate a simple unlabelled title
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Parameters</title>
+      <variablelist>
+        <varlistentry>
+          <term>
+            <parameter>node</parameter>
+          </term>
+          <listitem>
+            <para>
+      The title element for which to generate a title
+    </para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>
+            <parameter>referent</parameter>
+          </term>
+          <listitem>
+            <para>
+      The element for which this is the title
+    </para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+    </refsection>
+  </refentry>
+  <refentry id="db2html.title.header">
+    <indexterm>
+      <primary>db2html.title.header</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.title.header</refname>
+      <refpurpose>
+    Generate a header-level title
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Parameters</title>
+      <variablelist>
+        <varlistentry>
+          <term>
+            <parameter>node</parameter>
+          </term>
+          <listitem>
+            <para>
+      The title element for which to generate a title
+    </para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>
+            <parameter>referent</parameter>
+          </term>
+          <listitem>
+            <para>
+      The element for which this is the title
+    </para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>
+            <parameter>depth_in_chunk</parameter>
+          </term>
+          <listitem>
+            <para>
+      The depth of <parameter>node</parameter> in the containing chunk
+    </para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>
+            <parameter>referent_depth_in_chunk</parameter>
+          </term>
+          <listitem>
+            <para>
+      The depth of <parameter>referent</parameter> in the containing chunk
+    </para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>
+            <parameter>depth_of_chunk</parameter>
+          </term>
+          <listitem>
+            <para>
+      The depth of the containing chunk in the document
+    </para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>
+            <parameter>generate_label</parameter>
+          </term>
+          <listitem>
+            <para>
+      Whether to generate a label in the title
+    </para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>
+            <parameter>title_content</parameter>
+          </term>
+          <listitem>
+            <para>
+      The title, for divisions lacking a <sgmltag>title</sgmltag> element
+    </para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+    </refsection>
+  </refentry>
+  <refentry id="db2html.subtitle.header">
+    <indexterm>
+      <primary>db2html.subtitle.header</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.subtitle.header</refname>
+      <refpurpose>
+    Generate a header-level subtitle
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Parameters</title>
+      <variablelist>
+        <varlistentry>
+          <term>
+            <parameter>node</parameter>
+          </term>
+          <listitem>
+            <para>
+      The subtitle element for which to generate a subtitle
+    </para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>
+            <parameter>referent</parameter>
+          </term>
+          <listitem>
+            <para>
+      The element for which this is the subtitle
+    </para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>
+            <parameter>depth_in_chunk</parameter>
+          </term>
+          <listitem>
+            <para>
+      The depth of <parameter>node</parameter> in the containing chunk
+    </para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>
+            <parameter>referent_depth_in_chunk</parameter>
+          </term>
+          <listitem>
+            <para>
+      The depth of <parameter>referent</parameter> in the containing chunk
+    </para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>
+            <parameter>subtitle_content</parameter>
+          </term>
+          <listitem>
+            <para>
+      The subtitle, for divisions lacking a <sgmltag>subtitle</sgmltag> element
+    </para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+    </refsection>
+  </refentry>
+</section>

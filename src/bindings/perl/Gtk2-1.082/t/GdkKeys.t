@@ -1,0 +1,97 @@
+#!/usr/bin/perl -w
+use strict;
+use Gtk2::TestHelper tests => 42;
+
+# $Header: /cvsroot/gtk2-perl/gtk2-perl-xs/Gtk2/t/GdkKeys.t,v 1.6 2004/05/11 17:41:13 kaffeetisch Exp $
+
+use Gtk2::Gdk::Keysyms;
+
+my $map = Gtk2::Gdk::Keymap -> get_default();
+isa_ok($map, "Gtk2::Gdk::Keymap");
+
+SKIP: {
+  skip("GdkDisplay is new in 2.2", 1)
+    unless Gtk2->CHECK_VERSION (2, 2, 0);
+
+  $map = Gtk2::Gdk::Keymap -> get_for_display (Gtk2::Gdk::Display -> get_default());
+  isa_ok($map, "Gtk2::Gdk::Keymap");
+}
+
+my @keys = $map -> get_entries_for_keyval($Gtk2::Gdk::Keysyms{ Escape });
+isa_ok($keys[0], "HASH");
+like($keys[0] -> { keycode }, qr/^\d+$/);
+like($keys[0] -> { group }, qr/^\d+$/);
+like($keys[0] -> { level }, qr/^\d+$/);
+
+@keys = Gtk2::Gdk::Keymap -> get_entries_for_keyval($Gtk2::Gdk::Keysyms{ Escape });
+isa_ok($keys[0], "HASH");
+like($keys[0] -> { keycode }, qr/^\d+$/);
+like($keys[0] -> { group }, qr/^\d+$/);
+like($keys[0] -> { level }, qr/^\d+$/);
+
+my ($keyval, $group, $level, $mods) = $map -> translate_keyboard_state($keys[0] -> { keycode }, [qw(shift-mask)], 0);
+like($keyval, qr/^\d+$/);
+like($group, qr/^\d+$/);
+like($level, qr/^\d+$/);
+isa_ok($mods, "Gtk2::Gdk::ModifierType");
+
+SKIP: {
+  skip("translate_keyboard_state is broken", 4)
+    unless (Gtk2 -> CHECK_VERSION(2, 4, 1));
+
+  ($keyval, $group, $level, $mods) = Gtk2::Gdk::Keymap -> translate_keyboard_state($keys[0] -> { keycode }, [qw(shift-mask)], 0);
+  like($keyval, qr/^\d+$/);
+  like($group, qr/^\d+$/);
+  like($level, qr/^\d+$/);
+  isa_ok($mods, "Gtk2::Gdk::ModifierType");
+}
+
+my $key = {
+  keycode => $keys[0] -> { keycode },
+  group => $group,
+  level => $level
+};
+
+like($map -> lookup_key($key), qr/^\d+$/);
+like(Gtk2::Gdk::Keymap -> lookup_key($key), qr/^\d+$/);
+
+my @entries = $map -> get_entries_for_keycode($keys[0] -> { keycode });
+isa_ok($entries[0], "HASH");
+like($entries[0] -> { keyval }, qr/^\d+$/);
+isa_ok($entries[0] -> { key }, "HASH");
+like($entries[0] -> { key } -> { keycode }, qr/^\d+$/);
+like($entries[0] -> { key } -> { group }, qr/^\d+$/);
+like($entries[0] -> { key } -> { level }, qr/^\d+$/);
+
+@entries = Gtk2::Gdk::Keymap -> get_entries_for_keycode($keys[0] -> { keycode });
+isa_ok($entries[0], "HASH");
+like($entries[0] -> { keyval }, qr/^\d+$/);
+isa_ok($entries[0] -> { key }, "HASH");
+like($entries[0] -> { key } -> { keycode }, qr/^\d+$/);
+like($entries[0] -> { key } -> { group }, qr/^\d+$/);
+like($entries[0] -> { key } -> { level }, qr/^\d+$/);
+
+ok(defined($map -> get_direction()));
+ok(defined(Gtk2::Gdk::Keymap -> get_direction()));
+
+my $a = $Gtk2::Gdk::Keysyms{ a };
+my $A = $Gtk2::Gdk::Keysyms{ A };
+
+is(Gtk2::Gdk -> keyval_name($a), "a");
+is(Gtk2::Gdk -> keyval_from_name("a"), $a);
+
+is_deeply([Gtk2::Gdk -> keyval_convert_case($a)],
+          [$a, $A]);
+
+is(Gtk2::Gdk -> keyval_to_upper($a), $A);
+is(Gtk2::Gdk -> keyval_to_lower($A), $a);
+is(Gtk2::Gdk -> keyval_is_upper($A), 1);
+is(Gtk2::Gdk -> keyval_is_lower($a), 1);
+
+my $unicode = Gtk2::Gdk -> keyval_to_unicode($a);
+is(Gtk2::Gdk -> unicode_to_keyval($unicode), $a);
+
+__END__
+
+Copyright (C) 2003 by the gtk2-perl team (see the file AUTHORS for the
+full list).  See LICENSE for more information.

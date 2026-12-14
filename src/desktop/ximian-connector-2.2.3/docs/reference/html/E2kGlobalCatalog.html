@@ -1,0 +1,873 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>E2kGlobalCatalog</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual">
+<link rel="up" href="ch03.html" title="libexchange public API reference">
+<link rel="prev" href="E2kContext.html" title="E2kContext">
+<link rel="next" href="ximian-connector-E2kOperation.html" title="E2kOperation">
+<meta name="generator" content="GTK-Doc V1.3 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="chapter" href="ch02.html" title="Implementation of Connector Features">
+<link rel="chapter" href="ch03.html" title="libexchange public API reference">
+<link rel="chapter" href="ch04.html" title="libexchange private API reference">
+<link rel="chapter" href="ch05.html" title="libxntlm API reference">
+<link rel="chapter" href="ch06.html" title="libexchange vaporware API reference">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="E2kContext.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch03.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual</th>
+<td><a accesskey="n" href="ximian-connector-E2kOperation.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="E2kGlobalCatalog"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">E2kGlobalCatalog</span></h2>
+<p>E2kGlobalCatalog &#8212; Connection to the local Active Directory Global Catalog replica server</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+struct      <a href="E2kGlobalCatalog.html#E2kGlobalCatalog-struct">E2kGlobalCatalog</a>;
+<a href="E2kGlobalCatalog.html" title="E2kGlobalCatalog">E2kGlobalCatalog</a>* <a href="E2kGlobalCatalog.html#e2k-global-catalog-new">e2k_global_catalog_new</a>    (const char *server,
+                                             int response_limit,
+                                             const char *user,
+                                             const char *domain,
+                                             const char *password);
+LDAP*       <a href="E2kGlobalCatalog.html#e2k-global-catalog-get-ldap">e2k_global_catalog_get_ldap</a>     (<a href="E2kGlobalCatalog.html" title="E2kGlobalCatalog">E2kGlobalCatalog</a> *gc,
+                                             <a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a> *op);
+
+enum        <a href="E2kGlobalCatalog.html#E2kGlobalCatalogStatus">E2kGlobalCatalogStatus</a>;
+enum        <a href="E2kGlobalCatalog.html#E2kGlobalCatalogLookupType">E2kGlobalCatalogLookupType</a>;
+enum        <a href="E2kGlobalCatalog.html#E2kGlobalCatalogLookupFlags">E2kGlobalCatalogLookupFlags</a>;
+            <a href="E2kGlobalCatalog.html#E2kGlobalCatalogEntry">E2kGlobalCatalogEntry</a>;
+<a href="E2kGlobalCatalog.html#E2kGlobalCatalogStatus">E2kGlobalCatalogStatus</a> <a href="E2kGlobalCatalog.html#e2k-global-catalog-lookup">e2k_global_catalog_lookup</a>
+                                            (<a href="E2kGlobalCatalog.html" title="E2kGlobalCatalog">E2kGlobalCatalog</a> *gc,
+                                             <a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a> *op,
+                                             <a href="E2kGlobalCatalog.html#E2kGlobalCatalogLookupType">E2kGlobalCatalogLookupType</a> type,
+                                             const char *key,
+                                             <a href="E2kGlobalCatalog.html#E2kGlobalCatalogLookupFlags">E2kGlobalCatalogLookupFlags</a> flags,
+                                             <a href="E2kGlobalCatalog.html#E2kGlobalCatalogEntry">E2kGlobalCatalogEntry</a> **entry_p);
+#define     <a href="E2kGlobalCatalog.html#e2k-global-catalog-entry-free">e2k_global_catalog_entry_free</a>   (gc, entry)
+void        (<a href="E2kGlobalCatalog.html#E2kGlobalCatalogCallback">*E2kGlobalCatalogCallback</a>)     (<a href="E2kGlobalCatalog.html" title="E2kGlobalCatalog">E2kGlobalCatalog</a> *gc,
+                                             <a href="E2kGlobalCatalog.html#E2kGlobalCatalogStatus">E2kGlobalCatalogStatus</a> status,
+                                             <a href="E2kGlobalCatalog.html#E2kGlobalCatalogEntry">E2kGlobalCatalogEntry</a> *entry,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+void        <a href="E2kGlobalCatalog.html#e2k-global-catalog-async-lookup">e2k_global_catalog_async_lookup</a> (<a href="E2kGlobalCatalog.html" title="E2kGlobalCatalog">E2kGlobalCatalog</a> *gc,
+                                             <a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a> *op,
+                                             <a href="E2kGlobalCatalog.html#E2kGlobalCatalogLookupType">E2kGlobalCatalogLookupType</a> type,
+                                             const char *key,
+                                             <a href="E2kGlobalCatalog.html#E2kGlobalCatalogLookupFlags">E2kGlobalCatalogLookupFlags</a> flags,
+                                             <a href="E2kGlobalCatalog.html#E2kGlobalCatalogCallback">E2kGlobalCatalogCallback</a> callback,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+
+<a href="E2kGlobalCatalog.html#E2kGlobalCatalogStatus">E2kGlobalCatalogStatus</a> <a href="E2kGlobalCatalog.html#e2k-global-catalog-add-delegate">e2k_global_catalog_add_delegate</a>
+                                            (<a href="E2kGlobalCatalog.html" title="E2kGlobalCatalog">E2kGlobalCatalog</a> *gc,
+                                             <a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a> *op,
+                                             const char *self_dn,
+                                             const char *delegate_dn);
+<a href="E2kGlobalCatalog.html#E2kGlobalCatalogStatus">E2kGlobalCatalogStatus</a> <a href="E2kGlobalCatalog.html#e2k-global-catalog-remove-delegate">e2k_global_catalog_remove_delegate</a>
+                                            (<a href="E2kGlobalCatalog.html" title="E2kGlobalCatalog">E2kGlobalCatalog</a> *gc,
+                                             <a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a> *op,
+                                             const char *self_dn,
+                                             const char *delegate_dn);
+
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2565527"></a><h2>Object Hierarchy</h2>
+<pre class="synopsis">
+
+  <a
+href="/opt/gnome/share/gtk-doc/html/gobject/gobject-The-Base-Object-Type.html#GObject"
+>GObject</a>
+   +----E2kGlobalCatalog
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2565547"></a><h2>Description</h2>
+<p>
+<a href="E2kGlobalCatalog.html" title="E2kGlobalCatalog"><span class="type">E2kGlobalCatalog</span></a> represents a connection to the local Active
+Directory Global Catalog replica. The Global Catalog is replicated at
+each site in a Windows domain, and contains a subset of Active
+Directory information for every object in the entire Active Directory
+tree. (As opposed to the regular Active Directory servers, which
+contain complete information about only the local portion of the
+tree.)
+</p>
+<p>
+Connector uses the global catalog for two major purposes:
+</p>
+<div class="itemizedlist"><ul type="disc">
+<li><p>To populate the Global Address List</p></li>
+<li><p>To look up information about other users, such as what
+Exchange server their mail is on, or what their SID is.</p></li>
+</ul></div>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2565591"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2565597"></a><h3>
+<a name="E2kGlobalCatalog-struct"></a>struct E2kGlobalCatalog</h3>
+<a class="indexterm" name="id2570255"></a><pre class="programlisting">struct E2kGlobalCatalog;</pre>
+<p>
+<a href="E2kGlobalCatalog.html" title="E2kGlobalCatalog"><span class="type">E2kGlobalCatalog</span></a> manages connections to the Global Catalog server.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2570279"></a><h3>
+<a name="e2k-global-catalog-new"></a>e2k_global_catalog_new ()</h3>
+<a class="indexterm" name="id2570288"></a><pre class="programlisting"><a href="E2kGlobalCatalog.html" title="E2kGlobalCatalog">E2kGlobalCatalog</a>* e2k_global_catalog_new    (const char *server,
+                                             int response_limit,
+                                             const char *user,
+                                             const char *domain,
+                                             const char *password);</pre>
+<p>
+Create an object for communicating with the Windows Global Catalog
+via LDAP.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>server</code></em>&#160;:</span></td>
+<td> the GC server name
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>response_limit</code></em>&#160;:</span></td>
+<td> the maximum number of responses to return from a search
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user</code></em>&#160;:</span></td>
+<td> username to authenticate with
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>domain</code></em>&#160;:</span></td>
+<td> NT domain of <em class="parameter"><code>user</code></em>, or <code class="literal">NULL</code> to autodetect.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>password</code></em>&#160;:</span></td>
+<td> password to authenticate with
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new E2kGlobalCatalog. (This call will always succeed.
+If the passed-in data is bad, it will fail on a later call.)
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2570447"></a><h3>
+<a name="e2k-global-catalog-get-ldap"></a>e2k_global_catalog_get_ldap ()</h3>
+<a class="indexterm" name="id2570456"></a><pre class="programlisting">LDAP*       e2k_global_catalog_get_ldap     (<a href="E2kGlobalCatalog.html" title="E2kGlobalCatalog">E2kGlobalCatalog</a> *gc,
+                                             <a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a> *op);</pre>
+<p>
+Returns a new LDAP handle. The caller must <code class="function">ldap_unbind()</code> it when it
+is done.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>gc</code></em>&#160;:</span></td>
+<td> the global catalog
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>op</code></em>&#160;:</span></td>
+<td> pointer to an initialized <a href="ximian-connector-E2kOperation.html#E2kOperation"><span class="type">E2kOperation</span></a> to use for cancellation
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> an LDAP handle, or <code class="literal">NULL</code> if it can't connect
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2556725"></a><h3>
+<a name="E2kGlobalCatalogStatus"></a>enum E2kGlobalCatalogStatus</h3>
+<a class="indexterm" name="id2556734"></a><pre class="programlisting">typedef enum {
+	E2K_GLOBAL_CATALOG_OK,
+	E2K_GLOBAL_CATALOG_NO_SUCH_USER,
+	E2K_GLOBAL_CATALOG_NO_DATA,
+	E2K_GLOBAL_CATALOG_BAD_DATA,
+	E2K_GLOBAL_CATALOG_EXISTS,
+	E2K_GLOBAL_CATALOG_AUTH_FAILED,
+	E2K_GLOBAL_CATALOG_CANCELLED,
+	E2K_GLOBAL_CATALOG_ERROR
+} E2kGlobalCatalogStatus;
+</pre>
+<p>
+The return status from an <a href="E2kGlobalCatalog.html" title="E2kGlobalCatalog"><span class="type">E2kGlobalCatalog</span></a> function.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_GLOBAL_CATALOG_OK</code></span></td>
+<td>Success
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_GLOBAL_CATALOG_NO_SUCH_USER</code></span></td>
+<td>User does not exist in Global Catalog
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_GLOBAL_CATALOG_NO_DATA</code></span></td>
+<td>User exists, but the requested data does
+not. (Eg, if you ask for the email address of a non-mail-enabled user.)
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_GLOBAL_CATALOG_BAD_DATA</code></span></td>
+<td>Data provided by caller was invalid
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_GLOBAL_CATALOG_EXISTS</code></span></td>
+<td>Entry already exists (eg, when adding a delegate)
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_GLOBAL_CATALOG_AUTH_FAILED</code></span></td>
+<td>Could not authenticate to Global Catalog
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_GLOBAL_CATALOG_CANCELLED</code></span></td>
+<td>User cancelled request
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_GLOBAL_CATALOG_ERROR</code></span></td>
+<td>Other error
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2556890"></a><h3>
+<a name="E2kGlobalCatalogLookupType"></a>enum E2kGlobalCatalogLookupType</h3>
+<a class="indexterm" name="id2556900"></a><pre class="programlisting">typedef enum {
+	E2K_GLOBAL_CATALOG_LOOKUP_BY_EMAIL,
+	E2K_GLOBAL_CATALOG_LOOKUP_BY_DN,
+	E2K_GLOBAL_CATALOG_LOOKUP_BY_LEGACY_EXCHANGE_DN
+} E2kGlobalCatalogLookupType;
+</pre>
+<p>
+This indicates what field to compare the search key against when doing
+a lookup:
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_GLOBAL_CATALOG_LOOKUP_BY_EMAIL</code></span></td>
+<td>Compare against the SMTP email address
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_GLOBAL_CATALOG_LOOKUP_BY_DN</code></span></td>
+<td>Compare against the Active Directory
+Distinguished Name. (This is the fastest search key.)
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_GLOBAL_CATALOG_LOOKUP_BY_LEGACY_EXCHANGE_DN</code></span></td>
+<td>Compare against the
+Exchange 5.5-style DN
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2565722"></a><h3>
+<a name="E2kGlobalCatalogLookupFlags"></a>enum E2kGlobalCatalogLookupFlags</h3>
+<a class="indexterm" name="id2565732"></a><pre class="programlisting">typedef enum {
+	E2K_GLOBAL_CATALOG_LOOKUP_SID                = (1 &lt;&lt; 0),
+	E2K_GLOBAL_CATALOG_LOOKUP_EMAIL              = (1 &lt;&lt; 1),
+	E2K_GLOBAL_CATALOG_LOOKUP_MAILBOX            = (1 &lt;&lt; 2),
+	E2K_GLOBAL_CATALOG_LOOKUP_LEGACY_EXCHANGE_DN = (1 &lt;&lt; 3),
+	E2K_GLOBAL_CATALOG_LOOKUP_DELEGATES          = (1 &lt;&lt; 4),
+	E2K_GLOBAL_CATALOG_LOOKUP_DELEGATORS         = (1 &lt;&lt; 5),
+	E2K_GLOBAL_CATALOG_LOOKUP_QUOTA		     = (1 &lt;&lt; 6),
+	E2K_GLOBAL_CATALOG_LOOKUP_ACCOUNT_CONTROL    = (1 &lt;&lt; 7)
+} E2kGlobalCatalogLookupFlags;
+</pre>
+<p>
+This bitfield is used to indicate what data should be returned from a
+lookup:
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_GLOBAL_CATALOG_LOOKUP_SID</code></span></td>
+<td>Look up the user&#8217;s SID
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_GLOBAL_CATALOG_LOOKUP_EMAIL</code></span></td>
+<td>Look up the user&#8217;s email address
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_GLOBAL_CATALOG_LOOKUP_MAILBOX</code></span></td>
+<td>Look up the location of the user&#8217;s
+Exchange mailbox
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_GLOBAL_CATALOG_LOOKUP_LEGACY_EXCHANGE_DN</code></span></td>
+<td>Look up the user&#8217;s
+Exchange 5.5-style DN
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_GLOBAL_CATALOG_LOOKUP_DELEGATES</code></span></td>
+<td>Look up the list of the user&#8217;s
+Exchange delegates
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_GLOBAL_CATALOG_LOOKUP_DELEGATORS</code></span></td>
+<td>Look up the list of users who
+have made the indicated user their delegate
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_GLOBAL_CATALOG_LOOKUP_QUOTA</code></span></td>
+<td>Look up the user's Exchange quote information
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_GLOBAL_CATALOG_LOOKUP_ACCOUNT_CONTROL</code></span></td>
+<td>
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2565859"></a><h3>
+<a name="E2kGlobalCatalogEntry"></a>E2kGlobalCatalogEntry</h3>
+<a class="indexterm" name="id2565868"></a><pre class="programlisting">typedef struct {
+	char *dn, *display_name;
+	E2kSid *sid;
+	char *email, *exchange_server, *mailbox, *legacy_exchange_dn;
+	GPtrArray *delegates, *delegators;
+	int quota_warn, quota_nosend, quota_norecv; 
+	int user_account_control;
+
+	E2kGlobalCatalogLookupFlags mask;
+} E2kGlobalCatalogEntry;
+</pre>
+<p>
+This represents the returned data from <a href="E2kGlobalCatalog.html#e2k-global-catalog-lookup"><code class="function">e2k_global_catalog_lookup()</code></a> or
+<a href="E2kGlobalCatalog.html#e2k-global-catalog-async-lookup"><code class="function">e2k_global_catalog_async_lookup()</code></a>.
+</p>
+<p>
+The <em class="structfield"><code>dn</code></em>,
+<em class="structfield"><code>display_name</code></em>,
+<em class="structfield"><code>email</code></em>, and
+<em class="structfield"><code>legacy_exchange_dn</code></em> fields will be filled
+regardless of what fields are queried for. Other fields will only be
+filled in based on the <em class="parameter"><code>flags</code></em> passed to the lookup function.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term">char&#160;*<em class="structfield"><code>dn</code></em>;</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term">char&#160;*<em class="structfield"><code>display_name</code></em>;</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><a href="E2kSid.html" title="E2kSid">E2kSid</a>&#160;*<em class="structfield"><code>sid</code></em>;</span></td>
+<td>The SID (Windows Security Identifier) of the user.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term">char&#160;*<em class="structfield"><code>email</code></em>;</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term">char&#160;*<em class="structfield"><code>exchange_server</code></em>;</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term">char&#160;*<em class="structfield"><code>mailbox</code></em>;</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term">char&#160;*<em class="structfield"><code>legacy_exchange_dn</code></em>;</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Pointer-Arrays.html#GPtrArray"
+>GPtrArray</a>&#160;*<em class="structfield"><code>delegates</code></em>;</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Pointer-Arrays.html#GPtrArray"
+>GPtrArray</a>&#160;*<em class="structfield"><code>delegators</code></em>;</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term">int&#160;<em class="structfield"><code>quota_warn</code></em>;</span></td>
+<td>the mailbox size (in kilobytes) at which the user should
+be warned about quota usage
+</td>
+</tr>
+<tr>
+<td>
+<span class="term">int&#160;<em class="structfield"><code>quota_nosend</code></em>;</span></td>
+<td>the mailbox size (in kilobytes) at which the user will
+no longer be allowed to send mail
+</td>
+</tr>
+<tr>
+<td>
+<span class="term">int&#160;<em class="structfield"><code>quota_norecv</code></em>;</span></td>
+<td>the mailbox size (in kilobytes) at which the user will
+no longer be able to receive mail.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term">int&#160;<em class="structfield"><code>user_account_control</code></em>;</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><a href="E2kGlobalCatalog.html#E2kGlobalCatalogLookupFlags">E2kGlobalCatalogLookupFlags</a>&#160;<em class="structfield"><code>mask</code></em>;</span></td>
+<td>indicates which other fields contain valid data
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2566234"></a><h3>
+<a name="e2k-global-catalog-lookup"></a>e2k_global_catalog_lookup ()</h3>
+<a class="indexterm" name="id2566244"></a><pre class="programlisting"><a href="E2kGlobalCatalog.html#E2kGlobalCatalogStatus">E2kGlobalCatalogStatus</a> e2k_global_catalog_lookup
+                                            (<a href="E2kGlobalCatalog.html" title="E2kGlobalCatalog">E2kGlobalCatalog</a> *gc,
+                                             <a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a> *op,
+                                             <a href="E2kGlobalCatalog.html#E2kGlobalCatalogLookupType">E2kGlobalCatalogLookupType</a> type,
+                                             const char *key,
+                                             <a href="E2kGlobalCatalog.html#E2kGlobalCatalogLookupFlags">E2kGlobalCatalogLookupFlags</a> flags,
+                                             <a href="E2kGlobalCatalog.html#E2kGlobalCatalogEntry">E2kGlobalCatalogEntry</a> **entry_p);</pre>
+<p>
+Look up the indicated user in the global catalog and
+return their information in *<em class="parameter"><code>entry_p</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>gc</code></em>&#160;:</span></td>
+<td> the global catalog
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>op</code></em>&#160;:</span></td>
+<td> pointer to an <a href="ximian-connector-E2kOperation.html#E2kOperation"><span class="type">E2kOperation</span></a> to use for cancellation
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>type</code></em>&#160;:</span></td>
+<td> the type of information in <em class="parameter"><code>key</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td> email address or DN to look up
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>flags</code></em>&#160;:</span></td>
+<td> the information to look up
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>entry_p</code></em>&#160;:</span></td>
+<td> pointer to a variable to return the entry in.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the status of the lookup
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2566429"></a><h3>
+<a name="e2k-global-catalog-entry-free"></a>e2k_global_catalog_entry_free()</h3>
+<a class="indexterm" name="id2566440"></a><pre class="programlisting">#define e2k_global_catalog_entry_free(gc, entry)
+</pre>
+<p>
+Frees <em class="parameter"><code>entry</code></em>. (This is currently actually a no-op, because <em class="parameter"><code>gc</code></em> caches
+the data forever.)
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>gc</code></em>&#160;:</span></td>
+<td>the global catalog
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>entry</code></em>&#160;:</span></td>
+<td>an entry
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2566503"></a><h3>
+<a name="E2kGlobalCatalogCallback"></a>E2kGlobalCatalogCallback ()</h3>
+<a class="indexterm" name="id2566512"></a><pre class="programlisting">void        (*E2kGlobalCatalogCallback)     (<a href="E2kGlobalCatalog.html" title="E2kGlobalCatalog">E2kGlobalCatalog</a> *gc,
+                                             <a href="E2kGlobalCatalog.html#E2kGlobalCatalogStatus">E2kGlobalCatalogStatus</a> status,
+                                             <a href="E2kGlobalCatalog.html#E2kGlobalCatalogEntry">E2kGlobalCatalogEntry</a> *entry,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre>
+<p>
+The prototype of the callback function passed in to
+<a href="E2kGlobalCatalog.html#e2k-global-catalog-async-lookup"><code class="function">e2k_global_catalog_async_lookup()</code></a>.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>gc</code></em>&#160;:</span></td>
+<td>the global catalog
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>status</code></em>&#160;:</span></td>
+<td>the result of the lookup
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>entry</code></em>&#160;:</span></td>
+<td>on success, the requested data
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user_data</code></em>&#160;:</span></td>
+<td>the <em class="parameter"><code>user_data</code></em> passed to <a href="E2kGlobalCatalog.html#e2k-global-catalog-async-lookup"><code class="function">e2k_global_catalog_async_lookup()</code></a>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2566647"></a><h3>
+<a name="e2k-global-catalog-async-lookup"></a>e2k_global_catalog_async_lookup ()</h3>
+<a class="indexterm" name="id2566658"></a><pre class="programlisting">void        e2k_global_catalog_async_lookup (<a href="E2kGlobalCatalog.html" title="E2kGlobalCatalog">E2kGlobalCatalog</a> *gc,
+                                             <a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a> *op,
+                                             <a href="E2kGlobalCatalog.html#E2kGlobalCatalogLookupType">E2kGlobalCatalogLookupType</a> type,
+                                             const char *key,
+                                             <a href="E2kGlobalCatalog.html#E2kGlobalCatalogLookupFlags">E2kGlobalCatalogLookupFlags</a> flags,
+                                             <a href="E2kGlobalCatalog.html#E2kGlobalCatalogCallback">E2kGlobalCatalogCallback</a> callback,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre>
+<p>
+Asynchronously look up the indicated user in the global catalog and
+return the requested information to the callback.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>gc</code></em>&#160;:</span></td>
+<td> the global catalog
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>op</code></em>&#160;:</span></td>
+<td> pointer to an <a href="ximian-connector-E2kOperation.html#E2kOperation"><span class="type">E2kOperation</span></a> to use for cancellation
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>type</code></em>&#160;:</span></td>
+<td> the type of information in <em class="parameter"><code>key</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td> email address or DN to look up
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>flags</code></em>&#160;:</span></td>
+<td> the information to look up
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>callback</code></em>&#160;:</span></td>
+<td> the callback to invoke after finding the user
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user_data</code></em>&#160;:</span></td>
+<td> data to pass to callback
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2566849"></a><h3>
+<a name="e2k-global-catalog-add-delegate"></a>e2k_global_catalog_add_delegate ()</h3>
+<a class="indexterm" name="id2566860"></a><pre class="programlisting"><a href="E2kGlobalCatalog.html#E2kGlobalCatalogStatus">E2kGlobalCatalogStatus</a> e2k_global_catalog_add_delegate
+                                            (<a href="E2kGlobalCatalog.html" title="E2kGlobalCatalog">E2kGlobalCatalog</a> *gc,
+                                             <a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a> *op,
+                                             const char *self_dn,
+                                             const char *delegate_dn);</pre>
+<p>
+Attempts to make <em class="parameter"><code>delegate_dn</code></em> a delegate of <em class="parameter"><code>self_dn</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>gc</code></em>&#160;:</span></td>
+<td> the global catalog
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>op</code></em>&#160;:</span></td>
+<td> pointer to an <a href="ximian-connector-E2kOperation.html#E2kOperation"><span class="type">E2kOperation</span></a> to use for cancellation
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>self_dn</code></em>&#160;:</span></td>
+<td> Active Directory DN of the user to add a delegate to
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>delegate_dn</code></em>&#160;:</span></td>
+<td> Active Directory DN of the new delegate
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <code class="literal">E2K_GLOBAL_CATALOG_OK</code> on success,
+<code class="literal">E2K_GLOBAL_CATALOG_NO_SUCH_USER</code> if <em class="parameter"><code>self_dn</code></em> is invalid,
+<code class="literal">E2K_GLOBAL_CATALOG_BAD_DATA</code> if <em class="parameter"><code>delegate_dn</code></em> is invalid,
+<code class="literal">E2K_GLOBAL_CATALOG_EXISTS</code> if <em class="parameter"><code>delegate_dn</code></em> is already a delegate,
+<code class="literal">E2K_GLOBAL_CATALOG_ERROR</code> on other errors.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2567053"></a><h3>
+<a name="e2k-global-catalog-remove-delegate"></a>e2k_global_catalog_remove_delegate ()</h3>
+<a class="indexterm" name="id2567065"></a><pre class="programlisting"><a href="E2kGlobalCatalog.html#E2kGlobalCatalogStatus">E2kGlobalCatalogStatus</a> e2k_global_catalog_remove_delegate
+                                            (<a href="E2kGlobalCatalog.html" title="E2kGlobalCatalog">E2kGlobalCatalog</a> *gc,
+                                             <a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a> *op,
+                                             const char *self_dn,
+                                             const char *delegate_dn);</pre>
+<p>
+Attempts to remove <em class="parameter"><code>delegate_dn</code></em> as a delegate of <em class="parameter"><code>self_dn</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>gc</code></em>&#160;:</span></td>
+<td> the global catalog
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>op</code></em>&#160;:</span></td>
+<td> pointer to an <a href="ximian-connector-E2kOperation.html#E2kOperation"><span class="type">E2kOperation</span></a> to use for cancellation
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>self_dn</code></em>&#160;:</span></td>
+<td> Active Directory DN of the user to remove a delegate from
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>delegate_dn</code></em>&#160;:</span></td>
+<td> Active Directory DN of the delegate to remove
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <code class="literal">E2K_GLOBAL_CATALOG_OK</code> on success,
+<code class="literal">E2K_GLOBAL_CATALOG_NO_SUCH_USER</code> if <em class="parameter"><code>self_dn</code></em> is invalid,
+<code class="literal">E2K_GLOBAL_CATALOG_NO_DATA</code> if <em class="parameter"><code>delegate_dn</code></em> is not a delegate of <em class="parameter"><code>self_dn</code></em>,
+<code class="literal">E2K_GLOBAL_CATALOG_ERROR</code> on other errors.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2567252"></a><h2>See Also</h2>
+<p>
+<a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfig"><span class="type">E2kAutoconfig</span></a>,
+<a href="E2kSid.html" title="E2kSid"><span class="type">E2kSid</span></a>
+</p>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="E2kContext.html"><b>&lt;&lt;&#160;E2kContext</b></a></td>
+<td align="right"><a accesskey="n" href="ximian-connector-E2kOperation.html"><b>E2kOperation&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

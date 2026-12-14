@@ -1,0 +1,55 @@
+/* $Id: href.hg,v 1.11 2002/04/01 16:54:26 murrayc Exp $ */
+
+
+/* href.hg
+ * 
+ * Copyright (C) 1999 The Gtk-- Development Team
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Library General Public
+ * License as published by the Free Software Foundation; either
+ * version 2 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Library General Public License for more details.
+ *
+ * You should have received a copy of the GNU Library General Public
+ * License along with this library; if not, write to the Free
+ * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ */
+
+#include <gtkmm/button.h>
+#include <libgnomeui/gnome-href.h>
+_DEFS(libgnomeuimm,libgnomeui)
+_PINCLUDE(gtkmm/private/button_p.h)
+
+namespace Gnome
+{
+
+namespace UI
+{
+
+class HRef : public Gtk::Button
+{
+  _CLASS_GTKOBJECT(HRef, GnomeHRef, GNOME_HREF, Gtk::Button, GtkButton)
+  _IGNORE(gnome_href_construct, gnome_href_set_label, gnome_href_get_label)
+public:
+  HRef(const Glib::ustring& url, const Glib::ustring& label);
+  HRef(const Glib::ustring& url);
+
+  _WRAP_METHOD(void set_url(const Glib::ustring& url), gnome_href_set_url)
+  _WRAP_METHOD(Glib::ustring get_url() const, gnome_href_get_url)
+  _WRAP_METHOD(void set_text(const Glib::ustring& text), gnome_href_set_text)
+  _WRAP_METHOD(Glib::ustring get_text() const, gnome_href_get_text)
+
+  _WRAP_PROPERTY("url", Glib::ustring)
+  _WRAP_PROPERTY("text", Glib::ustring)
+};
+
+} /* namespace UI */
+} //namespace Gnome
+
+
+

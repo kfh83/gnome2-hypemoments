@@ -1,0 +1,804 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>e2k-utils</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual">
+<link rel="up" href="ch03.html" title="libexchange public API reference">
+<link rel="prev" href="ximian-connector-e2k-kerberos.html" title="e2k-kerberos">
+<link rel="next" href="ximian-connector-e2k-xml-utils.html" title="e2k-xml-utils">
+<meta name="generator" content="GTK-Doc V1.3 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="chapter" href="ch02.html" title="Implementation of Connector Features">
+<link rel="chapter" href="ch03.html" title="libexchange public API reference">
+<link rel="chapter" href="ch04.html" title="libexchange private API reference">
+<link rel="chapter" href="ch05.html" title="libxntlm API reference">
+<link rel="chapter" href="ch06.html" title="libexchange vaporware API reference">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="ximian-connector-e2k-kerberos.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch03.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual</th>
+<td><a accesskey="n" href="ximian-connector-e2k-xml-utils.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="ximian-connector-e2k-utils"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">e2k-utils</span></h2>
+<p>e2k-utils &#8212; Random utility functions</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+time_t      <a href="ximian-connector-e2k-utils.html#e2k-parse-timestamp">e2k_parse_timestamp</a>             (const char *timestamp);
+char*       <a href="ximian-connector-e2k-utils.html#e2k-make-timestamp">e2k_make_timestamp</a>              (time_t when);
+char*       <a href="ximian-connector-e2k-utils.html#e2k-make-timestamp-rfc822">e2k_make_timestamp_rfc822</a>       (time_t when);
+
+time_t      <a href="ximian-connector-e2k-utils.html#e2k-systime-to-time-t">e2k_systime_to_time_t</a>           (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a> systime);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a>     <a href="ximian-connector-e2k-utils.html#e2k-systime-from-time-t">e2k_systime_from_time_t</a>         (time_t tt);
+time_t      <a href="ximian-connector-e2k-utils.html#e2k-filetime-to-time-t">e2k_filetime_to_time_t</a>          (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint64"
+>guint64</a> filetime);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint64"
+>guint64</a>     <a href="ximian-connector-e2k-utils.html#e2k-filetime-from-time-t">e2k_filetime_from_time_t</a>        (time_t tt);
+
+char*       <a href="ximian-connector-e2k-utils.html#e2k-lf-to-crlf">e2k_lf_to_crlf</a>                  (const char *in);
+char*       <a href="ximian-connector-e2k-utils.html#e2k-crlf-to-lf">e2k_crlf_to_lf</a>                  (const char *in);
+
+char*       <a href="ximian-connector-e2k-utils.html#e2k-strdup-with-trailing-slash">e2k_strdup_with_trailing_slash</a>  (const char *path);
+
+const char* <a href="ximian-connector-e2k-utils.html#e2k-entryid-to-dn">e2k_entryid_to_dn</a>               (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *entryid);
+
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gint"
+>gint</a>        <a href="ximian-connector-e2k-utils.html#e2k-ascii-strcase-equal">e2k_ascii_strcase_equal</a>         (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gconstpointer"
+>gconstpointer</a> v,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gconstpointer"
+>gconstpointer</a> v2);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a>       <a href="ximian-connector-e2k-utils.html#e2k-ascii-strcase-hash">e2k_ascii_strcase_hash</a>          (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gconstpointer"
+>gconstpointer</a> v);
+
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ximian-connector-e2k-utils.html#e2k-restriction-folders-only">e2k_restriction_folders_only</a>    (<a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a> *rn);
+
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a>* <a href="ximian-connector-e2k-utils.html#e2k-entryid-generate-oneoff">e2k_entryid_generate_oneoff</a>     (const char *display_name,
+                                             const char *email,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> unicode);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a>* <a href="ximian-connector-e2k-utils.html#e2k-entryid-generate-local">e2k_entryid_generate_local</a>      (const char *exchange_dn);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a>* <a href="ximian-connector-e2k-utils.html#e2k-entryid-generate-contact">e2k_entryid_generate_contact</a>    (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *contact_entryid,
+                                             int nth_address);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a>* <a href="ximian-connector-e2k-utils.html#e2k-search-key-generate">e2k_search_key_generate</a>         (const char *addrtype,
+                                             const char *address);
+
+char*       <a href="ximian-connector-e2k-utils.html#e2k-entryid-to-permanenturl">e2k_entryid_to_permanenturl</a>     (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *entryid,
+                                             const char *base_uri);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a>* <a href="ximian-connector-e2k-utils.html#e2k-permanenturl-to-entryid">e2k_permanenturl_to_entryid</a>     (const char *permanenturl);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2589489"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2589500"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2589506"></a><h3>
+<a name="e2k-parse-timestamp"></a>e2k_parse_timestamp ()</h3>
+<a class="indexterm" name="id2589516"></a><pre class="programlisting">time_t      e2k_parse_timestamp             (const char *timestamp);</pre>
+<p>
+Converts <em class="parameter"><code>timestamp</code></em> to a <code class="literal">time_t</code> value. <em class="parameter"><code>timestamp</code></em> must be in one
+of the two ISO8601 variants used by Exchange.
+</p>
+<p>
+Note that the timestamps used (in most contexts) by Exchange have
+millisecond resolution, so converting them to <code class="literal">time_t</code> loses
+resolution. Since ISO8601 timestamps can be compared using
+<code class="function">strcmp()</code>, it is often best to keep them as strings.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>timestamp</code></em>&#160;:</span></td>
+<td> an ISO8601 timestamp returned by the Exchange server
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the <code class="literal">time_t</code> corresponding to <em class="parameter"><code>timestamp</code></em>, or -1 on
+error.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2589630"></a><h3>
+<a name="e2k-make-timestamp"></a>e2k_make_timestamp ()</h3>
+<a class="indexterm" name="id2589640"></a><pre class="programlisting">char*       e2k_make_timestamp              (time_t when);</pre>
+<p>
+Creates an ISO8601 timestamp (in an format acceptable to Exchange)
+corresponding to <em class="parameter"><code>when</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>when</code></em>&#160;:</span></td>
+<td> the <code class="literal">time_t</code> to convert to an ISO8601 timestamp
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the timestamp, which the caller must free.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2577237"></a><h3>
+<a name="e2k-make-timestamp-rfc822"></a>e2k_make_timestamp_rfc822 ()</h3>
+<a class="indexterm" name="id2577246"></a><pre class="programlisting">char*       e2k_make_timestamp_rfc822       (time_t when);</pre>
+<p>
+Creates an RFC822 Date header value corresponding to <em class="parameter"><code>when</code></em>, in the
+locale timezone.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>when</code></em>&#160;:</span></td>
+<td> the <code class="literal">time_t</code> to convert to an RFC822 timestamp
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the timestamp, which the caller must free.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2577318"></a><h3>
+<a name="e2k-systime-to-time-t"></a>e2k_systime_to_time_t ()</h3>
+<a class="indexterm" name="id2577327"></a><pre class="programlisting">time_t      e2k_systime_to_time_t           (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a> systime);</pre>
+<p>
+Converts the MAPI PT_SYSTIME value <em class="parameter"><code>systime</code></em> to a corresponding
+<code class="literal">time_t</code> value (assuming it is within the valid range of a <code class="literal">time_t</code>).</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>systime</code></em>&#160;:</span></td>
+<td> a MAPI PT_SYSTIME value (minutes since Windows epoch)
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a <code class="literal">time_t</code> corresponding to <em class="parameter"><code>systime</code></em>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2577419"></a><h3>
+<a name="e2k-systime-from-time-t"></a>e2k_systime_from_time_t ()</h3>
+<a class="indexterm" name="id2577428"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a>     e2k_systime_from_time_t         (time_t tt);</pre>
+<p>
+Converts the <code class="literal">time_t</code> value <em class="parameter"><code>tt</code></em> to a corresponding MAPI PT_SYSTIME
+value, losing some precision if <em class="parameter"><code>tt</code></em> does not fall on a minute
+boundary.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>tt</code></em>&#160;:</span></td>
+<td> a <code class="literal">time_t</code> value
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the Windows systime value corresponding to <em class="parameter"><code>tt</code></em>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2593020"></a><h3>
+<a name="e2k-filetime-to-time-t"></a>e2k_filetime_to_time_t ()</h3>
+<a class="indexterm" name="id2593029"></a><pre class="programlisting">time_t      e2k_filetime_to_time_t          (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint64"
+>guint64</a> filetime);</pre>
+<p>
+Converts the Windows FILETIME value <em class="parameter"><code>filetime</code></em> to a corresponding
+<code class="literal">time_t</code> value (assuming it is within the valid range of a <code class="literal">time_t</code>),
+truncating to a second boundary.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>filetime</code></em>&#160;:</span></td>
+<td> a Windows FILETIME value (100ns intervals since
+Windows epoch)
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a <code class="literal">time_t</code> corresponding to <em class="parameter"><code>filetime</code></em>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2593111"></a><h3>
+<a name="e2k-filetime-from-time-t"></a>e2k_filetime_from_time_t ()</h3>
+<a class="indexterm" name="id2593119"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint64"
+>guint64</a>     e2k_filetime_from_time_t        (time_t tt);</pre>
+<p>
+Converts the <code class="literal">time_t</code> value <em class="parameter"><code>tt</code></em> to a corresponding Windows FILETIME
+value.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>tt</code></em>&#160;:</span></td>
+<td> a <code class="literal">time_t</code> value
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the Windows FILETIME value corresponding to <em class="parameter"><code>tt</code></em>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2593204"></a><h3>
+<a name="e2k-lf-to-crlf"></a>e2k_lf_to_crlf ()</h3>
+<a class="indexterm" name="id2593214"></a><pre class="programlisting">char*       e2k_lf_to_crlf                  (const char *in);</pre>
+<p>
+Creates a copy of <em class="parameter"><code>in</code></em> with all LFs converted to CRLFs.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>in</code></em>&#160;:</span></td>
+<td> input text in UNIX ("\n") format
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the converted text, which the caller must free.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2593281"></a><h3>
+<a name="e2k-crlf-to-lf"></a>e2k_crlf_to_lf ()</h3>
+<a class="indexterm" name="id2593291"></a><pre class="programlisting">char*       e2k_crlf_to_lf                  (const char *in);</pre>
+<p>
+Creates a copy of <em class="parameter"><code>in</code></em> with all CRLFs converted to LFs. (Actually,
+it just strips CRs, so any raw CRs will be removed.)</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>in</code></em>&#160;:</span></td>
+<td> input text in network ("\r\n") format
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the converted text, which the caller must free.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2593360"></a><h3>
+<a name="e2k-strdup-with-trailing-slash"></a>e2k_strdup_with_trailing_slash ()</h3>
+<a class="indexterm" name="id2593369"></a><pre class="programlisting">char*       e2k_strdup_with_trailing_slash  (const char *path);</pre>
+<p>
+Copies <em class="parameter"><code>path</code></em>, appending a "/" to it if and only if it did not
+already end in "/".</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>path</code></em>&#160;:</span></td>
+<td> a URI or path
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the path, which the caller must free
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2593437"></a><h3>
+<a name="e2k-entryid-to-dn"></a>e2k_entryid_to_dn ()</h3>
+<a class="indexterm" name="id2593447"></a><pre class="programlisting">const char* e2k_entryid_to_dn               (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *entryid);</pre>
+<p>
+Finds an Exchange 5.5 DN inside a binary entryid property (such as
+<span class="type">PR_STORE_ENTRYID</span> or an element of <span class="type">PR_DELEGATES_ENTRYIDS</span>).</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>entryid</code></em>&#160;:</span></td>
+<td> an Exchange entryid
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the entryid, which is a pointer into <em class="parameter"><code>entryid</code></em>'s data.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2593529"></a><h3>
+<a name="e2k-ascii-strcase-equal"></a>e2k_ascii_strcase_equal ()</h3>
+<a class="indexterm" name="id2593538"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gint"
+>gint</a>        e2k_ascii_strcase_equal         (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gconstpointer"
+>gconstpointer</a> v,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gconstpointer"
+>gconstpointer</a> v2);</pre>
+<p>
+ASCII-case-insensitive comparison function for use with <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Hash-Tables.html#GHashTable"
+><span class="type">GHashTable</span></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>v</code></em>&#160;:</span></td>
+<td> a string
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>v2</code></em>&#160;:</span></td>
+<td> another string
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <code class="literal">TRUE</code> if <em class="parameter"><code>v</code></em> and <em class="parameter"><code>v2</code></em> are ASCII-case-insensitively
+equal, <code class="literal">FALSE</code> if not.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2593652"></a><h3>
+<a name="e2k-ascii-strcase-hash"></a>e2k_ascii_strcase_hash ()</h3>
+<a class="indexterm" name="id2593660"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a>       e2k_ascii_strcase_hash          (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gconstpointer"
+>gconstpointer</a> v);</pre>
+<p>
+ASCII-case-insensitive hash function for use with <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Hash-Tables.html#GHashTable"
+><span class="type">GHashTable</span></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>v</code></em>&#160;:</span></td>
+<td> a string
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> An ASCII-case-insensitive hashing of <em class="parameter"><code>v</code></em>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2593735"></a><h3>
+<a name="e2k-restriction-folders-only"></a>e2k_restriction_folders_only ()</h3>
+<a class="indexterm" name="id2593746"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e2k_restriction_folders_only    (<a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a> *rn);</pre>
+<p>
+Examines <em class="parameter"><code>rn</code></em>, and determines if it can only return folders</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>rn</code></em>&#160;:</span></td>
+<td> a restriction
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <code class="literal">TRUE</code> if <em class="parameter"><code>rn</code></em> will cause only folders to be returned
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2593826"></a><h3>
+<a name="e2k-entryid-generate-oneoff"></a>e2k_entryid_generate_oneoff ()</h3>
+<a class="indexterm" name="id2593836"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a>* e2k_entryid_generate_oneoff     (const char *display_name,
+                                             const char *email,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> unicode);</pre>
+<p>
+Constructs a "one-off" ENTRYID value that can be used as a MAPI
+recipient (eg, for a message forwarding server-side rule),
+corresponding to <em class="parameter"><code>display_name</code></em> and <em class="parameter"><code>email</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>display_name</code></em>&#160;:</span></td>
+<td> the display name of the user
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>email</code></em>&#160;:</span></td>
+<td> the email address
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>unicode</code></em>&#160;:</span></td>
+<td> <code class="literal">TRUE</code> to generate a Unicode ENTRYID (in which case
+<em class="parameter"><code>display_name</code></em> should be UTF-8), <code class="literal">FALSE</code> for an ASCII ENTRYID.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the recipient ENTRYID
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2593971"></a><h3>
+<a name="e2k-entryid-generate-local"></a>e2k_entryid_generate_local ()</h3>
+<a class="indexterm" name="id2593981"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a>* e2k_entryid_generate_local      (const char *exchange_dn);</pre>
+<p>
+Constructs an ENTRYID value that can be used as a MAPI
+recipient (eg, for a message forwarding server-side rule),
+corresponding to the local user identified by <em class="parameter"><code>exchange_dn</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>exchange_dn</code></em>&#160;:</span></td>
+<td> the Exchange 5.5-style DN of the local user
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the recipient ENTRYID
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2594050"></a><h3>
+<a name="e2k-entryid-generate-contact"></a>e2k_entryid_generate_contact ()</h3>
+<a class="indexterm" name="id2594061"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a>* e2k_entryid_generate_contact    (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *contact_entryid,
+                                             int nth_address);</pre>
+<p>
+Constructs an ENTRYID value that can be used as a MAPI recipient
+(eg, for a message forwarding server-side rule), corresponding to
+the Contacts folder entry identified by <em class="parameter"><code>contact_entryid</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>contact_entryid</code></em>&#160;:</span></td>
+<td> the <span class="type">PR_ENTRYID</span> of an item in the user's Contacts
+folder.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>nth_address</code></em>&#160;:</span></td>
+<td> which of the contact's email addresses to use.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the recipient ENTRYID
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2594160"></a><h3>
+<a name="e2k-search-key-generate"></a>e2k_search_key_generate ()</h3>
+<a class="indexterm" name="id2594168"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a>* e2k_search_key_generate         (const char *addrtype,
+                                             const char *address);</pre>
+<p>
+Constructs a PR_SEARCH_KEY value for <em class="parameter"><code>address</code></em></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>addrtype</code></em>&#160;:</span></td>
+<td> the type of <em class="parameter"><code>address</code></em> (usually "SMTP" or "EX")
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>address</code></em>&#160;:</span></td>
+<td> the address data
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the search key
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2594261"></a><h3>
+<a name="e2k-entryid-to-permanenturl"></a>e2k_entryid_to_permanenturl ()</h3>
+<a class="indexterm" name="id2594270"></a><pre class="programlisting">char*       e2k_entryid_to_permanenturl     (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *entryid,
+                                             const char *base_uri);</pre>
+<p>
+Creates a permanenturl based on <em class="parameter"><code>entryid</code></em> and <em class="parameter"><code>base_uri</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>entryid</code></em>&#160;:</span></td>
+<td> an ENTRYID (specifically, a PR_SOURCE_KEY)
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>base_uri</code></em>&#160;:</span></td>
+<td> base URI of the store containing <em class="parameter"><code>entryid</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the permanenturl, which the caller must free.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2594372"></a><h3>
+<a name="e2k-permanenturl-to-entryid"></a>e2k_permanenturl_to_entryid ()</h3>
+<a class="indexterm" name="id2594381"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a>* e2k_permanenturl_to_entryid     (const char *permanenturl);</pre>
+<p>
+Creates an ENTRYID (specifically, a PR_SOURCE_KEY) based on
+<em class="parameter"><code>permanenturl</code></em></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>permanenturl</code></em>&#160;:</span></td>
+<td> an Exchange permanenturl
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the entryid
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="ximian-connector-e2k-kerberos.html"><b>&lt;&lt;&#160;e2k-kerberos</b></a></td>
+<td align="right"><a accesskey="n" href="ximian-connector-e2k-xml-utils.html"><b>e2k-xml-utils&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

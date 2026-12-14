@@ -1,0 +1,5032 @@
+# Slovak translation of GnomeMeeting.
+# Copyright (C) 2002 Free Software Foundation, Inc.
+# Martin Lacko <lacko@host.sk>, 2002.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: GnomeMeeting\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-03-07 11:39+0100\n"
+"PO-Revision-Date: 2002-07-05 22:15+0200\n"
+"Last-Translator: Martin Lacko <lacko@host.sk>\n"
+"Language-Team: Slovak <sk-i18n@lists.linux.sk>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 0.9.6\n"
+
+#. Add the window icon and title
+#: gnomemeeting.desktop.in.h:1 src/main_window.cpp:3717
+#: src/main_window.cpp:3909
+msgid "GnomeMeeting"
+msgstr "GnomeMeeting"
+
+#: gnomemeeting.desktop.in.h:2
+msgid "Talk to people over the Internet"
+msgstr ""
+
+#: gnomemeeting.desktop.in.h:3
+#, fuzzy
+msgid "Videoconferencing"
+msgstr "Videokanál:  Posielam"
+
+#: gnomemeeting.schemas.in.in.h:1
+msgid "1: 56Kbps, 2: ISDN, 3:DSL, 4: LAN, 5: Custom"
+msgstr "1: 56Kbps, 2: ISDN, 3:DSL, 4: LAN, 5: Vlastn8"
+
+#: gnomemeeting.schemas.in.in.h:2
+msgid "Address of public IP detector"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:3
+msgid "Always forward calls to the given host"
+msgstr "V¾dy presmerova» hovory zadanému hostiteµovi"
+
+#: gnomemeeting.schemas.in.in.h:4
+#, fuzzy
+msgid "Audio input device"
+msgstr "Audio zariadenia"
+
+#: gnomemeeting.schemas.in.in.h:5
+#, fuzzy
+msgid "Audio output device"
+msgstr "Audio zariadenia"
+
+#: gnomemeeting.schemas.in.in.h:6
+#, fuzzy
+msgid "Audio plugin"
+msgstr "Audio prehrávaè"
+
+#: gnomemeeting.schemas.in.in.h:7
+#, fuzzy
+msgid "Automatic echo cancellation"
+msgstr "Automatické ru¹enie ozveny"
+
+#: gnomemeeting.schemas.in.in.h:8 src/pref_window.cpp:716
+msgid "Automatically clear the text chat at the end of calls"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:9 src/pref_window.cpp:784
+msgid ""
+"Automatically reject or forward incoming calls if no answer is given after "
+"the specified amount of time (in seconds)"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:10
+msgid ""
+"Automatically switch to fullscreen for images displayed in the main GUI at "
+"the beginning of the call"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:11
+msgid "Change the control panel section"
+msgstr "Zmeni» sekciu kontrolného panela"
+
+#: gnomemeeting.schemas.in.in.h:12
+#, fuzzy
+msgid ""
+"Change the control panel section (4 means that the control panel is off)"
+msgstr ""
+"Zmeni» sekciu kontrolného panela (3 znamená vypnutie kontrolného panela)"
+
+#: gnomemeeting.schemas.in.in.h:13
+#, fuzzy
+msgid ""
+"Choose the number of blocks (that have not changed) transmitted with each "
+"frame. These blocks fill in the background"
+msgstr ""
+"Tu si mô¾ete vybra» poèet blokov (nezmenených), prená¹aných s ka¾dým "
+"záberom. Tieto bloky budú vyplnené na pozadí."
+
+#: gnomemeeting.schemas.in.in.h:14
+msgid "Clear inactive calls"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:15 src/addressbook_window.cpp:974
+msgid "Comment"
+msgstr "Komentár"
+
+#: gnomemeeting.schemas.in.in.h:16
+#, fuzzy
+msgid ""
+"Connection will be established in Fast Start mode. Fast Start is a new way "
+"to start calls faster that was introduced in H.323v2. It is not supported by "
+"Netmeeting and using both Fast Start and H.245 Tunnelling can crash some "
+"versions of Netmeeting"
+msgstr ""
+"Spojenie bolo naviazané v re¾ime Rýchleho ¹tartu. Rýchly ¹tart je nový "
+"spôsob spú¹»ania hovorov rýchlej¹ie, ako tomu bolo v H.323v2. Nie je "
+"podporovaný Netmeetingom a pou¾itie oboch: rýchleho ¹tartu a H.245 "
+"tunellingu mô¾e spôsobi» pád niektorých verzií Netmeetingu."
+
+#: gnomemeeting.schemas.in.in.h:17
+msgid "Country code"
+msgstr "Kód krajiny"
+
+#: gnomemeeting.schemas.in.in.h:18
+msgid "DTMF sending"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:19
+#, fuzzy
+msgid "Display a popup window when receiving a call"
+msgstr "Pri príchode hovoru zobrazi» vyskakujúce okno"
+
+#: gnomemeeting.schemas.in.in.h:20
+#, fuzzy
+msgid "E-mail address"
+msgstr "E-mailová adresa"
+
+#: gnomemeeting.schemas.in.in.h:21
+#, fuzzy
+msgid "Enable 'Fast Start'"
+msgstr "Povoli» rýchly ¹tart"
+
+#: gnomemeeting.schemas.in.in.h:22
+#, fuzzy
+msgid "Enable H.245 tunnelling"
+msgstr "Zapnú» H.245 tunnelling"
+
+#: gnomemeeting.schemas.in.in.h:23
+#, fuzzy
+msgid "Enable IP checking"
+msgstr "Sprístupni» registráciu"
+
+#: gnomemeeting.schemas.in.in.h:24
+#, fuzzy
+msgid "Enable IP translation"
+msgstr "Povoli» obmedzenie pre FPS"
+
+#: gnomemeeting.schemas.in.in.h:25
+#, fuzzy
+msgid "Enable STUN Support"
+msgstr "Povoli» rýchly ¹tart"
+
+#: gnomemeeting.schemas.in.in.h:26
+msgid "Enable bilinear filtering on displayed video"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:27
+msgid "Enable early H.245"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:28
+msgid ""
+"Enable or disable bilinear interpolation when rendering video images (this "
+"has no effect in fullscreen mode)"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:29
+#, fuzzy
+msgid "Enable registering"
+msgstr "Sprístupni» registráciu"
+
+#: gnomemeeting.schemas.in.in.h:30
+#, fuzzy
+msgid "Enable silence detection"
+msgstr "Zapnutá tichá detekcia"
+
+#: gnomemeeting.schemas.in.in.h:31
+#, fuzzy
+msgid "Enable video reception"
+msgstr "Zapnutá tichá detekcia"
+
+#: gnomemeeting.schemas.in.in.h:32
+#, fuzzy
+msgid "Enable video transmission"
+msgstr "Zapnú» videoprenos"
+
+#: gnomemeeting.schemas.in.in.h:33
+#, fuzzy
+msgid "Enter a comment about yourself for the user directory"
+msgstr "Tu mô¾ete napísa» nieèo o sebe pre ILS adresáre."
+
+#: gnomemeeting.schemas.in.in.h:34
+msgid ""
+"Enter a valid URL to connect to a web application that outputs the public IP "
+"of your host"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:35
+msgid ""
+"Enter the public IP of your NAT/PAT router if you want to use IP "
+"translation. If you are registered to ils.seconix.com, GnomeMeeting will "
+"automatically fetch the public IP using the ILS service"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:36 src/pref_window.cpp:663
+#, fuzzy
+msgid "Enter your e-mail address"
+msgstr "Zadajte va¹u e-mailovú adresu."
+
+#: gnomemeeting.schemas.in.in.h:37 src/pref_window.cpp:649
+#, fuzzy
+msgid "Enter your first name"
+msgstr "Zadajte va¹e meno."
+
+#: gnomemeeting.schemas.in.in.h:38
+#, fuzzy
+msgid "Enter your last name"
+msgstr "Zadajte va¹e priezvisko."
+
+#: gnomemeeting.schemas.in.in.h:39
+msgid "Enter your location (country or city) for the user directory"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:40
+#, fuzzy
+msgid "First name"
+msgstr "Meno"
+
+#: gnomemeeting.schemas.in.in.h:41
+#, fuzzy
+msgid "Forward calls to host"
+msgstr "Presmerova» hovory na hostiteµa:"
+
+#: gnomemeeting.schemas.in.in.h:42
+msgid "Forward calls to the given host if busy"
+msgstr "Pri zaneprázdnenosti presmerova» hovor na zadaného hostiteµa"
+
+#: gnomemeeting.schemas.in.in.h:43
+msgid "Forward calls to the given host if no answer"
+msgstr "Pri neodpovedaní presmerova» hovor na zadaného hostiteµa"
+
+#: gnomemeeting.schemas.in.in.h:44 src/pref_window.cpp:986
+msgid "Gatekeeper ID"
+msgstr "ID sprostredkovateåa"
+
+#: gnomemeeting.schemas.in.in.h:45
+#, fuzzy
+msgid "Gatekeeper alias"
+msgstr "Alias pre sprostredkovateåa: "
+
+#: gnomemeeting.schemas.in.in.h:46
+#, fuzzy
+msgid "Gatekeeper alias as primary alias"
+msgstr "Alias pre sprostredkovateåa: "
+
+#: gnomemeeting.schemas.in.in.h:47 src/pref_window.cpp:985
+msgid "Gatekeeper host"
+msgstr "Sprostredkovateåský hostiteå"
+
+#: gnomemeeting.schemas.in.in.h:48
+#, fuzzy
+msgid "Gatekeeper password"
+msgstr "Sprostredkovateåský hostiteå"
+
+#: gnomemeeting.schemas.in.in.h:49
+#, fuzzy
+msgid "Gateway/proxy host"
+msgstr "Sprostredkovateåský hostiteå"
+
+#: gnomemeeting.schemas.in.in.h:50 src/pref_window.cpp:701
+#, fuzzy
+msgid ""
+"If enabled, GnomeMeeting will start hidden provided that the notification "
+"area is present in the GNOME panel"
+msgstr ""
+"Ak je zapnuté, GnomeMeeting sa spustí ako skrytý. Musíte zapnú» dokovací "
+"priestor."
+
+#: gnomemeeting.schemas.in.in.h:51
+#, fuzzy
+msgid ""
+"If enabled, a popup window will be displayed when receiving an incoming call"
+msgstr "Ak je zapnuté, tak sa zobrazí okno pri prichádzajúcom hovore"
+
+#: gnomemeeting.schemas.in.in.h:52
+#, fuzzy
+msgid ""
+"If enabled, all incoming calls will be forwarded to the host that is "
+"specified in the field below"
+msgstr ""
+"Ak je zapnuté, tak budú v¹etky prichádzajúce hovory v¾dy presmerované na "
+"hostiteµa, ktorý je zadaný v nasledujúcom políèku."
+
+#: gnomemeeting.schemas.in.in.h:53
+#, fuzzy
+msgid ""
+"If enabled, all incoming calls will be forwarded to the host that is "
+"specified in the field below if you already are in a call or if you are in "
+"Do Not Disturb mode"
+msgstr ""
+"Ak je zapnuté, tak v¹etky prichádzajúco hovory budú presmerované na "
+"hostiteµa zadaného v nasledujúcom políèku, ak práve máte hovor, alebo ak ste "
+"v re¾ime Nevyru¹ova»."
+
+#: gnomemeeting.schemas.in.in.h:54
+#, fuzzy
+msgid ""
+"If enabled, all incoming calls will be forwarded to the host that is "
+"specified in the field below if you do not answer the call"
+msgstr ""
+"Ak je zapnuté, tak v¹etky prichádzajúce hovory budú presmerované na "
+"hostiteµa, ktorý je zadaný v nasledujúcom políèku, ak nebudete odpoveda» na "
+"hovor."
+
+#: gnomemeeting.schemas.in.in.h:55
+#, fuzzy
+msgid "If enabled, allows video to be received during a call"
+msgstr "Ak je zapnuté, tak sa zobrazí okno pri prichádzajúcom hovore"
+
+#: gnomemeeting.schemas.in.in.h:56 src/pref_window.cpp:780
+msgid ""
+"If enabled, calls for which no audio and video has been received in the last "
+"30 seconds are automatically cleared"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:57
+#, fuzzy
+msgid "If enabled, register with the selected user directory"
+msgstr "Ak je zapnuté, povolí sa registrácia vo vybranom LDAP adresári"
+
+#: gnomemeeting.schemas.in.in.h:58 src/pref_window.cpp:699
+#, fuzzy
+msgid ""
+"If enabled, the splash screen will be displayed when GnomeMeeting starts"
+msgstr ""
+"Pri zapnutom políèku sa zobrazuje úvodná obrozovka poèas spú¹»ania programu."
+
+#: gnomemeeting.schemas.in.in.h:59 src/pref_window.cpp:716
+#, fuzzy
+msgid ""
+"If enabled, the text chat will automatically be cleared at the end of calls"
+msgstr "Pri zapnutom políèku sa zobrazuje okno chatu po spustení programu."
+
+#: gnomemeeting.schemas.in.in.h:60
+#, fuzzy
+msgid "If enabled, use silence detection with the GSM and G.711 codecs"
+msgstr "Zapnú»/vypnú» tichú detekciu pre kodeky zalo¾ené na GSM a G.711."
+
+#: gnomemeeting.schemas.in.in.h:61
+#, fuzzy
+msgid "If enabled, video is transmitted during a call"
+msgstr "Zapnú» videoprenos pre hovory"
+
+#: gnomemeeting.schemas.in.in.h:62
+msgid ""
+"If enabled, your details are shown to people browsing the user directory. If "
+"disabled, you are not visible to users browsing the user directory, but they "
+"can still use the callto URL to call you"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:63
+#, fuzzy
+msgid "Incoming call mode"
+msgstr "Prichádzajúci hovor"
+
+#: gnomemeeting.schemas.in.in.h:64
+msgid "Kind of network selected in the druid"
+msgstr "Druh siete vybranej v sprievodcovi"
+
+#: gnomemeeting.schemas.in.in.h:65
+msgid "Last name"
+msgstr "Priezvisko"
+
+#: gnomemeeting.schemas.in.in.h:66
+#, fuzzy
+msgid "Listen port"
+msgstr "Naèúvací port"
+
+#: gnomemeeting.schemas.in.in.h:67
+#, fuzzy
+msgid "Local video window size"
+msgstr "Oba (lokálne video v novom okne)"
+
+#: gnomemeeting.schemas.in.in.h:68 src/addressbook_window.cpp:1028
+msgid "Location"
+msgstr "Umiestenie"
+
+#: gnomemeeting.schemas.in.in.h:69
+#, fuzzy
+msgid "Maximum jitter buffer"
+msgstr "Nestály buffer"
+
+#: gnomemeeting.schemas.in.in.h:70
+#, fuzzy
+msgid "Maximum video bandwidth"
+msgstr "Obmedzi» ¹írku pásma na"
+
+#: gnomemeeting.schemas.in.in.h:71
+#, fuzzy
+msgid "Minimum jitter buffer"
+msgstr "Nestály buffer"
+
+#: gnomemeeting.schemas.in.in.h:72
+#, fuzzy
+msgid "Minimum transmitted video quality"
+msgstr "Prenosová video kvalita"
+
+#: gnomemeeting.schemas.in.in.h:73
+msgid "Missed calls history"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:74
+msgid "No answer timeout"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:75
+msgid "Number of frames for G.711"
+msgstr "Poèet záberov pre G.711"
+
+#: gnomemeeting.schemas.in.in.h:76
+msgid "Number of frames for GSM"
+msgstr "Poèet záberov pre GSM"
+
+#: gnomemeeting.schemas.in.in.h:77
+msgid "Number of frames transmitted in each packet for the G.711 codec"
+msgstr "Poèet záberov prenesených v ka¾dom pakete pre G.711 kodek"
+
+#: gnomemeeting.schemas.in.in.h:78
+msgid "Number of frames transmitted in each packet for the GSM codec"
+msgstr "Poèet záberov prenesených v ka¾dom pakete pre GSM kodek"
+
+#: gnomemeeting.schemas.in.in.h:79
+msgid "Output device type"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:80 src/pref_window.cpp:709
+msgid "Place windows displaying video above other windows during calls"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:81
+msgid "Placed calls history"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:82 src/pref_window.cpp:1855
+msgid "Play busy tone"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:83 src/pref_window.cpp:1846
+msgid "Play ring tone"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:84 src/pref_window.cpp:1837
+#, fuzzy
+msgid "Play sound on incoming calls"
+msgstr "Vyskakujúce okno pri prichádzajúcom hovore"
+
+#: gnomemeeting.schemas.in.in.h:85
+#, fuzzy
+msgid "Position of the local video window"
+msgstr "Oba (lokálne video v novom okne)"
+
+#: gnomemeeting.schemas.in.in.h:86
+msgid "Position on the screen of the PC-To-Phone window"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:87
+msgid "Position on the screen of the address book window"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:88
+msgid "Position on the screen of the calls history window"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:89
+msgid "Position on the screen of the druid window"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:90
+msgid "Position on the screen of the log window"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:91
+#, fuzzy
+msgid "Position on the screen of the main window"
+msgstr "Ukáza» µavý panel naµavo od hlavného okna"
+
+#: gnomemeeting.schemas.in.in.h:92
+msgid "Position on the screen of the preferences window"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:93
+msgid "Public IP of the NAT/PAT router"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:94
+#, fuzzy
+msgid "Received calls history"
+msgstr "Prijatá videokvalita bude:"
+
+#: gnomemeeting.schemas.in.in.h:95
+#, fuzzy
+msgid "Registering method"
+msgstr "Registraèná metóda:"
+
+#: gnomemeeting.schemas.in.in.h:96
+#, fuzzy
+msgid "Registration timeout"
+msgstr "Registraèná metóda:"
+
+#: gnomemeeting.schemas.in.in.h:97
+msgid "Remote video window position"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:98
+#, fuzzy
+msgid "Remote video window size"
+msgstr "Vzdialený video-snímok"
+
+#: gnomemeeting.schemas.in.in.h:99
+msgid "Revision of the schema file"
+msgstr "Revízia súboru schém"
+
+#: gnomemeeting.schemas.in.in.h:100 src/pref_window.cpp:1118
+#, fuzzy
+msgid "Select the audio input device to use"
+msgstr "Zadajte zariadenie audio-prehrávaèa, ktoré chcete pou¾i»."
+
+#: gnomemeeting.schemas.in.in.h:101 src/pref_window.cpp:1111
+#, fuzzy
+msgid "Select the audio output device to use"
+msgstr "Zadajte zariadenie audio-prehrávaèa, ktoré chcete pou¾i»."
+
+#: gnomemeeting.schemas.in.in.h:102
+msgid "Select the audio output device to use for the ring sound event."
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:103 src/pref_window.cpp:1195
+msgid ""
+"Select the format for video cameras (does not apply to most USB cameras)"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:104 src/pref_window.cpp:1193
+#, fuzzy
+msgid ""
+"Select the transmitted video size: Small (QCIF 176x144) or Large (CIF "
+"352x288)"
+msgstr "Vyberte prenosovú veµkos» videa: QCIF (malá) alebo CIF (veµká)."
+
+#: gnomemeeting.schemas.in.in.h:105 src/pref_window.cpp:1187
+msgid ""
+"Select the video input device to use. If an error occurs when using this "
+"device a test picture will be transmitted."
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:106
+msgid "Show chat window"
+msgstr "Ukáza» okno rozhovoru"
+
+#: gnomemeeting.schemas.in.in.h:107
+msgid "Show my details to other registered users"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:108
+msgid "Show splash screen at startup"
+msgstr "Ukáza» úvodnú obrazovku"
+
+#: gnomemeeting.schemas.in.in.h:109
+msgid "Show the chat window in the main window"
+msgstr "Ukáza» okno rozhovoru v hlavnom okne"
+
+#: gnomemeeting.schemas.in.in.h:110
+msgid "Size of the PC-To-Phone window"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:111
+msgid "Size of the address book window"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:112
+msgid "Size of the calls history window"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:113
+msgid "Size of the druid window"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:114
+msgid "Size of the log window"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:115
+msgid "Size of the preferences window"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:116
+#, fuzzy
+msgid "Start hidden"
+msgstr "Spusti» skryté"
+
+#: gnomemeeting.schemas.in.in.h:117 src/main_window.cpp:1143
+#: src/main_window.cpp:1649 src/main_window.cpp:1674
+#, fuzzy
+msgid "Switch to fullscreen"
+msgstr "©írka obrázku pre celú obrazovku."
+
+#: gnomemeeting.schemas.in.in.h:118
+msgid "TCP port range"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:119
+msgid "The Audio Codecs List"
+msgstr "Zoznam audio kodekov"
+
+#: gnomemeeting.schemas.in.in.h:120 src/pref_window.cpp:1126
+msgid ""
+"The Automatic Echo Cancellation level: Off, Low, Medium, High, Automatic "
+"Gain Compensation. Choosing Automatic Gain Compensation modulates the volume "
+"for best quality."
+msgstr ""
+"Úroveò automatického ru¹enia ozvien: vypnutá, nízka, stredná, vysoká, "
+"automatické porovnávanie. Vybratím automatického porovnávania, zabezpeèíte "
+"výber najlep¹ej kvality."
+
+#: gnomemeeting.schemas.in.in.h:121 src/pref_window.cpp:999
+#, fuzzy
+msgid ""
+"The Gatekeeper alias to use when registering (string, or E164 ID if only "
+"0123456789#)"
+msgstr ""
+"Alias sprostredkovateåa, ktorý bude pou¾itý pri registrácii (re»azec alebo "
+"E164 ID ak iba 0123456789#)."
+
+#: gnomemeeting.schemas.in.in.h:122 src/pref_window.cpp:997
+#, fuzzy
+msgid "The Gatekeeper host to register with"
+msgstr "Sprostredkovateåský hostiteå, u ktorého sa chcete zaregistrova»."
+
+#: gnomemeeting.schemas.in.in.h:123 src/pref_window.cpp:995
+#, fuzzy
+msgid "The Gatekeeper identifier to register with"
+msgstr "Identifikátor sprostredkovateåa, u ktorého sa chcete zaregistrova»."
+
+#: gnomemeeting.schemas.in.in.h:124 src/pref_window.cpp:1002
+#, fuzzy
+msgid ""
+"The Gatekeeper password to use for H.235 authentication to the Gatekeeper"
+msgstr "Metóda registrácie u sprostredkovateµa"
+
+#: gnomemeeting.schemas.in.in.h:125 src/pref_window.cpp:1027
+msgid ""
+"The Gateway host is the host to use to do H.323 calls through a gateway that "
+"will relay calls"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:126
+msgid "The STUN Server"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:127 src/pref_window.cpp:1059
+msgid ""
+"The STUN server to use for STUN Support. STUN is a technic that permits to "
+"go through some types of NAT gateways."
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:128
+msgid ""
+"The audio plugin that will be used to detect the devices and manage them"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:129
+msgid "The busy tone sound"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:130
+msgid ""
+"The chosen sound will be played at the end of calls or calling somebody who "
+"is busy, if enabled"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:131
+#, fuzzy
+msgid "The chosen sound will be played on incoming calls, if enabled"
+msgstr "Ak je zapnuté, tak sa prehrá zvuk pri prichádzajúcom hovore."
+
+#: gnomemeeting.schemas.in.in.h:132
+msgid "The chosen sound will be played when calling somebody, if enabled"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:133
+msgid "The default video view"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:134
+msgid ""
+"The default video view (0: Local, 1: Remote, 2: Both incrusted, 3: Both with "
+"local video in a separate window, 4: Both)"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:135
+msgid "The history of the last 100 missed calls"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:136
+msgid "The history of the last 100 placed calls"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:137
+msgid "The history of the last 100 received calls"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:138 src/pref_window.cpp:755
+#, fuzzy
+msgid "The host where calls should be forwarded to in the cases selected above"
+msgstr ""
+"Vyberte hostiteµa, na ktorého budú presmerúvané hovory podµa "
+"predchádzajúcich mo¾ností"
+
+#: gnomemeeting.schemas.in.in.h:139 src/pref_window.cpp:1198
+msgid ""
+"The image to transmit if \"Picture\" is selected as video plugin or if the "
+"opening of the device fails. Leave blank to use the default GnomeMeeting "
+"logo."
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:140
+#, fuzzy
+msgid "The incoming call sound"
+msgstr "Zvuk prichádzajúceho hovoru"
+
+#: gnomemeeting.schemas.in.in.h:141
+msgid "The local zoom value"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:142
+#, fuzzy
+msgid "The maximum jitter buffer size for audio reception (in ms)"
+msgstr "Nestály buffer pre audio príjem v ms"
+
+#: gnomemeeting.schemas.in.in.h:143
+msgid ""
+"The maximum video bandwidth in kbytes/s. The video quality and the number of "
+"transmitted frames per second will be dynamically adjusted above their "
+"minimum during calls to try to minimize the bandwidth to the given value"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:144
+#, fuzzy
+msgid "The minimum jitter buffer size for audio reception (in ms)"
+msgstr "Nestály buffer pre audio príjem v ms"
+
+#: gnomemeeting.schemas.in.in.h:146
+#, fuzzy, no-c-format
+msgid ""
+"The minimum transmitted video quality to keep when trying to minimize the "
+"used bandwidth: choose 100% on a LAN for the best quality, 1% being the "
+"worst quality"
+msgstr ""
+"Tu si mô¾ete vybra» prenosovú videokvalitu: vyberte 100% pre LAN (najlep¹ia "
+"kvalita), 1% je najhor¹ia kvalita."
+
+#: gnomemeeting.schemas.in.in.h:147 src/pref_window.cpp:1128
+msgid ""
+"The output device type is the type of device connected to your Quicknet "
+"card. It can be either a POTS (Plain Old Telephone System) or a headset."
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:148
+msgid ""
+"The port to listen to for incoming connections. GnomeMeeting needs to be "
+"restarted for the new value to take effect."
+msgstr ""
+"Port, na ktorom sa budú naèúva» prichádzajúce hovory. Pri zmene tejto "
+"hodnoty musíte re¹tartova» GnomeMeeting."
+
+#: gnomemeeting.schemas.in.in.h:149
+msgid "The position of the local video window"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:150
+msgid "The position of the remote video window"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:151
+msgid ""
+"The prefix that will be used to save pictures of the conversation. That "
+"prefix is followed by the snapshot number."
+msgstr ""
+"Predpona, ktorá bude pou¾ítá na ulo¾enie obrázkov rozhovoru. Predpona bude "
+"nasledovaná èíslom snímku."
+
+#: gnomemeeting.schemas.in.in.h:152
+msgid ""
+"The range of TCP ports beside the listen_port that GnomeMeeting will use for "
+"the H.245 channel. You can change the TCP port range if you are using IP "
+"translation and if you need to have several GnomeMeeting running behind your "
+"NAT/PAT router. GnomeMeeting needs to be restarted for the new values to "
+"take effect. This port range has no effect if both participants to the "
+"conference are using H.245 Tunneling."
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:153
+msgid ""
+"The range of UDP ports that GnomeMeeting will use for RTP (audio and video "
+"communication channels). You can change the UDP port range if you are using "
+"IP translation and if you need to have several GnomeMeeting running behind "
+"your NAT/PAT router. GnomeMeeting needs to be restarted for the new values "
+"to take effect."
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:154
+msgid ""
+"The range of UDP ports that GnomeMeeting will use when registering to "
+"gatekeepers. You can change the UDP port range if you are using IP "
+"translation and if you need to have several GnomeMeeting running behind your "
+"NAT/PAT router. GnomeMeeting needs to be restarted for the new values to "
+"take effect. This port range has no effect if you are not registering to a "
+"gatekeeper."
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:155 src/pref_window.cpp:1010
+#, fuzzy
+msgid "The registering method to use"
+msgstr "Pou¾i» registraènú metódu"
+
+#: gnomemeeting.schemas.in.in.h:156
+msgid "The remote zoom value"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:157
+msgid "The ring tone sound"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:158
+msgid "The save prefix"
+msgstr "Ukladaná predpona"
+
+#: gnomemeeting.schemas.in.in.h:159
+#, fuzzy
+msgid "The size of the local video window"
+msgstr "Oba (lokálne video v novom okne)"
+
+#: gnomemeeting.schemas.in.in.h:160
+msgid "The size of the remote video window"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:161
+msgid ""
+"The sound that will be played at the end of calls or when calling somebody "
+"who is busy, if enabled"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:162
+#, fuzzy
+msgid "The sound that will be played on incoming calls, if enabled"
+msgstr "Ak je zapnuté, tak sa prehrá zvuk pri prichádzajúcom hovore."
+
+#: gnomemeeting.schemas.in.in.h:163
+msgid "The sound that will be played when calling somebody, if enabled"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:164 src/pref_window.cpp:1006
+msgid ""
+"The time after which GnomeMeeting will renew its registration with the "
+"gatekeeper"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:165
+#, fuzzy
+msgid "The two-letter country code of your country (e.g.: BE, UK, FR, DE, ...)"
+msgstr "Dvojznakový kód va¹ej krajiny (napr.: SK, CZ, UK, FR,..)."
+
+#: gnomemeeting.schemas.in.in.h:166
+#, fuzzy
+msgid "The user directory server to register with"
+msgstr "XDAP server, kde sa chcete registrova»."
+
+#: gnomemeeting.schemas.in.in.h:167 src/pref_window.cpp:1191
+#, fuzzy
+msgid "The video channel number to use (to select camera, tv or other sources)"
+msgstr "Zadajte èíslo videokanálu, ktorý chcete pou¾i» (kamera, tv,...)."
+
+#: gnomemeeting.schemas.in.in.h:168 src/pref_window.cpp:1175
+msgid ""
+"The video plugin that will be used to detect the devices and manage them"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:169
+msgid ""
+"The way to react to incoming calls: 0 displays a popup, 1 automatically "
+"answers the call, 2 automatically rejects the call and 3 forwards the call "
+"to the given URL, if any"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:170
+msgid "The zoom value"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:171
+msgid ""
+"The zoom value to apply to images displayed in the local video window (can "
+"be 0.50, 1.00, or 2.00)"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:172
+msgid ""
+"The zoom value to apply to images displayed in the main GUI (can be 0.50, "
+"1.00, or 2.00)"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:173
+msgid ""
+"The zoom value to apply to images displayed in the remote video window (can "
+"be 0.50, 1.00, or 2.00)"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:174
+#, fuzzy
+msgid ""
+"This enables H.245 Tunnelling mode. In H.245 Tunnelling mode H.245 messages "
+"are encapsulated into the the H.225 channel (port 1720). This saves one TCP "
+"connection during calls. H.245 Tunnelling was introduced in H.323v2 and "
+"Netmeeting does not support it. Using both Fast Start and H.245 Tunnelling "
+"can crash some versions of Netmeeting."
+msgstr ""
+"Týmto sprístupníte re¾m H.245 tunellingu. v re¾ime H.245 tunellingu sú H.245 "
+"správy zapúzdrené v H.225 kanáli (port 1720). Týmto zabezpeèíte bezpeèný "
+"náhodný TCP port poèas hovoru. H.245 tunelling bol uvedený v H.323v2 a "
+"Netmeeting ho nepodporuje. Pou¾itím oboch Rýchleho ¹tartu a H.245 tunellingu "
+"mô¾ete zhodi» niektoré verzie Netmeetingu."
+
+#: gnomemeeting.schemas.in.in.h:175 src/pref_window.cpp:963
+#, fuzzy
+msgid "This enables H.245 early in the setup"
+msgstr "Týmto zapnete re¾im H.245 tunnellingu."
+
+#: gnomemeeting.schemas.in.in.h:176
+msgid ""
+"This enables IP checking from seconix.com and fills the IP in the public IP "
+"of the NAT/PAT gateway field of GnomeMeeting. The returned IP is only used "
+"when IP Translation is enabled. If you disable IP checking, you will have to "
+"manually enter the IP of your gateway in the GnomeMeeting preferences"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:177
+msgid ""
+"This enables IP translation. IP translation is useful if GnomeMeeting is "
+"running behind a NAT/PAT router. You have to put the public IP of the router "
+"in the field below. If you are registered to ils.seconix.com, GnomeMeeting "
+"will automatically fetch the public IP using the ILS service. If your router "
+"natively supports H.323, you can disable this"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:178 src/pref_window.cpp:1057
+msgid ""
+"This enables STUN Support. STUN is a technic that permits to go through some "
+"types of NAT gateways."
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:179
+msgid ""
+"This permits to set the mode for DTMFs sending. The values can be \"All"
+"\" (0), \"None\" (1), \"rfc2833\" (2), \"Signal\" (3) or \"String\" (4) "
+"(default is \"All\"). Choosing other values than \"All\", \"String\" or "
+"\"rfc2833\" disables the Text Chat"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:180
+#, fuzzy
+msgid "Transmitted background blocks"
+msgstr "Prenesené bloky pozadia:"
+
+#: gnomemeeting.schemas.in.in.h:181
+msgid "UDP port range"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:182
+msgid "Use the gateway"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:183 src/pref_window.cpp:1029
+msgid "Use the specified gateway to do calls"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:184
+msgid ""
+"Use this option to ensure the above alias is used as the primary alias when "
+"registering with a gatekeeper. This may be required if your gatekeeper can "
+"only perform authentication using the first alias in the list"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:185
+#, fuzzy
+msgid "User directory"
+msgstr "®iaden adresár"
+
+#: gnomemeeting.schemas.in.in.h:186
+msgid "Version"
+msgstr "Verzia"
+
+#: gnomemeeting.schemas.in.in.h:187
+#, fuzzy
+msgid "Video channel"
+msgstr "Video kanál"
+
+#: gnomemeeting.schemas.in.in.h:188
+#, fuzzy
+msgid "Video format"
+msgstr "Video formát"
+
+#: gnomemeeting.schemas.in.in.h:189
+#, fuzzy
+msgid "Video image"
+msgstr "Veµkos» videa"
+
+#: gnomemeeting.schemas.in.in.h:190
+#, fuzzy
+msgid "Video input device"
+msgstr "Video zariadenie"
+
+#: gnomemeeting.schemas.in.in.h:191
+#, fuzzy
+msgid "Video plugin"
+msgstr "Videokvalita "
+
+#: gnomemeeting.schemas.in.in.h:192
+#, fuzzy
+msgid "Video preview"
+msgstr "Video-uká¾ka"
+
+#: gnomemeeting.schemas.in.in.h:193
+#, fuzzy
+msgid "Video size"
+msgstr "Veµkos» videa"
+
+#: lib/about/gnome-about.c:203
+msgid "Credits"
+msgstr ""
+
+#: lib/about/gnome-about.c:235
+msgid "Written by"
+msgstr ""
+
+#: lib/about/gnome-about.c:250
+msgid "Documented by"
+msgstr ""
+
+#: lib/about/gnome-about.c:265
+msgid "Translated by"
+msgstr ""
+
+#. Add the credits button
+#: lib/about/gnome-about.c:326
+#, fuzzy
+msgid "C_redits"
+msgstr "_Upravi»"
+
+#: lib/about/gnome-about.c:407
+msgid "Authors"
+msgstr ""
+
+#: lib/about/gnome-about.c:408
+msgid "List of authors of the programs"
+msgstr ""
+
+#: lib/about/gnome-about.c:421
+msgid "Documenter entry"
+msgstr ""
+
+#: lib/about/gnome-about.c:422
+msgid "A single documenter entry"
+msgstr ""
+
+#: lib/about/gnome-about.c:518
+#, c-format
+msgid "About %s"
+msgstr ""
+
+#: lib/dialog.c:254
+msgid "Do not show this dialog again"
+msgstr "Tento dialóg u¾ nezobrazova»"
+
+#: lib/gm_conf-gconf.c:155
+#, fuzzy
+msgid ""
+"An error has happened in the configuration backend.\n"
+"Maybe some of your settings won't be saved."
+msgstr ""
+"V konfiguraènej zálohe nastala chyba \n"
+"Niektoré z va¹ich nastavení nebudú pravdepodobne ulo¾ené"
+
+#: lib/stats_drawing_area.c:362
+#, c-format
+msgid "Total: %.2f MB"
+msgstr ""
+
+#: lib/contacts/gm_contacts-zeroconf.cpp:309
+msgid "Contacts Near Me"
+msgstr ""
+
+#: src/addressbook_window.cpp:774
+msgid "Contact collision"
+msgstr ""
+
+#: src/addressbook_window.cpp:776
+#, c-format
+msgid ""
+"Another contact with the same speed dial already exists in your address "
+"book:\n"
+"\n"
+"<b>Name</b>: %s\n"
+"<b>URL</b>: %s\n"
+"<b>Speed Dial</b>: %s\n"
+msgstr ""
+
+#: src/addressbook_window.cpp:776 src/addressbook_window.cpp:778
+#: src/druid.cpp:1838 src/pref_window.cpp:948
+msgid "None"
+msgstr ""
+
+#: src/addressbook_window.cpp:778
+#, c-format
+msgid ""
+"Another contact with similar information already exists in your address "
+"book:\n"
+"\n"
+"<b>Name</b>: %s\n"
+"<b>URL</b>: %s\n"
+"<b>Speed Dial</b>: %s\n"
+"\n"
+"Do you still want to add the contact?"
+msgstr ""
+
+#. Translators: This is "S" as in "Status"
+#: src/addressbook_window.cpp:949
+msgid "S"
+msgstr ""
+
+#: src/addressbook_window.cpp:960 src/pref_window.cpp:509
+msgid "Name"
+msgstr "Názov"
+
+#: src/addressbook_window.cpp:988 src/calls_history_window.cpp:737
+msgid "Software"
+msgstr ""
+
+#: src/addressbook_window.cpp:1002
+msgid "URL"
+msgstr ""
+
+#: src/addressbook_window.cpp:1016
+msgid "E-Mail"
+msgstr "E-mail"
+
+#: src/addressbook_window.cpp:1042
+msgid "Categories"
+msgstr ""
+
+#: src/addressbook_window.cpp:1056
+msgid "Speed Dial"
+msgstr ""
+
+#: src/addressbook_window.cpp:1089
+msgid "Name contains"
+msgstr ""
+
+#: src/addressbook_window.cpp:1093
+msgid "URL contains"
+msgstr ""
+
+#: src/addressbook_window.cpp:1099
+msgid "Belongs to category"
+msgstr ""
+
+#: src/addressbook_window.cpp:1474 src/addressbook_window.cpp:1504
+#: src/addressbook_window.cpp:2276 src/calls_history_window.cpp:284
+msgid "C_all Contact"
+msgstr ""
+
+#: src/addressbook_window.cpp:1479 src/addressbook_window.cpp:1509
+msgid "_Copy URL to clipboard"
+msgstr ""
+
+#: src/addressbook_window.cpp:1486 src/addressbook_window.cpp:1544
+#: src/addressbook_window.cpp:2262
+msgid "_Properties"
+msgstr ""
+
+#: src/addressbook_window.cpp:1493 src/addressbook_window.cpp:1551
+#: src/addressbook_window.cpp:2257
+msgid "_Delete"
+msgstr ""
+
+#: src/addressbook_window.cpp:1516 src/addressbook_window.cpp:2286
+#: src/calls_history_window.cpp:291
+msgid "Add Contact to _Address Book"
+msgstr ""
+
+#: src/addressbook_window.cpp:1776
+#, fuzzy, c-format
+msgid "Error while fetching users list from %s"
+msgstr "Poèas pripájania k ILS adresáru %s, port %s sa vyskytla chyba"
+
+#: src/addressbook_window.cpp:1780
+#, c-format
+msgid "Found %d user in %s"
+msgid_plural "Found %d users in %s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/addressbook_window.cpp:1784
+#, c-format
+msgid "Found %d user in %s for a total of %d users"
+msgid_plural "Found %d users in %s for a total of %d users"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/addressbook_window.cpp:2221
+msgid "Address Book"
+msgstr ""
+
+#: src/addressbook_window.cpp:2248
+msgid "_File"
+msgstr "_Súbor"
+
+#: src/addressbook_window.cpp:2250
+msgid "New _Address Book"
+msgstr ""
+
+#: src/addressbook_window.cpp:2269 src/main_window.cpp:1018
+msgid "_Close"
+msgstr ""
+
+#: src/addressbook_window.cpp:2274
+#, fuzzy
+msgid "C_ontact"
+msgstr "Pripoji»"
+
+#: src/addressbook_window.cpp:2282
+#, fuzzy
+msgid "New _Contact"
+msgstr "_Pripoji»"
+
+#: src/addressbook_window.cpp:2359
+msgid "Remote Contacts"
+msgstr ""
+
+#: src/addressbook_window.cpp:2367
+msgid "Local Contacts"
+msgstr ""
+
+#: src/addressbook_window.cpp:2490
+#, fuzzy
+msgid "Edit the Contact Information"
+msgstr "Osobné údaje"
+
+#: src/addressbook_window.cpp:2511 src/addressbook_window.cpp:2971
+#, fuzzy
+msgid "Name:"
+msgstr "Názov"
+
+#: src/addressbook_window.cpp:2531
+msgid "URL:"
+msgstr ""
+
+#: src/addressbook_window.cpp:2551
+#, fuzzy
+msgid "Email:"
+msgstr "E-mail"
+
+#: src/addressbook_window.cpp:2572
+msgid "Speed Dial:"
+msgstr ""
+
+#: src/addressbook_window.cpp:2594
+msgid "Categories:"
+msgstr ""
+
+#: src/addressbook_window.cpp:2619
+#, fuzzy
+msgid "Local Addressbook:"
+msgstr "E-mailová adresa:"
+
+#: src/addressbook_window.cpp:2780 src/addressbook_window.cpp:3274
+#, fuzzy
+msgid "Missing information"
+msgstr "Osobné údaje"
+
+#: src/addressbook_window.cpp:2780
+msgid ""
+"Please make sure to provide at least a full name or an URL for the contact."
+msgstr ""
+
+#: src/addressbook_window.cpp:2824
+#, c-format
+msgid "Are you sure you want to delete %s from %s?"
+msgstr ""
+
+#: src/addressbook_window.cpp:2950
+msgid "Edit an address book"
+msgstr ""
+
+#: src/addressbook_window.cpp:2951
+msgid "Add an address book"
+msgstr ""
+
+#: src/addressbook_window.cpp:2996
+msgid "Type:"
+msgstr ""
+
+#: src/addressbook_window.cpp:3003
+msgid "Local"
+msgstr "Lokálny"
+
+#: src/addressbook_window.cpp:3008
+#, fuzzy
+msgid "Remote LDAP"
+msgstr "Vzdialený"
+
+#: src/addressbook_window.cpp:3013
+#, fuzzy
+msgid "Remote ILS"
+msgstr "Vzdialený"
+
+#: src/addressbook_window.cpp:3046
+#, fuzzy
+msgid "Hostname:"
+msgstr "Priezvisko"
+
+#: src/addressbook_window.cpp:3069
+msgid "Port:"
+msgstr ""
+
+#: src/addressbook_window.cpp:3094
+msgid "Base DN:"
+msgstr ""
+
+#: src/addressbook_window.cpp:3117
+#, fuzzy
+msgid "Search Scope:"
+msgstr "Hµadanie ukonèené!"
+
+#: src/addressbook_window.cpp:3124
+msgid "Subtree"
+msgstr ""
+
+#: src/addressbook_window.cpp:3129
+msgid "One Level"
+msgstr ""
+
+#: src/addressbook_window.cpp:3161
+#, fuzzy
+msgid "Search Attribute:"
+msgstr "Filter pre hµadanie"
+
+#: src/addressbook_window.cpp:3274
+msgid "Please make sure to fill in all requested fields."
+msgstr ""
+
+#: src/addressbook_window.cpp:3317
+#, c-format
+msgid "Are you sure you want to delete %s and all its contacts?"
+msgstr ""
+
+#: src/bonobo_component.cpp:114
+#, fuzzy
+msgid "Cannot run GnomeMeeting"
+msgstr "_O programe GnomeMeeting"
+
+#: src/bonobo_component.cpp:114
+msgid ""
+"GnomeMeeting is already running, if you want it to call a given callto or "
+"h323 URL, please use \"gnomemeeting -c URL\"."
+msgstr ""
+
+#: src/bonobo_component.cpp:167
+msgid ""
+"It appears that you do not have gnomemeeting.server installed in a valid "
+"location. Factory mode disabled.\n"
+msgstr ""
+"Vypadá to, ¾e nemáte nastavený gnomemeeting server na správne umiestnenie. "
+"Výrobný re¾im vypnutý.\n"
+
+#: src/bonobo_component.cpp:171
+#, fuzzy
+msgid ""
+"Error registering GnomeMeeting with the activation service; factory mode "
+"disabled.\n"
+msgstr ""
+"Chyba pri registrácii gnomemeetingu s aktivaènou slu¾bou; výrobný re¾im "
+"vypnutý.\n"
+
+#: src/bonobo_component.cpp:211
+msgid "Failed to retrieve gnomemeeting server from activation server\n"
+msgstr "Nepodarilo sa nájs» gnomemeeting server z aktivaèného servera\n"
+
+#: src/callbacks.cpp:119
+#, fuzzy
+msgid "Code contributors:"
+msgstr "Kód úèastníkov:"
+
+#: src/callbacks.cpp:133
+msgid "Artwork:"
+msgstr ""
+
+#: src/callbacks.cpp:137
+msgid "Contributors:"
+msgstr "Úèastníci:"
+
+#. Translators: Please write translator credits here, and
+#. * seperate names with \n
+#: src/callbacks.cpp:173
+msgid "translator_credits"
+msgstr "Martin Lacko <lacko@host.sk>"
+
+#. Translators: Please test to see if your translation
+#. * looks OK and fits within the box
+#: src/callbacks.cpp:184
+msgid ""
+"GnomeMeeting is full-featured H.323 compatible videoconferencing, VoIP and "
+"IP-Telephony application that allows you to make audio and video calls to "
+"remote users with H.323 hardware or software."
+msgstr ""
+
+#: src/calls_history_window.cpp:646
+#, fuzzy
+msgid "Received Calls"
+msgstr "Prijímam %s"
+
+#: src/calls_history_window.cpp:646
+msgid "Placed Calls"
+msgstr ""
+
+#: src/calls_history_window.cpp:646
+msgid "Missed Calls"
+msgstr ""
+
+#: src/calls_history_window.cpp:658 src/main_window.cpp:1164 src/tray.cpp:302
+#, fuzzy
+msgid "Calls History"
+msgstr "História"
+
+#: src/calls_history_window.cpp:701
+#, fuzzy
+msgid "Date"
+msgstr "Aktualizova»"
+
+#: src/calls_history_window.cpp:709
+#, fuzzy
+msgid "Remote User"
+msgstr "Vzdialený"
+
+#: src/calls_history_window.cpp:718
+msgid "Call Duration"
+msgstr ""
+
+#: src/calls_history_window.cpp:728
+msgid "Call End Reason"
+msgstr ""
+
+#. shouldn't happen...
+#: src/chat_window.cpp:240
+#, c-format
+msgid "---- Call begins at %s\n"
+msgstr ""
+
+#. prepare the message to be displayed
+#: src/chat_window.cpp:275
+#, c-format
+msgid "---- Call ends at %s\n"
+msgstr ""
+
+#: src/chat_window.cpp:408
+msgid "Open URI"
+msgstr ""
+
+#: src/chat_window.cpp:411 src/chat_window.cpp:427
+#, fuzzy
+msgid "Copy Link Location"
+msgstr "Umiestenie"
+
+#: src/chat_window.cpp:423
+#, fuzzy
+msgid "Connect to"
+msgstr "Pripoji»"
+
+#: src/chat_window.cpp:425
+msgid "Add to Address Book"
+msgstr ""
+
+#: src/chat_window.cpp:445
+msgid "Copy Equation"
+msgstr ""
+
+#: src/chat_window.cpp:460
+#, fuzzy
+msgid "Send message:"
+msgstr "Posla» správu:"
+
+#: src/config-tool-i18n.h:1
+msgid "YES"
+msgstr "Áno"
+
+#: src/config-tool-i18n.h:2
+msgid "Sorry, this script won't work while GnomeMeeting is running"
+msgstr "Prepáète, ale skript nebude pracova», pokým bude spustený GnomeMeeting"
+
+#: src/config-tool-i18n.h:3
+msgid "  WARNING!!!"
+msgstr "  VAROVANIE!!!"
+
+#: src/config-tool-i18n.h:4
+msgid ""
+"  This script will delete all user GnomeMeeting configuration,\n"
+"  including preferences that may be important! \n"
+"  The GConf daemon will be shut down, so make sure you have no\n"
+"  applications depending on it running.\n"
+"\n"
+"  Do you really want to do this?\n"
+"\n"
+"  If so, say \"YES\".\n"
+"\n"
+msgstr ""
+"  Tento skript vyma¾e v¹etkých pou¾ívateµov z nastavenia GnomeMeetingu,\n"
+"  vrátane mo¾ností, ktoré mô¾u by» dôle¾ité!\n"
+"  GConf démon bude zastavený, uistite sa preto, ¾e nemáte spustené "
+"programy,\n"
+"  ktoré ho vyu¾ívajú.\n"
+"\n"
+"  Naozaj to chcete urobi»?\n"
+"\n"
+"  Ak áno, odpovedzte \"Áno\".\n"
+"\n"
+
+#: src/config-tool-i18n.h:5
+msgid "Removing $HOME/.gconf/apps/gnomemeeting"
+msgstr "Vymazávam $HOME/.gconf/apps/gnomemeeting"
+
+#: src/config-tool-i18n.h:6 src/config-tool-i18n.h:11
+#: src/config-tool-i18n.h:13
+msgid "Shutting down GConf daemon"
+msgstr "Zastavujem GConf démona"
+
+#: src/config-tool-i18n.h:7
+msgid "...Done."
+msgstr "...Hotovo."
+
+#: src/config-tool-i18n.h:8
+msgid "Leaving configuration alone."
+msgstr "Ponechávam konfiguráciu."
+
+#: src/config-tool-i18n.h:9
+msgid "Have a nice day."
+msgstr "Prajem pekný deò."
+
+#: src/config-tool-i18n.h:10
+msgid ""
+"  The GConf daemon will be shut down, so make sure you have no\n"
+"  applications depending on it running.\n"
+"\n"
+"  Do you really want to do this?\n"
+"\n"
+"  If so, say \"YES\".\n"
+"\n"
+msgstr ""
+"  GConf démon bude ukonèený, preto sa uistite, ¾e nemáte\n"
+"  ¾iadne aplikácie, ktoré by boli od neho závislé.\n"
+"\n"
+"  Naozaj to chcete urobi»?\n"
+"\n"
+"  Ak áno, odpovedzte \"Áno\".\n"
+"\n"
+
+#: src/config-tool-i18n.h:12
+msgid "Removing schemas"
+msgstr "Vymazávam schémy"
+
+#: src/config-tool-i18n.h:14
+msgid "Installing schemas"
+msgstr "In¹talujem schémy"
+
+#: src/config-tool-i18n.h:15
+msgid ""
+"CRITICAL ERROR -- Schema installation failed.\n"
+"Most probably you have the GConf daemon running as root.\n"
+"\n"
+"Run \"gnomemeeting-config-tool --install-schemas\" as root.\n"
+msgstr ""
+"KRITICKÁ CHYBA -- In¹talácia schém zlyhala.\n"
+"Pravdepodobne máte spusteného GConf démona ako superu¾ívateµ.\n"
+"\n"
+"Spustite \"gnomemeeting-config-tool --install-schemas\" ako superu¾ívateµ.\n"
+
+#: src/config-tool-i18n.h:16
+msgid "Usage:  gnomemeeting-config-tool OPTION"
+msgstr "Pou¾itie: gnomemeeting-config-tool PREPÍNAÈ"
+
+#: src/config-tool-i18n.h:17
+msgid "Fixes problems with the GnomeMeeting settings"
+msgstr "Opraví problémy s nastavením GnomeMeetingu"
+
+#: src/config-tool-i18n.h:18
+msgid "  --clean                remove all user settings"
+msgstr "  --clean                vymaza» nastavenia v¹etkých pou¾ívateµov"
+
+#: src/config-tool-i18n.h:19
+msgid ""
+"  --install-schemas      install schemas with default settings (run as root)"
+msgstr ""
+"  --install-schemas      in¹talova» schémy s predvolenými nastaveniami (ako "
+"superu¾ívateµ)"
+
+#: src/config-tool-i18n.h:20
+msgid ""
+"  --clean-schemas        remove schemas with default settings (run as root)"
+msgstr ""
+"  --clean-schemas        odstráni» schémy s predvolenými nastaveniami (ako "
+"superu¾ívateµ)"
+
+#: src/config-tool-i18n.h:21
+msgid ""
+"  --fix-permissions      fix permissions of GConf repository (run as root)"
+msgstr ""
+"  --fix-permissions      opravi» oprávnenia GConf archívu (ako superu¾ívateµ)"
+
+#: src/config.cpp:230 src/config.cpp:493
+msgid "Changing this setting will only affect new calls"
+msgstr "Táto zmena ovplyvní iba nové hovory"
+
+#: src/config.cpp:231 src/config.cpp:494
+msgid ""
+"You have changed a setting that doesn't permit to GnomeMeeting to apply the "
+"new change to the current call. Your new setting will only take effect for "
+"the next call."
+msgstr ""
+
+#: src/config.cpp:301
+#, fuzzy
+msgid "H.245 Tunneling disabled"
+msgstr "Vypnutý H.245 Tunnelling"
+
+#: src/config.cpp:302
+#, fuzzy
+msgid "H.245 Tunneling enabled"
+msgstr "Zapnutý H.245 tunnelling"
+
+#: src/config.cpp:333
+#, fuzzy
+msgid "Early H.245 disabled"
+msgstr "Vypnutý H.245 Tunnelling"
+
+#: src/config.cpp:334
+#, fuzzy
+msgid "Early H.245 enabled"
+msgstr "Zapnutý H.245 tunnelling"
+
+#: src/config.cpp:365
+#, fuzzy
+msgid "Fast Start disabled"
+msgstr "Vypnú» rýchly ¹tart"
+
+#: src/config.cpp:366
+#, fuzzy
+msgid "Fast Start enabled"
+msgstr "Zapnú» rýchly ¹tart"
+
+#: src/config.cpp:398
+msgid "No gateway or proxy specified"
+msgstr ""
+
+#: src/config.cpp:398
+#, fuzzy
+msgid "You need to specify a host to use as gateway or proxy."
+msgstr ""
+"Musíte zada» hostiteµa na presmerovanie hovorov!\n"
+"Ru¹ím presmerovanie."
+
+#: src/config.cpp:552
+#, fuzzy
+msgid "Disabled silence detection"
+msgstr "Vypnutá tichá detekcia"
+
+#: src/config.cpp:558
+#, fuzzy
+msgid "Enabled silence detection"
+msgstr "Zapnutá tichá detekcia"
+
+#: src/config.cpp:1120
+msgid "Forward URL not specified"
+msgstr ""
+
+#: src/config.cpp:1121
+#, fuzzy
+msgid ""
+"You need to specify an URL where to forward calls in the call forwarding "
+"section of the preferences!\n"
+"\n"
+"Disabling forwarding."
+msgstr ""
+"Musíte zada» hostiteµa na presmerovanie hovorov!\n"
+"Ru¹ím presmerovanie."
+
+#: src/connection.cpp:155
+#, fuzzy, c-format
+msgid "Opened codec %s for transmission"
+msgstr "Vypnú» prenos videa"
+
+#: src/connection.cpp:158
+#, c-format
+msgid "Closed codec %s which was opened for transmission"
+msgstr ""
+
+#: src/connection.cpp:162
+#, c-format
+msgid "Opened codec %s for reception"
+msgstr ""
+
+#: src/connection.cpp:165
+#, c-format
+msgid "Closed codec %s which was opened for reception"
+msgstr ""
+
+#: src/connection.cpp:203
+#, c-format
+msgid "Failure opening %s for transmission, will try with next common codec"
+msgstr ""
+
+#: src/connection.cpp:204
+#, c-format
+msgid "Failure opening %s for reception, will try with next common codec"
+msgstr ""
+
+#: src/connection.cpp:326 src/connection.cpp:327 src/urlhandler.cpp:77
+#: src/urlhandler.cpp:78
+msgid "Call transfer failed"
+msgstr ""
+
+#: src/connection.cpp:326
+msgid ""
+"The remote user tried to transfer your call to another user, but it failed."
+msgstr ""
+
+#: src/druid.cpp:601
+#, fuzzy
+msgid ""
+"This is the GnomeMeeting general configuration druid. The following steps "
+"will set up GnomeMeeting by asking a few simple questions.\n"
+"\n"
+"Once you have completed these steps, you can always change them later by "
+"selecting Preferences in the Edit menu."
+msgstr ""
+"Vitajte v hlavnom sprievodcovi GnomeMeetingu. V nasledujúcich krokoch "
+"nastavíte GnomeMeeting odpovedaním na jednoduché otázky. Tieto nastavenia "
+"budete môc» neskôr zmeni» v dialógu Mo¾nosti. "
+
+#: src/druid.cpp:613
+#, fuzzy, c-format
+msgid "Configuration Druid - page 1/%d"
+msgstr "Sprievodca prvým spustením"
+
+#: src/druid.cpp:655
+#, fuzzy, c-format
+msgid "Personal Information - page %d/%d"
+msgstr "Osobné údaje"
+
+#. The user fields
+#: src/druid.cpp:668
+msgid "Please enter your first name and your surname:"
+msgstr ""
+
+#: src/druid.cpp:676
+msgid ""
+"Your first name and surname will be used when connecting to other VoIP and "
+"videoconferencing software."
+msgstr ""
+
+#: src/druid.cpp:721
+#, c-format
+msgid "Callto URL - page %d/%d"
+msgstr ""
+
+#: src/druid.cpp:732
+#, fuzzy
+msgid "Please enter your e-mail address:"
+msgstr "Zadajte va¹u e-mailovú adresu."
+
+#: src/druid.cpp:740
+msgid ""
+"Your e-mail address is used when registering to the GnomeMeeting users "
+"directory. It is used to create a callto address permitting your contacts to "
+"easily call you wherever you are."
+msgstr ""
+
+#: src/druid.cpp:749
+#, fuzzy
+msgid ""
+"I don't want to register to the GnomeMeeting users directory and get a "
+"callto address"
+msgstr "Neregistrova» ma v ILS adresári GnomeMeetingu"
+
+#: src/druid.cpp:798
+#, fuzzy, c-format
+msgid "Connection Type - page %d/%d"
+msgstr "Typ spojenia - Strana 3/4"
+
+#. The connection type
+#: src/druid.cpp:810
+#, fuzzy
+msgid "Please choose your connection type:"
+msgstr "Zatvori» aktuálne spojenie"
+
+#: src/druid.cpp:818
+msgid ""
+"The connection type will permit determining the best quality settings that "
+"GnomeMeeting will use during calls. You can later change the settings "
+"individually in the preferences window."
+msgstr ""
+
+#: src/druid.cpp:856
+#, c-format
+msgid "NAT Type - page %d/%d"
+msgstr ""
+
+#: src/druid.cpp:866
+msgid "Click here to detect your NAT Type:"
+msgstr ""
+
+#: src/druid.cpp:870
+msgid "Detect NAT Type"
+msgstr ""
+
+#: src/druid.cpp:874
+msgid ""
+"The NAT type detection will permit to assist you in configuring your NAT "
+"router to be able to do calls with GnomeMeeting."
+msgstr ""
+
+#: src/druid.cpp:915
+#, c-format
+msgid "Audio Manager - page %d/%d"
+msgstr ""
+
+#. The Audio devices
+#: src/druid.cpp:927
+msgid "Please choose your audio manager:"
+msgstr ""
+
+#: src/druid.cpp:935
+msgid ""
+"The audio manager is the plugin that will manage your audio devices, ALSA is "
+"probably the best choice when available."
+msgstr ""
+
+#: src/druid.cpp:974
+#, fuzzy, c-format
+msgid "Audio Devices - page %d/%d"
+msgstr "Audio zariadenia"
+
+#. The Audio devices
+#: src/druid.cpp:986
+msgid "Please choose the audio output device:"
+msgstr ""
+
+#: src/druid.cpp:994
+msgid ""
+"The audio output device is the device managed by the audio manager that will "
+"be used to play audio."
+msgstr ""
+
+#: src/druid.cpp:1004
+msgid "Please choose the audio input device:"
+msgstr ""
+
+#: src/druid.cpp:1012
+msgid ""
+"The audio input device is the device managed by the audio manager that will "
+"be used to record your voice."
+msgstr ""
+
+#: src/druid.cpp:1025 src/druid.cpp:1159
+#, fuzzy
+msgid "Test Settings"
+msgstr "Nastavenie kodekov"
+
+#: src/druid.cpp:1069
+#, c-format
+msgid "Video Manager - page %d/%d"
+msgstr ""
+
+#. The Audio devices
+#: src/druid.cpp:1081
+msgid "Please choose your video manager:"
+msgstr ""
+
+#: src/druid.cpp:1089
+msgid ""
+"The video manager is the plugin that will manage your video devices, "
+"Video4Linux is the most common choice if you own a webcam."
+msgstr ""
+
+#: src/druid.cpp:1127
+#, fuzzy, c-format
+msgid "Video Devices - page %d/%d"
+msgstr "Video zariadenie bolo otvorené"
+
+#. The Video devices
+#: src/druid.cpp:1139
+msgid "Please choose the video input device:"
+msgstr ""
+
+#: src/druid.cpp:1147
+msgid ""
+"The video input device is the device managed by the video manager that will "
+"be used to capture video."
+msgstr ""
+
+#: src/druid.cpp:1195
+#, c-format
+msgid "Configuration complete - page %d/%d"
+msgstr ""
+
+#: src/druid.cpp:1432 src/druid.cpp:1692 src/druid.cpp:1709 src/druid.cpp:1775
+#: src/endpoint.cpp:1835 src/gnomemeeting.cpp:275 src/gnomemeeting.cpp:277
+#: src/gnomemeeting.cpp:279 src/sound_handling.cpp:564
+#: src/sound_handling.cpp:565 src/videograbber.cpp:310
+#: src/videograbber.cpp:566
+#, fuzzy
+msgid "No device found"
+msgstr "Sprostredkovateå nebol nájdený."
+
+#: src/druid.cpp:1562
+#, fuzzy
+msgid "56k Modem"
+msgstr "56K modem"
+
+#: src/druid.cpp:1563
+msgid "ISDN"
+msgstr "ISDN"
+
+#: src/druid.cpp:1564
+#, fuzzy
+msgid "xDSL/Cable"
+msgstr "DSL/Kábel"
+
+#: src/druid.cpp:1565
+msgid "T1/LAN"
+msgstr "T1/LAN"
+
+#: src/druid.cpp:1566
+#, fuzzy
+msgid "Keep current settings"
+msgstr "Nastavenie zariadenia"
+
+#: src/druid.cpp:1838
+#, c-format
+msgid ""
+"You have now finished the GnomeMeeting configuration. All the settings can "
+"be changed in the GnomeMeeting preferences. Enjoy!\n"
+"\n"
+"\n"
+"Configuration summary:\n"
+"\n"
+"Username: %s\n"
+"Connection type: %s\n"
+"Audio manager: %s\n"
+"Audio player: %s\n"
+"Audio recorder: %s\n"
+"Video manager: %s\n"
+"Video input: %s\n"
+"Callto URL: %s\n"
+msgstr ""
+
+#: src/druid.cpp:1887
+msgid "First Time Configuration Druid"
+msgstr "Sprievodca prvým spustením"
+
+#. Update the log and status bar
+#: src/endpoint.cpp:826
+#, c-format
+msgid "Call from %s"
+msgstr "Hovor z %s"
+
+#: src/endpoint.cpp:838
+#, fuzzy, c-format
+msgid "Forwarding call from %s to %s (Forward all calls)"
+msgstr "Presmerovanie hovoru z %s na %s (presmerova» ka¾dý hovor)"
+
+#: src/endpoint.cpp:845
+#, fuzzy, c-format
+msgid "Rejecting call from %s (Do Not Disturb)"
+msgstr ""
+"Automaticky odmietnu» prichádzajúce volanie: Hovor z %s (zaneprázdnený)"
+
+#: src/endpoint.cpp:857
+#, fuzzy, c-format
+msgid "Forwarding call from %s to %s (Busy)"
+msgstr "Presmerovanie hovoru z %s na %s (zaneprázdnený)"
+
+#. there is no forwarding, so reject the call
+#: src/endpoint.cpp:866
+#, fuzzy, c-format
+msgid "Rejecting call from %s (Busy)"
+msgstr ""
+"Automaticky odmietnu» prichádzajúce volanie: Hovor z %s (zaneprázdnený)"
+
+#: src/endpoint.cpp:875
+#, fuzzy, c-format
+msgid "Accepting call from %s (Auto Answer)"
+msgstr "Presmerúvam hovor na %s (¾iadna odpoveï)"
+
+#: src/endpoint.cpp:900
+#, fuzzy
+msgid "Call rejected"
+msgstr "Hovor ukonèený"
+
+#: src/endpoint.cpp:909 src/endpoint.cpp:1313 src/endpoint.cpp:2260
+#, fuzzy
+msgid "Call forwarded"
+msgstr "Presmerúvam H.323 hovor"
+
+#: src/endpoint.cpp:921
+#, fuzzy
+msgid "Call automatically answered"
+msgstr ""
+"Ak je zapnuté, tak na prichádzajúce hovory bude automaticky odpovedané."
+
+#: src/endpoint.cpp:1001
+#, fuzzy, c-format
+msgid "Forwarding call to %s"
+msgstr "Presmerovanie hovoru na %s"
+
+#: src/endpoint.cpp:1012
+#, fuzzy, c-format
+msgid "Error while forwarding call to %s"
+msgstr "Chyba presmerovania hovoru na %s"
+
+#: src/endpoint.cpp:1015
+#, fuzzy
+msgid "There was an error when forwarding the call to the given host."
+msgstr "V¾dy presmerova» hovory zadanému hostiteµovi"
+
+#: src/endpoint.cpp:1104
+msgid "Connected"
+msgstr "Pripojený"
+
+#: src/endpoint.cpp:1106
+#, c-format
+msgid "Connected with %s using %s"
+msgstr "Spojený s %s cez %s"
+
+#: src/endpoint.cpp:1277
+#, fuzzy
+msgid "Local user cleared the call"
+msgstr "Druhá strana zru¹ila hovor"
+
+#: src/endpoint.cpp:1280
+#, fuzzy
+msgid "Remote user cleared the call"
+msgstr "Druhá strana zru¹ila hovor"
+
+#: src/endpoint.cpp:1283
+#, fuzzy
+msgid "Remote user did not accept the call"
+msgstr "Volaný neakceptoval vá¹ hovor"
+
+#: src/endpoint.cpp:1286 src/endpoint.cpp:1289
+#, fuzzy
+msgid "Local user did not accept the call"
+msgstr "Volaný neakceptoval vá¹ hovor"
+
+#: src/endpoint.cpp:1292
+#, fuzzy
+msgid "The Gatekeeper cleared the call"
+msgstr "Druhá strana zru¹ila hovor"
+
+#: src/endpoint.cpp:1295
+msgid "Call not answered in the required time"
+msgstr ""
+
+#: src/endpoint.cpp:1298
+#, fuzzy
+msgid "Remote user has stopped calling"
+msgstr "Druhá strana zastavila hovor"
+
+#: src/endpoint.cpp:1301
+msgid "Abnormal call termination"
+msgstr ""
+
+#: src/endpoint.cpp:1304
+#, fuzzy
+msgid "Could not connect to remote host"
+msgstr "Nepodarilo sa nájs» spoloèný kokek s druhou stranou"
+
+#: src/endpoint.cpp:1307
+#, fuzzy
+msgid "Insufficient bandwidth"
+msgstr "Hovor ukonèený: nedostatoèná ¹írka pásma"
+
+#: src/endpoint.cpp:1310
+msgid "No common codec"
+msgstr ""
+
+#: src/endpoint.cpp:1316
+msgid "Security check failed"
+msgstr ""
+
+#: src/endpoint.cpp:1319
+msgid "Local user is busy"
+msgstr ""
+
+#: src/endpoint.cpp:1322
+#, fuzzy
+msgid "Remote user is busy"
+msgstr "Volaný je zaneprázdnený"
+
+#: src/endpoint.cpp:1325 src/endpoint.cpp:1328
+msgid "Congested link to remote party"
+msgstr "Preplnená linka k volanému"
+
+#: src/endpoint.cpp:1331 src/endpoint.cpp:1334
+msgid "Remote user is unreachable"
+msgstr ""
+
+#: src/endpoint.cpp:1337
+#, fuzzy
+msgid "Remote host is offline"
+msgstr "Volaný nie je pripojený"
+
+#: src/endpoint.cpp:1340
+msgid "Temporary failure"
+msgstr ""
+
+#: src/endpoint.cpp:1343 src/urlhandler.cpp:466 src/urlhandler.cpp:471
+msgid "User not found"
+msgstr "Pou¾ívateµ nebol nájdený"
+
+#: src/endpoint.cpp:1347
+msgid "Call completed"
+msgstr "Hovor ukonèený"
+
+#: src/endpoint.cpp:1370
+#, c-format
+msgid "Missed %d call"
+msgid_plural "Missed %d calls"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/endpoint.cpp:1670
+#, fuzzy
+msgid "Error while starting the listener"
+msgstr "Chyba pri registrácii u sprostredkovateåa."
+
+#: src/endpoint.cpp:1670
+msgid ""
+"You will not be able to receive incoming calls. Please check that no other "
+"program is already running on the port used by GnomeMeeting."
+msgstr ""
+
+#: src/endpoint.cpp:1821
+msgid "Attaching lid hardware to codec"
+msgstr "Pou¾ívam príslu¹ný hardvér pre kodek"
+
+#: src/endpoint.cpp:1855
+#, c-format
+msgid "Opened %s for recording with plugin %s"
+msgstr ""
+
+#: src/endpoint.cpp:1856
+#, c-format
+msgid "Opened %s for playing with plugin %s"
+msgstr ""
+
+#: src/endpoint.cpp:1892
+#, fuzzy
+msgid "Could not open audio channel for audio transmission"
+msgstr "Vypnú» prenos audia"
+
+#: src/endpoint.cpp:1892
+msgid ""
+"An error occured while trying to record from the soundcard for the audio "
+"transmission. Please check that your soundcard is not busy and that your "
+"driver supports full-duplex.\n"
+"The audio transmission has been disabled."
+msgstr ""
+
+#: src/endpoint.cpp:1897
+msgid "Could not open audio channel for audio reception"
+msgstr ""
+
+#: src/endpoint.cpp:1897
+msgid ""
+"An error occured while trying to play audio to the soundcard for the audio "
+"reception. Please check that your soundcard is not busy and that your driver "
+"supports full-duplex.\n"
+"The audio reception has been disabled."
+msgstr ""
+
+#: src/endpoint.cpp:2087
+#, c-format
+msgid "%.2ld:%.2ld:%.2ld  A:%.2f/%.2f   V:%.2f/%.2f"
+msgstr "%.2ld:%.2ld:%.2ld  A:%.2f/%.2f   V:%.2f/%.2f"
+
+#: src/endpoint.cpp:2257
+#, c-format
+msgid "Forwarding Call to %s (No Answer)"
+msgstr "Presmerúvam hovor na %s (¾iadna odpoveï)"
+
+#: src/gatekeeper.cpp:132
+#, c-format
+msgid "Unregistered from gatekeeper %s"
+msgstr ""
+
+#: src/gatekeeper.cpp:148
+#, fuzzy
+msgid "Invalid gatekeeper hostname"
+msgstr "Sprostredkovateåský hostiteå"
+
+#: src/gatekeeper.cpp:148
+#, fuzzy
+msgid "Please provide a hostname to use for the gatekeeper."
+msgstr ""
+"Zadajte názov hostu pre pou¾itie sprostredkovateåa.\n"
+"Ru¹ím registráciu."
+
+#: src/gatekeeper.cpp:156
+#, fuzzy
+msgid "Invalid gatekeeper ID"
+msgstr "ID sprostredkovateåa"
+
+#: src/gatekeeper.cpp:156
+#, fuzzy
+msgid "Please provide a valid ID for the gatekeeper."
+msgstr ""
+"Zadajte správne ID pre sprostredkovateåa.\n"
+"Ru¹ím registráciu."
+
+#: src/gatekeeper.cpp:199
+msgid "Gatekeeper registration failed: duplicate alias"
+msgstr ""
+
+#: src/gatekeeper.cpp:203
+msgid "Gatekeeper registration failed: bad login/password"
+msgstr ""
+
+#: src/gatekeeper.cpp:206
+msgid "Gatekeeper registration failed: transport error"
+msgstr ""
+
+#: src/gatekeeper.cpp:209 src/gatekeeper.cpp:214
+#, fuzzy
+msgid "Gatekeeper registration failed"
+msgstr "Sprostredkovateåský, u ktorého sa chcete zaregistrova»"
+
+#: src/gatekeeper.cpp:229
+#, c-format
+msgid "Gatekeeper set to %s"
+msgstr "Sprostredkovateå nastavený na %s"
+
+#: src/gnomemeeting.cpp:89
+msgid "Notification area not detected"
+msgstr ""
+
+#: src/gnomemeeting.cpp:89
+msgid ""
+"You have chosen to start GnomeMeeting hidden, however the notification area "
+"is not present in your panel, GnomeMeeting can thus not start hidden."
+msgstr ""
+
+#: src/gnomemeeting.cpp:154
+msgid "Answering incoming call"
+msgstr "Odpovedanie na prichádzajúce hovory"
+
+#: src/gnomemeeting.cpp:176
+msgid "Trying to stop calling"
+msgstr "Pokus o zastavenie hovoru"
+
+#: src/gnomemeeting.cpp:185
+msgid "Stopping current call"
+msgstr "Zastavujem aktuálny hovor"
+
+#: src/gnomemeeting.cpp:191
+msgid "Refusing Incoming call"
+msgstr "Odmietam prichádzajúci hovor"
+
+#. Init the address book
+#: src/gnomemeeting.cpp:424
+msgid "On This Computer"
+msgstr ""
+
+#: src/gnomemeeting.cpp:424
+#, fuzzy
+msgid "Personal"
+msgstr "Osobné údaje"
+
+#: src/gnomemeeting.cpp:482
+#, fuzzy, c-format
+msgid "Started GnomeMeeting %d.%d.%d for user %s"
+msgstr "Spustený GnomeMeeting V%d.%d pre %s\n"
+
+#: src/ils.cpp:101
+msgid "Invalid parameters"
+msgstr ""
+
+#: src/ils.cpp:101
+#, fuzzy
+msgid ""
+"Please provide your first name and e-mail in the Personal Data section in "
+"order to be able to register to the users directory."
+msgstr ""
+"Zadajte prosím va¹e meno, priezvisko, popis, e-mail a lokalizaèné detaily v "
+"èasti Osobných dát, ak sa chcete zaregistrova» na XDAP servri!\n"
+"Ru¹ím registráciu."
+
+#: src/ils.cpp:140
+msgid "Invalid users directory"
+msgstr ""
+
+#: src/ils.cpp:140
+msgid "Operation impossible since there is no users directory specified."
+msgstr ""
+
+#: src/ils.cpp:226
+msgid "Failed to parse XML file"
+msgstr ""
+
+#: src/ils.cpp:226
+msgid ""
+"There was an error while parsing the XML file. Please make sure that it is "
+"correctly installed in your system."
+msgstr ""
+
+#: src/ils.cpp:237
+#, fuzzy
+msgid "Bad information"
+msgstr "Osobné údaje"
+
+#: src/ils.cpp:237
+#, c-format
+msgid "Bad LDAP information from XML file: %s."
+msgstr ""
+
+#: src/ils.cpp:245
+#, c-format
+msgid "ILS registration failed: unable to connect to %s"
+msgstr ""
+
+#: src/ils.cpp:258
+msgid "ILS registration failed: unable to set time limit on operations"
+msgstr ""
+
+#: src/ils.cpp:270
+#, c-format
+msgid "ILS registration failed: failed to bind to %s"
+msgstr ""
+
+#: src/ils.cpp:298
+#, c-format
+msgid "Updated information on %s"
+msgstr ""
+
+#: src/ils.cpp:302
+#, fuzzy, c-format
+msgid "Unregistered from %s"
+msgstr "Úspe¹ne zru¹ená registrácia na ILS serveri"
+
+#: src/lid.cpp:114
+#, fuzzy, c-format
+msgid "Opened Quicknet device %s"
+msgstr "Pou¾ívam Quicknet zariadenie %s"
+
+#: src/lid.cpp:135
+#, fuzzy
+msgid "Error while opening the Quicknet device."
+msgstr "Chyba pri otváraní Quicknet zariadenia"
+
+#: src/lid.cpp:135
+msgid ""
+"Please check that your driver is correctly installed and that the device is "
+"working correctly."
+msgstr ""
+
+#: src/lid.cpp:162
+#, fuzzy, c-format
+msgid "Closed Quicknet device %s"
+msgstr "Pou¾ívam Quicknet zariadenie %s"
+
+#: src/lid.cpp:253 src/lid.cpp:254
+msgid "Phone is off hook"
+msgstr ""
+
+#: src/lid.cpp:292 src/lid.cpp:293
+msgid "Phone is on hook"
+msgstr ""
+
+#: src/log_window.cpp:121 src/main_window.cpp:1159
+#, fuzzy
+msgid "General History"
+msgstr "Hlavné nastavenia"
+
+#: src/main_window.cpp:704
+msgid ""
+"Enter an URL to call on the left, and click on this button to connect to the "
+"given URL"
+msgstr ""
+
+#: src/main_window.cpp:756
+#, fuzzy
+msgid "Open text chat"
+msgstr "Textový rozhovor"
+
+#: src/main_window.cpp:780
+#, fuzzy
+msgid "Open control panel"
+msgstr "Skry» kontrol panel"
+
+#: src/main_window.cpp:799
+msgid "Open address book"
+msgstr ""
+
+#: src/main_window.cpp:820
+#, fuzzy
+msgid "Display images from your camera device"
+msgstr "Tu kliknite na zaèatie zobrazovania obrázkov z va¹ej kamery."
+
+#: src/main_window.cpp:846
+#, fuzzy
+msgid ""
+"Audio transmission status. During a call, click here to suspend or resume "
+"the audio transmission."
+msgstr ""
+"Stav audio-prenosu. Pri kliknutí poèas volania pozastavíte audio-prenos."
+
+#: src/main_window.cpp:869
+#, fuzzy
+msgid ""
+"Video transmission status. During a call, click here to suspend or resume "
+"the video transmission."
+msgstr ""
+"Stav video-prenosu. Pri kliknutí poèas volania pozastavíte video-prenos."
+
+#: src/main_window.cpp:944
+msgid "C_all"
+msgstr "H_ovor"
+
+#: src/main_window.cpp:946
+#, fuzzy
+msgid "C_onnect"
+msgstr "Pripoji»"
+
+#: src/main_window.cpp:946 src/tray.cpp:258
+#, fuzzy
+msgid "Create a new connection"
+msgstr "Vytvori» nové spojenie"
+
+#: src/main_window.cpp:949 src/tray.cpp:261
+msgid "_Disconnect"
+msgstr "_Odpoji»"
+
+#: src/main_window.cpp:950 src/tray.cpp:262
+#, fuzzy
+msgid "Close the current connection"
+msgstr "Zatvori» aktuálne spojenie"
+
+#: src/main_window.cpp:956 src/tray.cpp:268
+msgid "_Available"
+msgstr ""
+
+#: src/main_window.cpp:957 src/tray.cpp:269
+#, fuzzy
+msgid "Display a popup to accept the call"
+msgstr "Pri príchode hovoru zobrazi» vyskakujúce okno"
+
+#: src/main_window.cpp:962 src/tray.cpp:274
+msgid "Aut_o Answer"
+msgstr "Aut_omatické odpovedanie"
+
+#: src/main_window.cpp:963 src/tray.cpp:275
+#, fuzzy
+msgid "Auto answer calls"
+msgstr "Automatické odpovedanie"
+
+#: src/main_window.cpp:968 src/tray.cpp:280
+#, fuzzy
+msgid "_Do Not Disturb"
+msgstr "Neru¹i»"
+
+#: src/main_window.cpp:969 src/tray.cpp:281
+msgid "Reject calls"
+msgstr ""
+
+#: src/main_window.cpp:974 src/tray.cpp:286
+msgid "_Forward"
+msgstr ""
+
+#: src/main_window.cpp:974 src/tray.cpp:286
+#, fuzzy
+msgid "Forward calls"
+msgstr "Presmerova» hovory na hostiteµa:"
+
+#: src/main_window.cpp:982
+msgid "Speed dials"
+msgstr ""
+
+#: src/main_window.cpp:986 src/main_window.cpp:2889
+msgid "_Hold Call"
+msgstr ""
+
+#: src/main_window.cpp:986
+#, fuzzy
+msgid "Hold the current call"
+msgstr "Zastavujem aktuálny hovor"
+
+#: src/main_window.cpp:990
+msgid "_Transfer Call"
+msgstr ""
+
+#: src/main_window.cpp:991
+#, fuzzy
+msgid "Transfer the current call"
+msgstr "Chybný prenos hovoru"
+
+#: src/main_window.cpp:998 src/main_window.cpp:2923
+msgid "Suspend _Audio"
+msgstr ""
+
+#: src/main_window.cpp:999
+#, fuzzy
+msgid "Suspend or resume the audio transmission"
+msgstr "Vypnú» prenos audia"
+
+#: src/main_window.cpp:1003 src/main_window.cpp:2925
+msgid "Suspend _Video"
+msgstr ""
+
+#: src/main_window.cpp:1004
+#, fuzzy
+msgid "Suspend or resume the video transmission"
+msgstr "Vypnú» prenos videa"
+
+#: src/main_window.cpp:1011
+msgid "_Save Current Picture"
+msgstr ""
+
+#: src/main_window.cpp:1012
+#, fuzzy
+msgid "Save a snapshot of the current video"
+msgstr "Ulo¾i» snímku aktuálneho videa"
+
+#: src/main_window.cpp:1018
+#, fuzzy
+msgid "Close the GnomeMeeting window"
+msgstr "Vitajte v GnomeMeetingu!"
+
+#: src/main_window.cpp:1025 src/tray.cpp:342
+msgid "_Quit"
+msgstr "_Koniec"
+
+#: src/main_window.cpp:1025 src/tray.cpp:343
+msgid "Quit GnomeMeeting"
+msgstr "Ukonèi» GnomeMeeting"
+
+#: src/main_window.cpp:1029
+msgid "_Edit"
+msgstr "_Upravi»"
+
+#: src/main_window.cpp:1031
+#, fuzzy
+msgid "Configuration Druid"
+msgstr "Sprievodca prvým spustením"
+
+#: src/main_window.cpp:1032
+#, fuzzy
+msgid "Run the configuration druid"
+msgstr "Sprievodca prvým spustením"
+
+#: src/main_window.cpp:1039 src/tray.cpp:310
+#, fuzzy
+msgid "_Preferences"
+msgstr "_Mo¾nosti..."
+
+#: src/main_window.cpp:1040 src/tray.cpp:311
+#, fuzzy
+msgid "Change your preferences"
+msgstr "Zmeni» va¹e nastavenia"
+
+#: src/main_window.cpp:1045
+msgid "_View"
+msgstr "_Zobrazi»"
+
+#: src/main_window.cpp:1047 src/pref_window.cpp:714
+msgid "Text Chat"
+msgstr "Textový rozhovor"
+
+#: src/main_window.cpp:1048
+#, fuzzy
+msgid "View/Hide the text chat window"
+msgstr "Zobrazi»/skry» okno textového rozhovoru"
+
+#: src/main_window.cpp:1054
+msgid "Control Panel"
+msgstr "Kontrol panel"
+
+#: src/main_window.cpp:1056 src/main_window.cpp:1260
+msgid "Statistics"
+msgstr ""
+
+#: src/main_window.cpp:1057
+msgid "View audio/video transmission and reception statistics"
+msgstr ""
+
+#: src/main_window.cpp:1062
+msgid "_Dialpad"
+msgstr ""
+
+#: src/main_window.cpp:1062
+#, fuzzy
+msgid "View the dialpad"
+msgstr "Zobrazi» log"
+
+#: src/main_window.cpp:1067
+msgid "_Audio Settings"
+msgstr "Mo¾nosti _audia"
+
+#: src/main_window.cpp:1068
+#, fuzzy
+msgid "View audio settings"
+msgstr "Zobrazi» mo¾nosti audia"
+
+#: src/main_window.cpp:1073
+msgid "_Video Settings"
+msgstr "Mo¾nosti _videa"
+
+#: src/main_window.cpp:1074
+#, fuzzy
+msgid "View video settings"
+msgstr "Zobrazi» mo¾nosti videa"
+
+#: src/main_window.cpp:1079 src/pref_window.cpp:1077
+msgid "Off"
+msgstr "Vypnuté"
+
+#: src/main_window.cpp:1079
+msgid "Hide the control panel"
+msgstr "Skry» kontrol panel"
+
+#: src/main_window.cpp:1087
+#, fuzzy
+msgid "_Clear Text Chat"
+msgstr "Textový rozhovor"
+
+#: src/main_window.cpp:1088
+msgid "Clear the text chat"
+msgstr ""
+
+#: src/main_window.cpp:1095 src/main_window.cpp:3861
+msgid "Local Video"
+msgstr "Lokále video"
+
+#: src/main_window.cpp:1096
+#, fuzzy
+msgid "Local video image"
+msgstr "Lokálny video-snímok"
+
+#: src/main_window.cpp:1101 src/main_window.cpp:3867
+msgid "Remote Video"
+msgstr "Vzdialé video"
+
+#: src/main_window.cpp:1102
+#, fuzzy
+msgid "Remote video image"
+msgstr "Vzdialený video-snímok"
+
+#: src/main_window.cpp:1107
+msgid "Both (Picture-in-Picture)"
+msgstr ""
+
+#: src/main_window.cpp:1108 src/main_window.cpp:1114 src/main_window.cpp:1121
+#, fuzzy
+msgid "Both video images"
+msgstr "Oba video-snímky"
+
+#: src/main_window.cpp:1113
+msgid "Both (Side-by-Side)"
+msgstr ""
+
+#: src/main_window.cpp:1120
+#, fuzzy
+msgid "Both (Both in New Windows)"
+msgstr "Oba (lokálne video v novom okne)"
+
+#: src/main_window.cpp:1129 src/main_window.cpp:1635 src/main_window.cpp:1660
+msgid "Zoom In"
+msgstr "Priblí¾i»"
+
+#: src/main_window.cpp:1129 src/main_window.cpp:1635 src/main_window.cpp:1660
+#, fuzzy
+msgid "Zoom in"
+msgstr "Priblí¾i»"
+
+#: src/main_window.cpp:1133 src/main_window.cpp:1639 src/main_window.cpp:1664
+msgid "Zoom Out"
+msgstr "Oddiali»"
+
+#: src/main_window.cpp:1133 src/main_window.cpp:1639 src/main_window.cpp:1664
+#, fuzzy
+msgid "Zoom out"
+msgstr "Oddiali»"
+
+#: src/main_window.cpp:1137 src/main_window.cpp:1643 src/main_window.cpp:1668
+msgid "Normal Size"
+msgstr "Normálna veµkos»"
+
+#: src/main_window.cpp:1137 src/main_window.cpp:1643 src/main_window.cpp:1668
+#, fuzzy
+msgid "Normal size"
+msgstr "Normálna veµkos»"
+
+#: src/main_window.cpp:1143 src/main_window.cpp:1649 src/main_window.cpp:1674
+msgid "Fullscreen"
+msgstr "Celá obrazovka"
+
+#: src/main_window.cpp:1149
+#, fuzzy
+msgid "_Tools"
+msgstr "Panel"
+
+#: src/main_window.cpp:1151 src/tray.cpp:294
+msgid "Address _Book"
+msgstr ""
+
+#: src/main_window.cpp:1152 src/tray.cpp:295
+msgid "Open the address book"
+msgstr ""
+
+#: src/main_window.cpp:1160
+msgid "View the operations history"
+msgstr ""
+
+#: src/main_window.cpp:1165 src/tray.cpp:303
+#, fuzzy
+msgid "View the calls history"
+msgstr "Zobrazi» log"
+
+#: src/main_window.cpp:1172
+msgid "PC-To-Phone Account"
+msgstr ""
+
+#: src/main_window.cpp:1173
+msgid "Manage your PC-To-Phone account"
+msgstr ""
+
+#: src/main_window.cpp:1178
+msgid "_Help"
+msgstr "_Pomocník"
+
+#: src/main_window.cpp:1181 src/main_window.cpp:1192 src/tray.cpp:319
+#: src/tray.cpp:330
+#, fuzzy
+msgid "_Contents"
+msgstr "_Pripoji»"
+
+#: src/main_window.cpp:1182 src/main_window.cpp:1193 src/tray.cpp:320
+#: src/tray.cpp:331
+msgid "Get help by reading the GnomeMeeting manual"
+msgstr ""
+
+#: src/main_window.cpp:1186 src/main_window.cpp:1197 src/tray.cpp:324
+#: src/tray.cpp:335
+msgid "_About"
+msgstr ""
+
+#: src/main_window.cpp:1187 src/main_window.cpp:1198 src/tray.cpp:325
+#: src/tray.cpp:336
+msgid "View information about GnomeMeeting"
+msgstr "Zobrazi» informácie o programe GnomeMeeting"
+
+#: src/main_window.cpp:1255 src/main_window.cpp:4051
+msgid ""
+"Lost packets:\n"
+"Late packets:\n"
+"Round-trip delay:\n"
+"Jitter buffer:"
+msgstr ""
+
+#: src/main_window.cpp:1324
+msgid "Dialpad"
+msgstr ""
+
+#: src/main_window.cpp:1380
+msgid "Adjust brightness"
+msgstr "Nastavi» jas"
+
+#: src/main_window.cpp:1403
+msgid "Adjust whiteness"
+msgstr "Nastavi» belos»"
+
+#: src/main_window.cpp:1426
+msgid "Adjust color"
+msgstr "Nastavi» farbu"
+
+#: src/main_window.cpp:1449
+msgid "Adjust contrast"
+msgstr "Nastavi» kontrast"
+
+#: src/main_window.cpp:1458
+msgid "Video"
+msgstr "Video"
+
+#: src/main_window.cpp:1536
+msgid "Audio"
+msgstr "Audio"
+
+#: src/main_window.cpp:2085
+#, c-format
+msgid "Sent DTMF %s"
+msgstr ""
+
+#: src/main_window.cpp:2873
+msgid "_Retrieve Call"
+msgstr ""
+
+#: src/main_window.cpp:2927
+msgid "Resume _Audio"
+msgstr ""
+
+#: src/main_window.cpp:2929
+#, fuzzy
+msgid "Resume _Video"
+msgstr "Vzdialé video"
+
+#: src/main_window.cpp:3545
+#, fuzzy
+msgid "Transfer call to:"
+msgstr "Presmerova» hovory na hostiteµa:"
+
+#: src/main_window.cpp:3546 src/main_window.cpp:3619
+msgid "Transfer"
+msgstr ""
+
+#: src/main_window.cpp:3617
+msgid "Reject"
+msgstr ""
+
+#: src/main_window.cpp:3621
+msgid "Accept"
+msgstr ""
+
+#: src/main_window.cpp:3629
+#, fuzzy
+msgid "Incoming call from"
+msgstr "Prichádzajúci hovor"
+
+#: src/main_window.cpp:3642
+#, fuzzy
+msgid "Remote URL:"
+msgstr "Vzdialený"
+
+#: src/main_window.cpp:3654
+#, fuzzy
+msgid "Remote Application:"
+msgstr "Volaný nie je pripojený"
+
+#: src/main_window.cpp:3981
+msgid "Click to clear"
+msgstr ""
+
+#: src/main_window.cpp:4077
+#, c-format
+msgid ""
+"Lost packets: %.1f %%\n"
+"Late packets: %.1f %%\n"
+"Round-trip delay: %d ms\n"
+"Jitter buffer: %d ms"
+msgstr ""
+
+#: src/main_window.cpp:4189
+msgid "Prints debug messages in the console (level between 1 and 6)"
+msgstr "Vytlaèi» ladiacu správu na konzole (úroveò medzi 1 a 6)"
+
+#: src/main_window.cpp:4192
+#, fuzzy
+msgid "Makes GnomeMeeting call the given URL"
+msgstr "Pou¾i» GnomeMeeting hovor pre callto:// URL"
+
+#: src/main_window.cpp:4227
+msgid "No usable audio plugin detected"
+msgstr ""
+
+#: src/main_window.cpp:4227
+msgid ""
+"GnomeMeeting didn't find any usable audio plugin. Make sure that your "
+"installation is correct."
+msgstr ""
+
+#: src/main_window.cpp:4249
+#, fuzzy, c-format
+msgid ""
+"GnomeMeeting got an invalid value for the GConf key %s.\n"
+"\n"
+"It probably means that your GConf schemas have not been correctly installed "
+"or the that permissions are not correct.\n"
+"\n"
+"Please check the FAQ (http://www.gnomemeeting.org/faq.php), the "
+"throubleshoot section of the GConf site (http://www.gnome.org/projects/"
+"gconf/) or the mailing list archives for more information (http://mail.gnome."
+"org) about this problem."
+msgstr ""
+"GnomeMeeting má %d pre GConf kµúè \"/apps/gnomemeeting/gconf_test\", ale\n"
+"bol oèakávaný %d.\n"
+"Tento kµúè reprezentuje dátum zostavenia GnomeMeetingu. Ak to nie je "
+"správne, znamená to, ¾e nemáte správne nain¹talované GConf schémy, alebo "
+"nemáte dostatoèné oprávnenia.\n"
+"\n"
+"Skontrolujte prosím FAQ (http://www.gnomemeeting.org/faq.php), sekciu "
+"problémov na stránke GConfu (http://www.gnome.org/projects/gconf/) alebo "
+"archív mailing listu (http://mail.gnome.org).\n"
+"\n"
+"Pou¾itie 'gnomemeeting-config-tool' vám mô¾e pomôc» vyrie¹i» tento problém."
+
+#: src/main_window.cpp:4252
+msgid "Gconf key error"
+msgstr ""
+
+#: src/misc.cpp:113
+msgid "Generic error"
+msgstr ""
+
+#: src/pref_window.cpp:495 src/pref_window.cpp:853
+msgid "A"
+msgstr "A"
+
+#: src/pref_window.cpp:520
+msgid "Bandwidth"
+msgstr "©írka pásma"
+
+#: src/pref_window.cpp:642
+msgid "Personal Information"
+msgstr "Osobné údaje"
+
+#: src/pref_window.cpp:647
+#, fuzzy
+msgid "_First name:"
+msgstr "Meno:"
+
+#: src/pref_window.cpp:654
+msgid "Sur_name:"
+msgstr ""
+
+#: src/pref_window.cpp:656
+#, fuzzy
+msgid "Enter your surname"
+msgstr "Zadajte va¹e priezvisko."
+
+#: src/pref_window.cpp:661
+#, fuzzy
+msgid "E-_mail address:"
+msgstr "E-mailová adresa:"
+
+#: src/pref_window.cpp:668
+#, fuzzy
+msgid "_Comment:"
+msgstr "Komentár:"
+
+#: src/pref_window.cpp:670
+msgid "Enter a comment about yourself"
+msgstr ""
+
+#: src/pref_window.cpp:675
+#, fuzzy
+msgid "_Location:"
+msgstr "Umiestnenie:"
+
+#: src/pref_window.cpp:677
+msgid "Enter your country or city"
+msgstr ""
+
+#. Add the update button
+#: src/pref_window.cpp:683 src/pref_window.cpp:1012 src/pref_window.cpp:1061
+msgid "_Apply"
+msgstr ""
+
+#: src/pref_window.cpp:683
+#, fuzzy
+msgid ""
+"Click here to update the users directory you are registered to with the new "
+"First Name, Last Name, E-Mail, Comment and Location or to update your alias "
+"on the Gatekeeper"
+msgstr ""
+"Kliknutím zaktualizujete LDAP server, na ktorom ste zaregistrovaný s novým "
+"menom, priezviskom, e-mailom, poznámkou a umiestnením alebo zaktualizujete "
+"vá¹ alias (prezívku) u sprostredkovateåa."
+
+#: src/pref_window.cpp:697
+msgid "GnomeMeeting GUI"
+msgstr "GnomeMeeting GUI"
+
+#: src/pref_window.cpp:699
+#, fuzzy
+msgid "_Show splash screen"
+msgstr "Ukáza» úvodnú obrazovku"
+
+#: src/pref_window.cpp:701
+#, fuzzy
+msgid "Start _hidden"
+msgstr "Spusti» skryté"
+
+#: src/pref_window.cpp:707
+#, fuzzy
+msgid "Video Display"
+msgstr "Video zariadenia"
+
+#: src/pref_window.cpp:709
+msgid "Place windows displaying video _above other windows"
+msgstr ""
+
+#: src/pref_window.cpp:729
+#, fuzzy
+msgid "Users Directory"
+msgstr "ILS adresár"
+
+#. Add all the fields
+#: src/pref_window.cpp:733
+#, fuzzy
+msgid "Users directory:"
+msgstr "ILS adresár:"
+
+#: src/pref_window.cpp:733
+#, fuzzy
+msgid "The users directory server to register with"
+msgstr "XDAP server, kde sa chcete registrova»."
+
+#: src/pref_window.cpp:735
+#, fuzzy
+msgid "Enable _registering"
+msgstr "Sprístupni» registráciu"
+
+#: src/pref_window.cpp:735
+#, fuzzy
+msgid "If enabled, register with the selected users directory"
+msgstr "Ak je zapnuté, povolí sa registrácia vo vybranom LDAP adresári"
+
+#: src/pref_window.cpp:737
+#, fuzzy
+msgid "_Publish my details in the users directory when registering"
+msgstr "Prezívka, ktorá bude pou¾itá pri registrácii"
+
+#: src/pref_window.cpp:737
+msgid ""
+"If enabled, your details are shown to people browsing the users directory. "
+"If disabled, you are not visible to users browsing the users directory, but "
+"they can still use the callto URL to call you."
+msgstr ""
+
+#: src/pref_window.cpp:750 src/pref_window.cpp:1931
+#, fuzzy
+msgid "Call Forwarding"
+msgstr "Presmerúvam H.323 hovor"
+
+#: src/pref_window.cpp:755
+#, fuzzy
+msgid "Forward calls to _host:"
+msgstr "Presmerova» hovory na hostiteµa:"
+
+#: src/pref_window.cpp:760
+#, fuzzy
+msgid "_Always forward calls to the given host"
+msgstr "V¾dy presmerova» hovory zadanému hostiteµovi"
+
+#: src/pref_window.cpp:760
+#, fuzzy
+msgid ""
+"If enabled, all incoming calls will be forwarded to the host that is "
+"specified in the field above"
+msgstr ""
+"Ak je zapnuté, tak budú v¹etky prichádzajúce hovory v¾dy presmerované na "
+"hostiteµa, ktorý je zadaný v nasledujúcom políèku."
+
+#: src/pref_window.cpp:762
+#, fuzzy
+msgid "Forward calls to the given host if _no answer"
+msgstr "Pri neodpovedaní presmerova» hovor na zadaného hostiteµa"
+
+#: src/pref_window.cpp:762
+#, fuzzy
+msgid ""
+"If enabled, all incoming calls will be forwarded to the host that is "
+"specified in the field above if you do not answer the call"
+msgstr ""
+"Ak je zapnuté, tak v¹etky prichádzajúce hovory budú presmerované na "
+"hostiteµa, ktorý je zadaný v nasledujúcom políèku, ak nebudete odpoveda» na "
+"hovor."
+
+#: src/pref_window.cpp:764
+#, fuzzy
+msgid "Forward calls to the given host if _busy"
+msgstr "Pri zaneprázdnenosti presmerova» hovor na zadaného hostiteµa"
+
+#: src/pref_window.cpp:764
+#, fuzzy
+msgid ""
+"If enabled, all incoming calls will be forwarded to the host that is "
+"specified in the field above if you already are in a call or if you are in "
+"Do Not Disturb mode"
+msgstr ""
+"Ak je zapnuté, tak v¹etky prichádzajúco hovory budú presmerované na "
+"hostiteµa zadaného v nasledujúcom políèku, ak práve máte hovor, alebo ak ste "
+"v re¾ime Nevyru¹ova»."
+
+#: src/pref_window.cpp:776 src/pref_window.cpp:1912
+#, fuzzy
+msgid "Call Options"
+msgstr "Volám %s"
+
+#. Add all the fields
+#: src/pref_window.cpp:780
+msgid "Automatically _clear calls after 30 seconds of inactivity"
+msgstr ""
+
+#. Translators: the full sentence is Reject or forward
+#. unanswered incoming calls after X s (seconds)
+#: src/pref_window.cpp:784
+msgid "Reject or forward unanswered incoming calls after "
+msgstr ""
+
+#: src/pref_window.cpp:784
+msgid "seconds"
+msgstr ""
+
+#: src/pref_window.cpp:816
+#, fuzzy
+msgid "GnomeMeeting Sound Events"
+msgstr "Mo¾nosti GnomeMeeting"
+
+#: src/pref_window.cpp:865 src/pref_window.cpp:874 src/pref_window.cpp:883
+msgid "Event"
+msgstr ""
+
+#: src/pref_window.cpp:894
+#, fuzzy
+msgid "Sound to play:"
+msgstr "Audio prehrávaè"
+
+#: src/pref_window.cpp:907
+msgid "Play"
+msgstr ""
+
+#: src/pref_window.cpp:930
+#, fuzzy
+msgid "Ring Output Device"
+msgstr "Quicknet zariadenia"
+
+#: src/pref_window.cpp:936
+#, fuzzy
+msgid "Ring Output device:"
+msgstr "Pou¾ívam Quicknet zariadenie %s"
+
+#: src/pref_window.cpp:936
+msgid "Select the audio output device to use for the ring sound event"
+msgstr ""
+
+#: src/pref_window.cpp:947
+msgid "All"
+msgstr ""
+
+#: src/pref_window.cpp:949
+msgid "rfc2833"
+msgstr ""
+
+#: src/pref_window.cpp:950
+msgid "Signal"
+msgstr ""
+
+#: src/pref_window.cpp:951
+#, fuzzy
+msgid "String"
+msgstr "_Mo¾nosti"
+
+#: src/pref_window.cpp:958
+#, fuzzy
+msgid "H.323 Version 2 Settings"
+msgstr "Nastavenie H.323 V2"
+
+#. The toggles
+#: src/pref_window.cpp:961
+#, fuzzy
+msgid "Enable H.245 _tunneling"
+msgstr "Zapnú» H.245 tunnelling"
+
+#: src/pref_window.cpp:961
+#, fuzzy
+msgid ""
+"This enables H.245 Tunneling mode. In H.245 Tunneling mode H.245 messages "
+"are encapsulated into the the H.225 channel (port 1720). This saves one TCP "
+"connection during calls. H.245 Tunneling was introduced in H.323v2 and "
+"Netmeeting does not support it. Using both Fast Start and H.245 Tunneling "
+"can crash some versions of Netmeeting."
+msgstr ""
+"Týmto sprístupníte re¾m H.245 tunellingu. v re¾ime H.245 tunellingu sú H.245 "
+"správy zapúzdrené v H.225 kanáli (port 1720). Týmto zabezpeèíte bezpeèný "
+"náhodný TCP port poèas hovoru. H.245 tunelling bol uvedený v H.323v2 a "
+"Netmeeting ho nepodporuje. Pou¾itím oboch Rýchleho ¹tartu a H.245 tunellingu "
+"mô¾ete zhodi» niektoré verzie Netmeetingu."
+
+#: src/pref_window.cpp:963
+msgid "Enable _early H.245"
+msgstr ""
+
+#: src/pref_window.cpp:965
+#, fuzzy
+msgid "Enable fast _start procedure"
+msgstr "Povoli» rýchly ¹tart"
+
+#: src/pref_window.cpp:965
+#, fuzzy
+msgid ""
+"Connection will be established in Fast Start mode. Fast Start is a new way "
+"to start calls faster that was introduced in H.323v2. It is not supported by "
+"Netmeeting and using both Fast Start and H.245 Tunneling can crash some "
+"versions of Netmeeting."
+msgstr ""
+"Spojenie bolo naviazané v re¾ime Rýchleho ¹tartu. Rýchly ¹tart je nový "
+"spôsob spú¹»ania hovorov rýchlej¹ie, ako tomu bolo v H.323v2. Nie je "
+"podporovaný Netmeetingom a pou¾itie oboch: rýchleho ¹tartu a H.245 "
+"tunellingu mô¾e spôsobi» pád niektorých verzií Netmeetingu."
+
+#: src/pref_window.cpp:971
+#, fuzzy
+msgid "DTMF Sending"
+msgstr "Posielam %s"
+
+#: src/pref_window.cpp:973
+msgid "_Send DTMF as:"
+msgstr ""
+
+#: src/pref_window.cpp:973
+msgid ""
+"This permits to set the mode for DTMFs sending. The values can be \"All\", "
+"\"None\", \"rfc2833\", \"Signal\" or \"String\" (default is \"All\"). "
+"Choosing other values than \"All\", \"String\" or \"rfc2833\" disables the "
+"Text Chat."
+msgstr ""
+
+#: src/pref_window.cpp:984
+msgid "Do not register"
+msgstr "Neregistrovaný"
+
+#: src/pref_window.cpp:987
+#, fuzzy
+msgid "Automatically discover"
+msgstr "Nájs» automaticky"
+
+#: src/pref_window.cpp:993
+msgid "Gatekeeper"
+msgstr "Sprostredkovateå"
+
+#: src/pref_window.cpp:995
+#, fuzzy
+msgid "Gatekeeper _ID:"
+msgstr "ID sprostredkovateåa:"
+
+#: src/pref_window.cpp:997
+#, fuzzy
+msgid "Gatekeeper _host:"
+msgstr "Sprostredkovateåský hostiteå:"
+
+#: src/pref_window.cpp:999
+#, fuzzy
+msgid "Gatekeeper _alias:"
+msgstr "Alias pre sprostredkovateåa: "
+
+#: src/pref_window.cpp:1002
+#, fuzzy
+msgid "Gatekeeper _password:"
+msgstr "Alias pre sprostredkovateåa: "
+
+#. Translators: the full sentence is Registration timeout of X minutes
+#: src/pref_window.cpp:1006
+#, fuzzy
+msgid "Registration timeout of"
+msgstr "Registraèná metóda:"
+
+#: src/pref_window.cpp:1006
+msgid "minutes"
+msgstr ""
+
+#: src/pref_window.cpp:1008
+msgid "Register this alias as the primary alias with the gatekeeper"
+msgstr ""
+
+#: src/pref_window.cpp:1008
+msgid ""
+"Use this option to ensure the above alias is used as the primary alias when "
+"registering with a gatekeeper. This may be required if your gatekeeper can "
+"only perform authentication using the first alias in the list."
+msgstr ""
+
+#: src/pref_window.cpp:1010
+msgid "Registering method:"
+msgstr "Registraèná metóda:"
+
+#: src/pref_window.cpp:1012
+msgid "Click here to update your Gatekeeper settings"
+msgstr ""
+
+#: src/pref_window.cpp:1025
+msgid "Gateway/Proxy"
+msgstr ""
+
+#: src/pref_window.cpp:1027
+msgid "Gateway / Proxy host:"
+msgstr ""
+
+#: src/pref_window.cpp:1029
+msgid "Use gateway or proxy"
+msgstr ""
+
+#: src/pref_window.cpp:1043
+#, fuzzy
+msgid "IP Translation"
+msgstr "Slovenský preklad:"
+
+#: src/pref_window.cpp:1045
+#, fuzzy
+msgid "Enable IP _translation"
+msgstr "Povoli» obmedzenie pre FPS"
+
+#: src/pref_window.cpp:1045
+msgid ""
+"This enables IP translation. IP translation is useful if GnomeMeeting is "
+"running behind a NAT/PAT router. You have to put the public IP of the router "
+"in the field below. If you are registered to ils.seconix.com, GnomeMeeting "
+"will automatically fetch the public IP using the ILS service. If your router "
+"natively supports H.323, you can disable this."
+msgstr ""
+
+#: src/pref_window.cpp:1047
+msgid "Enable _automatic IP checking"
+msgstr ""
+
+#: src/pref_window.cpp:1047
+msgid ""
+"This enables IP checking from seconix.com and fills the IP in the public IP "
+"of the NAT/PAT gateway field of GnomeMeeting. The returned IP is only used "
+"when IP Translation is enabled. If you disable IP checking, you will have to "
+"manually enter the IP of your gateway in the GnomeMeeting preferences."
+msgstr ""
+
+#: src/pref_window.cpp:1049
+msgid "Public _IP of the NAT/PAT router:"
+msgstr ""
+
+#: src/pref_window.cpp:1049
+msgid ""
+"Enter the public IP of your NAT/PAT router if you want to use IP "
+"translation. If you are registered to ils.seconix.com, GnomeMeeting will "
+"automatically fetch the public IP using the ILS service."
+msgstr ""
+
+#: src/pref_window.cpp:1055
+msgid "STUN Support"
+msgstr ""
+
+#: src/pref_window.cpp:1057
+msgid "Enable _STUN Support"
+msgstr ""
+
+#: src/pref_window.cpp:1059
+msgid "STUN Se_rver:"
+msgstr ""
+
+#: src/pref_window.cpp:1061
+msgid "Click here to update your STUN Server settings"
+msgstr ""
+
+#: src/pref_window.cpp:1078
+msgid "Low"
+msgstr "Nízka"
+
+#: src/pref_window.cpp:1079
+msgid "Medium"
+msgstr "Stredná"
+
+#: src/pref_window.cpp:1080
+msgid "High"
+msgstr "Vysoká"
+
+#: src/pref_window.cpp:1081
+msgid "AGC"
+msgstr ""
+
+#: src/pref_window.cpp:1084
+msgid "POTS"
+msgstr ""
+
+#: src/pref_window.cpp:1085
+msgid "Headset"
+msgstr ""
+
+#: src/pref_window.cpp:1093
+#, fuzzy
+msgid "Audio Plugin"
+msgstr "Audio prehrávaè:"
+
+#: src/pref_window.cpp:1098
+#, fuzzy
+msgid "Audio plugin:"
+msgstr "Audio prehrávaè"
+
+#: src/pref_window.cpp:1098
+msgid ""
+"The audio plugin that will be used to detect the devices and manage them."
+msgstr ""
+
+#: src/pref_window.cpp:1104 src/pref_window.cpp:1956
+msgid "Audio Devices"
+msgstr "Audio zariadenia"
+
+#: src/pref_window.cpp:1111
+msgid "Output device:"
+msgstr ""
+
+#: src/pref_window.cpp:1118 src/pref_window.cpp:1187
+msgid "Input device:"
+msgstr ""
+
+#: src/pref_window.cpp:1124
+#, fuzzy
+msgid "Quicknet Hardware"
+msgstr "Quicknet zariadenia"
+
+#: src/pref_window.cpp:1126
+#, fuzzy
+msgid "Echo _cancellation:"
+msgstr "Automatické ru¹enie ozvien:"
+
+#: src/pref_window.cpp:1128
+msgid "Output device type:"
+msgstr ""
+
+#: src/pref_window.cpp:1131
+#, fuzzy
+msgid "Country _code:"
+msgstr "Kód krajiny"
+
+#: src/pref_window.cpp:1131
+msgid ""
+"The two-letter country code of your country (e.g.: BE, UK, FR, DE, ...)."
+msgstr "Dvojznakový kód va¹ej krajiny (napr.: SK, CZ, UK, FR,..)."
+
+#. That button will refresh the devices list
+#: src/pref_window.cpp:1138 src/pref_window.cpp:1212
+#, fuzzy
+msgid "_Detect devices"
+msgstr "Zariadenia"
+
+#: src/pref_window.cpp:1138
+msgid "Click here to refresh the devices list"
+msgstr ""
+
+#: src/pref_window.cpp:1156
+msgid "Small"
+msgstr "Malá"
+
+#: src/pref_window.cpp:1157
+msgid "Large"
+msgstr "Veåká"
+
+#: src/pref_window.cpp:1159
+msgid "PAL (Europe)"
+msgstr ""
+
+#: src/pref_window.cpp:1160
+msgid "NTSC (America)"
+msgstr ""
+
+#: src/pref_window.cpp:1161
+msgid "SECAM (France)"
+msgstr ""
+
+#: src/pref_window.cpp:1162
+#, fuzzy
+msgid "Auto"
+msgstr "Automatický"
+
+#: src/pref_window.cpp:1171
+#, fuzzy
+msgid "Video Plugin"
+msgstr "Video-uká¾ka"
+
+#: src/pref_window.cpp:1175
+#, fuzzy
+msgid "Video plugin:"
+msgstr "Veµkos» videa:"
+
+#: src/pref_window.cpp:1181 src/pref_window.cpp:1960
+msgid "Video Devices"
+msgstr "Video zariadenia"
+
+#. Video Channel
+#: src/pref_window.cpp:1191
+#, fuzzy
+msgid "Channel:"
+msgstr "Video kanál:"
+
+#: src/pref_window.cpp:1193
+#, fuzzy
+msgid "Size:"
+msgstr "Veµkos» videa:"
+
+#: src/pref_window.cpp:1195
+#, fuzzy
+msgid "Format:"
+msgstr "Video formát:"
+
+#: src/pref_window.cpp:1198
+msgid "Image:"
+msgstr ""
+
+#: src/pref_window.cpp:1212
+msgid "Click here to refresh the devices list."
+msgstr ""
+
+#: src/pref_window.cpp:1235
+msgid "Available Audio Codecs"
+msgstr "Dostupné audio kodeky"
+
+#: src/pref_window.cpp:1250
+msgid "Audio Codecs Settings"
+msgstr "Nastavenie audio kodekov"
+
+#. Translators: the full sentence is Automatically adjust jitter buffer
+#. between X and Y ms
+#: src/pref_window.cpp:1254
+msgid "Automatically adjust _jitter buffer between"
+msgstr ""
+
+#: src/pref_window.cpp:1254
+msgid "and"
+msgstr ""
+
+#: src/pref_window.cpp:1254
+msgid "ms"
+msgstr ""
+
+#: src/pref_window.cpp:1254
+#, fuzzy
+msgid "The minimum jitter buffer size for audio reception (in ms)."
+msgstr "Nestály buffer pre audio príjem v ms"
+
+#: src/pref_window.cpp:1254
+#, fuzzy
+msgid "The maximum jitter buffer size for audio reception (in ms)."
+msgstr "Nestály buffer pre audio príjem v ms"
+
+#: src/pref_window.cpp:1256
+#, fuzzy
+msgid "Enable silence _detection"
+msgstr "Zapnutá tichá detekcia"
+
+#: src/pref_window.cpp:1256
+#, fuzzy
+msgid "If enabled, use silence detection with the GSM and G.711 codecs."
+msgstr "Zapnú»/vypnú» tichú detekciu pre kodeky zalo¾ené na GSM a G.711."
+
+#: src/pref_window.cpp:1268 src/pref_window.cpp:1903
+msgid "General Settings"
+msgstr "Hlavné nastavenia"
+
+#. Add fields
+#: src/pref_window.cpp:1272
+#, fuzzy
+msgid "Enable video _transmission"
+msgstr "Zapnú» videoprenos"
+
+#: src/pref_window.cpp:1272
+#, fuzzy
+msgid "If enabled, video is transmitted during a call."
+msgstr "Ak je zapnuté, tak sa prehrá zvuk pri prichádzajúcom hovore."
+
+#: src/pref_window.cpp:1274
+#, fuzzy
+msgid "Enable video _reception"
+msgstr "Zapnutá tichá detekcia"
+
+#: src/pref_window.cpp:1274
+#, fuzzy
+msgid "If enabled, allows video to be received during a call."
+msgstr "Ak je zapnuté, tak hovory budú naviazané v ra¾ime rýchleho ¹tartu."
+
+#: src/pref_window.cpp:1279
+#, fuzzy
+msgid "Bandwidth Control"
+msgstr "©írka pásma"
+
+#. Translators: the full sentence is Maximum video bandwidth of X kB/s
+#: src/pref_window.cpp:1282
+#, fuzzy
+msgid "Maximum video _bandwidth of"
+msgstr "Obmedzi» ¹írku pásma na"
+
+#: src/pref_window.cpp:1282
+msgid ""
+"The maximum video bandwidth in kbytes/s. The video quality and the number of "
+"transmitted frames per second will be dynamically adjusted above their "
+"minimum during calls to try to minimize the bandwidth to the given value."
+msgstr ""
+
+#: src/pref_window.cpp:1282
+#, fuzzy
+msgid "kB/s"
+msgstr "kb/s"
+
+#: src/pref_window.cpp:1288
+#, fuzzy
+msgid "Advanced Quality Settings"
+msgstr "Hlavné nastavenia"
+
+#. Translators: the full sentence is Keep a minimum video quality of X %
+#: src/pref_window.cpp:1291
+msgid "Frame Rate"
+msgstr ""
+
+#: src/pref_window.cpp:1291
+#, fuzzy
+msgid "Picture Quality"
+msgstr "Videokvalita "
+
+#: src/pref_window.cpp:1291
+msgid ""
+"Choose if you want to favour speed or quality for the transmitted video."
+msgstr ""
+
+#. Translators: the full sentence is Transmit X background blocks with each
+#. frame
+#: src/pref_window.cpp:1295
+msgid "Transmit"
+msgstr ""
+
+#: src/pref_window.cpp:1295
+#, fuzzy
+msgid ""
+"Choose the number of blocks (that have not changed) transmitted with each "
+"frame. These blocks fill in the background."
+msgstr ""
+"Tu si mô¾ete vybra» poèet blokov (nezmenených), prená¹aných s ka¾dým "
+"záberom. Tieto bloky budú vyplnené na pozadí."
+
+#: src/pref_window.cpp:1295
+#, fuzzy
+msgid "background _blocks with each frame"
+msgstr "Poèet blokov pozadia prenesených na èas"
+
+#: src/pref_window.cpp:1486 src/pref_window.cpp:1514
+msgid "Choose a Picture"
+msgstr ""
+
+#: src/pref_window.cpp:1883
+msgid "GnomeMeeting Preferences"
+msgstr "Mo¾nosti GnomeMeeting"
+
+#: src/pref_window.cpp:1897
+msgid "General"
+msgstr "Hlavné"
+
+#: src/pref_window.cpp:1898
+msgid "Personal Data"
+msgstr "Osobné údaje"
+
+#: src/pref_window.cpp:1908
+msgid "Directory Settings"
+msgstr "Vlastnosti prieèinka"
+
+#: src/pref_window.cpp:1916
+#, fuzzy
+msgid "NAT Settings"
+msgstr "Mo¾nosti audia"
+
+#: src/pref_window.cpp:1921
+msgid "Sound Events"
+msgstr ""
+
+#: src/pref_window.cpp:1925
+#, fuzzy
+msgid "H.323 Settings"
+msgstr "Nastavenie H.323 V2"
+
+#: src/pref_window.cpp:1927
+#, fuzzy
+msgid "Advanced Settings"
+msgstr "Nastavenie zariadenia"
+
+#: src/pref_window.cpp:1936
+#, fuzzy
+msgid "Gatekeeper Settings"
+msgstr "Nastavenie sprostredkovateåa H.323"
+
+#: src/pref_window.cpp:1941
+#, fuzzy
+msgid "Gateway / Proxy Settings"
+msgstr "Zobrazi» mo¾nosti videa"
+
+#: src/pref_window.cpp:1945
+msgid "Codecs"
+msgstr "Kodeky"
+
+#: src/pref_window.cpp:1947
+msgid "Audio Codecs"
+msgstr "Audio kodeky"
+
+#: src/pref_window.cpp:1951
+msgid "Video Codecs"
+msgstr "Video kodeky"
+
+#: src/pref_window.cpp:1955
+msgid "Devices"
+msgstr "Zariadenia"
+
+#: src/sound_handling.cpp:329
+#, fuzzy
+msgid "Opening device for playing"
+msgstr "Otvori» videozariadenie"
+
+#: src/sound_handling.cpp:331
+#, fuzzy
+msgid "Opening device for recording"
+msgstr "Zariadenie videa na nahrávanie"
+
+#: src/sound_handling.cpp:343 src/sound_handling.cpp:345
+#: src/videograbber.cpp:689
+#, fuzzy
+msgid "Failed to open the device"
+msgstr "Nepodarilo sa otvori» videozariadenie"
+
+#: src/sound_handling.cpp:343
+#, c-format
+msgid ""
+"Impossible to open the selected audio device (%s) for recording. Please "
+"check your audio setup, the permissions and that the device is not busy."
+msgstr ""
+
+#: src/sound_handling.cpp:345
+#, c-format
+msgid ""
+"Impossible to open the selected audio device (%s) for playing. Please check "
+"your audio setup, the permissions and that the device is not busy."
+msgstr ""
+
+#: src/sound_handling.cpp:384 src/sound_handling.cpp:460
+#, fuzzy
+msgid "Cannot use the audio device"
+msgstr "Nepodarilo sa otvori» videozariadenie"
+
+#: src/sound_handling.cpp:384
+#, c-format
+msgid ""
+"The selected audio device (%s) was successfully opened but it is impossible "
+"to read data from this device. Please check your audio setup."
+msgstr ""
+
+#: src/sound_handling.cpp:393
+msgid "Recording your voice"
+msgstr ""
+
+#: src/sound_handling.cpp:435
+msgid "Recording and playing back"
+msgstr ""
+
+#: src/sound_handling.cpp:460
+#, c-format
+msgid ""
+"The selected audio device (%s) was successfully opened but it is impossible "
+"to write data to this device. Please check your audio setup."
+msgstr ""
+
+#: src/sound_handling.cpp:583
+#, c-format
+msgid ""
+"GnomeMeeting is now recording from %s and playing back to %s. Please say \"1 "
+"2 3\" in your microphone, you should hear yourself back into the speakers "
+"with a 4 seconds delay."
+msgstr ""
+
+#: src/stunclient.cpp:102
+msgid "Unknown NAT"
+msgstr ""
+
+#: src/stunclient.cpp:102
+msgid "Open NAT"
+msgstr ""
+
+#: src/stunclient.cpp:103
+msgid "Cone NAT"
+msgstr ""
+
+#: src/stunclient.cpp:103
+msgid "Restricted NAT"
+msgstr ""
+
+#: src/stunclient.cpp:103
+msgid "Port Restricted NAT"
+msgstr ""
+
+#: src/stunclient.cpp:104
+msgid "Symmetric NAT"
+msgstr ""
+
+#: src/stunclient.cpp:104
+msgid "Symmetric Firewall"
+msgstr ""
+
+#: src/stunclient.cpp:104
+msgid "Blocked"
+msgstr ""
+
+#: src/stunclient.cpp:105
+msgid "Partially Blocked"
+msgstr ""
+
+#: src/stunclient.cpp:120 src/stunclient.cpp:243
+msgid "Removed STUN server"
+msgstr ""
+
+#: src/stunclient.cpp:137
+#, c-format
+msgid "Set STUN server to %s (%s)"
+msgstr ""
+
+#: src/stunclient.cpp:157
+#, c-format
+msgid ""
+"STUN test result: %s.\n"
+"\n"
+"GnomeMeeting could not detect the type of NAT you are using. The most "
+"appropriate method, if your router does not natively support H.323, is "
+"probably to forward the required ports to your internal machine and use IP "
+"translation if you are behind a NAT router. Please also make sure you are "
+"not running a local firewall."
+msgstr ""
+
+#: src/stunclient.cpp:163
+#, c-format
+msgid ""
+"STUN test result: %s.\n"
+"\n"
+"Your system does not need any specific configuration as long as you do not "
+"have a local firewall blocking the ports required by GnomeMeeting."
+msgstr ""
+
+#: src/stunclient.cpp:168
+msgid ""
+"GnomeMeeting detected Symmetric NAT. The most appropriate method, if your "
+"router does not natively support H.323, is to forward the required ports to "
+"your internal machine in order to change your Symmetric NAT into Cone NAT. "
+"Running this test again after the port forwarding has been done should "
+"report Cone NAT and allow GnomeMeeting to be used with STUN support enabled. "
+"If it does not report Cone NAT, then it means that there is a problem in "
+"your forwarding rules."
+msgstr ""
+
+#: src/stunclient.cpp:173
+#, c-format
+msgid ""
+"STUN test result: %s.\n"
+"\n"
+"Using a STUN server is most probably the most appropriate method if your "
+"router does not natively support H.323.\n"
+"Notice that STUN support is not sufficient if you want to contact H.323 "
+"clients that do not support H.245 Tunneling like Netmeeting. In that case "
+"you will have to use the classical IP translation and port forwarding.\n"
+"\n"
+"Enable STUN Support?"
+msgstr ""
+
+#: src/stunclient.cpp:182 src/stunclient.cpp:196
+msgid "NAT Detection Successfull"
+msgstr ""
+
+#: src/stunclient.cpp:207
+msgid "The type of NAT was successfully detected"
+msgstr ""
+
+#: src/stunclient.cpp:232
+#, fuzzy, c-format
+msgid "Set STUN server to %s"
+msgstr "Nastavi» zariadenie audioprehrávaèa na %s"
+
+#: src/tools.cpp:171 src/tools.cpp:191
+#, fuzzy
+msgid "PC-To-Phone Settings"
+msgstr "Nastavenie kodekov"
+
+#: src/tools.cpp:180
+msgid ""
+"You can make calls to regular phones and cell numbers worldwide using "
+"GnomeMeeting. To enable this, you need to register an account using the URL "
+"below, then enter your Account number and PIN, and finally enable "
+"registering to the GnomeMeeting PC-To-Phone service.\n"
+"\n"
+"Please make sure you are using the URL below to get your account otherwise "
+"the service will not work."
+msgstr ""
+
+#: src/tools.cpp:193
+msgid "Account _number:"
+msgstr ""
+
+#: src/tools.cpp:193
+msgid "Use your MicroTelco account number"
+msgstr ""
+
+#: src/tools.cpp:196
+msgid "_Pin:"
+msgstr ""
+
+#: src/tools.cpp:196
+msgid "Use your MicroTelco PIN"
+msgstr ""
+
+#: src/tools.cpp:202
+msgid "Use PC-To-Phone service"
+msgstr ""
+
+#: src/tools.cpp:215
+msgid ""
+"Click on one of the following links to get more information about your "
+"existing GnomeMeeting PC-To-Phone account, or to create a new account."
+msgstr ""
+
+#: src/tools.cpp:224
+msgid "Get a GnomeMeeting PC-To-Phone account"
+msgstr ""
+
+#: src/tools.cpp:238
+msgid "Recharge the account"
+msgstr ""
+
+#: src/tools.cpp:252
+msgid "Consult the balance history"
+msgstr ""
+
+#: src/tools.cpp:266
+msgid "Consult the calls history"
+msgstr ""
+
+#: src/tray.cpp:244
+#, fuzzy
+msgid "GnomeMeeting Tray Icon"
+msgstr "Chyba GnomeMeetingu"
+
+#: src/tray.cpp:258
+msgid "_Connect"
+msgstr "_Pripoji»"
+
+#: src/urlhandler.cpp:77
+msgid ""
+"The call transfer failed, the user was either unreachable, or simply busy "
+"when he received the call transfer request."
+msgstr ""
+
+#: src/urlhandler.cpp:385
+#, c-format
+msgid "No contact with speed dial %s# found, will call number %s instead"
+msgstr ""
+
+#: src/urlhandler.cpp:401
+msgid "Invalid URL handler"
+msgstr ""
+
+#: src/urlhandler.cpp:401
+msgid ""
+"Please specify a valid URL handler. Currently both h323: and callto: are "
+"supported."
+msgstr ""
+
+#: src/urlhandler.cpp:413
+#, c-format
+msgid "Calling %s"
+msgstr "Volám %s"
+
+#: src/urlhandler.cpp:416
+#, fuzzy, c-format
+msgid "Transferring call to %s"
+msgstr "Presmerovanie hovoru na %s"
+
+#: src/videograbber.cpp:319
+#, fuzzy, c-format
+msgid "Opening video device %s with plugin %s"
+msgstr "Otvori» videozariadenie"
+
+#: src/videograbber.cpp:347
+#, c-format
+msgid "Successfully opened video device %s, channel %d"
+msgstr "Úspe¹ne otvorené zariadenie videa %s, kanál %d"
+
+#: src/videograbber.cpp:358
+#, fuzzy, c-format
+msgid "Error while opening video device %s"
+msgstr "Chyba pri otváraní zariadenia."
+
+#. Translators: Do not translate MovingLogo and Picture
+#: src/videograbber.cpp:362
+msgid ""
+"A moving GnomeMeeting logo will be transmitted during calls. Notice that you "
+"can always transmit a given image or the moving GnomeMeeting logo by "
+"choosing \"Picture\" as video plugin and \"MovingLogo\" or \"StaticPicture\" "
+"as device."
+msgstr ""
+
+#: src/videograbber.cpp:364
+#, fuzzy
+msgid "Couldn't open the video device"
+msgstr "Nepodarilo sa otvori» videozariadenie"
+
+#: src/videograbber.cpp:368
+msgid ""
+"There was an error while opening the device. Please check your permissions "
+"and make sure that the appropriate driver is loaded."
+msgstr ""
+
+#: src/videograbber.cpp:372 src/videograbber.cpp:667
+msgid "Your video driver doesn't support the requested video format."
+msgstr "Vá¹ ovládaè videa nepodporuje po¾adovaný formát videa."
+
+#: src/videograbber.cpp:376
+#, fuzzy
+msgid "Could not open the chosen channel."
+msgstr "Nepodarilo sa otvori» vybraný kanál s vybraným formátom videa."
+
+#: src/videograbber.cpp:380
+#, fuzzy
+msgid ""
+"Your driver doesn't seem to support any of the colour formats supported by "
+"GnomeMeeting.\n"
+" Please check your kernel driver documentation in order to determine which "
+"Palette is supported."
+msgstr ""
+"Vá¹ ovládaè nepodporuje formát %s .\n"
+" Skontrolujte prosím dokumentáciu k jadru systému (kernel) na urèenie "
+"podporovanej palety. Nastavte ju ako predvolenú pre GnomeMeeting s: \n"
+" gconftool --set\"/apps/gnomemeeting/devices/color_format\" VA©APALETA --"
+"napí¹te re»azec"
+
+#: src/videograbber.cpp:384
+#, fuzzy
+msgid "Error while setting the frame rate."
+msgstr "Chyba v rýchlosti záberu."
+
+#: src/videograbber.cpp:388
+#, fuzzy
+msgid "Error while setting the frame size."
+msgstr "Chyba s veåkos»ou záberu."
+
+#: src/videograbber.cpp:428
+msgid "Opened the video device using the \"Picture\" video plugin"
+msgstr ""
+
+#: src/videograbber.cpp:567
+msgid "Picture"
+msgstr ""
+
+#: src/videograbber.cpp:579
+#, c-format
+msgid ""
+"GnomeMeeting is now testing the %s video device. If you experience machine "
+"crashes, then report a bug to the video driver author."
+msgstr ""
+
+#: src/videograbber.cpp:641
+#, c-format
+msgid "Test %d done"
+msgstr ""
+
+#: src/videograbber.cpp:643
+#, c-format
+msgid "Test %d failed"
+msgstr ""
+
+#: src/videograbber.cpp:662
+#, fuzzy, c-format
+msgid "Error while opening %s."
+msgstr "Chyba pri otváraní zariadenia."
+
+#: src/videograbber.cpp:671
+msgid "Could not open the chosen channel with the chosen video format."
+msgstr "Nepodarilo sa otvori» vybraný kanál s vybraným formátom videa."
+
+#: src/videograbber.cpp:675
+#, fuzzy
+msgid ""
+"Your driver doesn't support any of the color formats tried by GnomeMeeting"
+msgstr "Vá¹ ovládaè videa nepodporuje po¾adovaný formát videa."
+
+#: src/videograbber.cpp:679
+msgid "Error with the frame rate."
+msgstr "Chyba v rýchlosti záberu."
+
+#: src/videograbber.cpp:683
+msgid "Error with the frame size."
+msgstr "Chyba s veåkos»ou záberu."
+
+#~ msgid "H.323 Client"
+#~ msgstr "H.323 Klient"
+
+#~ msgid "A comment that will be listed in LDAP directories"
+#~ msgstr "Popis, ktorý bude zobrazený v LDAP adresároch"
+
+#~ msgid "Audio player Mixer"
+#~ msgstr "Mixá¾ny pult audio-prehrávaèa"
+
+#~ msgid "Audio recorder"
+#~ msgstr "Audio nahrávaè"
+
+#~ msgid "Color Format"
+#~ msgstr "Farebný formát"
+
+#~ msgid "Color Format for the video palette"
+#~ msgstr "Farebný formát pre videopaletu"
+
+#~ msgid "Do not disturb"
+#~ msgstr "Neru¹i»"
+
+#~ msgid "Enable FPS"
+#~ msgstr "Zapnú» FPS"
+
+#~ msgid "Enable Silence Detection for G.711 and GSM"
+#~ msgstr "Zapnú» tichú detekciu pre G.711 a GSM"
+
+#~ msgid "Enable registering to the LDAP server"
+#~ msgstr "Sprístupni» registráciu na LDAP serveri"
+
+#~ msgid "Enable the limit on the number of frames per second"
+#~ msgstr "Sprístupni» limit na poèet obrázkov za sekundu"
+
+#~ msgid "Fast Start"
+#~ msgstr "Rýchly ¹tart"
+
+#~ msgid "Forward calls to this host"
+#~ msgstr "Presmerova» hovory na tohoto hostiteµa"
+
+#~ msgid "Fullscreen Height"
+#~ msgstr "Vý¹ka na celú obrazovku"
+
+#~ msgid "Fullscreen Width"
+#~ msgstr "©írka na celú obrazovku"
+
+#~ msgid "H.245 Tunnelling"
+#~ msgstr "H.245 tunnelling"
+
+#~ msgid ""
+#~ "If enabled, GnomeMeeting will use the Quicknet device instead of the "
+#~ "regular soundcard during calls."
+#~ msgstr ""
+#~ "Ak je zapnuté, GnomeMeeting bude poèas hovorov pou¾íva» Quicknet "
+#~ "zariadenie nain¹talované na zvukovej karte."
+
+#~ msgid "If enabled, calls will be established with H.245 Tunnelling."
+#~ msgstr "Ak je zapnuté, tak hovory budú zapnuté s H.245 tunellingom."
+
+#~ msgid "If enabled, incoming calls will be automatically refused."
+#~ msgstr "Ak je zapnuté, tak v¹etky prichádzajúce hovory budú odmietané."
+
+#~ msgid "LDAP Server"
+#~ msgstr "LDAP server"
+
+#~ msgid "Last Name"
+#~ msgstr "Priezvisko"
+
+#~ msgid ""
+#~ "Limitation on the number of transmitted frames grabbed by the grabber"
+#~ msgstr "Limitácia poètu prenesených záberov zosnímaných snímaèom"
+
+#~ msgid "Number of entries to store in history boxes"
+#~ msgstr "Poèet polo¾iek ulo¾ených v histórii"
+
+#~ msgid "Received Video Quality Hint"
+#~ msgstr "Prijatá videokvalita"
+
+#~ msgid "Register"
+#~ msgstr "Registrova»"
+
+#~ msgid "Show a docklet in the gnome-panel or KDE systray"
+#~ msgstr "Ukáza» dok v gnome-panely alebo KDE systémovej li¹te"
+
+#~ msgid "Show a nice window every time GnomeMeeting starts"
+#~ msgstr "Ukáza» pekné okno pri ka¾dom ¹tarte GnomeMeetingu"
+
+#~ msgid "Show a status bar at the bottom of the main window"
+#~ msgstr "Ukáza» stavový riadok v spodnej èasti okna"
+
+#~ msgid "Show docklet"
+#~ msgstr "Ukáza» dok"
+
+#~ msgid "Show left toolbar"
+#~ msgstr "Ukáza» µavý panel"
+
+#~ msgid "Show only the docklet window at startup"
+#~ msgstr "Po spustení ukáza» iba dokovacie okno"
+
+#~ msgid "Show status bar"
+#~ msgstr "Ukáza» stavový riadok"
+
+#~ msgid "The E-Mail address that will be listed in the directories"
+#~ msgstr "E-mailová adresa, ktorá bude zobrazená v adresároch"
+
+#~ msgid "The ID of the Gatekeeper to register to"
+#~ msgstr "ID sprostredkovateµa, u ktorého sa chcete zaregistrova»"
+
+#~ msgid "The LDAP Server to register to"
+#~ msgstr "LDAP server, kde sa chcete registrova»"
+
+#~ msgid "The Location that will be published in the LDAP directories"
+#~ msgstr "Umiestenie, ktoré bude zverejnené v LDAP adresároch"
+
+#~ msgid "The Quicknet Device to use during calls."
+#~ msgstr "Quicknet zariadenie pou¾ívané poèas hovorov."
+
+#~ msgid "The Video Channel"
+#~ msgstr "Video kanál"
+
+#~ msgid "The Video Format: PAL, NTSC, SECAM, Auto"
+#~ msgstr "Video PAL, NTSC, SECAM, auto"
+
+#~ msgid "The Video Quality to request to the remote"
+#~ msgstr "Po¾adovaná videokvalita od oponenta"
+
+#~ msgid "The Video Size: QCIF (0) or CIF (1)"
+#~ msgstr "Vyberte prenosovú veµkos» videa: QCIF (0) alebo CIF (1)"
+
+#~ msgid ""
+#~ "The alias to use when registering. People will use this alias when "
+#~ "calling you."
+#~ msgstr ""
+#~ "Prezívka, ktorá bude pou¾itá pri registrácii. ¥udia budú môc» ou¾íva» pri "
+#~ "hovore s vami túto prezívku."
+
+#~ msgid "The device to use to play audio"
+#~ msgstr "Zariadenie na prehrávanie audia"
+
+#~ msgid "The device to use to record audio"
+#~ msgstr "Zariadenie na nahrávanie audia"
+
+#~ msgid ""
+#~ "The height of the picture displayed when being in fullscreen (using SDL)"
+#~ msgstr ""
+#~ "Vý¹ka obrázku zobrazeného pri otvorení celej obrazovky (pou¾itím SDL)"
+
+#~ msgid "The host to forward calls to"
+#~ msgstr "Hostiteµ, na ktorého budú presmerované hovory"
+
+#~ msgid "The hostname of the Gatekeeper to register to"
+#~ msgstr "Názov sprostredkovateµa, u ktorého sa chcete zaregistrova»"
+
+#~ msgid "The list of ILS servers"
+#~ msgstr "Zoznam ILS serverov"
+
+#~ msgid "The list of called URLs"
+#~ msgstr "Zoznam volaných URL"
+
+#~ msgid "The list of used ILS servers"
+#~ msgstr "Zoznam pou¾itých ILS serverov"
+
+#~ msgid "The mixer to use for the device that is used to play audio"
+#~ msgstr "Mixá¾ny pult pou¾itý pre zariadenie audioprehrávaèa"
+
+#~ msgid "The mixer to use for the device that is used to record audio"
+#~ msgstr "Mixá¾ny pult pou¾itý pre zariadenie audio nahrávaèa"
+
+#~ msgid "The user's first name that will be used in the directories"
+#~ msgstr "Pou¾ívateµské prvé meno, ktoré bude pou¾íté v adresároch"
+
+#~ msgid ""
+#~ "The width of the picture displayed when being in fullscreen (using SDL)"
+#~ msgstr ""
+#~ "©írka obrázku zobrazeného pri spustení celej obrazovky (pou¾itím SDL)"
+
+#~ msgid "This need the show_docklet option set to true to have effect"
+#~ msgstr "Táto voµba potrebuje, aby bola zapnutá voµba ukazovania doku"
+
+#~ msgid "Transmitted frames per second"
+#~ msgstr "Poèet prenesených záberov za sekundu"
+
+#~ msgid "Use Quicknet Device"
+#~ msgstr "Pou¾íva» Quicknet zariadenie"
+
+#~ msgid "Incoming Call"
+#~ msgstr "Prichádzajúci hovor"
+
+#~ msgid "Internationalisation Maintainer:"
+#~ msgstr "Program prelo¾il:"
+
+#~ msgid "Copyright (C) 2000, 2002 Damien Sandras"
+#~ msgstr "Copyright (C) 2000, 2002 Damien Sandras"
+
+#~ msgid ""
+#~ "GnomeMeeting is a full-featured H.323\n"
+#~ "video conferencing application."
+#~ msgstr ""
+#~ "GnomeMeeting je plnohodnotná H.323\n"
+#~ "videokonferenèná aplikácia."
+
+#~ msgid "Quit in progress..."
+#~ msgstr "Ukonèené poèas chodu..."
+
+#~ msgid ""
+#~ "Warning! GnomeMeeting can't disconnect from the remote party due to a bug "
+#~ "in OpenH323.\n"
+#~ "Forcing the exit in 3 seconds!\n"
+#~ msgstr ""
+#~ "Varovanie! GnomeMeeting nemô¾e odpoji» hovor kôli chybe v OpenH323.\n"
+#~ "Povolenie ukonèenia za 3 sekundy!\n"
+
+#~ msgid "Set Audio Mixer for player to %s"
+#~ msgstr "Nastavi» zariadenie audio-mixá¾neho pultu na %s"
+
+#~ msgid "Set Audio Mixer for recorder to %s"
+#~ msgstr "Nastavi» zariadenie audio -mixá¾neho pultu na %s"
+
+#~ msgid ""
+#~ "Not Registering because there is no LDAP server specified!\n"
+#~ "Disabling registering."
+#~ msgstr ""
+#~ "Nepodarilo sa zaragistrova», preto¾e nie je zadaný LDAP server!\n"
+#~ "Vypínam registráciu."
+
+#~ msgid "Started New Logical Channel..."
+#~ msgstr "Zaèa» nový logický kanál..."
+
+#~ msgid "Enabled silence detection for %s"
+#~ msgstr "Zapnú» tichú detekciu pre %s"
+
+#~ msgid "Disabled silence detection for %s"
+#~ msgstr "Vypnú» tichú detekciu pre %s"
+
+#~ msgid "Requesting remote to send video quality: %d%%"
+#~ msgstr "Po¾adova» od oponenta odoslanie videokvality: %d%%"
+
+#~ msgid "Request ok"
+#~ msgstr "®iados» je v poriadku"
+
+#~ msgid "Audio Channel:  Sending"
+#~ msgstr "Audio kanál:  Posielam"
+
+#~ msgid "Audio Channel:  Paused"
+#~ msgstr "Audio kanál:  Pozastavený"
+
+#~ msgid "Video Channel:  Paused"
+#~ msgstr "Video kanál:  Pozastavený"
+
+#~ msgid "Auto Rejecting Incoming Call"
+#~ msgstr "Automaticky odmieta» prichádzajúce volania"
+
+#~ msgid "Auto Answering Incoming Call"
+#~ msgstr "Automaticky odpoveda» na prichádzajúce volania"
+
+#~ msgid "Disconnect"
+#~ msgstr "Odpoji»"
+
+#~ msgid "Show/Hide Main Window"
+#~ msgstr "Ukáza»/skry» hlavné okno"
+
+#~ msgid "Show/hide The Main Window"
+#~ msgstr "Ukáza»/skry» hlavné okno"
+
+#~ msgid ""
+#~ "You chose to NOT use the GnomeMeeting ILS directory. Other users will not "
+#~ "be able to contact you if you don't register to a directory service."
+#~ msgstr ""
+#~ "Vybrali ste si nepou¾ívanie GnomeMeeting ILS adresára. V prípade, ¾e sa "
+#~ "nezaregistrujete nebudete môc» by» kontaktovaný ostatnými pou¾ívateµmi."
+
+#~ msgid "Personal Data - Page 2/4"
+#~ msgstr "Osobné údaje - Strana 2/4"
+
+#~ msgid ""
+#~ "Please enter information about yourself. This information will be used "
+#~ "when connecting to remote H.323 software, and to register in the "
+#~ "directory of GnomeMeeting users. The directory is used to register users "
+#~ "when they are using GnomeMeeting so that you can call them, and they can "
+#~ "call you."
+#~ msgstr ""
+#~ "Zadajte prosím svoje osobné informácie. Tieto informácie budú pou¾ité pri "
+#~ "pripojení k vzdialenému H.323 softvéru a ku registrácii v adresári "
+#~ "pou¾ívateµov GnomeMeeting. Adresár slú¾i na registráciu pou¾ívateµov, "
+#~ "ktorý pou¾ívajú GnomeMeeting, tak¾e im mô¾ete zavola» a oni mô¾u vola» "
+#~ "vám."
+
+#~ msgid "Last Name:"
+#~ msgstr "Priezvisko:"
+
+#~ msgid ""
+#~ "Please enter your connection type. This setting is used to set default "
+#~ "settings following your bandwidth. It will set good global settings but "
+#~ "it is however possible to tweak and change some of them to obtain a "
+#~ "better result in each particular case."
+#~ msgstr ""
+#~ "Zadajte prosím typ vá¹ho pripojenia. Toto nastavenie je pou¾ité na "
+#~ "nastavenie predvolenej ¹írky pásma. Tým sa nastavia po¾adované "
+#~ "nastavenia, tieto v¹ak budete môc» v prípade nespokojnosti zmeni»."
+
+#~ msgid "Custom"
+#~ msgstr "Vlastné"
+
+#~ msgid "GnomeMeeting Configuration Assistant - Page 1/4"
+#~ msgstr "Sprievodca nastavením GnomeMeetingu - Strana 1/4"
+
+#~ msgid ""
+#~ "You have successfully set up GnomeMeeting. Enjoy!\n"
+#~ "   -- The GnomeMeeting development team"
+#~ msgstr ""
+#~ "GnomeMeeting je úspe¹ne nastavený. \n"
+#~ "   - Vývojový tím GnomeMeetingu"
+
+#~ msgid "Done! - Page 4/4"
+#~ msgstr "Hotovo! - Strana 4/4"
+
+#~ msgid "Set Audio recorder device to %s"
+#~ msgstr "Nastavi» zariadenie audio nahrávaèa na %s"
+
+#~ msgid "Disabling H.245 Tunnelling"
+#~ msgstr "Vypnú» H.245 tunnelling"
+
+#~ msgid "Enabling H.245 Tunnelling"
+#~ msgstr "Zapnú» H.245 tunnelling"
+
+#~ msgid "Disabling Fast Start"
+#~ msgstr "Vypnú» rýchly ¹tart"
+
+#~ msgid "Enabling Fast Start"
+#~ msgstr "Povoµujem rýchly ¹tart"
+
+#~ msgid "Remote party did not answer your call"
+#~ msgstr "Volaný neodpovedal na vá¹ hovor"
+
+#~ msgid "This call ended abnormally"
+#~ msgstr "Tento hovor nebol normálne ukonèený"
+
+#~ msgid "Refused incoming call"
+#~ msgstr "Odmietnutý prichádzajúci hovor"
+
+#~ msgid "Remote party could not be reached"
+#~ msgstr "Nepodarilo sa zastihnú» volaného"
+
+#~ msgid "Could not resume ESD"
+#~ msgstr "Nepodarilo sa obnovi» ESD"
+
+#~ msgid "ESD resumed"
+#~ msgstr "ESD obnovený"
+
+#~ msgid "Could not suspend ESD"
+#~ msgstr "Nepodarilo sa pozastavi» ESD"
+
+#~ msgid "ESD suspended"
+#~ msgstr "ESD pozastavený"
+
+#~ msgid "Could not suspend artsd"
+#~ msgstr "Nepodarilo sa pozastavi» artsd"
+
+#~ msgid "artsd suspended"
+#~ msgstr "artsd pozastavený"
+
+#~ msgid "Error while registering with Gatekeeper at %s."
+#~ msgstr "Chyba pri registrácii u sprostredkovateåa na %s."
+
+#~ msgid "Connecting to ILS directory %s, port %s"
+#~ msgstr "Pripájam k ILS adresáru %s; port %s"
+
+#~ msgid "Sucessfully registered to ILS directory %s, port %s"
+#~ msgstr "Úspe¹ne zaregistrovaný v ILS adresári %s, port %s"
+
+#~ msgid "Succesfully registered to ILS server"
+#~ msgstr "Úspe¹ne zaregistrovaný na ILS serveri"
+
+#~ msgid "Sucessfully unregistered from ILS directory %s, port %s"
+#~ msgstr "Úspe¹ne zru¹ená registrácia na ILS adresári %s, port %s"
+
+#~ msgid "Please provide an ILS directory in the window"
+#~ msgstr "Zadajte prosím do okna ILS adresár"
+
+#~ msgid "Connecting to ILS directory... Please Wait."
+#~ msgstr "Pripájam sa k ILS adresáru ... Èakajte prosím."
+
+#~ msgid "Error while connecting to ILS directory"
+#~ msgstr "Chyba pri pripájaní k ILS adresáru"
+
+#~ msgid "Fetching users' information... Please Wait."
+#~ msgstr "Získavam pou¾ívateåské informácie ... Èakajte prosím."
+
+#~ msgid "XDAP Server Browser"
+#~ msgstr "Prieskumník XDAP servera"
+
+#~ msgid "Refresh"
+#~ msgstr "Obnovi»"
+
+#~ msgid "Find"
+#~ msgstr "Nájs»"
+
+#~ msgid "first name"
+#~ msgstr "prvé meno"
+
+#~ msgid "last name"
+#~ msgstr "preizvisko"
+
+#~ msgid "e-mail"
+#~ msgstr "e-mail"
+
+#~ msgid "location"
+#~ msgstr "umiestnenie"
+
+#~ msgid "ILS Users List"
+#~ msgstr "Zoznam pou¾ívateåov ILS"
+
+#~ msgid "V"
+#~ msgstr "V"
+
+#~ msgid "IP"
+#~ msgstr "IP"
+
+#~ msgid ""
+#~ "GnomeMeeting just installed an URL handler for callto:// URLs. callto "
+#~ "URLs are an easy way to call people on the internet using GnomeMeeting. "
+#~ "They are now available to all Gnome programs able to cope with URLs. You "
+#~ "can for example create an URL launcher on the Gnome panel of the form "
+#~ "\"callto://ils.seconix.com/me@foo.com\" to call the person registered on "
+#~ "the ILS server ils.seconix.com with the me@foo.com e-mail address."
+#~ msgstr ""
+#~ "GnomeMeeting práve nain¹taloval URL spú¹»aè pre callto://URL. callto URL "
+#~ "je jednoduchá cesta, ktorou mô¾ete vola» µuïom na internete pou¾itím "
+#~ "programu GnomeMeeting. Tieto sú prístupné v¹etkým programom pre Gnome "
+#~ "pracujúcim s adresami URL. Mô¾ete napríklad vytvori» nový URL spú¹»aè v "
+#~ "Gnome paneli v podobe \"callto://ils.seconix.com/me@foo.com\" na volanie "
+#~ "osobe zaregistrovanej v ILS serveri ils.seconix.com s me@foo.com "
+#~ "emailovou adresou."
+
+#~ msgid ""
+#~ "Could not start the listener thread. You will not be able to receive "
+#~ "incoming calls."
+#~ msgstr ""
+#~ "Pepodarilo sa spusti» naèúvacie vlákno. Nebudete schopný prijíma» "
+#~ "prichádzajúce hovory."
+
+#~ msgid "History Log"
+#~ msgstr "Záznam histórie"
+
+#~ msgid "Video Settings"
+#~ msgstr "Mo¾nosti videa"
+
+#~ msgid "_Save"
+#~ msgstr "_Ulo¾i»"
+
+#~ msgid "Both (Local Video Incrusted)"
+#~ msgstr "Oba (Lokálne video potiahnuté)"
+
+#~ msgid "View/Hide the Toolbar"
+#~ msgstr "Zobrazi»/skry» panel"
+
+#~ msgid "Status Bar"
+#~ msgstr "Stavový riadok"
+
+#~ msgid "View/Hide the Status Bar"
+#~ msgstr "Zobrazi»/skry» stavový riadok"
+
+#~ msgid "Docklet"
+#~ msgstr "Dok"
+
+#~ msgid "View/Hide the Docklet"
+#~ msgstr "Zobrazi»/skry» dok"
+
+#~ msgid "Toggle Fullscreen"
+#~ msgstr "Prepnú» celú obrazovku"
+
+#~ msgid "Configuration Assistant"
+#~ msgstr "Sprievodca nastavením"
+
+#~ msgid "Start The Configuration Assistant"
+#~ msgstr "Spusti» Sprievodcu nastavením"
+
+#~ msgid "Do _Not Disturb"
+#~ msgstr "_Neru¹i»"
+
+#~ msgid "_Audio Mute"
+#~ msgstr "Stlmi» _audio"
+
+#~ msgid "_Video Mute"
+#~ msgstr "Stlmi» _video"
+
+#~ msgid "Error: %s\n"
+#~ msgstr "Chyba: %s\n"
+
+#~ msgid "Ignore"
+#~ msgstr "Ignorova»"
+
+#~ msgid ""
+#~ "Call from %s\n"
+#~ "using %s"
+#~ msgstr ""
+#~ "Hovor z %s\n"
+#~ "pou¾ívam %s"
+
+#~ msgid "Okay"
+#~ msgstr "Okej"
+
+#~ msgid "Good Quality"
+#~ msgstr "Dobrá kvalita"
+
+#~ msgid "Where do you call from?"
+#~ msgstr "Odkiaå voláte?"
+
+#~ msgid "Behavior"
+#~ msgstr "Správanie"
+
+#~ msgid "Popup window"
+#~ msgstr "Vyskakujúce okno"
+
+#~ msgid "Fullscreen Width:"
+#~ msgstr "©írka celej obrazovky:"
+
+#~ msgid "Fullscreen Height:"
+#~ msgstr "Vý¹ka celej obrazovky:"
+
+#~ msgid "The image height for fullscreeen."
+#~ msgstr "Vý¹ka obrázku pre celú obrazovku."
+
+#~ msgid "Sound"
+#~ msgstr "Zvuk"
+
+#~ msgid ""
+#~ "If enabled, GnomeMeeting will play a sound when receiving an incoming "
+#~ "call (the sound to play is chosen in the Gnome Control Center)."
+#~ msgstr ""
+#~ "Ak je zapnuté, tak bude GnomeMeeting prehráva» zvuk pri prijímaní "
+#~ "prichádzajúcich hovorov (zvuk si mô¾ete vybra» v Gnome Ovládacom centre)"
+
+#~ msgid "XDAP Directory"
+#~ msgstr "XDAP adresár"
+
+#~ msgid "XDAP Directory:"
+#~ msgstr "XDAP adresár:"
+
+#~ msgid "Automatic Gain Compensation"
+#~ msgstr "Automatické porovnávanie"
+
+#~ msgid "Player Mixer:"
+#~ msgstr "Mixá¾ny pult prehrávaèa\""
+
+#~ msgid ""
+#~ "The audio mixer to use to setup the volume of the audio player device."
+#~ msgstr ""
+#~ "Mixá¾ny pult je pou¾ívaný pre nastavenie hlasitosti audioprehrávaèa."
+
+#~ msgid "Audio Recorder:"
+#~ msgstr "Audio nahrávaè:"
+
+#~ msgid "Enter the audio recorder device to use."
+#~ msgstr "Zadajte zariadenie audio-nahrávaèa, ktoré chcete pou¾i»."
+
+#~ msgid "Recorder Mixer:"
+#~ msgstr "Mixá¾ny pult nahrávaèa:"
+
+#~ msgid ""
+#~ "The audio mixer to use to setup the volume of the audio recorder device."
+#~ msgstr "Mixá¾ny pult pou¾ívaný pre nastavenie zariadenia audio nahrávaèa."
+
+#~ msgid "Country Code:"
+#~ msgstr "Kód krajiny:"
+
+#~ msgid "Use the Quicknet Device"
+#~ msgstr "Pou¾íva» Quicknet zariadenie"
+
+#~ msgid "PAL"
+#~ msgstr "PAL"
+
+#~ msgid "NTSC"
+#~ msgstr "NTSC"
+
+#~ msgid "SECAM"
+#~ msgstr "SECAM"
+
+#~ msgid "Video Device:"
+#~ msgstr "Video zariadenie:"
+
+#~ msgid ""
+#~ "Enter the video device to use. Using an invalid video device for video "
+#~ "transmission will transmit a test picture."
+#~ msgstr ""
+#~ "Zadajte zariadenie videa, ktoré chcete pou¾i». Na zabránenie pou¾itia "
+#~ "chybného zariadenia bude prenesený testovací obrázok."
+
+#~ msgid "Here you can choose the transmitted video format."
+#~ msgstr "Tu si mô¾ete vybra» formát prená¹aného videa."
+
+#~ msgid ""
+#~ "If enabled, the video preview mode will be set activated and you will be "
+#~ "able to see yourself without being in a call."
+#~ msgstr ""
+#~ "Ak je zapnuté, tak sa sprístupní video uká¾ka a budete sa môc» vidie» bez "
+#~ "zaèatia hovoru."
+
+#~ msgid "Info"
+#~ msgstr "Informácie"
+
+#~ msgid "Jitter Buffer:"
+#~ msgstr "Nestály buffer:"
+
+#~ msgid "The jitter buffer delay to buffer audio calls (in ms)."
+#~ msgstr "Redukova» èas èakania bufferu pri audio volaniach (v ms)."
+
+#~ msgid "GSM Frames per packet:"
+#~ msgstr "GSM zábery na paket:"
+
+#~ msgid "The number of frames in each transmitted GSM packet."
+#~ msgstr "Poèet záberov v ka¾dom prenose GSM paketu."
+
+#~ msgid "G.711 Frames per packet:"
+#~ msgstr "G.711 zábery na paket:"
+
+#~ msgid "The number of frames in each transmitted G.711 packet."
+#~ msgstr "Poèet záberov v ka¾dom prenesenom G.711 pakete."
+
+#~ msgid "Maximum Transmitted FPS:"
+#~ msgstr "Maximálna prenesených FPS:"
+
+#~ msgid "The number of video frames transmitted each second."
+#~ msgstr "Poèet záberov prenesených za sekundu."
+
+#~ msgid "Enable/disable the limit on the transmitted FPS."
+#~ msgstr ""
+#~ "Zapnú»/vypnú» obmedzenie poètu prená¹aných záberov za sekundu (FPS)."
+
+#~ msgid "Enable/disable the video transmission."
+#~ msgstr "Zapnú»/vypnú» prenos videa."
+
+#~ msgid "H.261 Settings"
+#~ msgstr "Nastavenie H.261"
+
+#~ msgid "Transmitted Video Quality:"
+#~ msgstr "Prenosová video kvalita:"
+
+#~ msgid ""
+#~ "The received video quality:  choose 100% on a LAN for the best quality, "
+#~ "1% being the worst quality."
+#~ msgstr ""
+#~ "Tu si mô¾ete vybra» prijímanú video kvalitu: vyberte 100% pre LAN "
+#~ "(najlep¹ia kvalita), 1% je najhor¹ia kvalita."
+
+#~ msgid "H.323 Advanced"
+#~ msgstr "Pokroèilé nastavenia H.323"
+
+#~ msgid "Section"
+#~ msgstr "Sekcia"
+
+#~ msgid "Speakerphone enabled"
+#~ msgstr "Telefón zapnutý"
+
+#~ msgid "Speakerphone disabled"
+#~ msgstr "Telefón vypnutý"
+
+#~ msgid "Find friends on ILS"
+#~ msgstr "Nájs» priateåa v ILS"
+
+#~ msgid "Chat"
+#~ msgstr "Rozhovor"
+
+#~ msgid "Make a text chat with your friend"
+#~ msgstr "Otvori» textový rozhovor s priateåom"
+
+#~ msgid "Display the control panel"
+#~ msgstr "Zobrazi» kontrol panel"
+
+#~ msgid ""
+#~ "Click here to activate the speaker phone device of your Quicknet card."
+#~ msgstr ""
+#~ "Tu kliknite na aktiváciu telofónneho zariadenia alebo va¹ej Quicknet "
+#~ "karty."
+
+#~ msgid "Searching for user"
+#~ msgstr "Hµadám pou¾ívateµa"
+
+#~ msgid ""
+#~ "Error while opening video device %s, channel %d.\n"
+#~ "A test image will be transmitted."
+#~ msgstr ""
+#~ "Pri pokuse o otvorenie videozariadenia %s, kanál %d nastala chyba.\n"
+#~ "Bude prenesený testovací obrázok."
+
+#~ msgid "Video Device Closed"
+#~ msgstr "Zariadenie videa bolo zatvorené"
+
+#~ msgid "Fake Setting"
+#~ msgstr "Rýchle nastavenia"
+
+#~ msgid "Both"
+#~ msgstr "Oba"
+
+#~ msgid "Miguel Rodriguez Perez <migrax@terra.es>"
+#~ msgstr "Miguel Rodriguez Perez <migrax@terra.es>"
+
+#~ msgid "This change will only affect new calls."
+#~ msgstr "Táto zmena ovplyvní iba nové hovory."
+
+#~ msgid "This change will only affect new calls"
+#~ msgstr "Táto zmena ovplyvní iba nové hovory"
+
+#~ msgid ""
+#~ "Please check your gconf settings and permissions, it seems that gconf is "
+#~ "not properly setup on your system"
+#~ msgstr ""
+#~ "Skontrolujte prosím nastavenia a práva gconf-u. Gconf nie je "
+#~ "pravdepodobne správne nastavený."
+
+#~ msgid "Chat Window"
+#~ msgstr "Okno chatu"
+
+#~ msgid "1:2"
+#~ msgstr "1:2"
+
+#~ msgid "Zoom 1/2x"
+#~ msgstr "Lupa 1/2x"
+
+#~ msgid "1:1"
+#~ msgstr "1:1"
+
+#~ msgid "2:1"
+#~ msgstr "2:1"
+
+#~ msgid ""
+#~ "Error: %s \n"
+#~ "You can choose to ignore and continue, or to close GnomeMeeting."
+#~ msgstr ""
+#~ "Chyba: %s \n"
+#~ "Mô¾ete si vybra» ignovora» a pokraèova», alebo zatvori» GnomeMeeting."
+
+#~ msgid "Continue"
+#~ msgstr "Pokraèova»"
+
+#~ msgid "OKay"
+#~ msgstr "Okej"
+
+#~ msgid "Show Control Panel"
+#~ msgstr "Ukáza» Kontrol panel"
+
+#~ msgid "If enabled, the control panel is displayed."
+#~ msgstr "Ak je za¹krtnuté, ta sa zobrazí kontrol panel."
+
+#~ msgid "If enabled, the statusbar is displayed."
+#~ msgstr "Ak je zapnuté, tak sa zobrazuje stavový panel."
+
+#~ msgid ""
+#~ "If enabled, there is support for a docklet in the Gnome or KDE panel."
+#~ msgstr "Ak je zapnuté, tak sa zobrazuje dok v Gnome alebo KDE li¹te."
+
+#~ msgid "Devices Settings"
+#~ msgstr "Nastavenie zariadení"
+
+#~ msgid "Audio Player Recorder:"
+#~ msgstr "Audio nahrávaè:"
+
+#~ msgid "I18n Maintainer:"
+#~ msgstr "Správca I18n:"
+
+#~ msgid "Damien Sandras <dsandras@seconix.com>"
+#~ msgstr "Martin Lacko <lacko@host.sk>"
+
+#~ msgid "Removed Current Gatekeeper"
+#~ msgstr "Vymazaný aktuálny sprostredkovateå"
+
+#~ msgid "This setting change will only apply to the next call."
+#~ msgstr "Zmena tohoto nastavenia sa prejaví a¾ pri ïal¹om volaní."
+
+#~ msgid ""
+#~ "The new video quality hint for the received video stream will only apply "
+#~ "to the next call."
+#~ msgstr ""
+#~ "Nastavenie prichádzajúcej video-kvality sa pou¾ije a¾ pri ïal¹om volaní."
+
+#~ msgid ""
+#~ "Preview can't be changed during calls. Changes will take effect after "
+#~ "this call."
+#~ msgstr ""
+#~ "Náhåad nemô¾e by» menený poèas hovoru. Zmena sa prejaví a¾ po ukonèení "
+#~ "tohoto hovoru."
+
+#~ msgid ""
+#~ "Video transmission can't be changed during calls. Changes will take "
+#~ "effect after this call."
+#~ msgstr ""
+#~ "Videoprenos nemô¾e by» zmenený poèas hovoru. Zmena sa prejaví a¾ po jeho "
+#~ "ukonèení."
+
+#~ msgid "Not Registering: Please provide your first name!"
+#~ msgstr "Nezaregistrovaný: Zadajte prosím va¹e prvé meno!"
+
+#~ msgid "Not Registering: Please provide your last name!"
+#~ msgstr "Nezaregistrovaný: Zadajte prosím va¹e prvé meno!"
+
+#~ msgid "Not Registering: Please provide a comment!"
+#~ msgstr "Nezaregistrovaný: Zadajte prosím va¹u poznámku!"
+
+#~ msgid "Not Registering: Please provide a location!"
+#~ msgstr "Nezaregistrovaný: Zadajte prosím umiestnenie!"
+
+#~ msgid "Not Registering: Please provide a valid e-mail!"
+#~ msgstr "Nezaregistrovaný: Zadajte správne vá¹ e-mail!"
+
+#~ msgid ""
+#~ "Error while connecting to ILS directory %s, port %s:\n"
+#~ "No answer from server."
+#~ msgstr ""
+#~ "Chyba poèas pripájania k ILS adresáru %s, port %s\n"
+#~ "Server neodpovedá."
+
+#~ msgid "ILS directories to browse"
+#~ msgstr "Prehåadáva» ILS adresáre"
+
+#~ msgid "Apply filter on"
+#~ msgstr "Pou¾í» filter"
+
+#~ msgid "_History"
+#~ msgstr "_História"
+
+#~ msgid "Control _Panel"
+#~ msgstr "_Kontrol panel"
+
+#~ msgid "Call This User"
+#~ msgstr "Vola» tomuto pou¾ívateåovi"
+
+#~ msgid "Call the selected user"
+#~ msgstr "Zavola» vybranému pou¾ívateåovi"
+
+#~ msgid ""
+#~ "Use this button to add the selected codec to the available codecs list"
+#~ msgstr "Týmto tlaèítkom pridáte vybraný kodek do zoznamu dostupných kodekov"
+
+#~ msgid ""
+#~ "Use this button to remove the selected codec from the available codecs "
+#~ "list"
+#~ msgstr ""
+#~ "Týmto tlaèítkom vyma¾ete vybraný kodek zo zoznamu dostupných kodekov"
+
+#~ msgid "Up"
+#~ msgstr "Nahor"
+
+#~ msgid ""
+#~ "Use this button to move up the selected codec in the preference order"
+#~ msgstr "Týmto tlaèítkom posuniete vybraný kodek v preferovanom poradí"
+
+#~ msgid ""
+#~ "Use this button to move down the selected codec in the preference order"
+#~ msgstr "Týmto tlaèítkom posuniete vybraný kodek v preferovanom poradí"
+
+#~ msgid "Silence Detection"
+#~ msgstr "Tichá detekcia"
+
+#~ msgid "GSM Codec Settings"
+#~ msgstr "Nastavenie GSM kodekov"
+
+#~ msgid "G.711 Codec Settings"
+#~ msgstr "Nastavenie G.711 kodekov"
+
+#~ msgid "Video Codecs Settings"
+#~ msgstr "Nastevenie video kodekov"
+
+#~ msgid "Limit the video transmission to"
+#~ msgstr "Obmedzi» prenos videa na"
+
+#~ msgid ""
+#~ "Here you can set a limit to the number of frames that will be transmitted "
+#~ "each second. This limit is set on the Video Grabber."
+#~ msgstr ""
+#~ "Tu mô¾ete nastavi» limit poètu záberov, ktoré budú prenesené za sekundu "
+#~ "(FPS). Tento linit je nastavený na Videosnímaèi."
+
+#~ msgid "Here you can choose to enable or disable video transmission"
+#~ msgstr "Tu môtete zapnú» alebo vypnú» prenos videa"
+
+#~ msgid "%"
+#~ msgstr "%"
+
+#~ msgid ""
+#~ "Here you can choose the maximum bandwidth that can be used by the H.261 "
+#~ "video codec (in kbytes/s)"
+#~ msgstr ""
+#~ "Tu si mô¾ete vybra» maximálnu ¹írku pásma, ktorá bude pou¾itá v H.261 "
+#~ "video kodeku (v kb/s)"
+
+#~ msgid "Here you can choose to enable or disable video bandwidth limitation"
+#~ msgstr "Tu mô¾ete zapnú» alebo vypnú» limitovanie ¹írky pásma pre video"
+
+#~ msgid "GnomeMeeting General Data"
+#~ msgstr "GnomeMeeting hlavné údaje"
+
+#~ msgid "Directories Settings"
+#~ msgstr "Nastavenie adresárov"
+
+#~ msgid "ILS Directory:"
+#~ msgstr "ILS adresár:"
+
+#~ msgid "The Gatekeeper identifier."
+#~ msgstr "Identifikátor sprostredkovateåa:"
+
+#~ msgid ""
+#~ "The maximum bandwidth that should be used for the communication. This "
+#~ "bandwidth limitation will be transmitted to the gatekeeper."
+#~ msgstr ""
+#~ "Maximálna ¹írka pásma, ktorá mô¾e by» pou¾itá pri komunikácii. Tento "
+#~ "limit ¹írky pásma bude odoslaný sprostredkovateåovi."
+
+#~ msgid ""
+#~ "Click here to try your new settings and update the gatekeeper server you "
+#~ "are registered to"
+#~ msgstr ""
+#~ "Kliknutím zaktualizujete va¹e nové nastavenia u sprostredkovateåa, u "
+#~ "ktorého ste prihlásený"
+
+#~ msgid "ILS Settings"
+#~ msgstr "ILS nastavenia"
+
+#~ msgid "Enter the video device to use"
+#~ msgstr "Zadajte zariadenie videa, ktoré chcete pou¾i»"
+
+#~ msgid "Here you can choose the transmitted video size"
+#~ msgstr "Tu si mô¾ete vybra» prenosovú veåkos» videa"

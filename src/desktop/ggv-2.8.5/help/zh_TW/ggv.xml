@@ -1,0 +1,568 @@
+<?xml version="1.0"?><!DOCTYPE article PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+"http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd"
+ [
+  <!ENTITY legal SYSTEM "legal.xml">
+  <!ENTITY appversion "1.99.6">
+  <!ENTITY manrevision "2.2">
+  <!ENTITY date "August 2002">
+  <!ENTITY app "GGV">
+]>
+<!-- 
+      (Do not remove this comment block.)
+  Maintained by the GNOME Documentation Project
+  http://developer.gnome.org/projects/gdp
+  Template version: 2.0 beta
+  Template last modified Feb 12, 2002
+  
+-->
+<!-- =============Document Header ============================= -->
+<article id="index" lang="zh_tw">
+<!-- please do not change the id; for translations, change lang to -->
+<!-- appropriate code -->
+  <articleinfo>
+    <title>GNOME Ghostview 手冊 V&manrevision;</title>
+
+	 <copyright> 
+		<year>2002</year>
+		<holder>Sun Microsystems</holder> 
+	 </copyright>
+	 <copyright> 
+		<year>1999</year>
+		<holder>Tuomas Lukka</holder> 
+	 </copyright>
+	 <!-- translators: uncomment this:
+  	 <copyright>
+   		<year>2002</year>
+   		<holder>ME-THE-TRANSLATOR (Latin translation)</holder>
+  	 </copyright>
+   	 -->
+
+    <publisher> 
+      <publishername> GNOME 文件專案 </publishername> 
+    </publisher> 
+
+   &legal;
+   <!-- This file  contains link to license for the documentation (GNU FDL), and 
+        other legal stuff such as "NO WARRANTY" statement. Please do not change 
+	any of this. -->
+
+	 <authorgroup>
+		<author> 
+		  <firstname>Sun</firstname>
+		  <surname>GNOME 文件小組</surname> 
+		  <affiliation> 
+			 <orgname>Sun Microsystems</orgname>
+			 <address> <email>gdocteam@sun.com</email> </address>
+		  </affiliation>
+		</author>
+		<author> 
+		  <firstname>Tuomas</firstname>
+		  <surname>Lukka</surname> 
+		  <affiliation> 
+			 <orgname>GNOME 文件專案</orgname>
+			 <address> <email>lukka@iki.fi</email> </address>
+		  </affiliation>
+		</author>
+		<author> 
+		  <firstname>Daniel M.</firstname>
+		  <surname>German</surname> 
+		  <affiliation> 
+			 <orgname>GNOME 文件專案</orgname>
+			 <address> <email>dmg@csg.uwaterloo.ca</email> </address>
+		  </affiliation>
+		</author> 
+<!-- This is appropriate place for other contributors: translators,
+      maintainers,  etc. Commented out by default.
+       <othercredit role="translator">
+	<firstname>Latin</firstname> 
+	<surname>Translator 1</surname> 
+	<affiliation> 
+	  <orgname>Latin Translation Team</orgname> 
+	  <address> <email>translator@gnome.org</email> </address> 
+	</affiliation>
+	<contrib>Latin translation</contrib>
+      </othercredit>
+-->
+    </authorgroup>
+
+    <revhistory>
+      <revision> 
+		<revnumber>GNOME Ghostview 手冊 V&manrevision;</revnumber> 
+		<date>&date;</date> 
+		<revdescription> 
+	  		<para role="author">Sun GNOME 文件小組
+	    	<email>gdocteam@sun.com</email>
+	  		</para>
+	  		<para role="publisher">GNOME 文件專案</para>
+		</revdescription>
+      </revision>
+      <revision> 
+		<revnumber>GNOME Ghostview 手冊 V2.1</revnumber> 
+		<date>2002 年 7 月</date> 
+		<revdescription> 
+	  		<para role="author">Sun GNOME 文件小組
+	    	<email>gdocteam@sun.com</email>
+	  		</para>
+	  		<para role="publisher">GNOME 文件專案</para>
+		</revdescription>
+      </revision>
+      <revision> 
+		<revnumber>GNOME Ghostview 手冊 V2.0</revnumber> 
+		<date>2002 年 3 月</date> 
+		<revdescription> 
+	  		<para role="author">Sun GNOME 文件小組
+	    	<email>gdocteam@sun.com</email>
+	  		</para>
+	  		<para role="publisher">GNOME 文件專案</para>
+		</revdescription>
+      </revision>
+      <revision> 
+		<revnumber>GGv 文件</revnumber> 
+		<date>1999</date> 
+		<revdescription> 
+	  		<para role="author">Tuomas Lukka 
+	    	<email>lukka@iki.fi</email>
+	  		</para>
+	  		<para role="author">Daniel M. German 
+	    	<email>dmg@csg.uwaterloo.ca</email>
+	  		</para>	  
+	  		<para role="publisher">GNOME 文件專案</para>
+		</revdescription>
+      </revision>
+    </revhistory>
+
+    <releaseinfo>本手冊的內容是說明 &appversion; 版的 &app;。
+    </releaseinfo>
+    <legalnotice><title>回饋</title>
+      <para>關於 &app; 應用程式或本手冊，如果要報告錯誤或是提出建議，請遵照 <ulink url="ghelp:gnome-feedback" type="help">GNOME Feedback Page</ulink> 的指示。
+      </para>
+<!-- Translators may also add here feedback address for translations -->
+    </legalnotice>
+  </articleinfo>
+
+  <indexterm><primary>GGV</primary></indexterm><indexterm><primary>GNOME Ghostview</primary></indexterm><!-- ============= Document Body ============================= --><!-- ============= Introduction ============================== --><sect1 id="ggv-introduction"><title>介紹</title>
+	 <para><application>GNOME Ghostview (GGV)</application> 應用程式可以讓您檢視 PostScript 與可攜式文件格式 (Portable Document Format，PDF) 檔案。本應用程式是以 <application>GNU GhostView</application> 為基礎。
+		<application>&app;</application> 會在背景執行 <application>Ghostscript</application> 應用程式，這個應用程式會解譯  PostScript 與 PDF 檔案。
+		<application>&app;</application> 為使用者提供了簡單的使用者介面，可以將 PostScript 或 PDF 檔案，顯示在螢幕上，或是列印至印表機。
+		</para>
+  </sect1>
+<!-- =========== Getting Started ============================== -->
+  <sect1 id="ggv-getting-started"><title>入門</title>
+
+	 <sect2 id="ggv-to-start"><title>啟動 &app;</title>
+		
+		<para>您可以使用下列方式啟動 <application>&app;</application>：</para>
+		
+		<variablelist>
+			<varlistentry><term><guimenu>應用程式</guimenu>功能表</term>		<listitem>
+			<para>請選擇<menuchoice><guisubmenu>圖形</guisubmenu><guimenuitem>GGV PostScript 檢視器</guimenuitem></menuchoice>。</para>
+			</listitem>
+			</varlistentry>
+			<varlistentry><term>指令行</term><listitem>
+			<para>請鍵入 <command>ggv</command>，然後按一下 <keycap>Return</keycap> 鍵。</para>
+			<para>您可以使用指令行選項，修正執行 <application>&app;</application> 的方式。如果要檢視可用的指令行選項，請鍵入 <command>ggv --help</command>，然後按一下 <keycap>Return</keycap> 鍵。</para>
+			</listitem>
+			</varlistentry>
+	</variablelist>
+
+	</sect2>
+	
+	<sect2 id="ggv-when-you-start"><title>當您啟動 &app; 時</title>
+	<para>啟動 <application>&app;</application> 時，會看到如下的視窗。</para>
+	<!-- ==== Figure ==== -->
+		<figure id="ggv_window"><title>&app; 視窗</title>
+		  <screenshot>
+			 <mediaobject>
+				<imageobject><imagedata fileref="figures/ggv_window.png" format="PNG"/>
+					 </imageobject>
+				<textobject><phrase>顯示 GNOME Ghostview 主視窗。</phrase>
+				</textobject></mediaobject>
+		  </screenshot>
+		</figure>
+	<!-- ==== End of Figure ==== -->
+	
+	<para><application>&app;</application> 視窗含有下列元素：   </para>
+		<itemizedlist>
+		  <listitem><para>功能表列</para>
+			 <para>功能表列上的功能表，有您在 <application>&app;</application> 中使用檔案時，所需要的所有指令。請選擇<menuchoice><guimenu>設定</guimenu><guimenuitem>顯示功能表</guimenuitem></menuchoice>，取消選取這個選項，可以隱藏功能表列。</para>
+		  </listitem>
+		  <listitem><para>工具列</para>
+			 <para>工具列內含一個指令子集，其中的指令，您都可以從功能表列中存取。請選擇<menuchoice><guimenu>設定</guimenu><guimenuitem>顯示工具列</guimenuitem></menuchoice>，取消選取這個選項，可以隱藏工具列。</para>
+		  </listitem>
+		  <listitem><para>邊列</para>
+			 <para>邊列內含下列項目：</para>
+			 <itemizedlist mark="dash">
+				<listitem><para>縮放旋轉方塊：可以讓您放大或縮小顯示窗格的內容。</para>
+				</listitem>
+				<listitem><para>切換按鈕： 可以讓您將頁面標示，以便在標示的頁面上執行動作。可用的切換按鈕包括有：   </para>
+					 <itemizedlist mark="none">
+						<listitem><para>切換全部頁面</para>
+						</listitem>
+						<listitem><para>切換奇數頁</para>
+						</listitem>
+						<listitem><para>切換偶數頁</para>
+						</listitem>
+						<listitem><para>取消標示全部頁面按鈕</para>
+						</listitem>
+					 </itemizedlist>
+					 <para>請參閱<xref linkend="ggv-mark-pages"/>，取得有關切換按鈕的進一步資訊。</para>
+				</listitem>
+
+			 </itemizedlist>
+			 <para>請選擇<menuchoice><guimenu>設定</guimenu><guimenuitem>顯示邊列</guimenuitem></menuchoice>，取消選取這個選項，可以隱藏邊列。</para>
+		  </listitem>
+		  <listitem><para>顯示窗格</para>
+			 <para>顯示窗格會顯示 PostScript 或 PDF 檔案。				請在顯示窗格上按滑鼠右鍵，啟動即現式功能表。</para>
+		  </listitem>
+		  <listitem><para>狀態列</para>
+			 <para>狀態列所顯示的，除了有目前應用程式活動的資訊，也包括功能表項目的內文資訊。</para>
+		  </listitem>
+		</itemizedlist>
+	 </sect2>
+
+  </sect1>
+
+<!-- ================ Usage ================================ -->
+  <sect1 id="ggv-usage"><title>使用</title>
+
+	 <sect2 id="ggv-open-file"><title>開啟檔案</title>
+		<para>如果要開啟檔案，請選擇<menuchoice><guimenu>檔案</guimenu><guimenuitem>開啟</guimenuitem></menuchoice>，顯示<guilabel>開啟檔案</guilabel>對話方塊。選取要開啟的檔按，
+然後按一下<guibutton>確定</guibutton>。</para>
+		<para>您也可以將檔案從另一個應用程式 (例如檔案管理員)，拖曳到 <application>&app;</application> 視窗中。本應用程式會將檔案顯示在新的 <application>&app;</application> 視窗中。</para>
+	 </sect2>
+	 
+	 <sect2 id="ggv-view-file"><title>檢視檔案</title>
+		<para>如果要檢視檔案，您可以使用下列選項：</para>
+		<itemizedlist>
+		  <listitem><para>如果要檢視下一頁，請選擇<menuchoice><guimenu>檢視</guimenu><guimenuitem>下一頁</guimenuitem></menuchoice>。</para>
+		  </listitem>
+		  <listitem><para>如果要檢視上一頁，請選擇<menuchoice><guimenu>檢視</guimenu><guimenuitem>上一頁</guimenuitem></menuchoice>。</para>
+		  </listitem>
+		  <listitem><para>如果要檢視檔案的第一頁，請選擇<menuchoice><guimenu>檢視</guimenu><guimenuitem>第一頁</guimenuitem></menuchoice>。</para>
+		  </listitem>
+		  <listitem><para>如果要檢視檔案的最後一頁，請選擇<menuchoice><guimenu>檢視</guimenu><guimenuitem>最後一頁</guimenuitem></menuchoice>。</para>
+		  </listitem>
+		  <listitem><para>如果頁面大於顯示窗格，請使用捲動軸來捲動目前頁面。您也可以使用鍵盤上的箭號鍵，來捲動目前的頁面。如果要檢視整個頁面，請選擇<menuchoice><guimenu>檢視</guimenu><guisubmenu>縮放</guisubmenu><guimenuitem>同視窗大小</guimenuitem></menuchoice>。</para>
+		  </listitem>
+		  <listitem><para>如果要將顯示在顯示窗格的內容放大或縮小，請選擇<menuchoice><guimenu>檢視</guimenu><guisubmenu>縮放</guisubmenu></menuchoice>，然後選取適當的縮放層次。</para>
+		  </listitem>
+		</itemizedlist>
+		<para>如果要重新載入檔案，並更新顯示窗格中的顯示，請選擇<menuchoice><guimenu>檔案</guimenu><guimenuitem>重新載入</guimenuitem></menuchoice>。</para>
+	 </sect2>
+	 
+	 <sect2 id="ggv-change-orientation"><title>變更檔案方向</title>
+		<para>如果要變更檔案的方向，請選擇<menuchoice><guimenu>檢視</guimenu><guisubmenu>方向</guisubmenu></menuchoice>，然後選擇您想要的方向選項。</para>
+		   
+		<note>
+		<para>如果檔案的方向已經設定在檔案屬性中，您就必須選擇<menuchoice><guimenu>檢視</guimenu><guisubmenu>方向</guisubmenu><guimenuitem>置換方向</guimenuitem></menuchoice>，才能夠變更檔案的方向。</para>
+		</note>
+		<para>方向選項包括有：</para>
+		<itemizedlist>
+		  <listitem><para><guimenuitem>直向</guimenuitem></para>
+		  </listitem>
+		  <listitem><para><guimenuitem>橫向</guimenuitem></para>
+		  </listitem>
+		  <listitem><para><guimenuitem>倒置</guimenuitem></para>
+		  </listitem>
+		  <listitem><para><guimenuitem>海景</guimenuitem></para>
+		  </listitem>
+		</itemizedlist>
+		
+	 </sect2>
+	 
+	 <sect2 id="ggv-change-pagesize"><title>變更檔案的頁面大小</title>
+		<para>檔案的頁面大小，決定了檔案中各每個頁面的高度及寬度。如果要變更頁面大小，請選擇<menuchoice><guimenu>檢視</guimenu><guisubmenu>大小</guisubmenu></menuchoice>，然後再從可用的頁面大小清單中，選擇您想要的頁面大小。</para>
+		<note>
+		<para>如果檔案的頁面大小，已經設定在檔案的屬性中，您就必須選擇<menuchoice><guimenu>檢視</guimenu><guisubmenu>大小</guisubmenu><guimenuitem>置換大小</guimenuitem></menuchoice>，才能夠變更檔案的頁面大小。</para>
+		</note>
+	 </sect2>
+	 
+	 <sect2 id="ggv-mark-pages"><title>標示頁面</title>
+		<para>您可以標示檔案中的頁面，以便執行下列動作：</para>
+		<itemizedlist>
+		  <listitem><para>只列印標示的頁面。</para>
+		  </listitem>
+		  <listitem><para>只將標示的頁面儲存到新檔案中。</para>
+		  </listitem>
+		</itemizedlist>
+		
+		<para>如果要標示或取消標示頁面，請執行下列動作：   </para>
+		
+		<informaltable>
+		<tgroup cols="2">
+		<colspec colname="col1"/>
+		<colspec colname="col2"/>
+		<thead>
+		<row valign="top">
+			<entry colname="col1"><para>動作</para></entry>
+			<entry colname="col2"><para>按鈕</para></entry>
+		</row>
+		</thead>
+		<tbody>
+		<row valign="top">
+			<entry colname="col1"><para>標示檔案中所有的頁面。</para></entry>
+			<entry colname="col2" align="center"><para>
+			<inlinemediaobject>
+			<imageobject><imagedata fileref="figures/toggle_all_button.png" format="PNG"/>
+			</imageobject>
+			<textobject>
+			<phrase>顯示切換全部按鈕。 </phrase>
+			</textobject>
+		  	</inlinemediaobject>
+		  	</para></entry>
+		</row>
+		<row valign="top">
+			<entry colname="col1"><para>標示檔案中所有的奇數頁。</para></entry>
+			<entry colname="col2" align="center"><para>
+			<inlinemediaobject>
+			<imageobject><imagedata fileref="figures/toggle_odd_button.png" format="PNG"/>
+			</imageobject>
+			<textobject>
+			<phrase>顯示切換奇數按鈕。 </phrase>
+			</textobject>
+		  	</inlinemediaobject>
+		  	</para></entry>
+		</row>
+		<row valign="top">
+			<entry colname="col1"><para>標示檔案中所有的偶數頁。</para></entry>
+			<entry colname="col2" align="center"><para>
+			<inlinemediaobject>
+			<imageobject><imagedata fileref="figures/toggle_even_button.png" format="PNG"/>
+			</imageobject>
+			<textobject>
+			<phrase>顯示切換偶數按鈕。 </phrase>
+			</textobject>
+		  	</inlinemediaobject>
+		  	</para></entry>
+		</row>
+		<row valign="top">
+			<entry colname="col1"><para>取消標示檔案中已標示的頁面。</para></entry>
+			<entry colname="col2" align="center"><para>
+			<inlinemediaobject>
+			<imageobject><imagedata fileref="figures/unmark_all_button.png" format="PNG"/>
+			</imageobject>
+			<textobject>
+			<phrase>顯示全部取消標示按鈕。 </phrase>
+			</textobject>
+		  	</inlinemediaobject>
+		  	</para></entry>
+		</row>
+		</tbody>
+		</tgroup>
+		</informaltable>
+		
+		
+		<para>如果要將檔案中已標示的頁面儲存到新檔案中，請選擇<menuchoice><guimenu>檔案</guimenu><guimenuitem>儲存標示的頁面</guimenuitem> </menuchoice>。程式便會顯示<guilabel>儲存標示的頁面</guilabel>對話方塊。 請輸入輸出檔案的名稱，然後按一下<guibutton>確定</guibutton>。本應用程式便會將頁面儲存至新檔案中，並維持這些頁面的原始頁數。</para>
+	 </sect2>
+	 
+	 <sect2 id="ggv-print-file"><title>列印檔案</title>
+		<para>如果要將檔案列印至預設的系統印表機，請選擇<menuchoice><guimenu>檔案</guimenu><guimenuitem>列印文件</guimenuitem></menuchoice>。如果只想列印檔案中已標示的頁面，請選擇<menuchoice> <guimenu>檔案</guimenu><guimenuitem>列印標示的頁面</guimenuitem></menuchoice>。</para>
+	 </sect2>
+	 
+	 <sect2 id="ggv-close-file"><title>關閉檔案</title>
+		<para>如果要關閉檔案，請選擇
+<menuchoice><guimenu>檔案</guimenu><guimenuitem>關閉</guimenuitem></menuchoice>。如果您關閉了最後一個開啟的檔案，本應用程式便會結束。
+		  </para>
+	 </sect2>
+  </sect1>
+
+  <!-- ============= Customization ============================= -->
+  <sect1 id="ggv-settings"><title>個人喜好</title>
+	 <para>如果要配置 <application>&app;</application>，請選擇<menuchoice><guimenu>編輯</guimenu><guimenuitem>GGV 個人喜好</guimenuitem></menuchoice>。<guilabel>GGV 個人喜好</guilabel>對話方塊含有下列的標籤區段：</para>
+	 <itemizedlist>
+		<listitem><para><link linkend="ggv-prefs-document"><guilabel>文件</guilabel></link></para>
+		</listitem>
+		<listitem><para><link linkend="ggv-prefs-layout"><guilabel>版面配置</guilabel></link></para>
+		</listitem>
+		<listitem><para><link linkend="ggv-prefs-ghostscript"><guilabel>Ghostscript</guilabel></link></para>
+		</listitem>
+		<listitem><para><link linkend="ggv-prefs-printing"><guilabel>列印</guilabel></link></para>
+		</listitem>
+	 </itemizedlist>
+	 
+	 <sect2 id="ggv-prefs-document"><title>文件</title>
+		<variablelist>
+		  <varlistentry><term><guilabel>預設縮放</guilabel></term> 
+			 <listitem>
+				<para>請使用這個下拉式清單方塊，指定檢視檔案時，預設的縮放等級。</para>
+				<para>預設值： <guilabel>1:1</guilabel>。</para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry><term><guilabel>座標單位</guilabel></term> 
+			 <listitem>
+				<para>當您在開啟的文件中移動滑鼠游標時，<application>&app;</application> 會在邊列中顯示游標的位置。請使用此下拉式清單方塊，指定顯示游標位置時，所要使用的度量單位。</para>
+				<para>預設值： <guilabel>英吋</guilabel>。</para>
+			 </listitem>
+		  </varlistentry>
+
+		  <varlistentry><term><guilabel>後援頁面大小</guilabel></term> 
+			 <listitem>
+				<para>請使用此下拉式清單方塊，指定如果檔案屬性中未指定紙張大小時，所要使用的紙張大小。</para>
+				<para>預設值： <guilabel>Letter</guilabel>。</para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry><term><guilabel>置換文件大小</guilabel></term> 
+			 <listitem>
+				<para>選取這個選項，那麼不論檔案屬性是否已指定頁面大小，程式都會使用<guilabel>後援頁面大小</guilabel>下拉式清單方塊中所指定的頁面大小。</para>
+				<para>預設值：未選取。</para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry><term><guilabel>後援媒體方向</guilabel></term> 
+			 <listitem>
+				<para>請使用此下拉式清單方塊，指定如果檔案屬性未指定方向時，顯示檔案所要使用的方向。</para>
+				<para>預設值： <guilabel>直向</guilabel>。</para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry><term><guilabel>置換文件方向</guilabel></term> 
+			 <listitem>
+				<para>選取這個選項，那麼不論檔案屬性是否已指定方向，程式都會使用<guilabel>置換文件方向</guilabel>下拉式清單方塊中所指定的方向。
+
+				  </para>
+				<para>預設值：未選取。</para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry><term><guilabel>圖形保真</guilabel></term> 
+			 <listitem>
+				<para>選取這個選項，程式會使用圖形保真來顯示檔案。圖形保真可以讓顯示的品質更好。 </para>
+				<para>預設值：已選取。</para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry><term><guilabel>遵守檔案結尾 (EOF) 註釋</guilabel></term> 
+			 <listitem>
+				<para>選取這個選項，會指示應用程式要回應檔案結尾的註釋。</para>
+				<para>預設值：已選取。</para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry><term><guilabel>監視檔案</guilabel></term> 
+			 <listitem>
+				<para>選取這個選項，程式會監視您正在查看檔案的內容，並在內容有變更時重新載入檔案。</para>
+				<para>預設值：未選取。</para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry><term><guilabel>在捲動時，為之前的可視部份加上外框</guilabel></term> 
+			 <listitem>
+				<para>選取這個選項，程式會在您捲動文件時，在 <application>&app;</application> 顯示文件的前一個區段上，加上外框。 </para>
+				<para>預設值：已選取。</para>
+			 </listitem>
+		  </varlistentry>
+		</variablelist>
+	 </sect2>
+	 
+	 <sect2 id="ggv-prefs-layout"><title>版面配置</title>
+		<variablelist>
+		  <varlistentry><term><guilabel>預設顯示側邊面板</guilabel></term> 
+			 <listitem>
+				<para>選取這個選項，啟動本應用程式時，便會依預設值顯示側邊面板。</para>
+				<para>預設值：已選取。</para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry><term><guilabel>在 Nautilus 中加入側邊面板</guilabel></term> 
+			 <listitem>
+				<para>有關這個選項的資訊，會在下一版的手冊中提供。</para>
+				<para>預設值：未選取。</para>
+			 </listitem>
+		  </varlistentry>
+
+		  <varlistentry><term><guilabel>預設顯示功能表列</guilabel></term> 
+			 <listitem>
+				<para>選取這個選項，啟動本應用程式時，便會依預設值顯示功能表列。</para>
+				<para>預設值：已選取。</para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry><term><guilabel>預設顯示工具列</guilabel></term> 
+			 <listitem>
+				<para>選取這個選項，啟動本應用程式時，便會依預設值顯示工具列。</para>
+				<para>預設值：已選取。</para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry><term><guilabel>工具列樣式</guilabel></term> 
+			 <listitem>
+				<para>請選取下列任一項選項，以決定 <application>&app;</application> 工具列的樣式：</para>
+				<itemizedlist>
+				<listitem>
+				<para><guilabel>使用 GNOME 預設值</guilabel></para>
+				</listitem>
+				<listitem>
+				<para><guilabel>顯示圖示及文字</guilabel></para>
+				</listitem>
+				<listitem>
+				<para><guilabel>僅顯示圖示</guilabel></para>
+				</listitem>
+				<listitem>
+				<para><guilabel>僅顯示文字</guilabel></para>
+				</listitem>
+				</itemizedlist>
+				<para>預設值： <guilabel>使用 GNOME 預設值</guilabel></para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry><term><guilabel>預設顯示狀態列</guilabel></term> 
+			 <listitem>
+				<para>選取這個選項，啟動本應用程式時，便會依預設值顯示狀態列。</para>
+				<para>預設值：已選取。</para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry><term><guilabel>儲存視窗幾何結構</guilabel></term> 
+			 <listitem>
+				<para>選取這個選項，在結束應用程式時，程式會儲存
+ <application>&app;</application> 視窗與<guilabel>開啟檔案</guilabel>對話方塊的幾何結構。再次啟動本應用程式時，<application>&app;</application> 便會使用所儲存的幾何結構設定，來顯示視窗。</para>
+				<para>預設值： 未選取。</para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry><term><guilabel>使用鍵盤時，跳換至頁面最前面</guilabel></term><listitem>
+				<para>選取這個選項，在使用鍵盤的 <keycap>Page Up</keycap> 及 <keycap>Page Down</keycap> 鍵瀏覽檔案時，程式便會顯示下一頁或上一頁的左上角。如果要啟動變更後的設定，您必須重新啟動本應用程式。</para>
+				<para>預設值：已選取。</para>
+			 </listitem>
+		  </varlistentry>
+		</variablelist>
+	 </sect2>
+	 
+	 <sect2 id="ggv-prefs-ghostscript"><title>Ghostscript</title>
+		<variablelist>
+		  <varlistentry><term><guilabel>解譯程式</guilabel></term> 
+			 <listitem>
+				<para>請鍵入指令，執行 <application>Ghostscript</application> PostScript 解譯程式。請在 <application>Ghostscript</application> 執行檔中加入路徑，並且加入任何您想要的選項，以便在執行本應用程式時使用。 </para>
+				<para>預設值：<command>system-specific-path/gs</command></para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry><term><guilabel>圖形保真</guilabel></term> 
+			 <listitem>
+				<para>請鍵入指令，執行檔案的圖形保真。</para>
+				<para>預設值：<command>-s DEVICE=x11alpha</command></para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry><term><guilabel>掃描 PDF</guilabel></term> 
+			 <listitem>
+				<para>請鍵入執行 <application>Ghostscript</application> 的指令，以及掃描 PDF 檔案所需的選項。</para>
+				<para>預設值：<command>system-specific-path/gs -dNODISPLAY -dQUIET -sPDFname="&percnt;s" -sDSCname="&percnt;s" pdf2dsc.ps -c quit</command></para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry><term><guilabel>Gzip</guilabel></term> 
+			 <listitem>
+				<para>請鍵入指令，執行 <application>Gzip</application> 應用程式，將壓縮的 .gz 檔案解壓縮。當 <application>&app;</application> 要開啟壓縮的 .gz 檔案時，<application>&app;</application> 便會執行此指令，並開啟檔案。</para>
+				<para>預設值：<command>gzip -cd</command></para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry><term><guilabel>Bzip2</guilabel></term> 
+			 <listitem>
+				<para>請鍵入執行 <application>Bzip2</application> 應用程式所需的指令，將壓縮的 .bz2
+ 檔案解壓縮。當 <application>&app;</application> 要開啟壓縮的 .bz2 檔案時，<application>&app;</application> 便會執行此指令，並開啟檔案。</para>
+				<para>預設值：<command>bzip2 -cd</command></para>
+			 </listitem>
+		  </varlistentry>
+		</variablelist>
+	 </sect2>
+	 
+	 <sect2 id="ggv-prefs-printing"><title>列印</title>
+		<variablelist>
+		  <varlistentry><term><guilabel>列印指令</guilabel></term> 
+			 <listitem>
+				<para>請鍵入從 <application> &app;</application> 視窗列印 PostScript 檔案時所需的指令。</para>
+				<para>預設值：<command>/usr/ucb/lpr</command></para>
+			 </listitem>
+		  </varlistentry>
+		</variablelist>
+	 </sect2>
+	 
+  </sect1>
+  
+</article>

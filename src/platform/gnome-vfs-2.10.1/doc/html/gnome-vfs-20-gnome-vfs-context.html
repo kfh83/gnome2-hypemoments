@@ -1,0 +1,49 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>GnomeVFSContext</title><meta name="generator" content="DocBook XSL Stylesheets V1.65.1"><link rel="home" href="index.html" title="GnomeVFS - Filesystem Abstraction library"><link rel="up" href="modules.html" title="Filesystem Modules"><link rel="previous" href="gnome-vfs-20-gnome-vfs-module-callback-module-api.html" title="gnome-vfs-module-callback-module-api"><link rel="next" href="gnome-vfs-20-gnome-vfs-transform.html" title="gnome-vfs-transform"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="about.html" title="Introduction to GnomeVFS"><link rel="chapter" href="data-types.html" title="Basic Data Types"><link rel="chapter" href="gnome-vfs-file-and-dirs-ops.html" title="Files and Directories Manipulation"><link rel="chapter" href="volumes.html" title="Volumes and Drives Handling"><link rel="chapter" href="networking.html" title="Networking"><link rel="chapter" href="mime-registry.html" title="MIME Registry"><link rel="chapter" href="modules.html" title="Filesystem Modules"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="gnome-vfs-20-gnome-vfs-module-callback-module-api.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="modules.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">GnomeVFS - Filesystem Abstraction library</th><td><a accesskey="n" href="gnome-vfs-20-gnome-vfs-transform.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="gnome-vfs-20-gnome-vfs-context"></a><div class="titlepage"><div></div><div></div></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">GnomeVFSContext</span></h2><p>GnomeVFSContext &#8212; 
+contexts allows modules to track thread usage and cancellation properly</p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+
+
+GnomeVFSContext* <a href="gnome-vfs-20-gnome-vfs-context.html#gnome-vfs-context-new">gnome_vfs_context_new</a>      (void);
+void        <a href="gnome-vfs-20-gnome-vfs-context.html#gnome-vfs-context-free">gnome_vfs_context_free</a>          (GnomeVFSContext *ctx);
+GnomeVFSCancellation* <a href="gnome-vfs-20-gnome-vfs-context.html#gnome-vfs-context-get-cancellation">gnome_vfs_context_get_cancellation</a>
+                                            (const GnomeVFSContext *ctx);
+#define     <a href="gnome-vfs-20-gnome-vfs-context.html#gnome-vfs-context-check-cancellation">gnome_vfs_context_check_cancellation</a>(x)
+const GnomeVFSContext* <a href="gnome-vfs-20-gnome-vfs-context.html#gnome-vfs-context-peek-current">gnome_vfs_context_peek_current</a>
+                                            (void);
+gboolean    <a href="gnome-vfs-20-gnome-vfs-context.html#gnome-vfs-context-check-cancellation-current">gnome_vfs_context_check_cancellation_current</a>
+                                            (void);
+</pre></div><div class="refsect1" lang="en"><a name="id2962333"></a><h2>Description</h2><p>
+
+</p></div><div class="refsect1" lang="en"><a name="id2962343"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2962349"></a><h3><a name="gnome-vfs-context-new"></a>gnome_vfs_context_new ()</h3><a class="indexterm" name="id2962360"></a><pre class="programlisting">GnomeVFSContext* gnome_vfs_context_new      (void);</pre><p>
+Creates a new context and cancellation object. Must be called
+from the main glib event loop.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> a newly allocated <span class="type">GnomeVFSContext</span>
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2962410"></a><h3><a name="gnome-vfs-context-free"></a>gnome_vfs_context_free ()</h3><a class="indexterm" name="id2962421"></a><pre class="programlisting">void        gnome_vfs_context_free          (GnomeVFSContext *ctx);</pre><p>
+Free <i class="parameter"><tt>ctx</tt></i> and destroy the associated <span class="type">GnomeVFSCancellation</span>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>ctx</tt></i> :</span></td><td> context to be freed
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2962486"></a><h3><a name="gnome-vfs-context-get-cancellation"></a>gnome_vfs_context_get_cancellation ()</h3><a class="indexterm" name="id2962498"></a><pre class="programlisting">GnomeVFSCancellation* gnome_vfs_context_get_cancellation
+                                            (const GnomeVFSContext *ctx);</pre><p>
+Retrieve the <span class="type">GnomeVFSCancellation</span> associated with <i class="parameter"><tt>ctx</tt></i>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>ctx</tt></i> :</span></td><td> context to get the <span class="type">GnomeVFSCancellation</span> from
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> <i class="parameter"><tt>ctx</tt></i> 's <span class="type">GnomeVFSCancellation</span>
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2962597"></a><h3><a name="gnome-vfs-context-check-cancellation"></a>gnome_vfs_context_check_cancellation()</h3><a class="indexterm" name="id2962609"></a><pre class="programlisting">#define     gnome_vfs_context_check_cancellation(x)</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>x</tt></i> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2962642"></a><h3><a name="gnome-vfs-context-peek-current"></a>gnome_vfs_context_peek_current ()</h3><a class="indexterm" name="id2962654"></a><pre class="programlisting">const GnomeVFSContext* gnome_vfs_context_peek_current
+                                            (void);</pre><p>
+Get the currently active context. It shouldn't be
+manipulated but can be compared to context's the module
+holds to determine whether they are active.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the currently active <span class="type">GnomeVFSContext</span>
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2962707"></a><h3><a name="gnome-vfs-context-check-cancellation-current"></a>gnome_vfs_context_check_cancellation_current ()</h3><a class="indexterm" name="id2962719"></a><pre class="programlisting">gboolean    gnome_vfs_context_check_cancellation_current
+                                            (void);</pre><p>
+Check to see if the currently active context has been cancelled.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> <tt class="literal">TRUE</tt> if the currently active context has been cancelled, otherwise <tt class="literal">FALSE</tt>
+</td></tr></tbody></table></div></div></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="gnome-vfs-20-gnome-vfs-module-callback-module-api.html"><b>&lt;&lt; gnome-vfs-module-callback-module-api</b></a></td><td align="right"><a accesskey="n" href="gnome-vfs-20-gnome-vfs-transform.html"><b>gnome-vfs-transform &gt;&gt;</b></a></td></tr></table></body></html>

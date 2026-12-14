@@ -1,0 +1,10 @@
+# This file is include by other Makefile.am files, using the new automake include feature.
+# The include happens in Makefile.am, not Makefile.in or Makefile,
+# so it's like copy-and-pasting this into each of those Makefile.am files.
+
+files_hg = about.hg app.hg appbar.hg client.hg color-picker.hg dateedit.hg \
+               druid.hg druid-page.hg druid-page-standard.hg druid-page-edge.hg entry.hg \
+               file-entry.hg font-picker.hg href.hg icon-entry.hg icon-list.hg icon-sel.hg \
+							 icon-textitem.hg pixmap-entry.hg thumbnail.hg icon-lookup.hg
+
+

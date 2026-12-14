@@ -1,0 +1,152 @@
+# translation of evolution-webcal.
+# Copyright (C) 2005 THE evolution-webcal'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the evolution-webcal package.
+# Арангел Ангов <ufo@linux.net.mk>, 2005.
+# , fuzzy
+# 
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: evolution-webcal 0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-01-28 11:51+0100\n"
+"PO-Revision-Date: 2005-01-28 19:49+0100\n"
+"Last-Translator: Арангел Ангов <ufo@linux.net.mk>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit"
+
+#: evolution-webcal.schemas.in.in.h:1
+msgid "How to handle webcal URLs"
+msgstr "Како да се справува со адреси за webcal"
+
+#: evolution-webcal.schemas.in.in.h:2
+msgid "Run program in terminal"
+msgstr "Изврши ја програмата во терминал"
+
+#: evolution-webcal.schemas.in.in.h:3
+msgid "Set to true to have a program specified in command handle webcal URLs"
+msgstr "Вклучете го да одредите програма во справувачот со команди за адресите од webcal"
+
+#: evolution-webcal.schemas.in.in.h:4
+msgid "True if the program to handle this URL should be run in a terminal"
+msgstr "Вклучено ако програмата која што треба да се справи со адресата треба да биде извршена во терминал"
+
+#: evolution-webcal.schemas.in.in.h:5
+msgid "URL handler for webcal uris"
+msgstr "Справувач за адреси за адреси од webcal"
+
+#: src/evolution-webcal-main.c:53
+#, c-format
+msgid ""
+"There was an error parsing the calendar, \"%s\". Please verify that it is a "
+"valid calendar, and try again."
+msgstr "Се појави грешка при парсирање на календарот \"%s\". Ве молам проверете дали се работи за валиден календар и пробајте пак."
+
+#: src/evolution-webcal-main.c:58
+msgid "Error Parsing Calendar"
+msgstr "Грешка при парсирањето на календарот"
+
+#: src/evolution-webcal-main.c:124
+#, c-format
+msgid "Access to the calendar, \"%s\", is forbidden."
+msgstr "Пристапот до календарот \"%s\" е забранет."
+
+#: src/evolution-webcal-main.c:129
+#, c-format
+msgid "The calendar, \"%s\", was not found on the server."
+msgstr "Календарот \"%s\" не беше пронајден на серверот."
+
+#: src/evolution-webcal-main.c:134
+#, c-format
+msgid "There was an internal server error while trying to load \"%s\"."
+msgstr "Се појави внатрешна грешка на серверот при обидот за вчитување на \"%s\""
+
+#: src/evolution-webcal-main.c:139
+#, c-format
+msgid "There was an error loading the calendar, \"%s\"."
+msgstr "Се појави грешка при вчитување на календарот \"%s\""
+
+#: src/evolution-webcal-main.c:144
+msgid "Error Loading Calendar"
+msgstr "Грешка при вчитување на календарот"
+
+#: src/evolution-webcal-main.c:173
+#, c-format
+msgid "The URI \"%s\" is invalid."
+msgstr "Адресата \"%s\" не е валидна."
+
+#: src/evolution-webcal-main.c:174
+msgid "Invalid URI Specified"
+msgstr "Одредивте невалидна адреса"
+
+#: src/evolution-webcal-main.c:220
+msgid "No URI Specified"
+msgstr "Немате одредено адреса"
+
+#: src/evolution-webcal-main.c:221
+msgid ""
+"No URI to load was specified. You need to pass the URI of the calendar to "
+"subscribe to, as an argument on the command line."
+msgstr "Не одредивте адреса за вчитување. Морате да го ја внесете адресата на календарот за да се претплатите."
+
+#: src/evolution-webcal-notify.c:270
+#, c-format
+msgid "No events or tasks were found in the calendar \"%s\"."
+msgstr "Не беа пронајдени задачи или настани во календарот \"%s\""
+
+#: src/evolution-webcal-notify.c:273
+msgid "<b>No Tasks or Events Found</b>"
+msgstr "<b>Не се пронајдени задачи или настани</b>"
+
+#: src/evolution-webcal-notify.c:329
+#, c-format
+msgid ""
+"You are already subscribed to the calendar \"%s\". Please subscribe to "
+"another calendar."
+msgstr "Веќе сте претплатени на календарот \"%s\". Ве молам претплатете се на друг календар."
+
+#: src/evolution-webcal-notify.c:332
+msgid "<b>Already Subscribed</b>"
+msgstr "<b>Веќе сте претплатени</b>"
+
+#: src/evolution-webcal-notify.c:357
+msgid "Subscribe to Calendar"
+msgstr "Претплати се на календар"
+
+#: src/evolution-webcal-notify.c:402
+msgid "_Subscribe"
+msgstr "_Претплати ме"
+
+#. Description
+#: src/evolution-webcal-notify.c:441
+msgid "No Description"
+msgstr "Без опис"
+
+#. Refresh entry label
+#: src/evolution-webcal-notify.c:459
+msgid "_Refresh Every:"
+msgstr "_Освежувај секои:"
+
+#. Color picker label
+#: src/evolution-webcal-notify.c:465
+msgid "C_olor:"
+msgstr "Б_оја:"
+
+#: src/evolution-webcal-notify.c:494
+msgid "Days"
+msgstr "Денови"
+
+#: src/evolution-webcal-notify.c:498
+msgid "Hours"
+msgstr "Часови"
+
+#: src/evolution-webcal-notify.c:502
+msgid "Minutes"
+msgstr "Минути"
+
+#: src/evolution-webcal-notify.c:506
+msgid "Weeks"
+msgstr "Недели"
+

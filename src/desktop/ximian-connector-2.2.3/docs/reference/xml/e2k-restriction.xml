@@ -1,0 +1,673 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="ximian-connector-e2k-restriction">
+<refmeta>
+<refentrytitle>E2kRestriction</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>XIMIAN-CONNECTOR Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>E2kRestriction</refname><refpurpose>Search criteria</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+struct      <link linkend="E2kRestriction">E2kRestriction</link>;
+
+<link linkend="E2kRestriction">E2kRestriction</link>* <link linkend="e2k-restriction-and">e2k_restriction_and</link>         (<link linkend="int">int</link> nrns,
+                                             <link linkend="E2kRestriction">E2kRestriction</link> **rns,
+                                             <link linkend="gboolean">gboolean</link> unref);
+<link linkend="E2kRestriction">E2kRestriction</link>* <link linkend="e2k-restriction-andv">e2k_restriction_andv</link>        (<link linkend="E2kRestriction">E2kRestriction</link> *rn,
+                                             ...);
+<link linkend="E2kRestriction">E2kRestriction</link>* <link linkend="e2k-restriction-or">e2k_restriction_or</link>          (<link linkend="int">int</link> nrns,
+                                             <link linkend="E2kRestriction">E2kRestriction</link> **rns,
+                                             <link linkend="gboolean">gboolean</link> unref);
+<link linkend="E2kRestriction">E2kRestriction</link>* <link linkend="e2k-restriction-orv">e2k_restriction_orv</link>         (<link linkend="E2kRestriction">E2kRestriction</link> *rn,
+                                             ...);
+<link linkend="E2kRestriction">E2kRestriction</link>* <link linkend="e2k-restriction-not">e2k_restriction_not</link>         (<link linkend="E2kRestriction">E2kRestriction</link> *rn,
+                                             <link linkend="gboolean">gboolean</link> unref);
+enum        <link linkend="E2kRestrictionFuzzyLevel">E2kRestrictionFuzzyLevel</link>;
+#define     <link linkend="E2K-FL-MATCH-TYPE:CAPS">E2K_FL_MATCH_TYPE</link>               (fl)
+<link linkend="E2kRestriction">E2kRestriction</link>* <link linkend="e2k-restriction-content">e2k_restriction_content</link>     (const <link linkend="char">char</link> *propname,
+                                             <link linkend="E2kRestrictionFuzzyLevel">E2kRestrictionFuzzyLevel</link> fuzzy_level,
+                                             const <link linkend="char">char</link> *value);
+enum        <link linkend="E2kRestrictionRelop">E2kRestrictionRelop</link>;
+<link linkend="E2kRestriction">E2kRestriction</link>* <link linkend="e2k-restriction-prop-bool">e2k_restriction_prop_bool</link>   (const <link linkend="char">char</link> *propname,
+                                             <link linkend="E2kRestrictionRelop">E2kRestrictionRelop</link> relop,
+                                             <link linkend="gboolean">gboolean</link> value);
+<link linkend="E2kRestriction">E2kRestriction</link>* <link linkend="e2k-restriction-prop-int">e2k_restriction_prop_int</link>    (const <link linkend="char">char</link> *propname,
+                                             <link linkend="E2kRestrictionRelop">E2kRestrictionRelop</link> relop,
+                                             <link linkend="int">int</link> value);
+<link linkend="E2kRestriction">E2kRestriction</link>* <link linkend="e2k-restriction-prop-date">e2k_restriction_prop_date</link>   (const <link linkend="char">char</link> *propname,
+                                             <link linkend="E2kRestrictionRelop">E2kRestrictionRelop</link> relop,
+                                             const <link linkend="char">char</link> *value);
+<link linkend="E2kRestriction">E2kRestriction</link>* <link linkend="e2k-restriction-prop-string">e2k_restriction_prop_string</link> (const <link linkend="char">char</link> *propname,
+                                             <link linkend="E2kRestrictionRelop">E2kRestrictionRelop</link> relop,
+                                             const <link linkend="char">char</link> *value);
+<link linkend="E2kRestriction">E2kRestriction</link>* <link linkend="e2k-restriction-prop-binary">e2k_restriction_prop_binary</link> (const <link linkend="char">char</link> *propname,
+                                             <link linkend="E2kRestrictionRelop">E2kRestrictionRelop</link> relop,
+                                             <link linkend="gconstpointer">gconstpointer</link> data,
+                                             <link linkend="int">int</link> len);
+<link linkend="E2kRestriction">E2kRestriction</link>* <link linkend="e2k-restriction-compare">e2k_restriction_compare</link>     (const <link linkend="char">char</link> *propname1,
+                                             <link linkend="E2kRestrictionRelop">E2kRestrictionRelop</link> relop,
+                                             const <link linkend="char">char</link> *propname2);
+enum        <link linkend="E2kRestrictionBitop">E2kRestrictionBitop</link>;
+<link linkend="E2kRestriction">E2kRestriction</link>* <link linkend="e2k-restriction-bitmask">e2k_restriction_bitmask</link>     (const <link linkend="char">char</link> *propname,
+                                             <link linkend="E2kRestrictionBitop">E2kRestrictionBitop</link> bitop,
+                                             <link linkend="guint32">guint32</link> mask);
+<link linkend="E2kRestriction">E2kRestriction</link>* <link linkend="e2k-restriction-size">e2k_restriction_size</link>        (const <link linkend="char">char</link> *propname,
+                                             <link linkend="E2kRestrictionRelop">E2kRestrictionRelop</link> relop,
+                                             <link linkend="guint32">guint32</link> size);
+<link linkend="E2kRestriction">E2kRestriction</link>* <link linkend="e2k-restriction-exist">e2k_restriction_exist</link>       (const <link linkend="char">char</link> *propname);
+<link linkend="E2kRestriction">E2kRestriction</link>* <link linkend="e2k-restriction-sub">e2k_restriction_sub</link>         (const <link linkend="char">char</link> *subtable,
+                                             <link linkend="E2kRestriction">E2kRestriction</link> *rn,
+                                             <link linkend="gboolean">gboolean</link> unref);
+
+<link linkend="void">void</link>        <link linkend="e2k-restriction-ref">e2k_restriction_ref</link>             (<link linkend="E2kRestriction">E2kRestriction</link> *rn);
+<link linkend="void">void</link>        <link linkend="e2k-restriction-unref">e2k_restriction_unref</link>           (<link linkend="E2kRestriction">E2kRestriction</link> *rn);
+
+<link linkend="char">char</link>*       <link linkend="e2k-restriction-to-sql">e2k_restriction_to_sql</link>          (<link linkend="E2kRestriction">E2kRestriction</link> *rn);
+</synopsis>
+</refsynopsisdiv>
+
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+
+</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="E2kRestriction"/>struct E2kRestriction</title>
+<indexterm><primary>E2kRestriction</primary></indexterm><programlisting>struct E2kRestriction {
+};
+</programlisting>
+<para>
+This represents a MAPI <structname>SRestriction</structname> structure.
+</para></refsect2>
+<refsect2>
+<title><anchor id="e2k-restriction-and"/>e2k_restriction_and ()</title>
+<indexterm><primary>e2k_restriction_and</primary></indexterm><programlisting><link linkend="E2kRestriction">E2kRestriction</link>* e2k_restriction_and         (<link linkend="int">int</link> nrns,
+                                             <link linkend="E2kRestriction">E2kRestriction</link> **rns,
+                                             <link linkend="gboolean">gboolean</link> unref);</programlisting>
+<para>
+Creates a new restriction which is true if all of the restrictions
+in <parameter>rns</parameter> are true.
+</para>
+<para>
+If <parameter>unref</parameter> is <literal>TRUE</literal>, then <link linkend="e2k-restriction-and"><function>e2k_restriction_and()</function></link> is essentially
+stealing the caller's references on the restrictions. If it is
+<literal>FALSE</literal>, then <link linkend="e2k-restriction-and"><function>e2k_restriction_and()</function></link> will acquire its own references
+to each of the restrictions.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>nrns</parameter>&nbsp;:</term>
+<listitem><simpara> length of <parameter>rns</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>rns</parameter>&nbsp;:</term>
+<listitem><simpara> an array of <link linkend="E2kRestriction"><type>E2kRestriction</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>unref</parameter>&nbsp;:</term>
+<listitem><simpara> whether or not to unref the restrictions when it is done
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new restriction
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-restriction-andv"/>e2k_restriction_andv ()</title>
+<indexterm><primary>e2k_restriction_andv</primary></indexterm><programlisting><link linkend="E2kRestriction">E2kRestriction</link>* e2k_restriction_andv        (<link linkend="E2kRestriction">E2kRestriction</link> *rn,
+                                             ...);</programlisting>
+<para>
+Creates a new restriction which is true if all of the passed-in
+restrictions are true. <link linkend="e2k-restriction-andv"><function>e2k_restriction_andv()</function></link> steals the caller's
+reference on each of the passed-in restrictions.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>rn</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kRestriction"><type>E2kRestriction</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>...</parameter>&nbsp;:</term>
+<listitem><simpara> a <literal>NULL</literal>-terminated list of additional <link linkend="E2kRestrictions"><type>E2kRestrictions</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new restriction
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-restriction-or"/>e2k_restriction_or ()</title>
+<indexterm><primary>e2k_restriction_or</primary></indexterm><programlisting><link linkend="E2kRestriction">E2kRestriction</link>* e2k_restriction_or          (<link linkend="int">int</link> nrns,
+                                             <link linkend="E2kRestriction">E2kRestriction</link> **rns,
+                                             <link linkend="gboolean">gboolean</link> unref);</programlisting>
+<para>
+Creates a new restriction which is true if any of the restrictions
+in <parameter>rns</parameter> are true.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>nrns</parameter>&nbsp;:</term>
+<listitem><simpara> length of <parameter>rns</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>rns</parameter>&nbsp;:</term>
+<listitem><simpara> an array of <link linkend="E2kRestriction"><type>E2kRestriction</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>unref</parameter>&nbsp;:</term>
+<listitem><simpara> see <link linkend="e2k-restriction-and"><function>e2k_restriction_and()</function></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new restriction
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-restriction-orv"/>e2k_restriction_orv ()</title>
+<indexterm><primary>e2k_restriction_orv</primary></indexterm><programlisting><link linkend="E2kRestriction">E2kRestriction</link>* e2k_restriction_orv         (<link linkend="E2kRestriction">E2kRestriction</link> *rn,
+                                             ...);</programlisting>
+<para>
+Creates a new restriction which is true if any of the passed-in
+restrictions are true. <link linkend="e2k-restriction-orv"><function>e2k_restriction_orv()</function></link> steals the caller's
+reference on each of the passed-in restrictions.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>rn</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kRestriction"><type>E2kRestriction</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>...</parameter>&nbsp;:</term>
+<listitem><simpara> a <literal>NULL</literal>-terminated list of additional <link linkend="E2kRestrictions"><type>E2kRestrictions</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new restriction
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-restriction-not"/>e2k_restriction_not ()</title>
+<indexterm><primary>e2k_restriction_not</primary></indexterm><programlisting><link linkend="E2kRestriction">E2kRestriction</link>* e2k_restriction_not         (<link linkend="E2kRestriction">E2kRestriction</link> *rn,
+                                             <link linkend="gboolean">gboolean</link> unref);</programlisting>
+<para>
+Creates a new restriction which is true if <parameter>rn</parameter> is false.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>rn</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kRestriction"><type>E2kRestriction</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>unref</parameter>&nbsp;:</term>
+<listitem><simpara> see <link linkend="e2k-restriction-and"><function>e2k_restriction_and()</function></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new restriction
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2kRestrictionFuzzyLevel"/>enum E2kRestrictionFuzzyLevel</title>
+<indexterm><primary>E2kRestrictionFuzzyLevel</primary></indexterm><programlisting>typedef enum {
+	E2K_FL_FULLSTRING     = 0x00000,
+	E2K_FL_SUBSTRING      = 0x00001,
+	E2K_FL_PREFIX         = 0x00002,
+	E2K_FL_SUFFIX         = 0x00003, /* Not a MAPI constant */
+
+	E2K_FL_IGNORECASE     = 0x10000,
+	E2K_FL_IGNORENONSPACE = 0x20000,
+	E2K_FL_LOOSE          = 0x40000
+} E2kRestrictionFuzzyLevel;
+</programlisting>
+<para>
+This is used in content restrictions to determine how to compare the
+data. See <link linkend="e2k-restriction-content"><function>e2k_restriction_content()</function></link> for more information.
+</para></refsect2>
+<refsect2>
+<title><anchor id="E2K-FL-MATCH-TYPE:CAPS"/>E2K_FL_MATCH_TYPE()</title>
+<indexterm><primary>E2K_FL_MATCH_TYPE</primary></indexterm><programlisting>#define E2K_FL_MATCH_TYPE(fl) ((fl) &amp; 0x3)
+</programlisting>
+<para>
+This extracts just the &ldquo;match type&rdquo; part of the fuzzy
+level. (<literal>E2K_FL_FULLSTRING</literal>, <literal>E2K_FL_SUBSTRING</literal>, or <literal>E2K_FL_PREFIX</literal>)
+</para><variablelist role="params">
+<varlistentry><term><parameter>fl</parameter>&nbsp;:</term>
+<listitem><simpara>an <link linkend="E2kRestrictionFuzzyLevel"><type>E2kRestrictionFuzzyLevel</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara>the &ldquo;match type&rdquo; part of <parameter>fl</parameter>
+
+
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-restriction-content"/>e2k_restriction_content ()</title>
+<indexterm><primary>e2k_restriction_content</primary></indexterm><programlisting><link linkend="E2kRestriction">E2kRestriction</link>* e2k_restriction_content     (const <link linkend="char">char</link> *propname,
+                                             <link linkend="E2kRestrictionFuzzyLevel">E2kRestrictionFuzzyLevel</link> fuzzy_level,
+                                             const <link linkend="char">char</link> *value);</programlisting>
+<para>
+Creates a new restriction that is true for objects where the
+indicated property's value matches <parameter>value</parameter> according to <parameter>fuzzy_level</parameter>.
+</para>
+<para>
+For a WebDAV SEARCH, <parameter>fuzzy_level</parameter> should be <literal>E2K_FL_FULLSTRING</literal>,
+<literal>E2K_FL_SUBSTRING</literal>, <literal>E2K_FL_PREFIX</literal>, or <literal>E2K_FL_SUFFIX</literal>.
+</para>
+<para>
+For a MAPI restriction, <parameter>fuzzy_level</parameter> may not be <literal>E2K_FL_SUFFIX</literal>, but
+may be ORed with any of the additional values <literal>E2K_FL_IGNORECASE</literal>,
+<literal>E2K_FL_IGNORENONSPACE</literal>, or <literal>E2K_FL_LOOSE</literal>.
+</para>
+<para>
+To compare a property's sort order to another string, use
+<link linkend="e2k-restriction-prop-string"><function>e2k_restriction_prop_string()</function></link>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>propname</parameter>&nbsp;:</term>
+<listitem><simpara> text property to compare against
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>fuzzy_level</parameter>&nbsp;:</term>
+<listitem><simpara> how to compare
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>value</parameter>&nbsp;:</term>
+<listitem><simpara> value to compare against
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new restriction
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2kRestrictionRelop"/>enum E2kRestrictionRelop</title>
+<indexterm><primary>E2kRestrictionRelop</primary></indexterm><programlisting>typedef enum {
+	E2K_RELOP_LT = 0,
+	E2K_RELOP_LE = 1,
+	E2K_RELOP_GT = 2,
+	E2K_RELOP_GE = 3,
+	E2K_RELOP_EQ = 4,
+	E2K_RELOP_NE = 5,
+	E2K_RELOP_RE = 6,
+
+	E2K_RELOP_DL_MEMBER = 100
+} E2kRestrictionRelop;
+</programlisting>
+<para>
+This is used in property restrictions to determine how to compare the
+data:
+</para><variablelist role="enum">
+<varlistentry>
+<term><literal>E2K_RELOP_LT</literal></term>
+<listitem><simpara>property value is less than given value
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_RELOP_LE</literal></term>
+<listitem><simpara>property value is less than or equal to given value
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_RELOP_GT</literal></term>
+<listitem><simpara>property value is greater than given value
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_RELOP_GE</literal></term>
+<listitem><simpara>property value is greater than or equal to given value
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_RELOP_EQ</literal></term>
+<listitem><simpara>property value is equal to given value
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_RELOP_NE</literal></term>
+<listitem><simpara>property value is not equal to given value
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_RELOP_RE</literal></term>
+<listitem><simpara>property value matches the given regular expression
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_RELOP_DL_MEMBER</literal></term>
+<listitem><simpara>property value names a member of the given
+distribution list
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-restriction-prop-bool"/>e2k_restriction_prop_bool ()</title>
+<indexterm><primary>e2k_restriction_prop_bool</primary></indexterm><programlisting><link linkend="E2kRestriction">E2kRestriction</link>* e2k_restriction_prop_bool   (const <link linkend="char">char</link> *propname,
+                                             <link linkend="E2kRestrictionRelop">E2kRestrictionRelop</link> relop,
+                                             <link linkend="gboolean">gboolean</link> value);</programlisting>
+<para>
+Creates a new restriction that is true for objects where the
+indicated property matches <parameter>relop</parameter> and <parameter>value</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>propname</parameter>&nbsp;:</term>
+<listitem><simpara> boolean property to compare against
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>relop</parameter>&nbsp;:</term>
+<listitem><simpara> <literal>E2K_RELOP_EQ</literal> or <literal>E2K_RELOP_NE</literal>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>value</parameter>&nbsp;:</term>
+<listitem><simpara> <literal>TRUE</literal> or <literal>FALSE</literal>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new restriction
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-restriction-prop-int"/>e2k_restriction_prop_int ()</title>
+<indexterm><primary>e2k_restriction_prop_int</primary></indexterm><programlisting><link linkend="E2kRestriction">E2kRestriction</link>* e2k_restriction_prop_int    (const <link linkend="char">char</link> *propname,
+                                             <link linkend="E2kRestrictionRelop">E2kRestrictionRelop</link> relop,
+                                             <link linkend="int">int</link> value);</programlisting>
+<para>
+Creates a new restriction that is true for objects where the
+indicated property matches <parameter>value</parameter> according to <parameter>relop</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>propname</parameter>&nbsp;:</term>
+<listitem><simpara> integer property to compare against
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>relop</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kRestrictionRelop"><type>E2kRestrictionRelop</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>value</parameter>&nbsp;:</term>
+<listitem><simpara> number to compare against
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new restriction
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-restriction-prop-date"/>e2k_restriction_prop_date ()</title>
+<indexterm><primary>e2k_restriction_prop_date</primary></indexterm><programlisting><link linkend="E2kRestriction">E2kRestriction</link>* e2k_restriction_prop_date   (const <link linkend="char">char</link> *propname,
+                                             <link linkend="E2kRestrictionRelop">E2kRestrictionRelop</link> relop,
+                                             const <link linkend="char">char</link> *value);</programlisting>
+<para>
+Creates a new restriction that is true for objects where the
+indicated property matches <parameter>value</parameter> according to <parameter>relop</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>propname</parameter>&nbsp;:</term>
+<listitem><simpara> date/time property to compare against
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>relop</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kRestrictionRelop"><type>E2kRestrictionRelop</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>value</parameter>&nbsp;:</term>
+<listitem><simpara> date/time to compare against (as returned by <link linkend="e2k-make-timestamp"><function>e2k_make_timestamp()</function></link>)
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new restriction
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-restriction-prop-string"/>e2k_restriction_prop_string ()</title>
+<indexterm><primary>e2k_restriction_prop_string</primary></indexterm><programlisting><link linkend="E2kRestriction">E2kRestriction</link>* e2k_restriction_prop_string (const <link linkend="char">char</link> *propname,
+                                             <link linkend="E2kRestrictionRelop">E2kRestrictionRelop</link> relop,
+                                             const <link linkend="char">char</link> *value);</programlisting>
+<para>
+Creates a new restriction that is true for objects where the
+indicated property matches <parameter>value</parameter> according to <parameter>relop</parameter>.
+</para>
+<para>
+To do a substring match, use <link linkend="e2k-restriction-content"><function>e2k_restriction_content()</function></link>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>propname</parameter>&nbsp;:</term>
+<listitem><simpara> text property to compare against
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>relop</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kRestrictionRelop"><type>E2kRestrictionRelop</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>value</parameter>&nbsp;:</term>
+<listitem><simpara> text to compare against
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new restriction
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-restriction-prop-binary"/>e2k_restriction_prop_binary ()</title>
+<indexterm><primary>e2k_restriction_prop_binary</primary></indexterm><programlisting><link linkend="E2kRestriction">E2kRestriction</link>* e2k_restriction_prop_binary (const <link linkend="char">char</link> *propname,
+                                             <link linkend="E2kRestrictionRelop">E2kRestrictionRelop</link> relop,
+                                             <link linkend="gconstpointer">gconstpointer</link> data,
+                                             <link linkend="int">int</link> len);</programlisting>
+<para>
+Creates a new restriction that is true for objects where the
+indicated property matches <parameter>value</parameter> according to <parameter>relop</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>propname</parameter>&nbsp;:</term>
+<listitem><simpara> binary property to compare against
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>relop</parameter>&nbsp;:</term>
+<listitem><simpara> <literal>E2K_RELOP_EQ</literal> or <literal>E2K_RELOP_NE</literal>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>data</parameter>&nbsp;:</term>
+<listitem><simpara> data to compare against
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>len</parameter>&nbsp;:</term>
+<listitem><simpara> length of <parameter>data</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new restriction
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-restriction-compare"/>e2k_restriction_compare ()</title>
+<indexterm><primary>e2k_restriction_compare</primary></indexterm><programlisting><link linkend="E2kRestriction">E2kRestriction</link>* e2k_restriction_compare     (const <link linkend="char">char</link> *propname1,
+                                             <link linkend="E2kRestrictionRelop">E2kRestrictionRelop</link> relop,
+                                             const <link linkend="char">char</link> *propname2);</programlisting>
+<para>
+Creates a new restriction which is true for objects where
+<parameter>propname1</parameter> and <parameter>propname2</parameter> have the relationship described by
+<parameter>relop</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>propname1</parameter>&nbsp;:</term>
+<listitem><simpara> first property
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>relop</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kRestrictionRelop"><type>E2kRestrictionRelop</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>propname2</parameter>&nbsp;:</term>
+<listitem><simpara> second property
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new restriction
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2kRestrictionBitop"/>enum E2kRestrictionBitop</title>
+<indexterm><primary>E2kRestrictionBitop</primary></indexterm><programlisting>typedef enum {
+	E2K_BMR_EQZ = 0,
+	E2K_BMR_NEZ = 1
+} E2kRestrictionBitop;
+</programlisting>
+<para>
+This is used in bitmask restrictions to determine how to compare the
+data to the mask:
+</para><variablelist role="enum">
+<varlistentry>
+<term><literal>E2K_BMR_EQZ</literal></term>
+<listitem><simpara>property value logically ANDed with mask equals 0
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_BMR_NEZ</literal></term>
+<listitem><simpara>property value logically ANDed with mask does not equal 0
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-restriction-bitmask"/>e2k_restriction_bitmask ()</title>
+<indexterm><primary>e2k_restriction_bitmask</primary></indexterm><programlisting><link linkend="E2kRestriction">E2kRestriction</link>* e2k_restriction_bitmask     (const <link linkend="char">char</link> *propname,
+                                             <link linkend="E2kRestrictionBitop">E2kRestrictionBitop</link> bitop,
+                                             <link linkend="guint32">guint32</link> mask);</programlisting>
+<para>
+Creates a new restriction that is true for objects where the
+indicated bits of the value of <parameter>propname</parameter> either are or aren't zero,
+as indicated by <parameter>bitop</parameter>.
+</para>
+<para>
+This cannot be used for WebDAV SEARCH restrictions.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>propname</parameter>&nbsp;:</term>
+<listitem><simpara> integer property to compare
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>bitop</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kRestrictionBitop"><type>E2kRestrictionBitop</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>mask</parameter>&nbsp;:</term>
+<listitem><simpara> mask of bits to compare against
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new restriction
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-restriction-size"/>e2k_restriction_size ()</title>
+<indexterm><primary>e2k_restriction_size</primary></indexterm><programlisting><link linkend="E2kRestriction">E2kRestriction</link>* e2k_restriction_size        (const <link linkend="char">char</link> *propname,
+                                             <link linkend="E2kRestrictionRelop">E2kRestrictionRelop</link> relop,
+                                             <link linkend="guint32">guint32</link> size);</programlisting>
+<para>
+Creates a new restriction which is true for objects where the size
+of the value of <parameter>propname</parameter> matches <parameter>size</parameter> according to <parameter>relop</parameter>.
+</para>
+<para>
+This cannot be used for WebDAV SEARCH restrictions.
+</para>
+<para>
+You probably do not want to use this. The standard idiom for
+checking the size of a message is to use <link linkend="e2k-restriction-prop-int"><function>e2k_restriction_prop_int()</function></link>
+on its <literal>PR_MESSAGE_SIZE</literal> property, not to use <link linkend="e2k-restriction-size"><function>e2k_restriction_size()</function></link>
+on its <literal>PR_BODY</literal>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>propname</parameter>&nbsp;:</term>
+<listitem><simpara> property to compare
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>relop</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kRestrictionRelop"><type>E2kRestrictionRelop</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>size</parameter>&nbsp;:</term>
+<listitem><simpara> the size to compare <parameter>propname</parameter> to
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new restriction
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-restriction-exist"/>e2k_restriction_exist ()</title>
+<indexterm><primary>e2k_restriction_exist</primary></indexterm><programlisting><link linkend="E2kRestriction">E2kRestriction</link>* e2k_restriction_exist       (const <link linkend="char">char</link> *propname);</programlisting>
+<para>
+Creates a new restriction which is true for objects that have
+a <parameter>propname</parameter> property.
+</para>
+<para>
+This cannot be used for WebDAV SEARCH restrictions.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>propname</parameter>&nbsp;:</term>
+<listitem><simpara> property to check
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new restriction
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-restriction-sub"/>e2k_restriction_sub ()</title>
+<indexterm><primary>e2k_restriction_sub</primary></indexterm><programlisting><link linkend="E2kRestriction">E2kRestriction</link>* e2k_restriction_sub         (const <link linkend="char">char</link> *subtable,
+                                             <link linkend="E2kRestriction">E2kRestriction</link> *rn,
+                                             <link linkend="gboolean">gboolean</link> unref);</programlisting>
+<para>
+Creates a new restriction that is true for objects where <parameter>rn</parameter> is
+true when applied to the value of <parameter>subtable</parameter> on that object.
+</para>
+<para>
+<parameter>subtable</parameter> is generally <literal>PR_MESSAGE_RECIPIENTS</literal> (for finding messages
+whose recipients match a given restriction) or
+<literal>PR_MESSAGE_ATTACHMENTS</literal> (for finding messages whose attachments
+match a given restriction).
+</para>
+<para>
+This cannot be used for WebDAV SEARCH restrictions.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>subtable</parameter>&nbsp;:</term>
+<listitem><simpara> the WebDAV name of a MAPI property of type PT_OBJECT
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>rn</parameter>&nbsp;:</term>
+<listitem><simpara> the restriction to apply against the values of <parameter>subtable</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>unref</parameter>&nbsp;:</term>
+<listitem><simpara> see <link linkend="e2k-restriction-and"><function>e2k_restriction_and()</function></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new restriction
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-restriction-ref"/>e2k_restriction_ref ()</title>
+<indexterm><primary>e2k_restriction_ref</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_restriction_ref             (<link linkend="E2kRestriction">E2kRestriction</link> *rn);</programlisting>
+<para>
+Refs <parameter>rn</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>rn</parameter>&nbsp;:</term>
+<listitem><simpara> a restriction
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-restriction-unref"/>e2k_restriction_unref ()</title>
+<indexterm><primary>e2k_restriction_unref</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_restriction_unref           (<link linkend="E2kRestriction">E2kRestriction</link> *rn);</programlisting>
+<para>
+Unrefs <parameter>rn</parameter>. If there are no more references to <parameter>rn</parameter>, it is freed.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>rn</parameter>&nbsp;:</term>
+<listitem><simpara> a restriction
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-restriction-to-sql"/>e2k_restriction_to_sql ()</title>
+<indexterm><primary>e2k_restriction_to_sql</primary></indexterm><programlisting><link linkend="char">char</link>*       e2k_restriction_to_sql          (<link linkend="E2kRestriction">E2kRestriction</link> *rn);</programlisting>
+<para>
+Converts <parameter>rn</parameter> to an SQL WHERE clause to be used with the WebDAV
+SEARCH method. Note that certain restriction types cannot be used
+in SQL, as mentioned in their descriptions above.
+</para>
+<para>
+If the restriction matches all objects, the return value will
+be the empty string. Otherwise it will start with "WHERE ".</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>rn</parameter>&nbsp;:</term>
+<listitem><simpara> a restriction
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the SQL WHERE clause, which the caller must free,
+or <literal>NULL</literal> if <parameter>rn</parameter> could not be converted to SQL.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+
+
+
+</refentry>

@@ -1,0 +1,461 @@
+# GConf-Editor'i eesti keele tõlge.
+# Copyright (C) 2002 The Free Sowtware Foundation
+# This file is distributed under the same license as the gconf-editor package.
+# Ilmar Kerm <ikerm@hot.ee>, 2002.
+# Ivar Smolin <okul@linux.ee>, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gconf-editor\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-02-08 14:03+0100\n"
+"PO-Revision-Date: 2005-03-02 08:53+0200\n"
+"Last-Translator: Ivar Smolin <okul@linux.ee>\n"
+"Language-Team: Estonian <gnome-et@linux.ee>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: data/gconf-editor.desktop.in.in.h:1 src/gconf-editor-window.c:844
+#: src/gconf-editor-window.c:1313
+msgid "Configuration Editor"
+msgstr "Seadistuste redaktor"
+
+#: data/gconf-editor.desktop.in.in.h:2
+msgid "Directly edit your entire configuration database"
+msgstr "Terve seadistuste andmebaasi otsene redigeerimine"
+
+#: data/gconf-editor.schemas.in.h:1
+msgid "Bookmarks"
+msgstr "Järjehoidjad"
+
+#: data/gconf-editor.schemas.in.h:2
+msgid "gconf-editor folder bookmarks"
+msgstr "gconf-editor'i kataloogijärjehoidjaid"
+
+#: src/gconf-bookmarks-dialog.c:207
+msgid "Edit Bookmarks"
+msgstr "Redigeeri järjehoidjaid"
+
+#: src/gconf-editor-window.c:361
+#, c-format
+msgid "Couldn't display help: %s"
+msgstr "Abiteavet ei saa kuvada: %s"
+
+#: src/gconf-editor-window.c:395
+msgid "translator_credits"
+msgstr ""
+"Ilmar Kerm <ikerm@hot.ee>, 2002.\n"
+"Ivar Smolin <okul@linux.ee>, 2005.\n"
+"\n"
+"GNOME Translation Project Eesti meeskond.\n"
+"http://et-gnome.sourceforge.net\n"
+"Veateated, parandused: <gnome-et@linux.ee>"
+
+#: src/gconf-editor-window.c:400
+msgid "An editor for the GConf configuration system."
+msgstr "GConf seadistuste süsteemi redaktor."
+
+#: src/gconf-editor-window.c:427
+#, c-format
+msgid ""
+"Couldn't unset key. Error was:\n"
+"%s"
+msgstr ""
+"Ei saa võtit tühistada. Viga:\n"
+"%s"
+
+#: src/gconf-editor-window.c:452
+#, c-format
+msgid ""
+"Could not create key. The error is:\n"
+"%s"
+msgstr ""
+"Ei saa võtit luua. Viga:\n"
+"%s"
+
+#: src/gconf-editor-window.c:534
+#, c-format
+msgid ""
+"Could not change key value. Error message:\n"
+"%s"
+msgstr ""
+"Ei saa muuta võtme väärtust. Viga:\n"
+"%s"
+
+#: src/gconf-editor-window.c:566
+msgid ""
+"Currently pairs and schemas can't be edited. This will be changed in a later "
+"version."
+msgstr ""
+"Käesolevaid paare ja skeeme ei saa redigeerida. Seda saab teha järgmistes "
+"versioonides."
+
+#: src/gconf-editor-window.c:670 src/gconf-editor-window.c:705
+#, c-format
+msgid ""
+"Could not sync value. Error was:\n"
+"%s"
+msgstr ""
+"Väärtust ei saa sünkroniseerida. Veateade::\n"
+"%s"
+
+#: src/gconf-editor-window.c:711
+msgid "_File"
+msgstr "_Fail"
+
+#: src/gconf-editor-window.c:712
+msgid "_Edit"
+msgstr "_Redaktor"
+
+#: src/gconf-editor-window.c:713
+msgid "_Search"
+msgstr "_Otsing"
+
+#: src/gconf-editor-window.c:714
+msgid "_Bookmarks"
+msgstr "_Järjehoidjad"
+
+#: src/gconf-editor-window.c:715
+msgid "_Help"
+msgstr "_Abi"
+
+#: src/gconf-editor-window.c:717
+msgid "New _Settings Window"
+msgstr "Uus _sätete aken"
+
+#: src/gconf-editor-window.c:718
+msgid "Open a new Configuration Editor window editing current settings"
+msgstr ""
+"Seadistusteredaktori uue akna avamine käesolevate sätete redigeerimiseks"
+
+#: src/gconf-editor-window.c:720
+msgid "New _Defaults Window"
+msgstr "Uus _vaikesätete aken"
+
+#: src/gconf-editor-window.c:721
+msgid "Open a new Configuration Editor window editing system default settings"
+msgstr ""
+"Seadistusteredaktori uue akna avamine süsteemi vaikesätete redigeerimiseks"
+
+#: src/gconf-editor-window.c:723
+msgid "New _Mandatory Window"
+msgstr "Uus _kohustuslike sätete aken"
+
+#: src/gconf-editor-window.c:724
+msgid ""
+"Open a new Configuration Editor window editing system mandatory settings"
+msgstr ""
+"Seadistusteredaktori uue akna avamine süsteemi kohustuslike sätete "
+"redigeerimiseks"
+
+#: src/gconf-editor-window.c:726
+msgid "_Close Window"
+msgstr "_Sulge aken"
+
+#: src/gconf-editor-window.c:726
+msgid "Close this window"
+msgstr "Sulgeb selle akna"
+
+#: src/gconf-editor-window.c:728
+msgid "_Quit"
+msgstr "_Lõpeta"
+
+#: src/gconf-editor-window.c:728
+msgid "Quit the Configuration Editor"
+msgstr "Lõpetab seadistuste redaktori töö"
+
+#: src/gconf-editor-window.c:731
+msgid "_Copy Key Name"
+msgstr "_Kopeeri võtme nimi"
+
+#: src/gconf-editor-window.c:731
+msgid "Copy the name of the selected key"
+msgstr "Kopeerib valitud võtme nime"
+
+#: src/gconf-editor-window.c:733
+msgid "_Find..."
+msgstr "_Otsi..."
+
+#: src/gconf-editor-window.c:733
+msgid "Find patterns in keys and values"
+msgstr "Mustri otsimine võtmetest ja väärtustest"
+
+#: src/gconf-editor-window.c:735
+msgid "_List Recent Keys"
+msgstr "_Viimaste võtmete loend"
+
+#: src/gconf-editor-window.c:735
+msgid "Show recently modified keys"
+msgstr "Viimati muudetud võtmete näitamine"
+
+#: src/gconf-editor-window.c:738
+msgid "_Add Bookmark"
+msgstr "_Lisa järjehoidja"
+
+#: src/gconf-editor-window.c:738
+msgid "Add a bookmark to the selected directory"
+msgstr "Järjehoidja lisamine valitud kataloogi"
+
+#: src/gconf-editor-window.c:740
+msgid "_Edit Bookmarks"
+msgstr "_Redigeeri järjehoidjaid"
+
+#: src/gconf-editor-window.c:740
+msgid "Edit the bookmarks"
+msgstr "Järjehoidjate redigeerimine"
+
+#: src/gconf-editor-window.c:743
+msgid "_Contents"
+msgstr "_Sisukord"
+
+#: src/gconf-editor-window.c:743
+msgid "Open the help contents for the Configuration Editor"
+msgstr "Seadistuste redaktori abiteabe sisukorra avamine"
+
+#: src/gconf-editor-window.c:745
+msgid "_About"
+msgstr "_Programmist lähemalt"
+
+#: src/gconf-editor-window.c:745
+msgid "Show the about dialog for the Configuration Editor"
+msgstr "Lähema teabe näitamine Seadistuste redaktori kohta"
+
+#: src/gconf-editor-window.c:748
+msgid "_New Key..."
+msgstr "_Uus võti..."
+
+#: src/gconf-editor-window.c:748
+msgid "Create a new key"
+msgstr "Uue võtme loomine"
+
+#: src/gconf-editor-window.c:750
+msgid "_Edit Key..."
+msgstr "_Redigeeri võtit..."
+
+#: src/gconf-editor-window.c:750
+msgid "Edit the selected key"
+msgstr "Võtme redigeerimine"
+
+#: src/gconf-editor-window.c:752
+msgid "_Unset Key..."
+msgstr "_Tühista võti..."
+
+#: src/gconf-editor-window.c:752
+msgid "Unset the selected key"
+msgstr "Valitud võtme tühistamine"
+
+#: src/gconf-editor-window.c:754
+msgid "Set as _Default"
+msgstr "Määra _vaikimisi"
+
+#: src/gconf-editor-window.c:754
+msgid "Set the selected key to be the default"
+msgstr "Valitud võtme määramine vaikimisi võtmeks"
+
+#: src/gconf-editor-window.c:756
+msgid "Set as _Mandatory"
+msgstr "Märgi _kohustuslikuks"
+
+#: src/gconf-editor-window.c:756
+msgid "Set the selected key to the mandatory"
+msgstr "Valitud võtme määramine kohustuslikuks"
+
+#: src/gconf-editor-window.c:838
+msgid "Configuration Editor (Default Settings)"
+msgstr "Seadistuste redaktor (Vaikimisi sätted)"
+
+#: src/gconf-editor-window.c:841
+msgid "Configuration Editor (Mandatory Settings)"
+msgstr "Seadistuste redaktor (Kohustuslikud sätted)"
+
+#: src/gconf-editor-window.c:1048 src/gconf-editor-window.c:1049
+#: src/gconf-editor-window.c:1050 src/gconf-editor-window.c:1051
+#: src/gconf-editor-window.c:1080 src/gconf-editor-window.c:1088
+#: src/gconf-editor-window.c:1097 src/gconf-editor-window.c:1632
+#: src/gconf-editor-window.c:1644 src/gconf-editor-window.c:1656
+#: src/gconf-editor-window.c:1671
+msgid "(None)"
+msgstr "(Ei ole)"
+
+#: src/gconf-editor-window.c:1263 src/gconf-editor-window.c:1278
+#, c-format
+msgid ""
+"Cannot create GConf engine. Error was:\n"
+"%s"
+msgstr ""
+"GConf mootorit ei saa luua. Veateade:\n"
+"%s"
+
+#: src/gconf-editor-window.c:1307
+msgid "Configuration Editor (Defaults settings)"
+msgstr "Seadistuste redaktor (Vaikimisi sätted)"
+
+#: src/gconf-editor-window.c:1310
+msgid "Configuration Editor (Mandatory settings)"
+msgstr "Seadistuste redaktor (Kohustuslikud sätted)"
+
+#: src/gconf-editor-window.c:1375
+msgid "Type"
+msgstr "Tüüp"
+
+#: src/gconf-editor-window.c:1376
+msgid "The Configuration Editor window type."
+msgstr "Seadistuste redaktori akna tüüp."
+
+#: src/gconf-editor-window.c:1529
+msgid "Name"
+msgstr "Nimi"
+
+#: src/gconf-editor-window.c:1552
+msgid "Value"
+msgstr "Väärtus"
+
+#: src/gconf-editor-window.c:1579
+msgid "Key Documentation"
+msgstr "Võtme dokumentatsioon"
+
+#: src/gconf-editor-window.c:1608 src/gconf-key-editor.c:627
+msgid "This key is not writable"
+msgstr "See võti pole kirjutatav"
+
+#: src/gconf-editor-window.c:1621
+msgid "This key has no schema"
+msgstr "Sel võtmel pole skeemi"
+
+#: src/gconf-editor-window.c:1626
+msgid "Key name:"
+msgstr "Võtme nimi:"
+
+#: src/gconf-editor-window.c:1639
+msgid "Key owner:"
+msgstr "Võtme omanik:"
+
+#: src/gconf-editor-window.c:1651
+msgid "Short description:"
+msgstr "Lühikirjeldus:"
+
+#: src/gconf-editor-window.c:1664
+msgid "Long description:"
+msgstr "Pikk kirjeldus:"
+
+#: src/gconf-key-editor.c:106
+msgid "T_rue"
+msgstr "_Tõene"
+
+#: src/gconf-key-editor.c:109 src/gconf-key-editor.c:267
+#: src/gconf-key-editor.c:372 src/gconf-key-editor.c:658
+msgid "_False"
+msgstr "_Väär"
+
+#: src/gconf-key-editor.c:145 src/gconf-key-editor.c:177
+msgid "Integer"
+msgstr "Täisarv"
+
+#: src/gconf-key-editor.c:147 src/gconf-key-editor.c:179
+msgid "Boolean"
+msgstr "Tõeväärtus"
+
+#: src/gconf-key-editor.c:149 src/gconf-key-editor.c:181
+msgid "String"
+msgstr "String"
+
+#: src/gconf-key-editor.c:151
+msgid "Float"
+msgstr "Ujukomaarv"
+
+#: src/gconf-key-editor.c:153
+msgid "List"
+msgstr "Loend"
+
+#: src/gconf-key-editor.c:242
+msgid "Add New List Entry"
+msgstr "Uue loendikirje lisamine"
+
+#: src/gconf-key-editor.c:258
+msgid "_New list value:"
+msgstr "_Uus loendi väärtus:"
+
+#: src/gconf-key-editor.c:344
+msgid "Edit List Entry"
+msgstr "Loendikirje muutmine"
+
+#: src/gconf-key-editor.c:360
+msgid "_Edit list value:"
+msgstr "_Muuda loendi väärtust"
+
+#: src/gconf-key-editor.c:581
+msgid "Path:"
+msgstr "Rada:"
+
+#: src/gconf-key-editor.c:592
+msgid "_Name:"
+msgstr "_Nimi"
+
+#: src/gconf-key-editor.c:604
+msgid "_Type:"
+msgstr "_Tüüp:"
+
+#: src/gconf-key-editor.c:639 src/gconf-key-editor.c:657
+#: src/gconf-key-editor.c:676 src/gconf-key-editor.c:693
+msgid "_Value:"
+msgstr "_Väärtus"
+
+#: src/gconf-key-editor.c:716
+msgid "List _type:"
+msgstr "Loendi _tüüp:"
+
+#: src/gconf-key-editor.c:724
+msgid "_Values:"
+msgstr "_Väärtused:"
+
+#: src/gconf-key-editor.c:826
+msgid "New Key"
+msgstr "Uus võti"
+
+#: src/gconf-key-editor.c:830
+msgid "Edit Key"
+msgstr "Redigeeri võtit"
+
+#: src/gconf-search-dialog.c:61
+msgid "Pattern not found"
+msgstr "Mustrit ei leitud"
+
+#: src/gconf-search-dialog.c:143
+msgid "Find"
+msgstr "Otsing"
+
+#: src/gconf-search-dialog.c:145
+msgid "_Search for: "
+msgstr "Mida _otsida:"
+
+#: src/gconf-search-dialog.c:166
+msgid "Search also in key _names"
+msgstr "Otsimine ka võtme_nimedest"
+
+#: src/gconf-search-dialog.c:169
+msgid "Search also in key _values"
+msgstr "Otsimine ka võtme_väärtustest"
+
+#: src/gedit-output-window.c:350
+msgid "Close the output window"
+msgstr "Väljundakna sulgemine"
+
+#: src/gedit-output-window.c:388
+msgid "Copy selected lines"
+msgstr "Valitud ridade kopeerimine"
+
+#: src/gedit-output-window.c:408
+msgid "Clear the output window"
+msgstr "Väljundakna puhastamine"
+
+#: src/gedit-output-window.c:448
+msgid "Output Lines"
+msgstr "Väljundread"
+
+#: src/main.c:40
+#, c-format
+msgid "Invalid key \"%s\": %s"
+msgstr "Vigane võti \"%s\": %s"
+

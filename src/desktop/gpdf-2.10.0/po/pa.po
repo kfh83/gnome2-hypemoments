@@ -1,0 +1,749 @@
+# translation of gpdf.HEAD.po to Punjabi
+# translation of pa.po to Punjabi
+# translation of gpdf.HEAD.pa.po to Punjabi
+# Jaswinder Singh Phulewala
+# Amanpreet Singh Alam
+# Amanpreet Singh Alam <aalam@redhat.com>, 2004.
+# Amanpreet Singh Alam <amanpreetalam@yahoo.com>, 2005.
+#
+#
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gpdf.HEAD\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-03-03 12:53+0100\n"
+"PO-Revision-Date: 2005-03-03 17:47+0530\n"
+"Last-Translator: Amanpreet Singh Alam <amanpreetalam@yahoo.com>\n"
+"Language-Team: Punjabi <fedora-trans-pa@redhat.com>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.9.1\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"\n"
+"\n"
+
+#: gpdf.desktop.in.h:1 shell/gpdf.c:948 xpdf/GNOME_PDF.server.in.in.h:5
+msgid "PDF Viewer"
+msgstr "PDF ਦਰਸ਼ਕ"
+
+#: gpdf.desktop.in.h:2
+msgid "View PDF files"
+msgstr "PDF ਫਾਇਲਾਂ ਵੇਖੋ"
+
+#: gpdf.schemas.in.h:1
+msgid "Default sidebar page"
+msgstr "ਮੂਲ ਬਾਹੀ ਸਫਾ"
+
+#: gpdf.schemas.in.h:2
+msgid "Default sidebar size"
+msgstr "ਮੂਲ ਬਾਹੀ ਅਕਾਰ"
+
+#: gpdf.schemas.in.h:3
+msgid "Show sidebar by default"
+msgstr "ਬਾਹੀ ਮੁੱਢ ਤੋਂ ਵੇਖਾਓ"
+
+#: shell/eel-vfs-extensions.c:691
+msgid " (invalid Unicode)"
+msgstr " (ਅਯੋਗ ਯੂਨੀਕੋਡ)"
+
+#: shell/gpdf-recent-view-toolitem.c:124 shell/gpdf-window-ui.xml.h:4
+msgid "Open a file"
+msgstr "ਇੱਕ ਫਾਇਲ ਖੋਲੋ"
+
+#: shell/gpdf-recent-view-toolitem.c:127
+msgid "Open a recently used file"
+msgstr "ਤਾਜ਼ਾ ਫਾਇਲ ਖੋਲੋ"
+
+#: shell/gpdf-recent-view-toolitem.c:130
+msgid "Recent"
+msgstr "ਤਾਜ਼ਾ"
+
+#: shell/gpdf-window-ui.xml.h:1
+msgid "About this application"
+msgstr "ਇਸ ਕਾਰਜ ਬਾਰੇ"
+
+#: shell/gpdf-window-ui.xml.h:2
+msgid "Close window"
+msgstr "ਝਰੋਖਾ ਬੰਦ"
+
+#: shell/gpdf-window-ui.xml.h:3
+msgid "Online manual for this application"
+msgstr "ਇਸ ਕਾਰਜ ਲਈ ਆਨਲਾਇਨ ਦਸਤਾਵੇਜ਼"
+
+#: shell/gpdf-window-ui.xml.h:5
+msgid "Toggle fullscreen mode"
+msgstr "ਪੂਰੇ ਪਰਦੇ ਤੇ ਤਬਦੀਲ"
+
+#: shell/gpdf-window-ui.xml.h:6
+msgid "_About"
+msgstr "ਇਸ ਬਾਰੇ(_A)"
+
+#: shell/gpdf-window-ui.xml.h:7
+msgid "_Close"
+msgstr "ਬੰਦ ਕਰੋ(_C)"
+
+#: shell/gpdf-window-ui.xml.h:8
+msgid "_Contents"
+msgstr "ਭਾਗ(_C)"
+
+#: shell/gpdf-window-ui.xml.h:9 xpdf/gpdf-control-ui.xml.h:34
+msgid "_File"
+msgstr "ਫਾਇਲ(_F)"
+
+#: shell/gpdf-window-ui.xml.h:10
+msgid "_Full Screen"
+msgstr "ਪੂਰੇ ਪਰਦੇ ਤੇ(_F)"
+
+#: shell/gpdf-window-ui.xml.h:11
+msgid "_Help"
+msgstr "ਸਹਾਇਤਾ(_H)"
+
+#: shell/gpdf-window-ui.xml.h:12
+msgid "_Open..."
+msgstr "ਖੋਲੋ(_O)..."
+
+#: shell/gpdf-window-ui.xml.h:13 xpdf/gpdf-control-ui.xml.h:43
+msgid "_View"
+msgstr "ਵੇਖੋ(_V)"
+
+#: shell/gpdf.c:142
+msgid "Could not initialize Bonobo!\n"
+msgstr "ਬੋਨਬੋ ਨੂੰ ਸ਼ੁਰੂ ਨਹੀ ਕਰ ਸਕਿਆ!\n"
+
+#: shell/gpdf.c:263 shell/gpdf.c:266 xpdf/GNOME_PDF.server.in.in.h:4
+#: xpdf/gpdf-control.cc:1973 xpdf/gpdf-control.cc:2005
+#: xpdf/gpdf-control.cc:2024 xpdf/gpdf-control.cc:2520
+msgid "PDF Document"
+msgstr "PDF ਦਸਤਾਵੇਜ਼"
+
+#: shell/gpdf.c:462
+msgid "Exit Full Screen"
+msgstr "ਪੂਰੇ ਪਰਦੇ ਤੋਂ ਬਾਹਰ"
+
+#: shell/gpdf.c:559
+msgid "Load file"
+msgstr "ਫਾਇਲ ਲੋਡ ਕਰੋ"
+
+#: shell/gpdf.c:568 xpdf/gpdf-control.cc:1120
+msgid "PDF Documents"
+msgstr "PDF ਦਸਤਾਵੇਜ਼"
+
+#: shell/gpdf.c:572 xpdf/gpdf-control.cc:1126
+msgid "All Files"
+msgstr "ਸਭ ਫਾਇਲ਼ਾਂ"
+
+#: shell/gpdf.c:694
+msgid "Derek B. Noonburg, Xpdf author."
+msgstr "Derek B. Noonburg, XPDF ਲੇਖਕ ਹੈ।"
+
+#: shell/gpdf.c:695
+msgid "Martin Kretzschmar, GNOME port maintainer."
+msgstr "ਮਾਰਟਿਨ ਕਰੀਟਜ਼ਸਚਮਾਰ, ਗਨੋਮ ਲਈ ਪ੍ਰਬੰਧਕ"
+
+#: shell/gpdf.c:696
+msgid "Michael Meeks, GNOME port creator."
+msgstr "ਮਾਈਕਲ ਮੀਕਸ, ਗਨੋਮ ਪੋਰਟ ਨਿਰਮਾਤਾ"
+
+#. please localize as R&eacute;mi (R\303\251mi)
+#: shell/gpdf.c:698
+msgid "Remi Cohen-Scali."
+msgstr "ਰਿਮੀ ਕੋਹਨ-ਸ਼ਾਲੀ"
+
+#: shell/gpdf.c:699
+msgid "Miguel de Icaza."
+msgstr "ਮੀਗੁੲਲ ਡੀ ਲਸਜ਼ਾ"
+
+#: shell/gpdf.c:700
+msgid "Nat Friedman."
+msgstr "ਨੇਟ ਫਰੀਡਮੇਨ"
+
+#: shell/gpdf.c:701
+msgid "Ravi Pratap."
+msgstr "ਰਵੀ ਪ੍ਰਤਾਪ"
+
+#: shell/gpdf.c:706
+msgid "Chee Bin HOH <cbhoh@mimos.my>"
+msgstr "ਚੀ ਬਿਨ ਹੋ <cbhoh@mimos.my>"
+
+#: shell/gpdf.c:707
+msgid "Breda McColgan <BredaMcColgan@sun.com>"
+msgstr "ਬਰੇਡਾ ਮੇਕਲੋਗਨ <BredaMcColgan@sun.com>"
+
+#: shell/gpdf.c:723 shell/gpdf.c:738
+msgid "translator-credits"
+msgstr ""
+"ਜਸਵਿੰਦਰ ਸਿੰਘ ਫੂਲੇਵਾਲਾ <jaswinderlinux@netscape.net>\n"
+"ਅਮਨਪ੍ਰੀਤ ਸਿੰਘ ਆਲਮਵਾਲਾ<amanlinux@netscape.net>\n"
+"ਪੰਜਾਬ ਲੀਨਕਸ ਤਕਨਾਲੋਜੀ, ਮੋਗਾ\n"
+"http://punlinux.sf.net"
+
+#: shell/gpdf.c:726
+msgid "Glyph & Cog, LLC and authors"
+msgstr "ਗਲਫ ਅਤੇ ਕੋਗ, ਐਲਐਲ਼ਸੀ ਅਤੇ ਲੇਖਕ"
+
+#: shell/gpdf.c:731 xpdf/GNOME_PDF.server.in.in.h:1
+msgid "GNOME PDF Viewer"
+msgstr "ਗਨੋਮ PDF ਦਰਸ਼ਕ"
+
+#: shell/gpdf.c:734
+msgid "A PDF viewer based on Xpdf"
+msgstr "PDF ਦਰਸ਼ਕ X PDF ਤੇ ਅਧਾਰਿਤ ਹੈ"
+
+#: xpdf/GNOME_PDF.server.in.in.h:2
+msgid "GNOME PDF viewer factory"
+msgstr "ਗਨੋਮ PDF ਦਰਸ਼ਕ ਫੈਕਟਰੀ"
+
+#: xpdf/GNOME_PDF.server.in.in.h:3
+msgid "Nautilus PDF Property Page"
+msgstr "ਨਾਟੀਲਸ PDF ਵਿਸ਼ੇਸ਼ਤਾਵਾ ਸਫ਼ਾ"
+
+#: xpdf/GNOME_PDF.server.in.in.h:6
+msgid "PDF document viewer factory"
+msgstr "PDF ਦਸਤਾਵੇਜ਼ ਦਰਸ਼ਕ ਫੈਕਟਰੀ"
+
+#: xpdf/GNOME_PDF.server.in.in.h:7
+msgid "View as PDF Document"
+msgstr "PDF ਦਸਤਾਵੇਜ਼ ਵੇਖੋ"
+
+#: xpdf/eel-gconf-extensions.c:74
+msgid ""
+"Cannot find a schema for gpdf preferences. \n"
+"Check your gconf setup, look at gpdf FAQ for \n"
+"more info"
+msgstr ""
+"ਜੀ- PDF ਪਸੰਦ ਲਈ ਸਕੀਮ ਲੱਭ ਨਹੀ ਸਕਿਆ\n"
+"ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੀ ਜੀ-ਕਾਨਫ ਸੈਟਅੱਪ ਦੀ ਜਾਂਚ ਕਰੋ, ਵਧੇਰੇ ਜਾਣਕਾਰੀ\n"
+"ਲਈ ਜੀ-PDF ਦੇ ਸਵਾਲ-ਜਵਾਬ ਵੇਖੋ।"
+
+#: xpdf/eel-gconf-extensions.c:101
+#, c-format
+msgid ""
+"GConf error:\n"
+"  %s"
+msgstr ""
+"ਜੀ-ਕਾਨਫ ਗਲਤੀ:\n"
+"  %s"
+
+#: xpdf/gpdf-annots-view.cc:288 xpdf/gpdf-annots-view.cc:289
+msgid "Parent control"
+msgstr "ਮੁੱਢਲਾ ਕੰਟਰੋਲ"
+
+#: xpdf/gpdf-annots-view.cc:916
+msgid "Owner/Title"
+msgstr "ਮਾਲਕ/ਸਿਰਲੇਖ"
+
+#: xpdf/gpdf-annots-view.cc:925
+msgid "Opened"
+msgstr "ਖੁੱਲਾ"
+
+#: xpdf/gpdf-annots-view.cc:1070 xpdf/gpdf-annots-view.cc:1086
+#: xpdf/gpdf-thumbnails-view.cc:1466 xpdf/gpdf-thumbnails-view.cc:1482
+msgid "Not yet implemented!"
+msgstr "ਅਜੇ ਬਣਾਇਆ ਨਹੀ ਹੈ!"
+
+#: xpdf/gpdf-annots-view.cc:1071
+msgid "Annotations Filter feature not yet implemented... Sorry."
+msgstr "ਵਿਆਖਿਆ ਫਿਲਟਰ ਫੀਚਰ ਅਜੇ ਬਣਾਇਆ ਨਹੀ ਗਿਆ ਹੈ.... ਮੁਆਫੀ ਚਾਹਾਂਗਾ।"
+
+#: xpdf/gpdf-annots-view.cc:1087
+msgid "Annotations Plug-ins management feature not yet implemented... Sorry."
+msgstr "ਵਿਆਖਿਆ ਪਲੱਗਿੰਨ ਪ੍ਰਬੰਧਕ ਫੀਚਰ ਅਜੇ ਬਣਾਇਆ ਨਹੀ ਗਿਆ ਹੈ ....ਮੁਆਫੀ ਚਾਹਾਂਗਾ।"
+
+#: xpdf/gpdf-bookmarks-view.cc:128
+msgid "Expand"
+msgstr "ਫੈਲਾਓ"
+
+#: xpdf/gpdf-bookmarks-view.cc:129
+msgid "Expand all bookmarks under this one"
+msgstr "ਇਸ ਹੇਠ ਸਭ ਬੁੱਕਮਾਰਕ ਫੈਲਾਓ"
+
+#: xpdf/gpdf-bookmarks-view.cc:130
+msgid "Collapse"
+msgstr "ਸਮੇਟੋ"
+
+#: xpdf/gpdf-bookmarks-view.cc:131
+msgid "Collapse all bookmarks under this one"
+msgstr "ਇਸ ਹੇਠ ਸਭ ਬੁੱਕਮਾਰਕ ਸਮੇਟੋ"
+
+#: xpdf/gpdf-bookmarks-view.cc:132
+msgid "Expand All"
+msgstr "ਸਭ ਫੈਲਾਓ"
+
+#: xpdf/gpdf-bookmarks-view.cc:133
+msgid "Expand All bookmarks in bookmarks tree"
+msgstr "ਇਸ ਲੜੀ ਹੇਠ ਸਭ ਬੁੱਕਮਾਰਕ ਫੈਲਾਓ"
+
+#: xpdf/gpdf-bookmarks-view.cc:134
+msgid "Collapse All"
+msgstr "ਸਭ ਸਮੇਟੋ"
+
+#: xpdf/gpdf-bookmarks-view.cc:135
+msgid "Collapse All bookmarks in bookmarks tree"
+msgstr "ਬੁੱਕਮਾਰਕ ਹੇਠ ਸਭ ਬੁੱਕਮਾਰਕ ਸਮੇਟੋ"
+
+#: xpdf/gpdf-control-ui.xml.h:1
+msgid "Back"
+msgstr "ਪਿੱਛੇ"
+
+#: xpdf/gpdf-control-ui.xml.h:2
+msgid "Best Fit"
+msgstr "ਠੀਕ ਅਕਾਰ"
+
+#: xpdf/gpdf-control-ui.xml.h:3
+msgid "Best _Fit"
+msgstr "ਠੀਕ ਅਕਾਰ(_F)"
+
+#: xpdf/gpdf-control-ui.xml.h:4
+msgid "Change the visibility of the sidebar"
+msgstr "ਬਾਹੀ ਦਿੱਖ ਵਿੱਚ ਤਬਦੀਲੀ"
+
+#: xpdf/gpdf-control-ui.xml.h:5
+msgid "Expand to a larger size"
+msgstr "ਵੱਡੇ ਅਕਾਰ ਲਈ ਫੈਲਾਉ"
+
+#: xpdf/gpdf-control-ui.xml.h:6
+msgid "First"
+msgstr "ਪਹਿਲਾਂ"
+
+#: xpdf/gpdf-control-ui.xml.h:7
+msgid "Fit Width"
+msgstr "ਚੌੜਾਈ ਠੀਕ"
+
+#: xpdf/gpdf-control-ui.xml.h:8
+msgid "Fit page _width"
+msgstr "ਸਫ਼ੇ ਦੀ ਚੌੜਾਈ ਮੇਚ(_w)"
+
+#: xpdf/gpdf-control-ui.xml.h:9
+msgid "Fo_rward"
+msgstr "ਅੱਗੇ(_r)"
+
+#: xpdf/gpdf-control-ui.xml.h:10
+msgid "Forward"
+msgstr "ਅੱਗੇ"
+
+#: xpdf/gpdf-control-ui.xml.h:11
+msgid "Go backward in history"
+msgstr "ਅਤੀਤ ਵਿੱਚ ਪਿੱਛੇ ਜਾਉ"
+
+#: xpdf/gpdf-control-ui.xml.h:12
+msgid "Go forward in history"
+msgstr "ਅਤੀਤ ਵਿੱਚ ਅੱਗੇ ਜਾਉ"
+
+#: xpdf/gpdf-control-ui.xml.h:13
+msgid "In"
+msgstr "ਅੰਦਰ"
+
+#: xpdf/gpdf-control-ui.xml.h:14
+msgid "Last"
+msgstr "ਆਖਰੀ"
+
+#: xpdf/gpdf-control-ui.xml.h:15
+msgid "Next"
+msgstr "ਅੱਗੇ"
+
+#: xpdf/gpdf-control-ui.xml.h:16
+msgid "Out"
+msgstr "ਬਾਹਰ"
+
+#: xpdf/gpdf-control-ui.xml.h:17
+msgid "Previous"
+msgstr "ਪਿੱਛੇ"
+
+#: xpdf/gpdf-control-ui.xml.h:18 xpdf/gpdf-control.cc:940
+msgid "Print"
+msgstr "ਛਾਪੋ"
+
+#: xpdf/gpdf-control-ui.xml.h:19
+msgid "Print the current file"
+msgstr "ਮੌਜੂਦਾ ਫਾਇਲ ਛਾਪੋ"
+
+#: xpdf/gpdf-control-ui.xml.h:20
+msgid "Proper_ties"
+msgstr "ਵਿਸ਼ੇਸ਼ਤਾ(_t)"
+
+#: xpdf/gpdf-control-ui.xml.h:21 xpdf/gpdf-control.cc:1112
+msgid "Save a Copy"
+msgstr "ਨਕਲ ਨੂੰ ਸੰਭਾਲੋ"
+
+#: xpdf/gpdf-control-ui.xml.h:22
+msgid "Save the current PDF document with a new filename"
+msgstr "ਮੌਜੂਦਾ PDF ਦਸਤਾਵੇਜ਼ ਨੂੰ ਨਵੇਂ ਫਾਇਲ ਨਾਂ ਨਾਲ ਸੰਭਾਲੋ"
+
+#: xpdf/gpdf-control-ui.xml.h:23
+msgid "Shrink to a smaller size"
+msgstr "ਛੋਟੇ ਅਕਾਰ ਲਈ ਸੁੰਘੜੋ"
+
+#: xpdf/gpdf-control-ui.xml.h:24
+msgid "Size to fit the page"
+msgstr "ਸਫ਼ੇ ਨੂੰ ਢੁਕਵਾਂ ਕਰਨ ਲਈ ਅਕਾਰ"
+
+#: xpdf/gpdf-control-ui.xml.h:25
+msgid "Size to fit the page width"
+msgstr "ਸਫ਼ੇ ਦੀ ਚੌੜਾਈ ਨੂੰ ਢੁਕਵਾਂ ਕਰਨ ਲਈ ਅਕਾਰ"
+
+#: xpdf/gpdf-control-ui.xml.h:26
+msgid "View properties of the displayed document"
+msgstr "ਦਿੱਸ ਰਹੇ ਦਸਤਾਵੇਜ਼ ਦੀਆਂ ਵਿਸ਼ੇਸਤਾ ਵੇਖੋ"
+
+#: xpdf/gpdf-control-ui.xml.h:27
+msgid "View the first page"
+msgstr "ਪਹਿਲਾ ਸਫ਼ਾ ਵੇਖੋ"
+
+#: xpdf/gpdf-control-ui.xml.h:28
+msgid "View the last page"
+msgstr "ਆਖਰੀ ਸਫ਼ਾ ਵੇਖੋ"
+
+#: xpdf/gpdf-control-ui.xml.h:29
+msgid "View the next page"
+msgstr "ਅੱਗੇ ਸਫ਼ਾ ਵੇਖੋ"
+
+#: xpdf/gpdf-control-ui.xml.h:30
+msgid "View the previous page"
+msgstr "ਪਿੱਛੇ ਸਫ਼ਾ ਵੇਖੋ"
+
+#: xpdf/gpdf-control-ui.xml.h:31
+msgid "Zoom _In"
+msgstr "ਅਕਾਰ ਵਧਾਓ(_I)"
+
+#: xpdf/gpdf-control-ui.xml.h:32
+msgid "Zoom _Out"
+msgstr "ਅਕਾਰ ਘਟਾਓ(_O)"
+
+#: xpdf/gpdf-control-ui.xml.h:33
+msgid "_Back"
+msgstr "ਪਿੱਛੇ(_B)"
+
+#: xpdf/gpdf-control-ui.xml.h:35
+msgid "_First Page"
+msgstr "ਪਹਿਲਾਂ ਸਫ਼ਾ(_F)"
+
+#: xpdf/gpdf-control-ui.xml.h:36
+msgid "_Go"
+msgstr "ਜਾਓ(_G)"
+
+#: xpdf/gpdf-control-ui.xml.h:37
+msgid "_Last Page"
+msgstr "ਆਖਰੀ ਸਫ਼ਾ(_L)"
+
+#: xpdf/gpdf-control-ui.xml.h:38
+msgid "_Next Page"
+msgstr "ਅੱਗੇ ਸਫ਼ਾ(_N)"
+
+#: xpdf/gpdf-control-ui.xml.h:39
+msgid "_Previous Page"
+msgstr "ਪਿੱਛੇ ਸਫ਼ਾ(_P)"
+
+#: xpdf/gpdf-control-ui.xml.h:40
+msgid "_Print..."
+msgstr "ਛਾਪੋ(_P)..."
+
+#: xpdf/gpdf-control-ui.xml.h:41
+msgid "_Save a Copy..."
+msgstr "ਨਕਲ ਨੂੰ ਸੰਭਾਲੋ(_S)..."
+
+#: xpdf/gpdf-control-ui.xml.h:42
+msgid "_Sidebar"
+msgstr "ਬਾਹੀ(_S)"
+
+#: xpdf/gpdf-control.cc:565
+msgid "Documentation Error"
+msgstr "ਦਸਤਾਵੇਜ਼ ਗਲਤੀ"
+
+#: xpdf/gpdf-control.cc:769
+#, c-format
+msgid "Printing: Page %d."
+msgstr "ਛੱਪ ਰਿਹਾ ਹੈ: %d ਸਫ਼ਾ।"
+
+#: xpdf/gpdf-control.cc:897
+#, c-format
+msgid ""
+"You were trying to print to a printer using the \"%s\" driver. This program "
+"requires a PostScript printer driver."
+msgstr ""
+"ਤੁਸੀ ਇਸ ਡਰਾਇਵਰ \"%s\" ਨਾਲ ਪ੍ਰਿੰਟਰ ਤੇ ਛਾਪਣ ਦੀ ਕੋਸ਼ਿਸ ਕਰ ਰਹੇ ਹੋ। ਇਸ ਕਾਰਜ ਨੂੰਪੋਸਟਸਕਰਿਪਟ "
+"(PostScript) ਪ੍ਰਿੰਟਰ ਡਰਾਇਵਰ ਦੀ ਲੋੜ ਹੈ।"
+
+#: xpdf/gpdf-control.cc:900
+msgid ""
+"You were trying to print to a printer that does not use PostScript. This "
+"program requires a PostScript printer driver."
+msgstr ""
+"ਤੁਸੀਂ ਪੋਸਟਸਕਰਿਪਟ (PostScript) ਨਾਲ ਪ੍ਰਿੰਟਰ ਤੇ ਛਾਪਣ ਦੀ ਕੋਸ਼ਿਸ ਨਹੀ ਕਰ ਰਹੇ ਹੋ। ਇਸ ਕਾਰਜ ਨੂੰ "
+"ਪੋਸਟਸਕਰਿਪਟ (PostScript) ਪ੍ਰਿੰਟਰ ਡਰਾਇਵਰ ਦੀ ਲੋੜ ਹੈ।"
+
+#: xpdf/gpdf-control.cc:904
+msgid "Printing is not supported on this printer."
+msgstr "ਇਸ ਪ੍ਰਿੰਟਰ ਤੇ ਛਾਪਣ ਦੀ ਸਹੂਲਤ ਉਪਲੱਬਧ ਹੈ।"
+
+#: xpdf/gpdf-control.cc:943
+msgid "_Pages"
+msgstr "ਸਫ਼ੇ(_P)"
+
+#: xpdf/gpdf-control.cc:1053
+#, c-format
+msgid "A file named \"%s\" already exists."
+msgstr "ਇੱਕ ਫਾਇਲ ਨਾਂ \"%s\" ਨਾਲ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ।"
+
+#: xpdf/gpdf-control.cc:1059
+msgid "Do you want to replace it with the one you are saving?"
+msgstr "ਕੀ ਤੁਸੀਂ ਇਸ ਨੂੰ ਉਸ ਨਾਲ ਤਬਦੀਲ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ, ਜਿਸ ਨੂੰ ਤੁਸੀਂ ਸੰਭਾਲ ਰਹੇ ਹੋ?"
+
+#: xpdf/gpdf-control.cc:1065
+msgid "_Replace"
+msgstr "ਤਬਦੀਲ(_R)"
+
+#: xpdf/gpdf-control.cc:1073
+msgid "Question"
+msgstr "ਸਵਾਲ"
+
+#: xpdf/gpdf-control.cc:1091
+#, c-format
+msgid "The file could not be saved as \"%s\"."
+msgstr "ਫਾਇਲ ਨੂੰ \"%s\" ਦੇ ਤੌਰ ਤੇ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ ਹੈ।"
+
+#: xpdf/gpdf-control.cc:1198
+msgid "PDF Properties"
+msgstr "PDF ਵਿਸ਼ੇਸ਼ਤਾ"
+
+#: xpdf/gpdf-control.cc:2028
+#, c-format
+msgid "Loading of %s failed."
+msgstr "%s ਦੀ ਲੋਡਿੰਗ ਅਸਫਲ ਰਹੀ ਹੈ।"
+
+#: xpdf/gpdf-control.cc:2369
+msgid "Bookmarks"
+msgstr "ਬੁੱਕ-ਮਾਰਕ"
+
+#: xpdf/gpdf-control.cc:2373
+msgid "Pages"
+msgstr "ਸਫ਼ੇ"
+
+#: xpdf/gpdf-control.cc:2378
+msgid "Annotations"
+msgstr "ਵਿਆਖਿਆ"
+
+#: xpdf/gpdf-link-canvas-item.cc:258 xpdf/gpdf-link-canvas-item.cc:259
+msgid "Link"
+msgstr "ਸਬੰਧ"
+
+#: xpdf/gpdf-link-canvas-item.cc:265 xpdf/gpdf-link-canvas-item.cc:266
+msgid "UsingHandCursor"
+msgstr "ਹੈਂਡ ਕਰਸਰ ਵਰਤੋਂ"
+
+#: xpdf/gpdf-links-canvas-layer.cc:219 xpdf/gpdf-links-canvas-layer.cc:220
+msgid "Links"
+msgstr "ਸਬੰਧ"
+
+#: xpdf/gpdf-persist-file.cc:224 xpdf/gpdf-persist-stream.cc:213
+msgid "_Open Document"
+msgstr "ਦਸਤਾਵੇਜ਼ ਖੋਲੋ(_O)"
+
+#: xpdf/gpdf-persist-file.cc:251 xpdf/gpdf-persist-stream.cc:240
+msgid "Enter document password:"
+msgstr "ਦਸਤਾਵੇਜ਼ ਲਈ ਗੁਪਤ-ਕੋਡ ਭਰੋ:"
+
+#: xpdf/gpdf-persist-file.cc:252 xpdf/gpdf-persist-stream.cc:241
+msgid ""
+"This document is encrypted and this operation requires the document's "
+"password"
+msgstr "ਦਸਤਾਵੇਜ਼ ਗੁਪਤ ਹੈ ਅਤੇ ਇਸ ਕਾਰਵਾਈ ਲਈ ਦਸਤਾਵੇਜ਼ ਲਈ ਗੁਪਤ-ਕੋਡ ਲੋੜੀਦਾ ਹੈ।"
+
+#. translators: page catalog is a part of the PDF file
+#. The last period (.) is missing on purpose
+#: xpdf/gpdf-persist-file.cc:337
+msgid "The PDF file is damaged. Its page catalog could not be read"
+msgstr "PDF ਫਾਇਲ ਖ਼ਰਾਬ ਹੈ। ਇਸ ਦਾ ਸੂਚੀ ਨੂੰ ਖੋਲਿਆ ਨਹੀ ਜਾ ਸਕਦਾ ਹੈ।"
+
+#: xpdf/gpdf-persist-file.cc:341
+msgid "The PDF file is damaged or it is not a PDF file. It could not be repaired"
+msgstr "PDF ਖ਼ਰਾਬ ਹੈ ਜਾਂ ਇਹ PDF ਫਾਇਲ ਨਹੀ ਹੈ। ਇਸ ਨੂੰ ਠੀਕ ਨਹੀ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।"
+
+#: xpdf/gpdf-persist-file.cc:345
+msgid "The PDF document is encrypted and you didn't enter the correct password"
+msgstr "PDF ਦਸਤਾਵੇਜ਼ ਗੁਪਤ ਹੈ ਅਤੇ ਤੁਸੀ ਗੁਪਤ-ਕੋਡ ਸਹੀ ਨਹੀ ਦਿੱਤਾ ਹੈ"
+
+#: xpdf/gpdf-print-progress-dialog.glade.h:1
+msgid "Printing"
+msgstr "ਛਾਪ ਰਿਹਾ ਹੈ"
+
+#: xpdf/gpdf-print-progress-dialog.glade.h:2
+msgid "Printing: Preparing."
+msgstr "ਛਾਪ ਰਿਹਾ ਹੈ: ਤਿਆਰ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ।"
+
+#: xpdf/gpdf-properties-dialog.glade.h:1
+msgid "Author:"
+msgstr "ਲੇਖਕ:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:2
+msgid "Created:"
+msgstr "ਬਣਾਇਆ:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:3
+msgid "Creator:"
+msgstr "ਨਿਰਮਾਤਾ:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:4
+msgid "Keywords:"
+msgstr "ਮੁੱਖ ਸ਼ਬਦ:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:5
+msgid "Modified:"
+msgstr "ਸੋਧਿਆ:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:6
+msgid "Number of Pages:"
+msgstr "ਸਫ਼ਿਆਂ ਦੀ ਗਿਣਤੀ:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:7
+msgid "Optimized:"
+msgstr "ਅਨੁਕੂਲ:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:8
+msgid "PDF Version:"
+msgstr "PDF ਵਰਜਨ:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:9
+msgid "Producer:"
+msgstr "ਨਿਰਮਾਤਾ:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:10
+msgid "Security:"
+msgstr "ਸੁਰੱਖਿਆ:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:11
+msgid "Subject:"
+msgstr "ਵਿਸ਼ਾ:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:12
+msgid "Title:"
+msgstr "ਸਿਰਲੇਖ:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:13 xpdf/pdf-info-dict-util.cc:49
+#: xpdf/pdf-properties-display.c:225 xpdf/pdf-properties-display.c:233
+#: xpdf/pdf-properties-display.c:241 xpdf/pdf-properties-display.c:249
+#: xpdf/pdf-properties-display.c:258 xpdf/pdf-properties-display.c:267
+#: xpdf/pdf-properties-display.c:275 xpdf/pdf-properties-display.c:284
+#: xpdf/pdf-properties-display.c:292 xpdf/pdf-properties-display.c:301
+#: xpdf/pdf-properties-display.c:309 xpdf/pdf-properties-display.c:317
+msgid "Unknown"
+msgstr "ਅਣਜਾਣ"
+
+#: xpdf/gpdf-sidebar.c:350 xpdf/gpdf-sidebar.c:373
+msgid "Select sidebar page by title for displaying it"
+msgstr "ਬਾਹੀ ਦਾ ਸਫ਼ਾ ਚੁਣੋ, ਜੋ ਕਿ ਇਸ ਲਈ ਸਿਰਲੇਖ ਵੇਖਾਏ"
+
+#: xpdf/gpdf-sidebar.c:405 xpdf/gpdf-sidebar.c:422
+msgid "Click to open page tools menu"
+msgstr "ਸਫ਼ਾ ਸੰਦ ਮੇਨੂ-ਸੂਚੀ ਨੂੰ ਖੋਲਣ ਲਈ ਦਬਾਉ"
+
+#: xpdf/gpdf-sidebar.c:441
+msgid "Remove page if it is removeable"
+msgstr "ਸਫ਼ਾ ਹਟਾਉ, ਜੇਕਰ ਇਹ ਹਟਾਉਣਯੋਗ ਹੈ"
+
+#: xpdf/gpdf-sidebar.c:468
+msgid "Close sidebar"
+msgstr "ਬਾਹੀ ਬੰਦ ਕਰੋ"
+
+#: xpdf/gpdf-thumbnails-view.cc:1467
+msgid "Thumbnail Generation feature not yet implemented... Sorry."
+msgstr "ਥੰਬਨੇਲ ਬਣਾਉ ਫੀਚਰ ਅਜੇ ਬਣਾਇਆ ਨਹੀ ਗਿਆ ਹੈ... ਮੁਆਫੀ ਚਾਹਾਂਗਾ।"
+
+#: xpdf/gpdf-thumbnails-view.cc:1483
+msgid "All Thumbnails Generation feature not yet implemented... Sorry."
+msgstr "ਸਾਰੇ ਥੰਬਨੇਲ ਬਣਾਉ ਫੀਚਰ ਅਜੇ ਬਣਾਇਆ ਨਹੀ ਗਿਆ ਹੈ... ਮੁਆਫੀ ਚਾਹਾਂਗਾ।"
+
+#: xpdf/gpdf-view.cc:366
+#, c-format
+msgid "No application was found to open the URI: %s"
+msgstr "URI ਖੋਲਣ ਲਈ ਕੋਈ ਕਾਰਜ ਨਹੀਂ ਹੈ: %s"
+
+#: xpdf/gpdf-view.cc:369
+msgid "Application Launch Failure!"
+msgstr "ਕਾਰਜ ਨੂੰ ਸ਼ੁਰੂ ਕਰਨ ਵਿੱਚ ਅਸਫਲ!"
+
+#: xpdf/gpdf-view.cc:479
+#, c-format
+msgid "Go to page #%d"
+msgstr "ਸਫੇ ਤੇ ਜਾਓ #%d"
+
+#: xpdf/gpdf-view.cc:513
+#, c-format
+msgid "Go to file %s:#%d"
+msgstr "%s ਫਾਇਲ ਤੇ ਜਾਓ:#%d"
+
+#: xpdf/gpdf-view.cc:515
+msgid "Broken link"
+msgstr "ਟੁੱਟਿਆ ਸਬੰਧ"
+
+#: xpdf/gpdf-view.cc:535
+#, c-format
+msgid "Launch: %s %s"
+msgstr "ਜਾਰੀ: %s %s"
+
+#: xpdf/gpdf-view.cc:543
+#, c-format
+msgid "Browse %s"
+msgstr "ਝਲਕ %s"
+
+#: xpdf/gpdf-view.cc:551
+#, c-format
+msgid "Action: %s"
+msgstr "ਕਾਰਵਾਈ: %s"
+
+#: xpdf/gpdf-view.cc:559
+#, c-format
+msgid "Movie: %s"
+msgstr "ਫੀਚਰ: %s"
+
+#: xpdf/gpdf-view.cc:570
+#, c-format
+msgid "Unknown action: %s !"
+msgstr "ਅਣਜਾਣੀ ਕਾਰਵਾਈ: %s !"
+
+#: xpdf/gpdf-view.cc:1601
+msgid "Document View"
+msgstr "ਦਸਤਾਵੇਜ਼ ਵੇਖੋ"
+
+#: xpdf/nautilus-pdf-property-page.cc:146
+msgid "URI currently displayed"
+msgstr "URI ਇਸ ਸਮੇਂ ਉਪਲੱਬਧ"
+
+#: xpdf/page-control.c:101
+#, c-format
+msgid " of %d"
+msgstr " %d ਦਾ"
+
+#: xpdf/page-control.c:219 xpdf/page-control.c:233
+msgid "Current page"
+msgstr "ਮੌਜੂਦਾ ਸਫ਼ਾ"
+
+#: xpdf/page-control.c:220
+msgid ""
+"This shows the current page number. To jump to another page, enter its "
+"number."
+msgstr "ਇਹ ਮੌਜੂਦਾ ਸਫ਼ਾ-ਨੰ ਵਿਖਾ ਰਿਹਾ ਹੈ। ਹੋਰ ਸਫੇ ਤੇ ਜਾਣ ਲਈ, ਉਸ ਦਾ ਨੰਬਰ ਦਿਉ।"
+
+#: xpdf/page-control.c:230
+msgid "Page"
+msgstr "ਸਫ਼ਾ"
+
+#: xpdf/pdf-info-dict-util.cc:203
+msgid "Encrypted"
+msgstr "ਇਕ੍ਰਿਪਟਡ"
+
+#: xpdf/pdf-info-dict-util.cc:203
+msgid "None"
+msgstr "ਕੋਈ ਨਹੀਂ"
+
+#. Yes/No will be displayed in the pdf properties dialog
+#. in a table as "Optimized: No"
+#: xpdf/pdf-info-dict-util.cc:219
+msgid "Yes"
+msgstr "ਹਾਂ"
+
+#: xpdf/pdf-info-dict-util.cc:219
+msgid "No"
+msgstr "ਨਹੀਂ"
+

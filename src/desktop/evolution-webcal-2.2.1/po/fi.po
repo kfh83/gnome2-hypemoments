@@ -1,0 +1,156 @@
+# Finnish messages for evolution-webcal.
+# Copyright (C) 2004 Free Software Foundation, Inc.
+# This file is distributed under the same license as the PACKAGE package.
+# Hile Tuohela <hile@iki.fi>, 2004.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: evolution-webcal\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-02-15 08:27+0200\n"
+"PO-Revision-Date: 2005-02-15 08:28+0200\n"
+"Last-Translator: Ilkka Tuohela <hile@iki.fi>\n"
+"Language-Team: Finnish <gnome-fi-laatu@lists.sourceforge.net>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../evolution-webcal.schemas.in.in.h:1
+msgid "How to handle webcal URLs"
+msgstr "Kuinka webcal-URL:eja käsittellään"
+
+#: ../evolution-webcal.schemas.in.in.h:2
+msgid "Run program in terminal"
+msgstr "Suorita ohjelma päätteessä"
+
+#: ../evolution-webcal.schemas.in.in.h:3
+msgid "Set to true to have a program specified in command handle webcal URLs"
+msgstr ""
+"Valitse tosi, jos haluat käskyssä määritellyn ohjelman käsittelevän webcal "
+"URL:eja"
+
+#: ../evolution-webcal.schemas.in.in.h:4
+msgid "True if the program to handle this URL should be run in a terminal"
+msgstr "Tosi, jos URLin käsittelevä ohjelma halutaan suorittaa päätteessä"
+
+#: ../evolution-webcal.schemas.in.in.h:5
+msgid "URL handler for webcal uris"
+msgstr "URL-käsittelijä webcal URI:lle"
+
+#: ../src/evolution-webcal-main.c:53
+#, c-format
+msgid ""
+"There was an error parsing the calendar, \"%s\". Please verify that it is a "
+"valid calendar, and try again."
+msgstr ""
+"Virhe tulkittaessa kalenteria \"%s\". Varmista että se on kelvollinen "
+"kalenteri ja yritä uudestaan."
+
+#: ../src/evolution-webcal-main.c:58
+msgid "Error Parsing Calendar"
+msgstr "Virhe tulkittaessa kalenteria"
+
+#: ../src/evolution-webcal-main.c:124
+#, c-format
+msgid "Access to the calendar, \"%s\", is forbidden."
+msgstr "Kalenterin \"%s\" lukeminen on kielletty."
+
+#: ../src/evolution-webcal-main.c:129
+#, c-format
+msgid "The calendar, \"%s\", was not found on the server."
+msgstr "Kalenteria \"%s\" ei löytynyt palvelimelta."
+
+#: ../src/evolution-webcal-main.c:134
+#, c-format
+msgid "There was an internal server error while trying to load \"%s\"."
+msgstr "Tapahtui palvelimen sisäinen virhe yritettäessä ladata \"%s\"."
+
+#: ../src/evolution-webcal-main.c:139
+#, c-format
+msgid "There was an error loading the calendar, \"%s\"."
+msgstr "Virhe ladattaessa kalenteria \"%s\"."
+
+#: ../src/evolution-webcal-main.c:144
+msgid "Error Loading Calendar"
+msgstr "Virhe ladattaessa kalenteria"
+
+#: ../src/evolution-webcal-main.c:173
+#, c-format
+msgid "The URI \"%s\" is invalid."
+msgstr "URI \"%s\" on virheellinen."
+
+#: ../src/evolution-webcal-main.c:174
+msgid "Invalid URI Specified"
+msgstr "Annettu URI on virheellinen"
+
+#: ../src/evolution-webcal-main.c:220
+msgid "No URI Specified"
+msgstr "URI:a ei ole määritelty"
+
+#: ../src/evolution-webcal-main.c:221
+msgid ""
+"No URI to load was specified. You need to pass the URI of the calendar to "
+"subscribe to, as an argument on the command line."
+msgstr ""
+"Ladattavaa URI:a ei ole määritelty. Sinun täytyy antaa URI tilattavaan "
+"kalenteriin argumenttina komentorivillä."
+
+#: ../src/evolution-webcal-notify.c:270
+#, c-format
+msgid "No events or tasks were found in the calendar \"%s\"."
+msgstr "Kalenterista \"%s\" ei löytynyt tapahtumia tai tehtäviä."
+
+#: ../src/evolution-webcal-notify.c:273
+msgid "<b>No Tasks or Events Found</b>"
+msgstr "<b>Tehtäviä tai tapahtumia ei löytynyt</b>"
+
+#: ../src/evolution-webcal-notify.c:329
+#, c-format
+msgid ""
+"You are already subscribed to the calendar \"%s\". Please subscribe to "
+"another calendar."
+msgstr ""
+"Tilaat jo kalenterin \"%s\". Ole hyvä ja anna toinen kalenteri tilattavaksi."
+
+#: ../src/evolution-webcal-notify.c:332
+msgid "<b>Already Subscribed</b>"
+msgstr "<b>Kalenteri jo tilattu</b>"
+
+#: ../src/evolution-webcal-notify.c:357
+msgid "Subscribe to Calendar"
+msgstr "Tilaa kalenteri"
+
+#: ../src/evolution-webcal-notify.c:402
+msgid "_Subscribe"
+msgstr "_Tilaa"
+
+#. Description
+#: ../src/evolution-webcal-notify.c:441
+msgid "No Description"
+msgstr "Ei kuvausta"
+
+#. Refresh entry label
+#: ../src/evolution-webcal-notify.c:459
+msgid "_Refresh Every:"
+msgstr "_Virkistysväli:"
+
+#. Color picker label
+#: ../src/evolution-webcal-notify.c:465
+msgid "C_olor:"
+msgstr "Vä_ri:"
+
+#: ../src/evolution-webcal-notify.c:494
+msgid "Days"
+msgstr "Päiviä"
+
+#: ../src/evolution-webcal-notify.c:498
+msgid "Hours"
+msgstr "Tunteja"
+
+#: ../src/evolution-webcal-notify.c:502
+msgid "Minutes"
+msgstr "Minuutteja"
+
+#: ../src/evolution-webcal-notify.c:506
+msgid "Weeks"
+msgstr "Viikkoja"

@@ -1,0 +1,181 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual">
+<link rel="next" href="ch01.html" title="Exchange Architectural Notes">
+<meta name="generator" content="GTK-Doc V1.3 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="chapter" href="ch02.html" title="Implementation of Connector Features">
+<link rel="chapter" href="ch03.html" title="libexchange public API reference">
+<link rel="chapter" href="ch04.html" title="libexchange private API reference">
+<link rel="chapter" href="ch05.html" title="libxntlm API reference">
+<link rel="chapter" href="ch06.html" title="libexchange vaporware API reference">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<div class="book" lang="en">
+<div class="titlepage">
+<div><div><table class="navigation" width="100%" cellpadding="2" cellspacing="0"><tr><th valign="middle"><p class="title">Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual</p></th></tr></table></div></div>
+<hr>
+</div>
+<div class="toc">
+<p><b>Table of Contents</b></p>
+<dl>
+<dt><span class="chapter"><a href="ch01.html">Exchange Architectural Notes</a></span></dt>
+<dd><dl>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-bug-private.html">Private Item Handling</a></span><span class="refpurpose"> - </span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-bug-xml.html">Bugs in <span class="application">Exchange</span>'s XML handling</a></span><span class="refpurpose"> - </span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-calendar.html">Calendar Architecture</a></span><span class="refpurpose"> - </span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-mail.html">Mail Architecture</a></span><span class="refpurpose"> - </span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-ntlm.html">NTLM Authentication Overview</a></span><span class="refpurpose"> - </span>
+</dt>
+</dl></dd>
+<dt><span class="chapter"><a href="ch02.html">Implementation of Connector Features</a></span></dt>
+<dd><dl>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-autoconfig.html">Account Autoconfiguration</a></span><span class="refpurpose"> - </span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connnector-booking.html">Direct Booking of Resource Calendars</a></span><span class="refpurpose"> - </span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-delegation.html">Delegation</a></span><span class="refpurpose"> - </span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-favorites.html">Favorite Public Folders</a></span><span class="refpurpose"> - </span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-fba.html"><span class="application">Exchange 2003</span> Forms-Based Authentication</a></span><span class="refpurpose"> - </span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-freebusy.html">Free/Busy Searches</a></span><span class="refpurpose"> - </span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-oof.html">Out of Office</a></span><span class="refpurpose"> - </span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-other-users.html">Other Users' Folders</a></span><span class="refpurpose"> - </span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-permissions.html">Folder Permissions</a></span><span class="refpurpose"> - </span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-mail-threading.html">Message Threading in Public Folders</a></span><span class="refpurpose"> - </span>
+</dt>
+</dl></dd>
+<dt><span class="chapter"><a href="ch03.html">libexchange public API reference</a></span></dt>
+<dd><dl>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-E2kAutoconfig.html">E2kAutoconfig</a></span><span class="refpurpose"> - Account autoconfiguration</span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="E2kContext.html">E2kContext</a></span><span class="refpurpose"> - WebDAV connection to the Exchange server</span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="E2kGlobalCatalog.html">E2kGlobalCatalog</a></span><span class="refpurpose"> - Connection to the local Active Directory Global Catalog replica server</span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-E2kOperation.html">E2kOperation</a></span><span class="refpurpose"> - Cancellable operation support</span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-E2kProperties.html">E2kProperties</a></span><span class="refpurpose"> - WebDAV properties</span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-e2k-restriction.html">E2kRestriction</a></span><span class="refpurpose"> - Search criteria</span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-e2k-result.html">E2kResult</a></span><span class="refpurpose"> - WebDAV Multi-Status results</span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="E2kSecurityDescriptor.html">E2kSecurityDescriptor</a></span><span class="refpurpose"> - Windows Security Descriptor</span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="E2kSid.html">E2kSid</a></span><span class="refpurpose"> - Windows Security Identifiers</span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-e2k-uri.html">E2kUri</a></span><span class="refpurpose"> - URI utility routines</span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="E2kUserDialog.html">E2kUserDialog</a></span><span class="refpurpose"> - User-selection dialog</span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-e2k-encoding-utils.html">e2k-encoding-utils</a></span><span class="refpurpose"> - Data-encoding utility functions</span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-e2k-http-utils.html">e2k-http-utils</a></span><span class="refpurpose"> - HTTP utility functions</span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-e2k-kerberos.html">e2k-kerberos</a></span><span class="refpurpose"> - Kerberos utilities</span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-e2k-utils.html">e2k-utils</a></span><span class="refpurpose"> - Random utility functions</span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-e2k-xml-utils.html">e2k-xml-utils</a></span><span class="refpurpose"> - XML utility functions</span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-MAPI.html">MAPI</a></span><span class="refpurpose"> - MAPI and CDO constants</span>
+</dt>
+</dl></dd>
+<dt><span class="chapter"><a href="ch04.html">libexchange private API reference</a></span></dt>
+<dd><dl>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-E2kContext-(private).html">E2kContext (private)</a></span><span class="refpurpose"> - private E2kContext methods</span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-E2kOperation-(private).html">E2kOperation (private)</a></span><span class="refpurpose"> - private E2kOperation methods</span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-E2kResult-(private).html">E2kResult (private)</a></span><span class="refpurpose"> - private E2kResult methods</span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-test-utils.html">test-utils</a></span><span class="refpurpose"> - Utility routines for libexchange test programs</span>
+</dt>
+</dl></dd>
+<dt><span class="chapter"><a href="ch05.html">libxntlm API reference</a></span></dt>
+<dd><dl>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-xntlm.html">xntlm</a></span><span class="refpurpose"> - Microsoft NTLM Authentication</span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-xntlm-des.html">xntlm-des</a></span><span class="refpurpose"> - DES encryption/decryption</span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-xntlm-md4.html">xntlm-md4</a></span><span class="refpurpose"> - MD4 hash</span>
+</dt>
+</dl></dd>
+<dt><span class="chapter"><a href="ch06.html">libexchange vaporware API reference</a></span></dt>
+<dd><dl>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-e2k-action.html">E2kAction</a></span><span class="refpurpose"> - Server-side rule actions</span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-e2k-freebusy.html">E2kFreebusy</a></span><span class="refpurpose"> - Exchange Free/Busy processing</span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-E2kRestriction-(vaporware).html">E2kRestriction (vaporware)</a></span><span class="refpurpose"> - </span>
+</dt>
+<dt>
+<span class="refentrytitle"><a href="ximian-connector-e2k-rule.html">E2kRule</a></span><span class="refpurpose"> - Exchange server-side rules</span>
+</dt>
+</dl></dd>
+</dl>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"></td>
+<td align="right"><a accesskey="n" href="ch01.html"><b>Exchange Architectural Notes&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

@@ -1,0 +1,400 @@
+2005-03-05  Abel Cheung  <maddog@linuxhall.org>
+
+	* zh_TW.po: Updated traditional Chinese translation from GNOME HK Team
+
+2005-03-02  Josep Puigdemont  <josep@imatge-sintetica.com>
+
+	* ca.po: Updated Catalan translation
+
+2005-03-02  Rajesh Ranjan  <rranjan@redhat.com> 
+
+	* hi.po: Added HIndi Translation.
+
+2005-02-21  Pawan Chitrakar  <pawan@nplinux.org>
+
+	* ne.po: Added Nepali Translation
+
+2005-02-10  Priit Laes  <plaes@cvs.gnome.org>
+
+	* et.po: Translation added.
+
+2005-02-09  Rhys Jones  <rhys@sucs.org>
+
+	* cy.po: Further typo fixes.
+
+2005-02-09  Rhys Jones  <rhys@sucs.org>
+
+	* cy.po: Updated Welsh translation for typo-fixing etc.
+
+2005-02-08  Leonid Kanter <leon@asplinux.ru>
+
+	* ru.po: Updated Russian translation
+
+2005-01-31  Laurent Dhima  <laurenti@alblinux.net>
+
+	* sq.po: Updated Albanian translation by Elian Myftiu.
+
+2005-01-29  Laurent Dhima  <laurenti@alblinux.net>
+
+	* sq.po: Updated Albanian translation by Elian Myftiu.
+
+2005-01-27  Žygimantas Beručka  <uid0@akl.lt>
+
+	* lt.po: Udpated Lithuanian translation.
+
+2005-01-19  Kjartan Maraas  <kmaraas@gnome.org>
+
+	* nb.po: Update
+	* no.po: Update
+
+2004-12-12  Alexander Shopov  <ash@contact.bg>
+
+	* bg.po: Updated Bulgarian translation by
+	Rostislav Raykov <zbrox@i-space.org>
+
+2004-12-01  Dafydd Harries  <daf@muse.19inch.net>
+
+	* cy.po: New Welsh translation from Bryn Salisbury.
+
+2004-11-30  Åsmund Skjæveland  <aasmunds@fys.uio.no>
+
+	* nn.po: Updated Norwegian Nynorsk translation.
+
+==================== 2.9.2 ====================
+
+2004-11-25  Kjartan Maraas  <kmaraas@gnome.org>
+
+	* nb.po: Updated Norwegian bokmål translation.
+
+2004-11-14  Žygimantas Beručka  <uid0@akl.lt>
+
+	* lt.po: Added Lithuanian translation.
+
+2004-10-27  Alexander Shopov  <ash@contact.bg>
+
+	* bg.po: Updated Bulgarian translation by
+	Rostislav Raykov <zbrox@i-space.org>
+
+2004-10-25  Sanlig Badral  <badral@openmn.org>
+
+	* mn.po: Added Mongolian translation by Erkhembaatar.
+	
+2004-10-22  Alessio Frusciante  <algol@firenze.linux.it>
+
+	* it.po: Updated Italian translation.
+
+2004-10-16  Marcel Telka  <marcel@telka.sk>
+
+	* sk.po: Added Slovak translation.
+
+==================== 2.8.1 ====================
+
+2004-10-12  Mohammad DAMT  <mdamt@bisnisweb.com>
+
+	* id.po: added Indonesian translation
+
+==================== 2.8.0.1 ====================
+
+2004-09-28  Gora Mohanty  <gmohanty@cvs.gnome.org>
+
+	* or.po: Updated Oriya translation.
+
+2004-09-28  Åsmund Skjæveland <aasmunds@fys.uio.no>
+
+	* nn.po: Started Norwegian Nynorsk translation.
+
+2004-09-27 Leonid Kanter <leon@asplinux.ru>
+
+	* Initial Russian translation
+
+2004-09-27  Mark McLoughlin  <mark@skynet.ie>
+
+	* *.po: copy the translation of
+	"There was an error displaying help:\n%s"
+	from gnome-netstatus.
+
+2004-09-26  Adam Weinberger  <adamw@gnome.org>
+
+	* en_CA.po: Updated Canadian English translation.
+
+==================== 2.8.0 ====================
+
+2004-09-13  Mətin Əmirov  <metin@karegen.com>
+
+	* az.po: Translation added.
+
+2004-09-12  Mugurel Tudor  <mugurelu@go.ro>
+
+	* ro.po: Added Romanian translation
+	by Mişu Moldovan <dumol@go.ro>
+
+2004-09-12  Abel Cheung  <maddog@linuxhall.org>
+
+	* zh_TW.po: New traditional Chinese translation by GNOME HK Team..
+
+2004-09-11  Jordi Mallach  <jordi@sindominio.net>
+
+	* ca.po: Added Catalan translation by
+	Josep Puigdemont i Casamajó <josep@imatge-sintetica.com>.
+
+2004-09-11  Baris Cicek <baris@teamforce.name.tr>
+
+	* tr.po: Added Turkish Translation
+
+2004-09-08  Arafat Medini  <lumina@arabeyes.org>
+
+	* ar.po: Added Arabic translation
+
+2004-09-06  Nikos Charonitakis  <charosn@her.forthnet.gr>
+
+	* el.po: Updated Greek translation.
+
+2004-09-06  Kostas Papadimas <pkst@gnome.org>
+
+	* el.po: Updated Greek translation
+
+2004-09-05  Miloslav Trmac  <mitr@volny.cz>
+
+	* cs.po: Updated Czech translation.
+
+2004-09-04  Jayaradha  <njaya@redhat.com>
+
+	* ta.po: Added Tamil translation.
+2004-09-02  Alessio Frusciante  <algol@firenze.linux.it>
+
+	* it.po: Added Italian translation.
+
+==================== 2.7.92 ====================
+
+2004-08-30  Christian Neumair  <chris@gnome-de.org>
+
+	* de.po: Added German translation.
+
+2004-08-28  Akagic Amila  <bono@linux.org.ba>
+
+        * bs.po: Added Bosnian translation.
+
+2004-08-27  Iñaki Larrañaga  <dooteo@euskalgnu.org>
+
+	* eu.po: Added Basque translation.
+
+2004-08-27  Kostas Papadimas <pkst@gnome.org>
+
+	* el.po: Added Greek translation
+
+2004-08-26  Takeshi AIHANA <aihana@gnome.gr.jp>
+
+	* ja.po: Updated Japanese translation by
+		Satrou SATOH <ss@gnome.gr.jp>.
+
+2004-08-25  Ole Laursen  <olau@hardworking.dk>
+
+	* da.po: Updated Danish translation.
+
+2004-08-25  Maxim Dziumanenko <mvd@mylinux.com.ua>
+
+	* uk.po: Added Ukrainian translation.
+
+2004-08-23  Sami Pesonen  <sampeson@iki.fi>
+
+	* fi.po: Updated Finnish translation after QA review.
+
+2004-08-22  Sami Pesonen  <sampeson@iki.fi>
+
+	* fi.po: Added Finnish translation.
+
+2004-08-21  Changwoo Ryu  <cwryu@debian.org>
+
+	* ko.po: Added Korean translation by Young-Ho Cha.
+
+2004-08-21  Kjartan Maraas  <kmaraas@gnome.org>
+
+	* nb.po: Add this.
+
+2004-08-20  Laurent Dhima  <laurenti@alblinux.net>
+
+	* sq.po: Updated Albanian translation by Elian Myftiu.
+
+2004-08-19  Takeshi AIHANA <aihana@gnome.gr.jp>
+
+	* ja.po: Added Japanese translation by
+		Satrou SATOH <ss@gnome.gr.jp>.
+
+2004-08-18  Hasbullah Bin Pit  <sebol@my-penguin.org>
+                                                                                
+        * ms.po: Added Malay translation.
+
+2004-08-18  Christian Rose  <menthos@menthos.com>
+
+	* sv.po: Updated Swedish translation.
+
+2004-08-18  Laurent Dhima  <laurenti@alblinux.net>
+
+	* sq.po: Updated Albanian translation by Elian Myftiu.
+
+2004-08-18  Christophe Merlet  <redfox@redfoxcenter.org>
+
+	* fr.po: Added French translation from
+	Audrey Simons <asimons@redhat.com>.
+
+2004-08-17  Ole Laursen  <olau@hardworking.dk>
+
+	* da.po: Added Danish translation.
+
+==================== 2.7.91 ====================
+
+2004-08-15  Duarte Loreto <happyguy_pt@hotmail.com>
+
+	* pt.po: Fixed a typo on the Portuguese translation.
+
+2004-08-14  Artur Flinta  <aflinta@cvs.gnome.org>
+
+	* pl.po: Updated Polish translation by GNOME PL Team.
+
+==================== 2.7.90 ====================
+
+2004-08-09  Ankit Patel <ankit@redhat.com>
+
+	* gu.po: Updated Gujarati translation.
+
+2004-08-09  Amanpreet Singh Alam  <aalam@redhat.com>
+
+	* pa.po: Updated Panjabi translation.
+
+2004-08-07  Danilo Šegan  <dsegan@gmx.net>
+
+	* sr.po, sr@Latn.po: Added Serbian translation.
+
+2004-08-06  Funda Wang  <fundawang@linux.net.cn>
+
+	* zh_CN.po: Updated Simplified Chinese translation.
+
+2004-08-05  Duarte Loreto <happyguy_pt@hotmail.com>
+
+	* pt.po: Updated Portuguese translation.
+
+2004-08-03  Laszlo Dvornik  <dvornik@gnome.hu>
+
+	* hu.po: Added Hungarian translation by Gabor Kelemen.
+
+2004-08-02  Adam Weinberger  <adamw@gnome.org>
+
+	* en_CA.po: Updated Canadian English translation.
+
+2004-08-01  Sayamindu Dasgupta <sayamindu@gnome.org>
+
+	* bn.po: Added Bengali translation by 
+	Runa Bhattacharjee <runab@redhat.com>
+
+2004-08-01  Francisco Javier F. Serrador  <serrador@cvs.gnome.org>
+
+	* es.po: Added Spanish translation.
+
+2004-07-31  Kjartan Maraas  <kmaraas@gnome.org>
+
+	* no.po: Added Norwegian translation.
+
+2004-07-29  Laurent Dhima  <laurenti@alblinux.net>
+
+	* sq.po: Added Albanian translation by Elian Myftiu.
+
+2004-07-27  Alexander Shopov  <ash@contact.bg>
+
+	* bg.po: Updated Bulgarian translation by
+	Rostislav "zbrox" Raykov <zbrox@i-space.org>
+
+2004-07-24  David Lodge <dave@cirt.net>
+                                                                                
+        * en_GB.po: Updated British translation.
+                                                                                
+2004-07-24  Alexander Shopov  <ash@contact.bg>
+
+	* bg.po: Updated Bulgarian translation by
+	Rostislav Raykov <zbrox@i-space.org>
+
+2004-07-24  Vincent van Adrighem  <adrighem@gnome.org>
+
+	* nl.po: Translation updated.
+
+==================== 2.7.4 ====================
+
+2004-07-14  Gustavo Maciel Dias Vieira  <gustavo@sagui.org>
+
+	* pt_BR.po: Updated Brazilian Portuguese translation done by
+	Raphael Higino <raphaelh@uai.com.br>.
+
+2004-07-14  Christian Rose  <menthos@menthos.com>
+
+	* sv.po: Updated Swedish translation.
+
+2004-07-13  Miloslav Trmac  <mitr@volny.cz>
+
+	* cs.po: Updated Czech translation.
+
+==================== 2.7.3.1 ====================
+
+==================== 2.7.3 ====================
+
+2004-06-19  Vincent van Adrighem  <adrighem@gnome.org>
+
+	* nl.po: Translation added by Elros Cyriatan.
+
+2004-06-10  Gustavo Noronha Silva  <kov@debian.org>
+
+	* pt_BR.po: added translation done by
+	  "Raphael Higino" <raphaelh@uai.com.br>
+
+2004-06-07  Funda Wang  <fundawang@linux.net.cn>
+
+	* zh_CN.po: Added Simplified Chinese translation.
+
+2004-06-06  Alexander Shopov <ash@contact.bg>
+	
+	* bg.po: Added Bulgarian translation by
+	Rostislav Raikov <zbrox@i-space.org>
+
+2004-06-02  Gareth Owen  <gowen72@yahoo.com>
+
+	* en_GB.po: Added British English translation
+
+2004-05-31  Duarte Loreto <happyguy_pt@hotmail.com>
+
+	* pt.po: Added Portuguese translation.
+
+2004-05-30  Adam Weinberger  <adamw@gnome.org>
+
+	* en_CA.po: Added Canadian English translation.
+
+2004-05-29  Miloslav Trmac  <mitr@volny.cz>
+
+	* cs.po: Added Czech translation.
+
+2004-05-27  Christian Rose  <menthos@menthos.com>
+
+	* sv.po: Added Swedish translation.
+	* POTFILES.in: Added missing entries.
+	* .cvsignore: Sorted and added entry.
+
+==================== 0.14 ====================
+
+==================== 0.12 ====================
+
+==================== 0.11 ====================
+
+==================== 0.10 ====================
+
+==================== 0.9 ====================
+
+==================== 0.8 ====================
+
+2003-11-04  Mark McLoughlin  <mark@skynet.ie>
+
+	* POTFILES.in: add a few more files.
+
+2003-10-29  Mark McLoughlin  <mark@skynet.ie>
+
+	* POTFILES.in: update.
+
+2003-10-20  Mark McLoughlin  <mark@skynet.ie>
+
+	* Initial import.

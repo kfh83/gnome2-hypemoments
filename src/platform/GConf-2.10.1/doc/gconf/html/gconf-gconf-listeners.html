@@ -1,0 +1,135 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>gconf-listeners</title><meta name="generator" content="DocBook XSL Stylesheets V1.68.1"><link rel="start" href="index.html" title="GConf Reference Manual"><link rel="up" href="ch01.html" title="Using the GConf library"><link rel="prev" href="gconf-gconf-internals.html" title="gconf-internals"><link rel="next" href="gconf-gconf-schema.html" title="gconf-schema"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="ch01.html" title="Using the GConf library"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="gconf-gconf-internals.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">GConf Reference Manual</th><td><a accesskey="n" href="gconf-gconf-schema.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="gconf-gconf-listeners"></a><div class="titlepage"></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">gconf-listeners</span></h2><p>gconf-listeners &#8212; </p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+
+
+            <a href="gconf-gconf-listeners.html#GConfListeners">GConfListeners</a>;
+void        (<a href="gconf-gconf-listeners.html#GConfListenersCallback">*GConfListenersCallback</a>)       (<a href="gconf-gconf-listeners.html#GConfListeners">GConfListeners</a> *listeners,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *all_above_key,
+                                             <a
+href="../glib/glib-Basic-Types.html#guint"
+>guint</a> cnxn_id,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> listener_data,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+<a href="gconf-gconf-listeners.html#GConfListeners">GConfListeners</a>* <a href="gconf-gconf-listeners.html#gconf-listeners-new">gconf_listeners_new</a>         (void);
+void        <a href="gconf-gconf-listeners.html#gconf-listeners-free">gconf_listeners_free</a>            (<a href="gconf-gconf-listeners.html#GConfListeners">GConfListeners</a> *listeners);
+<a
+href="../glib/glib-Basic-Types.html#guint"
+>guint</a>       <a href="gconf-gconf-listeners.html#gconf-listeners-add">gconf_listeners_add</a>             (<a href="gconf-gconf-listeners.html#GConfListeners">GConfListeners</a> *listeners,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *listen_point,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> listener_data,
+                                             <a
+href="../glib/glib-Miscellaneous-Utility-Functions.html#GFreeFunc"
+>GFreeFunc</a> destroy_notify);
+void        <a href="gconf-gconf-listeners.html#gconf-listeners-remove">gconf_listeners_remove</a>          (<a href="gconf-gconf-listeners.html#GConfListeners">GConfListeners</a> *listeners,
+                                             <a
+href="../glib/glib-Basic-Types.html#guint"
+>guint</a> cnxn_id);
+void        <a href="gconf-gconf-listeners.html#gconf-listeners-notify">gconf_listeners_notify</a>          (<a href="gconf-gconf-listeners.html#GConfListeners">GConfListeners</a> *listeners,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *all_above,
+                                             <a href="gconf-gconf-listeners.html#GConfListenersCallback">GConfListenersCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+<a
+href="../glib/glib-Basic-Types.html#guint"
+>guint</a>       <a href="gconf-gconf-listeners.html#gconf-listeners-count">gconf_listeners_count</a>           (<a href="gconf-gconf-listeners.html#GConfListeners">GConfListeners</a> *listeners);
+</pre></div><div class="refsect1" lang="en"><a name="id2601949"></a><h2>Description</h2><p>
+
+</p></div><div class="refsect1" lang="en"><a name="id2601960"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2601966"></a><h3><a name="GConfListeners"></a>GConfListeners</h3><a class="indexterm" name="id2601976"></a><pre class="programlisting">typedef struct _GConfListeners GConfListeners;</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2601992"></a><h3><a name="GConfListenersCallback"></a>GConfListenersCallback ()</h3><a class="indexterm" name="id2602001"></a><pre class="programlisting">void        (*GConfListenersCallback)       (<a href="gconf-gconf-listeners.html#GConfListeners">GConfListeners</a> *listeners,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *all_above_key,
+                                             <a
+href="../glib/glib-Basic-Types.html#guint"
+>guint</a> cnxn_id,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> listener_data,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>listeners</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>all_above_key</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>cnxn_id</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>listener_data</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>user_data</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2638826"></a><h3><a name="gconf-listeners-new"></a>gconf_listeners_new ()</h3><a class="indexterm" name="id2638836"></a><pre class="programlisting"><a href="gconf-gconf-listeners.html#GConfListeners">GConfListeners</a>* gconf_listeners_new         (void);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2638871"></a><h3><a name="gconf-listeners-free"></a>gconf_listeners_free ()</h3><a class="indexterm" name="id2638880"></a><pre class="programlisting">void        gconf_listeners_free            (<a href="gconf-gconf-listeners.html#GConfListeners">GConfListeners</a> *listeners);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>listeners</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2638925"></a><h3><a name="gconf-listeners-add"></a>gconf_listeners_add ()</h3><a class="indexterm" name="id2638935"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#guint"
+>guint</a>       gconf_listeners_add             (<a href="gconf-gconf-listeners.html#GConfListeners">GConfListeners</a> *listeners,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *listen_point,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> listener_data,
+                                             <a
+href="../glib/glib-Miscellaneous-Utility-Functions.html#GFreeFunc"
+>GFreeFunc</a> destroy_notify);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>listeners</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>listen_point</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>listener_data</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>destroy_notify</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2594932"></a><h3><a name="gconf-listeners-remove"></a>gconf_listeners_remove ()</h3><a class="indexterm" name="id2594941"></a><pre class="programlisting">void        gconf_listeners_remove          (<a href="gconf-gconf-listeners.html#GConfListeners">GConfListeners</a> *listeners,
+                                             <a
+href="../glib/glib-Basic-Types.html#guint"
+>guint</a> cnxn_id);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>listeners</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>cnxn_id</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2595007"></a><h3><a name="gconf-listeners-notify"></a>gconf_listeners_notify ()</h3><a class="indexterm" name="id2595016"></a><pre class="programlisting">void        gconf_listeners_notify          (<a href="gconf-gconf-listeners.html#GConfListeners">GConfListeners</a> *listeners,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *all_above,
+                                             <a href="gconf-gconf-listeners.html#GConfListenersCallback">GConfListenersCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>listeners</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>all_above</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>callback</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>user_data</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2595125"></a><h3><a name="gconf-listeners-count"></a>gconf_listeners_count ()</h3><a class="indexterm" name="id2595134"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#guint"
+>guint</a>       gconf_listeners_count           (<a href="gconf-gconf-listeners.html#GConfListeners">GConfListeners</a> *listeners);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>listeners</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="gconf-gconf-internals.html"><b>&lt;&lt; gconf-internals</b></a></td><td align="right"><a accesskey="n" href="gconf-gconf-schema.html"><b>gconf-schema &gt;&gt;</b></a></td></tr></table></body></html>

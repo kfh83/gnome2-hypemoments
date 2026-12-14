@@ -1,0 +1,60 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>gnome-vfs-module-shared</title><meta name="generator" content="DocBook XSL Stylesheets V1.65.1"><link rel="home" href="index.html" title="GnomeVFS - Filesystem Abstraction library"><link rel="up" href="modules.html" title="Filesystem Modules"><link rel="previous" href="gnome-vfs-20-gnome-vfs-module.html" title="gnome-vfs-module"><link rel="next" href="gnome-vfs-20-gnome-vfs-module-callback-module-api.html" title="gnome-vfs-module-callback-module-api"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="about.html" title="Introduction to GnomeVFS"><link rel="chapter" href="data-types.html" title="Basic Data Types"><link rel="chapter" href="gnome-vfs-file-and-dirs-ops.html" title="Files and Directories Manipulation"><link rel="chapter" href="volumes.html" title="Volumes and Drives Handling"><link rel="chapter" href="networking.html" title="Networking"><link rel="chapter" href="mime-registry.html" title="MIME Registry"><link rel="chapter" href="modules.html" title="Filesystem Modules"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="gnome-vfs-20-gnome-vfs-module.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="modules.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">GnomeVFS - Filesystem Abstraction library</th><td><a accesskey="n" href="gnome-vfs-20-gnome-vfs-module-callback-module-api.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="gnome-vfs-20-gnome-vfs-module-shared"></a><div class="titlepage"><div></div><div></div></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">gnome-vfs-module-shared</span></h2><p>gnome-vfs-module-shared &#8212; </p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+
+
+const gchar* <a href="gnome-vfs-20-gnome-vfs-module-shared.html#gnome-vfs-mime-type-from-mode">gnome_vfs_mime_type_from_mode</a>  (mode_t mode);
+void        <a href="gnome-vfs-20-gnome-vfs-module-shared.html#gnome-vfs-stat-to-file-info">gnome_vfs_stat_to_file_info</a>     (<a href="gnome-vfs-20-gnome-vfs-file-info.html#GnomeVFSFileInfo">GnomeVFSFileInfo</a> *file_info,
+                                             const struct stat *statptr);
+<a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> <a href="gnome-vfs-20-gnome-vfs-module-shared.html#gnome-vfs-set-meta">gnome_vfs_set_meta</a>           (<a href="gnome-vfs-20-gnome-vfs-file-info.html#GnomeVFSFileInfo">GnomeVFSFileInfo</a> *info,
+                                             const char *file_name,
+                                             const char *meta_key);
+<a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> <a href="gnome-vfs-20-gnome-vfs-module-shared.html#gnome-vfs-set-meta-for-list">gnome_vfs_set_meta_for_list</a>  (<a href="gnome-vfs-20-gnome-vfs-file-info.html#GnomeVFSFileInfo">GnomeVFSFileInfo</a> *info,
+                                             const char *file_name,
+                                             const GList *meta_keys);
+const char* <a href="gnome-vfs-20-gnome-vfs-module-shared.html#gnome-vfs-get-special-mime-type">gnome_vfs_get_special_mime_type</a> (GnomeVFSURI *uri);
+</pre></div><div class="refsect1" lang="en"><a name="id2960366"></a><h2>Description</h2><p>
+
+</p></div><div class="refsect1" lang="en"><a name="id2960375"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2960381"></a><h3><a name="gnome-vfs-mime-type-from-mode"></a>gnome_vfs_mime_type_from_mode ()</h3><a class="indexterm" name="id2960392"></a><pre class="programlisting">const gchar* gnome_vfs_mime_type_from_mode  (mode_t mode);</pre><p>
+Returns a MIME type based on the mode passed. It only works when mode
+references a special file (directory, device, fifo, socket or symlink)
+</p><p>
+Returns: a string containing the MIME type, if <i class="parameter"><tt>mode</tt></i> is a normal file</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mode</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>NULL.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2960466"></a><h3><a name="gnome-vfs-stat-to-file-info"></a>gnome_vfs_stat_to_file_info ()</h3><a class="indexterm" name="id2960478"></a><pre class="programlisting">void        gnome_vfs_stat_to_file_info     (<a href="gnome-vfs-20-gnome-vfs-file-info.html#GnomeVFSFileInfo">GnomeVFSFileInfo</a> *file_info,
+                                             const struct stat *statptr);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>file_info</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>statptr</tt></i> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2960544"></a><h3><a name="gnome-vfs-set-meta"></a>gnome_vfs_set_meta ()</h3><a class="indexterm" name="id2960556"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> gnome_vfs_set_meta           (<a href="gnome-vfs-20-gnome-vfs-file-info.html#GnomeVFSFileInfo">GnomeVFSFileInfo</a> *info,
+                                             const char *file_name,
+                                             const char *meta_key);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>info</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>file_name</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>meta_key</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2960655"></a><h3><a name="gnome-vfs-set-meta-for-list"></a>gnome_vfs_set_meta_for_list ()</h3><a class="indexterm" name="id2960666"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> gnome_vfs_set_meta_for_list  (<a href="gnome-vfs-20-gnome-vfs-file-info.html#GnomeVFSFileInfo">GnomeVFSFileInfo</a> *info,
+                                             const char *file_name,
+                                             const GList *meta_keys);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>info</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>file_name</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>meta_keys</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2960765"></a><h3><a name="gnome-vfs-get-special-mime-type"></a>gnome_vfs_get_special_mime_type ()</h3><a class="indexterm" name="id2960777"></a><pre class="programlisting">const char* gnome_vfs_get_special_mime_type (GnomeVFSURI *uri);</pre><p>
+Gets the MIME type for <i class="parameter"><tt>uri</tt></i>, this function only returns the type
+when the URI points to a file that can't be sniffed (sockets, 
+directories, devices, and fifos).</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>uri</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> a string containing the mime type, NULL if the <i class="parameter"><tt>uri</tt></i> doesn't 
+present an special file.
+</td></tr></tbody></table></div></div></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="gnome-vfs-20-gnome-vfs-module.html"><b>&lt;&lt; gnome-vfs-module</b></a></td><td align="right"><a accesskey="n" href="gnome-vfs-20-gnome-vfs-module-callback-module-api.html"><b>gnome-vfs-module-callback-module-api &gt;&gt;</b></a></td></tr></table></body></html>

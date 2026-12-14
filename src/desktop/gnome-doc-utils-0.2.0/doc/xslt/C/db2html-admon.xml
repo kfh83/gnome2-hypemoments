@@ -1,0 +1,182 @@
+<section id="section-db2html-admon">
+  <title>Admonitions</title>
+  <variablelist>
+    <title>Parameters</title>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.admon.border_color">
+          <parameter>db2html.admon.border_color</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The color of the border around admonition elements
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.admon.graphics_path">
+          <parameter>db2html.admon.graphics_path</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The path to admonition graphics
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.admon.graphics_size">
+          <parameter>db2html.admon.graphics_size</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The size of admonition graphics, in pixels
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.admon.graphics_extension">
+          <parameter>db2html.admon.graphics_extension</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The file extension for admonition graphics
+  </para>
+      </listitem>
+    </varlistentry>
+  </variablelist>
+  <variablelist>
+    <title>Templates</title>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.admon">
+          <function role="template">db2html.admon</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Render admonition elements
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.admon.css">
+          <function role="template">db2html.admon.css</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Create CSS for the admonition elements
+  </para>
+      </listitem>
+    </varlistentry>
+  </variablelist>
+  <refentry id="db2html.admon.border_color">
+    <indexterm>
+      <primary>db2html.admon.border_color</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.admon.border_color</refname>
+      <refpurpose>
+    The color of the border around admonition elements
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Description</title>
+      <para>This parameter has no description</para>
+    </refsection>
+  </refentry>
+  <refentry id="db2html.admon.graphics_path">
+    <indexterm>
+      <primary>db2html.admon.graphics_path</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.admon.graphics_path</refname>
+      <refpurpose>
+    The path to admonition graphics
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Description</title>
+      <para>This parameter has no description</para>
+    </refsection>
+  </refentry>
+  <refentry id="db2html.admon.graphics_size">
+    <indexterm>
+      <primary>db2html.admon.graphics_size</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.admon.graphics_size</refname>
+      <refpurpose>
+    The size of admonition graphics, in pixels
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Description</title>
+      <para>This parameter has no description</para>
+    </refsection>
+  </refentry>
+  <refentry id="db2html.admon.graphics_extension">
+    <indexterm>
+      <primary>db2html.admon.graphics_extension</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.admon.graphics_extension</refname>
+      <refpurpose>
+    The file extension for admonition graphics
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Description</title>
+      <para>This parameter has no description</para>
+    </refsection>
+  </refentry>
+  <refentry id="db2html.admon">
+    <indexterm>
+      <primary>db2html.admon</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.admon</refname>
+      <refpurpose>
+    Render admonition elements
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Parameters</title>
+      <variablelist>
+        <varlistentry>
+          <term>
+            <parameter>node</parameter>
+          </term>
+          <listitem>
+            <para>
+      The element for which to render an admonition
+    </para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+    </refsection>
+  </refentry>
+  <refentry id="db2html.admon.css">
+    <indexterm>
+      <primary>db2html.admon.css</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.admon.css</refname>
+      <refpurpose>
+    Create CSS for the admonition elements
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Parameters</title>
+      <para>This template has no parameters.</para>
+    </refsection>
+  </refentry>
+</section>

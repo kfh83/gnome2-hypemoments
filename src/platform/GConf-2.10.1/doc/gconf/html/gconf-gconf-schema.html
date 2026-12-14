@@ -1,0 +1,182 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>gconf-schema</title><meta name="generator" content="DocBook XSL Stylesheets V1.68.1"><link rel="start" href="index.html" title="GConf Reference Manual"><link rel="up" href="ch01.html" title="Using the GConf library"><link rel="prev" href="gconf-gconf-listeners.html" title="gconf-listeners"><link rel="next" href="gconf-gconf-sources.html" title="gconf-sources"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="ch01.html" title="Using the GConf library"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="gconf-gconf-listeners.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">GConf Reference Manual</th><td><a accesskey="n" href="gconf-gconf-sources.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="gconf-gconf-schema"></a><div class="titlepage"></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">gconf-schema</span></h2><p>gconf-schema &#8212; </p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+
+
+            <a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a>;
+<a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a>* <a href="gconf-gconf-schema.html#gconf-schema-new">gconf_schema_new</a>               (void);
+void        <a href="gconf-gconf-schema.html#gconf-schema-free">gconf_schema_free</a>               (<a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *sc);
+<a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a>* <a href="gconf-gconf-schema.html#gconf-schema-copy">gconf_schema_copy</a>              (const <a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *sc);
+void        <a href="gconf-gconf-schema.html#gconf-schema-set-type">gconf_schema_set_type</a>           (<a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *sc,
+                                             <a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> type);
+void        <a href="gconf-gconf-schema.html#gconf-schema-set-locale">gconf_schema_set_locale</a>         (<a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *sc,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *locale);
+void        <a href="gconf-gconf-schema.html#gconf-schema-set-short-desc">gconf_schema_set_short_desc</a>     (<a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *sc,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *desc);
+void        <a href="gconf-gconf-schema.html#gconf-schema-set-long-desc">gconf_schema_set_long_desc</a>      (<a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *sc,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *desc);
+void        <a href="gconf-gconf-schema.html#gconf-schema-set-owner">gconf_schema_set_owner</a>          (<a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *sc,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *owner);
+void        <a href="gconf-gconf-schema.html#gconf-schema-set-default-value">gconf_schema_set_default_value</a>  (<a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *sc,
+                                             const <a href="gconf-gconf-value.html#GConfValue">GConfValue</a> *val);
+void        <a href="gconf-gconf-schema.html#gconf-schema-set-default-value-nocopy">gconf_schema_set_default_value_nocopy</a>
+                                            (<a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *sc,
+                                             <a href="gconf-gconf-value.html#GConfValue">GConfValue</a> *val);
+<a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> <a href="gconf-gconf-schema.html#gconf-schema-get-type">gconf_schema_get_type</a>        (const <a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *schema);
+const char* <a href="gconf-gconf-schema.html#gconf-schema-get-locale">gconf_schema_get_locale</a>         (const <a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *schema);
+const char* <a href="gconf-gconf-schema.html#gconf-schema-get-short-desc">gconf_schema_get_short_desc</a>     (const <a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *schema);
+const char* <a href="gconf-gconf-schema.html#gconf-schema-get-long-desc">gconf_schema_get_long_desc</a>      (const <a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *schema);
+const char* <a href="gconf-gconf-schema.html#gconf-schema-get-owner">gconf_schema_get_owner</a>          (const <a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *schema);
+<a href="gconf-gconf-value.html#GConfValue">GConfValue</a>* <a href="gconf-gconf-schema.html#gconf-schema-get-default-value">gconf_schema_get_default_value</a>  (const <a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *schema);
+<a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> <a href="gconf-gconf-schema.html#gconf-schema-get-car-type">gconf_schema_get_car_type</a>    (const <a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *schema);
+<a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> <a href="gconf-gconf-schema.html#gconf-schema-get-cdr-type">gconf_schema_get_cdr_type</a>    (const <a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *schema);
+<a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> <a href="gconf-gconf-schema.html#gconf-schema-get-list-type">gconf_schema_get_list_type</a>   (const <a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *schema);
+void        <a href="gconf-gconf-schema.html#gconf-schema-set-car-type">gconf_schema_set_car_type</a>       (<a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *sc,
+                                             <a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> type);
+void        <a href="gconf-gconf-schema.html#gconf-schema-set-cdr-type">gconf_schema_set_cdr_type</a>       (<a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *sc,
+                                             <a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> type);
+void        <a href="gconf-gconf-schema.html#gconf-schema-set-list-type">gconf_schema_set_list_type</a>      (<a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *sc,
+                                             <a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> type);
+</pre></div><div class="refsect1" lang="en"><a name="id2590150"></a><h2>Description</h2><p>
+
+</p></div><div class="refsect1" lang="en"><a name="id2590161"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2590167"></a><h3><a name="GConfSchema"></a>GConfSchema</h3><a class="indexterm" name="id2590177"></a><pre class="programlisting">typedef struct _GConfSchema GConfSchema;</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2590192"></a><h3><a name="gconf-schema-new"></a>gconf_schema_new ()</h3><a class="indexterm" name="id2590202"></a><pre class="programlisting"><a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a>* gconf_schema_new               (void);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2590238"></a><h3><a name="gconf-schema-free"></a>gconf_schema_free ()</h3><a class="indexterm" name="id2591876"></a><pre class="programlisting">void        gconf_schema_free               (<a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *sc);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>sc</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2591921"></a><h3><a name="gconf-schema-copy"></a>gconf_schema_copy ()</h3><a class="indexterm" name="id2591931"></a><pre class="programlisting"><a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a>* gconf_schema_copy              (const <a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *sc);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>sc</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2591986"></a><h3><a name="gconf-schema-set-type"></a>gconf_schema_set_type ()</h3><a class="indexterm" name="id2591995"></a><pre class="programlisting">void        gconf_schema_set_type           (<a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *sc,
+                                             <a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> type);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>sc</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>type</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2592062"></a><h3><a name="gconf-schema-set-locale"></a>gconf_schema_set_locale ()</h3><a class="indexterm" name="id2592071"></a><pre class="programlisting">void        gconf_schema_set_locale         (<a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *sc,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *locale);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>sc</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>locale</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2592137"></a><h3><a name="gconf-schema-set-short-desc"></a>gconf_schema_set_short_desc ()</h3><a class="indexterm" name="id2592146"></a><pre class="programlisting">void        gconf_schema_set_short_desc     (<a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *sc,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *desc);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>sc</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>desc</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2649958"></a><h3><a name="gconf-schema-set-long-desc"></a>gconf_schema_set_long_desc ()</h3><a class="indexterm" name="id2649966"></a><pre class="programlisting">void        gconf_schema_set_long_desc      (<a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *sc,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *desc);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>sc</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>desc</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2650026"></a><h3><a name="gconf-schema-set-owner"></a>gconf_schema_set_owner ()</h3><a class="indexterm" name="id2650034"></a><pre class="programlisting">void        gconf_schema_set_owner          (<a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *sc,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *owner);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>sc</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>owner</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2650098"></a><h3><a name="gconf-schema-set-default-value"></a>gconf_schema_set_default_value ()</h3><a class="indexterm" name="id2650109"></a><pre class="programlisting">void        gconf_schema_set_default_value  (<a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *sc,
+                                             const <a href="gconf-gconf-value.html#GConfValue">GConfValue</a> *val);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>sc</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>val</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2650176"></a><h3><a name="gconf-schema-set-default-value-nocopy"></a>gconf_schema_set_default_value_nocopy ()</h3><a class="indexterm" name="id2650187"></a><pre class="programlisting">void        gconf_schema_set_default_value_nocopy
+                                            (<a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *sc,
+                                             <a href="gconf-gconf-value.html#GConfValue">GConfValue</a> *val);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>sc</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>val</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2650255"></a><h3><a name="gconf-schema-get-type"></a>gconf_schema_get_type ()</h3><a class="indexterm" name="id2650264"></a><pre class="programlisting"><a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> gconf_schema_get_type        (const <a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *schema);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>schema</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2650321"></a><h3><a name="gconf-schema-get-locale"></a>gconf_schema_get_locale ()</h3><a class="indexterm" name="id2650330"></a><pre class="programlisting">const char* gconf_schema_get_locale         (const <a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *schema);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>schema</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2650387"></a><h3><a name="gconf-schema-get-short-desc"></a>gconf_schema_get_short_desc ()</h3><a class="indexterm" name="id2650397"></a><pre class="programlisting">const char* gconf_schema_get_short_desc     (const <a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *schema);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>schema</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2650454"></a><h3><a name="gconf-schema-get-long-desc"></a>gconf_schema_get_long_desc ()</h3><a class="indexterm" name="id2650464"></a><pre class="programlisting">const char* gconf_schema_get_long_desc      (const <a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *schema);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>schema</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2650521"></a><h3><a name="gconf-schema-get-owner"></a>gconf_schema_get_owner ()</h3><a class="indexterm" name="id2650530"></a><pre class="programlisting">const char* gconf_schema_get_owner          (const <a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *schema);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>schema</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2650588"></a><h3><a name="gconf-schema-get-default-value"></a>gconf_schema_get_default_value ()</h3><a class="indexterm" name="id2650599"></a><pre class="programlisting"><a href="gconf-gconf-value.html#GConfValue">GConfValue</a>* gconf_schema_get_default_value  (const <a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *schema);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>schema</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2650655"></a><h3><a name="gconf-schema-get-car-type"></a>gconf_schema_get_car_type ()</h3><a class="indexterm" name="id2626182"></a><pre class="programlisting"><a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> gconf_schema_get_car_type    (const <a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *schema);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>schema</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2650698"></a><h3><a name="gconf-schema-get-cdr-type"></a>gconf_schema_get_cdr_type ()</h3><a class="indexterm" name="id2650707"></a><pre class="programlisting"><a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> gconf_schema_get_cdr_type    (const <a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *schema);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>schema</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2650758"></a><h3><a name="gconf-schema-get-list-type"></a>gconf_schema_get_list_type ()</h3><a class="indexterm" name="id2650767"></a><pre class="programlisting"><a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> gconf_schema_get_list_type   (const <a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *schema);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>schema</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2650817"></a><h3><a name="gconf-schema-set-car-type"></a>gconf_schema_set_car_type ()</h3><a class="indexterm" name="id2650826"></a><pre class="programlisting">void        gconf_schema_set_car_type       (<a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *sc,
+                                             <a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> type);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>sc</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>type</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2650885"></a><h3><a name="gconf-schema-set-cdr-type"></a>gconf_schema_set_cdr_type ()</h3><a class="indexterm" name="id2650894"></a><pre class="programlisting">void        gconf_schema_set_cdr_type       (<a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *sc,
+                                             <a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> type);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>sc</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>type</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2650954"></a><h3><a name="gconf-schema-set-list-type"></a>gconf_schema_set_list_type ()</h3><a class="indexterm" name="id2650963"></a><pre class="programlisting">void        gconf_schema_set_list_type      (<a href="gconf-gconf-schema.html#GConfSchema">GConfSchema</a> *sc,
+                                             <a href="gconf-gconf-value.html#GConfValueType">GConfValueType</a> type);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>sc</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>type</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="gconf-gconf-listeners.html"><b>&lt;&lt; gconf-listeners</b></a></td><td align="right"><a accesskey="n" href="gconf-gconf-sources.html"><b>gconf-sources &gt;&gt;</b></a></td></tr></table></body></html>

@@ -1,0 +1,242 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>WnckClassGroup</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Libwnck Reference Manual">
+<link rel="up" href="ch01.html" title="API reference">
+<link rel="prev" href="libwnck-WnckWorkspaceAccessible.html" title="WnckWorkspaceAccessible">
+<link rel="next" href="libwnck-WnckTasklist.html" title="WnckTasklist">
+<meta name="generator" content="GTK-Doc V1.4 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="part" href="intro.html" title="Part&#160;I.&#160;Libwnck Overview">
+<link rel="chapter" href="ch01.html" title="API reference">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="libwnck-WnckWorkspaceAccessible.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Libwnck Reference Manual</th>
+<td><a accesskey="n" href="libwnck-WnckTasklist.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="libwnck-WnckClassGroup"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">WnckClassGroup</span></h2>
+<p>WnckClassGroup &#8212; </p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+            <a href="libwnck-WnckClassGroup.html#WnckClassGroupPrivate">WnckClassGroupPrivate</a>;
+<a href="libwnck-WnckScreen.html#WnckClassGroup">WnckClassGroup</a>* <a href="libwnck-WnckClassGroup.html#wnck-class-group-get">wnck_class_group_get</a>        (const char *res_class);
+GList*      <a href="libwnck-WnckClassGroup.html#wnck-class-group-get-windows">wnck_class_group_get_windows</a>    (<a href="libwnck-WnckScreen.html#WnckClassGroup">WnckClassGroup</a> *class_group);
+const char* <a href="libwnck-WnckClassGroup.html#wnck-class-group-get-res-class">wnck_class_group_get_res_class</a>  (<a href="libwnck-WnckScreen.html#WnckClassGroup">WnckClassGroup</a> *class_group);
+const char* <a href="libwnck-WnckClassGroup.html#wnck-class-group-get-name">wnck_class_group_get_name</a>       (<a href="libwnck-WnckScreen.html#WnckClassGroup">WnckClassGroup</a> *class_group);
+GdkPixbuf*  <a href="libwnck-WnckClassGroup.html#wnck-class-group-get-icon">wnck_class_group_get_icon</a>       (<a href="libwnck-WnckScreen.html#WnckClassGroup">WnckClassGroup</a> *class_group);
+GdkPixbuf*  <a href="libwnck-WnckClassGroup.html#wnck-class-group-get-mini-icon">wnck_class_group_get_mini_icon</a>  (<a href="libwnck-WnckScreen.html#WnckClassGroup">WnckClassGroup</a> *class_group);
+
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2555153"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2555165"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2555171"></a><h3>
+<a name="WnckClassGroupPrivate"></a>WnckClassGroupPrivate</h3>
+<a class="indexterm" name="id2555180"></a><pre class="programlisting">typedef struct _WnckClassGroupPrivate WnckClassGroupPrivate;</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2555195"></a><h3>
+<a name="wnck-class-group-get"></a>wnck_class_group_get ()</h3>
+<a class="indexterm" name="id2523914"></a><pre class="programlisting"><a href="libwnck-WnckScreen.html#WnckClassGroup">WnckClassGroup</a>* wnck_class_group_get        (const char *res_class);</pre>
+<p>
+Gets an existing class group based on its resource class name.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>res_class</code></em>&#160;:</span></td>
+<td> Name of the sought resource class.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> An existing <a href="libwnck-WnckScreen.html#WnckClassGroup"><span class="type">WnckClassGroup</span></a>, or NULL if there is no groups with
+the specified <em class="parameter"><code>res_class</code></em>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2523988"></a><h3>
+<a name="wnck-class-group-get-windows"></a>wnck_class_group_get_windows ()</h3>
+<a class="indexterm" name="id2523997"></a><pre class="programlisting">GList*      wnck_class_group_get_windows    (<a href="libwnck-WnckScreen.html#WnckClassGroup">WnckClassGroup</a> *class_group);</pre>
+<p>
+Gets the list of windows that are grouped in a <em class="parameter"><code>class_group</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>class_group</code></em>&#160;:</span></td>
+<td> A window class group.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> A list of windows, or NULL if the group contains no windows.
+The list should not be freed, as it belongs to the <em class="parameter"><code>class_group</code></em>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2542335"></a><h3>
+<a name="wnck-class-group-get-res-class"></a>wnck_class_group_get_res_class ()</h3>
+<a class="indexterm" name="id2542346"></a><pre class="programlisting">const char* wnck_class_group_get_res_class  (<a href="libwnck-WnckScreen.html#WnckClassGroup">WnckClassGroup</a> *class_group);</pre>
+<p>
+Queries the resource class name for a class group.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>class_group</code></em>&#160;:</span></td>
+<td> A window class group.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> The resource class name of the specified <em class="parameter"><code>class_group</code></em>, or the
+empty string if the group has no name.  The string should not be freed.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2542415"></a><h3>
+<a name="wnck-class-group-get-name"></a>wnck_class_group_get_name ()</h3>
+<a class="indexterm" name="id2542425"></a><pre class="programlisting">const char* wnck_class_group_get_name       (<a href="libwnck-WnckScreen.html#WnckClassGroup">WnckClassGroup</a> *class_group);</pre>
+<p>
+Queries the human-readable name for a class group.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>class_group</code></em>&#160;:</span></td>
+<td> A window class group.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> Name of the class group.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2554778"></a><h3>
+<a name="wnck-class-group-get-icon"></a>wnck_class_group_get_icon ()</h3>
+<a class="indexterm" name="id2554788"></a><pre class="programlisting">GdkPixbuf*  wnck_class_group_get_icon       (<a href="libwnck-WnckScreen.html#WnckClassGroup">WnckClassGroup</a> *class_group);</pre>
+<p>
+Queries the icon to be used for a class group.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>class_group</code></em>&#160;:</span></td>
+<td> A window class group.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> The icon to use.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2554848"></a><h3>
+<a name="wnck-class-group-get-mini-icon"></a>wnck_class_group_get_mini_icon ()</h3>
+<a class="indexterm" name="id2554859"></a><pre class="programlisting">GdkPixbuf*  wnck_class_group_get_mini_icon  (<a href="libwnck-WnckScreen.html#WnckClassGroup">WnckClassGroup</a> *class_group);</pre>
+<p>
+Queries the mini-icon to be used for a class group.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>class_group</code></em>&#160;:</span></td>
+<td> A window class group.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> The mini-icon to use.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="libwnck-WnckWorkspaceAccessible.html"><b>&lt;&lt;&#160;WnckWorkspaceAccessible</b></a></td>
+<td align="right"><a accesskey="n" href="libwnck-WnckTasklist.html"><b>WnckTasklist&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

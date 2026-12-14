@@ -1,0 +1,1207 @@
+# translation of ta.po to Tamil
+# Tamil translation of GGV.
+# Copyright (C) 2002 GNU Foundation...
+# This file is distributed under the same license as the ggv package.
+# Dinesh Nadarajah <n_dinesh@yahoo.com>, 2002.
+# Jayaradha N <jaya@pune.redhat.com>, 2004.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ta\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-08-24 03:26+0200\n"
+"PO-Revision-Date: 2004-08-24 11:50+0530\n"
+"Last-Translator: Jayaradha N <jaya@pune.redhat.com>\n"
+"Language-Team: Tamil <zhakanini@yahoogroups.com>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.3.1\n"
+"Plural-Forms: Plural-Forms: nplurals=2; plural=(n != 1);\n\n"
+
+#: bonobo/GNOME_GGV.server.in.in.h:1
+msgid "GGV PostScript Document Control"
+msgstr "GGV போஸ்ட்ஸ்கிரிப்ட் புத்தககட்டுப்பாடு"
+
+#: bonobo/GNOME_GGV.server.in.in.h:2
+msgid "GGV PostScript View"
+msgstr "GGV போஸ்ட்ஸ்கிரிப்ட் காட்சி"
+
+#: bonobo/GNOME_GGV.server.in.in.h:3
+msgid "GGV PostScript viewer factory"
+msgstr "GGV போஸ்ட்ஸ்கிரிப்ட் பார்வையாளரின் "
+
+#: bonobo/ggv-control-ui.xml.h:2
+#, no-c-format
+msgid "15_0%"
+msgstr "15_0%"
+
+#: bonobo/ggv-control-ui.xml.h:3
+msgid "1:1"
+msgstr "1:1"
+
+#: bonobo/ggv-control-ui.xml.h:5
+#, no-c-format
+msgid "25%"
+msgstr "25%"
+
+#: bonobo/ggv-control-ui.xml.h:6
+msgid "Change zoom factor to default"
+msgstr "பெரிதாக்கியை மாற்று"
+
+#: bonobo/ggv-control-ui.xml.h:7
+msgid "Decrease zoom factor"
+msgstr "பெரிதாக்கி காட்டு"
+
+#: bonobo/ggv-control-ui.xml.h:8
+msgid "Fit"
+msgstr "பொருத்து"
+
+#: bonobo/ggv-control-ui.xml.h:9
+msgid "Fit Width"
+msgstr "அகலப்படி"
+
+#: bonobo/ggv-control-ui.xml.h:10
+msgid "Fit _Width"
+msgstr "அகலத்தில் _பொருந்துமாறு"
+
+#: bonobo/ggv-control-ui.xml.h:11
+msgid "Fit to Page _Size"
+msgstr "பக்க அளவு"
+
+#: bonobo/ggv-control-ui.xml.h:12
+msgid "Fit to Page _Width"
+msgstr "அகலத்தில் பொருந்துமாறு"
+
+#: bonobo/ggv-control-ui.xml.h:13
+msgid "In"
+msgstr "பெரிது"
+
+#: bonobo/ggv-control-ui.xml.h:14
+msgid "Increase zoom factor"
+msgstr "பெரிதாக்கியை அதிகப்படுத்து"
+
+#: bonobo/ggv-control-ui.xml.h:15
+msgid "Other"
+msgstr "தனிப்பயனாக"
+
+#: bonobo/ggv-control-ui.xml.h:16
+msgid "Out"
+msgstr "சிறிது"
+
+#: bonobo/ggv-control-ui.xml.h:17
+msgid "Zoom _In"
+msgstr "_பெரிதாகக் காட்டுக"
+
+#: bonobo/ggv-control-ui.xml.h:18
+msgid "Zoom _Out"
+msgstr "_சிறிதாகக் காட்டுக"
+
+#: bonobo/ggv-control-ui.xml.h:19
+msgid "Zoom the page to be as wide as the window"
+msgstr "விண்டொவை பெரிதாக்கி அகலப்படுத்திக்காட்டு"
+
+#: bonobo/ggv-control-ui.xml.h:20
+msgid "Zoom the page to fit in the window"
+msgstr "விண்டொவை பெரிதாக்கிகாட்டு"
+
+#: bonobo/ggv-control-ui.xml.h:22
+#, no-c-format
+msgid "_100%"
+msgstr "_100%"
+
+#: bonobo/ggv-control-ui.xml.h:24
+#, no-c-format
+msgid "_200%"
+msgstr "_200%"
+
+#: bonobo/ggv-control-ui.xml.h:26
+#, no-c-format
+msgid "_400%"
+msgstr "_400%"
+
+#: bonobo/ggv-control-ui.xml.h:28
+#, no-c-format
+msgid "_50%"
+msgstr "_50%"
+
+#: bonobo/ggv-control-ui.xml.h:30
+#, no-c-format
+msgid "_75%"
+msgstr "_75%"
+
+#: bonobo/ggv-control-ui.xml.h:31
+msgid "_Auto-fit"
+msgstr "தானாக பொருந்து"
+
+#: bonobo/ggv-control-ui.xml.h:32
+msgid "_Default Zoom"
+msgstr "_கொடா நிலைக் காட்சி"
+
+#: bonobo/ggv-control-ui.xml.h:33
+msgid "_Fit Window"
+msgstr "_சாளரத்தில் பொருந்துமாறு"
+
+#: bonobo/ggv-control-ui.xml.h:34
+msgid "_No Auto-fit"
+msgstr "தானாக பொருந்து இல்லை"
+
+#: bonobo/ggv-control-ui.xml.h:35
+msgid "_Zoom"
+msgstr "_பெரிய/சிறிய காட்சி"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:1 src/ggvutils.c:40
+msgid "10x14"
+msgstr "10x14"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:2 src/ggvutils.c:30
+msgid "A0"
+msgstr "A0"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:3 src/ggvutils.c:31
+msgid "A1"
+msgstr "A1"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:4 src/ggvutils.c:32
+msgid "A2"
+msgstr "A2"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:5 src/ggvutils.c:33
+msgid "A3"
+msgstr "A3"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:6 src/ggvutils.c:34
+msgid "A4"
+msgstr "A4"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:7 src/ggvutils.c:35
+msgid "A5"
+msgstr "A5"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:8 src/ggvutils.c:36
+msgid "B4"
+msgstr "B4"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:9 src/ggvutils.c:37
+msgid "B5"
+msgstr "B5"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:10 src/ggvutils.c:23
+msgid "BBox"
+msgstr "BBox"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:11 src/ggvutils.c:29
+msgid "Executive"
+msgstr "நிறைவேற்றுநர்"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:12
+msgid "First"
+msgstr "முதல்"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:13 src/ggvutils.c:38
+msgid "Folio"
+msgstr "Folio"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:14
+msgid "Go to first page"
+msgstr "முதல் பக்கத்திட்குப் போகவும்"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:15
+msgid "Go to last page"
+msgstr "கடைசி பக்கத்திட்குப் போகவும்"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:16
+msgid "Go to next page"
+msgstr "அடுத்த பக்கத்திட்குப் போகவும்"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:17
+msgid "Go to previous page"
+msgstr "இதற்குமுன் பக்கத்திட்குப் போகவும்"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:18
+msgid "Last"
+msgstr "கடைசி"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:19 src/ggvutils.c:26
+msgid "Ledger"
+msgstr "பேரெடு"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:20 src/ggvutils.c:27
+msgid "Legal"
+msgstr "முறைப்படி"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:21 src/ggvutils.c:24
+msgid "Letter"
+msgstr "கடிதம்"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:22
+msgid "Next"
+msgstr "அடுத்து"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:23
+msgid "Open the preferences dialog"
+msgstr "விருப்பங்கள் உரையாடலைத் திறக்கவும்"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:24
+msgid "Post_Script Viewer Preferences"
+msgstr "போஸ்கிரிப்டின் காட்சியாளர்"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:25
+msgid "Prev"
+msgstr "முன்"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:26
+msgid "Print"
+msgstr "அச்சடி"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:27
+msgid "Print marked pages"
+msgstr "தெரிவு செய்யப்பட்ட பக்கங்களை அச்சிடுக"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:28
+msgid "Print the whole document"
+msgstr "முழு ஆவணத்தையும் அச்சிடுக"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:29 src/ggvutils.c:39
+msgid "Quarto"
+msgstr "குவார்டொ"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:30
+msgid "Save marked pages to a file"
+msgstr "தெரிவு செய்யப்பட்ட பக்கங்களை ஒர் கோப்பில் சேமிக்கவும்"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:31 src/ggvutils.c:28
+msgid "Statement"
+msgstr "கூற்று"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:32 src/ggvutils.c:25
+msgid "Tabloid"
+msgstr "டேபுலாய்டு அளவு"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:33
+msgid "_Document Orientation"
+msgstr "ஆவணத்தின் திசைஅமைவு"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:34
+msgid "_Document Size"
+msgstr "ஆவணத்தின் அளவு"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:35 src/ggv-ui.xml.h:23
+msgid "_Edit"
+msgstr "_தொகு"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:36 src/ggv-ui.xml.h:24
+msgid "_File"
+msgstr "_கோப்பு"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:37
+msgid "_First page"
+msgstr "_முதல்ப் பக்கம்"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:38
+msgid "_Go"
+msgstr "செல்"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:39
+msgid "_Landscape"
+msgstr "_நிலக்காட்சி"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:40
+msgid "_Last page"
+msgstr "_கடைசிப் பக்கம்"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:41
+msgid "_Next page"
+msgstr "_அடுத்த பக்கம்"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:42
+msgid "_Orientation"
+msgstr "_திசை அமைவு"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:43
+msgid "_Portrait"
+msgstr "_உருவக்காட்சி"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:44
+msgid "_Previous page"
+msgstr "_இதற்கு முன்பக்கம்"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:45
+msgid "_Print document"
+msgstr "_ஆவணத்தை அச்சிடுக"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:46
+msgid "_Print marked pages"
+msgstr "_தெரிவு செய்யப்பட்ட பக்கங்களை அச்சிடுக"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:47
+msgid "_Save marked pages"
+msgstr "_தெரிவு செய்யப்பட்ட பக்கங்களை சேமிக்கவும்"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:48
+msgid "_Seascape"
+msgstr "சீஸ்கெப்"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:49
+msgid "_Size"
+msgstr "_அளவு"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:50
+msgid "_Upside down"
+msgstr "_தலைகீழாக"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:51 src/ggv-ui.xml.h:30
+msgid "_View"
+msgstr "_காட்சி"
+
+#: bonobo/ggv-postscript-view.c:816
+#, c-format
+msgid ""
+"Unable to execute print command:\n"
+"%s"
+msgstr ""
+"'அச்சிடு' கட்டளையை இயக்கமுடியவில்லை:\n"
+"%s"
+
+#: bonobo/ggv-postscript-view.c:877
+msgid ""
+"No pages have been marked.\n"
+"Do you want to save the whole document?"
+msgstr ""
+"பக்கங்கள் ஏதும் தெரிவு செய்யவில்லை.\n"
+"முழு ஆவணத்தையும் சேமிக்க விருப்பமா?"
+
+#: bonobo/ggv-postscript-view.c:906
+msgid "Select a file to save pages as"
+msgstr "பக்கங்களை சேமிக்க ஓர் கோப்பு தெரிவு செய்யவும்"
+
+#: bonobo/ggv-postscript-view.c:914 src/ggv-window.c:339
+msgid "PostScript Documents"
+msgstr "போஸ்கிரிப்ட்டின் புத்தகம் "
+
+#: bonobo/ggv-postscript-view.c:920 src/ggv-window.c:345
+msgid "All Files"
+msgstr "அனைத்துக்கோப்பு"
+
+#: bonobo/ggv-postscript-view.c:959
+msgid ""
+"A file with this name already exists.\n"
+"Do you want to overwrite it?"
+msgstr ""
+"இப்பெயரைக் கொண்ட கோப்பு ஏற்கனவே இருக்கின்றது.\n"
+"அதை அழித்து அதன்மேல் எழுத விருப்பமா?"
+
+#: bonobo/ggv-postscript-view.c:1004
+msgid ""
+"No pages have been marked.\n"
+"Do you want to print the whole document?"
+msgstr ""
+"பக்கங்கள் ஏதும் தெரிவு செய்யவில்லை.\n"
+"முழு ஆவணத்தையும் அச்சிட விருப்பமா?"
+
+#: bonobo/ggv-postscript-view.c:2059
+msgid "GhostScript output"
+msgstr "GhostScript வெளியீட்டு"
+
+#: bonobo/ggv-postscript-view.c:2091
+msgid "Document title"
+msgstr "ஆவணத்தின் தலைப்பு"
+
+#: bonobo/ggv-postscript-view.c:2095
+msgid "GGV control status"
+msgstr "GGV கட்டுப்பாட்டு நிலை"
+
+#: bonobo/ggv-postscript-view.c:2099
+msgid "Number of pages"
+msgstr "பக்கங்களின் எண்ணிக்கை"
+
+#: bonobo/ggv-postscript-view.c:2103
+msgid "Page names"
+msgstr "பக்கங்களின் பெயர்கள்"
+
+#: bonobo/ggv-postscript-view.c:2107
+msgid "Current page number"
+msgstr "தற்போதைய பக்கத்தின் எண்"
+
+#: bonobo/ggv-postscript-view.c:2111
+msgid "Document width"
+msgstr "ஆவணத்தின் அகலம்"
+
+#: bonobo/ggv-postscript-view.c:2115
+msgid "Document height"
+msgstr "ஆவணத்தின் உயரம்"
+
+#: bonobo/ggv-postscript-view.c:2119
+msgid "Document orientation"
+msgstr "ஆவணத்தின் திசை அமைவு"
+
+#: bonobo/ggv-postscript-view.c:2123
+msgid "Default orientation"
+msgstr "கொடா நிலை திசை அமைவு"
+
+#: bonobo/ggv-postscript-view.c:2127
+msgid "Default size"
+msgstr "கொடா நிலை அளவு"
+
+#: bonobo/ggv-postscript-view.c:2131
+msgid "Override document orientation"
+msgstr "மீறுகை திசையமைவு புத்தகம்"
+
+#: bonobo/ggv-postscript-view.c:2135
+msgid "Override document size"
+msgstr "மீறுகை புத்தக அளவு"
+
+#: bonobo/ggv-postscript-view.c:2139 ggv.schemas.in.h:21
+msgid "Respect EOF comment"
+msgstr "EOF குறிப்புக்கு மதிப்புகொடு"
+
+#: bonobo/ggv-postscript-view.c:2143
+msgid "Antialiasing"
+msgstr "திரிபுத் திருத்தம்/Antialiasing"
+
+#: bonobo/ggv-sidebar.c:331
+msgid "Toggle marked state of all pages"
+msgstr "அனைத்துப்பக்க "
+
+#: bonobo/ggv-sidebar.c:332
+msgid ""
+"Toggle marked state of all pages: previously marked pages will be unmarked "
+"and unmarked ones will become marked."
+msgstr "அனைத்து பக்கங்களையும் மாற்றுக:குறிப்பிடபட்டது மற்றும் குறிப்பிடபடாதது"
+
+#: bonobo/ggv-sidebar.c:344
+msgid "Toggle marked state of odd pages"
+msgstr "ஒற்றை பக்கத்தை அதற்கேற்றவாறு மாற்று"
+
+#: bonobo/ggv-sidebar.c:345
+msgid ""
+"Toggle marked state of odd pages: previously marked odd pages will be "
+"unmarked and unmarked ones will become marked."
+msgstr "ஒற்றைபக்க மாற்றிகள்: மார்க் செய்தது மற்றும் மார்க் செய்யாதது "
+
+#: bonobo/ggv-sidebar.c:358
+msgid "Toggle marked state of even pages"
+msgstr "இருப்பக்க மாற்றிகள் "
+
+#: bonobo/ggv-sidebar.c:359
+msgid ""
+"Toggle marked state of even pages: previously marked even pages will be "
+"unmarked and unmarked ones will become marked."
+msgstr "சமப்பக்க மாற்றிகளின் நிலைகள்:மார்க் செய்தது மற்றும் மார்க் செய்யாதது "
+
+#: bonobo/ggv-sidebar.c:372
+msgid "Clear marked state of all pages"
+msgstr "அனைத்துப்பக்கங்களையும் துடை"
+
+#: bonobo/ggv-sidebar.c:373
+msgid "Clear marked state of all pages: all pages will be unmarked."
+msgstr "அனைத்து பக்கங்களையும் மார்க் செய்யாதே"
+
+#: ggv.desktop.in.h:1
+msgid "A Ghostscript frontend to visualize PostScript files"
+msgstr "PostScript கோப்புகளை பார்ப்பதட்கான ஓர் Ghostscript முன்னனி"
+
+#: ggv.desktop.in.h:2
+msgid "GGV PostScript Viewer"
+msgstr "GGV PostScript காட்டி"
+
+#: ggv.schemas.in.h:1
+msgid "Antialiased rendering"
+msgstr "திரிபுத் திருத்தம்"
+
+#: ggv.schemas.in.h:2
+msgid "Antialiasing arguments"
+msgstr "திரிபுத் திருத்தம்"
+
+#: ggv.schemas.in.h:3
+msgid "Autojump"
+msgstr "தானாகவே குதிக்கும்"
+
+#: ggv.schemas.in.h:4
+msgid "Command line arguments for antialiasing."
+msgstr "கட்டளை வரிகளை அமர்வுப்படுத்து"
+
+#: ggv.schemas.in.h:5
+msgid "Command line used to execute the PostScript interpreter."
+msgstr "கட்டளை வரிகளை உபயோகப்படுத்தி போஸ்கிரிப்ட்யை இயக்கு."
+
+#: ggv.schemas.in.h:6
+msgid "Coordinate units"
+msgstr "ஆள்கூற்று அகம்"
+
+#: ggv.schemas.in.h:7
+msgid "Default document orientation"
+msgstr "ஆவணத்தின் திசை அமைவு "
+
+#: ggv.schemas.in.h:8
+msgid "Default page size"
+msgstr "கொடா நிலை அளவு "
+
+#: ggv.schemas.in.h:9
+msgid "Default zoom factor"
+msgstr "_கொடா நிலைக் காட்சி "
+
+#: ggv.schemas.in.h:10
+msgid ""
+"If true, the orientation specified by the document will be overriden with "
+"the default orientation."
+msgstr "இது சரி,புத்தகத்தை சரிச்செய்து அமைக்கவும்"
+
+#: ggv.schemas.in.h:11
+msgid "Override document specified orientation"
+msgstr "ஆவணத்தின் திசை அமைவு "
+
+#: ggv.schemas.in.h:12
+msgid "Override document specified page size"
+msgstr "பத்தகபக்கத்தின் அளவை மாற்றி அமை."
+
+#: ggv.schemas.in.h:13
+msgid "PDF to DSC conversion command"
+msgstr "PDF இதிலிருந்துDSC க்கு கட்டளைகளை மாற்றுக"
+
+#: ggv.schemas.in.h:14
+msgid "PDF to PS conversion command"
+msgstr "                        "
+
+#: ggv.schemas.in.h:15
+msgid "Page flip"
+msgstr "பக்கத்தை திருப்பு"
+
+#: ggv.schemas.in.h:16
+msgid "Panel on right-hand side"
+msgstr "தட்டை வலதுப்புறத்தில் உள்ளது"
+
+#: ggv.schemas.in.h:17
+msgid "Percentage of the viewable area to move when scrolling."
+msgstr "காட்சியின் சதவிகிதத்தைக்காட்டு"
+
+#: ggv.schemas.in.h:18
+msgid "Percentage of the viewable area to scroll"
+msgstr "உருளையின் சதவிகிதத்தை காட்டு. "
+
+#: ggv.schemas.in.h:19
+msgid "PostScript interpreter command"
+msgstr "போஸ்ட்ஸ்கிரிப்ட் கட்டளைகள்"
+
+#: ggv.schemas.in.h:20
+msgid "Printing command"
+msgstr "அச்சிடுவதற்கான கட்டளை"
+
+#: ggv.schemas.in.h:22
+msgid "Save window geometry"
+msgstr "வடிவியலைச் சேமி "
+
+#: ggv.schemas.in.h:23
+msgid "Show menubar"
+msgstr "பட்டி-பட்டையை காட்டுக"
+
+#: ggv.schemas.in.h:24
+msgid "Show previous visible area when scrolling"
+msgstr "முந்தையதை காட்டு"
+
+#: ggv.schemas.in.h:25
+msgid "Show side panel"
+msgstr "பக்கத்துப் பலகத்தைக் காட்டுக"
+
+#: ggv.schemas.in.h:26
+msgid "Show statusbar"
+msgstr "நிலைப்பட்டையை காட்டுக"
+
+#: ggv.schemas.in.h:27
+msgid "Show toolbar"
+msgstr "கருவிப்பட்டையை காட்டுக"
+
+#: ggv.schemas.in.h:28
+msgid "The command line used to convert PDF files to PostScript."
+msgstr "கட்டளை வரிகளை உபயோகப்படுத்தி PDF கோபிலிருந்து போஸ்கிரிப்ட்க்கு மாற்றுக"
+
+#: ggv.schemas.in.h:29
+msgid "The command line used to create PostScript DSC files from PDF files."
+msgstr "கட்டளை வரிகளை உபயோகப்படுத்தி போஸ்கிரிப்டை உருவாக்கு  DSC கோப்பிலிருந்து PDF கோப்பிற்கு"
+
+#: ggv.schemas.in.h:30
+msgid "The command used to unpack files compressed with bzip2."
+msgstr "கட்டளை வரிகளை உபயோகப்படுத்தி கட்டப்படாத கோப்பு மற்றும் bzip2."
+
+#: ggv.schemas.in.h:31
+msgid "The command used to unpack files compressed with gzip."
+msgstr "கட்டளை வரிகளை உபயோகப்படுத்தி கட்டப்படாத கோப்பு மற்றும் gzip."
+
+#: ggv.schemas.in.h:32
+msgid ""
+"The default page size to use when no page size is specified by the document "
+"or when the user wishes to override the size specified in the document."
+msgstr "புத்தகத்தில் இப்பக்கத்திற்கான அலவுகள் இல்லை. இவ்அளவுகளை அதிகப்டுத்து"
+
+#: ggv.schemas.in.h:33
+msgid ""
+"The default zoom factor for the document. The value should belong to the "
+"interval [0.05, 30.0]."
+msgstr "இப்புத்தகத்தில் பெரிதாக்கு செயல்படவிலை."
+
+#: ggv.schemas.in.h:34
+msgid "The height of the viewer's window."
+msgstr "பயனர் விண்டொஸின் உயரத்தைமாற்று"
+
+#: ggv.schemas.in.h:35
+msgid ""
+"The orientation to use when the document defines no orientation or when the "
+"user wishes to override the document specified orientation."
+msgstr "இப்பத்தகத்தில் மேல் ஏற்றுகள் இல்லை"
+
+#: ggv.schemas.in.h:36
+msgid "The shell command used to print files."
+msgstr "செல் கட்டளையை உபயோகப்படுத்தி அவற்றை அச்சுக்கோப்பில் செலுத்து"
+
+#: ggv.schemas.in.h:37
+msgid "The width of the viewer's window."
+msgstr "பார்வையாளர்  விண்டொஸ்சை அகலப்படுத்திடு"
+
+#: ggv.schemas.in.h:38
+msgid "Toolbar style"
+msgstr "கருவிப்பட்டையின் பாணி"
+
+#: ggv.schemas.in.h:39
+msgid "Unbzip2 command"
+msgstr "அச்சிடுவதற்கான கட்டளை"
+
+#: ggv.schemas.in.h:40
+msgid "Ungzip command"
+msgstr "அச்சிடுவதற்கான கட்டளை"
+
+#: ggv.schemas.in.h:41
+msgid "Units for the coordinate display."
+msgstr "அளகுகளைப்பார்த்து மாற்றுக "
+
+#: ggv.schemas.in.h:42
+msgid "Viewer window height"
+msgstr "பயனர் விண்டொஸ்சின்  உயரம்"
+
+#: ggv.schemas.in.h:43
+msgid "Viewer window width"
+msgstr "பயனர் விண்டொஸ்சின்  அகலம்"
+
+#: ggv.schemas.in.h:44
+msgid "Watch document for changes"
+msgstr "புத்தகத்தை பார்த்து மாற்றுக"
+
+#: ggv.schemas.in.h:45
+msgid "Whether GGV should automatically flip pages when you scroll to the edge."
+msgstr "GGV கோப்பின் பக்கம் தானாகவே முனைகளை சீர்ப்படுத்தும்"
+
+#: ggv.schemas.in.h:46
+msgid ""
+"Whether the PostScript display widget should poll the viewed file for "
+"changes and reload it if it changes."
+msgstr "புத்தகத்தில் இப்பக்கத்திற்கான அலவுகள் இல்லை. இவ்அளவுகளை அதிகப்டுத்து"
+
+#: ggv.schemas.in.h:47
+msgid ""
+"Whether the PostScript display widget should use its default page size "
+"instead of the one specified in the document."
+msgstr "போஸ்கிரிப்ட் பக்க அளவுகளை பெரிதாக்குக மற்றும் புத்தகத்தில் உள்ளதை "
+
+#: ggv.schemas.in.h:48
+msgid ""
+"Whether the PostScript display widget will respect the End Of File comment. "
+"If true, the widget will only parse the document until EOF comment."
+msgstr "புத்தகத்தில் இப்பக்கத்திற்கான அலவுகள் இல்லை. இவ்அளவுகளை அதிகப்டுத்து"
+
+#: ggv.schemas.in.h:49
+msgid "Whether the control should jump to next page when using keyboard to scroll."
+msgstr "விசைப்பலகையை உபயோகப்படுத்தி ஒருப்பக்கத்திலிருந்து மற்றொரு பக்கத்திற்கு செல்"
+
+#: ggv.schemas.in.h:50
+msgid "Whether the document should be rendered in an antialiased mode."
+msgstr "இப்புத்தகம் ஆண்டியலைஸ் மாறிக்கு உட்பட்டது "
+
+#: ggv.schemas.in.h:51
+msgid "Whether the menubar should be visible by default."
+msgstr "பட்டியல் சரியாக தெரியவில்லை"
+
+#: ggv.schemas.in.h:52
+msgid "Whether the side panel should appear on the right of the display area."
+msgstr "ஓரப்பட்டை காட்சிஅளிக்கும் பகுதியில் காட்சி அளிக்கப்படுகிறது "
+
+#: ggv.schemas.in.h:53
+msgid "Whether the side panel should be visible by default."
+msgstr "ஓரப்பட்டை சரியாக தெரியவில்லை"
+
+#: ggv.schemas.in.h:54
+msgid "Whether the statusbar should be visible by default."
+msgstr "நிலைப்பட்டை  சரியாக தெரியவில்லை"
+
+#: ggv.schemas.in.h:55
+msgid ""
+"Whether the toolbar buttons show icons, text, both or use the GNOME-wide "
+"default."
+msgstr "கருவிப்பட்டையின் பொத்தான் காட்சியில் காட்டப்படுகிறது"
+
+#: ggv.schemas.in.h:56
+msgid "Whether the toolbar should be visible by default."
+msgstr "கருவிப்பட்டையின் காட்டப்படுகிறது"
+
+#: ggv.schemas.in.h:57
+msgid ""
+"Whether the user wants to see a rectangle outlining the previously visible "
+"area when scrolling."
+msgstr "புத்தகத்தில் இப்பக்கத்திற்கான அலவுகள் இல்லை. இவ்அளவுகளை அதிகப்டுத்து"
+
+#: ggv.schemas.in.h:58
+msgid "Whether the viewer should save and restore the window geometry."
+msgstr "ஜியோ விண்டொவை சேமி மற்றும் புதுப்பி"
+
+#: src/ggv-prefs-ui.c:516
+msgid "_Use GNOME defaults"
+msgstr "கனோம் கொடா நிலைகளைப் பயன்படுத்தவும் "
+
+#: src/ggv-prefs-ui.c:517
+msgid "Show _both icons and text"
+msgstr "குறும்படங்களையும் உரைகளையும் காட்டுக "
+
+#: src/ggv-prefs-ui.c:518
+msgid "Show only _icons"
+msgstr "குறும்படங்களை மட்டும் காட்டுக "
+
+#: src/ggv-prefs-ui.c:519
+msgid "Show only t_ext"
+msgstr "உரைகளை மட்டும் காட்டுக "
+
+#: src/ggv-prefs-ui.c:555
+msgid "GGV Preferences"
+msgstr "GGV விருப்பங்கள்"
+
+#. zoom choice menu
+#: src/ggv-prefs-ui.c:561
+msgid "Default _Zoom:"
+msgstr "கொடா நிலை அளவு: "
+
+#. auto-fit choice menu
+#: src/ggv-prefs-ui.c:591
+msgid "A_uto-fit mode:"
+msgstr "தானியங்கி மாறி"
+
+#. units choice menu
+#: src/ggv-prefs-ui.c:618
+msgid "Coordinate _units:"
+msgstr "ஆள்கூற்று அகம்: "
+
+#. size choice menu
+#: src/ggv-prefs-ui.c:645
+msgid "_Fallback page size:"
+msgstr "பாதுகாப்புக்காக பயன்படுத்தும் பக்க அளவு: "
+
+#. override media size
+#: src/ggv-prefs-ui.c:670
+msgid "Override _document size"
+msgstr "_தனிப்பயனான அளவு "
+
+#. orientation choice menu
+#: src/ggv-prefs-ui.c:681
+msgid "Fallback _media orientation:"
+msgstr "பாதுகாப்புக்காக பயன்படுத்தும் ஊடக திசை-அமைவு: "
+
+#. override orientation media
+#: src/ggv-prefs-ui.c:706
+msgid "O_verride document orientation"
+msgstr "ஆவணத்தின் திசை அமைவு "
+
+#. antialiasing
+#: src/ggv-prefs-ui.c:717
+msgid "A_ntialiasing"
+msgstr "திரிபுத் திருத்தம்"
+
+#. respect EOF
+#: src/ggv-prefs-ui.c:728
+msgid "_Respect EOF comments"
+msgstr "EOF குறிப்புகளுக்கு மதிப்புகொடு "
+
+#. watch file
+#: src/ggv-prefs-ui.c:739
+msgid "_Watch file"
+msgstr "கோப்பு பார்க்கவும் "
+
+#: src/ggv-prefs-ui.c:749
+msgid "Document"
+msgstr "ஆவணம்"
+
+#. show side panel
+#: src/ggv-prefs-ui.c:758
+msgid "_Show side panel"
+msgstr "பக்கத்துப் பலகத்தைக் காட்டுக "
+
+#: src/ggv-prefs-ui.c:768
+msgid "_Put side panel on the right-hand side"
+msgstr "இதில் உள்ள பக்கத்துப் பலகத்தை வலது பக்கம் போடவும்"
+
+#. show menubar
+#: src/ggv-prefs-ui.c:779
+msgid "Show _menubar"
+msgstr "பட்டி-பட்டையை காட்டுக "
+
+#. show toolbar
+#: src/ggv-prefs-ui.c:789
+msgid "Show _toolbar"
+msgstr "கருவிப்பட்டையை காட்டுக "
+
+#. show statusbar
+#: src/ggv-prefs-ui.c:800
+msgid "Show statusba_r"
+msgstr "நிலைப்பட்டையை காட்டுக "
+
+#. save geometry
+#: src/ggv-prefs-ui.c:811
+msgid "Save _geometry"
+msgstr "வடிவியலைச் சேமி "
+
+#: src/ggv-prefs-ui.c:821
+msgid "Layout"
+msgstr "இட அமைவு"
+
+#. auto jump to beginning of page
+#: src/ggv-prefs-ui.c:831
+msgid "_Jump to beginning of page"
+msgstr "பக்கத்தின் முதல் வரிசைக்குப் போகவும் "
+
+#. automatically flip pages
+#: src/ggv-prefs-ui.c:841
+msgid "Automatically _flip pages"
+msgstr "தானகவே மாறும் பக்கங்கள்"
+
+#. show previously visible part
+#: src/ggv-prefs-ui.c:852
+msgid "Outline _last visible part when scrolling"
+msgstr "வெளிப்புறத்தோற்ற வளைக்கலாம்"
+
+#: src/ggv-prefs-ui.c:866
+msgid "Amount of _visible area to scroll"
+msgstr "அதிகப்படியான வளைப்பக்கங்கள்"
+
+#: src/ggv-prefs-ui.c:883
+msgid "Navigation"
+msgstr "ஊடாடல்"
+
+#. interpreter
+#: src/ggv-prefs-ui.c:892
+msgid "_Interpreter:"
+msgstr "வரி மொழிமாற்றி: "
+
+#. antialiasing
+#: src/ggv-prefs-ui.c:914
+msgid "A_ntialiasing:"
+msgstr "திரிபுத் திருத்தம்"
+
+#. PDF->DSC command
+#: src/ggv-prefs-ui.c:936
+msgid "Convert _PDF to DSC file:"
+msgstr "PDF கோப்பிலிருந்து DSC கோப்பிற்கு மாற்று"
+
+#. scan PDF command
+#: src/ggv-prefs-ui.c:958
+msgid "Convert _PDF to PS:"
+msgstr "PDF லிருந்துPSக்கு மாற்றுக:"
+
+#. unzip command: gzip
+#: src/ggv-prefs-ui.c:980
+msgid "_Gzip:"
+msgstr "Gzip: "
+
+#. unzip command: bzip2
+#: src/ggv-prefs-ui.c:1002
+msgid "_Bzip2:"
+msgstr "Bzip2: "
+
+#: src/ggv-prefs-ui.c:1023
+msgid "Ghostscript"
+msgstr "Ghostscript"
+
+#. print command
+#: src/ggv-prefs-ui.c:1032
+msgid "_Print command:"
+msgstr "அச்சிடுவதற்கான கட்டளை: "
+
+#: src/ggv-prefs-ui.c:1052
+msgid "Printing"
+msgstr "அச்சிடுவதற்கு"
+
+#: src/ggv-ui.xml.h:1
+msgid "About this application"
+msgstr "இந்த செயல்பாட்டைப் பற்றி"
+
+#: src/ggv-ui.xml.h:2
+msgid "Cancel"
+msgstr "நீக்கு"
+
+#: src/ggv-ui.xml.h:3
+msgid "Close this window"
+msgstr "இந்த சாளரத்தை மூடு"
+
+#: src/ggv-ui.xml.h:4
+msgid "Help for this application"
+msgstr "இந்த செயல்பாட்டுக்கான உதவி"
+
+#: src/ggv-ui.xml.h:5
+msgid "Open"
+msgstr "திறக"
+
+#: src/ggv-ui.xml.h:6
+msgid "Open a new PostScript document"
+msgstr "புதிய ஓர் PostScript ஆவணத்தை திறக்கவும்"
+
+#: src/ggv-ui.xml.h:7
+msgid "Open in new window"
+msgstr "புதிய சாளரத்தில் திறக்கவும்"
+
+#: src/ggv-ui.xml.h:8
+msgid "Open in this window"
+msgstr "இந்த சாளரத்தில் திறக்கவும்"
+
+#: src/ggv-ui.xml.h:9
+msgid "Reload"
+msgstr "புதுக்கு"
+
+#: src/ggv-ui.xml.h:10
+msgid "Reload current document"
+msgstr "இந்த ஆவணத்தை புதுக்கு"
+
+#: src/ggv-ui.xml.h:11
+msgid "Show Side_bar"
+msgstr "பக்கத்து பட்டையைக் காட்டு"
+
+#: src/ggv-ui.xml.h:12
+msgid "Show _Menus"
+msgstr "பட்டிகளைக் காட்டு"
+
+#: src/ggv-ui.xml.h:13
+msgid "Show _Statusbar"
+msgstr "நிலைப் பட்டையைக் காட்டு"
+
+#: src/ggv-ui.xml.h:14
+msgid "Show _Toolbar"
+msgstr "கருவிப் பட்டையைக் காட்டு"
+
+#: src/ggv-ui.xml.h:15
+msgid "Show/hide the menus"
+msgstr "பட்டிகளைக் காட்டு/மறை"
+
+#: src/ggv-ui.xml.h:16
+msgid "Show/hide the sidebar"
+msgstr "பக்கத்து பட்டையை காட்டு/மறை"
+
+#: src/ggv-ui.xml.h:17
+msgid "Show/hide the statusbar"
+msgstr "நிலைப் பட்டையை காட்டு/மறை"
+
+#: src/ggv-ui.xml.h:18
+msgid "Show/hide the toolbar"
+msgstr "கருவிப் பட்டையை காட்டு/மறை"
+
+#: src/ggv-ui.xml.h:19
+msgid "Toggle fullscreen mode"
+msgstr "பெறியத்திரைக்கு மாற்றுக"
+
+#: src/ggv-ui.xml.h:20
+msgid "_About"
+msgstr "_பற்றி... "
+
+#: src/ggv-ui.xml.h:21
+msgid "_Close"
+msgstr "_மூடுக"
+
+#: src/ggv-ui.xml.h:22
+msgid "_Contents"
+msgstr "உள்ளடக்கங்கள்"
+
+#: src/ggv-ui.xml.h:25
+msgid "_Full Screen"
+msgstr "(_F)முழுதிரை"
+
+#: src/ggv-ui.xml.h:26
+msgid "_Help"
+msgstr "_உதவி"
+
+#: src/ggv-ui.xml.h:27
+msgid "_Layout"
+msgstr "_இட அமைவு"
+
+#: src/ggv-ui.xml.h:28
+msgid "_Open"
+msgstr "_திறக்கவும்"
+
+#: src/ggv-ui.xml.h:29
+msgid "_Reload"
+msgstr "_ஆவண்ததை மறுபடியும் ஏற்று"
+
+#: src/ggv-window.c:273 src/ggv-window.c:388 src/ggv-window.c:615
+#: src/ggv-window.c:655 src/ggv-window.c:971 src/ggv-window.c:1319
+#, c-format
+msgid ""
+"Unable to load file:\n"
+"%s"
+msgstr ""
+"கோப்பை ஏற்ற முடியவில்லை :\n"
+"%s"
+
+#: src/ggv-window.c:312 src/ggv-window.c:1055
+msgid "GGV: no document loaded"
+msgstr "GGV: ஆவண்ம் ஏதும் ஏற்றப்படவில்லை"
+
+#: src/ggv-window.c:328
+msgid "Select a PostScript document"
+msgstr "ஓர் PostScript ஆவண்த்தை தெரிவு செய்யவும்"
+
+#: src/ggv-window.c:527
+msgid "Jaka Mocnik (current maintainer)"
+msgstr "ஜகா மொக்னிக்"
+
+#: src/ggv-window.c:537
+msgid "And many more..."
+msgstr "அதிகப்படியான"
+
+#: src/ggv-window.c:544
+msgid "translator_credits"
+msgstr "மாற்று வரவுகள்"
+
+#: src/ggv-window.c:561
+msgid "Gnome Ghostview"
+msgstr "கனோம் Ghostview"
+
+#: src/ggv-window.c:564
+msgid "The GNOME PostScript document previewer"
+msgstr "கனோம் PostScript ஆவணக் காட்டி"
+
+#: src/ggv-window.c:997
+msgid "Open recent files"
+msgstr "தற்போதைய கோப்பை திற "
+
+#: src/ggv-window.c:1101
+msgid "Open a file."
+msgstr "கோப்பை திற "
+
+#: src/ggv-window.c:1262
+msgid " - GGV"
+msgstr " - GGV"
+
+#: src/ggvutils.c:52
+msgid "Portrait"
+msgstr "உருவகாட்சி"
+
+#: src/ggvutils.c:53
+msgid "Landscape"
+msgstr "நிலக்காட்சி"
+
+#: src/ggvutils.c:54
+msgid "Upside Down"
+msgstr "தலை கீழாக"
+
+#: src/ggvutils.c:55
+msgid "Seascape"
+msgstr "மண்வெடிப்புகளை பார்"
+
+#: src/ggvutils.c:63
+msgid "inch"
+msgstr "இன்சு (inch)"
+
+#: src/ggvutils.c:64
+msgid "mm"
+msgstr "மில்லிமீடர் (mm)"
+
+#: src/ggvutils.c:65
+msgid "cm"
+msgstr "சென்டிமீடர் (cm)"
+
+#: src/ggvutils.c:66
+msgid "point"
+msgstr "புள்ளி"
+
+#: src/ggvutils.c:89
+msgid "None"
+msgstr "இல்லை"
+
+#: src/ggvutils.c:89
+msgid "Fit to page width"
+msgstr "அகலப்படி "
+
+#: src/ggvutils.c:89
+msgid "Fit to page size"
+msgstr "பாதுகாப்புக்காக பயன்படுத்தும் பக்க அளவு: "
+
+#: src/ggvutils.c:297
+#, c-format
+msgid "Unable to load ggv stock icon '%s'\n"
+msgstr "கோப்பை ஏற்ற முடியவில்லை :'%s' \n"
+
+#: src/gtkgs.c:358
+msgid "No document loaded."
+msgstr "ஆவணம் ஏதும் ஏற்றப்படவில்லை."
+
+#: src/gtkgs.c:476
+msgid "File is not a valid PostScript document."
+msgstr "கோப்பு ஓர் செல்லுபடியாகாத PostScript ஆவணம்"
+
+#: src/gtkgs.c:1021
+msgid "Broken pipe."
+msgstr "உடைந்த குழாய்."
+
+#: src/gtkgs.c:1210
+msgid "Interpreter failed."
+msgstr "வரி மொழிமாற்றி நொடிப்படைந்துள்ளது."
+
+#. report error
+#: src/gtkgs.c:1314
+#, c-format
+msgid "Error while decompressing file %s:\n"
+msgstr "இக்கோப்பில் பிழை %s:\n"
+
+#: src/gtkgs.c:1424
+#, c-format
+msgid "Error while converting pdf file %s:\n"
+msgstr "%s pdf ஆவணத்தை வருடும்போது பிழை:\n"
+
+#: src/gtkgs.c:1758
+#, c-format
+msgid "Cannot open file %s.\n"
+msgstr "%s கோப்பு திறக்க முடியவில்லை.\n"
+
+#: src/gtkgs.c:1760
+msgid "File is not readable."
+msgstr "கோப்பு வாசிக்கக்கூடியது அல்ல."
+
+#: src/gtkgs.c:1780
+#, c-format
+msgid "Error while scanning file %s\n"
+msgstr "%s கோப்பு வருடும்போது பிழை\n"
+
+#: src/gtkgs.c:1783
+msgid "The file is not a PostScript document."
+msgstr "இக்கோப்பு ஓர் PostScript ஆவணம் அல்ல."
+
+#: src/gtkgs.c:1814
+msgid "Document loaded."
+msgstr "ஆவணம் ஏற்றப்பட்டுள்ளது."
+
+#: src/main.c:64
+#, c-format
+msgid "Invalid geometry string \"%s\"\n"
+msgstr "தவறான ஜியோ எழுத்துக்கள் \"%s\"\n"
+
+#: src/main.c:183
+msgid "Specify the number of empty windows to open."
+msgstr "காலியாக உள்ள விண்டொஸ்களை திற"
+
+#: src/main.c:184
+msgid "Number of empty windows"
+msgstr "வெற்றான சாளரங்களின் எண்ணிக்கை"
+
+#: src/main.c:186
+msgid "X geometry specification (see \"X\" man page)."
+msgstr "X ஜியோவின் சிறப்பு "
+
+#: src/main.c:187
+msgid "GEOMETRY"
+msgstr "ஜியோமிட்ரி"
+
+#: src/main.c:233
+msgid "Could not initialize Bonobo!\n"
+msgstr "இது குறிப்பிட்ட பொனொபொ அல்ல!\n"
+

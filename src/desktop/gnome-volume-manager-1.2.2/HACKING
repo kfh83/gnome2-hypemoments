@@ -1,0 +1,13 @@
+			Hacking the GNOME Volume Manager
+
+Branches
+--------
+This is the stable branch (gnome-2-10), which is currently 1.2.x.
+
+Approval
+--------
+Add patches to Bugzilla.
+
+Coding Style
+------------
+Coding style is supposed to be GNOME's.

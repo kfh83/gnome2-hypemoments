@@ -1,0 +1,555 @@
+# translation of libgnomeprintui.HEAD.he.po to Hebrew
+# translation of libgnomeprintui.gnome-2-0.po to Hebrew
+# This file is distributed under the same license as the PACKAGE package.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER.
+# Gil 'Dolfin' Osher <dolfin@rpg.org.il>, 2002,2003.
+# Gil Osher <dolfin@rpg.org.il>, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: libgnomeprintui.HEAD.he\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-03-23 13:01-0500\n"
+"PO-Revision-Date: 2005-01-14 16:08+0200\n"
+"Last-Translator: Gil Osher <dolfin@rpg.org.il>\n"
+"Language-Team: Hebrew <he@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.9.1\n"
+"Plural-Forms:  nplurals=2; plural=(n != 1);\n"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:128
+msgid "Text"
+msgstr "טקסט"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:129
+msgid "Text to render"
+msgstr "טקסט ליצירה"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:148
+#: libgnomeprintui/gnome-canvas-hacktext.c:149
+msgid "Glyphlist"
+msgstr "רשימת גילופים"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:155
+#: libgnomeprintui/gnome-canvas-hacktext.c:163
+msgid "Color"
+msgstr "צבע"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:156
+msgid "Text color, as string"
+msgstr "צבע הטקסט, כמחרוזת"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:164
+msgid "Text color, as an R/G/B/A combined integer"
+msgstr "צבע הטקסט, כמספר משולב R/G/B/A"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:171
+msgid "Font"
+msgstr "גופן"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:172
+msgid "Font as a GnomeFont struct"
+msgstr "גופן כמבנה GnomeFont"
+
+#. Family frame
+#: libgnomeprintui/gnome-font-dialog.c:164
+#: libgnomeprintui/gnome-font-dialog.c:199
+msgid "Font family"
+msgstr "משפחת גופנים"
+
+#: libgnomeprintui/gnome-font-dialog.c:200
+msgid "The list of font families available"
+msgstr "רשימת המשפחות הזמינות"
+
+#. Style frame
+#: libgnomeprintui/gnome-font-dialog.c:209
+msgid "Style"
+msgstr "סגנון"
+
+#: libgnomeprintui/gnome-font-dialog.c:250
+msgid "Font style"
+msgstr "סגנון גופן"
+
+#: libgnomeprintui/gnome-font-dialog.c:251
+msgid "The list of styles available for the selected font family"
+msgstr "רשימת הסגנונות הזמינים למשפחת הגופנים הנבחרת"
+
+#: libgnomeprintui/gnome-font-dialog.c:281
+msgid "Font _size:"
+msgstr "_גודל הגופן:"
+
+#: libgnomeprintui/gnome-font-dialog.c:773
+msgid "This font does not have sample"
+msgstr "לגופן זה אין דוגמה"
+
+#: libgnomeprintui/gnome-font-dialog.c:880
+msgid "Font Preview"
+msgstr "תצוגה מקדימה של גופן"
+
+#: libgnomeprintui/gnome-font-dialog.c:881
+msgid "Displays some example text in the selected font"
+msgstr "מציג קצת טקסט דוגמה לגופן הנבחר"
+
+#: libgnomeprintui/gnome-font-dialog.c:896
+msgid "Font Selection"
+msgstr "בחירת גופן"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:252
+msgid "Default Settings"
+msgstr "הגדרות ברירת מחדל"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:278
+msgid "Image showing pages being printed in duplex."
+msgstr "תמונה מראה עמודים המודפסים משני הצדדים."
+
+#: libgnomeprintui/gnome-print-config-dialog.c:282
+msgid "_Duplex"
+msgstr "_שני הצדדים"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:288
+msgid "Pages are printed in duplex."
+msgstr "העמודים מודפסים משני הצדדים."
+
+#: libgnomeprintui/gnome-print-config-dialog.c:296
+msgid ""
+"Image showing the second page of a duplex printed sequence to be printed "
+"upside down."
+msgstr "התמונה מראה את העמוד השני של רצף הדפסה משני הצדדים שיודפס הפוך."
+
+#: libgnomeprintui/gnome-print-config-dialog.c:301
+msgid "_Tumble"
+msgstr "_עירבוב"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:307
+msgid ""
+"If copies of the document are printed in duplex, the second page is flipped "
+"upside down,"
+msgstr "אם העתקים של המסמך מודפים משני הצדדים, העמוד השני מתהפך,"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:327
+msgid "_Printing Time:"
+msgstr "_זמן הדפסה:"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:353
+#: libgnomeprintui/gnome-print-dialog.c:389
+msgid "Error while loading printer configuration"
+msgstr "שגיאה בזמן טעינת הגדרות מדפסת"
+
+#: libgnomeprintui/gnome-print-copies.c:261
+msgid "Copies"
+msgstr "העתקים"
+
+#: libgnomeprintui/gnome-print-copies.c:274
+msgid "N_umber of copies:"
+msgstr "_מספר העתקים:"
+
+#: libgnomeprintui/gnome-print-copies.c:292
+msgid ""
+"Image showing the collation sequence when multiple copies of the document "
+"are printed"
+msgstr "התמונה מראה את רצץ האיסוף כאשר מספר העתקים של המסמך מודפסים"
+
+#: libgnomeprintui/gnome-print-copies.c:294
+msgid "_Collate"
+msgstr "_אסוף"
+
+#: libgnomeprintui/gnome-print-copies.c:299
+msgid ""
+"If copies of the document are printed separately, one after another, rather "
+"than being interleaved"
+msgstr "האם העתקים של המסמך מודפסים בנפרד, אחד אחרי השני, במקום להיות מעורבבים"
+
+#: libgnomeprintui/gnome-print-dialog.c:199
+msgid "Print Range"
+msgstr "תווך הדפסה"
+
+#: libgnomeprintui/gnome-print-dialog.c:246
+msgid "_All"
+msgstr "_הכל"
+
+#: libgnomeprintui/gnome-print-dialog.c:268
+msgid "_Selection"
+msgstr "_בחירה"
+
+#: libgnomeprintui/gnome-print-dialog.c:345
+#: libgnomeprintui/gnome-print-job-preview.c:2206
+msgid "Job"
+msgstr "עבודה"
+
+#: libgnomeprintui/gnome-print-dialog.c:372
+#: libgnomeprintui/gpaui/gpa-printer-selector.c:166
+msgid "Printer"
+msgstr "מדפסת"
+
+#: libgnomeprintui/gnome-print-dialog.c:382
+msgid "Paper"
+msgstr "נייר"
+
+#: libgnomeprintui/gnome-print-dialog.c:396
+msgid "Gnome Print Dialog"
+msgstr "דו-שיח ההדפסה של Gnome"
+
+#: libgnomeprintui/gnome-print-dialog.c:546
+msgid "_From:"
+msgstr "_מ:"
+
+#: libgnomeprintui/gnome-print-dialog.c:559
+msgid "Sets the start of the range of pages to be printed"
+msgstr "קובע את ההתחלה של תווך העמודים שיודפסו"
+
+#: libgnomeprintui/gnome-print-dialog.c:561
+msgid "_To:"
+msgstr "_ל:"
+
+#: libgnomeprintui/gnome-print-dialog.c:574
+msgid "Sets the end of the range of pages to be printed"
+msgstr "קובע את הסוף של התווך של העמודים שיודפסו"
+
+#: libgnomeprintui/gnome-print-job-preview.c:531
+msgid "No visible output was created."
+msgstr "לא נוצר פלט הניתן לצפייה."
+
+#: libgnomeprintui/gnome-print-job-preview.c:1534
+msgid "all"
+msgstr "הכל"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2198
+#: libgnomeprintui/gnome-print-job-preview.c:2199
+msgid "Number of pages horizontally"
+msgstr "מספר העמודים אופקית"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2202
+#: libgnomeprintui/gnome-print-job-preview.c:2203
+msgid "Number of pages vertically"
+msgstr "מספר העמודים אנכית"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2206
+msgid "Print job"
+msgstr "עבודת הדפסה"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2278
+msgid "Print"
+msgstr "הדפס"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2278
+msgid "Prints the current file"
+msgstr "מדפיס את הקובץ הנוכחי"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2279
+msgid "Close"
+msgstr "סגור"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2279
+msgid "Closes print preview window"
+msgstr "סוגר את חלון תצוגה מקדימה"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2286
+msgid "Cut"
+msgstr "גזור"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2287
+msgid "Copy"
+msgstr "העתק"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2288
+msgid "Paste"
+msgstr "הדבק"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2296
+msgid "Undo"
+msgstr "בטל"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2296
+msgid "Undo the last action"
+msgstr "מבטל את הפעולה האחרונה"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2297
+msgid "Redo"
+msgstr "בצע שוב"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2297
+msgid "Redo the undone action"
+msgstr "מבצע שוב את הפעולה המבוטלת"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2306
+msgid "First"
+msgstr "ראשון"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2306
+msgid "Shows the first page"
+msgstr "מציג את העמוד הראשון"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2307
+msgid "Previous"
+msgstr "הקודם"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2307
+msgid "Shows previous page"
+msgstr "מציג את העמוד הקודם"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2308
+msgid "Next"
+msgstr "הבא"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2308
+msgid "Shows the next page"
+msgstr "מציג את העמוד הבא"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2309
+msgid "Last"
+msgstr "אחרון"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2309
+msgid "Shows the last page"
+msgstr "מציג את העמוד האחרון"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2319
+#, no-c-format
+msgid "100%"
+msgstr "100%"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2319
+msgid "Zooms 1:1"
+msgstr "מתקרב ל 1:1"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2320
+msgid "Zoom to fit"
+msgstr "קירוב להתאמה"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2320
+msgid "Zooms to fit the whole page"
+msgstr "מתקרב עד התאמה לכל העמוד"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2321
+msgid "Zoom in"
+msgstr "התקרב"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2321
+msgid "Zooms the page in"
+msgstr "מתקרב לעמוד"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2322
+msgid "Zoom out"
+msgstr "התרחק"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2322
+msgid "Zooms the page out"
+msgstr "מתרחק מהעמוד"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2331
+msgid "Show multiple pages"
+msgstr "מציג מספר עמודים"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2332
+msgid "Edit"
+msgstr "עריכה"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2333
+msgid "Use theme"
+msgstr "השתמש בערכת נושא"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2333
+msgid "Use _theme colors for content"
+msgstr "השתמש בצבעי _ערכת הנושא לתכנים"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2356
+msgid "Page Preview"
+msgstr "תצוגה מקדימה של עמוד"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2357
+msgid "The preview of a page in the document to be printed"
+msgstr "התצוגה המקדימה של העמוד שיודפס"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2381
+msgid "_Page: "
+msgstr "_עמוד: "
+
+#. xgettext : There are a set of labels and a GtkEntry of the form _Page: <entry> of {total pages}
+#: libgnomeprintui/gnome-print-job-preview.c:2389
+msgid "of"
+msgstr "מ"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2396
+msgid "Page total"
+msgstr "סך-הכל עמודים"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2397
+msgid "The total number of pages in the document"
+msgstr "סך-הכל עמודים במסמך זה"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2516
+msgid "Gnome Print Preview"
+msgstr "תצוגה מקדימה להדפסה"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:443
+msgid "Paper and Layout"
+msgstr "נייר וסידור"
+
+#. Paper size selector
+#: libgnomeprintui/gnome-print-paper-selector.c:460
+msgid "Paper _size:"
+msgstr "_גודל נייר:"
+
+#. Custom paper Width
+#: libgnomeprintui/gnome-print-paper-selector.c:471
+msgid "_Width:"
+msgstr "_רוחב:"
+
+#. Custom paper Height
+#: libgnomeprintui/gnome-print-paper-selector.c:485
+msgid "_Height:"
+msgstr "_גובה:"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:503
+msgid "Metric selector"
+msgstr "שיטה מטרית"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:504
+msgid ""
+"Specifies the metric to use when setting the width and height of the paper"
+msgstr "מציין את השיטה המטרית לשימוש בגובה ורוחב הנייר"
+
+#. Feed orientation
+#: libgnomeprintui/gnome-print-paper-selector.c:507
+msgid "_Feed orientation:"
+msgstr "כיוון _הזנה:"
+
+#. Page orientation
+#: libgnomeprintui/gnome-print-paper-selector.c:521
+msgid "Page _orientation:"
+msgstr "_כיוון הדפסת עמוד:"
+
+#. Layout
+#: libgnomeprintui/gnome-print-paper-selector.c:532
+msgid "_Layout:"
+msgstr "_סידור:"
+
+#. Paper source
+#: libgnomeprintui/gnome-print-paper-selector.c:543
+msgid "Paper _tray:"
+msgstr "_מגש הנייר:"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:557
+#: libgnomeprintui/gnome-print-paper-selector.c:571
+msgid "Preview"
+msgstr "תצוגה מקדימה"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:572
+msgid "Preview of the page size, orientation and layout"
+msgstr "תצוגה מקדימה של גודל העמוד, כיוון ההדפסה וסידור"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:578
+msgid "Margins"
+msgstr "שוליים"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:612
+msgid "Top"
+msgstr "מעלה"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:615
+msgid "Bottom"
+msgstr "מטה"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:618
+msgid "Left"
+msgstr "שמאל"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:621
+msgid "Right"
+msgstr "ימין"
+
+#: libgnomeprintui/gnome-printer-selector.c:162
+msgid "Co_nfigure"
+msgstr "ה_גדר"
+
+#: libgnomeprintui/gnome-printer-selector.c:171
+msgid "Adjust the settings of the selected printer"
+msgstr "כוון את ההגדרות של המדפסת הנבחרת"
+
+#: libgnomeprintui/gnome-printer-selector.c:195
+msgid "_Settings:"
+msgstr "_הגדרות:"
+
+#: libgnomeprintui/gnome-printer-selector.c:204
+msgid "_Location:"
+msgstr "_מיקום:"
+
+#: libgnomeprintui/gpaui/gpa-option-menu.c:179
+#: libgnomeprintui/gpaui/gpa-option-menu.c:229
+msgid "No options are defined"
+msgstr "לא הוגדרו אפשרויות"
+
+#: libgnomeprintui/gpaui/gpa-print-to-file.c:258
+msgid "Print to _file"
+msgstr "הדפס ל_קובץ"
+
+#: libgnomeprintui/gpaui/gpa-printer-selector.c:178
+msgid "State"
+msgstr "מצב"
+
+#: libgnomeprintui/gpaui/gpa-printer-selector.c:185
+msgid "Jobs"
+msgstr "עבודות"
+
+#: libgnomeprintui/gpaui/gpa-printer-selector.c:192
+msgid "Location"
+msgstr "מיקום"
+
+#: libgnomeprintui/gpaui/gpa-settings-selector.c:180
+msgid "No printer selected"
+msgstr "לא נבחרה מדפסת"
+
+#: libgnomeprintui/gpaui/gpa-settings-selector.c:191
+msgid "No settings available"
+msgstr "אין הגדרות זמינות"
+
+#: libgnomeprintui/gpaui/gpa-settings-selector.c:234
+msgid "Add new settings"
+msgstr "הוסף הגדרות חדשות"
+
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:315
+msgid "%"
+msgstr "%"
+
+#. Percent must be first
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:316
+msgid "Pt"
+msgstr "נק'"
+
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:317
+msgid "mm"
+msgstr "מ\"מ"
+
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:318
+msgid "cm"
+msgstr "ס\"מ"
+
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:319
+msgid "m"
+msgstr "מטר"
+
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:320
+msgid "in"
+msgstr "אינץ'"
+
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:184
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:532
+#, c-format
+msgid "The specified filename \"%s\" is an existing directory."
+msgstr "שם הקובץ שצוין \"%s\" הוא סיפרייה קיימת."
+
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:203
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:554
+#, c-format
+msgid "Should the file %s be overwritten?"
+msgstr "האם להחליף את הקובץ %s?"
+
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:248
+msgid "Please specify the location and filename of the output file:"
+msgstr "אנא ציין את המיקום ושם הקובץ המדויק של קובץ הפלט:"
+
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:272
+msgid "All Files"
+msgstr "כל הקבצים"

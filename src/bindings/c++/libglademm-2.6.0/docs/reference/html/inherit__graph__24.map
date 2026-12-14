@@ -1,0 +1,15 @@
+base referer
+rect glibmm_doxygen_tags$classGlib_1_1Exception.html 19,270 115,294
+rect glibmm_doxygen_tags$classGlib_1_1Error.html 207,247 273,270
+rect $classGnome_1_1Glade_1_1XmlError.html 165,294 314,318
+rect gtkmm_doxygen_tags$classGdk_1_1PixbufError.html 380,7 484,31
+rect glibmm_doxygen_tags$classGlib_1_1ConvertError.html 377,55 486,79
+rect glibmm_doxygen_tags$classGlib_1_1FileError.html 388,103 476,127
+rect glibmm_doxygen_tags$classGlib_1_1IOChannelError.html 368,151 496,175
+rect glibmm_doxygen_tags$classGlib_1_1MarkupError.html 377,199 486,223
+rect glibmm_doxygen_tags$classGlib_1_1OptionError.html 378,247 485,270
+rect glibmm_doxygen_tags$classGlib_1_1ShellError.html 384,294 480,318
+rect glibmm_doxygen_tags$classGlib_1_1SpawnError.html 378,342 485,366
+rect glibmm_doxygen_tags$classGlib_1_1ThreadError.html 378,390 485,414
+rect gtkmm_doxygen_tags$classGtk_1_1FileChooserError.html 365,438 498,462
+rect gtkmm_doxygen_tags$classGtk_1_1IconThemeError.html 368,486 496,510

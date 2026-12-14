@@ -1,0 +1,1089 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="E2kContext">
+<refmeta>
+<refentrytitle>E2kContext</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>XIMIAN-CONNECTOR Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>E2kContext</refname><refpurpose>WebDAV connection to the Exchange server</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+struct      <link linkend="E2kContext-struct">E2kContext</link>;
+<link linkend="E2kContext">E2kContext</link>* <link linkend="e2k-context-new">e2k_context_new</link>                 (const <link linkend="char">char</link> *uri);
+<link linkend="void">void</link>        <link linkend="e2k-context-set-auth">e2k_context_set_auth</link>            (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             const <link linkend="char">char</link> *username,
+                                             const <link linkend="char">char</link> *domain,
+                                             const <link linkend="char">char</link> *authmech,
+                                             const <link linkend="char">char</link> *password);
+
+<link linkend="E2kHTTPStatus">E2kHTTPStatus</link> <link linkend="e2k-context-get">e2k_context_get</link>               (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *uri,
+                                             <link linkend="char">char</link> **content_type,
+                                             <link linkend="char">char</link> **body,
+                                             <link linkend="int">int</link> *len);
+<link linkend="E2kHTTPStatus">E2kHTTPStatus</link> <link linkend="e2k-context-get-owa">e2k_context_get_owa</link>           (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *uri,
+                                             <link linkend="gboolean">gboolean</link> claim_ie,
+                                             <link linkend="char">char</link> **body,
+                                             <link linkend="int">int</link> *len);
+<link linkend="E2kHTTPStatus">E2kHTTPStatus</link> <link linkend="e2k-context-put">e2k_context_put</link>               (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *uri,
+                                             const <link linkend="char">char</link> *content_type,
+                                             const <link linkend="char">char</link> *body,
+                                             <link linkend="int">int</link> length,
+                                             <link linkend="char">char</link> **repl_uid);
+<link linkend="E2kHTTPStatus">E2kHTTPStatus</link> <link linkend="e2k-context-post">e2k_context_post</link>              (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *uri,
+                                             const <link linkend="char">char</link> *content_type,
+                                             const <link linkend="char">char</link> *body,
+                                             <link linkend="int">int</link> length,
+                                             <link linkend="char">char</link> **location,
+                                             <link linkend="char">char</link> **repl_uid);
+<link linkend="E2kHTTPStatus">E2kHTTPStatus</link> <link linkend="e2k-context-proppatch">e2k_context_proppatch</link>         (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *uri,
+                                             <link linkend="E2kProperties">E2kProperties</link> *props,
+                                             <link linkend="gboolean">gboolean</link> create,
+                                             <link linkend="char">char</link> **repl_uid);
+<link linkend="E2kResultIter">E2kResultIter</link>* <link linkend="e2k-context-bproppatch-start">e2k_context_bproppatch_start</link> (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *uri,
+                                             const <link linkend="char">char</link> **hrefs,
+                                             <link linkend="int">int</link> nhrefs,
+                                             <link linkend="E2kProperties">E2kProperties</link> *props,
+                                             <link linkend="gboolean">gboolean</link> create);
+<link linkend="gboolean">gboolean</link>    (<link linkend="E2kContextTestCallback">*E2kContextTestCallback</link>)       (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             const <link linkend="char">char</link> *test_name,
+                                             <link linkend="gpointer">gpointer</link> user_data);
+<link linkend="E2kHTTPStatus">E2kHTTPStatus</link> <link linkend="e2k-context-put-new">e2k_context_put_new</link>           (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *folder_uri,
+                                             const <link linkend="char">char</link> *object_name,
+                                             <link linkend="E2kContextTestCallback">E2kContextTestCallback</link> test_callback,
+                                             <link linkend="gpointer">gpointer</link> user_data,
+                                             const <link linkend="char">char</link> *content_type,
+                                             const <link linkend="char">char</link> *body,
+                                             <link linkend="int">int</link> length,
+                                             <link linkend="char">char</link> **location,
+                                             <link linkend="char">char</link> **repl_uid);
+<link linkend="E2kHTTPStatus">E2kHTTPStatus</link> <link linkend="e2k-context-proppatch-new">e2k_context_proppatch_new</link>     (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *folder_uri,
+                                             const <link linkend="char">char</link> *object_name,
+                                             <link linkend="E2kContextTestCallback">E2kContextTestCallback</link> test_callback,
+                                             <link linkend="gpointer">gpointer</link> user_data,
+                                             <link linkend="E2kProperties">E2kProperties</link> *props,
+                                             <link linkend="char">char</link> **location,
+                                             <link linkend="char">char</link> **repl_uid);
+<link linkend="E2kHTTPStatus">E2kHTTPStatus</link> <link linkend="e2k-context-propfind">e2k_context_propfind</link>          (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *uri,
+                                             const <link linkend="char">char</link> **props,
+                                             <link linkend="int">int</link> nprops,
+                                             <link linkend="E2kResult">E2kResult</link> **results,
+                                             <link linkend="int">int</link> *nresults);
+<link linkend="E2kResultIter">E2kResultIter</link>* <link linkend="e2k-context-bpropfind-start">e2k_context_bpropfind_start</link>  (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *uri,
+                                             const <link linkend="char">char</link> **hrefs,
+                                             <link linkend="int">int</link> nhrefs,
+                                             const <link linkend="char">char</link> **props,
+                                             <link linkend="int">int</link> nprops);
+<link linkend="E2kResultIter">E2kResultIter</link>* <link linkend="e2k-context-search-start">e2k_context_search_start</link>     (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *uri,
+                                             const <link linkend="char">char</link> **props,
+                                             <link linkend="int">int</link> nprops,
+                                             <link linkend="E2kRestriction">E2kRestriction</link> *rn,
+                                             const <link linkend="char">char</link> *orderby,
+                                             <link linkend="gboolean">gboolean</link> ascending);
+<link linkend="E2kHTTPStatus">E2kHTTPStatus</link> <link linkend="e2k-context-delete">e2k_context_delete</link>            (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *uri);
+<link linkend="E2kResultIter">E2kResultIter</link>* <link linkend="e2k-context-bdelete-start">e2k_context_bdelete_start</link>    (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *uri,
+                                             const <link linkend="char">char</link> **hrefs,
+                                             <link linkend="int">int</link> nhrefs);
+<link linkend="E2kHTTPStatus">E2kHTTPStatus</link> <link linkend="e2k-context-mkcol">e2k_context_mkcol</link>             (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *uri,
+                                             <link linkend="E2kProperties">E2kProperties</link> *props,
+                                             <link linkend="char">char</link> **permanent_url);
+<link linkend="E2kResultIter">E2kResultIter</link>* <link linkend="e2k-context-transfer-start">e2k_context_transfer_start</link>   (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *source_folder,
+                                             const <link linkend="char">char</link> *dest_folder,
+                                             <link linkend="GPtrArray">GPtrArray</link> *source_hrefs,
+                                             <link linkend="gboolean">gboolean</link> delete_originals);
+<link linkend="E2kHTTPStatus">E2kHTTPStatus</link> <link linkend="e2k-context-transfer-dir">e2k_context_transfer_dir</link>      (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *source_href,
+                                             const <link linkend="char">char</link> *dest_href,
+                                             <link linkend="gboolean">gboolean</link> delete_original,
+                                             <link linkend="char">char</link> **permanent_url);
+
+enum        <link linkend="E2kContextChangeType">E2kContextChangeType</link>;
+<link linkend="void">void</link>        (<link linkend="E2kContextChangeCallback">*E2kContextChangeCallback</link>)     (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             const <link linkend="char">char</link> *uri,
+                                             <link linkend="E2kContextChangeType">E2kContextChangeType</link> type,
+                                             <link linkend="gpointer">gpointer</link> user_data);
+<link linkend="void">void</link>        <link linkend="e2k-context-subscribe">e2k_context_subscribe</link>           (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             const <link linkend="char">char</link> *uri,
+                                             <link linkend="E2kContextChangeType">E2kContextChangeType</link> type,
+                                             <link linkend="int">int</link> min_interval,
+                                             <link linkend="E2kContextChangeCallback">E2kContextChangeCallback</link> callback,
+                                             <link linkend="gpointer">gpointer</link> user_data);
+<link linkend="void">void</link>        <link linkend="e2k-context-unsubscribe">e2k_context_unsubscribe</link>         (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             const <link linkend="char">char</link> *uri);
+
+</synopsis>
+</refsynopsisdiv>
+
+<refsect1>
+<title>Object Hierarchy</title>
+<synopsis>
+
+  <link linkend="GObject">GObject</link>
+   +----E2kContext
+</synopsis>
+
+</refsect1>
+
+
+
+<refsect1>
+<title>Implemented Interfaces</title>
+<para>
+E2kContext implements
+ <link linkend="SoupMessageFilter">SoupMessageFilter</link>.</para>
+
+</refsect1>
+
+
+
+<refsect1>
+<title>Signal Prototypes</title>
+<synopsis>
+
+&quot;<link linkend="E2kContext-redirect">redirect</link>&quot;  <link linkend="void">void</link>        user_function      (<link linkend="E2kContext">E2kContext</link> *e2kcontext,
+                                            <link linkend="gint">gint</link> arg1,
+                                            <link linkend="gchar">gchar</link> *arg2,
+                                            <link linkend="gchar">gchar</link> *arg3,
+                                            <link linkend="gpointer">gpointer</link> user_data);
+</synopsis>
+</refsect1>
+
+
+<refsect1>
+<title>Description</title>
+<para>
+
+</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="E2kContext-struct"/>struct E2kContext</title>
+<indexterm><primary>E2kContext</primary></indexterm><programlisting>struct E2kContext;</programlisting>
+<para>
+<link linkend="E2kContext"><type>E2kContext</type></link> manages the pool of WebDAV connections to the Exchange server.
+</para></refsect2>
+<refsect2>
+<title><anchor id="e2k-context-new"/>e2k_context_new ()</title>
+<indexterm><primary>e2k_context_new</primary></indexterm><programlisting><link linkend="E2kContext">E2kContext</link>* e2k_context_new                 (const <link linkend="char">char</link> *uri);</programlisting>
+<para>
+Creates a new <link linkend="E2kContext"><type>E2kContext</type></link> based at <parameter>uri</parameter></para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>uri</parameter>&nbsp;:</term>
+<listitem><simpara> OWA uri to connect to
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new context
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-context-set-auth"/>e2k_context_set_auth ()</title>
+<indexterm><primary>e2k_context_set_auth</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_context_set_auth            (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             const <link linkend="char">char</link> *username,
+                                             const <link linkend="char">char</link> *domain,
+                                             const <link linkend="char">char</link> *authmech,
+                                             const <link linkend="char">char</link> *password);</programlisting>
+<para>
+Sets the authentication information on <parameter>ctx</parameter>. This will have the
+side effect of cancelling any pending requests on <parameter>ctx</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ctx</parameter>&nbsp;:</term>
+<listitem><simpara> the context
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>username</parameter>&nbsp;:</term>
+<listitem><simpara> the Windows username (not including domain) of the user
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>domain</parameter>&nbsp;:</term>
+<listitem><simpara> the NT domain, or <literal>NULL</literal> to use the default (if using NTLM)
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>authmech</parameter>&nbsp;:</term>
+<listitem><simpara> the HTTP Authorization type to use; either "Basic" or "NTLM"
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>password</parameter>&nbsp;:</term>
+<listitem><simpara> the user's password
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-context-get"/>e2k_context_get ()</title>
+<indexterm><primary>e2k_context_get</primary></indexterm><programlisting><link linkend="E2kHTTPStatus">E2kHTTPStatus</link> e2k_context_get               (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *uri,
+                                             <link linkend="char">char</link> **content_type,
+                                             <link linkend="char">char</link> **body,
+                                             <link linkend="int">int</link> *len);</programlisting>
+<para>
+Performs a GET on <parameter>ctx</parameter> for <parameter>uri</parameter>. If successful (2xx status code),
+the Content-Type, body and length will be returned. The body is not
+terminated by a '\0'. If the GET is not successful, <parameter>content_type</parameter>,
+<parameter>body</parameter> and <parameter>len</parameter> will be untouched (even if the error response
+included a body).</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ctx</parameter>&nbsp;:</term>
+<listitem><simpara> the context
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to an <link linkend="E2kOperation"><type>E2kOperation</type></link> to use for cancellation
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>uri</parameter>&nbsp;:</term>
+<listitem><simpara> URI of the object to GET
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>content_type</parameter>&nbsp;:</term>
+<listitem><simpara> if not <literal>NULL</literal>, will contain the Content-Type of the
+response on return.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>body</parameter>&nbsp;:</term>
+<listitem><simpara> if not <literal>NULL</literal>, will contain the response body on return
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>len</parameter>&nbsp;:</term>
+<listitem><simpara> if not <literal>NULL</literal>, will contain the response body length on return
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the HTTP status
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-context-get-owa"/>e2k_context_get_owa ()</title>
+<indexterm><primary>e2k_context_get_owa</primary></indexterm><programlisting><link linkend="E2kHTTPStatus">E2kHTTPStatus</link> e2k_context_get_owa           (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *uri,
+                                             <link linkend="gboolean">gboolean</link> claim_ie,
+                                             <link linkend="char">char</link> **body,
+                                             <link linkend="int">int</link> *len);</programlisting>
+<para>
+As with <link linkend="e2k-context-get"><function>e2k_context_get()</function></link>, but used when you need the HTML or XML
+data that would be returned to OWA rather than the raw object data.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ctx</parameter>&nbsp;:</term>
+<listitem><simpara> the context
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to an <link linkend="E2kOperation"><type>E2kOperation</type></link> to use for cancellation
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>uri</parameter>&nbsp;:</term>
+<listitem><simpara> URI of the object to GET
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>claim_ie</parameter>&nbsp;:</term>
+<listitem><simpara> whether or not to claim to be IE
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>body</parameter>&nbsp;:</term>
+<listitem><simpara> if not <literal>NULL</literal>, will contain the response body on return
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>len</parameter>&nbsp;:</term>
+<listitem><simpara> if not <literal>NULL</literal>, will contain the response body length on return
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the HTTP status
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-context-put"/>e2k_context_put ()</title>
+<indexterm><primary>e2k_context_put</primary></indexterm><programlisting><link linkend="E2kHTTPStatus">E2kHTTPStatus</link> e2k_context_put               (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *uri,
+                                             const <link linkend="char">char</link> *content_type,
+                                             const <link linkend="char">char</link> *body,
+                                             <link linkend="int">int</link> length,
+                                             <link linkend="char">char</link> **repl_uid);</programlisting>
+<para>
+Performs a PUT operation on <parameter>ctx</parameter> for <parameter>uri</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ctx</parameter>&nbsp;:</term>
+<listitem><simpara> the context
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to an <link linkend="E2kOperation"><type>E2kOperation</type></link> to use for cancellation
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>uri</parameter>&nbsp;:</term>
+<listitem><simpara> the URI to PUT to
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>content_type</parameter>&nbsp;:</term>
+<listitem><simpara> MIME Content-Type of the data
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>body</parameter>&nbsp;:</term>
+<listitem><simpara> data to PUT
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>length</parameter>&nbsp;:</term>
+<listitem><simpara> length of <parameter>body</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>repl_uid</parameter>&nbsp;:</term>
+<listitem><simpara> if not <literal>NULL</literal>, will contain the Repl-UID of the PUT
+object on return
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the HTTP status
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-context-post"/>e2k_context_post ()</title>
+<indexterm><primary>e2k_context_post</primary></indexterm><programlisting><link linkend="E2kHTTPStatus">E2kHTTPStatus</link> e2k_context_post              (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *uri,
+                                             const <link linkend="char">char</link> *content_type,
+                                             const <link linkend="char">char</link> *body,
+                                             <link linkend="int">int</link> length,
+                                             <link linkend="char">char</link> **location,
+                                             <link linkend="char">char</link> **repl_uid);</programlisting>
+<para>
+Performs a POST operation on <parameter>ctx</parameter> for <parameter>uri</parameter>.
+</para>
+<para>
+Note that POSTed objects will be irrevocably(?) marked as "unsent",
+If you open a POSTed message in Outlook, it will open in the
+composer rather than in the message viewer.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ctx</parameter>&nbsp;:</term>
+<listitem><simpara> the context
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to an <link linkend="E2kOperation"><type>E2kOperation</type></link> to use for cancellation
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>uri</parameter>&nbsp;:</term>
+<listitem><simpara> the URI to POST to
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>content_type</parameter>&nbsp;:</term>
+<listitem><simpara> MIME Content-Type of the data
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>body</parameter>&nbsp;:</term>
+<listitem><simpara> data to PUT
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>length</parameter>&nbsp;:</term>
+<listitem><simpara> length of <parameter>body</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>location</parameter>&nbsp;:</term>
+<listitem><simpara> if not <literal>NULL</literal>, will contain the Location of the POSTed
+object on return
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>repl_uid</parameter>&nbsp;:</term>
+<listitem><simpara> if not <literal>NULL</literal>, will contain the Repl-UID of the POSTed
+object on return
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the HTTP status
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-context-proppatch"/>e2k_context_proppatch ()</title>
+<indexterm><primary>e2k_context_proppatch</primary></indexterm><programlisting><link linkend="E2kHTTPStatus">E2kHTTPStatus</link> e2k_context_proppatch         (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *uri,
+                                             <link linkend="E2kProperties">E2kProperties</link> *props,
+                                             <link linkend="gboolean">gboolean</link> create,
+                                             <link linkend="char">char</link> **repl_uid);</programlisting>
+<para>
+Performs a PROPPATCH operation on <parameter>ctx</parameter> for <parameter>uri</parameter>.
+</para>
+<para>
+If <parameter>create</parameter> is <literal>FALSE</literal> and <parameter>uri</parameter> does not already exist, the response
+code will be <literal>E2K_HTTP_PRECONDITION_FAILED</literal>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ctx</parameter>&nbsp;:</term>
+<listitem><simpara> the context
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to an <link linkend="E2kOperation"><type>E2kOperation</type></link> to use for cancellation
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>uri</parameter>&nbsp;:</term>
+<listitem><simpara> the URI to PROPPATCH
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>props</parameter>&nbsp;:</term>
+<listitem><simpara> the properties to set/remove
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>create</parameter>&nbsp;:</term>
+<listitem><simpara> whether or not to create <parameter>uri</parameter> if it does not exist
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>repl_uid</parameter>&nbsp;:</term>
+<listitem><simpara> if not <literal>NULL</literal>, will contain the Repl-UID of the
+PROPPATCHed object on return
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the HTTP status
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-context-bproppatch-start"/>e2k_context_bproppatch_start ()</title>
+<indexterm><primary>e2k_context_bproppatch_start</primary></indexterm><programlisting><link linkend="E2kResultIter">E2kResultIter</link>* e2k_context_bproppatch_start (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *uri,
+                                             const <link linkend="char">char</link> **hrefs,
+                                             <link linkend="int">int</link> nhrefs,
+                                             <link linkend="E2kProperties">E2kProperties</link> *props,
+                                             <link linkend="gboolean">gboolean</link> create);</programlisting>
+<para>
+Begins a BPROPPATCH (bulk PROPPATCH) of <parameter>hrefs</parameter> based at <parameter>uri</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ctx</parameter>&nbsp;:</term>
+<listitem><simpara> the context
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to an <link linkend="E2kOperation"><type>E2kOperation</type></link> to use for cancellation
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>uri</parameter>&nbsp;:</term>
+<listitem><simpara> the base URI
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>hrefs</parameter>&nbsp;:</term>
+<listitem><simpara> array of URIs, possibly relative to <parameter>uri</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>nhrefs</parameter>&nbsp;:</term>
+<listitem><simpara> length of <parameter>hrefs</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>props</parameter>&nbsp;:</term>
+<listitem><simpara> the properties to set/remove
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>create</parameter>&nbsp;:</term>
+<listitem><simpara> whether or not to create <parameter>uri</parameter> if it does not exist
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> an iterator for getting the results of the BPROPPATCH
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2kContextTestCallback"/>E2kContextTestCallback ()</title>
+<indexterm><primary>E2kContextTestCallback</primary></indexterm><programlisting><link linkend="gboolean">gboolean</link>    (*E2kContextTestCallback)       (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             const <link linkend="char">char</link> *test_name,
+                                             <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+Used by <link linkend="e2k-context-put-new"><function>e2k_context_put_new()</function></link> and <link linkend="e2k-context-proppatch-new"><function>e2k_context_proppatch_new()</function></link>, qv.
+</para><variablelist role="params">
+<varlistentry><term><parameter>ctx</parameter>&nbsp;:</term>
+<listitem><simpara>the context
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>test_name</parameter>&nbsp;:</term>
+<listitem><simpara>the object name to test the existence of
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara>user data that was passed along with the callback
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara><literal>TRUE</literal> if <parameter>test_name</parameter> is available, <literal>FALSE</literal> if it is in use.
+
+
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-context-put-new"/>e2k_context_put_new ()</title>
+<indexterm><primary>e2k_context_put_new</primary></indexterm><programlisting><link linkend="E2kHTTPStatus">E2kHTTPStatus</link> e2k_context_put_new           (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *folder_uri,
+                                             const <link linkend="char">char</link> *object_name,
+                                             <link linkend="E2kContextTestCallback">E2kContextTestCallback</link> test_callback,
+                                             <link linkend="gpointer">gpointer</link> user_data,
+                                             const <link linkend="char">char</link> *content_type,
+                                             const <link linkend="char">char</link> *body,
+                                             <link linkend="int">int</link> length,
+                                             <link linkend="char">char</link> **location,
+                                             <link linkend="char">char</link> **repl_uid);</programlisting>
+<para>
+PUTs data into <parameter>folder_uri</parameter> on <parameter>ctx</parameter> with a new name based on
+<parameter>object_name</parameter>. If <parameter>test_callback</parameter> is non-<literal>NULL</literal>, it will be called
+with each URI that is considered for the object so that the caller
+can check its summary data to see if that URI is in use
+(potentially saving one or more round-trips to the server).</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ctx</parameter>&nbsp;:</term>
+<listitem><simpara> the context
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to an <link linkend="E2kOperation"><type>E2kOperation</type></link> to use for cancellation
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>folder_uri</parameter>&nbsp;:</term>
+<listitem><simpara> the URI of the folder to PUT into
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>object_name</parameter>&nbsp;:</term>
+<listitem><simpara> base name of the new object (not URI-encoded)
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>test_callback</parameter>&nbsp;:</term>
+<listitem><simpara> callback to use to test possible object URIs
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara> data for <parameter>test_callback</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>content_type</parameter>&nbsp;:</term>
+<listitem><simpara> MIME Content-Type of the data
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>body</parameter>&nbsp;:</term>
+<listitem><simpara> data to PUT
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>length</parameter>&nbsp;:</term>
+<listitem><simpara> length of <parameter>body</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>location</parameter>&nbsp;:</term>
+<listitem><simpara> if not <literal>NULL</literal>, will contain the Location of the PUT
+object on return
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>repl_uid</parameter>&nbsp;:</term>
+<listitem><simpara> if not <literal>NULL</literal>, will contain the Repl-UID of the PUT
+object on return
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the HTTP status
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-context-proppatch-new"/>e2k_context_proppatch_new ()</title>
+<indexterm><primary>e2k_context_proppatch_new</primary></indexterm><programlisting><link linkend="E2kHTTPStatus">E2kHTTPStatus</link> e2k_context_proppatch_new     (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *folder_uri,
+                                             const <link linkend="char">char</link> *object_name,
+                                             <link linkend="E2kContextTestCallback">E2kContextTestCallback</link> test_callback,
+                                             <link linkend="gpointer">gpointer</link> user_data,
+                                             <link linkend="E2kProperties">E2kProperties</link> *props,
+                                             <link linkend="char">char</link> **location,
+                                             <link linkend="char">char</link> **repl_uid);</programlisting>
+<para>
+PROPPATCHes data into <parameter>folder_uri</parameter> on <parameter>ctx</parameter> with a new name based on
+<parameter>object_name</parameter>. If <parameter>test_callback</parameter> is non-<literal>NULL</literal>, it will be called
+with each URI that is considered for the object so that the caller
+can check its summary data to see if that URI is in use
+(potentially saving one or more round-trips to the server).</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ctx</parameter>&nbsp;:</term>
+<listitem><simpara> the context
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to an <link linkend="E2kOperation"><type>E2kOperation</type></link> to use for cancellation
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>folder_uri</parameter>&nbsp;:</term>
+<listitem><simpara> the URI of the folder to PROPPATCH a new object in
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>object_name</parameter>&nbsp;:</term>
+<listitem><simpara> base name of the new object (not URI-encoded)
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>test_callback</parameter>&nbsp;:</term>
+<listitem><simpara> callback to use to test possible object URIs
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara> data for <parameter>test_callback</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>props</parameter>&nbsp;:</term>
+<listitem><simpara> the properties to set/remove
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>location</parameter>&nbsp;:</term>
+<listitem><simpara> if not <literal>NULL</literal>, will contain the Location of the
+PROPPATCHed object on return
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>repl_uid</parameter>&nbsp;:</term>
+<listitem><simpara> if not <literal>NULL</literal>, will contain the Repl-UID of the
+PROPPATCHed object on return
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the HTTP status
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-context-propfind"/>e2k_context_propfind ()</title>
+<indexterm><primary>e2k_context_propfind</primary></indexterm><programlisting><link linkend="E2kHTTPStatus">E2kHTTPStatus</link> e2k_context_propfind          (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *uri,
+                                             const <link linkend="char">char</link> **props,
+                                             <link linkend="int">int</link> nprops,
+                                             <link linkend="E2kResult">E2kResult</link> **results,
+                                             <link linkend="int">int</link> *nresults);</programlisting>
+<para>
+Performs a PROPFIND operation on <parameter>ctx</parameter> for <parameter>uri</parameter>. If successful, the
+results are returned as an array of <link linkend="E2kResult"><type>E2kResult</type></link> (which you must free
+with <link linkend="e2k-results-free"><function>e2k_results_free()</function></link>), but the array will always have either 0
+or 1 members.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ctx</parameter>&nbsp;:</term>
+<listitem><simpara> the context
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to an <link linkend="E2kOperation"><type>E2kOperation</type></link> to use for cancellation
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>uri</parameter>&nbsp;:</term>
+<listitem><simpara> the URI to PROPFIND on
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>props</parameter>&nbsp;:</term>
+<listitem><simpara> array of properties to find
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>nprops</parameter>&nbsp;:</term>
+<listitem><simpara> length of <parameter>props</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>results</parameter>&nbsp;:</term>
+<listitem><simpara> on return, the results
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>nresults</parameter>&nbsp;:</term>
+<listitem><simpara> length of <parameter>results</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the HTTP status
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-context-bpropfind-start"/>e2k_context_bpropfind_start ()</title>
+<indexterm><primary>e2k_context_bpropfind_start</primary></indexterm><programlisting><link linkend="E2kResultIter">E2kResultIter</link>* e2k_context_bpropfind_start  (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *uri,
+                                             const <link linkend="char">char</link> **hrefs,
+                                             <link linkend="int">int</link> nhrefs,
+                                             const <link linkend="char">char</link> **props,
+                                             <link linkend="int">int</link> nprops);</programlisting>
+<para>
+Begins a BPROPFIND (bulk PROPFIND) operation on <parameter>ctx</parameter> for <parameter>hrefs</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ctx</parameter>&nbsp;:</term>
+<listitem><simpara> the context
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to an <link linkend="E2kOperation"><type>E2kOperation</type></link> to use for cancellation
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>uri</parameter>&nbsp;:</term>
+<listitem><simpara> the base URI
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>hrefs</parameter>&nbsp;:</term>
+<listitem><simpara> array of URIs, possibly relative to <parameter>uri</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>nhrefs</parameter>&nbsp;:</term>
+<listitem><simpara> length of <parameter>hrefs</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>props</parameter>&nbsp;:</term>
+<listitem><simpara> array of properties to find
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>nprops</parameter>&nbsp;:</term>
+<listitem><simpara> length of <parameter>props</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> an iterator for getting the results
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-context-search-start"/>e2k_context_search_start ()</title>
+<indexterm><primary>e2k_context_search_start</primary></indexterm><programlisting><link linkend="E2kResultIter">E2kResultIter</link>* e2k_context_search_start     (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *uri,
+                                             const <link linkend="char">char</link> **props,
+                                             <link linkend="int">int</link> nprops,
+                                             <link linkend="E2kRestriction">E2kRestriction</link> *rn,
+                                             const <link linkend="char">char</link> *orderby,
+                                             <link linkend="gboolean">gboolean</link> ascending);</programlisting>
+<para>
+Begins a SEARCH on <parameter>ctx</parameter> at <parameter>uri</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ctx</parameter>&nbsp;:</term>
+<listitem><simpara> the context
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to an <link linkend="E2kOperation"><type>E2kOperation</type></link> to use for cancellation
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>uri</parameter>&nbsp;:</term>
+<listitem><simpara> the folder to search
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>props</parameter>&nbsp;:</term>
+<listitem><simpara> the properties to search for
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>nprops</parameter>&nbsp;:</term>
+<listitem><simpara> size of <parameter>props</parameter> array
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>rn</parameter>&nbsp;:</term>
+<listitem><simpara> the search restriction
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>orderby</parameter>&nbsp;:</term>
+<listitem><simpara> if non-<literal>NULL</literal>, the field to sort the search results by
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>ascending</parameter>&nbsp;:</term>
+<listitem><simpara> <literal>TRUE</literal> for an ascending search, <literal>FALSE</literal> for descending.
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> an iterator for returning the search results
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-context-delete"/>e2k_context_delete ()</title>
+<indexterm><primary>e2k_context_delete</primary></indexterm><programlisting><link linkend="E2kHTTPStatus">E2kHTTPStatus</link> e2k_context_delete            (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *uri);</programlisting>
+<para>
+Attempts to DELETE <parameter>uri</parameter> on <parameter>ctx</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ctx</parameter>&nbsp;:</term>
+<listitem><simpara> the context
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to an <link linkend="E2kOperation"><type>E2kOperation</type></link> to use for cancellation
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>uri</parameter>&nbsp;:</term>
+<listitem><simpara> URI to DELETE
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the HTTP status
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-context-bdelete-start"/>e2k_context_bdelete_start ()</title>
+<indexterm><primary>e2k_context_bdelete_start</primary></indexterm><programlisting><link linkend="E2kResultIter">E2kResultIter</link>* e2k_context_bdelete_start    (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *uri,
+                                             const <link linkend="char">char</link> **hrefs,
+                                             <link linkend="int">int</link> nhrefs);</programlisting>
+<para>
+Begins a BDELETE (bulk DELETE) operation on <parameter>ctx</parameter> for <parameter>hrefs</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ctx</parameter>&nbsp;:</term>
+<listitem><simpara> the context
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to an <link linkend="E2kOperation"><type>E2kOperation</type></link> to use for cancellation
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>uri</parameter>&nbsp;:</term>
+<listitem><simpara> the base URI
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>hrefs</parameter>&nbsp;:</term>
+<listitem><simpara> array of URIs, possibly relative to <parameter>uri</parameter>, to delete
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>nhrefs</parameter>&nbsp;:</term>
+<listitem><simpara> length of <parameter>hrefs</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> an iterator for returning the results
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-context-mkcol"/>e2k_context_mkcol ()</title>
+<indexterm><primary>e2k_context_mkcol</primary></indexterm><programlisting><link linkend="E2kHTTPStatus">E2kHTTPStatus</link> e2k_context_mkcol             (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *uri,
+                                             <link linkend="E2kProperties">E2kProperties</link> *props,
+                                             <link linkend="char">char</link> **permanent_url);</programlisting>
+<para>
+Performs a MKCOL operation on <parameter>ctx</parameter> to create <parameter>uri</parameter>, with optional
+additional properties.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ctx</parameter>&nbsp;:</term>
+<listitem><simpara> the context
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to an <link linkend="E2kOperation"><type>E2kOperation</type></link> to use for cancellation
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>uri</parameter>&nbsp;:</term>
+<listitem><simpara> URI of the new folder
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>props</parameter>&nbsp;:</term>
+<listitem><simpara> properties to set on the new folder, or <literal>NULL</literal>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>permanent_url</parameter>&nbsp;:</term>
+<listitem><simpara> if not <literal>NULL</literal>, will contain the permanent URL of the
+new folder on return
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the HTTP status
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-context-transfer-start"/>e2k_context_transfer_start ()</title>
+<indexterm><primary>e2k_context_transfer_start</primary></indexterm><programlisting><link linkend="E2kResultIter">E2kResultIter</link>* e2k_context_transfer_start   (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *source_folder,
+                                             const <link linkend="char">char</link> *dest_folder,
+                                             <link linkend="GPtrArray">GPtrArray</link> *source_hrefs,
+                                             <link linkend="gboolean">gboolean</link> delete_originals);</programlisting>
+<para>
+Starts a BMOVE or BCOPY (depending on <parameter>delete_originals</parameter>) operation
+on <parameter>ctx</parameter> for <parameter>source_folder</parameter>. The objects in <parameter>source_folder</parameter> described
+by <parameter>source_hrefs</parameter> will be moved or copied to <parameter>dest_folder</parameter>.
+<link linkend="e2k-result-iter-next"><function>e2k_result_iter_next()</function></link> can be used to check the success or failure
+of each move/copy. (The <link linkend="E2K-PR-DAV-LOCATION:CAPS"><type>E2K_PR_DAV_LOCATION</type></link> property for each
+result will show the new location of the object.)
+</para>
+<para>
+NB: may not work correctly if <parameter>source_hrefs</parameter> contains folders</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ctx</parameter>&nbsp;:</term>
+<listitem><simpara> the context
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to an <link linkend="E2kOperation"><type>E2kOperation</type></link> to use for cancellation
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>source_folder</parameter>&nbsp;:</term>
+<listitem><simpara> URI of the source folder
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>dest_folder</parameter>&nbsp;:</term>
+<listitem><simpara> URI of the destination folder
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>source_hrefs</parameter>&nbsp;:</term>
+<listitem><simpara> an array of hrefs to move, relative to <parameter>source_folder</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>delete_originals</parameter>&nbsp;:</term>
+<listitem><simpara> whether or not to delete the original objects
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the iterator for the results
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-context-transfer-dir"/>e2k_context_transfer_dir ()</title>
+<indexterm><primary>e2k_context_transfer_dir</primary></indexterm><programlisting><link linkend="E2kHTTPStatus">E2kHTTPStatus</link> e2k_context_transfer_dir      (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             const <link linkend="char">char</link> *source_href,
+                                             const <link linkend="char">char</link> *dest_href,
+                                             <link linkend="gboolean">gboolean</link> delete_original,
+                                             <link linkend="char">char</link> **permanent_url);</programlisting>
+<para>
+Performs a MOVE or COPY (depending on <parameter>delete_original</parameter>) operation
+on <parameter>ctx</parameter> for <parameter>source_href</parameter>. The folder itself will be moved, renamed,
+or copied to <parameter>dest_href</parameter> (which is the name of the new folder
+itself, not its parent).</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ctx</parameter>&nbsp;:</term>
+<listitem><simpara> the context
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to an <link linkend="E2kOperation"><type>E2kOperation</type></link> to use for cancellation
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>source_href</parameter>&nbsp;:</term>
+<listitem><simpara> URI of the source folder
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>dest_href</parameter>&nbsp;:</term>
+<listitem><simpara> URI of the destination folder
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>delete_original</parameter>&nbsp;:</term>
+<listitem><simpara> whether or not to delete the original folder
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>permanent_url</parameter>&nbsp;:</term>
+<listitem><simpara> if not <literal>NULL</literal>, will contain the permanent URL of the
+new folder on return
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the HTTP status
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2kContextChangeType"/>enum E2kContextChangeType</title>
+<indexterm><primary>E2kContextChangeType</primary></indexterm><programlisting>typedef enum {
+	E2K_CONTEXT_OBJECT_CHANGED,
+	E2K_CONTEXT_OBJECT_ADDED,
+	E2K_CONTEXT_OBJECT_REMOVED,
+	E2K_CONTEXT_OBJECT_MOVED
+} E2kContextChangeType;
+</programlisting>
+<para>
+The kinds of change notification you can subscribe to on a folder.
+</para><variablelist role="enum">
+<varlistentry>
+<term><literal>E2K_CONTEXT_OBJECT_CHANGED</literal></term>
+<listitem><simpara>Notification of any changes to the folder.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_CONTEXT_OBJECT_ADDED</literal></term>
+<listitem><simpara>Notification when objects are added to the folder.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_CONTEXT_OBJECT_REMOVED</literal></term>
+<listitem><simpara>Notification when objects are DELETEd
+from the folder.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_CONTEXT_OBJECT_MOVED</literal></term>
+<listitem><simpara>Notification when objects are moved into or
+out of the folder.
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2kContextChangeCallback"/>E2kContextChangeCallback ()</title>
+<indexterm><primary>E2kContextChangeCallback</primary></indexterm><programlisting><link linkend="void">void</link>        (*E2kContextChangeCallback)     (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             const <link linkend="char">char</link> *uri,
+                                             <link linkend="E2kContextChangeType">E2kContextChangeType</link> type,
+                                             <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+The callback that is invoked when a subscription is triggered.
+</para><variablelist role="params">
+<varlistentry><term><parameter>ctx</parameter>&nbsp;:</term>
+<listitem><simpara>the context
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>uri</parameter>&nbsp;:</term>
+<listitem><simpara>the URI for which a notification was received
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>type</parameter>&nbsp;:</term>
+<listitem><simpara>the type of notification (so you can use the same callback for
+multiple subscription types)
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara>the data that was passed to <link linkend="e2k-context-subscribe"><function>e2k_context_subscribe()</function></link>
+
+
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-context-subscribe"/>e2k_context_subscribe ()</title>
+<indexterm><primary>e2k_context_subscribe</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_context_subscribe           (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             const <link linkend="char">char</link> *uri,
+                                             <link linkend="E2kContextChangeType">E2kContextChangeType</link> type,
+                                             <link linkend="int">int</link> min_interval,
+                                             <link linkend="E2kContextChangeCallback">E2kContextChangeCallback</link> callback,
+                                             <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+This subscribes to change notifications of the given <parameter>type</parameter> on <parameter>uri</parameter>.
+<parameter>callback</parameter> will (eventually) be invoked any time the folder changes
+in the given way: whenever an object is added to it for
+<literal>E2K_CONTEXT_OBJECT_ADDED</literal>, whenever an object is deleted (but
+not moved) from it (or the folder itself is deleted) for
+<literal>E2K_CONTEXT_OBJECT_REMOVED</literal>, whenever an object is moved in or
+out of the folder for <literal>E2K_CONTEXT_OBJECT_MOVED</literal>, and whenever
+any of the above happens, or the folder or one of its items is
+modified, for <literal>E2K_CONTEXT_OBJECT_CHANGED</literal>. (This means that if
+you subscribe to both CHANGED and some other notification on the
+same folder that multiple callbacks may be invoked every time an
+object is added/removed/moved/etc.)
+</para>
+<para>
+Notifications can be used *only* to discover changes made by other
+clients! The code cannot assume that it will receive a notification
+for every change that it makes to the server, for two reasons:
+</para>
+<para>
+First, if multiple notifications occur within <parameter>min_interval</parameter> seconds
+of each other, the later ones will be suppressed, to avoid
+excessive traffic between the client and the server as the client
+tries to sync. Second, if there is a firewall between the client
+and the server, it is possible that all notifications will be lost.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ctx</parameter>&nbsp;:</term>
+<listitem><simpara> the context
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>uri</parameter>&nbsp;:</term>
+<listitem><simpara> the folder URI to subscribe to notifications on
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>type</parameter>&nbsp;:</term>
+<listitem><simpara> the type of notification to subscribe to
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>min_interval</parameter>&nbsp;:</term>
+<listitem><simpara> the minimum interval (in seconds) between
+notifications.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>callback</parameter>&nbsp;:</term>
+<listitem><simpara> the callback to call when a notification has been
+received
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara> data to pass to <parameter>callback</parameter>.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-context-unsubscribe"/>e2k_context_unsubscribe ()</title>
+<indexterm><primary>e2k_context_unsubscribe</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_context_unsubscribe         (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             const <link linkend="char">char</link> *uri);</programlisting>
+<para>
+Unsubscribes to all notifications on <parameter>ctx</parameter> for <parameter>uri</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ctx</parameter>&nbsp;:</term>
+<listitem><simpara> the context
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>uri</parameter>&nbsp;:</term>
+<listitem><simpara> the URI to unsubscribe from
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+<refsect1>
+<title>Signals</title>
+<refsect2><title><anchor id="E2kContext-redirect"/>The &quot;redirect&quot; signal</title>
+<programlisting><link linkend="void">void</link>        user_function                  (<link linkend="E2kContext">E2kContext</link> *e2kcontext,
+                                            <link linkend="gint">gint</link> arg1,
+                                            <link linkend="gchar">gchar</link> *arg2,
+                                            <link linkend="gchar">gchar</link> *arg3,
+                                            <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+Indicates that <parameter>e2kcontext</parameter> has processed a redirection response. The
+application can use this to update its records so that the correct URI
+can be used automatically in the future.
+</para><variablelist role="params">
+<varlistentry><term><parameter>e2kcontext</parameter>&nbsp;:</term>
+<listitem><simpara>the object which received the signal.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>arg1</parameter>&nbsp;:</term>
+<listitem><simpara>the HTTP status code
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>arg2</parameter>&nbsp;:</term>
+<listitem><simpara>the originally-requested URI
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>arg3</parameter>&nbsp;:</term>
+<listitem><simpara>the URI <parameter>old_uri</parameter> was redirected to
+
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara>user data set when the signal handler was connected.</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+</refsect1>
+
+
+<refsect1>
+<title>See Also</title>
+<para>
+<link linkend="E2kAutoconfig"><type>E2kAutoconfig</type></link>, <link linkend="E2kOperation"><type>E2kOperation</type></link>, <link linkend="E2kResult"><type>E2kResult</type></link>, <link linkend="E2kProperties"><type>E2kProperties</type></link>
+</para>
+
+<para>
+The <link linkend="ximian-connector-E2kContextPrivate">private
+E2kContext API</link>.
+</para>
+</refsect1>
+
+</refentry>

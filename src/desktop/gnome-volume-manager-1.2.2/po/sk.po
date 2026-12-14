@@ -1,0 +1,358 @@
+# Slovak translations for gnome-volume-manager package.
+# Copyright (C) 2004, 2005 Free Software Foundation, Inc.
+# This file is distributed under the same license as the gnome-volume-manager package.
+# Marcel Telka <marcel@telka.sk>, 2004, 2005.
+#
+# $Id: sk.po,v 1.4 2005/02/12 14:27:04 marcel Exp $
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-volume-manager\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-02-12 15:25+0100\n"
+"PO-Revision-Date: 2005-02-12 15:25+0100\n"
+"Last-Translator: Marcel Telka <marcel@telka.sk>\n"
+"Language-Team: Slovak <sk-i18n@lists.linux.sk>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: gnome-volume-manager.schemas.in.h:1
+msgid "':' delimited list of paths to check for autorun binaries and scripts."
+msgstr ""
+"Dvojbodkou oddelený zoznam ciest, ktoré sa majú kontrolovať na automaticky "
+"spúšťané binárky a skripty."
+
+#: gnome-volume-manager.schemas.in.h:2
+msgid "Automount removable drives"
+msgstr "Automaticky pripojiť vyberateľné jednotky"
+
+#: gnome-volume-manager.schemas.in.h:3
+msgid "Automount removable media"
+msgstr "Automaticky pripojiť vyberateľné médiá"
+
+#: gnome-volume-manager.schemas.in.h:4
+msgid "Autorun nautilus"
+msgstr "Automaticky spustiť nautilus"
+
+#: gnome-volume-manager.schemas.in.h:5
+msgid "Autorun path"
+msgstr "Cesta automatického spúšťania"
+
+#: gnome-volume-manager.schemas.in.h:6
+msgid "CD burn command"
+msgstr "Príkaz na vypaľovanie CD"
+
+#: gnome-volume-manager.schemas.in.h:7
+msgid "CD play command"
+msgstr "Príkaz na prehratie CD"
+
+#: gnome-volume-manager.schemas.in.h:8
+msgid ""
+"Command to run when a digital camera is connected or media from a digital "
+"camera is inserted."
+msgstr ""
+"Príkaz, ktorý spustiť, keď je pripojený digitálny fotoaparát, alebo je "
+"vložené médium z digitálneho fotoaparáta."
+
+#: gnome-volume-manager.schemas.in.h:9
+msgid "Command to run when a video DVD is inserted."
+msgstr "Príkaz, ktorý spustiť, keď je vložené video DVD."
+
+#: gnome-volume-manager.schemas.in.h:10
+msgid "Command to run when an audio CD is inserted."
+msgstr "Príkaz, ktorý spustiť, keď je vložené hudobné CD."
+
+#: gnome-volume-manager.schemas.in.h:11
+msgid "Command to run when an empty CD is inserted."
+msgstr "Príkaz, ktorý spustiť, keď je vložené prázdne CD."
+
+#: gnome-volume-manager.schemas.in.h:12
+msgid "Command to run when the eject button on a optical drive is pressed."
+msgstr ""
+"Príkaz, ktorý spustiť, keď je stlačené tlačidlo vysunutia na optickej "
+"jednotke."
+
+#: gnome-volume-manager.schemas.in.h:13
+msgid "DVD play command"
+msgstr "Príkaz prehratia DVD"
+
+#: gnome-volume-manager.schemas.in.h:14
+msgid "Eject command"
+msgstr "Príkaz na vysunutie"
+
+#: gnome-volume-manager.schemas.in.h:15
+msgid "Open nautilus on removeable media insert."
+msgstr "Otvoriť nautilus pri vložené vyberateľného média."
+
+#: gnome-volume-manager.schemas.in.h:16
+msgid "Perform autorun"
+msgstr "Vykonať automatické spustenie"
+
+#: gnome-volume-manager.schemas.in.h:17
+msgid "Photo management command"
+msgstr "Príkaz pre správu fotografií"
+
+#: gnome-volume-manager.schemas.in.h:18
+msgid "Play inserted audio CD's"
+msgstr "Spustiť vložené hudobné CD"
+
+#: gnome-volume-manager.schemas.in.h:19
+msgid "Play inserted video DVDs"
+msgstr "Prehrať vložené video DVD"
+
+#: gnome-volume-manager.schemas.in.h:20
+msgid "Run CD burn command"
+msgstr "Spustiť príkaz vypaľovania CD"
+
+#: gnome-volume-manager.schemas.in.h:21
+msgid "Run photo management command"
+msgstr "Spustiť príkaz pre správu fotografií"
+
+#: gnome-volume-manager.schemas.in.h:22
+msgid ""
+"Whether autorun programs (binaries and scripts located in 'autorun_path') "
+"are run on newly mounted media."
+msgstr ""
+"Či sa majú automaticky spúšťať programy (binárky a skripty umiestnené v "
+"'autorun_path') na novo pripojených médiách."
+
+#: gnome-volume-manager.schemas.in.h:23
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"drives when they are inserted."
+msgstr ""
+"Či má gnome-volume-manager automaticky pripojiť vyberateľné úložné jednotky, "
+"keď sú vložené."
+
+#: gnome-volume-manager.schemas.in.h:24
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"media when they are inserted."
+msgstr ""
+"Či má gnome-volume-manager automaticky pripojiť vyberateľné úložné médiá, "
+"keď sú vložené."
+
+#: gnome-volume-manager.schemas.in.h:25
+msgid ""
+"Whether, when a blank CD is inserted, gnome-volume-manager should run "
+"'autoburn_cdr_command'."
+msgstr ""
+"Či má gnome-volume-manager po vložení čistého CD spustiť "
+"'autoburn_cdr_command'."
+
+#: gnome-volume-manager.schemas.in.h:26
+msgid ""
+"Whether, when a digital camera is connected or media from a digital camera "
+"is inserted, gnome-volume-manager should run 'autophoto_command'."
+msgstr ""
+"Či má gnome-volume-manager po pripojení digitálneho fotoaparátu alebo "
+"vložení média z digitálneho fotoaparátu spustiť 'autophoto_command'."
+
+#: gnome-volume-manager.schemas.in.h:27
+msgid ""
+"Whether, when a video DVD is inserted, gnome-volume-manager should run "
+"'autoplay_dvd_command'."
+msgstr ""
+"Či má gnome-volume-manager po vložení video DVD spustiť "
+"'autoplay_dvd_command'."
+
+#: gnome-volume-manager.schemas.in.h:28
+msgid ""
+"Whether, when an audio CD is inserted, gnome-volume-manager should run "
+"'autoplay_cda_command'."
+msgstr ""
+"Či má gnome-volume-manager po vložení hudobného CD spustiť "
+"'autoplay_cda_command'."
+
+#: gnome-volume-properties.desktop.in.h:1
+msgid "Configure management of removable drives and media"
+msgstr "Správa konfigurácie vyberateľných zariadení a médií"
+
+#: gnome-volume-properties.desktop.in.h:2
+msgid "Removable Drives and Media"
+msgstr "Vyberateľné zariadenia a médiá"
+
+#: gnome-volume-properties.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: gnome-volume-properties.glade.h:2
+msgid "*"
+msgstr "*"
+
+#: gnome-volume-properties.glade.h:3
+msgid "<b>Audio CD Discs</b>"
+msgstr "<b>Zvukové CD disky</b>"
+
+#: gnome-volume-properties.glade.h:4
+msgid "<b>Blank CD and DVD Discs</b>"
+msgstr "<b>Čisté CD a DVD disky</b>"
+
+#: gnome-volume-properties.glade.h:5
+msgid "<b>Digital Camera</b>"
+msgstr "<b>Digitálny fotoaparát</b>"
+
+#: gnome-volume-properties.glade.h:6
+msgid "<b>Removable Storage</b>"
+msgstr "<b>Vyberateľné úložiská</b>"
+
+#: gnome-volume-properties.glade.h:7
+msgid "<b>Video DVD Discs</b>"
+msgstr "<b>Video DVD disky</b>"
+
+#: gnome-volume-properties.glade.h:8
+msgid "Browse _removable media when inserted"
+msgstr "Prezerať _vyberateľné médiá po vložení"
+
+#: gnome-volume-properties.glade.h:9
+msgid "C_ommand:"
+msgstr "P_ríkaz:"
+
+#: gnome-volume-properties.glade.h:10
+msgid "Co_mmand:"
+msgstr "P_ríkaz:"
+
+#: gnome-volume-properties.glade.h:11
+msgid "Comman_d:"
+msgstr "P_ríkaz:"
+
+#: gnome-volume-properties.glade.h:12
+msgid "Command:"
+msgstr "Príkaz:"
+
+#: gnome-volume-properties.glade.h:13
+msgid "Drives and Media Preferences"
+msgstr "Predvoľby jednotiek a médií"
+
+#: gnome-volume-properties.glade.h:14
+msgid "Import digital _photographs when connected"
+msgstr "Importovať digitálne _fotografie pre pripojení"
+
+#: gnome-volume-properties.glade.h:15
+msgid "Mount removable media when _inserted"
+msgstr "Pripojiť vyberateľné médiá pri _vložení"
+
+#: gnome-volume-properties.glade.h:16
+msgid "Multimedia"
+msgstr "Multimédiá"
+
+#: gnome-volume-properties.glade.h:17
+msgid "Perform action on _blank discs when inserted"
+msgstr "Vykonať akciu na č_istých diskoch pri ich vložení"
+
+#: gnome-volume-properties.glade.h:18
+msgid "Play _audio CD discs when inserted"
+msgstr "Prehrať _hudobné CD disky pri ich vložení"
+
+#: gnome-volume-properties.glade.h:19
+msgid "Play _video DVD disks when inserted"
+msgstr "Prehrať video _DVD disky pri ich vložení"
+
+#: gnome-volume-properties.glade.h:20
+msgid "Removable Drives and Media Preferences"
+msgstr "Predvoľby vyberateľných zariadení a médií"
+
+#: gnome-volume-properties.glade.h:21
+msgid "Storage"
+msgstr "Úložisko"
+
+#: gnome-volume-properties.glade.h:22
+msgid "_Auto-run programs on new drives and media"
+msgstr "_Automaticky spustiť programy na nových jednotkách a médiách"
+
+#: gnome-volume-properties.glade.h:23
+msgid "_Mount removable drives when hot-plugged"
+msgstr "_Pripojiť vyberateľné jednotky keď sú zapojené za behu"
+
+#: src/manager.c:229
+msgid "Run command from inserted media?"
+msgstr "Spustiť príkaz z vloženého médi?"
+
+#: src/manager.c:232
+#, c-format
+msgid "The file \"%s\" on the inserted media is an auto-runfile."
+msgstr "Súbor \"%s\" na vloženom médiu je automaticky spustiteľný."
+
+#: src/manager.c:237
+msgid "_Run Command"
+msgstr "_Spustiť príkaz"
+
+#: src/manager.c:319
+msgid "Import photos from device?"
+msgstr "Importovať fotky zo zariadenia?"
+
+#: src/manager.c:321
+msgid ""
+"There are photos on the inserted media. Would you like to import these "
+"photos into your photo album?"
+msgstr ""
+"Na vloženom zariadení sa nachádzajú fotky. Chcete teraz importovať tieto "
+"fotky do vášho fotoalbumu?"
+
+#: src/manager.c:327 src/manager.c:373
+msgid "_Import Photos"
+msgstr "_Importovať fotky"
+
+#: src/manager.c:366
+msgid "Import photos from camera?"
+msgstr "Importovať fotky z fotoaparátu?"
+
+#: src/manager.c:368
+msgid ""
+"There are photos on the plugged-in camera. Would you like to import these "
+"photos into your photo album?"
+msgstr ""
+"V pripojenom fotoaparáte sú fotky. Chcete teraz importovať tieto fotky do "
+"vášho fotoalbumu?"
+
+#: src/manager.c:556
+msgid "Browse files or play tracks from disc?"
+msgstr "Prehliadať súbory alebo prehrať stopy z disku?"
+
+#: src/manager.c:559
+msgid ""
+"There are both audio tracks and data files on the inserted disc. Choose if "
+"you want to play the audio tracks to listen to music or browse the files to "
+"manage the stored data."
+msgstr ""
+"Na vloženom disku sú zvukové stopy aj dátové súbory. Vyberte, či chcete "
+"prehrať zvukové stopy, aby ste počuli hudbu, alebo prehliadať súbory, aby "
+"ste spravovali uložené údaje."
+
+#: src/manager.c:565
+msgid "_Browse Files"
+msgstr "_Prezerať súbory"
+
+#: src/manager.c:567
+msgid "_Play Tracks"
+msgstr "_Prehrať stopy"
+
+#: src/properties.c:187
+#, c-format
+msgid ""
+"Error starting gnome-volume-manager daemon:\n"
+"%s"
+msgstr ""
+"Chyba pri spúšťaní démona gnome-volume-manager:\n"
+"%s"
+
+#: src/properties.c:375
+msgid "Volume management not supported"
+msgstr "Správa zväzkov nie je podporovaná"
+
+#: src/properties.c:377
+msgid ""
+"The \"hald\" service is required but not currently running. Enable the "
+"service and rerun this applet, or contact your system administrator."
+msgstr ""
+"Služby \"hald\" je potrebná, ale momentálne nebeží. Povoľte službu a "
+"opätovne spustite tento applet, alebo kontaktuje správcu vášho systému."
+
+#: src/properties.c:400
+msgid "Could not load the main interface"
+msgstr "Nepodarilo sa nahrať hlavné rozhranie"
+
+#: src/properties.c:403
+msgid "Please make sure that the volume manager is properly installed"
+msgstr "Prosím, uistite sa, že správca zväzkov je správne nainštalovaný"

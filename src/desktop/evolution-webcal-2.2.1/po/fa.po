@@ -1,0 +1,151 @@
+# Persian translation of evolution-webcal.
+# Copyright (C) 2005 Sharif FarsiWeb, Inc.
+# This file is distributed under the same license as the evolution-webcal package.
+# Farzaneh Sarafraz <farzaneh@bamdad.org>, 2005.
+#
+
+msgid ""
+msgstr ""
+"Project-Id-Version: evolution-webcal HEAD\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-02-14 15:02+0330\n"
+"PO-Revision-Date: 2005-03-02 15:25+0330\n"
+"Last-Translator: Farzaneh Sarafraz <farzaneh@bamdad.org>\n"
+"Language-Team: Persian <farsi@lists.sharif.edu>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: evolution-webcal.schemas.in.in.h:1
+msgid "How to handle webcal URLs"
+msgstr "چگونگی کار کردن با نشانی‌های اینترنتی تقویم وبی"
+
+#: evolution-webcal.schemas.in.in.h:2
+msgid "Run program in terminal"
+msgstr "اجرای برنامه در پایانه"
+
+#: evolution-webcal.schemas.in.in.h:3
+msgid "Set to true to have a program specified in command handle webcal URLs"
+msgstr "روی درست تنظیم کنید تا برنامه‌ی مشخص شده در خط فرمان نشانی‌های اینترنتی تقویم وبی را کنترل کند"
+
+#: evolution-webcal.schemas.in.in.h:4
+msgid "True if the program to handle this URL should be run in a terminal"
+msgstr "درست یعنی برنامه‌ای که با این نشانی اینترنتی کار می‌کند باید در پایانه اجرا شود"
+
+#: evolution-webcal.schemas.in.in.h:5
+msgid "URL handler for webcal uris"
+msgstr "متصدی نشانی‌های اینترنتی برای نشانی‌های اینترنتی تقویم وبی"
+
+#: src/evolution-webcal-main.c:53
+#, c-format
+msgid ""
+"There was an error parsing the calendar, \"%s\". Please verify that it is a "
+"valid calendar, and try again."
+msgstr "هنگام تجزیه‌ی تقویم «%s» خطایی رخ داد. لطفاً تحقیق کنید که تقویم معتبر است، و دوباره امتحان کنید."
+
+#: src/evolution-webcal-main.c:58
+msgid "Error Parsing Calendar"
+msgstr "خطا در تجزیه‌ی تقویم"
+
+#: src/evolution-webcal-main.c:125
+#, c-format
+msgid "Access to the calendar, \"%s\", is forbidden."
+msgstr "دستیابی به تقویم «%s» ممنوع است."
+
+#: src/evolution-webcal-main.c:130
+#, c-format
+msgid "The calendar, \"%s\", was not found on the server."
+msgstr "تقویم «%s» روی کارگزار پیدا نشد."
+
+#: src/evolution-webcal-main.c:135
+#, c-format
+msgid "There was an internal server error while trying to load \"%s\"."
+msgstr "هنگام تلاش برای بارکردن «%s» یک خطای داخلی کارگزار رخ داد."
+
+#: src/evolution-webcal-main.c:140
+#, c-format
+msgid "There was an error loading the calendar, \"%s\"."
+msgstr "هنگام بار کردن تقویم «%s» خطایی رخ داد."
+
+#: src/evolution-webcal-main.c:145
+msgid "Error Loading Calendar"
+msgstr "خطا در بار کردن تقویم"
+
+#: src/evolution-webcal-main.c:176
+#, c-format
+msgid "The URI \"%s\" is invalid."
+msgstr "نشانی اینترنتی «%s» معتبر نیست."
+
+#: src/evolution-webcal-main.c:177
+msgid "Invalid URI Specified"
+msgstr "نشانی اینترنتی نامعتبر"
+
+#: src/evolution-webcal-main.c:223
+msgid "No URI Specified"
+msgstr "هیچ نشانی اینترنتی‌ای تعیین نشده است."
+
+#: src/evolution-webcal-main.c:224
+msgid ""
+"No URI to load was specified. You need to pass the URI of the calendar to "
+"subscribe to, as an argument on the command line."
+msgstr "هیچ نشانی اینترنتی‌ای برای بارکردن تعیین نشده است. باید نشانی اینترنتی تقویم را در خط فرمان به شکل آرگومان رد کنید."
+
+#: src/evolution-webcal-notify.c:270
+#, c-format
+msgid "No events or tasks were found in the calendar \"%s\"."
+msgstr "هیچ رویداد یا تکلیفی در تقویم «%s» پیدا نشد."
+
+#: src/evolution-webcal-notify.c:273
+msgid "<b>No Tasks or Events Found</b>"
+msgstr "<b>هیچ رویداد یا تکلیفی پیدا نشد</b>"
+
+#: src/evolution-webcal-notify.c:329
+#, c-format
+msgid ""
+"You are already subscribed to the calendar \"%s\". Please subscribe to "
+"another calendar."
+msgstr "شما همین حالا هم آبونه‌ی تقویم «%s» هستید. لطفاً آبونه‌ی تقویم دیگری شوید."
+
+#: src/evolution-webcal-notify.c:332
+msgid "<b>Already Subscribed</b>"
+msgstr "<b>قبلاً آبونه شده</b>"
+
+#: src/evolution-webcal-notify.c:357
+msgid "Subscribe to Calendar"
+msgstr "آبونه‌ی تقویم شوید"
+
+#: src/evolution-webcal-notify.c:402
+msgid "_Subscribe"
+msgstr "آبون_ه"
+
+#. Description
+#: src/evolution-webcal-notify.c:441
+msgid "No Description"
+msgstr "بدون شرح"
+
+#. Refresh entry label
+#: src/evolution-webcal-notify.c:459
+msgid "_Refresh Every:"
+msgstr "نوسا_زی هر:"
+
+#. Color picker label
+#: src/evolution-webcal-notify.c:465
+msgid "C_olor:"
+msgstr "رن_گ"
+
+#: src/evolution-webcal-notify.c:494
+msgid "Days"
+msgstr "روز"
+
+#: src/evolution-webcal-notify.c:498
+msgid "Hours"
+msgstr "ساعت"
+
+#: src/evolution-webcal-notify.c:502
+msgid "Minutes"
+msgstr "دقیقه"
+
+#: src/evolution-webcal-notify.c:506
+msgid "Weeks"
+msgstr "هفته"

@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="epiphany-EphyContentPolicy">
+<refmeta>
+<refentrytitle>EphyContentPolicy</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>EPIPHANY Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>EphyContentPolicy</refname><refpurpose></refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+#define     <link linkend="EPHY-CONTENT-POLICY-CONTRACTID--CAPS">EPHY_CONTENT_POLICY_CONTRACTID</link>
+#define     <link linkend="EPHY-CONTENT-POLICY-CLASSNAME--CAPS">EPHY_CONTENT_POLICY_CLASSNAME</link>
+#define     <link linkend="EPHY-CONTENT-POLICY-CID--CAPS">EPHY_CONTENT_POLICY_CID</link>
+</synopsis>
+</refsynopsisdiv>
+
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+
+</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="EPHY-CONTENT-POLICY-CONTRACTID--CAPS"/>EPHY_CONTENT_POLICY_CONTRACTID</title>
+<indexterm><primary>EPHY_CONTENT_POLICY_CONTRACTID</primary></indexterm><programlisting>#define EPHY_CONTENT_POLICY_CONTRACTID	"@gnome.org/projects/epiphany/epiphany-content-policy;1"
+</programlisting>
+<para>
+
+</para></refsect2>
+<refsect2>
+<title><anchor id="EPHY-CONTENT-POLICY-CLASSNAME--CAPS"/>EPHY_CONTENT_POLICY_CLASSNAME</title>
+<indexterm><primary>EPHY_CONTENT_POLICY_CLASSNAME</primary></indexterm><programlisting>#define EPHY_CONTENT_POLICY_CLASSNAME	"Epiphany Content Policy Class"
+</programlisting>
+<para>
+
+</para></refsect2>
+<refsect2>
+<title><anchor id="EPHY-CONTENT-POLICY-CID--CAPS"/>EPHY_CONTENT_POLICY_CID</title>
+<indexterm><primary>EPHY_CONTENT_POLICY_CID</primary></indexterm><programlisting>#define     EPHY_CONTENT_POLICY_CID</programlisting>
+<para>
+
+</para></refsect2>
+
+</refsect1>
+
+
+
+
+</refentry>

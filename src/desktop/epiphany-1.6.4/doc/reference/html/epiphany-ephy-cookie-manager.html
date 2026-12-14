@@ -1,0 +1,71 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>ephy-cookie-manager</title><meta name="generator" content="DocBook XSL Stylesheets V1.66.1"><link rel="start" href="index.html" title="Epiphany Reference Manual"><link rel="up" href="ch02.html" title="Incomplete"><link rel="prev" href="ch02.html" title="Incomplete"><link rel="next" href="epiphany-ephy-password-manager.html" title="ephy-password-manager"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="ch01.html" title="Epiphany"><link rel="chapter" href="ch02.html" title="Incomplete"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="ch02.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="ch02.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">Epiphany Reference Manual</th><td><a accesskey="n" href="epiphany-ephy-password-manager.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="epiphany-ephy-cookie-manager"></a><div class="titlepage"></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">ephy-cookie-manager</span></h2><p>ephy-cookie-manager &#8212; </p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+
+
+#define     <a href="epiphany-ephy-cookie-manager.html#EPHY-COOKIE-MANAGER-IFACE--CAPS">EPHY_COOKIE_MANAGER_IFACE</a>       (k)
+#define     <a href="epiphany-ephy-cookie-manager.html#EPHY-IS-COOKIE-MANAGER-IFACE--CAPS">EPHY_IS_COOKIE_MANAGER_IFACE</a>    (k)
+#define     <a href="epiphany-ephy-cookie-manager.html#EPHY-TYPE-COOKIE--CAPS">EPHY_TYPE_COOKIE</a>
+EphyCookie* <a href="epiphany-ephy-cookie-manager.html#ephy-cookie-new">ephy_cookie_new</a>                 (void);
+EphyCookie* <a href="epiphany-ephy-cookie-manager.html#ephy-cookie-copy">ephy_cookie_copy</a>                (const EphyCookie *cookie);
+void        <a href="epiphany-ephy-cookie-manager.html#ephy-cookie-free">ephy_cookie_free</a>                (EphyCookie *cookie);
+GType       <a href="epiphany-ephy-cookie-manager.html#ephy-cookie-manager-get-type">ephy_cookie_manager_get_type</a>    (void);
+GList*      <a href="epiphany-ephy-cookie-manager.html#ephy-cookie-manager-list-cookies">ephy_cookie_manager_list_cookies</a>
+                                            (EphyCookieManager *manager);
+void        <a href="epiphany-ephy-cookie-manager.html#ephy-cookie-manager-remove-cookie">ephy_cookie_manager_remove_cookie</a>
+                                            (EphyCookieManager *manager,
+                                             const EphyCookie *cookie);
+void        <a href="epiphany-ephy-cookie-manager.html#ephy-cookie-manager-clear">ephy_cookie_manager_clear</a>       (EphyCookieManager *manager);
+
+</pre></div><div class="refsect1" lang="en"><a name="id2585898"></a><h2>Description</h2><p>
+
+</p></div><div class="refsect1" lang="en"><a name="id2585908"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2585913"></a><h3><a name="EPHY-COOKIE-MANAGER-IFACE--CAPS"></a>EPHY_COOKIE_MANAGER_IFACE()</h3><a class="indexterm" name="id2585922"></a><pre class="programlisting">#define EPHY_COOKIE_MANAGER_IFACE(k)		(G_TYPE_CHECK_CLASS_CAST((k), EPHY_TYPE_COOKIE_MANAGER, EphyCookieManagerIface))
+</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>k</tt></i> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2590129"></a><h3><a name="EPHY-IS-COOKIE-MANAGER-IFACE--CAPS"></a>EPHY_IS_COOKIE_MANAGER_IFACE()</h3><a class="indexterm" name="id2590140"></a><pre class="programlisting">#define EPHY_IS_COOKIE_MANAGER_IFACE(k)		(G_TYPE_CHECK_CLASS_TYPE ((k), EPHY_TYPE_COOKIE_MANAGER))
+</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>k</tt></i> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2590167"></a><h3><a name="EPHY-TYPE-COOKIE--CAPS"></a>EPHY_TYPE_COOKIE</h3><a class="indexterm" name="id2590175"></a><pre class="programlisting">#define EPHY_TYPE_COOKIE			(ephy_cookie_get_type ())
+</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2590186"></a><h3><a name="ephy-cookie-new"></a>ephy_cookie_new ()</h3><a class="indexterm" name="id2590194"></a><pre class="programlisting">EphyCookie* ephy_cookie_new                 (void);</pre><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> a new <span class="type">EphyCookie</span>.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2590231"></a><h3><a name="ephy-cookie-copy"></a>ephy_cookie_copy ()</h3><a class="indexterm" name="id2590239"></a><pre class="programlisting">EphyCookie* ephy_cookie_copy                (const EphyCookie *cookie);</pre><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>cookie</tt></i> :</span></td><td> a <span class="type">EphyCookie</span>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> a copy of <i class="parameter"><tt>cookie</tt></i>.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2596278"></a><h3><a name="ephy-cookie-free"></a>ephy_cookie_free ()</h3><a class="indexterm" name="id2596286"></a><pre class="programlisting">void        ephy_cookie_free                (EphyCookie *cookie);</pre><p>
+Frees <i class="parameter"><tt>cookie</tt></i>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>cookie</tt></i> :</span></td><td> a <span class="type">EphyCookie</span>
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2596333"></a><h3><a name="ephy-cookie-manager-get-type"></a>ephy_cookie_manager_get_type ()</h3><a class="indexterm" name="id2596344"></a><pre class="programlisting">GType       ephy_cookie_manager_get_type    (void);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2596373"></a><h3><a name="ephy-cookie-manager-list-cookies"></a>ephy_cookie_manager_list_cookies ()</h3><a class="indexterm" name="id2596384"></a><pre class="programlisting">GList*      ephy_cookie_manager_list_cookies
+                                            (EphyCookieManager *manager);</pre><p>
+Lists all cookies in the cookies database.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>manager</tt></i> :</span></td><td> the <span class="type">EphyCookieManager</span>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the cookies list
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2596439"></a><h3><a name="ephy-cookie-manager-remove-cookie"></a>ephy_cookie_manager_remove_cookie ()</h3><a class="indexterm" name="id2596450"></a><pre class="programlisting">void        ephy_cookie_manager_remove_cookie
+                                            (EphyCookieManager *manager,
+                                             const EphyCookie *cookie);</pre><p>
+Removes <i class="parameter"><tt>cookie</tt></i> from the cookies database. You must free <i class="parameter"><tt>cookie</tt></i> yourself.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>manager</tt></i> :</span></td><td> the <span class="type">EphyCookieManager</span>
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>cookie</tt></i> :</span></td><td> a <span class="type">EphyCookie</span>
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2586091"></a><h3><a name="ephy-cookie-manager-clear"></a>ephy_cookie_manager_clear ()</h3><a class="indexterm" name="id2586100"></a><pre class="programlisting">void        ephy_cookie_manager_clear       (EphyCookieManager *manager);</pre><p>
+Clears the cookies database.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>manager</tt></i> :</span></td><td> the <span class="type">EphyCookieManager</span>
+</td></tr></tbody></table></div></div></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="ch02.html"><b>&lt;&lt; Incomplete</b></a></td><td align="right"><a accesskey="n" href="epiphany-ephy-password-manager.html"><b>ephy-password-manager &gt;&gt;</b></a></td></tr></table></body></html>

@@ -1,0 +1,23 @@
+/* XPM */
+/** test.xpm **/
+static char *test[] = {
+"12 14 4 1",
+"  c None",
+"X c #FFFFFF",
+"R c Red",
+"B c #0000FF",
+"    RRBB    ",
+"XXXXXXXXXXXX",
+"XXXXXXXXXXXX",
+"XX  RRBB    ",
+"XX  RRBB    ",
+"XX  RRBB    ",
+"XXXXXXXXXXXX",
+"XXXXXXXXXXXX",
+"    RRBB  XX",
+"    RRBB  XX",
+"    RRBB  XX",
+"XXXXXXXXXXXX",
+"XXXXXXXXXXXX",
+"    RRBB    ",
+};

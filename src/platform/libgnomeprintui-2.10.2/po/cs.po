@@ -1,0 +1,580 @@
+# Czech translation of libgnomeprintui.
+# Copyright (C) 2002 Free Software Foundation
+# Copyright (C) 2004, 2005 Miloslav Trmac <mitr@volny.cz>
+# This file is distributed under the same license as the libgnomeprintui package.
+# Michal Bukovjan <bukm@centrum.cz>, 2002.
+# Miloslav Trmac <mitr@volny.cz>, 2003, 2004, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: libgnomeprintui VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-03-23 13:01-0500\n"
+"PO-Revision-Date: 2005-01-20 20:03+0100\n"
+"Last-Translator: Miloslav Trmac <mitr@volny.cz>\n"
+"Language-Team: Czech <cs@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:128
+msgid "Text"
+msgstr "Text"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:129
+msgid "Text to render"
+msgstr "Text, který vykreslit"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:148
+#: libgnomeprintui/gnome-canvas-hacktext.c:149
+msgid "Glyphlist"
+msgstr "Seznam glyphů"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:155
+#: libgnomeprintui/gnome-canvas-hacktext.c:163
+msgid "Color"
+msgstr "Barva"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:156
+msgid "Text color, as string"
+msgstr "Barva textu, jako řetězec"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:164
+msgid "Text color, as an R/G/B/A combined integer"
+msgstr "Barva textu, jako celé číslo kombinující R/G/B/A"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:171
+msgid "Font"
+msgstr "Písmo"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:172
+msgid "Font as a GnomeFont struct"
+msgstr "Písmo jako struct GnomeFont"
+
+#. Family frame
+#: libgnomeprintui/gnome-font-dialog.c:164
+#: libgnomeprintui/gnome-font-dialog.c:199
+msgid "Font family"
+msgstr "Rodina písma"
+
+#: libgnomeprintui/gnome-font-dialog.c:200
+msgid "The list of font families available"
+msgstr "Seznam dostupných rodin písma"
+
+#. Style frame
+#: libgnomeprintui/gnome-font-dialog.c:209
+msgid "Style"
+msgstr "Styl"
+
+#: libgnomeprintui/gnome-font-dialog.c:250
+msgid "Font style"
+msgstr "Styl písma"
+
+#: libgnomeprintui/gnome-font-dialog.c:251
+msgid "The list of styles available for the selected font family"
+msgstr "Seznam dostupných stylů pro vybranou rodinu písma"
+
+#: libgnomeprintui/gnome-font-dialog.c:281
+msgid "Font _size:"
+msgstr "Veliko_st písma:"
+
+#: libgnomeprintui/gnome-font-dialog.c:773
+msgid "This font does not have sample"
+msgstr "Toto písmo nemá vzorek"
+
+#: libgnomeprintui/gnome-font-dialog.c:880
+msgid "Font Preview"
+msgstr "Náhled písma"
+
+#: libgnomeprintui/gnome-font-dialog.c:881
+msgid "Displays some example text in the selected font"
+msgstr "Zobrazí ukázku textu ve vybraném písmu"
+
+#: libgnomeprintui/gnome-font-dialog.c:896
+msgid "Font Selection"
+msgstr "Výběr písma"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:252
+msgid "Default Settings"
+msgstr "Implicitní nastavení"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:278
+msgid "Image showing pages being printed in duplex."
+msgstr "Obrázek zobrazující strany tisknuté oboustranně."
+
+#: libgnomeprintui/gnome-print-config-dialog.c:282
+msgid "_Duplex"
+msgstr "_Oboustranně"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:288
+msgid "Pages are printed in duplex."
+msgstr "Strany jsou tisknuty oboustranně."
+
+#: libgnomeprintui/gnome-print-config-dialog.c:296
+msgid ""
+"Image showing the second page of a duplex printed sequence to be printed "
+"upside down."
+msgstr ""
+"Obrázek zobrazující druhou stranu oboustranně tisknuté posloupnosti "
+"vytištěnou vzhůru nohama."
+
+#: libgnomeprintui/gnome-print-config-dialog.c:301
+msgid "_Tumble"
+msgstr "_Převrátit"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:307
+msgid ""
+"If copies of the document are printed in duplex, the second page is flipped "
+"upside down,"
+msgstr ""
+"Jestli mají být kopie dokumentu tištěny oboustranně, druhá strana otočená "
+"vzhůru nohama,"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:327
+msgid "_Printing Time:"
+msgstr "_Čas tisku:"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:353
+#: libgnomeprintui/gnome-print-dialog.c:389
+msgid "Error while loading printer configuration"
+msgstr "Chyba při načítání nastavení tiskárny"
+
+#: libgnomeprintui/gnome-print-copies.c:261
+msgid "Copies"
+msgstr "Kopie"
+
+#: libgnomeprintui/gnome-print-copies.c:274
+msgid "N_umber of copies:"
+msgstr "Počet _kopií"
+
+#: libgnomeprintui/gnome-print-copies.c:292
+msgid ""
+"Image showing the collation sequence when multiple copies of the document "
+"are printed"
+msgstr "Obrázek ukazující způsob řazení, pokud je tištěno více kopií dokumentu"
+
+#: libgnomeprintui/gnome-print-copies.c:294
+msgid "_Collate"
+msgstr "Řa_zení"
+
+#: libgnomeprintui/gnome-print-copies.c:299
+msgid ""
+"If copies of the document are printed separately, one after another, rather "
+"than being interleaved"
+msgstr ""
+"Jestli mají být kopie dokumentu tištěny odděleně, jedna po druhé, místo aby "
+"byly promíchány"
+
+#: libgnomeprintui/gnome-print-dialog.c:199
+msgid "Print Range"
+msgstr "Rozsah tisku"
+
+#: libgnomeprintui/gnome-print-dialog.c:246
+msgid "_All"
+msgstr "Vš_e"
+
+#: libgnomeprintui/gnome-print-dialog.c:268
+msgid "_Selection"
+msgstr "_Výběr"
+
+#: libgnomeprintui/gnome-print-dialog.c:345
+#: libgnomeprintui/gnome-print-job-preview.c:2206
+msgid "Job"
+msgstr "Úloha"
+
+#: libgnomeprintui/gnome-print-dialog.c:372
+#: libgnomeprintui/gpaui/gpa-printer-selector.c:166
+msgid "Printer"
+msgstr "Tiskárna"
+
+#: libgnomeprintui/gnome-print-dialog.c:382
+msgid "Paper"
+msgstr "Papír"
+
+#: libgnomeprintui/gnome-print-dialog.c:396
+msgid "Gnome Print Dialog"
+msgstr "Dialog pro tisk z prostředí GNOME"
+
+#: libgnomeprintui/gnome-print-dialog.c:546
+msgid "_From:"
+msgstr "_Od:"
+
+#: libgnomeprintui/gnome-print-dialog.c:559
+msgid "Sets the start of the range of pages to be printed"
+msgstr "Nastaví počátek rozsahu stránek k tisku"
+
+#: libgnomeprintui/gnome-print-dialog.c:561
+msgid "_To:"
+msgstr "_Do:"
+
+#: libgnomeprintui/gnome-print-dialog.c:574
+msgid "Sets the end of the range of pages to be printed"
+msgstr "Nastaví konec rozsahu stránek k tisku"
+
+#: libgnomeprintui/gnome-print-job-preview.c:531
+msgid "No visible output was created."
+msgstr "Nebyl vytvořen žádný viditelný výstup."
+
+#: libgnomeprintui/gnome-print-job-preview.c:1534
+msgid "all"
+msgstr "vše"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2198
+#: libgnomeprintui/gnome-print-job-preview.c:2199
+msgid "Number of pages horizontally"
+msgstr "Počet stran vodorovně"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2202
+#: libgnomeprintui/gnome-print-job-preview.c:2203
+msgid "Number of pages vertically"
+msgstr "Počet stran svisle"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2206
+msgid "Print job"
+msgstr "Vytisknout úlohu"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2278
+msgid "Print"
+msgstr "Vytisknout"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2278
+msgid "Prints the current file"
+msgstr "Vytiskne aktuální soubor"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2279
+msgid "Close"
+msgstr "Zavřít"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2279
+msgid "Closes print preview window"
+msgstr "Zavře okno s náhledem tisku"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2286
+msgid "Cut"
+msgstr "Vyjnout"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2287
+msgid "Copy"
+msgstr "Kopírovat"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2288
+msgid "Paste"
+msgstr "Vložit"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2296
+msgid "Undo"
+msgstr "Zpět"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2296
+msgid "Undo the last action"
+msgstr "Vrátit zpět poslední akci"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2297
+msgid "Redo"
+msgstr "Znovu"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2297
+msgid "Redo the undone action"
+msgstr "Zopakovat vrácenou akci"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2306
+msgid "First"
+msgstr "První"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2306
+msgid "Shows the first page"
+msgstr "Zobrazí první stranu"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2307
+msgid "Previous"
+msgstr "Předchozí"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2307
+msgid "Shows previous page"
+msgstr "Zobrazí předchozí stranu"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2308
+msgid "Next"
+msgstr "Následující"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2308
+msgid "Shows the next page"
+msgstr "Zobrazí následující stranu"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2309
+msgid "Last"
+msgstr "Poslední"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2309
+msgid "Shows the last page"
+msgstr "Zobrazí poslední stranu"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2319
+#, no-c-format
+msgid "100%"
+msgstr "100%"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2319
+msgid "Zooms 1:1"
+msgstr "Zvětší na poměr 1:1"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2320
+msgid "Zoom to fit"
+msgstr "Přizpůsobit zvětšení"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2320
+msgid "Zooms to fit the whole page"
+msgstr "Přizpůsobí velikost náhledu celé straně"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2321
+msgid "Zoom in"
+msgstr "Zvětšit"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2321
+msgid "Zooms the page in"
+msgstr "Přiblíží stranu"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2322
+msgid "Zoom out"
+msgstr "Zmenšit"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2322
+msgid "Zooms the page out"
+msgstr "Oddálí stranu"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2331
+msgid "Show multiple pages"
+msgstr "Zobrazovat více stran"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2332
+msgid "Edit"
+msgstr "Upravit"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2333
+msgid "Use theme"
+msgstr "Používat téma"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2333
+msgid "Use _theme colors for content"
+msgstr "Používat pro obsah barvy _tématu"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2356
+msgid "Page Preview"
+msgstr "Náhled stránky"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2357
+msgid "The preview of a page in the document to be printed"
+msgstr "Náhled stránky v dokumentu k tisku"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2381
+msgid "_Page: "
+msgstr "Stránk_a: "
+
+#. xgettext : There are a set of labels and a GtkEntry of the form _Page: <entry> of {total pages}
+#: libgnomeprintui/gnome-print-job-preview.c:2389
+msgid "of"
+msgstr "z"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2396
+msgid "Page total"
+msgstr "Celkem stránek"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2397
+msgid "The total number of pages in the document"
+msgstr "Celkový počet stránek v dokumentu"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2516
+msgid "Gnome Print Preview"
+msgstr "Náhled tisku z prostředí GNOME"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:443
+msgid "Paper and Layout"
+msgstr "Papír a vzhled"
+
+#. Paper size selector
+#: libgnomeprintui/gnome-print-paper-selector.c:460
+msgid "Paper _size:"
+msgstr "_Formát papíru:"
+
+#. Custom paper Width
+#: libgnomeprintui/gnome-print-paper-selector.c:471
+msgid "_Width:"
+msgstr "Šíř_ka:"
+
+#. Custom paper Height
+#: libgnomeprintui/gnome-print-paper-selector.c:485
+msgid "_Height:"
+msgstr "_Výška:"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:503
+msgid "Metric selector"
+msgstr "Výběr metriky"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:504
+msgid ""
+"Specifies the metric to use when setting the width and height of the paper"
+msgstr "Udává, jakou metriku použít při stanovení šířky a výšky papíru"
+
+#. Feed orientation
+#: libgnomeprintui/gnome-print-paper-selector.c:507
+msgid "_Feed orientation:"
+msgstr "Orientace po_davače:"
+
+#. Page orientation
+#: libgnomeprintui/gnome-print-paper-selector.c:521
+msgid "Page _orientation:"
+msgstr "_Orientace stránky:"
+
+#. Layout
+#: libgnomeprintui/gnome-print-paper-selector.c:532
+msgid "_Layout:"
+msgstr "_Rozvržení:"
+
+#. Paper source
+#: libgnomeprintui/gnome-print-paper-selector.c:543
+msgid "Paper _tray:"
+msgstr "_Podavač papíru:"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:557
+#: libgnomeprintui/gnome-print-paper-selector.c:571
+msgid "Preview"
+msgstr "Náhled"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:572
+msgid "Preview of the page size, orientation and layout"
+msgstr "Náhled velikosti, orientace a rozvržení stránky"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:578
+msgid "Margins"
+msgstr "Okraje"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:612
+msgid "Top"
+msgstr "Nahoře"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:615
+msgid "Bottom"
+msgstr "Dole"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:618
+msgid "Left"
+msgstr "Vlevo"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:621
+msgid "Right"
+msgstr "Vpravo"
+
+#: libgnomeprintui/gnome-printer-selector.c:162
+msgid "Co_nfigure"
+msgstr "_Nastavit"
+
+#: libgnomeprintui/gnome-printer-selector.c:171
+msgid "Adjust the settings of the selected printer"
+msgstr "Upravit nastavení vybrané tiskárny"
+
+#: libgnomeprintui/gnome-printer-selector.c:195
+msgid "_Settings:"
+msgstr "Na_stavení:"
+
+#: libgnomeprintui/gnome-printer-selector.c:204
+msgid "_Location:"
+msgstr "_Umístění:"
+
+#: libgnomeprintui/gpaui/gpa-option-menu.c:179
+#: libgnomeprintui/gpaui/gpa-option-menu.c:229
+msgid "No options are defined"
+msgstr "Nejsou definovány žádné volby"
+
+#: libgnomeprintui/gpaui/gpa-print-to-file.c:258
+msgid "Print to _file"
+msgstr "Tisknout do _souboru"
+
+#: libgnomeprintui/gpaui/gpa-printer-selector.c:178
+msgid "State"
+msgstr "Stav"
+
+#: libgnomeprintui/gpaui/gpa-printer-selector.c:185
+msgid "Jobs"
+msgstr "Úlohy"
+
+#: libgnomeprintui/gpaui/gpa-printer-selector.c:192
+msgid "Location"
+msgstr "Umístění"
+
+#: libgnomeprintui/gpaui/gpa-settings-selector.c:180
+msgid "No printer selected"
+msgstr "Není vybrána žádná tiskárna"
+
+#: libgnomeprintui/gpaui/gpa-settings-selector.c:191
+msgid "No settings available"
+msgstr "Není k dispozici žádné nastavení"
+
+#: libgnomeprintui/gpaui/gpa-settings-selector.c:234
+msgid "Add new settings"
+msgstr "Přidat nové nastavení"
+
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:315
+msgid "%"
+msgstr "%"
+
+#. Percent must be first
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:316
+msgid "Pt"
+msgstr "bodů"
+
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:317
+msgid "mm"
+msgstr "mm"
+
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:318
+msgid "cm"
+msgstr "cm"
+
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:319
+msgid "m"
+msgstr "m"
+
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:320
+msgid "in"
+msgstr "palců"
+
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:184
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:532
+#, c-format
+msgid "The specified filename \"%s\" is an existing directory."
+msgstr "Zadaný název souboru \"%s\" je existující adresář."
+
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:203
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:554
+#, c-format
+msgid "Should the file %s be overwritten?"
+msgstr "Má být soubor %s přepsán?"
+
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:248
+msgid "Please specify the location and filename of the output file:"
+msgstr "Zadejte prosím umístění a název souboru výstupu:"
+
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:272
+msgid "All Files"
+msgstr "Všechny soubory"
+
+#~ msgid "Other"
+#~ msgstr "Jiné"
+
+#~ msgid "Type:"
+#~ msgstr "Typ:"
+
+#~ msgid "Comment:"
+#~ msgstr "Komentář:"
+
+#~ msgid "Pr_inter:"
+#~ msgstr "T_iskárna:"
+
+#~ msgid "No printers could be loaded"
+#~ msgstr "Nemohu načíst žádnou tiskárnu"
+
+#~ msgid "<b>Preview</b>"
+#~ msgstr "<b>Náhled</b>"
+
+#~ msgid "<b>Printer</b>"
+#~ msgstr "<b>Tiskárna</b>"

@@ -1,0 +1,695 @@
+# nautilus-cd-burner yn Gymraeg.
+# This file is distributed under the same license as the nautilus-cd-burner
+# package.
+# Dafydd Harries <daf@muse.19inch.net>, 2003 2004.
+# Rhys Jones <rhys@sgwarnog.com>, 2005.
+#
+# [rj] Compatibility == cytunedd.
+# [rj] Wedi gyrru'r cyfan drwy Cysill, 28ain Mai 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: nautilus-cd-burner\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-05-29 09:18+0100\n"
+"PO-Revision-Date: 2005-05-28 13:55+0100\n"
+"Last-Translator: Rhys Jones <rhys@sgwarnog.com>\n"
+"Language-Team: Cymraeg <gnome-cy@www.linux.org.uk>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n == 2) ? 1 : 0;\n"
+
+#: ../burn-extension.c:64
+msgid "Unable to launch the cd burner application"
+msgstr "Ni ellir lansio'r rhaglen llosgi CD"
+
+#: ../burn-extension.c:66
+msgid "Can't launch cd burner"
+msgstr "Ni ellir lansio'r llosgydd CD"
+
+#: ../burn-extension.c:150 ../burn-extension.c:177
+msgid "_Write to Disc..."
+msgstr "_Ysgrifennu at Ddisg..."
+
+#: ../burn-extension.c:151
+msgid "Write disc image to a CD or DVD disc"
+msgstr "Ysgrifennu delwedd disg at ddisg CD neu DVD"
+
+#: ../burn-extension.c:178 ../burn-extension.c:207
+msgid "Write contents to a CD or DVD disc"
+msgstr "Ysgrifennu'r cynnwys at ddisg CD neu DVD"
+
+#: ../burn-extension.c:206 ../cdburn.glade.h:14
+msgid "Write to Disc"
+msgstr "Ysgrifennu at Ddisg"
+
+#: ../nautilus-burn-drive-selection.c:176
+msgid "Unnamed CDROM"
+msgstr "CD-ROM Heb Enw"
+
+#: ../nautilus-burn-drive.c:1225
+#, c-format
+msgid "Unnamed SCSI Drive (%s)"
+msgstr "Gyriant SCSI Heb Enw (%s)"
+
+#: ../nautilus-burn-drive.c:1794
+msgid "File image"
+msgstr "Delwedd ffeil"
+
+#. This fits the "open64" and "open"-like messages
+#: ../nautilus-burn-recorder.c:396
+msgid "The recorder could not be accessed"
+msgstr "Methwyd cyrchu'r recordydd"
+
+#: ../nautilus-burn-recorder.c:399
+msgid "Not enough space available on the disc"
+msgstr "Dim digon o le ar gael ar y ddisg"
+
+#: ../nautilus-burn-recorder.c:402 ../nautilus-burn-recorder.c:405
+#: ../nautilus-burn-recorder.c:471
+msgid "The files selected did not fit on the CD"
+msgstr "Nid oedd y ffeiliau a ddewiswyd yn ffitio ar y CD"
+
+#: ../nautilus-burn-recorder.c:413
+msgid "Unhandled error, aborting"
+msgstr "Gwall heb ei drin, yn terfynu"
+
+#: ../nautilus-burn-recorder.c:458
+msgid "The CD has already been recorded"
+msgstr "Mae'r CD wedi ei recordio eisoes"
+
+#: ../nautilus-burn-recorder.c:475
+msgid ""
+"All audio files must be stereo, 16-bit digital audio with 44100Hz samples"
+msgstr ""
+"Mae'n rhaid i ffeiliau sain fod yn sain stereo digidol efo samplau 44100Hz"
+
+#: ../nautilus-burn-recorder.c:489
+msgid ""
+"The system is too slow to write the CD at this speed. Try a lower speed."
+msgstr ""
+"Mae'r system yn rhy araf i ysgrifennu at CD â'r cyflymder hwn. Ceisiwch "
+"gyflymder is."
+
+#: ../nautilus-burn-recorder.c:655
+msgid "You can only burn 99 tracks on one disc"
+msgstr "Gallwch ond losgi 99 trac ar un disg"
+
+#: ../nautilus-burn-recorder.c:660 ../nautilus-cd-burner.c:849
+msgid "Burning CD"
+msgstr "Yn llosgi CD"
+
+#: ../nautilus-burn-recorder.c:1040
+msgid "Blanking CD"
+msgstr "Yn blancio CD"
+
+#: ../cdburn.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: ../cdburn.glade.h:2
+msgid "<b>After Writing</b>"
+msgstr "<b>Ar Ôl Ysgrifennu</b>"
+
+#: ../cdburn.glade.h:3
+msgid "<b>Information</b>"
+msgstr "<b>Gwybodaeth</b>"
+
+#: ../cdburn.glade.h:4
+msgid "<b>Write Options</b>"
+msgstr "<b>Opsiynau Ysgrifennu</b>"
+
+#: ../cdburn.glade.h:5
+msgid "<big><b>Writing files to disc progress</b></big>"
+msgstr "<big><b>Cynnydd ysgrifennu ffeiliau at ddisg</b></big>"
+
+#: ../cdburn.glade.h:6
+msgid "<i>Initializing...</i>"
+msgstr "<i>Ymgychwyn...</i>"
+
+#: ../cdburn.glade.h:7
+msgid "Data size:"
+msgstr "Maint data:"
+
+#: ../cdburn.glade.h:8
+msgid "Disc _name:"
+msgstr "_Enw'r disc:"
+
+#: ../cdburn.glade.h:9
+msgid "E_ject disc"
+msgstr "_Allfwrw'r disg"
+
+#: ../cdburn.glade.h:10
+msgid "Label to identify disc"
+msgstr "Label er mwyn adnabod y disg"
+
+#: ../cdburn.glade.h:11
+msgid "Select the speed to use for the write"
+msgstr "Dewiswch y cyflymder i'w ddefnyddio er mwyn ysgrifennu"
+
+#: ../cdburn.glade.h:12
+msgid ""
+"Selected files are to be written to a CD or DVD disc. This operation may "
+"take a long time, depending on data size and write speed."
+msgstr ""
+"Caiff y ffeiliau dewisedig eu hysgrifennu at ddisg CD neu DVD. Gall y "
+"weithred hon gymryd amser hir, yn dibynnu at faint y data a'r cyflymder "
+"ysgrifennu."
+
+#: ../cdburn.glade.h:13
+msgid "Write _speed:"
+msgstr "_Cyflymder ysgrifennu:"
+
+#: ../cdburn.glade.h:15
+msgid "Writing Files to Disc Progress"
+msgstr "Cynnydd Ysgrifennu Ffeiliau at Ddisg"
+
+#: ../cdburn.glade.h:16
+msgid "_Dummy write"
+msgstr "Ysgrifennu _ffug"
+
+#: ../cdburn.glade.h:17
+msgid "_Reuse these files for another disc"
+msgstr "_Ailddefnyddio'r ffeiliau hyn ar gyfer CD arall"
+
+#: ../cdburn.glade.h:18
+msgid "_Write"
+msgstr "_Ysgrifennu"
+
+#: ../cdburn.glade.h:19
+msgid "_Write disc to:"
+msgstr "_Ysgrifennu disg at:"
+
+#: ../make-iso.c:109 ../make-iso.c:811
+msgid "The operation was cancelled by the user."
+msgstr "Diddymwyd y weithred gan y defnyddiwr."
+
+#: ../make-iso.c:292
+msgid "Disable Microsoft Windows compatibility?"
+msgstr "Analluogi cytunedd Microsoft Windows?"
+
+#: ../make-iso.c:294
+msgid ""
+"Some files don't have a suitable name for a Windows-compatible CD.\n"
+"Do you want to continue with Windows compatibility disabled?"
+msgstr ""
+"Mae gan rhai ffeiliau enwau nad ydynt yn addas ar gyfer CD sy'n gytûn â\n"
+"Windows. Ydych chi am fynd ymlaen gyda chytunedd Windows wedi ei analluogi?"
+
+#: ../make-iso.c:295
+msgid "Windows compatibility"
+msgstr "Cyfaddaster Windows"
+
+#: ../make-iso.c:584 ../make-iso.c:594
+msgid "Incorrectly encoded string."
+msgstr "Llinyn wedi ei amgodio'n anghywir."
+
+#: ../make-iso.c:603
+msgid "There is no space left on the device."
+msgstr "Dim lle ar ôl ar y ddyfais."
+
+#: ../make-iso.c:613
+msgid "File too large for filesystem."
+msgstr "Ffeil rhy fawr i'r system ffeiliau."
+
+#: ../make-iso.c:699
+msgid "The label for the image is too long."
+msgstr "Label y ddelwedd yn rhy hir."
+
+#: ../make-iso.c:716
+#, c-format
+msgid "Unable to create temporary directory: %s."
+msgstr "Methu creu cyfeiriadur dros dro: %s."
+
+#: ../make-iso.c:731
+#, c-format
+msgid "Unable to create temporary file: %s."
+msgstr "Methu creu ffeil dros dro: %s."
+
+#: ../make-iso.c:747
+msgid "There are no files to write to disc."
+msgstr "Does dim ffeiliau i'w hysgrifennu at y disg."
+
+#: ../make-iso.c:793
+#, c-format
+msgid "Could not run sub process: %s."
+msgstr "Methu rhedeg is-broses: %s."
+
+#: ../make-iso.c:832
+#, c-format
+msgid ""
+"The selected location does not have enough space to store the disc image (%"
+"ld MiB needed)."
+msgstr ""
+"Does gan y lleoliad sydd wedi dewis ddim digon o le i storio'r ddelwedd disg "
+"(mae angen %ld MiB)."
+
+#: ../make-iso.c:871
+msgid "Creating CD image"
+msgstr "Yn creu'r ddelwedd CD"
+
+#: ../make-iso.c:887
+#, c-format
+msgid "Command failed: %s"
+msgstr "Gorchymyn wedi methu: %s"
+
+#: ../make-iso.c:938
+msgid "Unknown error"
+msgstr "Gwall anhysbys"
+
+#: ../make-iso.c:979
+msgid " (invalid Unicode)"
+msgstr " (Unicode annilys)"
+
+#: ../make-iso.c:1067
+msgid "Not a valid CD image."
+msgstr "Nid yw'n ddelwedd CD dilys."
+
+#: ../nautilus-cd-burner.c:251
+msgid "Preparing to write CD"
+msgstr "Yn paratoi i ysgrifennu CD"
+
+#: ../nautilus-cd-burner.c:253
+msgid "Preparing to write DVD"
+msgstr "Yn paratoi i ysgrifennu DVD"
+
+#: ../nautilus-cd-burner.c:258
+msgid "Writing CD"
+msgstr "Yn ysgrifennu CD"
+
+#: ../nautilus-cd-burner.c:260
+msgid "Writing DVD"
+msgstr "Yn ysgrifennu DVD"
+
+#: ../nautilus-cd-burner.c:265
+msgid "Fixating CD"
+msgstr "Yn sefydlogi CD"
+
+#: ../nautilus-cd-burner.c:267
+msgid "Fixating DVD"
+msgstr "Yn sefydlogi DVD"
+
+#: ../nautilus-cd-burner.c:272
+msgid "Erasing CD"
+msgstr "Yn dileu CD"
+
+#: ../nautilus-cd-burner.c:274
+msgid "Erasing DVD"
+msgstr "Yn dileu DVD"
+
+#: ../nautilus-cd-burner.c:305
+msgid "Please make sure another application is not using the drive."
+msgstr "Sicrhewch nad oes rhaglen arall yn defnyddio'r gyriant."
+
+#: ../nautilus-cd-burner.c:306
+msgid "Drive is busy"
+msgstr "Gyriant yn brysur"
+
+#: ../nautilus-cd-burner.c:308
+#, c-format
+msgid ""
+"Please put a rewritable or blank disc, with at least %d MiB free, into the "
+"drive."
+msgstr ""
+"Rhowch ddisg wag, neu un gellir ei ail-ysgrifennu, gydag o leiaf %d MiB yn "
+"rhydd, i mewn i'r gyriant."
+
+#: ../nautilus-cd-burner.c:310
+msgid "Insert rewritable or blank disc"
+msgstr "Rhowch ddisg wag, neu un gellir ei ail-ysgrifennu"
+
+#: ../nautilus-cd-burner.c:312
+#, c-format
+msgid "Please put a blank disc, with at least %d MiB free, into the drive."
+msgstr "Rhowch ddisg wag, gydag o leiaf %d MiB yn rhydd, i mewn i'r gyriant."
+
+#: ../nautilus-cd-burner.c:314
+msgid "Insert blank disc"
+msgstr "Rhowch gyfrwng gwag i mewn"
+
+#: ../nautilus-cd-burner.c:316
+#, c-format
+msgid ""
+"Please replace the disc in the drive with a rewritable or blank disc, with "
+"at least %d MiB free."
+msgstr ""
+"Yn lle'r un sydd yno'n barod, rhowch ddisg wag, neu un gellir ei ail-"
+"ysgrifennu, gydag o leiaf %d MiB yn rhydd, i mewn i'r gyriant."
+
+#: ../nautilus-cd-burner.c:318
+msgid "Reload rewritable or blank disc"
+msgstr "Ail-lwytho disg wag, neu un gellir ei ail-ysgrifennu"
+
+#: ../nautilus-cd-burner.c:320
+#, c-format
+msgid ""
+"Please replace the disc in the drive with a blank disc, with at least %d MiB "
+"free."
+msgstr ""
+"Rhowch ddisg wag, gydag o leiaf %d MiB yn rhydd, i mewn i'r gyriant yn lle'r "
+"un sydd yno'n barod."
+
+#: ../nautilus-cd-burner.c:322
+msgid "Reload blank disc"
+msgstr "Ail-lwytho disg wag"
+
+#: ../nautilus-cd-burner.c:330
+msgid "Retry disc"
+msgstr "Ail-geisio’r disg"
+
+#: ../nautilus-cd-burner.c:368
+msgid "The inserted disc was already written to."
+msgstr "Roedd y disg gafodd ei roi fewn wedi ei ysgrifennu eisoes."
+
+#: ../nautilus-cd-burner.c:369
+msgid "Do you want to insert another disc, or erase this one?"
+msgstr "Ydych chi am roi disg arall i mewn, neu ddileu'r un yma?"
+
+#: ../nautilus-cd-burner.c:371
+msgid "Insert another disc"
+msgstr "Rhowch ddisg arall i mewn"
+
+#: ../nautilus-cd-burner.c:372
+msgid "Erase this disc"
+msgstr "Dileu'r disg"
+
+#: ../nautilus-cd-burner.c:394
+msgid "Disc writing error details"
+msgstr "Manylion gwall ysgrifennu disg"
+
+#: ../nautilus-cd-burner.c:400
+msgid "Detailed error output from cdrecord:"
+msgstr "Allbwn gwall manwl o cdrecord:"
+
+#: ../nautilus-cd-burner.c:441
+#, c-format
+msgid ""
+"There was an error writing to the CD:\n"
+"%s"
+msgstr ""
+"Roedd gwall wrth ysgrifennu i'r CD:\n"
+"%s"
+
+#: ../nautilus-cd-burner.c:442
+msgid "There was an error writing to the CD"
+msgstr "Roedd gwall wrth ysgrifennu i'r CD"
+
+#: ../nautilus-cd-burner.c:443
+msgid "Error writing to CD"
+msgstr "Gwall wrth ysgrifennu i'r CD"
+
+#: ../nautilus-cd-burner.c:449
+msgid "_Details"
+msgstr "_Manylion"
+
+#: ../nautilus-cd-burner.c:580
+#, c-format
+msgid "A file named \"%s\" already exists.  Do you want to overwrite it?"
+msgstr ""
+"Mae ffeil o'r enw \"%s\" yn bodoli eisoes. Ydych chi am ei throsysgrifo?"
+
+#: ../nautilus-cd-burner.c:582
+msgid "Overwrite existing file?"
+msgstr "Trosysgrifo'r ffeil sy'n bodoli eisoes?"
+
+#: ../nautilus-cd-burner.c:591
+msgid "_Overwrite"
+msgstr "_Trosysgrifo"
+
+#: ../nautilus-cd-burner.c:610
+msgid "Choose a filename for the cdrom image"
+msgstr "Dewiswch enw ffeil ar gyfer y ddelwedd CD-ROM"
+
+#: ../nautilus-cd-burner.c:803
+#, c-format
+msgid "You do not have permissions to overwrite that file (%s)."
+msgstr "Nid oes gennych ganiatâd i drosysgrifo'r ffeil hwnnw (%s)."
+
+#: ../nautilus-cd-burner.c:804 ../nautilus-cd-burner.c:817
+#: ../nautilus-cd-burner.c:894
+msgid "File image creation failed"
+msgstr "Methwyd creu delwedd ffeil"
+
+#: ../nautilus-cd-burner.c:816
+#, c-format
+msgid "You do not have permissions to create that file (%s)."
+msgstr "Nid oes gennych ganiatâd i greu 'r ffeil hwnnw (%s)."
+
+#: ../nautilus-cd-burner.c:903
+#, c-format
+msgid "Completed writing %s"
+msgstr "Gorffennwyd ysgrifennu %s"
+
+#: ../nautilus-cd-burner.c:968
+msgid "Complete"
+msgstr "Cyflawn"
+
+#: ../nautilus-cd-burner.c:1029
+msgid "Maximum possible"
+msgstr "Mwyaf posib"
+
+#: ../nautilus-cd-burner.c:1115
+#, c-format
+msgid "%d MiB"
+msgstr "%d MiB"
+
+#.
+#. translators: see strftime man page for meaning of %b, %d and %Y
+#. the maximum length for this field is 32 bytes
+#.
+#: ../nautilus-cd-burner.c:1143
+msgid "Personal Data, %b %d, %Y"
+msgstr "Data Personol, %b %d, %Y"
+
+#: ../nautilus-cd-burner.c:1178
+msgid "Interrupt writing files to disc?"
+msgstr "Atal ysgrifennu'r ffeiliau i ddisg?"
+
+#: ../nautilus-cd-burner.c:1179
+msgid ""
+"Are you sure you want to interrupt the disc write operation? Some optical "
+"media drives may require that you restart the computer to get them working "
+"again."
+msgstr ""
+"Ydych chi'n sicr eich bod chi eisiau diddymu'r ysgrifennu at y disg? Mae "
+"rhai ysgrifenwyr disgiau yn mynnu eich bod chi'n ailgychwyn y cyfrifiadur "
+"cyn iddyn nhw weithio eto."
+
+#: ../nautilus-cd-burner.c:1185 ../nautilus-cd-burner.c:1334
+msgid "Continue"
+msgstr "Mynd Ymlaen"
+
+#: ../nautilus-cd-burner.c:1186
+msgid "Interrupt"
+msgstr "Atal"
+
+#: ../nautilus-cd-burner.c:1240
+#, c-format
+msgid "There was a problem displaying the help contents: %s."
+msgstr "Roedd gwall wrth ddangos cynnwys y cymorth: %s."
+
+#: ../nautilus-cd-burner.c:1241
+msgid "Cannot display help"
+msgstr "Ni ellir dangos cymorth"
+
+#: ../nautilus-cd-burner.c:1280
+msgid "Too many parameters"
+msgstr "Gormod o baramedrau"
+
+#: ../nautilus-cd-burner.c:1281
+msgid "Too many parameters were passed to the application."
+msgstr "Rhoddwyd gormod o baramedrau i'r rhaglen."
+
+#: ../nautilus-cd-burner.c:1306
+#, c-format
+msgid "The file '%s' is not a valid CD image."
+msgstr "Nid yw'r ffeil '%s' yn ddelwedd CD dilys."
+
+#: ../nautilus-cd-burner.c:1329
+msgid "Create disc containing only CD images?"
+msgstr "Creu disg sy'n cynnwys delweddau CD yn unig?"
+
+#: ../nautilus-cd-burner.c:1330
+msgid ""
+"It appears that the disc, when created, will contain only CD images.  Do you "
+"want to continue and write those to the disc?"
+msgstr ""
+"Mae'n ymddangos y bydd y ddisg, ar ôl ei greu, ddim ond yn cynnwys delweddau "
+"CD. Ydych chi am barhau a sgrifennu'r rheiny at y disg?"
+
+#: ../nautilus-cd-burner.c:1348
+#, c-format
+msgid ""
+"The file '%s' is unreadable.  Do you wish to skip this file and continue?"
+msgstr "Methu darllen y ffeil '%s'. Ydych chi am ei sgipio, a pharhau?"
+
+#: ../nautilus-cd-burner.c:1351
+msgid "Skip unreadable file?"
+msgstr "Sgipio ffeil na ellir ei darllen?"
+
+#: ../nautilus-cd-burner.c:1356
+msgid "Skip"
+msgstr "Sgipio"
+
+#: ../nautilus-cd-burner.c:1356
+msgid "Skip All"
+msgstr "Sgipio'r Cyfan"
+
+#: ../nautilus-cd-burner.c:1377
+msgid "No files selected"
+msgstr "Dim ffeiliau wedi eu dewis"
+
+#: ../nautilus-cd-burner.c:1378
+msgid ""
+"You need to copy the files you want to write to disc to the CD/DVD Creator "
+"window. Would you like to open it now?"
+msgstr ""
+"Mae'n rhaid i chi gopïo'r ffeiliau rydych eisiau ysgrifennu i'r CD/DVD i'r "
+"ffenest Creu CD/DVD. A hoffech ei agor e nawr?"
+
+#: ../nautilus-cd-burner.c:1381
+msgid "Open CD/DVD Creator"
+msgstr "Agor Crëwr CD/DVD"
+
+#: ../ncb.schemas.in.h:1
+msgid "Default burn speed"
+msgstr "Cyflymdra llosgi rhagosod"
+
+#: ../ncb.schemas.in.h:2
+msgid "Default speed at which the media will be written."
+msgstr "Y cyflymder rhagosod ar gyfer ysgrifennu at gyfrwng."
+
+#: ../ncb.schemas.in.h:3
+msgid "Directory for the temporary ISO images"
+msgstr "Cyfeiriadur ar gyfer y delweddau ISO dros dro"
+
+#: ../ncb.schemas.in.h:4
+msgid ""
+"Directory used for the temporary ISO images, leave blank to use the default "
+"system temporary directory."
+msgstr ""
+"Y cyfeiriadur a ddefnyddir ar gyfer y delweddau ISO dros dro. Gadewch yn wag "
+"er mwyn defnyddio cyfeiriadur dros dro rhagosod y system."
+
+#: ../ncb.schemas.in.h:5
+msgid "Enable Burnproof option"
+msgstr "Galluogi opsiwn \"Burnproof\""
+
+#: ../ncb.schemas.in.h:6
+msgid "Enable debug"
+msgstr "Galluogi datnamu"
+
+#: ../ncb.schemas.in.h:7
+msgid "Enable overburn"
+msgstr "Galluogi troslosgi"
+
+#: ../ncb.schemas.in.h:8
+msgid "Whether to allow the data to exceed the size of the physical medium."
+msgstr "A ddylid caniatáu i'r data fynd dros faint y cyfrwng corfforol."
+
+#: ../ncb.schemas.in.h:9
+msgid "Whether to enable the debugging for CD Recording."
+msgstr "A ddylid galluogi datnamu ar gyfer recordio CD."
+
+#: ../ncb.schemas.in.h:10
+msgid "Whether to use the Burnproof option available on some recorders."
+msgstr "A ddylid defnyddio'r opsiwn \"Burnproof\" sydd ar gael ar recordwyr."
+
+#~ msgid "*"
+#~ msgstr "*"
+
+#~ msgid "Not enough space"
+#~ msgstr "Dim digon o le"
+
+#~ msgid "Cancel write"
+#~ msgstr "Diddymu ysgrifennu"
+
+#~ msgid "<b>Writing to CD. Please wait.</b>"
+#~ msgstr "<b>Yn ysgrifennu i'r CD. Arhoswch os gwelwch yn dda.</b>"
+
+#~ msgid "Dummy write (debug build)"
+#~ msgstr "Ysgrifennu ffug (adeiladiad datnamu)"
+
+#~ msgid "Eject CD when done"
+#~ msgstr "Bwrw'r CD allan ar ôl gorffen"
+
+#~ msgid "Erase CD"
+#~ msgstr "Dileu'r CD"
+
+#~ msgid "Erase entire contents of CD before writing"
+#~ msgstr "Dileu holl gynnwys y CD cyn ysgrifennu"
+
+#~ msgid "Keep the selected files so that you can use them for another CD"
+#~ msgstr ""
+#~ "Cadw'r ffeiliau a ddewiswyd fel gallwch eu defnyddio ar gyfer CD arall"
+
+#~ msgid "Select a CD writer or image file"
+#~ msgstr "Dewiswch ysgrifennwr CD neu ffeil delwedd"
+
+#~ msgid "Target to write to:"
+#~ msgstr "Y targed i'w ysgrifennu ati:"
+
+#~ msgid "When the write is done, eject the CD tray"
+#~ msgstr "Pan mae'r ysgrifennu drosodd, allfwrw'r hambwrdd CD"
+
+#~ msgid "Please reload the CD in the CD writer."
+#~ msgstr "Ail-lwythwch y CD yn yr ysgrifennwr CD os gwelwch yn dda."
+
+#~ msgid "Reload CD"
+#~ msgstr "Ail-lwytho'r CD"
+
+#~ msgid "Please insert a blank CD in the CD writer."
+#~ msgstr "Rhowch CD gwag yn yr ysgrifennwr CD os gwelwch yn dda."
+
+#~ msgid "Insert blank CD"
+#~ msgstr "Rhowch CD gwag"
+
+#~ msgid "Please insert a blank CD-RW in the CD writer."
+#~ msgstr "Rhowch CD-RW gwag yn yr ysgrifennwr CD os gwelwch yn dda."
+
+#~ msgid "Insert blank CD-RW"
+#~ msgstr "Rhowch CD-RW gwag"
+
+#~ msgid "You have selected %d megabyte of files to be written to the CD."
+#~ msgstr "Rydych wedi dewis %d megabeit o ffeiliau i'w ysgrifennu i'r CD."
+
+#~ msgid "Are you sure you want to cancel?"
+#~ msgstr "Ydych chi'n sicr eich bod chi eisiau canslo?"
+
+#~ msgid "Too many parameters to nautilus-cd-burner"
+#~ msgstr "Gormod o baramedrau i nautilus-cd-burner"
+
+#~ msgid ""
+#~ "You do not seem to have any CD recorder in your machine. Please verify "
+#~ "your setup."
+#~ msgstr ""
+#~ "Ymddengyd nad oes recordydd CD yn eich peiriant. Gwiriwch eich gosodiadau "
+#~ "os gwelwch yn dda."
+
+#~ msgid "No CD recorder available"
+#~ msgstr "Dim recordydd CD ar gael"
+
+#~ msgid "Create a CD that you can use with ordinary stereo equipment"
+#~ msgstr "Creu CD rydych chi'n gallu ei ddefnyddio efo offer stereo cyffredin"
+
+#~ msgid "Create a music CD"
+#~ msgstr "Creu CD sain"
+
+#~ msgid "Factory for the nautilus-cd-burner context menu"
+#~ msgstr "Ffatri ar gyfer y dewislen cyd-destun nautilus-cd-burner"
+
+#~ msgid "Nautilus context menu entries for CD burning"
+#~ msgstr "Eitemau dewislen cyd-destun nautilus ar gyfer llosgi CD"
+
+#~ msgid "nautilus-cd-burner context menu"
+#~ msgstr "dewislen cyd-destun nautilus-cd-burner"
+
+#~ msgid "nautilus-cd-burner context menu factory"
+#~ msgstr "ffatri dewislen cyd-destun nautilus-cd-burner"
+
+#~ msgid "CD burning context menu items"
+#~ msgstr "eitemau dewislen cyd-destun llosgi CD"
+
+#~ msgid "You have selected 185 megabyte of files to be written to the CD."
+#~ msgstr "Rydych wedi dewis 185 megabeit o ffeiliau i'w ysgrifennu i'r CD."

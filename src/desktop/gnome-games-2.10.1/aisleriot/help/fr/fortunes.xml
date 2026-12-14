@@ -1,0 +1,87 @@
+<sect1 id="Fortunes">  <!--<sect1info>
+    <copyright>
+      <year>1998</year>
+      <holder>Rosanna Yuen</holder>
+    </copyright>
+    <author>
+      <firstname>Rosanna</firstname>
+      <surname>Yuen</surname>
+    </author>
+    <address><email>zana@webwynk.net</email></address>
+		<copyright>
+			<year>2004</year>
+			<holder>Damien Laniel</holder>
+		</copyright>
+		<author>
+			<firstname>Damien</firstname>
+			<surname>Laniel</surname>
+		</author>
+		<address><email>heretik@tuxfamily.org</email></address>
+  </sect1info>-->
+
+  <title>Fortunes</title>
+
+ 	<para>Ecrit par Rosanna Yuen</para>
+	<para>Traduit en français par Damien Laniel</para>
+
+	<sect2>Configuration</sect2>
+
+  <informaltable>
+    <tgroup cols="2">
+      <tbody>
+	<row>
+		<entry>Type de Paquet</entry>
+		<entry>Paquet Standard</entry>
+	</row>
+	<row>
+	  <entry>Pioche</entry>
+	  <entry>
+	  	Pile en haut à gauche.
+	  	On distribue une carte sur chaque pile du tableau quand on clique
+	  	sur la pioche.
+	  </entry>
+	</row>
+	<row>
+	  <entry>Tableau</entry>
+	  <entry>
+			Quatre piles sur la droite.
+			Les séquences peuvent être déplacées vers les piles vides.
+	  </entry>
+	</row>
+      </tbody>
+    </tgroup>
+  </informaltable>
+
+  <sect2>Objectif</sect2>
+  <para>
+  	Enlever toutes les cartes sauf les quatre As.
+  </para>
+
+  <sect2>Règles</sect2>
+  <para>
+  	Les As sont des cartes hautes.
+  	Quand deux cartes de la même suite sont disponible, celle avec le plus
+  	petit rang peut être supprimée.
+		Les piles vides du tableau peuvent être remplies avec une séquence.
+  </para>
+
+  <sect2>Options</sect2>
+  <para>Aucune</para>
+
+  <sect2>Score</sect2>
+  <para>
+  	Chaque carte enlevée compte un point.
+  </para>
+  <para>
+   	Score maximum possible : 48
+  </para>
+
+  <sect2>Stratégie</sect2>
+  <para>
+  	Il n'y a pas de raison d'avoir une pile vide quand on distribue un
+  	nouveau lot de cartes.
+  	Cependant, quand vous avez une pile vide, essayez de la garder vide aussi
+  	longtemps que possible, car elles sont un très bon moyen de se débarasser
+  	des cartes enterrées.
+  </para>
+</sect1>

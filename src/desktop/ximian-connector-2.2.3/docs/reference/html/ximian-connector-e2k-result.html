@@ -1,0 +1,269 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>E2kResult</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual">
+<link rel="up" href="ch03.html" title="libexchange public API reference">
+<link rel="prev" href="ximian-connector-e2k-restriction.html" title="E2kRestriction">
+<link rel="next" href="E2kSecurityDescriptor.html" title="E2kSecurityDescriptor">
+<meta name="generator" content="GTK-Doc V1.3 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="chapter" href="ch02.html" title="Implementation of Connector Features">
+<link rel="chapter" href="ch03.html" title="libexchange public API reference">
+<link rel="chapter" href="ch04.html" title="libexchange private API reference">
+<link rel="chapter" href="ch05.html" title="libxntlm API reference">
+<link rel="chapter" href="ch06.html" title="libexchange vaporware API reference">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="ximian-connector-e2k-restriction.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch03.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual</th>
+<td><a accesskey="n" href="E2kSecurityDescriptor.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="ximian-connector-e2k-result"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">E2kResult</span></h2>
+<p>E2kResult &#8212; WebDAV Multi-Status results</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+            <a href="ximian-connector-e2k-result.html#E2kResult">E2kResult</a>;
+void        <a href="ximian-connector-e2k-result.html#e2k-results-free">e2k_results_free</a>                (<a href="ximian-connector-e2k-result.html#E2kResult">E2kResult</a> *results,
+                                             int nresults);
+
+typedef     <a href="ximian-connector-e2k-result.html#E2kResultIter">E2kResultIter</a>;
+<a href="ximian-connector-e2k-result.html#E2kResult">E2kResult</a>*  <a href="ximian-connector-e2k-result.html#e2k-result-iter-next">e2k_result_iter_next</a>            (<a href="ximian-connector-e2k-result.html#E2kResultIter">E2kResultIter</a> *iter);
+int         <a href="ximian-connector-e2k-result.html#e2k-result-iter-get-total">e2k_result_iter_get_total</a>       (<a href="ximian-connector-e2k-result.html#E2kResultIter">E2kResultIter</a> *iter);
+int         <a href="ximian-connector-e2k-result.html#e2k-result-iter-get-index">e2k_result_iter_get_index</a>       (<a href="ximian-connector-e2k-result.html#E2kResultIter">E2kResultIter</a> *iter);
+<a href="ximian-connector-e2k-http-utils.html#E2kHTTPStatus">E2kHTTPStatus</a> <a href="ximian-connector-e2k-result.html#e2k-result-iter-free">e2k_result_iter_free</a>          (<a href="ximian-connector-e2k-result.html#E2kResultIter">E2kResultIter</a> *iter);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2568868"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2568879"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2568885"></a><h3>
+<a name="E2kResult"></a>E2kResult</h3>
+<a class="indexterm" name="id2568895"></a><pre class="programlisting">typedef struct {
+	char *href;
+	int status;
+	E2kProperties *props;
+} E2kResult;
+</pre>
+<p>
+This contains the information from a single
+<code class="literal">&lt;response&gt;</code> element of a WebDAV 207
+Multi-Status response.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term">char&#160;*<em class="structfield"><code>href</code></em>;</span></td>
+<td>the URI that this is the result for
+</td>
+</tr>
+<tr>
+<td>
+<span class="term">int&#160;<em class="structfield"><code>status</code></em>;</span></td>
+<td>the HTTP status
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a>&#160;*<em class="structfield"><code>props</code></em>;</span></td>
+<td>the properties returned for <em class="parameter"><code>href</code></em>
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2570047"></a><h3>
+<a name="e2k-results-free"></a>e2k_results_free ()</h3>
+<a class="indexterm" name="id2570057"></a><pre class="programlisting">void        e2k_results_free                (<a href="ximian-connector-e2k-result.html#E2kResult">E2kResult</a> *results,
+                                             int nresults);</pre>
+<p>
+Frees the data in <em class="parameter"><code>results</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>results</code></em>&#160;:</span></td>
+<td> a results array
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>nresults</code></em>&#160;:</span></td>
+<td> the length of <em class="parameter"><code>results</code></em>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2570139"></a><h3>
+<a name="E2kResultIter"></a>E2kResultIter</h3>
+<a class="indexterm" name="id2570149"></a><pre class="programlisting">typedef struct E2kResultIter E2kResultIter;
+</pre>
+<p>
+An opaque structure used to iterate through the results of a
+Multi-Status WebDAV method.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2570167"></a><h3>
+<a name="e2k-result-iter-next"></a>e2k_result_iter_next ()</h3>
+<a class="indexterm" name="id2570176"></a><pre class="programlisting"><a href="ximian-connector-e2k-result.html#E2kResult">E2kResult</a>*  e2k_result_iter_next            (<a href="ximian-connector-e2k-result.html#E2kResultIter">E2kResultIter</a> *iter);</pre>
+<p>
+Returns the next result in the operation being iterated by <em class="parameter"><code>iter</code></em>.
+If there are no more results, or if an error occurs, it will return
+<code class="literal">NULL</code>. (The return value of <a href="ximian-connector-e2k-result.html#e2k-result-iter-free"><code class="function">e2k_result_iter_free()</code></a> distinguishes
+these two cases.)</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>iter</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-e2k-result.html#E2kResultIter"><span class="type">E2kResultIter</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the result, or <code class="literal">NULL</code>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2576872"></a><h3>
+<a name="e2k-result-iter-get-total"></a>e2k_result_iter_get_total ()</h3>
+<a class="indexterm" name="id2576881"></a><pre class="programlisting">int         e2k_result_iter_get_total       (<a href="ximian-connector-e2k-result.html#E2kResultIter">E2kResultIter</a> *iter);</pre>
+<p>
+Returns the total number of results expected for <em class="parameter"><code>iter</code></em>. Note that
+in some cases, this may change while the results are being iterated
+(if objects that match the query are added to or removed from the
+folder).</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>iter</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-e2k-result.html#E2kResultIter"><span class="type">E2kResultIter</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the total number of results expected
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2576956"></a><h3>
+<a name="e2k-result-iter-get-index"></a>e2k_result_iter_get_index ()</h3>
+<a class="indexterm" name="id2576965"></a><pre class="programlisting">int         e2k_result_iter_get_index       (<a href="ximian-connector-e2k-result.html#E2kResultIter">E2kResultIter</a> *iter);</pre>
+<p>
+Returns the index of the current result in the complete list of
+results. Note that for a descending search, <code class="literal">index</code> will start at
+<code class="literal">total</code> - 1 and count backwards to 0.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>iter</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-e2k-result.html#E2kResultIter"><span class="type">E2kResultIter</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the index of the current result
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2577046"></a><h3>
+<a name="e2k-result-iter-free"></a>e2k_result_iter_free ()</h3>
+<a class="indexterm" name="id2577055"></a><pre class="programlisting"><a href="ximian-connector-e2k-http-utils.html#E2kHTTPStatus">E2kHTTPStatus</a> e2k_result_iter_free          (<a href="ximian-connector-e2k-result.html#E2kResultIter">E2kResultIter</a> *iter);</pre>
+<p>
+Frees <em class="parameter"><code>iter</code></em> and all associated memory, and returns a status code
+indicating whether it ended successfully or not. (Note that the
+status may be <code class="literal">E2K_HTTP_OK</code> rather than <code class="literal">E2K_HTTP_MULTI_STATUS</code>.)</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>iter</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-e2k-result.html#E2kResultIter"><span class="type">E2kResultIter</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the final status
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="ximian-connector-e2k-restriction.html"><b>&lt;&lt;&#160;E2kRestriction</b></a></td>
+<td align="right"><a accesskey="n" href="E2kSecurityDescriptor.html"><b>E2kSecurityDescriptor&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

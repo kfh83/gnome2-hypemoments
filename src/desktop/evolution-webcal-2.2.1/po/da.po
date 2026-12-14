@@ -1,0 +1,158 @@
+# Danish translation of Evolution Web Calendar
+# Copyright (C) 2004  Rodney Dawes <dobey@users.sourceforge.net>
+# This file is distributed under the same license as the evolution-webcal package.
+# Martin Willemoes Hansen <mwh@sysrq.dk>, 2004.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: evolution-webcal\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-01-10 11:55-0500\n"
+"PO-Revision-Date: 2004-11-25 15:24+0100\n"
+"Last-Translator: Martin Willemoes Hansen <mwh@sysrq.dk>\n"
+"Language-Team: Danish <dansk@klid.dk>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: evolution-webcal.schemas.in.in.h:1
+msgid "How to handle webcal URLs"
+msgstr "Hvordan skal webcal-adresser håndteres"
+
+#: evolution-webcal.schemas.in.in.h:2
+msgid "Run program in terminal"
+msgstr "Kør program i terminal"
+
+#: evolution-webcal.schemas.in.in.h:3
+msgid "Set to true to have a program specified in command handle webcal URLs"
+msgstr ""
+"Sæt til \"true\" for at lade et program angivet i kommandoen håndtere webcal-"
+"adresser"
+
+#: evolution-webcal.schemas.in.in.h:4
+msgid "True if the program to handle this URL should be run in a terminal"
+msgstr ""
+"Sandt hvis programmet som håndterer denne adresse skal køres i en terminal"
+
+#: evolution-webcal.schemas.in.in.h:5
+msgid "URL handler for webcal uris"
+msgstr "Adresse-håndtering for webcal-adresseer"
+
+#: src/evolution-webcal-main.c:53
+#, c-format
+msgid ""
+"There was an error parsing the calendar, \"%s\". Please verify that it is a "
+"valid calendar, and try again."
+msgstr ""
+"Der opstod en fejl ved læsning af kalenderen \"%s\". Kontrollér at "
+"kalenderen er gyldig og prøv igen."
+
+#: src/evolution-webcal-main.c:58
+msgid "Error Parsing Calendar"
+msgstr "Fejl ved fortolkning af kalenderen"
+
+#: src/evolution-webcal-main.c:124
+#, c-format
+msgid "Access to the calendar, \"%s\", is forbidden."
+msgstr "Adgang til kalenderen \"%s\" er forbudt."
+
+#: src/evolution-webcal-main.c:129
+#, c-format
+msgid "The calendar, \"%s\", was not found on the server."
+msgstr "Kalenderen \"%s\" blev ikke fundet på serveren."
+
+#: src/evolution-webcal-main.c:134
+#, c-format
+msgid "There was an internal server error while trying to load \"%s\"."
+msgstr ""
+"Der opstod en intern fejl på serveren ved forsøg på indlæsning af \"%s\"."
+
+#: src/evolution-webcal-main.c:139
+#, c-format
+msgid "There was an error loading the calendar, \"%s\"."
+msgstr "Der opstod en fejl ved indlæsning af kalenderen \"%s\"."
+
+#: src/evolution-webcal-main.c:144
+msgid "Error Loading Calendar"
+msgstr "Fejl ved indlæsning af kalenderen"
+
+#: src/evolution-webcal-main.c:173
+#, c-format
+msgid "The URI \"%s\" is invalid."
+msgstr "Adressen \"%s\" er ugyldig."
+
+#: src/evolution-webcal-main.c:174
+msgid "Invalid URI Specified"
+msgstr "Ugyldig adresse angivet"
+
+#: src/evolution-webcal-main.c:220
+msgid "No URI Specified"
+msgstr "Ingen adresse angivet"
+
+#: src/evolution-webcal-main.c:221
+msgid ""
+"No URI to load was specified. You need to pass the URI of the calendar to "
+"subscribe to, as an argument on the command line."
+msgstr ""
+"Ingen adresse blev angivet. Du skal angive adressen på den kalender du vil "
+"abonnere på, som et argument på kommandolinjen."
+
+#: src/evolution-webcal-notify.c:270
+#, c-format
+msgid "No events or tasks were found in the calendar \"%s\"."
+msgstr "Ingen begivenheder eller opgaver blev fundet i kalenderen \"%s\"."
+
+#: src/evolution-webcal-notify.c:273
+msgid "<b>No Tasks or Events Found</b>"
+msgstr "<b>Ingen opgaver eller begivenheder fundet</b>"
+
+#: src/evolution-webcal-notify.c:329
+#, c-format
+msgid ""
+"You are already subscribed to the calendar \"%s\". Please subscribe to "
+"another calendar."
+msgstr ""
+"Du abonnerer allerede på kalenderen \"%s\". Prøv venligst en anden kalender."
+
+#: src/evolution-webcal-notify.c:332
+msgid "<b>Already Subscribed</b>"
+msgstr "<b>Allerede abonnent</b>"
+
+#: src/evolution-webcal-notify.c:357
+msgid "Subscribe to Calendar"
+msgstr "Abonnér på kalenderen"
+
+#: src/evolution-webcal-notify.c:402
+msgid "_Subscribe"
+msgstr "_Abonnér"
+
+#. Description
+#: src/evolution-webcal-notify.c:441
+msgid "No Description"
+msgstr "Ingen beskrivelse"
+
+#. Refresh entry label
+#: src/evolution-webcal-notify.c:459
+msgid "_Refresh Every:"
+msgstr "_Opdatér hver:"
+
+#. Color picker label
+#: src/evolution-webcal-notify.c:465
+msgid "C_olor:"
+msgstr "_Farve:"
+
+#: src/evolution-webcal-notify.c:494
+msgid "Days"
+msgstr "Dage"
+
+#: src/evolution-webcal-notify.c:498
+msgid "Hours"
+msgstr "Timer"
+
+#: src/evolution-webcal-notify.c:502
+msgid "Minutes"
+msgstr "Minutter"
+
+#: src/evolution-webcal-notify.c:506
+msgid "Weeks"
+msgstr "Uger"

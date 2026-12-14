@@ -1,0 +1,1328 @@
+# translation of XXXFILEXXX to Kinyarwanda.
+# Copyright (C) 2005 Free Software Foundation, Inc.
+# This file is distributed under the same license as the GNOME package.
+# Steve Murphy <murf@e-tools.com>, 2005
+# Steve performed initial rough translation from compendium built from translations provided by the following translators:
+# Philibert Ndandali  <ndandali@yahoo.fr>, 2005.
+# Viateur MUGENZI <muvia1@yahoo.fr>, 2005.
+# Noëlla Mupole <s24211045@tuks.co.za>, 2005.
+# Carole Karema <karemacarole@hotmail.com>, 2005.
+# JEAN BAPTISTE NGENDAHAYO <ngenda_denis@yahoo.co.uk>, 2005.
+# Augustin KIBERWA  <akiberwa@yahoo.co.uk>, 2005.
+# Donatien NSENGIYUMVA <ndonatienuk@yahoo.co.uk>, 2005..
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Gnome 2.11\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-03-31 21:40-0700\n"
+"PO-Revision-Date: 2005-03-28 18:51-0700\n"
+"Last-Translator: Steve Murphy <murf@e-tools.com>\n"
+"Language-Team: Kinyarwanda <translation-team-rw@lists.sourceforge.net>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: gal/a11y/e-table/gal-a11y-e-cell-popup.c:122
+msgid "popup"
+msgstr ""
+
+#. action name
+#: gal/a11y/e-table/gal-a11y-e-cell-popup.c:123
+#, fuzzy
+msgid "popup a child"
+msgstr "a"
+
+# #-#-#-#-#  basctl.pot (PACKAGE VERSION)  #-#-#-#-#
+# basctl/source\basicide\basidesh.src:RID_BASICMENU.MN_EDIT.text
+# #-#-#-#-#  basctl.pot (PACKAGE VERSION)  #-#-#-#-#
+# basctl/source\basicide\basidesh.src:RID_BASICPLUGINMENU.MN_PLEDIT.text
+# #-#-#-#-#  basctl.pot (PACKAGE VERSION)  #-#-#-#-#
+# basctl/source\basicide\macrodlg.src:RID_MACROCHOOSER.RID_PB_EDIT.text
+# #-#-#-#-#  basctl.pot (PACKAGE VERSION)  #-#-#-#-#
+# basctl/source\basicide\moduldlg.src:RID_TP_MODULS.RID_PB_EDIT.text
+# #-#-#-#-#  basctl.pot (PACKAGE VERSION)  #-#-#-#-#
+# basctl/source\basicide\moduldlg.src:RID_TP_LIBS.RID_PB_EDIT.text
+#: gal/a11y/e-table/gal-a11y-e-cell-text.c:612
+#, fuzzy
+msgid "edit"
+msgstr "Guhindura"
+
+#: gal/a11y/e-table/gal-a11y-e-cell-text.c:613
+#, fuzzy
+msgid "begin editing this cell"
+msgstr "iyi Akazu"
+
+# officecfg/registry\schema\org\openoffice\Office\Writer.xcs:....Navigator.GlobalDocMode.text
+#: gal/a11y/e-table/gal-a11y-e-cell-toggle.c:150
+#, fuzzy
+msgid "toggle"
+msgstr "Mukomatanya"
+
+#. action name
+#: gal/a11y/e-table/gal-a11y-e-cell-toggle.c:151
+#, fuzzy
+msgid "toggle the cell"
+msgstr "Mukomatanya Akazu"
+
+# svtools/source\Accessibility\accessiblelistboxentry.src:STR_SVT_ACC_ACTION_EXPAND.text
+#: gal/a11y/e-table/gal-a11y-e-cell-tree.c:168
+#, fuzzy
+msgid "expand"
+msgstr "Kwagura"
+
+#: gal/a11y/e-table/gal-a11y-e-cell-tree.c:169
+#, fuzzy
+msgid "expands the row in the ETree containing this cell"
+msgstr "Urubariro in iyi Akazu"
+
+# svtools/source\Accessibility\accessiblelistboxentry.src:STR_SVT_ACC_ACTION_COLLAPSE.text
+#: gal/a11y/e-table/gal-a11y-e-cell-tree.c:174
+#, fuzzy
+msgid "collapse"
+msgstr "Gusenyuka"
+
+#: gal/a11y/e-table/gal-a11y-e-cell-tree.c:175
+#, fuzzy
+msgid "collapses the row in the ETree containing this cell"
+msgstr "Urubariro in iyi Akazu"
+
+#: gal/a11y/e-table/gal-a11y-e-cell.c:107
+msgid "Table Cell"
+msgstr "Akadirishya k'Imbonerahamwe"
+
+#: gal/a11y/e-table/gal-a11y-e-table-click-to-add.c:42
+#: gal/a11y/e-table/gal-a11y-e-table-click-to-add.c:117
+#: gal/e-table/e-table-click-to-add.c:575
+#, fuzzy
+msgid "click to add"
+msgstr "Kanda Kuri Kongeramo"
+
+#: gal/a11y/e-table/gal-a11y-e-table-click-to-add.c:51
+#, fuzzy
+msgid "click"
+msgstr "Kanda"
+
+#: gal/e-table/e-cell-combo.c:173
+#, fuzzy
+msgid "popup list"
+msgstr "Urutonde"
+
+# sw/source\ui\misc\glossary.src:STR_QUERY_DELETE_GROUP2.text
+#: gal/e-table/e-cell-date.c:51
+msgid "?"
+msgstr "?"
+
+#: gal/e-table/e-cell-date.c:58
+msgid "%l:%M %p"
+msgstr ""
+
+# sc/source\core\src\compiler.src:RID_SC_FUNCTION_NAMES.SC_OPCODE_GET_ACT_DATE.text
+#: gal/e-table/e-cell-date.c:66
+#, fuzzy
+msgid "Today %l:%M %p"
+msgstr "UYUMUNSI"
+
+#: gal/e-table/e-cell-date.c:76
+#, fuzzy
+msgid "Yesterday %l:%M %p"
+msgstr "Ejo"
+
+#: gal/e-table/e-cell-date.c:88
+#, fuzzy
+msgid "%a %l:%M %p"
+msgstr "%a%l:%M%pCYOSE"
+
+#: gal/e-table/e-cell-date.c:96
+msgid "%b %d %l:%M %p"
+msgstr ""
+
+# desktop/source\app\ssodlg.src:DLG_SSOLOGIN.text
+#: gal/e-table/e-cell-date.c:98
+#, fuzzy
+msgid "%b %d %Y"
+msgstr "%b%d%Y"
+
+#: gal/e-table/e-cell-pixbuf.c:392
+msgid "Selected Column"
+msgstr ""
+
+#: gal/e-table/e-cell-pixbuf.c:399
+msgid "Focused Column"
+msgstr ""
+
+#: gal/e-table/e-cell-pixbuf.c:406
+msgid "Unselected Column"
+msgstr ""
+
+#: gal/e-table/e-cell-text.c:1737
+msgid "Strikeout Column"
+msgstr ""
+
+#: gal/e-table/e-cell-text.c:1744
+msgid "Underline Column"
+msgstr ""
+
+#: gal/e-table/e-cell-text.c:1751
+msgid "Bold Column"
+msgstr ""
+
+#: gal/e-table/e-cell-text.c:1758
+msgid "Color Column"
+msgstr ""
+
+#: gal/e-table/e-cell-text.c:1765 gal/e-text/e-text.c:3596
+#: gal/e-text/e-text.c:3597 gal/menus/gal-define-views-model.c:178
+msgid "Editable"
+msgstr ""
+
+#: gal/e-table/e-cell-text.c:1772
+msgid "BG Color Column"
+msgstr ""
+
+# #-#-#-#-#  officecfg.pot (PACKAGE VERSION)  #-#-#-#-#
+# officecfg/registry\schema\org\openoffice\Office\WriterWeb.xcs:....Insert.Table.Header.text
+# #-#-#-#-#  officecfg.pot (PACKAGE VERSION)  #-#-#-#-#
+# officecfg/registry\schema\org\openoffice\Office\Writer.xcs:....Insert.Table.Header.text
+#: gal/e-table/e-table-click-to-add.c:496
+#: gal/e-table/e-table-field-chooser-dialog.c:88
+#: gal/e-table/e-table-field-chooser-item.c:660
+#: gal/e-table/e-table-field-chooser.c:91
+#: gal/e-table/e-table-header-item.c:1830
+#: gal/e-table/e-table-selection-model.c:316 gal/widgets/e-categories.c:123
+#: gal/widgets/e-categories.c:124
+msgid "Header"
+msgstr "Umutwempangano"
+
+# padmin/source\padialog.src:RID_TXT_TESTPAGE_MODEL.text
+#: gal/e-table/e-table-click-to-add.c:503
+#: gal/e-table/e-table-selection-model.c:309 gal/e-table/e-table.c:3341
+#: gal/e-table/e-tree-selection-model.c:795 gal/e-text/e-text.c:3460
+#: gal/e-text/e-text.c:3461
+msgid "Model"
+msgstr "Urugero"
+
+# sfx2/source\doc\doc.src:STR_DOCTYPENAME_MESSAGE.text
+#: gal/e-table/e-table-click-to-add.c:510
+msgid "Message"
+msgstr "Ubutumwa"
+
+#: gal/e-table/e-table-click-to-add.c:517
+#: gal/e-table/e-table-field-chooser-item.c:667
+#: gal/e-table/e-table-group-container.c:967
+#: gal/e-table/e-table-group-container.c:968 gal/e-text/e-text.c:3638
+#: gal/e-text/e-text.c:3639
+msgid "Width"
+msgstr "Ubugari"
+
+#: gal/e-table/e-table-click-to-add.c:524
+#: gal/e-table/e-table-field-chooser-item.c:674
+#: gal/e-table/e-table-group-container.c:960
+#: gal/e-table/e-table-group-container.c:961 gal/e-text/e-text.c:3646
+#: gal/e-text/e-text.c:3647
+msgid "Height"
+msgstr "Ubuhagarike"
+
+# sfx2/source\toolbox\tbxcust.src:RID_TOOLBOXCUSTOMIZE.BTN_TB_REMOVE.text
+#: gal/e-table/e-table-config-no-group.glade.h:1
+#: gal/e-table/e-table-config.glade.h:1
+#, fuzzy
+msgid "<- _Remove"
+msgstr "<-Gukuraho"
+
+#: gal/e-table/e-table-config-no-group.glade.h:2
+#: gal/e-table/e-table-config.glade.h:2
+#, fuzzy
+msgid "A_vailable Fields:"
+msgstr "Imyanya ihari"
+
+# #-#-#-#-#  dbaccess.pot (PACKAGE VERSION)  #-#-#-#-#
+# #-#-#-#-#  dbaccess.pot (PACKAGE VERSION)  #-#-#-#-#
+#: gal/e-table/e-table-config-no-group.glade.h:3
+#: gal/e-table/e-table-config.glade.h:3
+msgid "Ascending"
+msgstr "Ubujyejuru"
+
+#: gal/e-table/e-table-config-no-group.glade.h:4
+#: gal/e-table/e-table-config.glade.h:4
+msgid "Clear All"
+msgstr ""
+
+# #-#-#-#-#  dbaccess.pot (PACKAGE VERSION)  #-#-#-#-#
+# #-#-#-#-#  dbaccess.pot (PACKAGE VERSION)  #-#-#-#-#
+#: gal/e-table/e-table-config-no-group.glade.h:5
+#: gal/e-table/e-table-config.glade.h:5
+msgid "Descending"
+msgstr "Ubujyesi"
+
+# #-#-#-#-#  basctl.pot (PACKAGE VERSION)  #-#-#-#-#
+# basctl/source\basicide\moptions.src:RID_MACROOPTIONS.RID_FT_DESCR.text
+# #-#-#-#-#  basctl.pot (PACKAGE VERSION)  #-#-#-#-#
+# basctl/source\basicide\moptions.src:RID_MACROOPTIONS.text
+#: gal/e-table/e-table-config-no-group.glade.h:6
+#: gal/e-table/e-table-config.glade.h:6
+msgid "Description"
+msgstr "Isobanuramiterere"
+
+# #-#-#-#-#  sc.pot (PACKAGE VERSION)  #-#-#-#-#
+# sc/source\ui\src\globstr.src:RID_GLOBSTR.STR_UNDO_MAKEOUTLINE.text
+# #-#-#-#-#  sc.pot (PACKAGE VERSION)  #-#-#-#-#
+# sc/source\ui\src\miscdlgs.src:RID_SCDLG_GROUP.text
+#: gal/e-table/e-table-config-no-group.glade.h:7
+#: gal/e-table/e-table-config.glade.h:7
+msgid "Group"
+msgstr "Itsinda"
+
+#: gal/e-table/e-table-config-no-group.glade.h:8
+#: gal/e-table/e-table-config.glade.h:8
+msgid "Group Items By"
+msgstr ""
+
+# officecfg/registry\schema\org\openoffice\Office\Calc.xcs:....Input.MoveSelectionDirection..0.text
+#: gal/e-table/e-table-config-no-group.glade.h:9
+#: gal/e-table/e-table-config.glade.h:9
+#, fuzzy
+msgid "Move _Down"
+msgstr "Kwimura Hasi"
+
+# officecfg/registry\schema\org\openoffice\Office\Calc.xcs:....Input.MoveSelectionDirection..2.text
+#: gal/e-table/e-table-config-no-group.glade.h:10
+#: gal/e-table/e-table-config.glade.h:10
+#, fuzzy
+msgid "Move _Up"
+msgstr "Kwimura Hejuru"
+
+#: gal/e-table/e-table-config-no-group.glade.h:11
+#, fuzzy
+msgid "Sh_ow these fields in order:"
+msgstr "Imyanya in Itondekanya"
+
+#: gal/e-table/e-table-config-no-group.glade.h:12
+#: gal/e-table/e-table-config.glade.h:11
+msgid "Show Fields"
+msgstr ""
+
+#: gal/e-table/e-table-config-no-group.glade.h:13
+#: gal/e-table/e-table-config.glade.h:12
+#, fuzzy
+msgid "Show field in View"
+msgstr "Umwanya in"
+
+#: gal/e-table/e-table-config-no-group.glade.h:14
+#: gal/e-table/e-table-config.glade.h:13
+msgid "Sort"
+msgstr "Ishungura"
+
+#: gal/e-table/e-table-config-no-group.glade.h:15
+#: gal/e-table/e-table-config.glade.h:14
+msgid "Sort Items By"
+msgstr ""
+
+# sc/source\ui\src\sortdlg.src:RID_SCPAGE_SORT_FIELDS.FL_SORT2.text
+#: gal/e-table/e-table-config-no-group.glade.h:16
+#: gal/e-table/e-table-config.glade.h:15
+#, fuzzy
+msgid "Then By"
+msgstr "Noneho ku"
+
+# setup2/source\ui\pages\pprofile.src:RESID_PAGE_PAGEPROFILE.PB_ADDNEW.text
+#: gal/e-table/e-table-config-no-group.glade.h:17
+#: gal/e-table/e-table-config.glade.h:16
+#, fuzzy
+msgid "_Add ->"
+msgstr "Kongera>>"
+
+#: gal/e-table/e-table-config-no-group.glade.h:18
+#: gal/e-table/e-table-config.glade.h:17
+msgid "_Fields Shown..."
+msgstr ""
+
+# #-#-#-#-#  sc.pot (PACKAGE VERSION)  #-#-#-#-#
+# sc/source\ui\src\menue.src:SCCFG_PLUGINMENU.SUBMENU_DATA.SID_SORT.text
+# #-#-#-#-#  sc.pot (PACKAGE VERSION)  #-#-#-#-#
+# sc/source\ui\src\menue.src:SCCFG_MENUBAR.SUBMENU_DATA.SID_SORT.text
+#: gal/e-table/e-table-config-no-group.glade.h:19
+#: gal/e-table/e-table-config.glade.h:20
+#, fuzzy
+msgid "_Sort..."
+msgstr "Gushungura..."
+
+#: gal/e-table/e-table-config-no-group.glade.h:20
+#: gal/e-table/e-table-config.glade.h:21
+msgid "dialog1"
+msgstr ""
+
+#: gal/e-table/e-table-config.c:152
+msgid "State"
+msgstr "Leta"
+
+#: gal/e-table/e-table-config.c:309 gal/e-table/e-table-config.c:351
+msgid "(Ascending)"
+msgstr ""
+
+#: gal/e-table/e-table-config.c:309 gal/e-table/e-table-config.c:351
+msgid "(Descending)"
+msgstr ""
+
+#: gal/e-table/e-table-config.c:316
+#, fuzzy
+msgid "Not sorted"
+msgstr "bishunguwe"
+
+#: gal/e-table/e-table-config.c:357
+#, fuzzy
+msgid "No grouping"
+msgstr "Mu itsinda"
+
+# sc/source\ui\src\subtdlg.src:RID_SUBTBASE.FT_GROUP.text
+#: gal/e-table/e-table-config.glade.h:18
+#, fuzzy
+msgid "_Group By..."
+msgstr "Gushyira mu itsina na"
+
+#: gal/e-table/e-table-config.glade.h:19
+#, fuzzy
+msgid "_Show these fields in order:"
+msgstr "Imyanya in Itondekanya"
+
+#: gal/e-table/e-table-field-chooser-dialog.c:74
+#: gal/e-table/e-table-field-chooser-item.c:646
+#: gal/e-table/e-table-field-chooser.c:77
+#: gal/e-table/e-table-header-item.c:1809
+#, fuzzy
+msgid "DnD code"
+msgstr "ITEGEKONGENGA"
+
+#: gal/e-table/e-table-field-chooser-dialog.c:81
+#: gal/e-table/e-table-field-chooser-item.c:653
+#: gal/e-table/e-table-field-chooser.c:84
+#: gal/e-table/e-table-header-item.c:1823
+msgid "Full Header"
+msgstr ""
+
+#: gal/e-table/e-table-field-chooser-dialog.c:123
+#, fuzzy
+msgid "Add a column..."
+msgstr "a Inkingi"
+
+#: gal/e-table/e-table-field-chooser.glade.h:1
+msgid "Field Chooser"
+msgstr ""
+
+#: gal/e-table/e-table-field-chooser.glade.h:2
+#, fuzzy
+msgid ""
+"To add a column to your table, drag it into\n"
+"the location in which you want it to appear."
+msgstr ""
+"Kongeramo a Inkingi Kuri imbonerahamwe# Kurura Ahantu in Kuri Kugaragara"
+
+#: gal/e-table/e-table-group-container.c:346
+#, fuzzy, c-format
+msgid "%s : %s (%d item)"
+msgstr "%s:%s(%dIkintu"
+
+#: gal/e-table/e-table-group-container.c:347
+#, c-format
+msgid "%s : %s (%d items)"
+msgstr ""
+
+#: gal/e-table/e-table-group-container.c:352
+#, fuzzy, c-format
+msgid "%s (%d item)"
+msgstr "%s(%dIkintu"
+
+#: gal/e-table/e-table-group-container.c:353
+#, c-format
+msgid "%s (%d items)"
+msgstr ""
+
+#: gal/e-table/e-table-group-container.c:897
+#: gal/e-table/e-table-group-container.c:898
+msgid "Alternating Row Colors"
+msgstr ""
+
+#: gal/e-table/e-table-group-container.c:904
+#: gal/e-table/e-table-group-container.c:905 gal/e-table/e-tree.c:3267
+#: gal/e-table/e-tree.c:3268
+msgid "Horizontal Draw Grid"
+msgstr ""
+
+#: gal/e-table/e-table-group-container.c:911
+#: gal/e-table/e-table-group-container.c:912 gal/e-table/e-tree.c:3273
+#: gal/e-table/e-tree.c:3274
+msgid "Vertical Draw Grid"
+msgstr ""
+
+#: gal/e-table/e-table-group-container.c:918
+#: gal/e-table/e-table-group-container.c:919 gal/e-table/e-tree.c:3279
+#: gal/e-table/e-tree.c:3280
+msgid "Draw focus"
+msgstr ""
+
+#: gal/e-table/e-table-group-container.c:925
+#: gal/e-table/e-table-group-container.c:926
+#, fuzzy
+msgid "Cursor mode"
+msgstr "Ubwoko"
+
+#: gal/e-table/e-table-group-container.c:932
+#: gal/e-table/e-table-group-container.c:933
+#, fuzzy
+msgid "Selection model"
+msgstr "Urugero"
+
+#: gal/e-table/e-table-group-container.c:939
+#: gal/e-table/e-table-group-container.c:940 gal/e-table/e-table.c:3313
+#: gal/e-table/e-tree.c:3261 gal/e-table/e-tree.c:3262
+msgid "Length Threshold"
+msgstr ""
+
+#: gal/e-table/e-table-group-container.c:946
+#: gal/e-table/e-table-group-container.c:947 gal/e-table/e-table.c:3320
+#: gal/e-table/e-tree.c:3293 gal/e-table/e-tree.c:3294
+#, fuzzy
+msgid "Uniform row height"
+msgstr "Urubariro Ubuhagarike"
+
+#: gal/e-table/e-table-group-container.c:953
+#: gal/e-table/e-table-group-container.c:954
+msgid "Frozen"
+msgstr ""
+
+#: gal/e-table/e-table-group-container.c:974
+#, fuzzy
+msgid "Minimum width"
+msgstr "Ubugari"
+
+#: gal/e-table/e-table-group-container.c:975
+msgid "Minimum Width"
+msgstr ""
+
+#: gal/e-table/e-table-header-item.c:1471
+msgid "Customize Current View"
+msgstr ""
+
+# #-#-#-#-#  dbaccess.pot (PACKAGE VERSION)  #-#-#-#-#
+# #-#-#-#-#  dbaccess.pot (PACKAGE VERSION)  #-#-#-#-#
+# dbaccess/source/ui/inc/toolbox.hrc:MID_SBA_QRY_SORTUP.text
+#: gal/e-table/e-table-header-item.c:1491
+msgid "Sort Ascending"
+msgstr "Gushungura ubujyejuru"
+
+# #-#-#-#-#  dbaccess.pot (PACKAGE VERSION)  #-#-#-#-#
+# #-#-#-#-#  dbaccess.pot (PACKAGE VERSION)  #-#-#-#-#
+# dbaccess/source/ui/inc/toolbox.hrc:MID_SBA_QRY_SORTDOWN.text
+#: gal/e-table/e-table-header-item.c:1492
+msgid "Sort Descending"
+msgstr "Gushungura ubujyesi"
+
+#: gal/e-table/e-table-header-item.c:1493
+msgid "Unsort"
+msgstr ""
+
+#: gal/e-table/e-table-header-item.c:1495
+msgid "Group By This Field"
+msgstr ""
+
+#: gal/e-table/e-table-header-item.c:1496
+msgid "Group By Box"
+msgstr ""
+
+#: gal/e-table/e-table-header-item.c:1498
+msgid "Remove This Column"
+msgstr ""
+
+#: gal/e-table/e-table-header-item.c:1499
+#, fuzzy
+msgid "Add a Column..."
+msgstr "a"
+
+#: gal/e-table/e-table-header-item.c:1501
+msgid "Alignment"
+msgstr "Itunganya"
+
+#: gal/e-table/e-table-header-item.c:1502
+msgid "Best Fit"
+msgstr ""
+
+#: gal/e-table/e-table-header-item.c:1503
+msgid "Format Columns..."
+msgstr ""
+
+#: gal/e-table/e-table-header-item.c:1505
+msgid "Customize Current View..."
+msgstr ""
+
+#: gal/e-table/e-table-header-item.c:1816
+msgid "Fontset"
+msgstr ""
+
+#: gal/e-table/e-table-header-item.c:1837 gal/e-table/e-table-sorter.c:172
+msgid "Sort Info"
+msgstr ""
+
+#: gal/e-table/e-table-header-item.c:1844
+#: gal/menus/gal-view-factory-etable.c:37
+msgid "Table"
+msgstr "Imbonerahamwe"
+
+#: gal/e-table/e-table-header-item.c:1851
+msgid "Tree"
+msgstr ""
+
+#: gal/e-table/e-table.c:3327
+msgid "Always Search"
+msgstr ""
+
+#: gal/e-table/e-table.c:3334
+#, fuzzy
+msgid "Use click to add"
+msgstr "Kanda Kuri Kongeramo"
+
+#: gal/e-table/e-tree-selection-model.c:781
+#: gal/widgets/e-selection-model-array.c:543
+msgid "Cursor Row"
+msgstr ""
+
+#: gal/e-table/e-tree-selection-model.c:788
+#: gal/widgets/e-selection-model-array.c:550
+msgid "Cursor Column"
+msgstr ""
+
+#: gal/e-table/e-tree.c:3286 gal/e-table/e-tree.c:3287
+#, fuzzy
+msgid "ETree table adapter"
+msgstr "imbonerahamwe#"
+
+#: gal/e-table/e-tree.c:3300 gal/e-table/e-tree.c:3301
+#, fuzzy
+msgid "Always search"
+msgstr "Gushaka"
+
+#: gal/e-table/e-tree.c:3307
+msgid "Retro Look"
+msgstr ""
+
+#: gal/e-table/e-tree.c:3308
+#, fuzzy
+msgid "Draw lines and +/- expanders."
+msgstr "Imirongo Na"
+
+#: gal/e-table/e-tree.c:3314
+msgid "Expander Size"
+msgstr ""
+
+#: gal/e-table/e-tree.c:3315
+#, fuzzy
+msgid "Size of the expander arrow"
+msgstr "Bya Akambi"
+
+# sfx2/sdi\sfxslots.src:SID_SELECTALL.text
+#: gal/e-text/e-text.c:2696
+msgid "Select All"
+msgstr "Guhitamo Byose"
+
+#: gal/e-text/e-text.c:2708
+msgid "Input Methods"
+msgstr ""
+
+#: gal/e-text/e-text.c:3467 gal/e-text/e-text.c:3468
+msgid "Event Processor"
+msgstr ""
+
+#: gal/e-text/e-text.c:3474 gal/e-text/e-text.c:3475
+msgid "Text"
+msgstr "Umwandiko"
+
+# #-#-#-#-#  officecfg.pot (PACKAGE VERSION)  #-#-#-#-#
+# officecfg/registry\schema\org\openoffice\Office\Writer.xcs:....Revision.TextDisplay.Insert.Attribute..1.text
+# #-#-#-#-#  officecfg.pot (PACKAGE VERSION)  #-#-#-#-#
+# officecfg/registry\schema\org\openoffice\Office\Writer.xcs:....Revision.TextDisplay.Delete.Attribute..1.text
+# #-#-#-#-#  officecfg.pot (PACKAGE VERSION)  #-#-#-#-#
+# officecfg/registry\schema\org\openoffice\Office\Writer.xcs:....Revision.TextDisplay.ChangedAttribute.Attribute..1.text
+#: gal/e-text/e-text.c:3481 gal/e-text/e-text.c:3482
+msgid "Bold"
+msgstr "Bitsindagiye"
+
+#: gal/e-text/e-text.c:3488 gal/e-text/e-text.c:3489
+#, fuzzy
+msgid "Strikeout"
+msgstr "gucishamo akarongo"
+
+# officecfg/registry\schema\org\openoffice\Office\Calc.xcs:....Content.Display.Anchor.text
+#: gal/e-text/e-text.c:3495 gal/e-text/e-text.c:3496
+msgid "Anchor"
+msgstr "Agafashi"
+
+#: gal/e-text/e-text.c:3503 gal/e-text/e-text.c:3504
+msgid "Justification"
+msgstr ""
+
+#: gal/e-text/e-text.c:3510 gal/e-text/e-text.c:3511
+msgid "Clip Width"
+msgstr ""
+
+#: gal/e-text/e-text.c:3517 gal/e-text/e-text.c:3518
+msgid "Clip Height"
+msgstr ""
+
+#: gal/e-text/e-text.c:3524 gal/e-text/e-text.c:3525
+msgid "Clip"
+msgstr ""
+
+#: gal/e-text/e-text.c:3531 gal/e-text/e-text.c:3532
+#, fuzzy
+msgid "Fill clip rectangle"
+msgstr "Urukiramende"
+
+# 6580
+#: gal/e-text/e-text.c:3538 gal/e-text/e-text.c:3539
+msgid "X Offset"
+msgstr "X-Vanaho"
+
+# 6598
+#: gal/e-text/e-text.c:3545 gal/e-text/e-text.c:3546
+msgid "Y Offset"
+msgstr "Y-Vanaho"
+
+#: gal/e-text/e-text.c:3552 gal/e-text/e-text.c:3553
+msgid "Fill color"
+msgstr "Ibara ryo kuzuza"
+
+#: gal/e-text/e-text.c:3559 gal/e-text/e-text.c:3560 gal/e-text/e-text.c:3567
+#: gal/e-text/e-text.c:3568
+#, fuzzy
+msgid "GDK fill color"
+msgstr "Kuzuza Ibara"
+
+#: gal/e-text/e-text.c:3574 gal/e-text/e-text.c:3575
+msgid "Fill stipple"
+msgstr ""
+
+#: gal/e-text/e-text.c:3581 gal/e-text/e-text.c:3582
+#, fuzzy
+msgid "Text width"
+msgstr "Ubugari"
+
+#: gal/e-text/e-text.c:3588 gal/e-text/e-text.c:3589
+#, fuzzy
+msgid "Text height"
+msgstr "Ubuhagarike"
+
+#: gal/e-text/e-text.c:3603 gal/e-text/e-text.c:3604
+msgid "Use ellipsis"
+msgstr ""
+
+#: gal/e-text/e-text.c:3610 gal/e-text/e-text.c:3611
+msgid "Ellipsis"
+msgstr ""
+
+#: gal/e-text/e-text.c:3617 gal/e-text/e-text.c:3618
+#, fuzzy
+msgid "Line wrap"
+msgstr "Gufunika"
+
+#: gal/e-text/e-text.c:3624 gal/e-text/e-text.c:3625
+#, fuzzy
+msgid "Break characters"
+msgstr "Inyuguti"
+
+#: gal/e-text/e-text.c:3631 gal/e-text/e-text.c:3632
+#, fuzzy
+msgid "Max lines"
+msgstr "Imirongo"
+
+#: gal/e-text/e-text.c:3653 gal/e-text/e-text.c:3654
+#, fuzzy
+msgid "Draw borders"
+msgstr "Impera"
+
+#: gal/e-text/e-text.c:3660 gal/e-text/e-text.c:3661
+msgid "Allow newlines"
+msgstr ""
+
+#: gal/e-text/e-text.c:3667 gal/e-text/e-text.c:3668
+#, fuzzy
+msgid "Draw background"
+msgstr "Mbuganyuma"
+
+#: gal/e-text/e-text.c:3674 gal/e-text/e-text.c:3675
+#, fuzzy
+msgid "Draw button"
+msgstr "Akabuto"
+
+#: gal/e-text/e-text.c:3681 gal/e-text/e-text.c:3682
+#, fuzzy
+msgid "Cursor position"
+msgstr "Ibirindiro"
+
+#: gal/e-text/e-text.c:3688 gal/e-text/e-text.c:3689
+msgid "IM Context"
+msgstr ""
+
+#: gal/e-text/e-text.c:3695 gal/e-text/e-text.c:3696
+msgid "Handle Popup"
+msgstr ""
+
+#: gal/menus/gal-define-views-dialog.c:74
+#: gal/menus/gal-define-views-model.c:185
+msgid "Collection"
+msgstr ""
+
+#: gal/menus/gal-define-views-dialog.c:312
+#: gal/menus/gal-define-views.glade.h:4
+#, fuzzy, no-c-format
+msgid "Define Views for %s"
+msgstr "kugirango"
+
+#: gal/menus/gal-define-views-dialog.c:320
+#: gal/menus/gal-define-views-dialog.c:322
+msgid "Define Views"
+msgstr ""
+
+#: gal/menus/gal-define-views.glade.h:2
+#, fuzzy, no-c-format
+msgid "Define Views for \"%s\""
+msgstr "kugirango"
+
+# dbaccess/source/ui/inc/toolbox.hrc:MID_DBUI_QUERY_EDIT_JOINCONNECTION.text
+#: gal/menus/gal-define-views.glade.h:5
+#, fuzzy
+msgid "_Edit..."
+msgstr "Kwandika..."
+
+#: gal/menus/gal-view-instance-save-as-dialog.c:183
+msgid "Instance"
+msgstr "Urugero"
+
+#: gal/menus/gal-view-instance-save-as-dialog.c:229
+#, fuzzy
+msgid "Save Current View"
+msgstr "Kubika"
+
+#: gal/menus/gal-view-instance-save-as-dialog.glade.h:1
+msgid "    "
+msgstr ""
+
+#: gal/menus/gal-view-instance-save-as-dialog.glade.h:2
+#: gal/menus/gal-view-new-dialog.glade.h:1
+#: gal/widgets/e-categories-master-list-dialog.glade.h:1
+#: gal/widgets/gal-categories.glade.h:1
+msgid "*"
+msgstr "*"
+
+#: gal/menus/gal-view-instance-save-as-dialog.glade.h:3
+#, fuzzy
+msgid "_Create new view"
+msgstr "Gishya Kureba"
+
+# basctl/source\basicide\moduldlg.src:RID_DLG_NEWLIB.RID_FT_NEWLIB.text
+#: gal/menus/gal-view-instance-save-as-dialog.glade.h:4
+#, fuzzy
+msgid "_Name:"
+msgstr "Izina:"
+
+#: gal/menus/gal-view-instance-save-as-dialog.glade.h:5
+#, fuzzy
+msgid "_Replace existing view"
+msgstr "Kureba"
+
+#: gal/menus/gal-view-instance.c:574
+#, fuzzy
+msgid "Custom View"
+msgstr "Kugena"
+
+#: gal/menus/gal-view-instance.c:575
+#, fuzzy
+msgid "Save Custom View"
+msgstr "Kubika Kugena"
+
+#: gal/menus/gal-view-instance.c:579
+msgid "Define Views..."
+msgstr ""
+
+#: gal/menus/gal-view-new-dialog.c:70
+msgid "Name"
+msgstr "Izina"
+
+#: gal/menus/gal-view-new-dialog.c:77
+msgid "Factory"
+msgstr ""
+
+#: gal/menus/gal-view-new-dialog.c:108
+msgid "Define New View"
+msgstr ""
+
+#: gal/menus/gal-view-new-dialog.glade.h:2
+#, fuzzy
+msgid "Name of new view:"
+msgstr "Bya Gishya Kureba"
+
+#: gal/menus/gal-view-new-dialog.glade.h:3
+#, fuzzy
+msgid "Type of view:"
+msgstr "Bya Kureba"
+
+# #-#-#-#-#  sc.pot (PACKAGE VERSION)  #-#-#-#-#
+# sc/source\ui\src\menue.src:SCCFG_PLUGINMENU.SUBMENU_DATA.SUBMENU_OUTLINE.SID_OUTLINE_MAKE.text
+# #-#-#-#-#  sc.pot (PACKAGE VERSION)  #-#-#-#-#
+# sc/source\ui\src\menue.src:SCCFG_MENUBAR.SUBMENU_DATA.SUBMENU_OUTLINE.SID_OUTLINE_MAKE.text
+#: gal/shortcut-bar/e-group-bar.c:541
+#, fuzzy, c-format
+msgid "Group %i"
+msgstr "Itsinda..."
+
+#. This is the default custom color
+#: gal/widgets/color-palette.c:394
+#, fuzzy
+msgid "custom"
+msgstr "Guhanga"
+
+#. "Custom" color - we'll pop up a GnomeColorPicker
+#: gal/widgets/color-palette.c:436
+#, fuzzy
+msgid "Custom Color:"
+msgstr "Kugena"
+
+#: gal/widgets/color-palette.c:444
+#, fuzzy
+msgid "Choose Custom Color"
+msgstr "Kugena"
+
+# officecfg/registry\schema\org\openoffice\Office\Math.xcs:....FontFormat.Weight..10.text
+#: gal/widgets/color-palette.c:577
+msgid "black"
+msgstr "umukara"
+
+#: gal/widgets/color-palette.c:578
+#, fuzzy
+msgid "light brown"
+msgstr "kimurika Igihogo"
+
+#: gal/widgets/color-palette.c:579
+#, fuzzy
+msgid "brown gold"
+msgstr "Igihogo Zahabu"
+
+#: gal/widgets/color-palette.c:580
+#, fuzzy
+msgid "dark green #2"
+msgstr "Icyatsi 2."
+
+#: gal/widgets/color-palette.c:581
+msgid "navy"
+msgstr ""
+
+#: gal/widgets/color-palette.c:582 gal/widgets/color-palette.c:638
+#, fuzzy
+msgid "dark blue"
+msgstr "Ubururu"
+
+#: gal/widgets/color-palette.c:583
+#, fuzzy
+msgid "purple #2"
+msgstr "2."
+
+#: gal/widgets/color-palette.c:584
+#, fuzzy
+msgid "very dark gray"
+msgstr "Ikigina"
+
+#: gal/widgets/color-palette.c:587 gal/widgets/color-palette.c:643
+#, fuzzy
+msgid "dark red"
+msgstr "Umutuku wijimye"
+
+#: gal/widgets/color-palette.c:588
+#, fuzzy
+msgid "red-orange"
+msgstr "Umutuku Oranje"
+
+# svx/source\engine3d\float3d.src:RID_SVXFLOAT_3D.LB_MAT_FAVORITES.3.text
+#: gal/widgets/color-palette.c:589
+#, fuzzy
+msgid "gold"
+msgstr "Zahabu"
+
+#: gal/widgets/color-palette.c:590
+#, fuzzy
+msgid "dark green"
+msgstr "Icyatsi"
+
+#: gal/widgets/color-palette.c:591 gal/widgets/color-palette.c:644
+#, fuzzy
+msgid "dull blue"
+msgstr "Ubururu"
+
+# officecfg/registry\schema\org\openoffice\Office\Common.xcs:....Image.Color.RGB.Blue.text
+#: gal/widgets/color-palette.c:592 gal/widgets/color-palette.c:645
+#, fuzzy
+msgid "blue"
+msgstr "Ubururu"
+
+#: gal/widgets/color-palette.c:593
+msgid "dull purple"
+msgstr ""
+
+#: gal/widgets/color-palette.c:594
+msgid "dark grey"
+msgstr ""
+
+# officecfg/registry\schema\org\openoffice\Office\Common.xcs:....Image.Color.RGB.Red.text
+#: gal/widgets/color-palette.c:597
+#, fuzzy
+msgid "red"
+msgstr "Umutuku"
+
+# #-#-#-#-#  svx.pot (PACKAGE VERSION)  #-#-#-#-#
+# svx/source\dialog\sdstring.src:RID_SVXSTR_ORANGE.text
+# #-#-#-#-#  svx.pot (PACKAGE VERSION)  #-#-#-#-#
+# svx/source\dialog\sdstring.src:RID_SVXSTR_BMP18.text
+#: gal/widgets/color-palette.c:598
+#, fuzzy
+msgid "orange"
+msgstr "Oranje"
+
+#: gal/widgets/color-palette.c:599
+msgid "lime"
+msgstr ""
+
+#: gal/widgets/color-palette.c:600
+#, fuzzy
+msgid "dull green"
+msgstr "Icyatsi"
+
+#: gal/widgets/color-palette.c:601
+#, fuzzy
+msgid "dull blue #2"
+msgstr "Ubururu 2."
+
+#: gal/widgets/color-palette.c:602
+#, fuzzy
+msgid "sky blue #2"
+msgstr "Ikirere Ubururu 2."
+
+#: gal/widgets/color-palette.c:603 gal/widgets/color-palette.c:642
+msgid "purple"
+msgstr ""
+
+#: gal/widgets/color-palette.c:604
+#, fuzzy
+msgid "gray"
+msgstr "Ikigina"
+
+#: gal/widgets/color-palette.c:607 gal/widgets/color-palette.c:639
+#, fuzzy
+msgid "magenta"
+msgstr "Umutuku werurutse"
+
+#: gal/widgets/color-palette.c:608
+#, fuzzy
+msgid "bright orange"
+msgstr "Bibonerana Oranje"
+
+#: gal/widgets/color-palette.c:609 gal/widgets/color-palette.c:640
+#, fuzzy
+msgid "yellow"
+msgstr "Umuhondo"
+
+# officecfg/registry\schema\org\openoffice\Office\Common.xcs:....Image.Color.RGB.Green.text
+#: gal/widgets/color-palette.c:610
+#, fuzzy
+msgid "green"
+msgstr "Icyatsi"
+
+#: gal/widgets/color-palette.c:611 gal/widgets/color-palette.c:641
+#, fuzzy
+msgid "cyan"
+msgstr "Ubururu bukeye"
+
+#: gal/widgets/color-palette.c:612
+#, fuzzy
+msgid "bright blue"
+msgstr "Ubururu bukeye"
+
+#: gal/widgets/color-palette.c:613 gal/widgets/color-palette.c:630
+#, fuzzy
+msgid "red purple"
+msgstr "Umutuku"
+
+#: gal/widgets/color-palette.c:614
+#, fuzzy
+msgid "light grey"
+msgstr "kimurika"
+
+#: gal/widgets/color-palette.c:617 gal/widgets/color-palette.c:634
+msgid "pink"
+msgstr ""
+
+#: gal/widgets/color-palette.c:618
+#, fuzzy
+msgid "light orange"
+msgstr "kimurika Oranje"
+
+#: gal/widgets/color-palette.c:619 gal/widgets/color-palette.c:631
+#, fuzzy
+msgid "light yellow"
+msgstr "kimurika Umuhondo"
+
+#: gal/widgets/color-palette.c:620
+#, fuzzy
+msgid "light green"
+msgstr "Icyatsi Cyerurutse"
+
+#: gal/widgets/color-palette.c:621
+#, fuzzy
+msgid "light cyan"
+msgstr "Ubururu Bwerurutse"
+
+#: gal/widgets/color-palette.c:622 gal/widgets/color-palette.c:632
+#, fuzzy
+msgid "light blue"
+msgstr "Ubururu Bwerurutse"
+
+#: gal/widgets/color-palette.c:623 gal/widgets/color-palette.c:636
+#, fuzzy
+msgid "light purple"
+msgstr "kimurika"
+
+#: gal/widgets/color-palette.c:624
+#, fuzzy
+msgid "white"
+msgstr "Umweru"
+
+#: gal/widgets/color-palette.c:629
+#, fuzzy
+msgid "purplish blue"
+msgstr "Ubururu"
+
+#: gal/widgets/color-palette.c:633
+msgid "dark purple"
+msgstr ""
+
+#: gal/widgets/color-palette.c:635
+#, fuzzy
+msgid "sky blue"
+msgstr "Ikirere Ubururu"
+
+#: gal/widgets/e-categories-master-list-array.c:67
+msgid "Birthday"
+msgstr "Umunsi wo kuvuka:"
+
+# sw/source\ui\envelp\label.src:DLG_LAB.1.TP_BUSINESS_DATA.text
+#: gal/widgets/e-categories-master-list-array.c:68
+msgid "Business"
+msgstr "Imirimo"
+
+#: gal/widgets/e-categories-master-list-array.c:69
+msgid "Competition"
+msgstr ""
+
+#: gal/widgets/e-categories-master-list-array.c:70
+msgid "Favorites"
+msgstr "Icyatoranyijwe"
+
+#: gal/widgets/e-categories-master-list-array.c:71
+msgid "Gifts"
+msgstr ""
+
+#: gal/widgets/e-categories-master-list-array.c:72
+msgid "Goals/Objectives"
+msgstr ""
+
+# 2818
+#: gal/widgets/e-categories-master-list-array.c:73
+msgid "Holiday"
+msgstr "ikiruhuko"
+
+#: gal/widgets/e-categories-master-list-array.c:74
+msgid "Holiday Cards"
+msgstr ""
+
+#: gal/widgets/e-categories-master-list-array.c:75
+msgid "Hot Contacts"
+msgstr ""
+
+#: gal/widgets/e-categories-master-list-array.c:76
+msgid "Ideas"
+msgstr ""
+
+# offmgr/source\offapp\dialog\treeopt.src:RID_OFADLG_OPTIONS_TREE_PAGES.SID_SC_EDITOPTIONS.4.text
+#: gal/widgets/e-categories-master-list-array.c:77
+msgid "International"
+msgstr "Mpuzamahanga"
+
+#: gal/widgets/e-categories-master-list-array.c:78
+msgid "Key Customer"
+msgstr ""
+
+#: gal/widgets/e-categories-master-list-array.c:79
+msgid "Miscellaneous"
+msgstr "Binyuranye"
+
+# WalletMisc.xul
+#: gal/widgets/e-categories-master-list-array.c:80
+msgid "Personal"
+msgstr "Bwite"
+
+#: gal/widgets/e-categories-master-list-array.c:81
+msgid "Phone Calls"
+msgstr ""
+
+#: gal/widgets/e-categories-master-list-array.c:82
+msgid "Status"
+msgstr "Imimerere"
+
+#: gal/widgets/e-categories-master-list-array.c:83
+msgid "Strategies"
+msgstr ""
+
+#: gal/widgets/e-categories-master-list-array.c:84
+msgid "Suppliers"
+msgstr ""
+
+#: gal/widgets/e-categories-master-list-array.c:85
+msgid "Time & Expenses"
+msgstr ""
+
+#: gal/widgets/e-categories-master-list-array.c:86
+msgid "VIP"
+msgstr ""
+
+# so3/src\svuidlg.src:MD_UPDATE_BASELINKS.STR_WAITINGLINK.text
+#: gal/widgets/e-categories-master-list-array.c:87
+msgid "Waiting"
+msgstr "Tegereza"
+
+#: gal/widgets/e-categories-master-list-dialog-model.c:192
+#: gal/widgets/e-categories-master-list-dialog.c:143
+#: gal/widgets/e-categories-master-list-option-menu.c:168
+msgid "ECML"
+msgstr ""
+
+#: gal/widgets/e-categories-master-list-dialog-model.c:193
+#: gal/widgets/e-categories-master-list-dialog.c:144
+#: gal/widgets/e-categories-master-list-option-menu.c:169
+msgid "ECategoriesMasterListCombo"
+msgstr ""
+
+#: gal/widgets/e-categories-master-list-dialog.c:213
+#, fuzzy
+msgid "* Click here to add a category *"
+msgstr "*Kuri Kongeramo a Icyiciro"
+
+# #-#-#-#-#  officecfg.pot (PACKAGE VERSION)  #-#-#-#-#
+# officecfg/registry\schema\org\openoffice\Office\Writer.xcs:....Insert.Caption.WriterObject.Table.Settings.Category.text
+# #-#-#-#-#  officecfg.pot (PACKAGE VERSION)  #-#-#-#-#
+# officecfg/registry\schema\org\openoffice\Office\Writer.xcs:....Insert.Caption.WriterObject.Frame.Settings.Category.text
+# #-#-#-#-#  officecfg.pot (PACKAGE VERSION)  #-#-#-#-#
+# officecfg/registry\schema\org\openoffice\Office\Writer.xcs:....Insert.Caption.WriterObject.Graphic.Settings.Category.text
+# #-#-#-#-#  officecfg.pot (PACKAGE VERSION)  #-#-#-#-#
+# officecfg/registry\schema\org\openoffice\Office\Writer.xcs:....Insert.Caption.OfficeObject.Calc.Settings.Category.text
+# #-#-#-#-#  officecfg.pot (PACKAGE VERSION)  #-#-#-#-#
+# officecfg/registry\schema\org\openoffice\Office\Writer.xcs:....Insert.Caption.OfficeObject.Draw.Settings.Category.text
+# #-#-#-#-#  officecfg.pot (PACKAGE VERSION)  #-#-#-#-#
+# officecfg/registry\schema\org\openoffice\Office\Writer.xcs:....Insert.Caption.OfficeObject.Chart.Settings.Category.text
+# #-#-#-#-#  officecfg.pot (PACKAGE VERSION)  #-#-#-#-#
+# officecfg/registry\schema\org\openoffice\Office\Writer.xcs:....Insert.Caption.OfficeObject.Image.Settings.Category.text
+# #-#-#-#-#  officecfg.pot (PACKAGE VERSION)  #-#-#-#-#
+# officecfg/registry\schema\org\openoffice\Office\Writer.xcs:....Insert.Caption.OfficeObject.Formula.Settings.Category.text
+# #-#-#-#-#  officecfg.pot (PACKAGE VERSION)  #-#-#-#-#
+# officecfg/registry\schema\org\openoffice\Office\Writer.xcs:....Insert.Caption.OfficeObject.Impress.Settings.Category.text
+# #-#-#-#-#  officecfg.pot (PACKAGE VERSION)  #-#-#-#-#
+# officecfg/registry\schema\org\openoffice\Office\Writer.xcs:....Insert.Caption.OfficeObject.OLEMisc.Settings.Category.text
+#: gal/widgets/e-categories-master-list-dialog.c:214
+msgid "Category"
+msgstr "Icyiciro"
+
+#: gal/widgets/e-categories-master-list-dialog.glade.h:2
+msgid "Add Category"
+msgstr ""
+
+#: gal/widgets/e-categories-master-list-dialog.glade.h:3
+msgid "Edit Category"
+msgstr ""
+
+#: gal/widgets/e-categories-master-list-dialog.glade.h:4
+msgid "Edit Global Category List"
+msgstr ""
+
+#: gal/widgets/e-categories-master-list-dialog.glade.h:5
+#, fuzzy
+msgid "_Edit category:"
+msgstr "Icyiciro"
+
+#: gal/widgets/e-categories-master-list-dialog.glade.h:6
+#, fuzzy
+msgid "_New category:"
+msgstr "Icyiciro gishya"
+
+#: gal/widgets/e-categories-master-list-option-menu.c:69
+msgid "All Categories"
+msgstr ""
+
+#: gal/widgets/e-categories.c:116 gal/widgets/e-categories.c:117
+msgid "Categories"
+msgstr "Ibyiciro"
+
+#: gal/widgets/e-categories.c:394
+#, fuzzy
+msgid "Add to global category list"
+msgstr "Kuri Icyiciro Urutonde"
+
+#: gal/widgets/e-categories.c:395
+#, fuzzy
+msgid "Add all to global category list"
+msgstr "Byose Kuri Icyiciro Urutonde"
+
+#: gal/widgets/e-categories.c:396
+#, fuzzy
+msgid "Remove from global category list"
+msgstr "Bivuye Icyiciro Urutonde"
+
+#: gal/widgets/e-categories.c:397
+#, fuzzy
+msgid "Remove all from global category list"
+msgstr "Byose Bivuye Icyiciro Urutonde"
+
+# sw/source\ui\misc\glosbib.src:DLG_BIB_BASE.text
+#: gal/widgets/e-categories.c:542
+msgid "Edit Categories"
+msgstr "Kwandika ibyiciro"
+
+#: gal/widgets/e-selection-model.c:210
+msgid "Sorter"
+msgstr ""
+
+# sc/sdi\scslots.src:SID_STATUS_SELMODE.text
+#: gal/widgets/e-selection-model.c:217
+msgid "Selection Mode"
+msgstr "Uburyo bw'Ihitamo"
+
+#: gal/widgets/e-selection-model.c:225
+msgid "Cursor Mode"
+msgstr ""
+
+#: gal/widgets/gal-categories.glade.h:2
+msgid "Edit Master Category List..."
+msgstr ""
+
+#: gal/widgets/gal-categories.glade.h:3
+#, fuzzy
+msgid "Item(s) belong to these _categories:"
+msgstr "S Kuri Ibyiciro"
+
+#: gal/widgets/gal-categories.glade.h:4
+msgid "_Available Categories:"
+msgstr ""
+
+# #-#-#-#-#  sfx2.pot (PACKAGE VERSION)  #-#-#-#-#
+# sfx2/source\doc\doctdlg.src:DLG_DOC_TEMPLATE.FT_SECTION.text
+# #-#-#-#-#  sfx2.pot (PACKAGE VERSION)  #-#-#-#-#
+# sfx2/source\doc\new.src:DLG_NEW_FILE.FT_REGION.text
+#: gal/widgets/gal-categories.glade.h:5
+#, fuzzy
+msgid "categories"
+msgstr "Ibyiciro"
+

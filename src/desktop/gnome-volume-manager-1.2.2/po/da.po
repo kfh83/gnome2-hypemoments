@@ -1,0 +1,360 @@
+# Danish translation of gnome-volume-manager
+# Copyright (C) 2004 Free Software Foundation, Inc.
+# This file is distributed under the same license as the gnome-volume-manager package.
+# Ole Laursen <olau@hardworking.dk>, 2004.
+# Martin Willemoes Hansen <mwh@sysrq.dk>, 2004, 05.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-volme-manager\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-04-13 15:15+0200\n"
+"PO-Revision-Date: 2005-04-13 15:15+0200\n"
+"Last-Translator: Martin Willemoes Hansen <mwh@sysrq.dk>\n"
+"Language-Team: Danish <dansk@klid.dk>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../gnome-volume-manager.schemas.in.h:1
+msgid "':' delimited list of paths to check for autorun binaries and scripts."
+msgstr ""
+"Kolon-adskilt liste af stier der skal tjekkes efter programmer der skal "
+"køres automatisk."
+
+#: ../gnome-volume-manager.schemas.in.h:2
+msgid "Automount removable drives"
+msgstr "Montér flytbare drev automatisk"
+
+#: ../gnome-volume-manager.schemas.in.h:3
+msgid "Automount removable media"
+msgstr "Montér flytbare medier automatisk"
+
+#: ../gnome-volume-manager.schemas.in.h:4
+msgid "Autorun nautilus"
+msgstr "Kør automatisk Nautilus"
+
+#: ../gnome-volume-manager.schemas.in.h:5
+msgid "Autorun path"
+msgstr "Sti til automatisk kørsel"
+
+#: ../gnome-volume-manager.schemas.in.h:6
+msgid "CD burn command"
+msgstr "CD-brændingskommando"
+
+#: ../gnome-volume-manager.schemas.in.h:7
+msgid "CD play command"
+msgstr "CD-afspilningskommando"
+
+#: ../gnome-volume-manager.schemas.in.h:8
+msgid ""
+"Command to run when a digital camera is connected or media from a digital "
+"camera is inserted."
+msgstr ""
+"Kommando som køres når et digitalkamera eller et medie fra et digitalkamera "
+"indsættes."
+
+#: ../gnome-volume-manager.schemas.in.h:9
+msgid "Command to run when a video DVD is inserted."
+msgstr "Kommando som køres når en dvd indsættes."
+
+#: ../gnome-volume-manager.schemas.in.h:10
+msgid "Command to run when an audio CD is inserted."
+msgstr "Kommando som køres når en lyd-cd indsættes."
+
+#: ../gnome-volume-manager.schemas.in.h:11
+msgid "Command to run when an empty CD is inserted."
+msgstr "Kommando som køres når en tom cd indsættes."
+
+#: ../gnome-volume-manager.schemas.in.h:12
+msgid "Command to run when the eject button on a optical drive is pressed."
+msgstr ""
+"Kommando som køres når der trykkes på skub ud-knappen på et optisk drev."
+
+#: ../gnome-volume-manager.schemas.in.h:13
+msgid "DVD play command"
+msgstr "Dvd-afspilningskommando"
+
+#: ../gnome-volume-manager.schemas.in.h:14
+msgid "Eject command"
+msgstr "Skub ud-kommando"
+
+#: ../gnome-volume-manager.schemas.in.h:15
+msgid "Open nautilus on removeable media insert."
+msgstr "Åbn Nautilus ved indsættelse af flytbart medie."
+
+#: ../gnome-volume-manager.schemas.in.h:16
+msgid "Perform autorun"
+msgstr "Kør automatisk"
+
+#: ../gnome-volume-manager.schemas.in.h:17
+msgid "Photo management command"
+msgstr "Fotohåndteringskommando"
+
+#: ../gnome-volume-manager.schemas.in.h:18
+msgid "Play inserted audio CD's"
+msgstr "Afspil indsatte lyd-cd'er"
+
+#: ../gnome-volume-manager.schemas.in.h:19
+msgid "Play inserted video DVDs"
+msgstr "Afspil indsatte video-dvd'er"
+
+#: ../gnome-volume-manager.schemas.in.h:20
+msgid "Run CD burn command"
+msgstr "Kør CD-brændingskommando"
+
+#: ../gnome-volume-manager.schemas.in.h:21
+msgid "Run photo management command"
+msgstr "Kør fotohåndteringskommando"
+
+#: ../gnome-volume-manager.schemas.in.h:22
+msgid ""
+"Whether autorun programs (binaries and scripts located in 'autorun_path') "
+"are run on newly mounted media."
+msgstr ""
+"Om automatisk kørte programmer (fra 'autorun_path') køres på nyligt "
+"monterede medier."
+
+#: ../gnome-volume-manager.schemas.in.h:23
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"drives when they are inserted."
+msgstr "Om flytbare drev skal monteres automatisk når de indsættes."
+
+#: ../gnome-volume-manager.schemas.in.h:24
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"media when they are inserted."
+msgstr "Om flytbare medier skal monteres automatisk når de indsættes."
+
+#: ../gnome-volume-manager.schemas.in.h:25
+msgid ""
+"Whether, when a blank CD is inserted, gnome-volume-manager should run "
+"'autoburn_cdr_command'."
+msgstr ""
+"Om kommandoen i 'autoburn_cdr_command' skal køres når en blank cd indsættes."
+
+#: ../gnome-volume-manager.schemas.in.h:26
+msgid ""
+"Whether, when a digital camera is connected or media from a digital camera "
+"is inserted, gnome-volume-manager should run 'autophoto_command'."
+msgstr ""
+"Om kommandoen i 'autophoto_command' skal køres når et digitalkamera eller et "
+"medie fra et digitalkamera tilsluttes."
+
+#: ../gnome-volume-manager.schemas.in.h:27
+msgid ""
+"Whether, when a video DVD is inserted, gnome-volume-manager should run "
+"'autoplay_dvd_command'."
+msgstr ""
+"Om kommandoen i 'autoplay_dvd_command' skal køres når en video-dvd indsættes."
+
+#: ../gnome-volume-manager.schemas.in.h:28
+msgid ""
+"Whether, when an audio CD is inserted, gnome-volume-manager should run "
+"'autoplay_cda_command'."
+msgstr ""
+"Om kommandoen i 'autoplay_cda_command' skal køres når en lyd-cd indsættes"
+
+#: ../gnome-volume-properties.desktop.in.h:1
+msgid "Configure management of removable drives and media"
+msgstr "Konfigurér håndteringen af flytbare drev og medier"
+
+#: ../gnome-volume-properties.desktop.in.h:2
+msgid "Removable Drives and Media"
+msgstr "Flytbare drev og medier"
+
+#: ../gnome-volume-properties.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: ../gnome-volume-properties.glade.h:2
+msgid "*"
+msgstr "*"
+
+#: ../gnome-volume-properties.glade.h:3
+msgid "<b>Audio CD Discs</b>"
+msgstr "<b>Lyd-cd'er</b>"
+
+#: ../gnome-volume-properties.glade.h:4
+msgid "<b>Blank CD and DVD Discs</b>"
+msgstr "<b>Tomme cd'er og dvd'er</b>"
+
+#: ../gnome-volume-properties.glade.h:5
+msgid "<b>Digital Camera</b>"
+msgstr "<b>Digitalkamera</b>"
+
+#: ../gnome-volume-properties.glade.h:6
+msgid "<b>Removable Storage</b>"
+msgstr "<b>Flytbart lager</b>"
+
+#: ../gnome-volume-properties.glade.h:7
+msgid "<b>Video DVD Discs</b>"
+msgstr "<b>DVD-video-skiver</b>"
+
+#: ../gnome-volume-properties.glade.h:8
+msgid "Browse _removable media when inserted"
+msgstr "Navigér _flytbare medier ved indsættelse"
+
+#: ../gnome-volume-properties.glade.h:9
+msgid "C_ommand:"
+msgstr "K_ommando:"
+
+#: ../gnome-volume-properties.glade.h:10
+msgid "Co_mmand:"
+msgstr "Ko_mmando:"
+
+#: ../gnome-volume-properties.glade.h:11
+msgid "Comman_d:"
+msgstr "Komman_do:"
+
+#: ../gnome-volume-properties.glade.h:12
+msgid "Command:"
+msgstr "Kommando:"
+
+#: ../gnome-volume-properties.glade.h:13
+msgid "Drives and Media Preferences"
+msgstr "Indstillinger for drev og medier"
+
+#: ../gnome-volume-properties.glade.h:14
+msgid "Import digital _photographs when connected"
+msgstr "Importér digitale _fotoer ved tilslutning"
+
+#: ../gnome-volume-properties.glade.h:15
+msgid "Mount removable media when _inserted"
+msgstr "Montér flytbare medier ved _indsættelse"
+
+#: ../gnome-volume-properties.glade.h:16
+msgid "Multimedia"
+msgstr "Multimedie"
+
+#: ../gnome-volume-properties.glade.h:17
+msgid "Perform action on _blank discs when inserted"
+msgstr "Udfør handling på _tomme skiver når de indsættes"
+
+#: ../gnome-volume-properties.glade.h:18
+msgid "Play _audio CD discs when inserted"
+msgstr "Afspil lyd-cd'er ved indsættelse"
+
+#: ../gnome-volume-properties.glade.h:19
+msgid "Play _video DVD disks when inserted"
+msgstr "Afspil _video-DVD'er ved indsættelse"
+
+#: ../gnome-volume-properties.glade.h:20
+msgid "Removable Drives and Media Preferences"
+msgstr "Indstillinger for flytbare drev og medier"
+
+#: ../gnome-volume-properties.glade.h:21
+msgid "Storage"
+msgstr "Lager"
+
+#: ../gnome-volume-properties.glade.h:22
+msgid "_Auto-run programs on new drives and media"
+msgstr "_Kør automatisk programmer på nye drev og medier"
+
+#: ../gnome-volume-properties.glade.h:23
+msgid "_Mount removable drives when hot-plugged"
+msgstr "_Montér flytbare drev ved indsættelse"
+
+#: ../src/manager.c:229
+msgid "Run command from inserted media?"
+msgstr "Kør kommando fra indsat medium?"
+
+#: ../src/manager.c:231
+#, c-format
+msgid "The file \"%s\" on the inserted media is an auto-run file."
+msgstr "Filen \"%s\" på det indsatte medium er en autostart-fil."
+
+#: ../src/manager.c:236
+msgid "_Run Command"
+msgstr "_Kør kommando"
+
+#: ../src/manager.c:319
+msgid "Import photos from device?"
+msgstr "Importér fotoer fra enhed?"
+
+#: ../src/manager.c:322
+msgid ""
+"There are photos on the inserted media. Would you like to import these "
+"photos into your photo album?"
+msgstr ""
+"Der er fotoer på det indsatte medium. Vil du importere disse fotoer til dit "
+"fotoalbum?"
+
+#: ../src/manager.c:328 ../src/manager.c:375
+msgid "_Import Photos"
+msgstr "_Importér fotoer"
+
+#: ../src/manager.c:367
+msgid "Import photos from camera?"
+msgstr "Importér fotoer fra kamera?"
+
+#: ../src/manager.c:370
+msgid ""
+"There are photos on the plugged-in camera. Would you like to import these "
+"photos into your photo album?"
+msgstr ""
+"Der er fotoer på det indsatte kamera. Vil du importere disse fotoer til dit "
+"fotoalbum?"
+
+#: ../src/manager.c:558
+msgid "Browse files or play tracks from disc?"
+msgstr "Gennemse filer eller afspil spor fra skiven?"
+
+#: ../src/manager.c:562
+msgid ""
+"There are both audio tracks and data files on the inserted disc. Choose if "
+"you want to play the audio tracks to listen to music or browse the files to "
+"manage the stored data."
+msgstr ""
+"Der er både lydspor og data-filer på den indsatte skive. Vælg om du vil "
+"afspille lydsporene for at lytte til musikken eller gennemse datafilerne."
+
+#: ../src/manager.c:568
+msgid "_Browse Files"
+msgstr "_Gennemse filer"
+
+#: ../src/manager.c:570
+msgid "_Play Tracks"
+msgstr "_Afspil sporene"
+
+#: ../src/properties.c:187
+#, c-format
+msgid ""
+"Error starting gnome-volume-manager daemon:\n"
+"%s"
+msgstr ""
+"Fejl ved start af gnome-volume-manager-serveren:\n"
+"%s"
+
+#: ../src/properties.c:375
+msgid "Volume management not supported"
+msgstr "Håndtering af flytbare drev og medier er ikke understøttet"
+
+#: ../src/properties.c:377
+msgid ""
+"The \"hald\" service is required but not currently running. Enable the "
+"service and rerun this applet, or contact your system administrator."
+msgstr ""
+"Tjenesten \"hald\" er krævet men kører ikke i øjeblikket. Aktivér tjenesten "
+"og genstart dette program eller kontakt din systemadministrator."
+
+#: ../src/properties.c:400
+msgid "Could not load the main interface"
+msgstr "Kunne ikke indlæse brugergrænsefladen"
+
+#: ../src/properties.c:403
+msgid "Please make sure that the volume manager is properly installed"
+msgstr "Kontrollér at programmet er korrekt installeret"
+
+#~ msgid "Play DVD Videos when inserted"
+#~ msgstr "Afspil video-DVD'er ved indsættelse"
+
+#~ msgid "Play a_udio CDs when inserted"
+#~ msgstr "Afspil _lyd-cd'er ved indsættelse"
+
+#~ msgid "Do you want to run %s?"
+#~ msgstr "Vil du køre %s?"
+
+#~ msgid "_Play"
+#~ msgstr "_Afspil"

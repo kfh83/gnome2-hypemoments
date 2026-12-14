@@ -1,0 +1,755 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>gnome-stock-icons</title><meta name="generator" content="DocBook XSL Stylesheets V1.68.1"><link rel="start" href="index.html" title="GNOME UI Library Reference Manual"><link rel="up" href="miscellaneous.html" title="Miscellaneous utility functions and macros"><link rel="prev" href="miscellaneous.html" title="Miscellaneous utility functions and macros"><link rel="next" href="libgnomeui-gnometypebuiltins.html" title="gnometypebuiltins"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="ch01.html" title="GNOME UI Library (libgnomeui)"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="miscellaneous.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="miscellaneous.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">GNOME UI Library Reference Manual</th><td><a accesskey="n" href="libgnomeui-gnometypebuiltins.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="libgnomeui-gnome-stock-icons"></a><div class="titlepage"></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">gnome-stock-icons</span></h2><p>gnome-stock-icons &#8212; Stock icons used across GNOME applications.</p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+#include &lt;libgnomeui/libgnomeui.h&gt;
+
+
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-TIMER:CAPS">GNOME_STOCK_TIMER</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-TIMER-STOP:CAPS">GNOME_STOCK_TIMER_STOP</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-TRASH:CAPS">GNOME_STOCK_TRASH</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-TRASH-FULL:CAPS">GNOME_STOCK_TRASH_FULL</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-SCORES:CAPS">GNOME_STOCK_SCORES</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-ABOUT:CAPS">GNOME_STOCK_ABOUT</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-BLANK:CAPS">GNOME_STOCK_BLANK</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-VOLUME:CAPS">GNOME_STOCK_VOLUME</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MIDI:CAPS">GNOME_STOCK_MIDI</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MIC:CAPS">GNOME_STOCK_MIC</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-LINE-IN:CAPS">GNOME_STOCK_LINE_IN</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MAIL:CAPS">GNOME_STOCK_MAIL</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MAIL-RCV:CAPS">GNOME_STOCK_MAIL_RCV</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MAIL-SND:CAPS">GNOME_STOCK_MAIL_SND</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MAIL-RPL:CAPS">GNOME_STOCK_MAIL_RPL</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MAIL-FWD:CAPS">GNOME_STOCK_MAIL_FWD</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MAIL-NEW:CAPS">GNOME_STOCK_MAIL_NEW</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-ATTACH:CAPS">GNOME_STOCK_ATTACH</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-BOOK-RED:CAPS">GNOME_STOCK_BOOK_RED</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-BOOK-GREEN:CAPS">GNOME_STOCK_BOOK_GREEN</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-BOOK-BLUE:CAPS">GNOME_STOCK_BOOK_BLUE</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-BOOK-YELLOW:CAPS">GNOME_STOCK_BOOK_YELLOW</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-BOOK-OPEN:CAPS">GNOME_STOCK_BOOK_OPEN</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MULTIPLE-FILE:CAPS">GNOME_STOCK_MULTIPLE_FILE</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-NOT:CAPS">GNOME_STOCK_NOT</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-TABLE-BORDERS:CAPS">GNOME_STOCK_TABLE_BORDERS</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-TABLE-FILL:CAPS">GNOME_STOCK_TABLE_FILL</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-TEXT-INDENT:CAPS">GNOME_STOCK_TEXT_INDENT</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-TEXT-UNINDENT:CAPS">GNOME_STOCK_TEXT_UNINDENT</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-TEXT-BULLETED-LIST:CAPS">GNOME_STOCK_TEXT_BULLETED_LIST</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-TEXT-NUMBERED-LIST:CAPS">GNOME_STOCK_TEXT_NUMBERED_LIST</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-NEW:CAPS">GNOME_STOCK_PIXMAP_NEW</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-OPEN:CAPS">GNOME_STOCK_PIXMAP_OPEN</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-CLOSE:CAPS">GNOME_STOCK_PIXMAP_CLOSE</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-REVERT:CAPS">GNOME_STOCK_PIXMAP_REVERT</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-SAVE:CAPS">GNOME_STOCK_PIXMAP_SAVE</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-SAVE-AS:CAPS">GNOME_STOCK_PIXMAP_SAVE_AS</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-CUT:CAPS">GNOME_STOCK_PIXMAP_CUT</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-COPY:CAPS">GNOME_STOCK_PIXMAP_COPY</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-PASTE:CAPS">GNOME_STOCK_PIXMAP_PASTE</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-CLEAR:CAPS">GNOME_STOCK_PIXMAP_CLEAR</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-PROPERTIES:CAPS">GNOME_STOCK_PIXMAP_PROPERTIES</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-PREFERENCES:CAPS">GNOME_STOCK_PIXMAP_PREFERENCES</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-HELP:CAPS">GNOME_STOCK_PIXMAP_HELP</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-SCORES:CAPS">GNOME_STOCK_PIXMAP_SCORES</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-PRINT:CAPS">GNOME_STOCK_PIXMAP_PRINT</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-SEARCH:CAPS">GNOME_STOCK_PIXMAP_SEARCH</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-SRCHRPL:CAPS">GNOME_STOCK_PIXMAP_SRCHRPL</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-BACK:CAPS">GNOME_STOCK_PIXMAP_BACK</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-FORWARD:CAPS">GNOME_STOCK_PIXMAP_FORWARD</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-FIRST:CAPS">GNOME_STOCK_PIXMAP_FIRST</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-LAST:CAPS">GNOME_STOCK_PIXMAP_LAST</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-HOME:CAPS">GNOME_STOCK_PIXMAP_HOME</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-STOP:CAPS">GNOME_STOCK_PIXMAP_STOP</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-REFRESH:CAPS">GNOME_STOCK_PIXMAP_REFRESH</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-UNDO:CAPS">GNOME_STOCK_PIXMAP_UNDO</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-REDO:CAPS">GNOME_STOCK_PIXMAP_REDO</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-TIMER:CAPS">GNOME_STOCK_PIXMAP_TIMER</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-TIMER-STOP:CAPS">GNOME_STOCK_PIXMAP_TIMER_STOP</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-MAIL:CAPS">GNOME_STOCK_PIXMAP_MAIL</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-MAIL-RCV:CAPS">GNOME_STOCK_PIXMAP_MAIL_RCV</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-MAIL-SND:CAPS">GNOME_STOCK_PIXMAP_MAIL_SND</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-MAIL-RPL:CAPS">GNOME_STOCK_PIXMAP_MAIL_RPL</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-MAIL-FWD:CAPS">GNOME_STOCK_PIXMAP_MAIL_FWD</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-MAIL-NEW:CAPS">GNOME_STOCK_PIXMAP_MAIL_NEW</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-TRASH:CAPS">GNOME_STOCK_PIXMAP_TRASH</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-TRASH-FULL:CAPS">GNOME_STOCK_PIXMAP_TRASH_FULL</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-UNDELETE:CAPS">GNOME_STOCK_PIXMAP_UNDELETE</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-SPELLCHECK:CAPS">GNOME_STOCK_PIXMAP_SPELLCHECK</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-MIC:CAPS">GNOME_STOCK_PIXMAP_MIC</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-LINE-IN:CAPS">GNOME_STOCK_PIXMAP_LINE_IN</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-CDROM:CAPS">GNOME_STOCK_PIXMAP_CDROM</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-VOLUME:CAPS">GNOME_STOCK_PIXMAP_VOLUME</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-MIDI:CAPS">GNOME_STOCK_PIXMAP_MIDI</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-BOOK-RED:CAPS">GNOME_STOCK_PIXMAP_BOOK_RED</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-BOOK-GREEN:CAPS">GNOME_STOCK_PIXMAP_BOOK_GREEN</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-BOOK-BLUE:CAPS">GNOME_STOCK_PIXMAP_BOOK_BLUE</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-BOOK-YELLOW:CAPS">GNOME_STOCK_PIXMAP_BOOK_YELLOW</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-BOOK-OPEN:CAPS">GNOME_STOCK_PIXMAP_BOOK_OPEN</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-ABOUT:CAPS">GNOME_STOCK_PIXMAP_ABOUT</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-QUIT:CAPS">GNOME_STOCK_PIXMAP_QUIT</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-MULTIPLE:CAPS">GNOME_STOCK_PIXMAP_MULTIPLE</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-NOT:CAPS">GNOME_STOCK_PIXMAP_NOT</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-CONVERT:CAPS">GNOME_STOCK_PIXMAP_CONVERT</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-JUMP-TO:CAPS">GNOME_STOCK_PIXMAP_JUMP_TO</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-UP:CAPS">GNOME_STOCK_PIXMAP_UP</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-DOWN:CAPS">GNOME_STOCK_PIXMAP_DOWN</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-TOP:CAPS">GNOME_STOCK_PIXMAP_TOP</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-BOTTOM:CAPS">GNOME_STOCK_PIXMAP_BOTTOM</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-ATTACH:CAPS">GNOME_STOCK_PIXMAP_ATTACH</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-INDEX:CAPS">GNOME_STOCK_PIXMAP_INDEX</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-FONT:CAPS">GNOME_STOCK_PIXMAP_FONT</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-EXEC:CAPS">GNOME_STOCK_PIXMAP_EXEC</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-ALIGN-LEFT:CAPS">GNOME_STOCK_PIXMAP_ALIGN_LEFT</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-ALIGN-RIGHT:CAPS">GNOME_STOCK_PIXMAP_ALIGN_RIGHT</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-ALIGN-CENTER:CAPS">GNOME_STOCK_PIXMAP_ALIGN_CENTER</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-ALIGN-JUSTIFY:CAPS">GNOME_STOCK_PIXMAP_ALIGN_JUSTIFY</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-TEXT-BOLD:CAPS">GNOME_STOCK_PIXMAP_TEXT_BOLD</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-TEXT-ITALIC:CAPS">GNOME_STOCK_PIXMAP_TEXT_ITALIC</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-TEXT-UNDERLINE:CAPS">GNOME_STOCK_PIXMAP_TEXT_UNDERLINE</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-TEXT-STRIKEOUT:CAPS">GNOME_STOCK_PIXMAP_TEXT_STRIKEOUT</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-TEXT-INDENT:CAPS">GNOME_STOCK_PIXMAP_TEXT_INDENT</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-TEXT-UNINDENT:CAPS">GNOME_STOCK_PIXMAP_TEXT_UNINDENT</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-EXIT:CAPS">GNOME_STOCK_PIXMAP_EXIT</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-COLORSELECTOR:CAPS">GNOME_STOCK_PIXMAP_COLORSELECTOR</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-ADD:CAPS">GNOME_STOCK_PIXMAP_ADD</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-REMOVE:CAPS">GNOME_STOCK_PIXMAP_REMOVE</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-TABLE-BORDERS:CAPS">GNOME_STOCK_PIXMAP_TABLE_BORDERS</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-TABLE-FILL:CAPS">GNOME_STOCK_PIXMAP_TABLE_FILL</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-TEXT-BULLETED-LIST:CAPS">GNOME_STOCK_PIXMAP_TEXT_BULLETED_LIST</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-PIXMAP-TEXT-NUMBERED-LIST:CAPS">GNOME_STOCK_PIXMAP_TEXT_NUMBERED_LIST</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-BLANK:CAPS">GNOME_STOCK_MENU_BLANK</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-NEW:CAPS">GNOME_STOCK_MENU_NEW</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-SAVE:CAPS">GNOME_STOCK_MENU_SAVE</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-SAVE-AS:CAPS">GNOME_STOCK_MENU_SAVE_AS</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-REVERT:CAPS">GNOME_STOCK_MENU_REVERT</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-OPEN:CAPS">GNOME_STOCK_MENU_OPEN</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-CLOSE:CAPS">GNOME_STOCK_MENU_CLOSE</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-QUIT:CAPS">GNOME_STOCK_MENU_QUIT</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-CUT:CAPS">GNOME_STOCK_MENU_CUT</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-COPY:CAPS">GNOME_STOCK_MENU_COPY</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-PASTE:CAPS">GNOME_STOCK_MENU_PASTE</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-PROP:CAPS">GNOME_STOCK_MENU_PROP</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-PREF:CAPS">GNOME_STOCK_MENU_PREF</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-ABOUT:CAPS">GNOME_STOCK_MENU_ABOUT</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-SCORES:CAPS">GNOME_STOCK_MENU_SCORES</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-UNDO:CAPS">GNOME_STOCK_MENU_UNDO</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-REDO:CAPS">GNOME_STOCK_MENU_REDO</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-PRINT:CAPS">GNOME_STOCK_MENU_PRINT</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-SEARCH:CAPS">GNOME_STOCK_MENU_SEARCH</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-SRCHRPL:CAPS">GNOME_STOCK_MENU_SRCHRPL</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-BACK:CAPS">GNOME_STOCK_MENU_BACK</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-FORWARD:CAPS">GNOME_STOCK_MENU_FORWARD</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-FIRST:CAPS">GNOME_STOCK_MENU_FIRST</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-LAST:CAPS">GNOME_STOCK_MENU_LAST</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-HOME:CAPS">GNOME_STOCK_MENU_HOME</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-STOP:CAPS">GNOME_STOCK_MENU_STOP</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-REFRESH:CAPS">GNOME_STOCK_MENU_REFRESH</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-MAIL:CAPS">GNOME_STOCK_MENU_MAIL</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-MAIL-RCV:CAPS">GNOME_STOCK_MENU_MAIL_RCV</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-MAIL-SND:CAPS">GNOME_STOCK_MENU_MAIL_SND</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-MAIL-RPL:CAPS">GNOME_STOCK_MENU_MAIL_RPL</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-MAIL-FWD:CAPS">GNOME_STOCK_MENU_MAIL_FWD</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-MAIL-NEW:CAPS">GNOME_STOCK_MENU_MAIL_NEW</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-TRASH:CAPS">GNOME_STOCK_MENU_TRASH</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-TRASH-FULL:CAPS">GNOME_STOCK_MENU_TRASH_FULL</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-UNDELETE:CAPS">GNOME_STOCK_MENU_UNDELETE</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-TIMER:CAPS">GNOME_STOCK_MENU_TIMER</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-TIMER-STOP:CAPS">GNOME_STOCK_MENU_TIMER_STOP</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-SPELLCHECK:CAPS">GNOME_STOCK_MENU_SPELLCHECK</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-MIC:CAPS">GNOME_STOCK_MENU_MIC</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-LINE-IN:CAPS">GNOME_STOCK_MENU_LINE_IN</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-CDROM:CAPS">GNOME_STOCK_MENU_CDROM</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-VOLUME:CAPS">GNOME_STOCK_MENU_VOLUME</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-MIDI:CAPS">GNOME_STOCK_MENU_MIDI</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-BOOK-RED:CAPS">GNOME_STOCK_MENU_BOOK_RED</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-BOOK-GREEN:CAPS">GNOME_STOCK_MENU_BOOK_GREEN</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-BOOK-BLUE:CAPS">GNOME_STOCK_MENU_BOOK_BLUE</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-BOOK-YELLOW:CAPS">GNOME_STOCK_MENU_BOOK_YELLOW</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-BOOK-OPEN:CAPS">GNOME_STOCK_MENU_BOOK_OPEN</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-CONVERT:CAPS">GNOME_STOCK_MENU_CONVERT</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-JUMP-TO:CAPS">GNOME_STOCK_MENU_JUMP_TO</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-UP:CAPS">GNOME_STOCK_MENU_UP</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-DOWN:CAPS">GNOME_STOCK_MENU_DOWN</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-TOP:CAPS">GNOME_STOCK_MENU_TOP</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-BOTTOM:CAPS">GNOME_STOCK_MENU_BOTTOM</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-ATTACH:CAPS">GNOME_STOCK_MENU_ATTACH</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-INDEX:CAPS">GNOME_STOCK_MENU_INDEX</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-FONT:CAPS">GNOME_STOCK_MENU_FONT</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-EXEC:CAPS">GNOME_STOCK_MENU_EXEC</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-ALIGN-LEFT:CAPS">GNOME_STOCK_MENU_ALIGN_LEFT</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-ALIGN-RIGHT:CAPS">GNOME_STOCK_MENU_ALIGN_RIGHT</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-ALIGN-CENTER:CAPS">GNOME_STOCK_MENU_ALIGN_CENTER</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-ALIGN-JUSTIFY:CAPS">GNOME_STOCK_MENU_ALIGN_JUSTIFY</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-TEXT-BOLD:CAPS">GNOME_STOCK_MENU_TEXT_BOLD</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-TEXT-ITALIC:CAPS">GNOME_STOCK_MENU_TEXT_ITALIC</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-TEXT-UNDERLINE:CAPS">GNOME_STOCK_MENU_TEXT_UNDERLINE</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-TEXT-STRIKEOUT:CAPS">GNOME_STOCK_MENU_TEXT_STRIKEOUT</a>
+#define     <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MENU-EXIT:CAPS">GNOME_STOCK_MENU_EXIT</a>
+</pre></div><div class="refsect1" lang="en"><a name="id2724666"></a><h2>Description</h2><p>
+
+</p></div><div class="refsect1" lang="en"><a name="id2724676"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2724682"></a><h3><a name="GNOME-STOCK-TIMER:CAPS"></a>GNOME_STOCK_TIMER</h3><a class="indexterm" name="id2724693"></a><pre class="programlisting">#define GNOME_STOCK_TIMER "gnome-stock-timer"
+</pre><p>
+A "timer" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2724713"></a><h3><a name="GNOME-STOCK-TIMER-STOP:CAPS"></a>GNOME_STOCK_TIMER_STOP</h3><a class="indexterm" name="id2724723"></a><pre class="programlisting">#define GNOME_STOCK_TIMER_STOP "gnome-stock-timer-stop"
+</pre><p>
+A "timer stop" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2724744"></a><h3><a name="GNOME-STOCK-TRASH:CAPS"></a>GNOME_STOCK_TRASH</h3><a class="indexterm" name="id2724755"></a><pre class="programlisting">#define GNOME_STOCK_TRASH "gnome-stock-trash"
+</pre><p>
+A "trash" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2724774"></a><h3><a name="GNOME-STOCK-TRASH-FULL:CAPS"></a>GNOME_STOCK_TRASH_FULL</h3><a class="indexterm" name="id2724785"></a><pre class="programlisting">#define GNOME_STOCK_TRASH_FULL "gnome-stock-trash-full"
+</pre><p>
+A "trash full" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2724805"></a><h3><a name="GNOME-STOCK-SCORES:CAPS"></a>GNOME_STOCK_SCORES</h3><a class="indexterm" name="id2724816"></a><pre class="programlisting">#define GNOME_STOCK_SCORES "gnome-stock-scores"
+</pre><p>
+A "scores" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2724836"></a><h3><a name="GNOME-STOCK-ABOUT:CAPS"></a>GNOME_STOCK_ABOUT</h3><a class="indexterm" name="id2724847"></a><pre class="programlisting">#define GNOME_STOCK_ABOUT "gnome-stock-about"
+</pre><p>
+An "about" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2724866"></a><h3><a name="GNOME-STOCK-BLANK:CAPS"></a>GNOME_STOCK_BLANK</h3><a class="indexterm" name="id2724877"></a><pre class="programlisting">#define GNOME_STOCK_BLANK "gnome-stock-blank"
+</pre><p>
+A "blank" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2724897"></a><h3><a name="GNOME-STOCK-VOLUME:CAPS"></a>GNOME_STOCK_VOLUME</h3><a class="indexterm" name="id2724908"></a><pre class="programlisting">#define GNOME_STOCK_VOLUME "gnome-stock-volume"
+</pre><p>
+A "volume" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2724927"></a><h3><a name="GNOME-STOCK-MIDI:CAPS"></a>GNOME_STOCK_MIDI</h3><a class="indexterm" name="id2724938"></a><pre class="programlisting">#define GNOME_STOCK_MIDI "gnome-stock-midi"
+</pre><p>
+A "midi" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2724958"></a><h3><a name="GNOME-STOCK-MIC:CAPS"></a>GNOME_STOCK_MIC</h3><a class="indexterm" name="id2724969"></a><pre class="programlisting">#define GNOME_STOCK_MIC "gnome-stock-mic"
+</pre><p>
+A "microphone" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2724987"></a><h3><a name="GNOME-STOCK-LINE-IN:CAPS"></a>GNOME_STOCK_LINE_IN</h3><a class="indexterm" name="id2724998"></a><pre class="programlisting">#define GNOME_STOCK_LINE_IN "gnome-stock-line-in"
+</pre><p>
+A "line in" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2725017"></a><h3><a name="GNOME-STOCK-MAIL:CAPS"></a>GNOME_STOCK_MAIL</h3><a class="indexterm" name="id2725028"></a><pre class="programlisting">#define GNOME_STOCK_MAIL "gnome-stock-mail"
+</pre><p>
+A "mail" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2725048"></a><h3><a name="GNOME-STOCK-MAIL-RCV:CAPS"></a>GNOME_STOCK_MAIL_RCV</h3><a class="indexterm" name="id2725058"></a><pre class="programlisting">#define GNOME_STOCK_MAIL_RCV "gnome-stock-mail-rcv"
+</pre><p>
+A "mail received" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2725078"></a><h3><a name="GNOME-STOCK-MAIL-SND:CAPS"></a>GNOME_STOCK_MAIL_SND</h3><a class="indexterm" name="id2725089"></a><pre class="programlisting">#define GNOME_STOCK_MAIL_SND "gnome-stock-mail-snd"
+</pre><p>
+A "send mail" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2725109"></a><h3><a name="GNOME-STOCK-MAIL-RPL:CAPS"></a>GNOME_STOCK_MAIL_RPL</h3><a class="indexterm" name="id2725120"></a><pre class="programlisting">#define GNOME_STOCK_MAIL_RPL "gnome-stock-mail-rpl"
+</pre><p>
+A "reply to mail" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2725140"></a><h3><a name="GNOME-STOCK-MAIL-FWD:CAPS"></a>GNOME_STOCK_MAIL_FWD</h3><a class="indexterm" name="id2725151"></a><pre class="programlisting">#define GNOME_STOCK_MAIL_FWD "gnome-stock-mail-fwd"
+</pre><p>
+A "forward mail" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2725171"></a><h3><a name="GNOME-STOCK-MAIL-NEW:CAPS"></a>GNOME_STOCK_MAIL_NEW</h3><a class="indexterm" name="id2725182"></a><pre class="programlisting">#define GNOME_STOCK_MAIL_NEW "gnome-stock-mail-new"
+</pre><p>
+A "new mail" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2725202"></a><h3><a name="GNOME-STOCK-ATTACH:CAPS"></a>GNOME_STOCK_ATTACH</h3><a class="indexterm" name="id2725214"></a><pre class="programlisting">#define GNOME_STOCK_ATTACH "gnome-stock-attach"
+</pre><p>
+An "attach" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2725233"></a><h3><a name="GNOME-STOCK-BOOK-RED:CAPS"></a>GNOME_STOCK_BOOK_RED</h3><a class="indexterm" name="id2725244"></a><pre class="programlisting">#define GNOME_STOCK_BOOK_RED "gnome-stock-book-red"
+</pre><p>
+A "red book" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2725264"></a><h3><a name="GNOME-STOCK-BOOK-GREEN:CAPS"></a>GNOME_STOCK_BOOK_GREEN</h3><a class="indexterm" name="id2725275"></a><pre class="programlisting">#define GNOME_STOCK_BOOK_GREEN "gnome-stock-book-green"
+</pre><p>
+A "green book" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2725295"></a><h3><a name="GNOME-STOCK-BOOK-BLUE:CAPS"></a>GNOME_STOCK_BOOK_BLUE</h3><a class="indexterm" name="id2725306"></a><pre class="programlisting">#define GNOME_STOCK_BOOK_BLUE "gnome-stock-book-blue"
+</pre><p>
+A "blue book" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2725326"></a><h3><a name="GNOME-STOCK-BOOK-YELLOW:CAPS"></a>GNOME_STOCK_BOOK_YELLOW</h3><a class="indexterm" name="id2725338"></a><pre class="programlisting">#define GNOME_STOCK_BOOK_YELLOW "gnome-stock-book-yellow"
+</pre><p>
+A "yellow book" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2725358"></a><h3><a name="GNOME-STOCK-BOOK-OPEN:CAPS"></a>GNOME_STOCK_BOOK_OPEN</h3><a class="indexterm" name="id2725369"></a><pre class="programlisting">#define GNOME_STOCK_BOOK_OPEN "gnome-stock-book-open"
+</pre><p>
+An "open book" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2725389"></a><h3><a name="GNOME-STOCK-MULTIPLE-FILE:CAPS"></a>GNOME_STOCK_MULTIPLE_FILE</h3><a class="indexterm" name="id2725401"></a><pre class="programlisting">#define GNOME_STOCK_MULTIPLE_FILE "gnome-stock-multiple-file"
+</pre><p>
+A "multiple file" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2725421"></a><h3><a name="GNOME-STOCK-NOT:CAPS"></a>GNOME_STOCK_NOT</h3><a class="indexterm" name="id2725432"></a><pre class="programlisting">#define GNOME_STOCK_NOT "gnome-stock-not"
+</pre><p>
+A "forbidden" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2725451"></a><h3><a name="GNOME-STOCK-TABLE-BORDERS:CAPS"></a>GNOME_STOCK_TABLE_BORDERS</h3><a class="indexterm" name="id2725462"></a><pre class="programlisting">#define GNOME_STOCK_TABLE_BORDERS "gnome-stock-table-borders"
+</pre><p>
+A "table borders" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2725483"></a><h3><a name="GNOME-STOCK-TABLE-FILL:CAPS"></a>GNOME_STOCK_TABLE_FILL</h3><a class="indexterm" name="id2725494"></a><pre class="programlisting">#define GNOME_STOCK_TABLE_FILL "gnome-stock-table-fill"
+</pre><p>
+A "table fill" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2725514"></a><h3><a name="GNOME-STOCK-TEXT-INDENT:CAPS"></a>GNOME_STOCK_TEXT_INDENT</h3><a class="indexterm" name="id2725525"></a><pre class="programlisting">#define GNOME_STOCK_TEXT_INDENT "gnome-stock-text-indent"
+</pre><p>
+A "text indent" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2725545"></a><h3><a name="GNOME-STOCK-TEXT-UNINDENT:CAPS"></a>GNOME_STOCK_TEXT_UNINDENT</h3><a class="indexterm" name="id2725556"></a><pre class="programlisting">#define GNOME_STOCK_TEXT_UNINDENT "gnome-stock-text-unindent"
+</pre><p>
+A "text unindent" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2725576"></a><h3><a name="GNOME-STOCK-TEXT-BULLETED-LIST:CAPS"></a>GNOME_STOCK_TEXT_BULLETED_LIST</h3><a class="indexterm" name="id2725587"></a><pre class="programlisting">#define GNOME_STOCK_TEXT_BULLETED_LIST "gnome-stock-text-bulleted-list"
+</pre><p>
+A "bulleted list" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2725608"></a><h3><a name="GNOME-STOCK-TEXT-NUMBERED-LIST:CAPS"></a>GNOME_STOCK_TEXT_NUMBERED_LIST</h3><a class="indexterm" name="id2725619"></a><pre class="programlisting">#define GNOME_STOCK_TEXT_NUMBERED_LIST "gnome-stock-text-numbered-list"
+</pre><p>
+A "numbered list" icon.
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2725640"></a><h3><a name="GNOME-STOCK-PIXMAP-NEW:CAPS"></a>GNOME_STOCK_PIXMAP_NEW</h3><a class="indexterm" name="id2725651"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_NEW         GTK_STOCK_NEW
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_NEW</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2725681"></a><h3><a name="GNOME-STOCK-PIXMAP-OPEN:CAPS"></a>GNOME_STOCK_PIXMAP_OPEN</h3><a class="indexterm" name="id2725693"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_OPEN        GTK_STOCK_OPEN
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_OPEN</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2725723"></a><h3><a name="GNOME-STOCK-PIXMAP-CLOSE:CAPS"></a>GNOME_STOCK_PIXMAP_CLOSE</h3><a class="indexterm" name="id2725734"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_CLOSE       GTK_STOCK_CLOSE
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_CLOSE</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2725764"></a><h3><a name="GNOME-STOCK-PIXMAP-REVERT:CAPS"></a>GNOME_STOCK_PIXMAP_REVERT</h3><a class="indexterm" name="id2725775"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_REVERT      GTK_STOCK_REVERT_TO_SAVED
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_REVERT</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2725805"></a><h3><a name="GNOME-STOCK-PIXMAP-SAVE:CAPS"></a>GNOME_STOCK_PIXMAP_SAVE</h3><a class="indexterm" name="id2725817"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_SAVE        GTK_STOCK_SAVE
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_SAVE</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2725847"></a><h3><a name="GNOME-STOCK-PIXMAP-SAVE-AS:CAPS"></a>GNOME_STOCK_PIXMAP_SAVE_AS</h3><a class="indexterm" name="id2725858"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_SAVE_AS     GTK_STOCK_SAVE_AS
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_SAVE_AS</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2725888"></a><h3><a name="GNOME-STOCK-PIXMAP-CUT:CAPS"></a>GNOME_STOCK_PIXMAP_CUT</h3><a class="indexterm" name="id2725899"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_CUT         GTK_STOCK_CUT
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_CUT</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2725929"></a><h3><a name="GNOME-STOCK-PIXMAP-COPY:CAPS"></a>GNOME_STOCK_PIXMAP_COPY</h3><a class="indexterm" name="id2725940"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_COPY        GTK_STOCK_COPY
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_COPY</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2725970"></a><h3><a name="GNOME-STOCK-PIXMAP-PASTE:CAPS"></a>GNOME_STOCK_PIXMAP_PASTE</h3><a class="indexterm" name="id2725982"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_PASTE       GTK_STOCK_PASTE
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_PASTE</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2726012"></a><h3><a name="GNOME-STOCK-PIXMAP-CLEAR:CAPS"></a>GNOME_STOCK_PIXMAP_CLEAR</h3><a class="indexterm" name="id2726023"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_CLEAR       GTK_STOCK_CLEAR
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_CLEAR</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2726053"></a><h3><a name="GNOME-STOCK-PIXMAP-PROPERTIES:CAPS"></a>GNOME_STOCK_PIXMAP_PROPERTIES</h3><a class="indexterm" name="id2726064"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_PROPERTIES  GTK_STOCK_PROPERTIES
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_PROPERTIES</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2726094"></a><h3><a name="GNOME-STOCK-PIXMAP-PREFERENCES:CAPS"></a>GNOME_STOCK_PIXMAP_PREFERENCES</h3><a class="indexterm" name="id2726106"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_PREFERENCES GTK_STOCK_PREFERENCES
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_PREFERENCES</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2726136"></a><h3><a name="GNOME-STOCK-PIXMAP-HELP:CAPS"></a>GNOME_STOCK_PIXMAP_HELP</h3><a class="indexterm" name="id2726148"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_HELP        GTK_STOCK_HELP
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_HELP</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2726178"></a><h3><a name="GNOME-STOCK-PIXMAP-SCORES:CAPS"></a>GNOME_STOCK_PIXMAP_SCORES</h3><a class="indexterm" name="id2726190"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_SCORES      GNOME_STOCK_SCORES
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_SCORES</code> is deprecated and should not be used in newly-written code.</p></div><p>
+An alias for <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-SCORES:CAPS"><span class="type">GNOME_STOCK_SCORES</span></a>.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2726227"></a><h3><a name="GNOME-STOCK-PIXMAP-PRINT:CAPS"></a>GNOME_STOCK_PIXMAP_PRINT</h3><a class="indexterm" name="id2726238"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_PRINT       GTK_STOCK_PRINT
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_PRINT</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2726268"></a><h3><a name="GNOME-STOCK-PIXMAP-SEARCH:CAPS"></a>GNOME_STOCK_PIXMAP_SEARCH</h3><a class="indexterm" name="id2726280"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_SEARCH      GTK_STOCK_FIND
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_SEARCH</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2726310"></a><h3><a name="GNOME-STOCK-PIXMAP-SRCHRPL:CAPS"></a>GNOME_STOCK_PIXMAP_SRCHRPL</h3><a class="indexterm" name="id2726320"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_SRCHRPL     GTK_STOCK_FIND_AND_REPLACE
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_SRCHRPL</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2726350"></a><h3><a name="GNOME-STOCK-PIXMAP-BACK:CAPS"></a>GNOME_STOCK_PIXMAP_BACK</h3><a class="indexterm" name="id2726362"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_BACK        GTK_STOCK_GO_BACK
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_BACK</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2726392"></a><h3><a name="GNOME-STOCK-PIXMAP-FORWARD:CAPS"></a>GNOME_STOCK_PIXMAP_FORWARD</h3><a class="indexterm" name="id2726403"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_FORWARD     GTK_STOCK_GO_FORWARD
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_FORWARD</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2726433"></a><h3><a name="GNOME-STOCK-PIXMAP-FIRST:CAPS"></a>GNOME_STOCK_PIXMAP_FIRST</h3><a class="indexterm" name="id2726444"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_FIRST       GTK_STOCK_GOTO_FIRST
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_FIRST</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2726474"></a><h3><a name="GNOME-STOCK-PIXMAP-LAST:CAPS"></a>GNOME_STOCK_PIXMAP_LAST</h3><a class="indexterm" name="id2726486"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_LAST        GTK_STOCK_GOTO_LAST
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_LAST</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2726516"></a><h3><a name="GNOME-STOCK-PIXMAP-HOME:CAPS"></a>GNOME_STOCK_PIXMAP_HOME</h3><a class="indexterm" name="id2726527"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_HOME        GTK_STOCK_HOME
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_HOME</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2726557"></a><h3><a name="GNOME-STOCK-PIXMAP-STOP:CAPS"></a>GNOME_STOCK_PIXMAP_STOP</h3><a class="indexterm" name="id2726568"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_STOP        GTK_STOCK_STOP
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_STOP</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2726598"></a><h3><a name="GNOME-STOCK-PIXMAP-REFRESH:CAPS"></a>GNOME_STOCK_PIXMAP_REFRESH</h3><a class="indexterm" name="id2726610"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_REFRESH     GTK_STOCK_REFRESH
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_REFRESH</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2726640"></a><h3><a name="GNOME-STOCK-PIXMAP-UNDO:CAPS"></a>GNOME_STOCK_PIXMAP_UNDO</h3><a class="indexterm" name="id2726651"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_UNDO        GTK_STOCK_UNDO
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_UNDO</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2726681"></a><h3><a name="GNOME-STOCK-PIXMAP-REDO:CAPS"></a>GNOME_STOCK_PIXMAP_REDO</h3><a class="indexterm" name="id2726692"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_REDO        GTK_STOCK_REDO
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_REDO</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2726722"></a><h3><a name="GNOME-STOCK-PIXMAP-TIMER:CAPS"></a>GNOME_STOCK_PIXMAP_TIMER</h3><a class="indexterm" name="id2726734"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_TIMER       GNOME_STOCK_TIMER
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_TIMER</code> is deprecated and should not be used in newly-written code.</p></div><p>
+An alias for <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-TIMER:CAPS"><span class="type">GNOME_STOCK_TIMER</span></a>.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2726771"></a><h3><a name="GNOME-STOCK-PIXMAP-TIMER-STOP:CAPS"></a>GNOME_STOCK_PIXMAP_TIMER_STOP</h3><a class="indexterm" name="id2726782"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_TIMER_STOP  GNOME_STOCK_TIMER_STOP
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_TIMER_STOP</code> is deprecated and should not be used in newly-written code.</p></div><p>
+An alias for <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-TIMER-STOP:CAPS"><span class="type">GNOME_STOCK_TIMER_STOP</span></a>.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2726820"></a><h3><a name="GNOME-STOCK-PIXMAP-MAIL:CAPS"></a>GNOME_STOCK_PIXMAP_MAIL</h3><a class="indexterm" name="id2726831"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_MAIL	       GNOME_STOCK_MAIL
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_MAIL</code> is deprecated and should not be used in newly-written code.</p></div><p>
+An alias for <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MAIL:CAPS"><span class="type">GNOME_STOCK_MAIL</span></a>.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2726869"></a><h3><a name="GNOME-STOCK-PIXMAP-MAIL-RCV:CAPS"></a>GNOME_STOCK_PIXMAP_MAIL_RCV</h3><a class="indexterm" name="id2726880"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_MAIL_RCV    GNOME_STOCK_MAIL_RCV
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_MAIL_RCV</code> is deprecated and should not be used in newly-written code.</p></div><p>
+An alias for <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MAIL-RCV:CAPS"><span class="type">GNOME_STOCK_MAIL_RCV</span></a>.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2726917"></a><h3><a name="GNOME-STOCK-PIXMAP-MAIL-SND:CAPS"></a>GNOME_STOCK_PIXMAP_MAIL_SND</h3><a class="indexterm" name="id2726929"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_MAIL_SND    GNOME_STOCK_MAIL_SND
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_MAIL_SND</code> is deprecated and should not be used in newly-written code.</p></div><p>
+An alias for <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MAIL-SND:CAPS"><span class="type">GNOME_STOCK_MAIL_SND</span></a>.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2726966"></a><h3><a name="GNOME-STOCK-PIXMAP-MAIL-RPL:CAPS"></a>GNOME_STOCK_PIXMAP_MAIL_RPL</h3><a class="indexterm" name="id2726978"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_MAIL_RPL    GNOME_STOCK_MAIL_RPL
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_MAIL_RPL</code> is deprecated and should not be used in newly-written code.</p></div><p>
+An alias for <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MAIL-RPL:CAPS"><span class="type">GNOME_STOCK_MAIL_RPL</span></a>.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2727015"></a><h3><a name="GNOME-STOCK-PIXMAP-MAIL-FWD:CAPS"></a>GNOME_STOCK_PIXMAP_MAIL_FWD</h3><a class="indexterm" name="id2727026"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_MAIL_FWD    GNOME_STOCK_MAIL_FWD
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_MAIL_FWD</code> is deprecated and should not be used in newly-written code.</p></div><p>
+An alias for <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MAIL-FWD:CAPS"><span class="type">GNOME_STOCK_MAIL_FWD</span></a>.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2727064"></a><h3><a name="GNOME-STOCK-PIXMAP-MAIL-NEW:CAPS"></a>GNOME_STOCK_PIXMAP_MAIL_NEW</h3><a class="indexterm" name="id2727075"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_MAIL_NEW    GNOME_STOCK_MAIL_NEW
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_MAIL_NEW</code> is deprecated and should not be used in newly-written code.</p></div><p>
+An alias for <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-MAIL-NEW:CAPS"><span class="type">GNOME_STOCK_MAIL_NEW</span></a>.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2727113"></a><h3><a name="GNOME-STOCK-PIXMAP-TRASH:CAPS"></a>GNOME_STOCK_PIXMAP_TRASH</h3><a class="indexterm" name="id2727124"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_TRASH       GNOME_STOCK_TRASH
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_TRASH</code> is deprecated and should not be used in newly-written code.</p></div><p>
+An alias for <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-TRASH:CAPS"><span class="type">GNOME_STOCK_TRASH</span></a>.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2727162"></a><h3><a name="GNOME-STOCK-PIXMAP-TRASH-FULL:CAPS"></a>GNOME_STOCK_PIXMAP_TRASH_FULL</h3><a class="indexterm" name="id2727172"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_TRASH_FULL  GNOME_STOCK_TRASH_FULL
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_TRASH_FULL</code> is deprecated and should not be used in newly-written code.</p></div><p>
+An alias for <a href="libgnomeui-gnome-stock-icons.html#GNOME-STOCK-TRASH-FULL:CAPS"><span class="type">GNOME_STOCK_TRASH_FULL</span></a>.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2727210"></a><h3><a name="GNOME-STOCK-PIXMAP-UNDELETE:CAPS"></a>GNOME_STOCK_PIXMAP_UNDELETE</h3><a class="indexterm" name="id2727222"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_UNDELETE    GTK_STOCK_UNDELETE
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_UNDELETE</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2727252"></a><h3><a name="GNOME-STOCK-PIXMAP-SPELLCHECK:CAPS"></a>GNOME_STOCK_PIXMAP_SPELLCHECK</h3><a class="indexterm" name="id2727263"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_SPELLCHECK  GTK_STOCK_SPELL_CHECK
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_SPELLCHECK</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2727293"></a><h3><a name="GNOME-STOCK-PIXMAP-MIC:CAPS"></a>GNOME_STOCK_PIXMAP_MIC</h3><a class="indexterm" name="id2727304"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_MIC         GNOME_STOCK_MIC
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_MIC</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2727334"></a><h3><a name="GNOME-STOCK-PIXMAP-LINE-IN:CAPS"></a>GNOME_STOCK_PIXMAP_LINE_IN</h3><a class="indexterm" name="id2727346"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_LINE_IN     GNOME_STOCK_LINE_IN
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_LINE_IN</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2727376"></a><h3><a name="GNOME-STOCK-PIXMAP-CDROM:CAPS"></a>GNOME_STOCK_PIXMAP_CDROM</h3><a class="indexterm" name="id2727387"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_CDROM       GTK_STOCK_CDROM
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_CDROM</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2727417"></a><h3><a name="GNOME-STOCK-PIXMAP-VOLUME:CAPS"></a>GNOME_STOCK_PIXMAP_VOLUME</h3><a class="indexterm" name="id2727429"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_VOLUME      GNOME_STOCK_VOLUME
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_VOLUME</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2727459"></a><h3><a name="GNOME-STOCK-PIXMAP-MIDI:CAPS"></a>GNOME_STOCK_PIXMAP_MIDI</h3><a class="indexterm" name="id2727470"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_MIDI        GNOME_STOCK_MIDI
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_MIDI</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2727500"></a><h3><a name="GNOME-STOCK-PIXMAP-BOOK-RED:CAPS"></a>GNOME_STOCK_PIXMAP_BOOK_RED</h3><a class="indexterm" name="id2727511"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_BOOK_RED    GNOME_STOCK_BOOK_RED
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_BOOK_RED</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2727542"></a><h3><a name="GNOME-STOCK-PIXMAP-BOOK-GREEN:CAPS"></a>GNOME_STOCK_PIXMAP_BOOK_GREEN</h3><a class="indexterm" name="id2727552"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_BOOK_GREEN  GNOME_STOCK_BOOK_GREEN
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_BOOK_GREEN</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2727583"></a><h3><a name="GNOME-STOCK-PIXMAP-BOOK-BLUE:CAPS"></a>GNOME_STOCK_PIXMAP_BOOK_BLUE</h3><a class="indexterm" name="id2727594"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_BOOK_BLUE   GNOME_STOCK_BOOK_BLUE
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_BOOK_BLUE</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2727625"></a><h3><a name="GNOME-STOCK-PIXMAP-BOOK-YELLOW:CAPS"></a>GNOME_STOCK_PIXMAP_BOOK_YELLOW</h3><a class="indexterm" name="id2727636"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_BOOK_YELLOW GNOME_STOCK_BOOK_YELLOW
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_BOOK_YELLOW</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2727666"></a><h3><a name="GNOME-STOCK-PIXMAP-BOOK-OPEN:CAPS"></a>GNOME_STOCK_PIXMAP_BOOK_OPEN</h3><a class="indexterm" name="id2727678"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_BOOK_OPEN   GNOME_STOCK_BOOK_OPEN
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_BOOK_OPEN</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2727708"></a><h3><a name="GNOME-STOCK-PIXMAP-ABOUT:CAPS"></a>GNOME_STOCK_PIXMAP_ABOUT</h3><a class="indexterm" name="id2727720"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_ABOUT       GNOME_STOCK_ABOUT
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_ABOUT</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2727750"></a><h3><a name="GNOME-STOCK-PIXMAP-QUIT:CAPS"></a>GNOME_STOCK_PIXMAP_QUIT</h3><a class="indexterm" name="id2727762"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_QUIT        GTK_STOCK_QUIT
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_QUIT</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2727792"></a><h3><a name="GNOME-STOCK-PIXMAP-MULTIPLE:CAPS"></a>GNOME_STOCK_PIXMAP_MULTIPLE</h3><a class="indexterm" name="id2727803"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_MULTIPLE    GNOME_STOCK_MULTIPLE_FILE
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_MULTIPLE</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2727833"></a><h3><a name="GNOME-STOCK-PIXMAP-NOT:CAPS"></a>GNOME_STOCK_PIXMAP_NOT</h3><a class="indexterm" name="id2727844"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_NOT         GNOME_STOCK_NOT
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_NOT</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2727874"></a><h3><a name="GNOME-STOCK-PIXMAP-CONVERT:CAPS"></a>GNOME_STOCK_PIXMAP_CONVERT</h3><a class="indexterm" name="id2727886"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_CONVERT     GTK_STOCK_CONVERT
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_CONVERT</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2727916"></a><h3><a name="GNOME-STOCK-PIXMAP-JUMP-TO:CAPS"></a>GNOME_STOCK_PIXMAP_JUMP_TO</h3><a class="indexterm" name="id2727927"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_JUMP_TO     GTK_STOCK_JUMP_TO
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_JUMP_TO</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2727957"></a><h3><a name="GNOME-STOCK-PIXMAP-UP:CAPS"></a>GNOME_STOCK_PIXMAP_UP</h3><a class="indexterm" name="id2727968"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_UP          GTK_STOCK_GO_UP
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_UP</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2727998"></a><h3><a name="GNOME-STOCK-PIXMAP-DOWN:CAPS"></a>GNOME_STOCK_PIXMAP_DOWN</h3><a class="indexterm" name="id2728009"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_DOWN        GTK_STOCK_GO_DOWN
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_DOWN</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2728039"></a><h3><a name="GNOME-STOCK-PIXMAP-TOP:CAPS"></a>GNOME_STOCK_PIXMAP_TOP</h3><a class="indexterm" name="id2728050"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_TOP         GTK_STOCK_GOTO_TOP
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_TOP</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2728080"></a><h3><a name="GNOME-STOCK-PIXMAP-BOTTOM:CAPS"></a>GNOME_STOCK_PIXMAP_BOTTOM</h3><a class="indexterm" name="id2728092"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_BOTTOM      GTK_STOCK_GOTO_BOTTOM
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_BOTTOM</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2728122"></a><h3><a name="GNOME-STOCK-PIXMAP-ATTACH:CAPS"></a>GNOME_STOCK_PIXMAP_ATTACH</h3><a class="indexterm" name="id2728133"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_ATTACH      GNOME_STOCK_ATTACH
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_ATTACH</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2728163"></a><h3><a name="GNOME-STOCK-PIXMAP-INDEX:CAPS"></a>GNOME_STOCK_PIXMAP_INDEX</h3><a class="indexterm" name="id2728174"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_INDEX       GTK_STOCK_INDEX
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_INDEX</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2728204"></a><h3><a name="GNOME-STOCK-PIXMAP-FONT:CAPS"></a>GNOME_STOCK_PIXMAP_FONT</h3><a class="indexterm" name="id2728216"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_FONT        GTK_STOCK_SELECT_FONT
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_FONT</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2728246"></a><h3><a name="GNOME-STOCK-PIXMAP-EXEC:CAPS"></a>GNOME_STOCK_PIXMAP_EXEC</h3><a class="indexterm" name="id2728257"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_EXEC        GTK_STOCK_EXECUTE
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_EXEC</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2728287"></a><h3><a name="GNOME-STOCK-PIXMAP-ALIGN-LEFT:CAPS"></a>GNOME_STOCK_PIXMAP_ALIGN_LEFT</h3><a class="indexterm" name="id2728298"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_ALIGN_LEFT    GTK_STOCK_JUSTIFY_LEFT
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_ALIGN_LEFT</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2728328"></a><h3><a name="GNOME-STOCK-PIXMAP-ALIGN-RIGHT:CAPS"></a>GNOME_STOCK_PIXMAP_ALIGN_RIGHT</h3><a class="indexterm" name="id2728340"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_ALIGN_RIGHT   GTK_STOCK_JUSTIFY_RIGHT
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_ALIGN_RIGHT</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2728370"></a><h3><a name="GNOME-STOCK-PIXMAP-ALIGN-CENTER:CAPS"></a>GNOME_STOCK_PIXMAP_ALIGN_CENTER</h3><a class="indexterm" name="id2728383"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_ALIGN_CENTER  GTK_STOCK_JUSTIFY_CENTER
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_ALIGN_CENTER</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2728413"></a><h3><a name="GNOME-STOCK-PIXMAP-ALIGN-JUSTIFY:CAPS"></a>GNOME_STOCK_PIXMAP_ALIGN_JUSTIFY</h3><a class="indexterm" name="id2728425"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_ALIGN_JUSTIFY GTK_STOCK_JUSTIFY_FILL
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_ALIGN_JUSTIFY</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2728455"></a><h3><a name="GNOME-STOCK-PIXMAP-TEXT-BOLD:CAPS"></a>GNOME_STOCK_PIXMAP_TEXT_BOLD</h3><a class="indexterm" name="id2728467"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_TEXT_BOLD      GTK_STOCK_BOLD
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_TEXT_BOLD</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2728497"></a><h3><a name="GNOME-STOCK-PIXMAP-TEXT-ITALIC:CAPS"></a>GNOME_STOCK_PIXMAP_TEXT_ITALIC</h3><a class="indexterm" name="id2728509"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_TEXT_ITALIC    GTK_STOCK_ITALIC
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_TEXT_ITALIC</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2728539"></a><h3><a name="GNOME-STOCK-PIXMAP-TEXT-UNDERLINE:CAPS"></a>GNOME_STOCK_PIXMAP_TEXT_UNDERLINE</h3><a class="indexterm" name="id2728550"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_TEXT_UNDERLINE GTK_STOCK_UNDERLINE
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_TEXT_UNDERLINE</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2728580"></a><h3><a name="GNOME-STOCK-PIXMAP-TEXT-STRIKEOUT:CAPS"></a>GNOME_STOCK_PIXMAP_TEXT_STRIKEOUT</h3><a class="indexterm" name="id2728592"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_TEXT_STRIKEOUT GTK_STOCK_STRIKETHROUGH
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_TEXT_STRIKEOUT</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2728622"></a><h3><a name="GNOME-STOCK-PIXMAP-TEXT-INDENT:CAPS"></a>GNOME_STOCK_PIXMAP_TEXT_INDENT</h3><a class="indexterm" name="id2728634"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_TEXT_INDENT    GNOME_STOCK_TEXT_INDENT
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_TEXT_INDENT</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2728664"></a><h3><a name="GNOME-STOCK-PIXMAP-TEXT-UNINDENT:CAPS"></a>GNOME_STOCK_PIXMAP_TEXT_UNINDENT</h3><a class="indexterm" name="id2728676"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_TEXT_UNINDENT  GNOME_STOCK_TEXT_UNINDENT
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_TEXT_UNINDENT</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2728706"></a><h3><a name="GNOME-STOCK-PIXMAP-EXIT:CAPS"></a>GNOME_STOCK_PIXMAP_EXIT</h3><a class="indexterm" name="id2728718"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_EXIT        GNOME_STOCK_PIXMAP_QUIT
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_EXIT</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2728748"></a><h3><a name="GNOME-STOCK-PIXMAP-COLORSELECTOR:CAPS"></a>GNOME_STOCK_PIXMAP_COLORSELECTOR</h3><a class="indexterm" name="id2728760"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_COLORSELECTOR GTK_STOCK_SELECT_COLOR
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_COLORSELECTOR</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2728790"></a><h3><a name="GNOME-STOCK-PIXMAP-ADD:CAPS"></a>GNOME_STOCK_PIXMAP_ADD</h3><a class="indexterm" name="id2728801"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_ADD    GTK_STOCK_ADD
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_ADD</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2728831"></a><h3><a name="GNOME-STOCK-PIXMAP-REMOVE:CAPS"></a>GNOME_STOCK_PIXMAP_REMOVE</h3><a class="indexterm" name="id2728843"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_REMOVE GTK_STOCK_REMOVE
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_REMOVE</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2728873"></a><h3><a name="GNOME-STOCK-PIXMAP-TABLE-BORDERS:CAPS"></a>GNOME_STOCK_PIXMAP_TABLE_BORDERS</h3><a class="indexterm" name="id2728884"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_TABLE_BORDERS GNOME_STOCK_TABLE_BORDERS
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_TABLE_BORDERS</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2728914"></a><h3><a name="GNOME-STOCK-PIXMAP-TABLE-FILL:CAPS"></a>GNOME_STOCK_PIXMAP_TABLE_FILL</h3><a class="indexterm" name="id2728926"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_TABLE_FILL GNOME_STOCK_TABLE_FILL
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_TABLE_FILL</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2728956"></a><h3><a name="GNOME-STOCK-PIXMAP-TEXT-BULLETED-LIST:CAPS"></a>GNOME_STOCK_PIXMAP_TEXT_BULLETED_LIST</h3><a class="indexterm" name="id2728967"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_TEXT_BULLETED_LIST GNOME_STOCK_TEXT_BULLETED_LIST
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_TEXT_BULLETED_LIST</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2728998"></a><h3><a name="GNOME-STOCK-PIXMAP-TEXT-NUMBERED-LIST:CAPS"></a>GNOME_STOCK_PIXMAP_TEXT_NUMBERED_LIST</h3><a class="indexterm" name="id2729010"></a><pre class="programlisting">#define GNOME_STOCK_PIXMAP_TEXT_NUMBERED_LIST GNOME_STOCK_TEXT_NUMBERED_LIST
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_PIXMAP_TEXT_NUMBERED_LIST</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This is icon should be replaced with the equivalent GTK+ icon in new code.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2729041"></a><h3><a name="GNOME-STOCK-MENU-BLANK:CAPS"></a>GNOME_STOCK_MENU_BLANK</h3><a class="indexterm" name="id2729052"></a><pre class="programlisting">#define GNOME_STOCK_MENU_BLANK        GNOME_STOCK_BLANK
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_BLANK</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2729082"></a><h3><a name="GNOME-STOCK-MENU-NEW:CAPS"></a>GNOME_STOCK_MENU_NEW</h3><a class="indexterm" name="id2729093"></a><pre class="programlisting">#define GNOME_STOCK_MENU_NEW          GTK_STOCK_NEW
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_NEW</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2729123"></a><h3><a name="GNOME-STOCK-MENU-SAVE:CAPS"></a>GNOME_STOCK_MENU_SAVE</h3><a class="indexterm" name="id2729134"></a><pre class="programlisting">#define GNOME_STOCK_MENU_SAVE         GTK_STOCK_SAVE
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_SAVE</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2729164"></a><h3><a name="GNOME-STOCK-MENU-SAVE-AS:CAPS"></a>GNOME_STOCK_MENU_SAVE_AS</h3><a class="indexterm" name="id2729176"></a><pre class="programlisting">#define GNOME_STOCK_MENU_SAVE_AS      GTK_STOCK_SAVE_AS
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_SAVE_AS</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2729206"></a><h3><a name="GNOME-STOCK-MENU-REVERT:CAPS"></a>GNOME_STOCK_MENU_REVERT</h3><a class="indexterm" name="id2729217"></a><pre class="programlisting">#define GNOME_STOCK_MENU_REVERT       GTK_STOCK_REVERT_TO_SAVED
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_REVERT</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2729248"></a><h3><a name="GNOME-STOCK-MENU-OPEN:CAPS"></a>GNOME_STOCK_MENU_OPEN</h3><a class="indexterm" name="id2729259"></a><pre class="programlisting">#define GNOME_STOCK_MENU_OPEN         GTK_STOCK_OPEN
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_OPEN</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2729289"></a><h3><a name="GNOME-STOCK-MENU-CLOSE:CAPS"></a>GNOME_STOCK_MENU_CLOSE</h3><a class="indexterm" name="id2729300"></a><pre class="programlisting">#define GNOME_STOCK_MENU_CLOSE        GTK_STOCK_CLOSE
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_CLOSE</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2729330"></a><h3><a name="GNOME-STOCK-MENU-QUIT:CAPS"></a>GNOME_STOCK_MENU_QUIT</h3><a class="indexterm" name="id2729341"></a><pre class="programlisting">#define GNOME_STOCK_MENU_QUIT         GTK_STOCK_QUIT
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_QUIT</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2729371"></a><h3><a name="GNOME-STOCK-MENU-CUT:CAPS"></a>GNOME_STOCK_MENU_CUT</h3><a class="indexterm" name="id2729382"></a><pre class="programlisting">#define GNOME_STOCK_MENU_CUT          GTK_STOCK_CUT
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_CUT</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2729412"></a><h3><a name="GNOME-STOCK-MENU-COPY:CAPS"></a>GNOME_STOCK_MENU_COPY</h3><a class="indexterm" name="id2729423"></a><pre class="programlisting">#define GNOME_STOCK_MENU_COPY         GTK_STOCK_COPY
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_COPY</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2729453"></a><h3><a name="GNOME-STOCK-MENU-PASTE:CAPS"></a>GNOME_STOCK_MENU_PASTE</h3><a class="indexterm" name="id2729464"></a><pre class="programlisting">#define GNOME_STOCK_MENU_PASTE        GTK_STOCK_PASTE
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_PASTE</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2729494"></a><h3><a name="GNOME-STOCK-MENU-PROP:CAPS"></a>GNOME_STOCK_MENU_PROP</h3><a class="indexterm" name="id2729505"></a><pre class="programlisting">#define GNOME_STOCK_MENU_PROP         GTK_STOCK_PROPERTIES
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_PROP</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2729535"></a><h3><a name="GNOME-STOCK-MENU-PREF:CAPS"></a>GNOME_STOCK_MENU_PREF</h3><a class="indexterm" name="id2729546"></a><pre class="programlisting">#define GNOME_STOCK_MENU_PREF         GTK_STOCK_PREFERENCES
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_PREF</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2729576"></a><h3><a name="GNOME-STOCK-MENU-ABOUT:CAPS"></a>GNOME_STOCK_MENU_ABOUT</h3><a class="indexterm" name="id2729587"></a><pre class="programlisting">#define GNOME_STOCK_MENU_ABOUT        GNOME_STOCK_ABOUT
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_ABOUT</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2729617"></a><h3><a name="GNOME-STOCK-MENU-SCORES:CAPS"></a>GNOME_STOCK_MENU_SCORES</h3><a class="indexterm" name="id2729629"></a><pre class="programlisting">#define GNOME_STOCK_MENU_SCORES       GNOME_STOCK_SCORES
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_SCORES</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2729659"></a><h3><a name="GNOME-STOCK-MENU-UNDO:CAPS"></a>GNOME_STOCK_MENU_UNDO</h3><a class="indexterm" name="id2729670"></a><pre class="programlisting">#define GNOME_STOCK_MENU_UNDO         GTK_STOCK_UNDO
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_UNDO</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2729700"></a><h3><a name="GNOME-STOCK-MENU-REDO:CAPS"></a>GNOME_STOCK_MENU_REDO</h3><a class="indexterm" name="id2729711"></a><pre class="programlisting">#define GNOME_STOCK_MENU_REDO         GTK_STOCK_REDO
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_REDO</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2729741"></a><h3><a name="GNOME-STOCK-MENU-PRINT:CAPS"></a>GNOME_STOCK_MENU_PRINT</h3><a class="indexterm" name="id2729752"></a><pre class="programlisting">#define GNOME_STOCK_MENU_PRINT        GTK_STOCK_PRINT
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_PRINT</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2729782"></a><h3><a name="GNOME-STOCK-MENU-SEARCH:CAPS"></a>GNOME_STOCK_MENU_SEARCH</h3><a class="indexterm" name="id2729793"></a><pre class="programlisting">#define GNOME_STOCK_MENU_SEARCH       GTK_STOCK_FIND
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_SEARCH</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2729823"></a><h3><a name="GNOME-STOCK-MENU-SRCHRPL:CAPS"></a>GNOME_STOCK_MENU_SRCHRPL</h3><a class="indexterm" name="id2729834"></a><pre class="programlisting">#define GNOME_STOCK_MENU_SRCHRPL      GTK_STOCK_FIND_AND_REPLACE
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_SRCHRPL</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2729865"></a><h3><a name="GNOME-STOCK-MENU-BACK:CAPS"></a>GNOME_STOCK_MENU_BACK</h3><a class="indexterm" name="id2729876"></a><pre class="programlisting">#define GNOME_STOCK_MENU_BACK         GTK_STOCK_GO_BACK
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_BACK</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2729906"></a><h3><a name="GNOME-STOCK-MENU-FORWARD:CAPS"></a>GNOME_STOCK_MENU_FORWARD</h3><a class="indexterm" name="id2729917"></a><pre class="programlisting">#define GNOME_STOCK_MENU_FORWARD      GTK_STOCK_GO_FORWARD
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_FORWARD</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2729947"></a><h3><a name="GNOME-STOCK-MENU-FIRST:CAPS"></a>GNOME_STOCK_MENU_FIRST</h3><a class="indexterm" name="id2729958"></a><pre class="programlisting">#define GNOME_STOCK_MENU_FIRST        GTK_STOCK_GOTO_FIRST
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_FIRST</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2729988"></a><h3><a name="GNOME-STOCK-MENU-LAST:CAPS"></a>GNOME_STOCK_MENU_LAST</h3><a class="indexterm" name="id2729999"></a><pre class="programlisting">#define GNOME_STOCK_MENU_LAST         GTK_STOCK_GOTO_LAST
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_LAST</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2730029"></a><h3><a name="GNOME-STOCK-MENU-HOME:CAPS"></a>GNOME_STOCK_MENU_HOME</h3><a class="indexterm" name="id2730040"></a><pre class="programlisting">#define GNOME_STOCK_MENU_HOME         GTK_STOCK_HOME
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_HOME</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2730070"></a><h3><a name="GNOME-STOCK-MENU-STOP:CAPS"></a>GNOME_STOCK_MENU_STOP</h3><a class="indexterm" name="id2730081"></a><pre class="programlisting">#define GNOME_STOCK_MENU_STOP         GTK_STOCK_STOP
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_STOP</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2730111"></a><h3><a name="GNOME-STOCK-MENU-REFRESH:CAPS"></a>GNOME_STOCK_MENU_REFRESH</h3><a class="indexterm" name="id2730122"></a><pre class="programlisting">#define GNOME_STOCK_MENU_REFRESH      GTK_STOCK_REFRESH
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_REFRESH</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2730152"></a><h3><a name="GNOME-STOCK-MENU-MAIL:CAPS"></a>GNOME_STOCK_MENU_MAIL</h3><a class="indexterm" name="id2730163"></a><pre class="programlisting">#define GNOME_STOCK_MENU_MAIL         GNOME_STOCK_MAIL
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_MAIL</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2730193"></a><h3><a name="GNOME-STOCK-MENU-MAIL-RCV:CAPS"></a>GNOME_STOCK_MENU_MAIL_RCV</h3><a class="indexterm" name="id2730204"></a><pre class="programlisting">#define GNOME_STOCK_MENU_MAIL_RCV     GNOME_STOCK_MAIL_RCV
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_MAIL_RCV</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2730234"></a><h3><a name="GNOME-STOCK-MENU-MAIL-SND:CAPS"></a>GNOME_STOCK_MENU_MAIL_SND</h3><a class="indexterm" name="id2730245"></a><pre class="programlisting">#define GNOME_STOCK_MENU_MAIL_SND     GNOME_STOCK_MAIL_SND
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_MAIL_SND</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2730275"></a><h3><a name="GNOME-STOCK-MENU-MAIL-RPL:CAPS"></a>GNOME_STOCK_MENU_MAIL_RPL</h3><a class="indexterm" name="id2730287"></a><pre class="programlisting">#define GNOME_STOCK_MENU_MAIL_RPL     GNOME_STOCK_MAIL_RPL
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_MAIL_RPL</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2730317"></a><h3><a name="GNOME-STOCK-MENU-MAIL-FWD:CAPS"></a>GNOME_STOCK_MENU_MAIL_FWD</h3><a class="indexterm" name="id2730328"></a><pre class="programlisting">#define GNOME_STOCK_MENU_MAIL_FWD     GNOME_STOCK_MAIL_FWD
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_MAIL_FWD</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2730358"></a><h3><a name="GNOME-STOCK-MENU-MAIL-NEW:CAPS"></a>GNOME_STOCK_MENU_MAIL_NEW</h3><a class="indexterm" name="id2730369"></a><pre class="programlisting">#define GNOME_STOCK_MENU_MAIL_NEW     GNOME_STOCK_MAIL_NEW
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_MAIL_NEW</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2730399"></a><h3><a name="GNOME-STOCK-MENU-TRASH:CAPS"></a>GNOME_STOCK_MENU_TRASH</h3><a class="indexterm" name="id2730410"></a><pre class="programlisting">#define GNOME_STOCK_MENU_TRASH        GNOME_STOCK_TRASH
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_TRASH</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2730440"></a><h3><a name="GNOME-STOCK-MENU-TRASH-FULL:CAPS"></a>GNOME_STOCK_MENU_TRASH_FULL</h3><a class="indexterm" name="id2730452"></a><pre class="programlisting">#define GNOME_STOCK_MENU_TRASH_FULL   GNOME_STOCK_TRASH_FULL
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_TRASH_FULL</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2730482"></a><h3><a name="GNOME-STOCK-MENU-UNDELETE:CAPS"></a>GNOME_STOCK_MENU_UNDELETE</h3><a class="indexterm" name="id2730493"></a><pre class="programlisting">#define GNOME_STOCK_MENU_UNDELETE     GTK_STOCK_UNDELETE
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_UNDELETE</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2730523"></a><h3><a name="GNOME-STOCK-MENU-TIMER:CAPS"></a>GNOME_STOCK_MENU_TIMER</h3><a class="indexterm" name="id2730534"></a><pre class="programlisting">#define GNOME_STOCK_MENU_TIMER        GNOME_STOCK_TIMER
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_TIMER</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2730564"></a><h3><a name="GNOME-STOCK-MENU-TIMER-STOP:CAPS"></a>GNOME_STOCK_MENU_TIMER_STOP</h3><a class="indexterm" name="id2730576"></a><pre class="programlisting">#define GNOME_STOCK_MENU_TIMER_STOP   GNOME_STOCK_TIMER_STOP
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_TIMER_STOP</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2730606"></a><h3><a name="GNOME-STOCK-MENU-SPELLCHECK:CAPS"></a>GNOME_STOCK_MENU_SPELLCHECK</h3><a class="indexterm" name="id2730617"></a><pre class="programlisting">#define GNOME_STOCK_MENU_SPELLCHECK   GTK_STOCK_SPELL_CHECK
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_SPELLCHECK</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2730647"></a><h3><a name="GNOME-STOCK-MENU-MIC:CAPS"></a>GNOME_STOCK_MENU_MIC</h3><a class="indexterm" name="id2730658"></a><pre class="programlisting">#define GNOME_STOCK_MENU_MIC          GNOME_STOCK_MIC
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_MIC</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2730688"></a><h3><a name="GNOME-STOCK-MENU-LINE-IN:CAPS"></a>GNOME_STOCK_MENU_LINE_IN</h3><a class="indexterm" name="id2730700"></a><pre class="programlisting">#define GNOME_STOCK_MENU_LINE_IN      GNOME_STOCK_LINE_IN
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_LINE_IN</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2730730"></a><h3><a name="GNOME-STOCK-MENU-CDROM:CAPS"></a>GNOME_STOCK_MENU_CDROM</h3><a class="indexterm" name="id2730741"></a><pre class="programlisting">#define GNOME_STOCK_MENU_CDROM	      GTK_STOCK_CDROM
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_CDROM</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2730771"></a><h3><a name="GNOME-STOCK-MENU-VOLUME:CAPS"></a>GNOME_STOCK_MENU_VOLUME</h3><a class="indexterm" name="id2730782"></a><pre class="programlisting">#define GNOME_STOCK_MENU_VOLUME       GNOME_STOCK_VOLUME
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_VOLUME</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2730812"></a><h3><a name="GNOME-STOCK-MENU-MIDI:CAPS"></a>GNOME_STOCK_MENU_MIDI</h3><a class="indexterm" name="id2730823"></a><pre class="programlisting">#define GNOME_STOCK_MENU_MIDI         GNOME_STOCK_MIDI
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_MIDI</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2730853"></a><h3><a name="GNOME-STOCK-MENU-BOOK-RED:CAPS"></a>GNOME_STOCK_MENU_BOOK_RED</h3><a class="indexterm" name="id2730864"></a><pre class="programlisting">#define GNOME_STOCK_MENU_BOOK_RED     GNOME_STOCK_BOOK_RED
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_BOOK_RED</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2730894"></a><h3><a name="GNOME-STOCK-MENU-BOOK-GREEN:CAPS"></a>GNOME_STOCK_MENU_BOOK_GREEN</h3><a class="indexterm" name="id2730906"></a><pre class="programlisting">#define GNOME_STOCK_MENU_BOOK_GREEN   GNOME_STOCK_BOOK_GREEN
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_BOOK_GREEN</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2730936"></a><h3><a name="GNOME-STOCK-MENU-BOOK-BLUE:CAPS"></a>GNOME_STOCK_MENU_BOOK_BLUE</h3><a class="indexterm" name="id2730947"></a><pre class="programlisting">#define GNOME_STOCK_MENU_BOOK_BLUE    GNOME_STOCK_BOOK_BLUE
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_BOOK_BLUE</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2730977"></a><h3><a name="GNOME-STOCK-MENU-BOOK-YELLOW:CAPS"></a>GNOME_STOCK_MENU_BOOK_YELLOW</h3><a class="indexterm" name="id2730988"></a><pre class="programlisting">#define GNOME_STOCK_MENU_BOOK_YELLOW  GNOME_STOCK_BOOK_YELLOW
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_BOOK_YELLOW</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2731018"></a><h3><a name="GNOME-STOCK-MENU-BOOK-OPEN:CAPS"></a>GNOME_STOCK_MENU_BOOK_OPEN</h3><a class="indexterm" name="id2731030"></a><pre class="programlisting">#define GNOME_STOCK_MENU_BOOK_OPEN    GNOME_STOCK_BOOK_OPEN
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_BOOK_OPEN</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2731060"></a><h3><a name="GNOME-STOCK-MENU-CONVERT:CAPS"></a>GNOME_STOCK_MENU_CONVERT</h3><a class="indexterm" name="id2731071"></a><pre class="programlisting">#define GNOME_STOCK_MENU_CONVERT      GTK_STOCK_CONVERT
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_CONVERT</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2731101"></a><h3><a name="GNOME-STOCK-MENU-JUMP-TO:CAPS"></a>GNOME_STOCK_MENU_JUMP_TO</h3><a class="indexterm" name="id2731113"></a><pre class="programlisting">#define GNOME_STOCK_MENU_JUMP_TO      GTK_STOCK_JUMP_TO
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_JUMP_TO</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2731143"></a><h3><a name="GNOME-STOCK-MENU-UP:CAPS"></a>GNOME_STOCK_MENU_UP</h3><a class="indexterm" name="id2731154"></a><pre class="programlisting">#define GNOME_STOCK_MENU_UP           GTK_STOCK_GO_UP
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_UP</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2731184"></a><h3><a name="GNOME-STOCK-MENU-DOWN:CAPS"></a>GNOME_STOCK_MENU_DOWN</h3><a class="indexterm" name="id2731194"></a><pre class="programlisting">#define GNOME_STOCK_MENU_DOWN         GTK_STOCK_GO_DOWN
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_DOWN</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2731224"></a><h3><a name="GNOME-STOCK-MENU-TOP:CAPS"></a>GNOME_STOCK_MENU_TOP</h3><a class="indexterm" name="id2731236"></a><pre class="programlisting">#define GNOME_STOCK_MENU_TOP          GTK_STOCK_GOTO_TOP
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_TOP</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2731266"></a><h3><a name="GNOME-STOCK-MENU-BOTTOM:CAPS"></a>GNOME_STOCK_MENU_BOTTOM</h3><a class="indexterm" name="id2731277"></a><pre class="programlisting">#define GNOME_STOCK_MENU_BOTTOM       GTK_STOCK_GOTO_BOTTOM
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_BOTTOM</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2731307"></a><h3><a name="GNOME-STOCK-MENU-ATTACH:CAPS"></a>GNOME_STOCK_MENU_ATTACH</h3><a class="indexterm" name="id2731318"></a><pre class="programlisting">#define GNOME_STOCK_MENU_ATTACH       GNOME_STOCK_ATTACH
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_ATTACH</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2731348"></a><h3><a name="GNOME-STOCK-MENU-INDEX:CAPS"></a>GNOME_STOCK_MENU_INDEX</h3><a class="indexterm" name="id2731359"></a><pre class="programlisting">#define GNOME_STOCK_MENU_INDEX        GTK_STOCK_INDEX
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_INDEX</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2731389"></a><h3><a name="GNOME-STOCK-MENU-FONT:CAPS"></a>GNOME_STOCK_MENU_FONT</h3><a class="indexterm" name="id2731400"></a><pre class="programlisting">#define GNOME_STOCK_MENU_FONT         GTK_STOCK_SELECT_FONT
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_FONT</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2731431"></a><h3><a name="GNOME-STOCK-MENU-EXEC:CAPS"></a>GNOME_STOCK_MENU_EXEC</h3><a class="indexterm" name="id2731442"></a><pre class="programlisting">#define GNOME_STOCK_MENU_EXEC         GTK_STOCK_EXECUTE
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_EXEC</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2731472"></a><h3><a name="GNOME-STOCK-MENU-ALIGN-LEFT:CAPS"></a>GNOME_STOCK_MENU_ALIGN_LEFT</h3><a class="indexterm" name="id2731483"></a><pre class="programlisting">#define GNOME_STOCK_MENU_ALIGN_LEFT     GTK_STOCK_JUSTIFY_LEFT
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_ALIGN_LEFT</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2731513"></a><h3><a name="GNOME-STOCK-MENU-ALIGN-RIGHT:CAPS"></a>GNOME_STOCK_MENU_ALIGN_RIGHT</h3><a class="indexterm" name="id2731524"></a><pre class="programlisting">#define GNOME_STOCK_MENU_ALIGN_RIGHT    GTK_STOCK_JUSTIFY_RIGHT
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_ALIGN_RIGHT</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2731554"></a><h3><a name="GNOME-STOCK-MENU-ALIGN-CENTER:CAPS"></a>GNOME_STOCK_MENU_ALIGN_CENTER</h3><a class="indexterm" name="id2731566"></a><pre class="programlisting">#define GNOME_STOCK_MENU_ALIGN_CENTER   GTK_STOCK_JUSTIFY_CENTER
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_ALIGN_CENTER</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2731596"></a><h3><a name="GNOME-STOCK-MENU-ALIGN-JUSTIFY:CAPS"></a>GNOME_STOCK_MENU_ALIGN_JUSTIFY</h3><a class="indexterm" name="id2731608"></a><pre class="programlisting">#define GNOME_STOCK_MENU_ALIGN_JUSTIFY  GTK_STOCK_JUSTIFY_FILL
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_ALIGN_JUSTIFY</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2731638"></a><h3><a name="GNOME-STOCK-MENU-TEXT-BOLD:CAPS"></a>GNOME_STOCK_MENU_TEXT_BOLD</h3><a class="indexterm" name="id2731650"></a><pre class="programlisting">#define GNOME_STOCK_MENU_TEXT_BOLD      GTK_STOCK_BOLD
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_TEXT_BOLD</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2731680"></a><h3><a name="GNOME-STOCK-MENU-TEXT-ITALIC:CAPS"></a>GNOME_STOCK_MENU_TEXT_ITALIC</h3><a class="indexterm" name="id2731691"></a><pre class="programlisting">#define GNOME_STOCK_MENU_TEXT_ITALIC    GTK_STOCK_ITALIC
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_TEXT_ITALIC</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2731721"></a><h3><a name="GNOME-STOCK-MENU-TEXT-UNDERLINE:CAPS"></a>GNOME_STOCK_MENU_TEXT_UNDERLINE</h3><a class="indexterm" name="id2731734"></a><pre class="programlisting">#define GNOME_STOCK_MENU_TEXT_UNDERLINE GTK_STOCK_UNDERLINE
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_TEXT_UNDERLINE</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2731764"></a><h3><a name="GNOME-STOCK-MENU-TEXT-STRIKEOUT:CAPS"></a>GNOME_STOCK_MENU_TEXT_STRIKEOUT</h3><a class="indexterm" name="id2731776"></a><pre class="programlisting">#define GNOME_STOCK_MENU_TEXT_STRIKEOUT GTK_STOCK_STRIKETHROUGH
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_TEXT_STRIKEOUT</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2731806"></a><h3><a name="GNOME-STOCK-MENU-EXIT:CAPS"></a>GNOME_STOCK_MENU_EXIT</h3><a class="indexterm" name="id2731817"></a><pre class="programlisting">#define GNOME_STOCK_MENU_EXIT     GNOME_STOCK_MENU_QUIT
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_STOCK_MENU_EXIT</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This menu icon has been replaced by one in GTK+ and new code should use that.
+</p></div></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="miscellaneous.html"><b>&lt;&lt; Miscellaneous utility functions and macros</b></a></td><td align="right"><a accesskey="n" href="libgnomeui-gnometypebuiltins.html"><b>gnometypebuiltins &gt;&gt;</b></a></td></tr></table></body></html>

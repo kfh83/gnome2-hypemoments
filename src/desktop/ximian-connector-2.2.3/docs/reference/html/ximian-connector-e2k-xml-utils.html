@@ -1,0 +1,325 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>e2k-xml-utils</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual">
+<link rel="up" href="ch03.html" title="libexchange public API reference">
+<link rel="prev" href="ximian-connector-e2k-utils.html" title="e2k-utils">
+<link rel="next" href="ximian-connector-MAPI.html" title="MAPI">
+<meta name="generator" content="GTK-Doc V1.3 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="chapter" href="ch02.html" title="Implementation of Connector Features">
+<link rel="chapter" href="ch03.html" title="libexchange public API reference">
+<link rel="chapter" href="ch04.html" title="libexchange private API reference">
+<link rel="chapter" href="ch05.html" title="libxntlm API reference">
+<link rel="chapter" href="ch06.html" title="libexchange vaporware API reference">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="ximian-connector-e2k-utils.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch03.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual</th>
+<td><a accesskey="n" href="ximian-connector-MAPI.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="ximian-connector-e2k-xml-utils"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">e2k-xml-utils</span></h2>
+<p>e2k-xml-utils &#8212; XML utility functions</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+
+xmlDoc*     <a href="ximian-connector-e2k-xml-utils.html#e2k-parse-xml">e2k_parse_xml</a>                   (const char *buf,
+                                             int len);
+xmlDoc*     <a href="ximian-connector-e2k-xml-utils.html#e2k-parse-html">e2k_parse_html</a>                  (const char *buf,
+                                             int len);
+#define     <a href="ximian-connector-e2k-xml-utils.html#E2K-IS-NODE:CAPS">E2K_IS_NODE</a>                     (node, nspace, nname)
+
+#define     <a href="ximian-connector-e2k-xml-utils.html#E2K-XML-HEADER:CAPS">E2K_XML_HEADER</a>
+void        <a href="ximian-connector-e2k-xml-utils.html#e2k-g-string-append-xml-escaped">e2k_g_string_append_xml_escaped</a> (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Strings.html#GString"
+>GString</a> *string,
+                                             const char *value);
+
+xmlNode*    <a href="ximian-connector-e2k-xml-utils.html#e2k-xml-find">e2k_xml_find</a>                    (xmlNode *node,
+                                             const char *name);
+xmlNode*    <a href="ximian-connector-e2k-xml-utils.html#e2k-xml-find-in">e2k_xml_find_in</a>                 (xmlNode *node,
+                                             xmlNode *top,
+                                             const char *name);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2587849"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2587860"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2587866"></a><h3>
+<a name="e2k-parse-xml"></a>e2k_parse_xml ()</h3>
+<a class="indexterm" name="id2588022"></a><pre class="programlisting">xmlDoc*     e2k_parse_xml                   (const char *buf,
+                                             int len);</pre>
+<p>
+Parses the XML document in <em class="parameter"><code>buf</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>buf</code></em>&#160;:</span></td>
+<td> the data to parse
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>len</code></em>&#160;:</span></td>
+<td> the length of the buffer, or -1 if it is '\0'-terminated
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a pointer to an <span class="type">xmlDoc</span>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2588118"></a><h3>
+<a name="e2k-parse-html"></a>e2k_parse_html ()</h3>
+<a class="indexterm" name="id2588128"></a><pre class="programlisting">xmlDoc*     e2k_parse_html                  (const char *buf,
+                                             int len);</pre>
+<p>
+Parses the HTML document in <em class="parameter"><code>buf</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>buf</code></em>&#160;:</span></td>
+<td> the data to parse
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>len</code></em>&#160;:</span></td>
+<td> the length of the buffer, or -1 if it is '\0'-terminated
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a pointer to an <span class="type">xmlDoc</span>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2589724"></a><h3>
+<a name="E2K-IS-NODE:CAPS"></a>E2K_IS_NODE()</h3>
+<a class="indexterm" name="id2589734"></a><pre class="programlisting">#define E2K_IS_NODE(node, nspace, nname) (!strcmp (node-&gt;name, nname) &amp;&amp; node-&gt;ns &amp;&amp; !strcmp (node-&gt;ns-&gt;href, nspace))
+</pre>
+<p>
+Utility macro for checking the name and namespace of an <span class="type">xmlNode</span>.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>node</code></em>&#160;:</span></td>
+<td>an <span class="type">xmlNode</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>nspace</code></em>&#160;:</span></td>
+<td>the namespace name
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>nname</code></em>&#160;:</span></td>
+<td>the non-namespace portion of the name
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+<code class="literal">TRUE</code> if <em class="parameter"><code>node</code></em>'s name and namespace match <em class="parameter"><code>nname</code></em> and <em class="parameter"><code>nspace</code></em>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2589847"></a><h3>
+<a name="E2K-XML-HEADER:CAPS"></a>E2K_XML_HEADER</h3>
+<a class="indexterm" name="id2589857"></a><pre class="programlisting">#define E2K_XML_HEADER "&lt;?xml version=\"1.0\" encoding=\"utf-8\" ?&gt;"
+</pre>
+<p>
+This can be used when creating an XML document
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2589874"></a><h3>
+<a name="e2k-g-string-append-xml-escaped"></a>e2k_g_string_append_xml_escaped ()</h3>
+<a class="indexterm" name="id2589883"></a><pre class="programlisting">void        e2k_g_string_append_xml_escaped (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Strings.html#GString"
+>GString</a> *string,
+                                             const char *value);</pre>
+<p>
+Appends <em class="parameter"><code>value</code></em> to <em class="parameter"><code>string</code></em>, escaping any characters that can't appear
+unencoded in XML text (eg, "&lt;").</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>string</code></em>&#160;:</span></td>
+<td> a <code class="literal">GString</code> containing XML data
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> data to append to <em class="parameter"><code>string</code></em>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2592183"></a><h3>
+<a name="e2k-xml-find"></a>e2k_xml_find ()</h3>
+<a class="indexterm" name="id2592193"></a><pre class="programlisting">xmlNode*    e2k_xml_find                    (xmlNode *node,
+                                             const char *name);</pre>
+<p>
+Starts or continues a pre-order depth-first search of an xml
+document for an element named <em class="parameter"><code>name</code></em>. <em class="parameter"><code>node</code></em> is used as the starting
+point of the search, but is not examined itself.
+</p>
+<p>
+To search the complete document, pass the root node of the document
+as <em class="parameter"><code>node</code></em> on the first call, and then on each successive call,
+pass the previous match as <em class="parameter"><code>node</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>node</code></em>&#160;:</span></td>
+<td> a node of an xml document
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>name</code></em>&#160;:</span></td>
+<td> the name of the element to find
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the first matching element after <em class="parameter"><code>node</code></em>, or <code class="literal">NULL</code> when
+there are no more matches.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2592317"></a><h3>
+<a name="e2k-xml-find-in"></a>e2k_xml_find_in ()</h3>
+<a class="indexterm" name="id2592327"></a><pre class="programlisting">xmlNode*    e2k_xml_find_in                 (xmlNode *node,
+                                             xmlNode *top,
+                                             const char *name);</pre>
+<p>
+Starts or continues a pre-order depth-first search of a subset of
+an xml document for an element named <em class="parameter"><code>name</code></em>. <em class="parameter"><code>node</code></em> is used as the
+starting point of the search, but is not examined itself. <em class="parameter"><code>top</code></em> is
+the upper-most node that will be examined.
+</p>
+<p>
+To search the complete tree under a given node, pass that node as
+both <em class="parameter"><code>node</code></em> and <em class="parameter"><code>top</code></em> on the first call, and then on each successive
+call, pass the previous match as <em class="parameter"><code>node</code></em> (with the original node
+still as <em class="parameter"><code>top</code></em>).</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>node</code></em>&#160;:</span></td>
+<td> a node of an xml document
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>top</code></em>&#160;:</span></td>
+<td> top of the search space
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>name</code></em>&#160;:</span></td>
+<td> the name of the element to find
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the first matching element after <em class="parameter"><code>node</code></em>, or <code class="literal">NULL</code> when
+there are no more matches.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="ximian-connector-e2k-utils.html"><b>&lt;&lt;&#160;e2k-utils</b></a></td>
+<td align="right"><a accesskey="n" href="ximian-connector-MAPI.html"><b>MAPI&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

@@ -1,0 +1,830 @@
+# French translation of gnome-nettool.
+# Copyright (C) 1998-2004 Free Software Foundation, Inc.
+# This file is distributed under the GNU General Public License 2.0.
+#
+# Vincent Renardias <vincent@ldsol.com>, 1998-1999.
+# Laurent Richard (Kouran) <laurent.richard@lilit.be>, 2003.
+# Christophe Merlet (RedFox) <redfox@redfoxcenter.org>, 2003-2004.
+# Sébastien Bacher <seb128@debian.org>, 2004.
+# Audrey Simons <asimons@redhat.com>, 2004.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-nettool 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-01-24 14:59+0100\n"
+"PO-Revision-Date: 2004-11-13 13:32+0100\n"
+"Last-Translator: Christophe Merlet (RedFox) <redfox@redfoxcenter.org>\n"
+"Language-Team: GNOME French Team <gnomefr@traduc.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/callbacks.c:311
+msgid "translator_credits"
+msgstr ""
+"Laurent Richard (Kouran) <laurent.richard@lilit.be>\n"
+"Christophe Merlet (RedFox) <redfox@redfoxcenter.org>\n"
+"Sébastien Bacher <seb128@debian.org>\n"
+"Audrey Simons <asimons@redhat.com>"
+
+#: src/callbacks.c:336
+msgid "Graphical user interface for common network utilities"
+msgstr "Interface graphique utilisateur pour les outils réseau courants"
+
+#: src/gnome-nettool.glade.h:1
+msgid "0.0"
+msgstr "0.0"
+
+#: src/gnome-nettool.glade.h:2
+msgid "<b>IP Information</b>"
+msgstr "<b>Informations sur l'IP</b>"
+
+#: src/gnome-nettool.glade.h:3
+msgid "<b>Interface Information</b>"
+msgstr "<b>Informations sur l'interface</b>"
+
+#: src/gnome-nettool.glade.h:4
+msgid "<b>Interface Statistics</b>"
+msgstr "<b>Statistiques de l'interface</b>"
+
+#: src/gnome-nettool.glade.h:5
+msgid "<b>Round Trip Time Statistics</b>"
+msgstr "<b>Statistiques de temps de latence</b>"
+
+#: src/gnome-nettool.glade.h:6
+msgid "<b>Transmission Statistics</b>"
+msgstr "<b>Statistiques de transmission</b>"
+
+#: src/gnome-nettool.glade.h:7
+msgid "Active Network Services"
+msgstr "Services réseau actifs"
+
+#: src/gnome-nettool.glade.h:8
+msgid "Average:"
+msgstr "Moyenne :"
+
+#: src/gnome-nettool.glade.h:9
+msgid "Broadcast:"
+msgstr "Diffusion :"
+
+#: src/gnome-nettool.glade.h:10
+msgid "Clear _History"
+msgstr "Purger l'_historique"
+
+#: src/gnome-nettool.glade.h:11
+msgid "Collisions:"
+msgstr "Collisions :"
+
+#: src/gnome-nettool.glade.h:12
+msgid "Devices"
+msgstr "Périphériques"
+
+#: src/gnome-nettool.glade.h:13
+msgid "Display:"
+msgstr "Affichage :"
+
+#: src/gnome-nettool.glade.h:14 src/main.c:832
+msgid "Finger"
+msgstr "Finger"
+
+#: src/gnome-nettool.glade.h:15
+msgid "Hardware address:"
+msgstr "Adresse matérielle :"
+
+#: src/gnome-nettool.glade.h:16
+msgid "Host"
+msgstr "Hôte"
+
+#: src/gnome-nettool.glade.h:17
+msgid "IP Address:"
+msgstr "Adresse IP :"
+
+#: src/gnome-nettool.glade.h:18
+msgid "Link speed:"
+msgstr "Vitesse du lien :"
+
+#: src/gnome-nettool.glade.h:19 src/main.c:746
+msgid "Lookup"
+msgstr "Recherche"
+
+#: src/gnome-nettool.glade.h:20
+msgid "MTU:"
+msgstr "MTU :"
+
+#: src/gnome-nettool.glade.h:21
+msgid "Maximum:"
+msgstr "Maximum :"
+
+#: src/gnome-nettool.glade.h:22
+msgid "Minimum:"
+msgstr "Minimum :"
+
+#: src/gnome-nettool.glade.h:23
+msgid "Multicast Information"
+msgstr "Informations multicast"
+
+#: src/gnome-nettool.glade.h:24
+msgid "Multicast:"
+msgstr "Multicast :"
+
+#: src/gnome-nettool.glade.h:25
+msgid "Netmask:"
+msgstr "Masque de réseau :"
+
+#: src/gnome-nettool.glade.h:26 src/main.c:445
+msgid "Netstat"
+msgstr "Statistiques réseau"
+
+#: src/gnome-nettool.glade.h:27
+msgid "Network Tools - Devices"
+msgstr "Outils réseau - Périphériques"
+
+#: src/gnome-nettool.glade.h:28
+msgid "Not Available"
+msgstr "Non disponible"
+
+#: src/gnome-nettool.glade.h:29
+msgid "Only"
+msgstr "Uniquement"
+
+#: src/gnome-nettool.glade.h:30
+msgid "Packets loss:"
+msgstr "Paquets perdus :"
+
+#: src/gnome-nettool.glade.h:31
+msgid "Packets received:"
+msgstr "Paquets reçus :"
+
+#: src/gnome-nettool.glade.h:32
+msgid "Packets transmitted:"
+msgstr "Paquets transmis :"
+
+#: src/gnome-nettool.glade.h:33 src/main.c:281
+msgid "Ping"
+msgstr "Ping"
+
+#: src/gnome-nettool.glade.h:34
+msgid "Port Scan"
+msgstr "Scan de ports"
+
+#: src/gnome-nettool.glade.h:35
+msgid "Received bytes:"
+msgstr "Octets reçus :"
+
+#: src/gnome-nettool.glade.h:36
+msgid "Received packets:"
+msgstr "Paquets reçus :"
+
+#: src/gnome-nettool.glade.h:37
+msgid "Reception errors:"
+msgstr "Erreurs de réception :"
+
+#: src/gnome-nettool.glade.h:38
+msgid "Routing Table Information"
+msgstr "Informations de la table de routage"
+
+#: src/gnome-nettool.glade.h:39 src/main.c:627
+msgid "Scan"
+msgstr "Scanner"
+
+#: src/gnome-nettool.glade.h:40
+msgid "Send:"
+msgstr "Envoyer :"
+
+#: src/gnome-nettool.glade.h:41
+msgid "State:"
+msgstr "État :"
+
+#: src/gnome-nettool.glade.h:42 src/main.c:369
+msgid "Trace"
+msgstr "Tracer"
+
+#: src/gnome-nettool.glade.h:43
+msgid "Traceroute"
+msgstr "Traceroute"
+
+#: src/gnome-nettool.glade.h:44
+msgid "Transmission errors:"
+msgstr "Erreurs de transmission :"
+
+#: src/gnome-nettool.glade.h:45
+msgid "Transmitted bytes:"
+msgstr "Octets transmis :"
+
+#: src/gnome-nettool.glade.h:46
+msgid "Transmitted packets:"
+msgstr "Paquets transmis :"
+
+#: src/gnome-nettool.glade.h:47
+msgid "Unlimited requests"
+msgstr "Requêtes non limitées"
+
+#: src/gnome-nettool.glade.h:48
+msgid "User"
+msgstr "Utilisateur"
+
+#: src/gnome-nettool.glade.h:49 src/main.c:948
+msgid "Whois"
+msgstr "Whois"
+
+#: src/gnome-nettool.glade.h:50
+msgid "_Configure"
+msgstr "_Configurer"
+
+#: src/gnome-nettool.glade.h:51
+msgid "_Domain address:"
+msgstr "Adresse du _domaine :"
+
+#: src/gnome-nettool.glade.h:52
+msgid "_Information type:"
+msgstr "Type d'_informations :"
+
+#: src/gnome-nettool.glade.h:53
+msgid "_Network address:"
+msgstr "Adresse _réseau"
+
+#: src/gnome-nettool.glade.h:54
+msgid "_Network device:"
+msgstr "Périphérique _réseau :"
+
+#: src/gnome-nettool.glade.h:55
+msgid "_Tool"
+msgstr "Ou_til"
+
+#: src/gnome-nettool.glade.h:56
+msgid "_Username:"
+msgstr "Nom d'_utilisateur :"
+
+#: src/gnome-nettool.glade.h:57
+msgid "ms"
+msgstr "ms"
+
+#: src/gnome-nettool.glade.h:58
+msgid "requests"
+msgstr "requêtes"
+
+#. Interface Name                 Interface Type           icon          Device prefix  Pixbuf
+#: src/info.c:57
+msgid "Other type"
+msgstr "Autre type"
+
+#: src/info.c:58
+msgid "Ethernet Interface"
+msgstr "Interface Ethernet"
+
+#: src/info.c:59
+msgid "Wireless Interface"
+msgstr "Interface sans fil"
+
+#: src/info.c:60
+msgid "Modem Interface"
+msgstr "Interface de modem"
+
+#: src/info.c:61
+msgid "Parallel Line Interface"
+msgstr "Interface en ligne parallèle"
+
+#: src/info.c:62
+msgid "Infrared Interface"
+msgstr "Interface infrarouge"
+
+#: src/info.c:63
+msgid "Loopback Interface"
+msgstr "Interface loopback"
+
+#: src/info.c:64
+msgid "Unknown Interface"
+msgstr "Interface inconnue"
+
+#: src/info.c:140
+msgid "Network Devices Not Found"
+msgstr "Périphériques réseau non trouvés"
+
+#: src/info.c:354
+msgid "Unknown"
+msgstr "Inconnu"
+
+#: src/info.c:514
+msgid "Active"
+msgstr "Actif"
+
+#: src/info.c:516
+msgid "Inactive"
+msgstr "Inactif"
+
+#: src/info.c:521
+msgid "Loopback"
+msgstr "Bouclage"
+
+#: src/info.c:538
+msgid "Enabled"
+msgstr "Activé"
+
+#: src/info.c:540
+msgid "Disabled"
+msgstr "Désactivé"
+
+#. The info output in a text format (to copy on clipboard)
+#: src/info.c:680
+#, c-format
+msgid "Network device:\t%s\n"
+msgstr "Périphérique réseau :\t%s\n"
+
+#: src/info.c:681
+#, c-format
+msgid "Hardware address:\t%s\n"
+msgstr "Adresse matérielle :\t%s\n"
+
+#: src/info.c:682
+#, c-format
+msgid "IP address:\t%s\n"
+msgstr "Adresse IP :\t%s\n"
+
+#: src/info.c:683
+#, c-format
+msgid "Netmask:\t%s\n"
+msgstr "Masque de réseau :\t%s\n"
+
+#: src/info.c:684
+#, c-format
+msgid "Broadcast:\t%s\n"
+msgstr "Diffusion :\t%s\n"
+
+#: src/info.c:685
+#, c-format
+msgid "Multicast:\t%s\n"
+msgstr "Multicast :\t%s\n"
+
+#: src/info.c:686
+#, c-format
+msgid "MTU:\t%s\n"
+msgstr "MTU :\t%s\n"
+
+#: src/info.c:687
+#, c-format
+msgid "Link speed:\t%s\n"
+msgstr "Vitesse du lien :\t%s\n"
+
+#: src/info.c:688
+#, c-format
+msgid "State:\t%s\n"
+msgstr "État :\t%s\n"
+
+#: src/info.c:690
+#, c-format
+msgid "Transmitted packets:\t%s\n"
+msgstr "Paquets transmis :\t%s\n"
+
+#: src/info.c:691
+#, c-format
+msgid "Transmission errors:\t%s\n"
+msgstr "Erreurs de transmission :\t%s\n"
+
+#: src/info.c:692
+#, c-format
+msgid "Received packets:\t%s\n"
+msgstr "Paquets reçus :\t%s\n"
+
+#: src/info.c:693
+#, c-format
+msgid "Reception errors:\t%s\n"
+msgstr "Erreurs de réception :\t%s\n"
+
+#: src/info.c:694
+#, c-format
+msgid "Collisions:\t%s\n"
+msgstr "Collisions :\t%s\n"
+
+#: src/info.h:27
+msgid "not available"
+msgstr "non disponible"
+
+#: src/lookup.c:80
+#, c-format
+msgid "Looking up %s"
+msgstr "Recherche de %s"
+
+#: src/lookup.c:278
+msgid "Name"
+msgstr "Nom d'utilisateur"
+
+#. Time To Live of a hostname in a name server
+#: src/lookup.c:287
+msgid "TTL"
+msgstr "TTL"
+
+#: src/lookup.c:296
+msgid "Address Type"
+msgstr "Type d'adresse"
+
+#: src/lookup.c:306
+msgid "Record Type"
+msgstr "Type d'enregistrement"
+
+#: src/lookup.c:315
+msgid "Address"
+msgstr "Adresse"
+
+#. The lookup output in text format:
+#. Source of query (hostname/ip address),
+#. Time To Live (TTL), Address Type,
+#. Record Type (A, PTR, HINFO, NS, TXT, etc.),
+#. Resolution (results of the query)
+#. It's a tabular output, and these belongs to the column titles
+#: src/lookup.c:343
+msgid "Source\tTTL\tAddress Type\tRecord Type1\tResolution\n"
+msgstr "Source\tTTL\tType d'adresse\tType d'enregistrement\tRésolution\n"
+
+#: src/main.c:78
+msgid "Load information for a network device"
+msgstr "Charger les informations d'un périphérique réseau"
+
+#: src/main.c:79
+msgid "DEVICE"
+msgstr "PÉRIPHÉRIQUE"
+
+#: src/main.c:81
+msgid "Send a ping to a network address"
+msgstr "Envoyer un ping à l'adresse réseau"
+
+#: src/main.c:82 src/main.c:88 src/main.c:91 src/main.c:94
+msgid "HOST"
+msgstr "HÔTE"
+
+#: src/main.c:84
+msgid "Get netstat information.  Valid options are: route, active, multicast."
+msgstr ""
+"Obtenir les informations netstat. Les options valides sont : route, active, "
+"multicast."
+
+#: src/main.c:85
+msgid "COMMAND"
+msgstr "COMMANDE"
+
+#: src/main.c:87
+msgid "Trace a route to a network address"
+msgstr "Tracer une route vers une adresse réseau"
+
+#: src/main.c:90
+msgid "Port scan a network address"
+msgstr "Scanner les ports d'une adresse réseau"
+
+#: src/main.c:93
+msgid "Look up a network address"
+msgstr "Chercher une adresse réseau"
+
+#: src/main.c:96
+msgid "Finger command to run"
+msgstr "Commander finger à lancer"
+
+#: src/main.c:97
+msgid "USER"
+msgstr "UTILISATEUR"
+
+#: src/main.c:99
+msgid "Perform a whois lookup for a network domain"
+msgstr "Effectuer une recherche whois pour un domaine réseau"
+
+#: src/main.c:100
+msgid "DOMAIN"
+msgstr "DOMAINE"
+
+#: src/main.c:113
+msgid "Network Information"
+msgstr "Information sur le réseau"
+
+#: src/main.c:119
+#, c-format
+msgid ""
+"The file %s doesn't exist, please check if gnome-netinfo is correcly "
+"installed"
+msgstr ""
+"Le fichier %s n'existe pas, veuillez vérifier si gnome-netinfo est "
+"correctement installé"
+
+#: src/main.c:314
+msgid ""
+"Enter the network address to ping.\n"
+"For example: www.domain.com or 192.168.2.1"
+msgstr ""
+"Saisissez l'adresse réseau à laquelle envoyer un ping.\n"
+"Par exemple : www.domaine.com ou 192.168.2.1"
+
+#: src/main.c:396
+msgid ""
+"Enter the network address to trace a route to.\n"
+"For example: www.domain.com or 192.168.2.1"
+msgstr ""
+"Saisissez l'adresse réseau vers laquelle tracer une route.\n"
+"Par exemple : www.domaine.com ou 192.168.2.1"
+
+#: src/main.c:481 src/netstat.c:442
+msgid "Protocol"
+msgstr "Protocole"
+
+#: src/main.c:488
+msgid "IP Address"
+msgstr "Adresse IP"
+
+#: src/main.c:495
+msgid "Netmask / Prefix"
+msgstr "Masque de réseau / Préfixe"
+
+#: src/main.c:502
+msgid "Broadcast"
+msgstr "Diffusion"
+
+#: src/main.c:509
+msgid "Scope"
+msgstr "Étendue"
+
+#: src/main.c:649
+msgid ""
+"Enter the network address to scan for open ports.\n"
+"For example: www.domain.com or 192.168.2.1"
+msgstr ""
+"Saisissez l'adresse réseau sur laquelle scanner les ports ouverts.\n"
+"Par exemple : www.domaine.com ou 192.168.2.1"
+
+#: src/main.c:777
+msgid ""
+"Enter the network address to lookup.\n"
+"For example: www.domain.com or 192.168.2.1"
+msgstr ""
+"Saisissez l'adresse réseau à rechercher.\n"
+"Par exemple : www.domaine.com ou 192.168.2.1"
+
+#: src/main.c:866
+msgid "Enter the user to finger."
+msgstr "Saisissez l'utilisateur pour lequel lancer finger."
+
+#: src/main.c:893
+msgid ""
+"Enter the network address to finger that user.\n"
+"For example: www.domain.com or 192.168.2.1"
+msgstr ""
+"Saisissez l'adresse réseau sur laquelle lancer finger pour cet utilisateur."
+"Par exemple : www.domaine.com ou 192.168.2.1"
+
+#: src/main.c:980
+msgid ""
+"Enter a domain address to lookup its whois information.\n"
+"For example: www.domain.com or 192.168.2.1"
+msgstr ""
+"Saisissez l'adresse d'un domaine pour obtenir ses informations whois.\n"
+"Par exemple : www.domaine.com ou 192.168.2.1"
+
+#: src/netstat.c:121
+msgid "Getting routing table"
+msgstr "Obtenir la table de routage"
+
+#: src/netstat.c:136
+msgid "Getting active Internet connections"
+msgstr "Obtenir les connexions Internet actives"
+
+#: src/netstat.c:145
+msgid "Getting group memberships"
+msgstr "Obtenir les appartenances de groupes"
+
+#: src/netstat.c:449
+msgid "IP Source"
+msgstr "Source IP"
+
+#: src/netstat.c:457
+msgid "Port/Service"
+msgstr "Port/Service"
+
+#: src/netstat.c:465 src/scan.c:296
+msgid "State"
+msgstr "État"
+
+#: src/netstat.c:607
+msgid "Destination/Prefix"
+msgstr "Destination/Préfixe"
+
+#: src/netstat.c:609
+msgid "Destination"
+msgstr "Destination"
+
+#: src/netstat.c:616
+msgid "Gateway"
+msgstr "Passerelle"
+
+#: src/netstat.c:624
+msgid "Netmask"
+msgstr "Masque de réseau"
+
+#: src/netstat.c:632 src/netstat.c:738
+msgid "Interface"
+msgstr "Interface"
+
+#: src/netstat.c:745
+msgid "Member"
+msgstr "Membre"
+
+#: src/netstat.c:753
+msgid "Group"
+msgstr "Groupe"
+
+#. The netstat "Display active network services" output in
+#. text format.
+#. It's a tabular output, and these belongs to the column titles
+#: src/netstat.c:795
+msgid "Protocol\tIP Source\tPort/Service\tState\n"
+msgstr "Protocole\tAdresse IP\tSource\tPort/Service\tÉtat\n"
+
+#. The netstat "Display routing" output in text format.
+#. This seems as a route table.
+#. It's a tabular output, and these belongs to the column titles
+#: src/netstat.c:801
+msgid "Destination\tGateway\tNetmask\tInterface\n"
+msgstr "Destination\tPasserelle\tMasque de réseau\tInterface\n"
+
+#. The netstat "Multicast information" output in text format.
+#. It's a tabular output, and these belongs to the column titles
+#: src/netstat.c:806
+msgid "Interface\tMember\tGroup\n"
+msgstr "Interface\tMembre\tGroupe\n"
+
+#: src/nettool.c:195
+msgid "A network address was not specified"
+msgstr "L'adresse réseau n'a pas été spécifiée"
+
+#: src/nettool.c:196 src/nettool.c:205
+msgid "Please enter a valid network address and try again."
+msgstr "Saisissez une adresse réseau valide et essayez à nouveau."
+
+#: src/nettool.c:203
+#, c-format
+msgid "The address '%s' cannot be found"
+msgstr "L'adresse « %s » ne peut être trouvé."
+
+#: src/nettool.c:232
+msgid "A domain address was not specified"
+msgstr "L'adresse de domaine n'a pas été spécifiée"
+
+#: src/nettool.c:233
+msgid "Please enter a valid domain address and try again."
+msgstr "Saisissez une adresse de domaine valide et essayez à nouveau."
+
+#: src/nettool.c:391
+msgid "Information not available"
+msgstr "Information non disponible"
+
+#: src/nettool.c:509
+msgid "Stop"
+msgstr "Arrêter"
+
+#: src/nettool.c:515
+msgid "Run"
+msgstr "Lancer"
+
+#: src/ping.c:77
+#, c-format
+msgid "Sending ping requests to %s"
+msgstr "Envoyer des requêtes ping à %s"
+
+#: src/ping.c:385
+msgid "Bytes"
+msgstr "Octets"
+
+#: src/ping.c:392
+msgid "Source"
+msgstr "Source"
+
+#: src/ping.c:400
+msgid "Seq"
+msgstr "Seq"
+
+#: src/ping.c:410
+msgid "Time"
+msgstr "Temps"
+
+#: src/ping.c:418
+msgid "Units"
+msgstr "Unités"
+
+#. The ping output in text format:
+#. Bytes received, Address Source, Number of Sequence,
+#. Round Trip Time (Time), Units of Time.
+#. It's a tabular output, and these belongs to the column titles
+#: src/ping.c:444
+msgid "Bytes\tSource\tSeq\tTime\tUnits\n"
+msgstr "Octets\tSource\tSeq\tTemps\tUnités\n"
+
+#. The ping output in a text format (to copy on clipboard)
+#: src/ping.c:459
+#, c-format
+msgid "Time minimum:\t%s ms\n"
+msgstr "Temps minimum :\t%s ms\n"
+
+#: src/ping.c:460
+#, c-format
+msgid "Time average:\t%s ms\n"
+msgstr "Temps moyen :\t%s ms\n"
+
+#: src/ping.c:461
+#, c-format
+msgid "Time maximum:\t%s ms\n"
+msgstr "Temps maximum :\t%s ms\n"
+
+#: src/ping.c:463
+#, c-format
+msgid "Packets transmitted:\t%s\n"
+msgstr "Paquets transmis :\t%s\n"
+
+#: src/ping.c:465
+#, c-format
+msgid "Packets received:\t%s\n"
+msgstr "Paquets reçus :\t%s\n"
+
+#: src/ping.c:467
+#, c-format
+msgid "Packet loss:\t%s\n"
+msgstr "Paquets perdus :\t%s\n"
+
+#: src/scan.c:84
+#, c-format
+msgid "Scanning %s for open ports"
+msgstr "Recherche de ports ouverts sur %s"
+
+#: src/scan.c:159
+msgid "unknown"
+msgstr "inconnu"
+
+#: src/scan.c:288
+msgid "Port"
+msgstr "Port"
+
+#: src/scan.c:304
+msgid "Service"
+msgstr "Service"
+
+#. The portscan output in text format:
+#. Port, State, Service.
+#. It's a tabular output, and these belongs to the column titles
+#: src/scan.c:326
+msgid "Port\tState\tService\n"
+msgstr "Port\tÉtat\tService\n"
+
+#: src/traceroute.c:62
+#, c-format
+msgid "Tracing route to %s"
+msgstr "Traçage d'une route vers %s"
+
+#: src/traceroute.c:271
+msgid "Hop"
+msgstr "Saut"
+
+#: src/traceroute.c:279
+msgid "Hostname"
+msgstr "Nom d'hôte"
+
+#: src/traceroute.c:287
+msgid "IP"
+msgstr "IP"
+
+#: src/traceroute.c:298
+msgid "Time 1"
+msgstr "Temps 1"
+
+#: src/traceroute.c:308
+msgid "Time 2"
+msgstr "Temps 2"
+
+#. The traceroute output in text format:
+#. Hop count, Hostname, IP, Round Trip Time 1 (Time1),
+#. Round Trip Time 2 (Time2),
+#. It's a tabular output, and these belongs to the column titles
+#: src/traceroute.c:334
+msgid "Hop\tHostname\tIP\tTime 1\tTime 2\n"
+msgstr "Hop\tNom d'hôte\tAdresse IP\tTemps 1\tTemps 2\n"
+
+#: src/utils.c:227
+#, c-format
+msgid "%s: Command not found"
+msgstr "%s : Commande non trouvée"
+
+#: src/gnome-nettool.desktop.in.h:1
+msgid "Network Information Tools"
+msgstr "Outils d'informations sur le réseau"
+
+#: src/gnome-nettool.desktop.in.h:2
+msgid "Network Tools"
+msgstr "Outils réseau"
+
+#: src/finger.c:59
+#, c-format
+msgid "Getting information of %s on \"%s\""
+msgstr "Obtenir des informations concernant %s sur « %s »"
+
+#: src/finger.c:63
+#, c-format
+msgid "Getting information of all users on \"%s\""
+msgstr "Obtenir des informations concernant tous les utilisateurs sur « %s »"
+
+#: src/whois.c:57
+#, c-format
+msgid "Getting the whois information of %s"
+msgstr "Obtenir les informations whois de %s"

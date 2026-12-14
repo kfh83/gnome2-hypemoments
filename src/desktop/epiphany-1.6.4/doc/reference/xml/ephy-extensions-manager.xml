@@ -1,0 +1,89 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="epiphany-EphyExtensionsManager">
+<refmeta>
+<refentrytitle>EphyExtensionsManager</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>EPIPHANY Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>EphyExtensionsManager</refname><refpurpose></refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+<link linkend="void">void</link>        <link linkend="ephy-extensions-manager-load">ephy_extensions_manager_load</link>    (<link linkend="EphyExtensionsManager">EphyExtensionsManager</link> *manager,
+                                             const <link linkend="char">char</link> *identifier);
+<link linkend="void">void</link>        <link linkend="ephy-extensions-manager-unload">ephy_extensions_manager_unload</link>  (<link linkend="EphyExtensionsManager">EphyExtensionsManager</link> *manager,
+                                             const <link linkend="char">char</link> *identifier);
+
+</synopsis>
+</refsynopsisdiv>
+
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+
+</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="ephy-extensions-manager-load"/>ephy_extensions_manager_load ()</title>
+<indexterm><primary>ephy_extensions_manager_load</primary></indexterm><programlisting><link linkend="void">void</link>        ephy_extensions_manager_load    (<link linkend="EphyExtensionsManager">EphyExtensionsManager</link> *manager,
+                                             const <link linkend="char">char</link> *identifier);</programlisting>
+<para>
+Loads the <parameter>name</parameter> extension.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>manager</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyExtensionsManager"><type>EphyExtensionsManager</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>identifier</parameter>&nbsp;:</term>
+<listitem><simpara>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-extensions-manager-unload"/>ephy_extensions_manager_unload ()</title>
+<indexterm><primary>ephy_extensions_manager_unload</primary></indexterm><programlisting><link linkend="void">void</link>        ephy_extensions_manager_unload  (<link linkend="EphyExtensionsManager">EphyExtensionsManager</link> *manager,
+                                             const <link linkend="char">char</link> *identifier);</programlisting>
+<para>
+Unloads the extension specified by <parameter>name</parameter>.
+</para>
+<para>
+The extension with the same filename can afterwards be reloaded. However,
+if any GTypes within the extension have changed parent types, Epiphany must
+be restarted.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>manager</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyExtensionsManager"><type>EphyExtensionsManager</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>identifier</parameter>&nbsp;:</term>
+<listitem><simpara>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+
+
+
+</refentry>

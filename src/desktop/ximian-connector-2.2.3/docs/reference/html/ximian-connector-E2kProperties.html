@@ -1,0 +1,1366 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>E2kProperties</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual">
+<link rel="up" href="ch03.html" title="libexchange public API reference">
+<link rel="prev" href="ximian-connector-E2kOperation.html" title="E2kOperation">
+<link rel="next" href="ximian-connector-e2k-restriction.html" title="E2kRestriction">
+<meta name="generator" content="GTK-Doc V1.3 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="chapter" href="ch02.html" title="Implementation of Connector Features">
+<link rel="chapter" href="ch03.html" title="libexchange public API reference">
+<link rel="chapter" href="ch04.html" title="libexchange private API reference">
+<link rel="chapter" href="ch05.html" title="libxntlm API reference">
+<link rel="chapter" href="ch06.html" title="libexchange vaporware API reference">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="ximian-connector-E2kOperation.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch03.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual</th>
+<td><a accesskey="n" href="ximian-connector-e2k-restriction.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="ximian-connector-E2kProperties"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">E2kProperties</span></h2>
+<p>E2kProperties &#8212; WebDAV properties</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+typedef     <a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a>;
+<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a>* <a href="ximian-connector-E2kProperties.html#e2k-properties-new">e2k_properties_new</a>           (void);
+<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a>* <a href="ximian-connector-E2kProperties.html#e2k-properties-copy">e2k_properties_copy</a>          (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ximian-connector-E2kProperties.html#e2k-properties-empty">e2k_properties_empty</a>            (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props);
+void        <a href="ximian-connector-E2kProperties.html#e2k-properties-free">e2k_properties_free</a>             (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props);
+
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a>    <a href="ximian-connector-E2kProperties.html#e2k-properties-get-prop">e2k_properties_get_prop</a>         (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             const char *propname);
+void        <a href="ximian-connector-E2kProperties.html#e2k-properties-remove">e2k_properties_remove</a>           (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             const char *propname);
+
+enum        <a href="ximian-connector-E2kProperties.html#E2kPropType">E2kPropType</a>;
+#define     <a href="ximian-connector-E2kProperties.html#E2K-PROP-TYPE-IS-ARRAY:CAPS">E2K_PROP_TYPE_IS_ARRAY</a>          (type)
+void        <a href="ximian-connector-E2kProperties.html#e2k-properties-set-string">e2k_properties_set_string</a>       (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             const char *propname,
+                                             char *value);
+void        <a href="ximian-connector-E2kProperties.html#e2k-properties-set-string-array">e2k_properties_set_string_array</a> (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             const char *propname,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Pointer-Arrays.html#GPtrArray"
+>GPtrArray</a> *value);
+void        <a href="ximian-connector-E2kProperties.html#e2k-properties-set-binary">e2k_properties_set_binary</a>       (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             const char *propname,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *value);
+void        <a href="ximian-connector-E2kProperties.html#e2k-properties-set-binary-array">e2k_properties_set_binary_array</a> (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             const char *propname,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Pointer-Arrays.html#GPtrArray"
+>GPtrArray</a> *value);
+void        <a href="ximian-connector-E2kProperties.html#e2k-properties-set-int">e2k_properties_set_int</a>          (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             const char *propname,
+                                             int value);
+void        <a href="ximian-connector-E2kProperties.html#e2k-properties-set-int-array">e2k_properties_set_int_array</a>    (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             const char *propname,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Pointer-Arrays.html#GPtrArray"
+>GPtrArray</a> *value);
+void        <a href="ximian-connector-E2kProperties.html#e2k-properties-set-xml">e2k_properties_set_xml</a>          (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             const char *propname,
+                                             xmlNode *value);
+void        <a href="ximian-connector-E2kProperties.html#e2k-properties-set-bool">e2k_properties_set_bool</a>         (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             const char *propname,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> value);
+void        <a href="ximian-connector-E2kProperties.html#e2k-properties-set-float">e2k_properties_set_float</a>        (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             const char *propname,
+                                             float value);
+void        <a href="ximian-connector-E2kProperties.html#e2k-properties-set-date">e2k_properties_set_date</a>         (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             const char *propname,
+                                             char *value);
+void        <a href="ximian-connector-E2kProperties.html#e2k-properties-set-type-as-string">e2k_properties_set_type_as_string</a>
+                                            (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             const char *propname,
+                                             <a href="ximian-connector-E2kProperties.html#E2kPropType">E2kPropType</a> type,
+                                             char *value);
+void        <a href="ximian-connector-E2kProperties.html#e2k-properties-set-type-as-string-array">e2k_properties_set_type_as_string_array</a>
+                                            (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             const char *propname,
+                                             <a href="ximian-connector-E2kProperties.html#E2kPropType">E2kPropType</a> type,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Pointer-Arrays.html#GPtrArray"
+>GPtrArray</a> *value);
+
+void        (<a href="ximian-connector-E2kProperties.html#E2kPropertiesForeachFunc">*E2kPropertiesForeachFunc</a>)     (const char *propname,
+                                             <a href="ximian-connector-E2kProperties.html#E2kPropType">E2kPropType</a> type,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> value,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+void        <a href="ximian-connector-E2kProperties.html#e2k-properties-foreach">e2k_properties_foreach</a>          (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             <a href="ximian-connector-E2kProperties.html#E2kPropertiesForeachFunc">E2kPropertiesForeachFunc</a> callback,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+void        <a href="ximian-connector-E2kProperties.html#e2k-properties-foreach-removed">e2k_properties_foreach_removed</a>  (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             <a href="ximian-connector-E2kProperties.html#E2kPropertiesForeachFunc">E2kPropertiesForeachFunc</a> callback,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+void        (<a href="ximian-connector-E2kProperties.html#E2kPropertiesForeachNamespaceFunc">*E2kPropertiesForeachNamespaceFunc</a>)
+                                            (const char *namespace,
+                                             char abbrev,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+void        <a href="ximian-connector-E2kProperties.html#e2k-properties-foreach-namespace">e2k_properties_foreach_namespace</a>
+                                            (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             <a href="ximian-connector-E2kProperties.html#E2kPropertiesForeachNamespaceFunc">E2kPropertiesForeachNamespaceFunc</a> callback,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+
+const char* <a href="ximian-connector-E2kProperties.html#e2k-prop-namespace-name">e2k_prop_namespace_name</a>         (const char *prop);
+char        <a href="ximian-connector-E2kProperties.html#e2k-prop-namespace-abbrev">e2k_prop_namespace_abbrev</a>       (const char *prop);
+const char* <a href="ximian-connector-E2kProperties.html#e2k-prop-property-name">e2k_prop_property_name</a>          (const char *prop);
+
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a>     <a href="ximian-connector-E2kProperties.html#e2k-prop-proptag">e2k_prop_proptag</a>                (const char *prop);
+const char* <a href="ximian-connector-E2kProperties.html#e2k-proptag-prop">e2k_proptag_prop</a>                (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a> proptag);
+#define     <a href="ximian-connector-E2kProperties.html#E2K-PROPTAG-TYPE:CAPS">E2K_PROPTAG_TYPE</a>                (proptag)
+#define     <a href="ximian-connector-E2kProperties.html#E2K-PROPTAG-ID:CAPS">E2K_PROPTAG_ID</a>                  (proptag)
+
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2569230"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2569241"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2569247"></a><h3>
+<a name="E2kProperties"></a>E2kProperties</h3>
+<a class="indexterm" name="id2569257"></a><pre class="programlisting">typedef struct E2kProperties E2kProperties;
+</pre>
+<p>
+An <a href="ximian-connector-E2kProperties.html#E2kProperties"><span class="type">E2kProperties</span></a> structure represents a set of WebDAV properties;
+either properties that are currently on an object, or a set of
+properties the caller wishes to add to / modify on / delete from an
+object.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578660"></a><h3>
+<a name="e2k-properties-new"></a>e2k_properties_new ()</h3>
+<a class="indexterm" name="id2578668"></a><pre class="programlisting"><a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a>* e2k_properties_new           (void);</pre>
+<p>
+Creates a new (empty) <a href="ximian-connector-E2kProperties.html#E2kProperties"><span class="type">E2kProperties</span></a> structure</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the structure
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578710"></a><h3>
+<a name="e2k-properties-copy"></a>e2k_properties_copy ()</h3>
+<a class="indexterm" name="id2578718"></a><pre class="programlisting"><a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a>* e2k_properties_copy          (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props);</pre>
+<p>
+Performs a deep copy of <em class="parameter"><code>props</code></em></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>props</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-E2kProperties.html#E2kProperties"><span class="type">E2kProperties</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a new copy of <em class="parameter"><code>props</code></em>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578796"></a><h3>
+<a name="e2k-properties-empty"></a>e2k_properties_empty ()</h3>
+<a class="indexterm" name="id2578805"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e2k_properties_empty            (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props);</pre>
+<p>
+Tests if <em class="parameter"><code>props</code></em> is empty.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>props</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-E2kProperties.html#E2kProperties"><span class="type">E2kProperties</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <code class="literal">TRUE</code> if <em class="parameter"><code>props</code></em> has no properties set, <code class="literal">FALSE</code> if it
+has at least one value set.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578896"></a><h3>
+<a name="e2k-properties-free"></a>e2k_properties_free ()</h3>
+<a class="indexterm" name="id2578906"></a><pre class="programlisting">void        e2k_properties_free             (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props);</pre>
+<p>
+Frees <em class="parameter"><code>props</code></em> and all of the properties it contains.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>props</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-E2kProperties.html#E2kProperties"><span class="type">E2kProperties</span></a>
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578970"></a><h3>
+<a name="e2k-properties-get-prop"></a>e2k_properties_get_prop ()</h3>
+<a class="indexterm" name="id2578979"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a>    e2k_properties_get_prop         (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             const char *propname);</pre>
+<p>
+Retrieves the value of <em class="parameter"><code>propname</code></em> in <em class="parameter"><code>props</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>props</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-E2kProperties.html#E2kProperties"><span class="type">E2kProperties</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>propname</code></em>&#160;:</span></td>
+<td> a property name
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the value of <em class="parameter"><code>propname</code></em> in <em class="parameter"><code>props</code></em>, or <code class="literal">NULL</code> if it is
+not set. The caller should not free the value; it is owned by
+<em class="parameter"><code>props</code></em>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579104"></a><h3>
+<a name="e2k-properties-remove"></a>e2k_properties_remove ()</h3>
+<a class="indexterm" name="id2579113"></a><pre class="programlisting">void        e2k_properties_remove           (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             const char *propname);</pre>
+<p>
+Marks <em class="parameter"><code>propname</code></em> removed in <em class="parameter"><code>props</code></em>, so that the corresponding
+property will be removed from the object on the server if <em class="parameter"><code>props</code></em> is
+used in a PROPPATCH. If the property was formerly set in <em class="parameter"><code>props</code></em>,
+this frees the old value.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>props</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-E2kProperties.html#E2kProperties"><span class="type">E2kProperties</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>propname</code></em>&#160;:</span></td>
+<td> the name of a property
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579217"></a><h3>
+<a name="E2kPropType"></a>enum E2kPropType</h3>
+<a class="indexterm" name="id2579227"></a><pre class="programlisting">typedef enum {
+	E2K_PROP_TYPE_UNKNOWN,
+
+	E2K_PROP_TYPE_STRING,
+	E2K_PROP_TYPE_BINARY,
+	E2K_PROP_TYPE_STRING_ARRAY,
+	E2K_PROP_TYPE_BINARY_ARRAY,
+	E2K_PROP_TYPE_XML,
+
+	/* These are all stored as STRING or STRING_ARRAY */
+	E2K_PROP_TYPE_INT,
+	E2K_PROP_TYPE_INT_ARRAY,
+	E2K_PROP_TYPE_BOOL,
+	E2K_PROP_TYPE_FLOAT,
+	E2K_PROP_TYPE_DATE
+} E2kPropType;
+</pre>
+<p>
+The supported types of properties.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_PROP_TYPE_UNKNOWN</code></span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_PROP_TYPE_STRING</code></span></td>
+<td>stored as a C string
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_PROP_TYPE_BINARY</code></span></td>
+<td>stored as a <span class="structname">GByteArray</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_PROP_TYPE_STRING_ARRAY</code></span></td>
+<td>stored as a
+<span class="structname">GPtrArray</span> of C strings
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_PROP_TYPE_BINARY_ARRAY</code></span></td>
+<td>stored as a
+<span class="structname">GPtrArray</span> of <span class="structname">GByteArray</span>s
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_PROP_TYPE_XML</code></span></td>
+<td>stored as an <span class="structname">xmlNode</span>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_PROP_TYPE_INT</code></span></td>
+<td>stored as a string
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_PROP_TYPE_INT_ARRAY</code></span></td>
+<td>stored as a string array
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_PROP_TYPE_BOOL</code></span></td>
+<td>stored as a string containing "0" or "1"
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_PROP_TYPE_FLOAT</code></span></td>
+<td>stored as a string
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_PROP_TYPE_DATE</code></span></td>
+<td>stored as a string in <a href="ximian-connector-e2k-utils.html#e2k-make-timestamp"><code class="function">e2k_make_timestamp()</code></a> format
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579420"></a><h3>
+<a name="E2K-PROP-TYPE-IS-ARRAY:CAPS"></a>E2K_PROP_TYPE_IS_ARRAY()</h3>
+<a class="indexterm" name="id2579428"></a><pre class="programlisting">#define E2K_PROP_TYPE_IS_ARRAY(type) (((type) == E2K_PROP_TYPE_STRING_ARRAY) || ((type) == E2K_PROP_TYPE_BINARY_ARRAY) || ((type) == E2K_PROP_TYPE_INT_ARRAY))
+</pre>
+<p>
+Tests if a property type is an array type
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>type</code></em>&#160;:</span></td>
+<td>the type
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+<code class="literal">TRUE</code> if <em class="parameter"><code>type</code></em> is an array type
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579481"></a><h3>
+<a name="e2k-properties-set-string"></a>e2k_properties_set_string ()</h3>
+<a class="indexterm" name="id2579490"></a><pre class="programlisting">void        e2k_properties_set_string       (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             const char *propname,
+                                             char *value);</pre>
+<p>
+Sets <em class="parameter"><code>propname</code></em> in <em class="parameter"><code>props</code></em> to <em class="parameter"><code>value</code></em>. <em class="parameter"><code>props</code></em> assumes ownership of
+<em class="parameter"><code>value</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>props</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-E2kProperties.html#E2kProperties"><span class="type">E2kProperties</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>propname</code></em>&#160;:</span></td>
+<td> the name of a property
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> an allocated string
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579604"></a><h3>
+<a name="e2k-properties-set-string-array"></a>e2k_properties_set_string_array ()</h3>
+<a class="indexterm" name="id2579614"></a><pre class="programlisting">void        e2k_properties_set_string_array (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             const char *propname,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Pointer-Arrays.html#GPtrArray"
+>GPtrArray</a> *value);</pre>
+<p>
+Sets <em class="parameter"><code>propname</code></em> in <em class="parameter"><code>props</code></em> to <em class="parameter"><code>value</code></em>. <em class="parameter"><code>props</code></em> assumes ownership of
+<em class="parameter"><code>value</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>props</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-E2kProperties.html#E2kProperties"><span class="type">E2kProperties</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>propname</code></em>&#160;:</span></td>
+<td> the name of a property
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> an array of allocated strings
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579730"></a><h3>
+<a name="e2k-properties-set-binary"></a>e2k_properties_set_binary ()</h3>
+<a class="indexterm" name="id2579739"></a><pre class="programlisting">void        e2k_properties_set_binary       (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             const char *propname,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *value);</pre>
+<p>
+Sets <em class="parameter"><code>propname</code></em> in <em class="parameter"><code>props</code></em> to <em class="parameter"><code>value</code></em>. <em class="parameter"><code>props</code></em> assumes ownership of
+<em class="parameter"><code>value</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>props</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-E2kProperties.html#E2kProperties"><span class="type">E2kProperties</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>propname</code></em>&#160;:</span></td>
+<td> the name of a property
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> a byte array
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579853"></a><h3>
+<a name="e2k-properties-set-binary-array"></a>e2k_properties_set_binary_array ()</h3>
+<a class="indexterm" name="id2579863"></a><pre class="programlisting">void        e2k_properties_set_binary_array (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             const char *propname,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Pointer-Arrays.html#GPtrArray"
+>GPtrArray</a> *value);</pre>
+<p>
+Sets <em class="parameter"><code>propname</code></em> in <em class="parameter"><code>props</code></em> to <em class="parameter"><code>value</code></em>. <em class="parameter"><code>props</code></em> assumes ownership of
+<em class="parameter"><code>value</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>props</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-E2kProperties.html#E2kProperties"><span class="type">E2kProperties</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>propname</code></em>&#160;:</span></td>
+<td> the name of a property
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> an array of byte arrays
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2579978"></a><h3>
+<a name="e2k-properties-set-int"></a>e2k_properties_set_int ()</h3>
+<a class="indexterm" name="id2579986"></a><pre class="programlisting">void        e2k_properties_set_int          (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             const char *propname,
+                                             int value);</pre>
+<p>
+Sets <em class="parameter"><code>propname</code></em> in <em class="parameter"><code>props</code></em> to <em class="parameter"><code>value</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>props</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-E2kProperties.html#E2kProperties"><span class="type">E2kProperties</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>propname</code></em>&#160;:</span></td>
+<td> the name of a property
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> an integer
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2580090"></a><h3>
+<a name="e2k-properties-set-int-array"></a>e2k_properties_set_int_array ()</h3>
+<a class="indexterm" name="id2580100"></a><pre class="programlisting">void        e2k_properties_set_int_array    (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             const char *propname,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Pointer-Arrays.html#GPtrArray"
+>GPtrArray</a> *value);</pre>
+<p>
+Sets <em class="parameter"><code>propname</code></em> in <em class="parameter"><code>props</code></em> to <em class="parameter"><code>value</code></em>. <em class="parameter"><code>props</code></em> assumes ownership of
+<em class="parameter"><code>value</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>props</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-E2kProperties.html#E2kProperties"><span class="type">E2kProperties</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>propname</code></em>&#160;:</span></td>
+<td> the name of a property
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> an array of integers
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2580215"></a><h3>
+<a name="e2k-properties-set-xml"></a>e2k_properties_set_xml ()</h3>
+<a class="indexterm" name="id2580223"></a><pre class="programlisting">void        e2k_properties_set_xml          (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             const char *propname,
+                                             xmlNode *value);</pre>
+<p>
+Sets <em class="parameter"><code>propname</code></em> in <em class="parameter"><code>props</code></em> to <em class="parameter"><code>value</code></em>. <em class="parameter"><code>props</code></em> assumes ownership of
+<em class="parameter"><code>value</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>props</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-E2kProperties.html#E2kProperties"><span class="type">E2kProperties</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>propname</code></em>&#160;:</span></td>
+<td> the name of a property
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> an <span class="type">xmlNode</span>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2580344"></a><h3>
+<a name="e2k-properties-set-bool"></a>e2k_properties_set_bool ()</h3>
+<a class="indexterm" name="id2580352"></a><pre class="programlisting">void        e2k_properties_set_bool         (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             const char *propname,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> value);</pre>
+<p>
+Sets <em class="parameter"><code>propname</code></em> in <em class="parameter"><code>props</code></em> to <em class="parameter"><code>value</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>props</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-E2kProperties.html#E2kProperties"><span class="type">E2kProperties</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>propname</code></em>&#160;:</span></td>
+<td> the name of a property
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> a boolean value
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2580456"></a><h3>
+<a name="e2k-properties-set-float"></a>e2k_properties_set_float ()</h3>
+<a class="indexterm" name="id2580464"></a><pre class="programlisting">void        e2k_properties_set_float        (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             const char *propname,
+                                             float value);</pre>
+<p>
+Sets <em class="parameter"><code>propname</code></em> in <em class="parameter"><code>props</code></em> to <em class="parameter"><code>value</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>props</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-E2kProperties.html#E2kProperties"><span class="type">E2kProperties</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>propname</code></em>&#160;:</span></td>
+<td> the name of a property
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> a floating-point value
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2580568"></a><h3>
+<a name="e2k-properties-set-date"></a>e2k_properties_set_date ()</h3>
+<a class="indexterm" name="id2580576"></a><pre class="programlisting">void        e2k_properties_set_date         (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             const char *propname,
+                                             char *value);</pre>
+<p>
+Sets <em class="parameter"><code>propname</code></em> in <em class="parameter"><code>props</code></em> to <em class="parameter"><code>value</code></em>. <em class="parameter"><code>props</code></em> assumes ownership of
+<em class="parameter"><code>value</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>props</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-E2kProperties.html#E2kProperties"><span class="type">E2kProperties</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>propname</code></em>&#160;:</span></td>
+<td> the name of a property
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> an allocated string containing an Exchange timestamp
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2580691"></a><h3>
+<a name="e2k-properties-set-type-as-string"></a>e2k_properties_set_type_as_string ()</h3>
+<a class="indexterm" name="id2580702"></a><pre class="programlisting">void        e2k_properties_set_type_as_string
+                                            (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             const char *propname,
+                                             <a href="ximian-connector-E2kProperties.html#E2kPropType">E2kPropType</a> type,
+                                             char *value);</pre>
+<p>
+Sets <em class="parameter"><code>propname</code></em> in <em class="parameter"><code>props</code></em> to <em class="parameter"><code>value</code></em>, but with type <em class="parameter"><code>type</code></em>. <em class="parameter"><code>props</code></em>
+assumes ownership of <em class="parameter"><code>value</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>props</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-E2kProperties.html#E2kProperties"><span class="type">E2kProperties</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>propname</code></em>&#160;:</span></td>
+<td> the name of a property
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>type</code></em>&#160;:</span></td>
+<td> the type of <em class="parameter"><code>value</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> an allocated string
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2580846"></a><h3>
+<a name="e2k-properties-set-type-as-string-array"></a>e2k_properties_set_type_as_string_array ()</h3>
+<a class="indexterm" name="id2580857"></a><pre class="programlisting">void        e2k_properties_set_type_as_string_array
+                                            (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             const char *propname,
+                                             <a href="ximian-connector-E2kProperties.html#E2kPropType">E2kPropType</a> type,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Pointer-Arrays.html#GPtrArray"
+>GPtrArray</a> *value);</pre>
+<p>
+Sets <em class="parameter"><code>propname</code></em> in <em class="parameter"><code>props</code></em> to <em class="parameter"><code>value</code></em>, but with type <em class="parameter"><code>type</code></em>. <em class="parameter"><code>props</code></em>
+assumes ownership of <em class="parameter"><code>value</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>props</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-E2kProperties.html#E2kProperties"><span class="type">E2kProperties</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>propname</code></em>&#160;:</span></td>
+<td> the name of a property
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>type</code></em>&#160;:</span></td>
+<td> the type of <em class="parameter"><code>value</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> an array of allocated strings
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2581003"></a><h3>
+<a name="E2kPropertiesForeachFunc"></a>E2kPropertiesForeachFunc ()</h3>
+<a class="indexterm" name="id2581011"></a><pre class="programlisting">void        (*E2kPropertiesForeachFunc)     (const char *propname,
+                                             <a href="ximian-connector-E2kProperties.html#E2kPropType">E2kPropType</a> type,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> value,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre>
+<p>
+The callback for <a href="ximian-connector-E2kProperties.html#e2k-properties-foreach"><code class="function">e2k_properties_foreach()</code></a> and <a href="ximian-connector-E2kProperties.html#e2k-properties-foreach-removed"><code class="function">e2k_properties_foreach_removed()</code></a>.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>propname</code></em>&#160;:</span></td>
+<td>property name
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>type</code></em>&#160;:</span></td>
+<td>property type
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td>property value
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user_data</code></em>&#160;:</span></td>
+<td>user data
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2581127"></a><h3>
+<a name="e2k-properties-foreach"></a>e2k_properties_foreach ()</h3>
+<a class="indexterm" name="id2581135"></a><pre class="programlisting">void        e2k_properties_foreach          (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             <a href="ximian-connector-E2kProperties.html#E2kPropertiesForeachFunc">E2kPropertiesForeachFunc</a> callback,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre>
+<p>
+Calls <em class="parameter"><code>callback</code></em> once for each property that is set in <em class="parameter"><code>props</code></em> (in
+unspecified order), passing it the name of the property, the
+property's type, its value, and <em class="parameter"><code>user_data</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>props</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-E2kProperties.html#E2kProperties"><span class="type">E2kProperties</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>callback</code></em>&#160;:</span></td>
+<td> callback function to call for each set property
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user_data</code></em>&#160;:</span></td>
+<td> data to pass to <em class="parameter"><code>callback</code></em>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2581247"></a><h3>
+<a name="e2k-properties-foreach-removed"></a>e2k_properties_foreach_removed ()</h3>
+<a class="indexterm" name="id2581258"></a><pre class="programlisting">void        e2k_properties_foreach_removed  (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             <a href="ximian-connector-E2kProperties.html#E2kPropertiesForeachFunc">E2kPropertiesForeachFunc</a> callback,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre>
+<p>
+Calls <em class="parameter"><code>callback</code></em> once for each property marked removed in <em class="parameter"><code>props</code></em> (in
+unspecified order), passing it the name of the property, the
+property's type (if known), a <code class="literal">NULL</code> value, and <em class="parameter"><code>user_data</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>props</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-E2kProperties.html#E2kProperties"><span class="type">E2kProperties</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>callback</code></em>&#160;:</span></td>
+<td> callback function to call for each set property
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user_data</code></em>&#160;:</span></td>
+<td> data to pass to <em class="parameter"><code>callback</code></em>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2581376"></a><h3>
+<a name="E2kPropertiesForeachNamespaceFunc"></a>E2kPropertiesForeachNamespaceFunc ()</h3>
+<a class="indexterm" name="id2581387"></a><pre class="programlisting">void        (*E2kPropertiesForeachNamespaceFunc)
+                                            (const char *namespace,
+                                             char abbrev,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre>
+<p>
+The callback for <a href="ximian-connector-E2kProperties.html#e2k-properties-foreach-namespace"><code class="function">e2k_properties_foreach_namespace()</code></a>
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>namespace</code></em>&#160;:</span></td>
+<td>namespace name
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>abbrev</code></em>&#160;:</span></td>
+<td>namespace abbreviation
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user_data</code></em>&#160;:</span></td>
+<td>user data
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2581476"></a><h3>
+<a name="e2k-properties-foreach-namespace"></a>e2k_properties_foreach_namespace ()</h3>
+<a class="indexterm" name="id2581486"></a><pre class="programlisting">void        e2k_properties_foreach_namespace
+                                            (<a href="ximian-connector-E2kProperties.html#E2kProperties">E2kProperties</a> *props,
+                                             <a href="ximian-connector-E2kProperties.html#E2kPropertiesForeachNamespaceFunc">E2kPropertiesForeachNamespaceFunc</a> callback,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre>
+<p>
+Calls <em class="parameter"><code>callback</code></em> once for each unique namespace used by the
+properties (set or removed) in <em class="parameter"><code>props</code></em>, passing it the name of the
+namespace, its standard abbreviation, and <em class="parameter"><code>user_data</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>props</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-E2kProperties.html#E2kProperties"><span class="type">E2kProperties</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>callback</code></em>&#160;:</span></td>
+<td> callback function to call for each namespace
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user_data</code></em>&#160;:</span></td>
+<td> data to pass to <em class="parameter"><code>callback</code></em>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2581601"></a><h3>
+<a name="e2k-prop-namespace-name"></a>e2k_prop_namespace_name ()</h3>
+<a class="indexterm" name="id2581612"></a><pre class="programlisting">const char* e2k_prop_namespace_name         (const char *prop);</pre>
+<p>
+Splits out the namespace portion of <em class="parameter"><code>prop</code></em></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>prop</code></em>&#160;:</span></td>
+<td> the name of a property
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the URI of <em class="parameter"><code>prop</code></em>'s namespace
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2581686"></a><h3>
+<a name="e2k-prop-namespace-abbrev"></a>e2k_prop_namespace_abbrev ()</h3>
+<a class="indexterm" name="id2581698"></a><pre class="programlisting">char        e2k_prop_namespace_abbrev       (const char *prop);</pre>
+<p>
+Splits out the namespace portion of <em class="parameter"><code>prop</code></em> and assigns a unique
+abbreviation for it.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>prop</code></em>&#160;:</span></td>
+<td> the name of a property
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the abbreviation used for prop's namespace
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2581766"></a><h3>
+<a name="e2k-prop-property-name"></a>e2k_prop_property_name ()</h3>
+<a class="indexterm" name="id2581777"></a><pre class="programlisting">const char* e2k_prop_property_name          (const char *prop);</pre>
+<p>
+Splits out the non-namespace portion of <em class="parameter"><code>prop</code></em></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>prop</code></em>&#160;:</span></td>
+<td> the name of a property
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the non-namespaced name of <em class="parameter"><code>prop</code></em>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2581851"></a><h3>
+<a name="e2k-prop-proptag"></a>e2k_prop_proptag ()</h3>
+<a class="indexterm" name="id2581861"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a>     e2k_prop_proptag                (const char *prop);</pre>
+<p>
+Computes the MAPI proptag value of <em class="parameter"><code>prop</code></em>, which must be the name
+of a MAPI property.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>prop</code></em>&#160;:</span></td>
+<td> the name of a MAPI property
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the MAPI proptag value
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2581930"></a><h3>
+<a name="e2k-proptag-prop"></a>e2k_proptag_prop ()</h3>
+<a class="indexterm" name="id2581940"></a><pre class="programlisting">const char* e2k_proptag_prop                (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a> proptag);</pre>
+<p>
+Computes the WebDAV property name of the property with the
+given proptag.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>proptag</code></em>&#160;:</span></td>
+<td> a MAPI property
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the WebDAV property name associated with <em class="parameter"><code>proptag</code></em>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2582010"></a><h3>
+<a name="E2K-PROPTAG-TYPE:CAPS"></a>E2K_PROPTAG_TYPE()</h3>
+<a class="indexterm" name="id2582021"></a><pre class="programlisting">#define E2K_PROPTAG_TYPE(proptag) (proptag &amp; 0xFFFF)
+</pre>
+<p>
+Returns the MAPI property type of <em class="parameter"><code>proptag</code></em>
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>proptag</code></em>&#160;:</span></td>
+<td>a MAPI proptag
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>the MAPI type
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2582074"></a><h3>
+<a name="E2K-PROPTAG-ID:CAPS"></a>E2K_PROPTAG_ID()</h3>
+<a class="indexterm" name="id2582084"></a><pre class="programlisting">#define E2K_PROPTAG_ID(proptag) (proptag &amp; 0xFFFF0000)
+</pre>
+<p>
+Returns just the ID portion of <em class="parameter"><code>proptag</code></em>
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>proptag</code></em>&#160;:</span></td>
+<td>a MAPI proptag
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+<em class="parameter"><code>proptag</code></em> with the type cleared out
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="ximian-connector-E2kOperation.html"><b>&lt;&lt;&#160;E2kOperation</b></a></td>
+<td align="right"><a accesskey="n" href="ximian-connector-e2k-restriction.html"><b>E2kRestriction&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

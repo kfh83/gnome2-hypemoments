@@ -1,0 +1,147 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>GnomePropertyBox</title><meta name="generator" content="DocBook XSL Stylesheets V1.68.1"><link rel="start" href="index.html" title="GNOME UI Library Reference Manual"><link rel="up" href="deprecated.html" title="Deprecated modules"><link rel="prev" href="GnomeMessageBox.html" title="GnomeMessageBox"><link rel="next" href="libgnomeui-objects.html" title="Object Hierarchy"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="ch01.html" title="GNOME UI Library (libgnomeui)"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="GnomeMessageBox.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="deprecated.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">GNOME UI Library Reference Manual</th><td><a accesskey="n" href="libgnomeui-objects.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="GnomePropertyBox"></a><div class="titlepage"></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">GnomePropertyBox</span></h2><p>GnomePropertyBox &#8212; Create a tabbed dialog for setting properties and preferences.</p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+#include &lt;libgnomeui/libgnomeui.h&gt;
+
+
+            <a href="GnomePropertyBox.html#GnomePropertyBox-struct">GnomePropertyBox</a>;
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="GnomePropertyBox.html#gnome-property-box-new">gnome_property_box_new</a>          (void);
+void        <a href="GnomePropertyBox.html#gnome-property-box-changed">gnome_property_box_changed</a>      (<a href="GnomePropertyBox.html" title="GnomePropertyBox">GnomePropertyBox</a> *property_box);
+void        <a href="GnomePropertyBox.html#gnome-property-box-set-modified">gnome_property_box_set_modified</a> (<a href="GnomePropertyBox.html" title="GnomePropertyBox">GnomePropertyBox</a> *property_box,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> state);
+<a
+href="../glib/glib-Basic-Types.html#gint"
+>gint</a>        <a href="GnomePropertyBox.html#gnome-property-box-append-page">gnome_property_box_append_page</a>  (<a href="GnomePropertyBox.html" title="GnomePropertyBox">GnomePropertyBox</a> *property_box,
+                                             <a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a> *child,
+                                             <a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a> *tab_label);
+void        <a href="GnomePropertyBox.html#gnome-property-box-set-state">gnome_property_box_set_state</a>    (<a href="GnomePropertyBox.html" title="GnomePropertyBox">GnomePropertyBox</a> *property_box,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> state);
+
+
+</pre></div><div class="refsect1" lang="en"><a name="id2786680"></a><h2>Object Hierarchy</h2><pre class="synopsis">
+
+  <a
+href="../gobject/gobject-The-Base-Object-Type.html#GObject"
+>GObject</a>
+   +----<a
+href="../gtk/GtkObject.html"
+>GtkObject</a>
+         +----<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>
+               +----<a
+href="../gtk/GtkContainer.html"
+>GtkContainer</a>
+                     +----<a
+href="../gtk/GtkBin.html"
+>GtkBin</a>
+                           +----<a
+href="../gtk/GtkWindow.html"
+>GtkWindow</a>
+                                 +----<a href="GnomeDialog.html" title="GnomeDialog">GnomeDialog</a>
+                                       +----GnomePropertyBox
+</pre></div><div class="refsect1" lang="en"><a name="id2786744"></a><h2>Implemented Interfaces</h2><p>
+GnomePropertyBox implements
+ AtkImplementorIface.</p></div><div class="refsect1" lang="en"><a name="id2786762"></a><h2>Signal Prototypes</h2><pre class="synopsis">
+
+"<a href="GnomePropertyBox.html#GnomePropertyBox-apply">apply</a>"     void        user_function      (<a href="GnomePropertyBox.html" title="GnomePropertyBox">GnomePropertyBox</a> *propertybox,
+                                            <a
+href="../glib/glib-Basic-Types.html#gint"
+>gint</a> arg1,
+                                            <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+"<a href="GnomePropertyBox.html#GnomePropertyBox-help">help</a>"      void        user_function      (<a href="GnomePropertyBox.html" title="GnomePropertyBox">GnomePropertyBox</a> *propertybox,
+                                            <a
+href="../glib/glib-Basic-Types.html#gint"
+>gint</a> arg1,
+                                            <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+</pre></div><div class="refsect1" lang="en"><a name="id2786853"></a><h2>Description</h2><p>
+
+</p></div><div class="refsect1" lang="en"><a name="id2786862"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2786868"></a><h3><a name="GnomePropertyBox-struct"></a>GnomePropertyBox</h3><a class="indexterm" name="id2786879"></a><pre class="programlisting">typedef struct _GnomePropertyBox GnomePropertyBox;</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GnomePropertyBox</code> is deprecated and should not be used in newly-written code.</p></div><p>
+An opaque widget representing a property box. Items should be added to this
+widget using gnome_property_box_append_page.</p><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2786912"></a><h3><a name="gnome-property-box-new"></a>gnome_property_box_new ()</h3><a class="indexterm" name="id2786923"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_property_box_new          (void);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_property_box_new</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Creates a new GnomePropertyBox widget.  The PropertyBox widget
+is useful for making consistent configuration dialog boxes.
+</p><p>
+When a setting has been made to a property in the PropertyBox
+your program needs to invoke the gnome_property_box_changed to signal
+a change (this will enable the Ok/Apply buttons).</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>a newly created GnomePropertyBox widget.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2786984"></a><h3><a name="gnome-property-box-changed"></a>gnome_property_box_changed ()</h3><a class="indexterm" name="id2786996"></a><pre class="programlisting">void        gnome_property_box_changed      (<a href="GnomePropertyBox.html" title="GnomePropertyBox">GnomePropertyBox</a> *property_box);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_property_box_changed</code> is deprecated and should not be used in newly-written code.</p></div><p>
+When a setting has changed, the code needs to invoke this routine
+to make the Ok/Apply buttons sensitive.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>property_box</code></em> :</span></td><td> The GnomePropertyBox that contains the changed data
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2787061"></a><h3><a name="gnome-property-box-set-modified"></a>gnome_property_box_set_modified ()</h3><a class="indexterm" name="id2787072"></a><pre class="programlisting">void        gnome_property_box_set_modified (<a href="GnomePropertyBox.html" title="GnomePropertyBox">GnomePropertyBox</a> *property_box,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> state);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_property_box_set_modified</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This sets the modified flag of the GnomePropertyBox to the value in <em class="parameter"><code>state</code></em>.
+Affects whether the OK/Apply buttons are sensitive.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>property_box</code></em> :</span></td><td> The GnomePropertyBox that contains the changed data
+</td></tr><tr><td><span class="term"><em class="parameter"><code>state</code></em> :</span></td><td>        The state. <code class="literal">TRUE</code> means modified, <code class="literal">FALSE</code> means unmodified.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2787178"></a><h3><a name="gnome-property-box-append-page"></a>gnome_property_box_append_page ()</h3><a class="indexterm" name="id2787190"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gint"
+>gint</a>        gnome_property_box_append_page  (<a href="GnomePropertyBox.html" title="GnomePropertyBox">GnomePropertyBox</a> *property_box,
+                                             <a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a> *child,
+                                             <a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a> *tab_label);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_property_box_append_page</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Appends a new page to the GnomePropertyBox.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>property_box</code></em> :</span></td><td> The property box where we are inserting a new page
+</td></tr><tr><td><span class="term"><em class="parameter"><code>child</code></em> :</span></td><td>        The widget that is being inserted
+</td></tr><tr><td><span class="term"><em class="parameter"><code>tab_label</code></em> :</span></td><td>    The widget used as the label for this confiugration page
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>the assigned index of the page inside the GnomePropertyBox or
+-1 if one of the arguments is invalid.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2787311"></a><h3><a name="gnome-property-box-set-state"></a>gnome_property_box_set_state ()</h3><a class="indexterm" name="id2787322"></a><pre class="programlisting">void        gnome_property_box_set_state    (<a href="GnomePropertyBox.html" title="GnomePropertyBox">GnomePropertyBox</a> *property_box,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> state);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_property_box_set_state</code> is deprecated and should not be used in newly-written code.</p></div><p>
+An alias for  <a href="GnomePropertyBox.html#gnome-property-box-set-modified"><code class="function">gnome_property_box_set_modified()</code></a>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>property_box</code></em> :</span></td><td> The GnomePropertyBox that contains the changed data
+</td></tr><tr><td><span class="term"><em class="parameter"><code>state</code></em> :</span></td><td> The state. <code class="literal">TRUE</code> means modified, <code class="literal">FALSE</code> means unmodified.
+</td></tr></tbody></table></div></div></div><div class="refsect1" lang="en"><a name="id2787433"></a><h2>Signals</h2><div class="refsect2" lang="en"><a name="id2787438"></a><h3><a name="GnomePropertyBox-apply"></a>The "apply" signal</h3><pre class="programlisting">void        user_function                  (<a href="GnomePropertyBox.html" title="GnomePropertyBox">GnomePropertyBox</a> *propertybox,
+                                            <a
+href="../glib/glib-Basic-Types.html#gint"
+>gint</a> arg1,
+                                            <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>propertybox</code></em> :</span></td><td>the object which received the signal.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>arg1</code></em> :</span></td><td>the notebook page number which emitted the signal.
+
+</td></tr><tr><td><span class="term"><em class="parameter"><code>user_data</code></em> :</span></td><td>user data set when the signal handler was connected.</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2787533"></a><h3><a name="GnomePropertyBox-help"></a>The "help" signal</h3><pre class="programlisting">void        user_function                  (<a href="GnomePropertyBox.html" title="GnomePropertyBox">GnomePropertyBox</a> *propertybox,
+                                            <a
+href="../glib/glib-Basic-Types.html#gint"
+>gint</a> arg1,
+                                            <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>propertybox</code></em> :</span></td><td>the object which received the signal.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>arg1</code></em> :</span></td><td>the notebook page number which emitted the signal.
+
+</td></tr><tr><td><span class="term"><em class="parameter"><code>user_data</code></em> :</span></td><td>user data set when the signal handler was connected.</td></tr></tbody></table></div></div></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="GnomeMessageBox.html"><b>&lt;&lt; GnomeMessageBox</b></a></td><td align="right"><a accesskey="n" href="libgnomeui-objects.html"><b>Object Hierarchy &gt;&gt;</b></a></td></tr></table></body></html>

@@ -1,0 +1,149 @@
+# Changwoo Ryu <cwryu@debian.org>, 2004, 2005.
+msgid ""
+msgstr ""
+"Project-Id-Version: evolution-webcal\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-02-13 17:49+0900\n"
+"PO-Revision-Date: 2005-02-13 17:50+0900\n"
+"Last-Translator: Changwoo Ryu <cwryu@debian.org>\n"
+"Language-Team: GNOME Korea <gnome-kr-hackers@lists.kldp.net>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../evolution-webcal.schemas.in.in.h:1
+msgid "How to handle webcal URLs"
+msgstr "webcal URL 처리"
+
+#: ../evolution-webcal.schemas.in.in.h:2
+msgid "Run program in terminal"
+msgstr "프로그램 터미널에서 실행"
+
+#: ../evolution-webcal.schemas.in.in.h:3
+msgid "Set to true to have a program specified in command handle webcal URLs"
+msgstr "참이면 webcal URL을 처리하는 프로그램의 명령어를 지정합니다"
+
+#: ../evolution-webcal.schemas.in.in.h:4
+msgid "True if the program to handle this URL should be run in a terminal"
+msgstr "참이면 이 URL을 처리하는 프로그램을 터미널에서 실행합니다"
+
+#: ../evolution-webcal.schemas.in.in.h:5
+msgid "URL handler for webcal uris"
+msgstr "webcal URL의 핸들러"
+
+#: ../src/evolution-webcal-main.c:53
+#, c-format
+msgid ""
+"There was an error parsing the calendar, \"%s\". Please verify that it is a "
+"valid calendar, and try again."
+msgstr ""
+"\"%s\" 달력을 파싱하는 데 오류가 발생했습니다. 올바른 달력인지 확인하시고, 다"
+"시 시도해 보십시오."
+
+#: ../src/evolution-webcal-main.c:58
+msgid "Error Parsing Calendar"
+msgstr "달력을 파싱하는 데 오류"
+
+#: ../src/evolution-webcal-main.c:125
+#, c-format
+msgid "Access to the calendar, \"%s\", is forbidden."
+msgstr "\"%s\" 달력에 접근하는 게 금지되어 있습니다."
+
+#: ../src/evolution-webcal-main.c:130
+#, c-format
+msgid "The calendar, \"%s\", was not found on the server."
+msgstr "\"%s\" 달력이 서버에 없습니다."
+
+#: ../src/evolution-webcal-main.c:135
+#, c-format
+msgid "There was an internal server error while trying to load \"%s\"."
+msgstr "\"%s\" 달력을 읽어들이는 데 서버 내부 오류가 발생했습니다."
+
+#: ../src/evolution-webcal-main.c:140
+#, c-format
+msgid "There was an error loading the calendar, \"%s\"."
+msgstr "\"%s\" 달력을 읽어들이는 데 오류가 발생했습니다."
+
+#: ../src/evolution-webcal-main.c:145
+msgid "Error Loading Calendar"
+msgstr "달력을 읽어들이는 데 오류"
+
+#: ../src/evolution-webcal-main.c:176
+#, c-format
+msgid "The URI \"%s\" is invalid."
+msgstr "\"%s\" URI가 잘못되었습니다."
+
+#: ../src/evolution-webcal-main.c:177
+msgid "Invalid URI Specified"
+msgstr "잘못된 URI를 지정했습니다"
+
+#: ../src/evolution-webcal-main.c:223
+msgid "No URI Specified"
+msgstr "URI를 지정하지 않았습니다"
+
+#: ../src/evolution-webcal-main.c:224
+msgid ""
+"No URI to load was specified. You need to pass the URI of the calendar to "
+"subscribe to, as an argument on the command line."
+msgstr ""
+"읽어들일 URI를 지정하지 않았습니다. 등록할 달력의 URI를 명령행의 인수로 넘겨"
+"야 합니다."
+
+#: ../src/evolution-webcal-notify.c:270
+#, c-format
+msgid "No events or tasks were found in the calendar \"%s\"."
+msgstr "\"%s\" 달력에 행사나 작업이 없습니다."
+
+#: ../src/evolution-webcal-notify.c:273
+msgid "<b>No Tasks or Events Found</b>"
+msgstr "<b>작업이나 행사가 없습니다</b>"
+
+#: ../src/evolution-webcal-notify.c:329
+#, c-format
+msgid ""
+"You are already subscribed to the calendar \"%s\". Please subscribe to "
+"another calendar."
+msgstr "이미 \"%s\" 달력에 등록한 상태입니다. 다른 달력에 등록하십시오."
+
+#: ../src/evolution-webcal-notify.c:332
+msgid "<b>Already Subscribed</b>"
+msgstr "<b>이미 등록</b>"
+
+#: ../src/evolution-webcal-notify.c:357
+msgid "Subscribe to Calendar"
+msgstr "달력에 등록"
+
+#: ../src/evolution-webcal-notify.c:402
+msgid "_Subscribe"
+msgstr "등록(_S)"
+
+#. Description
+#: ../src/evolution-webcal-notify.c:441
+msgid "No Description"
+msgstr "설명 없음"
+
+#. Refresh entry label
+#: ../src/evolution-webcal-notify.c:459
+msgid "_Refresh Every:"
+msgstr "새로 고침(_R): 매"
+
+#. Color picker label
+#: ../src/evolution-webcal-notify.c:465
+msgid "C_olor:"
+msgstr "색(_O):"
+
+#: ../src/evolution-webcal-notify.c:494
+msgid "Days"
+msgstr "일"
+
+#: ../src/evolution-webcal-notify.c:498
+msgid "Hours"
+msgstr "시간"
+
+#: ../src/evolution-webcal-notify.c:502
+msgid "Minutes"
+msgstr "분"
+
+#: ../src/evolution-webcal-notify.c:506
+msgid "Weeks"
+msgstr "주"

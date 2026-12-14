@@ -1,0 +1,119 @@
+/* $Id: client.hg,v 1.13 2002/09/16 12:18:30 murrayc Exp $ */
+
+
+/* client.hg
+ * 
+ * Copyright (C) 1999 The Gtk-- Development Team
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Library General Public
+ * License as published by the Free Software Foundation; either
+ * version 2 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Library General Public License for more details.
+ *
+ * You should have received a copy of the GNU Library General Public
+ * License along with this library; if not, write to the Free
+ * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ */
+
+#include <glibmm/arrayhandle.h>
+#include <gtkmm/dialog.h>
+#include <libgnomeui/gnome-client.h>
+
+_DEFS(libgnomeuimm,libgnomeui)
+_PINCLUDE(gtkmm/private/object_p.h)
+
+namespace Gnome
+{
+
+namespace UI
+{
+
+_CC_INCLUDE(libgnomeui/gnometypebuiltins.h)
+_WRAP_ENUM(SaveStyle, GnomeSaveStyle)
+_WRAP_ENUM(InteractStyle, GnomeInteractStyle)
+
+class Client : public Gtk::Object
+{
+  _CLASS_GTKOBJECT(Client, GnomeClient, GNOME_CLIENT, Gtk::Object, GtkObject)
+public:
+
+  Client(bool connect_to_session_manager = true);
+
+  _WRAP_METHOD(static Client* master_client(), gnome_master_client)
+  _WRAP_METHOD(Glib::ustring get_config_prefix(), gnome_client_get_config_prefix)
+  _WRAP_METHOD(Glib::ustring get_global_config_prefix(), gnome_client_get_global_config_prefix)
+  _WRAP_METHOD(void set_global_config_prefix(const Glib::ustring& prefix), gnome_client_set_global_config_prefix)
+  _WRAP_METHOD(GnomeClientFlags get_flags(), gnome_client_get_flags)
+  _WRAP_METHOD(void set_restart_style(GnomeRestartStyle style), gnome_client_set_restart_style)
+  _WRAP_METHOD(void set_priority(guint priority), gnome_client_set_priority)
+
+  // We keep the argc, argv versions because they can be more
+  // convenient that the vector<string> ones
+  _WRAP_METHOD(void set_restart_command(gint argc, char** argv), gnome_client_set_restart_command)
+  void set_restart_command(const Glib::ArrayHandle<Glib::ustring>& argv);
+
+//   _WRAP_METHOD(void gnome_client_add_static_arg(GnomeClient*, ...),
+// 	      void add_static_arg(...));
+
+  _WRAP_METHOD(void set_discard_command(gint argc, char** argv), gnome_client_set_discard_command)
+  void set_discard_command(const Glib::ArrayHandle<Glib::ustring>& argv);
+
+  _WRAP_METHOD(void set_resign_command(gint argc, char** argv), gnome_client_set_resign_command)
+  void set_resign_command(const Glib::ArrayHandle<Glib::ustring>& argv);
+
+  _WRAP_METHOD(void set_shutdown_command(gint argc, char** argv), gnome_client_set_shutdown_command)
+  void set_shutdown_command(const Glib::ArrayHandle<Glib::ustring>& argv);
+
+  _WRAP_METHOD(void set_current_directory(const Glib::ustring& dir), gnome_client_set_current_directory)
+  _WRAP_METHOD(void set_environment(const Glib::ustring& name, const Glib::ustring& value), gnome_client_set_environment)
+
+  _WRAP_METHOD(void set_clone_command(gint argc, char** argv), gnome_client_set_clone_command)
+  void set_clone_command(const Glib::ArrayHandle<Glib::ustring>& argv);
+
+  _WRAP_METHOD( void set_process_id(pid_t pid), gnome_client_set_process_id)
+  _WRAP_METHOD(void set_program(const Glib::ustring& program), gnome_client_set_program)
+  _WRAP_METHOD(void set_user_id(const Glib::ustring& user_id), gnome_client_set_user_id)
+
+  _WRAP_METHOD(void save_any_dialog(Gtk::Dialog& dialog), gnome_client_save_any_dialog)
+  _WRAP_METHOD(void save_error_dialog(Gtk::Dialog& dialog), gnome_client_save_error_dialog)
+  _WRAP_METHOD(void request_phase_2(), gnome_client_request_phase_2)
+  _WRAP_METHOD(void request_save(SaveStyle save_style, bool shutdown, InteractStyle interact_style, bool fast, bool global), gnome_client_request_save)
+  _WRAP_METHOD(void flush(), gnome_client_flush)
+
+  // Note : there's a naming convention breach here, due to the
+  // existence of the connect() signal which isn't emitted after
+  // gnome_client_connect() is called
+  //
+  _WRAP_METHOD(void connect_to_session_manager(), gnome_client_connect)
+  bool is_connected();
+  _WRAP_METHOD(void disconnect(), gnome_client_disconnect)
+
+
+  _WRAP_METHOD(void set_id(const Glib::ustring& client_id), gnome_client_set_id)
+  _WRAP_METHOD(Glib::ustring get_id() const, gnome_client_get_id)
+  _WRAP_METHOD(Glib::ustring get_previous_id() const, gnome_client_get_previous_id)
+  _WRAP_METHOD(Glib::ustring get_desktop_id() const, gnome_client_get_desktop_id)
+
+  //TODO: Use a slot, using gnome_client_request_interaction_interp.
+  _WRAP_METHOD(void request_interaction(GnomeDialogType dialog, GnomeInteractFunction func, gpointer client_data), gnome_client_request_interaction)
+
+  _WRAP_METHOD(static void gnome_interaction_key_return(gint key, bool cancel_shutdown), gnome_interaction_key_return)
+
+  _WRAP_SIGNAL(bool save_yourself(int phase, SaveStyle save_style, bool shutdown, InteractStyle interact_style, bool fast), "save_yourself")
+  _WRAP_SIGNAL(void die(), "die")
+  _WRAP_SIGNAL(void save_complete(), "save_complete")
+  _WRAP_SIGNAL(void shutdown_cancelled(), "shutdown_cancelled")
+  _WRAP_SIGNAL(void connect(bool restarted), "connect")
+  _WRAP_SIGNAL(void disconnect(), "disconnect")
+};
+
+} /* namespace UI */
+} /* namespace Gnome */
+
+
+

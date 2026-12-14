@@ -1,0 +1,4289 @@
+# translation of gdm2.HEAD.po to Slovak
+# translation of gdm2.HEAD.sk.po to Slovak
+# translation of sk.po to Slovak
+# Slovak translation of sk.po
+# GNOME gdm2 Slovak translation
+# Copyright (C) 2000, 2001, 2002, 2003, 2004, 2005 Free Software Foundation, Inc.
+# Stanislav Visnovsky <visnovsky@nenya.ms.mff.cuni.cz>, 2000,2001,2002,2003, 2004.
+# Stanislav Višňovský <visnovsky@nenya.ms.mff.cuni.cz>, 2002.
+# Stanislav Visnovsky <visnovsky@kde.org>, 2003.
+# Marcel Telka <marcel@telka.sk>, 2005.
+#
+# $Id: sk.po,v 1.61 2005/03/05 07:19:11 marcel Exp $
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gdm2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-06-30 16:43-0500\n"
+"PO-Revision-Date: 2005-03-05 08:18+0100\n"
+"Last-Translator: Marcel Telka <marcel@telka.sk>\n"
+"Language-Team: Slovak <sk-i18n@lists.linux.sk>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural= (n==1) ? 1 : (n>=2 && n<=4) ? 2 : 0;\n"
+
+#: config/CDE.desktop.in.h:1
+msgid "CDE"
+msgstr "CDE"
+
+#: config/CDE.desktop.in.h:2
+msgid "This session logs you into CDE"
+msgstr "Toto sedenie vás prihlási do prostredia CDE"
+
+#: config/default.desktop.in.h:1
+msgid "Default System Session"
+msgstr "Štandardné sedenie systému"
+
+#: config/default.desktop.in.h:2
+msgid "This is the default system session"
+msgstr "Toto je štandardné sedenie systému"
+
+#. DO NOT CHANGE HEADER FILE BY HAND! CHANGE THE extract-shell.sh
+#. SCRIPT THIS IS GENERATED.  ADD A CHANGELOG ENTRY IF YOU MODIFY
+#. THIS SCRIPT.
+#. ALWAYS ADD A CHANGELOG OR I WILL PERSONALLY KICK YOUR ASS!
+#: config/gettextfoo.h:5
+msgid ""
+"I cannot start the X server (your graphical interface).  It is likely that "
+"it is not set up correctly.  You will need to log in on a console and rerun "
+"the X configuration program.  Then restart GDM."
+msgstr ""
+"Nie je možné spustiť X server (grafické rozhranie). Asi nie je správne "
+"nastavený. Budete sa musieť prihlásiť na konzolu a znovu spustiť program pre "
+"nastavenie X serveru. Potom reštartujte GDM."
+
+#: config/gettextfoo.h:6
+msgid ""
+"Would you like me to try to run the X configuration program?  Note that you "
+"will need the root password for this."
+msgstr ""
+"Chcete, aby som sa pokúsil spustiť program pre jeho nastavenie? Uvedomte si, "
+"že na to budete potrebovať heslo pre roota."
+
+#: config/gettextfoo.h:7
+msgid "Please type in the root (privileged user) password."
+msgstr "Prosím, zadajte heslo roota (administrátora)."
+
+#: config/gettextfoo.h:8
+msgid "I will now try to restart the X server again."
+msgstr "Teraz sa pokúsim znovu reštartovať X server."
+
+#: config/gettextfoo.h:9
+msgid ""
+"I will disable this X server for now.  Restart GDM when it is configured "
+"correctly."
+msgstr "Teraz zakážem X server. Keď bude správne nastavený, reštartujte GDM."
+
+#: config/gettextfoo.h:10
+msgid ""
+"I cannot start the X server (your graphical interface).  It is likely that "
+"it is not set up correctly.  Would you like to view the X server output to "
+"diagnose the problem?"
+msgstr ""
+"Nie je možné spustiť X server (grafické rozhranie). Asi nie je správne "
+"nastavený. Chcete zobraziť výstup X serveru, aby ste mohli identifikovať "
+"problém?"
+
+#: config/gettextfoo.h:11
+msgid "Would you like to view the detailed X server output as well?"
+msgstr "Chcete zobraziť aj podrobný výstup X serveru?"
+
+#: config/gettextfoo.h:12
+msgid ""
+"I cannot start the X server (your graphical interface).  It seems that the "
+"pointer device (your mouse) is not set up correctly.  Would you like to view "
+"the X server output to diagnose the problem?"
+msgstr ""
+"Nie je možné spustiť X server (grafické rozhranie). Asi nie je správne "
+"nastavený. Chcete zobraziť výstup X serveru, aby ste mohli identifikovať "
+"problém?"
+
+#: config/gettextfoo.h:13 config/gettextfoo.h:14
+msgid ""
+"Would you like me to try to run the mouse configuration program?  Note that "
+"you will need the root password for this."
+msgstr ""
+"Chcete, aby som sa pokúsil spustiť program pre nastavenie myši? Uvedomte si, "
+"že na to budete potrebovať heslo pre roota."
+
+#: config/gettextfoo.h:15
+msgid ""
+"This is the failsafe xterm session.  Windows now have focus only if you have "
+"your cursor above them.  To get out of this mode type 'exit' in the window "
+"in the upper left corner"
+msgstr ""
+"Toto je záchranné sedenie s xterm. Okná budú aktívne iba ak máte nad nimi "
+"kurzor. Pre ukončenie tohto sedenia napíšte príkaz 'exit' do okna v ľavom "
+"hornom rohu"
+
+#: config/gettextfoo.h:16
+msgid ""
+"I could not start your session and so I have started the failsafe xterm "
+"session.  Windows now have focus only if you have your cursor above them.  "
+"To get out of this mode type 'exit' in the window in the upper left corner"
+msgstr ""
+"Nepodarilo sa spustiť vaše sedenie a preto sa spustilo záchranné sedenie s "
+"xterm. Okná budú aktívne iba ak máte nad nimi kurzor. Pre ukončenie tohto "
+"sedenia napíšte príkaz 'exit' do okna v ľavom hornom rohu"
+
+#: config/gnome.desktop.in.h:1
+msgid "GNOME"
+msgstr "GNOME"
+
+#: config/gnome.desktop.in.h:2
+msgid "This session logs you into GNOME"
+msgstr "Toto sedenie vás prihlási do prostredia GNOME"
+
+#: daemon/auth.c:66
+#, c-format
+msgid "%s: Could not write new authorization entry: %s"
+msgstr "%s: Nie je možné zapísať novú autorizačnú položku: %s"
+
+#: daemon/auth.c:69
+#, c-format
+msgid "%s: Could not write new authorization entry.  Possibly out of diskspace"
+msgstr ""
+"%s: Nie je možné zapísať novú autorizačnú položku. Možno nedostatok miesta "
+"na disku."
+
+#: daemon/auth.c:74
+#, c-format
+msgid ""
+"GDM could not write a new authorization entry to disk.  Possibly out of "
+"diskspace.%s%s"
+msgstr ""
+"Nie je možné zapísať novú autorizačnú položku. Možno nedostatok miesta na "
+"disku. %s%s"
+
+#: daemon/auth.c:204
+#, c-format
+msgid "%s: Could not make new cookie file in %s"
+msgstr "%s: Nie je možné vytvoriť nový súbor s cookie v %s"
+
+#: daemon/auth.c:228 daemon/auth.c:245 daemon/auth.c:879
+#, c-format
+msgid "%s: Cannot safely open %s"
+msgstr "%s: Nie je možné bezpečne otvoriť %s"
+
+#. Really no need to clean up here - this process is a goner anyway
+#: daemon/auth.c:677 daemon/auth.c:717
+#, c-format
+msgid "%s: Could not open cookie file %s"
+msgstr "%s: Nie je možné otvoriť súbor s cookie %s"
+
+#: daemon/auth.c:698
+#, c-format
+msgid "%s: Could not lock cookie file %s"
+msgstr "%s: Nie je možné uzamknúť súbor s cookie %s"
+
+#: daemon/auth.c:748 daemon/auth.c:770
+#, c-format
+msgid "%s: Could not write cookie"
+msgstr "%s: Nemôžem zapísať cookie"
+
+#: daemon/auth.c:855
+#, c-format
+msgid "%s: Ignoring suspiciously looking cookie file %s"
+msgstr "%s: Ignorujem podozrivo vyzerajúci súbor s cookie %s"
+
+#: daemon/auth.c:898 daemon/gdm.c:2078 daemon/gdm.c:2434
+#, c-format
+msgid "Can't write to %s: %s"
+msgstr "Nie je možný zápis do %s: %s"
+
+#. This means we have no clue what's happening,
+#. * it's not X server crashing as we would have
+#. * cought that elsewhere.  Things are just
+#. * not working out, so tell the user.
+#. * However this may have been caused by a malicious local user
+#. * zapping the display repeatedly, that shouldn't cause gdm
+#. * to stop working completely so just wait for 2 minutes,
+#. * that should give people ample time to stop gdm if needed,
+#. * or just wait for the stupid malicious user to get bored
+#. * and go away
+#: daemon/display.c:111
+#, fuzzy, c-format
+msgid ""
+"The display server has been shut down about 6 times in the last 90 seconds. "
+"It is likely that something bad is going on.  Waiting for 2 minutes before "
+"trying again on display %s."
+msgstr ""
+"Server pre displej bol vypnutý asi 6-krát za posledných 90 sekúnd, čo "
+"znamená, že sa asi deje niečo nesprávne. Pred ďalším pokusom na displeji %s "
+"sa počká 2 minúty."
+
+#: daemon/display.c:257
+#, c-format
+msgid "%s: Cannot create pipe"
+msgstr "%s: Nie je možné vytvoriť rúru"
+
+#: daemon/display.c:333
+#, c-format
+msgid "%s: Failed forking gdm slave process for %s"
+msgstr "%s: Nepodarilo sa spustiť proces gdm slave pre %s"
+
+#: daemon/errorgui.c:356
+#, c-format
+msgid "%s not a regular file!\n"
+msgstr "%s: nie je normálny súbor.\n"
+
+#: daemon/errorgui.c:373
+msgid ""
+"\n"
+"... File too long to display ...\n"
+msgstr ""
+"\n"
+"... Súbor je príliš dlhý pre zobraznie ...\n"
+
+#: daemon/errorgui.c:382
+#, c-format
+msgid "%s could not be opened"
+msgstr "%s: nie je možné otvori"
+
+#: daemon/errorgui.c:494 daemon/errorgui.c:635 daemon/errorgui.c:743
+#: daemon/errorgui.c:861
+#, c-format
+msgid "%s: Cannot fork to display error/info box"
+msgstr "%s: Nepodarilo sa spustenie pre zobrazenie chyby/informácie"
+
+#: daemon/filecheck.c:64
+#, c-format
+msgid "%s: Directory %s does not exist."
+msgstr "%s: Priečinok %s neexistuje."
+
+#: daemon/filecheck.c:76 daemon/filecheck.c:118 daemon/filecheck.c:180
+#, c-format
+msgid "%s: %s is not owned by uid %d."
+msgstr "%s: %s nie je vlastnený uid %d."
+
+#: daemon/filecheck.c:82 daemon/filecheck.c:125
+#, c-format
+msgid "%s: %s is writable by group."
+msgstr "%s: Do %s môžu zapisovať členovia skupiny."
+
+#: daemon/filecheck.c:88
+#, c-format
+msgid "%s: %s is writable by other."
+msgstr "%s: Do %s môžu zapisovať ostatní."
+
+#: daemon/filecheck.c:103 daemon/filecheck.c:168
+#, c-format
+msgid "%s: %s does not exist but must exist."
+msgstr "%s: %s neexistuje, ale musí existovať."
+
+#: daemon/filecheck.c:111 daemon/filecheck.c:174
+#, c-format
+msgid "%s: %s is not a regular file."
+msgstr "%s: %s nie je normálny súbor."
+
+#: daemon/filecheck.c:132
+#, c-format
+msgid "%s: %s is writable by group/other."
+msgstr "%s: Do %s môže zapisovať skupina/ostatní."
+
+#: daemon/filecheck.c:139 daemon/filecheck.c:192
+#, c-format
+msgid "%s: %s is bigger than sysadmin specified maximum file size."
+msgstr ""
+"%s: %s je väčší ako je maximálna veľkosť súboru nastavená administrátorom."
+
+#: daemon/gdm-net.c:271
+#, c-format
+msgid "%s: Could not make socket"
+msgstr "%s: Nemôžem vytvoriť soket"
+
+#: daemon/gdm-net.c:302
+#, c-format
+msgid "%s: Could not bind socket"
+msgstr "%s: Nemôžem pripojiť soket"
+
+#: daemon/gdm-net.c:388
+#, c-format
+msgid "%s: Could not make FIFO"
+msgstr "%s: Nemôžem vytvoriť FIFO"
+
+#: daemon/gdm-net.c:396
+#, c-format
+msgid "%s: Could not open FIFO"
+msgstr "%s: Nemôžem otvoriť FIFO"
+
+#: daemon/gdm.c:299
+#, c-format
+msgid ""
+"Server Authorization directory (daemon/ServAuthDir) is set to %s but this "
+"does not exist. Please correct gdm configuration %s and restart gdm."
+msgstr ""
+"Priečinok pre prihlásenie serveru (daemon/ServAuthDir) je nastavený ako %s, "
+"ale tento priečinok neexistuje. Prosím, opravte nastavenie %s a reštartujte "
+"gdm."
+
+#: daemon/gdm.c:308
+#, c-format
+msgid "%s: Authdir %s does not exist. Aborting."
+msgstr "%s: Priečinok pre overovanie %s neexistuje. Končím."
+
+#: daemon/gdm.c:313
+#, c-format
+msgid ""
+"Server Authorization directory (daemon/ServAuthDir) is set to %s but this is "
+"not a directory. Please correct gdm configuration %s and restart gdm."
+msgstr ""
+"Priečinok pre prihlásenie serveru (daemon/ServAuthDir) je nastavený ako %s, "
+"ale toto nie je priečinok. Prosím, opravte nastavenie %s a reštartujte gdm."
+
+#: daemon/gdm.c:322
+#, c-format
+msgid "%s: Authdir %s is not a directory. Aborting."
+msgstr "%s: Priečinok pre overovanie %s nie je priečinok. Končím."
+
+#: daemon/gdm.c:335
+#, c-format
+msgid ""
+"%s: Logdir %s does not exist or isn't a directory.  Using ServAuthDir %s."
+msgstr ""
+"%s: Priečinok pre súbory so záznamom %s neexistuje alebo to nie je "
+"priečinok. Použijem ServAuthDir %s."
+
+#: daemon/gdm.c:364 gui/gdmlogin.c:876 gui/greeter/greeter.c:173
+#, c-format
+msgid "%s: No configuration file: %s. Using defaults."
+msgstr "%s: Žiadny konfiguračný súbor: %s. Použijem štandardné hodnoty."
+
+#: daemon/gdm.c:415
+#, fuzzy, c-format
+msgid "%s: BaseXsession empty; using %s/gdm/Xsession"
+msgstr "%s: Prázdne BaseXsession, použijem %s/gdm/Xsession"
+
+#: daemon/gdm.c:468
+#, fuzzy, c-format
+msgid "%s: Standard X server not found; trying alternatives"
+msgstr "%s: Nenájdený štandardný X server, skúšam alternatívy"
+
+#: daemon/gdm.c:510
+#, fuzzy, c-format
+msgid "%s: XDMCP was enabled while there is no XDMCP support; turning it off"
+msgstr "%s: XDMCP bol povolený, aj keď nie je podporovaný, vypínam"
+
+#: daemon/gdm.c:523
+#, fuzzy, c-format
+msgid "%s: Root cannot be logged in automatically, turning off automatic login"
+msgstr ""
+"%s: Root nesmie byť prihlasovaný automaticky, vypínam automatické prihlásenie"
+
+#: daemon/gdm.c:536
+#, fuzzy, c-format
+msgid "%s: Root cannot be logged in automatically, turning off timed login"
+msgstr ""
+"%s: Root nesmie byť prihlasovaný automaticky, vypínam prihlásenie s časom"
+
+#: daemon/gdm.c:542
+#, fuzzy, c-format
+msgid "%s: TimedLoginDelay is less than 5, defaulting to 5."
+msgstr "%s: TimedLoginDelay menej ako 5, takže použijem 5."
+
+#: daemon/gdm.c:552
+#, c-format
+msgid "%s: No greeter specified."
+msgstr "%s: Neuvedené privítanie."
+
+#: daemon/gdm.c:555
+#, c-format
+msgid "%s: No remote greeter specified."
+msgstr "%s: Neuvedené privítanie pre vzdialených klientov."
+
+#: daemon/gdm.c:559
+#, c-format
+msgid "%s: No sessions directory specified."
+msgstr "%s: Neuvedený priečinok so sedeniami."
+
+#: daemon/gdm.c:584
+#, fuzzy, c-format
+msgid "%s: Empty server command; using standard command."
+msgstr "%s: Prázdny príkaz serveru, použijem štandardný."
+
+#: daemon/gdm.c:627
+#, fuzzy, c-format
+msgid "%s: Display number %d in use!  Defaulting to %d"
+msgstr "%s: Číslo displeja %d sa už používa!  Použijem %d"
+
+#: daemon/gdm.c:646
+#, c-format
+msgid "%s: Invalid server line in config file. Ignoring!"
+msgstr "%s: Neplatný riadok so serverom v konfiguračnom súbore. Ignorujem!"
+
+#: daemon/gdm.c:658 daemon/gdm.c:699
+#, fuzzy, c-format
+msgid "%s: XDMCP disabled and no static servers defined. Aborting!"
+msgstr "%s: XDMCP zakázané a nedefinovaný žiadny lokálny server. Končím!"
+
+#. start
+#. server uid
+#: daemon/gdm.c:676
+#, fuzzy, c-format
+msgid ""
+"%s: XDMCP disabled and no static servers defined. Adding %s on :%d to allow "
+"configuration!"
+msgstr ""
+"%s: XDMCP zakázané a nedefinovaný žiadny lokálny server. Pridajte %s na :%d "
+"pre možnosť nastavenia!"
+
+#: daemon/gdm.c:691
+#, fuzzy, c-format
+msgid ""
+"XDMCP is disabled and gdm cannot find any static server to start.  "
+"Aborting!  Please correct the configuration %s and restart gdm."
+msgstr ""
+"XDMCP je zakázané a gdm nenašiel žiadny lokálny server, ktorý by bolo možné "
+"spustiť. Končím. Prosím, opravte nastavenie %s a reštartujte gdm."
+
+#: daemon/gdm.c:716
+#, c-format
+msgid ""
+"The gdm user does not exist. Please correct gdm configuration %s and restart "
+"gdm."
+msgstr ""
+"Používateľ gdm neexistuje. Prosím, opravte nastavenie %s a reštartujte gdm."
+
+#: daemon/gdm.c:723
+#, c-format
+msgid "%s: Can't find the gdm user (%s). Aborting!"
+msgstr "%s: Nemôžem nájsť používateľa gdm (%s). Končím!"
+
+#: daemon/gdm.c:730
+#, c-format
+msgid ""
+"The gdm user is set to be root, but this is not allowed since it can pose a "
+"security risk.  Please correct gdm configuration %s and restart gdm."
+msgstr ""
+"Používateľ gdm je nastavený ako root, ale to nie je z bezpečnostných dôvodov "
+"povolené. Prosím, opravte nastavenie %s a reštartujte gdm."
+
+#: daemon/gdm.c:738
+#, c-format
+msgid "%s: The gdm user should not be root. Aborting!"
+msgstr "%s: Používateľ gdm by nemal byť root. Končím!"
+
+#: daemon/gdm.c:745
+#, c-format
+msgid ""
+"The gdm group does not exist. Please correct gdm configuration %s and "
+"restart gdm."
+msgstr ""
+"Skupina gdm neexistuje. Prosím, opravte nastavenie %s a reštartujte gdm."
+
+#: daemon/gdm.c:752
+#, c-format
+msgid "%s: Can't find the gdm group (%s). Aborting!"
+msgstr "%s: Nemôžem nájsť skupinu gdm (%s). Končím!"
+
+#: daemon/gdm.c:759
+#, c-format
+msgid ""
+"The gdm group is set to be root, but this is not allowed since it can pose a "
+"security risk. Please correct gdm configuration %s and restart gdm."
+msgstr ""
+"Skupina gdm je nastavená ako root, ale to nie je z bezpečnostných dôvodov "
+"povolené. Prosím, opravte nastavenie %s a reštartujte gdm."
+
+#: daemon/gdm.c:767
+#, c-format
+msgid "%s: The gdm group should not be root. Aborting!"
+msgstr "%s: Skupina gdm by nemala byť root. Končím!"
+
+#: daemon/gdm.c:782
+#, c-format
+msgid "%s: Greeter not found or can't be executed by the gdm user"
+msgstr "%s: Privítanie nenájdené alebo nie je možné spustiť používateľom gdm"
+
+#: daemon/gdm.c:789
+#, c-format
+msgid "%s: Remote greeter not found or can't be executed by the gdm user"
+msgstr ""
+"%s: Privítanie pre vzdialených klientov nenájdené alebo nie je možné spustiť "
+"používateľom gdm"
+
+#: daemon/gdm.c:800
+#, c-format
+msgid "%s: Chooser not found or it can't be executed by the gdm user"
+msgstr "%s: Výber nenájdený alebo ho nie je možné spustiť používateľom gdm"
+
+#: daemon/gdm.c:809
+msgid "No daemon/ServAuthDir specified in the configuration file"
+msgstr "V konfiguračnom súbore nie je uvedený démon a ServAuthDir"
+
+#: daemon/gdm.c:811
+#, c-format
+msgid "%s: No daemon/ServAuthDir specified."
+msgstr "%s: Neuvedený démon/ServAuthDir."
+
+#: daemon/gdm.c:835
+#, c-format
+msgid ""
+"Server Authorization directory (daemon/ServAuthDir) is set to %s but is not "
+"owned by user %s and group %s. Please correct the ownership or gdm "
+"configuration %s and restart gdm."
+msgstr ""
+"Priečinok pre prihlásenie serveru (daemon/ServAuthDir) je nastavený ako %s, "
+"ale nevlastní ho používateľ %s a skupina %s. Prosím, opravte nastavenie %s a "
+"reštartujte gdm."
+
+#: daemon/gdm.c:846
+#, c-format
+msgid "%s: Authdir %s is not owned by user %s, group %s. Aborting."
+msgstr ""
+"%s: Priečinok pre overovanie %s nie je vlastnený používateľom %s, skupinou %"
+"s. Končím."
+
+#: daemon/gdm.c:852
+#, fuzzy, c-format
+msgid ""
+"Server Authorization directory (daemon/ServAuthDir) is set to %s but has the "
+"wrong permissions: it should have permissions of %o. Please correct the "
+"permissions or the gdm configuration %s and restart gdm."
+msgstr ""
+"Priečinok pre prihlásenie serveru (daemon/ServAuthDir) je nastavený ako %s, "
+"ale má nesprávne práva, ktoré majú byť %o. Prosím, opravte práva alebo "
+"nastavenie %s a reštartujte gdm."
+
+#: daemon/gdm.c:863
+#, c-format
+msgid "%s: Authdir %s has wrong permissions %o. Should be %o. Aborting."
+msgstr "%s: Overovací priečinok %s má nesprávne práva %o. Majú byť %o. Končím."
+
+#. FIXME: how to handle this?
+#: daemon/gdm.c:919 daemon/gdm.c:927 daemon/gdm.c:2209 daemon/gdm.c:2217
+#, fuzzy, c-format
+msgid "Cannot write PID file %s: possibly out of diskspace.  Error: %s\n"
+msgstr ""
+"Nie je možné zapísať súbor PID %s, možno nedostatok miesta na disku.  Chyba: "
+"%s\n"
+
+#: daemon/gdm.c:921 daemon/gdm.c:929 daemon/gdm.c:2211 daemon/gdm.c:2219
+#, fuzzy, c-format
+msgid "Cannot write PID file %s: possibly out of diskspace.  Error: %s"
+msgstr ""
+"Nie je možné zapísať súbor PID %s, možno nedostatok miesta na disku.  Chyba: "
+"%s"
+
+#: daemon/gdm.c:939
+#, c-format
+msgid "%s: fork() failed!"
+msgstr "%s: fork() zlyhal!"
+
+#. should never happen
+#: daemon/gdm.c:942 daemon/slave.c:3563
+#, c-format
+msgid "%s: setsid() failed: %s!"
+msgstr "%s: setsid() zlyhalo: %s!"
+
+#: daemon/gdm.c:1129
+#, c-format
+msgid "%s: Trying failsafe X server %s"
+msgstr "%s: Skúšam záchranný X server %s"
+
+#: daemon/gdm.c:1147
+#, c-format
+msgid "%s: Running the XKeepsCrashing script"
+msgstr "%s: Spúšťam skript XKeepsCrashing"
+
+#: daemon/gdm.c:1267
+#, fuzzy
+msgid ""
+"The X server (your graphical interface) cannot be started.  It is likely "
+"that it is not set up correctly.  You will need to log in on a console and "
+"rerun the X configuration program, then restart GDM."
+msgstr ""
+"Nie je možné spustiť X server (grafické rozhranie). Asi nie je správne "
+"nastavený. Budete sa musieť prihlásiť na konzolu a znovu spustiť program pre "
+"nastavenie X serveru. Potom reštartujte GDM."
+
+#. else {
+#. * At this point .... screw the user, we don't know how to
+#. * talk to him.  He's on some 'l33t system anyway, so syslog
+#. * reading will do him good
+#. * }
+#: daemon/gdm.c:1279
+#, c-format
+msgid ""
+"Failed to start X server several times in a short time period; disabling "
+"display %s"
+msgstr ""
+"Nepodarilo sa niekoľkokrát spustiť X server v krátkom čase, zakazujem "
+"displej %s"
+
+#: daemon/gdm.c:1287 daemon/gdm.c:3004
+msgid "Master suspending..."
+msgstr "Usprávam..."
+
+#: daemon/gdm.c:1341
+#, c-format
+msgid "System is rebooting, please wait ..."
+msgstr "Systém sa reštartuje, prosím, čakajte..."
+
+#: daemon/gdm.c:1343
+#, c-format
+msgid "System is shutting down, please wait ..."
+msgstr "Systém sa vypína, prosím, čakajte..."
+
+#: daemon/gdm.c:1354
+msgid "Master halting..."
+msgstr "Vypínam..."
+
+#: daemon/gdm.c:1367
+#, c-format
+msgid "%s: Halt failed: %s"
+msgstr "%s: Halt zlyhal: %s"
+
+#: daemon/gdm.c:1376
+msgid "Master rebooting..."
+msgstr "Reštartujem..."
+
+#: daemon/gdm.c:1389
+#, c-format
+msgid "%s: Reboot failed: %s"
+msgstr "%s: Reštart zlyhal: %s"
+
+#: daemon/gdm.c:1490
+#, c-format
+msgid "Reboot or Halt request when there is no system menu from display %s"
+msgstr ""
+"Požiadavka na reštart alebo vypnutie aj keď displej %s neobsahuje systémové "
+"menu."
+
+#: daemon/gdm.c:1499
+#, fuzzy, c-format
+msgid "Restart, Reboot or Halt request from a non-static display %s"
+msgstr "Požiadavka na reštart alebo vypnutie z nelokálneho displeja %s"
+
+#. Bury this display for good
+#: daemon/gdm.c:1565
+#, c-format
+msgid "%s: Aborting display %s"
+msgstr "%s: Ukončujem displej %s"
+
+#: daemon/gdm.c:1716
+msgid "GDM restarting ..."
+msgstr "GDM sa reštartuje..."
+
+#: daemon/gdm.c:1720
+msgid "Failed to restart self"
+msgstr "Reštart sa nepodaril."
+
+#. FIXME: note that this could mean out of memory
+#: daemon/gdm.c:1794
+#, fuzzy
+msgid "main daemon: Got SIGABRT. Something went very wrong. Going down!"
+msgstr "hlavný démon: Zachytený SIGABRT, niečo nie je v poriadku. Končím."
+
+#: daemon/gdm.c:1952
+msgid "Do not fork into the background"
+msgstr "Nevytvárať nové procesy na pozadí"
+
+#: daemon/gdm.c:1954
+#, fuzzy
+msgid "No console (static) servers to be run"
+msgstr "Nie sú k dispozícii lokálne konzole pre štart serverov"
+
+#: daemon/gdm.c:1956
+msgid "Preserve LD_* variables"
+msgstr "Zachovať premenné LD_*"
+
+#: daemon/gdm.c:1958
+msgid "Print GDM version"
+msgstr "Zobrazí verziu GDM"
+
+#: daemon/gdm.c:1960
+msgid "Start the first X server but then halt until we get a GO in the fifo"
+msgstr ""
+"Spustí prvý X server, ale potom sa zastaví kým neprípe príkaz GO pre "
+"pokračovanie z rúry"
+
+#: daemon/gdm.c:2067 daemon/gdm.c:2403
+#, c-format
+msgid "Can't open %s for writing"
+msgstr "Nemôžem otvoriť %s pre zápis"
+
+#: daemon/gdm.c:2124 gui/gdmchooser.c:2057
+#, c-format
+msgid ""
+"Error on option %s: %s.\n"
+"Run '%s --help' to see a full list of available command line options.\n"
+msgstr ""
+"Chyba v možnosti %s: %s.\n"
+"Spustite ''%s --help' pre zobrazenie úplného zoznamu dostupných možností "
+"príkazového riadku.\n"
+
+#: daemon/gdm.c:2147
+msgid "Only root wants to run gdm\n"
+msgstr "Len root môže spúšťať gdm\n"
+
+#: daemon/gdm.c:2163 daemon/gdm.c:2167 daemon/gdm.c:2242 daemon/gdm.c:2246
+#: daemon/gdm.c:2250 daemon/gdm.c:2254 daemon/gdm.c:2264 daemon/gdm.c:2270
+#: daemon/gdm.c:2281 daemon/misc.c:1746 daemon/misc.c:1750 daemon/misc.c:1754
+#: daemon/misc.c:1761 daemon/misc.c:1765 daemon/misc.c:1769
+#: daemon/server.c:531 daemon/server.c:544 daemon/slave.c:815
+#: daemon/slave.c:829 daemon/slave.c:839 daemon/slave.c:849 daemon/slave.c:861
+#: gui/gdmchooser.c:1936 gui/gdmchooser.c:1939 gui/gdmchooser.c:1942
+#: gui/gdmlogin.c:3759 gui/gdmlogin.c:3767 gui/gdmlogin.c:3770
+#: gui/greeter/greeter.c:1260 gui/greeter/greeter.c:1268
+#: gui/greeter/greeter.c:1271
+#, c-format
+msgid "%s: Error setting up %s signal handler: %s"
+msgstr "%s: Chyba pri nastavovaní ovládača signálu %s: %s"
+
+#: daemon/gdm.c:2191
+msgid "gdm already running. Aborting!"
+msgstr "gdm už beží. Končím!"
+
+#: daemon/gdm.c:2290
+#, c-format
+msgid "%s: Error setting up CHLD signal handler"
+msgstr "%s: Chyba pri nastavovaní ovládača signálu CHLD"
+
+#: daemon/gdm.c:3418
+#, fuzzy
+msgid "DYNAMIC request denied: Not authenticated"
+msgstr "Požiadavka %s odmietnutá: Neoverená totožnosť"
+
+#: daemon/gdm.c:3892 daemon/gdm.c:3910 daemon/gdm.c:4094 daemon/gdm.c:4147
+#: daemon/gdm.c:4201 daemon/gdm.c:4245 daemon/gdm.c:4271
+#, c-format
+msgid "%s request denied: Not authenticated"
+msgstr "Požiadavka %s odmietnutá: Neoverená totožnosť"
+
+#. Don't print the name to syslog as it might be
+#. * long and dangerous
+#: daemon/gdm.c:3928
+#, fuzzy
+msgid "Unknown server type requested; using standard server."
+msgstr "Požiadavka na neznámy typu serveru, použijem štandardný server."
+
+#: daemon/gdm.c:3932
+#, fuzzy, c-format
+msgid ""
+"Requested server %s not allowed to be used for flexible servers; using "
+"standard server."
+msgstr ""
+"Požadovaný server %s nie je povolený pre použitie s flexibilnými servermi, "
+"použijem štandardný server."
+
+#. Translators, don't translate the 'y' and 'n'
+#: daemon/misc.c:750
+msgid "y = Yes or n = No? >"
+msgstr "y = Áno alebo n = Nie? >"
+
+#: daemon/misc.c:1114
+#, c-format
+msgid "%s: Cannot get local addresses!"
+msgstr "%s: Nepodarilo sa získať lokálne adresy!"
+
+#: daemon/misc.c:1266
+#, c-format
+msgid "Could not setgid %d. Aborting."
+msgstr "Nepodarilo sa nastaviť setgid %d. Končím."
+
+#: daemon/misc.c:1271
+#, c-format
+msgid "initgroups() failed for %s. Aborting."
+msgstr "initgroups() zlyhalo pre %s. Končím."
+
+#: daemon/misc.c:1508 daemon/misc.c:1522
+#, c-format
+msgid "%s: Error setting signal %d to %s"
+msgstr "%s: Chyba pri nastavovaní ovládača signálu %d na %s"
+
+#: daemon/misc.c:2415
+#, c-format
+msgid ""
+"Last login:\n"
+"%s"
+msgstr ""
+"Posledné prihlásenie:\n"
+"%s"
+
+#: daemon/server.c:160
+msgid "Can not start fallback console"
+msgstr "Nepodarilo sa spustiť záchrannú konzolu"
+
+#: daemon/server.c:350
+#, fuzzy, c-format
+msgid ""
+"There already appears to be an X server running on display %s.  Should "
+"another display number by tried?  Answering no will cause GDM to attempt "
+"starting the server on %s again.%s"
+msgstr ""
+"Vyzerá to, že už beží na displeji %s X server. Mám sa pokúsiť použiť iné "
+"číslo displeja? Ak nie, pokúsim sa znovu spustiť server na %s. %s"
+
+#: daemon/server.c:358
+msgid ""
+"  (You can change consoles by pressing Ctrl-Alt plus a function key, such as "
+"Ctrl-Alt-F7 to go to console 7.  X servers usually run on consoles 7 and "
+"higher.)"
+msgstr ""
+"  (Pomocou Ctrl+Alt+funkčného klávesu (Fčíslo) môžete prepínať medzi "
+"konzolami, napr. pomocou Ctrl+Alt+F7 prejdete na konzolu číslo 7. X servery "
+"obvykle bežia na konzoli 7 a vyššej.)"
+
+#: daemon/server.c:404
+#, c-format
+msgid "Display '%s' cannot be opened by Xnest"
+msgstr "Displej '%s' nie je možné otvoriť pomocou Xnest"
+
+#: daemon/server.c:435
+#, c-format
+msgid "Display %s is busy. There is another X server running already."
+msgstr "Displej %s je zaneprázdnený, už beží iný X server"
+
+#: daemon/server.c:519
+#, c-format
+msgid "%s: Error opening a pipe: %s"
+msgstr "%s: Chyba pri otváraní rúry: %s"
+
+#: daemon/server.c:707
+#, fuzzy, c-format
+msgid "%s: failed to connect to parent display '\\%s'"
+msgstr "%s: nie je možné otvoriť displej %s"
+
+#. Send X too busy
+#: daemon/server.c:847
+#, c-format
+msgid "%s: Cannot find a free display number"
+msgstr "%s: Nie je možné nájsť voľné číslo displeja"
+
+#: daemon/server.c:874
+#, c-format
+msgid "%s: Display %s busy.  Trying another display number."
+msgstr "%s: Displej %s je zaneprázdnený. Skúšam iné číslo displeja."
+
+#: daemon/server.c:983
+#, c-format
+msgid "Invalid server command '%s'"
+msgstr "Neplatný príkaz serveru '%s'"
+
+#: daemon/server.c:988
+#, fuzzy, c-format
+msgid "Server name '%s' not found; using standard server"
+msgstr "Meno serveru '%s' sa nepodarilo násjť, použijem štandardný server"
+
+#: daemon/server.c:1165
+#, c-format
+msgid "%s: Could not open logfile for display %s!"
+msgstr "%s: Nemôžem otvoriť súbor so záznamom pre displej %s!"
+
+#: daemon/server.c:1177 daemon/server.c:1183 daemon/server.c:1188
+#, c-format
+msgid "%s: Error setting %s to %s"
+msgstr "%s: Chyba pri nastavovaní %s na %s"
+
+#: daemon/server.c:1234
+#, c-format
+msgid "%s: Empty server command for display %s"
+msgstr "%s: Prázdny príkaz serveru pre displej %s"
+
+#: daemon/server.c:1248
+#, c-format
+msgid "%s: Server was to be spawned by uid %d but that user doesn't exist"
+msgstr "%s: Server bol spustený suid %d, ale taký používateľ neexistuje"
+
+#: daemon/server.c:1263 daemon/slave.c:2629 daemon/slave.c:3104
+#, c-format
+msgid "%s: Couldn't set groupid to %d"
+msgstr "%s: Nemôžem nastaviť groupid na %d"
+
+#: daemon/server.c:1269 daemon/slave.c:2634 daemon/slave.c:3109
+#, c-format
+msgid "%s: initgroups() failed for %s"
+msgstr "%s: initgroups() zlyhalo pre %s"
+
+#: daemon/server.c:1275 daemon/slave.c:2639 daemon/slave.c:3114
+#, c-format
+msgid "%s: Couldn't set userid to %d"
+msgstr "%s: Nemôžem nastaviť userid na %d"
+
+#: daemon/server.c:1282
+#, c-format
+msgid "%s: Couldn't set groupid to 0"
+msgstr "%s: Nemôžem nastaviť groupid na 0"
+
+#: daemon/server.c:1299
+#, c-format
+msgid "%s: Xserver not found: %s"
+msgstr "%s: Nenájdený Xserver: %s"
+
+#: daemon/server.c:1307
+#, c-format
+msgid "%s: Can't fork Xserver process!"
+msgstr "%s: Nemôžem vykonať fork pre proces Xserver"
+
+#: daemon/slave.c:313
+msgid "Can't set EGID to user GID"
+msgstr "Nepodarilo sa nastaviť EGID na GID používateľa"
+
+#: daemon/slave.c:321
+msgid "Can't set EUID to user UID"
+msgstr "Nepodarilo sa nastaviť EUID na UID používateľa"
+
+#: daemon/slave.c:1173
+msgid "Log in anyway"
+msgstr "Prihlásiť aj tak"
+
+#: daemon/slave.c:1175
+msgid ""
+"You are already logged in.  You can log in anyway, return to your previous "
+"login session, or abort this login"
+msgstr ""
+"Už ste prihlásený. Môžete sa aj tak prihlásiť, vrátiť sa k predchádzajúcemu "
+"sedeniu alebo prihlásenie zrušiť"
+
+#: daemon/slave.c:1179
+msgid "Return to previous login"
+msgstr "Vrátiť k predchádzajúcemu sedeniu"
+
+#: daemon/slave.c:1180 daemon/slave.c:1186
+msgid "Abort login"
+msgstr "Zrušiť prihlásenie"
+
+#: daemon/slave.c:1183
+msgid "You are already logged in.  You can log in anyway or abort this login"
+msgstr ""
+"Už ste prihlásený. Môžete toto prihlásenie zrušiť alebo sa prihlásiť aj tak"
+
+#: daemon/slave.c:1302
+#, fuzzy
+msgid ""
+"Could not start the X\n"
+"server (your graphical environment)\n"
+"due to some internal error.\n"
+"Please contact your system administrator\n"
+"or check your syslog to diagnose.\n"
+"In the meantime this display will be\n"
+"disabled.  Please restart gdm when\n"
+"the problem is corrected."
+msgstr ""
+"Nepodarilo sa spustiť X server\n"
+"(vaše grafické prostredie),\n"
+"pretože nastala interná chyba.\n"
+"Prosím, kontaktujte vášho systémového\n"
+"administrátora alebo skontrolujte\n"
+"súbor so záznamom.\n"
+"Zatiaľ bude tento displej\n"
+"vypnutý, po oprave problému\n"
+"reštartujte gdm."
+
+#: daemon/slave.c:1550
+#, c-format
+msgid "%s: cannot fork"
+msgstr "%s: nie je možné vykonať fork"
+
+#: daemon/slave.c:1597
+#, c-format
+msgid "%s: cannot open display %s"
+msgstr "%s: nie je možné otvoriť displej %s"
+
+#: daemon/slave.c:1748
+#, fuzzy
+msgid ""
+"Could not execute the configuration program.  Make sure its path is set "
+"correctly in the configuration file.  Attempting to start it from the "
+"default location."
+msgstr ""
+"Nie je možné spustiť konfiguračný program. Overte, že ho máte správne "
+"nastavený v konfiguračnom súbore. Pokúsim sa ho spustiť zo štandardného "
+"umiestnenia."
+
+#: daemon/slave.c:1762
+#, fuzzy
+msgid ""
+"Could not execute the configuration program.  Make sure its path is set "
+"correctly in the configuration file."
+msgstr ""
+"Nie je možné spustiť konfiguračný program. Overte, že ho máte správne "
+"nastavený v konfiguračnom súbore."
+
+#: daemon/slave.c:1924
+#, fuzzy
+msgid "You must authenticate as root to run configuration."
+msgstr ""
+"Zadajte heslo roota\n"
+"pre spustenie nastavenia."
+
+#: daemon/slave.c:2054 daemon/slave.c:2077
+#, fuzzy
+msgid ""
+"Login sound requested on non-local display or the play software cannot be "
+"run or the sound does not exist."
+msgstr ""
+"Požiadavka na prihlasovací zvuk na vzdialenom displeji, software pre "
+"zahranie nie je možné spustiť alebo zvuk neexistuje"
+
+#: daemon/slave.c:2583 daemon/slave.c:2588
+#, c-format
+msgid "%s: Can't init pipe to gdmgreeter"
+msgstr "%s: Nemôžem inicializovať rúru do privítania gdmgreeter"
+
+#: daemon/slave.c:2709
+#, fuzzy
+msgid ""
+"No servers were defined in the configuration file and XDMCP was disabled.  "
+"This can only be a configuration error.  GDM has started a single server for "
+"you.  You should log in and fix the configuration.  Note that automatic and "
+"timed logins are disabled now."
+msgstr ""
+"V konfiguračnom súbore neboli definované žiadne servery a XDMCP bol "
+"zakázaný. To musí byť chyba nastavenia. Takže som spustil server, mali by "
+"ste sa prihlásiť a opraviť nastavenie. Mimochodom, automatické a časované "
+"prihlásenia sú momentálne zakázané."
+
+#: daemon/slave.c:2723
+#, fuzzy
+msgid ""
+"Could not start the regular X server (your graphical environment) and so "
+"this is a failsafe X server.  You should log in and properly configure the X "
+"server."
+msgstr ""
+"Nie je možné spustiť normálny X server (grafické rozhranie) a preto je toto "
+"záchranný X server. Mali by ste sa prihlásiť a správne nastaviť X server."
+
+#: daemon/slave.c:2732
+#, c-format
+msgid ""
+"The specified display number was busy, so this server was started on display "
+"%s."
+msgstr "Zadané číslo displeja je zaneprázdnené, takže tento server používa %s."
+
+#: daemon/slave.c:2752
+#, fuzzy
+msgid ""
+"The greeter program appears to be crashing.\n"
+"Attempting to use a different one."
+msgstr ""
+"Vyzerá to, že program pre grafické prihlásenie padá.\n"
+"Pokúsim sa použiť iný."
+
+#. Something went wrong
+#: daemon/slave.c:2773
+#, c-format
+msgid "%s: Cannot start greeter with gtk modules: %s. Trying without modules"
+msgstr ""
+"%s: Nie je možné spustiť program pre prihlásnie pomocou gtk modulov: %s. "
+"Pokúsim sa bez modulov"
+
+#: daemon/slave.c:2780
+#, c-format
+msgid "%s: Cannot start greeter trying default: %s"
+msgstr "%s: Nie je možné spustiť privítanie, skúsim štandardné: %s"
+
+#: daemon/slave.c:2792
+msgid ""
+"Cannot start the greeter program; you will not be able to log in.  This "
+"display will be disabled.  Try logging in by other means and editing the "
+"configuration file"
+msgstr ""
+"Nie je možné spustiť privítací program a nebude možné sa prihlásiť. Tento "
+"displej bude zakázaný. Skúste sa prihlásiť inak a upravte konfiguračný súbor."
+
+#. If no greeter we really have to disable the display
+#: daemon/slave.c:2799
+#, c-format
+msgid "%s: Error starting greeter on display %s"
+msgstr "%s: Chyba pri štarte privítania na displeji %s"
+
+#: daemon/slave.c:2803
+#, c-format
+msgid "%s: Can't fork gdmgreeter process"
+msgstr "%s: Nemôžem vykonať fork pre proces gdmgreeter"
+
+#: daemon/slave.c:2888
+#, c-format
+msgid "%s: Can't open fifo!"
+msgstr "%s: Nepodarilo sa otvoriť rúru!"
+
+#: daemon/slave.c:3064
+#, c-format
+msgid "%s: Can't init pipe to gdmchooser"
+msgstr "%s: Nemôžem inicializovať rúru do privítania gdmgreeter"
+
+#: daemon/slave.c:3161
+#, fuzzy
+msgid ""
+"Cannot start the chooser program. You will probably not be able to log in.  "
+"Please contact the system administrator."
+msgstr ""
+"Nie je možné spustiť program pre výber sedenia a nebude možné sa prihlásiť. "
+"Prosím, kontaktujte administrátora systému."
+
+#: daemon/slave.c:3165
+#, c-format
+msgid "%s: Error starting chooser on display %s"
+msgstr "%s: Chyba pri štarte privítania na displeji %s"
+
+#: daemon/slave.c:3168
+#, c-format
+msgid "%s: Can't fork gdmchooser process"
+msgstr "%s: Nemôžem vykonať fork pre proces gdmchooser"
+
+#: daemon/slave.c:3464
+#, c-format
+msgid "%s: Could not open ~/.xsession-errors"
+msgstr "%s: Nemôžem otvoriť ~/.xsession-errors"
+
+#: daemon/slave.c:3599
+#, c-format
+msgid "%s: Execution of PreSession script returned > 0. Aborting."
+msgstr "%s: Vykonanie skriptu PreSession vrátilo > 0. Končím."
+
+#: daemon/slave.c:3643
+#, fuzzy, c-format
+msgid "Language %s does not exist; using %s"
+msgstr "Jazyk %s neexistuje, použijem %s"
+
+#: daemon/slave.c:3644
+msgid "System default"
+msgstr "Štandard systému"
+
+#: daemon/slave.c:3660
+#, c-format
+msgid "%s: Could not setup environment for %s. Aborting."
+msgstr "%s: Nepodarilo sa nastaviť prostredie pre %s. Končím."
+
+#: daemon/slave.c:3707
+#, c-format
+msgid "%s: setusercontext() failed for %s. Aborting."
+msgstr "%s: setusercontext() zlyhalo pre %s. Končím."
+
+#: daemon/slave.c:3713
+#, c-format
+msgid "%s: Could not become %s. Aborting."
+msgstr "%s: Nepodarila sa zmena na %s. Končím."
+
+#: daemon/slave.c:3776
+#, fuzzy, c-format
+msgid "%s: No Exec line in the session file: %s. Starting failsafe GNOME"
+msgstr ""
+"%s: Nenájdený riadok Exec v súbore sedenia: %s. Použijem záchranné sedenie "
+"GNOME."
+
+#: daemon/slave.c:3782
+#, fuzzy
+msgid ""
+"The session you selected does not look valid.  Running the GNOME failsafe "
+"session instead."
+msgstr "Vybrané sedenie asi nie je platné. Spustím záchranné sedenie GNOME."
+
+#: daemon/slave.c:3796
+#, fuzzy, c-format
+msgid ""
+"%s: Cannot find or run the base Xsession script.  Running the GNOME failsafe "
+"session instead."
+msgstr ""
+"Nie je možné nájsť albeo spustiť základný skript Xsession, spustím záchranné "
+"sedenie GNOME."
+
+#: daemon/slave.c:3802
+#, fuzzy
+msgid ""
+"Cannot find or run the base session script.  Running the GNOME failsafe "
+"session instead."
+msgstr ""
+"Nie je možné nájsť albeo spustiť základný skript Xsession, spustím záchranné "
+"sedenie GNOME."
+
+#. yaikes
+#: daemon/slave.c:3817
+#, fuzzy, c-format
+msgid "%s: gnome-session not found for a failsafe GNOME session; trying xterm"
+msgstr "%s: gnome-session nenájdený pre záchranné sedenie GNOME, skúšam xterm"
+
+#: daemon/slave.c:3822
+#, fuzzy
+msgid ""
+"Could not find the GNOME installation.  Running the \"Failsafe xterm\" "
+"session instead."
+msgstr ""
+"Nie je možné nájsť inštaláciu GNOME, pokúsim sa spustiť \"Záchranné sedenie "
+"xterm\"."
+
+#: daemon/slave.c:3830
+#, fuzzy
+msgid ""
+"This is the Failsafe GNOME session.  You will be logged into the 'Default' "
+"session of GNOME without the startup scripts being run.  This should be used "
+"to fix problems in your installation."
+msgstr ""
+"Toto je záchranné sedenie GNOME. Budete prihlásený do štandardného, sedenia "
+"GNOME bez spustenia prihlasovacích skriptov. Tento typ sedenia je určený pre "
+"prípady, keď máte problémy s inštaláciou."
+
+#: daemon/slave.c:3845
+msgid "Cannot find \"xterm\" to start a failsafe session."
+msgstr "Nie je možné nájsť \"xterm\" pre spustenie záchranného sedenia."
+
+#: daemon/slave.c:3858
+msgid ""
+"This is the Failsafe xterm session.  You will be logged into a terminal "
+"console so that you may fix your system if you cannot log in any other way.  "
+"To exit the terminal emulator, type 'exit' and an enter into the window."
+msgstr ""
+"Toto je záchranné sedenie xterm. Budete prihlásený do terminálu, takže "
+"budete môcť opraviť váš systém v prípade, že sa nemôžete inak prihlásiť. Pre "
+"ukončenie terminálu zadajte príkaz 'exit'."
+
+#: daemon/slave.c:3885
+#, c-format
+msgid "%s: User not allowed to log in"
+msgstr "%s: Používateľ nemá dovolené prihlásiť sa"
+
+#: daemon/slave.c:3888
+msgid "The system administrator has disabled your account."
+msgstr "Administrátor systému vám zakázal použitie tohto účtu."
+
+#: daemon/slave.c:3919
+msgid "Error! Unable to set executable context."
+msgstr "Chyba počas nastavenia kontextu spúšťania."
+
+#. will go to .xsession-errors
+#: daemon/slave.c:3927 daemon/slave.c:3932
+#, c-format
+msgid "%s: Could not exec %s %s %s"
+msgstr "%s: Nemôžem spustiť %s %s %s"
+
+#. we can't really be any more specific
+#: daemon/slave.c:3943
+msgid "Cannot start the session due to some internal error."
+msgstr "Nie je možné spustiť sedenie kvôli internej chybe."
+
+#: daemon/slave.c:3997
+#, c-format
+msgid "%s: User passed auth but getpwnam(%s) failed!"
+msgstr "%s: Používateľ bol overený, ale getpwnam(%s) zlyhalo!"
+
+#: daemon/slave.c:4010
+#, c-format
+msgid "%s: Execution of PostLogin script returned > 0. Aborting."
+msgstr "%s: Vykonanie skriptu PostLogin vrátilo > 0. Končím."
+
+#: daemon/slave.c:4032
+#, c-format
+msgid ""
+"Your home directory is listed as:\n"
+"'%s'\n"
+"but it does not appear to exist.  Do you want to log in with the / (root) "
+"directory as your home directory?\n"
+"\n"
+"It is unlikely anything will work unless you use a failsafe session."
+msgstr ""
+"Váš domovský priečinok je:\n"
+"'%s',\n"
+"ale vyzerá, že neexistuje. Chcete sa prihlásiť s tým, že ako váš domovský "
+"priečinok sa použije koreňový priečinok (/)?\n"
+"\n"
+"Asi nebude nič fungovať okrem prípadu, že použijete záchranné sedenie."
+
+#: daemon/slave.c:4044
+#, c-format
+msgid "%s: Home directory for %s: '%s' does not exist!"
+msgstr "%s: Domovský priečinok pre %s: '%s' neexistuje!"
+
+#: daemon/slave.c:4123
+msgid ""
+"Your $HOME/.dmrc file has incorrect permissions and is being ignored.  This "
+"prevents the default session and language from being saved.  File sould be "
+"owned by user and have 644 permissions."
+msgstr ""
+
+#: daemon/slave.c:4249
+msgid ""
+"GDM could not write to your authorization file.  This could mean that you "
+"are out of disk space or that your home directory could not be opened for "
+"writing.  In any case, it is not possible to log in.  Please contact your "
+"system administrator"
+msgstr ""
+"GDM nemohol zapísať váš autorizačný súbor. Možno to znamená, že máte "
+"nedostatok miesta na disku, alebo že nie je možné otvoriť váš domovský "
+"priečinok na zápis. V každom prípade, nie je možné vás prihlásiť. Prosím, "
+"kontaktujte administrátora systému."
+
+#: daemon/slave.c:4325
+#, c-format
+msgid "%s: Error forking user session"
+msgstr "%s: Chyba pri forku používateľského sedenia"
+
+#: daemon/slave.c:4406
+msgid ""
+"Your session only lasted less than 10 seconds.  If you have not logged out "
+"yourself, this could mean that there is some installation problem or that "
+"you may be out of diskspace.  Try logging in with one of the failsafe "
+"sessions to see if you can fix this problem."
+msgstr ""
+"Vaše sedenie trvalo menej ako 10 sekúnd. Ak ste sa sami neodhlásili, možno "
+"to znamená, že máte nejaký problém s inštaláciou, alebo máte nedostatok "
+"miesta na disku. Skúste sa prihlásiť pomocou niektorého zo záchranných "
+"sedení, či sa vám nepodarí problém vyriešiť."
+
+#: daemon/slave.c:4414
+msgid "View details (~/.xsession-errors file)"
+msgstr "Zobraziť detaily (súbor ~/.xsession-errors)"
+
+#: daemon/slave.c:4557
+msgid "GDM detected a shutdown or reboot in progress."
+msgstr "GDM zachytil, že prebieha reštart alebo vypnutie počítača."
+
+#: daemon/slave.c:4651
+#, fuzzy, c-format
+msgid "Ping to %s failed; whacking display!"
+msgstr "Ping na %s zlyhal, zabitý displej!"
+
+#: daemon/slave.c:4922
+#, c-format
+msgid "%s: Fatal X error - Restarting %s"
+msgstr "%s: Závažná chyba X  - Reštartujem %s"
+
+#: daemon/slave.c:4991
+msgid ""
+"Login sound requested on non-local display or the play software cannot be "
+"run or the sound does not exist"
+msgstr ""
+"Požiadavka na prihlasovací zvuk na vzdialenom displeji, software pre "
+"zahranie nie je možné spustiť alebo zvuk neexistuje"
+
+#: daemon/slave.c:5347
+#, c-format
+msgid "%s: Failed starting: %s"
+msgstr "%s: Zlyhal štart: %s"
+
+#: daemon/slave.c:5354 daemon/slave.c:5493
+#, c-format
+msgid "%s: Can't fork script process!"
+msgstr "%s: Nemôžem vykonať fork pre skript!"
+
+#: daemon/slave.c:5448
+#, c-format
+msgid "%s: Failed creating pipe"
+msgstr "%s: Nie je možné vytvoriť rúru"
+
+#: daemon/slave.c:5487
+#, c-format
+msgid "%s: Failed executing: %s"
+msgstr "%s: Zlyhalo spustenie: %s"
+
+#: daemon/verify-crypt.c:75 daemon/verify-pam.c:1032 daemon/verify-shadow.c:76
+msgid ""
+"\n"
+"Incorrect username or password.  Letters must be typed in the correct case."
+msgstr ""
+"\n"
+"Neplatné meno alebo heslo. Veľkosť písmen sa rozlišuje."
+
+#: daemon/verify-crypt.c:80 daemon/verify-pam.c:1042 daemon/verify-shadow.c:81
+msgid "Please make sure the Caps Lock key is not enabled."
+msgstr "Skontrolujte, že nemáte zapnutý Caps Lock."
+
+#: daemon/verify-crypt.c:127 daemon/verify-pam.c:441
+#: daemon/verify-shadow.c:126 gui/gdmlogin.c:3129
+msgid "Please enter your username"
+msgstr "Prosím, zadajte vaše používateľské meno"
+
+#. login: is whacked always translate to Username:
+#: daemon/verify-crypt.c:128 daemon/verify-pam.c:341 daemon/verify-pam.c:342
+#: daemon/verify-pam.c:343 daemon/verify-pam.c:428 daemon/verify-pam.c:787
+#: daemon/verify-shadow.c:127 gui/gdmlogin.c:1294 gui/gdmlogin.c:1308
+#: gui/gdmlogin.c:1937 gui/gdmlogin.c:2444 gui/greeter/greeter.c:372
+#: gui/greeter/greeter_parser.c:1125
+msgid "Username:"
+msgstr "Používateľské meno:"
+
+#: daemon/verify-crypt.c:166 daemon/verify-pam.c:344 daemon/verify-pam.c:345
+#: daemon/verify-pam.c:489 daemon/verify-shadow.c:184 gui/gdmlogin.c:1970
+msgid "Password:"
+msgstr "Heslo:"
+
+#: daemon/verify-crypt.c:184 daemon/verify-crypt.c:198
+#: daemon/verify-shadow.c:202 daemon/verify-shadow.c:216
+#, c-format
+msgid "Couldn't authenticate user \"%s\""
+msgstr "Nemôžem overiť používateľa \"%s\""
+
+#: daemon/verify-crypt.c:211 daemon/verify-pam.c:883
+#: daemon/verify-shadow.c:229
+#, c-format
+msgid "Root login disallowed on display '%s'"
+msgstr "Prihlásenie ako root je zakázané na displeji '%s'"
+
+#: daemon/verify-crypt.c:213 daemon/verify-shadow.c:231
+msgid "The system administrator is not allowed to login from this screen"
+msgstr "Administrátor systému sa nesmie pomocou tejto obrazovky prihlásiť"
+
+#: daemon/verify-crypt.c:229 daemon/verify-crypt.c:253
+#: daemon/verify-shadow.c:247 daemon/verify-shadow.c:271
+#, c-format
+msgid "User %s not allowed to log in"
+msgstr "Používateľ %s nemá dovolené prihlásiť sa"
+
+#: daemon/verify-crypt.c:231 daemon/verify-crypt.c:255 daemon/verify-pam.c:929
+#: daemon/verify-pam.c:1213 daemon/verify-shadow.c:249
+#: daemon/verify-shadow.c:273
+msgid ""
+"\n"
+"The system administrator has disabled your account."
+msgstr ""
+"\n"
+"Administrátor systému vám zakázal použitie tohto účtu."
+
+#: daemon/verify-crypt.c:278 daemon/verify-crypt.c:416 daemon/verify-pam.c:947
+#: daemon/verify-pam.c:1230 daemon/verify-shadow.c:296
+#: daemon/verify-shadow.c:434
+#, c-format
+msgid "Cannot set user group for %s"
+msgstr "Nepodarilo sa nastaviť skupinu pre %s"
+
+#: daemon/verify-crypt.c:280 daemon/verify-crypt.c:419 daemon/verify-pam.c:949
+#: daemon/verify-pam.c:1233 daemon/verify-shadow.c:298
+#: daemon/verify-shadow.c:437
+#, fuzzy
+msgid ""
+"\n"
+"Cannot set your user group; you will not be able to log in. Please contact "
+"your system administrator."
+msgstr ""
+"\n"
+"Nie je možné nastaviť skupinu a preto nebude možné vaše prihlásenie. Prosím, "
+"kontaktujte administrátora systému."
+
+#: daemon/verify-crypt.c:291 daemon/verify-crypt.c:364
+#: daemon/verify-shadow.c:309 daemon/verify-shadow.c:383
+#, c-format
+msgid "Password of %s has expired"
+msgstr "Platnosť hesla %s vypršala"
+
+#: daemon/verify-crypt.c:293 daemon/verify-shadow.c:311
+msgid ""
+"You are required to change your password.\n"
+"Please choose a new one."
+msgstr ""
+"Musíte si okamžite zmeniť heslo.\n"
+"Prosím, vyberte si nové."
+
+#: daemon/verify-crypt.c:304 daemon/verify-shadow.c:322
+#, fuzzy
+msgid ""
+"\n"
+"Cannot change your password; you will not be able to log in. Please try "
+"again later or contact your system administrator."
+msgstr ""
+"\n"
+"Nie je možné zmeniť heslo. Preto nebude možné vaše prihlásenie. Prosím, "
+"kontaktujte administrátora systému alebo to skúste neskôr."
+
+#: daemon/verify-crypt.c:347 daemon/verify-crypt.c:355
+#: daemon/verify-shadow.c:366 daemon/verify-shadow.c:374
+#, fuzzy
+msgid ""
+"Your password has been changed but you may have to change it again. Please "
+"try again later or contact your system administrator."
+msgstr ""
+"Vaše heslo je zmenené, ale možno ho budete musieť zmeniť znovu. Prosím, "
+"skúste to neskôr alebo sa spojte s vašim administrátorom."
+
+#: daemon/verify-crypt.c:366 daemon/verify-shadow.c:385
+msgid ""
+"Your password has expired.\n"
+"Only a system administrator can now change it"
+msgstr ""
+"Platnosť vašeho hesla vypršala.\n"
+"Teraz ho môže zmeniť iba administrátor systému"
+
+#: daemon/verify-crypt.c:373 daemon/verify-shadow.c:392
+msgid "Internal error on passwdexpired"
+msgstr "Interná chyba pri vypršaní platnosti hesla"
+
+#: daemon/verify-crypt.c:375 daemon/verify-shadow.c:394
+#, fuzzy
+msgid ""
+"An internal error occurred. You will not be able to log in.\n"
+"Please try again later or contact your system administrator."
+msgstr ""
+"Nastala interná chyba. Preto nebude možné vaše prihlásenie.\n"
+"Prosím, kontaktujte administrátora systému alebo to skúste neskôr."
+
+#: daemon/verify-crypt.c:411 daemon/verify-shadow.c:429
+#, c-format
+msgid "Cannot get passwd structure for %s"
+msgstr "Nepodarilo sa získať štruktúru passwd pre %s"
+
+#: daemon/verify-pam.c:346
+msgid "You are required to change your password immediately (password aged)"
+msgstr "Musíte si okamžite zmeniť heslo (je príliš staré)"
+
+#: daemon/verify-pam.c:347
+msgid "You are required to change your password immediately (root enforced)"
+msgstr "Musíte si okamžite zmeniť heslo (vynútená zmena administrátorom)"
+
+#: daemon/verify-pam.c:348
+msgid "Your account has expired; please contact your system administrator"
+msgstr ""
+"Platnosť vášho účtu vypršala. Prosím, kontaktujte administrátora systému."
+
+#: daemon/verify-pam.c:349
+msgid "No password supplied"
+msgstr "Nezadané heslo"
+
+#: daemon/verify-pam.c:350
+msgid "Password unchanged"
+msgstr "Heslo nezmenené"
+
+#: daemon/verify-pam.c:351
+msgid "Can not get username"
+msgstr "Nie je možné zistiť používateľské meno"
+
+#: daemon/verify-pam.c:352
+msgid "Retype new UNIX password:"
+msgstr "Zadajte znovu heslo:"
+
+#: daemon/verify-pam.c:353
+msgid "Enter new UNIX password:"
+msgstr "Zadajte nové heslo:"
+
+#: daemon/verify-pam.c:354
+msgid "(current) UNIX password:"
+msgstr "(Aktuálne) heslo:"
+
+#: daemon/verify-pam.c:355
+msgid "Error while changing NIS password."
+msgstr "Chyba pri zmene hesla NIS."
+
+#: daemon/verify-pam.c:356
+msgid "You must choose a longer password"
+msgstr "Musíte vybrať dlhšie heslo"
+
+#: daemon/verify-pam.c:357
+msgid "Password has been already used. Choose another."
+msgstr "Toto heslo ste už použili. Vyberte iné."
+
+#: daemon/verify-pam.c:358
+msgid "You must wait longer to change your password"
+msgstr "Pred zmenou hesla musíte počkať dlhšie"
+
+#: daemon/verify-pam.c:359
+msgid "Sorry, passwords do not match"
+msgstr "Ľutujem, heslá nie sú rovnaké"
+
+#: daemon/verify-pam.c:653
+msgid "Cannot setup pam handle with null display"
+msgstr "Nepodarilo sa nastaviť pam s displejom null"
+
+#: daemon/verify-pam.c:670
+#, c-format
+msgid "Unable to establish service %s: %s\n"
+msgstr "Nepodarilo sa vytvoriť službu %s: %s\n"
+
+#: daemon/verify-pam.c:683
+#, c-format
+msgid "Can't set PAM_TTY=%s"
+msgstr "Nemôžem nastaviť PAM_TTY=%s"
+
+#: daemon/verify-pam.c:693
+#, c-format
+msgid "Can't set PAM_RHOST=%s"
+msgstr "Nemôžem nastaviť PAM_RHOST=%s"
+
+#. #endif
+#. PAM_FAIL_DELAY
+#. is not really an auth problem, but it will
+#. pretty much look as such, it shouldn't really
+#. happen
+#: daemon/verify-pam.c:840 daemon/verify-pam.c:858 daemon/verify-pam.c:1152
+#: daemon/verify-pam.c:1164
+msgid "Couldn't authenticate user"
+msgstr "Nemôžem prihlásiť používateľa"
+
+#: daemon/verify-pam.c:886
+msgid ""
+"\n"
+"The system administrator is not allowed to login from this screen"
+msgstr ""
+"\n"
+"Administrátor systému vám zakázal prihlásenie z tejto obrazovky."
+
+#: daemon/verify-pam.c:910 daemon/verify-pam.c:1194
+#, c-format
+msgid "Authentication token change failed for user %s"
+msgstr "Zmena overovacieho tokenu zlyhala pre používateľa %s"
+
+#: daemon/verify-pam.c:912 daemon/verify-pam.c:1197
+msgid ""
+"\n"
+"The change of the authentication token failed. Please try again later or "
+"contact the system administrator."
+msgstr ""
+"\n"
+"Zmena overovacieho tokenu zlyhala. Prosím, skúste to neskôr alebo sa spojte "
+"s vašim administrátorom."
+
+#: daemon/verify-pam.c:927 daemon/verify-pam.c:1210
+#, c-format
+msgid "User %s no longer permitted to access the system"
+msgstr "Používateľ %s už nemá povolený prístup k systému"
+
+#: daemon/verify-pam.c:933 daemon/verify-pam.c:1216
+#, c-format
+msgid "User %s not permitted to gain access at this time"
+msgstr "Používateľ %s nemá momentálne povolený prístup"
+
+#: daemon/verify-pam.c:935
+msgid ""
+"\n"
+"The system administrator has disabled access to the system temporarily."
+msgstr ""
+"\n"
+"Administrátor systému vám dočasne zakázal použitie tohto účtu."
+
+#: daemon/verify-pam.c:940 daemon/verify-pam.c:1223
+#, c-format
+msgid "Couldn't set acct. mgmt for %s"
+msgstr "Nemôžem nastaviť acct. mgmt pre %s"
+
+#: daemon/verify-pam.c:968 daemon/verify-pam.c:1253
+#, c-format
+msgid "Couldn't set credentials for %s"
+msgstr "Nemôžem nastaviť poverenia pre %s"
+
+#: daemon/verify-pam.c:982 daemon/verify-pam.c:1268
+#, c-format
+msgid "Couldn't open session for %s"
+msgstr "Nemôžem otvoriť sedenie pre %s"
+
+#: daemon/verify-pam.c:1036
+msgid ""
+"\n"
+"Authentication failed.  Letters must be typed in the correct case."
+msgstr ""
+"\n"
+"Overenie zlyhalo. Veľkosť písmen sa rozlišuje."
+
+#: daemon/verify-pam.c:1052 daemon/verify-pam.c:1155 daemon/verify-pam.c:1167
+msgid "Authentication failed"
+msgstr "Overenie zlyhalo"
+
+#: daemon/verify-pam.c:1121
+msgid "Automatic login"
+msgstr "Automatické prihlásenie"
+
+#: daemon/verify-pam.c:1219
+#, fuzzy
+msgid ""
+"\n"
+"The system administrator has disabled your access to the system temporarily."
+msgstr ""
+"\n"
+"Administrátor systému vám dočasne zakázal použitie tohto účtu."
+
+#: daemon/verify-pam.c:1433 daemon/verify-pam.c:1435
+msgid "Can't find PAM configuration for gdm."
+msgstr "Nepodarilo sa nájsť konfiguračný súbor PAM pre gdm."
+
+#: daemon/xdmcp.c:375
+#, c-format
+msgid "%s: Could not get server hostname: %s!"
+msgstr "%s: Nemôžem získať meno hostiteľa serveru: %s!"
+
+#: daemon/xdmcp.c:400
+#, c-format
+msgid "%s: Could not create socket!"
+msgstr "%s: Nemôžem vytvoriť soket."
+
+#: daemon/xdmcp.c:493
+#, c-format
+msgid "%s: Could not bind to XDMCP socket!"
+msgstr "%s: Nemôžem pripojiť soket XDMCP"
+
+#: daemon/xdmcp.c:565
+#, c-format
+msgid "%s: Could not create XDMCP buffer!"
+msgstr "%s: Nemôžem vytvoriť XDMCP bufer!"
+
+#: daemon/xdmcp.c:571
+#, c-format
+msgid "%s: Could not read XDMCP header!"
+msgstr "%s: Nemôžem prečítať XDMCP hlavičku!"
+
+#: daemon/xdmcp.c:578
+#, c-format
+msgid "%s: Incorrect XDMCP version!"
+msgstr "%s: Nesprávna verzia XDMCP!"
+
+#: daemon/xdmcp.c:658 daemon/xdmcp.c:665
+#, c-format
+msgid "%s: Unknown opcode from host %s"
+msgstr "%s: Neznámy kód voľby z hostiteľa %s"
+
+#: daemon/xdmcp.c:699 daemon/xdmcp.c:1144
+#, c-format
+msgid "%s: Could not extract authlist from packet"
+msgstr "%s: Nemôžem získať authlist z paketu"
+
+#: daemon/xdmcp.c:715 daemon/xdmcp.c:1164
+#, c-format
+msgid "%s: Error in checksum"
+msgstr "%s: Chyba v kontrolnom súčte"
+
+#: daemon/xdmcp.c:1127
+#, c-format
+msgid "%s: Could not read display address"
+msgstr "%s: Nemôžem prečítať adresu displeja"
+
+#: daemon/xdmcp.c:1135
+#, c-format
+msgid "%s: Could not read display port number"
+msgstr "%s: Nemôžem prečítať číslo portu displeja"
+
+#: daemon/xdmcp.c:1199 daemon/xdmcp.c:1223
+#, c-format
+msgid "%s: Bad address"
+msgstr "%s: Neplatná adresa"
+
+#: daemon/xdmcp.c:1382 daemon/xdmcp.c:1389
+#, c-format
+msgid "Denied XDMCP query from host %s"
+msgstr "Odmietnutá otázka XDMCP od hostiteľa %s"
+
+#: daemon/xdmcp.c:1615 daemon/xdmcp.c:1622
+#, c-format
+msgid "%s: Got REQUEST from banned host %s"
+msgstr "%s: Prijatý REQUEST zo zakázaného hostiteľa %s"
+
+#: daemon/xdmcp.c:1634 daemon/xdmcp.c:2007 daemon/xdmcp.c:2417
+#, c-format
+msgid "%s: Could not read Display Number"
+msgstr "%s: Nemôžem prečítať číslo displeja"
+
+#: daemon/xdmcp.c:1641
+#, c-format
+msgid "%s: Could not read Connection Type"
+msgstr "%s: Nemôžem prečítať typ spojenia"
+
+#: daemon/xdmcp.c:1648
+#, c-format
+msgid "%s: Could not read Client Address"
+msgstr "%s: Nemôžem prečítať adresu klienta"
+
+#: daemon/xdmcp.c:1656
+#, c-format
+msgid "%s: Could not read Authentication Names"
+msgstr "%s: Nemôžem prečítať overovacie mená"
+
+#: daemon/xdmcp.c:1665
+#, c-format
+msgid "%s: Could not read Authentication Data"
+msgstr "%s: Nemôžem prečítať overovacie dáta"
+
+#: daemon/xdmcp.c:1675
+#, c-format
+msgid "%s: Could not read Authorization List"
+msgstr "%s: Nemôžem prečítať overovací zoznam"
+
+#: daemon/xdmcp.c:1692
+#, c-format
+msgid "%s: Could not read Manufacturer ID"
+msgstr "%s: Nemôžem prečítať ID výrobcu"
+
+#: daemon/xdmcp.c:1718 daemon/xdmcp.c:1725
+#, c-format
+msgid "%s: Failed checksum from %s"
+msgstr "%s: Chybný kontrolný súčet pre %s"
+
+#: daemon/xdmcp.c:1983 daemon/xdmcp.c:1990
+#, c-format
+msgid "%s: Got Manage from banned host %s"
+msgstr "%s: Prijaté Manage zo zakázaného hostiteľa %s"
+
+#: daemon/xdmcp.c:2000 daemon/xdmcp.c:2424
+#, c-format
+msgid "%s: Could not read Session ID"
+msgstr "%s: Nemôžem prečítať ID sedenia"
+
+#: daemon/xdmcp.c:2014
+#, c-format
+msgid "%s: Could not read Display Class"
+msgstr "%s: Nemôžem prečítať triedu displeja"
+
+#: daemon/xdmcp.c:2135 daemon/xdmcp.c:2142 daemon/xdmcp.c:2154
+#: daemon/xdmcp.c:2264 daemon/xdmcp.c:2271 daemon/xdmcp.c:2283
+#, c-format
+msgid "%s: Could not read address"
+msgstr "%s: Nemôžem prečítať adresu"
+
+#: daemon/xdmcp.c:2394 daemon/xdmcp.c:2408
+#, c-format
+msgid "%s: Got KEEPALIVE from banned host %s"
+msgstr "%s: Prijaté KEEPALIVE zo zakázaného hostiteľa %s"
+
+#: daemon/xdmcp.c:2756
+#, c-format
+msgid ""
+"%s: Failed to run '%s --display %s --display-authfile %s --to %s --to-"
+"authfile %s': %s"
+msgstr ""
+
+#: daemon/xdmcp.c:2791 daemon/xdmcp.c:2798 daemon/xdmcp.c:2804
+#: daemon/xdmcp.c:2810
+#, c-format
+msgid "%s: No XDMCP support"
+msgstr "%s: XDMCP nepodporovaný"
+
+#: gui/gdmXnestchooser.c:167 gui/gdmXnestchooser.c:174
+msgid "Xnest command line"
+msgstr "Príkazový riadok Xnest"
+
+#: gui/gdmXnestchooser.c:167 gui/gdmXnestchooser.c:174
+msgid "STRING"
+msgstr "REŤAZEC"
+
+#: gui/gdmXnestchooser.c:168 gui/gdmXnestchooser.c:175
+msgid "Extra options for Xnest"
+msgstr "Extra možnosti pre Xnest"
+
+#: gui/gdmXnestchooser.c:168 gui/gdmXnestchooser.c:175
+msgid "OPTIONS"
+msgstr "MOŽNOSTI"
+
+#: gui/gdmXnestchooser.c:169 gui/gdmXnestchooser.c:179
+msgid "Run in background"
+msgstr "Spustiť na pozadí"
+
+#: gui/gdmXnestchooser.c:176
+msgid "Just run Xnest, no query (no chooser)"
+msgstr "Jednoducho spustiť Xnest, bez otázok (žiadny výber)"
+
+#: gui/gdmXnestchooser.c:177
+msgid "Do direct query instead of indirect (chooser)"
+msgstr "Priama otázka namiesto nepriamej (výber)"
+
+#: gui/gdmXnestchooser.c:178
+msgid "Run broadcast instead of indirect (chooser)"
+msgstr "Spustiť broadcast namiesto nepriamej otázky (výber)"
+
+#: gui/gdmXnestchooser.c:180
+msgid "Don't check for running gdm"
+msgstr "Nekontrolovať na bežiace gdm"
+
+#. markup
+#: gui/gdmXnestchooser.c:523
+msgid "Xnest doesn't exist."
+msgstr "Xnest neexistuje."
+
+#: gui/gdmXnestchooser.c:525
+msgid "Please ask your system administrator to install it."
+msgstr "Prosím, požiadajte administrátora, aby ho nainštaloval."
+
+#. markup
+#: gui/gdmXnestchooser.c:551
+msgid "Indirect XDMCP is not enabled"
+msgstr "Nepriame XDMCP nie je povolené"
+
+#: gui/gdmXnestchooser.c:553 gui/gdmXnestchooser.c:574
+msgid ""
+"Please ask your system administrator to enable it in the GDM configurator "
+"program."
+msgstr ""
+"Prosím, požiadajte administrátora, aby ho povolil v programe pre nastavenie "
+"GDM."
+
+#. markup
+#: gui/gdmXnestchooser.c:572
+msgid "XDMCP is not enabled"
+msgstr "XDMCP nie je povolené"
+
+#. markup
+#: gui/gdmXnestchooser.c:608
+msgid "GDM is not running"
+msgstr "GDM nebeží."
+
+#: gui/gdmXnestchooser.c:610
+msgid "Please ask your system administrator to start it."
+msgstr "Prosím, požiadajte administrátora, aby ho spustil."
+
+#. markup
+#: gui/gdmXnestchooser.c:627
+msgid "Could not find a free display number"
+msgstr "Nie je možné nájsť voľné číslo displeja"
+
+#: gui/gdmchooser.c:80
+msgid "Please wait: scanning local network..."
+msgstr "Prosím, čakajte: prechádzam lokálnu sieť..."
+
+#: gui/gdmchooser.c:81
+msgid "No serving hosts were found."
+msgstr "Žiadni hostitelia nenájdení."
+
+#: gui/gdmchooser.c:82
+msgid "Choose a ho_st to connect to:"
+msgstr "Vyberte _hostiteľa, ku ktorému sa chcete pripojiť:"
+
+#. markup
+#: gui/gdmchooser.c:659
+msgid "Cannot connect to remote server"
+msgstr "Nie je možné pripojiť s k vzdialenému serveru"
+
+#: gui/gdmchooser.c:660
+#, c-format
+msgid ""
+"The host \"%s\" is not willing to support a login session right now.  Please "
+"try again later."
+msgstr ""
+"Hostiteľ \"%s\" nechce momentálne podporovať prihlásenie. Prosím, skúste to "
+"neskôr."
+
+#. markup
+#: gui/gdmchooser.c:1284
+msgid "Did not receive response from server"
+msgstr "Neprijatá odpoveď od serveru"
+
+#: gui/gdmchooser.c:1285
+#, c-format
+msgid ""
+"Did not receive any response from host \"%s\" in %d seconds.  Perhaps the "
+"host is not turned on, or is not willing to support a login session right "
+"now.  Please try again later."
+msgstr ""
+"Od hostiteľa \"%s\" neprišla za %d sekúnd odpoveď. Asi nie je zapnutý alebo "
+"momentálne odmieta prihlásenie. Prosím, skúste to neskôr."
+
+#: gui/gdmchooser.c:1391
+msgid "Cannot find host"
+msgstr "Nie možné nájsť hostiteľa"
+
+#: gui/gdmchooser.c:1392
+#, fuzzy, c-format
+msgid "Cannot find the host \"%s\". Perhaps you have mistyped it."
+msgstr "Nie je možné nájsť hostiteľa \"%s\", možno ste ho nesprávne zadali."
+
+#: gui/gdmchooser.c:1678
+msgid ""
+"The main area of this application shows the hosts on the local network that "
+"have \"XDMCP\" enabled. This allows users to login remotely to other "
+"machines as if they were logged on using the console.\n"
+"\n"
+"You can rescan the network for new hosts by clicking \"Refresh\".  When you "
+"have selected a host click \"Connect\" to open a session to that machine."
+msgstr ""
+"Hlavná časť tejto aplikácie zobrazuje hostiteľov na lokálnej sieti,\n"
+"ktorí majú povolené \"XDMCP\". Tento protokol umožňuje prihlásenie\n"
+"používateľov vzdialene na iné počítače, akoby boli na konzoli.\n"
+"\n"
+"Stlačením 'aktualizovať' môžete skúsiť znovu nájsť všetkých hostiteľov.\n"
+"Po výbere hostiteľa stlačte \"Pripojiť\" pre otvorenie sedenia na danom "
+"počítači."
+
+#: gui/gdmchooser.c:1725
+#, c-format
+msgid "Can't open default host icon: %s"
+msgstr "Nemôžem otvoriť štandardnú ikonu hostiteľa: %s"
+
+#: gui/gdmchooser.c:1950 gui/gdmlogin.c:3778 gui/greeter/greeter.c:1279
+#: gui/greeter/greeter.c:1286
+msgid "Could not set signal mask!"
+msgstr "Nemôžem nastaviť masku signálov!"
+
+#: gui/gdmchooser.c:1956
+msgid "Socket for xdm communication"
+msgstr "Soket pre komunikáciu xdm"
+
+#: gui/gdmchooser.c:1956
+msgid "SOCKET"
+msgstr "SOKET"
+
+#: gui/gdmchooser.c:1959
+msgid "Client address to return in response to xdm"
+msgstr "Adresa klienta vrátená ako odpoveď xdm"
+
+#: gui/gdmchooser.c:1959
+msgid "ADDRESS"
+msgstr "ADRESA"
+
+#: gui/gdmchooser.c:1962
+msgid "Connection type to return in response to xdm"
+msgstr "Typ spojenia vrátený ako odpoveď xdm"
+
+#: gui/gdmchooser.c:1962
+msgid "TYPE"
+msgstr "TYP"
+
+#. markup
+#: gui/gdmchooser.c:2091
+msgid "Cannot run chooser"
+msgstr "Nie je možný výber sedenia"
+
+#: gui/gdmchooser.c:2092
+#, fuzzy, c-format
+msgid ""
+"The chooser version (%s) does not match the daemon version (%s).  You have "
+"probably just upgraded gdm.  Please restart the gdm daemon or the computer."
+msgstr ""
+"Verzia výberu sedenia (%s) neodpovedá verzii démona (%s). Asi ste "
+"aktualizovali iba gdm. Prosím, reštartujte démona gdm alebo celý počítač."
+
+#. EOF
+#: gui/gdmchooser.glade.h:1 gui/gdmsetup.glade.h:3
+msgid "*"
+msgstr "*"
+
+#: gui/gdmchooser.glade.h:2
+msgid "A_dd host: "
+msgstr "P_ridať hostiteľa: "
+
+#: gui/gdmchooser.glade.h:3
+msgid "C_onnect"
+msgstr "_Pripojiť"
+
+#: gui/gdmchooser.glade.h:4
+msgid "Exit the application"
+msgstr "Ukončí aplikáciu"
+
+#: gui/gdmchooser.glade.h:5
+msgid "GDM Host Chooser"
+msgstr "GDM Výber hostiteľa"
+
+#: gui/gdmchooser.glade.h:6
+msgid "How to use this application"
+msgstr "Ako používať túto aplikáciu"
+
+#: gui/gdmchooser.glade.h:7
+msgid "Open a session to the selected host"
+msgstr "Otvorí sedenie na vybranom hostiteľovi"
+
+#: gui/gdmchooser.glade.h:8
+msgid "Probe the network"
+msgstr "Vyskúšať sieť"
+
+#: gui/gdmchooser.glade.h:9
+msgid "Query and add this host to the above list"
+msgstr "Overiť a pridať tohto hostiteľa do zoznamu hore"
+
+#: gui/gdmchooser.glade.h:10
+msgid "Status"
+msgstr "Stav"
+
+#: gui/gdmchooser.glade.h:11 gui/gdmsetup.glade.h:107
+msgid "_Add"
+msgstr "_Pridať"
+
+#. markup
+#: gui/gdmcomm.c:406 gui/gdmphotosetup.c:76
+msgid "GDM (The GNOME Display Manager) is not running."
+msgstr "GDM (Správca displeja GNOME) nebeží."
+
+#: gui/gdmcomm.c:409 gui/gdmphotosetup.c:79
+msgid ""
+"You might in fact be using a different display manager, such as KDM (KDE "
+"Display Manager) or xdm."
+msgstr ""
+"Možno používate iného správcu prihlásenia, ako je KDM (Správca displeja KDE) "
+"alebo xdm."
+
+#: gui/gdmcomm.c:412 gui/gdmphotosetup.c:82
+msgid ""
+"If you still wish to use this feature, either start GDM yourself or ask your "
+"system administrator to start GDM."
+msgstr ""
+"Ak aj tak chcete túto funkciu používať, spustite GDB alebo požiadajte "
+"administrátora, aby ho spustil."
+
+#. markup
+#: gui/gdmcomm.c:434 gui/gdmflexiserver.c:697
+msgid "Cannot communicate with GDM (The GNOME Display Manager)"
+msgstr "Komunikácia s GDM (Správca displeja GNOME) nie je možná."
+
+#: gui/gdmcomm.c:437 gui/gdmflexiserver.c:700
+msgid "Perhaps you have an old version of GDM running."
+msgstr "Možno používate starú verziu."
+
+#: gui/gdmcomm.c:454 gui/gdmcomm.c:457
+#, fuzzy
+msgid "Cannot communicate with gdm. Perhaps you have an old version running."
+msgstr "Komunikácia s gdm nie je možná, možno používate starú verziu."
+
+#: gui/gdmcomm.c:460
+msgid "The allowed limit of flexible X servers reached."
+msgstr "Dosiahnutý povolený limit flexibilných X serverov."
+
+#: gui/gdmcomm.c:462
+msgid "There were errors trying to start the X server."
+msgstr "Nastali chyby pri pokuse o spustenie X serveru."
+
+#: gui/gdmcomm.c:464
+msgid "The X server failed.  Perhaps it is not configured well."
+msgstr "X server zlyhal. Možno nie je správne nastavený."
+
+#: gui/gdmcomm.c:467
+msgid "Too many X sessions running."
+msgstr "Príliš veľa bežiacich sedení."
+
+#: gui/gdmcomm.c:469
+msgid ""
+"The nested X server (Xnest) cannot connect to your current X server.  You "
+"may be missing an X authorization file."
+msgstr ""
+"Vnorený X server (Xnest) sa nemôže spojiť s vaších aktuálnym X serverom. "
+"Možno chýba prihlasovací súbor X."
+
+#: gui/gdmcomm.c:474
+msgid ""
+"The nested X server (Xnest) is not available, or gdm is badly configured.\n"
+"Please install the Xnest package in order to use the nested login."
+msgstr ""
+"Vnorený X server (Xnest) nie je k dispozícii, alebo nie je správne nastavený "
+"gdm.\n"
+"Prosím, nainštalujte balík Xnset, aby ste mohli používať vnorené prihlásenie."
+
+#: gui/gdmcomm.c:479
+#, fuzzy
+msgid "The X server is not available. Gdm may be misconfigured."
+msgstr "X server nie je dostupný, asi je gdm zle nastavený."
+
+#: gui/gdmcomm.c:482
+msgid ""
+"Trying to set an unknown logout action, or trying to set a logout action "
+"which is not available."
+msgstr ""
+"Pokus o nastavenie neznámej akcie odhlásenia alebo o akcie, ktorá nie je k "
+"dispozícii."
+
+#: gui/gdmcomm.c:485
+msgid "Virtual terminals not supported."
+msgstr "Virtuálne terminály nie sú podporované."
+
+#: gui/gdmcomm.c:487
+msgid "Trying to change to an invalid virtual terminal number."
+msgstr "Pokus o prechod na neplatné číslo virtuálneho terminálu."
+
+#: gui/gdmcomm.c:489
+msgid "Trying to update an unsupported configuration key."
+msgstr "Pokus o aktualizáciu nepodporovaného kľúča nastavenia."
+
+#: gui/gdmcomm.c:491
+#, fuzzy
+msgid ""
+"You do not seem to have the authentication needed for this operation.  "
+"Perhaps your .Xauthority file is not set up correctly."
+msgstr ""
+"Vyzerá to, že nemáte potrebné prihlásenie pre túto operáciu. Možno nemáte "
+"správne nastavený súbor .Xauthority."
+
+#: gui/gdmcomm.c:495
+msgid "Too many messages were sent to gdm and it hung upon us."
+msgstr "Príliš veľa správ poslaných gdm a potom nastalo zavesenie."
+
+#: gui/gdmcomm.c:498
+#, fuzzy
+msgid "Unknown error occurred."
+msgstr "Nastala neznáma chyba."
+
+#: gui/gdmflexiserver-xnest.desktop.in.h:1
+msgid "Log in as another user inside a nested window"
+msgstr "Prihlásenie ako iný používateľ vo vnorenom okne"
+
+#: gui/gdmflexiserver-xnest.desktop.in.h:2
+msgid "New Login in a Nested Window"
+msgstr "Nové prihlásenie vo vnorenom okne"
+
+#. markup
+#: gui/gdmflexiserver.c:100
+msgid "Cannot change display"
+msgstr "Nie je možné zmeniť displej"
+
+#: gui/gdmflexiserver.c:177
+msgid "Nobody"
+msgstr "Nikto"
+
+#: gui/gdmflexiserver.c:212
+#, c-format
+msgid "Display %s on virtual terminal %d"
+msgstr "Displej %s na virtuálnom termináli %d"
+
+#: gui/gdmflexiserver.c:217
+#, c-format
+msgid "Nested display %s on virtual terminal %d"
+msgstr "Vnorený displej %s na virtuálnom termináli %d"
+
+#: gui/gdmflexiserver.c:247 gui/gdmlogin.c:2976
+#: gui/greeter/greeter_item_ulist.c:211
+msgid "Username"
+msgstr "Používateľské meno"
+
+#: gui/gdmflexiserver.c:256
+msgid "Display"
+msgstr "Displej"
+
+#: gui/gdmflexiserver.c:310
+msgid "Open Displays"
+msgstr "Otvorené displeje"
+
+#. parent
+#. flags
+#: gui/gdmflexiserver.c:313
+msgid "_Open New Display"
+msgstr "_Otvoriť nový displej"
+
+#: gui/gdmflexiserver.c:315
+msgid "Change to _Existing Display"
+msgstr "Prejsť na _existujúci displej"
+
+#: gui/gdmflexiserver.c:323
+msgid ""
+"There are some displays already open.  You can select one from the list "
+"below or open a new one."
+msgstr ""
+"Niektoré displeje už sú otvorené. Musíte si jeden z nich vybrať zo zoznamu "
+"alebo otvoriť nový."
+
+#: gui/gdmflexiserver.c:390 gui/gdmflexiserver.c:787
+msgid "Can't lock screen"
+msgstr "Nie je možné zamknúť obrazovku"
+
+#: gui/gdmflexiserver.c:393 gui/gdmflexiserver.c:790
+msgid "Can't disable xscreensaver display hacks"
+msgstr "Nie je možné vypnúť úpravy od xscreensaver"
+
+#: gui/gdmflexiserver.c:548
+msgid "Choose server"
+msgstr "Výber serveru"
+
+#: gui/gdmflexiserver.c:559
+msgid "Choose the X server to start"
+msgstr "Vyberte X server, ktorý sa má spustiť"
+
+#: gui/gdmflexiserver.c:565
+msgid "Standard server"
+msgstr "Štandardný server"
+
+#: gui/gdmflexiserver.c:632
+msgid "Send the specified protocol command to gdm"
+msgstr "Poslať gdm zadaný príkaz protokolu"
+
+#: gui/gdmflexiserver.c:632
+msgid "COMMAND"
+msgstr "PRÍKAZ"
+
+#: gui/gdmflexiserver.c:633
+msgid "Xnest mode"
+msgstr "Mód Xnest"
+
+#: gui/gdmflexiserver.c:634
+msgid "Do not lock current screen"
+msgstr "Nezamykať aktuálnu obrazovku"
+
+#: gui/gdmflexiserver.c:635
+msgid "Debugging output"
+msgstr "Ladiaci výstup"
+
+#: gui/gdmflexiserver.c:636
+msgid "Authenticate before running --command"
+msgstr "Prihlásiť pred spustením --command"
+
+#. markup
+#: gui/gdmflexiserver.c:725
+msgid "You do not seem to have the authentication needed for this operation"
+msgstr "Vyzerá to, že nemáte potrebné práva pre túto operáciu."
+
+#: gui/gdmflexiserver.c:729
+msgid "Perhaps your .Xauthority file is not set up correctly."
+msgstr "Možno nemáte správne nastavený súbor .Xauthority."
+
+#. markup
+#: gui/gdmflexiserver.c:753
+msgid "You do not seem to be logged in on the console"
+msgstr "Vyzerá to, že nie ste prihlásený na konzoli"
+
+#: gui/gdmflexiserver.c:756
+msgid "Starting a new login only works correctly on the console."
+msgstr "Spustenie nového prihlásenia funguje správne iba na konzoli."
+
+#. markup
+#: gui/gdmflexiserver.c:805
+msgid "Cannot start new display"
+msgstr "Nie je možné spustiť nový displej"
+
+#: gui/gdmflexiserver.desktop.in.h:1
+msgid "Log in as another user without logging out"
+msgstr "Prihlásenie ako iný používateľ bez odhlásenia"
+
+#: gui/gdmflexiserver.desktop.in.h:2
+msgid "New Login"
+msgstr "Nové prihlásenie"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:53
+msgid "A-M|Afrikaans"
+msgstr "A-M|Juhoafricky"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:55
+msgid "A-M|Albanian"
+msgstr "A-M|Albánsky"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:57
+msgid "A-M|Amharic"
+msgstr "A-M|Amharský"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:59
+msgid "A-M|Arabic (Egypt)"
+msgstr "A-M|Arabský (Egypt)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:61
+msgid "A-M|Arabic (Lebanon)"
+msgstr "A-M|Arabský (Libanon)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:63
+msgid "A-M|Armenian"
+msgstr "A-M|Arménsky"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:65
+msgid "A-M|Azerbaijani"
+msgstr "A-M|Ázerbajdžánsky"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:67
+msgid "A-M|Basque"
+msgstr "A-M|Baskitský"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:69
+msgid "A-M|Belarusian"
+msgstr "A-M|Bieloruský"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:71
+msgid "A-M|Bengali"
+msgstr "A-M|Bengálsky"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:73
+msgid "A-M|Bengali (India)"
+msgstr "A-M|Bengálsky (India)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:75
+msgid "A-M|Bulgarian"
+msgstr "A-M|Bulharský"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:77
+msgid "A-M|Bosnian"
+msgstr "A-M|Bosenský"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:79
+msgid "A-M|Catalan"
+msgstr "A-M|Katalánsky"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:81
+#, fuzzy
+msgid "A-M|Chinese (China Mainland)"
+msgstr "A-M|Čínsky (tradičné)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:83
+#, fuzzy
+msgid "A-M|Chinese (Hong Kong)"
+msgstr "A-M|Čínsky (HongKong)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:85
+#, fuzzy
+msgid "A-M|Chinese (Singapore)"
+msgstr "A-M|Čínsky (HongKong)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:87
+#, fuzzy
+msgid "A-M|Chinese (Taiwan)"
+msgstr "A-M|Čínsky (tradičné)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:89
+msgid "A-M|Croatian"
+msgstr "A-M|Chorvátsky"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:91
+msgid "A-M|Czech"
+msgstr "A-M|Český"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:93
+msgid "A-M|Danish"
+msgstr "A-M|Dánsky"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:95
+msgid "A-M|Dutch"
+msgstr "A-M|Holandský"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:97
+msgid "A-M|English (USA)"
+msgstr "A-M|Anglický (USA)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:99
+msgid "A-M|English (Australia)"
+msgstr "A-M|Anglický (Austrália)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:101
+msgid "A-M|English (UK)"
+msgstr "A-M|Anglický (UK)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:103
+msgid "A-M|English (Canada)"
+msgstr "A-M|Anglický (Kanada)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:105
+msgid "A-M|English (Ireland)"
+msgstr "A-M|Anglický (Írsko)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:107
+msgid "A-M|English (Denmark)"
+msgstr "A-M|Anglický (Dánsko)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:109
+msgid "A-M|English (South Africa)"
+msgstr "A-M|Anglický (Južná Afrika)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:111
+msgid "A-M|Estonian"
+msgstr "A-M|Estónsky"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:113
+msgid "A-M|Finnish"
+msgstr "A-M|Fínsky"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:115
+msgid "A-M|French"
+msgstr "A-M|Francúzsky"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:117
+msgid "A-M|French (Belgium)"
+msgstr "A-M|Francúzsky (Belgicko)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:119
+msgid "A-M|French (Switzerland)"
+msgstr "A-M|Francúzsky (Švajčiarsko)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:121
+msgid "A-M|Galician"
+msgstr "A-M|Galský"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:123
+msgid "A-M|German"
+msgstr "N-Z|Nemecký"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:125
+msgid "A-M|German (Austria)"
+msgstr "A-M|Nemecký (Rakúsko)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:127
+msgid "A-M|German (Switzerland)"
+msgstr "A-M|Nemecký (Švajčiarsko)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:129
+msgid "A-M|Greek"
+msgstr "A-M|Grécky"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:131
+msgid "A-M|Gujarati"
+msgstr "A-M|Gujarati"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:133 gui/gdmlanguages.c:135
+msgid "A-M|Hebrew"
+msgstr "A-M|Hebrejský"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:137
+msgid "A-M|Hindi"
+msgstr "A-M|Hindský"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:139
+msgid "A-M|Hungarian"
+msgstr "A-M|Maďarský"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:141
+msgid "A-M|Icelandic"
+msgstr "A-M|Islandský"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:143
+msgid "A-M|Indonesian"
+msgstr "A-M|Indonézsky"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:145
+msgid "A-M|Interlingua"
+msgstr "A-M|Interlingua"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:147
+msgid "A-M|Irish"
+msgstr "A-M|Írsky"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:149
+msgid "A-M|Italian"
+msgstr "N-Z|Taliansky"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:151
+msgid "A-M|Japanese"
+msgstr "A-M|Japonský"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:153
+msgid "A-M|Kannada"
+msgstr "A-M|Kannada"
+
+#. Note translate the A-M to the A-M you used in the group label
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:156
+msgid "A-M|Kinyarwanda"
+msgstr "A-M|Kinyarwanda"
+
+#: gui/gdmlanguages.c:157
+msgid "A-M|Korean"
+msgstr "A-M|Kórejský"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:159
+msgid "A-M|Latvian"
+msgstr "A-M|Lotyšský"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:161
+msgid "A-M|Lithuanian"
+msgstr "A-M|Litovský"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:163
+msgid "A-M|Macedonian"
+msgstr "A-M|Makedonský"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:165
+msgid "A-M|Malay"
+msgstr "A-M|Malajský"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:167
+msgid "A-M|Malayalam"
+msgstr "A-M|Malayalam"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:169
+msgid "A-M|Marathi"
+msgstr "A-M|Marathi"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:171
+msgid "A-M|Mongolian"
+msgstr "A-M|Mongolský"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:173
+msgid "N-Z|Northern Sotho"
+msgstr "N-Z|Severné Sotho"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:175
+msgid "N-Z|Norwegian (bokmal)"
+msgstr "N-Z|Nórsky (bokmal)"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:177
+msgid "N-Z|Norwegian (nynorsk)"
+msgstr "N-Z|Nórsky (nynorsk)"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:179
+msgid "N-Z|Oriya"
+msgstr "N-Z|Oriya"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:181
+msgid "N-Z|Panjabi"
+msgstr "N-Z|Pandžábsky"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:183
+msgid "N-Z|Persian"
+msgstr "N-Z|Perský"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:185
+msgid "N-Z|Polish"
+msgstr "N-Z|Poľský"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:187
+msgid "N-Z|Portuguese"
+msgstr "N-Z|Portugalský"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:189
+msgid "N-Z|Portuguese (Brazilian)"
+msgstr "N-Z|Portugalský (Brazília)"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:191
+msgid "N-Z|Romanian"
+msgstr "N-Z|Rumunský"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:193
+msgid "N-Z|Russian"
+msgstr "N-Z|Ruský"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:195 gui/gdmlanguages.c:197
+msgid "N-Z|Serbian"
+msgstr "N-Z|Srbský"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:199
+msgid "N-Z|Serbian (Latin)"
+msgstr "N-Z|Srbský (Latinka)"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:201
+msgid "N-Z|Serbian (Jekavian)"
+msgstr "N-Z|Srbský (Jekavský)"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:203
+msgid "N-Z|Slovak"
+msgstr "N-Z|Slovenský"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:205
+msgid "N-Z|Slovenian"
+msgstr "N-Z|Slovinský"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:207
+msgid "N-Z|Spanish"
+msgstr "N-Z|Španielsky"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:209
+msgid "N-Z|Spanish (Mexico)"
+msgstr "N-Z|Španielsky (Mexiko)"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:211
+msgid "N-Z|Swedish"
+msgstr "N-Z|Švédsky"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:213
+msgid "N-Z|Swedish (Finland)"
+msgstr "N-Z|Švédsky (Fínsko)"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:215
+msgid "N-Z|Tamil"
+msgstr "N-Z|Tamilský"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:217
+msgid "N-Z|Telugu"
+msgstr "N-Z|Telugu"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:219
+msgid "N-Z|Thai"
+msgstr "N-Z|Thajský"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:221
+msgid "N-Z|Turkish"
+msgstr "N-Z|Turecký"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:223
+msgid "N-Z|Ukrainian"
+msgstr "N-Z|Ukrajinský"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:225
+msgid "N-Z|Vietnamese"
+msgstr "N-Z|Vietnamský"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:227
+msgid "N-Z|Walloon"
+msgstr "N-Z|Valónsky"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:229
+msgid "N-Z|Welsh"
+msgstr "N-Z|Welšský"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:231
+msgid "N-Z|Yiddish"
+msgstr "N-Z|Jidiš"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:233
+msgid "N-Z|Zulu"
+msgstr "N-Z|Zulu"
+
+#. This is the POSIX/C locale for english, should really be in Other
+#: gui/gdmlanguages.c:235
+msgid "Other|POSIX/C English"
+msgstr "Iný|POSIX/C angličtina"
+
+#. This should be the same as in the front of the language strings
+#. * else the languages will appear in the "Other" submenu
+#: gui/gdmlanguages.c:419
+msgid "A-M"
+msgstr "A-M"
+
+#. This should be the same as in the front of the language strings
+#. * else the languages will appear in the "Other" submenu
+#: gui/gdmlanguages.c:427
+msgid "N-Z"
+msgstr "N-Z"
+
+#: gui/gdmlogin.c:415
+#, fuzzy
+msgid "Cannot start background program"
+msgstr "Nepodarilo sa spustiť záchrannú konzolu"
+
+#: gui/gdmlogin.c:416
+#, fuzzy, c-format
+msgid "Cannot start program '%s': %s."
+msgstr "Nie je možný zápis do %s: %s"
+
+#: gui/gdmlogin.c:490
+#, c-format
+msgid "User %s will login in %d seconds"
+msgstr "Používateľ %s bude automaticky prihlásený za %d sekúnd"
+
+#: gui/gdmlogin.c:494 gui/greeter/greeter_parser.c:1107
+#, c-format
+msgid "User %s will login in %d second"
+msgid_plural "User %s will login in %d seconds"
+msgstr[0] "Používateľ %s bude automaticky prihlásený za %d sekúnd"
+msgstr[1] "Používateľ %s bude automaticky prihlásený za %d sekundu"
+msgstr[2] "Používateľ %s bude automaticky prihlásený za %d sekundy"
+
+#: gui/gdmlogin.c:722
+#, c-format
+msgid "%s: String too long!"
+msgstr "%s: Reťazec príliš dlhý!"
+
+#: gui/gdmlogin.c:724
+#, c-format
+msgid "%sWelcome to %s%s"
+msgstr "%sVíta vás %s%s"
+
+#: gui/gdmlogin.c:809 gui/greeter/greeter_system.c:63
+#, fuzzy
+msgid "Are you sure you want to restart the machine?"
+msgstr "Naozaj chcete reštartovať počítač?"
+
+#. markup
+#: gui/gdmlogin.c:811 gui/gdmlogin.c:2839
+#, fuzzy
+msgid "_Restart"
+msgstr "Reštartovať gdm"
+
+#: gui/gdmlogin.c:823 gui/greeter/greeter_system.c:76
+msgid "Are you sure you want to shut down the machine?"
+msgstr "Naozaj chcete vypnúť počítač?"
+
+#. markup
+#: gui/gdmlogin.c:825 gui/gdmlogin.c:2852 gui/greeter/greeter_parser.c:1077
+#: gui/greeter/greeter_system.c:77 gui/greeter/greeter_system.c:198
+msgid "Shut _Down"
+msgstr "_Vypnúť"
+
+#: gui/gdmlogin.c:845 gui/greeter/greeter_system.c:88
+msgid "Are you sure you want to suspend the machine?"
+msgstr "Naozaj chcete suspendovať počítač?"
+
+#. markup
+#: gui/gdmlogin.c:847 gui/gdmlogin.c:2866 gui/greeter/greeter_system.c:89
+msgid "_Suspend"
+msgstr "_Uspať"
+
+#: gui/gdmlogin.c:974 gui/greeter/greeter.c:276
+msgid "TimedLoginDelay was less than 5.  I'll just use 5."
+msgstr "TimedLoginDelay bol menej ako 5.  Použijem 5."
+
+#: gui/gdmlogin.c:1075 gui/greeter/greeter_session.c:119
+#, c-format
+msgid ""
+"Your preferred session type %s is not installed on this machine.\n"
+"Do you wish to make %s the default for future sessions?"
+msgstr ""
+"Váš preferovaný typ sedenia %s nie je nainštalovaný na tomto počítači.\n"
+"Chcete nastaviť %s ako štandardný typ pre budúce sedenia?"
+
+#. markup
+#: gui/gdmlogin.c:1082 gui/gdmlogin.c:1110 gui/gdmlogin.c:1185
+#: gui/greeter/greeter_action_language.c:161 gui/greeter/greeter_session.c:125
+#: gui/greeter/greeter_session.c:155
+msgid "Make _Default"
+msgstr "Použiť ako š_tandardné"
+
+#: gui/gdmlogin.c:1082 gui/greeter/greeter_session.c:125
+msgid "Just _Log In"
+msgstr "Iba _prihlásiť"
+
+#. never_encoding
+#. no_group
+#. untranslated
+#. markup
+#: gui/gdmlogin.c:1101 gui/gdmlogin.c:1179
+#: gui/greeter/greeter_action_language.c:155 gui/greeter/greeter_session.c:147
+#, c-format
+msgid ""
+"You have chosen %s for this session, but your default setting is %s.\n"
+"Do you wish to make %s the default for future sessions?"
+msgstr ""
+"Vybrali ste si %s pre toto sedenie, ale vaše štandardné nastavenie je %s.\n"
+"Chcete nastaviť %s ako štandardný typ pre budúce sedenia?"
+
+#: gui/gdmlogin.c:1110 gui/gdmlogin.c:1185
+#: gui/greeter/greeter_action_language.c:161 gui/greeter/greeter_session.c:155
+msgid "Just For _This Session"
+msgstr "Iba pre _toto sedenie"
+
+#: gui/gdmlogin.c:1120 gui/greeter/greeter_session.c:168
+#, c-format
+msgid ""
+"You have chosen %s for this session.\n"
+"If you wish to make %s the default for future sessions,\n"
+"run the 'switchdesk' utility\n"
+"(System->Desktop Switching Tool from the panel menu)."
+msgstr ""
+"Pre toto sedenie ste vybrali %s.\n"
+"Ak chcete %s používať ako štandardné sedenie pri budúcom\n"
+"prihlásení, použite nástroj 'switchdesk'\n"
+"(Systém->Nástroj pre prepínanie prostredia z menu panela)."
+
+#: gui/gdmlogin.c:1161 gui/gdmlogin.c:1170
+#: gui/greeter/greeter_action_language.c:71
+#: gui/greeter/greeter_action_language.c:139
+#: gui/greeter/greeter_action_language.c:147
+msgid "System Default"
+msgstr "Štandard systému"
+
+#: gui/gdmlogin.c:1295 gui/gdmlogin.c:1309 gui/gdmlogin.c:1939
+#: gui/gdmlogin.c:2445 gui/gdmlogin.c:3082
+msgid "_Username:"
+msgstr "_Používateľské meno:"
+
+#: gui/gdmlogin.c:1383
+#, c-format
+msgid "%s session selected"
+msgstr "Vybrané sedenie %s"
+
+#: gui/gdmlogin.c:1404 gui/gdmlogin.c:1531 gui/greeter/greeter_session.c:263
+msgid "_Last"
+msgstr "P_osledné"
+
+#: gui/gdmlogin.c:1415 gui/greeter/greeter_session.c:269
+msgid "Log in using the session that you have used last time you logged in"
+msgstr "Prihlásiť sa pomocou sedenia, ktoré ste naposledy použili"
+
+#. never_encoding
+#. no_group
+#. untranslated
+#. makrup
+#: gui/gdmlogin.c:1496
+#, c-format
+msgid "%s language selected"
+msgstr "Vybraný jazyk %s"
+
+#: gui/gdmlogin.c:1542
+msgid "Log in using the language that you have used last time you logged in"
+msgstr "Prihlásiť pomocou jazyka, pod ktorým bol naposledy prihlásený"
+
+#: gui/gdmlogin.c:1546
+msgid "_System Default"
+msgstr "Štandard _systému"
+
+#: gui/gdmlogin.c:1557
+msgid "Log in using the default system language"
+msgstr "Prihlásiť sa pomocou štandardného jazyka systému"
+
+#: gui/gdmlogin.c:1581
+msgid "_Other"
+msgstr "_Iné"
+
+#: gui/gdmlogin.c:1971
+msgid "_Password:"
+msgstr "_Heslo:"
+
+#. markup
+#. translators:  This is a nice and evil eggie text, translate
+#. * to your favourite currency
+#: gui/gdmlogin.c:2204 gui/greeter/greeter.c:532
+msgid "Please insert 25 cents to log in."
+msgstr "Prosím, vložte 10 Sk pre prihlásenie."
+
+#: gui/gdmlogin.c:2566
+msgid "GNOME Desktop Manager"
+msgstr "GNOME Správca prihlásenia"
+
+#: gui/gdmlogin.c:2592 gui/greeter/greeter_item.c:157
+msgid "%a %b %d, %H:%M"
+msgstr "%a %b %d, %H:%M"
+
+#: gui/gdmlogin.c:2594 gui/greeter/greeter_item.c:161
+msgid "%a %b %d, %l:%M %p"
+msgstr "%a %b %d, %l:%M %p"
+
+#: gui/gdmlogin.c:2643
+msgid "Finger"
+msgstr "Finger"
+
+#: gui/gdmlogin.c:2747
+msgid "GDM Login"
+msgstr "GDM prihlásenie"
+
+#: gui/gdmlogin.c:2790 gui/greeter/greeter_parser.c:1057
+msgid "_Session"
+msgstr "_Sedenie"
+
+#: gui/gdmlogin.c:2797 gui/greeter/greeter_parser.c:1052
+msgid "_Language"
+msgstr "_Jazyk"
+
+#: gui/gdmlogin.c:2809 gui/greeter/greeter_system.c:152
+msgid "_XDMCP Chooser..."
+msgstr "Výber hostiteľa _XDMCP.."
+
+#: gui/gdmlogin.c:2816 gui/greeter/greeter_system.c:159
+#: gui/greeter/greeter_system.c:349
+msgid ""
+"Run an XDMCP chooser which will allow you to log into available remote "
+"machines, if there are any."
+msgstr ""
+"Spustí výber hostiteľa XDMCP, ktorý umožňuje prihlásiť sa na vzdialený "
+"počítač, ak taký existuje."
+
+#: gui/gdmlogin.c:2825 gui/greeter/greeter_system.c:167
+msgid "_Configure Login Manager..."
+msgstr "Nas_taviť správcu prihlásenia..."
+
+#: gui/gdmlogin.c:2832 gui/greeter/greeter_system.c:174
+#: gui/greeter/greeter_system.c:369
+msgid ""
+"Configure GDM (this login manager). This will require the root password."
+msgstr "Nastaviť GDM (tohto prihlasovacieho správcu. To vyžaduje heslo roota."
+
+#: gui/gdmlogin.c:2846
+#, fuzzy
+msgid "Restart your computer"
+msgstr "Reštartovať váš počítač"
+
+#: gui/gdmlogin.c:2859 gui/greeter/greeter_system.c:205
+msgid "Shut down the system so that you may safely turn off the computer."
+msgstr "Vypne váš systém, takže budete môcť vypnúť počítač."
+
+#: gui/gdmlogin.c:2873 gui/greeter/greeter_system.c:218
+msgid "Suspend your computer"
+msgstr "Suspendovať váš počítač"
+
+#: gui/gdmlogin.c:2879 gui/greeter/greeter_parser.c:1062
+msgid "_Actions"
+msgstr "_Akcie"
+
+#: gui/gdmlogin.c:2888
+msgid "_Theme"
+msgstr "_Téma"
+
+#: gui/gdmlogin.c:2899 gui/greeter/greeter_canvas_item.c:165
+#: gui/greeter/greeter_parser.c:1072
+msgid "_Quit"
+msgstr "_Koniec"
+
+#: gui/gdmlogin.c:2901 gui/greeter/greeter_canvas_item.c:167
+#: gui/greeter/greeter_parser.c:1067
+msgid "D_isconnect"
+msgstr "_Odpojiť"
+
+#: gui/gdmlogin.c:2969 gui/greeter/greeter_item_ulist.c:204
+msgid "Icon"
+msgstr "Ikona"
+
+#. markup
+#: gui/gdmlogin.c:3622 gui/gdmlogin.c:3653 gui/gdmlogin.c:3697
+#: gui/greeter/greeter.c:765 gui/greeter/greeter.c:797
+#: gui/greeter/greeter.c:842
+msgid "Cannot start the greeter"
+msgstr "Nie je možné spustiť dialóg prihlásenia"
+
+#: gui/gdmlogin.c:3623 gui/gdmlogin.c:3654
+#, fuzzy, c-format
+msgid ""
+"The greeter version (%s) does not match the daemon version.  You have "
+"probably just upgraded gdm.  Please restart the gdm daemon or the computer."
+msgstr ""
+"Verzia privítania (%s) neodpovedá verzii démona. Asi ste aktualizovali iba "
+"gdm. Prosím, reštartujte démona gdm alebo celý počítač."
+
+#: gui/gdmlogin.c:3660 gui/greeter/greeter.c:849
+msgid "Restart"
+msgstr "Reštartovať gdm"
+
+#: gui/gdmlogin.c:3698
+#, fuzzy, c-format
+msgid ""
+"The greeter version (%s) does not match the daemon version (%s).  You have "
+"probably just upgraded gdm.  Please restart the gdm daemon or the computer."
+msgstr ""
+"Verzia privítania (%s) neodpovedá verzii démona (%s). Asi ste aktualizovali "
+"iba gdm. Prosím, reštartujte démona gdm alebo celý počítač."
+
+#: gui/gdmlogin.c:3704
+#, fuzzy
+msgid "Restart gdm"
+msgstr "Reštartovať gdm"
+
+#: gui/gdmlogin.c:3706
+#, fuzzy
+msgid "Restart computer"
+msgstr "Reštartovať váš počítač"
+
+#: gui/gdmlogin.c:3736
+#, c-format
+msgid "Can't open DefaultImage: %s. Suspending face browser!"
+msgstr "Nemôžem otvoriť DefaultImage: %s. Vypínam prehliadač vzhľadu!"
+
+#. markup
+#: gui/gdmlogin.c:3894 gui/greeter/greeter.c:1512
+msgid "Session directory is missing"
+msgstr "Chýba priečinok so sedeniami"
+
+#: gui/gdmlogin.c:3896 gui/greeter/greeter.c:1514
+msgid ""
+"Your session directory is missing or empty!  There are two available "
+"sessions you can use, but you should log in and correct the gdm "
+"configuration."
+msgstr ""
+"Váš priečinok sedenia buď chýba alebo je prázdny! K dispozícii sú tieto dve "
+"sedenia, ale mali by ste sa prihlásiť a problém konfigurácie vyriešiť."
+
+#. markup
+#: gui/gdmlogin.c:3920 gui/greeter/greeter.c:1539
+msgid "Configuration is not correct"
+msgstr "Konfigurácia neplatná"
+
+#: gui/gdmlogin.c:3922 gui/greeter/greeter.c:1541
+#, fuzzy
+msgid ""
+"The configuration file contains an invalid command line for the login "
+"dialog, so running the default command.  Please fix your configuration."
+msgstr ""
+"Konfiguračný súbor obsahuje neplatný príkaz pre prihlasovací dialóg a preto "
+"som spustil štandardný príkaz. Prosím, opravte konfiguráciu."
+
+#. markup
+#: gui/gdmlogin.c:3947 gui/greeter/greeter.c:1568
+msgid "No configuration was found"
+msgstr "Nenájdená konfigurácia"
+
+#: gui/gdmlogin.c:3949 gui/greeter/greeter.c:1570
+msgid ""
+"The configuration was not found.  GDM is using defaults to run this "
+"session.  You should log in and create a configuration file with the GDM "
+"configuration program."
+msgstr ""
+"Konfigurácia nebola nájdená. GDM pre toto sedenie použije štandardné "
+"nastavenie. Mali by ste sa prihlásiť a vytvoriť konfiguračný súbor pomocou "
+"programu pre nastavenie GDM."
+
+#: gui/gdmphotosetup.c:180 gui/gdmsetup.c:1615 gui/gdmsetup.c:2243
+#, fuzzy
+msgid "Open File"
+msgstr "Otvorené displeje"
+
+#: gui/gdmphotosetup.c:198 gui/gdmsetup.c:1630
+msgid "PNG and JPEG"
+msgstr ""
+
+#. markup
+#: gui/gdmphotosetup.c:266
+msgid "The face browser is not configured"
+msgstr "Prehliadač tvárí nie je nastavený"
+
+#: gui/gdmphotosetup.c:269
+msgid ""
+"The face browser is not configured in the GDM configuration.  Please ask "
+"your system administrator to enable it in the GDM configurator program."
+msgstr ""
+"Prehliadač tvárí nie je nastavený. Prosím, požiadajte administrátora, aby ho "
+"povolil v programe pre nastavenie GDM."
+
+#: gui/gdmphotosetup.c:281 gui/gdmphotosetup.desktop.in.h:2
+msgid "Login Photo"
+msgstr "Fotografia pre prihlásenie"
+
+#: gui/gdmphotosetup.c:291
+msgid "Select a photograph to show in the facebrowser:"
+msgstr "Vyberte fotku, ktorá sa má zobraziť v prehliadači tvárí:"
+
+#: gui/gdmphotosetup.c:317
+#, fuzzy
+msgid "_Browse"
+msgstr "Prechádzať"
+
+#. markup
+#: gui/gdmphotosetup.c:350
+msgid "No picture selected."
+msgstr "Nevybraný žiadny obrázok."
+
+#. markup
+#: gui/gdmphotosetup.c:374
+msgid "Cannot open file"
+msgstr "Nepodarilo sa otvoriť súbor"
+
+#: gui/gdmphotosetup.c:375
+#, fuzzy, c-format
+msgid "File %s cannot be opened for writing\n"
+msgstr ""
+"Súbor %s nie je možné otvoriť pre zápis.\n"
+"Chyba: %s"
+
+#: gui/gdmphotosetup.desktop.in.h:1
+msgid ""
+"Change the picture that will show in the GDM (login manager) face browser"
+msgstr ""
+"Nastaví obrázok, ktorý sa zobrazí v prehliadači tvárí GDM (správca displeja)"
+
+#. markup
+#: gui/gdmsetup.c:208
+#, fuzzy
+msgid ""
+"An error occurred while trying to contact the login screens.  Not all "
+"updates may have taken effect."
+msgstr ""
+"Počas pokusu o kontakt s prihlasovacím dialógom nastala chyba. Môže sa stať, "
+"že niektoré aktualizácie sa neprejavia."
+
+#. markup
+#: gui/gdmsetup.c:868
+msgid ""
+"Autologin or timed login to the superuser (root) account is not allowed."
+msgstr ""
+"Automatické alebo časované prihlásenie na administrátorský účet nie je možné."
+
+#: gui/gdmsetup.c:2087 gui/gdmsetup.c:2127 gui/gdmsetup.c:2342
+#: gui/gdmsetup.c:2352 gui/gdmsetup.c:2362
+msgid "None"
+msgstr ""
+
+#: gui/gdmsetup.c:2251
+msgid "All files"
+msgstr ""
+
+#: gui/gdmsetup.c:3000
+msgid "Archive is not of a subdirectory"
+msgstr "Archív nie je podpriečinok"
+
+#: gui/gdmsetup.c:3008
+msgid "Archive is not of a single subdirectory"
+msgstr "Archív nie je jediný podpriečinok"
+
+#: gui/gdmsetup.c:3032 gui/gdmsetup.c:3110
+msgid "File not a tar.gz or tar archive"
+msgstr "Súor nie je archív tar.gz alebo tar"
+
+#: gui/gdmsetup.c:3034
+msgid "Archive does not include a GdmGreeterTheme.info file"
+msgstr "Archív neobsahuje súbor GdmGreeterTheme.info"
+
+#: gui/gdmsetup.c:3056
+msgid "File does not exist"
+msgstr "Súbor neexistuje."
+
+#. markup
+#: gui/gdmsetup.c:3171
+msgid "No file selected"
+msgstr "Nevybraný žiadny súbor"
+
+#. markup
+#: gui/gdmsetup.c:3199
+msgid "Not a theme archive"
+msgstr "Toto nie je archív s témou."
+
+#: gui/gdmsetup.c:3200
+#, c-format
+msgid "Details: %s"
+msgstr "Detaily: %s"
+
+#. FIXME: if exists already perhaps we could also have an
+#. * option to change the dir name
+#: gui/gdmsetup.c:3218
+#, fuzzy, c-format
+msgid ""
+"Theme directory '%s' seems to be already installed. Install again anyway?"
+msgstr ""
+"Priečinok témy '%s' už je asi nainštalovaný. Chcete aj tak inštalovať znovu?"
+
+#. markup
+#: gui/gdmsetup.c:3304
+#, fuzzy
+msgid "Some error occurred when installing the theme"
+msgstr "Počas inštalácie témy nastala chyba"
+
+#: gui/gdmsetup.c:3344
+msgid "Select new theme archive to install"
+msgstr "Vyberte archív témy, ktorú chcete nainštalovať"
+
+#: gui/gdmsetup.c:3348
+msgid "_Install"
+msgstr "_Inštalovať"
+
+#: gui/gdmsetup.c:3416
+#, c-format
+msgid "Do you really wish to remove theme '%s' from the system?"
+msgstr "Naozaj chcete odstrániť tému '%s' zo systému?"
+
+#: gui/gdmsetup.c:3434
+msgid "_Remove Theme"
+msgstr "_Odstrániť tému"
+
+#. This is the temporary help dialog
+#: gui/gdmsetup.c:4187
+#, fuzzy, c-format
+msgid ""
+"This configuration window changes settings for the GDM daemon, which is the "
+"graphical login screen for GNOME.  Changes that you make will take effect "
+"immediately.\n"
+"\n"
+"Note that not all configuration options are listed here.  You may want to "
+"edit %s if you cannot find what you are looking for.\n"
+"\n"
+"For complete documentation see the GNOME help browser under the \"Desktop\" "
+"category."
+msgstr ""
+"Toto okno nastavenie mení chovanie démona GDM, ktorý ovláda grafické okno "
+"prihlásenia pre GNOME. Zmeny sa prejavia okamžite.\n"
+"\n"
+"Uvedomte si, že tu nie sú uvedené všetky možnosti. Možno budete chcieť "
+"upraviť %s ak tu nenájdete to, čo hľadáte.\n"
+"\n"
+"Úplnú dokumentáciu si prečítajte v GNOME Pomocníkovi v časti GNOME/Systém."
+
+#. markup
+#: gui/gdmsetup.c:4613
+msgid "You must be the superuser (root) to configure GDM."
+msgstr "Musíte byť superpoužívateľ (root) pre nastavenie GDM."
+
+#. EOF
+#: gui/gdmsetup.desktop.in.h:1
+#, fuzzy
+msgid "Configure the login screen (GNOME Display Manager)"
+msgstr "Nastaviť prihlasovaciu obrazovku (Správca displeja Gnome)"
+
+#: gui/gdmsetup.desktop.in.h:2 gui/gdmsetup.glade.h:52
+msgid "Login Screen Setup"
+msgstr "Nastavenie obrazovky prihlásenia"
+
+#: gui/gdmsetup.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: gui/gdmsetup.glade.h:2
+#, fuzzy
+msgid "     "
+msgstr "    "
+
+#: gui/gdmsetup.glade.h:4
+msgid "<"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:5
+msgid "<b>Server Settings</b>"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:6
+msgid "<b>Servers to Start</b>"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:7
+msgid ""
+"<b>WARNING:</b> Placing values in this section that your Xserver does not "
+"support will stop your Xserver\n"
+"from restarting (effectively not allowing this configuration program to "
+"run), BE CAREFUL!"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:9
+msgid ">"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:10
+msgid "Add/Modify Server"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:11
+#, fuzzy
+msgid "Allow _configuration from the login screen"
+msgstr "Povoliť používateľom spustenie nas_tavenia z prihlasovacej obrazovky"
+
+#: gui/gdmsetup.glade.h:12
+msgid "Allow _root to login with GDM"
+msgstr "Povoliť _rootovi prihlásiť sa pomocou GDM"
+
+#: gui/gdmsetup.glade.h:13
+msgid "Allow remote _timed logins"
+msgstr "Povoliť vzdialené prihlásenia s obmedzeným ča_som"
+
+#: gui/gdmsetup.glade.h:14
+msgid "Allow root to login r_emotely with GDM"
+msgstr "Povoliť rootovi prihlásiť sa _vzdialene pomocou GDM"
+
+#: gui/gdmsetup.glade.h:15
+#, fuzzy
+msgid "Allow running _XDMCP chooser from the login screen"
+msgstr "Povoliť používateľom spustenie nas_tavenia z výberu XDMCP"
+
+#: gui/gdmsetup.glade.h:16
+msgid "Allow theme selection in _GTK+ Greeter."
+msgstr ""
+
+#: gui/gdmsetup.glade.h:17
+#, fuzzy
+msgid ""
+"Always _disallow TCP connections to X server (disables all remote "
+"connections)"
+msgstr "Vždy zakázať spojenia TCP k _X serveru (zakáže vzdialené spojenia)"
+
+#: gui/gdmsetup.glade.h:18
+msgid "Always use 24 hour cloc_k format"
+msgstr "Vždy použiť 24-hodinový _formát času"
+
+#: gui/gdmsetup.glade.h:19
+msgid "Apply"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:20
+msgid "Author:"
+msgstr "Autor:"
+
+#: gui/gdmsetup.glade.h:21
+msgid "Automatic Login"
+msgstr "Automatické prihlásenie"
+
+#: gui/gdmsetup.glade.h:22
+msgid "Background"
+msgstr "Pozadie"
+
+#: gui/gdmsetup.glade.h:23
+msgid "Browse"
+msgstr "Prechádzať"
+
+#: gui/gdmsetup.glade.h:24
+#, fuzzy
+msgid "Choose network computer to connect to."
+msgstr "Vyberte _hostiteľa, ku ktorému sa chcete pripojiť:"
+
+#: gui/gdmsetup.glade.h:25
+#, fuzzy
+msgid "Chooser"
+msgstr "Výber serveru"
+
+#: gui/gdmsetup.glade.h:26
+msgid "Color Depth:"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:27
+msgid "Command:"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:28
+msgid "Copyright:"
+msgstr "Copyright:"
+
+#: gui/gdmsetup.glade.h:29
+msgid "Create Server Definition"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:30
+#, fuzzy
+msgid "Delete"
+msgstr "O_dstrániť tému"
+
+#: gui/gdmsetup.glade.h:31
+msgid "Delete Server Definition"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:32
+msgid "Description:"
+msgstr "Popis:"
+
+#: gui/gdmsetup.glade.h:33
+msgid "Displays per _host:"
+msgstr "Displejov na _hostiteľa:"
+
+#: gui/gdmsetup.glade.h:34
+msgid "Enable _XDMCP"
+msgstr "Povoliť _XDMCP"
+
+#: gui/gdmsetup.glade.h:35
+msgid "Enable _accessibility modules"
+msgstr "Povoliť moduly _prístupnosti"
+
+#: gui/gdmsetup.glade.h:36
+msgid "Enable debu_g messages to system log"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:37
+msgid "Exclude"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:38
+msgid "Flexible"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:39
+msgid ""
+"GTK+ Greeter\n"
+"Themed Greeter"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:41
+msgid ""
+"GTK+ Greeter\n"
+"Themed Greeter\n"
+"Disabled"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:44
+msgid "Greeter"
+msgstr "Privítanie"
+
+#: gui/gdmsetup.glade.h:45
+msgid "Handled"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:46
+msgid "Honour _indirect requests"
+msgstr "Uznávať _nepriame požiadavky"
+
+#: gui/gdmsetup.glade.h:47
+msgid "Include"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:48
+msgid "Is a login attempt handled by this machine?"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:49
+msgid "L_ocal: "
+msgstr "_Lokálny:"
+
+#: gui/gdmsetup.glade.h:50
+msgid "Listen on _UDP port: "
+msgstr "Počúvať na _UDP porte:"
+
+#: gui/gdmsetup.glade.h:51
+#, fuzzy
+msgid "Login Greeter."
+msgstr "Privítanie"
+
+#: gui/gdmsetup.glade.h:53
+#, fuzzy
+msgid "Login a _user automatically after a specified number of seconds"
+msgstr "A_utomaticky prihlásiť používateľa po danej dobe"
+
+#: gui/gdmsetup.glade.h:54
+msgid "Logo"
+msgstr "Logo"
+
+#: gui/gdmsetup.glade.h:55
+msgid "Make a _sound after a failed login attempt"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:56
+msgid "Make a _sound after a successful login attempt"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:57
+msgid "Make a _sound when login window is ready"
+msgstr "Zahrať _zvuk, ak je prihlasovacie okno pripravené"
+
+#: gui/gdmsetup.glade.h:58
+msgid "Max p_ending indirect requests:"
+msgstr "Maximálne čaka_júcich nepriamych požiadaviek:"
+
+#: gui/gdmsetup.glade.h:59
+msgid "Maximum _pending requests:"
+msgstr "Maximálne čakajúc_ich požiadaviek:"
+
+#: gui/gdmsetup.glade.h:60
+msgid "Maximum _remote sessions:"
+msgstr "Maximálne _vzdialených sedení:"
+
+#: gui/gdmsetup.glade.h:61
+msgid "Maximum _wait time:"
+msgstr "Maximálny čas č_akania:"
+
+#: gui/gdmsetup.glade.h:62
+msgid "Maximum indirect w_ait time:"
+msgstr "Maximálny čas ča_kania pre nepriame:"
+
+#: gui/gdmsetup.glade.h:63
+#, fuzzy
+msgid "No Logo"
+msgstr "Logo"
+
+#: gui/gdmsetup.glade.h:64
+#, fuzzy
+msgid "No Sound"
+msgstr "_Bez pozadia"
+
+#: gui/gdmsetup.glade.h:65
+msgid ""
+"No XDMCP support in the binary.  To enable XDMCP support you must recompile "
+"GDM with the XDMCP libraries."
+msgstr ""
+"Program nepodporuje XDMCP. Pre jeho povolenie musíte znovu preložiť GDM s "
+"knižnicami XDMCP."
+
+#: gui/gdmsetup.glade.h:66
+msgid "No screenshot available"
+msgstr "Náhľad nedostupný"
+
+#: gui/gdmsetup.glade.h:67
+msgid ""
+"Note: For settings to take effect, the gdm service will require a restart."
+msgstr ""
+
+#: gui/gdmsetup.glade.h:68
+msgid ""
+"Only One Theme\n"
+"Random Theme"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:70
+msgid "Options"
+msgstr "Možnosti"
+
+#: gui/gdmsetup.glade.h:71
+msgid "Pick a color"
+msgstr "Vyberte farbu"
+
+#: gui/gdmsetup.glade.h:72
+msgid "Pin_g interval (seconds):"
+msgstr "Interval pre pin_g (sekundy):"
+
+#: gui/gdmsetup.glade.h:73
+msgid "Ping interval (seconds):"
+msgstr "Interval pre ping (sekundy):"
+
+#: gui/gdmsetup.glade.h:74
+msgid "Preview:"
+msgstr "Náhľad:"
+
+#: gui/gdmsetup.glade.h:76
+#, fuzzy, no-c-format
+msgid "Re_mote welcome string (%n = hostname): "
+msgstr "_Uvítacia správa pre vzdialené prihlásenie:"
+
+#: gui/gdmsetup.glade.h:77
+msgid "Refresh Rate:"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:78
+#, fuzzy
+msgid "Remove Server"
+msgstr "_Odstrániť tému"
+
+#: gui/gdmsetup.glade.h:79
+#, fuzzy
+msgid "Resolution:"
+msgstr "Popis:"
+
+#: gui/gdmsetup.glade.h:80
+#, fuzzy
+msgid "Retry delay (_seconds):"
+msgstr "_Pauza medzi pokusmi (sekundy):"
+
+#: gui/gdmsetup.glade.h:81
+msgid "Server Definition to Modify:"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:82
+msgid "Server Name:"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:83
+msgid "Show _actions menu"
+msgstr "Zobraziť menu _akcií"
+
+#: gui/gdmsetup.glade.h:84
+#, fuzzy
+msgid "Show choosable user images (_Face Browser)"
+msgstr "Zobraziť vyberateľné obrázky používateľov (povoliť prehliadač _tvárí)"
+
+#: gui/gdmsetup.glade.h:85
+#, fuzzy
+msgid ""
+"Show the \"Actions\" menu (formerly known as the \"System\" menu).  If not "
+"set, none of the system commands will be available (this includes restart, "
+"shutdown, configure, chooser)"
+msgstr ""
+"Zobraziť menu \"Akcie\" (predtým označované ako \"Systém\"). Ak nie je "
+"nastavené, nebudú k dispozícii žiadne systémové príkazy (ako reštart "
+"systému, vypnutie, konfigurácia a výber hostiteľa)"
+
+#: gui/gdmsetup.glade.h:86
+#, fuzzy
+msgid "Sound file:"
+msgstr "_Súbor so zvukom:"
+
+#: gui/gdmsetup.glade.h:88
+#, no-c-format
+msgid ""
+"String to be shown in the greeter as welcome.  You can insert %n in here and "
+"it will be replaced by the name of your computer."
+msgstr ""
+"Reťazec zobrazený pri prihlásení. %n bude nahradené menom vášho počítača."
+
+#: gui/gdmsetup.glade.h:90
+#, no-c-format
+msgid ""
+"String to be shown in the greeter for people logging in remotely with "
+"XDMCP.  You can insert %n in here and it will be replaced by the name of "
+"your computer."
+msgstr ""
+"Reťazec zobrazený v prihlasovacom okne pre používateľov prihlasovaných "
+"vzdialene pomocou XDMCP. %n sa nahradí menom vášho počítača."
+
+#: gui/gdmsetup.glade.h:91
+#, fuzzy
+msgid "Test Sound"
+msgstr "_Test zvuku"
+
+#: gui/gdmsetup.glade.h:92
+msgid "Timed Login"
+msgstr "Prihlásenie s časom"
+
+#: gui/gdmsetup.glade.h:93
+msgid "Use default Remote Welcome"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:94
+#, fuzzy
+msgid "Use default Welcome"
+msgstr "Štandard systému"
+
+#: gui/gdmsetup.glade.h:95
+msgid "User to Include"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:96
+msgid "User to exclude"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:97
+msgid "Usually something like: /usr/bin/X"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:98
+msgid "X Server Settings"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:99
+#, fuzzy
+msgid "_1 General"
+msgstr "Všeobecné"
+
+#: gui/gdmsetup.glade.h:100
+#, fuzzy
+msgid "_2 GTK+ Greeter"
+msgstr "Privítanie"
+
+#: gui/gdmsetup.glade.h:101
+msgid "_3 Themed Greeter"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:102
+#, fuzzy
+msgid "_4 Security"
+msgstr "Zabezpečenie"
+
+#: gui/gdmsetup.glade.h:103
+msgid "_5 XServer"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:104
+#, fuzzy
+msgid "_6 Accessibility"
+msgstr "Prístupnosť"
+
+#: gui/gdmsetup.glade.h:105
+#, fuzzy
+msgid "_7 XDMCP"
+msgstr "XDMCP"
+
+#: gui/gdmsetup.glade.h:106
+msgid "_8 Face Browser"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:108
+msgid "_Automatic login username:"
+msgstr "P_oužívateľ pre automatické prihlásenie:"
+
+#: gui/gdmsetup.glade.h:109
+msgid "_Background color: "
+msgstr "Farba _pozadia:"
+
+#: gui/gdmsetup.glade.h:110
+#, fuzzy
+msgid "_Color"
+msgstr "_Farba"
+
+#: gui/gdmsetup.glade.h:111
+msgid "_Delete theme"
+msgstr "O_dstrániť tému"
+
+#: gui/gdmsetup.glade.h:112
+msgid "_Image"
+msgstr "_Obrázok"
+
+#: gui/gdmsetup.glade.h:113
+msgid "_Include All Users"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:114
+msgid "_Install new theme"
+msgstr "_Inštalovať novú tému"
+
+#: gui/gdmsetup.glade.h:115
+msgid "_Login a user automatically on first bootup"
+msgstr "Automaticky _prihlásiť pri prvom spustení"
+
+#: gui/gdmsetup.glade.h:116
+msgid "_Mode:"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:117
+msgid "_No background"
+msgstr "_Bez pozadia"
+
+#: gui/gdmsetup.glade.h:118
+msgid "_Only color on remote displays"
+msgstr "Farby _iba na vzdialených displejoch"
+
+#: gui/gdmsetup.glade.h:119
+msgid "_Remote: "
+msgstr "_Vzdialený:"
+
+#: gui/gdmsetup.glade.h:120
+msgid "_Scale background image to fit"
+msgstr "_Roztiahnuť obrázok pozadia"
+
+#: gui/gdmsetup.glade.h:121
+msgid "_Seconds before login:"
+msgstr "_Sekúnd pred prihlásením:"
+
+#: gui/gdmsetup.glade.h:122
+#, fuzzy
+msgid "_Timed login username:"
+msgstr "Používateľ pre prihlásenie s časom:"
+
+#: gui/gdmsetup.glade.h:123
+msgid "_Welcome string: "
+msgstr "_Uvítacia správa:"
+
+#: gui/gdmsetup.glade.h:124
+msgid "author"
+msgstr "autor"
+
+#: gui/gdmsetup.glade.h:125
+msgid "copyright"
+msgstr "copyright"
+
+#: gui/gdmsetup.glade.h:126
+msgid ""
+"description\n"
+"widget"
+msgstr ""
+"prvok\n"
+"popisu"
+
+#: gui/gdmsetup.glade.h:128
+msgid "dummy"
+msgstr ""
+
+#: gui/gdmuser.c:296 gui/gdmuser.c:298
+msgid "Too many users to list here..."
+msgstr "Príliš dlhý zoznam používateľov..."
+
+#: gui/greeter/greeter.c:766 gui/greeter/greeter.c:798
+#, fuzzy, c-format
+msgid ""
+"The greeter version (%s) does not match the daemon version.\n"
+"You have probably just upgraded gdm.\n"
+"Please restart the gdm daemon or the computer."
+msgstr ""
+"Verzia privítania (%s) neodpovedá verzii démona.\n"
+"Asi ste aktualizovali iba gdm.\n"
+"Prosím, reštartujte démona gdm alebo celý počítač."
+
+#: gui/greeter/greeter.c:804 gui/greeter/greeter.c:851
+msgid "Reboot"
+msgstr "Reštartovať počítač"
+
+#: gui/greeter/greeter.c:843
+#, fuzzy, c-format
+msgid ""
+"The greeter version (%s) does not match the daemon version (%s).\n"
+"You have probably just upgraded gdm.\n"
+"Please restart the gdm daemon or the computer."
+msgstr ""
+"Verzia privítania (%s) neodpovedá verzii démon a(%s).\n"
+"Asi ste aktualizovali iba gdm.\n"
+"Prosím, reštartujte démona gdm alebo celý počítač."
+
+#: gui/greeter/greeter.c:1348
+#, c-format
+msgid "There was an error loading the theme %s"
+msgstr "Pri načítavaní témy %s nastala chyba"
+
+#. markup
+#: gui/greeter/greeter.c:1402
+#, fuzzy
+msgid "The greeter theme is corrupt"
+msgstr "Téma pre grafické prihlásenie je poškodená"
+
+#: gui/greeter/greeter.c:1404
+msgid ""
+"The theme does not contain definition for the username/password entry "
+"element."
+msgstr ""
+"Téma pre okno prihlásenia neobsahuje definíciu prvku pre zadanie používateľa/"
+"hesla."
+
+#. markup
+#: gui/greeter/greeter.c:1438
+#, fuzzy
+msgid ""
+"There was an error loading the theme, and the default theme could not be "
+"loaded. Attempting to start the standard greeter"
+msgstr ""
+"Pri načítaní témy nastala chyba a nepodarilo sa načítať štandardnú tému. "
+"Preto sa pokúsim spustiť štandardné privítanie."
+
+#. markup
+#: gui/greeter/greeter.c:1461
+#, fuzzy
+msgid ""
+"The GTK+ greeter could not be started.  This display will abort and you may "
+"have to login another way and fix the installation of gdm"
+msgstr ""
+"Nepodarilo sa spustiť štandardné privítanie. Tento displej sa ukončí a "
+"môžete sa pokúsiť o prihlásenie iným spôsobom a opraviť inštaláciu gdm."
+
+#: gui/greeter/greeter_action_language.c:64
+msgid "Last"
+msgstr "Posledné"
+
+#: gui/greeter/greeter_action_language.c:216
+msgid "Select a language"
+msgstr "Vyberte jazyk"
+
+#: gui/greeter/greeter_action_language.c:235
+msgid "Select a language for your session to use:"
+msgstr "Vyberte jazyk pre sedenie:"
+
+#: gui/greeter/greeter_canvas_item.c:144
+msgid "Select _Language..."
+msgstr "Vybrať _jazyk..."
+
+#: gui/greeter/greeter_canvas_item.c:151
+msgid "Select _Session..."
+msgstr "Vybrať _sedenie..."
+
+#: gui/greeter/greeter_canvas_item.c:394
+msgid "Answer questions here and press Enter when done.  For a menu press F10."
+msgstr "Odpovedzte na otázky a stlačte Enter. Menu sa zobrazí stlačením F10."
+
+#: gui/greeter/greeter_item_ulist.c:98
+#, c-format
+msgid "Can't open DefaultImage: %s!"
+msgstr "Nemôžem otvoriť štandardnú ikonu: %s"
+
+#: gui/greeter/greeter_parser.c:1082 gui/greeter/greeter_system.c:211
+msgid "Sus_pend"
+msgstr "_Uspať"
+
+#. markup
+#: gui/greeter/greeter_parser.c:1087 gui/greeter/greeter_system.c:64
+#: gui/greeter/greeter_system.c:186
+msgid "_Reboot"
+msgstr "_Reštartovať počítač"
+
+#: gui/greeter/greeter_parser.c:1092
+msgid "_XDMCP Chooser"
+msgstr "Výber _XDMCP"
+
+#: gui/greeter/greeter_parser.c:1097
+msgid "_Configure"
+msgstr "_Nastaviť"
+
+#: gui/greeter/greeter_parser.c:1102
+msgid "You've got capslock on!"
+msgstr "Máte zapnutý CAPS LOCK."
+
+#: gui/greeter/greeter_parser.c:1130
+msgid "_OK"
+msgstr ""
+
+#: gui/greeter/greeter_parser.c:1135
+msgid "_Cancel"
+msgstr ""
+
+#: gui/greeter/greeter_session.c:243
+msgid "Choose a Session"
+msgstr "Vyberte sedenie"
+
+#: gui/greeter/greeter_system.c:193
+msgid "Reboot your computer"
+msgstr "Reštartovať váš počítač"
+
+#: gui/greeter/greeter_system.c:278
+msgid "Choose an Action"
+msgstr "Vyberte akciu"
+
+#: gui/greeter/greeter_system.c:300
+msgid "Shut _down the computer"
+msgstr "_Vypnúť počítač"
+
+#: gui/greeter/greeter_system.c:303
+msgid "Shut down your computer so that you may turn it off."
+msgstr "Vypnúť váš počítač."
+
+#: gui/greeter/greeter_system.c:318
+msgid "_Reboot the computer"
+msgstr "_Reštartovať počítač"
+
+#: gui/greeter/greeter_system.c:332
+msgid "Sus_pend the computer"
+msgstr "_Uspať počítač"
+
+#: gui/greeter/greeter_system.c:346
+msgid "Run _XDMCP chooser"
+msgstr "Spustiť výber _XDMCP"
+
+#: gui/greeter/greeter_system.c:366
+msgid "Confi_gure the login manager"
+msgstr "_Nastaviť správcu prihlásenia"
+
+#: gui/greeter/themes/circles/GdmGreeterTheme.desktop.in.h:1
+msgid "(c) 2002 Bond, James Bond"
+msgstr "(c) 2002 Bond, James Bond"
+
+#: gui/greeter/themes/circles/GdmGreeterTheme.desktop.in.h:2
+msgid "Bond, James Bond"
+msgstr "Bond, James Bond"
+
+#: gui/greeter/themes/circles/GdmGreeterTheme.desktop.in.h:3
+msgid "Circles"
+msgstr "Kruhy"
+
+#: gui/greeter/themes/circles/GdmGreeterTheme.desktop.in.h:4
+msgid "Theme with blue circles"
+msgstr "Téma s modrými kruhmi"
+
+#: gui/greeter/themes/happygnome-list/GdmGreeterTheme.desktop.in.h:1
+#: gui/greeter/themes/happygnome/GdmGreeterTheme.desktop.in.h:1
+msgid "(c) 2002 GNOME"
+msgstr "(c) 2002 GNOME"
+
+#: gui/greeter/themes/happygnome-list/GdmGreeterTheme.desktop.in.h:2
+msgid "GNOME Art variation of Circles with a Face Browser"
+msgstr "GNOME Variácia na kruhy s prehliadačom tvárí"
+
+#: gui/greeter/themes/happygnome-list/GdmGreeterTheme.desktop.in.h:3
+#: gui/greeter/themes/happygnome/GdmGreeterTheme.desktop.in.h:3
+msgid "GNOME Artists"
+msgstr "GNOME Artists"
+
+#: gui/greeter/themes/happygnome-list/GdmGreeterTheme.desktop.in.h:4
+msgid "Happy GNOME with Browser"
+msgstr "Šťastné GNOME s prehliadačom"
+
+#: gui/greeter/themes/happygnome/GdmGreeterTheme.desktop.in.h:2
+msgid "GNOME Art variation of Circles"
+msgstr "GNOME Variácia na kruhy"
+
+#: gui/greeter/themes/happygnome/GdmGreeterTheme.desktop.in.h:4
+msgid "Happy GNOME"
+msgstr "Šťastné GNOME"
+
+#: gui/modules/dwellmouselistener.c:612 gui/modules/keymouselistener.c:927
+#, c-format
+msgid ""
+"Error while trying to run (%s)\n"
+"which is linked to (%s)"
+msgstr ""
+"Chyba počas pokusu o spustenie (%s),\n"
+"ktorý je pripojený na (%s)"
+
+#: gui/modules/keymouselistener.c:255
+#, fuzzy, c-format
+msgid "Cannot open gestures file: %s"
+msgstr ""
+"Nepodarilo sa otvoriť súbor gest: %s\n"
+")"
+
+#: utils/gdmaskpass.c:26
+#, c-format
+msgid "gdmaskpass only runs as root\n"
+msgstr "gdmaskpass musíte spustiť ako root\n"
+
+#: utils/gdmaskpass.c:42 utils/gdmaskpass.c:48
+#, c-format
+msgid "Authentication failure!\n"
+msgstr "Overenie zlyhalo\"\n"
+
+#: vicious-extensions/glade-helper.c:84 vicious-extensions/glade-helper.c:116
+#: vicious-extensions/glade-helper.c:138 vicious-extensions/glade-helper.c:158
+msgid "(memory buffer)"
+msgstr "(medzipamäť)"
+
+#. markup
+#: vicious-extensions/glade-helper.c:194 vicious-extensions/glade-helper.c:247
+#: vicious-extensions/glade-helper.c:301
+msgid "Cannot load user interface"
+msgstr "Nepodarilo sa načítať používateľské rozhranie"
+
+#: vicious-extensions/glade-helper.c:195
+#, fuzzy, c-format
+msgid ""
+"An error occurred while loading user interface element %s%s from file %s.  "
+"Possibly the glade interface description was corrupted.  %s cannot continue "
+"and will exit now.  You should check your installation of %s or reinstall %s."
+msgstr ""
+"Počas načítania elementu grafického rozhrania %s%s zo súboru %s nastala "
+"chyba. Možno bol poškodený popis rozhrania glade. %s nemôže pokračovať, a "
+"preto teraz skončí. Mali by ste overiť vašu inštaláciu %s alebo %s znovu "
+"nainštalovať."
+
+#: vicious-extensions/glade-helper.c:211
+#, c-format
+msgid ""
+"Glade file is on crack! Make sure the correct file is installed!\n"
+"file: %s widget: %s"
+msgstr ""
+"Súbor glade je poškodený! Overte, že máte nainštalovaný správny súbor!\n"
+"súbor: %s prvok: %s"
+
+#: vicious-extensions/glade-helper.c:248
+#, fuzzy, c-format
+msgid ""
+"An error occurred while loading the user interface element %s%s from file %"
+"s. CList type widget should have %d column. Possibly the glade interface "
+"description was corrupted. %s cannot continue and will exit now. You should "
+"check your installation of %s or reinstall %s."
+msgid_plural ""
+"An error occurred while loading the user interface element %s%s from file %"
+"s. CList type widget should have %d columns. Possibly the glade interface "
+"description was corrupted. %s cannot continue and will exit now. You should "
+"check your installation of %s or reinstall %s."
+msgstr[0] ""
+"Počas načítania prvku %s%s používateľského rozhrania zo súboru %s sa "
+"vyskytla chyba. Prvok typu CList má mať %d stĺpcov. Popis rozhrania glade "
+"bol asi poškodený. %s nemôže pokračovať a preto teraz skončí. Mali by ste "
+"overiť inštaláciu %s, alebo %s znovu nainštalovať."
+msgstr[1] ""
+"Počas načítania prvku %s%s používateľského rozhrania zo súboru %s sa "
+"vyskytla chyba. Prvok typu CList má mať %d stĺpec. Popis rozhrania glade bol "
+"asi poškodený. %s nemôže pokračovať a preto teraz skončí. Mali by ste overiť "
+"inštaláciu %s, alebo %s znovu nainštalovať."
+msgstr[2] ""
+"Počas načítania prvku %s%s používateľského rozhrania zo súboru %s sa "
+"vyskytla chyba. Prvok typu CList má mať %d stĺpce. Popis rozhrania glade bol "
+"asi poškodený. %s nemôže pokračovať a preto teraz skončí. Mali by ste overiť "
+"inštaláciu %s, alebo %s znovu nainštalovať."
+
+#: vicious-extensions/glade-helper.c:277
+#, c-format
+msgid ""
+"Glade file is on crack! Make sure the correct file is installed!\n"
+"file: %s widget: %s expected clist columns: %d"
+msgstr ""
+"Súbor glade je poškodený! Overte, že máte nainštalovaný správny súbor!\n"
+"súbor: %s prvok: %s očakáva stĺpce clist: %d"
+
+#: vicious-extensions/glade-helper.c:302
+#, fuzzy, c-format
+msgid ""
+"An error occurred while loading the user interface from file %s.  Possibly "
+"the glade interface description was not found.  %s cannot continue and will "
+"exit now.  You should check your installation of %s or reinstall %s."
+msgstr ""
+"Počas načítania používateľského rozhrania zo súboru %s sa vyskytla chyba. "
+"Asi sa nepodarilo nájsť popis rozhrania glade. %s nemôže pokračovať a preto "
+"teraz skončí. Mali by ste overiť inštaláciu %s, alebo %s znovu nainštalovať."
+
+#: vicious-extensions/glade-helper.c:314
+#, fuzzy, c-format
+msgid "No interface could be loaded. This is BAD! (file: %s)"
+msgstr "Grafické rozhranie nie je možné načítať, TO JE ZLE! (súbor: %s)"
+
+#: vicious-extensions/ve-nongnome.c:134
+#, fuzzy
+msgid "Too many alias levels for a locale; may indicate a loop"
+msgstr ""
+"Priliš veľa úrovní aliasov pre aktuálne locale, možno sa jedná o cyklus"
+
+#~ msgid ""
+#~ "I cannot start the X server (your graphical interface).  It is likely "
+#~ "that it is not set up correctly. You will need to log in on a console and "
+#~ "rerun the X configuration program.  Then restart GDM."
+#~ msgstr ""
+#~ "Nie je možné spustiť X server (grafické rozhranie). Asi nie je správne "
+#~ "nastavený. Budete sa musieť prihlásiť na konzolu a znovu spustiť program "
+#~ "pre nastavenie X serveru. Potom reštartujte GDM."
+
+#~ msgid ""
+#~ "%s: Cannot find or run the base Xsession script, will try GNOME failsafe"
+#~ msgstr ""
+#~ "%s: Nie je možné nájsť albeo spustiť základný skript Xsession, skúsim "
+#~ "záchranné GNOME"
+
+#~ msgid "A-M|Chinese (simplified)"
+#~ msgstr "A-M|Čínsky (zjednodušené)"
+
+#~ msgid "A-M|English"
+#~ msgstr "A-M|Anglický"
+
+#~ msgid "Could not fork a new process!"
+#~ msgstr "Nemôžem spustiť nový proces!"
+
+#~ msgid "You likely won't be able to log in either."
+#~ msgstr "Asi sa vám nepodarí prihlásiť."
+
+#~ msgid "Welcome"
+#~ msgstr "Vitajte"
+
+#~ msgid "Welcome to %n"
+#~ msgstr "Víta vás %n"
+
+#~ msgid "Failsafe Gnome"
+#~ msgstr "Záchranné GNOME"
+
+#~ msgid "Failsafe xterm"
+#~ msgstr "Záchranný xterm"
+
+#~ msgid "%s: Session directory %s not found!"
+#~ msgstr "%s: Priečinok so sedeniami %s nenájdený."
+
+#~ msgid "Yaikes, nothing found in the session directory."
+#~ msgstr "Fíha, v priečinku sedení nič nie je."
+
+#~ msgid "Failsafe _Gnome"
+#~ msgstr "Záchranné _GNOME"
+
+#~ msgid ""
+#~ "This is a failsafe session that will log you into GNOME.  No startup "
+#~ "scripts will be read and it is only to be used when you can't log in "
+#~ "otherwise.  GNOME will use the 'Default' session."
+#~ msgstr ""
+#~ "Toto je záchranné sedenie, ktoré vás prihlási do GNOME. Nebudú spustené "
+#~ "žiadne prihlasovacie skripty a mali by ste ho používať iba v prípade, že "
+#~ "sa inak nemôžete prihlásiť. Bude použité 'Štandardné' sedenie GNOME."
+
+#~ msgid "Failsafe _Terminal"
+#~ msgstr "Záchranný _terminál"
+
+#~ msgid ""
+#~ "This is a failsafe session that will log you into a terminal.  No startup "
+#~ "scripts will be read and it is only to be used when you can't log in "
+#~ "otherwise.  To exit the terminal, type 'exit'."
+#~ msgstr ""
+#~ "Toto je záchranné sedenie, ktoré vás prihlási na terminál. Nebudú "
+#~ "spustené žiadne skripty a toto sedenie by malo byť použité iba v prípade, "
+#~ "že žiadne iné nefunguje. Pre ukončenie terminálu použite príkaz 'exit'."
+
+#~ msgid "No default session link found. Using Failsafe GNOME.\n"
+#~ msgstr ""
+#~ "Nenájdený odkaz na štandardné sedenie. Použijem záchranné sedenie GNOME.\n"
+
+#~ msgid "Doubleclick on the user to log in"
+#~ msgstr "Dvojitým kliknutím používateľa prihlásite"
+
+#~ msgid "Picture is too large"
+#~ msgstr "Obrázok je príliš veľký"
+
+#~ msgid ""
+#~ "The system administrator disallowed pictures larger than %d bytes to show "
+#~ "in the face browser"
+#~ msgstr ""
+#~ "Obrázok je príliš veľký a administrátor systému zakázal obrázky väčšie "
+#~ "ako %d bajtov."
+
+#~ msgid ""
+#~ "File %s cannot be open for reading\n"
+#~ "Error: %s"
+#~ msgstr ""
+#~ "Súbor %s nie je možné otvoriť pre čítanie.\n"
+#~ "Chyba: %s"
+
+#~ msgid "Standard greeter"
+#~ msgstr "Štandardné privítanie"
+
+#~ msgid "Graphical greeter"
+#~ msgstr "Grafické privítanie"
+
+#~ msgid "Miscellaneous"
+#~ msgstr "Rôzne"
+
+#~ msgid "acc_sound_file_box"
+#~ msgstr "acc_sound_file_box"
+
+#~ msgid ""
+#~ "Doubleclick on the user\n"
+#~ "to log in"
+#~ msgstr ""
+#~ "Dvojitým kliknutím na používateľa\n"
+#~ "ho prihlásite"
+
+#~ msgid "(memory buffer"
+#~ msgstr "(medzipamäť"

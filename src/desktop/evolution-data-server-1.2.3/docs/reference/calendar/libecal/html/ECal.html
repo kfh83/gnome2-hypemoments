@@ -1,0 +1,2607 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>ECal</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Evolution API Reference: libecal, the Calendar Library">
+<link rel="up" href="ch01.html" title="Evolution API Reference: libecal, the Calendar Library">
+<link rel="prev" href="libecal-ECalViewListener.html" title="ECalViewListener">
+<link rel="next" href="libecal-e-cal-recur.html" title="e-cal-recur">
+<meta name="generator" content="GTK-Doc V1.4 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Evolution API Reference: libecal, the Calendar Library">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="libecal-ECalViewListener.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Evolution API Reference: libecal, the Calendar Library</th>
+<td><a accesskey="n" href="libecal-e-cal-recur.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="ECal"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">ECal</span></h2>
+<p>ECal &#8212; Permits access to a calendar or list of tasks.</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+            <a href="ECal.html#ECal-struct">ECal</a>;
+#define     <a href="ECal.html#E-CAL-SET-MODE-STATUS-ENUM-TYPE:CAPS">E_CAL_SET_MODE_STATUS_ENUM_TYPE</a>
+#define     <a href="ECal.html#CAL-MODE-ENUM-TYPE:CAPS">CAL_MODE_ENUM_TYPE</a>
+enum        <a href="ECal.html#ECalSetModeStatus">ECalSetModeStatus</a>;
+enum        <a href="ECal.html#ECalLoadState">ECalLoadState</a>;
+char*       (<a href="ECal.html#ECalAuthFunc">*ECalAuthFunc</a>)                 (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             const char *prompt,
+                                             const char *key,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+<a
+href="/opt/gnome/share/gtk-doc/html/gobject/gobject-Type-Information.html#GType"
+>GType</a>       <a href="ECal.html#e-cal-open-status-enum-get-type">e_cal_open_status_enum_get_type</a> (void);
+<a
+href="/opt/gnome/share/gtk-doc/html/gobject/gobject-Type-Information.html#GType"
+>GType</a>       <a href="ECal.html#e-cal-set-mode-status-enum-get-type">e_cal_set_mode_status_enum_get_type</a>
+                                            (void);
+<a
+href="/opt/gnome/share/gtk-doc/html/gobject/gobject-Type-Information.html#GType"
+>GType</a>       <a href="ECal.html#cal-mode-enum-get-type">cal_mode_enum_get_type</a>          (void);
+<a href="ECal.html" title="ECal">ECal</a>*       <a href="ECal.html#e-cal-new">e_cal_new</a>                       (ESource *source,
+                                             ECalSourceType type);
+void        <a href="ECal.html#e-cal-set-auth-func">e_cal_set_auth_func</a>             (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             <a href="ECal.html#ECalAuthFunc">ECalAuthFunc</a> func,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECal.html#e-cal-open">e_cal_open</a>                      (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> only_if_exists,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);
+void        <a href="ECal.html#e-cal-open-async">e_cal_open_async</a>                (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> only_if_exists);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a>*      <a href="ECal.html#e-cal-uri-list">e_cal_uri_list</a>                  (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             <a href="libecal-e-cal-util.html#CalMode">CalMode</a> mode);
+<a href="ECal.html#ECalLoadState">ECalLoadState</a> <a href="ECal.html#e-cal-get-load-state">e_cal_get_load_state</a>          (<a href="ECal.html" title="ECal">ECal</a> *ecal);
+const char* <a href="ECal.html#e-cal-get-uri">e_cal_get_uri</a>                   (<a href="ECal.html" title="ECal">ECal</a> *ecal);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECal.html#e-cal-is-read-only">e_cal_is_read_only</a>              (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> *read_only,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECal.html#e-cal-get-cal-address">e_cal_get_cal_address</a>           (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             char **cal_address,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECal.html#e-cal-get-alarm-email-address">e_cal_get_alarm_email_address</a>   (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             char **alarm_address,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECal.html#e-cal-get-ldap-attribute">e_cal_get_ldap_attribute</a>        (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             char **ldap_attribute,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECal.html#e-cal-get-one-alarm-only">e_cal_get_one_alarm_only</a>        (<a href="ECal.html" title="ECal">ECal</a> *ecal);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECal.html#e-cal-get-organizer-must-attend">e_cal_get_organizer_must_attend</a> (<a href="ECal.html" title="ECal">ECal</a> *ecal);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECal.html#e-cal-get-save-schedules">e_cal_get_save_schedules</a>        (<a href="ECal.html" title="ECal">ECal</a> *ecal);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECal.html#e-cal-get-static-capability">e_cal_get_static_capability</a>     (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             const char *cap);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECal.html#e-cal-set-mode">e_cal_set_mode</a>                  (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             <a href="libecal-e-cal-util.html#CalMode">CalMode</a> mode);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECal.html#e-cal-get-default-object">e_cal_get_default_object</a>        (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             icalcomponent **icalcomp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECal.html#e-cal-get-object">e_cal_get_object</a>                (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             const char *uid,
+                                             const char *rid,
+                                             icalcomponent **icalcomp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECal.html#e-cal-get-changes">e_cal_get_changes</a>               (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             const char *change_id,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a> **changes,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);
+void        <a href="ECal.html#e-cal-free-change-list">e_cal_free_change_list</a>          (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a> *list);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECal.html#e-cal-get-object-list">e_cal_get_object_list</a>           (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             const char *query,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a> **objects,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECal.html#e-cal-get-object-list-as-comp">e_cal_get_object_list_as_comp</a>   (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             const char *query,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a> **objects,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);
+void        <a href="ECal.html#e-cal-free-object-list">e_cal_free_object_list</a>          (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a> *objects);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECal.html#e-cal-get-free-busy">e_cal_get_free_busy</a>             (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a> *users,
+                                             time_t start,
+                                             time_t end,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a> **freebusy,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);
+void        <a href="ECal.html#e-cal-generate-instances">e_cal_generate_instances</a>        (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             time_t start,
+                                             time_t end,
+                                             <a href="libecal-e-cal-recur.html#ECalRecurInstanceFn">ECalRecurInstanceFn</a> cb,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> cb_data);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a>*     <a href="ECal.html#e-cal-get-alarms-in-range">e_cal_get_alarms_in_range</a>       (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             time_t start,
+                                             time_t end);
+void        <a href="ECal.html#e-cal-free-alarms">e_cal_free_alarms</a>               (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *comp_alarms);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECal.html#e-cal-get-alarms-for-object">e_cal_get_alarms_for_object</a>     (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             const char *uid,
+                                             time_t start,
+                                             time_t end,
+                                             <a href="ECalComponent.html#ECalComponentAlarms">ECalComponentAlarms</a> **alarms);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECal.html#e-cal-create-object">e_cal_create_object</a>             (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             icalcomponent *icalcomp,
+                                             char **uid,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECal.html#e-cal-modify-object">e_cal_modify_object</a>             (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             icalcomponent *icalcomp,
+                                             <a href="libecal-e-cal-util.html#CalObjModType">CalObjModType</a> mod,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECal.html#e-cal-remove-object">e_cal_remove_object</a>             (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             const char *uid,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECal.html#e-cal-remove-object-with-mod">e_cal_remove_object_with_mod</a>    (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             const char *uid,
+                                             const char *rid,
+                                             <a href="libecal-e-cal-util.html#CalObjModType">CalObjModType</a> mod,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECal.html#e-cal-discard-alarm">e_cal_discard_alarm</a>             (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             <a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             const char *auid,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECal.html#e-cal-receive-objects">e_cal_receive_objects</a>           (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             icalcomponent *icalcomp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECal.html#e-cal-send-objects">e_cal_send_objects</a>              (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             icalcomponent *icalcomp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a> **users,
+                                             icalcomponent **modified_icalcomp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECal.html#e-cal-get-timezone">e_cal_get_timezone</a>              (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             const char *tzid,
+                                             icaltimezone **zone,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECal.html#e-cal-add-timezone">e_cal_add_timezone</a>              (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             icaltimezone *izone,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECal.html#e-cal-set-default-timezone">e_cal_set_default_timezone</a>      (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             icaltimezone *zone,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ECal.html#e-cal-get-query">e_cal_get_query</a>                 (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             const char *sexp,
+                                             ECalView **query,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);
+icaltimezone* <a href="ECal.html#e-cal-resolve-tzid-cb">e_cal_resolve_tzid_cb</a>         (const char *tzid,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);
+char*       <a href="ECal.html#e-cal-get-component-as-string">e_cal_get_component_as_string</a>   (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             icalcomponent *icalcomp);
+const char* <a href="ECal.html#e-cal-get-error-message">e_cal_get_error_message</a>         (<a href="libecal-e-cal-types.html#ECalendarStatus">ECalendarStatus</a> status);
+
+
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2515168"></a><h2>Object Hierarchy</h2>
+<pre class="synopsis">
+
+  <a
+href="/opt/gnome/share/gtk-doc/html/gobject/gobject-The-Base-Object-Type.html#GObject"
+>GObject</a>
+   +----ECal
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2515188"></a><h2>Signal Prototypes</h2>
+<pre class="synopsis">
+
+"<a href="ECal.html#ECal-backend-died">backend-died</a>"
+            void        user_function      (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+"<a href="ECal.html#ECal-backend-error">backend-error</a>"
+            void        user_function      (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *arg1,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+"<a href="ECal.html#ECal-cal-opened">cal-opened</a>"
+            void        user_function      (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gint"
+>gint</a> arg1,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+"<a href="ECal.html#ECal-cal-set-mode">cal-set-mode</a>"
+            void        user_function      (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                            ECalSetModeStatusEnum arg1,
+                                            CalModeEnum arg2,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2515331"></a><h2>Description</h2>
+<p>
+Represents an entire calendar or task list, not individual items within them.2
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2515343"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2515349"></a><h3>
+<a name="ECal-struct"></a>ECal</h3>
+<a class="indexterm" name="id2515359"></a><pre class="programlisting">typedef struct _ECal ECal;</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2515374"></a><h3>
+<a name="E-CAL-SET-MODE-STATUS-ENUM-TYPE:CAPS"></a>E_CAL_SET_MODE_STATUS_ENUM_TYPE</h3>
+<a class="indexterm" name="id2515384"></a><pre class="programlisting">#define E_CAL_SET_MODE_STATUS_ENUM_TYPE (e_cal_set_mode_status_enum_get_type ())
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2515401"></a><h3>
+<a name="CAL-MODE-ENUM-TYPE:CAPS"></a>CAL_MODE_ENUM_TYPE</h3>
+<a class="indexterm" name="id2515410"></a><pre class="programlisting">#define CAL_MODE_ENUM_TYPE                   (cal_mode_enum_get_type ())
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2515427"></a><h3>
+<a name="ECalSetModeStatus"></a>enum ECalSetModeStatus</h3>
+<a class="indexterm" name="id2515437"></a><pre class="programlisting">typedef enum {
+	E_CAL_SET_MODE_SUCCESS,
+	E_CAL_SET_MODE_ERROR,
+	E_CAL_SET_MODE_NOT_SUPPORTED
+} ECalSetModeStatus;
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2515454"></a><h3>
+<a name="ECalLoadState"></a>enum ECalLoadState</h3>
+<a class="indexterm" name="id2515465"></a><pre class="programlisting">typedef enum {
+	E_CAL_LOAD_NOT_LOADED,
+	E_CAL_LOAD_AUTHENTICATING,
+	E_CAL_LOAD_LOADING,
+	E_CAL_LOAD_LOADED
+} ECalLoadState;
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2515482"></a><h3>
+<a name="ECalAuthFunc"></a>ECalAuthFunc ()</h3>
+<a class="indexterm" name="id2515492"></a><pre class="programlisting">char*       (*ECalAuthFunc)                 (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             const char *prompt,
+                                             const char *key,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>prompt</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user_data</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2515612"></a><h3>
+<a name="e-cal-open-status-enum-get-type"></a>e_cal_open_status_enum_get_type ()</h3>
+<a class="indexterm" name="id2515623"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/gobject/gobject-Type-Information.html#GType"
+>GType</a>       e_cal_open_status_enum_get_type (void);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2515659"></a><h3>
+<a name="e-cal-set-mode-status-enum-get-type"></a>e_cal_set_mode_status_enum_get_type ()</h3>
+<a class="indexterm" name="id2515670"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/gobject/gobject-Type-Information.html#GType"
+>GType</a>       e_cal_set_mode_status_enum_get_type
+                                            (void);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2515707"></a><h3>
+<a name="cal-mode-enum-get-type"></a>cal_mode_enum_get_type ()</h3>
+<a class="indexterm" name="id2515716"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/gobject/gobject-Type-Information.html#GType"
+>GType</a>       cal_mode_enum_get_type          (void);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2515752"></a><h3>
+<a name="e-cal-new"></a>e_cal_new ()</h3>
+<a class="indexterm" name="id2515762"></a><pre class="programlisting"><a href="ECal.html" title="ECal">ECal</a>*       e_cal_new                       (ESource *source,
+                                             ECalSourceType type);</pre>
+<p>
+Creates a new calendar ecal.  It should be initialized by calling
+<a href="ECal.html#e-cal-open"><code class="function">e_cal_open()</code></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>source</code></em>&#160;:</span></td>
+<td> 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>type</code></em>&#160;:</span></td>
+<td> 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> A newly-created calendar ecal, or NULL if the ecal could
+not be constructed because it could not contact the calendar server.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2515855"></a><h3>
+<a name="e-cal-set-auth-func"></a>e_cal_set_auth_func ()</h3>
+<a class="indexterm" name="id2515865"></a><pre class="programlisting">void        e_cal_set_auth_func             (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             <a href="ECal.html#ECalAuthFunc">ECalAuthFunc</a> func,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);</pre>
+<p>
+Sets the given authentication function on the calendar ecal. This
+function will be called any time the calendar server needs a
+password for an operation associated with the calendar and should
+be supplied before any calendar is opened.
+</p>
+<p>
+When a calendar is opened asynchronously, the open function is
+processed in a concurrent thread.  This means that the
+authentication function will also be called from this thread.  As
+such, the authentication callback cannot directly call any
+functions that must be called from the main thread.  For example
+any Gtk+ related functions, which must be proxied synchronously to
+the main thread by the callback.
+</p>
+<p>
+The authentication function has the following signature
+(ECalAuthFunc):
+char * auth_func (ECal *ecal,
+		  const gchar *prompt,
+		  const gchar *key,
+		  gpointer user_data)</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td> A calendar ecal.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>func</code></em>&#160;:</span></td>
+<td> The authentication function
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>data</code></em>&#160;:</span></td>
+<td> User data to be used when calling the authentication function
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2515979"></a><h3>
+<a name="e-cal-open"></a>e_cal_open ()</h3>
+<a class="indexterm" name="id2515989"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_open                      (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> only_if_exists,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);</pre>
+<p>
+Makes a calendar ecal initiate a request to open a calendar.  The calendar
+ecal will emit the "cal_opened" signal when the response from the server is
+received.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td> A calendar ecal.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>only_if_exists</code></em>&#160;:</span></td>
+<td> FALSE if the calendar should be opened even if there
+was no storage for it, i.e. to create a new calendar or load an existing
+one if it already exists.  TRUE if it should only try to load calendars
+that already exist.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>error</code></em>&#160;:</span></td>
+<td> 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> TRUE on success, FALSE on failure to issue the open request.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2516098"></a><h3>
+<a name="e-cal-open-async"></a>e_cal_open_async ()</h3>
+<a class="indexterm" name="id2516108"></a><pre class="programlisting">void        e_cal_open_async                (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> only_if_exists);</pre>
+<p>
+Open the calendar asynchronously.  The calendar will emit the
+"cal_opened" signal when the operation has completed.
+</p>
+<p>
+Because this operation runs in another thread, any authentication
+callback set on the calendar will be called from this other thread.
+See <a href="ECal.html#e-cal-set-auth-func"><code class="function">e_cal_set_auth_func()</code></a> for details.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td> A calendar.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>only_if_exists</code></em>&#160;:</span></td>
+<td> If TRUE, then only open the calendar if it already
+exists.  If FALSE, then create a new calendar if it doesn't already
+exist.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2516199"></a><h3>
+<a name="e-cal-uri-list"></a>e_cal_uri_list ()</h3>
+<a class="indexterm" name="id2516209"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a>*      e_cal_uri_list                  (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             <a href="libecal-e-cal-util.html#CalMode">CalMode</a> mode);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>mode</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2516286"></a><h3>
+<a name="e-cal-get-load-state"></a>e_cal_get_load_state ()</h3>
+<a class="indexterm" name="id2516295"></a><pre class="programlisting"><a href="ECal.html#ECalLoadState">ECalLoadState</a> e_cal_get_load_state          (<a href="ECal.html" title="ECal">ECal</a> *ecal);</pre>
+<p>
+Queries the state of loading of a calendar ecal.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td> A calendar ecal.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> A <a href="ECal.html#ECalLoadState"><span class="type">ECalLoadState</span></a> value indicating whether the ecal has
+not been loaded with <code class="function">e_cal_open_calendar()</code> yet, whether it is being
+loaded, or whether it is already loaded.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2516374"></a><h3>
+<a name="e-cal-get-uri"></a>e_cal_get_uri ()</h3>
+<a class="indexterm" name="id2516385"></a><pre class="programlisting">const char* e_cal_get_uri                   (<a href="ECal.html" title="ECal">ECal</a> *ecal);</pre>
+<p>
+Queries the URI that is open in a calendar ecal.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td> A calendar ecal.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> The URI of the calendar that is already loaded or is being
+loaded, or NULL if the ecal has not started a load request yet.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2516449"></a><h3>
+<a name="e-cal-is-read-only"></a>e_cal_is_read_only ()</h3>
+<a class="indexterm" name="id2516459"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_is_read_only              (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> *read_only,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);</pre>
+<p>
+Queries whether the calendar ecal can perform modifications
+on the calendar or not. Whether the backend is read only or not
+is specified, on exit, in the <em class="parameter"><code>read_only</code></em> argument.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td> A calendar ecal.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>read_only</code></em>&#160;:</span></td>
+<td> 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>error</code></em>&#160;:</span></td>
+<td> 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> TRUE if the call was successful, FALSE if there was an error.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2516570"></a><h3>
+<a name="e-cal-get-cal-address"></a>e_cal_get_cal_address ()</h3>
+<a class="indexterm" name="id2516579"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_get_cal_address           (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             char **cal_address,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);</pre>
+<p>
+Queries the calendar address associated with a calendar ecal.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td> A calendar ecal.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>cal_address</code></em>&#160;:</span></td>
+<td> 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>error</code></em>&#160;:</span></td>
+<td> 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> The calendar address associated with the calendar that
+is loaded or being loaded, or <code class="literal">NULL</code> if the ecal has not started a
+load request yet or the calendar has no associated email address.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2516691"></a><h3>
+<a name="e-cal-get-alarm-email-address"></a>e_cal_get_alarm_email_address ()</h3>
+<a class="indexterm" name="id2516702"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_get_alarm_email_address   (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             char **alarm_address,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>alarm_address</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>error</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2516802"></a><h3>
+<a name="e-cal-get-ldap-attribute"></a>e_cal_get_ldap_attribute ()</h3>
+<a class="indexterm" name="id2516810"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_get_ldap_attribute        (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             char **ldap_attribute,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ldap_attribute</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>error</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2516909"></a><h3>
+<a name="e-cal-get-one-alarm-only"></a>e_cal_get_one_alarm_only ()</h3>
+<a class="indexterm" name="id2516918"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_get_one_alarm_only        (<a href="ECal.html" title="ECal">ECal</a> *ecal);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2516974"></a><h3>
+<a name="e-cal-get-organizer-must-attend"></a>e_cal_get_organizer_must_attend ()</h3>
+<a class="indexterm" name="id2516985"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_get_organizer_must_attend (<a href="ECal.html" title="ECal">ECal</a> *ecal);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2517042"></a><h3>
+<a name="e-cal-get-save-schedules"></a>e_cal_get_save_schedules ()</h3>
+<a class="indexterm" name="id2517051"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_get_save_schedules        (<a href="ECal.html" title="ECal">ECal</a> *ecal);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2517107"></a><h3>
+<a name="e-cal-get-static-capability"></a>e_cal_get_static_capability ()</h3>
+<a class="indexterm" name="id2517116"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_get_static_capability     (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             const char *cap);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>cap</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2517194"></a><h3>
+<a name="e-cal-set-mode"></a>e_cal_set_mode ()</h3>
+<a class="indexterm" name="id2517204"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_set_mode                  (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             <a href="libecal-e-cal-util.html#CalMode">CalMode</a> mode);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>mode</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2517281"></a><h3>
+<a name="e-cal-get-default-object"></a>e_cal_get_default_object ()</h3>
+<a class="indexterm" name="id2517290"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_get_default_object        (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             icalcomponent **icalcomp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>icalcomp</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>error</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2517389"></a><h3>
+<a name="e-cal-get-object"></a>e_cal_get_object ()</h3>
+<a class="indexterm" name="id2517399"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_get_object                (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             const char *uid,
+                                             const char *rid,
+                                             icalcomponent **icalcomp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);</pre>
+<p>
+Queries a calendar for a calendar component object based on its unique
+identifier.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td> A calendar ecal.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>uid</code></em>&#160;:</span></td>
+<td> Unique identifier for a calendar component.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>rid</code></em>&#160;:</span></td>
+<td> Recurrence identifier.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>icalcomp</code></em>&#160;:</span></td>
+<td> Return value for the calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>error</code></em>&#160;:</span></td>
+<td> Placeholder for error information.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> Result code based on the status of the operation.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2517547"></a><h3>
+<a name="e-cal-get-changes"></a>e_cal_get_changes ()</h3>
+<a class="indexterm" name="id2517558"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_get_changes               (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             const char *change_id,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a> **changes,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>change_id</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>changes</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>error</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2517677"></a><h3>
+<a name="e-cal-free-change-list"></a>e_cal_free_change_list ()</h3>
+<a class="indexterm" name="id2517686"></a><pre class="programlisting">void        e_cal_free_change_list          (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a> *list);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>list</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2517731"></a><h3>
+<a name="e-cal-get-object-list"></a>e_cal_get_object_list ()</h3>
+<a class="indexterm" name="id2517740"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_get_object_list           (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             const char *query,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a> **objects,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);</pre>
+<p>
+</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td> 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>query</code></em>&#160;:</span></td>
+<td> 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>objects</code></em>&#160;:</span></td>
+<td> 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>error</code></em>&#160;:</span></td>
+<td> 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> 
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2517863"></a><h3>
+<a name="e-cal-get-object-list-as-comp"></a>e_cal_get_object_list_as_comp ()</h3>
+<a class="indexterm" name="id2517874"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_get_object_list_as_comp   (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             const char *query,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a> **objects,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>query</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>objects</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>error</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2517994"></a><h3>
+<a name="e-cal-free-object-list"></a>e_cal_free_object_list ()</h3>
+<a class="indexterm" name="id2518003"></a><pre class="programlisting">void        e_cal_free_object_list          (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a> *objects);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>objects</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2518049"></a><h3>
+<a name="e-cal-get-free-busy"></a>e_cal_get_free_busy ()</h3>
+<a class="indexterm" name="id2518059"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_get_free_busy             (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a> *users,
+                                             time_t start,
+                                             time_t end,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a> **freebusy,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);</pre>
+<p>
+Gets free/busy information from the calendar server.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td> A calendar ecal.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>users</code></em>&#160;:</span></td>
+<td> List of users to retrieve free/busy information for.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>start</code></em>&#160;:</span></td>
+<td> Start time for query.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>end</code></em>&#160;:</span></td>
+<td> End time for query.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>freebusy</code></em>&#160;:</span></td>
+<td> 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>error</code></em>&#160;:</span></td>
+<td> 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a GList of VFREEBUSY ECalComponents
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2518226"></a><h3>
+<a name="e-cal-generate-instances"></a>e_cal_generate_instances ()</h3>
+<a class="indexterm" name="id2518234"></a><pre class="programlisting">void        e_cal_generate_instances        (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             time_t start,
+                                             time_t end,
+                                             <a href="libecal-e-cal-recur.html#ECalRecurInstanceFn">ECalRecurInstanceFn</a> cb,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> cb_data);</pre>
+<p>
+Does a combination of <a href="ECal.html#e-cal-get-object-list"><code class="function">e_cal_get_object_list()</code></a> and
+<code class="function">cal_recur_generate_instances()</code>.  
+</p>
+<p>
+The callback function should do a <a
+href="/opt/gnome/share/gtk-doc/html/gobject/gobject-The-Base-Object-Type.html#g-object-ref"
+><code class="function">g_object_ref()</code></a> of the calendar component
+it gets passed if it intends to keep it around.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td> A calendar ecal.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>start</code></em>&#160;:</span></td>
+<td> Start time for query.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>end</code></em>&#160;:</span></td>
+<td> End time for query.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>cb</code></em>&#160;:</span></td>
+<td> Callback for each generated instance.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>cb_data</code></em>&#160;:</span></td>
+<td> Closure data for the callback.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2518402"></a><h3>
+<a name="e-cal-get-alarms-in-range"></a>e_cal_get_alarms_in_range ()</h3>
+<a class="indexterm" name="id2518412"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a>*     e_cal_get_alarms_in_range       (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             time_t start,
+                                             time_t end);</pre>
+<p>
+Queries a calendar for the alarms that trigger in the specified range of
+time.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td> A calendar ecal.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>start</code></em>&#160;:</span></td>
+<td> Start time for query.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>end</code></em>&#160;:</span></td>
+<td> End time for query.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> A list of <a href="ECalComponent.html#ECalComponentAlarms"><span class="type">ECalComponentAlarms</span></a> structures.  This should be freed
+using the <a href="ECal.html#e-cal-free-alarms"><code class="function">e_cal_free_alarms()</code></a> function, or by freeing each element
+separately with <a href="ECalComponent.html#e-cal-component-alarms-free"><code class="function">e_cal_component_alarms_free()</code></a> and then freeing the list with
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#g-slist-free"
+><code class="function">g_slist_free()</code></a>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2518552"></a><h3>
+<a name="e-cal-free-alarms"></a>e_cal_free_alarms ()</h3>
+<a class="indexterm" name="id2518562"></a><pre class="programlisting">void        e_cal_free_alarms               (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Singly-Linked-Lists.html#GSList"
+>GSList</a> *comp_alarms);</pre>
+<p>
+Frees a list of <a href="ECalComponent.html#ECalComponentAlarms"><span class="type">ECalComponentAlarms</span></a> structures as returned by
+<a href="ECal.html#e-cal-get-alarms-in-range"><code class="function">e_cal_get_alarms_in_range()</code></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>comp_alarms</code></em>&#160;:</span></td>
+<td> A list of <a href="ECalComponent.html#ECalComponentAlarms"><span class="type">ECalComponentAlarms</span></a> structures.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2518635"></a><h3>
+<a name="e-cal-get-alarms-for-object"></a>e_cal_get_alarms_for_object ()</h3>
+<a class="indexterm" name="id2518645"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_get_alarms_for_object     (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             const char *uid,
+                                             time_t start,
+                                             time_t end,
+                                             <a href="ECalComponent.html#ECalComponentAlarms">ECalComponentAlarms</a> **alarms);</pre>
+<p>
+Queries a calendar for the alarms of a particular object that trigger in the
+specified range of time.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td> A calendar ecal.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>uid</code></em>&#160;:</span></td>
+<td> Unique identifier for a calendar component.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>start</code></em>&#160;:</span></td>
+<td> Start time for query.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>end</code></em>&#160;:</span></td>
+<td> End time for query.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>alarms</code></em>&#160;:</span></td>
+<td> Return value for the component's alarm instances.  Will return NULL
+if no instances occur within the specified time range.  This should be freed
+using the <a href="ECalComponent.html#e-cal-component-alarms-free"><code class="function">e_cal_component_alarms_free()</code></a> function.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> TRUE on success, FALSE if the object was not found.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2518804"></a><h3>
+<a name="e-cal-create-object"></a>e_cal_create_object ()</h3>
+<a class="indexterm" name="id2518814"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_create_object             (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             icalcomponent *icalcomp,
+                                             char **uid,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>icalcomp</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>uid</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>error</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2518933"></a><h3>
+<a name="e-cal-modify-object"></a>e_cal_modify_object ()</h3>
+<a class="indexterm" name="id2518944"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_modify_object             (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             icalcomponent *icalcomp,
+                                             <a href="libecal-e-cal-util.html#CalObjModType">CalObjModType</a> mod,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>icalcomp</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>mod</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>error</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2519063"></a><h3>
+<a name="e-cal-remove-object"></a>e_cal_remove_object ()</h3>
+<a class="indexterm" name="id2519073"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_remove_object             (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             const char *uid,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);</pre>
+<p>
+Asks a calendar to remove a component.  If the server is able to remove the
+component, all ecals will be notified and they will emit the "obj_removed"
+signal.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td>  A calendar ecal.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>uid</code></em>&#160;:</span></td>
+<td> Unique identifier of the calendar component to remove.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>error</code></em>&#160;:</span></td>
+<td> Error placeholder.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <code class="literal">TRUE</code> if successful, <code class="literal">FALSE</code> otherwise.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2519191"></a><h3>
+<a name="e-cal-remove-object-with-mod"></a>e_cal_remove_object_with_mod ()</h3>
+<a class="indexterm" name="id2519202"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_remove_object_with_mod    (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             const char *uid,
+                                             const char *rid,
+                                             <a href="libecal-e-cal-util.html#CalObjModType">CalObjModType</a> mod,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>uid</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>rid</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>mod</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>error</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2519343"></a><h3>
+<a name="e-cal-discard-alarm"></a>e_cal_discard_alarm ()</h3>
+<a class="indexterm" name="id2519353"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_discard_alarm             (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             <a href="ECalComponent.html" title="ECalComponent">ECalComponent</a> *comp,
+                                             const char *auid,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);</pre>
+<p>
+Tells the calendar backend to get rid of the alarm identified by the
+<em class="parameter"><code>auid</code></em> argument in <em class="parameter"><code>comp</code></em>. Some backends might remove the alarm or
+update internal information about the alarm be discarded, or, like
+the file backend does, ignore the operation.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td> A calendar ecal.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>comp</code></em>&#160;:</span></td>
+<td> The component to discard the alarm from.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>auid</code></em>&#160;:</span></td>
+<td> Unique identifier of the alarm to be discarded.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>error</code></em>&#160;:</span></td>
+<td> 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a <span class="type">ECalResult</span> value indicating the result of the
+operation.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2519501"></a><h3>
+<a name="e-cal-receive-objects"></a>e_cal_receive_objects ()</h3>
+<a class="indexterm" name="id2519510"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_receive_objects           (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             icalcomponent *icalcomp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);</pre>
+<p>
+Makes the backend receive the set of iCalendar objects specified in the
+<em class="parameter"><code>icalcomp</code></em> argument. This is used for iTIP confirmation/cancellation
+messages for scheduled meetings.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td>  A calendar ecal.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>icalcomp</code></em>&#160;:</span></td>
+<td> An icalcomponent.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>error</code></em>&#160;:</span></td>
+<td> Error placeholder.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <code class="literal">TRUE</code> if successful, <code class="literal">FALSE</code> otherwise.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2519633"></a><h3>
+<a name="e-cal-send-objects"></a>e_cal_send_objects ()</h3>
+<a class="indexterm" name="id2519643"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_send_objects              (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             icalcomponent *icalcomp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a> **users,
+                                             icalcomponent **modified_icalcomp,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>icalcomp</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>users</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>modified_icalcomp</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>error</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2582280"></a><h3>
+<a name="e-cal-get-timezone"></a>e_cal_get_timezone ()</h3>
+<a class="indexterm" name="id2582289"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_get_timezone              (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             const char *tzid,
+                                             icaltimezone **zone,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>tzid</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>zone</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>error</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2582402"></a><h3>
+<a name="e-cal-add-timezone"></a>e_cal_add_timezone ()</h3>
+<a class="indexterm" name="id2582412"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_add_timezone              (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             icaltimezone *izone,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);</pre>
+<p>
+Add a VTIMEZONE object to the given calendar.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td> A calendar ecal.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>izone</code></em>&#160;:</span></td>
+<td> The timezone to add.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>error</code></em>&#160;:</span></td>
+<td> Placeholder for error information.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> TRUE if successful, FALSE otherwise.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2582498"></a><h3>
+<a name="e-cal-set-default-timezone"></a>e_cal_set_default_timezone ()</h3>
+<a class="indexterm" name="id2582507"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_set_default_timezone      (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             icaltimezone *zone,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>zone</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>error</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2582595"></a><h3>
+<a name="e-cal-get-query"></a>e_cal_get_query ()</h3>
+<a class="indexterm" name="id2582603"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e_cal_get_query                 (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             const char *sexp,
+                                             ECalView **query,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);</pre>
+<p>
+Creates a live query object from a loaded calendar.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td> A calendar ecal.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>sexp</code></em>&#160;:</span></td>
+<td> S-expression representing the query.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>query</code></em>&#160;:</span></td>
+<td> 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>error</code></em>&#160;:</span></td>
+<td> 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> A query object that will emit notification signals as calendar
+components are added and removed from the query in the server.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2582717"></a><h3>
+<a name="e-cal-resolve-tzid-cb"></a>e_cal_resolve_tzid_cb ()</h3>
+<a class="indexterm" name="id2582726"></a><pre class="programlisting">icaltimezone* e_cal_resolve_tzid_cb         (const char *tzid,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>tzid</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>data</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2582795"></a><h3>
+<a name="e-cal-get-component-as-string"></a>e_cal_get_component_as_string ()</h3>
+<a class="indexterm" name="id2582805"></a><pre class="programlisting">char*       e_cal_get_component_as_string   (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                             icalcomponent *icalcomp);</pre>
+<p>
+Gets a calendar component as an iCalendar string, with a toplevel
+VCALENDAR component and all VTIMEZONEs needed for the component.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td> A calendar ecal.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>icalcomp</code></em>&#160;:</span></td>
+<td> A calendar component object.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the component as a complete iCalendar string, or NULL on
+failure. The string should be freed after use.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2582883"></a><h3>
+<a name="e-cal-get-error-message"></a>e_cal_get_error_message ()</h3>
+<a class="indexterm" name="id2582891"></a><pre class="programlisting">const char* e_cal_get_error_message         (<a href="libecal-e-cal-types.html#ECalendarStatus">ECalendarStatus</a> status);</pre>
+<p>
+Get an error message for the given status code.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>status</code></em>&#160;:</span></td>
+<td> A status code.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the error message.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2582948"></a><h2>Signals</h2>
+<div class="refsect2" lang="en">
+<a name="id2582953"></a><h3>
+<a name="ECal-backend-died"></a>The "backend-died" signal</h3>
+<pre class="programlisting">void        user_function                  (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td>the object which received the signal.
+
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user_data</code></em>&#160;:</span></td>
+<td>user data set when the signal handler was connected.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2583015"></a><h3>
+<a name="ECal-backend-error"></a>The "backend-error" signal</h3>
+<pre class="programlisting">void        user_function                  (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *arg1,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td>the object which received the signal.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>arg1</code></em>&#160;:</span></td>
+<td>
+
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user_data</code></em>&#160;:</span></td>
+<td>user data set when the signal handler was connected.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2583097"></a><h3>
+<a name="ECal-cal-opened"></a>The "cal-opened" signal</h3>
+<pre class="programlisting">void        user_function                  (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gint"
+>gint</a> arg1,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td>the object which received the signal.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>arg1</code></em>&#160;:</span></td>
+<td>
+
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user_data</code></em>&#160;:</span></td>
+<td>user data set when the signal handler was connected.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2583178"></a><h3>
+<a name="ECal-cal-set-mode"></a>The "cal-set-mode" signal</h3>
+<pre class="programlisting">void        user_function                  (<a href="ECal.html" title="ECal">ECal</a> *ecal,
+                                            ECalSetModeStatusEnum arg1,
+                                            CalModeEnum arg2,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ecal</code></em>&#160;:</span></td>
+<td>the object which received the signal.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>arg1</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>arg2</code></em>&#160;:</span></td>
+<td>
+
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user_data</code></em>&#160;:</span></td>
+<td>user data set when the signal handler was connected.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2583280"></a><h2>See Also</h2>
+<p>
+<span class="type">e-cal-listener</span>, <span class="type">e-cal-view</span>
+</p>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="libecal-ECalViewListener.html"><b>&lt;&lt;&#160;ECalViewListener</b></a></td>
+<td align="right"><a accesskey="n" href="libecal-e-cal-recur.html"><b>e-cal-recur&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

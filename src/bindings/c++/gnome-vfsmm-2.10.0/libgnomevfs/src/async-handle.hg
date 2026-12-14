@@ -1,0 +1,186 @@
+/* Copyright 2003 gnome-vfsmm Development Team
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Library General Public
+ * License as published by the Free Software Foundation; either
+ * version 2 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Library General Public License for more details.
+ *
+ * You should have received a copy of the GNU Library General Public
+ * License along with this library; if not, write to the Free
+ * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ */
+
+#include <libgnomevfs/gnome-vfs-async-ops.h>
+#include <libgnomevfs/gnome-vfs-file-info.h>
+
+#include <libgnomevfsmm/enums.h>
+#include <libgnomevfsmm/file-info.h>
+#include <libgnomevfsmm/uri.h>
+#include <libgnomevfsmm/transfer.h>
+
+_DEFS(libgnomevfsmm,libgnomevfs)
+
+namespace Gnome
+{
+
+namespace Vfs
+{
+
+class FileInfoResult
+{
+  _CLASS_OPAQUE_COPYABLE(FileInfoResult, GnomeVFSGetFileInfoResult, NONE, gnome_vfsmm_file_info_result_copy, gnome_vfsmm_file_info_result_free)
+  
+public:
+
+  _MEMBER_GET(uri, uri, Glib::RefPtr<Uri>, GnomeVFSURI*)
+  _MEMBER_GET(result, result, Result, GnomeVFSResult)
+  _MEMBER_GET(file_info, file_info, Glib::RefPtr<FileInfo>, GnomeVFSFileInfo*)
+};
+
+
+class FindDirectoryResult
+{
+  _CLASS_OPAQUE_COPYABLE(FindDirectoryResult, GnomeVFSFindDirectoryResult, NONE, gnome_vfsmm_find_directory_result_copy, gnome_vfsmm_find_directory_result_free)
+  
+  _MEMBER_GET(uri, uri, Glib::RefPtr<Uri>, GnomeVFSURI*)
+  _MEMBER_GET(result, result, Result, GnomeVFSResult)
+};
+
+_CC_INCLUDE(libgnomevfs/gnome-vfs-enum-types.h)
+_WRAP_ENUM(FindDirectoryKind, GnomeVFSFindDirectoryKind, NO_GTYPE)
+
+namespace Async
+{
+
+typedef Glib::ListHandle< Glib::RefPtr<const Uri> > ListHandleUris;
+
+#ifndef DOXYGEN_SHOULD_SKIP_THIS
+struct FileInfoResultTraits
+{
+  typedef FileInfoResult  CppType;
+  typedef const GnomeVFSGetFileInfoResult*    CType;
+  typedef GnomeVFSGetFileInfoResult*    CTypeNonConst;
+
+  static CType   to_c_type      (const CppType& obj) { return obj.gobj(); }
+  static CType   to_c_type      (const CType&   obj) { return obj; }
+  static CppType to_cpp_type    (const CType&   obj) { return CppType(const_cast<CTypeNonConst>(obj), true); }
+  static void    release_c_type (const CType&)       {}
+};
+#endif //DOXYGEN_SHOULD_SKIP_THIS
+
+typedef Glib::ListHandle< FileInfoResult, FileInfoResultTraits > ListHandleFileInfoResults;
+
+#ifndef DOXYGEN_SHOULD_SKIP_THIS
+struct FindDirectoryResultTraits
+{
+  typedef FindDirectoryResult  CppType;
+  typedef const GnomeVFSFindDirectoryResult*    CType;
+  typedef GnomeVFSFindDirectoryResult*    CTypeNonConst;
+
+  static CType   to_c_type      (const CppType& obj) { return obj.gobj(); }
+  static CType   to_c_type      (const CType&   obj) { return obj; }
+  static CppType to_cpp_type    (const CType&   obj) { return CppType(const_cast<CTypeNonConst>(obj), true); }
+  static void    release_c_type (const CType&)       {}
+};
+#endif //DOXYGEN_SHOULD_SKIP_THIS
+
+typedef Glib::ListHandle< FindDirectoryResult, FindDirectoryResultTraits > ListHandleFindDirectoryResult;
+
+
+//The default constructor creates a null handle. Use an open*() method before anything else.
+class Handle
+{
+  _CLASS_GENERIC(Handle, GnomeVFSAsyncHandle)
+  
+public:
+  Handle();
+  ~Handle();
+
+  typedef sigc::slot<void, const Async::Handle&, Result> SlotOpen;
+  typedef SlotOpen SlotClose;
+
+  void open(const Glib::ustring& text_uri, OpenMode open_mode, int priority, const SlotOpen& slot);
+  void open(const Glib::RefPtr<Uri>& uri, OpenMode open_mode, int priority, const SlotOpen& slot);
+
+  typedef sigc::slot<void, const Async::Handle&, const Glib::RefPtr<Glib::IOChannel>&, Result> SlotOpenAsChannel;
+  void open_as_channel(const Glib::ustring& text_uri, OpenMode open_mode, guint advised_block_size, int priority, const SlotOpenAsChannel& slot);
+  void open_as_channel(const Glib::RefPtr<Uri>& uri, OpenMode open_mode, guint advised_block_size, int priority, const SlotOpenAsChannel& slot);
+
+  void create(const Glib::ustring& text_uri, OpenMode open_mode, bool exclusive, guint perm, int priority, const SlotOpen& slot);
+  void create(const Glib::RefPtr<Uri>& uri, OpenMode open_mode, bool exclusive, guint perm, int priority, const SlotOpen& slot);
+
+  void create_symbolic_link(const Glib::RefPtr<Uri>& uri, const Glib::ustring& uri_reference, int priority, const SlotOpen& slot);
+
+  typedef SlotOpenAsChannel SlotCreateAsChannel;
+  void create_as_channel(const Glib::ustring& text_uri, OpenMode open_mode, bool exclusive, guint perm, int priority, const SlotCreateAsChannel& slot);
+  //gnome_vfs_async_create_uri_as_channel() is declared, but not defined in gnome-vfs.
+  //void create_as_channel(const Glib::RefPtr<Uri> uri, OpenMode open_mode, bool exclusive, guint perm, int priority, const SlotCreateAsChannel& slot);
+
+  void close(const SlotClose& slot);
+
+  typedef sigc::slot<void, const Async::Handle&, Result, gpointer, FileSize, FileSize> SlotRead;
+  void read(gpointer buffer, guint bytes, const SlotRead& slot);
+
+  typedef sigc::slot<void, const Async::Handle&, Result, gconstpointer, FileSize, FileSize> SlotWrite;
+  void write(gconstpointer buffer, guint bytes, const SlotWrite& slot);
+
+  typedef sigc::slot<void, const Async::Handle&, ListHandleFileInfoResults > SlotGetFileInfo;
+  void get_file_info(const ListHandleUris& uri_list, FileInfoOptions options, int priority, const SlotGetFileInfo& slot) const;
+
+  typedef sigc::slot<void, const Async::Handle&, Result, const Glib::RefPtr<FileInfo>& > SlotSetFileInfo;
+  void set_file_info(const Glib::RefPtr<Uri>& uri, const Glib::RefPtr<FileInfo>& info, SetFileInfoMask mask, FileInfoOptions options, int priority, const SlotSetFileInfo& slot);
+
+  typedef sigc::slot<void, const Async::Handle&, Result, Glib::ListHandle<Glib::RefPtr<FileInfo> >, int> SlotLoadDirectory;
+  void load_directory(const Glib::ustring& text_uri, FileInfoOptions options, guint items_per_notification, int priority, const SlotLoadDirectory& slot);
+  void load_directory(const Glib::RefPtr<Uri>& uri, FileInfoOptions options, guint items_per_notification, int priority, const SlotLoadDirectory& slot);
+
+  typedef sigc::slot<int, const Async::Handle&, Transfer::ProgressInfo&> SlotTransferProgress;
+  void transfer(const ListHandleUris& source_uri_list, const ListHandleUris& target_uri_list, TransferOptions xfer_options, ErrorMode error_mode, OverwriteMode overwrite_mode, int priority, const SlotTransferProgress& progress_update_callback, const Transfer::SlotProgress& progress_sync_callback);
+
+  typedef sigc::slot<void, const Async::Handle&, ListHandleFindDirectoryResult > SlotFindDirectory;
+  void find_directory(const ListHandleUris& near_uri_list, FindDirectoryKind kind, bool create_if_needed, bool find_if_needed, guint permissions, int priority, const SlotFindDirectory& slot);
+
+  typedef sigc::slot<void, const Async::Handle&, Result, gpointer> SlotFileControl;
+  void file_control(const Glib::ustring& operation, gpointer operation_data, const SlotFileControl& slot);
+
+  _WRAP_METHOD_DOCS_ONLY(gnome_vfs_async_cancel);
+  void cancel();
+
+  GnomeVFSAsyncHandle*       gobj()       { return gobject_; }
+  const GnomeVFSAsyncHandle* gobj() const { return gobject_; }
+  GnomeVFSAsyncHandle**      gobj_addr()  { return &gobject_; }
+  
+#ifndef DOXYGEN_SHOULD_SKIP_THIS
+  void assign_gobj(GnomeVFSAsyncHandle* src);
+#endif
+
+protected:
+  GnomeVFSAsyncHandle* gobject_;
+  
+private:
+  Handle(const Handle&);
+  Handle& operator=(const Handle&);
+};
+
+} // namespace Async
+} // namespace Vfs
+} // namespace Gnome
+
+#ifndef DOXYGEN_SHOULD_SKIP_THIS
+namespace Glib
+{
+
+template <>
+class Value<Gnome::Vfs::FindDirectoryKind> : public Glib::Value_Flags<Gnome::Vfs::FindDirectoryKind>
+{
+public:
+  static GType value_type() G_GNUC_CONST;
+};
+
+} // namespace Glib
+#endif /* DOXYGEN_SHOULD_SKIP_THIS */

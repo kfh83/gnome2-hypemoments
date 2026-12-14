@@ -1,0 +1,252 @@
+# Nepali Translation Project  .
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-volume-manager.HEAD.ne.po\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-12-11 04:27+0100\n"
+"PO-Revision-Date: 2005-01-11 19:46+0545\n"
+"Last-Translator: rajeev shrestha <rajeev_rajee01@hotmail.com.np>\n"
+"Language-Team: Nepali <info@mpp.org.np>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Poedit-Language: Nepali\n"
+"X-Poedit-Country: NEPAL\n"
+"X-Poedit-SourceCharset: utf-8\n"
+
+#: gnome-volume-manager.schemas.in.h:1
+msgid "':' delimited list of paths to check for autorun binaries and scripts."
+msgstr "':'स्वत:चालू द्वगुणीयहरु र लिपिहरु जाँच्न असिमित गरिएका मार्गहरुको सूची।"
+
+#: gnome-volume-manager.schemas.in.h:2
+msgid "Automount removable drives"
+msgstr "हटाउन सकिने ड्राइभहरु स्वत: चढाऊ"
+
+#: gnome-volume-manager.schemas.in.h:3
+msgid "Automount removable media"
+msgstr "हटाउन सकिने माध्यमलाई श्‍वत:चढाऊ"
+
+#: gnome-volume-manager.schemas.in.h:4
+msgid "Autorun nautilus"
+msgstr "? श्‍वत:चालू गर"
+
+#: gnome-volume-manager.schemas.in.h:5
+msgid "Autorun path"
+msgstr "मार्ग श्‍वत:चालू गर"
+
+#: gnome-volume-manager.schemas.in.h:6
+msgid "CD burn command"
+msgstr "सिडिमा लेख्‍ने आदेश"
+
+#: gnome-volume-manager.schemas.in.h:7
+msgid "CD play command"
+msgstr "सिडि शुरु गर्ने आदेश"
+
+#: gnome-volume-manager.schemas.in.h:8
+msgid "Command to run when a digital camera is connected or media from a digital camera is inserted."
+msgstr "एउटा डिजिटल क्यामेरा जोडिदा वा एउटा डिजिटल क्यामेराको माध्यम घुसाइदा चालू गर्ने आदेश।"
+
+#: gnome-volume-manager.schemas.in.h:9
+msgid "Command to run when a video DVD is inserted."
+msgstr "एउटा भिडियो डिभिडि घुसाइदा चालू गर्ने आदेश।"
+
+#: gnome-volume-manager.schemas.in.h:10
+msgid "Command to run when an audio CD is inserted."
+msgstr "एउटा श्रव्य सिडि घुसाइदा चालू गर्ने आदेश।"
+
+#: gnome-volume-manager.schemas.in.h:11
+msgid "Command to run when an empty CD is inserted."
+msgstr "एउटा खाली सिडि घुसाइदा चालू गर्ने आदेश।"
+
+#: gnome-volume-manager.schemas.in.h:12
+msgid "Command to run when the eject button on a optical drive is pressed."
+msgstr "एउटा चक्षुष डाइभमा भएको निकाल बटन थिचिदा चालू गर्ने आदेश"
+
+#: gnome-volume-manager.schemas.in.h:13
+msgid "DVD play command"
+msgstr "डिभिडि शुरु गर्ने आदेश"
+
+#: gnome-volume-manager.schemas.in.h:14
+msgid "Eject command"
+msgstr "आदेश निकाल"
+
+#: gnome-volume-manager.schemas.in.h:15
+msgid "Open nautilus on removeable media insert."
+msgstr "हटाउन सकिने माध्यम घुसाउदा nautilus खोल।"
+
+#: gnome-volume-manager.schemas.in.h:16
+msgid "Perform autorun"
+msgstr "श्‍वत:चालू ?"
+
+#: gnome-volume-manager.schemas.in.h:17
+msgid "Photo management command"
+msgstr "फोटो व्यव्स्थापन आदेश"
+
+#: gnome-volume-manager.schemas.in.h:18
+msgid "Play inserted audio CD's"
+msgstr "घुसाइएको श्रव्य सिडिहरु बजाऊ"
+
+#: gnome-volume-manager.schemas.in.h:19
+msgid "Play inserted video DVDs"
+msgstr "घुसाइएका भिडियो डिभिडिहरु शुरु गर"
+
+#: gnome-volume-manager.schemas.in.h:20
+msgid "Run CD burn command"
+msgstr "सिडिमा लेख्‍ने आदेश चालु गर"
+
+#: gnome-volume-manager.schemas.in.h:21
+msgid "Run photo management command"
+msgstr "फोटो व्यव्स्थापन आदेश चालु गर"
+
+#: gnome-volume-manager.schemas.in.h:22
+msgid "Whether autorun programs (binaries and scripts located in 'autorun_path') are run on newly mounted media."
+msgstr "स्वचालित कार्यक्रमहरु('स्वत:चालू_मार्ग'मा भएका द्वगुणीयहरु र लिपिहरु)लाई नयाँ चढाइएको माध्यममा चालू गर्ने कि।"
+
+#: gnome-volume-manager.schemas.in.h:23
+msgid "Whether gnome-volume-manager should automatically mount removable storage drives when they are inserted."
+msgstr "हटाउन सकिने भण्डार मिडिया घुसाइदा जी नोम-आयतन-व्यव्स्थापकले त्यसलाई स्वत: चढाउन पर्छ कि।"
+
+#: gnome-volume-manager.schemas.in.h:24
+msgid "Whether gnome-volume-manager should automatically mount removable storage media when they are inserted."
+msgstr "हटाउन सकिने भण्डार मिडिया घुसाइदा जी नोम-आयतन-व्यव्स्थापकले त्यसलाई स्वत: चढाउन पर्छ कि।"
+
+#: gnome-volume-manager.schemas.in.h:25
+msgid "Whether, when a blank CD is inserted, gnome-volume-manager should run 'autoburn_cdr_command'."
+msgstr "एउटा खाली सिडि घुसाइदा, जी नोम-आयतन-व्यव्स्थापकले 'स्वत:लेखर_सिडिआर_आदेश' चालू गर्नु पर्छ कि। "
+
+#: gnome-volume-manager.schemas.in.h:26
+msgid "Whether, when a digital camera is connected or media from a digital camera is inserted, gnome-volume-manager should run 'autophoto_command'."
+msgstr "एउटा डिजिटल क्यामेरा जोडिदा वा एउटा डिजिटल क्यामेराको माध्यम घुसाइदा, जी नोम-आयतन-व्यव्स्थापकले 'स्वत:फोटो_आदेश' चालू गर्नु पर्छ कि। "
+
+#: gnome-volume-manager.schemas.in.h:27
+msgid "Whether, when a video DVD is inserted, gnome-volume-manager should run 'autoplay_dvd_command'."
+msgstr "एउटा भिडियो सिडि घुसाइदा, जी नोम-आयतन-व्यव्स्थापकले 'स्वत:शुरु गर_डिभिडि_आदेश' चालू गर्नु पर्छ कि। "
+
+#: gnome-volume-manager.schemas.in.h:28
+msgid "Whether, when an audio CD is inserted, gnome-volume-manager should run 'autoplay_cda_command'."
+msgstr "एउटा श्रव्य सिडि घुसाइदा, जी नोम-आयतन-व्यव्स्थापकले 'स्वत:शुरु गर_सिडिए_आदेश' चालू गर्नु पर्छ कि। "
+
+#: gnome-volume-properties.desktop.in.h:1
+msgid "Configure Management of Removable Devices"
+msgstr "हटाउन सकिने यन्त्रहरुको व्यव्स्थापन समायोजन गर"
+
+#: gnome-volume-properties.desktop.in.h:2
+msgid "Removable Storage"
+msgstr "हटाउन सकिने भण्डार"
+
+#: gnome-volume-properties.glade.h:1
+#, fuzzy
+msgid "    "
+msgstr "    "
+
+#: gnome-volume-properties.glade.h:2
+msgid " Perform action on _blank CDs when inserted"
+msgstr "खाली सिडिहरु घुसाइदा कार्य सम्पादन गर"
+
+#: gnome-volume-properties.glade.h:3
+msgid "*"
+msgstr "*"
+
+#: gnome-volume-properties.glade.h:4
+msgid "<b>Audio CDs</b>"
+msgstr "<b>श्रव्य सिडिहरि</b>"
+
+#: gnome-volume-properties.glade.h:5
+msgid "<b>Blank CDs</b>"
+msgstr "<b>खाली सिडिहरु</b>"
+
+#: gnome-volume-properties.glade.h:6
+msgid "<b>DVD Videos</b>"
+msgstr "<b>डिभिडि भिडियो</b>"
+
+#: gnome-volume-properties.glade.h:7
+msgid "<b>Digital Camera</b>"
+msgstr "<b>डिजिटल क्यामेरा</b>"
+
+#: gnome-volume-properties.glade.h:8
+msgid "<b>Removable Storage</b>"
+msgstr "<b>हटाउन सकिने भण्डार</b>"
+
+#: gnome-volume-properties.glade.h:9
+msgid "Browse _removable media when inserted"
+msgstr "हटाउन सकिने माध्यम घुसाउदा ब्राउज गर"
+
+#: gnome-volume-properties.glade.h:10
+msgid "Command:"
+msgstr "आदेश:"
+
+#: gnome-volume-properties.glade.h:11
+msgid "Drives and Media Preferences"
+msgstr "ड्राइभ र मिडिया प्राथमिक्ताहरु"
+
+#: gnome-volume-properties.glade.h:12
+msgid "Import digital _photo albums when connected"
+msgstr "सम्पर्क भएपछि डिजिटल फोटप अलबमहरु आयात गर"
+
+#: gnome-volume-properties.glade.h:13
+msgid "Mount removable media when _inserted"
+msgstr "हटाउन सकिने माध्यम घुसाउदा चढाऊ"
+
+#: gnome-volume-properties.glade.h:14
+msgid "Play DVD Videos when inserted"
+msgstr "डिभिडि भिडियोहरु घुसाउदा शुरु गर"
+
+#: gnome-volume-properties.glade.h:15
+msgid "Play _DVD Videos when inserted"
+msgstr "डिभिडि भिडियोहरु घुसाउदा शुरु गर"
+
+#: gnome-volume-properties.glade.h:16
+msgid "Play a_udio CDs when inserted"
+msgstr "श्रव्य सिडिहरु घुसाउदा बजाऊ"
+
+#: gnome-volume-properties.glade.h:17
+msgid "Play audio CDs when inserted"
+msgstr "श्रव्य सिडिहरु घुसाउदा बजाऊ"
+
+#: gnome-volume-properties.glade.h:18
+msgid "_Auto-run programs on new drives and media"
+msgstr "नयाँ ड्राइभहरु र माध्यमहरुमा कार्यक्रमहरु श्‍वत:चालू गर"
+
+#: gnome-volume-properties.glade.h:19
+msgid "_Mount removable drives when hot-plugged"
+msgstr "हट-जोड्दा हटाउन सकिने ड्राइभहरु चढाऊ"
+
+#: src/manager.c:228
+#, c-format
+msgid "Do you want to run %s?"
+msgstr "के तपाई %s चालू गर्न चाहनु हुन्छ?"
+
+#: src/manager.c:316
+#: src/manager.c:358
+msgid "_Import"
+msgstr "आयात गर"
+
+#: src/manager.c:548
+msgid "_Play"
+msgstr "शूरु गर"
+
+#: src/manager.c:549
+msgid "_Browse"
+msgstr "ब्राउज"
+
+#: src/properties.c:187
+#, c-format
+msgid ""
+"Error starting gnome-volume-manager daemon:\n"
+"%s"
+msgstr ""
+"जी नोम-आयतन-व्यव्स्थापक डेम प्रारम्भ गर्दा त्रुटि:\n"
+"%s"
+
+#: src/properties.c:400
+msgid "Could not load the main interface"
+msgstr "मुख्य अन्तरमोहडा लोड गर्न सकिएन"
+
+#: src/properties.c:402
+msgid "Please make sure that the volume manager is properly installed"
+msgstr "कृपया आयतन व्यव्स्थापक राम्ररी स्थापना गरिएको छ भनेर पक्का गर्नुहोस्"
+

@@ -1,0 +1,258 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>test-utils</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual">
+<link rel="up" href="ch04.html" title="libexchange private API reference">
+<link rel="prev" href="ximian-connector-E2kResult-(private).html" title="E2kResult (private)">
+<link rel="next" href="ch05.html" title="libxntlm API reference">
+<meta name="generator" content="GTK-Doc V1.3 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="chapter" href="ch02.html" title="Implementation of Connector Features">
+<link rel="chapter" href="ch03.html" title="libexchange public API reference">
+<link rel="chapter" href="ch04.html" title="libexchange private API reference">
+<link rel="chapter" href="ch05.html" title="libxntlm API reference">
+<link rel="chapter" href="ch06.html" title="libexchange vaporware API reference">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="ximian-connector-E2kResult-(private).html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch04.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual</th>
+<td><a accesskey="n" href="ch05.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="ximian-connector-test-utils"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">test-utils</span></h2>
+<p>test-utils &#8212; Utility routines for libexchange test programs</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+void        <a href="ximian-connector-test-utils.html#test-main">test_main</a>                       (int argc,
+                                             char **argv);
+void        <a href="ximian-connector-test-utils.html#test-quit">test_quit</a>                       (void);
+void        <a href="ximian-connector-test-utils.html#test-abort-if-http-error">test_abort_if_http_error</a>        (<a href="ximian-connector-e2k-http-utils.html#E2kHTTPStatus">E2kHTTPStatus</a> status);
+
+char*       <a href="ximian-connector-test-utils.html#test-ask-password">test_ask_password</a>               (const char *prompt);
+const char* <a href="ximian-connector-test-utils.html#test-get-password">test_get_password</a>               (const char *user,
+                                             const char *host);
+<a href="E2kContext.html" title="E2kContext">E2kContext</a>* <a href="ximian-connector-test-utils.html#test-get-context">test_get_context</a>                (const char *uri);
+<a href="E2kGlobalCatalog.html" title="E2kGlobalCatalog">E2kGlobalCatalog</a>* <a href="ximian-connector-test-utils.html#test-get-gc">test_get_gc</a>               (const char *server);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2599089"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2599100"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2599106"></a><h3>
+<a name="test-main"></a>test_main ()</h3>
+<a class="indexterm" name="id2599116"></a><pre class="programlisting">void        test_main                       (int argc,
+                                             char **argv);</pre>
+<p>
+test-utils.o includes a <code class="function">main()</code> function that calls various
+initialization routines, starts the main loop, and then calls
+<a href="ximian-connector-test-utils.html#test-main"><code class="function">test_main()</code></a>. So <a href="ximian-connector-test-utils.html#test-main"><code class="function">test_main()</code></a> is the entry point for a
+test-utils-using program.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>argc</code></em>&#160;:</span></td>
+<td> argc
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>argv</code></em>&#160;:</span></td>
+<td> argv
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2598754"></a><h3>
+<a name="test-quit"></a>test_quit ()</h3>
+<a class="indexterm" name="id2598764"></a><pre class="programlisting">void        test_quit                       (void);</pre>
+<p>
+Cleanly quits a test program.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2598788"></a><h3>
+<a name="test-abort-if-http-error"></a>test_abort_if_http_error ()</h3>
+<a class="indexterm" name="id2598797"></a><pre class="programlisting">void        test_abort_if_http_error        (<a href="ximian-connector-e2k-http-utils.html#E2kHTTPStatus">E2kHTTPStatus</a> status);</pre>
+<p>
+Checks if <em class="parameter"><code>status</code></em> is an HTTP or libsoup error, and if so, prints
+the error message and exits.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>status</code></em>&#160;:</span></td>
+<td> an HTTP status code
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2598853"></a><h3>
+<a name="test-ask-password"></a>test_ask_password ()</h3>
+<a class="indexterm" name="id2598863"></a><pre class="programlisting">char*       test_ask_password               (const char *prompt);</pre>
+<p>
+Prints <em class="parameter"><code>prompt</code></em> followed by ": " and waits for the user to type
+a password (with echoing disabled).</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>prompt</code></em>&#160;:</span></td>
+<td> prompt string
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the password (or <code class="literal">NULL</code> if stdin is not a tty).
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2594625"></a><h3>
+<a name="test-get-password"></a>test_get_password ()</h3>
+<a class="indexterm" name="id2594635"></a><pre class="programlisting">const char* test_get_password               (const char *user,
+                                             const char *host);</pre>
+<p>
+Tries to get a password for <em class="parameter"><code>user</code></em> on <em class="parameter"><code>host</code></em>, by looking it up in
+the Evolution password database or by prompting the user.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user</code></em>&#160;:</span></td>
+<td> username to get the password for
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>host</code></em>&#160;:</span></td>
+<td> Exchange (or global catalog) server name
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the password, or <code class="literal">NULL</code> if it could not be determined.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2594735"></a><h3>
+<a name="test-get-context"></a>test_get_context ()</h3>
+<a class="indexterm" name="id2594745"></a><pre class="programlisting"><a href="E2kContext.html" title="E2kContext">E2kContext</a>* test_get_context                (const char *uri);</pre>
+<p>
+Creates an <code class="literal">E2kContext</code> based on <em class="parameter"><code>uri</code></em>. If <em class="parameter"><code>uri</code></em> does not contain a
+username, the user's local username will be used. If it does not
+contain a password, <a href="ximian-connector-test-utils.html#test-get-password"><code class="function">test_get_password()</code></a> will be called to get one.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>uri</code></em>&#160;:</span></td>
+<td> an Exchange HTTP/HTTPS URI
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new <code class="literal">E2kContext</code> (always; if an error occurs,
+<a href="ximian-connector-test-utils.html#test-get-context"><code class="function">test_get_context()</code></a> will exit the program).
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2594849"></a><h3>
+<a name="test-get-gc"></a>test_get_gc ()</h3>
+<a class="indexterm" name="id2594859"></a><pre class="programlisting"><a href="E2kGlobalCatalog.html" title="E2kGlobalCatalog">E2kGlobalCatalog</a>* test_get_gc               (const char *server);</pre>
+<p>
+Creates an <code class="literal">E2kGlobalCatalog</code> for the server <em class="parameter"><code>server</code></em>.
+<a href="ximian-connector-test-utils.html#test-get-password"><code class="function">test_get_password()</code></a> will be called to get a password.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>server</code></em>&#160;:</span></td>
+<td> the global catalog server to contact
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new <code class="literal">E2kGlobalCatalog</code> (always; if an error occurs,
+<a href="ximian-connector-test-utils.html#test-get-gc"><code class="function">test_get_gc()</code></a> will exit the program).
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="ximian-connector-E2kResult-(private).html"><b>&lt;&lt;&#160;E2kResult (private)</b></a></td>
+<td align="right"><a accesskey="n" href="ch05.html"><b>libxntlm API reference&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

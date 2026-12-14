@@ -1,0 +1,70 @@
+/* $Id: icon-textitem.hg,v 1.5 2002/09/16 12:18:30 murrayc Exp $ */
+
+
+/* icon-textitem.hg
+ * 
+ * Copyright (C) 1999-2002 The libgnomeuimm Development Team
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Library General Public
+ * License as published by the Free Software Foundation; either
+ * version 2 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Library General Public License for more details.
+ *
+ * You should have received a copy of the GNU Library General Public
+ * License along with this library; if not, write to the Free
+ * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ */
+
+#include <libgnomecanvasmm/item.h>
+#include <libgnomeuimm/file-entry.h>
+#include <libgnomeuimm/entry.h>
+#include <gtkmm/entry.h>
+_DEFS(libgnomeuimm,libgnomeui)
+_PINCLUDE(libgnomecanvasmm/private/item_p.h)
+
+namespace Gnome
+{
+
+namespace UI
+{
+
+class IconTextItem : public Gnome::Canvas::Item
+{
+  _CLASS_GTKOBJECT(IconTextItem, GnomeIconTextItem, GNOME_ICON_TEXT_ITEM, Gnome::Canvas::Item, GnomeCanvasItem)
+  _IGNORE(gnome_icon_text_item_configure)
+public:
+  IconTextItem(Gnome::Canvas::Group& parent);
+  IconTextItem(Gnome::Canvas::Group& parent, int x, int y, int width,
+						   const Glib::ustring& fontname, const Glib::ustring& text,
+						   bool is_editable = true);
+
+  _WRAP_METHOD(void set_xy(int x, int y), gnome_icon_text_item_setxy)
+  _WRAP_METHOD(void select(bool select = true), gnome_icon_text_item_select)
+  _WRAP_METHOD(void focus(bool focused = true), gnome_icon_text_item_focus)
+  _WRAP_METHOD(Glib::ustring get_text() const, gnome_icon_text_item_get_text)
+  _WRAP_METHOD(void start_editing(), gnome_icon_text_item_start_editing)
+  _WRAP_METHOD(void stop_editing(bool accept = true), gnome_icon_text_item_stop_editing)
+  _WRAP_METHOD(Glib::RefPtr<Gtk::Editable> get_editable(), gnome_icon_text_item_get_editable)
+  _WRAP_METHOD(Glib::RefPtr<const Gtk::Editable> get_editable() const, gnome_icon_text_item_get_editable)
+
+	_WRAP_SIGNAL(bool text_changed(), "text_changed")
+	_WRAP_SIGNAL(void height_changed(), "height_changed")
+	_WRAP_SIGNAL(void width_changed(), "width_changed")
+	_WRAP_SIGNAL(void editing_started(), "editing_started")
+	_WRAP_SIGNAL(void editing_stopped(), "editing_stopped")
+	_WRAP_SIGNAL(void selection_started(), "selection_started")
+	_WRAP_SIGNAL(void selection_stopped(), "selection_stopped")
+
+};
+
+} /* namespace UI */
+} /* namespace Gnome */
+
+
+
+

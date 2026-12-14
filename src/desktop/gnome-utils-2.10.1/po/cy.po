@@ -1,0 +1,3088 @@
+# translation of gnome-utils.HEAD.cy.po to Cymraeg
+# gnome-utils yn Gymraeg.
+# Owain Green, Gruffudd Williams, Steve Griffiths, 2003.
+#
+# More terminology. Floppy disc. See around line 640-650 or so.
+# disg llipa ?
+#
+# daf:
+# did a s/llipa/hyblyg/, s/meddal/hyblyg/ for consistency's sake
+# if we change our minds later, we can always do a s/hyblyg/ffŵ/
+# also did s/cysawd/system/
+# www.kyfieithu.co.uk <kyfieithu@kyfieithu.co.uk>, 2003.
+# Dafydd Harries <daf@muse.19inch.net>, 2003 2004.
+# Dafydd Tomos <l10n@da.fydd.org>, 2004.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-utils.HEAD.cy\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-04-06 09:36-0400\n"
+"PO-Revision-Date: 2004-09-12 05:20+0100\n"
+"Last-Translator: Dafydd Harries <daf@muse.19inch.net>\n"
+"Language-Team: Cymraeg <gnome-cy@www.linux.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.3.1\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: gdictsrc/GNOME_GDictApplet.server.in.in.h:1 gdictsrc/gdict-applet.c:146
+msgid "Dictionary Lookup"
+msgstr "Chwiliad Geiriadur"
+
+#: gdictsrc/GNOME_GDictApplet.server.in.in.h:2 gdictsrc/gdict-applet.c:27
+#: gdictsrc/gnome-dictionary.desktop.in.h:2
+msgid "Lookup words in an online dictionary"
+msgstr "Chwilio am eiriau mewn geiriadur ar-lein"
+
+#: gdictsrc/GNOME_GDictApplet.xml.h:1 gdictsrc/gdict-app.c:650
+#: logview/logview.c:111
+msgid "_About"
+msgstr "_Ynghylch"
+
+#: gdictsrc/GNOME_GDictApplet.xml.h:2 logview/logview.c:88
+msgid "_Help"
+msgstr "_Cymorth"
+
+#: gdictsrc/GNOME_GDictApplet.xml.h:3
+msgid "_Look Up Selected Text"
+msgstr "_Chwilio am y Testun a Ddewisoch..."
+
+#: gdictsrc/GNOME_GDictApplet.xml.h:4
+msgid "_Preferences"
+msgstr "_Hoffterau"
+
+#. Could not look up search strategies, so just display a
+#. * label; FIXME: Memory leak
+#.
+#: gdictsrc/dict.c:676 gdictsrc/gdict-pref-dialog.c:664
+#: gdictsrc/gdict-pref-dialog.c:713
+msgid "Cannot connect to server"
+msgstr "Methu cysylltu â'r gweinydd"
+
+#: gdictsrc/dict.c:689
+#, fuzzy
+msgid "Server Error"
+msgstr "Cofnod Gweinydd"
+
+#: gdictsrc/dict.c:690
+msgid ""
+"A serious error occured. Please check that your server and port are correct. "
+"For reference the default server is dict.org and the port 2628"
+msgstr ""
+"Bu gwall difrifol. Gwiriwch fod eich gweinydd a'ch porth yn gywir. Fel mater "
+"o ddiddordeb, dict.org yw'r gweinydd rhagosodedig, a 2628 yw'r porth"
+
+#. Translator credits
+#: gdictsrc/gdict-about.c:42 logview/about.c:43
+msgid "translator-credits"
+msgstr ""
+"Owain Green,\n"
+"Telsa Gwynne <hobbit@aloss.ukuu.org.uk>,\n"
+"Dafydd Harries <daf@muse.19inch.net>\n"
+"Dafydd Tomos <l10n@da.fydd.org>"
+
+#: gdictsrc/gdict-about.c:44
+msgid "A client for the MIT dictionary server."
+msgstr "Cleient ar gyfer gweinydd geiriadur MIT."
+
+#: gdictsrc/gdict-about.c:47 gdictsrc/gdict-defbox.c:82
+#: gdictsrc/gdict-defbox.c:94 gdictsrc/gdict-pref-dialog.c:470
+#: gdictsrc/gnome-dictionary.desktop.in.h:1
+msgid "Dictionary"
+msgstr "Geiriadur"
+
+#: gdictsrc/gdict-app.c:87
+#, fuzzy
+msgid "Connection error"
+msgstr "Methu cysylltu â'r gweinydd"
+
+#: gdictsrc/gdict-app.c:134
+msgid "Unable to perform requested operation."
+msgstr ""
+
+#: gdictsrc/gdict-app.c:135
+#, fuzzy
+msgid ""
+"Either the server you are using is not available \n"
+"or you are not connected to the Internet."
+msgstr ""
+"Ni allwyd cwblhau'r weithred.\n"
+"Nid yw'r gweinydd ar gael\n"
+"neu nid ydych yn gysylltiedig â'r Rhyngrwyd."
+
+#: gdictsrc/gdict-app.c:301
+msgid "Print Word Definition"
+msgstr ""
+
+#: gdictsrc/gdict-app.c:416
+msgid "Find"
+msgstr "Canfod"
+
+#: gdictsrc/gdict-app.c:426
+msgid "_Search for:"
+msgstr "_Chwilio am:"
+
+#: gdictsrc/gdict-app.c:496 gdictsrc/gdict-applet.c:314
+#: gdictsrc/gdict-pref-dialog.c:863
+#, fuzzy
+msgid "Could not display help"
+msgstr "Methwyd Dangos Cymorth"
+
+#. Top
+#: gdictsrc/gdict-app.c:626
+msgid "_Dictionary"
+msgstr "_Geiriadur"
+
+#. Dictionary menu
+#: gdictsrc/gdict-app.c:632 gdictsrc/gdict-app.c:763
+msgid "_Look Up Word"
+msgstr "_Chwilio Am Air"
+
+#: gdictsrc/gdict-app.c:633
+msgid "Lookup word in dictionary"
+msgstr "Chwilio am y gair yn y geiriadur"
+
+#: gdictsrc/gdict-app.c:634
+#, fuzzy
+msgid "_Print"
+msgstr "_Porth:"
+
+#: gdictsrc/gdict-app.c:635
+msgid "Print the current definition"
+msgstr ""
+
+#: gdictsrc/gdict-app.c:636
+#, fuzzy
+msgid "_Close"
+msgstr "Cosin"
+
+#: gdictsrc/gdict-app.c:637
+#, fuzzy
+msgid "Close the application"
+msgstr "_Cuddio Cymhwysiad"
+
+#. Edit menu, see below for cut, paste etc.
+#: gdictsrc/gdict-app.c:640 logview/logview.c:103
+#, fuzzy
+msgid "_Find..."
+msgstr "_Canfod"
+
+#: gdictsrc/gdict-app.c:641
+#, fuzzy
+msgid "Find a word in the text"
+msgstr "Yn cynnwys y _testun"
+
+#: gdictsrc/gdict-app.c:642
+#, fuzzy
+msgid "Find Ne_xt"
+msgstr "Canfod"
+
+#: gdictsrc/gdict-app.c:643
+msgid "Find next occurrence of the word"
+msgstr ""
+
+#: gdictsrc/gdict-app.c:644
+#, fuzzy
+msgid "P_references"
+msgstr "_Hoffterau"
+
+#: gdictsrc/gdict-app.c:645
+#, fuzzy
+msgid "Configure the application"
+msgstr "_Cuddio Cymhwysiad"
+
+#. Help menu
+#: gdictsrc/gdict-app.c:648 logview/logview.c:109
+msgid "_Contents"
+msgstr ""
+
+#: gdictsrc/gdict-app.c:649
+msgid "View help for this application"
+msgstr ""
+
+#: gdictsrc/gdict-app.c:651
+#, fuzzy
+msgid "About this application"
+msgstr "_Cuddio Cymhwysiad"
+
+#: gdictsrc/gdict-app.c:657
+#, fuzzy
+msgid "On a Dictionary Server"
+msgstr "Gweinydd geiriadur"
+
+#: gdictsrc/gdict-app.c:659
+msgid "On a Web Site"
+msgstr ""
+
+#: gdictsrc/gdict-app.c:665
+#, fuzzy
+msgid "Cu_t"
+msgstr "Torri"
+
+#: gdictsrc/gdict-app.c:666
+msgid "Cut the selection"
+msgstr "Torri'r dewisiad"
+
+#: gdictsrc/gdict-app.c:667
+msgid "_Copy"
+msgstr "_Copïo"
+
+#: gdictsrc/gdict-app.c:668 logview/logview.c:99
+#, fuzzy
+msgid "Copy the selection"
+msgstr "Torri'r dewisiad"
+
+#: gdictsrc/gdict-app.c:669
+#, fuzzy
+msgid "_Paste"
+msgstr "Gludo"
+
+#: gdictsrc/gdict-app.c:670
+#, fuzzy
+msgid "Paste clipboard"
+msgstr "Gludo'r gludfwrdd"
+
+#: gdictsrc/gdict-app.c:671
+msgid "Select _All"
+msgstr ""
+
+#: gdictsrc/gdict-app.c:672
+msgid "Select everything"
+msgstr ""
+
+#: gdictsrc/gdict-app.c:677
+#, fuzzy
+msgid "_Spellings"
+msgstr "Cywiro _Sillafu"
+
+#: gdictsrc/gdict-app.c:678
+msgid "View alternate spellings"
+msgstr ""
+
+#: gdictsrc/gdict-app.c:760
+msgid "_Word:"
+msgstr "_Gair:"
+
+#: gdictsrc/gdict-app.c:788
+msgid "Word"
+msgstr "Gair"
+
+#: gdictsrc/gdict-app.c:789 gdictsrc/gdict-app.c:791
+msgid "Word Entry"
+msgstr "Mewnosod Gair"
+
+#: gdictsrc/gdict-app.c:790
+msgid "Enter a Word or select one from the list below"
+msgstr "Mewnosodwch Air neu dewiswch un ô'r rhestr isod"
+
+#: gdictsrc/gdict-app.c:794
+msgid "Look Up for a Word"
+msgstr "Chwiliad am Air"
+
+#: gdictsrc/gdict-applet.c:152
+msgid "Dictionary word entry"
+msgstr "Cofnod gair yn y geiriadur"
+
+#: gdictsrc/gdict-defbox.c:83
+msgid "Looking up word..."
+msgstr "Chwilio am y gair..."
+
+#: gdictsrc/gdict-defbox.c:100
+msgid "Lookup done"
+msgstr "Chwiliad ar ben"
+
+#: gdictsrc/gdict-defbox.c:112 gdictsrc/gdict-speller.c:253
+msgid "No matches found"
+msgstr "Ni chanfuwyd cydweddiad"
+
+#: gdictsrc/gdict-defbox.c:122
+msgid "String not found"
+msgstr "Ni allwyd canfod y llinyn"
+
+#: gdictsrc/gdict-defbox.c:542
+msgid "Definition preview"
+msgstr ""
+
+#: gdictsrc/gdict-defbox.c:902 gdictsrc/gdict-speller.c:293
+#, fuzzy
+msgid "Error invoking query"
+msgstr "Gwall wrth redeg yr ymholiad: %s"
+
+#: gdictsrc/gdict-pref-dialog.c:254
+msgid "De_fault Server"
+msgstr "G_weinydd Rhagosodedig"
+
+#: gdictsrc/gdict-pref-dialog.c:265
+msgid "_Server:"
+msgstr "_Gweinydd:"
+
+#: gdictsrc/gdict-pref-dialog.c:273
+msgid "Reset server to default"
+msgstr "Ail-osod y gweinydd i'r rhagosodedig"
+
+#: gdictsrc/gdict-pref-dialog.c:275
+msgid "_Port:"
+msgstr "_Porth:"
+
+#: gdictsrc/gdict-pref-dialog.c:285
+msgid "Def_ault Port"
+msgstr "Porth Rh_agosodedig"
+
+#: gdictsrc/gdict-pref-dialog.c:300
+msgid "Reset port to default"
+msgstr "Ail-osod porth i'r rhagosod"
+
+#: gdictsrc/gdict-pref-dialog.c:301
+msgid "Server"
+msgstr "Gweinydd"
+
+#: gdictsrc/gdict-pref-dialog.c:303
+msgid "Server Entry"
+msgstr "Cofnod Gweinydd"
+
+#: gdictsrc/gdict-pref-dialog.c:303
+msgid "Enter the Server Name"
+msgstr "Mewnosodwch Enw'r Gweinydd"
+
+#: gdictsrc/gdict-pref-dialog.c:304
+msgid "Port"
+msgstr "Porth"
+
+#: gdictsrc/gdict-pref-dialog.c:306
+msgid "Port Entry"
+msgstr "Cofnod Porth"
+
+#: gdictsrc/gdict-pref-dialog.c:306
+msgid "Enter the Port Number"
+msgstr "Mewnosodwch Rif y Porth"
+
+#: gdictsrc/gdict-pref-dialog.c:309
+msgid "_Database:"
+msgstr "_Cronfa ddata:"
+
+#: gdictsrc/gdict-pref-dialog.c:316
+#, fuzzy
+msgid "Strat_egy:"
+msgstr "Chwilio S_trategaeth:"
+
+#: gdictsrc/gdict-pref-dialog.c:342
+msgid "Web Site"
+msgstr ""
+
+#: gdictsrc/gdict-pref-dialog.c:342
+#, fuzzy
+msgid "Search Address"
+msgstr "_Canlyniad y Chwiliad:"
+
+#: gdictsrc/gdict-pref-dialog.c:462
+msgid "Dictionary Preferences"
+msgstr "Hoffterau Geiriadur"
+
+#: gdictsrc/gdict-pref-dialog.c:474
+msgid "Web Sites"
+msgstr ""
+
+#: gdictsrc/gdict-pref-dialog.c:656
+msgid "Search all databases"
+msgstr "Chwilio pob cronfa ddata"
+
+#: gdictsrc/gdict-pref-dialog.c:817
+msgid "Database"
+msgstr "Cronfa ddata"
+
+#: gdictsrc/gdict-pref-dialog.c:817
+msgid "Database Name"
+msgstr "Enw'r Cronfa Ddata"
+
+#: gdictsrc/gdict-pref-dialog.c:834
+msgid "Default Strategy"
+msgstr "Strategaeth Ragosodedig"
+
+#: gdictsrc/gdict-speller.c:114
+#, fuzzy
+msgid "Spellings"
+msgstr "Cywiro _Sillafu"
+
+#: gdictsrc/gdict-speller.c:234
+msgid "Spell-checking..."
+msgstr "Cywiro sillafu..."
+
+#: gdictsrc/gdict-speller.c:243
+msgid "Spell check done"
+msgstr "Wedi cywiro'r sillafu"
+
+#: gdictsrc/gdict.schemas.in.h:1
+msgid "Dictionary server"
+msgstr "Gweinydd geiriadur"
+
+#: gdictsrc/gdict.schemas.in.h:2
+msgid "Port used to connect to server"
+msgstr "Porth a ddefnyddir i gysylltu a'r gweinydd"
+
+#: gdictsrc/gdict.schemas.in.h:3
+msgid ""
+"Specify whether to use smart lookup. This key is dependant on whether the "
+"dictionary server supports this option. The default is TRUE"
+msgstr ""
+"Nodwch os ydych am ddefnyddio chwiliad clyfar. Mae'r allweddell yn ddibynnol "
+"ar y gweinydd geiriadur yn cefnogi y dewisiad. GWIR yw'r diofyn"
+
+#: gdictsrc/gdict.schemas.in.h:4
+msgid "The database to use in the dictionary server."
+msgstr "Y gronfa ddata i'w defnyddio yn y gweinydd geiriadur."
+
+#: gdictsrc/gdict.schemas.in.h:5
+msgid ""
+"The dictionary server to connect to. The default server is dict.org. See "
+"http://www.dict.org for details on other servers"
+msgstr ""
+"Y gweinydd geiriadur i gysylltu iddo. Y gweinydd diofyn yw dict.org Gweler "
+"http://www.dict.org am fanylion ar weinyddion eraill"
+
+#: gdictsrc/gdict.schemas.in.h:6
+msgid ""
+"The name of the individual database to use in the dictionary server. ! "
+"specifies that gnome-dictionary should search all databases in a given server"
+msgstr ""
+"Enw'r gronfa ddata unigol i'w defnyddio yn y gweinydd geiriadur. Mae ! yn "
+"dynodi y dylai geiriadur-gnome chwilio pop cronfa ddata mewn gweinydd penodol"
+
+#: gdictsrc/gdict.schemas.in.h:7
+msgid "The port number to connect to. The default port is 2628."
+msgstr "Y rhif porth i gysylltu iddo. Y porth diofyn yw 2628."
+
+#: gdictsrc/gdict.schemas.in.h:8
+msgid "The search strategy to use"
+msgstr "Y strategaeth chwilio i'w defnyddio"
+
+#: gdictsrc/gdict.schemas.in.h:9
+msgid ""
+"The search strategy to use. This is dependant on the search strategy that "
+"the dictionary server supports. The default strategy is 'lev' - Match words "
+"within Levenshtein distance one"
+msgstr ""
+"Y strategaeth chwilio i'w defnyddio. Mae hwn yn ddibynnol ar y strategaeth a "
+"gefnogir gan y gweinydd geiriadur. Y strategaeth diofyn yw 'lev' - Cydweddu "
+"geiriau gyda pellter Levenshtein o un"
+
+#: gdictsrc/gdict.schemas.in.h:10
+msgid "Use smart lookup"
+msgstr "Defnyddio chwiliad clyfar"
+
+#: gdictsrc/main.c:90
+#, fuzzy
+msgid "Gnome Dictionary"
+msgstr "Geiriadur"
+
+#: gfloppy/gfloppy.desktop.in.h:1 gfloppy/src/gfloppy2.glade.h:9
+msgid "Floppy Formatter"
+msgstr "Fformatiwr Disg Hyblyg"
+
+#: gfloppy/gfloppy.desktop.in.h:2
+msgid "Format Floppy Disks"
+msgstr "Fformadu Disgiau Hyblyg"
+
+#: gfloppy/gfloppy.schemas.in.h:1
+msgid ""
+"0 for the quick format, 1 for a standard one (adds a low-level format) and "
+"finally 2 for a thorough format (adds a bad blocks scan)."
+msgstr ""
+"0 am fformadu cyflym, 1 am un safonol (ychwanega fformadu lefel-isel) ac yn "
+"olaf 2 am fformadu trylwyr (ychwanega chwiliad blociau drwg)."
+
+#: gfloppy/gfloppy.schemas.in.h:2
+msgid "ADVANCED USERS ONLY - Default backend for FAT formatting"
+msgstr "DEFNYDDWYR PROFIADOL YN UNIG - Ôl-wyneb rhagosod fformadu FAT"
+
+#: gfloppy/gfloppy.schemas.in.h:3
+msgid "Default filesystem type"
+msgstr "Math system ffeil ffeil rhagosodedig"
+
+#: gfloppy/gfloppy.schemas.in.h:4
+msgid "Default formatting mode"
+msgstr "Modd fformadu rhagosodedig"
+
+#: gfloppy/gfloppy.schemas.in.h:5
+msgid ""
+"TRUE to set mkdosfs as the preferred FAT formatting backend or FALSE to set "
+"mtools as the preferred FAT formatting backend."
+msgstr ""
+"GWIR i osod mkdosfs yn ôl-wyneb dewisol fformadu FAT, neu GAU i osod mtools "
+"yn ôl-wyneb dewisol fformadu FAT"
+
+#: gfloppy/gfloppy.schemas.in.h:6
+msgid "ext2 for the linux native filesystem or fat for the DOS filesystem."
+msgstr ""
+"ext2 ar gyfer systemffeil brodorol Linux neu fat ar gyfer system ffeil DOS"
+
+#: gfloppy/src/badblocks.c:84
+msgid "Internal Error: Unable to seek to the correct location."
+msgstr "Gwall Mewnol: Methu chwilio at y man cywir."
+
+#: gfloppy/src/badblocks.c:93
+#, c-format
+msgid "Internal Error: Weird value (%ld) in do_test\n"
+msgstr "Gwall Mewnol: Gwerth anisgwyl (%ld) yn do_test\n"
+
+#. while (!i)
+#. ;
+#: gfloppy/src/badblocks.c:251
+msgid "Checking for bad blocks..."
+msgstr "Chwilio am flociau drwg..."
+
+#: gfloppy/src/badblocks.c:263
+#, c-format
+msgid "Failed to open device %s for badblock checking\n"
+msgstr "Methu agor y ddyfais %s er mwyn chwilio am flociau drwg\n"
+
+#: gfloppy/src/badblocks.c:283 gfloppy/src/gfloppy.c:527
+msgid "Checking for bad blocks... Done"
+msgstr "Chwilio am flociau drwg... Wedi gorffen"
+
+#: gfloppy/src/fdformat.c:42
+msgid "Formatting the disk..."
+msgstr "Fformatio'r disg..."
+
+#: gfloppy/src/fdformat.c:45
+msgid "I don't know what this is, but it's very wrong."
+msgstr "Dwi'm yn gwybod beth ydi hwn, ond mae'n hollol anghywir."
+
+#: gfloppy/src/fdformat.c:53 gfloppy/src/fdformat.c:66
+#, c-format
+msgid "Error formatting track #%d"
+msgstr "Gwall wrth fformatio trac #%d"
+
+#: gfloppy/src/fdformat.c:75
+msgid "Error during completion of formatting"
+msgstr "Gwall tra'n cwblhau y fformatio"
+
+#. XXXX - need to tell parent we're finished
+#: gfloppy/src/fdformat.c:79
+msgid "Formatting the disk... Done"
+msgstr "Fformatio'r disg... Wedi gorffen"
+
+#. XXXX - tell parent we're starting verify stage
+#: gfloppy/src/fdformat.c:95
+msgid "Verifying the format..."
+msgstr "Cadarnhau y fformat..."
+
+#: gfloppy/src/fdformat.c:100 gfloppy/src/fdformat.c:185
+msgid ""
+"Unable to write to the floppy.\n"
+"\n"
+"Please confirm that it is not write-protected."
+msgstr ""
+"Methu ysgrifennu ar y disg hyblyg.\n"
+"\n"
+"Gofalwch nad yw wedi'w amddiffyn rhag ysgrifennu."
+
+#: gfloppy/src/fdformat.c:103 gfloppy/src/fdformat.c:188
+#, c-format
+msgid "Insufficient permissions to open floppy device %s."
+msgstr "Dim digon o freintiau i agor y ddyfais disg hyblyg %s."
+
+#: gfloppy/src/fdformat.c:107 gfloppy/src/fdformat.c:192
+msgid ""
+"Unable to access the floppy disk.\n"
+"\n"
+"Please confirm that it is in the drive\n"
+"with the drive door shut."
+msgstr ""
+"Methu cyrchu'r disg hyblyg.\n"
+" \n"
+"Cadarnhewch ei fod yn y gyrrydd\n"
+"a'r drws ar gau."
+
+#: gfloppy/src/fdformat.c:110
+#, c-format
+msgid ""
+"Generic error accessing floppy device %s.\n"
+"\n"
+"Error code %s:%d"
+msgstr ""
+"Gwall cyffredinol wrth gyrchu'r ddyfais disg hyblyg %s. \n"
+"\n"
+"Côd gwall %s:%d"
+
+#: gfloppy/src/fdformat.c:133
+#, c-format
+msgid ""
+"Read Error:\n"
+"Problem reading cylinder %d, expected %d, read %d"
+msgstr ""
+"Gwall Darllen:\n"
+"Problem wrth ddarllen silindr %d, disgwyliwyd %d, cafwyd %d"
+
+#: gfloppy/src/fdformat.c:136
+#, c-format
+msgid "Problem reading cylinder %d, expected %d, read %d"
+msgstr "Problem wrth ddarllen silindr %d, disgwyliwyd %d, cafwyd %d"
+
+#: gfloppy/src/fdformat.c:147
+#, c-format
+msgid "Bad data in cyl %d.  Continuing... "
+msgstr "Data drwg yn sil %d. Cario 'mlaen..."
+
+#: gfloppy/src/fdformat.c:156
+#, c-format
+msgid "Error closing device %s"
+msgstr "Gwall wrth gau dyfais %s"
+
+#: gfloppy/src/fdformat.c:163
+msgid "Verifying the format... Done"
+msgstr "Cadarnhau y fformat... Wedi gorffen"
+
+#: gfloppy/src/fdformat.c:175
+#, c-format
+msgid "Unable to write to device %s"
+msgstr "Methu ysgrifennu i'r ddyfais %s"
+
+#: gfloppy/src/fdformat.c:195
+#, c-format
+msgid ""
+"Generic error accessing floppy device %s.\n"
+"\n"
+"Error code %s"
+msgstr ""
+"Gwall cyffredinol wrth gyrchu'r ddyfais disg hyblyg %s.\n"
+"\n"
+"Côd gwall %s"
+
+#: gfloppy/src/fdformat.c:207
+msgid "Could not determine current floppy geometry."
+msgstr "Methwyd pennu geometreg y disg hyblyg cyfredol."
+
+#: gfloppy/src/gfloppy.c:215
+msgid "Error while creating a unique filename for the bad blocks list file."
+msgstr "Gwall wrth greu enw ffeil unigryw ar gyfer y rhestr o flociau drwg"
+
+#: gfloppy/src/gfloppy.c:235
+msgid "Error while filling the bad blocks list file."
+msgstr "Gwall tra'n llenwi'r rhestr o flociau drwg."
+
+#: gfloppy/src/gfloppy.c:298
+#, c-format
+msgid "Error while spawning the (%s) command: %s."
+msgstr "Gwall tra'n rhedeg y gorchymyn (%s): %s."
+
+#: gfloppy/src/gfloppy.c:324
+msgid "Unknown mke2fs starting signature, cancelling."
+msgstr "Llofnod dechreuol mke2fs anhysbys, diddymu."
+
+#: gfloppy/src/gfloppy.c:338
+#, c-format
+msgid ""
+"The filesystem creation utility (%s) reported the following errors:\n"
+"\n"
+"%s (%d)"
+msgstr ""
+"Mae'r teclyn creu system ffeil (%s) wedi adrodd y gwallau canlynol:\n"
+"\n"
+"%s (%d)"
+
+#: gfloppy/src/gfloppy.c:355
+msgid "Abnormal child process termination."
+msgstr "Terfyniad proses blentyn anarferol"
+
+#: gfloppy/src/gfloppy.c:380
+#, c-format
+msgid "Error while spawning the mbadblocks command: %s."
+msgstr "Gwall tra'n taenu'r gorchymyn mbadblocks: %s."
+
+#: gfloppy/src/gfloppy.c:392
+#, c-format
+msgid ""
+"The bad blocks checking utility (mbadblocks) reported the following errors:\n"
+"%s."
+msgstr ""
+"Adroddod y cyfleuster brofi blociau drwg (mbadblocks) y gwallau canlynol:\n"
+" %s"
+
+#: gfloppy/src/gfloppy.c:435
+msgid "Abnormal mbadblocks child process termination."
+msgstr "Terfyniad proses blentyn mbadblocks anarferol "
+
+#. make the filesystem
+#: gfloppy/src/gfloppy.c:461 gfloppy/src/gfloppy.c:501
+msgid "Making filesystem on disk..."
+msgstr "Yn creu system ffeil ar ddisg..."
+
+#: gfloppy/src/gfloppy.c:469
+msgid "Unable to create filesystem correctly."
+msgstr "Methu creu'r system ffeil yn gywir."
+
+#: gfloppy/src/gfloppy.c:474 gfloppy/src/gfloppy.c:513
+msgid "Making filesystem on disk... Done"
+msgstr "Yn creu system ffeil ar y ddisg... Wedi Gorffen"
+
+#: gfloppy/src/gfloppy.c:518
+msgid "Checking for bad blocks... (this might take a while)"
+msgstr "Yn profi am flociau drwg... (gall hyn gymeryd gryn amser)"
+
+#: gfloppy/src/gfloppy.c:523
+msgid "Error while checking the bad blocks."
+msgstr "Gwall tra'n profi'r blociau drwg"
+
+#: gfloppy/src/gfloppy2.glade.h:1
+#: gnome-screenshot/gnome-panel-screenshot.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: gfloppy/src/gfloppy2.glade.h:2 gnome-screenshot/gnome-screenshot.glade.h:1
+msgid "*"
+msgstr "*"
+
+#: gfloppy/src/gfloppy2.glade.h:3
+msgid ""
+"<small><i><b>Note</b>: The mbadblocks utility isn't installed on this "
+"system.  It must be installed in order to perform a thorough DOS (fat) "
+"formatting.</i></small>"
+msgstr ""
+"<small><i><b>Noder</b>: Nid yw'r cyfleuster mbadblocks wedi'i osod ar y "
+"system hwn. Rhaid ei osod er mwyn gwneud fformatiad DOS (fat)trylwyr.</i></"
+"small>"
+
+#: gfloppy/src/gfloppy2.glade.h:4
+msgid "DOS (FAT)"
+msgstr "DOS (FAT)"
+
+#: gfloppy/src/gfloppy2.glade.h:5
+msgid "Double Density 3.5\" (720KB)"
+msgstr "3.5\" Dwysedd Dwbl (720KB)"
+
+#: gfloppy/src/gfloppy2.glade.h:6
+msgid "Double Density 5.25\" (360KB)"
+msgstr "5.25\" Dwysedd Dwbl (360KB)"
+
+#: gfloppy/src/gfloppy2.glade.h:7
+msgid "File system _type:"
+msgstr "_Math system ffeiliau:"
+
+#: gfloppy/src/gfloppy2.glade.h:8
+#, fuzzy
+msgid "Filesystem Settings"
+msgstr "_Math system ffeiliau:"
+
+#: gfloppy/src/gfloppy2.glade.h:10
+msgid "Floppy _density:"
+msgstr "_Dwysedd y disg hyblyg:"
+
+#: gfloppy/src/gfloppy2.glade.h:11
+msgid "Floppy de_vice:"
+msgstr "Y dy_fais disg hyblyg:"
+
+#: gfloppy/src/gfloppy2.glade.h:12
+#, fuzzy
+msgid "Formatting Mode"
+msgstr "Modd fformadu rhagosodedig"
+
+#: gfloppy/src/gfloppy2.glade.h:13
+msgid "High Density 3.5\" (1.44MB)"
+msgstr "3.5\" Dwysedd Uchel (1.44MB)"
+
+#: gfloppy/src/gfloppy2.glade.h:14
+msgid "High Density 5.25\" (1.2MB)"
+msgstr "5.25\" Dwysedd Uchel (1.2MB)"
+
+#: gfloppy/src/gfloppy2.glade.h:15
+msgid "Linux Native (ext2)"
+msgstr "Brodorol Linux (ext2)"
+
+#: gfloppy/src/gfloppy2.glade.h:16
+msgid "Physical Settings"
+msgstr ""
+
+#: gfloppy/src/gfloppy2.glade.h:17
+msgid "Thorou_gh (adds a bad blocks check to the standard mode)"
+msgstr "Trylw_yr (ychwanega brawf blociau drwg i'r modd safonol)"
+
+#: gfloppy/src/gfloppy2.glade.h:18
+msgid "Volume _name:"
+msgstr "_Enw Cyfrol:"
+
+#: gfloppy/src/gfloppy2.glade.h:19
+msgid "_Format"
+msgstr "_Fformadu"
+
+#: gfloppy/src/gfloppy2.glade.h:20
+msgid "_Quick (only creates the filesystem)"
+msgstr "_Cyflym (creu system ffeiliau yn unig)"
+
+#: gfloppy/src/gfloppy2.glade.h:21
+msgid "_Standard (adds a low-level format to the quick mode)"
+msgstr "_Safonol (ychwanega fformadu lefel-isel i'r modd cyflym)"
+
+#: gfloppy/src/main.c:224
+#, fuzzy
+msgid "Cannot Format"
+msgstr "_Fformadu"
+
+#: gfloppy/src/main.c:225
+msgid ""
+"Neither the mke2fs nor the mkdosfs/mformat applications are installed. You "
+"can't format a floppy without one of them."
+msgstr ""
+"Nid yw'r un o'r cymhwysiadau mke2fsk na mkdosfs/mformat wedi''u gosod. Ni "
+"ellwch fformadu disg hyblyg heb un ohonynt."
+
+#: gfloppy/src/main.c:245
+#, c-format
+msgid "Unable to open the device %s, formatting cannot continue."
+msgstr "Methu agor y ddyfais %s, ni all fformadu barhau."
+
+#: gfloppy/src/main.c:248 gfloppy/src/main.c:311
+#, c-format
+msgid ""
+"The device %s is disconnected.\n"
+"Please attach device to continue."
+msgstr ""
+"Mae'r ddyfais %s wedi ei datgysylltu.\n"
+"Cysylltwch y ddyfais i barhau, os gwelwch yn dda."
+
+#: gfloppy/src/main.c:251 gfloppy/src/main.c:314
+#, c-format
+msgid ""
+"You do not have the proper permissions to write to %s, formatting will not "
+"be possible.\n"
+"Contact your system administrator about getting write permissions."
+msgstr ""
+"Ymddengys nad oes gennych y caniatadau cywir i ysgrifennu i %s. Ni fydd "
+"fformadu'n bosib.\n"
+"Cysylltwch â'ch rheolwr system am gael caniatadau ysgrifennu."
+
+#: gfloppy/src/main.c:258 gfloppy/src/main.c:322
+#, fuzzy
+msgid "Cannot initialize device"
+msgstr "Methwyd ymgychwyn bonobo."
+
+#: gfloppy/src/main.c:308
+msgid "Unable to open any device, formatting cannot continue."
+msgstr "Methwyd agor unrhyw ddyfais, ni all fformadu barhau."
+
+#: gfloppy/src/main.c:311 gfloppy/src/main.c:314
+msgid "/dev/floppy/0 or /dev/fd0"
+msgstr "/dev/floppy/0 neu /dev/fd0"
+
+#: gfloppy/src/main.c:475
+#, fuzzy
+msgid "Could not display help for the floppy formatter."
+msgstr ""
+"Methwyd dangos cymorth ar gyfer y fformadydd llipäon.\n"
+"%s"
+
+#: gfloppy/src/main.c:494
+msgid "Incorrect volume name"
+msgstr ""
+
+#: gfloppy/src/main.c:495
+msgid "The volume name can't contain any blank space."
+msgstr "Ni fedr enw'r gyfrol gynnwys unrhyw le gwag."
+
+#: gfloppy/src/main.c:544
+msgid "The device to format"
+msgstr "Y ddyfais i'w fformadu"
+
+#: gfloppy/src/main.c:545
+msgid "DEVICE"
+msgstr "DYFAIS"
+
+#: gfloppy/src/progress.c:122
+#, c-format
+msgid ""
+"The floppy has been formatted, but <b>%d bad block</b> (out of %d) has been "
+"found and marked."
+msgid_plural ""
+"The floppy has been formatted, but <b>%d bad blocks</b> (out of %d) have "
+"been found and marked."
+msgstr[0] ""
+"Mae'r disg hyblyg wedi ei fformadu, ond mae <b>%d bloc drwg</b> (allan o %d) "
+"wedi ei canfod a'i marcio."
+msgstr[1] ""
+
+#: gfloppy/src/progress.c:125
+msgid "Floppy formatted successfully."
+msgstr "Fformadwyd y ddisg hyblyg yn llwyddiannus."
+
+#: gfloppy/src/progress.c:131
+msgid "Floppy formatting cancelled."
+msgstr "Diddymwyd fformadu'r ddisg hyblyg."
+
+#: gfloppy/src/progress.c:174
+msgid "Format Progress"
+msgstr "Cynnydd Fformadu"
+
+#: gnome-screenshot/gnome-egg-xfer-dialog.c:191
+msgid " (invalid Unicode)"
+msgstr ""
+
+#: gnome-screenshot/gnome-egg-xfer-dialog.c:471
+#, c-format
+msgid "(%d:%02d:%d Remaining)"
+msgstr ""
+
+#: gnome-screenshot/gnome-egg-xfer-dialog.c:476
+#, c-format
+msgid "(%d:%02d Remaining)"
+msgstr ""
+
+#: gnome-screenshot/gnome-egg-xfer-dialog.c:587
+#, c-format
+msgid "%ld of %ld"
+msgstr ""
+
+#: gnome-screenshot/gnome-panel-screenshot.c:86
+#, fuzzy
+msgid "Error loading help"
+msgstr "Gwall wrth gau dyfais %s"
+
+#: gnome-screenshot/gnome-panel-screenshot.c:87
+#, fuzzy
+msgid "There was an error displaying the help pages for this dialog:"
+msgstr ""
+"'Roedd yna wall yn dangos y cymorth: \n"
+"%s"
+
+#. translators: this is the name of the file that gets made up
+#. * with the screenshot if a specific window is taken
+#: gnome-screenshot/gnome-panel-screenshot.c:111
+#, c-format
+msgid "Screenshot-%s.png"
+msgstr ""
+
+#. translators: this is the name of the file that gets made up
+#. * with the screenshot if the entire screen is taken
+#: gnome-screenshot/gnome-panel-screenshot.c:117
+msgid "Screenshot.png"
+msgstr ""
+
+#. translators: this is the name of the file that gets
+#. * made up with the screenshot if a specific window is
+#. * taken
+#: gnome-screenshot/gnome-panel-screenshot.c:155
+#, c-format
+msgid "Screenshot-%s-%d.png"
+msgstr ""
+
+#. translators: this is the name of the file that gets
+#. * made up with the screenshot if the entire screen is
+#. * taken
+#: gnome-screenshot/gnome-panel-screenshot.c:163
+#, c-format
+msgid "Screenshot-%d.png"
+msgstr ""
+
+#: gnome-screenshot/gnome-panel-screenshot.c:338
+msgid "Unable to take a screenshot of the current desktop."
+msgstr ""
+
+#: gnome-screenshot/gnome-panel-screenshot.c:410
+msgid "Grab a window instead of the entire screen"
+msgstr ""
+
+#: gnome-screenshot/gnome-panel-screenshot.c:411
+msgid "Include the window border with the screenshot"
+msgstr ""
+
+#: gnome-screenshot/gnome-panel-screenshot.c:412
+msgid "Take screenshot after specified delay [in seconds]"
+msgstr ""
+
+#: gnome-screenshot/gnome-panel-screenshot.c:413
+msgid "Effect to add to the window border"
+msgstr ""
+
+#: gnome-screenshot/gnome-panel-screenshot.glade.h:2
+msgid "<b>Options</b>"
+msgstr ""
+
+#: gnome-screenshot/gnome-panel-screenshot.glade.h:3
+msgid "<b>Preview</b>"
+msgstr ""
+
+#: gnome-screenshot/gnome-panel-screenshot.glade.h:4
+#: gnome-screenshot/gnome-screenshot.glade.h:2
+msgid "Save Screenshot"
+msgstr ""
+
+#: gnome-screenshot/gnome-screenshot.glade.h:3
+#, fuzzy
+msgid "Save in _folder:"
+msgstr "_Edrych yn y blygell:"
+
+#: gnome-screenshot/gnome-screenshot.glade.h:4
+#, fuzzy
+msgid "_Name:"
+msgstr "Enw"
+
+#: gnome-screenshot/gnome-screenshot.schemas.in.h:1
+msgid "Border Effect"
+msgstr ""
+
+#: gnome-screenshot/gnome-screenshot.schemas.in.h:2
+msgid "Directory that the screenshooter last used to save in"
+msgstr ""
+
+#: gnome-screenshot/gnome-screenshot.schemas.in.h:3
+msgid ""
+"Effect to add to the outside of a border. Possible values are \"shadow\", "
+"\"none\", and \"black-line\"."
+msgstr ""
+
+#: gnome-screenshot/gnome-screenshot.schemas.in.h:4
+msgid "Include Border"
+msgstr ""
+
+#: gnome-screenshot/gnome-screenshot.schemas.in.h:5
+msgid "Include the window manager border along with the screenshot"
+msgstr ""
+
+#: gnome-screenshot/gnome-screenshot.schemas.in.h:6
+msgid "Web directory"
+msgstr ""
+
+#: gnome-screenshot/screenshot-dialog.c:194
+msgid ""
+"Glade file for the screenshot program is missing.\n"
+"Please check your installation of gnome-panel"
+msgstr ""
+
+#: gnome-screenshot/screenshot-dialog.c:213
+#, fuzzy
+msgid "Select a directory"
+msgstr "Dewis Nod"
+
+#: gnome-screenshot/screenshot-save.c:40
+#, fuzzy, c-format
+msgid ""
+"Unable to clear the temporary directory:\n"
+"%s"
+msgstr "Methu creu'r system ffeil yn gywir."
+
+#: gnome-screenshot/screenshot-save.c:78
+msgid ""
+"The child save process unexpectedly exited.  We are unable to write the "
+"screenshot to disk."
+msgstr ""
+
+#: gnome-screenshot/screenshot-save.c:188
+msgid "Unknown error saving screenshot to disk"
+msgstr ""
+
+#: gnome-screenshot/screenshot-utils.c:611
+msgid "Untitled Window"
+msgstr ""
+
+#: gnome-screenshot/screenshot-xfer.c:103
+#, fuzzy
+msgid "Preparing to copy"
+msgstr "Testun i'w gopïo"
+
+#: gnome-screenshot/screenshot-xfer.c:181
+#, fuzzy
+msgid "File already exists"
+msgstr "Ffeil wedi'i hagor  yn barod"
+
+#: gnome-screenshot/screenshot-xfer.c:184
+#, fuzzy, c-format
+msgid "The file \"%s\" already exists.  Would you like to replace it?"
+msgstr "Mae'r ddogfen \"%s\" yn bodoli'n barod? A hoffech ei drosysgrifo?"
+
+#: gnome-screenshot/screenshot-xfer.c:190
+#: gsearchtool/gsearchtool-callbacks.c:1271
+msgid "_Replace"
+msgstr "_Trosysgrifo"
+
+#: gnome-screenshot/screenshot-xfer.c:230
+#, c-format
+msgid "Unknown GnomeVFSXferProgressStatus %d"
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.desktop.in.h:1
+msgid "Find files, folders, and documents on your computer"
+msgstr "Canfod ffeiliau, ffolderi a dogfennau ar eich cyfrifiadur"
+
+#: gsearchtool/gnome-search-tool.desktop.in.h:2
+#, fuzzy
+msgid "Search for Files..."
+msgstr "Chwilio am Ffeiliau"
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:1
+#, fuzzy
+msgid "Disable Quick Search"
+msgstr "Analluogi _Chwilio Cyflym"
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:2
+#, fuzzy
+msgid "Disable Quick Search Second Scan"
+msgstr "Analluogi _Chwilio Cyflym"
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:3
+msgid "Quick Search Excluded Paths"
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:4
+msgid "Quick Search Second Scan Excluded Paths"
+msgstr ""
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:7
+#, fuzzy
+msgid "Select the search option \"Contains the text\""
+msgstr "Yn cynnwys y _testun"
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:10
+#, fuzzy
+msgid "Select the search option \"Date modified less than\""
+msgstr "Dyddiad addasu yn _llai na"
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:13
+#, fuzzy
+msgid "Select the search option \"Date modified more than\""
+msgstr "Dyddiad addasu yn fwy na"
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:16
+#, fuzzy
+msgid "Select the search option \"File is empty\""
+msgstr "Ffeil yn wag"
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:19
+#, fuzzy
+msgid "Select the search option \"Follow symbolic links\""
+msgstr "Dilyn cysylltau symbolaidd"
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:22
+#, fuzzy
+msgid "Select the search option \"Include other filesystems\""
+msgstr "Cynnwys systemau ffeil eraill"
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:25
+#, fuzzy
+msgid "Select the search option \"Name does not contain\""
+msgstr "_Nid yw'r enw yn cynnwys"
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:28
+#, fuzzy
+msgid "Select the search option \"Name matches regular expression\""
+msgstr "Ffeil yn cydweddu â mynegiad _rheolaidd"
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:31
+#, fuzzy
+msgid "Select the search option \"Owned by group\""
+msgstr "Yn berchen i _grŵp"
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:34
+#, fuzzy
+msgid "Select the search option \"Owned by user\""
+msgstr "Yn berchen i _ddefnyddiwr"
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:37
+#, fuzzy
+msgid "Select the search option \"Owner is unrecognized\""
+msgstr "Heb berchennog adnabyddedig"
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:40
+msgid "Select the search option \"Show hidden files and folders\""
+msgstr ""
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:43
+#, fuzzy
+msgid "Select the search option \"Size at least\""
+msgstr "Ma_int o leiaf"
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:46
+msgid "Select the search option \"Size at most\""
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:47
+#, fuzzy
+msgid "Show Additional Options"
+msgstr "Dewisiadau Ychwanegol"
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:48
+msgid ""
+"This key defines the paths the search tool will exclude from a quick search. "
+"The wildcards '*' and '?' are supported. The default values are /mnt/*, /"
+"media/*, /dev/*, /tmp/*, /proc/*, and /var/*."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:49
+msgid ""
+"This key defines the paths the search tool will exclude from a second scan "
+"when performing a quick search. The second scan uses the find command to "
+"search for files. The purpose of the second scan is to find files that have "
+"not been indexed. The wildcards '*' and '?' are supported. The default value "
+"is /."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:50
+msgid ""
+"This key determines if the \"Contains the text\" search option is selected "
+"when the search tool is started."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:51
+msgid ""
+"This key determines if the \"Date modified less than\" search option is "
+"selected when the search tool is started."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:52
+msgid ""
+"This key determines if the \"Date modified more than\" search option is "
+"selected when the search tool is started."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:53
+msgid ""
+"This key determines if the \"File is empty\" search option is selected when "
+"the search tool is started."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:54
+msgid ""
+"This key determines if the \"Follow symbolic links\" search option is "
+"selected when the search tool is started."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:55
+msgid ""
+"This key determines if the \"Include other filesystems\" search option is "
+"selected when the search tool is started."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:56
+msgid ""
+"This key determines if the \"Name does not contain\" search option is "
+"selected when the search tool is started."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:57
+msgid ""
+"This key determines if the \"Name matches regular expression\" search option "
+"is selected when the search tool is started."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:58
+msgid ""
+"This key determines if the \"Owned by group\" search option is selected when "
+"the search tool is started."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:59
+msgid ""
+"This key determines if the \"Owned by user\" search option is selected when "
+"the search tool is started."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:60
+msgid ""
+"This key determines if the \"Owner is unrecognized\" search option is "
+"selected when the search tool is started."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:61
+msgid ""
+"This key determines if the \"Show hidden files and folders\" search option "
+"is selected when the search tool is started."
+msgstr ""
+
+#. Translators: The quoted text is the label of the additional
+#. options expander that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:64
+msgid ""
+"This key determines if the \"Show more options\" section is expanded when "
+"the search tool is started."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:65
+msgid ""
+"This key determines if the \"Size at least\" search option is selected when "
+"the search tool is started."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:66
+msgid ""
+"This key determines if the \"Size at most\" search option is selected when "
+"the search tool is started."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:67
+msgid ""
+"This key determines if the search tool disables the use of the find command "
+"after performing a quick search."
+msgstr ""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:68
+msgid ""
+"This key determines if the search tool disables the use of the locate "
+"command when performing simple file name searches."
+msgstr ""
+
+#: gsearchtool/gsearchtool-callbacks.c:165
+msgid "Could not open help document."
+msgstr "Methwyd agor y ddogfen cymorth."
+
+#: gsearchtool/gsearchtool-callbacks.c:300
+#, c-format
+msgid "Are you sure you want to open %d document?"
+msgid_plural "Are you sure you want to open %d documents?"
+msgstr[0] "Ydych yn siwr eich bod am agor dogfen %d?"
+msgstr[1] ""
+
+#: gsearchtool/gsearchtool-callbacks.c:305
+#: gsearchtool/gsearchtool-callbacks.c:493
+#, c-format
+msgid "This will open %d separate window."
+msgid_plural "This will open %d separate windows."
+msgstr[0] "Mi fydd hyn yn agor %d ffenest ar wahân"
+msgstr[1] ""
+"Agora hyn %d plygell gwahanol. A ydych yn sicr eich bod am wneud hyn?"
+
+#: gsearchtool/gsearchtool-callbacks.c:345
+#, c-format
+msgid "Could not open document \"%s\"."
+msgstr "Methwyd agor y ddogfen \"%s\"."
+
+#: gsearchtool/gsearchtool-callbacks.c:374
+#, c-format
+msgid "Could not open folder \"%s\"."
+msgstr "Methwyd agor y blygell \"%s\"."
+
+#: gsearchtool/gsearchtool-callbacks.c:382
+msgid "The nautilus file manager is not running."
+msgstr "Nid yw'r trefnydd ffeiliau nautilus yn rhedeg."
+
+#: gsearchtool/gsearchtool-callbacks.c:449
+#: gsearchtool/gsearchtool-callbacks.c:763
+msgid "The document does not exist."
+msgstr "Nid yw'r ddogfen yn bodoli."
+
+#: gsearchtool/gsearchtool-callbacks.c:464
+msgid "There is no installed viewer capable of displaying the document."
+msgstr "Nid oes unrhyw welydd gosodedig sy'n medru dangos y ddogfen."
+
+#: gsearchtool/gsearchtool-callbacks.c:488
+#, c-format
+msgid "Are you sure you want to open %d folder?"
+msgid_plural "Are you sure you want to open %d folders?"
+msgstr[0] "Ydych yn siwr eich bod am agor plygell %d?"
+msgstr[1] ""
+
+#: gsearchtool/gsearchtool-callbacks.c:589
+#, c-format
+msgid "Could not move \"%s\" to trash."
+msgstr "Methwyd symud y ddogfen \"%s\" i'r sbwriel."
+
+#: gsearchtool/gsearchtool-callbacks.c:620
+#, c-format
+msgid "Do you want to delete \"%s\" permanently?"
+msgstr "Ydych eisiau dileu \"%s\" yn barhaoi?"
+
+#: gsearchtool/gsearchtool-callbacks.c:623
+#, c-format
+msgid "Trash is unavailable.  Could not move \"%s\" to the trash."
+msgstr "Nid yw'r bin sbwriel ar gael. Methwyd symud \"%s\" i'r sbwriel."
+
+#: gsearchtool/gsearchtool-callbacks.c:662
+#, c-format
+msgid "Could not delete \"%s\"."
+msgstr "Methwyd a dileu \"%s\"."
+
+#: gsearchtool/gsearchtool-callbacks.c:782
+#, c-format
+msgid "Moving \"%s\" failed: %s."
+msgstr "Methwyd symud \"%s\": %s"
+
+#: gsearchtool/gsearchtool-callbacks.c:814
+#, c-format
+msgid "Deleting \"%s\" failed: %s."
+msgstr "Methwyd dileu \"%s\": %s"
+
+#: gsearchtool/gsearchtool-callbacks.c:1160
+msgid "Save Search Results As..."
+msgstr "Cadw Canlyniadau Chwiliad Fel..."
+
+#: gsearchtool/gsearchtool-callbacks.c:1188
+msgid "Could not save document."
+msgstr "Methwyd cadw y ddogfen."
+
+#: gsearchtool/gsearchtool-callbacks.c:1189
+msgid "You did not select a document name."
+msgstr "Ni ddewisoch enw i'r ddogfen."
+
+#: gsearchtool/gsearchtool-callbacks.c:1219
+#, c-format
+msgid "Could not save \"%s\" document to \"%s\"."
+msgstr "Methwyd cadw y ddogfen \"%s\" i \"%s\"."
+
+#: gsearchtool/gsearchtool-callbacks.c:1252
+#, c-format
+msgid "The document \"%s\" already exists.  Would you like to replace it?"
+msgstr "Mae'r ddogfen \"%s\" yn bodoli'n barod? A hoffech ei drosysgrifo?"
+
+#: gsearchtool/gsearchtool-callbacks.c:1256
+msgid "If you replace an existing file, its contents will be overwritten."
+msgstr ""
+"Os ydych yn trosysgrifo ffeil sy'n bodoli, fe fydd ei gynnwys yn cael ei "
+"ddileu."
+
+#: gsearchtool/gsearchtool-callbacks.c:1320
+msgid "The document name you selected is a folder."
+msgstr "Mae enw y ddogfen a ddewisoch yn enw plygell."
+
+#: gsearchtool/gsearchtool-callbacks.c:1371
+msgid "You may not have write permissions to the document."
+msgstr "Does gennych chi ddim caniatad i ysgrifennu i'r ddogfen."
+
+#: gsearchtool/gsearchtool-support.c:69
+#, c-format
+msgid ""
+"GConf error:\n"
+"  %s"
+msgstr ""
+"Gwall GConf:\n"
+"  %s"
+
+#. Translators:  Below are the strings displayed in the 'Date Modified'
+#. column of the list view.  The format of this string can vary depending
+#. on age of a file.  Please modify the format of the timestamp to match
+#. your locale.  For example, to display 24 hour time replace the '%-I'
+#. with '%-H' and remove the '%p'.  (See bugzilla report #120434.)
+#: gsearchtool/gsearchtool-support.c:520
+msgid "today at %-I:%M %p"
+msgstr "heddiw am %-I:%M %p"
+
+#: gsearchtool/gsearchtool-support.c:522
+msgid "yesterday at %-I:%M %p"
+msgstr "ddoe am %-I:%M %p"
+
+#: gsearchtool/gsearchtool-support.c:524 gsearchtool/gsearchtool-support.c:526
+msgid "%A, %B %-d %Y at %-I:%M:%S %p"
+msgstr "%A, %B %-d %Y at %-I:%M:%S %p"
+
+#: gsearchtool/gsearchtool-support.c:710
+msgid "link (broken)"
+msgstr "cyswllt (wedi torri)"
+
+#: gsearchtool/gsearchtool-support.c:716
+#, c-format
+msgid "link to %s"
+msgstr "cyswllt i %s"
+
+#: gsearchtool/gsearchtool.c:81
+msgid "Contains the _text"
+msgstr "Yn cynnwys y _testun"
+
+#: gsearchtool/gsearchtool.c:83
+msgid "_Date modified less than"
+msgstr "Dyddiad addasu yn _llai na"
+
+#: gsearchtool/gsearchtool.c:83 gsearchtool/gsearchtool.c:84
+msgid "days"
+msgstr "dyddiau"
+
+#: gsearchtool/gsearchtool.c:84
+msgid "Date modified more than"
+msgstr "Dyddiad addasu yn fwy na"
+
+#: gsearchtool/gsearchtool.c:86
+msgid "S_ize at least"
+msgstr "Ma_int o leiaf"
+
+#: gsearchtool/gsearchtool.c:86 gsearchtool/gsearchtool.c:87
+msgid "kilobytes"
+msgstr "kilobeit"
+
+#: gsearchtool/gsearchtool.c:87
+msgid "Si_ze at most"
+msgstr "Maint _hyd at"
+
+#: gsearchtool/gsearchtool.c:88
+msgid "File is empty"
+msgstr "Ffeil yn wag"
+
+#: gsearchtool/gsearchtool.c:90
+msgid "Owned by _user"
+msgstr "Yn berchen i _ddefnyddiwr"
+
+#: gsearchtool/gsearchtool.c:91
+msgid "Owned by _group"
+msgstr "Yn berchen i _grŵp"
+
+#: gsearchtool/gsearchtool.c:92
+msgid "Owner is unrecognized"
+msgstr "Heb berchennog adnabyddedig"
+
+#: gsearchtool/gsearchtool.c:94
+msgid "Na_me does not contain"
+msgstr "_Nid yw'r enw yn cynnwys"
+
+#: gsearchtool/gsearchtool.c:95
+msgid "Name matches regular e_xpression"
+msgstr "Ffeil yn cydweddu â mynegiad _rheolaidd"
+
+#: gsearchtool/gsearchtool.c:97
+msgid "Show hidden and backup files"
+msgstr "Dangos ffeiliau cudd a ffeiliau copi cadw"
+
+#: gsearchtool/gsearchtool.c:98
+msgid "Follow symbolic links"
+msgstr "Dilyn cysylltau symbolaidd"
+
+#: gsearchtool/gsearchtool.c:99
+msgid "Include other filesystems"
+msgstr "Cynnwys systemau ffeil eraill"
+
+#: gsearchtool/gsearchtool.c:180
+msgid "_Open"
+msgstr "_Agor"
+
+#: gsearchtool/gsearchtool.c:181
+msgid "O_pen Folder"
+msgstr "A_gor Plygell"
+
+#: gsearchtool/gsearchtool.c:182
+msgid "Mo_ve to Trash"
+msgstr "_Symud i'r Sbwriel"
+
+#: gsearchtool/gsearchtool.c:183
+msgid "_Save Results As..."
+msgstr "_Cadw Canlyniadau Fel..."
+
+#: gsearchtool/gsearchtool.c:249 gsearchtool/gsearchtool.c:266
+msgid "A locate database has probably not been created."
+msgstr ""
+
+#: gsearchtool/gsearchtool.c:369
+#, c-format
+msgid "Character set conversion failed for \"%s\""
+msgstr ""
+
+#: gsearchtool/gsearchtool.c:735 gsearchtool/gsearchtool.c:764
+msgid "No files found"
+msgstr "Ni ganfuwyd unrhyw ffeiliau"
+
+#: gsearchtool/gsearchtool.c:757
+msgid "(stopped)"
+msgstr "(stopiwyd)"
+
+#: gsearchtool/gsearchtool.c:763
+msgid "No Files Found"
+msgstr "Ni ganfuwyd unrhyw ffeiliau"
+
+#: gsearchtool/gsearchtool.c:768
+#, c-format
+msgid "%d File Found"
+msgid_plural "%d Files Found"
+msgstr[0] "Canfuwyd %d Ffeil"
+msgstr[1] "Ni ganfuwyd unrhyw ffeiliau"
+
+#: gsearchtool/gsearchtool.c:772 gsearchtool/gsearchtool.c:810
+#, c-format
+msgid "%d file found"
+msgid_plural "%d files found"
+msgstr[0] "canfuwyd %d ffeil"
+msgstr[1] "Ni ganfuwyd unrhyw ffeiliau"
+
+#: gsearchtool/gsearchtool.c:789 gsearchtool/gsearchtool.c:1048
+#: gsearchtool/gsearchtool.c:1134 gsearchtool/gsearchtool.c:2804
+msgid "Search for Files"
+msgstr "Chwilio am Ffeiliau"
+
+#: gsearchtool/gsearchtool.c:882
+msgid "Entry changed called for a non entry option!"
+msgstr "Galwai'r cofnod newidiedig am ddewisiad di-gofnod!"
+
+#: gsearchtool/gsearchtool.c:1134
+msgid "Searching..."
+msgstr "Yn chwilio..."
+
+#: gsearchtool/gsearchtool.c:1157
+#, fuzzy
+msgid "Set the text of \"Name contains\" search option"
+msgstr "Gosod testun 'Ffeil o'r enw'"
+
+#: gsearchtool/gsearchtool.c:1158
+#, fuzzy
+msgid "Set the text of \"Look in folder\" search option"
+msgstr "Gosod testun 'Edrych yn y blygell'"
+
+#: gsearchtool/gsearchtool.c:1159
+msgid "Sort files by one of the following: name, folder, size, type, or date"
+msgstr ""
+"Didoli ffeiliau yn ôl un o'r canlynol: enw, plygell, maint, math, neu "
+"ddyddiad"
+
+#: gsearchtool/gsearchtool.c:1160
+msgid "Set sort order to descending, the default is ascending"
+msgstr "Gosod trefn y dilyniant i ddisgynnol, esgynnol sy'n ragosod"
+
+#: gsearchtool/gsearchtool.c:1161
+msgid "Automatically start a search"
+msgstr "Dechrau chwiliad yn ymysgogol"
+
+#: gsearchtool/gsearchtool.c:1167
+#, fuzzy, c-format
+msgid "Select the \"%s\" search option"
+msgstr "Dewis y cyfyngiad '%s'"
+
+#: gsearchtool/gsearchtool.c:1170
+#, fuzzy, c-format
+msgid "Select and set the \"%s\" search option"
+msgstr "Ffeil yn cydweddu â mynegiad _rheolaidd"
+
+#: gsearchtool/gsearchtool.c:1277
+msgid "Invalid option passed to sortby command line argument."
+msgstr "Pasiwyd dewisiad annilys i sort gan ymresymiad llinell orchymyn."
+
+#: gsearchtool/gsearchtool.c:1573
+msgid ""
+"\n"
+"... Too many errors to display ..."
+msgstr ""
+"\n"
+"... Gormod o wallau i'w dangos ..."
+
+#: gsearchtool/gsearchtool.c:1587
+msgid ""
+"The search results may be invalid.  There were errors while performing this "
+"search."
+msgstr ""
+"Fe allai canlyniad yr archwiliad fod yn annilys.  Fe gafwyd gwallau wrth "
+"wneud yr archwiliad hwn."
+
+#: gsearchtool/gsearchtool.c:1599 gsearchtool/gsearchtool.c:1639
+msgid "Show more _details"
+msgstr "Dangos mwy o _fanylion"
+
+#: gsearchtool/gsearchtool.c:1627
+msgid ""
+"The search results may be invalid.  Do you want to disable the quick search "
+"feature?"
+msgstr ""
+"Fe allai canlyniad yr archwiliad fod yn annilys.  Ydych chi am analluogi y "
+"nodwedd chwilio cyflym?"
+
+#: gsearchtool/gsearchtool.c:1650
+msgid "Disable _Quick Search"
+msgstr "Analluogi _Chwilio Cyflym"
+
+#: gsearchtool/gsearchtool.c:1677
+#, c-format
+msgid "Failed to set process group id of child %d: %s.\n"
+msgstr ""
+
+#: gsearchtool/gsearchtool.c:1704
+msgid "Error parsing the search command."
+msgstr "Gwall wrth ramadegu'r gorchymyn chwilio."
+
+#: gsearchtool/gsearchtool.c:1737
+msgid "Error running the search command."
+msgstr "Gwall wrth weithredu'r gorchymyn chwilio."
+
+#: gsearchtool/gsearchtool.c:1884
+#, fuzzy, c-format
+msgid "Enter a text value for the \"%s\" search option."
+msgstr "Ffeil yn cydweddu â mynegiad _rheolaidd"
+
+#. Translators:  Below is a string displaying the search options name
+#. and unit value.  For example, "\"Date modified less than\" in days".
+#: gsearchtool/gsearchtool.c:1889
+#, c-format
+msgid "\"%s\" in %s"
+msgstr ""
+
+#: gsearchtool/gsearchtool.c:1891
+#, fuzzy, c-format
+msgid "Enter a value in %s for the \"%s\" search option."
+msgstr "Ffeil yn cydweddu â mynegiad _rheolaidd"
+
+#: gsearchtool/gsearchtool.c:1950
+#, fuzzy, c-format
+msgid "Remove \"%s\""
+msgstr "_Gwaredu"
+
+#: gsearchtool/gsearchtool.c:1951
+#, fuzzy, c-format
+msgid "Click to remove the \"%s\" search option."
+msgstr "Dewis y cyfyngiad '%s'"
+
+#: gsearchtool/gsearchtool.c:2044
+msgid "A_vailable options:"
+msgstr "Dewisiadau a_r gael:"
+
+#: gsearchtool/gsearchtool.c:2073
+#, fuzzy
+msgid "Available options"
+msgstr "Dewisiadau a_r gael:"
+
+#: gsearchtool/gsearchtool.c:2074
+#, fuzzy
+msgid "Select a search option from the drop-down list."
+msgstr "Dewiswch reol chwilio o'r ddewislen"
+
+#: gsearchtool/gsearchtool.c:2086
+#, fuzzy
+msgid "Add search option"
+msgstr "Ychwanegu gweithred"
+
+#: gsearchtool/gsearchtool.c:2087
+msgid "Click to add the selected available search option."
+msgstr ""
+
+#: gsearchtool/gsearchtool.c:2108
+msgid "S_earch results:"
+msgstr "Canlyniadau C_hwilio"
+
+#: gsearchtool/gsearchtool.c:2144
+msgid "List View"
+msgstr ""
+
+#: gsearchtool/gsearchtool.c:2194
+msgid "Name"
+msgstr "Enw"
+
+#: gsearchtool/gsearchtool.c:2214
+msgid "Folder"
+msgstr "Plygell"
+
+#: gsearchtool/gsearchtool.c:2225
+msgid "Size"
+msgstr "Maint"
+
+#: gsearchtool/gsearchtool.c:2235
+msgid "Type"
+msgstr "Math"
+
+#: gsearchtool/gsearchtool.c:2245
+msgid "Date Modified"
+msgstr "Dyddiad Addaswyd"
+
+#: gsearchtool/gsearchtool.c:2613
+msgid "_Name contains:"
+msgstr "_Enw yn cynnwys:"
+
+#: gsearchtool/gsearchtool.c:2627 gsearchtool/gsearchtool.c:2628
+msgid "Enter a filename or partial filename with or without wildcards."
+msgstr ""
+
+#: gsearchtool/gsearchtool.c:2628
+#, fuzzy
+msgid "Name contains"
+msgstr "_Enw yn cynnwys:"
+
+#: gsearchtool/gsearchtool.c:2634
+msgid "_Look in folder:"
+msgstr "_Edrych yn y blygell:"
+
+#: gsearchtool/gsearchtool.c:2640
+msgid "Browse"
+msgstr "Pori"
+
+#: gsearchtool/gsearchtool.c:2645
+#, fuzzy
+msgid "Look in folder"
+msgstr "_Edrych yn y blygell:"
+
+#: gsearchtool/gsearchtool.c:2645
+#, fuzzy
+msgid "Select the folder or device from which you want to begin the search."
+msgstr "Rhowch enw'r blygell o ble'r hoffech ddechrau'r chwiliad"
+
+#: gsearchtool/gsearchtool.c:2656
+msgid "Show more _options"
+msgstr "Dangos mwy o _opsiynnau"
+
+#: gsearchtool/gsearchtool.c:2665
+msgid "Show more options"
+msgstr "Dangos mwy o _opsiynau"
+
+#: gsearchtool/gsearchtool.c:2665
+#, fuzzy
+msgid "Click to expand or collapse the list of available options."
+msgstr "Ehangu neu cyfyngu rhestr o ddewisadau chwilio."
+
+#: gsearchtool/gsearchtool.c:2689
+#, fuzzy
+msgid "Click to display the help manual."
+msgstr "Methwyd Dangos Cymorth"
+
+#: gsearchtool/gsearchtool.c:2697
+#, fuzzy
+msgid "Click to close \"Search for Files\"."
+msgstr "Chwilio am Ffeiliau"
+
+#: gsearchtool/gsearchtool.c:2723
+#, fuzzy
+msgid "Click to perform a search."
+msgstr "Cliciwch i Ddiweddu'r chwiliad"
+
+#: gsearchtool/gsearchtool.c:2724
+#, fuzzy
+msgid "Click to stop a search."
+msgstr "Cliciwch i Ddiweddu'r chwiliad"
+
+#: gsearchtool/gsearchtool.c:2824
+msgid "Cannot initialize bonobo."
+msgstr "Methwyd ymgychwyn bonobo."
+
+#: logview/about.c:47 logview/logview.c:47
+msgid "System Log Viewer"
+msgstr "Gwelydd Cofnodion System"
+
+#: logview/about.c:50
+msgid "A system log viewer for GNOME."
+msgstr "Gwelydd cofnodion system ar gyfer GNOME."
+
+#: logview/actions.c:85
+msgid "Action Database"
+msgstr "Cronfa ddata gweithredoedd"
+
+#: logview/actions.c:96
+msgid "Actions"
+msgstr "Gweithredoedd"
+
+#: logview/actions.c:168
+msgid "_Add"
+msgstr "_Ychwanegu"
+
+#: logview/actions.c:173
+msgid "Add an action"
+msgstr "Ychwanegu gweithred"
+
+#: logview/actions.c:175 logview/logview.c:86
+msgid "_Edit"
+msgstr "_Golygu"
+
+#: logview/actions.c:180
+msgid "Edit an action"
+msgstr "Golygu gweithred"
+
+#: logview/actions.c:182
+msgid "_Remove"
+msgstr "_Gwaredu"
+
+#: logview/actions.c:187
+msgid "Remove an action"
+msgstr "Dileu gweithrediad"
+
+#: logview/actions.c:274
+#, c-format
+msgid "Cannot open action data base <%s>! Open failed."
+msgstr "Methu agor y gronfa ddata gweithredoedd <%s>! Methodd yr agoriad."
+
+#: logview/actions.c:309 logview/actions.c:322 logview/actions.c:333
+#: logview/actions.c:344 logview/actions.c:355 logview/actions.c:366
+msgid "Error parsing actions data base"
+msgstr "Gwall tra'n dosrannu'r gronfa ddata gweithredoedd"
+
+#: logview/actions.c:400
+msgid "Can't write to actions database!"
+msgstr "Methu ysgrifennu i'r gronfa ddata gweithredoedd!"
+
+#: logview/actions.c:498
+#, c-format
+msgid "Error while executing specified action: %s"
+msgstr "Gwall tra'n gweithredu'r weithred penodol: %s"
+
+#: logview/actions.c:521
+msgid "<empty>"
+msgstr "<gwag>"
+
+#: logview/actions.c:522
+msgid "log name regexp"
+msgstr "myn. rhldd. enw cofnodion"
+
+#: logview/actions.c:523
+msgid "process regexp"
+msgstr "myn. rhldd. proses"
+
+#: logview/actions.c:524
+msgid "message regexp"
+msgstr "myn. rhldd. neges"
+
+#: logview/actions.c:525
+msgid "action to execute when regexps are TRUE"
+msgstr "gweithred i'w gweithredu pan fo mynegiadau rheolaidd yn WIR"
+
+#: logview/actions.c:526
+msgid "description"
+msgstr "disgrifiad"
+
+#: logview/actions.c:662
+msgid "Edit Action"
+msgstr "Golygu Gweithred"
+
+#: logview/actions.c:698
+msgid "_Tag:"
+msgstr "_Tag:"
+
+#: logview/actions.c:707
+msgid "Tag that identifies the log file."
+msgstr "Tag sy'n adnabyddu'r ffeil gofnod."
+
+#: logview/actions.c:716
+msgid "_Log name:"
+msgstr "_Enw Cofnod:"
+
+#: logview/actions.c:725
+msgid "Regular expression that will match the log name."
+msgstr "Mynegiant rheolaidd fydd yn cymharu enw'r ffeil gofnod"
+
+#: logview/actions.c:735
+msgid "_Process:"
+msgstr "_Proses:"
+
+#: logview/actions.c:744
+msgid "Regular expression that will match process part of message."
+msgstr "Mynegiant rheolaidd fydd yn cymharu rhan broses o neges."
+
+#: logview/actions.c:754
+msgid "_Message:"
+msgstr "_Neges:"
+
+#: logview/actions.c:763
+msgid "Regular expression that will match the message."
+msgstr "Mynegiant rheolaidd fydd yn cymharu neges"
+
+#: logview/actions.c:773
+msgid "_Action:"
+msgstr "_Gweithred:"
+
+#: logview/actions.c:782
+msgid ""
+"Action that will be executed if all previous regexps. are matched. This is "
+"executed by a system command: system (action)."
+msgstr ""
+"Gweithrediad fydd yn cael ei redeg pan fod pob mynegiad rheolaidd blaenorol "
+"yn cael ei cymharu'n llwyddiannus. Mae hyn yn cael ei redeg gan orchymyn "
+"system: system (gweithrediad)."
+
+#: logview/actions.c:792
+msgid "_Description:"
+msgstr "_Disgrifiad"
+
+#: logview/actions.c:801
+msgid "Description of this entry."
+msgstr "Disgrifiad y gofnod hon"
+
+#: logview/actions.c:825
+#, c-format
+msgid ""
+"tag: [%s]\n"
+"log_name: [%s]\n"
+"process: [%s]\n"
+"message: [%s]\n"
+"description: [%s]\n"
+"action: [%s]\n"
+msgstr ""
+"tag: [%s]\n"
+"enw_cofnodion: [%s]\n"
+"proses: [%s]\n"
+"neges: [%s]\n"
+"disgrifiad: [%s]\n"
+"gweithred: [%s]\n"
+
+#: logview/calendar.c:55
+msgid "Calendar"
+msgstr "Calendr"
+
+#: logview/desc_db.c:66
+#, c-format
+msgid "Cannot open regexp data base <%s>! Open failed."
+msgstr "Methu agor cronfa ddata myn. rhldd. <%s>! Methodd yr agor."
+
+#: logview/desc_db.c:176
+#, c-format
+msgid "Cannot open description data base <%s>! Open failed."
+msgstr "Methu agor cronfa ddata disgrifiadau <%s>! Methodd yr agor."
+
+#. ----------------------------------------------------------------------
+#. NAME:
+#. DESCRIPTION:
+#. ----------------------------------------------------------------------
+#: logview/gnome-system-log.desktop.in.h:1
+msgid "System Log"
+msgstr "Cofnod System"
+
+#: logview/gnome-system-log.desktop.in.h:2
+msgid "View the system log file"
+msgstr "Gweld y ffeil cofnod system"
+
+#: logview/info.c:47
+msgid "Properties"
+msgstr "_Priodweddau"
+
+#: logview/info.c:95
+#, c-format
+msgid "%ld byte"
+msgid_plural "%ld bytes"
+msgstr[0] "%ld beit"
+msgstr[1] ""
+
+#: logview/info.c:97
+#, fuzzy, c-format
+msgid "<b>Size</b>: %s"
+msgstr "Addaswyd:"
+
+#: logview/info.c:102
+#, fuzzy, c-format
+msgid "<b>Modified</b>: %s"
+msgstr "Addaswyd:"
+
+#: logview/info.c:106
+#, fuzzy, c-format
+msgid "<b>Start Date</b>: %s"
+msgstr "Dyddiad Cychwyn:"
+
+#: logview/info.c:110
+#, fuzzy, c-format
+msgid "<b>Last Date</b>: %s"
+msgstr "Dyddiad Olaf:"
+
+#: logview/info.c:114
+#, fuzzy, c-format
+msgid "<b>Number of Lines</b>: %ld"
+msgstr "Nifer Llinellau:"
+
+#: logview/log_repaint.c:36
+msgid "January"
+msgstr "Ionawr"
+
+#: logview/log_repaint.c:36
+msgid "February"
+msgstr "Chwefror"
+
+#: logview/log_repaint.c:36
+msgid "March"
+msgstr "Mawrth"
+
+#: logview/log_repaint.c:36
+msgid "April"
+msgstr "Ebrill"
+
+#: logview/log_repaint.c:36
+msgid "May"
+msgstr "Mai"
+
+#: logview/log_repaint.c:37
+msgid "June"
+msgstr "Mehefin"
+
+#: logview/log_repaint.c:37
+msgid "July"
+msgstr "Gorffennaf"
+
+#: logview/log_repaint.c:37
+msgid "August"
+msgstr "Awst"
+
+#: logview/log_repaint.c:37
+msgid "September"
+msgstr "Medi"
+
+#: logview/log_repaint.c:37
+msgid "October"
+msgstr "Hydref"
+
+#: logview/log_repaint.c:38
+msgid "November"
+msgstr "Tachwedd"
+
+#: logview/log_repaint.c:38
+msgid "December"
+msgstr "Rhagfyr"
+
+#. Translators: Date only format, %x should well do really
+#: logview/log_repaint.c:278
+#, c-format
+msgid "%x"
+msgstr "%x"
+
+#: logview/log_repaint.c:297
+#, fuzzy
+msgid "Last Modified:"
+msgstr "Addaswyd Ddiwethaf:"
+
+#. Translators: Make sure this is only Month and Day format, year
+#. * will be bogus here
+#: logview/log_repaint.c:326
+msgid "%B %e"
+msgstr "%B %e"
+
+#. Translators: should be only the time, date could be bogus
+#: logview/log_repaint.c:398
+#, c-format
+msgid "%X"
+msgstr "%X"
+
+#: logview/logrtns.c:50
+#, fuzzy
+msgid "The file could not be opened"
+msgstr "Nid oedd modd agor %s."
+
+#: logview/logrtns.c:216
+msgid "Unable to open logfile!\n"
+msgstr ""
+"Methwyd agor y ffeil gofnod!\n"
+"\n"
+
+#: logview/logrtns.c:223
+msgid "Not enough memory!\n"
+msgstr "Dim digon o gof!\n"
+
+#: logview/logrtns.c:276
+#, c-format
+msgid ""
+"%s is not user readable. Either run the program as root or ask the sysadmin "
+"to change the permissions on the file."
+msgstr ""
+"Nid yw %s yn ddarllenadwy gan ddefnyddwyr. Naill ai rhedwch y rhaglen fel yr "
+"uwchddefnyddiwr (root) neu gofynwch i rheolwr y system i newid y caniatadau "
+"ar y ffeil."
+
+#: logview/logrtns.c:281
+#, c-format
+msgid "%s is too big."
+msgstr ""
+
+#: logview/logrtns.c:285
+#, c-format
+msgid "%s could not be opened."
+msgstr "Nid oedd modd agor %s."
+
+#: logview/logrtns.c:326 logview/logrtns.c:337
+#, c-format
+msgid "%s not a log file."
+msgstr "Nid yw %s yn ffeil gofnod."
+
+#: logview/logrtns.c:588 logview/logrtns.c:612
+msgid "ReadLogStats: out of memory"
+msgstr "ReadLogStats: allan o gof"
+
+#: logview/logview-findbar.c:265
+#, fuzzy
+msgid "Fin_d:"
+msgstr "Canfod"
+
+#: logview/logview-findbar.c:283
+#, fuzzy
+msgid "Find Next"
+msgstr "Canfod"
+
+#: logview/logview-findbar.c:293
+msgid "Find Previous"
+msgstr ""
+
+#: logview/logview.c:85
+msgid "_Log"
+msgstr ""
+
+#: logview/logview.c:87
+msgid "_View"
+msgstr ""
+
+#: logview/logview.c:90
+#, fuzzy
+msgid "_Open..."
+msgstr "_Agor"
+
+#: logview/logview.c:90
+#, fuzzy
+msgid "Open a log from file"
+msgstr "Agor ffeil gofnod newydd"
+
+#: logview/logview.c:92
+msgid "_Properties"
+msgstr "_Priodweddau"
+
+#: logview/logview.c:92
+msgid "Show Log Properties"
+msgstr "Dangos Priodweddau Cofnodion"
+
+#: logview/logview.c:94
+#, fuzzy
+msgid "Close"
+msgstr "Cosin"
+
+#: logview/logview.c:94
+msgid "Close this log"
+msgstr ""
+
+#: logview/logview.c:96
+#, fuzzy
+msgid "_Quit"
+msgstr "_Golygu"
+
+#: logview/logview.c:96
+#, fuzzy
+msgid "Quit the log viewer"
+msgstr "Gwelydd Cofnodion System"
+
+#: logview/logview.c:99
+msgid "Copy"
+msgstr "Copi"
+
+#: logview/logview.c:101
+#, fuzzy
+msgid "Select All"
+msgstr "Ca_u Popeth"
+
+#: logview/logview.c:101
+msgid "Select the entire log"
+msgstr ""
+
+#: logview/logview.c:103
+msgid "Find pattern in logs"
+msgstr ""
+
+#: logview/logview.c:106
+#, fuzzy
+msgid "Collapse _All"
+msgstr "_Dymchwel Popeth"
+
+#: logview/logview.c:106
+msgid "Collapse all the rows"
+msgstr "Dymchwel pob rhes"
+
+#: logview/logview.c:109
+msgid "Open the help contents for the log viewer"
+msgstr ""
+
+#: logview/logview.c:111
+msgid "Show the about dialog for the log viewer"
+msgstr ""
+
+#: logview/logview.c:117
+#, fuzzy
+msgid "_Monitor"
+msgstr "_Arsylwi..."
+
+#: logview/logview.c:117
+#, fuzzy
+msgid "Monitor Current Log"
+msgstr "Cofnodion Arsylwi"
+
+#: logview/logview.c:119
+#, fuzzy
+msgid "Ca_lendar"
+msgstr "Calendr"
+
+#: logview/logview.c:119
+msgid "Show Calendar Log"
+msgstr "Dangos Cofnodion Calendr"
+
+#: logview/logview.c:121
+msgid "_Entry Detail"
+msgstr "Manylion _Cofnod"
+
+#: logview/logview.c:121
+msgid "Show Entry Detail"
+msgstr "Dangos Manylion Cofnod"
+
+#: logview/logview.c:386
+msgid "Date"
+msgstr "Dyddiad"
+
+#: logview/logview.c:386
+msgid "Host Name"
+msgstr "Enw Gwesteiwr"
+
+#: logview/logview.c:387
+msgid "Process"
+msgstr "Proses"
+
+#: logview/logview.c:387
+msgid "Message"
+msgstr "Neges"
+
+#: logview/logview.c:580
+msgid "Open new logfile"
+msgstr "Agor ffeil gofnod newydd"
+
+#: logview/logview.c:876
+#, fuzzy
+msgid "There was an error displaying help."
+msgstr ""
+"'Roedd yna wall yn dangos y cymorth: \n"
+"%s"
+
+#. For translators : this is the window title that shows the log and
+#. app names : "logname (monitored) - APP_NAME"
+#: logview/logview.c:896
+#, c-format
+msgid "%s (monitored) - %s"
+msgstr ""
+
+#: logview/logview.schemas.in.h:1
+msgid "Log file to open up on startup"
+msgstr "Ffeil gofnod i'w hagor wrth gychwyn"
+
+#: logview/logview.schemas.in.h:2
+msgid ""
+"Specifies the log file to open up at startup. The default is either /var/adm/"
+"messages or /var/log/messages, depending on your operating system."
+msgstr ""
+"Penoda'r ffeil gofnod i'w hagor wrth ymgychwyn. Naill ai /var/adm/messages "
+"neu /var/log/messages sy'n ragosod, yn ddibynnol ar eich dosbarthiad."
+
+#: logview/zoom.c:71
+msgid "Entry Detail"
+msgstr "Manylion _Cofnod"
+
+#. Translators: do not include year, it would be bogus
+#: logview/zoom.c:135
+msgid "%B %e %X"
+msgstr "%B %e %X"
+
+#~ msgid "'%s' entry"
+#~ msgstr "cofnod '%s'"
+
+#~ msgid "Enter a value for search rule"
+#~ msgstr "Rhowch werth i'r rheol chwilio"
+
+#~ msgid "Click to Remove the '%s' Rule"
+#~ msgstr "Cliciwch i Waredu'r rheol '%s'"
+
+#~ msgid "Search Rules Menu"
+#~ msgstr "Dewislen Rheolau Chwilio"
+
+#, fuzzy
+#~ msgid "Enter the file name you want to search."
+#~ msgstr "Rhowch enw'r ffeil rydych am ei chwilio"
+
+#~ msgid "Name Contains Entry"
+#~ msgstr "Cofnod Enw'n Cynnwys"
+
+#~ msgid "Click to Start the search"
+#~ msgstr "Cliciwch i Ddechrau'r chwiliad"
+
+#~ msgid "<span weight=\"bold\">Filesystem Settings</span>"
+#~ msgstr "<span weight=\"bold\">Gosodiadau System Ffeiliau</span>"
+
+#~ msgid "<span weight=\"bold\">Formatting Mode</span>"
+#~ msgstr "<span weight=\"bold\">Modd Fformadu</span>"
+
+#~ msgid "<span weight=\"bold\">Physical Settings</span>"
+#~ msgstr "<span weight=\"bold\">Gosodiadau Corfforol</span>"
+
+#~ msgid "_Show Dictionary"
+#~ msgstr "_Dangos y Geiriadur"
+
+#~ msgid "Check word spelling"
+#~ msgstr "Cywiro sillafiad gair"
+
+#, fuzzy
+#~ msgid "Quit the application"
+#~ msgstr "_Cuddio Cymhwysiad"
+
+#~ msgid "Smart _lookup"
+#~ msgstr "Chwiliad _Clyfar"
+
+#~ msgid "D_efault strategy:"
+#~ msgstr "Strat_egaeth ragosodedig:"
+
+#~ msgid "Enter a word to know the spelling"
+#~ msgstr "Mewnosodwch air i weld y sillafiad"
+
+#~ msgid "Click to do the spell check"
+#~ msgstr "Cliciwch i gywiro'r sillafu"
+
+#~ msgid "Check Spelling"
+#~ msgstr "Cywiro Sillafu"
+
+#~ msgid "Search Strategy"
+#~ msgstr "Chwilio Strategaeth"
+
+#, fuzzy
+#~ msgid "Select Size At Most"
+#~ msgstr "Maint _hyd at"
+
+#~ msgid "Image/label border"
+#~ msgstr "Ymylon llun/label"
+
+#~ msgid "Width of border around the label and image in the alert dialog"
+#~ msgstr "Lled yr ymyl o gwmpas y label a'r llun yn y deialog rhybudd"
+
+#~ msgid "Alert Type"
+#~ msgstr "Math rhybudd"
+
+#~ msgid "The type of alert"
+#~ msgstr "Y math o rybudd"
+
+#~ msgid "Alert Buttons"
+#~ msgstr "Botymau Rhybudd"
+
+#~ msgid "The buttons shown in the alert dialog"
+#~ msgstr "Y botymau a ddangosir yn y deialog rhybudd"
+
+#~ msgid "Could not move \"%s\" to the trash."
+#~ msgstr "Methwyd symud \"%s\" i'r sbwriel."
+
+#~ msgid "_Lookup"
+#~ msgstr "_Chwiliad"
+
+#~ msgid ""
+#~ "There was an error displaying help: \n"
+#~ "%s"
+#~ msgstr ""
+#~ "'Roedd yna wall yn dangos y cymorth: \n"
+#~ "%s"
+
+#, fuzzy
+#~ msgid "Copy selected lines"
+#~ msgstr "Copïo'r dewisiad"
+
+#~ msgid "Size:"
+#~ msgstr "Maint:"
+
+#~ msgid "Log Information"
+#~ msgstr "Gwybodaeth Cofnodion"
+
+#~ msgid "<No log loaded>"
+#~ msgstr "<Dim cofnodion wedi'u llwytho>"
+
+#~ msgid "%s is not a regular file."
+#~ msgstr "Nid yw %s yn ffeil rheolaidd"
+
+#~ msgid "_Calendar"
+#~ msgstr "_Calendr"
+
+#~ msgid "No log files to open"
+#~ msgstr "Dim ffeiliau cofnod i'w hagor"
+
+#~ msgid "Date:"
+#~ msgstr "Dyddiad:"
+
+#~ msgid "Process:"
+#~ msgstr "Proses:"
+
+#~ msgid "Message:"
+#~ msgstr "Neges:"
+
+#~ msgid "Description:"
+#~ msgstr "Disgrifiad:"
+
+#~ msgid "Log Line Details"
+#~ msgstr "Manylion llinell gofnod am"
+
+#~ msgid "Accessories"
+#~ msgstr "Ategolion"
+
+#~ msgid "Look in Folder Entry"
+#~ msgstr "Edrych yn y Cofnod Plygell"
+
+#~ msgid "Cesar Miquel (miquel@df.uba.ar)"
+#~ msgstr "César Miquel (miquel@df.uba.ar)"
+
+#~ msgid "S_witch Log"
+#~ msgstr "Ne_wid Cofnodion"
+
+#~ msgid "Switch between already opened logs"
+#~ msgstr "Newid rhwng cofnodion a agorwyd eisioes"
+
+#~ msgid "Close all Log files"
+#~ msgstr "Cau pob ffeil gofnod"
+
+#~ msgid "Too many open logs. Close one and try again"
+#~ msgstr "Gormod o gofnodion ar agor. Ceuwch un a cheisiwch eto"
+
+#~ msgid "Error: [%s]\n"
+#~ msgstr "Gwall: [%s]\n"
+
+#~ msgid "Monitor Options"
+#~ msgstr "Dewisiadau Arsylwi"
+
+#~ msgid "Ac_tions..."
+#~ msgstr "Gweithre_doedd"
+
+#~ msgid "_Select logs to monitor:"
+#~ msgstr "_Dewiswch gofnodion i'w arsylwi:"
+
+#~ msgid "Currently _monitored logs:"
+#~ msgstr "Cofnodion _arsylwedig cyfredol:"
+
+#~ msgid "Add logs to monitor"
+#~ msgstr "Ychwanegu cofnodion i'w arsywi"
+
+#~ msgid "Remove logs from monitor"
+#~ msgstr "Gwaredu cofnodion o'r arsylwydd"
+
+#~ msgid "_Execute actions"
+#~ msgstr "_Gweithredu Gweithred"
+
+#~ msgid "Too many logs to monitor. Remove one and try again"
+#~ msgstr "Gormod o gofnodion i'w arsylwi. Gwaredwch un a cheisiwch eto"
+
+#~ msgid "tmp_list is NULL\n"
+#~ msgstr "mae tmp_list yn NWL\n"
+
+#~ msgid "Monitoring Logs..."
+#~ msgstr "Yn arsylwi cofnodion..."
+
+#~ msgid "TOUCHED!!\n"
+#~ msgstr "CYFFYRDDWYD!\n"
+
+#~ msgid "Search your disk for files"
+#~ msgstr "Chwilio'ch disg galed am ffeiliau"
+
+#~ msgid ""
+#~ "While searching the following errors were reported.\n"
+#~ "\n"
+#~ msgstr ""
+#~ "Tra'n chwilio, adroddwyd y gwallau canlynol.\n"
+#~ "\n"
+
+#~ msgid "Error while searching for files."
+#~ msgstr "Gwall tra'n chwilio am ffeiliau."
+
+#~ msgid "Search Rule Value Entry"
+#~ msgstr "Cofnod Gwerth Rheol Chwilio"
+
+#~ msgid "The animation file is missing or invalid: %s"
+#~ msgstr "Mae'r ffeil animeiddiad ar goll neu'n annilys: %s"
+
+#~ msgid "One file found"
+#~ msgstr "Canfuwyd un ffeil"
+
+#~ msgid "One File Found"
+#~ msgstr "Canfuwyd un ffeil"
+
+#~ msgid "Open %d documents?"
+#~ msgstr "Agor %d dogfennau?"
+
+#~ msgid ""
+#~ "This will open %d separate documents. Are you sure you want to do this?"
+#~ msgstr ""
+#~ "Agora hyn %d dogfen gwahanol. A ydych yn sicr eich bod am wneud hyn?"
+
+#~ msgid "Could not open document \"%s\""
+#~ msgstr "Methwyd agor y ddogfen \"%s\""
+
+#~ msgid "Open %d folders?"
+#~ msgstr "Agor %d plygell?"
+
+#, fuzzy
+#~ msgid "Could not save document \"\" to %s"
+#~ msgstr "Methwyd cadw'r ddogfen \"%s\" i %s"
+
+#~ msgid ""
+#~ "You did not select a document name or the name selected was a folder.  "
+#~ "The document is not saved."
+#~ msgstr ""
+#~ "Ni ddewiswch enw dogfen neu roedd yr enw a ddewiswyd yn blygell. Nid yw'r "
+#~ "ddogfen wedi ei gadw."
+
+#~ msgid "The contents of the file \"%s\" will be lost."
+#~ msgstr "Fe gaiff cynnwys y ffeil \"%s\" ei golli."
+
+#~ msgid "Overwrite an existing file?"
+#~ msgstr "Trosysgrifo ffeil sy'n bodoli?"
+
+#~ msgid "Could not save document \"%s\" to %s"
+#~ msgstr "Methwyd cadw'r ddogfen \"%s\" i %s"
+
+#~ msgid ""
+#~ " Executing arbitrary programs that you downloaded from the network might "
+#~ "be dangerous.\n"
+#~ " \n"
+#~ " Are you sure you want to run `%s'?\n"
+#~ msgstr ""
+#~ "Gall rhedeg rhaglenni a lawrlwythoch oddiar y rhwydwaith fod yn "
+#~ "beryglus.\n"
+#~ "\n"
+#~ " Ydych chi'n siwr eich bod eisiau rhedeg `%s'?\n"
+
+#~ msgid "Could not access file permissions"
+#~ msgstr "Ni allwyd cyrchu breintiau'r ffeil"
+
+#~ msgid "Could not execute the file `%s' due to a permission problem"
+#~ msgstr "Ni allwyd rhedeg y ffeil `%s' oherwydd problem braint "
+
+#~ msgid "Failure at executing `%s'"
+#~ msgstr "Methwyd rhedeg `%s'"
+
+#~ msgid "It was not possible to open the file `%s'"
+#~ msgstr "Nid oedd yn bosibl agor y ffeil `%s'"
+
+#~ msgid "The file `%s' is empty"
+#~ msgstr "Mae'r ffeil `%s' yn wag"
+
+#~ msgid "This is a library and can not be executed"
+#~ msgstr "Rhaglengell yw hon, a ni ellir ei gweithredu"
+
+#~ msgid "The file is a core file and can not be executed"
+#~ msgstr "Ffeil craidd yw hon, a ni ellir ei weithredu"
+
+#~ msgid "This is an unknown kind of executable"
+#~ msgstr "Gweithredadwyn o fath anhysbys yw hwn"
+
+#~ msgid ""
+#~ " The executable is for a different platform and can not be executed on "
+#~ "this system"
+#~ msgstr ""
+#~ "Mae'r gweithredadwyn yma ar gyfer platfform arall, a ni ellir ei "
+#~ "weithredu ar y system yma"
+
+#~ msgid "GNOME Calculator"
+#~ msgstr "Cyfrifiannell GNOME"
+
+#~ msgid "(C) 1998 Free Software Foundation, Inc."
+#~ msgstr "(h)1998 Sefydliad Meddalwedd Rhydd, Inc"
+
+#~ msgid "Simple double precision calculator similar to xcalc"
+#~ msgstr "Cyfrifiannell syml o gywirdeb dwbl sy'n debyg i xcalc"
+
+#~ msgid "_Calculator"
+#~ msgstr "_Cyfrifiannell"
+
+#~ msgid "Calculator"
+#~ msgstr "Cyfrifiannell"
+
+#~ msgid "inf"
+#~ msgstr "inf"
+
+#~ msgid "DEG"
+#~ msgstr "DEG"
+
+#~ msgid "RAD"
+#~ msgstr "RAD"
+
+#~ msgid "GRAD"
+#~ msgstr "GRAD"
+
+#~ msgid "1/x"
+#~ msgstr "1/x"
+
+#~ msgid "Inverse"
+#~ msgstr "Gwrthdro"
+
+#~ msgid "x<sup>2</sup>"
+#~ msgstr "x<sup>2</sup>"
+
+#~ msgid "Square"
+#~ msgstr "Sgwâr"
+
+#~ msgid "SQRT"
+#~ msgstr "SQRT"
+
+#~ msgid "Square root"
+#~ msgstr "Ail isradd"
+
+#~ msgid "CE/C"
+#~ msgstr "CE/C"
+
+#~ msgid "Clear"
+#~ msgstr "Clirio"
+
+#~ msgid "AC"
+#~ msgstr "AC"
+
+#~ msgid "Reset"
+#~ msgstr "Ail-osod"
+
+#~ msgid "INV"
+#~ msgstr "INV"
+
+#~ msgid "Inverse trigonometry/log function"
+#~ msgstr "Ffwythiant trigonometregol/log gwrthdro"
+
+#~ msgid "sin"
+#~ msgstr "sin"
+
+#~ msgid "Sine"
+#~ msgstr "Sin"
+
+#~ msgid "cos"
+#~ msgstr "cos"
+
+#~ msgid "tan"
+#~ msgstr "tan"
+
+#~ msgid "Tangent"
+#~ msgstr "Tanged"
+
+#~ msgid "Switch degrees / radians / grad"
+#~ msgstr "Newid rhwng graddau / radianau / gradiau"
+
+#~ msgid "e"
+#~ msgstr "e"
+
+#~ msgid "Base of Natural Logarithm"
+#~ msgstr "Bn Logarithmau Naturiol"
+
+#~ msgid "EE"
+#~ msgstr "EE"
+
+#~ msgid "Add digit"
+#~ msgstr "Ychwanegu digid"
+
+#~ msgid "log"
+#~ msgstr "log"
+
+#~ msgid "Base 10 Logarithm"
+#~ msgstr "Logarithm Bn 10"
+
+#~ msgid "ln"
+#~ msgstr "ln"
+
+#~ msgid "Natural Logarithm"
+#~ msgstr "Logarithm Naturiol"
+
+#~ msgid "x<sup>y</sup>"
+#~ msgstr "x<sup>y</sup>"
+
+#~ msgid "Power"
+#~ msgstr "Pŵer"
+
+#~ msgid "PI"
+#~ msgstr "PI"
+
+#~ msgid "x!"
+#~ msgstr "x!"
+
+#~ msgid "Factorial"
+#~ msgstr "Ffactorial"
+
+#~ msgid "("
+#~ msgstr "("
+
+#~ msgid "Opening Parenthesis"
+#~ msgstr "Cromfach Agoriadol"
+
+#~ msgid ")"
+#~ msgstr ")"
+
+#~ msgid "Closing Parenthesis"
+#~ msgstr "Cromfach Ceuol"
+
+#~ msgid "/"
+#~ msgstr "/"
+
+#~ msgid "Divide by"
+#~ msgstr "Rhannu gan "
+
+#~ msgid "STO"
+#~ msgstr "STO"
+
+#~ msgid ""
+#~ " Store the value in the\n"
+#~ " display field in memory\n"
+#~ msgstr ""
+#~ "Cofio'r gwerth sydd yn cael\n"
+#~ " ei ddangos\n"
+
+#~ msgid "7"
+#~ msgstr "7"
+
+#~ msgid "8"
+#~ msgstr "8"
+
+#~ msgid "9"
+#~ msgstr "9"
+
+#~ msgid "Multiply by"
+#~ msgstr "Lluosi gyda"
+
+#~ msgid "RCL"
+#~ msgstr "RCL"
+
+#~ msgid ""
+#~ " Display the value in memory\n"
+#~ " in the display field\n"
+#~ msgstr ""
+#~ "Dangos y gwerth sydd wedi ei\n"
+#~ " gadw yn y cof\n"
+
+#~ msgid "4"
+#~ msgstr "4"
+
+#~ msgid "5"
+#~ msgstr "5"
+
+#~ msgid "6"
+#~ msgstr "6"
+
+#~ msgid "-"
+#~ msgstr "-"
+
+#~ msgid "Subtract"
+#~ msgstr "Tynnu"
+
+#~ msgid "SUM"
+#~ msgstr "SUM"
+
+#~ msgid ""
+#~ " Add the value in the display\n"
+#~ " field to the value in memory\n"
+#~ msgstr ""
+#~ "Ychwanegu'r rhif yma i'r rhif\n"
+#~ " yn y cof\n"
+
+#~ msgid "1"
+#~ msgstr "1"
+
+#~ msgid "2"
+#~ msgstr "2"
+
+#~ msgid "3"
+#~ msgstr "3"
+
+#~ msgid "+"
+#~ msgstr "+"
+
+#~ msgid "Add"
+#~ msgstr "Ychwanegu"
+
+#~ msgid "EXC"
+#~ msgstr "EXC"
+
+#~ msgid ""
+#~ " Exchange the values in the\n"
+#~ " display field and memory\n"
+#~ msgstr ""
+#~ "Cyfnewid y rhif sy'n cael\n"
+#~ " ei ddangos a'r rhif yn y cof\n"
+
+#~ msgid "0"
+#~ msgstr "0"
+
+#~ msgid "."
+#~ msgstr "."
+
+#~ msgid "Decimal Point"
+#~ msgstr "Pwynt Degol"
+
+#~ msgid "+/-"
+#~ msgstr "+/-"
+
+#~ msgid "Change sign"
+#~ msgstr "Newid arwydd"
+
+#~ msgid "="
+#~ msgstr "="
+
+#~ msgid "Calculate"
+#~ msgstr "Cyfrifo"
+
+#~ msgid "Perform simple calculations"
+#~ msgstr "Gweithredu cyfrifiadau syml"
+
+#~ msgid "Character Map"
+#~ msgstr "Map Nodau"
+
+#~ msgid "Insert special characters into documents"
+#~ msgstr "Mewnosod nodau arbennig i mewn i ddogfennau"
+
+#~ msgid "_Insert"
+#~ msgstr "_Mewnosod"
+
+#~ msgid "Character c_ode:"
+#~ msgstr "C_ôd Nod"
+
+#~ msgid "Ch_aracter:"
+#~ msgstr "N_od:"
+
+#~ msgid "Character Code"
+#~ msgstr "Côd Nod"
+
+#~ msgid "Select character code"
+#~ msgstr "Dewis côd nod"
+
+#~ msgid "Character"
+#~ msgstr "Nod"
+
+#~ msgid "Character to insert"
+#~ msgstr "Nod i'w fewnosod"
+
+#~ msgid "GNOME Character Map"
+#~ msgstr "Map Nodau GNOME"
+
+#~ msgid ""
+#~ " Select, copy and paste characters from your font into other applications"
+#~ msgstr "Dewis, copïo a gludo nodau o'ch ffont i mewn i gymhwysiadau eraill"
+
+#~ msgid "Character code: (Unicode) U%04lX"
+#~ msgstr "Côd nod: (Unicode) U%04lX"
+
+#~ msgid "Character code: (Unicode) U%04lX, (%s) 0x%s"
+#~ msgstr "Côd nod: (Unicode) U%04lX, (%s) 0x%s"
+
+#~ msgid "Text copied to clipboard..."
+#~ msgstr "Copïwyd y testun i'r gludfwrdd..."
+
+#~ msgid "Text cut to clipboard..."
+#~ msgstr "Torrwyd y testun i'r gludfwrdd..."
+
+#~ msgid "Text pasted from clipboard..."
+#~ msgstr "Gludwyd y testun o'r gludfwrdd..."
+
+#~ msgid "Action Toolbar"
+#~ msgstr "Bar Gweithrediadau"
+
+#~ msgid "_Font:"
+#~ msgstr "_Ffont:"
+
+#~ msgid "_Text to copy:"
+#~ msgstr "_Testun i'w gopïo:"
+
+#~ msgid "Entry"
+#~ msgstr "Cofnod"
+
+#~ msgid "Copy the text"
+#~ msgstr "Copïo'r testun"
+
+#~ msgid "_Browse..."
+#~ msgstr "_Pori..."
+
+#~ msgid "Insert character(s) by choosing character codes."
+#~ msgstr "Mewnosodwch nod(au) drwy ddewis codau nod."
+
+#~ msgid "Ch_aracters"
+#~ msgstr "_Nod"
+
+#~ msgid "Gdialog progressbar"
+#~ msgstr "Bar cynnydd Gdialog"
+
+#~ msgid "Indicates the percentage specified at the standard input"
+#~ msgstr "Dynodi'r canran a ddewiswyd drwy'r mewnbwn safonol"
+
+#~ msgid "GDialog Entry"
+#~ msgstr "Cofnod GDialog"
+
+#~ msgid "Enter the text"
+#~ msgstr "Mewnosodwch y testun"
+
+#~ msgid "_Show/Hide Definition Window..."
+#~ msgstr "Dangos/_Cuddio Ffenest Ddiffiniadau..."
+
+#~ msgid "GNOME Dictionary"
+#~ msgstr "Geiriadur GNOME"
+
+#~ msgid "Copyright 1999 by Mike Hughes"
+#~ msgstr "Hawlfraint 1999 Mike Hughes"
+
+#~ msgid "Headword:"
+#~ msgstr "Gair pennawd:"
+
+#~ msgid "Sub-number:"
+#~ msgstr "Is-rif:"
+
+#~ msgid "Pronunciation:"
+#~ msgstr "Ymganiad:"
+
+#~ msgid "Etymology:"
+#~ msgstr "Geirdarddiad:"
+
+#~ msgid "Part of speech:"
+#~ msgstr "Rhan ymadrodd:"
+
+#~ msgid "Example:"
+#~ msgstr "Enghraifft:"
+
+#~ msgid "Main body:"
+#~ msgstr "Prif gorff:"
+
+#~ msgid "Cross-reference:"
+#~ msgstr "Croesgyfeiriad:"
+
+#~ msgid "Floppy formatter"
+#~ msgstr "Fformadydd llipa"
+
+#~ msgid "File is not named"
+#~ msgstr "Ffeil heb enw"
+
+#~ msgid "(aborted)"
+#~ msgstr "(erthylwyd)"
+
+#~ msgid "Search for Files Error"
+#~ msgstr "Gwall Chwilio am Ffeiliau"
+
+#~ msgid "File is _named:"
+#~ msgstr "Ffeil o'r e_nw:"
+
+#~ msgid "File Name Entry"
+#~ msgstr "Cofnod Enw Ffeil"
+
+#~ msgid "Starting folder entry"
+#~ msgstr "Cofnod blygell cychwynnol"
+
+#~ msgid "Open %d Files?"
+#~ msgstr "Agor %d Ffeil?"
+
+#~ msgid "Can't Display Location"
+#~ msgstr "Methwyd Dangos Lleoliad"
+
+#~ msgid ""
+#~ " Cannot save search results.\n"
+#~ " \"%s\" is a folder.\n"
+#~ msgstr ""
+#~ "Methwyd cadw canlyniadau'r chwiliad.\n"
+#~ " Mae \"%s\" yn blygell.\n"
+
+#~ msgid "File \"%s\" already exists. Overwrite?"
+#~ msgstr "Mae'r ffeil \"%s\" yn bodoli eisioes. Trosysgrifo?"
+
+#~ msgid "Cannot save search results to the file \"%s\"."
+#~ msgstr "Ni ellir cadw canlyniadau'r chwiliad i'r ffeil \"%s\"."
+
+#~ msgid "Expander Size"
+#~ msgstr "Maint Ehangydd"
+
+#~ msgid "Size of the expander arrow"
+#~ msgstr "Maint y saeth ehangu"
+
+#~ msgid "%Y%m%d%H%M%S"
+#~ msgstr "%Y%m%d%H%M%S"
+
+#~ msgid "GNOME Search Tool"
+#~ msgstr "Erfyn Chwilio GNOME"
+
+#~ msgid ""
+#~ " This program is part of the GNOME project. Logview comes with ABSOLUTELY "
+#~ "NO WARRANTY. This is free software, and you are welcome to redistribute "
+#~ "it under the conditions of the GNU General Public Licence. The log icon "
+#~ "is a courtesy of Tuomas Kuosmanen (a.k.a tigert)."
+#~ msgstr ""
+#~ "Mae'r raglen hon yn ran o'r cywaith GNOME. Daw Logview heb UNRHYW WARANT "
+#~ "O GWBL. Mae hyn yn feddalwedd rydd, ac mae croeso i chi ei ail-ddosbarthu "
+#~ "dan amodau Trwydded Gyhoeddus Gyffredinol GNU. Daw'r eicon boncyff o "
+#~ "garedigrwydd Tuomas Kuosmanen (neu tigert)."
+
+#~ msgid "Copyright (C) 1998"
+#~ msgstr "Hawlfraint (h)(C) 1998"
+
+#~ msgid "Log stats"
+#~ msgstr "Ystadegau'r cofnodion"
+
+#~ msgid "Zoom view"
+#~ msgstr "Chwyddo golwg"

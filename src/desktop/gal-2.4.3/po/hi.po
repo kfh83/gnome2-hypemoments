@@ -1,0 +1,1105 @@
+# translation of hi.po to Hindi
+# This file is distributed under the same license as the PACKAGE package.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER.
+# Rajesh Ranjan <rranjan@redhat.com>, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hi\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-03-01 14:59+0530\n"
+"PO-Revision-Date: 2005-03-05 18:28+0530\n"
+"Last-Translator: Rajesh Ranjan <rranjan@redhat.com>\n"
+"Language-Team: Hindi <fedora-trans-hi@redhat.com>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.9.1\n"
+
+#: gal/a11y/e-table/gal-a11y-e-cell-popup.c:122
+msgid "popup"
+msgstr "पापअप"
+
+#. action name
+#: gal/a11y/e-table/gal-a11y-e-cell-popup.c:123
+msgid "popup a child"
+msgstr "एक चाइल्ड पापअप करें"
+
+#: gal/a11y/e-table/gal-a11y-e-cell-text.c:612
+msgid "edit"
+msgstr "संपादन "
+
+#: gal/a11y/e-table/gal-a11y-e-cell-text.c:613
+msgid "begin editing this cell"
+msgstr "इस सेल का संपादन कर रहा है"
+
+#: gal/a11y/e-table/gal-a11y-e-cell-toggle.c:150
+msgid "toggle"
+msgstr "टागल"
+
+#. action name
+#: gal/a11y/e-table/gal-a11y-e-cell-toggle.c:151
+msgid "toggle the cell"
+msgstr "शेल टॉगल करें"
+
+#: gal/a11y/e-table/gal-a11y-e-cell-tree.c:168
+msgid "expand"
+msgstr "बढायें"
+
+#: gal/a11y/e-table/gal-a11y-e-cell-tree.c:169
+msgid "expands the row in the ETree containing this cell"
+msgstr "इस शेल को रखने वाले ETree की पंक्ति का विस्तार करता है"
+
+#: gal/a11y/e-table/gal-a11y-e-cell-tree.c:174
+msgid "collapse"
+msgstr "कोलेप्स"
+
+#: gal/a11y/e-table/gal-a11y-e-cell-tree.c:175
+msgid "collapses the row in the ETree containing this cell"
+msgstr "इस शेल को रखने वाले ETree में पंक्ति को गिराता है"
+
+#: gal/a11y/e-table/gal-a11y-e-cell.c:107
+msgid "Table Cell"
+msgstr "तालिका सेल"
+
+#: gal/a11y/e-table/gal-a11y-e-table-click-to-add.c:42
+#: gal/a11y/e-table/gal-a11y-e-table-click-to-add.c:117
+#: gal/e-table/e-table-click-to-add.c:575
+msgid "click to add"
+msgstr "जोड़ने के लिये क्लिक करें"
+
+#: gal/a11y/e-table/gal-a11y-e-table-click-to-add.c:51
+msgid "click"
+msgstr "क्लिक"
+
+#: gal/e-table/e-cell-combo.c:173
+msgid "popup list"
+msgstr "पॉपअप लिस्ट"
+
+#: gal/e-table/e-cell-date.c:51
+msgid "?"
+msgstr "?"
+
+#: gal/e-table/e-cell-date.c:58
+msgid "%l:%M %p"
+msgstr "%l:%M %p"
+
+#: gal/e-table/e-cell-date.c:66
+msgid "Today %l:%M %p"
+msgstr "आज %l:%M %p"
+
+#: gal/e-table/e-cell-date.c:76
+msgid "Yesterday %l:%M %p"
+msgstr "कल %l:%M %p"
+
+#: gal/e-table/e-cell-date.c:88
+msgid "%a %l:%M %p"
+msgstr "%a %l:%M %p"
+
+#: gal/e-table/e-cell-date.c:96
+msgid "%b %d %l:%M %p"
+msgstr "%b %d %l:%M %p"
+
+#: gal/e-table/e-cell-date.c:98
+msgid "%b %d %Y"
+msgstr "%b %d %Y"
+
+#: gal/e-table/e-cell-pixbuf.c:392
+msgid "Selected Column"
+msgstr "चयनित कॉलम"
+
+#: gal/e-table/e-cell-pixbuf.c:399
+msgid "Focused Column"
+msgstr "केंद्रित कॉलम"
+
+#: gal/e-table/e-cell-pixbuf.c:406
+msgid "Unselected Column"
+msgstr "अचयनित कॉलम"
+
+#: gal/e-table/e-cell-text.c:1737
+msgid "Strikeout Column"
+msgstr "हटाया गया कॉलम"
+
+#: gal/e-table/e-cell-text.c:1744
+msgid "Underline Column"
+msgstr "रेखांकित कॉलम"
+
+#: gal/e-table/e-cell-text.c:1751
+msgid "Bold Column"
+msgstr "गहरा कॉलम"
+
+#: gal/e-table/e-cell-text.c:1758
+msgid "Color Column"
+msgstr "रंग कॉलम"
+
+#: gal/e-table/e-cell-text.c:1765 gal/e-text/e-text.c:3596
+#: gal/e-text/e-text.c:3597 gal/menus/gal-define-views-model.c:178
+msgid "Editable"
+msgstr "संशोधनीय"
+
+#: gal/e-table/e-cell-text.c:1772
+msgid "BG Color Column"
+msgstr "BG रंग कॉलम"
+
+#: gal/e-table/e-table-click-to-add.c:496
+#: gal/e-table/e-table-field-chooser-dialog.c:88
+#: gal/e-table/e-table-field-chooser-item.c:660
+#: gal/e-table/e-table-field-chooser.c:91
+#: gal/e-table/e-table-header-item.c:1830
+#: gal/e-table/e-table-selection-model.c:316 gal/widgets/e-categories.c:123
+#: gal/widgets/e-categories.c:124
+msgid "Header"
+msgstr "शीर्षक"
+
+#: gal/e-table/e-table-click-to-add.c:503
+#: gal/e-table/e-table-selection-model.c:309 gal/e-table/e-table.c:3341
+#: gal/e-table/e-tree-selection-model.c:795 gal/e-text/e-text.c:3460
+#: gal/e-text/e-text.c:3461
+msgid "Model"
+msgstr "मॉडल"
+
+#: gal/e-table/e-table-click-to-add.c:510
+msgid "Message"
+msgstr "संदेश"
+
+#: gal/e-table/e-table-click-to-add.c:517
+#: gal/e-table/e-table-field-chooser-item.c:667
+#: gal/e-table/e-table-group-container.c:967
+#: gal/e-table/e-table-group-container.c:968 gal/e-text/e-text.c:3638
+#: gal/e-text/e-text.c:3639
+msgid "Width"
+msgstr "चौड़ाई"
+
+#: gal/e-table/e-table-click-to-add.c:524
+#: gal/e-table/e-table-field-chooser-item.c:674
+#: gal/e-table/e-table-group-container.c:960
+#: gal/e-table/e-table-group-container.c:961 gal/e-text/e-text.c:3646
+#: gal/e-text/e-text.c:3647
+msgid "Height"
+msgstr "ऊँचाई"
+
+#: gal/e-table/e-table-config-no-group.glade.h:1
+#: gal/e-table/e-table-config.glade.h:1
+msgid "<- _Remove"
+msgstr "<- हटायें"
+
+#: gal/e-table/e-table-config-no-group.glade.h:2
+#: gal/e-table/e-table-config.glade.h:2
+msgid "A_vailable Fields:"
+msgstr "उपलब्ध फील्ड्स:"
+
+#: gal/e-table/e-table-config-no-group.glade.h:3
+#: gal/e-table/e-table-config.glade.h:3
+msgid "Ascending"
+msgstr "बढ़ते क्रम में"
+
+#: gal/e-table/e-table-config-no-group.glade.h:4
+#: gal/e-table/e-table-config.glade.h:4
+msgid "Clear All"
+msgstr "सभी साफ करें"
+
+#: gal/e-table/e-table-config-no-group.glade.h:5
+#: gal/e-table/e-table-config.glade.h:5
+msgid "Descending"
+msgstr "घटते क्रम में"
+
+#: gal/e-table/e-table-config-no-group.glade.h:6
+#: gal/e-table/e-table-config.glade.h:6
+msgid "Description"
+msgstr "वर्णन"
+
+#: gal/e-table/e-table-config-no-group.glade.h:7
+#: gal/e-table/e-table-config.glade.h:7
+msgid "Group"
+msgstr "समूह"
+
+#: gal/e-table/e-table-config-no-group.glade.h:8
+#: gal/e-table/e-table-config.glade.h:8
+msgid "Group Items By"
+msgstr "इसके द्वारा आइटम किया गया समूह"
+
+#: gal/e-table/e-table-config-no-group.glade.h:9
+#: gal/e-table/e-table-config.glade.h:9
+msgid "Move _Down"
+msgstr "नीचे जाएँ (_D)"
+
+#: gal/e-table/e-table-config-no-group.glade.h:10
+#: gal/e-table/e-table-config.glade.h:10
+msgid "Move _Up"
+msgstr "ऊपर जाएँ (_U)"
+
+#: gal/e-table/e-table-config-no-group.glade.h:11
+msgid "Sh_ow these fields in order:"
+msgstr "इस क्रम में क्षेत्र दिखायें:"
+
+#: gal/e-table/e-table-config-no-group.glade.h:12
+#: gal/e-table/e-table-config.glade.h:11
+msgid "Show Fields"
+msgstr "क्षेत्र दिखायें"
+
+#: gal/e-table/e-table-config-no-group.glade.h:13
+#: gal/e-table/e-table-config.glade.h:12
+msgid "Show field in View"
+msgstr "दिखाएँ फील्ड को दृश्य रूप में"
+
+#: gal/e-table/e-table-config-no-group.glade.h:14
+#: gal/e-table/e-table-config.glade.h:13
+msgid "Sort"
+msgstr "छाँटें"
+
+#: gal/e-table/e-table-config-no-group.glade.h:15
+#: gal/e-table/e-table-config.glade.h:14
+msgid "Sort Items By"
+msgstr "मदों को इस रूप में छांटें"
+
+#: gal/e-table/e-table-config-no-group.glade.h:16
+#: gal/e-table/e-table-config.glade.h:15
+msgid "Then By"
+msgstr "तब द्वारा"
+
+#: gal/e-table/e-table-config-no-group.glade.h:17
+#: gal/e-table/e-table-config.glade.h:16
+msgid "_Add ->"
+msgstr "जोड़ें ->"
+
+#: gal/e-table/e-table-config-no-group.glade.h:18
+#: gal/e-table/e-table-config.glade.h:17
+msgid "_Fields Shown..."
+msgstr "दिखाया गया क्षेत्र ...( F)"
+
+#: gal/e-table/e-table-config-no-group.glade.h:19
+#: gal/e-table/e-table-config.glade.h:20
+msgid "_Sort..."
+msgstr "छाटें"
+
+#: gal/e-table/e-table-config-no-group.glade.h:20
+#: gal/e-table/e-table-config.glade.h:21
+msgid "dialog1"
+msgstr "संवाद 1"
+
+#: gal/e-table/e-table-config.c:152
+msgid "State"
+msgstr "स्थिति"
+
+#: gal/e-table/e-table-config.c:309 gal/e-table/e-table-config.c:351
+msgid "(Ascending)"
+msgstr "(घटते क्रम में)"
+
+#: gal/e-table/e-table-config.c:309 gal/e-table/e-table-config.c:351
+msgid "(Descending)"
+msgstr "(घटते क्रम में)"
+
+#: gal/e-table/e-table-config.c:316
+msgid "Not sorted"
+msgstr "नहीं छांटा गया"
+
+#: gal/e-table/e-table-config.c:357
+msgid "No grouping"
+msgstr "कोई समूहीकरण नहीं"
+
+#: gal/e-table/e-table-config.glade.h:18
+msgid "_Group By..."
+msgstr "इसके द्वारा समूहीकृत"
+
+#: gal/e-table/e-table-config.glade.h:19
+msgid "_Show these fields in order:"
+msgstr "क्रम में इस क्षेत्र को दिखायें (_S):"
+
+#: gal/e-table/e-table-field-chooser-dialog.c:74
+#: gal/e-table/e-table-field-chooser-item.c:646
+#: gal/e-table/e-table-field-chooser.c:77
+#: gal/e-table/e-table-header-item.c:1809
+msgid "DnD code"
+msgstr "DnD कोड"
+
+#: gal/e-table/e-table-field-chooser-dialog.c:81
+#: gal/e-table/e-table-field-chooser-item.c:653
+#: gal/e-table/e-table-field-chooser.c:84
+#: gal/e-table/e-table-header-item.c:1823
+msgid "Full Header"
+msgstr "पूरा शीर्षक"
+
+#: gal/e-table/e-table-field-chooser-dialog.c:123
+msgid "Add a column..."
+msgstr "जोड़ें एक कॉलम"
+
+#: gal/e-table/e-table-field-chooser.glade.h:1
+msgid "Field Chooser"
+msgstr "क्षेत्र चयनक"
+
+#: gal/e-table/e-table-field-chooser.glade.h:2
+#, fuzzy
+msgid ""
+"To add a column to your table, drag it into\n"
+"the location in which you want it to appear."
+msgstr "को ए को इंच को."
+
+#: gal/e-table/e-table-group-container.c:346
+#, c-format
+msgid "%s : %s (%d item)"
+msgstr "%s : %s (%d मद)"
+
+#: gal/e-table/e-table-group-container.c:347
+#, c-format
+msgid "%s : %s (%d items)"
+msgstr "%s : %s (%d मद)"
+
+#: gal/e-table/e-table-group-container.c:352
+#, c-format
+msgid "%s (%d item)"
+msgstr "%s (%d item)"
+
+#: gal/e-table/e-table-group-container.c:353
+#, c-format
+msgid "%s (%d items)"
+msgstr "%s (%d items)"
+
+#: gal/e-table/e-table-group-container.c:897
+#: gal/e-table/e-table-group-container.c:898
+msgid "Alternating Row Colors"
+msgstr "पंक्ति रंग को बदल रहा है"
+
+#: gal/e-table/e-table-group-container.c:904
+#: gal/e-table/e-table-group-container.c:905 gal/e-table/e-tree.c:3267
+#: gal/e-table/e-tree.c:3268
+msgid "Horizontal Draw Grid"
+msgstr "आड़ा निकालें ग्रिड"
+
+#: gal/e-table/e-table-group-container.c:911
+#: gal/e-table/e-table-group-container.c:912 gal/e-table/e-tree.c:3273
+#: gal/e-table/e-tree.c:3274
+msgid "Vertical Draw Grid"
+msgstr "खड़ा निकालें ग्रिड"
+
+#: gal/e-table/e-table-group-container.c:918
+#: gal/e-table/e-table-group-container.c:919 gal/e-table/e-tree.c:3279
+#: gal/e-table/e-tree.c:3280
+msgid "Draw focus"
+msgstr "फोकस करें"
+
+#: gal/e-table/e-table-group-container.c:925
+#: gal/e-table/e-table-group-container.c:926
+msgid "Cursor mode"
+msgstr "कर्सर कोड"
+
+#: gal/e-table/e-table-group-container.c:932
+#: gal/e-table/e-table-group-container.c:933
+msgid "Selection model"
+msgstr "मॉडल चयन"
+
+#: gal/e-table/e-table-group-container.c:939
+#: gal/e-table/e-table-group-container.c:940 gal/e-table/e-table.c:3313
+#: gal/e-table/e-tree.c:3261 gal/e-table/e-tree.c:3262
+msgid "Length Threshold"
+msgstr "लंबाई थ्रेसहोल्ड"
+
+#: gal/e-table/e-table-group-container.c:946
+#: gal/e-table/e-table-group-container.c:947 gal/e-table/e-table.c:3320
+#: gal/e-table/e-tree.c:3293 gal/e-table/e-tree.c:3294
+msgid "Uniform row height"
+msgstr "एकसार कतार ऊंचाई"
+
+#: gal/e-table/e-table-group-container.c:953
+#: gal/e-table/e-table-group-container.c:954
+msgid "Frozen"
+msgstr "फ्रोजन"
+
+#: gal/e-table/e-table-group-container.c:974
+msgid "Minimum width"
+msgstr "न्यूनतम चौड़ाई"
+
+#: gal/e-table/e-table-group-container.c:975
+msgid "Minimum Width"
+msgstr "न्यूनतम चौड़ाई"
+
+#: gal/e-table/e-table-header-item.c:1471
+msgid "Customize Current View"
+msgstr "मनपसंद मौज़ूदा दृश्य"
+
+#: gal/e-table/e-table-header-item.c:1491
+msgid "Sort Ascending"
+msgstr "आरोहण क्रम में छाँटें"
+
+#: gal/e-table/e-table-header-item.c:1492
+msgid "Sort Descending"
+msgstr "अवरोहण क्रम में छाँटें"
+
+#: gal/e-table/e-table-header-item.c:1493
+msgid "Unsort"
+msgstr "छांटे को वापस लें"
+
+#: gal/e-table/e-table-header-item.c:1495
+msgid "Group By This Field"
+msgstr "समूह बनायें इस क्षेत्र से"
+
+#: gal/e-table/e-table-header-item.c:1496
+msgid "Group By Box"
+msgstr "समूह बनाये बक्स के आधार पर"
+
+#: gal/e-table/e-table-header-item.c:1498
+msgid "Remove This Column"
+msgstr "हटाएं स्तम्भ"
+
+#: gal/e-table/e-table-header-item.c:1499
+msgid "Add a Column..."
+msgstr "जोड़ें एक स्तम्भ."
+
+#: gal/e-table/e-table-header-item.c:1501
+msgid "Alignment"
+msgstr "पंक्तिबद्धता"
+
+#: gal/e-table/e-table-header-item.c:1502
+msgid "Best Fit"
+msgstr "सर्वोत्तम अनुरूप"
+
+#: gal/e-table/e-table-header-item.c:1503
+msgid "Format Columns..."
+msgstr "फॉर्मेट स्तम्भ."
+
+#: gal/e-table/e-table-header-item.c:1505
+msgid "Customize Current View..."
+msgstr "मनपसंद बनायें मौज़ूदा दृश्य."
+
+#: gal/e-table/e-table-header-item.c:1816
+msgid "Fontset"
+msgstr "फंटसेट"
+
+#: gal/e-table/e-table-header-item.c:1837 gal/e-table/e-table-sorter.c:172
+msgid "Sort Info"
+msgstr "छाँटें जानकारी "
+
+#: gal/e-table/e-table-header-item.c:1844
+#: gal/menus/gal-view-factory-etable.c:37
+msgid "Table"
+msgstr "तालिका"
+
+#: gal/e-table/e-table-header-item.c:1851
+msgid "Tree"
+msgstr "ट्री"
+
+#: gal/e-table/e-table.c:3327
+msgid "Always Search"
+msgstr "हमेशा ढूंढें"
+
+#: gal/e-table/e-table.c:3334
+msgid "Use click to add"
+msgstr "जोड़ने के लिये क्लिक करें"
+
+#: gal/e-table/e-tree-selection-model.c:781
+#: gal/widgets/e-selection-model-array.c:543
+msgid "Cursor Row"
+msgstr "कर्सर पंक्ति"
+
+#: gal/e-table/e-tree-selection-model.c:788
+#: gal/widgets/e-selection-model-array.c:550
+msgid "Cursor Column"
+msgstr "संकेतक स्तम्भ"
+
+#: gal/e-table/e-tree.c:3286 gal/e-table/e-tree.c:3287
+msgid "ETree table adapter"
+msgstr "ETree तालिका अनुकूलक"
+
+#: gal/e-table/e-tree.c:3300 gal/e-table/e-tree.c:3301
+msgid "Always search"
+msgstr "हमेशा ढूंढे"
+
+#: gal/e-table/e-tree.c:3307
+msgid "Retro Look"
+msgstr "रीट्रो रूप"
+
+#: gal/e-table/e-tree.c:3308
+msgid "Draw lines and +/- expanders."
+msgstr "पंक्ति खींचें और +/- विस्तारक."
+
+#: gal/e-table/e-tree.c:3314
+msgid "Expander Size"
+msgstr "विस्तारक का आकार"
+
+#: gal/e-table/e-tree.c:3315
+msgid "Size of the expander arrow"
+msgstr "विस्तारक के तीर का आकार"
+
+#: gal/e-text/e-text.c:2696
+msgid "Select All"
+msgstr "सभी चुनें"
+
+#: gal/e-text/e-text.c:2708
+msgid "Input Methods"
+msgstr "इनपुट पद्धति"
+
+#: gal/e-text/e-text.c:3467 gal/e-text/e-text.c:3468
+msgid "Event Processor"
+msgstr "घटना प्रोसेसर"
+
+#: gal/e-text/e-text.c:3474 gal/e-text/e-text.c:3475
+msgid "Text"
+msgstr "पाठ"
+
+#: gal/e-text/e-text.c:3481 gal/e-text/e-text.c:3482
+msgid "Bold"
+msgstr "गाढ़ा"
+
+#: gal/e-text/e-text.c:3488 gal/e-text/e-text.c:3489
+msgid "Strikeout"
+msgstr "हटायें"
+
+#: gal/e-text/e-text.c:3495 gal/e-text/e-text.c:3496
+msgid "Anchor"
+msgstr "एंकर"
+
+#: gal/e-text/e-text.c:3503 gal/e-text/e-text.c:3504
+msgid "Justification"
+msgstr "औचित्य"
+
+#: gal/e-text/e-text.c:3510 gal/e-text/e-text.c:3511
+msgid "Clip Width"
+msgstr "चौड़ाई छांटे"
+
+#: gal/e-text/e-text.c:3517 gal/e-text/e-text.c:3518
+msgid "Clip Height"
+msgstr "ऊँचाई काटें"
+
+#: gal/e-text/e-text.c:3524 gal/e-text/e-text.c:3525
+msgid "Clip"
+msgstr "काटें"
+
+#: gal/e-text/e-text.c:3531 gal/e-text/e-text.c:3532
+msgid "Fill clip rectangle"
+msgstr "क्लिक आयताकार भरें"
+
+#: gal/e-text/e-text.c:3538 gal/e-text/e-text.c:3539
+msgid "X Offset"
+msgstr "एक्स ऑफसेट"
+
+#: gal/e-text/e-text.c:3545 gal/e-text/e-text.c:3546
+msgid "Y Offset"
+msgstr "वाई ऑफसेट"
+
+#: gal/e-text/e-text.c:3552 gal/e-text/e-text.c:3553
+msgid "Fill color"
+msgstr "भरें रंग"
+
+#: gal/e-text/e-text.c:3559 gal/e-text/e-text.c:3560 gal/e-text/e-text.c:3567
+#: gal/e-text/e-text.c:3568
+msgid "GDK fill color"
+msgstr "GDK रंग भरें"
+
+#: gal/e-text/e-text.c:3574 gal/e-text/e-text.c:3575
+msgid "Fill stipple"
+msgstr "भरें स्टिपल"
+
+#: gal/e-text/e-text.c:3581 gal/e-text/e-text.c:3582
+msgid "Text width"
+msgstr "पाठ चौड़ाई"
+
+#: gal/e-text/e-text.c:3588 gal/e-text/e-text.c:3589
+msgid "Text height"
+msgstr "पाठ ऊंचाई"
+
+#: gal/e-text/e-text.c:3603 gal/e-text/e-text.c:3604
+msgid "Use ellipsis"
+msgstr "उपयोग करें एलिप्स का"
+
+#: gal/e-text/e-text.c:3610 gal/e-text/e-text.c:3611
+msgid "Ellipsis"
+msgstr "एलिप्स"
+
+#: gal/e-text/e-text.c:3617 gal/e-text/e-text.c:3618
+msgid "Line wrap"
+msgstr "पंक्ति व्रेप"
+
+#: gal/e-text/e-text.c:3624 gal/e-text/e-text.c:3625
+msgid "Break characters"
+msgstr "टूटा संप्रतीक"
+
+#: gal/e-text/e-text.c:3631 gal/e-text/e-text.c:3632
+msgid "Max lines"
+msgstr "अधिकतम पंक्तियाँ"
+
+#: gal/e-text/e-text.c:3653 gal/e-text/e-text.c:3654
+msgid "Draw borders"
+msgstr "बार्डर निकालें"
+
+#: gal/e-text/e-text.c:3660 gal/e-text/e-text.c:3661
+msgid "Allow newlines"
+msgstr "नयी पंक्ति स्वीकारें"
+
+#: gal/e-text/e-text.c:3667 gal/e-text/e-text.c:3668
+msgid "Draw background"
+msgstr "पृष्टभूमि निकालें"
+
+#: gal/e-text/e-text.c:3674 gal/e-text/e-text.c:3675
+msgid "Draw button"
+msgstr "बटन खीचें"
+
+#: gal/e-text/e-text.c:3681 gal/e-text/e-text.c:3682
+msgid "Cursor position"
+msgstr "संकेतक स्थिति"
+
+#: gal/e-text/e-text.c:3688 gal/e-text/e-text.c:3689
+msgid "IM Context"
+msgstr "IM कॉन्टेक्स्ट"
+
+#: gal/e-text/e-text.c:3695 gal/e-text/e-text.c:3696
+msgid "Handle Popup"
+msgstr "पॉप अप संभालें"
+
+#: gal/menus/gal-define-views-dialog.c:74
+#: gal/menus/gal-define-views-model.c:185
+msgid "Collection"
+msgstr "संग्रह"
+
+#: gal/menus/gal-define-views-dialog.c:312
+#: gal/menus/gal-define-views.glade.h:4
+#, no-c-format
+msgid "Define Views for %s"
+msgstr "%s के लिये दृश्य परिबाषित करें"
+
+#: gal/menus/gal-define-views-dialog.c:320
+#: gal/menus/gal-define-views-dialog.c:322
+msgid "Define Views"
+msgstr "दृश्य परिभाषित करें"
+
+#: gal/menus/gal-define-views.glade.h:2
+#, no-c-format
+msgid "Define Views for \"%s\""
+msgstr "\"%s\"के लिये दृश्य परिबाषित करें"
+
+#: gal/menus/gal-define-views.glade.h:5
+msgid "_Edit..."
+msgstr "संपादन."
+
+#: gal/menus/gal-view-instance-save-as-dialog.c:183
+msgid "Instance"
+msgstr "इंस्टेंस"
+
+#: gal/menus/gal-view-instance-save-as-dialog.c:229
+msgid "Save Current View"
+msgstr "सहेजें मौज़ूदा दृश्य"
+
+#: gal/menus/gal-view-instance-save-as-dialog.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: gal/menus/gal-view-instance-save-as-dialog.glade.h:2
+#: gal/menus/gal-view-new-dialog.glade.h:1
+#: gal/widgets/e-categories-master-list-dialog.glade.h:1
+#: gal/widgets/gal-categories.glade.h:1
+msgid "*"
+msgstr "*"
+
+#: gal/menus/gal-view-instance-save-as-dialog.glade.h:3
+msgid "_Create new view"
+msgstr "बनाएँ नया दृश्य"
+
+#: gal/menus/gal-view-instance-save-as-dialog.glade.h:4
+msgid "_Name:"
+msgstr "नाम: (_N)"
+
+#: gal/menus/gal-view-instance-save-as-dialog.glade.h:5
+msgid "_Replace existing view"
+msgstr "मौजूदा दृश्य बदलें (_R)"
+
+#: gal/menus/gal-view-instance.c:574
+msgid "Custom View"
+msgstr "पसंदीदा दृश्य"
+
+#: gal/menus/gal-view-instance.c:575
+msgid "Save Custom View"
+msgstr "सहेजें मनपसंद दृश्य"
+
+#: gal/menus/gal-view-instance.c:579
+msgid "Define Views..."
+msgstr "दृश्यों को परिभाषित करें..."
+
+#: gal/menus/gal-view-new-dialog.c:70
+msgid "Name"
+msgstr "नाम"
+
+#: gal/menus/gal-view-new-dialog.c:77
+msgid "Factory"
+msgstr "फेक्टरी"
+
+#: gal/menus/gal-view-new-dialog.c:108
+msgid "Define New View"
+msgstr "नया दृश्य परिभाषित करें"
+
+#: gal/menus/gal-view-new-dialog.glade.h:2
+msgid "Name of new view:"
+msgstr "नया दृश्य का नाम:"
+
+#: gal/menus/gal-view-new-dialog.glade.h:3
+msgid "Type of view:"
+msgstr "दृश्य का क़िस्म:"
+
+#: gal/shortcut-bar/e-group-bar.c:541
+#, c-format
+msgid "Group %i"
+msgstr "Group %i"
+
+#. This is the default custom color
+#: gal/widgets/color-palette.c:394
+msgid "custom"
+msgstr "पसंदीदा"
+
+#. "Custom" color - we'll pop up a GnomeColorPicker
+#: gal/widgets/color-palette.c:436
+msgid "Custom Color:"
+msgstr "मनपसंद रंग:"
+
+#: gal/widgets/color-palette.c:444
+msgid "Choose Custom Color"
+msgstr "मनपसंद रंग चुनें"
+
+#: gal/widgets/color-palette.c:577
+msgid "black"
+msgstr "काला"
+
+#: gal/widgets/color-palette.c:578
+msgid "light brown"
+msgstr "हल्का भूरा"
+
+#: gal/widgets/color-palette.c:579
+msgid "brown gold"
+msgstr "भीरा सुनहला"
+
+#: gal/widgets/color-palette.c:580
+msgid "dark green #2"
+msgstr "गहरा हरा #2"
+
+#: gal/widgets/color-palette.c:581
+msgid "navy"
+msgstr "नेवी"
+
+#: gal/widgets/color-palette.c:582 gal/widgets/color-palette.c:638
+msgid "dark blue"
+msgstr "गहरा नीला"
+
+#: gal/widgets/color-palette.c:583
+msgid "purple #2"
+msgstr "बैंगनी #2"
+
+#: gal/widgets/color-palette.c:584
+msgid "very dark gray"
+msgstr "बहुत गहरा ग्रे"
+
+#: gal/widgets/color-palette.c:587 gal/widgets/color-palette.c:643
+msgid "dark red"
+msgstr "गहरा लाल"
+
+#: gal/widgets/color-palette.c:588
+msgid "red-orange"
+msgstr "लाल ऑरेंज"
+
+#: gal/widgets/color-palette.c:589
+msgid "gold"
+msgstr "सुनहला"
+
+#: gal/widgets/color-palette.c:590
+msgid "dark green"
+msgstr "गहरा हरा"
+
+#: gal/widgets/color-palette.c:591 gal/widgets/color-palette.c:644
+msgid "dull blue"
+msgstr "हल्का नीला"
+
+#: gal/widgets/color-palette.c:592 gal/widgets/color-palette.c:645
+msgid "blue"
+msgstr "blue"
+
+#: gal/widgets/color-palette.c:593
+msgid "dull purple"
+msgstr "dull purple"
+
+#: gal/widgets/color-palette.c:594
+msgid "dark grey"
+msgstr "dark grey"
+
+#: gal/widgets/color-palette.c:597
+msgid "red"
+msgstr "red"
+
+#: gal/widgets/color-palette.c:598
+msgid "orange"
+msgstr "orange"
+
+#: gal/widgets/color-palette.c:599
+msgid "lime"
+msgstr "lime"
+
+#: gal/widgets/color-palette.c:600
+msgid "dull green"
+msgstr "dull green"
+
+#: gal/widgets/color-palette.c:601
+msgid "dull blue #2"
+msgstr "dull blue #2"
+
+#: gal/widgets/color-palette.c:602
+msgid "sky blue #2"
+msgstr "sky blue #2"
+
+#: gal/widgets/color-palette.c:603 gal/widgets/color-palette.c:642
+msgid "purple"
+msgstr "purple"
+
+#: gal/widgets/color-palette.c:604
+msgid "gray"
+msgstr "gray"
+
+#: gal/widgets/color-palette.c:607 gal/widgets/color-palette.c:639
+msgid "magenta"
+msgstr "magenta"
+
+#: gal/widgets/color-palette.c:608
+msgid "bright orange"
+msgstr "bright orange"
+
+#: gal/widgets/color-palette.c:609 gal/widgets/color-palette.c:640
+msgid "yellow"
+msgstr "yellow"
+
+#: gal/widgets/color-palette.c:610
+msgid "green"
+msgstr "green"
+
+#: gal/widgets/color-palette.c:611 gal/widgets/color-palette.c:641
+msgid "cyan"
+msgstr "cyan"
+
+#: gal/widgets/color-palette.c:612
+msgid "bright blue"
+msgstr "bright blue"
+
+#: gal/widgets/color-palette.c:613 gal/widgets/color-palette.c:630
+msgid "red purple"
+msgstr "red purple"
+
+#: gal/widgets/color-palette.c:614
+msgid "light grey"
+msgstr "light grey"
+
+#: gal/widgets/color-palette.c:617 gal/widgets/color-palette.c:634
+msgid "pink"
+msgstr "pink"
+
+#: gal/widgets/color-palette.c:618
+msgid "light orange"
+msgstr "light orange"
+
+#: gal/widgets/color-palette.c:619 gal/widgets/color-palette.c:631
+msgid "light yellow"
+msgstr "light yellow"
+
+#: gal/widgets/color-palette.c:620
+msgid "light green"
+msgstr "light green"
+
+#: gal/widgets/color-palette.c:621
+msgid "light cyan"
+msgstr "light cyan"
+
+#: gal/widgets/color-palette.c:622 gal/widgets/color-palette.c:632
+msgid "light blue"
+msgstr "light blue"
+
+#: gal/widgets/color-palette.c:623 gal/widgets/color-palette.c:636
+msgid "light purple"
+msgstr "light purple"
+
+#: gal/widgets/color-palette.c:624
+msgid "white"
+msgstr "white"
+
+#: gal/widgets/color-palette.c:629
+msgid "purplish blue"
+msgstr "purplish blue"
+
+#: gal/widgets/color-palette.c:633
+msgid "dark purple"
+msgstr "dark purple"
+
+#: gal/widgets/color-palette.c:635
+msgid "sky blue"
+msgstr "sky blue"
+
+#: gal/widgets/e-categories-master-list-array.c:67
+msgid "Birthday"
+msgstr "जन्म दिन"
+
+#: gal/widgets/e-categories-master-list-array.c:68
+msgid "Business"
+msgstr "व्यवसाय"
+
+#: gal/widgets/e-categories-master-list-array.c:69
+msgid "Competition"
+msgstr "प्रतियोगिती"
+
+#: gal/widgets/e-categories-master-list-array.c:70
+msgid "Favorites"
+msgstr "पसंदीदा"
+
+#: gal/widgets/e-categories-master-list-array.c:71
+msgid "Gifts"
+msgstr "उपहार"
+
+#: gal/widgets/e-categories-master-list-array.c:72
+msgid "Goals/Objectives"
+msgstr "लक्ष्य / उद्देश्य"
+
+#: gal/widgets/e-categories-master-list-array.c:73
+msgid "Holiday"
+msgstr "अवकाश"
+
+#: gal/widgets/e-categories-master-list-array.c:74
+msgid "Holiday Cards"
+msgstr "अवकाश कार्ड"
+
+#: gal/widgets/e-categories-master-list-array.c:75
+msgid "Hot Contacts"
+msgstr "महत्वपूर्ण संपर्क"
+
+#: gal/widgets/e-categories-master-list-array.c:76
+msgid "Ideas"
+msgstr "विचार"
+
+#: gal/widgets/e-categories-master-list-array.c:77
+msgid "International"
+msgstr "अंतर्राष्ट्रीय"
+
+#: gal/widgets/e-categories-master-list-array.c:78
+msgid "Key Customer"
+msgstr "कुंजी ग्राहक"
+
+#: gal/widgets/e-categories-master-list-array.c:79
+msgid "Miscellaneous"
+msgstr "विविध"
+
+#: gal/widgets/e-categories-master-list-array.c:80
+msgid "Personal"
+msgstr "व्यक्तिगत"
+
+#: gal/widgets/e-categories-master-list-array.c:81
+msgid "Phone Calls"
+msgstr "फोन काल्स"
+
+#: gal/widgets/e-categories-master-list-array.c:82
+msgid "Status"
+msgstr "स्थिति"
+
+#: gal/widgets/e-categories-master-list-array.c:83
+msgid "Strategies"
+msgstr "रणनीति"
+
+#: gal/widgets/e-categories-master-list-array.c:84
+msgid "Suppliers"
+msgstr "सप्लायर्स"
+
+#: gal/widgets/e-categories-master-list-array.c:85
+msgid "Time & Expenses"
+msgstr "समय व खर्च"
+
+#: gal/widgets/e-categories-master-list-array.c:86
+msgid "VIP"
+msgstr "VIP"
+
+#: gal/widgets/e-categories-master-list-array.c:87
+msgid "Waiting"
+msgstr "प्रतीक्षारत"
+
+#: gal/widgets/e-categories-master-list-dialog-model.c:192
+#: gal/widgets/e-categories-master-list-dialog.c:143
+#: gal/widgets/e-categories-master-list-option-menu.c:168
+msgid "ECML"
+msgstr "ECML"
+
+#: gal/widgets/e-categories-master-list-dialog-model.c:193
+#: gal/widgets/e-categories-master-list-dialog.c:144
+#: gal/widgets/e-categories-master-list-option-menu.c:169
+msgid "ECategoriesMasterListCombo"
+msgstr "ECategoriesMasterListCombo"
+
+#: gal/widgets/e-categories-master-list-dialog.c:213
+msgid "* Click here to add a category *"
+msgstr "* श्रेणी जोड़ने के लिये यहां क्लिक करें *"
+
+#: gal/widgets/e-categories-master-list-dialog.c:214
+msgid "Category"
+msgstr "वर्ग"
+
+#: gal/widgets/e-categories-master-list-dialog.glade.h:2
+msgid "Add Category"
+msgstr "जोड़ें वर्ग"
+
+#: gal/widgets/e-categories-master-list-dialog.glade.h:3
+msgid "Edit Category"
+msgstr "संपादन करें वर्ग का"
+
+#: gal/widgets/e-categories-master-list-dialog.glade.h:4
+msgid "Edit Global Category List"
+msgstr "संपादन वैश्विक वर्ग सूची"
+
+#: gal/widgets/e-categories-master-list-dialog.glade.h:5
+msgid "_Edit category:"
+msgstr "श्रेणी संपादन करें (E):"
+
+#: gal/widgets/e-categories-master-list-dialog.glade.h:6
+msgid "_New category:"
+msgstr "नयी श्रेणी (N):"
+
+#: gal/widgets/e-categories-master-list-option-menu.c:69
+msgid "All Categories"
+msgstr "सभी कोटियाँ"
+
+#: gal/widgets/e-categories.c:116 gal/widgets/e-categories.c:117
+msgid "Categories"
+msgstr "कोटियाँ"
+
+#: gal/widgets/e-categories.c:394
+msgid "Add to global category list"
+msgstr "वैश्विक श्रेणी सूची में जोड़ें"
+
+#: gal/widgets/e-categories.c:395
+msgid "Add all to global category list"
+msgstr "वैश्विक श्रेणी सूची में सबको जोड़ें"
+
+#: gal/widgets/e-categories.c:396
+msgid "Remove from global category list"
+msgstr "वैश्विक श्रेणी सूची से हटायें"
+
+#: gal/widgets/e-categories.c:397
+msgid "Remove all from global category list"
+msgstr "वैश्विक श्रेणी सूची से सबको हटायें"
+
+#: gal/widgets/e-categories.c:542
+msgid "Edit Categories"
+msgstr "वर्ग का संपादन करें"
+
+#: gal/widgets/e-selection-model.c:210
+msgid "Sorter"
+msgstr "सार्टर"
+
+#: gal/widgets/e-selection-model.c:217
+msgid "Selection Mode"
+msgstr "चयन मोड"
+
+#: gal/widgets/e-selection-model.c:225
+msgid "Cursor Mode"
+msgstr "संकेतक मोड"
+
+#: gal/widgets/gal-categories.glade.h:2
+msgid "Edit Master Category List..."
+msgstr "मास्टर संपादन सूची संपादित करें..."
+
+#: gal/widgets/gal-categories.glade.h:3
+msgid "Item(s) belong to these _categories:"
+msgstr ""
+
+#: gal/widgets/gal-categories.glade.h:4
+msgid "_Available Categories:"
+msgstr "उपलब्ध कोटियाँ (A)"
+
+#: gal/widgets/gal-categories.glade.h:5
+msgid "categories"
+msgstr "कोटियां"
+

@@ -1,0 +1,601 @@
+# nautilus-cd-burner Finnish translation
+# Copyright (C) 2003  The Free Software Foundation
+# This file is distributed under the same license as the nautilus-cd-burner package.
+# Ilkka Tuohela <hile@iki.fi>, 2005
+# Pauli Virtanen <pauli.virtanen@hut.fi>, 2003-2005
+# Sami Pesonen <sampeson@iki.fi>, 2004
+#
+# Suomennos: http://gnome-fi.org/
+#
+# [disk] image = [levy]vedos
+# CD-writer = kirjoittava CD-asema
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: nautilus-cd-burner\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-02-17 18:41+0200\n"
+"PO-Revision-Date: 2005-02-06 03:35+0200\n"
+"Last-Translator: Ilkka Tuohela <hile@iki.fi>\n"
+"Language-Team: Finnish <gnome-fi-laatu@lists.sourceforge.net>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n == 1 ? 0 : 1;\n"
+
+#: ../burn-extension.c:64
+msgid "Unable to launch the cd burner application"
+msgstr "CD-kirjoitinsovelluksen käynnistäminen ei onnistu"
+
+#: ../burn-extension.c:66
+msgid "Can't launch cd burner"
+msgstr "CD-kirjoittimen käynnistys ei onnistu"
+
+#: ../burn-extension.c:146 ../burn-extension.c:173
+msgid "_Write to Disc..."
+msgstr "_Kirjoita CD:lle..."
+
+#: ../burn-extension.c:147
+msgid "Write disc image to a CD or DVD disc"
+msgstr "Kirjoita levyvedostiedosto CD- tai DVD-levylle"
+
+#: ../burn-extension.c:174 ../burn-extension.c:203
+msgid "Write contents to a CD or DVD disc"
+msgstr "Kirjoita sisältö CD- tai DVD-levylle"
+
+#: ../burn-extension.c:202 ../cdburn.glade.h:14
+msgid "Write to Disc"
+msgstr "Kirjoita levylle"
+
+#: ../nautilus-burn-drive-selection.c:176
+msgid "Unnamed CDROM"
+msgstr "Nimetön CD-ROM"
+
+#: ../nautilus-burn-drive.c:1166
+#, c-format
+msgid "Unnamed SCSI Drive (%s)"
+msgstr "Nimetön SCSI-asema (%s)"
+
+#: ../nautilus-burn-drive.c:1735
+msgid "File image"
+msgstr "Vedostiedosto"
+
+#. This fits the "open64" and "open"-like messages
+#: ../nautilus-burn-recorder.c:396
+msgid "The recorder could not be accessed"
+msgstr "Kirjoittavan aseman käyttö ei onnistunut"
+
+#: ../nautilus-burn-recorder.c:399
+msgid "Not enough space available on the disc"
+msgstr "Levyllä ei ole tarpeeksi vapaata tilaa"
+
+#: ../nautilus-burn-recorder.c:402 ../nautilus-burn-recorder.c:405
+#: ../nautilus-burn-recorder.c:471
+msgid "The files selected did not fit on the CD"
+msgstr "Valitut tiedostot eivät mahtuneet CD:lle"
+
+#: ../nautilus-burn-recorder.c:413
+msgid "Unhandled error, aborting"
+msgstr "Käsittelemätön virhe, keskeytyy"
+
+#: ../nautilus-burn-recorder.c:458
+msgid "The CD has already been recorded"
+msgstr "CD on jo tallennettu"
+
+#: ../nautilus-burn-recorder.c:475
+msgid ""
+"All audio files must be stereo, 16-bit digital audio with 44100Hz samples"
+msgstr ""
+"Kaikkien äänitiedostojen täytyy olla stereona, 16-bittisenä digitaaliäänenä "
+"ja näytteistystaajuuden täytyy olla 44100 Hz "
+
+#: ../nautilus-burn-recorder.c:489
+msgid ""
+"The system is too slow to write the CD at this speed. Try a lower speed."
+msgstr ""
+"Järjestelmä on liian hidas, ja ei pysty kirjoittamaan CD:itä tällä "
+"nopeudella. Kokeile hitaampaa nopeutta."
+
+#: ../nautilus-burn-recorder.c:652
+msgid "You can only burn 99 tracks on one disc"
+msgstr "Yhdelle levylle mahtuu vain 99 raitaa"
+
+#: ../nautilus-burn-recorder.c:657
+msgid "Burning CD"
+msgstr "Tallennetaan CD:lle"
+
+#: ../nautilus-burn-recorder.c:1031
+msgid "Blanking CD"
+msgstr "Tyhjennetään CD:tä"
+
+#: ../cdburn.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: ../cdburn.glade.h:2
+msgid "<b>After Writing</b>"
+msgstr "<b>Kirjoittamisen jälkeen</b>"
+
+#: ../cdburn.glade.h:3
+msgid "<b>Information</b>"
+msgstr "<b>Tietoja</b>"
+
+#: ../cdburn.glade.h:4
+msgid "<b>Write Options</b>"
+msgstr "<b>Kirjoitusasetukset</b>"
+
+#: ../cdburn.glade.h:5
+msgid "<big><b>Writing files to disc progress</b></big>"
+msgstr "<big><b>Tiedostojen levylle kirjoittaminen meneillään</b></big>"
+
+#: ../cdburn.glade.h:6
+msgid "<i>Initializing...</i>"
+msgstr "<i>Käynnistyy...</i>"
+
+#: ../cdburn.glade.h:7
+msgid "Data size:"
+msgstr "Tietojen koko:"
+
+#: ../cdburn.glade.h:8
+msgid "Disc _name:"
+msgstr "Levyn _nimi:"
+
+#: ../cdburn.glade.h:9
+msgid "E_ject disc"
+msgstr "_Poista levy asemasta"
+
+#: ../cdburn.glade.h:10
+msgid "Label to identify disc"
+msgstr "Levyn tunnusnimike"
+
+#: ../cdburn.glade.h:11
+msgid "Select the speed to use for the write"
+msgstr "Valitse kirjoitusnopeus"
+
+#: ../cdburn.glade.h:12
+msgid ""
+"Selected files are to be written to a CD or DVD disc. This operation may "
+"take a long time, depending on data size and write speed."
+msgstr ""
+"Valitut tiedostot kirjoitetaan CD- tai DVD-levylle. Tämä voi kestää "
+"kauankin, tietojen määrästä ja kirjoitusnopeudesta riippuen."
+
+#: ../cdburn.glade.h:13
+msgid "Write _speed:"
+msgstr "Kirjoitus_nopeus:"
+
+#: ../cdburn.glade.h:15
+msgid "Writing Files to Disc Progress"
+msgstr "Tiedostojen levylle tallentumisen edistyminen"
+
+#: ../cdburn.glade.h:16
+msgid "_Dummy write"
+msgstr "_Testikirjoitus"
+
+#: ../cdburn.glade.h:17
+msgid "_Reuse these files for another disc"
+msgstr "_Säästä nämä tiedostot seuraavaa levyä varten"
+
+#: ../cdburn.glade.h:18
+msgid "_Write"
+msgstr "_Kirjoita"
+
+#: ../cdburn.glade.h:19
+msgid "_Write disc to:"
+msgstr "_Kirjoita levy tiedostoon:"
+
+#: ../make-iso.c:109 ../make-iso.c:773
+msgid "The operation was cancelled by the user."
+msgstr "Käyttäjä perui toiminnon."
+
+#: ../make-iso.c:291
+msgid "Disable Microsoft Windows compatibility?"
+msgstr "Poistetaanko Microsoft Windows -yhteensopivuus käytöstä?"
+
+#: ../make-iso.c:293
+msgid ""
+"Some files don't have a suitable name for a Windows-compatible CD.\n"
+"Do you want to continue with Windows compatibility disabled?"
+msgstr ""
+"Joidenkin tiedostojen nimet eivät ole sopivia Windows-yhteensopivalle CD:"
+"lle.\n"
+"Haluatko jatkaa ilman Windows-yhteensopivuutta?"
+
+#: ../make-iso.c:294
+msgid "Windows compatibility"
+msgstr "Windows-yhteensopivuus"
+
+#: ../make-iso.c:552 ../make-iso.c:562
+msgid "Incorrectly encoded string."
+msgstr "Merkkijonossa on virheellinen merkistö."
+
+#: ../make-iso.c:571
+msgid "There is no space left on the device."
+msgstr "Laitteella ei ole tarpeeksi vapaata tilaa."
+
+#: ../make-iso.c:581
+msgid "File too large for filesystem."
+msgstr "Tiedosto on liian suuri tiedostojärjestelmää varten."
+
+#: ../make-iso.c:661
+msgid "The label for the image is too long."
+msgstr "Levyvedoksen nimi on liian pitkä."
+
+#: ../make-iso.c:678
+#, c-format
+msgid "Unable to create temporary directory: %s."
+msgstr "Väliaikaisen hakemiston luominen epäonnistui: %s."
+
+#: ../make-iso.c:693
+#, c-format
+msgid "Unable to create temporary file: %s."
+msgstr "Väliaikaisen tiedoston luominen epäonnistui: %s."
+
+#: ../make-iso.c:709
+msgid "There are no files to write to disc."
+msgstr "Ei tiedostoja CD:lle kirjoitettavaksi."
+
+#: ../make-iso.c:755
+#, c-format
+msgid "Could not run sub process: %s."
+msgstr "Aliprosessin suorittaminen ei onnistunut: %s."
+
+#: ../make-iso.c:794
+#, c-format
+msgid ""
+"The selected location does not have enough space to store the disc image (%"
+"ld MiB needed)."
+msgstr ""
+"Valitussa kohteessa ei ole tarpeeksi tilaa levyvedoksen tallentamiseen "
+"(tarvitaan %ld MT)"
+
+#: ../make-iso.c:833
+msgid "Creating CD image"
+msgstr "Luodaan CD-levyvedos"
+
+#: ../make-iso.c:849
+#, c-format
+msgid "Command failed: %s"
+msgstr "Komento epäonnistui: %s"
+
+#: ../make-iso.c:900
+msgid "Unknown error"
+msgstr "Tuntematon virhe"
+
+#: ../make-iso.c:941
+msgid " (invalid Unicode)"
+msgstr " (virheellistä Unicodea)"
+
+#: ../make-iso.c:1029
+msgid "Not a valid CD image."
+msgstr "Ei ole kelvollinen CD-levyvedos."
+
+#: ../nautilus-cd-burner.c:251
+msgid "Preparing to write CD"
+msgstr "Valmistellaan CD:lle kirjoittamista"
+
+#: ../nautilus-cd-burner.c:253
+msgid "Preparing to write DVD"
+msgstr "Valmistellaan DVD:lle kirjoittamista"
+
+#: ../nautilus-cd-burner.c:258
+msgid "Writing CD"
+msgstr "Kirjoitetaan CD:tä"
+
+#: ../nautilus-cd-burner.c:260
+msgid "Writing DVD"
+msgstr "Kirjoitetaan DVD:tä"
+
+#: ../nautilus-cd-burner.c:265
+msgid "Fixating CD"
+msgstr "Viimeistellään CD:tä"
+
+#: ../nautilus-cd-burner.c:267
+msgid "Fixating DVD"
+msgstr "Viimeistellään DVD:tä"
+
+#: ../nautilus-cd-burner.c:272
+msgid "Erasing CD"
+msgstr "Tyhjennetään CD:tä"
+
+#: ../nautilus-cd-burner.c:274
+msgid "Erasing DVD"
+msgstr "Tyhjennetään DVD:tä"
+
+#: ../nautilus-cd-burner.c:305
+msgid "Please make sure another application is not using the drive."
+msgstr "Varmista ettei mikään muu sovellus käytä levyä."
+
+#: ../nautilus-cd-burner.c:306
+msgid "Drive is busy"
+msgstr "Asema on käytössä"
+
+#: ../nautilus-cd-burner.c:308
+#, c-format
+msgid ""
+"Please put a rewritable or blank disc, with at least %d MiB free, into the "
+"drive."
+msgstr ""
+"Laita asemaan tyhjä tai uudelleenkirjoitettava levy, jolla on vähintään %d "
+"MT tilaa."
+
+#: ../nautilus-cd-burner.c:310
+msgid "Insert rewritable or blank disc"
+msgstr "Laita tyhjä tai uudelleenkirjoitettava levy asemaan"
+
+#: ../nautilus-cd-burner.c:312
+#, c-format
+msgid "Please put a blank disc, with at least %d MiB free, into the drive."
+msgstr "Laita asemaan tyhjä levy, jolla on vähintään %d MT tilaa."
+
+#: ../nautilus-cd-burner.c:314
+msgid "Insert blank disc"
+msgstr "Laita tyhjä levy asemaan"
+
+#: ../nautilus-cd-burner.c:316
+#, c-format
+msgid ""
+"Please replace the disc in the drive with a rewritable or blank disc, with "
+"at least %d MiB free."
+msgstr ""
+"Vaihda asemassa oleva levy tyhjään tai uudelleenkirjoitettavaan levyyn, "
+"jolla on vähintään %d MT tilaa."
+
+#: ../nautilus-cd-burner.c:318
+msgid "Reload rewritable or blank disc"
+msgstr "Laita uudelleenkirjoitettava tai tyhjä levy uudelleen asemaan"
+
+#: ../nautilus-cd-burner.c:320
+#, c-format
+msgid ""
+"Please replace the disc in the drive with a blank disc, with at least %d MiB "
+"free."
+msgstr ""
+"Vaihda asemassa oleva levy tyhjään levyyn, jolla on vähintään %d MT tilaa."
+
+#: ../nautilus-cd-burner.c:322
+msgid "Reload blank disc"
+msgstr "Laita tyhjä levy uudelleen asemaan"
+
+#: ../nautilus-cd-burner.c:330
+msgid "Retry disc"
+msgstr "Kokeile levyä uudelleen"
+
+#: ../nautilus-cd-burner.c:368
+msgid "The inserted disc was already written to."
+msgstr "Asemaan laitetulle levylle on jo kirjoitettu."
+
+#: ../nautilus-cd-burner.c:369
+msgid "Do you want to insert another disc, or erase this one?"
+msgstr "Haluatko antaa toisen levyn vai tyhjentää tämän?"
+
+#: ../nautilus-cd-burner.c:371
+msgid "Insert another disc"
+msgstr "Laita toinen levy asemaan"
+
+#: ../nautilus-cd-burner.c:372
+msgid "Erase this disc"
+msgstr "Tyhjennä tämä levy"
+
+#: ../nautilus-cd-burner.c:387
+msgid "Disc writing error details"
+msgstr "Levyn kirjoitusvirheen lisätiedot"
+
+#: ../nautilus-cd-burner.c:393
+msgid "Detailed error output from cdrecord:"
+msgstr "Yksityiskohtainen cdrecordin virhetuloste:"
+
+#: ../nautilus-cd-burner.c:434
+#, c-format
+msgid ""
+"There was an error writing to the CD:\n"
+"%s"
+msgstr ""
+"CD:lle kirjoittamisessa tapahtui virhe:\n"
+"%s"
+
+#: ../nautilus-cd-burner.c:435
+msgid "There was an error writing to the CD"
+msgstr "CD:lle kirjoittamisessa tapahtui virhe"
+
+#: ../nautilus-cd-burner.c:436
+msgid "Error writing to CD"
+msgstr "Virhe CD:lle kirjoittamisessa"
+
+#: ../nautilus-cd-burner.c:442
+msgid "_Details"
+msgstr "_Lisätiedot"
+
+#: ../nautilus-cd-burner.c:553
+#, c-format
+msgid "A file named \"%s\" already exists.  Do you want to overwrite it?"
+msgstr "Tiedosto nimeltään \"%s\" on jo olemassa. Haluatko korvata sen?"
+
+#: ../nautilus-cd-burner.c:555
+msgid "Overwrite existing file?"
+msgstr "Korvataanko olemassa oleva tiedosto?"
+
+#: ../nautilus-cd-burner.c:564
+msgid "_Overwrite"
+msgstr "_Korvaa"
+
+#: ../nautilus-cd-burner.c:583
+msgid "Choose a filename for the cdrom image"
+msgstr "Valitse CD-ROM-vedostiedoston tiedostonimi"
+
+#: ../nautilus-cd-burner.c:771
+#, c-format
+msgid "You do not have permissions to overwrite that file (%s)."
+msgstr "Tiedoston korvaamiseen ei ole oikeuksia (%s)."
+
+#: ../nautilus-cd-burner.c:772 ../nautilus-cd-burner.c:785
+#: ../nautilus-cd-burner.c:853
+msgid "File image creation failed"
+msgstr "Tiedostovedoksen luonti epäonnistui"
+
+#: ../nautilus-cd-burner.c:784
+#, c-format
+msgid "You do not have permissions to create that file (%s)."
+msgstr "Tiedoston luomiseen ei ole oikeuksia (%s)."
+
+#: ../nautilus-cd-burner.c:862
+#, c-format
+msgid "Completed writing %s"
+msgstr "Kirjoitus valmis: %s"
+
+#: ../nautilus-cd-burner.c:927
+msgid "Complete"
+msgstr "Valmis"
+
+#: ../nautilus-cd-burner.c:988
+msgid "Maximum possible"
+msgstr "Suurin mahdollinen"
+
+#: ../nautilus-cd-burner.c:1074
+#, c-format
+msgid "%d MiB"
+msgstr "%d MT"
+
+#.
+#. translators: see strftime man page for meaning of %b, %d and %Y
+#. the maximum length for this field is 32 bytes
+#.
+#: ../nautilus-cd-burner.c:1102
+msgid "Personal Data, %b %d, %Y"
+msgstr "Omia tietoja, %e. %Bta %Y"
+
+#: ../nautilus-cd-burner.c:1137
+msgid "Interrupt writing files to disc?"
+msgstr "Keskeytä tiedostojen kirjoitus levylle?"
+
+#: ../nautilus-cd-burner.c:1138
+msgid ""
+"Are you sure you want to interrupt the disc write operation? Some optical "
+"media drives may require that you restart the computer to get them working "
+"again."
+msgstr ""
+"Haluatko varmasti keskeyttää levyn kirjoittamisen? Eräät optiset levyasemat "
+"saattavat toimia tämän jälkeen vasta, kun tietokone on käynnistetty "
+"uudelleen."
+
+#: ../nautilus-cd-burner.c:1144 ../nautilus-cd-burner.c:1293
+msgid "Continue"
+msgstr "Jatka"
+
+#: ../nautilus-cd-burner.c:1145
+msgid "Interrupt"
+msgstr "Keskeytä"
+
+#: ../nautilus-cd-burner.c:1199
+#, c-format
+msgid "There was a problem displaying the help contents: %s."
+msgstr "Ohjeiden sisällön näyttämisessä oli ongelma: %s."
+
+#: ../nautilus-cd-burner.c:1200
+msgid "Cannot display help"
+msgstr "Ohjetta ei voi näyttää"
+
+#: ../nautilus-cd-burner.c:1239
+msgid "Too many parameters"
+msgstr "Liian monta parametria"
+
+#: ../nautilus-cd-burner.c:1240
+msgid "Too many parameters were passed to the application."
+msgstr "Sovellukselle annettiin liian monta parametria"
+
+#: ../nautilus-cd-burner.c:1265
+#, c-format
+msgid "The file '%s' is not a valid CD image."
+msgstr "Tiedosto \"%s\" ei ole kelvollinen CD-levyvedos."
+
+#: ../nautilus-cd-burner.c:1288
+msgid "Create disc containing only CD images?"
+msgstr "Luodaanko levy, joka sisältää vain CD-levyvedoksia?"
+
+#: ../nautilus-cd-burner.c:1289
+msgid ""
+"It appears that the disc, when created, will contain only CD images.  Do you "
+"want to continue and write those to the disc?"
+msgstr ""
+"Vaikuttaa, että levy sisältäisi tallentamisen pelkkiä vain CD-"
+"levyvedostiedostoja. Haluatko tallentaa ne levylle?"
+
+#: ../nautilus-cd-burner.c:1307
+#, c-format
+msgid ""
+"The file '%s' is unreadable.  Do you wish to skip this file and continue?"
+msgstr ""
+"Tiedostoa \"%s\" ei voi lukea. Haluatko sivuuttaa tämän tiedoston ja jatkaa?"
+
+#: ../nautilus-cd-burner.c:1310
+msgid "Skip unreadable file?"
+msgstr "Sivuutetaanko lukukelvoton tiedosto?"
+
+#: ../nautilus-cd-burner.c:1315
+msgid "Skip"
+msgstr "Sivuuta"
+
+#: ../nautilus-cd-burner.c:1315
+msgid "Skip All"
+msgstr "Sivuuta kaikki"
+
+#: ../nautilus-cd-burner.c:1336
+msgid "No files selected"
+msgstr "Et valinnut tiedostoja"
+
+#: ../nautilus-cd-burner.c:1337
+msgid ""
+"You need to copy the files you want to write to disc to the CD/DVD Creator "
+"window. Would you like to open it now?"
+msgstr ""
+"Levylle kirjoitettavat tiedostot tulee kopioida CD/DVD-luontityökalun "
+"ikkunaan. Haluatko avata sen nyt?"
+
+#: ../nautilus-cd-burner.c:1340
+msgid "Open CD/DVD Creator"
+msgstr "Avaa CD/DVD-luontityökalu"
+
+#: ../ncb.schemas.in.h:1
+msgid "Default burn speed"
+msgstr "Oletusarvoinen kirjoitusnopeus"
+
+#: ../ncb.schemas.in.h:2
+msgid "Default speed at which the media will be written."
+msgstr "Oletusarvoinen nopeus, jolla taltiolle kirjoitetaan."
+
+#: ../ncb.schemas.in.h:3
+msgid "Directory for the temporary ISO images"
+msgstr "Kansio väliaikaisille ISO-vedostiedostoille"
+
+#: ../ncb.schemas.in.h:4
+msgid ""
+"Directory used for the temporary ISO images, leave blank to use the default "
+"system temporary directory."
+msgstr ""
+"Kansio, johon väliaikaiset ISO-vedostiedostot tallentuvat. Jos ei annettu, "
+"käytetään järjestelmän väliaikaiskansiota."
+
+#: ../ncb.schemas.in.h:5
+msgid "Enable Burnproof option"
+msgstr "Käytä Burnproff-ominaisuutta"
+
+#: ../ncb.schemas.in.h:6
+msgid "Enable debug"
+msgstr "Etsi vikoja"
+
+#: ../ncb.schemas.in.h:7
+msgid "Enable overburn"
+msgstr "Salli lopun yli kirjoitus"
+
+#: ../ncb.schemas.in.h:8
+msgid "Whether to allow the data to exceed the size of the physical medium."
+msgstr "Voiko datan koko ylittää tallennusvälineen koon"
+
+#: ../ncb.schemas.in.h:9
+msgid "Whether to enable the debugging for CD Recording."
+msgstr "Etsitäänkö CD-kirjoittamisesta vikoja"
+
+#: ../ncb.schemas.in.h:10
+msgid "Whether to use the Burnproof option available on some recorders."
+msgstr "Käytetäänkö eräiden levyasemien Burnproof-ominaisuutta."
+

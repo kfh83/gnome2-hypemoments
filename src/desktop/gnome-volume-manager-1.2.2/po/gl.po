@@ -1,0 +1,263 @@
+# translation of gnome-volume-manager to Galician
+# Copyright (C) 2004 Ignacio Casal Quinteiro.
+# Ignacio Casal Quinteiro <adorador_del_heavy@hotmail.com>, 2004.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-volume-manager\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-09-25 03:56+0200\n"
+"PO-Revision-Date: 2004-09-27 17:36+0200\n"
+"Last-Translator: Ignacio Casal Quinteiro <adorador_del_heavy@hotmail.com>\n"
+"Language-Team: Galician <proxecto@trasno.net>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.3.1\n"
+
+#: gnome-volume-manager.schemas.in.h:1
+msgid "':' delimited list of paths to check for autorun binaries and scripts."
+msgstr "Lista de rutas delimitadas por ':' para buscar binarios executables e scripts."
+
+#: gnome-volume-manager.schemas.in.h:2
+msgid "Automount removable drives"
+msgstr "Montar automaticamente unidades extraíbles"
+
+#: gnome-volume-manager.schemas.in.h:3
+msgid "Automount removable media"
+msgstr "Montar automaticamente soportes extraíbles"
+
+#: gnome-volume-manager.schemas.in.h:4
+msgid "Autorun nautilus"
+msgstr "Autoexecutar nautilus"
+
+#: gnome-volume-manager.schemas.in.h:5
+msgid "Autorun path"
+msgstr "Ruta de autoexecución"
+
+#: gnome-volume-manager.schemas.in.h:6
+msgid "CD burn command"
+msgstr "Comando de gravación de CDs"
+
+#: gnome-volume-manager.schemas.in.h:7
+msgid "CD play command"
+msgstr "Comando de reprodución de CDs"
+
+#: gnome-volume-manager.schemas.in.h:8
+msgid ""
+"Command to run when a digital camera is connected or media from a digital "
+"camera is inserted."
+msgstr "Comando que se executa cando se insire unha cámara dixital ou un soporte de cámara dixital."
+
+#: gnome-volume-manager.schemas.in.h:9
+msgid "Command to run when a video DVD is inserted."
+msgstr "Comando que se executa cando se insire un DVD."
+
+#: gnome-volume-manager.schemas.in.h:10
+msgid "Command to run when an audio CD is inserted."
+msgstr "Comando que se executa cando se insire un CD de audio."
+
+#: gnome-volume-manager.schemas.in.h:11
+msgid "Command to run when an empty CD is inserted."
+msgstr "Comando que se executa cando se insire un CD en branco."
+
+#: gnome-volume-manager.schemas.in.h:12
+msgid "Command to run when the eject button on a optical drive is pressed."
+msgstr "Comando que se executa cando se preme no botón de expulsión na unidade óptica."
+
+#: gnome-volume-manager.schemas.in.h:13
+msgid "DVD play command"
+msgstr "Comando de reprodución de DVDs"
+
+#: gnome-volume-manager.schemas.in.h:14
+msgid "Eject command"
+msgstr "Comando de expulsión"
+
+#: gnome-volume-manager.schemas.in.h:15
+msgid "Open nautilus on removeable media insert."
+msgstr "Abrir nautilus ao inserir soportes extraíbles."
+
+#: gnome-volume-manager.schemas.in.h:16
+msgid "Perform autorun"
+msgstr "Realizar execución automática"
+
+#: gnome-volume-manager.schemas.in.h:17
+msgid "Photo management command"
+msgstr "Comando de xestión de fotos"
+
+#: gnome-volume-manager.schemas.in.h:18
+msgid "Play inserted audio CD's"
+msgstr "Reproducir CDs de audio ao inserilos"
+
+#: gnome-volume-manager.schemas.in.h:19
+msgid "Play inserted video DVDs"
+msgstr "Reproducir DVDs ao inserilos"
+
+#: gnome-volume-manager.schemas.in.h:20
+msgid "Run CD burn command"
+msgstr "Executar o comando de gravación de CDs"
+
+#: gnome-volume-manager.schemas.in.h:21
+msgid "Run photo management command"
+msgstr "Executar o comando de xestión de fotos"
+
+#: gnome-volume-manager.schemas.in.h:22
+msgid ""
+"Whether autorun programs (binaries and scripts located in 'autorun_path') "
+"are run on newly mounted media."
+msgstr "Indica se debe lanzar os programas de autoexecución (binarios e scripts ubicados no 'autorun_path') nos medios recén montados."
+
+#: gnome-volume-manager.schemas.in.h:23
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"drives when they are inserted."
+msgstr "Indica se gnome-volume-manager debe automontar as unidades de almacenamento extraíbles cando se insiren."
+
+#: gnome-volume-manager.schemas.in.h:24
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"media when they are inserted."
+msgstr "Indica se gnome-volume-manager debe automontar os soportes de almacenamento cando se insiren."
+
+#: gnome-volume-manager.schemas.in.h:25
+msgid ""
+"Whether, when a blank CD is inserted, gnome-volume-manager should run "
+"'autoburn_cdr_command'."
+msgstr "Indica se cando se insira un CD en branco, gnome-volume-manager debe executar o comando 'autoburn_cdr_command'."
+
+#: gnome-volume-manager.schemas.in.h:26
+msgid ""
+"Whether, when a digital camera is connected or media from a digital camera "
+"is inserted, gnome-volume-manager should run 'autophoto_command'."
+msgstr "Indica se ao conectar unha cámara dixital ou un soporte dunha cámara dixital, gnome-volume-manager debe executar o comando 'autophoto_command'."
+
+#: gnome-volume-manager.schemas.in.h:27
+msgid ""
+"Whether, when a video DVD is inserted, gnome-volume-manager should run "
+"'autoplay_dvd_command'."
+msgstr "Indica se cando se insire un DVD, gnome-volume-manager debe executar o comando 'autoplay_dvd_command'."
+
+#: gnome-volume-manager.schemas.in.h:28
+msgid ""
+"Whether, when an audio CD is inserted, gnome-volume-manager should run "
+"'autoplay_cda_command'."
+msgstr "Indica se cando se insire un CD de audio, gnome-volume-manager debe executar o comando 'autoplay_cda_command'."
+
+#: gnome-volume-properties.desktop.in.h:1
+msgid "Configure Management of Removable Devices"
+msgstr "Configurar a xestión de dispositivos extraíbles"
+
+#: gnome-volume-properties.desktop.in.h:2
+msgid "Removable Storage"
+msgstr "Almacenamento extraíble"
+
+#: gnome-volume-properties.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: gnome-volume-properties.glade.h:2
+msgid " Perform action on _blank CDs when inserted"
+msgstr " Realizar esta acción ao inserir un CD en _branco"
+
+#: gnome-volume-properties.glade.h:3
+msgid "*"
+msgstr "*"
+
+#: gnome-volume-properties.glade.h:4
+msgid "<b>Audio CDs</b>"
+msgstr "<b>CDs de Audio</b>"
+
+#: gnome-volume-properties.glade.h:5
+msgid "<b>Blank CDs</b>"
+msgstr "<b>CDs en branco</b>"
+
+#: gnome-volume-properties.glade.h:6
+msgid "<b>DVD Videos</b>"
+msgstr "<b>Vídeos DVD</b>"
+
+#: gnome-volume-properties.glade.h:7
+msgid "<b>Digital Camera</b>"
+msgstr "<b>Cámara dixital</b>"
+
+#: gnome-volume-properties.glade.h:8
+msgid "<b>Removable Storage</b>"
+msgstr "<b>Almacenamento extraíble</b>"
+
+#: gnome-volume-properties.glade.h:9
+msgid "Browse _removable media when inserted"
+msgstr "Examinar sopo_rtes extraíbles cando se insiren"
+
+#: gnome-volume-properties.glade.h:10
+msgid "Command:"
+msgstr "Comando:"
+
+#: gnome-volume-properties.glade.h:11
+msgid "Drives and Media Preferences"
+msgstr "Preferencias de unidades e soportes"
+
+#: gnome-volume-properties.glade.h:12
+msgid "Import digital _photo albums when connected"
+msgstr "Importar álbumes de _fotos dixitais ao conectarse"
+
+#: gnome-volume-properties.glade.h:13
+msgid "Mount removable media when _inserted"
+msgstr "Montar soportes extraíbles ao _inserilos"
+
+#: gnome-volume-properties.glade.h:14
+msgid "Play DVD Videos when inserted"
+msgstr "Reproducir vídeos DVD ao inserilos"
+
+#: gnome-volume-properties.glade.h:15
+msgid "Play _DVD Videos when inserted"
+msgstr "Reproducir vídeos _DVD ao inserilos"
+
+#: gnome-volume-properties.glade.h:16
+msgid "Play a_udio CDs when inserted"
+msgstr "Reproducir CDs de a_udio ao inserilos"
+
+#: gnome-volume-properties.glade.h:17
+msgid "Play audio CDs when inserted"
+msgstr "Reproducir CDs de audio ao inserilos"
+
+#: gnome-volume-properties.glade.h:18
+msgid "_Auto-run programs on new drives and media"
+msgstr "_Auto executar programas nos soportes e unidades novas"
+
+#: gnome-volume-properties.glade.h:19
+msgid "_Mount removable drives when hot-plugged"
+msgstr "_Montar unidades extraíbles ao enchufalos en quente"
+
+#: src/manager.c:230
+#, c-format
+msgid "Do you want to run %s?"
+msgstr "Quere executar %s?"
+
+#: src/manager.c:318 src/manager.c:361
+msgid "_Import"
+msgstr "_Importar"
+
+#: src/manager.c:551
+msgid "_Play"
+msgstr "_Reproducir"
+
+#: src/manager.c:552
+msgid "_Browse"
+msgstr "_Examinar"
+
+#: src/properties.c:187
+#, c-format
+msgid ""
+"Error starting gnome-volume-manager daemon:\n"
+"%s"
+msgstr ""
+"Erro iniciando o daemon gnome-volume-manager:\n"
+"%s"
+
+#: src/properties.c:400
+msgid "Could not load the main interface"
+msgstr "Non se puido cargar a interface principal"
+
+#: src/properties.c:402
+msgid "Please make sure that the volume manager is properly installed"
+msgstr "Asegúrese de que o xestor de volume está instalado apropiadamente"
+

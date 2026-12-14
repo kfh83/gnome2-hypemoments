@@ -1,0 +1,66 @@
+/* $Id: druid.hg,v 1.11 2002/06/22 19:06:46 murrayc Exp $ */
+
+
+/* druid.hg
+ * 
+ * Copyright (C) 1999 The Gtk-- Development Team
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Library General Public
+ * License as published by the Free Software Foundation; either
+ * version 2 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Library General Public License for more details.
+ *
+ * You should have received a copy of the GNU Library General Public
+ * License along with this library; if not, write to the Free
+ * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ */
+
+#include <gtkmm/container.h>
+#include <libgnomeuimm/druid-page.h>
+#include <libgnomeui/gnome-druid.h>
+
+namespace Gnome
+{
+
+namespace UI
+{
+
+_DEFS(libgnomeuimm,libgnomeui)
+_PINCLUDE(gtkmm/private/container_p.h)
+
+class Druid : public Gtk::Container
+{
+  _CLASS_GTKOBJECT(Druid, GnomeDruid, GNOME_DRUID, Gtk::Container, GtkContainer)
+  _IGNORE(gnome_druid_new_with_window, gnome_druid_construct_with_window)
+public:
+  typedef DruidPage Page;
+
+  _CTOR_DEFAULT
+
+  _WRAP_METHOD(void set_buttons_sensitive(bool back_sensitive, bool next_sensitive, bool cancel_sensitive, bool help_sensitive), gnome_druid_set_buttons_sensitive)
+  _WRAP_METHOD(void set_show_finish(bool show_finish = true), gnome_druid_set_show_finish)
+  _WRAP_METHOD(void set_show_help(bool show_help = true), gnome_druid_set_show_help)
+
+  _WRAP_METHOD(void prepend_page(const DruidPage &page), gnome_druid_prepend_page)
+  _WRAP_METHOD(void insert_page(const DruidPage &back_page, const DruidPage &page), gnome_druid_insert_page)
+  _WRAP_METHOD(void append_page(const DruidPage &page), gnome_druid_append_page)
+  _WRAP_METHOD(void set_page(const DruidPage &page), gnome_druid_set_page)
+
+
+  _WRAP_SIGNAL(void cancel(), "cancel");
+  _WRAP_SIGNAL(void help(), "help");
+
+  _WRAP_PROPERTY("show_finish", bool)
+  _WRAP_PROPERTY("show_help", bool)
+};
+
+} /* namespace UI */
+} /* namespace Gnome */
+
+
+

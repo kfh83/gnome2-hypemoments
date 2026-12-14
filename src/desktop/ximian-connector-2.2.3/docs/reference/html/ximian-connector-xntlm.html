@@ -1,0 +1,227 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>xntlm</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual">
+<link rel="up" href="ch05.html" title="libxntlm API reference">
+<link rel="prev" href="ch05.html" title="libxntlm API reference">
+<link rel="next" href="ximian-connector-xntlm-des.html" title="xntlm-des">
+<meta name="generator" content="GTK-Doc V1.3 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="chapter" href="ch02.html" title="Implementation of Connector Features">
+<link rel="chapter" href="ch03.html" title="libexchange public API reference">
+<link rel="chapter" href="ch04.html" title="libexchange private API reference">
+<link rel="chapter" href="ch05.html" title="libxntlm API reference">
+<link rel="chapter" href="ch06.html" title="libexchange vaporware API reference">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="ch05.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch05.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual</th>
+<td><a accesskey="n" href="ximian-connector-xntlm-des.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="ximian-connector-xntlm"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">xntlm</span></h2>
+<p>xntlm &#8212; Microsoft NTLM Authentication</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a>* <a href="ximian-connector-xntlm.html#xntlm-negotiate">xntlm_negotiate</a>                 (void);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ximian-connector-xntlm.html#xntlm-parse-challenge">xntlm_parse_challenge</a>           (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> challenge,
+                                             int len,
+                                             char **nonce,
+                                             char **nt_domain,
+                                             char **w2k_domain);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a>* <a href="ximian-connector-xntlm.html#xntlm-authenticate">xntlm_authenticate</a>              (const char *nonce,
+                                             const char *domain,
+                                             const char *user,
+                                             const char *password,
+                                             const char *workstation);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2599142"></a><h2>Description</h2>
+<p>
+These functions are the main interface to the xntlm library.
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2599154"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2599160"></a><h3>
+<a name="xntlm-negotiate"></a>xntlm_negotiate ()</h3>
+<a class="indexterm" name="id2599170"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a>* xntlm_negotiate                 (void);</pre>
+<p>
+Creates an NTLM Type 1 (Negotiate) message</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the message
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2599209"></a><h3>
+<a name="xntlm-parse-challenge"></a>xntlm_parse_challenge ()</h3>
+<a class="indexterm" name="id2599218"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    xntlm_parse_challenge           (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> challenge,
+                                             int len,
+                                             char **nonce,
+                                             char **nt_domain,
+                                             char **w2k_domain);</pre>
+<p>
+Attempts to parse the challenge in <em class="parameter"><code>challenge</code></em>. If <em class="parameter"><code>nonce</code></em> is
+non-<code class="literal">NULL</code>, the 8-byte nonce from <em class="parameter"><code>challenge</code></em> will be returned in it.
+Likewise, if <em class="parameter"><code>nt_domain</code></em> and/or <em class="parameter"><code>w2k_domain</code></em> are non-<code class="literal">NULL</code>, the
+server's domain names will be returned in them. The strings
+returned must be freed with <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Memory-Allocation.html#g-free"
+><code class="function">g_free()</code></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>challenge</code></em>&#160;:</span></td>
+<td> buffer containing an NTLM Type 2 (Challenge) message
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>len</code></em>&#160;:</span></td>
+<td> the length of <em class="parameter"><code>challenge</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>nonce</code></em>&#160;:</span></td>
+<td> return variable for the challenge nonce, or <code class="literal">NULL</code>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>nt_domain</code></em>&#160;:</span></td>
+<td> return variable for the server NT domain, or <code class="literal">NULL</code>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>w2k_domain</code></em>&#160;:</span></td>
+<td> return variable for the server W2k domain, or <code class="literal">NULL</code>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <code class="literal">TRUE</code> if the challenge could be parsed,
+<code class="literal">FALSE</code> otherwise.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2597214"></a><h3>
+<a name="xntlm-authenticate"></a>xntlm_authenticate ()</h3>
+<a class="indexterm" name="id2597224"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a>* xntlm_authenticate              (const char *nonce,
+                                             const char *domain,
+                                             const char *user,
+                                             const char *password,
+                                             const char *workstation);</pre>
+<p>
+Generates an NTLM Type 3 (Authenticate) message from the given
+data. <em class="parameter"><code>workstation</code></em> is provided for completeness, but can basically
+always be left <code class="literal">NULL</code>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>nonce</code></em>&#160;:</span></td>
+<td> the nonce from an NTLM Type 2 (Challenge) message
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>domain</code></em>&#160;:</span></td>
+<td> the NT domain to authenticate against
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user</code></em>&#160;:</span></td>
+<td> the name of the user in <em class="parameter"><code>domain</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>password</code></em>&#160;:</span></td>
+<td> <em class="parameter"><code>user</code></em>'s password
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>workstation</code></em>&#160;:</span></td>
+<td> the name of the local workstation authenticated
+against, or <code class="literal">NULL</code>.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the NTLM Type 3 message
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="ch05.html"><b>&lt;&lt;&#160;libxntlm API reference</b></a></td>
+<td align="right"><a accesskey="n" href="ximian-connector-xntlm-des.html"><b>xntlm-des&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

@@ -1,0 +1,355 @@
+# Lithuanian translation of gnome-volume-manager.
+# Copyright (C) 2004-2005 Free Software Foundation, Inc.
+# This file is distributed under the same license as the gnome-volume-manager package.
+# Žygimantas Beručka <uid0@akl.lt>, 2004-2005.
+# 
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-volume-manager HEAD\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-04-05 03:24+0300\n"
+"PO-Revision-Date: 2005-04-05 03:25+0300\n"
+"Last-Translator: Žygimantas Beručka <uid0@akl.lt>\n"
+"Language-Team: Lithuanian <komp_lt@konferencijos.lt>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../gnome-volume-manager.schemas.in.h:1
+msgid "':' delimited list of paths to check for autorun binaries and scripts."
+msgstr ""
+"':' atskirtų kelių sąrašas, kuriuose ieškoti auto paleidžiamų dvejetainių "
+"bylų ar skriptų."
+
+#: ../gnome-volume-manager.schemas.in.h:2
+msgid "Automount removable drives"
+msgstr "Automatiškai prijungti išimamus diskus"
+
+#: ../gnome-volume-manager.schemas.in.h:3
+msgid "Automount removable media"
+msgstr "Automatiškai prijungti išimamas laikmenas"
+
+#: ../gnome-volume-manager.schemas.in.h:4
+msgid "Autorun nautilus"
+msgstr "Automatiškai paleisti Nautilus"
+
+#: ../gnome-volume-manager.schemas.in.h:5
+msgid "Autorun path"
+msgstr "Autopaleidimo kelias"
+
+#: ../gnome-volume-manager.schemas.in.h:6
+msgid "CD burn command"
+msgstr "CD rašymo komanda"
+
+#: ../gnome-volume-manager.schemas.in.h:7
+msgid "CD play command"
+msgstr "CD grojimo komanda"
+
+#: ../gnome-volume-manager.schemas.in.h:8
+msgid ""
+"Command to run when a digital camera is connected or media from a digital "
+"camera is inserted."
+msgstr ""
+"Komanda, įvykdoma prijungus skaitmeninę kamerą arba įdėjus skaitmeninės "
+"kameros kaupiklį."
+
+#: ../gnome-volume-manager.schemas.in.h:9
+msgid "Command to run when a video DVD is inserted."
+msgstr "Komanda, įvykdoma įdėjus video DVD."
+
+#: ../gnome-volume-manager.schemas.in.h:10
+msgid "Command to run when an audio CD is inserted."
+msgstr "Komanda, įvykdoma įdėjus audio CD."
+
+#: ../gnome-volume-manager.schemas.in.h:11
+msgid "Command to run when an empty CD is inserted."
+msgstr "Komanda, įvykdoma įdėjus tuščią CD."
+
+#: ../gnome-volume-manager.schemas.in.h:12
+msgid "Command to run when the eject button on a optical drive is pressed."
+msgstr "Komanda, įvykdoma paspaudus išėmimo mygtuką ant optinių įrenginių."
+
+#: ../gnome-volume-manager.schemas.in.h:13
+msgid "DVD play command"
+msgstr "DVD grojimo komanda"
+
+#: ../gnome-volume-manager.schemas.in.h:14
+msgid "Eject command"
+msgstr "Išėmimo komanda"
+
+#: ../gnome-volume-manager.schemas.in.h:15
+msgid "Open nautilus on removeable media insert."
+msgstr "Atidaryti Nautilus, kai įdedamos naujos laikmenos."
+
+#: ../gnome-volume-manager.schemas.in.h:16
+msgid "Perform autorun"
+msgstr "Vykdyti auto paleidimą"
+
+#: ../gnome-volume-manager.schemas.in.h:17
+msgid "Photo management command"
+msgstr "Fotografijų tvarkymo komanda"
+
+#: ../gnome-volume-manager.schemas.in.h:18
+msgid "Play inserted audio CD's"
+msgstr "Groti įdėtus audio CD"
+
+#: ../gnome-volume-manager.schemas.in.h:19
+msgid "Play inserted video DVDs"
+msgstr "Groti įdėtus video DVD"
+
+#: ../gnome-volume-manager.schemas.in.h:20
+msgid "Run CD burn command"
+msgstr "Paleisti CD rašymo komandą"
+
+#: ../gnome-volume-manager.schemas.in.h:21
+msgid "Run photo management command"
+msgstr "Paleisti fotografijų tvarkymo komandą"
+
+#: ../gnome-volume-manager.schemas.in.h:22
+msgid ""
+"Whether autorun programs (binaries and scripts located in 'autorun_path') "
+"are run on newly mounted media."
+msgstr ""
+"Ar automatiškai paleisti programas (dvejetaines bylas arba skriptus esančius "
+"'autorun_path') naujai prijungtose laikmenose."
+
+#: ../gnome-volume-manager.schemas.in.h:23
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"drives when they are inserted."
+msgstr ""
+"Ar gnome-volume-manager turėtų automatiškai prijungti išimamus diskinius "
+"kaupiklius, juos įdėjus."
+
+#: ../gnome-volume-manager.schemas.in.h:24
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"media when they are inserted."
+msgstr ""
+"Ar gnome-volume-manager turėtų automatiškai prijungti išimamas laimenas, jas "
+"įdėjus."
+
+#: ../gnome-volume-manager.schemas.in.h:25
+msgid ""
+"Whether, when a blank CD is inserted, gnome-volume-manager should run "
+"'autoburn_cdr_command'."
+msgstr ""
+"Ar gnome-volume-manager turėtų paleisti 'autoburn_cdr_command', kai įdedamas "
+"tuščias CD."
+
+#: ../gnome-volume-manager.schemas.in.h:26
+msgid ""
+"Whether, when a digital camera is connected or media from a digital camera "
+"is inserted, gnome-volume-manager should run 'autophoto_command'."
+msgstr ""
+"Ar gnome-volume-manager turėtų paleisti 'autophoto_command', kai prijungiama "
+"skaitmeninė kamera arba įdedamas kaupiklis iš skaitmeninės kameros."
+
+#: ../gnome-volume-manager.schemas.in.h:27
+msgid ""
+"Whether, when a video DVD is inserted, gnome-volume-manager should run "
+"'autoplay_dvd_command'."
+msgstr ""
+"Ar gnome-volume-manager turėtų paleisti 'autoplay_dvd_command', įdėjus video "
+"DVD."
+
+#: ../gnome-volume-manager.schemas.in.h:28
+msgid ""
+"Whether, when an audio CD is inserted, gnome-volume-manager should run "
+"'autoplay_cda_command'."
+msgstr ""
+"Ar gnome-volume-manager turėtų paleisti 'autoplay_cda_command', įdėjus audio "
+"CD."
+
+#: ../gnome-volume-properties.desktop.in.h:1
+msgid "Configure management of removable drives and media"
+msgstr "Konfigūruoti išimamų diskų ir laikmenų valdymą"
+
+#: ../gnome-volume-properties.desktop.in.h:2
+msgid "Removable Drives and Media"
+msgstr "Išimami diskai ir laikmenos"
+
+#: ../gnome-volume-properties.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: ../gnome-volume-properties.glade.h:2
+msgid "*"
+msgstr "*"
+
+#: ../gnome-volume-properties.glade.h:3
+msgid "<b>Audio CD Discs</b>"
+msgstr "<b>Muzikiniai diskai</b>"
+
+#: ../gnome-volume-properties.glade.h:4
+msgid "<b>Blank CD and DVD Discs</b>"
+msgstr "<b>Tušti CD ir DVD diskai</b>"
+
+#: ../gnome-volume-properties.glade.h:5
+msgid "<b>Digital Camera</b>"
+msgstr "<b>Skaitmeninis fotoaparatas</b>"
+
+#: ../gnome-volume-properties.glade.h:6
+msgid "<b>Removable Storage</b>"
+msgstr "<b>Išimamos laikmenos</b>"
+
+#: ../gnome-volume-properties.glade.h:7
+msgid "<b>Video DVD Discs</b>"
+msgstr "<b>DVD video diskai</b>"
+
+#: ../gnome-volume-properties.glade.h:8
+msgid "Browse _removable media when inserted"
+msgstr "Atverti na_ršyklės langą prijungtoms laikmenoms"
+
+#: ../gnome-volume-properties.glade.h:9
+msgid "C_ommand:"
+msgstr "K_omanda:"
+
+#: ../gnome-volume-properties.glade.h:10
+msgid "Co_mmand:"
+msgstr "Ko_manda:"
+
+#: ../gnome-volume-properties.glade.h:11
+msgid "Comman_d:"
+msgstr "Koman_da:"
+
+#: ../gnome-volume-properties.glade.h:12
+msgid "Command:"
+msgstr "Komanda:"
+
+#: ../gnome-volume-properties.glade.h:13
+msgid "Drives and Media Preferences"
+msgstr "Diskų ir laikmenų nustatymai"
+
+#: ../gnome-volume-properties.glade.h:14
+msgid "Import digital _photographs when connected"
+msgstr "Importuoti nuotraukų albumus, kai prijungiamas _fotoaparatas"
+
+#: ../gnome-volume-properties.glade.h:15
+msgid "Mount removable media when _inserted"
+msgstr "Automatiškai prijungti _išimamas laikmenas"
+
+#: ../gnome-volume-properties.glade.h:16
+msgid "Multimedia"
+msgstr "Daugialypė terpė"
+
+#: ../gnome-volume-properties.glade.h:17
+msgid "Perform action on _blank discs when inserted"
+msgstr "Vykdyti nurodytą komandą, kai įdedamas _tuščias CD"
+
+#: ../gnome-volume-properties.glade.h:18
+msgid "Play _audio CD discs when inserted"
+msgstr "Groti įdėtus _muzikinius diskus"
+
+#: ../gnome-volume-properties.glade.h:19
+msgid "Play _video DVD disks when inserted"
+msgstr "Rodyti įdėtus DVD _video diskus"
+
+#: ../gnome-volume-properties.glade.h:20
+msgid "Removable Drives and Media Preferences"
+msgstr "Išimamų diskų ir laikmenų nustatymai"
+
+#: ../gnome-volume-properties.glade.h:21
+msgid "Storage"
+msgstr "Kaupikliai"
+
+#: ../gnome-volume-properties.glade.h:22
+msgid "_Auto-run programs on new drives and media"
+msgstr "_Automatiškai paleisti programas naujuose kaupikliuose ir laikmenose"
+
+#: ../gnome-volume-properties.glade.h:23
+msgid "_Mount removable drives when hot-plugged"
+msgstr "Automatiškai _prijungti išimamus kaupiklius"
+
+#: ../src/manager.c:229
+msgid "Run command from inserted media?"
+msgstr "Vykdyti komandą iš įdėtos laikmenos?"
+
+#: ../src/manager.c:231
+#, c-format
+msgid "The file \"%s\" on the inserted media is an auto-run file."
+msgstr "Įdėtoje laikmenoje esanti byla „%s“ yra automatinio paleidimo byla."
+
+#: ../src/manager.c:236
+msgid "_Run Command"
+msgstr "_Vykdyti komandą"
+
+#: ../src/manager.c:319
+msgid "Import photos from device?"
+msgstr "Importuoti nuotraukas iš įrenginio?"
+
+#: ../src/manager.c:322
+msgid ""
+"There are photos on the inserted media. Would you like to import these "
+"photos into your photo album?"
+msgstr ""
+"Įdėtoje laikmenoje yra nuotraukų. Ar norite importuoti šias nuotraukas į "
+"savo foto albumą?"
+
+#: ../src/manager.c:328 ../src/manager.c:375
+msgid "_Import Photos"
+msgstr "_Importuoti nuotraukas"
+
+#: ../src/manager.c:367
+msgid "Import photos from camera?"
+msgstr "Importuoti nuotraukas iš fotoaparato?"
+
+#: ../src/manager.c:370
+msgid ""
+"There are photos on the plugged-in camera. Would you like to import these "
+"photos into your photo album?"
+msgstr ""
+"Prijungtame fotoaparate yra nuotraukų. Ar norite importuoti šias nuotraukas "
+"į savo foto albumą?"
+
+#: ../src/manager.c:558
+msgid "Browse files or play tracks from disc?"
+msgstr "Naršyti bylas arba groti plokštelės takelius?"
+
+#: ../src/manager.c:562
+msgid ""
+"There are both audio tracks and data files on the inserted disc. Choose if "
+"you want to play the audio tracks to listen to music or browse the files to "
+"manage the stored data."
+msgstr ""
+"Įdėtoje plokštelėje yra ir muzikinių takelių, ir duomenų bylų. Ar norite, "
+"kad būtų grojami muzikiniai takeliai, ar naršomos diske esančios bylos."
+
+#: ../src/manager.c:568
+msgid "_Browse Files"
+msgstr "_Naršyti bylas"
+
+#: ../src/manager.c:570
+msgid "_Play Tracks"
+msgstr "_Groti takelius"
+
+#: ../src/properties.c:187
+#, c-format
+msgid ""
+"Error starting gnome-volume-manager daemon:\n"
+"%s"
+msgstr ""
+"Paleidžiant gnome-volume-manager demoną įvyko klaida:\n"
+"%s"
+
+#: ../src/properties.c:375
+msgid "Volume management not supported"
+msgstr "Laikmenų valdymas nepalaikomas"
+
+#: ../src/properties.c:377
+msgid ""
+"The \"hald\" service is required but not currently running. Enable the "
+"service and rerun this applet, or contact your system administrator."
+msgstr ""
+"Reikalinga „hald“ paslauga, bet šiuo metu ji nepaleista. Įjunkite šią "
+"paslaugą ir perleiskite šį įtaisą, arba susisiekite su sistemos "
+"administratoriumi."
+
+#: ../src/properties.c:400
+msgid "Could not load the main interface"
+msgstr "Nepavyko įkelti pagrindinės sąsajos"
+
+#: ../src/properties.c:403
+msgid "Please make sure that the volume manager is properly installed"
+msgstr "Įsitikinkite, kad laikmenų tvarkyklė įdiegta tvarkingai"

@@ -1,0 +1,371 @@
+# Catalan translation of gnome-volume-manager.
+# Copyright © 2004, 2005 Free Software Foundation, Inc.
+# This file is distributed under the same license as 
+#   the gnome-volume-manager package.
+# Jordi Mallach <jordi@sindominio.net>, 2004, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-volume-manager\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-04-04 02:23+0200\n"
+"PO-Revision-Date: 2005-04-04 02:24+0200\n"
+"Last-Translator: Jordi Mallach <jordi@sindominio.net>\n"
+"Language-Team: Catalan <tradgnome@softcatala.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../gnome-volume-manager.schemas.in.h:1
+msgid "':' delimited list of paths to check for autorun binaries and scripts."
+msgstr ""
+"Llista de camins delimitats per «:» on cercar binaris i scripts "
+"d'autoexecució."
+
+#: ../gnome-volume-manager.schemas.in.h:2
+msgid "Automount removable drives"
+msgstr "Munta automàticament les unitats extraïbles"
+
+#: ../gnome-volume-manager.schemas.in.h:3
+msgid "Automount removable media"
+msgstr "Munta automàticament els medis extraïbles"
+
+#: ../gnome-volume-manager.schemas.in.h:4
+msgid "Autorun nautilus"
+msgstr "Executa automàticament el nautilus"
+
+#: ../gnome-volume-manager.schemas.in.h:5
+msgid "Autorun path"
+msgstr "Camí d'autoexecució"
+
+#: ../gnome-volume-manager.schemas.in.h:6
+msgid "CD burn command"
+msgstr "Ordre per a gravar un CD"
+
+#: ../gnome-volume-manager.schemas.in.h:7
+msgid "CD play command"
+msgstr "Ordre per a reproduir un CD"
+
+#: ../gnome-volume-manager.schemas.in.h:8
+msgid ""
+"Command to run when a digital camera is connected or media from a digital "
+"camera is inserted."
+msgstr ""
+"Ordre a executar quan s'insereix una càmera digital o medis d'una càmera "
+"digital."
+
+#: ../gnome-volume-manager.schemas.in.h:9
+msgid "Command to run when a video DVD is inserted."
+msgstr "Ordre a executar quan s'insereix un DVD de vídeo."
+
+#: ../gnome-volume-manager.schemas.in.h:10
+msgid "Command to run when an audio CD is inserted."
+msgstr "Ordre a executar quan s'insereix un CD d'àudio."
+
+#: ../gnome-volume-manager.schemas.in.h:11
+msgid "Command to run when an empty CD is inserted."
+msgstr "Ordre a executar quan s'insereix un CD buit."
+
+#: ../gnome-volume-manager.schemas.in.h:12
+msgid "Command to run when the eject button on a optical drive is pressed."
+msgstr "Ordre a executar quan es prem el botó d'expulsió d'una unitat òptica."
+
+#: ../gnome-volume-manager.schemas.in.h:13
+msgid "DVD play command"
+msgstr "Ordre per a reproduir un DVD"
+
+#: ../gnome-volume-manager.schemas.in.h:14
+msgid "Eject command"
+msgstr "Ordre per a expulsar"
+
+#: ../gnome-volume-manager.schemas.in.h:15
+msgid "Open nautilus on removeable media insert."
+msgstr "Obre el nautilus quan s'insereixen medis extraïbles."
+
+#: ../gnome-volume-manager.schemas.in.h:16
+msgid "Perform autorun"
+msgstr "Realitza l'execució automàtica"
+
+#: ../gnome-volume-manager.schemas.in.h:17
+msgid "Photo management command"
+msgstr "Ordre per a gestionar fotografies"
+
+#: ../gnome-volume-manager.schemas.in.h:18
+msgid "Play inserted audio CD's"
+msgstr "Reprodueix els CD d'àudio inserits"
+
+#: ../gnome-volume-manager.schemas.in.h:19
+msgid "Play inserted video DVDs"
+msgstr "Reprodueix els DVD de vídeo inserits"
+
+#: ../gnome-volume-manager.schemas.in.h:20
+msgid "Run CD burn command"
+msgstr "Executa l'ordre de gravació de CD"
+
+#: ../gnome-volume-manager.schemas.in.h:21
+msgid "Run photo management command"
+msgstr "Executa l'ordre de gestió de fotografies"
+
+#: ../gnome-volume-manager.schemas.in.h:22
+msgid ""
+"Whether autorun programs (binaries and scripts located in 'autorun_path') "
+"are run on newly mounted media."
+msgstr ""
+"Si s'han d'executar els programes d'execució automàtica (binaris i "
+"seqüències ubicades a «autorun_path») en muntar medis nous."
+
+#: ../gnome-volume-manager.schemas.in.h:23
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"drives when they are inserted."
+msgstr ""
+"Si el gnome-volume-manager hauria de muntar automàticament les unitats "
+"d'emmagatzemament extraïble quan s'insereixen."
+
+#: ../gnome-volume-manager.schemas.in.h:24
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"media when they are inserted."
+msgstr ""
+"Si el gnome-volume-manager hauria de muntar automàticament els medis "
+"d'emmagatzemament extraïble quan s'insereixen."
+
+#: ../gnome-volume-manager.schemas.in.h:25
+msgid ""
+"Whether, when a blank CD is inserted, gnome-volume-manager should run "
+"'autoburn_cdr_command'."
+msgstr ""
+"Si el gnome-volume-manager hauria d'executar «autoburn_cdr_command» quan "
+"s'insereix un CD buit."
+
+#: ../gnome-volume-manager.schemas.in.h:26
+msgid ""
+"Whether, when a digital camera is connected or media from a digital camera "
+"is inserted, gnome-volume-manager should run 'autophoto_command'."
+msgstr ""
+"Si el gnome-volume-manager hauria d'executar «autophoto_command» quan "
+"s'insereix una càmera digital o medis d'una càmera digital."
+
+#: ../gnome-volume-manager.schemas.in.h:27
+msgid ""
+"Whether, when a video DVD is inserted, gnome-volume-manager should run "
+"'autoplay_dvd_command'."
+msgstr ""
+"Si el gnome-volume-manager hauria d'executar «autoplay_dvd_command» quan "
+"s'insereix un DVD de vídeo."
+
+#: ../gnome-volume-manager.schemas.in.h:28
+msgid ""
+"Whether, when an audio CD is inserted, gnome-volume-manager should run "
+"'autoplay_cda_command'."
+msgstr ""
+"Si el gnome-volume-manager hauria d'executar «autoplay_cda_command» quan "
+"s'insereix un CD d'àudio."
+
+#: ../gnome-volume-properties.desktop.in.h:1
+msgid "Configure management of removable drives and media"
+msgstr "Configureu la gestió d'unitats i medis extraïbles"
+
+#: ../gnome-volume-properties.desktop.in.h:2
+msgid "Removable Drives and Media"
+msgstr "Unitats i medis extraïbles"
+
+#: ../gnome-volume-properties.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: ../gnome-volume-properties.glade.h:2
+msgid "*"
+msgstr "*"
+
+#: ../gnome-volume-properties.glade.h:3
+msgid "<b>Audio CD Discs</b>"
+msgstr "<b>Discs CD d'àudio</b>"
+
+#: ../gnome-volume-properties.glade.h:4
+msgid "<b>Blank CD and DVD Discs</b>"
+msgstr "<b>CD o DVD buits</b>"
+
+#: ../gnome-volume-properties.glade.h:5
+msgid "<b>Digital Camera</b>"
+msgstr "<b>Càmera digital</b>"
+
+#: ../gnome-volume-properties.glade.h:6
+msgid "<b>Removable Storage</b>"
+msgstr "<b>Emmagatzemament extraïble</b>"
+
+#: ../gnome-volume-properties.glade.h:7
+msgid "<b>Video DVD Discs</b>"
+msgstr "<b>Discs DVD de vídeo</b>"
+
+#: ../gnome-volume-properties.glade.h:8
+msgid "Browse _removable media when inserted"
+msgstr "Navega els medis ext_raïbles quan s'insereixen"
+
+#: ../gnome-volume-properties.glade.h:9
+msgid "C_ommand:"
+msgstr "_Ordre:"
+
+#: ../gnome-volume-properties.glade.h:10
+msgid "Co_mmand:"
+msgstr "_Ordre:"
+
+#: ../gnome-volume-properties.glade.h:11
+msgid "Comman_d:"
+msgstr "Or_dre:"
+
+#: ../gnome-volume-properties.glade.h:12
+msgid "Command:"
+msgstr "Ordre:"
+
+#: ../gnome-volume-properties.glade.h:13
+msgid "Drives and Media Preferences"
+msgstr "Preferències de les unitats i medis"
+
+#: ../gnome-volume-properties.glade.h:14
+msgid "Import digital _photographs when connected"
+msgstr "Importa les _fotografies digitals quan es connecte"
+
+#: ../gnome-volume-properties.glade.h:15
+msgid "Mount removable media when _inserted"
+msgstr "Munta els medis extraïbles quan s'_insereixen"
+
+#: ../gnome-volume-properties.glade.h:16
+msgid "Multimedia"
+msgstr "Multimèdia"
+
+#: ../gnome-volume-properties.glade.h:17
+msgid "Perform action on _blank discs when inserted"
+msgstr "Realitza una acció sobre els discs _buits quan s'insereixen"
+
+#: ../gnome-volume-properties.glade.h:18
+msgid "Play _audio CD discs when inserted"
+msgstr "Reprodueix els discs CD d'àudio quan s'insereixen"
+
+#: ../gnome-volume-properties.glade.h:19
+msgid "Play _video DVD disks when inserted"
+msgstr "Reprodueix els discs DVD de _vídeo quan s'insereixen"
+
+#: ../gnome-volume-properties.glade.h:20
+msgid "Removable Drives and Media Preferences"
+msgstr "Preferències de les unitats i medis extraïbles"
+
+#: ../gnome-volume-properties.glade.h:21
+msgid "Storage"
+msgstr "Emmagatzemament"
+
+#: ../gnome-volume-properties.glade.h:22
+msgid "_Auto-run programs on new drives and media"
+msgstr "Executa _automàticament programes a les unitats i medis noves"
+
+#: ../gnome-volume-properties.glade.h:23
+msgid "_Mount removable drives when hot-plugged"
+msgstr "_Munta les unitats extraïbles quan es connecten en calent"
+
+#: ../src/manager.c:229
+msgid "Run command from inserted media?"
+msgstr "Voleu executar l'ordre del medi inserit?"
+
+#: ../src/manager.c:231
+#, c-format
+msgid "The file \"%s\" on the inserted media is an auto-run file."
+msgstr "El fitxer «%s» en el medi inserit és un fitxer d'execució automàtica."
+
+#: ../src/manager.c:236
+msgid "_Run Command"
+msgstr "_Executa l'ordre"
+
+#: ../src/manager.c:319
+msgid "Import photos from device?"
+msgstr "Voleu importar les fotografies del dispositiu?"
+
+#: ../src/manager.c:322
+msgid ""
+"There are photos on the inserted media. Would you like to import these "
+"photos into your photo album?"
+msgstr ""
+"Hi ha fotografies al medi inserit. Voleu importar-les al vostre àlbum de "
+"fotos?"
+
+#: ../src/manager.c:328 ../src/manager.c:375
+msgid "_Import Photos"
+msgstr "_Importa les fotos"
+
+#: ../src/manager.c:367
+msgid "Import photos from camera?"
+msgstr "Voleu importar les fotos de la càmera?"
+
+#: ../src/manager.c:370
+msgid ""
+"There are photos on the plugged-in camera. Would you like to import these "
+"photos into your photo album?"
+msgstr ""
+"Hi ha fotografies a la càmera connectada. Voleu importar-les al vostre àlbum "
+"de fotos?"
+
+#: ../src/manager.c:558
+msgid "Browse files or play tracks from disc?"
+msgstr "Voleu navegar pels fitxers o reproduir les peces del disc?"
+
+#: ../src/manager.c:562
+msgid ""
+"There are both audio tracks and data files on the inserted disc. Choose if "
+"you want to play the audio tracks to listen to music or browse the files to "
+"manage the stored data."
+msgstr ""
+"Hi ha peces d'àudio i fitxers de dades al disc inserit. Seleccioneu si voleu "
+"reproduir les peces d'àudio per a escoltar música o navegar pels fitxers per "
+"gestionar les dades emmagatzemades."
+
+#: ../src/manager.c:568
+msgid "_Browse Files"
+msgstr "_Navega els fitxers"
+
+#: ../src/manager.c:570
+msgid "_Play Tracks"
+msgstr "Re_produeix les peces"
+
+#: ../src/properties.c:187
+#, c-format
+msgid ""
+"Error starting gnome-volume-manager daemon:\n"
+"%s"
+msgstr ""
+"S'ha produït un error en iniciar el dimoni gnome-volume-manager:\n"
+"%s"
+
+#: ../src/properties.c:375
+msgid "Volume management not supported"
+msgstr "La gestió de volums no està implementada"
+
+#: ../src/properties.c:377
+msgid ""
+"The \"hald\" service is required but not currently running. Enable the "
+"service and rerun this applet, or contact your system administrator."
+msgstr ""
+"Es requereix el servei «hald» però no s'està executant actualment. Habiliteu "
+"el servei i torneu a executar aquesta miniaplicació, o contacteu amb el "
+"vostre administrador de sistemes."
+
+#: ../src/properties.c:400
+msgid "Could not load the main interface"
+msgstr "No s'ha pogut carregar la interfície principal"
+
+#: ../src/properties.c:403
+msgid "Please make sure that the volume manager is properly installed"
+msgstr "Assegureu-vos que el gestor de volums està instal·lat correctament"
+
+#~ msgid "Play DVD Videos when inserted"
+#~ msgstr "Reprodueix els DVD de vídeo quan s'insereixen"
+
+#~ msgid "Play a_udio CDs when inserted"
+#~ msgstr "Reprodueix els CD d'à_udio quan s'insereixen"
+
+#~ msgid "Do you want to run %s?"
+#~ msgstr "Voleu executar %s?"
+
+#~ msgid "_Play"
+#~ msgstr "Re_produeix"
+
+#~ msgid "Auto-run programs on new drives and media"
+#~ msgstr "Executa automàticament programes a les unitats i medis noves"

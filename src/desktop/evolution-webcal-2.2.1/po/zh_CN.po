@@ -1,0 +1,149 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# Funda Wang <fundawang@linux.net.cn>, 2004, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: evolution-webcal\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-01-24 03:50+0100\n"
+"PO-Revision-Date: 2005-01-24 16:48+0800\n"
+"Last-Translator: Funda Wang <fundawang@linux.net.cn>\n"
+"Language-Team: zh_CN <i18n-translation@lists.linux.net.cn>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: evolution-webcal.schemas.in.in.h:1
+msgid "How to handle webcal URLs"
+msgstr "如何处理 webcal URLs"
+
+#: evolution-webcal.schemas.in.in.h:2
+msgid "Run program in terminal"
+msgstr "在终端中运行程序"
+
+#: evolution-webcal.schemas.in.in.h:3
+msgid "Set to true to have a program specified in command handle webcal URLs"
+msgstr "设为 tru 可指定一个程序来处理 webcal URLs"
+
+#: evolution-webcal.schemas.in.in.h:4
+msgid "True if the program to handle this URL should be run in a terminal"
+msgstr "如果要处理此 URL 的程序应在在终端中运行，则为 true"
+
+#: evolution-webcal.schemas.in.in.h:5
+msgid "URL handler for webcal uris"
+msgstr "webcal URIs 的 URL 处理程序"
+
+#: src/evolution-webcal-main.c:53
+#, c-format
+msgid ""
+"There was an error parsing the calendar, \"%s\". Please verify that it is a "
+"valid calendar, and try again."
+msgstr "处理日历“%s”时出错。请验证它是否为有效的日历，然后再试一次。"
+
+#: src/evolution-webcal-main.c:58
+msgid "Error Parsing Calendar"
+msgstr "处理日历出错"
+
+#: src/evolution-webcal-main.c:124
+#, c-format
+msgid "Access to the calendar, \"%s\", is forbidden."
+msgstr "对日历“%s”的访问被禁止。"
+
+#: src/evolution-webcal-main.c:129
+#, c-format
+msgid "The calendar, \"%s\", was not found on the server."
+msgstr "未在服务器上找到日历“%s”。"
+
+#: src/evolution-webcal-main.c:134
+#, c-format
+msgid "There was an internal server error while trying to load \"%s\"."
+msgstr "试图装入“%s”时发生了内部服务器错误。"
+
+#: src/evolution-webcal-main.c:139
+#, c-format
+msgid "There was an error loading the calendar, \"%s\"."
+msgstr "装入日历“%s”时出错。"
+
+#: src/evolution-webcal-main.c:144
+msgid "Error Loading Calendar"
+msgstr "装入日历出错"
+
+#: src/evolution-webcal-main.c:173
+#, c-format
+msgid "The URI \"%s\" is invalid."
+msgstr "URI“%s”无效。"
+
+#: src/evolution-webcal-main.c:174
+msgid "Invalid URI Specified"
+msgstr "指定了无效的 URI"
+
+#: src/evolution-webcal-main.c:220
+msgid "No URI Specified"
+msgstr "没有指定 URI"
+
+#: src/evolution-webcal-main.c:221
+msgid ""
+"No URI to load was specified. You need to pass the URI of the calendar to "
+"subscribe to, as an argument on the command line."
+msgstr "没有指定要装入的 URI。您需要将要订阅的日历的 URI 传递为命令行参数。"
+
+#: src/evolution-webcal-notify.c:270
+#, c-format
+msgid "No events or tasks were found in the calendar \"%s\"."
+msgstr "日历“%s”中没有找到事件或任务。"
+
+#: src/evolution-webcal-notify.c:273
+msgid "<b>No Tasks or Events Found</b>"
+msgstr "<b>没有找到任务或事件</b>"
+
+#: src/evolution-webcal-notify.c:329
+#, c-format
+msgid ""
+"You are already subscribed to the calendar \"%s\". Please subscribe to "
+"another calendar."
+msgstr "您已经订阅了日历“%s”。请订阅另外一个日历。"
+
+#: src/evolution-webcal-notify.c:332
+msgid "<b>Already Subscribed</b>"
+msgstr "<b>已订阅</b>"
+
+#: src/evolution-webcal-notify.c:357
+msgid "Subscribe to Calendar"
+msgstr "订阅日历"
+
+#: src/evolution-webcal-notify.c:402
+msgid "_Subscribe"
+msgstr "订阅(_S)"
+
+#. Description
+#: src/evolution-webcal-notify.c:441
+msgid "No Description"
+msgstr "无描述"
+
+#. Refresh entry label
+#: src/evolution-webcal-notify.c:459
+msgid "_Refresh Every:"
+msgstr "刷新间隔(_R)："
+
+#. Color picker label
+#: src/evolution-webcal-notify.c:465
+msgid "C_olor:"
+msgstr "颜色(_O)："
+
+#: src/evolution-webcal-notify.c:494
+msgid "Days"
+msgstr "天"
+
+#: src/evolution-webcal-notify.c:498
+msgid "Hours"
+msgstr "小时"
+
+#: src/evolution-webcal-notify.c:502
+msgid "Minutes"
+msgstr "分钟"
+
+#: src/evolution-webcal-notify.c:506
+msgid "Weeks"
+msgstr "周"

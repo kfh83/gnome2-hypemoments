@@ -1,0 +1,89 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>gnome-vfs-util</title><meta name="generator" content="DocBook XSL Stylesheets V1.68.1"><link rel="start" href="index.html" title="GNOME UI Library Reference Manual"><link rel="up" href="miscellaneous.html" title="Miscellaneous utility functions and macros"><link rel="prev" href="libgnomeui-gnome-uidefs.html" title="gnome-uidefs"><link rel="next" href="deprecated.html" title="Deprecated modules"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="ch01.html" title="GNOME UI Library (libgnomeui)"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="libgnomeui-gnome-uidefs.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="miscellaneous.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">GNOME UI Library Reference Manual</th><td><a accesskey="n" href="deprecated.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="libgnomeui-gnome-vfs-util"></a><div class="titlepage"></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">gnome-vfs-util</span></h2><p>gnome-vfs-util &#8212; </p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+#include &lt;libgnomeui/libgnomeui.h&gt;
+
+
+void        (<a href="libgnomeui-gnome-vfs-util.html#GnomeGdkPixbufLoadCallback">*GnomeGdkPixbufLoadCallback</a>)   (GnomeGdkPixbufAsyncHandle *handle,
+                                             <a
+href="../gnome-vfs-2.0/gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult"
+>GnomeVFSResult</a> error,
+                                             <a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+>GdkPixbuf</a> *pixbuf,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> cb_data);
+void        (<a href="libgnomeui-gnome-vfs-util.html#GnomeGdkPixbufDoneCallback">*GnomeGdkPixbufDoneCallback</a>)   (GnomeGdkPixbufAsyncHandle *handle,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> cb_data);
+<a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+>GdkPixbuf</a>*  <a href="libgnomeui-gnome-vfs-util.html#gnome-gdk-pixbuf-new-from-uri">gnome_gdk_pixbuf_new_from_uri</a>   (const char *uri);
+GnomeGdkPixbufAsyncHandle* <a href="libgnomeui-gnome-vfs-util.html#gnome-gdk-pixbuf-new-from-uri-async">gnome_gdk_pixbuf_new_from_uri_async</a>
+                                            (const char *uri,
+                                             <a href="libgnomeui-gnome-vfs-util.html#GnomeGdkPixbufLoadCallback">GnomeGdkPixbufLoadCallback</a> load_callback,
+                                             <a href="libgnomeui-gnome-vfs-util.html#GnomeGdkPixbufDoneCallback">GnomeGdkPixbufDoneCallback</a> done_callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> callback_data);
+void        <a href="libgnomeui-gnome-vfs-util.html#gnome-gdk-pixbuf-new-from-uri-cancel">gnome_gdk_pixbuf_new_from_uri_cancel</a>
+                                            (GnomeGdkPixbufAsyncHandle *handle);
+</pre></div><div class="refsect1" lang="en"><a name="id2751174"></a><h2>Description</h2><p>
+
+</p></div><div class="refsect1" lang="en"><a name="id2751184"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2751189"></a><h3><a name="GnomeGdkPixbufLoadCallback"></a>GnomeGdkPixbufLoadCallback ()</h3><a class="indexterm" name="id2751201"></a><pre class="programlisting">void        (*GnomeGdkPixbufLoadCallback)   (GnomeGdkPixbufAsyncHandle *handle,
+                                             <a
+href="../gnome-vfs-2.0/gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult"
+>GnomeVFSResult</a> error,
+                                             <a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+>GdkPixbuf</a> *pixbuf,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> cb_data);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>handle</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>error</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>pixbuf</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>cb_data</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2751311"></a><h3><a name="GnomeGdkPixbufDoneCallback"></a>GnomeGdkPixbufDoneCallback ()</h3><a class="indexterm" name="id2751323"></a><pre class="programlisting">void        (*GnomeGdkPixbufDoneCallback)   (GnomeGdkPixbufAsyncHandle *handle,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> cb_data);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>handle</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>cb_data</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2751390"></a><h3><a name="gnome-gdk-pixbuf-new-from-uri"></a>gnome_gdk_pixbuf_new_from_uri ()</h3><a class="indexterm" name="id2751401"></a><pre class="programlisting"><a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+>GdkPixbuf</a>*  gnome_gdk_pixbuf_new_from_uri   (const char *uri);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>uri</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2751457"></a><h3><a name="gnome-gdk-pixbuf-new-from-uri-async"></a>gnome_gdk_pixbuf_new_from_uri_async ()</h3><a class="indexterm" name="id2751469"></a><pre class="programlisting">GnomeGdkPixbufAsyncHandle* gnome_gdk_pixbuf_new_from_uri_async
+                                            (const char *uri,
+                                             <a href="libgnomeui-gnome-vfs-util.html#GnomeGdkPixbufLoadCallback">GnomeGdkPixbufLoadCallback</a> load_callback,
+                                             <a href="libgnomeui-gnome-vfs-util.html#GnomeGdkPixbufDoneCallback">GnomeGdkPixbufDoneCallback</a> done_callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> callback_data);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>uri</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>load_callback</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>done_callback</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>callback_data</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2751592"></a><h3><a name="gnome-gdk-pixbuf-new-from-uri-cancel"></a>gnome_gdk_pixbuf_new_from_uri_cancel ()</h3><a class="indexterm" name="id2751603"></a><pre class="programlisting">void        gnome_gdk_pixbuf_new_from_uri_cancel
+                                            (GnomeGdkPixbufAsyncHandle *handle);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>handle</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="libgnomeui-gnome-uidefs.html"><b>&lt;&lt; gnome-uidefs</b></a></td><td align="right"><a accesskey="n" href="deprecated.html"><b>Deprecated modules &gt;&gt;</b></a></td></tr></table></body></html>

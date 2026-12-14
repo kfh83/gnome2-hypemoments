@@ -1,0 +1,415 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="ximian-connector-e2k-utils">
+<refmeta>
+<refentrytitle>e2k-utils</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>XIMIAN-CONNECTOR Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>e2k-utils</refname><refpurpose>Random utility functions</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+<link linkend="time-t">time_t</link>      <link linkend="e2k-parse-timestamp">e2k_parse_timestamp</link>             (const <link linkend="char">char</link> *timestamp);
+<link linkend="char">char</link>*       <link linkend="e2k-make-timestamp">e2k_make_timestamp</link>              (<link linkend="time-t">time_t</link> when);
+<link linkend="char">char</link>*       <link linkend="e2k-make-timestamp-rfc822">e2k_make_timestamp_rfc822</link>       (<link linkend="time-t">time_t</link> when);
+
+<link linkend="time-t">time_t</link>      <link linkend="e2k-systime-to-time-t">e2k_systime_to_time_t</link>           (<link linkend="guint32">guint32</link> systime);
+<link linkend="guint32">guint32</link>     <link linkend="e2k-systime-from-time-t">e2k_systime_from_time_t</link>         (<link linkend="time-t">time_t</link> tt);
+<link linkend="time-t">time_t</link>      <link linkend="e2k-filetime-to-time-t">e2k_filetime_to_time_t</link>          (<link linkend="guint64">guint64</link> filetime);
+<link linkend="guint64">guint64</link>     <link linkend="e2k-filetime-from-time-t">e2k_filetime_from_time_t</link>        (<link linkend="time-t">time_t</link> tt);
+
+<link linkend="char">char</link>*       <link linkend="e2k-lf-to-crlf">e2k_lf_to_crlf</link>                  (const <link linkend="char">char</link> *in);
+<link linkend="char">char</link>*       <link linkend="e2k-crlf-to-lf">e2k_crlf_to_lf</link>                  (const <link linkend="char">char</link> *in);
+
+<link linkend="char">char</link>*       <link linkend="e2k-strdup-with-trailing-slash">e2k_strdup_with_trailing_slash</link>  (const <link linkend="char">char</link> *path);
+
+const <link linkend="char">char</link>* <link linkend="e2k-entryid-to-dn">e2k_entryid_to_dn</link>               (<link linkend="GByteArray">GByteArray</link> *entryid);
+
+<link linkend="gint">gint</link>        <link linkend="e2k-ascii-strcase-equal">e2k_ascii_strcase_equal</link>         (<link linkend="gconstpointer">gconstpointer</link> v,
+                                             <link linkend="gconstpointer">gconstpointer</link> v2);
+<link linkend="guint">guint</link>       <link linkend="e2k-ascii-strcase-hash">e2k_ascii_strcase_hash</link>          (<link linkend="gconstpointer">gconstpointer</link> v);
+
+<link linkend="gboolean">gboolean</link>    <link linkend="e2k-restriction-folders-only">e2k_restriction_folders_only</link>    (<link linkend="E2kRestriction">E2kRestriction</link> *rn);
+
+<link linkend="GByteArray">GByteArray</link>* <link linkend="e2k-entryid-generate-oneoff">e2k_entryid_generate_oneoff</link>     (const <link linkend="char">char</link> *display_name,
+                                             const <link linkend="char">char</link> *email,
+                                             <link linkend="gboolean">gboolean</link> unicode);
+<link linkend="GByteArray">GByteArray</link>* <link linkend="e2k-entryid-generate-local">e2k_entryid_generate_local</link>      (const <link linkend="char">char</link> *exchange_dn);
+<link linkend="GByteArray">GByteArray</link>* <link linkend="e2k-entryid-generate-contact">e2k_entryid_generate_contact</link>    (<link linkend="GByteArray">GByteArray</link> *contact_entryid,
+                                             <link linkend="int">int</link> nth_address);
+<link linkend="GByteArray">GByteArray</link>* <link linkend="e2k-search-key-generate">e2k_search_key_generate</link>         (const <link linkend="char">char</link> *addrtype,
+                                             const <link linkend="char">char</link> *address);
+
+<link linkend="char">char</link>*       <link linkend="e2k-entryid-to-permanenturl">e2k_entryid_to_permanenturl</link>     (<link linkend="GByteArray">GByteArray</link> *entryid,
+                                             const <link linkend="char">char</link> *base_uri);
+<link linkend="GByteArray">GByteArray</link>* <link linkend="e2k-permanenturl-to-entryid">e2k_permanenturl_to_entryid</link>     (const <link linkend="char">char</link> *permanenturl);
+</synopsis>
+</refsynopsisdiv>
+
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+
+</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="e2k-parse-timestamp"/>e2k_parse_timestamp ()</title>
+<indexterm><primary>e2k_parse_timestamp</primary></indexterm><programlisting><link linkend="time-t">time_t</link>      e2k_parse_timestamp             (const <link linkend="char">char</link> *timestamp);</programlisting>
+<para>
+Converts <parameter>timestamp</parameter> to a <literal>time_t</literal> value. <parameter>timestamp</parameter> must be in one
+of the two ISO8601 variants used by Exchange.
+</para>
+<para>
+Note that the timestamps used (in most contexts) by Exchange have
+millisecond resolution, so converting them to <literal>time_t</literal> loses
+resolution. Since ISO8601 timestamps can be compared using
+<link linkend="strcmp"><function>strcmp()</function></link>, it is often best to keep them as strings.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>timestamp</parameter>&nbsp;:</term>
+<listitem><simpara> an ISO8601 timestamp returned by the Exchange server
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the <literal>time_t</literal> corresponding to <parameter>timestamp</parameter>, or -1 on
+error.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-make-timestamp"/>e2k_make_timestamp ()</title>
+<indexterm><primary>e2k_make_timestamp</primary></indexterm><programlisting><link linkend="char">char</link>*       e2k_make_timestamp              (<link linkend="time-t">time_t</link> when);</programlisting>
+<para>
+Creates an ISO8601 timestamp (in an format acceptable to Exchange)
+corresponding to <parameter>when</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>when</parameter>&nbsp;:</term>
+<listitem><simpara> the <literal>time_t</literal> to convert to an ISO8601 timestamp
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the timestamp, which the caller must free.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-make-timestamp-rfc822"/>e2k_make_timestamp_rfc822 ()</title>
+<indexterm><primary>e2k_make_timestamp_rfc822</primary></indexterm><programlisting><link linkend="char">char</link>*       e2k_make_timestamp_rfc822       (<link linkend="time-t">time_t</link> when);</programlisting>
+<para>
+Creates an RFC822 Date header value corresponding to <parameter>when</parameter>, in the
+locale timezone.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>when</parameter>&nbsp;:</term>
+<listitem><simpara> the <literal>time_t</literal> to convert to an RFC822 timestamp
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the timestamp, which the caller must free.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-systime-to-time-t"/>e2k_systime_to_time_t ()</title>
+<indexterm><primary>e2k_systime_to_time_t</primary></indexterm><programlisting><link linkend="time-t">time_t</link>      e2k_systime_to_time_t           (<link linkend="guint32">guint32</link> systime);</programlisting>
+<para>
+Converts the MAPI PT_SYSTIME value <parameter>systime</parameter> to a corresponding
+<literal>time_t</literal> value (assuming it is within the valid range of a <literal>time_t</literal>).</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>systime</parameter>&nbsp;:</term>
+<listitem><simpara> a MAPI PT_SYSTIME value (minutes since Windows epoch)
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> a <literal>time_t</literal> corresponding to <parameter>systime</parameter>.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-systime-from-time-t"/>e2k_systime_from_time_t ()</title>
+<indexterm><primary>e2k_systime_from_time_t</primary></indexterm><programlisting><link linkend="guint32">guint32</link>     e2k_systime_from_time_t         (<link linkend="time-t">time_t</link> tt);</programlisting>
+<para>
+Converts the <literal>time_t</literal> value <parameter>tt</parameter> to a corresponding MAPI PT_SYSTIME
+value, losing some precision if <parameter>tt</parameter> does not fall on a minute
+boundary.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>tt</parameter>&nbsp;:</term>
+<listitem><simpara> a <literal>time_t</literal> value
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the Windows systime value corresponding to <parameter>tt</parameter>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-filetime-to-time-t"/>e2k_filetime_to_time_t ()</title>
+<indexterm><primary>e2k_filetime_to_time_t</primary></indexterm><programlisting><link linkend="time-t">time_t</link>      e2k_filetime_to_time_t          (<link linkend="guint64">guint64</link> filetime);</programlisting>
+<para>
+Converts the Windows FILETIME value <parameter>filetime</parameter> to a corresponding
+<literal>time_t</literal> value (assuming it is within the valid range of a <literal>time_t</literal>),
+truncating to a second boundary.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>filetime</parameter>&nbsp;:</term>
+<listitem><simpara> a Windows FILETIME value (100ns intervals since
+Windows epoch)
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> a <literal>time_t</literal> corresponding to <parameter>filetime</parameter>.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-filetime-from-time-t"/>e2k_filetime_from_time_t ()</title>
+<indexterm><primary>e2k_filetime_from_time_t</primary></indexterm><programlisting><link linkend="guint64">guint64</link>     e2k_filetime_from_time_t        (<link linkend="time-t">time_t</link> tt);</programlisting>
+<para>
+Converts the <literal>time_t</literal> value <parameter>tt</parameter> to a corresponding Windows FILETIME
+value.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>tt</parameter>&nbsp;:</term>
+<listitem><simpara> a <literal>time_t</literal> value
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the Windows FILETIME value corresponding to <parameter>tt</parameter>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-lf-to-crlf"/>e2k_lf_to_crlf ()</title>
+<indexterm><primary>e2k_lf_to_crlf</primary></indexterm><programlisting><link linkend="char">char</link>*       e2k_lf_to_crlf                  (const <link linkend="char">char</link> *in);</programlisting>
+<para>
+Creates a copy of <parameter>in</parameter> with all LFs converted to CRLFs.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>in</parameter>&nbsp;:</term>
+<listitem><simpara> input text in UNIX ("\n") format
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the converted text, which the caller must free.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-crlf-to-lf"/>e2k_crlf_to_lf ()</title>
+<indexterm><primary>e2k_crlf_to_lf</primary></indexterm><programlisting><link linkend="char">char</link>*       e2k_crlf_to_lf                  (const <link linkend="char">char</link> *in);</programlisting>
+<para>
+Creates a copy of <parameter>in</parameter> with all CRLFs converted to LFs. (Actually,
+it just strips CRs, so any raw CRs will be removed.)</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>in</parameter>&nbsp;:</term>
+<listitem><simpara> input text in network ("\r\n") format
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the converted text, which the caller must free.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-strdup-with-trailing-slash"/>e2k_strdup_with_trailing_slash ()</title>
+<indexterm><primary>e2k_strdup_with_trailing_slash</primary></indexterm><programlisting><link linkend="char">char</link>*       e2k_strdup_with_trailing_slash  (const <link linkend="char">char</link> *path);</programlisting>
+<para>
+Copies <parameter>path</parameter>, appending a "/" to it if and only if it did not
+already end in "/".</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>path</parameter>&nbsp;:</term>
+<listitem><simpara> a URI or path
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the path, which the caller must free
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-entryid-to-dn"/>e2k_entryid_to_dn ()</title>
+<indexterm><primary>e2k_entryid_to_dn</primary></indexterm><programlisting>const <link linkend="char">char</link>* e2k_entryid_to_dn               (<link linkend="GByteArray">GByteArray</link> *entryid);</programlisting>
+<para>
+Finds an Exchange 5.5 DN inside a binary entryid property (such as
+<link linkend="PR-STORE-ENTRYID:CAPS"><type>PR_STORE_ENTRYID</type></link> or an element of <link linkend="PR-DELEGATES-ENTRYIDS:CAPS"><type>PR_DELEGATES_ENTRYIDS</type></link>).</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>entryid</parameter>&nbsp;:</term>
+<listitem><simpara> an Exchange entryid
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the entryid, which is a pointer into <parameter>entryid</parameter>'s data.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-ascii-strcase-equal"/>e2k_ascii_strcase_equal ()</title>
+<indexterm><primary>e2k_ascii_strcase_equal</primary></indexterm><programlisting><link linkend="gint">gint</link>        e2k_ascii_strcase_equal         (<link linkend="gconstpointer">gconstpointer</link> v,
+                                             <link linkend="gconstpointer">gconstpointer</link> v2);</programlisting>
+<para>
+ASCII-case-insensitive comparison function for use with <link linkend="GHashTable"><type>GHashTable</type></link>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>v</parameter>&nbsp;:</term>
+<listitem><simpara> a string
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>v2</parameter>&nbsp;:</term>
+<listitem><simpara> another string
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> <literal>TRUE</literal> if <parameter>v</parameter> and <parameter>v2</parameter> are ASCII-case-insensitively
+equal, <literal>FALSE</literal> if not.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-ascii-strcase-hash"/>e2k_ascii_strcase_hash ()</title>
+<indexterm><primary>e2k_ascii_strcase_hash</primary></indexterm><programlisting><link linkend="guint">guint</link>       e2k_ascii_strcase_hash          (<link linkend="gconstpointer">gconstpointer</link> v);</programlisting>
+<para>
+ASCII-case-insensitive hash function for use with <link linkend="GHashTable"><type>GHashTable</type></link>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>v</parameter>&nbsp;:</term>
+<listitem><simpara> a string
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> An ASCII-case-insensitive hashing of <parameter>v</parameter>.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-restriction-folders-only"/>e2k_restriction_folders_only ()</title>
+<indexterm><primary>e2k_restriction_folders_only</primary></indexterm><programlisting><link linkend="gboolean">gboolean</link>    e2k_restriction_folders_only    (<link linkend="E2kRestriction">E2kRestriction</link> *rn);</programlisting>
+<para>
+Examines <parameter>rn</parameter>, and determines if it can only return folders</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>rn</parameter>&nbsp;:</term>
+<listitem><simpara> a restriction
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> <literal>TRUE</literal> if <parameter>rn</parameter> will cause only folders to be returned
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-entryid-generate-oneoff"/>e2k_entryid_generate_oneoff ()</title>
+<indexterm><primary>e2k_entryid_generate_oneoff</primary></indexterm><programlisting><link linkend="GByteArray">GByteArray</link>* e2k_entryid_generate_oneoff     (const <link linkend="char">char</link> *display_name,
+                                             const <link linkend="char">char</link> *email,
+                                             <link linkend="gboolean">gboolean</link> unicode);</programlisting>
+<para>
+Constructs a "one-off" ENTRYID value that can be used as a MAPI
+recipient (eg, for a message forwarding server-side rule),
+corresponding to <parameter>display_name</parameter> and <parameter>email</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>display_name</parameter>&nbsp;:</term>
+<listitem><simpara> the display name of the user
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>email</parameter>&nbsp;:</term>
+<listitem><simpara> the email address
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>unicode</parameter>&nbsp;:</term>
+<listitem><simpara> <literal>TRUE</literal> to generate a Unicode ENTRYID (in which case
+<parameter>display_name</parameter> should be UTF-8), <literal>FALSE</literal> for an ASCII ENTRYID.
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the recipient ENTRYID
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-entryid-generate-local"/>e2k_entryid_generate_local ()</title>
+<indexterm><primary>e2k_entryid_generate_local</primary></indexterm><programlisting><link linkend="GByteArray">GByteArray</link>* e2k_entryid_generate_local      (const <link linkend="char">char</link> *exchange_dn);</programlisting>
+<para>
+Constructs an ENTRYID value that can be used as a MAPI
+recipient (eg, for a message forwarding server-side rule),
+corresponding to the local user identified by <parameter>exchange_dn</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>exchange_dn</parameter>&nbsp;:</term>
+<listitem><simpara> the Exchange 5.5-style DN of the local user
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the recipient ENTRYID
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-entryid-generate-contact"/>e2k_entryid_generate_contact ()</title>
+<indexterm><primary>e2k_entryid_generate_contact</primary></indexterm><programlisting><link linkend="GByteArray">GByteArray</link>* e2k_entryid_generate_contact    (<link linkend="GByteArray">GByteArray</link> *contact_entryid,
+                                             <link linkend="int">int</link> nth_address);</programlisting>
+<para>
+Constructs an ENTRYID value that can be used as a MAPI recipient
+(eg, for a message forwarding server-side rule), corresponding to
+the Contacts folder entry identified by <parameter>contact_entryid</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>contact_entryid</parameter>&nbsp;:</term>
+<listitem><simpara> the <link linkend="PR-ENTRYID:CAPS"><type>PR_ENTRYID</type></link> of an item in the user's Contacts
+folder.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>nth_address</parameter>&nbsp;:</term>
+<listitem><simpara> which of the contact's email addresses to use.
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the recipient ENTRYID
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-search-key-generate"/>e2k_search_key_generate ()</title>
+<indexterm><primary>e2k_search_key_generate</primary></indexterm><programlisting><link linkend="GByteArray">GByteArray</link>* e2k_search_key_generate         (const <link linkend="char">char</link> *addrtype,
+                                             const <link linkend="char">char</link> *address);</programlisting>
+<para>
+Constructs a PR_SEARCH_KEY value for <parameter>address</parameter></para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>addrtype</parameter>&nbsp;:</term>
+<listitem><simpara> the type of <parameter>address</parameter> (usually "SMTP" or "EX")
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>address</parameter>&nbsp;:</term>
+<listitem><simpara> the address data
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the search key
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-entryid-to-permanenturl"/>e2k_entryid_to_permanenturl ()</title>
+<indexterm><primary>e2k_entryid_to_permanenturl</primary></indexterm><programlisting><link linkend="char">char</link>*       e2k_entryid_to_permanenturl     (<link linkend="GByteArray">GByteArray</link> *entryid,
+                                             const <link linkend="char">char</link> *base_uri);</programlisting>
+<para>
+Creates a permanenturl based on <parameter>entryid</parameter> and <parameter>base_uri</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>entryid</parameter>&nbsp;:</term>
+<listitem><simpara> an ENTRYID (specifically, a PR_SOURCE_KEY)
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>base_uri</parameter>&nbsp;:</term>
+<listitem><simpara> base URI of the store containing <parameter>entryid</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the permanenturl, which the caller must free.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-permanenturl-to-entryid"/>e2k_permanenturl_to_entryid ()</title>
+<indexterm><primary>e2k_permanenturl_to_entryid</primary></indexterm><programlisting><link linkend="GByteArray">GByteArray</link>* e2k_permanenturl_to_entryid     (const <link linkend="char">char</link> *permanenturl);</programlisting>
+<para>
+Creates an ENTRYID (specifically, a PR_SOURCE_KEY) based on
+<parameter>permanenturl</parameter></para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>permanenturl</parameter>&nbsp;:</term>
+<listitem><simpara> an Exchange permanenturl
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the entryid
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+
+
+
+</refentry>

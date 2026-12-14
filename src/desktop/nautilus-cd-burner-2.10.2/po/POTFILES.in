@@ -1,0 +1,10 @@
+# List of source files containing translatable strings.
+# Please keep this file sorted alphabetically.
+burn-extension.c
+nautilus-burn-drive-selection.c
+nautilus-burn-drive.c
+nautilus-burn-recorder.c
+cdburn.glade
+make-iso.c
+nautilus-cd-burner.c
+ncb.schemas.in

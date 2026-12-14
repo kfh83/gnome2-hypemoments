@@ -1,0 +1,1133 @@
+# translation of libgtop.po to Arabic
+# translation of libgtop.libgtop-GNOME-2-0-port.ar.po to Arabic
+# This file is distributed under the same license as the PACKAGE package.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER.
+# Arafat Medini <lumina@silverpen.de>, 2002,2003.
+# Isam Bayazidi <bayazidi@arabeyes.org>, 2002.
+# Abdulaziz Al-Arfaj <alarfaj0@yahoo.com>, 2004.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: libgtop\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-06-13 11:49+0200\n"
+"PO-Revision-Date: 2004-09-04 17:52+0300\n"
+"Last-Translator: Abdulaziz Al-Arfaj <alarfaj0@yahoo.com>\n"
+"Language-Team: Arabic <support@arabeyes.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.3\n"
+"Plural-Forms: nplurals=4; plural=n==1 ? 0 : n==2 ? 1 : n>=3 && n<=10 ? 2 : "
+"3\n"
+"\n"
+
+#: lib/read.c:65
+#, c-format
+msgid "read %d byte"
+msgid_plural "read %d bytes"
+msgstr[0] "قراءة بايت واحدة"
+msgstr[1] "قراءة بايتين"
+msgstr[2] "قراءة %d بايتات"
+msgstr[3] "قراءة %d بايت"
+
+#: lib/read_data.c:53
+msgid "read data size"
+msgstr "قراءت حجم البيانات"
+
+#: lib/read_data.c:72
+#, fuzzy, c-format
+msgid "read %lu byte of data"
+msgid_plural "read %lu bytes of data"
+msgstr[0] "قراءة بايت واحدة"
+msgstr[1] "قراءة بايتين"
+msgstr[2] "قراءة %d بايتات"
+msgstr[3] "قراءة %d بايت"
+
+#: lib/write.c:52
+#, fuzzy, c-format
+msgid "wrote %d byte"
+msgid_plural "wrote %d bytes"
+msgstr[0] "كتابة بايت واحدة"
+msgstr[1] "كتابة بايتين"
+msgstr[2] "كتابة %d بايتات"
+msgstr[3] "كتابة %d بايت"
+
+#: src/daemon/gnuserv.c:460
+msgid "Enable debugging"
+msgstr "تفعيل التنقيح"
+
+#: src/daemon/gnuserv.c:460
+msgid "DEBUG"
+msgstr "تنقيح"
+
+#: src/daemon/gnuserv.c:462
+msgid "Enable verbose output"
+msgstr "تمكين اخراج مسهب"
+
+#: src/daemon/gnuserv.c:462
+msgid "VERBOSE"
+msgstr "مضجر"
+
+#: src/daemon/gnuserv.c:464
+msgid "Don't fork into background"
+msgstr "لا تشعّب إلى الخلفية"
+
+#: src/daemon/gnuserv.c:464
+msgid "NO-DAEMON"
+msgstr "لا-جنّي"
+
+#: src/daemon/gnuserv.c:466
+msgid "Invoked from inetd"
+msgstr "استُحضرت من inetd "
+
+#: src/daemon/gnuserv.c:466
+msgid "INETD"
+msgstr "INETD"
+
+#: src/daemon/gnuserv.c:500
+#, c-format
+msgid ""
+"Error on option %s: %s.\n"
+"Run '%s --help' to see a full list of available command line options.\n"
+msgstr ""
+"خطأ عند الخيار %s: %s.\n"
+"فعل '%s --help' لرئية قائمة كاملة لخيارات سطر الأوامر.\n"
+
+#: sysdeps/osf1/siglist.c:28 sysdeps/sun4/siglist.c:28
+msgid "Hangup"
+msgstr "أغلاق الخط"
+
+#: sysdeps/osf1/siglist.c:29 sysdeps/sun4/siglist.c:29
+msgid "Interrupt"
+msgstr "مقاطعة"
+
+#: sysdeps/osf1/siglist.c:30 sysdeps/sun4/siglist.c:30
+msgid "Quit"
+msgstr "خروج"
+
+#: sysdeps/osf1/siglist.c:31 sysdeps/sun4/siglist.c:31
+msgid "Illegal instruction"
+msgstr "توجيه ممنوع"
+
+#: sysdeps/osf1/siglist.c:32 sysdeps/sun4/siglist.c:32
+msgid "Trace trap"
+msgstr "فخ رسم"
+
+#: sysdeps/osf1/siglist.c:33 sysdeps/sun4/siglist.c:33
+msgid "Abort"
+msgstr "ايقاف"
+
+#: sysdeps/osf1/siglist.c:34 sysdeps/sun4/siglist.c:34
+msgid "EMT error"
+msgstr "خطأ EMT"
+
+#: sysdeps/osf1/siglist.c:35 sysdeps/sun4/siglist.c:35
+msgid "Floating-point exception"
+msgstr "استثناء Floating-point"
+
+#: sysdeps/osf1/siglist.c:36 sysdeps/sun4/siglist.c:36
+msgid "Kill"
+msgstr "قتل"
+
+#: sysdeps/osf1/siglist.c:37 sysdeps/sun4/siglist.c:37
+msgid "Bus error"
+msgstr "خطأ باص"
+
+#: sysdeps/osf1/siglist.c:38 sysdeps/sun4/siglist.c:38
+msgid "Segmentation violation"
+msgstr "انتهاك اﻻنقسام"
+
+#: sysdeps/osf1/siglist.c:39 sysdeps/sun4/siglist.c:39
+msgid "Bad argument to system call"
+msgstr "متغيّر سيء عند نداء النظام"
+
+#: sysdeps/osf1/siglist.c:40 sysdeps/sun4/siglist.c:40
+msgid "Broken pipe"
+msgstr "انبوب مكسور"
+
+#: sysdeps/osf1/siglist.c:41 sysdeps/sun4/siglist.c:41
+msgid "Alarm clock"
+msgstr "ساعة منبهة"
+
+#: sysdeps/osf1/siglist.c:42 sysdeps/sun4/siglist.c:42
+msgid "Termination"
+msgstr "إنهاء"
+
+#: sysdeps/osf1/siglist.c:43 sysdeps/sun4/siglist.c:43
+msgid "Urgent condition on socket"
+msgstr "حالة استعجالية عند نقطة الاتصال"
+
+#: sysdeps/osf1/siglist.c:44 sysdeps/sun4/siglist.c:44
+msgid "Stop"
+msgstr "توقّف"
+
+#: sysdeps/osf1/siglist.c:45 sysdeps/sun4/siglist.c:45
+msgid "Keyboard stop"
+msgstr "توقيف لوحة المفاتيح"
+
+#: sysdeps/osf1/siglist.c:46 sysdeps/sun4/siglist.c:46
+msgid "Continue"
+msgstr "متابعة"
+
+#: sysdeps/osf1/siglist.c:47 sysdeps/sun4/siglist.c:47
+msgid "Child status has changed"
+msgstr "تغيرت حالة الابن"
+
+#: sysdeps/osf1/siglist.c:48 sysdeps/sun4/siglist.c:48
+msgid "Background read from tty"
+msgstr "قراءة خلفية من tty"
+
+#: sysdeps/osf1/siglist.c:49 sysdeps/sun4/siglist.c:49
+msgid "Background write to tty"
+msgstr "كتابة خلفية لـ tty"
+
+#: sysdeps/osf1/siglist.c:50 sysdeps/sun4/siglist.c:50
+msgid "I/O now possible"
+msgstr "ادخال/اخراج ممكن الآن"
+
+#: sysdeps/osf1/siglist.c:51 sysdeps/sun4/siglist.c:51
+msgid "CPU limit exceeded"
+msgstr "تجاوز حد الـمعالج"
+
+#: sysdeps/osf1/siglist.c:52 sysdeps/sun4/siglist.c:52
+msgid "File size limit exceeded"
+msgstr "تجاوز حد حجم الملف"
+
+#: sysdeps/osf1/siglist.c:53 sysdeps/sun4/siglist.c:53
+msgid "Virtual alarm clock"
+msgstr "ساعة تنبيه تخيّلية"
+
+#: sysdeps/osf1/siglist.c:54 sysdeps/sun4/siglist.c:54
+msgid "Profiling alarm clock"
+msgstr "كتابة لمحة عن ساعة التنبيه"
+
+#: sysdeps/osf1/siglist.c:55 sysdeps/sun4/siglist.c:55
+msgid "Window size change"
+msgstr "تغير حجم النافذة"
+
+#: sysdeps/osf1/siglist.c:56 sysdeps/sun4/siglist.c:56
+msgid "Information request"
+msgstr "طلب معلومات"
+
+#: sysdeps/osf1/siglist.c:57 sysdeps/sun4/siglist.c:57
+msgid "User defined signal 1"
+msgstr "اشارة معرفة من طرف المستخدم 1"
+
+#: sysdeps/osf1/siglist.c:58 sysdeps/sun4/siglist.c:58
+msgid "User defined signal 2"
+msgstr "اشارة معرفة من طرف المستخدم 2"
+
+#~ msgid "Ticks (%ld per second):"
+#~ msgstr "نقرات (%ld في الثانية):"
+
+#~ msgid "Total"
+#~ msgstr "الكلي"
+
+#~ msgid "User"
+#~ msgstr "المستخدم"
+
+#~ msgid "Nice"
+#~ msgstr "جميلe"
+
+#~ msgid "Sys"
+#~ msgstr "نظام"
+
+#~ msgid "Idle"
+#~ msgstr "مبطل"
+
+#~ msgid ""
+#~ "CPU          (0x%08lx): %12.0f %12.0f %12.0f %12.0f %12.0f\n"
+#~ "\n"
+#~ msgstr ""
+#~ "CPU          (0x%08lx): %12.0f %12.0f %12.0f %12.0f %12.0f\n"
+#~ "\n"
+
+#~ msgid "CPU %3d      (0x%08lx): %12lu %12lu %12lu %12lu %12lu\n"
+#~ msgstr "CPU %3d      (0x%08lx): %12lu %12lu %12lu %12lu %12lu\n"
+
+#~ msgid "Percent:"
+#~ msgstr "بالمئة:"
+
+#~ msgid "Total (%)"
+#~ msgstr "الكلي (%)"
+
+#~ msgid "User (%)"
+#~ msgstr "المستخدم (%)"
+
+#~ msgid "Nice (%)"
+#~ msgstr "ظريف (%)"
+
+#~ msgid "Sys (%)"
+#~ msgstr "النظام (%)"
+
+#~ msgid "Idle (%)"
+#~ msgstr "مبطل (%)"
+
+#~ msgid ""
+#~ "CPU          (0x%08lx): %12.3f %12.3f %12.3f %12.3f %12.3f\n"
+#~ "\n"
+#~ msgstr ""
+#~ "CPU          (0x%08lx): %12.3f %12.3f %12.3f %12.3f %12.3f\n"
+#~ "\n"
+
+#~ msgid "CPU %3d      (0x%08lx): %12.3f %12.3f %12.3f %12.3f %12.3f\n"
+#~ msgstr "CPU %3d      (0x%08lx): %12.3f %12.3f %12.3f %12.3f %12.3f\n"
+
+#~ msgid "Spin:"
+#~ msgstr "تدوير:"
+
+#~ msgid "read data %d byte"
+#~ msgid_plural "read data %d bytes"
+#~ msgstr[0] "البيانات المقروءة بايت واحدة"
+#~ msgstr[1] "البيانات المقروءة بايتان"
+#~ msgstr[2] "البيانات المقروءة %d بايتات"
+#~ msgstr[3] "البيانات المقروءة %d بايت"
+
+#~ msgid "Total CPU Time"
+#~ msgstr "وقت المعالجة الكلي"
+
+#~ msgid "CPU Time in User Mode"
+#~ msgstr "وقت المعالجة عند نمط المستخدم"
+
+#~ msgid "CPU Time in User Mode (nice)"
+#~ msgstr "وقت المعالجة عند نمط المستخدم (طيب)"
+
+#~ msgid "CPU Time in System Mode"
+#~ msgstr "وقت المعالجة عند نمط النظام"
+
+#~ msgid "CPU Time in the Idle Task"
+#~ msgstr "وقت الـ CPU في المهمة الفارغة"
+
+#~ msgid "Tick Frequency"
+#~ msgstr "تردد الاشارات"
+
+#~ msgid "SMP Total CPU Time"
+#~ msgstr "SMP وقت الـ CPU الكلي"
+
+#~ msgid "SMP CPU Time in User Mode"
+#~ msgstr "وقت SMP CPU في نمط المستعمل"
+
+#~ msgid "SMP CPU Time in User Mode (nice)"
+#~ msgstr "وقت SMP CPU في نمط المستخدم (طيب)"
+
+#~ msgid "SMP CPU Time in System Mode"
+#~ msgstr "وقت SMP CPU في نمط النظام"
+
+#~ msgid "SMP CPU Time in the Idle Task"
+#~ msgstr "وقت SMP CPU في العملية الفارغة"
+
+#~ msgid "SMP CPU Flags"
+#~ msgstr "أعلام معالج SMP"
+
+#~ msgid "Number of clock ticks since system boot"
+#~ msgstr "عدد اشارات الساعة منذ تشغيل النظام"
+
+#~ msgid "Number of clock ticks the system spent in user mode"
+#~ msgstr "عدد اشارات الساعة التي قضاها النظام في نمط المستعمل"
+
+#~ msgid "Number of clock ticks the system spent in user mode (nice)"
+#~ msgstr "عدد اشارات الساعة التي قضاها النظام في نمط المستعمل (طيب)"
+
+#~ msgid "Number of clock ticks the system spent in system mode"
+#~ msgstr "عدد اشارات الساعة التي قضاها النظام في نمط النظام"
+
+#~ msgid "Number of clock ticks the system spent in the idle task"
+#~ msgstr "عدد نقرات الساعة التي قضاها النظام في مهمة فارغة"
+
+#~ msgid "Tick frequency (default is 100)"
+#~ msgstr "تردد اﻻشارات (الافتراض 100)"
+
+#~ msgid "Bit field indicating which CPU is currently running"
+#~ msgstr "حقل بتّات يبيّن أي معالجٍ يعمل حاليّاً"
+
+#~ msgid "Total blocks"
+#~ msgstr "جميع القوالب"
+
+#~ msgid "Free blocks"
+#~ msgstr "القوالب المطلقوة"
+
+#~ msgid "Available blocks"
+#~ msgstr "القوالب الجاهزة"
+
+#~ msgid "Total file nodes"
+#~ msgstr "ملفات العقد الكلية"
+
+#~ msgid "Free file nodes"
+#~ msgstr "ملفات العقد المطلوقة"
+
+#~ msgid "Block size"
+#~ msgstr "حجم الكتلة"
+
+#~ msgid "Free blocks available to the superuser"
+#~ msgstr "القوالب المطلوقة المتوفرة للمستعمل العام"
+
+#~ msgid "Free blocks available to non-superusers"
+#~ msgstr "القوالب المطلوقة المتوفرة للمستخدمين المحليين"
+
+#~ msgid "Load Average"
+#~ msgstr "حمل المتوسط"
+
+#~ msgid "Running Tasks"
+#~ msgstr "العمليات الشاغلة"
+
+#~ msgid "Number of Tasks"
+#~ msgstr "عدد العمليات"
+
+#~ msgid "Last PID"
+#~ msgstr "الـ PID الأخير"
+
+#~ msgid ""
+#~ "Number of jobs running simultaneously averaged over 1, 5 and 15 minutes"
+#~ msgstr ""
+#~ "عدد الأعمال الشاغلة متزامنة موسطة على دقيقة واحدة أو 5 دقائق أو 15 دقيقة."
+
+#~ msgid "Number of tasks currently running"
+#~ msgstr "عدد المهام الشاغلة حاليا"
+
+#~ msgid "Total number of tasks"
+#~ msgstr "عدد العمليات الكلي"
+
+#~ msgid "Total Memory"
+#~ msgstr "الذاكرة الكلية"
+
+#~ msgid "Used Memory"
+#~ msgstr "الذاكرة المستخدمة"
+
+#~ msgid "Free Memory"
+#~ msgstr "الذاكرة المطلوقة"
+
+#~ msgid "Shared Memory"
+#~ msgstr "الذاكرة المشترَكة"
+
+#~ msgid "Buffers"
+#~ msgstr "الحواجز المؤقتة"
+
+#~ msgid "Cached"
+#~ msgstr "محفوظة مؤقتا"
+
+#~ msgid "Locked"
+#~ msgstr "مقفول"
+
+#~ msgid "Total physical memory in kB"
+#~ msgstr "الذاكرة الفيزيائية الكلية بالكيلوبايت"
+
+#~ msgid "Used memory size in kB"
+#~ msgstr "الذاكرة المستعملة بالكيلوبايت"
+
+#~ msgid "Free memory size in kB"
+#~ msgstr "حجم الذاكرة المطلوق بالكيلوبايت"
+
+#~ msgid "Shared memory size in kB"
+#~ msgstr "حجم الذاكرة المشتركة بالكيلوبايت"
+
+#~ msgid "Size of buffers kB"
+#~ msgstr "ذ"
+
+#~ msgid "Size of cached memory in kB"
+#~ msgstr "حجم الذاكرة المؤقتة بالكيلوبايت"
+
+#~ msgid "Memory used from user processes in kB"
+#~ msgstr "الذاكرة المستعملة من عمليات المستعمل بالكيلوبايت"
+
+#~ msgid "Memory in locked pages in kB"
+#~ msgstr "ذاكرة الصفحات المقفولة بالكيلوبايت"
+
+#~ msgid "Number of list elements"
+#~ msgstr "عدد أجزاء القائمة"
+
+#~ msgid "Total size of list"
+#~ msgstr "الحجم الكلي للقائمة"
+
+#~ msgid "Size of a single list element"
+#~ msgstr "حجم جزء واحد من القائمة"
+
+#~ msgid "Size in kilobytes of message pool"
+#~ msgstr "حجم مجمع الرسائل بالكيلوبايت"
+
+#~ msgid "Number of entries in message map"
+#~ msgstr "عدد المدخلات في خريطة الرسائل"
+
+#~ msgid "Max size of message"
+#~ msgstr "الحجم الأقصى للرسالة"
+
+#~ msgid "Default max size of queue"
+#~ msgstr "الحجم الافتراضي الأقصى للصف"
+
+#~ msgid "Max queues system wide"
+#~ msgstr "الحد الأقصى للصفوف في كامل النظام"
+
+#~ msgid "Message segment size"
+#~ msgstr "حجم قطعة الرسالة"
+
+#~ msgid "Number of system message headers"
+#~ msgstr "عدد ترويسات رسائل النظام"
+
+#~ msgid "Interface Flags"
+#~ msgstr "شارات الواجهة"
+
+#~ msgid "MTU"
+#~ msgstr "MTU"
+
+#~ msgid "IPv4 Subnet"
+#~ msgstr "شبكة IPv4 فرعيّة"
+
+#~ msgid "IPv4 Address"
+#~ msgstr "عنوان IPv4"
+
+#~ msgid "Packets In"
+#~ msgstr "الرزم الداخلة"
+
+#~ msgid "Packets Out"
+#~ msgstr "الرزم الخارجة"
+
+#~ msgid "Packets Total"
+#~ msgstr "الرزم الكلية"
+
+#~ msgid "Bytes In"
+#~ msgstr "البايتات الداخلة"
+
+#~ msgid "Bytes Out"
+#~ msgstr "البايتات الخارجة"
+
+#~ msgid "Bytes Total"
+#~ msgstr "البايتات الكلية"
+
+#~ msgid "Errors In"
+#~ msgstr "الأخطاء الداخلة"
+
+#~ msgid "Errors Out"
+#~ msgstr "الأخطاء الخارجة"
+
+#~ msgid "Errors Total"
+#~ msgstr "الأخطاء الكلية"
+
+#~ msgid "Collisions"
+#~ msgstr "تصادمات"
+
+#~ msgid "IPv6 Address"
+#~ msgstr "عنوان IPv6"
+
+#~ msgid "IPv6 Prefix"
+#~ msgstr "سابقة IPv6"
+
+#~ msgid "IPv6 Scope"
+#~ msgstr "مجال IPv6"
+
+#~ msgid "Maximum Transfer Unit"
+#~ msgstr "وحدة النقل القصوى"
+
+#~ msgid "PPP State"
+#~ msgstr "حالة الـPPP"
+
+#~ msgid "Input bytes"
+#~ msgstr "بايتات الإدخال"
+
+#~ msgid "Output bytes"
+#~ msgstr "بايتات الإخراج"
+
+#~ msgid "Number of input bytes"
+#~ msgstr "عدد بايتات الإخراج"
+
+#~ msgid "Number of output bytes"
+#~ msgstr "عدد بايتات الإخراج"
+
+#~ msgid "Size"
+#~ msgstr "الحجم"
+
+#~ msgid "Length in bytes of the returned string."
+#~ msgstr "الطول بالبايتات للسلسلة المرجعة."
+
+#~ msgid "K_Flags"
+#~ msgstr "شارات K"
+
+#~ msgid "Min_Flt"
+#~ msgstr "Min_Flt"
+
+#~ msgid "Maj_Flt"
+#~ msgstr "الحد اﻻقصى"
+
+#~ msgid "CMin_Flt"
+#~ msgstr "CMin_Flt"
+
+#~ msgid "CMaj_Flt"
+#~ msgstr "CMaj_Flt"
+
+#~ msgid "KStk_ESP"
+#~ msgstr "KStk_ESP"
+
+#~ msgid "KStk_EIP"
+#~ msgstr "KStk_EIP"
+
+#~ msgid "NWChan"
+#~ msgstr "NWChan"
+
+#~ msgid "WChan"
+#~ msgstr "WChan"
+
+#~ msgid ""
+#~ "Kernel flags of the process.\n"
+#~ "\n"
+#~ "On Linux, currently every flag has the math bit set, because crt0.s "
+#~ "checks for math emulation, so this is not included in the output.\n"
+#~ "\n"
+#~ "This is probably a bug, as not every process is a compiled C program.\n"
+#~ "\n"
+#~ "The math bit should be a decimal 4, and the traced bit is decimal 10."
+#~ msgstr ""
+#~ "شارات الكرنل للعملية.\n"
+#~ "\n"
+#~ "عنج لنكس، لكل شارة مجموعة بايتات رياضية، بسبب فحص crt0.s لممثالة رياضية، "
+#~ "و بالتالي فهذا غير مضمن في الإخراج.\n"
+#~ "\n"
+#~ "هذا ربما خلل، بما أن كل عملية ليست برنامج C مجمع.\n"
+#~ "\n"
+#~ "البايت الرياضي يجب أن يكون عشري 4، و البايت المرسوم 10."
+
+#~ msgid ""
+#~ "The number of minor faults the process has made, those which have not "
+#~ "required loading a memory page from disk."
+#~ msgstr ""
+#~ "عدد الإخطاء البسيطة التي قامت بها العملية، و التي تطلبت تحميل صفحة ذاكرة "
+#~ "من القرص."
+
+#~ msgid ""
+#~ "The number of major faults the process has made, those which have "
+#~ "required loading a memory page from disk."
+#~ msgstr ""
+#~ "عدد الإخطاء الثقيلة التي قامت بها العملية، و التي تطلبت تحميل صفحة ذاكرة "
+#~ "من القرص."
+
+#~ msgid ""
+#~ "The number of minor faults that the process and its children have made."
+#~ msgstr "عدد الأخطاء الصغيرة التي قامت بها العملية و أبناءها."
+
+#~ msgid ""
+#~ "The number of major faults that the process and its children have made."
+#~ msgstr "عدد الإخطاء الثقيلة التي قامت بها العملية و أبنائها."
+
+#~ msgid ""
+#~ "The current value of esp (32-bit stack pointer), as found in the kernel "
+#~ "stack page for the process."
+#~ msgstr ""
+#~ "القيمة الحالية للـ esp (مؤشر 32-بت للكومة)، كما وجد في صفحة كومة الكرنل "
+#~ "للعملية."
+
+#~ msgid "The current EIP (32-bit instruction pointer)."
+#~ msgstr "الـ EIP الحالي (32-bit  )."
+
+#~ msgid ""
+#~ "This is the \"channel\" in which the process is waiting.  This is the "
+#~ "address of a system call, and can be looked up in a namelist if you need "
+#~ "a textual name.  (If you have an up-to-date /etc/psdatabase, then try ps -"
+#~ "l to see the WCHAN field in action)"
+#~ msgstr ""
+#~ "هذه \"القنات\" التي تنتظر فيها العملية. هذا نداء نظام، ويمكن مراجعته في "
+#~ "قائمة اسماء اذا استحققت الاسم النصي. (اذا كان لديك /etc/psdatabase محدثة، "
+#~ "فحاول ps -l لترى مساحة WCHAN وهي شاغلة)"
+
+#~ msgid "This is the textual name of the `nwchan' field."
+#~ msgstr "هذا الاسم النصي لمساحة `nwchan'."
+
+#~ msgid "Virtual"
+#~ msgstr "فعلي"
+
+#~ msgid "Resident"
+#~ msgstr "مقيم"
+
+#~ msgid "Share"
+#~ msgstr "مشترك"
+
+#~ msgid "Resident Set Size"
+#~ msgstr "حجم ظبط المقيم"
+
+#~ msgid "Resident Set Size Limit"
+#~ msgstr "حدود حجم ضبط المقيم"
+
+#~ msgid "Total # of pages of memory"
+#~ msgstr "الـ # الكلي لالذاكرة"
+
+#~ msgid "Number of pages of virtual memory"
+#~ msgstr "عدد الصفحات في الذاكرة الفعلية"
+
+#~ msgid "Number of resident set (non-swapped) pages"
+#~ msgstr "عدد الصفحات (الغير متبادلة) المضبوطة كمقيمة"
+
+#~ msgid "Number of pages of shared (mmap'd) memory"
+#~ msgstr "عدد صفحات الذاكرة المتقاسمة (mmap)"
+
+#~ msgid ""
+#~ "Number of pages the process has in real memory, minus 3 for "
+#~ "administrative purposes. This is just the pages which count towards text, "
+#~ "data, or stack space. This does not include pages which have not been "
+#~ "demand-loaded in, or which are swapped out."
+#~ msgstr ""
+#~ "عدد الصفحات التي للعملية في الذاكرة الحقيقية، إلا ثلاثة لأغراض إدارية. "
+#~ "هذه فقط الصفحات التي استعملت للنصوص و البيانات أو فضاء الكومة. هذا لا "
+#~ "يحتوي على صفحات حملت بطلب، او التي وقع اخراجها عند التبادل."
+
+#~ msgid ""
+#~ "Current limit in bytes on the rss of the process (usually 2,147,483,647)."
+#~ msgstr "الحد الحالي بالبايتات لـ rss العملية (عادة 2,147,483,647)."
+
+#~ msgid "Text_RSS"
+#~ msgstr "نص_RSS"
+
+#~ msgid "ShLib_RSS"
+#~ msgstr "ShLib_RSS"
+
+#~ msgid "Data_RSS"
+#~ msgstr "يبانات_RSS"
+
+#~ msgid "Stack_RSS"
+#~ msgstr "_كومة الـ RSS"
+
+#~ msgid "Dirty Size"
+#~ msgstr "الحجم المتسخ"
+
+#~ msgid "Start_Code"
+#~ msgstr "بدأ_الشفرة"
+
+#~ msgid "End_Code"
+#~ msgstr "نهاية_الشفرة"
+
+#~ msgid "Start_Stack"
+#~ msgstr "_كومة البدأ"
+
+#~ msgid "Text resident set size"
+#~ msgstr "حجم ضبط النص المقيم"
+
+#~ msgid "Shared-Lib resident set size"
+#~ msgstr "ضبط حجم المكتبات المشتركة"
+
+#~ msgid "Data resident set size"
+#~ msgstr "ضبط حجم البايانات المقيمة"
+
+#~ msgid "Stack resident set size"
+#~ msgstr "ضبط حجم الكومة المقيمة"
+
+#~ msgid "Total size of dirty pages"
+#~ msgstr "الحجم الكلي للصفحات المتسخة"
+
+#~ msgid "Address of beginning of code segment"
+#~ msgstr "عنوان بداية مقطع تشفيرة"
+
+#~ msgid "Address of end of code segment"
+#~ msgstr "عنوان نهاية مقطع تشفيرة"
+
+#~ msgid "Address of the bottom of stack segment"
+#~ msgstr "عنوان أسفل مقطع كومة"
+
+#~ msgid "Signal"
+#~ msgstr "اﻻشارة"
+
+#~ msgid "Blocked"
+#~ msgstr "اوقف"
+
+#~ msgid "SigIgnore"
+#~ msgstr "تجاهل اﻻشارة"
+
+#~ msgid "SigCatch"
+#~ msgstr "اﻻشارة"
+
+#~ msgid "Mask of pending signals"
+#~ msgstr "قناع الإشارات المتأخرة"
+
+#~ msgid "Mask of blocked signals"
+#~ msgstr "قناع الشارات التي اوقفت"
+
+#~ msgid "Mask of ignored signals"
+#~ msgstr "قناع الاشارات المتجاهلة"
+
+#~ msgid "Mask of caught signals"
+#~ msgstr "قناع الإشارات الممسوكة"
+
+#~ msgid "Cmd"
+#~ msgstr "أمر"
+
+#~ msgid "State"
+#~ msgstr "الحالة"
+
+#~ msgid "UID"
+#~ msgstr "هوية المستخدم (UID)"
+
+#~ msgid "GID"
+#~ msgstr "هوية المجموعة (GID)"
+
+#~ msgid "RGid"
+#~ msgstr "الهويّة الحقيقيّة للمجموعة"
+
+#~ msgid "RUid"
+#~ msgstr "الهويّة الحقيقيّة للمستخدم"
+
+#~ msgid "HasCPU"
+#~ msgstr "له المعالج"
+
+#~ msgid "Proc"
+#~ msgstr "المعالج"
+
+#~ msgid "LProc"
+#~ msgstr "المعالج الأخير"
+
+#~ msgid "Basename of executable file in call to exec()"
+#~ msgstr "Basename الملفات الـ executable عند النداء لـ exec()"
+
+#~ msgid "Single-Char code for process state (S=sleeping)"
+#~ msgstr "شفرة ذات رمز واحد لحالة عملية (ن=نائم)"
+
+#~ msgid "UID of process"
+#~ msgstr "UID العملية"
+
+#~ msgid "GID of process"
+#~ msgstr "GID العملية"
+
+#~ msgid "Real UID of process"
+#~ msgstr "هويّة المستخدم الحقيقيّة للعمليّة"
+
+#~ msgid "Real GID of process"
+#~ msgstr "هويّة المجموعة الحقيقيّة للعمليّة"
+
+#~ msgid "Has CPU"
+#~ msgstr "له المعالج"
+
+#~ msgid "Processor"
+#~ msgstr "المعالج"
+
+#~ msgid "Last Processor"
+#~ msgstr "المعالج الأخير"
+
+#~ msgid "Start_Time"
+#~ msgstr "وقت ال_بدأ"
+
+#~ msgid "RTime"
+#~ msgstr "وقتR"
+
+#~ msgid "UTime"
+#~ msgstr "وقتU"
+
+#~ msgid "STime"
+#~ msgstr "وقتS"
+
+#~ msgid "CUTime"
+#~ msgstr "وقتCU"
+
+#~ msgid "CSTime"
+#~ msgstr "وقتCS"
+
+#~ msgid "TimeOut"
+#~ msgstr "TimeOut"
+
+#~ msgid "It_Real_Value"
+#~ msgstr "It_Real_Value"
+
+#~ msgid "Frequency"
+#~ msgstr "تردد"
+
+#~ msgid "XCPU_UTime"
+#~ msgstr "XCPU_UTime"
+
+#~ msgid "XCPU_STime"
+#~ msgstr "XCPU_STime"
+
+#~ msgid "Start time of process in seconds since the epoch"
+#~ msgstr "وقت البداية للعملية بالثوان منذ العصر"
+
+#~ msgid "Real time accumulated by process (should be utime + stime)"
+#~ msgstr "الوقت الحقيقي المتراكم من طرف العملية (يجب أن يكون وقتu + وقتs)"
+
+#~ msgid "user-mode CPU time accumulated by process"
+#~ msgstr "وقت الـ CPU بنمط المستخدم المتراكم من طرف العملية"
+
+#~ msgid "kernel-mode CPU time accumulated by process"
+#~ msgstr "وقت الـ CPU بنمط الكرنل و المتراكم من طرف العملية"
+
+#~ msgid "cumulative utime of process and reaped children"
+#~ msgstr "وقتu التراكمي للعملية و الابناء المحصودة"
+
+#~ msgid "cumulative stime of process and reaped children"
+#~ msgstr "وقتs التراكمي للعملية و الابناء المحصودة"
+
+#~ msgid "The time (in jiffies) of the process's next timeout"
+#~ msgstr "الوقت (بالـ jiffies) لالـ timeout التالي للعملية"
+
+#~ msgid ""
+#~ "The time (in jiffies) before the next SIGALRM is sent to the process due "
+#~ "to an interval timer."
+#~ msgstr ""
+#~ "الوقت (بالـ jiffies) قبل بعث الـ SIGALRM التالي للعملية بسبب مؤقت فترات."
+
+#~ msgid "Tick frequency"
+#~ msgstr "تردد اﻻشارة"
+
+#~ msgid "SMP user-mode CPU time accumulated by process"
+#~ msgstr "وقت الـ SMP للـ CPU بنمط المستخدم، المتراكم من طرف العملية"
+
+#~ msgid "SMP kernel-mode CPU time accumulated by process"
+#~ msgstr "وقت الـ SMP للـ CPU بنمط الكرنل، المتراكم من طرف العملية"
+
+#~ msgid "Uid"
+#~ msgstr "هوية المستعمل"
+
+#~ msgid "EUid"
+#~ msgstr "EUid"
+
+#~ msgid "Gid"
+#~ msgstr "هوية المجموعة"
+
+#~ msgid "EGid"
+#~ msgstr "EGid"
+
+#~ msgid "SUid"
+#~ msgstr "هويّة المستخدم الموضوعة"
+
+#~ msgid "SGid"
+#~ msgstr "هويّة المجموعة الموضوعة"
+
+#~ msgid "FSUid"
+#~ msgstr "هوية المستخدم لنظام الملفّات"
+
+#~ msgid "FSGid"
+#~ msgstr "هوية المجموعة لنظام الملفّات"
+
+#~ msgid "Pid"
+#~ msgstr "Pid"
+
+#~ msgid "PPid"
+#~ msgstr "PPid"
+
+#~ msgid "PGrp"
+#~ msgstr "PGrp"
+
+#~ msgid "Session"
+#~ msgstr "جلسة"
+
+#~ msgid "Tty"
+#~ msgstr "Tty"
+
+#~ msgid "TPGid"
+#~ msgstr "TPGid"
+
+#~ msgid "Priority"
+#~ msgstr "الأولوية"
+
+#~ msgid "NGroups"
+#~ msgstr "عدد المجموعات"
+
+#~ msgid "Groups"
+#~ msgstr "المجموعات"
+
+#~ msgid "User ID"
+#~ msgstr "هوية المستخدم"
+
+#~ msgid "Effective User ID"
+#~ msgstr "هوية المستخدم الفعلية"
+
+#~ msgid "Group ID"
+#~ msgstr "هزية المجموعة"
+
+#~ msgid "Effective Group ID"
+#~ msgstr "هوية المجموعة الفعلية"
+
+#~ msgid "Set User ID"
+#~ msgstr "هويّة المستخدم الموضوعة"
+
+#~ msgid "Set Group ID"
+#~ msgstr "هويّة المجموعة الموضوعة"
+
+#~ msgid "Filesystem User ID"
+#~ msgstr "هويّة المستخدم لنظام الملفّات"
+
+#~ msgid "Filesystem Group ID"
+#~ msgstr "هويّة المجموعة لنظام الملفّات"
+
+#~ msgid "Process ID"
+#~ msgstr "هوية العملية"
+
+#~ msgid "PID of parent process"
+#~ msgstr "PID العملية الأب"
+
+#~ msgid "Process group ID"
+#~ msgstr "هوية مجموعة العمليات"
+
+#~ msgid "Session ID"
+#~ msgstr "هوية الجلسة"
+
+#~ msgid "Full device number of controlling terminal"
+#~ msgstr "رقم الجهاز الكلي للشاشة الطرفية المتحكمة"
+
+#~ msgid "Terminal process group ID"
+#~ msgstr "هوية مجموعة الشاشات الطرفية"
+
+#~ msgid "Kernel scheduling priority"
+#~ msgstr "أولوية تخطيط الكرنل"
+
+#~ msgid "Standard unix nice level of process"
+#~ msgstr "المستوى الطيب باعتيادي يونكس للعملية"
+
+#~ msgid "Number of additional process groups"
+#~ msgstr "عدد مجموعات العمليّات الإضافيّة"
+
+#~ msgid "Array of additional process groups"
+#~ msgstr "مصفوفة مجموعات العمليّات الإضافيّة"
+
+#~ msgid "Number of entries in semaphore map"
+#~ msgstr "عدد المدخلات في خريطة ادات انشاء الاشارات (semaphore)"
+
+#~ msgid "Max number of arrays"
+#~ msgstr "العدد الأقصى للصفوف"
+
+#~ msgid "Max semaphores system wide"
+#~ msgstr "العدد الأقصى لمنشئات الاشارات في كامل النظام"
+
+#~ msgid "Number of undo structures system wide"
+#~ msgstr "عدد هياكل الإلغاء في كامل النظام"
+
+#~ msgid "Max semaphores per array"
+#~ msgstr "العدد الأقصى لمنشئات الاشارات لكل صف"
+
+#~ msgid "Max ops per semop call"
+#~ msgstr "العدد الأقصى للعمليات لكل نداء عملية انشاء اشارة"
+
+#~ msgid "Max number of undo entries per process"
+#~ msgstr "العدد الأقصى للخانات الإلغاء لكل عملية"
+
+#~ msgid "sizeof struct sem_undo"
+#~ msgstr "حجم الهيكل sem_undo"
+
+#~ msgid "Semaphore max value"
+#~ msgstr "حجم الأقصى لأدات انشاء الإشارات (Semaphore)"
+
+#~ msgid "Adjust on exit max value"
+#~ msgstr "تكييف بحسب قيمة الاخراج القصوى"
+
+#~ msgid "Max segment size"
+#~ msgstr "الحجم الأقصى للقطعة"
+
+#~ msgid "Min segment size"
+#~ msgstr "الحجم الأدنى للقطعة"
+
+#~ msgid "Max number of segments"
+#~ msgstr "العدد الأقصى للقطع"
+
+#~ msgid "Max shared segments per process"
+#~ msgstr "العدد الأقصى للقطع المتقاسمة في عملية"
+
+#~ msgid "Max total shared memory"
+#~ msgstr "الذاكرة القصوى المتقاسمة"
+
+#~ msgid "Total Swap Space"
+#~ msgstr "فضاء التبديل الكلي"
+
+#~ msgid "Used Swap Space"
+#~ msgstr "فضاء تبديل مستعمل"
+
+#~ msgid "Free Swap Space"
+#~ msgstr "فضاء تبادل فارغ"
+
+#~ msgid "Page In"
+#~ msgstr "صفحة إلى الداخل"
+
+#~ msgid "Page Out"
+#~ msgstr "صفحة إلى الخارج"
+
+#~ msgid ""
+#~ "Total number of swap pages that have been brought in since system boot"
+#~ msgstr "العدد الكلي لصفحات التبادل التي ادخلت منذ تشغيل النظام"
+
+#~ msgid ""
+#~ "Total number of swap pages that have been brought out since system boot"
+#~ msgstr "العدد الكلي لصفحات التبادل التي اخرجت منذ تشغيل النظام"
+
+#~ msgid "Server Features"
+#~ msgstr "ميزات النادل"
+
+#~ msgid "CPU Usage"
+#~ msgstr "استعمال المعالج"
+
+#~ msgid "Memory Usage"
+#~ msgstr "استعمال الذاكرة"
+
+#~ msgid "Swap Usage"
+#~ msgstr "استعمال التبادل"
+
+#~ msgid "System Uptime"
+#~ msgstr "وقت عمل النظام"
+
+#~ msgid "Load Averange"
+#~ msgstr "متوسط التحميل"
+
+#~ msgid "Shared Memory Limits"
+#~ msgstr "حدود الذاكرة المشتركة"
+
+#~ msgid "Message Queue Limits"
+#~ msgstr "حدود صف الرسائل"
+
+#~ msgid "Semaphore Set Limits"
+#~ msgstr "ضبط حدود أدات إنشاء الإشارات (Semaphore)"
+
+#~ msgid "List of running Processes"
+#~ msgstr "قائمة للعمليات الشاغلة"
+
+#~ msgid "Process Status information"
+#~ msgstr "معلومات عن حالة العملية"
+
+#~ msgid "Process UID and TTY information"
+#~ msgstr "معلومات عن UID و TTY العملية"
+
+#~ msgid "Process Memory information"
+#~ msgstr "معلومات عن ذاكرة العملية"
+
+#~ msgid "Process Time information"
+#~ msgstr "معلومات عن وقت العملية"
+
+#~ msgid "Process Signal information"
+#~ msgstr "معلومات عن اشارة العملية"
+
+#~ msgid "Process Kernel Data information"
+#~ msgstr "معلومات عن قيم الكرنل للعملية"
+
+#~ msgid "Process Segment information"
+#~ msgstr "معلومات قطعة العملية"
+
+#~ msgid "Process Arguments"
+#~ msgstr "متغيرات العملية"
+
+#~ msgid "Process Memory Map"
+#~ msgstr "خريطة ذاكرة العملية"
+
+#~ msgid "Mount List"
+#~ msgstr "قائمة التجهيز"
+
+#~ msgid "File System Usage"
+#~ msgstr "استعمال نظام الملفات"
+
+#~ msgid "Network Load"
+#~ msgstr "تحميل الشبكة"
+
+#~ msgid "PPP Statistics"
+#~ msgstr "إحصائيات PPP"
+
+#~ msgid "Command line arguments of the process"
+#~ msgstr "متغيارات سطر الأوامر للعملية"
+
+#~ msgid "List of currently mounted filesystems"
+#~ msgstr "قائمة لأنظمة الملفات الجازة حاليا"
+
+#~ msgid "Uptime"
+#~ msgstr "وقت التعلق"
+
+#~ msgid "Idletime"
+#~ msgstr "وقت العطل"
+
+#~ msgid "BootTime"
+#~ msgstr "وقت الإقلاع"
+
+#~ msgid "Time in seconds since system boot"
+#~ msgstr "الوقت بالثواني منذ تشغيل النظام"
+
+#~ msgid "Time in seconds the system spent in the idle task since system boot"
+#~ msgstr ""
+#~ "الوقت بالثواني الذي قضاه النظام في المهمة الفارغة منذ اعادة تشغيل النظام"
+
+#~ msgid "Time of last system boot in seconds since the epoch"
+#~ msgstr "وقت آخر إقلاعٍ للنّظام بالثّوني منذ بداية العصر"

@@ -1,0 +1,172 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="ximian-connector-e2k-kerberos">
+<refmeta>
+<refentrytitle>e2k-kerberos</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>XIMIAN-CONNECTOR Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>e2k-kerberos</refname><refpurpose>Kerberos utilities</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+enum        <link linkend="E2kKerberosResult">E2kKerberosResult</link>;
+<link linkend="E2kKerberosResult">E2kKerberosResult</link> <link linkend="e2k-kerberos-change-password">e2k_kerberos_change_password</link>
+                                            (const <link linkend="char">char</link> *user,
+                                             const <link linkend="char">char</link> *domain,
+                                             const <link linkend="char">char</link> *old_password,
+                                             const <link linkend="char">char</link> *new_password);
+<link linkend="E2kKerberosResult">E2kKerberosResult</link> <link linkend="e2k-kerberos-check-password">e2k_kerberos_check_password</link>
+                                            (const <link linkend="char">char</link> *user,
+                                             const <link linkend="char">char</link> *domain,
+                                             const <link linkend="char">char</link> *password);
+</synopsis>
+</refsynopsisdiv>
+
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+
+</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="E2kKerberosResult"/>enum E2kKerberosResult</title>
+<indexterm><primary>E2kKerberosResult</primary></indexterm><programlisting>typedef enum {
+	E2K_KERBEROS_OK,
+	E2K_KERBEROS_USER_UNKNOWN,
+	E2K_KERBEROS_PASSWORD_INCORRECT,
+	E2K_KERBEROS_PASSWORD_EXPIRED,
+	E2K_KERBEROS_PASSWORD_TOO_WEAK,
+
+	E2K_KERBEROS_KDC_UNREACHABLE,
+	E2K_KERBEROS_TIME_SKEW,
+
+	E2K_KERBEROS_FAILED,
+} E2kKerberosResult;
+</programlisting>
+<para>
+The result from <link linkend="e2k-kerberos-change-password"><function>e2k_kerberos_change_password()</function></link> or
+<link linkend="e2k-kerberos-check-password"><function>e2k_kerberos_check_password()</function></link>.
+</para><variablelist role="enum">
+<varlistentry>
+<term><literal>E2K_KERBEROS_OK</literal></term>
+<listitem><simpara>Success
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_KERBEROS_USER_UNKNOWN</literal></term>
+<listitem><simpara>Unknown user
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_KERBEROS_PASSWORD_INCORRECT</literal></term>
+<listitem><simpara>Password incorrect
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_KERBEROS_PASSWORD_EXPIRED</literal></term>
+<listitem><simpara>Password has expired and must be changed
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_KERBEROS_PASSWORD_TOO_WEAK</literal></term>
+<listitem><simpara>Server rejected change_password request
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_KERBEROS_KDC_UNREACHABLE</literal></term>
+<listitem><simpara>DNS or network error while trying to
+reach Kerberos server
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_KERBEROS_TIME_SKEW</literal></term>
+<listitem><simpara>Could not communicate with Kerberos server
+due to client/server clock skew
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_KERBEROS_FAILED</literal></term>
+<listitem><simpara>Other error
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-kerberos-change-password"/>e2k_kerberos_change_password ()</title>
+<indexterm><primary>e2k_kerberos_change_password</primary></indexterm><programlisting><link linkend="E2kKerberosResult">E2kKerberosResult</link> e2k_kerberos_change_password
+                                            (const <link linkend="char">char</link> *user,
+                                             const <link linkend="char">char</link> *domain,
+                                             const <link linkend="char">char</link> *old_password,
+                                             const <link linkend="char">char</link> *new_password);</programlisting>
+<para>
+Changes the password for the given user</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>user</parameter>&nbsp;:</term>
+<listitem><simpara> username
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>domain</parameter>&nbsp;:</term>
+<listitem><simpara> Windows (2000) domain name
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>old_password</parameter>&nbsp;:</term>
+<listitem><simpara> currrent password
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>new_password</parameter>&nbsp;:</term>
+<listitem><simpara> password to be changed to
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> an <link linkend="E2kKerberosResult"><type>E2kKerberosResult</type></link>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-kerberos-check-password"/>e2k_kerberos_check_password ()</title>
+<indexterm><primary>e2k_kerberos_check_password</primary></indexterm><programlisting><link linkend="E2kKerberosResult">E2kKerberosResult</link> e2k_kerberos_check_password
+                                            (const <link linkend="char">char</link> *user,
+                                             const <link linkend="char">char</link> *domain,
+                                             const <link linkend="char">char</link> *password);</programlisting>
+<para>
+Checks if the password is valid, invalid, or expired</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>user</parameter>&nbsp;:</term>
+<listitem><simpara> username
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>domain</parameter>&nbsp;:</term>
+<listitem><simpara> Windows (2000) domain name
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>password</parameter>&nbsp;:</term>
+<listitem><simpara> current password
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> <literal>E2K_KERBEROS_OK</literal>, <literal>E2K_KERBEROS_USER_UNKNOWN</literal>,
+<literal>E2K_KERBEROS_PASSWORD_INCORRECT</literal>, <literal>E2K_KERBEROS_PASSWORD_EXPIRED</literal>,
+or <literal>E2K_KERBEROS_FAILED</literal> (for unknown errors)
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+
+
+
+</refentry>

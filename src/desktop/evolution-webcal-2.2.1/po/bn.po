@@ -1,0 +1,165 @@
+# translation of evolution-webcal.HEAD.po to bangla
+# Bangla Translation of evolution-webcal.HEAD.po.
+# This file is distributed under the same license as the PACKAGE package.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER.
+# Runa Bhattacharjee <runa@bengalinux.org>, 2004.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: evolution-webcal.HEAD\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-01-10 11:55-0500\n"
+"PO-Revision-Date: 2004-08-05 12:56+0530\n"
+"Last-Translator: Runa Bhattacharjee <runa@bengalinux.org>\n"
+"Language-Team: bangla <gnome-translation@bengalinux.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.3.1\n"
+
+#: evolution-webcal.schemas.in.in.h:1
+msgid "How to handle webcal URLs"
+msgstr "webcal-এর URLগুলো কী প্রক্রিয়ায় পরিচালিত হবে"
+
+#: evolution-webcal.schemas.in.in.h:2
+msgid "Run program in terminal"
+msgstr "টার্মিন্যালে প্রোগ্রাম চালাও"
+
+#: evolution-webcal.schemas.in.in.h:3
+msgid "Set to true to have a program specified in command handle webcal URLs"
+msgstr ""
+"একটি প্রোগ্রামের দ্বারা webcalএর URL কমান্ডে পরিচালনা করতে হলে, মান সত্য হিসাবে "
+"নির্ধারণ করুন"
+
+#: evolution-webcal.schemas.in.in.h:4
+msgid "True if the program to handle this URL should be run in a terminal"
+msgstr ""
+"মান সত্য হলে এই URL-টি পরিচালনা করবার জন্য যে প্রোগ্রামটি ব্যবহার করা হবে তা "
+"টার্মিন্যালে চলবে"
+
+#: evolution-webcal.schemas.in.in.h:5
+msgid "URL handler for webcal uris"
+msgstr "webcal uri দেখার জন্য  URL হ্যন্ডলার"
+
+# msgstr "webcal uri সামলানোর জন্য  URL হ্যন্ডলার"
+#: src/evolution-webcal-main.c:53
+#, c-format
+msgid ""
+"There was an error parsing the calendar, \"%s\". Please verify that it is a "
+"valid calendar, and try again."
+msgstr ""
+"ক্যালেন্ডার \"%s\", পার্স করতে সমস্যা হয়েছে। অনুগ্রহ করে ক্যালেন্ডারের বৈধতা পরীক্ষা "
+"করে পুনরায় প্রচেষ্টা করুন।"
+
+#: src/evolution-webcal-main.c:58
+msgid "Error Parsing Calendar"
+msgstr "ক্যালেন্ডার পার্স করতে সমস্যা হয়েছে"
+
+#: src/evolution-webcal-main.c:124
+#, c-format
+msgid "Access to the calendar, \"%s\", is forbidden."
+msgstr "ক্যালেন্ডার \"%s\" ব্যবহারের জন্য অনুমোদিত নয়।"
+
+#: src/evolution-webcal-main.c:129
+#, c-format
+msgid "The calendar, \"%s\", was not found on the server."
+msgstr "ক্যালেন্ডার \"%s\" সার্ভারে পাওয়া যায়নি।"
+
+#: src/evolution-webcal-main.c:134
+#, c-format
+msgid "There was an internal server error while trying to load \"%s\"."
+msgstr "\"%s\" লোড করবার সময সার্ভারে অভ্যন্তরীন সমস্যা হয়েছে।"
+
+# msgstr "\"%s\" লোড করবার সময সার্ভারে অাভ্যন্তরীন সমস্যা হয়েছে।"
+#: src/evolution-webcal-main.c:139
+#, c-format
+msgid "There was an error loading the calendar, \"%s\"."
+msgstr "ক্যালেন্ডার \"%s\" লোড করতে সমস্যা হয়েছে।"
+
+#: src/evolution-webcal-main.c:144
+msgid "Error Loading Calendar"
+msgstr "ক্যালেন্ডার লোড করতে সমস্যা হয়েছে"
+
+#: src/evolution-webcal-main.c:173
+#, c-format
+msgid "The URI \"%s\" is invalid."
+msgstr "URI \"%s\" বৈধ নয়।"
+
+#: src/evolution-webcal-main.c:174
+msgid "Invalid URI Specified"
+msgstr "অবৈধ URI নির্ধারণ করা হয়েছে"
+
+#: src/evolution-webcal-main.c:220
+msgid "No URI Specified"
+msgstr "কোনো URI নির্ধারিত হয়নি"
+
+#: src/evolution-webcal-main.c:221
+msgid ""
+"No URI to load was specified. You need to pass the URI of the calendar to "
+"subscribe to, as an argument on the command line."
+msgstr ""
+"লোড করবার জন্য কোনো URI নির্ধারন করা হয়নি. সাবস্ক্রাইব করতে হলে কমান্ড লাইনে, "
+"ক্যালেন্ডারের URI অার্গুমেন্ট হিসাবে প্রেরণ করতে হবে।"
+
+# msgstr "\"%s\" লোড করবার সময সার্ভারে অাভ্যন্তরীন সমস্যা হয়েছে।"
+#: src/evolution-webcal-notify.c:270
+#, fuzzy, c-format
+msgid "No events or tasks were found in the calendar \"%s\"."
+msgstr "ক্যালেন্ডার \"%s\" লোড করতে সমস্যা হয়েছে।"
+
+#: src/evolution-webcal-notify.c:273
+msgid "<b>No Tasks or Events Found</b>"
+msgstr ""
+
+#: src/evolution-webcal-notify.c:329
+#, fuzzy, c-format
+msgid ""
+"You are already subscribed to the calendar \"%s\". Please subscribe to "
+"another calendar."
+msgstr ""
+"অাপনি \"%s\" ক্যালেন্ডারে  পূর্বেই সাবস্ক্রাইব করেছেন। অনুগ্রহ করে অন্য একটি "
+"ক্যালেন্ডারে সাবস্ক্রাইব করুন।"
+
+#: src/evolution-webcal-notify.c:332
+msgid "<b>Already Subscribed</b>"
+msgstr "<b>পূর্বে সাবস্ক্রাইব করা হয়েছে</b>"
+
+#: src/evolution-webcal-notify.c:357
+msgid "Subscribe to Calendar"
+msgstr "এই ক্যালেন্ডারে সাবস্ক্রাইব করো"
+
+#: src/evolution-webcal-notify.c:402
+msgid "_Subscribe"
+msgstr "সাবস্ক্রাইব করো (_ব)"
+
+#. Description
+#: src/evolution-webcal-notify.c:441
+msgid "No Description"
+msgstr "কোনো বিবরণ লেখা নেই"
+
+#. Refresh entry label
+#: src/evolution-webcal-notify.c:459
+msgid "_Refresh Every:"
+msgstr "নতুন করে প্রদর্শন করো প্রতি (_দ):"
+
+#. Color picker label
+#: src/evolution-webcal-notify.c:465
+msgid "C_olor:"
+msgstr "রঙ (_র):"
+
+#: src/evolution-webcal-notify.c:494
+msgid "Days"
+msgstr "দিন"
+
+# দিন-সমূহ হবে নাকি ??
+#: src/evolution-webcal-notify.c:498
+msgid "Hours"
+msgstr "ঘণ্টা"
+
+#: src/evolution-webcal-notify.c:502
+msgid "Minutes"
+msgstr "মিনিট"
+
+#: src/evolution-webcal-notify.c:506
+msgid "Weeks"
+msgstr "সপ্তাহ"

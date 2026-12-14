@@ -1,0 +1,1249 @@
+# Turkish translation of ggv.
+# Copyright (C) 1999-2003, 2004 Free Software Foundation, Inc.
+# Arman Aksoy <armish@linux-sevenler.deZ, 2003.
+# Fatih Demir <kabalak@gtranslator.org>, 1999.
+# Görkem Çetin <gorkem@gelecek.com.tr>, 2002-2003.
+# RIDVAN CAN <ridvan@geleceklinux.org>, 2003.
+# Baris Cicek <baris@teamforce.name.tr>, 2004.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ggv\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-03-08 17:57+0200\n"
+"PO-Revision-Date: 2005-03-01 07:58+0200\n"
+"Last-Translator: Erçin EKER <erc.caldera@gmx.net>\n"
+"Language-Team: Turkish <gnome-turk@gnome.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms:  nplurals=1; plural=0;\n"
+
+#: bonobo/GNOME_GGV.server.in.in.h:1
+msgid "GGV PostScript Document Control"
+msgstr "GGV PostScript Belge Denetimi"
+
+#: bonobo/GNOME_GGV.server.in.in.h:2
+msgid "GGV PostScript View"
+msgstr "GGV PostScript görünümü"
+
+#: bonobo/GNOME_GGV.server.in.in.h:3
+msgid "GGV PostScript viewer factory"
+msgstr "GGV PostScript gösterici üreticisi"
+
+#: bonobo/ggv-control-ui.xml.h:2
+#, no-c-format
+msgid "15_0%"
+msgstr "% _150"
+
+#: bonobo/ggv-control-ui.xml.h:3
+msgid "1:1"
+msgstr "1:1"
+
+#: bonobo/ggv-control-ui.xml.h:5
+#, no-c-format
+msgid "25%"
+msgstr "%25"
+
+#: bonobo/ggv-control-ui.xml.h:6
+msgid "Change zoom factor to default"
+msgstr "Yakınlaştırıcı faktörü öntanımlıya değiştir"
+
+#: bonobo/ggv-control-ui.xml.h:7
+msgid "Decrease zoom factor"
+msgstr "Odaklama oranını azalt"
+
+#: bonobo/ggv-control-ui.xml.h:8
+msgid "Fit"
+msgstr "Sayfaya uydur"
+
+#: bonobo/ggv-control-ui.xml.h:9
+msgid "Fit Width"
+msgstr "Genişliği Uydur"
+
+#: bonobo/ggv-control-ui.xml.h:10
+msgid "Fit _Width"
+msgstr "_Genişliği Uydur"
+
+#: bonobo/ggv-control-ui.xml.h:11
+msgid "Fit to Page _Size"
+msgstr "_Sayfa Boyutuna Uydur"
+
+#: bonobo/ggv-control-ui.xml.h:12
+msgid "Fit to Page _Width"
+msgstr "Sayfa _Genişliğine Uydur"
+
+#: bonobo/ggv-control-ui.xml.h:13
+msgid "In"
+msgstr "İç"
+
+#: bonobo/ggv-control-ui.xml.h:14
+msgid "Increase zoom factor"
+msgstr "Odaklama oranını artır"
+
+#: bonobo/ggv-control-ui.xml.h:15
+msgid "Other"
+msgstr "Diğer"
+
+#: bonobo/ggv-control-ui.xml.h:16
+msgid "Out"
+msgstr "Dış"
+
+#: bonobo/ggv-control-ui.xml.h:17
+msgid "Zoom _In"
+msgstr "_Büyüt"
+
+#: bonobo/ggv-control-ui.xml.h:18
+msgid "Zoom _Out"
+msgstr "_Küçült"
+
+#: bonobo/ggv-control-ui.xml.h:19
+msgid "Zoom the page to be as wide as the window"
+msgstr "Sayfayı pencere genişliği kadar yakınlaştır"
+
+#: bonobo/ggv-control-ui.xml.h:20
+msgid "Zoom the page to fit in the window"
+msgstr "Sayfayı pencereye uyacak şekilde yakınlaştır"
+
+#: bonobo/ggv-control-ui.xml.h:22
+#, no-c-format
+msgid "_100%"
+msgstr "%1_00"
+
+#: bonobo/ggv-control-ui.xml.h:24
+#, no-c-format
+msgid "_200%"
+msgstr "%_200"
+
+#: bonobo/ggv-control-ui.xml.h:26
+#, no-c-format
+msgid "_400%"
+msgstr "%_400"
+
+#: bonobo/ggv-control-ui.xml.h:28
+#, no-c-format
+msgid "_50%"
+msgstr "%_50"
+
+#: bonobo/ggv-control-ui.xml.h:30
+#, no-c-format
+msgid "_75%"
+msgstr "%_75"
+
+#: bonobo/ggv-control-ui.xml.h:31
+msgid "_Auto-fit"
+msgstr "_Otomatik uydur"
+
+#: bonobo/ggv-control-ui.xml.h:32
+msgid "_Default Zoom"
+msgstr "Öntanımlı _Odaklama"
+
+#: bonobo/ggv-control-ui.xml.h:33
+msgid "_Fit Window"
+msgstr "_Pencereye Uydur"
+
+#: bonobo/ggv-control-ui.xml.h:34
+msgid "_No Auto-fit"
+msgstr "O_tomatik uydurma yok"
+
+#: bonobo/ggv-control-ui.xml.h:35
+msgid "_Zoom"
+msgstr "_Odaklama"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:1 src/ggvutils.c:59
+msgid "10x14"
+msgstr "10x14"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:2 src/ggvutils.c:49
+msgid "A0"
+msgstr "A0"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:3 src/ggvutils.c:50
+msgid "A1"
+msgstr "A1"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:4 src/ggvutils.c:51
+msgid "A2"
+msgstr "A2"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:5 src/ggvutils.c:52
+msgid "A3"
+msgstr "A3"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:6 src/ggvutils.c:53
+msgid "A4"
+msgstr "A4"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:7 src/ggvutils.c:54
+msgid "A5"
+msgstr "A5"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:8 src/ggvutils.c:55
+msgid "B4"
+msgstr "B4"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:9 src/ggvutils.c:56
+msgid "B5"
+msgstr "B5"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:10 src/ggvutils.c:42
+msgid "BBox"
+msgstr "BBox"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:11 src/ggvutils.c:48
+msgid "Executive"
+msgstr "Executive"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:12
+msgid "First"
+msgstr "First"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:13 src/ggvutils.c:57
+msgid "Folio"
+msgstr "Folyo"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:14
+msgid "Go to first page"
+msgstr "İlk sayfaya git"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:15
+msgid "Go to last page"
+msgstr "Son sayfaya git"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:16
+msgid "Go to next page"
+msgstr "Sonraki sayfaya geç"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:17
+msgid "Go to previous page"
+msgstr "Önceki sayfaya geç"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:18
+msgid "Last"
+msgstr "Son"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:19 src/ggvutils.c:45
+msgid "Ledger"
+msgstr "Ledger"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:20 src/ggvutils.c:46
+msgid "Legal"
+msgstr "Legal"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:21 src/ggvutils.c:43
+msgid "Letter"
+msgstr "Zarf"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:22
+msgid "Next"
+msgstr "Sonraki"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:23
+msgid "Open the preferences dialog"
+msgstr "Tercihler penceresini aç"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:24
+msgid "Post_Script Viewer Preferences"
+msgstr "Post_Script Görüntüleyici Tercihleri"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:25
+msgid "Prev"
+msgstr "Önceki"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:26
+msgid "Print"
+msgstr "Yazdır"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:27
+msgid "Print marked pages"
+msgstr "Işaretlenmiş sayfaları yazdır"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:28
+msgid "Print the whole document"
+msgstr "Tüm belgeyi yazdır"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:29 src/ggvutils.c:58
+msgid "Quarto"
+msgstr "Quarto"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:30
+msgid "Save marked pages to a file"
+msgstr "Işaretlenmiş sayfaları yeni bir dosyaya kaydet"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:31 src/ggvutils.c:47
+msgid "Statement"
+msgstr "Söylem"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:32 src/ggvutils.c:44
+msgid "Tabloid"
+msgstr "Dikey"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:33
+msgid "_Document Orientation"
+msgstr "_Belge Yönü"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:34
+msgid "_Document Size"
+msgstr "B_elge Boyutu"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:35 src/ggv-ui.xml.h:23
+msgid "_Edit"
+msgstr "Dü_zenle"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:36 src/ggv-ui.xml.h:24
+msgid "_File"
+msgstr "_Dosya"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:37
+msgid "_First page"
+msgstr "İ_lk sayfa"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:38
+msgid "_Go"
+msgstr "_Git"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:39
+msgid "_Landscape"
+msgstr "_Yatay"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:40
+msgid "_Last page"
+msgstr "_Son sayfa"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:41
+msgid "_Next page"
+msgstr "S_onraki sayfa"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:42
+msgid "_Orientation"
+msgstr "K_ağıt yönü"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:43
+msgid "_Portrait"
+msgstr "_Dikey"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:44
+msgid "_Previous page"
+msgstr "Ö_nceki sayfa"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:45
+msgid "_Print document"
+msgstr "Belgeyi _yazdır"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:46
+msgid "_Print marked pages"
+msgstr "Işaretlenmiş _sayfaları yazdır"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:47
+msgid "_Save marked pages"
+msgstr "Işaretlen_miş sayfaları kaydet"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:48
+msgid "_Seascape"
+msgstr "Deniz manzara_sı"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:49
+msgid "_Size"
+msgstr "Bo_yut"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:50
+msgid "_Upside down"
+msgstr "_Baş aşağı"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:51 src/ggv-ui.xml.h:30
+msgid "_View"
+msgstr "_Görüntüle"
+
+#: bonobo/ggv-postscript-view.c:874
+#, c-format
+msgid ""
+"Unable to execute print command:\n"
+"%s"
+msgstr ""
+"Yazdırma komutu çalıştırılamadı:\n"
+"%s"
+
+#: bonobo/ggv-postscript-view.c:931
+msgid ""
+"No pages have been marked.\n"
+"Do you want to save the whole document?"
+msgstr ""
+"Işaretlenmiş sayfa yok.\n"
+"Tüm belgenin yazdırılmasını ister misiniz?"
+
+#: bonobo/ggv-postscript-view.c:956
+msgid "Select a file to save pages as"
+msgstr "Sayfaların kaydedileceği bir dosya seçin"
+
+#: bonobo/ggv-postscript-view.c:964 src/ggv-window.c:330
+msgid "PostScript Documents"
+msgstr "PostScript Belgeleri"
+
+#: bonobo/ggv-postscript-view.c:970 src/ggv-window.c:336
+msgid "All Files"
+msgstr "Tüm Dosyalar"
+
+#: bonobo/ggv-postscript-view.c:1009
+msgid ""
+"A file with this name already exists.\n"
+"Do you want to overwrite it?"
+msgstr ""
+"Bu isimde bir dosya zaten var.\n"
+"Üzerine yazmak istiyor musunuz?"
+
+#: bonobo/ggv-postscript-view.c:1050
+msgid ""
+"No pages have been marked.\n"
+"Do you want to print the whole document?"
+msgstr ""
+"Işaretlenmiş sayfa yok.\n"
+"Tüm belgenin yazdırılmasını ister misiniz?"
+
+#: bonobo/ggv-postscript-view.c:2117
+msgid "GhostScript output"
+msgstr "GhostScript çıktısı"
+
+#: bonobo/ggv-postscript-view.c:2149
+msgid "Document title"
+msgstr "Belge başlığı"
+
+#: bonobo/ggv-postscript-view.c:2152
+msgid "GGV control status"
+msgstr "GGV denetim durumu"
+
+#: bonobo/ggv-postscript-view.c:2155
+msgid "Number of pages"
+msgstr "Sayfa sayısı"
+
+#: bonobo/ggv-postscript-view.c:2158
+msgid "Page names"
+msgstr "Sayfa isimleri"
+
+#: bonobo/ggv-postscript-view.c:2161
+msgid "Current page number"
+msgstr "Mevcut sayfanın numarası"
+
+#: bonobo/ggv-postscript-view.c:2164
+msgid "Document width"
+msgstr "Belge genişliği"
+
+#: bonobo/ggv-postscript-view.c:2167
+msgid "Document height"
+msgstr "Belge yüksekliği"
+
+#: bonobo/ggv-postscript-view.c:2171
+msgid "Document orientation"
+msgstr "Belgenin yönü"
+
+#: bonobo/ggv-postscript-view.c:2174
+msgid "Default orientation"
+msgstr "Öntanımlı yön"
+
+#: bonobo/ggv-postscript-view.c:2178
+msgid "Default size"
+msgstr "Öntanımlı boyut"
+
+#: bonobo/ggv-postscript-view.c:2183
+msgid "Override document orientation"
+msgstr "Belgenin yönünü gözardı et"
+
+#: bonobo/ggv-postscript-view.c:2187
+msgid "Override document size"
+msgstr "Belge boyutunu gözardı et"
+
+#: bonobo/ggv-postscript-view.c:2191 ggv.schemas.in.h:21
+msgid "Respect EOF comment"
+msgstr "EOF açıklamalarını göz önüne al"
+
+#: bonobo/ggv-postscript-view.c:2195
+msgid "Antialiasing"
+msgstr "Kenarları yumuşat"
+
+#: bonobo/ggv-sidebar.c:358
+msgid "Toggle marked state of all pages"
+msgstr "Tüm pencerelerin işaretlerini tersine çevir"
+
+#: bonobo/ggv-sidebar.c:359
+msgid ""
+"Toggle marked state of all pages: previously marked pages will be unmarked "
+"and unmarked ones will become marked."
+msgstr ""
+"Tüm sayfaların işaretlenme durumunu değiştirir: önceden işaretlenmiş "
+"sayfaların işaretleri kalkacak ve işaretsiz olanlar işaretlenecek."
+
+#: bonobo/ggv-sidebar.c:371
+msgid "Toggle marked state of odd pages"
+msgstr "Çift pencerelerin işaretlerini tersine çevir"
+
+#: bonobo/ggv-sidebar.c:372
+msgid ""
+"Toggle marked state of odd pages: previously marked odd pages will be "
+"unmarked and unmarked ones will become marked."
+msgstr ""
+"Çift pencerelerin işaretlerini tersine çevir: önceden işaretlenmiş tek "
+"sayfaların işaretleri kaldırılacak ve işaretsizler işaretlenecek."
+
+#: bonobo/ggv-sidebar.c:386
+msgid "Toggle marked state of even pages"
+msgstr "Çift pencerelerin işaretlerini tersine çevir"
+
+#: bonobo/ggv-sidebar.c:387
+msgid ""
+"Toggle marked state of even pages: previously marked even pages will be "
+"unmarked and unmarked ones will become marked."
+msgstr ""
+"Çift pencerelerin işaretlerini tersine çevir: önceden işaretlenmiş çift "
+"sayfaların işaretleri kaldırılacak ve işaretsizler işaretlenecek."
+
+#: bonobo/ggv-sidebar.c:401
+msgid "Clear marked state of all pages"
+msgstr "Tüm sayfaların işaretini kaldır"
+
+#: bonobo/ggv-sidebar.c:402
+msgid "Clear marked state of all pages: all pages will be unmarked."
+msgstr "Tüm sayfaların işaretini kaldır: tüm sayfalar işaretlenmemiş olacak."
+
+#: ggv.desktop.in.h:1
+msgid "PostScript Viewer"
+msgstr "PostScript Görüntüleyici"
+
+#: ggv.desktop.in.h:2
+msgid "View PostScript files"
+msgstr "PostScript dosyalarını görüntüle"
+
+#: ggv.schemas.in.h:1
+msgid "Antialiased rendering"
+msgstr "Yumuşak ver"
+
+#: ggv.schemas.in.h:2
+msgid "Antialiasing arguments"
+msgstr "Yumuşak değişkenler"
+
+#: ggv.schemas.in.h:3
+msgid "Autojump"
+msgstr "Otomatik atla"
+
+#: ggv.schemas.in.h:4
+msgid "Command line arguments for antialiasing."
+msgstr "Komut satırı değişkenleri için yumuşatma."
+
+#: ggv.schemas.in.h:5
+msgid "Command line used to execute the PostScript interpreter."
+msgstr "PostScript yorumlayıcı yürütmesinde komut satırı kullan."
+
+#: ggv.schemas.in.h:6
+msgid "Coordinate units"
+msgstr "Koordinat birimleri"
+
+#: ggv.schemas.in.h:7
+msgid "Default document orientation"
+msgstr "Öntanımlı belge yönü"
+
+#: ggv.schemas.in.h:8
+msgid "Default page size"
+msgstr "Öntanımlı sayfa boyutu"
+
+#: ggv.schemas.in.h:9
+msgid "Default zoom factor"
+msgstr "Öntanımlı odaklanma faktörü"
+
+#: ggv.schemas.in.h:10
+msgid ""
+"If true, the orientation specified by the document will be overriden with "
+"the default orientation."
+msgstr ""
+"Doğru ise, öntanımlı yönlendirme ile belirtilen belgeye yönlendirmeyi "
+"geçersiz kılabilirsiniz."
+
+#: ggv.schemas.in.h:11
+msgid "Override document specified orientation"
+msgstr "Belgede belirtilen yönü geçersiz kıl"
+
+#: ggv.schemas.in.h:12
+msgid "Override document specified page size"
+msgstr "Belge boyutunu gözardı et"
+
+#: ggv.schemas.in.h:13
+msgid "PDF to DSC conversion command"
+msgstr "DSC'e PDF konuşma komutu"
+
+#: ggv.schemas.in.h:14
+msgid "PDF to PS conversion command"
+msgstr "PS'e PDF konuşma komutu"
+
+#: ggv.schemas.in.h:15
+msgid "Page flip"
+msgstr "Sayfa çevirmesi"
+
+#: ggv.schemas.in.h:16
+msgid "Panel on right-hand side"
+msgstr "Kenar panelini sağa yerleştir"
+
+#: ggv.schemas.in.h:17
+msgid "Percentage of the viewable area to move when scrolling."
+msgstr "Kaydırırken son görünür parçayı çıkart."
+
+#: ggv.schemas.in.h:18
+msgid "Percentage of the viewable area to scroll"
+msgstr "Kaydırılacak görünür alan miktarı"
+
+#: ggv.schemas.in.h:19
+msgid "PostScript interpreter command"
+msgstr "PostScript yorumlayıcı komutu"
+
+#: ggv.schemas.in.h:20
+msgid "Printing command"
+msgstr "Yazdırma komutu"
+
+#: ggv.schemas.in.h:22
+msgid "Save window geometry"
+msgstr "Pencere boyutunu kaydet"
+
+#: ggv.schemas.in.h:23
+msgid "Show menubar"
+msgstr "Menüçubuğunu göster"
+
+#: ggv.schemas.in.h:24
+msgid "Show previous visible area when scrolling"
+msgstr "Kaydırırken son görünür parçayı çıkart"
+
+#: ggv.schemas.in.h:25
+msgid "Show side panel"
+msgstr "Kenar panelini göster"
+
+#: ggv.schemas.in.h:26
+msgid "Show statusbar"
+msgstr "Durum çubuğunu göster"
+
+#: ggv.schemas.in.h:27
+msgid "Show toolbar"
+msgstr "Araç çubuğunu göster"
+
+#: ggv.schemas.in.h:28
+msgid "The command line used to convert PDF files to PostScript."
+msgstr "PostScript'i PDF dosyalarına dönüştürken komut satırı kullan."
+
+#: ggv.schemas.in.h:29
+msgid "The command line used to create PostScript DSC files from PDF files."
+msgstr ""
+"PDF dosyalarından PostScript DSC dosyaları oluştururken komut satırı kullan."
+
+#: ggv.schemas.in.h:30
+msgid "The command used to unpack files compressed with bzip2."
+msgstr "Açılmış dosyaları bzip2 ile sıkıştırmada komut kullan."
+
+#: ggv.schemas.in.h:31
+msgid "The command used to unpack files compressed with gzip."
+msgstr "Açılmış dosyaları gzip ile sıkıştırmada komut kullan."
+
+#: ggv.schemas.in.h:32
+msgid ""
+"The default page size to use when no page size is specified by the document "
+"or when the user wishes to override the size specified in the document."
+msgstr ""
+"Sayfa boyutu belirtilmemiş belgelerde öntanımlı sayfa boyutunu kullan yada "
+"belirtilmiş belgeyi kullanıcının istediği boyutta kullan."
+
+#: ggv.schemas.in.h:33
+msgid ""
+"The default zoom factor for the document. The value should belong to the "
+"interval [0.05, 30.0]."
+msgstr ""
+"Belge için öntanımlı belge odaklanması. [0.05, 30.0] değer aralığa ait sahip "
+"olmalı."
+
+#: ggv.schemas.in.h:34
+msgid "The height of the viewer's window."
+msgstr "Gösterici pencere yüksekliği."
+
+#: ggv.schemas.in.h:35
+msgid ""
+"The orientation to use when the document defines no orientation or when the "
+"user wishes to override the document specified orientation."
+msgstr ""
+"Belgede yönlendirme tanımlanmadığı zaman yönlendirme kullan yada belgeyi "
+"geçersiz  kılmak için kullanıcı isteklerini belirt."
+
+#: ggv.schemas.in.h:36
+msgid "The shell command used to print files."
+msgstr "Dosyaları yazdırmada kabuk komutu kullan."
+
+#: ggv.schemas.in.h:37
+msgid "The width of the viewer's window."
+msgstr "Gösterici pencere genişliği."
+
+#: ggv.schemas.in.h:38
+msgid "Toolbar style"
+msgstr "Araç çubuğu stili"
+
+#: ggv.schemas.in.h:39
+msgid "Unbzip2 command"
+msgstr "Unbzip2 komutu"
+
+#: ggv.schemas.in.h:40
+msgid "Ungzip command"
+msgstr "Ungzip komutu"
+
+#: ggv.schemas.in.h:41
+msgid "Units for the coordinate display."
+msgstr "Ekran koordinatı için birimler."
+
+#: ggv.schemas.in.h:42
+msgid "Viewer window height"
+msgstr "Gösterici pencere yüksekliği"
+
+#: ggv.schemas.in.h:43
+msgid "Viewer window width"
+msgstr "Gösterici pencere genişliği"
+
+#: ggv.schemas.in.h:44
+msgid "Watch document for changes"
+msgstr "Değişiklikler için belgeyi yenile"
+
+#: ggv.schemas.in.h:45
+msgid ""
+"Whether GGV should automatically flip pages when you scroll to the edge."
+msgstr "GGV sayfayı kaydırdığı zaman otomatik olarak sayfalar çevrilsin."
+
+#: ggv.schemas.in.h:46
+msgid ""
+"Whether the PostScript display widget should poll the viewed file for "
+"changes and reload it if it changes."
+msgstr ""
+"Değiştirilen ve değiştirilip tekrar yüklenen sayfalar için gösterilmiş "
+"dosyanın gerekirse parçacık yoklamasını göster."
+
+#: ggv.schemas.in.h:47
+msgid ""
+"Whether the PostScript display widget should use its default page size "
+"instead of the one specified in the document."
+msgstr ""
+"Belirlenmiş belgeye öntanımlı sayfa boyutunu yerine onun PostScript parçacık "
+"gösterimini kullan."
+
+#: ggv.schemas.in.h:48
+msgid ""
+"Whether the PostScript display widget will respect the End Of File comment. "
+"If true, the widget will only parse the document until EOF comment."
+msgstr ""
+"Dosya açıklamalarının sonunda PostScript parçacıklarına itibar et. Eğer "
+"belgeyi parçacık ayrıştırıcı EOF kadar yorumlarsa."
+
+#: ggv.schemas.in.h:49
+msgid ""
+"Whether the control should jump to next page when using keyboard to scroll."
+msgstr "Klavyeden kaydırma kullanıldığı zaman gerekirse sonraki sayfaya atla."
+
+#: ggv.schemas.in.h:50
+msgid "Whether the document should be rendered in an antialiased mode."
+msgstr "Belgeye yumuşatma kipi verilsin."
+
+#: ggv.schemas.in.h:51
+msgid "Whether the menubar should be visible by default."
+msgstr "Menü araççubuğu öntanımlı olarak görülebilir olsun."
+
+#: ggv.schemas.in.h:52
+msgid "Whether the side panel should appear on the right of the display area."
+msgstr "Yan pano sağda görünsün."
+
+#: ggv.schemas.in.h:53
+msgid "Whether the side panel should be visible by default."
+msgstr "Yan pano öntanımlı olarak görebilir olsun."
+
+#: ggv.schemas.in.h:54
+msgid "Whether the statusbar should be visible by default."
+msgstr "Durum çubuğu öntanımlı olarak görebilir olsun."
+
+#: ggv.schemas.in.h:55
+msgid ""
+"Whether the toolbar buttons show icons, text, both or use the GNOME-wide "
+"default."
+msgstr ""
+"Metni ,simgeleri düğmeleri, her ikisinide araççubuğunda göster yada GNOME "
+"öntanımlı durumu kullan."
+
+#: ggv.schemas.in.h:56
+msgid "Whether the toolbar should be visible by default."
+msgstr "Araç çubuğu öntanımlı olarak görebilir olsun."
+
+#: ggv.schemas.in.h:57
+msgid ""
+"Whether the user wants to see a rectangle outlining the previously visible "
+"area when scrolling."
+msgstr ""
+"Kullanıcı kaydırma yaptığı zaman önceden dikdörtgen olarak hazırlanmış alan "
+"görülebilir olsun."
+
+#: ggv.schemas.in.h:58
+msgid "Whether the viewer should save and restore the window geometry."
+msgstr "Göstericiyi kaydet yada pencere yapılandırmasını geri yükle."
+
+#: src/ggv-prefs-ui.c:541
+msgid "GGV Preferences"
+msgstr "GGV Ayarları"
+
+#. zoom choice menu
+#: src/ggv-prefs-ui.c:547
+msgid "Default _Zoom:"
+msgstr "Ö_ntanımlı Odaklama:"
+
+#. auto-fit choice menu
+#: src/ggv-prefs-ui.c:575
+msgid "A_uto-fit mode:"
+msgstr "_Otomatik uydur kipi:"
+
+#. units choice menu
+#: src/ggv-prefs-ui.c:600
+msgid "Coordinate _units:"
+msgstr "_Koordinat birimleri:"
+
+#. size choice menu
+#: src/ggv-prefs-ui.c:624
+msgid "_Fallback page size:"
+msgstr "Ö_nceden seçilen kağıt boyutu:"
+
+#: src/ggv-prefs-ui.c:647
+msgid "Override _document size"
+msgstr "_Belge boyutunu gözardı et"
+
+#. orientation choice menu
+#: src/ggv-prefs-ui.c:656
+msgid "Fallback _media orientation:"
+msgstr "Ö_nceden seçilen kağıt yönü:"
+
+#: src/ggv-prefs-ui.c:680
+msgid "O_verride document orientation"
+msgstr "B_elgenin kağıt yönünü gözardı et"
+
+#. antialiasing
+#: src/ggv-prefs-ui.c:689
+msgid "A_ntialiasing"
+msgstr "_Yumuşatma"
+
+#: src/ggv-prefs-ui.c:700
+msgid "_Respect EOF comments"
+msgstr "_EOF yorumlarını göz önüne al"
+
+#. watch file
+#: src/ggv-prefs-ui.c:709
+msgid "_Watch file"
+msgstr "_Dosyayı izle"
+
+#: src/ggv-prefs-ui.c:718
+msgid "Document"
+msgstr "Belge"
+
+#. show side panel
+#: src/ggv-prefs-ui.c:727
+msgid "_Show side panel"
+msgstr "_Kenar panelini göster"
+
+#: src/ggv-prefs-ui.c:738
+msgid "_Put side panel on the right-hand side"
+msgstr "_Kenar panelini sağa yerleştir"
+
+#. show menubar
+#: src/ggv-prefs-ui.c:747
+msgid "Show _menubar"
+msgstr "_Menü çubuğunu göster"
+
+#. show toolbar
+#: src/ggv-prefs-ui.c:756
+msgid "Show _toolbar"
+msgstr "_Araç çubuğunu göster"
+
+#. show statusbar
+#: src/ggv-prefs-ui.c:766
+msgid "Show statusba_r"
+msgstr "_Durum çubuğunu göster"
+
+#. save geometry
+#: src/ggv-prefs-ui.c:776
+msgid "Save _geometry"
+msgstr "_Pencere boyutunu kaydet"
+
+#: src/ggv-prefs-ui.c:785
+msgid "Layout"
+msgstr "Desen"
+
+#: src/ggv-prefs-ui.c:796
+msgid "_Jump to beginning of page"
+msgstr "S_ayfanın başına git"
+
+#: src/ggv-prefs-ui.c:805
+msgid "Automatically _flip pages"
+msgstr "Sayfaları otomatik ç_evir"
+
+#: src/ggv-prefs-ui.c:816
+msgid "Outline _last visible part when scrolling"
+msgstr "Kaydırırken _son görünür parçayı çıkart"
+
+#: src/ggv-prefs-ui.c:827
+msgid "Amount of _visible area to scroll"
+msgstr "Kaydırılacak _görünür alan miktarı"
+
+#: src/ggv-prefs-ui.c:840
+msgid "Navigation"
+msgstr "Gezinme"
+
+#. interpreter
+#: src/ggv-prefs-ui.c:849
+msgid "_Interpreter:"
+msgstr "Ç_evirmen:"
+
+#. antialiasing
+#: src/ggv-prefs-ui.c:869
+msgid "A_ntialiasing:"
+msgstr "_Yumuşak yazutipleri:"
+
+#. PDF->DSC command
+#: src/ggv-prefs-ui.c:889
+msgid "Convert _PDF to DSC file:"
+msgstr "DSC dosyasını _PDF'ye dönüştür:"
+
+#. scan PDF command
+#: src/ggv-prefs-ui.c:913
+msgid "Convert _PDF to PS:"
+msgstr "_PDF'i PS'e çevir:"
+
+#. unzip command: gzip
+#: src/ggv-prefs-ui.c:937
+msgid "_Gzip:"
+msgstr "_Gzip:"
+
+#. unzip command: bzip2
+#: src/ggv-prefs-ui.c:957
+msgid "_Bzip2:"
+msgstr "_Bzip2:"
+
+#: src/ggv-prefs-ui.c:976
+msgid "Ghostscript"
+msgstr "Ghostscript"
+
+#. print command
+#: src/ggv-prefs-ui.c:985
+msgid "_Print command:"
+msgstr "_Yazdırma komutu:"
+
+#: src/ggv-prefs-ui.c:1003
+msgid "Printing"
+msgstr "Yazdırıyorum"
+
+#: src/ggv-ui.xml.h:1
+msgid "About this application"
+msgstr "Bu uygulama hakkında"
+
+#: src/ggv-ui.xml.h:2
+msgid "Cancel"
+msgstr "İptal"
+
+#: src/ggv-ui.xml.h:3
+msgid "Close this window"
+msgstr "Bu pencereyi kapat"
+
+#: src/ggv-ui.xml.h:4
+msgid "Help for this application"
+msgstr "Bu uygulama için yardım"
+
+#: src/ggv-ui.xml.h:5
+msgid "Open"
+msgstr "Aç"
+
+#: src/ggv-ui.xml.h:6
+msgid "Open a new PostScript document"
+msgstr "Yeni bir postscript belgesi aç"
+
+#: src/ggv-ui.xml.h:7
+msgid "Open in new window"
+msgstr "Yeni pencerede aç"
+
+#: src/ggv-ui.xml.h:8
+msgid "Open in this window"
+msgstr "Bu pencerede aç"
+
+#: src/ggv-ui.xml.h:9
+msgid "Reload"
+msgstr "Yeniden yükle"
+
+#: src/ggv-ui.xml.h:10
+msgid "Reload current document"
+msgstr "Geçerli belgeyi yeniden yükle"
+
+#: src/ggv-ui.xml.h:11
+msgid "Show Side_bar"
+msgstr "_Kenar çubuğunu göster"
+
+#: src/ggv-ui.xml.h:12
+msgid "Show _Menus"
+msgstr "_Mönüleri göster"
+
+#: src/ggv-ui.xml.h:13
+msgid "Show _Statusbar"
+msgstr "_Durum çubuğunu göster"
+
+#: src/ggv-ui.xml.h:14
+msgid "Show _Toolbar"
+msgstr "_Araç çubuğunu göster"
+
+#: src/ggv-ui.xml.h:15
+msgid "Show/hide the menus"
+msgstr "Menüyü göster/gizle"
+
+#: src/ggv-ui.xml.h:16
+msgid "Show/hide the sidebar"
+msgstr "Kenar çubuğunu göster/gizle"
+
+#: src/ggv-ui.xml.h:17
+msgid "Show/hide the statusbar"
+msgstr "Durum çubuğunu göster/gizle"
+
+#: src/ggv-ui.xml.h:18
+msgid "Show/hide the toolbar"
+msgstr "Araç çubuğunu göster/gizle"
+
+#: src/ggv-ui.xml.h:19
+msgid "Toggle fullscreen mode"
+msgstr "Tam ekran aç/kapat"
+
+#: src/ggv-ui.xml.h:20
+msgid "_About"
+msgstr "_Hakkında"
+
+#: src/ggv-ui.xml.h:21
+msgid "_Close"
+msgstr "_Kapat"
+
+#: src/ggv-ui.xml.h:22
+msgid "_Contents"
+msgstr "İç_indekiler"
+
+#: src/ggv-ui.xml.h:25
+msgid "_Full Screen"
+msgstr "_Tam Ekran"
+
+#: src/ggv-ui.xml.h:26
+msgid "_Help"
+msgstr "_Yardım"
+
+#: src/ggv-ui.xml.h:27
+msgid "_Layout"
+msgstr "Düz_en"
+
+#: src/ggv-ui.xml.h:28
+msgid "_Open"
+msgstr "_Aç"
+
+#: src/ggv-ui.xml.h:29
+msgid "_Reload"
+msgstr "_Yeniden yükle"
+
+#: src/ggv-window.c:267 src/ggv-window.c:376 src/ggv-window.c:607
+#: src/ggv-window.c:647 src/ggv-window.c:955
+#, c-format
+msgid ""
+"Unable to load file:\n"
+"%s"
+msgstr ""
+"Dosya yüklenemedi:\n"
+"%s"
+
+#: src/ggv-window.c:303 src/ggv-window.c:1038
+msgid "GGV: no document loaded"
+msgstr "GGV: belge yüklenmedi"
+
+#: src/ggv-window.c:319
+msgid "Select a PostScript document"
+msgstr "Bir Postscript belgesi seç"
+
+#: src/ggv-window.c:411
+#, c-format
+msgid ""
+"Unable to reload file:\n"
+"%s"
+msgstr ""
+"Dosya yeniden yüklenemedi:\n"
+"%s"
+
+#: src/ggv-window.c:522
+msgid "Jaka Mocnik (current maintainer)"
+msgstr "Jaka Mocnik (şimdiki yönetici)"
+
+#: src/ggv-window.c:532
+msgid "And many more..."
+msgstr "Ve çok daha fazla..."
+
+#: src/ggv-window.c:539
+msgid "translator-credits"
+msgstr "Barış Çiçek <baris@teamforce.name.tr>"
+
+#: src/ggv-window.c:553
+msgid "Gnome Ghostview"
+msgstr "Gnome Ghostview"
+
+#: src/ggv-window.c:556
+msgid "The GNOME PostScript document previewer"
+msgstr "GNOME PostScript belge görüntüleyici"
+
+#: src/ggv-window.c:981
+msgid "Open recent files"
+msgstr "En son kullanılan dosyaları aç"
+
+#: src/ggv-window.c:1081
+msgid "Open a file."
+msgstr "Bir dosya aç."
+
+#: src/ggv-window.c:1233
+msgid " - GGV"
+msgstr " - GGV"
+
+#: src/ggv-window.c:1324
+#, c-format
+msgid ""
+"Unable to reload file after it changed:\n"
+"%s"
+msgstr ""
+"Dosya değiştikten sonra yeniden yüklenemedi:\n"
+"%s"
+
+#: src/ggvutils.c:71
+msgid "Portrait"
+msgstr "Portre"
+
+#: src/ggvutils.c:72
+msgid "Landscape"
+msgstr "Manzara"
+
+#: src/ggvutils.c:73
+msgid "Upside Down"
+msgstr "Alt-üst"
+
+#: src/ggvutils.c:74
+msgid "Seascape"
+msgstr "Deniz manzara_sı"
+
+#: src/ggvutils.c:82
+msgid "inch"
+msgstr "inç"
+
+#: src/ggvutils.c:83
+msgid "mm"
+msgstr "mm"
+
+#: src/ggvutils.c:84
+msgid "cm"
+msgstr "cm"
+
+#: src/ggvutils.c:85
+msgid "point"
+msgstr "nokta"
+
+#: src/ggvutils.c:107
+msgid "None"
+msgstr "Hiçbiri"
+
+#: src/ggvutils.c:107
+msgid "Fit to page width"
+msgstr "Sayfanın genişliğine uydur"
+
+#: src/ggvutils.c:107
+msgid "Fit to page size"
+msgstr "Sayfanın boyutuna uydur"
+
+#: src/ggvutils.c:317
+#, c-format
+msgid "Unable to load ggv stock icon '%s'\n"
+msgstr "'%s' ggv stok simgesi yüklenemedi\n"
+
+#: src/gtkgs.c:379
+msgid "No document loaded."
+msgstr "Hiç belge yüklenmedi."
+
+#: src/gtkgs.c:492
+msgid "File is not a valid PostScript document."
+msgstr "Bir geçerli bir postscript belgesi değil."
+
+#: src/gtkgs.c:1019
+msgid "Broken pipe."
+msgstr "Baglantı kopuk"
+
+#: src/gtkgs.c:1208
+msgid "Interpreter failed."
+msgstr "Programda hata oluştu."
+
+#. report error
+#: src/gtkgs.c:1312
+#, c-format
+msgid "Error while decompressing file %s:\n"
+msgstr "%s dosyasını sıkıştırılmış halinden açarken hata oldu:\n"
+
+#: src/gtkgs.c:1418
+#, c-format
+msgid "Error while converting pdf file %s:\n"
+msgstr "%s PDF dosyası aktarılırken bir hata oluştu.\n"
+
+#: src/gtkgs.c:1744
+#, c-format
+msgid "Cannot open file %s.\n"
+msgstr "%s dosyası açılamadı.\n"
+
+#: src/gtkgs.c:1746
+msgid "File is not readable."
+msgstr "Bu dosya okunamıyor."
+
+#: src/gtkgs.c:1765
+#, c-format
+msgid "Error while scanning file %s\n"
+msgstr "%s dosyasını tararken hata oldu\n"
+
+#: src/gtkgs.c:1768
+msgid "The file is not a PostScript document."
+msgstr "Bu dosya bir PostScript dosyası değil."
+
+#: src/gtkgs.c:1800
+msgid "Document loaded."
+msgstr "Belge yüklendi."
+
+#: src/main.c:75
+#, c-format
+msgid "Invalid geometry string \"%s\"\n"
+msgstr "Geçersiz boyut \"%s\"\n"
+
+#: src/main.c:189
+msgid "Specify the number of empty windows to open."
+msgstr "Açılacak boş pencerelerin sayısını belirtin."
+
+#: src/main.c:190
+msgid "Number of empty windows"
+msgstr "Boş pencere sayısı"
+
+#: src/main.c:192
+msgid "X geometry specification (see \"X\" man page)."
+msgstr "X boyutları (\"X\" kılavuz sayfasına bakınız)."
+
+#: src/main.c:193
+msgid "GEOMETRY"
+msgstr "GEOMETRİ"
+
+#: src/main.c:232
+#, c-format
+msgid "Failed to initialize GConf subsystem: %s"
+msgstr "GConf alt sistemi başlatılırken hata oluştu: %s"
+
+#: src/main.c:238
+msgid "Failed to initialize Bonobo!\n"
+msgstr "Bonobo başlatılamadı!\n"
+
+#~ msgid "A Ghostscript frontend to visualize PostScript files"
+#~ msgstr "PostScript dosyalarını gösteren Ghostscript modülü"
+
+#~ msgid "_Use GNOME defaults"
+#~ msgstr "_GNOME öntanımlı değerlerini kullan"
+
+#~ msgid "Show _both icons and text"
+#~ msgstr "_Simge ve metin göster"
+
+#~ msgid "Show only _icons"
+#~ msgstr "S_adece simgeleri göster"
+
+#~ msgid "Show only t_ext"
+#~ msgstr "Sa_dece metin göster"

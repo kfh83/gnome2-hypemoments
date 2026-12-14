@@ -1,0 +1,7 @@
+Name: gnome-vfsmm
+Description: C++ wrapper for gnome-vfs, not installed.
+Requires: glibmm-2.4 >= @GLIBMM_VERSION_NEEDED@ gnome-vfs-2.0 >= @GNOMEVFS_VERSION_NEEDED@
+Version: @VERSION@
+Libs:  ${pc_top_builddir}/${pcfiledir}/gnome-vfsmm/libgnome-vfsmm-2.6.la
+Cflags: -I${pc_top_builddir}/${pcfiledir}/@srcdir@/
+

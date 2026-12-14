@@ -1,0 +1,2144 @@
+# translation of gnome-system-tools.HEAD.el.po to Greek
+# translation of el.po to Greek
+# Greek gnome-system--tools translation.
+# Copyright (C) 2003, 2004 Free Software Foundation, Inc.
+# kostas, 18Feb2003. 825 messages
+# kostas, 11Jan2004. 494 messages
+# kostas, 03Feb2004, one more update
+# kostas, 13Jul2004, 502 messages
+# Nikos, 08Sep2004, review
+# Simos Xenitellis <simos@hellug.gr>, 2001.
+# Kostas Papadimas <pkst@gnome.org>, 2003, 2004.
+# Nikos Charonitakis <charosn@her.forthnet.gr>, 2004.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-system-tools.HEAD.el\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-02-05 13:48+0200\n"
+"PO-Revision-Date: 2005-02-05 13:48+0200\n"
+"Last-Translator: Kostas Papadimas <pkst@gnome.org>\n"
+"Language-Team: Greek <nls@tux.hellug.gr>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms:  nplurals=2; plural=(n != 1);\n"
+
+#: gnome-system-tools.schemas.in.h:1
+msgid ""
+"Comma separated list of hosts that the GST will be able to access when the "
+"remote configuration option is enabled"
+msgstr ""
+"Λίστα διαχωρισμένη με κόματα των συστημάτων που το GST θα μπορεί να έχει "
+"πρόσβαση όταν είναι ενεργοποιημένη η επιλογή απομακρυσμένης σύνδεσης"
+
+#: gnome-system-tools.schemas.in.h:2
+msgid "Last GST version executed"
+msgstr "Τελευταία εκτελεσθείσα έκδοση  GST"
+
+#: gnome-system-tools.schemas.in.h:3
+msgid "Preferred bootloader that boot-admin will configure"
+msgstr "Προτιμώμενος bootloader που ο boot-admin θα ρυθμίσει"
+
+#: gnome-system-tools.schemas.in.h:4
+msgid "Remote hosts"
+msgstr "Απομακρυσμένα συστήματα"
+
+#: gnome-system-tools.schemas.in.h:5
+msgid ""
+"The GST are able to do remote configuration through SSH, enable this option "
+"to use this feature"
+msgstr ""
+"Το  GST μπορεί να κάνει απομακρυσμένη διαχείριση μέσω  SSH,  ενεργοποιήστε "
+"αυτή την επιλογή για να χρησιμοποιήσετε αυτή την λειτουργία."
+
+#: gnome-system-tools.schemas.in.h:6
+msgid "The last GST version that this computer has run"
+msgstr "Η τελευταία έκδοση του GST που εκτελέσθηκε σε αυτό τον υπολογιστή"
+
+#: gnome-system-tools.schemas.in.h:7
+msgid ""
+"This key stores the bootloader that boot-admin will configure if there are "
+"more than one installed, if it's not set or isn't valid, then boot-admin "
+"will ask the user"
+msgstr ""
+"Αυτό το κλειδί αποθηκεύει τον bootloader που ο boot-admin θα ρυθμίσει αν "
+"υπάρχει παραπάνω από ένας εγκατεστημένοι, αν δεν έχει ορισθεί 'ή αν δεν "
+"είναι ακόμα έγκυρος τότε ο boot-admin θα ερωτήσει τον χρήστη"
+
+#: gnome-system-tools.schemas.in.h:8
+msgid "Whether the tools will use remote administration or not"
+msgstr "Αν τα εργαλεία θα χρησιμοποιούν απομακρυσμένη διαχείριση ή όχι"
+
+#: gnome-system-tools.schemas.in.h:9
+msgid "Whether the users-admin tool should show all users and groups or not"
+msgstr ""
+"Αν το εργαλείο users-admin θα προβάλει ή όχι όλους τους χρήστες και τις "
+"ομάδες"
+
+#: gnome-system-tools.schemas.in.h:10
+msgid "Whether the warning dialog should be shown or not"
+msgstr "Αν θα εμφανίζεται ή όχι ο διάλογος  προειδοποίησης"
+
+#: interfaces/boot.glade.in.h:1
+msgid "/dev/hda"
+msgstr "/dev/hda"
+
+#: interfaces/boot.glade.in.h:2
+msgid "/dev/hdb"
+msgstr "/dev/hdb"
+
+#: interfaces/boot.glade.in.h:3
+msgid "/dev/hdc"
+msgstr "/dev/hdc"
+
+#: interfaces/boot.glade.in.h:4
+msgid "/dev/hdd"
+msgstr "/dev/hdd"
+
+#: interfaces/boot.glade.in.h:5
+msgid "<b>Security</b>"
+msgstr "<b>Ασφάλεια</b>"
+
+#: interfaces/boot.glade.in.h:6
+msgid ""
+"<span size=\"larger\" weight=\"bold\">Several bootloaders have been found</"
+"span>\n"
+"\n"
+"please select which do you want to configure"
+msgstr ""
+"<span size=\"larger\" weight=\"bold\">Μερικοί bootloaders έχουν βρεθεί στο "
+"σύστημα σας</span>\n"
+"\n"
+" παρακαλώ επιλέξτε ποιόν θέλετε να ρυθμίσετε"
+
+#: interfaces/boot.glade.in.h:9 interfaces/users.glade.in.h:3
+msgid "<span weight=\"bold\">Basic Settings</span>"
+msgstr "<span weight=\"bold\">Βασικές Ρυθμίσεις</span>"
+
+#: interfaces/boot.glade.in.h:10
+msgid "<span weight=\"bold\">Image Settings</span>"
+msgstr "<span weight=\"bold\">Ρυθμίσεις Εικόνας</span>"
+
+#: interfaces/boot.glade.in.h:11
+msgid "<span weight=\"bold\">Other Settings</span>"
+msgstr "<span weight=\"bold\">Άλλες Ρυθμίσεις</span>"
+
+#: interfaces/boot.glade.in.h:12
+msgid "<span weight=\"bold\">Starting the Computer</span>"
+msgstr "<span weight=\"bold\">Εκκίνηση του Υπολογιστή</span>"
+
+#: interfaces/boot.glade.in.h:13
+msgid "Ask at boot"
+msgstr "Ερώτηση κατά το boot"
+
+#: interfaces/boot.glade.in.h:14 src/boot/main.c:70
+msgid "Boot Manager Settings"
+msgstr "Ρυθμίσεις Διαχειριστή Boot"
+
+#: interfaces/boot.glade.in.h:15
+msgid ""
+"Choose a kernel image to boot, and a partition to mount as the root "
+"partition. Optionally, you may also enter append parameters which are passed "
+"to the kernel at boot time."
+msgstr ""
+"Επιλέξτε μια εικόνα πυρήνα για boot, και ένα διαμέρισμα ώς το διαμέρισμα "
+"root. Προαιρετικά, μπορείτε να εισάγετε παράμετρους  που θα περνάνε στον "
+"πυρήνα κατά την εκκίνηση."
+
+#: interfaces/boot.glade.in.h:16
+msgid "Click \"Forward\" to continue"
+msgstr "Πατήστε \"Μπροστά\" για συνέχεια"
+
+#
+#: interfaces/boot.glade.in.h:17
+msgid "Confirmation"
+msgstr "Επιβεβαίωση"
+
+#. set window title
+#: interfaces/boot.glade.in.h:18 src/boot/boot-druid.c:441
+#: src/boot/boot-druid.c:453
+msgid "Creating a new boot image"
+msgstr "Δημιουργία μιας νέας εικόνας boot"
+
+#: interfaces/boot.glade.in.h:19
+msgid "Don't ask me again"
+msgstr "Να μην ξαναγίνει η ερώτηση"
+
+#: interfaces/boot.glade.in.h:20
+msgid "Enable IDE SCSI emulation"
+msgstr "Ενεργοποίηση προσομοίωσης IDE SCSI"
+
+#: interfaces/boot.glade.in.h:21
+msgid ""
+"Enter a name for the boot image, and specify what kind of operating system "
+"it is."
+msgstr ""
+"Εισάγετε ένα όνομα για την εικόνα boot, και καθορίστε το είδος του "
+"λειτουργικού συστήματος."
+
+#: interfaces/boot.glade.in.h:22
+msgid "Finished"
+msgstr "Ολοκληρώθηκε"
+
+#: interfaces/boot.glade.in.h:23
+msgid "Manual"
+msgstr "Χειρωνακτική"
+
+#: interfaces/boot.glade.in.h:24
+msgid "Number of colors:"
+msgstr "Αριθμός χρωμάτων:"
+
+#: interfaces/boot.glade.in.h:25
+msgid "Other parameters:"
+msgstr "Άλλες παράμετροι:"
+
+#: interfaces/boot.glade.in.h:26
+msgid "Password"
+msgstr "Κωδικός"
+
+#: interfaces/boot.glade.in.h:27
+msgid "Protect with password"
+msgstr "Προστασία με κωδικό"
+
+#
+#: interfaces/boot.glade.in.h:28
+msgid "Resolution:"
+msgstr "Aνάλυση:"
+
+#: interfaces/boot.glade.in.h:29
+msgid "Seconds to wait before loading default kernel or OS"
+msgstr ""
+"Αναμονή σε δευτερόλεπτα πριν τη φόρτωση προεπιλεγμένου πυρήνα ή λειτουργικού"
+
+#: interfaces/boot.glade.in.h:30
+msgid "Select a kernel image"
+msgstr "Επιλογή εικόνας πυρήνα"
+
+#: interfaces/boot.glade.in.h:31
+msgid "Select an initrd image"
+msgstr "Επιλογή εικόνας initrd"
+
+#: interfaces/boot.glade.in.h:32
+msgid "Specify the partition on which the operating system is installed."
+msgstr "Καθορίστε το διαμέρισμα στο οποίο είναι εγκατεστημένο το λειτουργικό."
+
+#: interfaces/boot.glade.in.h:33
+msgid ""
+"The new boot image has been added. Please click \"Apply\" to save your "
+"changes."
+msgstr ""
+"Η νέα εικόνα boot προστέθηκε. Πατήστε \"Εφαρμογή\" για να αποθηκευτούν οι "
+"αλλαγές."
+
+#: interfaces/boot.glade.in.h:34
+msgid ""
+"This assistant is designed to help you quickly and easily add a new boot "
+"image to your system."
+msgstr ""
+"Αυτός ο βοηθός σχεδιάστηκε για να σας βοηθήσει να προσθέσετε εύκολα και "
+"γρήγορα νέες εικόνες boot στο σύστημα σας."
+
+#: interfaces/boot.glade.in.h:35
+msgid "Video modes (only frame buffer)"
+msgstr "Video modes (μόνο frame buffer)"
+
+#
+#: interfaces/boot.glade.in.h:36
+msgid "_Add..."
+msgstr "Προσ_θήκη..."
+
+#: interfaces/boot.glade.in.h:37
+msgid "_Device:"
+msgstr "_Συσκευή:"
+
+#: interfaces/boot.glade.in.h:38
+msgid "_Edit"
+msgstr "_Επεξεργασία"
+
+#: interfaces/boot.glade.in.h:39 src/boot/boot-settings.c:42
+msgid "_Initrd image path:"
+msgstr "Διαδρομή εικόνας _Initrd:"
+
+#: interfaces/boot.glade.in.h:40
+msgid "_Kernel image path:"
+msgstr "Διαδρομή εικόνας _πυρήνα:"
+
+#
+#: interfaces/boot.glade.in.h:41
+msgid "_Name:"
+msgstr "Ό_νομα:"
+
+#: interfaces/boot.glade.in.h:42
+msgid "_Operating system:"
+msgstr "_Λειτουργικό σύστημα:"
+
+#: interfaces/boot.glade.in.h:43
+msgid "_Parameters:"
+msgstr "_Παράμετροι:"
+
+#: interfaces/boot.glade.in.h:44
+msgid "_Root file system device:"
+msgstr "Συσκευή συστήματος αρχείων _root:"
+
+#: interfaces/common.glade.in.h:1
+msgid ""
+"<span weight=\"bold\" size=\"larger\">Please enter your root password</span>"
+msgstr ""
+"<span weight=\"bold\" size=\"larger\">Παρακαλώ εισάγετε τον κωδικό root</"
+"span>"
+
+#: interfaces/common.glade.in.h:2
+msgid ""
+"<span weight=\"bold\" size=\"larger\">The platform you are running is not "
+"supported by this tool</span>"
+msgstr ""
+"<span weight=\"bold\" size=\"larger\">Η πλατφόρμα σας δεν υποστηρίζεται από "
+"αυτό το εργαλείο</span>"
+
+#: interfaces/common.glade.in.h:3
+msgid "Enter Password"
+msgstr "Εισαγωγή Κωδικού"
+
+#: interfaces/common.glade.in.h:4
+msgid ""
+"If you know for sure that it works like one of the platforms listed below, "
+"you can select that and continue. Note, however, that this might damage the "
+"system configuration or downright cripple your computer."
+msgstr ""
+"Αν είστε σίγουροι οτι δουλεύει με τον ίδιο τρόπο με μια από τις παρακάτω "
+"πλατφόρμες, επιλέξτε την και συνεχίστε.Σημειώστε, πάντως ότι αυτό πιθανόν να "
+"καταστρέψει την ρύθμιση του συστήματος σας ή και τον υπολογιστή σας."
+
+#
+#: interfaces/common.glade.in.h:5
+msgid "Remote administration"
+msgstr "Απομακρυσμένη διαχείριση"
+
+#: interfaces/common.glade.in.h:6
+msgid "Run _Without Password"
+msgstr "Ε_κτέλεση Χωρίς Κωδικό"
+
+#: interfaces/common.glade.in.h:7
+msgid ""
+"To use this tool, you need administrator privileges, if you don't provide a "
+"password, you will be unable to modify your system configuration."
+msgstr ""
+"Για να χρησιμοποιήσετε αυτό το εργαλείο θα πρέπει να έχετε δικαιώματα "
+"διαχειριστή,αν δεν δώσετε ένα κωδικό, δεν θα μπορέσετε να τροποποιήσετε τις "
+"ρυθμίσεις του συστήματος σας."
+
+#: interfaces/common.glade.in.h:8
+msgid "Unsupported Platform"
+msgstr "Μη Υποστηριζόμενη Πλατφόρμα"
+
+#: interfaces/common.glade.in.h:9
+msgid "Use this window to select the computer you wish to configure"
+msgstr "Χρήση αυτού του παραθύρου για τον υπολογιστή που θέλετε να ρυθμίσετε"
+
+#
+#: interfaces/common.glade.in.h:10
+msgid "_Password:"
+msgstr "_Κωδικός:"
+
+#: interfaces/network.glade.in.h:1
+msgid ""
+"/dev/modem\n"
+"/dev/ttyS0\n"
+"/dev/ttyS1\n"
+"/dev/ttyS2\n"
+"/dev/ttyS3"
+msgstr ""
+"/dev/modem\n"
+"/dev/ttyS0\n"
+"/dev/ttyS1\n"
+"/dev/ttyS2\n"
+"/dev/ttyS3"
+
+#: interfaces/network.glade.in.h:6
+msgid "<b>Account data</b>"
+msgstr "<b>Δεδομένα λογαριασμού</b>"
+
+#: interfaces/network.glade.in.h:7
+msgid "<b>Connection settings</b>"
+msgstr "<b>Ρυθμίσεις σύνδεσης</b>"
+
+#: interfaces/network.glade.in.h:8
+msgid "<b>Connection</b>"
+msgstr "<b>Σύνδεση</b>"
+
+#
+#: interfaces/network.glade.in.h:9
+msgid "<b>DNS Servers</b>"
+msgstr "<b>Εξυπηρετητές DNS</b>"
+
+#: interfaces/network.glade.in.h:10
+msgid "<b>Host Settings</b>"
+msgstr "<b>Ρυθμίσεις κεντρικού συστήματος</b>"
+
+#: interfaces/network.glade.in.h:11
+msgid "<b>Internet service provider data</b>"
+msgstr "<b>Δεδομένα ISP</b>"
+
+#: interfaces/network.glade.in.h:12
+msgid "<b>Modem settings</b>"
+msgstr "<b>Ρυθμίσεις μόντεμ</b>"
+
+#: interfaces/network.glade.in.h:13
+msgid "<b>Search Domains</b>"
+msgstr "<b>Αναζήτηση τομέων</b>"
+
+#: interfaces/network.glade.in.h:14
+msgid "<b>Wireless settings</b>"
+msgstr "<b>Ρυθμίσεις ασύρματης σύνδεσης</b>"
+
+#: interfaces/network.glade.in.h:15
+msgid "Aliases:"
+msgstr "Ψευδώνυμα:"
+
+#
+#: interfaces/network.glade.in.h:16
+msgid "Connections"
+msgstr "Συνδέσεις"
+
+#: interfaces/network.glade.in.h:17
+msgid "DNS"
+msgstr "DNS"
+
+#
+#: interfaces/network.glade.in.h:18
+msgid "D_omain name:"
+msgstr "Όνομα _τομέα:"
+
+#: interfaces/network.glade.in.h:19
+msgid "Default _gateway device:"
+msgstr "Προεπιλεγμένη συσκευή _gateway:"
+
+#: interfaces/network.glade.in.h:20
+msgid "Device:"
+msgstr "Συσκευή:"
+
+#: interfaces/network.glade.in.h:21 interfaces/users.glade.in.h:20
+msgid "General"
+msgstr "Γενικά"
+
+#: interfaces/network.glade.in.h:22
+msgid "Host alias settings"
+msgstr "Ρυθμίσεις Host alias"
+
+#: interfaces/network.glade.in.h:23
+msgid "Hosts"
+msgstr "Συστήματα"
+
+#
+#: interfaces/network.glade.in.h:24 interfaces/shares.glade.in.h:15
+msgid "IP address:"
+msgstr "Διεύθυνση IP :"
+
+#
+#: interfaces/network.glade.in.h:25
+msgid "Interface properties"
+msgstr "Ιδιότητες διεπαφής"
+
+#
+#: interfaces/network.glade.in.h:26
+msgid "Location name:"
+msgstr "Όνομα τοποθεσίας:"
+
+#
+#: interfaces/network.glade.in.h:27
+msgid "Location:"
+msgstr "Τοποθεσία:"
+
+#: interfaces/network.glade.in.h:28
+msgid "Modem"
+msgstr "Μόντεμ"
+
+#
+#: interfaces/network.glade.in.h:29
+msgid "Network name (_ESSID):"
+msgstr "Όνομα δικτύου (_ESSID):"
+
+#: interfaces/network.glade.in.h:30
+msgid ""
+"Off\n"
+"Low\n"
+"Medium\n"
+"Loud"
+msgstr ""
+"Κλειστή\n"
+"Χαμηλή\n"
+"Μεσαία\n"
+"Δυνατή"
+
+#: interfaces/network.glade.in.h:34
+msgid "Options"
+msgstr "Επιλογές"
+
+#: interfaces/network.glade.in.h:35
+msgid "P_assword"
+msgstr "Κω_δικός"
+
+#: interfaces/network.glade.in.h:36
+msgid "Select location name"
+msgstr "Επιλογή ονόματος τοποθεσίας"
+
+#: interfaces/network.glade.in.h:37
+msgid "This device is _configured"
+msgstr "Αυτή η συσκευή έχει ρυ_θμιστεί"
+
+#: interfaces/network.glade.in.h:38
+msgid ""
+"Tones\n"
+"Pulses"
+msgstr ""
+"Τόνοι\n"
+"Παλμοί"
+
+#: interfaces/network.glade.in.h:40
+msgid "WEP _key:"
+msgstr "WEP _key:"
+
+#
+#: interfaces/network.glade.in.h:41 src/network/ifaces-list.c:33
+msgid "_Activate"
+msgstr "Ενερ_γοποίηση"
+
+#: interfaces/network.glade.in.h:42
+msgid "_Autodetect"
+msgstr "_Αυτόματος εντοπισμός"
+
+#
+#: interfaces/network.glade.in.h:43
+msgid "_Configuration:"
+msgstr "_Ρύθμιση"
+
+#
+#: interfaces/network.glade.in.h:44 src/network/ifaces-list.c:34
+msgid "_Deactivate"
+msgstr "Α_πενεργοποίηση"
+
+#
+#: interfaces/network.glade.in.h:45
+msgid "_Dial prefix:"
+msgstr "Πρό_θεμα κλήσης::"
+
+#
+#: interfaces/network.glade.in.h:46
+msgid "_Dial type:"
+msgstr "Τύπος κ_λήσης::"
+
+#
+#: interfaces/network.glade.in.h:47
+msgid "_Gateway address:"
+msgstr "Διεύθυνση _Gateway:"
+
+#
+#: interfaces/network.glade.in.h:48
+msgid "_Hostname:"
+msgstr "_Όνομα συστήματος:"
+
+#
+#: interfaces/network.glade.in.h:49
+msgid "_IP address:"
+msgstr "Διεύθυνση _IP :"
+
+#
+#: interfaces/network.glade.in.h:50
+msgid "_Local IP:"
+msgstr "Τοπι_κή IP:"
+
+#
+#: interfaces/network.glade.in.h:51
+msgid "_Modem port:"
+msgstr "Θύρα _μόντεμ:"
+
+#: interfaces/network.glade.in.h:52
+msgid "_Phone number:"
+msgstr "Αριθμός τηλε_φώνου:"
+
+#: interfaces/network.glade.in.h:53
+msgid "_Remote IP:"
+msgstr "Απομακ_ρυσμένη IP:"
+
+#: interfaces/network.glade.in.h:54
+msgid "_Retry if the connection breaks or fails to start"
+msgstr "_Προσπάθεια ξανά αν η γραμμή πέσει ή αποτύχει να ξεκινήσει"
+
+#: interfaces/network.glade.in.h:55
+msgid "_Set modem as default route to internet"
+msgstr "Καθορισμός μόντεμ ως τον προεπιλεγμένο  _route στο διαδίκτυο"
+
+#
+#: interfaces/network.glade.in.h:56
+msgid "_Subnet mask:"
+msgstr "Μάσκα _Subnet:"
+
+#
+#: interfaces/network.glade.in.h:57 interfaces/users.glade.in.h:60
+msgid "_Username:"
+msgstr "_Όνομα χρήστη:"
+
+#
+#: interfaces/network.glade.in.h:58
+msgid "_Volume:"
+msgstr "Έν_ταση:"
+
+#: interfaces/services.glade.in.h:1
+msgid "<span weight=\"bold\">General Information</span>"
+msgstr "<span weight=\"bold\">Γενικές Πληροφορίες</span>"
+
+#: interfaces/services.glade.in.h:2
+msgid "<span weight=\"bold\">Service Settings</span>"
+msgstr "<span weight=\"bold\">Ρυθμίσεις υπηρεσίας</span>"
+
+#
+#: interfaces/services.glade.in.h:3
+msgid "Description:"
+msgstr "Περιγραφή:"
+
+#
+#: interfaces/services.glade.in.h:4
+msgid "Service _Properties"
+msgstr "Ιδιότητες υπηρε_σίας"
+
+#: interfaces/services.glade.in.h:5
+msgid "Service:"
+msgstr "Υπηρεσία:"
+
+#
+#: interfaces/services.glade.in.h:6
+msgid "Status:"
+msgstr "Κατάσταση:"
+
+#: interfaces/services.glade.in.h:7
+msgid "_Order list by startup sequence"
+msgstr "Λί_στα βάσει σειράς εκκίνησης"
+
+#
+#: interfaces/services.glade.in.h:8
+msgid "_Start"
+msgstr "Ένα_ρξη"
+
+#: interfaces/services.glade.in.h:9
+msgid "_Startup sequence:"
+msgstr "Σειρά ε_κκίνησης:"
+
+#: interfaces/shares.glade.in.h:1
+msgid "<b>Allowed hosts</b>"
+msgstr "<b>Επιτρεπόμενα συστήματα</b>"
+
+#: interfaces/shares.glade.in.h:2
+msgid "<b>Hosts settings</b>"
+msgstr "<b>Ρυθμίσεις κεντρικού συστήματος</b>"
+
+#
+#: interfaces/shares.glade.in.h:3
+msgid "<b>Share properties</b>"
+msgstr "<b>Ιδιότητες κοινής χρήσης</b>"
+
+#: interfaces/shares.glade.in.h:4
+msgid "<b>Shared folder</b>"
+msgstr "<b>Κοινόχρηστος φάκελος</b>"
+
+#
+#: interfaces/shares.glade.in.h:5
+msgid "<b>WINS server</b>"
+msgstr "<b>Εξυπηρετητής WINS </b>"
+
+#: interfaces/shares.glade.in.h:6
+msgid "<b>Windows sharing Settings</b>"
+msgstr "<b>Ρυθμίσεις κοινής χρήσης Windows </b>"
+
+#: interfaces/shares.glade.in.h:7
+msgid "Add allowed hosts"
+msgstr "Προσθήκη επιτρεπόμενων συστημάτων"
+
+#: interfaces/shares.glade.in.h:8
+msgid "Allow _browsing folder"
+msgstr "Να επιτρέπεται η ανά_γνωση φακέλων"
+
+#: interfaces/shares.glade.in.h:9
+msgid "Allowed hosts:"
+msgstr "Επιτρεπόμενα συστήματα:"
+
+#
+#: interfaces/shares.glade.in.h:10
+msgid "Comment:"
+msgstr "Σχόλιο:"
+
+#: interfaces/shares.glade.in.h:11
+msgid "Do not use WINS server"
+msgstr "Να μην γίνει χρήση εξυπηρετητή WINS"
+
+#: interfaces/shares.glade.in.h:12
+msgid "Domain / _Workgroup"
+msgstr "Τομέας / _Workgroup"
+
+#: interfaces/shares.glade.in.h:13
+msgid "General Windows sharing settings"
+msgstr "Γενικές ρυθμίσεις κοινής χρήσης Windows "
+
+#
+#: interfaces/shares.glade.in.h:14
+msgid "Host name:"
+msgstr "Όνομα συστήματος:"
+
+#
+#: interfaces/shares.glade.in.h:16
+msgid "Name:"
+msgstr "Όνομα:"
+
+#
+#: interfaces/shares.glade.in.h:17
+msgid "Netmask:"
+msgstr "Netmask:"
+
+#
+#: interfaces/shares.glade.in.h:18
+msgid "Network:"
+msgstr "Δίκτυο:"
+
+#: interfaces/shares.glade.in.h:19 src/shares/nfs-acl-table.c:55
+msgid "Read only"
+msgstr "Μόνο για ανάγνωση"
+
+#: interfaces/shares.glade.in.h:20
+msgid "Share folder"
+msgstr "Κοινή χρήση φακέλου"
+
+#: interfaces/shares.glade.in.h:21
+msgid "Share with:"
+msgstr "Κοινή χρήση με:"
+
+#: interfaces/shares.glade.in.h:22
+msgid "This computer is a WINS server"
+msgstr "Αυτός ο υπολογιστής είναι ένας εξυπηρετητής WINS"
+
+#
+#: interfaces/shares.glade.in.h:23
+msgid "Use WINS Server"
+msgstr "Χρήση εξυπηρετητή WINS "
+
+#: interfaces/shares.glade.in.h:24
+msgid "Windows sharing settings"
+msgstr "Ρυθμίσεις κοινής χρήσης Windows"
+
+#
+#: interfaces/shares.glade.in.h:25
+msgid "_Add host"
+msgstr "_Προσθήκη συστήματος"
+
+#
+#: interfaces/shares.glade.in.h:26
+msgid "_Host description:"
+msgstr "Περιγραφή κεντρικού _συστήματος:"
+
+#
+#: interfaces/shares.glade.in.h:27
+msgid "_Path:"
+msgstr "_Διαδρομή:"
+
+#: interfaces/shares.glade.in.h:28
+msgid "_Read only"
+msgstr "Μόνο για ανά_γνωση"
+
+#: interfaces/time.glade.in.h:1
+msgid "(unconfigured)"
+msgstr "(δεν έχει ρυθμιστεί)"
+
+#: interfaces/time.glade.in.h:2
+msgid ":"
+msgstr ":"
+
+#: interfaces/time.glade.in.h:3
+msgid "<b>Selection</b>"
+msgstr "<b>Επιλογή</b>"
+
+#: interfaces/time.glade.in.h:4
+msgid "<b>Time zone</b>"
+msgstr "<b>Ζώνη ώρας</b>"
+
+#
+#: interfaces/time.glade.in.h:5
+msgid "Add NTP Server"
+msgstr "Προσθήκη εξυπηρετητή NTP"
+
+#
+#: interfaces/time.glade.in.h:6
+msgid "NTP server"
+msgstr "Εξυπηρετητής NTP"
+
+#: interfaces/time.glade.in.h:7
+msgid "S_ynchronize clock with Internet servers:"
+msgstr "Συγχρονισμός ρολογιού με διαδικτυακούς εξυπηρετητές:"
+
+#
+#: interfaces/time.glade.in.h:8
+msgid "Se_lect Servers..."
+msgstr "Επι_λογή εξυπηρετητών..."
+
+#
+#: interfaces/time.glade.in.h:9
+msgid "Time servers"
+msgstr "Εξυπηρετητές ώρας"
+
+#: interfaces/time.glade.in.h:10
+msgid "Time zone"
+msgstr "Ζώνη ώρας"
+
+#: interfaces/time.glade.in.h:11
+msgid "Time zone:"
+msgstr "Ζώνη ώρας:"
+
+#
+#: interfaces/time.glade.in.h:12
+msgid "_Date:"
+msgstr "_Ημερομηνία:"
+
+#
+#: interfaces/time.glade.in.h:13
+msgid "_Select Time Zone..."
+msgstr "Επιλογή  _Ζώνης Ώρας..."
+
+#: interfaces/time.glade.in.h:14
+msgid "_Time:"
+msgstr "_Ώρα:"
+
+#: interfaces/users.glade.in.h:1
+msgid "<span weight=\"bold\">Advanced Settings</span>"
+msgstr "<span weight=\"bold\">Προχωρημένες Ρυθμίσεις</span>"
+
+#: interfaces/users.glade.in.h:2
+msgid "<span weight=\"bold\">Automatic UID/GID</span>"
+msgstr "<span weight=\"bold\">Αυτόματο UID/GID</span>"
+
+#: interfaces/users.glade.in.h:4
+msgid "<span weight=\"bold\">Contact Information</span>"
+msgstr "<span weight=\"bold\">Πληροφορίες επαφής</span>"
+
+#: interfaces/users.glade.in.h:5
+msgid "<span weight=\"bold\">Group Members</span>"
+msgstr "<span weight=\"bold\">Μέλη Ομάδας</span>"
+
+#: interfaces/users.glade.in.h:6
+msgid "<span weight=\"bold\">Optional Settings</span>"
+msgstr "<span weight=\"bold\">Προαιρετικές Ρυθμίσεις</span>"
+
+#: interfaces/users.glade.in.h:7
+msgid "<span weight=\"bold\">Password Settings</span>"
+msgstr "<span weight=\"bold\">Ρυθμίσεις Κωδικού</span>"
+
+#: interfaces/users.glade.in.h:8
+msgid "<span weight=\"bold\">Password</span>"
+msgstr "<span weight=\"bold\">Κωδικός</span>"
+
+#: interfaces/users.glade.in.h:9
+msgid "<span weight=\"bold\">Profile Settings</span>"
+msgstr "<span weight=\"bold\">Ρυθμίσεις Προφίλ</span>"
+
+#: interfaces/users.glade.in.h:10
+msgid "<span weight=\"bold\">System Defaults</span>"
+msgstr "<span weight=\"bold\">Προεπιλογές Συστήματος</span>"
+
+#: interfaces/users.glade.in.h:11
+msgid "<span weight=\"bold\">User Profile</span>"
+msgstr "<span weight=\"bold\">Προφίλ Χρήστη</span>"
+
+#: interfaces/users.glade.in.h:12
+msgid "Account"
+msgstr "Λογαριασμός"
+
+#
+#: interfaces/users.glade.in.h:13
+msgid "Advanced"
+msgstr "Για προχωρημένους"
+
+#: interfaces/users.glade.in.h:14
+msgid "Assign a random password by default"
+msgstr "Προεπιλεγμένος ορισμός ενός τυχαίου κωδικού"
+
+#: interfaces/users.glade.in.h:15
+msgid "Check password _quality"
+msgstr "Έλεγχος ποιότητας _κωδικού"
+
+#
+#: interfaces/users.glade.in.h:16
+msgid "Con_firmation:"
+msgstr "Επι_βεβαίωση:"
+
+#: interfaces/users.glade.in.h:17
+msgid "Days between warning and password expiration:"
+msgstr "Ημέρες μεταξύ προειδοποίησης και λήξης κωδικού:"
+
+#
+#: interfaces/users.glade.in.h:18
+msgid "Default _group:"
+msgstr "Προεπιλεγμένη ο_μάδα:"
+
+#
+#: interfaces/users.glade.in.h:19
+msgid "Default _shell:"
+msgstr "Προεπιλεγμένη κέλυ_φος:"
+
+#: interfaces/users.glade.in.h:21
+msgid "Generate _random password"
+msgstr "Δημιουργία τυ_χαίου κωδικού"
+
+#: interfaces/users.glade.in.h:22
+msgid "Group _ID:"
+msgstr "Ταυ_τότητα ομάδας:"
+
+#: interfaces/users.glade.in.h:23
+msgid "Group _members:"
+msgstr "Μέλη ο_μάδας"
+
+#
+#: interfaces/users.glade.in.h:24
+msgid "Group _name:"
+msgstr "Όνομα ο_μάδας:"
+
+#
+#: interfaces/users.glade.in.h:25
+msgid "Group properties"
+msgstr "Ιδιότητες ομάδας"
+
+#: interfaces/users.glade.in.h:26
+msgid "Groups"
+msgstr "Ομάδες"
+
+#: interfaces/users.glade.in.h:27
+msgid "Ma_ximum days a password may be used:"
+msgstr "Μέγιστος αριθμός ημερών που μπορεί να χρησιμοποιηθεί ένας κωδικός:"
+
+#: interfaces/users.glade.in.h:28
+msgid "Maximum UID:"
+msgstr "Μέγιστο UID:"
+
+#: interfaces/users.glade.in.h:29
+msgid "Mi_nimum days between password changes:"
+msgstr "Ελά_χιστες επιτρεπόμενες ημέρες μεταξύ αλλαγών κωδικού:"
+
+#: interfaces/users.glade.in.h:30
+msgid "Minimum GID:"
+msgstr "Ελάχιστο GID:"
+
+#: interfaces/users.glade.in.h:31
+msgid "Minimum UID:"
+msgstr "Ελάχιστο UID:"
+
+#: interfaces/users.glade.in.h:32
+msgid "Minimum days allowed between password changes:"
+msgstr "Ελάχιστες επιτρεπόμενες ημέρες μεταξύ αλλαγών κωδικού:"
+
+#: interfaces/users.glade.in.h:33
+msgid "Number of days that a password may be used:"
+msgstr "Αριθμός ημερών που μπορεί να χρησιμοποιηθεί ένας κωδικός:"
+
+#
+#: interfaces/users.glade.in.h:34
+msgid "O_ffice location:"
+msgstr "Τοποθεσία γρα_φείου"
+
+#
+#: interfaces/users.glade.in.h:35
+msgid "Password set to: "
+msgstr "Ο κωδικός ορίσθηκε σε: "
+
+#: interfaces/users.glade.in.h:36
+msgid "Privileges"
+msgstr "Προνόμια"
+
+#: interfaces/users.glade.in.h:37
+msgid "Profile _name:"
+msgstr "Ό_νομα προφίλ:"
+
+#: interfaces/users.glade.in.h:38
+msgid "Set password b_y hand"
+msgstr "Χει_ρωνακτικός ορισμός κωδικού"
+
+#: interfaces/users.glade.in.h:39
+msgid "Show a_ll users and groups"
+msgstr "Προβολή ό_λων των μελών και ομάδων"
+
+#: interfaces/users.glade.in.h:40
+msgid "User _ID:"
+msgstr "Ταυ_τότητα Χρήστη:"
+
+#: interfaces/users.glade.in.h:41
+msgid "User _password:"
+msgstr "Κωδικός χ_ρήστη:"
+
+#: interfaces/users.glade.in.h:42
+msgid "User privileges"
+msgstr "Προνόμια χρήστη"
+
+#: interfaces/users.glade.in.h:43
+msgid "User profiles"
+msgstr "Προφίλ χρηστών"
+
+#: interfaces/users.glade.in.h:44
+msgid "Users"
+msgstr "Χρήστες"
+
+#
+#: interfaces/users.glade.in.h:45
+msgid "_Add Group..."
+msgstr "Π_ροσθήκη ομάδας..."
+
+#: interfaces/users.glade.in.h:46
+msgid "_Add Profile..."
+msgstr "_Προσθήκη προφίλ..."
+
+#
+#: interfaces/users.glade.in.h:47
+msgid "_Add User..."
+msgstr "Προσ_θήκη χρήστη..."
+
+#: interfaces/users.glade.in.h:48
+msgid "_All users:"
+msgstr "Όλοι οι _χρήστες:"
+
+#
+#: interfaces/users.glade.in.h:49
+msgid "_Comments"
+msgstr "Σ_χόλια"
+
+#: interfaces/users.glade.in.h:50
+msgid "_Days between warning and password expiration:"
+msgstr "Η_μέρες μεταξύ προειδοποίησης και λήξης κωδικού:"
+
+#
+#: interfaces/users.glade.in.h:51 src/boot/table.c:52
+#: src/network/address-list.c:71 src/network/hosts.c:35 src/shares/table.c:41
+#: src/users/table.c:49
+msgid "_Delete"
+msgstr "_Διαγραφή"
+
+#: interfaces/users.glade.in.h:52
+msgid "_Edit User Profiles..."
+msgstr "_Επεξεργασία Προφίλ Χρηστών..."
+
+#: interfaces/users.glade.in.h:53
+msgid "_Generate"
+msgstr "_Δημιουργία"
+
+#
+#: interfaces/users.glade.in.h:54
+msgid "_Home directory:"
+msgstr "Αρ_χικός κατάλογος"
+
+#: interfaces/users.glade.in.h:55
+msgid "_Home phone:"
+msgstr "Τηλέφωνο οι_κίας:"
+
+#
+#: interfaces/users.glade.in.h:56
+msgid "_Main group:"
+msgstr "Κύ_ρια ομάδα:"
+
+#: interfaces/users.glade.in.h:57
+msgid "_Profile:"
+msgstr " _Προφίλ:"
+
+#
+#: interfaces/users.glade.in.h:58
+msgid "_Real name:"
+msgstr "Α_ληθινό όνομα:"
+
+#: interfaces/users.glade.in.h:59
+msgid "_Shell:"
+msgstr "Κέ_λυφος"
+
+#: interfaces/users.glade.in.h:61
+msgid "_Work phone:"
+msgstr "Τηλέφωνο ε_ργασίας:"
+
+#: src/boot/boot-append-gui.c:139
+msgid "32,768"
+msgstr "32,768"
+
+#: src/boot/boot-append-gui.c:140
+msgid "65,536"
+msgstr "65,536"
+
+#: src/boot/boot-append-gui.c:141
+msgid "16,777,216"
+msgstr "16,777,216"
+
+#: src/boot/boot-append-gui.c:252
+msgid "Invalid VGA value"
+msgstr "Μη έγκυρη τιμή VGA"
+
+#: src/boot/boot-append-gui.c:254
+#, c-format
+msgid "\"%s\" is not a valid VGA value"
+msgstr "To \"%s\" δεν είναι έγκυρη τιμή  VGA"
+
+#: src/boot/boot-druid.c:112
+msgid "Error creating boot image"
+msgstr "Σφάλμα δημιουργία εικόνας boot"
+
+#: src/boot/boot-druid.c:442
+#, c-format
+msgid "Creating a new boot image (%d of %d)"
+msgstr "Δημιουργία μιας νέας εικόνας boot (%d of %d)"
+
+#: src/boot/boot-druid.c:443
+msgid "Finished creating a new boot image"
+msgstr "Ολοκληρώθηκε η δημιουργία μιας νέας εικόνας boot"
+
+#: src/boot/boot-image.c:40
+msgid "Unknown"
+msgstr "Άγνωστο"
+
+#: src/boot/boot-image.c:41
+msgid "Windows NT"
+msgstr "Windows NT"
+
+#: src/boot/boot-image.c:42
+msgid "Windows 9x"
+msgstr "Windows 9x"
+
+#: src/boot/boot-image.c:43
+msgid "Dos"
+msgstr "Dos"
+
+#: src/boot/boot-image.c:44
+msgid "Linux"
+msgstr "Linux"
+
+#: src/boot/boot-image.c:45
+msgid "Linux swap"
+msgstr "Linux swap"
+
+#: src/boot/boot-image.c:46
+msgid "GNU/Hurd"
+msgstr "GNU/Hurd"
+
+#: src/boot/boot-image.c:276
+#, c-format
+msgid "\"%s\" is an invalid path"
+msgstr "\"%s\" δεν είναι έγκυρη διαδρομή"
+
+#: src/boot/boot-image.c:292
+#, c-format
+msgid "\"%s\" already exists, please set another name"
+msgstr "Το \"%s\" υπάρχει ήδη, καθορίστε ένα άλλο όνομα"
+
+#: src/boot/boot-image.c:298
+#, c-format
+msgid "Invalid image name: \"%s\""
+msgstr "Μη έγκυρο όνομα εικόνας: \"%s\""
+
+#: src/boot/boot-image.c:311
+#, c-format
+msgid "Invalid image: \"%s\""
+msgstr "Μή έγκυρη εικόνα: \"%s\""
+
+#: src/boot/boot-image.c:329
+#, c-format
+msgid "Invalid root device: \"%s\""
+msgstr "Μη έγκυρη συσκευή root: \"%s\""
+
+#
+#: src/boot/boot-settings.c:43
+msgid "_Module path:"
+msgstr "Διαδρομή _μονάδας:"
+
+#: src/boot/boot-settings.c:406
+msgid "Password confirmation is not correct"
+msgstr "Η επιβεβαίωση κωδικού δεν είναι σωστή"
+
+#: src/boot/boot-settings.c:431
+msgid "Error modifying boot image"
+msgstr "Σφάλμα τροποποίησης εικόνας boot"
+
+#: src/boot/boot.desktop.in.in.h:1
+msgid "Boot"
+msgstr "Boot"
+
+#: src/boot/boot.desktop.in.in.h:2
+msgid "Configure the system boot process"
+msgstr "Ρύθμιση της διεργασίας boot συστήματος"
+
+#: src/boot/callbacks.c:81
+msgid "Boot Image Editor"
+msgstr "Επεξεργαστής Εικόνας Boot"
+
+#: src/boot/callbacks.c:179
+msgid "Boot Append Editor"
+msgstr "Boot Append Editor"
+
+#: src/boot/callbacks.c:412
+msgid "Error deleting boot image"
+msgstr "Σφάλμα διαγραφής εικόνας boot"
+
+#: src/boot/callbacks.c:414
+msgid "Without at least one boot image your computer will not start"
+msgstr "Χωρίς τουλάχιστον μια εικόνα boot το σύστημα σας δεν θα ξεκινά"
+
+#: src/boot/callbacks.c:433
+#, c-format
+msgid "Are you sure you want to delete \"%s\"?"
+msgstr "Είστε βέβαιοι ότι θέλετε να  διαγράψετε το \"%s\";"
+
+#: src/boot/callbacks.c:435
+msgid "This may leave this operating system unbootable"
+msgstr "Αυτό μπορεί να κάνει το σύστημα σας να μην ξεκινά"
+
+#: src/boot/callbacks.c:464
+msgid "The configuration will show empty"
+msgstr "Η ρύθμιση θα εμφανιστεί κενή"
+
+#: src/boot/callbacks.c:466
+#, c-format
+msgid "The file \"%s\" is missing or could not be read"
+msgstr "Το αρχείο  \"%s\"  λείπει ή δεν μπορεί να αναγνωστεί"
+
+#
+#: src/boot/table.c:41
+msgid "Name"
+msgstr "Όνομα"
+
+#
+#: src/boot/table.c:42
+msgid "Default"
+msgstr "Προεπιλογή"
+
+#
+#: src/boot/table.c:43
+msgid "Type"
+msgstr "Τύπος"
+
+#: src/boot/table.c:44
+msgid "Kernel Image"
+msgstr "Εικόνα Πυρήνα"
+
+#: src/boot/table.c:45
+msgid "Device"
+msgstr "Συσκευή"
+
+#
+#: src/boot/table.c:50 src/network/address-list.c:70 src/network/hosts.c:33
+#: src/shares/table.c:39 src/users/table.c:47
+msgid "_Add"
+msgstr "_Προσθήκη"
+
+#: src/boot/table.c:51 src/network/hosts.c:34 src/network/ifaces-list.c:32
+#: src/shares/table.c:40 src/users/table.c:48
+msgid "_Properties"
+msgstr "_Ιδιότητες"
+
+#. the proccess was running ssh
+#: src/common/gst-auth.c:88
+msgid "The tool could not connect to the computer"
+msgstr "Αδυναμία σύνδεσης του εργαλείου με τον υπολογιστή"
+
+#: src/common/gst-auth.c:89
+msgid ""
+"Check that you have access to this network and that the computer is actually "
+"working and running SSHD"
+msgstr ""
+"Ελέγξτε ότι έχετε πρόσβαση σε αυτό το δίκτυο και ότι ο υπολογιστής εκτελεί "
+"σωστά SSHD"
+
+#. the proccess was running su
+#: src/common/gst-auth.c:93
+msgid "The entered password is invalid"
+msgstr "Ο κωδικός που εισάγατε δεν είναι έγκυρος"
+
+#: src/common/gst-auth.c:94
+msgid ""
+"Check that you typed it correctly and that you haven't activated the \"caps "
+"lock\" key"
+msgstr ""
+"Ελέγξτε ότι έχετε πληκτρολογήσει σωστά και δεν έχετε ενεργό το πλήκτρο  "
+"\"caps lock\""
+
+#: src/common/gst-auth.c:103
+#, c-format
+msgid "Could not run \"%s\""
+msgstr "Αδυναμία εκτέλεσης \"%s\""
+
+#: src/common/gst-auth.c:104
+msgid "Check that you have permissions to run this command"
+msgstr ""
+"Ελέγξτε ότι έχετε τα απαραίτητα δικαιώματα για να εκτελέσετε αυτή την εντολή"
+
+#: src/common/gst-auth.c:106
+msgid "An unexpected error has ocurred"
+msgstr "Προέκυψε απρόσμενο σφάλμα"
+
+#: src/common/gst-auth.c:132
+msgid "Could not execute the backend"
+msgstr "Αδυναμία εκτέλεσης του backend"
+
+#: src/common/gst-auth.c:133
+msgid "There was an error creating the child process, the tool will close now."
+msgstr ""
+"Σφάλμα δημιουργίας θυγατρικής διεργασίας, το εργαλείο τώρα θα τερματιστεί."
+
+#: src/common/gst-dialog.c:59
+#, c-format
+msgid "Could not find widget: %s"
+msgstr "Αδυναμία εύρεσης του γραφικού συστατικού: %s"
+
+#: src/common/gst-dialog.c:382
+msgid "There are changes which have not been applied"
+msgstr "Υπάρχουν αλλαγές που δεν έχουν εφαρμοστεί"
+
+#: src/common/gst-dialog.c:384
+msgid "Apply them now?"
+msgstr "Να εφαρμοστούν τώρα;"
+
+#: src/common/gst-dialog.c:490
+#, c-format
+msgid "Error connection signal `%s' in widget `%s'"
+msgstr "Σφάλμα σινιάλου σύνδεσης `%s' σε γραφικό συστατικό `%s'"
+
+#: src/common/gst-tool.c:1020
+msgid "The configuration could not be loaded"
+msgstr "Η ρύθμιση δεν μπορεί να φορτωθεί"
+
+#: src/common/gst-tool.c:1022
+msgid "There was an error running the backend script"
+msgstr "Υπήρξε σφάλμα κατά την εκτέλεση του backend script"
+
+#: src/common/gst-tool.c:1503
+#, c-format
+msgid "Welcome to the %s prerelease of the GNOME System Tools"
+msgstr "Καλώς ήλθατε στην %s προέκδοση GNOME System Tools"
+
+#: src/common/gst-tool.c:1505
+msgid ""
+"This is still a work in progress, and so it may have serious bugs. Due to "
+"the nature of these tools, bugs may render your computer <span weight=\"bold"
+"\">practically useless</span>, costing time, effort and sanity points. You "
+"have been warned. Thank you for trying out this prerelease of the GNOME "
+"System Tools!"
+msgstr ""
+"Αυτή η δουλειά είναι σε εξέλιξη και έτσι μπορεί να έχει σοβαρά σφάλματα.Λόγω "
+"της φύσης αυτών των εργαλείων, μερικά σφάλματα μπορεί να καταστήσουν τον "
+"υπολογιστή σας <span weight=\"bold\"ΠΡΑΚΤΙΚΑ  ΑΧΡΗΣΤΟ </span>, και να σας "
+"κοστίσουν χρήμα, προσπάθεια και ψυχική υγεία. Σας προειδοποιήσαμε. "
+"Ευχαριστούμε που δοκιμάζετε αυτή την προέκδοση των Εργαλείων Συστήματος "
+"GNOME."
+
+#: src/common/gst-tool.c:1526
+msgid "Warning"
+msgstr "Προειδοποίηση"
+
+#: src/common/gst-tool.c:1546
+msgid "Don't show me this again"
+msgstr "Να μην εμφανιστεί αυτό το μήνυμα ξανά"
+
+#: src/common/gst-tool.c:1603
+msgid "GNOME System Tools"
+msgstr "Εργαλεία Συστήματος GNOME"
+
+#: src/common/gst-tool.c:1748
+msgid "Could not display help"
+msgstr "Αδυναμία προβολής βοήθειας"
+
+#
+#: src/network/address-list.c:528
+msgid "Type address"
+msgstr "Εισάγετε διεύθυνση"
+
+#: src/network/callbacks.c:43
+#, c-format
+msgid "Could not enable the interface %s"
+msgstr "Αδυναμία ενεργοποίησης της διεπαφής %s"
+
+#: src/network/callbacks.c:47
+msgid ""
+"Check that the settings are apropriate for this network and that the "
+"computer is correctly connected to it."
+msgstr ""
+"Ελέγξτε ότι έχετε πρόσβαση σε αυτό το δίκτυο και ότι ο υπολογιστής είναι "
+"σωστά συνδεδεμένος σε αυτό."
+
+#: src/network/callbacks.c:234
+msgid "Could not autodetect modem device"
+msgstr "Αδυναμία αυτόματου εντοπισμού μόντεμ"
+
+#: src/network/callbacks.c:237
+msgid ""
+"Check that the device is not busy and that is correctly attached to the "
+"computer"
+msgstr ""
+"Ελέγξτε ότι δεν είναι απασχολημένη η συσκευή και ότι έχει συνδεθεί σωστά "
+"στον υπολογιστή"
+
+#: src/network/callbacks.c:439
+msgid "The host name has changed"
+msgstr "Το όνομα συστήματος έχει αλλάξει"
+
+#: src/network/callbacks.c:442
+msgid ""
+"This will prevent you from launching new applications, and so you will have "
+"to log in again. Continue anyway?"
+msgstr ""
+" Αυτό θα σας εμποδίζει από την εκκίνηση νέων εφαρμογών, και έτσι θα πρέπει "
+"να μπείτε στο σύστημα ξανά. Θέλετε να συνεχίσετε οπωσδήποτε?"
+
+#
+#: src/network/callbacks.c:448
+msgid "Change _Host name"
+msgstr "Αλλαγή ονόματος κε_ντρικού συστήματος"
+
+#
+#: src/network/connection.c:56
+msgid "Static IP address"
+msgstr "Στατική διεύθυνση IP :"
+
+#: src/network/connection.c:57
+msgid "DHCP"
+msgstr "DHCP"
+
+#
+#: src/network/hosts.c:88
+msgid "IP Address"
+msgstr "Διεύθυνση IP"
+
+#: src/network/hosts.c:96
+msgid "Aliases"
+msgstr "Ψευδώνυμα"
+
+#
+#: src/network/location.c:141
+msgid "Create location"
+msgstr "Δημιουργία τοποθεσίας"
+
+#: src/network/location.c:149
+msgid "Delete current location"
+msgstr "Διαγραφή τρέχουσας τοποθεσίας"
+
+#: src/network/location.c:363
+msgid "Do you want to remove this location?"
+msgstr "Θέλετε να απομακρύνετε αυτή την τοποθεσία?"
+
+#: src/network/location.c:436
+msgid "Changing profile"
+msgstr "Αλλαγή προφίλ"
+
+#: src/network/main.c:107
+msgid "The interface does not exist"
+msgstr "Η διεπαφή δεν υπάρχει."
+
+#: src/network/main.c:109
+msgid ""
+"Check that it is correctly typed and that it is correctly supported by your "
+"system."
+msgstr ""
+"Ελέγξτε ότι έχει πληκτρολογηθεί  σωστά και ότι υποστηρίζεται από το σύστημα "
+"σας."
+
+#: src/network/main.c:154
+msgid "Configure a network interface"
+msgstr "Ρύθμιση μιας διεπαφής  δικτύου"
+
+#: src/network/main.c:154
+msgid "INTERFACE"
+msgstr "ΔΙΕΠΑΦΗ"
+
+#: src/network/main.c:155
+msgid "Configure the first network interface with a specific type"
+msgstr "Ρύθμιση της πρώτης διεπαφής  δικτύου με συγκεκριμένο τύπο"
+
+#: src/network/main.c:155
+msgid "TYPE"
+msgstr "ΤΥΠΟΣ"
+
+#
+#: src/network/main.c:162
+msgid "Network settings"
+msgstr "Ρυθμίσεις Δικτύου"
+
+#: src/network/network.desktop.in.in.h:1
+msgid "Configure network devices and connections"
+msgstr "Ρύθμιση συσκευών δικτύου και συνδέσεων"
+
+#
+#: src/network/network.desktop.in.in.h:2
+msgid "Networking"
+msgstr "Δίκτυο"
+
+#
+#: src/network/network-iface-ethernet.c:305
+msgid "Ethernet connection"
+msgstr "Σύνδεση Ethernet"
+
+#
+#: src/network/network-iface-irlan.c:125
+msgid "Infrared connection"
+msgstr "Σύνδεση  υπερύθρων"
+
+#
+#: src/network/network-iface-isdn.c:296
+msgid "ISDN connection"
+msgstr "Σύνδεση μόντεμ ISDN "
+
+#
+#: src/network/network-iface-modem.c:251
+msgid "Modem connection"
+msgstr "Σύνδεση μόντεμ"
+
+#: src/network/network-iface-plip.c:213
+msgid "Parallel port connection"
+msgstr "Σύνδεση παράλληλης θύρας."
+
+#: src/network/network-iface-wireless.c:214
+msgid "Wireless connection"
+msgstr "Ασύρματη σύνδεση"
+
+#: src/network/network-iface.c:410
+#, c-format
+msgid "Activating interface \"%s\""
+msgstr "Ενεργοποίηση διεπαφής \"%s\""
+
+#: src/network/network-iface.c:494
+#, c-format
+msgid "The interface %s is not configured"
+msgstr "Η διεπαφή %s δεν έχει ρυθμιστεί"
+
+#: src/network/network-iface.c:496
+#, c-format
+msgid "The interface %s is not active"
+msgstr "Η διεπαφή %s δεν είναι ενεργή"
+
+#: src/network/network-iface.c:498
+#, c-format
+msgid "The interface %s is active"
+msgstr "Η διεπαφή %s είναι ενεργή"
+
+#: src/services/callbacks.c:46
+msgid "No description available."
+msgstr "Δεν υπάρχει διάθεσιμη περιγραφή."
+
+#: src/services/callbacks.c:217
+msgid "Running"
+msgstr "Εκτελείται"
+
+#: src/services/callbacks.c:221
+msgid "Stopped"
+msgstr "Διακόπηκε"
+
+#: src/services/callbacks.c:226
+msgid "Could not get info"
+msgstr "Αδυναμία λήψης πληροφοριών"
+
+#: src/services/callbacks.c:292
+#, c-format
+msgid "Settings for service %s"
+msgstr "Ρυθμίσεις για υπηρεσία %s"
+
+#
+#: src/services/main.c:62
+msgid "Services Settings"
+msgstr "Ρυθμίσεις υπηρεσιών"
+
+#: src/services/services.desktop.in.in.h:1
+msgid "Configure which services will be run when the system starts"
+msgstr ""
+"Ρύθμιση των υπηρεσιών που θα εκτελούνται κατά την εκκίνηση του συστήματος"
+
+#: src/services/services.desktop.in.in.h:2
+msgid "Services"
+msgstr "Υπηρεσίες"
+
+#
+#: src/services/table.c:86
+msgid "Active"
+msgstr "Ενεργό"
+
+#: src/services/table.c:95
+msgid "Service"
+msgstr "Υπηρεσία"
+
+#: src/shares/callbacks.c:184
+msgid "Are you sure you want to delete this share?"
+msgstr "Είστε βέβαιοι ότι θέλετε να  διαγράψετε αυτό το κοινόχρηστο;"
+
+#: src/shares/callbacks.c:186
+msgid "Other computers in your network will stop viewing this"
+msgstr "Οι άλλοι υπολογιστές στο δίκτυο θα σταματήσουν να βλέπουν αυτό"
+
+#: src/shares/main.c:86
+msgid "Add a shared path, modifies it if it already exists"
+msgstr "Προσθήκη μιας κοινόχρηστης διαδρομής, τροποποίηση αν χρειαστεί"
+
+#: src/shares/main.c:86
+msgid "PATH"
+msgstr "ΔΙΑΔΡΟΜΗ"
+
+#: src/shares/main.c:93
+msgid "Shared folders settings"
+msgstr "Ρυθμίσεις κοινόχρηστων φακέλων"
+
+#: src/shares/nautilus/nautilus-shares.c:129
+msgid "_Share folder"
+msgstr "Κοινή _χρήση φακέλου"
+
+#: src/shares/nautilus/nautilus-shares.c:130
+msgid "Share this folder with other computers"
+msgstr "Κοινή χρήση αυτού του φακέλου με άλλους υπολογιστές"
+
+#: src/shares/nfs-acl-table.c:49
+msgid "Allowed host/network"
+msgstr "Επιτρεπόμενο σύστημα/δίκτυο"
+
+#: src/shares/share-nfs-add-hosts.c:112
+#, c-format
+msgid "Hosts in the %s network"
+msgstr "Συστήματα στο δίκτυο %s "
+
+#: src/shares/share-nfs-add-hosts.c:144
+msgid "Specify hostname"
+msgstr "Καθορισμός hostname"
+
+#
+#: src/shares/share-nfs-add-hosts.c:151
+msgid "Specify IP address"
+msgstr "Καθορίστε διεύθυνση IP "
+
+#: src/shares/share-nfs-add-hosts.c:158
+msgid "Specify network"
+msgstr "Καθορισμός δικτύου"
+
+#: src/shares/share-settings.c:121
+msgid "Do not share"
+msgstr "Να μην γίνει κοινή χρήση"
+
+#: src/shares/share-settings.c:129
+msgid "SMB"
+msgstr "SMB"
+
+#: src/shares/share-settings.c:137
+msgid "NFS"
+msgstr "NFS"
+
+#: src/shares/shares.desktop.in.in.h:1
+msgid "Configure which folders are available for your network neighborhood"
+msgstr "Ρύθμιση των διαθέσιμων φακέλων στο δίκτυο"
+
+#: src/shares/shares.desktop.in.in.h:2
+msgid "Shared folders"
+msgstr "Κοινόχρηστοι φάκελοι"
+
+#: src/shares/transfer.c:42
+msgid "Sharing services are not installed"
+msgstr "Δεν είναι εγκατεστημένες οι υπηρεσίες κοινής χρήσης"
+
+#: src/shares/transfer.c:44
+msgid ""
+"You need to install at least either Samba or NFS in order to share your "
+"folders. The tool will close now."
+msgstr ""
+"Χρειάζεται να εγκαταστήσετε τουλάχιστον την Samba ή το  NFS για να έχετε "
+"κοινήχρήση φακέλων. Το εργαλείο τώρα θα τερματιστεί."
+
+#
+#: src/time/main.c:461
+msgid "NTP support is not running"
+msgstr "Η υποστήριξη NTP δεν εκτελείται"
+
+#: src/time/main.c:463
+msgid ""
+"Please run NTP support in the system to enable synchronization of your local "
+"time server with internet time servers"
+msgstr ""
+"Παρακαλώ εκτελέστε την υποστήριξη NTP στο σύστημα για να ενεργοποιήσετε της "
+"τοπικής ώρας με τους εξυπηρετητές ώρας διαδικτύου"
+
+#: src/time/main.c:759
+msgid "Time and Date Settings"
+msgstr "Ρυθμίσεις 'Ωρας και Ημερομηνίας"
+
+#: src/time/time.desktop.in.in.h:1
+msgid "Change system time, date, and timezone"
+msgstr "Αλλαγή ώρας, ημερομηνίας και ζώνης ώρας συστήματος."
+
+#: src/time/time.desktop.in.in.h:2
+msgid "Time and Date"
+msgstr "'Ωρα και Ημερομηνία"
+
+#: src/users/callbacks.c:569
+msgid "Error saving profile"
+msgstr "Σφάλμα αποθήκευσης προφίλ"
+
+#: src/users/callbacks.c:611
+msgid "Create New profile"
+msgstr "Δημιουργία Νέου Προφίλ"
+
+#: src/users/callbacks.c:647
+#, c-format
+msgid "Settings for profile %s"
+msgstr "Ρυθμίσεις για προφίλ %s "
+
+#: src/users/group-settings.c:89
+msgid "Create New Group"
+msgstr "Δημιουργία Νέας Ομάδας"
+
+#. Check if gid is available
+#: src/users/group-settings.c:162 src/users/group-settings.c:170
+msgid "Invalid group ID"
+msgstr "Μη έγκυρη ομάδα  ID"
+
+#: src/users/group-settings.c:163
+msgid "Group ID must be a positive number"
+msgstr "Η ταυτότητα ομάδας θα πρέπει να είναι ένας θετικός αριθμός"
+
+#. if group is root
+#: src/users/group-settings.c:166
+msgid "Group ID of the \"root\" user should not be modified"
+msgstr "Το όνομα χρήστη του  \"root\" δεν πρέπει να τροποποιηθεί"
+
+#: src/users/group-settings.c:167 src/users/group-settings.c:213
+#: src/users/group-settings.c:283 src/users/user-settings.c:72
+#: src/users/user-settings.c:303 src/users/user-settings.c:398
+#: src/users/user-settings.c:434
+msgid "This would leave the system unusable"
+msgstr "Αυτό θα αφήσει το σύστημα άχρηστο"
+
+#: src/users/group-settings.c:171
+#, c-format
+msgid "Group ID %s already exists"
+msgstr "Η ομάδα %s υπάρχει ήδη"
+
+#. If empty.
+#: src/users/group-settings.c:196
+msgid "Group name is empty"
+msgstr "Το όνομα ομάδας είναι κενό"
+
+#: src/users/group-settings.c:197
+msgid "A group name must be specified"
+msgstr "Θα πρέπει να καθοριστεί όνομα ομάδας"
+
+#. If too long.
+#: src/users/group-settings.c:200
+msgid "The group name is too long"
+msgstr "Το όνομα ομάδας είναι πολύ μεγάλο"
+
+#: src/users/group-settings.c:201
+#, c-format
+msgid "The group name should have less than %i characters for being valid"
+msgstr "Το όνομα ομάδας έχει λιγότερους από %i χαρακτήρες ώστε να είναι έγκυρο"
+
+#. if invalid.
+#: src/users/group-settings.c:204
+msgid "Group name has invalid characters"
+msgstr "Το όνομα ομάδας έχει μη έγκυρους χαρακτήρες"
+
+#: src/users/group-settings.c:205
+msgid "Please set a valid group name, using only lower case letters"
+msgstr ""
+"Παρακαλώ ορίστε ένα έγκυρο όνομα ομάδας, χρησιμοποιώντας μόνο χαρακτήρες "
+"lower-case."
+
+#. if !exist.
+#: src/users/group-settings.c:208
+#, c-format
+msgid "Group \"%s\" already exists"
+msgstr "Η ομάδα  \"%s\" υπάρχει ήδη"
+
+#: src/users/group-settings.c:209
+msgid "Please select a different group name"
+msgstr " Παρακαλώ επιλέξτε ένα άλλο όνομα ομάδας"
+
+#. if it's the root group
+#: src/users/group-settings.c:212
+msgid "Group name of the \"root\" user should not be modified"
+msgstr "Το όνομα ομάδας του \"root\" δεν πρέπει να τροποποιηθεί"
+
+#: src/users/group-settings.c:282
+msgid "The group \"root\" should not be deleted"
+msgstr "Η ομάδα \"root\" δεν πρέπει διαγραφεί"
+
+#: src/users/group-settings.c:297
+#, c-format
+msgid "Are you sure you want to delete group \"%s\"?"
+msgstr "Είστε βέβαιοι ότι θέλετε να διαγράψετε την ομάδα \"%s\";"
+
+#: src/users/group-settings.c:299
+msgid "This may leave files with invalid group ID in the filesystem"
+msgstr "Αυτό μπορεί να αφήσει αρχεία με μη έγκυρο group ID στο σύστημα αρχείων"
+
+#: src/users/group-settings.c:359
+#, c-format
+msgid "Settings for Group %s"
+msgstr "Ρυθμίσεις Ομάδας %s"
+
+#: src/users/groups-table.c:44
+msgid "Group"
+msgstr "Ομάδα"
+
+#: src/users/groups-table.c:45
+msgid "GID"
+msgstr "GID"
+
+#
+#: src/users/main.c:122
+msgid "User name contains"
+msgstr "Το όνομα χρήστη περιέχει"
+
+#: src/users/main.c:123
+msgid "User ID is"
+msgstr "Η ταυτότητα χρήστη είναι"
+
+#
+#: src/users/main.c:124
+msgid "Group name contains"
+msgstr "Το όνομα ομάδας περιέχει"
+
+#
+#: src/users/main.c:125
+msgid "User GID is"
+msgstr "Το GID χρήστη είναι"
+
+#: src/users/main.c:244 src/users/users.desktop.in.in.h:2
+msgid "Users and Groups"
+msgstr "Χρήστες και ομάδες"
+
+#: src/users/passwd.c:165
+msgid "Passwords do not match"
+msgstr "Οι κωδικοί δεν ταιριάζουν"
+
+#: src/users/passwd.c:170
+#, c-format
+msgid ""
+"Bad password: %s.\n"
+"Please try with a new password"
+msgstr ""
+"Εσφαλμένος κωδικός: %s.\n"
+"Προσπαθήστε ξανά με ένα νέο κωδικό"
+
+#: src/users/profile-settings.c:122
+msgid "The profile must have a name"
+msgstr "Το προφίλ θα πρέπει να έχει ένα όνομα"
+
+#: src/users/profile-settings.c:127
+msgid "The profile must have a default home"
+msgstr "Το προφίλ θα πρέπει να έχει ένα προεπιλεγμένο αρχικό κατάλογο"
+
+#: src/users/profile-settings.c:132 src/users/profile-settings.c:137
+msgid "The profile must have a default shell"
+msgstr "Το προφίλ θα πρέπει να έχει ένα προεπιλεγμένο κέλυφος"
+
+#: src/users/profile-settings.c:205
+msgid "The default profile should not be deleted"
+msgstr "Το προεπιλεγμένο προφίλ δεν πρέπει να διαγραφεί"
+
+#: src/users/profile-settings.c:206
+msgid "This profile is used for setting default data for new users"
+msgstr ""
+"Αυτό το προφίλ χρησιμοποιείται για ρύθμιση προεπιλεγμένων δεδομένων για "
+"νέους χρήστες"
+
+#: src/users/profile-settings.c:215
+#, c-format
+msgid "Delete profile \"%s\"?"
+msgstr "Διαγραφή προφίλ \"%s\";"
+
+#: src/users/profile-settings.c:217
+msgid "You will not be able to recover this profile after pressing \"apply\""
+msgstr ""
+"Δεν θα είναι δυνατή η ανάκτηση αυτού του προφίλ μόλις πατήσετε \"εφαρμογή\""
+
+#. Column name,          Adv_state_show,	Basic_state_show
+#: src/users/profiles-table.c:38
+msgid "Profile"
+msgstr "Προφίλ"
+
+#
+#: src/users/profiles-table.c:39
+msgid "Comment"
+msgstr "Σχόλιο"
+
+#: src/users/search-bar/search-bar.c:225
+msgid "C_lear"
+msgstr "Ε_κκαθάριση"
+
+#: src/users/search-bar/search-bar.c:326
+msgid "Choice"
+msgstr "Επιλογή"
+
+#: src/users/search-bar/search-bar.c:336
+msgid "Text"
+msgstr "Κείμενο"
+
+#: src/users/user-settings.c:71
+msgid "The \"root\" user should not be deleted"
+msgstr "Ο χρήστης \"root\" δε πρέπει διαγραφεί."
+
+#: src/users/user-settings.c:81
+#, c-format
+msgid "Are you sure you want to delete user \"%s\"?"
+msgstr "Είστε βέβαιοι ότι θέλετε να διαγράψετε το χρήστη \"%s\";"
+
+#: src/users/user-settings.c:83
+msgid ""
+"This will disable the access of this user to the system, but his home "
+"directory will not be deleted"
+msgstr ""
+"Αυτό θα απενεργοποιήσει τη πρόσβαση στον σύστημα από αυτόν τον χρήστη, αλλά "
+"ο αρχικόςκατάλογος του δεν θα διαγραφεί."
+
+#: src/users/user-settings.c:187
+msgid "User Account Editor"
+msgstr "Επεξεργαστής Λογαριασμού Χρήστη"
+
+#: src/users/user-settings.c:283
+msgid "The user name is empty"
+msgstr "Το όνομα χρήστη είναι κενό"
+
+#: src/users/user-settings.c:284
+msgid "A user name must be specified"
+msgstr "Θα πρέπει να εισαχθεί όνομα χρήστη"
+
+#. = sizeof (ut.ut_name)
+#: src/users/user-settings.c:290 src/users/user-settings.c:295
+msgid "The user name is too long"
+msgstr "Το όνομα χρήστη είναι πολύ μεγάλο."
+
+#: src/users/user-settings.c:291 src/users/user-settings.c:296
+#, c-format
+msgid "The user name should have less than %i characters for being valid"
+msgstr "Το όνομα χρήστη έχει λιγότερους από %i χαρακτήρες ώστε να είναι έγκυρο"
+
+#: src/users/user-settings.c:302
+msgid "User name for the \"root\" user should not be modified"
+msgstr "Το όνομα χρήστη του \"root\" δεν πρέπει να τροποποιηθεί"
+
+#: src/users/user-settings.c:308
+msgid "User name has invalid characters"
+msgstr "Το όνομα χρήστη δεν έχει έγκυρους χαρακτήρες"
+
+#: src/users/user-settings.c:309
+msgid ""
+"Please set a valid user name consisting of a lower case letter followed by "
+"lower case letters and numbers"
+msgstr ""
+"Παρακαλώ εισάγετε ένα έγκυρο όνομα χρήστη που να απαρτίζεται από μικρά "
+"γράμματα και αριθμούς"
+
+#: src/users/user-settings.c:315
+#, c-format
+msgid "User name \"%s\" already exists"
+msgstr "Το όνομα χρήστη \"%s\" υπάρχει ήδη"
+
+#: src/users/user-settings.c:316
+msgid "Please select a different user name"
+msgstr "Παρακαλώ επιλέξτε ένα άλλο όνομα χρήστη"
+
+#: src/users/user-settings.c:341
+#, c-format
+msgid "Invalid character \"%c\" in comment"
+msgstr "Μη έγκυρος χαρακτήρας \"%c\" στο σχόλιο"
+
+#: src/users/user-settings.c:342
+msgid "Check that this character is not used"
+msgstr "Ελέγξτε ότι αυτός ο χαρακτήρας δεν χρησιμοποιείται"
+
+#: src/users/user-settings.c:390
+msgid "Home directory should not be empty"
+msgstr "Ο αρχικός κατάλογος δεν πρέπει να είναι κενός"
+
+#: src/users/user-settings.c:391
+msgid "Make sure you provide a home directory"
+msgstr "Παρακαλώ βεβαιωθείτε ότι έχετε ένα αρχικό κατάλογο"
+
+#: src/users/user-settings.c:393
+msgid "Incomplete path in home directory"
+msgstr "Μη ολοκληρωμένη διαδρομή για τον αρχικό κατάλογο."
+
+#: src/users/user-settings.c:394
+msgid ""
+"Please enter full path for home directory\n"
+"<span size=\"smaller\">i.e.: /home/john</span>"
+msgstr ""
+"Παρακαλώ εισάγετε την πλήρη διαδρομή για τον αρχικό κατάλογο.\n"
+"<span size=\"smaller\">i.e.: /home/john</span>"
+
+#: src/users/user-settings.c:397
+msgid "Home directory of the \"root\" user should not be modified"
+msgstr "Το αρχικός κατάλογος του \"root\" δεν πρέπει να τροποποιηθεί"
+
+#: src/users/user-settings.c:430
+msgid "Invalid user ID"
+msgstr "Μη έγκυρη ταυτότητα χρήστη"
+
+#: src/users/user-settings.c:431
+msgid "User ID must be a positive number"
+msgstr "Η ταυτότητα χρήστη θα πρέπει να είναι ένας θετικός αριθμός"
+
+#: src/users/user-settings.c:433
+msgid "User ID of the \"root\" user should not be modified"
+msgstr "Το όνομα χρήστη του\"root\" δεν πρέπει να τροποποιηθεί"
+
+#: src/users/user-settings.c:451
+#, c-format
+msgid "User ID %s already exists"
+msgstr "Το  User ID %s υπάρχει ήδη"
+
+#: src/users/user-settings.c:453
+msgid ""
+"Several users may share a single user ID, but it's not common and may lead "
+"to security problems"
+msgstr ""
+"Υπάρχει η δυνατότητα να γίνεται κοινή χρήση μιας μοναδικής ταυτότητας χρήστη "
+"αλλά αυτό είναι ασυνήθιστο και μπορεί να οδηγήσει σε προβλήματα ασφάλειας"
+
+#: src/users/user-settings.c:471
+msgid "Incomplete path in shell"
+msgstr "Μη ολοκληρωμένη διαδρομή στο κέλυφος"
+
+#: src/users/user-settings.c:472
+msgid ""
+"Please enter full path for shell\n"
+"<span size=\"smaller\">i.e.: /bin/sh</span>"
+msgstr ""
+"Παρακαλώ εισάγετε την πλήρη διαδρομή για το κέλυφος\n"
+"<span size=\"smaller\">π.χ.: /bin/sh</span>"
+
+#
+#: src/users/user-settings.c:494
+msgid "Password should not be empty"
+msgstr "Ο κωδικός δεν πρέπει να είναι κενός"
+
+#
+#: src/users/user-settings.c:495
+msgid "A password must be provided"
+msgstr "Πρέπει να εισαχθεί ένας κωδικός"
+
+#: src/users/user-settings.c:497
+msgid "Password confirmation isn't correct"
+msgstr "Η επιβεβαίωση κωδικού δεν είναι σωστή."
+
+#: src/users/user-settings.c:498
+msgid "Check that you have provided the same password in both text fields"
+msgstr "Ελέγξτε ότι έχετε εισάγει τον ίδιο κωδικό και στα δύο πεδία κειμένου"
+
+#: src/users/user-settings.c:765
+#, c-format
+msgid "Settings for User %s"
+msgstr "Ρυθμίσεις για Χρήστη %s"
+
+#: src/users/users-table.c:45
+msgid "User"
+msgstr "Χρήστης"
+
+#: src/users/users-table.c:46
+msgid "Home"
+msgstr "Αρχικός Κατάλογος"
+
+#
+#: src/users/users-table.c:47
+msgid "User details"
+msgstr "Λεπτομέρειες χρήστη"
+
+#: src/users/users-table.c:48
+msgid "UID"
+msgstr "UID"
+
+#: src/users/users-table.c:49
+msgid "Shell"
+msgstr "Φλοιός"
+
+#: src/users/users.desktop.in.in.h:1
+msgid "Add or remove users and groups"
+msgstr "Προσθήκη ή αφαίρεση μελών και ομάδων"
+
+#~ msgid "*"
+#~ msgstr "*"
+
+#~ msgid ""
+#~ "<span size=\"larger\" weight=\"bold\">Bootloader settings</span>\n"
+#~ "Use this tool to specify which operating systems users can choose at "
+#~ "startup"
+#~ msgstr ""
+#~ "<span size=\"larger\" weight=\"bold\">Ρυθμίσεις Bootloader </span>\n"
+#~ "Χρήση αυτού του εργαλείου για τη ρύθμιση επιλογής  από τους χρήστες "
+#~ "λειτουργικών συστημάτων κατά την εκκίνηση"
+
+#~ msgid ""
+#~ "<span weight=\"bold\" size=\"larger\">To run this tool, you need "
+#~ "administrator privileges</span>"
+#~ msgstr ""
+#~ "<span weight=\"bold\" size=\"larger\">Για να εκτελέσετε αυτό το εργαλείο "
+#~ "χρειάζεστε προνόμια διαχειριστή</span>"
+
+#~ msgid ""
+#~ "<span weight=\"bold\" size=\"larger\">Network settings</span>\n"
+#~ "Use this tool for configuring the way your system access to other "
+#~ "computers"
+#~ msgstr ""
+#~ "<span weight=\"bold\" size=\"larger\">Ρυθμίσεις δικτύου</span>\n"
+#~ "Χρήση αυτού του εργαλείου για την ρύθμιση του τρόπου που το σύστημα σας "
+#~ "έχει πρόσβαση σε άλλους υπολογιστές."
+
+#~ msgid ""
+#~ "<span size=\"larger\" weight=\"bold\">Services settings</span>\n"
+#~ "use this tool to specify which services to run at boot time"
+#~ msgstr ""
+#~ "<span size=\"larger\" weight=\"bold\">Ρυθμίσεις υπηρεσιών</span>\n"
+#~ "Χρήση αυτού του εργαλείου για τον καθορισμό των υπηρεσιών που θα "
+#~ "εκτελούνται στο boot "
+
+#~ msgid ""
+#~ "<span weight=\"bold\" size=\"larger\">Shared folders configuration</"
+#~ "span>\n"
+#~ "Use this tool for making available folders to your local network "
+#~ "neighborhood"
+#~ msgstr ""
+#~ "<span weight=\"bold\" size=\"larger\">Ρύθμιση κοινόχρηστων φακέλων</"
+#~ "span>\n"
+#~ "Χρήση αυτού του εργαλείου για την κοινή χρήση φακέλων στο τοπικό σας "
+#~ "δίκτυο"
+
+#~ msgid ""
+#~ "<span size=\"larger\" weight=\"bold\">Time and date settings</span>\n"
+#~ "Use this tool for setting your current date, time and time zone"
+#~ msgstr ""
+#~ "<span size=\"larger\" weight=\"bold\">Ρυθμίσεις ώρας και ημερομηνίας </"
+#~ "span>\n"
+#~ "Χρήση αυτού του εργαλείου για την ρύθμιση της τρέχουσας ημερομηνίας και "
+#~ "ζώνης ώρας."
+
+#~ msgid "<span weight=\"bold\">Time Configuration</span>"
+#~ msgstr "<span weight=\"bold\">Ρύθμιση ώρας:</span>"
+
+#
+#~ msgid "date"
+#~ msgstr "Ημερομηνία"
+
+#~ msgid "hours"
+#~ msgstr "ώρες"
+
+#~ msgid "minutes"
+#~ msgstr "λεπτά"
+
+#~ msgid "seconds"
+#~ msgstr "δευτερόλεπτα"
+
+#~ msgid ""
+#~ "<span weight=\"bold\" size=\"larger\">Users and groups settings</span>\n"
+#~ "Use this tool for configuring users and groups settings in your system"
+#~ msgstr ""
+#~ "<span weight=\"bold\" size=\"larger\">Ρυθμίσεις χρηστών και ομάδων</"
+#~ "span>\n"
+#~ "Χρήση αυτού του εργαλείου για την ρύθμιση των χρηστών και των ομάδων στο "
+#~ "σύστημα σας"
+
+#~ msgid "GST Shares admin component"
+#~ msgstr "Στοιχείο διαχειριστή κοινόχρηστων GST"
+
+#~ msgid "GST Shares sharing operations"
+#~ msgstr "Λειτουργίες κοινής χρήσης GST"
+
+#~ msgid "_Share Folder"
+#~ msgstr "Κοινή _χρήση φακέλου"
+
+#~ msgid "Shares"
+#~ msgstr "Κοινόχρηστα"

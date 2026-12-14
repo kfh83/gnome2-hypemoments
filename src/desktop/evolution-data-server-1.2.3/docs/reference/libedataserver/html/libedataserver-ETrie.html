@@ -1,0 +1,215 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>ETrie</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Evolution API Reference: libedataserver, utility library">
+<link rel="up" href="ch01.html" title="Evolution API Reference: libedataserver, utility library">
+<link rel="prev" href="libedataserver-Time-Related-Utility-Functions.html" title="Time-Related Utility Functions">
+<link rel="next" href="libedataserver-Utility-Functions.html" title="Utility Functions">
+<meta name="generator" content="GTK-Doc V1.4 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Evolution API Reference: libedataserver, utility library">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="libedataserver-Time-Related-Utility-Functions.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Evolution API Reference: libedataserver, utility library</th>
+<td><a accesskey="n" href="libedataserver-Utility-Functions.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="libedataserver-ETrie"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">ETrie</span></h2>
+<p>ETrie &#8212; A trie data structure.</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+#include &lt;libedataserver/e-trie.h&gt;
+
+
+            <a href="libedataserver-ETrie.html#ETrie">ETrie</a>;
+
+<a href="libedataserver-ETrie.html#ETrie">ETrie</a>*      <a href="libedataserver-ETrie.html#e-trie-new">e_trie_new</a>                      (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> icase);
+void        <a href="libedataserver-ETrie.html#e-trie-free">e_trie_free</a>                     (<a href="libedataserver-ETrie.html#ETrie">ETrie</a> *trie);
+
+void        <a href="libedataserver-ETrie.html#e-trie-add">e_trie_add</a>                      (<a href="libedataserver-ETrie.html#ETrie">ETrie</a> *trie,
+                                             const char *pattern,
+                                             int pattern_id);
+const char* <a href="libedataserver-ETrie.html#e-trie-search">e_trie_search</a>                   (<a href="libedataserver-ETrie.html#ETrie">ETrie</a> *trie,
+                                             const char *buffer,
+                                             size_t buflen,
+                                             int *matched_id);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2529589"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2529600"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2529606"></a><h3>
+<a name="ETrie"></a>ETrie</h3>
+<a class="indexterm" name="id2529616"></a><pre class="programlisting">typedef struct _ETrie ETrie;</pre>
+<p>
+A trie data structure.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2529635"></a><h3>
+<a name="e-trie-new"></a>e_trie_new ()</h3>
+<a class="indexterm" name="id2491454"></a><pre class="programlisting"><a href="libedataserver-ETrie.html#ETrie">ETrie</a>*      e_trie_new                      (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> icase);</pre>
+<p>
+Creates a new <a href="libedataserver-ETrie.html#ETrie"><span class="type">ETrie</span></a>. If <em class="parameter"><code>icase</code></em> is <code class="literal">TRUE</code>, then pattern matching
+done by the ETrie will be case insensitive.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>icase</code></em>&#160;:</span></td>
+<td> Case sensitivity for the <a href="libedataserver-ETrie.html#ETrie"><span class="type">ETrie</span></a>.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> The newly-created <a href="libedataserver-ETrie.html#ETrie"><span class="type">ETrie</span></a>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2491547"></a><h3>
+<a name="e-trie-free"></a>e_trie_free ()</h3>
+<a class="indexterm" name="id2491557"></a><pre class="programlisting">void        e_trie_free                     (<a href="libedataserver-ETrie.html#ETrie">ETrie</a> *trie);</pre>
+<p>
+Frees the memory associated with the <a href="libedataserver-ETrie.html#ETrie"><span class="type">ETrie</span></a> <em class="parameter"><code>trie</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>trie</code></em>&#160;:</span></td>
+<td> The <a href="libedataserver-ETrie.html#ETrie"><span class="type">ETrie</span></a> to free.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2542175"></a><h3>
+<a name="e-trie-add"></a>e_trie_add ()</h3>
+<a class="indexterm" name="id2542184"></a><pre class="programlisting">void        e_trie_add                      (<a href="libedataserver-ETrie.html#ETrie">ETrie</a> *trie,
+                                             const char *pattern,
+                                             int pattern_id);</pre>
+<p>
+Add a new pattern to the <a href="libedataserver-ETrie.html#ETrie"><span class="type">ETrie</span></a> <em class="parameter"><code>trie</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>trie</code></em>&#160;:</span></td>
+<td> The <a href="libedataserver-ETrie.html#ETrie"><span class="type">ETrie</span></a> to add a pattern to.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>pattern</code></em>&#160;:</span></td>
+<td> The pattern to add.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>pattern_id</code></em>&#160;:</span></td>
+<td> The id to use for the pattern.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2548114"></a><h3>
+<a name="e-trie-search"></a>e_trie_search ()</h3>
+<a class="indexterm" name="id2548124"></a><pre class="programlisting">const char* e_trie_search                   (<a href="libedataserver-ETrie.html#ETrie">ETrie</a> *trie,
+                                             const char *buffer,
+                                             size_t buflen,
+                                             int *matched_id);</pre>
+<p>
+Try to match the string <em class="parameter"><code>buffer</code></em> with a pattern in <em class="parameter"><code>trie</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>trie</code></em>&#160;:</span></td>
+<td> The <a href="libedataserver-ETrie.html#ETrie"><span class="type">ETrie</span></a> to search in.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>buffer</code></em>&#160;:</span></td>
+<td> The string to match against a pattern in <em class="parameter"><code>trie</code></em>.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>buflen</code></em>&#160;:</span></td>
+<td> The length of <em class="parameter"><code>buffer</code></em>.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>matched_id</code></em>&#160;:</span></td>
+<td> An integer address to store the matched pattern id in.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> The matched pattern, or <code class="literal">NULL</code> if no pattern is matched.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="libedataserver-Time-Related-Utility-Functions.html"><b>&lt;&lt;&#160;Time-Related Utility Functions</b></a></td>
+<td align="right"><a accesskey="n" href="libedataserver-Utility-Functions.html"><b>Utility Functions&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

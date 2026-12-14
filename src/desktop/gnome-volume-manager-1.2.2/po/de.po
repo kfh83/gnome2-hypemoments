@@ -1,0 +1,381 @@
+# German gnome-volume-manager translation
+# Copyright (C) 2003, 2004 Robert Love <rml@ximian.com>
+# Christian Neumair <chris@gnome-de.org>, 2004.
+# Hendrik Richter <hendi@gnome-de.org>, 2004, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-volume-manager 0.9.9\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-04-05 20:41+0200\n"
+"PO-Revision-Date: 2005-02-08 15:19+0100\n"
+"Last-Translator: Hendrik Richter <hendi@gnome-de.org>\n"
+"Language-Team: German <gnome-de@gnome.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../gnome-volume-manager.schemas.in.h:1
+msgid "':' delimited list of paths to check for autorun binaries and scripts."
+msgstr ""
+"»:«-unterteilte Liste der Pfade, die nach Auto-Ausführen-Binärdateien und -"
+"Skripten durchsucht werden sollen."
+
+#: ../gnome-volume-manager.schemas.in.h:2
+msgid "Automount removable drives"
+msgstr "Auto-Einbinden von Wechseldatenträgern"
+
+#: ../gnome-volume-manager.schemas.in.h:3
+msgid "Automount removable media"
+msgstr "Auto-Einbinden von Wechselmedien"
+
+#: ../gnome-volume-manager.schemas.in.h:4
+msgid "Autorun nautilus"
+msgstr "Auto-Ausführen von Nautilus"
+
+#: ../gnome-volume-manager.schemas.in.h:5
+msgid "Autorun path"
+msgstr "Pfad für Auto-Ausführen"
+
+#: ../gnome-volume-manager.schemas.in.h:6
+msgid "CD burn command"
+msgstr "CD-Brennbefehl"
+
+#: ../gnome-volume-manager.schemas.in.h:7
+msgid "CD play command"
+msgstr "CD-Wiedergabebefehl"
+
+#: ../gnome-volume-manager.schemas.in.h:8
+msgid ""
+"Command to run when a digital camera is connected or media from a digital "
+"camera is inserted."
+msgstr ""
+"Beim Anschließen einer Digitalkamera bzw. Einlegen eines "
+"Digitalkameramediums auszuführender Befehl."
+
+#: ../gnome-volume-manager.schemas.in.h:9
+msgid "Command to run when a video DVD is inserted."
+msgstr "Beim Einlegen einer Video-DVD auszuführender Befehl."
+
+#: ../gnome-volume-manager.schemas.in.h:10
+msgid "Command to run when an audio CD is inserted."
+msgstr "Beim Einlegen einer Audio-CD auszuführender Befehl."
+
+#: ../gnome-volume-manager.schemas.in.h:11
+msgid "Command to run when an empty CD is inserted."
+msgstr "Beim Einlegen einer leeren CD auszuführender Befehl."
+
+#: ../gnome-volume-manager.schemas.in.h:12
+msgid "Command to run when the eject button on a optical drive is pressed."
+msgstr ""
+"Beim Drücken des Auswurknopfs eines optischen Laufwerks auszuführender "
+"Befehl."
+
+#: ../gnome-volume-manager.schemas.in.h:13
+msgid "DVD play command"
+msgstr "DVD-Wiedergabebefehl"
+
+#: ../gnome-volume-manager.schemas.in.h:14
+msgid "Eject command"
+msgstr "Auswurfbefehl"
+
+#: ../gnome-volume-manager.schemas.in.h:15
+msgid "Open nautilus on removeable media insert."
+msgstr "Nautilus beim Einlegen von Wechselmedien ausführen."
+
+#: ../gnome-volume-manager.schemas.in.h:16
+msgid "Perform autorun"
+msgstr "Autorun ausführen"
+
+#: ../gnome-volume-manager.schemas.in.h:17
+msgid "Photo management command"
+msgstr "Fotoverwaltungsbefehl"
+
+#: ../gnome-volume-manager.schemas.in.h:18
+msgid "Play inserted audio CD's"
+msgstr "Eingelegte Audio-CDs wiedergeben"
+
+#: ../gnome-volume-manager.schemas.in.h:19
+msgid "Play inserted video DVDs"
+msgstr "Eingelegte Video-DVDs wiedergeben"
+
+#: ../gnome-volume-manager.schemas.in.h:20
+msgid "Run CD burn command"
+msgstr "CD-Brennbefehl ausführen"
+
+#: ../gnome-volume-manager.schemas.in.h:21
+msgid "Run photo management command"
+msgstr "Fotoverwaltungsbefehl ausführen"
+
+#: ../gnome-volume-manager.schemas.in.h:22
+msgid ""
+"Whether autorun programs (binaries and scripts located in 'autorun_path') "
+"are run on newly mounted media."
+msgstr ""
+"Legt fest, ob beim Einbinden neuer Medien Auto-Ausführen-Programme "
+"(Binärdateien und Skripte in »autorun_path«) ausgeführt werden sollen."
+
+#: ../gnome-volume-manager.schemas.in.h:23
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"drives when they are inserted."
+msgstr ""
+"Legt fest, ob gnome-volume-manager Wechseldatenträger beim Einlegen "
+"eingebunden werden sollen."
+
+#: ../gnome-volume-manager.schemas.in.h:24
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"media when they are inserted."
+msgstr ""
+"Legt fest, ob gnome-volume-manager Wechseldatenträger beim Einlegen "
+"eingebunden werden sollen."
+
+#: ../gnome-volume-manager.schemas.in.h:25
+msgid ""
+"Whether, when a blank CD is inserted, gnome-volume-manager should run "
+"'autoburn_cdr_command'."
+msgstr ""
+"Legt fest, ob beim Einlegen einer leeren CD der Befehl "
+"»autoburn_cdr_command« ausgeführt werden soll."
+
+#: ../gnome-volume-manager.schemas.in.h:26
+msgid ""
+"Whether, when a digital camera is connected or media from a digital camera "
+"is inserted, gnome-volume-manager should run 'autophoto_command'."
+msgstr ""
+"Legt fest, ob beim Anschließen einer Digitalkamera der Befehl "
+"»autophoto_command« ausgeführt werden soll."
+
+#: ../gnome-volume-manager.schemas.in.h:27
+msgid ""
+"Whether, when a video DVD is inserted, gnome-volume-manager should run "
+"'autoplay_dvd_command'."
+msgstr ""
+"Legt fest, ob beim Einlegen einer Video-DVD der Befehl "
+"»autoburn_dvd_command« ausgeführt werden soll."
+
+#: ../gnome-volume-manager.schemas.in.h:28
+msgid ""
+"Whether, when an audio CD is inserted, gnome-volume-manager should run "
+"'autoplay_cda_command'."
+msgstr ""
+"Legt fest, ob beim Einlegen einer Audio-CD der Befehl »autoburn_cda_command« "
+"ausgeführt werden soll."
+
+#: ../gnome-volume-properties.desktop.in.h:1
+msgid "Configure management of removable drives and media"
+msgstr "Die Verwaltung von Wechseldatenträgern und -medien konfigurieren"
+
+#: ../gnome-volume-properties.desktop.in.h:2
+msgid "Removable Drives and Media"
+msgstr "Wechseldatenträger und -medien"
+
+#: ../gnome-volume-properties.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: ../gnome-volume-properties.glade.h:2
+msgid "*"
+msgstr "*"
+
+#: ../gnome-volume-properties.glade.h:3
+msgid "<b>Audio CD Discs</b>"
+msgstr "<b>Audio-CDs</b>"
+
+#: ../gnome-volume-properties.glade.h:4
+msgid "<b>Blank CD and DVD Discs</b>"
+msgstr "<b>Leere CDs und DVDs</b>"
+
+#: ../gnome-volume-properties.glade.h:5
+msgid "<b>Digital Camera</b>"
+msgstr "<b>Digitalkamera</b>"
+
+#: ../gnome-volume-properties.glade.h:6
+msgid "<b>Removable Storage</b>"
+msgstr "<b>Wechseldatenträger</b>"
+
+#: ../gnome-volume-properties.glade.h:7
+msgid "<b>Video DVD Discs</b>"
+msgstr "<b>Video-DVDs</b>"
+
+#: ../gnome-volume-properties.glade.h:8
+msgid "Browse _removable media when inserted"
+msgstr "Wechselmedien beim _Einlegen öffnen"
+
+#: ../gnome-volume-properties.glade.h:9
+msgid "C_ommand:"
+msgstr "_Befehl:"
+
+#: ../gnome-volume-properties.glade.h:10
+msgid "Co_mmand:"
+msgstr "Be_fehl:"
+
+#: ../gnome-volume-properties.glade.h:11
+msgid "Comman_d:"
+msgstr "Befeh_l:"
+
+#: ../gnome-volume-properties.glade.h:12
+msgid "Command:"
+msgstr "Befehl:"
+
+#: ../gnome-volume-properties.glade.h:13
+msgid "Drives and Media Preferences"
+msgstr "Laufwerk- und Medieneinstellungen"
+
+#: ../gnome-volume-properties.glade.h:14
+msgid "Import digital _photographs when connected"
+msgstr "Digitale _Fotos beim Verbinden importieren"
+
+#: ../gnome-volume-properties.glade.h:15
+msgid "Mount removable media when _inserted"
+msgstr "Wechselmedien beim _Einlegen einbinden"
+
+#: ../gnome-volume-properties.glade.h:16
+msgid "Multimedia"
+msgstr "Multimedia"
+
+#: ../gnome-volume-properties.glade.h:17
+msgid "Perform action on _blank discs when inserted"
+msgstr "Beim Einlegen _leerer CDs Aktion ausführen"
+
+#: ../gnome-volume-properties.glade.h:18
+msgid "Play _audio CD discs when inserted"
+msgstr "_Audio-CDs beim Einlegen wiedergeben"
+
+#: ../gnome-volume-properties.glade.h:19
+msgid "Play _video DVD disks when inserted"
+msgstr "_Video-DVDs beim Einlegen wiedergeben"
+
+#: ../gnome-volume-properties.glade.h:20
+msgid "Removable Drives and Media Preferences"
+msgstr "Wechseldatenträger- und Medieneinstellungen"
+
+# CHECK
+#: ../gnome-volume-properties.glade.h:21
+msgid "Storage"
+msgstr "Speicherort"
+
+#: ../gnome-volume-properties.glade.h:22
+msgid "_Auto-run programs on new drives and media"
+msgstr "Programme auf neuen Laufwerken und Medien _automatisch ausführen"
+
+#: ../gnome-volume-properties.glade.h:23
+msgid "_Mount removable drives when hot-plugged"
+msgstr "_Hotplug-Wechsellaufwerke automatisch einbinden"
+
+# CHECK
+#: ../src/manager.c:229
+msgid "Run command from inserted media?"
+msgstr "Befehl vom eingelegtem Datenträger ausführen?"
+
+#: ../src/manager.c:231
+#, c-format
+msgid "The file \"%s\" on the inserted media is an auto-run file."
+msgstr "Die Datei »%s« des eingelegten Mediums ist eine Autostart-Datei."
+
+#: ../src/manager.c:236
+msgid "_Run Command"
+msgstr "Befehl _ausführen"
+
+#: ../src/manager.c:319
+msgid "Import photos from device?"
+msgstr "Sollen auf diesem Gerät gespeicherte Fotos importiert werden?"
+
+#: ../src/manager.c:322
+msgid ""
+"There are photos on the inserted media. Would you like to import these "
+"photos into your photo album?"
+msgstr ""
+"Auf diesem Medium sind Fotos vorhanden. Sollen diese in Ihr Fotoalbum "
+"importiert werden?"
+
+#: ../src/manager.c:328 ../src/manager.c:375
+msgid "_Import Photos"
+msgstr "Fotos _Importieren"
+
+#: ../src/manager.c:367
+msgid "Import photos from camera?"
+msgstr "Sollen auf der Kamera gespeicherte Fotos importiert werden?"
+
+#: ../src/manager.c:370
+msgid ""
+"There are photos on the plugged-in camera. Would you like to import these "
+"photos into your photo album?"
+msgstr ""
+"Auf dieser Kamera sind Fotos vorhanden. Sollen diese in Ihr Fotoalbum "
+"importiert werden?"
+
+#: ../src/manager.c:558
+msgid "Browse files or play tracks from disc?"
+msgstr "Sollen Dateien dieser CD angezeigt oder Audio wiedergegeben werden?"
+
+#: ../src/manager.c:562
+msgid ""
+"There are both audio tracks and data files on the inserted disc. Choose if "
+"you want to play the audio tracks to listen to music or browse the files to "
+"manage the stored data."
+msgstr ""
+"Auf dieser CD sind sowohl Tonspuren als auch Dateien vorhanden. Wählen Sie "
+"aus, ob die Tonspuren wiedergegeben oder ob die Dateien angezeigt werden "
+"sollen."
+
+#: ../src/manager.c:568
+msgid "_Browse Files"
+msgstr "_Dateien anzeigen"
+
+#: ../src/manager.c:570
+msgid "_Play Tracks"
+msgstr "_Audio wiedergeben"
+
+#: ../src/properties.c:187
+#, c-format
+msgid ""
+"Error starting gnome-volume-manager daemon:\n"
+"%s"
+msgstr ""
+"Fehler beim Starten des gnome-volume-manager-Daemon:\n"
+"%s"
+
+#: ../src/properties.c:375
+msgid "Volume management not supported"
+msgstr "Datenträgerverwaltung wird nicht unterstützt"
+
+#: ../src/properties.c:377
+msgid ""
+"The \"hald\" service is required but not currently running. Enable the "
+"service and rerun this applet, or contact your system administrator."
+msgstr ""
+"Der »hald« Service wird benötigt, ist zur Zeit aber nicht gestartet. "
+"Aktivieren Sie diesen Service und starten Sie dieses Applet neu, oder "
+"kontaktieren Sie Ihren Systemadministrator."
+
+#: ../src/properties.c:400
+msgid "Could not load the main interface"
+msgstr "Die Hauptoberfläche konnte nicht geladen werden"
+
+#: ../src/properties.c:403
+msgid "Please make sure that the volume manager is properly installed"
+msgstr ""
+"Bitte stellen Sie sicher, dass die Datenträgerverwaltung korrekt installiert "
+"ist"
+
+#~ msgid ""
+#~ "The file \"%s\" on inserted media is auto-run file. It will run some "
+#~ "command for you, usually open folders or start application."
+#~ msgstr ""
+#~ "Die Datei »%s« des eingelegten Datenträgers ist eine Autostart-Datei. Sie "
+#~ "wird automatisch einige Befehle ausführen, beispielsweise Ordner öffnen "
+#~ "oder ein Programm starten."
+
+#~ msgid "Play DVD Videos when inserted"
+#~ msgstr "Video-DVDs beim Einlegen wiedergeben"
+
+#~ msgid "Play a_udio CDs when inserted"
+#~ msgstr "A_udio-CDs beim Einlegen wiedergeben"
+
+#~ msgid "Do you want to run %s?"
+#~ msgstr "Soll %s ausgeführt werden?"
+
+#~ msgid "_Play"
+#~ msgstr "_Wiedergeben"

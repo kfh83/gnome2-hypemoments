@@ -1,0 +1,5 @@
+gal/e-paned/e-paned.c
+gal/e-table/e-table-config-field.c
+gal/e-table/spec.xml
+gal/widgets/test-color.c
+tests/test-table-1.c

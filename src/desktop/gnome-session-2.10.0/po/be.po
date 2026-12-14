@@ -1,0 +1,519 @@
+# translation of gnome-session.gnome-2-2.be.po to belarusian
+# Copyright (C) 2003 Free Software Foundation, Inc.
+# Vital Khilko <dojlid@mova.org>, 2003
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-session.gnome-2-2.be\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-01-11 08:59+0000\n"
+"PO-Revision-Date: 2003-08-04 14:59+0300\n"
+"Last-Translator: Ales Nyakhaychyk <nab@mail.by>\n"
+"Language-Team: Belarusian <i18n@mova.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 0.9.6\n"
+
+#: gnome-session/gnome-session.schemas.in.h:1
+msgid "Allow TCP connections"
+msgstr "Дазволіць TCP далучэньні"
+
+#: gnome-session/gnome-session.schemas.in.h:2
+msgid ""
+"For security reasons, on platforms which have _IceTcpTransNoListen() "
+"(XFree86 systems), gnome-session does not listen for connections on TCP "
+"ports. This option will allow connections from (authorized) remote hosts. "
+"gnome-session must be restarted for this to take effect."
+msgstr ""
+"З погляду бясьпекі, на плятформах дзе маецца _IceTcpTransNoListen() (XFree86 "
+"сыстэмы), gnome-session не праслухоўвае парты TCP для далучэньняў. Гэты "
+"парамэтар дазваляе далучэньні з (аўтарызаваных) аддаленух вузлоў. gnome-"
+"session павінна быць перазапушчана каб зьмены мелі эфект."
+
+#: gnome-session/gnome-session.schemas.in.h:3
+msgid "If enabled, gnome-session will prompt the user before ending a session."
+msgstr ""
+"Калі уключана, gnome-session нагадае карыстальніку перад заканчэньнем сэанса."
+
+#: gnome-session/gnome-session.schemas.in.h:4
+msgid ""
+"If enabled, gnome-session will save the session automatically. Otherwise, "
+"the logout dialog will have an option to save the session."
+msgstr ""
+"Калі ўключана, gnome-session захавае сэанс аўтаматычна. Інакш, дыялёг пад "
+"час выхаду будзе мець выбар захаваньня сэанса."
+
+#: gnome-session/gnome-session.schemas.in.h:5
+msgid "Logout prompt"
+msgstr "Нагад падчас выхаду"
+
+#: gnome-session/gnome-session.schemas.in.h:6
+msgid ""
+"Preferred Image to use for the splash screen when logging in to the GNOME "
+"Desktop"
+msgstr ""
+"Пераважны відарыс для выкарыстаньня ў якасьці застаўкі GNOME, які ўсплывае "
+"пад час запуску."
+
+#: gnome-session/gnome-session.schemas.in.h:7
+msgid "Save sessions"
+msgstr "Захаваць сэансы"
+
+#: gnome-session/gnome-session.schemas.in.h:8
+msgid "Show the splash screen"
+msgstr "Паказываць застаўку"
+
+#: gnome-session/gnome-session.schemas.in.h:9
+msgid "Show the splash screen when the session starts up"
+msgstr "Адлюстроўваць застаўку пад час уваходу"
+
+#: gnome-session/gnome-session.schemas.in.h:10
+msgid "Splash Screen Image"
+msgstr "Відарыс застаўкі"
+
+#: gnome-session/gsm-client-editor.c:97 gnome-session/startup-programs.c:314
+msgid "_Order:"
+msgstr "_Парадак:"
+
+#: gnome-session/gsm-client-editor.c:99
+msgid "The order in which applications are started in the session."
+msgstr "Парадак, у якім запускаюцца прыкладаньні гэтага сэансу."
+
+#: gnome-session/gsm-client-editor.c:106
+msgid "What happens to the application when it exits."
+msgstr "Што адбываецца з дастасаваньнем калі выйсьці."
+
+#: gnome-session/gsm-client-editor.c:109
+msgid "_Style:"
+msgstr "_Стыль:"
+
+#: gnome-session/gsm-client-list.c:150
+#: gnome-session/session-properties-capplet.c:412
+msgid "Order"
+msgstr "Парадак"
+
+#: gnome-session/gsm-client-list.c:155
+msgid "Style"
+msgstr "Стыль"
+
+#: gnome-session/gsm-client-list.c:160
+msgid "State"
+msgstr "Стан"
+
+#: gnome-session/gsm-client-list.c:165
+msgid "Program"
+msgstr "Праграма"
+
+#: gnome-session/gsm-client-row.c:31
+msgid "Inactive"
+msgstr "Неактыўная"
+
+#: gnome-session/gsm-client-row.c:32
+msgid "Waiting to start or already finished."
+msgstr "Чакае старту ці ўжо скончана."
+
+#: gnome-session/gsm-client-row.c:34
+msgid "Starting"
+msgstr "Старт"
+
+#: gnome-session/gsm-client-row.c:35
+msgid "Started but has not yet reported state."
+msgstr "Запусьцілася, але яшчэ не паведаміла стан"
+
+#: gnome-session/gsm-client-row.c:37
+msgid "Running"
+msgstr "Выконваецца"
+
+#: gnome-session/gsm-client-row.c:38
+msgid "A normal member of the session."
+msgstr "Звычайны ўдзельнік сэанса."
+
+#: gnome-session/gsm-client-row.c:40
+msgid "Saving"
+msgstr "Захаваньне"
+
+#: gnome-session/gsm-client-row.c:41
+msgid "Saving session details."
+msgstr "Захаваньне падрабязнасьцяў сэанса."
+
+#: gnome-session/gsm-client-row.c:43
+msgid "Unknown"
+msgstr "Невядома"
+
+#: gnome-session/gsm-client-row.c:44
+msgid "State not reported within timeout."
+msgstr "За адведзены час стан не паведамлены."
+
+#: gnome-session/gsm-client-row.c:50
+msgid "Normal"
+msgstr "Нармальна"
+
+#: gnome-session/gsm-client-row.c:51
+msgid "Unaffected by logouts but can die."
+msgstr "Захоўваецца пры заканчэньні працы, але \"сьмяротная\"."
+
+#: gnome-session/gsm-client-row.c:53
+msgid "Restart"
+msgstr "Перазапуск"
+
+#: gnome-session/gsm-client-row.c:54
+msgid "Never allowed to die."
+msgstr "\"Бессьмяротная\" праграма"
+
+#: gnome-session/gsm-client-row.c:56
+msgid "Trash"
+msgstr "Сьметніца"
+
+#: gnome-session/gsm-client-row.c:57
+msgid "Discarded on logout and can die."
+msgstr "Выкідаецца пры заканчэньні працы й \"сьмяротная\"."
+
+#: gnome-session/gsm-client-row.c:59
+msgid "Settings"
+msgstr "Усталёўкі"
+
+#: gnome-session/gsm-client-row.c:60
+msgid "Always started on every login."
+msgstr "Запускаецца ў пачатку кожнага сэанса."
+
+#.
+#. * it would be nice to have a dialog which either:
+#. *
+#. * 1.  lets you change the message on it
+#. * 2.  lets you append messages and has a "history"
+#. *
+#. * for now, we just kill the old dialog and pop up a new one.
+#.
+#: gnome-session/gsm-gsd.c:41
+msgid ""
+"There was an error starting the GNOME Settings Daemon.\n"
+"\n"
+"Some things, such as themes, sounds, or background settings may not work "
+"correctly."
+msgstr ""
+"Адбылася памылка пад час запуску дэмана усталёвак GNOME.\n"
+"\n"
+"Пэўныя рэчы, як наладкі тэмы, гуку ці тла могуць працаваць некарэктна."
+
+#: gnome-session/gsm-gsd.c:53
+msgid ""
+"\n"
+"\n"
+"The last error message was:\n"
+"\n"
+msgstr ""
+"\n"
+"\n"
+"Апошняе паведамленьне пра памылку:\n"
+"\n"
+
+#: gnome-session/gsm-gsd.c:58
+msgid ""
+"\n"
+"\n"
+"GNOME will still try to restart the Settings Daemon next time you log in."
+msgstr ""
+"\n"
+"\n"
+"GNOME паспрабуе перазапусьціць дэмана наладак пад час наступнага ўваходу."
+
+#: gnome-session/gsm-gsd.c:115
+msgid "There was an unknown activation error."
+msgstr "Гэта невядомая памылка актывацыі."
+
+#: gnome-session/gsm-gsd.c:157
+msgid "The Settings Daemon restarted too many times."
+msgstr "Дэман усталёвак перазапушчаны зашмат разоў."
+
+#: gnome-session/logout.c:355
+msgid "Are you sure you want to log out?"
+msgstr "Вы ўпэўненыя, што жадаеце выйсьці?"
+
+#: gnome-session/logout.c:372
+msgid "_Save current setup"
+msgstr "За_хаваць бягучыя ўсталёўкі"
+
+#: gnome-session/logout.c:393
+msgid "Action"
+msgstr "Дзеяньне"
+
+#: gnome-session/logout.c:410
+msgid "_Log out"
+msgstr "Вы_йсьці"
+
+#: gnome-session/logout.c:416
+msgid "Sh_ut down"
+msgstr "Вы_ключыць"
+
+#: gnome-session/logout.c:423
+msgid "_Restart the computer"
+msgstr "Пера_запусьціць кампутар"
+
+#: gnome-session/main.c:81
+msgid "Specify a session name to load"
+msgstr "Увядзіце назву сэанса для загрузкі"
+
+#: gnome-session/main.c:82
+msgid "Only read saved sessions from the default.session file"
+msgstr "Чытаць захаваныя сэансы толькі з файлу default.session"
+
+#: gnome-session/main.c:83
+msgid "Millisecond period spent waiting for clients to register (0=forever)"
+msgstr "Пэрыяд чаканьня рэгістрацыі кліентаў, у мілісэкундах (0=заўсёды)"
+
+#: gnome-session/main.c:84
+msgid "Millisecond period spent waiting for clients to respond (0=forever)"
+msgstr "Пэрыяд чаканьня адказу кліентаў, у мілісэкундах (0=заўсёды)"
+
+#: gnome-session/main.c:85
+msgid "Millisecond period spent waiting for clients to die (0=forever)"
+msgstr "Пэрыяд чаканьня сьмерці кліентаў, у мілісэкундах (0=заўсёды)"
+
+#: gnome-session/main.c:265
+#, c-format
+msgid ""
+"Could not look up internet address for %s.\n"
+"This will prevent GNOME from operating correctly.\n"
+"It may be possible to correct the problem by adding\n"
+"%s to the file /etc/hosts."
+msgstr ""
+"Не атрымалася знайсьці Інтарнэт адрэсу для %s.\n"
+"Гэта будзе перашкаджаць Gnome працаваць правільна.\n"
+"Вы можаце зьліквідаваць праблему, дадаўшы\n"
+"%s у файл /etc/hosts."
+
+#: gnome-session/main.c:272
+msgid "Log in Anyway"
+msgstr "Выйсьці ў любым выпадку"
+
+#: gnome-session/main.c:273
+msgid "Try Again"
+msgstr "Паспрабаваць нанова"
+
+#: gnome-session/manager.c:223
+msgid "Your session has been saved"
+msgstr "Ваш сэанс захаваны"
+
+#: gnome-session/manager.c:527
+msgid "Wait abandoned due to conflict."
+msgstr "Чаканьне перарванае ў сувязі з канфліктам."
+
+#: gnome-session/manager.c:1035
+#, c-format
+msgid "No response to the %s command."
+msgstr "Няма адказа на каманду %s."
+
+#: gnome-session/manager.c:1036
+msgid "The program may be slow, stopped or broken."
+msgstr "Мажліва праграма запаволена, спынена ці зламана."
+
+#: gnome-session/manager.c:1037
+msgid "You may wait for it to respond or remove it."
+msgstr "Вы можаце чакаць адказу ці выдаліць гэта."
+
+#: gnome-session/manager.c:1760
+msgid "Restart abandoned due to failures."
+msgstr "Перазапуск ня зроблены з-за няўдачы."
+
+#: gnome-session/manager.c:1956
+msgid "A session shutdown is in progress."
+msgstr "Адбываецца заканчэньне сэанса працы."
+
+#: gnome-session/save-session.c:46
+msgid "Set the current session"
+msgstr "Усталяваць бягучую сэсыю"
+
+#: gnome-session/save-session.c:47
+msgid "Kill session"
+msgstr "Забіць сэанс"
+
+#: gnome-session/save-session.c:48
+msgid "Use dialog boxes"
+msgstr "Выкарыстоўваць вокны дыялёга"
+
+#: gnome-session/save-session.c:146 gnome-session/save-session.c:179
+msgid "Could not connect to the session manager"
+msgstr "Немагчыма падключыцца да мэнаджара сэанса"
+
+#: gnome-session/session-names.c:143
+msgid "The session name cannot be empty"
+msgstr "Назва сэанса ня павінна быць пустой"
+
+#: gnome-session/session-names.c:154
+msgid "The session name already exists"
+msgstr "Падобная назва сэанса ўжо йснуе"
+
+#: gnome-session/session-names.c:188
+msgid "Add a new session"
+msgstr "Дадаць новы сэанс"
+
+#: gnome-session/session-names.c:218
+msgid "Edit session name"
+msgstr "Рэдагаваньне назвы сэанса"
+
+#: gnome-session/session-properties-capplet.c:122
+msgid "_Edit"
+msgstr "_Рэдагаваньне"
+
+#: gnome-session/session-properties-capplet.c:190
+msgid ""
+"Some changes are not saved.\n"
+"Is it still OK to exit?"
+msgstr ""
+"Пэўныя зьмены ня захаваныя.\n"
+"Вы сапраўды жадаеце выйсьці?"
+
+#: gnome-session/session-properties-capplet.c:240
+#: gnome-session/session-properties.desktop.in.in.h:2
+msgid "Sessions"
+msgstr "Сэансы"
+
+#: gnome-session/session-properties-capplet.c:273
+msgid "Show splash screen on _login"
+msgstr "Паказываць застаўку пад час уваходу"
+
+#: gnome-session/session-properties-capplet.c:284
+#, fuzzy
+msgid "As_k on logout"
+msgstr "_Пытацца пад час выхаду"
+
+#: gnome-session/session-properties-capplet.c:295
+msgid "Automatically save chan_ges to session"
+msgstr "Аўтаматычна захоўваць зьмены сэанса"
+
+#: gnome-session/session-properties-capplet.c:306
+msgid "_Sessions:"
+msgstr "_Сэансы:"
+
+#: gnome-session/session-properties-capplet.c:324
+msgid "Session Name"
+msgstr "Назва сэанса"
+
+#: gnome-session/session-properties-capplet.c:375
+msgid "Session Options"
+msgstr "Парамэтры сэанса"
+
+#: gnome-session/session-properties-capplet.c:384
+msgid "Current Session"
+msgstr "Бягучы сэанс"
+
+#: gnome-session/session-properties-capplet.c:393
+msgid "Additional startup _programs:"
+msgstr "Дадатковыя _праграмы аўтазапуску:"
+
+#: gnome-session/session-properties-capplet.c:414
+msgid "Command"
+msgstr "Каманда"
+
+#: gnome-session/session-properties-capplet.c:446
+msgid "Startup Programs"
+msgstr "Праграмы аўтазапуску"
+
+#: gnome-session/session-properties.c:49
+msgid "Remove the currently selected client from the session."
+msgstr "Прыбраць выбранае з сэанса."
+
+#: gnome-session/session-properties.c:55
+msgid "Apply changes to the current session"
+msgstr "Прыняць зьмены для бягучага сэанса"
+
+#: gnome-session/session-properties.c:61
+msgid "The list of programs in the session."
+msgstr "Сьпіс праграмаў у сэансе."
+
+#: gnome-session/session-properties.c:88
+msgid "Currently running _programs:"
+msgstr "_Праграмы якія ўжо працуюць:"
+
+#: gnome-session/session-properties.c:104
+msgid "Initialize session settings"
+msgstr "Ініцыялізацыя ўсталёвак сэанса"
+
+#: gnome-session/session-properties.desktop.in.in.h:1
+msgid "Configure your sessions"
+msgstr "Наладка вашага сэанса"
+
+#: gnome-session/splash-widget.c:43
+msgid "Sawfish Window Manager"
+msgstr "Кіраўнік вокнаў - \"Рыба-меч\""
+
+#: gnome-session/splash-widget.c:44
+msgid "Metacity Window Manager"
+msgstr "Кіраўнік вокнаў - Metacity"
+
+#: gnome-session/splash-widget.c:45
+msgid "Window Manager"
+msgstr "Кіраўнік вокнаў"
+
+#: gnome-session/splash-widget.c:46
+msgid "The Panel"
+msgstr "Панэля"
+
+#: gnome-session/splash-widget.c:47
+msgid "Session Manager Proxy"
+msgstr "Паўнамоцны паслужнік кіраўніка сэанса"
+
+#: gnome-session/splash-widget.c:48
+msgid "Nautilus"
+msgstr "Наўтылюс"
+
+#: gnome-session/splash-widget.c:49
+msgid "Desktop Settings"
+msgstr "Усталёўкі стальца"
+
+#: gnome-session/startup-programs.c:292
+msgid "_Startup Command:"
+msgstr "Загад _запуску:"
+
+#: gnome-session/startup-programs.c:298
+msgid "Startup Command"
+msgstr "Загад запуску"
+
+#: gnome-session/startup-programs.c:347
+msgid "The startup command cannot be empty"
+msgstr "Каманда аўтазапуску ня можа быць пустой"
+
+#: gnome-session/startup-programs.c:384
+msgid "Add Startup Program"
+msgstr "Даданьне праграмы аўтазапуску"
+
+#: gnome-session/startup-programs.c:405
+msgid "Edit Startup Program"
+msgstr "Рэдагаваньне праграмы аўтазапуску"
+
+#~ msgid "Save Current Session"
+#~ msgstr "Захаваць бягучы сэанс"
+
+#~ msgid "Save current state of desktop"
+#~ msgstr "Захаваць бягучы стан стальца"
+
+#~ msgid "Priority"
+#~ msgstr "Прыярытэт"
+
+#~ msgid "Audio Settings"
+#~ msgstr "Наладка аўдыё"
+
+#~ msgid "Screensaver"
+#~ msgstr "Ахоўнік экрану"
+
+#~ msgid "Background Settings"
+#~ msgstr "Наладка тла"
+
+#~ msgid "Mouse Settings"
+#~ msgstr "Усталёўкі мышы"
+
+#~ msgid "_Priority:"
+#~ msgstr "Прыярытэт:"
+
+#~ msgid "Starting GNOME: %s"
+#~ msgstr "Запуск GNOME: %s"
+
+#~ msgid "Starting GNOME: done"
+#~ msgstr "Запуск GNOME: выканана"
+
+#~ msgid "GNOME"
+#~ msgstr "GNOME"
+
+#~ msgid "Starting GNOME"
+#~ msgstr "Запуск GNOME"

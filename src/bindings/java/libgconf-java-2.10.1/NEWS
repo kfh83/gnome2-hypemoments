@@ -1,0 +1,17 @@
+2.9.3
+- New Classes/Interfaces
+	None
+- Updated Classes/Interfaces
+	None
+- Deprecated Classes/Interfaces
+	None
+- Other
+	Support for 64-bit platforms
+
+2.8.2
+- Fixed shebang line
+
+2.7.4 (19 July 2004)
+Updated Classes:
+	ConfClient - fixed bug in error handling  [Jeffrey Morgan]
+	

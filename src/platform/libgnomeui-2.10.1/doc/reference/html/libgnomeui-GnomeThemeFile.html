@@ -1,0 +1,232 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>GnomeThemeFile</title><meta name="generator" content="DocBook XSL Stylesheets V1.68.1"><link rel="start" href="index.html" title="GNOME UI Library Reference Manual"><link rel="up" href="fixme.html" title="Miscellaneous Widgets"><link rel="prev" href="GnomeIconSelection.html" title="GnomeIconSelection"><link rel="next" href="libgnomeui-GnomeThumbnail.html" title="GnomeThumbnail"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="ch01.html" title="GNOME UI Library (libgnomeui)"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="GnomeIconSelection.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="fixme.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">GNOME UI Library Reference Manual</th><td><a accesskey="n" href="libgnomeui-GnomeThumbnail.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="libgnomeui-GnomeThemeFile"></a><div class="titlepage"></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">GnomeThemeFile</span></h2><p>GnomeThemeFile &#8212; </p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+#include &lt;libgnomeui/libgnomeui.h&gt;
+
+
+            <a href="libgnomeui-GnomeThemeFile.html#GnomeThemeFile">GnomeThemeFile</a>;
+void        (<a href="libgnomeui-GnomeThemeFile.html#GnomeThemeFileSectionFunc">*GnomeThemeFileSectionFunc</a>)    (<a href="libgnomeui-GnomeThemeFile.html#GnomeThemeFile">GnomeThemeFile</a> *df,
+                                             const char *name,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);
+enum        <a href="libgnomeui-GnomeThemeFile.html#GnomeThemeFileParseError">GnomeThemeFileParseError</a>;
+void        (<a href="libgnomeui-GnomeThemeFile.html#GnomeThemeFileLineFunc">*GnomeThemeFileLineFunc</a>)       (<a href="libgnomeui-GnomeThemeFile.html#GnomeThemeFile">GnomeThemeFile</a> *df,
+                                             const char *key,
+                                             const char *locale,
+                                             const char *value,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);
+<a href="libgnomeui-GnomeThemeFile.html#GnomeThemeFile">GnomeThemeFile</a>* <a href="libgnomeui-GnomeThemeFile.html#gnome-theme-file-new-from-string">gnome_theme_file_new_from_string</a>
+                                            (char *data,
+                                             <a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);
+char*       <a href="libgnomeui-GnomeThemeFile.html#gnome-theme-file-to-string">gnome_theme_file_to_string</a>      (<a href="libgnomeui-GnomeThemeFile.html#GnomeThemeFile">GnomeThemeFile</a> *df);
+void        <a href="libgnomeui-GnomeThemeFile.html#gnome-theme-file-free">gnome_theme_file_free</a>           (<a href="libgnomeui-GnomeThemeFile.html#GnomeThemeFile">GnomeThemeFile</a> *df);
+void        <a href="libgnomeui-GnomeThemeFile.html#gnome-theme-file-foreach-section">gnome_theme_file_foreach_section</a>
+                                            (<a href="libgnomeui-GnomeThemeFile.html#GnomeThemeFile">GnomeThemeFile</a> *df,
+                                             <a href="libgnomeui-GnomeThemeFile.html#GnomeThemeFileSectionFunc">GnomeThemeFileSectionFunc</a> func,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+void        <a href="libgnomeui-GnomeThemeFile.html#gnome-theme-file-foreach-key">gnome_theme_file_foreach_key</a>    (<a href="libgnomeui-GnomeThemeFile.html#GnomeThemeFile">GnomeThemeFile</a> *df,
+                                             const char *section,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> include_localized,
+                                             <a href="libgnomeui-GnomeThemeFile.html#GnomeThemeFileLineFunc">GnomeThemeFileLineFunc</a> func,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+<a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="libgnomeui-GnomeThemeFile.html#gnome-theme-file-get-raw">gnome_theme_file_get_raw</a>        (<a href="libgnomeui-GnomeThemeFile.html#GnomeThemeFile">GnomeThemeFile</a> *df,
+                                             const char *section,
+                                             const char *keyname,
+                                             const char *locale,
+                                             char **val);
+<a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="libgnomeui-GnomeThemeFile.html#gnome-theme-file-get-integer">gnome_theme_file_get_integer</a>    (<a href="libgnomeui-GnomeThemeFile.html#GnomeThemeFile">GnomeThemeFile</a> *df,
+                                             const char *section,
+                                             const char *keyname,
+                                             int *val);
+<a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="libgnomeui-GnomeThemeFile.html#gnome-theme-file-get-string">gnome_theme_file_get_string</a>     (<a href="libgnomeui-GnomeThemeFile.html#GnomeThemeFile">GnomeThemeFile</a> *df,
+                                             const char *section,
+                                             const char *keyname,
+                                             char **val);
+<a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="libgnomeui-GnomeThemeFile.html#gnome-theme-file-get-locale-string">gnome_theme_file_get_locale_string</a>
+                                            (<a href="libgnomeui-GnomeThemeFile.html#GnomeThemeFile">GnomeThemeFile</a> *df,
+                                             const char *section,
+                                             const char *keyname,
+                                             char **val);
+#define     <a href="libgnomeui-GnomeThemeFile.html#GNOME-THEME-FILE-PARSE-ERROR:CAPS">GNOME_THEME_FILE_PARSE_ERROR</a>
+<a
+href="../glib/glib-Quarks.html#GQuark"
+>GQuark</a>      <a href="libgnomeui-GnomeThemeFile.html#gnome-theme-file-parse-error-quark">gnome_theme_file_parse_error_quark</a>
+                                            (void);
+</pre></div><div class="refsect1" lang="en"><a name="id2704721"></a><h2>Description</h2><p>
+
+</p></div><div class="refsect1" lang="en"><a name="id2704731"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2704737"></a><h3><a name="GnomeThemeFile"></a>GnomeThemeFile</h3><a class="indexterm" name="id2704747"></a><pre class="programlisting">typedef struct _GnomeThemeFile GnomeThemeFile;</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2704763"></a><h3><a name="GnomeThemeFileSectionFunc"></a>GnomeThemeFileSectionFunc ()</h3><a class="indexterm" name="id2704775"></a><pre class="programlisting">void        (*GnomeThemeFileSectionFunc)    (<a href="libgnomeui-GnomeThemeFile.html#GnomeThemeFile">GnomeThemeFile</a> *df,
+                                             const char *name,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>df</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>name</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2704863"></a><h3><a name="GnomeThemeFileParseError"></a>enum GnomeThemeFileParseError</h3><a class="indexterm" name="id2704875"></a><pre class="programlisting">typedef enum 
+{
+  GNOME_THEME_FILE_PARSE_ERROR_INVALID_SYNTAX,
+  GNOME_THEME_FILE_PARSE_ERROR_INVALID_ESCAPES,
+  GNOME_THEME_FILE_PARSE_ERROR_INVALID_CHARS
+} GnomeThemeFileParseError;
+</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2704892"></a><h3><a name="GnomeThemeFileLineFunc"></a>GnomeThemeFileLineFunc ()</h3><a class="indexterm" name="id2704903"></a><pre class="programlisting">void        (*GnomeThemeFileLineFunc)       (<a href="libgnomeui-GnomeThemeFile.html#GnomeThemeFile">GnomeThemeFile</a> *df,
+                                             const char *key,
+                                             const char *locale,
+                                             const char *value,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>df</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>key</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>locale</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>value</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2705034"></a><h3><a name="gnome-theme-file-new-from-string"></a>gnome_theme_file_new_from_string ()</h3><a class="indexterm" name="id2705045"></a><pre class="programlisting"><a href="libgnomeui-GnomeThemeFile.html#GnomeThemeFile">GnomeThemeFile</a>* gnome_theme_file_new_from_string
+                                            (char *data,
+                                             <a
+href="../glib/glib-Error-Reporting.html#GError"
+>GError</a> **error);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>error</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2705124"></a><h3><a name="gnome-theme-file-to-string"></a>gnome_theme_file_to_string ()</h3><a class="indexterm" name="id2705135"></a><pre class="programlisting">char*       gnome_theme_file_to_string      (<a href="libgnomeui-GnomeThemeFile.html#GnomeThemeFile">GnomeThemeFile</a> *df);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>df</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2705191"></a><h3><a name="gnome-theme-file-free"></a>gnome_theme_file_free ()</h3><a class="indexterm" name="id2705202"></a><pre class="programlisting">void        gnome_theme_file_free           (<a href="libgnomeui-GnomeThemeFile.html#GnomeThemeFile">GnomeThemeFile</a> *df);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>df</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2705248"></a><h3><a name="gnome-theme-file-foreach-section"></a>gnome_theme_file_foreach_section ()</h3><a class="indexterm" name="id2705259"></a><pre class="programlisting">void        gnome_theme_file_foreach_section
+                                            (<a href="libgnomeui-GnomeThemeFile.html#GnomeThemeFile">GnomeThemeFile</a> *df,
+                                             <a href="libgnomeui-GnomeThemeFile.html#GnomeThemeFileSectionFunc">GnomeThemeFileSectionFunc</a> func,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>df</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>func</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>user_data</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2705350"></a><h3><a name="gnome-theme-file-foreach-key"></a>gnome_theme_file_foreach_key ()</h3><a class="indexterm" name="id2705360"></a><pre class="programlisting">void        gnome_theme_file_foreach_key    (<a href="libgnomeui-GnomeThemeFile.html#GnomeThemeFile">GnomeThemeFile</a> *df,
+                                             const char *section,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> include_localized,
+                                             <a href="libgnomeui-GnomeThemeFile.html#GnomeThemeFileLineFunc">GnomeThemeFileLineFunc</a> func,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>df</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>section</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>include_localized</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>func</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>user_data</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2705493"></a><h3><a name="gnome-theme-file-get-raw"></a>gnome_theme_file_get_raw ()</h3><a class="indexterm" name="id2705504"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gnome_theme_file_get_raw        (<a href="libgnomeui-GnomeThemeFile.html#GnomeThemeFile">GnomeThemeFile</a> *df,
+                                             const char *section,
+                                             const char *keyname,
+                                             const char *locale,
+                                             char **val);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>df</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>section</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>keyname</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>locale</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>val</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2705645"></a><h3><a name="gnome-theme-file-get-integer"></a>gnome_theme_file_get_integer ()</h3><a class="indexterm" name="id2705657"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gnome_theme_file_get_integer    (<a href="libgnomeui-GnomeThemeFile.html#GnomeThemeFile">GnomeThemeFile</a> *df,
+                                             const char *section,
+                                             const char *keyname,
+                                             int *val);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>df</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>section</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>keyname</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>val</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2705776"></a><h3><a name="gnome-theme-file-get-string"></a>gnome_theme_file_get_string ()</h3><a class="indexterm" name="id2705788"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gnome_theme_file_get_string     (<a href="libgnomeui-GnomeThemeFile.html#GnomeThemeFile">GnomeThemeFile</a> *df,
+                                             const char *section,
+                                             const char *keyname,
+                                             char **val);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>df</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>section</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>keyname</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>val</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2705907"></a><h3><a name="gnome-theme-file-get-locale-string"></a>gnome_theme_file_get_locale_string ()</h3><a class="indexterm" name="id2705919"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    gnome_theme_file_get_locale_string
+                                            (<a href="libgnomeui-GnomeThemeFile.html#GnomeThemeFile">GnomeThemeFile</a> *df,
+                                             const char *section,
+                                             const char *keyname,
+                                             char **val);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>df</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>section</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>keyname</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>val</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2706039"></a><h3><a name="GNOME-THEME-FILE-PARSE-ERROR:CAPS"></a>GNOME_THEME_FILE_PARSE_ERROR</h3><a class="indexterm" name="id2706051"></a><pre class="programlisting">#define GNOME_THEME_FILE_PARSE_ERROR gnome_theme_file_parse_error_quark()
+</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2706067"></a><h3><a name="gnome-theme-file-parse-error-quark"></a>gnome_theme_file_parse_error_quark ()</h3><a class="indexterm" name="id2706079"></a><pre class="programlisting"><a
+href="../glib/glib-Quarks.html#GQuark"
+>GQuark</a>      gnome_theme_file_parse_error_quark
+                                            (void);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="GnomeIconSelection.html"><b>&lt;&lt; GnomeIconSelection</b></a></td><td align="right"><a accesskey="n" href="libgnomeui-GnomeThumbnail.html"><b>GnomeThumbnail &gt;&gt;</b></a></td></tr></table></body></html>

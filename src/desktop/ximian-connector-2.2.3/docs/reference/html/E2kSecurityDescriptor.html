@@ -1,0 +1,670 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>E2kSecurityDescriptor</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual">
+<link rel="up" href="ch03.html" title="libexchange public API reference">
+<link rel="prev" href="ximian-connector-e2k-result.html" title="E2kResult">
+<link rel="next" href="E2kSid.html" title="E2kSid">
+<meta name="generator" content="GTK-Doc V1.3 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="chapter" href="ch02.html" title="Implementation of Connector Features">
+<link rel="chapter" href="ch03.html" title="libexchange public API reference">
+<link rel="chapter" href="ch04.html" title="libexchange private API reference">
+<link rel="chapter" href="ch05.html" title="libxntlm API reference">
+<link rel="chapter" href="ch06.html" title="libexchange vaporware API reference">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="ximian-connector-e2k-result.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch03.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual</th>
+<td><a accesskey="n" href="E2kSid.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="E2kSecurityDescriptor"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">E2kSecurityDescriptor</span></h2>
+<p>E2kSecurityDescriptor &#8212; Windows Security Descriptor</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+struct      <a href="E2kSecurityDescriptor.html#E2kSecurityDescriptor-struct">E2kSecurityDescriptor</a>;
+<a href="E2kSecurityDescriptor.html" title="E2kSecurityDescriptor">E2kSecurityDescriptor</a>* <a href="E2kSecurityDescriptor.html#e2k-security-descriptor-new">e2k_security_descriptor_new</a>
+                                            (xmlNodePtr xml_form,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *binary_form);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a>* <a href="E2kSecurityDescriptor.html#e2k-security-descriptor-to-binary">e2k_security_descriptor_to_binary</a>
+                                            (<a href="E2kSecurityDescriptor.html" title="E2kSecurityDescriptor">E2kSecurityDescriptor</a> *sd);
+
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a>*      <a href="E2kSecurityDescriptor.html#e2k-security-descriptor-get-sids">e2k_security_descriptor_get_sids</a>
+                                            (<a href="E2kSecurityDescriptor.html" title="E2kSecurityDescriptor">E2kSecurityDescriptor</a> *sd);
+<a href="E2kSid.html" title="E2kSid">E2kSid</a>*     <a href="E2kSecurityDescriptor.html#e2k-security-descriptor-get-default">e2k_security_descriptor_get_default</a>
+                                            (<a href="E2kSecurityDescriptor.html" title="E2kSecurityDescriptor">E2kSecurityDescriptor</a> *sd);
+void        <a href="E2kSecurityDescriptor.html#e2k-security-descriptor-remove-sid">e2k_security_descriptor_remove_sid</a>
+                                            (<a href="E2kSecurityDescriptor.html" title="E2kSecurityDescriptor">E2kSecurityDescriptor</a> *sd,
+                                             <a href="E2kSid.html" title="E2kSid">E2kSid</a> *sid);
+
+enum        <a href="E2kSecurityDescriptor.html#E2kPermissionsRole">E2kPermissionsRole</a>;
+const char* <a href="E2kSecurityDescriptor.html#e2k-permissions-role-get-name">e2k_permissions_role_get_name</a>   (<a href="E2kSecurityDescriptor.html#E2kPermissionsRole">E2kPermissionsRole</a> role);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a>     <a href="E2kSecurityDescriptor.html#e2k-permissions-role-get-perms">e2k_permissions_role_get_perms</a>  (<a href="E2kSecurityDescriptor.html#E2kPermissionsRole">E2kPermissionsRole</a> role);
+<a href="E2kSecurityDescriptor.html#E2kPermissionsRole">E2kPermissionsRole</a> <a href="E2kSecurityDescriptor.html#e2k-permissions-role-find">e2k_permissions_role_find</a>
+                                            (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a> perms);
+
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a>     <a href="E2kSecurityDescriptor.html#e2k-security-descriptor-get-permissions">e2k_security_descriptor_get_permissions</a>
+                                            (<a href="E2kSecurityDescriptor.html" title="E2kSecurityDescriptor">E2kSecurityDescriptor</a> *sd,
+                                             <a href="E2kSid.html" title="E2kSid">E2kSid</a> *sid);
+void        <a href="E2kSecurityDescriptor.html#e2k-security-descriptor-set-permissions">e2k_security_descriptor_set_permissions</a>
+                                            (<a href="E2kSecurityDescriptor.html" title="E2kSecurityDescriptor">E2kSecurityDescriptor</a> *sd,
+                                             <a href="E2kSid.html" title="E2kSid">E2kSid</a> *sid,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a> perms);
+#define     <a href="E2kSecurityDescriptor.html#E2K-PERMISSION-READ-ANY:CAPS">E2K_PERMISSION_READ_ANY</a>
+#define     <a href="E2kSecurityDescriptor.html#E2K-PERMISSION-CREATE:CAPS">E2K_PERMISSION_CREATE</a>
+#define     <a href="E2kSecurityDescriptor.html#E2K-PERMISSION-EDIT-OWNED:CAPS">E2K_PERMISSION_EDIT_OWNED</a>
+#define     <a href="E2kSecurityDescriptor.html#E2K-PERMISSION-DELETE-OWNED:CAPS">E2K_PERMISSION_DELETE_OWNED</a>
+#define     <a href="E2kSecurityDescriptor.html#E2K-PERMISSION-EDIT-ANY:CAPS">E2K_PERMISSION_EDIT_ANY</a>
+#define     <a href="E2kSecurityDescriptor.html#E2K-PERMISSION-DELETE-ANY:CAPS">E2K_PERMISSION_DELETE_ANY</a>
+#define     <a href="E2kSecurityDescriptor.html#E2K-PERMISSION-CREATE-SUBFOLDER:CAPS">E2K_PERMISSION_CREATE_SUBFOLDER</a>
+#define     <a href="E2kSecurityDescriptor.html#E2K-PERMISSION-OWNER:CAPS">E2K_PERMISSION_OWNER</a>
+#define     <a href="E2kSecurityDescriptor.html#E2K-PERMISSION-CONTACT:CAPS">E2K_PERMISSION_CONTACT</a>
+#define     <a href="E2kSecurityDescriptor.html#E2K-PERMISSION-FOLDER-VISIBLE:CAPS">E2K_PERMISSION_FOLDER_VISIBLE</a>
+#define     <a href="E2kSecurityDescriptor.html#E2K-PERMISSION-EDIT-MASK:CAPS">E2K_PERMISSION_EDIT_MASK</a>
+#define     <a href="E2kSecurityDescriptor.html#E2K-PERMISSION-DELETE-MASK:CAPS">E2K_PERMISSION_DELETE_MASK</a>
+
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2576109"></a><h2>Object Hierarchy</h2>
+<pre class="synopsis">
+
+  <a
+href="/opt/gnome/share/gtk-doc/html/gobject/gobject-The-Base-Object-Type.html#GObject"
+>GObject</a>
+   +----E2kSecurityDescriptor
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2567721"></a><h2>Description</h2>
+<p>
+Every object in the Exchange database has a security descriptor that
+controls access to it. (This includes both folders and items, but
+security descriptors for items are virtually always inherited from
+their parent folders in well-defined ways, so we don&#8217;t bother
+thinking about them.)
+</p>
+<p>
+The Exchange 2000 Web Storage System has a nifty sytem for translating
+Windows security descriptors into XML and back, which unfortunately we
+cannot use, because it's buggy. So we have to generate binary format
+security descriptors, as described below.
+</p>
+<p>
+When considering folder permissions, it is important to remember that
+while the Exchange database <span class="emphasis"><em>looks</em></span> like a file
+system when accessed via WebDAV, it does not behave like a filesystem
+internally. In particular, access to an object is controlled only by
+its <span class="emphasis"><em>own</em></span> security descriptor; you do not need to
+have &#8220;folder visible&#8221; permission on an object&#8217;s
+parent in order to be able to access the object.
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2567762"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2567768"></a><h3>
+<a name="E2kSecurityDescriptor-struct"></a>struct E2kSecurityDescriptor</h3>
+<a class="indexterm" name="id2567779"></a><pre class="programlisting">struct E2kSecurityDescriptor;</pre>
+<p>
+This represents a Windows <span class="structname">SECURITY_DESCRIPTOR</span>
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2567798"></a><h3>
+<a name="e2k-security-descriptor-new"></a>e2k_security_descriptor_new ()</h3>
+<a class="indexterm" name="id2567808"></a><pre class="programlisting"><a href="E2kSecurityDescriptor.html" title="E2kSecurityDescriptor">E2kSecurityDescriptor</a>* e2k_security_descriptor_new
+                                            (xmlNodePtr xml_form,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *binary_form);</pre>
+<p>
+Constructs an <a href="E2kSecurityDescriptor.html" title="E2kSecurityDescriptor"><span class="type">E2kSecurityDescriptor</span></a> from the data in <em class="parameter"><code>xml_form</code></em> and
+<em class="parameter"><code>binary_form</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>xml_form</code></em>&#160;:</span></td>
+<td> the XML form of the folder's security descriptor
+(The "http://schemas.microsoft.com/exchange/security/descriptor"
+property, aka <code class="literal">E2K_PR_EXCHANGE_SD_XML</code>)
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>binary_form</code></em>&#160;:</span></td>
+<td> the binary form of the folder's security descriptor
+(The "http://schemas.microsoft.com/exchange/ntsecuritydescriptor"
+property, aka <code class="literal">E2K_PR_EXCHANGE_SD_BINARY</code>)
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the security descriptor, or <code class="literal">NULL</code> if the data could
+not be parsed.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2567930"></a><h3>
+<a name="e2k-security-descriptor-to-binary"></a>e2k_security_descriptor_to_binary ()</h3>
+<a class="indexterm" name="id2567941"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a>* e2k_security_descriptor_to_binary
+                                            (<a href="E2kSecurityDescriptor.html" title="E2kSecurityDescriptor">E2kSecurityDescriptor</a> *sd);</pre>
+<p>
+Converts <em class="parameter"><code>sd</code></em> back to binary (<span class="type">E2K_PR_EXCHANGE_SD_BINARY</span>) form
+so it can be PROPPATCHed back to the server.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>sd</code></em>&#160;:</span></td>
+<td> an <a href="E2kSecurityDescriptor.html" title="E2kSecurityDescriptor"><span class="type">E2kSecurityDescriptor</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the binary form of <em class="parameter"><code>sd</code></em>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2569666"></a><h3>
+<a name="e2k-security-descriptor-get-sids"></a>e2k_security_descriptor_get_sids ()</h3>
+<a class="indexterm" name="id2569677"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+>GList</a>*      e2k_security_descriptor_get_sids
+                                            (<a href="E2kSecurityDescriptor.html" title="E2kSecurityDescriptor">E2kSecurityDescriptor</a> *sd);</pre>
+<p>
+Returns a <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#GList"
+><span class="type">GList</span></a> containing the SIDs of each user or group
+represented in <em class="parameter"><code>sd</code></em>. You can pass these SIDs to
+<a href="E2kSecurityDescriptor.html#e2k-security-descriptor-get-permissions"><code class="function">e2k_security_descriptor_get_permissions()</code></a>,
+<a href="E2kSecurityDescriptor.html#e2k-security-descriptor-set-permissions"><code class="function">e2k_security_descriptor_set_permissions()</code></a>, and
+<a href="E2kSecurityDescriptor.html#e2k-security-descriptor-remove-sid"><code class="function">e2k_security_descriptor_remove_sid()</code></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>sd</code></em>&#160;:</span></td>
+<td> a security descriptor
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a list of SIDs. The caller must free the list
+with <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Doubly-Linked-Lists.html#g-list-free"
+><code class="function">g_list_free()</code></a>, but should not free the contents.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2569793"></a><h3>
+<a name="e2k-security-descriptor-get-default"></a>e2k_security_descriptor_get_default ()</h3>
+<a class="indexterm" name="id2569805"></a><pre class="programlisting"><a href="E2kSid.html" title="E2kSid">E2kSid</a>*     e2k_security_descriptor_get_default
+                                            (<a href="E2kSecurityDescriptor.html" title="E2kSecurityDescriptor">E2kSecurityDescriptor</a> *sd);</pre>
+<p>
+Returns an <a href="E2kSid.html" title="E2kSid"><span class="type">E2kSid</span></a> corresponding to the default permissions
+associated with <em class="parameter"><code>sd</code></em>. You can pass this to
+<a href="E2kSecurityDescriptor.html#e2k-security-descriptor-get-permissions"><code class="function">e2k_security_descriptor_get_permissions()</code></a> and
+<a href="E2kSecurityDescriptor.html#e2k-security-descriptor-set-permissions"><code class="function">e2k_security_descriptor_set_permissions()</code></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>sd</code></em>&#160;:</span></td>
+<td> a security descriptor
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the "Default" SID
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578119"></a><h3>
+<a name="e2k-security-descriptor-remove-sid"></a>e2k_security_descriptor_remove_sid ()</h3>
+<a class="indexterm" name="id2578130"></a><pre class="programlisting">void        e2k_security_descriptor_remove_sid
+                                            (<a href="E2kSecurityDescriptor.html" title="E2kSecurityDescriptor">E2kSecurityDescriptor</a> *sd,
+                                             <a href="E2kSid.html" title="E2kSid">E2kSid</a> *sid);</pre>
+<p>
+Removes <em class="parameter"><code>sid</code></em> from <em class="parameter"><code>sd</code></em>. If <em class="parameter"><code>sid</code></em> is a user, this means s/he will now
+have only the default permissions on <em class="parameter"><code>sd</code></em> (unless s/he is a member
+of a group that is also present in <em class="parameter"><code>sd</code></em>.)</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>sd</code></em>&#160;:</span></td>
+<td> a security descriptor
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>sid</code></em>&#160;:</span></td>
+<td> a SID
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578231"></a><h3>
+<a name="E2kPermissionsRole"></a>enum E2kPermissionsRole</h3>
+<a class="indexterm" name="id2578241"></a><pre class="programlisting">typedef enum {
+	E2K_PERMISSIONS_ROLE_OWNER,
+	E2K_PERMISSIONS_ROLE_PUBLISHING_EDITOR,
+	E2K_PERMISSIONS_ROLE_EDITOR,
+	E2K_PERMISSIONS_ROLE_PUBLISHING_AUTHOR,
+	E2K_PERMISSIONS_ROLE_AUTHOR,
+	E2K_PERMISSIONS_ROLE_NON_EDITING_AUTHOR,
+	E2K_PERMISSIONS_ROLE_REVIEWER,
+	E2K_PERMISSIONS_ROLE_CONTRIBUTOR,
+	E2K_PERMISSIONS_ROLE_NONE,
+
+	E2K_PERMISSIONS_ROLE_NUM_ROLES,
+	E2K_PERMISSIONS_ROLE_CUSTOM = -1
+} E2kPermissionsRole;
+</pre>
+<p>
+These identify some predefined sets of permissions; specifically, the
+ones used by Outlook&#8217;s Folder Permissions dialog.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578265"></a><h3>
+<a name="e2k-permissions-role-get-name"></a>e2k_permissions_role_get_name ()</h3>
+<a class="indexterm" name="id2578276"></a><pre class="programlisting">const char* e2k_permissions_role_get_name   (<a href="E2kSecurityDescriptor.html#E2kPermissionsRole">E2kPermissionsRole</a> role);</pre>
+<p>
+Returns the localized name corresponding to <em class="parameter"><code>role</code></em></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>role</code></em>&#160;:</span></td>
+<td> a permissions role
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the name
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578343"></a><h3>
+<a name="e2k-permissions-role-get-perms"></a>e2k_permissions_role_get_perms ()</h3>
+<a class="indexterm" name="id2578354"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a>     e2k_permissions_role_get_perms  (<a href="E2kSecurityDescriptor.html#E2kPermissionsRole">E2kPermissionsRole</a> role);</pre>
+<p>
+Returns the MAPI permissions associated with <em class="parameter"><code>role</code></em>. <em class="parameter"><code>role</code></em> may not
+be <code class="literal">E2K_PERMISSIONS_ROLE_CUSTOM</code>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>role</code></em>&#160;:</span></td>
+<td> a permissions role
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the MAPI permissions
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578433"></a><h3>
+<a name="e2k-permissions-role-find"></a>e2k_permissions_role_find ()</h3>
+<a class="indexterm" name="id2578443"></a><pre class="programlisting"><a href="E2kSecurityDescriptor.html#E2kPermissionsRole">E2kPermissionsRole</a> e2k_permissions_role_find
+                                            (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint"
+>guint</a> perms);</pre>
+<p>
+Finds the <a href="E2kSecurityDescriptor.html#E2kPermissionsRole"><span class="type">E2kPermissionsRole</span></a> value associated with <em class="parameter"><code>perms</code></em>. If
+<em class="parameter"><code>perms</code></em> don't describe any standard role, the return value will be
+<code class="literal">E2K_PERMISSIONS_ROLE_CUSTOM</code></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>perms</code></em>&#160;:</span></td>
+<td> MAPI permissions
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the role
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578528"></a><h3>
+<a name="e2k-security-descriptor-get-permissions"></a>e2k_security_descriptor_get_permissions ()</h3>
+<a class="indexterm" name="id2578539"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a>     e2k_security_descriptor_get_permissions
+                                            (<a href="E2kSecurityDescriptor.html" title="E2kSecurityDescriptor">E2kSecurityDescriptor</a> *sd,
+                                             <a href="E2kSid.html" title="E2kSid">E2kSid</a> *sid);</pre>
+<p>
+Computes the MAPI permissions associated with <em class="parameter"><code>sid</code></em>. (Only the
+permissions *directly* associated with <em class="parameter"><code>sid</code></em>, not any acquired via
+group memberships or the Default SID.)</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>sd</code></em>&#160;:</span></td>
+<td> a security descriptor
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>sid</code></em>&#160;:</span></td>
+<td> a SID
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the MAPI permissions
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2578635"></a><h3>
+<a name="e2k-security-descriptor-set-permissions"></a>e2k_security_descriptor_set_permissions ()</h3>
+<a class="indexterm" name="id2585652"></a><pre class="programlisting">void        e2k_security_descriptor_set_permissions
+                                            (<a href="E2kSecurityDescriptor.html" title="E2kSecurityDescriptor">E2kSecurityDescriptor</a> *sd,
+                                             <a href="E2kSid.html" title="E2kSid">E2kSid</a> *sid,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a> perms);</pre>
+<p>
+Updates or sets <em class="parameter"><code>sid</code></em>'s permissions on <em class="parameter"><code>sd</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>sd</code></em>&#160;:</span></td>
+<td> a security descriptor
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>sid</code></em>&#160;:</span></td>
+<td> a SID
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>perms</code></em>&#160;:</span></td>
+<td> the MAPI permissions
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2585746"></a><h3>
+<a name="E2K-PERMISSION-READ-ANY:CAPS"></a>E2K_PERMISSION_READ_ANY</h3>
+<a class="indexterm" name="id2585756"></a><pre class="programlisting">#define E2K_PERMISSION_READ_ANY         0x001
+</pre>
+<p>
+This grants access to read any item in the folder, corresponding
+to Outlook&#8217;s &#8220;Read items&#8221; permission.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2585773"></a><h3>
+<a name="E2K-PERMISSION-CREATE:CAPS"></a>E2K_PERMISSION_CREATE</h3>
+<a class="indexterm" name="id2585781"></a><pre class="programlisting">#define E2K_PERMISSION_CREATE           0x002
+</pre>
+<p>
+This grants access to create new items (but not subfolders) in the
+folder, corresponding to Outlook&#8217;s &#8220;Create items&#8221;
+permission.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2585798"></a><h3>
+<a name="E2K-PERMISSION-EDIT-OWNED:CAPS"></a>E2K_PERMISSION_EDIT_OWNED</h3>
+<a class="indexterm" name="id2585808"></a><pre class="programlisting">#define E2K_PERMISSION_EDIT_OWNED       0x008
+</pre>
+<p>
+This grants access to edit items in the folder that you created,
+corresponding to Outlook&#8217;s &#8220;Edit Own&#8221; permission.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2585824"></a><h3>
+<a name="E2K-PERMISSION-DELETE-OWNED:CAPS"></a>E2K_PERMISSION_DELETE_OWNED</h3>
+<a class="indexterm" name="id2585834"></a><pre class="programlisting">#define E2K_PERMISSION_DELETE_OWNED     0x010
+</pre>
+<p>
+This grants access to delete items in the folder that you created,
+corresponding to Outlook&#8217;s &#8220;Delete Own&#8221; permission.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2585851"></a><h3>
+<a name="E2K-PERMISSION-EDIT-ANY:CAPS"></a>E2K_PERMISSION_EDIT_ANY</h3>
+<a class="indexterm" name="id2585861"></a><pre class="programlisting">#define E2K_PERMISSION_EDIT_ANY         0x020
+</pre>
+<p>
+This grants access to edit any item in the folder,
+corresponding to Outlook&#8217;s &#8220;Edit All&#8221; permission.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2585879"></a><h3>
+<a name="E2K-PERMISSION-DELETE-ANY:CAPS"></a>E2K_PERMISSION_DELETE_ANY</h3>
+<a class="indexterm" name="id2585889"></a><pre class="programlisting">#define E2K_PERMISSION_DELETE_ANY       0x040
+</pre>
+<p>
+This grants access to delete any item in the folder,
+corresponding to Outlook&#8217;s &#8220;Delete All&#8221; permission.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2585907"></a><h3>
+<a name="E2K-PERMISSION-CREATE-SUBFOLDER:CAPS"></a>E2K_PERMISSION_CREATE_SUBFOLDER</h3>
+<a class="indexterm" name="id2585918"></a><pre class="programlisting">#define E2K_PERMISSION_CREATE_SUBFOLDER 0x080
+</pre>
+<p>
+This grants access to create new subfolders in the
+folder, corresponding to Outlook&#8217;s &#8220;Create subfolders&#8221;
+permission.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2585937"></a><h3>
+<a name="E2K-PERMISSION-OWNER:CAPS"></a>E2K_PERMISSION_OWNER</h3>
+<a class="indexterm" name="id2585946"></a><pre class="programlisting">#define E2K_PERMISSION_OWNER            0x100
+</pre>
+<p>
+This makes the user an owner of the folder, corresponding to
+Outlook&#8217;s &#8220;Owner&#8221; permission. Among other things,
+this allows the user to edit the permissions on the folder.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2585964"></a><h3>
+<a name="E2K-PERMISSION-CONTACT:CAPS"></a>E2K_PERMISSION_CONTACT</h3>
+<a class="indexterm" name="id2585973"></a><pre class="programlisting">#define E2K_PERMISSION_CONTACT          0x200
+</pre>
+<p>
+This makes the user a contact person for the folder, corresponding to
+Outlook&#8217;s &#8220;Folder contact&#8221; permission. This does not
+actually grant any permissions per se.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2585992"></a><h3>
+<a name="E2K-PERMISSION-FOLDER-VISIBLE:CAPS"></a>E2K_PERMISSION_FOLDER_VISIBLE</h3>
+<a class="indexterm" name="id2586003"></a><pre class="programlisting">#define E2K_PERMISSION_FOLDER_VISIBLE   0x400
+</pre>
+<p>
+This grants access to see the folder and its contents, corresponding
+to Outlook&#8217;s &#8220;Folder visible&#8221; permission.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2586022"></a><h3>
+<a name="E2K-PERMISSION-EDIT-MASK:CAPS"></a>E2K_PERMISSION_EDIT_MASK</h3>
+<a class="indexterm" name="id2586032"></a><pre class="programlisting">#define E2K_PERMISSION_EDIT_MASK	(E2K_PERMISSION_EDIT_ANY | E2K_PERMISSION_EDIT_OWNED)
+</pre>
+<p>
+This is a mask of the bits that control item-editing permissions. To
+give the user &#8220;Edit None&#8221; permission, clear the bits in
+this mask.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2586051"></a><h3>
+<a name="E2K-PERMISSION-DELETE-MASK:CAPS"></a>E2K_PERMISSION_DELETE_MASK</h3>
+<a class="indexterm" name="id2586062"></a><pre class="programlisting">#define E2K_PERMISSION_DELETE_MASK	(E2K_PERMISSION_DELETE_ANY | E2K_PERMISSION_DELETE_OWNED)
+</pre>
+<p>
+This is a mask of the bits that control item-deleting permissions. To
+give the user &#8220;Delete None&#8221; permission, clear the bits in
+this mask.
+</p>
+</div>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2538645"></a><h2>See Also</h2>
+<p>
+<a href="E2kSid.html" title="E2kSid"><span class="type">E2kSid</span></a>
+</p>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="ximian-connector-e2k-result.html"><b>&lt;&lt;&#160;E2kResult</b></a></td>
+<td align="right"><a accesskey="n" href="E2kSid.html"><b>E2kSid&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

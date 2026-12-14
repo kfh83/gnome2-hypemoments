@@ -1,0 +1,206 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="ximian-connector-e2k-http-utils">
+<refmeta>
+<refentrytitle>e2k-http-utils</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>XIMIAN-CONNECTOR Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>e2k-http-utils</refname><refpurpose>HTTP utility functions</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+typedef     <link linkend="E2kHTTPStatus">E2kHTTPStatus</link>;
+#define     <link linkend="E2K-HTTP-STATUS-IS-TRANSPORT-ERROR:CAPS">E2K_HTTP_STATUS_IS_TRANSPORT_ERROR</link>(status)
+#define     <link linkend="E2K-HTTP-STATUS-IS-INFORMATIONAL:CAPS">E2K_HTTP_STATUS_IS_INFORMATIONAL</link>(status)
+#define     <link linkend="E2K-HTTP-STATUS-IS-SUCCESSFUL:CAPS">E2K_HTTP_STATUS_IS_SUCCESSFUL</link>   (status)
+#define     <link linkend="E2K-HTTP-STATUS-IS-REDIRECTION:CAPS">E2K_HTTP_STATUS_IS_REDIRECTION</link>  (status)
+#define     <link linkend="E2K-HTTP-STATUS-IS-CLIENT-ERROR:CAPS">E2K_HTTP_STATUS_IS_CLIENT_ERROR</link> (status)
+#define     <link linkend="E2K-HTTP-STATUS-IS-SERVER-ERROR:CAPS">E2K_HTTP_STATUS_IS_SERVER_ERROR</link> (status)
+
+<link linkend="time-t">time_t</link>      <link linkend="e2k-http-parse-date">e2k_http_parse_date</link>             (const <link linkend="char">char</link> *date);
+<link linkend="E2kHTTPStatus">E2kHTTPStatus</link> <link linkend="e2k-http-parse-status">e2k_http_parse_status</link>         (const <link linkend="char">char</link> *status_line);
+const <link linkend="char">char</link>* <link linkend="e2k-http-accept-language">e2k_http_accept_language</link>        (void);
+
+</synopsis>
+</refsynopsisdiv>
+
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+
+</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="E2kHTTPStatus"/>E2kHTTPStatus</title>
+<indexterm><primary>E2kHTTPStatus</primary></indexterm><programlisting>typedef unsigned int E2kHTTPStatus;
+</programlisting>
+<para>
+This represents a libsoup or HTTP status code
+</para></refsect2>
+<refsect2>
+<title><anchor id="E2K-HTTP-STATUS-IS-TRANSPORT-ERROR:CAPS"/>E2K_HTTP_STATUS_IS_TRANSPORT_ERROR()</title>
+<indexterm><primary>E2K_HTTP_STATUS_IS_TRANSPORT_ERROR</primary></indexterm><programlisting>#define E2K_HTTP_STATUS_IS_TRANSPORT_ERROR(status) SOUP_STATUS_IS_TRANSPORT_ERROR(status)
+</programlisting>
+<para>
+Tests if <parameter>status</parameter> indicates a libsoup error
+</para><variablelist role="params">
+<varlistentry><term><parameter>status</parameter>&nbsp;:</term>
+<listitem><simpara>the status code
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara><literal>TRUE</literal> if <parameter>status</parameter> indicates a libsoup error
+
+
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2K-HTTP-STATUS-IS-INFORMATIONAL:CAPS"/>E2K_HTTP_STATUS_IS_INFORMATIONAL()</title>
+<indexterm><primary>E2K_HTTP_STATUS_IS_INFORMATIONAL</primary></indexterm><programlisting>#define E2K_HTTP_STATUS_IS_INFORMATIONAL(status)   SOUP_STATUS_IS_INFORMATIONAL(status)
+</programlisting>
+<para>
+Tests if <parameter>status</parameter> is an informational (1xx) response
+</para><variablelist role="params">
+<varlistentry><term><parameter>status</parameter>&nbsp;:</term>
+<listitem><simpara>the status code
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara><literal>TRUE</literal> if <parameter>status</parameter> is an informational response
+
+
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2K-HTTP-STATUS-IS-SUCCESSFUL:CAPS"/>E2K_HTTP_STATUS_IS_SUCCESSFUL()</title>
+<indexterm><primary>E2K_HTTP_STATUS_IS_SUCCESSFUL</primary></indexterm><programlisting>#define E2K_HTTP_STATUS_IS_SUCCESSFUL(status)      SOUP_STATUS_IS_SUCCESSFUL(status)
+</programlisting>
+<para>
+Tests if <parameter>status</parameter> is a success (2xx) response
+</para><variablelist role="params">
+<varlistentry><term><parameter>status</parameter>&nbsp;:</term>
+<listitem><simpara>the status code
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara><literal>TRUE</literal> if <parameter>status</parameter> indicates success
+
+
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2K-HTTP-STATUS-IS-REDIRECTION:CAPS"/>E2K_HTTP_STATUS_IS_REDIRECTION()</title>
+<indexterm><primary>E2K_HTTP_STATUS_IS_REDIRECTION</primary></indexterm><programlisting>#define E2K_HTTP_STATUS_IS_REDIRECTION(status)     SOUP_STATUS_IS_REDIRECTION(status)
+</programlisting>
+<para>
+Tests if <parameter>status</parameter> is a redirection (3xx) response
+</para><variablelist role="params">
+<varlistentry><term><parameter>status</parameter>&nbsp;:</term>
+<listitem><simpara>the status code
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara><literal>TRUE</literal> if <parameter>status</parameter> indicates a redirection
+
+
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2K-HTTP-STATUS-IS-CLIENT-ERROR:CAPS"/>E2K_HTTP_STATUS_IS_CLIENT_ERROR()</title>
+<indexterm><primary>E2K_HTTP_STATUS_IS_CLIENT_ERROR</primary></indexterm><programlisting>#define E2K_HTTP_STATUS_IS_CLIENT_ERROR(status)    SOUP_STATUS_IS_CLIENT_ERROR(status)
+</programlisting>
+<para>
+Tests if <parameter>status</parameter> is a client error (4xx) response
+</para><variablelist role="params">
+<varlistentry><term><parameter>status</parameter>&nbsp;:</term>
+<listitem><simpara>the status code
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara><literal>TRUE</literal> if <parameter>status</parameter> indicates a client error
+
+
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2K-HTTP-STATUS-IS-SERVER-ERROR:CAPS"/>E2K_HTTP_STATUS_IS_SERVER_ERROR()</title>
+<indexterm><primary>E2K_HTTP_STATUS_IS_SERVER_ERROR</primary></indexterm><programlisting>#define E2K_HTTP_STATUS_IS_SERVER_ERROR(status)    SOUP_STATUS_IS_SERVER_ERROR(status)
+</programlisting>
+<para>
+Tests if <parameter>status</parameter> is a server error (5xx) response
+</para><variablelist role="params">
+<varlistentry><term><parameter>status</parameter>&nbsp;:</term>
+<listitem><simpara>the status code
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara><literal>TRUE</literal> if <parameter>status</parameter> indicates a server error
+
+
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-http-parse-date"/>e2k_http_parse_date ()</title>
+<indexterm><primary>e2k_http_parse_date</primary></indexterm><programlisting><link linkend="time-t">time_t</link>      e2k_http_parse_date             (const <link linkend="char">char</link> *date);</programlisting>
+<para>
+Converts an HTTP Date header into a time_t value. Doesn't
+do much sanity checking on the format since we know IIS always
+returns the date in RFC 1123 format, not either of the other two
+allowable formats.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>date</parameter>&nbsp;:</term>
+<listitem><simpara> an HTTP Date header, returned from Exchange
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> a <literal>time_t</literal> corresponding to <parameter>date</parameter>.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-http-parse-status"/>e2k_http_parse_status ()</title>
+<indexterm><primary>e2k_http_parse_status</primary></indexterm><programlisting><link linkend="E2kHTTPStatus">E2kHTTPStatus</link> e2k_http_parse_status         (const <link linkend="char">char</link> *status_line);</programlisting>
+<para>
+Parses an HTTP Status-Line and returns the Status-Code</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>status_line</parameter>&nbsp;:</term>
+<listitem><simpara> an HTTP Status-Line
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the Status-Code portion of <parameter>status_line</parameter>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-http-accept-language"/>e2k_http_accept_language ()</title>
+<indexterm><primary>e2k_http_accept_language</primary></indexterm><programlisting>const <link linkend="char">char</link>* e2k_http_accept_language        (void);</programlisting>
+<para>
+Generates an Accept-Language value to send to the Exchange server.
+The user's default folders (Inbox, Calendar, etc) are not created
+until the user connects to Exchange for the first time, and in that
+case, it needs to know what language to name the folders in.
+libexchange users are responsible for setting the Accept-Language
+header on any request that could be the first-ever request to a
+mailbox. (Exchange will return 401 Unauthorized if it receives a
+request with no Accept-Language header for an uninitialized
+mailbox.)</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> an Accept-Language string.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+
+
+
+</refentry>

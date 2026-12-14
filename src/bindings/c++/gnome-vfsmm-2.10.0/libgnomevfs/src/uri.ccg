@@ -1,0 +1,70 @@
+/* $Id: uri.ccg,v 1.7 2004/03/28 19:03:26 murrayc Exp $ */
+// -*- C++ -*- // this is for the .ccg, I realize gensig puts one in
+
+/* Copyright 2003 gnome-vfsmm Development Team
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Library General Public
+ * License as published by the Free Software Foundation; either
+ * version 2 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Library General Public License for more details.
+ *
+ * You should have received a copy of the GNU Library General Public
+ * License along with this library; if not, write to the Free
+ * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ */
+
+#include <libgnomevfsmm/private.h>
+#include <libgnomevfs/gnome-vfs-utils.h> //For gnome_vfs_get_volume_free_space().
+
+namespace Gnome
+{
+
+namespace Vfs
+{
+
+// static
+Glib::RefPtr<Uri> Uri::create(const Glib::ustring& uri)
+{
+  // See the comment at the top of this file, if you want to know why the cast works.
+  
+  return Glib::RefPtr<Uri>(reinterpret_cast<Uri*>(gnome_vfs_uri_new(uri.c_str())));
+}
+  
+Glib::RefPtr<FileInfo> Uri::get_file_info(FileInfoOptions options) const throw(exception)
+{
+  GnomeVFSFileInfo* file_info = gnome_vfs_file_info_new();
+  GnomeVFSResult result = gnome_vfs_get_file_info_uri(const_cast<GnomeVFSURI*>(gobj()), file_info, static_cast<GnomeVFSFileInfoOptions>(options));
+  handle_result(result);
+  return Glib::wrap(file_info);
+}
+
+
+void Uri::create_symbolic_link(const Glib::ustring& target_reference) throw(exception)
+{
+  GnomeVFSResult result = gnome_vfs_create_symbolic_link(gobj(), target_reference.c_str());
+  handle_result(result);
+}
+
+bool Uri::uri_exists() const
+{
+  return gnome_vfs_uri_exists(const_cast<GnomeVFSURI*>(gobj()));
+}
+
+FileSize Uri::get_volume_free_space() const throw(exception)  
+{
+  GnomeVFSFileSize free_space = 0;
+  GnomeVFSResult result = gnome_vfs_get_volume_free_space(const_cast<GnomeVFSURI*>(gobj()), &free_space);
+  handle_result(result);
+  return free_space;
+}
+  
+
+} //namespace Vfs
+
+} //namespace Gnome
+

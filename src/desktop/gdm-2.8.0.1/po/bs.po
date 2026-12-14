@@ -1,0 +1,4343 @@
+# translation of gdm2.HEAD.po to Bosnian
+# This file is distributed under the same license as the PACKAGE package.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER.
+# Kemal Ĺ anjta <gomez@lugzdk.ba>, 2004.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gdm2.HEAD\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-06-30 16:43-0500\n"
+"PO-Revision-Date: 2004-08-28 18:57+0200\n"
+"Last-Translator: Kemal Ĺ anjta <gomez@lugzdk.ba>\n"
+"Language-Team: Bosnian <lokal@linux.org.ba>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.3\n"
+
+#: config/CDE.desktop.in.h:1
+msgid "CDE"
+msgstr "CDE"
+
+#: config/CDE.desktop.in.h:2
+msgid "This session logs you into CDE"
+msgstr "Ova Vas sesija prijavljuje u CDE"
+
+#: config/default.desktop.in.h:1
+msgid "Default System Session"
+msgstr "UobiÄŤajna sesija sistema"
+
+#: config/default.desktop.in.h:2
+msgid "This is the default system session"
+msgstr "Ovo je uobiÄŤajna sesija sistema"
+
+#. DO NOT CHANGE HEADER FILE BY HAND! CHANGE THE extract-shell.sh
+#. SCRIPT THIS IS GENERATED.  ADD A CHANGELOG ENTRY IF YOU MODIFY
+#. THIS SCRIPT.
+#. ALWAYS ADD A CHANGELOG OR I WILL PERSONALLY KICK YOUR ASS!
+#: config/gettextfoo.h:5
+msgid ""
+"I cannot start the X server (your graphical interface).  It is likely that "
+"it is not set up correctly.  You will need to log in on a console and rerun "
+"the X configuration program.  Then restart GDM."
+msgstr ""
+"Ne mogu da pokrenem X server (vaĹˇe grafiÄŤko okruĹľenje ). Najvjerojatnije "
+"nije odgovarajuÄe podeĹˇen. MoraÄete da se prijavite u konzoli i ponovo "
+"pokrenete program za podeĹˇavanje X servera. Onda pokuĹˇajte ponovo "
+"pokrenuti GDM."
+
+#: config/gettextfoo.h:6
+msgid ""
+"Would you like me to try to run the X configuration program?  Note that you "
+"will need the root password for this."
+msgstr ""
+"Ĺ˝elite li pokrenuti program za konfiguraciju X servera? Trebat Äe vam "
+"Ĺˇifra root korisnika."
+
+#: config/gettextfoo.h:7
+msgid "Please type in the root (privileged user) password."
+msgstr "Molim Vas unesite Ĺˇifru root (korisnika sa privilegijama) korisnika."
+
+#: config/gettextfoo.h:8
+msgid "I will now try to restart the X server again."
+msgstr "Sada Äu probati ponovo pokrenuti X server ponovo."
+
+#: config/gettextfoo.h:9
+msgid ""
+"I will disable this X server for now.  Restart GDM when it is configured "
+"correctly."
+msgstr ""
+"Privremeno Äu iskljuÄŤiti ovaj X server. Ponovo pokrenite GDM kada ga "
+"ispravno podesite."
+
+#: config/gettextfoo.h:10
+msgid ""
+"I cannot start the X server (your graphical interface).  It is likely that "
+"it is not set up correctly.  Would you like to view the X server output to "
+"diagnose the problem?"
+msgstr ""
+"Ne mogu da pokrenem X server (vaĹˇe grafiÄŤko okruĹľenje). Najvjerojatnije "
+"nije odgovarajuÄe podeĹˇen. Da li Ĺľelite da vidite izlaz X servera kako "
+"biste pronaĹˇli problem?"
+
+#: config/gettextfoo.h:11
+msgid "Would you like to view the detailed X server output as well?"
+msgstr "Ĺ˝elite li takoÄer pogledati detaljni izlaz X servera?"
+
+#: config/gettextfoo.h:12
+msgid ""
+"I cannot start the X server (your graphical interface).  It seems that the "
+"pointer device (your mouse) is not set up correctly.  Would you like to view "
+"the X server output to diagnose the problem?"
+msgstr ""
+"Ne mogu da pokrenem X server (vaĹˇe grafiÄŤko okruĹľenje). Izgleda da "
+"pokazivaÄŤki ureÄaj (vaĹˇ miĹˇ) nije odgovarajuÄe podeĹˇen. Da li Ĺľelite da "
+"pogledate izlaz X servera kako biste otkrili problem?"
+
+#: config/gettextfoo.h:13 config/gettextfoo.h:14
+msgid ""
+"Would you like me to try to run the mouse configuration program?  Note that "
+"you will need the root password for this."
+msgstr ""
+"Ĺ˝elite li probati pokrenuti program za konfiguraciju miĹˇa?  Trebat Äe vam "
+"Ĺˇifra root korisnika."
+
+#: config/gettextfoo.h:15
+msgid ""
+"This is the failsafe xterm session.  Windows now have focus only if you have "
+"your cursor above them.  To get out of this mode type 'exit' in the window "
+"in the upper left corner"
+msgstr ""
+"Ovo je sigurna xterm sesija. Prozori su sada u fokusu jedino ako ste miĹˇem "
+"iznad njih. Da napustite ovaj naÄŤin rada, unesite \"exit\" u prozoru u "
+"gornjem lijevom uglu"
+
+#: config/gettextfoo.h:16
+msgid ""
+"I could not start your session and so I have started the failsafe xterm "
+"session.  Windows now have focus only if you have your cursor above them.  "
+"To get out of this mode type 'exit' in the window in the upper left corner"
+msgstr ""
+"Ne mogu pokrenuti vaĹˇu sesiju pa je pokrenuta failsafe xterm sesija. "
+"Prozori su sada u fokusu jedino ako ste miĹˇem iznad njih. Da napustite ovaj "
+"naÄŤin rada, unesite \"exit\" u prozoru u gornjem lijevom uglu"
+
+#: config/gnome.desktop.in.h:1
+msgid "GNOME"
+msgstr "GNOME"
+
+#: config/gnome.desktop.in.h:2
+msgid "This session logs you into GNOME"
+msgstr "Ova sesija Vas prijavljuje u GNOME"
+
+#: daemon/auth.c:66
+#, c-format
+msgid "%s: Could not write new authorization entry: %s"
+msgstr "%s: Ne mogu zapisati novi autorizacijski unos: %s"
+
+#: daemon/auth.c:69
+#, c-format
+msgid "%s: Could not write new authorization entry.  Possibly out of diskspace"
+msgstr ""
+"%s: Ne mogu zapisati novi autorizacijski unos. MoguÄe je da nedostaje "
+"prostora na disku"
+
+#: daemon/auth.c:74
+#, c-format
+msgid ""
+"GDM could not write a new authorization entry to disk.  Possibly out of "
+"diskspace.%s%s"
+msgstr ""
+"GDM ne moĹľe zapisati novi autorizacijski unos na disk.  MoguÄe je da "
+"nedostaje prostora na disku.%s%s"
+
+#: daemon/auth.c:204
+#, c-format
+msgid "%s: Could not make new cookie file in %s"
+msgstr "%s: Ne mogu napraviti novu datoteku sa kolaÄŤiÄem u %s"
+
+#: daemon/auth.c:228 daemon/auth.c:245 daemon/auth.c:879
+#, c-format
+msgid "%s: Cannot safely open %s"
+msgstr "%s: Nije moguÄe sigurno otvoriti %s"
+
+#. Really no need to clean up here - this process is a goner anyway
+#: daemon/auth.c:677 daemon/auth.c:717
+#, c-format
+msgid "%s: Could not open cookie file %s"
+msgstr "%s: Ne mogu otvoriti datoteku sa kolaÄŤiÄem u %s"
+
+#: daemon/auth.c:698
+#, c-format
+msgid "%s: Could not lock cookie file %s"
+msgstr "%s: Ne mogu zakljuÄŤati datoteku sa kolaÄŤiÄem u %s"
+
+#: daemon/auth.c:748 daemon/auth.c:770
+#, c-format
+msgid "%s: Could not write cookie"
+msgstr "%s: Ne mogu zapisati kolaÄŤiÄ"
+
+#: daemon/auth.c:855
+#, c-format
+msgid "%s: Ignoring suspiciously looking cookie file %s"
+msgstr "%s: Zanemarujem sumnjivu datoteku sa kolaÄŤiÄem %s"
+
+#: daemon/auth.c:898 daemon/gdm.c:2078 daemon/gdm.c:2434
+#, c-format
+msgid "Can't write to %s: %s"
+msgstr "Ne mogu zapisati u %s: %s"
+
+#. This means we have no clue what's happening,
+#. * it's not X server crashing as we would have
+#. * cought that elsewhere.  Things are just
+#. * not working out, so tell the user.
+#. * However this may have been caused by a malicious local user
+#. * zapping the display repeatedly, that shouldn't cause gdm
+#. * to stop working completely so just wait for 2 minutes,
+#. * that should give people ample time to stop gdm if needed,
+#. * or just wait for the stupid malicious user to get bored
+#. * and go away
+#: daemon/display.c:111
+#, fuzzy, c-format
+msgid ""
+"The display server has been shut down about 6 times in the last 90 seconds. "
+"It is likely that something bad is going on.  Waiting for 2 minutes before "
+"trying again on display %s."
+msgstr ""
+"Server za prikaz je ugaĹˇen oko 6 puta u posljednjih 90 sekundi, Ĺˇto znaÄŤi "
+"da najvjerovatnije neĹˇto nije u redu. PriÄŤekati Äu 2 minute prije nego "
+"Ĺˇto pokuĹˇam ponovo za zaslon %s."
+
+#: daemon/display.c:257
+#, c-format
+msgid "%s: Cannot create pipe"
+msgstr "%s: Ne mogu kreirati cijev"
+
+#: daemon/display.c:333
+#, c-format
+msgid "%s: Failed forking gdm slave process for %s"
+msgstr "%s: Nije uspio napraviti podproces za %s"
+
+#: daemon/errorgui.c:356
+#, c-format
+msgid "%s not a regular file!\n"
+msgstr "%s nije regularna datoteka!\n"
+
+#: daemon/errorgui.c:373
+msgid ""
+"\n"
+"... File too long to display ...\n"
+msgstr ""
+"\n"
+"... Datoteka je predugaÄŤka da bi bila prikazana ...\n"
+
+#: daemon/errorgui.c:382
+#, c-format
+msgid "%s could not be opened"
+msgstr "%s se ne moĹľe otvoriti"
+
+#: daemon/errorgui.c:494 daemon/errorgui.c:635 daemon/errorgui.c:743
+#: daemon/errorgui.c:861
+#, c-format
+msgid "%s: Cannot fork to display error/info box"
+msgstr ""
+"%s: Ne moĹľe raÄŤvati proces i prikazati prozor sa greĹˇkama i informacijama"
+
+#: daemon/filecheck.c:64
+#, c-format
+msgid "%s: Directory %s does not exist."
+msgstr "%s: Direktorij %s ne postoji."
+
+#: daemon/filecheck.c:76 daemon/filecheck.c:118 daemon/filecheck.c:180
+#, c-format
+msgid "%s: %s is not owned by uid %d."
+msgstr "%s: %s datoteku ne posjeduje uid %d."
+
+#: daemon/filecheck.c:82 daemon/filecheck.c:125
+#, c-format
+msgid "%s: %s is writable by group."
+msgstr "%s: Grupi je dozvoljeno pisati u %s."
+
+#: daemon/filecheck.c:88
+#, c-format
+msgid "%s: %s is writable by other."
+msgstr "%s: Ostalima je dozvoljeno pisati u %s."
+
+#: daemon/filecheck.c:103 daemon/filecheck.c:168
+#, c-format
+msgid "%s: %s does not exist but must exist."
+msgstr "%s: %s ne postoji, a mora postojati."
+
+#: daemon/filecheck.c:111 daemon/filecheck.c:174
+#, c-format
+msgid "%s: %s is not a regular file."
+msgstr "%s: %s nije regularna datoteka."
+
+#: daemon/filecheck.c:132
+#, c-format
+msgid "%s: %s is writable by group/other."
+msgstr "%s: Grupi i ostalima je dozvoljeno pisati u %s."
+
+#: daemon/filecheck.c:139 daemon/filecheck.c:192
+#, c-format
+msgid "%s: %s is bigger than sysadmin specified maximum file size."
+msgstr "%s: %s datoteka je veÄa nego Ĺˇto je dopuĹˇteno od administratora."
+
+#: daemon/gdm-net.c:271
+#, c-format
+msgid "%s: Could not make socket"
+msgstr "%s: Ne mogu napraviti vezu prema udaljenom raÄŤunaru"
+
+#: daemon/gdm-net.c:302
+#, c-format
+msgid "%s: Could not bind socket"
+msgstr ""
+"%s: Ne mogu uspostaviti vezu prema udaljenom raÄŤunaru na odgovarajuÄi port"
+
+#: daemon/gdm-net.c:388
+#, c-format
+msgid "%s: Could not make FIFO"
+msgstr "%s: Ne mogu napraviti FIFO"
+
+#: daemon/gdm-net.c:396
+#, c-format
+msgid "%s: Could not open FIFO"
+msgstr "%s: Ne mogu otvoriti FIFO"
+
+#: daemon/gdm.c:299
+#, c-format
+msgid ""
+"Server Authorization directory (daemon/ServAuthDir) is set to %s but this "
+"does not exist. Please correct gdm configuration %s and restart gdm."
+msgstr ""
+"Autorizacijski direktorij servera (daemon/ServAuthDir) je postavljen na %s "
+"Ĺˇto ne postoji. Molim vas da ispravite podeĹˇavanje %s i ponovo pokrenete "
+"gdm."
+
+#: daemon/gdm.c:308
+#, c-format
+msgid "%s: Authdir %s does not exist. Aborting."
+msgstr "%s: Authdir %s ne postoji. Odustajanje."
+
+#: daemon/gdm.c:313
+#, c-format
+msgid ""
+"Server Authorization directory (daemon/ServAuthDir) is set to %s but this is "
+"not a directory. Please correct gdm configuration %s and restart gdm."
+msgstr ""
+"Autorizacijski direktorij servera (daemon/ServAuthDir) je postavljen na %s "
+"Ĺˇto nije direktorij. Molim vas da ispravite podeĹˇavanje %s i ponovo "
+"pokrenete gdm."
+
+#: daemon/gdm.c:322
+#, c-format
+msgid "%s: Authdir %s is not a directory. Aborting."
+msgstr "%s: Authdir %s nije direktorij. Odustajanje."
+
+#: daemon/gdm.c:335
+#, c-format
+msgid ""
+"%s: Logdir %s does not exist or isn't a directory.  Using ServAuthDir %s."
+msgstr "%s: Logdir %s ne postoji ili nije direktorij. Koristim ServAuthDir %s."
+
+#: daemon/gdm.c:364 gui/gdmlogin.c:876 gui/greeter/greeter.c:173
+#, c-format
+msgid "%s: No configuration file: %s. Using defaults."
+msgstr ""
+"%s: Ne postoji datoteka sa konfiguracijom: %s. Koristim uobiÄŤajne postavke."
+
+#: daemon/gdm.c:415
+#, fuzzy, c-format
+msgid "%s: BaseXsession empty; using %s/gdm/Xsession"
+msgstr "%s: BaseXsession je prazan, koristim %s/gdm/Xsession"
+
+#: daemon/gdm.c:468
+#, fuzzy, c-format
+msgid "%s: Standard X server not found; trying alternatives"
+msgstr "%s: Standardni X server nije pronaÄen, isprobavam alternative"
+
+#: daemon/gdm.c:510
+#, fuzzy, c-format
+msgid "%s: XDMCP was enabled while there is no XDMCP support; turning it off"
+msgstr ""
+"%s: XDMCP je ukljuÄŤen, ali XDMCP podrĹˇka ne postoji, te ga iskljuÄŤujem"
+
+#: daemon/gdm.c:523
+#, fuzzy, c-format
+msgid "%s: Root cannot be logged in automatically, turning off automatic login"
+msgstr ""
+"%s: Root korisnik ne moĹľe biti prijavljen automatski, iskljuÄŤujem "
+"automatsko prijavljivanje"
+
+#: daemon/gdm.c:536
+#, fuzzy, c-format
+msgid "%s: Root cannot be logged in automatically, turning off timed login"
+msgstr ""
+"%s: Korisnik root ne moĹľe biti automatski prijavljen, te iskljuÄŤujem "
+"vremenski ograniÄŤeno prijavljivanje"
+
+#: daemon/gdm.c:542
+#, fuzzy, c-format
+msgid "%s: TimedLoginDelay is less than 5, defaulting to 5."
+msgstr "%s: TimedLoginDelay je manji od 5, pa Äu koristiti 5."
+
+#: daemon/gdm.c:552
+#, c-format
+msgid "%s: No greeter specified."
+msgstr "%s: Nije naveden pozdravni ekran."
+
+#: daemon/gdm.c:555
+#, c-format
+msgid "%s: No remote greeter specified."
+msgstr "%s: Nije naveden udaljeni pozdravni ekran."
+
+#: daemon/gdm.c:559
+#, c-format
+msgid "%s: No sessions directory specified."
+msgstr "%s: Direktorij sa sesijama nije naveden."
+
+#: daemon/gdm.c:584
+#, fuzzy, c-format
+msgid "%s: Empty server command; using standard command."
+msgstr "%s: Komanda servera je prazna, koristim standardnu."
+
+#: daemon/gdm.c:627
+#, fuzzy, c-format
+msgid "%s: Display number %d in use!  Defaulting to %d"
+msgstr "%s: Zaslon pod brojem %d je u upotrebi! Koristiti Äu zaslon broj %d"
+
+#: daemon/gdm.c:646
+#, c-format
+msgid "%s: Invalid server line in config file. Ignoring!"
+msgstr ""
+"%s: Linija sa podeĹˇavanjima servera u datoteci sa konfiguracijom je "
+"neispravna. Zanemarujem!"
+
+#: daemon/gdm.c:658 daemon/gdm.c:699
+#, fuzzy, c-format
+msgid "%s: XDMCP disabled and no static servers defined. Aborting!"
+msgstr "%s: XDMCP je iskljuÄŤen, a nisu definisani lokalni serveri. Odustajem!"
+
+#. start
+#. server uid
+#: daemon/gdm.c:676
+#, fuzzy, c-format
+msgid ""
+"%s: XDMCP disabled and no static servers defined. Adding %s on :%d to allow "
+"configuration!"
+msgstr ""
+"%s: XDMCP je iskljuÄŤen i nisu definisani lokalni serveri. Dodajem %s na :%d "
+"kako bih dozvolio podeĹˇavanja!"
+
+#: daemon/gdm.c:691
+#, fuzzy, c-format
+msgid ""
+"XDMCP is disabled and gdm cannot find any static server to start.  "
+"Aborting!  Please correct the configuration %s and restart gdm."
+msgstr ""
+"XDMCP je iskljuÄŤen i GDM ne moĹľe pronaÄi lokalni server koji bi pokrenuo. "
+"Odustajem!  Molim vas ispravite konfiguraciju %s i ponovo pokrenete GDM."
+
+#: daemon/gdm.c:716
+#, c-format
+msgid ""
+"The gdm user does not exist. Please correct gdm configuration %s and restart "
+"gdm."
+msgstr ""
+"Korisnik GDM-a ne postoji. Molim vas ispravite konfiguraciju %s i ponovo "
+"pokrenete GDM."
+
+#: daemon/gdm.c:723
+#, c-format
+msgid "%s: Can't find the gdm user (%s). Aborting!"
+msgstr "%s: Ne mogu pronaÄi gdm-ovog korisnika (%s). Odustajanje!"
+
+#: daemon/gdm.c:730
+#, c-format
+msgid ""
+"The gdm user is set to be root, but this is not allowed since it can pose a "
+"security risk.  Please correct gdm configuration %s and restart gdm."
+msgstr ""
+"Korisnik GDM-a je postavljen kao root korisnik, Ĺˇto nije dozvoljeno jer "
+"predstavlja sigurnosni rizik. Molim vas ispravite konfiguraciju %s i ponovo "
+"pokrenite GDM."
+
+#: daemon/gdm.c:738
+#, c-format
+msgid "%s: The gdm user should not be root. Aborting!"
+msgstr "%s: Korisnik gdm-a ne moĹľe biti korisnik root. Obustavljam!"
+
+#: daemon/gdm.c:745
+#, c-format
+msgid ""
+"The gdm group does not exist. Please correct gdm configuration %s and "
+"restart gdm."
+msgstr ""
+"Grupa GDM-a ne postoji. Molim vas da ispravite konfiguraciju %s i ponovo "
+"pokrenete GDM."
+
+#: daemon/gdm.c:752
+#, c-format
+msgid "%s: Can't find the gdm group (%s). Aborting!"
+msgstr "%s: Ne mogu pronaÄi gdm-ovu grupu (%s). Odustajanje!"
+
+#: daemon/gdm.c:759
+#, c-format
+msgid ""
+"The gdm group is set to be root, but this is not allowed since it can pose a "
+"security risk. Please correct gdm configuration %s and restart gdm."
+msgstr ""
+"Grupa GDM-a je postavljena kao root grupa, Ĺˇto nije dozvoljeno jer "
+"predstavlja sigurnosni rizik. Molim vas da ispravite konfiguraciju %s i "
+"ponovo pokrenete GDM."
+
+#: daemon/gdm.c:767
+#, c-format
+msgid "%s: The gdm group should not be root. Aborting!"
+msgstr "%s: Grupa gdm ne smije biti grupa root. Obustavljam!"
+
+#: daemon/gdm.c:782
+#, c-format
+msgid "%s: Greeter not found or can't be executed by the gdm user"
+msgstr ""
+"%s: pozdravni ekran nije pronaÄen ili korisnik gdm-a nema privilegije da ga "
+"izvrĹˇi"
+
+#: daemon/gdm.c:789
+#, c-format
+msgid "%s: Remote greeter not found or can't be executed by the gdm user"
+msgstr ""
+"%s: Udaljeni pozdravni ekran nije pronaÄen ili ga korisnik gdm-a ne moĹľe "
+"izvrĹˇiti."
+
+#: daemon/gdm.c:800
+#, c-format
+msgid "%s: Chooser not found or it can't be executed by the gdm user"
+msgstr ""
+"%s: Izbornik nije pronaÄen ili korisnik gdm-a nema privilegije da ga pokrene"
+
+#: daemon/gdm.c:809
+msgid "No daemon/ServAuthDir specified in the configuration file"
+msgstr ""
+"Nije naveden servis/ServAuthDir u trenutnoj datoteci sa konfiguracijama"
+
+#: daemon/gdm.c:811
+#, c-format
+msgid "%s: No daemon/ServAuthDir specified."
+msgstr "%s: Nije naveden servis/ServAuthDir."
+
+#: daemon/gdm.c:835
+#, c-format
+msgid ""
+"Server Authorization directory (daemon/ServAuthDir) is set to %s but is not "
+"owned by user %s and group %s. Please correct the ownership or gdm "
+"configuration %s and restart gdm."
+msgstr ""
+"Autorizacijski direktorij servera (daemon/ServAuthDir) je postavljen na %s "
+"Ĺˇto nije u vlasniĹˇtvu korisnika %s i grupe %s. Molim vas da ispravite "
+"vlasniĹˇtvo ili konfiguraciju gdm-a %s i ponovo pokrenete gdm."
+
+#: daemon/gdm.c:846
+#, c-format
+msgid "%s: Authdir %s is not owned by user %s, group %s. Aborting."
+msgstr "%s: Authdir %s nije pod vlasnikom %s, grupom %s. Odustajanje."
+
+#: daemon/gdm.c:852
+#, fuzzy, c-format
+msgid ""
+"Server Authorization directory (daemon/ServAuthDir) is set to %s but has the "
+"wrong permissions: it should have permissions of %o. Please correct the "
+"permissions or the gdm configuration %s and restart gdm."
+msgstr ""
+"Autorizacijski direktorij servera (daemon/ServAuthDir) je podeĹˇen na %s i "
+"ima pogreĹˇne privilegije â one trebaju biti %o. Molim ispravite privilegije "
+"ili gdm konfiguraciju %s i ponovo pokrenite gdm."
+
+#: daemon/gdm.c:863
+#, c-format
+msgid "%s: Authdir %s has wrong permissions %o. Should be %o. Aborting."
+msgstr ""
+"%s: Authdir %s ima pogreĹˇne privilegije %o. Trebala bi biti %o. Odustajanje."
+
+#. FIXME: how to handle this?
+#: daemon/gdm.c:919 daemon/gdm.c:927 daemon/gdm.c:2209 daemon/gdm.c:2217
+#, fuzzy, c-format
+msgid "Cannot write PID file %s: possibly out of diskspace.  Error: %s\n"
+msgstr ""
+"Ne mogu zapisati PID datoteku %s, moguÄe je da viĹˇe nema prostora na "
+"disku.  GreĹˇka: %s\n"
+
+#: daemon/gdm.c:921 daemon/gdm.c:929 daemon/gdm.c:2211 daemon/gdm.c:2219
+#, fuzzy, c-format
+msgid "Cannot write PID file %s: possibly out of diskspace.  Error: %s"
+msgstr ""
+"Ne mogu zapisati PID datoteku %s, moguÄe je da viĹˇe nema prostora na "
+"disku.  GreĹˇka: %s"
+
+#: daemon/gdm.c:939
+#, c-format
+msgid "%s: fork() failed!"
+msgstr "%s: fork() nije uspio!"
+
+#. should never happen
+#: daemon/gdm.c:942 daemon/slave.c:3563
+#, c-format
+msgid "%s: setsid() failed: %s!"
+msgstr "%s: setsid() nije uspio: %s!"
+
+#: daemon/gdm.c:1129
+#, c-format
+msgid "%s: Trying failsafe X server %s"
+msgstr "%s: PokuĹˇavam pokrenuti failsafe X server %s"
+
+#: daemon/gdm.c:1147
+#, c-format
+msgid "%s: Running the XKeepsCrashing script"
+msgstr "%s: PokreÄem izvrĹˇnu skriptu XKeepsCrashing"
+
+#: daemon/gdm.c:1267
+#, fuzzy
+msgid ""
+"The X server (your graphical interface) cannot be started.  It is likely "
+"that it is not set up correctly.  You will need to log in on a console and "
+"rerun the X configuration program, then restart GDM."
+msgstr ""
+"Ne mogu da pokrenem X server (vaĹˇe grafiÄŤko okruĹľenje ). Najvjerojatnije "
+"nije odgovarajuÄe podeĹˇen. MoraÄete da se prijavite u konzoli i ponovo "
+"pokrenete program za podeĹˇavanje X servera. Onda pokuĹˇajte ponovo "
+"pokrenuti GDM."
+
+#. else {
+#. * At this point .... screw the user, we don't know how to
+#. * talk to him.  He's on some 'l33t system anyway, so syslog
+#. * reading will do him good
+#. * }
+#: daemon/gdm.c:1279
+#, c-format
+msgid ""
+"Failed to start X server several times in a short time period; disabling "
+"display %s"
+msgstr ""
+"Nisam uspio da pokrenem X server nekoliko puta u kratkom vremenskom periodu; "
+"iskljuÄŤujem ekran %s"
+
+#: daemon/gdm.c:1287 daemon/gdm.c:3004
+msgid "Master suspending..."
+msgstr "Glavna suspenzija..."
+
+#: daemon/gdm.c:1341
+#, c-format
+msgid "System is rebooting, please wait ..."
+msgstr "Sistem se ponovo pokreÄe, molim saÄŤekajte ..."
+
+#: daemon/gdm.c:1343
+#, c-format
+msgid "System is shutting down, please wait ..."
+msgstr "Sistem se gasi, molim saÄŤekajte ..."
+
+#: daemon/gdm.c:1354
+msgid "Master halting..."
+msgstr "Glavno gaĹˇenje..."
+
+#: daemon/gdm.c:1367
+#, c-format
+msgid "%s: Halt failed: %s"
+msgstr "%s: NeuspjeĹˇno gaĹˇenje: %s"
+
+#: daemon/gdm.c:1376
+msgid "Master rebooting..."
+msgstr "Glavno ponovo pokretanje..."
+
+#: daemon/gdm.c:1389
+#, c-format
+msgid "%s: Reboot failed: %s"
+msgstr "%s: NeuspjeĹˇno ponovo pokretanje raÄŤunra: %s"
+
+#: daemon/gdm.c:1490
+#, c-format
+msgid "Reboot or Halt request when there is no system menu from display %s"
+msgstr ""
+"Ponovi pokreni ili ugasi kada ne postoji sistemski izbornik sa ekrana %s"
+
+#: daemon/gdm.c:1499
+#, fuzzy, c-format
+msgid "Restart, Reboot or Halt request from a non-static display %s"
+msgstr "Zahtjev sa udaljenog ekrana %s za ponovnim pokretanjem ili gaĹˇenjem"
+
+#. Bury this display for good
+#: daemon/gdm.c:1565
+#, c-format
+msgid "%s: Aborting display %s"
+msgstr "%s: Obustavljanje ekrana %s"
+
+#: daemon/gdm.c:1716
+msgid "GDM restarting ..."
+msgstr "GDM se ponovo pokreÄe ..."
+
+#: daemon/gdm.c:1720
+msgid "Failed to restart self"
+msgstr "Nisam se uspio ponovo pokrenuti"
+
+#. FIXME: note that this could mean out of memory
+#: daemon/gdm.c:1794
+#, fuzzy
+msgid "main daemon: Got SIGABRT. Something went very wrong. Going down!"
+msgstr ""
+"glavni servis: Got SIGABRT, neĹˇto se vrlo loĹˇe dogodilo. IskljuÄŤujem."
+
+#: daemon/gdm.c:1952
+msgid "Do not fork into the background"
+msgstr "Nemoj podijeliti proces i poslati ga u pozadinu"
+
+#: daemon/gdm.c:1954
+#, fuzzy
+msgid "No console (static) servers to be run"
+msgstr "Nema konzolnih (lokalnih) servera koje treba pokrenuti"
+
+#: daemon/gdm.c:1956
+msgid "Preserve LD_* variables"
+msgstr "SaÄŤuvaj LD_* varijable"
+
+#: daemon/gdm.c:1958
+msgid "Print GDM version"
+msgstr "IspiĹˇi verziju GDM-a"
+
+#: daemon/gdm.c:1960
+msgid "Start the first X server but then halt until we get a GO in the fifo"
+msgstr ""
+"Pokreni prvi X server ali ga tada zaustavi sve dok se ne pojavi GO u fifo-u"
+
+#: daemon/gdm.c:2067 daemon/gdm.c:2403
+#, c-format
+msgid "Can't open %s for writing"
+msgstr "Ne mogu otvoriti %s za pisanje"
+
+#: daemon/gdm.c:2124 gui/gdmchooser.c:2057
+#, c-format
+msgid ""
+"Error on option %s: %s.\n"
+"Run '%s --help' to see a full list of available command line options.\n"
+msgstr ""
+"GreĹˇka na opciji %s: %s.\n"
+"Pokrenite '%s --help' za potpuni popis svih opcija moguÄih u komandnoj "
+"liniji.\n"
+
+#: daemon/gdm.c:2147
+msgid "Only root wants to run gdm\n"
+msgstr "Samo root korisnik moĹľe pokrenuti GDM\n"
+
+#: daemon/gdm.c:2163 daemon/gdm.c:2167 daemon/gdm.c:2242 daemon/gdm.c:2246
+#: daemon/gdm.c:2250 daemon/gdm.c:2254 daemon/gdm.c:2264 daemon/gdm.c:2270
+#: daemon/gdm.c:2281 daemon/misc.c:1746 daemon/misc.c:1750 daemon/misc.c:1754
+#: daemon/misc.c:1761 daemon/misc.c:1765 daemon/misc.c:1769
+#: daemon/server.c:531 daemon/server.c:544 daemon/slave.c:815
+#: daemon/slave.c:829 daemon/slave.c:839 daemon/slave.c:849 daemon/slave.c:861
+#: gui/gdmchooser.c:1936 gui/gdmchooser.c:1939 gui/gdmchooser.c:1942
+#: gui/gdmlogin.c:3759 gui/gdmlogin.c:3767 gui/gdmlogin.c:3770
+#: gui/greeter/greeter.c:1260 gui/greeter/greeter.c:1268
+#: gui/greeter/greeter.c:1271
+#, c-format
+msgid "%s: Error setting up %s signal handler: %s"
+msgstr "%s: GreĹˇka prilikom podeĹˇavanja upravljaÄŤa %s signala: %s"
+
+#: daemon/gdm.c:2191
+msgid "gdm already running. Aborting!"
+msgstr "GDM je veÄ pokrenut. Prekidam!"
+
+#: daemon/gdm.c:2290
+#, c-format
+msgid "%s: Error setting up CHLD signal handler"
+msgstr "%s: GreĹˇka prilikom postavljanja upravljaÄŤa CHLD signala"
+
+#: daemon/gdm.c:3418
+#, fuzzy
+msgid "DYNAMIC request denied: Not authenticated"
+msgstr "Odbijen je zahtjev za odjavom: Niste provjereni za autentiÄŤnost"
+
+#: daemon/gdm.c:3892 daemon/gdm.c:3910 daemon/gdm.c:4094 daemon/gdm.c:4147
+#: daemon/gdm.c:4201 daemon/gdm.c:4245 daemon/gdm.c:4271
+#, fuzzy, c-format
+msgid "%s request denied: Not authenticated"
+msgstr "Odbijen je zahtjev za odjavom: Niste provjereni za autentiÄŤnost"
+
+#. Don't print the name to syslog as it might be
+#. * long and dangerous
+#: daemon/gdm.c:3928
+#, fuzzy
+msgid "Unknown server type requested; using standard server."
+msgstr "Zahtjevan je nepoznati tip servera, koristim uobiÄŤajni server."
+
+#: daemon/gdm.c:3932
+#, fuzzy, c-format
+msgid ""
+"Requested server %s not allowed to be used for flexible servers; using "
+"standard server."
+msgstr ""
+"Nije dozvoljeno koristiti %s server kao fleksibilni server, koristim "
+"uobiÄŤajni server."
+
+#. Translators, don't translate the 'y' and 'n'
+#: daemon/misc.c:750
+msgid "y = Yes or n = No? >"
+msgstr "y = Da ili n = Ne? >"
+
+#: daemon/misc.c:1114
+#, c-format
+msgid "%s: Cannot get local addresses!"
+msgstr "%s: Ne mogu dobiti lokalne adrese!"
+
+#: daemon/misc.c:1266
+#, c-format
+msgid "Could not setgid %d. Aborting."
+msgstr "Nisam mogao postaviti gid na %d. Prekidam."
+
+#: daemon/misc.c:1271
+#, c-format
+msgid "initgroups() failed for %s. Aborting."
+msgstr "initgroups() nije uspio za %s. Prekidam."
+
+#: daemon/misc.c:1508 daemon/misc.c:1522
+#, c-format
+msgid "%s: Error setting signal %d to %s"
+msgstr "%s: GreĹˇka pri postavljanju signala %d na %s"
+
+#: daemon/misc.c:2415
+#, c-format
+msgid ""
+"Last login:\n"
+"%s"
+msgstr ""
+"Zadnja prijava:\n"
+"%s"
+
+#: daemon/server.c:160
+msgid "Can not start fallback console"
+msgstr "Ne mogu pokrenuti konzolu u sluÄŤaju pada"
+
+#: daemon/server.c:350
+#, fuzzy, c-format
+msgid ""
+"There already appears to be an X server running on display %s.  Should "
+"another display number by tried?  Answering no will cause GDM to attempt "
+"starting the server on %s again.%s"
+msgstr ""
+"Izgleda da je X server veÄ pokrenut na ekranu %s. Da probam drugi broj "
+"ekrana? Ako odgovorite ne, pokuĹˇati Äu pokrenuti server na %s ponovo.%s"
+
+#: daemon/server.c:358
+msgid ""
+"  (You can change consoles by pressing Ctrl-Alt plus a function key, such as "
+"Ctrl-Alt-F7 to go to console 7.  X servers usually run on consoles 7 and "
+"higher.)"
+msgstr ""
+"  (Kombinacijom Ctrl-Alt+funkcijsko dugme moĹľete mijenjati konzole (npr. "
+"Ctrl-Alt-F7 Äe Vas prebaciti na 7. konzolu). X-server se obiÄŤno nalazi na "
+"7. pa naviĹˇe. "
+
+#: daemon/server.c:404
+#, c-format
+msgid "Display '%s' cannot be opened by Xnest"
+msgstr "Xnest ne moĹľe pokrenuti prikaz \"%s\""
+
+#: daemon/server.c:435
+#, c-format
+msgid "Display %s is busy. There is another X server running already."
+msgstr "Prikaz %s je zauzet. Drugi X server je veÄ pokrenut."
+
+#: daemon/server.c:519
+#, c-format
+msgid "%s: Error opening a pipe: %s"
+msgstr "%s: GreĹˇka prilikom otvaranje veze sa procesom: %s"
+
+#: daemon/server.c:707
+#, fuzzy, c-format
+msgid "%s: failed to connect to parent display '\\%s'"
+msgstr "%s: ne moĹľe otvoriti prikaz %s"
+
+#. Send X too busy
+#: daemon/server.c:847
+#, c-format
+msgid "%s: Cannot find a free display number"
+msgstr "%s: Ne mogu pronaÄi slobodan broj ekrana"
+
+#: daemon/server.c:874
+#, c-format
+msgid "%s: Display %s busy.  Trying another display number."
+msgstr "%s: Zaslon %s je zauzet. PokuĹˇavam drugi broj ekrana."
+
+#: daemon/server.c:983
+#, c-format
+msgid "Invalid server command '%s'"
+msgstr "Neispravna komanda servera \"%s\""
+
+#: daemon/server.c:988
+#, fuzzy, c-format
+msgid "Server name '%s' not found; using standard server"
+msgstr "Ime servera '%s' nije pronaÄeno, koristim standardni server"
+
+#: daemon/server.c:1165
+#, c-format
+msgid "%s: Could not open logfile for display %s!"
+msgstr "%s: Ne mogu otvoriti datoteku sa zapisima za prikaz %s!"
+
+#: daemon/server.c:1177 daemon/server.c:1183 daemon/server.c:1188
+#, c-format
+msgid "%s: Error setting %s to %s"
+msgstr "%s: GreĹˇka pri postavljanju %s na %s"
+
+#: daemon/server.c:1234
+#, c-format
+msgid "%s: Empty server command for display %s"
+msgstr "%s: Prazna komanda servera za ekran %s"
+
+#: daemon/server.c:1248
+#, c-format
+msgid "%s: Server was to be spawned by uid %d but that user doesn't exist"
+msgstr ""
+"%s: Server se je trebao pokrenuti sa uid brojem %d, ali taj korisnik ne "
+"postoji"
+
+#: daemon/server.c:1263 daemon/slave.c:2629 daemon/slave.c:3104
+#, c-format
+msgid "%s: Couldn't set groupid to %d"
+msgstr "%s: Ne mogu postaviti groupid na %d"
+
+#: daemon/server.c:1269 daemon/slave.c:2634 daemon/slave.c:3109
+#, c-format
+msgid "%s: initgroups() failed for %s"
+msgstr "%s: initgroups() nije uspio za %s"
+
+#: daemon/server.c:1275 daemon/slave.c:2639 daemon/slave.c:3114
+#, c-format
+msgid "%s: Couldn't set userid to %d"
+msgstr "%s: Ne mogu postaviti userid na %d"
+
+#: daemon/server.c:1282
+#, c-format
+msgid "%s: Couldn't set groupid to 0"
+msgstr "%s: Ne mogu postaviti groupid na 0"
+
+#: daemon/server.c:1299
+#, c-format
+msgid "%s: Xserver not found: %s"
+msgstr "%s: Xserver nije pronaÄen: %s"
+
+#: daemon/server.c:1307
+#, c-format
+msgid "%s: Can't fork Xserver process!"
+msgstr "%s: Nije moguÄe granati Xserver proces!"
+
+#: daemon/slave.c:313
+msgid "Can't set EGID to user GID"
+msgstr "Ne mogu postaviti EGID za GID korisnika"
+
+#: daemon/slave.c:321
+msgid "Can't set EUID to user UID"
+msgstr "Ne mogu postaviti EUID za UID korisnika"
+
+#: daemon/slave.c:1173
+msgid "Log in anyway"
+msgstr "Ipak se prijavi"
+
+#: daemon/slave.c:1175
+msgid ""
+"You are already logged in.  You can log in anyway, return to your previous "
+"login session, or abort this login"
+msgstr ""
+"VeÄ ste prijavljeni. MoĹľete se ipak prijaviti, vratiti na prethodno "
+"prijavljenu sesiju, ili otkazati ovu prijavu"
+
+#: daemon/slave.c:1179
+msgid "Return to previous login"
+msgstr "Vrati se na prethodnu prijavu"
+
+#: daemon/slave.c:1180 daemon/slave.c:1186
+msgid "Abort login"
+msgstr "OtkaĹľi prijavu"
+
+#: daemon/slave.c:1183
+msgid "You are already logged in.  You can log in anyway or abort this login"
+msgstr ""
+"VeÄ ste prijavljeni. MoĹľete se ipak prijaviti, ili otkazati ovu prijavu"
+
+#: daemon/slave.c:1302
+#, fuzzy
+msgid ""
+"Could not start the X\n"
+"server (your graphical environment)\n"
+"due to some internal error.\n"
+"Please contact your system administrator\n"
+"or check your syslog to diagnose.\n"
+"In the meantime this display will be\n"
+"disabled.  Please restart gdm when\n"
+"the problem is corrected."
+msgstr ""
+"Ne mogu pokrenuti X\n"
+"server. (vaĹˇe grafiÄŤko okruĹľenje)\n"
+"zbog nekih internih greĹˇaka.\n"
+"Molim vas da kontaktirate administratora\n"
+"sistema ili pregledajte syslog.\n"
+"U meÄuvremenu ovaj zaslon Äe biti\n"
+"iskljuÄŤen. Molimo vas da ponovo pokrenete\n"
+"GDM kada ispravite problem."
+
+#: daemon/slave.c:1550
+#, c-format
+msgid "%s: cannot fork"
+msgstr "%s: ne moĹľe raÄŤvati proces"
+
+#: daemon/slave.c:1597
+#, c-format
+msgid "%s: cannot open display %s"
+msgstr "%s: ne moĹľe otvoriti prikaz %s"
+
+#: daemon/slave.c:1748
+#, fuzzy
+msgid ""
+"Could not execute the configuration program.  Make sure its path is set "
+"correctly in the configuration file.  Attempting to start it from the "
+"default location."
+msgstr ""
+"Ne moĹľe izvrĹˇiti program za postavljanje konfiguracije. Provjerite je li "
+"njegova putanja taÄŤno postavljena u datoteci sa konfiguracijom. PokuĹˇajte "
+"ga pokrenuti s uobiÄŤajene lokacije."
+
+#: daemon/slave.c:1762
+#, fuzzy
+msgid ""
+"Could not execute the configuration program.  Make sure its path is set "
+"correctly in the configuration file."
+msgstr ""
+"Nisam mogao pokrenuti program za postavljanje konfiguracije. Provjerite je "
+"li njegova putanja ispravno postavljena u datoteci sa konfiguracijom."
+
+#: daemon/slave.c:1924
+#, fuzzy
+msgid "You must authenticate as root to run configuration."
+msgstr ""
+"Unesite Ĺˇifru root korisnika\n"
+"kako biste pokrenuli konfiguraciju."
+
+#: daemon/slave.c:2054 daemon/slave.c:2077
+#, fuzzy
+msgid ""
+"Login sound requested on non-local display or the play software cannot be "
+"run or the sound does not exist."
+msgstr ""
+"Zahtijevani zvuk prijave na prikazu koji nije lokalni ili reprodukcijskom "
+"programu ne moĹľe biti pokrenut ili zvuk ne postoji."
+
+#: daemon/slave.c:2583 daemon/slave.c:2588
+#, c-format
+msgid "%s: Can't init pipe to gdmgreeter"
+msgstr "%s: Ne mogu otvoriti vezu prema gdmgreeter"
+
+#: daemon/slave.c:2709
+#, fuzzy
+msgid ""
+"No servers were defined in the configuration file and XDMCP was disabled.  "
+"This can only be a configuration error.  GDM has started a single server for "
+"you.  You should log in and fix the configuration.  Note that automatic and "
+"timed logins are disabled now."
+msgstr ""
+"Nisu definisani serveri u datoteci sa konfiguracijom, a XDMCP je iskljuÄŤen. "
+"Ovo moĹľe biti samo greĹˇka u konfiguraciji. Zato sam pokrenuo samostalan "
+"server za Vas. Trebate se prijaviti i popraviti konfiguraciju. Obratite "
+"paĹľnju da je automatsko i vremenski aktivirano prijavljivanje trenutno "
+"iskljuÄŤeno."
+
+#: daemon/slave.c:2723
+#, fuzzy
+msgid ""
+"Could not start the regular X server (your graphical environment) and so "
+"this is a failsafe X server.  You should log in and properly configure the X "
+"server."
+msgstr ""
+"Ne mogu pokrenuti regularni X server (vaĹˇe grafiÄŤko okruĹľenje) pa je ovaj "
+"failsafe X server. Prijavite se i ispravno podesite X server."
+
+#: daemon/slave.c:2732
+#, c-format
+msgid ""
+"The specified display number was busy, so this server was started on display "
+"%s."
+msgstr ""
+"Navedeni broj prikaza je zauzet, pa je ovaj server pokrenut na prikazu %s."
+
+#: daemon/slave.c:2752
+#, fuzzy
+msgid ""
+"The greeter program appears to be crashing.\n"
+"Attempting to use a different one."
+msgstr ""
+"Izgleda da se ovaj program za dobrodoĹˇlicu ruĹˇi.\n"
+"PokuĹˇat Äe koristiti neki drugi."
+
+#. Something went wrong
+#: daemon/slave.c:2773
+#, c-format
+msgid "%s: Cannot start greeter with gtk modules: %s. Trying without modules"
+msgstr ""
+"%s: Ne mogu pokrenuti greeter s gtk modulima: %s. PokuĹˇavam bez modula "
+
+#: daemon/slave.c:2780
+#, c-format
+msgid "%s: Cannot start greeter trying default: %s"
+msgstr "%s: Ne mogu pokrenuti greeter, pokuĹˇavam uobiÄŤajno: %s"
+
+#: daemon/slave.c:2792
+#, fuzzy
+msgid ""
+"Cannot start the greeter program; you will not be able to log in.  This "
+"display will be disabled.  Try logging in by other means and editing the "
+"configuration file"
+msgstr ""
+"Ne moĹľe pokrenuti program za dobrodoĹˇlicu, pa se iz tog razloga neÄete "
+"moÄi prijaviti. Ovaj ekran Äe biti iskljuÄŤen. PokuĹˇajte se prijaviti na "
+"drugi naÄŤin i promijenite datoteku sa konfiguracijom"
+
+#. If no greeter we really have to disable the display
+#: daemon/slave.c:2799
+#, c-format
+msgid "%s: Error starting greeter on display %s"
+msgstr ""
+"%s: GreĹˇka prilikom pokretanja programa za dobrodoĹˇlicu na prikazu %s"
+
+#: daemon/slave.c:2803
+#, c-format
+msgid "%s: Can't fork gdmgreeter process"
+msgstr "%s: Nije moguÄe granati gdmgreeter proces"
+
+#: daemon/slave.c:2888
+#, c-format
+msgid "%s: Can't open fifo!"
+msgstr "%s: Ne mogu otvoriti fifo!"
+
+#: daemon/slave.c:3064
+#, c-format
+msgid "%s: Can't init pipe to gdmchooser"
+msgstr "%s: Ne mogu naÄi inicijalnu vezu prema gdmchooser-u"
+
+#: daemon/slave.c:3161
+#, fuzzy
+msgid ""
+"Cannot start the chooser program. You will probably not be able to log in.  "
+"Please contact the system administrator."
+msgstr ""
+"Ne moĹľe pokrenuti program za biranje, iz tog razloga se vjerovatno neÄete "
+"moÄi prijaviti.  Molim kontaktirajte sistem administratora"
+
+#: daemon/slave.c:3165
+#, c-format
+msgid "%s: Error starting chooser on display %s"
+msgstr "%s: GreĹˇka prilikom pokretanja programa za odabir na ekranu %s"
+
+#: daemon/slave.c:3168
+#, c-format
+msgid "%s: Can't fork gdmchooser process"
+msgstr "%s: Nije moguÄe granati gdmchooser proces"
+
+#: daemon/slave.c:3464
+#, c-format
+msgid "%s: Could not open ~/.xsession-errors"
+msgstr "%s:  Ne mogu otvoriti ~/.xsession-errors"
+
+#: daemon/slave.c:3599
+#, c-format
+msgid "%s: Execution of PreSession script returned > 0. Aborting."
+msgstr "%s: IzvrĹˇavanje PreSession skripte vraÄa > 0. Prekidam."
+
+#: daemon/slave.c:3643
+#, fuzzy, c-format
+msgid "Language %s does not exist; using %s"
+msgstr "Jezik %s ne postoji, koristim %s"
+
+#: daemon/slave.c:3644
+msgid "System default"
+msgstr "UobiÄŤajni sistem"
+
+#: daemon/slave.c:3660
+#, c-format
+msgid "%s: Could not setup environment for %s. Aborting."
+msgstr "%s: Ne mogu podesiti okruĹľenje za %s. Prekidam."
+
+#: daemon/slave.c:3707
+#, c-format
+msgid "%s: setusercontext() failed for %s. Aborting."
+msgstr "%s: setusercontext() nije uspio za %s. Prekidam."
+
+#: daemon/slave.c:3713
+#, c-format
+msgid "%s: Could not become %s. Aborting."
+msgstr "%s: Ne moĹľe postati %s. Prekidam."
+
+#: daemon/slave.c:3776
+#, fuzzy, c-format
+msgid "%s: No Exec line in the session file: %s. Starting failsafe GNOME"
+msgstr ""
+"%s: Nije naÄena Exec linija u datoteci za sesiju: %s, pokreÄe failsafe GNOME"
+
+#: daemon/slave.c:3782
+#, fuzzy
+msgid ""
+"The session you selected does not look valid.  Running the GNOME failsafe "
+"session instead."
+msgstr ""
+"Sesija koju ste odabrali ne izgleda ispravno. Za vas Äe se pokrenuti sigurna "
+"GNOME sesija."
+
+#: daemon/slave.c:3796
+#, fuzzy, c-format
+msgid ""
+"%s: Cannot find or run the base Xsession script.  Running the GNOME failsafe "
+"session instead."
+msgstr ""
+"Ne moĹľe naÄi ili pokrenuti osnovnu skriptu za sesiju, pokuĹˇati Äe za vas "
+"pokrenuti sigurni GNOME."
+
+#: daemon/slave.c:3802
+#, fuzzy
+msgid ""
+"Cannot find or run the base session script.  Running the GNOME failsafe "
+"session instead."
+msgstr ""
+"Ne moĹľe naÄi ili pokrenuti osnovnu skriptu za sesiju, pokuĹˇati Äe za vas "
+"pokrenuti sigurni GNOME."
+
+#. yaikes
+#: daemon/slave.c:3817
+#, fuzzy, c-format
+msgid "%s: gnome-session not found for a failsafe GNOME session; trying xterm"
+msgstr ""
+"%s: gnome-session nije pronaÄen za pokretanje failsafe GNOME sesije, "
+"pokuĹˇavam xterm"
+
+#: daemon/slave.c:3822
+#, fuzzy
+msgid ""
+"Could not find the GNOME installation.  Running the \"Failsafe xterm\" "
+"session instead."
+msgstr ""
+"Ne moĹľe pronaÄi instalaciju GNOME-a, pokuĹˇati Äe pokrenuti \"xterm sesiju "
+"otpornu na greĹˇke\"."
+
+#: daemon/slave.c:3830
+#, fuzzy
+msgid ""
+"This is the Failsafe GNOME session.  You will be logged into the 'Default' "
+"session of GNOME without the startup scripts being run.  This should be used "
+"to fix problems in your installation."
+msgstr ""
+"Ovo je GNOME sesija otporna na greĹˇke. Bit Äete prijavljeni u \"UobiÄŤajnu"
+"\" sesiju GNOMEa bez pokretanja skripti po pokretanju. Ovo je samo da "
+"popravite greĹˇku u vaĹˇoj instalaciji."
+
+#: daemon/slave.c:3845
+msgid "Cannot find \"xterm\" to start a failsafe session."
+msgstr "Ne mogu pronaÄi \"xterm\" kako bih pokrenuo sesiju otpornu na greĹˇke."
+
+#: daemon/slave.c:3858
+msgid ""
+"This is the Failsafe xterm session.  You will be logged into a terminal "
+"console so that you may fix your system if you cannot log in any other way.  "
+"To exit the terminal emulator, type 'exit' and an enter into the window."
+msgstr ""
+"Ovo je xterm sesija otporna na greĹˇke. Bit Äete prijavljeni na konzolu "
+"terminala kako biste popravili VaĹˇ sistem ako se ne moĹľete prijaviti na "
+"drugi naÄŤin. Da biste izaĹˇli iz terminala, otkucajte \"exit\" i pritisnite "
+"tipku enter u prozoru."
+
+#: daemon/slave.c:3885
+#, c-format
+msgid "%s: User not allowed to log in"
+msgstr "%s: Korisniku nije dozvoljeno prijavljivanje"
+
+#: daemon/slave.c:3888
+msgid "The system administrator has disabled your account."
+msgstr "Sistem administrator je iskljuÄŤio VaĹˇ korisniÄŤki raÄŤun."
+
+#: daemon/slave.c:3919
+msgid "Error! Unable to set executable context."
+msgstr "GreĹˇka! Ne mogu postaviti izvrĹˇni dodatak."
+
+#. will go to .xsession-errors
+#: daemon/slave.c:3927 daemon/slave.c:3932
+#, c-format
+msgid "%s: Could not exec %s %s %s"
+msgstr "%s: Ne mogu izvrĹˇiti %s %s %s"
+
+#. we can't really be any more specific
+#: daemon/slave.c:3943
+msgid "Cannot start the session due to some internal error."
+msgstr "Ne moĹľe pokrenuti sesiju zbog neke unutraĹˇnje greĹˇke."
+
+#: daemon/slave.c:3997
+#, c-format
+msgid "%s: User passed auth but getpwnam(%s) failed!"
+msgstr "%s: Korisnik je proĹˇao autorizaciju ali getpwnam(%s) nije uspio!"
+
+#: daemon/slave.c:4010
+#, c-format
+msgid "%s: Execution of PostLogin script returned > 0. Aborting."
+msgstr "%s: IzvrĹˇavanje PostLogin skripte vraÄa > 0. Prekidam."
+
+#: daemon/slave.c:4032
+#, c-format
+msgid ""
+"Your home directory is listed as:\n"
+"'%s'\n"
+"but it does not appear to exist.  Do you want to log in with the / (root) "
+"directory as your home directory?\n"
+"\n"
+"It is unlikely anything will work unless you use a failsafe session."
+msgstr ""
+"VaĹˇ korisniÄŤki direktorij je naveden kao:\n"
+"\"%s\"\n"
+"ali izgleda da on ne postoji. Ĺ˝elite li se prijaviti sa / (korijenskim) "
+"direktorijem kao vaĹˇim osobnim direktorijem?\n"
+"\n"
+"Nemojte oÄŤekivati da Äe iĹˇta raditi osim ako koristite failsafe sesiju."
+
+#: daemon/slave.c:4044
+#, c-format
+msgid "%s: Home directory for %s: '%s' does not exist!"
+msgstr "%s: KorisniÄŤki direktorij za %s: '%s' ne postoji!"
+
+#: daemon/slave.c:4123
+msgid ""
+"Your $HOME/.dmrc file has incorrect permissions and is being ignored.  This "
+"prevents the default session and language from being saved.  File sould be "
+"owned by user and have 644 permissions."
+msgstr ""
+
+#: daemon/slave.c:4249
+msgid ""
+"GDM could not write to your authorization file.  This could mean that you "
+"are out of disk space or that your home directory could not be opened for "
+"writing.  In any case, it is not possible to log in.  Please contact your "
+"system administrator"
+msgstr ""
+"GDM nije mogao pisati u vaĹˇu datoteku za autorizaciju. Ovo moĹľe znaÄŤiti "
+"da nemate prostora na disku ili da vaĹˇ privatni direktorij ne moĹľe biti "
+"otvoren za upis. U svakom sluÄŤaju ne moĹľete se prijaviti. Molim "
+"kontaktirajte vaĹˇeg sistem administratora."
+
+#: daemon/slave.c:4325
+#, c-format
+msgid "%s: Error forking user session"
+msgstr "%s: GreĹˇka prilikom raÄŤvanja procesa korisniÄŤke sesije"
+
+#: daemon/slave.c:4406
+msgid ""
+"Your session only lasted less than 10 seconds.  If you have not logged out "
+"yourself, this could mean that there is some installation problem or that "
+"you may be out of diskspace.  Try logging in with one of the failsafe "
+"sessions to see if you can fix this problem."
+msgstr ""
+"VaĹˇa sesija je trajala manje od 10 sekundi. Ako se niste odjavili, ovo "
+"moĹľe znaÄŤiti da postoje odreÄeni problemi s instalacijom ili moĹľda imate "
+"manjak prostora na disku. PokuĹˇajte se prijaviti preko neke od sesija "
+"otpornih na greĹˇke kako biste pokuĹˇali popraviti problem."
+
+#: daemon/slave.c:4414
+msgid "View details (~/.xsession-errors file)"
+msgstr "Pogledaj detalje (datoteka ~/.xsession-errors)"
+
+#: daemon/slave.c:4557
+msgid "GDM detected a shutdown or reboot in progress."
+msgstr "GDM je primijetio da je gaĹˇenje ili prekid rada raÄŤunara u toku."
+
+#: daemon/slave.c:4651
+#, fuzzy, c-format
+msgid "Ping to %s failed; whacking display!"
+msgstr "Ping na %s nije uspio, odbacujem prikaz!"
+
+#: daemon/slave.c:4922
+#, c-format
+msgid "%s: Fatal X error - Restarting %s"
+msgstr "%s: Fatalna X greĹˇka - ponovo pokreÄem %s"
+
+#: daemon/slave.c:4991
+msgid ""
+"Login sound requested on non-local display or the play software cannot be "
+"run or the sound does not exist"
+msgstr ""
+"Zahtijevani zvuk prijave na prikazu koji nije lokalni ili reprodukcijskom "
+"programu ne moĹľe biti pokrenut ili zvuk ne postoji."
+
+#: daemon/slave.c:5347
+#, c-format
+msgid "%s: Failed starting: %s"
+msgstr "%s: NeuspjeĹˇno pokretanje: %s"
+
+#: daemon/slave.c:5354 daemon/slave.c:5493
+#, c-format
+msgid "%s: Can't fork script process!"
+msgstr "%s: Nije moguÄe granati skript proces!"
+
+#: daemon/slave.c:5448
+#, c-format
+msgid "%s: Failed creating pipe"
+msgstr "%s: GreĹˇka pri stvaranju veze"
+
+#: daemon/slave.c:5487
+#, c-format
+msgid "%s: Failed executing: %s"
+msgstr "%s: NeuspjeĹˇno izvrĹˇavanje: %s"
+
+#: daemon/verify-crypt.c:75 daemon/verify-pam.c:1032 daemon/verify-shadow.c:76
+msgid ""
+"\n"
+"Incorrect username or password.  Letters must be typed in the correct case."
+msgstr ""
+"\n"
+"Neispravno korisniÄŤko ime ili Ĺˇifra. Slova moraju biti odgovarajuÄe "
+"veliÄŤine."
+
+#: daemon/verify-crypt.c:80 daemon/verify-pam.c:1042 daemon/verify-shadow.c:81
+msgid "Please make sure the Caps Lock key is not enabled."
+msgstr "Provjerite da nije ukljuÄŤen \"Caps Lock\"."
+
+#: daemon/verify-crypt.c:127 daemon/verify-pam.c:441
+#: daemon/verify-shadow.c:126 gui/gdmlogin.c:3129
+msgid "Please enter your username"
+msgstr "Molim, upiĹˇite svoje korisniÄŤko ime"
+
+#. login: is whacked always translate to Username:
+#: daemon/verify-crypt.c:128 daemon/verify-pam.c:341 daemon/verify-pam.c:342
+#: daemon/verify-pam.c:343 daemon/verify-pam.c:428 daemon/verify-pam.c:787
+#: daemon/verify-shadow.c:127 gui/gdmlogin.c:1294 gui/gdmlogin.c:1308
+#: gui/gdmlogin.c:1937 gui/gdmlogin.c:2444 gui/greeter/greeter.c:372
+#: gui/greeter/greeter_parser.c:1125
+msgid "Username:"
+msgstr "KorisniÄŤko ime:"
+
+#: daemon/verify-crypt.c:166 daemon/verify-pam.c:344 daemon/verify-pam.c:345
+#: daemon/verify-pam.c:489 daemon/verify-shadow.c:184 gui/gdmlogin.c:1970
+msgid "Password:"
+msgstr "Ĺ ifra:"
+
+#: daemon/verify-crypt.c:184 daemon/verify-crypt.c:198
+#: daemon/verify-shadow.c:202 daemon/verify-shadow.c:216
+#, c-format
+msgid "Couldn't authenticate user \"%s\""
+msgstr "Nisam moogao prepoznati korisnika \"%s\""
+
+#: daemon/verify-crypt.c:211 daemon/verify-pam.c:883
+#: daemon/verify-shadow.c:229
+#, c-format
+msgid "Root login disallowed on display '%s'"
+msgstr "Prijava root korisnika je nedozvoljena na prikazu '%s'"
+
+#: daemon/verify-crypt.c:213 daemon/verify-shadow.c:231
+msgid "The system administrator is not allowed to login from this screen"
+msgstr "Sistem administrator nije dozvolio da se prijavite sa ovog prikaza"
+
+#: daemon/verify-crypt.c:229 daemon/verify-crypt.c:253
+#: daemon/verify-shadow.c:247 daemon/verify-shadow.c:271
+#, c-format
+msgid "User %s not allowed to log in"
+msgstr "Korisniku %s nije dozvoljena prijava"
+
+#: daemon/verify-crypt.c:231 daemon/verify-crypt.c:255 daemon/verify-pam.c:929
+#: daemon/verify-pam.c:1213 daemon/verify-shadow.c:249
+#: daemon/verify-shadow.c:273
+msgid ""
+"\n"
+"The system administrator has disabled your account."
+msgstr ""
+"\n"
+"Administrator sustema je onemoguÄio vaĹˇ korisniÄŤki raÄŤun."
+
+#: daemon/verify-crypt.c:278 daemon/verify-crypt.c:416 daemon/verify-pam.c:947
+#: daemon/verify-pam.c:1230 daemon/verify-shadow.c:296
+#: daemon/verify-shadow.c:434
+#, c-format
+msgid "Cannot set user group for %s"
+msgstr "Nisam mogao podesiti korisniÄŤku grupu za %s"
+
+#: daemon/verify-crypt.c:280 daemon/verify-crypt.c:419 daemon/verify-pam.c:949
+#: daemon/verify-pam.c:1233 daemon/verify-shadow.c:298
+#: daemon/verify-shadow.c:437
+#, fuzzy
+msgid ""
+"\n"
+"Cannot set your user group; you will not be able to log in. Please contact "
+"your system administrator."
+msgstr ""
+"\n"
+"Nije uspjelo postavljanje vaĹˇe korisniÄŤke grupe, molim kontaktirajte "
+"administratora vaĹˇeg sistema"
+
+#: daemon/verify-crypt.c:291 daemon/verify-crypt.c:364
+#: daemon/verify-shadow.c:309 daemon/verify-shadow.c:383
+#, c-format
+msgid "Password of %s has expired"
+msgstr "ViĹˇe nije vaĹľeÄa Ĺˇifra za %s"
+
+#: daemon/verify-crypt.c:293 daemon/verify-shadow.c:311
+msgid ""
+"You are required to change your password.\n"
+"Please choose a new one."
+msgstr ""
+"Morate promjeniti vaĹˇu Ĺˇifru.\n"
+"Molim, odaberite novu."
+
+#: daemon/verify-crypt.c:304 daemon/verify-shadow.c:322
+#, fuzzy
+msgid ""
+"\n"
+"Cannot change your password; you will not be able to log in. Please try "
+"again later or contact your system administrator."
+msgstr ""
+"\n"
+"Ne moĹľete promijeniti vaĹˇu Ĺˇifru, neÄete se moÄi prijaviti na sistem. "
+"Molim pokuĹˇajte ponovo kasnije ili kontaktirajte vaĹˇeg administratora "
+"sistema."
+
+#: daemon/verify-crypt.c:347 daemon/verify-crypt.c:355
+#: daemon/verify-shadow.c:366 daemon/verify-shadow.c:374
+#, fuzzy
+msgid ""
+"Your password has been changed but you may have to change it again. Please "
+"try again later or contact your system administrator."
+msgstr ""
+"VaĹˇa Ĺˇifra je promijenjena ali Äete je morati promijeniti ponovo, molim "
+"pokuĹˇajte ponovo kasnije ili kontaktirajte vaĹˇeg administratora sistema."
+
+#: daemon/verify-crypt.c:366 daemon/verify-shadow.c:385
+msgid ""
+"Your password has expired.\n"
+"Only a system administrator can now change it"
+msgstr ""
+"VaĹˇa Ĺˇifra je prestala vaĹľiti.\n"
+"Sada je samo administrator sistema moĹľe promijeniti."
+
+#: daemon/verify-crypt.c:373 daemon/verify-shadow.c:392
+msgid "Internal error on passwdexpired"
+msgstr "Interna greĹˇka na passwdexpired"
+
+#: daemon/verify-crypt.c:375 daemon/verify-shadow.c:394
+#, fuzzy
+msgid ""
+"An internal error occurred. You will not be able to log in.\n"
+"Please try again later or contact your system administrator."
+msgstr ""
+"Dogodila se interna greĹˇka, neÄete se moÄi prijaviti.\n"
+"Molim, pokuĹˇajte ponovo ili kontaktirajte vaĹˇeg administratora sistema."
+
+#: daemon/verify-crypt.c:411 daemon/verify-shadow.c:429
+#, c-format
+msgid "Cannot get passwd structure for %s"
+msgstr "Nisam mogao saznati passwd strukturu za %s"
+
+#: daemon/verify-pam.c:346
+msgid "You are required to change your password immediately (password aged)"
+msgstr "Morate odmah promijeniti Ĺˇifru (zastarjela Ĺˇifra)"
+
+#: daemon/verify-pam.c:347
+msgid "You are required to change your password immediately (root enforced)"
+msgstr "Morate odmah promijeniti Ĺˇifru (administrator je naredio)"
+
+#: daemon/verify-pam.c:348
+msgid "Your account has expired; please contact your system administrator"
+msgstr ""
+"VaĹˇ korisniÄŤki raÄŤun je istekao; molim kontaktirajte sistem administratora"
+
+#: daemon/verify-pam.c:349
+msgid "No password supplied"
+msgstr "Ĺ ifra nije unesena"
+
+#: daemon/verify-pam.c:350
+msgid "Password unchanged"
+msgstr "Nepromjenjena Ĺˇifra"
+
+#: daemon/verify-pam.c:351
+msgid "Can not get username"
+msgstr "Ne mogu saznati korisniÄŤko ime"
+
+#: daemon/verify-pam.c:352
+msgid "Retype new UNIX password:"
+msgstr "Ponovo unesite UNIX Ĺˇifru:"
+
+#: daemon/verify-pam.c:353
+msgid "Enter new UNIX password:"
+msgstr "Unesite novu UNIX Ĺˇifru:"
+
+#: daemon/verify-pam.c:354
+msgid "(current) UNIX password:"
+msgstr "(trenutna) UNIX Ĺˇifra:"
+
+#: daemon/verify-pam.c:355
+msgid "Error while changing NIS password."
+msgstr "GreĹˇka pri promjeni NIS Ĺˇifre."
+
+#: daemon/verify-pam.c:356
+msgid "You must choose a longer password"
+msgstr "Morate izabrati duĹľu Ĺˇifru"
+
+#: daemon/verify-pam.c:357
+msgid "Password has been already used. Choose another."
+msgstr "Ĺ ifra je veÄ koriĹˇtena. Odaberite neku drugu."
+
+#: daemon/verify-pam.c:358
+msgid "You must wait longer to change your password"
+msgstr "Morate duĹľe ÄŤekati za promjenu Ĺˇifre"
+
+#: daemon/verify-pam.c:359
+msgid "Sorry, passwords do not match"
+msgstr "Ĺ˝ao mi je, Ĺˇifre se ne poklapaju"
+
+#: daemon/verify-pam.c:653
+msgid "Cannot setup pam handle with null display"
+msgstr "Ne mogu podesiti pam upravljaÄŤ sa null prikazom"
+
+#: daemon/verify-pam.c:670
+#, c-format
+msgid "Unable to establish service %s: %s\n"
+msgstr "Ne mogu uspostaviti servis %s: %s\n"
+
+#: daemon/verify-pam.c:683
+#, c-format
+msgid "Can't set PAM_TTY=%s"
+msgstr "Ne mogu podesiti PAM_TTY=%s"
+
+#: daemon/verify-pam.c:693
+#, c-format
+msgid "Can't set PAM_RHOST=%s"
+msgstr "Ne mogu podesiti PAM_RHOST=%s"
+
+#. #endif
+#. PAM_FAIL_DELAY
+#. is not really an auth problem, but it will
+#. pretty much look as such, it shouldn't really
+#. happen
+#: daemon/verify-pam.c:840 daemon/verify-pam.c:858 daemon/verify-pam.c:1152
+#: daemon/verify-pam.c:1164
+msgid "Couldn't authenticate user"
+msgstr "Nisam mogao autorizirati korisnika"
+
+#: daemon/verify-pam.c:886
+msgid ""
+"\n"
+"The system administrator is not allowed to login from this screen"
+msgstr ""
+"\n"
+"Sistem administrator nije dozvolio prijave s ovog prikaza."
+
+#: daemon/verify-pam.c:910 daemon/verify-pam.c:1194
+#, c-format
+msgid "Authentication token change failed for user %s"
+msgstr "Promjena autorizacije nije uspjela za korisnika %s"
+
+#: daemon/verify-pam.c:912 daemon/verify-pam.c:1197
+msgid ""
+"\n"
+"The change of the authentication token failed. Please try again later or "
+"contact the system administrator."
+msgstr ""
+"\n"
+"Promjena tokena za autorizaciju nije uspjela. Molimo, pokuĹˇajte ponovo "
+"kasnije ili kontatirajte sistem administratora."
+
+#: daemon/verify-pam.c:927 daemon/verify-pam.c:1210
+#, c-format
+msgid "User %s no longer permitted to access the system"
+msgstr "Korisniku %s viĹˇe nije dozvoljen pristup sistemu"
+
+#: daemon/verify-pam.c:933 daemon/verify-pam.c:1216
+#, c-format
+msgid "User %s not permitted to gain access at this time"
+msgstr "Korisniku %s nije dozvoljeno trenutno dobivanje pristupa"
+
+#: daemon/verify-pam.c:935
+msgid ""
+"\n"
+"The system administrator has disabled access to the system temporarily."
+msgstr ""
+"\n"
+"Sistem administrator je privremeno onemoguÄio pristup sistemu."
+
+#: daemon/verify-pam.c:940 daemon/verify-pam.c:1223
+#, c-format
+msgid "Couldn't set acct. mgmt for %s"
+msgstr "Nisam mogao podesiti upravitelj naloga za %s"
+
+#: daemon/verify-pam.c:968 daemon/verify-pam.c:1253
+#, c-format
+msgid "Couldn't set credentials for %s"
+msgstr "Nisam mogao uspostaviti povjerenje za %s"
+
+#: daemon/verify-pam.c:982 daemon/verify-pam.c:1268
+#, c-format
+msgid "Couldn't open session for %s"
+msgstr "Nisam mogao otvoriti sesiju za %s"
+
+#: daemon/verify-pam.c:1036
+msgid ""
+"\n"
+"Authentication failed.  Letters must be typed in the correct case."
+msgstr ""
+"\n"
+"NeuspjeĹˇna identifikacija. Unesena slova moraju biti ispravne veliÄŤine."
+
+#: daemon/verify-pam.c:1052 daemon/verify-pam.c:1155 daemon/verify-pam.c:1167
+msgid "Authentication failed"
+msgstr "NeuspjeĹˇna identifikacija"
+
+#: daemon/verify-pam.c:1121
+msgid "Automatic login"
+msgstr "Automatsko prijavljivanje (login)"
+
+#: daemon/verify-pam.c:1219
+#, fuzzy
+msgid ""
+"\n"
+"The system administrator has disabled your access to the system temporarily."
+msgstr ""
+"\n"
+"Sistem administrator je privremeno onemoguÄio pristup sistemu."
+
+#: daemon/verify-pam.c:1433 daemon/verify-pam.c:1435
+msgid "Can't find PAM configuration for gdm."
+msgstr "Ne mogu pronaÄi PAM konfiguraciju za gdm."
+
+#: daemon/xdmcp.c:375
+#, c-format
+msgid "%s: Could not get server hostname: %s!"
+msgstr "%s: Ne mogu saznati ime raÄŤunara: %s!"
+
+#: daemon/xdmcp.c:400
+#, c-format
+msgid "%s: Could not create socket!"
+msgstr "%s: Ne mogu napraviti socket!"
+
+#: daemon/xdmcp.c:493
+#, c-format
+msgid "%s: Could not bind to XDMCP socket!"
+msgstr "%s: Ne mogu se povezati na XDMCP socket!"
+
+#: daemon/xdmcp.c:565
+#, c-format
+msgid "%s: Could not create XDMCP buffer!"
+msgstr "%s: Ne mogu napraviti XDMCP meÄuspremnik!"
+
+#: daemon/xdmcp.c:571
+#, c-format
+msgid "%s: Could not read XDMCP header!"
+msgstr "%s: Ne mogu proÄŤitati XDMCP zaglavlje!"
+
+#: daemon/xdmcp.c:578
+#, c-format
+msgid "%s: Incorrect XDMCP version!"
+msgstr "%s: Neispravna XDMCP verzija!"
+
+#: daemon/xdmcp.c:658 daemon/xdmcp.c:665
+#, c-format
+msgid "%s: Unknown opcode from host %s"
+msgstr "%s: Nepoznat opcode sa raÄŤunara %s"
+
+#: daemon/xdmcp.c:699 daemon/xdmcp.c:1144
+#, c-format
+msgid "%s: Could not extract authlist from packet"
+msgstr "%s: Ne mogu otpakovati authlist iz paketa"
+
+#: daemon/xdmcp.c:715 daemon/xdmcp.c:1164
+#, c-format
+msgid "%s: Error in checksum"
+msgstr "%s: GreĹˇka u checksum-u"
+
+#: daemon/xdmcp.c:1127
+#, c-format
+msgid "%s: Could not read display address"
+msgstr "%s: Ne mogu prikazati adrese"
+
+#: daemon/xdmcp.c:1135
+#, c-format
+msgid "%s: Could not read display port number"
+msgstr "%s: Ne mogu proÄŤitati broj porta zaslona"
+
+#: daemon/xdmcp.c:1199 daemon/xdmcp.c:1223
+#, c-format
+msgid "%s: Bad address"
+msgstr "%s: PogreĹˇna adresa"
+
+#: daemon/xdmcp.c:1382 daemon/xdmcp.c:1389
+#, c-format
+msgid "Denied XDMCP query from host %s"
+msgstr "Odbijena XDMCP provjera sa adrese %s"
+
+#: daemon/xdmcp.c:1615 daemon/xdmcp.c:1622
+#, c-format
+msgid "%s: Got REQUEST from banned host %s"
+msgstr "%s: Dobio REQUEST od zabranjenoe adrese %s"
+
+#: daemon/xdmcp.c:1634 daemon/xdmcp.c:2007 daemon/xdmcp.c:2417
+#, c-format
+msgid "%s: Could not read Display Number"
+msgstr "%s: Ne mogu proÄŤitati broj prikaza"
+
+#: daemon/xdmcp.c:1641
+#, c-format
+msgid "%s: Could not read Connection Type"
+msgstr "%s: Ne mogu proÄŤitati vrstu veze"
+
+#: daemon/xdmcp.c:1648
+#, c-format
+msgid "%s: Could not read Client Address"
+msgstr "%s: Ne mogu proÄŤitati adresu klijenta"
+
+#: daemon/xdmcp.c:1656
+#, c-format
+msgid "%s: Could not read Authentication Names"
+msgstr "%s: Ne mogu proÄŤitati imena za autorizaciju"
+
+#: daemon/xdmcp.c:1665
+#, c-format
+msgid "%s: Could not read Authentication Data"
+msgstr "%s: Ne mogu proÄŤitati podatke za autorizaciju"
+
+#: daemon/xdmcp.c:1675
+#, c-format
+msgid "%s: Could not read Authorization List"
+msgstr "%s: Ne mogu proÄŤitati listu za autorizaciju"
+
+#: daemon/xdmcp.c:1692
+#, c-format
+msgid "%s: Could not read Manufacturer ID"
+msgstr "%s: Ne mogu proÄŤitati ID proizvoÄaÄŤa"
+
+#: daemon/xdmcp.c:1718 daemon/xdmcp.c:1725
+#, c-format
+msgid "%s: Failed checksum from %s"
+msgstr "%s: Nije uspjela provjera suma sa %s"
+
+#: daemon/xdmcp.c:1983 daemon/xdmcp.c:1990
+#, c-format
+msgid "%s: Got Manage from banned host %s"
+msgstr "%s: Dobio Manage sa zabranjene adrese %s"
+
+#: daemon/xdmcp.c:2000 daemon/xdmcp.c:2424
+#, c-format
+msgid "%s: Could not read Session ID"
+msgstr "%s: Ne mogu proÄŤitati ID sesije"
+
+#: daemon/xdmcp.c:2014
+#, c-format
+msgid "%s: Could not read Display Class"
+msgstr "%s: Ne mogu proÄŤitati klasu prikaza"
+
+#: daemon/xdmcp.c:2135 daemon/xdmcp.c:2142 daemon/xdmcp.c:2154
+#: daemon/xdmcp.c:2264 daemon/xdmcp.c:2271 daemon/xdmcp.c:2283
+#, c-format
+msgid "%s: Could not read address"
+msgstr "%s: Ne mogu proÄŤitati adrese"
+
+#: daemon/xdmcp.c:2394 daemon/xdmcp.c:2408
+#, c-format
+msgid "%s: Got KEEPALIVE from banned host %s"
+msgstr "%s: Dobio sam KEEPALIVE sa zabranjene adrese %s"
+
+#: daemon/xdmcp.c:2756
+#, c-format
+msgid ""
+"%s: Failed to run '%s --display %s --display-authfile %s --to %s --to-"
+"authfile %s': %s"
+msgstr ""
+
+#: daemon/xdmcp.c:2791 daemon/xdmcp.c:2798 daemon/xdmcp.c:2804
+#: daemon/xdmcp.c:2810
+#, c-format
+msgid "%s: No XDMCP support"
+msgstr "%s: Nema podrĹˇke za XDMCP"
+
+#: gui/gdmXnestchooser.c:167 gui/gdmXnestchooser.c:174
+msgid "Xnest command line"
+msgstr "Xnest komandna linija"
+
+#: gui/gdmXnestchooser.c:167 gui/gdmXnestchooser.c:174
+msgid "STRING"
+msgstr "ZNAK"
+
+#: gui/gdmXnestchooser.c:168 gui/gdmXnestchooser.c:175
+msgid "Extra options for Xnest"
+msgstr "Dodatne opcije za Xnest"
+
+#: gui/gdmXnestchooser.c:168 gui/gdmXnestchooser.c:175
+msgid "OPTIONS"
+msgstr "OPCIJE"
+
+#: gui/gdmXnestchooser.c:169 gui/gdmXnestchooser.c:179
+msgid "Run in background"
+msgstr "Pokreni u pozadini"
+
+#: gui/gdmXnestchooser.c:176
+msgid "Just run Xnest, no query (no chooser)"
+msgstr "Samo pokreni Xnest, bez provjere (nema izabranika)"
+
+#: gui/gdmXnestchooser.c:177
+msgid "Do direct query instead of indirect (chooser)"
+msgstr "Uradi direktni upit umjesto indirektnog (izabranik)"
+
+#: gui/gdmXnestchooser.c:178
+msgid "Run broadcast instead of indirect (chooser)"
+msgstr "Pokreni emitiranje umjesto posrednog upita (izabranik)"
+
+#: gui/gdmXnestchooser.c:180
+msgid "Don't check for running gdm"
+msgstr "Ne provjeravaj za pokrenuti GDM"
+
+#. markup
+#: gui/gdmXnestchooser.c:523
+msgid "Xnest doesn't exist."
+msgstr "Xnest ne postoji."
+
+#: gui/gdmXnestchooser.c:525
+msgid "Please ask your system administrator to install it."
+msgstr "Molim traĹľite od VaĹˇeg sistem administratora da ga instalira."
+
+#. markup
+#: gui/gdmXnestchooser.c:551
+msgid "Indirect XDMCP is not enabled"
+msgstr "Nije ukljuÄŤen posredan XDMCP"
+
+#: gui/gdmXnestchooser.c:553 gui/gdmXnestchooser.c:574
+msgid ""
+"Please ask your system administrator to enable it in the GDM configurator "
+"program."
+msgstr ""
+"Molim traĹľite od VaĹˇeg sistem administratora da ga ukljuÄŤi u programu za "
+"konfiguraciju GDM-a."
+
+#. markup
+#: gui/gdmXnestchooser.c:572
+msgid "XDMCP is not enabled"
+msgstr "XDMCP nije omoguÄen"
+
+#. markup
+#: gui/gdmXnestchooser.c:608
+msgid "GDM is not running"
+msgstr "GDM nije pokrenut"
+
+#: gui/gdmXnestchooser.c:610
+msgid "Please ask your system administrator to start it."
+msgstr "Molim traĹľite od VaĹˇeg sistem administratora da ga pokrene."
+
+#. markup
+#: gui/gdmXnestchooser.c:627
+msgid "Could not find a free display number"
+msgstr "Nisam mogao pronaÄi slobodan broj prikaza"
+
+#: gui/gdmchooser.c:80
+msgid "Please wait: scanning local network..."
+msgstr "Molim priÄŤekajte: pretraĹľujem lokalnu mreĹľu..."
+
+#: gui/gdmchooser.c:81
+msgid "No serving hosts were found."
+msgstr "Nisu pronaÄene adrese."
+
+#: gui/gdmchooser.c:82
+msgid "Choose a ho_st to connect to:"
+msgstr "Odaberite _raÄŤunar na koji se Ĺľelite spojiti:"
+
+#. markup
+#: gui/gdmchooser.c:659
+msgid "Cannot connect to remote server"
+msgstr "Ne mogu se spojiti sa udaljenim serverom"
+
+#: gui/gdmchooser.c:660
+#, c-format
+msgid ""
+"The host \"%s\" is not willing to support a login session right now.  Please "
+"try again later."
+msgstr ""
+"RaÄŤunar \"%s\" ne moĹľe trenutno odobriti prijavu. Molim pokuĹˇajte kasnije."
+
+#. markup
+#: gui/gdmchooser.c:1284
+msgid "Did not receive response from server"
+msgstr "Nije primio odgovor od servera"
+
+#: gui/gdmchooser.c:1285
+#, c-format
+msgid ""
+"Did not receive any response from host \"%s\" in %d seconds.  Perhaps the "
+"host is not turned on, or is not willing to support a login session right "
+"now.  Please try again later."
+msgstr ""
+"Nije primio bilo kakav odgovor sa raÄŤunara \"%s\" u %d sekundi. MoĹľda "
+"raÄŤunar nije ukljuÄŤen, ili trenutno ne Ĺľeli primiti prijavu.  Molim "
+"pokuĹˇajte kasnije."
+
+#: gui/gdmchooser.c:1391
+msgid "Cannot find host"
+msgstr "Ne mogu naÄi raÄŤunar"
+
+#: gui/gdmchooser.c:1392
+#, fuzzy, c-format
+msgid "Cannot find the host \"%s\". Perhaps you have mistyped it."
+msgstr "Ne mogu naÄi raÄŤunar \"%s\", moĹľda ste loĹˇe unijeli njegovo ime."
+
+#: gui/gdmchooser.c:1678
+msgid ""
+"The main area of this application shows the hosts on the local network that "
+"have \"XDMCP\" enabled. This allows users to login remotely to other "
+"machines as if they were logged on using the console.\n"
+"\n"
+"You can rescan the network for new hosts by clicking \"Refresh\".  When you "
+"have selected a host click \"Connect\" to open a session to that machine."
+msgstr ""
+"Glavni dio ove aplikacije prikazuje adrese u lokalnoj mreĹľi koje imaju "
+"omoguÄen \"XDMCP\". Ovo dozvoljava korisnicima da se prijave na udaljene "
+"kompjutere kao da su prijavljeni koristeÄi konzolu.\n"
+"\n"
+"MoĹľete ponovo pretraĹľiti mreĹľu klikom na \"OsvjeĹľi\". Kada odaberete "
+"adresu kliknite na \"PoveĹľi se\" kako biste otvorili sesiju na tom "
+"kompjuteru."
+
+#: gui/gdmchooser.c:1725
+#, c-format
+msgid "Can't open default host icon: %s"
+msgstr "Ne mogu otvoriti uobiÄŤajnu sliÄŤicu raÄŤunara: %s"
+
+#: gui/gdmchooser.c:1950 gui/gdmlogin.c:3778 gui/greeter/greeter.c:1279
+#: gui/greeter/greeter.c:1286
+msgid "Could not set signal mask!"
+msgstr "Nisam mogao podesiti masku signala!"
+
+#: gui/gdmchooser.c:1956
+msgid "Socket for xdm communication"
+msgstr "Socket za xdm komunikaciju"
+
+#: gui/gdmchooser.c:1956
+msgid "SOCKET"
+msgstr "SOCKET"
+
+#: gui/gdmchooser.c:1959
+msgid "Client address to return in response to xdm"
+msgstr "Adresa klijenta koju treba vratiti u odgovoru xdm-u"
+
+#: gui/gdmchooser.c:1959
+msgid "ADDRESS"
+msgstr "ADRESA"
+
+#: gui/gdmchooser.c:1962
+msgid "Connection type to return in response to xdm"
+msgstr "Tip konekcije koji treba vratiti u odgovoru xdm-u"
+
+#: gui/gdmchooser.c:1962
+msgid "TYPE"
+msgstr "TIP"
+
+#. markup
+#: gui/gdmchooser.c:2091
+msgid "Cannot run chooser"
+msgstr "Ne mogu pokrenuti izabranika"
+
+#: gui/gdmchooser.c:2092
+#, fuzzy, c-format
+msgid ""
+"The chooser version (%s) does not match the daemon version (%s).  You have "
+"probably just upgraded gdm.  Please restart the gdm daemon or the computer."
+msgstr ""
+"Verzija izbornika (%s) se ne poklapa sa verzijom pozadinskog procesa (%s). "
+"Vjerojatno ste nedavno preĹˇli na novu verziju GDM-a. Molim ponovo "
+"pokrenite  program GDM-a ili ponovo pokrenite raÄŤunar."
+
+#. EOF
+#: gui/gdmchooser.glade.h:1 gui/gdmsetup.glade.h:3
+msgid "*"
+msgstr "*"
+
+#: gui/gdmchooser.glade.h:2
+msgid "A_dd host: "
+msgstr "_Dodaj raÄŤunar: "
+
+#: gui/gdmchooser.glade.h:3
+msgid "C_onnect"
+msgstr "_Spoji"
+
+#: gui/gdmchooser.glade.h:4
+msgid "Exit the application"
+msgstr "Zatvorite program"
+
+#: gui/gdmchooser.glade.h:5
+msgid "GDM Host Chooser"
+msgstr "GDM odabir raÄŤunara"
+
+#: gui/gdmchooser.glade.h:6
+msgid "How to use this application"
+msgstr "Kako koristiti ovu aplikaciju"
+
+#: gui/gdmchooser.glade.h:7
+msgid "Open a session to the selected host"
+msgstr "Otvori sesiju na odabranoj adresi"
+
+#: gui/gdmchooser.glade.h:8
+msgid "Probe the network"
+msgstr "Testiraj mreĹľu"
+
+#: gui/gdmchooser.glade.h:9
+msgid "Query and add this host to the above list"
+msgstr "Napravi upit i dodaj ovaj raÄŤunar u gornji popis"
+
+#: gui/gdmchooser.glade.h:10
+msgid "Status"
+msgstr "Status"
+
+#: gui/gdmchooser.glade.h:11 gui/gdmsetup.glade.h:107
+msgid "_Add"
+msgstr "_Dodaj"
+
+#. markup
+#: gui/gdmcomm.c:406 gui/gdmphotosetup.c:76
+msgid "GDM (The GNOME Display Manager) is not running."
+msgstr "GDM (GNOME-ov upravitelj ekrana) nije pokrenut."
+
+#: gui/gdmcomm.c:409 gui/gdmphotosetup.c:79
+msgid ""
+"You might in fact be using a different display manager, such as KDM (KDE "
+"Display Manager) or xdm."
+msgstr ""
+"MoĹľda zapravo koristite neki drugi upravitelj prikaza, kao Ĺˇto je KDM ili "
+"XDM."
+
+#: gui/gdmcomm.c:412 gui/gdmphotosetup.c:82
+msgid ""
+"If you still wish to use this feature, either start GDM yourself or ask your "
+"system administrator to start GDM."
+msgstr ""
+"Ukoliko i dalje Ĺľelite da koristite ovu moguÄnost, ili sami pokrenite GDM, "
+"ili traĹľite od vaĹˇeg sistem administratora da pokrene GDM."
+
+#. markup
+#: gui/gdmcomm.c:434 gui/gdmflexiserver.c:697
+msgid "Cannot communicate with GDM (The GNOME Display Manager)"
+msgstr "Ne mogu komunicirati sa GDM-om (Gnomovim upraviteljem prikaza)."
+
+#: gui/gdmcomm.c:437 gui/gdmflexiserver.c:700
+msgid "Perhaps you have an old version of GDM running."
+msgstr "MoĹľda koristite staru verziju GDM-a."
+
+#: gui/gdmcomm.c:454 gui/gdmcomm.c:457
+#, fuzzy
+msgid "Cannot communicate with gdm. Perhaps you have an old version running."
+msgstr "Ne mogu kominicirati sa GDM-om, moĹľda imate pokrenutu staru verziju."
+
+#: gui/gdmcomm.c:460
+msgid "The allowed limit of flexible X servers reached."
+msgstr "Dozvoljeno ograniÄŤenje je broj dozvoljenih fleksibilnih X servera."
+
+#: gui/gdmcomm.c:462
+msgid "There were errors trying to start the X server."
+msgstr "DoĹˇlo je do greĹˇaka u pokuĹˇaju pokretanja X servera."
+
+#: gui/gdmcomm.c:464
+msgid "The X server failed.  Perhaps it is not configured well."
+msgstr "Pokretanje X servera neuspjeĹˇno. MoĹľda nije dobro iskonfigurisan."
+
+#: gui/gdmcomm.c:467
+msgid "Too many X sessions running."
+msgstr "Pokrenuto je previĹˇe X sesija."
+
+#: gui/gdmcomm.c:469
+msgid ""
+"The nested X server (Xnest) cannot connect to your current X server.  You "
+"may be missing an X authorization file."
+msgstr ""
+"UgnijeĹľden server X-a (Xnest) ne moĹľe se povezati sa vaĹˇim trenutnim "
+"serverom X-a . MoĹľda vam nedostaje autorizacijska datoteka saserverom X-a."
+
+#: gui/gdmcomm.c:474
+msgid ""
+"The nested X server (Xnest) is not available, or gdm is badly configured.\n"
+"Please install the Xnest package in order to use the nested login."
+msgstr ""
+"UgnjeĹľdeni server X-a (Xnest) nije dostupan ili je GDM netaÄŤno "
+"konfigurisan.\n"
+"Molim vas instalirajte Xnest paket ukoliko Ĺľelite koristiti ugnjeĹľdeno "
+"prijavljivanje."
+
+#: gui/gdmcomm.c:479
+#, fuzzy
+msgid "The X server is not available. Gdm may be misconfigured."
+msgstr "X server nije dostupan, vjerovatno gdm nije pravilno iskonfigurisan."
+
+#: gui/gdmcomm.c:482
+msgid ""
+"Trying to set an unknown logout action, or trying to set a logout action "
+"which is not available."
+msgstr ""
+"PokuĹˇavate postaviti nepoznatu odjavnu radnju, ili pokuĹˇavate postaviti "
+"odjavnu radnju koja nije dostupna."
+
+#: gui/gdmcomm.c:485
+msgid "Virtual terminals not supported."
+msgstr "Virtualni terminali nisu podrĹľani."
+
+#: gui/gdmcomm.c:487
+msgid "Trying to change to an invalid virtual terminal number."
+msgstr "PokuĹˇaj promjene neispravnog broja virtualnog terminala."
+
+#: gui/gdmcomm.c:489
+msgid "Trying to update an unsupported configuration key."
+msgstr "PokuĹˇavam nadograditi nepodrĹľan konfiguracijski kljuÄŤ."
+
+#: gui/gdmcomm.c:491
+#, fuzzy
+msgid ""
+"You do not seem to have the authentication needed for this operation.  "
+"Perhaps your .Xauthority file is not set up correctly."
+msgstr ""
+"Izgleda da nemate dozvole potrebne za ovu operaciju.  MoĹľda vaĹˇa ."
+"Xauthority datoteka nije ispravno iskonfigurisana."
+
+#: gui/gdmcomm.c:495
+msgid "Too many messages were sent to gdm and it hung upon us."
+msgstr "Poslano je previĹˇe poruka prema gdm-u, te je prestao raditi."
+
+#: gui/gdmcomm.c:498
+#, fuzzy
+msgid "Unknown error occurred."
+msgstr "Dogodila se nepoznata greĹˇka."
+
+#: gui/gdmflexiserver-xnest.desktop.in.h:1
+msgid "Log in as another user inside a nested window"
+msgstr "Prijavite se kao drugi korisnik unutar ugnijeĹľdenog prozora"
+
+#: gui/gdmflexiserver-xnest.desktop.in.h:2
+msgid "New Login in a Nested Window"
+msgstr "Nova prijava u ugnijeĹľdenom prozoru"
+
+#. markup
+#: gui/gdmflexiserver.c:100
+msgid "Cannot change display"
+msgstr "Ne mogu promijeniti prikaz"
+
+#: gui/gdmflexiserver.c:177
+msgid "Nobody"
+msgstr "Niko"
+
+#: gui/gdmflexiserver.c:212
+#, c-format
+msgid "Display %s on virtual terminal %d"
+msgstr "PrikaĹľi %s na virtualnom terminalu %d"
+
+#: gui/gdmflexiserver.c:217
+#, c-format
+msgid "Nested display %s on virtual terminal %d"
+msgstr "UgnijeĹľÄeni prikaz %s na virtualnom terminalu %d"
+
+#: gui/gdmflexiserver.c:247 gui/gdmlogin.c:2976
+#: gui/greeter/greeter_item_ulist.c:211
+msgid "Username"
+msgstr "KorisniÄŤko ime"
+
+#: gui/gdmflexiserver.c:256
+msgid "Display"
+msgstr "Prikaz"
+
+#: gui/gdmflexiserver.c:310
+msgid "Open Displays"
+msgstr "Otvori prikaze"
+
+#. parent
+#. flags
+#: gui/gdmflexiserver.c:313
+msgid "_Open New Display"
+msgstr "_Otvori nove prikaze"
+
+#: gui/gdmflexiserver.c:315
+msgid "Change to _Existing Display"
+msgstr "Promjeni u postojeÄi _Ekran"
+
+#: gui/gdmflexiserver.c:323
+msgid ""
+"There are some displays already open.  You can select one from the list "
+"below or open a new one."
+msgstr ""
+"Neki prikazi su veÄ otvoreni. MoĹľete odabrati jedan iz popisa ispod ili "
+"otvoriti novi."
+
+#: gui/gdmflexiserver.c:390 gui/gdmflexiserver.c:787
+msgid "Can't lock screen"
+msgstr "Ne mogu zakljuÄŤati prikaz"
+
+#: gui/gdmflexiserver.c:393 gui/gdmflexiserver.c:790
+msgid "Can't disable xscreensaver display hacks"
+msgstr "Ne mogu iskljuÄŤiti xscreensaver prikaze na ekranu"
+
+#: gui/gdmflexiserver.c:548
+msgid "Choose server"
+msgstr "Odaberite server"
+
+#: gui/gdmflexiserver.c:559
+msgid "Choose the X server to start"
+msgstr "Odaberite koji X server Ĺľelite pokrenuti"
+
+#: gui/gdmflexiserver.c:565
+msgid "Standard server"
+msgstr "Standardni server"
+
+#: gui/gdmflexiserver.c:632
+msgid "Send the specified protocol command to gdm"
+msgstr "PoĹˇalji posebnu komandu protokola gdm-u"
+
+#: gui/gdmflexiserver.c:632
+msgid "COMMAND"
+msgstr "KOMANDA"
+
+#: gui/gdmflexiserver.c:633
+msgid "Xnest mode"
+msgstr "NaÄŤin rada Xnesta"
+
+#: gui/gdmflexiserver.c:634
+msgid "Do not lock current screen"
+msgstr "Nemoj zakljuÄŤati trenutni prikaz"
+
+#: gui/gdmflexiserver.c:635
+msgid "Debugging output"
+msgstr "Otklanjaj greĹˇke na izlazu"
+
+#: gui/gdmflexiserver.c:636
+msgid "Authenticate before running --command"
+msgstr "Prijavite se prije pokretanja --komande"
+
+#. markup
+#: gui/gdmflexiserver.c:725
+msgid "You do not seem to have the authentication needed for this operation"
+msgstr "Izgleda da nemate dozvole potrebne za ovu operaciju"
+
+#: gui/gdmflexiserver.c:729
+msgid "Perhaps your .Xauthority file is not set up correctly."
+msgstr "MoĹľda vaĹˇa .Xauthority datoteka nije ispravno konfigurisana."
+
+#. markup
+#: gui/gdmflexiserver.c:753
+msgid "You do not seem to be logged in on the console"
+msgstr "Izgleda da niste prijavljeni u konzoli"
+
+#: gui/gdmflexiserver.c:756
+msgid "Starting a new login only works correctly on the console."
+msgstr "Pokretanje novog prijavljivanja radi ispravno samo u konzoli."
+
+#. markup
+#: gui/gdmflexiserver.c:805
+msgid "Cannot start new display"
+msgstr "Ne moĹľe pokrenuti novi prikaz"
+
+#: gui/gdmflexiserver.desktop.in.h:1
+msgid "Log in as another user without logging out"
+msgstr "Prijavi se kao drugi korisnik bez odjavljivanja"
+
+#: gui/gdmflexiserver.desktop.in.h:2
+msgid "New Login"
+msgstr "Nova prijava"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:53
+#, fuzzy
+msgid "A-M|Afrikaans"
+msgstr "A-M|Armenian"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:55
+msgid "A-M|Albanian"
+msgstr "A-M|Albanski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:57
+msgid "A-M|Amharic"
+msgstr "A-M|Amharski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:59
+msgid "A-M|Arabic (Egypt)"
+msgstr "A-M|Arapski (Egipat)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:61
+msgid "A-M|Arabic (Lebanon)"
+msgstr "A-M|Arapski (Libanon)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:63
+msgid "A-M|Armenian"
+msgstr "A-M|Armenian"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:65
+msgid "A-M|Azerbaijani"
+msgstr "A-M|AzerbejdĹľanski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:67
+msgid "A-M|Basque"
+msgstr "A-M|Baskijski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:69
+msgid "A-M|Belarusian"
+msgstr "A-M|Bjeloruski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:71
+msgid "A-M|Bengali"
+msgstr "A-M|Bengali"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:73
+msgid "A-M|Bengali (India)"
+msgstr "A-M|Bengali (Indija)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:75
+msgid "A-M|Bulgarian"
+msgstr "A-M|Bugarski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:77
+msgid "A-M|Bosnian"
+msgstr "A-M|Bosanski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:79
+msgid "A-M|Catalan"
+msgstr "A-M|Katalanski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:81
+#, fuzzy
+msgid "A-M|Chinese (China Mainland)"
+msgstr "A-M|Kineski (tradicionalni)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:83
+#, fuzzy
+msgid "A-M|Chinese (Hong Kong)"
+msgstr "A-M|Kineski (tradicionalni)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:85
+#, fuzzy
+msgid "A-M|Chinese (Singapore)"
+msgstr "A-M|Kineski (pojednostavljeni)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:87
+#, fuzzy
+msgid "A-M|Chinese (Taiwan)"
+msgstr "A-M|Kineski (tradicionalni)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:89
+msgid "A-M|Croatian"
+msgstr "A-M|Hrvatski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:91
+msgid "A-M|Czech"
+msgstr "A-M|ÄŚeĹˇki"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:93
+msgid "A-M|Danish"
+msgstr "A-M|Danski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:95
+msgid "A-M|Dutch"
+msgstr "N-Z|Nizozemski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:97
+msgid "A-M|English (USA)"
+msgstr "A-M|Engleski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:99
+msgid "A-M|English (Australia)"
+msgstr "A-M|Engleski (Australski)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:101
+msgid "A-M|English (UK)"
+msgstr "A-M|Engleski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:103
+msgid "A-M|English (Canada)"
+msgstr "A-M|Engleski (Kanadski)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:105
+msgid "A-M|English (Ireland)"
+msgstr "A-M|Engleski (Irski)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:107
+msgid "A-M|English (Denmark)"
+msgstr "A-M|Engleski (Danski)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:109
+#, fuzzy
+msgid "A-M|English (South Africa)"
+msgstr "A-M|Engleski (Australski)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:111
+msgid "A-M|Estonian"
+msgstr "A-M|Estonski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:113
+msgid "A-M|Finnish"
+msgstr "A-M|Finski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:115
+msgid "A-M|French"
+msgstr "N-Ĺ |Francuski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:117
+msgid "A-M|French (Belgium)"
+msgstr "N-Ĺ |Francuski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:119
+msgid "A-M|French (Switzerland)"
+msgstr "N-Ĺ |Francuski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:121
+msgid "A-M|Galician"
+msgstr "A-M|Galicijski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:123
+msgid "A-M|German"
+msgstr "A-M|NjemaÄŤki"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:125
+msgid "A-M|German (Austria)"
+msgstr "A-M|NjemaÄŤki (Austrijski)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:127
+msgid "A-M|German (Switzerland)"
+msgstr "A-M|NjemaÄŤki (Ĺ vicarski)"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:129
+msgid "A-M|Greek"
+msgstr "A-M|GrÄŤki"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:131
+msgid "A-M|Gujarati"
+msgstr "A-M|Guharati"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:133 gui/gdmlanguages.c:135
+msgid "A-M|Hebrew"
+msgstr "N-Ĺ |Hebrejski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:137
+msgid "A-M|Hindi"
+msgstr "N-Ĺ |Hindu"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:139
+msgid "A-M|Hungarian"
+msgstr "A-M|MaÄarski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:141
+msgid "A-M|Icelandic"
+msgstr "A-M|Islandski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:143
+msgid "A-M|Indonesian"
+msgstr "A-M|Indonezijski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:145
+msgid "A-M|Interlingua"
+msgstr "A-M|ViĹˇejeziÄŤki"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:147
+msgid "A-M|Irish"
+msgstr "A-M|Irski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:149
+msgid "A-M|Italian"
+msgstr "A-M|talijanski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:151
+msgid "A-M|Japanese"
+msgstr "A-M|japanski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:153
+msgid "A-M|Kannada"
+msgstr "A-M|Kanadski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:156
+#, fuzzy
+msgid "A-M|Kinyarwanda"
+msgstr "A-M|Kanadski"
+
+#: gui/gdmlanguages.c:157
+msgid "A-M|Korean"
+msgstr "A-M|Korejski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:159
+msgid "A-M|Latvian"
+msgstr "A-M|Latvijski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:161
+msgid "A-M|Lithuanian"
+msgstr "A-M|Litvanski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:163
+msgid "A-M|Macedonian"
+msgstr "A-M|Makedonski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:165
+msgid "A-M|Malay"
+msgstr "A-M|Malajski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:167
+msgid "A-M|Malayalam"
+msgstr "A-M|Malajamski"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:169
+msgid "A-M|Marathi"
+msgstr "A-M|Marati"
+
+#. Note translate the A-M to the A-M you used in the group label
+#: gui/gdmlanguages.c:171
+msgid "A-M|Mongolian"
+msgstr "A-M|Mongolski"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:173
+msgid "N-Z|Northern Sotho"
+msgstr ""
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:175
+msgid "N-Z|Norwegian (bokmal)"
+msgstr "N-Z|NorveĹˇki (bokmal)"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:177
+msgid "N-Z|Norwegian (nynorsk)"
+msgstr "N-Z|NorveĹˇki (nynorsk)"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:179
+msgid "N-Z|Oriya"
+msgstr "N-Z|Orija"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:181
+msgid "N-Z|Panjabi"
+msgstr "N-Z|PandĹľabi"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:183
+msgid "N-Z|Persian"
+msgstr "N-Z|Persijski"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:185
+msgid "N-Z|Polish"
+msgstr "N-Z|Poljski"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:187
+msgid "N-Z|Portuguese"
+msgstr "N-Z|Portugalski"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:189
+msgid "N-Z|Portuguese (Brazilian)"
+msgstr "N-Z|Portugalski (Brazilski)"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:191
+msgid "N-Z|Romanian"
+msgstr "N-Z|Rumunski"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:193
+msgid "N-Z|Russian"
+msgstr "N-Z|Ruski"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:195 gui/gdmlanguages.c:197
+msgid "N-Z|Serbian"
+msgstr "N-Z|Srpski"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:199
+msgid "N-Z|Serbian (Latin)"
+msgstr "N-Z|Srpski (Latinica)"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:201
+msgid "N-Z|Serbian (Jekavian)"
+msgstr "N-Z|Srpski (ÄŚirilica)"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:203
+msgid "N-Z|Slovak"
+msgstr "N-Z|SlovaÄŤki"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:205
+msgid "N-Z|Slovenian"
+msgstr "N-Z|Slovenski"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:207
+msgid "N-Z|Spanish"
+msgstr "N-Z|Ĺ panski"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:209
+msgid "N-Z|Spanish (Mexico)"
+msgstr "N-Z|Ĺ panski (Meksiko)"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:211
+msgid "N-Z|Swedish"
+msgstr "N-Z|Ĺ vedski"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:213
+msgid "N-Z|Swedish (Finland)"
+msgstr "N-Z|Ĺ vedski (Finska)"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:215
+msgid "N-Z|Tamil"
+msgstr "N-Z|Tamil"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:217
+msgid "N-Z|Telugu"
+msgstr "N-Z|Telugu"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:219
+msgid "N-Z|Thai"
+msgstr "N-Z|Tajlandski"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:221
+msgid "N-Z|Turkish"
+msgstr "N-Z|Turski"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:223
+msgid "N-Z|Ukrainian"
+msgstr "N-Z|Ukrajinski"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:225
+msgid "N-Z|Vietnamese"
+msgstr "N-Z|Vijetnamski"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:227
+msgid "N-Z|Walloon"
+msgstr "N-Z|Valun"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:229
+msgid "N-Z|Welsh"
+msgstr "N-Z|VelĹˇki"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:231
+msgid "N-Z|Yiddish"
+msgstr "N-Z|jidiĹˇ"
+
+#. Note translate the N-Z to the N-Z you used in the group label
+#: gui/gdmlanguages.c:233
+#, fuzzy
+msgid "N-Z|Zulu"
+msgstr "N-Z|Telugu"
+
+#. This is the POSIX/C locale for english, should really be in Other
+#: gui/gdmlanguages.c:235
+msgid "Other|POSIX/C English"
+msgstr "Ostali|POSIX/C Engleski"
+
+#. This should be the same as in the front of the language strings
+#. * else the languages will appear in the "Other" submenu
+#: gui/gdmlanguages.c:419
+msgid "A-M"
+msgstr "A-M"
+
+#. This should be the same as in the front of the language strings
+#. * else the languages will appear in the "Other" submenu
+#: gui/gdmlanguages.c:427
+msgid "N-Z"
+msgstr "N-Z"
+
+#: gui/gdmlogin.c:415
+#, fuzzy
+msgid "Cannot start background program"
+msgstr "Ne mogu pokrenuti konzolu u sluÄŤaju pada"
+
+#: gui/gdmlogin.c:416
+#, fuzzy, c-format
+msgid "Cannot start program '%s': %s."
+msgstr "Ne mogu zapisati u %s: %s"
+
+#: gui/gdmlogin.c:490
+#, c-format
+msgid "User %s will login in %d seconds"
+msgstr "Korisnik %s Äe se prijaviti na sistem za %d sekundi"
+
+#: gui/gdmlogin.c:494 gui/greeter/greeter_parser.c:1107
+#, fuzzy, c-format
+msgid "User %s will login in %d second"
+msgid_plural "User %s will login in %d seconds"
+msgstr[0] "Korisnik %s Äe se prijaviti na sistem za %d sekundi"
+msgstr[1] "Korisnik %s Äe se prijaviti na sistem za %d sekundi"
+
+#: gui/gdmlogin.c:722
+#, c-format
+msgid "%s: String too long!"
+msgstr "%s: Niz znakova je predug!"
+
+#: gui/gdmlogin.c:724
+#, c-format
+msgid "%sWelcome to %s%s"
+msgstr "%sDobrodoĹˇli na %s%s"
+
+#: gui/gdmlogin.c:809 gui/greeter/greeter_system.c:63
+#, fuzzy
+msgid "Are you sure you want to restart the machine?"
+msgstr "Jeste li sigurni da Ĺľelite ponovo pokrenuti raÄŤunar?"
+
+#. markup
+#: gui/gdmlogin.c:811 gui/gdmlogin.c:2839
+#, fuzzy
+msgid "_Restart"
+msgstr "Ponovo pokreni"
+
+#: gui/gdmlogin.c:823 gui/greeter/greeter_system.c:76
+msgid "Are you sure you want to shut down the machine?"
+msgstr "Jeste li sigurni da Ĺľelite ugasiti raÄŤunar?"
+
+#. markup
+#: gui/gdmlogin.c:825 gui/gdmlogin.c:2852 gui/greeter/greeter_parser.c:1077
+#: gui/greeter/greeter_system.c:77 gui/greeter/greeter_system.c:198
+msgid "Shut _Down"
+msgstr "_Ugasi"
+
+#: gui/gdmlogin.c:845 gui/greeter/greeter_system.c:88
+msgid "Are you sure you want to suspend the machine?"
+msgstr "Jeste li sigurni da Ĺľelite privremeno zaustaviti raÄŤunar?"
+
+#. markup
+#: gui/gdmlogin.c:847 gui/gdmlogin.c:2866 gui/greeter/greeter_system.c:89
+msgid "_Suspend"
+msgstr "_Odgodi"
+
+#: gui/gdmlogin.c:974 gui/greeter/greeter.c:276
+msgid "TimedLoginDelay was less than 5.  I'll just use 5."
+msgstr "TimedLoginDelay je manje od 5. Koristit Äe 5."
+
+#: gui/gdmlogin.c:1075 gui/greeter/greeter_session.c:119
+#, c-format
+msgid ""
+"Your preferred session type %s is not installed on this machine.\n"
+"Do you wish to make %s the default for future sessions?"
+msgstr ""
+"VaĹˇ uobiÄŤajni tip sesije %s nije instaliran na raÄŤunaru.\n"
+"Ĺ˝elite li konfigurisati %s kao uobiÄŤajno za sljedeÄe sesije?"
+
+#. markup
+#: gui/gdmlogin.c:1082 gui/gdmlogin.c:1110 gui/gdmlogin.c:1185
+#: gui/greeter/greeter_action_language.c:161 gui/greeter/greeter_session.c:125
+#: gui/greeter/greeter_session.c:155
+msgid "Make _Default"
+msgstr "OznaÄŤi kao _UobiÄŤajno"
+
+#: gui/gdmlogin.c:1082 gui/greeter/greeter_session.c:125
+msgid "Just _Log In"
+msgstr "Samo se _prijavi"
+
+#. never_encoding
+#. no_group
+#. untranslated
+#. markup
+#: gui/gdmlogin.c:1101 gui/gdmlogin.c:1179
+#: gui/greeter/greeter_action_language.c:155 gui/greeter/greeter_session.c:147
+#, c-format
+msgid ""
+"You have chosen %s for this session, but your default setting is %s.\n"
+"Do you wish to make %s the default for future sessions?"
+msgstr ""
+"Izabrali ste %s za ovu sesiju, dok je vaĹˇe uobiÄŤajna konfiguracija %s.\n"
+"Ĺ˝elite li podesiti da %s bude vaĹˇa uobiÄŤajna sesija ubuduÄe?"
+
+#: gui/gdmlogin.c:1110 gui/gdmlogin.c:1185
+#: gui/greeter/greeter_action_language.c:161 gui/greeter/greeter_session.c:155
+msgid "Just For _This Session"
+msgstr "Samo za _ovu sesiju"
+
+#: gui/gdmlogin.c:1120 gui/greeter/greeter_session.c:168
+#, c-format
+msgid ""
+"You have chosen %s for this session.\n"
+"If you wish to make %s the default for future sessions,\n"
+"run the 'switchdesk' utility\n"
+"(System->Desktop Switching Tool from the panel menu)."
+msgstr ""
+"Izabrali ste %s za ovu sesiju.\n"
+"Ako Ĺľelite iskonfigurisati %s kao uobiÄŤajno za buduÄe sesije,\n"
+"pokrenite \"switchdesk\" alat\n"
+"(\"Sistem->Alat za promjenu radnog okruĹľenja\" iz menija na panelu)."
+
+#: gui/gdmlogin.c:1161 gui/gdmlogin.c:1170
+#: gui/greeter/greeter_action_language.c:71
+#: gui/greeter/greeter_action_language.c:139
+#: gui/greeter/greeter_action_language.c:147
+msgid "System Default"
+msgstr "UobiÄŤajni sistem"
+
+#: gui/gdmlogin.c:1295 gui/gdmlogin.c:1309 gui/gdmlogin.c:1939
+#: gui/gdmlogin.c:2445 gui/gdmlogin.c:3082
+msgid "_Username:"
+msgstr "_KorisniÄŤko ime:"
+
+#: gui/gdmlogin.c:1383
+#, c-format
+msgid "%s session selected"
+msgstr "Izabrana je %s sesija"
+
+#: gui/gdmlogin.c:1404 gui/gdmlogin.c:1531 gui/greeter/greeter_session.c:263
+msgid "_Last"
+msgstr "_Zadnji"
+
+#: gui/gdmlogin.c:1415 gui/greeter/greeter_session.c:269
+msgid "Log in using the session that you have used last time you logged in"
+msgstr ""
+"Prijavi se koristeÄi sesiju koju ste koristili prilikom zadnjeg "
+"prijavljivanja"
+
+#. never_encoding
+#. no_group
+#. untranslated
+#. makrup
+#: gui/gdmlogin.c:1496
+#, c-format
+msgid "%s language selected"
+msgstr "Izabran je %s jezik"
+
+#: gui/gdmlogin.c:1542
+msgid "Log in using the language that you have used last time you logged in"
+msgstr ""
+"Prijavite se koristeÄi jezik koji ste koristili prilikom zadnjeg "
+"prijavljivanja"
+
+#: gui/gdmlogin.c:1546
+msgid "_System Default"
+msgstr "_UobiÄŤajni sistem"
+
+#: gui/gdmlogin.c:1557
+msgid "Log in using the default system language"
+msgstr "Prijavite se koristeÄi uobiÄŤajni jezik sistema"
+
+#: gui/gdmlogin.c:1581
+msgid "_Other"
+msgstr "_Ostalo"
+
+#: gui/gdmlogin.c:1971
+msgid "_Password:"
+msgstr "_Ĺ ifra:"
+
+#. markup
+#. translators:  This is a nice and evil eggie text, translate
+#. * to your favourite currency
+#: gui/gdmlogin.c:2204 gui/greeter/greeter.c:532
+msgid "Please insert 25 cents to log in."
+msgstr "Molim Vas ubacite 25 centi da se prijavite."
+
+#: gui/gdmlogin.c:2566
+msgid "GNOME Desktop Manager"
+msgstr "Radno okruĹľenje GNOME"
+
+#: gui/gdmlogin.c:2592 gui/greeter/greeter_item.c:157
+msgid "%a %b %d, %H:%M"
+msgstr "%a %b %d, %H:%M"
+
+#: gui/gdmlogin.c:2594 gui/greeter/greeter_item.c:161
+msgid "%a %b %d, %l:%M %p"
+msgstr "%a %b %d, %l:%M %p"
+
+#: gui/gdmlogin.c:2643
+msgid "Finger"
+msgstr "Finger"
+
+#: gui/gdmlogin.c:2747
+msgid "GDM Login"
+msgstr "GDM Prijava"
+
+#: gui/gdmlogin.c:2790 gui/greeter/greeter_parser.c:1057
+msgid "_Session"
+msgstr "_Sesija"
+
+#: gui/gdmlogin.c:2797 gui/greeter/greeter_parser.c:1052
+msgid "_Language"
+msgstr "_Jezik"
+
+#: gui/gdmlogin.c:2809 gui/greeter/greeter_system.c:152
+msgid "_XDMCP Chooser..."
+msgstr "_XDMCP izbornik..."
+
+#: gui/gdmlogin.c:2816 gui/greeter/greeter_system.c:159
+#: gui/greeter/greeter_system.c:349
+msgid ""
+"Run an XDMCP chooser which will allow you to log into available remote "
+"machines, if there are any."
+msgstr ""
+"Pokreni XDMCP izbornik koji omoguÄuje prijave na dostupne udaljene "
+"raÄŤunare, ako uopÄe takvih ima."
+
+#: gui/gdmlogin.c:2825 gui/greeter/greeter_system.c:167
+msgid "_Configure Login Manager..."
+msgstr "_Konfiguracija upravitelja prijavom..."
+
+#: gui/gdmlogin.c:2832 gui/greeter/greeter_system.c:174
+#: gui/greeter/greeter_system.c:369
+msgid ""
+"Configure GDM (this login manager). This will require the root password."
+msgstr ""
+"KonfiguriĹˇi GDM (ovaj upravitelj prijavljivanja). Ovo Äe zahtijevati Ĺˇifru "
+"root korisnika"
+
+#: gui/gdmlogin.c:2846
+#, fuzzy
+msgid "Restart your computer"
+msgstr "Ponovo pokreni raÄŤunar"
+
+#: gui/gdmlogin.c:2859 gui/greeter/greeter_system.c:205
+msgid "Shut down the system so that you may safely turn off the computer."
+msgstr "GaĹˇenje VaĹˇeg raÄŤunara kako bi ga sigurno mogli iskljuÄŤiti."
+
+#: gui/gdmlogin.c:2873 gui/greeter/greeter_system.c:218
+msgid "Suspend your computer"
+msgstr "Zaustavite rad VaĹˇeg raÄŤunara"
+
+#: gui/gdmlogin.c:2879 gui/greeter/greeter_parser.c:1062
+msgid "_Actions"
+msgstr "_Akcije"
+
+#: gui/gdmlogin.c:2888
+msgid "_Theme"
+msgstr "_Tema"
+
+#: gui/gdmlogin.c:2899 gui/greeter/greeter_canvas_item.c:165
+#: gui/greeter/greeter_parser.c:1072
+msgid "_Quit"
+msgstr "_Izlaz"
+
+#: gui/gdmlogin.c:2901 gui/greeter/greeter_canvas_item.c:167
+#: gui/greeter/greeter_parser.c:1067
+msgid "D_isconnect"
+msgstr "_Prekini vezu"
+
+#: gui/gdmlogin.c:2969 gui/greeter/greeter_item_ulist.c:204
+msgid "Icon"
+msgstr "Slika"
+
+#. markup
+#: gui/gdmlogin.c:3622 gui/gdmlogin.c:3653 gui/gdmlogin.c:3697
+#: gui/greeter/greeter.c:765 gui/greeter/greeter.c:797
+#: gui/greeter/greeter.c:842
+msgid "Cannot start the greeter"
+msgstr "Ne moĹľe prikazati dobrodoĹˇlicu"
+
+#: gui/gdmlogin.c:3623 gui/gdmlogin.c:3654
+#, fuzzy, c-format
+msgid ""
+"The greeter version (%s) does not match the daemon version.  You have "
+"probably just upgraded gdm.  Please restart the gdm daemon or the computer."
+msgstr ""
+"Verzija programa za dobrodoĹˇlicu (%s) ne odgovara verziji programa. "
+"Vjerovatno ste upravo preĹˇli na novu verziju GDM-a. Molim ponovo pokrenite "
+"GDM program ili ponovo pokrenite raÄŤunar."
+
+#: gui/gdmlogin.c:3660 gui/greeter/greeter.c:849
+msgid "Restart"
+msgstr "Ponovo pokreni"
+
+#: gui/gdmlogin.c:3698
+#, fuzzy, c-format
+msgid ""
+"The greeter version (%s) does not match the daemon version (%s).  You have "
+"probably just upgraded gdm.  Please restart the gdm daemon or the computer."
+msgstr ""
+"Verzija programa za dobrodoĹˇlicu (%s) ne odgovara verziji programa (%s). "
+"Vjerojatno ste upravo preĹˇli na novu verziju GDM-a. Molim ponovo pokrenite "
+"gdm program ili ponovo pokrenite raÄŤunar."
+
+#: gui/gdmlogin.c:3704
+#, fuzzy
+msgid "Restart gdm"
+msgstr "Ponovo pokreni"
+
+#: gui/gdmlogin.c:3706
+#, fuzzy
+msgid "Restart computer"
+msgstr "Ponovo pokreni raÄŤunar"
+
+#: gui/gdmlogin.c:3736
+#, c-format
+msgid "Can't open DefaultImage: %s. Suspending face browser!"
+msgstr "Ne mogu otvoriti uobiÄŤajnu sliku: %s. IskljuÄŤujem biranje lica!"
+
+#. markup
+#: gui/gdmlogin.c:3894 gui/greeter/greeter.c:1512
+msgid "Session directory is missing"
+msgstr "Nedostaje direktorij sa sesijama"
+
+#: gui/gdmlogin.c:3896 gui/greeter/greeter.c:1514
+msgid ""
+"Your session directory is missing or empty!  There are two available "
+"sessions you can use, but you should log in and correct the gdm "
+"configuration."
+msgstr ""
+"VaĹˇ direktorij sa sesijama nedostaje ili je prazan!  Postoje dvije dostupne "
+"sesije koje moĹľete koristiti, ali se trebate ipak prijaviti i ispraviti "
+"problem u GDM konfiguraciji."
+
+#. markup
+#: gui/gdmlogin.c:3920 gui/greeter/greeter.c:1539
+msgid "Configuration is not correct"
+msgstr "Konfiguracija nije ispravna"
+
+#: gui/gdmlogin.c:3922 gui/greeter/greeter.c:1541
+#, fuzzy
+msgid ""
+"The configuration file contains an invalid command line for the login "
+"dialog, so running the default command.  Please fix your configuration."
+msgstr ""
+"Datoteka sa konfiguracijom sadrĹľi neispravne komande za prijavni dijalog, "
+"te sam pokrenuo uobiÄŤajne komande. Molim vas ispravite konfiguraciju."
+
+#. markup
+#: gui/gdmlogin.c:3947 gui/greeter/greeter.c:1568
+msgid "No configuration was found"
+msgstr "Konfiguracija nije pronaÄena"
+
+#: gui/gdmlogin.c:3949 gui/greeter/greeter.c:1570
+msgid ""
+"The configuration was not found.  GDM is using defaults to run this "
+"session.  You should log in and create a configuration file with the GDM "
+"configuration program."
+msgstr ""
+"Nije pronaÄena konfiguracija. GDM koristi uobiÄŤajnu konfiguraciju za "
+"pokretanje ove sesije. Trebate se prijaviti i napraviti datoteku sa "
+"konfiguracijom uz pomoÄ GDM programa za postavljanje konfiguracije."
+
+#: gui/gdmphotosetup.c:180 gui/gdmsetup.c:1615 gui/gdmsetup.c:2243
+#, fuzzy
+msgid "Open File"
+msgstr "Otvori prikaze"
+
+#: gui/gdmphotosetup.c:198 gui/gdmsetup.c:1630
+msgid "PNG and JPEG"
+msgstr ""
+
+#. markup
+#: gui/gdmphotosetup.c:266
+msgid "The face browser is not configured"
+msgstr "Pregledavanje lica nije iskonfigurisano"
+
+#: gui/gdmphotosetup.c:269
+msgid ""
+"The face browser is not configured in the GDM configuration.  Please ask "
+"your system administrator to enable it in the GDM configurator program."
+msgstr ""
+"Nije pronaÄena konfiguracija. GDM koristi uobiÄŤajnu konfiguraciju za "
+"pokretanje ove sesije. Trebate se prijaviti i napraviti datoteku sa "
+"konfiguracijom uz pomoÄ GDM programa za postavljanje konfiguracije."
+
+#: gui/gdmphotosetup.c:281 gui/gdmphotosetup.desktop.in.h:2
+msgid "Login Photo"
+msgstr "Slika za prijavu"
+
+#: gui/gdmphotosetup.c:291
+msgid "Select a photograph to show in the facebrowser:"
+msgstr "Izaberite sliku koja Äe biti prikazana u biraÄŤu lica:"
+
+#: gui/gdmphotosetup.c:317
+#, fuzzy
+msgid "_Browse"
+msgstr "PotraĹľi"
+
+#. markup
+#: gui/gdmphotosetup.c:350
+msgid "No picture selected."
+msgstr "Nije oznaÄŤena nijedna slika."
+
+#. markup
+#: gui/gdmphotosetup.c:374
+msgid "Cannot open file"
+msgstr "Ne mogu otvoriti datoteku"
+
+#: gui/gdmphotosetup.c:375
+#, fuzzy, c-format
+msgid "File %s cannot be opened for writing\n"
+msgstr ""
+"Datoteka %s ne moĹľe biti otvorena za pisanje\n"
+"GreĹˇka: %s"
+
+#: gui/gdmphotosetup.desktop.in.h:1
+msgid ""
+"Change the picture that will show in the GDM (login manager) face browser"
+msgstr ""
+"Promijenite sliku koja se prikazuje u GDM-ovom (upravitelj prijava) biraÄŤu "
+"lica"
+
+#. markup
+#: gui/gdmsetup.c:208
+#, fuzzy
+msgid ""
+"An error occurred while trying to contact the login screens.  Not all "
+"updates may have taken effect."
+msgstr ""
+"Dogodila se greĹˇka prilikom pokuĹˇaja kontaktiranja ekrana za prijavu. Neke "
+"nadogradnje nisu imale efekta."
+
+#. markup
+#: gui/gdmsetup.c:868
+msgid ""
+"Autologin or timed login to the superuser (root) account is not allowed."
+msgstr ""
+"Nije dozvoljena automatska prijava ili vremenska prijava za korisnika root."
+
+#: gui/gdmsetup.c:2087 gui/gdmsetup.c:2127 gui/gdmsetup.c:2342
+#: gui/gdmsetup.c:2352 gui/gdmsetup.c:2362
+msgid "None"
+msgstr ""
+
+#: gui/gdmsetup.c:2251
+msgid "All files"
+msgstr ""
+
+#: gui/gdmsetup.c:3000
+msgid "Archive is not of a subdirectory"
+msgstr "U arhivi ne postoji poddirektorij"
+
+#: gui/gdmsetup.c:3008
+msgid "Archive is not of a single subdirectory"
+msgstr "U arhivi ne postoji jedan poddirektorij"
+
+#: gui/gdmsetup.c:3032 gui/gdmsetup.c:3110
+msgid "File not a tar.gz or tar archive"
+msgstr "Datoteka nije tar.gz ili tar arhiva"
+
+#: gui/gdmsetup.c:3034
+msgid "Archive does not include a GdmGreeterTheme.info file"
+msgstr "Arhiva nema GdmGreeterTheme.info datoteku"
+
+#: gui/gdmsetup.c:3056
+msgid "File does not exist"
+msgstr "Datoteka ne postoji"
+
+#. markup
+#: gui/gdmsetup.c:3171
+msgid "No file selected"
+msgstr "Nije odabrana nijedna datoteka"
+
+#. markup
+#: gui/gdmsetup.c:3199
+msgid "Not a theme archive"
+msgstr "Nije arhiva sa temom"
+
+#: gui/gdmsetup.c:3200
+#, c-format
+msgid "Details: %s"
+msgstr "Detalji: %s"
+
+#. FIXME: if exists already perhaps we could also have an
+#. * option to change the dir name
+#: gui/gdmsetup.c:3218
+#, fuzzy, c-format
+msgid ""
+"Theme directory '%s' seems to be already installed. Install again anyway?"
+msgstr ""
+"ÄŚini se da je veÄ instaliran direktorij s temom \"%s\", da ga instaliram "
+"ponovo?"
+
+#. markup
+#: gui/gdmsetup.c:3304
+#, fuzzy
+msgid "Some error occurred when installing the theme"
+msgstr "Dogodila se greĹˇka prilikom instaliranja teme"
+
+#: gui/gdmsetup.c:3344
+msgid "Select new theme archive to install"
+msgstr "Odaberite arhivu teme koju Ĺľelite instalirati"
+
+#: gui/gdmsetup.c:3348
+msgid "_Install"
+msgstr "_Instaliraj"
+
+#: gui/gdmsetup.c:3416
+#, c-format
+msgid "Do you really wish to remove theme '%s' from the system?"
+msgstr "Da li zaista Ĺľelite obrisati temu \"%s\" sa sistema?"
+
+#: gui/gdmsetup.c:3434
+#, fuzzy
+msgid "_Remove Theme"
+msgstr "Uda_ljeni:"
+
+#. This is the temporary help dialog
+#: gui/gdmsetup.c:4187
+#, fuzzy, c-format
+msgid ""
+"This configuration window changes settings for the GDM daemon, which is the "
+"graphical login screen for GNOME.  Changes that you make will take effect "
+"immediately.\n"
+"\n"
+"Note that not all configuration options are listed here.  You may want to "
+"edit %s if you cannot find what you are looking for.\n"
+"\n"
+"For complete documentation see the GNOME help browser under the \"Desktop\" "
+"category."
+msgstr ""
+"Ovaj prozor za konfiguraciju mijenja konfiguraciju GDM servisa, koji je "
+"grafiÄŤki upravitelj prijave za GNOME.  Promjene koje napravite Äe odmah "
+"uzeti maha.\n"
+"\n"
+"Obratite paĹľnju da ovdje nisu navedene sve opcije konfiguracije.  MoĹľda "
+"Äete htjeti promijeniti %s ako ne moĹľete naÄi ono Ĺˇto traĹľite.\n"
+"\n"
+"Za potpuna uputstva, pogledajte GNOME-ov preglednik pomoÄi u kategoriji "
+"GNOME/System."
+
+#. markup
+#: gui/gdmsetup.c:4613
+msgid "You must be the superuser (root) to configure GDM."
+msgstr "Morate biti superkorisnik (root) kako biste konfigurisali GDM."
+
+#. EOF
+#: gui/gdmsetup.desktop.in.h:1
+#, fuzzy
+msgid "Configure the login screen (GNOME Display Manager)"
+msgstr "Konfi_guracija upravitelja prijavom"
+
+#: gui/gdmsetup.desktop.in.h:2 gui/gdmsetup.glade.h:52
+msgid "Login Screen Setup"
+msgstr "PodeĹˇavanje prikaza za prijavu"
+
+#: gui/gdmsetup.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: gui/gdmsetup.glade.h:2
+#, fuzzy
+msgid "     "
+msgstr "    "
+
+#: gui/gdmsetup.glade.h:4
+msgid "<"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:5
+msgid "<b>Server Settings</b>"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:6
+msgid "<b>Servers to Start</b>"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:7
+msgid ""
+"<b>WARNING:</b> Placing values in this section that your Xserver does not "
+"support will stop your Xserver\n"
+"from restarting (effectively not allowing this configuration program to "
+"run), BE CAREFUL!"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:9
+msgid ">"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:10
+msgid "Add/Modify Server"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:11
+#, fuzzy
+msgid "Allow _configuration from the login screen"
+msgstr "Dozvoli k_onfiguraciju sa prikaza za prijavljivanje"
+
+#: gui/gdmsetup.glade.h:12
+msgid "Allow _root to login with GDM"
+msgstr "Dozvoli _root korisniku prijavu sa GDM"
+
+#: gui/gdmsetup.glade.h:13
+msgid "Allow remote _timed logins"
+msgstr "Dozvoli _vremenski odreÄena prijavljivanja sa udaljenog raÄŤunara"
+
+#: gui/gdmsetup.glade.h:14
+msgid "Allow root to login r_emotely with GDM"
+msgstr "Dozvoli root korisniku da se prijavi sa u_daljenog raÄŤunara sa GDM"
+
+#: gui/gdmsetup.glade.h:15
+#, fuzzy
+msgid "Allow running _XDMCP chooser from the login screen"
+msgstr "Doz_voli pokretanje XDMCP izbornika sa prijavnog prikaza"
+
+#: gui/gdmsetup.glade.h:16
+msgid "Allow theme selection in _GTK+ Greeter."
+msgstr ""
+
+#: gui/gdmsetup.glade.h:17
+#, fuzzy
+msgid ""
+"Always _disallow TCP connections to X server (disables all remote "
+"connections)"
+msgstr "Nikad ne dozvoli TCP veze na _X server (onemoguÄava sve udaljene veze)"
+
+#: gui/gdmsetup.glade.h:18
+msgid "Always use 24 hour cloc_k format"
+msgstr "Uvijek koristi 24 sata za z_apis "
+
+#: gui/gdmsetup.glade.h:19
+msgid "Apply"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:20
+msgid "Author:"
+msgstr "Autor:"
+
+#: gui/gdmsetup.glade.h:21
+msgid "Automatic Login"
+msgstr "Automatsko prijavljivanje (login)"
+
+#: gui/gdmsetup.glade.h:22
+msgid "Background"
+msgstr "Pozadina"
+
+#: gui/gdmsetup.glade.h:23
+msgid "Browse"
+msgstr "PotraĹľi"
+
+#: gui/gdmsetup.glade.h:24
+#, fuzzy
+msgid "Choose network computer to connect to."
+msgstr "Odaberite _raÄŤunar na koji se Ĺľelite spojiti:"
+
+#: gui/gdmsetup.glade.h:25
+#, fuzzy
+msgid "Chooser"
+msgstr "Odaberite server"
+
+#: gui/gdmsetup.glade.h:26
+msgid "Color Depth:"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:27
+msgid "Command:"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:28
+msgid "Copyright:"
+msgstr "Copyright:"
+
+#: gui/gdmsetup.glade.h:29
+msgid "Create Server Definition"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:30
+#, fuzzy
+msgid "Delete"
+msgstr "_ObriĹˇi temu"
+
+#: gui/gdmsetup.glade.h:31
+msgid "Delete Server Definition"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:32
+msgid "Description:"
+msgstr "Opis:"
+
+#: gui/gdmsetup.glade.h:33
+msgid "Displays per _host:"
+msgstr "Zaslona po _raÄŤunaru:"
+
+#: gui/gdmsetup.glade.h:34
+msgid "Enable _XDMCP"
+msgstr "OmoguÄi _XDMCP"
+
+#: gui/gdmsetup.glade.h:35
+msgid "Enable _accessibility modules"
+msgstr "OmoguÄi module _dostupnosti"
+
+#: gui/gdmsetup.glade.h:36
+msgid "Enable debu_g messages to system log"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:37
+msgid "Exclude"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:38
+msgid "Flexible"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:39
+msgid ""
+"GTK+ Greeter\n"
+"Themed Greeter"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:41
+msgid ""
+"GTK+ Greeter\n"
+"Themed Greeter\n"
+"Disabled"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:44
+msgid "Greeter"
+msgstr "Pozdravni ekran"
+
+#: gui/gdmsetup.glade.h:45
+msgid "Handled"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:46
+msgid "Honour _indirect requests"
+msgstr "Obradi _indirektne zahtjeve"
+
+#: gui/gdmsetup.glade.h:47
+msgid "Include"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:48
+msgid "Is a login attempt handled by this machine?"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:49
+msgid "L_ocal: "
+msgstr "L_okalni:"
+
+#: gui/gdmsetup.glade.h:50
+msgid "Listen on _UDP port: "
+msgstr "SluĹˇaj na _UDP portu:"
+
+#: gui/gdmsetup.glade.h:51
+#, fuzzy
+msgid "Login Greeter."
+msgstr "Pozdravni ekran"
+
+#: gui/gdmsetup.glade.h:53
+#, fuzzy
+msgid "Login a _user automatically after a specified number of seconds"
+msgstr "Prijavi korisnika automa_tski nakon odreÄenog broja sekundi"
+
+#: gui/gdmsetup.glade.h:54
+msgid "Logo"
+msgstr "Logo"
+
+#: gui/gdmsetup.glade.h:55
+msgid "Make a _sound after a failed login attempt"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:56
+msgid "Make a _sound after a successful login attempt"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:57
+msgid "Make a _sound when login window is ready"
+msgstr "Napravi _zvuk kada je spreman prozor za prijavu"
+
+#: gui/gdmsetup.glade.h:58
+msgid "Max p_ending indirect requests:"
+msgstr "Maksimalan broj indirektnih odloĹľ_enih zahtjeva:"
+
+#: gui/gdmsetup.glade.h:59
+msgid "Maximum _pending requests:"
+msgstr "Maksimalan broj _odloĹľenih zahtjeva:"
+
+#: gui/gdmsetup.glade.h:60
+msgid "Maximum _remote sessions:"
+msgstr "Maksimalan broj uda_ljenih sesija:"
+
+#: gui/gdmsetup.glade.h:61
+msgid "Maximum _wait time:"
+msgstr "Maksimalno _vrijeme ÄŤekanja:"
+
+#: gui/gdmsetup.glade.h:62
+msgid "Maximum indirect w_ait time:"
+msgstr "Maksimalno vrijeme i_ndirektnog ÄŤekanja:"
+
+#: gui/gdmsetup.glade.h:63
+#, fuzzy
+msgid "No Logo"
+msgstr "Logo"
+
+#: gui/gdmsetup.glade.h:64
+#, fuzzy
+msgid "No Sound"
+msgstr "_Bez pozadine"
+
+#: gui/gdmsetup.glade.h:65
+msgid ""
+"No XDMCP support in the binary.  To enable XDMCP support you must recompile "
+"GDM with the XDMCP libraries."
+msgstr ""
+"Nema XDMCP podrĹˇke u programu. Da biste omoguÄili XDMCP podrĹˇku morate "
+"ponovo kompajlirati GDM sa XDMCP bibliotekama."
+
+#: gui/gdmsetup.glade.h:66
+msgid "No screenshot available"
+msgstr "Nije dostupna slika prikaza"
+
+#: gui/gdmsetup.glade.h:67
+msgid ""
+"Note: For settings to take effect, the gdm service will require a restart."
+msgstr ""
+
+#: gui/gdmsetup.glade.h:68
+msgid ""
+"Only One Theme\n"
+"Random Theme"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:70
+msgid "Options"
+msgstr "Opcije"
+
+#: gui/gdmsetup.glade.h:71
+msgid "Pick a color"
+msgstr "Odabir boje"
+
+#: gui/gdmsetup.glade.h:72
+msgid "Pin_g interval (seconds):"
+msgstr "Interval pin_g-a (u sekundama):"
+
+#: gui/gdmsetup.glade.h:73
+msgid "Ping interval (seconds):"
+msgstr "Interval ping-a (u sekundama):"
+
+#: gui/gdmsetup.glade.h:74
+msgid "Preview:"
+msgstr "Pregled:"
+
+#: gui/gdmsetup.glade.h:76
+#, fuzzy, no-c-format
+msgid "Re_mote welcome string (%n = hostname): "
+msgstr "_Udaljeni pozdravna reÄŤenica:"
+
+#: gui/gdmsetup.glade.h:77
+msgid "Refresh Rate:"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:78
+#, fuzzy
+msgid "Remove Server"
+msgstr "Odaberite server"
+
+#: gui/gdmsetup.glade.h:79
+#, fuzzy
+msgid "Resolution:"
+msgstr "Opis:"
+
+#: gui/gdmsetup.glade.h:80
+#, fuzzy
+msgid "Retry delay (_seconds):"
+msgstr "_Period prije ponovljenog pokuĹˇaja (u sekundama):"
+
+#: gui/gdmsetup.glade.h:81
+msgid "Server Definition to Modify:"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:82
+msgid "Server Name:"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:83
+msgid "Show _actions menu"
+msgstr "PrikaĹľi izbornik sa _akcijama"
+
+#: gui/gdmsetup.glade.h:84
+#, fuzzy
+msgid "Show choosable user images (_Face Browser)"
+msgstr "PrikaĹľi dostupne slike korisnika (preglednik _lica)"
+
+#: gui/gdmsetup.glade.h:85
+#, fuzzy
+msgid ""
+"Show the \"Actions\" menu (formerly known as the \"System\" menu).  If not "
+"set, none of the system commands will be available (this includes restart, "
+"shutdown, configure, chooser)"
+msgstr ""
+"PrikaĹľi izbornik \"Akcije\" (prethodno nazvan \"Sistemski\" izbornik). "
+"Ukoliko nije postavljeno, neÄe biti dostupne sistemske komande (ovo "
+"ukljuÄŤuje ponovo pokretanje, gaĹˇenje, konfiguraciju i izbornik)"
+
+#: gui/gdmsetup.glade.h:86
+#, fuzzy
+msgid "Sound file:"
+msgstr "_Datoteka sa zvukom:"
+
+#: gui/gdmsetup.glade.h:88
+#, no-c-format
+msgid ""
+"String to be shown in the greeter as welcome.  You can insert %n in here and "
+"it will be replaced by the name of your computer."
+msgstr ""
+"Tekst koji se prikazuje kao dobrodoĹˇlica. MoĹľete ovdje ubaciti %n i ono Äe "
+"biti zamijenjeno imenom vaĹˇeg raÄŤunara."
+
+#: gui/gdmsetup.glade.h:90
+#, no-c-format
+msgid ""
+"String to be shown in the greeter for people logging in remotely with "
+"XDMCP.  You can insert %n in here and it will be replaced by the name of "
+"your computer."
+msgstr ""
+"Tekst koji Äe biti prikazan kao dobrodoĹˇlica ljudima koji se prijavljuju sa "
+"udaljenih mjesta pomoÄu XDMCP. MoĹľete ovdje ubaciti %n i ono Äe biti "
+"zamijenjeno imenom vaĹˇeg raÄŤunara."
+
+#: gui/gdmsetup.glade.h:91
+#, fuzzy
+msgid "Test Sound"
+msgstr "_Testiranje zvuka"
+
+#: gui/gdmsetup.glade.h:92
+msgid "Timed Login"
+msgstr "Tempirana prijava"
+
+#: gui/gdmsetup.glade.h:93
+msgid "Use default Remote Welcome"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:94
+#, fuzzy
+msgid "Use default Welcome"
+msgstr "UobiÄŤajni sistem"
+
+#: gui/gdmsetup.glade.h:95
+msgid "User to Include"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:96
+msgid "User to exclude"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:97
+msgid "Usually something like: /usr/bin/X"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:98
+msgid "X Server Settings"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:99
+#, fuzzy
+msgid "_1 General"
+msgstr "OpÄenito"
+
+#: gui/gdmsetup.glade.h:100
+#, fuzzy
+msgid "_2 GTK+ Greeter"
+msgstr "Pozdravni ekran"
+
+#: gui/gdmsetup.glade.h:101
+msgid "_3 Themed Greeter"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:102
+#, fuzzy
+msgid "_4 Security"
+msgstr "Sigurnost"
+
+#: gui/gdmsetup.glade.h:103
+msgid "_5 XServer"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:104
+#, fuzzy
+msgid "_6 Accessibility"
+msgstr "PristupaÄŤnost"
+
+#: gui/gdmsetup.glade.h:105
+#, fuzzy
+msgid "_7 XDMCP"
+msgstr "XDMCP"
+
+#: gui/gdmsetup.glade.h:106
+msgid "_8 Face Browser"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:108
+msgid "_Automatic login username:"
+msgstr "_Automatsko korisniÄŤko ime:"
+
+#: gui/gdmsetup.glade.h:109
+msgid "_Background color: "
+msgstr "_Boja pozadine:"
+
+#: gui/gdmsetup.glade.h:110
+#, fuzzy
+msgid "_Color"
+msgstr "Bo_ja"
+
+#: gui/gdmsetup.glade.h:111
+msgid "_Delete theme"
+msgstr "_ObriĹˇi temu"
+
+#: gui/gdmsetup.glade.h:112
+msgid "_Image"
+msgstr "_Slika"
+
+#: gui/gdmsetup.glade.h:113
+msgid "_Include All Users"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:114
+msgid "_Install new theme"
+msgstr "_Instaliraj novu temu"
+
+#: gui/gdmsetup.glade.h:115
+msgid "_Login a user automatically on first bootup"
+msgstr "_Prijavi korisnika automatski pri prvom pokretanju"
+
+#: gui/gdmsetup.glade.h:116
+msgid "_Mode:"
+msgstr ""
+
+#: gui/gdmsetup.glade.h:117
+msgid "_No background"
+msgstr "_Bez pozadine"
+
+#: gui/gdmsetup.glade.h:118
+msgid "_Only color on remote displays"
+msgstr "Samo boja na udaljenim prikazima"
+
+#: gui/gdmsetup.glade.h:119
+msgid "_Remote: "
+msgstr "Uda_ljeni:"
+
+#: gui/gdmsetup.glade.h:120
+msgid "_Scale background image to fit"
+msgstr "_RazvlaÄŤenje pozadinske slike"
+
+#: gui/gdmsetup.glade.h:121
+msgid "_Seconds before login:"
+msgstr "_Sekundi prije prijavljivanja:"
+
+#: gui/gdmsetup.glade.h:122
+#, fuzzy
+msgid "_Timed login username:"
+msgstr "KorisniÄŤko im_e za tempiranu prijavu:"
+
+#: gui/gdmsetup.glade.h:123
+msgid "_Welcome string: "
+msgstr "Pozdravna reÄŤenica:"
+
+#: gui/gdmsetup.glade.h:124
+msgid "author"
+msgstr "autor"
+
+#: gui/gdmsetup.glade.h:125
+msgid "copyright"
+msgstr "copyright"
+
+#: gui/gdmsetup.glade.h:126
+msgid ""
+"description\n"
+"widget"
+msgstr ""
+"element\n"
+"za opis"
+
+#: gui/gdmsetup.glade.h:128
+msgid "dummy"
+msgstr ""
+
+#: gui/gdmuser.c:296 gui/gdmuser.c:298
+msgid "Too many users to list here..."
+msgstr "PreviĹˇe korisnika da bi ih ovdje ispisao..."
+
+#: gui/greeter/greeter.c:766 gui/greeter/greeter.c:798
+#, fuzzy, c-format
+msgid ""
+"The greeter version (%s) does not match the daemon version.\n"
+"You have probably just upgraded gdm.\n"
+"Please restart the gdm daemon or the computer."
+msgstr ""
+"Verzija programa za pozdrav (%s) ne odgovara verziji pozadinskog programa.\n"
+"Vjerovatno ste upravo preĹˇli na novu verziju GDM-a.\n"
+"Molim vas da ponovo pokrenete GDM pozadinski proces ili ponovo pokrenete "
+"raÄŤunar."
+
+#: gui/greeter/greeter.c:804 gui/greeter/greeter.c:851
+msgid "Reboot"
+msgstr "Ponovo pokreni"
+
+#: gui/greeter/greeter.c:843
+#, fuzzy, c-format
+msgid ""
+"The greeter version (%s) does not match the daemon version (%s).\n"
+"You have probably just upgraded gdm.\n"
+"Please restart the gdm daemon or the computer."
+msgstr ""
+"Verzija programa za pozdrav (%s) ne odgovara verziji pozadinskog programa (%"
+"s).\n"
+"Vjerovatno ste upravo preĹˇli na novu verziju GDM-a.\n"
+"Molim vas da ponovo pokrenete GDM pozadinski proces ili ponovo pokrenete "
+"raÄŤunar."
+
+#: gui/greeter/greeter.c:1348
+#, c-format
+msgid "There was an error loading the theme %s"
+msgstr "Dogodila se greĹˇka prilikom uÄŤitavanja teme %s"
+
+#. markup
+#: gui/greeter/greeter.c:1402
+#, fuzzy
+msgid "The greeter theme is corrupt"
+msgstr "Tema za grafiÄŤku dobrodoĹˇlicu je neispravna"
+
+#: gui/greeter/greeter.c:1404
+msgid ""
+"The theme does not contain definition for the username/password entry "
+"element."
+msgstr ""
+"Ova tema ne sadrĹľi definiciju elemenata za unos korisniÄŤkog imena i Ĺˇifre."
+
+#. markup
+#: gui/greeter/greeter.c:1438
+#, fuzzy
+msgid ""
+"There was an error loading the theme, and the default theme could not be "
+"loaded. Attempting to start the standard greeter"
+msgstr ""
+"DoĹˇlo je do greĹˇke prilikom uÄŤitavanja teme, a uobiÄŤajna tema takoÄer ne "
+"moĹľe biti uÄŤitana. PokuĹˇat Äu pokrenuti standardan prikaz pozdrava"
+
+#. markup
+#: gui/greeter/greeter.c:1461
+#, fuzzy
+msgid ""
+"The GTK+ greeter could not be started.  This display will abort and you may "
+"have to login another way and fix the installation of gdm"
+msgstr ""
+"Ne mogu pokrenuti standardani prikaz pozdrava.  Ovaj zaslon Äe se prekinuti, "
+"a vi se moĹľete prijaviti na drugi naÄŤin i popraviti instalaciju gdm-a"
+
+#: gui/greeter/greeter_action_language.c:64
+msgid "Last"
+msgstr "Zadnji"
+
+#: gui/greeter/greeter_action_language.c:216
+msgid "Select a language"
+msgstr "Odaberite jezik"
+
+#: gui/greeter/greeter_action_language.c:235
+msgid "Select a language for your session to use:"
+msgstr "Odaberite jezik koji Äete koristiti u sesiji:"
+
+#: gui/greeter/greeter_canvas_item.c:144
+msgid "Select _Language..."
+msgstr "Odaberite _jezik..."
+
+#: gui/greeter/greeter_canvas_item.c:151
+msgid "Select _Session..."
+msgstr "Odaberite _sesiju..."
+
+#: gui/greeter/greeter_canvas_item.c:394
+msgid "Answer questions here and press Enter when done.  For a menu press F10."
+msgstr ""
+"Odgovorite na ova pitanja i pritisnite Enter kada zavrĹˇite. Za meni, "
+"pritisnite F10."
+
+#: gui/greeter/greeter_item_ulist.c:98
+#, c-format
+msgid "Can't open DefaultImage: %s!"
+msgstr "Ne mogu otvoriti uobiÄŤajnu sliku: %s!"
+
+#: gui/greeter/greeter_parser.c:1082 gui/greeter/greeter_system.c:211
+msgid "Sus_pend"
+msgstr "_Odgodi"
+
+#. markup
+#: gui/greeter/greeter_parser.c:1087 gui/greeter/greeter_system.c:64
+#: gui/greeter/greeter_system.c:186
+msgid "_Reboot"
+msgstr "_Ponovo pokretanje"
+
+#: gui/greeter/greeter_parser.c:1092
+msgid "_XDMCP Chooser"
+msgstr "_XDMCP izbornik"
+
+#: gui/greeter/greeter_parser.c:1097
+msgid "_Configure"
+msgstr "_Konfiguracija"
+
+#: gui/greeter/greeter_parser.c:1102
+msgid "You've got capslock on!"
+msgstr "Imate ukljuÄŤenu tipku 'Caps lock'!"
+
+#: gui/greeter/greeter_parser.c:1130
+msgid "_OK"
+msgstr ""
+
+#: gui/greeter/greeter_parser.c:1135
+msgid "_Cancel"
+msgstr ""
+
+#: gui/greeter/greeter_session.c:243
+msgid "Choose a Session"
+msgstr "Izaberite sesiju"
+
+#: gui/greeter/greeter_system.c:193
+msgid "Reboot your computer"
+msgstr "Ponovo pokreni raÄŤunar"
+
+#: gui/greeter/greeter_system.c:278
+msgid "Choose an Action"
+msgstr "Izaberite akciju"
+
+#: gui/greeter/greeter_system.c:300
+msgid "Shut _down the computer"
+msgstr "_GaĹˇenje raÄŤunara"
+
+#: gui/greeter/greeter_system.c:303
+msgid "Shut down your computer so that you may turn it off."
+msgstr "GaĹˇenje vaĹˇeg raÄŤunara kako bi ga mogli iskljuÄŤiti."
+
+#: gui/greeter/greeter_system.c:318
+msgid "_Reboot the computer"
+msgstr "_Ponovo pokreni raÄŤunar"
+
+#: gui/greeter/greeter_system.c:332
+msgid "Sus_pend the computer"
+msgstr "Sus_penzija raÄŤunara"
+
+#: gui/greeter/greeter_system.c:346
+msgid "Run _XDMCP chooser"
+msgstr "Pokrenite _XDMCP izbornik"
+
+#: gui/greeter/greeter_system.c:366
+msgid "Confi_gure the login manager"
+msgstr "Konfi_guracija upravitelja prijavom"
+
+#: gui/greeter/themes/circles/GdmGreeterTheme.desktop.in.h:1
+msgid "(c) 2002 Bond, James Bond"
+msgstr "(c) 2002 Bond, James Bond"
+
+#: gui/greeter/themes/circles/GdmGreeterTheme.desktop.in.h:2
+msgid "Bond, James Bond"
+msgstr "Bond, James Bond"
+
+#: gui/greeter/themes/circles/GdmGreeterTheme.desktop.in.h:3
+msgid "Circles"
+msgstr "Krugovi"
+
+#: gui/greeter/themes/circles/GdmGreeterTheme.desktop.in.h:4
+msgid "Theme with blue circles"
+msgstr "Tema sa plavim krugovima"
+
+#: gui/greeter/themes/happygnome-list/GdmGreeterTheme.desktop.in.h:1
+#: gui/greeter/themes/happygnome/GdmGreeterTheme.desktop.in.h:1
+msgid "(c) 2002 GNOME"
+msgstr "(c) 2002 GNOME"
+
+#: gui/greeter/themes/happygnome-list/GdmGreeterTheme.desktop.in.h:2
+msgid "GNOME Art variation of Circles with a Face Browser"
+msgstr "GNOME art varijacija krugova sa preglednikom izgleda"
+
+#: gui/greeter/themes/happygnome-list/GdmGreeterTheme.desktop.in.h:3
+#: gui/greeter/themes/happygnome/GdmGreeterTheme.desktop.in.h:3
+msgid "GNOME Artists"
+msgstr "GNOME-ovi umjetnici"
+
+#: gui/greeter/themes/happygnome-list/GdmGreeterTheme.desktop.in.h:4
+msgid "Happy GNOME with Browser"
+msgstr "Sretni GNOME sa preglednikom"
+
+#: gui/greeter/themes/happygnome/GdmGreeterTheme.desktop.in.h:2
+msgid "GNOME Art variation of Circles"
+msgstr "GNOME-ova umjetniÄŤka varijacija krugova"
+
+#: gui/greeter/themes/happygnome/GdmGreeterTheme.desktop.in.h:4
+msgid "Happy GNOME"
+msgstr "Sretni GNOME"
+
+#: gui/modules/dwellmouselistener.c:612 gui/modules/keymouselistener.c:927
+#, c-format
+msgid ""
+"Error while trying to run (%s)\n"
+"which is linked to (%s)"
+msgstr ""
+"GreĹˇka pri pokretanju (%s)\n"
+"koji je povezan sa (%s)"
+
+#: gui/modules/keymouselistener.c:255
+#, fuzzy, c-format
+msgid "Cannot open gestures file: %s"
+msgstr "Ne mogu otvoriti datoteku"
+
+#: utils/gdmaskpass.c:26
+#, c-format
+msgid "gdmaskpass only runs as root\n"
+msgstr "gdmaskpass se moĹľe pokrenuti samo kao root\n"
+
+#: utils/gdmaskpass.c:42 utils/gdmaskpass.c:48
+#, c-format
+msgid "Authentication failure!\n"
+msgstr "GreĹˇka prilikom autentifikacije!\n"
+
+#: vicious-extensions/glade-helper.c:84 vicious-extensions/glade-helper.c:116
+#: vicious-extensions/glade-helper.c:138 vicious-extensions/glade-helper.c:158
+msgid "(memory buffer)"
+msgstr "(buffer memorije)"
+
+#. markup
+#: vicious-extensions/glade-helper.c:194 vicious-extensions/glade-helper.c:247
+#: vicious-extensions/glade-helper.c:301
+msgid "Cannot load user interface"
+msgstr "N moĹľe uÄŤitati korisniÄŤko okruĹľenje"
+
+#: vicious-extensions/glade-helper.c:195
+#, fuzzy, c-format
+msgid ""
+"An error occurred while loading user interface element %s%s from file %s.  "
+"Possibly the glade interface description was corrupted.  %s cannot continue "
+"and will exit now.  You should check your installation of %s or reinstall %s."
+msgstr ""
+"Dogodila se greĹˇka prilikom uÄŤitavanja elementa korisniÄŤkog okruĹľenja %s%"
+"s iz datoteke %s. MoguÄe je da su opisi glade suÄŤelja oĹˇteÄeni. %s ne "
+"moĹľe nastaviti sa radom. Provjerite instalaciju %s ili ponovo instalirajte %"
+"s."
+
+#: vicious-extensions/glade-helper.c:211
+#, c-format
+msgid ""
+"Glade file is on crack! Make sure the correct file is installed!\n"
+"file: %s widget: %s"
+msgstr ""
+"Glade datoteka je pukla! Provjerite da je odgovarajuÄa datoteka "
+"instalirana!\n"
+"datoteka: %s kontrola: %s"
+
+#: vicious-extensions/glade-helper.c:248
+#, fuzzy, c-format
+msgid ""
+"An error occurred while loading the user interface element %s%s from file %"
+"s. CList type widget should have %d column. Possibly the glade interface "
+"description was corrupted. %s cannot continue and will exit now. You should "
+"check your installation of %s or reinstall %s."
+msgid_plural ""
+"An error occurred while loading the user interface element %s%s from file %"
+"s. CList type widget should have %d columns. Possibly the glade interface "
+"description was corrupted. %s cannot continue and will exit now. You should "
+"check your installation of %s or reinstall %s."
+msgstr[0] ""
+"Dogodila se greĹˇka prilikom uÄŤitavanja elementa korisniÄŤkog okruĹľenja %s%"
+"s iz datoteke %s. CList tip kontrole mora imati %d kolona. MoguÄe je da su "
+"opisi glade suÄŤelja oĹˇteÄeni. %s ne moĹľe nastaviti sa radom. Provjerite "
+"instalaciju %s ili ponovo instalirajte %s."
+msgstr[1] ""
+"Dogodila se greĹˇka prilikom uÄŤitavanja elementa korisniÄŤkog okruĹľenja %s%"
+"s iz datoteke %s. CList tip kontrole mora imati %d kolona. MoguÄe je da su "
+"opisi glade suÄŤelja oĹˇteÄeni. %s ne moĹľe nastaviti sa radom. Provjerite "
+"instalaciju %s ili ponovo instalirajte %s."
+
+#: vicious-extensions/glade-helper.c:277
+#, c-format
+msgid ""
+"Glade file is on crack! Make sure the correct file is installed!\n"
+"file: %s widget: %s expected clist columns: %d"
+msgstr ""
+"Glade datoteka je pukla! Provjerite da je odgovarajuÄa datoteka "
+"instalirana!\n"
+"datoteka: %s kontrola: %s oÄŤekivani broj clist kolona: %d"
+
+#: vicious-extensions/glade-helper.c:302
+#, fuzzy, c-format
+msgid ""
+"An error occurred while loading the user interface from file %s.  Possibly "
+"the glade interface description was not found.  %s cannot continue and will "
+"exit now.  You should check your installation of %s or reinstall %s."
+msgstr ""
+"Dogodila se greĹˇka prilikom uÄŤitavanja elementa korisniÄŤkog okruĹľenja iz "
+"datoteke %s. MoguÄe je da su opisi glade suÄŤelja oĹˇteÄeni. %s ne moĹľe "
+"nastaviti sa radom. Provjerite instalaciju %s ili ponovo instalirajte %s."
+
+#: vicious-extensions/glade-helper.c:314
+#, fuzzy, c-format
+msgid "No interface could be loaded. This is BAD! (file: %s)"
+msgstr ""
+"OkruĹľenje ne moĹľe biti uÄŤitano, Ĺˇto je loĹˇe, jako loĹˇe! (datoteka: %s)"
+
+#: vicious-extensions/ve-nongnome.c:134
+#, fuzzy
+msgid "Too many alias levels for a locale; may indicate a loop"
+msgstr "PreviĹˇe nivoa nadimaka za lokale, moĹľe pokrenuti povratnu petlju"
+
+#~ msgid ""
+#~ "I cannot start the X server (your graphical interface).  It is likely "
+#~ "that it is not set up correctly. You will need to log in on a console and "
+#~ "rerun the X configuration program.  Then restart GDM."
+#~ msgstr ""
+#~ "Ne mogu da pokrenem X server (vaĹˇe grafiÄŤko okruĹľenje).  Izgleda da je "
+#~ "pogreĹˇno podeĹˇen. Morate se prijaviti u konzoli i ponovo pokrenuti "
+#~ "program za konfiguraciju X servera. Zatim ponovo pokrenite GDM."
+
+#~ msgid "FLEXI_XSERVER request denied: Not authenticated"
+#~ msgstr "Odbijen je zahtjev za odjavom: Niste provjereni za autentiÄŤnost"
+
+#~ msgid "QUERY_LOGOUT_ACTION request denied: Not authenticated"
+#~ msgstr "Odbijen je zahtjev za odjavom: Niste provjereni za autentiÄŤnost"
+
+#~ msgid "SET_LOGOUT_ACTION request denied: Not authenticated"
+#~ msgstr "Odbijen je zahtjev za odjavom: Niste provjereni za autentiÄŤnost"
+
+#~ msgid ""
+#~ "%s: Cannot find or run the base Xsession script, will try GNOME failsafe"
+#~ msgstr ""
+#~ "%s: Ne mogu pronaÄi ili pokrenuti osnovnu Xsession skriptu, pokuĹˇati Äu "
+#~ "GNOME provjerenu (failsafe)"
+
+#~ msgid "A-M|English"
+#~ msgstr "A-M|Engleski"
+
+#~ msgid "Could not fork a new process!"
+#~ msgstr "Ne moĹľe izdvojiti novi proces!"
+
+#~ msgid "You likely won't be able to log in either."
+#~ msgstr "Najvjerovatnije se neÄete moÄi prijaviti."
+
+#~ msgid "Welcome"
+#~ msgstr "DobrodoĹˇli"
+
+#~ msgid "Welcome to %n"
+#~ msgstr "DobrodoĹˇli u %n"
+
+#~ msgid "Failsafe Gnome"
+#~ msgstr "Siguran Gnome"
+
+#~ msgid "Failsafe xterm"
+#~ msgstr "Siguran xterm"
+
+#~ msgid "%s: Session directory %s not found!"
+#~ msgstr "%s: Direktorij za sesije %s nije naÄen!"
+
+#~ msgid "Yaikes, nothing found in the session directory."
+#~ msgstr "Jao, nije pronaÄeno niĹˇta u direktoriju sa sesijama."
+
+#~ msgid "Failsafe _Gnome"
+#~ msgstr "Siguran _Gnome"
+
+#~ msgid ""
+#~ "This is a failsafe session that will log you into GNOME.  No startup "
+#~ "scripts will be read and it is only to be used when you can't log in "
+#~ "otherwise.  GNOME will use the 'Default' session."
+#~ msgstr ""
+#~ "Ovo je sesija otporna na greĹˇke koja Äe vas prijaviti u GNOME. Nijedna "
+#~ "skripta neÄe biti proÄŤitana prilikom pokretanja. Koristite samo ukoliko "
+#~ "se ne moĹľete prijaviti na drugi naÄŤin. GNOME Äe koristiti \"UobiÄŤajnu"
+#~ "\" sesiju."
+
+#~ msgid "Failsafe _Terminal"
+#~ msgstr "Siguran _terminal"
+
+#~ msgid ""
+#~ "This is a failsafe session that will log you into a terminal.  No startup "
+#~ "scripts will be read and it is only to be used when you can't log in "
+#~ "otherwise.  To exit the terminal, type 'exit'."
+#~ msgstr ""
+#~ "Ovo je uobiÄŤajna sesija koja Äe vas prijaviti u terminal. Nijedna "
+#~ "skripta neÄe biti proÄŤitana prilikom pokretanja. Koristite samo ukoliko "
+#~ "se ne moĹľete prijaviti na drugi naÄŤin. Da biste izaĹˇli iz terminala "
+#~ "upiĹˇite \"exit\"."
+
+#~ msgid "No default session link found. Using Failsafe GNOME.\n"
+#~ msgstr ""
+#~ "Nije pronaÄena veza prema uobiÄŤajnoj sesiji. Koristim GNOME sesiju "
+#~ "otpornu na greĹˇke.\n"
+
+#~ msgid "Doubleclick on the user to log in"
+#~ msgstr "Dvostrukim klikom na korisnika se prijavljujete"
+
+#~ msgid "Picture is too large"
+#~ msgstr "Slika je prevelika"
+
+#~ msgid ""
+#~ "The system administrator disallowed pictures larger than %d bytes to show "
+#~ "in the face browser"
+#~ msgstr ""
+#~ "Sistem administrator ne dozvoljava prikazivanje slika veÄih od %d bajtova "
+#~ "pri pregledanju lica"
+
+#~ msgid ""
+#~ "File %s cannot be open for reading\n"
+#~ "Error: %s"
+#~ msgstr ""
+#~ "Datoteka %s ne moĹľe biti otvorena za ÄŤitanje\n"
+#~ "GreĹˇka: %s"
+
+#~ msgid "Standard greeter"
+#~ msgstr "Standardni prikaz pozdrava"
+
+#~ msgid "Graphical greeter"
+#~ msgstr "GrafiÄŤki prikaz pozdrava"
+
+#~ msgid "Miscellaneous"
+#~ msgstr "Razno"
+
+#~ msgid "acc_sound_file_box"
+#~ msgstr "acc_sound_file_box"
+
+#~ msgid ""
+#~ "A graphical application for configuring the GNOME Display Manager (GDM)"
+#~ msgstr ""
+#~ "GrafiÄŤka aplikacija za konfiguraciju upravitelja prikaza GNOME  (GDM)"
+
+#~ msgid ""
+#~ "Doubleclick on the user\n"
+#~ "to log in"
+#~ msgstr ""
+#~ "Dvostrukim klikom na korisnika\n"
+#~ "se prijavljujete"
+
+#~ msgid "(memory buffer"
+#~ msgstr "(buffer memorije"

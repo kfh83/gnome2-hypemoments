@@ -1,0 +1,427 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>E2kFreebusy</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual">
+<link rel="up" href="ch06.html" title="libexchange vaporware API reference">
+<link rel="prev" href="ximian-connector-e2k-action.html" title="E2kAction">
+<link rel="next" href="ximian-connector-E2kRestriction-(vaporware).html" title="E2kRestriction (vaporware)">
+<meta name="generator" content="GTK-Doc V1.3 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="chapter" href="ch02.html" title="Implementation of Connector Features">
+<link rel="chapter" href="ch03.html" title="libexchange public API reference">
+<link rel="chapter" href="ch04.html" title="libexchange private API reference">
+<link rel="chapter" href="ch05.html" title="libxntlm API reference">
+<link rel="chapter" href="ch06.html" title="libexchange vaporware API reference">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="ximian-connector-e2k-action.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch06.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual</th>
+<td><a accesskey="n" href="ximian-connector-E2kRestriction-(vaporware).html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="ximian-connector-e2k-freebusy"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">E2kFreebusy</span></h2>
+<p>E2kFreebusy &#8212; Exchange Free/Busy processing</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+            <a href="ximian-connector-e2k-freebusy.html#E2kFreebusy">E2kFreebusy</a>;
+enum        <a href="ximian-connector-e2k-freebusy.html#E2kBusyStatus">E2kBusyStatus</a>;
+            <a href="ximian-connector-e2k-freebusy.html#E2kFreebusyEvent">E2kFreebusyEvent</a>;
+
+<a href="ximian-connector-e2k-freebusy.html#E2kFreebusy">E2kFreebusy</a>* <a href="ximian-connector-e2k-freebusy.html#e2k-freebusy-new">e2k_freebusy_new</a>               (<a href="E2kContext.html" title="E2kContext">E2kContext</a> *ctx,
+                                             const char *public_uri,
+                                             const char *dn);
+void        <a href="ximian-connector-e2k-freebusy.html#e2k-freebusy-reset">e2k_freebusy_reset</a>              (<a href="ximian-connector-e2k-freebusy.html#E2kFreebusy">E2kFreebusy</a> *fb,
+                                             int nmonths);
+void        <a href="ximian-connector-e2k-freebusy.html#e2k-freebusy-add-interval">e2k_freebusy_add_interval</a>       (<a href="ximian-connector-e2k-freebusy.html#E2kFreebusy">E2kFreebusy</a> *fb,
+                                             <a href="ximian-connector-e2k-freebusy.html#E2kBusyStatus">E2kBusyStatus</a> busystatus,
+                                             time_t start,
+                                             time_t end);
+void        <a href="ximian-connector-e2k-freebusy.html#e2k-freebusy-clear-interval">e2k_freebusy_clear_interval</a>     (<a href="ximian-connector-e2k-freebusy.html#E2kFreebusy">E2kFreebusy</a> *fb,
+                                             time_t start,
+                                             time_t end);
+<a href="ximian-connector-e2k-http-utils.html#E2kHTTPStatus">E2kHTTPStatus</a> <a href="ximian-connector-e2k-freebusy.html#e2k-freebusy-add-from-calendar-uri">e2k_freebusy_add_from_calendar_uri</a>
+                                            (<a href="ximian-connector-e2k-freebusy.html#E2kFreebusy">E2kFreebusy</a> *fb,
+                                             const char *uri,
+                                             time_t start_tt,
+                                             time_t end_tt);
+<a href="ximian-connector-e2k-http-utils.html#E2kHTTPStatus">E2kHTTPStatus</a> <a href="ximian-connector-e2k-freebusy.html#e2k-freebusy-save">e2k_freebusy_save</a>             (<a href="ximian-connector-e2k-freebusy.html#E2kFreebusy">E2kFreebusy</a> *fb);
+void        <a href="ximian-connector-e2k-freebusy.html#e2k-freebusy-destroy">e2k_freebusy_destroy</a>            (<a href="ximian-connector-e2k-freebusy.html#E2kFreebusy">E2kFreebusy</a> *fb);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2595157"></a><h2>Description</h2>
+<div class="note" style="margin-left: 0.5in; margin-right: 0.5in;">
+<h3 class="title">Note</h3>
+<p>
+This code is not currently used.
+</p>
+</div>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2595169"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2595176"></a><h3>
+<a name="E2kFreebusy"></a>E2kFreebusy</h3>
+<a class="indexterm" name="id2595185"></a><pre class="programlisting">typedef struct {
+} E2kFreebusy;
+</pre>
+<p>
+A structure representing a user's free/busy data.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2595201"></a><h3>
+<a name="E2kBusyStatus"></a>enum E2kBusyStatus</h3>
+<a class="indexterm" name="id2595210"></a><pre class="programlisting">typedef enum {
+	E2K_BUSYSTATUS_FREE = 0,
+	E2K_BUSYSTATUS_TENTATIVE = 1,
+	E2K_BUSYSTATUS_BUSY = 2,
+	E2K_BUSYSTATUS_OOF = 3,
+
+	E2K_BUSYSTATUS_MAX,
+
+	/* Alias for internal use */
+	E2K_BUSYSTATUS_ALL = E2K_BUSYSTATUS_FREE
+} E2kBusyStatus;
+</pre>
+<p>
+These represent the possible states of a free/busy interval:
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_BUSYSTATUS_FREE</code></span></td>
+<td>The user is free during this interval.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_BUSYSTATUS_TENTATIVE</code></span></td>
+<td>The user is tentatively busy during this interval.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_BUSYSTATUS_BUSY</code></span></td>
+<td>The user is busy during this interval.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_BUSYSTATUS_OOF</code></span></td>
+<td>The user is out of the office during this interval.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_BUSYSTATUS_MAX</code></span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_BUSYSTATUS_ALL</code></span></td>
+<td>
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2602572"></a><h3>
+<a name="E2kFreebusyEvent"></a>E2kFreebusyEvent</h3>
+<a class="indexterm" name="id2602581"></a><pre class="programlisting">typedef struct {
+} E2kFreebusyEvent;
+</pre>
+<p>
+Represents a single interval of time in the user's free/busy data.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2602597"></a><h3>
+<a name="e2k-freebusy-new"></a>e2k_freebusy_new ()</h3>
+<a class="indexterm" name="id2602606"></a><pre class="programlisting"><a href="ximian-connector-e2k-freebusy.html#E2kFreebusy">E2kFreebusy</a>* e2k_freebusy_new               (<a href="E2kContext.html" title="E2kContext">E2kContext</a> *ctx,
+                                             const char *public_uri,
+                                             const char *dn);</pre>
+<p>
+Creates a new <a href="ximian-connector-e2k-freebusy.html#E2kFreebusy"><span class="type">E2kFreebusy</span></a>, filled in with information from the
+indicated user's published free/busy information. This uses the
+public free/busy folder; the caller does not need permission to
+access the <em class="parameter"><code>dn</code></em>'s Calendar.
+</p>
+<p>
+Note that currently, this will fail and return <code class="literal">NULL</code> if the user
+does not already have free/busy information stored on the server.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ctx</code></em>&#160;:</span></td>
+<td> an <a href="E2kContext.html" title="E2kContext"><span class="type">E2kContext</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>public_uri</code></em>&#160;:</span></td>
+<td> the URI of the MAPI public folder tree
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>dn</code></em>&#160;:</span></td>
+<td> the legacy Exchange DN of a user
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the freebusy information
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2602740"></a><h3>
+<a name="e2k-freebusy-reset"></a>e2k_freebusy_reset ()</h3>
+<a class="indexterm" name="id2598029"></a><pre class="programlisting">void        e2k_freebusy_reset              (<a href="ximian-connector-e2k-freebusy.html#E2kFreebusy">E2kFreebusy</a> *fb,
+                                             int nmonths);</pre>
+<p>
+Clears all existing data in <em class="parameter"><code>fb</code></em> and resets the start and end times
+to a span of <em class="parameter"><code>nmonths</code></em> around the current date.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>fb</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-e2k-freebusy.html#E2kFreebusy"><span class="type">E2kFreebusy</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>nmonths</code></em>&#160;:</span></td>
+<td> the number of months of info <em class="parameter"><code>fb</code></em> will store
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2598122"></a><h3>
+<a name="e2k-freebusy-add-interval"></a>e2k_freebusy_add_interval ()</h3>
+<a class="indexterm" name="id2598131"></a><pre class="programlisting">void        e2k_freebusy_add_interval       (<a href="ximian-connector-e2k-freebusy.html#E2kFreebusy">E2kFreebusy</a> *fb,
+                                             <a href="ximian-connector-e2k-freebusy.html#E2kBusyStatus">E2kBusyStatus</a> busystatus,
+                                             time_t start,
+                                             time_t end);</pre>
+<p>
+This adds an interval of type <em class="parameter"><code>busystatus</code></em> to <em class="parameter"><code>fb</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>fb</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-e2k-freebusy.html#E2kFreebusy"><span class="type">E2kFreebusy</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>busystatus</code></em>&#160;:</span></td>
+<td> the busy status of the interval
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>start</code></em>&#160;:</span></td>
+<td> the start of the interval
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>end</code></em>&#160;:</span></td>
+<td> the end of the interval
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2598261"></a><h3>
+<a name="e2k-freebusy-clear-interval"></a>e2k_freebusy_clear_interval ()</h3>
+<a class="indexterm" name="id2598270"></a><pre class="programlisting">void        e2k_freebusy_clear_interval     (<a href="ximian-connector-e2k-freebusy.html#E2kFreebusy">E2kFreebusy</a> *fb,
+                                             time_t start,
+                                             time_t end);</pre>
+<p>
+This removes any events between <em class="parameter"><code>start</code></em> and <em class="parameter"><code>end</code></em> in <em class="parameter"><code>fb</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>fb</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-e2k-freebusy.html#E2kFreebusy"><span class="type">E2kFreebusy</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>start</code></em>&#160;:</span></td>
+<td> the start of the interval
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>end</code></em>&#160;:</span></td>
+<td> the end of the interval
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2601174"></a><h3>
+<a name="e2k-freebusy-add-from-calendar-uri"></a>e2k_freebusy_add_from_calendar_uri ()</h3>
+<a class="indexterm" name="id2601184"></a><pre class="programlisting"><a href="ximian-connector-e2k-http-utils.html#E2kHTTPStatus">E2kHTTPStatus</a> e2k_freebusy_add_from_calendar_uri
+                                            (<a href="ximian-connector-e2k-freebusy.html#E2kFreebusy">E2kFreebusy</a> *fb,
+                                             const char *uri,
+                                             time_t start_tt,
+                                             time_t end_tt);</pre>
+<p>
+This queries the server for events between <em class="parameter"><code>start_tt</code></em> and <em class="parameter"><code>end_tt</code></em> in
+the calendar at <em class="parameter"><code>uri</code></em> (which the caller must have permission to
+read) and adds them <em class="parameter"><code>fb</code></em>. Any previously-existing events during that
+range are removed.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>fb</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-e2k-freebusy.html#E2kFreebusy"><span class="type">E2kFreebusy</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>uri</code></em>&#160;:</span></td>
+<td> the URI of a calendar folder
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>start_tt</code></em>&#160;:</span></td>
+<td> start of the range to add
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>end_tt</code></em>&#160;:</span></td>
+<td> end of the range to add
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> an HTTP status code.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2601339"></a><h3>
+<a name="e2k-freebusy-save"></a>e2k_freebusy_save ()</h3>
+<a class="indexterm" name="id2601350"></a><pre class="programlisting"><a href="ximian-connector-e2k-http-utils.html#E2kHTTPStatus">E2kHTTPStatus</a> e2k_freebusy_save             (<a href="ximian-connector-e2k-freebusy.html#E2kFreebusy">E2kFreebusy</a> *fb);</pre>
+<p>
+Saves the data in <em class="parameter"><code>fb</code></em> back to the server.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>fb</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-e2k-freebusy.html#E2kFreebusy"><span class="type">E2kFreebusy</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a libsoup or HTTP status code
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2605938"></a><h3>
+<a name="e2k-freebusy-destroy"></a>e2k_freebusy_destroy ()</h3>
+<a class="indexterm" name="id2605946"></a><pre class="programlisting">void        e2k_freebusy_destroy            (<a href="ximian-connector-e2k-freebusy.html#E2kFreebusy">E2kFreebusy</a> *fb);</pre>
+<p>
+Frees <em class="parameter"><code>fb</code></em> and all associated data.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>fb</code></em>&#160;:</span></td>
+<td> the <a href="ximian-connector-e2k-freebusy.html#E2kFreebusy"><span class="type">E2kFreebusy</span></a>
+</td>
+</tr></tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="ximian-connector-e2k-action.html"><b>&lt;&lt;&#160;E2kAction</b></a></td>
+<td align="right"><a accesskey="n" href="ximian-connector-E2kRestriction-(vaporware).html"><b>E2kRestriction (vaporware)&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

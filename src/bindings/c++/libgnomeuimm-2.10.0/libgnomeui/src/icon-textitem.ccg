@@ -1,0 +1,46 @@
+/* $Id: icon-textitem.ccg,v 1.1 2002/02/20 19:22:22 murrayc Exp $ */
+
+/* icon-textitem.ccg
+ *
+ * Copyright (C) 1999-2002 The libgnomeuimm Development Team
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Library General Public
+ * License as published by the Free Software Foundation; either
+ * version 2 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Library General Public License for more details.
+ *
+ * You should have received a copy of the GNU Library General Public
+ * License along with this library; if not, write to the Free
+ * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ */
+
+#include <libgnomeui/gnome-icon-item.h>
+
+namespace Gnome
+{
+
+namespace UI
+{
+
+IconTextItem::IconTextItem(Gnome::Canvas::Group& parentx)
+: Gnome::Canvas::Item((GnomeCanvasItem*)( g_object_new( get_type(), 0 )))
+{
+  item_construct(parentx);
+}
+
+
+IconTextItem::IconTextItem(Gnome::Canvas::Group& parentx, int x, int y, int width, const Glib::ustring& fontname, const Glib::ustring& text, bool is_editable /* = true */)
+: Gnome::Canvas::Item((GnomeCanvasItem*)( g_object_new( get_type(), 0 )))
+{
+  item_construct(parentx);
+  gnome_icon_text_item_configure(gobj(), x, y, width, fontname.c_str(), text.c_str(), (gboolean)is_editable, false /* is_static */);
+}
+
+} /* namespace UI */
+} /* namespace Gnome */
+

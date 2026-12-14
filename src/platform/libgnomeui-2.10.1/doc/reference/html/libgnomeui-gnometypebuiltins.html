@@ -1,0 +1,296 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>gnometypebuiltins</title><meta name="generator" content="DocBook XSL Stylesheets V1.68.1"><link rel="start" href="index.html" title="GNOME UI Library Reference Manual"><link rel="up" href="miscellaneous.html" title="Miscellaneous utility functions and macros"><link rel="prev" href="libgnomeui-gnome-stock-icons.html" title="gnome-stock-icons"><link rel="next" href="libgnomeui-gnome-types.html" title="gnome-types"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="ch01.html" title="GNOME UI Library (libgnomeui)"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="libgnomeui-gnome-stock-icons.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="miscellaneous.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">GNOME UI Library Reference Manual</th><td><a accesskey="n" href="libgnomeui-gnome-types.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="libgnomeui-gnometypebuiltins"></a><div class="titlepage"></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">gnometypebuiltins</span></h2><p>gnometypebuiltins &#8212; </p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+#include &lt;libgnomeui/libgnomeui.h&gt;
+
+
+#define     <a href="libgnomeui-gnometypebuiltins.html#GNOME-TYPE-UI-INFO-TYPE:CAPS">GNOME_TYPE_UI_INFO_TYPE</a>
+<a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       <a href="libgnomeui-gnometypebuiltins.html#gnome-ui-info-type-get-type">gnome_ui_info_type_get_type</a>     (void);
+#define     <a href="libgnomeui-gnometypebuiltins.html#GNOME-TYPE-UI-INFO-CONFIGURABLE-TYPES:CAPS">GNOME_TYPE_UI_INFO_CONFIGURABLE_TYPES</a>
+<a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       <a href="libgnomeui-gnometypebuiltins.html#gnome-ui-info-configurable-types-get-type">gnome_ui_info_configurable_types_get_type</a>
+                                            (void);
+#define     <a href="libgnomeui-gnometypebuiltins.html#GNOME-TYPE-UI-PIXMAP-TYPE:CAPS">GNOME_TYPE_UI_PIXMAP_TYPE</a>
+<a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       <a href="libgnomeui-gnometypebuiltins.html#gnome-ui-pixmap-type-get-type">gnome_ui_pixmap_type_get_type</a>   (void);
+#define     <a href="libgnomeui-gnometypebuiltins.html#GNOME-TYPE-INTERACT-STYLE:CAPS">GNOME_TYPE_INTERACT_STYLE</a>
+<a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       <a href="libgnomeui-gnometypebuiltins.html#gnome-interact-style-get-type">gnome_interact_style_get_type</a>   (void);
+#define     <a href="libgnomeui-gnometypebuiltins.html#GNOME-TYPE-DIALOG-TYPE:CAPS">GNOME_TYPE_DIALOG_TYPE</a>
+<a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       <a href="libgnomeui-gnometypebuiltins.html#gnome-dialog-type-get-type">gnome_dialog_type_get_type</a>      (void);
+#define     <a href="libgnomeui-gnometypebuiltins.html#GNOME-TYPE-SAVE-STYLE:CAPS">GNOME_TYPE_SAVE_STYLE</a>
+<a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       <a href="libgnomeui-gnometypebuiltins.html#gnome-save-style-get-type">gnome_save_style_get_type</a>       (void);
+#define     <a href="libgnomeui-gnometypebuiltins.html#GNOME-TYPE-RESTART-STYLE:CAPS">GNOME_TYPE_RESTART_STYLE</a>
+<a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       <a href="libgnomeui-gnometypebuiltins.html#gnome-restart-style-get-type">gnome_restart_style_get_type</a>    (void);
+#define     <a href="libgnomeui-gnometypebuiltins.html#GNOME-TYPE-CLIENT-STATE:CAPS">GNOME_TYPE_CLIENT_STATE</a>
+<a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       <a href="libgnomeui-gnometypebuiltins.html#gnome-client-state-get-type">gnome_client_state_get_type</a>     (void);
+#define     <a href="libgnomeui-gnometypebuiltins.html#GNOME-TYPE-CLIENT-FLAGS:CAPS">GNOME_TYPE_CLIENT_FLAGS</a>
+<a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       <a href="libgnomeui-gnometypebuiltins.html#gnome-client-flags-get-type">gnome_client_flags_get_type</a>     (void);
+#define     <a href="libgnomeui-gnometypebuiltins.html#GNOME-TYPE-DATE-EDIT-FLAGS:CAPS">GNOME_TYPE_DATE_EDIT_FLAGS</a>
+<a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       <a href="libgnomeui-gnometypebuiltins.html#gnome-date-edit-flags-get-type">gnome_date_edit_flags_get_type</a>  (void);
+#define     <a href="libgnomeui-gnometypebuiltins.html#GNOME-TYPE-EDGE-POSITION:CAPS">GNOME_TYPE_EDGE_POSITION</a>
+<a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       <a href="libgnomeui-gnometypebuiltins.html#gnome-edge-position-get-type">gnome_edge_position_get_type</a>    (void);
+#define     <a href="libgnomeui-gnometypebuiltins.html#GNOME-TYPE-FONT-PICKER-MODE:CAPS">GNOME_TYPE_FONT_PICKER_MODE</a>
+<a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       <a href="libgnomeui-gnometypebuiltins.html#gnome-font-picker-mode-get-type">gnome_font_picker_mode_get_type</a> (void);
+#define     <a href="libgnomeui-gnometypebuiltins.html#GNOME-TYPE-ICON-LIST-MODE:CAPS">GNOME_TYPE_ICON_LIST_MODE</a>
+<a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       <a href="libgnomeui-gnometypebuiltins.html#gnome-icon-list-mode-get-type">gnome_icon_list_mode_get_type</a>   (void);
+#define     <a href="libgnomeui-gnometypebuiltins.html#GNOME-TYPE-MDI-MODE:CAPS">GNOME_TYPE_MDI_MODE</a>
+<a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       <a href="libgnomeui-gnometypebuiltins.html#gnome-mdi-mode-get-type">gnome_mdi_mode_get_type</a>         (void);
+#define     <a href="libgnomeui-gnometypebuiltins.html#GNOME-TYPE-PREFERENCES-TYPE:CAPS">GNOME_TYPE_PREFERENCES_TYPE</a>
+<a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       <a href="libgnomeui-gnometypebuiltins.html#gnome-preferences-type-get-type">gnome_preferences_type_get_type</a> (void);
+#define     <a href="libgnomeui-gnometypebuiltins.html#GNOME-TYPE-THUMBNAIL-SIZE:CAPS">GNOME_TYPE_THUMBNAIL_SIZE</a>
+<a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       <a href="libgnomeui-gnometypebuiltins.html#gnome-thumbnail-size-get-type">gnome_thumbnail_size_get_type</a>   (void);
+#define     <a href="libgnomeui-gnometypebuiltins.html#GNOME-TYPE-ICON-LOOKUP-FLAGS:CAPS">GNOME_TYPE_ICON_LOOKUP_FLAGS</a>
+<a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       <a href="libgnomeui-gnometypebuiltins.html#gnome-icon-lookup-flags-get-type">gnome_icon_lookup_flags_get_type</a>
+                                            (void);
+#define     <a href="libgnomeui-gnometypebuiltins.html#GNOME-TYPE-ICON-LOOKUP-RESULT-FLAGS:CAPS">GNOME_TYPE_ICON_LOOKUP_RESULT_FLAGS</a>
+<a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       <a href="libgnomeui-gnometypebuiltins.html#gnome-icon-lookup-result-flags-get-type">gnome_icon_lookup_result_flags_get_type</a>
+                                            (void);
+#define     <a href="libgnomeui-gnometypebuiltins.html#GNOME-TYPE-ICON-THEME:CAPS">GNOME_TYPE_ICON_THEME</a>
+<a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       <a href="libgnomeui-gnometypebuiltins.html#gnome-icon-theme-get-type">gnome_icon_theme_get_type</a>       (void);
+#define     <a href="libgnomeui-gnometypebuiltins.html#GNOME-TYPE-THUMBNAIL-FACTORY:CAPS">GNOME_TYPE_THUMBNAIL_FACTORY</a>
+<a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       <a href="libgnomeui-gnometypebuiltins.html#gnome-thumbnail-factory-get-type">gnome_thumbnail_factory_get_type</a>
+                                            (void);
+</pre></div><div class="refsect1" lang="en"><a name="id2740779"></a><h2>Description</h2><p>
+
+</p></div><div class="refsect1" lang="en"><a name="id2740788"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2740794"></a><h3><a name="GNOME-TYPE-UI-INFO-TYPE:CAPS"></a>GNOME_TYPE_UI_INFO_TYPE</h3><a class="indexterm" name="id2740806"></a><pre class="programlisting">#define GNOME_TYPE_UI_INFO_TYPE gnome_ui_info_type_get_type()
+</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2740822"></a><h3><a name="gnome-ui-info-type-get-type"></a>gnome_ui_info_type_get_type ()</h3><a class="indexterm" name="id2740833"></a><pre class="programlisting"><a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       gnome_ui_info_type_get_type     (void);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2740868"></a><h3><a name="GNOME-TYPE-UI-INFO-CONFIGURABLE-TYPES:CAPS"></a>GNOME_TYPE_UI_INFO_CONFIGURABLE_TYPES</h3><a class="indexterm" name="id2740880"></a><pre class="programlisting">#define GNOME_TYPE_UI_INFO_CONFIGURABLE_TYPES gnome_ui_info_configurable_types_get_type()
+</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2740897"></a><h3><a name="gnome-ui-info-configurable-types-get-type"></a>gnome_ui_info_configurable_types_get_type ()</h3><a class="indexterm" name="id2740910"></a><pre class="programlisting"><a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       gnome_ui_info_configurable_types_get_type
+                                            (void);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2740946"></a><h3><a name="GNOME-TYPE-UI-PIXMAP-TYPE:CAPS"></a>GNOME_TYPE_UI_PIXMAP_TYPE</h3><a class="indexterm" name="id2740958"></a><pre class="programlisting">#define GNOME_TYPE_UI_PIXMAP_TYPE gnome_ui_pixmap_type_get_type()
+</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2740974"></a><h3><a name="gnome-ui-pixmap-type-get-type"></a>gnome_ui_pixmap_type_get_type ()</h3><a class="indexterm" name="id2740985"></a><pre class="programlisting"><a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       gnome_ui_pixmap_type_get_type   (void);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2741021"></a><h3><a name="GNOME-TYPE-INTERACT-STYLE:CAPS"></a>GNOME_TYPE_INTERACT_STYLE</h3><a class="indexterm" name="id2741033"></a><pre class="programlisting">#define GNOME_TYPE_INTERACT_STYLE gnome_interact_style_get_type()
+</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2741049"></a><h3><a name="gnome-interact-style-get-type"></a>gnome_interact_style_get_type ()</h3><a class="indexterm" name="id2741060"></a><pre class="programlisting"><a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       gnome_interact_style_get_type   (void);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2741096"></a><h3><a name="GNOME-TYPE-DIALOG-TYPE:CAPS"></a>GNOME_TYPE_DIALOG_TYPE</h3><a class="indexterm" name="id2741107"></a><pre class="programlisting">#define GNOME_TYPE_DIALOG_TYPE gnome_dialog_type_get_type()
+</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2741123"></a><h3><a name="gnome-dialog-type-get-type"></a>gnome_dialog_type_get_type ()</h3><a class="indexterm" name="id2741134"></a><pre class="programlisting"><a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       gnome_dialog_type_get_type      (void);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2741170"></a><h3><a name="GNOME-TYPE-SAVE-STYLE:CAPS"></a>GNOME_TYPE_SAVE_STYLE</h3><a class="indexterm" name="id2741181"></a><pre class="programlisting">#define GNOME_TYPE_SAVE_STYLE gnome_save_style_get_type()
+</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2741197"></a><h3><a name="gnome-save-style-get-type"></a>gnome_save_style_get_type ()</h3><a class="indexterm" name="id2741208"></a><pre class="programlisting"><a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       gnome_save_style_get_type       (void);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2741244"></a><h3><a name="GNOME-TYPE-RESTART-STYLE:CAPS"></a>GNOME_TYPE_RESTART_STYLE</h3><a class="indexterm" name="id2741256"></a><pre class="programlisting">#define GNOME_TYPE_RESTART_STYLE gnome_restart_style_get_type()
+</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2741272"></a><h3><a name="gnome-restart-style-get-type"></a>gnome_restart_style_get_type ()</h3><a class="indexterm" name="id2741283"></a><pre class="programlisting"><a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       gnome_restart_style_get_type    (void);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2741319"></a><h3><a name="GNOME-TYPE-CLIENT-STATE:CAPS"></a>GNOME_TYPE_CLIENT_STATE</h3><a class="indexterm" name="id2741331"></a><pre class="programlisting">#define GNOME_TYPE_CLIENT_STATE gnome_client_state_get_type()
+</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2741347"></a><h3><a name="gnome-client-state-get-type"></a>gnome_client_state_get_type ()</h3><a class="indexterm" name="id2741358"></a><pre class="programlisting"><a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       gnome_client_state_get_type     (void);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2741393"></a><h3><a name="GNOME-TYPE-CLIENT-FLAGS:CAPS"></a>GNOME_TYPE_CLIENT_FLAGS</h3><a class="indexterm" name="id2741405"></a><pre class="programlisting">#define GNOME_TYPE_CLIENT_FLAGS gnome_client_flags_get_type()
+</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2741421"></a><h3><a name="gnome-client-flags-get-type"></a>gnome_client_flags_get_type ()</h3><a class="indexterm" name="id2741432"></a><pre class="programlisting"><a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       gnome_client_flags_get_type     (void);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2741467"></a><h3><a name="GNOME-TYPE-DATE-EDIT-FLAGS:CAPS"></a>GNOME_TYPE_DATE_EDIT_FLAGS</h3><a class="indexterm" name="id2741479"></a><pre class="programlisting">#define GNOME_TYPE_DATE_EDIT_FLAGS gnome_date_edit_flags_get_type()
+</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2741496"></a><h3><a name="gnome-date-edit-flags-get-type"></a>gnome_date_edit_flags_get_type ()</h3><a class="indexterm" name="id2741506"></a><pre class="programlisting"><a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       gnome_date_edit_flags_get_type  (void);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2741542"></a><h3><a name="GNOME-TYPE-EDGE-POSITION:CAPS"></a>GNOME_TYPE_EDGE_POSITION</h3><a class="indexterm" name="id2741554"></a><pre class="programlisting">#define GNOME_TYPE_EDGE_POSITION gnome_edge_position_get_type()
+</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2741570"></a><h3><a name="gnome-edge-position-get-type"></a>gnome_edge_position_get_type ()</h3><a class="indexterm" name="id2741581"></a><pre class="programlisting"><a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       gnome_edge_position_get_type    (void);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2741617"></a><h3><a name="GNOME-TYPE-FONT-PICKER-MODE:CAPS"></a>GNOME_TYPE_FONT_PICKER_MODE</h3><a class="indexterm" name="id2741629"></a><pre class="programlisting">#define GNOME_TYPE_FONT_PICKER_MODE gnome_font_picker_mode_get_type()
+</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2741645"></a><h3><a name="gnome-font-picker-mode-get-type"></a>gnome_font_picker_mode_get_type ()</h3><a class="indexterm" name="id2741656"></a><pre class="programlisting"><a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       gnome_font_picker_mode_get_type (void);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2741692"></a><h3><a name="GNOME-TYPE-ICON-LIST-MODE:CAPS"></a>GNOME_TYPE_ICON_LIST_MODE</h3><a class="indexterm" name="id2741704"></a><pre class="programlisting">#define GNOME_TYPE_ICON_LIST_MODE gnome_icon_list_mode_get_type()
+</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2741720"></a><h3><a name="gnome-icon-list-mode-get-type"></a>gnome_icon_list_mode_get_type ()</h3><a class="indexterm" name="id2741731"></a><pre class="programlisting"><a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       gnome_icon_list_mode_get_type   (void);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2741767"></a><h3><a name="GNOME-TYPE-MDI-MODE:CAPS"></a>GNOME_TYPE_MDI_MODE</h3><a class="indexterm" name="id2741778"></a><pre class="programlisting">#define GNOME_TYPE_MDI_MODE gnome_mdi_mode_get_type()
+</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2741794"></a><h3><a name="gnome-mdi-mode-get-type"></a>gnome_mdi_mode_get_type ()</h3><a class="indexterm" name="id2741804"></a><pre class="programlisting"><a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       gnome_mdi_mode_get_type         (void);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2741840"></a><h3><a name="GNOME-TYPE-PREFERENCES-TYPE:CAPS"></a>GNOME_TYPE_PREFERENCES_TYPE</h3><a class="indexterm" name="id2741852"></a><pre class="programlisting">#define GNOME_TYPE_PREFERENCES_TYPE gnome_preferences_type_get_type()
+</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2741868"></a><h3><a name="gnome-preferences-type-get-type"></a>gnome_preferences_type_get_type ()</h3><a class="indexterm" name="id2741879"></a><pre class="programlisting"><a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       gnome_preferences_type_get_type (void);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2741915"></a><h3><a name="GNOME-TYPE-THUMBNAIL-SIZE:CAPS"></a>GNOME_TYPE_THUMBNAIL_SIZE</h3><a class="indexterm" name="id2741927"></a><pre class="programlisting">#define GNOME_TYPE_THUMBNAIL_SIZE gnome_thumbnail_size_get_type()
+</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2741943"></a><h3><a name="gnome-thumbnail-size-get-type"></a>gnome_thumbnail_size_get_type ()</h3><a class="indexterm" name="id2741954"></a><pre class="programlisting"><a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       gnome_thumbnail_size_get_type   (void);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2741990"></a><h3><a name="GNOME-TYPE-ICON-LOOKUP-FLAGS:CAPS"></a>GNOME_TYPE_ICON_LOOKUP_FLAGS</h3><a class="indexterm" name="id2742001"></a><pre class="programlisting">#define GNOME_TYPE_ICON_LOOKUP_FLAGS gnome_icon_lookup_flags_get_type()
+</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2742017"></a><h3><a name="gnome-icon-lookup-flags-get-type"></a>gnome_icon_lookup_flags_get_type ()</h3><a class="indexterm" name="id2742029"></a><pre class="programlisting"><a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       gnome_icon_lookup_flags_get_type
+                                            (void);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2742066"></a><h3><a name="GNOME-TYPE-ICON-LOOKUP-RESULT-FLAGS:CAPS"></a>GNOME_TYPE_ICON_LOOKUP_RESULT_FLAGS</h3><a class="indexterm" name="id2742078"></a><pre class="programlisting">#define GNOME_TYPE_ICON_LOOKUP_RESULT_FLAGS gnome_icon_lookup_result_flags_get_type()
+</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2742095"></a><h3><a name="gnome-icon-lookup-result-flags-get-type"></a>gnome_icon_lookup_result_flags_get_type ()</h3><a class="indexterm" name="id2742106"></a><pre class="programlisting"><a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       gnome_icon_lookup_result_flags_get_type
+                                            (void);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2742143"></a><h3><a name="GNOME-TYPE-ICON-THEME:CAPS"></a>GNOME_TYPE_ICON_THEME</h3><a class="indexterm" name="id2742154"></a><pre class="programlisting">#define GNOME_TYPE_ICON_THEME             (gnome_icon_theme_get_type ())
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_TYPE_ICON_THEME</code> is deprecated and should not be used in newly-written code.</p></div><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2742182"></a><h3><a name="gnome-icon-theme-get-type"></a>gnome_icon_theme_get_type ()</h3><a class="indexterm" name="id2742194"></a><pre class="programlisting"><a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       gnome_icon_theme_get_type       (void);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_icon_theme_get_type</code> is deprecated and should not be used in newly-written code.</p></div><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2742242"></a><h3><a name="GNOME-TYPE-THUMBNAIL-FACTORY:CAPS"></a>GNOME_TYPE_THUMBNAIL_FACTORY</h3><a class="indexterm" name="id2742254"></a><pre class="programlisting">#define GNOME_TYPE_THUMBNAIL_FACTORY	(gnome_thumbnail_factory_get_type ())
+</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2742270"></a><h3><a name="gnome-thumbnail-factory-get-type"></a>gnome_thumbnail_factory_get_type ()</h3><a class="indexterm" name="id2742281"></a><pre class="programlisting"><a
+href="../gobject/gobject-Type-Information.html#GType"
+>GType</a>       gnome_thumbnail_factory_get_type
+                                            (void);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="libgnomeui-gnome-stock-icons.html"><b>&lt;&lt; gnome-stock-icons</b></a></td><td align="right"><a accesskey="n" href="libgnomeui-gnome-types.html"><b>gnome-types &gt;&gt;</b></a></td></tr></table></body></html>

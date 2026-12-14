@@ -1,0 +1,484 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>E2kResult (private)</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual">
+<link rel="up" href="ch04.html" title="libexchange private API reference">
+<link rel="prev" href="ximian-connector-E2kOperation-(private).html" title="E2kOperation (private)">
+<link rel="next" href="ximian-connector-test-utils.html" title="test-utils">
+<meta name="generator" content="GTK-Doc V1.3 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="chapter" href="ch02.html" title="Implementation of Connector Features">
+<link rel="chapter" href="ch03.html" title="libexchange public API reference">
+<link rel="chapter" href="ch04.html" title="libexchange private API reference">
+<link rel="chapter" href="ch05.html" title="libxntlm API reference">
+<link rel="chapter" href="ch06.html" title="libexchange vaporware API reference">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="ximian-connector-E2kOperation-(private).html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch04.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual</th>
+<td><a accesskey="n" href="ximian-connector-test-utils.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="ximian-connector-E2kResult-(private)"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">E2kResult (private)</span></h2>
+<p>E2kResult (private) &#8212; private <a href="ximian-connector-e2k-result.html#E2kResult"><span class="type">E2kResult</span></a> methods</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Arrays.html#GArray"
+>GArray</a>*     <a href="ximian-connector-E2kResult-(private).html#e2k-results-array-new">e2k_results_array_new</a>           (void);
+void        <a href="ximian-connector-E2kResult-(private).html#e2k-results-array-add-from-multistatus">e2k_results_array_add_from_multistatus</a>
+                                            (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Arrays.html#GArray"
+>GArray</a> *results_array,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/libsoup/SoupMessage.html"
+>SoupMessage</a> *msg);
+void        <a href="ximian-connector-E2kResult-(private).html#e2k-results-array-free">e2k_results_array_free</a>          (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Arrays.html#GArray"
+>GArray</a> *results_array,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> free_results);
+void        <a href="ximian-connector-E2kResult-(private).html#e2k-results-from-multistatus">e2k_results_from_multistatus</a>    (<a
+href="/opt/gnome/share/gtk-doc/html/libsoup/SoupMessage.html"
+>SoupMessage</a> *msg,
+                                             <a href="ximian-connector-e2k-result.html#E2kResult">E2kResult</a> **results,
+                                             int *nresults);
+<a href="ximian-connector-e2k-result.html#E2kResult">E2kResult</a>*  <a href="ximian-connector-E2kResult-(private).html#e2k-results-copy">e2k_results_copy</a>                (<a href="ximian-connector-e2k-result.html#E2kResult">E2kResult</a> *results,
+                                             int nresults);
+
+<a href="ximian-connector-e2k-http-utils.html#E2kHTTPStatus">E2kHTTPStatus</a> (<a href="ximian-connector-E2kResult-(private).html#E2kResultIterFetchFunc">*E2kResultIterFetchFunc</a>)     (<a href="ximian-connector-e2k-result.html#E2kResultIter">E2kResultIter</a> *iter,
+                                             <a href="E2kContext.html" title="E2kContext">E2kContext</a> *ctx,
+                                             <a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a> *op,
+                                             <a href="ximian-connector-e2k-result.html#E2kResult">E2kResult</a> **results,
+                                             int *nresults,
+                                             int *first,
+                                             int *total,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+void        (<a href="ximian-connector-E2kResult-(private).html#E2kResultIterFreeFunc">*E2kResultIterFreeFunc</a>)        (<a href="ximian-connector-e2k-result.html#E2kResultIter">E2kResultIter</a> *iter,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+<a href="ximian-connector-e2k-result.html#E2kResultIter">E2kResultIter</a>* <a href="ximian-connector-E2kResult-(private).html#e2k-result-iter-new">e2k_result_iter_new</a>          (<a href="E2kContext.html" title="E2kContext">E2kContext</a> *ctx,
+                                             <a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a> *op,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> ascending,
+                                             int total,
+                                             <a href="ximian-connector-E2kResult-(private).html#E2kResultIterFetchFunc">E2kResultIterFetchFunc</a> fetch_func,
+                                             <a href="ximian-connector-E2kResult-(private).html#E2kResultIterFreeFunc">E2kResultIterFreeFunc</a> free_func,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2590719"></a><h2>Description</h2>
+<p>
+These are the <a href="ximian-connector-E2kOperation.html#E2kOperation"><span class="type">E2kOperation</span></a> methods used internally by <a href="E2kContext.html" title="E2kContext"><span class="type">E2kContext</span></a>.
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2597582"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2597588"></a><h3>
+<a name="e2k-results-array-new"></a>e2k_results_array_new ()</h3>
+<a class="indexterm" name="id2597597"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Arrays.html#GArray"
+>GArray</a>*     e2k_results_array_new           (void);</pre>
+<p>
+Creates a new results array</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the array
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2597637"></a><h3>
+<a name="e2k-results-array-add-from-multistatus"></a>e2k_results_array_add_from_multistatus ()</h3>
+<a class="indexterm" name="id2597646"></a><pre class="programlisting">void        e2k_results_array_add_from_multistatus
+                                            (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Arrays.html#GArray"
+>GArray</a> *results_array,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/libsoup/SoupMessage.html"
+>SoupMessage</a> *msg);</pre>
+<p>
+Constructs an <a href="ximian-connector-e2k-result.html#E2kResult"><span class="type">E2kResult</span></a> for each response in <em class="parameter"><code>msg</code></em> and appends them
+to <em class="parameter"><code>results_array</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>results_array</code></em>&#160;:</span></td>
+<td> a results array, created by <a href="ximian-connector-E2kResult-(private).html#e2k-results-array-new"><code class="function">e2k_results_array_new()</code></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>msg</code></em>&#160;:</span></td>
+<td> a 207 Multi-Status response
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2597746"></a><h3>
+<a name="e2k-results-array-free"></a>e2k_results_array_free ()</h3>
+<a class="indexterm" name="id2597755"></a><pre class="programlisting">void        e2k_results_array_free          (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Arrays.html#GArray"
+>GArray</a> *results_array,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> free_results);</pre>
+<p>
+Frees <em class="parameter"><code>results_array</code></em>, and optionally its contents</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>results_array</code></em>&#160;:</span></td>
+<td> the array
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>free_results</code></em>&#160;:</span></td>
+<td> whether or not to also free the contents of the array
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2597832"></a><h3>
+<a name="e2k-results-from-multistatus"></a>e2k_results_from_multistatus ()</h3>
+<a class="indexterm" name="id2590766"></a><pre class="programlisting">void        e2k_results_from_multistatus    (<a
+href="/opt/gnome/share/gtk-doc/html/libsoup/SoupMessage.html"
+>SoupMessage</a> *msg,
+                                             <a href="ximian-connector-e2k-result.html#E2kResult">E2kResult</a> **results,
+                                             int *nresults);</pre>
+<p>
+Parses <em class="parameter"><code>msg</code></em> and puts the results in *<em class="parameter"><code>results</code></em> and *<em class="parameter"><code>nresults</code></em>.
+The caller should free the data with <a href="ximian-connector-e2k-result.html#e2k-results-free"><code class="function">e2k_results_free()</code></a></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>msg</code></em>&#160;:</span></td>
+<td> a 207 Multi-Status response
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>results</code></em>&#160;:</span></td>
+<td> pointer to a variable to store an array of E2kResult in
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>nresults</code></em>&#160;:</span></td>
+<td> pointer to a variable to store the length of *<em class="parameter"><code>results</code></em> in
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2590890"></a><h3>
+<a name="e2k-results-copy"></a>e2k_results_copy ()</h3>
+<a class="indexterm" name="id2590900"></a><pre class="programlisting"><a href="ximian-connector-e2k-result.html#E2kResult">E2kResult</a>*  e2k_results_copy                (<a href="ximian-connector-e2k-result.html#E2kResult">E2kResult</a> *results,
+                                             int nresults);</pre>
+<p>
+Performs a deep copy of <em class="parameter"><code>results</code></em></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>results</code></em>&#160;:</span></td>
+<td> a results array returned from <a href="ximian-connector-E2kResult-(private).html#e2k-results-from-multistatus"><code class="function">e2k_results_from_multistatus()</code></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>nresults</code></em>&#160;:</span></td>
+<td> the length of <em class="parameter"><code>results</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a copy of <em class="parameter"><code>results</code></em>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2591007"></a><h3>
+<a name="E2kResultIterFetchFunc"></a>E2kResultIterFetchFunc ()</h3>
+<a class="indexterm" name="id2591016"></a><pre class="programlisting"><a href="ximian-connector-e2k-http-utils.html#E2kHTTPStatus">E2kHTTPStatus</a> (*E2kResultIterFetchFunc)     (<a href="ximian-connector-e2k-result.html#E2kResultIter">E2kResultIter</a> *iter,
+                                             <a href="E2kContext.html" title="E2kContext">E2kContext</a> *ctx,
+                                             <a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a> *op,
+                                             <a href="ximian-connector-e2k-result.html#E2kResult">E2kResult</a> **results,
+                                             int *nresults,
+                                             int *first,
+                                             int *total,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre>
+<p>
+This is used by <a href="ximian-connector-e2k-result.html#E2kResultIter"><span class="type">E2kResultIter</span></a> to fetch more results
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>iter</code></em>&#160;:</span></td>
+<td>the <a href="ximian-connector-e2k-result.html#E2kResultIter"><span class="type">E2kResultIter</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ctx</code></em>&#160;:</span></td>
+<td>
+<em class="parameter"><code>iter</code></em>'s <a href="E2kContext.html" title="E2kContext"><span class="type">E2kContext</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>op</code></em>&#160;:</span></td>
+<td>
+<em class="parameter"><code>iter</code></em>'s <a href="ximian-connector-E2kOperation.html#E2kOperation"><span class="type">E2kOperation</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>results</code></em>&#160;:</span></td>
+<td>on return, should contain the new results
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>nresults</code></em>&#160;:</span></td>
+<td>on return, should contain the number of results on <em class="parameter"><code>results</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>first</code></em>&#160;:</span></td>
+<td>on return, indicates the index of the first returned result.
+(That is, where <em class="parameter"><code>results</code></em>[0] would fall in the complete list of results.)
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>total</code></em>&#160;:</span></td>
+<td>on return, indicates the total number of results that will
+eventually be returned
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user_data</code></em>&#160;:</span></td>
+<td>
+<em class="parameter"><code>iter</code></em>'s user_data
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>the HTTP status (if successful, implies that <em class="parameter"><code>results</code></em>, etc,
+were set)
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2599483"></a><h3>
+<a name="E2kResultIterFreeFunc"></a>E2kResultIterFreeFunc ()</h3>
+<a class="indexterm" name="id2599492"></a><pre class="programlisting">void        (*E2kResultIterFreeFunc)        (<a href="ximian-connector-e2k-result.html#E2kResultIter">E2kResultIter</a> *iter,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre>
+<p>
+Called to free an <a href="ximian-connector-e2k-result.html#E2kResultIter"><span class="type">E2kResultIter</span></a> when the caller is done with it
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>iter</code></em>&#160;:</span></td>
+<td>the iter
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user_data</code></em>&#160;:</span></td>
+<td>
+<em class="parameter"><code>iter</code></em>'s user_data
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2599571"></a><h3>
+<a name="e2k-result-iter-new"></a>e2k_result_iter_new ()</h3>
+<a class="indexterm" name="id2599581"></a><pre class="programlisting"><a href="ximian-connector-e2k-result.html#E2kResultIter">E2kResultIter</a>* e2k_result_iter_new          (<a href="E2kContext.html" title="E2kContext">E2kContext</a> *ctx,
+                                             <a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a> *op,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> ascending,
+                                             int total,
+                                             <a href="ximian-connector-E2kResult-(private).html#E2kResultIterFetchFunc">E2kResultIterFetchFunc</a> fetch_func,
+                                             <a href="ximian-connector-E2kResult-(private).html#E2kResultIterFreeFunc">E2kResultIterFreeFunc</a> free_func,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre>
+<p>
+Creates a object that can be used to return the results of
+a Multi-Status query on <em class="parameter"><code>ctx</code></em>.
+</p>
+<p>
+<em class="parameter"><code>fetch_func</code></em> will be called to fetch results, and it may update the
+<span class="type">first</span> and <span class="type">total</span> fields if necessary. If <em class="parameter"><code>ascending</code></em> is <code class="literal">TRUE</code>, then
+<a href="ximian-connector-e2k-result.html#e2k-result-iter-next"><code class="function">e2k_result_iter_next()</code></a> will first return the first result, then the
+second result, etc. If <em class="parameter"><code>ascending</code></em> is <code class="literal">FALSE</code>, it will return the
+last result, then the second-to-last result, etc.
+</p>
+<p>
+When all of the results returned by the first <em class="parameter"><code>fetch_func</code></em> call have
+been returned to the caller, <em class="parameter"><code>fetch_func</code></em> will be called again to
+get more results. This will continue until <em class="parameter"><code>fetch_func</code></em> returns 0
+results, or returns an error code.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ctx</code></em>&#160;:</span></td>
+<td> an <a href="E2kContext.html" title="E2kContext"><span class="type">E2kContext</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>op</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-E2kOperation.html#E2kOperation"><span class="type">E2kOperation</span></a>, to use for cancellation
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ascending</code></em>&#160;:</span></td>
+<td> <code class="literal">TRUE</code> if results should be returned in ascending
+order, <code class="literal">FALSE</code> if they should be returned in descending order
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>total</code></em>&#160;:</span></td>
+<td> the total number of results that will be returned, or -1
+if not yet known
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>fetch_func</code></em>&#160;:</span></td>
+<td> function to call to fetch more results
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>free_func</code></em>&#160;:</span></td>
+<td> function to call when the iterator is freed
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user_data</code></em>&#160;:</span></td>
+<td> data to pass to <em class="parameter"><code>fetch_func</code></em> and <em class="parameter"><code>free_func</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new iterator
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2599901"></a><h2>See Also</h2>
+<p>
+<a href="ximian-connector-e2k-result.html#E2kResult"><span class="type">E2kResult</span></a>, <a href="E2kContext.html" title="E2kContext"><span class="type">E2kContext</span></a>
+</p>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="ximian-connector-E2kOperation-(private).html"><b>&lt;&lt;&#160;E2kOperation (private)</b></a></td>
+<td align="right"><a accesskey="n" href="ximian-connector-test-utils.html"><b>test-utils&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

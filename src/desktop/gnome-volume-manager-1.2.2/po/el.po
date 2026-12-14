@@ -1,0 +1,366 @@
+# translation of el.po to 
+# This file is distributed under the same license as the PACKAGE package.
+# Copyright (C) 2005 THE PACKAGE'S COPYRIGHT HOLDER.
+# Kostas Papadimas <pkst@gnome.org>, 2004.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: el\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-02-20 11:08+0200\n"
+"PO-Revision-Date: 2005-02-20 11:09+0200\n"
+"Last-Translator: Nikos Charonitakis <charosn@her.forthnet.gr>\n"
+"Language-Team:  <nls@tux.hellug.gr>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit"
+
+#: gnome-volume-manager.schemas.in.h:1
+msgid "':' delimited list of paths to check for autorun binaries and scripts."
+msgstr "':' delimited list of paths to check for autorun binaries and scripts."
+
+#: gnome-volume-manager.schemas.in.h:2
+msgid "Automount removable drives"
+msgstr "Αυτόματη προσάρτηση αφαιρούμενων δίσκων"
+
+#: gnome-volume-manager.schemas.in.h:3
+msgid "Automount removable media"
+msgstr "Αυτόματη προσάρτηση αφαιρούμενων μέσων"
+
+#: gnome-volume-manager.schemas.in.h:4
+msgid "Autorun nautilus"
+msgstr "Αυτόματη εκτέλεση ναυτίλου"
+
+#: gnome-volume-manager.schemas.in.h:5
+msgid "Autorun path"
+msgstr "Διαδρομή αυτόματης εκτέλεσης"
+
+#: gnome-volume-manager.schemas.in.h:6
+msgid "CD burn command"
+msgstr "Εντολή εγγραφής CD"
+
+#: gnome-volume-manager.schemas.in.h:7
+msgid "CD play command"
+msgstr "Εντολή αναπαραγωγής CD"
+
+#: gnome-volume-manager.schemas.in.h:8
+msgid ""
+"Command to run when a digital camera is connected or media from a digital "
+"camera is inserted."
+msgstr ""
+"Εντολή που θα εκτελείται όταν συνδέεται μια ψηφιακή κάμερα ή εισάγεται ένα "
+"μέσο από μια ψηφιακή κάμερα."
+
+#: gnome-volume-manager.schemas.in.h:9
+msgid "Command to run when a video DVD is inserted."
+msgstr "Εντολή που θα εκτελείται όταν εισάγεται ένα video DVD."
+
+#: gnome-volume-manager.schemas.in.h:10
+msgid "Command to run when an audio CD is inserted."
+msgstr "Εντολή που θα εκτελείται όταν εισάγεται ένα CD ήχου."
+
+#: gnome-volume-manager.schemas.in.h:11
+msgid "Command to run when an empty CD is inserted."
+msgstr "Εντολή που θα εκτελείται όταν εισάγεται ένα κενό CD."
+
+#: gnome-volume-manager.schemas.in.h:12
+msgid "Command to run when the eject button on a optical drive is pressed."
+msgstr ""
+"Εντολή που θα εκτελείται όταν πατιέται το κουμπί εξαγωγής σε έναν οπτικό "
+"δίσκο."
+
+#: gnome-volume-manager.schemas.in.h:13
+msgid "DVD play command"
+msgstr "Εντολή αναπαραγωγής DVD"
+
+#: gnome-volume-manager.schemas.in.h:14
+msgid "Eject command"
+msgstr "Εντολή εξαγωγής"
+
+#: gnome-volume-manager.schemas.in.h:15
+msgid "Open nautilus on removeable media insert."
+msgstr "Άνοιγμα ναυτίλου κατά την εισαγωγή αφαιρούμενων μέσων"
+
+#: gnome-volume-manager.schemas.in.h:16
+msgid "Perform autorun"
+msgstr "Να γίνει αυτόματη εκτέλεση"
+
+#: gnome-volume-manager.schemas.in.h:17
+msgid "Photo management command"
+msgstr "Εντολή διαχείρισης φωτογραφίας"
+
+#: gnome-volume-manager.schemas.in.h:18
+msgid "Play inserted audio CD's"
+msgstr "Αναπαραγωγή εισηγμένων CD"
+
+#: gnome-volume-manager.schemas.in.h:19
+msgid "Play inserted video DVDs"
+msgstr "Αναπαραγωγή εισηγμένων DVD"
+
+#: gnome-volume-manager.schemas.in.h:20
+msgid "Run CD burn command"
+msgstr "Εκτέλεση εντολής εγγραφής CD"
+
+#: gnome-volume-manager.schemas.in.h:21
+msgid "Run photo management command"
+msgstr "Εκτέλεση εντολής διαχείρισης φωτογραφίας"
+
+#: gnome-volume-manager.schemas.in.h:22
+msgid ""
+"Whether autorun programs (binaries and scripts located in 'autorun_path') "
+"are run on newly mounted media."
+msgstr ""
+"Αν τα προγράμματα αυτόματης εκτέλεσης (binaries και δέσμες ενεργειών που "
+"βρίσκονται στο 'autorun_path') θα εκτελούνται κατά την προσάρτηση νέων μέσων."
+
+#: gnome-volume-manager.schemas.in.h:23
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"drives when they are inserted."
+msgstr ""
+"Αν ο gnome-volume-manager θα προσαρτά αυτόματα αφαιρούμενα αποθηκευτικά μέσα "
+"κατά την εισαγωγή τους"
+
+#: gnome-volume-manager.schemas.in.h:24
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"media when they are inserted."
+msgstr ""
+"Αν ο gnome-volume-manager θα προσαρτά αυτόματα κατά την εισαγωγή τα "
+"αφαιρούμενα αποθηκευτικά μέσα"
+
+#: gnome-volume-manager.schemas.in.h:25
+msgid ""
+"Whether, when a blank CD is inserted, gnome-volume-manager should run "
+"'autoburn_cdr_command'."
+msgstr ""
+"Αν ο gnome-volume-manager θα εκτελεί την εντολή 'autoburn_cdr_command' , "
+"όταν εισάγετε ένα κενό CD"
+
+#: gnome-volume-manager.schemas.in.h:26
+msgid ""
+"Whether, when a digital camera is connected or media from a digital camera "
+"is inserted, gnome-volume-manager should run 'autophoto_command'."
+msgstr ""
+"Αν ο gnome-volume-manager θα εκτελεί την εντολή  'autophoto_command'  όταν "
+"εισάγεται μια ψηφιακή κάμερα ή μια κάρτα ψηφιακής κάμερας"
+
+#: gnome-volume-manager.schemas.in.h:27
+msgid ""
+"Whether, when a video DVD is inserted, gnome-volume-manager should run "
+"'autoplay_dvd_command'."
+msgstr ""
+"Αν ο gnome-volume-manager θα εκτελεί την εντολή  'autoplay_dvd_command' όταν "
+"εισάγεται ένα video DVD"
+
+#: gnome-volume-manager.schemas.in.h:28
+msgid ""
+"Whether, when an audio CD is inserted, gnome-volume-manager should run "
+"'autoplay_cda_command'."
+msgstr ""
+"Αν ο gnome-volume-manager θα εκτελεί την εντολή  'autoplay_cda_command' όταν "
+"εισάγεται ένα CD ήχου."
+
+#: gnome-volume-properties.desktop.in.h:1
+msgid "Configure management of removable drives and media"
+msgstr "Ρύθμιση διαχείρισης αφαιρούμενων συσκευών και μέσων"
+
+#: gnome-volume-properties.desktop.in.h:2
+msgid "Removable Drives and Media"
+msgstr "Αφαιρούμενοι δίσκοι και μέσα"
+
+#: gnome-volume-properties.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: gnome-volume-properties.glade.h:2
+msgid "*"
+msgstr "*"
+
+#: gnome-volume-properties.glade.h:3
+msgid "<b>Audio CD Discs</b>"
+msgstr "<b>CDs Ήχου</b>"
+
+#: gnome-volume-properties.glade.h:4
+msgid "<b>Blank CD and DVD Discs</b>"
+msgstr "<b>Κενοί δίσκοι CD και DVD</b>"
+
+#: gnome-volume-properties.glade.h:5
+msgid "<b>Digital Camera</b>"
+msgstr "<b>Ψηφιακή Κάμερα</b>"
+
+#: gnome-volume-properties.glade.h:6
+msgid "<b>Removable Storage</b>"
+msgstr "<b>Αφαιρούμενοι Δίσκοι</b>"
+
+#: gnome-volume-properties.glade.h:7
+msgid "<b>Video DVD Discs</b>"
+msgstr "<b>DVD Βίντεο</b>"
+
+#: gnome-volume-properties.glade.h:8
+msgid "Browse _removable media when inserted"
+msgstr "Περιήγηση αφαιρούμενων μέσων κατά την ε_ισαγωγή"
+
+#: gnome-volume-properties.glade.h:9
+msgid "C_ommand:"
+msgstr "Εντ_ολή:"
+
+#: gnome-volume-properties.glade.h:10
+msgid "Co_mmand:"
+msgstr "Ε_ντολή:"
+
+#: gnome-volume-properties.glade.h:11
+msgid "Comman_d:"
+msgstr "Εντο_λή:"
+
+#: gnome-volume-properties.glade.h:12
+msgid "Command:"
+msgstr "Εντολή:"
+
+#: gnome-volume-properties.glade.h:13
+msgid "Drives and Media Preferences"
+msgstr "Προτιμήσεις Οδηγών και Μέσων"
+
+#: gnome-volume-properties.glade.h:14
+msgid "Import digital _photographs when connected"
+msgstr "Εισαγωγή ψηφιακών _φωτογραφικών κατά την σύνδεση "
+
+#: gnome-volume-properties.glade.h:15
+msgid "Mount removable media when _inserted"
+msgstr "Προσάρτηση αφαιρούμενων μέσων κατά την ε_ισαγωγή"
+
+#: gnome-volume-properties.glade.h:16
+msgid "Multimedia"
+msgstr "Πολυμέσα"
+
+#: gnome-volume-properties.glade.h:17
+msgid "Perform action on _blank discs when inserted"
+msgstr "Εκτέλεση μιας ενέργειας κατά την εισαγωγή  _κενών δίσκων"
+
+#: gnome-volume-properties.glade.h:18
+msgid "Play _audio CD discs when inserted"
+msgstr "Αναπαραγωγή CD ή_χου κατά την εισαγωγή"
+
+#: gnome-volume-properties.glade.h:19
+msgid "Play _video DVD disks when inserted"
+msgstr "Αναπαραγωγή _DVD βίντεο κατά την εισαγωγή"
+
+#: gnome-volume-properties.glade.h:20
+msgid "Removable Drives and Media Preferences"
+msgstr "Προτιμήσεις αφαιρούμενων δίσκων και μέσων"
+
+#: gnome-volume-properties.glade.h:21
+msgid "Storage"
+msgstr "Αποθηκευτικά μέσα"
+
+#: gnome-volume-properties.glade.h:22
+msgid "_Auto-run programs on new drives and media"
+msgstr "_Αυτόματη εκτέλεση προγραμμάτων σε νέους δίσκους και μέσα"
+
+#: gnome-volume-properties.glade.h:23
+msgid "_Mount removable drives when hot-plugged"
+msgstr "Π_ροσάρτηση αφαιρούμενων δίσκων όταν γίνονται hot-plugged"
+
+#: src/manager.c:229
+msgid "Run command from inserted media?"
+msgstr "Εκτέλεση εντολής από εισηγμένα μέσα;"
+
+#: src/manager.c:232
+#, c-format
+msgid "The file \"%s\" on the inserted media is an auto-runfile."
+msgstr "Το αρχείο \"%s\" στο εισηφμένο μέσο είναι auto-runfile."
+
+#: src/manager.c:237
+msgid "_Run Command"
+msgstr "Ε_κτέλεση εντολής"
+
+#: src/manager.c:319
+msgid "Import photos from device?"
+msgstr "Εισγωγή φωτογραφιών από την συσκευή;"
+
+#: src/manager.c:321
+msgid ""
+"There are photos on the inserted media. Would you like to import these "
+"photos into your photo album?"
+msgstr ""
+"Υπάρχουν φωτογραφίες στο εισηγμένο μέσο. Θέλετε να εισάγετε αυτές τiς "
+"φωτογραφίες σταφωτογραφικά άλμπουμ σας;"
+
+#: src/manager.c:327 src/manager.c:373
+msgid "_Import Photos"
+msgstr "Ε_ισαγωγή φωτογραφιών"
+
+#: src/manager.c:366
+msgid "Import photos from camera?"
+msgstr "Εισαγωγή φωτογραφιών από κάμερα;"
+
+#: src/manager.c:368
+msgid ""
+"There are photos on the plugged-in camera. Would you like to import these "
+"photos into your photo album?"
+msgstr ""
+"Υπάρχουν φωτογραφίες στην συνδεδεμένη κάμερα."
+" Θέλετε να εισάγετε αυτές τις φωτογραφίες στοφωτογραφικό άλμπουμ σας;"
+
+#: src/manager.c:556
+msgid "Browse files or play tracks from disc?"
+msgstr "Εξερεύνηση αρχείων ή αναπαραγωγή κομματιών από τον δίσκο;"
+
+#: src/manager.c:559
+msgid ""
+"There are both audio tracks and data files on the inserted disc. Choose if "
+"you want to play the audio tracks to listen to music or browse the files to "
+"manage the stored data."
+msgstr ""
+"Υπάρχουν κομμλατια ήχου και αρχεία δεδομένων στο εισηγμένο δίσκο. Επιλέξτε "
+"ανθέλετε να παίξετε τα κομμάτια ήχου ή να εξερευνήσετε τα αρχεία."
+
+#: src/manager.c:565
+msgid "_Browse Files"
+msgstr "Ε_ξερεύνηση αρχείων"
+
+#: src/manager.c:567
+msgid "_Play Tracks"
+msgstr "Α_ναπαραγωγή κομματιών"
+
+#: src/properties.c:187
+#, c-format
+msgid ""
+"Error starting gnome-volume-manager daemon:\n"
+"%s"
+msgstr ""
+"Σφάλμα εκκίνησης δαίμονα gnome-volume-manager:\n"
+"%s"
+
+#: src/properties.c:375
+msgid "Volume management not supported"
+msgstr "Δεν υποστηρίζεται η διαχείριση τόμων"
+
+#: src/properties.c:377
+msgid ""
+"The \"hald\" service is required but not currently running. Enable the "
+"service and rerun this applet, or contact your system administrator."
+msgstr ""
+"Η υπηρεσία \"hald\" που απαιτείται δεν εκτελείται. Ενεργοποιήστε την "
+"υπηρεσίακαι επανεκκινήστε αυτό το εφαρμογίδιο, ή επικοινωνήστε με τον "
+"διαχειριστή του συστήματος σας."
+
+#: src/properties.c:400
+msgid "Could not load the main interface"
+msgstr "Αδυναμία φόρτωσης κύριας διεπαφής"
+
+#: src/properties.c:403
+msgid "Please make sure that the volume manager is properly installed"
+msgstr "Παρακαλώ βεβαιωθείτε ότι έχει εγκατασταθεί σωστά ο volume manager"
+
+#~ msgid "Play DVD Videos when inserted"
+#~ msgstr "Αναπαραγωγή  DVD Videos κατά την εισαγωγή"
+
+#~ msgid "Play a_udio CDs when inserted"
+#~ msgstr "Αναπαραγωγή CD ή_χου κατά την εισαγωγή"
+
+#~ msgid "Do you want to run %s?"
+#~ msgstr "Θέλετε να εκτελέσετε το %s;"
+
+#~ msgid "_Play"
+#~ msgstr "Ανα_παραγωγή"

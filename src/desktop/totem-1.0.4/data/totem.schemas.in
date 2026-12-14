@@ -1,0 +1,244 @@
+<gconfschemafile>
+    <schemalist>    
+
+      <schema>
+        <key>/schemas/apps/totem/show_vfx</key>
+	<applyto>/apps/totem/show_vfx</applyto>
+	<owner>totem</owner>
+	<type>bool</type>
+	<default>true</default>
+	<locale name="C">
+	  <short>Show visual effects when no video is displayed</short>
+	  <long>
+	    Show visual effects when playing an audio only file.
+	  </long>
+	</locale>
+      </schema>
+
+      <schema>
+        <key>/schemas/apps/totem/visual</key>
+	<applyto>/apps/totem/visual</applyto>
+	<owner>totem</owner>
+	<type>string</type>
+	<default>goom</default>
+	<locale name="C">
+	  <short>Name of the visual effects plugins</short>
+	  <long>Name of the visual effects plugins.</long>
+	</locale>
+      </schema>
+
+      <schema>
+        <key>/schemas/apps/totem/brightness</key>
+	<applyto>/apps/totem/brightness</applyto>
+	<owner>totem</owner>
+	<type>int</type>
+	<default>32767</default>
+	<locale name="C">
+	  <short>The brightness of the video</short>
+	  <long>The brightness of the video.</long>
+	</locale>
+      </schema>
+
+      <schema>
+        <key>/schemas/apps/totem/contrast</key>
+	<applyto>/apps/totem/contrast</applyto>
+	<owner>totem</owner>
+	<type>int</type>
+	<default>32767</default>
+	<locale name="C">
+	  <short>The contrast of the video</short>
+	  <long>The contrast of the video.</long>
+	</locale>
+      </schema>
+
+      <schema>
+        <key>/schemas/apps/totem/hue</key>
+	<applyto>/apps/totem/hue</applyto>
+	<owner>totem</owner>
+	<type>int</type>
+	<default>32767</default>
+	<locale name="C">
+	  <short>The hue of the video</short>
+	  <long>The hue of the video.</long>
+	</locale>
+      </schema>
+
+      <schema>
+        <key>/schemas/apps/totem/saturation</key>
+	<applyto>/apps/totem/saturation</applyto>
+	<owner>totem</owner>
+	<type>int</type>
+	<default>32767</default>
+	<locale name="C">
+	  <short>The saturation of the video</short>
+	  <long>The saturation of the video.</long>
+	</locale>
+      </schema>
+
+      <schema>
+        <key>/schemas/apps/totem/auto_resize</key>
+	<applyto>/apps/totem/auto_resize</applyto>
+	<owner>totem</owner>
+	<type>bool</type>
+	<default>FALSE</default>
+	<locale name="C">
+	  <short>Resize the canvas automatically on file load</short>
+	  <long>Resize the canvas automatically on file load.</long>
+	</locale>
+      </schema>
+
+      <schema>
+        <key>/schemas/apps/totem/mediadev</key>
+	<applyto>/apps/totem/mediadev</applyto>
+	<owner>totem</owner>
+	<type>string</type>
+	<default>auto</default>
+	<locale name="C">
+	  <short>Path to the optical media device</short>
+	  <long>Path to the optical media device.</long>
+	</locale>
+      </schema>
+
+      <schema>
+        <key>/schemas/apps/totem/repeat</key>
+	<applyto>/apps/totem/repeat</applyto>
+	<owner>totem</owner>
+	<type>bool</type>
+	<default>FALSE</default>
+	<locale name="C">
+	  <short>Repeat mode</short>
+	  <long>Repeat mode.</long>
+	</locale>
+      </schema>
+
+      <schema>
+        <key>/schemas/apps/totem/shuffle</key>
+	<applyto>/apps/totem/shuffle</applyto>
+	<owner>totem</owner>
+	<type>bool</type>
+	<default>FALSE</default>
+	<locale name="C">
+	  <short>Shuffle mode</short>
+	  <long>Shuffle mode.</long>
+	</locale>
+      </schema>
+
+      <schema>
+        <key>/schemas/apps/totem/deinterlace</key>
+	<applyto>/apps/totem/deinterlace</applyto>
+	<owner>totem</owner>
+	<type>bool</type>
+	<default>FALSE</default>
+	<locale name="C">
+	  <short>Enable deinterlacing</short>
+	  <long>Enable deinterlacing.</long>
+	</locale>
+      </schema>
+
+      <schema>
+        <key>/schemas/apps/totem/playlist_x</key>
+	<applyto>/apps/totem/playlist_x</applyto>
+	<owner>totem</owner>
+	<type>int</type>
+	<default>-1</default>
+	<locale name="C">
+	  <short>X coordinate for the Playlist</short>
+	  <long>X coordinate for the Playlist.</long>
+	</locale>
+      </schema>
+
+      <schema>
+        <key>/schemas/apps/totem/playlist_y</key>
+	<applyto>/apps/totem/playlist_y</applyto>
+	<owner>totem</owner>
+	<type>int</type>
+	<default>-1</default>
+	<locale name="C">
+	<short>Y coordinate for the Playlist</short>
+	<long>Y coordinate for the Playlist.</long>
+	</locale>
+      </schema>
+
+      <schema>
+        <key>/schemas/apps/totem/debug</key>
+	<applyto>/apps/totem/debug</applyto>
+	<owner>totem</owner>
+	<type>bool</type>
+	<default>false</default>
+	<locale name="C">
+	  <short>Whether to enable debug for the playback engine</short>
+	  <long>Whether to enable debug for the playback engine.</long>
+	</locale>
+      </schema>
+
+      <schema>
+        <key>/schemas/apps/totem/audio_output_type</key>
+	<applyto>/apps/totem/audio_output_type</applyto>
+	<owner>totem</owner>
+	<type>int</type>
+	<default>0</default>
+	<locale name="C">
+	  <short>Type of audio output to use</short>
+	  <long>
+	    Type of audio output to use:
+	    "0" for stereo,
+	    "1" for 4-channel output, 
+	    "2" for 5.0 channel output,
+	    "3" for 5.1 channel output,
+	    "4" for AC3 Passthrough.
+	  </long>
+	</locale>
+      </schema>
+
+      <schema>
+        <key>/schemas/apps/totem/window_on_top</key>
+	<applyto>/apps/totem/window_on_top</applyto>
+	<owner>totem</owner>
+	<type>bool</type>
+	<default>false</default>
+	<locale name="C">
+	  <short>Whether the main window should stay on top</short>
+	  <long>
+	    Whether the main window should stay on top of the other ones
+	  </long>
+	</locale>
+      </schema>
+
+      <schema>
+        <key>/schemas/apps/totem/window_w</key>
+	<applyto>/apps/totem/window_w</applyto>
+	<owner>totem</owner>
+	<type>int</type>
+	<default>-1</default>
+	<locale name="C">
+	  <short>Width of the video widget</short>
+	  <long>Width of the video widget</long>
+        </locale>
+      </schema>
+
+      <schema>
+        <key>/schemas/apps/totem/window_h</key>
+	<applyto>/apps/totem/window_h</applyto>
+	<owner>totem</owner>
+	<type>int</type>
+	<default>-1</default>
+	<locale name="C">
+	  <short>Height of the video widget</short>
+	  <long>Height of the video widget</long>
+	</locale>
+      </schema>
+
+      <schema>
+        <key>/schemas/apps/totem/volume</key>
+	<applyto>/apps/totem/volume</applyto>
+	<owner>totem</owner>
+	<type>int</type>
+	<default>50</default>
+	<locale name="C">
+	  <short>Sound volume</short>
+	  <long>Sound volume, in percent, between 0 and 100</long>
+	</locale>
+      </schema>
+
+  </schemalist>
+</gconfschemafile>

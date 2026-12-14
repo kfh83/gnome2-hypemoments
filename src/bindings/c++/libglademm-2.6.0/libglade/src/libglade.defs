@@ -1,0 +1,3 @@
+(include libglade_methods.defs)
+(include libglade_signals.defs)
+(include libglade_vfuncs.defs)

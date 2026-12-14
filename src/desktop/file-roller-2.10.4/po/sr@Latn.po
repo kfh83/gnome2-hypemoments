@@ -1,0 +1,1437 @@
+# Serbian translation of file-roller
+# Courtesy of Prevod.org team (http://prevod.org/) -- 2003, 2004, 2005.
+#
+# This file is distributed under the same license as the file-roller package.
+#
+# Maintainer: Slobodan Sredojević <ssl@uns.ns.ac.yu>
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: file-roller\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-03-02 14:15+0100\n"
+"PO-Revision-Date: 2005-03-02 14:16+0100\n"
+"Last-Translator: Slobodan Sredojević <ssl@uns.ns.ac.yu>\n"
+"Language-Team: Serbian (sr) <gnom@prevod.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3;    plural=n%10==1 && n%100!=11 ? 0 :    n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+
+#: component/File_Roller_Component.server.in.in.h:1
+#: nautilus/nautilus-fileroller.c:279
+msgid "Create Archive..."
+msgstr "Napravi _arhivu..."
+
+#: component/File_Roller_Component.server.in.in.h:2
+#: nautilus/nautilus-fileroller.c:243
+msgid "Extract Here"
+msgstr "Raspakuj ovde"
+
+#: component/File_Roller_Component.server.in.in.h:3
+msgid "File Roller Component add operations"
+msgstr "Operacije dodavanja za File Roller komponentu"
+
+#: component/File_Roller_Component.server.in.in.h:4
+msgid "File Roller Component extract operations"
+msgstr "Operacije raspakivanja za File Roller komponentu"
+
+#: component/File_Roller_Component.server.in.in.h:5
+msgid "File roller component"
+msgstr "File roller komponenta"
+
+#: nautilus/nautilus-fileroller.c:244
+msgid "Extract the selected archive in the current position"
+msgstr "Raspakuj izabranu arhivu na tekuću putanju"
+
+#: nautilus/nautilus-fileroller.c:261
+msgid "Extract To..."
+msgstr "Raspakuj u..."
+
+#: nautilus/nautilus-fileroller.c:262
+msgid "Extract the selected archive"
+msgstr "Raspakuj izabranu arhivu"
+
+#: nautilus/nautilus-fileroller.c:280
+msgid "Create an archive with the selected objects"
+msgstr "Napravi arhivu od izabranih objekata"
+
+#. Create the application.
+#: file-roller.desktop.in.h:1 src/gtk-utils.c:390 src/main.c:105
+#: src/window.c:842 src/window.c:1297 src/window.c:3280
+msgid "Archive Manager"
+msgstr "Upravljanje arhivom"
+
+#: file-roller.desktop.in.h:2
+msgid "Create and modify an archive"
+msgstr "Napravite i izmenite neku arhivu"
+
+#: src/actions.c:112
+msgid "Automatic"
+msgstr "Prepoznaj po nastavku"
+
+#: src/actions.c:117
+msgid "Ar (.ar)"
+msgstr "Ar (.ar)"
+
+#: src/actions.c:129
+msgid "Arj (.arj)"
+msgstr "Arj (.arj)"
+
+#: src/actions.c:158
+msgid "Ear (.ear)"
+msgstr "Ear (.ear)"
+
+#: src/actions.c:171
+msgid "Jar (.jar)"
+msgstr "Jar (.jar)"
+
+#: src/actions.c:185
+msgid "Lha (.lzh)"
+msgstr "Lha (.lzh)"
+
+#: src/actions.c:202
+msgid "Rar (.rar)"
+msgstr "Rar (.rar)"
+
+#: src/actions.c:217
+msgid "Tar uncompressed (.tar)"
+msgstr "Tar nekompresovana (.tar)"
+
+#: src/actions.c:226
+msgid "Tar compressed with bzip (.tar.bz)"
+msgstr "Tar kompresovana sa bzip programom (.tar.bz)"
+
+#: src/actions.c:232
+msgid "Tar compressed with bzip2 (.tar.bz2)"
+msgstr "Tar kompresovana sa bzip2 programom (.tar.bz2)"
+
+#: src/actions.c:242
+msgid "Tar compressed with gzip (.tar.gz)"
+msgstr "Tar kompresovana sa gzip programom (tar.gz)"
+
+#: src/actions.c:252
+msgid "Tar compressed with lzop (.tar.lzo)"
+msgstr "Tar kompresovana sa lzop programom (.tar.lzo)"
+
+#: src/actions.c:260
+msgid "Tar compressed with compress (.tar.Z)"
+msgstr "Tar kompresovana sa compress programom (.tar.Z)"
+
+#: src/actions.c:291
+msgid "War (.war)"
+msgstr "War (.war)"
+
+#: src/actions.c:294
+msgid "Zip (.zip)"
+msgstr "Zip (.zip)"
+
+#: src/actions.c:302
+msgid "Zoo (.zoo)"
+msgstr "Zoo (.zoo)"
+
+#: src/actions.c:312 src/actions.c:321
+msgid "7-Zip (.7z)"
+msgstr "7-Zip (.7z)"
+
+#: src/actions.c:423 src/actions.c:443 src/actions.c:475 src/actions.c:791
+#: src/dlg-batch-add.c:104 src/dlg-batch-add.c:123 src/dlg-batch-add.c:150
+#: src/dlg-batch-add.c:172 src/dlg-batch-add.c:215 src/dlg-batch-add.c:260
+#: src/window.c:4049
+msgid "Could not create the archive"
+msgstr "Nisam mogao da napravim arhivu"
+
+#: src/actions.c:424 src/actions.c:749 src/dlg-batch-add.c:105
+#: src/dlg-batch-add.c:261
+msgid "You have to specify an archive name."
+msgstr "Morate navesti ime arhive."
+
+#: src/actions.c:444 src/actions.c:769
+msgid "You don't have permission to create an archive in this folder"
+msgstr "Nemate dozvolu da stvorite arhivu u ovom stablu"
+
+#: src/actions.c:476 src/actions.c:792 src/dlg-batch-add.c:151
+#: src/fr-archive.c:714 src/window.c:4050 src/window.c:4206
+msgid "Archive type not supported."
+msgstr "Vrsta arhive nije podržana."
+
+#: src/actions.c:489 src/actions.c:805 src/actions.c:972 src/actions.c:1153
+msgid "The archive already exists.  Do you want to overwrite it?"
+msgstr "Arhiva već postoji. Da li želite da prepišete preko nje?"
+
+#: src/actions.c:492 src/actions.c:808 src/actions.c:975 src/actions.c:1156
+msgid "Overwrite"
+msgstr "Prepiši"
+
+#: src/actions.c:509 src/actions.c:825
+msgid "Could not delete the old archive."
+msgstr "Nisam mogao ukloniti staru arhivu."
+
+#: src/actions.c:538
+msgid "New"
+msgstr "Nova"
+
+#: src/actions.c:575 src/actions.c:682 src/actions.c:867
+msgid "All archives"
+msgstr "Sve arhive"
+
+#: src/actions.c:582 src/actions.c:689 src/actions.c:874
+msgid "All files"
+msgstr "Sve datoteke"
+
+#: src/actions.c:592 src/actions.c:882
+msgid "Archive type:"
+msgstr "Vrsta arhive:"
+
+#: src/actions.c:670 src/ui.h:114 src/window.c:3654
+msgid "Open"
+msgstr "Otvori"
+
+#: src/actions.c:748 src/actions.c:768
+msgid "Could not save the archive"
+msgstr "Ne mogu da sačuvam arhivu"
+
+#: src/actions.c:855
+msgid "Save"
+msgstr "Sačuvaj"
+
+#: src/actions.c:998
+msgid "Could not copy the archive"
+msgstr "Nisam mogao da umnožim arhivu"
+
+#: src/actions.c:1018
+msgid "Could not move the archive"
+msgstr "Nisam mogao da premestim arhivu"
+
+#: src/actions.c:1047
+msgid "Copy"
+msgstr "Umnoži"
+
+#: src/actions.c:1047
+msgid "Move"
+msgstr "Premesti"
+
+#: src/actions.c:1052 src/ui.h:66
+msgid "_Copy"
+msgstr "_Umnoži"
+
+#: src/actions.c:1052
+msgid "_Move"
+msgstr "Pre_mesti"
+
+#: src/actions.c:1123 src/window.c:5168
+msgid "Rename"
+msgstr "Preimenuj"
+
+#: src/actions.c:1124
+msgid "New archive name (without extension)"
+msgstr "Novo ime arhive (bez nastavka)"
+
+#: src/actions.c:1128 src/window.c:5173
+msgid "_Rename"
+msgstr "Preimenu_j"
+
+#: src/actions.c:1229
+msgid ""
+"The archive cannot be moved to the Trash. Do you want to delete it "
+"permanently?"
+msgstr "Ne mogu da prebacim arhivu u smeće. Želite li da je trajno uklonite?"
+
+#: src/actions.c:1466 src/window.c:4889
+msgid "Last Output"
+msgstr "Detaljan ispis"
+
+#: src/actions.c:1486 src/dlg-extract.c:90
+msgid "Could not display help"
+msgstr "Ne mogu da prikažem pomoć"
+
+#: src/actions.c:1518
+msgid "translator_credits"
+msgstr ""
+"Slobodan Sredojević <ssl@uns.ns.ac.yu>\n"
+"Danilo Šegan <danilo@prevod.org>\n"
+"\n"
+"http://prevod.org/"
+
+#: src/actions.c:1528
+msgid "File Roller"
+msgstr "File Roller"
+
+#: src/actions.c:1531
+msgid "An archive manager for GNOME."
+msgstr "Alat za rad sa arhivama za Gnom okruženje"
+
+#: src/dlg-add-files.c:85 src/dlg-add-files.c:147 src/dlg-add-folder.c:117
+#: src/dlg-add-folder.c:246
+#, c-format
+msgid "You don't have the right permissions to read files from folder \"%s\""
+msgstr "Nemate odgovarajuća ovlašćenja da čitate datoteke iz „%s“ direktorijuma"
+
+#: src/dlg-add-files.c:91 src/dlg-add-files.c:153 src/dlg-add-folder.c:123
+#: src/dlg-add-folder.c:252 src/window.c:2054 src/window.c:2092
+msgid "Could not add the files to the archive"
+msgstr "Nisam mogao da dodam datoteke u arhivu"
+
+#: src/dlg-add-files.c:179
+msgid "Add Files"
+msgstr "Dodaj datoteke"
+
+#: src/dlg-add-files.c:191 src/dlg-add-folder.c:323
+msgid "_Add only if newer"
+msgstr "Dodaj samo ako je novi_ja"
+
+#: src/dlg-add-folder.c:311
+msgid "Add a Folder"
+msgstr "Dodaj direktorijum"
+
+#: src/dlg-add-folder.c:324
+msgid "_Include subfolders"
+msgstr "_Obuhvati pod-direktorijume"
+
+#: src/dlg-add-folder.c:325
+msgid "Exclude folders that are symbolic lin_ks"
+msgstr "Izuzmi direktorijume koji predstavljaju simbo_ličke veze"
+
+#: src/dlg-add-folder.c:328 src/dlg-add-folder.c:333
+msgid "example: *.o; *.bak"
+msgstr "Primer: *.o; *.bak"
+
+#: src/dlg-add-folder.c:329
+msgid "_Include files:"
+msgstr "Obu_hvati datoteke:"
+
+#: src/dlg-add-folder.c:334
+msgid "E_xclude files:"
+msgstr "Izu_zmi datoteke:"
+
+#: src/dlg-add-folder.c:337
+msgid "_Load Options"
+msgstr "Učitaj pod_ešavanja"
+
+#: src/dlg-add-folder.c:338
+msgid "Sa_ve Options"
+msgstr "Saču_vaj podešavanja"
+
+#: src/dlg-add-folder.c:790
+msgid "Save Options"
+msgstr "Čuvanje podešavanja"
+
+#: src/dlg-add-folder.c:791
+msgid "Options Name:"
+msgstr "Ime datoteke:"
+
+#: src/dlg-batch-add.c:118 src/window.c:5115
+#, c-format
+msgid ""
+"The name \"%s\" is not valid because it cannot contain the characters: %s\n"
+"\n"
+"%s"
+msgstr ""
+"Ime „%s“ nije ispravno zato što ne sme da sadrži znake: %s\n"
+"\n"
+"%s"
+
+#: src/dlg-batch-add.c:118 src/window.c:5107 src/window.c:5111
+#: src/window.c:5115
+msgid "Please use a different name."
+msgstr "Koristite neko drugo ime."
+
+#: src/dlg-batch-add.c:173
+msgid ""
+"You don't have the right permissions to create an archive in the destination "
+"folder."
+msgstr "Nemate odgovarajuća ovlašćenja za pravljenje arhive u odredišnom direktorijumu."
+
+#: src/dlg-batch-add.c:192 src/dlg-extract.c:156 src/window.c:4447
+msgid "Destination folder does not exist.  Do you want to create it?"
+msgstr "Odredišni direktorijum ne postoji. Da li želite da ga obrazujete?"
+
+#: src/dlg-batch-add.c:195 src/dlg-extract.c:159 src/window.c:4450
+msgid "Create _Folder"
+msgstr "Napravi _direktorijum"
+
+#: src/dlg-batch-add.c:211 src/dlg-extract.c:176 src/window.c:4467
+#, c-format
+msgid "Could not create the destination folder: %s."
+msgstr "Nisam mogao da napravim odredišni direktorijum: %s."
+
+#: src/dlg-batch-add.c:235
+msgid "Archive not created"
+msgstr "Arhiva nije napravljena"
+
+#: src/dlg-batch-add.c:286
+msgid "The archive is already present.  Do you want to overwrite it?"
+msgstr "Arhiva već postoji. Da li želite da je pre_snimite?"
+
+#: src/dlg-batch-add.c:289
+msgid "_Overwrite"
+msgstr "Pre_snimi"
+
+#: src/dlg-extract.c:180 src/dlg-extract.c:200 src/dlg-extract.c:225
+#: src/window.c:4471 src/window.c:4491
+msgid "Extraction not performed"
+msgstr "Raspakivanje nije izvedeno"
+
+#: src/dlg-extract.c:220
+#, c-format
+msgid ""
+"You don't have the right permissions to extract archives in the folder \"%s\""
+msgstr "Nemate ovlašćenja da raspakujete arhive u direktorijumu „%s“"
+
+#: src/dlg-extract.c:381
+msgid "Files"
+msgstr "Datoteke"
+
+#: src/dlg-extract.c:389 src/dlg-extract.c:439
+msgid "    "
+msgstr "    "
+
+#: src/dlg-extract.c:398 src/file_roller.glade.h:18
+msgid "_Files:"
+msgstr "_Datoteke:"
+
+#: src/dlg-extract.c:409 src/file_roller.glade.h:21
+msgid "example: *.txt; *.doc"
+msgstr "primer: *.txt; *.doc"
+
+#: src/dlg-extract.c:412 src/file_roller.glade.h:15
+msgid "_All files"
+msgstr "_Sve datoteke"
+
+#: src/dlg-extract.c:419 src/file_roller.glade.h:20
+msgid "_Selected files"
+msgstr "_Izabrane datoteke"
+
+#: src/dlg-extract.c:430
+msgid "Actions"
+msgstr "Radnje"
+
+#: src/dlg-extract.c:446
+msgid "R_e-create folders"
+msgstr "Ponovo _obrazuj direktorijume"
+
+#: src/dlg-extract.c:450
+msgid "Over_write existing files"
+msgstr "Prepiši p_reko postojećih datoteka"
+
+#: src/dlg-extract.c:454
+msgid "Do not e_xtract older files"
+msgstr "Ne raspakuj starije datoteke"
+
+#: src/dlg-extract.c:460 src/file_roller.glade.h:19
+msgid "_Password:"
+msgstr "_Lozinka:"
+
+#: src/dlg-extract.c:469
+msgid "_Open destination folder after extraction"
+msgstr "_Otvori odredišni direktorijum nakon raspakivanja"
+
+#: src/dlg-extract.c:500 src/ui.h:94
+msgid "Extract"
+msgstr "Raspakuj"
+
+#: src/dlg-prop.c:105
+msgid "Path:"
+msgstr "Putanja:"
+
+#: src/dlg-prop.c:118
+msgid "Name:"
+msgstr "Ime:"
+
+#: src/dlg-prop.c:125
+#, c-format
+msgid "%s Properties"
+msgstr "%s Osobine"
+
+#: src/dlg-prop.c:134
+msgid "Modified on:"
+msgstr "Poslednja izmena:"
+
+#: src/dlg-prop.c:140 src/window.c:424
+msgid "%d %B %Y, %H:%M"
+msgstr "%d. %B %Y, %H:%M"
+
+#: src/dlg-prop.c:148
+msgid "Archive size:"
+msgstr "Veličina arhive:"
+
+#: src/dlg-prop.c:159
+msgid "Content size:"
+msgstr "Veličina sadržaja:"
+
+#: src/dlg-prop.c:178
+msgid "Compression ratio:"
+msgstr "Nivo sažimanja:"
+
+#: src/dlg-prop.c:193
+msgid "Number of files:"
+msgstr "Broj datoteka:"
+
+#: src/file-data.c:28
+msgid "Unknown type"
+msgstr "Nepoznata arhiva"
+
+#: src/file-data.c:29
+msgid "Symbolic link"
+msgstr "Simbolička veza"
+
+# bug: <i> needs not be in the message, though Glade doesn't allow removing it
+#: src/file_roller.glade.h:1
+msgid ""
+"<i><b>Note:</b> the password will be used to encrypt files you add to the "
+"current archive, and to decrypt files you extract from the current archive. "
+"When the archive is closed the password will be deleted.</i>"
+msgstr ""
+"<i><b>Napomena:</b> lozinka će biti korišćena za šifrovanje datoteka koje "
+"dodajete u tekuću arhivu i za dešifrovanje datoteka koje raspakujete iz "
+"tekuće arhive. Kada se arhiva zatvori, lozinka se više neće koristiti.</i>"
+
+#: src/file_roller.glade.h:2
+msgid "A_vailable application:"
+msgstr "Dostupni _programi:"
+
+#: src/file_roller.glade.h:3
+msgid "C_reate"
+msgstr "_Napravi"
+
+#: src/file_roller.glade.h:4
+msgid "Create Archive"
+msgstr "Napravi arhivu"
+
+#: src/file_roller.glade.h:5
+msgid "Delete"
+msgstr "Ukloni"
+
+#: src/file_roller.glade.h:6
+msgid "Load Options"
+msgstr "Učitavanje podešavanja"
+
+#: src/file_roller.glade.h:7 src/window.c:2673
+msgid "Location"
+msgstr "Putanja"
+
+#. current location
+#: src/file_roller.glade.h:8 src/window.c:3566
+msgid "Location:"
+msgstr "Putanja:"
+
+#: src/file_roller.glade.h:9
+msgid "Open Files"
+msgstr "Otvori datoteke"
+
+#: src/file_roller.glade.h:10
+msgid "Open with an _application"
+msgstr "Otvori sa odgovarajućim _programom"
+
+#: src/file_roller.glade.h:11
+msgid "Password"
+msgstr "Lozinka"
+
+#: src/file_roller.glade.h:12
+msgid "R_ecent applications:"
+msgstr "Spisak poslednje korišćenih programa:"
+
+#: src/file_roller.glade.h:13
+msgid "View File"
+msgstr "Pogledaj datoteku"
+
+#: src/file_roller.glade.h:14
+msgid "View with internal _viewer"
+msgstr "Pogledaj sa ugrađenim _preglednikom"
+
+#: src/file_roller.glade.h:16
+msgid "_Application:"
+msgstr "_Program:"
+
+#: src/file_roller.glade.h:17
+msgid "_Archive:"
+msgstr "_Arhiva:"
+
+#: src/fr-archive.c:689
+msgid "The file does not exist."
+msgstr "Datoteka ne postoji."
+
+#: src/fr-command-tar.c:284
+msgid "Adding file: "
+msgstr "Dodajem datoteku: "
+
+#: src/fr-command-tar.c:330
+msgid "Removing file: "
+msgstr "Uklanjam datoteku: "
+
+#: src/fr-command-tar.c:339 src/window.c:1398
+msgid "Deleting files from archive"
+msgstr "Brisanje datoteka iz arhive"
+
+#: src/fr-command-tar.c:372
+msgid "Extracting file: "
+msgstr "Raspakujem datoteku: "
+
+#: src/fr-command-tar.c:417
+msgid "Recompressing archive"
+msgstr "Ponovo sažimam arhivu"
+
+#: src/fr-command-tar.c:551
+msgid "Decompressing archive"
+msgstr "Od-sažima arhivu"
+
+#: src/fr-stock.c:45
+msgid "_Add"
+msgstr "_Dodaj"
+
+#: src/fr-stock.c:46
+msgid "_Extract"
+msgstr "_Raspakuj"
+
+#: src/fr-stock.c:47 src/ui.h:36 src/ui.h:170
+msgid "_View"
+msgstr "Pr_egled"
+
+#. Button
+#: src/gtk-utils.c:421
+msgid "Command _Line Output"
+msgstr "Prikaz linije za _unos naredbi"
+
+#: src/main.c:63
+msgid "Add files to the specified archive and quit the program"
+msgstr "Dodaj datoteke u zadatu arhivu i izađi iz programa"
+
+#: src/main.c:64
+msgid "ARCHIVE"
+msgstr "ARHIVA"
+
+#: src/main.c:67
+msgid "Add files asking the name of the archive and quit the program"
+msgstr "Dodaj datoteke pitajući za ime arhive i izađi iz programa"
+
+#: src/main.c:71
+msgid "Extract archives to the specified folder and quit the program"
+msgstr "Raspakuj arhive u zadati direktorijum i izađi iz programa"
+
+#: src/main.c:72 src/main.c:80
+msgid "FOLDER"
+msgstr "DIREKTORIJUM"
+
+#: src/main.c:75
+msgid "Extract archives asking the destination folder and quit the program"
+msgstr "Raspakuj arhive pitajući za odredišni direktorijum i izađi iz programa"
+
+#: src/main.c:79
+msgid "Default folder to use for the '--add' and '--extract' commands"
+msgstr ""
+"Podrazumevani direktorijum koji se koristi za '--add' i '--extract' naredbe"
+
+#: src/main.c:83
+msgid "Create destination folder without asking confirmation"
+msgstr "Napravi odredišni direktorijum bez potvrđivanja"
+
+#: src/ui.h:34
+msgid "_Archive"
+msgstr "_Arhiva"
+
+#: src/ui.h:35
+msgid "_Edit"
+msgstr "_Uređivanje"
+
+#: src/ui.h:37
+msgid "_Help"
+msgstr "_Pomoć"
+
+#: src/ui.h:38
+msgid "_Arrange Files"
+msgstr "Poređaj datote_ke"
+
+#: src/ui.h:39
+msgid "Open R_ecent"
+msgstr "_Spisak otvaranih arhiva"
+
+#: src/ui.h:42
+msgid "_About"
+msgstr "_O programu"
+
+#: src/ui.h:43
+msgid "Information about the program"
+msgstr "Podaci o programu"
+
+#: src/ui.h:46
+msgid "_Add Files..."
+msgstr "_Dodaj datoteke..."
+
+#: src/ui.h:47 src/ui.h:51
+msgid "Add files to the archive"
+msgstr "Dodaj datoteke u arhivu"
+
+#: src/ui.h:50
+msgid "Add"
+msgstr "Dodaj"
+
+#: src/ui.h:54
+msgid "Add a _Folder..."
+msgstr "Dodaj d_irektorijum..."
+
+#: src/ui.h:55
+msgid "Add a folder to the archive"
+msgstr "Dodaj direktorijum u arhivu"
+
+#: src/ui.h:58
+msgid "_Close"
+msgstr "_Zatvori"
+
+#: src/ui.h:59
+msgid "Close the current archive"
+msgstr "Zatvori tekuću arhivu"
+
+#: src/ui.h:62
+msgid "_Contents"
+msgstr "_Sadržaj"
+
+#: src/ui.h:63
+msgid "Display the File Roller Manual"
+msgstr "Uputstvo za korišćenje programa"
+
+#: src/ui.h:67
+msgid "Copy the selection"
+msgstr "Umnoži izabrano"
+
+#: src/ui.h:70
+msgid "Cop_y..."
+msgstr "_Umnoži..."
+
+#: src/ui.h:71
+msgid "Copy current archive to another folder"
+msgstr "Umnožava arhivu i smešta je u neki drugi direktorijum"
+
+#: src/ui.h:74
+msgid "Cu_t"
+msgstr "_Iseci"
+
+#: src/ui.h:75
+msgid "Cut the selection"
+msgstr "Iseci izabrano"
+
+#: src/ui.h:78
+msgid "_Delete..."
+msgstr "_Ukloni..."
+
+#: src/ui.h:79
+msgid "Delete the selection from the archive"
+msgstr "Ukloni izabrano iz arhive"
+
+#: src/ui.h:82
+msgid "Move to _Trash"
+msgstr "Prebaci u _Smeće"
+
+#: src/ui.h:83
+msgid "Move current archive to trash"
+msgstr "Prebacuje tekuću arhivu u smeće"
+
+#: src/ui.h:86
+msgid "Dese_lect All"
+msgstr "Poništi iza_brano"
+
+#: src/ui.h:87
+msgid "Deselect all files"
+msgstr "Poništava izbor datoteka"
+
+#: src/ui.h:90
+msgid "_Extract..."
+msgstr "_Raspakuj..."
+
+#: src/ui.h:91 src/ui.h:95
+msgid "Extract files from the archive"
+msgstr "Raspakuje datoteke iz arhive"
+
+#: src/ui.h:98
+msgid "_Last Output"
+msgstr "De_taljan ispis"
+
+#: src/ui.h:99
+msgid "View the output produced by the last executed command"
+msgstr "Pogledaj izlaz koji je dala poslednje izvršena naredba"
+
+#: src/ui.h:102
+msgid "_Move..."
+msgstr "P_remesti..."
+
+#: src/ui.h:103
+msgid "Move current archive to another folder"
+msgstr "Premešta arhivu na drugo mesto"
+
+#: src/ui.h:106
+msgid "_New"
+msgstr "_Nova"
+
+#: src/ui.h:107
+msgid "Create a new archive"
+msgstr "Napravi novu arhivu"
+
+#: src/ui.h:110
+msgid "_Open..."
+msgstr "_Otvori..."
+
+#: src/ui.h:111 src/ui.h:115 src/window.c:3651 src/window.c:3654
+msgid "Open archive"
+msgstr "Otvori arhivu"
+
+#: src/ui.h:118
+msgid "Open Fi_les..."
+msgstr "O_tvori datoteke..."
+
+#: src/ui.h:119
+msgid "Open selected files with an application"
+msgstr "Otvara izabrane datoteke pomoću odgovarajućeg programa"
+
+#: src/ui.h:122
+msgid "Pass_word..."
+msgstr "_Lozinka..."
+
+#: src/ui.h:123
+msgid "Specify a password for this archive"
+msgstr "Navedite lozinku za ovu arhivu"
+
+#: src/ui.h:126 src/window.c:5280
+msgid "_Paste"
+msgstr "U_baci"
+
+#: src/ui.h:127
+msgid "Paste the clipboard"
+msgstr "Ubaci iz spiska isečaka"
+
+#: src/ui.h:130
+msgid "_Properties"
+msgstr "O_sobine"
+
+#: src/ui.h:131
+msgid "Show archive properties"
+msgstr "Prikazuje osobine arhive"
+
+#: src/ui.h:134
+msgid "_Quit"
+msgstr "_Izađi"
+
+#: src/ui.h:135
+msgid "Quit the application"
+msgstr "Izađi iz programa"
+
+#: src/ui.h:138
+msgid "_Reload"
+msgstr "_Učitaj ponovo"
+
+#: src/ui.h:139
+msgid "Reload current archive"
+msgstr "Ponovo učitava arhivu"
+
+#: src/ui.h:142 src/ui.h:146
+msgid "_Rename..."
+msgstr "Preimenu_j..."
+
+#: src/ui.h:143
+msgid "Rename the selection"
+msgstr "Preimenuj izabrano"
+
+#: src/ui.h:147
+msgid "Rename current archive"
+msgstr "Promeni ime tekućoj arhivi"
+
+#: src/ui.h:150
+msgid "Save _As..."
+msgstr "Sačuvaj _kao..."
+
+#: src/ui.h:151
+msgid "Save the current archive with a different name"
+msgstr "Sačuvaj tekuću arhivu sa drugim imenom"
+
+#: src/ui.h:154
+msgid "Select _All"
+msgstr "Izaberi sv_e"
+
+#: src/ui.h:155
+msgid "Select all files"
+msgstr "Izaberi sve datoteke"
+
+#: src/ui.h:158
+msgid "_Stop"
+msgstr "_Prekini"
+
+#: src/ui.h:159
+msgid "Stop current operation"
+msgstr "Prekida započetu radnju"
+
+#: src/ui.h:162
+msgid "_Test Integrity"
+msgstr "Pro_veri integritet"
+
+#: src/ui.h:163
+msgid "Test whether the archive contains errors"
+msgstr "Proveri da li arhiva sadrži greške"
+
+#: src/ui.h:166
+msgid "_View File"
+msgstr "_Pogledaj datoteku"
+
+#: src/ui.h:167 src/ui.h:171
+msgid "View the selected file"
+msgstr "Pogledaj izabranu datoteku"
+
+#: src/ui.h:179
+msgid "_Toolbar"
+msgstr "_Linija sa ikonicama"
+
+#: src/ui.h:180
+msgid "View the main toolbar"
+msgstr "Prikazuje liniju sa ikonicama"
+
+#: src/ui.h:184
+msgid "Stat_usbar"
+msgstr "Linija sa _stanjem"
+
+#: src/ui.h:185
+msgid "View the statusbar"
+msgstr "Prikazuje linuju sa stanjem"
+
+#: src/ui.h:189
+msgid "_Reversed Order"
+msgstr "_Obrnuti redosled"
+
+#: src/ui.h:190
+msgid "Reverse the list order"
+msgstr "Obrnuti redosled spiska"
+
+#: src/ui.h:199
+msgid "View All _Files"
+msgstr "Prikaži sv_e datoteke"
+
+#: src/ui.h:202
+msgid "View as a F_older"
+msgstr "Prikaži kao _direktorijum"
+
+#: src/ui.h:210
+msgid "by _Name"
+msgstr "po _imenu"
+
+#: src/ui.h:211
+msgid "Sort file list by name"
+msgstr "Poređaj spisak datoteka po imenu"
+
+#: src/ui.h:213
+msgid "by _Size"
+msgstr "po _veličini"
+
+#: src/ui.h:214
+msgid "Sort file list by file size"
+msgstr "Poređaj spisak datoteka po veličini"
+
+#: src/ui.h:216
+msgid "by T_ype"
+msgstr "po _tipu"
+
+#: src/ui.h:217
+msgid "Sort file list by type"
+msgstr "Poređaj spisak datoteka po tipu"
+
+#: src/ui.h:219
+msgid "by _Date modified"
+msgstr "po _datumu izmene"
+
+#: src/ui.h:220
+msgid "Sort file list by modification time"
+msgstr "Poređaj spisak datoteka po datumu i vremenu izmene"
+
+#: src/ui.h:222
+msgid "by _Location"
+msgstr "po _putanji"
+
+#: src/ui.h:223
+msgid "Sort file list by location"
+msgstr "Poređaj spisak datoteka po putanji"
+
+#: src/window.c:690
+msgid "Folder"
+msgstr "Direktorijum"
+
+#: src/window.c:850
+msgid "[read only]"
+msgstr "[samo za čitanje]"
+
+#: src/window.c:944
+#, c-format
+msgid "%d file (%s)"
+msgid_plural "%d files (%s)"
+msgstr[0] "%d datoteka (%s)"
+msgstr[1] "%d datoteke (%s)"
+msgstr[2] "%d datoteka (%s)"
+
+#: src/window.c:949
+#, c-format
+msgid "%d file selected (%s)"
+msgid_plural "%d files selected (%s)"
+msgstr[0] "%d datoteka izabrana (%s)"
+msgstr[1] "%d datoteke izabrane (%s)"
+msgstr[2] "%d datoteka izabrano (%s)"
+
+#: src/window.c:1395
+msgid "Reading archive"
+msgstr "Učitavam arhivu"
+
+#: src/window.c:1401
+msgid "Adding files to archive"
+msgstr "Dodavanje datoteka u arhivu"
+
+#: src/window.c:1404
+msgid "Extracting files from archive"
+msgstr "Raspakivanje datoteka iz arhive"
+
+#: src/window.c:1407
+msgid "Testing archive"
+msgstr "Isprobavam arhivu"
+
+#: src/window.c:1410
+msgid "Getting the file list"
+msgstr "Učitavam spisak datoteka"
+
+#: src/window.c:1417
+msgid "wait please..."
+msgstr "molim sačekajte..."
+
+#: src/window.c:1494
+#, c-format
+msgid "Could not display the folder \"%s\""
+msgstr "Nisam mogao da prikažem direktorijum „%s“"
+
+#: src/window.c:1553
+msgid ""
+"This archive is password protected.\n"
+"Please specify a password with the command: Edit->Password"
+msgstr ""
+"Ova arhiva je zaštićena lozinkom.\n"
+"Navedite lozinku pomoću naredbe: Uređivanje->Lozinka"
+
+#: src/window.c:1555
+msgid ""
+"The specified password is not valid, please specify a new password with the "
+"command: Edit->Password"
+msgstr ""
+"Data lozinka nije ispravna, molim navedite novu lozinku pomoću naredbe: "
+"Uređivanje->Lozinka"
+
+#: src/window.c:1560 src/window.c:2255
+msgid "Could not perform the operation"
+msgstr "Nisam mogao da izvedem radnju"
+
+#: src/window.c:1585
+msgid "An error occurred while extracting files."
+msgstr "Dogodila se greška prilikom raspakivanja."
+
+#: src/window.c:1589
+msgid "An error occurred while loading the archive."
+msgstr "Dogodila se greška prilikom učitavanja arhive."
+
+#: src/window.c:1593
+msgid "An error occurred while deleting files from the archive."
+msgstr "Dogodila se greška prilikom uklanjanja datoteka iz arhive."
+
+#: src/window.c:1597
+msgid "An error occurred while adding files to the archive."
+msgstr "Dogodila se greška prilikom dodavanja datoteka u arhivu."
+
+#: src/window.c:1601
+msgid "An error occurred while testing archive."
+msgstr "Dogodila se greška prilikom ispitivanja arhive."
+
+#: src/window.c:1610
+msgid "Command not found."
+msgstr "Naredba nije pronađena."
+
+#: src/window.c:1613
+msgid "Command exited abnormally."
+msgstr "Naredba je prekinuta neočekivano."
+
+#: src/window.c:1743
+msgid "Test Result"
+msgstr "Rezultat provere"
+
+#: src/window.c:2055
+msgid "You don't have the right permissions."
+msgstr "Nemate odgovarajuća ovlašćenja."
+
+#: src/window.c:2093
+msgid "You can't add an archive to itself."
+msgstr "Ne možete dodati arhivu u samu sebe."
+
+#: src/window.c:2289
+msgid ""
+"Do you want to add this file to the current archive or open it as a new "
+"archive?"
+msgstr ""
+"Da li želite da dodate ovu datoteku u već otvorenu arhivu ili da napravite "
+"novu arhivu?"
+
+#: src/window.c:2326
+msgid "Do you want to create a new archive with these files?"
+msgstr "Da li želite da napravite novu arhivu sa ovim datotekama?"
+
+#: src/window.c:2329
+msgid "Create _Archive"
+msgstr "Napravi _arhivu"
+
+#: src/window.c:2670
+msgid "Size"
+msgstr "Veličina"
+
+#: src/window.c:2671
+msgid "Type"
+msgstr "Vrsta"
+
+#: src/window.c:2672
+msgid "Date Modified"
+msgstr "Datum izmene"
+
+#: src/window.c:2680
+msgid "Name"
+msgstr "Ime"
+
+#: src/window.c:3173 src/window.c:3197
+#, c-format
+msgid "Open '%s'"
+msgstr "Otvori „%s“"
+
+#: src/window.c:3523
+msgid "Go to the previous visited location"
+msgstr "Idi na prethodno posećenu putanju"
+
+#: src/window.c:3531
+msgid "Go to the next visited location"
+msgstr "Idi na sledeće posećenu putanju"
+
+#: src/window.c:3539
+msgid "Go up one level"
+msgstr "Idi jedan nivo iznad"
+
+#: src/window.c:3547
+msgid "Go to the home location"
+msgstr "Idi na početnu putanju"
+
+#: src/window.c:3652
+msgid "Open a recently used archive"
+msgstr "Otvori skoro korišćenu arhivu"
+
+#: src/window.c:4141
+#, c-format
+msgid "Could not open \"%s\""
+msgstr "Nisam mogao da otvorim „%s“"
+
+#: src/window.c:4199
+#, c-format
+msgid "Could not save the archive \"%s\""
+msgstr "Nisam mogao da sačuvam arhivu „%s“"
+
+# Ili „je prazno“?
+#: src/window.c:5107
+msgid "The new name is void."
+msgstr "Novo ime nije dozvoljeno."
+
+#: src/window.c:5111
+msgid "The new name is equal to the old one."
+msgstr "Novo ime je isto kao i staro."
+
+#: src/window.c:5169
+msgid "New folder name"
+msgstr "Novo ime direktorijuma"
+
+#: src/window.c:5169
+msgid "New file name"
+msgstr "Novo ime datoteke"
+
+#: src/window.c:5190
+msgid "Could not rename the folder"
+msgstr "Ne mogu da preimenujem direktorijum"
+
+#: src/window.c:5190
+msgid "Could not rename the file"
+msgstr "Ne mogu da preimenujem datoteku"
+
+#: src/window.c:5275
+msgid "Paste Selection"
+msgstr "Ubaci izabrano"
+
+#: src/window.c:5276
+msgid "Destination folder"
+msgstr "Odredište"
+
+#: src/window.c:5803
+msgid "Add files to an archive"
+msgstr "Dodaj datoteke u arhivu"
+
+#: src/window.c:5836
+msgid "Extract archive"
+msgstr "Raspakuj arhivu"
+
+#~ msgid "Cannot find a terminal, using xterm, even if it may not work"
+#~ msgstr ""
+#~ "Ne mogu pronaći terminal, koristiću iksterm (xterm) čak iako to možda "
+#~ "neće raditi"
+
+#~ msgid "*"
+#~ msgstr "*"
+
+#~ msgid "Operation stopped"
+#~ msgstr "Radnja je prekinuta"
+
+#~ msgid "File size:"
+#~ msgstr "Veličina datoteke:"
+
+#~ msgid "Date _modified"
+#~ msgstr "_Datum izmene"
+
+#~ msgid "File Roller Preferences"
+#~ msgstr "File Roller postavke"
+
+#~ msgid "Low"
+#~ msgstr "Nizak"
+
+#~ msgid "Maximum (slow)"
+#~ msgstr "Najveći (spor)"
+
+#~ msgid "Minimum (fast)"
+#~ msgstr "Najmanji (brz)"
+
+#~ msgid "Normal"
+#~ msgstr "Normalan"
+
+#~ msgid "_Location"
+#~ msgstr "_Putanja"
+
+#~ msgid "_Size"
+#~ msgstr "_Veličina"
+
+#~ msgid "_Type"
+#~ msgstr "_Tip"
+
+#~ msgid "_Add..."
+#~ msgstr "_Dodaj..."
+
+#~ msgid "Add files and folders to the archive"
+#~ msgstr "Dodajte datoteke i direktorijume u arhivu"
+
+#~ msgid "View file with internal viewer"
+#~ msgstr "Prikazuje datoteku sa ugrađenim preglednikom"
+
+#~ msgid "Open selected files with the standard application"
+#~ msgstr "Otvara izabrane datoteke pomoću uobičajenog programa"
+
+#~ msgid "Open With..."
+#~ msgstr "Otvori pomoću..."
+
+#~ msgid "View"
+#~ msgstr "Pogledaj"
+
+#~ msgid "Stop"
+#~ msgstr "Prekini"
+
+#~ msgid "Zip Objects..."
+#~ msgstr "Zipuj objekte..."
+
+#~ msgid "Zip Creator"
+#~ msgstr "Izrada Zip arhiva"
+
+# Zip, zip, zipujemo?
+#~ msgid "Could not zip objects"
+#~ msgstr "Ne mogu da arhiviram objekte"
+
+# Zip, zip?
+#~ msgid "Zip not performed"
+#~ msgstr "Zipovanje nije izvršeno"
+
+#~ msgid "Zipped on:"
+#~ msgstr "Zipovano kada:"
+
+#~ msgid "Zip Objects"
+#~ msgstr "Zipovani objekti"
+
+#~ msgid "_Zip"
+#~ msgstr "_Zip"
+
+#~ msgid "Handle compressed archives"
+#~ msgstr "Upravljanje sažetim arhivama"
+
+# "Plural-Forms: nplurals=3;    plural=n%10==1 && n%100!=11 ? "
+# "0 :    n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+#~ msgid "Add to Archive..."
+#~ msgstr "Dodaj u arhivu..."
+
+#~ msgid "Files to add: %d"
+#~ msgstr "Koliko datoteka dodaje: %d"
+
+#~ msgid "Folders to add: %d"
+#~ msgstr "Koliko direktorijuma dodaje: %d"
+
+#~ msgid "Add _to archive:"
+#~ msgstr "Dodaj u _arhivu:"
+
+#~ msgid "Add only if _newer"
+#~ msgstr "Dodaj samo ako je _novije"
+
+#~ msgid "Select Archive"
+#~ msgstr "Izaberi arhivu"
+
+#~ msgid "Exclude o_ther file systems"
+#~ msgstr "Isključi druge siste_me datoteka"
+
+#~ msgid "Exclude _backup files (*~)"
+#~ msgstr "Isključi _sačuvane primerke datoteka (*~)"
+
+#~ msgid "Exclude _hidden files (.*)"
+#~ msgstr "Isključi skrivene da_toteke (.*)"
+
+#~ msgid "Igno_re case"
+#~ msgstr "Nije bitna _veličina slova"
+
+#~ msgid "Bookmarks"
+#~ msgstr "Spisak sačuvanih putanja"
+
+#~ msgid "General"
+#~ msgstr "Opšte"
+
+#~ msgid "Visible columns"
+#~ msgstr "Vidljive kolone"
+
+#~ msgid "Date and time:"
+#~ msgstr "Datum i vreme"
+
+#~ msgid "A_dd to Bookmarks"
+#~ msgstr "Dodaj u spisa_k putanja"
+
+#~ msgid "Extract to"
+#~ msgstr "Raspakuj u"
+
+#~ msgid "_Test"
+#~ msgstr "Pro_veri"
+
+#~ msgid "_Preferences"
+#~ msgstr "_Postavke"
+
+#~ msgid "Edit File Roller preferences"
+#~ msgstr "Uredi postavke za File Roller"
+
+#~ msgid "New Archive"
+#~ msgstr "Nova arhiva"
+
+#~ msgid "Save Archive"
+#~ msgstr "Sačuvaj arhivu"
+
+#~ msgid "Copy Archive"
+#~ msgstr "Umnoži arhivu"
+
+#~ msgid "Move Archive"
+#~ msgstr "Premesti arhivu"
+
+#~ msgid "Rename Archive"
+#~ msgstr "Preimenuj arhivu"
+
+#~ msgid "_Delete Files"
+#~ msgstr "Iz_briši datoteke"
+
+#~ msgid "Delete files from the archive"
+#~ msgstr "Ukloni datoteke iz arhive"
+
+#~ msgid "_Extract to..."
+#~ msgstr "_Raspakuj u..."
+
+#~ msgid "Delete Files"
+#~ msgstr "Izbriši datoteke"
+
+#~ msgid "Open Archive"
+#~ msgstr "Otvori arhivu"
+
+#~ msgid "_Delete Files..."
+#~ msgstr "Iz_briši datoteke..."
+
+#~ msgid "Delete selected files and folders from the archive"
+#~ msgstr "Ukloni izabrane datoteke i direktorijume iz arhive"
+
+#~ msgid "_Up"
+#~ msgstr "_Gore"
+
+#~ msgid "Extract to..."
+#~ msgstr "Raspakuj u..."
+
+#~ msgid "New _Window"
+#~ msgstr "_Novi prozor"
+
+#~ msgid "Open a new window"
+#~ msgstr "Otvori novi prozor"
+
+# bug: plural-forms
+#~ msgid "1 file (%s)"
+#~ msgstr "1 datoteka (%s)"
+
+# Izbriši gornji red u sledećoj verziji programa i ukloni donje komentare...
+# msgid_plural "%d files (%s)"
+# msgstr[0] "%d datoteka (%s)"
+# msgstr[1] "%d datoteke (%s)"
+# msgstr[2] "%d datoteka (%s)"
+#~ msgid "1 file selected (%s)"
+#~ msgstr "1 datoteka izabrana (%s)"
+
+#~ msgid ""
+#~ "GConf error:\n"
+#~ "  %s"
+#~ msgstr ""
+#~ "Gkonf greška:\n"
+#~ "  %s"
+
+#~ msgid "Extract In A Sub-Folder"
+#~ msgstr "Raspakuj u pod-direktorijum"
+
+#~ msgid ""
+#~ "Could not create the destination folder: %s.\n"
+#~ "Extraction not performed."
+#~ msgstr ""
+#~ "Ne mogu da napravim odredišni direktorijum: %s. \n"
+#~ "Nije urađeno raspakivanje."
+
+#~ msgid "_Recent archives:"
+#~ msgstr "_Zapamti poslednjih:"
+
+#~ msgid "Archive will be deleted, are you sure?"
+#~ msgstr "Arhiva će biti izbrisana. Da li ste sigurni?"
+
+#~ msgid "Delete current archive from disk"
+#~ msgstr "Uklanja arhivu sa diska"
+
+#~ msgid "Exit"
+#~ msgstr "Izlaz iz programa"
+
+#~ msgid "by _Time"
+#~ msgstr "po vre_menu"
+
+#~ msgid "by _Path"
+#~ msgstr "po _putanji"
+
+#~ msgid "Clo_se Window"
+#~ msgstr "_Zatvori prozor"
+
+#~ msgid "Close this window"
+#~ msgstr "Zatvori ovaj prozor"
+
+#~ msgid "_Windows"
+#~ msgstr "P_rozori"
+
+#~ msgid "You don't have permissions to add files to this archive."
+#~ msgstr "Nemate ovlašćenja za dodavanje datoteka u ovu arhivu"
+
+#~ msgid "Cannot load archive."
+#~ msgstr "Ne mogu da učitam arhivu."
+
+#~ msgid "_Name"
+#~ msgstr "_Ime"
+
+#~ msgid "_Test Archive"
+#~ msgstr "_Isprobaj arhivu"
+
+#~ msgid "Select All"
+#~ msgstr "Izaberi sve"
+
+#~ msgid "Current Location:"
+#~ msgstr "Trenutna putanja:"

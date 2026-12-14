@@ -1,0 +1,2310 @@
+# translation of el.po to 
+# translation of el.po to Greek
+# translation of el.po to
+# Translation of gnome-media into Greek.
+# Copyright (C) 1999, 2000, 2001, 2002, 2003, 2004, 2005 Free Software Foundation, Inc.
+# simos: around 250 messages (initial translation, started counting)
+# nikos: 336 messages, 13Jul2002, updated translation for GNOME 2.0.
+# aarg : 336 messages, 19Jul2002, fixes to translation.
+# kostas: 475 messages, 26Oct2002, completed translation.
+# kostas: fixed 3 typos, 21Nov2002 (thanks to Nikos Charonitakis)
+# kostas: 583 messages, 06Jan2003, updated translation for Gnome 2.1x
+# kostas: 05Jan2003, one more update
+# kostas: 03Aug2003, update for Gnome 2.4
+# nikos: 07Sep2003, Review translation
+# nikos: 07Sep2003, change some messages for better shape of vol control window
+# kostas:12Nov2003, fixes
+# kostas:26Dec2003, update
+# kostas:23Feb2004, update
+# nikos:2Sep2004, update
+# Kostas Papadimas <pkst@gnome.org> 2002, 2003.
+# Simos Xenitellis <simos@hellug.gr>, 1999, 2000, 2001, 2002.
+# Nikos Charonitakis <frolix68@yahoo.gr>, 2002, 2003, 2004.
+# AARG! Anonymous <remailer@aarg.net>, 2002.
+# Kostas Papadimas <pkst@gnome.org>, 2003, 2004, 2005.
+# Nikos Charonitakis <charosn@her.forthnet.gr>, 2005.
+#
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: el\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-04-08 10:59+0200\n"
+"PO-Revision-Date: 2005-02-25 16:13+0200\n"
+"Last-Translator: Nikos Charonitakis <charosn@her.forthnet.gr>\n"
+"Language-Team:  <team@gnome.gr>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms:  nplurals=2; plural=(n != 1);\n"
+"X-Generator: KBabel 1.9.1\n"
+
+#: cddb-slave2/CDDB-Slave2.schemas.in.h:1
+msgid "Address of the server to contact for CD queries"
+msgstr "Διεύθυνση εξυπηρετητή επικοινωνίας για αναζητήσεις CD"
+
+#: cddb-slave2/CDDB-Slave2.schemas.in.h:2
+msgid "Information to send to server"
+msgstr "Πληροφορίες που θα αποσταλούν στον εξυπηρετητή"
+
+#: cddb-slave2/CDDB-Slave2.schemas.in.h:3 cddb-slave2/cddb-slave-capplet.c:832
+msgid "Port"
+msgstr "Θύρα"
+
+#: cddb-slave2/CDDB-Slave2.schemas.in.h:4
+msgid "Server name"
+msgstr "Όνομα εξυπηρετητή"
+
+#: cddb-slave2/CDDB-Slave2.schemas.in.h:5
+msgid "Server type"
+msgstr "Τύπος εξυπηρετητή"
+
+#: cddb-slave2/CDDB-Slave2.schemas.in.h:6
+msgid "The hostname that will be sent with all queries"
+msgstr "Το όνομα του συστήματος όπου θα στέλνονται όλες οι αναζητήσεις"
+
+#: cddb-slave2/CDDB-Slave2.schemas.in.h:7
+msgid "The port that the server is running the database on"
+msgstr "Η θύρα στην οποία ο εξυπηρετητής τρέχει τη βάση δεδομένων"
+
+#: cddb-slave2/CDDB-Slave2.schemas.in.h:8
+msgid ""
+"The type of the server to contact for CD queries. Possible values are 0 "
+"(FreeDB round robin server), 1 (other freedb server) and 2 (other server)."
+msgstr ""
+"Ο τύπος του εξυπηρετητή για επικοινωνία για ερωτήματα CD. Οι πιθανές τιμές "
+"είναι  0 (FreeDB round robin server), 1 (άλλος εξυπηρετητής freedb) και 2 "
+"(άλλος εξυπηρετητής)."
+
+#: cddb-slave2/CDDB-Slave2.schemas.in.h:9
+msgid "The username"
+msgstr "Το όνομα χρήστη"
+
+#: cddb-slave2/CDDB-Slave2.schemas.in.h:10
+msgid "The username that will be sent with all queries"
+msgstr "Το όνομα χρήστη που θα στέλνεται σε όλες τις αναζητήσεις"
+
+#: cddb-slave2/CDDB-Slave2.schemas.in.h:11
+msgid ""
+"This key specifies which user information will be sent to the server to "
+"contact for CD queries. Possible values are 0 (no information), 1 (real "
+"information) and 3 (other information)."
+msgstr ""
+"Αυτό το κλειδί καθορίζει ποιές πληροφορίες χρήστη θα αποσταλούν στον "
+"εξυπηρετητή για ερωτήματα CD. Οι πιθανές τιμές είναι 0 (όχι πληροφορίες), 1 "
+"(αληθινές πληροφορίες) και 3 (άλλες πληροφορίες)."
+
+#: cddb-slave2/CDDB-Slave2.schemas.in.h:12
+msgid "Your hostname"
+msgstr "Το όνομα συστήματος σας"
+
+#: cddb-slave2/cddb-disclosure.c:241
+msgid "Expander Size"
+msgstr "Μέγεθος Expander"
+
+#: cddb-slave2/cddb-disclosure.c:242
+msgid "Size of the expander arrow"
+msgstr "Μέγεθος του expander arrow"
+
+#: cddb-slave2/cddb-slave-capplet.c:115
+#, c-format
+msgid ""
+"There was an error displaying help: \n"
+"%s"
+msgstr ""
+"Υπήρξε σφάλμα κατά την εμφάνιση της βοήθειας: \n"
+"%s"
+
+#. Log on info
+#: cddb-slave2/cddb-slave-capplet.c:696
+msgid "Login Information"
+msgstr "Πληροφορίες Σύνδεσης"
+
+#: cddb-slave2/cddb-slave-capplet.c:702
+msgid "Sen_d no information"
+msgstr "Να μην απο_σταλούν πληροφορίες"
+
+#: cddb-slave2/cddb-slave-capplet.c:711
+msgid "Send real _information"
+msgstr "Αποστολή _πραγματικών πληροφοριών"
+
+#: cddb-slave2/cddb-slave-capplet.c:720
+msgid "Send _other information:"
+msgstr "Αποστολή _άλλων πληροφοριών:"
+
+#: cddb-slave2/cddb-slave-capplet.c:745
+msgid "_Name:"
+msgstr "Ό_νομα:"
+
+#: cddb-slave2/cddb-slave-capplet.c:765
+msgid "Hostna_me:"
+msgstr "Όνομα συ_στήματος:"
+
+#. Server info
+#: cddb-slave2/cddb-slave-capplet.c:785 cddb-slave2/cddb-slave-capplet.c:829
+msgid "Server"
+msgstr "Εξυπηρετητής"
+
+#: cddb-slave2/cddb-slave-capplet.c:791
+msgid "FreeDB _round robin server"
+msgstr "Εξυπηρετητής FreeDB _round robin"
+
+#: cddb-slave2/cddb-slave-capplet.c:797
+msgid "Other _FreeDB server:"
+msgstr "Άλλος εξυπηρετητής  _FreeDB:"
+
+#: cddb-slave2/cddb-slave-capplet.c:835
+msgid "Location"
+msgstr "Τοποθεσία"
+
+#: cddb-slave2/cddb-slave-capplet.c:864
+msgid "_Update Server List"
+msgstr "Ενη_μέρωση Λίστας Εξυπηρετητών"
+
+#: cddb-slave2/cddb-slave-capplet.c:871
+msgid "Other _server:"
+msgstr "Άλλος _εξυπηρετητής:"
+
+#: cddb-slave2/cddb-slave-capplet.c:891
+msgid "Hos_tname:"
+msgstr "Όνομα συ_στήματος:"
+
+#: cddb-slave2/cddb-slave-capplet.c:908
+msgid "_Port:"
+msgstr "_Θύρα:"
+
+#: cddb-slave2/cddb-slave-capplet.c:972
+msgid "CD Database Preferences"
+msgstr "Προτιμήσεις Βάσης Δεδομένων CD"
+
+#: cddb-slave2/cddb-slave.c:221
+msgid "Unknown / Unknown"
+msgstr "Άγνωστο / Άγνωστο"
+
+#. Attempts to get length ran out.
+#: cddb-slave2/cddb-slave.c:227 grecord/src/gsr-window.c:939
+#: grecord/src/gsr-window.c:948 grecord/src/gsr-window.c:957
+#: grecord/src/gsr-window.c:967 grecord/src/gsr-window.c:1282
+msgid "Unknown"
+msgstr "Άγνωστο"
+
+#: cddb-slave2/cddb-slave.c:272
+msgid "Multiple matches..."
+msgstr "Πολλαπλά ταιριάσματα..."
+
+#: cddb-slave2/cddb-slave.c:277
+msgid ""
+"There were multiple matches found in the database.\n"
+"Below is a list of possible matches, please choose the best match"
+msgstr ""
+"Βρέθηκαν πολλαπλά ταιριάσματα στην βάση δεδομένων.\n"
+"Παρακάτω είναι μια λίστα από πιθανές εγγραφές, διαλέξτε την καλύτερη"
+
+#: cddb-slave2/cddb-slave.c:288
+msgid "Category"
+msgstr "Κατηγορία"
+
+#: cddb-slave2/cddb-slave.c:292
+msgid "Disc ID"
+msgstr "ID Δίσκου"
+
+#: cddb-slave2/cddb-slave.c:296
+msgid "Artist and Title"
+msgstr "Καλλιτέχνης και Τίτλος"
+
+#: cddb-slave2/cddb-slave.c:1351 cddb-slave2/cddb-slave.c:1353
+#: gnome-cd/gnome-cd.c:183
+msgid "Unknown track"
+msgstr "Άγνωστο κομμάτι"
+
+#: cddb-slave2/cddb-slave.desktop.in.h:1
+msgid "CD Database Server"
+msgstr "Εξυπηρετητής Βάσης Δεδομένων CD"
+
+#: cddb-slave2/cddb-slave.desktop.in.h:2
+msgid "Modify your CD database server preferences"
+msgstr "Αλλαγή των προτιμήσεων σας για εξυπηρετητή βάσης δεδομένων CD"
+
+#: cddb-slave2/cddb-track-editor.c:79
+msgid "Blues"
+msgstr "Blues"
+
+#: cddb-slave2/cddb-track-editor.c:80
+msgid "Classical Rock"
+msgstr "Classical Rock"
+
+#: cddb-slave2/cddb-track-editor.c:81
+msgid "Country"
+msgstr "Country"
+
+#: cddb-slave2/cddb-track-editor.c:82
+msgid "Dance"
+msgstr "Dance"
+
+#: cddb-slave2/cddb-track-editor.c:83
+msgid "Disco"
+msgstr "Disco"
+
+#: cddb-slave2/cddb-track-editor.c:84
+msgid "Funk"
+msgstr "Funk"
+
+#: cddb-slave2/cddb-track-editor.c:85
+msgid "Grunge"
+msgstr "Grunge"
+
+#: cddb-slave2/cddb-track-editor.c:86
+msgid "Hip-Hop"
+msgstr "Hip-Hop"
+
+#: cddb-slave2/cddb-track-editor.c:87
+msgid "Jazz"
+msgstr "Jazz"
+
+#: cddb-slave2/cddb-track-editor.c:88
+msgid "Metal"
+msgstr "Metal"
+
+#: cddb-slave2/cddb-track-editor.c:89
+msgid "New Age"
+msgstr "New Age"
+
+#: cddb-slave2/cddb-track-editor.c:90
+msgid "Oldies"
+msgstr "Oldies"
+
+#: cddb-slave2/cddb-track-editor.c:91
+msgid "Other"
+msgstr "Άλλο"
+
+#: cddb-slave2/cddb-track-editor.c:92
+msgid "Pop"
+msgstr "Pop"
+
+#: cddb-slave2/cddb-track-editor.c:93
+msgid "R&B"
+msgstr "R&B"
+
+#: cddb-slave2/cddb-track-editor.c:94
+msgid "Rap"
+msgstr "Rap"
+
+#: cddb-slave2/cddb-track-editor.c:95
+msgid "Reggae"
+msgstr "Reggae"
+
+#: cddb-slave2/cddb-track-editor.c:96
+msgid "Rock"
+msgstr "Rock"
+
+#: cddb-slave2/cddb-track-editor.c:97
+msgid "Techno"
+msgstr "Techno"
+
+#: cddb-slave2/cddb-track-editor.c:98
+msgid "Industrial"
+msgstr "Industrial"
+
+#: cddb-slave2/cddb-track-editor.c:99
+msgid "Alternative"
+msgstr "Alternative"
+
+#: cddb-slave2/cddb-track-editor.c:100
+msgid "Ska"
+msgstr "Ska"
+
+#: cddb-slave2/cddb-track-editor.c:101
+msgid "Death Metal"
+msgstr "Death Metal"
+
+#: cddb-slave2/cddb-track-editor.c:102
+msgid "Pranks"
+msgstr "Pranks"
+
+#: cddb-slave2/cddb-track-editor.c:103
+msgid "Soundtrack"
+msgstr "Soundtrack"
+
+#: cddb-slave2/cddb-track-editor.c:104
+msgid "Euro-Techno"
+msgstr "Euro-Techno"
+
+#: cddb-slave2/cddb-track-editor.c:105
+msgid "Ambient"
+msgstr "Ambient"
+
+#: cddb-slave2/cddb-track-editor.c:106
+msgid "Trip-Hop"
+msgstr "Trip-Hop"
+
+#: cddb-slave2/cddb-track-editor.c:107
+msgid "Vocal"
+msgstr "Vocal"
+
+#: cddb-slave2/cddb-track-editor.c:108
+msgid "Jazz+Funk"
+msgstr "Jazz+Funk"
+
+#: cddb-slave2/cddb-track-editor.c:109
+msgid "Fusion"
+msgstr "Fusion"
+
+#: cddb-slave2/cddb-track-editor.c:110
+msgid "Trance"
+msgstr "Trance"
+
+#: cddb-slave2/cddb-track-editor.c:111
+msgid "Classical"
+msgstr "Classical"
+
+#: cddb-slave2/cddb-track-editor.c:112
+msgid "Instrumental"
+msgstr "Instrumental"
+
+#: cddb-slave2/cddb-track-editor.c:113
+msgid "Acid"
+msgstr "Acid"
+
+#: cddb-slave2/cddb-track-editor.c:114
+msgid "House"
+msgstr "House"
+
+#: cddb-slave2/cddb-track-editor.c:115
+msgid "Game"
+msgstr "Game"
+
+#: cddb-slave2/cddb-track-editor.c:116
+msgid "Sound Clip"
+msgstr "Sound Clip"
+
+#: cddb-slave2/cddb-track-editor.c:117
+msgid "Gospel"
+msgstr "Gospel"
+
+#: cddb-slave2/cddb-track-editor.c:118
+msgid "Noise"
+msgstr "Noise"
+
+#: cddb-slave2/cddb-track-editor.c:119
+msgid "Alt"
+msgstr "Alt"
+
+#  groups
+#  max 24 chars
+#: cddb-slave2/cddb-track-editor.c:120
+msgid "Bass"
+msgstr "Bass"
+
+#: cddb-slave2/cddb-track-editor.c:121
+msgid "Soul"
+msgstr "Soul"
+
+#: cddb-slave2/cddb-track-editor.c:122
+msgid "Punk"
+msgstr "Punk"
+
+#: cddb-slave2/cddb-track-editor.c:123
+msgid "Space"
+msgstr "Space"
+
+#: cddb-slave2/cddb-track-editor.c:124
+msgid "Meditative"
+msgstr "Meditative"
+
+#: cddb-slave2/cddb-track-editor.c:125
+msgid "Instrumental Pop"
+msgstr "Instrumental Pop"
+
+#: cddb-slave2/cddb-track-editor.c:126
+msgid "Instrumental Rock"
+msgstr "Instrumental Rock"
+
+#: cddb-slave2/cddb-track-editor.c:127
+msgid "Ethnic"
+msgstr "Ethnic"
+
+#: cddb-slave2/cddb-track-editor.c:128
+msgid "Gothic"
+msgstr "Gothic"
+
+#: cddb-slave2/cddb-track-editor.c:129
+msgid "Darkwave"
+msgstr "Darkwave"
+
+#: cddb-slave2/cddb-track-editor.c:130
+msgid "Techno-Industrial"
+msgstr "Techno-Industrial"
+
+#: cddb-slave2/cddb-track-editor.c:131
+msgid "Electronic"
+msgstr "Electronic"
+
+#: cddb-slave2/cddb-track-editor.c:132
+msgid "Pop-Folk"
+msgstr "Pop-Folk"
+
+#: cddb-slave2/cddb-track-editor.c:133
+msgid "Eurodance"
+msgstr "Eurodance"
+
+#: cddb-slave2/cddb-track-editor.c:134
+msgid "Dream"
+msgstr "Dream"
+
+#: cddb-slave2/cddb-track-editor.c:135
+msgid "Southern Rock"
+msgstr "Southern Rock"
+
+#: cddb-slave2/cddb-track-editor.c:136
+msgid "Comedy"
+msgstr "Comedy"
+
+#: cddb-slave2/cddb-track-editor.c:137
+msgid "Cult"
+msgstr "Cult"
+
+#: cddb-slave2/cddb-track-editor.c:138
+msgid "Gangsta Rap"
+msgstr "Gangsta Rap"
+
+#: cddb-slave2/cddb-track-editor.c:139
+msgid "Top 40"
+msgstr "Top 40"
+
+#: cddb-slave2/cddb-track-editor.c:140
+msgid "Christian Rap"
+msgstr "Christian Rap"
+
+#: cddb-slave2/cddb-track-editor.c:141
+msgid "Pop/Funk"
+msgstr "Pop/Funk"
+
+#: cddb-slave2/cddb-track-editor.c:142
+msgid "Jungle"
+msgstr "Jungle"
+
+#: cddb-slave2/cddb-track-editor.c:143
+msgid "Native American"
+msgstr "Native American"
+
+#: cddb-slave2/cddb-track-editor.c:144
+msgid "Cabaret"
+msgstr "Cabaret"
+
+#: cddb-slave2/cddb-track-editor.c:145
+msgid "New Wave"
+msgstr "New Wave"
+
+#: cddb-slave2/cddb-track-editor.c:146
+msgid "Psychedelic"
+msgstr "Psychedelic"
+
+#: cddb-slave2/cddb-track-editor.c:147
+msgid "Rave"
+msgstr "Rave"
+
+#: cddb-slave2/cddb-track-editor.c:148
+msgid "Showtunes"
+msgstr "Showtunes"
+
+#: cddb-slave2/cddb-track-editor.c:149
+msgid "Trailer"
+msgstr "Trailer"
+
+#: cddb-slave2/cddb-track-editor.c:150
+msgid "Lo-Fi"
+msgstr "Lo-Fi"
+
+#: cddb-slave2/cddb-track-editor.c:151
+msgid "Tribal"
+msgstr "Tribal"
+
+#: cddb-slave2/cddb-track-editor.c:152
+msgid "Acid Punk"
+msgstr "Acid Punk"
+
+#: cddb-slave2/cddb-track-editor.c:153
+msgid "Acid Jazz"
+msgstr "Acid Jazz"
+
+#: cddb-slave2/cddb-track-editor.c:154
+msgid "Polka"
+msgstr "Polka"
+
+#: cddb-slave2/cddb-track-editor.c:155
+msgid "Retro"
+msgstr "Retro"
+
+#: cddb-slave2/cddb-track-editor.c:156
+msgid "Musical"
+msgstr "Musical"
+
+#: cddb-slave2/cddb-track-editor.c:157
+msgid "Rock & Roll"
+msgstr "Rock & Roll"
+
+#: cddb-slave2/cddb-track-editor.c:158
+msgid "Hard Rock"
+msgstr "Hard Rock"
+
+#: cddb-slave2/cddb-track-editor.c:159
+msgid "Folk"
+msgstr "Folk"
+
+#: cddb-slave2/cddb-track-editor.c:160
+msgid "Folk/Rock"
+msgstr "Folk/Rock"
+
+#: cddb-slave2/cddb-track-editor.c:161
+msgid "National Folk"
+msgstr "National Folk"
+
+#: cddb-slave2/cddb-track-editor.c:162
+msgid "Swing"
+msgstr "Swing"
+
+#: cddb-slave2/cddb-track-editor.c:163
+msgid "Fast-Fusion"
+msgstr "Fast-Fusion"
+
+#: cddb-slave2/cddb-track-editor.c:164
+msgid "Bebop"
+msgstr "Bebop"
+
+#: cddb-slave2/cddb-track-editor.c:165
+msgid "Latin"
+msgstr "Latin"
+
+#: cddb-slave2/cddb-track-editor.c:166
+msgid "Revival"
+msgstr "Revival"
+
+#: cddb-slave2/cddb-track-editor.c:167
+msgid "Celtic"
+msgstr "Celtic"
+
+#: cddb-slave2/cddb-track-editor.c:168
+msgid "Bluegrass"
+msgstr "Bluegrass"
+
+#: cddb-slave2/cddb-track-editor.c:169
+msgid "Avantgarde"
+msgstr "Avantgarde"
+
+#: cddb-slave2/cddb-track-editor.c:170
+msgid "Gothic Rock"
+msgstr "Gothic Rock"
+
+#: cddb-slave2/cddb-track-editor.c:171
+msgid "Progressive Rock"
+msgstr "Progressive Rock"
+
+#: cddb-slave2/cddb-track-editor.c:172
+msgid "Psychedelic Rock"
+msgstr "Psychedelic Rock"
+
+#: cddb-slave2/cddb-track-editor.c:173
+msgid "Symphonic Rock"
+msgstr "Symphonic Rock"
+
+#: cddb-slave2/cddb-track-editor.c:174
+msgid "Slow Rock"
+msgstr "Slow Rock"
+
+#: cddb-slave2/cddb-track-editor.c:175
+msgid "Big Band"
+msgstr "Big Band"
+
+#: cddb-slave2/cddb-track-editor.c:176
+msgid "Chorus"
+msgstr "Chorus"
+
+#: cddb-slave2/cddb-track-editor.c:177
+msgid "Easy Listening"
+msgstr "Easy Listening"
+
+#: cddb-slave2/cddb-track-editor.c:178
+msgid "Acoustic"
+msgstr "Acoustic"
+
+#: cddb-slave2/cddb-track-editor.c:179
+msgid "Humour"
+msgstr "Humour"
+
+#: cddb-slave2/cddb-track-editor.c:180
+msgid "Speech"
+msgstr "Speech"
+
+#: cddb-slave2/cddb-track-editor.c:181
+msgid "Chanson"
+msgstr "Chanson"
+
+#: cddb-slave2/cddb-track-editor.c:182
+msgid "Opera"
+msgstr "Opera"
+
+#: cddb-slave2/cddb-track-editor.c:183
+msgid "Chamber Music"
+msgstr "Chamber Music"
+
+#: cddb-slave2/cddb-track-editor.c:184
+msgid "Sonata"
+msgstr "Sonata"
+
+#: cddb-slave2/cddb-track-editor.c:185
+msgid "Symphony"
+msgstr "Symphony"
+
+#: cddb-slave2/cddb-track-editor.c:186
+msgid "Booty Bass"
+msgstr "Booty Bass"
+
+#: cddb-slave2/cddb-track-editor.c:187
+msgid "Primus"
+msgstr "Primus"
+
+#: cddb-slave2/cddb-track-editor.c:188
+msgid "Porn Groove"
+msgstr "Porn Groove"
+
+#: cddb-slave2/cddb-track-editor.c:189
+msgid "Satire"
+msgstr "Satire"
+
+#: cddb-slave2/cddb-track-editor.c:190
+msgid "Slow Jam"
+msgstr "Slow Jam"
+
+#: cddb-slave2/cddb-track-editor.c:191
+msgid "Club"
+msgstr "Club"
+
+#: cddb-slave2/cddb-track-editor.c:192
+msgid "Tango"
+msgstr "Tango"
+
+#: cddb-slave2/cddb-track-editor.c:193
+msgid "Samba"
+msgstr "Samba"
+
+#: cddb-slave2/cddb-track-editor.c:194
+msgid "Folklore"
+msgstr "Folklore"
+
+#: cddb-slave2/cddb-track-editor.c:195
+msgid "Ballad"
+msgstr "Ballad"
+
+#: cddb-slave2/cddb-track-editor.c:196
+msgid "Power Ballad"
+msgstr "Power Ballad"
+
+#: cddb-slave2/cddb-track-editor.c:197
+msgid "Rhythmic Soul"
+msgstr "Rythmic Soul"
+
+#: cddb-slave2/cddb-track-editor.c:198
+msgid "Freestyle"
+msgstr "Freestyle"
+
+#: cddb-slave2/cddb-track-editor.c:199
+msgid "Duet"
+msgstr "Duet"
+
+#: cddb-slave2/cddb-track-editor.c:200
+msgid "Punk Rock"
+msgstr "Punk Rock"
+
+#: cddb-slave2/cddb-track-editor.c:201
+msgid "Drum Solo"
+msgstr "Drum Solo"
+
+#: cddb-slave2/cddb-track-editor.c:202
+msgid "A Cappella"
+msgstr "A Cappella"
+
+#: cddb-slave2/cddb-track-editor.c:203
+msgid "Euro-House"
+msgstr "Euro-House"
+
+#: cddb-slave2/cddb-track-editor.c:204
+msgid "Dance Hall"
+msgstr "Dance Hall"
+
+#: cddb-slave2/cddb-track-editor.c:205
+msgid "Goa"
+msgstr "Goa"
+
+#: cddb-slave2/cddb-track-editor.c:206
+msgid "Drum & Bass"
+msgstr "Drum & Bass"
+
+#: cddb-slave2/cddb-track-editor.c:207
+msgid "Club-House"
+msgstr "Club-House"
+
+#: cddb-slave2/cddb-track-editor.c:208
+msgid "Hardcore"
+msgstr "Hardcore"
+
+#: cddb-slave2/cddb-track-editor.c:209
+msgid "Terror"
+msgstr "Terror"
+
+#: cddb-slave2/cddb-track-editor.c:210
+msgid "Indie"
+msgstr "Indie"
+
+#: cddb-slave2/cddb-track-editor.c:211
+msgid "BritPop"
+msgstr "BritPop"
+
+#: cddb-slave2/cddb-track-editor.c:212
+msgid "Negerpunk"
+msgstr "Negerpunk"
+
+#: cddb-slave2/cddb-track-editor.c:213
+msgid "Polsk Punk"
+msgstr "Polsk Punk"
+
+#: cddb-slave2/cddb-track-editor.c:214
+msgid "Beat"
+msgstr "Beat"
+
+#: cddb-slave2/cddb-track-editor.c:215
+msgid "Christian Gangsta Rap"
+msgstr "Christian Gangsta Rap"
+
+#: cddb-slave2/cddb-track-editor.c:216
+msgid "Heavy Metal"
+msgstr "Heavy Metal"
+
+#: cddb-slave2/cddb-track-editor.c:217
+msgid "Black Metal"
+msgstr "Black Metal"
+
+#: cddb-slave2/cddb-track-editor.c:218
+msgid "Crossover"
+msgstr "Crossover"
+
+#: cddb-slave2/cddb-track-editor.c:219
+msgid "Contemporary Christian"
+msgstr "Contemporary Christian"
+
+#: cddb-slave2/cddb-track-editor.c:220
+msgid "Christian Rock"
+msgstr "Christian Rock"
+
+#: cddb-slave2/cddb-track-editor.c:221
+msgid "Merengue"
+msgstr "Merengue"
+
+#: cddb-slave2/cddb-track-editor.c:222
+msgid "Salsa"
+msgstr "Salsa"
+
+#: cddb-slave2/cddb-track-editor.c:223
+msgid "Thrash Metal"
+msgstr "Thrash Metal"
+
+#: cddb-slave2/cddb-track-editor.c:224
+msgid "Anime"
+msgstr "Anime"
+
+#: cddb-slave2/cddb-track-editor.c:225
+msgid "JPop"
+msgstr "JPop"
+
+#: cddb-slave2/cddb-track-editor.c:226
+msgid "Synthpop"
+msgstr "Synthpop"
+
+#: cddb-slave2/cddb-track-editor.c:227
+msgid "Nu-Metal"
+msgstr "Nu-Metal"
+
+#: cddb-slave2/cddb-track-editor.c:228
+msgid "Art Rock"
+msgstr "Art Rock"
+
+#: cddb-slave2/cddb-track-editor.c:532 gnome-cd/callbacks.c:558
+#: gnome-cd/callbacks.c:696 gnome-cd/callbacks.c:707 gnome-cd/display.c:74
+msgid "Unknown Artist"
+msgstr "Άγνωστος Καλλιτέχνης"
+
+#: cddb-slave2/cddb-track-editor.c:533 gnome-cd/callbacks.c:559
+#: gnome-cd/callbacks.c:699 gnome-cd/callbacks.c:711 gnome-cd/display.c:75
+msgid "Unknown Album"
+msgstr "Άγνωστος Δίσκος"
+
+#: cddb-slave2/cddb-track-editor.c:541
+#, c-format
+msgid "Editing Disc ID: %s"
+msgstr "Επεξεργασία ID δίσκου: %s"
+
+#. Info label
+#: cddb-slave2/cddb-track-editor.c:630
+msgid "Editing Disc ID: "
+msgstr "Επεξεργασία ID δίσκου: "
+
+#: cddb-slave2/cddb-track-editor.c:641
+msgid "_Artist:"
+msgstr "_Καλλιτέχνης:"
+
+#: cddb-slave2/cddb-track-editor.c:655
+msgid "Disc _Title:"
+msgstr "Τίτλος _Δίσκου:"
+
+#: cddb-slave2/cddb-track-editor.c:665
+msgid "Show advanced disc options"
+msgstr "Εμφάνιση ειδικών επιλογών δίσκου"
+
+#: cddb-slave2/cddb-track-editor.c:666
+msgid "Hide advanced disc options"
+msgstr "Απόκρυψη ειδικών επιλογών δίσκου"
+
+#. Top box: Disc comments. Maybe should be a GtkText?
+#: cddb-slave2/cddb-track-editor.c:678
+msgid "_Disc comments:"
+msgstr "_Σχόλια δίσκου:"
+
+#. Genre
+#: cddb-slave2/cddb-track-editor.c:693
+msgid "_Genre:"
+msgstr "_Είδος:"
+
+#. Year
+#: cddb-slave2/cddb-track-editor.c:709
+msgid "_Year:"
+msgstr "_Έτος:"
+
+#: cddb-slave2/cddb-track-editor.c:748
+msgid "Title"
+msgstr "Τίτλος"
+
+#: cddb-slave2/cddb-track-editor.c:755
+msgid "Length"
+msgstr "Διάρκεια"
+
+#. More advanced options
+#: cddb-slave2/cddb-track-editor.c:766
+msgid "Show advanced track options"
+msgstr "Προβολή προχωρημένων επιλογών κομματιού"
+
+#: cddb-slave2/cddb-track-editor.c:767
+msgid "Hide advanced track options"
+msgstr "Απόκρυψη προχωρημένων επιλογών κομματιού"
+
+#. Extra data
+#: cddb-slave2/cddb-track-editor.c:775
+msgid "_Extra track data:"
+msgstr "_Extra δεδομένα κομματιού:"
+
+#: cddb-slave2/cddb-track-editor.c:904
+msgid "CDDB Track Editor"
+msgstr "Επεξεργαστής Κομματιών CDDB"
+
+#: cddb-slave2/cddb-track-editor.c:1041
+msgid ""
+"Cannot create CDDBTrackEditor factory.\n"
+"This may be caused by another copy of cddb-track-editor already running.\n"
+msgstr ""
+"Αδυναμία δημιουργίας CDDBTrackEditor factory.\n"
+"Αυτό μπορεί να οφείλεται στο ότι εκτελείται ένα άλλο αντίγραφο του cddb-"
+"track-editor.\n"
+
+#: gnome-cd/access/cddisplayaccessible.c:118
+msgid "CD Display"
+msgstr "Οθόνη CD"
+
+#: gnome-cd/access/cddisplayaccessible.c:120
+msgid ""
+"Displays information about the currently playing album, artist and time "
+"elapsed"
+msgstr ""
+"Προβάλλει πληροφορίες για το άλμπουμ που παίζεται, τον καλλιτέχνη και τον "
+"χρόνο που πέρασε"
+
+#: gnome-cd/access/cddisplayaccessible.c:189
+msgid "Time Line"
+msgstr "Γραμμή Χρόνου"
+
+#: gnome-cd/access/cddisplayaccessible.c:190
+msgid "Line for displaying the time elapsed for the current track"
+msgstr "Γραμμή προβολής του χρόνου που πέρασε για το τρέχον κομμάτι"
+
+#: gnome-cd/access/cddisplayaccessible.c:193
+msgid "Info Line"
+msgstr "Γραμμή Πληροφοριών"
+
+#: gnome-cd/access/cddisplayaccessible.c:194
+msgid "Line for displaying information"
+msgstr "Γραμμή για την εμφάνιση πληροφοριών"
+
+#: gnome-cd/access/cddisplayaccessible.c:197
+msgid "Artist Line"
+msgstr "Γραμμή Καλλιτέχνη"
+
+#: gnome-cd/access/cddisplayaccessible.c:198
+msgid "Line for displaying the name of the artist"
+msgstr "Γραμμή εμφάνισης ονόματος του καλλιτέχνη"
+
+#: gnome-cd/access/cddisplayaccessible.c:201
+msgid "Album Line"
+msgstr "Γραμμή Δίσκου"
+
+#: gnome-cd/access/cddisplayaccessible.c:202
+msgid "Line for displaying the name of the album"
+msgstr "Γραμμή εμφάνισης του ονόματος του δίσκου"
+
+#: gnome-cd/callbacks.c:83 gnome-cd/callbacks.c:171 gnome-cd/callbacks.c:270
+#: gnome-cd/callbacks.c:573 gnome-cd/gnome-cd.c:751 grecord/gsr.xml.h:13
+msgid "Play"
+msgstr "Αναπαραγωγή"
+
+#: gnome-cd/callbacks.c:156 gnome-cd/callbacks.c:202 gnome-cd/callbacks.c:232
+#: gnome-cd/callbacks.c:312 gnome-cd/callbacks.c:352 gnome-cd/callbacks.c:376
+#: gnome-cd/callbacks.c:417 gnome-cd/callbacks.c:511
+msgid "Pause"
+msgstr "Παύση"
+
+#: gnome-cd/callbacks.c:557
+#, c-format
+msgid "Playing %s - %s"
+msgstr "Αναπαραγωγή %s - %s"
+
+#: gnome-cd/callbacks.c:561
+msgid "Playing"
+msgstr "Αναπαραγωγή"
+
+#: gnome-cd/callbacks.c:585
+msgid "Paused"
+msgstr "Παύση"
+
+#: gnome-cd/callbacks.c:631 gnome-cd/callbacks.c:879 gnome-cd/gnome-cd.c:95
+#: gnome-cd/gnome-cd.c:611 gnome-cd/gnome-cd.c:815 gnome-cd/gnome-cd.c:818
+#: gnome-cd/gnome-cd.desktop.in.h:1 gnome-cd/preferences.c:613
+msgid "CD Player"
+msgstr "Αναπαραγωγή CD"
+
+#: gnome-cd/callbacks.c:655
+msgid "Stopped"
+msgstr "Διακόπηκε"
+
+#: gnome-cd/callbacks.c:661
+msgid "Disc error"
+msgstr "Σφάλμα δίσκου"
+
+#: gnome-cd/callbacks.c:672 gnome-cd/callbacks.c:767
+msgid "No disc"
+msgstr "Χωρίς δίσκο"
+
+#: gnome-cd/callbacks.c:795
+msgid "Drive open"
+msgstr "Ανοικτός οδηγός "
+
+#: gnome-cd/callbacks.c:819
+msgid "Data CD"
+msgstr "CD Δεδομένων"
+
+#: gnome-cd/callbacks.c:841 gnome-cd/callbacks.c:846
+msgid "No Cdrom"
+msgstr "Δεν υπάρχει  Cdrom"
+
+#: gnome-cd/callbacks.c:857
+msgid "Drive Error"
+msgstr "Σφάλμα Οδηγού"
+
+#: gnome-cd/callbacks.c:881
+msgid "A CD player for GNOME"
+msgstr "Έφαρμογή αναπαραγωγής CD για το GNOME"
+
+#: gnome-cd/cdrom.c:368
+#, c-format
+msgid "You do not seem to have permission to access %s."
+msgstr "Δε φαίνεται να έχετε τα απαραίτητα δικαιώματα πρόσβασης στο  %s."
+
+#: gnome-cd/cdrom.c:374
+#, c-format
+msgid ""
+"%s does not appear to point to a valid CD device. This may be because:\n"
+"a) CD support is not present in your machine\n"
+"b) You do not have the correct permissions to access the CD drive\n"
+"c) %s is not the CD drive.\n"
+msgstr ""
+"Το %s δε φαίνεται να καταλήγει σε έγκυρη συσκευή CD. Αυτό μπορεί να "
+"οφείλεται:\n"
+"α) Η υποστήριξη CD δεν είναι παρούσα στο σύστημα σας\n"
+"β) Δεν έχετε τα απαραίτητα δικαιώματα πρόσβασης στον οδηγό CD\n"
+"γ) Το %s δεν είναι ο οδηγός CD.\n"
+
+#: gnome-cd/eggtrayicon.c:118
+msgid "Orientation"
+msgstr "Προσανατολισμός"
+
+#: gnome-cd/eggtrayicon.c:119
+msgid "The orientation of the tray."
+msgstr "Ο προσανατολισμός του συρταριού."
+
+#: gnome-cd/gnome-cd.c:222
+#, c-format
+msgid "%d - Unknown"
+msgstr "%d - Άγνωστο"
+
+#: gnome-cd/gnome-cd.c:336
+msgid "P_revious track"
+msgstr "Π_ροηγούμενο κομμάτι"
+
+#: gnome-cd/gnome-cd.c:337 grecord/gsr.xml.h:44
+msgid "_Stop"
+msgstr "_Διακοπή"
+
+#: gnome-cd/gnome-cd.c:338
+msgid "_Play / Pause"
+msgstr "_Αναπαραγωγή / Παύση"
+
+#: gnome-cd/gnome-cd.c:339
+msgid "_Next track"
+msgstr "_Επόμενο κομμάτι"
+
+#: gnome-cd/gnome-cd.c:340
+msgid "_Eject disc"
+msgstr "_Εξαγωγή δίσκου"
+
+#: gnome-cd/gnome-cd.c:341 grecord/gsr.xml.h:37
+msgid "_Help"
+msgstr "_Βοήθεια"
+
+#: gnome-cd/gnome-cd.c:342
+msgid "_About CD player"
+msgstr "_Περί εφαρμογής CD"
+
+#: gnome-cd/gnome-cd.c:531
+msgid ""
+"There is no CD device set. This means that the CD player\n"
+"will be unable to run. Click 'Set device' to go to a dialog\n"
+"where you can set the device, or click 'Quit' to quit the CD player."
+msgstr ""
+"Δεν έχει ορισθεί συσκευή CD. Αυτό σημαίνει ότι η εφαρμογή αναπαραγωγής CD\n"
+"δεν θα μπορεί να εκτελείται. Πιέστε το κουμπί ορισμού συσκευής\n"
+"για να μεταβείτε σε ένα διάλογο όπου μπορείτε να ορίσετε την συσκευή ή "
+"πατήστε έξοδος για να εγκαταλείψετε την εφαρμογή αναπαραγωγής CD."
+
+#: gnome-cd/gnome-cd.c:535
+msgid "Set device"
+msgstr "Ορισμός συσκευής"
+
+#: gnome-cd/gnome-cd.c:537
+msgid "No CD device"
+msgstr "Απουσία συσκευής CDROM"
+
+#: gnome-cd/gnome-cd.c:590
+msgid ""
+"The CD player is unable to run correctly.\n"
+"\n"
+"Press 'Details' for more details on reasons for the failure.\n"
+"\n"
+"Press 'Set device' to go to a dialog where you can set the device, or press "
+"'Quit' to quit the CD player"
+msgstr ""
+"Η εφαρμογή αναπαραγωγής CD δεν μπορεί να εκτελεστεί σωστά.\n"
+"\n"
+"Πατήστε το κουμπί λεπτομέρειες για τους λόγους της αποτυχίας.\n"
+"\n"
+"Πατήστε το κουμπί ορισμού συσκευής για να μεταβείτε σε ένα διάλογο όπου "
+"μπορείτε να ορίσετε την συσκευή ή πατήστε έξοδος για να εγκαταλείψετε ττην "
+"εφαρμογή αναπαραγωγής CD"
+
+#: gnome-cd/gnome-cd.c:594
+msgid "_Details"
+msgstr "_Λεπτομέρειες"
+
+#: gnome-cd/gnome-cd.c:595
+msgid "_Set device"
+msgstr "Ορι_σμός συσκευής"
+
+#: gnome-cd/gnome-cd.c:597
+msgid "Invalid CD device"
+msgstr "Μη έγκυρη συσκευή CDROM"
+
+#: gnome-cd/gnome-cd.c:664
+msgid "Volume control"
+msgstr "Ρυθμιστικό έντασης"
+
+#: gnome-cd/gnome-cd.c:675
+msgid "Position"
+msgstr "Θέση"
+
+#: gnome-cd/gnome-cd.c:692
+msgid "Open track editor"
+msgstr "Εκκίνηση επεξεργαστή κομματιών"
+
+#: gnome-cd/gnome-cd.c:693
+msgid "Track editor"
+msgstr "Επεξεργαστής κομματιών"
+
+#: gnome-cd/gnome-cd.c:700
+msgid "Open preferences"
+msgstr "Άνοιγμα προτιμήσεων"
+
+#: gnome-cd/gnome-cd.c:701
+msgid "Preferences"
+msgstr "Προτιμήσεις"
+
+#: gnome-cd/gnome-cd.c:709
+msgid "Track List"
+msgstr "Λίστα Κομματιών"
+
+#: gnome-cd/gnome-cd.c:730
+msgid "Previous track"
+msgstr "Προηγούμενο κομμάτι"
+
+#: gnome-cd/gnome-cd.c:730
+msgid "Previous"
+msgstr "Προηγούμενο"
+
+#: gnome-cd/gnome-cd.c:734
+msgid "Rewind"
+msgstr "Μετακίνηση στην αρχή"
+
+#: gnome-cd/gnome-cd.c:751
+msgid "Play / Pause"
+msgstr "Αναπαραγωγή / Παύση"
+
+#: gnome-cd/gnome-cd.c:756 grecord/gsr.xml.h:30
+msgid "Stop"
+msgstr "Διακοπή"
+
+#: gnome-cd/gnome-cd.c:760
+msgid "Fast forward"
+msgstr "Ταχεία κίνηση μπροστά"
+
+#: gnome-cd/gnome-cd.c:768
+msgid "Next track"
+msgstr "Επόμενο κομμάτι"
+
+#: gnome-cd/gnome-cd.c:772
+msgid "Eject CD"
+msgstr "Εξαγωγή CD"
+
+#: gnome-cd/gnome-cd.c:772
+msgid "Eject"
+msgstr "Εξαγωγή"
+
+#: gnome-cd/gnome-cd.c:905
+msgid "CD device to use"
+msgstr "Συσκευή CDROM προς χρήση"
+
+#: gnome-cd/gnome-cd.c:907
+msgid "Only start if there isn't already a CD player application running"
+msgstr ""
+"Να γίνεται μόνο εκκίνηση αν εκτελείται ήδη μια εφαρμογή αναπαραγωγής CD "
+
+#: gnome-cd/gnome-cd.c:909
+msgid "Play the CD on startup"
+msgstr "Αναπαραγωγή του CD κατά την εκκίνηση"
+
+#: gnome-cd/gnome-cd.c:942 grecord/src/gnome-recorder.c:196
+#: gst-mixer/src/main.c:228
+msgid ""
+"Registry is not present or it is corrupted, please update it by running gst-"
+"register"
+msgstr ""
+"Το μητρώο λείπει ή είναι κατεστραμμένο, παρακαλώ ενημερώστε το, εκτελώνταςτο "
+"gst-register"
+
+#. Stick a message box here?
+#: gnome-cd/gnome-cd.c:959
+msgid "Cannot create player"
+msgstr "Αδυναμία δημιουργίας συσκευής αναπαραγωγής"
+
+#: gnome-cd/gnome-cd.desktop.in.h:2
+msgid "Play audio CDs"
+msgstr "Αναπαραγωγή Μουσικών CD"
+
+#: gnome-cd/gnome-cd.schemas.in.in.h:1
+msgid "CD player theme"
+msgstr "Θέμα εφαρμογής αναπαραγωγής CD"
+
+#: gnome-cd/gnome-cd.schemas.in.in.h:2
+msgid "Device path"
+msgstr "Διαδρομή συσκευής"
+
+#: gnome-cd/gnome-cd.schemas.in.in.h:3
+msgid "Eject the CD when CD player quits?"
+msgstr "Εξαγωγή του CD όταν η εφαρμογή CD τερματίζεται;"
+
+#: gnome-cd/gnome-cd.schemas.in.in.h:4
+msgid "Play when the CD player starts?"
+msgstr "Να γίνεται αναπαραγωγή όταν ξεκινάει η εφαρμογή αναπαραγωγής CD;"
+
+#: gnome-cd/gnome-cd.schemas.in.in.h:5
+msgid "Should the CD be ejected when the CD player quits?"
+msgstr "Εξαγωγή του CD όταν η εφαρμογή CD τερματίζεται;"
+
+#: gnome-cd/gnome-cd.schemas.in.in.h:6
+msgid "The path to the CD drive that the CD player should use to play CDs"
+msgstr ""
+"Η διαδρομή στον οδηγό CD που θα χρησιμοποιεί η εφαρμογή για την αναπαραγωγή "
+"CDs"
+
+#: gnome-cd/gnome-cd.schemas.in.in.h:7
+msgid "What theme should the CD player use for its appearance"
+msgstr "Ποιό θέμα θα χρησιμοποιεί η αναπαραγωγή CD για την εμφάνιση της"
+
+#: gnome-cd/gnome-cd.schemas.in.in.h:8
+msgid "When the CD player is started, should it start playing the CD?"
+msgstr "Να γίνεται αναπαραγωγή όταν ξεκινάει η εφαρμογή αναπαραγωγής CD;"
+
+#: gnome-cd/preferences.c:84
+#, c-format
+msgid ""
+"%s\n"
+"This means that the CD player will not be able to run."
+msgstr ""
+"%s\n"
+"Αυτό σημαίνει ότι η εφαρμογή αναπαραγωγής CD δε θα μπορεί να εκτελείται."
+
+#: gnome-cd/preferences.c:85
+msgid "Error setting device"
+msgstr "Σφάλμα κατά τον ορισμό της συσκευής"
+
+#: gnome-cd/preferences.c:586
+msgid "CD Player Preferences"
+msgstr "Προτιμήσεις Αναπαραγωγής CD"
+
+#: gnome-cd/preferences.c:625
+msgid "_Device:"
+msgstr "Συ_σκευή:"
+
+#: gnome-cd/preferences.c:639
+msgid "Behavior"
+msgstr "Συμπεριφορά"
+
+#: gnome-cd/preferences.c:652
+msgid "Start _playback when CD Player starts"
+msgstr "Εκκίνηση ανα_παραγωγής CD όταν ξεκινάει η εφαρμογή CD "
+
+#: gnome-cd/preferences.c:653
+msgid "Start playback when CD Player starts"
+msgstr "Εκκίνηση αναπαραγωγής όταν ξεκινάει η εφαρμογή CD "
+
+#: gnome-cd/preferences.c:665
+msgid "Attempt to _eject CD when CD Player exits"
+msgstr "Προσπάθεια ε_ξαγωγής του CD όταν η εφαρμογή CD τερματίζεται"
+
+#: gnome-cd/preferences.c:666
+msgid "Attempt to eject CD when CD Player exits"
+msgstr "Προσπάθεια εξαγωγής του CD όταν η εφαρμογή CD τερματίζεται"
+
+#: gnome-cd/preferences.c:682
+msgid "Themes"
+msgstr "Θέματα"
+
+#: gnome-cd/preferences.c:694
+msgid "_Select a theme:"
+msgstr "Επι_λογή ενός θέματος:"
+
+#: grecord/gnome-sound-recorder.desktop.in.h:1
+msgid "Record sound clips"
+msgstr "Ηχογράφηση ηχητικών κλιπ"
+
+#: grecord/gnome-sound-recorder.desktop.in.h:2 grecord/src/gsr-window.c:1156
+msgid "Sound Recorder"
+msgstr "Εγγραφέας Ήχου"
+
+#: grecord/gsr.xml.h:1
+msgid "About"
+msgstr "Περί"
+
+#: grecord/gsr.xml.h:2
+msgid "Close"
+msgstr "Κλείσιμο"
+
+#: grecord/gsr.xml.h:3
+msgid "Close this window"
+msgstr "Κλείσιμο αυτού του παραθύρου"
+
+#: grecord/gsr.xml.h:4
+msgid "Contents"
+msgstr "Περιεχόμενα"
+
+#: grecord/gsr.xml.h:5
+msgid "Create a new sample"
+msgstr "Δημιουργία νέου δείγματος"
+
+#: grecord/gsr.xml.h:6
+msgid "Display help for Sound Recorder"
+msgstr "Προβολή βοήθειας για τον Εγγραφέα Ήχου"
+
+#: grecord/gsr.xml.h:7 grecord/src/gsr-window.c:1025
+msgid "File Information"
+msgstr "Πληροφορίες αρχείου"
+
+#: grecord/gsr.xml.h:8
+msgid "File _Information"
+msgstr "Πληρο_φορίες αρχείου"
+
+#: grecord/gsr.xml.h:9
+msgid "Main toolbar"
+msgstr "Κύρια εργαλειοθήκη"
+
+#: grecord/gsr.xml.h:10
+msgid "New"
+msgstr "Νέο"
+
+#: grecord/gsr.xml.h:11
+msgid "Open"
+msgstr "Άνοιγμα"
+
+#: grecord/gsr.xml.h:12 grecord/src/gsr-window.c:353
+msgid "Open a file"
+msgstr "Άνοιγμα ενός αρχείου"
+
+#: grecord/gsr.xml.h:14
+msgid "Play sound"
+msgstr "Αναπαραγωγή ήχου"
+
+#: grecord/gsr.xml.h:15
+msgid "Quit"
+msgstr "Έξοδος"
+
+#: grecord/gsr.xml.h:16
+msgid "Quit the application"
+msgstr "Έξοδος από την εφαρμογή"
+
+#: grecord/gsr.xml.h:17
+msgid "Recent _Files"
+msgstr "Πρόσφατα _Αρχεία"
+
+#: grecord/gsr.xml.h:18
+msgid "Record"
+msgstr "Ηχογράφηση"
+
+#: grecord/gsr.xml.h:19
+msgid "Record sound"
+msgstr "Ηχογράφηση ήχου"
+
+#: grecord/gsr.xml.h:20
+msgid "Run Mixer"
+msgstr "Άνοιγμα Mίκτη"
+
+#: grecord/gsr.xml.h:21
+msgid "Run _Mixer"
+msgstr "Άνοιγμα _Mίκτη"
+
+#: grecord/gsr.xml.h:22
+msgid "Run the audio mixer"
+msgstr "Εκτέλεση του μίκτη ήχου"
+
+#: grecord/gsr.xml.h:23
+msgid "Save"
+msgstr "Αποθήκευση"
+
+#: grecord/gsr.xml.h:24
+msgid "Save As"
+msgstr "Αποθήκευση Ως"
+
+#: grecord/gsr.xml.h:25
+msgid "Save _As..."
+msgstr "Αποθήκευση _Ως..."
+
+#: grecord/gsr.xml.h:26
+msgid "Save the current file"
+msgstr "Αποθήκευση του τρέχοντος αρχείου"
+
+#: grecord/gsr.xml.h:27
+msgid "Save the current file with a different name"
+msgstr "Αποθήκευση του τρέχοντος αρχείου με διαφορετικό όνομα"
+
+#: grecord/gsr.xml.h:28
+msgid "Show information about the current file"
+msgstr "Εμφάνιση πληροφοριών για το τρέχον αρχείο"
+
+#: grecord/gsr.xml.h:29
+msgid "Show information for Sound Recorder"
+msgstr "Εμφάνιση πληροφοριών για τον Εγγραφέα ήχου"
+
+#: grecord/gsr.xml.h:31
+msgid "Stop sound"
+msgstr "Διακοπή ήχου"
+
+#: grecord/gsr.xml.h:32
+msgid "_About"
+msgstr "_Περί"
+
+#: grecord/gsr.xml.h:33
+msgid "_Close Window"
+msgstr "_Κλείσιμο Παραθύρου"
+
+#: grecord/gsr.xml.h:34
+msgid "_Contents"
+msgstr "_Περιεχόμενα"
+
+#: grecord/gsr.xml.h:35
+msgid "_Control"
+msgstr "_Έλεγχος"
+
+#: grecord/gsr.xml.h:36
+msgid "_File"
+msgstr "_Αρχείο"
+
+#: grecord/gsr.xml.h:38
+msgid "_New"
+msgstr "_Νέο"
+
+#: grecord/gsr.xml.h:39
+msgid "_Open..."
+msgstr "_Άνοιγμα..."
+
+#: grecord/gsr.xml.h:40
+msgid "_Play"
+msgstr "Ανα_παραγωγή"
+
+#: grecord/gsr.xml.h:41
+msgid "_Quit"
+msgstr "Έ_ξοδος "
+
+#: grecord/gsr.xml.h:42
+msgid "_Record"
+msgstr "Εγγ_ραφή"
+
+#: grecord/gsr.xml.h:43
+msgid "_Save"
+msgstr "Απο_θήκευση"
+
+#. Translator comment: untitled here implies that
+#. * there is no active sound sample. Any newly
+#. * recorded samples will be saved to disk with this
+#. * name as default value.
+#. Translator comment: Untitled here implies a track without a
+#. * name. See also the translation in gnome-recorder.c:94. Those
+#. * two strings should match! If the track is unnamed, we will
+#. * open the save-as dialog here, else we´ll use the given file
+#. * to save to.
+#. Translator comment: default trackname is 'untitled', which
+#. * has as effect that the user cannot save to this file. The
+#. * 'save' action will open the save-as dialog instead to give
+#. * a proper filename. See gnome-record.c:94.
+#: grecord/src/gnome-recorder.c:94 grecord/src/gsr-window.c:805
+#: grecord/src/gsr-window.c:1891
+#, c-format
+msgid "Untitled"
+msgid_plural "Untitled-%d"
+msgstr[0] "Χωρίς τίτλο"
+msgstr[1] "Χωρίς τίτλο %d"
+
+#: grecord/src/gnome-recorder.c:168
+msgid "Dummy option"
+msgstr "Επιλογή Dummy"
+
+#: grecord/src/gsr-window.c:257 grecord/src/gsr-window.c:262
+#: grecord/src/gsr-window.c:268 grecord/src/gsr-window.c:272
+msgid "hours"
+msgstr "ώρες"
+
+#: grecord/src/gsr-window.c:257 grecord/src/gsr-window.c:262
+#: grecord/src/gsr-window.c:268 grecord/src/gsr-window.c:272
+msgid "hour"
+msgstr "ώρα"
+
+#: grecord/src/gsr-window.c:258 grecord/src/gsr-window.c:263
+#: grecord/src/gsr-window.c:279 grecord/src/gsr-window.c:283
+msgid "minutes"
+msgstr "λεπτά"
+
+#: grecord/src/gsr-window.c:258 grecord/src/gsr-window.c:263
+#: grecord/src/gsr-window.c:279 grecord/src/gsr-window.c:283
+msgid "minute"
+msgstr "λεπτό"
+
+#: grecord/src/gsr-window.c:259 grecord/src/gsr-window.c:269
+#: grecord/src/gsr-window.c:280 grecord/src/gsr-window.c:288
+#: grecord/src/gsr-window.c:291
+msgid "seconds"
+msgstr "δευτερόλεπτα"
+
+#: grecord/src/gsr-window.c:259 grecord/src/gsr-window.c:269
+#: grecord/src/gsr-window.c:280 grecord/src/gsr-window.c:291
+msgid "second"
+msgstr "δευτερόλεπτο"
+
+#: grecord/src/gsr-window.c:405 grecord/src/gsr-window.c:1444
+#: grecord/src/gsr-window.c:1586 grecord/src/gsr-window.c:1854
+msgid "Ready"
+msgstr "Έτοιμο"
+
+#. Add replace button
+#: grecord/src/gsr-window.c:619
+msgid "_Replace"
+msgstr "Α_ντικατάσταση"
+
+#: grecord/src/gsr-window.c:636
+#, c-format
+msgid ""
+"A file named \"%s\" already exists. \n"
+"Do you want to replace it with the one you are saving?"
+msgstr ""
+"Ένα αρχείο με το όνομα \"%s\"  υπάρχει ήδη. \n"
+"Θέλετε να το αντικαταστήσετε με αυτό που αποθηκεύετε;"
+
+#: grecord/src/gsr-window.c:690
+#, c-format
+msgid "Could not save the file \" %s\""
+msgstr "Αδυναμία αποθήκευσης του αρχείου \" %s\""
+
+#: grecord/src/gsr-window.c:699
+#, c-format
+msgid "Could not save the file \"%s\""
+msgstr "Αδυναμία αποθήκευσης του αρχείου \" %s\""
+
+#: grecord/src/gsr-window.c:747
+msgid "Save file as"
+msgstr "Αποθήκευση αρχείου ως"
+
+#: grecord/src/gsr-window.c:826
+#, c-format
+msgid "%s is not installed in the path."
+msgstr "%s δεν έχει εγκατασταθεί στην διαδρομή."
+
+#: grecord/src/gsr-window.c:836
+#, c-format
+msgid "There was an error starting %s: %s"
+msgstr "Υπήρξε σφάλμα εκκίνησης %s: %s"
+
+#: grecord/src/gsr-window.c:913
+#, c-format
+msgid "%s (Has not been saved)"
+msgstr "%s (δεν αποθηκεύτηκε)"
+
+#: grecord/src/gsr-window.c:926
+#, c-format
+msgid "%s (%llu byte)"
+msgid_plural "%s (%llu bytes)"
+msgstr[0] "%s (%llu byte)"
+msgstr[1] "%s (%llu bytes)"
+
+#: grecord/src/gsr-window.c:930
+msgid "Unknown size"
+msgstr "Άγνωστο μέγεθος"
+
+#: grecord/src/gsr-window.c:950
+#, c-format
+msgid "%.1f kHz"
+msgstr "%.1f kHz"
+
+#: grecord/src/gsr-window.c:959
+#, c-format
+msgid "%.0f kb/s"
+msgstr "%.0f kb/s"
+
+#: grecord/src/gsr-window.c:971
+msgid "1 (mono)"
+msgstr "1 (μονοφωνικό)"
+
+#: grecord/src/gsr-window.c:975
+msgid "2 (stereo)"
+msgstr "2 (στερεοφωνικό)"
+
+#: grecord/src/gsr-window.c:1004
+#, c-format
+msgid "%s Information"
+msgstr "%s Πληροφορίες"
+
+#: grecord/src/gsr-window.c:1039
+msgid "Folder:"
+msgstr "Φάκελος:"
+
+#: grecord/src/gsr-window.c:1045 grecord/src/gsr-window.c:1788
+msgid "Filename:"
+msgstr "Όνομα Αρχείου:"
+
+#: grecord/src/gsr-window.c:1051
+msgid "File size:"
+msgstr "Μέγεθος αρχείου:"
+
+#: grecord/src/gsr-window.c:1060
+msgid "Audio Information"
+msgstr "Πληροφορίες Ήχου"
+
+#: grecord/src/gsr-window.c:1074
+msgid "File duration:"
+msgstr "Διάρκεια αρχείου:"
+
+#: grecord/src/gsr-window.c:1080
+msgid "Number of channels:"
+msgstr "Αριθμός καναλιών:"
+
+#: grecord/src/gsr-window.c:1086
+msgid "Sample rate:"
+msgstr "Ρυθμός δειγματοληψίας:"
+
+#: grecord/src/gsr-window.c:1092
+msgid "Bit rate:"
+msgstr "Bit rate:"
+
+#: grecord/src/gsr-window.c:1158
+msgid "A sound recorder for GNOME"
+msgstr "Εγγραφέας ήχου για το GNOME"
+
+#: grecord/src/gsr-window.c:1428
+msgid "Playing..."
+msgstr "Σε αναπαραγωγή..."
+
+#: grecord/src/gsr-window.c:1557
+msgid "Recording..."
+msgstr "Σε ηχογράφηση..."
+
+#: grecord/src/gsr-window.c:1617
+msgid ""
+"There is no default GStreamer audio input element set - please install the "
+"GStreamer-GConf schemas or set one manually"
+msgstr ""
+"Δεν υπάρχει προεπιλεγμένο GStreamer audio input element - παρακαλώ "
+"εγκαταστήστε τα σχήματα GStreamer-GConf ή καθορίστε ένα χειροκίνητα"
+
+#: grecord/src/gsr-window.c:1632
+msgid "Failed to create GStreamer encoder elements - check your encoding setup"
+msgstr ""
+"Αποτυχία δημιουργίας των στοιχείων κωδικοποιητή Gstreamer - ελέγξτε τις "
+"ρυθμίσεις κωδικοποίησης"
+
+#: grecord/src/gsr-window.c:1642
+msgid "Could not find GStreamer filesink plugin - please install it"
+msgstr ""
+"Αδυναμία εύρεσης του αρθρώματος GStreamer filesink - παρακαλώ εγκαταστήστε το"
+
+#: grecord/src/gsr-window.c:1650
+msgid ""
+"Failed to link encoder elements with file output element - you probably "
+"selected an invalid encoder"
+msgstr ""
+"Αποτυχία σύνδεσης στοιχείων κωδικοποιητή με στοιχείο αρχείου εξόδου - πιθανό "
+"να έχετε επιλέξει μη εγκυρο κωδικοποιητή"
+
+#: grecord/src/gsr-window.c:1756
+msgid "Record as"
+msgstr "Ηχογράφηση ως"
+
+#: grecord/src/gsr-window.c:1773
+msgid "File information"
+msgstr "Πληροφορίες αρχείου"
+
+#: grecord/src/gsr-window.c:1795
+msgid "<none>"
+msgstr "<κανένα>"
+
+#: grecord/src/gsr-window.c:1804
+msgid "Length:"
+msgstr "Διάρκεια:"
+
+#: gst-mixer/gnome-volume-control.desktop.in.h:1
+msgid "Adjust the volume level"
+msgstr "Ρύθμιση επιπέδου έντασης"
+
+#: gst-mixer/gnome-volume-control.desktop.in.h:2 gst-mixer/src/window.c:146
+#: gst-mixer/src/window.c:380
+msgid "Volume Control"
+msgstr "'Ελεγχος Έντασης Ήχου"
+
+#: gst-mixer/src/element.c:230
+msgid "Playback"
+msgstr "Αναπαραγωγή"
+
+#: gst-mixer/src/element.c:232
+msgid "Capture"
+msgstr "Σύλληψη"
+
+#: gst-mixer/src/element.c:234
+msgid "Switches"
+msgstr "Διακόπτες"
+
+#: gst-mixer/src/element.c:236
+msgid "Options"
+msgstr "Επιλογές"
+
+#. FIXME:
+#. * - maybe we want to rename the element to its actual name
+#. *     if we've found that?
+#.
+#. create element
+#. and recreate this object, since we give it to the mixer
+#: gst-mixer/src/main.c:75 gst-mixer/src/main.c:78 gst-mixer/src/main.c:134
+#, c-format
+msgid "Unknown Volume Control %d"
+msgstr "Άγνωστος ελεγκτής ήχου %d"
+
+#: gst-mixer/src/main.c:253
+msgid "No volume control elements and/or devices found."
+msgstr "Δε βρέθηκαν στοιχεία ελέγχου έντασης ήχου ή/και συσκευές."
+
+#. make window look cute
+#: gst-mixer/src/preferences.c:107
+msgid "Volume Control Preferences"
+msgstr "Προτιμήσεις έλεγχου έντασης ήχου"
+
+#: gst-mixer/src/preferences.c:120
+msgid "_Select tracks to be visible:"
+msgstr "Επι_λογή των κομματιών που θα είναι ορατά:"
+
+#: gst-mixer/src/track.c:220
+#, c-format
+msgid "%s:"
+msgstr "%s:"
+
+#. mute button
+#: gst-mixer/src/track.c:260
+#, c-format
+msgid "Mute/unmute %s"
+msgstr "Σιγή/άρση σιγής %s"
+
+#: gst-mixer/src/track.c:275
+#, c-format
+msgid "Track %s: mute"
+msgstr "Κομμάτι %s: σιγή"
+
+#. FIXME:
+#. * - there's something fishy about this button, it
+#. *     is always FALSE.
+#.
+#. only the record button here
+#: gst-mixer/src/track.c:355
+#, c-format
+msgid "Toggle audio capture from %s"
+msgstr "Εναλλαγή σύλληψης ήχου από %s"
+
+#: gst-mixer/src/track.c:370
+#, c-format
+msgid "Track %s: audio capture"
+msgstr "Κομμάτι %s: σύλληψη ήχου"
+
+#: gst-mixer/src/track.c:449
+#, c-format
+msgid "%s Option Selection"
+msgstr "%s Επιλογή"
+
+#: gst-mixer/src/volume.c:132
+msgid "mono"
+msgstr "μονοφωνικό"
+
+#: gst-mixer/src/volume.c:134
+msgid "left"
+msgstr "αριστερά"
+
+#: gst-mixer/src/volume.c:134
+msgid "right"
+msgstr "δεξιά"
+
+#: gst-mixer/src/volume.c:137
+msgid "front left"
+msgstr "μπροστά αριστερά"
+
+#: gst-mixer/src/volume.c:138
+msgid "front right"
+msgstr "μπροστά δεξιά"
+
+#: gst-mixer/src/volume.c:139
+msgid "rear left"
+msgstr "άκρα αριστερά"
+
+#: gst-mixer/src/volume.c:140
+msgid "rear right"
+msgstr "άκρα δεξιά"
+
+#: gst-mixer/src/volume.c:141
+msgid "front center"
+msgstr "μπροστά στο κέντρο"
+
+#. Translators: This is the name of a surround sound channel. It
+#. * stands for "Low-Frequency Effects". If you're not sure that
+#. * this has an established and different translation in your
+#. * language, leave it unchanged.
+#: gst-mixer/src/volume.c:146
+msgid "LFE"
+msgstr "LFE"
+
+#: gst-mixer/src/volume.c:147
+msgid "side left"
+msgstr "πλάγια αριστερά"
+
+#: gst-mixer/src/volume.c:148
+msgid "side right"
+msgstr "πλάγια δεξιά"
+
+#: gst-mixer/src/volume.c:149
+msgid "unknown"
+msgstr "άγνωστο"
+
+#. Here, we can actually tell people that this
+#. * is a slider that will change channel X.
+#: gst-mixer/src/volume.c:155
+#, c-format
+msgid "Volume of %s channel on %s"
+msgstr "Ένταση του %s καναλιού σε %s"
+
+#: gst-mixer/src/volume.c:203
+#, c-format
+msgid "Track %s"
+msgstr "Κομμάτι %s"
+
+#: gst-mixer/src/volume.c:206
+#, c-format
+msgid "Channel %d of track %s"
+msgstr "Κανάλι %d από κομμάτι %s"
+
+#: gst-mixer/src/volume.c:209
+#, c-format
+msgid "Track %s, channel %d"
+msgstr "Κομμάτι %s, κανάλι %d"
+
+#: gst-mixer/src/volume.c:247
+#, c-format
+msgid "Track %s: lock channels together"
+msgstr "Κομμάτι %s: κλείδωμα των καναλιών μαζί"
+
+#: gst-mixer/src/window.c:109
+msgid "_Change Device"
+msgstr "Α_λλαγή Συσκευής"
+
+#: gst-mixer/src/window.c:110
+msgid "Control volume on a different device"
+msgstr "Ελεγκτής ήχου σε διαφορετική συσκευή"
+
+#: gst-mixer/src/window.c:179
+#, c-format
+msgid "Change device to %s"
+msgstr "Αλλαγή συσκευής σε %s"
+
+#. window title and menu selection
+#. change window title
+#: gst-mixer/src/window.c:223 gst-mixer/src/window.c:426
+#, c-format
+msgid "Volume Control: %s"
+msgstr "Έλεγχος Έντασης Ήχου: %s"
+
+#. Translators comment: put your own name here to appear in the
+#. * about dialog.
+#: gst-mixer/src/window.c:375
+msgid "translator-credits"
+msgstr ""
+"Σίμος Ξενιτέλλης <simos74@gmx.net>/nΝίκος Χαρωντιτάκης <charosn@her.forthnet."
+"gr>/nΚώστας Παπαδήμας <pkst@gnome.org>"
+
+#: gst-mixer/src/window.c:383
+msgid "A GNOME/GStreamer-based volume control application"
+msgstr "Μια εφαρμογή ελέγχου έντασης ήχου βασισμένη στο GNOME/GStreamer"
+
+#. Fatal error
+#: gstreamer-properties/gstreamer-properties.c:274
+msgid "Failure instantiating main window"
+msgstr "Αποτυχία εκκίνησης κυρίως παραθύρου"
+
+#. Fatal error
+#: gstreamer-properties/gstreamer-properties.c:312
+#, c-format
+msgid "Could not load UI resource %s"
+msgstr "Αδυναμία φόρτωσης πηγής UI %s"
+
+#: gstreamer-properties/gstreamer-properties.desktop.in.h:1
+msgid "Configure defaults for GStreamer applications"
+msgstr "Ρύθμιση προεπιλεγμένων επιλογών για εφαρμογές GStreamer"
+
+#: gstreamer-properties/gstreamer-properties.desktop.in.h:2
+#: gstreamer-properties/gstreamer-properties.glade.h:7
+msgid "Multimedia Systems Selector"
+msgstr "Επιλογέας Συστημάτων Πολυμέσων"
+
+#: gstreamer-properties/gstreamer-properties.glade.h:1
+#: profiles/gnome-audio-profiles.glade2.h:1
+msgid "*"
+msgstr "*"
+
+#: gstreamer-properties/gstreamer-properties.glade.h:2
+msgid "<b>Default Sink</b>"
+msgstr "<b>Προεπιλεγμένο Sink</b>"
+
+#: gstreamer-properties/gstreamer-properties.glade.h:3
+msgid "<b>Default Source</b>"
+msgstr "<b>Προεπιλεγμένη Πηγή</b>"
+
+#: gstreamer-properties/gstreamer-properties.glade.h:4
+msgid "<span weight=\"bold\" size=\"x-large\">Testing...</span>"
+msgstr "<span weight=\"bold\" size=\"x-large\">Δοκιμή...</span>"
+
+#: gstreamer-properties/gstreamer-properties.glade.h:5
+msgid "Audio"
+msgstr "Ήχος"
+
+#: gstreamer-properties/gstreamer-properties.glade.h:6
+msgid "Click Ok to finish."
+msgstr "Πατήστε Ok για τερματισμό."
+
+#: gstreamer-properties/gstreamer-properties.glade.h:8
+msgid "Pipe_line:"
+msgstr "Pipe_line:"
+
+#: gstreamer-properties/gstreamer-properties.glade.h:9
+msgid "Te_st"
+msgstr "_Δοκιμή"
+
+#: gstreamer-properties/gstreamer-properties.glade.h:10
+msgid "Testing Pipeline"
+msgstr "Δοκιμή Pipeline"
+
+#: gstreamer-properties/gstreamer-properties.glade.h:11
+msgid "Video"
+msgstr "Βίντεο"
+
+#: gstreamer-properties/gstreamer-properties.glade.h:12
+msgid "_Input:"
+msgstr "Είσ_οδος ήχου:"
+
+#: gstreamer-properties/gstreamer-properties.glade.h:13
+msgid "_Output:"
+msgstr "Έξ_οδος ήχου:"
+
+#: gstreamer-properties/gstreamer-properties.glade.h:14
+msgid "_Pipeline:"
+msgstr "_Pipeline:"
+
+#: gstreamer-properties/gstreamer-properties.glade.h:15
+msgid "_Test"
+msgstr "_Δοκιμή"
+
+#: gstreamer-properties/pipeline-constants.c:63
+#: gstreamer-properties/pipeline-constants.c:85
+#: gstreamer-properties/pipeline-constants.c:104
+#: gstreamer-properties/pipeline-constants.c:119
+msgid "Custom"
+msgstr "Προσαρμοσμένο"
+
+#: gstreamer-properties/pipeline-test-old.c:215
+#: gstreamer-properties/pipeline-tests.c:119
+#, c-format
+msgid "Failed to construct test pipeline for '%s'"
+msgstr "Αδυναμία κατασκευής δοκιμαστικής  pipeline για '%s'"
+
+#: profiles/audio-profile-edit.c:164
+#, c-format
+msgid "There was an error displaying help: %s"
+msgstr "Υπήρξε σφάλμα κατά την εμφάνιση της βοήθειας: %s"
+
+#: profiles/audio-profile-edit.c:366
+#, c-format
+msgid "Editing profile \"%s\""
+msgstr "Επεξεργασία προφίλ: \"%s\""
+
+#: profiles/audio-profile.c:103
+msgid "<not named>"
+msgstr "<χωρίς όνομα>"
+
+#: profiles/audio-profile.c:104
+msgid "<not described>"
+msgstr "<χωρίς περιγραφή>"
+
+#: profiles/audio-profile.c:219
+#, c-format
+msgid "There was an error getting the list of gm_audio profiles. (%s)\n"
+msgstr "Υπήρξε σφάλμα κατά την λήψη λίστας προφίλ gm_ audio. (%s)\n"
+
+#: profiles/audio-profile.c:720
+#, c-format
+msgid ""
+"There was an error subscribing to notification of audio profile list "
+"changes. (%s)\n"
+msgstr ""
+"Υπήρξε σφάλμα κατά την εγγραφή στην ειδοποίηση για αλλαγές της λίστας προφίλ "
+"(%s)\n"
+
+#: profiles/audio-profile.c:911
+#, c-format
+msgid "There was an error forgetting profile path %s. (%s)\n"
+msgstr "Υπήρξε σφάλμα λησμόνησης διαδρομής προφίλ %s. (%s)\n"
+
+#: profiles/audio-profile.c:1002
+msgid "<no description>"
+msgstr "<χωρίς περιγραφή>"
+
+#: profiles/audio-profile.c:1013
+msgid "identity"
+msgstr "ταυτότητα"
+
+#: profiles/audio-profile.c:1024
+msgid "wav"
+msgstr "wav"
+
+#: profiles/audio-profiles-edit.c:115
+msgid "_Edit"
+msgstr "_Επεξεργασία"
+
+#: profiles/audio-profiles-edit.c:452
+msgid "You must select one or more profiles to delete."
+msgstr "Θα πρέπει να επιλέξετε ένα ή περισσότερα προφίλ για διαγραφή."
+
+#. the first argument will never be used since we only run for count > 1
+#: profiles/audio-profiles-edit.c:461
+#, c-format
+msgid "Delete this profile?\n"
+msgid_plural "Delete these %d profiles?\n"
+msgstr[0] "Διαγραφή αυτού του προφίλ;\n"
+msgstr[1] "Διαγραφή αυτών των %d προφίλ;\n"
+
+#: profiles/audio-profiles-edit.c:480
+#, c-format
+msgid "Delete profile \"%s\"?"
+msgstr "Διαγραφή προφίλ \"%s\";"
+
+#: profiles/audio-profiles-edit.c:502
+msgid "Delete Profile"
+msgstr "Διαγραφή Προφίλ"
+
+#.
+#. dialog =
+#. gtk_dialog_new_with_buttons (_("Edit Profiles"),
+#. NULL,
+#. GTK_DIALOG_DESTROY_WITH_PARENT,
+#. GTK_STOCK_HELP,
+#. GTK_RESPONSE_HELP,
+#. GTK_STOCK_CLOSE,
+#. GTK_RESPONSE_ACCEPT,
+#. NULL);
+#.
+#. FIXME: GTK_DIALOG_DESTROY_WITH_PARENT,
+#: profiles/audio-profiles-edit.c:597
+msgid "Edit GMAudio Profiles"
+msgstr "Επεξεργασία Προφίλ GMAudio"
+
+#: profiles/audio-profiles-edit.c:650
+msgid "_Profiles:"
+msgstr "_Προφίλ:"
+
+#: profiles/audio-profiles-edit.c:878
+#, c-format
+msgid "You already have a profile called \"%s\""
+msgstr "Έχετε ήδη ένα προφίλ που ονομάζεται \"%s\""
+
+#: profiles/audio-profiles-edit.c:903
+#, c-format
+msgid "GConf Error (FIXME): %s\n"
+msgstr "GConf Error (FIXME): %s\n"
+
+#: profiles/gmp-util.c:64
+#, c-format
+msgid ""
+"The file \"%s\" is missing. This indicates that the application is installed "
+"incorrectly, so the dialog can't be displayed."
+msgstr ""
+"Το αρχείο \"%s\" λείπει . Αυτό σημαίνει ότι η εφαρμογή δεν έχει εγκατασταθεί "
+"σωστά, και έτσι δεν μπορεί να εμφανιστεί ο διάλογος."
+
+#: profiles/gnome-audio-profiles.glade2.h:2
+msgid "Edit Audio Profile"
+msgstr "Επεξεργασία Προφίλ Ήχου"
+
+#: profiles/gnome-audio-profiles.glade2.h:3
+msgid "File _Extension:"
+msgstr "Ε_πέκταση Αρχείου:"
+
+#: profiles/gnome-audio-profiles.glade2.h:4
+msgid "New Profile"
+msgstr "Νέο Προφίλ"
+
+#: profiles/gnome-audio-profiles.glade2.h:5
+msgid "Profile Description:"
+msgstr "Περιγραφή Προφίλ:"
+
+#: profiles/gnome-audio-profiles.glade2.h:6
+msgid "Profile _Description:"
+msgstr "Περι_γραφή Προφίλ:"
+
+#: profiles/gnome-audio-profiles.glade2.h:7
+msgid "Profile _name:"
+msgstr "Ό_νομα προφίλ:"
+
+#: profiles/gnome-audio-profiles.glade2.h:8
+msgid "_Active?"
+msgstr "Ενε_ργό;"
+
+#: profiles/gnome-audio-profiles.glade2.h:9
+msgid "_Create"
+msgstr "_Δημιουργία"
+
+#: profiles/gnome-audio-profiles.glade2.h:10
+msgid "_GStreamer Pipeline:"
+msgstr "_GStreamer Pipeline:"
+
+#: profiles/gnome-audio-profiles.glade2.h:11
+msgid "_Profile name:"
+msgstr "Όνομα _προφίλ:"
+
+#: profiles/gnome-audio-profiles.schemas.in.in.h:1
+msgid "A description for the audio profile"
+msgstr "Μια περιγραφή για το προφίλ ήχου"
+
+#: profiles/gnome-audio-profiles.schemas.in.in.h:2
+msgid ""
+"A description of the profile, containing more information and describing "
+"when to use this profile."
+msgstr ""
+"Μια περιγραφή για το προφίλ, που περιέχει περισσότερες πληροφορίες και "
+"περιγράφει πότε να χρησιμοποιηθεί αυτό το προφίλ."
+
+#: profiles/gnome-audio-profiles.schemas.in.in.h:3
+msgid ""
+"A filename extension to be used when storing files encoded with this profile."
+msgstr ""
+"Μια επέκταση ονόματος αρχείου που θα χρησιμοποιηθεί κατά την αποθήκευση "
+"αρχείων που έχουν κωδικοποιηθεί με αυτό το προφίλ."
+
+#: profiles/gnome-audio-profiles.schemas.in.in.h:4
+msgid "A partial GStreamer pipeline to use for this profile."
+msgstr "Μια μερική GStreamer pipeline για χρήση με αυτό το προφίλ."
+
+#: profiles/gnome-audio-profiles.schemas.in.in.h:5
+msgid "A short name for the audio profile"
+msgstr "Ένα σύντομο για το προφίλ ήχου"
+
+#: profiles/gnome-audio-profiles.schemas.in.in.h:6
+msgid ""
+"A short name for the audio profile, to be used in selections and uniquely "
+"identifying the profile."
+msgstr ""
+"Ένα σύντομο για το προφίλ ήχου, για να χρησιμοποιηθεί σε επιλογές και να "
+"είναι αναγνωριστικό του προφίλ."
+
+#: profiles/gnome-audio-profiles.schemas.in.in.h:7
+msgid "CD Quality, Lossless"
+msgstr "Ποιότητα CD, Μη Απωλεστική"
+
+#: profiles/gnome-audio-profiles.schemas.in.in.h:8
+msgid "CD Quality, Lossy"
+msgstr "Ποιότητα CD, Απωλεστική"
+
+#: profiles/gnome-audio-profiles.schemas.in.in.h:9
+msgid ""
+"List of audio recording profiles. The list contains strings naming "
+"subdirectories relative to /system/gstreamer/audio/profiles."
+msgstr ""
+"Λίστα από προφίλ ηχογράφησης, Η λίστα περιέχει strings naming subdirectories "
+"relative to /system/gstreamer/audio/profiles."
+
+#: profiles/gnome-audio-profiles.schemas.in.in.h:10
+msgid "List of profiles"
+msgstr "Λίστα προφίλ"
+
+#: profiles/gnome-audio-profiles.schemas.in.in.h:11
+msgid "The default file extension for this profile"
+msgstr "Η προπεπιλέγμένη επέκταση αρχείου για αυτό το προφίλ"
+
+#: profiles/gnome-audio-profiles.schemas.in.in.h:12
+msgid "The partial GStreamer pipeline used"
+msgstr "Η μερική GStreamer pipeline που χρησιμοποιείται"
+
+#: profiles/gnome-audio-profiles.schemas.in.in.h:13
+msgid ""
+"Used for converting to CD-quality audio, but with a lossless compression "
+"codec. Use this if you later want to edit the file or burn it to CD."
+msgstr ""
+"Χρησιμοποιείται για μετατροπή σε ήχο ποιότητας CD, αλλά με χρήση codec μη "
+"απωλεστικής συμπίεσης. Κάντε χρήση αυτής της επιλογής αν θέλετε στο μέλλον "
+"να επεξεργαστείτε το αρχείο ή να το γράψετε σε CD."
+
+#: profiles/gnome-audio-profiles.schemas.in.in.h:14
+msgid ""
+"Used for converting to CD-quality audio, but with a lossy compression codec. "
+"Use this for CD extraction and radio recordings."
+msgstr ""
+"Χρησιμοποιείται για μετατροπή σε ήχο ποιότητας CD, αλλά με χρήση codec "
+"απωλεστικής συμπίεσης. Κάντε χρήση αυτής της επιλογής για εξαγωγή ήχου CD ή "
+"για ηχογραφήσεις από ραδιόφωνο."
+
+#: profiles/gnome-audio-profiles.schemas.in.in.h:15
+msgid ""
+"Used for converting to voice-quality audio. Use this for recording speech."
+msgstr ""
+"Χρησιμοποιείται για μετατροπή σε ήχο ποιότητας επαρκής για ομιλία. Κάντε "
+"χρήση αυτής της επιλογής για ηχογραφήσης ομιλίας."
+
+#: profiles/gnome-audio-profiles.schemas.in.in.h:16
+msgid "Voice"
+msgstr "Φωνή"
+
+#: profiles/gnome-audio-profiles.schemas.in.in.h:17
+msgid "Whether or not this profile is to be used"
+msgstr "Αν χρησιμοποιηθεί ή όχι αυτό το προφίλ"
+
+#: profiles/gnome-audio-profiles.schemas.in.in.h:18
+msgid "Whether or not to use and display this profile."
+msgstr "Αν χρησιμοποιηθεί και εμφανιστεί ή όχι αυτό το προφίλ."
+
+#: vu-meter/main.c:102
+msgid ""
+"Cannot connect to sound daemon.\n"
+"Please run 'esd' at a command prompt."
+msgstr ""
+"Σφάλμα στη σύνδεση με διεργασία ήχου.\n"
+"Παρακαλώ τρέξτε 'esd' στη γραμμή εντολών."
+
+#: vu-meter/main.c:228
+msgid "Specify the X position of the meter."
+msgstr "Καθορίστε τη θέση X στο μετρητή."
+
+#: vu-meter/main.c:229
+msgid "X-Position"
+msgstr "Θέση-Χ"
+
+#: vu-meter/main.c:231
+msgid "Specify the Y position of the meter."
+msgstr "Καθορίστε τη θέση Y στο μετρητή."
+
+#: vu-meter/main.c:232
+msgid "Y-Position"
+msgstr "Θέση-Y"
+
+#: vu-meter/main.c:234
+msgid "Connect to the esd server on this host."
+msgstr "Σύνδεση σε εξυπηρετητή esd σε αυτό το σύστημα."
+
+#: vu-meter/main.c:235
+msgid "ESD Server Host"
+msgstr "Σύστημα Εξυπηρετητή ESD"
+
+#: vu-meter/main.c:237
+msgid "Open a vertical version of the meter."
+msgstr "Άνοιγμα μιας κάθετης έκδοσης του μετρητή."
+
+#: vu-meter/main.c:239
+msgid "Act as recording level meter."
+msgstr "Λειτουργία ως μετρητής επιπέδου ηχογράφησης."
+
+#: vu-meter/main.c:256
+#, c-format
+msgid "Host is %s\n"
+msgstr "Το σύστημα είναι το %s\n"
+
+#: vu-meter/main.c:273
+msgid "Recording level"
+msgstr "Επίπεδο ηχογράφησης"
+
+#: vu-meter/main.c:273
+msgid "Volume Meter"
+msgstr "Μετρητής Έντασης Ήχου"
+
+#: vu-meter/reclevel.desktop.in.h:1
+msgid "Monitor the recording input volume"
+msgstr "Παρακολούθηση της έντασης εγγραφής εισόδου ήχου"
+
+#: vu-meter/reclevel.desktop.in.h:2
+msgid "Recording level monitor"
+msgstr "Μετρητής επιπέδου ηχογράφησης"
+
+#: vu-meter/vumeter.desktop.in.h:1
+msgid "Monitor the sound output volume"
+msgstr "Παρακολούθηση της έντασης εξόδου ήχου"
+
+#: vu-meter/vumeter.desktop.in.h:2
+msgid "Volume monitor"
+msgstr "Παρακολούθηση έντασης ήχου"
+
+#~ msgid "%s.%s - Sound Recorder"
+#~ msgstr "%s. %s - Εγγραφέας Ήχου"

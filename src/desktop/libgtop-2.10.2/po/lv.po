@@ -1,0 +1,1171 @@
+# libgtop for Latvian.
+# Copyright (C) 2002 Free Software Foundation, Inc.
+# Peteris Krisjanis <peteris.krisjanis@os.lv>, 2002.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: libgtop\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-06-13 11:49+0200\n"
+"PO-Revision-Date: 2002-08-31 09:57+0200\n"
+"Last-Translator: Artis Trops <hornet@navigators.lv>\n"
+"Language-Team: Latvian <ll10nt@os.lv>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: lib/read.c:65
+#, fuzzy, c-format
+msgid "read %d byte"
+msgid_plural "read %d bytes"
+msgstr[0] "lasīt %d baitus"
+msgstr[1] "lasīt %d baitus"
+
+#: lib/read_data.c:53
+msgid "read data size"
+msgstr "lasīt datu izmēru"
+
+#: lib/read_data.c:72
+#, fuzzy, c-format
+msgid "read %lu byte of data"
+msgid_plural "read %lu bytes of data"
+msgstr[0] "lasīt %d baitus"
+msgstr[1] "lasīt %d baitus"
+
+#: lib/write.c:52
+#, fuzzy, c-format
+msgid "wrote %d byte"
+msgid_plural "wrote %d bytes"
+msgstr[0] "rakstīt %d baitus"
+msgstr[1] "rakstīt %d baitus"
+
+#: src/daemon/gnuserv.c:460
+msgid "Enable debugging"
+msgstr "Aktivizēt atkļūdošanu"
+
+#: src/daemon/gnuserv.c:460
+msgid "DEBUG"
+msgstr "DEBUG"
+
+#: src/daemon/gnuserv.c:462
+msgid "Enable verbose output"
+msgstr "Aktivizēt vārdisku izvadi"
+
+#: src/daemon/gnuserv.c:462
+msgid "VERBOSE"
+msgstr "VERBOSE"
+
+#: src/daemon/gnuserv.c:464
+msgid "Don't fork into background"
+msgstr "Nesadalīties fona"
+
+#: src/daemon/gnuserv.c:464
+msgid "NO-DAEMON"
+msgstr "NO-DAEMON"
+
+#: src/daemon/gnuserv.c:466
+msgid "Invoked from inetd"
+msgstr "Izsaukt no inetd"
+
+#: src/daemon/gnuserv.c:466
+msgid "INETD"
+msgstr "INETD"
+
+#: src/daemon/gnuserv.c:500
+#, c-format
+msgid ""
+"Error on option %s: %s.\n"
+"Run '%s --help' to see a full list of available command line options.\n"
+msgstr ""
+"Kļūda opcijā %s: %s.\n"
+"Palaidiet '%s --help' lai redzētu pilnu pieejamo komandu rindas opciju "
+"sarakstu.\n"
+
+#: sysdeps/osf1/siglist.c:28 sysdeps/sun4/siglist.c:28
+msgid "Hangup"
+msgstr "Iekārt"
+
+#: sysdeps/osf1/siglist.c:29 sysdeps/sun4/siglist.c:29
+msgid "Interrupt"
+msgstr "Pātraukt"
+
+#: sysdeps/osf1/siglist.c:30 sysdeps/sun4/siglist.c:30
+msgid "Quit"
+msgstr "Iziet"
+
+#: sysdeps/osf1/siglist.c:31 sysdeps/sun4/siglist.c:31
+msgid "Illegal instruction"
+msgstr "Neatļauta instrukcija"
+
+#: sysdeps/osf1/siglist.c:32 sysdeps/sun4/siglist.c:32
+msgid "Trace trap"
+msgstr "Izsekot slazdu"
+
+#: sysdeps/osf1/siglist.c:33 sysdeps/sun4/siglist.c:33
+msgid "Abort"
+msgstr "Pātraukt"
+
+#: sysdeps/osf1/siglist.c:34 sysdeps/sun4/siglist.c:34
+msgid "EMT error"
+msgstr "EMT kļūda"
+
+#: sysdeps/osf1/siglist.c:35 sysdeps/sun4/siglist.c:35
+msgid "Floating-point exception"
+msgstr "Peldošā punkta izņēmums"
+
+#: sysdeps/osf1/siglist.c:36 sysdeps/sun4/siglist.c:36
+msgid "Kill"
+msgstr "Nobeigt"
+
+#: sysdeps/osf1/siglist.c:37 sysdeps/sun4/siglist.c:37
+msgid "Bus error"
+msgstr "Šinas kļūda"
+
+#: sysdeps/osf1/siglist.c:38 sysdeps/sun4/siglist.c:38
+msgid "Segmentation violation"
+msgstr "Segmentācijas pārkāpums"
+
+#: sysdeps/osf1/siglist.c:39 sysdeps/sun4/siglist.c:39
+msgid "Bad argument to system call"
+msgstr "Slikts arguments sistēmas izsaukumam"
+
+#: sysdeps/osf1/siglist.c:40 sysdeps/sun4/siglist.c:40
+msgid "Broken pipe"
+msgstr "Pātraukts kanāls"
+
+#: sysdeps/osf1/siglist.c:41 sysdeps/sun4/siglist.c:41
+msgid "Alarm clock"
+msgstr "Brīdinājuma pulkstenis"
+
+#: sysdeps/osf1/siglist.c:42 sysdeps/sun4/siglist.c:42
+msgid "Termination"
+msgstr "Pātraukšana"
+
+#: sysdeps/osf1/siglist.c:43 sysdeps/sun4/siglist.c:43
+msgid "Urgent condition on socket"
+msgstr "Steidzama situācija kontaktā"
+
+#: sysdeps/osf1/siglist.c:44 sysdeps/sun4/siglist.c:44
+msgid "Stop"
+msgstr "Stop"
+
+#: sysdeps/osf1/siglist.c:45 sysdeps/sun4/siglist.c:45
+msgid "Keyboard stop"
+msgstr "Tastatūra stop"
+
+#: sysdeps/osf1/siglist.c:46 sysdeps/sun4/siglist.c:46
+msgid "Continue"
+msgstr "Turpināt"
+
+#: sysdeps/osf1/siglist.c:47 sysdeps/sun4/siglist.c:47
+msgid "Child status has changed"
+msgstr "Bērna statuss ir izmainījies"
+
+#: sysdeps/osf1/siglist.c:48 sysdeps/sun4/siglist.c:48
+msgid "Background read from tty"
+msgstr "Fona lasīšana no tty"
+
+#: sysdeps/osf1/siglist.c:49 sysdeps/sun4/siglist.c:49
+msgid "Background write to tty"
+msgstr "Fona rakstīšana uz tty"
+
+#: sysdeps/osf1/siglist.c:50 sysdeps/sun4/siglist.c:50
+msgid "I/O now possible"
+msgstr "I/O tagad iespējams"
+
+#: sysdeps/osf1/siglist.c:51 sysdeps/sun4/siglist.c:51
+msgid "CPU limit exceeded"
+msgstr "CPU limits pārsniegts"
+
+#: sysdeps/osf1/siglist.c:52 sysdeps/sun4/siglist.c:52
+msgid "File size limit exceeded"
+msgstr "Faila izmēra limits pārsniegts"
+
+#: sysdeps/osf1/siglist.c:53 sysdeps/sun4/siglist.c:53
+msgid "Virtual alarm clock"
+msgstr "Virtuāls brīdinājuma pulkstenis"
+
+#: sysdeps/osf1/siglist.c:54 sysdeps/sun4/siglist.c:54
+msgid "Profiling alarm clock"
+msgstr "Profilēšanas modinātājs"
+
+#: sysdeps/osf1/siglist.c:55 sysdeps/sun4/siglist.c:55
+msgid "Window size change"
+msgstr "Loga izmēru maiņa"
+
+#: sysdeps/osf1/siglist.c:56 sysdeps/sun4/siglist.c:56
+msgid "Information request"
+msgstr "Informācijas pieprasījums"
+
+#: sysdeps/osf1/siglist.c:57 sysdeps/sun4/siglist.c:57
+msgid "User defined signal 1"
+msgstr "Lietotāja definēts signāls 1"
+
+#: sysdeps/osf1/siglist.c:58 sysdeps/sun4/siglist.c:58
+msgid "User defined signal 2"
+msgstr "Lietotāja definēts signāls 2"
+
+#~ msgid "Ticks (%ld per second):"
+#~ msgstr "Tikšķi (%ld katru sekundi):"
+
+#~ msgid "Total"
+#~ msgstr "Kopā"
+
+#~ msgid "User"
+#~ msgstr "Lietotājs"
+
+#~ msgid "Nice"
+#~ msgstr "Jauks"
+
+#~ msgid "Sys"
+#~ msgstr "Sis"
+
+#~ msgid "Idle"
+#~ msgstr "Dīks"
+
+#~ msgid ""
+#~ "CPU          (0x%08lx): %12.0f %12.0f %12.0f %12.0f %12.0f\n"
+#~ "\n"
+#~ msgstr ""
+#~ "CPU          (0x%08lx): %12.0f %12.0f %12.0f %12.0f %12.0f\n"
+#~ "\n"
+
+#~ msgid "CPU %3d      (0x%08lx): %12lu %12lu %12lu %12lu %12lu\n"
+#~ msgstr "CPU %3d      (0x%08lx): %12lu %12lu %12lu %12lu %12lu\n"
+
+#~ msgid "Percent:"
+#~ msgstr "Procenti:"
+
+#~ msgid "Total (%)"
+#~ msgstr "Kopā (%)"
+
+#~ msgid "User (%)"
+#~ msgstr "Liet (%)"
+
+#~ msgid "Nice (%)"
+#~ msgstr "Jauks (%)"
+
+#~ msgid "Sys (%)"
+#~ msgstr "Sis (%)"
+
+#~ msgid "Idle (%)"
+#~ msgstr "Dīks (%)"
+
+#~ msgid ""
+#~ "CPU          (0x%08lx): %12.3f %12.3f %12.3f %12.3f %12.3f\n"
+#~ "\n"
+#~ msgstr ""
+#~ "CPU          (0x%08lx): %12.3f %12.3f %12.3f %12.3f %12.3f\n"
+#~ "\n"
+
+#~ msgid "CPU %3d      (0x%08lx): %12.3f %12.3f %12.3f %12.3f %12.3f\n"
+#~ msgstr "CPU %3d      (0x%08lx): %12.3f %12.3f %12.3f %12.3f %12.3f\n"
+
+#~ msgid "Spin:"
+#~ msgstr "Griešanās:"
+
+#, fuzzy
+#~ msgid "read data %d byte"
+#~ msgid_plural "read data %d bytes"
+#~ msgstr[0] "lasīt datu %d baitus"
+#~ msgstr[1] "lasīt datu %d baitus"
+
+#~ msgid "Total CPU Time"
+#~ msgstr "Kopējais CPU Laiks"
+
+#~ msgid "CPU Time in User Mode"
+#~ msgstr "CPU Laiks Lietotāja Režīmā"
+
+#~ msgid "CPU Time in User Mode (nice)"
+#~ msgstr "CPU Laiks Lietotāja Režīmā (jauks)"
+
+#~ msgid "CPU Time in System Mode"
+#~ msgstr "CPU Laiks Sistēmas Režīmā"
+
+#~ msgid "CPU Time in the Idle Task"
+#~ msgstr "CPU Laiks Dīkajā Uzdevumā"
+
+#~ msgid "Tick Frequency"
+#~ msgstr "Tikšķu Frekvence"
+
+#~ msgid "SMP Total CPU Time"
+#~ msgstr "SMP Kopējais CPU Laiks"
+
+#~ msgid "SMP CPU Time in User Mode"
+#~ msgstr "SMP CPU Laiks Lietotāja Režīmā"
+
+#~ msgid "SMP CPU Time in User Mode (nice)"
+#~ msgstr "SMP CPU Laiks Lietotāja Režīmā (jauks)"
+
+#~ msgid "SMP CPU Time in System Mode"
+#~ msgstr "SMP CPU Laiks Sistēmas Režīmā"
+
+#~ msgid "SMP CPU Time in the Idle Task"
+#~ msgstr "SMP CPU Laiks Dīkajā Uzdevumā"
+
+#~ msgid "Number of clock ticks since system boot"
+#~ msgstr "Pulksteņa tikšķu skaits kopš sistēmas ielādes"
+
+#~ msgid "Number of clock ticks the system spent in user mode"
+#~ msgstr ""
+#~ "Pulksteņa tikšķu skaits laikā, ko sistēma pavadījusi lietotāja režīmā"
+
+#~ msgid "Number of clock ticks the system spent in user mode (nice)"
+#~ msgstr ""
+#~ "Pulksteņa tikšķu skaits laikā, ko sistēma pavadījusi lietotāja režīmā "
+#~ "(jauks)"
+
+#~ msgid "Number of clock ticks the system spent in system mode"
+#~ msgstr ""
+#~ "Pulksteņa tikšķu skaits laikā, ko sistēma pavadījusi sistēmas režīmā"
+
+#~ msgid "Number of clock ticks the system spent in the idle task"
+#~ msgstr ""
+#~ "Pulksteņa tikšķu skaits laikā, ko sistēma pavadījusi dīkajā uzdevumā"
+
+#~ msgid "Tick frequency (default is 100)"
+#~ msgstr "Tikšķu frekvence (noklusētais ir 100)"
+
+#~ msgid "Total blocks"
+#~ msgstr "Bloki kopā"
+
+#~ msgid "Free blocks"
+#~ msgstr "Brīvie bloki"
+
+#~ msgid "Available blocks"
+#~ msgstr "Pieejamie bloki"
+
+#~ msgid "Total file nodes"
+#~ msgstr "Failu nodes kopā"
+
+#~ msgid "Free file nodes"
+#~ msgstr "Brīvās failu nodes"
+
+#, fuzzy
+#~ msgid "Block size"
+#~ msgstr "Bloķēts"
+
+#~ msgid "Free blocks available to the superuser"
+#~ msgstr "Superlietotājam (superuser) pieejamie brīvie bloki"
+
+#~ msgid "Free blocks available to non-superusers"
+#~ msgstr "Nesuperlietotājiem (non-superusers) pieejamie brīvie bloki"
+
+#~ msgid "Load Average"
+#~ msgstr "Vidējā Noslodze"
+
+#~ msgid "Running Tasks"
+#~ msgstr "Strādājošie Uzdevumi"
+
+#~ msgid "Number of Tasks"
+#~ msgstr "Uzdevumu Skaits"
+
+#~ msgid "Last PID"
+#~ msgstr "Pēdējais PID"
+
+#~ msgid ""
+#~ "Number of jobs running simultaneously averaged over 1, 5 and 15 minutes"
+#~ msgstr "Vienlaicīgi strādājošo darbu skaits vidēji 1, 5 un 15 minutēs"
+
+#~ msgid "Number of tasks currently running"
+#~ msgstr "Pašreiz aktīvo uzdevumu skaits"
+
+#~ msgid "Total number of tasks"
+#~ msgstr "Kopējais uzdevumu skaits"
+
+#~ msgid "Total Memory"
+#~ msgstr "Kopējā Atmiņa"
+
+#~ msgid "Used Memory"
+#~ msgstr "Izmant. Atmiņa"
+
+#~ msgid "Free Memory"
+#~ msgstr "Brīvā Atmiņa"
+
+#~ msgid "Shared Memory"
+#~ msgstr "Koplietotā Atmiņa"
+
+#~ msgid "Buffers"
+#~ msgstr "Buferi"
+
+#~ msgid "Cached"
+#~ msgstr "Keišoti"
+
+#~ msgid "Locked"
+#~ msgstr "Noslēgti"
+
+#~ msgid "Total physical memory in kB"
+#~ msgstr "Kopējā fiziskā atmiņa kB"
+
+#~ msgid "Used memory size in kB"
+#~ msgstr "Izmantotais atmiņas apjoms kB"
+
+#~ msgid "Free memory size in kB"
+#~ msgstr "Brīvās atmiņas apjoms kB"
+
+#~ msgid "Shared memory size in kB"
+#~ msgstr "Koplietotās atmiņas izmērs kB"
+
+#~ msgid "Size of buffers kB"
+#~ msgstr "Buferu izmēri kB"
+
+#~ msgid "Size of cached memory in kB"
+#~ msgstr "Keišotās atmiņas izmērs kB"
+
+#~ msgid "Memory used from user processes in kB"
+#~ msgstr "Lietotāju procesos izmantotā atmiņa kB"
+
+#~ msgid "Memory in locked pages in kB"
+#~ msgstr "Atmiņa noslēgtajās lapās kB"
+
+#~ msgid "Number of list elements"
+#~ msgstr "Saraksta elementu skaits"
+
+#~ msgid "Total size of list"
+#~ msgstr "Saraksta kopējais izmērs"
+
+#~ msgid "Size of a single list element"
+#~ msgstr "Viena saraksta elementa izmērs"
+
+#~ msgid "Size in kilobytes of message pool"
+#~ msgstr "Ziņas pūla izmērs kilobaitos"
+
+#~ msgid "Number of entries in message map"
+#~ msgstr "Ierakstu skaits ziņojumu kartē"
+
+#~ msgid "Max size of message"
+#~ msgstr "Ziņojuma maksimālais izmērs"
+
+#~ msgid "Default max size of queue"
+#~ msgstr "Rindas noklusētais maksimālais izmērs"
+
+#~ msgid "Max queues system wide"
+#~ msgstr "Maks. rindu sistēmas mērogā"
+
+#~ msgid "Message segment size"
+#~ msgstr "Ziņojuma segmenta lielums"
+
+#~ msgid "Number of system message headers"
+#~ msgstr "Sistēmas ziņojumu galviņu skaits"
+
+#~ msgid "Interface Flags"
+#~ msgstr "Saskarnes Karodziņi"
+
+#~ msgid "MTU"
+#~ msgstr "MTU"
+
+#, fuzzy
+#~ msgid "IPv4 Subnet"
+#~ msgstr "Apakštīkls"
+
+#, fuzzy
+#~ msgid "IPv4 Address"
+#~ msgstr "Adrese"
+
+#~ msgid "Packets In"
+#~ msgstr "Ien. Paketes"
+
+#~ msgid "Packets Out"
+#~ msgstr "Izej. Paketes"
+
+#~ msgid "Packets Total"
+#~ msgstr "Paketes Kopā"
+
+#~ msgid "Bytes In"
+#~ msgstr "Ien. Baiti"
+
+#~ msgid "Bytes Out"
+#~ msgstr "Izej. Baiti"
+
+#~ msgid "Bytes Total"
+#~ msgstr "Baiti Kopā"
+
+#~ msgid "Errors In"
+#~ msgstr "Ien. Kļūdas"
+
+#~ msgid "Errors Out"
+#~ msgstr "Izej. Kļūdas"
+
+#~ msgid "Errors Total"
+#~ msgstr "Kļūdas Kopā"
+
+#~ msgid "Collisions"
+#~ msgstr "Sadursmes"
+
+#, fuzzy
+#~ msgid "IPv6 Address"
+#~ msgstr "Adrese"
+
+#~ msgid "Maximum Transfer Unit"
+#~ msgstr "Maksimālā Pārraides Vienība (MTU)"
+
+#~ msgid "PPP State"
+#~ msgstr "PPP Stāvoklis"
+
+#~ msgid "Input bytes"
+#~ msgstr "Ienāk. baiti"
+
+#~ msgid "Output bytes"
+#~ msgstr "Izej. baiti"
+
+#~ msgid "Number of input bytes"
+#~ msgstr "Ienākošo baitu skaits"
+
+#~ msgid "Number of output bytes"
+#~ msgstr "Izejošo baitu skaits"
+
+#~ msgid "Size"
+#~ msgstr "Izmērs"
+
+#~ msgid "Length in bytes of the returned string."
+#~ msgstr "Atgrieztās virknes garums baitos."
+
+#~ msgid "K_Flags"
+#~ msgstr "K_Flags"
+
+#~ msgid "Min_Flt"
+#~ msgstr "Min_Flt"
+
+#~ msgid "Maj_Flt"
+#~ msgstr "Maj_Flt"
+
+#~ msgid "CMin_Flt"
+#~ msgstr "CMin_Flt"
+
+#~ msgid "CMaj_Flt"
+#~ msgstr "CMaj_Flt"
+
+#~ msgid "KStk_ESP"
+#~ msgstr "KStk_ESP"
+
+#~ msgid "KStk_EIP"
+#~ msgstr "KStk_EIP"
+
+#~ msgid "NWChan"
+#~ msgstr "NWChan"
+
+#~ msgid "WChan"
+#~ msgstr "WChan"
+
+#~ msgid ""
+#~ "Kernel flags of the process.\n"
+#~ "\n"
+#~ "On Linux, currently every flag has the math bit set, because crt0.s "
+#~ "checks for math emulation, so this is not included in the output.\n"
+#~ "\n"
+#~ "This is probably a bug, as not every process is a compiled C program.\n"
+#~ "\n"
+#~ "The math bit should be a decimal 4, and the traced bit is decimal 10."
+#~ msgstr ""
+#~ "Procesa kerneļa karodziņi.\n"
+#~ "\n"
+#~ "Linux uz doto brīdi jebkuram karodziņam ir uzstādīts math bits, tāpēc ka "
+#~ "crt0.s pārbauda math emulāciju, tāpēc tas nav iekļauts izvadē.\n"
+#~ "\n"
+#~ "Tā iespējams ir kļūda, tā kā ne katrs process ir kompilēta C programma.\n"
+#~ "\n"
+#~ "Math bitam jābūt decimālam 4, un novērotais bits ir decimālis 10."
+
+#~ msgid ""
+#~ "The number of minor faults the process has made, those which have not "
+#~ "required loading a memory page from disk."
+#~ msgstr ""
+#~ "Blakus kļūdu skaits (tās, kuras nav pieprasījušas ielādēt atmiņas lapu no "
+#~ "diska), ko radījis process."
+
+#~ msgid ""
+#~ "The number of major faults the process has made, those which have "
+#~ "required loading a memory page from disk."
+#~ msgstr ""
+#~ "Galveno kļūdu skaits (tās, kuras ir pieprasījušas ielādēt atmiņas lapu no "
+#~ "diska), ko radījis process."
+
+#~ msgid ""
+#~ "The number of minor faults that the process and its children have made."
+#~ msgstr "Mazāko bojājumu skaits, kurus izraisījis process un tā bērni."
+
+#~ msgid ""
+#~ "The number of major faults that the process and its children have made."
+#~ msgstr "Lielāko bojājumu skaits, kurus izraisījis process un tā bērni."
+
+#~ msgid ""
+#~ "The current value of esp (32-bit stack pointer), as found in the kernel "
+#~ "stack page for the process."
+#~ msgstr ""
+#~ "Pašreizējā esp vērtība (32-bitu steka rādītājs), kā atrasta kernelī "
+#~ "procesa steka lappusē."
+
+#~ msgid "The current EIP (32-bit instruction pointer)."
+#~ msgstr "Pašreizējais EIP (32-bitu instrukciju rādītājs)."
+
+#~ msgid ""
+#~ "This is the \"channel\" in which the process is waiting.  This is the "
+#~ "address of a system call, and can be looked up in a namelist if you need "
+#~ "a textual name.  (If you have an up-to-date /etc/psdatabase, then try ps -"
+#~ "l to see the WCHAN field in action)"
+#~ msgstr ""
+#~ "Šis ir \"kanāls\", kurā gaida process.  Šī ir sistēmas izsaukuma adrese "
+#~ "un var tikt sameklēta nosaukumu sarakstā, ja jums nepieciesams tekstuāls "
+#~ "nosaukumus.  (Ja jums ir pēdējā savaiguma /etc/psdatabase, tad pamēģiniet "
+#~ "ps -l, lai redzētu WCHAN lauku darbībā)"
+
+#~ msgid "This is the textual name of the `nwchan' field."
+#~ msgstr "Šis ir `nwchan' lauka tekstuālais nosaukums."
+
+#~ msgid "Virtual"
+#~ msgstr "Virtuālā"
+
+#~ msgid "Resident"
+#~ msgstr "Rezident"
+
+#~ msgid "Share"
+#~ msgstr "Koplietotā"
+
+#~ msgid "Resident Set Size"
+#~ msgstr "Rezidenta Kopas Izmērs"
+
+#~ msgid "Resident Set Size Limit"
+#~ msgstr "Rezidenta Kopas Izmēra Ierobežojums"
+
+#~ msgid "Total # of pages of memory"
+#~ msgstr "Kopējais atmiņas lappušu #"
+
+#~ msgid "Number of pages of virtual memory"
+#~ msgstr "Virtuālās atmiņas lappušu skaits"
+
+#~ msgid "Number of resident set (non-swapped) pages"
+#~ msgstr "Rezidenta (ne-pārnestās) kopas lappušu skaits"
+
+#~ msgid "Number of pages of shared (mmap'd) memory"
+#~ msgstr "Izdalītās (atmkart) atmiņas lappušu skaits"
+
+#~ msgid ""
+#~ "Number of pages the process has in real memory, minus 3 for "
+#~ "administrative purposes. This is just the pages which count towards text, "
+#~ "data, or stack space. This does not include pages which have not been "
+#~ "demand-loaded in, or which are swapped out."
+#~ msgstr ""
+#~ "Lappušu skaits mīnus 3 administratīviem mērķiem, kāds procesam ir reālajā "
+#~ "atmiņā. Šīs ir tikai lappuses, kas tiek skaitītas teksta, datu, vai steka "
+#~ "laukā. Šis neiekļauj lappuses, kas nav ielādētas pēc pieprasījuma vai "
+#~ "arī, kas ir pārnestas ārā."
+
+#~ msgid ""
+#~ "Current limit in bytes on the rss of the process (usually 2,147,483,647)."
+#~ msgstr ""
+#~ "Pašreizējais ierobežojums baitos procesa rki (parasti 2,147,483,647)."
+
+#~ msgid "Text_RSS"
+#~ msgstr "Teksta_RKI"
+
+#~ msgid "ShLib_RSS"
+#~ msgstr "IzdBibl_RKI"
+
+#~ msgid "Data_RSS"
+#~ msgstr "Datu_RKI"
+
+#~ msgid "Stack_RSS"
+#~ msgstr "Steka_RKI"
+
+#~ msgid "Dirty Size"
+#~ msgstr "Netīrs Izmērs"
+
+#~ msgid "Start_Code"
+#~ msgstr "Sākuma_Kods"
+
+#~ msgid "End_Code"
+#~ msgstr "Beigu_Kods"
+
+#~ msgid "Start_Stack"
+#~ msgstr "Sākuma_Steks"
+
+#~ msgid "Text resident set size"
+#~ msgstr "Teksta rezidenta kopas izmērs"
+
+#~ msgid "Shared-Lib resident set size"
+#~ msgstr "Izdalītās-Bibl rezidenta kopas izmērs"
+
+#~ msgid "Data resident set size"
+#~ msgstr "Datu rezidenta kopas izmērs"
+
+#~ msgid "Stack resident set size"
+#~ msgstr "Steka rezidenta kopas izmērs"
+
+#~ msgid "Total size of dirty pages"
+#~ msgstr "Kopējais netīro lappušu izmērs"
+
+#~ msgid "Address of beginning of code segment"
+#~ msgstr "Koda segmenta sākuma adrese"
+
+#~ msgid "Address of end of code segment"
+#~ msgstr "Koda segmenta beigu adrese"
+
+#~ msgid "Address of the bottom of stack segment"
+#~ msgstr "Steka segmenta apakšas adrese"
+
+#~ msgid "Signal"
+#~ msgstr "Signāls"
+
+#~ msgid "Blocked"
+#~ msgstr "Bloķēts"
+
+#~ msgid "SigIgnore"
+#~ msgstr "SigIgnorēšana"
+
+#~ msgid "SigCatch"
+#~ msgstr "SigĶēriens"
+
+#~ msgid "Mask of pending signals"
+#~ msgstr "Neizlemto signālu maska"
+
+#~ msgid "Mask of blocked signals"
+#~ msgstr "Boķēto signālu maska"
+
+#~ msgid "Mask of ignored signals"
+#~ msgstr "Ignorēto signālu maska"
+
+#~ msgid "Mask of caught signals"
+#~ msgstr "Noķerto signālu maska"
+
+#~ msgid "Cmd"
+#~ msgstr "Kmd"
+
+#~ msgid "State"
+#~ msgstr "Stāv."
+
+#~ msgid "UID"
+#~ msgstr "LID"
+
+#~ msgid "GID"
+#~ msgstr "GID"
+
+#, fuzzy
+#~ msgid "RGid"
+#~ msgstr "Gid"
+
+#, fuzzy
+#~ msgid "RUid"
+#~ msgstr "Lid"
+
+#~ msgid "Basename of executable file in call to exec()"
+#~ msgstr "Palaižamā faila bāzes nosaukums izsaukumā exec()"
+
+#~ msgid "Single-Char code for process state (S=sleeping)"
+#~ msgstr "Vienas-Rakstzīmes kods procesa stāvoklim (G=guļ)"
+
+#~ msgid "UID of process"
+#~ msgstr "Procesa UID"
+
+#~ msgid "GID of process"
+#~ msgstr "Procesa GID"
+
+#, fuzzy
+#~ msgid "Real UID of process"
+#~ msgstr "Procesa UID"
+
+#, fuzzy
+#~ msgid "Real GID of process"
+#~ msgstr "Procesa GID"
+
+#, fuzzy
+#~ msgid "Processor"
+#~ msgstr "Procesa ID"
+
+#~ msgid "Start_Time"
+#~ msgstr "Sākuma_Laiks"
+
+#~ msgid "RTime"
+#~ msgstr "RLaiks"
+
+#~ msgid "UTime"
+#~ msgstr "ULaiks"
+
+#~ msgid "STime"
+#~ msgstr "SLaiks"
+
+#~ msgid "CUTime"
+#~ msgstr "CULaiks"
+
+#~ msgid "CSTime"
+#~ msgstr "CSLaiks"
+
+#~ msgid "TimeOut"
+#~ msgstr "Taimauts"
+
+#~ msgid "It_Real_Value"
+#~ msgstr "Tā_Īstā_Vērtība"
+
+#~ msgid "Frequency"
+#~ msgstr "Frekvence"
+
+#~ msgid "XCPU_UTime"
+#~ msgstr "XCPU_LLaiks"
+
+#~ msgid "XCPU_STime"
+#~ msgstr "XCPU_SLaiks"
+
+#~ msgid "Start time of process in seconds since the epoch"
+#~ msgstr "Sākuma laiks procesam sekundēs kopš epohas"
+
+#~ msgid "Real time accumulated by process (should be utime + stime)"
+#~ msgstr ""
+#~ "Reālais laiks, kādu process uzkrājis (vajadzētu būt llaiks + glaiks)"
+
+#~ msgid "user-mode CPU time accumulated by process"
+#~ msgstr "Procesa uzkrātais lietotāja režīma CPU laiks"
+
+#~ msgid "kernel-mode CPU time accumulated by process"
+#~ msgstr "Procesa uzkrātais kerneļa režīma CPU laiks"
+
+#~ msgid "cumulative utime of process and reaped children"
+#~ msgstr "procesa un piesaistīto bērnu kopējais llaiks"
+
+#~ msgid "cumulative stime of process and reaped children"
+#~ msgstr "procesa un piesaistīto bērnu kopējais glaiks"
+
+#~ msgid "The time (in jiffies) of the process's next timeout"
+#~ msgstr "Procesa nākamā taimauta laiks (acumirkļos)"
+
+#~ msgid ""
+#~ "The time (in jiffies) before the next SIGALRM is sent to the process due "
+#~ "to an interval timer."
+#~ msgstr ""
+#~ "Laiks (acumirkļos) pirms nākamais SIGALARM tiek sūtīts procesam intervālu "
+#~ "taimera dēļ."
+
+#~ msgid "Tick frequency"
+#~ msgstr "Tikšķu frekvence"
+
+#~ msgid "SMP user-mode CPU time accumulated by process"
+#~ msgstr "Procesa uzkrātais SMP lietotāja režīma CPU laiks"
+
+#~ msgid "SMP kernel-mode CPU time accumulated by process"
+#~ msgstr "Procesa uzkrātais SMP kerneļa režīma CPU laiks"
+
+#~ msgid "Uid"
+#~ msgstr "Lid"
+
+#~ msgid "EUid"
+#~ msgstr "ELid"
+
+#~ msgid "Gid"
+#~ msgstr "Gid"
+
+#~ msgid "EGid"
+#~ msgstr "EGid"
+
+#, fuzzy
+#~ msgid "SUid"
+#~ msgstr "Lid"
+
+#, fuzzy
+#~ msgid "SGid"
+#~ msgstr "Gid"
+
+#, fuzzy
+#~ msgid "FSUid"
+#~ msgstr "Lid"
+
+#, fuzzy
+#~ msgid "FSGid"
+#~ msgstr "Gid"
+
+#~ msgid "Pid"
+#~ msgstr "Pid"
+
+#~ msgid "PPid"
+#~ msgstr "PPid"
+
+#~ msgid "PGrp"
+#~ msgstr "PGrp"
+
+#~ msgid "Session"
+#~ msgstr "Sesija"
+
+#~ msgid "Tty"
+#~ msgstr "Tty"
+
+#~ msgid "TPGid"
+#~ msgstr "TPGid"
+
+#~ msgid "Priority"
+#~ msgstr "Prioritāte"
+
+#, fuzzy
+#~ msgid "NGroups"
+#~ msgstr "Grupas ID"
+
+#, fuzzy
+#~ msgid "Groups"
+#~ msgstr "Grupas ID"
+
+#~ msgid "User ID"
+#~ msgstr "Lietotāja ID"
+
+#~ msgid "Effective User ID"
+#~ msgstr "Efektīvais Lietotāja ID"
+
+#~ msgid "Group ID"
+#~ msgstr "Grupas ID"
+
+#~ msgid "Effective Group ID"
+#~ msgstr "Efektīvais Grupas ID"
+
+#, fuzzy
+#~ msgid "Set User ID"
+#~ msgstr "Lietotāja ID"
+
+#, fuzzy
+#~ msgid "Set Group ID"
+#~ msgstr "Grupas ID"
+
+#, fuzzy
+#~ msgid "Filesystem User ID"
+#~ msgstr "Failu Sistēmas Lietojums"
+
+#, fuzzy
+#~ msgid "Filesystem Group ID"
+#~ msgstr "Efektīvais Grupas ID"
+
+#~ msgid "Process ID"
+#~ msgstr "Procesa ID"
+
+#~ msgid "PID of parent process"
+#~ msgstr "Vecākprocesa PID"
+
+#~ msgid "Process group ID"
+#~ msgstr "Procesu grupas ID"
+
+#~ msgid "Session ID"
+#~ msgstr "Sesijas ID"
+
+#~ msgid "Full device number of controlling terminal"
+#~ msgstr "Kontrolējošā termināļa iekārtas pilns numurs"
+
+#~ msgid "Terminal process group ID"
+#~ msgstr "Termināļa procesa grupas ID"
+
+#~ msgid "Kernel scheduling priority"
+#~ msgstr "Kerneļa plānošanas prioritāte"
+
+#~ msgid "Standard unix nice level of process"
+#~ msgstr "Standarta unix procesa jaukuma līmenis"
+
+#, fuzzy
+#~ msgid "Number of additional process groups"
+#~ msgstr "Termināļa procesa grupas ID"
+
+#, fuzzy
+#~ msgid "Array of additional process groups"
+#~ msgstr "Termināļa procesa grupas ID"
+
+#~ msgid "Number of entries in semaphore map"
+#~ msgstr "Ierakstu skaits semafora kartē"
+
+#~ msgid "Max number of arrays"
+#~ msgstr "Maks. masīvu skaits"
+
+#~ msgid "Max semaphores system wide"
+#~ msgstr "Maks. semaforu sistēmas apmēros"
+
+#~ msgid "Number of undo structures system wide"
+#~ msgstr "Atcelšanas struktūru skaits sistēmas apmēros"
+
+#~ msgid "Max semaphores per array"
+#~ msgstr "Maks. semaforu uz masīvu"
+
+#~ msgid "Max ops per semop call"
+#~ msgstr "Maks. oper. uz semaf. izsaukumu"
+
+#~ msgid "Max number of undo entries per process"
+#~ msgstr "Atcelšanas ierakstu uz procesu maks. skaits"
+
+#~ msgid "sizeof struct sem_undo"
+#~ msgstr "sizeof struct sem_undo"
+
+#~ msgid "Semaphore max value"
+#~ msgstr "Semaforas maks. vērtība"
+
+#~ msgid "Adjust on exit max value"
+#~ msgstr "Noregulēt pie iziešanas maks. vērtību"
+
+#~ msgid "Max segment size"
+#~ msgstr "Maks segmenta izmērs"
+
+#~ msgid "Min segment size"
+#~ msgstr "Min segmenta izmērs"
+
+#~ msgid "Max number of segments"
+#~ msgstr "Maks. segmentu daudzums"
+
+#~ msgid "Max shared segments per process"
+#~ msgstr "Maks. koplietoto segmentu uz procesu"
+
+#~ msgid "Max total shared memory"
+#~ msgstr "Maks. kopējā koplietotā atmiņa"
+
+#~ msgid "Total Swap Space"
+#~ msgstr "Kopējā Maiņatmiņas Vieta"
+
+#~ msgid "Used Swap Space"
+#~ msgstr "Izlietotā Maiņatmiņas Vieta"
+
+#~ msgid "Free Swap Space"
+#~ msgstr "Brīvā Maiņatmiņas Vieta"
+
+#~ msgid "Page In"
+#~ msgstr "Lappuse Iekšā"
+
+#~ msgid "Page Out"
+#~ msgstr "Lappuse Ārā"
+
+#~ msgid ""
+#~ "Total number of swap pages that have been brought in since system boot"
+#~ msgstr ""
+#~ "Kopējais maiņatmiņas lappušu skaits, kas ticis ienests kopš sistēmas "
+#~ "sāknēšanas"
+
+#~ msgid ""
+#~ "Total number of swap pages that have been brought out since system boot"
+#~ msgstr ""
+#~ "Kopējais maiņatmiņas lappušu skaits, kas ticis iznests kopš sistēmas "
+#~ "sāknēšanas"
+
+#~ msgid "Server Features"
+#~ msgstr "Servera Iespējas"
+
+#~ msgid "CPU Usage"
+#~ msgstr "CPU Lietojums"
+
+#~ msgid "Memory Usage"
+#~ msgstr "Atmiņas Lietojums"
+
+#~ msgid "Swap Usage"
+#~ msgstr "Maiņatmiņas Lietojums"
+
+#~ msgid "System Uptime"
+#~ msgstr "Sistēmas Darbalaiks"
+
+#~ msgid "Load Averange"
+#~ msgstr "Vidējā noslodze"
+
+#~ msgid "Shared Memory Limits"
+#~ msgstr "Koplietotās Atmiņas Ierobežojumi"
+
+#~ msgid "Message Queue Limits"
+#~ msgstr "Ziņojumu Rindas Ierobežojumi"
+
+#~ msgid "Semaphore Set Limits"
+#~ msgstr "Semafora Kopas Ierobežojumi"
+
+#~ msgid "List of running Processes"
+#~ msgstr "Strādājošo Procesu Saraksts"
+
+#~ msgid "Process Status information"
+#~ msgstr "Procesa Statusa informācija"
+
+#~ msgid "Process UID and TTY information"
+#~ msgstr "Procesa LID un TTY informācija"
+
+#~ msgid "Process Memory information"
+#~ msgstr "Procesa Atmiņas informācija"
+
+#~ msgid "Process Time information"
+#~ msgstr "Procesa Laika informācija"
+
+#~ msgid "Process Signal information"
+#~ msgstr "Procesa Signāla informācija"
+
+#~ msgid "Process Kernel Data information"
+#~ msgstr "Procesa Kerneļa Datu informācija"
+
+#~ msgid "Process Segment information"
+#~ msgstr "Procesa Segmenta informācija"
+
+#~ msgid "Process Arguments"
+#~ msgstr "Procesa Argumenti"
+
+#~ msgid "Process Memory Map"
+#~ msgstr "Procesa Atmiņas Karte"
+
+#~ msgid "Mount List"
+#~ msgstr "Montējumu Saraksts"
+
+#~ msgid "File System Usage"
+#~ msgstr "Failu Sistēmas Lietojums"
+
+#~ msgid "Network Load"
+#~ msgstr "Tīkla Noslodze"
+
+#~ msgid "PPP Statistics"
+#~ msgstr "PPP Statistika"
+
+#~ msgid "Command line arguments of the process"
+#~ msgstr "Procesa komandrindas argumenti"
+
+#~ msgid "List of currently mounted filesystems"
+#~ msgstr "Pašreiz piemontēto failsistēmu saraksts"
+
+#~ msgid "Uptime"
+#~ msgstr "Darbalaiks"
+
+#~ msgid "Idletime"
+#~ msgstr "Dīkais laiks"
+
+#, fuzzy
+#~ msgid "BootTime"
+#~ msgstr "RLaiks"
+
+#~ msgid "Time in seconds since system boot"
+#~ msgstr "Laiks sekundēs kopš sistēmas ielādes"
+
+#~ msgid "Time in seconds the system spent in the idle task since system boot"
+#~ msgstr ""
+#~ "Laiks sekundēs, ko sistēma ir pavadījusi neko nedarot, kopš sistēmas "
+#~ "ielādes"
+
+#, fuzzy
+#~ msgid "Time of last system boot in seconds since the epoch"
+#~ msgstr "Sākuma laiks procesam sekundēs kopš epohas"
+
+#~ msgid "Unknown system error"
+#~ msgstr "Nezināma sistēmas kļūda"
+
+#~ msgid "%s: option `%s' is ambiguous\n"
+#~ msgstr "%s: opcija `%s' ir neskaidra\n"
+
+#~ msgid "%s: option `--%s' doesn't allow an argument\n"
+#~ msgstr "%s: opcija `--%s' neatļauj argumentu\n"
+
+#~ msgid "%s: option `%c%s' doesn't allow an argument\n"
+#~ msgstr "%s: opcija `%c%s' neatļauj argumentu\n"
+
+#~ msgid "%s: option `%s' requires an argument\n"
+#~ msgstr "%s: opcija `%s' pieprasa argumentu\n"
+
+#~ msgid "%s: unrecognized option `--%s'\n"
+#~ msgstr "%s: neatpazīta opcija `--%s'\n"
+
+#~ msgid "%s: unrecognized option `%c%s'\n"
+#~ msgstr "%s: neatpazīta opcija `%c%s'\n"
+
+#~ msgid "%s: illegal option -- %c\n"
+#~ msgstr "%s: nepareiza opcija -- %c\n"
+
+#~ msgid "%s: invalid option -- %c\n"
+#~ msgstr "%s: nepareiza opcija -- %c\n"
+
+#~ msgid "%s: option requires an argument -- %c\n"
+#~ msgstr "%s: opcija pieprasa argumentu -- %c\n"
+
+#~ msgid "%s: option `-W %s' is ambiguous\n"
+#~ msgstr "%s: opcija `-W %s' ir neskaidra\n"
+
+#~ msgid "%s: option `-W %s' doesn't allow an argument\n"
+#~ msgstr "%s: opcija `-W %s' neatļauj argumentu\n"
+
+#~ msgid "Show this help message"
+#~ msgstr "Parādīt šo palīdzības ziņojumu"
+
+#~ msgid "Display brief usage message"
+#~ msgstr "Parādīt īsu lietošanas instrukciju"

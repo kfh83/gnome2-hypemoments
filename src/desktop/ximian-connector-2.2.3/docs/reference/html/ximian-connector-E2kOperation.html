@@ -1,0 +1,179 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>E2kOperation</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual">
+<link rel="up" href="ch03.html" title="libexchange public API reference">
+<link rel="prev" href="E2kGlobalCatalog.html" title="E2kGlobalCatalog">
+<link rel="next" href="ximian-connector-E2kProperties.html" title="E2kProperties">
+<meta name="generator" content="GTK-Doc V1.3 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="chapter" href="ch02.html" title="Implementation of Connector Features">
+<link rel="chapter" href="ch03.html" title="libexchange public API reference">
+<link rel="chapter" href="ch04.html" title="libexchange private API reference">
+<link rel="chapter" href="ch05.html" title="libxntlm API reference">
+<link rel="chapter" href="ch06.html" title="libexchange vaporware API reference">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="E2kGlobalCatalog.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch03.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual</th>
+<td><a accesskey="n" href="ximian-connector-E2kProperties.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="ximian-connector-E2kOperation"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">E2kOperation</span></h2>
+<p>E2kOperation &#8212; Cancellable operation support</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+struct      <a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a>;
+void        <a href="ximian-connector-E2kOperation.html#e2k-operation-init">e2k_operation_init</a>              (<a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a> *op);
+void        <a href="ximian-connector-E2kOperation.html#e2k-operation-cancel">e2k_operation_cancel</a>            (<a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a> *op);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ximian-connector-E2kOperation.html#e2k-operation-is-cancelled">e2k_operation_is_cancelled</a>      (<a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a> *op);
+void        <a href="ximian-connector-E2kOperation.html#e2k-operation-free">e2k_operation_free</a>              (<a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a> *op);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2560387"></a><h2>Description</h2>
+<p>
+<a href="ximian-connector-E2kOperation.html#E2kOperation"><span class="type">E2kOperation</span></a> represents a handle which can be used to cancel a
+pending operation (where the operation may be composed of several
+cancellable steps).
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2522137"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2522144"></a><h3>
+<a name="E2kOperation"></a>struct E2kOperation</h3>
+<a class="indexterm" name="id2522154"></a><pre class="programlisting">struct E2kOperation {
+};
+</pre>
+<p>
+An opaque structure representing the operation
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2522170"></a><h3>
+<a name="e2k-operation-init"></a>e2k_operation_init ()</h3>
+<a class="indexterm" name="id2522180"></a><pre class="programlisting">void        e2k_operation_init              (<a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a> *op);</pre>
+<p>
+This initializes the <a href="ximian-connector-E2kOperation.html#E2kOperation"><span class="type">E2kOperation</span></a> pointed to by <em class="parameter"><code>op</code></em>.
+This should be called before passing <em class="parameter"><code>op</code></em> to a cancellable function.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>op</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-E2kOperation.html#E2kOperation"><span class="type">E2kOperation</span></a>
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2520668"></a><h3>
+<a name="e2k-operation-cancel"></a>e2k_operation_cancel ()</h3>
+<a class="indexterm" name="id2520677"></a><pre class="programlisting">void        e2k_operation_cancel            (<a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a> *op);</pre>
+<p>
+This cancels <em class="parameter"><code>op</code></em>, invoking its cancellation callback. If <em class="parameter"><code>op</code></em> is not
+an active operation, or has already been cancelled, this has no
+effect.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>op</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-E2kOperation.html#E2kOperation"><span class="type">E2kOperation</span></a>
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2520746"></a><h3>
+<a name="e2k-operation-is-cancelled"></a>e2k_operation_is_cancelled ()</h3>
+<a class="indexterm" name="id2520755"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e2k_operation_is_cancelled      (<a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a> *op);</pre>
+<p>
+Checks if <em class="parameter"><code>op</code></em> has been cancelled. Should only be called while <em class="parameter"><code>op</code></em>
+is active.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>op</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-E2kOperation.html#E2kOperation"><span class="type">E2kOperation</span></a> (or <code class="literal">NULL</code>)
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> whether or not <em class="parameter"><code>op</code></em> has been cancelled.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2569354"></a><h3>
+<a name="e2k-operation-free"></a>e2k_operation_free ()</h3>
+<a class="indexterm" name="id2569364"></a><pre class="programlisting">void        e2k_operation_free              (<a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a> *op);</pre>
+<p>
+This frees <em class="parameter"><code>op</code></em> and removes it from the list of active operations.
+It should be called after the function it was passed to returns.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>op</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-E2kOperation.html#E2kOperation"><span class="type">E2kOperation</span></a>
+</td>
+</tr></tbody>
+</table></div>
+</div>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2568966"></a><h2>See Also</h2>
+<p>
+<a href="E2kContext.html" title="E2kContext"><span class="type">E2kContext</span></a>, <a href="E2kGlobalCatalog.html" title="E2kGlobalCatalog"><span class="type">E2kGlobalCatalog</span></a>
+</p>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="E2kGlobalCatalog.html"><b>&lt;&lt;&#160;E2kGlobalCatalog</b></a></td>
+<td align="right"><a accesskey="n" href="ximian-connector-E2kProperties.html"><b>E2kProperties&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

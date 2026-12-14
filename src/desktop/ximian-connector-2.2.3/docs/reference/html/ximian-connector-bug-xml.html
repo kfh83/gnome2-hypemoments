@@ -1,0 +1,92 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>Bugs in Exchange's XML handling</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual">
+<link rel="up" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="prev" href="ximian-connector-bug-private.html" title="Private Item Handling">
+<link rel="next" href="ximian-connector-calendar.html" title="Calendar Architecture">
+<meta name="generator" content="GTK-Doc V1.3 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="chapter" href="ch02.html" title="Implementation of Connector Features">
+<link rel="chapter" href="ch03.html" title="libexchange public API reference">
+<link rel="chapter" href="ch04.html" title="libexchange private API reference">
+<link rel="chapter" href="ch05.html" title="libxntlm API reference">
+<link rel="chapter" href="ch06.html" title="libexchange vaporware API reference">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="ximian-connector-bug-private.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual</th>
+<td><a accesskey="n" href="ximian-connector-calendar.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="ximian-connector-bug-xml"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">Bugs in <span class="application">Exchange</span>'s XML handling</span></h2>
+<p></p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsect2" lang="en">
+<a name="id2535817"></a><h3>Illegal characters</h3>
+<p>
+The <a href="http://w3.org/TR/2004/REC-xml-20040204/" target="_top">XML 1.0
+Specification</a> defines a character as:
+</p>
+<div class="informalexample"><pre class="programlisting">
+        Char ::= #x9 | #xA | #xD | [#x20-#xD7FF] | [#xE000-#xFFFD] | [#x10000-#x10FFFF]
+</pre></div>
+<p>
+There is no way to directly encode any other character into an XML 1.0
+document.
+</p>
+<p>
+In some cases, <span class="application">Exchange</span> XML will include
+entities like <code class="literal">&amp;#01;</code>. (One example of this
+resulted from syncing corrupt data from a Palm device.) This renders
+the XML non-well-formed. As a result, we have to use the "recovery"
+mode of the libxml parser in order to guarantee that it will give us
+output.
+</p>
+<p>
+(If we want to be charitable, we could say that
+<span class="application">Exchange</span> was just ahead of the curve,
+because <a href="http://w3.org/TR/2004/REC-xml11-20040204/" target="_top">XML
+1.1</a> <span class="emphasis"><em>does</em></span> allow control characters to
+appear as entities.)
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2546549"></a><h3>Illegal tag names</h3>
+<p>
+The grammar for a tag name is:
+</p>
+<div class="informalexample"><pre class="programlisting">
+	Name ::= (Letter | '_' | ':') (NameChar)*
+</pre></div>
+<p>
+But in the namespaces under
+<code class="uri">http://schemas.microsoft.com/mapi/id/</code>,
+<span class="application">Exchange</span> uses tags that start with
+"<code class="literal">0x</code>". There is no way to force libxml to parse
+these, so <a href="ximian-connector-e2k-result.html#E2kResult">e2k-result.c</a> has to mangle
+the raw response to remove the "<code class="literal">0</code>"s (in
+<code class="function">sanitize_bad_multistatus()</code>), and then put them
+back into the parsed property values (in
+<code class="function">prop_parse()</code>).
+</p>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="ximian-connector-bug-private.html"><b>&lt;&lt;&#160;Private Item Handling</b></a></td>
+<td align="right"><a accesskey="n" href="ximian-connector-calendar.html"><b>Calendar Architecture&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

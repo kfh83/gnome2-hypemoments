@@ -1,0 +1,343 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="libedataserver-EXMLHash">
+<refmeta>
+<refentrytitle>EXMLHash</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>LIBEDATASERVER Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>EXMLHash</refname><refpurpose>Functions for manipulating xml as a hash table.</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+#include &lt;libedataserver/e-xml-hash-utils.h&gt;
+
+
+typedef     <link linkend="EXmlHash">EXmlHash</link>;
+
+enum        <link linkend="EXmlHashType">EXmlHashType</link>;
+enum        <link linkend="EXmlHashStatus">EXmlHashStatus</link>;
+
+<link linkend="void">void</link>        (<link linkend="EXmlHashFunc">*EXmlHashFunc</link>)                 (const <link linkend="char">char</link> *key,
+                                             const <link linkend="char">char</link> *value,
+                                             <link linkend="gpointer">gpointer</link> user_data);
+
+<link linkend="GHashTable">GHashTable</link>* <link linkend="e-xml-to-hash">e_xml_to_hash</link>                   (<link linkend="xmlDoc">xmlDoc</link> *doc,
+                                             <link linkend="EXmlHashType">EXmlHashType</link> type);
+<link linkend="xmlDoc">xmlDoc</link>*     <link linkend="e-xml-from-hash">e_xml_from_hash</link>                 (<link linkend="GHashTable">GHashTable</link> *hash,
+                                             <link linkend="EXmlHashType">EXmlHashType</link> type,
+                                             const <link linkend="char">char</link> *root_node);
+<link linkend="void">void</link>        <link linkend="e-xml-destroy-hash">e_xml_destroy_hash</link>              (<link linkend="GHashTable">GHashTable</link> *hash);
+
+<link linkend="EXmlHash">EXmlHash</link>*   <link linkend="e-xmlhash-new">e_xmlhash_new</link>                   (const <link linkend="char">char</link> *filename);
+
+<link linkend="void">void</link>        <link linkend="e-xmlhash-add">e_xmlhash_add</link>                   (<link linkend="EXmlHash">EXmlHash</link> *hash,
+                                             const <link linkend="char">char</link> *key,
+                                             const <link linkend="char">char</link> *data);
+<link linkend="void">void</link>        <link linkend="e-xmlhash-remove">e_xmlhash_remove</link>                (<link linkend="EXmlHash">EXmlHash</link> *hash,
+                                             const <link linkend="char">char</link> *key);
+
+<link linkend="EXmlHashStatus">EXmlHashStatus</link> <link linkend="e-xmlhash-compare">e_xmlhash_compare</link>            (<link linkend="EXmlHash">EXmlHash</link> *hash,
+                                             const <link linkend="char">char</link> *key,
+                                             const <link linkend="char">char</link> *compare_data);
+<link linkend="void">void</link>        <link linkend="e-xmlhash-foreach-key">e_xmlhash_foreach_key</link>           (<link linkend="EXmlHash">EXmlHash</link> *hash,
+                                             <link linkend="EXmlHashFunc">EXmlHashFunc</link> func,
+                                             <link linkend="gpointer">gpointer</link> user_data);
+
+<link linkend="void">void</link>        <link linkend="e-xmlhash-write">e_xmlhash_write</link>                 (<link linkend="EXmlHash">EXmlHash</link> *hash);
+<link linkend="void">void</link>        <link linkend="e-xmlhash-destroy">e_xmlhash_destroy</link>               (<link linkend="EXmlHash">EXmlHash</link> *hash);
+</synopsis>
+</refsynopsisdiv>
+
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+
+</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="EXmlHash"/>EXmlHash</title>
+<indexterm><primary>EXmlHash</primary></indexterm><programlisting>typedef struct EXmlHash EXmlHash;
+</programlisting>
+<para>
+A hash table representation of an XML file.</para>
+<para>
+
+</para></refsect2>
+<refsect2>
+<title><anchor id="EXmlHashType"/>enum EXmlHashType</title>
+<indexterm><primary>EXmlHashType</primary></indexterm><programlisting>typedef enum {
+	E_XML_HASH_TYPE_OBJECT_UID,
+	E_XML_HASH_TYPE_PROPERTY
+} EXmlHashType;
+</programlisting>
+<para>
+</para>
+<para>
+
+</para><variablelist role="enum">
+<varlistentry>
+<term><literal>E_XML_HASH_TYPE_OBJECT_UID</literal></term>
+<listitem><simpara> Use the object UID as the hash key.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E_XML_HASH_TYPE_PROPERTY</literal></term>
+<listitem><simpara> Use the property name as the hash key.
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="EXmlHashStatus"/>enum EXmlHashStatus</title>
+<indexterm><primary>EXmlHashStatus</primary></indexterm><programlisting>typedef enum {
+	E_XMLHASH_STATUS_SAME,
+	E_XMLHASH_STATUS_DIFFERENT,
+	E_XMLHASH_STATUS_NOT_FOUND
+} EXmlHashStatus;
+</programlisting>
+<para>
+</para>
+<para>
+
+</para><variablelist role="enum">
+<varlistentry>
+<term><literal>E_XMLHASH_STATUS_SAME</literal></term>
+<listitem><simpara> The compared values are the same.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E_XMLHASH_STATUS_DIFFERENT</literal></term>
+<listitem><simpara> The compared values are different.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E_XMLHASH_STATUS_NOT_FOUND</literal></term>
+<listitem><simpara> The key to compare against was not found.
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="EXmlHashFunc"/>EXmlHashFunc ()</title>
+<indexterm><primary>EXmlHashFunc</primary></indexterm><programlisting><link linkend="void">void</link>        (*EXmlHashFunc)                 (const <link linkend="char">char</link> *key,
+                                             const <link linkend="char">char</link> *value,
+                                             <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>key</parameter>&nbsp;:</term>
+<listitem><simpara>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>value</parameter>&nbsp;:</term>
+<listitem><simpara>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara>
+
+
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e-xml-to-hash"/>e_xml_to_hash ()</title>
+<indexterm><primary>e_xml_to_hash</primary></indexterm><programlisting><link linkend="GHashTable">GHashTable</link>* e_xml_to_hash                   (<link linkend="xmlDoc">xmlDoc</link> *doc,
+                                             <link linkend="EXmlHashType">EXmlHashType</link> type);</programlisting>
+<para>
+Creates a <link linkend="GHashTable"><type>GHashTable</type></link> representation of the <link linkend="xmlDoc"><type>xmlDoc</type></link> <parameter>doc</parameter>.
+If <parameter>type</parameter> is * <parameter>E_XML_HASH_TYPE_PROPERTY</parameter>, all XML nodes will be
+indexed in the <link linkend="GHashTable"><type>GHashTable</type></link> by name. If <parameter>type</parameter> is
+<literal>E_XML_HASH_TYPE_OBJECT_UID</literal>, then XML objects will be indexed in
+the hash by their UID (other nodes will still be indexed by name).</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>doc</parameter>&nbsp;:</term>
+<listitem><simpara> The <link linkend="xmlDoc"><type>xmlDoc</type></link> to store in a hash table. 
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>type</parameter>&nbsp;:</term>
+<listitem><simpara> The value type to use as a key in the hash table.
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> The newly-created <link linkend="GHashTable"><type>GHashTable</type></link> representation of <parameter>doc</parameter>.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e-xml-from-hash"/>e_xml_from_hash ()</title>
+<indexterm><primary>e_xml_from_hash</primary></indexterm><programlisting><link linkend="xmlDoc">xmlDoc</link>*     e_xml_from_hash                 (<link linkend="GHashTable">GHashTable</link> *hash,
+                                             <link linkend="EXmlHashType">EXmlHashType</link> type,
+                                             const <link linkend="char">char</link> *root_node);</programlisting>
+<para>
+Uses the key/value pair representation of an XML structure in <parameter>hash</parameter>
+to build an equivalent <link linkend="xmlDoc"><type>xmlDoc</type></link>. This is the reverse of
+<link linkend="e-xml-to-hash"><function>e_xml_to_hash()</function></link>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>hash</parameter>&nbsp;:</term>
+<listitem><simpara> The <link linkend="GHashTable"><type>GHashTable</type></link> to extract the XML from.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>type</parameter>&nbsp;:</term>
+<listitem><simpara> The <link linkend="EXmlHashType"><type>EXmlHashType</type></link> used to store the XML.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>root_node</parameter>&nbsp;:</term>
+<listitem><simpara>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> The <link linkend="xmlDoc"><type>xmlDoc</type></link> created from the data in <parameter>hash</parameter>.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e-xml-destroy-hash"/>e_xml_destroy_hash ()</title>
+<indexterm><primary>e_xml_destroy_hash</primary></indexterm><programlisting><link linkend="void">void</link>        e_xml_destroy_hash              (<link linkend="GHashTable">GHashTable</link> *hash);</programlisting>
+<para>
+Frees the memory used by <parameter>hash</parameter> and its contents.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>hash</parameter>&nbsp;:</term>
+<listitem><simpara> The <link linkend="GHashTable"><type>GHashTable</type></link> to destroy.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e-xmlhash-new"/>e_xmlhash_new ()</title>
+<indexterm><primary>e_xmlhash_new</primary></indexterm><programlisting><link linkend="EXmlHash">EXmlHash</link>*   e_xmlhash_new                   (const <link linkend="char">char</link> *filename);</programlisting>
+<para>
+Creates a new <link linkend="EXmlHash"><type>EXmlHash</type></link> from the file <parameter>filename</parameter>. If <parameter>filename</parameter> does
+not already exist, an empty <link linkend="EXmlHash"><type>EXmlHash</type></link> will be created.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>filename</parameter>&nbsp;:</term>
+<listitem><simpara> The name of an XML file.
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> The new <link linkend="EXmlHash"><type>EXmlHash</type></link> structure, or <literal>NULL</literal> if unable to parse
+         <parameter>filename</parameter>.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e-xmlhash-add"/>e_xmlhash_add ()</title>
+<indexterm><primary>e_xmlhash_add</primary></indexterm><programlisting><link linkend="void">void</link>        e_xmlhash_add                   (<link linkend="EXmlHash">EXmlHash</link> *hash,
+                                             const <link linkend="char">char</link> *key,
+                                             const <link linkend="char">char</link> *data);</programlisting>
+<para>
+Adds a new key/value pair to the <link linkend="EXmlHash"><type>EXmlHash</type></link> <parameter>hash</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>hash</parameter>&nbsp;:</term>
+<listitem><simpara> The <link linkend="EXmlHash"><type>EXmlHash</type></link> to add an entry to.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>key</parameter>&nbsp;:</term>
+<listitem><simpara> The key to use for the entry.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>data</parameter>&nbsp;:</term>
+<listitem><simpara> The value of the new entry.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e-xmlhash-remove"/>e_xmlhash_remove ()</title>
+<indexterm><primary>e_xmlhash_remove</primary></indexterm><programlisting><link linkend="void">void</link>        e_xmlhash_remove                (<link linkend="EXmlHash">EXmlHash</link> *hash,
+                                             const <link linkend="char">char</link> *key);</programlisting>
+<para>
+Remove the entry in <parameter>hash</parameter> with key equal to <parameter>key</parameter>, if it exists.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>hash</parameter>&nbsp;:</term>
+<listitem><simpara> The <link linkend="EXmlHash"><type>EXmlHash</type></link> to remove an entry from.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>key</parameter>&nbsp;:</term>
+<listitem><simpara> The key of the entry to remove.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e-xmlhash-compare"/>e_xmlhash_compare ()</title>
+<indexterm><primary>e_xmlhash_compare</primary></indexterm><programlisting><link linkend="EXmlHashStatus">EXmlHashStatus</link> e_xmlhash_compare            (<link linkend="EXmlHash">EXmlHash</link> *hash,
+                                             const <link linkend="char">char</link> *key,
+                                             const <link linkend="char">char</link> *compare_data);</programlisting>
+<para>
+Compares the value with key equal to <parameter>key</parameter> in <parameter>hash</parameter> against
+<parameter>compare_data</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>hash</parameter>&nbsp;:</term>
+<listitem><simpara> The <link linkend="EXmlHash"><type>EXmlHash</type></link> to compare against.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>key</parameter>&nbsp;:</term>
+<listitem><simpara> The key of the hash entry to compare with.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>compare_data</parameter>&nbsp;:</term>
+<listitem><simpara> The data to compare against the hash entry.
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> E_XMLHASH_STATUS_SAME if the value and <parameter>compare_data</parameter> are
+         equal,E_XMLHASH_STATUS_DIFFERENT if they are different, or
+         E_XMLHASH_STATUS_NOT_FOUND if there is no entry in <parameter>hash</parameter> with 
+         its key equal to <parameter>key</parameter>.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e-xmlhash-foreach-key"/>e_xmlhash_foreach_key ()</title>
+<indexterm><primary>e_xmlhash_foreach_key</primary></indexterm><programlisting><link linkend="void">void</link>        e_xmlhash_foreach_key           (<link linkend="EXmlHash">EXmlHash</link> *hash,
+                                             <link linkend="EXmlHashFunc">EXmlHashFunc</link> func,
+                                             <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+Executes <parameter>func</parameter> against each key/value pair in <parameter>hash</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>hash</parameter>&nbsp;:</term>
+<listitem><simpara> An <link linkend="EXmlHash"><type>EXmlHash</type></link>.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>func</parameter>&nbsp;:</term>
+<listitem><simpara> The <link linkend="EXmlHashFunc"><type>EXmlHashFunc</type></link> to execute on the data in <parameter>hash</parameter>.
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara> The data to pass to <parameter>func</parameter>.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e-xmlhash-write"/>e_xmlhash_write ()</title>
+<indexterm><primary>e_xmlhash_write</primary></indexterm><programlisting><link linkend="void">void</link>        e_xmlhash_write                 (<link linkend="EXmlHash">EXmlHash</link> *hash);</programlisting>
+<para>
+Writes the XML represented by <parameter>hash</parameter> to the file originally passed
+to <link linkend="e-xmlhash-new"><function>e_xmlhash_new()</function></link>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>hash</parameter>&nbsp;:</term>
+<listitem><simpara> The <link linkend="EXmlHash"><type>EXmlHash</type></link> to write.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e-xmlhash-destroy"/>e_xmlhash_destroy ()</title>
+<indexterm><primary>e_xmlhash_destroy</primary></indexterm><programlisting><link linkend="void">void</link>        e_xmlhash_destroy               (<link linkend="EXmlHash">EXmlHash</link> *hash);</programlisting>
+<para>
+Frees the memory associated with <parameter>hash</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>hash</parameter>&nbsp;:</term>
+<listitem><simpara> The <link linkend="EXmlHash"><type>EXmlHash</type></link> to destroy.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+
+
+
+</refentry>

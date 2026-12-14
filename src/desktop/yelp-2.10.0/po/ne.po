@@ -1,0 +1,754 @@
+# translation of ne.po to Nepali
+# translation of yelp.HEAD.ne.po to Nepali
+# Nepali Translation of yelp
+# This file is distributed under the same license as the yelp package.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER.
+# Pawan Chitrakar <pawan@nplinux.org>, 2004.
+# Kapil Timilsina <lipak21@gmail.com>, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ne\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-04-03 06:19+0200\n"
+"PO-Revision-Date: 2005-04-04 15:32+0545\n"
+"Last-Translator: Kapil Timilsina <lipak21@gmail.com>\n"
+"Language-Team: Nepali <info@mpp.org.np>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.9.1\n"
+
+msgid "&#8216;"
+msgstr "&#8216;"
+
+msgid "&#8217;"
+msgstr "&#8217;"
+
+msgid "&#8220;"
+msgstr "&#8220;"
+
+msgid "&#8221;"
+msgstr "&#8221;"
+
+msgid "*"
+msgstr "*"
+
+msgid "/Edit/Find Ne_xt"
+msgstr "/संपादन/पछिल्लो खोज्नुस"
+
+msgid "/Edit/Find Pre_vious"
+msgstr "/संपादन/अघिल्लो खोज्नुस"
+
+msgid "/Edit/_Find..."
+msgstr "/संपादन/खोज्नुस..."
+
+msgid "/File/_Close window"
+msgstr "/फाइल/विन्डो बन्द गर्नुस"
+
+msgid "/File/_New window"
+msgstr "/फाइल/नयाँ विन्डो"
+
+msgid "/Go/"
+msgstr "/जानुस/"
+
+msgid "/Go/_Back"
+msgstr "/जानुस/_पछाडि"
+
+msgid "/Go/_Contents"
+msgstr "/जानुस/_विषय-सूची"
+
+msgid "/Go/_Forward"
+msgstr "/जानुस/_अगाडि"
+
+msgid "/Go/_Home"
+msgstr "/जानुस/_घर"
+
+msgid "/Go/_Next Page"
+msgstr "/जानुस/_पछिल्लो पृष्ठ"
+
+msgid "/Go/_Previous Page"
+msgstr "/जानुस/_अघिल्लो पृष्ठ"
+
+msgid "/Help/_About"
+msgstr "/मद्दत/_बारेमा"
+
+msgid "/_Edit"
+msgstr "/_संपादन"
+
+msgid "/_File"
+msgstr "/_फाइल"
+
+msgid "/_Go"
+msgstr "/_जानुस"
+
+msgid "/_Help"
+msgstr "/_मद्दत"
+
+#: data/man.xml.in.h:1 data/toc.xml.in.h:4
+msgid "Applications"
+msgstr "अनुप्रयोग"
+
+#: data/man.xml.in.h:2
+msgid "Configuration Files"
+msgstr "कन्फिगुरेसन फाईल"
+
+#: data/man.xml.in.h:3
+msgid "Development"
+msgstr "विकास"
+
+#: data/man.xml.in.h:4
+msgid "FORTRAN Functions"
+msgstr "फोर्ट्रान कार्यहरु"
+
+#: data/man.xml.in.h:5 data/toc.xml.in.h:7
+msgid "Games"
+msgstr "खेलहरू"
+
+#: data/man.xml.in.h:6
+msgid "Hardware Devices"
+msgstr "हार्डवेयर साधनहरू"
+
+#: data/man.xml.in.h:7
+msgid "Kernel Routines"
+msgstr "करनल कार्यविधिहरु"
+
+#: data/man.xml.in.h:8
+msgid "Library Functions"
+msgstr "लाइब्रेरी कार्यहरु "
+
+#: data/man.xml.in.h:9 src/yelp-toc-pager.c:787
+msgid "Man Pages"
+msgstr "मनुष्य पृष्ठहरु"
+
+#: data/man.xml.in.h:10
+msgid "OpenSSL Applications"
+msgstr "एस एस एल अनुप्रयोग खोल्नुस"
+
+#: data/man.xml.in.h:11
+msgid "OpenSSL Configuration"
+msgstr "एस एस एल कन्फिगुरेसन खोल्नुस"
+
+#: data/man.xml.in.h:12
+msgid "OpenSSL Overviews"
+msgstr "एस एस एल रुपरेखाहरु खोल्नुस"
+
+#: data/man.xml.in.h:13
+msgid "Overviews"
+msgstr "रुपरेखाहरु"
+
+#: data/man.xml.in.h:14
+msgid "Perl Functions"
+msgstr "पर्ल कार्यहरु"
+
+#: data/man.xml.in.h:15
+msgid "Qt Functions"
+msgstr "क्युटि कार्यहरु"
+
+#: data/man.xml.in.h:16
+msgid "System Administration"
+msgstr "प्रणाली ब्यवस्थापक"
+
+#: data/man.xml.in.h:17
+msgid "System Calls"
+msgstr "प्रणाली कल्स"
+
+#: data/man.xml.in.h:18
+msgid "Termcap Applications"
+msgstr "टर्मक्याप अनुप्रयोगहरु"
+
+#: data/man.xml.in.h:19
+msgid "X11 Applications"
+msgstr "एक्स११ अनुप्रयोग"
+
+#: data/man.xml.in.h:20
+msgid "X11 Configuration"
+msgstr "एक्स११ कन्फिगुरेसन"
+
+#: data/man.xml.in.h:21
+msgid "X11 Devices"
+msgstr "एक्स११ यन्त्रहरु"
+
+#: data/man.xml.in.h:22
+msgid "X11 Functions"
+msgstr "एक्स११ कार्यहरु"
+
+#: data/man.xml.in.h:23
+msgid "X11 Games"
+msgstr "एक्स११ खेलहरू"
+
+#: data/man.xml.in.h:24
+msgid "X11 Overviews"
+msgstr "एक्स११ रुपरेखाहरु"
+
+#: data/toc.xml.in.h:1
+msgid "Accessibility"
+msgstr "उपलब्धता"
+
+#: data/toc.xml.in.h:2
+msgid "Accessories"
+msgstr "सहायक उपकरणहरु"
+
+#: data/toc.xml.in.h:3
+msgid "Administration"
+msgstr "शासन पद्धति"
+
+#: data/toc.xml.in.h:5
+msgid "Desktop"
+msgstr "डेक्सटप"
+
+#: data/toc.xml.in.h:6
+msgid "Education Applications"
+msgstr "शिक्षामुलक अनुप्रयोग"
+
+#: data/toc.xml.in.h:8
+msgid "Graphics"
+msgstr "रेखाचित्रहरु"
+
+#: data/toc.xml.in.h:9 src/yelp-bookmarks.c:391
+msgid "Help Topics"
+msgstr "मद्दत बिषयहरु"
+
+#: data/toc.xml.in.h:10
+msgid "Internet"
+msgstr "इन्टरनेट"
+
+#: data/toc.xml.in.h:11
+msgid "KDE"
+msgstr "केडिइ"
+
+#: data/toc.xml.in.h:12
+msgid "Multimedia"
+msgstr "मल्टिमिडिया"
+
+#: data/toc.xml.in.h:13
+msgid "Office"
+msgstr "अफिस"
+
+#: data/toc.xml.in.h:14
+msgid "Other"
+msgstr "अरु"
+
+#: data/toc.xml.in.h:15
+msgid "Other Documentation"
+msgstr "अरु लेख्यपत्रीकरण"
+
+#: data/toc.xml.in.h:16
+msgid "Panel Applets"
+msgstr "प्यानल एप्लेट्स"
+
+#: data/toc.xml.in.h:17 data/ui/yelp.glade.h:10
+msgid "Preferences"
+msgstr "प्राथमिकताहरु"
+
+#: data/toc.xml.in.h:18
+msgid "Programming"
+msgstr "प्रोग्रामिङ"
+
+#: data/toc.xml.in.h:19
+msgid "Scientific"
+msgstr "वैज्ञानिक"
+
+#: data/toc.xml.in.h:20
+msgid "System Tools"
+msgstr "पद्धति उपकरणहरु"
+
+#: data/toc.xml.in.h:21
+msgid "X Applications"
+msgstr "एक्स अनुप्रयोग"
+
+#: data/ui/yelp.glade.h:1
+msgid "<b>Accessibility</b>"
+msgstr "<b>पहुँच</b>"
+
+#: data/ui/yelp.glade.h:2
+msgid "<b>Fonts</b>"
+msgstr "<b>फण्टहरु</b>"
+
+#: data/ui/yelp.glade.h:3
+msgid "<b>_Bookmarks:</b>"
+msgstr "<b>_पुस्तकचिनोहरु:</b>"
+
+#: data/ui/yelp.glade.h:4
+msgid "<b>_Title:</b>"
+msgstr "<b>_शिर्षक:</b>"
+
+#: data/ui/yelp.glade.h:5
+msgid "Add Bookmark"
+msgstr "पुस्तकचिनो जोड्नुस"
+
+#: data/ui/yelp.glade.h:6
+msgid "Bookmarks"
+msgstr "किताबचिनोहरु"
+
+#: data/ui/yelp.glade.h:7
+msgid "C_ase sensitive"
+msgstr "संवेदनशील अवस्था"
+
+#: data/ui/yelp.glade.h:8
+msgid "Find"
+msgstr "खोज्नुहोस्"
+
+#: data/ui/yelp.glade.h:9
+msgid "Open Location"
+msgstr "स्थान खोल्नुहोस"
+
+#: data/ui/yelp.glade.h:11
+msgid "Re_name"
+msgstr "नाम फेर्नुहोस"
+
+#: data/ui/yelp.glade.h:12
+msgid "_Browse with caret"
+msgstr "क्यारेटसँग हेर्नुहोस्"
+
+#: data/ui/yelp.glade.h:13
+msgid "_Find: "
+msgstr "खोज्नुहोस्"
+
+#: data/ui/yelp.glade.h:14
+msgid "_Fixed width:"
+msgstr "निश्चित चौडाइ"
+
+#: data/ui/yelp.glade.h:15
+msgid "_Location:"
+msgstr "स्थान"
+
+#: data/ui/yelp.glade.h:16
+msgid "_Next"
+msgstr "पछिल्लो"
+
+#: data/ui/yelp.glade.h:17
+msgid "_Previous"
+msgstr "अघिल्लो"
+
+#: data/ui/yelp.glade.h:18
+msgid "_Use system fonts"
+msgstr "पद्धति फण्ट प्रयोग गर्नुहोस"
+
+#: data/ui/yelp.glade.h:19
+msgid "_Variable width:"
+msgstr "अनिश्चित चौडाइ"
+
+#: data/ui/yelp.glade.h:20
+msgid "_Wrap around"
+msgstr "बेर्नुस वरिपरि"
+
+#: data/yelp.schemas.in.h:1
+msgid "Font for fixed text"
+msgstr "निश्चित पाठको फण्ट"
+
+#: data/yelp.schemas.in.h:2
+msgid "Font for text"
+msgstr "पाठको निम्ति फण्ट"
+
+#: data/yelp.schemas.in.h:3
+msgid "Font for text with fixed width."
+msgstr "निश्चित चौडाई भएको पाठको फण्ट"
+
+#: data/yelp.schemas.in.h:4
+msgid "Font for text with variable width."
+msgstr "अनिश्चित चौडाई भएको पाठको फण्ट"
+
+#: data/yelp.schemas.in.h:5
+msgid "Use a keyboard-controllable caret when viewing pages."
+msgstr "पृष्ठ हेर्नलाई की-बोर्ड नियन्त्रणयुक्त क्यारेट प्रयोग गर्नुहोस्"
+
+#: data/yelp.schemas.in.h:6
+msgid "Use caret"
+msgstr "क्यारेट प्रयोग गर"
+
+#: data/yelp.schemas.in.h:7
+msgid "Use system fonts"
+msgstr "पद्धति फण्ट प्रयोग गर्नुहोस"
+
+#: data/yelp.schemas.in.h:8
+msgid "Use the default fonts set for the system."
+msgstr "पद्धतिका पूर्व निर्धारित फण्टहरू प्रयोग गर्नुहोस"
+
+#: src/GNOME_Yelp.server.in.h:1 src/yelp-window.c:2169
+msgid "Yelp"
+msgstr "येल्प"
+
+#: src/GNOME_Yelp.server.in.h:2
+msgid "Yelp Factory"
+msgstr "येल्प उद्योग"
+
+#: src/yelp-bookmarks.c:155
+msgid "Open Bookmark in New Window"
+msgstr "नयाँ विन्डोमा पुस्तकचिनो खोल्नुहोस"
+
+#: src/yelp-bookmarks.c:159
+msgid "Rename Bookmark"
+msgstr "पुस्तकचिनो नाम फेर्नुस"
+
+#: src/yelp-bookmarks.c:163
+msgid "Remove Bookmark"
+msgstr "पुस्तकचिनो हटाउनुस"
+
+#: src/yelp-bookmarks.c:306 src/yelp-bookmarks.c:378
+#, c-format
+msgid "A bookmark titled <b>%s</b> already exists for this page."
+msgstr "यो पुस्तकचिनो शिर्षक <b>%s</b> पृष्ठमा पहिले नै छ"
+
+#: src/yelp-bookmarks.c:406
+msgid "Document Sections"
+msgstr "कागजात सेक्सन्स"
+
+#: src/yelp-db-pager.c:242
+#, c-format
+msgid ""
+"The file ‘%s’ could not be parsed. Either the file does not exist, or it is "
+"not well-formed XML."
+msgstr "यो फाइल ‘%s’ पार्सेड हुँदैन. कि त फाइल प्रवेश गर्दैन, अथवा यो मूर्त रुपमा छैन एक्स एम एल"
+
+#: src/yelp-db-pager.c:486
+msgid "Unknown Section"
+msgstr "अज्ञात सेक्सन"
+
+#: src/yelp-error.c:42 src/yelp-error.c:58
+msgid "An unknown error occured"
+msgstr "अज्ञात गल्ती निस्क्यो"
+
+#: src/yelp-error.c:46
+msgid "Could not load document"
+msgstr "कागजात लोड गर्न सकिएन"
+
+#: src/yelp-error.c:48
+msgid "Could not load section"
+msgstr "सेक्सन लोड गर्न सकिएन"
+
+#: src/yelp-error.c:50
+msgid "Could not read the table of contents"
+msgstr "तालिका परिमाण पढ्न सकिएन"
+
+#: src/yelp-error.c:52
+msgid "Unsupported Format"
+msgstr "असमर्पित बान्की"
+
+#: src/yelp-error.c:54
+msgid "Could not read document"
+msgstr "कागजात पढ्न सकिएन"
+
+#: src/yelp-error.c:56
+msgid "Could not process document"
+msgstr "कागजात प्रक्रिया मिलाउन सकिएन"
+
+#: src/yelp-error.c:66
+msgid "No information is available about the error."
+msgstr "गल्तीको कुनै सूचना उपलब्ध भएन"
+
+#: src/yelp-io-channel.c:98
+#, c-format
+msgid ""
+"The file ‘%s’ could not be read and decoded. The file may be compressed in "
+"an unsupported format."
+msgstr "फाइल ‘%s’ पढ्न र गुप्त राख्न सकिएन. फाइल गलत बान्कीमा दबेको हुनुपर्छ"
+
+#: src/yelp-main.c:95
+msgid "Define which cache directory to use"
+msgstr "कुन क्याचे डाइरेक्ट्रि प्रयोग गर्ने उल्लेख गर्नुहोस"
+
+#: src/yelp-main.c:129
+#, c-format
+msgid "Could not activate Yelp: '%s'"
+msgstr "येल्प खोल्न सकिएन: '%s'"
+
+#: src/yelp-main.c:148
+msgid "Could not open new window."
+msgstr "नयाँ विन्डो खोल्न सकिएन"
+
+#: src/yelp-main.c:325 yelp.desktop.in.in.h:2
+msgid "Help"
+msgstr "मद्दत"
+
+#: src/yelp-man-pager.c:164
+#, c-format
+msgid ""
+"The file ‘%s’ could not be parsed.  Either the file does not exist, or it is "
+"formatted incorrectly."
+msgstr "फाइल ‘%s’ पार्सेड हुँदैन.  कि त फाइल प्रवेश गर्दैन कि त यसको बान्की अशुद्व छ"
+
+#: src/yelp-pager.c:120
+msgid "Document Information"
+msgstr "कागजातको जानकारी"
+
+#: src/yelp-pager.c:121
+msgid "The YelpDocInfo struct of the document"
+msgstr "जब येल्प डक इन्फोले मिसिल संरचना गर्छ ।"
+
+#. TRANSLATORS:
+#. This is an image of the opening quote character used to watermark
+#. blockquote elements.  Different languages use different opening
+#. quote characters, so the icon name is translatable.  The name of
+#. the icon should be "yelp-watermark-blockquote-XXXX", where XXXX
+#. is the Unicode code point of the opening quote character.   For
+#. example, some languages use the double angle quotation mark, so
+#. those would use "yelp-watermark-blockquote-00AB".  However, the
+#. image is not automagically created.  Do not translate this to a
+#. value if there isn't a corresponding icon in yelp/data/icons.
+#. If you need an image created, contact the maintainers.
+#.
+#. Phew, now some notes on which character to use.  Languages that
+#. use guillemets (angle quotations) should use either 00AB or AABB,
+#. depending on whether the opening quotation is the left guillemet
+#. or the right guillemet.  Languages that use inverted comma style
+#. quotations should use 201C, 201D, or 201E.  Note that single
+#. quotation marks don't make very nice watermarks.  So if you use
+#. single quotes as your primary (outer) quotation marks, you should
+#. just use the corresponding double quote watermark.
+#.
+#: src/yelp-settings.c:153
+msgid "yelp-watermark-blockquote-201C"
+msgstr "येल्प-वाटरमार्क-ब्लक्वोट-२०१सि"
+
+#: src/yelp-toc-pager.c:268
+msgid "YelpTocPager: Pause count is negative."
+msgstr "येल्प टकपेजर: विराम गणना नकारात्मक ।"
+
+#: src/yelp-toc-pager.c:491
+#, c-format
+msgid "Could not load the OMF file '%s'."
+msgstr "ओएमएफ फाईल खोल्न सकिएन: '%s'"
+
+#: src/yelp-toc-pager.c:682
+#, c-format
+msgid "Read man page for %s"
+msgstr "मनुष्य पृष्ठ पढ्नुस %s"
+
+#: src/yelp-toc-pager.c:767
+#, c-format
+msgid ""
+"The table of contents could not be loaded. The file ‘%s’ is either missing "
+"or is not well-formed XML."
+msgstr "तालिका परिमाण लोड हुँदैन. फाइल '%s’ कि त हराएको छ वा सहि बान्कीमा छैन एक्स एम् एल"
+
+#: src/yelp-toc-pager.c:878
+#, c-format
+msgid ""
+"The table of contents could not be processed. The file ‘%s’ is either "
+"missing or is not a valid XSLT stylesheet."
+msgstr "तालिका परिमाणको प्रक्रिया मिल्दैन. फाइल ‘%s’ कि त हराएको छ वा सहि एक्स एस एल टि स्टाइलसिटमा छैन"
+
+#: src/yelp-toc-pager.c:1029 src/yelp-xslt-pager.c:365
+msgid "No href attribute found on yelp:document"
+msgstr "येल्प मिसिलमा हर्फ गुण भटिएन"
+
+#: src/yelp-toc-pager.c:1043 src/yelp-xslt-pager.c:381
+msgid "Out of memory"
+msgstr "स्मृतिक्षमता नपुग"
+
+#: src/yelp-toc-pager.c:1084
+msgid "Help Contents"
+msgstr "सहायताको विषय सुची"
+
+#: src/yelp-window.c:292
+msgid "_File"
+msgstr "फाईल"
+
+#: src/yelp-window.c:293
+msgid "_Edit"
+msgstr "सम्पादन गर्नु"
+
+#: src/yelp-window.c:294
+msgid "_Go"
+msgstr "_जानुस"
+
+#: src/yelp-window.c:295
+msgid "_Bookmarks"
+msgstr "_पुस्तकचिनोहरु"
+
+#: src/yelp-window.c:296
+msgid "_Help"
+msgstr "मद्दत"
+
+#: src/yelp-window.c:299
+msgid "_New Window"
+msgstr "नयाँ _विन्डो"
+
+#: src/yelp-window.c:304
+msgid "About This Document"
+msgstr "यो कागजातको बारेमा"
+
+#: src/yelp-window.c:309
+msgid "Open _Location"
+msgstr "स्थान खोल्नुहोस"
+
+#: src/yelp-window.c:314
+msgid "_Close Window"
+msgstr "विन्डो बन्द गर्नुहोस"
+
+#: src/yelp-window.c:320
+msgid "_Copy"
+msgstr "नक्कल गर्नुहोस"
+
+#: src/yelp-window.c:326
+msgid "_Select All"
+msgstr "सबै छान्नुस"
+
+#: src/yelp-window.c:331
+msgid "_Find..."
+msgstr "_खोज्नुस"
+
+#: src/yelp-window.c:336
+msgid "_Preferences"
+msgstr "प्राथमिकताहरु"
+
+#: src/yelp-window.c:341
+msgid "_Reload"
+msgstr "_फेरि लोड गर्नुहोस्"
+
+#: src/yelp-window.c:347
+msgid "_Back"
+msgstr "_पछाडि"
+
+#: src/yelp-window.c:349
+msgid "Show previous page in history"
+msgstr "इतिहासको अघिल्लो पृष्ठ देखाउनुस"
+
+#: src/yelp-window.c:352
+msgid "_Forward"
+msgstr "_अगाडि"
+
+#: src/yelp-window.c:354
+msgid "Show next page in history"
+msgstr "इतिहासको अर्को पृष्ठ देखाउनुस"
+
+#: src/yelp-window.c:357
+msgid "_Help Topics"
+msgstr "मद्दत शिर्षकहरु"
+
+#: src/yelp-window.c:359
+msgid "Go to the listing of help topics"
+msgstr "मद्दत शिर्षकहरुको सूचीमा जानुस"
+
+#: src/yelp-window.c:362
+msgid "_Previous Section"
+msgstr "अघिल्लो खण्ड"
+
+#: src/yelp-window.c:367
+msgid "_Next Section"
+msgstr "पछिल्लो खण्ड"
+
+#: src/yelp-window.c:372
+msgid "_Contents"
+msgstr "विषयवस्तुहरु"
+
+#: src/yelp-window.c:378
+msgid "_Add Bookmark"
+msgstr "पुस्तकचिनो जोड्नुस"
+
+#: src/yelp-window.c:383
+msgid "_Edit Bookmarks..."
+msgstr "पुस्तकचिनो मेटाउनुस..."
+
+#: src/yelp-window.c:389
+msgid "_Open Link"
+msgstr "संपर्क सूत्र खोल्नुहोस"
+
+#: src/yelp-window.c:394
+msgid "Open Link in _New Window"
+msgstr "नयाँ विन्डोमा  सम्पर्क(लिंक) खोल्नुहोस"
+
+#: src/yelp-window.c:399
+msgid "_Copy Link Address"
+msgstr "संपर्क ठेगानाको प्रतिलिपि निकाल्नुहोस"
+
+#: src/yelp-window.c:405
+msgid "_About"
+msgstr "_बारेमा"
+
+#: src/yelp-window.c:456
+msgid "Help Browser"
+msgstr "मद्दत ब्राउजर"
+
+#: src/yelp-window.c:687 src/yelp-window.c:820
+msgid "The Uniform Resource Identifier for the file is invalid."
+msgstr "युनिफर्म श्रोत परिचायक फाइलको लागि खारिज"
+
+#: src/yelp-window.c:699 src/yelp-window.c:815
+#, c-format
+msgid ""
+"The Uniform Resource Identifier ‘%s’ is invalid or does not point to an "
+"actual file."
+msgstr "युनिफर्म श्रोत परिचायक फाइलको लागि ‘%s’ खारिज वा सहि फाइलमा पर्दैन"
+
+#: src/yelp-window.c:775 src/yelp-window.c:1130
+msgid "Man pages are not supported in this version."
+msgstr "मनुष्य पृष्ठहरु यो संस्करणलाई सहारा गर्दैन"
+
+#: src/yelp-window.c:785 src/yelp-window.c:1121
+msgid "GNU info pages are not supported in this version"
+msgstr "जि एन यु सूचना यो संस्करणलाई सहारा दिँदैन"
+
+#: src/yelp-window.c:795
+msgid ""
+"SGML documents are no longer supported. Please ask the author of the "
+"document to convert to XML."
+msgstr "एस जि एम एल कागजातहरु धेरै समयसम्म सहारा दिँदैन. कृपया कागजातको लेखकलाई एक्स एम एल मा बदल्नको लागि सोध्नुस"
+
+#: src/yelp-window.c:1014
+msgid "Find:"
+msgstr "खोज्नुहोस्"
+
+#: src/yelp-window.c:1030
+msgid "Find _Next"
+msgstr "पछिल्लो खोज्नुस"
+
+#: src/yelp-window.c:1042
+msgid "Find _Previous"
+msgstr "अघिल्लो खोज्नुस"
+
+#: src/yelp-window.c:1147
+#, c-format
+msgid ""
+"A transformation context could not be created for the file ‘%s’. The format "
+"may not be supported."
+msgstr "रुपान्तर पाठ फाइल ‘%s’ को लागि निर्माण गर्न सकिँदैन. बान्कीले सहारा दिँदैन होला"
+
+#: src/yelp-window.c:1177 src/yelp-window.c:1601 src/yelp-window.c:1668
+#, c-format
+msgid ""
+"The section ‘%s’ does not exist in this document. If you were directed to "
+"this section from a Help button in an application, please report this to the "
+"maintainers of that application."
+msgstr "खण्ड ‘%s’ यो कागजातमा प्रवेश गर्दैन. यदि तपाई यो खण्डमा मद्दत बटनको सहयोगले अनुप्रयोगमा दर्शित हुनुहुन्छ भने, कृपया प्रतिपादनकर्तालाई यसको अनुप्रयोगको बारेमा रिपोर्ट दिनुस"
+
+#: src/yelp-window.c:1292
+#, c-format
+msgid ""
+"The file ‘%s’ could not be read.  This file might be missing, or you might "
+"not have permissions to read it."
+msgstr "फाइल ‘%s’ पढ्न सकिन्न.  यो फाइल हराएको हुनुपर्छ वा तपाईलाई पढ्ने अनुमति छैन"
+
+#: src/yelp-window.c:1336
+msgid "Loading..."
+msgstr "लोडिङ्ग..."
+
+#. Note to translators: put here your name (and address) so it
+#. * will show up in the "about" box
+#: src/yelp-window.c:2166
+msgid "translator-credits"
+msgstr "अनुवादक श्रेयहरु"
+
+#: src/yelp-window.c:2171
+msgid "A documentation browser and viewer for the Gnome Desktop."
+msgstr "लेख्यपत्रीकरण ब्राउजर र दर्शक जिनोमको डेक्सटपको लागि"
+
+#: src/yelp-xslt-pager.c:194
+#, c-format
+msgid ""
+"The file ‘%s’ could not be parsed. Either the file does not exist, or it is "
+"improperly formatted."
+msgstr "फाइल ‘%s’ पार्सेड हुँदैन. कि त फाइल प्रवेश गर्दैन, वा यसको बान्की राम्ररी भएको छैन"
+
+#: src/yelp-xslt-pager.c:215 src/yelp-xslt-pager.c:228
+#, c-format
+msgid ""
+"The document ‘%s’ could not be processed. The file ‘%s’ is either missing, "
+"or it is not a valid XSLT stylesheet."
+msgstr "कागजात ‘%s’ प्रकिया मिल्दैन. फाइल ‘%s’ कि त नपुग छ वा अमिल्दो एक्स एस एल टि सटाइलसिट छ"
+
+#: yelp.desktop.in.in.h:1
+msgid "Get help with GNOME"
+msgstr "जी-नोमको सहयोग लिनुहोस"
+

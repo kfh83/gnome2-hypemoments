@@ -1,0 +1,4 @@
+- HTTP 401 Support
+- Proxy support
+  - gnome-keyring support? (e-d-s should use this to query for passwords)
+

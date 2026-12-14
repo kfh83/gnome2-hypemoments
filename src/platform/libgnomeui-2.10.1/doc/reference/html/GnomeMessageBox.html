@@ -1,0 +1,151 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>GnomeMessageBox</title><meta name="generator" content="DocBook XSL Stylesheets V1.68.1"><link rel="start" href="index.html" title="GNOME UI Library Reference Manual"><link rel="up" href="deprecated.html" title="Deprecated modules"><link rel="prev" href="GnomeDialog.html" title="GnomeDialog"><link rel="next" href="GnomePropertyBox.html" title="GnomePropertyBox"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="ch01.html" title="GNOME UI Library (libgnomeui)"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="GnomeDialog.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="deprecated.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">GNOME UI Library Reference Manual</th><td><a accesskey="n" href="GnomePropertyBox.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="GnomeMessageBox"></a><div class="titlepage"></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">GnomeMessageBox</span></h2><p>GnomeMessageBox &#8212; Create standard message boxes.</p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+#include &lt;libgnomeui/libgnomeui.h&gt;
+
+
+#define     <a href="GnomeMessageBox.html#GNOME-MESSAGE-BOX-INFO:CAPS">GNOME_MESSAGE_BOX_INFO</a>
+#define     <a href="GnomeMessageBox.html#GNOME-MESSAGE-BOX-WARNING:CAPS">GNOME_MESSAGE_BOX_WARNING</a>
+#define     <a href="GnomeMessageBox.html#GNOME-MESSAGE-BOX-ERROR:CAPS">GNOME_MESSAGE_BOX_ERROR</a>
+#define     <a href="GnomeMessageBox.html#GNOME-MESSAGE-BOX-QUESTION:CAPS">GNOME_MESSAGE_BOX_QUESTION</a>
+#define     <a href="GnomeMessageBox.html#GNOME-MESSAGE-BOX-GENERIC:CAPS">GNOME_MESSAGE_BOX_GENERIC</a>
+            <a href="GnomeMessageBox.html#GnomeMessageBox-struct">GnomeMessageBox</a>;
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="GnomeMessageBox.html#gnome-message-box-new">gnome_message_box_new</a>           (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *message,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *message_box_type,
+                                             ...);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="GnomeMessageBox.html#gnome-message-box-newv">gnome_message_box_newv</a>          (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *message,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *message_box_type,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> **buttons);
+void        <a href="GnomeMessageBox.html#gnome-message-box-construct">gnome_message_box_construct</a>     (<a href="GnomeMessageBox.html" title="GnomeMessageBox">GnomeMessageBox</a> *messagebox,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *message,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *message_box_type,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> **buttons);
+
+
+</pre></div><div class="refsect1" lang="en"><a name="id2784562"></a><h2>Object Hierarchy</h2><pre class="synopsis">
+
+  <a
+href="../gobject/gobject-The-Base-Object-Type.html#GObject"
+>GObject</a>
+   +----<a
+href="../gtk/GtkObject.html"
+>GtkObject</a>
+         +----<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>
+               +----<a
+href="../gtk/GtkContainer.html"
+>GtkContainer</a>
+                     +----<a
+href="../gtk/GtkBin.html"
+>GtkBin</a>
+                           +----<a
+href="../gtk/GtkWindow.html"
+>GtkWindow</a>
+                                 +----<a href="GnomeDialog.html" title="GnomeDialog">GnomeDialog</a>
+                                       +----GnomeMessageBox
+</pre></div><div class="refsect1" lang="en"><a name="id2784625"></a><h2>Implemented Interfaces</h2><p>
+GnomeMessageBox implements
+ AtkImplementorIface.</p></div><div class="refsect1" lang="en"><a name="id2784643"></a><h2>Description</h2><p>
+
+</p></div><div class="refsect1" lang="en"><a name="id2784653"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2784659"></a><h3><a name="GNOME-MESSAGE-BOX-INFO:CAPS"></a>GNOME_MESSAGE_BOX_INFO</h3><a class="indexterm" name="id2784670"></a><pre class="programlisting">#define GNOME_MESSAGE_BOX_INFO      "info"
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_MESSAGE_BOX_INFO</code> is deprecated and should not be used in newly-written code.</p></div><p>
+A constant that can be passed to <a href="GnomeMessageBox.html#gnome-message-box-new"><code class="function">gnome_message_box_new()</code></a> to specify the type of
+message box to create.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2784710"></a><h3><a name="GNOME-MESSAGE-BOX-WARNING:CAPS"></a>GNOME_MESSAGE_BOX_WARNING</h3><a class="indexterm" name="id2784722"></a><pre class="programlisting">#define GNOME_MESSAGE_BOX_WARNING   "warning"
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_MESSAGE_BOX_WARNING</code> is deprecated and should not be used in newly-written code.</p></div><p>
+A constant that can be passed to <a href="GnomeMessageBox.html#gnome-message-box-new"><code class="function">gnome_message_box_new()</code></a> to specify the type of
+message box to create.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2784762"></a><h3><a name="GNOME-MESSAGE-BOX-ERROR:CAPS"></a>GNOME_MESSAGE_BOX_ERROR</h3><a class="indexterm" name="id2784774"></a><pre class="programlisting">#define GNOME_MESSAGE_BOX_ERROR     "error"
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_MESSAGE_BOX_ERROR</code> is deprecated and should not be used in newly-written code.</p></div><p>
+A constant that can be passed to <a href="GnomeMessageBox.html#gnome-message-box-new"><code class="function">gnome_message_box_new()</code></a> to specify the type of
+message box to create.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2784815"></a><h3><a name="GNOME-MESSAGE-BOX-QUESTION:CAPS"></a>GNOME_MESSAGE_BOX_QUESTION</h3><a class="indexterm" name="id2784827"></a><pre class="programlisting">#define GNOME_MESSAGE_BOX_QUESTION  "question"
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_MESSAGE_BOX_QUESTION</code> is deprecated and should not be used in newly-written code.</p></div><p>
+A constant that can be passed to <a href="GnomeMessageBox.html#gnome-message-box-new"><code class="function">gnome_message_box_new()</code></a> to specify the type of
+message box to create.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2784867"></a><h3><a name="GNOME-MESSAGE-BOX-GENERIC:CAPS"></a>GNOME_MESSAGE_BOX_GENERIC</h3><a class="indexterm" name="id2784879"></a><pre class="programlisting">#define GNOME_MESSAGE_BOX_GENERIC   "generic"
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GNOME_MESSAGE_BOX_GENERIC</code> is deprecated and should not be used in newly-written code.</p></div><p>
+A constant that can be passed to <a href="GnomeMessageBox.html#gnome-message-box-new"><code class="function">gnome_message_box_new()</code></a> to specify the type of
+message box to create.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2784919"></a><h3><a name="GnomeMessageBox-struct"></a>GnomeMessageBox</h3><a class="indexterm" name="id2784930"></a><pre class="programlisting">typedef struct {
+  GnomeDialog dialog;
+} GnomeMessageBox;
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GnomeMessageBox</code> is deprecated and should not be used in newly-written code.</p></div><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><a href="GnomeDialog.html" title="GnomeDialog">GnomeDialog</a> <em class="structfield"><code>dialog</code></em>;</span></td><td> A <a href="GnomeDialog.html" title="GnomeDialog"><span class="type">GnomeDialog</span></a> widget holding the contents of the message box.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2784994"></a><h3><a name="gnome-message-box-new"></a>gnome_message_box_new ()</h3><a class="indexterm" name="id2785004"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_message_box_new           (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *message,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *message_box_type,
+                                             ...);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_message_box_new</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Creates a dialog box of type <em class="parameter"><code>message_box_type</code></em> with <em class="parameter"><code>message</code></em>.  A number
+of buttons are inserted on it.  You can use the GNOME stock identifiers
+to create gnome-stock-buttons.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>message</code></em> :</span></td><td> The message to be displayed.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>message_box_type</code></em> :</span></td><td> The type of the message
+</td></tr><tr><td><span class="term"><em class="parameter"><code>...</code></em> :</span></td><td> A NULL terminated list of strings to use in each button.
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>a widget that has the dialog box.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2785130"></a><h3><a name="gnome-message-box-newv"></a>gnome_message_box_newv ()</h3><a class="indexterm" name="id2785140"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_message_box_newv          (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *message,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *message_box_type,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> **buttons);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_message_box_newv</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Creates a dialog box of type <em class="parameter"><code>message_box_type</code></em> with <em class="parameter"><code>message</code></em>.  A number
+of buttons are inserted on it, the messages come from the <em class="parameter"><code>buttons</code></em> array.
+You can use the GNOME stock identifiers to create gnome-stock-buttons.
+The buttons array can be NULL if you wish to add buttons yourself later.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>message</code></em> :</span></td><td> The message to be displayed.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>message_box_type</code></em> :</span></td><td> The type of the message
+</td></tr><tr><td><span class="term"><em class="parameter"><code>buttons</code></em> :</span></td><td> a NULL terminated array with the buttons to insert.
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>a widget that has the dialog box.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2785280"></a><h3><a name="gnome-message-box-construct"></a>gnome_message_box_construct ()</h3><a class="indexterm" name="id2785292"></a><pre class="programlisting">void        gnome_message_box_construct     (<a href="GnomeMessageBox.html" title="GnomeMessageBox">GnomeMessageBox</a> *messagebox,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *message,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *message_box_type,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> **buttons);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_message_box_construct</code> is deprecated and should not be used in newly-written code.</p></div><p>
+For language bindings or subclassing, from C use <a href="GnomeMessageBox.html#gnome-message-box-new"><span class="type">gnome_message_box_new</span></a> or
+<a href="GnomeMessageBox.html#gnome-message-box-newv"><span class="type">gnome_message_box_newv</span></a></p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>messagebox</code></em> :</span></td><td> The message box to construct
+</td></tr><tr><td><span class="term"><em class="parameter"><code>message</code></em> :</span></td><td> The message to be displayed.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>message_box_type</code></em> :</span></td><td> The type of the message
+</td></tr><tr><td><span class="term"><em class="parameter"><code>buttons</code></em> :</span></td><td> a NULL terminated array with the buttons to insert.
+</td></tr></tbody></table></div></div></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="GnomeDialog.html"><b>&lt;&lt; GnomeDialog</b></a></td><td align="right"><a accesskey="n" href="GnomePropertyBox.html"><b>GnomePropertyBox &gt;&gt;</b></a></td></tr></table></body></html>

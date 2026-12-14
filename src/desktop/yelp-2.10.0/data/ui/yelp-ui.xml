@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui>
+  <menubar>
+    <menu action="FileMenu">
+      <menuitem action="NewWindow"/>
+      <separator/>
+      <menuitem action="AboutDocument"/>
+      <separator/>
+      <menuitem action="CloseWindow"/>
+    </menu>
+    <menu action="EditMenu">
+      <menuitem action="Copy"/>
+      <menuitem action="SelectAll"/>
+      <separator/>
+      <menuitem action="Find"/>
+      <separator/>
+      <menuitem action="Preferences"/>
+    </menu>
+    <menu action="GoMenu">
+      <menuitem action="GoBack"/>
+      <menuitem action="GoForward"/>
+      <menuitem action="GoHome"/>
+      <separator/>
+      <menuitem action="GoPrevious"/>
+      <menuitem action="GoNext"/>
+      <menuitem action="GoContents"/>
+    </menu>
+    <menu action="BookmarksMenu">
+      <menuitem action="AddBookmark"/>
+      <menuitem action="EditBookmarks"/>
+      <separator/>
+      <placeholder name="BookmarksTOC"/>
+      <separator/>
+      <placeholder name="BookmarksDOC"/>
+    </menu>
+    <menu action="HelpMenu">
+      <menuitem action="About"/>
+    </menu>
+  </menubar>
+  <toolbar>
+    <toolitem action="GoBack"/>
+    <toolitem action="GoForward"/>
+    <separator/>
+    <toolitem action="GoHome"/>
+  </toolbar>
+  <popup>
+    <menuitem action="OpenLink"/>
+    <menuitem action="OpenLinkNewWindow"/>
+    <separator/>
+    <menuitem action="CopyLocation"/>
+  </popup>
+  <accelerator action="OpenLocation"/>
+  <accelerator action="Reload"/>
+</ui>

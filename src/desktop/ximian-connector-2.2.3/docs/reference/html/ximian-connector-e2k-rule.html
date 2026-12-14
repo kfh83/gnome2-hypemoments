@@ -1,0 +1,1460 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>E2kRule</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual">
+<link rel="up" href="ch06.html" title="libexchange vaporware API reference">
+<link rel="prev" href="ximian-connector-E2kRestriction-(vaporware).html" title="E2kRestriction (vaporware)">
+<meta name="generator" content="GTK-Doc V1.3 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="chapter" href="ch02.html" title="Implementation of Connector Features">
+<link rel="chapter" href="ch03.html" title="libexchange public API reference">
+<link rel="chapter" href="ch04.html" title="libexchange private API reference">
+<link rel="chapter" href="ch05.html" title="libxntlm API reference">
+<link rel="chapter" href="ch06.html" title="libexchange vaporware API reference">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="ximian-connector-E2kRestriction-(vaporware).html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch06.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual</th>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="ximian-connector-e2k-rule"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">E2kRule</span></h2>
+<p>E2kRule &#8212; Exchange server-side rules</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+            <a href="ximian-connector-e2k-rule.html#E2kRule">E2kRule</a>;
+            <a href="ximian-connector-e2k-rule.html#E2kRules">E2kRules</a>;
+enum        <a href="ximian-connector-e2k-rule.html#E2kRuleState">E2kRuleState</a>;
+
+<a href="ximian-connector-e2k-rule.html#E2kRules">E2kRules</a>*   <a href="ximian-connector-e2k-rule.html#e2k-rules-from-binary">e2k_rules_from_binary</a>           (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *rules_data);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a>* <a href="ximian-connector-e2k-rule.html#e2k-rules-to-binary">e2k_rules_to_binary</a>             (<a href="ximian-connector-e2k-rule.html#E2kRules">E2kRules</a> *rules);
+xmlDoc*     <a href="ximian-connector-e2k-rule.html#e2k-rules-to-xml">e2k_rules_to_xml</a>                (<a href="ximian-connector-e2k-rule.html#E2kRules">E2kRules</a> *rules);
+void        <a href="ximian-connector-e2k-rule.html#e2k-rules-free">e2k_rules_free</a>                  (<a href="ximian-connector-e2k-rule.html#E2kRules">E2kRules</a> *rules);
+void        <a href="ximian-connector-e2k-rule.html#e2k-rule-free">e2k_rule_free</a>                   (<a href="ximian-connector-e2k-rule.html#E2kRule">E2kRule</a> *rule);
+
+            <a href="ximian-connector-e2k-rule.html#E2kRuleProp">E2kRuleProp</a>;
+void        <a href="ximian-connector-e2k-rule.html#e2k-rule-prop-set">e2k_rule_prop_set</a>               (<a href="ximian-connector-e2k-rule.html#E2kRuleProp">E2kRuleProp</a> *prop,
+                                             const char *propname);
+            <a href="ximian-connector-e2k-rule.html#E2kPropValue">E2kPropValue</a>;
+void        <a href="ximian-connector-e2k-rule.html#e2k-rule-append-proptag">e2k_rule_append_proptag</a>         (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *ba,
+                                             <a href="ximian-connector-e2k-rule.html#E2kRuleProp">E2kRuleProp</a> *prop);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ximian-connector-e2k-rule.html#e2k-rule-extract-proptag">e2k_rule_extract_proptag</a>        (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> **ptr,
+                                             int *len,
+                                             <a href="ximian-connector-e2k-rule.html#E2kRuleProp">E2kRuleProp</a> *prop);
+void        <a href="ximian-connector-e2k-rule.html#e2k-rule-append-propvalue">e2k_rule_append_propvalue</a>       (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *ba,
+                                             <a href="ximian-connector-e2k-rule.html#E2kPropValue">E2kPropValue</a> *pv);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ximian-connector-e2k-rule.html#e2k-rule-extract-propvalue">e2k_rule_extract_propvalue</a>      (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> **ptr,
+                                             int *len,
+                                             <a href="ximian-connector-e2k-rule.html#E2kPropValue">E2kPropValue</a> *pv);
+void        <a href="ximian-connector-e2k-rule.html#e2k-rule-free-propvalue">e2k_rule_free_propvalue</a>         (<a href="ximian-connector-e2k-rule.html#E2kPropValue">E2kPropValue</a> *pv);
+
+void        <a href="ximian-connector-e2k-rule.html#e2k-rule-write-uint32">e2k_rule_write_uint32</a>           (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> *ptr,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a> val);
+void        <a href="ximian-connector-e2k-rule.html#e2k-rule-append-uint32">e2k_rule_append_uint32</a>          (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *ba,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a> val);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a>     <a href="ximian-connector-e2k-rule.html#e2k-rule-read-uint32">e2k_rule_read_uint32</a>            (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> *ptr);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ximian-connector-e2k-rule.html#e2k-rule-extract-uint32">e2k_rule_extract_uint32</a>         (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> **ptr,
+                                             int *len,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a> *val);
+void        <a href="ximian-connector-e2k-rule.html#e2k-rule-write-uint16">e2k_rule_write_uint16</a>           (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> *ptr,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint16"
+>guint16</a> val);
+void        <a href="ximian-connector-e2k-rule.html#e2k-rule-append-uint16">e2k_rule_append_uint16</a>          (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *ba,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint16"
+>guint16</a> val);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint16"
+>guint16</a>     <a href="ximian-connector-e2k-rule.html#e2k-rule-read-uint16">e2k_rule_read_uint16</a>            (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> *ptr);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ximian-connector-e2k-rule.html#e2k-rule-extract-uint16">e2k_rule_extract_uint16</a>         (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> **ptr,
+                                             int *len,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint16"
+>guint16</a> *val);
+void        <a href="ximian-connector-e2k-rule.html#e2k-rule-append-byte">e2k_rule_append_byte</a>            (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *ba,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> val);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ximian-connector-e2k-rule.html#e2k-rule-extract-byte">e2k_rule_extract_byte</a>           (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> **ptr,
+                                             int *len,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> *val);
+void        <a href="ximian-connector-e2k-rule.html#e2k-rule-append-string">e2k_rule_append_string</a>          (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *ba,
+                                             const char *str);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ximian-connector-e2k-rule.html#e2k-rule-extract-string">e2k_rule_extract_string</a>         (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> **ptr,
+                                             int *len,
+                                             char **str);
+void        <a href="ximian-connector-e2k-rule.html#e2k-rule-append-unicode">e2k_rule_append_unicode</a>         (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *ba,
+                                             const char *str);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ximian-connector-e2k-rule.html#e2k-rule-extract-unicode">e2k_rule_extract_unicode</a>        (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> **ptr,
+                                             int *len,
+                                             char **str);
+void        <a href="ximian-connector-e2k-rule.html#e2k-rule-append-binary">e2k_rule_append_binary</a>          (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *ba,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *data);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ximian-connector-e2k-rule.html#e2k-rule-extract-binary">e2k_rule_extract_binary</a>         (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> **ptr,
+                                             int *len,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> **data);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2598432"></a><h2>Description</h2>
+<p>
+e2k-rule contains functions for handling Exchange server-side rules.
+</p>
+<div class="note" style="margin-left: 0.5in; margin-right: 0.5in;">
+<h3 class="title">Note</h3>
+<p>
+This code is not heavily tested. It is possible that some of the
+information in this file about how server-side rules work is wrong.
+</p>
+</div>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2598451"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2598457"></a><h3>
+<a name="E2kRule"></a>E2kRule</h3>
+<a class="indexterm" name="id2598467"></a><pre class="programlisting">typedef struct {
+	char           *name;
+	guint32         sequence;
+	guint32         state;
+	guint32         user_flags;
+	guint32         level;
+	guint32         condition_lcid;
+	E2kRestriction *condition;
+	GPtrArray      *actions;
+	char           *provider;
+	GByteArray     *provider_data;
+} E2kRule;
+</pre>
+<p>
+A single server-side rule.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term">char&#160;*<em class="structfield"><code>name</code></em>;</span></td>
+<td>Name of the rule (UTF-8)
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a>&#160;<em class="structfield"><code>sequence</code></em>;</span></td>
+<td>The rule's sequence number. Lower sequence numbers are
+evaluated first. There may be gaps in rule numbering in a folder.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a>&#160;<em class="structfield"><code>state</code></em>;</span></td>
+<td>A combination of <a href="ximian-connector-e2k-rule.html#E2kRuleState"><span class="type">E2kRuleState</span></a> values
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a>&#160;<em class="structfield"><code>user_flags</code></em>;</span></td>
+<td>Always 0?
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a>&#160;<em class="structfield"><code>level</code></em>;</span></td>
+<td>Always 0?
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a>&#160;<em class="structfield"><code>condition_lcid</code></em>;</span></td>
+<td>Locale ID for <em class="parameter"><code>condition</code></em>. (Not clear what effect this
+has.)
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a>&#160;*<em class="structfield"><code>condition</code></em>;</span></td>
+<td>the condition that causes <em class="parameter"><code>actions</code></em> to be triggered
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Pointer-Arrays.html#GPtrArray"
+>GPtrArray</a>&#160;*<em class="structfield"><code>actions</code></em>;</span></td>
+<td>an array of <a href="ximian-connector-e2k-action.html#E2kAction"><span class="type">E2kAction</span></a> to take if <em class="parameter"><code>condition</code></em> is met
+</td>
+</tr>
+<tr>
+<td>
+<span class="term">char&#160;*<em class="structfield"><code>provider</code></em>;</span></td>
+<td>the rule provider that created this rule
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a>&#160;*<em class="structfield"><code>provider_data</code></em>;</span></td>
+<td>provider-specific data.
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2610640"></a><h3>
+<a name="E2kRules"></a>E2kRules</h3>
+<a class="indexterm" name="id2610649"></a><pre class="programlisting">typedef struct {
+	guint8     version;
+	guint32    codepage;
+	GPtrArray *rules;
+} E2kRules;
+</pre>
+<p>
+The complete list of rules for a folder.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a>&#160;<em class="structfield"><code>version</code></em>;</span></td>
+<td>Always 2?
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a>&#160;<em class="structfield"><code>codepage</code></em>;</span></td>
+<td>A Windows codepage. Always 1252 in my rules, though the
+strings seem to actually be Unicode-encoded rather than cp-1252...
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Pointer-Arrays.html#GPtrArray"
+>GPtrArray</a>&#160;*<em class="structfield"><code>rules</code></em>;</span></td>
+<td>an array of <a href="ximian-connector-e2k-rule.html#E2kRule"><span class="type">E2kRule</span></a>.
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2610742"></a><h3>
+<a name="E2kRuleState"></a>enum E2kRuleState</h3>
+<a class="indexterm" name="id2610752"></a><pre class="programlisting">typedef enum {
+	E2K_RULE_STATE_DISABLED          = 0x00,
+	E2K_RULE_STATE_ENABLED           = 0x01,
+	E2K_RULE_STATE_ERROR             = 0x02,
+	E2K_RULE_STATE_ONLY_WHEN_OOF     = 0x04,
+	E2K_RULE_STATE_KEEP_OOF_HISTORY  = 0x08,
+	E2K_RULE_STATE_EXIT_LEVEL        = 0x10,
+
+	E2K_RULE_STATE_CLEAR_OOF_HISTORY = 0x80000000
+} E2kRuleState;
+</pre>
+<p>
+Flags for a rule.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_RULE_STATE_DISABLED</code></span></td>
+<td>Rule is disabled (cannot be used with any
+other flags).
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_RULE_STATE_ENABLED</code></span></td>
+<td>Rule is enabled
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_RULE_STATE_ERROR</code></span></td>
+<td>?
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_RULE_STATE_ONLY_WHEN_OOF</code></span></td>
+<td>Rule only runs when user is Out of Office
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_RULE_STATE_KEEP_OOF_HISTORY</code></span></td>
+<td>? (presumably means "only trigger
+this rule once per user")
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_RULE_STATE_EXIT_LEVEL</code></span></td>
+<td>Skip further rule processing
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_RULE_STATE_CLEAR_OOF_HISTORY</code></span></td>
+<td>?
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2610886"></a><h3>
+<a name="e2k-rules-from-binary"></a>e2k_rules_from_binary ()</h3>
+<a class="indexterm" name="id2610895"></a><pre class="programlisting"><a href="ximian-connector-e2k-rule.html#E2kRules">E2kRules</a>*   e2k_rules_from_binary           (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *rules_data);</pre>
+<p>
+Extract rules from <em class="parameter"><code>rules_data</code></em> and returns them in an <a href="ximian-connector-e2k-rule.html#E2kRules"><span class="type">E2kRules</span></a>
+structure.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>rules_data</code></em>&#160;:</span></td>
+<td> binary-encoded rules data
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the rules, or <code class="literal">NULL</code> on error.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2610973"></a><h3>
+<a name="e2k-rules-to-binary"></a>e2k_rules_to_binary ()</h3>
+<a class="indexterm" name="id2610983"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a>* e2k_rules_to_binary             (<a href="ximian-connector-e2k-rule.html#E2kRules">E2kRules</a> *rules);</pre>
+<p>
+Encodes <em class="parameter"><code>rules</code></em> into binary form</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>rules</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-e2k-rule.html#E2kRules"><span class="type">E2kRules</span></a> structure
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the binary-encoded rules
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2611055"></a><h3>
+<a name="e2k-rules-to-xml"></a>e2k_rules_to_xml ()</h3>
+<a class="indexterm" name="id2611066"></a><pre class="programlisting">xmlDoc*     e2k_rules_to_xml                (<a href="ximian-connector-e2k-rule.html#E2kRules">E2kRules</a> *rules);</pre>
+<p>
+Encodes <em class="parameter"><code>rules</code></em> into an XML format like that used by the evolution
+filter code.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>rules</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-e2k-rule.html#E2kRules"><span class="type">E2kRules</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the XML rules
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2611140"></a><h3>
+<a name="e2k-rules-free"></a>e2k_rules_free ()</h3>
+<a class="indexterm" name="id2611150"></a><pre class="programlisting">void        e2k_rules_free                  (<a href="ximian-connector-e2k-rule.html#E2kRules">E2kRules</a> *rules);</pre>
+<p>
+Frees <em class="parameter"><code>rules</code></em> and the rules it contains</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>rules</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-e2k-rule.html#E2kRules"><span class="type">E2kRules</span></a> structure
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2611212"></a><h3>
+<a name="e2k-rule-free"></a>e2k_rule_free ()</h3>
+<a class="indexterm" name="id2611223"></a><pre class="programlisting">void        e2k_rule_free                   (<a href="ximian-connector-e2k-rule.html#E2kRule">E2kRule</a> *rule);</pre>
+<p>
+Frees <em class="parameter"><code>rule</code></em></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>rule</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-e2k-rule.html#E2kRule"><span class="type">E2kRule</span></a>
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2611284"></a><h3>
+<a name="E2kRuleProp"></a>E2kRuleProp</h3>
+<a class="indexterm" name="id2611294"></a><pre class="programlisting">typedef struct {
+	const char *name;
+	guint32     proptag;
+} E2kRuleProp;
+</pre>
+<p>
+A combination of a WebDAV property name and its corresponding MAPI
+proptag, so that different parts of the code can use which
+representation is more convenient.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term">const&#160;char&#160;*<em class="structfield"><code>name</code></em>;</span></td>
+<td>the property name
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a>&#160;<em class="structfield"><code>proptag</code></em>;</span></td>
+<td>the MAPI proptag (or 0 if <em class="parameter"><code>name</code></em> is not in the MAPI proptag namespace)
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2611367"></a><h3>
+<a name="e2k-rule-prop-set"></a>e2k_rule_prop_set ()</h3>
+<a class="indexterm" name="id2611377"></a><pre class="programlisting">void        e2k_rule_prop_set               (<a href="ximian-connector-e2k-rule.html#E2kRuleProp">E2kRuleProp</a> *prop,
+                                             const char *propname);</pre>
+<p>
+This is a convenience function to set both the <code class="literal">name</code> and <code class="literal">proptag</code>
+fields of <em class="parameter"><code>prop</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>prop</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-e2k-rule.html#E2kRuleProp"><span class="type">E2kRuleProp</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>propname</code></em>&#160;:</span></td>
+<td> a MAPI property name
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2611473"></a><h3>
+<a name="E2kPropValue"></a>E2kPropValue</h3>
+<a class="indexterm" name="id2611483"></a><pre class="programlisting">typedef struct {
+	E2kRuleProp  prop;
+	E2kPropType  type;
+	gpointer     value;
+} E2kPropValue;
+</pre>
+<p>
+A property/value pair.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><a href="ximian-connector-e2k-rule.html#E2kRuleProp">E2kRuleProp</a>&#160;<em class="structfield"><code>prop</code></em>;</span></td>
+<td>the property
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><a href="ximian-connector-E2kProperties.html#E2kPropType">E2kPropType</a>&#160;<em class="structfield"><code>type</code></em>;</span></td>
+<td>the type of <em class="parameter"><code>value</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a>&#160;<em class="structfield"><code>value</code></em>;</span></td>
+<td>the value
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2611573"></a><h3>
+<a name="e2k-rule-append-proptag"></a>e2k_rule_append_proptag ()</h3>
+<a class="indexterm" name="id2611582"></a><pre class="programlisting">void        e2k_rule_append_proptag         (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *ba,
+                                             <a href="ximian-connector-e2k-rule.html#E2kRuleProp">E2kRuleProp</a> *prop);</pre>
+<p>
+Appends a representation of <em class="parameter"><code>prop</code></em> to the rule in <em class="parameter"><code>ba</code></em></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ba</code></em>&#160;:</span></td>
+<td> a byte array containing a binary rule
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>prop</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-e2k-rule.html#E2kRuleProp"><span class="type">E2kRuleProp</span></a>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2611670"></a><h3>
+<a name="e2k-rule-extract-proptag"></a>e2k_rule_extract_proptag ()</h3>
+<a class="indexterm" name="id2611679"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e2k_rule_extract_proptag        (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> **ptr,
+                                             int *len,
+                                             <a href="ximian-connector-e2k-rule.html#E2kRuleProp">E2kRuleProp</a> *prop);</pre>
+<p>
+Reads a proptag from the rule at **<em class="parameter"><code>ptr</code></em> into *<em class="parameter"><code>prop</code></em> and updates
+*<em class="parameter"><code>ptr</code></em> and *<em class="parameter"><code>len</code></em> accordingly.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ptr</code></em>&#160;:</span></td>
+<td> pointer to a pointer into a binary rule
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>len</code></em>&#160;:</span></td>
+<td> pointer to the remaining length of *<em class="parameter"><code>ptr</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>prop</code></em>&#160;:</span></td>
+<td> poitner to an <a href="ximian-connector-e2k-rule.html#E2kRuleProp"><span class="type">E2kRuleProp</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> success or failure
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2611820"></a><h3>
+<a name="e2k-rule-append-propvalue"></a>e2k_rule_append_propvalue ()</h3>
+<a class="indexterm" name="id2611828"></a><pre class="programlisting">void        e2k_rule_append_propvalue       (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *ba,
+                                             <a href="ximian-connector-e2k-rule.html#E2kPropValue">E2kPropValue</a> *pv);</pre>
+<p>
+Appends a representation of <em class="parameter"><code>pv</code></em> (the proptag and its value) to the
+rule in <em class="parameter"><code>ba</code></em></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ba</code></em>&#160;:</span></td>
+<td> a byte array containing a binary rule
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>pv</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-e2k-rule.html#E2kPropValue"><span class="type">E2kPropValue</span></a>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2611918"></a><h3>
+<a name="e2k-rule-extract-propvalue"></a>e2k_rule_extract_propvalue ()</h3>
+<a class="indexterm" name="id2611927"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e2k_rule_extract_propvalue      (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> **ptr,
+                                             int *len,
+                                             <a href="ximian-connector-e2k-rule.html#E2kPropValue">E2kPropValue</a> *pv);</pre>
+<p>
+Reads a representation of an <a href="ximian-connector-e2k-rule.html#E2kPropValue"><span class="type">E2kPropValue</span></a> from the rule at **<em class="parameter"><code>ptr</code></em>
+into *<em class="parameter"><code>pv</code></em> and updates *<em class="parameter"><code>ptr</code></em> and *<em class="parameter"><code>len</code></em> accordingly.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ptr</code></em>&#160;:</span></td>
+<td> pointer to a pointer into a binary rule
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>len</code></em>&#160;:</span></td>
+<td> pointer to the remaining length of *<em class="parameter"><code>ptr</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>pv</code></em>&#160;:</span></td>
+<td> pointer to an <a href="ximian-connector-e2k-rule.html#E2kPropValue"><span class="type">E2kPropValue</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> success or failure
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2612074"></a><h3>
+<a name="e2k-rule-free-propvalue"></a>e2k_rule_free_propvalue ()</h3>
+<a class="indexterm" name="id2612083"></a><pre class="programlisting">void        e2k_rule_free_propvalue         (<a href="ximian-connector-e2k-rule.html#E2kPropValue">E2kPropValue</a> *pv);</pre>
+<p>
+Frees <em class="parameter"><code>pv</code></em></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>pv</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-e2k-rule.html#E2kPropValue"><span class="type">E2kPropValue</span></a>
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2612125"></a><h3>
+<a name="e2k-rule-write-uint32"></a>e2k_rule_write_uint32 ()</h3>
+<a class="indexterm" name="id2612134"></a><pre class="programlisting">void        e2k_rule_write_uint32           (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> *ptr,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a> val);</pre>
+<p>
+Writes <em class="parameter"><code>val</code></em> into the rule at <em class="parameter"><code>ptr</code></em></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ptr</code></em>&#160;:</span></td>
+<td> pointer into a binary rule
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>val</code></em>&#160;:</span></td>
+<td> a uint32 value
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2612206"></a><h3>
+<a name="e2k-rule-append-uint32"></a>e2k_rule_append_uint32 ()</h3>
+<a class="indexterm" name="id2612214"></a><pre class="programlisting">void        e2k_rule_append_uint32          (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *ba,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a> val);</pre>
+<p>
+Appends <em class="parameter"><code>val</code></em> to the rule in <em class="parameter"><code>ba</code></em></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ba</code></em>&#160;:</span></td>
+<td> a byte array containing a binary rule
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>val</code></em>&#160;:</span></td>
+<td> a uint32 value
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2612287"></a><h3>
+<a name="e2k-rule-read-uint32"></a>e2k_rule_read_uint32 ()</h3>
+<a class="indexterm" name="id2612295"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a>     e2k_rule_read_uint32            (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> *ptr);</pre>
+<p>
+Reads a uint32 value from the rule at <em class="parameter"><code>ptr</code></em></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ptr</code></em>&#160;:</span></td>
+<td> pointer into a binary rule
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the uint32 value
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2612354"></a><h3>
+<a name="e2k-rule-extract-uint32"></a>e2k_rule_extract_uint32 ()</h3>
+<a class="indexterm" name="id2612362"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e2k_rule_extract_uint32         (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> **ptr,
+                                             int *len,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint32"
+>guint32</a> *val);</pre>
+<p>
+Reads a uint32 value from the rule at **<em class="parameter"><code>ptr</code></em> into *<em class="parameter"><code>val</code></em> and updates
+*<em class="parameter"><code>ptr</code></em> and *<em class="parameter"><code>len</code></em> accordingly.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ptr</code></em>&#160;:</span></td>
+<td> pointer to a pointer into a binary rule
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>len</code></em>&#160;:</span></td>
+<td> pointer to the remaining length of *<em class="parameter"><code>ptr</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>val</code></em>&#160;:</span></td>
+<td> pointer to a uint32 value
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> success or failure
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2612482"></a><h3>
+<a name="e2k-rule-write-uint16"></a>e2k_rule_write_uint16 ()</h3>
+<a class="indexterm" name="id2612490"></a><pre class="programlisting">void        e2k_rule_write_uint16           (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> *ptr,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint16"
+>guint16</a> val);</pre>
+<p>
+Writes <em class="parameter"><code>val</code></em> into the rule at <em class="parameter"><code>ptr</code></em></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ptr</code></em>&#160;:</span></td>
+<td> pointer into a binary rule
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>val</code></em>&#160;:</span></td>
+<td> a uint16 value
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2612562"></a><h3>
+<a name="e2k-rule-append-uint16"></a>e2k_rule_append_uint16 ()</h3>
+<a class="indexterm" name="id2612570"></a><pre class="programlisting">void        e2k_rule_append_uint16          (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *ba,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint16"
+>guint16</a> val);</pre>
+<p>
+Appends <em class="parameter"><code>val</code></em> to the rule in <em class="parameter"><code>ba</code></em></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ba</code></em>&#160;:</span></td>
+<td> a byte array containing a binary rule
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>val</code></em>&#160;:</span></td>
+<td> a uint16 value
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2612643"></a><h3>
+<a name="e2k-rule-read-uint16"></a>e2k_rule_read_uint16 ()</h3>
+<a class="indexterm" name="id2612651"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint16"
+>guint16</a>     e2k_rule_read_uint16            (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> *ptr);</pre>
+<p>
+Reads a uint16 value from the rule at <em class="parameter"><code>ptr</code></em></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ptr</code></em>&#160;:</span></td>
+<td> pointer into a binary rule
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the uint16 value
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2612710"></a><h3>
+<a name="e2k-rule-extract-uint16"></a>e2k_rule_extract_uint16 ()</h3>
+<a class="indexterm" name="id2612718"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e2k_rule_extract_uint16         (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> **ptr,
+                                             int *len,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint16"
+>guint16</a> *val);</pre>
+<p>
+Reads a uint16 value from the rule at **<em class="parameter"><code>ptr</code></em> into *<em class="parameter"><code>val</code></em> and updates
+*<em class="parameter"><code>ptr</code></em> and *<em class="parameter"><code>len</code></em> accordingly.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ptr</code></em>&#160;:</span></td>
+<td> pointer to a pointer into a binary rule
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>len</code></em>&#160;:</span></td>
+<td> pointer to the remaining length of *<em class="parameter"><code>ptr</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>val</code></em>&#160;:</span></td>
+<td> pointer to a uint16 value
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> success or failure
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2612838"></a><h3>
+<a name="e2k-rule-append-byte"></a>e2k_rule_append_byte ()</h3>
+<a class="indexterm" name="id2612846"></a><pre class="programlisting">void        e2k_rule_append_byte            (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *ba,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> val);</pre>
+<p>
+Appends <em class="parameter"><code>val</code></em> to the rule in <em class="parameter"><code>ba</code></em></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ba</code></em>&#160;:</span></td>
+<td> a byte array containing a binary rule
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>val</code></em>&#160;:</span></td>
+<td> a byte value
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2612919"></a><h3>
+<a name="e2k-rule-extract-byte"></a>e2k_rule_extract_byte ()</h3>
+<a class="indexterm" name="id2612927"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e2k_rule_extract_byte           (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> **ptr,
+                                             int *len,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> *val);</pre>
+<p>
+Reads a byte value from the rule at **<em class="parameter"><code>ptr</code></em> into *<em class="parameter"><code>val</code></em> and updates
+*<em class="parameter"><code>ptr</code></em> and *<em class="parameter"><code>len</code></em> accordingly.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ptr</code></em>&#160;:</span></td>
+<td> pointer to a pointer into a binary rule
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>len</code></em>&#160;:</span></td>
+<td> pointer to the remaining length of *<em class="parameter"><code>ptr</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>val</code></em>&#160;:</span></td>
+<td> pointer to a byte value
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> success or failure
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2613047"></a><h3>
+<a name="e2k-rule-append-string"></a>e2k_rule_append_string ()</h3>
+<a class="indexterm" name="id2613055"></a><pre class="programlisting">void        e2k_rule_append_string          (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *ba,
+                                             const char *str);</pre>
+<p>
+Appends <em class="parameter"><code>str</code></em> to the rule in <em class="parameter"><code>ba</code></em></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ba</code></em>&#160;:</span></td>
+<td> a byte array containing a binary rule
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>str</code></em>&#160;:</span></td>
+<td> a (Windows) locale-encoded string
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2613128"></a><h3>
+<a name="e2k-rule-extract-string"></a>e2k_rule_extract_string ()</h3>
+<a class="indexterm" name="id2613136"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e2k_rule_extract_string         (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> **ptr,
+                                             int *len,
+                                             char **str);</pre>
+<p>
+Reads a (Windows) locale-encoded string from the rule at **<em class="parameter"><code>ptr</code></em>
+into *<em class="parameter"><code>str</code></em> and updates *<em class="parameter"><code>ptr</code></em> and *<em class="parameter"><code>len</code></em> accordingly.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ptr</code></em>&#160;:</span></td>
+<td> pointer to a pointer into a binary rule
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>len</code></em>&#160;:</span></td>
+<td> pointer to the remaining length of *<em class="parameter"><code>ptr</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>str</code></em>&#160;:</span></td>
+<td> pointer to a string pointer
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> success or failure
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2613257"></a><h3>
+<a name="e2k-rule-append-unicode"></a>e2k_rule_append_unicode ()</h3>
+<a class="indexterm" name="id2613265"></a><pre class="programlisting">void        e2k_rule_append_unicode         (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *ba,
+                                             const char *str);</pre>
+<p>
+Appends <em class="parameter"><code>str</code></em> to the rule in <em class="parameter"><code>ba</code></em></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ba</code></em>&#160;:</span></td>
+<td> a byte array containing a binary rule
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>str</code></em>&#160;:</span></td>
+<td> a UTF-8 string
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2613338"></a><h3>
+<a name="e2k-rule-extract-unicode"></a>e2k_rule_extract_unicode ()</h3>
+<a class="indexterm" name="id2613347"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e2k_rule_extract_unicode        (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> **ptr,
+                                             int *len,
+                                             char **str);</pre>
+<p>
+Reads a Unicode-encoded string from the rule at **<em class="parameter"><code>ptr</code></em> into *<em class="parameter"><code>str</code></em>
+and updates *<em class="parameter"><code>ptr</code></em> and *<em class="parameter"><code>len</code></em> accordingly.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ptr</code></em>&#160;:</span></td>
+<td> pointer to a pointer into a binary rule
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>len</code></em>&#160;:</span></td>
+<td> pointer to the remaining length of *<em class="parameter"><code>ptr</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>str</code></em>&#160;:</span></td>
+<td> pointer to a string pointer
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> success or failure
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2613467"></a><h3>
+<a name="e2k-rule-append-binary"></a>e2k_rule_append_binary ()</h3>
+<a class="indexterm" name="id2613475"></a><pre class="programlisting">void        e2k_rule_append_binary          (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *ba,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *data);</pre>
+<p>
+Appends <em class="parameter"><code>data</code></em> (with a 2-byte length prefix) to the rule in <em class="parameter"><code>ba</code></em></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ba</code></em>&#160;:</span></td>
+<td> a byte array containing a binary rule
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>data</code></em>&#160;:</span></td>
+<td> binary data
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2613549"></a><h3>
+<a name="e2k-rule-extract-binary"></a>e2k_rule_extract_binary ()</h3>
+<a class="indexterm" name="id2613557"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e2k_rule_extract_binary         (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> **ptr,
+                                             int *len,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> **data);</pre>
+<p>
+Reads binary data (preceded by a 2-byte length) from the rule at
+**<em class="parameter"><code>ptr</code></em> into *<em class="parameter"><code>data</code></em> and updates *<em class="parameter"><code>ptr</code></em> and *<em class="parameter"><code>len</code></em> accordingly.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ptr</code></em>&#160;:</span></td>
+<td> pointer to a pointer into a binary rule
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>len</code></em>&#160;:</span></td>
+<td> pointer to the remaining length of *<em class="parameter"><code>ptr</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>data</code></em>&#160;:</span></td>
+<td> pointer to a <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+><span class="type">GByteArray</span></a>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> success or failure
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2613685"></a><h2>See Also</h2>
+<p>
+<a href="ximian-connector-e2k-restriction.html#E2kRestriction"><span class="type">E2kRestriction</span></a>, <a href="ximian-connector-e2k-action.html#E2kAction"><span class="type">E2kAction</span></a>
+</p>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="ximian-connector-E2kRestriction-(vaporware).html"><b>&lt;&lt;&#160;E2kRestriction (vaporware)</b></a></td>
+<td align="right"></td>
+</tr></table>
+</body>
+</html>

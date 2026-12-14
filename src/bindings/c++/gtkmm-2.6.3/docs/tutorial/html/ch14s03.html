@@ -1,0 +1,106 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>Drawing Lines</title><meta name="generator" content="DocBook XSL Stylesheets V1.65.1"><link rel="home" href="index.html" title="Programming with gtkmm"><link rel="up" href="ch14.html" title="Chapter 14. The Drawing Area Widget"><link rel="previous" href="ch14s02.html" title="Drawing Pixels"><link rel="next" href="ch14s04.html" title="Drawing Rectangles and Polygons"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Drawing Lines</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="ch14s02.html">Prev</a> </td><th width="60%" align="center">Chapter 14. The Drawing Area Widget</th><td width="20%" align="right"> <a accesskey="n" href="ch14s04.html">Next</a></td></tr></table><hr></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="sec-drawing_lines"></a>Drawing Lines</h2></div></div><div></div></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2505020"></a>Example</h3></div></div><div></div></div><p>
+    Drawing lines is more interesting than just points, so here is a complete program:
+    </p><div class="figure"><a name="figure-drawingarea-lines"></a><p class="title"><b>Figure 14.1. Drawing Area - Lines</b></p><div class="screenshot"><div><img src="../figures/drawingarea_lines.png" alt="Drawing Area - Lines"></div></div></div><p><a href="../../../examples/book/drawingarea" target="_top">Source Code</a></p><p>File: myarea.h
+</p><pre class="programlisting">
+#ifndef GTKMM_EXAMPLE_MYAREA_H
+#define GTKMM_EXAMPLE_MYAREA_H
+
+#include &lt;gtkmm/drawingarea.h&gt;
+#include &lt;gdkmm/colormap.h&gt;
+#include &lt;gdkmm/window.h&gt;
+
+class MyArea : public Gtk::DrawingArea
+{
+public:
+  MyArea();
+  virtual ~MyArea();
+
+protected:
+  //Overridden default signal handlers:
+  virtual void on_realize();
+  virtual bool on_expose_event(GdkEventExpose* e);
+
+  Glib::RefPtr&lt;Gdk::GC&gt; gc_;
+  Gdk::Color blue_, red_;
+};
+
+#endif // GTKMM_EXAMPLE_MYAREA_H
+
+</pre><p>
+</p><p>File: myarea.cc
+</p><pre class="programlisting">
+#include "myarea.h"
+
+MyArea::MyArea()
+{
+  // get_window() would return 0 because the Gdk::Window has not yet been realized
+  // So we can only allocate the colors here - the rest will happen in on_realize().
+  Glib::RefPtr&lt;Gdk::Colormap&gt; colormap = get_default_colormap ();
+
+  blue_ = Gdk::Color("blue");
+  red_ = Gdk::Color("red");
+
+  colormap-&gt;alloc_color(blue_);
+  colormap-&gt;alloc_color(red_);
+}
+
+MyArea::~MyArea()
+{
+}
+
+void MyArea::on_realize()
+{
+  // We need to call the base on_realize()
+  Gtk::DrawingArea::on_realize();
+
+  // Now we can allocate any additional resources we need
+  Glib::RefPtr&lt;Gdk::Window&gt; window = get_window();
+  gc_ = Gdk::GC::create(window);
+  window-&gt;set_background(red_);
+  window-&gt;clear();
+  gc_-&gt;set_foreground(blue_);
+}
+
+bool MyArea::on_expose_event(GdkEventExpose* /* event */)
+{
+  // This is where we draw on the window
+  Glib::RefPtr&lt;Gdk::Window&gt; window = get_window();
+  window-&gt;clear();
+  window-&gt;draw_line(gc_, 1, 1, 100, 100);
+  return true;
+}
+
+</pre><p>
+</p><p>File: main.cc
+</p><pre class="programlisting">
+#include "myarea.h"
+#include &lt;gtkmm/main.h&gt;
+#include &lt;gtkmm/window.h&gt;
+
+int main(int argc, char** argv)
+{
+   Gtk::Main kit(argc, argv);
+
+   Gtk::Window win;
+
+   MyArea area;
+   win.add(area);
+   area.show();
+
+   Gtk::Main::run(win);
+
+   return 0;
+}
+
+</pre><p>
+</p><p>
+      This program contains two classes. The first is a subclass of <tt class="classname">Gtk::DrawingArea</tt> and contains an
+      <tt class="function">on_expose_event</tt> member function. This method is called whenever the image in the drawing
+      area needs to be redrawn.
+      The four additional arguments to <tt class="function">draw_line()</tt> (besides the graphics context as the first) are the
+      coordinates for the start and end of the line.
+    </p><p>
+      The <tt class="classname">TestWindow</tt> class contains a drawing area. When it is created, it creates a drawing area
+      of 50 pixels across by 50 pixels tall. If the window is resized, the graphic drawn is kept in the top left corner of the
+      larger window. The drawing area is created with a default grey background.
+    </p></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ch14s02.html">Prev</a> </td><td width="20%" align="center"><a accesskey="u" href="ch14.html">Up</a></td><td width="40%" align="right"> <a accesskey="n" href="ch14s04.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Drawing Pixels </td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top"> Drawing Rectangles and Polygons</td></tr></table></div></body></html>

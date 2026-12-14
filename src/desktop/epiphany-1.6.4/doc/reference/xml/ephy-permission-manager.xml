@@ -1,0 +1,269 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="epiphany-EphyPermissionManager">
+<refmeta>
+<refentrytitle>EphyPermissionManager</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>EPIPHANY Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>EphyPermissionManager</refname><refpurpose>Sets webpages' cookie, image and popup permissions.</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+            <link linkend="EphyPermissionInfo">EphyPermissionInfo</link>;
+enum        <link linkend="EphyPermission">EphyPermission</link>;
+<link linkend="void">void</link>        <link linkend="ephy-permission-info-free">ephy_permission_info_free</link>       (<link linkend="EphyPermissionInfo">EphyPermissionInfo</link> *info);
+<link linkend="void">void</link>        <link linkend="ephy-permission-manager-add">ephy_permission_manager_add</link>     (<link linkend="EphyPermissionManager">EphyPermissionManager</link> *manager,
+                                             const <link linkend="char">char</link> *host,
+                                             const <link linkend="char">char</link> *type,
+                                             <link linkend="EphyPermission">EphyPermission</link> permission);
+<link linkend="void">void</link>        <link linkend="ephy-permission-manager-remove">ephy_permission_manager_remove</link>  (<link linkend="EphyPermissionManager">EphyPermissionManager</link> *manager,
+                                             const <link linkend="char">char</link> *host,
+                                             const <link linkend="char">char</link> *type);
+<link linkend="void">void</link>        <link linkend="ephy-permission-manager-clear">ephy_permission_manager_clear</link>   (<link linkend="EphyPermissionManager">EphyPermissionManager</link> *manager);
+<link linkend="EphyPermission">EphyPermission</link> <link linkend="ephy-permission-manager-test">ephy_permission_manager_test</link> (<link linkend="EphyPermissionManager">EphyPermissionManager</link> *manager,
+                                             const <link linkend="char">char</link> *host,
+                                             const <link linkend="char">char</link> *type);
+<link linkend="GList">GList</link>*      <link linkend="ephy-permission-manager-list">ephy_permission_manager_list</link>    (<link linkend="EphyPermissionManager">EphyPermissionManager</link> *manager,
+                                             const <link linkend="char">char</link> *type);
+
+</synopsis>
+</refsynopsisdiv>
+
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+The <link linkend="EphyPermissionManager"><type>EphyPermissionManager</type></link> keeps a list of websites and their permissions. For
+example, the user may want a certain website to display images but block
+cookies and popup windows; this could correspond to three entries in the
+<link linkend="EphyPermissionManager"><type>EphyPermissionManager</type></link>.
+</para>
+<para>
+Use <link linkend="ephy-permission-manager-add"><function>ephy_permission_manager_add()</function></link> to set permissions for a website,
+<link linkend="ephy-permission-manager-remove"><function>ephy_permission_manager_remove()</function></link> to remove the permissions, and
+<link linkend="ephy-permission-manager-test"><function>ephy_permission_manager_test()</function></link> to test them. Note that
+<link linkend="ephy-permission-manager-test"><function>ephy_permission_manager_test()</function></link> may return <literal>EPHY_PERMISSION_DEFAULT</literal>, which
+means the caller might need to find the default permission some other way.
+</para>
+<para>
+The <link linkend="EphyPermissionManager"><type>EphyPermissionManager</type></link> stores a list of site-specific permissions, but not
+defaults. For popups, the default permission is determined by the GConf key
+/apps/epiphany/web/allow_popups, which in turn determines Mozilla's
+dom.disable_open_during_load preference. For cookies, the GConf key
+/apps/epiphany/web/cookie_accept determines Mozilla's
+network.cookie.cookieBehavior preference. For images, the default is determined
+by Mozilla's network.image.imageBehavior preference.
+</para>
+<para>
+The predefined permission types are EPT_COOKIE ("cookie"), EPT_IMAGE ("image")
+and EPT_POPUP ("popup"). You can also make up your own type string.
+</para>
+<para>
+Though the word &quot;host&quot; is used in many function descriptions, Mozilla
+does not act as one would expect. Always pass a URL to any functions which
+need have a &quot;host&quot; parameter. However, the &quot;host&quot; in an
+<link linkend="EphyPermissionInfo"><type>EphyPermissionInfo</type></link> is a simple DNS hostname.
+</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="EphyPermissionInfo"/>EphyPermissionInfo</title>
+<indexterm><primary>EphyPermissionInfo</primary></indexterm><programlisting>typedef struct {
+	char *host;
+	GQuark qtype;
+	EphyPermission permission;
+} EphyPermissionInfo;
+</programlisting>
+<para>
+Details a specific permission of a specific website.
+</para><variablelist role="struct">
+<varlistentry>
+<term><link linkend="char">char</link>&nbsp;*<structfield>host</structfield>;</term>
+<listitem><simpara>The hostname of the website to which this permission applies.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="GQuark">GQuark</link>&nbsp;<structfield>qtype</structfield>;</term>
+<listitem><simpara>
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="EphyPermission">EphyPermission</link>&nbsp;<structfield>permission</structfield>;</term>
+<listitem><simpara>An <link linkend="EphyPermission"><type>EphyPermission</type></link> (either allow or deny).
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="EphyPermission"/>enum EphyPermission</title>
+<indexterm><primary>EphyPermission</primary></indexterm><programlisting>typedef enum
+{
+	EPHY_PERMISSION_ALLOWED,
+	EPHY_PERMISSION_DENIED,
+	EPHY_PERMISSION_DEFAULT
+} EphyPermission;
+</programlisting>
+<para>
+Determines whether the website is allowed or denied access.
+</para><variablelist role="enum">
+<varlistentry>
+<term><literal>EPHY_PERMISSION_ALLOWED</literal></term>
+<listitem><simpara>
+	The website is unconditionally allowed to perform the desired action.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>EPHY_PERMISSION_DENIED</literal></term>
+<listitem><simpara>
+	The website is unconditionally denied to perform the desired action.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>EPHY_PERMISSION_DEFAULT</literal></term>
+<listitem><simpara>
+	The user has not set a preference for this particular website; the
+	caller should therefore fall back to default settings.
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-permission-info-free"/>ephy_permission_info_free ()</title>
+<indexterm><primary>ephy_permission_info_free</primary></indexterm><programlisting><link linkend="void">void</link>        ephy_permission_info_free       (<link linkend="EphyPermissionInfo">EphyPermissionInfo</link> *info);</programlisting>
+<para>
+Frees <parameter>info</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>info</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyPermissionInfo"><type>EphyPermissionInfo</type></link>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-permission-manager-add"/>ephy_permission_manager_add ()</title>
+<indexterm><primary>ephy_permission_manager_add</primary></indexterm><programlisting><link linkend="void">void</link>        ephy_permission_manager_add     (<link linkend="EphyPermissionManager">EphyPermissionManager</link> *manager,
+                                             const <link linkend="char">char</link> *host,
+                                             const <link linkend="char">char</link> *type,
+                                             <link linkend="EphyPermission">EphyPermission</link> permission);</programlisting>
+<para>
+Adds the specified permission to the permissions database.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>manager</parameter>&nbsp;:</term>
+<listitem><simpara> the <link linkend="EphyPermissionManager"><type>EphyPermissionManager</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>host</parameter>&nbsp;:</term>
+<listitem><simpara> a website URL
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>type</parameter>&nbsp;:</term>
+<listitem><simpara> a string to identify the type of the permission
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>permission</parameter>&nbsp;:</term>
+<listitem><simpara> either <literal>EPHY_PERMISSION_ALLOWED</literal> or <literal>EPHY_PERMISSION_DENIED</literal>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-permission-manager-remove"/>ephy_permission_manager_remove ()</title>
+<indexterm><primary>ephy_permission_manager_remove</primary></indexterm><programlisting><link linkend="void">void</link>        ephy_permission_manager_remove  (<link linkend="EphyPermissionManager">EphyPermissionManager</link> *manager,
+                                             const <link linkend="char">char</link> *host,
+                                             const <link linkend="char">char</link> *type);</programlisting>
+<para>
+Removes the specified permission from the permissions database. This implies
+that the browser should use defaults when next visiting the specified
+<parameter>host</parameter>'s web pages.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>manager</parameter>&nbsp;:</term>
+<listitem><simpara> the <link linkend="EphyPermissionManager"><type>EphyPermissionManager</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>host</parameter>&nbsp;:</term>
+<listitem><simpara> a website URL
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>type</parameter>&nbsp;:</term>
+<listitem><simpara> a string to identify the type of the permission
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-permission-manager-clear"/>ephy_permission_manager_clear ()</title>
+<indexterm><primary>ephy_permission_manager_clear</primary></indexterm><programlisting><link linkend="void">void</link>        ephy_permission_manager_clear   (<link linkend="EphyPermissionManager">EphyPermissionManager</link> *manager);</programlisting>
+<para>
+Clears the permissions database. This cannot be undone.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>manager</parameter>&nbsp;:</term>
+<listitem><simpara> the <link linkend="EphyPermissionManager"><type>EphyPermissionManager</type></link>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-permission-manager-test"/>ephy_permission_manager_test ()</title>
+<indexterm><primary>ephy_permission_manager_test</primary></indexterm><programlisting><link linkend="EphyPermission">EphyPermission</link> ephy_permission_manager_test (<link linkend="EphyPermissionManager">EphyPermissionManager</link> *manager,
+                                             const <link linkend="char">char</link> *host,
+                                             const <link linkend="char">char</link> *type);</programlisting>
+<para>
+Retrieves an <link linkend="EphyPermissionType"><type>EphyPermissionType</type></link> from the permissions database. If there is
+no entry for this <parameter>type</parameter> and <parameter>host</parameter>, it will return <literal>EPHY_PERMISSION_DEFAULT</literal>.
+In that case, the caller may need to determine the appropriate default
+behavior.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>manager</parameter>&nbsp;:</term>
+<listitem><simpara> the <link linkend="EphyPermissionManager"><type>EphyPermissionManager</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>host</parameter>&nbsp;:</term>
+<listitem><simpara> a website URL
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>type</parameter>&nbsp;:</term>
+<listitem><simpara> a string to identify the type of the permission
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the permission of type <link linkend="EphyPermission"><type>EphyPermission</type></link>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-permission-manager-list"/>ephy_permission_manager_list ()</title>
+<indexterm><primary>ephy_permission_manager_list</primary></indexterm><programlisting><link linkend="GList">GList</link>*      ephy_permission_manager_list    (<link linkend="EphyPermissionManager">EphyPermissionManager</link> *manager,
+                                             const <link linkend="char">char</link> *type);</programlisting>
+<para>
+Lists all permission entries of type <parameter>type</parameter> in the permissions database, each
+as its own <link linkend="EphyPermissionInfo"><type>EphyPermissionInfo</type></link>. These entries must be freed using
+<link linkend="ephy-permission-info-free"><function>ephy_permission_info_free()</function></link>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>manager</parameter>&nbsp;:</term>
+<listitem><simpara> the <link linkend="EphyPermissionManager"><type>EphyPermissionManager</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>type</parameter>&nbsp;:</term>
+<listitem><simpara> a string to identify the type of the permission
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the list of permission database entries
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+
+
+
+</refentry>

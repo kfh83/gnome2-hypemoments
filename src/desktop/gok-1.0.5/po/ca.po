@@ -1,0 +1,2330 @@
+# Catalan translation of Gok.
+# Copyright © 2002, 2003, 2004, 2005 Free Software Foundation, Inc.
+# This file is distributed under the same license as the gok package.
+# David Villen <villen@arrakis.es>, 2002.
+# Jordi Mallach <jordi@sindominio.net>, 2003, 2004.
+# Josep Puigdemont <josep@imatge-sintetica.com>, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gok\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-03-01 10:26+0100\n"
+"PO-Revision-Date: 2005-03-22 00:58+0100\n"
+"Last-Translator: Jordi Mallach <jordi@sindominio.net>\n"
+"Language-Team: Catalan <tradgnome@softcatala.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../automatic-scanning.xml.in.h:1 ../direct-selection.xml.in.h:1
+#: ../dwell-selection.xml.in.h:1 ../inverse-scanning.xml.in.h:1
+#: ../singlekey-inverse-scanning.xml.in.h:1 ../directed.xml.in.h:1
+msgid "(100s of a second)"
+msgstr "(centèsimes de segon)"
+
+#: ../automatic-scanning.xml.in.h:2 ../main.kbd.in.h:1
+msgid "Activate"
+msgstr "Activa"
+
+#: ../automatic-scanning.xml.in.h:3 ../direct-selection.xml.in.h:2
+#: ../dwell-selection.xml.in.h:2 ../inverse-scanning.xml.in.h:2
+#: ../singlekey-automatic-scanning.xml.in.h:1
+#: ../singlekey-inverse-scanning.xml.in.h:2 ../directed.xml.in.h:3
+msgid "Activate:"
+msgstr "Activa:"
+
+#: ../automatic-scanning.xml.in.h:4 ../direct-selection.xml.in.h:3
+#: ../dwell-selection.xml.in.h:3 ../inverse-scanning.xml.in.h:3
+#: ../singlekey-automatic-scanning.xml.in.h:2
+#: ../singlekey-inverse-scanning.xml.in.h:3 ../directed.xml.in.h:4
+msgid "Activation:"
+msgstr "Activació:"
+
+#: ../automatic-scanning.xml.in.h:5 ../direct-selection.xml.in.h:4
+#: ../dwell-selection.xml.in.h:4 ../inverse-scanning.xml.in.h:4
+msgid "Auto Repeat On"
+msgstr "Autorepetició Activada"
+
+#: ../automatic-scanning.xml.in.h:6 ../direct-selection.xml.in.h:5
+#: ../dwell-selection.xml.in.h:5 ../inverse-scanning.xml.in.h:5
+msgid "Auto Repeat Rate:"
+msgstr "Velocitat d'autorepetició"
+
+#. User interface for the access method
+#: ../automatic-scanning.xml.in.h:8
+msgid "Automatic Scanning"
+msgstr "S'està escanejant automàticament"
+
+#: ../automatic-scanning.xml.in.h:9 ../singlekey-automatic-scanning.xml.in.h:3
+msgid "Autostart (starts automatically)"
+msgstr "Inici automàtic"
+
+#: ../automatic-scanning.xml.in.h:10 ../inverse-scanning.xml.in.h:6
+#: ../singlekey-automatic-scanning.xml.in.h:4
+#: ../singlekey-inverse-scanning.xml.in.h:4
+msgid "Bottom/Top"
+msgstr "Inferior/Superior"
+
+#: ../automatic-scanning.xml.in.h:11 ../inverse-scanning.xml.in.h:7
+msgid "Continuous Cycle On"
+msgstr "Cicle continu habilitat"
+
+#: ../automatic-scanning.xml.in.h:12 ../inverse-scanning.xml.in.h:8
+#: ../singlekey-automatic-scanning.xml.in.h:5
+#: ../singlekey-inverse-scanning.xml.in.h:5
+msgid "Cycles Before Stopping:"
+msgstr "Cicles abans d'aturar-se:"
+
+#: ../automatic-scanning.xml.in.h:13 ../direct-selection.xml.in.h:7
+#: ../dwell-selection.xml.in.h:7 ../gok.glade2.h:69
+#: ../inverse-scanning.xml.in.h:9 ../singlekey-automatic-scanning.xml.in.h:6
+#: ../singlekey-inverse-scanning.xml.in.h:6 ../directed.xml.in.h:6
+msgid "Feedback"
+msgstr "Retroacció"
+
+# FIXME (josep)
+#: ../automatic-scanning.xml.in.h:14
+msgid "Feedback Activation"
+msgstr "Activació de la retroacció"
+
+#: ../automatic-scanning.xml.in.h:15
+msgid "Feedback Movement"
+msgstr "Moviment de la retroacció"
+
+#: ../automatic-scanning.xml.in.h:16
+#: ../singlekey-automatic-scanning.xml.in.h:9
+msgid "Initial Delay:"
+msgstr "Retard inicial:"
+
+#: ../automatic-scanning.xml.in.h:17 ../inverse-scanning.xml.in.h:13
+#: ../singlekey-automatic-scanning.xml.in.h:10
+#: ../singlekey-inverse-scanning.xml.in.h:9
+msgid "Left/Right"
+msgstr "Esquerre/Dreta"
+
+#: ../automatic-scanning.xml.in.h:18 ../direct-selection.xml.in.h:11
+#: ../dwell-selection.xml.in.h:11 ../inverse-scanning.xml.in.h:14
+#: ../singlekey-automatic-scanning.xml.in.h:11
+#: ../singlekey-inverse-scanning.xml.in.h:10 ../directed.xml.in.h:9
+msgid "Movement:"
+msgstr "Moviment:"
+
+#: ../automatic-scanning.xml.in.h:19 ../direct-selection.xml.in.h:12
+#: ../dwell-selection.xml.in.h:12 ../inverse-scanning.xml.in.h:15
+#: ../singlekey-automatic-scanning.xml.in.h:12
+#: ../singlekey-inverse-scanning.xml.in.h:11 ../directed.xml.in.h:10
+msgid "Operation"
+msgstr "Operació"
+
+#: ../automatic-scanning.xml.in.h:20 ../direct-selection.xml.in.h:13
+#: ../inverse-scanning.xml.in.h:16 ../singlekey-automatic-scanning.xml.in.h:13
+#: ../singlekey-inverse-scanning.xml.in.h:12 ../directed.xml.in.h:11
+msgid "Options"
+msgstr "Opcions"
+
+#: ../automatic-scanning.xml.in.h:21
+#: ../singlekey-automatic-scanning.xml.in.h:14
+msgid ""
+"Press a switch to start scanning.  Press another switch or the same switch "
+"again to select."
+msgstr ""
+"Premeu un commutador per començar a escanejar. Premeu un altre commutador o "
+"un altre cop el mateix per a seleccionar."
+
+#: ../automatic-scanning.xml.in.h:22
+#: ../singlekey-automatic-scanning.xml.in.h:15
+msgid "Press switch to start"
+msgstr "Premeu un commutador per a començar"
+
+#: ../automatic-scanning.xml.in.h:23 ../inverse-scanning.xml.in.h:18
+#: ../singlekey-automatic-scanning.xml.in.h:16
+#: ../singlekey-inverse-scanning.xml.in.h:14
+msgid "Right/Left"
+msgstr "Dreta/Esquerre"
+
+#: ../automatic-scanning.xml.in.h:24 ../inverse-scanning.xml.in.h:19
+#: ../singlekey-automatic-scanning.xml.in.h:17
+#: ../singlekey-inverse-scanning.xml.in.h:15 ../directed.xml.in.h:13
+msgid "Scan Delay:"
+msgstr "Retard de l'escaneig:"
+
+#: ../automatic-scanning.xml.in.h:25 ../inverse-scanning.xml.in.h:20
+#: ../singlekey-automatic-scanning.xml.in.h:18
+#: ../singlekey-inverse-scanning.xml.in.h:16 ../directed.xml.in.h:14
+msgid "Scan Speed:"
+msgstr "Velocitat d'escaneig:"
+
+#: ../automatic-scanning.xml.in.h:26
+#: ../singlekey-automatic-scanning.xml.in.h:19
+#: ../singlekey-inverse-scanning.xml.in.h:18
+msgid "Scanning Direction:"
+msgstr "Direcció d'escaneig:"
+
+#: ../automatic-scanning.xml.in.h:27
+msgid "Start Scanning"
+msgstr "Comença l'escaneig"
+
+#: ../automatic-scanning.xml.in.h:28
+#: ../singlekey-automatic-scanning.xml.in.h:23
+msgid "Start scanning:"
+msgstr "Comença l'escaneig:"
+
+#: ../automatic-scanning.xml.in.h:29 ../inverse-scanning.xml.in.h:22
+#: ../singlekey-automatic-scanning.xml.in.h:24
+#: ../singlekey-inverse-scanning.xml.in.h:20
+msgid "Top/Bottom"
+msgstr "Superior/Inferior"
+
+#: ../automatic-scanning.xml.in.h:30 ../inverse-scanning.xml.in.h:23
+#: ../singlekey-inverse-scanning.xml.in.h:21 ../directed.xml.in.h:17
+msgid "Wrap Rows/Columns"
+msgstr "Ajusta les files/columnes"
+
+#: ../automatic-scanning.xml.in.h:31
+msgid "feedbackmovement"
+msgstr "moviment de retroacció"
+
+#: ../automatic-scanning.xml.in.h:32
+msgid "feedbackselection"
+msgstr "selecció de retroacció"
+
+#: ../direct-selection.xml.in.h:6
+msgid "Direct Selection"
+msgstr "Selecció directa"
+
+#: ../direct-selection.xml.in.h:8 ../dwell-selection.xml.in.h:8
+#: ../inverse-scanning.xml.in.h:10 ../singlekey-automatic-scanning.xml.in.h:7
+#: ../singlekey-inverse-scanning.xml.in.h:7
+msgid "Feedback Activation:"
+msgstr "Activació de la retroacció:"
+
+#: ../direct-selection.xml.in.h:9 ../dwell-selection.xml.in.h:9
+#: ../inverse-scanning.xml.in.h:11 ../singlekey-automatic-scanning.xml.in.h:8
+#: ../singlekey-inverse-scanning.xml.in.h:8 ../directed.xml.in.h:7
+msgid "Feedback Movement:"
+msgstr "Moviment de la retroacció:"
+
+#: ../direct-selection.xml.in.h:10
+msgid "Move the mouse pointer to highlight a key.  Press a switch to select."
+msgstr ""
+"Moveu el punter del ratolí per ressaltar una tecla. Premeu un commutador per "
+"seleccionar."
+
+#: ../direct-selection.xml.in.h:14 ../dwell-selection.xml.in.h:13
+#: ../directed.xml.in.h:15
+msgid "Select:"
+msgstr "Seleccioneu:"
+
+# FIXME: en mantenir-se dins? (josep)
+#: ../dwell-selection.xml.in.h:6
+msgid "Dwell Selection"
+msgstr "Selecció en posar-se"
+
+#: ../dwell-selection.xml.in.h:10
+msgid "Move the mouse pointer to highlight a key.  Dwell on the key to select."
+msgstr ""
+"Moveu el punter del ratolí cap a la tecla ressaltada. Poseu i mantingueu-vos-"
+"hi a sobre per seleccionar-la."
+
+#: ../dwell-selection.xml.in.h:14
+msgid "_Options"
+msgstr "_Opcions"
+
+#: ../gok-controls.kbd.in.h:1
+msgid "About"
+msgstr "Quant a"
+
+#: ../gok-controls.kbd.in.h:2
+msgid "Help"
+msgstr "Ajuda"
+
+#: ../gok-controls.kbd.in.h:3
+msgid "Preferences"
+msgstr "Preferències"
+
+#: ../gok-controls.kbd.in.h:4
+msgid "Quit GOK"
+msgstr "Surt del GOK"
+
+#: ../gok-controls.kbd.in.h:5 ../main.kbd.in.h:12
+msgid "Window"
+msgstr "Finestra"
+
+#. "back" means go to previous keyboard
+#. Translators: short label for go back.
+#: ../gok-controls.kbd.in.h:6 ../gok/gok-keyboard.c:2489
+#: ../gok/gok-windowlister.c:248 ../launcher.kbd.in.h:5 ../mouse.kbd.in.h:10
+#: ../move-resize.kbd.in.h:23 ../numberpad.kbd.in.h:20 ../quit.kbd.in.h:4
+#: ../valuator.kbd.in.h:3
+msgid "back"
+msgstr "endarrere"
+
+#: ../gok-with-references.schemas.in.h:1 ../gok/main.c:290
+msgid ""
+"A multiplier to be applied to input device valuator events before processing"
+msgstr ""
+
+#: ../gok-with-references.schemas.in.h:2
+msgid ""
+"A semicolon-delimited list of fully specified paths to additional word-"
+"completion dictionaries"
+msgstr ""
+"Una llista separada per punts i comes de camins completament especificats a "
+"diccionaris de completat de paraules addicionals"
+
+#: ../gok-with-references.schemas.in.h:3
+msgid "Are the preferences to be restricted?"
+msgstr "S'han de restringir les preferències?"
+
+#: ../gok-with-references.schemas.in.h:4
+msgid "Determines the keyboard type used for the default compose keyboard"
+msgstr ""
+"Determina el tipus de teclat usat per el teclat de compsició per defecte"
+
+#: ../gok-with-references.schemas.in.h:5
+msgid ""
+"Does GOK generate its compose keyboard dynamically based on information from "
+"the X Server?"
+msgstr "Si el GOK genera la composició del teclat dinàmicament basant-se en la informació del servidor d'X"
+
+#: ../gok-with-references.schemas.in.h:6
+msgid ""
+"Does each GOK user have a private copy of the word prediction dictionary?"
+msgstr "Si cada usuari del GOK té la seva còpia privada del diccionari de predicció de paraules"
+
+#: ../gok-with-references.schemas.in.h:7
+msgid "Does the GOK window expand to fill the full screen width?"
+msgstr "Si s'ha d'expandir la finestra del GOK per emplenar tota l'amplada de la finestra"
+
+#: ../gok-with-references.schemas.in.h:8
+msgid "Does the core pointer follow the GOK keyboard pointer?"
+msgstr "Si el punter principal segueix el punter del teclat del GOK"
+
+# FIXME (josep)
+#: ../gok-with-references.schemas.in.h:9
+msgid "Does this action use key averaging"
+msgstr "Si aquesta acció utilitza la mitjana de les tecles"
+
+#: ../gok-with-references.schemas.in.h:10
+msgid "Does this feedback flash"
+msgstr "Si aquesta retroacció parpelleja"
+
+#: ../gok-with-references.schemas.in.h:11
+msgid "Does this feedback play a sound"
+msgstr "Si aquesta retroacció reprodueix un so"
+
+#: ../gok-with-references.schemas.in.h:12
+msgid "Does this feedback speak the label of a GOK key"
+msgstr "Si aquesta retroacció diu l'etiqueta d'una tecla GOK"
+
+#: ../gok-with-references.schemas.in.h:13
+#, fuzzy
+msgid "Dwell"
+msgstr "Retard"
+
+# FIXME: dock -> acoblador? (josep)
+#: ../gok-with-references.schemas.in.h:14
+msgid "GOK main window anchor location (if a dock), or empty string if not"
+msgstr ""
+"Ubicació de l'àncora de la finestra principal del GOK (si és un amarratge), "
+"o cadena buida si no"
+
+#: ../gok-with-references.schemas.in.h:15
+msgid ""
+"How many children of each node in the GUI tree to search for accessible "
+"objects"
+msgstr ""
+"A quants fills de cada node a l'arbre de la interfície s'hi han de cercar "
+"objectes accessibles"
+
+#: ../gok-with-references.schemas.in.h:16
+msgid "How many levels down the GUI tree to search for accessible objects"
+msgstr "A quans nivells per sota de l'arbre de la interfície s'hi han de cercar objectes accessibles"
+
+#: ../gok-with-references.schemas.in.h:17
+msgid "Is this action permanent"
+msgstr "Si aquesta acció és permanent"
+
+#: ../gok-with-references.schemas.in.h:18
+msgid "Is this feedback permanent"
+msgstr "Si aquesta retroacció és permanent"
+
+#: ../gok-with-references.schemas.in.h:19
+msgid "Is word completion on"
+msgstr "La terminació de paraules és activada"
+
+#: ../gok-with-references.schemas.in.h:20
+msgid "Key flashing"
+msgstr "Parpelleig de les tecles"
+
+#: ../gok-with-references.schemas.in.h:21
+msgid "Left Mouse Button"
+msgstr "Botó esquerre del ratolí"
+
+#: ../gok-with-references.schemas.in.h:22
+msgid "Middle Mouse Button"
+msgstr "Boto del mig del ratoló"
+
+#: ../gok-with-references.schemas.in.h:23
+msgid "Mouse Button 4"
+msgstr "Botó 4 del ratolí"
+
+#: ../gok-with-references.schemas.in.h:24
+msgid "Mouse Button 5"
+msgstr "Botó 5 del ratolí"
+
+#: ../gok-with-references.schemas.in.h:25
+msgid "Mouse Pointer"
+msgstr "Punter del ratolí"
+
+#: ../gok-with-references.schemas.in.h:26
+msgid "None"
+msgstr "Cap"
+
+#: ../gok-with-references.schemas.in.h:27
+msgid "Right Mouse Button"
+msgstr "Botó dret del ratolí"
+
+#: ../gok-with-references.schemas.in.h:28
+msgid ""
+"Should be one of the following: \"xkb\", \"default\", \"alpha\", \"alpha-freq"
+"\", \"custom\"; if \"custom\", \"custom_compose_keyboard\" should be defined."
+msgstr ""
+"Hauria de ser una de les següents: «xkb», «default», «alpha», «alpha-freq», "
+"«custom»; si escolliu «custom», cal que definiu «custom_compose_keyboard»."
+
+#: ../gok-with-references.schemas.in.h:29
+msgid "Sound one"
+msgstr "So u"
+
+#: ../gok-with-references.schemas.in.h:30
+msgid "Sound two"
+msgstr "So dos"
+
+#: ../gok-with-references.schemas.in.h:31
+msgid "Speech"
+msgstr "Parla"
+
+#: ../gok-with-references.schemas.in.h:32
+msgid "Switch 1"
+msgstr "Commutador 1"
+
+#: ../gok-with-references.schemas.in.h:33
+msgid "Switch 2"
+msgstr "Commutador 2"
+
+#: ../gok-with-references.schemas.in.h:34
+msgid "Switch 3"
+msgstr "Commutador 3"
+
+#: ../gok-with-references.schemas.in.h:35
+msgid "Switch 4"
+msgstr "Commutador 4"
+
+#: ../gok-with-references.schemas.in.h:36
+msgid "Switch 5"
+msgstr "Commutador 5"
+
+#: ../gok-with-references.schemas.in.h:37
+msgid "The access method to use"
+msgstr "El mètode d'accés a utilitzar"
+
+#: ../gok-with-references.schemas.in.h:38
+msgid "The directory to load access method files from."
+msgstr "El directori d'on carregar els fitxers de mètode d'accés."
+
+#: ../gok-with-references.schemas.in.h:39
+msgid "The directory to load dictionary files from."
+msgstr "El directori d'on carregar els fitxers de diccionari."
+
+#: ../gok-with-references.schemas.in.h:40
+msgid "The directory to load the gok resource file from."
+msgstr "El directori d'on carregar els fitxers de recursos del gok."
+
+#: ../gok-with-references.schemas.in.h:41
+msgid "The directory to load user-specific or custom keyboard files from."
+msgstr ""
+"El directori d'on carregar els fitxers de teclat personalitzats o específics "
+"de l'usuari."
+
+#: ../gok-with-references.schemas.in.h:42
+msgid "The full pathname to a file which defines a custom GOK compose keyboard"
+msgstr ""
+"El camí complet del fitxer que defineix el teclat de composició GOK "
+"personalitzat"
+
+#: ../gok-with-references.schemas.in.h:43
+msgid "The key height"
+msgstr "L'alçària de la tecla"
+
+#: ../gok-with-references.schemas.in.h:44
+msgid "The key width"
+msgstr "L'amplada de la tecla"
+
+#: ../gok-with-references.schemas.in.h:45
+msgid "The keyboards X coordinate"
+msgstr "La coordenada X del teclat"
+
+#: ../gok-with-references.schemas.in.h:46
+msgid "The keyboards Y coordinate"
+msgstr "La coordenada Y del teclat"
+
+#: ../gok-with-references.schemas.in.h:47
+msgid "The name of the sound that this feedback will play"
+msgstr "El nom del so que reproduirà aquesta retroacció"
+
+#: ../gok-with-references.schemas.in.h:48
+msgid "The name of the xinput device to use"
+msgstr "El nom del dispositiu xinput a utilitzar"
+
+#: ../gok-with-references.schemas.in.h:49
+msgid "The name to display to the user for this action"
+msgstr "El nom a mostrar a l'usuari per a aquesta acció"
+
+#: ../gok-with-references.schemas.in.h:50
+msgid "The name to display to the user for this feedback"
+msgstr "El nom a mostrar a l'usuari per a aquesta retroacció"
+
+#: ../gok-with-references.schemas.in.h:51
+msgid "The number if applicable"
+msgstr "El nombre si es pot aplicar"
+
+#: ../gok-with-references.schemas.in.h:52
+msgid "The number of predictions for word completion"
+msgstr "El nombre de prediccions per a la terminació de paraules"
+
+#: ../gok-with-references.schemas.in.h:53
+msgid "The number of times this feedback will flash"
+msgstr "El nombre de vegades que parpellejarà aquesta retroacció"
+
+#: ../gok-with-references.schemas.in.h:54
+msgid ""
+"The primary directory to load keyboard files from. Default is a system "
+"directory."
+msgstr ""
+"El directori primari d'on carregar els fitxers de teclat. Per defecte és un "
+"directori del sistema."
+
+#: ../gok-with-references.schemas.in.h:55
+msgid "The rate for this action"
+msgstr "El ràtio per a aquesta acció"
+
+#: ../gok-with-references.schemas.in.h:56
+msgid "The space between keys"
+msgstr "L'espai entre tecles"
+
+#: ../gok-with-references.schemas.in.h:57
+msgid "The state in which this action is activated"
+msgstr "L'estat en el que s'activa aquesta acció"
+
+#: ../gok-with-references.schemas.in.h:58
+msgid "The type of this action"
+msgstr "El tipus d'aquesta acció"
+
+#: ../gok-with-references.schemas.in.h:59
+msgid ""
+"Whether to use additional word lists when searching for GOK word-completion "
+"candidates"
+msgstr ""
+"Si s'han d'usar llistes de paraules addicionals quan es cerca per candidats "
+"de compleció de paraules del GOK"
+
+#: ../gok.desktop.in.h:1
+msgid "On-Screen Keyboard"
+msgstr "Teclat en pantalla"
+
+#: ../gok.desktop.in.h:2
+msgid "The GNOME On-screen Keyboard"
+msgstr "Teclat en pantalla del GNOME"
+
+#: ../gok.glade2.h:1
+msgid "*"
+msgstr "*"
+
+#: ../gok.glade2.h:2
+msgid "3 State"
+msgstr "3 estats"
+
+#: ../gok.glade2.h:3
+msgid "<b>Appearance</b>"
+msgstr "<b>Aparença</b>"
+
+#: ../gok.glade2.h:4
+msgid "<b>Behavior</b>"
+msgstr "<b>Comportament</b>"
+
+#: ../gok.glade2.h:5
+msgid "<b>Branch</b>"
+msgstr "<b>Branca</b>"
+
+#: ../gok.glade2.h:6
+msgid "<b>Command Prediction</b>"
+msgstr "<b>Predicció d'ordres</b>"
+
+#: ../gok.glade2.h:7
+msgid "<b>Compose Keyboard</b>"
+msgstr "<b>Teclat de composició</b>"
+
+#: ../gok.glade2.h:8
+msgid "<b>Custom Keyboards</b>"
+msgstr "<b>Teclat personalitzat</b>"
+
+#: ../gok.glade2.h:9
+msgid "<b>Define Actions</b>"
+msgstr "<b>Definició d'accions</b>"
+
+#: ../gok.glade2.h:10
+msgid "<b>Define Feedback</b>"
+msgstr "<b>Definició de retroaccions</b>"
+
+#: ../gok.glade2.h:11
+msgid "<b>Delay Before Activation</b>"
+msgstr "<b>Retard abans d'activar</b>"
+
+#: ../gok.glade2.h:12
+msgid "<b>Description</b>"
+msgstr "<b>Descripció</b>"
+
+#: ../gok.glade2.h:13
+msgid "<b>Dock and Expand Horizontally</b>"
+msgstr "<b>Acobla i expandeix horitzontalment</b>"
+
+#: ../gok.glade2.h:14
+msgid "<b>Event Source</b>"
+msgstr "<b>Font de la incidència</b>"
+
+#: ../gok.glade2.h:15
+msgid "<b>Font</b>"
+msgstr "<b>Tipus de lletra</b>"
+
+#: ../gok.glade2.h:16
+msgid "<b>Key Flashing</b>"
+msgstr "<b>Parpelleig de les tecles</b>"
+
+#: ../gok.glade2.h:17
+msgid "<b>Key Size and Spacing Controls</b>"
+msgstr "<b>Mida de les tecles i controls d'espaiat</b>"
+
+#: ../gok.glade2.h:18
+msgid "<b>Key</b>"
+msgstr "<b>Tecla</b>"
+
+#: ../gok.glade2.h:19
+msgid "<b>Keyboard</b>"
+msgstr "<b>Teclat</b>"
+
+#: ../gok.glade2.h:20
+msgid "<b>Modifier</b>"
+msgstr "<b>Modificador</b>"
+
+#: ../gok.glade2.h:21
+msgid "<b>Output</b>"
+msgstr "<b>Sortida</b>"
+
+#: ../gok.glade2.h:22
+msgid "<b>Position</b>"
+msgstr "<b>Posició</b>"
+
+#: ../gok.glade2.h:23
+msgid "<b>Preview</b>"
+msgstr "<b>Visualització prèvia</b>"
+
+#: ../gok.glade2.h:24
+msgid "<b>Sensitivity</b>"
+msgstr "<b>Sensibilitat</b>"
+
+#: ../gok.glade2.h:25
+msgid "<b>Sound</b>"
+msgstr "<b>So</b>"
+
+#: ../gok.glade2.h:26
+msgid "<b>Speech</b>"
+msgstr "<b>Parla</b>"
+
+#: ../gok.glade2.h:27
+msgid "<b>Switch or Button Number</b>"
+msgstr "<b>Número de commutador o botó</b>"
+
+#: ../gok.glade2.h:28
+msgid "<b>Theme</b>"
+msgstr "<b>Tema</b>"
+
+#: ../gok.glade2.h:29
+msgid "<b>Timers and Delays</b>"
+msgstr "<b>Temporitzadors i retards</b>"
+
+#: ../gok.glade2.h:30
+msgid "<b>Type</b>"
+msgstr "<b>Tipus</b>"
+
+#: ../gok.glade2.h:31
+msgid "<b>Valuator Type</b>"
+msgstr "<b>Tipus d'evaluador</b>"
+
+#: ../gok.glade2.h:32
+msgid "<b>Word Completion</b>"
+msgstr "<b>Compleció de paraules</b>"
+
+#: ../gok.glade2.h:33
+msgid ""
+"<small><i><b>Note:</b> Changes to this setting will not take effect until "
+"you next run GOK.</i></small>"
+msgstr ""
+"<small><i><b>Nota:</b> Els canvis a aquest paràmetre no tindran efecte fins "
+"que no torneu a executar GOK.</i></small>"
+
+#: ../gok.glade2.h:34
+msgid ""
+"A multiplier which is applied to the extended input device valuator events "
+"before processing."
+msgstr ""
+
+#: ../gok.glade2.h:35
+msgid "Access Methods"
+msgstr "Mètodes d'accés"
+
+#: ../gok.glade2.h:36
+msgid "AccessMethodName"
+msgstr "Nom del mètode d'accés"
+
+#: ../gok.glade2.h:37
+msgid "Action Names List"
+msgstr "Llista de noms d'acció"
+
+#: ../gok.glade2.h:38
+msgid "Action Type:"
+msgstr "Tipus d'acció:"
+
+#: ../gok.glade2.h:39
+msgid "ActionTypeNotebook"
+msgstr "Bloc de notes de tipus d'acció"
+
+#: ../gok.glade2.h:40
+msgid "Actions"
+msgstr "Accions"
+
+#: ../gok.glade2.h:41
+msgid "Activate on Dw_ell"
+msgstr "Activa quan es posa _damunt"
+
+#: ../gok.glade2.h:42
+msgid "Activate on _Enter"
+msgstr "Activa en _entrar"
+
+#: ../gok.glade2.h:43
+msgid "Activate on _Move"
+msgstr "Activa en _moure's"
+
+#: ../gok.glade2.h:44
+msgid "Activate when _pressed"
+msgstr "Activa quan es _premi"
+
+#: ../gok.glade2.h:45
+msgid "Activate when _released"
+msgstr "Activa quan es _deixi anar"
+
+#: ../gok.glade2.h:46
+msgid "Add"
+msgstr "Afegeix"
+
+#: ../gok.glade2.h:47
+msgid "Add New Key"
+msgstr "Afegeix una tecla nova"
+
+#: ../gok.glade2.h:48
+msgid "Additional directory to search for GOK Keyboards"
+msgstr "Directori addicional on cercar teclats GOK"
+
+#: ../gok.glade2.h:49
+msgid "Additional directory to search for GOK keyboard files"
+msgstr "Directori addicional on cercar fitxers de teclats GOK"
+
+#: ../gok.glade2.h:50
+msgid "Alphanumeric keyboard arranged by letter frequency"
+msgstr "Teclat alfanumèric ordenat per freqüència de lletres"
+
+#: ../gok.glade2.h:51
+msgid "Alphanumeric keyboard sorted alphabetically"
+msgstr "Teclat alfanumèric ordenat alfabèticament"
+
+#: ../gok.glade2.h:52
+msgid "Appearance"
+msgstr "Aparença"
+
+#: ../gok.glade2.h:53
+msgid "Bottom:"
+msgstr "Inferior:"
+
+#: ../gok.glade2.h:54
+msgid "Browse"
+msgstr "Navega"
+
+#: ../gok.glade2.h:55
+msgid "C_ore pointer"
+msgstr "_Punter principal"
+
+#: ../gok.glade2.h:56
+msgid "Command Prediction"
+msgstr "Predicció d'ordres"
+
+#: ../gok.glade2.h:57
+msgid "Delay"
+msgstr "Retard"
+
+#: ../gok.glade2.h:58
+msgid ""
+"Delay, in 100ths of a second, after the triggering event occurs, before "
+"activation takes place."
+msgstr ""
+"Retard, en centèssimes de segon, entre que ocorre la incidència d'activació, "
+"i que s fa l'acció corresponent."
+
+#: ../gok.glade2.h:59
+msgid "Delete"
+msgstr "Suprimeix"
+
+#: ../gok.glade2.h:60
+msgid "Delete Key"
+msgstr "Suprimeix la tecla"
+
+#: ../gok.glade2.h:61
+msgid "Dock"
+msgstr "Acobla"
+
+#. Translators: dock is used as a verb.
+#: ../gok.glade2.h:62 ../move-resize.kbd.in.h:2
+msgid "Dock Bottom"
+msgstr "Amarratge inferior"
+
+#. Translators: dock is used as a verb.
+#: ../gok.glade2.h:63 ../move-resize.kbd.in.h:4
+msgid "Dock Top"
+msgstr "Amarratge superior"
+
+#: ../gok.glade2.h:64
+msgid "Duplicate"
+msgstr "Duplicat"
+
+#: ../gok.glade2.h:65
+msgid "Enable _key flashing"
+msgstr "Habilita el _parpelleig de tecles"
+
+#: ../gok.glade2.h:66
+msgid "Enable _sound"
+msgstr "Habilita el _so"
+
+#: ../gok.glade2.h:67
+msgid "Enable _word completion"
+msgstr "Habilita la compleció de _paraules"
+
+#: ../gok.glade2.h:68
+msgid "Enable co_mmand prediction"
+msgstr "Habilita la _predicció d'ordres"
+
+#: ../gok.glade2.h:70
+msgid "Fill Width"
+msgstr "Amplada d'emplenament"
+
+#: ../gok.glade2.h:71
+msgid "Font Group:"
+msgstr "Grup de tipus de lletra:"
+
+#: ../gok.glade2.h:72 ../gok/gok-editor.c:35
+msgid "GOK Keyboard Editor"
+msgstr "Editor de teclat GOK"
+
+#: ../gok.glade2.h:73
+msgid "GOK Preferences"
+msgstr "Preferències del GOK"
+
+#: ../gok.glade2.h:74
+msgid "GOK:"
+msgstr "GOK:"
+
+#: ../gok.glade2.h:75
+msgid "Key Height"
+msgstr "Alçària de la tecla"
+
+#: ../gok.glade2.h:76
+msgid "Key Spacing"
+msgstr "Espaiat de la tecla"
+
+#: ../gok.glade2.h:77
+msgid "Key Width"
+msgstr "Amplada de la tecla"
+
+#: ../gok.glade2.h:78
+msgid "Key _width:"
+msgstr "_Amplada de la tecla:"
+
+#: ../gok.glade2.h:79
+msgid "Key h_eight:"
+msgstr "Alçària de la t_ecla"
+
+#: ../gok.glade2.h:80
+msgid "Keyboards"
+msgstr "Teclats"
+
+#: ../gok.glade2.h:81
+msgid "Keycode:"
+msgstr "Codi de tecla:"
+
+#: ../gok.glade2.h:82
+msgid "Keysym:"
+msgstr "Símbol de tecla:"
+
+#: ../gok.glade2.h:83
+msgid "Label:"
+msgstr "Etiqueta:"
+
+#: ../gok.glade2.h:84 ../directed.xml.in.h:8
+msgid "Left:"
+msgstr "Esquerre:"
+
+#: ../gok.glade2.h:85
+msgid "Match physical keyboard as reported by X Server"
+msgstr "Fes coincidir el teclat físic del qual informa el servidor d'X"
+
+#: ../gok.glade2.h:86
+msgid "Modifier Post"
+msgstr "Modificador post"
+
+#: ../gok.glade2.h:87
+msgid "Modifier Pre"
+msgstr "Modificador pre"
+
+#: ../gok.glade2.h:88
+msgid "Modifier:"
+msgstr "Modificador:"
+
+#: ../gok.glade2.h:89
+msgid "Move Down"
+msgstr "Mou a baix"
+
+#: ../gok.glade2.h:90
+msgid "Move Up"
+msgstr "Mou amunt"
+
+#: ../gok.glade2.h:91
+msgid "Name:"
+msgstr "Nom:"
+
+#: ../gok.glade2.h:92
+msgid "New"
+msgstr "Nou"
+
+#: ../gok.glade2.h:93
+msgid "Next Key"
+msgstr "Tecla següent"
+
+#: ../gok.glade2.h:94
+msgid "Normal"
+msgstr "Normal"
+
+# FIXME: parpalleigs-->parpallejos (josep)
+#: ../gok.glade2.h:95
+msgid "Number of _flashes:"
+msgstr "Nombre de parpellejos:"
+
+#: ../gok.glade2.h:96
+msgid "Number of _predictions:"
+msgstr "Nombre de _prediccions:"
+
+#: ../gok.glade2.h:97
+msgid "Number of command predictions:"
+msgstr "Nombre de prediccions d'ordres:"
+
+#: ../gok.glade2.h:98
+msgid "Number of word predictions:"
+msgstr "Nombre de prediccions de paraules:"
+
+#: ../gok.glade2.h:99
+msgid "Other _input device:"
+msgstr "Altre d_ispositiu d'entrada:"
+
+#: ../gok.glade2.h:100
+msgid "Prediction"
+msgstr "Predicció:"
+
+#: ../gok.glade2.h:101
+msgid "Press"
+msgstr "Prem"
+
+#: ../gok.glade2.h:102
+msgid "Previous Key"
+msgstr "Tecla anterior"
+
+#: ../gok.glade2.h:103
+msgid "Read keyboard from file:"
+msgstr "Llegeix el teclat d'un fitxer:"
+
+#: ../gok.glade2.h:104
+msgid "Release"
+msgstr "Deixa anar"
+
+#: ../gok.glade2.h:105 ../directed.xml.in.h:12
+msgid "Right:"
+msgstr "Dreta:"
+
+#: ../gok.glade2.h:106
+msgid "S_witch"
+msgstr "_Commutador"
+
+#: ../gok.glade2.h:107
+msgid "Show Only This Font Group"
+msgstr "Mostra només aquest grup de tipus de lletra"
+
+#: ../gok.glade2.h:108
+msgid "So_und:"
+msgstr "S_o:"
+
+#: ../gok.glade2.h:109
+msgid "Speak key _label"
+msgstr "Digues _l'etiqueta de la tecla"
+
+#: ../gok.glade2.h:110
+msgid "Style:"
+msgstr "Estil:"
+
+#: ../gok.glade2.h:111
+msgid "Switch _1"
+msgstr "Commutador _1"
+
+#: ../gok.glade2.h:112
+msgid "Switch _2"
+msgstr "Commutador _2"
+
+#: ../gok.glade2.h:113
+msgid "Switch _3"
+msgstr "Commutador _3"
+
+#: ../gok.glade2.h:114
+msgid "Switch _4"
+msgstr "Commutador _4"
+
+#: ../gok.glade2.h:115
+msgid "Switch _5"
+msgstr "Commutador _5"
+
+#: ../gok.glade2.h:116
+msgid "Target:"
+msgstr "Objectiu:"
+
+#: ../gok.glade2.h:117
+msgid "To Back"
+msgstr "Al fons"
+
+#: ../gok.glade2.h:118
+msgid "To Front"
+msgstr "Al primer pla"
+
+#: ../gok.glade2.h:119
+msgid "Toggle"
+msgstr "Commuta"
+
+#: ../gok.glade2.h:120
+msgid "Top:"
+msgstr "Superior:"
+
+#: ../gok.glade2.h:121
+msgid "Use _extra word list file(s)"
+msgstr "Utilitza fitxers de llista de paraules _extra"
+
+# FIXME: "key averaging"--->"balanç de tecles"?
+#: ../gok.glade2.h:122
+msgid "Use _key averaging"
+msgstr "_Utilitza la mitjana de les tecles"
+
+#: ../gok.glade2.h:123
+msgid "Valuator Sensitivity"
+msgstr ""
+
+#: ../gok.glade2.h:124
+msgid "Word Completion"
+msgstr "Compleció de paraules"
+
+#: ../gok.glade2.h:125
+msgid "_100ths of a second"
+msgstr "_Centèsimes de segon"
+
+#: ../gok.glade2.h:126
+msgid "_Add"
+msgstr "_Afegeix"
+
+#: ../gok.glade2.h:127
+msgid "_Browse..."
+msgstr "_Navega..."
+
+#: ../gok.glade2.h:128
+msgid "_Delete"
+msgstr "_Suprimeix"
+
+#: ../gok.glade2.h:129
+msgid "_Joystick"
+msgstr "_Palanca de control"
+
+#: ../gok.glade2.h:130
+msgid "_Method:"
+msgstr "_Mètode:"
+
+#: ../gok.glade2.h:131
+msgid "_Name:"
+msgstr "_Nom:"
+
+#: ../gok.glade2.h:132
+msgid "_New"
+msgstr "_Nou"
+
+#: ../gok.glade2.h:133
+msgid "_Number of predictions:"
+msgstr "_Nombre de prediccions:"
+
+#: ../gok.glade2.h:134
+msgid "_Rename"
+msgstr "_Reanomena"
+
+#: ../gok.glade2.h:135
+msgid "_Single axis:"
+msgstr "_Eix únic:"
+
+#: ../gok.glade2.h:136
+msgid "_Spacing:"
+msgstr "E_spaiat:"
+
+#: ../gok.glade2.h:137
+msgid "_Use Desktop Theme Preferences"
+msgstr "_Utilitza les preferències del tema de l'escriptori"
+
+#: ../gok.glade2.h:138
+msgid "_Valuator"
+msgstr "E_valuador"
+
+#: ../gok.glade2.h:139
+msgid "_X-Y valuator (axes 0 and 1)"
+msgstr "Evaluador _X-Y (eixos 0 i 1)"
+
+#: ../gok.glade2.h:140
+msgid "access method name"
+msgstr "nom del mètode d'accés"
+
+#: ../gok.glade2.h:141
+msgid "cancel"
+msgstr "cancel·la"
+
+#: ../gok.glade2.h:142
+msgid "display user help"
+msgstr "mostra ajuda d'usuari"
+
+#: ../gok.glade2.h:143
+msgid "high"
+msgstr "alt"
+
+#: ../gok.glade2.h:144
+msgid "low"
+msgstr "baix"
+
+#: ../gok.glade2.h:145
+msgid "pixels"
+msgstr "píxels"
+
+#: ../gok.glade2.h:146
+msgid "revert to original settings"
+msgstr "torna als paràmetres inicials"
+
+#: ../gok.glade2.h:147
+msgid "try these settings"
+msgstr "prova aquests paràmetres"
+
+#: ../gok.glade2.h:148
+msgid "use these settings"
+msgstr "fes servir aquests paràmetres"
+
+#: ../gok/callbacks.c:372
+msgid "Sorry, Access Method Wizard not implemented yet."
+msgstr "L'auxiliar de mètodes d'entrada encara no està implementat."
+
+#: ../gok/callbacks.c:374
+msgid "GOK Access Method Wizard"
+msgstr "Auxiliar de mètodes d'accés del GOK"
+
+#: ../gok/gok-control.c:227
+msgid "Sorry, browse for sound file not implemented yet."
+msgstr "La navegació per fitxers de so encara no està implementada."
+
+#: ../gok/gok-control.c:229
+msgid "GOK Browse for sound file"
+msgstr "Navegador del GOK per a fitxer de so"
+
+#: ../gok/gok-control.c:253
+msgid "Sorry, advanced settings not implemented yet."
+msgstr "Els paràmetres avançats encara no estan implementats."
+
+#: ../gok/gok-control.c:255
+msgid "GOK Inverse Scanning Advanced"
+msgstr "Escaneig invers avançat del GOK"
+
+#: ../gok/gok-editor.c:154 ../gok/gok-editor.c:187 ../gok/gok-editor.c:267
+msgid ""
+"You have modified the current file.\n"
+"Do you want to discard your changes?"
+msgstr ""
+"Heu modificat el fitxer actual.\n"
+"Voleu descartar els canvis fets?"
+
+# NOTA: altres traduccions utilitzen el "no és vàlid" enlloc de "és invàlid",
+#       amb el "no" al davant dóna una idea de negativitat més clara abans.
+#: ../gok/gok-editor.c:156 ../gok/gok-editor.c:189 ../gok/gok-editor.c:269
+#: ../gok/gok-editor.c:1060
+msgid "Keyboard Filename Invalid"
+msgstr "El nom de fitxer de teclat no és vàlid"
+
+#: ../gok/gok-editor.c:218
+msgid "new"
+msgstr "nou"
+
+#. create the file selector dialog
+#: ../gok/gok-editor.c:279
+msgid "Select keyboard file for editing"
+msgstr "Seleccioneu el fitxer de teclat a editar"
+
+#: ../gok/gok-editor.c:289 ../gok/gok-editor.c:981
+msgid ".kbd files"
+msgstr "fitxers .kbd"
+
+#: ../gok/gok-editor.c:544
+msgid "label"
+msgstr "etiqueta"
+
+#: ../gok/gok-editor.c:718
+#, c-format
+msgid "Can't save file: %s\n"
+msgstr "No es pot desar el fitxer: %s\n"
+
+#. get name of keyboard filename
+#. create the file selector dialog
+#: ../gok/gok-editor.c:971
+msgid "Save keyboard file as"
+msgstr "Anomena i desa el fitxer de teclat"
+
+#: ../gok/gok-editor.c:1052
+#, c-format
+msgid ""
+"This is not a valid keyboard filename:\n"
+"%s"
+msgstr ""
+"Aquest no és un nom de fixer de teclat vàlid:\n"
+"%s"
+
+#: ../gok/gok-editor.c:1082
+msgid "(new)"
+msgstr "(nou)"
+
+#: ../gok/gok-input.c:515
+#, c-format
+msgid ""
+"GOK has detected activity from a new hardware device named '%s'.  Would you "
+"like to use this device instead of device '%s'?"
+msgstr ""
+"El GOK ha detectat activitat del maquinari que té per nom de dispositiu «%"
+"s». Voleu utilitzar aquest dispositiu en comptes de «%s»?"
+
+#: ../gok/gok-key.c:117
+msgid "Mute"
+msgstr "Emmudeix"
+
+#: ../gok/gok-key.c:120
+msgid ""
+"Mouse\n"
+"Keys"
+msgstr ""
+"Ratolí\n"
+"Tecles"
+
+#: ../gok/gok-key.c:123
+msgid ""
+"Left\n"
+"Tab"
+msgstr ""
+"Esquerre\n"
+"Tabulació"
+
+#: ../gok/gok-key.c:234
+msgid "Divide"
+msgstr "Divideix"
+
+#: ../gok/gok-key.c:237
+msgid "Multiply"
+msgstr "Multiplica"
+
+#: ../gok/gok-key.c:240
+msgid "Subtract"
+msgstr "Resta"
+
+#: ../gok/gok-key.c:243
+msgid "Addition"
+msgstr "Suma"
+
+#: ../gok/gok-key.c:246
+msgid "Prior"
+msgstr "Previ"
+
+#: ../gok/gok-key.c:249
+msgid "Next"
+msgstr "Següent"
+
+#: ../gok/gok-key.c:252 ../numberpad.kbd.in.h:6
+msgid "Home"
+msgstr "Tecla d'inici"
+
+#: ../gok/gok-key.c:255 ../numberpad.kbd.in.h:4
+msgid "End"
+msgstr "Tecla de final"
+
+#. Translators: this describes the direction gok will move.
+#: ../gok/gok-key.c:258 ../move-resize.kbd.in.h:20 ../numberpad.kbd.in.h:18
+msgid "Up"
+msgstr "Amunt"
+
+#. Translators: this describes the direction gok will move.
+#: ../gok/gok-key.c:261 ../move-resize.kbd.in.h:6 ../numberpad.kbd.in.h:3
+msgid "Down"
+msgstr "Avall"
+
+#. Translators: this describes the direction gok will move.
+#: ../gok/gok-key.c:264 ../move-resize.kbd.in.h:11 ../numberpad.kbd.in.h:8
+msgid "Left"
+msgstr "Esquerre"
+
+#. Translators: this describes the direction gok will move.
+#: ../gok/gok-key.c:267 ../move-resize.kbd.in.h:15 ../numberpad.kbd.in.h:14
+msgid "Right"
+msgstr "Dreta"
+
+#: ../gok/gok-key.c:270
+msgid "Begin"
+msgstr "Comença"
+
+#: ../gok/gok-key.c:273
+msgid "Decimal"
+msgstr "Decimal"
+
+#: ../gok/gok-key.c:276
+msgid "Meta"
+msgstr "Meta"
+
+#: ../gok/gok-key.c:279
+msgid ""
+"Multi\n"
+"key"
+msgstr ""
+"Multi\n"
+"tecla"
+
+#: ../gok/gok-key.c:282
+msgid ""
+"Eisu\n"
+"toggle"
+msgstr ""
+"Eisu\n"
+"commuta"
+
+#: ../gok/gok-key.c:285
+msgid ""
+"Henkan\n"
+"Mode"
+msgstr ""
+"Henkan\n"
+"Mode"
+
+#: ../gok/gok-key.c:288
+msgid "Muhenkan"
+msgstr "Muhenkan"
+
+#: ../gok/gok-key.c:291
+msgid ""
+"Mode\n"
+"switch"
+msgstr ""
+"Mode\n"
+"commuta"
+
+#: ../gok/gok-keyboard.c:155
+#, c-format
+msgid "Xkb extension could not be initialized! (error code %x)"
+msgstr "No s'ha pogut inicialitzar l'extensió Xkb! (codi d'error %x)"
+
+# NOTA: jordi, no cal inclure aquesta correcció, és per si aquesta nova
+#       manera de posar-ho et sembla millor.
+#: ../gok/gok-keyboard.c:161 ../gok/gok-keyboard.c:202
+msgid "keyboard description not available!"
+msgstr "no es disposa de la descripció del teclat"
+
+#: ../gok/gok-keyboard.c:167 ../gok/gok-keyboard.c:208
+#: ../gok/gok-keyboard.c:506
+msgid "Keyboard Geometry cannot be read from your X Server."
+msgstr "No es pot llegir la geometria del teclat del vostre servidor d'X."
+
+#: ../gok/gok-keyboard.c:432
+msgid "Back"
+msgstr "Endarrere"
+
+#: ../gok/gok-keyboard.c:450 ../valuator.kbd.in.h:1
+msgid "Repeat Next"
+msgstr "Repeteix la següent"
+
+#: ../gok/gok-keyboard.c:463
+msgid "Edit"
+msgstr "Edita"
+
+#. translators: Abbreviation/mnemonic for "numeric keypad", but must be <= 10 chars
+#: ../gok/gok-keyboard.c:476
+msgid ""
+"Num\n"
+"Pad"
+msgstr ""
+"Teclat\n"
+"num."
+
+#. translators: Abbreviation/mnemonic for "numeric keypad", but must be <= 10 chars
+#: ../gok/gok-keyboard.c:490 ../move-resize.kbd.in.h:9
+msgid "Hide"
+msgstr "Amaga"
+
+#. translators: "shift" as in "the shift modifier key"
+#: ../gok/gok-keyboard.c:701
+msgid "shift"
+msgstr "maj"
+
+#. translators: The context is "key level" as in shift/caps status on keyboard
+#: ../gok/gok-keyboard.c:713
+msgid "Level 2"
+msgstr "Nivell 2"
+
+#. translators: see note for "Level 2"
+#: ../gok/gok-keyboard.c:725
+msgid "Level 3"
+msgstr "Nivell 3"
+
+#. translators: this is a label for a 'Back space' key
+#: ../gok/gok-keyboard.c:737
+msgid ""
+"Back\n"
+"Space"
+msgstr "Retrocés"
+
+#. translators: this is a label for a "Tab" key, for instance on a keyboard
+#: ../gok/gok-keyboard.c:748 ../numberpad.kbd.in.h:16
+msgid "Tab"
+msgstr "Tab"
+
+#. translators: this is a label for a "spacebar" key, for instance on a keyboard
+#: ../gok/gok-keyboard.c:759
+msgid "space"
+msgstr "espai"
+
+#. translators: this is a label for an "Enter" or Return key, for instance on a keyboard
+#: ../gok/gok-keyboard.c:770 ../numberpad.kbd.in.h:5
+msgid "Enter"
+msgstr "Retorn"
+
+#: ../gok/gok-keyboard.c:808 ../main.kbd.in.h:7
+msgid "Menus"
+msgstr "Menús"
+
+#.
+#. * Note to Translators: the following strings should contain your LANG/locale's
+#. * alphabet or, in the case of LANGs with a very large glyph set, a set of
+#. * character-primitives which can be used to compose your language's character set.
+#. * Each string below corresponds to the characters associated with a particular
+#. * "shift level" in the XKB keyboard definition.
+#. * The prefix before the '|' character is just a context string and need not be
+#. * translated.
+#. *
+#. * For languages where 'case' is used, the first string should contain
+#. * the lowercase alphabet.
+#. *
+#. * Note that unless your locale clearly requires that digits and/or punctuation
+#. * precede alphabetic characters, digits and punctuation should be placed
+#. * at the end of the string.
+#.
+#: ../gok/gok-keyboard.c:867
+msgid "level 0|abcdefghijklmnopqrstuvwxyz1234567890-=[];'#\\,./"
+msgstr "level 0|abcçdefghijklmnopqrstuvwxyzáàéèíóòúïü1234567890-[];'#\\,./º<·"
+
+#. The substring "level 1|" should not be translated.
+#. * For languages/locales which use 'upper case', this string should
+#. * correspond to uppercase versions of characters in the 'level 0' string.
+#.
+#: ../gok/gok-keyboard.c:872
+msgid "level 1|ABCDEFGHIJKLMNOPQRSTUVWXYZ!\"3$%^&*()_+{}:@~<>?"
+msgstr "level 1|ABCÇDEFGHIJKLMNOPQRSTUVWXYZÁÀÉÈÍÓÒÚÏÜ!\"·$%&/()=?*;:_>"
+
+#. Not used in C locale: this string can contain a third set of characters
+#. * at another 'shift level'.  It can be used to provide a second/alternate
+#. * glyph/character set for the locale, separately or in conjunction with
+#. * 'level 3'.  At the translator's discretion, accented characters can be
+#. * placed here and in 'level 3' as well.
+#.
+#.
+#. * Seldom-used or alternate characters can appear in levels 2 and 3 if necessary.
+#.
+#: ../gok/gok-keyboard.c:879 ../gok/gok-keyboard.c:935
+msgid "level 2|"
+msgstr "level 2|"
+
+#. For locales which need an even larger character set, or offer uppercase versions
+#. * of the 'level2' characters, add them to 'level 3'
+#: ../gok/gok-keyboard.c:882 ../gok/gok-keyboard.c:936
+msgid "level 3|"
+msgstr "level 3|"
+
+#.
+#. * Note to Translators: the following strings should contain your LANG/locale's
+#. * alphabet or, in the case of LANGs with a very large glyph set, a set of
+#. * character-primitives which can be used to compose your language's character set.
+#. * This string should contain all of the glyphs in the "level #|abcde..." strings
+#. * but they should appear in 'frequency order', that is, the most frequently occurring
+#. * characters in your locale should appear at the front of the list.
+#. * (Put digits after characters, and punctuation last).
+#. * If level 0 and level 1 refer to upper-and-lower-case in your locale,
+#. * the characters in these two strings should occur in the same relative order.
+#.
+#: ../gok/gok-keyboard.c:930
+msgid "level 0|etaonrishdlfcmugypwbvkxjqz`1234567890-=\\[];'<,./"
+msgstr ""
+
+#: ../gok/gok-keyboard.c:931
+msgid "level 1|ETAONRISHDLFCMUGYPWBVKXJQZ~!@#$%^&*()_+|{}:\"><>?"
+msgstr ""
+
+#. change the name of the window to the keyboard name
+#: ../gok/gok-keyboard.c:1924
+msgid "GOK - "
+msgstr "GOK - "
+
+#: ../gok/gok-keyboard.c:2816
+msgid "GUI"
+msgstr "GUI"
+
+#. translators: "table" as in row/column data structure
+#: ../gok/gok-keyboard.c:2821 ../gok/gok-spy.c:1745
+msgid "Table"
+msgstr "Taula"
+
+#: ../gok/gok-keyboard.c:2826 ../main.kbd.in.h:9
+msgid "Toolbars"
+msgstr "Barres d'eines"
+
+#: ../gok/gok-keyboard.c:2830
+msgid "Applications"
+msgstr "Aplicacions"
+
+#: ../gok/gok-keyboard.c:2840
+msgid "Menu"
+msgstr "Menú"
+
+#: ../gok/gok-keyboard.c:3714
+msgid "translator_credits"
+msgstr ""
+"David Villen <villen@arrakis.es>\n"
+"Jordi Mallach <jordi@sindominio.net>"
+
+#: ../gok/gok-keyboard.c:3737 ../main.kbd.in.h:4
+msgid "GOK"
+msgstr "GOK"
+
+#: ../gok/gok-keyboard.c:3739
+msgid "Dynamic virtual keyboards for the GNOME desktop"
+msgstr "Teclats dinàmics virtuals per a l'escriptori GNOME"
+
+#: ../gok/gok-keyboard.c:3748
+msgid "Full Credits"
+msgstr "Credits sencers"
+
+#: ../gok/gok-scanner.c:1007
+msgid "error reading description"
+msgstr "s'ha produït un error en llegir la descripció"
+
+#. translators: abbreviated version of "Vertical Scrollbar"
+#: ../gok/gok-spy.c:1663
+msgid "V Scrollbar"
+msgstr "Barra despl. V."
+
+#. translators: abbreviated version of "Horizontal Scrollbar"
+#: ../gok/gok-spy.c:1668
+msgid "H Scrollbar"
+msgstr "Barra despl. H"
+
+#. create the 'new action name' dialog
+#: ../gok/gok-page-actions.c:371 ../gok/gok-page-actions.c:416
+#: ../gok/gok-page-actions.c:435
+msgid "GOK Action Name"
+msgstr "Nom d'acció GOK"
+
+#. add a text label
+#: ../gok/gok-page-actions.c:377
+msgid "Change the action name:"
+msgstr "Canvia el nom de l'acció:"
+
+#: ../gok/gok-page-actions.c:414
+msgid ""
+"Action name can't be empty.\n"
+"Please enter a new action name."
+msgstr ""
+"El nom de l'acció no pot estar buit.\n"
+"Introduïu un nou nom d'acció."
+
+#: ../gok/gok-page-actions.c:433
+msgid ""
+"Sorry, that action name already exists.\n"
+"Please enter a new action name"
+msgstr ""
+"Aquest nom d'acció ja existeix.\n"
+"Introduïu un nou nom d'acció"
+
+#: ../gok/gok-page-actions.c:488
+#, c-format
+msgid "New Action %d"
+msgstr "Acció nova %d"
+
+#: ../gok/gok-page-actions.c:551
+#, c-format
+msgid "Do you wish to delete this action (%s)?"
+msgstr "Voleu suprimir aquesta acció (%s)?"
+
+#: ../gok/gok-page-actions.c:559
+msgid "GOK Delete Action"
+msgstr "GOK Suprimeix una acció"
+
+#. create the 'new feedbacks name' dialog
+#: ../gok/gok-page-feedbacks.c:411 ../gok/gok-page-feedbacks.c:456
+#: ../gok/gok-page-feedbacks.c:475
+msgid "GOK Feedback Name"
+msgstr "Nom de la retroacció del GOK"
+
+#. add a text label
+#: ../gok/gok-page-feedbacks.c:417
+msgid "Change the feedback name:"
+msgstr "Canvia el nom de la retroacció:"
+
+#: ../gok/gok-page-feedbacks.c:454
+msgid ""
+"Feedback name can't be empty.\n"
+"Please enter a new feedback name."
+msgstr ""
+"El nom de la retroacció no pot estar buit.\n"
+"Introduïu un nom nou per a la retroacció."
+
+#: ../gok/gok-page-feedbacks.c:473
+msgid ""
+"Sorry, that feedback name already exists.\n"
+"Please enter a new feedback name"
+msgstr ""
+"Aquest nom de retroacció ja existeix.\n"
+"Introduïu un nom nou per a la retroacció."
+
+#: ../gok/gok-page-feedbacks.c:526
+#, c-format
+msgid "New Feedback %d"
+msgstr "Retroacció nova %d"
+
+#: ../gok/gok-page-feedbacks.c:644
+#, c-format
+msgid "Do you wish to delete this feedback (%s)?"
+msgstr "Voleu suprimir aquesta retroacció (%s)?"
+
+#: ../gok/gok-page-feedbacks.c:652
+msgid "GOK Delete Feedback"
+msgstr "GOK Suprimeix una retroacció"
+
+#. create the file selector dialog
+#: ../gok/gok-page-feedbacks.c:875
+msgid "Select sound file"
+msgstr "Seleccioneu el fitxer de so"
+
+#: ../gok/gok-page-keyboard.c:180
+msgid "Enter directory to search for additional GOK keyboard files."
+msgstr "Introduïu el directori on cercar fitxers addicionals de teclat GOK."
+
+#: ../gok/gok-page-keyboard.c:194
+msgid "Select the XML file defining your startup compose keyboard"
+msgstr ""
+"Selecciona el fitxer XML que defineix el vostre teclat de composició a "
+"l'inici"
+
+#: ../gok/gok-page-keysizespace.c:83
+msgid "Button"
+msgstr "Botó"
+
+#: ../gok/gok-windowlister.c:216
+msgid "Window List"
+msgstr "Llista de finestres"
+
+#: ../gok/gok-utf8-word-complete.c:120
+#, c-format
+msgid "Could not read contents of dictionary file '%s'\n"
+msgstr "No s'han pogut llegir els continguts del fitxer de diccionari «%s»\n"
+
+#: ../gok/main.c:170
+msgid ""
+"Use the specified access method. NAME is a string and can be found in the "
+"various access method files (.xam) assigned to the \"name\" property of <gok:"
+"accessmethod> tag. Note this is not necessarily the same as the name of the ."
+"xam file. (See --list-accessmethods)"
+msgstr ""
+"Utilitza el mètode d'accés especificact. NOM és una cadena i es pot trobar "
+"en diversos fitxers de mètodes d'accés (.xam) assignats a la propietat "
+"«name» de l'etiqueta <gok:accessmethod>. Tingueu en compte que això no té "
+"perquè ser el mateix que el nom del fitxer .xam. (Vegeu --list-accessmethods)"
+
+#: ../gok/main.c:171
+msgid "NAME"
+msgstr "NOM"
+
+#: ../gok/main.c:179
+msgid "Start the GOK keyboard editor"
+msgstr "Inicia l'editor de teclat del GOK"
+
+#: ../gok/main.c:187
+msgid "Use special, but possibly unstable, gok stuff"
+msgstr "Utilitza funcions especials, tot i que puguin ser inestables, del gok"
+
+#: ../gok/main.c:195
+msgid ""
+"Whenever --geometry is not used gok remembers its position between "
+"invocations and starts in the position that it had when it was last "
+"shutdown.  When --geometry is used gok positions itself within the "
+"rectangular area of screen described by the given X11 geometry "
+"specification.  When --geometry is used gok does not remember its position "
+"when it shuts down.  This behaviour can be changed with the --"
+"remembergeometry flag which forces gok to remember its position when "
+"shutdown even when it was started with --geometry."
+msgstr ""
+"Quan no s'utilitza --geometry, gok recorda la seva posició entre invocacions "
+"i comença a la posició que tenia quan es va tancar per última vegada. Quan "
+"s'utilitza --geometry, gok es posiciona dins de l'àrea rectangular de la "
+"pantalla descrita per l'especificació de geometria X11. Quan s'utilitza --"
+"geometry, gok no recorda la seva posició quan es tanca. Aquest comportament "
+"es pot canviar amb el senyalador --remembergeometry, que força al gok a "
+"recordar la seva posició quan es tanca encara que s'hagués iniciat amb --"
+"geometry."
+
+#: ../gok/main.c:196
+msgid "GEOMETRY"
+msgstr "GEOMETRIA"
+
+#: ../gok/main.c:204
+msgid "Use the specified input device"
+msgstr "Utilitza el dispositiu d'entrada especificat"
+
+#: ../gok/main.c:205
+msgid "DEVICENAME"
+msgstr "NOM DEL DISPOSITIU"
+
+#: ../gok/main.c:213
+msgid "Start GOK with the specified keyboard."
+msgstr "Inicia GOK amb el teclat especificat."
+
+#: ../gok/main.c:214
+msgid "KEYBOARDNAME"
+msgstr "NOM DEL TECLAT"
+
+#: ../gok/main.c:222
+msgid "List the access methods that can be used as options to other arguments."
+msgstr ""
+"Llista els mètodes d'accés que es poden utilitzar com a opcions per a "
+"d'altres arguments."
+
+#: ../gok/main.c:231
+msgid "List the actions that can be used as options to other arguments."
+msgstr "Llista les accions que es poden usar com a opcions d'altres arguments."
+
+#: ../gok/main.c:240
+msgid "GOK will be used to login"
+msgstr "S'utilitzarà GOK per a entrar"
+
+#: ../gok/main.c:251
+msgid ""
+"Can be used with --geometry.  Forces GOK to remember its position when "
+"shutdown even when it was started with --geometry.  Please see the "
+"discussion under the --geometry flag for more information."
+msgstr ""
+"Es pot utilitzar amb --geometry. Força el GOK a recordar la seva posició "
+"quan es tanca encara que s'hagués iniciat amb --geometry. Vegeu el missatge "
+"del senyalador --geometry per a més informació."
+
+# FIXME: hook->incloure?
+#: ../gok/main.c:262
+msgid "Start GOK and hook this action to scan operations. (See --list-actions)"
+msgstr ""
+"Inicia el GOK i inclou aquesta acció en les operacions d'escaneig. (Vegeu --"
+"list-actions)"
+
+#: ../gok/main.c:272
+msgid ""
+"Start GOK and hook this action to select operations. (See --list-actions)"
+msgstr ""
+"Inicia el GOK i inclou aquesta acció en les operacions de selecció. (Vegeu --"
+"list-actions)"
+
+#: ../gok/main.c:281
+msgid "Open the settings dialog box when GOK starts"
+msgstr "Obre el diàleg de paràmetres quan s'inicia el GOK"
+
+#: ../gok/main.c:616
+#, c-format
+msgid "gok: Unsupported geometry specification\n"
+msgstr "gok: Aquesta especificació de geometria no està implementada\n"
+
+#: ../gok/main.c:617
+#, c-format
+msgid ""
+"gok: Currently GOK requires that the x, y, width and height all be given\n"
+msgstr "gok: Actualment GOK requereix que s'indiquin x, y, amplada i alçària\n"
+
+#: ../gok/main.c:713
+msgid "XKB extension is required."
+msgstr "Es requereix l'extensió XKB."
+
+#: ../gok/main.c:723
+msgid "Can't initialize actions."
+msgstr "No es poden inicialitzar les accions."
+
+#: ../gok/main.c:733
+msgid "Can't initialize feedbacks."
+msgstr "No es poden inicialitzar les retroaccions."
+
+#: ../gok/main.c:760
+msgid "Can't create the main GOK window!"
+msgstr "No es pot crear la finestra principal del GOK!"
+
+#: ../gok/main.c:779
+msgid "Can't create the settings dialog window!"
+msgstr "No es pot crear la finestra de diàlegs dels paràmetres!"
+
+#: ../gok/main.c:841
+msgid "No keyboards to display!"
+msgstr "No hi ha teclats per mostrar!"
+
+#. Translators: short version User Interface Grab, used to grab GUI buttons etc.
+#: ../gok/main.c:975 ../main.kbd.in.h:11
+msgid "UI Grab"
+msgstr "Capturador d'interfície d'usuari"
+
+#: ../gok/main.c:991
+msgid "popup menu"
+msgstr "menú emergent"
+
+#: ../gok/main.c:1855
+msgid "Can't create a compose keyboard!"
+msgstr "No es pot crear cap teclat de compisició."
+
+#: ../gok/main.c:1897
+msgid "Can't read any keyboards!"
+msgstr "No es pot llegir cap teclat."
+
+#: ../gok/main.c:2014
+msgid "could not access method directory key from GConf!"
+msgstr "no s'ha pogut accedir a la clau del directori de mètodes des de GConf!"
+
+#: ../gok/main.c:2022
+msgid "possibly unknown access method!"
+msgstr "possiblement un mètode d'accés desconegut."
+
+#: ../gok/main.c:2566
+msgid "Sorry, GOK can't run because:\n"
+msgstr "Malauradament, GOK no es pot executar perquè:\n"
+
+#: ../gok/main.c:2575
+msgid "GOK Fatal Error"
+msgstr "Error fatal del GOK"
+
+#: ../gok/main.c:2587
+msgid ""
+"GOK uses GConf 2 to store its settings and requires certain settings to be "
+"in GConf to run.  GOK is currently unable to retrieve those settings.  If "
+"this is the first time that you have run gok after installing it you may "
+"need to restart gconfd, you can use this command: 'gconftool-2 --shutdown' "
+"or log out and back in."
+msgstr ""
+"GOK utilitza GConf 2 per a emmagatzemar la seva configuració i requereix que "
+"alguns paràmetres estiguin al GConf per a poder executar-se. El GOK no ha "
+"pogut obtenir aquests paràmetres. Si aquesta és la primera vegada que "
+"executeu el gok després d'instal·lar-lo, és possible que necessiteu "
+"reiniciar gconfd. Podeu fer servir aquesta ordre: «gconftool-2 --shutdown» o "
+"sortir i tornar a entrar."
+
+#: ../gok/main.c:2604
+msgid ""
+"Currently GOK requires that the x, y, width and height all be given.  Sorry, "
+"your geometry specification will not be used."
+msgstr ""
+"Actualment, GOK requereix que s'indiquin x, y, l'amplada i l'alçària. No "
+"s'utilitzarà la vostra especificació de geometria."
+
+#: ../gok/main.c:2606
+msgid "gok: Unsupported geometry specification"
+msgstr "gok: Aquesta especificació de geometria no està implementada"
+
+#: ../gok/main.c:2813
+msgid ""
+"GOK may not work properly, because it could not enable your desktop's "
+"'sticky keys' feature."
+msgstr ""
+"És possible que el GOK no funcioni correctament, ja que no ha pogut "
+"habilitar la característica de «tecles enganxoses» de l'escriptori."
+
+#: ../gok/main.c:2820
+msgid "GOK has enabled Sticky Keys, which it requires.\n"
+msgstr "El GOK ha habilitat les tecles enganxoses, les quals requereix.\n"
+
+#: ../gok/main.c:2842
+msgid "GOK cannot run because XKB display extension is missing.\n"
+msgstr ""
+"El GOK no pot executar-se perquè manca l'extensió de visualització d'XKB.\n"
+
+#: ../gok/main.c:2909
+msgid ""
+"The device you are using to operate GOK is also controlling the system "
+"pointer (or 'mouse pointer').  Conflicts with applications' use of the "
+"pointer may interfere with your ability to use applications or GOK.\n"
+"\n"
+"We strongly recommend configuring your input device as an 'Extended' input "
+"device instead; see GOK Help for more information."
+msgstr ""
+"El dispositiu que esteu fent servir amb el GOK també controla el punter del "
+"sistema (o «punter del ratolí»). Els conflicres amb l'ús del punter d'altres "
+"aplicacions pot interferir el bon funcionament del GOK amb les aplicacions.\n"
+"\n"
+"Es recomana configurar el dispositiu d'entrada com a «Extended», vegeu "
+"l'ajuda del GOK per a més informació."
+
+#: ../gok/main.c:2915
+msgid ""
+"The device you are using to control GOK is also controlling the system "
+"pointer.\n"
+"\n"
+"To avoid conflict with applications' use of the pointer, GOK will now "
+"disconnect the device you are using from the system pointer for the duration "
+"of your GOK session.\n"
+"\n"
+"Alternatively, you may configure GOK to use another input device instead; "
+"see Help for details."
+msgstr ""
+"El disposotiu que feu servir per a controlar el GOK també s'utilitza per "
+"controlar el punter del sistema.\n"
+"\n"
+"Per evitar conflictes amb aplicacions que utilitzen el punter, el GOK "
+"desconnectarà el dispositiu, i no es podrà fer servir de punter del sistema "
+"mentre duri la sessió del GOK.\n"
+"\n"
+"També podríeu configurar el GOK per a què utilitzi un altre dispositiu "
+"d'entrada, vegeu l'ajuda per a més detalls."
+
+#. no longer used!
+#: ../gok/main.c:2922 ../gok/main.c:2925
+msgid "You appear to be configuring GOK to use 'core pointer' mode."
+msgstr "Sembla que configureu el GOK per utilitzar el mode «punter principal»."
+
+#: ../gok/main.c:3022
+msgid ""
+"Assistive Technology Support Is Not Enabled.\n"
+"\n"
+"You can start GOK without enabling support for assistive technologies. "
+"However, some of the features of the application might not be available.\n"
+"\n"
+"To enable support for assistive technologies and log in to a new session "
+"with the change enabled, click Enable and Log Out.\n"
+"\n"
+"To continue using GOK, click Continue.\n"
+"\n"
+"To quit GOK, click Close.\n"
+"\n"
+msgstr ""
+"El support de tecnologia assistiva no està habilitat.\n"
+"\n"
+"Podeu iniciar GOK sense habilitar el suport per a les tecnologies "
+"assistives. Algunes funcions, però, poden no estar disponibles.\n"
+"\n"
+"Per habilitar el suport per a tecnologies assistives i entrar a una nova "
+"sessió amb el canvi habilitat, feu clic en «Habilita i surt».\n"
+"\n"
+"Per continuar fent servir GOK, feu clic en «Continua».\n"
+"\n"
+"Per sortir de GOK, feu clic en «Tanca».\n"
+"\n"
+
+#: ../gok/main.c:3041
+msgid "Enable and Log Out"
+msgstr "Habilita i surt"
+
+#: ../gok/main.c:3053
+msgid "Continue"
+msgstr "Continua"
+
+#: ../inverse-scanning.xml.in.h:12
+msgid "Inverse Scanning"
+msgstr "Escaneig invers"
+
+#: ../inverse-scanning.xml.in.h:17 ../singlekey-inverse-scanning.xml.in.h:13
+msgid "Press and hold a switch to scan.  Press another switch to select."
+msgstr ""
+"Premeu i mantingueu un commutador per escanejar. Premeu un altre commutador "
+"per seleccionar."
+
+#: ../inverse-scanning.xml.in.h:21 ../singlekey-inverse-scanning.xml.in.h:17
+msgid "Scan:"
+msgstr "Escaneja:"
+
+#. User interface for the access method
+#: ../singlekey-automatic-scanning.xml.in.h:21
+msgid "Single Key Automatic Scanning"
+msgstr "Escaneig automàtic de tecla simple"
+
+#: ../singlekey-automatic-scanning.xml.in.h:22
+msgid "Start Scanning:"
+msgstr "Comença l'anàlisi:"
+
+#: ../singlekey-automatic-scanning.xml.in.h:25
+msgid "Wrap"
+msgstr "Ajusta"
+
+#: ../singlekey-inverse-scanning.xml.in.h:19
+msgid "Single Key Inverse Scanning"
+msgstr "Escaneig invers de tecla simple"
+
+#: ../directed.xml.in.h:2
+#, fuzzy
+msgid "5 Switch Directed"
+msgstr "Directe"
+
+#: ../directed.xml.in.h:5
+msgid "Down:"
+msgstr "Avall:"
+
+#: ../directed.xml.in.h:16
+msgid "Up:"
+msgstr "Amunt:"
+
+#: ../hide.kbd.in.h:1
+msgid "Show"
+msgstr "Mostra"
+
+#: ../launcher.kbd.in.h:1
+msgid "Help Browser"
+msgstr "Navegador d'ajuda"
+
+#: ../launcher.kbd.in.h:2
+msgid "Terminal"
+msgstr "Terminal"
+
+#: ../launcher.kbd.in.h:3
+msgid "Text Editor"
+msgstr "Editor de text"
+
+#: ../launcher.kbd.in.h:4
+msgid "Web Browser"
+msgstr "Navegador web"
+
+#. Translators: one word meaning: to enter text.
+#: ../main.kbd.in.h:3
+msgid "Compose"
+msgstr "Composa"
+
+#. Translators: launcher, as in launching/running programs
+#: ../main.kbd.in.h:6
+msgid "Launcher"
+msgstr "Llançador"
+
+#: ../main.kbd.in.h:8
+msgid "Mouse"
+msgstr "Ratolí"
+
+#: ../mouse.kbd.in.h:1
+msgid "Button 1"
+msgstr "Botó 1"
+
+#: ../mouse.kbd.in.h:2
+msgid "Button 2"
+msgstr "Botó 2"
+
+#: ../mouse.kbd.in.h:3
+msgid "Button 3"
+msgstr "Botó 3"
+
+#: ../mouse.kbd.in.h:4
+msgid "Dbl Click"
+msgstr "Doble clic"
+
+#. Translators: verb.
+#: ../mouse.kbd.in.h:6
+msgid "Latch"
+msgstr "Ferma"
+
+#: ../mouse.kbd.in.h:7
+msgid "Pointer"
+msgstr "Punter"
+
+#: ../mouse.kbd.in.h:8
+msgid "Repeat"
+msgstr "Repeteix"
+
+#: ../move-resize.kbd.in.h:7
+msgid "Fill"
+msgstr "Emplena"
+
+#: ../move-resize.kbd.in.h:8
+msgid "Float"
+msgstr "Flota"
+
+#: ../move-resize.kbd.in.h:12
+msgid "Narrower"
+msgstr "Més estret"
+
+#: ../move-resize.kbd.in.h:13
+msgid "Repeat Next Key"
+msgstr "Repeteix la següent tecla"
+
+#. Translators: shorter as in height.
+#: ../move-resize.kbd.in.h:17
+msgid "Shorter"
+msgstr "Més curt"
+
+#: ../move-resize.kbd.in.h:18
+msgid "Taller"
+msgstr "Més alt"
+
+#: ../move-resize.kbd.in.h:21
+msgid "Wider"
+msgstr "Més ample"
+
+#: ../numberpad.kbd.in.h:1
+msgid "Ctrl"
+msgstr "Ctrl"
+
+#: ../numberpad.kbd.in.h:2
+msgid "Del"
+msgstr "Supr"
+
+#: ../numberpad.kbd.in.h:7
+msgid "Ins"
+msgstr "Ins"
+
+#: ../numberpad.kbd.in.h:9
+msgid "Num"
+msgstr "Núm"
+
+#. Translators: abbreviation for Page Down.
+#: ../numberpad.kbd.in.h:11
+msgid "PgDn"
+msgstr "PgDn"
+
+#. Translators: abbreviation for Page Up.
+#: ../numberpad.kbd.in.h:13
+msgid "PgUp"
+msgstr "PgUp"
+
+#: ../numberpad.kbd.in.h:15
+msgid "Shift"
+msgstr "Maj"
+
+#: ../numberpad.kbd.in.h:17
+msgid "Tab&lt;-"
+msgstr "Tab&lt;-"
+
+#. Translators: short phrase to confirm that user wants to quit.
+#: ../quit.kbd.in.h:2
+msgid "Really Quit!"
+msgstr "Surt de veritat!"
+
+#~ msgid "Highlight:"
+#~ msgstr "Ressaltat:"
+
+#~ msgid "Selection:"
+#~ msgstr "Selecció:"
+
+#~ msgid "Key 1"
+#~ msgstr "Tecla 1"
+
+#~ msgid "Key 2"
+#~ msgstr "Tecla 2"
+
+#~ msgid "Key 3"
+#~ msgstr "Tecla 3"
+
+#~ msgid "Key 4"
+#~ msgstr "Tecla 4"
+
+#~ msgid "example key 1"
+#~ msgstr "exemple tecla 1"
+
+#~ msgid "example key 2"
+#~ msgstr "exemple tecla 2"
+
+#~ msgid "example key 3"
+#~ msgstr "exemple tecla 3"
+
+#~ msgid "example key 4"
+#~ msgstr "exemple tecla 4"
+
+#~ msgid "E"
+#~ msgstr "E"
+
+#~ msgid "N"
+#~ msgstr "N"
+
+#~ msgid "NE"
+#~ msgstr "NE"
+
+#~ msgid "NW"
+#~ msgstr "NO"
+
+#~ msgid "S"
+#~ msgstr "S"
+
+#~ msgid "SE"
+#~ msgstr "SE"
+
+#~ msgid "SW"
+#~ msgstr "SO"
+
+#~ msgid "W"
+#~ msgstr "O"
+
+#~ msgid "\"Alt\""
+#~ msgstr "«Alt»"
+
+#~ msgid "\"Shift AltGr Level-3\""
+#~ msgstr "«Shift AltGr Nivell-3»"
+
+#~ msgid "Extra word list file"
+#~ msgstr "Fitxer extra de llista de paraules"
+
+#~ msgid "Path(s) to file(s) containing additional word list to search."
+#~ msgstr ""
+#~ "Camins a fitxer que continguen llistes de paraules addicionals a cercar."
+
+#~ msgid "Text Manipulation"
+#~ msgstr "Manipulació del text"
+
+#~ msgid ""
+#~ "Copyright (C) 2001-2003 Sun Microsystems, Copyright (C) 2001-2003 "
+#~ "University of Toronto"
+#~ msgstr ""
+#~ "Copyright © 2001-2003 Sun Microsystems, Copyright © 2001-2003 Universitat "
+#~ "de Toronto"
+
+#~ msgid "Select extra word list file"
+#~ msgstr "Seleccioneu un fitxer amb una llista extra de paraules"
+
+#~ msgid "_Try"
+#~ msgstr "_Prova"
+
+#~ msgid "label84"
+#~ msgstr "etiqueta84"
+
+#~ msgid "label85"
+#~ msgstr "etiqueta85"
+
+#~ msgid "Couldn't find pixmap file: %s"
+#~ msgstr "No s'ha trobat el fitxer de mapa de píxels: %s"
+
+#~ msgid "cut"
+#~ msgstr "talla"
+
+#~ msgid "copy"
+#~ msgstr "còpia"
+
+#~ msgid "paste"
+#~ msgstr "enganxa"
+
+#~ msgid "clear"
+#~ msgstr "esborra"
+
+#~ msgid "gok_scanner_initialize failed!"
+#~ msgstr "gok_scanner_initialize ha fallat!"
+
+#~ msgid "Coded Input"
+#~ msgstr "Entrada Codificada"
+
+#~ msgid "Invert Colors"
+#~ msgstr "Inverteix Colors"
+
+#~ msgid "Swap Background And Text Colors"
+#~ msgstr "Intercanvia Fons I Colors de Texte"
+
+#~ msgid "Function Name:"
+#~ msgstr "Nom de Funció:"
+
+#~ msgid "Create New Function"
+#~ msgstr "Crea Nova Funció"
+
+#~ msgid "Functions"
+#~ msgstr "Funcions"
+
+#~ msgid "Enter Text:"
+#~ msgstr "Entra el Texte:"
+
+#~ msgid "Access Method Functions:"
+#~ msgstr "Mètode d'accés de funcions:"
+
+#~ msgid "Insert Function"
+#~ msgstr "Insereix Funció"
+
+#~ msgid "GOK Functions:"
+#~ msgstr "Funcions del GOK"
+
+#~ msgid "display the access method wizard"
+#~ msgstr "mostra el mètode d'accés auxiliar"
+
+#~ msgid "Direct"
+#~ msgstr "Directe"
+
+#~ msgid ""
+#~ "Drive the highlighter using switches. Press another switch to select."
+#~ msgstr ""
+#~ "Porta el ressaltador fent servir els commutadors. Prem un altre "
+#~ "commutador per seleccionar."
+
+#~ msgid "Column/Row"
+#~ msgstr "Columna/Fila"
+
+#~ msgid "Automatic"
+#~ msgstr "Automàtic"
+
+#~ msgid "Coded Input (switch)"
+#~ msgstr "Entrada codificada (commutador)"
+
+#~ msgid "Binary or quadrant coding using switches."
+#~ msgstr "Codificar binaris o cuadrants fent servir commutadors."
+
+#~ msgid "halves"
+#~ msgstr "mitjanes"
+
+#~ msgid "quarters"
+#~ msgstr "quartets"
+
+#~ msgid "Clockwise"
+#~ msgstr "En el sentit de les agulles del rellotge"
+
+#~ msgid "Counterclockwise"
+#~ msgstr "En el sentit contrari de les agulles del rellotge"
+
+#~ msgid "This is an optional command"
+#~ msgstr "Aquesta és una ordre opcional"
+
+#~ msgid "First Block:"
+#~ msgstr "Primer Bloc:"
+
+#~ msgid "Second Block:"
+#~ msgstr "Segon Bloc:"
+
+#~ msgid "Third Block:"
+#~ msgstr "Tercer Bloc:"
+
+#~ msgid "Fourth Block:"
+#~ msgstr "Quart Bloc:"
+
+#~ msgid "Binary or quadrant selection"
+#~ msgstr "Selecció binària o quadrant"

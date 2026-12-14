@@ -1,0 +1,367 @@
+# Romanian translation for gnome-volume-manager
+# Copyright (C) 2004 Free Software Foundation, Inc.
+# Mişu Moldovan <dumol@go.ro>, 2004.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-volume-manger\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-03-02 20:47+0100\n"
+"PO-Revision-Date: 2005-03-03 04:13+0200\n"
+"Last-Translator: Mişu Moldovan <dumol@go.ro>\n"
+"Language-Team: Romanian <gnomero-list@lists.sourceforge.net>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;"
+
+#: gnome-volume-manager.schemas.in.h:1
+msgid "':' delimited list of paths to check for autorun binaries and scripts."
+msgstr "listă delimitată prin „:” de căi cu fişiere binare şi scripturi."
+
+#: gnome-volume-manager.schemas.in.h:2
+msgid "Automount removable drives"
+msgstr "Unităţi amovibile automontabile"
+
+#: gnome-volume-manager.schemas.in.h:3
+msgid "Automount removable media"
+msgstr "Medii amovibile automontabile"
+
+#: gnome-volume-manager.schemas.in.h:4
+msgid "Autorun nautilus"
+msgstr "Deschidere automată a unei ferestre Nautilus"
+
+#: gnome-volume-manager.schemas.in.h:5
+msgid "Autorun path"
+msgstr "Cale „autorun”"
+
+#: gnome-volume-manager.schemas.in.h:6
+msgid "CD burn command"
+msgstr "Comandă ardere CD"
+
+#: gnome-volume-manager.schemas.in.h:7
+msgid "CD play command"
+msgstr "Comandă redare CD"
+
+#: gnome-volume-manager.schemas.in.h:8
+msgid ""
+"Command to run when a digital camera is connected or media from a digital "
+"camera is inserted."
+msgstr ""
+"Aplicaţie de pornit la conectarea unei camere digitale sau la introducerea unui "
+"mediu de stare al unei camere digitale."
+
+#: gnome-volume-manager.schemas.in.h:9
+msgid "Command to run when a video DVD is inserted."
+msgstr "Aplicaţie de pornit la introducerea unui DVD video."
+
+#: gnome-volume-manager.schemas.in.h:10
+msgid "Command to run when an audio CD is inserted."
+msgstr "Aplicaţie de pornit la introducerea unui CD audio."
+
+#: gnome-volume-manager.schemas.in.h:11
+msgid "Command to run when an empty CD is inserted."
+msgstr "Aplicaţie de pornit la introducerea unui CD gol."
+
+#: gnome-volume-manager.schemas.in.h:12
+msgid "Command to run when the eject button on a optical drive is pressed."
+msgstr ""
+"Aplicaţie de pornit la apăsarea butonului de eject al unei unităţi optice."
+
+#: gnome-volume-manager.schemas.in.h:13
+msgid "DVD play command"
+msgstr "Aplicaţie de redare DVD"
+
+#: gnome-volume-manager.schemas.in.h:14
+msgid "Eject command"
+msgstr "Comandă eject"
+
+#: gnome-volume-manager.schemas.in.h:15
+msgid "Open nautilus on removeable media insert."
+msgstr "Deschide o fereastră Nautilus la introducerea unui mediu amovibil."
+
+#: gnome-volume-manager.schemas.in.h:16
+msgid "Perform autorun"
+msgstr "Activare „autorun”"
+
+#: gnome-volume-manager.schemas.in.h:17
+msgid "Photo management command"
+msgstr "Aplicaţie pentru manipulare de imagini"
+
+#: gnome-volume-manager.schemas.in.h:18
+msgid "Play inserted audio CD's"
+msgstr "Redă CD-urile audio inserate"
+
+#: gnome-volume-manager.schemas.in.h:19
+msgid "Play inserted video DVDs"
+msgstr "Redă DVD-urile video inserate"
+
+#: gnome-volume-manager.schemas.in.h:20
+msgid "Run CD burn command"
+msgstr "Aplicaţie de ardere CD-uri"
+
+#: gnome-volume-manager.schemas.in.h:21
+msgid "Run photo management command"
+msgstr "Porneşte aplicaţia pentru manipularea de imagini"
+
+#: gnome-volume-manager.schemas.in.h:22
+msgid ""
+"Whether autorun programs (binaries and scripts located in 'autorun_path') "
+"are run on newly mounted media."
+msgstr ""
+"Specifică dacă programele de pornit automat (binare sau scripturi aflate în "
+"calea „autorun_path”) vor fi lansate la montarea mediilor de stocare."
+
+#: gnome-volume-manager.schemas.in.h:23
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"drives when they are inserted."
+msgstr ""
+"Specifică dacă gnome-volume-manager va monta automat unităţile de stocare "
+"amovibile atunci când sunt inserate."
+
+#: gnome-volume-manager.schemas.in.h:24
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"media when they are inserted."
+msgstr ""
+"Specifică dacă gnome-volume-manager va monta automat mediile de stocare "
+"amovibile când sunt inserate."
+
+#: gnome-volume-manager.schemas.in.h:25
+msgid ""
+"Whether, when a blank CD is inserted, gnome-volume-manager should run "
+"'autoburn_cdr_command'."
+msgstr ""
+"Specifică dacă gnome-volume-manager va executa „autoburn_cdr_command” la "
+"introducerea unui CD gol"
+
+#: gnome-volume-manager.schemas.in.h:26
+msgid ""
+"Whether, when a digital camera is connected or media from a digital camera "
+"is inserted, gnome-volume-manager should run 'autophoto_command'."
+msgstr ""
+"Specifică dacă gnome-volume-manager va executa „autophoto_command” la "
+"conectarea unei camere digitale sau la introducerea unui mediu de stocare al "
+"unei camere digitale."
+
+#: gnome-volume-manager.schemas.in.h:27
+msgid ""
+"Whether, when a video DVD is inserted, gnome-volume-manager should run "
+"'autoplay_dvd_command'."
+msgstr ""
+"Specifică dacă gnome-volume-manager va executa „autoplay-dvd-command la "
+"introducerea unui DVD video."
+
+#: gnome-volume-manager.schemas.in.h:28
+msgid ""
+"Whether, when an audio CD is inserted, gnome-volume-manager should run "
+"'autoplay_cda_command'."
+msgstr ""
+"Specifică dacă gnome-volume-manager va executa „autoplay_cda_command la "
+"introducerea unui CD audio."
+
+#: gnome-volume-properties.desktop.in.h:1
+msgid "Configure management of removable drives and media"
+msgstr "Configurare management de unităţi şi medii amovibile"
+
+#: gnome-volume-properties.desktop.in.h:2
+msgid "Removable Drives and Media"
+msgstr "Unităţi şi medii amovibile"
+
+#: gnome-volume-properties.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: gnome-volume-properties.glade.h:2
+msgid "*"
+msgstr "*"
+
+#: gnome-volume-properties.glade.h:3
+msgid "<b>Audio CD Discs</b>"
+msgstr "<b>CD-uri audio</b>"
+
+#: gnome-volume-properties.glade.h:4
+msgid "<b>Blank CD and DVD Discs</b>"
+msgstr "<b>CD-uri şi DVD-uri goale</b>"
+
+#: gnome-volume-properties.glade.h:5
+msgid "<b>Digital Camera</b>"
+msgstr "<b>Camere digitale</b>"
+
+#: gnome-volume-properties.glade.h:6
+msgid "<b>Removable Storage</b>"
+msgstr "<b>Unităţi amovibile</b>"
+
+#: gnome-volume-properties.glade.h:7
+msgid "<b>Video DVD Discs</b>"
+msgstr "<b>DVD-uri video</b>"
+
+#: gnome-volume-properties.glade.h:8
+msgid "Browse _removable media when inserted"
+msgstr "_Navighează în unităţile amovibile la introducere"
+
+#: gnome-volume-properties.glade.h:9
+msgid "C_ommand:"
+msgstr "C_omandă:"
+
+#: gnome-volume-properties.glade.h:10
+msgid "Co_mmand:"
+msgstr "Co_mandă:"
+
+#: gnome-volume-properties.glade.h:11
+msgid "Comman_d:"
+msgstr "Coman_dă:"
+
+#: gnome-volume-properties.glade.h:12
+msgid "Command:"
+msgstr "Comandă:"
+
+#: gnome-volume-properties.glade.h:13
+msgid "Drives and Media Preferences"
+msgstr "Preferinţe unităţi şi medii de stocare"
+
+#: gnome-volume-properties.glade.h:14
+msgid "Import digital _photographs when connected"
+msgstr "Importă _fotografiile la conectare"
+
+#: gnome-volume-properties.glade.h:15
+msgid "Mount removable media when _inserted"
+msgstr "Montează unităţile amovibile la _introducere"
+
+#: gnome-volume-properties.glade.h:16
+msgid "Multimedia"
+msgstr "Multimedia"
+
+#: gnome-volume-properties.glade.h:17
+msgid "Perform action on _blank discs when inserted"
+msgstr "Execută o acţiune la introducerea unui _CD gol"
+
+#: gnome-volume-properties.glade.h:18
+msgid "Play _audio CD discs when inserted"
+msgstr "Redă CD-urile audio la introducere"
+
+#: gnome-volume-properties.glade.h:19
+msgid "Play _video DVD disks when inserted"
+msgstr "Redă DVD-urile _video la introducere"
+
+#: gnome-volume-properties.glade.h:20
+msgid "Removable Drives and Media Preferences"
+msgstr "Preferinţe unităţi şi medii de stocare"
+
+#: gnome-volume-properties.glade.h:21
+msgid "Storage"
+msgstr "Stocare"
+
+#: gnome-volume-properties.glade.h:22
+msgid "_Auto-run programs on new drives and media"
+msgstr "_Lansează automat programele din noile unităţi"
+
+#: gnome-volume-properties.glade.h:23
+msgid "_Mount removable drives when hot-plugged"
+msgstr "_Montează unităţile amovibile la conectarea „hot-plug”"
+
+#: src/manager.c:229
+msgid "Run command from inserted media?"
+msgstr "Rulez comanda din mediul inserat?"
+
+#: src/manager.c:232
+#, c-format
+msgid "The file \"%s\" on the inserted media is an auto-runfile."
+msgstr "Fişierul „%s” de pe mediul introdus este un fişier de rulare automată."
+
+#: src/manager.c:237
+msgid "_Run Command"
+msgstr "Comandă _pornire"
+
+#: src/manager.c:319
+msgid "Import photos from device?"
+msgstr "Import fotografiile din dispozitiv?"
+
+#: src/manager.c:321
+msgid ""
+"There are photos on the inserted media. Would you like to import these "
+"photos into your photo album?"
+msgstr ""
+"Mediul introdus conţine fotografii. Doriţi să import aceste fotografii "
+"în albumul dvs.?"
+
+#: src/manager.c:327 src/manager.c:373
+msgid "_Import Photos"
+msgstr "_Importă fotografii"
+
+#: src/manager.c:366
+msgid "Import photos from camera?"
+msgstr "Import fotografiile din aparat?"
+
+#: src/manager.c:368
+msgid ""
+"There are photos on the plugged-in camera. Would you like to import these "
+"photos into your photo album?"
+msgstr ""
+"Aparatul foto conectat conţine fotografii. Doriţi să import aceste "
+"fotografii în albumul dvs.?"
+
+#: src/manager.c:556
+msgid "Browse files or play tracks from disc?"
+msgstr "Doriţi să navigaţi prin fişiere sau să ascultaţi piesele de pe disc?"
+
+#: src/manager.c:559
+msgid ""
+"There are both audio tracks and data files on the inserted disc. Choose if "
+"you want to play the audio tracks to listen to music or browse the files to "
+"manage the stored data."
+msgstr ""
+"Discul introdus conţine atât piese audio cât şi fişiere cu date. Vă rog "
+"să alegeţi dacă doriţi să ascultaţi piesele audio sau să navigaţi prin "
+"fişiere."
+
+#: src/manager.c:565
+msgid "_Browse Files"
+msgstr "_Navighează prin fişiere"
+
+#: src/manager.c:567
+msgid "_Play Tracks"
+msgstr "_Redă piesele"
+
+#: src/properties.c:187
+#, c-format
+msgid ""
+"Error starting gnome-volume-manager daemon:\n"
+"%s"
+msgstr ""
+"Eroarea la pornirea demonului gnome-volume-manager:\n"
+"%s"
+
+#: src/properties.c:375
+msgid "Volume management not supported"
+msgstr "Gestionarea volumului nu este suportată"
+
+#: src/properties.c:377
+msgid ""
+"The \"hald\" service is required but not currently running. Enable the "
+"service and rerun this applet, or contact your system administrator."
+msgstr ""
+"Serviciul „hald” este necesar, însă nu rulează momentan. Vă rog să "
+"activaţi serviciul şi să rulaţi din nou progrămelul sau să contactaţi administratorul "
+"dvs. de sistem."
+
+#: src/properties.c:400
+msgid "Could not load the main interface"
+msgstr "Nu am reuşit să încarc interfaţa principală"
+
+#: src/properties.c:403
+msgid "Please make sure that the volume manager is properly installed"
+msgstr "Vă rugăm să vă asiguraţi că gnome-volume-manager este corect instalat"
+
+#~ msgid "Play DVD Videos when inserted"
+#~ msgstr "Redare DVD-uri video la inserare"
+
+#~ msgid "Play a_udio CDs when inserted"
+#~ msgstr "Redare CD-uri _audio la inserare"
+
+#~ msgid "Do you want to run %s?"
+#~ msgstr "Doriţi să porniţi %s?"
+
+#~ msgid "_Play"
+#~ msgstr "_Redare"

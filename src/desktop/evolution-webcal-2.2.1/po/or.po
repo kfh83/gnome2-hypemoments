@@ -1,0 +1,157 @@
+# Oriya translation of evolution-webcal.HEAD.pot.
+# Copyright (C) 2004, Free Software Foundation, Inc.
+# This file is distributed under the same license as the evolution-webcal package.
+# Gora Mohanty <gora_mohanty@yahoo.co.in>, 2004.
+# $Id: or.po,v 1.6 2005/01/10 16:56:40 dobey Exp $
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: evolution-webcal.HEAD.or\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-01-10 11:55-0500\n"
+"PO-Revision-Date: 2004-09-03 02:05+0530\n"
+"Last-Translator: Gora Mohanty <gora_mohanty@yahoo.co.in>\n"
+"Language-Team: Oriya <oriya-group@lists.sarovar.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: evolution-webcal.schemas.in.in.h:1
+msgid "How to handle webcal URLs"
+msgstr "ୱେବକାଲ ୟୁ.ଆର.ଏଲ.ଗୁଡ଼ିକୁ କିପରି ବ୍ଯବହାର କରାଯିବ"
+
+#: evolution-webcal.schemas.in.in.h:2
+msgid "Run program in terminal"
+msgstr "କାରିକାକୁ ଟର୍ମିନାଲରେ ଚଳାନ୍ତୁ"
+
+#: evolution-webcal.schemas.in.in.h:3
+msgid "Set to true to have a program specified in command handle webcal URLs"
+msgstr ""
+"ୱେବକାଲ ୟୁ.ଆର.ଏଲ.ଗୁଡ଼ିକୁ ନିର୍ଦ୍ଦେଶରେ ଉଲ୍ଲେଖିତ ହୋଇଥିବା କାରିକା ଦ୍ବାରା ବ୍ଯବହାର କରିବା ପାଇଁ ଏହାକୁ "
+"ସତ ବିନ୍ଯାସ କରନ୍ତୁ"
+
+#: evolution-webcal.schemas.in.in.h:4
+msgid "True if the program to handle this URL should be run in a terminal"
+msgstr "ସତ ଯଦି ଏହି ୟୁ.ଆର.ଏଲ.କୁ ଚଳାଇବା କାରିକାକୁ ଟର୍ମିନାଲରେ ଚଳାଇବା ଉଚିତ"
+
+#: evolution-webcal.schemas.in.in.h:5
+msgid "URL handler for webcal uris"
+msgstr "ୱେବକାଲ ୟୁ.ଆର.ଆଇ.ଗୁଡ଼ିକ ପାଇଁ ୟୁ.ଆର.ଏଲ. ଚାଳକ"
+
+#: src/evolution-webcal-main.c:53
+#, c-format
+msgid ""
+"There was an error parsing the calendar, \"%s\". Please verify that it is a "
+"valid calendar, and try again."
+msgstr ""
+"\"%s\" କାଲେଣ୍ଡରକୁ ବିଶ୍ଳେଷଣ କରିବୋରେ ତୃଟି. ଦୟା କରି ଯାଞ୍ଚ କରନ୍ତୁ କି ଏହା ଗୋଟିଏ ବୈଧ କାଲେଣ୍ଡର, "
+"ଏବଂ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ."
+
+#: src/evolution-webcal-main.c:58
+msgid "Error Parsing Calendar"
+msgstr "କାଲେଣ୍ଡରକୁ ବିଶ୍ଳେଷଣ କରିବୋରେ ତ୍ରୁଟି"
+
+#: src/evolution-webcal-main.c:124
+#, c-format
+msgid "Access to the calendar, \"%s\", is forbidden."
+msgstr "\"%s\" କାଲେଣ୍ଡର ପାଇଁ ପ୍ରବେଶାନୁମତି ନିଷେଧ."
+
+#: src/evolution-webcal-main.c:129
+#, c-format
+msgid "The calendar, \"%s\", was not found on the server."
+msgstr "\"%s\" କାଲେଣ୍ଡର ଏହି ସେବକରେ ମିଳିଲା ନାହିଁ."
+
+#: src/evolution-webcal-main.c:134
+#, c-format
+msgid "There was an internal server error while trying to load \"%s\"."
+msgstr "\"%s\" ଧାରଣ କରିବା ସମୟରେ ଏକ ଆଭ୍ଯନ୍ତରୀଣ ତ୍ରୁଟି ହେଲା."
+
+#: src/evolution-webcal-main.c:139
+#, c-format
+msgid "There was an error loading the calendar, \"%s\"."
+msgstr "\"%s\" କାଲେଣ୍ଡରକୁ ଧାରଣ କରିବାରେ ତ୍ରୁଟି ହେଲା."
+
+#: src/evolution-webcal-main.c:144
+msgid "Error Loading Calendar"
+msgstr "କାଲେଣ୍ଡର ଧାରଣ କରିବାରେ ତ୍ରୁଟି"
+
+#: src/evolution-webcal-main.c:173
+#, c-format
+msgid "The URI \"%s\" is invalid."
+msgstr "\"%s\" ୟୁ.ଆର.ଆଇ.ଟି ଅବୈଧ."
+
+#: src/evolution-webcal-main.c:174
+msgid "Invalid URI Specified"
+msgstr "ଅବୈଧ ୟୁ.ଆର.ଆଇ. ନିର୍ଦ୍ଦିଷ୍ଟ କରାଯାଇଛି"
+
+#: src/evolution-webcal-main.c:220
+msgid "No URI Specified"
+msgstr "କୌଣସି ୟୁ.ଆର.ଆଇ. ନିର୍ଦ୍ଦିଷ୍ଟ କରାଯାଇ ନାହିଁ"
+
+#: src/evolution-webcal-main.c:221
+msgid ""
+"No URI to load was specified. You need to pass the URI of the calendar to "
+"subscribe to, as an argument on the command line."
+msgstr ""
+"କୌଣସି ୟୁ.ଆର.ଆଇ. ଧାରଣ କରିବା ପାଇଁ ନିର୍ଦ୍ଦିଷ୍ଟ କରାଯାଇ ନାହିଁ. ଆପଣ ଜେଉଁ କାଲେଣ୍ଡର ବ୍ଯବହାର କରିବାକୁ "
+"ଚାହାନ୍ତି, ତାହାର ୟୁ.ଆର.ଆଇ.କୁ ଏକ ପାଠ୍ଯ ନିର୍ଦ୍ଦେଶ ବିକଳ୍ପ ରୂପେ ଦେବାକୁ ପଡ଼ିବ."
+
+#: src/evolution-webcal-notify.c:270
+#, fuzzy, c-format
+msgid "No events or tasks were found in the calendar \"%s\"."
+msgstr "\"%s\" କାଲେଣ୍ଡରକୁ ଧାରଣ କରିବାରେ ତ୍ରୁଟି ହେଲା."
+
+#: src/evolution-webcal-notify.c:273
+msgid "<b>No Tasks or Events Found</b>"
+msgstr ""
+
+#: src/evolution-webcal-notify.c:329
+#, fuzzy, c-format
+msgid ""
+"You are already subscribed to the calendar \"%s\". Please subscribe to "
+"another calendar."
+msgstr ""
+"ଆପଣ \"%s\" କାଲେଣ୍ଡରକୁ ପୂର୍ବରୁ ବ୍ଯବହାର କରୁଛନ୍ତି. ଦୟା କରି ଗୋଟିଏ ଅନ୍ଯ କାଲେଣ୍ଡର ବ୍ଯବହାର କରନ୍ତୁ."
+
+#: src/evolution-webcal-notify.c:332
+msgid "<b>Already Subscribed</b>"
+msgstr "<b>ପୂର୍ବରୁ ବ୍ଯବହାର କରୁଛନ୍ତି</b>"
+
+#: src/evolution-webcal-notify.c:357
+msgid "Subscribe to Calendar"
+msgstr "ଏହି କାଲେଣ୍ଡରକୁ ବ୍ଯବହାର କରନ୍ତୁ"
+
+#: src/evolution-webcal-notify.c:402
+msgid "_Subscribe"
+msgstr "ବ୍ଯବହାର କରନ୍ତୁ (_S)"
+
+#. Description
+#: src/evolution-webcal-notify.c:441
+msgid "No Description"
+msgstr "କୌଣସି ବର୍ଣ୍ଣନା ନାହିଁ"
+
+#. Refresh entry label
+#: src/evolution-webcal-notify.c:459
+msgid "_Refresh Every:"
+msgstr "ଏତିକି ସମୟରେ ସତେଜନ କରନ୍ତୁ: (_R)"
+
+#. Color picker label
+#: src/evolution-webcal-notify.c:465
+msgid "C_olor:"
+msgstr "ରଙ୍ଗ: (_o)"
+
+#: src/evolution-webcal-notify.c:494
+msgid "Days"
+msgstr "ଦିନ"
+
+#: src/evolution-webcal-notify.c:498
+msgid "Hours"
+msgstr "ଘଣ୍ଟା"
+
+#: src/evolution-webcal-notify.c:502
+msgid "Minutes"
+msgstr "ମିନିଟ"
+
+#: src/evolution-webcal-notify.c:506
+msgid "Weeks"
+msgstr "ସପ୍ତାହ"

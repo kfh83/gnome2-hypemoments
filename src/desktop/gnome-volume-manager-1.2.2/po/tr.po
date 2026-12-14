@@ -1,0 +1,277 @@
+# translation of gnome-volume-manager to Turkish
+# This file is distributed under the same license as the gnome-volume-manager package.
+# Copyright (C) 2004.
+# Baris Cicek <baris@teamforce.name.tr>, 2004.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-volume-manager\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-09-10 01:29+0300\n"
+"PO-Revision-Date: 2004-09-10 01:46+0300\n"
+"Last-Translator: Baris Cicek <baris@teamforce.name.tr>\n"
+"Language-Team: Turkish <gnome-turk@gnome.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms:  nplurals=1; plural=0;\n"
+
+#: gnome-volume-manager.schemas.in.h:1
+msgid "':' delimited list of paths to check for autorun binaries and scripts."
+msgstr "Otomatik çalıştırmak için aranacak ikili dosyarın ve betiklerin yollarının ':' ile ayırılmış listesi."
+
+#: gnome-volume-manager.schemas.in.h:2
+msgid "Automount removable drives"
+msgstr "Ayrılabilir sürücüleri otomatik bağla"
+
+#: gnome-volume-manager.schemas.in.h:3
+msgid "Automount removable media"
+msgstr "Ayrılabilir araçları otomatik bağla"
+
+#: gnome-volume-manager.schemas.in.h:4
+msgid "Autorun nautilus"
+msgstr "Nautilus'u otomatik çalıştır"
+
+#: gnome-volume-manager.schemas.in.h:5
+msgid "Autorun path"
+msgstr "Yolu otomatik çalıştır"
+
+#: gnome-volume-manager.schemas.in.h:6
+msgid "CD burn command"
+msgstr "CD yazma komutu"
+
+#: gnome-volume-manager.schemas.in.h:7
+msgid "CD play command"
+msgstr "CD çalma komutu"
+
+#: gnome-volume-manager.schemas.in.h:8
+msgid ""
+"Command to run when a digital camera is connected or media from a digital "
+"camera is inserted."
+msgstr ""
+"Dijital fotoğraf makinesi bağlandığında ya da dijitan fotoğraf makinesinden "
+"bir araç eklendiğinde çalıştırılacak komut."
+
+#: gnome-volume-manager.schemas.in.h:9
+msgid "Command to run when a video DVD is inserted."
+msgstr "Video DVD'si konulduğunda çalıştırılacak komut."
+
+#: gnome-volume-manager.schemas.in.h:10
+msgid "Command to run when an audio CD is inserted."
+msgstr "Ses CD'si konulduğunda çalıştırılacak komut."
+
+#: gnome-volume-manager.schemas.in.h:11
+msgid "Command to run when an empty CD is inserted."
+msgstr "Boş CD konulduğunda çalıştırılacak komut."
+
+#: gnome-volume-manager.schemas.in.h:12
+msgid "Command to run when the eject button on a optical drive is pressed."
+msgstr "Optik sürücüdeki çıkartma düğmesi basıldığında çalıştırılacak komut."
+
+#: gnome-volume-manager.schemas.in.h:13
+msgid "DVD play command"
+msgstr "DVD çalma komutu"
+
+#: gnome-volume-manager.schemas.in.h:14
+msgid "Eject command"
+msgstr "Çıkartma komutu"
+
+#: gnome-volume-manager.schemas.in.h:15
+msgid "Open nautilus on removeable media insert."
+msgstr "Ayrılabilir disk kullanıldığında nautilus'u aç."
+
+#: gnome-volume-manager.schemas.in.h:16
+msgid "Perform autorun"
+msgstr "Otomatik çalıştır"
+
+#: gnome-volume-manager.schemas.in.h:17
+msgid "Photo management command"
+msgstr "Fotoğraf yönetim komutu"
+
+#: gnome-volume-manager.schemas.in.h:18
+msgid "Play inserted audio CD's"
+msgstr "Ses CD'si konuduğunda çal"
+
+#: gnome-volume-manager.schemas.in.h:19
+msgid "Play inserted video DVDs"
+msgstr "Video DVD'si konulduğunda oynat"
+
+#: gnome-volume-manager.schemas.in.h:20
+msgid "Run CD burn command"
+msgstr "CD yazma komutunu çalıştır"
+
+#: gnome-volume-manager.schemas.in.h:21
+msgid "Run photo management command"
+msgstr "Fotoğraf yönetim komutunu çalıştır"
+
+#: gnome-volume-manager.schemas.in.h:22
+msgid ""
+"Whether autorun programs (binaries and scripts located in 'autorun_path') "
+"are run on newly mounted media."
+msgstr ""
+"Otomatik çalıştırma programlarının ('autorun_path' içindeki ikili dosyalar ve "
+"betikler) yeni bağlanan araçlar için çalıştırılması."
+
+#: gnome-volume-manager.schemas.in.h:23
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"drives when they are inserted."
+msgstr ""
+"Ayrılabilir depo sürücüleri kullanıldığında gnome-volume-manager'ın kendiliğinden "
+"bağlaması."
+
+#: gnome-volume-manager.schemas.in.h:24
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"media when they are inserted."
+msgstr ""
+"Ayrılabilir depo araçları kullanıldığında gnome-volume-manager'ın kendiliğinden "
+"bağlaması."
+
+#: gnome-volume-manager.schemas.in.h:25
+msgid ""
+"Whether, when a blank CD is inserted, gnome-volume-manager should run "
+"'autoburn_cdr_command'."
+msgstr ""
+"Boş bir CD kullanıldığında, gnome-volume-manager'ın 'autoburn_cdr_command'ı "
+"çalıştırması."
+
+#: gnome-volume-manager.schemas.in.h:26
+msgid ""
+"Whether, when a digital camera is connected or media from a digital camera "
+"is inserted, gnome-volume-manager should run 'autophoto_command'."
+msgstr ""
+"Dijital fotoğraf makinesi bağlandığında ya da dijital fotoğraf makinesinden "
+"bir araç kullanıldığında, gnome-volume-manager'ın 'autophoto_command'ı "
+"çalıştırması."
+
+#: gnome-volume-manager.schemas.in.h:27
+msgid ""
+"Whether, when a video DVD is inserted, gnome-volume-manager should run "
+"'autoplay_dvd_command'."
+msgstr "Bir video DVD'si kullanıldığında, gnome-volume-manager'ın 'autoplay_dvd_command'ı çalıştırması."
+
+#: gnome-volume-manager.schemas.in.h:28
+msgid ""
+"Whether, when an audio CD is inserted, gnome-volume-manager should run "
+"'autoplay_cda_command'."
+msgstr "Bir ses CD'si kullanıldığında, gnome-volume-manager'ın 'autoplay_cda_command'ı çalıştırması."
+
+#: gnome-volume-properties.desktop.in.h:1
+msgid "Configure Management of Removable Devices"
+msgstr "Ayrılabilir Aygıtların Yönetiminin Ayarlayın"
+
+#: gnome-volume-properties.desktop.in.h:2
+msgid "Removable Storage"
+msgstr "Ayrılabilir Depo"
+
+#: gnome-volume-properties.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: gnome-volume-properties.glade.h:2
+msgid " Perform action on _blank CDs when inserted"
+msgstr " Boş _CD kullanıldığında eylem gerçekleştir"
+
+#: gnome-volume-properties.glade.h:3
+msgid "*"
+msgstr "*"
+
+#: gnome-volume-properties.glade.h:4
+msgid "<b>Audio CDs</b>"
+msgstr "<b>Ses CD'leri</b>"
+
+#: gnome-volume-properties.glade.h:5
+msgid "<b>Blank CDs</b>"
+msgstr "<b>Boş CD'ler</b>"
+
+#: gnome-volume-properties.glade.h:6
+msgid "<b>DVD Videos</b>"
+msgstr "<b>DVD Videoları</b>"
+
+#: gnome-volume-properties.glade.h:7
+msgid "<b>Digital Camera</b>"
+msgstr "<b>Dijital Fotoğraf Makinesi</b>"
+
+#: gnome-volume-properties.glade.h:8
+msgid "<b>Removable Storage</b>"
+msgstr "<b>Ayrılabilir Depo</b>"
+
+#: gnome-volume-properties.glade.h:9
+msgid "Browse _removable media when inserted"
+msgstr "_Ayrılabilir araç kullanıldığında göz at"
+
+#: gnome-volume-properties.glade.h:10
+msgid "Command:"
+msgstr "Komut:"
+
+#: gnome-volume-properties.glade.h:11
+msgid "Drives and Media Preferences"
+msgstr "Sürücüler ve Araç Tercihleri"
+
+#: gnome-volume-properties.glade.h:12
+msgid "Import digital _photo albums when connected"
+msgstr "Dijital _fotoğraf albümlerini bağlandığında aktar"
+
+#: gnome-volume-properties.glade.h:13
+msgid "Mount removable media when _inserted"
+msgstr "Ayrılabilir araçları _kullanıdıklarında bağla"
+
+#: gnome-volume-properties.glade.h:14
+msgid "Play DVD Videos when inserted"
+msgstr "DVD Video kullanıldığında oynat"
+
+#: gnome-volume-properties.glade.h:15
+msgid "Play _DVD Videos when inserted"
+msgstr "_DVD Video kullanıldığında oynat"
+
+#: gnome-volume-properties.glade.h:16
+msgid "Play a_udio CDs when inserted"
+msgstr "Ses _CD'leri kullanıdığıda çaldır"
+
+#: gnome-volume-properties.glade.h:17
+msgid "Play audio CDs when inserted"
+msgstr "Ses CD'leri kullanıdığıda çaldır"
+
+#: gnome-volume-properties.glade.h:18
+msgid "_Auto-run programs on new drives and media"
+msgstr "_Yeni sürücüler ve araçlarda otomatik çalıştır"
+
+#: gnome-volume-properties.glade.h:19
+msgid "_Mount removable drives when hot-plugged"
+msgstr "Ayrılabilir _sürücüler çalışma anında takıldığında bağla"
+
+#: src/manager.c:230
+#, c-format
+msgid "Do you want to run %s?"
+msgstr "%s çalıştırmak istiyor musunuz?"
+
+#: src/manager.c:318 src/manager.c:361
+msgid "_Import"
+msgstr "_Aktar"
+
+#: src/manager.c:551
+msgid "_Play"
+msgstr "_Oynat"
+
+#: src/manager.c:552
+msgid "_Browse"
+msgstr "_Göz at"
+
+#: src/properties.c:187
+#, c-format
+msgid ""
+"Error starting gnome-volume-manager daemon:\n"
+"%s"
+msgstr ""
+"gnome-volume-manager servisi başlatılırken hata:\n"
+"%s"
+
+#: src/properties.c:400
+msgid "Could not load the main interface"
+msgstr "Ana arayüz yüklenemedi"
+
+#: src/properties.c:402
+msgid "Please make sure that the volume manager is properly installed"
+msgstr "Lütfen gnome-volume-manager'ın doğru yüklendiğinden emin olun"
+

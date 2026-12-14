@@ -1,0 +1,86 @@
+/* $Id: volume.ccg,v 1.1 2004/03/02 09:59:47 murrayc Exp $ */
+// -*- C++ -*- // this is for the .ccg, I realize gensig puts one in
+
+/* Copyright 2003 gnome-vfsmm Development Team
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Library General Public
+ * License as published by the Free Software Foundation; either
+ * version 2 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Library General Public License for more details.
+ *
+ * You should have received a copy of the GNU Library General Public
+ * License along with this library; if not, write to the Free
+ * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ */
+
+#include <libgnomevfs/gnome-vfs-volume.h>
+#include <libgnomevfs/gnome-vfs-enum-types.h>
+#include <libgnomevfsmm/drive.h>
+
+namespace Gnome
+{
+
+namespace Vfs
+{
+
+namespace
+{
+
+class SignalProxy_VolumeOp
+{
+public:
+  typedef Volume::OpSlot SlotType;
+
+  SignalProxy_VolumeOp(const SlotType& slot);
+  ~SignalProxy_VolumeOp();
+
+  static void c_callback(gboolean succeeded, char* error, char* detailed_error, gpointer data);
+  
+protected:
+  SlotType slot_;
+};
+
+SignalProxy_VolumeOp::SignalProxy_VolumeOp(const SlotType& slot)
+: slot_(slot)
+{}
+
+SignalProxy_VolumeOp::~SignalProxy_VolumeOp()
+{}
+
+void SignalProxy_VolumeOp::c_callback(gboolean succeeded, char* error, char* detailed_error, gpointer data)
+{
+  SignalProxy_VolumeOp *const self = static_cast<SignalProxy_VolumeOp*>(data);
+
+  try
+  {
+    (self->slot_)(succeeded, Glib::ustring(error), Glib::ustring(detailed_error));
+  }
+  catch(...)
+  {
+    Glib::exception_handlers_invoke();
+  }
+}
+  
+} // anonymous namespace
+
+void Volume::unmount(const OpSlot& slot)
+{
+  SignalProxy_VolumeOp temp_proxy(slot);
+  gnome_vfs_volume_unmount(gobj(), &SignalProxy_VolumeOp::c_callback, &temp_proxy);
+}
+
+void Volume::eject(const OpSlot& slot)
+{
+  SignalProxy_VolumeOp temp_proxy(slot);
+  gnome_vfs_volume_eject(gobj(), &SignalProxy_VolumeOp::c_callback, &temp_proxy);
+}
+
+} //namespace Vfs
+
+} //namespace Gnome
+

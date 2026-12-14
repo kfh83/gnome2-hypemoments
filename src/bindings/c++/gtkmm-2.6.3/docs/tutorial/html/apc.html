@@ -1,0 +1,47 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>Appendix C. Creating your own signals</title><meta name="generator" content="DocBook XSL Stylesheets V1.65.1"><link rel="home" href="index.html" title="Programming with gtkmm"><link rel="up" href="index.html" title="Programming with gtkmm"><link rel="previous" href="apbs06.html" title="X Event signals"><link rel="next" href="apd.html" title="Appendix D. Comparison with other signalling systems"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Appendix C. Creating your own signals</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="apbs06.html">Prev</a> </td><th width="60%" align="center"> </th><td width="20%" align="right"> <a accesskey="n" href="apd.html">Next</a></td></tr></table><hr></div><div class="appendix" lang="en"><div class="titlepage"><div><div><h2 class="title"><a name="sec-appendix-custom_signals"></a>Appendix C. Creating your own signals</h2></div></div><div></div></div><p>
+Now that you've seen signals and signal handlers in gtkmm, you
+might like to use the same technique to allow interaction between your
+own classes. That's actually very simple by using the libsigc++
+library directly.
+</p><p>
+This isn't purely a gtkmm or GUI issue. gtkmm uses libsigc++ to
+implement its proxy wrappers for the GTK+ signal system, but for new,
+non-GTK+ signals, you can create pure C++ signals, using the
+sigc::signal&lt;&gt; template.
+</p><p>
+For instance, to create a signal that sends 2 parameters, a bool and
+an integer, just declare a sigc::signal, like so:
+</p><pre class="programlisting">
+sigc::signal&lt;void, bool int&gt; signal_something;
+</pre><p>
+</p><p>
+You could just declare that signal as a public member variable, but
+some people find that distasteful and prefer to make it available via
+an accessor method, like so:
+</p><pre class="programlisting">
+class Server
+{
+  //signal accessor:
+  typedef sigc::signal&lt;void, bool, int&gt; type_signal_something;
+  type_signal_something signal_something();
+
+protected:
+  type_signal_something m_signal_something;
+};
+
+Server::type_signal_something Server::signal_something()
+{
+  return m_signal_something;
+}
+</pre><p> 
+</p><p>
+You can then connect to the signal using the same syntax used when
+connecting to gtkmm signals. For instance,
+</p><pre class="programlisting">
+server.signal_something().connect(
+  sigc::mem_fun(client, &amp;Client::on_server_something) );
+</pre><p>
+</p><p>
+See <span class="emphasis"><em>examples/book/signals/custom/</em></span> for a full
+working example.
+</p></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="apbs06.html">Prev</a> </td><td width="20%" align="center"><a accesskey="u" href="index.html">Up</a></td><td width="40%" align="right"> <a accesskey="n" href="apd.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">X Event signals </td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top"> Appendix D. Comparison with other signalling systems</td></tr></table></div></body></html>

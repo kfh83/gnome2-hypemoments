@@ -1,0 +1,924 @@
+# translation of bug-buddy.HEAD.he.po to Hebrew
+# translation of bug-buddy.HEAD.po to
+# This file is distributed under the same license as the PACKAGE package.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# Meir Kriheli <meirkr@mksoft.co.il>, 2002
+# Gil 'Dolfin' Osher <dolfin@rpg.org.il>, 2003
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: bug-buddy.HEAD.he\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2003-06-26 03:58+0200\n"
+"PO-Revision-Date: 2003-06-26 14:11+0300\n"
+"Last-Translator: Gil 'Dolfin' Osher <dolfin@rpg.org.il>\n"
+"Language-Team: Hebrew <he@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.0.1\n"
+
+#: src/bug-buddy.c:56
+msgid "Submit bug report"
+msgstr "שלח דיווח באג"
+
+#: src/bug-buddy.c:57
+msgid "Only send report to yourself"
+msgstr "שלח דיווח לעצמך בלבד"
+
+#: src/bug-buddy.c:58
+msgid "Save report to file"
+msgstr "שמור דו\"ח לקובץ"
+
+#: src/bug-buddy.c:63
+msgid "crashed application"
+msgstr "יישום התרסק"
+
+#: src/bug-buddy.c:64
+msgid "core file"
+msgstr "קובץ ליבה"
+
+#: src/bug-buddy.c:65
+msgid "nothing"
+msgstr "כלום"
+
+#: src/bug-buddy.c:74
+msgid "Name of contact"
+msgstr "שם איש קשר"
+
+#: src/bug-buddy.c:74
+msgid "NAME"
+msgstr "שם"
+
+#: src/bug-buddy.c:75
+msgid "Email address of contact"
+msgstr "כתובת דואר אלקטרוני של איש הקשר"
+
+#: src/bug-buddy.c:75
+msgid "EMAIL"
+msgstr "דואר אלקטרוני"
+
+#: src/bug-buddy.c:76
+msgid "Package containing the program"
+msgstr "חבילה המכילה את התוכנית"
+
+#: src/bug-buddy.c:76
+msgid "PACKAGE"
+msgstr "חבילה"
+
+#: src/bug-buddy.c:77
+msgid "Version of the package"
+msgstr "גירסת החבילה"
+
+#: src/bug-buddy.c:77
+msgid "VERSION"
+msgstr "גירסה"
+
+#: src/bug-buddy.c:78
+msgid "File name of crashed program"
+msgstr "שם קובץ של תוכנית שהתרסקה"
+
+#: src/bug-buddy.c:78 src/bug-buddy.c:80 src/bug-buddy.c:81
+msgid "FILE"
+msgstr "קובץ"
+
+#: src/bug-buddy.c:79
+msgid "PID of crashed program"
+msgstr "מזהה תהליך של תוכנית שהתרסקה"
+
+#: src/bug-buddy.c:79
+msgid "PID"
+msgstr "מזהה תהליך"
+
+#: src/bug-buddy.c:80
+msgid "Core file from program"
+msgstr "קובץ ליבה מתוכנית"
+
+#: src/bug-buddy.c:81
+msgid "Text file to include in the report"
+msgstr "קובץ טקסט לכלול בדו\"ח"
+
+#: src/bug-buddy.c:91
+#, c-format
+msgid "Could not find widget named %s at %s"
+msgstr "לא ניתן למצוא פריט %s ב %s"
+
+#: src/bug-buddy.c:203
+msgid ""
+"gdb has not finished getting the debugging information.\n"
+"Kill the gdb process (the stack trace will be incomplete)?"
+msgstr ""
+"gdb לא סיים קבלת מידע ניפוי באגים מ\n"
+"להרוג את תהליך ה-gdb (עקבת המחסנית לא תהיה שלמה) ?"
+
+#: src/bug-buddy.c:214 src/gdb-buddy.c:125
+msgid "gdb has already exited"
+msgstr "gdb סיים כבר"
+
+#: src/bug-buddy.c:244
+msgid "Save Backtrace"
+msgstr "שמור עקבה אחורה"
+
+#: src/bug-buddy.c:255
+msgid "Please wait while Bug Buddy saves the stack trace..."
+msgstr "אנא המתן בזמן ש-Bug Buddy שומר את עקבת המחסנית..."
+
+#: src/bug-buddy.c:264
+#, c-format
+msgid ""
+"The stack trace was not saved in %s:\n"
+"\n"
+"%s\n"
+"\n"
+"Please try again, maybe with a different file name."
+msgstr ""
+"עקבת המחסנית לא נשמרה ב %s:\n"
+"\n"
+"%s\n"
+"\n"
+"אנא נסה שנית, אולי עם שם קובץ אחר"
+
+#: src/bug-buddy.c:292
+msgid "Show _Applications"
+msgstr "הצג _יישומים"
+
+#: src/bug-buddy.c:294 src/bug-buddy.glade.h:52
+msgid "Show _Products"
+msgstr "הצג _מוצרים"
+
+#: src/bug-buddy.c:362
+msgid "_Start Mailer"
+msgstr "_הפעל תוכנת דואר"
+
+#: src/bug-buddy.c:366
+msgid "_Send Report"
+msgstr "_שלח דו\"ח"
+
+#: src/bug-buddy.c:394
+msgid "Hide Debugging Options"
+msgstr "הסתר אפשרויות ניפוי באגים"
+
+#: src/bug-buddy.c:395
+msgid "Show Debugging Options"
+msgstr "הצג אפשרויות ניפוי באגים"
+
+#: src/bug-buddy.c:497
+msgid ""
+"$GNOME_CRASHED_APPNAME is deprecated.\n"
+"Please use the --appname command lineargument instead."
+msgstr ""
+"$GNOME_CRASHED_APPNAME לא מועדף יותר.\n"
+"אנא השתמש ב  --appname בשורת הפקודה במקום."
+
+#: src/bug-buddy.c:507
+msgid ""
+"$GNOME_CRASHED_PID is deprecated.\n"
+"Please use the --pid command lineargument instead."
+msgstr ""
+"$GNOME_CRASHED_PID לא מועדף יותר.\n"
+"אנא השתמש ב --pid בשורת הפקודה במקום."
+
+#: src/bug-buddy.c:635
+#, c-format
+msgid "Could not find pixmap: %s (%d)\n"
+msgstr "לא ניתן למצוא מפת פיקסלים: %s (%d)\n"
+
+#: src/bug-buddy.c:702
+#, c-format
+msgid ""
+"Bug Buddy could not load its user interface file (%s).\n"
+"Please make sure Bug Buddy was installed correctly."
+msgstr ""
+"Bug Buddy לא הצליח לטעון את קובץ ממשק המשתמש שלו (%s).\n"
+"אנא וודא ש-Bug Buddy הותקן כהלכה."
+
+#: src/bug-buddy.c:734
+msgid ""
+"Bug Buddy could not update its bug information.\n"
+"The old one will be used."
+msgstr ""
+"Bug Buddy לא הצליח לעדכן את מידע הבאגים שלו.\n"
+"ישתמש במידע הישן."
+
+#: src/bug-buddy.c:748
+msgid "Bug Buddy updated its bug information correctly."
+msgstr "Bug Buddy עדכן את מידע המשתמש שלו בצורה נכונה"
+
+#: src/bug-buddy.desktop.in.in.h:1
+msgid "Bug Report Tool"
+msgstr "כלי דיווח באגים"
+
+#: src/bug-buddy.desktop.in.in.h:2
+msgid "Report a bug in GNOME"
+msgstr "דווח באג ב-GNOME"
+
+#: src/bug-buddy.glade.h:1
+msgid ""
+"\n"
+"Welcome to Bug Buddy, a bug reporting tool for GNOME. It will step you "
+"through the process of submitting a bug report.\n"
+"\n"
+"Please, select the kind of problem you want to report and press the \"Next\" "
+"button:\n"
+msgstr ""
+"\n"
+"ברוכים הבאים ל-Bug Buddy, כלי דיווח באגים עבור GNOME.\n"
+"כלי זה ידריך אותך בתהליך שליחת דיווח באג.\n"
+"\n"
+"אנא, בחר את סוג הבעיה שברצונך לדווח ולחץ על כפתור \"הבא\":\n"
+
+#: src/bug-buddy.glade.h:6
+msgid "*"
+msgstr "*"
+
+#: src/bug-buddy.glade.h:7
+msgid "<span size=\"xx-large\">Bug Buddy</span>"
+msgstr "<span size=\"xx-large\">Bug Buddy</span>"
+
+#: src/bug-buddy.glade.h:8
+msgid ""
+"<span weight=\"bold\" size=\"larger\">Bug Buddy update</span>\n"
+"\n"
+"The bug information that is stored on your system is outdated. Choosing "
+"\"Update\" will update it. Choosing \"Don't update\" will force the bug "
+"reporting to use old data.\n"
+msgstr ""
+"<span weight=\"bold\" size=\"larger\">עדכון Bug Buddy</span>\n"
+"\n"
+"מידע הבאגים המאוחסן במחשבך מיושן. בחירת \"עדכן\" יעדכן אותו. בחירת \"אל תעדכן\" "
+"יאלץ את כלי דיווח הבאגים להשתמש במידע ישן.\n"
+
+#: src/bug-buddy.glade.h:12
+msgid "Advanced"
+msgstr "מתקדם"
+
+#: src/bug-buddy.glade.h:13
+msgid "Assbarn Phenomenon"
+msgstr "תופעה מוזרה"
+
+#: src/bug-buddy.glade.h:14
+msgid "Binary file:"
+msgstr "קובץ בינארי:"
+
+#: src/bug-buddy.glade.h:15 src/united-states-of-bug-buddy.c:129
+msgid "Bug Buddy"
+msgstr "Bug Buddy"
+
+#: src/bug-buddy.glade.h:16
+msgid ""
+"Bug Buddy can send debugging information with your bug report.\n"
+"The correct options should have been selected for you automatically."
+msgstr ""
+"Bug Buddy יכול לשלוח מידע ניפוי באגים עם דיווח הבאג שלך.\n"
+"האפשרויות הנכונות אמורות להיבחר עבורך אוטומטית."
+
+#: src/bug-buddy.glade.h:18
+msgid ""
+"Bug Buddy is now collecting information on your crash to submit to a bug "
+"tracking system. This is an automated process, and may take a few minutes. "
+"When it is done, you can press 'Show Debugging Details' to see the "
+"information or press 'Forward' to move to the next step in the process."
+msgstr ""
+"Bug Buddy כעת אוסף מידע לשליחת ההתרסקות שלך למערכת "
+"מעקב הבאגים. זהו תהליך אוטומטי, ועשוי לקחת מספר דקות. "
+"כאשר זה יסתיים, תוכל ללחוץ 'הצג פרטי ניפוי' כדי לראות את "
+"המידע או לחץ 'קדימה' כדי לעבור לצעד הבא בתהליך."
+
+#: src/bug-buddy.glade.h:19
+msgid ""
+"Bug Buddy uses email to submit the bug reports.\n"
+"Please choose how you would like Bug Buddy to send email."
+msgstr ""
+"Bug Buddy משתמש בדואר אלקטרוני כדי לשלוח דיווחי באגים.\n"
+"אנא בחר כיצד Bug Buddy ישלח דואר אלקטרוני."
+
+#: src/bug-buddy.glade.h:21
+msgid "Cc:"
+msgstr "העתק:"
+
+#: src/bug-buddy.glade.h:22
+msgid "Core file"
+msgstr "קובץ ליבה"
+
+#: src/bug-buddy.glade.h:23
+msgid "D_ebug a crashed or running application (experts only)"
+msgstr "_ניפוי יישום מרוסק או פועל (מומחים בלבד)"
+
+#: src/bug-buddy.glade.h:24
+msgid "Debug"
+msgstr "ניפוי באגים"
+
+#: src/bug-buddy.glade.h:25 src/bugzilla.c:714 src/bugzilla.c:789
+#: src/bugzilla.c:820
+msgid "Description"
+msgstr "תיאור"
+
+#: src/bug-buddy.glade.h:26
+msgid "Downloading files"
+msgstr "מוריד קבצים"
+
+#: src/bug-buddy.glade.h:27
+msgid "Email:"
+msgstr "דוא\"ל:"
+
+#: src/bug-buddy.glade.h:28
+msgid "Include a text file"
+msgstr "כלול קובץ טקסט"
+
+#: src/bug-buddy.glade.h:29
+msgid "Just s_ave to a file so I can submit a bug report manually"
+msgstr "_שמור לקובץ בלבד כדי שאוכל לשלוח דיווח תקלה ידנית"
+
+#: src/bug-buddy.glade.h:30
+msgid "Name:"
+msgstr "שם:"
+
+#: src/bug-buddy.glade.h:31
+msgid "Path of sendmail:"
+msgstr "נתיב sendmail:"
+
+#: src/bug-buddy.glade.h:32
+msgid "Please choose a component, version, and severity level."
+msgstr "אנא בחר רכיב, גירסה, ורמת חומרה"
+
+#: src/bug-buddy.glade.h:33
+msgid ""
+"Please make any final corrections to the bug report.\n"
+"Notice that it will be shown at http://bugzilla.gnome.org\n"
+"It will include your name, e-mail address, and maybe\n"
+"some information about how the application crashed. If the\n"
+"document you were working on contained sensitive information,\n"
+"you may not want to submit this bug report"
+msgstr ""
+"אנא בצע תיקונים אחרונים לדו\"ח הבאג שלך.\n"
+"שים לב שהוא יופיע באתר http://bugzilla.gnome.org\n"
+"הוא יכיל את השם שלך, כתובת דוא\"ל, ואולי אף מידע\n"
+"על היישום שהתרסק. אם המסמך שעבדת עליו מכיל\n"
+"מידע רגיש, ייתכן ולא תרצה לשלוח את דו\"ח הבאג"
+
+#: src/bug-buddy.glade.h:39
+msgid "Please make your bug report in English, if possible."
+msgstr "אנא צור את דו\"ח התקלה שלך באנגלית, אם ניתן."
+
+#: src/bug-buddy.glade.h:40
+msgid "Please select the product or application for the bug you wish to report."
+msgstr "אנא בחר במוצר או יישום לבאג שברצונך לדווח."
+
+#: src/bug-buddy.glade.h:41
+msgid ""
+"Please take a minute to see if your bug is one of the most frequently "
+"reported bugs.\n"
+"If the bug is already reported, please do not report it again."
+msgstr ""
+"קח רגע בבקשה ובדוק אם הבאג שלך הוא אחד מהבאגים שמדווחים לעתים קרובות.\n"
+"אם הבאג דווח כבר, נא לא לדווח אודותיו שנית."
+
+#: src/bug-buddy.glade.h:43
+msgid ""
+"Please wait while Bug Buddy updates its list\n"
+"of products for the bug tracking systems."
+msgstr ""
+"אנא המתן בזמן ש-Bug Buddy מעדכן את רשימת\n"
+"המוצרים שלו עבור מערכת עקבת הבאגים."
+
+#: src/bug-buddy.glade.h:45
+msgid "Process ID:"
+msgstr "מזהה תהליך:"
+
+#: src/bug-buddy.glade.h:46
+msgid "Save in:"
+msgstr "שמור ב:"
+
+#: src/bug-buddy.glade.h:47
+msgid "Save the report to..."
+msgstr "שמור דו\"ח ל..."
+
+#: src/bug-buddy.glade.h:48
+msgid "Saving: "
+msgstr "שומר: "
+
+#: src/bug-buddy.glade.h:49
+msgid "Sendmail Settings"
+msgstr "הגדרות Sendmail"
+
+#: src/bug-buddy.glade.h:50
+msgid "Severity:"
+msgstr "חומרה:"
+
+#: src/bug-buddy.glade.h:51
+msgid "Show _Debugging Details"
+msgstr "הצג פרטי _ניפוי שגיאות"
+
+#: src/bug-buddy.glade.h:53
+msgid "Show most frequent bugs in:"
+msgstr "הצג באגים נפוצים ב:"
+
+#: src/bug-buddy.glade.h:54
+msgid "Simple"
+msgstr "פשוט"
+
+#: src/bug-buddy.glade.h:55
+msgid "Start"
+msgstr "התחל"
+
+#: src/bug-buddy.glade.h:56
+msgid "Stop"
+msgstr "עצור"
+
+#: src/bug-buddy.glade.h:57
+msgid "Submit another bug"
+msgstr "שלח באג אחר"
+
+#: src/bug-buddy.glade.h:58
+msgid "Summary"
+msgstr "סיכום"
+
+#: src/bug-buddy.glade.h:59
+msgid "The _application does not function correctly"
+msgstr "ה_יישום לא מתפקד כראוי"
+
+#: src/bug-buddy.glade.h:60
+msgid "The _documentation is wrong"
+msgstr "ה_תיעוד שגוי"
+
+#: src/bug-buddy.glade.h:61
+msgid "The _translation is wrong"
+msgstr "ה_תרגום שגוי"
+
+#: src/bug-buddy.glade.h:62
+msgid "The product or application is not listed above."
+msgstr "המוצר או יישום לא מופיע לעיל."
+
+#: src/bug-buddy.glade.h:63
+msgid "To:"
+msgstr "אל:"
+
+#: src/bug-buddy.glade.h:64
+msgid "Use _sendmail directly"
+msgstr "השתמש ב-sendmail_ ישירות"
+
+#: src/bug-buddy.glade.h:65
+msgid "Version:"
+msgstr "גירסה:"
+
+#: src/bug-buddy.glade.h:66
+msgid "_Don't update"
+msgstr "_אל תעדכן"
+
+#: src/bug-buddy.glade.h:67
+msgid "_Request a missing feature"
+msgstr "_בקש אפשרות חסרה"
+
+#: src/bug-buddy.glade.h:68
+msgid "_Update"
+msgstr "_עדכן"
+
+#: src/bug-buddy.glade.h:69
+msgid "component"
+msgstr "רכיב"
+
+#: src/bug-buddy.glade.h:70
+msgid "desc"
+msgstr "תיאור"
+
+#: src/bug-buddy.glade.h:71
+msgid "email info"
+msgstr "מידע דואר אלקטרוני"
+
+#: src/bug-buddy.glade.h:72
+msgid "finished"
+msgstr "הסתיים"
+
+#: src/bug-buddy.glade.h:73
+msgid "gdb"
+msgstr "gdb"
+
+#: src/bug-buddy.glade.h:74
+msgid "intro"
+msgstr "הקדמה"
+
+#: src/bug-buddy.glade.h:75
+msgid "mail config"
+msgstr "תצורת דואר"
+
+#: src/bug-buddy.glade.h:76
+msgid "mostfreq"
+msgstr "נפוץ ביותר"
+
+#: src/bug-buddy.glade.h:77
+msgid "product"
+msgstr "מוצר"
+
+#: src/bugzilla.c:258
+#, c-format
+msgid "%d of %d"
+msgstr "%d מתוך %d"
+
+#: src/bugzilla.c:688
+msgid "ID"
+msgstr "מזהה"
+
+#: src/bugzilla.c:702 src/bugzilla.c:771
+msgid "Product"
+msgstr "מוצר"
+
+#: src/bugzilla.c:708 src/bugzilla.c:814
+msgid "Component"
+msgstr "רכיב"
+
+#: src/bugzilla.c:871
+#, c-format
+msgid ""
+"Bug Buddy could not open '%s'.\n"
+"Please make sure Bug Buddy was installed correctly.\n"
+"\n"
+"Bug Buddy will now quit."
+msgstr ""
+"Bug Buddy לא הצליח לפתוח '%s'.\n"
+"אנא וודא ש-Bug Buddy הותקן כהלכה.\n"
+"\n"
+"Bug Buddy יסיים את פעולתו כעת."
+
+#: src/bugzilla.c:916
+msgid ""
+"Bug Buddy could not find any information on where to submit bugs.\n"
+"\n"
+"Please make sure Bug Buddy was installed correctly.\n"
+"\n"
+"Bug Buddy will now quit."
+msgstr ""
+"Bug Buddy לא מצא מידע אודות יעד שליחת הבאגים.\n"
+"\n"
+"אנא וודא ש-Bug Buddy הותקן כהלכה.\n"
+"\n"
+"Bug Buddy יסיים את פעולתו כעת."
+
+#: src/bugzilla.c:999
+#, c-format
+msgid "Couldn't load icon for %s: %s"
+msgstr "לא ניתן לטעון סמל עבור %s: %s"
+
+#: src/cell-renderer-uri.c:151
+msgid "URI"
+msgstr "כתובת"
+
+#: src/cell-renderer-uri.c:152
+msgid "URI to show when clicked."
+msgstr "כתובת להצגה בעת לחיצה."
+
+#: src/cell-renderer-uri.c:159
+msgid "Visited"
+msgstr "ביקרת"
+
+#: src/cell-renderer-uri.c:160
+msgid "If the URI has been visited before."
+msgstr "אם ביקרת בכתובת בעבר."
+
+#: src/gdb-buddy.c:82
+#, c-format
+msgid "Obtaining stack trace... (%d)"
+msgstr "משיג עקבת מחסנית (%d)"
+
+#: src/gdb-buddy.c:175
+#, c-format
+msgid ""
+"Unable to process core file with gdb:\n"
+"'%s'"
+msgstr ""
+"לא ניתן לעבד קובץ ליבה בעזרת gdb:\n"
+"'%s'"
+
+#: src/gdb-buddy.c:206
+#, c-format
+msgid ""
+"GDB was unable to determine which binary created\n"
+"'%s'"
+msgstr ""
+"GDB לא הצליח לקבוע איזה בינארי נוצר\n"
+"'%s'"
+
+#: src/gdb-buddy.c:238
+msgid "Error on read... aborting"
+msgstr "שגיאה בקריאה... מבטל"
+
+#: src/gdb-buddy.c:290
+msgid ""
+"GDB could not be found on your system.\n"
+"Debugging information will not be obtained."
+msgstr ""
+"GDB לא נמצא במערכת שלך.\n"
+"מידע ניפוי שגיאות לא יושג."
+
+#: src/gdb-buddy.c:333
+msgid ""
+"Could not find the gdb-cmd file.\n"
+"Please try reinstalling Bug Buddy."
+msgstr ""
+"לא ניתן למצוא את קובץ gdb-cmd.\n"
+"אנא נסה להתקין שוב את Bug Buddy."
+
+#: src/gdb-buddy.c:352
+#, c-format
+msgid ""
+"There was an error running gdb:\n"
+"\n"
+"%s"
+msgstr ""
+"הייתה שגיאה בהרצת gdb:\n"
+"\n"
+"%s"
+
+#: src/save-buddy.c:83
+#, c-format
+msgid "Could not read symbolic link information for %s"
+msgstr "לא ניתן לקרוא מידע קישור סמלי %s"
+
+#: src/save-buddy.c:125
+msgid "The file has too many symbolic links."
+msgstr "יש לקובץ יותר מדי קישורים סמלי."
+
+#: src/save-buddy.c:268
+msgid "Main loop isn't running!"
+msgstr "הלולאה הראשית לא רצה!"
+
+#: src/save-buddy.c:284
+#, c-format
+msgid "Error setting up sigchld handler: %s"
+msgstr "שגיאה בכינון מטפל sigchild: %s"
+
+#: src/save-buddy.c:387
+msgid "Invalid filename."
+msgstr "שם קובץ לא חוקי"
+
+#: src/save-buddy.c:412
+#, c-format
+msgid ""
+"There already exists a file name '%s'.\n"
+"\n"
+"Do you wish to overwrite this file?"
+msgstr ""
+"קיים כבר קובץ בשם '%s'.\n"
+"\n"
+"האם ברצונך לכתוב על הקובץ הזה ?"
+
+#: src/save-buddy.c:417
+msgid "_Overwrite"
+msgstr "_כתוב על"
+
+#: src/save-buddy.c:516
+msgid "Could not create a backup file."
+msgstr "לא ניתן ליצור קובץ גיבוי"
+
+#: src/united-states-of-bug-buddy.c:54
+msgid "Welcome to Bug Buddy"
+msgstr "ברוך הבא אל Bug Buddy"
+
+#: src/united-states-of-bug-buddy.c:55
+msgid "Collecting debug info"
+msgstr "אוסף מידע ניפוי"
+
+#: src/united-states-of-bug-buddy.c:56
+msgid "Select a Product or Application"
+msgstr "בחר מוצר או יישום"
+
+#: src/united-states-of-bug-buddy.c:57
+msgid "Select a Component"
+msgstr "בחר רכיב"
+
+#: src/united-states-of-bug-buddy.c:58
+msgid "Frequently Reported Bugs"
+msgstr "באגים מדווחים לעתים קרובות"
+
+#: src/united-states-of-bug-buddy.c:59
+msgid "Bug Description"
+msgstr "תיאור באג"
+
+#: src/united-states-of-bug-buddy.c:60
+msgid "Mail Configuration"
+msgstr "תצורת דואר"
+
+#: src/united-states-of-bug-buddy.c:61
+msgid "Confirmation"
+msgstr "אישור"
+
+#: src/united-states-of-bug-buddy.c:62
+msgid "Finished!"
+msgstr "הסתיים!"
+
+#: src/united-states-of-bug-buddy.c:133
+msgid "The graphical bug reporting tool for GNOME."
+msgstr "הכלי הגרפי לדיווח באגים עבור GNOME."
+
+#: src/united-states-of-bug-buddy.c:149
+msgid "The lame Bug Buddy web page"
+msgstr "דף ה-web הצולע של Bug Buddy"
+
+#: src/united-states-of-bug-buddy.c:389
+msgid "Please enter your name."
+msgstr "אנא הקלד את שמך."
+
+#: src/united-states-of-bug-buddy.c:405
+msgid "Please enter a valid email address."
+msgstr "אנא הקלד כתובת דואר אלקטרוני חוקית."
+
+#: src/united-states-of-bug-buddy.c:421
+#, c-format
+msgid ""
+"'%s' doesn't seem to exist.\n"
+"\n"
+"Please check the path to sendmail again."
+msgstr ""
+"'%s' לא קיים.\n"
+"\n"
+"אנא בדוק את הנתיב ל-sendmail שנית."
+
+#: src/united-states-of-bug-buddy.c:453
+msgid "Please enter a valid email command."
+msgstr "אנא הקלד פקודת דואר אלקטרוני חוקית."
+
+#: src/united-states-of-bug-buddy.c:552
+msgid "The specified file does not exist."
+msgstr "הקובץ שצוין לא קיים."
+
+#: src/united-states-of-bug-buddy.c:562
+#, c-format
+msgid "File is of type: %s"
+msgstr "הקובץ מסוג: %s"
+
+#: src/united-states-of-bug-buddy.c:569
+#, c-format
+msgid ""
+"'%s' is a %s file.\n"
+"\n"
+"Bug Buddy can only submit plaintext (text/*) files."
+msgstr ""
+"'%s' הינו קובץ %s.\n"
+"\n"
+"Bug Buddy יכול לשלוח קבצי טקסט פשוט (טקסט/*) בלבד."
+
+#: src/united-states-of-bug-buddy.c:589
+msgid "You must include a comprehensible subject line in your bug report."
+msgstr "אתה חייב לכלול שורת נושא מקיפה בדו\"ח הבאג שלך."
+
+#: src/united-states-of-bug-buddy.c:605
+msgid "You must include a comprehensible description in your bug report."
+msgstr "אתה חייב לכלול תיאור מקיף בדו\"ח הבאג שלך."
+
+#: src/united-states-of-bug-buddy.c:657
+msgid "Please wait while Bug Buddy saves your bug report..."
+msgstr "אנא המתן בזמן ש-Bug Buddy שומר את דו\"ח הבאג שלך..."
+
+#: src/united-states-of-bug-buddy.c:664
+#, c-format
+msgid ""
+"The bug report was not saved in %s:\n"
+"\n"
+"%s\n"
+"\n"
+"Please try again, maybe with a different file name."
+msgstr ""
+"דו\"ח באג זה לא נשמר ב %s:\n"
+"\n"
+"%s\n"
+"\n"
+"אנא נסה שנית, אולי עם שם קובץ אחר."
+
+#: src/united-states-of-bug-buddy.c:673
+#, c-format
+msgid "Your bug report was saved in %s"
+msgstr "דו\"ח הבאג שלך נשמר ב %s"
+
+#: src/united-states-of-bug-buddy.c:681
+msgid "Please wait while Bug Buddy submits your bug report..."
+msgstr "אנא המתן בזמן ש-Bug Buddy שולח את דו\"ח הבאג שלך..."
+
+#: src/united-states-of-bug-buddy.c:688
+#, c-format
+msgid ""
+"There was an error submitting the bug report:\n"
+"\n"
+"%s"
+msgstr ""
+"הייתה שגיאה בזמן שליחת דו\"ח הבאג:\n"
+"\n"
+"%s"
+
+#: src/united-states-of-bug-buddy.c:696
+#, c-format
+msgid ""
+"Your bug report has been submitted to:\n"
+"\n"
+"        <%s>\n"
+"\n"
+"Bug reporting is an important part of making Free Software. Thank you for "
+"helping."
+msgstr ""
+"דו\"ח הבאג שלך נשלח אל:\n"
+"\n"
+"        <%s>\n"
+"\n"
+"דיווח על באגים הינו חלק חשוב בעשיית תוכנה חופשית. תודה לך "
+"שעזרת."
+
+#: src/united-states-of-bug-buddy.c:813
+msgid "Please, select the core file or running application to debug."
+msgstr "אנא, בחר קובץ ליבה או יישום פועל שברצונך לנפות."
+
+#: src/united-states-of-bug-buddy.c:874
+msgid ""
+"Since Bug Buddy doesn't know about the product you wish to submit a bug "
+"report in, you will have to manually address the bug report."
+msgstr ""
+"מאחר ו-Bug Buddy לא מכיר את המוצר שברצונך לשלוח דיווח באג עבורו, תצטרך למען "
+"את דו\"ח הבאג שלך ידנית."
+
+#: src/united-states-of-bug-buddy.c:898
+msgid "Please choose a product for your bug report."
+msgstr "אנא בחר במוצר עבור דיווח הבאג שלך."
+
+#: src/united-states-of-bug-buddy.c:912
+msgid "Please choose an application for your bug report."
+msgstr "אנא בחר ביישום עבור דיווח הבאג שלך."
+
+#: src/united-states-of-bug-buddy.c:931
+msgid ""
+"This application has not included information about how to submit bugs.\n"
+"\n"
+"If you know an email address where bug reports should be sent, you will be "
+"able to specify that later.\n"
+"\n"
+"You may be able to find one in an \"About\" box in the application, or in "
+"the application's documentation."
+msgstr ""
+"יישום זה אינו מכיל מידע אודות אופן שליחת באגים.\n"
+"\n"
+"אם ידועה לך כתובת הדואר האלקטרוני לשליחת דיווחי באגים, תתבקש לציין זאת מאוחר "
+"יותר.\n"
+"\n"
+"תוכל למצוא זאת בתיבת ה \"אודות\"  ביישום או בתיעוד שלו."
+
+#: src/united-states-of-bug-buddy.c:985
+msgid "You must specify a component for your bug report."
+msgstr "אתה חייב לציין רכיב עבור דיווח הבאג שלך."
+
+#: src/united-states-of-bug-buddy.c:999
+msgid "You must specify a version for your bug report."
+msgstr "אתה חייב לציין גירסה עבור דיווח הבאג שלך."
+
+#: src/united-states-of-bug-buddy.c:1051
+msgid ""
+"Are you sure you want to cancel\n"
+"this bug report?"
+msgstr ""
+"האם אתה בטוח שברצונך לבטל\n"
+"את דיווח הבאג הזה?"
+
+#~ msgid "Create a new bug report"
+#~ msgstr "צור דיווח באג חדש"
+
+#~ msgid "Add more information to existing report"
+#~ msgstr "הוספת מידע נוסף לדיווח קיים"
+
+#~ msgid ""
+#~ "\n"
+#~ "\n"
+#~ "You are seeing this because another application has crashed."
+#~ msgstr ""
+#~ "\n"
+#~ "\n"
+#~ "אתה רואה את זה כתוצאה מהתרסקות יישום אחר."
+
+#~ msgid ""
+#~ "\n"
+#~ "\n"
+#~ "Please wait a few moments while Bug Buddy obtains debugging information "
+#~ "from the applications.  This allows Bug Buddy to provide a more useful "
+#~ "bug report."
+#~ msgstr ""
+#~ "\n"
+#~ "\n"
+#~ "אנא המתן מספר רגעים בזמן ש-Bug Buddy משיג מידע ניפוי באגים מהיישומים. זה "
+#~ "מאפשר ל-Bug Buddy לספק דיווח באג שימושי יותר."
+
+#~ msgid "Please make any final corrections to the bug report."
+#~ msgstr "אנא בצע תיקונים אחרונים לדיווח הבאג."
+
+#~ msgid "Submit this bug report now?"
+#~ msgstr "לשלוח דיווח באג זה כעת ?"
+
+#~ msgid "_Submit"
+#~ msgstr "_שלח"
+
+#~ msgid ""
+#~ "Your bug report has been submitted to:\n"
+#~ "\n"
+#~ "        <%s>\n"
+#~ "\n"
+#~ "Thanks!"
+#~ msgstr ""
+#~ "דיווח הבאג שלך נשלח אל:\n"
+#~ "\n"
+#~ "        <%s>\n"
+#~ "\n"
+#~ "תודה!"
+

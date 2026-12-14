@@ -1,0 +1,48 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>gnome-window</title><meta name="generator" content="DocBook XSL Stylesheets V1.68.1"><link rel="start" href="index.html" title="GNOME UI Library Reference Manual"><link rel="up" href="application-mgmt.html" title="Application management"><link rel="prev" href="libgnomeui-gnome-app-helper.html" title="gnome-app-helper"><link rel="next" href="GnomeAbout.html" title="GnomeAbout"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="ch01.html" title="GNOME UI Library (libgnomeui)"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="libgnomeui-gnome-app-helper.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="application-mgmt.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">GNOME UI Library Reference Manual</th><td><a accesskey="n" href="GnomeAbout.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="libgnomeui-gnome-window"></a><div class="titlepage"></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">gnome-window</span></h2><p>gnome-window &#8212; Convenience functions for setting window attributes.</p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+#include &lt;libgnomeui/libgnomeui.h&gt;
+
+
+void        <a href="libgnomeui-gnome-window.html#gnome-window-toplevel-set-title">gnome_window_toplevel_set_title</a> (<a
+href="../gtk/GtkWindow.html"
+>GtkWindow</a> *window,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *doc_name,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *app_name,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *extension);
+</pre></div><div class="refsect1" lang="en"><a name="id2621630"></a><h2>Description</h2><p>
+This module is a convenience wrapper for some similar functions in GTK+. This
+allows all GNOME applications to have a consistent way of setting their window
+and dialog titles. It is possible that in the future, a configurable way of
+setting window titles may be added.
+</p></div><div class="refsect1" lang="en"><a name="id2621644"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2621650"></a><h3><a name="gnome-window-toplevel-set-title"></a>gnome_window_toplevel_set_title ()</h3><a class="indexterm" name="id2621660"></a><pre class="programlisting">void        gnome_window_toplevel_set_title (<a
+href="../gtk/GtkWindow.html"
+>GtkWindow</a> *window,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *doc_name,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *app_name,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *extension);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_window_toplevel_set_title</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Set the title of a toplevel window. This is done by appending the
+window-specific name (less the extension, if any) to the application name.
+So it appears as "&lt;appname&gt; : &lt;docname&gt;".
+</p><p>
+This parameters to this function are appopriate in that it identifies
+application windows as containing certain files that are being worked on at
+the time (for example, a word processor file, a spreadsheet or an image).</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>window</code></em> :</span></td><td> A pointer to the toplevel window.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>doc_name</code></em> :</span></td><td> The window-specific name.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>app_name</code></em> :</span></td><td> The application name.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>extension</code></em> :</span></td><td> The default extension that the application uses. <code class="literal">NULL</code> if there
+is not a default extension.
+</td></tr></tbody></table></div></div></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="libgnomeui-gnome-app-helper.html"><b>&lt;&lt; gnome-app-helper</b></a></td><td align="right"><a accesskey="n" href="GnomeAbout.html"><b>GnomeAbout &gt;&gt;</b></a></td></tr></table></body></html>

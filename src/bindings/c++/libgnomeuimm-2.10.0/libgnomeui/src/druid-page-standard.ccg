@@ -1,0 +1,45 @@
+/* $Id: druid-page-standard.ccg,v 1.8 2002/04/29 01:21:26 murrayc Exp $ */
+
+
+/* druid-page-standard.ccg
+ * 
+ * Copyright (C) 1999 The Gtk-- Development Team
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Library General Public
+ * License as published by the Free Software Foundation; either
+ * version 2 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Library General Public License for more details.
+ *
+ * You should have received a copy of the GNU Library General Public
+ * License along with this library; if not, write to the Free
+ * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ */
+
+#include <gtkmm/box.h>
+
+namespace Gnome
+{
+
+namespace UI
+{
+
+DruidPageStandard::DruidPageStandard()
+  : DruidPage(GNOME_DRUID_PAGE(g_object_new(get_type(),0)))
+{
+}
+
+DruidPageStandard::DruidPageStandard(const Glib::ustring& title, const Glib::RefPtr<Gdk::Pixbuf>& logo_image, const Glib::RefPtr<Gdk::Pixbuf>& top_watermark)
+  : DruidPage(GNOME_DRUID_PAGE(g_object_new(get_type(), 0)))
+{
+	set_title(title);
+   set_logo(logo_image);
+   set_top_watermark(top_watermark);
+}
+
+} /* namespace UI */
+} /* namespace Gnome */

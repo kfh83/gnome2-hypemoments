@@ -1,0 +1,822 @@
+2005-04-07  Nicholas Rahn  <nick@mobiledude.com>
+
+	* Makefile.am: added gtk.jar and gnome.jar to the javadoc
+	classpath.
+
+2005-04-06  Nicholas Rahn  <nick@mobiledude.com>
+
+	* Makefile.am: Change classpath to more platform neutral format.
+	* configure.ac: runExample.sh.in -> runExample.sh
+	* doc/examples/glade/Test.java: (Test): Fix glade file name.
+	
+	* src/java/org/gnu/glade/LibGlade.java.in:
+	* src/jni/org_gnu_glade_LibGlade.c:
+	(Java_org_gnu_glade_LibGlade_glade_1xml_1new_1from_1buffer),
+	(Java_org_gnu_glade_LibGlade_glade_1xml_1new):
+	Set the Java gladeHandle variable in Java rather than from JNI. This 
+	makes things run on win32.
+
+2005-03-23  Nicholas Rahn  <nick@mobiledude.com>
+
+	* Makefile.am:
+	dos2unix. glade-gnome to gladegnome for distcheck.
+
+2005-03-22  Jeffrey Morgan  <kuzman@gmail.com>
+
+	* Makefile.am:
+	* configure.ac:
+	* src/java/org/gnu/glade/LibGlade.java.in:
+	Updates to allow windows compilation.
+
+2005-03-17  Jeffrey Morgan  <kuzman@gmail.com>
+
+	* doc/examples/mandel: moved example from libgtk-java
+	project.
+
+2005-03-17  Jeffrey Morgan  <kuzman@gmail.com>
+
+	* prepare-ChangeLog.pl: new file - script to assist 
+	creating ChangeLog entries
+	* .classpath: new file - needed by eclipse
+	* .project: new file - needed by eclipse
+	* doc/examples/gladegnome/LibGladeGnomeTest.java: renamed
+	package for example.
+
+2005-03-13  Jeffrey Morgan  <kuzman@gmail.com>
+
+	* src/java/org/gnu/glade/ListenerDelegate.java: added mapping
+	for CellEditableDelegate.
+
+2005-03-12  Jeffrey Morgan  <kuzman@gmail.com>
+
+	* src/java/org/gnu/glade/CellEditableDelegate.java: new class
+	* Makefile.am: added new class to build
+
+
+2005-03-12  Jeffrey Morgan  <kuzman@gmail.com>
+
+	* Makefile.am: removed Makefile.in and configure
+	from DISTCLEANFILES
+
+2005-03-06  Jeffrey Morgan  <kuzman@gmail.com>
+
+	* configure.ac: Version bump
+
+2005-02-27  Jeffrey Morgan  <kuzman@gmail.com>
+
+	* Makefile.am: Added GTKJAVA_CFLAGS
+	* src/jni/org_gnu_glade_LibGlade.c: changed include to make location 
+	of jg_jnu.h work in all cases
+	
+
+2005-02-27  Jeffrey Morgan  <kuzman@gmail.com>
+
+	* Makefile.am: Added JNI_INCLUDES
+
+2005-02-27  Jeffrey Morgan  <kuzman@gmail.com>
+
+	* INSTALL: Updated document
+	* Makefile.am: removed hard coded versions
+	* README: Updated document
+	* configure.ac: version bump
+	* src/java/org/gnu/glade/ListenerDelegate.java:
+	(ListenerDelegate.create): Added better debug information on exception
+
+2005-02-11  Jeffrey Morgan  <kuzman@gmail.com>
+
+	* configure.ac: version bump
+	* Makefile.am: added jardir and fixed linking parameters
+	* glade-java.pc.in: fixed Libs to use gcj compiled shared object.
+
+2005-02-07  Jeffrey Morgan  <kuzman@gmail.com>
+
+	* Makefile.am: added installation of examples plus
+	uninstall targets
+	* configure.ac:
+
+2005-02-01  Jeffrey Morgan  <kuzman@gmail.com>
+
+	* Makefile.am:
+	* configure.ac:
+	* src/java/org/gnu/glade/ListenerDelegate.java:
+	added ability to create gtk only version of libglade to
+	support environments where gnome doesn't exist using
+	--without-gnome configure tag.
+
+2005-01-29  Jeffrey Morgan  <kuzman@gmail.com>
+
+	* Makefile.am: Three files were missing from the java compilation
+	* doc/examples/overholt/Simple.java: new example
+	* doc/examples/overholt/simple.glade: new file
+
+2005-01-28  Jeffrey Morgan  <kuzman@gmail.com>
+
+	* Makefile.am:
+	added gnome-java libs to linker and added conditional
+	building of javadocs.
+
+2005-01-27  Jeffrey Morgan  <kuzman@gmail.com>
+
+	* Makefile.am:
+	added conditional compilation of the gcj shared object.
+
+2005-01-26  Jeffrey Morgan  <kuzman@gmail.com>
+
+	* .cvsignore:
+	* src/java/org/gnu/glade/.cvsignore:
+	ignoring generated files.
+
+2005-01-23  Jeffrey Morgan  <kuzman@gmail.com>
+
+	* Makefile.am: Added proper libs for linking and
+	installing glade-java.pc file.
+	* configure.ac: Increased version and changed libglade
+	requirement to version 2.5.0
+	* glade-java.pc.in: Fixed VERSION
+
+2005-01-22  Jeffrey Morgan  <kuzman@gmail.com>
+
+	* Makefile.am: Added gtk.jar and gnome.jar to classpath
+
+2005-01-20  Jeffrey Morgan  <kuzman@gmail.com>
+
+	* configure.ac: fixed copy/paste error in INSTALLED_CLASSPATH
+	* src/java/org/gnu/glade/LibGlade.java.in: loading correct lib.
+	
+
+2005-01-20  Jeffrey Morgan  <kuzman@gmail.com>
+
+	* .cvsignore:
+	* Makefile.in: removed file
+	* configure.in: removed file
+	* autogen.sh: update
+	* configure.ac: new file
+	* Makefile.am: new file
+	* AUTHORS: new file
+	* COPYING: new file
+	* INSTALL: new file
+	* README: new file
+	added suport for automake/libtool build
+	
+
+2004-12-14  Nicholas Rahn  <nick@mobiledude.com>
+
+	* doc/examples/glade/Example1.java: (Example1):
+	* doc/examples/glade/LibGladeTest.java:
+	* doc/examples/glade/Test.java: (Test), (Test.gtkMainQuit):
+	* doc/examples/glade/clock/Clock.java: (Clock):
+	* doc/examples/glade/test.glade:
+	Update examples for new runExample.sh.in.
+	
+	* src/java/org/gnu/glade/LibGlade.java.in:
+	Bug 159979: Naming mismatch between libgnome-java and libglade-java
+
+2004-12-14  Nicholas Rahn  <nick@mobiledude.com>
+
+	* doc/examples/runExample.sh:  
+	Replaced with runExample.sh.in
+	* doc/examples/runExample.sh.in:  
+	Replacement for runExample.sh
+	* doc/examples/glade/Test.java: (Test):
+	Package support.
+	
+	* configure.in:
+	* src/Makefile.in:
+	* src/java/org/gnu/glade/LibGlade.java.in:
+	* src/java/org/gnu/glade/ListenerDelegate.java: (ListenerDelegate),
+	(ListenerDelegate.ListenerDelegate),
+	(ListenerDelegate.getHandlerMethod), (ListenerDelegate.fireEvent),
+	(ListenerDelegate.create):
+	* src/jni/org_gnu_glade_LibGlade.c: (xml_connect),
+	(Java_org_gnu_glade_LibGlade_getWidgetName),
+	(Java_org_gnu_glade_LibGlade_getNativeWidget),
+	(Java_org_gnu_glade_LibGlade_glade_1xml_1new_1from_1buffer),
+	(Java_org_gnu_glade_LibGlade_glade_1xml_1new),
+	(Java_org_gnu_glade_LibGlade_glade_1xml_1signal_1autoconnect_1full)
+	, (Java_org_gnu_glade_LibGlade_initIDs):
+	64-bit support.
+	Bug #161190: [patch] fix for libglade-java 2.8.2.
+
+2004-12-06  Jeffrey Morgan  <kuzman@gmail.com>
+
+	* .cvsignore: ignoring generated files.
+
+2004-12-06  Nicholas Rahn  <nick@mobiledude.com>
+
+	* Makefile.in:
+	Add the missing clean targets.
+	
+2004-11-29  Jeffrey Morgan  <kuzman@gmail.com>
+
+	* src/java/org/gnu/glade/ListenerDelegate.java:
+	(ListenerDelegate.fireEvent):
+	Bug 157394: GtkEventType should be renamed and moved to org.gnu.glib
+
+2004-11-07  Mark Howard,,,  <mh@tildemh.com>
+
+	reviewed by: <delete if not using a buddy>
+
+	* doc/examples/glade/Example1.java: (Example1):
+	* doc/examples/runExample.sh:
+
+2004-11-01 12:11  morganj
+
+	* configure.in: Version bump prior to build.
+
+2004-10-27 22:02  mh
+
+	* NEWS, autogen.sh: Fixing a few issues from the ML
+
+2004-10-25 19:28  mh
+
+	* NEWS: bumped version (real reason for change is to test the new
+	  commit email messages)
+
+2004-10-24 13:19  mh
+
+	* NEWS, src/java/org/gnu/glade/LibGlade.java.in,
+	  src/jni/org_gnu_glade_LibGlade.c: Applied Andrew Cowie's patch to
+	  fix glade file referencing
+
+2004-10-21 22:06  morganj
+
+	* configure.in: Version bump.
+
+2004-10-21 21:48  morganj
+
+	* NEWS, src/jni/org_gnu_glade_LibGlade.c: Fixed Bug 155124
+
+2004-10-14 21:53  mh
+
+	* NEWS, src/java/org/gnu/glade/ListenerDelegate.java: Applied
+	  patches from Bug 155422: Remove libglade-java build dependency on
+	  libgnome-java Thanks to Jerry Haltom
+
+2004-10-14 21:04  mh
+
+	* NEWS, src/java/org/gnu/glade/LibGlade.java.in: Added checks for
+	  where we differ in class names
+
+2004-10-06 19:54  mh
+
+	* Makefile.in: Build system fixes
+
+2004-10-06 13:36  mh
+
+	* configure.in, src/Makefile.in: more all-in-one build system fixes
+
+2004-09-16 12:33  morganj
+
+	* configure.in: version bump.
+
+2004-09-16 12:17  morganj
+
+	* .cvsignore: ignoring a few additional files.
+
+2004-07-28 13:31  morganj
+
+	* src/Makefile.in: Changed classpath for native build.
+
+2004-07-27 13:10  morganj
+
+	* src/java/org/gnu/glade/GladeTemplate.j: slight cleanup.
+
+2004-07-19 22:27  morganj
+
+	* configure.in: setting the correct version.
+
+2004-07-19 21:19  morganj
+
+	* NEWS: Added new files for new packages and updated gtk NEWS file.
+
+2004-07-16 19:58  morganj
+
+	* aclocal.m4: Removing generated file.
+
+2004-07-13 12:50  morganj
+
+	* .cvsignore: ignoring generated files
+
+2004-07-13 07:43  mh
+
+	* aclocal.m4, autogen.sh: Fixed a thinko
+
+2004-07-12 17:16  morganj
+
+	* src/java/org/gnu/glade/: ColorButtonDelegate.java,
+	  FontButtonDelegate.java, ListenerDelegate.java: Added support for
+	  ColorButton and FontButton events in glade bindings.
+
+2004-07-12 15:43  morganj
+
+	* src/java/org/gnu/glade/: CheckMenuItemDelegate.java,
+	  ItemDelegate.java, ListenerDelegate.java: Added support for
+	  CheckMenuItem and Item events in glade bindings.
+
+2004-07-12 15:36  morganj
+
+	* src/java/org/gnu/glade/: ListenerDelegate.java,
+	  MouseMotionDelegate.java: Fixed a couple of errors with new code.
+
+2004-07-12 14:27  morganj
+
+	* src/java/org/gnu/glade/: ComboBoxDelegate.java,
+	  ExpanderDelegate.java, ListenerDelegate.java: Added support for
+	  ComboBox and Expander events in glade bindings.
+
+2004-07-12 14:07  morganj
+
+	* src/java/org/gnu/glade/: ListenerDelegate.java,
+	  ToolBarDelegate.java, TreeModelDelegate.java: Added support for
+	  ToolBar and TreeModel events in glade bindings.
+
+2004-07-12 13:57  morganj
+
+	* src/java/org/gnu/glade/: ExposeDelegate.java,
+	  ListenerDelegate.java, MouseMotionDelegate.java: Added support
+	  for MouseMotion and Expose events in glade bindings.
+
+2004-07-11 10:00  mh
+
+	* .cvsignore, Makefile.in, Makefile.in.in, aclocal.m4,
+	  configure.in, configure.in.in, glade-java.pc.in, install-sh,
+	  src/.cvsignore, src/Makefile.in, src/Makefile.in.in: Build system
+	  improvements
+
+2004-04-13 01:51  kuzman
+
+	* doc/examples/glade-gnome/gnome-widgets.glade: Updated for latest
+	  libglade.
+
+2004-04-11 18:19  howama
+
+	* src/java/org/gnu/glade/ListenerDelegate.java: Fixed superclass
+	  events from libglade
+
+2004-03-31 22:52  kuzman
+
+	* src/jni/org_gnu_glade_LibGlade.c: Fixed error on error printing.
+
+2004-03-31 22:51  kuzman
+
+	* src/java/org/gnu/glade/: ListenerDelegate.java,
+	  ToolButtonDelegate.java: Added the ability to handle ToolButton
+	  events.
+
+2004-03-27 20:36  howama
+
+	* doc/examples/runExample.sh: Added scripts to run the example apps
+
+2004-03-27 13:00  howama
+
+	* src/jni/org_gnu_glade_LibGlade.c: Fixed eventInititialization
+	  problems
+
+2004-03-23 20:51  kuzman
+
+	* src/java/org/gnu/glade/: ListenerDelegate.java,
+	  TreeViewDelegate.java: Allow TreeView events to propogate from
+	  glade.
+
+2004-03-03 20:02  kuzman
+
+	* src/java/org/gnu/glade/LifeCycleDelegate.java: Updated
+	  LifeCycleDelegate and changed Widget to fire all LCEvents before
+	  returning.
+
+2004-02-07 22:21  kuzman
+
+	* src/java/org/gnu/glade/: EditableDelegate.java,
+	  EntryDelegate.java, ListenerDelegate.java: Changed Editable to an
+	  interface and made appropriate changes to Entry.
+
+2004-02-06 12:46  kuzman
+
+	* Makefile.in.in, doc/Makefile.in.in,
+	  src/jni/org_gnu_glade_LibGlade.c: Moving fixes from stable
+	  branch.
+
+2004-02-05 22:11  kuzman
+
+	* doc/Makefile.in.in: Final install target fixes.
+
+2004-02-05 21:42  kuzman
+
+	* Makefile.in.in: fixing a few install targets.
+
+2004-02-05 17:37  kuzman
+
+	* src/jni/org_gnu_glade_LibGlade.c: Fixed compiler warnings with
+	  this object.
+
+2004-02-03 13:21  kuzman
+
+	* src/: Makefile.in.in, java/org/gnu/glade/ListenerDelegate.java,
+	  java/org/gnu/glade/OptionMenuDelegate.java: Moving appropriate
+	  head changes to 0.8 branch.
+
+2004-02-03 13:18  kuzman
+
+	* doc/Makefile.in.in, Makefile.in.in, configure.in.in: Moving
+	  appropriate head changes to 0.8 branch.
+
+2004-01-21 01:31  kuzman
+
+	* Makefile.in.in: Applied Jeff Long's patch
+
+2004-01-20 13:06  kuzman
+
+	* src/java/org/gnu/glade/: ListenerDelegate.java,
+	  OptionMenuDelegate.java: Applied Jeff Long's patch.
+
+2004-01-13 14:46  howama
+
+	* src/Makefile.in.in: Only include class files in jar archives.
+	  This bug was causing the jar files to be 40x bigger than they
+	  needed to be.
+
+2004-01-08 17:17  howama
+
+	* Makefile.in.in: create links for jni so's. Force all links to be
+	  created, replacing any existing links
+
+2004-01-04 21:02  howama
+
+	* doc/Makefile.in.in, Makefile.in.in, configure.in.in: various
+	  build system fixes
+
+2003-12-19 01:20  kuzman
+
+	* src/java/org/gnu/glade/.cvsignore: Ignoring generated java
+	  classes.
+
+2003-12-17 19:03  howama
+
+	* src/Makefile.in.in: Add all libs to compile scripts
+
+2003-12-17 14:32  howama
+
+	* .cvsignore, doc/.cvsignore, src/.cvsignore: cvs should ignore
+	  generated files.
+
+2003-12-17 09:09  howama
+
+	* Makefile.in.in, src/Makefile.in.in: GCJ Native compilation is now
+	  optional
+
+2003-12-16 11:41  howama
+
+	* doc/Makefile.in.in: fixed linking of api docs
+
+2003-12-16 09:33  howama
+
+	* src/Makefile.in.in: Use CLASSPATH environment variable instead of
+	  --classpath switches - some javac's call it -classpath instead.
+
+2003-12-15 18:35  howama
+
+	* doc/Makefile.in.in: use macros from autoconf-archive, regenerated
+	  aclocal.m4 added api generation to makefiles & maketarballs.
+
+2003-12-14 13:44  howama
+
+	* src/java/org/gnu/glade/LibGlade.java: These are now generated by
+	  *.in files - including a versioned link to the native library
+
+2003-12-14 13:32  howama
+
+	* Makefile.in.in, configure.in.in, doc/Makefile.in.in,
+	  doc/configure.in.in, src/Makefile.in.in,
+	  src/java/org/gnu/glade/LibGlade.java,
+	  src/java/org/gnu/glade/LibGlade.java.in: Build script work. all
+	  targets should now work (including install). library loading
+	  fixed for core modules. Hopefully everything is now working.
+
+2003-12-13 13:09  howama
+
+	* Makefile.in.in, configure.in.in, src/Makefile.in.in: more make
+	  script improvements & fixes
+
+2003-12-12 20:26  howama
+
+	* Makefile.in.in, src/Makefile.in.in: making the build scripts work
+	  a little more
+
+2003-12-12 19:35  howama
+
+	* src/Makefile.in.in: More files for the new make system
+
+2003-12-11 17:55  howama
+
+	* doc/Makefile.in.in, doc/configure.in.in, Makefile.in.in,
+	  configure.in.in: More work on new make system
+
+2003-10-14 19:36  howama
+
+	* src/java/org/gnu/glade/LibGlade.java: Applied patch by Jonas
+	  Berlin <jberlin@niksula.hut.fi>
+
+2003-08-19 13:30  kuzman
+
+	* src/java/org/gnu/glade/: AdjustmentDelegate.java,
+	  AppBarDelegate.java, ButtonDelegate.java, CalendarDelegate.java,
+	  CellRendererTextDelegate.java, ClientDelegate.java,
+	  ColorPickerDelegate.java, ContainerDelegate.java,
+	  DateEditDelegate.java, DialogDelegate.java,
+	  DruidPageDelegate.java, EditableDelegate.java,
+	  FocusDelegate.java, FontPickerDelegate.java, GenerateStubs.java,
+	  GladeXMLException.java, KeyDelegate.java, LibGlade.java,
+	  LibGladeStubs.java, LifeCycleDelegate.java,
+	  ListenerDelegate.java, MenuItemDelegate.java, MouseDelegate.java,
+	  NotebookDelegate.java, RangeDelegate.java, ScaleDelegate.java,
+	  SpinDelegate.java, TextBufferDelegate.java,
+	  TextViewDelegate.java, ToggleDelegate.java,
+	  TreeSelectionDelegate.java, TreeViewColumnDelegate.java: Cleanup.
+
+2003-07-07 11:08  kuzman
+
+	* src/java/org/gnu/glade/: DruidPageDelegate.java,
+	  ListenerDelegate.java: Fixing problems with DruidPage event
+	  handling.
+
+2003-06-28 20:11  howama
+
+	* doc/examples/glade-gnome/LibGladeGnomeTest.java: Include error
+	  message for parse errors
+
+2003-06-27 13:21  howama
+
+	* src/jni/org_gnu_glade_LibGlade.c: added #include <stdio.h>
+	  (sometimes included in jni.h, but not always)
+
+2003-05-31 00:47  kuzman
+
+	* doc/examples/glade/: Example1.java, LibGladeTest.java, Test.java,
+	  clock/Clock.java: General formating and cleanup.
+
+2003-04-21 01:32  kuzman
+
+	* src/java/org/gnu/glade/LibGladeStubs.java: Organized imports.
+
+2003-03-21 17:21  tball
+
+	* doc/examples/glade/clock/Clock.java: Fixed to use new Timer API.
+
+2003-03-21 11:35  kuzman
+
+	* doc/examples/glade/.cvsignore: Ignoring generated files.
+
+2003-03-04 22:57  tball
+
+	* src/java/org/gnu/glade/ListenerDelegate.java: Improved error
+	  reporting of InvocationTargetExceptions.
+
+2003-02-28 05:40  tball
+
+	* doc/examples/glade/: LibGladeTest.java, Makefile.in, Test.java,
+	  gtk.glade, test.glade: Converted glade files to 2.0 format, added
+	  Test, cleaned up LibGladeTest.
+
+2003-02-27 07:23  tball
+
+	* doc/examples/glade/clock/: Clock.java, clock.glade: Clock
+	  example, which uses Glade, Timer, and FontSelectionDialog.  OK,
+	  so being able to modify the font is overkill, but it was fun.
+
+2003-02-25 05:39  tball
+
+	* doc/examples/glade/: Example1.java, example1.glade: Added main
+	  window delete event handling.
+
+2003-02-15 18:51  kuzman
+
+	* doc/examples/glade-gnome/LibGladeGnomeTest.java: Fixed
+	  compilation errors.
+
+2003-01-04 06:09  tball
+
+	* src/java/org/gnu/glade/: ContainerDelegate.java,
+	  ListenerDelegate.java: Added support for container events.
+
+2002-12-28 22:58  tball
+
+	* src/jni/org_gnu_glade_LibGlade.c: Fixed getWidget to work with
+	  older gcc compilers.
+
+2002-12-23 07:23  tball
+
+	* src/java/org/gnu/glade/ListenerDelegate.java: Finished EventMap
+	  conversion in GNOME widgets; had to make addEvents protected in
+	  all classes that implement it.
+
+2002-12-23 02:29  tball
+
+	* src/java/org/gnu/glade/: AdjustmentDelegate.java,
+	  AppBarDelegate.java, ButtonDelegate.java, CalendarDelegate.java,
+	  CellRendererTextDelegate.java, ClientDelegate.java,
+	  ColorPickerDelegate.java, DateEditDelegate.java,
+	  DialogDelegate.java, DruidPageDelegate.java,
+	  EditableDelegate.java, FocusDelegate.java,
+	  FontPickerDelegate.java, KeyDelegate.java, LibGlade.java,
+	  LifeCycleDelegate.java, ListenerDelegate.java,
+	  MenuItemDelegate.java, MouseDelegate.java, NotebookDelegate.java,
+	  RangeDelegate.java, ScaleDelegate.java, SpinDelegate.java,
+	  TextBufferDelegate.java, TextViewDelegate.java,
+	  ToggleDelegate.java, TreeSelectionDelegate.java,
+	  TreeViewColumnDelegate.java: Glade now reports which handler
+	  method is missing (required a constructor API change to the
+	  ListenerDelegates).
+
+2002-12-22 01:52  tball
+
+	* src/: java/org/gnu/glade/LibGlade.java,
+	  jni/org_gnu_glade_LibGlade.c: Cleaned up LibGlade: moved a lot of
+	  functionality from C to Java, improving performance and
+	  robustness.
+
+2002-12-09 21:51  tball
+
+	* doc/examples/glade/Makefile.in: Added src/examples/Makefile.in
+	  and src/examples/glade/Makefile.in, partly to document how to
+	  compile a Java-GNOME app using gcj.
+
+2002-12-08 05:10  tball
+
+	* src/java/org/gnu/glade/: AdjustmentDelegate.java,
+	  AppBarDelegate.java, ButtonDelegate.java, CalendarDelegate.java,
+	  CellRendererTextDelegate.java, ClientDelegate.java,
+	  ColorPickerDelegate.java, DateEditDelegate.java,
+	  DialogDelegate.java, DruidPageDelegate.java,
+	  EditableDelegate.java, FocusDelegate.java,
+	  FontPickerDelegate.java, KeyDelegate.java, LibGlade.java,
+	  LifeCycleDelegate.java, ListenerDelegate.java,
+	  MenuItemDelegate.java, MouseDelegate.java, NotebookDelegate.java,
+	  RangeDelegate.java, ScaleDelegate.java, SignalHandler.java,
+	  SpinDelegate.java, TextBufferDelegate.java,
+	  TextViewDelegate.java, ToggleDelegate.java,
+	  TreeSelectionDelegate.java, TreeViewColumnDelegate.java: Replaced
+	  java.lang.reflect.Proxy implementation with a delegate-based
+	  implementation.  This new implementation should work with gcj
+	  (not tested), be a bit faster and easier to maintain.
+
+2002-12-06 21:33  tball
+
+	* src/java/org/gnu/glade/: LibGladeStubs.java, SignalHandler.java:
+	  /tmp/cvsTxaFMA
+
+2002-12-06 17:06  tball
+
+	* src/: java/org/gnu/glade/LibGlade.java,
+	  jni/org_gnu_glade_LibGlade.c: Moved widget creation code from
+	  native C in glade to Widget (where it belongs), fixed
+	  Gtk.gtk_type_name.
+
+2002-12-03 20:58  tball
+
+	* src/jni/org_gnu_glade_LibGlade.c: Catch Glade/GTK error messages
+	  to stuff into exception.
+
+2002-12-01 00:34  tball
+
+	* src/java/org/gnu/glade/: GenerateStubs.java, GladeTemplate.j,
+	  LibGladeStubs.java: Moved source file generator files to
+	  src/org/gnu/glade; added wrapper to report missing XML classes,
+	  shell script.
+
+2002-11-30 23:24  tball
+
+	* src/java/org/gnu/glade/SignalHandler.java: Fixed event handler
+	  inheritance, support both event-specific and GtkEvent-generic
+	  handler signatures in SignalHandler.
+
+2002-11-30 20:03  tball
+
+	* doc/examples/glade/Example1.java: Changed handler to take
+	  ButtonEvent parameter.
+
+2002-11-30 20:02  tball
+
+	* src/java/org/gnu/glade/SignalHandler.java: Bind signals to
+	  handlers with a GtkEvent parameter.
+
+2002-11-30 07:52  tball
+
+	* doc/examples/glade/Example1.java,
+	  doc/examples/glade/example1.glade,
+	  src/java/org/gnu/glade/LibGlade.java,
+	  src/java/org/gnu/glade/SignalHandler.java: Added source param to
+	  libglade user-defined handler methods.
+
+2002-11-29 21:18  tball
+
+	* src/java/org/gnu/glade/: LibGlade.java, SignalHandler.java: Fixed
+	  signal to event mapping, added missing event types.  libglade
+	  should now work reasonably well for GTK widgets.
+
+2002-11-29 07:09  tball
+
+	* src/java/org/gnu/glade/: LibGlade.java, SignalHandler.java: First
+	  pass at connecting signal handlers.
+
+2002-11-29 07:07  tball
+
+	* src/jni/org_gnu_glade_LibGlade.c: First pass at connecting
+	  widgets to event handlers.
+
+2002-11-29 07:06  tball
+
+	* doc/examples/glade/: Example1.java, LibGladeTest.java,
+	  example1.glade: Added simple example.
+
+2002-11-26 19:40  tball
+
+	* src/java/org/gnu/glade/GladeXMLException.java: Added missing
+	  file.
+
+2002-11-24 21:01  tball
+
+	* doc/examples/glade/LibGladeTest.java,
+	  doc/examples/glade/simple.glade,
+	  src/java/org/gnu/glade/LibGlade.java,
+	  src/jni/org_gnu_glade_LibGlade.c: Cleaned up LibGlade's
+	  constructors, improved error reporting for obsolete and missing
+	  files.  Added GTK constructors for creating widgets from existing
+	  native peers.  LibGlade connecting still doesn't work yet.
+
+2002-11-19 20:09  rubiojr
+
+	* doc/examples/glade/LibGladeTest.java: Added System.loadLibrary to
+	  test the example.
+
+2002-11-17 05:49  tball
+
+	* doc/examples/glade/: custom.glade, simple.glade, test.glade:
+	  Coverted to LibGlade2 format.
+
+2002-11-08 15:32  rubiojr
+
+	* src/jni/org_gnu_glade_LibGlade.c: Initial work in ZvtTerm, the
+	  zvt widget from Michael Zucchi.  LibGlade.c function temporary
+	  commented.
+
+2002-10-15 23:27  kuzman
+
+	* src/jni/org_gnu_glade_LibGlade.c: Formatting cleanup.
+
+2002-10-09 06:16  theserge
+
+	* doc/examples/glade-gnome/LibGladeGnomeTest.java: Tried to clean
+	  up some of the errors in the examples applications which were
+	  driving Eclipse crazy.  Trying to get used to Eclipse at the same
+	  time as getting something done with java-gnome.
+
+2002-08-27 21:08  kuzman
+
+	* doc/examples/: glade/LibGladeTest.java,
+	  glade-gnome/LibGladeGnomeTest.java: Updated to new API.
+
+2002-08-08 16:28  kuzman
+
+	* src/jni/org_gnu_glade_LibGlade.c: Fixed a couple of errors
+	  related to changes in libglade 2.0.
+
+2002-08-06 01:19  kuzman
+
+	* src/jni/org_gnu_glade_LibGlade.c: Removed the inclusion of
+	  jgtypes.h.
+
+2002-08-05 20:52  kuzman
+
+	* src/jni/org_gnu_glade_LibGlade.c: Initial import of the glade
+	  glue code.
+
+2002-08-05 20:42  kuzman
+
+	* src/java/org/gnu/glade/LibGlade.java: Initial import of the glade
+	  java file.
+
+2002-06-11 02:15  kuzman
+
+	* doc/examples/glade-gnome/LibGladeGnomeTest.java: Updated to
+	  latest release.
+
+2001-04-24 12:37  kuzman
+
+	* doc/examples/glade-gnome/LibGladeGnomeTest.java: Updated for new
+	  lib.
+
+2001-04-24 12:15  kuzman
+
+	* doc/examples/glade/LibGladeTest.java: Updated to support new
+	  features.
+
+2001-02-15 08:17  cjvw
+
+	* doc/examples/: glade/LibGladeTest.java, glade/custom.glade,
+	  glade/gtk.glade, glade/simple.glade, glade/test.glade,
+	  glade-gnome/LibGladeGnomeTest.java,
+	  glade-gnome/gnome-druid.glade,
+	  glade-gnome/gnome-propertybox.glade,
+	  glade-gnome/gnome-widgets.glade: Added the LibGlade classes +
+	  examples
+

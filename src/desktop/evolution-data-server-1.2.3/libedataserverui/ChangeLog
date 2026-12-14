@@ -1,0 +1,413 @@
+2005-05-24  Sushma Rai  <rsushma@novell.com>
+
+	* e-name-selector-dialog.c (contact_column_formatter): Using 
+	"full name" field instead of "file as", while displaying contacts in
+	the name selector dialog. 
+	Fixes #300290
+
+2005-05-12  Changwoo Ryu  <cwryu@debian.org>
+
+	Fixes #301116
+	
+	* e-categories-dialog.c (e_categories_dialog_init): specify the
+	translation domain on glade_xml_new().
+
+2005-04-04  Sivaiah Nallagatla <snallagatla@novell.com>
+
+        * e-book-auth-util.c (load_source_auth_cb)
+         (addressbook_authenticate) : get the uri from Ebook
+        instead of Esource. e_source_get_uri returns NULL when
+        it does not have a reference to source group with it
+        which happens when the source list from which this source
+        was taken is destroyed but Ebook has reference to that source.
+        e_book_get_uri returns the same uri and it will be always present
+        Fixes #73330
+
+2005-03-31  Hans Petter Jansson  <hpj@novell.com>
+
+	* e-name-selector.c (source_books_destroy): Implement.
+	(e_name_selector_init): Create a list of completion books, and open
+	them with interactive authentication.
+	(e_name_selector_peek_section_entry): Re-use the list of opened books
+	for each entry.
+
+	* e-name-selector-entry.c (e_name_selector_entry_realize): If the user
+	didn't set a contact store, create the default one here.
+	(e_name_selector_entry_class_init): Set up our realize method.
+	(e_name_selector_entry_init): Don't set up the default contact store
+	here.
+	(setup_default_contact_store): Also create the contact store itself.
+	(set_completion_query)
+	(find_existing_completion)
+	(completion_match_selected)
+	(contact_layout_formatter)
+	(popup_activate_contact)
+	(setup_contact_store)
+	(e_name_selector_entry_set_contact_store): Tolerate NULL contact store.
+
+2005-03-23  Rodrigo Moya <rodrigo@novell.com>
+
+	Fixes #73472
+
+	* e-categories-dialog.c (load_properties_dialog): make the
+	GnomeFileEntry use the file chooser widget.
+
+2005-03-01  Harry Lu <harry.lu@sun.com>
+
+	Fix for 73010.
+
+	* e-categories-dialog.c: (load_properties_dialog): set modal for
+	the gnome_file_entry.
+
+2005-02-25  Rodrigo Moya  <rodrigo@novell.com>
+
+	* e-categories-dialog.c (new_button_clicked_cb) :
+	Pass iter to gtk_list_store_set , so that
+	new cateogy gets added properly.
+	Fixes #73011
+	
+2005-02-23  Hans Petter Jansson  <hpj@novell.com>
+
+	* Makefile.am (libedataserverui_1_2_la_SOURCES)
+	(libedataserveruiinclude_HEADERS): Add e-book-auth-util and
+	e-passwords.
+
+	* e-name-selector-dialog.c (source_selected): Use the authenticating
+	book loader utility.
+	(search_changed): Upgrade query to something that works with all
+	backends.
+
+	* e-name-selector-entry.c (setup_default_contact_store): Use the
+	authenticating book loader utility.
+
+	* e-book-auth-util.c:
+	* e-book-auth-util.h: Add the authenticating book loader utility.
+
+	* e-passwords.c: Remove e-error.h include, it's unnecessary.
+
+2005-02-21  Harry Lu <harry.lu@sun.com>
+
+	Fix for 9605.
+	* e-name-selector-dialog.c: (add_section),(destination_key_press):
+	add key-press-event handler to delete contact from the list if user
+	press Delete key.
+
+2005-02-07  Ross Burton  <ross@openedhand.com>
+
+	* test-source-option-menu.c:
+	* test-source-selector.c:
+	Remove useless libgnome use.
+
+2005-02-03  Ross Burton  <ross@burtonini.com>
+
+	* libedataserverui/e-categories-dialog.c:
+	* libedataserverui/e-contact-store.c:
+	* libedataserverui/e-destination-store.c:
+	* libedataserverui/e-name-selector-dialog.c:
+	* libedataserverui/e-name-selector-entry.c:
+	* libedataserverui/e-name-selector-model.c:
+	* libedataserverui/e-name-selector.c:
+	* libedataserverui/e-source-selector-dialog.c:
+	* libedataserverui/e-tree-model-generator.c:
+	Use glib/gi18n.h.
+
+2005-01-27  Hao Sheng <hao.sheng@sun.com>
+
+	* e-name-selector-dialog.c:
+	(e_name_selector_dialog_init): set label mnemonic widget.
+	(add_section): set a11y name for button and section.
+
+	* e-name-selector.c:    
+	(e_name_selector_peek_section_entry): set a11y name to the mail entry
+
+	* e-name-selector-dialog.glade: add access name and access key.
+
+2005-01-26  Rodrigo Moya <rodrigo@novell.com>
+
+	* e-categories-dialog.c (e_categories_dialog_init): only show categories
+	that are searchable (ie, user visible).
+
+2005-01-25  Rodrigo Moya <rodrigo@novell.com>
+
+	* e-categories-dialog.c (new_button_clicked): set all new categories to
+	be searchable.
+
+2005-01-24  Hans Petter Jansson  <hpj@novell.com>
+
+	* e-name-selector-entry.c (editor_closed_cb): Implement.
+	(popup_activate_contact): Set up unref callback for when an editor
+	closes.
+
+2005-01-24  Hans Petter Jansson  <hpj@novell.com>
+
+	* e-contact-store.c (get_book_at_row): Implement.
+	(e_contact_store_get_book): Implement.
+
+	* e-name-selector-entry.c (prepare_popup_destination): Implement.
+	(find_book_by_contact): Implement.
+	(popup_activate_contact): Implement.
+	(popup_activate_email): Implement.
+	(populate_popup): Implement.
+	(e_name_selector_entry_init): Hook us up to the popup menu.
+	(e_name_selector_entry_set_contact_editor_func)
+	(e_name_selector_entry_set_contact_list_editor_func): Implement lame,
+	temporary hack to get at the contact editors in Evolution.
+
+2005-01-24  Hans Petter Jansson  <hpj@novell.com>
+
+	* e-name-selector-dialog.c (add_section): Set up a custom formatter for
+	destination column.
+	(contact_column_formatter): Format contact lists differently.
+	(destination_column_formatter): Implement, and make special cases for
+	contact lists.
+
+	* e-name-selector-entry.c (contact_layout_formatter): Format contact
+	lists differently.
+	(generate_contact_rows): Contact lists are always one row only.
+
+	* e-name-selector-model.c (generate_contact_rows): Contact lists are
+	always one row only.
+
+2005-01-24  Hans Petter Jansson  <hpj@novell.com>
+
+	* e-name-selector-entry.c (user_delete_text): If all destinations are
+	removed in one fell swoop, remember to rebuild the attribute list.
+	(user_focus_out): Implement. Completes the current entry (if possible)
+	and clears the completion model so the popup won't show.
+	(e_name_selector_entry_init): Connect to the focus-out-event.
+
+2005-01-22  Hans Petter Jansson  <hpj@novell.com>
+
+	* e-name-selector-entry.c (name_style_query): Query for the full string
+	with spaces, and the same string elements with comma-space separation.
+	Fixes broken completion for names with spaces in them.
+	(contact_match_cue): Sanitize the value to match before matching. This
+	allows us to match strings that cannot be represented as-is in the
+	entry.
+
+2005-01-22  Hans Petter Jansson  <hpj@novell.com>
+
+	* Makefile.am (libedataserverui_1_2_la_SOURCES)
+	(libedataserveruiinclude_HEADERS): Add newly implemented
+	ETreeModelGenerator to build.
+
+	* e-tree-model-generator.[ch]: Implement ETreeModelGenerator, a model
+	wrapper similar to GtkTreeModelFilter, but with the capability to map
+	each child row to an arbitrary number of rows, including zero, and pass
+	a permutation identifier to the user's modify callback.
+
+	* e-name-selector-dialog.c (contact_column_formatter): Implement a
+	data formatter for the contact list. This makes it show both names
+	and e-mail addresses.
+	(e_name_selector_dialog_init): Set up data formatter.
+	(sort_iter_to_contact_store_iter): Replace GtkTreeModelFilter with
+	ETreeModelGenerator, and return the email permutation along with the
+	contact iter.
+	(add_destination): Take the email permutation as an argument, and set
+	it in the contact instead of defaulting to the first one.
+	(contact_activated): Pass on email_n.
+	(transfer_button_clicked): Ditto.
+	(setup_name_selector_model): Use ETreeModelGenerator.
+	(deep_free_list): Implement.
+
+	* e-name-selector-entry.c (completion_match_selected): Add the
+	conversion for the e-mail generator, and set the selected e-mail
+	permutation in the destination.
+	(deep_free_list): Implement.
+	(contact_layout_formatter): Implement a data formatter for the
+	completion list, so we can show both names and e-mail addresses.
+	(generate_contact_rows): Implement an e-mail permutation generator.
+	(setup_contact_store): Set up the e-mail generator.
+	(e_name_selector_entry_init): Init the generator pointer. Set up the
+	data formatter.
+
+	* e-name-selector-model.c (e_name_selector_model_init): Replace
+	the GtkTreeModelFilter with an ETreeModelGenerator.
+	(deep_free_list): Implement.
+	(generate_contact_rows): Replace filter_show_not_in_destinations ()
+	with this function, which both filters and generates per-email
+	permutations.
+	(override_email_address): Override the contents of the
+	E_CONTACT_EMAIL_1 string field with the relevant address.
+	(e_name_selector_model_peek_contact_filter): Now returns a generator.
+
+2005-01-19  Hans Petter Jansson  <hpj@novell.com>
+
+	* e-name-selector-entry.c (sanitize_string): Implement.
+	(get_range_at_position): Keep track of whether we're within quotes or
+	not, and act accordingly.
+	(get_index_at_position): Ditto.
+	(get_range_by_index): Ditto.
+	(is_quoted_at): Implement.
+	(build_textrep_for_contact): Remove ugly hack, no longer needed.
+	(contact_match_cue): Remove comment that no longer has any meaning.
+	(generate_attribute_list): Ditto.
+	(type_ahead_complete): Sanitize inserted string.
+	(sync_destination_at_position): Ditto.
+	(insert_unichar): Treat comma normally if we're within quotes. Update
+	attribute list if we're editing within the string and not appending.
+	(user_delete_text): Ditto, update attribute list if necessary.
+	(destination_row_changed): Sanitize inserted string.
+	(destination_row_inserted): Ditto.
+
+2005-01-18  Hans Petter Jansson  <hpj@novell.com>
+
+	* e-name-selector-entry.c (find_destination_by_index): Tolerate
+	the case where you're trying to get the first contact and we
+	have zero, without warning.
+	(sync_destination_at_position): Accept the fact that we may not get a
+	destination to sync (happens if there are no destinations and the user
+	activated the entry), and return instead of failing an assertion.
+
+2005-01-12  Rodrigo Moya <rodrigo@novell.com>
+
+	Fixes #28532
+	
+	* e-categories-dialog.c (new_button_clicked): don't allow creation of
+	categories with names already being used.
+
+2005-01-10  Rodrigo Moya <rodrigo@novell.com>
+
+	* e-categories-dialog.c (delete_button_clicked_cb): added missing
+	implementation.
+
+2005-01-10  Rodrigo Moya <rodrigo@novell.com>
+
+	* e-categories-dialog.glade: replaced the 'Edit master ...' button
+	with buttons for adding, editing and removing categories.
+	Added the category properties dialog.
+
+	* e-categories-dialog.c (e_categories_dialog_init): load the buttons
+	from the Glade file.
+	(new_button_clicked_cb, edit_button_clicked_cb,
+	delete_button_clicked_cb): added callbacks for the new buttons in the
+	dialog.
+
+2005-01-10  Hans Petter Jansson  <hpj@novell.com>
+
+	* e-contact-store.c (e_contact_store_find_contact): Implement.
+
+	* e-name-selector-model.c (e_name_selector_model_init): Set up UID hash
+	field.
+	(emit_destination_uid_changes_cb): Implement.
+	(destinations_changed): Instead of re-filtering everything, calculate
+	the differences between former and current destination UIDs, and
+	emit the change signal for the affected contacts, so they can be
+	re-filtered.
+	(e_name_selector_model_add_section): Call destinations_changed ()
+	instead of re-filtering.
+	(e_name_selector_model_remove_section): Ditto.
+
+2005-01-07  Rodrigo Moya <rodrigo@novell.com>
+
+	* e-categories-config.c (e_categories_dialog_init): set default response
+	and disable on startup the OK button.
+	(category_toggled_cb, entry_changed_cb): enable OK button on changes.
+
+2005-01-07  Rodrigo Moya <rodrigo@novell.com>
+
+	* e-categories-config.c (e_categories_dialog_init): set the "active"
+	property on the GtkTreeViewColumn.
+	(e_categories_dialog_set_categories): process correctly the strings
+	array we get from g_strsplit.
+
+2005-01-07  Rodrigo Moya <rodrigo@novell.com>
+
+	* e-categories-dialog.c (e_categories_dialog_set_categories): added
+	missing code to set the widgets to the specificied categories list.
+	(e_categories_dialog_init): set dialog's title and connect to "toggled"
+	signal on the GtkCellRendererToggle.
+	(category_toggled_cb): callback for the "toggled" signal.
+
+2005-01-05  Rodrigo Moya <rodrigo@novell.com>
+
+	* e-categories-dialog.h: fixed class structure.
+
+	* e-categories-dialog.c (e_categories_dialog_set_categories): init
+	correctly the private pointer before using it.
+	(e_categories_dialog_dispose): unref the GladeXML object.
+	(e_categories_dialog_init): add the main widget and some buttons to
+	the dialog. Set the correct properties to the category column in the
+	treeview widget.
+
+2005-01-05  Rodrigo Moya <rodrigo@novell.com>
+
+	* e-categories-dialog.[ch]:
+	* e-categories-dialog.glade:
+	* Makefile.am: added categories dialog implementation, to replace
+	the dialog in GAL.
+
+2005-01-04  Hans Petter Jansson  <hpj@novell.com>
+
+	* e-contact-store.c (e_contact_store_add_book): Add precondition.
+	(e_contact_store_remove_book): Add precondition.
+
+	* e-name-selector-dialog.c (escape_sexp_string): Implement.
+	(source_selected): If the book cannot be created, don't try to
+	load it.
+	(search_changed): Escape the query string.
+
+	* e-name-selector-entry.c (setup_default_contact_store): Only load
+	true completion sources. Don't try to load books that can't be
+	created.
+
+2004-12-30  JP Rosevear  <jpr@novell.com>
+
+	* Makefile.am (INCLUDES): include the addressbook builddir as well
+	for generated files
+
+2004-12-24  Hans Petter Jansson  <hpj@novell.com>
+
+	* e-name-selector-entry.c (find_destination_by_index): Return NULL on
+	failure.
+	(generate_attribute_list): Temporarily disable an assertion.
+	(setup_destination_store): Add previously existing destinations to
+	the store.
+
+2004-12-23  Hans Petter Jansson  <hpj@novell.com>
+
+	* e-name-selector-entry.c (escape_sexp_string): Implement as a wrapper
+	for e_sexp_encode_string ().
+	(set_completion_query): Encode strings. Free all strings after use.
+	(entry_activate): Implement.
+	(e_name_selector_entry_init): Connect to our own activation signal.
+
+2004-12-22  Hans Petter Jansson  <hpj@novell.com>
+
+	* e-destination-store.c (e_destination_store_insert_destination): Don't
+	push entries past end of array, ever.
+
+	* e-name-selector-dialog.c (e_name_selector_dialog_dispose): Disconnect
+	from model and clear out the books we're holding.
+	(remove_books): Convenience function that removes all boks from our
+	watch list.
+	(source_selected): Use remove_books ().
+
+	* e-name-selector.c (add_section): Don't take a destination store, we
+	don't need it here.
+	(e_name_selector_dialog): Connect to the window's delete-event, so we
+	can hide it instead of destroying.
+	(e_name_selector_peek_section_entry): Simplify this code a bit. Set the
+	common destination store for the relevant section, on the entry.
+
+	* e-name-selector-entry.c (build_textrep_for_contact): Use just the name
+	for completion, not name + email.
+	(contact_match_cue): Implement.
+	(find_existing_completion): Use contact_match_cue ().
+	(generate_attribute_list): Implement.
+	(expose_event): Implement, applies attribute list.
+	(type_ahead_complete): Rebuild the attribute list if we complete a
+	contact.
+	(modify_destination_at_position): Rebuild attributes as necessary.
+	(sync_destination_at_position): Update cursor position for caller.
+	Rebuild attribute list after sync.
+	(insert_unichar): Clean up handling of comma insertion.
+	(completion_match_selected): Implement.
+	(destination_row_changed): Don't insert the email address. Clear the
+	completion model so we don't get odd completion suggestions. Rebuild
+	the attribute list.
+	(destination_row_inserted): Don't insert the email address.
+	(destination_row_deleted): Clear the completion model. Rebuild the
+	attribute list.
+	(e_name_selector_entry_init): Connect to the expose signal so we can
+	apply attributes.

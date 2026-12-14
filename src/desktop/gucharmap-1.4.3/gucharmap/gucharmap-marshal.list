@@ -1,0 +1,5 @@
+# $Id: gucharmap-marshal.list,v 1.1 2004/01/31 23:21:03 nlevitt Exp $
+VOID:UINT
+VOID:VOID
+VOID:STRING
+VOID:UINT,UINT

@@ -1,0 +1,329 @@
+Exchange Connector 2.2.3  2005-06-03
+------------------------------------
+
+Bugzilla bugs fixed (see :http://bugzilla.gnome.org/show_bug.cgi):
+
+	#273969 - 'Cancel' meeting doesnt delete all instances of recurring meeting in 'attendee's calendar (Chenthill)
+	#273846 - Calender attachment:cannot open 'Openoffice' file (Vivek)
+	#305398 - GAL lookup crashes exchange connector (Sarfraaz)
+	#255756 - GAL lookups based on aliases fail to find entries (Sushma)
+	
+Updated Translations :
+----------------------
+
+   - id (Ahmad Riza H Nst)
+   - vi (Clytie Siddall)
+   - xh (Adi Attar)
+
+Exchange Connector 2.2.2  2005-04-04
+------------------------------------
+
+Bugzilla bugs fixed (see http://bugzilla.ximian.com/show_bug.cgi):
+
+	#74029 - Connector 2.2.1: crash every time on start up (Sushma)
+	#74050 - Exchange storage always crashes for invalid OWA (Sushma)
+	#73494 - Show folder size: Raname/create a folder not reflected (Sushma)
+	#72100 - Show folder size is empty for 'Favourite folders' (Sushma)
+	#74227 - Deleting the recurrence appointment does not update the tag calendar (Chenthill)
+	#74218 - Connector hangs while creating meeting in 'Calendar' in 'List view' (Vivek)
+
+Updated Translations :
+----------------------
+
+  - ca (Josep Puigdemont)
+  - rw (Steve Murphy)
+  - xh (Adi Attar)
+
+Exchange Connector 2.2.1  2005-03-16
+------------------------------------
+
+Bugzilla bugs fixed (see http://bugzilla.ximian.com/show_bug.cgi):
+
+	#73237 - Junk and Filter settings missing from Receiving Options tab (Sushma)
+	#73202 - connector crashes,restart evolution after changes in 'Receving options' (Sushma)
+	#72834 - Changes to 'Automatically synchronize account locally' check box is not saved (Sushma)
+	#73017 - Remember password does not work (Sushma)
+	#72836 - Error message 'Errror scanning exchange folders' is displayed always (Sushma)
+	#72881 - Asks for password twice for any changes in Account editor (Sushma)
+	#72168 - Error message not clear while creating 'Calender' in offline (Sivaiah)
+	#72951 - Delete operation for calender has to be deactivated in offline (Sivaiah)
+	#73218 - Focus selection when adding other user's folder (Sushma)
+	#72389 - Quota warning message is issued even after contents of all exchange folder contents are deleted (Sushma)
+	#72044 - Exchange storage hangs while importing contacts to 'Contact' (Sivaiah)
+	#73470 - Select all + copy from personal to exchange doesnt work (Sivaiah)
+	#73030 - Connector hangs while edit and save contact from mail (Sivaiah)
+	#73025 - Connector hanged while searching 'Email begins' with (Sivaiah)
+	#72041 - Exchange storage crashed while creating tasks (Sushma)
+	#73059 - Exchange connector hangs when 'Cancel' of meeting is accepted (Sivaiah)
+	#72889 - In offline mode, Exchange connector hangs when user trys to label a mail (Jeffrey)
+	#72943 - Connector hangs while deleting mail in offline (Jeffrey)
+	#73505 - Connector hangs, right click on occurence 'make this occurence movable' (Sivaiah)
+	#67740 - Exchange storage crashed while updating meeting request to 'Tentativly Accept' (Sivaiah)
+	#72801 - Connector doesn't fall back to nt_domain => Can't logon (Sushma)
+	#73712 - Create contact, switch to offline, disappears (Sivaiah)
+	#73673 - Mailer is broken (Sarfraaz)
+	#73498 - Offline: Mail folder properties not saved (Jeffrey)
+	#72986 - while switching from Offline to online doesnt synch changes in mail (Jeffrey)
+	Fixed the handling of subscribe to folders (Sushma)
+	Fixed the handling of attachments in calendars and tasks (Sarfraaz)
+
+Updated Translations :
+----------------------
+
+  - cs (Miloslav Trmac)
+  - da (Martin Willemoes Hansen)
+  - en_GB (David Lodge)
+  - fi (Ilkka Tuohela)
+  - fr (Christophe Merlet)
+  - gu (Ankit Patel)
+  - hi (Rajesh Ranjan)
+  - hu (Laszlo Dvornik)
+  - nl (Vincent van Adrighem)
+  - pl (Artur Flinta)
+  - pt (Duarte Loreto)
+  - pt_BR (Raphael Higino)
+  - sq (Laurent Dhima)
+  - sr (Danilo Šegan)
+
+Exchange Connector 2.2.0  2005-02-28
+------------------------------------
+
+Changes to Evolution Exchange between 2.0.x and 2.2.0
+
+	* Many major features added
+
+		* Password expiry warnings. You can now get prior notifications
+		  of their passwords getting expired.
+		* Display folder sizes. You can now get the size of each folder
+		  on the server which can help you reduce the appropriate
+		  folder contents when you are nearing your quota usage limit.
+		* Offline handling. You can now access your mails, contacts,
+		  calendar and tasks items in offline mode. Contacts, Calendar
+		  and Tasks are only read-only in this release, while Mail
+		  messages can be created and will get sent once you get back
+		  into online mode.
+		* Integrating ximian-connector-setup with account setup. You
+		  can now create your exchange account by giving the OWA url
+		  from the Edit->Preferences dialog, same as it was in
+		  ximian-connector-setup.
+		* Support for calendar attachments. You can now attach your
+		  meeting agenda and other files to your meeting requests. You
+		  can also attach documents to your appointments.
+		* Calendar tracking options. You can set options on your
+		  meeting requests to get notifications when the meeting
+		  request has been delivered or read.
+		* 64 bit support. Evolution Exchange can now also be used on a
+		  64 bit machine.
+		* Plenty of 2.0.x bug fixes.
+
+	* Connector is now localized to Albanian, Arabic, Bangla, Bulgarian,
+	  Catalan, Chinese Trad, Czech, Danish, Dutch, British English,
+	  Canadian English, French, German, Greek, Finnish, Gujarati, Hungarian,
+	  Italian, Japanese, Korean, Lithuanian, Polish, Portuguese, Punjabi,
+	  Serbian, Spanish, Tamil, Turkish, and Ukranian.
+	  (Translations have also been begun for several other languages.)
+
+
+
+Exchange Connector 2.1.6  2005-02-28
+------------------------------------
+
+Bugzilla bugs fixed (see http://bugzilla.ximian.com/show_bug.cgi):
+
+	#71555 - Label setting is not being saved across sessions (Sushma)
+	#72093 - Uncheck password expiry check box, still user receives password expiry message (Sushma)
+	#72091 - 'Change password' in password expiry does not throw error when password is not changed (Sushma)
+	#71878 - Global Catalog server not detected on account setup (Sushma)
+	#71800 - Account setup should test for BPROPFIND not enabled & display warning message (Sushma)
+	#71995 - xcs integ:Modification to OWA URL is not handled properly (Sushma)
+	#70283 - All-day calendar events incorrectly show as busy (Sarfraaz)
+	#72482 - Exchange connector hangs for one particular meeting req (Sarfraaz)
+	#72099 - Click on Action ->Folder Size, throws error (Sarfraaz)
+	#72170 - In offline mode, Search operation on GAL, returns 'Unable to perform search' (Sushma)
+	#72946 - Exchange connector crahsed while creating contact in offline (Sivaiah)
+	#72945 - Evolution crashed while creating contact in offline (Sivaiah)
+	#72104 - Delete folder contents 'Show folder size' doesnt display new size (Sarfraaz)
+	#73017 - Remember password does not work (Sushma)
+	#71519 - Switch to 'Offline', cannot open any mail in inbox, exchange hangs (Sarfraaz)
+	#72709 - OOF handling from account editor is not working (Sushma)
+	#73079 - Exchange crashes while moving from offline to online (Sarfraaz)
+
+Updated Translations :
+   - ar (Arafat Medini)
+   - bg (Alexander Shopov)
+   - ca (Jordi Mallach)
+   - cs (Miloslav Trmac)
+   - da (Martin Willemoes Hansen)
+   - de (Frank Arnold)
+   - el (Kostas Papadimas)
+   - en_CA (Adam Weinberger)
+   - en_GB (David Lodge)
+   - es (Francisco Javier F. Serrador)
+   - fi (Ilkka Tuohela)
+   - fr (Christophe Merlet)
+   - gu (Ankit Patel)
+   - hu (Laszlo Dvornik)
+   - ko (Changwoo Ryu)
+   - lt (ygimantas Beručka)
+   - nb (Kjartan Maraas)
+   - nl (Vincent van Adrighem)
+   - no (Kjartan Maraas)
+   - pl (Artur Flinta)
+   - pt (Duarte Loreto)
+   - ru (Leonid Kanter)
+   - sq (Laurent Dhima)
+   - sv (Christian Rose)
+   - uk (Maxim Dziumanenko)
+
+Exchange Connector 2.1.5  2005-02-07
+------------------------------------
+
+Bugzilla bugs fixed (see http://bugzilla.ximian.com/show_bug.cgi):
+
+	#70730 - connector hangs on kerberos authentication attempts (Sarfraaz)
+	#71432 - Don't see schedule in new meeting request dialog (Sushma)
+	#68330 - Exchange now crashes on start. (Sarfraaz)
+	#71547 - GAL lookups do not return data (Sushma)
+	Fixed a few l10n and i18n bugs.
+
+Updated Translations :
+  - lt (ygimantas Beručka)
+  - pt (Duarte Loreto)
+  - en_CA (Adam Weinberger)
+  - es (Francisco Javier F. Serrador)
+  - cs (Miloslav Trmac)
+  - nl (Vincent van Adrighem)
+  - pt_BR (Raphael Higino)
+  - sq (Laurent Dhima)
+  - nb (Kjartan Maraas)
+  - no (Kjartan Maraas)
+  - el (Kostas Papadimas)
+  - ko (Changwoo Ryu)
+  - de (Frank Arnold)
+
+Exchange Connector 2.1.4  2005-01-24
+------------------------------------
+
+	* Fixes for 64 bit support (Michael Zucchi)
+	* Bug fixes for account setup (Sushma)
+	* Bug fixes for attachments (Sarfraaz)
+	* Camel journalling fixes (Sarfraaz)
+
+Updated Translations: (Since 2.0 release)
+  - it (Marco Ciampa)
+  - en_CA (Adam Weinberger)
+  - cs (Miloslav Trmac)
+  - es (Francisco Javier F. Serrador)
+  - nl (Vincent van Adrighem)
+  - en_GB (David Lodge)
+  - pt_BR (Raphael Higino)
+  - sq (Laurent Dhima)
+  - ca (Jordi Mallach)
+  - bg (Alexander Shopov)
+  - de (Frank Arnold)
+  - zh_CN (Funda Wang)
+  - pt (Duarte Loreto)
+
+Exchange Connector 2.1.3  2005-01-10
+------------------------------------
+
+New Features :
+
+	* Integrating ximian-connector-setup with account setup (Sushma)
+	* Support for calendar attachments (Sarfraaz)
+	* Mail tracking options (Sarfraaz)
+
+Exchange Connector 2.1.2  2004-12-20
+------------------------------------
+
+New Features :
+	
+	* Offline changes (Sarfraaz)
+	* Fixed memory leaks (Sushma and Sarfraaz)
+
+Exchange Connector 2.1.1  2004-11-26
+------------------------------------
+
+New Features :
+
+	* Password expiry warnings. (Sushma)
+	* Display folder sizes. (Sarfraaz)
+	* Camel messageinfo changes (NotZed)
+
+
+Exchange Connector 2.1.0  2004-11-01
+------------------------------------
+
+Other bugs
+
+    - work with EDS loadable modules
+
+Updated translations:
+  - da (Martin Willemoes Hansen)
+  - ko (Changwoo Ryu)
+
+Exchange Connector 2.0.2  2004-10-11
+------------------------------------
+
+Bugzilla bugs fixed (see http://bugzilla.ximian.com/show_bug.cgi):
+
+   #65685 - Could not send message (Dan)
+   #67510 - direct booking doesn't work (Sarfraaz)
+   Initialize codeset for textdomain. (Frederic)
+
+Exchange Connector 2.0.1, 2004-09-24
+------------------------------------
+
+Bugzilla bugs fixed (see http://bugzilla.ximian.com/show_bug.cgi):
+
+   #65850 - Evolution Exchange storage crash while adding public folders to 'Favourite' folder (Sushma)
+   #64188 - Changing Exchange profile name screws up (partial fix) (Sushma)
+   #41647 - Can perform empty GAL queries in Select contacts from addressbook (Sushma)
+
+Updated translations:
+  - fr (Craig Jeffares)
+  - zh_TW (Craig Jeffares)
+  - it (Craig Jeffares)
+  - sv (Christian Rose)
+
+Exchange Connector 2.0.0, 2004-09-13
+------------------------------------
+
+Changes to Ximian Connector between 1.4.x and 2.0:
+
+	* Major UI change to reflect changes in Evolution 2.0:
+
+		* Mail, addressbook, calendar, and task folders are
+                  now viewed in separate components.
+
+		* If you have Connector installed, there is a fifth
+                  component available named "Exchange" which you can
+                  use to do Exchange-specific operations, such as
+                  editing folder permissions or changing your
+                  Out-of-Office status.
+
+		* Other users' folders that you have subscribed to
+                  will show up in the corresponding components. (Eg,
+                  another user's Calendar will show up in the Calendar
+                  component.)
+
+		* Public folders that you have added to your "Favorite
+                  Public Folders" hierarchy will also show up in the
+                  corresponding components. (You can add folders to
+                  the favorites hierarchy from either Outlook or
+                  Connector.)
+
+	* You can now change your Exchange/Windows password from
+          Evolution, using the "Change Exchange Password" command in
+          the Exchange component. Also, if your site uses password
+          expiration, Connector will recognize when your password has
+          expired, and allow you to change it.
+
+	* Connector is now localized to Albanian, Arabic, Bangla,
+          Czech, Danish, Dutch, British English, Canadian English,
+          German, Greek, Finnish, Gujarati, Hungarian, Japanese,
+          Korean, Polish, Portuguese, Punjabi, Serbian, Spanish,
+          Tamil, Turkish, and Ukranian. (Translations have also been
+          begun for several other languages.)
+
+	* Various bugs fixed

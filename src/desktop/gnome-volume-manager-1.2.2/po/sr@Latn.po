@@ -1,0 +1,379 @@
+# Serbian translation of gnome-volume-manager
+# Courtesy of Prevod.org team (http://prevod.org/) -- 2003, 2004, 2005.
+#
+# This file is distributed under the same license as the gnome-volume-manager package.
+#
+# Maintainer: Danilo Šegan <dsegan@gmx.net>
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-volume-manager\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-04-06 08:14+0200\n"
+"PO-Revision-Date: 2005-04-06 08:14+0200\n"
+"Last-Translator:  Danilo Šegan <danilo@prevod.org>\n"
+"Language-Team: Serbian (sr) <gnom@prevod.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3;    plural=n%10==1 && n%100!=11 ? 0 :    n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+
+#: ../gnome-volume-manager.schemas.in.h:1
+msgid "':' delimited list of paths to check for autorun binaries and scripts."
+msgstr ""
+"Spisak putanja razdvojenih sa „:“ u kojima se traže programi i skripte za "
+"samopokretanje."
+
+#: ../gnome-volume-manager.schemas.in.h:2
+msgid "Automount removable drives"
+msgstr "Sam priključi izmenjive diskove"
+
+#: ../gnome-volume-manager.schemas.in.h:3
+msgid "Automount removable media"
+msgstr "Sam priključi izmenjive medije"
+
+#: ../gnome-volume-manager.schemas.in.h:4
+msgid "Autorun nautilus"
+msgstr "Sam pokreni Nautilusa"
+
+#: ../gnome-volume-manager.schemas.in.h:5
+msgid "Autorun path"
+msgstr "Putanja za samopokretanje"
+
+#: ../gnome-volume-manager.schemas.in.h:6
+msgid "CD burn command"
+msgstr "Naredba za rezanje CD-a"
+
+#: ../gnome-volume-manager.schemas.in.h:7
+msgid "CD play command"
+msgstr "Naredba za puštanje CD-a"
+
+#: ../gnome-volume-manager.schemas.in.h:8
+msgid ""
+"Command to run when a digital camera is connected or media from a digital "
+"camera is inserted."
+msgstr ""
+"Naredba koja se pokreće kada se priključi digitalna kamera ili kartica sa "
+"digitalne kamere."
+
+#: ../gnome-volume-manager.schemas.in.h:9
+msgid "Command to run when a video DVD is inserted."
+msgstr "Naredba koja se pokreće kada se ubaci DVD."
+
+#: ../gnome-volume-manager.schemas.in.h:10
+msgid "Command to run when an audio CD is inserted."
+msgstr "Naredba koja se pokreće kada se ubaci zvučni CD."
+
+#: ../gnome-volume-manager.schemas.in.h:11
+msgid "Command to run when an empty CD is inserted."
+msgstr "Naredba koja se pokreće kada se ubaci prazan CD."
+
+#: ../gnome-volume-manager.schemas.in.h:12
+msgid "Command to run when the eject button on a optical drive is pressed."
+msgstr ""
+"Naredba koja se pokreće kada se pritisne dugme za izbacivanje na optičkom "
+"uređaju."
+
+#: ../gnome-volume-manager.schemas.in.h:13
+msgid "DVD play command"
+msgstr "Naredba za puštanje DVD-a"
+
+#: ../gnome-volume-manager.schemas.in.h:14
+msgid "Eject command"
+msgstr "Naredba za izbacivanje"
+
+#: ../gnome-volume-manager.schemas.in.h:15
+msgid "Open nautilus on removeable media insert."
+msgstr "Otvori Nautilusa po ubacivanju medija."
+
+#: ../gnome-volume-manager.schemas.in.h:16
+msgid "Perform autorun"
+msgstr "Izvrši samopokretanje"
+
+#: ../gnome-volume-manager.schemas.in.h:17
+msgid "Photo management command"
+msgstr "Naredba za upravljanje slikama"
+
+#: ../gnome-volume-manager.schemas.in.h:18
+msgid "Play inserted audio CD's"
+msgstr "Pusti ubačene zvučne CD-e"
+
+#: ../gnome-volume-manager.schemas.in.h:19
+msgid "Play inserted video DVDs"
+msgstr "Pusti ubačene video DVD-e"
+
+#: ../gnome-volume-manager.schemas.in.h:20
+msgid "Run CD burn command"
+msgstr "Pokreni naredbu za rezanje CD-a"
+
+#: ../gnome-volume-manager.schemas.in.h:21
+msgid "Run photo management command"
+msgstr "Pokreni naredbu za upravljanje slikama"
+
+#: ../gnome-volume-manager.schemas.in.h:22
+msgid ""
+"Whether autorun programs (binaries and scripts located in 'autorun_path') "
+"are run on newly mounted media."
+msgstr ""
+"Da li se programi za samopokretanje (iz „autorun_path“) pokreću na "
+"novopriključenim medijima."
+
+#: ../gnome-volume-manager.schemas.in.h:23
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"drives when they are inserted."
+msgstr ""
+"Da li Gnomov upravljač diskovima sam priključuje izmenjive diskove kada se "
+"ubace."
+
+#: ../gnome-volume-manager.schemas.in.h:24
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"media when they are inserted."
+msgstr ""
+"Da li Gnomov upravljač diskovima sam priključuje izmenjive medije kada se ubace."
+
+#: ../gnome-volume-manager.schemas.in.h:25
+msgid ""
+"Whether, when a blank CD is inserted, gnome-volume-manager should run "
+"'autoburn_cdr_command'."
+msgstr ""
+"Da li Gnomov upravljač diskovima pokreće „autoburn_cdr_command“ kada se ubaci "
+"prazan CD."
+
+#: ../gnome-volume-manager.schemas.in.h:26
+msgid ""
+"Whether, when a digital camera is connected or media from a digital camera "
+"is inserted, gnome-volume-manager should run 'autophoto_command'."
+msgstr ""
+"Da li Gnomov upravljač diskovima pokreće „autophoto_command“ kada se priključi "
+"digitalna kamera ili se ubaci medij iz digitalne kartice."
+
+#: ../gnome-volume-manager.schemas.in.h:27
+msgid ""
+"Whether, when a video DVD is inserted, gnome-volume-manager should run "
+"'autoplay_dvd_command'."
+msgstr ""
+"Da li Gnomov upravljač diskovima pokreće „autoplay_dvd_command“ kada se ubaci "
+"video DVD."
+
+#: ../gnome-volume-manager.schemas.in.h:28
+msgid ""
+"Whether, when an audio CD is inserted, gnome-volume-manager should run "
+"'autoplay_cda_command'."
+msgstr ""
+"Da li Gnomov upravljač diskovima pokreće „autoplay_cda_command“ kada se ubaci "
+"zvučni CD."
+
+#: ../gnome-volume-properties.desktop.in.h:1
+msgid "Configure management of removable drives and media"
+msgstr "Podesite upravljanje izmenjivim uređajima i diskovima"
+
+#: ../gnome-volume-properties.desktop.in.h:2
+msgid "Removable Drives and Media"
+msgstr "Izmenjivi diskovi i mediji"
+
+#: ../gnome-volume-properties.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: ../gnome-volume-properties.glade.h:2
+msgid "*"
+msgstr "*"
+
+#: ../gnome-volume-properties.glade.h:3
+msgid "<b>Audio CD Discs</b>"
+msgstr "<b>Zvučni CD diskovi</b>"
+
+#: ../gnome-volume-properties.glade.h:4
+msgid "<b>Blank CD and DVD Discs</b>"
+msgstr "<b>Prazni CD i DVD diskovi</b>"
+
+#: ../gnome-volume-properties.glade.h:5
+msgid "<b>Digital Camera</b>"
+msgstr "<b>Digitalna kamera</b>"
+
+#: ../gnome-volume-properties.glade.h:6
+msgid "<b>Removable Storage</b>"
+msgstr "<b>Izmenjivi diskovi</b>"
+
+#: ../gnome-volume-properties.glade.h:7
+msgid "<b>Video DVD Discs</b>"
+msgstr "<b>Video DVD diskovi</b>"
+
+#: ../gnome-volume-properties.glade.h:8
+msgid "Browse _removable media when inserted"
+msgstr "Razgledaj _medije po ubacivanju"
+
+#: ../gnome-volume-properties.glade.h:9
+msgid "C_ommand:"
+msgstr "_Naredba:"
+
+#: ../gnome-volume-properties.glade.h:10
+msgid "Co_mmand:"
+msgstr "N_aredba:"
+
+#: ../gnome-volume-properties.glade.h:11
+msgid "Comman_d:"
+msgstr "Na_redba:"
+
+#: ../gnome-volume-properties.glade.h:12
+msgid "Command:"
+msgstr "Naredba:"
+
+#: ../gnome-volume-properties.glade.h:13
+msgid "Drives and Media Preferences"
+msgstr "Postavke diskova i medija"
+
+#: ../gnome-volume-properties.glade.h:14
+msgid "Import digital _photographs when connected"
+msgstr "Uvezi _digitalne fotografije po povezivanju"
+
+#: ../gnome-volume-properties.glade.h:15
+msgid "Mount removable media when _inserted"
+msgstr "Priključi diskove po _ubacivanju"
+
+#: ../gnome-volume-properties.glade.h:16
+msgid "Multimedia"
+msgstr "Multimedija"
+
+#: ../gnome-volume-properties.glade.h:17
+msgid "Perform action on _blank discs when inserted"
+msgstr "Izvrši sledeće kada se ubaci prazan _disk"
+
+#: ../gnome-volume-properties.glade.h:18
+msgid "Play _audio CD discs when inserted"
+msgstr "Pusti _zvučne CD-e po ubacivanju"
+
+#: ../gnome-volume-properties.glade.h:19
+msgid "Play _video DVD disks when inserted"
+msgstr "Pusti _video DVD diskove po ubacivanju"
+
+#: ../gnome-volume-properties.glade.h:20
+msgid "Removable Drives and Media Preferences"
+msgstr "Postavke uklonjivih diskova i medija"
+
+#: ../gnome-volume-properties.glade.h:21
+msgid "Storage"
+msgstr "Smeštaj"
+
+#: ../gnome-volume-properties.glade.h:22
+msgid "_Auto-run programs on new drives and media"
+msgstr "_Samopokreni programe za nove diskove i medije"
+
+#: ../gnome-volume-properties.glade.h:23
+msgid "_Mount removable drives when hot-plugged"
+msgstr "Pri_ključi izmenjive diskove u toku rada"
+
+#: ../src/manager.c:229
+msgid "Run command from inserted media?"
+msgstr "Pokreni naredbu sa ubačenog medija?"
+
+#: ../src/manager.c:231
+#, c-format
+msgid "The file \"%s\" on the inserted media is an auto-run file."
+msgstr "Datoteka „%s“ na ubačenom mediju je datoteka za samopokretanje."
+
+#: ../src/manager.c:236
+msgid "_Run Command"
+msgstr "_Pokreni naredbu"
+
+#: ../src/manager.c:319
+msgid "Import photos from device?"
+msgstr "Uvesti slike sa uređaja?"
+
+#: ../src/manager.c:322
+msgid ""
+"There are photos on the inserted media. Would you like to import these "
+"photos into your photo album?"
+msgstr ""
+"Ima slika na ubačenom mediju. Želite li da uvezete ove slike u vaš fotoalbum?"
+
+#: ../src/manager.c:328 ../src/manager.c:375
+msgid "_Import Photos"
+msgstr "_Uvezi slike"
+
+#: ../src/manager.c:367
+msgid "Import photos from camera?"
+msgstr "Uvesti slike sa aparata?"
+
+#: ../src/manager.c:370
+msgid ""
+"There are photos on the plugged-in camera. Would you like to import these "
+"photos into your photo album?"
+msgstr ""
+"Ima slika na priključenom aparatu. Želite li da uvezete ove slike u vaš "
+"fotoalbum?"
+
+#: ../src/manager.c:558
+msgid "Browse files or play tracks from disc?"
+msgstr "Razgledati datoteke ili pustiti pesme sa diska?"
+
+#: ../src/manager.c:562
+msgid ""
+"There are both audio tracks and data files on the inserted disc. Choose if "
+"you want to play the audio tracks to listen to music or browse the files to "
+"manage the stored data."
+msgstr ""
+"Ima i pesama i podataka na ubačenom disku. Izaberite da li želite da pustite "
+"pesme radi slušanja muzike, ili da razgledate datoteke da upravljate podacima."
+
+#: ../src/manager.c:568
+msgid "_Browse Files"
+msgstr "_Razgledaj datoteke"
+
+#: ../src/manager.c:570
+msgid "_Play Tracks"
+msgstr "_Pusti pesme"
+
+#: ../src/properties.c:187
+#, c-format
+msgid ""
+"Error starting gnome-volume-manager daemon:\n"
+"%s"
+msgstr ""
+"Greška pri pokretanju usluge gnome-volume-manager:\n"
+"%s"
+
+#: ../src/properties.c:375
+msgid "Volume management not supported"
+msgstr "Nije podržano upravljanje diskovima"
+
+#: ../src/properties.c:377
+msgid ""
+"The \"hald\" service is required but not currently running. Enable the "
+"service and rerun this applet, or contact your system administrator."
+msgstr ""
+"Neophodna je usluga „hald“ koja nije trenutno pokrenuta. Omogućite ovu "
+"uslugu i ponovo pokrenite programče, ili stupite u vezu sa administratorom "
+"vašeg sistema."
+
+#: ../src/properties.c:400
+msgid "Could not load the main interface"
+msgstr "Ne mogu da učitam osnovno sučelje"
+
+#: ../src/properties.c:403
+msgid "Please make sure that the volume manager is properly installed"
+msgstr "Proverite da li je upravljač diskovima ispravno postavljen"
+
+#~ msgid "Play DVD Videos when inserted"
+#~ msgstr "Pusti DVD video po ubacivanju"
+
+#~ msgid "Play a_udio CDs when inserted"
+#~ msgstr "Pusti zvučne CD-e po ubacivanju"
+
+#~ msgid "Do you want to run %s?"
+#~ msgstr "Želite li da pokrenete %s?"
+
+#~ msgid "_Play"
+#~ msgstr "_Pusti"
+
+#~ msgid "Auto-run programs on new drives and media"
+#~ msgstr "Samopokreni programe za nove diskove i medije"
+
+#~ msgid "Configure GNOME Volume Manager"
+#~ msgstr "Podesite Gnomovog upravljača diskova"
+
+#~ msgid "Removable Storage Preferences"
+#~ msgstr "Postavke izmenjivih diskova"

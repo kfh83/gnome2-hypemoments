@@ -1,0 +1,349 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>File Types</title><meta name="generator" content="DocBook XSL Stylesheets V1.65.1"><link rel="home" href="index.html" title="GnomeVFS - Filesystem Abstraction library"><link rel="up" href="mime-registry.html" title="MIME Registry"><link rel="previous" href="mime-registry.html" title="MIME Registry"><link rel="next" href="gnome-vfs-20-gnome-vfs-mime-monitor.html" title="MIME Database Monitor"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="about.html" title="Introduction to GnomeVFS"><link rel="chapter" href="data-types.html" title="Basic Data Types"><link rel="chapter" href="gnome-vfs-file-and-dirs-ops.html" title="Files and Directories Manipulation"><link rel="chapter" href="volumes.html" title="Volumes and Drives Handling"><link rel="chapter" href="networking.html" title="Networking"><link rel="chapter" href="mime-registry.html" title="MIME Registry"><link rel="chapter" href="modules.html" title="Filesystem Modules"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="mime-registry.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="mime-registry.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">GnomeVFS - Filesystem Abstraction library</th><td><a accesskey="n" href="gnome-vfs-20-gnome-vfs-mime-monitor.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="gnome-vfs-20-gnome-vfs-mime-database"></a><div class="titlepage"><div></div><div></div></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">File Types</span></h2><p>File Types &#8212; 
+functions for getting information about files based on their MIME type</p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+
+
+            <a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a>;
+<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a>* <a href="gnome-vfs-20-gnome-vfs-mime-database.html#gnome-vfs-mime-get-default-application">gnome_vfs_mime_get_default_application</a>
+                                            (const char *mime_type);
+<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a>* <a href="gnome-vfs-20-gnome-vfs-mime-database.html#gnome-vfs-mime-get-default-application-for-uri">gnome_vfs_mime_get_default_application_for_uri</a>
+                                            (const char *uri,
+                                             const char *mime_type);
+GList*      <a href="gnome-vfs-20-gnome-vfs-mime-database.html#gnome-vfs-mime-get-all-applications">gnome_vfs_mime_get_all_applications</a>
+                                            (const char *mime_type);
+Bonobo_ServerInfo* <a href="gnome-vfs-20-gnome-vfs-mime-database.html#gnome-vfs-mime-get-default-component">gnome_vfs_mime_get_default_component</a>
+                                            (const char *mime_type);
+GList*      <a href="gnome-vfs-20-gnome-vfs-mime-database.html#gnome-vfs-mime-get-all-components">gnome_vfs_mime_get_all_components</a>
+                                            (const char *mime_type);
+const char* <a href="gnome-vfs-20-gnome-vfs-mime-database.html#gnome-vfs-mime-get-icon">gnome_vfs_mime_get_icon</a>         (const char *mime_type);
+const char* <a href="gnome-vfs-20-gnome-vfs-mime-database.html#gnome-vfs-mime-get-description">gnome_vfs_mime_get_description</a>  (const char *mime_type);
+gboolean    <a href="gnome-vfs-20-gnome-vfs-mime-database.html#gnome-vfs-mime-can-be-executable">gnome_vfs_mime_can_be_executable</a>
+                                            (const char *mime_type);
+<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a>* <a href="gnome-vfs-20-gnome-vfs-mime-database.html#gnome-vfs-mime-application-new-from-desktop-id">gnome_vfs_mime_application_new_from_desktop_id</a>
+                                            (const char *id);
+<a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> <a href="gnome-vfs-20-gnome-vfs-mime-database.html#gnome-vfs-mime-application-launch">gnome_vfs_mime_application_launch</a>
+                                            (<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a> *app,
+                                             GList *uris);
+<a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> <a href="gnome-vfs-20-gnome-vfs-mime-database.html#gnome-vfs-mime-application-launch-with-env">gnome_vfs_mime_application_launch_with_env</a>
+                                            (<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a> *app,
+                                             GList *uris,
+                                             char **envp);
+const char* <a href="gnome-vfs-20-gnome-vfs-mime-database.html#gnome-vfs-mime-application-get-desktop-id">gnome_vfs_mime_application_get_desktop_id</a>
+                                            (<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a> *app);
+const char* <a href="gnome-vfs-20-gnome-vfs-mime-database.html#gnome-vfs-mime-application-get-desktop-file-path">gnome_vfs_mime_application_get_desktop_file_path</a>
+                                            (<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a> *app);
+const char* <a href="gnome-vfs-20-gnome-vfs-mime-database.html#gnome-vfs-mime-application-get-name">gnome_vfs_mime_application_get_name</a>
+                                            (<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a> *app);
+const char* <a href="gnome-vfs-20-gnome-vfs-mime-database.html#gnome-vfs-mime-application-get-generic-name">gnome_vfs_mime_application_get_generic_name</a>
+                                            (<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a> *app);
+const char* <a href="gnome-vfs-20-gnome-vfs-mime-database.html#gnome-vfs-mime-application-get-icon">gnome_vfs_mime_application_get_icon</a>
+                                            (<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a> *app);
+const char* <a href="gnome-vfs-20-gnome-vfs-mime-database.html#gnome-vfs-mime-application-get-exec">gnome_vfs_mime_application_get_exec</a>
+                                            (<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a> *app);
+gboolean    <a href="gnome-vfs-20-gnome-vfs-mime-database.html#gnome-vfs-mime-application-requires-terminal">gnome_vfs_mime_application_requires_terminal</a>
+                                            (<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a> *app);
+const char* <a href="gnome-vfs-20-gnome-vfs-mime-database.html#gnome-vfs-mime-application-get-startup-wm-class">gnome_vfs_mime_application_get_startup_wm_class</a>
+                                            (<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a> *app);
+gboolean    <a href="gnome-vfs-20-gnome-vfs-mime-database.html#gnome-vfs-mime-application-supports-startup-notification">gnome_vfs_mime_application_supports_startup_notification</a>
+                                            (<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a> *app);
+const char* <a href="gnome-vfs-20-gnome-vfs-mime-database.html#gnome-vfs-mime-application-get-binary-name">gnome_vfs_mime_application_get_binary_name</a>
+                                            (<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a> *app);
+gboolean    <a href="gnome-vfs-20-gnome-vfs-mime-database.html#gnome-vfs-mime-application-supports-uris">gnome_vfs_mime_application_supports_uris</a>
+                                            (<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a> *app);
+<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a>* <a href="gnome-vfs-20-gnome-vfs-mime-database.html#gnome-vfs-mime-application-copy">gnome_vfs_mime_application_copy</a>
+                                            (<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a> *app);
+void        <a href="gnome-vfs-20-gnome-vfs-mime-database.html#gnome-vfs-mime-application-free">gnome_vfs_mime_application_free</a> (<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a> *app);
+void        <a href="gnome-vfs-20-gnome-vfs-mime-database.html#gnome-vfs-mime-application-list-free">gnome_vfs_mime_application_list_free</a>
+                                            (GList *list);
+void        <a href="gnome-vfs-20-gnome-vfs-mime-database.html#gnome-vfs-mime-component-list-free">gnome_vfs_mime_component_list_free</a>
+                                            (GList *list);
+#define     <a href="gnome-vfs-20-gnome-vfs-mime-database.html#GNOME-VFS-MIME-TYPE-UNKNOWN:CAPS">GNOME_VFS_MIME_TYPE_UNKNOWN</a>
+const char* <a href="gnome-vfs-20-gnome-vfs-mime-database.html#gnome-vfs-get-mime-type-for-data">gnome_vfs_get_mime_type_for_data</a>
+                                            (gconstpointer data,
+                                             int data_size);
+char*       <a href="gnome-vfs-20-gnome-vfs-mime-database.html#gnome-vfs-get-mime-type">gnome_vfs_get_mime_type</a>         (const char *text_uri);
+</pre></div><div class="refsect1" lang="en"><a name="id2929603"></a><h2>Description</h2><p>
+
+</p></div><div class="refsect1" lang="en"><a name="id2929612"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2929618"></a><h3><a name="GnomeVFSMimeApplication"></a>GnomeVFSMimeApplication</h3><a class="indexterm" name="id2929629"></a><pre class="programlisting">typedef struct {
+	char *id; /* PRIVATE */
+	char *name;
+#ifndef GNOME_VFS_DISABLE_DEPRECATED
+	char *command;
+	gboolean can_open_multiple_files;
+	GnomeVFSMimeApplicationArgumentType expects_uris;
+	GList *supported_uri_schemes;
+#else
+	char *_command;
+	gboolean _can_open_multiple_files;
+	GnomeVFSMimeApplicationArgumentType _expects_uris;
+	GList *_supported_uri_schemes;
+#endif
+	gboolean requires_terminal;
+
+	/* Padded to avoid future breaks in ABI compatibility */
+	void *reserved1;
+
+	GnomeVFSMimeApplicationPrivate *priv;
+} GnomeVFSMimeApplication;
+</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2929653"></a><h3><a name="gnome-vfs-mime-get-default-application"></a>gnome_vfs_mime_get_default_application ()</h3><a class="indexterm" name="id2929665"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a>* gnome_vfs_mime_get_default_application
+                                            (const char *mime_type);</pre><p>
+Query the MIME database for the application to be executed on files of MIME type
+<i class="parameter"><tt>mime_type</tt></i> by default.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td> A const char * containing a mime type, e.g. "image/png"
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> A GnomeVFSMimeApplication representing the default handler of <i class="parameter"><tt>mime_type</tt></i>
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2929742"></a><h3><a name="gnome-vfs-mime-get-default-application-for-uri"></a>gnome_vfs_mime_get_default_application_for_uri ()</h3><a class="indexterm" name="id2929754"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a>* gnome_vfs_mime_get_default_application_for_uri
+                                            (const char *uri,
+                                             const char *mime_type);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>uri</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2929834"></a><h3><a name="gnome-vfs-mime-get-all-applications"></a>gnome_vfs_mime_get_all_applications ()</h3><a class="indexterm" name="id2929846"></a><pre class="programlisting">GList*      gnome_vfs_mime_get_all_applications
+                                            (const char *mime_type);</pre><p>
+Return an alphabetically sorted list of GnomeVFSMimeApplication
+data structures representing all applications in the MIME database registered
+to handle files of MIME type <i class="parameter"><tt>mime_type</tt></i> (and supertypes).</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td> A const char * containing a mime type, e.g. "image/png"
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> A GList * where the elements are GnomeVFSMimeApplication *
+representing applications that handle MIME type <i class="parameter"><tt>mime_type</tt></i>.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2929924"></a><h3><a name="gnome-vfs-mime-get-default-component"></a>gnome_vfs_mime_get_default_component ()</h3><a class="indexterm" name="id2929936"></a><pre class="programlisting">Bonobo_ServerInfo* gnome_vfs_mime_get_default_component
+                                            (const char *mime_type);</pre><p>
+Query the MIME database for the default Bonobo component to be activated to 
+view files of MIME type <i class="parameter"><tt>mime_type</tt></i>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td> A const char * containing a mime type, e.g. "image/png"
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> An Bonobo_ServerInfo * representing the OAF server to be activated
+to get a reference to the proper component.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2930008"></a><h3><a name="gnome-vfs-mime-get-all-components"></a>gnome_vfs_mime_get_all_components ()</h3><a class="indexterm" name="id2930020"></a><pre class="programlisting">GList*      gnome_vfs_mime_get_all_components
+                                            (const char *mime_type);</pre><p>
+Return an alphabetically sorted list of Bonobo_ServerInfo
+data structures representing all Bonobo components registered
+to handle files of MIME type <i class="parameter"><tt>mime_type</tt></i> (and supertypes).</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td> A const char * containing a mime type, e.g. "image/png"
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> A GList * where the elements are Bonobo_ServerInfo *
+representing components that can handle MIME type <i class="parameter"><tt>mime_type</tt></i>.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2930097"></a><h3><a name="gnome-vfs-mime-get-icon"></a>gnome_vfs_mime_get_icon ()</h3><a class="indexterm" name="id2930108"></a><pre class="programlisting">const char* gnome_vfs_mime_get_icon         (const char *mime_type);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_get_icon</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+Query the MIME database for an icon representing the specified MIME type.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td> A const char * containing a  MIME type
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> The filename of the icon as listed in the MIME database. This is
+usually a filename without path information, e.g. "i-chardev.png", and sometimes
+does not have an extension, e.g. "i-regular" if the icon is supposed to be image
+type agnostic between icon themes. Icons are generic, and not theme specific. These
+will not necessarily match with the icons a user sees in Nautilus, you have been warned.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2930191"></a><h3><a name="gnome-vfs-mime-get-description"></a>gnome_vfs_mime_get_description ()</h3><a class="indexterm" name="id2930202"></a><pre class="programlisting">const char* gnome_vfs_mime_get_description  (const char *mime_type);</pre><p>
+Query the MIME database for a description of the specified MIME type.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td> the mime type
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> A description of MIME type <i class="parameter"><tt>mime_type</tt></i>
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2930271"></a><h3><a name="gnome-vfs-mime-can-be-executable"></a>gnome_vfs_mime_can_be_executable ()</h3><a class="indexterm" name="id2930282"></a><pre class="programlisting">gboolean    gnome_vfs_mime_can_be_executable
+                                            (const char *mime_type);</pre><p>
+Check whether files of this MIME type might conceivably be executable.
+Default for known types if FALSE. Default for unknown types is TRUE.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td> A const char * containing a mime type
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> gboolean containing TRUE if some files of this MIME type
+are registered as being executable, and false otherwise.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2930348"></a><h3><a name="gnome-vfs-mime-application-new-from-desktop-id"></a>gnome_vfs_mime_application_new_from_desktop_id ()</h3><a class="indexterm" name="id2930360"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a>* gnome_vfs_mime_application_new_from_desktop_id
+                                            (const char *id);</pre><p>
+Returns a new <a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication"><span class="type">GnomeVFSMimeApplication</span></a>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>id</tt></i> :</span></td><td> the identifier of a desktop entry
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> a <a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication"><span class="type">GnomeVFSMimeApplication</span></a>
+
+</td></tr></tbody></table></div><p>Since  2.10
+</p></div><hr><div class="refsect2" lang="en"><a name="id2930444"></a><h3><a name="gnome-vfs-mime-application-launch"></a>gnome_vfs_mime_application_launch ()</h3><a class="indexterm" name="id2930457"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> gnome_vfs_mime_application_launch
+                                            (<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a> *app,
+                                             GList *uris);</pre><p>
+Launches the given mime application with the given parameters.
+Command line parameters will be expanded as required by the
+application. The application will also be launched in a terminal
+if that is required. If the application only supports one argument 
+per instance then multiple instances of the application will be 
+launched.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>app</tt></i> :</span></td><td> the GnomeVFSMimeApplication to launch
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>uris</tt></i> :</span></td><td> parameters for the GnomeVFSMimeApplication
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> 
+GNOME_VFS_OK if the application was launched.
+GNOME_VFS_ERROR_NOT_SUPPORTED if the uri protocol is not
+supported by the application.
+GNOME_VFS_ERROR_PARSE if the application command can not
+be parsed.
+GNOME_VFS_ERROR_LAUNCH if the application command can not
+be launched.
+GNOME_VFS_ERROR_INTERNAL for other internal and GConf errors.
+
+</td></tr></tbody></table></div><p>Since  2.4
+</p></div><hr><div class="refsect2" lang="en"><a name="id2930556"></a><h3><a name="gnome-vfs-mime-application-launch-with-env"></a>gnome_vfs_mime_application_launch_with_env ()</h3><a class="indexterm" name="id2930568"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> gnome_vfs_mime_application_launch_with_env
+                                            (<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a> *app,
+                                             GList *uris,
+                                             char **envp);</pre><p>
+Same as gnome_vfs_mime_application_launch except that
+the application will be launched with the given environment.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>app</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>uris</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>envp</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> same as gnome_vfs_mime_application_launch
+
+</td></tr></tbody></table></div><p>Since  2.4
+</p></div><hr><div class="refsect2" lang="en"><a name="id2930679"></a><h3><a name="gnome-vfs-mime-application-get-desktop-id"></a>gnome_vfs_mime_application_get_desktop_id ()</h3><a class="indexterm" name="id2930692"></a><pre class="programlisting">const char* gnome_vfs_mime_application_get_desktop_id
+                                            (<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a> *app);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>app</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2930750"></a><h3><a name="gnome-vfs-mime-application-get-desktop-file-path"></a>gnome_vfs_mime_application_get_desktop_file_path ()</h3><a class="indexterm" name="id2930762"></a><pre class="programlisting">const char* gnome_vfs_mime_application_get_desktop_file_path
+                                            (<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a> *app);</pre><p>
+Returns the path of the desktop entry, a configuration
+file describing the properties of a particular program like
+it's name, how it is to be launched, how it appears in menus.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>app</tt></i> :</span></td><td> a <a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication"><span class="type">GnomeVFSMimeApplication</span></a>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the path of the .desktop file
+
+</td></tr></tbody></table></div><p>Since  2.10
+</p></div><hr><div class="refsect2" lang="en"><a name="id2930842"></a><h3><a name="gnome-vfs-mime-application-get-name"></a>gnome_vfs_mime_application_get_name ()</h3><a class="indexterm" name="id2930854"></a><pre class="programlisting">const char* gnome_vfs_mime_application_get_name
+                                            (<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a> *app);</pre><p>
+Returns the name of the application.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>app</tt></i> :</span></td><td> a <a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication"><span class="type">GnomeVFSMimeApplication</span></a>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the name of the application.
+
+</td></tr></tbody></table></div><p>Since  2.10
+</p></div><hr><div class="refsect2" lang="en"><a name="id2930930"></a><h3><a name="gnome-vfs-mime-application-get-generic-name"></a>gnome_vfs_mime_application_get_generic_name ()</h3><a class="indexterm" name="id2930943"></a><pre class="programlisting">const char* gnome_vfs_mime_application_get_generic_name
+                                            (<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a> *app);</pre><p>
+Returns the generic name of the application.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>app</tt></i> :</span></td><td> a <a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication"><span class="type">GnomeVFSMimeApplication</span></a>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the generic name of the application.
+
+</td></tr></tbody></table></div><p>Since  2.10
+</p></div><hr><div class="refsect2" lang="en"><a name="id2931019"></a><h3><a name="gnome-vfs-mime-application-get-icon"></a>gnome_vfs_mime_application_get_icon ()</h3><a class="indexterm" name="id2931032"></a><pre class="programlisting">const char* gnome_vfs_mime_application_get_icon
+                                            (<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a> *app);</pre><p>
+Returns an icon representing the specified application.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>app</tt></i> :</span></td><td> a <a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication"><span class="type">GnomeVFSMimeApplication</span></a>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the filename of the icon usually without path information,
+e.g. "gedit-icon.png", and sometimes does not have an extension,
+e.g. "gnome-pdf" if the icon is supposed to be image type agnostic between
+icon themes. Icons are generic, and not theme specific.
+
+</td></tr></tbody></table></div><p>Since  2.10
+</p></div><hr><div class="refsect2" lang="en"><a name="id2931112"></a><h3><a name="gnome-vfs-mime-application-get-exec"></a>gnome_vfs_mime_application_get_exec ()</h3><a class="indexterm" name="id2931124"></a><pre class="programlisting">const char* gnome_vfs_mime_application_get_exec
+                                            (<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a> *app);</pre><p>
+Returns the program to execute, possibly with arguments
+and parameter variables, as specified by the
+&lt;ulink url="http://www.freedesktop.org/standards/desktop-entry-spec"&gt;
+Desktop Entry Specification&lt;/ulink&gt;</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>app</tt></i> :</span></td><td> a <a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication"><span class="type">GnomeVFSMimeApplication</span></a>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the command line to execute
+
+</td></tr></tbody></table></div><p>Since  2.10
+</p></div><hr><div class="refsect2" lang="en"><a name="id2931203"></a><h3><a name="gnome-vfs-mime-application-requires-terminal"></a>gnome_vfs_mime_application_requires_terminal ()</h3><a class="indexterm" name="id2931215"></a><pre class="programlisting">gboolean    gnome_vfs_mime_application_requires_terminal
+                                            (<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a> *app);</pre><p>
+Returns whether the application runs in a terminal window.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>app</tt></i> :</span></td><td> a <a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication"><span class="type">GnomeVFSMimeApplication</span></a>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> <tt class="literal">TRUE</tt> if the application runs in a terminal
+
+</td></tr></tbody></table></div><p>Since  2.10
+</p></div><hr><div class="refsect2" lang="en"><a name="id2931297"></a><h3><a name="gnome-vfs-mime-application-get-startup-wm-class"></a>gnome_vfs_mime_application_get_startup_wm_class ()</h3><a class="indexterm" name="id2931309"></a><pre class="programlisting">const char* gnome_vfs_mime_application_get_startup_wm_class
+                                            (<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a> *app);</pre><p>
+Returns the WM class of the main window of the application.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>app</tt></i> :</span></td><td> a <a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication"><span class="type">GnomeVFSMimeApplication</span></a>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> The WM class of the application's window
+
+</td></tr></tbody></table></div><p>Since  2.10
+</p></div><hr><div class="refsect2" lang="en"><a name="id2931387"></a><h3><a name="gnome-vfs-mime-application-supports-startup-notification"></a>gnome_vfs_mime_application_supports_startup_notification ()</h3><a class="indexterm" name="id2931400"></a><pre class="programlisting">gboolean    gnome_vfs_mime_application_supports_startup_notification
+                                            (<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a> *app);</pre><p>
+Returns whether the application supports startup notification.
+If true, it is KNOWN that the application will send a
+"remove" message when started with the DESKTOP_LAUNCH_ID
+environment variable set.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>app</tt></i> :</span></td><td> a <a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication"><span class="type">GnomeVFSMimeApplication</span></a>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> <tt class="literal">TRUE</tt> if the application supports startup notification
+
+</td></tr></tbody></table></div><p>Since  2.10
+</p></div><hr><div class="refsect2" lang="en"><a name="id2931485"></a><h3><a name="gnome-vfs-mime-application-get-binary-name"></a>gnome_vfs_mime_application_get_binary_name ()</h3><a class="indexterm" name="id2931497"></a><pre class="programlisting">const char* gnome_vfs_mime_application_get_binary_name
+                                            (<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a> *app);</pre><p>
+Returns the binary name of the specified application.
+Useful to implement startup notification.
+Note that this only provide partial information about
+application execution, it misses arguments and macros.
+DO NOT USE it to launch the application.
+Use gnome_vfs_mime_application_launch or
+gnome_vfs_mime_application_get_exec if you really
+need to write a custom launcher.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>app</tt></i> :</span></td><td> a <a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication"><span class="type">GnomeVFSMimeApplication</span></a>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the application's binary name
+
+</td></tr></tbody></table></div><p>Since  2.10
+</p></div><hr><div class="refsect2" lang="en"><a name="id2928745"></a><h3><a name="gnome-vfs-mime-application-supports-uris"></a>gnome_vfs_mime_application_supports_uris ()</h3><a class="indexterm" name="id2928757"></a><pre class="programlisting">gboolean    gnome_vfs_mime_application_supports_uris
+                                            (<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a> *app);</pre><p>
+Returns whether the application accept uris as command
+lines arguments.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>app</tt></i> :</span></td><td> a <a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication"><span class="type">GnomeVFSMimeApplication</span></a>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> <tt class="literal">TRUE</tt> if the application can handle uris
+
+</td></tr></tbody></table></div><p>Since  2.10
+</p></div><hr><div class="refsect2" lang="en"><a name="id2931810"></a><h3><a name="gnome-vfs-mime-application-copy"></a>gnome_vfs_mime_application_copy ()</h3><a class="indexterm" name="id2931821"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a>* gnome_vfs_mime_application_copy
+                                            (<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a> *app);</pre><p>
+Creates a newly referenced copy of a GnomeVFSMimeApplication object.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>app</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> A copy of <i class="parameter"><tt>application</tt></i>
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2931890"></a><h3><a name="gnome-vfs-mime-application-free"></a>gnome_vfs_mime_application_free ()</h3><a class="indexterm" name="id2931901"></a><pre class="programlisting">void        gnome_vfs_mime_application_free (<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a> *app);</pre><p>
+Frees a GnomeVFSMimeApplication *.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>app</tt></i> :</span></td><td>
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2931952"></a><h3><a name="gnome-vfs-mime-application-list-free"></a>gnome_vfs_mime_application_list_free ()</h3><a class="indexterm" name="id2931964"></a><pre class="programlisting">void        gnome_vfs_mime_application_list_free
+                                            (GList *list);</pre><p>
+Frees lists of GnomeVFSApplications, as returned from functions such
+as <tt class="function">gnome_vfs_get_all_applications()</tt>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>list</tt></i> :</span></td><td> a GList of GnomeVFSApplication * to be freed
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2932028"></a><h3><a name="gnome-vfs-mime-component-list-free"></a>gnome_vfs_mime_component_list_free ()</h3><a class="indexterm" name="id2932041"></a><pre class="programlisting">void        gnome_vfs_mime_component_list_free
+                                            (GList *list);</pre><p>
+Frees lists of Bonobo_ServerInfo * (as returned from functions such
+as <i class="parameter"><tt>gnome_vfs_get_all_components</tt></i>)</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>list</tt></i> :</span></td><td> a GList of Bonobo_ServerInfo * to be freed
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2932099"></a><h3><a name="GNOME-VFS-MIME-TYPE-UNKNOWN:CAPS"></a>GNOME_VFS_MIME_TYPE_UNKNOWN</h3><a class="indexterm" name="id2932111"></a><pre class="programlisting">#define GNOME_VFS_MIME_TYPE_UNKNOWN "application/octet-stream"
+</pre><p>
+The value returned for the MIME type when a file did
+not match any entries in the MIME database. May be
+treated as a file of an unknown type.</p><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2932132"></a><h3><a name="gnome-vfs-get-mime-type-for-data"></a>gnome_vfs_get_mime_type_for_data ()</h3><a class="indexterm" name="id2932143"></a><pre class="programlisting">const char* gnome_vfs_get_mime_type_for_data
+                                            (gconstpointer data,
+                                             int data_size);</pre><p>
+Tries to guess the mime type of the data in <i class="parameter"><tt>data</tt></i>
+using the magic patterns.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>data</tt></i> :</span></td><td> A pointer to data in memory.
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>data_size</tt></i> :</span></td><td> Size of the data.
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>the mime-type for this filename.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2932235"></a><h3><a name="gnome-vfs-get-mime-type"></a>gnome_vfs_get_mime_type ()</h3><a class="indexterm" name="id2932246"></a><pre class="programlisting">char*       gnome_vfs_get_mime_type         (const char *text_uri);</pre><p>
+Determine the mime type of <i class="parameter"><tt>text_uri</tt></i>. The mime type is determined
+in the same way as by <a href="gnome-vfs-20-gnome-vfs-file-info-ops.html#gnome-vfs-get-file-info"><tt class="function">gnome_vfs_get_file_info()</tt></a>. This is meant as
+a convenience function for times when you only want the mime type.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>text_uri</tt></i> :</span></td><td> URI of the file for which to get the mime type
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> The mime type, or NULL if there is an error reading 
+the file.
+</td></tr></tbody></table></div></div></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="mime-registry.html"><b>&lt;&lt; MIME Registry</b></a></td><td align="right"><a accesskey="n" href="gnome-vfs-20-gnome-vfs-mime-monitor.html"><b>MIME Database Monitor &gt;&gt;</b></a></td></tr></table></body></html>

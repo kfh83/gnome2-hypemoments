@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">
+<wallpapers>
+  <wallpaper deleted="false">
+    <_name>Red Blurred (GNOME Branded)</_name>
+    <filename>@datadir@/pixmaps/backgrounds/gnome/branded/GNOME-Redblurred.jpg</filename>
+    <options>scaled</options>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <_name>Aqua Foot (GNOME Branded)</_name>
+    <filename>@datadir@/pixmaps/backgrounds/gnome/branded/GNOME-Aqua.jpg</filename>
+    <options>scaled</options>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <_name>Weird Colors (GNOME Branded)</_name>
+    <filename>@datadir@/pixmaps/backgrounds/gnome/branded/GNOME-Weirdcolours.jpg</filename>
+    <options>scaled</options>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <_name>Fraser Island (GNOME Branded)</_name>
+    <filename>@datadir@/pixmaps/backgrounds/gnome/branded/GNOME-FraserIsland.jpg</filename>
+    <options>scaled</options>
+  </wallpaper>
+</wallpapers>

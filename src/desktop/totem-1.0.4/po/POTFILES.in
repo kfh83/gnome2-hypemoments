@@ -1,0 +1,33 @@
+# List of source files containing translatable strings.
+# Please keep this file sorted alphabetically.
+[encoding: UTF-8]
+data/playlist.glade
+data/popup.glade
+data/properties.glade
+data/screenshot.glade
+data/skip_to.glade
+data/totem.desktop.in.in.in
+data/totem.glade
+data/totem.schemas.in
+data/uri.glade
+data/vanity.desktop.in.in
+data/vanity.glade
+src/bacon-v4l-selection.c
+src/bacon-video-widget-gst.c
+src/bacon-video-widget-properties.c
+src/bacon-video-widget-xine.c
+src/totem-disc.c
+src/totem-interface.c
+src/totem-options.c
+src/totem-pl-parser.c
+src/totem-playlist.c
+src/totem-preferences.c
+src/totem-properties-main.c
+src/totem-screenshot.c
+src/totem-skipto.c
+src/totem-statusbar.c
+src/totem-sublang.c
+src/totem-time-label.c
+src/totem.c
+src/vanity.c
+src/video-utils.c

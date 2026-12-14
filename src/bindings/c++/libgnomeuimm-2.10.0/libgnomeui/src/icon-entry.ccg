@@ -1,0 +1,38 @@
+/* $Id: icon-entry.ccg,v 1.4 2002/01/09 23:17:00 murrayc Exp $ */
+
+/* icon-entry.ccg
+ * 
+ * Copyright (C) 1999 The Gtk-- Development Team
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Library General Public
+ * License as published by the Free Software Foundation; either
+ * version 2 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Library General Public License for more details.
+ *
+ * You should have received a copy of the GNU Library General Public
+ * License along with this library; if not, write to the Free
+ * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ */
+
+#include <libgnomeui/gnome-icon-entry.h>
+
+namespace Gnome
+{
+
+namespace UI
+{
+
+IconEntry::IconEntry(const Glib::ustring& history_id, const Glib::ustring& browse_dialog_title)
+: Gtk::VBox((GtkVBox*)( g_object_new( get_type(), 0 )))
+{
+  gnome_icon_entry_construct(gobj(), history_id.c_str(), browse_dialog_title.c_str());
+}
+
+} /* namespace UI */
+} /* namespace Gnome */
+

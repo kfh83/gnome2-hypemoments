@@ -1,0 +1,104 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>The View</title><meta name="generator" content="DocBook XSL Stylesheets V1.65.1"><link rel="home" href="index.html" title="Programming with gtkmm"><link rel="up" href="ch08.html" title="Chapter 8. The TreeView widget"><link rel="previous" href="ch08.html" title="Chapter 8. The TreeView widget"><link rel="next" href="ch08s03.html" title="Iterating over Model Rows"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">The View</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="ch08.html">Prev</a> </td><th width="60%" align="center">Chapter 8. The TreeView widget</th><td width="20%" align="right"> <a accesskey="n" href="ch08s03.html">Next</a></td></tr></table><hr></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="sec-treeview"></a>The View</h2></div></div><div></div></div><p>The View is the actual widget (Gtk::TreeView) that displays the model (Gtk::TreeModel) data and allows the user to interact with it. The View can show all of the model's columns, or just some, and it can show them in various ways. 
+</p><p><a href="../../reference/html/classGtk_1_1TreeView.html" target="_top">Reference</a></p><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="sec-using_a_model"></a>Using a Model</h3></div></div><div></div></div><p>
+You can specify a Gtk::TreeModel when constructing the Gtk::TreeView,
+or you can use the set_model() method, like so:
+</p><pre class="programlisting">
+m_TreeView.set_model(m_refListStore);
+</pre><p>
+</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2499836"></a>Adding View Columns</h3></div></div><div></div></div><p>
+You can use the append_column() method to  tell the View that it should display certain Model columns,
+in a certain order, with a certain column title.
+</p><pre class="programlisting">
+  m_TreeView.append_column("Messages", m_Columns.m_col_text);
+</pre><p>
+</p><p>
+When using this simple append_column() override, the TreeView will
+display the model data with an appropriate CellRenderer. For instance,
+strings and numbers are shown in a simple Gtk::Entry widget, and booleans are
+shown in a Gtk::CheckButton. This is usually what you need.
+For other column types you must either connect a callback that converts
+your type into a string representation, with
+TreeViewColumn::set_cell_data_func(), or derive a custom CellRenderer.
+Note that (unsigned) short is not supported by default - You could use
+(unsigned) int or (unsigned) long as the column type instead.
+</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2499869"></a>More than one Model Column per View Column</h3></div></div><div></div></div><p>
+To render more than one model column in a view column, you need to
+create the TreeView::Column widget manually, and use pack_start() to
+add the model columns to it.</p><p>Then use append_column() to add the view Column to the
+View. Notice that Gtk::View::append_column() is overridden to accept
+either a prebuilt Gtk::View::Column widget, or just the
+TreeModelColumn from which it generates an appropriate
+Gtk::View::Column widget.
+</p><p>
+Here is some example code from
+demos/gtk-demo/example_stockbrowser.cc, which has a pixbuf icon and a
+text name in the same column:
+</p><pre class="programlisting">
+Gtk::TreeView::Column* pColumn = Gtk::manage( new Gtk::TreeView::Column("Symbol") ); 
+
+// m_columns.icon and m_columns.symbol are columns in the model.
+// pColumn is the column in the TreeView:
+pColumn-&gt;pack_start(m_columns.icon, false); //false = don't expand.
+pColumn-&gt;pack_start(m_columns.symbol);
+
+m_TreeView.append_column(*pColumn);
+</pre><p>
+</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2499908"></a>Specifying CellRenderer details</h3></div></div><div></div></div><p>
+The default CellRenderers and their default behaviour will normally
+suffice, but you might occasionally need finer control. For instance,
+this example code from <tt class="literal">demos/gtk-demo/example_treestore.cc</tt>, manually
+constructs a Gtk::CellRenderer widget and instructs it to render the
+data from various model columns through various aspects of its
+appearance.
+</p><pre class="programlisting">
+Gtk::CellRendererToggle* pRenderer = Gtk::manage( new Gtk::CellRendererToggle() );
+int cols_count = m_TreeView.append_column("Alex", *pRenderer);
+Gtk::TreeViewColumn* pColumn = m_TreeView.get_column(cols_count-1);
+if(pColumn)
+{
+  pColumn-&gt;add_attribute(pRenderer-&gt;property_active(), m_columns.alex);
+  pColumn-&gt;add_attribute(pRenderer-&gt;property_visible(), m_columns.visible);
+  pColumn-&gt;add_attribute(pRenderer-&gt;property_activatable(), m_columns.world);
+</pre><p>
+</p><p>
+You can also connect to CellRenderer signals to detect user
+actions. For instance:
+</p><pre class="programlisting">
+Gtk::CellRendererToggle* pRenderer = Gtk::manage( new Gtk::CellRendererToggle() );
+pRenderer-&gt;signal_toggled().connect(
+  sigc::bind( sigc::mem_fun(*this, &amp;Example_TreeView_TreeStore::on_cell_toggled), m_columns.dave)
+);
+</pre><p>
+</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2499962"></a>Editable Cells</h3></div></div><div></div></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2499968"></a>Automatically-stored editable cells.</h4></div></div><div></div></div><p>
+Cells in a TreeView can be edited in-place by the user. To allow this,
+use the Gtk::TreeView <span class="emphasis"><em>insert_column_editable()</em></span> and
+<span class="emphasis"><em>append_column_editable()</em></span> methods instead of
+insert_column() and append_column(). When these cells are edited the
+new values will be stored immediately in the Model. Note that these
+methods are templates which can only be instantiated for simple column
+types such as Glib::ustring, int, and long.
+</p></div><div class="sect3" lang="en"><div class="titlepage"><div><div><h4 class="title"><a name="id2446029"></a>Implementing custom logic for editable cells.</h4></div></div><div></div></div><p>
+However, you might not want the new values to be stored
+immediately. For instance, maybe you want to restrict the input to
+certain characters or ranges of values.
+</p><p>
+To achieve this, you should use the normal Gtk::TreeView
+<span class="emphasis"><em>insert_column()</em></span> and
+<span class="emphasis"><em>append_column()</em></span> methods, then use
+<span class="emphasis"><em>get_column_cell_renderer()</em></span> to get the
+Gtk::CellRenderer used by that column.</p><p>You must set the cell's <span class="emphasis"><em>editable</em></span> property to true, like so:
+</p><pre class="programlisting">
+cell.property_editable() = true;
+</pre><p>
+You should then cast that Gtk::CellRenderer* to the specific
+CellRenderer that you expect, and then connect to the appropriate
+"edited" signal. For instance, connect to
+<span class="emphasis"><em>Gtk::CellRendererText::signal_edited()</em></span>, or
+<span class="emphasis"><em>Gtk::CellRendererToggle::signal_toggled()</em></span>. If the
+column contains more than one CellRenderer then you will need to use
+<span class="emphasis"><em>Gtk::TreeView::get_column()</em></span> and then call
+<span class="emphasis"><em>get_cell_renderers()</em></span> on that view Column.
+</p><p>
+In your signal handler, you should examine the new value and then
+store it in the Model if that is appropriate for your application.
+</p></div></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ch08.html">Prev</a> </td><td width="20%" align="center"><a accesskey="u" href="ch08.html">Up</a></td><td width="40%" align="right"> <a accesskey="n" href="ch08s03.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Chapter 8. The TreeView widget </td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top"> Iterating over Model Rows</td></tr></table></div></body></html>

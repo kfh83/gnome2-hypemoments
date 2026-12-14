@@ -1,0 +1,360 @@
+# Hungarian translation of gnome-volume-manager.
+# Copyright (C) 2004, 2005 Free Software Foundation, Inc.
+# This file is distributed under the same license as the gnome-volume-manager package.
+# Laszlo Dvornik <dvornik@gnome.hu>, 2005.
+# Gabor Kelemen <kelemeng@gnome.hu>, 2004, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-volume-manager.gnome-2-10\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-04-03 04:47+0200\n"
+"PO-Revision-Date: 2005-04-04 00:05+0200\n"
+"Last-Translator: Gabor Kelemen <kelemeng@gnome.hu>\n"
+"Language-Team: Hungarian <gnome@gnome.hu>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.3.1\n"
+"Plural-Forms:  nplurals=1; plural=0;\n"
+
+#: gnome-volume-manager.schemas.in.h:1
+msgid "':' delimited list of paths to check for autorun binaries and scripts."
+msgstr ""
+"Útvonalak \":\"-al elválasztott listája, ahol automatikusan futtatandó "
+"állományokat keres."
+
+#: gnome-volume-manager.schemas.in.h:2
+msgid "Automount removable drives"
+msgstr "Cserélhető meghajtók automatikus csatlakoztatása"
+
+#: gnome-volume-manager.schemas.in.h:3
+msgid "Automount removable media"
+msgstr "Cserélhető adathordozók automatikus csatlakoztatása"
+
+#: gnome-volume-manager.schemas.in.h:4
+msgid "Autorun nautilus"
+msgstr "Nautilus automatikus futtatása"
+
+#: gnome-volume-manager.schemas.in.h:5
+msgid "Autorun path"
+msgstr "Autorun útvonal"
+
+#: gnome-volume-manager.schemas.in.h:6
+msgid "CD burn command"
+msgstr "CD írás parancsa"
+
+#: gnome-volume-manager.schemas.in.h:7
+msgid "CD play command"
+msgstr "CD lejátszás parancsa"
+
+#: gnome-volume-manager.schemas.in.h:8
+msgid ""
+"Command to run when a digital camera is connected or media from a digital "
+"camera is inserted."
+msgstr ""
+"Digitális fényképezőgép vagy abból származó adathordozó csatlakoztatásakor "
+"végrehajtandó parancs."
+
+#: gnome-volume-manager.schemas.in.h:9
+msgid "Command to run when a video DVD is inserted."
+msgstr "Video DVD behelyezésekor végrehajtandó parancs."
+
+#: gnome-volume-manager.schemas.in.h:10
+msgid "Command to run when an audio CD is inserted."
+msgstr "Audio CD behelyezésekor végrehajtandó parancs."
+
+#: gnome-volume-manager.schemas.in.h:11
+msgid "Command to run when an empty CD is inserted."
+msgstr "Üres CD behelyezésekor végrehajtandó parancs."
+
+#: gnome-volume-manager.schemas.in.h:12
+msgid "Command to run when the eject button on a optical drive is pressed."
+msgstr "Az optikai meghajtók 'kiadás' gombjának megnyomásakor végrehajtandó parancs."
+
+#: gnome-volume-manager.schemas.in.h:13
+msgid "DVD play command"
+msgstr "DVD lejátszás parancsa"
+
+#: gnome-volume-manager.schemas.in.h:14
+msgid "Eject command"
+msgstr "'Kiadás' parancs"
+
+#: gnome-volume-manager.schemas.in.h:15
+msgid "Open nautilus on removeable media insert."
+msgstr "Nautilus megnyitása cserélhető adathordozó behelyezésekor."
+
+#: gnome-volume-manager.schemas.in.h:16
+msgid "Perform autorun"
+msgstr "Autorun elvégzése"
+
+#: gnome-volume-manager.schemas.in.h:17
+msgid "Photo management command"
+msgstr "Fényképkezelő parancs"
+
+#: gnome-volume-manager.schemas.in.h:18
+msgid "Play inserted audio CD's"
+msgstr "Behelyezett audio CD-k lejátszása"
+
+#: gnome-volume-manager.schemas.in.h:19
+msgid "Play inserted video DVDs"
+msgstr "Behelyezett video DVD-k lejátszása"
+
+#: gnome-volume-manager.schemas.in.h:20
+msgid "Run CD burn command"
+msgstr "CD írási parancs futtatása"
+
+#: gnome-volume-manager.schemas.in.h:21
+msgid "Run photo management command"
+msgstr "Fényképkezelő parancs futtatása"
+
+#: gnome-volume-manager.schemas.in.h:22
+msgid ""
+"Whether autorun programs (binaries and scripts located in 'autorun_path') "
+"are run on newly mounted media."
+msgstr ""
+"Az autorun programok (az autorun_path-ban lévő binárisok és szkriptek) "
+"elinduljanak-e az újonnan csatlakoztatott adathordozókról."
+
+#: gnome-volume-manager.schemas.in.h:23
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"drives when they are inserted."
+msgstr ""
+"A gnome-volume-manager automatikusan csatlakoztassa-e a cserélhető "
+"meghajtókat azok behelyezésekor."
+
+#: gnome-volume-manager.schemas.in.h:24
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"media when they are inserted."
+msgstr ""
+"A gnome-volume-manager automatikusan csatlakoztassa-e a cserélhető "
+"adathordozó eszközöket azok behelyezésekor."
+
+#: gnome-volume-manager.schemas.in.h:25
+msgid ""
+"Whether, when a blank CD is inserted, gnome-volume-manager should run "
+"'autoburn_cdr_command'."
+msgstr ""
+"Üres CD behelyezésekor a gnome-volume-manager futtassa-e az "
+"'autoburn_cdr_command' kulcsban lévő parancsot."
+
+#: gnome-volume-manager.schemas.in.h:26
+msgid ""
+"Whether, when a digital camera is connected or media from a digital camera "
+"is inserted, gnome-volume-manager should run 'autophoto_command'."
+msgstr ""
+"Digitális fényképezőgép vagy abból származó adathordozó csatlakoztatásakor a "
+"gnome-volume-manager futtassa-e az 'autophoto_command' kulcsban lévő "
+"parancsot."
+
+#: gnome-volume-manager.schemas.in.h:27
+msgid ""
+"Whether, when a video DVD is inserted, gnome-volume-manager should run "
+"'autoplay_dvd_command'."
+msgstr ""
+"Video DVD behelyezésekor a gnome-volume-manager futtassa-e az "
+"'autoplay_dvd_command' kulcsban lévő parancsot."
+
+#: gnome-volume-manager.schemas.in.h:28
+msgid ""
+"Whether, when an audio CD is inserted, gnome-volume-manager should run "
+"'autoplay_cda_command'."
+msgstr ""
+"Audio CD behelyezésekor a gnome-volume-manager futtassa-e az "
+"'autoplay_cda_command' kulcsban lévő parancsot."
+
+#: gnome-volume-properties.desktop.in.h:1
+msgid "Configure management of removable drives and media"
+msgstr "Cserélhető meghajtók és adathordozók kezelésének beállítása"
+
+#: gnome-volume-properties.desktop.in.h:2
+msgid "Removable Drives and Media"
+msgstr "Cserélhető meghajtók és adathordozók"
+
+#: gnome-volume-properties.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: gnome-volume-properties.glade.h:2
+msgid "*"
+msgstr "*"
+
+#: gnome-volume-properties.glade.h:3
+msgid "<b>Audio CD Discs</b>"
+msgstr "<b>Audio CD-lemezek</b>"
+
+#: gnome-volume-properties.glade.h:4
+msgid "<b>Blank CD and DVD Discs</b>"
+msgstr "<b>Üres CD- és DVD-lemezek</b>"
+
+#: gnome-volume-properties.glade.h:5
+msgid "<b>Digital Camera</b>"
+msgstr "<b>Digitális fényképezőgép</b>"
+
+#: gnome-volume-properties.glade.h:6
+msgid "<b>Removable Storage</b>"
+msgstr "<b>Cserélhető adathordozók</b>"
+
+#: gnome-volume-properties.glade.h:7
+msgid "<b>Video DVD Discs</b>"
+msgstr "<b>Video DVD-lemezek</b>"
+
+#: gnome-volume-properties.glade.h:8
+msgid "Browse _removable media when inserted"
+msgstr "Cse_rélhető adathordozók böngészése behelyezéskor"
+
+#: gnome-volume-properties.glade.h:9
+msgid "C_ommand:"
+msgstr "Pa_rancs:"
+
+#: gnome-volume-properties.glade.h:10
+msgid "Co_mmand:"
+msgstr "Para_ncs:"
+
+#: gnome-volume-properties.glade.h:11
+msgid "Comman_d:"
+msgstr "_Parancs:"
+
+#: gnome-volume-properties.glade.h:12
+msgid "Command:"
+msgstr "Parancs:"
+
+#: gnome-volume-properties.glade.h:13
+msgid "Drives and Media Preferences"
+msgstr "Meghajtók és adathordozók tulajdonságai"
+
+#: gnome-volume-properties.glade.h:14
+msgid "Import digital _photographs when connected"
+msgstr "Digitális _fotók importálása csatlakoztatáskor"
+
+#: gnome-volume-properties.glade.h:15
+msgid "Mount removable media when _inserted"
+msgstr "Cserélhető adathordozók csatlakoztatása _behelyezéskor"
+
+#: gnome-volume-properties.glade.h:16
+msgid "Multimedia"
+msgstr "Multimédia"
+
+#: gnome-volume-properties.glade.h:17
+msgid "Perform action on _blank discs when inserted"
+msgstr "Üres _CD-lemezek behelyezésekor elvégzendő művelet"
+
+#: gnome-volume-properties.glade.h:18
+msgid "Play _audio CD discs when inserted"
+msgstr "_Audio CD-lemezek lejátszása behelyezéskor"
+
+#: gnome-volume-properties.glade.h:19
+msgid "Play _video DVD disks when inserted"
+msgstr "_Video DVD-lemezek lejátszása behelyezéskor"
+
+#: gnome-volume-properties.glade.h:20
+msgid "Removable Drives and Media Preferences"
+msgstr "Cserélhető meghajtók és adathordozók tulajdonságai"
+
+#: gnome-volume-properties.glade.h:21
+msgid "Storage"
+msgstr "Tároló"
+
+#: gnome-volume-properties.glade.h:22
+msgid "_Auto-run programs on new drives and media"
+msgstr "Programok _automatikus futtatása új meghajtókon és adathordozókon"
+
+#: gnome-volume-properties.glade.h:23
+msgid "_Mount removable drives when hot-plugged"
+msgstr "Cserélhető _meghajtók csatlakoztatása működés közbeni behelyezéskor "
+
+#: src/manager.c:229
+msgid "Run command from inserted media?"
+msgstr "Futtatja a parancsot a behelyezett adathordozóról?"
+
+#: src/manager.c:231
+#, c-format
+msgid "The file \"%s\" on the inserted media is an auto-run file."
+msgstr "A behelyezett adathordozón található \"%s\" fájl autorun fájl."
+
+#: src/manager.c:236
+msgid "_Run Command"
+msgstr "Parancs _futtatása"
+
+#: src/manager.c:319
+msgid "Import photos from device?"
+msgstr "Importálja a fotókat az eszközről?"
+
+#: src/manager.c:322
+msgid ""
+"There are photos on the inserted media. Would you like to import these "
+"photos into your photo album?"
+msgstr ""
+"Fotók találhatók a behelyezett adathordozón. Szeretné importálni ezeket a "
+"fotókat a fotóalbumába?"
+
+#: src/manager.c:328 src/manager.c:375
+msgid "_Import Photos"
+msgstr "Fotók _importálása"
+
+#: src/manager.c:367
+msgid "Import photos from camera?"
+msgstr "Importálja a fotókat a fényképezőgépből?"
+
+#: src/manager.c:370
+msgid ""
+"There are photos on the plugged-in camera. Would you like to import these "
+"photos into your photo album?"
+msgstr ""
+"Fotók találhatók a csatlakoztatott fényképezőgépen. Szeretné importálni "
+"ezeket a fotókat a fotóalbumába?"
+
+#: src/manager.c:558
+msgid "Browse files or play tracks from disc?"
+msgstr "Tallózza a lemezen található fájlokat vagy lejátssza a számokat?"
+
+#: src/manager.c:562
+msgid ""
+"There are both audio tracks and data files on the inserted disc. Choose if "
+"you want to play the audio tracks to listen to music or browse the files to "
+"manage the stored data."
+msgstr ""
+"Audioszámok és adatfájlok is találhatók a behelyezett lemezen. Válassza a "
+"számok lejátszását zenehallgatáshoz vagy a fájlok tallózását a tárolt adatok "
+"kezeléséhez."
+
+#: src/manager.c:568
+msgid "_Browse Files"
+msgstr "Fájlok _tallózása"
+
+#: src/manager.c:570
+msgid "_Play Tracks"
+msgstr "Számok _lejátszása"
+
+#: src/properties.c:187
+#, c-format
+msgid ""
+"Error starting gnome-volume-manager daemon:\n"
+"%s"
+msgstr ""
+"Hiba a gnome-volume-manager démon indításakor:\n"
+"%s"
+
+#: src/properties.c:375
+msgid "Volume management not supported"
+msgstr "Kötetkezelés nem támogatott"
+
+#: src/properties.c:377
+msgid ""
+"The \"hald\" service is required but not currently running. Enable the "
+"service and rerun this applet, or contact your system administrator."
+msgstr ""
+"Szükség van a \"hald\" szolgáltatásra, de az jelenleg nem fut. Engedélyezze "
+"a szolgáltatást és futtassa újra ezt a kisalkalmazást, vagy lépjen "
+"kapcsolatba a rendszergazdával."
+
+#: src/properties.c:400
+msgid "Could not load the main interface"
+msgstr "A fő kezelőfelület nem tölthető be"
+
+#: src/properties.c:403
+msgid "Please make sure that the volume manager is properly installed"
+msgstr "Győződjön meg arról, hogy a gnome-volume-manager megfelelően van-e telepítve"
+

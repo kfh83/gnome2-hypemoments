@@ -1,0 +1,1263 @@
+# ggv yn Gymraeg
+# This file is distributed under the same license as the ggv package.
+# Keith Willoughby <keith@flat22.org>, 2003
+# Dafydd Harries <daf@muse.19inch.net>, 2003 2004
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ggv\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-09-11 22:57+0100\n"
+"PO-Revision-Date: 2004-03-15 23:46+0000\n"
+"Last-Translator: Dafydd Harries <daf@muse.19inch.net>\n"
+"Language-Team: Cymraeg <gnome-cy@pengwyn.linux.org.uk>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8-bit\n"
+
+#: bonobo/GNOME_GGV.server.in.in.h:1
+msgid "GGV PostScript Document Control"
+msgstr "Rheolydd Dogfen PostScript GGV"
+
+#: bonobo/GNOME_GGV.server.in.in.h:2
+msgid "GGV PostScript View"
+msgstr "Golygfa PostScript GGV"
+
+#: bonobo/GNOME_GGV.server.in.in.h:3
+msgid "GGV PostScript viewer factory"
+msgstr "ffatri golygfa PostScript GGV"
+
+#: bonobo/ggv-control-ui.xml.h:2
+#, no-c-format
+msgid "15_0%"
+msgstr "15_0%"
+
+#: bonobo/ggv-control-ui.xml.h:3
+msgid "1:1"
+msgstr "1:1"
+
+#: bonobo/ggv-control-ui.xml.h:5
+#, no-c-format
+msgid "25%"
+msgstr "25%"
+
+#: bonobo/ggv-control-ui.xml.h:6
+msgid "Change zoom factor to default"
+msgstr "Newid y ffactor chwyddo i'r rhagosodyn"
+
+#: bonobo/ggv-control-ui.xml.h:7
+msgid "Decrease zoom factor"
+msgstr "Lleihau'r ffactor chwyddo"
+
+#: bonobo/ggv-control-ui.xml.h:8
+msgid "Fit"
+msgstr "Ffitio"
+
+#: bonobo/ggv-control-ui.xml.h:9
+msgid "Fit Width"
+msgstr "Ffitio Lled"
+
+#: bonobo/ggv-control-ui.xml.h:10
+msgid "Fit _Width"
+msgstr "Ffitio _Lled"
+
+#: bonobo/ggv-control-ui.xml.h:11
+msgid "Fit to Page _Size"
+msgstr "Ffitio i _Faint y Dudalen"
+
+#: bonobo/ggv-control-ui.xml.h:12
+msgid "Fit to Page _Width"
+msgstr "Ffitio i _Led y Dudalen"
+
+#: bonobo/ggv-control-ui.xml.h:13
+msgid "In"
+msgstr "Mewn"
+
+#: bonobo/ggv-control-ui.xml.h:14
+msgid "Increase zoom factor"
+msgstr "Cynyddu Ffactor Chwyddo"
+
+#: bonobo/ggv-control-ui.xml.h:15
+msgid "Other"
+msgstr "Arall"
+
+#: bonobo/ggv-control-ui.xml.h:16
+msgid "Out"
+msgstr "Allan"
+
+#: bonobo/ggv-control-ui.xml.h:17
+msgid "Zoom _In"
+msgstr "Chwyddo _Mewn"
+
+#: bonobo/ggv-control-ui.xml.h:18
+msgid "Zoom _Out"
+msgstr "Chwyddo _Allan"
+
+#: bonobo/ggv-control-ui.xml.h:19
+msgid "Zoom the page to be as wide as the window"
+msgstr "Chwyddo'r dudalen i fod yr un lled a'r ffenestr"
+
+#: bonobo/ggv-control-ui.xml.h:20
+msgid "Zoom the page to fit in the window"
+msgstr "Chwyddo'r dudalen i ffitio yn y ffenestr"
+
+#: bonobo/ggv-control-ui.xml.h:22
+#, no-c-format
+msgid "_100%"
+msgstr "_100%"
+
+#: bonobo/ggv-control-ui.xml.h:24
+#, no-c-format
+msgid "_200%"
+msgstr "_200%"
+
+#: bonobo/ggv-control-ui.xml.h:26
+#, no-c-format
+msgid "_400%"
+msgstr "_400%"
+
+#: bonobo/ggv-control-ui.xml.h:28
+#, no-c-format
+msgid "_50%"
+msgstr "_50%"
+
+#: bonobo/ggv-control-ui.xml.h:30
+#, no-c-format
+msgid "_75%"
+msgstr "_75%"
+
+#: bonobo/ggv-control-ui.xml.h:31
+msgid "_Auto-fit"
+msgstr "_Awto-ffitio"
+
+#: bonobo/ggv-control-ui.xml.h:32
+msgid "_Default Zoom"
+msgstr "Chwy_ddiant Rhagosodedig"
+
+#: bonobo/ggv-control-ui.xml.h:33
+msgid "_Fit Window"
+msgstr "_Ffitio Ffenestr"
+
+#: bonobo/ggv-control-ui.xml.h:34
+msgid "_No Auto-fit"
+msgstr "_Dim Awto-Ffitio"
+
+#: bonobo/ggv-control-ui.xml.h:35
+msgid "_Zoom"
+msgstr "_Chwyddo"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:1 src/ggvutils.c:40
+msgid "10x14"
+msgstr "10x14"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:2 src/ggvutils.c:30
+msgid "A0"
+msgstr "A0"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:3 src/ggvutils.c:31
+msgid "A1"
+msgstr "A1"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:4 src/ggvutils.c:32
+msgid "A2"
+msgstr "A2"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:5 src/ggvutils.c:33
+msgid "A3"
+msgstr "A3"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:6 src/ggvutils.c:34
+msgid "A4"
+msgstr "A4"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:7 src/ggvutils.c:35
+msgid "A5"
+msgstr "A5"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:8 src/ggvutils.c:36
+msgid "B4"
+msgstr "B4"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:9 src/ggvutils.c:37
+msgid "B5"
+msgstr "B5"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:10 src/ggvutils.c:23
+msgid "BBox"
+msgstr "BBox"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:11 src/ggvutils.c:29
+msgid "Executive"
+msgstr "Executive"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:12
+msgid "First"
+msgstr "Cyntaf"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:13 src/ggvutils.c:38
+msgid "Folio"
+msgstr "Ffolio"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:14
+msgid "Go to first page"
+msgstr "Mynd at y dudalen gyntaf"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:15
+msgid "Go to last page"
+msgstr "Mynd at y dudalen olaf"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:16
+msgid "Go to next page"
+msgstr "Mynd at y dudalen nesaf"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:17
+msgid "Go to previous page"
+msgstr "Mynd at y dudalen flaenorol"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:18
+msgid "Last"
+msgstr "Olaf"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:19 src/ggvutils.c:26
+msgid "Ledger"
+msgstr "Ledger"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:20 src/ggvutils.c:27
+msgid "Legal"
+msgstr "Legal UD"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:21 src/ggvutils.c:24
+msgid "Letter"
+msgstr "Llythyr"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:22
+msgid "Next"
+msgstr "Nesaf"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:23
+msgid "Open the preferences dialog"
+msgstr "Agor yr ymgom hoffiannau"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:24
+msgid "Post_Script Viewer Preferences"
+msgstr "Hoffiannau Gwelydd Post_Script"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:25
+msgid "Prev"
+msgstr "Cynt"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:26
+msgid "Print"
+msgstr "Argraffu"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:27
+msgid "Print marked pages"
+msgstr "Argraffu y tudalennau nodedig"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:28
+msgid "Print the whole document"
+msgstr "Argraffu y ddogfen gyfan"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:29 src/ggvutils.c:39
+msgid "Quarto"
+msgstr "Quarto"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:30
+msgid "Save marked pages to a file"
+msgstr "Cadw'r tudalennau a nodwyd i ffeil"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:31 src/ggvutils.c:28
+msgid "Statement"
+msgstr "Datganiad"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:32 src/ggvutils.c:25
+msgid "Tabloid"
+msgstr "Tabloid"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:33
+msgid "_Document Orientation"
+msgstr "Cyfeiriadaeth y _Ddogfen"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:34
+msgid "_Document Size"
+msgstr "Maint y _Ddogfen"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:35 src/ggv-ui.xml.h:23
+msgid "_Edit"
+msgstr "_Golygu"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:36 src/ggv-ui.xml.h:24
+msgid "_File"
+msgstr "_Ffeil"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:37
+msgid "_First page"
+msgstr "Tudalen _Gyntaf"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:38
+msgid "_Go"
+msgstr "_Mynd"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:39
+msgid "_Landscape"
+msgstr "_Tirwedd"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:40
+msgid "_Last page"
+msgstr "Tudalen _olaf"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:41
+msgid "_Next page"
+msgstr "Tudalen _nesaf"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:42
+msgid "_Orientation"
+msgstr "_Cyfeiriadaeth"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:43
+msgid "_Portrait"
+msgstr "_Darlun"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:44
+msgid "_Previous page"
+msgstr "Tudalen _flaenorol"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:45
+msgid "_Print document"
+msgstr "_Argraffu'r ddogfen"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:46
+msgid "_Print marked pages"
+msgstr "_Argraffu'r tudalennau a nodwyd"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:47
+msgid "_Save marked pages"
+msgstr "_Cadw'r tudalennau a nodwyd"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:48
+msgid "_Seascape"
+msgstr "_Morlun"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:49
+msgid "_Size"
+msgstr "_Maint"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:50
+msgid "_Upside down"
+msgstr "_Wyneb i waered"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:51 src/ggv-ui.xml.h:30
+msgid "_View"
+msgstr "_Golwg"
+
+#: bonobo/ggv-postscript-view.c:816
+#, c-format
+msgid ""
+"Unable to execute print command:\n"
+"%s"
+msgstr ""
+"Ni ellir gweithredu'r gorchymyn argraffu:\n"
+"%s"
+
+#: bonobo/ggv-postscript-view.c:877
+msgid ""
+"No pages have been marked.\n"
+"Do you want to save the whole document?"
+msgstr ""
+"Does dim tudalennau wedi eu nodi.\n"
+"A ydych chi am gadw y ddogfen gyfan?"
+
+#: bonobo/ggv-postscript-view.c:906
+msgid "Select a file to save pages as"
+msgstr "Dewiswch ffeil i gadw tudalennau iddo"
+
+#: bonobo/ggv-postscript-view.c:914 src/ggv-window.c:339
+msgid "PostScript Documents"
+msgstr "Dogfennau PostScript"
+
+#: bonobo/ggv-postscript-view.c:920 src/ggv-window.c:345
+msgid "All Files"
+msgstr "Pob Ffeil"
+
+#: bonobo/ggv-postscript-view.c:959
+msgid ""
+"A file with this name already exists.\n"
+"Do you want to overwrite it?"
+msgstr ""
+"Y mae yna ffeil a'r enw yma'n bodoli yn barod.\n"
+"A ydych chi am ei throsysgrifo?"
+
+#: bonobo/ggv-postscript-view.c:1004
+msgid ""
+"No pages have been marked.\n"
+"Do you want to print the whole document?"
+msgstr ""
+"Does dim tudalennau wedi eu nodi.\n"
+"A ydych chi am argraffu y ddogfen gyfan?"
+
+#: bonobo/ggv-postscript-view.c:2059
+msgid "GhostScript output"
+msgstr "Allbwn GhostScript"
+
+#: bonobo/ggv-postscript-view.c:2091
+msgid "Document title"
+msgstr "Teitl y Ddogfen"
+
+#: bonobo/ggv-postscript-view.c:2095
+msgid "GGV control status"
+msgstr "Cyflwr rheolydd GGV"
+
+#: bonobo/ggv-postscript-view.c:2099
+msgid "Number of pages"
+msgstr "Nifer o dudalennau"
+
+#: bonobo/ggv-postscript-view.c:2103
+msgid "Page names"
+msgstr "Enwau tudalennau"
+
+#: bonobo/ggv-postscript-view.c:2107
+msgid "Current page number"
+msgstr "Rhif y dudalen gyfredol"
+
+#: bonobo/ggv-postscript-view.c:2111
+msgid "Document width"
+msgstr "Lled y ddogfen"
+
+#: bonobo/ggv-postscript-view.c:2115
+msgid "Document height"
+msgstr "Taldra'r ddogfen"
+
+#: bonobo/ggv-postscript-view.c:2119
+msgid "Document orientation"
+msgstr "Cyfeiriadaeth y ddogfen"
+
+#: bonobo/ggv-postscript-view.c:2123
+msgid "Default orientation"
+msgstr "Cyfeiriadaeth rhagosodedig"
+
+#: bonobo/ggv-postscript-view.c:2127
+msgid "Default size"
+msgstr "Maint rhagosodedig"
+
+#: bonobo/ggv-postscript-view.c:2131
+msgid "Override document orientation"
+msgstr "Sathru cyfeiriadaeth y ddogfen"
+
+#: bonobo/ggv-postscript-view.c:2135
+msgid "Override document size"
+msgstr "Cymeryd blaenoriaeth dros maint y dogfen"
+
+#: bonobo/ggv-postscript-view.c:2139 ggv.schemas.in.h:21
+msgid "Respect EOF comment"
+msgstr "Parchu sylw EOF"
+
+#: bonobo/ggv-postscript-view.c:2143
+msgid "Antialiasing"
+msgstr "Datamgenu"
+
+#: bonobo/ggv-sidebar.c:331
+msgid "Toggle marked state of all pages"
+msgstr "Toglu cyflwr nodedig pob tudalen"
+
+#: bonobo/ggv-sidebar.c:332
+msgid ""
+"Toggle marked state of all pages: previously marked pages will be unmarked "
+"and unmarked ones will become marked."
+msgstr ""
+"Toglu cyflwr nodedig pob tudalen: caiff tudalenau nodedig eu dadnodi a caiff "
+"tudalennau dinodedig eu nodi"
+
+#: bonobo/ggv-sidebar.c:344
+msgid "Toggle marked state of odd pages"
+msgstr "Toglu cyflwr nodedig tudalennau odrifol"
+
+#: bonobo/ggv-sidebar.c:345
+msgid ""
+"Toggle marked state of odd pages: previously marked odd pages will be "
+"unmarked and unmarked ones will become marked."
+msgstr ""
+"Toglu cyflwr nodedig tudalennau odrifol: caiff tudalenau nodedig eu dadnodi "
+"a caiff tudalennau dinodedig eu nodi"
+
+#: bonobo/ggv-sidebar.c:358
+msgid "Toggle marked state of even pages"
+msgstr "Toglu cyflwr nodedig tudalennau eilrifol"
+
+#: bonobo/ggv-sidebar.c:359
+msgid ""
+"Toggle marked state of even pages: previously marked even pages will be "
+"unmarked and unmarked ones will become marked."
+msgstr ""
+"Toglu cyflwr nodedig tudalennau odrifol: caiff tudalenau nodedig eu dadnodi "
+"a caiff tudalennau dinodedig eu nodi"
+
+#: bonobo/ggv-sidebar.c:372
+msgid "Clear marked state of all pages"
+msgstr "Clirio cyflwr nodi pob tudalen"
+
+#: bonobo/ggv-sidebar.c:373
+msgid "Clear marked state of all pages: all pages will be unmarked."
+msgstr "Clirio cyflwr nodi pob tudalen: caiff pob tudalen ei dadnodi"
+
+#: ggv.desktop.in.h:1
+msgid "A Ghostscript frontend to visualize PostScript files"
+msgstr "Blaenochr Ghostscript er mwyn gweld ffeiliau PostScript"
+
+#: ggv.desktop.in.h:2
+msgid "GGV PostScript Viewer"
+msgstr "Gwelydd PostScript GGV"
+
+#: ggv.schemas.in.h:1
+msgid "Antialiased rendering"
+msgstr "Llunio datamgenol"
+
+#: ggv.schemas.in.h:2
+msgid "Antialiasing arguments"
+msgstr "Ymresymiadau datamgenu"
+
+#: ggv.schemas.in.h:3
+msgid "Autojump"
+msgstr "Awtoneidio"
+
+#: ggv.schemas.in.h:4
+msgid "Command line arguments for antialiasing."
+msgstr "Ymresymiadau llinell gorchymyn ar gyfer datamgenu."
+
+#: ggv.schemas.in.h:5
+msgid "Command line used to execute the PostScript interpreter."
+msgstr ""
+"Y llinell orchymyn a ddefnyddir ar gyfer gweithredu'r prosesydd PostScript."
+
+#: ggv.schemas.in.h:6
+msgid "Coordinate units"
+msgstr "Unedau cydfesurol"
+
+#: ggv.schemas.in.h:7
+msgid "Default document orientation"
+msgstr "Cyfeiriadaeth rhagosodedig dogfen"
+
+#: ggv.schemas.in.h:8
+msgid "Default page size"
+msgstr "Maint rhagosodedig tudalen"
+
+#: ggv.schemas.in.h:9
+msgid "Default zoom factor"
+msgstr "Ffactor chwyddo rhagosodedig"
+
+#: ggv.schemas.in.h:10
+msgid ""
+"If true, the orientation specified by the document will be overriden with "
+"the default orientation."
+msgstr ""
+"Os yn wir, mi fydd y cyfeiriadaeth rhagosodedig yn cymryd blaenoriaeth dros "
+"cyferiadaeth penodwyd yn y dogfen"
+
+#: ggv.schemas.in.h:11
+msgid "Override document specified orientation"
+msgstr "Cymryd blaenoriaeth dros cyfeiriadaeth penodwyd yn y dogfen"
+
+#: ggv.schemas.in.h:12
+msgid "Override document specified page size"
+msgstr "Cymryd blaenoriaeth dros maint tudalen penodwyd yn y dogfen"
+
+#: ggv.schemas.in.h:13
+msgid "PDF to DSC conversion command"
+msgstr "Gorchymyn i newid PDF i DSC"
+
+#: ggv.schemas.in.h:14
+msgid "PDF to PS conversion command"
+msgstr "Gorchymyn i newid PDF i PS"
+
+#: ggv.schemas.in.h:15
+msgid "Page flip"
+msgstr "Cnithio tudalen"
+
+#: ggv.schemas.in.h:16
+msgid "Panel on right-hand side"
+msgstr "Panel ar y dde"
+
+#: ggv.schemas.in.h:17
+msgid "Percentage of the viewable area to move when scrolling."
+msgstr "Canran o'r ardal weledig i symud pan yn sgrolio"
+
+#: ggv.schemas.in.h:18
+msgid "Percentage of the viewable area to scroll"
+msgstr "Canran o'r ardal weledig i sgrolio"
+
+#: ggv.schemas.in.h:19
+msgid "PostScript interpreter command"
+msgstr "Gorchymyn y ddehonglydd PostScript"
+
+#: ggv.schemas.in.h:20
+msgid "Printing command"
+msgstr "Gorchymyn argraffu"
+
+#: ggv.schemas.in.h:22
+msgid "Save window geometry"
+msgstr "Cadw geometreg ffenestr"
+
+#: ggv.schemas.in.h:23
+msgid "Show menubar"
+msgstr "Dangos y bar dewislen"
+
+#: ggv.schemas.in.h:24
+msgid "Show previous visible area when scrolling"
+msgstr "Dangos ardal weledig blaenorol pan sgrolio"
+
+#: ggv.schemas.in.h:25
+msgid "Show side panel"
+msgstr "Dangos panel ochr"
+
+#: ggv.schemas.in.h:26
+msgid "Show statusbar"
+msgstr "Dangos bar cyflwr"
+
+#: ggv.schemas.in.h:27
+msgid "Show toolbar"
+msgstr "Dangos y bar offer"
+
+#: ggv.schemas.in.h:28
+msgid "The command line used to convert PDF files to PostScript."
+msgstr "Llinyn gorchmynol i newid ffeliau PDF i PostScript"
+
+#: ggv.schemas.in.h:29
+msgid "The command line used to create PostScript DSC files from PDF files."
+msgstr "Llinyn gorchmynol i creu ffeiliau PostScript DSC oddi ffeiliau PDF"
+
+#: ggv.schemas.in.h:30
+msgid "The command used to unpack files compressed with bzip2."
+msgstr ""
+"Y gorchymyn a ddefnyddir ar gyfer dadbacio ffeiliau a gywasgwyd efo bzip2."
+
+#: ggv.schemas.in.h:31
+msgid "The command used to unpack files compressed with gzip."
+msgstr ""
+"Y gorchymyn a ddefnyddir er mwyn dadbacio ffeiliau a gywasgwyd efo gzip."
+
+#: ggv.schemas.in.h:32
+msgid ""
+"The default page size to use when no page size is specified by the document "
+"or when the user wishes to override the size specified in the document."
+msgstr ""
+"Maint y tudalen rhagosodedig, sy'n cael ei defnyddio pan nad oes maint "
+"tudalen wedi penodi yn y dogfen neu pan mae'r defnyddiwr eisiau defnyddio "
+"maint wahanol i'r maint sydd wedi penodi yn y dogfen"
+
+#: ggv.schemas.in.h:33
+msgid ""
+"The default zoom factor for the document. The value should belong to the "
+"interval [0.05, 30.0]."
+msgstr ""
+"Y ffactor chwyddo rhagosodedig ar gyfer y ddogfen. Dylai'r ffactor berthyn "
+"i'r cyfwng [0.05, 30.0]."
+
+#: ggv.schemas.in.h:34
+msgid "The height of the viewer's window."
+msgstr "Uchder ffenest y gwelydd."
+
+#: ggv.schemas.in.h:35
+msgid ""
+"The orientation to use when the document defines no orientation or when the "
+"user wishes to override the document specified orientation."
+msgstr ""
+"Cyfeiriadaeth i defnyddio pan nad oes cyfeiriadaeth tudalen wedi penodi yn y "
+"dogfen neu pan mae'r defnyddiwr eisiau defnyddio cyfeiriadaeth wahanol i'r  "
+"cyfeiriadaeth sydd wedi penodi yn y dogfen"
+
+#: ggv.schemas.in.h:36
+msgid "The shell command used to print files."
+msgstr "Gorchymyn plisgyn i argraffu ffeiliau."
+
+#: ggv.schemas.in.h:37
+msgid "The width of the viewer's window."
+msgstr "Lled ffenest y gwelydd."
+
+#: ggv.schemas.in.h:38
+msgid "Toolbar style"
+msgstr "Ardull y bar offer"
+
+#: ggv.schemas.in.h:39
+msgid "Unbzip2 command"
+msgstr "Gorchymyn dad-bzip2"
+
+#: ggv.schemas.in.h:40
+msgid "Ungzip command"
+msgstr "Gorchymyn dad-gzip"
+
+#: ggv.schemas.in.h:41
+msgid "Units for the coordinate display."
+msgstr "Unedau am y ddangosiad cydfesurol"
+
+#: ggv.schemas.in.h:42
+msgid "Viewer window height"
+msgstr "Uchder ffenest y gwelydd"
+
+#: ggv.schemas.in.h:43
+msgid "Viewer window width"
+msgstr "Lled ffenest y gwelydd"
+
+#: ggv.schemas.in.h:44
+msgid "Watch document for changes"
+msgstr "Gwiliwch y dogfen am newidiadau"
+
+#: ggv.schemas.in.h:45
+msgid ""
+"Whether GGV should automatically flip pages when you scroll to the edge."
+msgstr ""
+"A ddylai GGV gnithio tudalennau yn awtomatig pan rydych chi'n sgrolio i'r "
+"ymyl."
+
+#: ggv.schemas.in.h:46
+msgid ""
+"Whether the PostScript display widget should poll the viewed file for "
+"changes and reload it if it changes."
+msgstr ""
+"A ddylai'r teclyn dangos PostScript brofi'r ffeil a welir am newidiadau a'i "
+"ail-lwytho os mae'n newid."
+
+#: ggv.schemas.in.h:47
+msgid ""
+"Whether the PostScript display widget should use its default page size "
+"instead of the one specified in the document."
+msgstr ""
+"A ddylai'r teclyn dangos PostScript ddefnyddio ei faint tudalen rhagosod yn "
+"lle'r un a benodwyd gan y dogfen."
+
+#: ggv.schemas.in.h:48
+msgid ""
+"Whether the PostScript display widget will respect the End Of File comment. "
+"If true, the widget will only parse the document until EOF comment."
+msgstr ""
+"A fydd y teclyn dangos PostScript yn parchu'r sylw diwedd file. Os yn wir, "
+"bydd y teclyn ond yn gramadegu'r ddogfen tan y sylw diwedd ffeil."
+
+#: ggv.schemas.in.h:49
+msgid ""
+"Whether the control should jump to next page when using keyboard to scroll."
+msgstr ""
+"A ddylai'r rheolydd neidio i'r dudalen nesaf wrth ddefnyddio'r bysellfwrdd i "
+"sgrolio."
+
+#: ggv.schemas.in.h:50
+msgid "Whether the document should be rendered in an antialiased mode."
+msgstr "A ddylai'r ddogfen gael ei lunio yn y modd datamgenu."
+
+#: ggv.schemas.in.h:51
+msgid "Whether the menubar should be visible by default."
+msgstr "A ddylai'r bar dewislen fod yn weladwy yn rhagosod."
+
+#: ggv.schemas.in.h:52
+msgid "Whether the side panel should appear on the right of the display area."
+msgstr "A ddylai'r panel ochr ymddangos ar ochr de'r ardal dangos."
+
+#: ggv.schemas.in.h:53
+msgid "Whether the side panel should be visible by default."
+msgstr "A ddylai'r panel ochr fod yn weladwy yn rhagosod."
+
+#: ggv.schemas.in.h:54
+msgid "Whether the statusbar should be visible by default."
+msgstr "A ddylai'r bar cyflwr fod yn weladwy yn rhagosod."
+
+#: ggv.schemas.in.h:55
+msgid ""
+"Whether the toolbar buttons show icons, text, both or use the GNOME-wide "
+"default."
+msgstr ""
+"A ydi botymau y bar offer yn dangos eiconau, testun, y ddau, neu'n "
+"defnyddio'r rhagosodiad GNOME-eang."
+
+#: ggv.schemas.in.h:56
+msgid "Whether the toolbar should be visible by default."
+msgstr "A ddylai'r bar offer fod yn weladwy yn rhagosod."
+
+#: ggv.schemas.in.h:57
+msgid ""
+"Whether the user wants to see a rectangle outlining the previously visible "
+"area when scrolling."
+msgstr ""
+"A ydi'r defnyddiwr eisiau gweld hirsgwâr yn amlinellu'r ardal oedd yn "
+"weladwy cynt wrth sgrolio."
+
+#: ggv.schemas.in.h:58
+msgid "Whether the viewer should save and restore the window geometry."
+msgstr "A ddylai'r gwelydd gadw ac adfer geometreg y ffenest."
+
+#: src/ggv-prefs-ui.c:516
+msgid "_Use GNOME defaults"
+msgstr "_Defnyddiwch rhagosodegau GNOME"
+
+#: src/ggv-prefs-ui.c:517
+msgid "Show _both icons and text"
+msgstr "Dangos eiconau _a thestun"
+
+#: src/ggv-prefs-ui.c:518
+msgid "Show only _icons"
+msgstr "Dangos e_iconau yn unig"
+
+#: src/ggv-prefs-ui.c:519
+msgid "Show only t_ext"
+msgstr "Dangos t_estun yn unig"
+
+#: src/ggv-prefs-ui.c:555
+msgid "GGV Preferences"
+msgstr "Hoffianau GGV"
+
+#. zoom choice menu
+#: src/ggv-prefs-ui.c:561
+msgid "Default _Zoom:"
+msgstr "Chwy_ddiad Rhagosodedig:"
+
+#. auto-fit choice menu
+#: src/ggv-prefs-ui.c:591
+msgid "A_uto-fit mode:"
+msgstr "Modd _ffitio awtomatig:"
+
+#. units choice menu
+#: src/ggv-prefs-ui.c:618
+msgid "Coordinate _units:"
+msgstr "_Unedau cyfesurynnau:"
+
+#. size choice menu
+#: src/ggv-prefs-ui.c:645
+msgid "_Fallback page size:"
+msgstr "Maint tudalen wrth _gefn:"
+
+#. override media size
+#: src/ggv-prefs-ui.c:670
+msgid "Override _document size"
+msgstr "Sathru maint y _ddogfen"
+
+#. orientation choice menu
+#: src/ggv-prefs-ui.c:681
+msgid "Fallback _media orientation:"
+msgstr "Cyfeiriadaeth _cyfrwng wrth gefn: "
+
+#. override orientation media
+#: src/ggv-prefs-ui.c:706
+msgid "O_verride document orientation"
+msgstr "_Sathru cyfeiriadaeth y ddogfen"
+
+#. antialiasing
+#: src/ggv-prefs-ui.c:717
+msgid "A_ntialiasing"
+msgstr "_Datamgenu"
+
+#. respect EOF
+#: src/ggv-prefs-ui.c:728
+msgid "_Respect EOF comments"
+msgstr "_Parchu sylwadau EOF"
+
+#. watch file
+#: src/ggv-prefs-ui.c:739
+msgid "_Watch file"
+msgstr "G_wylio Ffeil"
+
+#: src/ggv-prefs-ui.c:749
+msgid "Document"
+msgstr "Dogfen"
+
+#. show side panel
+#: src/ggv-prefs-ui.c:758
+msgid "_Show side panel"
+msgstr "Dango_s panel ochr"
+
+#: src/ggv-prefs-ui.c:768
+msgid "_Put side panel on the right-hand side"
+msgstr "Rhoi y _panel ar yr ochr dde"
+
+#. show menubar
+#: src/ggv-prefs-ui.c:779
+msgid "Show _menubar"
+msgstr "Dangos y bar _dewislen"
+
+#. show toolbar
+#: src/ggv-prefs-ui.c:789
+msgid "Show _toolbar"
+msgstr "Dangod y bar _offer"
+
+#. show statusbar
+#: src/ggv-prefs-ui.c:800
+msgid "Show statusba_r"
+msgstr "Dangos y _bar cyflwr"
+
+#. save geometry
+#: src/ggv-prefs-ui.c:811
+msgid "Save _geometry"
+msgstr "Cadw _geometreg"
+
+#: src/ggv-prefs-ui.c:821
+msgid "Layout"
+msgstr "Cyflwyniad"
+
+#. auto jump to beginning of page
+#: src/ggv-prefs-ui.c:831
+msgid "_Jump to beginning of page"
+msgstr "_Neidio i ddechrau'r tudalen"
+
+#. automatically flip pages
+#: src/ggv-prefs-ui.c:841
+msgid "Automatically _flip pages"
+msgstr "_Cnithio tudalennau'n awtomatig"
+
+#. show previously visible part
+#: src/ggv-prefs-ui.c:852
+msgid "Outline _last visible part when scrolling"
+msgstr "Amlinellu'r rhan gweladwy _diwethaf wrth sgrolio"
+
+#: src/ggv-prefs-ui.c:866
+msgid "Amount of _visible area to scroll"
+msgstr "Faint o'r ardal _gweladwy i'w sgrolio"
+
+#: src/ggv-prefs-ui.c:883
+msgid "Navigation"
+msgstr "Llywio"
+
+#. interpreter
+#: src/ggv-prefs-ui.c:892
+msgid "_Interpreter:"
+msgstr "D_ehonglydd:"
+
+#. antialiasing
+#: src/ggv-prefs-ui.c:914
+msgid "A_ntialiasing:"
+msgstr "D_atamgenu:"
+
+#. PDF->DSC command
+#: src/ggv-prefs-ui.c:936
+msgid "Convert _PDF to DSC file:"
+msgstr "Newid _PDF i ffeil DSC:"
+
+#. scan PDF command
+#: src/ggv-prefs-ui.c:958
+msgid "Convert _PDF to PS:"
+msgstr "Newid _PDF i PS:"
+
+#. unzip command: gzip
+#: src/ggv-prefs-ui.c:980
+msgid "_Gzip:"
+msgstr "_Gzip:"
+
+#. unzip command: bzip2
+#: src/ggv-prefs-ui.c:1002
+msgid "_Bzip2:"
+msgstr "_Bzip2:"
+
+#: src/ggv-prefs-ui.c:1023
+msgid "Ghostscript"
+msgstr "Ghostscript"
+
+#. print command
+#: src/ggv-prefs-ui.c:1032
+msgid "_Print command:"
+msgstr "Gorchymyn _argraffu:"
+
+#: src/ggv-prefs-ui.c:1052
+msgid "Printing"
+msgstr "Argraffio"
+
+#: src/ggv-ui.xml.h:1
+msgid "About this application"
+msgstr "Amdano'r rhaglen hyn"
+
+#: src/ggv-ui.xml.h:2
+msgid "Cancel"
+msgstr "Diddymu"
+
+#: src/ggv-ui.xml.h:3
+msgid "Close this window"
+msgstr "Cau'r ffenestr hyn"
+
+#: src/ggv-ui.xml.h:4
+msgid "Help for this application"
+msgstr "Cymorth am y rhaglen hyn"
+
+#: src/ggv-ui.xml.h:5
+msgid "Open"
+msgstr "Agor"
+
+#: src/ggv-ui.xml.h:6
+msgid "Open a new PostScript document"
+msgstr "Agor dogfen PostScript newydd"
+
+#: src/ggv-ui.xml.h:7
+msgid "Open in new window"
+msgstr "Agor mewn ffenestr newydd"
+
+#: src/ggv-ui.xml.h:8
+msgid "Open in this window"
+msgstr "Agor mewn y ffenestr hyn"
+
+#: src/ggv-ui.xml.h:9
+msgid "Reload"
+msgstr "Ail-lwytho"
+
+#: src/ggv-ui.xml.h:10
+msgid "Reload current document"
+msgstr "Ail-lwytho'r dogfen cyfredol"
+
+#: src/ggv-ui.xml.h:11
+msgid "Show Side_bar"
+msgstr "Dangos y _bar ochr"
+
+#: src/ggv-ui.xml.h:12
+msgid "Show _Menus"
+msgstr "Dangos _Dewislenni"
+
+#: src/ggv-ui.xml.h:13
+msgid "Show _Statusbar"
+msgstr "Dangos Bar _Statws"
+
+#: src/ggv-ui.xml.h:14
+msgid "Show _Toolbar"
+msgstr "Dangos Bar _Offer"
+
+#: src/ggv-ui.xml.h:15
+msgid "Show/hide the menus"
+msgstr "Dangos/duddio'r dewislenni"
+
+#: src/ggv-ui.xml.h:16
+msgid "Show/hide the sidebar"
+msgstr "Dangos/cuddio'r bar ochr"
+
+#: src/ggv-ui.xml.h:17
+msgid "Show/hide the statusbar"
+msgstr "Dangos/cuddio'r bar statws"
+
+#: src/ggv-ui.xml.h:18
+msgid "Show/hide the toolbar"
+msgstr "Dangos/cuddio'r bar offer"
+
+#: src/ggv-ui.xml.h:19
+msgid "Toggle fullscreen mode"
+msgstr "Togli modd llawn-sgrîn"
+
+#: src/ggv-ui.xml.h:20
+msgid "_About"
+msgstr "_Ynghylch"
+
+#: src/ggv-ui.xml.h:21
+msgid "_Close"
+msgstr "_Cau..."
+
+#: src/ggv-ui.xml.h:22
+msgid "_Contents"
+msgstr "_Cynnwys"
+
+#: src/ggv-ui.xml.h:25
+msgid "_Full Screen"
+msgstr "Modd _Llawn-Sgrîn"
+
+#: src/ggv-ui.xml.h:26
+msgid "_Help"
+msgstr "_Cymorth"
+
+#: src/ggv-ui.xml.h:27
+msgid "_Layout"
+msgstr "Cyn_llun"
+
+#: src/ggv-ui.xml.h:28
+msgid "_Open"
+msgstr "Ag_or"
+
+#: src/ggv-ui.xml.h:29
+msgid "_Reload"
+msgstr "_Ail-lwytho"
+
+#: src/ggv-window.c:273 src/ggv-window.c:388 src/ggv-window.c:615
+#: src/ggv-window.c:655 src/ggv-window.c:971 src/ggv-window.c:1319
+#, c-format
+msgid ""
+"Unable to load file:\n"
+"%s"
+msgstr ""
+"Ni elir llwytho'r ffeil:\n"
+"%s"
+
+#: src/ggv-window.c:312 src/ggv-window.c:1055
+msgid "GGV: no document loaded"
+msgstr "GGV: nad oes dogfen wedi lwytho"
+
+#: src/ggv-window.c:328
+msgid "Select a PostScript document"
+msgstr "Dewiswch dogfen PostScript"
+
+#: src/ggv-window.c:527
+msgid "Jaka Mocnik (current maintainer)"
+msgstr "Jaka Mocnik (cynhaliwr cyfredol)"
+
+#: src/ggv-window.c:537
+msgid "And many more..."
+msgstr "A llawer mwy..."
+
+#: src/ggv-window.c:544
+msgid "translator_credits"
+msgstr ""
+"Keith Willoughby <keith@flat222.org>,\n"
+"Dafydd Harries <daf@muse.19inch.net>"
+
+#: src/ggv-window.c:561
+msgid "Gnome Ghostview"
+msgstr "Ghostview Gnome"
+
+#: src/ggv-window.c:564
+msgid "The GNOME PostScript document previewer"
+msgstr "Y Rhagolygwr Dogfennau PostScript GNOME"
+
+#: src/ggv-window.c:997
+msgid "Open recent files"
+msgstr "Agor ffeiliau diweddar"
+
+#: src/ggv-window.c:1101
+msgid "Open a file."
+msgstr "Agor ffeil."
+
+#: src/ggv-window.c:1262
+msgid " - GGV"
+msgstr " - GGV"
+
+#: src/ggvutils.c:52
+msgid "Portrait"
+msgstr "Darlun"
+
+#: src/ggvutils.c:53
+msgid "Landscape"
+msgstr "Tirlun"
+
+#: src/ggvutils.c:54
+msgid "Upside Down"
+msgstr "Wyneb i Waered"
+
+#: src/ggvutils.c:55
+msgid "Seascape"
+msgstr "Morlun"
+
+#: src/ggvutils.c:63
+msgid "inch"
+msgstr "modfedd"
+
+#: src/ggvutils.c:64
+msgid "mm"
+msgstr "mm"
+
+#: src/ggvutils.c:65
+msgid "cm"
+msgstr "cm"
+
+#: src/ggvutils.c:66
+msgid "point"
+msgstr "pwynt"
+
+#: src/ggvutils.c:89
+msgid "None"
+msgstr "Dim"
+
+#: src/ggvutils.c:89
+msgid "Fit to page width"
+msgstr "Ffitio i lled y tudalen"
+
+#: src/ggvutils.c:89
+msgid "Fit to page size"
+msgstr "Ffitio i faint y tudalen"
+
+#: src/ggvutils.c:297
+#, c-format
+msgid "Unable to load ggv stock icon '%s'\n"
+msgstr "Methir llwytho eicon stoc '%s' ggv\n"
+
+#: src/gtkgs.c:358
+msgid "No document loaded."
+msgstr "Nad oes dogfen wedi lwytho"
+
+#: src/gtkgs.c:476
+msgid "File is not a valid PostScript document."
+msgstr "Nid yw'r ffeil yn dogfen PostScript cywir"
+
+#: src/gtkgs.c:1021
+msgid "Broken pipe."
+msgstr "Pibell wedi torri"
+
+#: src/gtkgs.c:1210
+msgid "Interpreter failed."
+msgstr "Dehonglydd wedi methu"
+
+#. report error
+#: src/gtkgs.c:1314
+#, c-format
+msgid "Error while decompressing file %s:\n"
+msgstr "Gwall wrth dadgywasgu ffeil %s:\n"
+
+#: src/gtkgs.c:1424
+#, c-format
+msgid "Error while converting pdf file %s:\n"
+msgstr "Gwall wrth newid ffeil pdf %s:\n"
+
+#: src/gtkgs.c:1758
+#, c-format
+msgid "Cannot open file %s.\n"
+msgstr "Wedi methu agor ffeil %s.\n"
+
+#: src/gtkgs.c:1760
+msgid "File is not readable."
+msgstr "Nid yw'r ffeil yn darllenadwy"
+
+#: src/gtkgs.c:1780
+#, c-format
+msgid "Error while scanning file %s\n"
+msgstr "Gwall wrth sganio ffeil %s\n"
+
+#: src/gtkgs.c:1783
+msgid "The file is not a PostScript document."
+msgstr "Nid yw'r ffeil yn dogfen PostScript"
+
+#: src/gtkgs.c:1814
+msgid "Document loaded."
+msgstr "Dogfen wedi lwytho"
+
+#: src/main.c:64
+#, c-format
+msgid "Invalid geometry string \"%s\"\n"
+msgstr "Llinyn geometreg annilys \"%s\"\n"
+
+#: src/main.c:183
+msgid "Specify the number of empty windows to open."
+msgstr "Penodi nifer o ffenestri gwag i agor."
+
+#: src/main.c:184
+msgid "Number of empty windows"
+msgstr "Nifer o ffenestri gwag"
+
+#: src/main.c:186
+msgid "X geometry specification (see \"X\" man page)."
+msgstr "Peniodad geometreg X (gweler y tudalen lawlyfr \"X\")."
+
+#: src/main.c:187
+msgid "GEOMETRY"
+msgstr "GEOMETREG"
+
+#: src/main.c:233
+msgid "Could not initialize Bonobo!\n"
+msgstr "Wedi methu ymgychwyn Bonobo!\n"
+
+#~ msgid "GGV: "
+#~ msgstr "GGV: "
+
+#~ msgid "Display"
+#~ msgstr "Dangosiad"
+
+#~ msgid "Close"
+#~ msgstr "Cau"
+
+#~ msgid "E_xit"
+#~ msgstr "_Gadael"
+
+#~ msgid "Exit the program"
+#~ msgstr "Gadael y rhaglen"
+
+#~ msgid "New _window"
+#~ msgstr "Ffenestr ne_wydd"
+
+#~ msgid "New window"
+#~ msgstr "Ffenestr newydd"
+
+#~ msgid "Open a new window"
+#~ msgstr "Agor ffenestr newydd"

@@ -1,0 +1,128 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="ximian-connector-E2kOperation-(private)">
+<refmeta>
+<refentrytitle>E2kOperation (private)</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>XIMIAN-CONNECTOR Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>E2kOperation (private)</refname><refpurpose>private <link linkend="E2kOperation"><type>E2kOperation</type></link> methods</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+<link linkend="void">void</link>        (<link linkend="E2kOperationCancelFunc">*E2kOperationCancelFunc</link>)       (<link linkend="E2kOperation">E2kOperation</link> *op,
+                                             <link linkend="gpointer">gpointer</link> owner,
+                                             <link linkend="gpointer">gpointer</link> data);
+<link linkend="void">void</link>        <link linkend="e2k-operation-start">e2k_operation_start</link>             (<link linkend="E2kOperation">E2kOperation</link> *op,
+                                             <link linkend="E2kOperationCancelFunc">E2kOperationCancelFunc</link> canceller,
+                                             <link linkend="gpointer">gpointer</link> owner,
+                                             <link linkend="gpointer">gpointer</link> data);
+<link linkend="void">void</link>        <link linkend="e2k-operation-finish">e2k_operation_finish</link>            (<link linkend="E2kOperation">E2kOperation</link> *op);
+</synopsis>
+</refsynopsisdiv>
+
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+These are the <link linkend="E2kOperation"><type>E2kOperation</type></link> methods used internally by <link linkend="E2kContext"><type>E2kContext</type></link> and
+<link linkend="E2kGlobalCatalog"><type>E2kGlobalCatalog</type></link>.
+</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="E2kOperationCancelFunc"/>E2kOperationCancelFunc ()</title>
+<indexterm><primary>E2kOperationCancelFunc</primary></indexterm><programlisting><link linkend="void">void</link>        (*E2kOperationCancelFunc)       (<link linkend="E2kOperation">E2kOperation</link> *op,
+                                             <link linkend="gpointer">gpointer</link> owner,
+                                             <link linkend="gpointer">gpointer</link> data);</programlisting>
+<para>
+Passed to <link linkend="e2k-operation-start"><function>e2k_operation_start()</function></link>. This will be called if an
+<link linkend="E2kOperation"><type>E2kOperation</type></link> is cancelled.
+</para><variablelist role="params">
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara>the operation
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>owner</parameter>&nbsp;:</term>
+<listitem><simpara>the owner passed to <link linkend="e2k-operation-start"><function>e2k_operation_start()</function></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>data</parameter>&nbsp;:</term>
+<listitem><simpara>the owner data passed to <link linkend="e2k-operation-start"><function>e2k_operation_start()</function></link>
+
+
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-operation-start"/>e2k_operation_start ()</title>
+<indexterm><primary>e2k_operation_start</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_operation_start             (<link linkend="E2kOperation">E2kOperation</link> *op,
+                                             <link linkend="E2kOperationCancelFunc">E2kOperationCancelFunc</link> canceller,
+                                             <link linkend="gpointer">gpointer</link> owner,
+                                             <link linkend="gpointer">gpointer</link> data);</programlisting>
+<para>
+This starts a single cancellable operation using <parameter>op</parameter>. If <parameter>op</parameter> has
+already been cancelled, this will invoke <parameter>canceller</parameter> immediately.
+</para>
+<para>
+(If <parameter>op</parameter> is <literal>NULL</literal>, <link linkend="e2k-operation-start"><function>e2k_operation_start()</function></link> is a no-op.)</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kOperation"><type>E2kOperation</type></link>, or <literal>NULL</literal>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>canceller</parameter>&nbsp;:</term>
+<listitem><simpara> the callback to invoke if <parameter>op</parameter> is cancelled
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>owner</parameter>&nbsp;:</term>
+<listitem><simpara> object that owns the operation
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>data</parameter>&nbsp;:</term>
+<listitem><simpara> data to pass to <parameter>canceller</parameter>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-operation-finish"/>e2k_operation_finish ()</title>
+<indexterm><primary>e2k_operation_finish</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_operation_finish            (<link linkend="E2kOperation">E2kOperation</link> *op);</programlisting>
+<para>
+This finishes the current cancellable operation on <parameter>op</parameter>. Attempting
+to cancel <parameter>op</parameter> after this point will have no effect until another
+operation is started on it.
+</para>
+<para>
+(If <parameter>op</parameter> is <literal>NULL</literal>, <link linkend="e2k-operation-finish"><function>e2k_operation_finish()</function></link> is a no-op.)</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kOperation"><type>E2kOperation</type></link>, or <literal>NULL</literal>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+
+
+<refsect1>
+<title>See Also</title>
+<para>
+<link linkend="E2kOperation"><type>E2kOperation</type></link>, <link linkend="E2kContext"><type>E2kContext</type></link>, <link linkend="E2kGlobalCatalog"><type>E2kGlobalCatalog</type></link>
+</para>
+</refsect1>
+
+</refentry>

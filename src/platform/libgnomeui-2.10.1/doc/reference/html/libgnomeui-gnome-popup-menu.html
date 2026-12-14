@@ -1,0 +1,248 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>gnome-popup-menu</title><meta name="generator" content="DocBook XSL Stylesheets V1.68.1"><link rel="start" href="index.html" title="GNOME UI Library Reference Manual"><link rel="up" href="application-mgmt.html" title="Application management"><link rel="prev" href="GnomeAbout.html" title="GnomeAbout"><link rel="next" href="druids.html" title="Druids"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="ch01.html" title="GNOME UI Library (libgnomeui)"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="GnomeAbout.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="application-mgmt.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">GNOME UI Library Reference Manual</th><td><a accesskey="n" href="druids.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="libgnomeui-gnome-popup-menu"></a><div class="titlepage"></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">gnome-popup-menu</span></h2><p>gnome-popup-menu &#8212; Create and display popup and context menus.</p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+#include &lt;libgnomeui/libgnomeui.h&gt;
+
+
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libgnomeui-gnome-popup-menu.html#gnome-popup-menu-new">gnome_popup_menu_new</a>            (<a href="libgnomeui-gnome-app-helper.html#GnomeUIInfo">GnomeUIInfo</a> *uiinfo);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libgnomeui-gnome-popup-menu.html#gnome-popup-menu-new-with-accelgroup">gnome_popup_menu_new_with_accelgroup</a>
+                                            (<a href="libgnomeui-gnome-app-helper.html#GnomeUIInfo">GnomeUIInfo</a> *uiinfo,
+                                             <a
+href="../gtk/gtk-Keyboard-Accelerators.html#GtkAccelGroup"
+>GtkAccelGroup</a> *accelgroup);
+<a
+href="../gtk/gtk-Keyboard-Accelerators.html#GtkAccelGroup"
+>GtkAccelGroup</a>* <a href="libgnomeui-gnome-popup-menu.html#gnome-popup-menu-get-accel-group">gnome_popup_menu_get_accel_group</a>
+                                            (<a
+href="../gtk/GtkMenu.html"
+>GtkMenu</a> *menu);
+void        <a href="libgnomeui-gnome-popup-menu.html#gnome-popup-menu-attach">gnome_popup_menu_attach</a>         (<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a> *popup,
+                                             <a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a> *widget,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+void        <a href="libgnomeui-gnome-popup-menu.html#gnome-popup-menu-do-popup">gnome_popup_menu_do_popup</a>       (<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a> *popup,
+                                             <a
+href="../gtk/GtkMenu.html#GtkMenuPositionFunc"
+>GtkMenuPositionFunc</a> pos_func,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> pos_data,
+                                             <a
+href="../gdk/gdk-Event-Structures.html#GdkEventButton"
+>GdkEventButton</a> *event,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data,
+                                             <a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a> *for_widget);
+int         <a href="libgnomeui-gnome-popup-menu.html#gnome-popup-menu-do-popup-modal">gnome_popup_menu_do_popup_modal</a> (<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a> *popup,
+                                             <a
+href="../gtk/GtkMenu.html#GtkMenuPositionFunc"
+>GtkMenuPositionFunc</a> pos_func,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> pos_data,
+                                             <a
+href="../gdk/gdk-Event-Structures.html#GdkEventButton"
+>GdkEventButton</a> *event,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data,
+                                             <a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a> *for_widget);
+void        <a href="libgnomeui-gnome-popup-menu.html#gnome-popup-menu-append">gnome_popup_menu_append</a>         (<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a> *popup,
+                                             <a href="libgnomeui-gnome-app-helper.html#GnomeUIInfo">GnomeUIInfo</a> *uiinfo);
+void        <a href="libgnomeui-gnome-popup-menu.html#gnome-gtk-widget-add-popup-items">gnome_gtk_widget_add_popup_items</a>
+                                            (<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a> *widget,
+                                             <a href="libgnomeui-gnome-app-helper.html#GnomeUIInfo">GnomeUIInfo</a> *uiinfo,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+</pre></div><div class="refsect1" lang="en"><a name="id2625076"></a><h2>Description</h2><p>
+
+</p></div><div class="refsect1" lang="en"><a name="id2625086"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2625092"></a><h3><a name="gnome-popup-menu-new"></a>gnome_popup_menu_new ()</h3><a class="indexterm" name="id2625102"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_popup_menu_new            (<a href="libgnomeui-gnome-app-helper.html#GnomeUIInfo">GnomeUIInfo</a> *uiinfo);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_popup_menu_new</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This function behaves just like
+<a href="libgnomeui-gnome-popup-menu.html#gnome-popup-menu-new-with-accelgroup"><code class="function">gnome_popup_menu_new_with_accelgroup()</code></a>, except that it creates an
+accelgroup for you and attaches it to the menu object.  Use
+<a href="libgnomeui-gnome-popup-menu.html#gnome-popup-menu-get-accel-group"><code class="function">gnome_popup_menu_get_accel_group()</code></a> to get the accelgroup that is
+created.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>uiinfo</code></em> :</span></td><td> A <a href="libgnomeui-gnome-app-helper.html#GnomeUIInfo"><span class="type">GnomeUIInfo</span></a> array describing the new menu.
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> A menu widget.
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2625209"></a><h3><a name="gnome-popup-menu-new-with-accelgroup"></a>gnome_popup_menu_new_with_accelgroup ()</h3><a class="indexterm" name="id2625221"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_popup_menu_new_with_accelgroup
+                                            (<a href="libgnomeui-gnome-app-helper.html#GnomeUIInfo">GnomeUIInfo</a> *uiinfo,
+                                             <a
+href="../gtk/gtk-Keyboard-Accelerators.html#GtkAccelGroup"
+>GtkAccelGroup</a> *accelgroup);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_popup_menu_new_with_accelgroup</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Creates a popup menu out of the specified <em class="parameter"><code>uiinfo</code></em> array.  Use
+<a href="libgnomeui-gnome-popup-menu.html#gnome-popup-menu-do-popup"><code class="function">gnome_popup_menu_do_popup()</code></a> to pop the menu up, or attach it to a
+window with <a href="libgnomeui-gnome-popup-menu.html#gnome-popup-menu-attach"><code class="function">gnome_popup_menu_attach()</code></a>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>uiinfo</code></em> :</span></td><td> A <a href="libgnomeui-gnome-app-helper.html#GnomeUIInfo"><span class="type">GnomeUIInfo</span></a> array describing the new menu.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>accelgroup</code></em> :</span></td><td> A <a
+href="../gtk/gtk-Keyboard-Accelerators.html#GtkAccelGroup"
+><span class="type">GtkAccelGroup</span></a> describing the accelerator key structure.
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> A menu widget.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2625363"></a><h3><a name="gnome-popup-menu-get-accel-group"></a>gnome_popup_menu_get_accel_group ()</h3><a class="indexterm" name="id2625374"></a><pre class="programlisting"><a
+href="../gtk/gtk-Keyboard-Accelerators.html#GtkAccelGroup"
+>GtkAccelGroup</a>* gnome_popup_menu_get_accel_group
+                                            (<a
+href="../gtk/GtkMenu.html"
+>GtkMenu</a> *menu);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_popup_menu_get_accel_group</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This function is used to retrieve the accelgroup that was created by
+<a href="libgnomeui-gnome-popup-menu.html#gnome-popup-menu-new"><code class="function">gnome_popup_menu_new()</code></a>. If you want to specify the accelgroup that the popup
+menu accelerators use, then use <a href="libgnomeui-gnome-popup-menu.html#gnome-popup-menu-new-with-accelgroup"><code class="function">gnome_popup_menu_new_with_accelgroup()</code></a>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>menu</code></em> :</span></td><td> A menu widget.
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> The accelgroup associated with the specified <a
+href="../gtk/GtkMenu.html"
+><span class="type">GtkMenu</span></a>.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2625482"></a><h3><a name="gnome-popup-menu-attach"></a>gnome_popup_menu_attach ()</h3><a class="indexterm" name="id2625493"></a><pre class="programlisting">void        gnome_popup_menu_attach         (<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a> *popup,
+                                             <a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a> *widget,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_popup_menu_attach</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Attaches the specified popup menu to the specified widget.  The
+menu can then be activated by pressing mouse button 3 over the
+widget.  When a menu item callback is invoked, the specified
+user_data will be passed to it.
+</p><p>
+This function requires the widget to have its own window
+(i.e. GTK_WIDGET_NO_WINDOW (widget) == FALSE), This function will
+try to set the GDK_BUTTON_PRESS_MASK flag on the widget's event
+mask if it does not have it yet; if this is the case, then the
+widget must not be realized for it to work.
+</p><p>
+The popup menu can be attached to different widgets at the same
+time.  A reference count is kept on the popup menu; when all the
+widgets it is attached to are destroyed, the popup menu will be
+destroyed as well.
+</p><p>
+Under the current implementation, setting a popup menu for a NO_WINDOW
+widget and then reparenting that widget will cause Bad Things to happen.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>popup</code></em> :</span></td><td> A menu widget.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>widget</code></em> :</span></td><td> The widget to attach the popup menu to.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>user_data</code></em> :</span></td><td> Application specific data passed to the callback.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2625624"></a><h3><a name="gnome-popup-menu-do-popup"></a>gnome_popup_menu_do_popup ()</h3><a class="indexterm" name="id2625636"></a><pre class="programlisting">void        gnome_popup_menu_do_popup       (<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a> *popup,
+                                             <a
+href="../gtk/GtkMenu.html#GtkMenuPositionFunc"
+>GtkMenuPositionFunc</a> pos_func,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> pos_data,
+                                             <a
+href="../gdk/gdk-Event-Structures.html#GdkEventButton"
+>GdkEventButton</a> *event,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data,
+                                             <a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a> *for_widget);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_popup_menu_do_popup</code> is deprecated and should not be used in newly-written code.</p></div><p>
+You can use this function to pop up a menu.  When a menu item
+callback is invoked, the specified user_data will be passed to it.
+</p><p>
+The pos_func and pos_data parameters are the same as for
+<a
+href="../gtk/GtkMenu.html#gtk-menu-popup"
+><code class="function">gtk_menu_popup()</code></a>, i.e. you can use them to specify a function to
+position the menu explicitly.  If you want the default position
+(near the mouse), pass NULL for these parameters.
+</p><p>
+The event parameter is needed to figure out the mouse button that
+activated the menu and the time at which this happened.  If you
+pass in NULL, then no button and the current time will be used as
+defaults.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>popup</code></em> :</span></td><td> A menu widget.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>pos_func</code></em> :</span></td><td> A user supplied function to position the menu or <code class="literal">NULL</code>.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>pos_data</code></em> :</span></td><td> User supplied data to pass to <em class="parameter"><code>pos_func</code></em>.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>event</code></em> :</span></td><td> A <a
+href="../gdk/gdk-Event-Structures.html#GdkEventButton"
+><span class="type">GdkEventButton</span></a> structure containing the event that triggered the
+menu (or <code class="literal">NULL</code>).
+</td></tr><tr><td><span class="term"><em class="parameter"><code>user_data</code></em> :</span></td><td> Application specific data passed to the menu callback.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>for_widget</code></em> :</span></td><td> The widget for which the popup was triggered.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2625862"></a><h3><a name="gnome-popup-menu-do-popup-modal"></a>gnome_popup_menu_do_popup_modal ()</h3><a class="indexterm" name="id2625874"></a><pre class="programlisting">int         gnome_popup_menu_do_popup_modal (<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a> *popup,
+                                             <a
+href="../gtk/GtkMenu.html#GtkMenuPositionFunc"
+>GtkMenuPositionFunc</a> pos_func,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> pos_data,
+                                             <a
+href="../gdk/gdk-Event-Structures.html#GdkEventButton"
+>GdkEventButton</a> *event,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data,
+                                             <a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a> *for_widget);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_popup_menu_do_popup_modal</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Same as <code class="function">gnome_popup_do_modal()</code>, but runs the popup menu modally.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>popup</code></em> :</span></td><td> A menu widget.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>pos_func</code></em> :</span></td><td> A user supplied function to position the menu or <code class="literal">NULL</code>.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>pos_data</code></em> :</span></td><td> User supplied data to pass to <em class="parameter"><code>pos_func</code></em>.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>event</code></em> :</span></td><td> A <a
+href="../gdk/gdk-Event-Structures.html#GdkEventButton"
+><span class="type">GdkEventButton</span></a> structure containing the event that triggered the
+menu (or <code class="literal">NULL</code>).
+</td></tr><tr><td><span class="term"><em class="parameter"><code>user_data</code></em> :</span></td><td> Application specific data passed to the menu callback.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>for_widget</code></em> :</span></td><td> The widget for which the popup was triggered.
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> The index of the selected item or -1 if no item selected.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2626097"></a><h3><a name="gnome-popup-menu-append"></a>gnome_popup_menu_append ()</h3><a class="indexterm" name="id2626108"></a><pre class="programlisting">void        gnome_popup_menu_append         (<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a> *popup,
+                                             <a href="libgnomeui-gnome-app-helper.html#GnomeUIInfo">GnomeUIInfo</a> *uiinfo);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_popup_menu_append</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Appends the menu items in <em class="parameter"><code>uiinfo</code></em> the <em class="parameter"><code>popup</code></em> menu.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>popup</code></em> :</span></td><td> An existing popup menu.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>uiinfo</code></em> :</span></td><td> A <a href="libgnomeui-gnome-app-helper.html#GnomeUIInfo"><span class="type">GnomeUIInfo</span></a> array describing new menu elements.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2626212"></a><h3><a name="gnome-gtk-widget-add-popup-items"></a>gnome_gtk_widget_add_popup_items ()</h3><a class="indexterm" name="id2626223"></a><pre class="programlisting">void        gnome_gtk_widget_add_popup_items
+                                            (<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a> *widget,
+                                             <a href="libgnomeui-gnome-app-helper.html#GnomeUIInfo">GnomeUIInfo</a> *uiinfo,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_gtk_widget_add_popup_items</code> is deprecated and should not be used in newly-written code.</p></div><p>
+This creates a new popup menu for <em class="parameter"><code>widget</code></em> if none exists, and then adds the
+items in <em class="parameter"><code>uiinfo</code></em> to the popup menu of <em class="parameter"><code>widget</code></em>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>widget</code></em> :</span></td><td> The widget to append popup menu items for.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>uiinfo</code></em> :</span></td><td> A <a href="libgnomeui-gnome-app-helper.html#GnomeUIInfo"><span class="type">GnomeUIInfo</span></a> array describing new menu elements.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>user_data</code></em> :</span></td><td> The user_data to pass to the callbacks for the menu items.
+</td></tr></tbody></table></div></div></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="GnomeAbout.html"><b>&lt;&lt; GnomeAbout</b></a></td><td align="right"><a accesskey="n" href="druids.html"><b>Druids &gt;&gt;</b></a></td></tr></table></body></html>

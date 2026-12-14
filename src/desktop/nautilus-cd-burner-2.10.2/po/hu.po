@@ -1,0 +1,597 @@
+# Hungarian translation of nautilus-cd-burner.
+# Copyright (C) 2003, 2004, 2005 Free Software Foundation, Inc.
+# This file is distributed under the same license as the nautilus-cd-burner package.
+# Andras Timar <timar@gnome.hu>, 2003, 2004.
+# Laszlo Dvornik <dvornik@gnome.hu>, 2004, 2005.
+# Gabor Kelemen <kelemeng@gnome.hu>, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: nautilus-cd-burner\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-06-14 13:05+0000\n"
+"PO-Revision-Date: 2005-06-14 23:30+0200\n"
+"Last-Translator: Gabor Kelemen <kelemeng@gnome.hu>\n"
+"Language-Team: Hungarian <gnome@gnome.hu>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../burn-extension.c:64
+msgid "Unable to launch the cd burner application"
+msgstr "Nem lehet betölteni a CD-író alkalmazást"
+
+#: ../burn-extension.c:66
+msgid "Can't launch cd burner"
+msgstr "Nem lehet betölteni a CD-írót"
+
+#: ../burn-extension.c:150 ../burn-extension.c:177
+msgid "_Write to Disc..."
+msgstr "Lemezre í_rás..."
+
+#: ../burn-extension.c:151
+msgid "Write disc image to a CD or DVD disc"
+msgstr "Lemezkép felírása CD- vagy DVD-lemezre"
+
+#: ../burn-extension.c:178 ../burn-extension.c:207
+msgid "Write contents to a CD or DVD disc"
+msgstr "Tartalom felírása CD- vagy DVD-lemezre"
+
+#: ../burn-extension.c:206 ../cdburn.glade.h:14
+msgid "Write to Disc"
+msgstr "Lemezre írás"
+
+#: ../nautilus-burn-drive-selection.c:176
+msgid "Unnamed CDROM"
+msgstr "Névtelen CD-ROM"
+
+#: ../nautilus-burn-drive.c:1225
+#, c-format
+msgid "Unnamed SCSI Drive (%s)"
+msgstr "Névtelen SCSI-meghajtó (%s)"
+
+#: ../nautilus-burn-drive.c:1794
+msgid "File image"
+msgstr "Lemezképfájl"
+
+#. This fits the "open64" and "open"-like messages
+#: ../nautilus-burn-recorder.c:396
+msgid "The recorder could not be accessed"
+msgstr "A CD-író nem érhető el"
+
+#: ../nautilus-burn-recorder.c:399
+msgid "Not enough space available on the disc"
+msgstr "Nincs elég hely a lemezen"
+
+#: ../nautilus-burn-recorder.c:402 ../nautilus-burn-recorder.c:405
+#: ../nautilus-burn-recorder.c:471
+msgid "The files selected did not fit on the CD"
+msgstr "A kijelölt fájlok nem férnek rá a CD-re"
+
+#: ../nautilus-burn-recorder.c:413
+msgid "Unhandled error, aborting"
+msgstr "Kezeletlen hiba, megszakítás"
+
+#: ../nautilus-burn-recorder.c:458
+msgid "The CD has already been recorded"
+msgstr "A CD már meg lett írva"
+
+#: ../nautilus-burn-recorder.c:475
+msgid ""
+"All audio files must be stereo, 16-bit digital audio with 44100Hz samples"
+msgstr ""
+"A zenei fájloknak sztereó, 16 bites digitális hangfájloknak kell lenniük "
+"44100 Hz-es mintavételezéssel"
+
+#: ../nautilus-burn-recorder.c:489
+msgid ""
+"The system is too slow to write the CD at this speed. Try a lower speed."
+msgstr ""
+"A rendszer túl lassú a CD ezen sebességgel való írásához. Próbálja meg "
+"alacsonyabb sebességgel."
+
+#: ../nautilus-burn-recorder.c:655
+msgid "You can only burn 99 tracks on one disc"
+msgstr "Egy lemezre legfeljebb 99 sávot írhat fel"
+
+#: ../nautilus-burn-recorder.c:660 ../nautilus-cd-burner.c:849
+msgid "Burning CD"
+msgstr "CD-írás"
+
+#: ../nautilus-burn-recorder.c:1040
+msgid "Blanking CD"
+msgstr "CD törlése"
+
+#: ../cdburn.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: ../cdburn.glade.h:2
+msgid "<b>After Writing</b>"
+msgstr "<b>Írás után</b>"
+
+#: ../cdburn.glade.h:3
+msgid "<b>Information</b>"
+msgstr "<b>Információ</b>"
+
+#: ../cdburn.glade.h:4
+msgid "<b>Write Options</b>"
+msgstr "<b>Írás beállításai</b>"
+
+#: ../cdburn.glade.h:5
+msgid "<big><b>Writing files to disc progress</b></big>"
+msgstr "<big><b>Fájlok lemezre írása folyamatjelző</b></big>"
+
+#: ../cdburn.glade.h:6
+msgid "<i>Initializing...</i>"
+msgstr "<i>Inicializálás...</i>"
+
+#: ../cdburn.glade.h:7
+msgid "Data size:"
+msgstr "Adatméret:"
+
+#: ../cdburn.glade.h:8
+msgid "Disc _name:"
+msgstr "Lemez _neve:"
+
+#: ../cdburn.glade.h:9
+msgid "E_ject disc"
+msgstr "Le_mez kiadása"
+
+#: ../cdburn.glade.h:10
+msgid "Label to identify disc"
+msgstr "A lemezt azonosító címke"
+
+#: ../cdburn.glade.h:11
+msgid "Select the speed to use for the write"
+msgstr "Írási sebesség kiválasztása"
+
+#: ../cdburn.glade.h:12
+msgid ""
+"Selected files are to be written to a CD or DVD disc. This operation may "
+"take a long time, depending on data size and write speed."
+msgstr ""
+"A kijelölt fájlok CD-lemezre íródnak. Ez a művelet az adatmérettől és az "
+"írási sebességtől függően hosszú ideig eltarthat."
+
+#: ../cdburn.glade.h:13
+msgid "Write _speed:"
+msgstr "Írási _sebesség:"
+
+#: ../cdburn.glade.h:15
+msgid "Writing Files to Disc Progress"
+msgstr "Fájlok lemezre írása folyamatjelző"
+
+#: ../cdburn.glade.h:16
+msgid "_Dummy write"
+msgstr "Szi_mulációs írás"
+
+#: ../cdburn.glade.h:17
+msgid "_Reuse these files for another disc"
+msgstr "Fájlok újrafelhasználása _másik lemezhez"
+
+#: ../cdburn.glade.h:18
+msgid "_Write"
+msgstr "Í_rás"
+
+#: ../cdburn.glade.h:19
+msgid "_Write disc to:"
+msgstr "Lemezre í_rás:"
+
+#: ../make-iso.c:111 ../make-iso.c:813
+msgid "The operation was cancelled by the user."
+msgstr "A felhasználó megszakította a műveletet."
+
+#: ../make-iso.c:294
+msgid "Disable Microsoft Windows compatibility?"
+msgstr "Tiltja a Microsoft Windows kompatibilitást?"
+
+#: ../make-iso.c:296
+msgid ""
+"Some files don't have a suitable name for a Windows-compatible CD.\n"
+"Do you want to continue with Windows compatibility disabled?"
+msgstr ""
+"Néhány fájl neve nem megfelelő Windows-kompatibilis CD készítéséhez.\n"
+"Folytatja a Windows kompatibilitás kikapcsolásával?"
+
+#: ../make-iso.c:297
+msgid "Windows compatibility"
+msgstr "Windows kompatibilitás"
+
+#: ../make-iso.c:586 ../make-iso.c:596
+msgid "Incorrectly encoded string."
+msgstr "Hibás kódolású karakterlánc."
+
+#: ../make-iso.c:605
+msgid "There is no space left on the device."
+msgstr "Nincs több hely az eszközön."
+
+#: ../make-iso.c:615
+msgid "File too large for filesystem."
+msgstr "A fájl túl nagy a fájlrendszernek."
+
+#: ../make-iso.c:701
+msgid "The label for the image is too long."
+msgstr "A kép címkéje túl hosszú."
+
+#: ../make-iso.c:718
+#, c-format
+msgid "Unable to create temporary directory: %s."
+msgstr "Nem lehet átmeneti könyvtárat létrehozni: %s."
+
+#: ../make-iso.c:733
+#, c-format
+msgid "Unable to create temporary file: %s."
+msgstr "Nem lehet átmeneti fájlt létrehozni: %s."
+
+#: ../make-iso.c:749
+msgid "There are no files to write to disc."
+msgstr "Nincs fájl kiválasztva a lemezre íráshoz."
+
+#: ../make-iso.c:795
+#, c-format
+msgid "Could not run sub process: %s."
+msgstr "Nem sikerült futtatni az alfolyamatot: %s."
+
+#: ../make-iso.c:834
+#, c-format
+msgid ""
+"The selected location does not have enough space to store the disc image (%"
+"ld MiB needed)."
+msgstr ""
+"A kijelölt helyen nincs elég szabad terület a lemezkép tárolásához (%ld MiB "
+"szükséges)."
+
+#: ../make-iso.c:873
+msgid "Creating CD image"
+msgstr "CD-lemezkép készítése"
+
+#: ../make-iso.c:889
+#, c-format
+msgid "Command failed: %s"
+msgstr "Parancs sikertelen: %s"
+
+#: ../make-iso.c:940
+msgid "Unknown error"
+msgstr "Ismeretlen hiba"
+
+#: ../make-iso.c:983
+msgid " (invalid Unicode)"
+msgstr " (érvénytelen Unicode)"
+
+#: ../make-iso.c:1071
+msgid "Not a valid CD image."
+msgstr "Érvénytelen CD-lemezkép."
+
+#: ../nautilus-cd-burner.c:251
+msgid "Preparing to write CD"
+msgstr "Felkészülés a CD-írásra"
+
+#: ../nautilus-cd-burner.c:253
+msgid "Preparing to write DVD"
+msgstr "Felkészülés a DVD-írásra"
+
+#: ../nautilus-cd-burner.c:258
+msgid "Writing CD"
+msgstr "CD írása"
+
+#: ../nautilus-cd-burner.c:260
+msgid "Writing DVD"
+msgstr "DVD írása"
+
+#: ../nautilus-cd-burner.c:265
+msgid "Fixating CD"
+msgstr "CD fixálása"
+
+#: ../nautilus-cd-burner.c:267
+msgid "Fixating DVD"
+msgstr "DVD fixálása"
+
+#: ../nautilus-cd-burner.c:272
+msgid "Erasing CD"
+msgstr "CD törlése"
+
+#: ../nautilus-cd-burner.c:274
+msgid "Erasing DVD"
+msgstr "DVD törlése"
+
+#: ../nautilus-cd-burner.c:305
+msgid "Please make sure another application is not using the drive."
+msgstr "Győződjön meg róla, hogy másik alkalmazás nem használja a meghajtót."
+
+#: ../nautilus-cd-burner.c:306
+msgid "Drive is busy"
+msgstr "A meghajtó foglalt"
+
+#: ../nautilus-cd-burner.c:308
+#, c-format
+msgid ""
+"Please put a rewritable or blank disc, with at least %d MiB free, into the "
+"drive."
+msgstr ""
+"Helyezzen be egy legalább %d MiB szabad hellyel rendelkező újraírható vagy "
+"üres lemezt a meghajtóba."
+
+#: ../nautilus-cd-burner.c:310
+msgid "Insert rewritable or blank disc"
+msgstr "Újraírható vagy üres lemez behelyezése"
+
+#: ../nautilus-cd-burner.c:312
+#, c-format
+msgid "Please put a blank disc, with at least %d MiB free, into the drive."
+msgstr ""
+"Helyezzen be egy legalább %d MiB szabad hellyel rendelkező üres lemezt a "
+"meghajtóba."
+
+#: ../nautilus-cd-burner.c:314
+msgid "Insert blank disc"
+msgstr "Üres lemez behelyezése"
+
+#: ../nautilus-cd-burner.c:316
+#, c-format
+msgid ""
+"Please replace the disc in the drive with a rewritable or blank disc, with "
+"at least %d MiB free."
+msgstr ""
+"Cserélje ki a meghajtóban található lemezt egy legalább %d MiB szabad "
+"hellyel rendelkező újraírható vagy üres lemezre."
+
+#: ../nautilus-cd-burner.c:318
+msgid "Reload rewritable or blank disc"
+msgstr "Újraírható vagy üres lemez frissítése"
+
+#: ../nautilus-cd-burner.c:320
+#, c-format
+msgid ""
+"Please replace the disc in the drive with a blank disc, with at least %d MiB "
+"free."
+msgstr ""
+"Cserélje ki a meghajtóban található lemezt egy legalább %d MiB szabad "
+"hellyel rendelkező üres lemezre."
+
+#: ../nautilus-cd-burner.c:322
+msgid "Reload blank disc"
+msgstr "Üres lemez frissítése"
+
+#: ../nautilus-cd-burner.c:330
+msgid "Retry disc"
+msgstr "Lemez újrapróbálása"
+
+#: ../nautilus-cd-burner.c:368
+msgid "The inserted disc was already written to."
+msgstr "A behelyezett lemez már meg lett írva."
+
+#: ../nautilus-cd-burner.c:369
+msgid "Do you want to insert another disc, or erase this one?"
+msgstr "Másik lemezt helyez be vagy törli ezt a lemezt?"
+
+#: ../nautilus-cd-burner.c:371
+msgid "Insert another disc"
+msgstr "Másik lemez behelyezése"
+
+#: ../nautilus-cd-burner.c:372
+msgid "Erase this disc"
+msgstr "Lemez törlése"
+
+#: ../nautilus-cd-burner.c:394
+msgid "Disc writing error details"
+msgstr "A lemezírás hibájának részletei"
+
+#: ../nautilus-cd-burner.c:400
+msgid "Detailed error output from cdrecord:"
+msgstr "Részletes hibakimenet a cdrecord programtól:"
+
+#: ../nautilus-cd-burner.c:441
+#, c-format
+msgid ""
+"There was an error writing to the CD:\n"
+"%s"
+msgstr ""
+"Hiba történt a CD-re írás közben:\n"
+"%s"
+
+#: ../nautilus-cd-burner.c:442
+msgid "There was an error writing to the CD"
+msgstr "Hiba történt a CD-re írás közben"
+
+#: ../nautilus-cd-burner.c:443
+msgid "Error writing to CD"
+msgstr "Hiba a CD-írás közben"
+
+#: ../nautilus-cd-burner.c:449
+msgid "_Details"
+msgstr "_Részletek"
+
+#: ../nautilus-cd-burner.c:580
+#, c-format
+msgid "A file named \"%s\" already exists.  Do you want to overwrite it?"
+msgstr "\"%s\" nevű fájl már létezik.  Felülírja?"
+
+#: ../nautilus-cd-burner.c:582
+msgid "Overwrite existing file?"
+msgstr "Felülírja a létező fájlt?"
+
+#: ../nautilus-cd-burner.c:591
+msgid "_Overwrite"
+msgstr "_Felülírás"
+
+#: ../nautilus-cd-burner.c:610
+msgid "Choose a filename for the cdrom image"
+msgstr "Adja meg a CD-lemezképfájl nevét"
+
+#: ../nautilus-cd-burner.c:803
+#, c-format
+msgid "You do not have permissions to overwrite that file (%s)."
+msgstr "Nincs jogosultsága a fájl (%s) felülírásához."
+
+#: ../nautilus-cd-burner.c:804 ../nautilus-cd-burner.c:817
+#: ../nautilus-cd-burner.c:894
+msgid "File image creation failed"
+msgstr "Fájlkép létrehozása sikertelen"
+
+#: ../nautilus-cd-burner.c:816
+#, c-format
+msgid "You do not have permissions to create that file (%s)."
+msgstr "Nincs jogosultsága a fájl (%s) létrehozásához."
+
+#: ../nautilus-cd-burner.c:903
+#, c-format
+msgid "Completed writing %s"
+msgstr "%s írása kész"
+
+#: ../nautilus-cd-burner.c:968
+msgid "Complete"
+msgstr "Kész"
+
+#: ../nautilus-cd-burner.c:1029
+msgid "Maximum possible"
+msgstr "Lehető legnagyobb"
+
+#: ../nautilus-cd-burner.c:1115
+#, c-format
+msgid "%d MiB"
+msgstr "%d MiB"
+
+#.
+#. translators: see strftime man page for meaning of %b, %d and %Y
+#. the maximum length for this field is 32 bytes
+#.
+#: ../nautilus-cd-burner.c:1143
+msgid "Personal Data, %b %d, %Y"
+msgstr "Személyes adatok, %Y. %b. %e."
+
+#: ../nautilus-cd-burner.c:1178
+msgid "Interrupt writing files to disc?"
+msgstr "Megszakítja a fájlok lemezre írását?"
+
+#: ../nautilus-cd-burner.c:1179
+msgid ""
+"Are you sure you want to interrupt the disc write operation? Some optical "
+"media drives may require that you restart the computer to get them working "
+"again."
+msgstr ""
+"Biztosan megszakítja a lemezírási műveletet?\n"
+"Bizonyos optikai meghajtók csak a számítógép újraindítása után működnek "
+"ismét."
+
+#: ../nautilus-cd-burner.c:1185 ../nautilus-cd-burner.c:1334
+msgid "Continue"
+msgstr "Folytatás"
+
+#: ../nautilus-cd-burner.c:1186
+msgid "Interrupt"
+msgstr "Megszakítás"
+
+#: ../nautilus-cd-burner.c:1240
+#, c-format
+msgid "There was a problem displaying the help contents: %s."
+msgstr "Hiba történt a súgó tartalmának megjelenítése közben: %s."
+
+#: ../nautilus-cd-burner.c:1241
+msgid "Cannot display help"
+msgstr "Nem lehet megjeleníteni a súgót"
+
+#: ../nautilus-cd-burner.c:1280
+msgid "Too many parameters"
+msgstr "Túl sok paraméter"
+
+#: ../nautilus-cd-burner.c:1281
+msgid "Too many parameters were passed to the application."
+msgstr "Túl sok paraméter lett átadva az alkalmazásnak."
+
+#: ../nautilus-cd-burner.c:1306
+#, c-format
+msgid "The file '%s' is not a valid CD image."
+msgstr "A(z) '%s' fájl nem érvényes CD-lemezkép."
+
+#: ../nautilus-cd-burner.c:1329
+msgid "Create disc containing only CD images?"
+msgstr "Létrehoz csak CD-lemezképekből álló lemezt?"
+
+#: ../nautilus-cd-burner.c:1330
+msgid ""
+"It appears that the disc, when created, will contain only CD images.  Do you "
+"want to continue and write those to the disc?"
+msgstr ""
+"Úgy tűnik, hogy a lemez, ha létre lesz hozva, csak CD-lemezképeket fog "
+"tartalmazni.  Folytatja és kiírja ezeket a lemezre?"
+
+#: ../nautilus-cd-burner.c:1348
+#, c-format
+msgid ""
+"The file '%s' is unreadable.  Do you wish to skip this file and continue?"
+msgstr "A(z) '%s' fájl olvashatatlan.  Kihagyja ezt a fájlt és folytatja?"
+
+#: ../nautilus-cd-burner.c:1351
+msgid "Skip unreadable file?"
+msgstr "Kihagyja az olvashatatlan fájlt?"
+
+#: ../nautilus-cd-burner.c:1356
+msgid "Skip"
+msgstr "Kihagyás"
+
+#: ../nautilus-cd-burner.c:1356
+msgid "Skip All"
+msgstr "Mindet kihagyja"
+
+#: ../nautilus-cd-burner.c:1377
+msgid "No files selected"
+msgstr "Nincs fájl kiválasztva"
+
+#: ../nautilus-cd-burner.c:1378
+msgid ""
+"You need to copy the files you want to write to disc to the CD/DVD Creator "
+"window. Would you like to open it now?"
+msgstr ""
+"A lemezre felírni kívánt fájlokat a CD/DVD-készítő ablakba kell másolnia. "
+"Meg szeretné nyitni most?"
+
+#: ../nautilus-cd-burner.c:1381
+msgid "Open CD/DVD Creator"
+msgstr "CD/DVD-készítő megnyitása"
+
+#: ../ncb.schemas.in.h:1
+msgid "Default burn speed"
+msgstr "Alapértelmezett írási sebesség"
+
+#: ../ncb.schemas.in.h:2
+msgid "Default speed at which the media will be written."
+msgstr "Alapértelmezett sebesség, amellyel a CD-írás történni fog."
+
+#: ../ncb.schemas.in.h:3
+msgid "Directory for the temporary ISO images"
+msgstr "Átmeneti ISO-lemezképek könyvtára"
+
+#: ../ncb.schemas.in.h:4
+msgid ""
+"Directory used for the temporary ISO images, leave blank to use the default "
+"system temporary directory."
+msgstr ""
+"Átmeneti ISO-lemezképekhez használt könyvár, a rendszer alapértelmezett "
+"átmeneti könyvtárának használatához hagyja üresen."
+
+#: ../ncb.schemas.in.h:5
+msgid "Enable Burnproof option"
+msgstr "Burnproof-opció engedélyezése"
+
+#: ../ncb.schemas.in.h:6
+msgid "Enable debug"
+msgstr "Hibakeresés engedélyezése"
+
+#: ../ncb.schemas.in.h:7
+msgid "Enable overburn"
+msgstr "Túlírás engedélyezése"
+
+#: ../ncb.schemas.in.h:8
+msgid "Whether to allow the data to exceed the size of the physical medium."
+msgstr ""
+"Engedélyezze-e, hogy az adatméret meghaladhassa a fizikai adathordozó "
+"méretét."
+
+#: ../ncb.schemas.in.h:9
+msgid "Whether to enable the debugging for CD Recording."
+msgstr "Engedélyezze-e a hibakeresést CD-íráskor."
+
+#: ../ncb.schemas.in.h:10
+msgid "Whether to use the Burnproof option available on some recorders."
+msgstr "Használja-e a néhány írónál elérhető Burnproof-opciót."

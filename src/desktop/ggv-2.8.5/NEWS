@@ -1,0 +1,11 @@
+GGV 2.8.5 - June 5 2005 - Muse
+==============================
+- Use correct page orientation - Muktha  <muktha.narayan@wipro.com>
+- Add application/x-gzpostscript to MimeType
+- Update maintainer info
+
+Thanks to the translators: 
+Rostislav Raikov, Vladimir Petkov (bg), Miloslav Trmac (cs), 
+Miloslav Trmac (cz), Adam Weinberger (en_CA), Kostas Papadimas (el),
+Ivar Smolin (et), Ankit Patel (gu), Tino Meinen (nl), Steve Murphy (rw),
+Erçin EKER (tr), Clytie Siddall (vi), Adi Attar (xh)

@@ -1,0 +1,241 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>GnomePixmapEntry</title><meta name="generator" content="DocBook XSL Stylesheets V1.68.1"><link rel="start" href="index.html" title="GNOME UI Library Reference Manual"><link rel="up" href="fixme.html" title="Miscellaneous Widgets"><link rel="prev" href="GnomePixmap.html" title="GnomePixmap"><link rel="next" href="GnomeScores.html" title="GnomeScores"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="ch01.html" title="GNOME UI Library (libgnomeui)"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="GnomePixmap.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="fixme.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">GNOME UI Library Reference Manual</th><td><a accesskey="n" href="GnomeScores.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="GnomePixmapEntry"></a><div class="titlepage"></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">GnomePixmapEntry</span></h2><p>GnomePixmapEntry &#8212; </p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+#include &lt;libgnomeui/libgnomeui.h&gt;
+
+
+            <a href="GnomePixmapEntry.html#GnomePixmapEntry-struct">GnomePixmapEntry</a>;
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="GnomePixmapEntry.html#gnome-pixmap-entry-new">gnome_pixmap_entry_new</a>          (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *history_id,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *browse_dialog_title,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> do_preview);
+void        <a href="GnomePixmapEntry.html#gnome-pixmap-entry-construct">gnome_pixmap_entry_construct</a>    (<a href="GnomePixmapEntry.html" title="GnomePixmapEntry">GnomePixmapEntry</a> *pentry,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *history_id,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *browse_dialog_title,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> do_preview);
+void        <a href="GnomePixmapEntry.html#gnome-pixmap-entry-set-pixmap-subdir">gnome_pixmap_entry_set_pixmap_subdir</a>
+                                            (<a href="GnomePixmapEntry.html" title="GnomePixmapEntry">GnomePixmapEntry</a> *pentry,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *subdir);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="GnomePixmapEntry.html#gnome-pixmap-entry-gnome-file-entry">gnome_pixmap_entry_gnome_file_entry</a>
+                                            (<a href="GnomePixmapEntry.html" title="GnomePixmapEntry">GnomePixmapEntry</a> *pentry);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="GnomePixmapEntry.html#gnome-pixmap-entry-gnome-entry">gnome_pixmap_entry_gnome_entry</a>  (<a href="GnomePixmapEntry.html" title="GnomePixmapEntry">GnomePixmapEntry</a> *pentry);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="GnomePixmapEntry.html#gnome-pixmap-entry-gtk-entry">gnome_pixmap_entry_gtk_entry</a>    (<a href="GnomePixmapEntry.html" title="GnomePixmapEntry">GnomePixmapEntry</a> *pentry);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="GnomePixmapEntry.html#gnome-pixmap-entry-scrolled-window">gnome_pixmap_entry_scrolled_window</a>
+                                            (<a href="GnomePixmapEntry.html" title="GnomePixmapEntry">GnomePixmapEntry</a> *pentry);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="GnomePixmapEntry.html#gnome-pixmap-entry-preview-widget">gnome_pixmap_entry_preview_widget</a>
+                                            (<a href="GnomePixmapEntry.html" title="GnomePixmapEntry">GnomePixmapEntry</a> *pentry);
+void        <a href="GnomePixmapEntry.html#gnome-pixmap-entry-set-preview">gnome_pixmap_entry_set_preview</a>  (<a href="GnomePixmapEntry.html" title="GnomePixmapEntry">GnomePixmapEntry</a> *pentry,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> do_preview);
+void        <a href="GnomePixmapEntry.html#gnome-pixmap-entry-set-preview-size">gnome_pixmap_entry_set_preview_size</a>
+                                            (<a href="GnomePixmapEntry.html" title="GnomePixmapEntry">GnomePixmapEntry</a> *pentry,
+                                             <a
+href="../glib/glib-Basic-Types.html#gint"
+>gint</a> preview_w,
+                                             <a
+href="../glib/glib-Basic-Types.html#gint"
+>gint</a> preview_h);
+<a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a>*      <a href="GnomePixmapEntry.html#gnome-pixmap-entry-get-filename">gnome_pixmap_entry_get_filename</a> (<a href="GnomePixmapEntry.html" title="GnomePixmapEntry">GnomePixmapEntry</a> *pentry);
+
+
+</pre></div><div class="refsect1" lang="en"><a name="id2715591"></a><h2>Object Hierarchy</h2><pre class="synopsis">
+
+  <a
+href="../gobject/gobject-The-Base-Object-Type.html#GObject"
+>GObject</a>
+   +----<a
+href="../gtk/GtkObject.html"
+>GtkObject</a>
+         +----<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>
+               +----<a
+href="../gtk/GtkContainer.html"
+>GtkContainer</a>
+                     +----<a
+href="../gtk/GtkBox.html"
+>GtkBox</a>
+                           +----<a
+href="../gtk/GtkVBox.html"
+>GtkVBox</a>
+                                 +----<a href="GnomeFileEntry.html" title="GnomeFileEntry">GnomeFileEntry</a>
+                                       +----GnomePixmapEntry
+</pre></div><div class="refsect1" lang="en"><a name="id2715655"></a><h2>Implemented Interfaces</h2><p>
+GnomePixmapEntry implements
+ AtkImplementorIface and  <a
+href="../gtk/GtkEditable.html"
+>GtkEditable</a>.</p></div><div class="refsect1" lang="en"><a name="id2715680"></a><h2>Properties</h2><pre class="synopsis">
+
+  "<a href="GnomePixmapEntry.html#GnomePixmapEntry--do-preview">do-preview</a>"           <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>              : Read / Write
+</pre></div><div class="refsect1" lang="en"><a name="id2715709"></a><h2>Description</h2><p>
+
+</p></div><div class="refsect1" lang="en"><a name="id2715719"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2715725"></a><h3><a name="GnomePixmapEntry-struct"></a>GnomePixmapEntry</h3><a class="indexterm" name="id2715736"></a><pre class="programlisting">typedef struct _GnomePixmapEntry GnomePixmapEntry;</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GnomePixmapEntry</code> is deprecated and should not be used in newly-written code.</p></div><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2715764"></a><h3><a name="gnome-pixmap-entry-new"></a>gnome_pixmap_entry_new ()</h3><a class="indexterm" name="id2715775"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_pixmap_entry_new          (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *history_id,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *browse_dialog_title,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> do_preview);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_pixmap_entry_new</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Creates a new pixmap entry widget, if do_preview is false,
+there is no preview, the files are not loaded and thus are not
+checked to be real image files.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>history_id</code></em> :</span></td><td> The id given to <a href="GnomeEntry.html#gnome-entry-new"><span class="type">gnome_entry_new</span></a>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>browse_dialog_title</code></em> :</span></td><td> Title of the browse dialog
+</td></tr><tr><td><span class="term"><em class="parameter"><code>do_preview</code></em> :</span></td><td> boolean
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> New GnomePixmapEntry object.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2715903"></a><h3><a name="gnome-pixmap-entry-construct"></a>gnome_pixmap_entry_construct ()</h3><a class="indexterm" name="id2715914"></a><pre class="programlisting">void        gnome_pixmap_entry_construct    (<a href="GnomePixmapEntry.html" title="GnomePixmapEntry">GnomePixmapEntry</a> *pentry,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *history_id,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *browse_dialog_title,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> do_preview);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_pixmap_entry_construct</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Constructs the <em class="parameter"><code>pentry</code></em> object.  If do_preview is <code class="literal">FALSE</code>,
+there is no preview, the files are not loaded and thus are not
+checked to be real image files.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>pentry</code></em> :</span></td><td> A <a href="GnomePixmapEntry.html" title="GnomePixmapEntry"><span class="type">GnomePixmapEntry</span></a> object to construct
+</td></tr><tr><td><span class="term"><em class="parameter"><code>history_id</code></em> :</span></td><td> The id given to <a href="GnomeEntry.html#gnome-entry-new"><span class="type">gnome_entry_new</span></a>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>browse_dialog_title</code></em> :</span></td><td> Title of the browse dialog
+</td></tr><tr><td><span class="term"><em class="parameter"><code>do_preview</code></em> :</span></td><td> <code class="literal">TRUE</code> if preview is desired, <code class="literal">FALSE</code> if not.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2716086"></a><h3><a name="gnome-pixmap-entry-set-pixmap-subdir"></a>gnome_pixmap_entry_set_pixmap_subdir ()</h3><a class="indexterm" name="id2716097"></a><pre class="programlisting">void        gnome_pixmap_entry_set_pixmap_subdir
+                                            (<a href="GnomePixmapEntry.html" title="GnomePixmapEntry">GnomePixmapEntry</a> *pentry,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *subdir);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_pixmap_entry_set_pixmap_subdir</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Sets the default path for the file entry. The new
+subdirectory should be specified relative to the default GNOME
+pixmap directory.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>pentry</code></em> :</span></td><td> Pointer to GnomePixmapEntry widget
+</td></tr><tr><td><span class="term"><em class="parameter"><code>subdir</code></em> :</span></td><td> Subdirectory
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2716186"></a><h3><a name="gnome-pixmap-entry-gnome-file-entry"></a>gnome_pixmap_entry_gnome_file_entry ()</h3><a class="indexterm" name="id2716198"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_pixmap_entry_gnome_file_entry
+                                            (<a href="GnomePixmapEntry.html" title="GnomePixmapEntry">GnomePixmapEntry</a> *pentry);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_pixmap_entry_gnome_file_entry</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Get the <a href="GnomeFileEntry.html" title="GnomeFileEntry"><span class="type">GnomeFileEntry</span></a> component of the
+GnomePixmapEntry widget for lower-level manipulation.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>pentry</code></em> :</span></td><td> Pointer to GnomePixmapEntry widget
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> <a href="GnomeFileEntry.html" title="GnomeFileEntry"><span class="type">GnomeFileEntry</span></a> widget
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2716290"></a><h3><a name="gnome-pixmap-entry-gnome-entry"></a>gnome_pixmap_entry_gnome_entry ()</h3><a class="indexterm" name="id2716301"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_pixmap_entry_gnome_entry  (<a href="GnomePixmapEntry.html" title="GnomePixmapEntry">GnomePixmapEntry</a> *pentry);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_pixmap_entry_gnome_entry</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Get the <a href="GnomeEntry.html" title="GnomeEntry"><span class="type">GnomeEntry</span></a> component of the
+GnomePixmapEntry widget for lower-level manipulation.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>pentry</code></em> :</span></td><td> Pointer to GnomePixmapEntry widget
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> <a href="GnomeEntry.html" title="GnomeEntry"><span class="type">GnomeEntry</span></a> widget
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2716392"></a><h3><a name="gnome-pixmap-entry-gtk-entry"></a>gnome_pixmap_entry_gtk_entry ()</h3><a class="indexterm" name="id2716404"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_pixmap_entry_gtk_entry    (<a href="GnomePixmapEntry.html" title="GnomePixmapEntry">GnomePixmapEntry</a> *pentry);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_pixmap_entry_gtk_entry</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Get the <a
+href="../gtk/GtkEntry.html"
+><span class="type">GtkEntry</span></a> component of the
+GnomePixmapEntry for Gtk+-level manipulation.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>pentry</code></em> :</span></td><td> Pointer to GnomePixmapEntry widget
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> <a
+href="../gtk/GtkEntry.html"
+><span class="type">GtkEntry</span></a> widget
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2716494"></a><h3><a name="gnome-pixmap-entry-scrolled-window"></a>gnome_pixmap_entry_scrolled_window ()</h3><a class="indexterm" name="id2716506"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_pixmap_entry_scrolled_window
+                                            (<a href="GnomePixmapEntry.html" title="GnomePixmapEntry">GnomePixmapEntry</a> *pentry);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_pixmap_entry_scrolled_window</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Get the <a
+href="../gtk/GtkScrolledWindow.html"
+><span class="type">GtkScrolledWindow</span></a> widget that the preview
+is contained in.  Could be <code class="literal">NULL</code></p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>pentry</code></em> :</span></td><td> Pointer to GnomePixmapEntry widget
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> <a
+href="../gtk/GtkScrolledWindow.html"
+><span class="type">GtkScrolledWindow</span></a> widget or <code class="literal">NULL</code>
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2716610"></a><h3><a name="gnome-pixmap-entry-preview-widget"></a>gnome_pixmap_entry_preview_widget ()</h3><a class="indexterm" name="id2716622"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_pixmap_entry_preview_widget
+                                            (<a href="GnomePixmapEntry.html" title="GnomePixmapEntry">GnomePixmapEntry</a> *pentry);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_pixmap_entry_preview_widget</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Get the widget that is the preview.  Don't assume any
+type of widget.  Currently either <a href="GnomePixmap.html" title="GnomePixmap"><span class="type">GnomePixmap</span></a> or <a
+href="../gtk/GtkLabel.html"
+><span class="type">GtkLabel</span></a>, but it
+could change in the future. Could be <code class="literal">NULL</code></p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>pentry</code></em> :</span></td><td> Pointer to GnomePixmapEntry widget
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the preview widget pointer or <code class="literal">NULL</code>
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2716726"></a><h3><a name="gnome-pixmap-entry-set-preview"></a>gnome_pixmap_entry_set_preview ()</h3><a class="indexterm" name="id2716737"></a><pre class="programlisting">void        gnome_pixmap_entry_set_preview  (<a href="GnomePixmapEntry.html" title="GnomePixmapEntry">GnomePixmapEntry</a> *pentry,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> do_preview);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_pixmap_entry_set_preview</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Sets whether or not the preview box is shown above
+the entry.  If the preview is on, we also load the files and check
+for them being real images.  If it is off, we don't check files
+to be real image files.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>pentry</code></em> :</span></td><td> Pointer to GnomePixmapEntry widget
+</td></tr><tr><td><span class="term"><em class="parameter"><code>do_preview</code></em> :</span></td><td> <code class="literal">TRUE</code> to show previews, <code class="literal">FALSE</code> to not show them.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2716838"></a><h3><a name="gnome-pixmap-entry-set-preview-size"></a>gnome_pixmap_entry_set_preview_size ()</h3><a class="indexterm" name="id2716850"></a><pre class="programlisting">void        gnome_pixmap_entry_set_preview_size
+                                            (<a href="GnomePixmapEntry.html" title="GnomePixmapEntry">GnomePixmapEntry</a> *pentry,
+                                             <a
+href="../glib/glib-Basic-Types.html#gint"
+>gint</a> preview_w,
+                                             <a
+href="../glib/glib-Basic-Types.html#gint"
+>gint</a> preview_h);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_pixmap_entry_set_preview_size</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Sets the minimum size of the preview frame in pixels.
+This works only if the preview is enabled.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>pentry</code></em> :</span></td><td> Pointer to GnomePixmapEntry widget
+</td></tr><tr><td><span class="term"><em class="parameter"><code>preview_w</code></em> :</span></td><td> Preview width in pixels
+</td></tr><tr><td><span class="term"><em class="parameter"><code>preview_h</code></em> :</span></td><td> Preview height in pixels
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2716959"></a><h3><a name="gnome-pixmap-entry-get-filename"></a>gnome_pixmap_entry_get_filename ()</h3><a class="indexterm" name="id2716970"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a>*      gnome_pixmap_entry_get_filename (<a href="GnomePixmapEntry.html" title="GnomePixmapEntry">GnomePixmapEntry</a> *pentry);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_pixmap_entry_get_filename</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Gets the filename of the image if the preview
+successfully loaded if preview is disabled.  If the preview is
+disabled, the file is only checked if it exists or not.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>pentry</code></em> :</span></td><td> Pointer to GnomePixmapEntry widget
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> Newly allocated string containing path, or <code class="literal">NULL</code> on error.
+</td></tr></tbody></table></div></div></div><div class="refsect1" lang="en"><a name="id2717055"></a><h2>Properties</h2><div class="refsect2" lang="en"><a name="id2717060"></a><h3><a name="GnomePixmapEntry--do-preview"></a>The "<code class="literal">do-preview</code>" property</h3><pre class="programlisting">  "do-preview"           <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>              : Read / Write</pre><p>Whether the pixmap entry should have a preview.</p><p>Default value: FALSE</p></div></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="GnomePixmap.html"><b>&lt;&lt; GnomePixmap</b></a></td><td align="right"><a accesskey="n" href="GnomeScores.html"><b>GnomeScores &gt;&gt;</b></a></td></tr></table></body></html>

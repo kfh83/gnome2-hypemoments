@@ -1,0 +1,377 @@
+# Copyright (C) 2004 Free Software Foundation, Inc.
+# -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+# Aktualną wersję tego pliku możesz odnaleźć w repozytorium cvs.gnomepl.org
+# (:pserver:anonymous@cvs.gnomepl.org:/gnomepl, puste hasło)
+# Jeśli masz jakiekolwiek uwagi odnoszące się do tłumaczenia lub chcesz
+# pomóc w jego rozwijaniu i pielęgnowaniu, napisz do nas na adres:
+# translators@gnomepl.org
+# -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+# GNOME PL Team <translators@gnomepl.org>, 1999-2002,2004
+# Dąbrowski <gdx@poczta.fm>, 2004.
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-volume-manager\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-04-11 00:03+0200\n"
+"PO-Revision-Date: 2004-03-21 15:24+0000\n"
+"Last-Translator: GNOME PL Team <translators@gnomepl.org>\n"
+"Language-Team: Polish <translation-team-pl@lists.sourceforge.net>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../gnome-volume-manager.schemas.in.h:1
+msgid "':' delimited list of paths to check for autorun binaries and scripts."
+msgstr ""
+"Lista ścieżek rozdzielonych znakiem \":\" do sprawdzania  przy automatycznym "
+"uruchamianiu plików binarnych i skryptów."
+
+#: ../gnome-volume-manager.schemas.in.h:2
+msgid "Automount removable drives"
+msgstr "Automatyczne montowanie wymiennych napędów"
+
+#: ../gnome-volume-manager.schemas.in.h:3
+msgid "Automount removable media"
+msgstr "Automatyczne montowanie wymiennych nośników"
+
+#: ../gnome-volume-manager.schemas.in.h:4
+msgid "Autorun nautilus"
+msgstr "Automatyczne uruchamianie nautilusa"
+
+#: ../gnome-volume-manager.schemas.in.h:5
+msgid "Autorun path"
+msgstr "Ścieżka automatycznego uruchamania"
+
+#: ../gnome-volume-manager.schemas.in.h:6
+msgid "CD burn command"
+msgstr "Polecenie wypalenia płyty CD"
+
+#: ../gnome-volume-manager.schemas.in.h:7
+msgid "CD play command"
+msgstr "Polecenie odtwarzania płyty CD"
+
+#: ../gnome-volume-manager.schemas.in.h:8
+msgid ""
+"Command to run when a digital camera is connected or media from a digital "
+"camera is inserted."
+msgstr ""
+"Polecenie wywoływane po podłączeniu aparatu cyfrowego lub nośnika z aparatu "
+"cyfrowego."
+
+#: ../gnome-volume-manager.schemas.in.h:9
+msgid "Command to run when a video DVD is inserted."
+msgstr "Polecenie wywoływane po włożeniu płyty DVD wideo."
+
+#: ../gnome-volume-manager.schemas.in.h:10
+msgid "Command to run when an audio CD is inserted."
+msgstr "Polecenie wywoływane po włożeniu dźwiękowej płyty CD."
+
+#: ../gnome-volume-manager.schemas.in.h:11
+msgid "Command to run when an empty CD is inserted."
+msgstr "Polecenie wywoływane po włożeniu czystej płyty CD."
+
+#: ../gnome-volume-manager.schemas.in.h:12
+msgid "Command to run when the eject button on a optical drive is pressed."
+msgstr ""
+"Polecenie wywoływane po naciśnięciu przycisku wysunięcia na napędzie "
+"optycznym."
+
+#: ../gnome-volume-manager.schemas.in.h:13
+msgid "DVD play command"
+msgstr "Polecenie odtwarzania płyty DVD"
+
+#: ../gnome-volume-manager.schemas.in.h:14
+msgid "Eject command"
+msgstr "Polecenie wysunięcia"
+
+#: ../gnome-volume-manager.schemas.in.h:15
+msgid "Open nautilus on removeable media insert."
+msgstr "Otwiera okno nautilusa po włożeniu wymiennego nośnika."
+
+#: ../gnome-volume-manager.schemas.in.h:16
+msgid "Perform autorun"
+msgstr "Automatyczne uruchamianie"
+
+#: ../gnome-volume-manager.schemas.in.h:17
+msgid "Photo management command"
+msgstr "Polecenie zarządzania zdjęciami"
+
+#: ../gnome-volume-manager.schemas.in.h:18
+msgid "Play inserted audio CD's"
+msgstr "Odtwarzanie włożonej dźwiękowej płyty CD"
+
+#: ../gnome-volume-manager.schemas.in.h:19
+msgid "Play inserted video DVDs"
+msgstr "Odtwarzanie włożonej płyty DVD wideo"
+
+#: ../gnome-volume-manager.schemas.in.h:20
+msgid "Run CD burn command"
+msgstr "Wywołanie polecenia wypalenia płyty CD"
+
+#: ../gnome-volume-manager.schemas.in.h:21
+msgid "Run photo management command"
+msgstr "Wywołanie polecenia zarządzania zdjęciami"
+
+#: ../gnome-volume-manager.schemas.in.h:22
+msgid ""
+"Whether autorun programs (binaries and scripts located in 'autorun_path') "
+"are run on newly mounted media."
+msgstr ""
+"Określa, czy automatycznie uruchamiane programy (pliki binarne i skrypty "
+"położone na ścieżkach określonych w \"autorun_path\") są uruchamiane na "
+"właśnie podmontowanym nośniku."
+
+#: ../gnome-volume-manager.schemas.in.h:23
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"drives when they are inserted."
+msgstr ""
+"Określa, czy program gnome-volume-manager powiniem automatycznie montować "
+"napędy wymienne po ich włożeniu."
+
+#: ../gnome-volume-manager.schemas.in.h:24
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"media when they are inserted."
+msgstr ""
+"Określa, czy program gnome-volume-manager powiniem automatycznie montować "
+"wymienne nośniki danych po ich włożeniu."
+
+#: ../gnome-volume-manager.schemas.in.h:25
+msgid ""
+"Whether, when a blank CD is inserted, gnome-volume-manager should run "
+"'autoburn_cdr_command'."
+msgstr ""
+"Określa, czy po włożeniu czystej płyty CD, program gnome-volume-manager "
+"powinien uruchomić polecenie określone w \"autoburn_cdr_command\"."
+
+#: ../gnome-volume-manager.schemas.in.h:26
+msgid ""
+"Whether, when a digital camera is connected or media from a digital camera "
+"is inserted, gnome-volume-manager should run 'autophoto_command'."
+msgstr ""
+"Określa, czy po podłączeniu aparatu cyfrowego lub po włożeniu nośnika z "
+"aparatu cyfrowego, program gnome-volume-manager powinien uruchomić polecenie "
+"określone w \"autophoto_command\"."
+
+#: ../gnome-volume-manager.schemas.in.h:27
+msgid ""
+"Whether, when a video DVD is inserted, gnome-volume-manager should run "
+"'autoplay_dvd_command'."
+msgstr ""
+"Określa, czy po włożeniu płyty DVD wideo, program  gnome-volume-manager "
+"powinien uruchomić polecenie określone w \"autoplay_dvd_command\"."
+
+#: ../gnome-volume-manager.schemas.in.h:28
+msgid ""
+"Whether, when an audio CD is inserted, gnome-volume-manager should run "
+"'autoplay_cda_command'."
+msgstr ""
+"Określa, czy po włożeniu dźwiękowej płyty CD, program gnome-volume-manager "
+"powinien uruchomić polecenie określone w \"autoplay_cda_command\"."
+
+#: ../gnome-volume-properties.desktop.in.h:1
+msgid "Configure management of removable drives and media"
+msgstr "Konfiguruje zarządzanie napędami i nośnikami wymiennymi"
+
+#: ../gnome-volume-properties.desktop.in.h:2
+msgid "Removable Drives and Media"
+msgstr "Napędy i nośniki wymienne"
+
+#: ../gnome-volume-properties.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: ../gnome-volume-properties.glade.h:2
+msgid "*"
+msgstr "*"
+
+#: ../gnome-volume-properties.glade.h:3
+msgid "<b>Audio CD Discs</b>"
+msgstr "<b>Dźwiękowe płyty CD</b>"
+
+#: ../gnome-volume-properties.glade.h:4
+msgid "<b>Blank CD and DVD Discs</b>"
+msgstr "<b>Czyste płyty CD i DVD</b>"
+
+#: ../gnome-volume-properties.glade.h:5
+msgid "<b>Digital Camera</b>"
+msgstr "<b>Aparat cyfrowy</b>"
+
+#: ../gnome-volume-properties.glade.h:6
+msgid "<b>Removable Storage</b>"
+msgstr "<b>Nośniki wymienne</b>"
+
+#: ../gnome-volume-properties.glade.h:7
+msgid "<b>Video DVD Discs</b>"
+msgstr "<b>Płyty DVD wideo</b>"
+
+#: ../gnome-volume-properties.glade.h:8
+msgid "Browse _removable media when inserted"
+msgstr "Przeg_lądanie wymiennych nośników po włożeniu"
+
+#: ../gnome-volume-properties.glade.h:9
+msgid "C_ommand:"
+msgstr "_Polecenie:"
+
+#: ../gnome-volume-properties.glade.h:10
+msgid "Co_mmand:"
+msgstr "P_olecenie:"
+
+#: ../gnome-volume-properties.glade.h:11
+msgid "Comman_d:"
+msgstr "Pol_ecenie:"
+
+#: ../gnome-volume-properties.glade.h:12
+msgid "Command:"
+msgstr "Polecenie:"
+
+#: ../gnome-volume-properties.glade.h:13
+msgid "Drives and Media Preferences"
+msgstr "Ustawienia napędów i nośników"
+
+#: ../gnome-volume-properties.glade.h:14
+msgid "Import digital _photographs when connected"
+msgstr "Importowanie _cyfrowych fotografii po podłączeniu"
+
+#: ../gnome-volume-properties.glade.h:15
+msgid "Mount removable media when _inserted"
+msgstr "Montowanie wym_iennych nośników po włożeniu"
+
+#: ../gnome-volume-properties.glade.h:16
+msgid "Multimedia"
+msgstr "Multimedia"
+
+#: ../gnome-volume-properties.glade.h:17
+msgid "Perform action on _blank discs when inserted"
+msgstr "_Wykonanie czynności na czystych płytach po włożeniu"
+
+#: ../gnome-volume-properties.glade.h:18
+msgid "Play _audio CD discs when inserted"
+msgstr "O_dtwarzanie dźwiękowych płyt CD po włożeniu"
+
+#: ../gnome-volume-properties.glade.h:19
+msgid "Play _video DVD disks when inserted"
+msgstr "Odtwarzanie płyt _DVD wideo po włożeniu"
+
+#: ../gnome-volume-properties.glade.h:20
+msgid "Removable Drives and Media Preferences"
+msgstr "Ustawienia wymiennych napędów i nośników"
+
+#: ../gnome-volume-properties.glade.h:21
+msgid "Storage"
+msgstr "Przechowywanie"
+
+#: ../gnome-volume-properties.glade.h:22
+msgid "_Auto-run programs on new drives and media"
+msgstr "_Automatyczne uruchamianie programów na nowych dyskach i nośnikach"
+
+#: ../gnome-volume-properties.glade.h:23
+msgid "_Mount removable drives when hot-plugged"
+msgstr "_Montowanie wymiennych nośników po podłączeniu"
+
+#: ../src/manager.c:229
+msgid "Run command from inserted media?"
+msgstr "Uruchomić polecenie z włożonego nośnika?"
+
+#: ../src/manager.c:231
+#, c-format
+msgid "The file \"%s\" on the inserted media is an auto-run file."
+msgstr "Plik \"%s\" na włożonym nośniku jest plikiem autouruchamialnym."
+
+#: ../src/manager.c:236
+msgid "_Run Command"
+msgstr "_Uruchom polecenie"
+
+#: ../src/manager.c:319
+msgid "Import photos from device?"
+msgstr "Zaimportować zdjęcia z urządzenia?"
+
+#: ../src/manager.c:322
+msgid ""
+"There are photos on the inserted media. Would you like to import these "
+"photos into your photo album?"
+msgstr ""
+"Na włożonym nośniku znajdują się zdjęcia. Czy zaimportować je do albumu?"
+
+#: ../src/manager.c:328 ../src/manager.c:375
+msgid "_Import Photos"
+msgstr "_Zaimportuj zdjęcia"
+
+#: ../src/manager.c:367
+msgid "Import photos from camera?"
+msgstr "Zaimportować zdjęcia z aparatu?"
+
+#: ../src/manager.c:370
+msgid ""
+"There are photos on the plugged-in camera. Would you like to import these "
+"photos into your photo album?"
+msgstr ""
+"Na podłączonym aparacie znajdują się zdjęcia. Czy zaimportować je do albumu?"
+
+#: ../src/manager.c:558
+msgid "Browse files or play tracks from disc?"
+msgstr "Przeglądanie plików czy odtwarzanie muzyki?"
+
+#: ../src/manager.c:562
+msgid ""
+"There are both audio tracks and data files on the inserted disc. Choose if "
+"you want to play the audio tracks to listen to music or browse the files to "
+"manage the stored data."
+msgstr ""
+"Na włożonej płycie znajdują się zarówno ścieżki dźwiękowe jak i pliki "
+"danych. Wybierz, czy chcesz odtworzyć ścieżki dźwiękowe i słuchać muzyki, "
+"czy przeglądać pliki by zarządzać zapisanymi danymi."
+
+#: ../src/manager.c:568
+msgid "_Browse Files"
+msgstr "_Przeglądaj pliki"
+
+#: ../src/manager.c:570
+msgid "_Play Tracks"
+msgstr "_Odtwórz ścieżki"
+
+#: ../src/properties.c:187
+#, c-format
+msgid ""
+"Error starting gnome-volume-manager daemon:\n"
+"%s"
+msgstr ""
+"Błąd podczas uruchamiania demona gnome-volume-manager:\n"
+"%s"
+
+#: ../src/properties.c:375
+msgid "Volume management not supported"
+msgstr "Zarządzanie wolumenami nie jest obsługiwane"
+
+#: ../src/properties.c:377
+msgid ""
+"The \"hald\" service is required but not currently running. Enable the "
+"service and rerun this applet, or contact your system administrator."
+msgstr ""
+"Wymagana jest usługa \"hald\", która nie jest obecnie uruchomiona. Uruchom "
+"usługę a następnie ponownie uruchom ten aplet, albo skontaktuj się z "
+"administratorem systemu."
+
+#: ../src/properties.c:400
+msgid "Could not load the main interface"
+msgstr "Nie można wczytać głównego interfejsu"
+
+#: ../src/properties.c:403
+msgid "Please make sure that the volume manager is properly installed"
+msgstr "Upewnij się, że menedżer woluminów jest poprawnie zainstalowany"
+
+#~ msgid "Play DVD Videos when inserted"
+#~ msgstr "Odtwarzanie DVD wideo po włożeniu"
+
+#~ msgid "Play a_udio CDs when inserted"
+#~ msgstr "Odtwarzanie dźwiękowej płyty CD po włożeni_u"
+
+#~ msgid "Do you want to run %s?"
+#~ msgstr "Czy chcesz uruchomić %s?"
+
+#~ msgid "_Play"
+#~ msgstr "_Odtwarzaj"
+
+#~ msgid "Auto-run programs on new drives and media"
+#~ msgstr "Automatyczne uruchamanie programów na nowych dyskach i nośnikach"

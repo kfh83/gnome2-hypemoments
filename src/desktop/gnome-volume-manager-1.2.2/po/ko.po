@@ -1,0 +1,347 @@
+# gnome-volume-manager korean translation
+# Copyright (C) 2004 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the gnome-volume-manager package.
+# Young-Ho Cha <ganadist at mizi.com>, 2004
+# Changwoo Ryu <cwryu@debian.org>, 2005
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-volume-manager\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-02-18 03:57+0900\n"
+"PO-Revision-Date: 2005-02-18 03:57+0900\n"
+"Last-Translator: Young-Ho Cha <ganadist at mizi.com>\n"
+"Language-Team: GNOME Korea <gnome-kr-hackers@lists.kldp.net>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../gnome-volume-manager.schemas.in.h:1
+msgid "':' delimited list of paths to check for autorun binaries and scripts."
+msgstr "':'로 분리된 경로를 확인하여 자동실행 파일이나 스크립트를 실행합니다."
+
+#: ../gnome-volume-manager.schemas.in.h:2
+msgid "Automount removable drives"
+msgstr "꺼낼 수 있는 드라이브 자동 마운트"
+
+#: ../gnome-volume-manager.schemas.in.h:3
+msgid "Automount removable media"
+msgstr "꺼낼 수 있는 매체 자동 마운트"
+
+#: ../gnome-volume-manager.schemas.in.h:4
+msgid "Autorun nautilus"
+msgstr "노틸러스 자동 실행"
+
+#: ../gnome-volume-manager.schemas.in.h:5
+msgid "Autorun path"
+msgstr "자동 실행 경로"
+
+#: ../gnome-volume-manager.schemas.in.h:6
+msgid "CD burn command"
+msgstr "CD 굽기 명령 실행"
+
+#: ../gnome-volume-manager.schemas.in.h:7
+msgid "CD play command"
+msgstr "CD 연주 명령"
+
+#: ../gnome-volume-manager.schemas.in.h:8
+msgid ""
+"Command to run when a digital camera is connected or media from a digital "
+"camera is inserted."
+msgstr ""
+"디지털 카메라 또는 디지털 카메라에서 쓰이던 매체가 연결되었을 때 실행할 명령."
+
+#: ../gnome-volume-manager.schemas.in.h:9
+msgid "Command to run when a video DVD is inserted."
+msgstr "비디오 DVD가 들어왔을 때 실행할 명령."
+
+#: ../gnome-volume-manager.schemas.in.h:10
+msgid "Command to run when an audio CD is inserted."
+msgstr "음악 CD가 들어왔을 때 실행할 명령."
+
+#: ../gnome-volume-manager.schemas.in.h:11
+msgid "Command to run when an empty CD is inserted."
+msgstr "빈 CD가 들어왔을 때 실행할 명령."
+
+#: ../gnome-volume-manager.schemas.in.h:12
+msgid "Command to run when the eject button on a optical drive is pressed."
+msgstr "광학 드라이브에서 꺼내기 단추를 눌렀을 때 실행할 명령."
+
+#: ../gnome-volume-manager.schemas.in.h:13
+msgid "DVD play command"
+msgstr "DVD 연주 명령"
+
+#: ../gnome-volume-manager.schemas.in.h:14
+msgid "Eject command"
+msgstr "꺼내기 명령"
+
+#: ../gnome-volume-manager.schemas.in.h:15
+msgid "Open nautilus on removeable media insert."
+msgstr "(CD-ROM 같은)꺼낼 수 있는 미디어가 노틸러스로 엽니다."
+
+#: ../gnome-volume-manager.schemas.in.h:16
+msgid "Perform autorun"
+msgstr "자동실행"
+
+#: ../gnome-volume-manager.schemas.in.h:17
+msgid "Photo management command"
+msgstr "사진 관리 명령"
+
+#: ../gnome-volume-manager.schemas.in.h:18
+msgid "Play inserted audio CD's"
+msgstr "들어온 음악 CD 연주"
+
+#: ../gnome-volume-manager.schemas.in.h:19
+msgid "Play inserted video DVDs"
+msgstr "들어온 비디오 DVD 연주"
+
+#: ../gnome-volume-manager.schemas.in.h:20
+msgid "Run CD burn command"
+msgstr "CD 굽기 명령 실행"
+
+#: ../gnome-volume-manager.schemas.in.h:21
+msgid "Run photo management command"
+msgstr "사진 관리 명령 실행"
+
+#: ../gnome-volume-manager.schemas.in.h:22
+msgid ""
+"Whether autorun programs (binaries and scripts located in 'autorun_path') "
+"are run on newly mounted media."
+msgstr ""
+"새로 마운트된 미디어에서 ('autorun_path'에 있는 바이너리나 스크립트)프로그램"
+"을 자동으로 실행 여부."
+
+#: ../gnome-volume-manager.schemas.in.h:23
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"drives when they are inserted."
+msgstr ""
+"꺼낼 수 있는 디스크가 연결이 되었을 때 gnome-volume-manager에서 자동으로 마운"
+"트할 지 여부."
+
+#: ../gnome-volume-manager.schemas.in.h:24
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"media when they are inserted."
+msgstr ""
+"꺼낼 수 있는 매체가 드라이브에 들어왔을 때 gnome-volume-manager에서 자동으로 "
+"마운트 할 지 여부."
+
+#: ../gnome-volume-manager.schemas.in.h:25
+msgid ""
+"Whether, when a blank CD is inserted, gnome-volume-manager should run "
+"'autoburn_cdr_command'."
+msgstr ""
+"빈 CD가 드라이브에 들어왔을 때 'autoburn_cdr_command'을 실행할 지 여부."
+
+#: ../gnome-volume-manager.schemas.in.h:26
+msgid ""
+"Whether, when a digital camera is connected or media from a digital camera "
+"is inserted, gnome-volume-manager should run 'autophoto_command'."
+msgstr ""
+"디지털 카메라가 연결되거나 카메라에서 쓰이던 매체가 드라이브에 들어왔을 때 "
+"'autophoto_command'을 실행할 지 여부."
+
+#: ../gnome-volume-manager.schemas.in.h:27
+msgid ""
+"Whether, when a video DVD is inserted, gnome-volume-manager should run "
+"'autoplay_dvd_command'."
+msgstr ""
+"비디오 DVD가 드라이브에 들어왔을 때 'autoplay_dvd_command'을 실행할 지 여부."
+
+#: ../gnome-volume-manager.schemas.in.h:28
+msgid ""
+"Whether, when an audio CD is inserted, gnome-volume-manager should run "
+"'autoplay_cda_command'."
+msgstr ""
+"오디오 CD가 드라이브에 들어왔을 때 'autoplay_cda_command'을 실행할 지 여부."
+
+#: ../gnome-volume-properties.desktop.in.h:1
+msgid "Configure management of removable drives and media"
+msgstr "이동식 드라이브 및 미디어를 관리하고 설정합니다"
+
+#: ../gnome-volume-properties.desktop.in.h:2
+msgid "Removable Drives and Media"
+msgstr "이동식 드라이브 및 미디어"
+
+#: ../gnome-volume-properties.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: ../gnome-volume-properties.glade.h:2
+msgid "*"
+msgstr "*"
+
+#: ../gnome-volume-properties.glade.h:3
+msgid "<b>Audio CD Discs</b>"
+msgstr "<b>음악 CD 디스크</b>"
+
+#: ../gnome-volume-properties.glade.h:4
+msgid "<b>Blank CD and DVD Discs</b>"
+msgstr "<b>빈 CD 및 DVD 디스크</b>"
+
+#: ../gnome-volume-properties.glade.h:5
+msgid "<b>Digital Camera</b>"
+msgstr "<b>디지털 카메라</b>"
+
+#: ../gnome-volume-properties.glade.h:6
+msgid "<b>Removable Storage</b>"
+msgstr "<b>이동식 디스크</b>"
+
+#: ../gnome-volume-properties.glade.h:7
+msgid "<b>Video DVD Discs</b>"
+msgstr "<b>비디오 DVD 디스크</b>"
+
+#: ../gnome-volume-properties.glade.h:8
+msgid "Browse _removable media when inserted"
+msgstr "(CD-ROM 같은) 꺼낼 수 있는 미디어가 들어오면 열기(_R)"
+
+#: ../gnome-volume-properties.glade.h:9
+msgid "C_ommand:"
+msgstr "명령(_O):"
+
+#: ../gnome-volume-properties.glade.h:10
+msgid "Co_mmand:"
+msgstr "명령(_M):"
+
+#: ../gnome-volume-properties.glade.h:11
+msgid "Comman_d:"
+msgstr "명령(_D):"
+
+#: ../gnome-volume-properties.glade.h:12
+msgid "Command:"
+msgstr "명령:"
+
+#: ../gnome-volume-properties.glade.h:13
+msgid "Drives and Media Preferences"
+msgstr "드라이브 및 미디어 등록 정보"
+
+#: ../gnome-volume-properties.glade.h:14
+msgid "Import digital _photographs when connected"
+msgstr "연결되면 디지털 사진 가져오기(_P)"
+
+#: ../gnome-volume-properties.glade.h:15
+msgid "Mount removable media when _inserted"
+msgstr "미디어를 넣으면 마운트(_I)"
+
+#: ../gnome-volume-properties.glade.h:16
+msgid "Multimedia"
+msgstr "멀티미디어"
+
+#: ../gnome-volume-properties.glade.h:17
+msgid "Perform action on _blank discs when inserted"
+msgstr "빈 CD가 들어가면 동작(_B)"
+
+#: ../gnome-volume-properties.glade.h:18
+msgid "Play _audio CD discs when inserted"
+msgstr "오디오 CD가 들어가면 연주(_A)"
+
+#: ../gnome-volume-properties.glade.h:19
+msgid "Play _video DVD disks when inserted"
+msgstr "비디오 DVD가 들어가면 재생(_V)"
+
+#: ../gnome-volume-properties.glade.h:20
+msgid "Removable Drives and Media Preferences"
+msgstr "이동식 드라이브 및 미디어 등록 정보"
+
+#: ../gnome-volume-properties.glade.h:21
+msgid "Storage"
+msgstr "저장 장치"
+
+#: ../gnome-volume-properties.glade.h:22
+msgid "_Auto-run programs on new drives and media"
+msgstr "새 드라이브나 미디어가 연결되면 프로그램 자동 실행(_A)"
+
+#: ../gnome-volume-properties.glade.h:23
+msgid "_Mount removable drives when hot-plugged"
+msgstr "이동식 드라이브를 연결하면 마운트(_M)"
+
+#: ../src/manager.c:229
+msgid "Run command from inserted media?"
+msgstr "지금 넣은 미디어에서 명령어를 실행하시겠습니까?"
+
+#: ../src/manager.c:232
+#, c-format
+msgid "The file \"%s\" on the inserted media is an auto-runfile."
+msgstr "지금 넣은 미디어에 있는 \"%s\" 파일은 자동 실행 파일입니다."
+
+#: ../src/manager.c:237
+msgid "_Run Command"
+msgstr "명령 실행(_R)"
+
+#: ../src/manager.c:319
+msgid "Import photos from device?"
+msgstr "장치에서 사진을 가져오시겠습니까?"
+
+#: ../src/manager.c:321
+msgid ""
+"There are photos on the inserted media. Would you like to import these "
+"photos into your photo album?"
+msgstr ""
+"지금 넣은 미디어에 사진이 들어있습니다. 이 사진을 앨범에 가져오시겠습니까?"
+
+#: ../src/manager.c:327 ../src/manager.c:373
+msgid "_Import Photos"
+msgstr "사진 가져오기(_I)"
+
+#: ../src/manager.c:366
+msgid "Import photos from camera?"
+msgstr "카메라에서 사진을 가져오시겠습니까?"
+
+#: ../src/manager.c:368
+msgid ""
+"There are photos on the plugged-in camera. Would you like to import these "
+"photos into your photo album?"
+msgstr ""
+"지금 연결된 카메라에 사진이 들어있습니다. 이 사진을 앨범에 가져오시겠습니까?"
+
+#: ../src/manager.c:556
+msgid "Browse files or play tracks from disc?"
+msgstr "디스크의 파일을 둘러보시겠습니까, 아니면 재생하시겠습니까?"
+
+#: ../src/manager.c:559
+msgid ""
+"There are both audio tracks and data files on the inserted disc. Choose if "
+"you want to play the audio tracks to listen to music or browse the files to "
+"manage the stored data."
+msgstr ""
+"지금 넣은 디스크에는 오디오 트랙과 데이터 파일이 모두 들어 있습니다. 오디오 "
+"트랙을 재생해 음악을 들으실지, 아니면 들어있는 파일을 둘러봐서 데이터를 관리"
+"하실지 선택하십시오."
+
+#: ../src/manager.c:565
+msgid "_Browse Files"
+msgstr "파일 둘러보기(_B)"
+
+#: ../src/manager.c:567
+msgid "_Play Tracks"
+msgstr "트랙 연주(_P)"
+
+#: ../src/properties.c:187
+#, c-format
+msgid ""
+"Error starting gnome-volume-manager daemon:\n"
+"%s"
+msgstr ""
+"gnome-volume-manager 데몬을 시작하는데 오류:\n"
+"%s"
+
+#: ../src/properties.c:375
+msgid "Volume management not supported"
+msgstr "볼륨 관리를 지원하지 않습니다"
+
+#: ../src/properties.c:377
+msgid ""
+"The \"hald\" service is required but not currently running. Enable the "
+"service and rerun this applet, or contact your system administrator."
+msgstr ""
+"\"hald\" 서비스가 필요하지만 지금 실행 중이 아닙니다. 이 서비스를 사용하고 애"
+"플릿을 다시 실행하십시오. 잘 모르시면 시스템 관리자에게 연락하십시오."
+
+#: ../src/properties.c:400
+msgid "Could not load the main interface"
+msgstr "주 인터페이스를 읽어올 수 없습니다"
+
+#: ../src/properties.c:403
+msgid "Please make sure that the volume manager is properly installed"
+msgstr "볼륨 관리자를 올바르게 설치하시기 바랍니다"

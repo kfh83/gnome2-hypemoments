@@ -1,0 +1,363 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>gnome-app-util</title><meta name="generator" content="DocBook XSL Stylesheets V1.68.1"><link rel="start" href="index.html" title="GNOME UI Library Reference Manual"><link rel="up" href="deprecated.html" title="Deprecated modules"><link rel="prev" href="deprecated.html" title="Deprecated modules"><link rel="next" href="GnomeMDI.html" title="GnomeMDI"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="ch01.html" title="GNOME UI Library (libgnomeui)"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="deprecated.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="deprecated.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">GNOME UI Library Reference Manual</th><td><a accesskey="n" href="GnomeMDI.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="libgnomeui-gnome-app-util"></a><div class="titlepage"></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">gnome-app-util</span></h2><p>gnome-app-util &#8212; </p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+#include &lt;libgnomeui/libgnomeui.h&gt;
+
+
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libgnomeui-gnome-app-util.html#gnome-app-message">gnome_app_message</a>               (<a href="GnomeApp.html" title="GnomeApp">GnomeApp</a> *app,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *message);
+void        <a href="libgnomeui-gnome-app-util.html#gnome-app-flash">gnome_app_flash</a>                 (<a href="GnomeApp.html" title="GnomeApp">GnomeApp</a> *app,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *flash);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libgnomeui-gnome-app-util.html#gnome-app-error">gnome_app_error</a>                 (<a href="GnomeApp.html" title="GnomeApp">GnomeApp</a> *app,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *error);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libgnomeui-gnome-app-util.html#gnome-app-warning">gnome_app_warning</a>               (<a href="GnomeApp.html" title="GnomeApp">GnomeApp</a> *app,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *warning);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libgnomeui-gnome-app-util.html#gnome-app-question">gnome_app_question</a>              (<a href="GnomeApp.html" title="GnomeApp">GnomeApp</a> *app,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *question,
+                                             <a href="libgnomeui-gnome-types.html#GnomeReplyCallback">GnomeReplyCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libgnomeui-gnome-app-util.html#gnome-app-question-modal">gnome_app_question_modal</a>        (<a href="GnomeApp.html" title="GnomeApp">GnomeApp</a> *app,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *question,
+                                             <a href="libgnomeui-gnome-types.html#GnomeReplyCallback">GnomeReplyCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libgnomeui-gnome-app-util.html#gnome-app-ok-cancel">gnome_app_ok_cancel</a>             (<a href="GnomeApp.html" title="GnomeApp">GnomeApp</a> *app,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *message,
+                                             <a href="libgnomeui-gnome-types.html#GnomeReplyCallback">GnomeReplyCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libgnomeui-gnome-app-util.html#gnome-app-ok-cancel-modal">gnome_app_ok_cancel_modal</a>       (<a href="GnomeApp.html" title="GnomeApp">GnomeApp</a> *app,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *message,
+                                             <a href="libgnomeui-gnome-types.html#GnomeReplyCallback">GnomeReplyCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libgnomeui-gnome-app-util.html#gnome-app-request-string">gnome_app_request_string</a>        (<a href="GnomeApp.html" title="GnomeApp">GnomeApp</a> *app,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *prompt,
+                                             <a href="libgnomeui-gnome-types.html#GnomeStringCallback">GnomeStringCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libgnomeui-gnome-app-util.html#gnome-app-request-password">gnome_app_request_password</a>      (<a href="GnomeApp.html" title="GnomeApp">GnomeApp</a> *app,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *prompt,
+                                             <a href="libgnomeui-gnome-types.html#GnomeStringCallback">GnomeStringCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);
+<a
+href="../glib/glib-Basic-Types.html#gdouble"
+>gdouble</a>     (<a href="libgnomeui-gnome-app-util.html#GnomeAppProgressFunc">*GnomeAppProgressFunc</a>)         (<a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);
+void        (<a href="libgnomeui-gnome-app-util.html#GnomeAppProgressCancelFunc">*GnomeAppProgressCancelFunc</a>)   (<a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);
+typedef     <a href="libgnomeui-gnome-app-util.html#GnomeAppProgressKey">GnomeAppProgressKey</a>;
+<a href="libgnomeui-gnome-app-util.html#GnomeAppProgressKey">GnomeAppProgressKey</a> <a href="libgnomeui-gnome-app-util.html#gnome-app-progress-timeout">gnome_app_progress_timeout</a>
+                                            (<a href="GnomeApp.html" title="GnomeApp">GnomeApp</a> *app,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *description,
+                                             <a
+href="../glib/glib-Basic-Types.html#guint32"
+>guint32</a> interval,
+                                             <a href="libgnomeui-gnome-app-util.html#GnomeAppProgressFunc">GnomeAppProgressFunc</a> percentage_cb,
+                                             <a href="libgnomeui-gnome-app-util.html#GnomeAppProgressCancelFunc">GnomeAppProgressCancelFunc</a> cancel_cb,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);
+<a href="libgnomeui-gnome-app-util.html#GnomeAppProgressKey">GnomeAppProgressKey</a> <a href="libgnomeui-gnome-app-util.html#gnome-app-progress-manual">gnome_app_progress_manual</a>
+                                            (<a href="GnomeApp.html" title="GnomeApp">GnomeApp</a> *app,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *description,
+                                             <a href="libgnomeui-gnome-app-util.html#GnomeAppProgressCancelFunc">GnomeAppProgressCancelFunc</a> cancel_cb,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);
+void        <a href="libgnomeui-gnome-app-util.html#gnome-app-set-progress">gnome_app_set_progress</a>          (<a href="libgnomeui-gnome-app-util.html#GnomeAppProgressKey">GnomeAppProgressKey</a> key,
+                                             <a
+href="../glib/glib-Basic-Types.html#gdouble"
+>gdouble</a> percent);
+void        <a href="libgnomeui-gnome-app-util.html#gnome-app-progress-done">gnome_app_progress_done</a>         (<a href="libgnomeui-gnome-app-util.html#GnomeAppProgressKey">GnomeAppProgressKey</a> key);
+</pre></div><div class="refsect1" lang="en"><a name="id2752985"></a><h2>Description</h2><p>
+
+</p></div><div class="refsect1" lang="en"><a name="id2752995"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2753001"></a><h3><a name="gnome-app-message"></a>gnome_app_message ()</h3><a class="indexterm" name="id2753011"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_app_message               (<a href="GnomeApp.html" title="GnomeApp">GnomeApp</a> *app,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *message);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_app_message</code> is deprecated and should not be used in newly-written code.</p></div><p>
+A simple message, in an OK dialog or the status bar.
+Requires confirmation from the user before it goes away.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>app</code></em> :</span></td><td> Pointer to GNOME app object
+</td></tr><tr><td><span class="term"><em class="parameter"><code>message</code></em> :</span></td><td> Text of message to be displayed
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+Pointer to dialog widget, or <code class="literal">NULL</code> if error or message in
+status bar.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2753114"></a><h3><a name="gnome-app-flash"></a>gnome_app_flash ()</h3><a class="indexterm" name="id2753124"></a><pre class="programlisting">void        gnome_app_flash                 (<a href="GnomeApp.html" title="GnomeApp">GnomeApp</a> *app,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *flash);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_app_flash</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Flash the message in the statusbar for a few moments; if no
+statusbar, do nothing (?). For trivial little status messages,
+e.g. "Auto saving..."</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>app</code></em> :</span></td><td> Pointer to GNOME app object
+</td></tr><tr><td><span class="term"><em class="parameter"><code>flash</code></em> :</span></td><td> Text of message to be flashed
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2753211"></a><h3><a name="gnome-app-error"></a>gnome_app_error ()</h3><a class="indexterm" name="id2753221"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_app_error                 (<a href="GnomeApp.html" title="GnomeApp">GnomeApp</a> *app,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *error);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_app_error</code> is deprecated and should not be used in newly-written code.</p></div><p>
+An important fatal error; if it appears in the statusbar,
+it might <a
+href="../gdk/gdk-General.html#gdk-beep"
+><code class="function">gdk_beep()</code></a> and require acknowledgement.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>app</code></em> :</span></td><td> Pointer to GNOME app object
+</td></tr><tr><td><span class="term"><em class="parameter"><code>error</code></em> :</span></td><td> Text of error message to be displayed
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+Pointer to dialog widget, or <code class="literal">NULL</code> if error or message in
+status bar.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2753335"></a><h3><a name="gnome-app-warning"></a>gnome_app_warning ()</h3><a class="indexterm" name="id2753346"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_app_warning               (<a href="GnomeApp.html" title="GnomeApp">GnomeApp</a> *app,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *warning);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_app_warning</code> is deprecated and should not be used in newly-written code.</p></div><p>
+A not-so-important error, but still marked better than a flash</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>app</code></em> :</span></td><td> Pointer to GNOME app object
+</td></tr><tr><td><span class="term"><em class="parameter"><code>warning</code></em> :</span></td><td> Text of warning message to be displayed
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+Pointer to dialog widget, or <code class="literal">NULL</code> if error or message in
+status bar.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2753448"></a><h3><a name="gnome-app-question"></a>gnome_app_question ()</h3><a class="indexterm" name="id2753459"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_app_question              (<a href="GnomeApp.html" title="GnomeApp">GnomeApp</a> *app,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *question,
+                                             <a href="libgnomeui-gnome-types.html#GnomeReplyCallback">GnomeReplyCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_app_question</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Ask a yes or no question, and call the callback when it's answered.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>app</code></em> :</span></td><td> Pointer to GNOME app object
+</td></tr><tr><td><span class="term"><em class="parameter"><code>question</code></em> :</span></td><td> Text of question to be displayed
+</td></tr><tr><td><span class="term"><em class="parameter"><code>callback</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+Pointer to dialog widget, or <code class="literal">NULL</code> if error or message in
+status bar.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2753604"></a><h3><a name="gnome-app-question-modal"></a>gnome_app_question_modal ()</h3><a class="indexterm" name="id2753615"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_app_question_modal        (<a href="GnomeApp.html" title="GnomeApp">GnomeApp</a> *app,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *question,
+                                             <a href="libgnomeui-gnome-types.html#GnomeReplyCallback">GnomeReplyCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_app_question_modal</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Ask a yes or no question, and call the callback when it's answered.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>app</code></em> :</span></td><td> Pointer to GNOME app object
+</td></tr><tr><td><span class="term"><em class="parameter"><code>question</code></em> :</span></td><td> Text of question to be displayed
+</td></tr><tr><td><span class="term"><em class="parameter"><code>callback</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+Pointer to dialog widget, or <code class="literal">NULL</code> if error or message in
+status bar.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2753760"></a><h3><a name="gnome-app-ok-cancel"></a>gnome_app_ok_cancel ()</h3><a class="indexterm" name="id2753771"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_app_ok_cancel             (<a href="GnomeApp.html" title="GnomeApp">GnomeApp</a> *app,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *message,
+                                             <a href="libgnomeui-gnome-types.html#GnomeReplyCallback">GnomeReplyCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_app_ok_cancel</code> is deprecated and should not be used in newly-written code.</p></div><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>app</code></em> :</span></td><td> Pointer to GNOME app object
+</td></tr><tr><td><span class="term"><em class="parameter"><code>message</code></em> :</span></td><td> Text of message to be displayed
+</td></tr><tr><td><span class="term"><em class="parameter"><code>callback</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+Pointer to dialog widget, or <code class="literal">NULL</code> if error or message in
+status bar.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2753915"></a><h3><a name="gnome-app-ok-cancel-modal"></a>gnome_app_ok_cancel_modal ()</h3><a class="indexterm" name="id2753926"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_app_ok_cancel_modal       (<a href="GnomeApp.html" title="GnomeApp">GnomeApp</a> *app,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *message,
+                                             <a href="libgnomeui-gnome-types.html#GnomeReplyCallback">GnomeReplyCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_app_ok_cancel_modal</code> is deprecated and should not be used in newly-written code.</p></div><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>app</code></em> :</span></td><td> Pointer to GNOME app object
+</td></tr><tr><td><span class="term"><em class="parameter"><code>message</code></em> :</span></td><td> Text of message to be displayed
+</td></tr><tr><td><span class="term"><em class="parameter"><code>callback</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+Pointer to dialog widget, or <code class="literal">NULL</code> if error or message in
+status bar.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2754070"></a><h3><a name="gnome-app-request-string"></a>gnome_app_request_string ()</h3><a class="indexterm" name="id2754080"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_app_request_string        (<a href="GnomeApp.html" title="GnomeApp">GnomeApp</a> *app,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *prompt,
+                                             <a href="libgnomeui-gnome-types.html#GnomeStringCallback">GnomeStringCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_app_request_string</code> is deprecated and should not be used in newly-written code.</p></div><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>app</code></em> :</span></td><td> Pointer to GNOME app object
+</td></tr><tr><td><span class="term"><em class="parameter"><code>prompt</code></em> :</span></td><td> Text of prompt to be displayed
+</td></tr><tr><td><span class="term"><em class="parameter"><code>callback</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+Pointer to dialog widget, or <code class="literal">NULL</code> if error or message in
+status bar.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2754225"></a><h3><a name="gnome-app-request-password"></a>gnome_app_request_password ()</h3><a class="indexterm" name="id2754236"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_app_request_password      (<a href="GnomeApp.html" title="GnomeApp">GnomeApp</a> *app,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *prompt,
+                                             <a href="libgnomeui-gnome-types.html#GnomeStringCallback">GnomeStringCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_app_request_password</code> is deprecated and should not be used in newly-written code.</p></div><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>app</code></em> :</span></td><td> Pointer to GNOME app object
+</td></tr><tr><td><span class="term"><em class="parameter"><code>prompt</code></em> :</span></td><td> Text of prompt to be displayed
+</td></tr><tr><td><span class="term"><em class="parameter"><code>callback</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+Pointer to dialog widget, or <code class="literal">NULL</code> if error or message in
+status bar.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2754380"></a><h3><a name="GnomeAppProgressFunc"></a>GnomeAppProgressFunc ()</h3><a class="indexterm" name="id2754391"></a><pre class="programlisting"><a
+href="../glib/glib-Basic-Types.html#gdouble"
+>gdouble</a>     (*GnomeAppProgressFunc)         (<a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GnomeAppProgressFunc</code> is deprecated and should not be used in newly-written code.</p></div><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2754460"></a><h3><a name="GnomeAppProgressCancelFunc"></a>GnomeAppProgressCancelFunc ()</h3><a class="indexterm" name="id2754471"></a><pre class="programlisting">void        (*GnomeAppProgressCancelFunc)   (<a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GnomeAppProgressCancelFunc</code> is deprecated and should not be used in newly-written code.</p></div><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2754529"></a><h3><a name="GnomeAppProgressKey"></a>GnomeAppProgressKey</h3><a class="indexterm" name="id2754540"></a><pre class="programlisting">typedef gpointer GnomeAppProgressKey;
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GnomeAppProgressKey</code> is deprecated and should not be used in newly-written code.</p></div><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2754568"></a><h3><a name="gnome-app-progress-timeout"></a>gnome_app_progress_timeout ()</h3><a class="indexterm" name="id2754579"></a><pre class="programlisting"><a href="libgnomeui-gnome-app-util.html#GnomeAppProgressKey">GnomeAppProgressKey</a> gnome_app_progress_timeout
+                                            (<a href="GnomeApp.html" title="GnomeApp">GnomeApp</a> *app,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *description,
+                                             <a
+href="../glib/glib-Basic-Types.html#guint32"
+>guint32</a> interval,
+                                             <a href="libgnomeui-gnome-app-util.html#GnomeAppProgressFunc">GnomeAppProgressFunc</a> percentage_cb,
+                                             <a href="libgnomeui-gnome-app-util.html#GnomeAppProgressCancelFunc">GnomeAppProgressCancelFunc</a> cancel_cb,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_app_progress_timeout</code> is deprecated and should not be used in newly-written code.</p></div><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>app</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>description</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>interval</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>percentage_cb</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>cancel_cb</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2754759"></a><h3><a name="gnome-app-progress-manual"></a>gnome_app_progress_manual ()</h3><a class="indexterm" name="id2754770"></a><pre class="programlisting"><a href="libgnomeui-gnome-app-util.html#GnomeAppProgressKey">GnomeAppProgressKey</a> gnome_app_progress_manual
+                                            (<a href="GnomeApp.html" title="GnomeApp">GnomeApp</a> *app,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *description,
+                                             <a href="libgnomeui-gnome-app-util.html#GnomeAppProgressCancelFunc">GnomeAppProgressCancelFunc</a> cancel_cb,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_app_progress_manual</code> is deprecated and should not be used in newly-written code.</p></div><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>app</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>description</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>cancel_cb</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2754907"></a><h3><a name="gnome-app-set-progress"></a>gnome_app_set_progress ()</h3><a class="indexterm" name="id2754917"></a><pre class="programlisting">void        gnome_app_set_progress          (<a href="libgnomeui-gnome-app-util.html#GnomeAppProgressKey">GnomeAppProgressKey</a> key,
+                                             <a
+href="../glib/glib-Basic-Types.html#gdouble"
+>gdouble</a> percent);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_app_set_progress</code> is deprecated and should not be used in newly-written code.</p></div><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>key</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>percent</code></em> :</span></td><td>
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2755000"></a><h3><a name="gnome-app-progress-done"></a>gnome_app_progress_done ()</h3><a class="indexterm" name="id2755011"></a><pre class="programlisting">void        gnome_app_progress_done         (<a href="libgnomeui-gnome-app-util.html#GnomeAppProgressKey">GnomeAppProgressKey</a> key);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_app_progress_done</code> is deprecated and should not be used in newly-written code.</p></div><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>key</code></em> :</span></td><td>
+</td></tr></tbody></table></div></div></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="deprecated.html"><b>&lt;&lt; Deprecated modules</b></a></td><td align="right"><a accesskey="n" href="GnomeMDI.html"><b>GnomeMDI &gt;&gt;</b></a></td></tr></table></body></html>

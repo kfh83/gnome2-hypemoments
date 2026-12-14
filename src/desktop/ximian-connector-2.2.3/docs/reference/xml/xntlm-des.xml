@@ -1,0 +1,100 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="ximian-connector-xntlm-des">
+<refmeta>
+<refentrytitle>xntlm-des</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>XIMIAN-CONNECTOR Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>xntlm-des</refname><refpurpose>DES encryption/decryption</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+typedef     <link linkend="XNTLM-DES-KS:CAPS">XNTLM_DES_KS</link>;
+<link linkend="void">void</link>        <link linkend="xntlm-deskey">xntlm_deskey</link>                    (<link linkend="XNTLM-DES-KS:CAPS">XNTLM_DES_KS</link> ks,
+                                             unsigned <link linkend="char">char</link> *key,
+                                             <link linkend="int">int</link> decrypt);
+<link linkend="void">void</link>        <link linkend="xntlm-des">xntlm_des</link>                       (<link linkend="XNTLM-DES-KS:CAPS">XNTLM_DES_KS</link> ks,
+                                             unsigned <link linkend="char">char</link> block[8]);
+</synopsis>
+</refsynopsisdiv>
+
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+These routines implement DES encryption and decryption. They are here
+primarly for xntlm-internal use, but can also be used by other code.
+</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="XNTLM-DES-KS:CAPS"/>XNTLM_DES_KS</title>
+<indexterm><primary>XNTLM_DES_KS</primary></indexterm><programlisting>typedef guint32 XNTLM_DES_KS[16][2];
+</programlisting>
+<para>
+This represents a DES key schedule. After initializing it with
+<link linkend="xntlm-deskey"><function>xntlm_deskey()</function></link>, you can then pass it to <link linkend="xntlm-des"><function>xntlm_des()</function></link> as many time as
+you need.
+</para></refsect2>
+<refsect2>
+<title><anchor id="xntlm-deskey"/>xntlm_deskey ()</title>
+<indexterm><primary>xntlm_deskey</primary></indexterm><programlisting><link linkend="void">void</link>        xntlm_deskey                    (<link linkend="XNTLM-DES-KS:CAPS">XNTLM_DES_KS</link> ks,
+                                             unsigned <link linkend="char">char</link> *key,
+                                             <link linkend="int">int</link> decrypt);</programlisting>
+<para>
+Sets up <parameter>ks</parameter> based on <parameter>key</parameter>. You must call this to initialize the key
+schedule before calling <link linkend="xntlm-des"><function>xntlm_des()</function></link>.
+</para><variablelist role="params">
+<varlistentry><term><parameter>ks</parameter>&nbsp;:</term>
+<listitem><simpara>key schedule to fill in
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>key</parameter>&nbsp;:</term>
+<listitem><simpara>the encryption key
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>decrypt</parameter>&nbsp;:</term>
+<listitem><simpara>0 for encryption, 1 for decryption
+
+
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="xntlm-des"/>xntlm_des ()</title>
+<indexterm><primary>xntlm_des</primary></indexterm><programlisting><link linkend="void">void</link>        xntlm_des                       (<link linkend="XNTLM-DES-KS:CAPS">XNTLM_DES_KS</link> ks,
+                                             unsigned <link linkend="char">char</link> block[8]);</programlisting>
+<para>
+DES encrypts/decrypts (according to <parameter>ks</parameter>) a single block in ECB mode.
+</para><variablelist role="params">
+<varlistentry><term><parameter>ks</parameter>&nbsp;:</term>
+<listitem><simpara>the key schedule to use
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>block</parameter>&nbsp;:</term>
+<listitem><simpara>the block of data to encrypt or decrypt
+
+
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+
+
+
+</refentry>

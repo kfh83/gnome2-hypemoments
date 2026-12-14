@@ -1,0 +1,1706 @@
+2005-04-11  Alexander Larsson  <alexl@redhat.com>
+
+	* NEWS:
+	Update for release
+
+2005-04-11  Martin Wehner  <martin.wehner@gmail.com>
+
+	* src/file-manager/fm-directory-view.c:
+	(trash_or_delete_selected_files),
+	(fm_directory_view_notify_selection_changed):
+	Remember if the current selection was already removed
+	and don't try to remove it again.
+	
+	* src/file-manager/fm-list-view.c: (fm_list_view_remove_file):
+	Only set a new selection if the removal affects the current selection.
+	Free the stored selection path only when setting a new one.
+		
+2005-04-10  Martin Wehner  <martin.wehner@gmail.com>
+
+	* src/file-manager/fm-directory-view.c:
+	(trash_or_delete_selected_files):
+	Unset selection so the same file won't be deleted twice via a binding.
+
+	* src/file-manager/fm-list-view.c: (fm_list_view_end_file_changes),
+	(fm_list_view_remove_file), (fm_list_view_finalize),
+	(fm_list_view_class_init):
+	Store the new selection and set it after a batch of changes,
+	not on every removal. Speeds up deleting from the list view
+	by preventing a redraw for each removed file.
+
+2005-04-04  Martin Wehner  <martin.wehner@gmail.com>
+
+	* libnautilus-private/nautilus-file.c: (nautilus_file_matches_uri):
+	Don't leak file_uri.
+
+2005-04-01  Steve Murphy  <murf@e-tools.com>
+
+        * configure.in: Added "rw" to ALL_LINGUAS.
+
+2005-03-31  Kjartan Maraas  <kmaraas@gnome.org>
+
+	* libnautilus-private/nautilus-file-utilities.c:
+	(nautilus_get_uri_shortname_for_display): Plug a leak.
+
+2005-03-22  Fernando Herrera  <fherrera onirica com>
+
+	* src/nautilus-connect-server-dialog-main.c: (main): call
+	gnome_authentication_manager_init to use gnome-vfs auth 
+	callbacks.
+
+2005-03-22  Alexander Larsson  <alexl@redhat.com>
+
+	* src/nautilus-location-entry.c:
+	Minor cleanup from Jaap Haitsma <jaap@haitsma.org>
+
+2005-03-22  Alexander Larsson  <alexl@redhat.com>
+
+	* libnautilus-private/nautilus-window-info.[ch]:
+	Add nautilus_window_info_show_window call.
+	
+	* src/file-manager/fm-directory-view.c:
+	* src/nautilus-window-manage-views.c:
+	* src/nautilus-window.[ch]:
+	Implement and call the new show_window call.
+	This allows us to set up the EelBackground before
+	showing the window, causing less flicker (#169347)
+
+	Patch from Nickolay V. Shmyrev  
+	
+2005-03-16  Alexander Larsson  <alexl@redhat.com>
+
+	* configure.in:
+	Require eel 2.10.1 (for EelBackground changes)
+	
+	* libnautilus-private/nautilus-icon-dnd.c:
+	* libnautilus-private/nautilus-directory-background.c:
+	Use the background setting now in eel.
+	Delay background setting slightly after gconf change to group
+	together multiple changes. (#169347)
+
+	Patch from Nickolay V. Shmyrev
+
+2005-03-15  Alexander Larsson  <alexl@redhat.com>
+
+	* configure.in:
+	Require gtk 2.6.0
+
+2005-03-12  Martin Wehner  <martin.wehner@gmail.com>
+
+	* src/file-manager/fm-directory-view.c:
+	Re-add keybinding to "Show Hidden Files".
+	Patch from Dave Ahlswede <mightyquinn@letterboxes.org>
+
+2005-03-12  Martin Wehner  <martin.wehner@gmail.com>
+
+	* src/file-manager/fm-actions.h:
+	* src/file-manager/fm-directory-view.c: (real_update_menus):
+	Disable "Select Pattern" for empty folders. (#169817)
+	Patch from Raj <ringuva@novell.com>
+
+2005-03-10  Vincent Noel  <vnoel@cox.net>
+
+	* src/nautilus-spatial-window.c:
+	(location_button_clicked_callback),
+	(nautilus_spatial_window_instance_init): Use GTK_ICON_SIZE_MENU
+	for the location button icon instead of GTK_ICON_SIZE_BUTTON
+	(#169669).
+
+2005-03-10  Adi Attar  <aattar@cvs.gnome.org>
+
+	* configure.in: Added "xh" to ALL_LINGUAS.
+
+2005-03-07  Alexander Larsson  <alexl@redhat.com>
+
+	* configure.in:
+	Post release version bump
+
+=== nautilus 2.10.0 ===
+	
+2005-03-07  Martin Wehner  <martin.wehner@gmail.com>
+
+	* THANKS:
+	Update for release
+	
+	* check-THANKS.pl:
+	Extract names from ChangeLog bodies too. (#43452)
+	Patch from Richard Hoelscher <rah@rahga.com>
+
+2005-03-07  Alexander Larsson  <alexl@redhat.com>
+
+	* NEWS:
+	Update for 2.10.0
+	
+	* configure.in:
+	Bump version to 2.10.0, require eel 2.10.0
+
+2005-03-03  Elijah Newren  <newren@gmail.com>
+
+	If launched without startup-notification, make an approximation to
+	when the launch occurred so that focus-stealing-prevention will
+	work better.
+
+	* src/nautilus-main.c: (slowly_and_stupidly_obtain_timestamp): new
+	function, (main): if no startup id provided, ping xserver for a
+	timestamp and make a dummy startup_id with it.
+
+	* src/nautilus-application.c: (end_startup_notification): don't
+	set _NET_STARTUP_ID if given a fake startup_id, remove commented
+	out warning that should now no longer be needed
+
+2005-03-01  Alexander Larsson  <alexl@redhat.com>
+
+	* src/nautilus-file-management-properties.glade:
+	Center dialog. Patch from Christian Neumair <chris@gnome-de.org>.
+
+2005-03-01  Alexander Larsson  <alexl@redhat.com>
+
+	* configure.in:
+	Post release version bump
+
+=== nautilus 2.9.92 ===
+	
+2005-03-01  Alexander Larsson  <alexl@redhat.com>
+
+	* data/applications.desktop.in:
+	* data/favorites.desktop.in:
+	Remove old files.
+	
+	* docs/Makefile.am (EXTRA_DIST):
+	Remove nautilus-context-menus.txt from makefile
+
+	* NEWS:
+	Update for release
+
+2005-02-27  Martin Wehner  <martin.wehner@gmail.com>
+
+	* src/file-manager/fm-list-view.c: (create_and_set_up_tree_view):
+	Make the backspace key open the parent folder in the
+	list view like it does in the icon view. (#142891)
+	Patch from Christian Neumair <chris@gnome-de.org>
+
+2005-02-27  Martin Wehner  <martin.wehner@gmail.com>
+
+	* libnautilus-private/nautilus-desktop-link.c:
+	(nautilus_desktop_link_can_rename):
+	Make Computer icon renameable. (#154122)
+	Patch from Tim Savannah <opticcow@linux-militia.net>
+
+2005-02-27  Martin Wehner  <martin.wehner@gmail.com>
+
+	* libnautilus-private/nautilus-file-operations-progress.c:
+	(time_remaining_callback):
+	Don't show ETA if bytes_copied > bytes_total.
+	Prevents miscalculated ETAs from being shown. (#158614)
+	Based on a patch from John Spray <jcs116@york.ac.uk>
+
+2005-02-24  Alexander Larsson  <alexl@redhat.com>
+
+	* src/file-manager/fm-properties-window.c:
+	Make show_original work (had a typo)
+	Make where use original file, not target.
+	Fixes location display for desktop icons.
+	
+2005-02-24  Alexander Larsson  <alexl@redhat.com>
+
+	* src/file-manager/fm-properties-window.c:
+	deep count on target files, not original files.
+	Fixes properties for e.g. home icon on desktop.
+	Patch from Jaap Haitsma <jaap@haitsma.org>
+
+2005-02-23  Alexander Larsson  <alexl@redhat.com>
+
+	* docs/nautilus-context-menus.txt:
+	Remove old docs.
+
+2005-02-22  Alexander Larsson  <alexl@redhat.com>
+
+	* libnautilus-private/nautilus-desktop-icon-file.c:
+	* libnautilus-private/nautilus-file-operations.c:
+	(nautilus_file_operations_delete):
+	* libnautilus-private/nautilus-file.c: (nautilus_file_can_rename),
+	(rename_guts), (nautilus_file_get_drop_target_uri):
+	* src/file-manager/fm-desktop-icon-view.c:
+	(trash_link_is_selection):
+	* src/file-manager/fm-icon-container.c: (get_sort_category):
+	* src/file-manager/fm-properties-window.c:
+	(get_target_file_for_original_file):
+	Handle nautilus_desktop_icon_file_get_link() returning NULL.
+	Likely fixes bug #145971
+
+2005-02-22  Alexander Larsson  <alexl@redhat.com>
+
+	* src/file-manager/fm-properties-window.c: (should_show_mime_type):
+	Remove stale comment.
+	Patch from Jaap Haitsma <jaap@haitsma.org>
+
+2005-02-22  Alexander Larsson  <alexl@redhat.com>
+
+	* src/nautilus-application.c: (end_startup_notification):
+	Don't give critical warnings if we have no startup_id.
+	
+	* src/nautilus-window.c: (nautilus_window_update_icon):
+	Use names and not pixbufs for the window icons.
+	This means the icons of the best size are used.
+	Patch from Jaap Haitsma <jaap@haitsma.org>
+
+2005-02-22  Alexander Larsson  <alexl@redhat.com>
+
+	* src/nautilus-application.c: (create_window):
+	* src/nautilus-window-private.h:
+	* src/nautilus-window.c: (nautilus_window_init),
+	(nautilus_window_finalize):
+	Remove unneeded startup_id.
+
+2005-02-22  Martin Wehner  <martin.wehner@gmail.com>
+
+	* MAINTAINERS:
+	Update my email address.
+
+2005-02-21  Martin Wehner  <martin.wehner@epost.de>
+
+	* src/file-manager/fm-desktop-icon-view.c:
+	(fm_desktop_icon_view_supports_uri):
+	Use EEL_DESKTOP_URI instead of "x-nautilus-desktop:".
+	
+	Patch from Jaap Haitsma <jaap@haitsma.org>
+
+2005-02-18  Paolo Borelli  <pborelli@katamail.com>
+
+	*  libnautilus-private/nautilus-icon-container.c (popup-menu):
+	fix #136578 (Menu key should pop up context menu).
+
+2005-02-18  Alexander Larsson  <alexl@redhat.com>
+
+	* src/file-manager/fm-properties-window.c (should_show_open_with):
+	Don't show open with property page for desktop files and
+	desktop special icons.
+
+2005-02-17  Martin Wehner  <martin.wehner@epost.de>
+
+	* src/nautilus-navigation-window-menus.c:
+	(add_bookmark_for_current_location):
+	Only add a bookmark once for a given location.
+	Fixes #161862.
+	
+	Patch from egeetha@novell.com
+
+2005-02-15  Alexander Larsson  <alexl@redhat.com>
+
+	* src/nautilus-application.c:
+	* src/nautilus-shell.c:
+	Fixes to the startup notification stuff.
+	Patch from Elijah Newren <newren@gmail.com>
+
+2005-02-14  Alexander Larsson  <alexl@redhat.com>
+
+	* data/applications.desktop.in:
+	* data/favorites.desktop.in:
+	* src/network-scheme.desktop.in:
+	* nautilus-computer.desktop.in:
+	* nautilus-folder-handler.desktop.in:
+	* nautilus-home.desktop.in:
+	* nautilus.desktop.in:
+	Enable startup notification.
+	
+	* src/nautilus-application.c:
+	* src/nautilus-application.h:
+	* src/nautilus-bookmarks-window.c:
+	* src/nautilus-connect-server-dialog-nonmain.c:
+	* src/nautilus-location-bar.c:
+	* src/nautilus-main.c:
+	* src/nautilus-navigation-window-menus.c:
+	* src/nautilus-shell-interface.idl:
+	* src/nautilus-shell.c:
+	* src/nautilus-window-manage-views.c:
+	* src/nautilus-window-private.h:
+	* src/nautilus-window.c:
+	Handle startup notification across corba activation.
+	Patch from Elijah Newren <newren@gmail.com>
+
+2005-02-11  Alexander Larsson  <alexl@redhat.com>
+
+	* src/file-manager/fm-tree-model.c:
+	Don't do any i/o on tree roots until they are opened.
+	This means you don't get any auth dialogs.
+	Removed the monitor on the root file totally, as that should
+	not normally change/go away anyway (and it was doing i/o).
+	
+	This changes semantics in the file a bit, we now have a dummy
+	row also if node->directory != NULL and node->parent == NULL.
+
+2005-02-10  Alexander Larsson  <alexl@redhat.com>
+
+	* configure.in:
+	Post release version bump
+
+=== nautilus 2.9.91 ===
+	
+2005-02-10  Alexander Larsson  <alexl@redhat.com>
+
+	* configure.in:
+	Bump eel requires
+
+	* NEWS:
+	Update for release
+
+2005-02-09  Alexander Larsson  <alexl@redhat.com>
+
+	* Makefile.am:
+	* nautilus-folder-handler.desktop.in:
+	Add new default folder handler NoDisplay desktop file
+	
+	* nautilus.desktop.in:
+	Add %U to exec line
+	
+	* src/Nautilus_shell.server.in:
+	Remove all the bonobo components we no longer support
+	
+	* src/file-manager/fm-directory-view.c:
+	Allow open with menu on folders (#151747)
+	
+2005-02-08  Martin Wehner  <martin.wehner@epost.de>
+
+	* src/file-manager/fm-list-view.c: (cell_renderer_edited),
+	(fm_list_view_start_renaming_file):
+	Set original_name to the new name as cell_renderer_edited()
+	might be called multiple times if the view looses focus.
+	Fixes bug #166120.
+
+2005-02-07  Martin Wehner  <martin.wehner@epost.de>
+
+	* src/file-manager/fm-properties-window.c: (get_original_file),
+	(name_field_done_editing), (update_properties_window_title):
+	Handle disappearing original_files without crashing.
+	Fixes bug #151024/158904.
+
+2005-02-07  Martin Wehner  <martin.wehner@epost.de>
+
+	* configure.in:
+	Revert libexif change as it breaks the build with new libexif.
+        
+2005-02-06  Martin Wehner  <martin.wehner@epost.de>
+
+	* libnautilus-private/nautilus-program-choosing.c:
+	(slowly_and_stupidly_obtain_timestamp),
+	(nautilus_launch_show_file), (nautilus_launch_application),
+	(nautilus_launch_desktop_file):
+	Use new gnome_desktop_item_set_launch_time() API. (#166334)
+
+	* configure.in:
+	Require gnome-desktop 2.9.91
+		
+	Patch from Elijah Newren <newren@gmail.com>
+
+2005-02-06  Martin Wehner  <martin.wehner@epost.de>
+
+	* configure.in:
+	Make libexif dependency optional again. (#165773)
+
+2005-02-05  Martin Wehner  <martin.wehner@epost.de>
+
+	* libnautilus-private/apps_nautilus_preferences.schemas.in:
+	Make default desktop font localizable. (#138731)
+	
+	Patch from Takao Fujiwar <takao.fujiwara@sun.com>
+
+2005-02-05  Martin Wehner  <martin.wehner@epost.de>
+
+	* data/Makefile.am:
+	* data/static_bookmarks.xml:
+	Remove unused file.
+
+2005-02-05  Martin Wehner  <martin.wehner@epost.de>
+
+	* src/file-manager/fm-directory-view.c:
+	(real_update_menus): Added mnemonic for Browse Folder option.
+	* src/file-manager/fm-desktop-icon-view.c:
+	(real_update_menus): Added mnemonic for Empty Trash option.
+	Fixes #162307.
+	
+	Patch from Dinoop Thomas <dinoop.thomas@wipro.com>
+	
+2005-02-04  Alexander Larsson  <alexl@redhat.com>
+
+	* src/file-manager/fm-desktop-icon-view.c (net_workarea_changed):
+	Fix workarea detection on 64bit machines.
+	Patch from Ian Wienand <ianw@gelato.unsw.edu.au>
+
+2005-02-01  Alexander Larsson  <alexl@redhat.com>
+
+	* src/file-manager/fm-directory-view.c:
+	(clipboard_targets_received):
+	Handle destroyed windows
+	
+	* src/nautilus-window.c: (nautilus_window_destroy):
+	cancel outstanding view as callbacks
+
+	Fixes #165938
+
+2005-01-31  Kjartan Maraas  <kmaraas@gnome.org>
+
+	* libnautilus-private/nautilus-directory-background.c:
+	(image_loading_done_callback): Free the color string.
+	Closes bug #154204.
+
+2005-01-30  Sven Herzberg  <herzi@gnome-de.org>
+
+	reviewed by: Martin Wehner  <martin.wehner@epost.de>
+
+	* libnautilus-private/nautilus-file-operations.c:
+	change the strings for move/copy/link/delete from "Files Moved:" to
+	"Moving file:", fixes #154839
+
+2005-01-28  Alexander Larsson  <alexl@redhat.com>
+
+	* libnautilus-private/nautilus-file.c:
+	Fix leak
+
+	* Makefile.am:
+	Remove unnecessary stuff
+
+2005-01-28  Alexander Larsson  <alexl@redhat.com>
+
+	* src/nautilus-actions.h:
+	* src/nautilus-desktop-window.c:
+	(nautilus_desktop_window_instance_init):
+	Disable close action on desktop window (#160100)
+
+2005-01-27  Martin Wehner  <martin.wehner@epost.de>
+
+	* src/nautilus-main.c: (register_icons):
+	Don't try to free NULL icon info.
+
+2005-01-27  Martin Wehner  <martin.wehner@epost.de>
+
+	* libnautilus-private/nautilus-file.c:
+	(nautilus_file_compare_for_sort_by_attribute):
+	Don't compare NULL values from files we can't get permissions for.
+	Fixes bug #153890.
+
+2005-01-27  Chris Lahey  <clahey@ximian.com>
+
+	* acconfig.h, configure.in, src/nautilus-image-properties-page.c:
+	Support the API change in libexif > 0.5.12.
+
+2005-01-27  Kjartan Maraas  <kmaraas@gnome.org>
+
+	* src/nautilus-main.c: Don't leak the icon info
+
+2005-01-27  Alexander Larsson  <alexl@redhat.com>
+
+	* src/nautilus-spatial-window.c:
+	Make path button more obvious. #145237
+	Patch from  Michael Henson <mike@axl.net>
+
+2005-01-27  Alexander Larsson  <alexl@redhat.com>
+
+	* src/file-manager/fm-directory-view.c: (ask_link_action):
+	Set focus_on_map for dnd ask dialog to avoid it ending
+	up under the browser window.
+	Patch from Jorn Baayen <jbaayen@gnome.org>
+
+2005-01-27  Alexander Larsson  <alexl@redhat.com>
+
+	* libnautilus-private/nautilus-file-operations.c:
+	(confirm_empty_trash):
+	No title on dialog.
+	Patch from Dennis Cranston <dennis_cranston@yahoo.com>
+
+2001-01-26  Ryan Lortie  <desrt@desrt.ca>
+	* libnautilus-private/nautilus-file-operations.c:
+	(handle_transfer_overwrite): Trivial string fix.
+
+2005-01-25  Alexander Larsson  <alexl@redhat.com>
+
+	* src/file-manager/fm-directory-view.c: (cancel_activate),
+	(activate_weak_notify), (cancel_activate_callback):
+	weak_unref the view if we cancel the activation.
+	Might fix #145789
+
+2005-01-25  Alexander Larsson  <alexl@redhat.com>
+
+	* configure.in:
+	Post release version bump.
+
+=== nautilus 2.9.90 ===
+	
+2005-01-25  Alexander Larsson  <alexl@redhat.com>
+
+	* NEWS:
+	Update for release.
+
+	* MAINTAINERS:
+	Add Martin, remove Darin.
+	Update daves email address.
+
+	* configure.in:
+	Bump version to 2.9.90
+	Require eel 2.9.90
+
+2005-01-25  Alexander Larsson  <alexl@redhat.com>
+
+	* libnautilus-private/nautilus-file-operations.c (confirm_empty_trash):
+	Fix typo.
+
+2005-01-25  Padraig O'Briain  <padraig.obriain@sun.com>
+
+	* libnautilus-private/nautilus-icon-container.c: 
+	(nautilus_icon_container_accessible_selection_changed_cb): Omit call
+	to nautilus_icon_container_accessible_update_selection.
+	(nautilus_icon_container_accessible_ref_selection):
+	(nautilus_icon_container_accessible_get_selection):
+	(nautilus_icon_container_accessible_remove_selection): All call
+	to nautilus_icon_container_accessible_update_selection.
+
+	Fixes bug #160087.
+	 
+2005-01-24  Alexander Larsson  <alexl@redhat.com>
+
+	* src/nautilus-window-menus.c (action_about_nautilus_callback):
+	WE WANT THE CHEESEPUFF!!!
+
+2005-01-24  Alexander Larsson  <alexl@redhat.com>
+
+	* libnautilus-private/nautilus-file-operations.c:
+	(confirm_empty_trash):
+	Use warning icon instead of info one.
+	Use GtkMessageDialog.
+	Patch from Luca Ferretti <elle.uca@libero.it>
+
+2005-01-23  Martin Wehner  <martin.wehner@epost.de>
+
+	* src/file-manager/fm-actions.h:
+	* src/file-manager/fm-desktop-icon-view.c: (real_merge_menus):
+	* src/file-manager/fm-directory-view.c: (real_update_menus):
+	* src/file-manager/nautilus-directory-view-ui.xml:
+	Remove "Reset Background" entry from folder context menus.
+	
+	Patch from Jaap Haitsma <jaap@haitsma.org>
+
+2005-01-21  Francisco Javier F. Serrador  <serrador@cvs.gnome.org>
+
+	* src/nautilus-window-menus.c: Correct License (It said Evince).
+
+2005-01-21  Alexander Larsson  <alexl@redhat.com>
+
+	* src/nautilus-window-menus.c: (action_about_nautilus_callback):
+	Add license to about dialog.
+	Change copyright statement.
+
+	Patch from Luca Ferretti <elle.uca@libero.it>
+
+2005-01-20  Martin Wehner  <martin.wehner@epost.de>
+
+	* libnautilus-private/apps_nautilus_preferences.schemas.in:
+	Fix sidebar_width typo in gconf schema (#162204).
+
+	Patch from J. Christopher Six <j.christopher.six@gmail.com>
+
+2005-01-20  Martin Wehner  <martin.wehner@epost.de>
+
+	* libnautilus-private/nautilus-column-chooser.c:
+	(button_new_with_mnemonic), (add_buttons):
+	Add stock arrow icons to "Move Up/Down" buttons.
+
+	Patch from Michael Gossard <michael.gossard@free.fr>
+
+2005-01-19  Alexander Larsson  <alexl@redhat.com>
+
+	* src/nautilus-window-menus.c: (action_about_nautilus_callback):
+	Use GtkAboutDialog.
+
+	Patch from Luca Ferretti <elle.uca@libero.it>
+
+2005-01-19  Alexander Larsson  <alexl@redhat.com>
+
+	* nautilus-home.desktop.in:
+	Fix icon
+	
+	* nautilus.desktop.in:
+	Put in menus.
+
+	Patch from Luca Ferretti <elle.uca@libero.it>
+
+2005-01-18  Alexander Larsson  <alexl@redhat.com>
+
+	* src/nautilus-main.c: (main):
+	* src/nautilus-window.c: (nautilus_window_class_init):
+	Better default icon.
+	Patch from Jaap Haitsma <jaap@haitsma.org>
+
+2005-01-17  Alexander Larsson  <alexl@redhat.com>
+
+	* src/nautilus-connect-server-dialog.c: (connect_to_server):
+	Don't use destroyed dialog.
+	Patch from Vincent Untz <vincent@vuntz.net>.
+
+2005-01-16  Francisco Javier F. Serrador  <serrador@cvs.gnome.org>
+
+	* src/file-manager/fm-icon-view.c: Applied patch from Tierry
+	Moisan that resolves trivial bug #159128.
+
+2005-01-14  Alexander Larsson  <alexl@redhat.com>
+
+	* Makefile.am:
+	* src/.cvsignore:
+	* src/Makefile.am:
+	* src/nautilus-connect-server-dialog-main.c: (dialog_destroyed),
+	(show_uri), (nautilus_connect_server_dialog_present_uri), (main):
+	* src/nautilus-connect-server-dialog-nonmain.c:
+	(nautilus_connect_server_dialog_present_uri):
+	* src/nautilus-connect-server-dialog.c: (connect_to_server),
+	(response_callback), (nautilus_connect_server_dialog_new):
+	* src/nautilus-connect-server-dialog.h:
+	Make connect to server dialog availible as separate application.
+
+	Patch from Vincent Untz <vincent@vuntz.net>
+	
+2005-01-14  Alexander Larsson  <alexl@redhat.com>
+
+	* libnautilus-private/nautilus-file-utilities.[ch]:
+	New function nautilus_ensure_unique_file_name
+
+	* libnautilus-private/nautilus-link.[ch]:
+	* libnautilus-private/nautilus-link-desktop-file.[ch]:
+	Uniquify name for nautilus_link_local_create if requested.
+	
+	* src/file-manager/fm-directory-view.c:
+	(fm_directory_view_handle_url_drop):
+	Uniquify desktop link name
+
+	Patch from Jorn Baayen <jbaayen@gnome.org>
+
+2005-01-13  Alexander Larsson  <alexl@redhat.com>
+
+	* libnautilus-private/nautilus-icon-container.[ch]:
+	* libnautilus-private/nautilus-marshal.list:
+	Add handle_url signal
+	Fix argument list for handle_uri_list
+
+	* libnautilus-private/nautilus-dnd.[ch]:
+	Add nautilus_drag_default_drop_action_for_url
+	
+	* libnautilus-private/nautilus-icon-dnd.c: (receive_dropped_url),
+	(nautilus_icon_container_get_drop_action),
+	(drag_data_received_callback):
+	Handle URL drops separately from URI_LIST
+	Set different actions for URL drop
+	
+	* libnautilus-private/nautilus-tree-view-drag-dest.[ch]:
+	(get_drop_action), (receive_dropped_uri_list),
+	(receive_dropped_url), (drag_data_received_callback),
+	(nautilus_tree_view_drag_dest_class_init):
+	Add handle_url and handle_uri lists
+	Set different actions for URL drop
+	Fix bug that made url_list & url drops not work
+	
+	* src/file-manager/fm-directory-view.[ch]: (revert_slashes),
+	(ask_link_action), (fm_directory_view_handle_url_drop),
+	(fm_directory_view_handle_uri_list_drop):
+	Move url and uri_list drop handling here. Make it handle
+	url drops better.
+	
+	* src/file-manager/fm-icon-view.c: (icon_view_handle_url),
+	(icon_view_handle_uri_list), (fm_icon_view_init):
+	* src/file-manager/fm-list-view.c: (list_view_handle_url),
+	(list_view_handle_uri_list), (create_and_set_up_tree_view):
+	Call up to the drop code in directory view.
+
+	The above is based on a patch from Jorn Baayen <jbaayen@gnome.org>
+
+	* libnautilus-private/nautilus-directory.c:
+	(nautilus_directory_schedule_metadata_copy):
+	Handle source_directory being NULL. (happens on toplevel uri)
+
+	* libnautilus-private/nautilus-file-operations.c:
+	(nautilus_file_operations_copy_move):
+	Handle source_dir_uri being NULL. (happens on toplevel uri)
+
+	* libnautilus-private/nautilus-link-desktop-file.c:
+	(nautilus_link_desktop_file_local_create):
+	Use right icon field
+	
+2005-01-12  Alexander Larsson  <alexl@redhat.com>
+
+	* src/file-manager/fm-actions.h:
+	* src/file-manager/fm-directory-view.c:
+	(volume_or_drive_unmounted_callback),
+	(volume_or_drive_ejected_callback),
+	(action_unmount_volume_callback), (action_eject_volume_callback),
+	(real_update_menus_volumes):
+	* src/file-manager/nautilus-directory-view-ui.xml:
+	Allow eject on unmounted devices.
+	Patch from Magnus Damm <magnus.damm@gmail.com>
+
+2005-01-12  Alexander Larsson  <alexl@redhat.com>
+
+	* src/file-manager/fm-icon-view.c: (icon_view_handle_uri_list):
+	Don't user GNOME_DESKTOP_ITEM_LOAD_ONLY_IF_EXISTS, it doesn't mean
+	what you think, it means don't load if the app the desktop file
+	references doesn't exist.
+
+2005-01-12  Alexander Larsson  <alexl@redhat.com>
+
+	* libnautilus-private/Makefile.am:
+	* libnautilus-private/nautilus-link-historical.c:
+	* libnautilus-private/nautilus-link-historical.h:
+	Remove historical link support.
+	
+	* libnautilus-private/nautilus-link-desktop-file.[ch]:
+	* libnautilus-private/nautilus-link.[ch]:
+	Remove historical link support and unused functions.
+	
+	* src/file-manager/fm-directory-view.h:
+	Remove unused declaration.
+	
+	* src/file-manager/fm-icon-view.c:
+	Fix up due to small api change for nautilus-link.
+	
+	* src/file-manager/fm-properties-window.c: (set_icon_callback):
+	Fix icon change for desktop files that point to nonexisting binaries.
+
+2005-01-12  Alexander Larsson  <alexl@redhat.com>
+
+	* src/nautilus-main.c (register_icons):
+	Remove debug spew
+
+2005-01-11  Alexander Larsson  <alexl@redhat.com>
+
+	* libnautilus-private/nautilus-icon-factory.c:
+	(nautilus_icon_factory_get_icon_for_file):
+	Special case icons for burn: and computer:
+	
+	* src/nautilus-main.c: (register_icons):
+	* src/nautilus-navigation-window-menus.c:
+	* src/nautilus-window-menus.c:
+	Fix up icons and names in go/places menu.
+	Fixes #162750 and #149941
+
+	Based on patch from dennis_cranston@yahoo.com and Jaap A. Haitsma
+
+2005-01-11  Alexander Larsson  <alexl@redhat.com>
+
+	* src/nautilus-navigation-window.c (real_set_title):
+	Make window title "location - File Browser", not "File Browser: location".
+	Fixes #149008. Patch by Gustavo Carneiro.
+
+2005-01-11  Alexander Larsson  <alexl@redhat.com>
+
+	* configure.in:
+	Post release version bump
+
+=== nautilus 2.9.2 ===
+	
+2004-01-11  James Henstridge  <james@jamesh.id.au>
+
+	* test/Makefile.am: don't define GNOMELOCALEDIR in INCLUDES.
+
+	* src/Makefile.am: remove desktop and server files on clean.
+	Don't include GNOMELOCALEDIR in INCLUDES, since it is now defined
+	in config.h.
+
+	* Makefile.am: remove desktop files on clean, and intltool files
+	on distclean.
+
+	* acconfig.h: remove, since it isn't needed anymore.
+
+	* configure.in: remove some macro calls not needed with newer
+	automakes, and use newer versions of some macros.
+
+	* autogen.sh: require Automake >= 1.7.
+
+2005-01-11  Alexander Larsson  <alexl@redhat.com>
+
+	* NEWS:
+	Update for release.
+
+	* configure.in:
+	Require eel 2.92.
+
+2005-01-11  Alexander Larsson  <alexl@redhat.com>
+
+	* configure.in (STARTUP_NOTIFICATION_PACKAGE):
+	Add back mk.
+
+2005-01-10  Alexander Larsson  <alexl@redhat.com>
+
+	* configure.in (STARTUP_NOTIFICATION_PACKAGE):
+	Remove mk for ALL_LINGUAS since it broke the build.
+
+2004-12-17  Alexander Larsson  <alexl@redhat.com>
+
+	* libnautilus-private/nautilus-icon-factory.c: (load_icon_file):
+	Don't use frames for images with alpha.
+
+	Patch from Jaap Haitsma <jaap@haitsma.org>
+	
+2004-12-15  Vijaykumar Patwari <vijaykumar.patwari@wipro.com>
+
+	* src/nautilus-bookmarks-window.[ch]:
+	(open_selected_bookmark): New function, choose if to open in 
+	parent or new window.
+	(get_bookmark_nautilus_navigation_window_new): Get New window.
+	(on_jump_button_clicked): Call open_selected_bookmark.
+	(on_row_activated): Call open_selected_bookmark.
+	* src/nautilus-navigation-window-menus.c: 
+	(get_or_create_bookmarks_window): Reset signals for the 
+	edit bookmark dialog.
+	fixes bug #160224.
+	
+2004-12-15  Alexander Larsson  <alexl@redhat.com>
+
+	* configure.in:
+	Require glib 2.6.0
+	
+	* libnautilus-private/nautilus-file-utilities.c:
+	(nautilus_get_uri_shortname_for_display):
+	* libnautilus-private/nautilus-file.c:
+	(nautilus_file_get_display_name_nocopy):
+	Use g_filename_display_basename() for display names
+
+2004-12-15  Alexander Larsson  <alexl@redhat.com>
+
+	* src/file-manager/fm-list-view.c: (cell_renderer_edited),
+	(fm_list_view_start_renaming_file):
+	* src/file-manager/fm-properties-window.c:
+	(name_field_done_editing):
+	Make sure we don't rename files if the name was never
+	changed from the original display name.
+
+2004-12-15  Alexander Larsson  <alexl@redhat.com>
+
+	* src/nautilus-location-dialog.c: (nautilus_location_dialog_new):
+	Fill in ctrl-l dialog correctly for desktop.
+	
+	Patch from Matthew Gatto <poobar@nycap.rr.com>
+
+2004-12-15  Alexander Larsson  <alexl@redhat.com>
+
+	* libnautilus-private/nautilus-icon-container.c:
+	(nautilus_icon_container_update_icon):
+	* libnautilus-private/nautilus-icon-factory.c: (load_icon_file):
+	* libnautilus-private/nautilus-thumbnails.c:
+	(nautilus_thumbnail_frame_image),
+	(nautilus_thumbnail_load_framed_image):
+	* libnautilus-private/nautilus-thumbnails.h:
+	Better handling of icon sizes, including
+	framing of large file-as-icon images.
+
+	Patches from Jaap Haitsma <jaap@haitsma.org>
+
+2004-12-13  Dwayne Bailey  <dwayne@translate.org.za>
+
+	* configure.in: Added "zu" to ALL_LINGUAS.
+
+2004-12-12  Alexander Larsson  <alexl@redhat.com>
+
+	* libnautilus-private/nautilus-desktop-link-monitor.c:
+	(destroy_desktop_link_monitor),
+	(nautilus_desktop_link_monitor_get), (volume_file_name_used),
+	(nautilus_desktop_link_monitor_make_filename_unique),
+	(create_volume_link), (nautilus_desktop_link_monitor_init):
+	* libnautilus-private/nautilus-desktop-link-monitor.h:
+	* libnautilus-private/nautilus-desktop-link.c:
+	(nautilus_desktop_link_new_from_volume):
+	Make sure volume filenames are unique (#153888)
+
+2004-12-12  Alexander Larsson  <alexl@redhat.com>
+
+	* libnautilus-private/nautilus-clipboard.c (merge_out_clipboard_menu_items):
+	Disconnect from right object.
+
+2004-11-29  Alexander Larsson  <alexl@redhat.com>
+
+	* src/file-manager/fm-directory-view.c:
+	(add_application_to_open_with_menu), (real_update_menus):
+	Fix underscore escaping in open with menu.
+
+2004-11-29  Alexander Larsson  <alexl@redhat.com>
+
+	* libnautilus-private/nautilus-bookmark.c:
+	(nautilus_bookmark_get_pixbuf):
+	Force size for pixbufs.
+	
+	* libnautilus-private/nautilus-icon-factory.c: (load_icon_file):
+	Load force-sized svgs right.
+	(nautilus_icon_factory_get_pixbuf_from_name):
+	Allow force-size loading
+	
+	* libnautilus-private/nautilus-icon-factory.h:
+	Allow force-size loading in nautilus_icon_factory_get_pixbuf_from_name
+	
+	* libnautilus-private/nautilus-ui-utilities.c:
+	(nautilus_action_from_menu_item),
+	(nautilus_toolbar_action_from_menu_item):
+	* src/nautilus-emblem-sidebar.c: (create_emblem_widget):
+	* src/nautilus-property-browser.c: (make_drag_image),
+	(make_properties_from_directories):
+	* src/nautilus-sidebar-title.c: (update_icon):
+	* src/file-manager/fm-directory-view.c:
+	(add_extension_action_for_files):
+	* src/file-manager/fm-properties-window.c: (create_emblems_page):
+	* src/file-manager/fm-tree-model.c:
+	(tree_node_get_pixbuf_from_factory):
+	
+	Force-size load icons
+	
+	* src/nautilus-throbber.c: (nautilus_throbber_instance_init),
+	(nautilus_throbber_finalize):
+	Disconnect icon theme changed signal on finalize.
+
+2004-11-29  Alexander Larsson  <alexl@redhat.com>
+	
+	* libnautilus-private/nautilus-file-dnd.c:
+	(nautilus_drag_can_accept_item):
+	Handle drags to desktop items.
+
+2004-11-29  Dwayne Bailey  <dwayne@translate.org.za>
+
+	* configure.in: Added "nso" to ALL_LINGUAS.
+
+2004-11-29  Alexander Larsson  <alexl@redhat.com>
+
+	* libnautilus-private/nautilus-icon-container.c:
+	(canvas_position_to_grid_position):
+	Fix positioning. Makes find_new_empty_spot tighter.
+	Patch from Jimmy Do <crispyleaves@gmail.com>
+
+2004-11-29  Alexander Larsson  <alexl@redhat.com>
+
+	* libnautilus-private/nautilus-icon-container.c: (snap_position),
+	(find_empty_location):
+	Fix a few typos in icon placement.
+	Patch from Jimmy Do <crispyleaves@gmail.com>
+
+2004-11-25  Marco Pesenti Gritti  <marco@gnome.org>
+
+	* src/file-manager/Makefile.am:
+
+	No need to define VERSION here, it's aleady in
+	config.h. Fix the build.
+
+2004-11-25  Marco Pesenti Gritti  <marco@gnome.org>
+
+	reviewed by: Alexander Larsson  <alexl@redhat.com>
+
+	* configure.in:
+
+	Bump gnome-vfs required version
+
+	* libnautilus-private/nautilus-mime-actions.c:
+	(nautilus_mime_get_default_application_for_file),
+	(application_equal), (get_open_with_mime_applications),
+	(nautilus_mime_get_open_with_applications_for_file),
+	(nautilus_mime_get_applications_for_file),
+	(nautilus_mime_has_any_applications_for_file):
+	* libnautilus-private/nautilus-mime-actions.h:
+	* libnautilus-private/nautilus-program-choosing.c:
+	(nautilus_launch_show_file), (nautilus_launch_application):
+	* src/file-manager/fm-directory-view.c: (reset_open_with_menu),
+	(activate_check_mime_types):
+	* src/nautilus-information-panel.c: (command_button_callback),
+	(add_command_buttons), (nautilus_information_panel_update_buttons):
+
+	Remove all mime api deprecated calls and replace them with the
+	new API. Fix bug #159435.
+
+2004-11-24  Alexander Larsson  <alexl@redhat.com>
+
+	* configure.in: 
+	Post release version bump
+
+=== nautilus 2.9.1 ===
+	
+2004-11-24  Alexander Larsson  <alexl@redhat.com>
+
+	* NEWS:
+	Update for release.
+
+2004-11-22  Alexander Larsson  <alexl@redhat.com>
+
+	* libnautilus-private/nautilus-undo-signal-handlers.c:
+	Fix include.
+
+2004-11-22  Alexander Larsson  <alexl@redhat.com>
+        * Merge bonobo-slay-branch
+	
+2004-11-22  Alexander Larsson  <alexl@redhat.com>
+
+	* src/nautilus-window.c: (action_view_as_callback),
+	(nautilus_window_synch_view_as_menus):
+	Don't reenter action callback when switching views.
+
+2004-11-19  Dave Camp  <dave@novell.com>
+
+	* src/file-manager/fm-directory-view.c: (reset_open_with_menu),
+	(can_show_default_app), (real_update_menus): Fix some jumping
+	menus.
+	* test/Makefile.am: Don't link to libnautilus
+
+2004-11-19  Alexander Larsson  <alexl@redhat.com>
+
+	* libnautilus-private/nautilus-mime-actions.c:
+	removed unneeded includes
+	
+	* src/nautilus-application.c:
+	* src/nautilus-desktop-window.c:
+	Removed app_id property on NautilusWindow
+	
+	* src/nautilus-main.c: (main):
+	Remove old code
+	
+	* src/nautilus-navigation-window.c:
+	* src/nautilus-sidebar-title.c:
+	* src/nautilus-window-menus.c:
+	* src/file-manager/fm-ditem-page.c:
+	Remove bonobo comments
+	
+	* src/nautilus-window.c:
+	Remove app_id property
+	fix last bonobo details
+	
+	* src/file-manager/fm-actions.h:
+	* src/file-manager/fm-directory-view.c:
+	* src/file-manager/nautilus-directory-view-ui.xml:
+	remove edit launcher action
+
+2004-11-19  Alexander Larsson  <alexl@redhat.com>
+
+	* configure.in:
+	Require new eel
+	
+	* src/file-manager/fm-actions.h:
+	* src/file-manager/fm-directory-view.[ch]:
+	* src/file-manager/nautilus-directory-view-ui.xml:
+	* src/nautilus-actions.h:
+	* src/nautilus-shell-ui.xml:
+	* src/nautilus-spatial-window-ui.xml:
+	* src/nautilus-spatial-window.c:
+	* src/nautilus-window-menus.c:
+	* src/nautilus-window.[ch]:
+	Implement some accels as GtkBindings instead to avoid
+	overriding widget-specific keybindings like "delete" and "backspace".
+
+2004-11-19  Alexander Larsson  <alexl@redhat.com>
+
+	* src/nautilus-navigation-window.c:
+	* src/nautilus-window-private.h:
+	Put location entry etc in a toolbar.
+
+2004-11-19  Alexander Larsson  <alexl@redhat.com>
+
+	* libnautilus-private/nautilus-file.c: (is_desktop_file),
+	(nautilus_file_is_nautilus_link):
+	Don't check for "application/x-gnome-app-info", as that is already
+	handled by the alias system. This also avoids stating for a
+	mimetype xml file.
+	
+	* src/nautilus-throbber.c:
+	Don't create a new icon theme for each throbber.
+	Use GtkIconTheme instead of GnomeIconTheme
+	
+	* libnautilus-private/nautilus-ui-utilities.[ch]:
+	New function nautilus_ui_string_get to cache the loaded ui files.
+	
+	* src/nautilus-navigation-window.c:
+	Remove old bonoboui stuff
+	
+	* src/nautilus-navigation-window-menus.c:
+	Open New window is Ctrl-N.
+	Use the new nautilus_ui_string_get call
+	
+	* src/nautilus-spatial-window.c:
+	* src/nautilus-window-menus.c: 
+	* src/file-manager/fm-desktop-icon-view.c:
+	* src/file-manager/fm-directory-view.c:
+	* src/file-manager/fm-icon-view.c:
+	* src/file-manager/fm-list-view.c:
+	Use the new nautilus_ui_string_get call
+	
+	* src/file-manager/nautilus-directory-view-ui.xml:
+	* src/file-manager/nautilus-icon-view-ui.xml:
+	Name separators to work around bug #158620
+	
+2004-11-18  Alexander Larsson  <alexl@redhat.com>
+
+	* src/file-manager/fm-actions.h:
+	* src/file-manager/fm-directory-view.c:
+	* src/file-manager/nautilus-desktop-icon-view-ui.xml:
+	* src/file-manager/nautilus-directory-view-ui.xml:
+	* src/file-manager/nautilus-icon-view-ui.xml:
+	* src/file-manager/nautilus-list-view-ui.xml:
+	* src/nautilus-actions.h:
+	* src/nautilus-navigation-window-ui.xml:
+	* src/nautilus-shell-ui.xml:
+	* src/nautilus-spatial-window-ui.xml:
+	* src/nautilus-spatial-window.c:
+	* src/nautilus-window-menus.c:
+	* src/nautilus-window.[ch]:
+	Add all extra accellerators and clean up ui files.
+
+2004-11-18  Alexander Larsson  <alexl@redhat.com>
+
+	* src/nautilus-window-menus.c:
+	* src/nautilus-window-toolbars.c:
+	* libnautilus-private/nautilus-ui-utilities.[ch]:
+	(nautilus_action_from_menu_item), (nautilus_toolbar_action_from_menu_item):
+	Move code to utility functions.
+
+2004-11-18  Alexander Larsson  <alexl@redhat.com>
+
+	* libnautilus-private/nautilus-file-utilities.[ch]:
+	* src/nautilus-spatial-window.c:
+	* src/nautilus-navigation-window-menus.c:
+	* src/nautilus-window-menus.c:
+	Move some functions to nautilus-ui-utilities
+	
+	* libnautilus-private/Makefile.am:
+	* libnautilus-private/nautilus-ui-utilities.[ch]:
+	Various ui utility functions
+	
+	* src/file-manager/fm-desktop-icon-view.c:
+	* src/file-manager/fm-directory-view.c:
+	* src/file-manager/fm-icon-view.c: 
+	* src/file-manager/fm-list-view.c:
+	Unmerge everything on destroy
+	
+	* src/nautilus-shell-ui.xml:
+	Remove unused stuff
+	
+2004-11-18  Alexander Larsson  <alexl@redhat.com>
+
+	* libnautilus-private/nautilus-clipboard-monitor.c:
+	Handle ownership changes from XFixes
+	
+	* libnautilus-private/Makefile.am:
+	* libnautilus-private/nautilus-clipboard-ui.xml:
+	Remove (is now inline)
+	
+	* libnautilus-private/nautilus-clipboard.[ch]:
+	Convert to GtkUIManager
+	
+	* src/nautilus-location-bar.c:
+	* src/nautilus-notes-viewer.c:
+	Adapt to NautilusClipboard changes
+
+	* src/nautilus-window-menus.c:
+	Remove duplicated action
+
+	* src/file-manager/fm-actions.h:
+	* src/file-manager/fm-directory-view.c:
+	* src/file-manager/fm-icon-view.c:
+	* src/file-manager/fm-list-view.c:
+	* src/file-manager/nautilus-directory-view-ui.xml:
+	Adapt to NautilusClipboard changes
+	Fix paste into folder to not use stock accelerator
+
+2004-11-17  Alexander Larsson  <alexl@redhat.com>
+
+	* components/Makefile.am:
+	Remove references to throbber
+	
+	* src/Makefile.am:
+	* src/nautilus-throbber.[ch]:
+	Moved throbber here and made it not be a bonobo object
+	
+	* src/nautilus-window-private.h:
+	* src/nautilus-window-toolbars.c:
+	Work with the throbber
+
+2004-11-17  Alexander Larsson  <alexl@redhat.com>
+
+	* src/nautilus-application.c:
+	* src/nautilus-navigation-window.c:
+	* src/nautilus-spatial-window.c:
+	* src/nautilus-window-private.h:
+	* src/nautilus-window.c:
+	Make initial window geometry work.
+
+2004-11-17  Alexander Larsson  <alexl@redhat.com>
+
+	* src/nautilus-image-properties-page.c: (get_property_pages):
+	Only show for images.
+
+2004-11-17  Alexander Larsson  <alexl@redhat.com>
+
+	* src/file-manager/fm-properties-window.h:
+	Don't include libnautilus files.
+
+2004-11-17  Alexander Larsson  <alexl@redhat.com>
+
+	* src/file-manager/fm-desktop-icon-view.c:
+	* src/nautilus-navigation-window.c:
+	* src/nautilus-desktop-window.c:
+	Remove old defines
+
+	* src/file-manager/fm-directory-view.c:
+	* src/file-manager/nautilus-directory-view-ui.xml:
+	* src/nautilus-navigation-window-ui.xml:
+	* src/nautilus-shell-ui.xml:
+	Make the menus look like pre-bonobo-removal
+
+2004-11-17  Alexander Larsson  <alexl@redhat.com>
+
+	* src/file-manager/fm-desktop-icon-view.c: (real_merge_menus):
+	Don't have use default background on desktop context menu.
+
+2004-11-17  Alexander Larsson  <alexl@redhat.com>
+
+	* Makefile.am:
+	Remove libnautilus-adapter subdir
+	
+	* components/Makefile.am:
+	Don't build throbber atm
+	
+	* src/nautilus-navigation-action.c:
+	Use GtkMenuToolButton instead of NautilusArrowToolbutton
+	
+	* src/Makefile.am:
+	* src/nautilus-arrow-toolbutton.[ch]:
+	Remove.
+
+2004-11-16  Anders Carlsson  <andersca@gnome.org>
+
+	* libnautilus-private/nautilus-window-info.c:
+	(nautilus_window_info_get_ui_manager):
+	It's NULL now, not CORBA_OBJECT_NIL.
+	
+2004-11-16  Alexander Larsson  <alexl@redhat.com>
+
+	* libnautilus-private/nautilus-view.h:
+	remove bonoboui inclide
+	
+	* src/nautilus-navigation-action.[ch]:
+	Add navigation GtkAction, based on epi code
+	
+	* src/nautilus-window-menus.c:
+	* src/nautilus-window-toolbars.c:
+	Correctly handle toolbar icons for extensions
+
+2004-11-16  Alexander Larsson  <alexl@redhat.com>
+
+	* configure.in:
+	Remove bonoboui dependencies
+	
+	* libnautilus-private/Makefile.am:
+	* libnautilus-private/nautilus-bonobo-extensions.[ch]:
+	* libnautilus-private/nautilus-bonobo-ui.h:
+	Remove unneeded files
+	
+	* libnautilus-private/nautilus-clipboard.c:
+	Comment out for now.
+	
+	* libnautilus-private/nautilus-directory-metafile-monitor.c:
+	* libnautilus-private/nautilus-metafile.c:
+	* src/nautilus-application.c: 
+	* src/nautilus-history-sidebar.c:
+	* src/nautilus-information-panel.c:
+	* src/nautilus-main.c: (main):
+	* src/nautilus-notes-viewer.c:
+	* src/nautilus-sidebar-title.c:
+	* src/file-manager/fm-properties-window.c:
+	Remove bonobo includes
+	
+	* libnautilus-private/nautilus-file-utilities.[ch]:
+	(nautilus_get_ui_directory), (nautilus_ui_file):
+	Util functions for ui files.
+	
+	* libnautilus-private/nautilus-view.[ch]:
+	* libnautilus-private/nautilus-window-info.[ch]:
+	Remove bonoboui methods
+	
+	* src/Makefile.am:
+	Add new files, remove some old ones
+	Move ui files to datadir/nautilus/ui
+	
+	* src/nautilus-actions.h:
+	New file with action names
+	
+	* src/nautilus-arrow-toolbutton.[ch]:
+	New widget for back/forward buttons.
+	
+	* src/nautilus-desktop-window.c:
+	* src/nautilus-navigation-window-menus.c:
+	* src/nautilus-navigation-window-ui.xml:
+	* src/nautilus-navigation-window.[ch]:
+	* src/nautilus-shell-ui.xml:
+	* src/nautilus-spatial-window-ui.xml:
+	* src/nautilus-spatial-window.c:
+	* src/nautilus-window-manage-views.[ch]: 
+	* src/nautilus-window-menus.c:
+	* src/nautilus-window-private.h:
+	* src/nautilus-window-toolbars.c:
+	* src/nautilus-window.[ch]:
+	Initial port to GtkUIManager
+	
+	* src/nautilus-profiler.[ch]:
+	Remove
+	
+	* src/file-manager/Makefile.am:
+	* src/file-manager/fm-actions.h:
+	New file with action names
+	
+	* src/file-manager/fm-desktop-icon-view.c:
+	* src/file-manager/fm-directory-view.[ch]: 
+	* src/file-manager/fm-icon-view.c:
+	* src/file-manager/fm-list-view.c:
+	* src/file-manager/nautilus-desktop-icon-view-ui.xml:
+	* src/file-manager/nautilus-directory-view-ui.xml:
+	* src/file-manager/nautilus-icon-view-ui.xml:
+	* src/file-manager/nautilus-list-view-ui.xml:
+	Initial port of views to GtkUIManager
+
+2004-11-09  Alexander Larsson  <alexl@redhat.com>
+
+	* libnautilus-private/nautilus-bonobo-extensions.[ch]:
+	Remove some unused bonobo extensions.
+	
+	* libnautilus-private/Makefile.am:
+	* src/nautilus-navigation-window.c:
+	* src/nautilus-property-browser.c:
+	* src/nautilus-spatial-window.c:
+	* src/nautilus-window.c:
+	* libnautilus-private/nautilus-drag-window.[ch]:
+	Remove NautilusDragWindow (not used anyway)
+
+2004-11-09  Alexander Larsson  <alexl@redhat.com>
+
+	* configure.in:
+	* libnautilus-private/Makefile.am:
+	* libnautilus-private/nautilus-directory-async.c:
+	* libnautilus-private/nautilus-lib-self-check-functions.h:
+	* libnautilus-private/nautilus-medusa-support.[ch]:
+	* libnautilus-private/nautilus-metafile.c:
+	* libnautilus-private/nautilus-search-uri.[ch]:
+	* src/Makefile.am:
+	* src/file-manager/Makefile.am:
+	* src/file-manager/fm-search-list-view.[ch]:
+	* src/file-manager/nautilus-indexing-info.[ch]:
+	* src/file-manager/nautilus-search-list-view-ui.xml:
+	* src/nautilus-application.c:
+	* src/nautilus-complex-search-bar.[ch]:
+	* src/nautilus-navigation-window-menus.c:
+	* src/nautilus-navigation-window-ui.xml:
+	* src/nautilus-navigation-window.[ch]:
+	* src/nautilus-search-bar-criterion-private.h:
+	* src/nautilus-search-bar-criterion.[ch]:
+	* src/nautilus-search-bar-private.h:
+	* src/nautilus-search-bar.[ch]:
+	* src/nautilus-shell-ui.xml:
+	* src/nautilus-sidebar-title.c:
+	* src/nautilus-simple-search-bar.[ch]:
+	* src/nautilus-spatial-window.c:
+	* src/nautilus-switchable-navigation-bar.[ch]:
+	* src/nautilus-switchable-search-bar.[ch]:
+	* src/nautilus-window-manage-views.c:
+	* src/nautilus-window-menus.c:
+	* src/nautilus-window.c:
+	Remove all traces of old medusa support.
+	
+2004-11-09  Alexander Larsson  <alexl@redhat.com>
+
+	* libnautilus-private/nautilus-icon-factory.[ch]:
+	(nautilus_get_relative_icon_size_for_zoom_level):
+	New function.
+	
+	* libnautilus-private/nautilus-view.[ch]:
+	Redo the zooming interface
+	
+	* src/file-manager/fm-directory-view.[ch]:
+	* src/file-manager/fm-icon-view.c:
+	* src/file-manager/fm-list-view.c:
+	Implement the new interface for zooming and clean up.
+	Remove the "default zoom affects fonts" behaviour.
+	
+	* src/nautilus-navigation-window.c: 
+	* src/nautilus-zoom-control.[ch]:
+	Use the new simplified zoom interfaces
+
+2004-11-09  Alexander Larsson  <alexl@redhat.com>
+
+	* libnautilus-private/nautilus-directory-async.c:
+	(nautilus_async_destroying_file), (extension_info_cancel),
+	(info_provider_idle_callback), (info_provider_callback):
+	* libnautilus-private/nautilus-directory-private.h:
+	Handle the case when the file we're getting extension info
+	from goes away.
+
+2004-11-08  Alexander Larsson  <alexl@redhat.com>
+
+	* src/nautilus-navigation-window.c:
+	(nautilus_navigation_window_set_up_sidebar):
+	* src/nautilus-window-manage-views.c:
+	(viewed_file_changed_callback):
+	Remove some BONOBO TODOs
+
+2004-11-08  Alexander Larsson  <alexl@redhat.com>
+
+	* components/Makefile.am:
+	Remove image_properties subdir
+	
+	* src/Makefile.am:
+	* src/nautilus-application.c: (nautilus_application_instance_init):
+	* src/nautilus-image-properties-page.[ch]:
+	Image property page using new system
+	
+	* src/nautilus-notes-viewer.c:
+	add static
+
+2004-11-08  Alexander Larsson  <alexl@redhat.com>
+
+	* libnautilus-private/Makefile.am:
+	* libnautilus-private/nautilus-sidebar-factory.c:
+	* libnautilus-private/nautilus-sidebar-factory.h:
+	Remove old sidebar-factory API
+	
+	* src/file-manager/fm-tree-view.c: 
+	* src/nautilus-emblem-sidebar.c:
+	* src/nautilus-history-sidebar.c:
+	* src/nautilus-information-panel.c:
+	* src/nautilus-navigation-window.c:
+	Convert to new provider API.
+
+2004-11-08  Alexander Larsson  <alexl@redhat.com>
+
+	* libnautilus-private/Makefile.am:
+	* libnautilus-private/nautilus-sidebar-provider.[ch]:
+	Add new extensions-style sidebar provider interface
+	
+	* src/nautilus-navigation-window.c:
+	Use it.
+	
+	* src/nautilus-notes-viewer.[ch]:
+	Convert notes viewer to new iface
+
+2004-11-08  Alexander Larsson  <alexl@redhat.com>
+
+	* src/Makefile.am:
+	* src/nautilus-application.c: (nautilus_application_instance_init):
+	* src/nautilus-notes-sidebar.[ch]:
+	* src/nautilus-notes-viewer.[ch]:
+	Turn NautilusNotesSidebar into NautilusNotesViewer that is also a
+	property page
+
+2004-11-08  Alexander Larsson  <alexl@redhat.com>
+
+	* components/Makefile.am:
+	Remove emblem subdir
+	
+	* libnautilus-private/nautilus-window-info.[ch]:
+	* src/nautilus-window.c: (nautilus_window_set_hidden_files_mode):
+	hidden_files_mode_changed signal
+
+	* src/file-manager/Makefile.am:
+	* src/file-manager/fm-tree-view.[ch]:
+	* src/nautilus-application.c: (nautilus_application_instance_init):
+	Make tree view work with new system.
+	
+	* src/nautilus-window-manage-views.c: (load_new_location),
+	(location_has_really_changed):
+	Only emit loading_uri after load_underway has been reported.
+
+2004-11-05  Alexander Larsson  <alexl@redhat.com>
+
+	* src/Makefile.am:
+	* src/nautilus-emblem-sidebar.[ch]:
+	* src/nautilus-application.c:
+	Add emblem sidebar, based on old compontent
+	now uses NautilusSignaller to detect/signal emblem changes
+	
+	* src/nautilus-property-browser.c:
+	Catch the emblems_changed signal and refresh
+
+2004-11-05  Alexander Larsson  <alexl@redhat.com>
+
+	* src/file-manager/fm-list-view.c:
+	Fix crash when switching view.
+
+	* src/nautilus-history-sidebar.c:
+	Some cleanups
+
+	* src/nautilus-navigation-window.c:
+	Fix unref-null warning
+	
+	* src/Makefile.am:
+	* src/nautilus-application.c:
+	* src/nautilus-notes-sidebar.[ch]:
+	Add notes sidebar widget, based on old component
+
+	* components/Makefile.am (SUBDIRS):
+	Remove notes
+
+2004-11-05  Alexander Larsson  <alexl@redhat.com>
+
+	* components/Makefile.am:
+	Remove stuff that are now replaced or not needed anymore.
+	
+	* libnautilus-private/nautilus-window-info.[ch]:
+	* src/nautilus-window.c:
+	Add nautilus_window_info_get_history.
+	
+	* src/Makefile.am:
+	* src/nautilus-history-sidebar.[ch]:
+	* src/nautilus-application.c: (nautilus_application_instance_init):
+	Add history sidebar widget, based on old component.
+	
+	* src/nautilus-information-panel.[ch]:
+	Some fixes
+
+2004-11-05  Alexander Larsson  <alexl@redhat.com>
+
+	* libnautilus-private/nautilus-directory-background.c:
+	Fix spew
+	
+	* libnautilus-private/nautilus-sidebar-factory.h:
+	* libnautilus-private/nautilus-window-info.[ch]:
+	* src/nautilus-application.c:
+	* src/nautilus-information-panel.[ch]:
+	* src/nautilus-navigation-window.c:
+	* src/nautilus-side-pane.c:
+	* src/nautilus-window.c:
+	More work on sidebars. Now the information sidebar works.
+
+2004-11-04  Alexander Larsson  <alexl@redhat.com>
+
+	* Makefile.am:
+	Don't build libnautilus subdir
+	
+	* libnautilus-private/Makefile.am:
+	Don't link to libnautilus
+	Add new files (some from libnautilus)
+	Remove not used files
+	
+	* libnautilus-private/apps_nautilus_preferences.schemas.in:
+	Remove hide_built_in_bookmarks
+	
+	* libnautilus-private/nautilus-bonobo-ui.h:
+	* libnautilus-private/nautilus-clipboard-ui.xml:
+	* libnautilus-private/nautilus-clipboard.[ch]:
+	* libnautilus-private/nautilus-idle-queue.[ch]:
+	Move here from libnautilus
+	
+	* libnautilus-private/nautilus-desktop-link.c:
+	* libnautilus-private/nautilus-global-preferences.[ch]:
+	Remove WEB_NAVIGATION_ENABLED ifdef and HOME_URI/BUILT_IN_BOOKMARKS
+	prefs
+	
+	* libnautilus-private/nautilus-directory-private.h:
+	* libnautilus-private/nautilus-metafile-server.idl:
+	* libnautilus-private/nautilus-program-choosing.h:
+	Remove not needed header inclusions
+	
+	* libnautilus-private/nautilus-sidebar-factory.[ch]:
+	NautilusSidebar registration and creation
+	
+	* libnautilus-private/nautilus-sidebar.[ch]:
+	New NautilusSidebar interface
+	
+	* libnautilus-private/nautilus-sidebar-functions.[ch]:
+	* libnautilus-private/nautilus-undo-context.[ch]:
+	* libnautilus-private/nautilus-view-identifier.[ch]:
+	* libnautilus-private/nautilus-view-query.[ch]:
+	Remove not needed files
+	
+	* libnautilus-private/nautilus-undo-manager.[ch]:
+	* libnautilus-private/nautilus-undo-private.h:
+	* libnautilus-private/nautilus-undo-transaction.[ch]:
+	* libnautilus-private/nautilus-undo.[ch]:
+	Convert from bonobo. Some moved from libnautilus.
+
+	* libnautilus-private/nautilus-view-factory.[ch]:
+	NautilusView registration and creation
+	
+	* libnautilus-private/nautilus-view.[ch]:
+	New NautilusView interface
+	
+	* libnautilus-private/nautilus-window-info.[ch]:
+	New NautilusWindowInfo interface
+	
+	* src/Makefile.am:
+	Don't link to libnautilus
+	Remove not used files
+	
+	* src/nautilus-applicable-views.[ch]:
+	* src/nautilus-component-adapter-factory.[ch]:
+	* src/nautilus-view-frame-corba.[ch]:
+	* src/nautilus-view-frame-private.h:
+	* src/nautilus-view-frame.[ch]:
+	Removed. Not needed anymore.
+	
+	* src/nautilus-bookmarks-window.c:
+	* src/nautilus-complex-search-bar.c:
+	* src/nautilus-information-panel.[ch]:
+	* src/nautilus-location-bar.c:
+	* src/nautilus-location-dialog.c:
+	* src/nautilus-location-entry.c:
+	* src/nautilus-shell-interface.idl:
+	* src/nautilus-side-pane.h:
+	* src/nautilus-sidebar-title.c:
+	* src/nautilus-simple-search-bar.c:
+	Minor changes to build.
+
+	* src/nautilus-shell.c:
+	Remove WEB_NAVIGATION_ENABLED
+	
+	* src/nautilus-application.c:
+	* src/nautilus-desktop-window.c:
+	* src/nautilus-navigation-window-menus.c:
+	* src/nautilus-navigation-window.[ch]:
+	* src/nautilus-spatial-window.c:
+	* src/nautilus-window-manage-views.[ch]:
+	* src/nautilus-window-menus.c:
+	* src/nautilus-window-private.h:
+	* src/nautilus-window.[ch]:
+	Initial conversion to new NautilusView interface.
+
+	* src/file-manager/Makefile.am:
+	* src/file-manager/fm-bonobo-provider.[ch]:
+	Removed. Not needed anymore.
+	Temporary commented out fm-tree-view.[ch]
+
+	* src/file-manager/fm-desktop-icon-view.c:
+	* src/file-manager/fm-desktop-icon-view.h:
+	* src/file-manager/fm-directory-view.c:
+	* src/file-manager/fm-directory-view.h:
+	* src/file-manager/fm-icon-view.c:
+	* src/file-manager/fm-icon-view.h:
+	* src/file-manager/fm-list-view.c:
+	* src/file-manager/fm-list-view.h:
+	* src/file-manager/fm-properties-window.c:
+	* src/file-manager/fm-tree-view.h:
+	Initial conversion to new NautilusView interface.
+	
+2004-11-09  Mark McLoughlin  <mark@skynet.ie>
+
+	* Makefile.am: install nautilus-file-management-properties.desktop
+	in $(datadir)/applications
+
+	* nautilus-file-management-properties.desktop.in:
+	add OnlyShowIn=GNOME;
+
+2004-10-29  Iain <iaingnome@gmail.com>
+
+	* libnautilus-private/nautilus-icon-canvas-item.c 
+	(compute_text_rectangle): Line up the text with the middle of the icon.
+
+	* libnautilus-private/nautilus-icon-container.c 
+	(lay_down_one_line): Take the max height of the row so that icons can
+	be lined up.
+	(lay_down_icons_horizontal): Calculate the grid_width depending on the
+	max width of an icon.
+	Line up icons on a vertical line set at the left of the text.
+
+2004-10-29  Alexander Larsson  <alexl@redhat.com>
+
+	* configure.in:
+	Update version to 2.9.1.
+	Gnome 2.8 versions are now on the gnome-2-8 branch.
+
+	* ChangeLog: rolled over to ChangeLog-20041029.
+
+==== gnome-2-8 branched from here ===
+	
+# Local Variables:
+# coding: utf-8
+# End:

@@ -1,0 +1,4 @@
+(include libgnomevfs_enums.defs)
+(include libgnomevfs_methods.defs)
+(include libgnomevfs_signals.defs)
+(include libgnomevfs_vfuncs.defs)

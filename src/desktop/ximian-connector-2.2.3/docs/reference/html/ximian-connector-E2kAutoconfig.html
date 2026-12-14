@@ -1,0 +1,806 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>E2kAutoconfig</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual">
+<link rel="up" href="ch03.html" title="libexchange public API reference">
+<link rel="prev" href="ch03.html" title="libexchange public API reference">
+<link rel="next" href="E2kContext.html" title="E2kContext">
+<meta name="generator" content="GTK-Doc V1.3 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="chapter" href="ch02.html" title="Implementation of Connector Features">
+<link rel="chapter" href="ch03.html" title="libexchange public API reference">
+<link rel="chapter" href="ch04.html" title="libexchange private API reference">
+<link rel="chapter" href="ch05.html" title="libxntlm API reference">
+<link rel="chapter" href="ch06.html" title="libexchange vaporware API reference">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="ch03.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch03.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual</th>
+<td><a accesskey="n" href="E2kContext.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="ximian-connector-E2kAutoconfig"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">E2kAutoconfig</span></h2>
+<p>E2kAutoconfig &#8212; Account autoconfiguration</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+            <a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfig">E2kAutoconfig</a>;
+enum        <a href="ximian-connector-E2kAutoconfig.html#E2kExchangeVersion">E2kExchangeVersion</a>;
+enum        <a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfigAuthPref">E2kAutoconfigAuthPref</a>;
+enum        <a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfigResult">E2kAutoconfigResult</a>;
+<a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfig">E2kAutoconfig</a>* <a href="ximian-connector-E2kAutoconfig.html#e2k-autoconfig-new">e2k_autoconfig_new</a>           (const char *owa_uri,
+                                             const char *username,
+                                             const char *password,
+                                             <a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfigAuthPref">E2kAutoconfigAuthPref</a> auth_pref);
+void        <a href="ximian-connector-E2kAutoconfig.html#e2k-autoconfig-free">e2k_autoconfig_free</a>             (<a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfig">E2kAutoconfig</a> *ac);
+void        <a href="ximian-connector-E2kAutoconfig.html#e2k-autoconfig-set-owa-uri">e2k_autoconfig_set_owa_uri</a>      (<a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfig">E2kAutoconfig</a> *ac,
+                                             const char *owa_uri);
+void        <a href="ximian-connector-E2kAutoconfig.html#e2k-autoconfig-set-gc-server">e2k_autoconfig_set_gc_server</a>    (<a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfig">E2kAutoconfig</a> *ac,
+                                             const char *gc_server,
+                                             int gal_limit);
+void        <a href="ximian-connector-E2kAutoconfig.html#e2k-autoconfig-set-username">e2k_autoconfig_set_username</a>     (<a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfig">E2kAutoconfig</a> *ac,
+                                             const char *username);
+void        <a href="ximian-connector-E2kAutoconfig.html#e2k-autoconfig-set-password">e2k_autoconfig_set_password</a>     (<a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfig">E2kAutoconfig</a> *ac,
+                                             const char *password);
+<a href="E2kContext.html" title="E2kContext">E2kContext</a>* <a href="ximian-connector-E2kAutoconfig.html#e2k-autoconfig-get-context">e2k_autoconfig_get_context</a>      (<a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfig">E2kAutoconfig</a> *ac,
+                                             <a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a> *op,
+                                             <a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfigResult">E2kAutoconfigResult</a> *result);
+<a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfigResult">E2kAutoconfigResult</a> <a href="ximian-connector-E2kAutoconfig.html#e2k-autoconfig-check-exchange">e2k_autoconfig_check_exchange</a>
+                                            (<a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfig">E2kAutoconfig</a> *ac,
+                                             <a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a> *op);
+<a href="E2kGlobalCatalog.html" title="E2kGlobalCatalog">E2kGlobalCatalog</a>* <a href="ximian-connector-E2kAutoconfig.html#e2k-autoconfig-get-global-catalog">e2k_autoconfig_get_global_catalog</a>
+                                            (<a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfig">E2kAutoconfig</a> *ac,
+                                             <a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a> *op);
+<a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfigResult">E2kAutoconfigResult</a> <a href="ximian-connector-E2kAutoconfig.html#e2k-autoconfig-check-global-catalog">e2k_autoconfig_check_global_catalog</a>
+                                            (<a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfig">E2kAutoconfig</a> *ac,
+                                             <a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a> *op);
+const char* <a href="ximian-connector-E2kAutoconfig.html#e2k-autoconfig-lookup-option">e2k_autoconfig_lookup_option</a>    (const char *option);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2559592"></a><h2>Description</h2>
+<p>
+The <code class="literal">E2kAutoconfig</code> object handles trying to automatically configure a
+user&#8217;s account without requiring the user to have to know arcane
+details about the organization of the company&#8217;s Exchange servers.
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2559612"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2559618"></a><h3>
+<a name="E2kAutoconfig"></a>E2kAutoconfig</h3>
+<a class="indexterm" name="id2559629"></a><pre class="programlisting">typedef struct {
+	/* Input data. (gc_server is optional) */
+	char *owa_uri, *gc_server;
+	char *username, *password;
+	int gal_limit;
+
+	/* Output data */
+	E2kExchangeVersion version;
+	char *display_name, *email;
+	char *account_uri, *exchange_server;
+	char *timezone;
+
+	/* Private-ish members */
+	char *nt_domain, *w2k_domain;
+	char *home_uri, *exchange_dn;
+	char *pf_server;
+	E2kAutoconfigAuthPref auth_pref;
+	gboolean require_ntlm, use_ntlm;
+	gboolean saw_basic, saw_ntlm;
+	gboolean nt_domain_defaulted, gc_server_autodetected;
+} E2kAutoconfig;
+</pre>
+<p>
+The <em class="structfield"><code>version</code></em>,
+<em class="structfield"><code>exchange_server</code></em>, and
+<em class="structfield"><code>timezone</code></em> fields are set by
+<a href="ximian-connector-E2kAutoconfig.html#e2k-autoconfig-check-exchange"><code class="function">e2k_autoconfig_check_exchange()</code></a>.
+</p>
+<p>
+The <em class="structfield"><code>display_name</code></em>,
+<em class="structfield"><code>email</code></em>, and
+<em class="structfield"><code>account_uri</code></em> fields are set by
+<a href="ximian-connector-E2kAutoconfig.html#e2k-autoconfig-check-global-catalog"><code class="function">e2k_autoconfig_check_global_catalog()</code></a>.
+<em class="structfield"><code>account_uri</code></em> is an camel-style URI
+describing the account configuration.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2559658"></a><h3>
+<a name="E2kExchangeVersion"></a>enum E2kExchangeVersion</h3>
+<a class="indexterm" name="id2559668"></a><pre class="programlisting">typedef enum {
+	E2K_EXCHANGE_UNKNOWN,
+	E2K_EXCHANGE_2000,
+	E2K_EXCHANGE_2003,
+
+	E2K_EXCHANGE_FUTURE
+} E2kExchangeVersion;
+</pre>
+<p>
+<a href="ximian-connector-E2kAutoconfig.html#E2kExchangeVersion"><span class="type">E2kExchangeVersion</span></a> represents the version of Exchange detected on the
+server.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_EXCHANGE_UNKNOWN</code></span></td>
+<td>The server seems to be running Exchange 2000
+or later, but we couldn&#8217;t figure out what version.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_EXCHANGE_2000</code></span></td>
+<td>The server is running Exchange 2000
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_EXCHANGE_2003</code></span></td>
+<td>The server is running Exchange 2003
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_EXCHANGE_FUTURE</code></span></td>
+<td>The server seems to be running some version of
+Exchange newer than Exchange 2003.
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2559763"></a><h3>
+<a name="E2kAutoconfigAuthPref"></a>enum E2kAutoconfigAuthPref</h3>
+<a class="indexterm" name="id2559772"></a><pre class="programlisting">typedef enum {
+	E2K_AUTOCONFIG_USE_BASIC,
+	E2K_AUTOCONFIG_USE_NTLM,
+	E2K_AUTOCONFIG_USE_EITHER,
+} E2kAutoconfigAuthPref;
+</pre>
+<p>
+<a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfigAuthPref"><span class="type">E2kAutoconfigAuthPref</span></a> indicates what sort of authentication the user
+wants to use.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_AUTOCONFIG_USE_BASIC</code></span></td>
+<td>Only try "Basic" authentication
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_AUTOCONFIG_USE_NTLM</code></span></td>
+<td>Only try "NTLM" authentication
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_AUTOCONFIG_USE_EITHER</code></span></td>
+<td>Try both kinds.
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2518858"></a><h3>
+<a name="E2kAutoconfigResult"></a>enum E2kAutoconfigResult</h3>
+<a class="indexterm" name="id2518868"></a><pre class="programlisting">typedef enum {
+	E2K_AUTOCONFIG_OK,
+	E2K_AUTOCONFIG_REDIRECT,
+	E2K_AUTOCONFIG_TRY_SSL,
+	E2K_AUTOCONFIG_AUTH_ERROR,
+	E2K_AUTOCONFIG_AUTH_ERROR_TRY_DOMAIN,
+	E2K_AUTOCONFIG_AUTH_ERROR_TRY_BASIC,
+	E2K_AUTOCONFIG_AUTH_ERROR_TRY_NTLM,
+	E2K_AUTOCONFIG_EXCHANGE_5_5,
+	E2K_AUTOCONFIG_NOT_EXCHANGE,
+	E2K_AUTOCONFIG_NO_OWA,
+	E2K_AUTOCONFIG_NO_MAILBOX,
+	E2K_AUTOCONFIG_CANT_BPROPFIND,
+	E2K_AUTOCONFIG_CANT_RESOLVE,
+	E2K_AUTOCONFIG_CANT_CONNECT,
+	E2K_AUTOCONFIG_CANCELLED,
+	E2K_AUTOCONFIG_FAILED
+} E2kAutoconfigResult;
+</pre>
+<p>
+See <a href="ximian-connector-E2kAutoconfig.html#e2k-autoconfig-get-context"><code class="function">e2k_autoconfig_get_context()</code></a>, <a href="ximian-connector-E2kAutoconfig.html#e2k-autoconfig-check-exchange"><code class="function">e2k_autoconfig_check_exchange()</code></a>, and
+<a href="ximian-connector-E2kAutoconfig.html#e2k-autoconfig-check-global-catalog"><code class="function">e2k_autoconfig_check_global_catalog()</code></a> for details about what the
+specific error codes mean.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2518921"></a><h3>
+<a name="e2k-autoconfig-new"></a>e2k_autoconfig_new ()</h3>
+<a class="indexterm" name="id2518932"></a><pre class="programlisting"><a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfig">E2kAutoconfig</a>* e2k_autoconfig_new           (const char *owa_uri,
+                                             const char *username,
+                                             const char *password,
+                                             <a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfigAuthPref">E2kAutoconfigAuthPref</a> auth_pref);</pre>
+<p>
+Creates an autoconfig context, based on information stored in the
+config file or provided as arguments.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>owa_uri</code></em>&#160;:</span></td>
+<td> the OWA URI, or <code class="literal">NULL</code> to (try to) use a default
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>username</code></em>&#160;:</span></td>
+<td> the username (or DOMAIN\username), or <code class="literal">NULL</code> to use a default
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>password</code></em>&#160;:</span></td>
+<td> the password, or <code class="literal">NULL</code> if not yet known
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>auth_pref</code></em>&#160;:</span></td>
+<td> information about what auth type to use
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> an autoconfig context
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2519075"></a><h3>
+<a name="e2k-autoconfig-free"></a>e2k_autoconfig_free ()</h3>
+<a class="indexterm" name="id2519085"></a><pre class="programlisting">void        e2k_autoconfig_free             (<a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfig">E2kAutoconfig</a> *ac);</pre>
+<p>
+Frees <em class="parameter"><code>ac</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>ac</code></em>&#160;:</span></td>
+<td> an autoconfig context
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2564030"></a><h3>
+<a name="e2k-autoconfig-set-owa-uri"></a>e2k_autoconfig_set_owa_uri ()</h3>
+<a class="indexterm" name="id2564040"></a><pre class="programlisting">void        e2k_autoconfig_set_owa_uri      (<a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfig">E2kAutoconfig</a> *ac,
+                                             const char *owa_uri);</pre>
+<p>
+Sets <em class="parameter"><code>ac</code></em>'s <span class="type">owa_uri</span> field to <em class="parameter"><code>owa_uri</code></em> (or the default if <em class="parameter"><code>owa_uri</code></em> is
+<code class="literal">NULL</code>), and resets any fields whose values had been set based on
+the old value of <span class="type">owa_uri</span>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ac</code></em>&#160;:</span></td>
+<td> an autoconfig context
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>owa_uri</code></em>&#160;:</span></td>
+<td> the new OWA URI, or <code class="literal">NULL</code>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2564142"></a><h3>
+<a name="e2k-autoconfig-set-gc-server"></a>e2k_autoconfig_set_gc_server ()</h3>
+<a class="indexterm" name="id2564153"></a><pre class="programlisting">void        e2k_autoconfig_set_gc_server    (<a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfig">E2kAutoconfig</a> *ac,
+                                             const char *gc_server,
+                                             int gal_limit);</pre>
+<p>
+Sets <em class="parameter"><code>ac</code></em>'s <span class="type">gc_server</span> field to <em class="parameter"><code>gc_server</code></em> (or the default if
+<em class="parameter"><code>gc_server</code></em> is <code class="literal">NULL</code>) and the <span class="type">gal_limit</span> field to <em class="parameter"><code>gal_limit</code></em>, and
+resets any fields whose values had been set based on the old value
+of <span class="type">gc_server</span>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ac</code></em>&#160;:</span></td>
+<td> an autoconfig context
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>gc_server</code></em>&#160;:</span></td>
+<td> the new GC server, or <code class="literal">NULL</code>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>gal_limit</code></em>&#160;:</span></td>
+<td> GAL search size limit, or -1 for no limit
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2564287"></a><h3>
+<a name="e2k-autoconfig-set-username"></a>e2k_autoconfig_set_username ()</h3>
+<a class="indexterm" name="id2564296"></a><pre class="programlisting">void        e2k_autoconfig_set_username     (<a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfig">E2kAutoconfig</a> *ac,
+                                             const char *username);</pre>
+<p>
+Sets <em class="parameter"><code>ac</code></em>'s <span class="type">username</span> field to <em class="parameter"><code>username</code></em> (or the default if
+<em class="parameter"><code>username</code></em> is <code class="literal">NULL</code>), and resets any fields whose values had been
+set based on the old value of <span class="type">username</span>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ac</code></em>&#160;:</span></td>
+<td> an autoconfig context
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>username</code></em>&#160;:</span></td>
+<td> the new username (or DOMAIN\username), or <code class="literal">NULL</code>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2564400"></a><h3>
+<a name="e2k-autoconfig-set-password"></a>e2k_autoconfig_set_password ()</h3>
+<a class="indexterm" name="id2564409"></a><pre class="programlisting">void        e2k_autoconfig_set_password     (<a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfig">E2kAutoconfig</a> *ac,
+                                             const char *password);</pre>
+<p>
+Sets or clears <em class="parameter"><code>ac</code></em>'s <span class="type">password</span> field.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ac</code></em>&#160;:</span></td>
+<td> an autoconfig context
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>password</code></em>&#160;:</span></td>
+<td> the new password, or <code class="literal">NULL</code> to clear
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2564488"></a><h3>
+<a name="e2k-autoconfig-get-context"></a>e2k_autoconfig_get_context ()</h3>
+<a class="indexterm" name="id2564497"></a><pre class="programlisting"><a href="E2kContext.html" title="E2kContext">E2kContext</a>* e2k_autoconfig_get_context      (<a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfig">E2kAutoconfig</a> *ac,
+                                             <a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a> *op,
+                                             <a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfigResult">E2kAutoconfigResult</a> *result);</pre>
+<p>
+Checks if <em class="parameter"><code>ac</code></em>'s URI and authentication parameters work, and if so
+returns an <a href="E2kContext.html" title="E2kContext"><span class="type">E2kContext</span></a> using them. On return, *<em class="parameter"><code>result</code></em> (which
+may not be <code class="literal">NULL</code>) will contain a result code as follows:
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_AUTOCONFIG_OK</code></span></td>
+<td>Success</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_AUTOCONFIG_REDIRECT</code></span></td>
+<td>The server issued a valid-looking redirect.
+<em class="structfield"><code>ac-&gt;owa_uri</code></em> has been updated and the caller
+should try again.</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_AUTOCONFIG_TRY_SSL</code></span></td>
+<td>The server requires SSL.
+<em class="structfield"><code>ac-&gt;owa_uri</code></em> has been updated and the caller
+should try again.</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_AUTOCONFIG_AUTH_ERROR</code></span></td>
+<td>Generic authentication failure. Probably password
+incorrect</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_AUTOCONFIG_AUTH_ERROR_TRY_DOMAIN</code></span></td>
+<td>Authentication failed. Including an NT domain with
+the username (or using NTLM) may fix the problem.</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_AUTOCONFIG_AUTH_ERROR_TRY_BASIC</code></span></td>
+<td>Caller requested NTLM auth, but only Basic was
+available.</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_AUTOCONFIG_AUTH_ERROR_TRY_NTLM</code></span></td>
+<td>Caller requested Basic auth, but only NTLM was
+available.</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_AUTOCONFIG_EXCHANGE_5_5</code></span></td>
+<td>Server appears to be Exchange
+5.5.</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_AUTOCONFIG_NOT_EXCHANGE</code></span></td>
+<td>Server does not appear to be any version of
+Exchange</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_AUTOCONFIG_NO_OWA</code></span></td>
+<td>Server may be Exchange 2000, but OWA is not present
+at the given URL.</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_AUTOCONFIG_NO_MAILBOX</code></span></td>
+<td>OWA claims the user has no
+mailbox.</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_AUTOCONFIG_CANT_RESOLVE</code></span></td>
+<td>Could not resolve hostname.</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_AUTOCONFIG_CANT_CONNECT</code></span></td>
+<td>Could not connect to server.</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_AUTOCONFIG_CANCELLED</code></span></td>
+<td>User cancelled.</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_AUTOCONFIG_FAILED</code></span></td>
+<td>Other error.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ac</code></em>&#160;:</span></td>
+<td>an autoconfig context
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>op</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>result</code></em>&#160;:</span></td>
+<td>on output, a result code
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>the new context, or <code class="literal">NULL</code>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2564843"></a><h3>
+<a name="e2k-autoconfig-check-exchange"></a>e2k_autoconfig_check_exchange ()</h3>
+<a class="indexterm" name="id2564853"></a><pre class="programlisting"><a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfigResult">E2kAutoconfigResult</a> e2k_autoconfig_check_exchange
+                                            (<a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfig">E2kAutoconfig</a> *ac,
+                                             <a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a> *op);</pre>
+<p>
+Tries to connect to the the Exchange server using the OWA URL,
+username, and password in <em class="parameter"><code>ac</code></em>. Attempts to determine the domain
+name and home_uri, and then given the home_uri, looks up the
+user's mailbox entryid (used to find his Exchange 5.5 DN) and
+default timezone.
+</p>
+<p>
+The result codes are the same as for <a href="ximian-connector-E2kAutoconfig.html#e2k-autoconfig-get-context"><code class="function">e2k_autoconfig_get_context()</code></a> with
+the following changes:
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_AUTOCONFIG_REDIRECT</code></span></td>
+<td>The URL returned in first redirect returned another
+redirect, which was not followed.</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_AUTOCONFIG_CANT_BPROPFIND</code></span></td>
+<td>The server does not allow BPROPFIND due to IIS
+Lockdown configuration</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_AUTOCONFIG_TRY_SSL</code></span></td>
+<td>Not used; always handled internally by
+<a href="ximian-connector-E2kAutoconfig.html#e2k-autoconfig-check-exchange"><code class="function">e2k_autoconfig_check_exchange()</code></a>
+</td>
+</tr>
+</tbody>
+</table></div>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ac</code></em>&#160;:</span></td>
+<td>an autoconfiguration context
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>op</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>an <a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfigResult"><span class="type">E2kAutoconfigResult</span></a>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2565011"></a><h3>
+<a name="e2k-autoconfig-get-global-catalog"></a>e2k_autoconfig_get_global_catalog ()</h3>
+<a class="indexterm" name="id2565022"></a><pre class="programlisting"><a href="E2kGlobalCatalog.html" title="E2kGlobalCatalog">E2kGlobalCatalog</a>* e2k_autoconfig_get_global_catalog
+                                            (<a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfig">E2kAutoconfig</a> *ac,
+                                             <a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a> *op);</pre>
+<p>
+Tries to connect to the global catalog associated with <em class="parameter"><code>ac</code></em>
+(trying to figure it out from the domain name if the server
+name is not yet known).</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ac</code></em>&#160;:</span></td>
+<td> an autoconfig context
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>op</code></em>&#160;:</span></td>
+<td> an <a href="ximian-connector-E2kOperation.html#E2kOperation"><span class="type">E2kOperation</span></a>, for cancellation
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the global catalog, or <code class="literal">NULL</code> if the GC server name
+wasn't provided and couldn't be autodetected.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2565116"></a><h3>
+<a name="e2k-autoconfig-check-global-catalog"></a>e2k_autoconfig_check_global_catalog ()</h3>
+<a class="indexterm" name="id2565127"></a><pre class="programlisting"><a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfigResult">E2kAutoconfigResult</a> e2k_autoconfig_check_global_catalog
+                                            (<a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfig">E2kAutoconfig</a> *ac,
+                                             <a href="ximian-connector-E2kOperation.html#E2kOperation">E2kOperation</a> *op);</pre>
+<p>
+Tries to connect to the global catalog associated with <em class="parameter"><code>ac</code></em>
+(trying to figure it out from the domain name if the server
+name is not yet known). On success it will look up the user's
+full name and email address (based on his Exchange DN).
+</p>
+<p>
+The possible values for <em class="parameter"><code>result</code></em> are:
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_AUTOCONFIG_OK</code></span></td>
+<td>Success</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_AUTOCONFIG_CANT_RESOLVE</code></span></td>
+<td>Could not determine GC
+server</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_AUTOCONFIG_NO_MAILBOX</code></span></td>
+<td>Could not find information for the
+user</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_AUTOCONFIG_AUTH_ERROR_TRY_DOMAIN</code></span></td>
+<td>Plaintext password authentication failed: need
+to specify NT domain</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_AUTOCONFIG_CANCELLED</code></span></td>
+<td>Operation was cancelled</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_AUTOCONFIG_FAILED</code></span></td>
+<td>Other error</td>
+</tr>
+</tbody>
+</table></div>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ac</code></em>&#160;:</span></td>
+<td>an autoconfig context
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>op</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>an <a href="ximian-connector-E2kAutoconfig.html#E2kAutoconfigResult"><span class="type">E2kAutoconfigResult</span></a>.
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2565303"></a><h3>
+<a name="e2k-autoconfig-lookup-option"></a>e2k_autoconfig_lookup_option ()</h3>
+<a class="indexterm" name="id2565314"></a><pre class="programlisting">const char* e2k_autoconfig_lookup_option    (const char *option);</pre>
+<p>
+Looks up an autoconfiguration hint in the config file (if present)</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>option</code></em>&#160;:</span></td>
+<td> option name to look up
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the string value of the option, or <code class="literal">NULL</code> if it is unset.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2565377"></a><h2>See Also</h2>
+<p>
+<a href="E2kContext.html" title="E2kContext"><span class="type">E2kContext</span></a>, <a href="E2kGlobalCatalog.html" title="E2kGlobalCatalog"><span class="type">E2kGlobalCatalog</span></a>
+</p>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="ch03.html"><b>&lt;&lt;&#160;libexchange public API reference</b></a></td>
+<td align="right"><a accesskey="n" href="E2kContext.html"><b>E2kContext&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

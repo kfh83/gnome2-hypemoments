@@ -1,0 +1,995 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>E2kAction</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual">
+<link rel="up" href="ch06.html" title="libexchange vaporware API reference">
+<link rel="prev" href="ch06.html" title="libexchange vaporware API reference">
+<link rel="next" href="ximian-connector-e2k-freebusy.html" title="E2kFreebusy">
+<meta name="generator" content="GTK-Doc V1.3 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="chapter" href="ch02.html" title="Implementation of Connector Features">
+<link rel="chapter" href="ch03.html" title="libexchange public API reference">
+<link rel="chapter" href="ch04.html" title="libexchange private API reference">
+<link rel="chapter" href="ch05.html" title="libxntlm API reference">
+<link rel="chapter" href="ch06.html" title="libexchange vaporware API reference">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="ch06.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch06.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual</th>
+<td><a accesskey="n" href="ximian-connector-e2k-freebusy.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="ximian-connector-e2k-action"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">E2kAction</span></h2>
+<p>E2kAction &#8212; Server-side rule actions</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+struct      <a href="ximian-connector-e2k-action.html#E2kAction">E2kAction</a>;
+enum        <a href="ximian-connector-e2k-action.html#E2kActionType">E2kActionType</a>;
+<a href="ximian-connector-e2k-action.html#E2kAction">E2kAction</a>*  <a href="ximian-connector-e2k-action.html#e2k-action-move">e2k_action_move</a>                 (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *store_entryid,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *folder_source_key);
+<a href="ximian-connector-e2k-action.html#E2kAction">E2kAction</a>*  <a href="ximian-connector-e2k-action.html#e2k-action-copy">e2k_action_copy</a>                 (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *store_entryid,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *folder_source_key);
+enum        <a href="ximian-connector-e2k-action.html#E2kActionReplyFlavor">E2kActionReplyFlavor</a>;
+<a href="ximian-connector-e2k-action.html#E2kAction">E2kAction</a>*  <a href="ximian-connector-e2k-action.html#e2k-action-reply">e2k_action_reply</a>                (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *template_entryid,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> template_guid[16]);
+<a href="ximian-connector-e2k-action.html#E2kAction">E2kAction</a>*  <a href="ximian-connector-e2k-action.html#e2k-action-oof-reply">e2k_action_oof_reply</a>            (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *template_entryid,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> template_guid[16]);
+<a href="ximian-connector-e2k-action.html#E2kAction">E2kAction</a>*  <a href="ximian-connector-e2k-action.html#e2k-action-defer">e2k_action_defer</a>                (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *data);
+enum        <a href="ximian-connector-e2k-action.html#E2kActionBounceCode">E2kActionBounceCode</a>;
+<a href="ximian-connector-e2k-action.html#E2kAction">E2kAction</a>*  <a href="ximian-connector-e2k-action.html#e2k-action-bounce">e2k_action_bounce</a>               (<a href="ximian-connector-e2k-action.html#E2kActionBounceCode">E2kActionBounceCode</a> bounce_code);
+struct      <a href="ximian-connector-e2k-action.html#E2kAddrList">E2kAddrList</a>;
+enum        <a href="ximian-connector-e2k-action.html#E2kActionForwardFlavor">E2kActionForwardFlavor</a>;
+<a href="ximian-connector-e2k-action.html#E2kAction">E2kAction</a>*  <a href="ximian-connector-e2k-action.html#e2k-action-forward">e2k_action_forward</a>              (<a href="ximian-connector-e2k-action.html#E2kAddrList">E2kAddrList</a> *list);
+<a href="ximian-connector-e2k-action.html#E2kAction">E2kAction</a>*  <a href="ximian-connector-e2k-action.html#e2k-action-delegate">e2k_action_delegate</a>             (<a href="ximian-connector-e2k-action.html#E2kAddrList">E2kAddrList</a> *list);
+<a href="ximian-connector-e2k-action.html#E2kAction">E2kAction</a>*  <a href="ximian-connector-e2k-action.html#e2k-action-tag">e2k_action_tag</a>                  (const char *propname,
+                                             <a href="ximian-connector-E2kProperties.html#E2kPropType">E2kPropType</a> type,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> value);
+<a href="ximian-connector-e2k-action.html#E2kAction">E2kAction</a>*  <a href="ximian-connector-e2k-action.html#e2k-action-delete">e2k_action_delete</a>               (void);
+
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ximian-connector-e2k-action.html#e2k-actions-extract">e2k_actions_extract</a>             (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> **data,
+                                             int *len,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Pointer-Arrays.html#GPtrArray"
+>GPtrArray</a> **actions);
+void        <a href="ximian-connector-e2k-action.html#e2k-actions-append">e2k_actions_append</a>              (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *ba,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Pointer-Arrays.html#GPtrArray"
+>GPtrArray</a> *actions);
+void        <a href="ximian-connector-e2k-action.html#e2k-actions-free">e2k_actions_free</a>                (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Pointer-Arrays.html#GPtrArray"
+>GPtrArray</a> *actions);
+void        <a href="ximian-connector-e2k-action.html#e2k-action-free">e2k_action_free</a>                 (<a href="ximian-connector-e2k-action.html#E2kAction">E2kAction</a> *act);
+
+<a href="ximian-connector-e2k-action.html#E2kAddrList">E2kAddrList</a>* <a href="ximian-connector-e2k-action.html#e2k-addr-list-new">e2k_addr_list_new</a>              (int nentries);
+void        <a href="ximian-connector-e2k-action.html#e2k-addr-list-set-local">e2k_addr_list_set_local</a>         (<a href="ximian-connector-e2k-action.html#E2kAddrList">E2kAddrList</a> *list,
+                                             int entry_num,
+                                             const char *display_name,
+                                             const char *exchange_dn,
+                                             const char *email);
+void        <a href="ximian-connector-e2k-action.html#e2k-addr-list-set-oneoff">e2k_addr_list_set_oneoff</a>        (<a href="ximian-connector-e2k-action.html#E2kAddrList">E2kAddrList</a> *list,
+                                             int entry_num,
+                                             const char *display_name,
+                                             const char *email);
+void        <a href="ximian-connector-e2k-action.html#e2k-addr-list-free">e2k_addr_list_free</a>              (<a href="ximian-connector-e2k-action.html#E2kAddrList">E2kAddrList</a> *list);
+
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2601582"></a><h2>Description</h2>
+<p>
+<a href="ximian-connector-e2k-action.html#E2kAction"><span class="type">E2kAction</span></a> represents a single action taken by a server-side rule.
+</p>
+<div class="note" style="margin-left: 0.5in; margin-right: 0.5in;">
+<h3 class="title">Note</h3>
+<p>
+This code is not heavily tested. It is possible that some of the
+information in this file about how server-side rules work is wrong.
+</p>
+</div>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2601608"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2601614"></a><h3>
+<a name="E2kAction"></a>struct E2kAction</h3>
+<a class="indexterm" name="id2601624"></a><pre class="programlisting">struct E2kAction {
+};
+</pre>
+<p>
+A single server-side rule action.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2601639"></a><h3>
+<a name="E2kActionType"></a>enum E2kActionType</h3>
+<a class="indexterm" name="id2601649"></a><pre class="programlisting">typedef enum {
+	E2K_ACTION_MOVE         = 1,
+	E2K_ACTION_COPY         = 2,
+	E2K_ACTION_REPLY        = 3,
+	E2K_ACTION_OOF_REPLY    = 4,
+	E2K_ACTION_DEFER        = 5,
+	E2K_ACTION_BOUNCE       = 6,
+	E2K_ACTION_FORWARD      = 7,
+	E2K_ACTION_DELEGATE     = 8,
+	E2K_ACTION_TAG          = 9,
+	E2K_ACTION_DELETE       = 10,
+	E2K_ACTION_MARK_AS_READ = 11
+} E2kActionType;
+</pre>
+<p>
+The kinds of server-side rule action.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_ACTION_MOVE</code></span></td>
+<td>Move the message to another folder in the same store.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_ACTION_COPY</code></span></td>
+<td>Copy the message to another folder in the same store.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_ACTION_REPLY</code></span></td>
+<td>Reply to the sender with a given template
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_ACTION_OOF_REPLY</code></span></td>
+<td>Send an out-of-office reply to the server with
+a given template
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_ACTION_DEFER</code></span></td>
+<td>Hold the message for deferred processing (by the client).
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_ACTION_BOUNCE</code></span></td>
+<td>Bounce the message back to the sender.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_ACTION_FORWARD</code></span></td>
+<td>Forward the message to given recipients.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_ACTION_DELEGATE</code></span></td>
+<td>Delegate the meeting request to given recipients.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_ACTION_TAG</code></span></td>
+<td>Set or remove arbitrary MAPI properties on the message.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_ACTION_DELETE</code></span></td>
+<td>Delete the message (permanently, not via Deleted Items).
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_ACTION_MARK_AS_READ</code></span></td>
+<td>Mark the message as read.
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2597440"></a><h3>
+<a name="e2k-action-move"></a>e2k_action_move ()</h3>
+<a class="indexterm" name="id2597451"></a><pre class="programlisting"><a href="ximian-connector-e2k-action.html#E2kAction">E2kAction</a>*  e2k_action_move                 (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *store_entryid,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *folder_source_key);</pre>
+<p>
+Creates a rule action to move a message into the indicated folder</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>store_entryid</code></em>&#160;:</span></td>
+<td> The PR_STORE_ENTRYID of the message store
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>folder_source_key</code></em>&#160;:</span></td>
+<td> The PR_SOURCE_KEY of a folder in that store
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new rule action
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2604219"></a><h3>
+<a name="e2k-action-copy"></a>e2k_action_copy ()</h3>
+<a class="indexterm" name="id2604227"></a><pre class="programlisting"><a href="ximian-connector-e2k-action.html#E2kAction">E2kAction</a>*  e2k_action_copy                 (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *store_entryid,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *folder_source_key);</pre>
+<p>
+Creates a rule action to copy a message into the indicated folder</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>store_entryid</code></em>&#160;:</span></td>
+<td> The PR_STORE_ENTRYID of the message store
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>folder_source_key</code></em>&#160;:</span></td>
+<td> The PR_SOURCE_KEY of a folder in that store
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new rule action
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2604301"></a><h3>
+<a name="E2kActionReplyFlavor"></a>enum E2kActionReplyFlavor</h3>
+<a class="indexterm" name="id2604309"></a><pre class="programlisting">typedef enum {
+	E2K_ACTION_REPLY_FLAVOR_NOT_ORIGINATOR = 1,
+	E2K_ACTION_REPLY_FLAVOR_STOCK_TEMPLATE = 2
+} E2kActionReplyFlavor;
+</pre>
+<p>
+Additional information for an <span class="type">E2K_ACTION_REPLY</span> rule.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_ACTION_REPLY_FLAVOR_NOT_ORIGINATOR</code></span></td>
+<td>Do not send reply to
+originator. (?)
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_ACTION_REPLY_FLAVOR_STOCK_TEMPLATE</code></span></td>
+<td>?
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2604365"></a><h3>
+<a name="e2k-action-reply"></a>e2k_action_reply ()</h3>
+<a class="indexterm" name="id2604374"></a><pre class="programlisting"><a href="ximian-connector-e2k-action.html#E2kAction">E2kAction</a>*  e2k_action_reply                (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *template_entryid,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> template_guid[16]);</pre>
+<p>
+Creates a rule action to reply to a message using the indicated
+template</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>template_entryid</code></em>&#160;:</span></td>
+<td> The entryid of the reply template
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>template_guid</code></em>&#160;:</span></td>
+<td> The GUID of the reply template
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new rule action
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2604453"></a><h3>
+<a name="e2k-action-oof-reply"></a>e2k_action_oof_reply ()</h3>
+<a class="indexterm" name="id2604462"></a><pre class="programlisting"><a href="ximian-connector-e2k-action.html#E2kAction">E2kAction</a>*  e2k_action_oof_reply            (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *template_entryid,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> template_guid[16]);</pre>
+<p>
+Creates a rule action to send an Out-of-Office reply to a message
+using the indicated template</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>template_entryid</code></em>&#160;:</span></td>
+<td> The entryid of the reply template
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>template_guid</code></em>&#160;:</span></td>
+<td> The GUID of the reply template
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new rule action
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2604544"></a><h3>
+<a name="e2k-action-defer"></a>e2k_action_defer ()</h3>
+<a class="indexterm" name="id2604554"></a><pre class="programlisting"><a href="ximian-connector-e2k-action.html#E2kAction">E2kAction</a>*  e2k_action_defer                (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *data);</pre>
+<p>
+Creates a rule action to defer processing on a message</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>data</code></em>&#160;:</span></td>
+<td> data identifying the deferred action
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new rule action
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2604615"></a><h3>
+<a name="E2kActionBounceCode"></a>enum E2kActionBounceCode</h3>
+<a class="indexterm" name="id2604625"></a><pre class="programlisting">typedef enum {
+	E2K_ACTION_BOUNCE_CODE_TOO_LARGE     = 13,
+	E2K_ACTION_BOUNCE_CODE_FORM_MISMATCH = 31,
+	E2K_ACTION_BOUNCE_CODE_ACCESS_DENIED = 38
+} E2kActionBounceCode;
+</pre>
+<p>
+An error code to associate with an <span class="type">E2K_ACTION_BOUNCE</span> rule.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_ACTION_BOUNCE_CODE_TOO_LARGE</code></span></td>
+<td>Message is too large.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_ACTION_BOUNCE_CODE_FORM_MISMATCH</code></span></td>
+<td>Message is of wrong type (for
+public folder moderation rules).
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_ACTION_BOUNCE_CODE_ACCESS_DENIED</code></span></td>
+<td>Access denied (primarily for
+public folder moderation rules).
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2604705"></a><h3>
+<a name="e2k-action-bounce"></a>e2k_action_bounce ()</h3>
+<a class="indexterm" name="id2604715"></a><pre class="programlisting"><a href="ximian-connector-e2k-action.html#E2kAction">E2kAction</a>*  e2k_action_bounce               (<a href="ximian-connector-e2k-action.html#E2kActionBounceCode">E2kActionBounceCode</a> bounce_code);</pre>
+<p>
+Creates a rule action to bounce a message</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>bounce_code</code></em>&#160;:</span></td>
+<td> a bounce code
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new rule action
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2604775"></a><h3>
+<a name="E2kAddrList"></a>struct E2kAddrList</h3>
+<a class="indexterm" name="id2558300"></a><pre class="programlisting">struct E2kAddrList {
+};
+</pre>
+<p>
+An opaque list of recipients to forward or delegate a message to.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2604782"></a><h3>
+<a name="E2kActionForwardFlavor"></a>enum E2kActionForwardFlavor</h3>
+<a class="indexterm" name="id2604791"></a><pre class="programlisting">typedef enum {
+	E2K_ACTION_FORWARD_FLAVOR_PRESERVE_SENDER = 1,
+	E2K_ACTION_FORWARD_FLAVOR_DO_NOT_MUNGE    = 2,
+	E2K_ACTION_FORWARD_FLAVOR_REDIRECT        = 3,
+	E2K_ACTION_FORWARD_FLAVOR_AS_ATTACHMENT   = 4
+} E2kActionForwardFlavor;
+</pre>
+<p>
+Additional information for an <span class="type">E2K_ACTION_FORWARD</span> rule.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_ACTION_FORWARD_FLAVOR_PRESERVE_SENDER</code></span></td>
+<td>Preserves sender
+information and indicates that the message was forwarded by a rule.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_ACTION_FORWARD_FLAVOR_DO_NOT_MUNGE</code></span></td>
+<td>Forwards message with no
+modifications
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_ACTION_FORWARD_FLAVOR_REDIRECT</code></span></td>
+<td>Forwards message as a redirect
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_ACTION_FORWARD_FLAVOR_AS_ATTACHMENT</code></span></td>
+<td>Forwards the message as an attachment
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2604879"></a><h3>
+<a name="e2k-action-forward"></a>e2k_action_forward ()</h3>
+<a class="indexterm" name="id2604888"></a><pre class="programlisting"><a href="ximian-connector-e2k-action.html#E2kAction">E2kAction</a>*  e2k_action_forward              (<a href="ximian-connector-e2k-action.html#E2kAddrList">E2kAddrList</a> *list);</pre>
+<p>
+Creates a rule action to forward a message to the indicated list of
+recipients</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>list</code></em>&#160;:</span></td>
+<td> a list of recipients
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new rule action
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2604942"></a><h3>
+<a name="e2k-action-delegate"></a>e2k_action_delegate ()</h3>
+<a class="indexterm" name="id2604951"></a><pre class="programlisting"><a href="ximian-connector-e2k-action.html#E2kAction">E2kAction</a>*  e2k_action_delegate             (<a href="ximian-connector-e2k-action.html#E2kAddrList">E2kAddrList</a> *list);</pre>
+<p>
+Creates a rule action to delegate a meeting request to the
+indicated list of recipients</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>list</code></em>&#160;:</span></td>
+<td> a list of recipients
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new rule action
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2605006"></a><h3>
+<a name="e2k-action-tag"></a>e2k_action_tag ()</h3>
+<a class="indexterm" name="id2605014"></a><pre class="programlisting"><a href="ximian-connector-e2k-action.html#E2kAction">E2kAction</a>*  e2k_action_tag                  (const char *propname,
+                                             <a href="ximian-connector-E2kProperties.html#E2kPropType">E2kPropType</a> type,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> value);</pre>
+<p>
+Creates a rule action to set the given property to the given value
+on a message.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>propname</code></em>&#160;:</span></td>
+<td> a MAPI property name
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>type</code></em>&#160;:</span></td>
+<td> the type of <em class="parameter"><code>propname</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td> the value for <em class="parameter"><code>propname</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new rule action
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2605117"></a><h3>
+<a name="e2k-action-delete"></a>e2k_action_delete ()</h3>
+<a class="indexterm" name="id2605126"></a><pre class="programlisting"><a href="ximian-connector-e2k-action.html#E2kAction">E2kAction</a>*  e2k_action_delete               (void);</pre>
+<p>
+Creates a rule action to permanently delete a message (ie, not just
+move it to the trash).</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new rule action
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2605163"></a><h3>
+<a name="e2k-actions-extract"></a>e2k_actions_extract ()</h3>
+<a class="indexterm" name="id2605171"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e2k_actions_extract             (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> **data,
+                                             int *len,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Pointer-Arrays.html#GPtrArray"
+>GPtrArray</a> **actions);</pre>
+<p>
+Attempts to extract a list of actions from *<em class="parameter"><code>data</code></em>, which contains a
+binary-encoded list of actions from a server-side rule.
+</p>
+<p>
+On success, *<em class="parameter"><code>actions</code></em> will contain the extracted list, *<em class="parameter"><code>data</code></em> will
+be advanced past the end of the restriction data, and *<em class="parameter"><code>len</code></em> will be
+decremented accordingly.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>data</code></em>&#160;:</span></td>
+<td> pointer to data pointer
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>len</code></em>&#160;:</span></td>
+<td> pointer to data length
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>actions</code></em>&#160;:</span></td>
+<td> pointer to array to store actions in
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> success or failure
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2605290"></a><h3>
+<a name="e2k-actions-append"></a>e2k_actions_append ()</h3>
+<a class="indexterm" name="id2605299"></a><pre class="programlisting">void        e2k_actions_append              (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *ba,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Pointer-Arrays.html#GPtrArray"
+>GPtrArray</a> *actions);</pre>
+<p>
+Appends <em class="parameter"><code>actions</code></em> to <em class="parameter"><code>ba</code></em> as part of a server-side rule.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ba</code></em>&#160;:</span></td>
+<td> a buffer into which a server-side rule is being constructed
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>actions</code></em>&#160;:</span></td>
+<td> the actions to append to <em class="parameter"><code>ba</code></em>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2605378"></a><h3>
+<a name="e2k-actions-free"></a>e2k_actions_free ()</h3>
+<a class="indexterm" name="id2605387"></a><pre class="programlisting">void        e2k_actions_free                (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Pointer-Arrays.html#GPtrArray"
+>GPtrArray</a> *actions);</pre>
+<p>
+Frees <em class="parameter"><code>actions</code></em> and all of its elements</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>actions</code></em>&#160;:</span></td>
+<td> an array of <a href="ximian-connector-e2k-action.html#E2kAction"><span class="type">E2kAction</span></a>
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2605442"></a><h3>
+<a name="e2k-action-free"></a>e2k_action_free ()</h3>
+<a class="indexterm" name="id2605450"></a><pre class="programlisting">void        e2k_action_free                 (<a href="ximian-connector-e2k-action.html#E2kAction">E2kAction</a> *act);</pre>
+<p>
+Frees <em class="parameter"><code>act</code></em></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>act</code></em>&#160;:</span></td>
+<td> the action
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2605498"></a><h3>
+<a name="e2k-addr-list-new"></a>e2k_addr_list_new ()</h3>
+<a class="indexterm" name="id2605506"></a><pre class="programlisting"><a href="ximian-connector-e2k-action.html#E2kAddrList">E2kAddrList</a>* e2k_addr_list_new              (int nentries);</pre>
+<p>
+Creates an address list for a forward or delegate rule, with
+<em class="parameter"><code>nentries</code></em> slots</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>nentries</code></em>&#160;:</span></td>
+<td> the number of entries
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new address list
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2605565"></a><h3>
+<a name="e2k-addr-list-set-local"></a>e2k_addr_list_set_local ()</h3>
+<a class="indexterm" name="id2605574"></a><pre class="programlisting">void        e2k_addr_list_set_local         (<a href="ximian-connector-e2k-action.html#E2kAddrList">E2kAddrList</a> *list,
+                                             int entry_num,
+                                             const char *display_name,
+                                             const char *exchange_dn,
+                                             const char *email);</pre>
+<p>
+Sets entry number <em class="parameter"><code>entry_num</code></em> of <em class="parameter"><code>list</code></em> to refer to the indicated
+local Exchange user.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>list</code></em>&#160;:</span></td>
+<td> the address list
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>entry_num</code></em>&#160;:</span></td>
+<td> the list entry to set
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>display_name</code></em>&#160;:</span></td>
+<td> the UTF-8 display name of the recipient
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>exchange_dn</code></em>&#160;:</span></td>
+<td> the Exchange 5.5-style DN of the recipient
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>email</code></em>&#160;:</span></td>
+<td> the SMTP email address of the recipient
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2605708"></a><h3>
+<a name="e2k-addr-list-set-oneoff"></a>e2k_addr_list_set_oneoff ()</h3>
+<a class="indexterm" name="id2605716"></a><pre class="programlisting">void        e2k_addr_list_set_oneoff        (<a href="ximian-connector-e2k-action.html#E2kAddrList">E2kAddrList</a> *list,
+                                             int entry_num,
+                                             const char *display_name,
+                                             const char *email);</pre>
+<p>
+Sets entry number <em class="parameter"><code>entry_num</code></em> of <em class="parameter"><code>list</code></em> to refer to the indicated
+"one-off" SMTP user.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>list</code></em>&#160;:</span></td>
+<td> the address list
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>entry_num</code></em>&#160;:</span></td>
+<td> the list entry to set
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>display_name</code></em>&#160;:</span></td>
+<td> the UTF-8 display name of the recipient
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>email</code></em>&#160;:</span></td>
+<td> the SMTP email address of the recipient
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2605830"></a><h3>
+<a name="e2k-addr-list-free"></a>e2k_addr_list_free ()</h3>
+<a class="indexterm" name="id2605838"></a><pre class="programlisting">void        e2k_addr_list_free              (<a href="ximian-connector-e2k-action.html#E2kAddrList">E2kAddrList</a> *list);</pre>
+<p>
+Frees <em class="parameter"><code>list</code></em> and all its entries.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>list</code></em>&#160;:</span></td>
+<td> the address list
+</td>
+</tr></tbody>
+</table></div>
+</div>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2605888"></a><h2>See Also</h2>
+<p>
+<a href="ximian-connector-e2k-rule.html#E2kRule"><span class="type">E2kRule</span></a>, <a href="ximian-connector-e2k-restriction.html#E2kRestriction"><span class="type">E2kRestriction</span></a>
+</p>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="ch06.html"><b>&lt;&lt;&#160;libexchange vaporware API reference</b></a></td>
+<td align="right"><a accesskey="n" href="ximian-connector-e2k-freebusy.html"><b>E2kFreebusy&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

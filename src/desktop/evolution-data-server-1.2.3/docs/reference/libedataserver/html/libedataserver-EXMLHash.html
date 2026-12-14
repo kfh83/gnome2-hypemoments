@@ -1,0 +1,557 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>EXMLHash</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Evolution API Reference: libedataserver, utility library">
+<link rel="up" href="ch01.html" title="Evolution API Reference: libedataserver, utility library">
+<link rel="prev" href="libedataserver-EUrl.html" title="EUrl">
+<link rel="next" href="libedataserver-MD5-Utility-Functions.html" title="MD5 Utility Functions">
+<meta name="generator" content="GTK-Doc V1.4 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Evolution API Reference: libedataserver, utility library">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="libedataserver-EUrl.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Evolution API Reference: libedataserver, utility library</th>
+<td><a accesskey="n" href="libedataserver-MD5-Utility-Functions.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="libedataserver-EXMLHash"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">EXMLHash</span></h2>
+<p>EXMLHash &#8212; Functions for manipulating xml as a hash table.</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+#include &lt;libedataserver/e-xml-hash-utils.h&gt;
+
+
+typedef     <a href="libedataserver-EXMLHash.html#EXmlHash">EXmlHash</a>;
+
+enum        <a href="libedataserver-EXMLHash.html#EXmlHashType">EXmlHashType</a>;
+enum        <a href="libedataserver-EXMLHash.html#EXmlHashStatus">EXmlHashStatus</a>;
+
+void        (<a href="libedataserver-EXMLHash.html#EXmlHashFunc">*EXmlHashFunc</a>)                 (const char *key,
+                                             const char *value,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Hash-Tables.html#GHashTable"
+>GHashTable</a>* <a href="libedataserver-EXMLHash.html#e-xml-to-hash">e_xml_to_hash</a>                   (xmlDoc *doc,
+                                             <a href="libedataserver-EXMLHash.html#EXmlHashType">EXmlHashType</a> type);
+xmlDoc*     <a href="libedataserver-EXMLHash.html#e-xml-from-hash">e_xml_from_hash</a>                 (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Hash-Tables.html#GHashTable"
+>GHashTable</a> *hash,
+                                             <a href="libedataserver-EXMLHash.html#EXmlHashType">EXmlHashType</a> type,
+                                             const char *root_node);
+void        <a href="libedataserver-EXMLHash.html#e-xml-destroy-hash">e_xml_destroy_hash</a>              (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Hash-Tables.html#GHashTable"
+>GHashTable</a> *hash);
+
+<a href="libedataserver-EXMLHash.html#EXmlHash">EXmlHash</a>*   <a href="libedataserver-EXMLHash.html#e-xmlhash-new">e_xmlhash_new</a>                   (const char *filename);
+
+void        <a href="libedataserver-EXMLHash.html#e-xmlhash-add">e_xmlhash_add</a>                   (<a href="libedataserver-EXMLHash.html#EXmlHash">EXmlHash</a> *hash,
+                                             const char *key,
+                                             const char *data);
+void        <a href="libedataserver-EXMLHash.html#e-xmlhash-remove">e_xmlhash_remove</a>                (<a href="libedataserver-EXMLHash.html#EXmlHash">EXmlHash</a> *hash,
+                                             const char *key);
+
+<a href="libedataserver-EXMLHash.html#EXmlHashStatus">EXmlHashStatus</a> <a href="libedataserver-EXMLHash.html#e-xmlhash-compare">e_xmlhash_compare</a>            (<a href="libedataserver-EXMLHash.html#EXmlHash">EXmlHash</a> *hash,
+                                             const char *key,
+                                             const char *compare_data);
+void        <a href="libedataserver-EXMLHash.html#e-xmlhash-foreach-key">e_xmlhash_foreach_key</a>           (<a href="libedataserver-EXMLHash.html#EXmlHash">EXmlHash</a> *hash,
+                                             <a href="libedataserver-EXMLHash.html#EXmlHashFunc">EXmlHashFunc</a> func,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+
+void        <a href="libedataserver-EXMLHash.html#e-xmlhash-write">e_xmlhash_write</a>                 (<a href="libedataserver-EXMLHash.html#EXmlHash">EXmlHash</a> *hash);
+void        <a href="libedataserver-EXMLHash.html#e-xmlhash-destroy">e_xmlhash_destroy</a>               (<a href="libedataserver-EXMLHash.html#EXmlHash">EXmlHash</a> *hash);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2558015"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2558026"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2558032"></a><h3>
+<a name="EXmlHash"></a>EXmlHash</h3>
+<a class="indexterm" name="id2558042"></a><pre class="programlisting">typedef struct EXmlHash EXmlHash;
+</pre>
+<p>
+A hash table representation of an XML file.</p>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2558062"></a><h3>
+<a name="EXmlHashType"></a>enum EXmlHashType</h3>
+<a class="indexterm" name="id2558072"></a><pre class="programlisting">typedef enum {
+	E_XML_HASH_TYPE_OBJECT_UID,
+	E_XML_HASH_TYPE_PROPERTY
+} EXmlHashType;
+</pre>
+<p>
+</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">E_XML_HASH_TYPE_OBJECT_UID</code></span></td>
+<td> Use the object UID as the hash key.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E_XML_HASH_TYPE_PROPERTY</code></span></td>
+<td> Use the property name as the hash key.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2558128"></a><h3>
+<a name="EXmlHashStatus"></a>enum EXmlHashStatus</h3>
+<a class="indexterm" name="id2558138"></a><pre class="programlisting">typedef enum {
+	E_XMLHASH_STATUS_SAME,
+	E_XMLHASH_STATUS_DIFFERENT,
+	E_XMLHASH_STATUS_NOT_FOUND
+} EXmlHashStatus;
+</pre>
+<p>
+</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">E_XMLHASH_STATUS_SAME</code></span></td>
+<td> The compared values are the same.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E_XMLHASH_STATUS_DIFFERENT</code></span></td>
+<td> The compared values are different.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E_XMLHASH_STATUS_NOT_FOUND</code></span></td>
+<td> The key to compare against was not found.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2558209"></a><h3>
+<a name="EXmlHashFunc"></a>EXmlHashFunc ()</h3>
+<a class="indexterm" name="id2558219"></a><pre class="programlisting">void        (*EXmlHashFunc)                 (const char *key,
+                                             const char *value,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>value</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user_data</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2538681"></a><h3>
+<a name="e-xml-to-hash"></a>e_xml_to_hash ()</h3>
+<a class="indexterm" name="id2538691"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Hash-Tables.html#GHashTable"
+>GHashTable</a>* e_xml_to_hash                   (xmlDoc *doc,
+                                             <a href="libedataserver-EXMLHash.html#EXmlHashType">EXmlHashType</a> type);</pre>
+<p>
+Creates a <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Hash-Tables.html#GHashTable"
+><span class="type">GHashTable</span></a> representation of the <span class="type">xmlDoc</span> <em class="parameter"><code>doc</code></em>.
+If <em class="parameter"><code>type</code></em> is * <em class="parameter"><code>E_XML_HASH_TYPE_PROPERTY</code></em>, all XML nodes will be
+indexed in the <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Hash-Tables.html#GHashTable"
+><span class="type">GHashTable</span></a> by name. If <em class="parameter"><code>type</code></em> is
+<code class="literal">E_XML_HASH_TYPE_OBJECT_UID</code>, then XML objects will be indexed in
+the hash by their UID (other nodes will still be indexed by name).</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>doc</code></em>&#160;:</span></td>
+<td> The <span class="type">xmlDoc</span> to store in a hash table. 
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>type</code></em>&#160;:</span></td>
+<td> The value type to use as a key in the hash table.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> The newly-created <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Hash-Tables.html#GHashTable"
+><span class="type">GHashTable</span></a> representation of <em class="parameter"><code>doc</code></em>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2538845"></a><h3>
+<a name="e-xml-from-hash"></a>e_xml_from_hash ()</h3>
+<a class="indexterm" name="id2538856"></a><pre class="programlisting">xmlDoc*     e_xml_from_hash                 (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Hash-Tables.html#GHashTable"
+>GHashTable</a> *hash,
+                                             <a href="libedataserver-EXMLHash.html#EXmlHashType">EXmlHashType</a> type,
+                                             const char *root_node);</pre>
+<p>
+Uses the key/value pair representation of an XML structure in <em class="parameter"><code>hash</code></em>
+to build an equivalent <span class="type">xmlDoc</span>. This is the reverse of
+<a href="libedataserver-EXMLHash.html#e-xml-to-hash"><code class="function">e_xml_to_hash()</code></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>hash</code></em>&#160;:</span></td>
+<td> The <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Hash-Tables.html#GHashTable"
+><span class="type">GHashTable</span></a> to extract the XML from.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>type</code></em>&#160;:</span></td>
+<td> The <a href="libedataserver-EXMLHash.html#EXmlHashType"><span class="type">EXmlHashType</span></a> used to store the XML.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>root_node</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> The <span class="type">xmlDoc</span> created from the data in <em class="parameter"><code>hash</code></em>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2560864"></a><h3>
+<a name="e-xml-destroy-hash"></a>e_xml_destroy_hash ()</h3>
+<a class="indexterm" name="id2560873"></a><pre class="programlisting">void        e_xml_destroy_hash              (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Hash-Tables.html#GHashTable"
+>GHashTable</a> *hash);</pre>
+<p>
+Frees the memory used by <em class="parameter"><code>hash</code></em> and its contents.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>hash</code></em>&#160;:</span></td>
+<td> The <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Hash-Tables.html#GHashTable"
+><span class="type">GHashTable</span></a> to destroy.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2560929"></a><h3>
+<a name="e-xmlhash-new"></a>e_xmlhash_new ()</h3>
+<a class="indexterm" name="id2560939"></a><pre class="programlisting"><a href="libedataserver-EXMLHash.html#EXmlHash">EXmlHash</a>*   e_xmlhash_new                   (const char *filename);</pre>
+<p>
+Creates a new <a href="libedataserver-EXMLHash.html#EXmlHash"><span class="type">EXmlHash</span></a> from the file <em class="parameter"><code>filename</code></em>. If <em class="parameter"><code>filename</code></em> does
+not already exist, an empty <a href="libedataserver-EXMLHash.html#EXmlHash"><span class="type">EXmlHash</span></a> will be created.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>filename</code></em>&#160;:</span></td>
+<td> The name of an XML file.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> The new <a href="libedataserver-EXMLHash.html#EXmlHash"><span class="type">EXmlHash</span></a> structure, or <code class="literal">NULL</code> if unable to parse
+         <em class="parameter"><code>filename</code></em>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2561046"></a><h3>
+<a name="e-xmlhash-add"></a>e_xmlhash_add ()</h3>
+<a class="indexterm" name="id2561056"></a><pre class="programlisting">void        e_xmlhash_add                   (<a href="libedataserver-EXMLHash.html#EXmlHash">EXmlHash</a> *hash,
+                                             const char *key,
+                                             const char *data);</pre>
+<p>
+Adds a new key/value pair to the <a href="libedataserver-EXMLHash.html#EXmlHash"><span class="type">EXmlHash</span></a> <em class="parameter"><code>hash</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>hash</code></em>&#160;:</span></td>
+<td> The <a href="libedataserver-EXMLHash.html#EXmlHash"><span class="type">EXmlHash</span></a> to add an entry to.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td> The key to use for the entry.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>data</code></em>&#160;:</span></td>
+<td> The value of the new entry.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2561168"></a><h3>
+<a name="e-xmlhash-remove"></a>e_xmlhash_remove ()</h3>
+<a class="indexterm" name="id2561179"></a><pre class="programlisting">void        e_xmlhash_remove                (<a href="libedataserver-EXMLHash.html#EXmlHash">EXmlHash</a> *hash,
+                                             const char *key);</pre>
+<p>
+Remove the entry in <em class="parameter"><code>hash</code></em> with key equal to <em class="parameter"><code>key</code></em>, if it exists.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>hash</code></em>&#160;:</span></td>
+<td> The <a href="libedataserver-EXMLHash.html#EXmlHash"><span class="type">EXmlHash</span></a> to remove an entry from.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td> The key of the entry to remove.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2561268"></a><h3>
+<a name="e-xmlhash-compare"></a>e_xmlhash_compare ()</h3>
+<a class="indexterm" name="id2561279"></a><pre class="programlisting"><a href="libedataserver-EXMLHash.html#EXmlHashStatus">EXmlHashStatus</a> e_xmlhash_compare            (<a href="libedataserver-EXMLHash.html#EXmlHash">EXmlHash</a> *hash,
+                                             const char *key,
+                                             const char *compare_data);</pre>
+<p>
+Compares the value with key equal to <em class="parameter"><code>key</code></em> in <em class="parameter"><code>hash</code></em> against
+<em class="parameter"><code>compare_data</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>hash</code></em>&#160;:</span></td>
+<td> The <a href="libedataserver-EXMLHash.html#EXmlHash"><span class="type">EXmlHash</span></a> to compare against.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>key</code></em>&#160;:</span></td>
+<td> The key of the hash entry to compare with.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>compare_data</code></em>&#160;:</span></td>
+<td> The data to compare against the hash entry.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> E_XMLHASH_STATUS_SAME if the value and <em class="parameter"><code>compare_data</code></em> are
+         equal,E_XMLHASH_STATUS_DIFFERENT if they are different, or
+         E_XMLHASH_STATUS_NOT_FOUND if there is no entry in <em class="parameter"><code>hash</code></em> with 
+         its key equal to <em class="parameter"><code>key</code></em>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2561429"></a><h3>
+<a name="e-xmlhash-foreach-key"></a>e_xmlhash_foreach_key ()</h3>
+<a class="indexterm" name="id2561438"></a><pre class="programlisting">void        e_xmlhash_foreach_key           (<a href="libedataserver-EXMLHash.html#EXmlHash">EXmlHash</a> *hash,
+                                             <a href="libedataserver-EXMLHash.html#EXmlHashFunc">EXmlHashFunc</a> func,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre>
+<p>
+Executes <em class="parameter"><code>func</code></em> against each key/value pair in <em class="parameter"><code>hash</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>hash</code></em>&#160;:</span></td>
+<td> An <a href="libedataserver-EXMLHash.html#EXmlHash"><span class="type">EXmlHash</span></a>.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>func</code></em>&#160;:</span></td>
+<td> The <a href="libedataserver-EXMLHash.html#EXmlHashFunc"><span class="type">EXmlHashFunc</span></a> to execute on the data in <em class="parameter"><code>hash</code></em>.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user_data</code></em>&#160;:</span></td>
+<td> The data to pass to <em class="parameter"><code>func</code></em>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2561568"></a><h3>
+<a name="e-xmlhash-write"></a>e_xmlhash_write ()</h3>
+<a class="indexterm" name="id2561578"></a><pre class="programlisting">void        e_xmlhash_write                 (<a href="libedataserver-EXMLHash.html#EXmlHash">EXmlHash</a> *hash);</pre>
+<p>
+Writes the XML represented by <em class="parameter"><code>hash</code></em> to the file originally passed
+to <a href="libedataserver-EXMLHash.html#e-xmlhash-new"><code class="function">e_xmlhash_new()</code></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>hash</code></em>&#160;:</span></td>
+<td> The <a href="libedataserver-EXMLHash.html#EXmlHash"><span class="type">EXmlHash</span></a> to write.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2561651"></a><h3>
+<a name="e-xmlhash-destroy"></a>e_xmlhash_destroy ()</h3>
+<a class="indexterm" name="id2561661"></a><pre class="programlisting">void        e_xmlhash_destroy               (<a href="libedataserver-EXMLHash.html#EXmlHash">EXmlHash</a> *hash);</pre>
+<p>
+Frees the memory associated with <em class="parameter"><code>hash</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>hash</code></em>&#160;:</span></td>
+<td> The <a href="libedataserver-EXMLHash.html#EXmlHash"><span class="type">EXmlHash</span></a> to destroy.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="libedataserver-EUrl.html"><b>&lt;&lt;&#160;EUrl</b></a></td>
+<td align="right"><a accesskey="n" href="libedataserver-MD5-Utility-Functions.html"><b>MD5 Utility Functions&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

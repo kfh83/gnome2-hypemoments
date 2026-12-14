@@ -1,0 +1,134 @@
+/* Copyright 2003 gnome-vfsmm Development Team
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Library General Public
+ * License as published by the Free Software Foundation; either
+ * version 2 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Library General Public License for more details.
+ *
+ * You should have received a copy of the GNU Library General Public
+ * License along with this library; if not, write to the Free
+ * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ */
+
+#include <libgnomevfs/gnome-vfs-mime-handlers.h>
+#include <libgnomevfs/gnome-vfs-application-registry.h>
+
+#include <libgnomevfsmm/enums.h>
+#include <libgnomevfsmm/exception.h>
+
+_DEFS(libgnomevfsmm,libgnomevfs)
+
+namespace Gnome
+{
+
+namespace Vfs
+{
+
+typedef Glib::ListHandle<Glib::ustring> ListHandleStrings;
+
+//TODO: What is a MimeApplication? How can I get one. What could I do with one.
+class MimeApplication
+{
+  _CLASS_OPAQUE_COPYABLE(MimeApplication, GnomeVFSMimeApplication, NONE, gnome_vfs_mime_application_copy, gnome_vfs_mime_application_free)
+
+public:
+  MimeApplication(const Glib::ustring& id);
+
+  MimeApplication(const Glib::ustring& id, const Glib::ustring& name,
+      const Glib::ustring& command, MimeApplicationArgumentType argument_type, 
+      ListHandleStrings supported_uri_schemes, bool multiple_files, bool requires_terminal);
+
+  //Test whether this is a valid instance.
+  operator bool() const;
+
+  /** Get the id of this applicaiton.
+   * @return A string containing this application's id.
+   */
+  _MEMBER_GET(id, id, Glib::ustring, char*)
+  
+  /** Get the name of this application.
+   * @return A string containing this application's name.
+   */
+  _MEMBER_GET(name, name, Glib::ustring, char*)
+  
+  /** Get the command for this application.
+   * @return A string containing this application's command.
+   */
+  _MEMBER_GET(command, command, Glib::ustring, char*)
+  
+  /** Get the argument type for this application.
+   * @return An enum representing this application's argument type.
+   */
+  _MEMBER_GET(argument_type, expects_uris, MimeApplicationArgumentType, GnomeVFSMimeApplicationArgumentType)
+  
+  /** Get a list of this application's supported uri schemes.
+   * @return A list of strings containing the uri schemes.
+   */
+  _MEMBER_GET(supported_uri_schemes, supported_uri_schemes, Glib::ListHandle<Glib::ustring>, GList*)
+  
+  /** Test to see if this application can open multiple files.
+   * @return <tt>true</tt> if this application has this ability; <tt>false</tt> otherwise.
+   */
+  bool can_open_multiple_files() const;
+  
+  /** Test to see if this application requires the terminal.
+   * @return <tt>true</tt> if this application needs the terminal; <tt>false</tt> otherwise.
+   */
+  bool requires_terminal() const;
+
+  //TODO: These don't seem to use g_strdup(), but they should.
+  _MEMBER_SET(id, id, Glib::ustring, char*)
+  _MEMBER_SET(name, name, Glib::ustring, char*)
+  _MEMBER_SET(command, command, Glib::ustring, char*)
+  _MEMBER_SET(argument_type, expects_uris, MimeApplicationArgumentType, GnomeVFSMimeApplicationArgumentType)
+  _MEMBER_SET(supported_uri_schemes, supported_uri_schemes, Glib::ListHandle<Glib::ustring>, GList*)
+
+  void set_open_multiple_files(bool value = true);
+  void set_requires_terminal(bool value = true);
+
+  /*
+   * Application Registry convenience functions
+   */
+  _WRAP_METHOD(bool is_user_owned() const, gnome_vfs_application_is_user_owned_application)
+  
+  bool exists_in_registry() const;
+  void remove_from_registry();
+  _WRAP_METHOD(void save_to_registry(), gnome_vfs_application_registry_save_mime_application)
+  
+  ListHandleStrings get_keys() const;
+  
+  ListHandleStrings get_mime_types() const;
+  void clear_mime_types();
+
+  bool supports_mime_type(const Glib::ustring& mime_type) const;
+  bool supports_uri_scheme(const Glib::ustring& uri_scheme) const;
+  
+  Glib::ustring get_value(const Glib::ustring& key) const;
+  bool get_value_bool(const Glib::ustring& key, bool& got_key) const;
+  bool get_value_bool(const Glib::ustring& key) const;
+  
+  void set_value(const Glib::ustring& key, const Glib::ustring& value);
+  void set_value(const Glib::ustring& key, bool value);
+  void unset_key(const Glib::ustring& key);
+  
+  void add_mime_type(const Glib::ustring& mime_type);
+  void remove_mime_type(const Glib::ustring& mime_type);
+
+  /*
+   * Mime Database convenience functions
+   */
+  void set_default(const Glib::ustring& mime_type) throw(exception);
+  void add_to_short_list(const Glib::ustring& mime_type) throw(exception);
+  void remove_from_short_list(const Glib::ustring& mime_type) throw(exception);
+
+  void launch(const Glib::ListHandle<Glib::ustring>& uris) throw(exception);
+  void launch(const Glib::ListHandle<Glib::ustring>& uris, const Glib::ustring& envp) throw(exception);
+};
+
+} // namespace Vfs
+} // namespace Gnome

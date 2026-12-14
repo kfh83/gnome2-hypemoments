@@ -1,0 +1,101 @@
+<section id="section-db2html-list">
+  <title>Lists</title>
+  <variablelist>
+    <title>Parameters</title>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.list.border_color">
+          <parameter>db2html.list.border_color</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The color of the border around list elements
+  </para>
+      </listitem>
+    </varlistentry>
+  </variablelist>
+  <variablelist>
+    <title>Templates</title>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.list.css">
+          <function role="template">db2html.list.css</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Create CSS for the list elements
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.orderedlist.start">
+          <function role="template">db2html.orderedlist.start</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Determine the starting number for an ordered list
+  </para>
+      </listitem>
+    </varlistentry>
+  </variablelist>
+  <refentry id="db2html.list.border_color">
+    <indexterm>
+      <primary>db2html.list.border_color</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.list.border_color</refname>
+      <refpurpose>
+    The color of the border around list elements
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Description</title>
+      <para>This parameter has no description</para>
+    </refsection>
+  </refentry>
+  <refentry id="db2html.list.css">
+    <indexterm>
+      <primary>db2html.list.css</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.list.css</refname>
+      <refpurpose>
+    Create CSS for the list elements
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Parameters</title>
+      <para>This template has no parameters.</para>
+    </refsection>
+  </refentry>
+  <refentry id="db2html.orderedlist.start">
+    <indexterm>
+      <primary>db2html.orderedlist.start</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.orderedlist.start</refname>
+      <refpurpose>
+    Determine the starting number for an ordered list
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Parameters</title>
+      <variablelist>
+        <varlistentry>
+          <term>
+            <parameter>node</parameter>
+          </term>
+          <listitem>
+            <para>
+      The <sgmltag>orderedlist</sgmltag> element
+    </para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+    </refsection>
+  </refentry>
+</section>

@@ -1,0 +1,15 @@
+[Desktop Entry]
+Encoding=UTF-8
+_Name=Remote Desktop
+_Comment=Set your remote desktop access preferences
+Exec=vino-preferences
+Icon=gnome-remote-desktop.png
+Terminal=false
+Type=Application
+StartupNotify=true
+Categories=GNOME;Application;Settings;
+OnlyShowIn=GNOME;
+X-GNOME-Bugzilla-Bugzilla=GNOME
+X-GNOME-Bugzilla-Product=vino
+X-GNOME-Bugzilla-Component=Preferences Dialog
+X-GNOME-Bugzilla-Version=2.10.0

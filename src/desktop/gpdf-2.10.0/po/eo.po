@@ -1,0 +1,420 @@
+# Esperanto translation of gpdf.
+# Copyright (C) 2003 Free Software Foundation, Inc
+# This file is distributed under the same license as the gpdf package.
+# Joël Brich <joel.brich@laposte.net>, 2003
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gpdf 0.105\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2003-08-21 13:04+0200\n"
+"PO-Revision-Date: 2003-08-21 17:35+0100\n"
+"Last-Translator: Joël Brich <joel.brich@laposte.net>\n"
+"Language-Team: Esperanto <eo@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: gpdf.desktop.in.h:1
+msgid "PDF file viewer"
+msgstr "PDF dosiera rigardilo"
+
+#: gpdf.desktop.in.h:2
+msgid "Tool for viewing PDF files"
+msgstr "Ilo por rigardi PDF dosierojn"
+
+#: shell/eel-vfs-extensions.c:691
+msgid " (invalid Unicode)"
+msgstr " (nevalida unikodo)"
+
+#: shell/gpdf-recent-view-toolitem.c:191
+msgid "Open a recently used file"
+msgstr "Malfermu la laste uzitan dosieron"
+
+#: shell/gpdf-window-ui.xml.h:1
+msgid "About this application"
+msgstr "Pri tiu aplikaĵo"
+
+#: shell/gpdf-window-ui.xml.h:2
+msgid "Close window"
+msgstr "Fermu fenestron"
+
+#: shell/gpdf-window-ui.xml.h:3
+msgid "Open"
+msgstr "Malfermu"
+
+#: shell/gpdf-window-ui.xml.h:4
+msgid "Open a file"
+msgstr "Malfermu dosieron"
+
+#: shell/gpdf-window-ui.xml.h:5
+msgid "Quit the program"
+msgstr "Finu la programon"
+
+#: shell/gpdf-window-ui.xml.h:6
+msgid "_About"
+msgstr "_Pri"
+
+#: shell/gpdf-window-ui.xml.h:7
+msgid "_Close"
+msgstr "_Fermu"
+
+#: shell/gpdf-window-ui.xml.h:8 xpdf/gpdf-control-ui.xml.h:29
+msgid "_File"
+msgstr "_Dosiero"
+
+#: shell/gpdf-window-ui.xml.h:9
+msgid "_Help"
+msgstr "_Helpo"
+
+#: shell/gpdf-window-ui.xml.h:10
+msgid "_Open..."
+msgstr "_Malfermu..."
+
+#: shell/gpdf-window-ui.xml.h:11
+msgid "_Quit"
+msgstr "_Finu"
+
+#: shell/gpdf.c:141
+msgid "Could not initialize Bonobo!\n"
+msgstr "Ne povas praŝargi Bonobo!\n"
+
+#: shell/gpdf.c:264 shell/gpdf.c:267 xpdf/GNOME_PDF.server.in.in.h:4
+#: xpdf/gpdf-control.cc:694 xpdf/gpdf-control.cc:728 xpdf/gpdf-control.cc:747
+#: xpdf/gpdf-control.cc:1003
+msgid "PDF Document"
+msgstr "PDF dokumento"
+
+#: shell/gpdf.c:434
+msgid "Load file"
+msgstr "Ŝargu dosieron"
+
+#: shell/gpdf.c:535
+msgid "Derek B. Noonburg, Xpdf author."
+msgstr "Derek B. Noonburg, Xpdf aǔtoro."
+
+#: shell/gpdf.c:536
+msgid "Martin Kretzschmar, GNOME port maintainer."
+msgstr "Martin Kretzschmar, GNOME porta fleganto."
+
+#: shell/gpdf.c:537
+msgid "Michael Meeks, GNOME port creator."
+msgstr "Michael Meeks, GNOME porta kreinto."
+
+#. please localize as R&eacute;mi (R\303\251mi)
+#: shell/gpdf.c:539
+msgid "Remi Cohen-Scali."
+msgstr "Remi Cohen-Scali."
+
+#: shell/gpdf.c:540
+msgid "Miguel de Icaza."
+msgstr "Miguel de Icaza."
+
+#: shell/gpdf.c:541
+msgid "Nat Friedman."
+msgstr "Nat Friedman."
+
+#: shell/gpdf.c:542
+msgid "Ravi Pratap."
+msgstr "Ravi Pratap."
+
+#: shell/gpdf.c:556
+msgid "translator-credits"
+msgstr "Joël Brich"
+
+#: shell/gpdf.c:559
+msgid "Glyph & Cog, LLC and authors"
+msgstr "Glyph & Cog, LLC kaj kreintoj"
+
+#: shell/gpdf.c:563 shell/gpdf.c:777 xpdf/GNOME_PDF.server.in.in.h:1
+msgid "GNOME PDF Viewer"
+msgstr "GNOME PDF rigardilo"
+
+#: shell/gpdf.c:566
+msgid "A PDF viewer based on Xpdf"
+msgstr "PDF rigardilo bazita sur Xpdf"
+
+#: xpdf/GNOME_PDF.server.in.in.h:2
+msgid "GNOME PDF viewer factory"
+msgstr "GNOME PDF rigardila fabrikejo"
+
+#: xpdf/GNOME_PDF.server.in.in.h:3
+msgid "Nautilus PDF Property Page"
+msgstr "Nautilus PDF eca paĝo"
+
+#: xpdf/GNOME_PDF.server.in.in.h:5
+msgid "PDF document viewer factory"
+msgstr "PDF dokumenta rigardila fabrikejo"
+
+#: xpdf/gpdf-control-ui.xml.h:1
+msgid "Back"
+msgstr "Malantaǔa"
+
+#: xpdf/gpdf-control-ui.xml.h:2
+msgid "Best Fit"
+msgstr "Plej bona akordo"
+
+#: xpdf/gpdf-control-ui.xml.h:3
+msgid "Best _Fit"
+msgstr "Plej bona _akordo"
+
+#: xpdf/gpdf-control-ui.xml.h:4
+msgid "Expand to a larger size"
+msgstr "Malfaldu al plilarĝa grandeco"
+
+#: xpdf/gpdf-control-ui.xml.h:5
+msgid "First"
+msgstr "Unue"
+
+#: xpdf/gpdf-control-ui.xml.h:6
+msgid "Fit Width"
+msgstr "Akorda larĝeco"
+
+#: xpdf/gpdf-control-ui.xml.h:7
+msgid "Fit page _width"
+msgstr "Akordu paĝa _larĝeco"
+
+#: xpdf/gpdf-control-ui.xml.h:8
+msgid "Fo_rward"
+msgstr "_Antaǔen"
+
+#: xpdf/gpdf-control-ui.xml.h:9
+msgid "Forward"
+msgstr "Antaǔen"
+
+#: xpdf/gpdf-control-ui.xml.h:10
+msgid "Go backward in history"
+msgstr "Iru malantaǔen en historio"
+
+#: xpdf/gpdf-control-ui.xml.h:11
+msgid "Go forward in history"
+msgstr "Iru antaǔen en historio"
+
+#: xpdf/gpdf-control-ui.xml.h:12
+msgid "In"
+msgstr "En"
+
+#: xpdf/gpdf-control-ui.xml.h:13
+msgid "Last"
+msgstr "Lasta"
+
+#: xpdf/gpdf-control-ui.xml.h:14
+msgid "Next"
+msgstr "Sekva"
+
+#: xpdf/gpdf-control-ui.xml.h:15
+msgid "Out"
+msgstr "El"
+
+#: xpdf/gpdf-control-ui.xml.h:16
+msgid "Previous"
+msgstr "Antaǔa"
+
+#: xpdf/gpdf-control-ui.xml.h:17
+msgid "Proper_ties"
+msgstr "Agordo"
+
+#: xpdf/gpdf-control-ui.xml.h:18
+msgid "Shrink to a smaller size"
+msgstr "Malgrandigu al plimalgranda larĝeco"
+
+#: xpdf/gpdf-control-ui.xml.h:19
+msgid "Size to fit the page"
+msgstr "Larĝeco por akordi la paĝon"
+
+#: xpdf/gpdf-control-ui.xml.h:20
+msgid "Size to fit the page width"
+msgstr "Larĝeco por akordi la paĝan larĝecon"
+
+#: xpdf/gpdf-control-ui.xml.h:21
+msgid "View properties of the displayed document"
+msgstr "Vidu agordon de la montrita dokumento"
+
+#: xpdf/gpdf-control-ui.xml.h:22
+msgid "View the first page"
+msgstr "Vidu la unuan paĝon"
+
+#: xpdf/gpdf-control-ui.xml.h:23
+msgid "View the last page"
+msgstr "Vidu la lastan paĝon"
+
+#: xpdf/gpdf-control-ui.xml.h:24
+msgid "View the next page"
+msgstr "Vidu la sekvan paĝon"
+
+#: xpdf/gpdf-control-ui.xml.h:25
+msgid "View the previous page"
+msgstr "Vidu la antaǔan paĝon"
+
+#: xpdf/gpdf-control-ui.xml.h:26
+msgid "Zoom _In"
+msgstr "Pligrandigu"
+
+#: xpdf/gpdf-control-ui.xml.h:27
+msgid "Zoom _Out"
+msgstr "Malpligrandigu"
+
+#: xpdf/gpdf-control-ui.xml.h:28
+msgid "_Back"
+msgstr "Malantaǔa"
+
+#: xpdf/gpdf-control-ui.xml.h:30
+msgid "_First Page"
+msgstr "_Unua paĝo"
+
+#: xpdf/gpdf-control-ui.xml.h:31
+msgid "_Go"
+msgstr "_Navigo"
+
+#: xpdf/gpdf-control-ui.xml.h:32
+msgid "_Last Page"
+msgstr "_Lasta paĝo"
+
+#: xpdf/gpdf-control-ui.xml.h:33
+msgid "_Next Page"
+msgstr "_Sekva paĝo"
+
+#: xpdf/gpdf-control-ui.xml.h:34
+msgid "_Previous Page"
+msgstr "_Antaǔa paĝo"
+
+#: xpdf/gpdf-control-ui.xml.h:35
+msgid "_View"
+msgstr "_Vidu"
+
+#: xpdf/gpdf-control.cc:143
+msgid "PDF Properties"
+msgstr "PDF ecoj"
+
+#: xpdf/gpdf-control.cc:751
+#, c-format
+msgid "Loading of %s failed."
+msgstr "Ŝargo de %s malsuksesis."
+
+#: xpdf/gpdf-link-canvas-item.cc:257 xpdf/gpdf-link-canvas-item.cc:258
+msgid "Link"
+msgstr "Ligo"
+
+#: xpdf/gpdf-link-canvas-item.cc:264 xpdf/gpdf-link-canvas-item.cc:265
+msgid "UsingHandCursor"
+msgstr "UsingHandCursor"
+
+#: xpdf/gpdf-links-canvas-layer.cc:195 xpdf/gpdf-links-canvas-layer.cc:196
+msgid "Links"
+msgstr "Ligoj"
+
+#. translators: page catalog is a part of the PDF file
+#. The last period (.) is missing on purpose
+#: xpdf/gpdf-persist-file.cc:144
+msgid "The PDF file is damaged. Its page catalog could not be read"
+msgstr "La PDF dosiero estas damaĝita. Ĝiaj katalogaj paĝoj ne estas legebla"
+
+#: xpdf/gpdf-persist-file.cc:147
+msgid ""
+"The PDF file is damaged or it is not a PDF file. It could not be repaired"
+msgstr ""
+"La PDF dosiero estas damaĝita aŭ ĝi ne estas PDF dosiero. Ĝi ne estas riparebla"
+
+#: xpdf/gpdf-persist-file.cc:150
+msgid ""
+"The PDF file is encrypted and requires a password. This program does not "
+"support password-protected files"
+msgstr ""
+"La PDF dosiero estas ĉifrita aǔ bezonas pasvorton. Tiu programo ne subtenas "
+"pasvortaj ĉifritaj dosieroj"
+
+#: xpdf/gpdf-properties-dialog.glade.h:1
+msgid "Author:"
+msgstr "Aǔtoro :"
+
+#: xpdf/gpdf-properties-dialog.glade.h:2
+msgid "Created:"
+msgstr "Kreita :"
+
+#: xpdf/gpdf-properties-dialog.glade.h:3
+msgid "Creator:"
+msgstr "Kreinto :"
+
+#: xpdf/gpdf-properties-dialog.glade.h:4
+msgid "Keywords:"
+msgstr "Ŝlosilvortoj :"
+
+#: xpdf/gpdf-properties-dialog.glade.h:5
+msgid "Modified:"
+msgstr "Modifita :"
+
+#: xpdf/gpdf-properties-dialog.glade.h:6
+msgid "Number of Pages:"
+msgstr "Nombro de paĝo :"
+
+#: xpdf/gpdf-properties-dialog.glade.h:7
+msgid "Optimized:"
+msgstr "Optimumigita :"
+
+#: xpdf/gpdf-properties-dialog.glade.h:8
+msgid "PDF Version:"
+msgstr "PDF versio :"
+
+#: xpdf/gpdf-properties-dialog.glade.h:9
+msgid "Producer:"
+msgstr "Produktisto :"
+
+#: xpdf/gpdf-properties-dialog.glade.h:10
+msgid "Security:"
+msgstr "Sekureco :"
+
+#: xpdf/gpdf-properties-dialog.glade.h:11
+msgid "Subject:"
+msgstr "Temo :"
+
+#: xpdf/gpdf-properties-dialog.glade.h:12
+msgid "Title:"
+msgstr "Titolo :"
+
+#: xpdf/gpdf-properties-dialog.glade.h:13 xpdf/pdf-info-dict-util.cc:49
+#: xpdf/pdf-properties-display.c:225 xpdf/pdf-properties-display.c:233
+#: xpdf/pdf-properties-display.c:241 xpdf/pdf-properties-display.c:249
+#: xpdf/pdf-properties-display.c:258 xpdf/pdf-properties-display.c:267
+#: xpdf/pdf-properties-display.c:275 xpdf/pdf-properties-display.c:284
+#: xpdf/pdf-properties-display.c:292 xpdf/pdf-properties-display.c:301
+#: xpdf/pdf-properties-display.c:309 xpdf/pdf-properties-display.c:317
+msgid "Unknown"
+msgstr "Nekonata"
+
+#: xpdf/nautilus-pdf-property-page.cc:146
+msgid "URI currently displayed"
+msgstr "URI aktuala montrita"
+
+#: xpdf/page-control.c:101
+#, c-format
+msgid " of %d"
+msgstr " de %d"
+
+#: xpdf/page-control.c:187
+msgid "Current page"
+msgstr "Aktuala paĝo"
+
+#: xpdf/page-control.c:188
+msgid ""
+"This shows the current page number. To jump to another page, enter its "
+"number."
+msgstr ""
+"Tiu montras la aktualan paĝan numero. Por salti al alia paĝo, tajpu ĝian numero"
+
+#: xpdf/pdf-info-dict-util.cc:203
+msgid "Encrypted"
+msgstr "Ĉifrita"
+
+#: xpdf/pdf-info-dict-util.cc:203
+msgid "None"
+msgstr "Neniu"
+
+#. Yes/No will be displayed in the pdf properties dialog
+#. in a table as "Optimized: No"
+#: xpdf/pdf-info-dict-util.cc:219
+msgid "Yes"
+msgstr "Jes"
+
+#: xpdf/pdf-info-dict-util.cc:219
+msgid "No"
+msgstr "Ne"

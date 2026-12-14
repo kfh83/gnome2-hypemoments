@@ -1,0 +1,885 @@
+# Swedish translation for gnome-doc-utils.
+# Copyright (C) 2004, 2005 Free Software Foundation, Inc.
+# Christian Rose <menthos@menthos.com>, 2004, 2005.
+#
+# $Id: sv.po,v 1.3 2005/01/03 16:43:34 menthos Exp $
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-doc-utils\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-01-03 17:41+0100\n"
+"PO-Revision-Date: 2005-01-03 17:42+0100\n"
+"Last-Translator: Christian Rose <menthos@menthos.com>\n"
+"Language-Team: Swedish <sv@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. Appendix %t{number}
+#: xslt/docbook/common/db-format.xml.in.h:2
+msgid "format.appendix.label"
+msgstr "format.appendix.etikett"
+
+#. Chapter %t{number}
+#: xslt/docbook/common/db-format.xml.in.h:4
+msgid "format.chapter.label"
+msgstr "format.kapitel.etikett"
+
+#: xslt/docbook/common/db-format.xml.in.h:5
+msgid "format.citetitle"
+msgstr "format.citattitel"
+
+#. FIXME
+#: xslt/docbook/common/db-format.xml.in.h:7
+msgid "format.date"
+msgstr "format.datum"
+
+#. Example %t{number}
+#: xslt/docbook/common/db-format.xml.in.h:9
+msgid "format.example.label"
+msgstr "format.exempel.etikett"
+
+#. %t{parent}-%1{number}
+#: xslt/docbook/common/db-format.xml.in.h:11
+msgid "format.example.number"
+msgstr "format.exempel.nummer"
+
+#. %1{number}
+#: xslt/docbook/common/db-format.xml.in.h:13
+msgid "format.example.number.flat"
+msgstr "format.exempel.nummer.platt"
+
+#. Figure %t{number}
+#: xslt/docbook/common/db-format.xml.in.h:15
+msgid "format.figure.label"
+msgstr "format.figur.etikett"
+
+#. %t{parent}-%1{number}
+#: xslt/docbook/common/db-format.xml.in.h:17
+msgid "format.figure.number"
+msgstr "format.figur.nummer"
+
+#. %1{number}
+#: xslt/docbook/common/db-format.xml.in.h:19
+msgid "format.figure.number.flat"
+msgstr "format.figur.nummer.platt"
+
+#. (%t{node})
+#: xslt/docbook/common/db-format.xml.in.h:21
+msgid "format.manvolnum"
+msgstr "format.manvolnum"
+
+#. Part %t{number}
+#: xslt/docbook/common/db-format.xml.in.h:23
+msgid "format.part.label"
+msgstr "format.del.etikett"
+
+#. %I{number}
+#: xslt/docbook/common/db-format.xml.in.h:25
+msgid "format.part.number"
+msgstr "format.del.nummer"
+
+#. ‘%t{node}’
+#: xslt/docbook/common/db-format.xml.in.h:27
+msgid "format.quote.inner"
+msgstr "format.citat.inre"
+
+#. “%t{node}”
+#: xslt/docbook/common/db-format.xml.in.h:29
+msgid "format.quote.outer"
+msgstr "format.citat.yttre"
+
+#. %t{title}
+#: xslt/docbook/common/db-format.xml.in.h:31
+msgid "format.refentry.label"
+msgstr "format.refpost.etikett"
+
+#. Section %t{number}
+#: xslt/docbook/common/db-format.xml.in.h:33
+msgid "format.section.label"
+msgstr "format.avsnitt.etikett"
+
+#. Table %t{number}
+#: xslt/docbook/common/db-format.xml.in.h:35
+msgid "format.table.label"
+msgstr "format.tabell.etikett"
+
+#. %t{parent}-%1{number}
+#: xslt/docbook/common/db-format.xml.in.h:37
+msgid "format.table.number"
+msgstr "format.tabell.nummer"
+
+#. %1{number}
+#: xslt/docbook/common/db-format.xml.in.h:39
+msgid "format.table.number.flat"
+msgstr "format.tabell.nummer.platt"
+
+#. Read the definition for ‘%s{node}’
+#: xslt/docbook/common/db-format.xml.in.h:41
+msgid "format.tooltip.glossentry"
+msgstr "format.verktygstips.ordlistepost"
+
+#. Send email to ‘%s{address}’
+#: xslt/docbook/common/db-format.xml.in.h:43
+msgid "format.tooltip.mailto"
+msgstr "format.verktygstips.e-postatill"
+
+#. Used as a header before a list of authors.
+#: xslt/gettext/l10n.xml.in.h:2
+msgid "<msgstr form=\"0\">Author</msgstr> <msgstr form=\"1\">Authors</msgstr>"
+msgstr ""
+"<msgstr form=\"0\">Författare</msgstr> <msgstr form=\"1\">Författare</msgstr>"
+
+#. Used as a header before a list of collaborators.
+#: xslt/gettext/l10n.xml.in.h:4
+msgid ""
+"<msgstr form=\"0\">Collaborator</msgstr> <msgstr form=\"1\">Collaborators</"
+"msgstr>"
+msgstr ""
+"<msgstr form=\"0\">Kollaboratör</msgstr> <msgstr form=\"1\">Kollaboratörer</"
+"msgstr>"
+
+#. Used as a header before a list of copyrights.
+#: xslt/gettext/l10n.xml.in.h:6
+msgid ""
+"<msgstr form=\"0\">Copyright</msgstr> <msgstr form=\"1\">Copyrights</msgstr>"
+msgstr ""
+"<msgstr form=\"0\">Copyright</msgstr> <msgstr form=\"1\">Copyright</msgstr>"
+
+#. Used as a header before a list of editors.
+#: xslt/gettext/l10n.xml.in.h:8
+msgid "<msgstr form=\"0\">Editor</msgstr> <msgstr form=\"1\">Editors</msgstr>"
+msgstr ""
+"<msgstr form=\"0\">Redaktör</msgstr> <msgstr form=\"1\">Redaktörer</msgstr>"
+
+#. Used as a header before a list of contributors.
+#: xslt/gettext/l10n.xml.in.h:10
+msgid ""
+"<msgstr form=\"0\">Other Contributor</msgstr> <msgstr form=\"1\">Other "
+"Contributors</msgstr>"
+msgstr ""
+"<msgstr form=\"0\">Annan bidragsgivare</msgstr> <msgstr form=\"1\">Andra "
+"bidragsgivare</msgstr>"
+
+#. Used as a header before a list of publishers.
+#: xslt/gettext/l10n.xml.in.h:12
+msgid ""
+"<msgstr form=\"0\">Publisher</msgstr> <msgstr form=\"1\">Publishers</msgstr>"
+msgstr ""
+"<msgstr form=\"0\">Förläggare</msgstr> <msgstr form=\"1\">Förläggare</msgstr>"
+
+#. Link to the titlepage
+#: xslt/gettext/l10n.xml.in.h:14
+msgid "About This Document"
+msgstr "Om detta dokument"
+
+#: xslt/gettext/l10n.xml.in.h:15
+msgid "Affiliation"
+msgstr "Anknytning"
+
+#. This is an abbreviated form of 'Message Audience'.
+#. Feel free to use the same word/phrase for both.
+#: xslt/gettext/l10n.xml.in.h:18
+msgid "Audience"
+msgstr "Målgrupp"
+
+# Detta borde nog vara något annat istället
+#: xslt/gettext/l10n.xml.in.h:19
+msgid "Caution"
+msgstr "Varning"
+
+#: xslt/gettext/l10n.xml.in.h:20
+msgid "Colophon"
+msgstr "Kolofon"
+
+#. This is an abbreviated form of 'Table of Contents'.
+#. Feel free to use the same word/phrase for both.
+#: xslt/gettext/l10n.xml.in.h:23
+msgid "Contents"
+msgstr "Innehåll"
+
+#. Used as a header for date column in the revision history.
+#: xslt/gettext/l10n.xml.in.h:25
+msgid "Date"
+msgstr "Datum"
+
+#: xslt/gettext/l10n.xml.in.h:26
+msgid "Dedication"
+msgstr "Tillägning"
+
+#: xslt/gettext/l10n.xml.in.h:27
+msgid "Email"
+msgstr "E-post"
+
+#: xslt/gettext/l10n.xml.in.h:28
+msgid "Important"
+msgstr "Viktigt"
+
+#: xslt/gettext/l10n.xml.in.h:29
+msgid "Index"
+msgstr "Index"
+
+#: xslt/gettext/l10n.xml.in.h:30
+msgid "Legal Notice"
+msgstr "Juridisk information"
+
+#. This is an abbreviated form of 'Message Level'.
+#. Feel free to use the same word/phrase for both.
+#: xslt/gettext/l10n.xml.in.h:33
+msgid "Level"
+msgstr "Nivå"
+
+#: xslt/gettext/l10n.xml.in.h:34
+msgid "Message Audience"
+msgstr "Meddelandemålgrupp"
+
+#: xslt/gettext/l10n.xml.in.h:35
+msgid "Message Level"
+msgstr "Meddelandenivå"
+
+#: xslt/gettext/l10n.xml.in.h:36
+msgid "Message Origin"
+msgstr "Meddelandeursprung"
+
+#: xslt/gettext/l10n.xml.in.h:37
+msgid "Name"
+msgstr "Namn"
+
+#: xslt/gettext/l10n.xml.in.h:38
+msgid "Note"
+msgstr "Anteckning"
+
+#. This is an abbreviated form of 'Message Origin'.
+#. Feel free to use the same word/phrase for both.
+#: xslt/gettext/l10n.xml.in.h:41
+msgid "Origin"
+msgstr "Ursprung"
+
+#: xslt/gettext/l10n.xml.in.h:42
+msgid "Preface"
+msgstr "Förord"
+
+#: xslt/gettext/l10n.xml.in.h:43
+msgid "Reference"
+msgstr "Referens"
+
+#: xslt/gettext/l10n.xml.in.h:44
+msgid "Release Information"
+msgstr "Utgåveinformation"
+
+#: xslt/gettext/l10n.xml.in.h:45
+msgid "Revision History"
+msgstr "Revisionshistorik"
+
+#: xslt/gettext/l10n.xml.in.h:46
+msgid "See"
+msgstr "Se"
+
+#: xslt/gettext/l10n.xml.in.h:47
+msgid "See Also"
+msgstr "Se även"
+
+#: xslt/gettext/l10n.xml.in.h:48
+msgid "Set Index"
+msgstr "Samlingsindex"
+
+#: xslt/gettext/l10n.xml.in.h:49
+msgid "Synopsis"
+msgstr "Sammanfattning"
+
+#. Used for a link to a table of contents.
+#: xslt/gettext/l10n.xml.in.h:51
+msgid "Table of Contents"
+msgstr "Innehållsförteckning"
+
+#: xslt/gettext/l10n.xml.in.h:52
+msgid "Tip"
+msgstr "Tips"
+
+#. Used as a header for title column in the revision history.
+#: xslt/gettext/l10n.xml.in.h:54
+msgid "Title"
+msgstr "Titel"
+
+#: xslt/gettext/l10n.xml.in.h:55
+msgid "Warning"
+msgstr "Varning"
+
+#~ msgid "%t{name} %t{number}"
+#~ msgstr "%t{name} %t{number}"
+
+#~ msgid "‘%t{node}’"
+#~ msgstr "‘%t{node}’"
+
+#~ msgid "“%t{node}”"
+#~ msgstr "“%t{node}”"
+
+#~ msgid "&#8216;"
+#~ msgstr "&#8216;"
+
+#~ msgid "&#8217;"
+#~ msgstr "&#8217;"
+
+#~ msgid "&#8220;"
+#~ msgstr "&#8220;"
+
+#~ msgid "&#8221;"
+#~ msgstr "&#8221;"
+
+#~ msgid "About This Article"
+#~ msgstr "Om denna artikel"
+
+#~ msgid "About This Bibliography"
+#~ msgstr "Om denna bibliografi"
+
+#~ msgid "About This Book"
+#~ msgstr "Om denna bok"
+
+#~ msgid "About This Chapter"
+#~ msgstr "Om detta kapitel"
+
+#~ msgid "About This Entry"
+#~ msgstr "Om denna post"
+
+#~ msgid "About This Glossary"
+#~ msgstr "Om denna ordlista"
+
+#~ msgid "About This Index"
+#~ msgstr "Om detta index"
+
+#~ msgid "About This Part"
+#~ msgstr "Om denna del"
+
+#~ msgid "About This Preface"
+#~ msgstr "Om detta förord"
+
+#~ msgid "About This Reference"
+#~ msgstr "Om denna referens"
+
+#~ msgid "About This Section"
+#~ msgstr "Om detta avsnitt"
+
+#~ msgid "Appendix"
+#~ msgstr "Appendix"
+
+#~ msgid "Article"
+#~ msgstr "Artikel"
+
+#~ msgid "Author"
+#~ msgstr "Författare"
+
+#~ msgid "Authors"
+#~ msgstr "Författare"
+
+#~ msgid "Bibliography"
+#~ msgstr "Bibliografi"
+
+#~ msgid "Book"
+#~ msgstr "Bok"
+
+#~ msgid "Chapter"
+#~ msgstr "Kapitel"
+
+#~ msgid "Collaborator"
+#~ msgstr "Kollaboratör"
+
+#~ msgid "Collaborators"
+#~ msgstr "Kollaboratörer"
+
+#~ msgid "Copyright"
+#~ msgstr "Copyright"
+
+# Osäker
+#~ msgid "Copyrights"
+#~ msgstr "Copyright"
+
+#~ msgid "Editor"
+#~ msgstr "Redaktör"
+
+#~ msgid "Editors"
+#~ msgstr "Redaktörer"
+
+#~ msgid "Example"
+#~ msgstr "Exempel"
+
+#~ msgid "Figure"
+#~ msgstr "Figur"
+
+#~ msgid "Glossary"
+#~ msgstr "Ordlista"
+
+#~ msgid "Other Contributor"
+#~ msgstr "Annan bidragsgivare"
+
+#~ msgid "Other Contributors"
+#~ msgstr "Andra bidragsgivare"
+
+#~ msgid "Part"
+#~ msgstr "Del"
+
+#~ msgid "Publisher"
+#~ msgstr "Förläggare"
+
+#~ msgid "Publishers"
+#~ msgstr "Förläggare"
+
+#~ msgid "Reference Entry"
+#~ msgstr "Referenspost"
+
+#~ msgid "Reference Section"
+#~ msgstr "Referensavsnitt"
+
+#~ msgid "Section"
+#~ msgstr "Avdelning"
+
+#~ msgid "Table"
+#~ msgstr "Tabell"
+
+#~ msgid "Unknown"
+#~ msgstr "Okänd"
+
+#~ msgid "Applets"
+#~ msgstr "Panelprogram"
+
+#~ msgid "Applications"
+#~ msgstr "Program"
+
+#~ msgid "Desktop"
+#~ msgstr "Skrivbord"
+
+#~ msgid "Development"
+#~ msgstr "Utveckling"
+
+#~ msgid "Development Environments"
+#~ msgstr "Utvecklingsmiljöer"
+
+#~ msgid "Development Tools"
+#~ msgstr "Utvecklingsverktyg"
+
+#~ msgid "Education Applications"
+#~ msgstr "Utbildningsprogram"
+
+#~ msgid "Games and Entertainment"
+#~ msgstr "Spel och underhållning"
+
+#~ msgid "General"
+#~ msgstr "Allmänt"
+
+#~ msgid "Help Contents"
+#~ msgstr "Hjälpinnehåll"
+
+#~ msgid "Internet Applications"
+#~ msgstr "Internetprogram"
+
+#~ msgid "KDE"
+#~ msgstr "KDE"
+
+#~ msgid "Kernels"
+#~ msgstr "Kärnor"
+
+#~ msgid "Multimedia Applications"
+#~ msgstr "Multimediaprogram"
+
+#~ msgid "Office and Productivity Applications"
+#~ msgstr "Kontors- och produktivitetsprogram"
+
+#~ msgid "Scientific Applications"
+#~ msgstr "Vetenskapliga program"
+
+#~ msgid "Securities"
+#~ msgstr "Säkerheter"
+
+#~ msgid "System"
+#~ msgstr "System"
+
+#~ msgid "Utilities"
+#~ msgstr "Verktyg"
+
+#~ msgid "X Applications"
+#~ msgstr "X-program"
+
+#~ msgid "*"
+#~ msgstr "*"
+
+#~ msgid "C_ase sensitive"
+#~ msgstr "_Gör skillnad på gemener/VERSALER"
+
+#~ msgid "Find"
+#~ msgstr "Sök"
+
+#~ msgid "_Find: "
+#~ msgstr "_Sök: "
+
+#~ msgid "_Next"
+#~ msgstr "_Nästa"
+
+#~ msgid "_Previous"
+#~ msgstr "_Föregående"
+
+#~ msgid "_Wrap around"
+#~ msgstr "_Börja om från början"
+
+#~ msgid "Out of memory"
+#~ msgstr "Slut på minne"
+
+#~ msgid "Titlepage"
+#~ msgstr "Titelsida"
+
+#~ msgid "The selected document could not be opened"
+#~ msgstr "Det valda dokumentet kunde inte öppnas"
+
+#~ msgid "The selected page could not be found in this document."
+#~ msgstr "Den valda sidan kunde inte hittas i detta dokument."
+
+#~ msgid "The table of contents could not be read."
+#~ msgstr "Innehållsförteckningen kunde inte läsas."
+
+#~ msgid "DocBook SGML documents are no longer supported."
+#~ msgstr "DocBook SGML-dokument stöds inte längre."
+
+#~ msgid "The selected file could not be read."
+#~ msgstr "Den valda filen kunde inte läsas."
+
+#~ msgid "Define which cache directory to use"
+#~ msgstr "Ange vilken cachekatalog som ska användas"
+
+#~ msgid "Could not open new window."
+#~ msgstr "Kunde inte öppna nytt fönster."
+
+#~ msgid "X11"
+#~ msgstr "X11"
+
+#~ msgid "OpenSSL"
+#~ msgstr "OpenSSL"
+
+#~ msgid "Termcap"
+#~ msgstr "Termcap"
+
+#~ msgid "Perl"
+#~ msgstr "Perl"
+
+#~ msgid "Qt"
+#~ msgstr "Qt"
+
+#~ msgid "TIFF"
+#~ msgstr "TIFF"
+
+#~ msgid "PThreads"
+#~ msgstr "PThreads"
+
+#~ msgid "System Calls"
+#~ msgstr "Systemanrop"
+
+#~ msgid "Library Functions"
+#~ msgstr "Biblioteksfunktioner"
+
+#~ msgid "Kernel Routines"
+#~ msgstr "Kärnrutiner"
+
+#~ msgid "Hardware Devices"
+#~ msgstr "Hårdvaruenheter"
+
+#~ msgid "Configuration Files"
+#~ msgstr "Konfigurationsfiler"
+
+#~ msgid "Overviews"
+#~ msgstr "Översikter"
+
+#~ msgid "System Administration"
+#~ msgstr "Systemadministration"
+
+#~ msgid "Document URI"
+#~ msgstr "Dokument-URI"
+
+#~ msgid "The URI of the document to be processed"
+#~ msgstr "URI:n för dokumentet som ska behandlas"
+
+#~ msgid "Could not load the OMF file '%s'."
+#~ msgstr "Kunde inte läsa in OMF-filen \"%s\"."
+
+#~ msgid "Categories"
+#~ msgstr "Kategorier"
+
+#~ msgid "Documents"
+#~ msgstr "Dokument"
+
+#~ msgid "/_File"
+#~ msgstr "/_Arkiv"
+
+#~ msgid "/File/_New window"
+#~ msgstr "/Arkiv/_Nytt fönster"
+
+#~ msgid "/File/_Close window"
+#~ msgstr "/Arkiv/_Stäng fönster"
+
+#~ msgid "/_Edit"
+#~ msgstr "/_Redigera"
+
+#~ msgid "/Edit/_Find..."
+#~ msgstr "/Redigera/_Sök..."
+
+#~ msgid "/Edit/Find Ne_xt"
+#~ msgstr "/Redigera/Sök _nästa"
+
+#~ msgid "/Edit/Find Pre_vious"
+#~ msgstr "/Redigera/Sök _föregående"
+
+#~ msgid "/_Go"
+#~ msgstr "/_Gå"
+
+#~ msgid "/Go/_Back"
+#~ msgstr "/Gå/_Bakåt"
+
+#~ msgid "/Go/_Forward"
+#~ msgstr "/Gå/_Framåt"
+
+#~ msgid "/Go/_Home"
+#~ msgstr "/Gå/_Hem"
+
+#~ msgid "/Go/"
+#~ msgstr "/Gå/"
+
+#~ msgid "/Go/_Previous Page"
+#~ msgstr "/Gå/_Föregående sida"
+
+#~ msgid "/Go/_Next Page"
+#~ msgstr "/Gå/_Nästa sida"
+
+#~ msgid "/Go/_Contents"
+#~ msgstr "/Gå/_Innehåll"
+
+#~ msgid "/_Help"
+#~ msgstr "/_Hjälp"
+
+#~ msgid "/Help/_About"
+#~ msgstr "/Hjälp/_Om"
+
+#~ msgid "Help Browser"
+#~ msgstr "Hjälpvisare"
+
+#~ msgid "Back"
+#~ msgstr "Bakåt"
+
+#~ msgid "Show previous page in history"
+#~ msgstr "Visa föregående sida i historiken"
+
+#~ msgid "Forward"
+#~ msgstr "Framåt"
+
+#~ msgid "Show next page in history"
+#~ msgstr "Visa nästa sida i historiken"
+
+#~ msgid "Home"
+#~ msgstr "Hem"
+
+#~ msgid "Go to home view"
+#~ msgstr "Gå till hemvyn"
+
+#~ msgid "Loading..."
+#~ msgstr "Läser in..."
+
+#~ msgid "translator_credits"
+#~ msgstr ""
+#~ "Christian Rose\n"
+#~ "Richard Hult\n"
+#~ "Skicka synpunkter på översättningen till sv@li.org"
+
+#~ msgid "A Help Browser for GNOME"
+#~ msgstr "En hjälpvisare för GNOME"
+
+#~ msgid "Get help with GNOME"
+#~ msgstr "Få hjälp med GNOME"
+
+#~ msgid "Help"
+#~ msgstr "Hjälp"
+
+#~ msgid "Release"
+#~ msgstr "Utgåva"
+
+#~ msgid "Information"
+#~ msgstr "Information"
+
+#~ msgid "/Go/_Previous"
+#~ msgstr "/Gå/_Föregående"
+
+#~ msgid "/Go/_Next"
+#~ msgstr "/Gå/_Nästa"
+
+#~ msgid "The document '%s' does not exist"
+#~ msgstr "Dokumentet \"%s\" finns inte"
+
+#~ msgid "Could not obtain a GtkStyle."
+#~ msgstr "Kunde inte få tag i en GtkStyle."
+
+#~ msgid "_Find:"
+#~ msgstr "_Sök:"
+
+#~ msgid "_Find"
+#~ msgstr "_Sök"
+
+#~ msgid "Go"
+#~ msgstr "Gå"
+
+#~ msgid "<b>Find text in the document:</b>"
+#~ msgstr "<b>Sök text i dokumentet:</b>"
+
+#~ msgid "Automatically _wrap around"
+#~ msgstr "_Radbryt automatiskt"
+
+#~ msgid "Find text..."
+#~ msgstr "Sök text..."
+
+#~ msgid "Match _entire word"
+#~ msgstr "Matcha _hela ordet"
+
+#~ msgid "_Match upper/lower case"
+#~ msgstr "_Matcha stora/små bokstäver"
+
+#~ msgid "_Search for:"
+#~ msgstr "_Sök efter:"
+
+#~ msgid "GNOME - Desktop"
+#~ msgstr "GNOME - Skrivbord"
+
+#~ msgid "Additional documents"
+#~ msgstr "Ytterligare dokument"
+
+#~ msgid "Manual Pages"
+#~ msgstr "Manualsidor"
+
+#~ msgid "Info Pages"
+#~ msgstr "Infosidor"
+
+#~ msgid "Manual pages"
+#~ msgstr "Manualsidor"
+
+#~ msgid "GNOME is"
+#~ msgstr "GNOME är"
+
+#~ msgid "Free Software"
+#~ msgstr "fri programvara"
+
+#~ msgid "(C)"
+#~ msgstr "©"
+
+#~ msgid "Loading&nbsp;&nbsp;&nbsp;"
+#~ msgstr "Läser in&nbsp;&nbsp;&nbsp;"
+
+#~ msgid "Loading.&nbsp;&nbsp;"
+#~ msgstr "Läser in.&nbsp;&nbsp;"
+
+#~ msgid "Loading..&nbsp;"
+#~ msgstr "Läser in..&nbsp;"
+
+#~ msgid "Development Environment"
+#~ msgstr "Utvecklingsmiljö"
+
+#~ msgid "Security"
+#~ msgstr "Säkerhet"
+
+#~ msgid "Document"
+#~ msgstr "Dokument"
+
+#~ msgid "Loading."
+#~ msgstr "Läser in."
+
+#~ msgid "Loading"
+#~ msgstr "Läser in"
+
+#~ msgid "Previous"
+#~ msgstr "Föregående"
+
+#~ msgid "Next"
+#~ msgstr "Nästa"
+
+#~ msgid "Search in the index"
+#~ msgstr "Sök i indexet"
+
+#~ msgid "Define which cache dir to use"
+#~ msgstr "Ange vilken cachekatalog som ska användas"
+
+#~ msgid "Help Browser for GNOME"
+#~ msgstr "Hjälpvisare för GNOME"
+
+#~ msgid ""
+#~ "Error while parsing the stylesheet, make sure you have your docbook "
+#~ "environment setup correctly."
+#~ msgstr ""
+#~ "Fel vid tolkningen av stilmallen, försäkra dig om att din docbook-miljö "
+#~ "är korrekt installerad."
+
+#~ msgid "Couldn't parse the document '%s'."
+#~ msgstr "Kunde inte tolka dokumentet \"%s\"."
+
+#~ msgid "Error while applying the stylesheet."
+#~ msgstr "Fel vid applicering av stilmallen."
+
+#~ msgid "info"
+#~ msgstr "info"
+
+#~ msgid "man"
+#~ msgstr "man"
+
+#~ msgid "Failed to open document '%s'"
+#~ msgstr "Misslyckades med att öppna dokumentet \"%s\""
+
+#~ msgid "Installed documents"
+#~ msgstr "Installerade dokument"
+
+#~ msgid "Start page"
+#~ msgstr "Startsida"
+
+#~ msgid "Scrollkeeper docs for category"
+#~ msgstr "Scrollkeeper-dokument för kategorin"
+
+#~ msgid "/File/_Quit"
+#~ msgstr "/Arkiv/_Avsluta"
+
+#~ msgid "Search for a phrase in the document"
+#~ msgstr "Sök efter text i dokumentet"
+
+#~ msgid "Help on "
+#~ msgstr "Hjälp med "
+
+#~ msgid "Enter phrase to search for in all documents"
+#~ msgstr "Ange text att söka efter i alla dokument"
+
+#~ msgid "<a href=\"toc:man\">Manual pages</a>: "
+#~ msgstr "<a href=\"toc:man\">Manualsidor</a>: "
+
+#~ msgid "Manual page sections"
+#~ msgstr "Manualsideavdelningar"
+
+#~ msgid "Go back in the history list"
+#~ msgstr "Gå bakåt i historiklistan"
+
+#~ msgid "Go forth in the history list"
+#~ msgstr "Gå framåt i historiklistan"
+
+#~ msgid "Overview of contents"
+#~ msgstr "Innehållsöversikt"
+
+#~ msgid "Manual pages for section"
+#~ msgstr "Manualsidor för avdelning"
+
+#~ msgid "GNOME Helpbrowser"
+#~ msgstr "GNOME-hjälpvisare"
+
+#~ msgid "TreeModelFilter model"
+#~ msgstr "TreeModelFilter-modell"
+
+#~ msgid "The model for the TreeModelFilter to filter"
+#~ msgstr "Modellen för TreeModelFilter att filtrera"
+
+#~ msgid "Usage '%s uri'\n"
+#~ msgstr "Användning \"%s uri\"\n"
+
+#~ msgid "Transformed URI: %s\n"
+#~ msgstr "Omvandlad URI: %s\n"
+
+#~ msgid "File not found: %s\n"
+#~ msgstr "Filen kunde inte hittas: %s\n"
+
+#~ msgid "Invalid URI: %s\n"
+#~ msgstr "Ogiltig URI: %s\n"

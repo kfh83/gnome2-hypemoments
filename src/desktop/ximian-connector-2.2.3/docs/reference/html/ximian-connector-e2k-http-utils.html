@@ -1,0 +1,347 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>e2k-http-utils</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual">
+<link rel="up" href="ch03.html" title="libexchange public API reference">
+<link rel="prev" href="ximian-connector-e2k-encoding-utils.html" title="e2k-encoding-utils">
+<link rel="next" href="ximian-connector-e2k-kerberos.html" title="e2k-kerberos">
+<meta name="generator" content="GTK-Doc V1.3 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="chapter" href="ch02.html" title="Implementation of Connector Features">
+<link rel="chapter" href="ch03.html" title="libexchange public API reference">
+<link rel="chapter" href="ch04.html" title="libexchange private API reference">
+<link rel="chapter" href="ch05.html" title="libxntlm API reference">
+<link rel="chapter" href="ch06.html" title="libexchange vaporware API reference">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="ximian-connector-e2k-encoding-utils.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch03.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual</th>
+<td><a accesskey="n" href="ximian-connector-e2k-kerberos.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="ximian-connector-e2k-http-utils"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">e2k-http-utils</span></h2>
+<p>e2k-http-utils &#8212; HTTP utility functions</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+typedef     <a href="ximian-connector-e2k-http-utils.html#E2kHTTPStatus">E2kHTTPStatus</a>;
+#define     <a href="ximian-connector-e2k-http-utils.html#E2K-HTTP-STATUS-IS-TRANSPORT-ERROR:CAPS">E2K_HTTP_STATUS_IS_TRANSPORT_ERROR</a>(status)
+#define     <a href="ximian-connector-e2k-http-utils.html#E2K-HTTP-STATUS-IS-INFORMATIONAL:CAPS">E2K_HTTP_STATUS_IS_INFORMATIONAL</a>(status)
+#define     <a href="ximian-connector-e2k-http-utils.html#E2K-HTTP-STATUS-IS-SUCCESSFUL:CAPS">E2K_HTTP_STATUS_IS_SUCCESSFUL</a>   (status)
+#define     <a href="ximian-connector-e2k-http-utils.html#E2K-HTTP-STATUS-IS-REDIRECTION:CAPS">E2K_HTTP_STATUS_IS_REDIRECTION</a>  (status)
+#define     <a href="ximian-connector-e2k-http-utils.html#E2K-HTTP-STATUS-IS-CLIENT-ERROR:CAPS">E2K_HTTP_STATUS_IS_CLIENT_ERROR</a> (status)
+#define     <a href="ximian-connector-e2k-http-utils.html#E2K-HTTP-STATUS-IS-SERVER-ERROR:CAPS">E2K_HTTP_STATUS_IS_SERVER_ERROR</a> (status)
+
+time_t      <a href="ximian-connector-e2k-http-utils.html#e2k-http-parse-date">e2k_http_parse_date</a>             (const char *date);
+<a href="ximian-connector-e2k-http-utils.html#E2kHTTPStatus">E2kHTTPStatus</a> <a href="ximian-connector-e2k-http-utils.html#e2k-http-parse-status">e2k_http_parse_status</a>         (const char *status_line);
+const char* <a href="ximian-connector-e2k-http-utils.html#e2k-http-accept-language">e2k_http_accept_language</a>        (void);
+
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2587399"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2587410"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2587416"></a><h3>
+<a name="E2kHTTPStatus"></a>E2kHTTPStatus</h3>
+<a class="indexterm" name="id2587425"></a><pre class="programlisting">typedef unsigned int E2kHTTPStatus;
+</pre>
+<p>
+This represents a libsoup or HTTP status code
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2587440"></a><h3>
+<a name="E2K-HTTP-STATUS-IS-TRANSPORT-ERROR:CAPS"></a>E2K_HTTP_STATUS_IS_TRANSPORT_ERROR()</h3>
+<a class="indexterm" name="id2587452"></a><pre class="programlisting">#define E2K_HTTP_STATUS_IS_TRANSPORT_ERROR(status) SOUP_STATUS_IS_TRANSPORT_ERROR(status)
+</pre>
+<p>
+Tests if <em class="parameter"><code>status</code></em> indicates a libsoup error
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>status</code></em>&#160;:</span></td>
+<td>the status code
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+<code class="literal">TRUE</code> if <em class="parameter"><code>status</code></em> indicates a libsoup error
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2577484"></a><h3>
+<a name="E2K-HTTP-STATUS-IS-INFORMATIONAL:CAPS"></a>E2K_HTTP_STATUS_IS_INFORMATIONAL()</h3>
+<a class="indexterm" name="id2577495"></a><pre class="programlisting">#define E2K_HTTP_STATUS_IS_INFORMATIONAL(status)   SOUP_STATUS_IS_INFORMATIONAL(status)
+</pre>
+<p>
+Tests if <em class="parameter"><code>status</code></em> is an informational (1xx) response
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>status</code></em>&#160;:</span></td>
+<td>the status code
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+<code class="literal">TRUE</code> if <em class="parameter"><code>status</code></em> is an informational response
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2577557"></a><h3>
+<a name="E2K-HTTP-STATUS-IS-SUCCESSFUL:CAPS"></a>E2K_HTTP_STATUS_IS_SUCCESSFUL()</h3>
+<a class="indexterm" name="id2577567"></a><pre class="programlisting">#define E2K_HTTP_STATUS_IS_SUCCESSFUL(status)      SOUP_STATUS_IS_SUCCESSFUL(status)
+</pre>
+<p>
+Tests if <em class="parameter"><code>status</code></em> is a success (2xx) response
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>status</code></em>&#160;:</span></td>
+<td>the status code
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+<code class="literal">TRUE</code> if <em class="parameter"><code>status</code></em> indicates success
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2577630"></a><h3>
+<a name="E2K-HTTP-STATUS-IS-REDIRECTION:CAPS"></a>E2K_HTTP_STATUS_IS_REDIRECTION()</h3>
+<a class="indexterm" name="id2577641"></a><pre class="programlisting">#define E2K_HTTP_STATUS_IS_REDIRECTION(status)     SOUP_STATUS_IS_REDIRECTION(status)
+</pre>
+<p>
+Tests if <em class="parameter"><code>status</code></em> is a redirection (3xx) response
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>status</code></em>&#160;:</span></td>
+<td>the status code
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+<code class="literal">TRUE</code> if <em class="parameter"><code>status</code></em> indicates a redirection
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2577705"></a><h3>
+<a name="E2K-HTTP-STATUS-IS-CLIENT-ERROR:CAPS"></a>E2K_HTTP_STATUS_IS_CLIENT_ERROR()</h3>
+<a class="indexterm" name="id2577717"></a><pre class="programlisting">#define E2K_HTTP_STATUS_IS_CLIENT_ERROR(status)    SOUP_STATUS_IS_CLIENT_ERROR(status)
+</pre>
+<p>
+Tests if <em class="parameter"><code>status</code></em> is a client error (4xx) response
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>status</code></em>&#160;:</span></td>
+<td>the status code
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+<code class="literal">TRUE</code> if <em class="parameter"><code>status</code></em> indicates a client error
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2586401"></a><h3>
+<a name="E2K-HTTP-STATUS-IS-SERVER-ERROR:CAPS"></a>E2K_HTTP_STATUS_IS_SERVER_ERROR()</h3>
+<a class="indexterm" name="id2586412"></a><pre class="programlisting">#define E2K_HTTP_STATUS_IS_SERVER_ERROR(status)    SOUP_STATUS_IS_SERVER_ERROR(status)
+</pre>
+<p>
+Tests if <em class="parameter"><code>status</code></em> is a server error (5xx) response
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>status</code></em>&#160;:</span></td>
+<td>the status code
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+<code class="literal">TRUE</code> if <em class="parameter"><code>status</code></em> indicates a server error
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2586476"></a><h3>
+<a name="e2k-http-parse-date"></a>e2k_http_parse_date ()</h3>
+<a class="indexterm" name="id2586486"></a><pre class="programlisting">time_t      e2k_http_parse_date             (const char *date);</pre>
+<p>
+Converts an HTTP Date header into a time_t value. Doesn't
+do much sanity checking on the format since we know IIS always
+returns the date in RFC 1123 format, not either of the other two
+allowable formats.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>date</code></em>&#160;:</span></td>
+<td> an HTTP Date header, returned from Exchange
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a <code class="literal">time_t</code> corresponding to <em class="parameter"><code>date</code></em>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2586563"></a><h3>
+<a name="e2k-http-parse-status"></a>e2k_http_parse_status ()</h3>
+<a class="indexterm" name="id2586572"></a><pre class="programlisting"><a href="ximian-connector-e2k-http-utils.html#E2kHTTPStatus">E2kHTTPStatus</a> e2k_http_parse_status         (const char *status_line);</pre>
+<p>
+Parses an HTTP Status-Line and returns the Status-Code</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>status_line</code></em>&#160;:</span></td>
+<td> an HTTP Status-Line
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the Status-Code portion of <em class="parameter"><code>status_line</code></em>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2586638"></a><h3>
+<a name="e2k-http-accept-language"></a>e2k_http_accept_language ()</h3>
+<a class="indexterm" name="id2586647"></a><pre class="programlisting">const char* e2k_http_accept_language        (void);</pre>
+<p>
+Generates an Accept-Language value to send to the Exchange server.
+The user's default folders (Inbox, Calendar, etc) are not created
+until the user connects to Exchange for the first time, and in that
+case, it needs to know what language to name the folders in.
+libexchange users are responsible for setting the Accept-Language
+header on any request that could be the first-ever request to a
+mailbox. (Exchange will return 401 Unauthorized if it receives a
+request with no Accept-Language header for an uninitialized
+mailbox.)</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> an Accept-Language string.
+</td>
+</tr></tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="ximian-connector-e2k-encoding-utils.html"><b>&lt;&lt;&#160;e2k-encoding-utils</b></a></td>
+<td align="right"><a accesskey="n" href="ximian-connector-e2k-kerberos.html"><b>e2k-kerberos&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

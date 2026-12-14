@@ -1,0 +1,129 @@
+// -*- C++ -*-
+
+/* $Id: about.hg,v 1.9 2002/06/16 16:14:58 murrayc Exp $ */
+
+/* about.h
+ * 
+ * Copyright (C) 1998 EMC Capital Management Inc.
+ * Developed by Havoc Pennington <hp@pobox.com>
+ *
+ * Copyright (C) 1999 The Gtk-- Development Team
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Library General Public
+ * License as published by the Free Software Foundation; either
+ * version 2 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Library General Public License for more details.
+ *
+ * You should have received a copy of the GNU Library General Public
+ * License along with this library; if not, write to the Free
+ * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ */
+
+#include <glibmm/arrayhandle.h>
+#include <gtkmm/dialog.h>
+_DEFS(libgnomeuimm,libgnomeui)
+_PINCLUDE(gtkmm/private/dialog_p.h)
+
+namespace Gnome
+{
+
+namespace UI
+{
+
+/** Small window for displaying brief info about the application.
+ *
+ * For normal applications, an item to the help menu should be added to pop up
+ * the box. The box is supposed to contain a short description of the
+ * application together with the version string, copyright info, and a list of
+ * authors, documenters and translators.
+ */
+class About : public Gtk::Dialog
+{
+  _CLASS_GTKOBJECT(About, GnomeAbout, GNOME_ABOUT, Gtk::Dialog, GtkDialog)
+  _IGNORE(gnome_about_construct)
+public:
+  /** Create an about box with the supplied information.
+   * \param name is the name of the application.
+   * \param version is the package version and is usually defined as VERSION if you use autoconf.
+   * \param copyright is the copyright notice, like <code>"Copyright (c) 1913 Albert Einstein"</code>.
+   * \param authors is a container with names of the authors of the application.
+   * \param documenters is a container with names of the documenters of the application.
+   * \param comments is the short description.
+   * \param translator_credits which always should be empty or
+   *        the string <code>"translator_credits"</code>.
+   *
+   * If the application is being translated, the translator credits string
+   * should simply be "translator_credits" to allow the translators to
+   * translate this string into a list of names of themselves. To avoid getting
+   * the string "translator_credits" with untranslated runs of the program, test for
+   * whether the string is actually changed. For instance:
+   *
+   * \code
+   *   // note to translators: please fill in your names and email addresses
+   *   Glib::ustring translators = _("translator_credits");
+   *   if (translators == "translator_credits")
+   *     translators = "";
+   *
+   *   // ...
+   * \endcode
+   *
+   * The comment before the definition of the <code>translator</code> string
+   * will survive into translator land.
+   *
+   * When the user presses the OK button, the box will hide itself. So one way
+   * of implementing the about feature is to create the box once and store it
+   * somewhere for the lifetime of the main window, and then simply call show()
+   * and raise() on it when the about menu item is selected.
+   * 
+   */
+  About(const Glib::ustring& name,
+        const Glib::ustring& version,
+        const Glib::ustring& copyright,
+        const Glib::ArrayHandle<Glib::ustring>& authors,
+        const Glib::ArrayHandle<Glib::ustring>& documenters,
+        const Glib::ustring& comments = Glib::ustring(),
+        const Glib::ustring& translator_credits = Glib::ustring());
+
+  /** Create an about box with logo.
+   * Contains an extra parameter which is a logo to display in the about box.
+   */
+  About(const Glib::ustring& name,
+        const Glib::ustring& version,
+        const Glib::ustring& copyright,
+        const Glib::ArrayHandle<Glib::ustring>& authors,
+        const Glib::ArrayHandle<Glib::ustring>& documenters,
+        const Glib::ustring& comments,
+        const Glib::ustring& translator_credits,
+        const Glib::RefPtr<Gdk::Pixbuf>& logo);
+
+  /** The name of the application.
+   */
+  _WRAP_PROPERTY("name", Glib::ustring)
+
+  /** Application version.
+   */
+  _WRAP_PROPERTY("version", Glib::ustring)
+
+  /** Copyright notice.
+   */
+  _WRAP_PROPERTY("copyright", Glib::ustring)
+
+  /** Short description.
+   */
+  _WRAP_PROPERTY("comments", Glib::ustring)
+  //TODO: _WRAP_PROPERTY("authors", GParamValueArray)
+  //TODO: _WRAP_PROPERTY("documenters", GParamValueArray)
+
+  /** Translator credits string; should be empty or "translator_credits".
+   */
+  _WRAP_PROPERTY("translator-credits", Glib::ustring)
+};
+
+} /* namespace UI */
+} /* namespace Gnome */
+

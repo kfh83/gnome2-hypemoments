@@ -1,0 +1,86 @@
+;; From GnomeVFSMIMEMonitor
+
+(define-signal data-changed
+  (of-object "GnomeVFSMIMEMonitor")
+  (return-type "void")
+  (when "last")
+)
+
+;; From GnomeVFSVolumeMonitor
+
+(define-signal volume-mounted
+  (of-object "GnomeVFSVolumeMonitor")
+  (return-type "void")
+  (when "first")
+  (parameters
+    '("GnomeVFSVolume*" "p0")
+  )
+)
+
+(define-signal volume-pre-unmount
+  (of-object "GnomeVFSVolumeMonitor")
+  (return-type "void")
+  (when "first")
+  (parameters
+    '("GnomeVFSVolume*" "p0")
+  )
+)
+
+(define-signal volume-unmounted
+  (of-object "GnomeVFSVolumeMonitor")
+  (return-type "void")
+  (when "first")
+  (parameters
+    '("GnomeVFSVolume*" "p0")
+  )
+)
+
+(define-signal drive-connected
+  (of-object "GnomeVFSVolumeMonitor")
+  (return-type "void")
+  (when "first")
+  (parameters
+    '("GnomeVFSDrive*" "p0")
+  )
+)
+
+(define-signal drive-disconnected
+  (of-object "GnomeVFSVolumeMonitor")
+  (return-type "void")
+  (when "first")
+  (parameters
+    '("GnomeVFSDrive*" "p0")
+  )
+)
+
+;; From GnomeVFSDrive
+
+(define-signal volume-mounted
+  (of-object "GnomeVFSDrive")
+  (return-type "void")
+  (when "first")
+  (parameters
+    '("GnomeVFSVolume*" "p0")
+  )
+)
+
+(define-signal volume-pre-unmount
+  (of-object "GnomeVFSDrive")
+  (return-type "void")
+  (when "first")
+  (parameters
+    '("GnomeVFSVolume*" "p0")
+  )
+)
+
+(define-signal volume-unmounted
+  (of-object "GnomeVFSDrive")
+  (return-type "void")
+  (when "first")
+  (parameters
+    '("GnomeVFSVolume*" "p0")
+  )
+)
+
+;; From GnomeVFSVolume
+

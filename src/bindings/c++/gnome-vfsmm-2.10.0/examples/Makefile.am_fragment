@@ -1,0 +1,11 @@
+local_libgnomevfsmm_lib	= $(top_builddir)/libgnomevfs/libgnomevfsmm/libgnomevfsmm-2.6.la
+
+LIBS  = $(local_libgnomevfsmm_lib) $(LIBGNOMEVFSMM_LIBS)
+
+all_includes = -I$(top_builddir)/libgnomevfs -I$(top_srcdir)/libgnomevfs \
+               $(LIBGNOMEVFSMM_CFLAGS)
+                     
+DEFS			= @DEFS@
+DEFAULT_INCLUDES	=
+INCLUDES		= -I. -I$(srcdir) $(strip $(all_includes))
+

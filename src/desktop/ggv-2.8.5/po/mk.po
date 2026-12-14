@@ -1,0 +1,1265 @@
+# translation of ggv.HEAD.mk.po to
+# translation of ggv.HEAD.mk.po to Macedonian
+# translation of ggv.HEAD.po to Macedonian
+# This file is distributed under the same license as the PACKAGE package.
+# Copyright (C) 2005 THE PACKAGE'S COPYRIGHT HOLDER.
+# Ivan Stojmirov <stojmir@linux.net.mk>, 2002.
+# Kostovski Jovan <chombium@freemail.com.mk>, 2003.
+# Misa Popovic <stomak81@freemail.com.mk>, 2003.
+# Jovan Kostovski <chombium@freemail.com.mk>, 2003.
+# Vladislav Bidikov <bidikovi@mail.com.mk>, 2003.
+# Arangel Angov <ufo@linux.net.mk>, 2004.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ggv.HEAD.mk\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-01-08 11:39+0100\n"
+"PO-Revision-Date: 2005-01-08 18:08+0100\n"
+"Last-Translator: Arangel Angov <ufo@linux.net.mk>\n"
+"Language-Team: Macedonian <ossm-members@hedona.on.net.mk>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit"
+
+#: bonobo/GNOME_GGV.server.in.in.h:1
+msgid "GGV PostScript Document Control"
+msgstr "Контрола на GGV врз постскрипт документи"
+
+#: bonobo/GNOME_GGV.server.in.in.h:2
+msgid "GGV PostScript View"
+msgstr "GGV прегледувач за постскрипт"
+
+#: bonobo/GNOME_GGV.server.in.in.h:3
+msgid "GGV PostScript viewer factory"
+msgstr "GGV постскрипт фабрика за прегледувач"
+
+#: bonobo/ggv-control-ui.xml.h:2
+#, no-c-format
+msgid "15_0%"
+msgstr "15_0%"
+
+#: bonobo/ggv-control-ui.xml.h:3
+msgid "1:1"
+msgstr "1:1"
+
+#: bonobo/ggv-control-ui.xml.h:5
+#, no-c-format
+msgid "25%"
+msgstr "25%"
+
+#: bonobo/ggv-control-ui.xml.h:6
+msgid "Change zoom factor to default"
+msgstr "Смени го факторот на зголемување на стандардно"
+
+#: bonobo/ggv-control-ui.xml.h:7
+msgid "Decrease zoom factor"
+msgstr "Намали го факторот на зголемување"
+
+#: bonobo/ggv-control-ui.xml.h:8
+msgid "Fit"
+msgstr "Вклопи"
+
+#: bonobo/ggv-control-ui.xml.h:9
+msgid "Fit Width"
+msgstr "Вклопи ширина"
+
+#: bonobo/ggv-control-ui.xml.h:10
+msgid "Fit _Width"
+msgstr "Вклопи _ширина"
+
+#: bonobo/ggv-control-ui.xml.h:11
+msgid "Fit to Page _Size"
+msgstr "Вклопи во страна _големина"
+
+#: bonobo/ggv-control-ui.xml.h:12
+msgid "Fit to Page _Width"
+msgstr "Вклопи во страна _ширина"
+
+#: bonobo/ggv-control-ui.xml.h:13
+msgid "In"
+msgstr "Зголеми"
+
+#: bonobo/ggv-control-ui.xml.h:14
+msgid "Increase zoom factor"
+msgstr "Зголеми го факторот на зголемување"
+
+#: bonobo/ggv-control-ui.xml.h:15
+msgid "Other"
+msgstr "Друго"
+
+#: bonobo/ggv-control-ui.xml.h:16
+msgid "Out"
+msgstr "Намали"
+
+#: bonobo/ggv-control-ui.xml.h:17
+msgid "Zoom _In"
+msgstr "Зумирај"
+
+#: bonobo/ggv-control-ui.xml.h:18
+msgid "Zoom _Out"
+msgstr "Одзумирај"
+
+#: bonobo/ggv-control-ui.xml.h:19
+msgid "Zoom the page to be as wide as the window"
+msgstr ""
+"Зголеми ја страната за да биде широка колку што е ширината на прозорецот"
+
+#: bonobo/ggv-control-ui.xml.h:20
+msgid "Zoom the page to fit in the window"
+msgstr "Зголеми ја страната за да се вклопи во прозорецот"
+
+#: bonobo/ggv-control-ui.xml.h:22
+#, no-c-format
+msgid "_100%"
+msgstr "_100%"
+
+#: bonobo/ggv-control-ui.xml.h:24
+#, no-c-format
+msgid "_200%"
+msgstr "_200%"
+
+#: bonobo/ggv-control-ui.xml.h:26
+#, no-c-format
+msgid "_400%"
+msgstr "_400%"
+
+#: bonobo/ggv-control-ui.xml.h:28
+#, no-c-format
+msgid "_50%"
+msgstr "_50%"
+
+#: bonobo/ggv-control-ui.xml.h:30
+#, no-c-format
+msgid "_75%"
+msgstr "_75%"
+
+#: bonobo/ggv-control-ui.xml.h:31
+msgid "_Auto-fit"
+msgstr "_Автоматско вклопување"
+
+#: bonobo/ggv-control-ui.xml.h:32
+msgid "_Default Zoom"
+msgstr "_Стандардно зголемување"
+
+#: bonobo/ggv-control-ui.xml.h:33
+msgid "_Fit Window"
+msgstr "_Вклопи прозорец"
+
+#: bonobo/ggv-control-ui.xml.h:34
+msgid "_No Auto-fit"
+msgstr "_Не вклопувај автоматски"
+
+#: bonobo/ggv-control-ui.xml.h:35
+msgid "_Zoom"
+msgstr "_Зголемување"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:1 src/ggvutils.c:59
+msgid "10x14"
+msgstr "10x14"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:2 src/ggvutils.c:49
+msgid "A0"
+msgstr "A0"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:3 src/ggvutils.c:50
+msgid "A1"
+msgstr "A1"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:4 src/ggvutils.c:51
+msgid "A2"
+msgstr "A2"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:5 src/ggvutils.c:52
+msgid "A3"
+msgstr "А3"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:6 src/ggvutils.c:53
+msgid "A4"
+msgstr "A4"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:7 src/ggvutils.c:54
+msgid "A5"
+msgstr "А5"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:8 src/ggvutils.c:55
+msgid "B4"
+msgstr "B4"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:9 src/ggvutils.c:56
+msgid "B5"
+msgstr "B5"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:10 src/ggvutils.c:42
+msgid "BBox"
+msgstr "BBox"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:11 src/ggvutils.c:48
+msgid "Executive"
+msgstr "Извршен"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:12
+msgid "First"
+msgstr "Прва"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:13 src/ggvutils.c:57
+msgid "Folio"
+msgstr "Folio"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:14
+msgid "Go to first page"
+msgstr "Оди на првата страна"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:15
+msgid "Go to last page"
+msgstr "Оди на последната страна"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:16
+msgid "Go to next page"
+msgstr "Оди на следната страна"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:17
+msgid "Go to previous page"
+msgstr "Оди на претходната страна"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:18
+msgid "Last"
+msgstr "Последна"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:19 src/ggvutils.c:45
+msgid "Ledger"
+msgstr "Подрабувач"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:20 src/ggvutils.c:46
+msgid "Legal"
+msgstr "Легално"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:21 src/ggvutils.c:43
+msgid "Letter"
+msgstr "Писмо (Буква)"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:22
+msgid "Next"
+msgstr "Следна"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:23
+msgid "Open the preferences dialog"
+msgstr "Отвори го дијалогот за параметри"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:24
+msgid "Post_Script Viewer Preferences"
+msgstr "Параметри на прегледувачот"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:25
+msgid "Prev"
+msgstr "Претходна"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:26
+msgid "Print"
+msgstr "Отпечати"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:27
+msgid "Print marked pages"
+msgstr "Отпечати ги обележаните страни"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:28
+msgid "Print the whole document"
+msgstr "Отпечати го целиот документ"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:29 src/ggvutils.c:58
+msgid "Quarto"
+msgstr "Quarto"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:30
+msgid "Save marked pages to a file"
+msgstr "Зачувај ги обележаните страни во датотеката"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:31 src/ggvutils.c:47
+msgid "Statement"
+msgstr "Реченица/Изјава"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:32 src/ggvutils.c:44
+msgid "Tabloid"
+msgstr "Таблоид"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:33
+msgid "_Document Orientation"
+msgstr "Ориентација на _документот"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:34
+msgid "_Document Size"
+msgstr "Големина на_документ"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:35 src/ggv-ui.xml.h:23
+msgid "_Edit"
+msgstr "_Уреди"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:36 src/ggv-ui.xml.h:24
+msgid "_File"
+msgstr "_Датотека"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:37
+msgid "_First page"
+msgstr "_Прва страна"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:38
+msgid "_Go"
+msgstr "_Оди"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:39
+msgid "_Landscape"
+msgstr "_Пејзажно"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:40
+msgid "_Last page"
+msgstr "_Последна страна"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:41
+msgid "_Next page"
+msgstr "_Следна страна"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:42
+msgid "_Orientation"
+msgstr "_Ориентација"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:43
+msgid "_Portrait"
+msgstr "_Портретно"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:44
+msgid "_Previous page"
+msgstr "_Претходна страна"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:45
+msgid "_Print document"
+msgstr "_Отпечати го докуметот"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:46
+msgid "_Print marked pages"
+msgstr "_Отпечати ги обележаните страни"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:47
+msgid "_Save marked pages"
+msgstr "_Зачувај ги обележаните страни"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:48
+msgid "_Seascape"
+msgstr "_Seascape"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:49
+msgid "_Size"
+msgstr "_Големина"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:50
+msgid "_Upside down"
+msgstr "_Од горе надолу"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:51 src/ggv-ui.xml.h:30
+msgid "_View"
+msgstr "_Преглед"
+
+#: bonobo/ggv-postscript-view.c:875
+#, c-format
+msgid ""
+"Unable to execute print command:\n"
+"%s"
+msgstr ""
+"Не можам да ја извршам командата за печатење\n"
+"%s"
+
+#: bonobo/ggv-postscript-view.c:932
+msgid ""
+"No pages have been marked.\n"
+"Do you want to save the whole document?"
+msgstr ""
+"Нема обележани страници.\n"
+"Дали сакате да го зачувате целиот документ?"
+
+#: bonobo/ggv-postscript-view.c:957
+msgid "Select a file to save pages as"
+msgstr "Избери датотека за да ги зачуваш страните"
+
+#: bonobo/ggv-postscript-view.c:965 src/ggv-window.c:329
+msgid "PostScript Documents"
+msgstr "Постскрипт документи"
+
+#: bonobo/ggv-postscript-view.c:971 src/ggv-window.c:335
+msgid "All Files"
+msgstr "Сите датотеки"
+
+#: bonobo/ggv-postscript-view.c:1010
+msgid ""
+"A file with this name already exists.\n"
+"Do you want to overwrite it?"
+msgstr ""
+"Датотека со ова име веќе постои.\n"
+"Дали сакате да ја пребришете?"
+
+#: bonobo/ggv-postscript-view.c:1051
+msgid ""
+"No pages have been marked.\n"
+"Do you want to print the whole document?"
+msgstr ""
+"Нема обележани страници.\n"
+"Дали сакате да го печатите целиот документ?"
+
+#: bonobo/ggv-postscript-view.c:2118
+msgid "GhostScript output"
+msgstr "ChostScript излез"
+
+#: bonobo/ggv-postscript-view.c:2150
+msgid "Document title"
+msgstr "Име на документ"
+
+#: bonobo/ggv-postscript-view.c:2153
+msgid "GGV control status"
+msgstr "GGV контролен статус"
+
+#: bonobo/ggv-postscript-view.c:2156
+msgid "Number of pages"
+msgstr "Број на страни"
+
+#: bonobo/ggv-postscript-view.c:2159
+msgid "Page names"
+msgstr "Имиња на страните"
+
+#: bonobo/ggv-postscript-view.c:2162
+msgid "Current page number"
+msgstr "Број на тековната страна"
+
+#: bonobo/ggv-postscript-view.c:2165
+msgid "Document width"
+msgstr "Ширина на документ"
+
+#: bonobo/ggv-postscript-view.c:2168
+msgid "Document height"
+msgstr "Висина на документ"
+
+#: bonobo/ggv-postscript-view.c:2172
+msgid "Document orientation"
+msgstr "Ориентација на документ"
+
+#: bonobo/ggv-postscript-view.c:2175
+msgid "Default orientation"
+msgstr "Преддефинирана ориентација"
+
+#: bonobo/ggv-postscript-view.c:2179
+msgid "Default size"
+msgstr "Стандардна големина"
+
+#: bonobo/ggv-postscript-view.c:2184
+msgid "Override document orientation"
+msgstr "Пребриши ја ориентацијата на документот"
+
+#: bonobo/ggv-postscript-view.c:2188
+msgid "Override document size"
+msgstr "Пребриши ја големемината на документот"
+
+#: bonobo/ggv-postscript-view.c:2192 ggv.schemas.in.h:21
+msgid "Respect EOF comment"
+msgstr "Внимавај на EOF коментарот"
+
+#: bonobo/ggv-postscript-view.c:2196
+msgid "Antialiasing"
+msgstr "Антиалијас"
+
+#: bonobo/ggv-sidebar.c:358
+msgid "Toggle marked state of all pages"
+msgstr "Смени го обележувањето на сите страни"
+
+#: bonobo/ggv-sidebar.c:359
+msgid ""
+"Toggle marked state of all pages: previously marked pages will be unmarked "
+"and unmarked ones will become marked."
+msgstr ""
+"Смени го обележувањето на сите страни: претходно обележаните страни нема да "
+"бидат обележани, а необележаните ќе бидат обележани."
+
+#: bonobo/ggv-sidebar.c:371
+msgid "Toggle marked state of odd pages"
+msgstr "Смени го обележувањето на непарните страни"
+
+#: bonobo/ggv-sidebar.c:372
+msgid ""
+"Toggle marked state of odd pages: previously marked odd pages will be "
+"unmarked and unmarked ones will become marked."
+msgstr ""
+"Смени го обележувањето на непарните страни: претходно обележаните непарни "
+"страни ќе бидат необележани, а необележаните ќе бидат обележани."
+
+#: bonobo/ggv-sidebar.c:386
+msgid "Toggle marked state of even pages"
+msgstr "Смени го обележувањето на парните страни"
+
+#: bonobo/ggv-sidebar.c:387
+msgid ""
+"Toggle marked state of even pages: previously marked even pages will be "
+"unmarked and unmarked ones will become marked."
+msgstr ""
+"Смени го обележувањето на парните страни: претходно обележаните парни страни "
+"ќе бидат необележани, а необележаните ќе бидат обележани."
+
+#: bonobo/ggv-sidebar.c:401
+msgid "Clear marked state of all pages"
+msgstr "Избриши го обележувањето на сите страни"
+
+#: bonobo/ggv-sidebar.c:402
+msgid "Clear marked state of all pages: all pages will be unmarked."
+msgstr ""
+"Избриши го обележувањето на сите страни: сите страни ќе бидат необележани."
+
+#: ggv.desktop.in.h:1
+msgid "PostScript Viewer"
+msgstr "Прегледувач за постскрипт"
+
+#: ggv.desktop.in.h:2
+msgid "View PostScript files"
+msgstr "Види постскрипт датотеки"
+
+#: ggv.schemas.in.h:1
+msgid "Antialiased rendering"
+msgstr "Рендерирање со антиалијас"
+
+#: ggv.schemas.in.h:2
+msgid "Antialiasing arguments"
+msgstr "Аргументи за антиалијас"
+
+#: ggv.schemas.in.h:3
+msgid "Autojump"
+msgstr "Автоматски прескокнување"
+
+#: ggv.schemas.in.h:4
+msgid "Command line arguments for antialiasing."
+msgstr "Аргументи за командната лента за антиалијас."
+
+#: ggv.schemas.in.h:5
+msgid "Command line used to execute the PostScript interpreter."
+msgstr "Команда која се користи за извршување на постскрипт преведувач."
+
+#: ggv.schemas.in.h:6
+msgid "Coordinate units"
+msgstr "Единици за координатите"
+
+#: ggv.schemas.in.h:7
+msgid "Default document orientation"
+msgstr "Стандардна ориентација"
+
+#: ggv.schemas.in.h:8
+msgid "Default page size"
+msgstr "Стандардна големина на документ"
+
+#: ggv.schemas.in.h:9
+msgid "Default zoom factor"
+msgstr "Стандарден фактор на зголемување"
+
+#: ggv.schemas.in.h:10
+msgid ""
+"If true, the orientation specified by the document will be overriden with "
+"the default orientation."
+msgstr ""
+"Ако е вклучено, ориентацијата од документот ќе биде заменета со стандардната "
+"ориентација"
+
+#: ggv.schemas.in.h:11
+msgid "Override document specified orientation"
+msgstr "Замени ја ориентацијата дефинирана во документот"
+
+#: ggv.schemas.in.h:12
+msgid "Override document specified page size"
+msgstr "Замени ја големината на страната дефинирана во документот"
+
+#: ggv.schemas.in.h:13
+msgid "PDF to DSC conversion command"
+msgstr "PDF во DSC команда за претворање"
+
+#: ggv.schemas.in.h:14
+msgid "PDF to PS conversion command"
+msgstr "PDF во PS команда за претворање"
+
+#: ggv.schemas.in.h:15
+msgid "Page flip"
+msgstr "Сврти страна"
+
+#: ggv.schemas.in.h:16
+msgid "Panel on right-hand side"
+msgstr "Панел на десната страна"
+
+#: ggv.schemas.in.h:17
+msgid "Percentage of the viewable area to move when scrolling."
+msgstr "Процент на видливиот дел за движење при лизгање"
+
+#: ggv.schemas.in.h:18
+msgid "Percentage of the viewable area to scroll"
+msgstr "Процент на видливиот дел за лизгање"
+
+#: ggv.schemas.in.h:19
+msgid "PostScript interpreter command"
+msgstr "Постскрипт команда за преведувач"
+
+#: ggv.schemas.in.h:20
+msgid "Printing command"
+msgstr "Команда за печатење:"
+
+#: ggv.schemas.in.h:22
+msgid "Save window geometry"
+msgstr "Зачувај ја геометријата на прозорецот"
+
+#: ggv.schemas.in.h:23
+msgid "Show menubar"
+msgstr "Покажи мени"
+
+#: ggv.schemas.in.h:24
+msgid "Show previous visible area when scrolling"
+msgstr "Покажи го претходниот видлив дел при лизгање"
+
+#: ggv.schemas.in.h:25
+msgid "Show side panel"
+msgstr "Покажи го страничниот панел"
+
+#: ggv.schemas.in.h:26
+msgid "Show statusbar"
+msgstr "Покажи ја статусната лента"
+
+#: ggv.schemas.in.h:27
+msgid "Show toolbar"
+msgstr "Покажи ја лентата со алатки"
+
+#: ggv.schemas.in.h:28
+msgid "The command line used to convert PDF files to PostScript."
+msgstr "Командна лента за претворање на PDF датотеки во постскрипт."
+
+#: ggv.schemas.in.h:29
+msgid "The command line used to create PostScript DSC files from PDF files."
+msgstr "Командна лента за содавање на постскрипт DSC датотеки од PDF датотеки."
+
+#: ggv.schemas.in.h:30
+msgid "The command used to unpack files compressed with bzip2."
+msgstr "Команда која се користи за отпакување на датотеки пакувани со bzip2."
+
+#: ggv.schemas.in.h:31
+msgid "The command used to unpack files compressed with gzip."
+msgstr "Команда која се користи за отпакување на датотеки пакувани со gzip."
+
+#: ggv.schemas.in.h:32
+msgid ""
+"The default page size to use when no page size is specified by the document "
+"or when the user wishes to override the size specified in the document."
+msgstr ""
+"Стандардна големина која се користи кога во документот не е дефинирана или "
+"кога корисникот сака да ја замени големината дефинирана во документот."
+
+#: ggv.schemas.in.h:33
+msgid ""
+"The default zoom factor for the document. The value should belong to the "
+"interval [0.05, 30.0]."
+msgstr ""
+"Стандарден фактор на зголемување. Вредноста треба да биде во интервал [0.05, "
+"30.0]."
+
+#: ggv.schemas.in.h:34
+msgid "The height of the viewer's window."
+msgstr "Висина на прозорецот од прегледувачот."
+
+#: ggv.schemas.in.h:35
+msgid ""
+"The orientation to use when the document defines no orientation or when the "
+"user wishes to override the document specified orientation."
+msgstr ""
+"Ориентација која се користи кога во документот не е дефинирана ориентација "
+"или кога корисникот сака да ја замени ориентацијата дефинирана во документот."
+
+#: ggv.schemas.in.h:36
+msgid "The shell command used to print files."
+msgstr "Команда во школка користена за печатење на датотеки."
+
+#: ggv.schemas.in.h:37
+msgid "The width of the viewer's window."
+msgstr "Ширина на прозорецот на прегледувачот."
+
+#: ggv.schemas.in.h:38
+msgid "Toolbar style"
+msgstr "Стил на лентата за алатки"
+
+#: ggv.schemas.in.h:39
+msgid "Unbzip2 command"
+msgstr "Команда за unbzip2:"
+
+#: ggv.schemas.in.h:40
+msgid "Ungzip command"
+msgstr "Команда за ungzip:"
+
+#: ggv.schemas.in.h:41
+msgid "Units for the coordinate display."
+msgstr "Единици за приказ на координати."
+
+#: ggv.schemas.in.h:42
+msgid "Viewer window height"
+msgstr "Висина на прозорецот на прегледувачот"
+
+#: ggv.schemas.in.h:43
+msgid "Viewer window width"
+msgstr "Ширина на прозорецот на прегледувачот"
+
+#: ggv.schemas.in.h:44
+msgid "Watch document for changes"
+msgstr "Барај измени во документот"
+
+#: ggv.schemas.in.h:45
+msgid ""
+"Whether GGV should automatically flip pages when you scroll to the edge."
+msgstr ""
+"Дали GGV треба автоматски да ги вклопува страниците кога лизгаш до работ"
+
+#: ggv.schemas.in.h:46
+msgid ""
+"Whether the PostScript display widget should poll the viewed file for "
+"changes and reload it if it changes."
+msgstr ""
+"Дали PostScipt формата за приказ треба да ја освежува вчитаната датотека и "
+"повторно да ја вчитува ако има промени во неа."
+
+#: ggv.schemas.in.h:47
+msgid ""
+"Whether the PostScript display widget should use its default page size "
+"instead of the one specified in the document."
+msgstr ""
+"Дали PostScipt формата за приказ треба да ја користи својата страндардна "
+"големина на страна наместо дефинираната големина во документот."
+
+#: ggv.schemas.in.h:48
+msgid ""
+"Whether the PostScript display widget will respect the End Of File comment. "
+"If true, the widget will only parse the document until EOF comment."
+msgstr ""
+"Дали PostScipt widget-от за приказ треба да внимава на EOF коментарот.Ако е "
+"вклучено тогаш widge-от ќе го парсира документот до EOF коментарот."
+
+#: ggv.schemas.in.h:49
+msgid ""
+"Whether the control should jump to next page when using keyboard to scroll."
+msgstr ""
+"Дали контролата треба да прескокнува на следната страна кога се користи "
+"тастатурата за лизгање."
+
+#: ggv.schemas.in.h:50
+msgid "Whether the document should be rendered in an antialiased mode."
+msgstr "Дали документот треба да биде рендериран во антиалијас режим."
+
+#: ggv.schemas.in.h:51
+msgid "Whether the menubar should be visible by default."
+msgstr "Дали менито треба да биде 'стандардно' видливо."
+
+#: ggv.schemas.in.h:52
+msgid "Whether the side panel should appear on the right of the display area."
+msgstr ""
+"Дали страничниот панел треба да се појавува на десната страна од областа за "
+"приказ."
+
+#: ggv.schemas.in.h:53
+msgid "Whether the side panel should be visible by default."
+msgstr "Дали страничниот панел треба да биде 'стандардно' видлив."
+
+#: ggv.schemas.in.h:54
+msgid "Whether the statusbar should be visible by default."
+msgstr "Дали статусната лента треба да биде 'стандардно' видлива."
+
+#: ggv.schemas.in.h:55
+msgid ""
+"Whether the toolbar buttons show icons, text, both or use the GNOME-wide "
+"default."
+msgstr ""
+"Дали на копчињата од лентата со алатки да се прикажуваат иконите и текстот "
+"или да се користи Гном стандардната шема."
+
+#: ggv.schemas.in.h:56
+msgid "Whether the toolbar should be visible by default."
+msgstr "Дали лентата со алатки треба да биде 'стандардно' видлива."
+
+#: ggv.schemas.in.h:57
+msgid ""
+"Whether the user wants to see a rectangle outlining the previously visible "
+"area when scrolling."
+msgstr ""
+"Дали корисникот сака да се прикажува правоаголник што ја обележува претходно "
+"видливата област при лизгање."
+
+#: ggv.schemas.in.h:58
+msgid "Whether the viewer should save and restore the window geometry."
+msgstr ""
+"Дали прегледувачот треба да ја зачувува и враќа геометријата на прозорецот."
+
+#: src/ggv-prefs-ui.c:523
+msgid "_Use GNOME defaults"
+msgstr "Користи Гном стандардни"
+
+#: src/ggv-prefs-ui.c:524
+msgid "Show _both icons and text"
+msgstr "Покажи ги иконите и текстот истовремено"
+
+#: src/ggv-prefs-ui.c:525
+msgid "Show only _icons"
+msgstr "Прикажувај ги само _иконите"
+
+#: src/ggv-prefs-ui.c:526
+msgid "Show only t_ext"
+msgstr "Прикажувај го само _текстот"
+
+#: src/ggv-prefs-ui.c:559
+msgid "GGV Preferences"
+msgstr "Параметри на GGV"
+
+#. zoom choice menu
+#: src/ggv-prefs-ui.c:565
+msgid "Default _Zoom:"
+msgstr "Стандарден _зум:"
+
+#. auto-fit choice menu
+#: src/ggv-prefs-ui.c:593
+msgid "A_uto-fit mode:"
+msgstr "Начин на _автоматско вклопување:"
+
+#. units choice menu
+#: src/ggv-prefs-ui.c:618
+msgid "Coordinate _units:"
+msgstr "Координирај ги единиците:"
+
+#. size choice menu
+#: src/ggv-prefs-ui.c:642
+msgid "_Fallback page size:"
+msgstr "_Здипли ја големина на страната:"
+
+#: src/ggv-prefs-ui.c:665
+msgid "Override _document size"
+msgstr "Замени ја големината на страната"
+
+#. orientation choice menu
+#: src/ggv-prefs-ui.c:674
+msgid "Fallback _media orientation:"
+msgstr "Здипли ја ориентацијата на _медиумот"
+
+#: src/ggv-prefs-ui.c:698
+msgid "O_verride document orientation"
+msgstr "Замени ја ориентацијата на документот"
+
+#. antialiasing
+#: src/ggv-prefs-ui.c:707
+msgid "A_ntialiasing"
+msgstr "А_нтиалијас"
+
+#: src/ggv-prefs-ui.c:718
+msgid "_Respect EOF comments"
+msgstr "Почитувај ги комента_рите на EOF"
+
+#. watch file
+#: src/ggv-prefs-ui.c:727
+msgid "_Watch file"
+msgstr "_Следи ја датотеката"
+
+#: src/ggv-prefs-ui.c:736
+msgid "Document"
+msgstr "Документ"
+
+#. show side panel
+#: src/ggv-prefs-ui.c:745
+msgid "_Show side panel"
+msgstr "Покажи го _страничниот панел"
+
+#: src/ggv-prefs-ui.c:756
+msgid "_Put side panel on the right-hand side"
+msgstr "Стави го страничниот _панел на десната страна"
+
+#. show menubar
+#: src/ggv-prefs-ui.c:765
+msgid "Show _menubar"
+msgstr "Покажи ја лентата со _мени"
+
+#. show toolbar
+#: src/ggv-prefs-ui.c:774
+msgid "Show _toolbar"
+msgstr "Покажи ја лента_та со алатки"
+
+#. show statusbar
+#: src/ggv-prefs-ui.c:784
+msgid "Show statusba_r"
+msgstr "П_рикажи ја статусната лента"
+
+#. save geometry
+#: src/ggv-prefs-ui.c:794
+msgid "Save _geometry"
+msgstr "Зачувај ја геометријата на _прозорецот"
+
+#: src/ggv-prefs-ui.c:803
+msgid "Layout"
+msgstr "Изглед"
+
+#: src/ggv-prefs-ui.c:814
+msgid "_Jump to beginning of page"
+msgstr "С_кокни на почетокот на страната"
+
+#: src/ggv-prefs-ui.c:823
+msgid "Automatically _flip pages"
+msgstr "Автоматски _врти ги страниците"
+
+#: src/ggv-prefs-ui.c:834
+msgid "Outline _last visible part when scrolling"
+msgstr "Стави го во рамка последниот видлив дел при лизгање"
+
+#: src/ggv-prefs-ui.c:845
+msgid "Amount of _visible area to scroll"
+msgstr "Големина на _видливиот дел при лизгање"
+
+#: src/ggv-prefs-ui.c:858
+msgid "Navigation"
+msgstr "Навигација"
+
+#. interpreter
+#: src/ggv-prefs-ui.c:867
+msgid "_Interpreter:"
+msgstr "_Преведувач:"
+
+#. antialiasing
+#: src/ggv-prefs-ui.c:887
+msgid "A_ntialiasing:"
+msgstr "А_нтиалијас:"
+
+#. PDF->DSC command
+#: src/ggv-prefs-ui.c:907
+msgid "Convert _PDF to DSC file:"
+msgstr "Претвори _PDF во DSC датотека:"
+
+#. scan PDF command
+#: src/ggv-prefs-ui.c:931
+msgid "Convert _PDF to PS:"
+msgstr "Претвори _PDF во PS:"
+
+#. unzip command: gzip
+#: src/ggv-prefs-ui.c:955
+msgid "_Gzip:"
+msgstr "_Gzip:"
+
+#. unzip command: bzip2
+#: src/ggv-prefs-ui.c:975
+msgid "_Bzip2:"
+msgstr "_Bzip2:"
+
+#: src/ggv-prefs-ui.c:994
+msgid "Ghostscript"
+msgstr "Ghostscript"
+
+#. print command
+#: src/ggv-prefs-ui.c:1003
+msgid "_Print command:"
+msgstr "Команда за печатење:"
+
+#: src/ggv-prefs-ui.c:1021
+msgid "Printing"
+msgstr "Печатење"
+
+#: src/ggv-ui.xml.h:1
+msgid "About this application"
+msgstr "За апликацијава"
+
+#: src/ggv-ui.xml.h:2
+msgid "Cancel"
+msgstr "Откажи"
+
+#: src/ggv-ui.xml.h:3
+msgid "Close this window"
+msgstr "Затвори го прозорецецов"
+
+#: src/ggv-ui.xml.h:4
+msgid "Help for this application"
+msgstr "Помош за апликацијата"
+
+#: src/ggv-ui.xml.h:5
+msgid "Open"
+msgstr "Отвори"
+
+#: src/ggv-ui.xml.h:6
+msgid "Open a new PostScript document"
+msgstr "Отвори нов постскрипт документ"
+
+#: src/ggv-ui.xml.h:7
+msgid "Open in new window"
+msgstr "Отвори во нов прозорец"
+
+#: src/ggv-ui.xml.h:8
+msgid "Open in this window"
+msgstr "Отвори во овој прозорец"
+
+#: src/ggv-ui.xml.h:9
+msgid "Reload"
+msgstr "Освежи"
+
+#: src/ggv-ui.xml.h:10
+msgid "Reload current document"
+msgstr "Вчитај го повторно тековниот документ"
+
+#: src/ggv-ui.xml.h:11
+msgid "Show Side_bar"
+msgstr "Покажи ја страничната лента"
+
+#: src/ggv-ui.xml.h:12
+msgid "Show _Menus"
+msgstr "Покажи ги _менијата"
+
+#: src/ggv-ui.xml.h:13
+msgid "Show _Statusbar"
+msgstr "Покажи ја _статусната лента"
+
+#: src/ggv-ui.xml.h:14
+msgid "Show _Toolbar"
+msgstr "Покажи ја _лентата со алатки"
+
+#: src/ggv-ui.xml.h:15
+msgid "Show/hide the menus"
+msgstr "Покажи/сокри менија"
+
+#: src/ggv-ui.xml.h:16
+msgid "Show/hide the sidebar"
+msgstr "Покажи/сокри странична лента"
+
+#: src/ggv-ui.xml.h:17
+msgid "Show/hide the statusbar"
+msgstr "Покажи/сокри статусна лента"
+
+#: src/ggv-ui.xml.h:18
+msgid "Show/hide the toolbar"
+msgstr "Покажи/сокри лента со алатки"
+
+#: src/ggv-ui.xml.h:19
+msgid "Toggle fullscreen mode"
+msgstr "Смени на 'цел екран'"
+
+#: src/ggv-ui.xml.h:20
+msgid "_About"
+msgstr "З_а"
+
+#: src/ggv-ui.xml.h:21
+msgid "_Close"
+msgstr "_Затвори"
+
+#: src/ggv-ui.xml.h:22
+msgid "_Contents"
+msgstr "_Содржина"
+
+#: src/ggv-ui.xml.h:25
+msgid "_Full Screen"
+msgstr "На цел екран"
+
+#: src/ggv-ui.xml.h:26
+msgid "_Help"
+msgstr "_Помош"
+
+#: src/ggv-ui.xml.h:27
+msgid "_Layout"
+msgstr "_Изглед"
+
+#: src/ggv-ui.xml.h:28
+msgid "_Open"
+msgstr "_Отвори"
+
+#: src/ggv-ui.xml.h:29
+msgid "_Reload"
+msgstr "_Вчитај пак"
+
+#: src/ggv-window.c:266 src/ggv-window.c:375 src/ggv-window.c:606
+#: src/ggv-window.c:646 src/ggv-window.c:954
+#, c-format
+msgid ""
+"Unable to load file:\n"
+"%s"
+msgstr ""
+"Не можам да ја вчитам датотеката:\n"
+"%s"
+
+#: src/ggv-window.c:302 src/ggv-window.c:1036
+msgid "GGV: no document loaded"
+msgstr "GGV: нема вчитан документ"
+
+#: src/ggv-window.c:318
+msgid "Select a PostScript document"
+msgstr "Избери постскрипт документ"
+
+#: src/ggv-window.c:410
+#, c-format
+msgid ""
+"Unable to reload file:\n"
+"%s"
+msgstr ""
+"Не можам да ја освежам датотеката:\n"
+"%s"
+
+#: src/ggv-window.c:521
+msgid "Jaka Mocnik (current maintainer)"
+msgstr "Jaka Mocnik (моментален одржувач)"
+
+#: src/ggv-window.c:531
+msgid "And many more..."
+msgstr "И многу други..."
+
+#: src/ggv-window.c:538
+msgid "translator-credits"
+msgstr "Иван Стојмиров <stojmir@linux.net.mk>"
+"Костовски Јован <chombium@freemail.com.mk>"
+"Арангел Ангов <ufo@linux.net.mk>"
+
+#: src/ggv-window.c:552
+msgid "Gnome Ghostview"
+msgstr "Гном Ghostview"
+
+#: src/ggv-window.c:555
+msgid "The GNOME PostScript document previewer"
+msgstr "Прегледувач на постскрипт документи за Гном"
+
+#: src/ggv-window.c:979
+msgid "Open recent files"
+msgstr "Отвори скорешни датотеки"
+
+#: src/ggv-window.c:1079
+msgid "Open a file."
+msgstr "Отвори датотека."
+
+#: src/ggv-window.c:1231
+msgid " - GGV"
+msgstr " - GGV"
+
+#: src/ggv-window.c:1322
+#, c-format
+msgid ""
+"Unable to reload file after it changed:\n"
+"%s"
+msgstr ""
+"Не можам да ја освежам датотеката:\n"
+"%s"
+
+#: src/ggvutils.c:71
+msgid "Portrait"
+msgstr "Вертикално"
+
+#: src/ggvutils.c:72
+msgid "Landscape"
+msgstr "Хоризонтално"
+
+#: src/ggvutils.c:73
+msgid "Upside Down"
+msgstr "Од горе надолу"
+
+#: src/ggvutils.c:74
+msgid "Seascape"
+msgstr "Seascape"
+
+#: src/ggvutils.c:82
+msgid "inch"
+msgstr "инч"
+
+#: src/ggvutils.c:83
+msgid "mm"
+msgstr "mm"
+
+#: src/ggvutils.c:84
+msgid "cm"
+msgstr "cm"
+
+#: src/ggvutils.c:85
+msgid "point"
+msgstr "точка"
+
+#: src/ggvutils.c:107
+msgid "None"
+msgstr "Ништо"
+
+#: src/ggvutils.c:107
+msgid "Fit to page width"
+msgstr "Вклопи до ширината на страната"
+
+#: src/ggvutils.c:107
+msgid "Fit to page size"
+msgstr "Вклопи до висината на страната"
+
+#: src/ggvutils.c:317
+#, c-format
+msgid "Unable to load ggv stock icon '%s'\n"
+msgstr "Не можам да ја вчитам иконата за ggv '%s'\n"
+
+#: src/gtkgs.c:379
+msgid "No document loaded."
+msgstr "Нема вчитан документ."
+
+#: src/gtkgs.c:492
+msgid "File is not a valid PostScript document."
+msgstr "Датотеката не е валиден постскрипт документ."
+
+#: src/gtkgs.c:1019
+msgid "Broken pipe."
+msgstr "Прекината цевка."
+
+#: src/gtkgs.c:1208
+msgid "Interpreter failed."
+msgstr "Преведувачот не успеа."
+
+#. report error
+#: src/gtkgs.c:1312
+#, c-format
+msgid "Error while decompressing file %s:\n"
+msgstr "Грешка при отпакување на датотеката %s:\n"
+
+#: src/gtkgs.c:1418
+#, c-format
+msgid "Error while converting pdf file %s:\n"
+msgstr "Грешка при претворање на датотеката %s:\n"
+
+#: src/gtkgs.c:1744
+#, c-format
+msgid "Cannot open file %s.\n"
+msgstr "Не можам да ја вчитам датотеката %s.\n"
+
+#: src/gtkgs.c:1746
+msgid "File is not readable."
+msgstr "Датотеката не може да се прочита."
+
+#: src/gtkgs.c:1765
+#, c-format
+msgid "Error while scanning file %s\n"
+msgstr "Грешка при скенирање на датотеката %s\n"
+
+#: src/gtkgs.c:1768
+msgid "The file is not a PostScript document."
+msgstr "Датотеката не е валиден постскрипт документ."
+
+#: src/gtkgs.c:1800
+msgid "Document loaded."
+msgstr "Документот е вчитан."
+
+#: src/main.c:75
+#, c-format
+msgid "Invalid geometry string \"%s\"\n"
+msgstr "Невалиден геометриски стринг \"%s\"\n"
+
+#: src/main.c:199
+msgid "Specify the number of empty windows to open."
+msgstr "Одреди го бројот на празни прозореци што треба да се отворат."
+
+#: src/main.c:200
+msgid "Number of empty windows"
+msgstr "Број на празни прозореци."
+
+#: src/main.c:202
+msgid "X geometry specification (see \"X\" man page)."
+msgstr "X спецификација на геометрија (see \"X\" man page)."
+
+#: src/main.c:203
+msgid "GEOMETRY"
+msgstr "ГЕОМЕТРИЈА"
+
+#: src/main.c:242
+#, c-format
+msgid "Failed to initialize GConf subsystem: %s"
+msgstr "Не успеав да го иницијализирам GConf подсистемот: %s"
+
+#: src/main.c:248
+msgid "Failed to initialize Bonobo!\n"
+msgstr "Не успеав да го иницијализирам Bonobo!\n"
+
+#~ msgid "A Ghostscript frontend to visualize PostScript files"
+#~ msgstr "GhostScript графичка околина за приказ на PostScript датотеки"

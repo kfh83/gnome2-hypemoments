@@ -1,0 +1,123 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>e-address-western</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Evolution API Reference: libebook, the Addressbook Library">
+<link rel="up" href="ch01.html" title="Evolution API Reference: libebook, the Addressbook Library">
+<link rel="prev" href="libebook-e-book-types.html" title="e-book-types">
+<link rel="next" href="libebook-ENameWestern.html" title="e-name-western">
+<meta name="generator" content="GTK-Doc V1.4 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Evolution API Reference: libebook, the Addressbook Library">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="libebook-e-book-types.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Evolution API Reference: libebook, the Addressbook Library</th>
+<td><a accesskey="n" href="libebook-ENameWestern.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="libebook-EAddressWestern"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">e-address-western</span></h2>
+<p>e-address-western &#8212; A physical address in the format used in the Western hemisphere.</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+            <a href="libebook-EAddressWestern.html#EAddressWestern">EAddressWestern</a>;
+<a href="libebook-EAddressWestern.html#EAddressWestern">EAddressWestern</a>* <a href="libebook-EAddressWestern.html#e-address-western-parse">e_address_western_parse</a>    (const char *address);
+void        <a href="libebook-EAddressWestern.html#e-address-western-free">e_address_western_free</a>          (<a href="libebook-EAddressWestern.html#EAddressWestern">EAddressWestern</a> *eaw);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2527772"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2521306"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2521312"></a><h3>
+<a name="EAddressWestern"></a>EAddressWestern</h3>
+<a class="indexterm" name="id2521321"></a><pre class="programlisting">typedef struct {
+	/* Public */
+	char *po_box;
+	char *extended;  /* I'm not sure what this is. */
+	char *street;
+	char *locality;  /* For example, the city or town. */
+	char *region;	/* The state or province. */
+	char *postal_code;
+	char *country;
+} EAddressWestern;
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2521340"></a><h3>
+<a name="e-address-western-parse"></a>e_address_western_parse ()</h3>
+<a class="indexterm" name="id2521349"></a><pre class="programlisting"><a href="libebook-EAddressWestern.html#EAddressWestern">EAddressWestern</a>* e_address_western_parse    (const char *address);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>address</code></em>&#160;:</span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2563867"></a><h3>
+<a name="e-address-western-free"></a>e_address_western_free ()</h3>
+<a class="indexterm" name="id2563876"></a><pre class="programlisting">void        e_address_western_free          (<a href="libebook-EAddressWestern.html#EAddressWestern">EAddressWestern</a> *eaw);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>eaw</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="libebook-e-book-types.html"><b>&lt;&lt;&#160;e-book-types</b></a></td>
+<td align="right"><a accesskey="n" href="libebook-ENameWestern.html"><b>e-name-western&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

@@ -1,0 +1,790 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>MAPI</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual">
+<link rel="up" href="ch03.html" title="libexchange public API reference">
+<link rel="prev" href="ximian-connector-e2k-xml-utils.html" title="e2k-xml-utils">
+<link rel="next" href="ch04.html" title="libexchange private API reference">
+<meta name="generator" content="GTK-Doc V1.3 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="chapter" href="ch02.html" title="Implementation of Connector Features">
+<link rel="chapter" href="ch03.html" title="libexchange public API reference">
+<link rel="chapter" href="ch04.html" title="libexchange private API reference">
+<link rel="chapter" href="ch05.html" title="libxntlm API reference">
+<link rel="chapter" href="ch06.html" title="libexchange vaporware API reference">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="ximian-connector-e2k-xml-utils.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch03.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual</th>
+<td><a accesskey="n" href="ch04.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="ximian-connector-MAPI"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">MAPI</span></h2>
+<p>MAPI &#8212; MAPI and CDO constants</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+enum        <a href="ximian-connector-MAPI.html#MapiAccess">MapiAccess</a>;
+enum        <a href="ximian-connector-MAPI.html#CdoInstanceTypes">CdoInstanceTypes</a>;
+enum        <a href="ximian-connector-MAPI.html#MapiObjectType">MapiObjectType</a>;
+enum        <a href="ximian-connector-MAPI.html#MapiPrDisplayType">MapiPrDisplayType</a>;
+enum        <a href="ximian-connector-MAPI.html#MapiPrRecipientType">MapiPrRecipientType</a>;
+enum        <a href="ximian-connector-MAPI.html#MapiPrMessageFlags">MapiPrMessageFlags</a>;
+enum        <a href="ximian-connector-MAPI.html#MapiPrAction">MapiPrAction</a>;
+enum        <a href="ximian-connector-MAPI.html#MapiPrActionFlag">MapiPrActionFlag</a>;
+enum        <a href="ximian-connector-MAPI.html#MapiPrFlagStatus">MapiPrFlagStatus</a>;
+enum        <a href="ximian-connector-MAPI.html#MapiPrPriority">MapiPrPriority</a>;
+enum        <a href="ximian-connector-MAPI.html#MapiPrSensitivity">MapiPrSensitivity</a>;
+enum        <a href="ximian-connector-MAPI.html#MapiPrImportance">MapiPrImportance</a>;
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2591733"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2591744"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2591750"></a><h3>
+<a name="MapiAccess"></a>enum MapiAccess</h3>
+<a class="indexterm" name="id2591760"></a><pre class="programlisting">typedef enum {
+	MAPI_ACCESS_MODIFY            = (1 &lt;&lt; 0),
+	MAPI_ACCESS_READ              = (1 &lt;&lt; 1),
+	MAPI_ACCESS_DELETE            = (1 &lt;&lt; 2),
+	MAPI_ACCESS_CREATE_HIERARCHY  = (1 &lt;&lt; 3),
+	MAPI_ACCESS_CREATE_CONTENTS   = (1 &lt;&lt; 4),
+	MAPI_ACCESS_CREATE_ASSOCIATED = (1 &lt;&lt; 5)
+} MapiAccess;
+</pre>
+<p>
+These are the bits in a folder's <code class="literal">PR_ACCESS</code> property.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_ACCESS_MODIFY</code></span></td>
+<td>ability to modify objects
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_ACCESS_READ</code></span></td>
+<td>ability to the folder contents
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_ACCESS_DELETE</code></span></td>
+<td>ability to delete objects
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_ACCESS_CREATE_HIERARCHY</code></span></td>
+<td>ability to create subfolders
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_ACCESS_CREATE_CONTENTS</code></span></td>
+<td>ability to create new objects
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_ACCESS_CREATE_ASSOCIATED</code></span></td>
+<td>ability to create hidden objects
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2591883"></a><h3>
+<a name="CdoInstanceTypes"></a>enum CdoInstanceTypes</h3>
+<a class="indexterm" name="id2591893"></a><pre class="programlisting">typedef enum {
+	cdoSingle    = 0,	/* non-recurring appointment */
+	cdoMaster    = 1,	/* recurring appointment */
+	cdoInstance  = 2,	/* single instance of recurring appointment */
+	cdoException = 3	/* exception to recurring appointment */
+} CdoInstanceTypes;
+</pre>
+<p>
+These are the possible values of the <code class="literal">E2K_PR_CALENDAR_INSTANCE_TYPE</code>
+property.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">cdoSingle</code></span></td>
+<td>The object represents a non-recurring event.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">cdoMaster</code></span></td>
+<td>The object is the master appointment for a recurring event.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">cdoInstance</code></span></td>
+<td>The object is a single instance of a recurring event
+(which also has a <em class="parameter"><code>cdoMaster</code></em> object).
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">cdoException</code></span></td>
+<td>The object is an exception to a recurring event.
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2590254"></a><h3>
+<a name="MapiObjectType"></a>enum MapiObjectType</h3>
+<a class="indexterm" name="id2590264"></a><pre class="programlisting">typedef enum {
+	MAPI_STORE    = 0x1,	/* Message Store */
+	MAPI_ADDRBOOK = 0x2,	/* Address Book */
+	MAPI_FOLDER   = 0x3,	/* Folder */
+	MAPI_ABCONT   = 0x4,	/* Address Book Container */
+	MAPI_MESSAGE  = 0x5,	/* Message */
+	MAPI_MAILUSER = 0x6,	/* Individual Recipient */
+	MAPI_ATTACH   = 0x7,	/* Attachment */
+	MAPI_DISTLIST = 0x8,	/* Distribution List Recipient */
+	MAPI_PROFSECT = 0x9,	/* Profile Section */
+	MAPI_STATUS   = 0xA,	/* Status Object */
+	MAPI_SESSION  = 0xB,	/* Session */
+	MAPI_FORMINFO = 0xC	/* Form Information */
+} MapiObjectType;
+</pre>
+<p>
+This is an enumeration of the various types of MAPI objects. They show
+up in various properties. (Several of these types are never exposed
+via WebDAV.)
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_STORE</code></span></td>
+<td>a message store (eg, the user's mailbox)
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_ADDRBOOK</code></span></td>
+<td>an address book
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_FOLDER</code></span></td>
+<td>a folder
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_ABCONT</code></span></td>
+<td>an address book container
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_MESSAGE</code></span></td>
+<td>a "message" (which includes contacts, appointments, and tasks)
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_MAILUSER</code></span></td>
+<td>an individual recipient of a mail message
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_ATTACH</code></span></td>
+<td>an attachment
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_DISTLIST</code></span></td>
+<td>a distribution list recipient of a mail message
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_PROFSECT</code></span></td>
+<td>a profile section
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_STATUS</code></span></td>
+<td>a status object
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_SESSION</code></span></td>
+<td>a MAPI session
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_FORMINFO</code></span></td>
+<td>form information
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2590459"></a><h3>
+<a name="MapiPrDisplayType"></a>enum MapiPrDisplayType</h3>
+<a class="indexterm" name="id2590469"></a><pre class="programlisting">typedef enum {
+/*  For address book contents tables */
+	DT_MAILUSER         = 0x00000000,
+	DT_DISTLIST         = 0x00000001,
+	DT_FORUM            = 0x00000002,
+	DT_AGENT            = 0x00000003,
+	DT_ORGANIZATION     = 0x00000004,
+	DT_PRIVATE_DISTLIST = 0x00000005,
+	DT_REMOTE_MAILUSER  = 0x00000006,
+/*  For address book hierarchy tables */
+	DT_MODIFIABLE       = 0x00010000,
+	DT_GLOBAL           = 0x00020000,
+	DT_LOCAL            = 0x00030000,
+	DT_WAN              = 0x00040000,
+	DT_NOT_SPECIFIC     = 0x00050000,
+/*  For folder hierarchy tables */
+	DT_FOLDER           = 0x01000000,
+	DT_FOLDER_LINK      = 0x02000000,
+	DT_FOLDER_SPECIAL   = 0x04000000
+} MapiPrDisplayType;
+</pre>
+<p>
+This is an enumeration of various types of objects that may be
+represented by icons in various parts of Outlook. We only use it for
+the recipient types in a server-side rule.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">DT_MAILUSER</code></span></td>
+<td>in a server-side rule, used to indicate a single recipient
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">DT_DISTLIST</code></span></td>
+<td>in a server-side rule, used to indicate a distribution list
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">DT_FORUM</code></span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">DT_AGENT</code></span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">DT_ORGANIZATION</code></span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">DT_PRIVATE_DISTLIST</code></span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">DT_REMOTE_MAILUSER</code></span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">DT_MODIFIABLE</code></span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">DT_GLOBAL</code></span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">DT_LOCAL</code></span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">DT_WAN</code></span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">DT_NOT_SPECIFIC</code></span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">DT_FOLDER</code></span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">DT_FOLDER_LINK</code></span></td>
+<td>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">DT_FOLDER_SPECIAL</code></span></td>
+<td>
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2589212"></a><h3>
+<a name="MapiPrRecipientType"></a>enum MapiPrRecipientType</h3>
+<a class="indexterm" name="id2589222"></a><pre class="programlisting">typedef enum {
+	MAPI_ORIG = 0,
+	MAPI_TO   = 1,
+	MAPI_CC   = 2,
+	MAPI_BCC  = 3
+} MapiPrRecipientType;
+</pre>
+<p>
+These are the categories of recipient for a message, used in
+server-side rules.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_ORIG</code></span></td>
+<td>"From" address? (not used in Connector)
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_TO</code></span></td>
+<td>a "To" recipient
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_CC</code></span></td>
+<td>a "Cc" recipient
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_BCC</code></span></td>
+<td>a "Bcc" recipient
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2589308"></a><h3>
+<a name="MapiPrMessageFlags"></a>enum MapiPrMessageFlags</h3>
+<a class="indexterm" name="id2589318"></a><pre class="programlisting">typedef enum {
+	MAPI_MSGFLAG_READ            = 0x0001,
+	MAPI_MSGFLAG_UNMODIFIED      = 0x0002,
+	MAPI_MSGFLAG_SUBMIT          = 0x0004,
+	MAPI_MSGFLAG_UNSENT          = 0x0008,
+	MAPI_MSGFLAG_HASATTACH       = 0x0010,
+	MAPI_MSGFLAG_FROMME          = 0x0020,
+	MAPI_MSGFLAG_ASSOCIATED      = 0x0040,
+	MAPI_MSGFLAG_RESEND          = 0x0080,
+	MAPI_MSGFLAG_RN_PENDING      = 0x0100,
+	MAPI_MSGFLAG_NRN_PENDING     = 0x0200,
+	MAPI_MSGFLAG_ORIGIN_X400     = 0x1000,
+	MAPI_MSGFLAG_ORIGIN_INTERNET = 0x2000,
+	MAPI_MSGFLAG_ORIGIN_MISC_EXT = 0x8000
+} MapiPrMessageFlags;
+</pre>
+<p>
+These are the message flags in the <code class="literal">PR_MESSAGE_FLAGS</code> field.
+<em class="parameter"><code>MAPI_MSGFLAG_READ</code></em> is the only one that can be modified via WebDAV.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_MSGFLAG_READ</code></span></td>
+<td>Message has been marked read
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_MSGFLAG_UNMODIFIED</code></span></td>
+<td>Message has not been modified since creation
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_MSGFLAG_SUBMIT</code></span></td>
+<td>Message is marked for submission
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_MSGFLAG_UNSENT</code></span></td>
+<td>Message has not yet been sent (ie, it's a draft)
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_MSGFLAG_HASATTACH</code></span></td>
+<td>Has attachments
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_MSGFLAG_FROMME</code></span></td>
+<td>Message was sent by this user
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_MSGFLAG_ASSOCIATED</code></span></td>
+<td>"Associated" (hidden) message
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_MSGFLAG_RESEND</code></span></td>
+<td>Includes a request for resend
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_MSGFLAG_RN_PENDING</code></span></td>
+<td>Read report needs to be sent
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_MSGFLAG_NRN_PENDING</code></span></td>
+<td>Non-read report needs to be sent
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_MSGFLAG_ORIGIN_X400</code></span></td>
+<td>Message arrived over an X.400 link
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_MSGFLAG_ORIGIN_INTERNET</code></span></td>
+<td>Message arrived over the internet
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_MSGFLAG_ORIGIN_MISC_EXT</code></span></td>
+<td>Message arrived over non-X.400, non-internet link
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2595932"></a><h3>
+<a name="MapiPrAction"></a>enum MapiPrAction</h3>
+<a class="indexterm" name="id2595941"></a><pre class="programlisting">typedef enum {
+	MAPI_ACTION_REPLIED   = 261,
+	MAPI_ACTION_FORWARDED = 262
+} MapiPrAction;
+</pre>
+<p>
+Indicates that an action has been taken on a message. (There are other
+values besides these.)
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_ACTION_REPLIED</code></span></td>
+<td>Message was replied to.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_ACTION_FORWARDED</code></span></td>
+<td>Message was forwarded.
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2595989"></a><h3>
+<a name="MapiPrActionFlag"></a>enum MapiPrActionFlag</h3>
+<a class="indexterm" name="id2595998"></a><pre class="programlisting">typedef enum {
+	MAPI_ACTION_FLAG_REPLIED_TO_SENDER = 102,
+	MAPI_ACTION_FLAG_REPLIED_TO_ALL    = 103,
+	MAPI_ACTION_FLAG_FORWARDED         = 104,
+} MapiPrActionFlag;
+</pre>
+<p>
+Indicates additional information beyond <code class="literal">PR_ACTION</code>.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_ACTION_FLAG_REPLIED_TO_SENDER</code></span></td>
+<td>Reply was sent only to sender
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_ACTION_FLAG_REPLIED_TO_ALL</code></span></td>
+<td>Reply was sent to all recipients
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_ACTION_FLAG_FORWARDED</code></span></td>
+<td>Message was forwarded
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2596068"></a><h3>
+<a name="MapiPrFlagStatus"></a>enum MapiPrFlagStatus</h3>
+<a class="indexterm" name="id2596077"></a><pre class="programlisting">typedef enum {
+	MAPI_FOLLOWUP_UNFLAGGED = 0,
+	MAPI_FOLLOWUP_COMPLETED = 1,
+	MAPI_FOLLOWUP_FLAGGED   = 2
+} MapiPrFlagStatus;
+</pre>
+<p>
+Flag-for-followup status
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_FOLLOWUP_UNFLAGGED</code></span></td>
+<td>Message is not flagged
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_FOLLOWUP_COMPLETED</code></span></td>
+<td>Message was flagged, and is now completed
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_FOLLOWUP_FLAGGED</code></span></td>
+<td>Message is flagged, but not completed
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2596139"></a><h3>
+<a name="MapiPrPriority"></a>enum MapiPrPriority</h3>
+<a class="indexterm" name="id2596148"></a><pre class="programlisting">typedef enum {
+	MAPI_PRIO_URGENT    =  1,
+	MAPI_PRIO_NORMAL    =  0,
+	MAPI_PRIO_NONURGENT = -1
+} MapiPrPriority;
+</pre>
+<p>
+Indicates the priority of a message.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_PRIO_URGENT</code></span></td>
+<td>"Urgent" priority
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_PRIO_NORMAL</code></span></td>
+<td>"Normal" priority
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_PRIO_NONURGENT</code></span></td>
+<td>"Non-urgent" priority
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2596210"></a><h3>
+<a name="MapiPrSensitivity"></a>enum MapiPrSensitivity</h3>
+<a class="indexterm" name="id2596218"></a><pre class="programlisting">typedef enum {
+	MAPI_SENSITIVITY_NONE                 = 0,
+	MAPI_SENSITIVITY_PERSONAL             = 1,
+	MAPI_SENSITIVITY_PRIVATE              = 2,
+	MAPI_SENSITIVITY_COMPANY_CONFIDENTIAL = 3
+} MapiPrSensitivity;
+</pre>
+<p>
+Indicates the sensitivity of a message.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_SENSITIVITY_NONE</code></span></td>
+<td>Not sensitive.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_SENSITIVITY_PERSONAL</code></span></td>
+<td>Message is personal.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_SENSITIVITY_PRIVATE</code></span></td>
+<td>Message is private.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_SENSITIVITY_COMPANY_CONFIDENTIAL</code></span></td>
+<td>Message is compant-confidential.
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2596296"></a><h3>
+<a name="MapiPrImportance"></a>enum MapiPrImportance</h3>
+<a class="indexterm" name="id2596305"></a><pre class="programlisting">typedef enum {
+	MAPI_IMPORTANCE_LOW    = 0,
+	MAPI_IMPORTANCE_NORMAL = 1,
+	MAPI_IMPORTANCE_HIGH   = 2
+} MapiPrImportance;
+</pre>
+<p>
+Indicates the importance of a message.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_IMPORTANCE_LOW</code></span></td>
+<td>Low importance.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_IMPORTANCE_NORMAL</code></span></td>
+<td>Normal importance.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">MAPI_IMPORTANCE_HIGH</code></span></td>
+<td>High importance.
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="ximian-connector-e2k-xml-utils.html"><b>&lt;&lt;&#160;e2k-xml-utils</b></a></td>
+<td align="right"><a accesskey="n" href="ch04.html"><b>libexchange private API reference&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

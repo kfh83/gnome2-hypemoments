@@ -1,0 +1,450 @@
+# simplified chinese translation for gconf-editor.
+# Copyright (C) 2002 Free Software Foundation, Inc.
+# He Qiangqiang <carton@linux.net.cn>, 2002
+# jan2xue <75jan@163.com>, 2003
+# Funda Wang <fundawang@linux.net.cn>, 2003-2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-01-24 03:51+0100\n"
+"PO-Revision-Date: 2005-01-24 16:59+0800\n"
+"Last-Translator: Funda Wang <fundawang@linux.net.cn>\n"
+"Language-Team: zh_CN <i18n-translation@lists.linux.net.cn>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data/gconf-editor.desktop.in.in.h:1 src/gconf-editor-window.c:844
+#: src/gconf-editor-window.c:1313
+msgid "Configuration Editor"
+msgstr "配置编辑器"
+
+#: data/gconf-editor.desktop.in.in.h:2
+msgid "Directly edit your entire configuration database"
+msgstr "直接编辑您的整个配置数据库"
+
+#: data/gconf-editor.schemas.in.h:1
+msgid "Bookmarks"
+msgstr "书签"
+
+#: data/gconf-editor.schemas.in.h:2
+msgid "gconf-editor folder bookmarks"
+msgstr "gconf-editor 文件夹书签"
+
+#: src/gconf-bookmarks-dialog.c:207
+msgid "Edit Bookmarks"
+msgstr "编辑书签"
+
+#: src/gconf-editor-window.c:361
+#, c-format
+msgid "Couldn't display help: %s"
+msgstr "无法显示帮助： %s"
+
+#: src/gconf-editor-window.c:395
+msgid "translator_credits"
+msgstr ""
+"开源软件国际化之简体中文组 http://i18n.linux.net.cn\n"
+"jan2xue <75jan@163.com>"
+
+#: src/gconf-editor-window.c:400
+msgid "An editor for the GConf configuration system."
+msgstr "GConf 配置系统的编辑器。"
+
+#: src/gconf-editor-window.c:427
+#, c-format
+msgid ""
+"Couldn't unset key. Error was:\n"
+"%s"
+msgstr ""
+"无法删除键。错误为：\n"
+"%s"
+
+#: src/gconf-editor-window.c:452
+#, c-format
+msgid ""
+"Could not create key. The error is:\n"
+"%s"
+msgstr ""
+"无法创建键。错误为：\n"
+"%s"
+
+#: src/gconf-editor-window.c:534
+#, c-format
+msgid ""
+"Could not change key value. Error message:\n"
+"%s"
+msgstr ""
+"无法修改键值。错误信息是：\n"
+"%s"
+
+#: src/gconf-editor-window.c:566
+msgid ""
+"Currently pairs and schemas can't be edited. This will be changed in a later "
+"version."
+msgstr "目前，无法编辑当前值对和模式。以后版本将支持对它们进行修改。"
+
+#: src/gconf-editor-window.c:670 src/gconf-editor-window.c:705
+#, c-format
+msgid ""
+"Could not sync value. Error was:\n"
+"%s"
+msgstr ""
+"无法同步值。错误为：\n"
+"%s"
+
+#: src/gconf-editor-window.c:711
+msgid "_File"
+msgstr "文件(_F)"
+
+#: src/gconf-editor-window.c:712
+msgid "_Edit"
+msgstr "编辑(_E)"
+
+#: src/gconf-editor-window.c:713
+msgid "_Search"
+msgstr "搜索(_S)"
+
+#: src/gconf-editor-window.c:714
+msgid "_Bookmarks"
+msgstr "书签(_B)"
+
+#: src/gconf-editor-window.c:715
+msgid "_Help"
+msgstr "帮助(_H)"
+
+#: src/gconf-editor-window.c:717
+msgid "New _Settings Window"
+msgstr "新建设置窗口(_S)"
+
+#: src/gconf-editor-window.c:718
+msgid "Open a new Configuration Editor window editing current settings"
+msgstr "打开一个新的配置编辑器窗口来编辑当前设置"
+
+#: src/gconf-editor-window.c:720
+msgid "New _Defaults Window"
+msgstr "新建默认值窗口(_D)"
+
+#: src/gconf-editor-window.c:721
+msgid "Open a new Configuration Editor window editing system default settings"
+msgstr "打开一个新的配置编辑器窗口来编辑系统默认设置"
+
+#: src/gconf-editor-window.c:723
+msgid "New _Mandatory Window"
+msgstr "新建强制值窗口(_M)"
+
+#: src/gconf-editor-window.c:724
+msgid ""
+"Open a new Configuration Editor window editing system mandatory settings"
+msgstr "打开一个新的配置编辑器窗口来编辑系统强制设置"
+
+#: src/gconf-editor-window.c:726
+msgid "_Close Window"
+msgstr "关闭窗口(_C)"
+
+#: src/gconf-editor-window.c:726
+msgid "Close this window"
+msgstr "关闭窗口"
+
+#: src/gconf-editor-window.c:728
+msgid "_Quit"
+msgstr "退出(_Q)"
+
+#: src/gconf-editor-window.c:728
+msgid "Quit the Configuration Editor"
+msgstr "退出配置编辑器"
+
+#: src/gconf-editor-window.c:731
+msgid "_Copy Key Name"
+msgstr "复制键名(_C)"
+
+#: src/gconf-editor-window.c:731
+msgid "Copy the name of the selected key"
+msgstr "复制选中键的名字"
+
+#: src/gconf-editor-window.c:733
+msgid "_Find..."
+msgstr "查找(_F)..."
+
+#: src/gconf-editor-window.c:733
+msgid "Find patterns in keys and values"
+msgstr "在键和值中查找模式"
+
+#: src/gconf-editor-window.c:735
+msgid "_List Recent Keys"
+msgstr "列出最近的键(_L)"
+
+#: src/gconf-editor-window.c:735
+msgid "Show recently modified keys"
+msgstr "显示最近修改的键"
+
+#: src/gconf-editor-window.c:738
+msgid "_Add Bookmark"
+msgstr "添加书签(_A)"
+
+#: src/gconf-editor-window.c:738
+msgid "Add a bookmark to the selected directory"
+msgstr "在选中的目录中添加一个书签"
+
+#: src/gconf-editor-window.c:740
+msgid "_Edit Bookmarks"
+msgstr "编辑书签(_E)"
+
+#: src/gconf-editor-window.c:740
+msgid "Edit the bookmarks"
+msgstr "编辑书签"
+
+#: src/gconf-editor-window.c:743
+msgid "_Contents"
+msgstr "目录(_C)"
+
+#: src/gconf-editor-window.c:743
+msgid "Open the help contents for the Configuration Editor"
+msgstr "打开配置编辑器的帮助目录"
+
+#: src/gconf-editor-window.c:745
+msgid "_About"
+msgstr "关于(_A)"
+
+#: src/gconf-editor-window.c:745
+msgid "Show the about dialog for the Configuration Editor"
+msgstr "显示配置编辑器的关于对话框"
+
+#: src/gconf-editor-window.c:748
+msgid "_New Key..."
+msgstr "新建键(_N)..."
+
+#: src/gconf-editor-window.c:748
+msgid "Create a new key"
+msgstr "创建一个新键"
+
+#: src/gconf-editor-window.c:750
+msgid "_Edit Key..."
+msgstr "编辑键(_E)..."
+
+#: src/gconf-editor-window.c:750
+msgid "Edit the selected key"
+msgstr "编辑选择的键"
+
+#: src/gconf-editor-window.c:752
+msgid "_Unset Key..."
+msgstr "删除键(_U)..."
+
+#: src/gconf-editor-window.c:752
+msgid "Unset the selected key"
+msgstr "取消设置选择的键"
+
+#: src/gconf-editor-window.c:754
+msgid "Set as _Default"
+msgstr "设为默认值(_D)"
+
+#: src/gconf-editor-window.c:754
+msgid "Set the selected key to be the default"
+msgstr "将选中的键设置为默认值"
+
+#: src/gconf-editor-window.c:756
+msgid "Set as _Mandatory"
+msgstr "设为强制值(_D)"
+
+#: src/gconf-editor-window.c:756
+msgid "Set the selected key to the mandatory"
+msgstr "将选中的键设置为强制值"
+
+#: src/gconf-editor-window.c:838
+msgid "Configuration Editor (Default Settings)"
+msgstr "配置编辑器(默认设置)"
+
+#: src/gconf-editor-window.c:841
+msgid "Configuration Editor (Mandatory Settings)"
+msgstr "配置编辑器(强制设置)"
+
+#: src/gconf-editor-window.c:1048 src/gconf-editor-window.c:1049
+#: src/gconf-editor-window.c:1050 src/gconf-editor-window.c:1051
+#: src/gconf-editor-window.c:1080 src/gconf-editor-window.c:1088
+#: src/gconf-editor-window.c:1097 src/gconf-editor-window.c:1632
+#: src/gconf-editor-window.c:1644 src/gconf-editor-window.c:1656
+#: src/gconf-editor-window.c:1671
+msgid "(None)"
+msgstr "(无)"
+
+#: src/gconf-editor-window.c:1263 src/gconf-editor-window.c:1278
+#, c-format
+msgid ""
+"Cannot create GConf engine. Error was:\n"
+"%s"
+msgstr ""
+"无法创建 GConf 引擎。错误为：\n"
+"%s"
+
+#: src/gconf-editor-window.c:1307
+msgid "Configuration Editor (Defaults settings)"
+msgstr "配置编辑器(默认设置)"
+
+#: src/gconf-editor-window.c:1310
+msgid "Configuration Editor (Mandatory settings)"
+msgstr "配置编辑器(强制设置)"
+
+#: src/gconf-editor-window.c:1375
+msgid "Type"
+msgstr "类型"
+
+#: src/gconf-editor-window.c:1376
+msgid "The Configuration Editor window type."
+msgstr "配置编辑器窗口类型。"
+
+#: src/gconf-editor-window.c:1529
+msgid "Name"
+msgstr "名称"
+
+#: src/gconf-editor-window.c:1552
+msgid "Value"
+msgstr "值"
+
+#: src/gconf-editor-window.c:1579
+msgid "Key Documentation"
+msgstr "键文档"
+
+#: src/gconf-editor-window.c:1608 src/gconf-key-editor.c:627
+msgid "This key is not writable"
+msgstr "此键不可写"
+
+#: src/gconf-editor-window.c:1621
+msgid "This key has no schema"
+msgstr "此键没有模式"
+
+#: src/gconf-editor-window.c:1626
+msgid "Key name:"
+msgstr "键名："
+
+#: src/gconf-editor-window.c:1639
+msgid "Key owner:"
+msgstr "键所有者："
+
+#: src/gconf-editor-window.c:1651
+msgid "Short description:"
+msgstr "简短描述："
+
+#: src/gconf-editor-window.c:1664
+msgid "Long description:"
+msgstr "详细描述："
+
+#: src/gconf-key-editor.c:106
+msgid "T_rue"
+msgstr "真(_R)"
+
+#: src/gconf-key-editor.c:109 src/gconf-key-editor.c:267
+#: src/gconf-key-editor.c:372 src/gconf-key-editor.c:658
+msgid "_False"
+msgstr "假(_F)"
+
+#: src/gconf-key-editor.c:145 src/gconf-key-editor.c:177
+msgid "Integer"
+msgstr "整数"
+
+#: src/gconf-key-editor.c:147 src/gconf-key-editor.c:179
+msgid "Boolean"
+msgstr "布尔值"
+
+#: src/gconf-key-editor.c:149 src/gconf-key-editor.c:181
+msgid "String"
+msgstr "字符串"
+
+#: src/gconf-key-editor.c:151
+msgid "Float"
+msgstr "浮点"
+
+#: src/gconf-key-editor.c:153
+msgid "List"
+msgstr "列表"
+
+#: src/gconf-key-editor.c:242
+msgid "Add New List Entry"
+msgstr "添加新列表项"
+
+#: src/gconf-key-editor.c:258
+msgid "_New list value:"
+msgstr "新列表值(_N)："
+
+#: src/gconf-key-editor.c:344
+msgid "Edit List Entry"
+msgstr "编辑列表项"
+
+#: src/gconf-key-editor.c:360
+msgid "_Edit list value:"
+msgstr "编辑列表值(_E)："
+
+#: src/gconf-key-editor.c:581
+msgid "Path:"
+msgstr "路径："
+
+#: src/gconf-key-editor.c:592
+msgid "_Name:"
+msgstr "名称(_N)："
+
+#: src/gconf-key-editor.c:604
+msgid "_Type:"
+msgstr "类型(_T)："
+
+#: src/gconf-key-editor.c:639 src/gconf-key-editor.c:657
+#: src/gconf-key-editor.c:676 src/gconf-key-editor.c:693
+msgid "_Value:"
+msgstr "值(_V)："
+
+#: src/gconf-key-editor.c:716
+msgid "List _type:"
+msgstr "列表类型(_T)："
+
+#: src/gconf-key-editor.c:724
+msgid "_Values:"
+msgstr "值(_V)："
+
+#: src/gconf-key-editor.c:826
+msgid "New Key"
+msgstr "新建键"
+
+#: src/gconf-key-editor.c:830
+msgid "Edit Key"
+msgstr "编辑键"
+
+#: src/gconf-search-dialog.c:61
+msgid "Pattern not found"
+msgstr "模式未找到"
+
+#: src/gconf-search-dialog.c:143
+msgid "Find"
+msgstr "查找"
+
+#: src/gconf-search-dialog.c:145
+msgid "_Search for: "
+msgstr "搜索(_S)："
+
+#: src/gconf-search-dialog.c:166
+msgid "Search also in key _names"
+msgstr "也在键名中搜索(_N)"
+
+#: src/gconf-search-dialog.c:169
+msgid "Search also in key _values"
+msgstr "也在键值中搜索(_V)"
+
+#: src/gedit-output-window.c:350
+msgid "Close the output window"
+msgstr "关闭输出窗口"
+
+#: src/gedit-output-window.c:388
+msgid "Copy selected lines"
+msgstr "复制选中行"
+
+#: src/gedit-output-window.c:408
+msgid "Clear the output window"
+msgstr "关闭输出窗口"
+
+#: src/gedit-output-window.c:448
+msgid "Output Lines"
+msgstr "输出行"
+
+#: src/main.c:40
+#, c-format
+msgid "Invalid key \"%s\": %s"
+msgstr "无效键“%s”：%s"
+

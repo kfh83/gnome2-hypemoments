@@ -1,0 +1,218 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="ximian-connector-E2kContext-(private)">
+<refmeta>
+<refentrytitle>E2kContext (private)</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>XIMIAN-CONNECTOR Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>E2kContext (private)</refname><refpurpose>private <link linkend="E2kContext"><type>E2kContext</type></link> methods</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+<link linkend="SoupMessage">SoupMessage</link>* <link linkend="e2k-soup-message-new">e2k_soup_message_new</link>           (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             const <link linkend="char">char</link> *uri,
+                                             const <link linkend="char">char</link> *method);
+<link linkend="SoupMessage">SoupMessage</link>* <link linkend="e2k-soup-message-new-full">e2k_soup_message_new_full</link>      (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             const <link linkend="char">char</link> *uri,
+                                             const <link linkend="char">char</link> *method,
+                                             const <link linkend="char">char</link> *content_type,
+                                             <link linkend="SoupOwnership">SoupOwnership</link> owner,
+                                             const <link linkend="char">char</link> *body,
+                                             <link linkend="gulong">gulong</link> length);
+<link linkend="void">void</link>        <link linkend="e2k-context-queue-message">e2k_context_queue_message</link>       (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="SoupMessage">SoupMessage</link> *msg,
+                                             <link linkend="SoupMessageCallbackFn">SoupMessageCallbackFn</link> callback,
+                                             <link linkend="gpointer">gpointer</link> user_data);
+<link linkend="E2kHTTPStatus">E2kHTTPStatus</link> <link linkend="e2k-context-send-message">e2k_context_send_message</link>      (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             <link linkend="SoupMessage">SoupMessage</link> *msg);
+
+<link linkend="gboolean">gboolean</link>    <link linkend="e2k-context-fba">e2k_context_fba</link>                 (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="SoupMessage">SoupMessage</link> *failed_msg);
+<link linkend="time-t">time_t</link>      <link linkend="e2k-context-get-last-timestamp">e2k_context_get_last_timestamp</link>  (<link linkend="E2kContext">E2kContext</link> *ctx);
+</synopsis>
+</refsynopsisdiv>
+
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+These are the important libexchange-internal <link linkend="E2kContext"><type>E2kContext</type></link> methods. (In
+fact, <link linkend="e2k-soup-message-new"><function>e2k_soup_message_new()</function></link> and <link linkend="e2k-context-send-message"><function>e2k_context_send_message()</function></link> are
+currently also used by mail-stub-exchange.c.)
+</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="e2k-soup-message-new"/>e2k_soup_message_new ()</title>
+<indexterm><primary>e2k_soup_message_new</primary></indexterm><programlisting><link linkend="SoupMessage">SoupMessage</link>* e2k_soup_message_new           (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             const <link linkend="char">char</link> *uri,
+                                             const <link linkend="char">char</link> *method);</programlisting>
+<para>
+Creates a new <literal>SoupMessage</literal> for <parameter>ctx</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ctx</parameter>&nbsp;:</term>
+<listitem><simpara> the context
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>uri</parameter>&nbsp;:</term>
+<listitem><simpara> the URI
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>method</parameter>&nbsp;:</term>
+<listitem><simpara> the HTTP method
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> a new <literal>SoupMessage</literal>, set up for connector use
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-soup-message-new-full"/>e2k_soup_message_new_full ()</title>
+<indexterm><primary>e2k_soup_message_new_full</primary></indexterm><programlisting><link linkend="SoupMessage">SoupMessage</link>* e2k_soup_message_new_full      (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             const <link linkend="char">char</link> *uri,
+                                             const <link linkend="char">char</link> *method,
+                                             const <link linkend="char">char</link> *content_type,
+                                             <link linkend="SoupOwnership">SoupOwnership</link> owner,
+                                             const <link linkend="char">char</link> *body,
+                                             <link linkend="gulong">gulong</link> length);</programlisting>
+<para>
+Creates a new <literal>SoupMessage</literal> with the given body.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ctx</parameter>&nbsp;:</term>
+<listitem><simpara> the context
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>uri</parameter>&nbsp;:</term>
+<listitem><simpara> the URI
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>method</parameter>&nbsp;:</term>
+<listitem><simpara> the HTTP method
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>content_type</parameter>&nbsp;:</term>
+<listitem><simpara> MIME Content-Type of <parameter>body</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>owner</parameter>&nbsp;:</term>
+<listitem><simpara> ownership of <parameter>body</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>body</parameter>&nbsp;:</term>
+<listitem><simpara> request body
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>length</parameter>&nbsp;:</term>
+<listitem><simpara> length of <parameter>body</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> a new <literal>SoupMessage</literal> with a request body, set up for
+connector use
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-context-queue-message"/>e2k_context_queue_message ()</title>
+<indexterm><primary>e2k_context_queue_message</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_context_queue_message       (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="SoupMessage">SoupMessage</link> *msg,
+                                             <link linkend="SoupMessageCallbackFn">SoupMessageCallbackFn</link> callback,
+                                             <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+Asynchronously queues <parameter>msg</parameter> in <parameter>ctx</parameter>'s session.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ctx</parameter>&nbsp;:</term>
+<listitem><simpara> the context
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>msg</parameter>&nbsp;:</term>
+<listitem><simpara> the message to queue
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>callback</parameter>&nbsp;:</term>
+<listitem><simpara> callback to invoke when <parameter>msg</parameter> is done
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara> data for <parameter>callback</parameter>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-context-send-message"/>e2k_context_send_message ()</title>
+<indexterm><primary>e2k_context_send_message</primary></indexterm><programlisting><link linkend="E2kHTTPStatus">E2kHTTPStatus</link> e2k_context_send_message      (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             <link linkend="SoupMessage">SoupMessage</link> *msg);</programlisting>
+<para>
+Synchronously sends <parameter>msg</parameter> in <parameter>ctx</parameter>'s session.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ctx</parameter>&nbsp;:</term>
+<listitem><simpara> the context
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kOperation"><type>E2kOperation</type></link> to use for cancellation
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>msg</parameter>&nbsp;:</term>
+<listitem><simpara> the message to send
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the HTTP status of the message
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-context-fba"/>e2k_context_fba ()</title>
+<indexterm><primary>e2k_context_fba</primary></indexterm><programlisting><link linkend="gboolean">gboolean</link>    e2k_context_fba                 (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="SoupMessage">SoupMessage</link> *failed_msg);</programlisting>
+<para>
+Attempts to synchronously perform Exchange 2003 forms-based
+authentication.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ctx</parameter>&nbsp;:</term>
+<listitem><simpara> the context
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>failed_msg</parameter>&nbsp;:</term>
+<listitem><simpara> a message that received a 440 status code
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> <literal>FALSE</literal> if authentication failed, <literal>TRUE</literal> if it
+succeeded, in which case <parameter>failed_msg</parameter> can be requeued.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-context-get-last-timestamp"/>e2k_context_get_last_timestamp ()</title>
+<indexterm><primary>e2k_context_get_last_timestamp</primary></indexterm><programlisting><link linkend="time-t">time_t</link>      e2k_context_get_last_timestamp  (<link linkend="E2kContext">E2kContext</link> *ctx);</programlisting>
+<para>
+Returns a <literal>time_t</literal> corresponding to the last "Date" header
+received from the server.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ctx</parameter>&nbsp;:</term>
+<listitem><simpara> the context
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the timestamp
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+
+
+<refsect1>
+<title>See Also</title>
+<para>
+<link linkend="E2kContext"><type>E2kContext</type></link>
+</para>
+</refsect1>
+
+</refentry>

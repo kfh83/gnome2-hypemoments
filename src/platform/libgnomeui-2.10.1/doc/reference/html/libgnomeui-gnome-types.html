@@ -1,0 +1,50 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>gnome-types</title><meta name="generator" content="DocBook XSL Stylesheets V1.68.1"><link rel="start" href="index.html" title="GNOME UI Library Reference Manual"><link rel="up" href="miscellaneous.html" title="Miscellaneous utility functions and macros"><link rel="prev" href="libgnomeui-gnometypebuiltins.html" title="gnometypebuiltins"><link rel="next" href="libgnomeui-gnome-uidefs.html" title="gnome-uidefs"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="ch01.html" title="GNOME UI Library (libgnomeui)"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="libgnomeui-gnometypebuiltins.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="miscellaneous.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">GNOME UI Library Reference Manual</th><td><a accesskey="n" href="libgnomeui-gnome-uidefs.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="libgnomeui-gnome-types"></a><div class="titlepage"></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">gnome-types</span></h2><p>gnome-types &#8212; </p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+#include &lt;libgnomeui/libgnomeui.h&gt;
+
+
+void        (<a href="libgnomeui-gnome-types.html#GnomeStringCallback">*GnomeStringCallback</a>)          (<a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *string,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);
+void        (<a href="libgnomeui-gnome-types.html#GnomeReplyCallback">*GnomeReplyCallback</a>)           (<a
+href="../glib/glib-Basic-Types.html#gint"
+>gint</a> reply,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);
+enum        <a href="libgnomeui-gnome-types.html#GnomePreferencesType">GnomePreferencesType</a>;
+</pre></div><div class="refsect1" lang="en"><a name="id2744392"></a><h2>Description</h2><p>
+
+</p></div><div class="refsect1" lang="en"><a name="id2744402"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2744408"></a><h3><a name="GnomeStringCallback"></a>GnomeStringCallback ()</h3><a class="indexterm" name="id2744419"></a><pre class="programlisting">void        (*GnomeStringCallback)          (<a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *string,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>string</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2744485"></a><h3><a name="GnomeReplyCallback"></a>GnomeReplyCallback ()</h3><a class="indexterm" name="id2744497"></a><pre class="programlisting">void        (*GnomeReplyCallback)           (<a
+href="../glib/glib-Basic-Types.html#gint"
+>gint</a> reply,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>reply</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2744563"></a><h3><a name="GnomePreferencesType"></a>enum GnomePreferencesType</h3><a class="indexterm" name="id2744574"></a><pre class="programlisting">typedef enum {
+  GNOME_PREFERENCES_NEVER,
+  GNOME_PREFERENCES_USER,
+  GNOME_PREFERENCES_ALWAYS
+} GnomePreferencesType;
+</pre><p>
+
+</p></div></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="libgnomeui-gnometypebuiltins.html"><b>&lt;&lt; gnometypebuiltins</b></a></td><td align="right"><a accesskey="n" href="libgnomeui-gnome-uidefs.html"><b>gnome-uidefs &gt;&gt;</b></a></td></tr></table></body></html>

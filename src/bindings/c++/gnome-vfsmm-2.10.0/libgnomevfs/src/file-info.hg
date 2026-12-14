@@ -1,0 +1,142 @@
+/* $Id: file-info.hg,v 1.12 2004/07/17 13:16:55 murrayc Exp $ */
+// -*- C++ -*- // this is for the .hg, I realize gensig puts one in
+
+/* Copyright 2003 gnome-vfsmm Development Team
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Library General Public
+ * License as published by the Free Software Foundation; either
+ * version 2 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Library General Public License for more details.
+ *
+ * You should have received a copy of the GNU Library General Public
+ * License along with this library; if not, write to the Free
+ * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ */
+
+
+#include <libgnomevfsmm/enums.h>
+#include <libgnomevfsmm/types.h>
+
+_DEFS(libgnomevfsmm,libgnomevfs)
+
+namespace Gnome
+{
+
+namespace Vfs
+{
+
+//TODO: This is actually now a boxed-type, with a get_type() function.
+
+class FileInfo
+{
+  _CLASS_OPAQUE_REFCOUNTED(FileInfo, GnomeVFSFileInfo, gnome_vfs_file_info_new, gnome_vfs_file_info_ref, gnome_vfs_file_info_unref)
+  _IGNORE(gnome_vfs_file_info_ref, gnome_vfs_file_info_unref)
+  _IGNORE(gnome_vfs_file_info_copy)
+  _IGNORE(gnome_vfs_file_info_matches)
+
+public:
+
+  _WRAP_METHOD(void clear(), gnome_vfs_file_info_clear)
+  _WRAP_METHOD(Glib::ustring get_mime_type() const, gnome_vfs_file_info_get_mime_type)
+  _WRAP_METHOD(Glib::RefPtr<FileInfo> duplicate(), gnome_vfs_file_info_dup)
+  _WRAP_EQUAL(gnome_vfs_file_info_matches)
+
+  _IGNORE(gnome_vfs_file_info_list_ref, gnome_vfs_file_info_list_unref, gnome_vfs_file_info_list_copy,  gnome_vfs_file_info_list_free)
+
+  /** Get the name property of this FileInfo.
+   * @return A string containing the name.
+   */
+  _MEMBER_GET(name, name, std::string, char*)
+
+	/* Fields which are actually valid in this structure. */
+//GnomeVFSFileInfoFields valid_fields;
+
+  /** Get the file type of this FileInfo.
+   * @return A FileType representing the file type.
+   */
+  _MEMBER_GET(type, type, FileType, GnomeVFSFileType)
+
+  /** Get the permissions of this FileInfo.
+   * @return A FilePermissions representing the permissions.
+   */
+  _MEMBER_GET(permissions, permissions, FilePermissions, GnomeVFSFilePermissions)
+  
+  /** Get the special flags of this FileInfo.
+   * @return A FileFlags representing the special flags.
+   */
+  _MEMBER_GET(flags, flags, FileFlags, GnomeVFSFileFlags);
+
+  /* These are only valid if `is_local' is TRUE (see below).  */
+  //dev_t device;
+  //GnomeVFSInodeNumber inode;
+
+
+  /** Get the link count of this FileInfo.
+   * @return The number of links.
+   */
+  _MEMBER_GET(link_count, link_count, guint, guint)
+    
+  /** Get the user id of this FileInfo.
+   * @return The uid.
+   */
+  _MEMBER_GET(uid, uid, guint, guint)
+  
+  /** Get the group id of this FileInfo.
+   * @return The gid.
+   */
+  _MEMBER_GET(gid, gid, guint, guint)
+  
+  /** Get the size of this FileInfo.
+   * This is the size of the file in bytes.
+   * @return The size.
+   */
+  _MEMBER_GET(size, size, FileSize, GnomeVFSFileSize)
+  
+  /** Get the size of this FileInfo.
+   * This is the size of the file measured in units of 512-byte blocks.
+   * @return The size.
+   */
+  _MEMBER_GET(block_count, block_count, FileSize, GnomeVFSFileSize)
+  
+  /** Get the I/O block size of this FileInfo.
+   * This is used to determine the optimal block size for reading/writing the file.
+   * @return The block size.
+   */
+  _MEMBER_GET(io_block_size, io_block_size, guint, guint)
+
+  /** Get the access time of this FileInfo.
+   * @return The time.
+   */
+  _MEMBER_GET(access_time, atime, time_t, time_t) 
+  
+  /** Get the modification time of this FileInfo.
+   * @return The time.
+   */
+  _MEMBER_GET(modification_time, mtime, time_t, time_t)
+  
+  /** Get the creation time of this FileInfo.
+   * @return The time.
+   */
+  _MEMBER_GET(creation_time, ctime, time_t, time_t)
+
+  /** Get the symlink name of this FileInfo.
+   * @return If this FileInfo is a symlink, the file this FileInfo points to.
+   */
+  _MEMBER_GET(symlink_name, symlink_name, std::string, char*)
+  
+  /** Find out if this FileInfo is a symbolic link.
+   * In order for this to work, this FileInfo must be created using FILE_INFO_FOLLOW_LINKS.
+   * @return <tt>true</tt> if it is a sym link, otherwise <tt>false</tt>.
+   */
+  bool is_symlink() const;
+          
+};
+
+} // namespace Vfs
+} // namespace Gnome
+

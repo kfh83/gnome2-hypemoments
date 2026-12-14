@@ -1,0 +1,5485 @@
+# Lithuanian translation of gnome-games
+# Copyright (C) 2000-2005 Free Software Foundation, Inc.
+# Gediminas Paulauskas <menesis@chatsubo.lt>, 2000-2003.
+# Tomas Kuliavas <tokul@users.sourceforge.net>, 2003-2004.
+# Žygimantas Beručka <uid0@akl.lt>, 2004-2005.
+# 
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-games HEAD\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-02-02 19:01+0200\n"
+"PO-Revision-Date: 2005-02-02 19:02+0200\n"
+"Last-Translator: Žygimantas Beručka <uid0@akl.lt>\n"
+"Language-Team: Lithuanian <komp_lt@konferencijos.lt>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: aisleriot/aisleriot.schemas.in.h:1
+msgid ""
+"A list of strings that come in the form of a quintuple: name, wins, total "
+"games played, best time (in seconds) and worst time (also in seconds). "
+"Unplayed games do not need to be represented."
+msgstr ""
+"Eilučių sąrašas kuris susideda iš penkių dalių: vardas, pergalės, viso kartų "
+"žaista, geriausias laikas (sekundėmis) ir blogiausias laikas (irgi "
+"sekundėmis). Nežaisti žaidimai nebus rodomi."
+
+#: aisleriot/aisleriot.schemas.in.h:2
+msgid "Select the style of control"
+msgstr "Pasirinkite valdymo stilių"
+
+#: aisleriot/aisleriot.schemas.in.h:3
+msgid ""
+"Select whether to drag the cards or to click on the source then the "
+"destination."
+msgstr ""
+"Pasirinkite ar tempti kortas ar spragtelti ant šaltinio, o paskui ant tikslo."
+
+#: aisleriot/aisleriot.schemas.in.h:4
+msgid "Statistics of games played"
+msgstr "Žaistų žaidimų statistika"
+
+#: aisleriot/aisleriot.schemas.in.h:5
+msgid "The game file to use"
+msgstr "Naudojama žaidimo byla"
+
+#: aisleriot/aisleriot.schemas.in.h:6 glines/glines.schemas.in.h:11
+#: same-gnome/same-gnome.schemas.in.h:5
+msgid "The height of the main window."
+msgstr "Pagrindinio lango aukštis."
+
+#: aisleriot/aisleriot.schemas.in.h:7 blackjack/data/blackjack.schemas.in.h:5
+msgid "The name of the file with the graphics for the cards."
+msgstr "Bylos, saugančios kortų grafiką, pavadinimas."
+
+#: aisleriot/aisleriot.schemas.in.h:8
+msgid "The name of the scheme file containing the solitaire game to play."
+msgstr "Schemos byla, aprašanti žaidžiamą pasjanso žaidimą."
+
+#: aisleriot/aisleriot.schemas.in.h:9 glines/glines.schemas.in.h:12
+#: same-gnome/same-gnome.schemas.in.h:9
+msgid "The width of the main window."
+msgstr "Pagrindinio lango plotis."
+
+#: aisleriot/aisleriot.schemas.in.h:10 blackjack/data/blackjack.schemas.in.h:8
+msgid "Theme file name"
+msgstr "Temos bylos vardas"
+
+#: aisleriot/aisleriot.schemas.in.h:11
+#: blackjack/data/blackjack.schemas.in.h:11
+msgid "Whether or not to show the toolbar"
+msgstr "Ar rodyti įrankių juostą"
+
+#: aisleriot/aisleriot.schemas.in.h:12
+#: blackjack/data/blackjack.schemas.in.h:12
+msgid "Whether or not to show the toolbar."
+msgstr "Ar rodyti įrankių juostą."
+
+#: aisleriot/aisleriot.schemas.in.h:13 glines/glines.schemas.in.h:15
+msgid "Window height"
+msgstr "Lango aukštis"
+
+#: aisleriot/aisleriot.schemas.in.h:14 glines/glines.schemas.in.h:16
+msgid "Window width"
+msgstr "Lango plotis"
+
+#: aisleriot/cscmi.c:476
+#, c-format
+msgid ""
+"A scheme exception occured and we were unable to create a temporary file to "
+"report it:\n"
+"\n"
+"%s"
+msgstr ""
+"Įvyko schemos išimtis, todėl nepavyko sukurti laikinos bylos pranešti apie "
+"tai:\n"
+"\n"
+"%s"
+
+#: aisleriot/dialog.c:45
+msgid "Congratulations."
+msgstr "Sveikinu, Jūs laimėjote!"
+
+#: aisleriot/dialog.c:46
+msgid "You have won!!!"
+msgstr "Jūs laimėjote!!!"
+
+#: aisleriot/dialog.c:48 mahjongg/mahjongg.c:721
+msgid "There are no more moves."
+msgstr "Nebėra galimų ėjimų."
+
+#: aisleriot/dialog.c:64 same-gnome/ui.c:168 same-gnome/ui.c:187
+msgid "New Game"
+msgstr "Naujas žaidimas"
+
+#: aisleriot/dialog.c:164
+msgid "Select Game"
+msgstr "Pasirinkite žaidimą"
+
+#. Rules Tab
+#: aisleriot/dialog.c:179 blackjack/src/dialog.cpp:268
+msgid "Rules"
+msgstr "Taisyklės"
+
+#: aisleriot/dialog.c:257
+msgid ""
+"The game is over.\n"
+"No hints are available"
+msgstr ""
+"Žaidimas baigėsi.\n"
+"Nebeturiu ką patarti"
+
+#: aisleriot/dialog.c:263
+msgid "This game does not have hint support yet."
+msgstr "Šis žaidimas kol kas neturi patarimų palaikymo."
+
+#: aisleriot/dialog.c:275 aisleriot/dialog.c:281
+#, c-format
+msgid "Move %s onto %s."
+msgstr "Perkelkite %s į %s."
+
+#: aisleriot/dialog.c:287
+#, c-format
+msgid "Move %s %s."
+msgstr "Perkelkite %s %s."
+
+#: aisleriot/dialog.c:288
+msgid ""
+"This game uses a deprecated hint method (case 3).\n"
+"Please file a bug at http://bugzilla.gnome.org including this message and\n"
+"the name of the game you where playing (look in the title bar if you \n"
+"aren't sure)."
+msgstr ""
+"Šis žaidimas naudoja pasenusį patarimų metoda (trečias atvejis).\n"
+"Užpildykite klaidos pranešimą tarp http://bugzilla.gnome.org nurodydami šį "
+"klaidos pranešimą bei\n"
+"Jūsų žaidžiamo žaidimo pavadinimą (jei nesate tikri, jį galite pamatyti "
+"lango \n"
+"antraštėje)."
+
+#: aisleriot/dialog.c:293
+#, c-format
+msgid "You are searching for a %s."
+msgstr "Jūs ieškote %s."
+
+#: aisleriot/dialog.c:297
+msgid "This game is unable to provide a hint."
+msgstr "Šis žaidimas negali duoti patarimų."
+
+#: aisleriot/dialog.c:348
+msgid "AisleRiot Cards"
+msgstr "AisleRiot kortos"
+
+#: aisleriot/freecell.desktop.in.h:1
+msgid "FreeCell Solitaire"
+msgstr "FreeCell pasjansas"
+
+#: aisleriot/freecell.desktop.in.h:2
+msgid "Play the popular FreeCell card game"
+msgstr "Žaiskite populiarųjį FreeCell kortų žaidimą"
+
+#: aisleriot/menu.c:94 gnome-stones/main.c:1087 gnomine/gnomine.c:378
+#: mahjongg/mahjongg.c:986
+msgid "Main game:"
+msgstr "Pagrindinis žaidimas:"
+
+#: aisleriot/menu.c:100
+msgid "Card games:"
+msgstr "Kortų žaidimai:"
+
+#. Translator credits
+#: aisleriot/menu.c:115 blackjack/src/menu.cpp:157 gataxx/gataxx.c:372
+#: glines/glines.c:1093 gnect/src/main.c:821 gnibbles/main.c:184
+#: gnobots2/menu.c:224 gnome-stones/main.c:1098 gnometris/tetris.cpp:1431
+#: gnomine/gnomine.c:398 gnotravex/gnotravex.c:1486 gnotski/gnotski.c:1586
+#: gtali/gyahtzee.c:455 iagno/gnothello.c:369 mahjongg/mahjongg.c:1010
+#: same-gnome/ui.c:122
+msgid "translator-credits"
+msgstr ""
+"Paskutinis vertėjas:\n"
+"Žygimantas Beručka <uid0@akl.lt>\n"
+"\n"
+"Ankstesnieji vertėjai:\n"
+"Tomas Kuliavas <tokul@users.sf.net>,\n"
+"Gediminas Paulauskas <menesis@chatsubo.lt>"
+
+#: aisleriot/menu.c:136
+msgid "AisleRiot"
+msgstr "AisleRiot"
+
+#: aisleriot/menu.c:139
+msgid ""
+"AisleRiot provides a rule-based solitaire card engine that allows many "
+"different games to be played."
+msgstr ""
+"AisleRiot pateikia taisyklėmis paremtą pasjanso kortų variklį, kuris leidžia "
+"žaisti daug skirtingų žaidimų."
+
+#: aisleriot/menu.c:212 blackjack/src/blackjack.cpp:306 gnect/src/prefs.c:391
+#: gnibbles/preferences.c:213 gnome-stones/preferences.c:744
+#: gnometris/tetris.cpp:775 gnotski/gnotski.c:652 same-gnome/ui.c:429
+msgid "_Game"
+msgstr "Ž_aidimas"
+
+#: aisleriot/menu.c:213 same-gnome/ui.c:430
+msgid "_View"
+msgstr "_Vaizdas"
+
+#: aisleriot/menu.c:214 blackjack/src/blackjack.cpp:313
+msgid "_Control"
+msgstr "V_aldymas"
+
+#: aisleriot/menu.c:215 blackjack/src/blackjack.cpp:320 gnotski/gnotski.c:653
+#: same-gnome/ui.c:432
+msgid "_Help"
+msgstr "_Pagalba"
+
+#: aisleriot/menu.c:217 same-gnome/ui.c:434
+msgid "_New Game"
+msgstr "_Naujas žaidimas"
+
+#: aisleriot/menu.c:218
+msgid "_Restart Game"
+msgstr "Žai_sti iš naujo"
+
+#: aisleriot/menu.c:219
+msgid "_Select Game..."
+msgstr "_Pasirinkti žaidimą.."
+
+#: aisleriot/menu.c:220
+msgid "S_tatistics..."
+msgstr "S_tatistika..."
+
+#: aisleriot/menu.c:223
+msgid "_Cards..."
+msgstr "_Kortos..."
+
+#: aisleriot/menu.c:225 same-gnome/ui.c:436
+msgid "_Undo Move"
+msgstr "_Atšaukti ėjimą"
+
+#: aisleriot/menu.c:226 same-gnome/ui.c:437
+msgid "_Redo Move"
+msgstr "A_tstatyti ėjimą"
+
+#: aisleriot/menu.c:227 blackjack/src/blackjack.cpp:309 gnotski/gnotski.c:665
+msgid "_Hint"
+msgstr "Pata_rimas"
+
+#: aisleriot/menu.c:230 blackjack/src/blackjack.cpp:321 same-gnome/ui.c:442
+msgid "_Contents"
+msgstr "_Turinys"
+
+#: aisleriot/menu.c:237 blackjack/src/blackjack.cpp:326 gnect/src/main.c:1194
+#: mahjongg/mahjongg.c:144
+msgid "_Toolbar"
+msgstr "Įrankių _juosta"
+
+#: aisleriot/menu.c:238
+msgid "_Click to Move"
+msgstr "_Norint perkelti reikia spragtelti"
+
+#: aisleriot/rules/agnes.scm.h:1 aisleriot/rules/canfield.scm.h:1
+#: aisleriot/rules/chessboard.scm.h:1 aisleriot/rules/eagle_wing.scm.h:1
+#: aisleriot/rules/glenwood.scm.h:1 aisleriot/rules/kansas.scm.h:1
+msgid "Base Card: "
+msgstr "Pagrindinė korta: "
+
+#: aisleriot/rules/agnes.scm.h:2 aisleriot/rules/canfield.scm.h:2
+#: aisleriot/rules/chessboard.scm.h:2 aisleriot/rules/eagle_wing.scm.h:2
+#: aisleriot/rules/glenwood.scm.h:2 aisleriot/rules/kansas.scm.h:2
+#: aisleriot/rules/lady_jane.scm.h:2 aisleriot/rules/royal_east.scm.h:2
+msgid "Base Card: Ace"
+msgstr "Pagrindinė korta: Tūzas"
+
+#: aisleriot/rules/agnes.scm.h:3 aisleriot/rules/canfield.scm.h:3
+#: aisleriot/rules/chessboard.scm.h:3 aisleriot/rules/eagle_wing.scm.h:3
+#: aisleriot/rules/glenwood.scm.h:3 aisleriot/rules/kansas.scm.h:3
+#: aisleriot/rules/lady_jane.scm.h:3 aisleriot/rules/royal_east.scm.h:3
+msgid "Base Card: Jack"
+msgstr "Pagrindinė korta: Valetas"
+
+#: aisleriot/rules/agnes.scm.h:4 aisleriot/rules/canfield.scm.h:4
+#: aisleriot/rules/chessboard.scm.h:4 aisleriot/rules/eagle_wing.scm.h:4
+#: aisleriot/rules/glenwood.scm.h:4 aisleriot/rules/kansas.scm.h:4
+#: aisleriot/rules/lady_jane.scm.h:4 aisleriot/rules/royal_east.scm.h:4
+msgid "Base Card: King"
+msgstr "Pagrindinė korta: Karalius"
+
+#: aisleriot/rules/agnes.scm.h:5 aisleriot/rules/canfield.scm.h:5
+#: aisleriot/rules/chessboard.scm.h:5 aisleriot/rules/eagle_wing.scm.h:5
+#: aisleriot/rules/glenwood.scm.h:5 aisleriot/rules/kansas.scm.h:5
+#: aisleriot/rules/lady_jane.scm.h:5 aisleriot/rules/royal_east.scm.h:5
+msgid "Base Card: Queen"
+msgstr "Pagrindinė korta: Dama"
+
+#: aisleriot/rules/agnes.scm.h:6 aisleriot/rules/easthaven.scm.h:1
+#: aisleriot/rules/labyrinth.scm.h:1 aisleriot/rules/monte_carlo.scm.h:1
+#: aisleriot/rules/spiderette.scm.h:1 aisleriot/rules/valentine.scm.h:1
+#: aisleriot/rules/will_o_the_wisp.scm.h:1
+msgid "Deal more cards"
+msgstr "Išdalinti daugiau kortų"
+
+#: aisleriot/rules/agnes.scm.h:7 aisleriot/rules/auld_lang_syne.scm.h:2
+#: aisleriot/rules/block_ten.scm.h:1 aisleriot/rules/bristol.scm.h:2
+#: aisleriot/rules/camelot.scm.h:2 aisleriot/rules/canfield.scm.h:10
+#: aisleriot/rules/cover.scm.h:1 aisleriot/rules/doublets.scm.h:2
+#: aisleriot/rules/eagle_wing.scm.h:11 aisleriot/rules/easthaven.scm.h:3
+#: aisleriot/rules/elevator.scm.h:2 aisleriot/rules/escalator.scm.h:2
+#: aisleriot/rules/first_law.scm.h:17 aisleriot/rules/fortunes.scm.h:4
+#: aisleriot/rules/glenwood.scm.h:11 aisleriot/rules/golf.scm.h:2
+#: aisleriot/rules/gypsy.scm.h:3 aisleriot/rules/helsinki.scm.h:1
+#: aisleriot/rules/hopscotch.scm.h:3 aisleriot/rules/jamestown.scm.h:1
+#: aisleriot/rules/jumbo.scm.h:4 aisleriot/rules/kansas.scm.h:8
+#: aisleriot/rules/klondike.scm.h:4 aisleriot/rules/labyrinth.scm.h:2
+#: aisleriot/rules/lady_jane.scm.h:7 aisleriot/rules/monte_carlo.scm.h:2
+#: aisleriot/rules/neighbor.scm.h:1 aisleriot/rules/osmosis.scm.h:3
+#: aisleriot/rules/peek.scm.h:3 aisleriot/rules/quatorze.scm.h:1
+#: aisleriot/rules/royal_east.scm.h:7 aisleriot/rules/scuffle.scm.h:4
+#: aisleriot/rules/sir_tommy.scm.h:3 aisleriot/rules/spider.scm.h:4
+#: aisleriot/rules/spider_one_suit.scm.h:4
+#: aisleriot/rules/spider_two_suit.scm.h:4 aisleriot/rules/spiderette.scm.h:3
+#: aisleriot/rules/straight_up.scm.h:5 aisleriot/rules/thieves.scm.h:2
+#: aisleriot/rules/thirteen.scm.h:2 aisleriot/rules/thumb_and_pouch.scm.h:4
+#: aisleriot/rules/treize.scm.h:2 aisleriot/rules/union_square.scm.h:2
+#: aisleriot/rules/westhaven.scm.h:2 aisleriot/rules/whitehead.scm.h:3
+#: aisleriot/rules/will_o_the_wisp.scm.h:3 aisleriot/rules/yield.scm.h:2
+#: aisleriot/rules/zebra.scm.h:4
+msgid "Stock left:"
+msgstr "Malkoje liko:"
+
+#: aisleriot/rules/agnes.scm.h:8 aisleriot/rules/lady_jane.scm.h:8
+msgid "Stock left: 0"
+msgstr "Malkoje liko: 0"
+
+#: aisleriot/rules/agnes.scm.h:9 aisleriot/rules/bakers_dozen.scm.h:1
+#: aisleriot/rules/beleaguered_castle.scm.h:1
+#: aisleriot/rules/canfield.scm.h:11 aisleriot/rules/jumbo.scm.h:5
+#: aisleriot/rules/king_albert.scm.h:1 aisleriot/rules/lady_jane.scm.h:9
+#: aisleriot/rules/streets_and_alleys.scm.h:1
+msgid "Try rearranging the cards"
+msgstr "Bandykite pertvarkyti kortas"
+
+#: aisleriot/rules/agnes.scm.h:10
+msgid "an empty foundation pile"
+msgstr "tuščia fondo krūvelė"
+
+#: aisleriot/rules/auld_lang_syne.scm.h:1 aisleriot/rules/bristol.scm.h:1
+#: aisleriot/rules/first_law.scm.h:1 aisleriot/rules/fortunes.scm.h:2
+#: aisleriot/rules/lady_jane.scm.h:6 aisleriot/rules/scuffle.scm.h:1
+#: aisleriot/rules/spider.scm.h:1 aisleriot/rules/spider_one_suit.scm.h:1
+#: aisleriot/rules/spider_two_suit.scm.h:1
+#: aisleriot/rules/thumb_and_pouch.scm.h:1 aisleriot/rules/zebra.scm.h:1
+msgid "Deal another round"
+msgstr "Išdalink kitą raundą"
+
+#: aisleriot/rules/bakers_dozen.scm.h:2 aisleriot/rules/jumbo.scm.h:6
+#: aisleriot/rules/king_albert.scm.h:2
+msgid "an empty foundation"
+msgstr "tuščias fondas"
+
+#: aisleriot/rules/bakers_game.scm.h:1 aisleriot/rules/eight_off.scm.h:1
+#: aisleriot/rules/seahaven.scm.h:1
+msgid "Move something on to an empty reserve"
+msgstr "Padėkite ką nors į tuščią rezervinį lauką"
+
+#: aisleriot/rules/bakers_game.scm.h:2 aisleriot/rules/chessboard.scm.h:8
+#: aisleriot/rules/easthaven.scm.h:4 aisleriot/rules/eight_off.scm.h:2
+#: aisleriot/rules/fortress.scm.h:2 aisleriot/rules/gypsy.scm.h:4
+#: aisleriot/rules/kansas.scm.h:9 aisleriot/rules/seahaven.scm.h:2
+#: aisleriot/rules/streets_and_alleys.scm.h:2
+#: aisleriot/rules/westhaven.scm.h:3 aisleriot/rules/whitehead.scm.h:4
+#: aisleriot/rules/yukon.scm.h:1
+msgid "an empty Foundation"
+msgstr "tuščią fondą"
+
+#: aisleriot/rules/bakers_game.scm.h:3 aisleriot/rules/eight_off.scm.h:3
+#: aisleriot/rules/seahaven.scm.h:3
+msgid "an empty Tableau"
+msgstr "tuščią krūvelę ant stalo"
+
+#: aisleriot/rules/bristol.scm.h:3 aisleriot/rules/lady_jane.scm.h:10
+#: aisleriot/rules/royal_east.scm.h:8 aisleriot/rules/thumb_and_pouch.scm.h:5
+msgid "an empty Foundation pile"
+msgstr "tuščią fondo krūvelę"
+
+#: aisleriot/rules/camelot.scm.h:1 aisleriot/rules/canfield.scm.h:6
+#: aisleriot/rules/glenwood.scm.h:6 aisleriot/rules/klondike.scm.h:1
+#: aisleriot/rules/osmosis.scm.h:1 aisleriot/rules/peek.scm.h:1
+#: aisleriot/rules/plait.scm.h:1 aisleriot/rules/straight_up.scm.h:1
+msgid "Deal a new card from the deck"
+msgstr "Imkite iš kaladės naują kortą"
+
+#: aisleriot/rules/camelot.scm.h:3
+msgid "an empty bottom slot"
+msgstr "tuščią apatinę skylę"
+
+#: aisleriot/rules/camelot.scm.h:4
+msgid "an empty corner slot"
+msgstr "tuščią kampinę skylę"
+
+#: aisleriot/rules/camelot.scm.h:5
+msgid "an empty left slot"
+msgstr "tuščią kairiąją skylę"
+
+#: aisleriot/rules/camelot.scm.h:6
+msgid "an empty right slot"
+msgstr "tuščią dešiniąją skylę"
+
+#: aisleriot/rules/camelot.scm.h:7 aisleriot/rules/diamond_mine.scm.h:1
+#: aisleriot/rules/klondike.scm.h:7 aisleriot/rules/odessa.scm.h:1
+#: aisleriot/rules/osmosis.scm.h:4 aisleriot/rules/peek.scm.h:4
+#: aisleriot/rules/pileon.scm.h:1 aisleriot/rules/scorpion.scm.h:2
+#: aisleriot/rules/ten_across.scm.h:4 aisleriot/rules/union_square.scm.h:3
+#: aisleriot/rules/yukon.scm.h:2
+msgid "an empty slot"
+msgstr "tuščią skylę"
+
+#: aisleriot/rules/camelot.scm.h:8
+msgid "an empty top slot"
+msgstr "tuščią viršutinę skylę"
+
+#: aisleriot/rules/camelot.scm.h:9 aisleriot/rules/helsinki.scm.h:2
+#: aisleriot/rules/neighbor.scm.h:2 aisleriot/rules/thirteen.scm.h:3
+#: aisleriot/rules/treize.scm.h:3 aisleriot/rules/yield.scm.h:3
+msgid "itself"
+msgstr "pačios"
+
+#: aisleriot/rules/canfield.scm.h:7 aisleriot/rules/eagle_wing.scm.h:7
+#: aisleriot/rules/glenwood.scm.h:8 aisleriot/rules/plait.scm.h:2
+#: aisleriot/rules/straight_up.scm.h:2 aisleriot/rules/thumb_and_pouch.scm.h:2
+#: aisleriot/rules/zebra.scm.h:2
+msgid "Move waste back to stock"
+msgstr "Perkelk atliekas atgal į malką"
+
+#: aisleriot/rules/canfield.scm.h:8 aisleriot/rules/doublets.scm.h:1
+#: aisleriot/rules/eagle_wing.scm.h:9 aisleriot/rules/glenwood.scm.h:9
+#: aisleriot/rules/jumbo.scm.h:3 aisleriot/rules/klondike.scm.h:3
+#: aisleriot/rules/osmosis.scm.h:2 aisleriot/rules/peek.scm.h:2
+#: aisleriot/rules/scuffle.scm.h:2 aisleriot/rules/straight_up.scm.h:3
+#: aisleriot/rules/thumb_and_pouch.scm.h:3 aisleriot/rules/zebra.scm.h:3
+msgid "Redeals left:"
+msgstr "Pervertimų liko:  "
+
+#: aisleriot/rules/canfield.scm.h:9 aisleriot/rules/eagle_wing.scm.h:10
+#: aisleriot/rules/kansas.scm.h:7 aisleriot/rules/straight_up.scm.h:4
+msgid "Reserve left:"
+msgstr "Atsargoje liko:  "
+
+#: aisleriot/rules/canfield.scm.h:12 aisleriot/rules/glenwood.scm.h:12
+msgid "empty slot on foundation"
+msgstr "tuščią skylę fonde"
+
+#: aisleriot/rules/canfield.scm.h:13
+msgid "empty space on tableau"
+msgstr "tuščią vietą ant stalo"
+
+#: aisleriot/rules/chessboard.scm.h:6
+msgid "Move a card to the Foundation"
+msgstr "Perkelkite kortą į fondą"
+
+#: aisleriot/rules/chessboard.scm.h:7 aisleriot/rules/fortress.scm.h:1
+msgid "Move something into the empty Tableau slot"
+msgstr "Padėkite ką nors į tuščią skylę"
+
+#: aisleriot/rules/clock.scm.h:1
+msgid "Consistency is key"
+msgstr "Vieningumas yra raktas"
+
+#: aisleriot/rules/clock.scm.h:2
+msgid "Fishing wire makes bad dental floss"
+msgstr "Valas netinka dantenoms valytis"
+
+#: aisleriot/rules/clock.scm.h:3
+msgid "Have you read the help file?"
+msgstr "Ar perskaitei pagalbos bylą?"
+
+#: aisleriot/rules/clock.scm.h:4
+msgid "I could sure use a backrub right about now..."
+msgstr "Man dabar tikrai preverstų plaušinė..."
+
+#: aisleriot/rules/clock.scm.h:5
+msgid "If you're ever lost and alone in the woods, hug a tree"
+msgstr "Jei kada nors pasiklysi ir būsi vienišas miške, apsikabink medį"
+
+#: aisleriot/rules/clock.scm.h:6
+msgid ""
+"Just because a crosswalk looks like a hopscotch board doesn't mean it is one"
+msgstr ""
+"Tai, kad kryžkelė panaši į „klasių“ brėžinį, nereiškia, kad joje gali žaisti"
+
+#: aisleriot/rules/clock.scm.h:7
+msgid "Look both ways before you cross the street"
+msgstr "Pasižiūrėk į abi puses prieš pereidamas gatvę"
+
+#: aisleriot/rules/clock.scm.h:8
+msgid "Monitors won't give you Vitamin D -- but sunlight will..."
+msgstr "Vaizduoklis tau neduos vitamino E -- bet saulės šviesa duos..."
+
+#: aisleriot/rules/clock.scm.h:9
+msgid "Never blow in a dog's ear"
+msgstr "Niekada nepūsk į šuns ausį"
+
+#: aisleriot/rules/clock.scm.h:10
+msgid "Odessa is a better game.  Really."
+msgstr "Odessa yra geresnis žaidimas.  Tikrai."
+
+#: aisleriot/rules/clock.scm.h:11
+msgid "Tourniquets are not recommended unless in the direst emergency"
+msgstr "Turniketų geriau nenaudoti, nebent baisiausiame pavojuje"
+
+#: aisleriot/rules/clock.scm.h:12
+msgid "When without a stapler, a staple and a ruler will work"
+msgstr "Jei neturi susegiklio, pabandyk sąsagą įsegti liniuote"
+
+#: aisleriot/rules/diamond_mine.scm.h:2
+msgid "the foundation pile"
+msgstr "fondo krūvelė"
+
+#: aisleriot/rules/eagle_wing.scm.h:6 aisleriot/rules/elevator.scm.h:1
+#: aisleriot/rules/escalator.scm.h:1 aisleriot/rules/royal_east.scm.h:6
+#: aisleriot/rules/thirteen.scm.h:1 aisleriot/rules/treize.scm.h:1
+#: aisleriot/rules/union_square.scm.h:1 aisleriot/rules/westhaven.scm.h:1
+#: aisleriot/rules/yield.scm.h:1
+msgid "Deal a card"
+msgstr "Imk kortą"
+
+#: aisleriot/rules/eagle_wing.scm.h:8
+msgid "Move ~a to an empty foundation"
+msgstr "Patraukite ~a į tuščią fondą"
+
+#: aisleriot/rules/eagle_wing.scm.h:12
+msgid "an empty slot on tableau"
+msgstr "tuščią skylę ant stalo"
+
+#: aisleriot/rules/easthaven.scm.h:2
+msgid "Move a King on to the empty Tableau slot"
+msgstr "Patraukite Karalių į tuščią skylę ant stalo"
+
+#: aisleriot/rules/first_law.scm.h:2
+msgid "I'm not sure"
+msgstr "Aš nesu tikras"
+
+#: aisleriot/rules/first_law.scm.h:3
+msgid "Remove the aces"
+msgstr "Pašalink tūzus"
+
+#: aisleriot/rules/first_law.scm.h:4
+msgid "Remove the eights"
+msgstr "Pašalink aštuonakes"
+
+#: aisleriot/rules/first_law.scm.h:5
+msgid "Remove the fives"
+msgstr "Pašalink penkiakes"
+
+#: aisleriot/rules/first_law.scm.h:6
+msgid "Remove the fours"
+msgstr "Pašalink keturakes"
+
+#: aisleriot/rules/first_law.scm.h:7
+msgid "Remove the jacks"
+msgstr "Pašalink valetus"
+
+#: aisleriot/rules/first_law.scm.h:8
+msgid "Remove the kings"
+msgstr "Pašalink karalius"
+
+#: aisleriot/rules/first_law.scm.h:9
+msgid "Remove the nines"
+msgstr "Pašalink devynakes"
+
+#: aisleriot/rules/first_law.scm.h:10
+msgid "Remove the queens"
+msgstr "Pašalink damas"
+
+#: aisleriot/rules/first_law.scm.h:11
+msgid "Remove the sevens"
+msgstr "Pašalink septynakes"
+
+#: aisleriot/rules/first_law.scm.h:12
+msgid "Remove the sixes"
+msgstr "Pašalink šešiakes"
+
+#: aisleriot/rules/first_law.scm.h:13
+msgid "Remove the tens"
+msgstr "Pašalink dešimtakes"
+
+#: aisleriot/rules/first_law.scm.h:14
+msgid "Remove the threes"
+msgstr "Pašalink triakes"
+
+#: aisleriot/rules/first_law.scm.h:15
+msgid "Remove the twos"
+msgstr "Pašalink dviakes"
+
+#: aisleriot/rules/first_law.scm.h:16
+msgid "Return cards to Stock"
+msgstr "Sugrąžinkite kortas į malką"
+
+#: aisleriot/rules/fortunes.scm.h:1
+msgid "Consider moving something into an empty slot"
+msgstr "Sugalvokite, ką padėti į tuščią skylę"
+
+#: aisleriot/rules/fortunes.scm.h:3
+msgid "Move ~a off the board"
+msgstr "Patraukite ~a iš lentos"
+
+#: aisleriot/rules/freecell.scm.h:1
+msgid "No moves available"
+msgstr "Ėjimų nebėra"
+
+#: aisleriot/rules/freecell.scm.h:2
+msgid "an empty reserve"
+msgstr "tuščias rezervas"
+
+#: aisleriot/rules/freecell.scm.h:3
+msgid "an open tableau"
+msgstr "atviras stalas"
+
+#: aisleriot/rules/freecell.scm.h:4
+msgid "game has no solution"
+msgstr "žaidimas neišspręndžiamas"
+
+#: aisleriot/rules/freecell.scm.h:5
+msgid "the foundation"
+msgstr "fondas"
+
+#: aisleriot/rules/glenwood.scm.h:7
+msgid "Move a card from the reserve on to the empty tableau slot"
+msgstr "Perkelkite iš rezervo kortą, skirtą tuščiai skylei stale"
+
+#: aisleriot/rules/glenwood.scm.h:10
+msgid "Select a card from the reserve for first foundation pile"
+msgstr "Pasirinkite iš rezervo kortą, skirtą pirmai fondo krūvelei"
+
+#: aisleriot/rules/glenwood.scm.h:13
+msgid "on to the empty tableau slot"
+msgstr "į tuščią skylę ant stalo"
+
+#: aisleriot/rules/golf.scm.h:1 aisleriot/rules/hopscotch.scm.h:1
+#: aisleriot/rules/jumbo.scm.h:1 aisleriot/rules/kansas.scm.h:6
+#: aisleriot/rules/sir_tommy.scm.h:1 aisleriot/rules/whitehead.scm.h:1
+msgid "Deal another card"
+msgstr "Imk kitą kortą"
+
+#: aisleriot/rules/gypsy.scm.h:1
+msgid "Deal another hand"
+msgstr "Imk kitą kortą"
+
+#: aisleriot/rules/gypsy.scm.h:2
+msgid "Move a card or build of cards on to the empty slot"
+msgstr "Perkelkite kortą arba kortų rinkinį ant tuščios skylės stale"
+
+#: aisleriot/rules/hopscotch.scm.h:2
+msgid "Move card from Waste"
+msgstr "Perkelk kortą iš atliekų"
+
+#: aisleriot/rules/jumbo.scm.h:2
+msgid "Move waste to stock"
+msgstr "Perkelkite atliekas atgal į malką"
+
+#: aisleriot/rules/jumbo.scm.h:7 aisleriot/rules/king_albert.scm.h:3
+msgid "an empty tableau slot"
+msgstr "tuščia skylė ant stalo"
+
+#: aisleriot/rules/kansas.scm.h:10 aisleriot/rules/lady_jane.scm.h:11
+#: aisleriot/rules/straight_up.scm.h:6
+msgid "an empty Tableau slot"
+msgstr "tuščią skylę ant stalo"
+
+#: aisleriot/rules/klondike.scm.h:2
+msgid "No hint available right now"
+msgstr "Šiuo metu negalima niekaip patarti"
+
+#: aisleriot/rules/klondike.scm.h:5
+msgid "Three card deals"
+msgstr "Traukiama po tris kortas"
+
+#: aisleriot/rules/klondike.scm.h:6
+msgid "Try moving cards down from the foundation"
+msgstr "Bandyk kortas iš fondo nukelti žemyn"
+
+#: aisleriot/rules/lady_jane.scm.h:1 aisleriot/rules/royal_east.scm.h:1
+msgid "Base Card:"
+msgstr "Pagrindinė korta:  "
+
+#: aisleriot/rules/maze.scm.h:1
+msgid ""
+"Aim to place the suits in the order which fits the current layout most "
+"naturally."
+msgstr ""
+"Išdėstykite rinkinius tvarka, kuri yra labiausiai tinkama dabartiniame kortų "
+"išdėstyme."
+
+#: aisleriot/rules/pileon.scm.h:2
+msgid "something"
+msgstr "ką nors"
+
+#: aisleriot/rules/plait.scm.h:3
+msgid "Move ~a from the stock to an empty edge or tableau slot"
+msgstr "Perkelkite ~a iš rezervo į tuščią kraštą arba vietą stale"
+
+#: aisleriot/rules/plait.scm.h:4
+msgid "Move ~a to an empty field"
+msgstr "Perkelkite ~a į tuščią lauką"
+
+#: aisleriot/rules/poker.scm.h:1
+msgid "Place cards on to the Tableau to form poker hands"
+msgstr "Sudėkite kortas ant stalo suformuodami pokerio rinkinius"
+
+#: aisleriot/rules/royal_east.scm.h:9 aisleriot/rules/thumb_and_pouch.scm.h:6
+#: aisleriot/rules/westhaven.scm.h:4
+msgid "an empty Tableau pile"
+msgstr "tuščią krūvelę ant stalo"
+
+#: aisleriot/rules/scorpion.scm.h:1
+msgid "Deal the cards"
+msgstr "Išdalinti kortas"
+
+#: aisleriot/rules/scuffle.scm.h:3
+msgid "Reshuffle cards"
+msgstr "Išmaišyti kortas"
+
+#: aisleriot/rules/sir_tommy.scm.h:2
+msgid "Move waste on to a reserve slot"
+msgstr "Perkelkite atliekas atgal į malką"
+
+#: aisleriot/rules/sir_tommy.scm.h:4
+msgid "empty foundation"
+msgstr "tuščias fondas"
+
+#: aisleriot/rules/spider.scm.h:2 aisleriot/rules/spider_one_suit.scm.h:2
+#: aisleriot/rules/spider_two_suit.scm.h:2
+msgid "Place something on empty slot"
+msgstr "Padėk ką nors į tuščią skylę"
+
+#: aisleriot/rules/spider.scm.h:3 aisleriot/rules/spider_one_suit.scm.h:3
+#: aisleriot/rules/spider_two_suit.scm.h:3
+msgid "Please fill in empty pile first."
+msgstr "Pirmiausia užpildyk tuščią krūvelę."
+
+#: aisleriot/rules/spider.scm.h:5 aisleriot/rules/spider_one_suit.scm.h:5
+#: aisleriot/rules/spider_two_suit.scm.h:5
+msgid "Try moving card piles around"
+msgstr "Pabandykite perstumdyti kortas"
+
+#: aisleriot/rules/spiderette.scm.h:2 aisleriot/rules/will_o_the_wisp.scm.h:2
+msgid "Place something on to the empty Tableau slot"
+msgstr "Padėkite ką nors į tuščią skylę"
+
+#: aisleriot/rules/ten_across.scm.h:1
+msgid "Allow temporary spots use"
+msgstr "Leisti naudoti laikinus laukus"
+
+#: aisleriot/rules/ten_across.scm.h:2
+msgid "Move a card to an empty temporary slot"
+msgstr "Perkelkite kortą į laikiną lauką"
+
+#: aisleriot/rules/ten_across.scm.h:3
+msgid "No hint available"
+msgstr "Patarimų nėra"
+
+#: aisleriot/rules/ten_across.scm.h:5
+msgid "and all cards below it"
+msgstr "ir visas kortas, esančias po ja"
+
+#: aisleriot/rules/ten_across.scm.h:6
+msgid "empty slot(s)"
+msgstr "tuščia skylė"
+
+#: aisleriot/rules/thieves.scm.h:1
+msgid "Deal a card from the deck"
+msgstr "Imk kortą iš kaladės"
+
+#: aisleriot/rules/union_square.scm.h:4
+msgid "appropriate Foundation pile"
+msgstr "atitinkamą fondo krūvelę"
+
+#: aisleriot/rules/whitehead.scm.h:2
+msgid "Move a build of cards on to the empty Tableau slot"
+msgstr "Perkelkite kortų rinkinį į tuščią stalo skylę"
+
+#: aisleriot/rules/zebra.scm.h:5
+msgid "the appropriate Foundation pile"
+msgstr "atitinkamą fondo krūvelę"
+
+#: aisleriot/sol.c:136
+#, c-format
+msgid "AisleRiot: %s"
+msgstr "AisleRiot: %s"
+
+#: aisleriot/sol.c:163
+#, c-format
+msgid ""
+"Aisleriot can't load the file: \n"
+"%s\n"
+"\n"
+"Please check your Aisleriot installation"
+msgstr ""
+"AisleRiot nepavyko įkelti bylos: \n"
+"%s\n"
+"\n"
+"Patikrinkite AisleRiot instaliacija"
+
+#: aisleriot/sol.c:377
+msgid "Aisleriot"
+msgstr "AisleRiot"
+
+#: aisleriot/sol.c:410 glines/glines.c:1700 gnobots2/statusbar.c:65
+#: gnome-stones/status.c:71 gnometris/scoreframe.cpp:58 gnomine/gnomine.c:387
+msgid "Score:"
+msgstr "Taškai:"
+
+#: aisleriot/sol.c:414 gnomine/gnomine.c:944 gnotravex/gnotravex.c:1019
+#: mahjongg/mahjongg.c:1491
+msgid "Time:"
+msgstr "Laikas:"
+
+#: aisleriot/sol.c:463
+msgid "Variation on game rules"
+msgstr "Žaidimo taisyklių variantas"
+
+#: aisleriot/sol.c:464 gnobots2/gnobots.c:61 gnobots2/gnobots.c:63
+#: same-gnome/same-gnome.c:123 same-gnome/same-gnome.c:125
+msgid "NAME"
+msgstr "VARDAS"
+
+#: aisleriot/sol.desktop.in.h:1
+msgid "AisleRiot Solitaire"
+msgstr "AisleRiot Pasjansas"
+
+#: aisleriot/sol.desktop.in.h:2
+msgid "Play many different solitaire games"
+msgstr "Žaisti įvairius pasjansų žaidimus"
+
+#: aisleriot/sol.scm.h:1
+msgid "Unknown color"
+msgstr "Nežinoma spalva"
+
+#: aisleriot/sol.scm.h:2
+msgid "Unknown suit"
+msgstr "Nežinoma rūšis"
+
+#: aisleriot/sol.scm.h:3
+msgid "Unknown value"
+msgstr "Nežinoma vertė"
+
+#: aisleriot/sol.scm.h:4
+msgid "ace"
+msgstr "tūzas"
+
+#: aisleriot/sol.scm.h:5
+msgid "black joker"
+msgstr "juodasis jokeris"
+
+#: aisleriot/sol.scm.h:6
+msgid "clubs"
+msgstr "kryžių"
+
+#: aisleriot/sol.scm.h:7
+msgid "diamonds"
+msgstr "būgnų"
+
+#: aisleriot/sol.scm.h:8
+msgid "eight"
+msgstr "aštuonakė"
+
+#: aisleriot/sol.scm.h:9
+msgid "five"
+msgstr "penkiakė"
+
+#: aisleriot/sol.scm.h:10
+msgid "four"
+msgstr "keturakė"
+
+#: aisleriot/sol.scm.h:11
+msgid "hearts"
+msgstr "širdžių"
+
+#: aisleriot/sol.scm.h:12
+msgid "jack"
+msgstr "valetas"
+
+#: aisleriot/sol.scm.h:13
+msgid "king"
+msgstr "karalius"
+
+#: aisleriot/sol.scm.h:14
+msgid "nine"
+msgstr "devynakė"
+
+#: aisleriot/sol.scm.h:15
+msgid "queen"
+msgstr "dama"
+
+#: aisleriot/sol.scm.h:16
+msgid "red joker"
+msgstr "raudonasis jokeris"
+
+#: aisleriot/sol.scm.h:17
+msgid "seven"
+msgstr "septynakė"
+
+#: aisleriot/sol.scm.h:18
+msgid "six"
+msgstr "šešiakė"
+
+#: aisleriot/sol.scm.h:19
+msgid "spades"
+msgstr "vynų"
+
+#: aisleriot/sol.scm.h:20
+msgid "ten"
+msgstr "dešimtakė"
+
+#: aisleriot/sol.scm.h:21
+msgid "the ace of clubs"
+msgstr "kryžių tūzas"
+
+#: aisleriot/sol.scm.h:22
+msgid "the ace of diamonds"
+msgstr "būgnų tūzas"
+
+#: aisleriot/sol.scm.h:23
+msgid "the ace of hearts"
+msgstr "širdžių tūzas"
+
+#: aisleriot/sol.scm.h:24
+msgid "the ace of spades"
+msgstr "vynų tūzas"
+
+#: aisleriot/sol.scm.h:25
+msgid "the eight of clubs"
+msgstr "kryžių aštuonakė"
+
+#: aisleriot/sol.scm.h:26
+msgid "the eight of diamonds"
+msgstr "būgnų aštuonakė"
+
+#: aisleriot/sol.scm.h:27
+msgid "the eight of hearts"
+msgstr "širdžių aštuonakė"
+
+#: aisleriot/sol.scm.h:28
+msgid "the eight of spades"
+msgstr "vynų aštuonakė"
+
+#: aisleriot/sol.scm.h:29
+msgid "the five of clubs"
+msgstr "kryžių penkiakė"
+
+#: aisleriot/sol.scm.h:30
+msgid "the five of diamonds"
+msgstr "būgnų penkiakė"
+
+#: aisleriot/sol.scm.h:31
+msgid "the five of hearts"
+msgstr "širdžių penkiakė"
+
+#: aisleriot/sol.scm.h:32
+msgid "the five of spades"
+msgstr "vynų penkiakė"
+
+#: aisleriot/sol.scm.h:33
+msgid "the four of clubs"
+msgstr "kryžių keturakė"
+
+#: aisleriot/sol.scm.h:34
+msgid "the four of diamonds"
+msgstr "būgnų keturakė"
+
+#: aisleriot/sol.scm.h:35
+msgid "the four of hearts"
+msgstr "širdžių keturakė"
+
+#: aisleriot/sol.scm.h:36
+msgid "the four of spades"
+msgstr "vynų keturakė"
+
+#: aisleriot/sol.scm.h:37
+msgid "the jack of clubs"
+msgstr "kryžių valetas"
+
+#: aisleriot/sol.scm.h:38
+msgid "the jack of diamonds"
+msgstr "būgnų valetas"
+
+#: aisleriot/sol.scm.h:39
+msgid "the jack of hearts"
+msgstr "širdžių valetas"
+
+#: aisleriot/sol.scm.h:40
+msgid "the jack of spades"
+msgstr "vynų valetas"
+
+#: aisleriot/sol.scm.h:41
+msgid "the king of clubs"
+msgstr "kryžių karalius"
+
+#: aisleriot/sol.scm.h:42
+msgid "the king of diamonds"
+msgstr "būgnų karalius"
+
+#: aisleriot/sol.scm.h:43
+msgid "the king of hearts"
+msgstr "širdžių karalius"
+
+#: aisleriot/sol.scm.h:44
+msgid "the king of spades"
+msgstr "vynų karalius"
+
+#: aisleriot/sol.scm.h:45
+msgid "the nine of clubs"
+msgstr "kryžių devynakė"
+
+#: aisleriot/sol.scm.h:46
+msgid "the nine of diamonds"
+msgstr "būgnų devynakė"
+
+#: aisleriot/sol.scm.h:47
+msgid "the nine of hearts"
+msgstr "širdžių devynakė"
+
+#: aisleriot/sol.scm.h:48
+msgid "the nine of spades"
+msgstr "vynų devynakė"
+
+#: aisleriot/sol.scm.h:49
+msgid "the queen of clubs"
+msgstr "kryžių dama"
+
+#: aisleriot/sol.scm.h:50
+msgid "the queen of diamonds"
+msgstr "būgnų dama"
+
+#: aisleriot/sol.scm.h:51
+msgid "the queen of hearts"
+msgstr "širdžių dama"
+
+#: aisleriot/sol.scm.h:52
+msgid "the queen of spades"
+msgstr "vynų dama"
+
+#: aisleriot/sol.scm.h:53
+msgid "the seven of clubs"
+msgstr "kryžių septynakė"
+
+#: aisleriot/sol.scm.h:54
+msgid "the seven of diamonds"
+msgstr "būgnų septynakė"
+
+#: aisleriot/sol.scm.h:55
+msgid "the seven of hearts"
+msgstr "širdžių septynakė"
+
+#: aisleriot/sol.scm.h:56
+msgid "the seven of spades"
+msgstr "vynų septynakė"
+
+#: aisleriot/sol.scm.h:57
+msgid "the six of clubs"
+msgstr "kryžių šešiakė"
+
+#: aisleriot/sol.scm.h:58
+msgid "the six of diamonds"
+msgstr "būgnų šešiakė"
+
+#: aisleriot/sol.scm.h:59
+msgid "the six of hearts"
+msgstr "širdžių šešiakė"
+
+#: aisleriot/sol.scm.h:60
+msgid "the six of spades"
+msgstr "vynų šešiakė"
+
+#: aisleriot/sol.scm.h:61
+msgid "the ten of clubs"
+msgstr "kryžių dešimtakė"
+
+#: aisleriot/sol.scm.h:62
+msgid "the ten of diamonds"
+msgstr "būgnų dešimtakė"
+
+#: aisleriot/sol.scm.h:63
+msgid "the ten of hearts"
+msgstr "širdžių dešimtakė"
+
+#: aisleriot/sol.scm.h:64
+msgid "the ten of spades"
+msgstr "vynų dešimtakė"
+
+#: aisleriot/sol.scm.h:65
+msgid "the three of clubs"
+msgstr "kryžių triakė"
+
+#: aisleriot/sol.scm.h:66
+msgid "the three of diamonds"
+msgstr "būgnų triakė"
+
+#: aisleriot/sol.scm.h:67
+msgid "the three of hearts"
+msgstr "širdžių triakė"
+
+#: aisleriot/sol.scm.h:68
+msgid "the three of spades"
+msgstr "vynų triakė"
+
+#: aisleriot/sol.scm.h:69
+msgid "the two of clubs"
+msgstr "kryžių dviakė"
+
+#: aisleriot/sol.scm.h:70
+msgid "the two of diamonds"
+msgstr "būgnų dviakė"
+
+#: aisleriot/sol.scm.h:71
+msgid "the two of hearts"
+msgstr "širdžių dviakė"
+
+#: aisleriot/sol.scm.h:72
+msgid "the two of spades"
+msgstr "vynų dviakė"
+
+#: aisleriot/sol.scm.h:73
+msgid "the unknown card"
+msgstr "nežinoma korta"
+
+#: aisleriot/sol.scm.h:74
+msgid "three"
+msgstr "triakė"
+
+#: aisleriot/sol.scm.h:75
+msgid "two"
+msgstr "dviakė"
+
+#. For translators: N/A means "Not Applicable", use whatever
+#. * abbreviation you have for a value that has no meaning.
+#: aisleriot/statistics.c:95 aisleriot/statistics.c:104
+#: aisleriot/statistics.c:113
+msgid "N/A"
+msgstr "nėra"
+
+#. Translators: this represents minutes:seconds.
+#: aisleriot/statistics.c:99 aisleriot/statistics.c:108
+#, c-format
+msgid "%d:%02d"
+msgstr "%d:%02d"
+
+#: aisleriot/statistics.glade.h:1
+msgid "<b>Time</b>"
+msgstr "<b>Laikas</b>"
+
+#: aisleriot/statistics.glade.h:2
+msgid "<b>Wins</b>"
+msgstr "<b>Laimėjimai</b>"
+
+#: aisleriot/statistics.glade.h:3
+msgid "Best:"
+msgstr "Geriausias:"
+
+#: aisleriot/statistics.glade.h:4
+msgid "Percentage:"
+msgstr "Procentai:"
+
+#: aisleriot/statistics.glade.h:5
+msgid "Statistics"
+msgstr "Statistika"
+
+#: aisleriot/statistics.glade.h:6
+msgid "Total:"
+msgstr "Viso:"
+
+#: aisleriot/statistics.glade.h:7
+msgid "Wins:"
+msgstr "Laimėjimai:"
+
+#: aisleriot/statistics.glade.h:8
+msgid "Worst:"
+msgstr "Blogiausias:"
+
+#: aisleriot/statistics.glade.h:9
+msgid "_Reset"
+msgstr "_Atstatyti"
+
+#.
+#. * Translatable strings file generated by get_titles.pl.
+#. * Add this file to your project's POTFILES.in.
+#. * DO NOT compile it as part of your application.
+#.
+#: aisleriot/translatable_game_names.h:7
+msgid "Agnes"
+msgstr "Agnes"
+
+#: aisleriot/translatable_game_names.h:8
+msgid "Auld lang syne"
+msgstr "Už mūsų jaunas dieneles"
+
+#: aisleriot/translatable_game_names.h:9
+msgid "Bakers dozen"
+msgstr "Kepėjo dvylika"
+
+#: aisleriot/translatable_game_names.h:10
+msgid "Bakers game"
+msgstr "Kepėjų žaidimas"
+
+#: aisleriot/translatable_game_names.h:11
+msgid "Beleaguered castle"
+msgstr "Beleaguered castle"
+
+#: aisleriot/translatable_game_names.h:12
+msgid "Block ten"
+msgstr "Block ten"
+
+#: aisleriot/translatable_game_names.h:13
+msgid "Bristol"
+msgstr "Bristolis"
+
+#: aisleriot/translatable_game_names.h:14
+msgid "Camelot"
+msgstr "Kamelotas"
+
+#: aisleriot/translatable_game_names.h:15
+msgid "Canfield"
+msgstr "Skardinių laukas"
+
+#: aisleriot/translatable_game_names.h:16
+msgid "Chessboard"
+msgstr "Šachmatų lenta"
+
+#: aisleriot/translatable_game_names.h:17
+msgid "Clock"
+msgstr "Laikrodis"
+
+#: aisleriot/translatable_game_names.h:18
+msgid "Cover"
+msgstr "Cover"
+
+#: aisleriot/translatable_game_names.h:19
+msgid "Diamond mine"
+msgstr "Deimantų kasykla"
+
+#: aisleriot/translatable_game_names.h:20
+msgid "Doublets"
+msgstr "Dubliai"
+
+#: aisleriot/translatable_game_names.h:21
+msgid "Eagle wing"
+msgstr "Erelio sparnas"
+
+#: aisleriot/translatable_game_names.h:22
+msgid "Easthaven"
+msgstr "Rytų uostas"
+
+#: aisleriot/translatable_game_names.h:23
+msgid "Eight off"
+msgstr "Eight off"
+
+#: aisleriot/translatable_game_names.h:24
+msgid "Elevator"
+msgstr "Elevatorius"
+
+#: aisleriot/translatable_game_names.h:25
+msgid "Escalator"
+msgstr "Eskalatorius"
+
+#: aisleriot/translatable_game_names.h:26
+msgid "First law"
+msgstr "Pirmasis Įstatymas"
+
+#: aisleriot/translatable_game_names.h:27
+msgid "Fortress"
+msgstr "Tvirtovė"
+
+#: aisleriot/translatable_game_names.h:28
+msgid "Fortunes"
+msgstr "Laimės sausainiai"
+
+#: aisleriot/translatable_game_names.h:29
+msgid "Fourteen"
+msgstr "Keturiolika"
+
+#: aisleriot/translatable_game_names.h:30
+msgid "Freecell"
+msgstr "Freecell"
+
+#: aisleriot/translatable_game_names.h:31
+msgid "Gay gordons"
+msgstr "Gay gordons"
+
+#: aisleriot/translatable_game_names.h:32
+msgid "Glenwood"
+msgstr "Glenvudas"
+
+#: aisleriot/translatable_game_names.h:33
+msgid "Golf"
+msgstr "Golfas"
+
+#: aisleriot/translatable_game_names.h:34
+msgid "Gypsy"
+msgstr "Čigonas"
+
+#: aisleriot/translatable_game_names.h:35
+msgid "Helsinki"
+msgstr "Helsinkis"
+
+#: aisleriot/translatable_game_names.h:36
+msgid "Hopscotch"
+msgstr "Hopscotch"
+
+#: aisleriot/translatable_game_names.h:37
+msgid "Isabel"
+msgstr "Isabelė"
+
+#: aisleriot/translatable_game_names.h:38
+msgid "Jamestown"
+msgstr "Džeimstaunas"
+
+#: aisleriot/translatable_game_names.h:39
+msgid "Jumbo"
+msgstr "Jumbo"
+
+#: aisleriot/translatable_game_names.h:40
+msgid "Kansas"
+msgstr "Kanzasas"
+
+#: aisleriot/translatable_game_names.h:41
+msgid "King albert"
+msgstr "Karalius Albertas"
+
+#: aisleriot/translatable_game_names.h:42
+msgid "Klondike"
+msgstr "Klondaikas"
+
+#: aisleriot/translatable_game_names.h:43
+msgid "Labyrinth"
+msgstr "Labirintas"
+
+#: aisleriot/translatable_game_names.h:44
+msgid "Lady jane"
+msgstr "Ledi Džeinė"
+
+#: aisleriot/translatable_game_names.h:45
+msgid "Maze"
+msgstr "Labirintas"
+
+#: aisleriot/translatable_game_names.h:46
+msgid "Monte carlo"
+msgstr "Monte karlo"
+
+#: aisleriot/translatable_game_names.h:47
+msgid "Neighbor"
+msgstr "Kaimynas"
+
+#: aisleriot/translatable_game_names.h:48
+msgid "Odessa"
+msgstr "Odesa"
+
+#: aisleriot/translatable_game_names.h:49
+msgid "Osmosis"
+msgstr "Difuzija"
+
+#: aisleriot/translatable_game_names.h:50
+msgid "Peek"
+msgstr "Smigis"
+
+#: aisleriot/translatable_game_names.h:51
+msgid "Pileon"
+msgstr "Pileon"
+
+#: aisleriot/translatable_game_names.h:52
+msgid "Plait"
+msgstr "Plait"
+
+#: aisleriot/translatable_game_names.h:53
+msgid "Poker"
+msgstr "Pokeris"
+
+#: aisleriot/translatable_game_names.h:54
+msgid "Quatorze"
+msgstr "Quatorze"
+
+#: aisleriot/translatable_game_names.h:55
+msgid "Royal east"
+msgstr "Karališki rytai"
+
+#: aisleriot/translatable_game_names.h:56
+msgid "Scorpion"
+msgstr "Skorpionas"
+
+#: aisleriot/translatable_game_names.h:57
+msgid "Scuffle"
+msgstr "Scuffle"
+
+#: aisleriot/translatable_game_names.h:58
+msgid "Seahaven"
+msgstr "Jūrų uostas"
+
+#: aisleriot/translatable_game_names.h:59
+msgid "Sir tommy"
+msgstr "Seras Tomas"
+
+#: aisleriot/translatable_game_names.h:60
+msgid "Sol"
+msgstr "Sol"
+
+#: aisleriot/translatable_game_names.h:61
+msgid "Spiderette"
+msgstr "Voriukė"
+
+#: aisleriot/translatable_game_names.h:62
+msgid "Spider"
+msgstr "Voras"
+
+#: aisleriot/translatable_game_names.h:63
+msgid "Spider two suit"
+msgstr "Voras (dvi rūšys)"
+
+#: aisleriot/translatable_game_names.h:64
+msgid "Spider one suit"
+msgstr "Voras (viena rūšis)"
+
+#: aisleriot/translatable_game_names.h:65
+msgid "Straight up"
+msgstr "Didžioji tiesė [40]"
+
+#: aisleriot/translatable_game_names.h:66
+msgid "Streets and alleys"
+msgstr "Gatvės ir alėjos"
+
+#: aisleriot/translatable_game_names.h:67
+msgid "Template"
+msgstr "Šablonas"
+
+#: aisleriot/translatable_game_names.h:68
+msgid "Ten across"
+msgstr "Ten across"
+
+#: aisleriot/translatable_game_names.h:69
+msgid "Thieves"
+msgstr "Vagys"
+
+#: aisleriot/translatable_game_names.h:70
+msgid "Thirteen"
+msgstr "Trylika"
+
+#: aisleriot/translatable_game_names.h:71
+msgid "Thumb and pouch"
+msgstr "Thumb and pouch"
+
+#: aisleriot/translatable_game_names.h:72
+msgid "Treize"
+msgstr "Treize"
+
+#: aisleriot/translatable_game_names.h:73
+msgid "Union square"
+msgstr "Union square"
+
+#: aisleriot/translatable_game_names.h:74
+msgid "Valentine"
+msgstr "Valentinas"
+
+#: aisleriot/translatable_game_names.h:75
+msgid "Westhaven"
+msgstr "Vakarų uostas"
+
+#: aisleriot/translatable_game_names.h:76
+msgid "Whitehead"
+msgstr "Whitehead"
+
+#: aisleriot/translatable_game_names.h:77
+msgid "Will o the wisp"
+msgstr "Will o the wisp"
+
+#: aisleriot/translatable_game_names.h:78
+msgid "Yield"
+msgstr "Yield"
+
+#: aisleriot/translatable_game_names.h:79
+msgid "Yukon"
+msgstr "Jukonas"
+
+#: aisleriot/translatable_game_names.h:80
+msgid "Zebra"
+msgstr "Zebras"
+
+#: blackjack/data/blackjack.desktop.in.h:1 blackjack/src/splash.cpp:93
+msgid "Blackjack"
+msgstr "Blackjack"
+
+#: blackjack/data/blackjack.desktop.in.h:2
+msgid "Play the casino card game Blackjack"
+msgstr "Žaisti kazino žaidimą Blackjack"
+
+#: blackjack/data/blackjack.schemas.in.h:1
+msgid "Display probabilities"
+msgstr "Rodyti tikimybes"
+
+#: blackjack/data/blackjack.schemas.in.h:2
+msgid ""
+"Display the probabilities of each dealer hand outcome and the expected value "
+"of your hand."
+msgstr "Parodyti kiekvieno dalymo šansus ir numatomą Jūsų rinkinio vertę."
+
+#: blackjack/data/blackjack.schemas.in.h:3
+msgid "The amount of money in your bank"
+msgstr "Pinigų suma Jūsų banke"
+
+#: blackjack/data/blackjack.schemas.in.h:4
+msgid "The amount of money in your bank."
+msgstr "Pinigų suma Jūsų banke."
+
+#: blackjack/data/blackjack.schemas.in.h:6
+msgid ""
+"The name of the rules file containing the variation of the rules to play."
+msgstr "Bylos, saugančios žaidimo taisyklių variantą, pavadinimas."
+
+#: blackjack/data/blackjack.schemas.in.h:7
+msgid "The variation of the rules file to use"
+msgstr "Naudojama taisyklių byla"
+
+#: blackjack/data/blackjack.schemas.in.h:9
+msgid "Use a quick deal"
+msgstr "Naudoti greitą dalijimą"
+
+#: blackjack/data/blackjack.schemas.in.h:10
+msgid "Use a quick deal with no delay between each card."
+msgstr "Naudoti greitą dalijimą be pauzių tarp pateikiamų kortų."
+
+#: blackjack/src/blackjack.cpp:101
+#, c-format
+msgid "Blackjack: %s"
+msgstr "Blackjack: %s"
+
+#: blackjack/src/blackjack.cpp:307
+msgid "_New game"
+msgstr "_Naujas žaidimas"
+
+#: blackjack/src/blackjack.cpp:307 gnect/src/main.c:1221 gnobots2/menu.c:106
+msgid "Start a new game"
+msgstr "Pradėti naują žaidimą"
+
+#: blackjack/src/blackjack.cpp:308
+msgid "_Restart game"
+msgstr "Ž_aisti iš naujo"
+
+#: blackjack/src/blackjack.cpp:308
+msgid "Restart the current game"
+msgstr "Žaisti šį žaidimą iš naujo"
+
+#: blackjack/src/blackjack.cpp:309
+msgid "Get a hint for the next action"
+msgstr "Gauti užuominą kitam veiksmui"
+
+#: blackjack/src/blackjack.cpp:310
+msgid "Quit application"
+msgstr "Uždaryti programą"
+
+#: blackjack/src/blackjack.cpp:311
+msgid "_Settings"
+msgstr "_Nustatymai"
+
+#: blackjack/src/blackjack.cpp:312
+msgid "Show game preferences"
+msgstr "Rodyti žaidimo nustatymus"
+
+#: blackjack/src/blackjack.cpp:314
+msgid "Deal"
+msgstr "Dalinti"
+
+#: blackjack/src/blackjack.cpp:314 blackjack/src/dialog.cpp:100
+#: blackjack/src/dialog.cpp:103
+msgid "Deal a new hand"
+msgstr "Dalinti naują rinkinį"
+
+#: blackjack/src/blackjack.cpp:315
+msgid "_Hit"
+msgstr "_Statyti"
+
+#: blackjack/src/blackjack.cpp:315
+msgid "Add a card to the hand"
+msgstr "Pridėti kortą į rinkinį"
+
+#: blackjack/src/blackjack.cpp:316
+msgid "_Stand"
+msgstr "_Pasuoti"
+
+#: blackjack/src/blackjack.cpp:316
+msgid "Stop adding cards to the hand"
+msgstr "Baigti rinkti kortas į rinkinį"
+
+#: blackjack/src/blackjack.cpp:317 blackjack/src/dialog.cpp:343
+#: blackjack/src/player.cpp:312
+msgid "Surrender"
+msgstr "Pasiduoti"
+
+#: blackjack/src/blackjack.cpp:317
+msgid "Surrender the hand"
+msgstr "Pasiduoti"
+
+#: blackjack/src/blackjack.cpp:318
+msgid "_Double down"
+msgstr "_Dvigubinti"
+
+#: blackjack/src/blackjack.cpp:318
+msgid "Double down"
+msgstr "Dvigubinti"
+
+#: blackjack/src/blackjack.cpp:319
+msgid "Split the hand"
+msgstr "Padalinti rinkinį"
+
+#: blackjack/src/blackjack.cpp:321
+msgid "Display help for this game"
+msgstr "Rodyti žaidimo pagalbą"
+
+#: blackjack/src/blackjack.cpp:322
+msgid "About this game"
+msgstr "Apie šį žaidimą"
+
+#: blackjack/src/blackjack.cpp:326
+msgid "Show toolbar"
+msgstr "Rodyti įrankių juostą"
+
+#: blackjack/src/blackjack.cpp:355
+msgid "Cards left:"
+msgstr "Liko kortų:"
+
+#: blackjack/src/blackjack.cpp:364
+msgid "Wager:"
+msgstr "Statymas:"
+
+#: blackjack/src/blackjack.cpp:377
+msgid "Balance:"
+msgstr "Balansas:"
+
+#: blackjack/src/blackjack.cpp:421
+msgid "Place your wager or deal a hand"
+msgstr "Nurodyti savo statymus arba dalinkite kortas"
+
+#: blackjack/src/blackjack.cpp:659
+msgid "Blackjack rule set to use"
+msgstr "Naudojamos Blackjack taisyklės"
+
+#: blackjack/src/dialog.cpp:53
+msgid "Would you like insurance?"
+msgstr "Ar norite apsidrausti?"
+
+#: blackjack/src/dialog.cpp:54
+#, c-format
+msgid ""
+"Insurance is a side wager of 50%% of the original wager that the dealer has "
+"a natural 21 (aka blackjack) that is offered when the dealer's face up card "
+"is an ace. If the dealer has a natural 21 then the player is paid double."
+msgstr ""
+"Apsidraudimas yra papildomas statymas 50%% procentų originalios statymo "
+"sumos, kad dalintojas turi natūralų 21 (t.y. blackjack), kuris buvo "
+"pasiūlytas, kai dalintojo atversta korta yra tūzas. Jeigu dalintojas turi "
+"natūralų 21, tada žaidėjui sumokama dviguba suma."
+
+#: blackjack/src/dialog.cpp:101
+msgid "Set your wager and click in the white outline to deal a new hand."
+msgstr ""
+"Nustatykite savo statymą ir paspauskite baltai apibrėžtą lauką, kad gauti "
+"naują rinkinį."
+
+#: blackjack/src/dialog.cpp:104
+msgid "Set your wager or click on the cards to deal a new hand."
+msgstr ""
+"Nustatykite savo statymą arba paspauskite kortų kaladę, kad gauti kitą kortų "
+"rinkinį."
+
+#: blackjack/src/dialog.cpp:223
+msgid "Blackjack Preferences"
+msgstr "Blackjack nustatymai"
+
+#: blackjack/src/dialog.cpp:237 gnobots2/properties.c:850
+msgid "Game"
+msgstr "Žaidimas"
+
+#: blackjack/src/dialog.cpp:244
+msgid "Display hand probabilities"
+msgstr "Rodyti rankų galimybes"
+
+#: blackjack/src/dialog.cpp:254
+msgid "Quick deals (no delay between each card)"
+msgstr "Greitos dalybos (be pauzių po kiekvienos kortos)"
+
+#: blackjack/src/dialog.cpp:261
+msgid "Reset balance"
+msgstr "Atstatyti balansą"
+
+#: blackjack/src/dialog.cpp:293 libgames-support/games-scores-dialog.gob:213
+msgid "Name"
+msgstr "Vardas"
+
+#: blackjack/src/dialog.cpp:298
+msgid "Decks"
+msgstr "Kaladės"
+
+#: blackjack/src/dialog.cpp:303
+msgid "Hit Soft 17"
+msgstr "Statymi 17 minkštai"
+
+#: blackjack/src/dialog.cpp:308
+msgid "Double Any Total"
+msgstr "Dvigubinti bet kokią sumą"
+
+#: blackjack/src/dialog.cpp:313
+msgid "Double 9"
+msgstr "Double 9"
+
+#: blackjack/src/dialog.cpp:318
+msgid "Double Soft"
+msgstr "Dvigubinti minkštai"
+
+#: blackjack/src/dialog.cpp:323
+msgid "Double After Hit"
+msgstr "Dvigubinti po šaukimo"
+
+#: blackjack/src/dialog.cpp:328
+msgid "Double After Split"
+msgstr "Dvigubinti po padalijimo"
+
+#: blackjack/src/dialog.cpp:333
+msgid "Resplit"
+msgstr "Išskaidyti"
+
+#: blackjack/src/dialog.cpp:338
+msgid "Resplit Aces"
+msgstr "Išskaidyti tūzus"
+
+#: blackjack/src/dialog.cpp:348
+msgid "Dealer Speed"
+msgstr "Dalytojo Greitis"
+
+#: blackjack/src/events.cpp:526
+msgid "Click to double your wager"
+msgstr "Paspauskite norėdami padvigubinti savo statymus"
+
+#: blackjack/src/events.cpp:531
+#, c-format
+msgid "Double click to increase your wager by %.2f"
+msgstr "Spagtelėkite du kartus norėdami padidinti statymus %.2f"
+
+#: blackjack/src/events.cpp:543
+#, c-format
+msgid "Double click to decrease your wager by %.2f"
+msgstr "Spagtelėkite du kartus norėdami sumažinti statymus %.2f"
+
+#: blackjack/src/events.cpp:560
+msgid "Click to deal another card; drag card to split pair"
+msgstr "Imkite naują kortą. Ištraukite kortą norėdami padalinti porą"
+
+#: blackjack/src/events.cpp:562
+msgid "Click to deal another card"
+msgstr "Imkite kitą kortą"
+
+#: blackjack/src/events.cpp:564
+msgid "Click to finish adding cards to your hand"
+msgstr "Baigti rinkti kortas į rinkinį"
+
+#: blackjack/src/events.cpp:567
+msgid "Click to deal a new hand"
+msgstr "Imkite naują rinkinį"
+
+#: blackjack/src/game.cpp:491
+msgid "Blackjack can't load the requested file"
+msgstr "Blackjack nepavyko įkelti reikiamos bylos"
+
+#: blackjack/src/game.cpp:493
+msgid "Please check your Blackjack installation"
+msgstr "Patikrinkite Jūsų Blackjack instaliaciją"
+
+#: blackjack/src/hand.cpp:118
+msgid "The best option is to stand"
+msgstr "Geriausias pasirinkimas yra pasuoti"
+
+#: blackjack/src/hand.cpp:120
+msgid ""
+"To stand means to stop adding cards to your hand.  Do this by clicking on "
+"the dealer's cards or by selecting the option from the Control menu."
+msgstr ""
+"Pasuoti reiškia sustabdyti kortų dalijimą Jums. Atlikite tai paspausdami ant "
+"dalintojo kortų arba pasirinkdami šią parinktį Valdymo meniu"
+
+#: blackjack/src/hand.cpp:123
+msgid "The best option is to hit"
+msgstr "Geriausias pasirinkimas yra iškviesti"
+
+#: blackjack/src/hand.cpp:125
+msgid ""
+"To hit means to add another card to your hand.  Do this by clicking once on "
+"your cards or by selecting the option from the Control menu."
+msgstr ""
+"Iškviesti reiškia paimti dar vieną kortą. Atlikite tai paspausdami kartą ant "
+"Jūsų kortų arba pasirinkdami šią parinktį Valdymo meniu."
+
+#: blackjack/src/hand.cpp:128
+msgid "The best option is to double down"
+msgstr "Geriausias pasirinkimas yra dvigubinti"
+
+#: blackjack/src/hand.cpp:130
+msgid ""
+"To double down means to double the initial wager and receive exactly one "
+"more card.  Do this by clicking once on the chips at the bottom of the "
+"window or by selecting the option from the Control menu."
+msgstr ""
+"Dvigubinti reiškia padvigubinti pradinį statymą ir gauti dar vieną kortą. "
+"Atlikite tai paspaudę kartą ant žetonų esančių lango apačioje arba "
+"pasirinkdami šią parinktį Valdymo meniu."
+
+#: blackjack/src/hand.cpp:133
+msgid "The best option is to split"
+msgstr "Geriausias pasirinkimas yra padalinti"
+
+#: blackjack/src/hand.cpp:135
+msgid ""
+"To split means to divide your current hand into two separate hands.  Do this "
+"by dragging one of your cards and dropping it off to the side or by "
+"selecting the option from the Control menu."
+msgstr ""
+"Padalinti reiškia padalinti Jūsų turimas kortas į dvi dalis. Atlikite tai "
+"nutempdami vieną iš Jūsų kortų ir numesdami ją į šoną arbą pasirinkdami šią "
+"parinktį Valdymo meniu."
+
+#: blackjack/src/hand.cpp:137
+msgid "The best option is to surrender"
+msgstr "Geriausias pasirinkimas yra pasiduoti"
+
+#: blackjack/src/hand.cpp:139
+msgid ""
+"To surrender means to give up half your wager and not complete the hand.  Do "
+"this by selecting the option from the Control menu."
+msgstr ""
+"Pasiduoti reiškia atiduoti pusė Jūsų statymo ir nebeimti daugiau kortų. "
+"Atlikite tai pasirinkdami šią parinktį Valdymo meniu."
+
+#: blackjack/src/menu.cpp:179
+msgid "Blackjack provides a casino-style blackjack card game."
+msgstr "Blackjack leidžia žaisti kazino stiliaus blackjack kortų žaidimą."
+
+#: blackjack/src/player.cpp:66
+msgid "Computing basic strategy..."
+msgstr "Įvertinama pradinė stategija..."
+
+#: blackjack/src/player.cpp:187 blackjack/src/player.cpp:442
+msgid "Bust"
+msgstr "Pralaimėjimas"
+
+#: blackjack/src/player.cpp:189
+msgid "Blackjack!"
+msgstr "Blackjack!"
+
+#: blackjack/src/player.cpp:192
+msgid "Soft"
+msgstr "Minkštas"
+
+#: blackjack/src/player.cpp:198
+msgid "Win"
+msgstr "Laimėjo"
+
+#: blackjack/src/player.cpp:199
+msgid "Push"
+msgstr "Statyti"
+
+#: blackjack/src/player.cpp:200
+msgid "Lose"
+msgstr "Pralošė"
+
+#: blackjack/src/player.cpp:260
+msgid "Player expected values"
+msgstr "Žaidėjo lauktos reikšmės"
+
+#: blackjack/src/player.cpp:266
+msgid "Stand"
+msgstr "Pasuoti"
+
+#: blackjack/src/player.cpp:275
+msgid "Hit"
+msgstr "Statyti"
+
+#: blackjack/src/player.cpp:286
+msgid "Double"
+msgstr "Dvigubai"
+
+#: blackjack/src/player.cpp:300
+msgid "Split"
+msgstr "Padalinti"
+
+#: blackjack/src/player.cpp:441
+msgid "Dealer hand probabilities"
+msgstr "Rodyti rankų galimybes"
+
+#: gataxx/appbar.c:39 iagno/gnothello.c:778
+msgid "Light:"
+msgstr "Šviesusis:"
+
+#: gataxx/appbar.c:45 iagno/gnothello.c:768
+msgid "Dark:"
+msgstr "Tamsusis:"
+
+#: gataxx/appbar.c:79 iagno/gnothello.c:286 iagno/othello.c:222
+msgid "Light's move"
+msgstr "Šviesiojo ėjimas"
+
+#: gataxx/appbar.c:79 iagno/gnothello.c:288 iagno/gnothello.c:710
+#: iagno/othello.c:214
+msgid "Dark's move"
+msgstr "Tamsiojo ėjimas"
+
+#: gataxx/gataxx.c:165 iagno/othello.c:702
+msgid "Light player wins!"
+msgstr "Šviesusis žaidėjas laimi!"
+
+#: gataxx/gataxx.c:167 iagno/othello.c:704
+msgid "Dark player wins!"
+msgstr "Tamsusis žaidėjas laimi!"
+
+#: gataxx/gataxx.c:169 iagno/othello.c:706
+msgid "The game was a draw."
+msgstr "Žaidimas baigėsi lygiosiomis."
+
+#: gataxx/gataxx.c:370
+msgid "Based on code from Iagno by Ian Peters"
+msgstr "Paremta kodu iš Iagno, kurį sukūrė Ian Peters"
+
+#: gataxx/gataxx.c:387 gataxx/gataxx.desktop.in.h:1
+msgid "Ataxx"
+msgstr "Ataxx"
+
+#: gataxx/gataxx.c:390
+msgid "A disk-flipping game where you attempt to dominate the board."
+msgstr "Diskų vartymo žaidimas, kuriame Jūs bandote dominuoti lentoje."
+
+#: gataxx/gataxx.desktop.in.h:2
+msgid "Compete to dominate the board in a Reversi-like game"
+msgstr "Užkariaukite lentą šiame Reversi žaidimo variante"
+
+#: gataxx/gataxx.schemas.in.h:1 gnect/data/gnect.schemas.in.h:2
+msgid "Animate"
+msgstr "Animacija"
+
+#. flip tiles button
+#: gataxx/gataxx.schemas.in.h:2 gataxx/properties.c:400 iagno/properties.c:683
+msgid "Flip final results"
+msgstr "Sprigtelėti galutinius rezultatus"
+
+#: gataxx/gataxx.schemas.in.h:3
+msgid "Level of black player"
+msgstr "Juodųjų žaidėjo lygis"
+
+#: gataxx/gataxx.schemas.in.h:4
+msgid "Level of white player"
+msgstr "Baltųjų žaidėjo lygis"
+
+#: gataxx/gataxx.schemas.in.h:5
+msgid "Quick moves"
+msgstr "Greiti ėjimai"
+
+#: gataxx/gataxx.schemas.in.h:6
+msgid "Tileset"
+msgstr "Kortelių rinkinys"
+
+#: gataxx/gataxx.schemas.in.h:7
+msgid "Tileset to use."
+msgstr "Naudojamas kortelių rinkinys"
+
+#: gataxx/gataxx.schemas.in.h:8
+msgid "Whether or not to flip final results."
+msgstr "Ar sprigtelėti galutinius rezultatus"
+
+#: gataxx/gataxx.schemas.in.h:9
+msgid "Whether or not to use quick moves."
+msgstr "Ar naudoti greitus ėjimus."
+
+#: gataxx/gataxx.schemas.in.h:10
+msgid ""
+"Zero corresponds to no animations, one is partial animations, two is "
+"complete animations."
+msgstr "Nulis atjungia animacijas, vienetas įjungia dalį jų, du įjungia visas."
+
+#: gataxx/gataxx.schemas.in.h:11 gnect/data/gnect.schemas.in.h:21
+msgid ""
+"Zero is human; one through three correspond to the level of the computer "
+"player."
+msgstr ""
+"Nulis yra žmogiškas žaidėjas, skaičiai nuo vieno iki trijų atitinka įvairius "
+"kompiuterinių žaidėjų lygius."
+
+#. create window
+#: gataxx/properties.c:298
+msgid "Ataxx Preferences"
+msgstr "Ataxx nustatymai"
+
+#. Players tab
+#. FIXME mnemonic doesn't seem to work
+#: gataxx/properties.c:324 iagno/properties.c:505
+msgid "_Players"
+msgstr "Ža_idėjai"
+
+#: gataxx/properties.c:336
+msgid "Quick Moves"
+msgstr "Greiti ėjimai"
+
+#: gataxx/properties.c:337
+msgid "Shortens the time a computer waits before doing a move"
+msgstr "Sutrumpina kompiuterio ėjimui skirtą laiką"
+
+#. Dark level select
+#: gataxx/properties.c:346 gnect/src/theme.c:55 iagno/properties.c:528
+msgid "Dark"
+msgstr "Tamsusis"
+
+#: gataxx/properties.c:351 gnect/src/prefs.c:344 gtali/yahtzee.c:62
+#: iagno/properties.c:534 iagno/properties.c:581
+msgid "Human"
+msgstr "Žmogus"
+
+#: gataxx/properties.c:352 gataxx/properties.c:371
+msgid "Very Easy"
+msgstr "Labai lengva"
+
+#: gataxx/properties.c:353 gataxx/properties.c:372 mahjongg/maps.c:534
+msgid "Easy"
+msgstr "Lengva"
+
+#: gataxx/properties.c:354 gataxx/properties.c:373 gnomine/gnomine.c:89
+#: gnomine/gnomine.c:584 same-gnome/game.c:49
+msgid "Medium"
+msgstr "Vidutiniškai"
+
+#: gataxx/properties.c:355 gataxx/properties.c:374
+msgid "Hard"
+msgstr "Sunku"
+
+#: gataxx/properties.c:356 gataxx/properties.c:375
+msgid "Very Hard"
+msgstr "Labai sunku"
+
+#. Light level select
+#: gataxx/properties.c:365 gnect/src/theme.c:55 iagno/properties.c:575
+msgid "Light"
+msgstr "Šviesusis"
+
+#. Appearance tab
+#: gataxx/properties.c:384 iagno/properties.c:625
+msgid "_Appearance"
+msgstr "_Išvaizda"
+
+#: gataxx/properties.c:387 gnect/src/prefs.c:423 gnobots2/properties.c:888
+msgid "Appearance"
+msgstr "Išvaizda"
+
+#. animation button
+#: gataxx/properties.c:392 iagno/properties.c:630
+msgid "Animation"
+msgstr "Animacija"
+
+#: gataxx/properties.c:396
+msgid "Flip the pieces with some visual effects"
+msgstr "Versti gabalėlius naudojant vaizdo efektus"
+
+#: gataxx/properties.c:404
+msgid ""
+"Put all the white pieces at the bottom and all the black pieces on the top "
+"of the board when a game is over"
+msgstr ""
+"Baigus žaidimą padėti visus baltus gabalėlius lentos apačioje ir visus "
+"juodus - lentos viršuje"
+
+#. show grid button
+#: gataxx/properties.c:408 iagno/properties.c:675
+msgid "Show grid"
+msgstr "Rodyti groteles"
+
+#: gataxx/properties.c:412
+msgid "Whether the grid should be shown"
+msgstr "Ar turėtų būti rodomos grotelės"
+
+#: gataxx/properties.c:419 iagno/properties.c:693
+msgid "Tile set:"
+msgstr "Skridinėlių rūšis:"
+
+#: gataxx/properties.c:424
+msgid "The appearance of the pieces"
+msgstr "Gabalėlių išvaizda"
+
+#: glines/glines.c:144
+#, c-format
+msgid ""
+"Five or More could not find image file:\n"
+"%s\n"
+"\n"
+"Please check Five or More is installed correctly."
+msgstr ""
+"„Penketas ar daugiau“ nepavyko aptikti paveikslėlio bylos:\n"
+"%s\n"
+"\n"
+"Patikrinkite ar „Penketas ar daugiau“ įdiegta korektiškai."
+
+#: glines/glines.c:305
+msgid "Match five balls of the same color in a row to score!"
+msgstr "Norėdami gauti taškų surinkite penkis vienos spalvos rutulius eilėje!"
+
+#: glines/glines.c:360 glines/glines.c:1112 glines/glines.c:1646
+#: glines/glines.desktop.in.h:1
+msgid "Five or More"
+msgstr "Penketas ar daugiau"
+
+#: glines/glines.c:393
+msgid "Game Over!"
+msgstr "Žaidimas baigtas!"
+
+#. Can't move there!
+#: glines/glines.c:551
+msgid "Can't move there!"
+msgstr "Negaliu nueiti tenai!"
+
+#: glines/glines.c:1115
+msgid "GNOME port of the once-popular Color Lines game"
+msgstr "Kažkada populiaraus Color Lines žaidimo GNOME variantas"
+
+#: glines/glines.c:1252
+msgid "Five or More Preferences"
+msgstr "Penketas ar daugiau nustatymai"
+
+#: glines/glines.c:1264
+msgid "Themes"
+msgstr "Temos"
+
+#: glines/glines.c:1273
+msgid "Ball image"
+msgstr "Rutulio paveikslėlis"
+
+#: glines/glines.c:1283 glines/glines.schemas.in.h:1
+#: gnobots2/gnobots2.schemas.in.h:1
+msgid "Background color"
+msgstr "Fono spalva"
+
+#: glines/glines.c:1297
+msgid "General"
+msgstr "Bendra"
+
+#: glines/glines.c:1305
+msgid "Use fast moves"
+msgstr "Naudoti greitus ėjimus"
+
+#: glines/glines.c:1670
+msgid "Next:"
+msgstr "Sekantis:"
+
+#: glines/glines.desktop.in.h:2
+msgid "Remove colored balls from the board by forming lines"
+msgstr "Pašalinti nuo lentos spalvotus rululius sukuriant iš jų linijas"
+
+#: glines/glines.schemas.in.h:2 gnobots2/gnobots2.schemas.in.h:2
+msgid "Background color. The hex specification of the background color."
+msgstr "Fono spalva. 16-ainis kodas nurodantis fono spalvą."
+
+#: glines/glines.schemas.in.h:3
+msgid "Ball style"
+msgstr "Rutulio stilius"
+
+#: glines/glines.schemas.in.h:4
+msgid "Ball style. The filename of the images to use for the balls."
+msgstr ""
+"Rutulio stilius. Byla, sauganti paveikslėlius, iš kurių suformuojami "
+"rutuliai."
+
+#: glines/glines.schemas.in.h:5
+msgid "Game field"
+msgstr "Žaidimo laukas"
+
+#: glines/glines.schemas.in.h:6
+msgid "Game field from last saved session."
+msgstr "Paskutinės išsaugotos sesijos žaidimo laukas."
+
+#: glines/glines.schemas.in.h:7
+msgid "Game preview"
+msgstr "Žaidimo peržiūra"
+
+#: glines/glines.schemas.in.h:8
+msgid "Game preview from last saved session."
+msgstr "Paskutinės išsaugotos sesijos žaidimo peržiūra."
+
+#: glines/glines.schemas.in.h:9
+msgid "Game score"
+msgstr "Žaidimas rezultatai"
+
+#: glines/glines.schemas.in.h:10
+msgid "Game score from last saved session."
+msgstr "Paskutinės išsaugotos sesijos žaidimo rezultatai."
+
+#: glines/glines.schemas.in.h:13
+msgid "Time between moves"
+msgstr "Pauzė tarp ėjimų"
+
+#: glines/glines.schemas.in.h:14
+msgid "Time between moves in milliseconds."
+msgstr "Laikas tarp ėjimų milisekundėmis."
+
+#: gnect/data/gnect.desktop.in.h:1
+msgid "Compete to make lines of the same color"
+msgstr "Sudarykite liniją iš tos pačios spalvos rutulių"
+
+#: gnect/data/gnect.desktop.in.h:2 gnect/src/main.c:1247
+msgid "Four-in-a-row"
+msgstr "Keturi-eilėje"
+
+#: gnect/data/gnect.schemas.in.h:1
+msgid "A number specifying the preferred theme."
+msgstr "Skaičius nurodantis pasirinktą temą."
+
+#: gnect/data/gnect.schemas.in.h:3
+msgid "Drop marble"
+msgstr "Pašalinti marmurą"
+
+#: gnect/data/gnect.schemas.in.h:4
+msgid "Height of the main window"
+msgstr "Pagrindinio lango aukštis"
+
+#: gnect/data/gnect.schemas.in.h:5
+msgid "Key press to drop a marble."
+msgstr "Marmurė pašalinimo klavišas."
+
+#: gnect/data/gnect.schemas.in.h:6 gnometris/gnometris.schemas.in.h:6
+msgid "Key press to move left."
+msgstr "Judėjimo į kairę klavišas."
+
+#: gnect/data/gnect.schemas.in.h:7 gnometris/gnometris.schemas.in.h:7
+msgid "Key press to move right."
+msgstr "Judėjimo į dešinę klavišas."
+
+#: gnect/data/gnect.schemas.in.h:8
+msgid "Level of Player One"
+msgstr "Pirmojo Žaidėjo Lygis"
+
+#: gnect/data/gnect.schemas.in.h:9
+msgid "Level of Player Two"
+msgstr "Antrojo Žaidėjo Lygis"
+
+#: gnect/data/gnect.schemas.in.h:10 gnibbles/gnibbles.schemas.in.h:18
+#: gnometris/gnometris.schemas.in.h:13
+msgid "Move left"
+msgstr "Eiti kairėn"
+
+#: gnect/data/gnect.schemas.in.h:11 gnibbles/gnibbles.schemas.in.h:19
+#: gnometris/gnometris.schemas.in.h:14
+msgid "Move right"
+msgstr "Eiti dešinėn"
+
+#: gnect/data/gnect.schemas.in.h:12
+msgid "Show tool bar"
+msgstr "Rodyti įrankių juostą"
+
+#: gnect/data/gnect.schemas.in.h:13 gnome-stones/preferences.c:854
+msgid "Sound"
+msgstr "Garsai"
+
+#: gnect/data/gnect.schemas.in.h:14
+msgid "The height of the main window, in pixels, at start-up."
+msgstr "Pradinis pagrindinio lango aukštis taškeliais."
+
+#: gnect/data/gnect.schemas.in.h:15
+msgid "The width of the main window, in pixels, at start-up."
+msgstr "Pradinis pagrindinio lango plotis taškeliais."
+
+#: gnect/data/gnect.schemas.in.h:16
+msgid "Theme ID"
+msgstr "Temos ID"
+
+#: gnect/data/gnect.schemas.in.h:17
+msgid "Whether or not to play event sounds."
+msgstr "Ar skleisti garsus žaidimo metu."
+
+#: gnect/data/gnect.schemas.in.h:18
+msgid "Whether or not to show the tool bar."
+msgstr "Ar rodyti įrankių juostą."
+
+#: gnect/data/gnect.schemas.in.h:19
+msgid "Whether or not to use animation."
+msgstr "Ar naudoti animaciją."
+
+#: gnect/data/gnect.schemas.in.h:20
+msgid "Width of the main window"
+msgstr "Pagrindinio lango plotis"
+
+#: gnect/data/gnect.soundlist.in.h:1
+msgid "A counter drops"
+msgstr "Skaitliukas sunulintas"
+
+#: gnect/data/gnect.soundlist.in.h:2
+msgid "Drawn game!"
+msgstr "Lygiosios!"
+
+#: gnect/data/gnect.soundlist.in.h:3
+msgid "Gnect"
+msgstr "Gnect"
+
+#: gnect/data/gnect.soundlist.in.h:4 gnect/src/main.c:551
+msgid "I win!"
+msgstr "Programa laimėjo!"
+
+#: gnect/data/gnect.soundlist.in.h:5
+msgid "Player wins!"
+msgstr "Žaidėjas laimi!"
+
+#: gnect/data/gnect.soundlist.in.h:6
+msgid "Sorry, full column"
+msgstr "Atsiprašau, stulpelis pilnas"
+
+#: gnect/data/gnect.soundlist.in.h:7 gnect/src/main.c:547
+msgid "You win!"
+msgstr "Jūs laimėjote!"
+
+#: gnect/src/gfx.c:262
+#, c-format
+msgid ""
+"Unable to load image:\n"
+"%s"
+msgstr ""
+"Negaliu įkelti paveikslėlio:\n"
+"%s"
+
+#: gnect/src/main.c:539
+msgid "It's a draw!"
+msgstr "Lygiosios!"
+
+#: gnect/src/main.c:548
+msgid "Your move..."
+msgstr "Jūsų ėjimas..."
+
+#: gnect/src/main.c:552 gnect/src/main.c:645
+msgid "Thinking..."
+msgstr "Svarstoma..."
+
+#: gnect/src/main.c:560
+#, c-format
+msgid "%s wins!"
+msgstr "%s laimėjo!"
+
+#: gnect/src/main.c:561
+#, c-format
+msgid "%s..."
+msgstr "%s..."
+
+#: gnect/src/main.c:662
+#, c-format
+msgid "Hint: Column %d"
+msgstr "Patarimas: stulpelis %d"
+
+#: gnect/src/main.c:690 gnect/src/main.c:695
+msgid "You"
+msgstr "Jūs"
+
+#: gnect/src/main.c:691 gnect/src/main.c:694
+msgid "Me"
+msgstr "Aš"
+
+#: gnect/src/main.c:741
+msgid "Scores"
+msgstr "Taškai"
+
+#: gnect/src/main.c:788
+msgid "Drawn"
+msgstr "Lygiosios"
+
+#: gnect/src/main.c:834
+msgid ""
+"\"Four in a row\" for GNOME, with a computer player driven by Giuliano "
+"Bertoletti's Velena Engine."
+msgstr ""
+"„Keturi-eilėje“ yra GNOME žaidimas, naudojantis Džiuliano Bertolečio Velena "
+"kompiuterinių žaidėjų variklį."
+
+#: gnect/src/main.c:1141 gnect/src/main.c:1168
+msgid "Select \"New game\" from the \"Game\" menu to begin."
+msgstr ""
+"Norėdami pradėti žaisti pasirinkite „Naujas žaidimas“ iš meniu „Žaidimas“."
+
+#: gnect/src/main.c:1195
+msgid "Show or hide the tool bar"
+msgstr "Rodyti arba paslėpti įrankių juostą"
+
+#: gnect/src/main.c:1198
+msgid "Enable _sound"
+msgstr "Įjungti gar_sus"
+
+#: gnect/src/main.c:1199
+msgid "Enable or disable sound"
+msgstr "Įjungia arba išjungia garsus"
+
+#: gnect/src/main.c:1220 gnobots2/menu.c:106 mahjongg/mahjongg.c:167
+msgid "New"
+msgstr "Naujas"
+
+#: gnect/src/main.c:1220 mahjongg/mahjongg.c:167
+msgid "New game"
+msgstr "Naujas žaidimas"
+
+#: gnect/src/main.c:1223 mahjongg/mahjongg.c:183
+msgid "Undo"
+msgstr "Atšaukti"
+
+#: gnect/src/main.c:1223
+msgid "Undo the last move"
+msgstr "Atšaukti paskutinį ėjimą"
+
+#: gnect/src/main.c:1224 mahjongg/mahjongg.c:189
+msgid "Hint"
+msgstr "Patarimas"
+
+#: gnect/src/main.c:1224
+msgid "Get a hint for your next move"
+msgstr "Gauti kito ėjimo patarimą"
+
+#: gnect/src/main.c:1314
+msgid "Welcome to Gnect!"
+msgstr "Malonu, kad pasileidote Gnect!"
+
+#: gnect/src/prefs.c:158
+#, c-format
+msgid ""
+"Player One:\n"
+"%s"
+msgstr ""
+"Žaidėjas 1: \n"
+"%s"
+
+#: gnect/src/prefs.c:162
+#, c-format
+msgid ""
+"Player Two:\n"
+"%s"
+msgstr ""
+"Žaidėjas 2:\n"
+"%s"
+
+#: gnect/src/prefs.c:346 iagno/properties.c:544 iagno/properties.c:591
+msgid "Level one"
+msgstr "Pirmas lygis"
+
+#: gnect/src/prefs.c:348 iagno/properties.c:554 iagno/properties.c:601
+msgid "Level two"
+msgstr "Antras lygis"
+
+#: gnect/src/prefs.c:350 iagno/properties.c:564 iagno/properties.c:612
+msgid "Level three"
+msgstr "Trečias lygis"
+
+#: gnect/src/prefs.c:374
+msgid "Four-in-a-row Preferences"
+msgstr "Four-in-a-row Nustatymai"
+
+#: gnect/src/prefs.c:432
+msgid "_Theme:"
+msgstr "_Tema:"
+
+#: gnect/src/prefs.c:446
+msgid "Enable _animation"
+msgstr "Įjungti _animaciją"
+
+#: gnect/src/prefs.c:453
+msgid "Controls"
+msgstr "Valdymas"
+
+#: gnect/src/prefs.c:456 gnibbles/preferences.c:376 gnometris/tetris.cpp:906
+msgid "Keyboard controls"
+msgstr "Klaviatūra"
+
+#: gnect/src/theme.c:42
+msgid "Classic"
+msgstr "Klasika"
+
+#: gnect/src/theme.c:47 gnect/src/theme.c:63 gnect/src/theme.c:71
+#: gnect/src/theme.c:79 gnibbles/preferences.c:413
+msgid "Red"
+msgstr "Raudona"
+
+#: gnect/src/theme.c:47 gnect/src/theme.c:79 gnibbles/preferences.c:416
+msgid "Yellow"
+msgstr "Geltona"
+
+#: gnect/src/theme.c:50
+msgid "High Contrast"
+msgstr "Didelio kontrasto"
+
+#: gnect/src/theme.c:58
+msgid "Marbles"
+msgstr "Stiklo rutuliukai"
+
+#: gnect/src/theme.c:63 gnect/src/theme.c:71 gnect/src/theme.c:87
+#: gnibbles/preferences.c:415
+msgid "Blue"
+msgstr "Mėlyna"
+
+#: gnect/src/theme.c:66
+msgid "More Marbles"
+msgstr "Daugiau stiklo rutuliukų"
+
+#: gnect/src/theme.c:74
+msgid "Nightfall"
+msgstr "Sutema"
+
+#: gnect/src/theme.c:82
+msgid "Blocks"
+msgstr "Blokai"
+
+#: gnect/src/theme.c:87
+msgid "Orange"
+msgstr "Oranžinis"
+
+#: gnibbles/gnibbles.c:83
+#, c-format
+msgid ""
+"Gnibbles couldn't find pixmap file:\n"
+"%s\n"
+"\n"
+"Please check your Gnibbles installation"
+msgstr ""
+"Gnibbles nepavyko įkelti ženklų bylos:\n"
+"%s\n"
+"\n"
+"Patikrinkite Jūsų Gnibbles instaliaciją"
+
+#: gnibbles/gnibbles.c:232
+#, c-format
+msgid ""
+"Gnibbles couldn't load level file:\n"
+"%s\n"
+"\n"
+"Please check your Gnibbles installation"
+msgstr ""
+"Gnibbles nepavyko įkelti lygių bylos:\n"
+"%s\n"
+"\n"
+"Patikrinkite Jūsų Gnibbles instaliaciją"
+
+#: gnibbles/gnibbles.desktop.in.h:1
+msgid "Guide a worm around a maze"
+msgstr "Pravesti kirminą pro labirintą"
+
+#: gnibbles/gnibbles.desktop.in.h:2 gnibbles/gnibbles.soundlist.in.h:6
+#: gnibbles/main.c:204
+msgid "Nibbles"
+msgstr "Nibbles"
+
+#: gnibbles/gnibbles.schemas.in.h:1
+msgid "Color to use for worm"
+msgstr "Kirmino spalva"
+
+#: gnibbles/gnibbles.schemas.in.h:2
+msgid "Color to use for worm."
+msgstr "Kirmino spalva."
+
+#: gnibbles/gnibbles.schemas.in.h:3 gnibbles/preferences.c:291
+msgid "Enable fake bonuses"
+msgstr "Suklastoti premijas"
+
+#: gnibbles/gnibbles.schemas.in.h:4
+msgid "Enable fake bonuses."
+msgstr "Suklastoti premijas"
+
+#: gnibbles/gnibbles.schemas.in.h:5 gnibbles/preferences.c:302
+#: gnobots2/properties.c:827 gnometris/tetris.cpp:837
+msgid "Enable sounds"
+msgstr "Įjungti garsus"
+
+#: gnibbles/gnibbles.schemas.in.h:6
+msgid "Enable sounds."
+msgstr "Įjungti garsus."
+
+#: gnibbles/gnibbles.schemas.in.h:7
+msgid "Game level to start on"
+msgstr "Pradinis žaidimo lygis"
+
+#: gnibbles/gnibbles.schemas.in.h:8
+msgid "Game level to start on."
+msgstr "Pradinis žaidimo lygis."
+
+#: gnibbles/gnibbles.schemas.in.h:9
+msgid "Game speed"
+msgstr "Žaidimo greitis"
+
+#: gnibbles/gnibbles.schemas.in.h:10
+msgid "Game speed (1=fast, 4=slow)."
+msgstr "Žaidimo greitis (1=greitas, 4=lėtas)."
+
+#: gnibbles/gnibbles.schemas.in.h:11
+msgid "Height of the GNibbles window"
+msgstr "GNibbles lango aukštis"
+
+#: gnibbles/gnibbles.schemas.in.h:12
+msgid ""
+"Height of the GNibbles window, used to restore the window size between "
+"sessions."
+msgstr ""
+"GNibbles lango aukštis, naudojamas atstatyti lango dydžiui tarp sesijų."
+
+#: gnibbles/gnibbles.schemas.in.h:13
+msgid "Key to use for motion down."
+msgstr "Judėjimo žemyn klavišas."
+
+#: gnibbles/gnibbles.schemas.in.h:14
+msgid "Key to use for motion left."
+msgstr "Judėjimo kairėn klavišas."
+
+#: gnibbles/gnibbles.schemas.in.h:15
+msgid "Key to use for motion right."
+msgstr "Judėjimo dešinėn klavišas."
+
+#: gnibbles/gnibbles.schemas.in.h:16
+msgid "Key to use for motion up."
+msgstr "Judėjimo aukštyn klavišas."
+
+#: gnibbles/gnibbles.schemas.in.h:17 gnometris/gnometris.schemas.in.h:12
+msgid "Move down"
+msgstr "Perkelti žemyn"
+
+#: gnibbles/gnibbles.schemas.in.h:20
+msgid "Move up"
+msgstr "Perkelti aukštyn"
+
+#: gnibbles/gnibbles.schemas.in.h:21
+msgid "Number of players"
+msgstr "Žaidėjų skaičius"
+
+#: gnibbles/gnibbles.schemas.in.h:22
+msgid "Number of players."
+msgstr "Žaidėjų skaičius."
+
+#: gnibbles/gnibbles.schemas.in.h:23 gnibbles/preferences.c:280
+msgid "Play levels in random order"
+msgstr "Žaisti lygius atsitiktine tvarka"
+
+#: gnibbles/gnibbles.schemas.in.h:24
+msgid "Play levels in random order."
+msgstr "Žaisti lygius atsitiktine tvarka."
+
+#: gnibbles/gnibbles.schemas.in.h:25
+msgid "Size of game tiles"
+msgstr "Langelių dydis"
+
+#: gnibbles/gnibbles.schemas.in.h:26
+msgid "Size of game tiles."
+msgstr "Langelių dydis."
+
+#: gnibbles/gnibbles.schemas.in.h:27 gnibbles/preferences.c:402
+msgid "Use relative movement"
+msgstr "Naudoti reliatyvų judėjimą"
+
+#: gnibbles/gnibbles.schemas.in.h:28
+msgid "Use relative movement (ie. left or right only)."
+msgstr "Naudoti reliatyvų judėjimą (pvz. tik kairėn ir dešinėn)."
+
+#: gnibbles/gnibbles.schemas.in.h:29
+msgid "Width of the GNibbles window"
+msgstr "GNibbles lango plotis"
+
+#: gnibbles/gnibbles.schemas.in.h:30
+msgid ""
+"Width of the GNibbles window, used to restore the window size between "
+"sessions."
+msgstr "GNibbles lango plotis, naudojamas atstatyti lango dydžiui tarp sesijų."
+
+#: gnibbles/gnibbles.soundlist.in.h:1
+msgid "Bonus"
+msgstr "Premija"
+
+#: gnibbles/gnibbles.soundlist.in.h:2
+msgid "Bonus Appears"
+msgstr "Atsiranda deimantas"
+
+#: gnibbles/gnibbles.soundlist.in.h:3
+msgid "Eat Bonus"
+msgstr "Suvalgomas deimantas"
+
+#: gnibbles/gnibbles.soundlist.in.h:4
+msgid "Extra Life"
+msgstr "Papildoma gyvybė"
+
+#: gnibbles/gnibbles.soundlist.in.h:5 gnometris/tetris.cpp:281
+msgid "Game Over"
+msgstr "Žaidimo pabaiga"
+
+#: gnibbles/gnibbles.soundlist.in.h:7
+msgid "Worm Death"
+msgstr "Gyvatė žūsta"
+
+#: gnibbles/gnibbles.soundlist.in.h:8
+msgid "Worm Reverse"
+msgstr "Gyvatė apsisuka"
+
+#: gnibbles/gnibbles.soundlist.in.h:9
+msgid "Worm Teleport"
+msgstr "Gyvatė teleportuojasi"
+
+#: gnibbles/main.c:88 iagno/gnothello.c:118
+msgid "New net_work game"
+msgstr "Naujas _tinklo žaidimas"
+
+#: gnibbles/main.c:207
+msgid "A worm game for GNOME."
+msgstr "GNOME kirminų žaidimas"
+
+#: gnibbles/network.c:159 iagno/network.c:108
+msgid "Invalid move attempted"
+msgstr "Bandoma atlikti neleistiną ėjimą"
+
+#: gnibbles/network.c:164 iagno/network.c:114
+msgid "Invalid game data (set_peer)"
+msgstr "Netinkami žaidimo duomenys (set_peer)"
+
+#: gnibbles/network.c:170 iagno/network.c:121
+msgid "Peer introduction complete"
+msgstr "Pasisveikinimas su kaimynų baigtas"
+
+#: gnibbles/network.c:178 gnibbles/network.c:197 iagno/network.c:128
+msgid "Invalid game data (move)"
+msgstr "Klaidingi žaidimo duomenys (move)"
+
+#: gnibbles/network.c:215
+msgid "Invalid game data (add_bonus)"
+msgstr "Klaidingi žaidimo duomenys (add_bonus)"
+
+#: gnibbles/network.c:225
+msgid "Invalid game data (remove_bonus)"
+msgstr "Klaidingi žaidimo duomenys (remove_bonus)"
+
+#: gnibbles/network.c:239 iagno/network.c:139
+msgid "New game ready to be started"
+msgstr "Naujas žaidimas paruoštas pradėjimui"
+
+#: gnibbles/network.c:246 iagno/network.c:146
+msgid "New game started"
+msgstr "Pradėtas naujas žaidimas"
+
+#: gnibbles/preferences.c:204
+msgid "Gnibbles Preferences"
+msgstr "Gnibbles nustatymai"
+
+#: gnibbles/preferences.c:221
+msgid "Speed"
+msgstr "Greitis"
+
+#: gnibbles/preferences.c:231
+msgid "Nibbles newbie"
+msgstr "Nibbles naujokas"
+
+#: gnibbles/preferences.c:241
+msgid "My second day"
+msgstr "Mano antroji diena"
+
+#: gnibbles/preferences.c:251
+msgid "Not too shabby"
+msgstr "Ne toks ir menkas"
+
+#: gnibbles/preferences.c:262
+msgid "Finger-twitching good"
+msgstr "Pirštus trukčioju gerai "
+
+#. Options
+#: gnibbles/preferences.c:273 gnibbles/preferences.c:395
+#: gnobots2/properties.c:799 iagno/properties.c:664
+msgid "Options"
+msgstr "Nustatymai"
+
+#: gnibbles/preferences.c:315
+msgid "Starting level:"
+msgstr "Pradinis lygis: "
+
+#: gnibbles/preferences.c:342 gtali/setup.c:266
+msgid "Number of players:"
+msgstr "Žaidėjų skaičius:"
+
+#: gnibbles/preferences.c:367
+msgid "Worm"
+msgstr "Kirminas"
+
+#: gnibbles/preferences.c:408
+msgid "Worm color:"
+msgstr "Kirmino spalva:"
+
+#: gnibbles/preferences.c:414
+msgid "Green"
+msgstr "Žalia"
+
+#: gnibbles/preferences.c:417
+msgid "Cyan"
+msgstr "Ciano"
+
+#: gnibbles/preferences.c:418
+msgid "Purple"
+msgstr "Violetinė"
+
+#: gnibbles/preferences.c:419
+msgid "Gray"
+msgstr "Pilka"
+
+#: gnibbles/scoreboard.c:45
+#, c-format
+msgid "Worm %d:"
+msgstr "Kirminas %d:"
+
+#: gnobots2/game.c:143
+#, c-format
+msgid "'%s' with super-safe moves"
+msgstr "„%s“ su ypač saugiais ėjimais"
+
+#: gnobots2/game.c:146
+#, c-format
+msgid "'%s' with safe moves"
+msgstr "„%s“ su saugiais ėjimais"
+
+#: gnobots2/game.c:322 gnobots2/game.c:337
+msgid ""
+"Congratulations, You Have Defeated the Robots!! \n"
+"But Can You do it Again?"
+msgstr ""
+"Sveikinimai, tu nugalėjai robotus! \n"
+"Bet ar gali tai vėl padaryti?"
+
+#: gnobots2/game.c:1158
+msgid "There are no teleport locations left!!"
+msgstr "Neliko nei vienos teleporto vietos!!"
+
+#: gnobots2/game.c:1227
+msgid "There are no safe locations to teleport to!!"
+msgstr "Nėra saugios vietos kur teleportuotis!!"
+
+#: gnobots2/gnobots.c:61
+msgid "Set game scenario"
+msgstr "Nustatyti žaidimo scenarijų"
+
+#: gnobots2/gnobots.c:63
+msgid "Set game configuration"
+msgstr "Nustatyti žaidimo savybes"
+
+#: gnobots2/gnobots.c:64 gnomine/gnomine.c:773 gnomine/gnomine.c:777
+msgid "X"
+msgstr "X"
+
+#: gnobots2/gnobots.c:65 gnomine/gnomine.c:774 gnomine/gnomine.c:778
+msgid "Y"
+msgstr "Y"
+
+#: gnobots2/gnobots.c:200 gnobots2/menu.c:243
+msgid "GNOME Robots"
+msgstr "GNOME Robotai"
+
+#: gnobots2/gnobots.c:235
+msgid "No game data could be found."
+msgstr "Nepavyko rasti žaidimo duomenų."
+
+#: gnobots2/gnobots.c:236
+msgid ""
+"The program GNOME Robots was unable to find any valid game configuration "
+"files. Please check that the program is installed correctly."
+msgstr ""
+"GNOME Robots programai nepavyko rasti tinkamų žaidimo nustatymų bylų. "
+"Patikrinkite, ar programa yra įdiegta teisingai."
+
+#: gnobots2/gnobots.c:252
+msgid "Some graphics files are missing or corrupt."
+msgstr "Trūksta kai kurių grafikos bylų arba jos yra sugadintos."
+
+#: gnobots2/gnobots.c:253
+msgid ""
+"The program GNOME Robots was unable to load all the necessary graphics "
+"files. Please check that the program is installed correctly."
+msgstr ""
+"GNOME Robots programai nepavyko įkelti visų reikalingų grafikos bylų. "
+"Patikrinkite, ar programa yra įdiegta teisingai."
+
+#. ********************************************************************
+#: gnobots2/gnobots2.desktop.in.h:1
+msgid "Avoid the robots and make them crash into each other"
+msgstr "Išvenkite robotų ir sudaužykite juos vieną su kitu"
+
+#: gnobots2/gnobots2.desktop.in.h:2 gnobots2/gnobots2.soundlist.in.h:6
+msgid "Robots"
+msgstr "Robotai"
+
+#: gnobots2/gnobots2.schemas.in.h:3
+msgid "Enable game sounds"
+msgstr "Įjungti garsus"
+
+#: gnobots2/gnobots2.schemas.in.h:4
+msgid "Enable game sounds. Play sounds for various events throughout the game."
+msgstr "Įjungia garsus. Skleisti garsus atsitikus įvairiems žaidimo įvykiams."
+
+#: gnobots2/gnobots2.schemas.in.h:5 gnobots2/properties.c:836
+msgid "Enable splats"
+msgstr "Naudoti taškymus"
+
+#: gnobots2/gnobots2.schemas.in.h:6
+msgid "Enable splats. Play a sound and show a \"Splat!\" on the screen."
+msgstr "Naudoti taškymus. Išleisti garsus ir ekrane rodyti „Ištaškyta!“."
+
+#: gnobots2/gnobots2.schemas.in.h:7
+msgid "Game type"
+msgstr "Žaidimo tipas"
+
+#: gnobots2/gnobots2.schemas.in.h:8
+msgid "Game type. The name of the game variation to use."
+msgstr "Žaidimo tipas. Naudojamo žaidimo varianto pavadinimas."
+
+#: gnobots2/gnobots2.schemas.in.h:9
+msgid "Key to hold"
+msgstr "Laikymo klavišas"
+
+#: gnobots2/gnobots2.schemas.in.h:10
+msgid "Key to move E"
+msgstr "Judėjimo į Rytus klavišas"
+
+#: gnobots2/gnobots2.schemas.in.h:11
+msgid "Key to move N"
+msgstr "Judėjimo į Šiaurę klavišas."
+
+#: gnobots2/gnobots2.schemas.in.h:12
+msgid "Key to move NE"
+msgstr "Judėjimo į Šiaurės Rytus klavišas."
+
+#: gnobots2/gnobots2.schemas.in.h:13
+msgid "Key to move NW"
+msgstr "Judėjimo į Šiaurės Vakarus klavišas."
+
+#: gnobots2/gnobots2.schemas.in.h:14
+msgid "Key to move S"
+msgstr "Judėjimo į Pietus klavišas."
+
+#: gnobots2/gnobots2.schemas.in.h:15
+msgid "Key to move SE"
+msgstr "Judėjimo į Pietryčius klavišas."
+
+#: gnobots2/gnobots2.schemas.in.h:16
+msgid "Key to move SW"
+msgstr "Judėjimo į Pietvakarius klavišas."
+
+#: gnobots2/gnobots2.schemas.in.h:17
+msgid "Key to move W"
+msgstr "Judėjimo į Vakarus klavišas."
+
+#: gnobots2/gnobots2.schemas.in.h:18
+msgid "Key to teleport"
+msgstr "Teleportacijos klavišas"
+
+#: gnobots2/gnobots2.schemas.in.h:19
+msgid "Key to teleport randomly"
+msgstr "Atsitiktinės teleportacijos klavišas"
+
+#: gnobots2/gnobots2.schemas.in.h:20
+msgid "Key to wait"
+msgstr "Laukimo klavišas"
+
+#: gnobots2/gnobots2.schemas.in.h:21
+msgid "Robot image theme"
+msgstr "Robotų paveikslėlių tema"
+
+#: gnobots2/gnobots2.schemas.in.h:22
+msgid "Robot image theme. The theme of the images to use for the robots."
+msgstr ""
+"Robotų atvaizdų tema. Paveikslėlių tema, naudojama atvaizduojant robotus."
+
+#: gnobots2/gnobots2.schemas.in.h:23
+msgid ""
+"The name of the key used to hold still. The name is a standard X key name."
+msgstr ""
+"Klavišo, naudojamo stovėti vietoje, pavadinimas. Pavadinimas yra "
+"standartinis X klavišo pavadinimas."
+
+#: gnobots2/gnobots2.schemas.in.h:24
+msgid ""
+"The name of the key used to move east. The name is a standard X key name."
+msgstr ""
+"Klavišo, naudojamo judėti į rytus, pavadinimas. Pavadinimas yra standartinis "
+"X klavišo pavadinimas."
+
+#: gnobots2/gnobots2.schemas.in.h:25
+msgid ""
+"The name of the key used to move north-east. The name is a standard X key "
+"name."
+msgstr "Klavišo, naudojamo judėti į šiaurės rytus, standartinis X pavadinimas."
+
+#: gnobots2/gnobots2.schemas.in.h:26
+msgid ""
+"The name of the key used to move north-west. The name is a standard X key "
+"name."
+msgstr ""
+"Klavišo, naudojamo judėti į šiaurės vakarus, standartinis X pavadinimas."
+
+#: gnobots2/gnobots2.schemas.in.h:27
+msgid ""
+"The name of the key used to move north. The name is a standard X key name."
+msgstr "Klavišo, naudojamo judėti į šiaurę, standartinis X pavadinimas."
+
+#: gnobots2/gnobots2.schemas.in.h:28
+msgid ""
+"The name of the key used to move south-east. The name is a standard X key "
+"name."
+msgstr "Klavišo, naudojamo judėti į pietryčius, standartinis X pavadinimas."
+
+#: gnobots2/gnobots2.schemas.in.h:29
+msgid ""
+"The name of the key used to move south-west. The name is a standard X key "
+"name."
+msgstr "Klavišo, naudojamo judėti į pietvakarius, standartinis X pavadinimas."
+
+#: gnobots2/gnobots2.schemas.in.h:30
+msgid ""
+"The name of the key used to move south. The name is a standard X key name."
+msgstr "Klavišo, naudojamo judėti į pietus, standartinis X pavadinimas."
+
+#: gnobots2/gnobots2.schemas.in.h:31
+msgid ""
+"The name of the key used to move west. The name is a standard X key name."
+msgstr "Klavišo, naudojamo judėti į vakarus, standartinis X pavadinimas."
+
+#: gnobots2/gnobots2.schemas.in.h:32
+msgid ""
+"The name of the key used to teleport randomly. The name is a standard X key "
+"name."
+msgstr ""
+"Klavišo, naudojamo atsitiktinei teleportacijai, standartinis X pavadinimas."
+
+#: gnobots2/gnobots2.schemas.in.h:33
+msgid ""
+"The name of the key used to teleport safely (if possible). The name is a "
+"standard X key name."
+msgstr ""
+"Klavišo, naudojamo saugiai (jei įmanoma) teleportacijai, standartinis X "
+"pavadinimas."
+
+#: gnobots2/gnobots2.schemas.in.h:34
+msgid "The name of the key used to wait. The name is a standard X key name."
+msgstr ""
+"Klavišo naudojamo laukimui pavadinimas. Pavadinimas yra standartinis X'ų "
+"klavišo pavadinimas."
+
+#: gnobots2/gnobots2.schemas.in.h:35 gnobots2/properties.c:809
+msgid "Use safe moves"
+msgstr "Naudoti saugius ėjimus"
+
+#: gnobots2/gnobots2.schemas.in.h:36
+msgid ""
+"Use safe moves. The safe moves option will help you to avoid being killed "
+"due to a mistake. If you try to make a move that would lead to your death "
+"when there is a safe move available you will not be allowed to proceed."
+msgstr ""
+"Naudoti saugius ėjimus. Saugių įjimų režimas padės jums išvengti žūties dėl "
+"atsitiktinių judėjimo klaidų. Jei Jūs bandysite žengti žingsnį, kuris Jus "
+"pražūdys, nors yra galimas ir nemirtinas žingsnis, sistema neleis Jums "
+"žengti to žingsnio."
+
+#: gnobots2/gnobots2.schemas.in.h:37 gnobots2/properties.c:818
+msgid "Use super safe moves"
+msgstr "Naudoti ypač saugius ėjimus"
+
+#: gnobots2/gnobots2.schemas.in.h:38
+msgid ""
+"Use super safe moves. The player is alerted when there is no safe move and "
+"the only option is to teleport out."
+msgstr ""
+"Naudoti ypač saugius ėjimus. Žaidėjas bus pespėtas, kai nebus saugių ėjimų "
+"ir teks persikelti."
+
+#: gnobots2/gnobots2.soundlist.in.h:1
+msgid "Bad Move"
+msgstr "Blogas ėjimas"
+
+#: gnobots2/gnobots2.soundlist.in.h:2
+msgid "Level Complete"
+msgstr "Lygis užbaigtas"
+
+#: gnobots2/gnobots2.soundlist.in.h:3
+msgid "Player Dead"
+msgstr "Žaidėjas miręs"
+
+#: gnobots2/gnobots2.soundlist.in.h:4
+msgid "Player Teleport"
+msgstr "Žaidėjas teleportuojasi"
+
+#: gnobots2/gnobots2.soundlist.in.h:5
+msgid "Robot has been Splatted!"
+msgstr "Robotas sutraiškytas!"
+
+#: gnobots2/gnobots2.soundlist.in.h:7
+msgid "Victory!!"
+msgstr "Pergalė!"
+
+#: gnobots2/graphics.c:104 iagno/gnothello.c:545
+#, c-format
+msgid "Could not find '%s' pixmap file\n"
+msgstr "Negalėjau rasti „%s“ paveikslėlio bylos\n"
+
+#. FIXME: Someday these should be part of a gnome-games icon theme.
+#: gnobots2/menu.c:65 gnobots2/menu.c:112
+msgid "Teleport"
+msgstr "Teleportas"
+
+#: gnobots2/menu.c:65 gnobots2/menu.c:112
+msgid "Teleport, safely if possible"
+msgstr "Teleportuotis, saugiai, jei įmanoma"
+
+#: gnobots2/menu.c:66 gnobots2/menu.c:116
+msgid "Random"
+msgstr "Atsitiktinis"
+
+#: gnobots2/menu.c:66 gnobots2/menu.c:116
+msgid "Teleport randomly"
+msgstr "Teleportuotis atsitiktinai"
+
+#: gnobots2/menu.c:67 gnobots2/menu.c:120
+msgid "Wait"
+msgstr "Laukti"
+
+#: gnobots2/menu.c:67 gnobots2/menu.c:120
+msgid "Wait for the robots"
+msgstr "Laukti robotų"
+
+#: gnobots2/menu.c:98 gnotravex/gnotravex.c:229
+msgid "_Move"
+msgstr "_Perkelti"
+
+#: gnobots2/menu.c:245
+msgid "GNOME Robots Game"
+msgstr "GNOME robots žaidimas"
+
+#: gnobots2/properties.c:225
+msgid "Initial Number of Type 1 Robots"
+msgstr "Pradinis skaičius tipo 1 robotų"
+
+#: gnobots2/properties.c:227
+msgid "Initial Number of Robots"
+msgstr "Pradinis robotų skaičius"
+
+#: gnobots2/properties.c:241
+msgid "Initial Number of Type 2 Robots"
+msgstr "Pradinis skaičius tipo 2 robotų"
+
+#: gnobots2/properties.c:254
+msgid "Increasing Number of Type 1 Robots per Level"
+msgstr "Prisidedantis per lygį tipo 1 robotų skaičius"
+
+#: gnobots2/properties.c:256
+msgid "Increasing Number of Robots per Level"
+msgstr "Prisidedantis per lygį robotų skaičius"
+
+#: gnobots2/properties.c:269
+msgid "Increasing Number of Type 2 Robots per Level"
+msgstr "Prisidedantis per lygį tipo 2 robotų skaičius"
+
+#: gnobots2/properties.c:282
+msgid "Maximum Number of Type 1 Robots"
+msgstr "Didžiausias tipo 1 robotų skaičius"
+
+#: gnobots2/properties.c:284
+msgid "Maximum Number of Robots"
+msgstr "Didžiausias robotų skaičius"
+
+#: gnobots2/properties.c:287 gnobots2/properties.c:303
+#, c-format
+msgid "Fill Screen"
+msgstr "Užpildyti ekraną"
+
+#: gnobots2/properties.c:301
+msgid "Maximum Number of Type 2 Robots"
+msgstr "Didžiausias tipo 2 robotų skaičius"
+
+#: gnobots2/properties.c:318
+msgid "Type 1 Robot Score"
+msgstr "Tipo 1 robotų taškai"
+
+#: gnobots2/properties.c:320
+msgid "Robot Score"
+msgstr "Robotų taškai"
+
+#: gnobots2/properties.c:333
+msgid "Type 2 Robot Score"
+msgstr "Tipo 2 robotų taškai"
+
+#: gnobots2/properties.c:346
+msgid "Type 1 Robot Score When Waiting"
+msgstr "Tipo 1 robotų taškai, kai laukiama"
+
+#: gnobots2/properties.c:348
+msgid "Robot Score When Waiting"
+msgstr "Robotų taškai, kai laukiama"
+
+#: gnobots2/properties.c:361
+msgid "Type 2 Robot Score When Waiting"
+msgstr "Tipo 2 robotų taškai, kai laukiama"
+
+#: gnobots2/properties.c:374
+msgid "Type 1 Robot Score When Splatted"
+msgstr "Tipo 1 robotų taškai, kai sutrėškia"
+
+#: gnobots2/properties.c:376
+msgid "Robot Score When Splatted"
+msgstr "Robotų taškai, kai sutrėškia"
+
+#: gnobots2/properties.c:389
+msgid "Type 2 Robot Score When Splatted"
+msgstr "Tipo 2 robotų taškai, kai sutrėškia"
+
+#: gnobots2/properties.c:401
+msgid "Initial Number of Safe Teleports"
+msgstr "Pradinis saugių teleportų skaičius"
+
+#: gnobots2/properties.c:412
+msgid "Number of Free Safe Teleports per Level"
+msgstr "Laisvų saugių teleportų skaičius lygyje"
+
+#: gnobots2/properties.c:423
+msgid "Kills Required While Waiting to Get A Safe Teleport"
+msgstr "Nužudymai, reikalingi sulaukti naujo saugaus teleporto"
+
+#: gnobots2/properties.c:434
+msgid "Score Required To Get A Safe Teleport"
+msgstr "Taškai, reikalingi gauti saugiam teleportui"
+
+#: gnobots2/properties.c:445
+msgid "Maximum Number of Safe Teleports"
+msgstr "Didžiausias saugių teleportų skaičius"
+
+#: gnobots2/properties.c:456
+msgid "Moveable Junkheaps"
+msgstr "Judinamos šiukšlių krūvos"
+
+#: gnobots2/properties.c:458
+msgid "Yes"
+msgstr "Taip"
+
+#: gnobots2/properties.c:460
+msgid "No"
+msgstr "Ne"
+
+#: gnobots2/properties.c:621
+msgid "classic robots"
+msgstr "klasikiniai robots"
+
+#: gnobots2/properties.c:622
+msgid "robots2"
+msgstr "robots2"
+
+#: gnobots2/properties.c:623
+msgid "robots2 easy"
+msgstr "palengvinti robots2"
+
+#: gnobots2/properties.c:624
+msgid "robots with safe teleport"
+msgstr "robotai su saugiais teleportu"
+
+#: gnobots2/properties.c:625
+msgid "nightmare"
+msgstr "košmaras"
+
+#: gnobots2/properties.c:654
+msgid "robots"
+msgstr "robotai"
+
+#: gnobots2/properties.c:655
+msgid "cows"
+msgstr "karvės"
+
+#: gnobots2/properties.c:656
+msgid "eggs"
+msgstr "kiaušiniai"
+
+#: gnobots2/properties.c:657
+msgid "gnomes"
+msgstr "gnomai"
+
+#: gnobots2/properties.c:658
+msgid "mice"
+msgstr "pelės"
+
+#: gnobots2/properties.c:659
+msgid "windows"
+msgstr "windowsai"
+
+#: gnobots2/properties.c:719
+msgid "GNOME Robots Preferences"
+msgstr "GNOME Robots Nustatymai"
+
+#: gnobots2/properties.c:736
+msgid "Game Type"
+msgstr "Žaidimo Tipas"
+
+#: gnobots2/properties.c:761
+msgid "Property"
+msgstr "Savybė"
+
+#: gnobots2/properties.c:768
+msgid "Value"
+msgstr "Reikšmė"
+
+#: gnobots2/properties.c:815
+msgid "Prevent some dangerous moves"
+msgstr "Uždrausti kai kuriuos pavojingus ėjimus"
+
+#: gnobots2/properties.c:816
+msgid "Prevent accidental moves that result in getting killed."
+msgstr "Uždrausti atsitiktinius ėjimus, kurie baigiasi žuvimu."
+
+#: gnobots2/properties.c:824
+msgid "Prevent all dangerous moves"
+msgstr "Uždrausti visus pavojingus ėjimus"
+
+#: gnobots2/properties.c:825
+msgid "Prevents all moves that result in getting killed."
+msgstr "Neleidžia atlikti ėjimu, kurie baigiasi žuvimu."
+
+#: gnobots2/properties.c:833
+msgid "Play sounds for major events"
+msgstr "Groti garsus visiems svarbiems įvykiams"
+
+#: gnobots2/properties.c:834
+msgid "Play sounds for events like winning a level and dying."
+msgstr "Groti garsus tokiems įvykiams kaip lygio perėjimas ir mirimas."
+
+#: gnobots2/properties.c:842
+msgid "Play a sound when two robots collide"
+msgstr "Sugroti garsą kai susiduria du robotai"
+
+#: gnobots2/properties.c:843
+msgid "Play the most common, and potentially the most annoying, sound."
+msgstr ""
+"Groti dažniausiai pasitaikantį, ir greičiausiai labiausiai erzinantį, garsą."
+
+#: gnobots2/properties.c:846
+msgid "You Cannot Change the Game Type When Playing"
+msgstr "Tu negali pakeisti žaidimo tipo bežaisdamas"
+
+#: gnobots2/properties.c:858
+msgid "Graphics Theme"
+msgstr "Grafikos Tema"
+
+#: gnobots2/properties.c:867
+msgid "Image theme:"
+msgstr "Pasirink temą:"
+
+#: gnobots2/properties.c:877
+msgid "Background color:"
+msgstr "Fono spalva:"
+
+#: gnobots2/properties.c:895
+msgid "Keyboard Controls"
+msgstr "Klaviatūra"
+
+#: gnobots2/properties.c:921
+msgid "Use the Keypad"
+msgstr "Naudoti šoninę klaviatūrą"
+
+#: gnobots2/properties.c:926
+msgid "Use Left Hand Keys"
+msgstr "Naudoti kairės rankos klavišus"
+
+#: gnobots2/properties.c:931
+msgid "Use Original Robots Keys"
+msgstr "Naudoti originalius roboto klavišus"
+
+#: gnobots2/properties.c:936
+msgid "Keyboard"
+msgstr "Klaviatūra"
+
+#: gnobots2/statusbar.c:75
+msgid "Safe Teleports:"
+msgstr "Saugūs teleportai:"
+
+#: gnobots2/statusbar.c:85 gnometris/scoreframe.cpp:79
+msgid "Level:"
+msgstr "Lygis:"
+
+#: gnobots2/statusbar.c:95
+msgid "Remaining:"
+msgstr "Liko:"
+
+#. ********************************************************************
+#: gnome-stones/atari.caves.in.h:1 gnome-stones/default.caves.in.h:1
+msgid "Collect all diamonds and find exit"
+msgstr "Surinkite visus deimantus ir raskite išėjimą"
+
+#: gnome-stones/atari.caves.in.h:2
+msgid "Congratulations!!! You have won!"
+msgstr "Sveikinu, Jūs laimėjote!"
+
+#: gnome-stones/atari.caves.in.h:3
+msgid "Original Atari caves"
+msgstr "Originalūs Atari urvai"
+
+#: gnome-stones/atari.caves.in.h:4 gnome-stones/default.caves.in.h:3
+#: gnome-stones/tutorial.caves.in.h:2
+msgid "gnome-stones:empty"
+msgstr "gnome-stones:empty"
+
+#: gnome-stones/default.caves.in.h:2
+msgid "Default caves"
+msgstr "Įprasti urvai"
+
+#: gnome-stones/gnome-stones.desktop.in.h:1
+msgid "Collect diamonds while avoiding falling boulders"
+msgstr "Rinkite deimantus stengdamiesi išvengti griūvančių sienų"
+
+#: gnome-stones/gnome-stones.desktop.in.h:2
+msgid "Stones"
+msgstr "Akmenys"
+
+#: gnome-stones/gnome-stones.schemas.in.h:1
+msgid "Cave number to start"
+msgstr "Pradinis urvo numeris"
+
+#: gnome-stones/gnome-stones.schemas.in.h:2
+msgid "Cave number to start."
+msgstr "Pradinis urvo numerisš"
+
+#: gnome-stones/gnome-stones.schemas.in.h:3
+msgid "Device to use for joystick control."
+msgstr "Įrenginys naudojamas vietoj vairalazdės."
+
+#: gnome-stones/gnome-stones.schemas.in.h:4
+msgid "Enable sound support"
+msgstr "Įjungti garsus"
+
+#: gnome-stones/gnome-stones.schemas.in.h:5
+msgid "Enable sound support."
+msgstr "Įjungia garsus."
+
+#: gnome-stones/gnome-stones.schemas.in.h:6
+msgid "Game name"
+msgstr "Žaidimo pavadinimas:"
+
+#: gnome-stones/gnome-stones.schemas.in.h:7
+msgid "Joystick device"
+msgstr "Vairalazdės įrenginys"
+
+#: gnome-stones/gnome-stones.schemas.in.h:8
+msgid "Joystick switch level"
+msgstr "Vairalazdės perjungimo lygis"
+
+#: gnome-stones/gnome-stones.schemas.in.h:9 gnome-stones/preferences.c:894
+msgid "Scroll method"
+msgstr "Persukimo metodas"
+
+#: gnome-stones/gnome-stones.schemas.in.h:10
+msgid "The full path and filename of game to load."
+msgstr "Pilnas kelias ir įkeliamo žaidimo byla."
+
+#: gnome-stones/gnome-stones.schemas.in.h:11
+msgid ""
+"The level an analog joystick must reach to be considered \"on\" when "
+"emulating a digital joystick. This takes a value between 0.0 and 1.0."
+msgstr ""
+"Lygis, kuri turi pasiekti analoginė vairalazdė, kad skaitmeninės vairalazdės "
+"emuliacija laikytų judesį įjungiančiu. Reikšmė yra tarp 0.0 ir 1.0."
+
+#: gnome-stones/gnome-stones.schemas.in.h:12
+msgid ""
+"The scroll method, valid values are \"atari_scroll\", \"smooth_scroll\" and "
+"\"center_scroll\"."
+msgstr ""
+"Persukimo metodas, galimos reikšmės \"atari_scroll\", \"smooth_scroll\" ir "
+"\"center_scroll\"."
+
+#: gnome-stones/gnomekoban.caves.in.h:1
+msgid "Gnomekoban"
+msgstr "Gnomekoban"
+
+#: gnome-stones/gnomekoban.caves.in.h:2
+msgid "gnomekoban:empty,0"
+msgstr "gnomekoban:empty,0"
+
+#. This cave is to big to be played with gnome-stones.
+#: gnome-stones/io.c:338
+msgid "The cave you are trying to load it to big for this game."
+msgstr "Urvas, kurį tu bandai įkelti, yra per didelis šiam žaidimui"
+
+#: gnome-stones/io.c:355
+#, c-format
+msgid "The cave is corrupted: %s is missing."
+msgstr "Urvas apgadintas: trūksta %s."
+
+#. An object was requested in this cave, that was not
+#. declared in the game file's Object section.
+#: gnome-stones/io.c:381
+msgid ""
+"The cave you are trying to load includes an object, that wasn't declared."
+msgstr "Urve, kurį tu bandai įkelti, yra objektas, kuris nebuvo deklaruotas."
+
+#. **************************************************************************
+#. Some constants.
+#. This message will be printed in the statusline, if no message was
+#. specified in a game file.
+#: gnome-stones/main.c:64
+msgid "This is GNOME Stones"
+msgstr "Tai yra GNOME Akmenų žaidimo variantas"
+
+#: gnome-stones/main.c:74
+msgid "Game to play"
+msgstr "Žaidimas, kurį žaisti"
+
+#: gnome-stones/main.c:74
+msgid "FILENAME"
+msgstr "BYLOS_VARDAS"
+
+#: gnome-stones/main.c:124
+#, c-format
+msgid ""
+"An error occured while loading the image file \"%s\".\n"
+"Please make sure, that GNOME Stones is correctly installed!"
+msgstr ""
+"Įvyko klaida, bandant įkelti paveikslėlio bylą „%s“.\n"
+"Patikrinkite, ar GNOME Akmenys yra teisingai įdiegtas!"
+
+#. That's what a gnome application needs:
+#: gnome-stones/main.c:208 gnome-stones/main.c:994 gnome-stones/main.c:1116
+#: gnome-stones/main.c:1341
+msgid "GNOME Stones"
+msgstr "GNOME Akmenys"
+
+#: gnome-stones/main.c:290 gnome-stones/preferences.c:682
+msgid "Game title"
+msgstr "Žaidimo pavadinimas"
+
+#: gnome-stones/main.c:291
+msgid "Start cave"
+msgstr "Pradinis urvas"
+
+#. If you change the place for this button, change the index in
+#. the definition of PAUSE_BUTTON below
+#: gnome-stones/main.c:434 gnome-stones/main.c:1044
+#: gnometris/gnometris.schemas.in.h:15 mahjongg/mahjongg.c:177
+msgid "Pause"
+msgstr "Pauzė"
+
+#: gnome-stones/main.c:686
+msgid "Congratulations, you win!"
+msgstr "Sveikinu, tu laimėjai!"
+
+#: gnome-stones/main.c:874 gtali/gyahtzee.c:136 same-gnome/ui.c:163
+msgid "Game over!"
+msgstr "Žaidimas baigtas!"
+
+#: gnome-stones/main.c:1090
+msgid "Sokoban levels:"
+msgstr "Sokoban lygiai:"
+
+#: gnome-stones/main.c:1118
+msgid "Mine through dirt and collect gems."
+msgstr "Kapstykitės tarp purvo ir rinkite brangakmenius"
+
+#: gnome-stones/main.c:1141
+msgid "_Restart level"
+msgstr "Iš naujo"
+
+#: gnome-stones/main.c:1141
+msgid "Restart the current level"
+msgstr "Pradėti lygį iš naujo"
+
+#: gnome-stones/main.c:1246
+msgid "Scanning private object directory..."
+msgstr "Skanuoju privatų objektų katalogą..."
+
+#: gnome-stones/main.c:1250
+msgid "Scanning public object directory..."
+msgstr "Skanuoju viešą objektų katalogą..."
+
+#: gnome-stones/main.c:1255
+msgid "Filling game widget..."
+msgstr "Užpildau žaidimo lauką..."
+
+#: gnome-stones/main.c:1260
+msgid "Scanning private game directory..."
+msgstr "Skanuoju privatų žaidimo katalogą..."
+
+#: gnome-stones/main.c:1264
+msgid "Scanning public game directory..."
+msgstr "Skanuoju viešą žaidimo katalogą..."
+
+#: gnome-stones/main.c:1268
+msgid "Restoring preferences..."
+msgstr "Atstatau nustatymus..."
+
+#: gnome-stones/player.c:77
+msgid "You gained an extra life!"
+msgstr "Tu gavai papildomą gyvybę!"
+
+#: gnome-stones/player.c:121
+#, c-format
+msgid "Seconds left: %d"
+msgstr "Sekundės liko: %d"
+
+#: gnome-stones/preferences.c:461
+msgid "Neither your chosen game nor the default game could be loaded."
+msgstr "Negalima įkelti nei Jūsų nurodyto, nei standartinio žaidimo."
+
+#: gnome-stones/preferences.c:462
+msgid "Please make sure that GNOME Stones is correctly installed."
+msgstr "Patikrinkite, ar GNOME Akmenys yra teisingai įdiegti!"
+
+#: gnome-stones/preferences.c:463
+msgid "You may be able to select a different game from the preferences dialog."
+msgstr "Jūs galite pabandyti pasirinkti kitokį žaidimą nustatymų lange."
+
+#: gnome-stones/preferences.c:632
+msgid "GNOME Stones Preferences"
+msgstr "GNOME Akmenų nustatymai"
+
+#: gnome-stones/preferences.c:689
+msgid "Caves"
+msgstr "Urvai"
+
+#: gnome-stones/preferences.c:766
+msgid "Device"
+msgstr "Įrenginys"
+
+#: gnome-stones/preferences.c:775
+msgid "Joystick device:"
+msgstr "Vairalazdės įrenginys:"
+
+#. We definatly have a "disable" entry.
+#: gnome-stones/preferences.c:781
+msgid "disabled"
+msgstr "uždraustas"
+
+#: gnome-stones/preferences.c:812
+msgid "Digital joystick emulation"
+msgstr "Skaitmeninis vairalazdės emuliavimas"
+
+#: gnome-stones/preferences.c:821
+msgid "Switch level:"
+msgstr "Šokti į lygį:"
+
+#: gnome-stones/preferences.c:844
+msgid "_Joystick"
+msgstr "_Vairalazdė"
+
+#: gnome-stones/preferences.c:862
+msgid "Enable sound"
+msgstr "Įjungti garsus"
+
+#: gnome-stones/preferences.c:874
+msgid "_Sound"
+msgstr "_Garsas"
+
+#: gnome-stones/preferences.c:914
+msgid "Atari like scrolling"
+msgstr "Atari tipo persukimas"
+
+#: gnome-stones/preferences.c:918
+msgid "Smooth scrolling"
+msgstr "Tolygus persukimas"
+
+#: gnome-stones/preferences.c:922
+msgid "Always in the center"
+msgstr "Visada centre"
+
+#: gnome-stones/preferences.c:934
+msgid "_Misc."
+msgstr "_Kita"
+
+#: gnome-stones/status.c:81
+msgid "Diamonds:"
+msgstr "Deimantai:"
+
+#: gnome-stones/status.c:95
+msgid "Cave:"
+msgstr "Urvas:"
+
+#: gnome-stones/status.c:105
+msgid "Lives:"
+msgstr "Gyvybės:"
+
+#. Local Variables:
+#. mode:c
+#. eval:(load-library "time-stamp")
+#. eval:(make-local-variable 'write-file-hooks)
+#. eval:(add-hook 'write-file-hooks 'time-stamp)
+#. eval:(setq time-stamp-format '(time-stamp-yyyy/mm/dd time-stamp-hh:mm:ss user-login-name))
+#. End:
+#: gnome-stones/tutorial.caves.in.h:1
+msgid "Tutorial caves"
+msgstr "Mokomieji urvai"
+
+#: gnometris/gnometris.desktop.in.h:1
+msgid "Fit falling blocks together"
+msgstr "Priderinkite krentančius blokus vieną prie kito"
+
+#: gnometris/gnometris.desktop.in.h:2 gnometris/tetris.cpp:138
+msgid "Gnometris"
+msgstr "Gnometris"
+
+#: gnometris/gnometris.schemas.in.h:1
+msgid "Drop"
+msgstr "Mesti"
+
+#: gnometris/gnometris.schemas.in.h:2
+msgid "Image to use for drawing blocks"
+msgstr "Paveikslėlis naudojamas piešiant blokus"
+
+#: gnometris/gnometris.schemas.in.h:3
+msgid "Image to use for drawing blocks."
+msgstr "Paveikslėlis naudojamas piešiant blokus."
+
+#: gnometris/gnometris.schemas.in.h:4
+msgid "Key press to drop."
+msgstr "Pametimo klavišas."
+
+#: gnometris/gnometris.schemas.in.h:5
+msgid "Key press to move down."
+msgstr "Judėjimo žemyn klavišas."
+
+#: gnometris/gnometris.schemas.in.h:8
+msgid "Key press to pause."
+msgstr "Pauzės klavišas."
+
+#: gnometris/gnometris.schemas.in.h:9
+msgid "Key press to rotate."
+msgstr "Pasukimo klavišas."
+
+#: gnometris/gnometris.schemas.in.h:10
+msgid "Level to start with"
+msgstr "Pradinis žaidimo lygis"
+
+#: gnometris/gnometris.schemas.in.h:11
+msgid "Level to start with."
+msgstr "Pradinis žaidimo lygis."
+
+#: gnometris/gnometris.schemas.in.h:16
+msgid "Rotate"
+msgstr "Pasukti"
+
+#: gnometris/gnometris.schemas.in.h:17
+msgid "The background color"
+msgstr "Fono spalva"
+
+#: gnometris/gnometris.schemas.in.h:18
+msgid "The background color, in a format gdk_color_parse understands."
+msgstr "Fono spalva, tokiame formate, kokį supranta gdk_color_parse."
+
+#: gnometris/gnometris.schemas.in.h:19
+msgid ""
+"The density of blocks in rows filled at the start of the game. The value is "
+"between 0 (for no blocks) and 10 (for a completely filled row)."
+msgstr ""
+"Užpildytų eilučių su blokais tankis žaidimo pradžioje. Reikšmė yra tarp 0 "
+"(jokių blokų) iki 10 (pilnai užpildyta eilutė)."
+
+#: gnometris/gnometris.schemas.in.h:20
+msgid "The density of filled rows"
+msgstr "Išpildomų blokų tankumas"
+
+#: gnometris/gnometris.schemas.in.h:21
+msgid ""
+"The number of rows that are filled with random blocks at the start of the "
+"game."
+msgstr "Eilučių užpildytų su atsitiktiniais blokais kiekis žaidimo pradžioje."
+
+#: gnometris/gnometris.schemas.in.h:22
+msgid "The number of rows to fill"
+msgstr "Užpildomų eilučių skaičius"
+
+#: gnometris/gnometris.schemas.in.h:23
+msgid ""
+"This selects whether or not to draw the background image over the background "
+"color."
+msgstr "Čia nurodoma ar rodyti fono paveikslėlį virš fono spalvos, ar ne."
+
+#: gnometris/gnometris.schemas.in.h:24
+msgid "Whether to give blocks random colors"
+msgstr "Ar blokų spalvos parenkamos atsitiktinai"
+
+#: gnometris/gnometris.schemas.in.h:25
+msgid "Whether to give blocks random colors."
+msgstr "Ar blokų spalvos parenkamos atsitiktinai."
+
+#: gnometris/gnometris.schemas.in.h:26
+msgid "Whether to preview the next block"
+msgstr "Ar rodyti būsimą bloką"
+
+#: gnometris/gnometris.schemas.in.h:27
+msgid "Whether to preview the next block."
+msgstr "Ar rodyti būsimą bloką."
+
+#: gnometris/gnometris.schemas.in.h:28
+msgid "Whether to rotate counter clock wise"
+msgstr "Ar sukti prieš laikrodžio rodyklę"
+
+#: gnometris/gnometris.schemas.in.h:29
+msgid "Whether to rotate counter clock wise."
+msgstr "Ar sukti prieš laikrodžio rodyklę."
+
+#: gnometris/gnometris.schemas.in.h:30
+msgid "Whether to use sound"
+msgstr "Ar naudoti garsą"
+
+#: gnometris/gnometris.schemas.in.h:31
+msgid "Whether to use sound."
+msgstr "Ar naudoti garsą."
+
+#: gnometris/gnometris.schemas.in.h:32
+msgid "Whether to use the background image"
+msgstr "Ar naudoti fono paveikslėlį"
+
+#: gnometris/main.cpp:38
+msgid "Set starting level (1-10)"
+msgstr "Nustatyti pradinį lygį (1-10)"
+
+#: gnometris/main.cpp:38
+msgid "LEVEL"
+msgstr "LYGIS"
+
+#: gnometris/scoreframe.cpp:68
+msgid "Lines:"
+msgstr "Eilutės:"
+
+#: gnometris/tetris.cpp:253
+msgid "Paused"
+msgstr "Pauzė"
+
+#: gnometris/tetris.cpp:372
+#, c-format
+msgid ""
+"Could not find the theme: \n"
+"%s\n"
+"\n"
+"Please check your gnome-games installation"
+msgstr ""
+"Nepavyko rasti temos: \n"
+"%s\n"
+"\n"
+"Patikrinkite savo gnome-games instaliaciją"
+
+#: gnometris/tetris.cpp:387
+#, c-format
+msgid ""
+"Can't load the image: \n"
+"%s\n"
+"\n"
+"Please check your gnome-games installation"
+msgstr ""
+"Nepavyko įkelti paveikslėlio: \n"
+"%s\n"
+"\n"
+"Patikrinkite savo gnome-games instaliaciją"
+
+#: gnometris/tetris.cpp:728 gnometris/tetris.cpp:729
+msgid "<none>"
+msgstr "<joks>"
+
+#: gnometris/tetris.cpp:757
+msgid "Gnometris preferences"
+msgstr "Gnometris nustatymai"
+
+#: gnometris/tetris.cpp:778
+msgid "Setup"
+msgstr "Nustatymai"
+
+#. pre-filled rows
+#: gnometris/tetris.cpp:785
+msgid "Number of pre-filled rows:"
+msgstr "Iš anksto užpildytų eilučių skaičius:"
+
+#. pre-filled rows density
+#: gnometris/tetris.cpp:800
+msgid "Density of blocks in a pre-filled row:"
+msgstr "Blokų tankumas iš anksto užpildant:"
+
+#. starting level
+#: gnometris/tetris.cpp:815
+msgid "Starting Level:"
+msgstr "Pradinis lygis:"
+
+#: gnometris/tetris.cpp:832
+msgid "Operation"
+msgstr "Operacija"
+
+#: gnometris/tetris.cpp:847
+msgid "Preview next block"
+msgstr "Sekančio bloko peržiūra"
+
+#: gnometris/tetris.cpp:856
+msgid "Use random block colors"
+msgstr "Naudoti atsitiktines blokų spalvas"
+
+#: gnometris/tetris.cpp:867
+msgid "Rotate blocks counterclockwise"
+msgstr "Sukti blokus prieš laikrodžio rodyklę"
+
+#: gnometris/tetris.cpp:880 same-gnome/ui.c:315
+msgid "Theme"
+msgstr "Tema"
+
+#. Block pixmap
+#: gnometris/tetris.cpp:887
+msgid "Block image:"
+msgstr "Bloko paveikslėlis: "
+
+#: gnometris/tetris.cpp:903
+msgid "_Controls"
+msgstr "_Valdymas"
+
+#: gnometris/tetris.cpp:1454
+msgid ""
+"Written for my wife, Matylda\n"
+"Send comments and bug reports to: janusz.gorycki@intel.com"
+msgstr ""
+"Parašytas mano žmonai, Matyldai\n"
+"Siųsk komentarus ir klaidų pranešimus man: janusz.gorycki@intel.com"
+
+#: gnomine/gnomine.c:88 gnomine/gnomine.c:574 same-gnome/game.c:48
+msgid "Small"
+msgstr "Mažas"
+
+#: gnomine/gnomine.c:90 gnomine/gnomine.c:594 same-gnome/game.c:50
+msgid "Large"
+msgstr "Didelis"
+
+#: gnomine/gnomine.c:91 gnomine/gnomine.c:604
+msgid "Custom"
+msgstr "Pasirinktas"
+
+#: gnomine/gnomine.c:170
+msgid "GNOME Mines Scores"
+msgstr "GNOME minų taškai"
+
+#: gnomine/gnomine.c:179 same-gnome/ui.c:142
+msgid "Size:"
+msgstr "Dydis:"
+
+#: gnomine/gnomine.c:260
+msgid "Click a square, any square"
+msgstr "Paspauskite kvadratą, bet kurį iš jų"
+
+#: gnomine/gnomine.c:262
+msgid "Maybe they're all mines ..."
+msgstr "Gal juose visuose yra minos ..."
+
+#: gnomine/gnomine.c:381
+msgid "Faces:"
+msgstr "Veidai:"
+
+#: gnomine/gnomine.c:384
+msgid "Graphics:"
+msgstr "Grafika:"
+
+#: gnomine/gnomine.c:390
+msgid "Resizing and SVG support:"
+msgstr "Dydžio keitimas ir SVG palaikymas:"
+
+#: gnomine/gnomine.c:422 gnomine/gnomine.c:850
+msgid "GNOME Mines"
+msgstr "GNOME Minos"
+
+#: gnomine/gnomine.c:425
+msgid "A Minesweeper clone."
+msgstr "Išminuotojo variantas"
+
+#: gnomine/gnomine.c:569
+msgid "Field size"
+msgstr "Lauko dydis"
+
+#: gnomine/gnomine.c:617
+msgid "Custom size"
+msgstr "Specialus dydis"
+
+#: gnomine/gnomine.c:624
+msgid "Number of mines:"
+msgstr "Minų skaičius:"
+
+#: gnomine/gnomine.c:636
+msgid "Horizontal:"
+msgstr "Gulsčiai:"
+
+#: gnomine/gnomine.c:648
+msgid "Vertical:"
+msgstr "Stačiai:"
+
+#: gnomine/gnomine.c:665
+msgid "Use \"I'm not sure\" flags."
+msgstr "Naudoti \"Aš nesu tikras\" požymius."
+
+#: gnomine/gnomine.c:674
+msgid "GNOME Mines Preferences"
+msgstr "GNOME Minų nustatymai"
+
+#: gnomine/gnomine.c:773
+msgid "Width of grid"
+msgstr "Lauko plotis"
+
+#: gnomine/gnomine.c:774
+msgid "Height of grid"
+msgstr "Lauko aukštis"
+
+#: gnomine/gnomine.c:775
+msgid "Number of mines"
+msgstr "Minų skaičius"
+
+#: gnomine/gnomine.c:775 gtali/setup.c:85 gtali/setup.c:86
+#: same-gnome/same-gnome.c:127
+msgid "NUMBER"
+msgstr "SKAIČIUS"
+
+#: gnomine/gnomine.c:776
+msgid "Size of the board (1=small, 3=large)"
+msgstr "Lauko dydis (1=nedidelis, 3=didelis)"
+
+#: gnomine/gnomine.c:777
+msgid "X location of window"
+msgstr "Lango x padėtis"
+
+#: gnomine/gnomine.c:778
+msgid "Y location of window"
+msgstr "Lango y padėtis"
+
+#: gnomine/gnomine.c:936
+msgid "Flags:"
+msgstr "Vėliavėlės:"
+
+#: gnomine/gnomine.desktop.in.h:1
+msgid "Clear mines from a minefield"
+msgstr "Išvalykite lauką nuo minų"
+
+#: gnomine/gnomine.desktop.in.h:2
+msgid "Mines"
+msgstr "Minos"
+
+#: gnomine/gnomine.schemas.in.h:1
+msgid "Set to true to be able to mark squares as unknown."
+msgstr ""
+"Nustatykite teigiamą reikšmę, jei norite galėti sužymėti neaiškius laukus."
+
+#: gnomine/gnomine.schemas.in.h:2
+msgid "Use the unknown flag"
+msgstr "Naudoti unknown požymį"
+
+#: gnomine/minefield.c:161
+msgid ""
+"Unable to find required images.\n"
+"\n"
+"Please check your gnome-games installation."
+msgstr ""
+"Nepavyko rasti reikalingų paveikslėlių.\n"
+"\n"
+"Patikrinkite savo gnome-games instaliaciją."
+
+#: gnomine/minefield.c:168
+msgid ""
+"Required images have been found, but refused to load.\n"
+"\n"
+"Please check your installation of gnome-games and its dependencies."
+msgstr ""
+"Reikiami paveikslėliai buvo rasti, bet jų įkelti nepavyko.\n"
+"\n"
+"Prašau, patikrinkite Jūsų gnome-games instaliaciją bei jos priklsausomybes."
+
+#: gnomine/minefield.c:178
+msgid "Could not load images"
+msgstr "Nepavyko įkelti paveikslėlių"
+
+#: gnotravex/gnotravex.c:166
+msgid "Sol_ve"
+msgstr "_Išspręsti"
+
+#: gnotravex/gnotravex.c:166
+msgid "Solve the game"
+msgstr "Išspręsti žaidimą"
+
+#: gnotravex/gnotravex.c:182
+msgid "_2×2"
+msgstr "_2x2"
+
+#: gnotravex/gnotravex.c:182
+msgid "Play on a 2×2 board"
+msgstr "Žaisti 2x2 lentoje"
+
+#: gnotravex/gnotravex.c:185
+msgid "_3×3"
+msgstr "_3x3"
+
+#: gnotravex/gnotravex.c:185
+msgid "Play on a 3×3 board"
+msgstr "Žaisti 3x3 lentoje"
+
+#: gnotravex/gnotravex.c:188
+msgid "_4×4"
+msgstr "_4x4"
+
+#: gnotravex/gnotravex.c:188
+msgid "Play on a 4×4 board"
+msgstr "Žaisti 4x4 lentoje"
+
+#: gnotravex/gnotravex.c:191
+msgid "_5×5"
+msgstr "_5x5"
+
+#: gnotravex/gnotravex.c:191
+msgid "Play on a 5×5 board"
+msgstr "Žaisti 5x5 lentoje"
+
+#: gnotravex/gnotravex.c:194
+msgid "_6×6"
+msgstr "_6x6"
+
+#: gnotravex/gnotravex.c:194
+msgid "Play on a 6×6 board"
+msgstr "Žaisti 6x6 lentoje"
+
+#: gnotravex/gnotravex.c:201
+msgid "_Up"
+msgstr "_Aukštyn"
+
+#: gnotravex/gnotravex.c:201
+msgid "Move the pieces up"
+msgstr "Perkelti pasirinktą dalį aukštyn"
+
+#: gnotravex/gnotravex.c:204
+msgid "_Left"
+msgstr "_Kairėn"
+
+#: gnotravex/gnotravex.c:204
+msgid "Move the pieces left"
+msgstr "Perkelti pasirinktą dalį kairėn"
+
+#: gnotravex/gnotravex.c:207
+msgid "_Right"
+msgstr "_Dešinėn"
+
+#: gnotravex/gnotravex.c:207
+msgid "Move the pieces right"
+msgstr "Perkelti pasirinktą dalį dešinėn"
+
+#: gnotravex/gnotravex.c:210
+msgid "_Down"
+msgstr "_Žemyn"
+
+#: gnotravex/gnotravex.c:210
+msgid "Move the pieces down"
+msgstr "Perkelti pasirinktą dalį žemyn"
+
+#: gnotravex/gnotravex.c:239
+msgid "Size of board (2-6)"
+msgstr "Lentos dydis (2-6)"
+
+#: gnotravex/gnotravex.c:240
+msgid "SIZE"
+msgstr "DYDIS"
+
+#: gnotravex/gnotravex.c:739
+msgid "Puzzle solved! Well done!"
+msgstr "Galvosūkis išspręstas! Gerai padirbėjai!"
+
+#: gnotravex/gnotravex.c:742
+msgid "Puzzle solved!"
+msgstr "Galvosūkis išspręstas!"
+
+#: gnotravex/gnotravex.c:1139 mahjongg/mahjongg.c:1075
+msgid "Game paused"
+msgstr "Pauzė žaidime"
+
+#: gnotravex/gnotravex.c:1261
+#, c-format
+msgid "Playing %d×%d board"
+msgstr "Žaidžiama %dx%d lentoje"
+
+#: gnotravex/gnotravex.c:1508
+msgid "A Tetravex clone."
+msgstr "Tetravex variantas"
+
+#: gnotravex/gnotravex.desktop.in.h:1
+msgid "Play a puzzle game matching tiles together"
+msgstr "Žaiskite galvosūkį, kuriame reikia surinkti sutampančias korteles"
+
+#: gnotravex/gnotravex.desktop.in.h:2
+msgid "Tetravex"
+msgstr "Tetravex"
+
+#: gnotravex/gnotravex.schemas.in.h:1
+msgid ""
+"The height of the playing window in pixels. At minimum it should be 240."
+msgstr "Lango aukštis pikseliais. Mažiausia galima reikšmė yra 240."
+
+#: gnotravex/gnotravex.schemas.in.h:2 gnotski/gnotski.schemas.in.h:1
+#: mahjongg/mahjongg.schemas.in.h:1
+msgid "The height of the window"
+msgstr "Lango aukštis"
+
+#: gnotravex/gnotravex.schemas.in.h:3
+msgid "The size of the playing grid"
+msgstr "Žaidimo tinklelio dydis"
+
+#: gnotravex/gnotravex.schemas.in.h:4
+msgid ""
+"The value of this key is used to decide the size of the playing grid. The "
+"valid values are 2 to 8, anything else gets set to 3."
+msgstr ""
+"Šio rakto reikšmė lemia žaidimo tinklelio dydį. Galimos reikšmės nuo 2-ų iki "
+"8-ų, bet kokia kita reikšmė prilyginama 3."
+
+#: gnotravex/gnotravex.schemas.in.h:5
+msgid "The width of the playing window in pixels. At minimum it should be 320."
+msgstr "Lango plotis pikseliais. Mažiausia galima reikšmė yra 320."
+
+#: gnotravex/gnotravex.schemas.in.h:6 gnotski/gnotski.schemas.in.h:6
+#: mahjongg/mahjongg.schemas.in.h:4
+msgid "The width of the window"
+msgstr "Lango plotis"
+
+#. puzzle name
+#: gnotski/gnotski.c:138
+msgid "Only 18 Steps"
+msgstr "Tik 18 žingsnių"
+
+#. puzzle name
+#: gnotski/gnotski.c:151
+msgid "Daisy"
+msgstr "Deizė"
+
+#. puzzle name
+#: gnotski/gnotski.c:164
+msgid "Violet"
+msgstr "Violeta"
+
+#. puzzle name
+#: gnotski/gnotski.c:177
+msgid "Poppy"
+msgstr "Aguona"
+
+#. puzzle name
+#: gnotski/gnotski.c:190
+msgid "Pansy"
+msgstr "Našlaitė"
+
+#. puzzle name
+#: gnotski/gnotski.c:203
+msgid "Snowdrop"
+msgstr "Snieguolė"
+
+#. puzzle name
+#: gnotski/gnotski.c:216
+msgid "Red Donkey"
+msgstr "Raudonas asilas"
+
+#. puzzle name
+#: gnotski/gnotski.c:229
+msgid "Trail"
+msgstr "Pėdsakas"
+
+#. puzzle name
+#: gnotski/gnotski.c:242
+msgid "Ambush"
+msgstr "Pasala"
+
+#. puzzle name
+#: gnotski/gnotski.c:255
+msgid "Agatka"
+msgstr "Agatka"
+
+#. puzzle name
+#: gnotski/gnotski.c:266
+msgid "Success"
+msgstr "Sėkmė"
+
+#. puzzle name
+#: gnotski/gnotski.c:276
+msgid "Bone"
+msgstr "Kaulas"
+
+#. puzzle name
+#: gnotski/gnotski.c:289
+msgid "Fortune"
+msgstr "Fortūna"
+
+#. puzzle name
+#: gnotski/gnotski.c:303
+msgid "Fool"
+msgstr "Kvailys"
+
+#. puzzle name
+#: gnotski/gnotski.c:313
+msgid "Solomon"
+msgstr "Saliamonas"
+
+#. puzzle name
+#: gnotski/gnotski.c:326
+msgid "Cleopatra"
+msgstr "Kleopatra"
+
+#. puzzle name
+#: gnotski/gnotski.c:338
+msgid "Shark"
+msgstr "Ryklys"
+
+#. puzzle name
+#: gnotski/gnotski.c:350
+msgid "Rome"
+msgstr "Roma"
+
+#. puzzle name
+#: gnotski/gnotski.c:362
+msgid "Pennant Puzzle"
+msgstr "Vėliavėlių galvosūkis"
+
+#. puzzle name
+#: gnotski/gnotski.c:375
+msgid "Ithaca"
+msgstr "Ithaca"
+
+#. puzzle name
+#: gnotski/gnotski.c:398
+msgid "Pelopones"
+msgstr "Pelopones"
+
+#. puzzle name
+#: gnotski/gnotski.c:412
+msgid "Transeuropa"
+msgstr "Transeuropa"
+
+#. puzzle name
+#: gnotski/gnotski.c:424
+msgid "Lodzianka"
+msgstr "Lodzianka"
+
+#. puzzle name
+#: gnotski/gnotski.c:435
+msgid "Polonaise"
+msgstr "Polonezas"
+
+#. puzzle name
+#: gnotski/gnotski.c:448
+msgid "Baltic Sea"
+msgstr "Baltijos jūra"
+
+#. puzzle name
+#: gnotski/gnotski.c:462
+msgid "American Pie"
+msgstr "Amerikietiškas pyragas"
+
+#. puzzle name
+#: gnotski/gnotski.c:478
+msgid "Traffic Jam"
+msgstr "Eismo kamštis"
+
+#. puzzle name
+#: gnotski/gnotski.c:489
+msgid "Sunshine"
+msgstr "Saulės šviesa"
+
+#. puzzle name
+#: gnotski/gnotski.c:528
+msgid "Block 10"
+msgstr "10 blokas"
+
+#. puzzle name
+#: gnotski/gnotski.c:539
+msgid "Block 10 Pro"
+msgstr "10 blokas pro"
+
+#. puzzle name
+#: gnotski/gnotski.c:550
+msgid "Climb 12"
+msgstr "Lipimas 12"
+
+#. puzzle name
+#: gnotski/gnotski.c:561
+msgid "Climb 12 Pro"
+msgstr "Lipimas 12 pro"
+
+#. puzzle name
+#: gnotski/gnotski.c:572
+msgid "Climb 15 Winter"
+msgstr "Lipimas 15 žiema"
+
+#. puzzle name
+#: gnotski/gnotski.c:585
+msgid "Climb 15 Spring"
+msgstr "Lipimas 15 pavasaris"
+
+#. puzzle name
+#: gnotski/gnotski.c:598
+msgid "Climb 15 Summer"
+msgstr "Lipimas 15 vasara"
+
+#. puzzle name
+#: gnotski/gnotski.c:611
+msgid "Climb 15 Fall"
+msgstr "Lipimas 15 ruduo"
+
+#. puzzle name
+#: gnotski/gnotski.c:624
+msgid "Climb 24 Pro"
+msgstr "Lipimas 24 pro"
+
+#. set of puzzles
+#: gnotski/gnotski.c:655
+msgid "HuaRong Trail"
+msgstr "HuaRong pėdsakas"
+
+#. set of puzzles
+#: gnotski/gnotski.c:657
+msgid "Challenge Pack"
+msgstr "Iššukių paketas"
+
+#. set of puzzles
+#: gnotski/gnotski.c:659
+msgid "Skill Pack"
+msgstr "Įgudžių paketas"
+
+#. set of puzzles
+#: gnotski/gnotski.c:661
+msgid "Minoru Climb"
+msgstr "Minoru lipimas"
+
+#: gnotski/gnotski.c:662
+msgid "_Restart Puzzle"
+msgstr "_Perleisti galvosūkį"
+
+#: gnotski/gnotski.c:663
+msgid "Next Puzzle"
+msgstr "Sekantis galvosūkis"
+
+#: gnotski/gnotski.c:664
+msgid "Previous Puzzle"
+msgstr "Ankstesnysis galvosūkis"
+
+#: gnotski/gnotski.c:669
+msgid "_Scores"
+msgstr "_Taškai"
+
+#: gnotski/gnotski.c:838
+msgid "Level completed. Well done."
+msgstr "Lygis baigtas. Gerai padirbėjai."
+
+#: gnotski/gnotski.c:1175
+msgid "Moves:"
+msgstr "Ėjimai:"
+
+#: gnotski/gnotski.c:1209
+#, c-format
+msgid ""
+"Could not find the image: \n"
+"%s\n"
+"\n"
+"Please check your gnome-games installation."
+msgstr ""
+"Nepavyko rasti paveikslėlio: \n"
+"%s\n"
+"\n"
+"Patikrinkite savo gnome-games instaliaciją."
+
+#: gnotski/gnotski.c:1402
+#, c-format
+msgid "Level %d : %s"
+msgstr "Lygis %d : %s"
+
+#: gnotski/gnotski.c:1557
+#, c-format
+msgid "This puzzle is solvable in %d move."
+msgid_plural "This puzzle is solvable in %d moves."
+msgstr[0] "Šis galvosūkis išsprendžiamas %d ėjimu."
+msgstr[1] "Šis galvosūkis išsprendžiamas %d ėjimais"
+msgstr[2] "Šis galvosūkis išsprendžiamas per %d ėjimų"
+
+#: gnotski/gnotski.c:1582
+msgid "Sliding Block Puzzles"
+msgstr "Slystančių blokų galvosūkis"
+
+#: gnotski/gnotski.desktop.in.h:1
+msgid "Klotski"
+msgstr "Klotski"
+
+#: gnotski/gnotski.desktop.in.h:2
+msgid "Solve puzzles by sliding blocks"
+msgstr "Išspręskite galvosūkį perstumdydami blokus"
+
+#: gnotski/gnotski.schemas.in.h:2
+msgid "The number of the puzzle being played."
+msgstr "Žaistų galvosūkių skaičius."
+
+#: gnotski/gnotski.schemas.in.h:3
+msgid "The puzzle in play"
+msgstr "Žaidžiamas galvosūkis"
+
+#: gnotski/gnotski.schemas.in.h:4
+msgid ""
+"The requested height of the main window in pixels. If this isn't big enough "
+"it will be ignored."
+msgstr ""
+"Norimas pagrindinio lango aukštis pikseliais. Jei jis bus nepakankamai "
+"didelis - jo bus nepaisoma."
+
+#: gnotski/gnotski.schemas.in.h:5
+msgid ""
+"The requested width of the main window in pixels. If this isn't big enough "
+"it will be ignored."
+msgstr ""
+"Norimas pagrindinio lango plotis pikseliais. Jei jis bus nepakankamai "
+"didelis - jo bus nepaisoma."
+
+#: gtali/clist.c:141
+msgid "Already used! Where do you want to put that?"
+msgstr "Jau panaudota! Kur norėtumėt padėti šitai?"
+
+#. Arrgh - lets all use the same tabs under emacs:
+#. Local Variables:
+#. tab-width: 8
+#. c-basic-offset: 8
+#. indent-tabs-mode: nil
+#. End:
+#.
+#: gtali/gtali.desktop.in.h:1
+msgid "Play a poker-style dice game"
+msgstr "Žaiskite pokerio stiliaus kauliukų žaidimą"
+
+#: gtali/gtali.desktop.in.h:2
+msgid "Tali"
+msgstr "Tali"
+
+#: gtali/gtali.schemas.in.h:1
+msgid ""
+"Choose whether or not to insert a delay between the computer's dice rolls so "
+"the player can follow what it is doing."
+msgstr ""
+"Pasirinkite ar įterpti pauzes tarp kompiuterio vykdomų kauliukų metimų, kad "
+"žaidėjas galėtų sekti žaidimo eigą."
+
+#. --- Button ---
+#: gtali/gtali.schemas.in.h:2 gtali/setup.c:288
+msgid "Delay between rolls"
+msgstr "Delsa tarp metimų"
+
+#: gtali/gtali.schemas.in.h:3
+msgid "Display the computer's thoughts"
+msgstr "Rodyti kompiuterio mintis"
+
+#: gtali/gtali.schemas.in.h:4
+msgid ""
+"If set to true, a dump of the AI's working will be done to standard output."
+msgstr ""
+"Jei teigiama, kompiuterinių oponentų veikla bus rodoma standartiniame "
+"programos išvedime."
+
+#: gtali/gtali.schemas.in.h:5
+msgid "[Human,Wilber,Bill,Monica,Kenneth,Janet]"
+msgstr "[Žmogus,Vilberis,Bilas,Monika,Kenetas,Džanetė]"
+
+#: gtali/gyahtzee.c:62
+msgid "GNOME Tali"
+msgstr "GNOME Tali"
+
+#: gtali/gyahtzee.c:116
+msgid "The game is a draw!"
+msgstr "Žaidimas baigėsi lygiosiomis!"
+
+#: gtali/gyahtzee.c:131
+#, c-format
+msgid "%s wins the game with %d point"
+msgid_plural "%s wins the game with %d points"
+msgstr[0] "%s laimi žaidimą su %d tašku"
+msgstr[1] "%s laimi žaidimą su %d taškais"
+msgstr[2] "%s laimi žaidimą su %d taškų"
+
+#: gtali/gyahtzee.c:198
+#, c-format
+msgid "Computer playing for %s"
+msgstr "Kompiuteris žaidžia už %s"
+
+#: gtali/gyahtzee.c:201
+#, c-format
+msgid "%s! -- You're up."
+msgstr "%s! -- Jūsų eilė."
+
+#: gtali/gyahtzee.c:295 gtali/gyahtzee.c:611
+msgid "Select dice to re-roll, press Roll!, or select score slot."
+msgstr ""
+"Pasirink kauliukus kuriuos perridenti, spausk Ridenti! arba pasirink "
+"rezultatų eilutę."
+
+#: gtali/gyahtzee.c:323
+msgid "Roll"
+msgstr "Ridenti"
+
+#: gtali/gyahtzee.c:379 gtali/gyahtzee.c:402 gtali/yahtzee.c:171
+msgid "You're only allowed three rolls! Select a score box."
+msgstr "Jums leidžiama ridenti tik triskart! Pasirinkite rezultatų dėžutę."
+
+#: gtali/gyahtzee.c:445
+msgid "GNOME version (1998):"
+msgstr "GNOME versija (1998):"
+
+#: gtali/gyahtzee.c:447
+msgid "Curses version (1992):"
+msgstr "Curses versija (1992):"
+
+#: gtali/gyahtzee.c:477
+msgid "A sort of poker with dice and less money."
+msgstr ""
+"Kažkas panašaus į pokerį su kauliukais ir mažesne grėsme Jūsų piniginei."
+
+#: gtali/gyahtzee.c:657
+msgid "Roll!"
+msgstr "Ridenti!"
+
+#: gtali/setup.c:76
+msgid "Calculate random die throws (debug)"
+msgstr "Skaičiuoti atsitiktinius kauliukų metimus (derinimui)"
+
+#: gtali/setup.c:82
+msgid "Delay computer moves"
+msgstr "Uždelsti kompiuterio ėjimus"
+
+#: gtali/setup.c:83
+msgid "Show high scores and exit"
+msgstr "Parodyti rekordus ir išeiti"
+
+#: gtali/setup.c:84
+msgid "Display computer thoughts"
+msgstr "Rodyti kompiuterio mintis"
+
+#: gtali/setup.c:85
+msgid "Number of computer opponents"
+msgstr "Kompiuterinių varžovų kiekis"
+
+#: gtali/setup.c:86
+msgid "Number of human opponents"
+msgstr "Žmogiškų varžovų kiekis"
+
+#: gtali/setup.c:98
+msgid "Current game will complete with original number of players."
+msgstr "Esamas žaidimas bus baigtas su originaliu žaidėjų skaičiumi."
+
+#: gtali/setup.c:231
+msgid "GTali Preferences"
+msgstr "GTali Nustatymai"
+
+#: gtali/setup.c:255
+msgid "Human Players"
+msgstr "Žmogiški žaidėjai"
+
+#: gtali/setup.c:280
+msgid "Computer Opponents"
+msgstr "Kompiuterio varžovai"
+
+#: gtali/setup.c:298
+msgid "Number of opponents:"
+msgstr "Varžovų skaičius:"
+
+#. --- PLAYER NAMES FRAME ----
+#: gtali/setup.c:313
+msgid "Player Names"
+msgstr "Žaidėjų Vardai"
+
+#: gtali/yahtzee.c:70
+msgid "1s [total of 1s]"
+msgstr "1-tukai [1-tukų suma]"
+
+#: gtali/yahtzee.c:71
+msgid "2s [total of 2s]"
+msgstr "2-tukai [2-tukų suma]"
+
+#: gtali/yahtzee.c:72
+msgid "3s [total of 3s]"
+msgstr "3-tukai [3-tukų suma]"
+
+#: gtali/yahtzee.c:73
+msgid "4s [total of 4s]"
+msgstr "4-tukai [4-tukų suma]"
+
+#: gtali/yahtzee.c:74
+msgid "5s [total of 5s]"
+msgstr "5-tukai [5-tukų suma]"
+
+#: gtali/yahtzee.c:75
+msgid "6s [total of 6s]"
+msgstr "6-tukai [6-tukų suma]"
+
+#. End of upper panel
+#: gtali/yahtzee.c:77
+msgid "3 of a Kind [total]"
+msgstr "3 vienodi [suma]"
+
+#: gtali/yahtzee.c:78
+msgid "4 of a Kind [total]"
+msgstr "4 vienodi [suma]"
+
+#: gtali/yahtzee.c:79
+msgid "Full House [25]"
+msgstr "Pilni namai [25]"
+
+#: gtali/yahtzee.c:80
+msgid "Small Straight [30]"
+msgstr "Mažoji tiesė [30]"
+
+#: gtali/yahtzee.c:81
+msgid "Large Straight [40]"
+msgstr "Didžioji tiesė [40]"
+
+#: gtali/yahtzee.c:82
+msgid "Yahtzee [50]"
+msgstr "Yahtzee [50]"
+
+#: gtali/yahtzee.c:83
+msgid "Chance [total]"
+msgstr "Šansas [suma]"
+
+#. End of lower panel
+#: gtali/yahtzee.c:85
+msgid "Lower Total"
+msgstr "Žemesniųjų suma"
+
+#: gtali/yahtzee.c:86
+msgid "Grand Total"
+msgstr "Visa suma"
+
+#. Need to squish between upper and lower pannel
+#: gtali/yahtzee.c:88
+msgid "Upper total"
+msgstr "Aukštesniųjų suma"
+
+#: gtali/yahtzee.c:89
+msgid "Bonus if >62"
+msgstr "Premija, jei >62"
+
+#: gtali/yahtzee.c:452
+msgid "How many times do you wish to roll?"
+msgstr "Kiek kartų Jūs norite ridenti?"
+
+#: gtali/yahtzee.c:457
+msgid "Generating ..."
+msgstr "Generuojama ..."
+
+#: gtali/yahtzee.c:492
+msgid "Results"
+msgstr "Rezultatai"
+
+#: gtali/yahtzee.c:492
+msgid "Num Rolls"
+msgstr "Metimų skaičius"
+
+#: gtali/yahtzee.c:492
+msgid "Total"
+msgstr "Suma"
+
+#: iagno/gnothello.c:111
+msgid "Iagno server to use"
+msgstr "Naudojamas Iagno serveris"
+
+#: iagno/gnothello.c:390 iagno/gnothello.c:733 iagno/iagno.desktop.in.h:1
+#: iagno/iagno.soundlist.in.h:2
+msgid "Iagno"
+msgstr "Iagno"
+
+#: iagno/gnothello.c:392
+msgid "GNOME version of the popular Othello disk flipping game."
+msgstr "Populiaraus Othello diskų vartymo žaidimo Gnome versija"
+
+#: iagno/gnothello.c:801
+msgid "Welcome to Iagno!"
+msgstr "Sveikas patekęs į Iagno!"
+
+#: iagno/gnothello.c:809 iagno/gnothello.c:811
+#, c-format
+msgid "%.2d"
+msgstr "%.2d"
+
+#: iagno/iagno.desktop.in.h:2
+msgid "Play a game of Reversi"
+msgstr "Žaisti Reversi žaidimą"
+
+#: iagno/iagno.soundlist.in.h:1
+msgid "Game over"
+msgstr "Žaidimas baigtas"
+
+#: iagno/iagno.soundlist.in.h:3
+msgid "Piece flipping"
+msgstr "Šaškės apsiverčia"
+
+#: iagno/othello.c:717
+msgid "Light must pass, Dark's move"
+msgstr "Šviesusis turi praleisti, Tamsiojo ėjimas"
+
+#: iagno/othello.c:729
+msgid "Dark must pass, Light's move"
+msgstr "Tamsusis turi praleisti, Šviesiojo ėjimas"
+
+#: iagno/properties.c:495
+msgid "Iagno Preferences"
+msgstr "Iagno Nustatymai"
+
+#: iagno/properties.c:519
+msgid "Use quick moves"
+msgstr "Greiti ėjimai"
+
+#: iagno/properties.c:634
+msgid "None"
+msgstr "Jokios"
+
+#: iagno/properties.c:643
+msgid "Partial"
+msgstr "Dalinė"
+
+#: iagno/properties.c:652
+msgid "Complete"
+msgstr "Pilna"
+
+#: iagno/properties.c:667
+msgid "Stagger flips"
+msgstr "Svirduliuojantys apsivertimai"
+
+#: libgames-support/games-card-selector.c:52
+msgid "Card Style"
+msgstr "Kortų stilius"
+
+#: libgames-support/games-controls.c:158 libgames-support/games-controls.c:332
+#: libgames-support/games-controls.c:404
+msgid "No key"
+msgstr "Joks klavišas"
+
+#: libgames-support/games-controls.c:203
+msgid "<Press a Key>"
+msgstr "<Spauskite klavišą>"
+
+#: libgames-support/games-controls.c:391
+msgid "Unknown Command"
+msgstr "Nežinoma komanda"
+
+#: libgames-support/games-gconf.c:66
+#, c-format
+msgid "There was an error accessing GConf: %s"
+msgstr "Įvyko klaida pasiekiant GConf: %s"
+
+#: libgames-support/games-gconf.c:79
+msgid "The default configuration values could not be retrieved correctly."
+msgstr "Nepavyko gauti standartinių nustatymų reikšmių."
+
+#: libgames-support/games-gconf.c:80
+msgid ""
+"Please check your GConf configuration, specifically that the schemas have "
+"been installed correctly."
+msgstr "Patikrinkite Jūsų GConf nustatymus. Ar schemos yra teisingai įdiegtos."
+
+#: libgames-support/games-gridframe.c:181
+#: libgames-support/games-gridframe.c:188
+msgid "X Padding"
+msgstr "X užpildymas"
+
+#: libgames-support/games-gridframe.c:182
+msgid "Extra space to add to the width allocation."
+msgstr "Papildoma erdvė pridedama prie paskirto pločio."
+
+#: libgames-support/games-gridframe.c:189
+msgid "Extra space to add to the height allocation."
+msgstr "Papildoma erdvė pridedama prie paskirto aukščio."
+
+#: libgames-support/games-gridframe.c:195
+msgid "Width Multiple"
+msgstr "Pločio kartotinis"
+
+#: libgames-support/games-gridframe.c:196
+msgid "What multiple to constrain the width to."
+msgstr "Į kokį kartotinį paversti plotį."
+
+#: libgames-support/games-gridframe.c:202
+msgid "Height Multiple"
+msgstr "Aukščio kartotinis"
+
+#: libgames-support/games-gridframe.c:203
+msgid "What multiple to constrain the height to."
+msgstr "Į kokį kartotinį paversti aukštį."
+
+#: libgames-support/games-network-dialog.c:110
+#, c-format
+msgid "The player %s joined the game."
+msgstr "Žaidėjas %s prisijungė prie žaidimo."
+
+#: libgames-support/games-network-dialog.c:138
+msgid "New Network Game"
+msgstr "Naujas tinklo žaidimas"
+
+#. Create Network Status Frame.
+#: libgames-support/games-network-dialog.c:144
+msgid "Network Status:"
+msgstr "Tinklo būklė:"
+
+#: libgames-support/games-network-dialog.c:158
+msgid "Please start a new network game.\n"
+msgstr "Prašau pradėkite naują tinklo žaidimą.\n"
+
+#: libgames-support/games-network-dialog.c:162
+msgid "_Connect"
+msgstr "Prisi_jungti"
+
+#: libgames-support/games-network-dialog.c:164
+msgid "_Start game"
+msgstr "_Pradėti žaidimą"
+
+#: libgames-support/games-network-dialog.c:202
+msgid "Invalid name"
+msgstr "Netinkamas vardas"
+
+#: libgames-support/games-network-dialog.c:218
+msgid "A new gnome games server was successfully started."
+msgstr "Naujas GNOME žaidimų serveris buvo paleistas sėkmingai."
+
+#: libgames-support/games-network-dialog.c:261
+msgid "Network Configuration"
+msgstr "Tinklo konfigūracija"
+
+#: libgames-support/games-network-dialog.c:267
+msgid "Your playername:"
+msgstr "Jūsų žaidėjo vardas:"
+
+#: libgames-support/games-network-dialog.c:279
+msgid "Player"
+msgstr "Žaidėjas"
+
+#: libgames-support/games-network-dialog.c:291
+msgid "Network connection method"
+msgstr "Tinklo prisijungimo metodas"
+
+#: libgames-support/games-network-dialog.c:296
+msgid "Gnome Games Server"
+msgstr "GNOME žaidimų serveris"
+
+#: libgames-support/games-network-dialog.c:302
+msgid "Host Local Game"
+msgstr "Paleisti vietinį žaidimą"
+
+#: libgames-support/games-network-dialog.c:320
+msgid "Game name:"
+msgstr "Žaidimo pavadinimas:"
+
+#: libgames-support/games-network-dialog.c:331
+msgid "Join Local Game"
+msgstr "Prisijungti prie vietinio žaidimo"
+
+#: libgames-support/games-network-dialog.c:348
+msgid "Hostname:"
+msgstr "Kompiuterio vardas:"
+
+#: libgames-support/games-network-dialog.c:360
+msgid "Local Games:"
+msgstr "Vietiniai žaidimai:"
+
+#: libgames-support/games-network-dialog.c:441
+msgid "No local game selected."
+msgstr "Nepasirinkti jokie vietiniai žaidimai."
+
+#: libgames-support/games-network.c:121
+msgid "Network initialization complete."
+msgstr "Tinklo susijungimas paleistas."
+
+#: libgames-support/games-network.c:131
+msgid "Network shutdown in progress."
+msgstr "Atsijungiama nuo tinklo."
+
+#. Shut down the connection, either it was broken or someone is messing with us
+#: libgames-support/games-network.c:254
+msgid "The remote player disconnected"
+msgstr "Nutolęs žaidėjas atsijungė"
+
+#: libgames-support/games-network.c:274
+msgid "Error occurred during connect attempt."
+msgstr "Įvyko klaida bandant prisijungti."
+
+#: libgames-support/games-network.c:276 libgames-support/games-network.c:362
+msgid "Connection succeeded, waiting for opponent"
+msgstr "Susijungimas sėkmingas, laukiama priešininko"
+
+#: libgames-support/games-network.c:286
+msgid "Error occurred during write."
+msgstr "Įvyko rašymo klaida."
+
+#: libgames-support/games-network.c:341
+msgid "Cleaning up connection"
+msgstr "Išvalomi susijungimo duomenys"
+
+#: libgames-support/games-network.c:353
+msgid "Connection in progress..."
+msgstr "Jungiamasi..."
+
+#: libgames-support/games-network.c:357
+msgid "Connection failed"
+msgstr "Jungtis nepavyko"
+
+#: libgames-support/games-network.c:385
+msgid "No game server defined"
+msgstr "Nenurodytas žaidimų serveris"
+
+#: libgames-support/games-network.c:466 libgames-support/games-network.c:547
+#: libgames-support/games-network.c:555
+msgid ""
+"Local Area Network game could not be started. \n"
+"Try running mDNSResponder."
+msgstr ""
+"Nepavyko paleisti vietinio tinklo žaidimo.\n"
+"Pabandykite paleisti mDNSResponder."
+
+#: libgames-support/games-preimage.c:165 libgames-support/games-preimage.c:256
+msgid "Image rendering failed."
+msgstr "Paveikslėlių atvaizdavimas nepavyko."
+
+#. Translators: this is for a minutes, seconds time display.
+#: libgames-support/games-scores-dialog.gob:115
+#, c-format
+msgid "%dm %ds"
+msgstr "%dm %ds"
+
+#. Note that this assumes the default style is plain.
+#: libgames-support/games-scores-dialog.gob:221
+#: libgames-support/games-scores-dialog.gob:304
+msgid "Score"
+msgstr "Taškai"
+
+#: libgames-support/games-scores-dialog.gob:300
+msgid "Time"
+msgstr "Laikas"
+
+#: libgames-support/libgnomegames.schemas.in.h:1
+msgid "Network game mode"
+msgstr "Tinklo žaidimo režimas"
+
+#: libgames-support/libgnomegames.schemas.in.h:2
+msgid "The game server"
+msgstr "Žaidimų serveris"
+
+#: libgames-support/libgnomegames.schemas.in.h:3
+msgid "The identifier for the game"
+msgstr "Žaidimo identifikatorius"
+
+#: libgames-support/libgnomegames.schemas.in.h:4
+msgid ""
+"The mode of network game to use. 1 = Server, 2 = LAN Host, 3 = LAN Client."
+msgstr ""
+"Tinklinio žaidimo režimas. 1 = serveris, 2 = vietinio tinklo serveris, 3 = "
+"vietinio tinklo klientas."
+
+#: libgames-support/libgnomegames.schemas.in.h:5
+msgid "The players nickname"
+msgstr "Žaidėjo slapyvardis"
+
+#: libgames-support/libgnomegames.schemas.in.h:6
+msgid "The players nickname."
+msgstr "Žaidėjo slapyvardis."
+
+#: libgames-support/libgnomegames.schemas.in.h:7
+msgid ""
+"This string identifies the default game to connect to or create (depending "
+"on mode)."
+msgstr ""
+"Ši eilutė identifikuoja įprastą žaidimą prie kurio prisijungiama arba kurį "
+"sukurti (priklauso nuo režimo)."
+
+#: libgames-support/libgnomegames.schemas.in.h:8
+msgid ""
+"When using server mode, which game server to contact. This accepts the usual "
+"hostname or dotted quad notation."
+msgstr ""
+"Kai naudojamas serverio režimas, prie kurio serverio prisijungti. Priimtinas "
+"įprastas kompiuterio vardas arba taškais atskirtas keturgubas žymėjimas."
+
+#: mahjongg/drawing.c:286
+msgid "This image may be corrupt."
+msgstr "Šis paveikslėlis gali būti sugadintas."
+
+#: mahjongg/drawing.c:428
+#, c-format
+msgid ""
+"Unable to locate file: '%s'\n"
+"\n"
+"Also, the default tile set could not be found."
+msgstr ""
+"Nepavyko rasti bylos: „%s“\n"
+"\n"
+"Taip pat nerastas įprastasis koklių rinkinys."
+
+#: mahjongg/drawing.c:430
+#, c-format
+msgid ""
+"Unable to locate file: '%s'\n"
+"\n"
+"The default tile set will be loaded instead."
+msgstr ""
+"Nepavyko rasti bylos: „%s“\n"
+"\n"
+"Vietoje to, bus įkeltas įprastasis koklių rinkinys."
+
+#: mahjongg/drawing.c:446
+#, c-format
+msgid ""
+"Unable to load file: '%s'\n"
+"\n"
+"This tile set was found but did not load."
+msgstr ""
+"Nepavyko įkelti bylos: „%s“\n"
+"\n"
+"Šis koklių rinkinys rastas, bet nepavyko jo įkelti."
+
+#: mahjongg/mahjongg.c:145
+msgid "Show or hide the toolbar"
+msgstr "Rodyti arba paslėpti įrankių juostą"
+
+#: mahjongg/mahjongg.c:171
+msgid "Restart"
+msgstr "Iš naujo"
+
+#: mahjongg/mahjongg.c:171
+msgid "Restart game"
+msgstr "Iš naujo"
+
+#: mahjongg/mahjongg.c:177
+msgid "Pause game"
+msgstr "Pauzė žaidime"
+
+#: mahjongg/mahjongg.c:183
+msgid "Undo previous move"
+msgstr "Atšaukti paskutinį ėjimą"
+
+#: mahjongg/mahjongg.c:187
+msgid "Redo"
+msgstr "Pakartoti"
+
+#: mahjongg/mahjongg.c:189
+msgid "Get a hint"
+msgstr "Gauti patarimą"
+
+#: mahjongg/mahjongg.c:208
+msgid "Could not load tile set"
+msgstr "Nepavyko įkelti koklių rinkinio"
+
+#: mahjongg/mahjongg.c:212 mahjongg/mahjongg.c:788
+msgid "Preferences"
+msgstr "Savybės"
+
+#: mahjongg/mahjongg.c:424
+msgid ""
+"Do you want to finish the current game or start playing with the new map "
+"immediately?"
+msgstr ""
+"Ar norite užbaigti šį žaidimą, ar tučtuojau pradėti žaisti su nauju "
+"žemėlapiu?"
+
+#: mahjongg/mahjongg.c:425
+msgid ""
+"If you choose to finish with the old map then the next game will use the new "
+"map."
+msgstr ""
+"Jeigu pasirinksite užbaigti su senu žemėlapiu, tada sekančiame žaidime bus "
+"naudojamas naujas žemėlapis."
+
+#: mahjongg/mahjongg.c:427
+msgid "_Finish"
+msgstr "_Baigti"
+
+#: mahjongg/mahjongg.c:684 mahjongg/mahjongg.c:689
+msgid "These tiles don't match."
+msgstr "Kokliai nesutampa."
+
+#: mahjongg/mahjongg.c:725
+msgid "Shuffle"
+msgstr "Sumaišyti"
+
+#: mahjongg/mahjongg.c:807
+msgid "Tiles"
+msgstr "Kokliai"
+
+#: mahjongg/mahjongg.c:815
+msgid "Tile Set"
+msgstr "Koklių rūšis"
+
+#: mahjongg/mahjongg.c:828
+msgid "Maps"
+msgstr "Planai"
+
+#: mahjongg/mahjongg.c:836
+msgid "Select Map"
+msgstr "Pasirink planą:"
+
+#: mahjongg/mahjongg.c:849
+msgid "Colors"
+msgstr "Spalvos"
+
+#: mahjongg/mahjongg.c:857
+msgid "Background Color"
+msgstr "Fono Spalva:"
+
+#: mahjongg/mahjongg.c:871
+msgid "Warnings"
+msgstr "Įspėjimai"
+
+#: mahjongg/mahjongg.c:877
+msgid "Warn when tiles don't match"
+msgstr "Įspėti, kai kokliai nesutampa"
+
+#: mahjongg/mahjongg.c:994
+msgid "Maps:"
+msgstr "Žemėlapis:"
+
+#: mahjongg/mahjongg.c:998
+msgid "Tiles:"
+msgstr "Kokliai:"
+
+#: mahjongg/mahjongg.c:1030
+msgid "GNOME Mahjongg"
+msgstr "GNOME Mahjongg"
+
+#: mahjongg/mahjongg.c:1033
+msgid "GNOME version of the Eastern tile game, Mahjongg."
+msgstr "Iš rytų kilusio kortelių žaidimo Mahjongg Gnome versija."
+
+#: mahjongg/mahjongg.c:1405
+msgid "Sorry, I was unable to find a playable configuration."
+msgstr "Labai gaila, bet sistemai nepavyko rasti žaidimui tinkamų nustatymų."
+
+#: mahjongg/mahjongg.c:1465 mahjongg/mahjongg.desktop.in.h:2
+msgid "Mahjongg"
+msgstr "Mahjongg"
+
+#: mahjongg/mahjongg.c:1473
+msgid "Tiles Left:"
+msgstr "Koklių liko: "
+
+#: mahjongg/mahjongg.c:1482
+msgid "Moves Left:"
+msgstr "Ėjimų liko: "
+
+#: mahjongg/mahjongg.c:1547
+msgid "Welcome to GNOME Mahjongg!"
+msgstr "Malonu, kad pasileidote GNOME Mahjongg!"
+
+#: mahjongg/mahjongg.desktop.in.h:1
+msgid "Disassemble a pile of tiles by removing matching pairs"
+msgstr "Išvalykite kortelių krūvą surinkdami sutampančias kortelių poras"
+
+#: mahjongg/mahjongg.schemas.in.h:2
+msgid ""
+"The requested height of the main window in pixels. Note that the widgets the "
+"window contains are at least 200 pixels high."
+msgstr ""
+"Norimas pagrindinio lango dydis pikseliais. Atkreipkite dėmesį į tai, kad "
+"lango objektų aukštis viršija 200 pikselių"
+
+#: mahjongg/mahjongg.schemas.in.h:3
+msgid ""
+"The requested width of the main window in pixels. Note that the widgets the "
+"window contains are at least 320 pixels wide."
+msgstr ""
+"Norimas pagrindinio lango plotis pikseliais. Atkreipkite dėmesį į tai, kad "
+"lango objektų plotis viršija 320 pikselių."
+
+#: mahjongg/maps.c:535
+msgid "Difficult"
+msgstr "Sunku"
+
+#: mahjongg/maps.c:536
+msgid "Confounding Cross"
+msgstr "Pritrenkiantis kryžius"
+
+#: mahjongg/maps.c:537
+msgid "Pyramid's Walls"
+msgstr "Piramidės sienos"
+
+#: mahjongg/maps.c:538
+msgid "Tic-Tac-Toe"
+msgstr "Tic-Tac-Toe"
+
+#: mahjongg/maps.c:539
+msgid "Cloud"
+msgstr "Debesis"
+
+#: mahjongg/maps.c:540
+msgid "Red Dragon"
+msgstr "Raudonas drakonas"
+
+#: mahjongg/maps.c:542
+msgid "Four Bridges"
+msgstr "Keturi tiltai"
+
+#: mahjongg/maps.c:543
+msgid "The Ziggurat"
+msgstr "The Ziggurat"
+
+#. FIXME: This is long enough to resize the window upwards when
+#. * the game finishes.
+#: same-gnome/game.c:362
+msgid "1000 point bonus for clearing the board!"
+msgstr "1000 papildomų taškų už lentos išvalymą!"
+
+#: same-gnome/same-gnome.c:122
+msgid "Set the theme"
+msgstr "Nustatyti temą"
+
+#: same-gnome/same-gnome.c:125
+msgid "For backwards compatibility"
+msgstr "Dėl suderinamumo su senesnėmis programomis"
+
+#: same-gnome/same-gnome.c:127
+msgid "Game size (1=small, 3=large)"
+msgstr "Žaidimo dydis (1=nedidelis, 3=didelis)"
+
+#: same-gnome/same-gnome.desktop.in.h:1
+msgid "Remove groups of balls to try and clear the screen"
+msgstr "Pašalinti bandomąsias rutulių grupes ir išvalyti lauką"
+
+#: same-gnome/same-gnome.desktop.in.h:2
+msgid "Same GNOME"
+msgstr "Same GNOME"
+
+#: same-gnome/same-gnome.schemas.in.h:1
+msgid "Height of the custom board"
+msgstr "Vartotojo parinktos lentos aukštis"
+
+#: same-gnome/same-gnome.schemas.in.h:2
+msgid "The board size"
+msgstr "Lentos dydis"
+
+#: same-gnome/same-gnome.schemas.in.h:3
+msgid "The filename of the theme to use."
+msgstr "Naudojamos temos bylos vardas."
+
+#: same-gnome/same-gnome.schemas.in.h:4
+msgid "The height of the custom board, 101 &gt; height &gt; 3."
+msgstr "Vartotojo parinktos lentos aukštis, 101 &gt; aukštis &gt; 3."
+
+#: same-gnome/same-gnome.schemas.in.h:6
+msgid ""
+"The size of the board to use. 1 = Custom, 2 = Small 3 = Medium 4 = Large."
+msgstr ""
+"Naudojamos lentos dydis. 1 = parinkta vartotojo, 2 = maža, 3 = viditinė, 4 = "
+"didelė."
+
+#: same-gnome/same-gnome.schemas.in.h:7
+msgid "The theme to use"
+msgstr "Naudojama tema"
+
+#: same-gnome/same-gnome.schemas.in.h:8
+msgid "The width of the custom board, 101 &gt; width &gt; 3."
+msgstr "Vartotojo parinktos lentos plotis, 101 &gt; plotis &gt; 3."
+
+#: same-gnome/same-gnome.schemas.in.h:10
+msgid "The window height"
+msgstr "Lango aukštis"
+
+#: same-gnome/same-gnome.schemas.in.h:11
+msgid "The window width"
+msgstr "Lango plotis"
+
+#: same-gnome/same-gnome.schemas.in.h:12
+msgid "Width of the custom board"
+msgstr "Vartotojo parinktos lentos plotis"
+
+#: same-gnome/ui.c:62
+#, c-format
+msgid "%d object selected"
+msgid_plural "%d objects selected"
+msgstr[0] "pasirinktas %d objektas"
+msgstr[1] "pasirinkti %d objektai"
+msgstr[2] "pasirinkta %d objektų"
+
+#: same-gnome/ui.c:64
+#, c-format
+msgid "%d point"
+msgid_plural "%d points"
+msgstr[0] "%d taškas"
+msgstr[1] "%d taškai"
+msgstr[2] "%d taškų"
+
+#. Translators: the previous messages get merged into this
+#. * format string.
+#: same-gnome/ui.c:67
+#, c-format
+msgid "%s (%s)"
+msgstr "%s (%s)"
+
+#: same-gnome/ui.c:71
+msgid "No objects selected"
+msgstr "Nepasirinkti jokie objektai."
+
+#: same-gnome/ui.c:81
+msgid "No points"
+msgstr "Taškų nėra"
+
+#: same-gnome/ui.c:86
+#, c-format
+msgid "%d point !"
+msgid_plural "%d points !"
+msgstr[0] "%d taškas!"
+msgstr[1] "%d taškai!"
+msgstr[2] "%d taškų!"
+
+#: same-gnome/ui.c:100
+#, c-format
+msgid "Score: %d"
+msgstr "Taškai: %d"
+
+#: same-gnome/ui.c:119
+msgid ""
+"I want to play that game! You know, they all go whirly-round and you click "
+"on them and they vanish!"
+msgstr ""
+"Aš noriu žaisti tą žaidimą! Žinai, jie visi pradeda taip sukūriais suktis ir "
+"tu tik spragtelni ant jų ir jie išnyksta!"
+
+#: same-gnome/ui.c:132
+msgid "Same GNOME Scores"
+msgstr "Same GNOME taškai"
+
+#: same-gnome/ui.c:165
+msgid "Unfortunately your score did not make the top ten."
+msgstr "Nelaimei, Jūsų taškai nepateko į top dešimtuką."
+
+#: same-gnome/ui.c:193
+msgid "Congratulations!"
+msgstr "Sveikiname!"
+
+#: same-gnome/ui.c:194
+msgid "Your score has made the top 10."
+msgstr "Jūsų taškai pateko į top 10."
+
+#: same-gnome/ui.c:283
+msgid "Same GNOME Theme"
+msgstr "Same GNOME tema"
+
+#: same-gnome/ui.c:431
+msgid "_Size"
+msgstr "_Dydis"
+
+#: same-gnome/ui.c:435
+msgid "_Scores..."
+msgstr "_Taškai..."
+
+#: same-gnome/ui.c:440
+msgid "_Theme..."
+msgstr "_Tema..."
+
+#: same-gnome/ui.c:448
+msgid "_Small"
+msgstr "_Mažas"
+
+#: same-gnome/ui.c:449
+msgid "_Medium"
+msgstr "_Vidutinis"
+
+#: same-gnome/ui.c:450
+msgid "_Large"
+msgstr "_Didelis"
+
+#: same-gnome/ui.c:454
+msgid "_Fullscreen"
+msgstr "_Pilnas ekranas"
+
+#: same-gnome/drawing.c:291
+msgid "No theme data was found."
+msgstr "Nepavyko rasti temos duomenų."
+
+#: same-gnome/drawing.c:295
+msgid ""
+"It is impossible to play the game. Please check that the game has been "
+"installed correctly and try again."
+msgstr ""
+"Žaisti šio žaidimo neįmanoma. Prašau, patikrinkite ar žaidimas buvo įdiegtas "
+"korektiškai ir bandykite dar kartą."

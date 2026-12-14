@@ -1,0 +1,1174 @@
+# Galician translation of libgtop.
+# Copyright (C) 1999, 2000 Jesus Bravo Alvarez
+# Jesus Bravo Alvarez <jba@pobox.com>, 1999, 2000.
+#
+# Se desexas colaborar connosco na traducción de programas libres ó galego,
+# vai mira-la páxina do noso grupo:  http://www.ctv.es/USERS/jtarrio/trans
+#
+# Conclusion Date: 1999-10-09 23:46+0200
+#
+# Se alguén me axuda coa revisión dalgunhas traduccións "pouco ortodoxas",
+# agradeceríallo. ;-)
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: libgtop 1.0.8\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-06-13 11:49+0200\n"
+"PO-Revision-Date: 2000-05-18 00:14+0200\n"
+"Last-Translator: Jesus Bravo Alvarez <jba@pobox.com>\n"
+"Language-Team: Galician <gpul-traduccion@ceu.fi.udc.es>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: lib/read.c:65
+#, fuzzy, c-format
+msgid "read %d byte"
+msgid_plural "read %d bytes"
+msgstr[0] "lidos %d bytes"
+msgstr[1] "lidos %d bytes"
+
+#: lib/read_data.c:53
+msgid "read data size"
+msgstr "tamaño dos datos lidos"
+
+#: lib/read_data.c:72
+#, fuzzy, c-format
+msgid "read %lu byte of data"
+msgid_plural "read %lu bytes of data"
+msgstr[0] "lidos %d bytes"
+msgstr[1] "lidos %d bytes"
+
+#: lib/write.c:52
+#, fuzzy, c-format
+msgid "wrote %d byte"
+msgid_plural "wrote %d bytes"
+msgstr[0] "escritos %d bytes"
+msgstr[1] "escritos %d bytes"
+
+#: src/daemon/gnuserv.c:460
+msgid "Enable debugging"
+msgstr "Activar depuración"
+
+#: src/daemon/gnuserv.c:460
+msgid "DEBUG"
+msgstr "DEPURACIÓN"
+
+#: src/daemon/gnuserv.c:462
+msgid "Enable verbose output"
+msgstr "Activar saída extensa"
+
+#: src/daemon/gnuserv.c:462
+msgid "VERBOSE"
+msgstr "EXTENSA"
+
+#: src/daemon/gnuserv.c:464
+msgid "Don't fork into background"
+msgstr "Non facer 'fork' en tarefa de fondo"
+
+#: src/daemon/gnuserv.c:464
+msgid "NO-DAEMON"
+msgstr "NON-DEMONIO"
+
+#: src/daemon/gnuserv.c:466
+msgid "Invoked from inetd"
+msgstr "Executado dende inetd"
+
+#: src/daemon/gnuserv.c:466
+msgid "INETD"
+msgstr "INETD"
+
+#: src/daemon/gnuserv.c:500
+#, c-format
+msgid ""
+"Error on option %s: %s.\n"
+"Run '%s --help' to see a full list of available command line options.\n"
+msgstr ""
+"Erro na opción %s: %s.\n"
+"Execute '%s --help' para ver unha lista completa das opcións de liña\n"
+"de comandos disponibles.\n"
+
+#: sysdeps/osf1/siglist.c:28 sysdeps/sun4/siglist.c:28
+msgid "Hangup"
+msgstr "Colgar"
+
+#: sysdeps/osf1/siglist.c:29 sysdeps/sun4/siglist.c:29
+msgid "Interrupt"
+msgstr "Interromper"
+
+#: sysdeps/osf1/siglist.c:30 sysdeps/sun4/siglist.c:30
+msgid "Quit"
+msgstr "Saír"
+
+#: sysdeps/osf1/siglist.c:31 sysdeps/sun4/siglist.c:31
+msgid "Illegal instruction"
+msgstr "Instrucción ilegal"
+
+#: sysdeps/osf1/siglist.c:32 sysdeps/sun4/siglist.c:32
+msgid "Trace trap"
+msgstr "Captura da traza"
+
+#: sysdeps/osf1/siglist.c:33 sysdeps/sun4/siglist.c:33
+msgid "Abort"
+msgstr "Abortar"
+
+#: sysdeps/osf1/siglist.c:34 sysdeps/sun4/siglist.c:34
+msgid "EMT error"
+msgstr "Erro EMT"
+
+#: sysdeps/osf1/siglist.c:35 sysdeps/sun4/siglist.c:35
+msgid "Floating-point exception"
+msgstr "Excepción de coma flotante"
+
+#: sysdeps/osf1/siglist.c:36 sysdeps/sun4/siglist.c:36
+msgid "Kill"
+msgstr "Matar"
+
+#: sysdeps/osf1/siglist.c:37 sysdeps/sun4/siglist.c:37
+msgid "Bus error"
+msgstr "Erro de bus"
+
+#: sysdeps/osf1/siglist.c:38 sysdeps/sun4/siglist.c:38
+msgid "Segmentation violation"
+msgstr "Fallo de segmento"
+
+#: sysdeps/osf1/siglist.c:39 sysdeps/sun4/siglist.c:39
+msgid "Bad argument to system call"
+msgstr "Argumento erróneo á chamada de sistema"
+
+#: sysdeps/osf1/siglist.c:40 sysdeps/sun4/siglist.c:40
+msgid "Broken pipe"
+msgstr "Canalización rota"
+
+#: sysdeps/osf1/siglist.c:41 sysdeps/sun4/siglist.c:41
+msgid "Alarm clock"
+msgstr "Reloxo de alarma"
+
+#: sysdeps/osf1/siglist.c:42 sysdeps/sun4/siglist.c:42
+msgid "Termination"
+msgstr "Remate"
+
+#: sysdeps/osf1/siglist.c:43 sysdeps/sun4/siglist.c:43
+msgid "Urgent condition on socket"
+msgstr "Condición urxente no socket"
+
+#: sysdeps/osf1/siglist.c:44 sysdeps/sun4/siglist.c:44
+msgid "Stop"
+msgstr "Parar"
+
+#: sysdeps/osf1/siglist.c:45 sysdeps/sun4/siglist.c:45
+msgid "Keyboard stop"
+msgstr "Parada de teclado"
+
+#: sysdeps/osf1/siglist.c:46 sysdeps/sun4/siglist.c:46
+msgid "Continue"
+msgstr "Continuar"
+
+#: sysdeps/osf1/siglist.c:47 sysdeps/sun4/siglist.c:47
+msgid "Child status has changed"
+msgstr "O estado do fillo cambiou"
+
+#: sysdeps/osf1/siglist.c:48 sysdeps/sun4/siglist.c:48
+msgid "Background read from tty"
+msgstr "Lectura en segundo plano do tty"
+
+#: sysdeps/osf1/siglist.c:49 sysdeps/sun4/siglist.c:49
+msgid "Background write to tty"
+msgstr "Escritura en segundo plano ó tty"
+
+#: sysdeps/osf1/siglist.c:50 sysdeps/sun4/siglist.c:50
+msgid "I/O now possible"
+msgstr "E/S posible agora"
+
+#: sysdeps/osf1/siglist.c:51 sysdeps/sun4/siglist.c:51
+msgid "CPU limit exceeded"
+msgstr "Límite de CPU excedido"
+
+#: sysdeps/osf1/siglist.c:52 sysdeps/sun4/siglist.c:52
+msgid "File size limit exceeded"
+msgstr "Límite de tamaño de ficheiro excedido"
+
+#: sysdeps/osf1/siglist.c:53 sysdeps/sun4/siglist.c:53
+msgid "Virtual alarm clock"
+msgstr "Reloxo de alarma virtual"
+
+#: sysdeps/osf1/siglist.c:54 sysdeps/sun4/siglist.c:54
+msgid "Profiling alarm clock"
+msgstr "Reloxo de alarma con perfil"
+
+#: sysdeps/osf1/siglist.c:55 sysdeps/sun4/siglist.c:55
+msgid "Window size change"
+msgstr "Cambio do tamaño da fiestra"
+
+#: sysdeps/osf1/siglist.c:56 sysdeps/sun4/siglist.c:56
+msgid "Information request"
+msgstr "Petición de Información"
+
+#: sysdeps/osf1/siglist.c:57 sysdeps/sun4/siglist.c:57
+msgid "User defined signal 1"
+msgstr "Sinal 1 definido polo usuario"
+
+#: sysdeps/osf1/siglist.c:58 sysdeps/sun4/siglist.c:58
+msgid "User defined signal 2"
+msgstr "Sinal 2 definido polo usuario"
+
+#~ msgid "Ticks (%ld per second):"
+#~ msgstr "Ticks (%ld por segundo):"
+
+#~ msgid "Total"
+#~ msgstr "Total"
+
+#~ msgid "User"
+#~ msgstr "Usuario"
+
+#~ msgid "Nice"
+#~ msgstr "Nice"
+
+#~ msgid "Sys"
+#~ msgstr "Sist"
+
+#~ msgid "Idle"
+#~ msgstr "Inactivo"
+
+#~ msgid ""
+#~ "CPU          (0x%08lx): %12.0f %12.0f %12.0f %12.0f %12.0f\n"
+#~ "\n"
+#~ msgstr ""
+#~ "CPU          (0x%08lx): %12.0f %12.0f %12.0f %12.0f %12.0f\n"
+#~ "\n"
+
+#~ msgid "CPU %3d      (0x%08lx): %12lu %12lu %12lu %12lu %12lu\n"
+#~ msgstr "CPU %3d      (0x%08lx): %12lu %12lu %12lu %12lu %12lu\n"
+
+#~ msgid "Percent:"
+#~ msgstr "Porcentaxe:"
+
+#~ msgid "Total (%)"
+#~ msgstr "Total (%)"
+
+#~ msgid "User (%)"
+#~ msgstr "Usuario (%)"
+
+#~ msgid "Nice (%)"
+#~ msgstr "Nice (%)"
+
+#~ msgid "Sys (%)"
+#~ msgstr "Sist (%)"
+
+#~ msgid "Idle (%)"
+#~ msgstr "Inact (%)"
+
+#~ msgid ""
+#~ "CPU          (0x%08lx): %12.3f %12.3f %12.3f %12.3f %12.3f\n"
+#~ "\n"
+#~ msgstr ""
+#~ "CPU          (0x%08lx): %12.3f %12.3f %12.3f %12.3f %12.3f\n"
+#~ "\n"
+
+#~ msgid "CPU %3d      (0x%08lx): %12.3f %12.3f %12.3f %12.3f %12.3f\n"
+#~ msgstr "CPU %3d      (0x%08lx): %12.3f %12.3f %12.3f %12.3f %12.3f\n"
+
+#~ msgid "Spin:"
+#~ msgstr "Spin:"
+
+#, fuzzy
+#~ msgid "read data %d byte"
+#~ msgid_plural "read data %d bytes"
+#~ msgstr[0] "lidos %d bytes de datos"
+#~ msgstr[1] "lidos %d bytes de datos"
+
+#~ msgid "Total CPU Time"
+#~ msgstr "Tempo de CPU Total"
+
+#~ msgid "CPU Time in User Mode"
+#~ msgstr "Tempo de CPU en Modo Usuario"
+
+#~ msgid "CPU Time in User Mode (nice)"
+#~ msgstr "Tempo de CPU en Modo Usuario (nice)"
+
+#~ msgid "CPU Time in System Mode"
+#~ msgstr "Tempo de CPU en Modo Sistema"
+
+#~ msgid "CPU Time in the Idle Task"
+#~ msgstr "Tempo de Sistema en Tarefas Inactivas"
+
+#~ msgid "Tick Frequency"
+#~ msgstr "Frecuencia do Tick"
+
+#~ msgid "SMP Total CPU Time"
+#~ msgstr "Tempo de CPU Total Multi-procesador (SMP)"
+
+#~ msgid "SMP CPU Time in User Mode"
+#~ msgstr "Tempo de CPU Total Multi-procesador (SMP) en Modo Usuario"
+
+#~ msgid "SMP CPU Time in User Mode (nice)"
+#~ msgstr "Tempo de CPU Total Multi-procesador (SMP) en Modo Usuario (nice)"
+
+#~ msgid "SMP CPU Time in System Mode"
+#~ msgstr "Tempo de CPU Total Multi-procesador (SMP) en Modo Sistema"
+
+#~ msgid "SMP CPU Time in the Idle Task"
+#~ msgstr "Tempo de CPU Total Multi-procesador (SMP) en Tarefas Inactivas"
+
+#~ msgid "Number of clock ticks since system boot"
+#~ msgstr "Número de ticks de reloxio dende o inicio do sistema"
+
+#~ msgid "Number of clock ticks the system spent in user mode"
+#~ msgstr "Número de ticks de reloxio empregados en modo usuario"
+
+#~ msgid "Number of clock ticks the system spent in user mode (nice)"
+#~ msgstr "Número de ticks de reloxio empregados en modo usuario (nice)"
+
+#~ msgid "Number of clock ticks the system spent in system mode"
+#~ msgstr "Número de ticks de reloxio empregados en modo sistema"
+
+#~ msgid "Number of clock ticks the system spent in the idle task"
+#~ msgstr "Número de ticks de reloxio empregados en tarefas inactivas"
+
+#~ msgid "Tick frequency (default is 100)"
+#~ msgstr "Frecuencia do tick (por omisión é 100)"
+
+#~ msgid "Total blocks"
+#~ msgstr "Total de bloques"
+
+#~ msgid "Free blocks"
+#~ msgstr "Bloques libres"
+
+#~ msgid "Available blocks"
+#~ msgstr "Bloques dispoñibles"
+
+#~ msgid "Total file nodes"
+#~ msgstr "Total de nodos de ficheiros"
+
+#~ msgid "Free file nodes"
+#~ msgstr "Nodos de ficheiros libres"
+
+#, fuzzy
+#~ msgid "Block size"
+#~ msgstr "Bloqueado"
+
+#~ msgid "Free blocks available to the superuser"
+#~ msgstr "Bloques libres dispoñibles para o superusuario"
+
+#~ msgid "Free blocks available to non-superusers"
+#~ msgstr "Bloques libres dispoñibles para os non superusuarios"
+
+#~ msgid "Load Average"
+#~ msgstr "Carga Media"
+
+#~ msgid "Running Tasks"
+#~ msgstr "Tarefas Activas"
+
+#~ msgid "Number of Tasks"
+#~ msgstr "Número de Tarefas"
+
+#~ msgid "Last PID"
+#~ msgstr "Derradeiro PID"
+
+#~ msgid ""
+#~ "Number of jobs running simultaneously averaged over 1, 5 and 15 minutes"
+#~ msgstr ""
+#~ "Número de procesos activos ó mesmo tempo, media dos derradeiros 1, 5 e 15 "
+#~ "minutos"
+
+#~ msgid "Number of tasks currently running"
+#~ msgstr "Número de tarefas activas neste intre"
+
+#~ msgid "Total number of tasks"
+#~ msgstr "Número total de tarefas"
+
+#~ msgid "Total Memory"
+#~ msgstr "Memoria Total"
+
+#~ msgid "Used Memory"
+#~ msgstr "Memoria Empregada"
+
+#~ msgid "Free Memory"
+#~ msgstr "Memoria Libre"
+
+#~ msgid "Shared Memory"
+#~ msgstr "Memoria Compartida"
+
+#~ msgid "Buffers"
+#~ msgstr "Buffers"
+
+#~ msgid "Cached"
+#~ msgstr "Na Caché"
+
+#~ msgid "Locked"
+#~ msgstr "Bloqueada"
+
+#~ msgid "Total physical memory in kB"
+#~ msgstr "Total de memoria física en kB"
+
+#~ msgid "Used memory size in kB"
+#~ msgstr "Memoria usada en kB"
+
+#~ msgid "Free memory size in kB"
+#~ msgstr "Memoria libre en kB"
+
+#~ msgid "Shared memory size in kB"
+#~ msgstr "Memoria compartida en kB"
+
+#~ msgid "Size of buffers kB"
+#~ msgstr "Tamaño dos búffers en kB"
+
+#~ msgid "Size of cached memory in kB"
+#~ msgstr "Tamaño da memoria na caché en kB"
+
+#~ msgid "Memory used from user processes in kB"
+#~ msgstr "Memoria usada por procesos de usuario en kB"
+
+#~ msgid "Memory in locked pages in kB"
+#~ msgstr "Memoria en páxinas bloqueadas en kB"
+
+#~ msgid "Number of list elements"
+#~ msgstr "Número de elementos da lista"
+
+#~ msgid "Total size of list"
+#~ msgstr "Tamaño total da lista"
+
+#~ msgid "Size of a single list element"
+#~ msgstr "Tamaño dun só elemento da lista"
+
+#~ msgid "Size in kilobytes of message pool"
+#~ msgstr "Tamaño en kilobytes do pool de mensaxes"
+
+#~ msgid "Number of entries in message map"
+#~ msgstr "Número de entradas no mapa de mensaxes"
+
+#~ msgid "Max size of message"
+#~ msgstr "Tamaño máximo de mensaxe"
+
+#~ msgid "Default max size of queue"
+#~ msgstr "Tamaño máximo por defecto da cola"
+
+#~ msgid "Max queues system wide"
+#~ msgstr "Número máximo de colas en todo o sistema"
+
+#~ msgid "Message segment size"
+#~ msgstr "Tamaño dunha mensaxe de segmento"
+
+#~ msgid "Number of system message headers"
+#~ msgstr "Número de testeiras de mensaxes de sistema"
+
+#~ msgid "Interface Flags"
+#~ msgstr "Flags da Interface"
+
+#~ msgid "MTU"
+#~ msgstr "MTU"
+
+#, fuzzy
+#~ msgid "IPv4 Subnet"
+#~ msgstr "Subrede"
+
+#, fuzzy
+#~ msgid "IPv4 Address"
+#~ msgstr "Enderezo"
+
+#~ msgid "Packets In"
+#~ msgstr "Paquetes Entrantes"
+
+#~ msgid "Packets Out"
+#~ msgstr "Paquetes Saíntes"
+
+#~ msgid "Packets Total"
+#~ msgstr "Paquetes Totais"
+
+#~ msgid "Bytes In"
+#~ msgstr "Bytes Entrantes"
+
+#~ msgid "Bytes Out"
+#~ msgstr "Bytes Saíntes"
+
+#~ msgid "Bytes Total"
+#~ msgstr "Bytes Totais"
+
+#~ msgid "Errors In"
+#~ msgstr "Erros Entrantes"
+
+#~ msgid "Errors Out"
+#~ msgstr "Erros Saíntes"
+
+#~ msgid "Errors Total"
+#~ msgstr "Erros Totais"
+
+#~ msgid "Collisions"
+#~ msgstr "Colisións"
+
+#, fuzzy
+#~ msgid "IPv6 Address"
+#~ msgstr "Enderezo"
+
+#~ msgid "Maximum Transfer Unit"
+#~ msgstr "Máxima Unidade de Transferencia"
+
+#~ msgid "PPP State"
+#~ msgstr "Estado PPP"
+
+#~ msgid "Input bytes"
+#~ msgstr "Bytes entrantes"
+
+#~ msgid "Output bytes"
+#~ msgstr "Bytes saíntes"
+
+#~ msgid "Number of input bytes"
+#~ msgstr "Número de bytes entrantes"
+
+#~ msgid "Number of output bytes"
+#~ msgstr "Número de bytes saíntes"
+
+#~ msgid "Size"
+#~ msgstr "Tamaño"
+
+#~ msgid "Length in bytes of the returned string."
+#~ msgstr "Lonxitude en bytes da cadea devolta."
+
+#~ msgid "K_Flags"
+#~ msgstr "Band_Núc"
+
+#~ msgid "Min_Flt"
+#~ msgstr "Falt_Men"
+
+#~ msgid "Maj_Flt"
+#~ msgstr "Falt_Mai"
+
+#~ msgid "CMin_Flt"
+#~ msgstr "Falt_MenF"
+
+#~ msgid "CMaj_Flt"
+#~ msgstr "Falt_MaiF"
+
+#~ msgid "KStk_ESP"
+#~ msgstr "Pila_ESP"
+
+#~ msgid "KStk_EIP"
+#~ msgstr "Pila_EIP"
+
+#~ msgid "NWChan"
+#~ msgstr "NWChan"
+
+#~ msgid "WChan"
+#~ msgstr "WChan"
+
+#~ msgid ""
+#~ "Kernel flags of the process.\n"
+#~ "\n"
+#~ "On Linux, currently every flag has the math bit set, because crt0.s "
+#~ "checks for math emulation, so this is not included in the output.\n"
+#~ "\n"
+#~ "This is probably a bug, as not every process is a compiled C program.\n"
+#~ "\n"
+#~ "The math bit should be a decimal 4, and the traced bit is decimal 10."
+#~ msgstr ""
+#~ "Bandeiras do núcleo para o proceso.\n"
+#~ "\n"
+#~ "En Linux, actualmente tódalas bandeiras teñen o bit 'math' activado, xa "
+#~ "que crt0.s busca emulación matemática, polo que este bit non aparece na "
+#~ "saída.\n"
+#~ "\n"
+#~ "Isto é probablemente un erro, xa que non tódolos procesos son programas "
+#~ "en C compilados.\n"
+#~ "\n"
+#~ "O bit 'math' debería ser un 4 decimal, e o bit rastrexado é un 10 decimal."
+
+#~ msgid ""
+#~ "The number of minor faults the process has made, those which have not "
+#~ "required loading a memory page from disk."
+#~ msgstr ""
+#~ "O número de faltas menores feitas polo proceso, aquelas que non "
+#~ "precisaron cargar unha páxina de memoria do disco."
+
+#~ msgid ""
+#~ "The number of major faults the process has made, those which have "
+#~ "required loading a memory page from disk."
+#~ msgstr ""
+#~ "O número de faltas maiores feitas polo proceso, aquelas que precisaron "
+#~ "cargar unha páxina de memoria do disco."
+
+#~ msgid ""
+#~ "The number of minor faults that the process and its children have made."
+#~ msgstr "O número de faltas menores feitas polo proceso e polos seus fillos."
+
+#~ msgid ""
+#~ "The number of major faults that the process and its children have made."
+#~ msgstr "O número de faltas maiores feitas polo proceso e polos seus fillos."
+
+#~ msgid ""
+#~ "The current value of esp (32-bit stack pointer), as found in the kernel "
+#~ "stack page for the process."
+#~ msgstr ""
+#~ "O valor actual do esp (punteiro de pila de 32 bits), tal como se atopou "
+#~ "na páxina de pila do núcleo para o proceso."
+
+#~ msgid "The current EIP (32-bit instruction pointer)."
+#~ msgstr "O EIP (punteiro de instrucción de 32 bits) actual)."
+
+#~ msgid ""
+#~ "This is the \"channel\" in which the process is waiting.  This is the "
+#~ "address of a system call, and can be looked up in a namelist if you need "
+#~ "a textual name.  (If you have an up-to-date /etc/psdatabase, then try ps -"
+#~ "l to see the WCHAN field in action)"
+#~ msgstr ""
+#~ "Isto é o \"canal\" no que o proceso está a esperar.  Esta é a dirección "
+#~ "cunha chamada ó sistema, e pode ser consultada nunha lista de nomes se "
+#~ "necesita un nome textual.  (Se ten un /etc/psdatabase actualizado, probe "
+#~ "ps -l para mira-lo campo WCHAN en acción)"
+
+#~ msgid "This is the textual name of the `nwchan' field."
+#~ msgstr "Este é o nome textual do campo `nwchan'."
+
+#~ msgid "Virtual"
+#~ msgstr "Virtual"
+
+#~ msgid "Resident"
+#~ msgstr "Residente"
+
+#~ msgid "Share"
+#~ msgstr "Compartido"
+
+#~ msgid "Resident Set Size"
+#~ msgstr "Tamaño do Conxunto Residente"
+
+#~ msgid "Resident Set Size Limit"
+#~ msgstr "Tamaño Límite do Conxunto Residente"
+
+#~ msgid "Total # of pages of memory"
+#~ msgstr "Número total de páxinas de memoria"
+
+#~ msgid "Number of pages of virtual memory"
+#~ msgstr "Número total de páxinas de memoria"
+
+#~ msgid "Number of resident set (non-swapped) pages"
+#~ msgstr "Número de páxinas de conxuntos compartidos (que non están en swap)"
+
+#~ msgid "Number of pages of shared (mmap'd) memory"
+#~ msgstr "Número de páxinas de memoria compartida (mmap'd)"
+
+#~ msgid ""
+#~ "Number of pages the process has in real memory, minus 3 for "
+#~ "administrative purposes. This is just the pages which count towards text, "
+#~ "data, or stack space. This does not include pages which have not been "
+#~ "demand-loaded in, or which are swapped out."
+#~ msgstr ""
+#~ "Número de páxinas que o proceso ten en memoria real, menos 3 para "
+#~ "obxectivos administrativos. Isto é as páxinas que se contan entre texto, "
+#~ "datos, ou espacio de pila. Isto non inclúe páxinas que non foron cargadas "
+#~ "baixo demanda, ou que están no dispositivo swap."
+
+#~ msgid ""
+#~ "Current limit in bytes on the rss of the process (usually 2,147,483,647)."
+#~ msgstr ""
+#~ "Límite actual en bytes do conxunto residente (RSS) do proceso "
+#~ "(normalmente 2,147,483,647)."
+
+#~ msgid "Text_RSS"
+#~ msgstr "Texto_RSS"
+
+#~ msgid "ShLib_RSS"
+#~ msgstr "LibComp_RSS"
+
+#~ msgid "Data_RSS"
+#~ msgstr "Datos_RSS"
+
+#~ msgid "Stack_RSS"
+#~ msgstr "Pila_RSS"
+
+#~ msgid "Dirty Size"
+#~ msgstr "Tamaño de Páxinas Modificadas"
+
+#~ msgid "Start_Code"
+#~ msgstr "Cód_Inic"
+
+#~ msgid "End_Code"
+#~ msgstr "Cód_Fin"
+
+#~ msgid "Start_Stack"
+#~ msgstr "Pila_Inic"
+
+#~ msgid "Text resident set size"
+#~ msgstr "Tamaño do conxunto residente de texto"
+
+#~ msgid "Shared-Lib resident set size"
+#~ msgstr "Tamaño do conxunto residente de librerías compartidas"
+
+#~ msgid "Data resident set size"
+#~ msgstr "Tamaño do conxunto residente de datos"
+
+#~ msgid "Stack resident set size"
+#~ msgstr "Tamaño do conxunto residente de pila"
+
+#~ msgid "Total size of dirty pages"
+#~ msgstr "Tamaño total das páxinas modificadas hai pouco"
+
+#~ msgid "Address of beginning of code segment"
+#~ msgstr "Dirección do comezo do segmento de código"
+
+#~ msgid "Address of end of code segment"
+#~ msgstr "Dirección da fin do segmento de código"
+
+#~ msgid "Address of the bottom of stack segment"
+#~ msgstr "Dirección da base do segmento de pila"
+
+#~ msgid "Signal"
+#~ msgstr "Sinal"
+
+#~ msgid "Blocked"
+#~ msgstr "Bloqueado"
+
+#~ msgid "SigIgnore"
+#~ msgstr "SinIgn"
+
+#~ msgid "SigCatch"
+#~ msgstr "SinAtrap"
+
+#~ msgid "Mask of pending signals"
+#~ msgstr "Máscara dos sinais pendentes"
+
+#~ msgid "Mask of blocked signals"
+#~ msgstr "Máscara dos sinais bloqueados"
+
+#~ msgid "Mask of ignored signals"
+#~ msgstr "Máscara dos sinais ignorados"
+
+#~ msgid "Mask of caught signals"
+#~ msgstr "Máscara de sinais atrapados"
+
+#~ msgid "Cmd"
+#~ msgstr "Cmd"
+
+#~ msgid "State"
+#~ msgstr "Estado"
+
+#~ msgid "UID"
+#~ msgstr "UID"
+
+#~ msgid "GID"
+#~ msgstr "GID"
+
+#, fuzzy
+#~ msgid "RGid"
+#~ msgstr "Gid"
+
+#, fuzzy
+#~ msgid "RUid"
+#~ msgstr "Uid"
+
+#~ msgid "Basename of executable file in call to exec()"
+#~ msgstr "Nome (sen rota) do ficheiro executable no chamada a exec()"
+
+#~ msgid "Single-Char code for process state (S=sleeping)"
+#~ msgstr "Código dunha letra para o estado do proceso (S=durmindo)"
+
+#~ msgid "UID of process"
+#~ msgstr "UID do proceso"
+
+#~ msgid "GID of process"
+#~ msgstr "GID do proceso"
+
+#, fuzzy
+#~ msgid "Real UID of process"
+#~ msgstr "UID do proceso"
+
+#, fuzzy
+#~ msgid "Real GID of process"
+#~ msgstr "GID do proceso"
+
+#, fuzzy
+#~ msgid "Processor"
+#~ msgstr "ID do Proceso"
+
+#~ msgid "Start_Time"
+#~ msgstr "Data_Inicio"
+
+#~ msgid "RTime"
+#~ msgstr "TempoR"
+
+#~ msgid "UTime"
+#~ msgstr "TempoU"
+
+#~ msgid "STime"
+#~ msgstr "TempoS"
+
+#~ msgid "CUTime"
+#~ msgstr "TempoAcU"
+
+#~ msgid "CSTime"
+#~ msgstr "TempoAcS"
+
+#~ msgid "TimeOut"
+#~ msgstr "TimeOut"
+
+#~ msgid "It_Real_Value"
+#~ msgstr "Valor_Real"
+
+#~ msgid "Frequency"
+#~ msgstr "Frecuencia"
+
+#~ msgid "XCPU_UTime"
+#~ msgstr "TempoU_XCPU"
+
+#~ msgid "XCPU_STime"
+#~ msgstr "TempoS_XCPU"
+
+#~ msgid "Start time of process in seconds since the epoch"
+#~ msgstr "Data de comezo do proceso en segundos dende o 01/01/1970"
+
+#~ msgid "Real time accumulated by process (should be utime + stime)"
+#~ msgstr "Tempo real acumulado polo proceso (debería ser tempoU + tempoS)"
+
+#~ msgid "user-mode CPU time accumulated by process"
+#~ msgstr "tempo de CPU en modo usuario acumulado polo proceso"
+
+#~ msgid "kernel-mode CPU time accumulated by process"
+#~ msgstr "tempo de CPU en modo núcleo acumulado polo proceso"
+
+#~ msgid "cumulative utime of process and reaped children"
+#~ msgstr "tempoU acumulado polo proceso e polos seus fillos"
+
+#~ msgid "cumulative stime of process and reaped children"
+#~ msgstr "tempoS acumulado polo proceso e polos seus fillos"
+
+#~ msgid "The time (in jiffies) of the process's next timeout"
+#~ msgstr "Tempo (en \"jiffies\") da próxima expiración do proceso"
+
+#~ msgid ""
+#~ "The time (in jiffies) before the next SIGALRM is sent to the process due "
+#~ "to an interval timer."
+#~ msgstr ""
+#~ "O tempo (en \"jiffies\") antes de que o próximo SIGALRM sexa enviado ó "
+#~ "proceso ó rematar o intervalo dun contador."
+
+#~ msgid "Tick frequency"
+#~ msgstr "Frecuencia do tick"
+
+#~ msgid "SMP user-mode CPU time accumulated by process"
+#~ msgstr ""
+#~ "Tempo de CPU Multi-procesador (SMP) en modo usuario acumulado polo proceso"
+
+#~ msgid "SMP kernel-mode CPU time accumulated by process"
+#~ msgstr ""
+#~ "Tempo de CPU Multi-procesador (SMP) en modo núcleo acumulado polo proceso"
+
+#~ msgid "Uid"
+#~ msgstr "Uid"
+
+#~ msgid "EUid"
+#~ msgstr "EUid"
+
+#~ msgid "Gid"
+#~ msgstr "Gid"
+
+#~ msgid "EGid"
+#~ msgstr "EGid"
+
+#, fuzzy
+#~ msgid "SUid"
+#~ msgstr "Uid"
+
+#, fuzzy
+#~ msgid "SGid"
+#~ msgstr "Gid"
+
+#, fuzzy
+#~ msgid "FSUid"
+#~ msgstr "Uid"
+
+#, fuzzy
+#~ msgid "FSGid"
+#~ msgstr "Gid"
+
+#~ msgid "Pid"
+#~ msgstr "Pid"
+
+#~ msgid "PPid"
+#~ msgstr "PPid"
+
+#~ msgid "PGrp"
+#~ msgstr "PGrp"
+
+#~ msgid "Session"
+#~ msgstr "Sesión"
+
+#~ msgid "Tty"
+#~ msgstr "Tty"
+
+#~ msgid "TPGid"
+#~ msgstr "TPGid"
+
+#~ msgid "Priority"
+#~ msgstr "Prioridade"
+
+#, fuzzy
+#~ msgid "NGroups"
+#~ msgstr "ID de Grupo"
+
+#, fuzzy
+#~ msgid "Groups"
+#~ msgstr "ID de Grupo"
+
+#~ msgid "User ID"
+#~ msgstr "ID de Usuario"
+
+#~ msgid "Effective User ID"
+#~ msgstr "ID de Usuario Efectivo"
+
+#~ msgid "Group ID"
+#~ msgstr "ID de Grupo"
+
+#~ msgid "Effective Group ID"
+#~ msgstr "ID de Grupo Efectivo"
+
+#, fuzzy
+#~ msgid "Set User ID"
+#~ msgstr "ID de Usuario"
+
+#, fuzzy
+#~ msgid "Set Group ID"
+#~ msgstr "ID de Grupo"
+
+#, fuzzy
+#~ msgid "Filesystem User ID"
+#~ msgstr "Utilización dos Sistemas de Ficheiros"
+
+#, fuzzy
+#~ msgid "Filesystem Group ID"
+#~ msgstr "ID de Grupo Efectivo"
+
+#~ msgid "Process ID"
+#~ msgstr "ID do Proceso"
+
+#~ msgid "PID of parent process"
+#~ msgstr "PID do proceso pai"
+
+#~ msgid "Process group ID"
+#~ msgstr "ID do grupo do proceso"
+
+#~ msgid "Session ID"
+#~ msgstr "ID da sesión"
+
+#~ msgid "Full device number of controlling terminal"
+#~ msgstr "Número total de dispositivos de terminal de control"
+
+#~ msgid "Terminal process group ID"
+#~ msgstr "ID do grupo do proceso de terminal"
+
+#~ msgid "Kernel scheduling priority"
+#~ msgstr "Prioridade na asignación de tarefas do núcleo"
+
+#~ msgid "Standard unix nice level of process"
+#~ msgstr "Nivel 'nice' estándar de Unix do proceso"
+
+#, fuzzy
+#~ msgid "Number of additional process groups"
+#~ msgstr "ID do grupo do proceso de terminal"
+
+#, fuzzy
+#~ msgid "Array of additional process groups"
+#~ msgstr "ID do grupo do proceso de terminal"
+
+#~ msgid "Number of entries in semaphore map"
+#~ msgstr "Número de entradas no mapa de semáforos"
+
+#~ msgid "Max number of arrays"
+#~ msgstr "Máximo número de vectores"
+
+#~ msgid "Max semaphores system wide"
+#~ msgstr "Máximo número de semáforos ó longo do sistema"
+
+#~ msgid "Number of undo structures system wide"
+#~ msgstr "Número de estructuras de desfacer (undo) ó longo do sistema"
+
+#~ msgid "Max semaphores per array"
+#~ msgstr "Máximo número de semáforos por vector"
+
+#~ msgid "Max ops per semop call"
+#~ msgstr "Máximo número de 'ops' por cada chamada 'semop'"
+
+#~ msgid "Max number of undo entries per process"
+#~ msgstr "Máximo número de entradas de desfacer (undo) por cada proceso"
+
+#~ msgid "sizeof struct sem_undo"
+#~ msgstr "sizeof struct sem_undo"
+
+#~ msgid "Semaphore max value"
+#~ msgstr "Máximo valor dun semáforo"
+
+#~ msgid "Adjust on exit max value"
+#~ msgstr "Valor máximo de \"Adjust on exit\""
+
+#~ msgid "Max segment size"
+#~ msgstr "Máximo tamaño de segmento"
+
+#~ msgid "Min segment size"
+#~ msgstr "Mínimo tamaño de segmento"
+
+#~ msgid "Max number of segments"
+#~ msgstr "Máximo número de segmentos"
+
+#~ msgid "Max shared segments per process"
+#~ msgstr "Máximo número de segmentos compartidos por proceso"
+
+#~ msgid "Max total shared memory"
+#~ msgstr "Máximo total de memoria compartida"
+
+#~ msgid "Total Swap Space"
+#~ msgstr "Espacio de Swap Total"
+
+#~ msgid "Used Swap Space"
+#~ msgstr "Espacio de Swap Usado"
+
+#~ msgid "Free Swap Space"
+#~ msgstr "Espacio de Swap Libre"
+
+#~ msgid "Page In"
+#~ msgstr "Páxinas Entrantes"
+
+#~ msgid "Page Out"
+#~ msgstr "Páxinas Saíntes"
+
+#~ msgid ""
+#~ "Total number of swap pages that have been brought in since system boot"
+#~ msgstr ""
+#~ "Número total de páxinas de swap que foron cargadas na memoria dende o "
+#~ "inicio do sistema"
+
+#~ msgid ""
+#~ "Total number of swap pages that have been brought out since system boot"
+#~ msgstr ""
+#~ "Número total de páxinas de swap que foron gardadas no disco dende o "
+#~ "inicio do sistema"
+
+#~ msgid "Server Features"
+#~ msgstr "Características do Servidor"
+
+#~ msgid "CPU Usage"
+#~ msgstr "Utilización da CPU"
+
+#~ msgid "Memory Usage"
+#~ msgstr "Utilización da Memoria"
+
+#~ msgid "Swap Usage"
+#~ msgstr "Utilización da Swap"
+
+#~ msgid "System Uptime"
+#~ msgstr "Tempo que leva activo o Sistema"
+
+#~ msgid "Load Averange"
+#~ msgstr "Carga media"
+
+#~ msgid "Shared Memory Limits"
+#~ msgstr "Límites da Memoria Compartida"
+
+#~ msgid "Message Queue Limits"
+#~ msgstr "Límites da Cola de Mensaxes"
+
+#~ msgid "Semaphore Set Limits"
+#~ msgstr "Límites dos conxuntos de semáforos"
+
+#~ msgid "List of running Processes"
+#~ msgstr "Lista dos procesos a se executar neste intre"
+
+#~ msgid "Process Status information"
+#~ msgstr "Información do Estado do Proceso"
+
+#~ msgid "Process UID and TTY information"
+#~ msgstr "Información do UID e do TTY do proceso"
+
+#~ msgid "Process Memory information"
+#~ msgstr "Información da Memoria do proceso"
+
+#~ msgid "Process Time information"
+#~ msgstr "Información do Tempo empregado polo proceso"
+
+#~ msgid "Process Signal information"
+#~ msgstr "Información das sinais do proceso"
+
+#~ msgid "Process Kernel Data information"
+#~ msgstr "Información dos datos do Kernel do proceso"
+
+#~ msgid "Process Segment information"
+#~ msgstr "Información da segmentación do proceso"
+
+#~ msgid "Process Arguments"
+#~ msgstr "Argumentos do Proceso"
+
+#~ msgid "Process Memory Map"
+#~ msgstr "Mapa de Memoria do Proceso"
+
+#~ msgid "Mount List"
+#~ msgstr "Lista de Unidades Montadas"
+
+#~ msgid "File System Usage"
+#~ msgstr "Utilización dos Sistemas de Ficheiros"
+
+#~ msgid "Network Load"
+#~ msgstr "Carga da Rede"
+
+#~ msgid "PPP Statistics"
+#~ msgstr "Estatísticas PPP"
+
+#~ msgid "Command line arguments of the process"
+#~ msgstr "Argumentos de liña de comandos do proceso"
+
+#~ msgid "List of currently mounted filesystems"
+#~ msgstr "Lista dos sistemas de ficheiros montados neste intre"
+
+#~ msgid "Uptime"
+#~ msgstr "Tempo Funcionando"
+
+#~ msgid "Idletime"
+#~ msgstr "Tempo Inactivo"
+
+#, fuzzy
+#~ msgid "BootTime"
+#~ msgstr "TempoR"
+
+#~ msgid "Time in seconds since system boot"
+#~ msgstr "Tempo en segundos dende o inicio do sistema"
+
+#~ msgid "Time in seconds the system spent in the idle task since system boot"
+#~ msgstr ""
+#~ "Tempo en segundos empregado polo sistema en tarefas inactivas dende o "
+#~ "inicio do sistema"
+
+#, fuzzy
+#~ msgid "Time of last system boot in seconds since the epoch"
+#~ msgstr "Data de comezo do proceso en segundos dende o 01/01/1970"
+
+#~ msgid "Unknown system error"
+#~ msgstr "Erro de sistema descoñecido"
+
+#~ msgid "%s: option `%s' is ambiguous\n"
+#~ msgstr "%s: a opción `%s' é ambigua\n"
+
+#~ msgid "%s: option `--%s' doesn't allow an argument\n"
+#~ msgstr "%s: a opción `--%s' non permite ningún argumento\n"
+
+#~ msgid "%s: option `%c%s' doesn't allow an argument\n"
+#~ msgstr "%s: a opción `%c%s' non permite ningún argumento\n"
+
+#~ msgid "%s: option `%s' requires an argument\n"
+#~ msgstr "%s: a opción `%s' requere un argumento\n"
+
+#~ msgid "%s: unrecognized option `--%s'\n"
+#~ msgstr "%s: opción `--%s' descoñecida\n"
+
+#~ msgid "%s: unrecognized option `%c%s'\n"
+#~ msgstr "%s: opción `%c%s' descoñecida\n"
+
+#~ msgid "%s: illegal option -- %c\n"
+#~ msgstr "%s: opción ilegal -- %c\n"
+
+#~ msgid "%s: invalid option -- %c\n"
+#~ msgstr "%s: opción non válida -- %c\n"
+
+#~ msgid "%s: option requires an argument -- %c\n"
+#~ msgstr "%s: a opción requere un argumento -- %c\n"
+
+#~ msgid "%s: option `-W %s' is ambiguous\n"
+#~ msgstr "%s: a opción `-W %s' é ambigua\n"
+
+#~ msgid "%s: option `-W %s' doesn't allow an argument\n"
+#~ msgstr "%s: a opción `-W %s' non permite ningún argumento\n"

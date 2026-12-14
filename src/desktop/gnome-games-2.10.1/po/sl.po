@@ -1,0 +1,4264 @@
+# Slovenian translation file for Gnome-games.
+# Copyright (C) 2002 Free Software Foundation, Inc.
+# Matej Erman <matej.erman@guest.arnes.si>, 2002.
+# Tadej Janež <tadej_janez@email.si>, 2003.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Gnome-games\n"
+"POT-Creation-Date: 2003-01-16 18:48+0100\n"
+"PO-Revision-Date: 2003-01-17 19:57+0100\n"
+"Last-Translator: Tadej Janež <tadej_janez@email.si>\n"
+"Language-Team: slovenian <sl@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: aisleriot/SCHEME_GAMES.h:11
+msgid "   "
+msgstr "   "
+
+#: aisleriot/SCHEME_GAMES.h:12
+msgid " of "
+msgstr " od "
+
+#: aisleriot/SCHEME_GAMES.h:13
+msgid "'s"
+msgstr " "
+
+#: aisleriot/SCHEME_GAMES.h:14
+msgid "Base Card:  "
+msgstr "Osnovna karta:  "
+
+#: aisleriot/SCHEME_GAMES.h:15
+msgid "Base Card:  Ace"
+msgstr "Osnovna karta:  As"
+
+#: aisleriot/SCHEME_GAMES.h:16
+msgid "Base Card:  Jack"
+msgstr "Osnovna karta:  Fant"
+
+#: aisleriot/SCHEME_GAMES.h:17
+msgid "Base Card:  King"
+msgstr "Osnovna karta: Kralj"
+
+#: aisleriot/SCHEME_GAMES.h:18
+msgid "Base Card:  Queen"
+msgstr "Osnovna karta:  Kraljica"
+
+#: aisleriot/SCHEME_GAMES.h:19
+msgid "Consider moving something into an empty slot"
+msgstr "Razmislite o premiku nečesa na prazno polje"
+
+#: aisleriot/SCHEME_GAMES.h:20
+msgid "Consistency is key"
+msgstr "V slogi je moč"
+
+#: aisleriot/SCHEME_GAMES.h:21
+msgid "Deal a card"
+msgstr "Deli karto"
+
+#: aisleriot/SCHEME_GAMES.h:22
+msgid "Deal a card from the deck"
+msgstr "Deli karto s kupčka"
+
+#: aisleriot/SCHEME_GAMES.h:23
+msgid "Deal a new card from the deck"
+msgstr "Deli novo karto s kupčka"
+
+#: aisleriot/SCHEME_GAMES.h:24
+msgid "Deal another card"
+msgstr "Deli drugo karto"
+
+#: aisleriot/SCHEME_GAMES.h:25
+msgid "Deal another round"
+msgstr "Razdeli drugo rundo"
+
+#: aisleriot/SCHEME_GAMES.h:26
+msgid "Deal the cards"
+msgstr "Razdeli karte"
+
+#: aisleriot/SCHEME_GAMES.h:27
+msgid "Fishing wire makes bad dental floss"
+msgstr "Laks za ribarjenje je učinkovit proti zobnim oblogam"
+
+#: aisleriot/SCHEME_GAMES.h:28
+msgid "Have you read the help file?"
+msgstr "Ali ste prebrali datoteko s pomočjo?"
+
+#: aisleriot/SCHEME_GAMES.h:29
+msgid "I could sure use a backrub right about now..."
+msgstr "Zdajle bi mi zagotovo prišla prav masaža..."
+
+#: aisleriot/SCHEME_GAMES.h:30
+msgid "If you're ever lost and alone in the woods, hug a tree"
+msgstr "Če ste kdaj sami in zgubljeni v gozdu, objemite drevo"
+
+#: aisleriot/SCHEME_GAMES.h:31
+msgid ""
+"Just because a crosswalk looks like a hopscotch board doesn't mean it is one"
+msgstr ""
+"Če prehod za pešče izgleda kot risanica, še ne pomeni, da to tudi je"
+
+#: aisleriot/SCHEME_GAMES.h:32
+msgid "Look both ways before you cross the street"
+msgstr "Poglejte v obe smeri preden prečkate cesto"
+
+#: aisleriot/SCHEME_GAMES.h:33
+msgid "Monitors won't give you Vitamin D -- but sunlight will..."
+msgstr "Zasloni  vam ne bodo dali vitamina D -- pač pa sončna svetloba..."
+
+#: aisleriot/SCHEME_GAMES.h:34
+msgid "Move card from Waste"
+msgstr "Premaknite karto iz smeti"
+
+#: aisleriot/SCHEME_GAMES.h:35
+msgid "Move waste back to stock"
+msgstr "Premaknite smeti na kupček"
+
+#: aisleriot/SCHEME_GAMES.h:36
+msgid "Never blow in a dog's ear"
+msgstr "Nikoli ne pihajte psu v uho"
+
+#: aisleriot/SCHEME_GAMES.h:37
+msgid "Odessa is a better game.  Really."
+msgstr "Odessa je boljša igra. Res."
+
+#: aisleriot/SCHEME_GAMES.h:38
+msgid "Place something on empty slot"
+msgstr "Postavite nekaj na prazno polje"
+
+#: aisleriot/SCHEME_GAMES.h:39
+msgid "Please fill in empty pile first."
+msgstr "Prosim, najprej napolnite prazno skladnico."
+
+#: aisleriot/SCHEME_GAMES.h:40
+msgid "Redeals left:  "
+msgstr "Preostalih deljenj:  "
+
+#: aisleriot/SCHEME_GAMES.h:41
+msgid "Remove the "
+msgstr "Odstrani "
+
+#: aisleriot/SCHEME_GAMES.h:42
+msgid "Reserve left:  "
+msgstr "Zaloga:  "
+
+#: aisleriot/SCHEME_GAMES.h:43
+msgid "Return cards to Stock"
+msgstr "Vrnite karte v talon"
+
+#: aisleriot/SCHEME_GAMES.h:44
+msgid "Stock left:  "
+msgstr "Preostalih talonov:  "
+
+#: aisleriot/SCHEME_GAMES.h:45
+msgid "Stock left:  0"
+msgstr "Preostalih talonov:  0"
+
+#: aisleriot/SCHEME_GAMES.h:46
+msgid "Three card deals"
+msgstr "Deljenje treh kart"
+
+#: aisleriot/SCHEME_GAMES.h:47
+msgid "Tourniquets are not recommended unless in the direst emergency"
+msgstr "Čvrsto zategnjene obveze niso priporočljive, razen v skrajni sili"
+
+#: aisleriot/SCHEME_GAMES.h:48
+msgid "Try moving cards down from the foundation"
+msgstr "Poskusite premakniti karte iz osnove"
+
+#: aisleriot/SCHEME_GAMES.h:49
+msgid "Try rearranging the cards"
+msgstr "Poskusite prerazporediti karte"
+
+#: aisleriot/SCHEME_GAMES.h:50
+msgid "Unknown color"
+msgstr "Neznana barva"
+
+#: aisleriot/SCHEME_GAMES.h:51
+msgid "Unknown suit"
+msgstr "Neznana serija kart"
+
+#: aisleriot/SCHEME_GAMES.h:52
+msgid "Unknown value"
+msgstr "Neznana vrednost"
+
+#: aisleriot/SCHEME_GAMES.h:53
+msgid "When without a stapler, a staple and a ruler will work"
+msgstr ""
+"Kadar ste brez spenjalnega stroja, bosta zadostovala tudi ravnilo in spenjač"
+
+#: aisleriot/SCHEME_GAMES.h:54
+msgid "ace"
+msgstr "as"
+
+#: aisleriot/SCHEME_GAMES.h:55
+msgid "aces"
+msgstr "asi"
+
+#: aisleriot/SCHEME_GAMES.h:56
+msgid "an empty Foundation"
+msgstr "prazna osnova"
+
+#: aisleriot/SCHEME_GAMES.h:57
+msgid "an empty Foundation pile"
+msgstr "prazna osnovna skladnica"
+
+#: aisleriot/SCHEME_GAMES.h:58
+msgid "an empty Tableau pile"
+msgstr "prazna registerska skladnica"
+
+#: aisleriot/SCHEME_GAMES.h:59
+msgid "an empty Tableau slot"
+msgstr "prazno registersko polje"
+
+#: aisleriot/SCHEME_GAMES.h:60
+msgid "an empty bottom slot"
+msgstr "prazno spodnje polje"
+
+#: aisleriot/SCHEME_GAMES.h:61
+msgid "an empty corner slot"
+msgstr "prazno stransko polje"
+
+#: aisleriot/SCHEME_GAMES.h:62
+msgid "an empty left slot"
+msgstr "prazno levo polje"
+
+#: aisleriot/SCHEME_GAMES.h:63
+msgid "an empty right slot"
+msgstr "prazno desno polje"
+
+#: aisleriot/SCHEME_GAMES.h:64
+msgid "an empty slot"
+msgstr "prazno polje"
+
+#: aisleriot/SCHEME_GAMES.h:65
+msgid "an empty slot on tableau"
+msgstr "prazno polje v registru"
+
+#: aisleriot/SCHEME_GAMES.h:66
+msgid "an empty top slot"
+msgstr "prazno zgornje polje"
+
+#: aisleriot/SCHEME_GAMES.h:67
+msgid "appropriate Foundation pile"
+msgstr "primerna osnovna skladnica"
+
+#: aisleriot/SCHEME_GAMES.h:68
+msgid "black joker"
+msgstr "črni joker"
+
+#. borp = melborp
+#: aisleriot/SCHEME_GAMES.h:70
+msgid "melborp"
+msgstr "melborp"
+
+#: aisleriot/SCHEME_GAMES.h:71
+msgid "clubs"
+msgstr "križi"
+
+#: aisleriot/SCHEME_GAMES.h:72
+msgid "diamonds"
+msgstr "kare"
+
+#: aisleriot/SCHEME_GAMES.h:73
+msgid "eight"
+msgstr "osmica"
+
+#: aisleriot/SCHEME_GAMES.h:74
+msgid "empty slot on foundation"
+msgstr "prazno polje v osnovi"
+
+#: aisleriot/SCHEME_GAMES.h:75
+msgid "empty space on tableau"
+msgstr "prazno polje v registru"
+
+#: aisleriot/SCHEME_GAMES.h:76
+msgid "five"
+msgstr "petica"
+
+#: aisleriot/SCHEME_GAMES.h:77
+msgid "four"
+msgstr "štirica"
+
+#: aisleriot/SCHEME_GAMES.h:78
+msgid "hearts"
+msgstr "srca"
+
+#: aisleriot/SCHEME_GAMES.h:79
+msgid "itself"
+msgstr "samo vase"
+
+#: aisleriot/SCHEME_GAMES.h:80
+msgid "jack"
+msgstr "fant"
+
+#: aisleriot/SCHEME_GAMES.h:81
+msgid "jacks"
+msgstr "fantje"
+
+#: aisleriot/SCHEME_GAMES.h:82
+msgid "king"
+msgstr "kralj"
+
+#: aisleriot/SCHEME_GAMES.h:83
+msgid "kings"
+msgstr "kralji"
+
+#: aisleriot/SCHEME_GAMES.h:84
+msgid "nine"
+msgstr "devetica"
+
+#: aisleriot/SCHEME_GAMES.h:85
+msgid "off the board"
+msgstr "izven plošče"
+
+#: aisleriot/SCHEME_GAMES.h:86
+msgid "queen"
+msgstr "kraljica"
+
+#: aisleriot/SCHEME_GAMES.h:87
+msgid "queens"
+msgstr "kraljice"
+
+#: aisleriot/SCHEME_GAMES.h:88
+msgid "seven"
+msgstr "sedmica"
+
+#: aisleriot/SCHEME_GAMES.h:89
+msgid "six"
+msgstr "šestica"
+
+#: aisleriot/SCHEME_GAMES.h:90
+msgid "something"
+msgstr "nekaj"
+
+#: aisleriot/SCHEME_GAMES.h:91
+msgid "spades"
+msgstr "piki"
+
+#: aisleriot/SCHEME_GAMES.h:92
+msgid "ten"
+msgstr "desetica"
+
+#: aisleriot/SCHEME_GAMES.h:93
+msgid "the appropriate Foundation pile"
+msgstr "primerna osnovna skladnica"
+
+#: aisleriot/SCHEME_GAMES.h:94
+msgid "three"
+msgstr "trojka"
+
+#: aisleriot/SCHEME_GAMES.h:95
+msgid "to an empty foundation"
+msgstr "v prazno osnovo"
+
+#: aisleriot/SCHEME_GAMES.h:96
+msgid "two"
+msgstr "dvojka"
+
+#: aisleriot/dialog.c:41
+msgid ""
+"Congratulations\n"
+"\n"
+"You Won!!!"
+msgstr ""
+"Čestitke\n"
+"\n"
+"Zmagali ste!!!"
+
+#: aisleriot/dialog.c:43
+msgid ""
+"\n"
+"Game Over.\n"
+msgstr ""
+"\n"
+"Konec igre.\n"
+
+#: aisleriot/dialog.c:55
+msgid "New Game"
+msgstr "Nova igra"
+
+#: aisleriot/dialog.c:130 mahjongg/mahjongg.c:1641
+msgid "Select Game"
+msgstr "Izberi igro"
+
+#: aisleriot/dialog.c:140 freecell/src/io-gtk.c:407 freecell/src/menu.c:97
+msgid "Seed"
+msgstr "Izvor"
+
+#: aisleriot/dialog.c:157 xbill/UI.cc:129
+msgid "Rules"
+msgstr "Pravila"
+
+#: aisleriot/dialog.c:249
+msgid ""
+"The game is over.\n"
+"No hints are available"
+msgstr ""
+"Igra je končana.\n"
+"Namigov ni več na voljo"
+
+#: aisleriot/dialog.c:255
+msgid "This game does not have hint support yet."
+msgstr "Ta igra še nima podpore za namige."
+
+#: aisleriot/dialog.c:268
+#, c-format
+msgid "Move the %s on the %s."
+msgstr "Premaknite %s na %s."
+
+#: aisleriot/dialog.c:276
+#, c-format
+msgid "Move the %s on %s."
+msgstr "Premaknite %s na %s."
+
+#: aisleriot/dialog.c:284
+#, c-format
+msgid "Move the %s %s."
+msgstr "Premaknite %s %s."
+
+#: aisleriot/dialog.c:291
+#, c-format
+msgid "You are searching for a %s."
+msgstr "Iščete %s."
+
+#: aisleriot/dialog.c:296
+msgid "This game is unable to provide a hint."
+msgstr "Ta igra nima možnosti nudenja namigov."
+
+#: aisleriot/menu.c:76
+msgid "Main program:  Jonathan Blandford (jrb@redhat.com)"
+msgstr "Glavni program: Jonathan Blandford (jrb@redhat.com)"
+
+#: aisleriot/menu.c:77
+msgid "                      Felix Bellaby (felix@pooh.u-net.com)"
+msgstr "                      Felix Bellaby (felix@pooh.u-net.com)"
+
+#: aisleriot/menu.c:78 aisleriot/menu.c:85
+msgid "                      Rosanna Yuen (zana@webwynk.net)"
+msgstr "                      Rosanna Yuen (zana@webwynk.net)"
+
+#: aisleriot/menu.c:79
+msgid "Card Games:    Jonathan Blandford (jrb@redhat.com)"
+msgstr "Igre s kartami: Jonathan Blandford (jrb@redhat.com)"
+
+#: aisleriot/menu.c:80
+msgid "                      W. Borgert (debacle@debian.org)"
+msgstr "                      W. Borget (debacle@debian.org)"
+
+#: aisleriot/menu.c:81
+msgid "                      Robert Brady (rwb197@ecs.soton.ac.uk)"
+msgstr "                      Robert Brady (rwb197@ecs.soton.ac.uk)"
+
+#: aisleriot/menu.c:82
+msgid "                      Nick Lamb (njl195@zepler.org.uk)"
+msgstr "                      Nick Lamb (njl195@zepler.org.uk)"
+
+#: aisleriot/menu.c:83
+msgid "                      Changwoo Ryu (cwryu@adam.kaist.ac.kr)"
+msgstr "                      Changwoo Ryu (cwryu@adam.kaist.ac.kr)"
+
+#: aisleriot/menu.c:84
+msgid "                      Matthew Wilcox (matthew@wil.cx)"
+msgstr "                      Matthew Wilcox (matthew@wil.cx)"
+
+#. Translator credits
+#: aisleriot/menu.c:93 freecell/src/io-gtk.c:656 gataxx/gataxx.c:410
+#: glines/glines.c:764 gnect/src/dialog.c:48 gnibbles/main.c:199
+#: gnobots2/menu.c:210 gnome-stones/main.c:1052 gnometris/tetris.cpp:986
+#: gnomine/gnomine.c:294 gnotravex/gnotravex.c:1091 gnotski/gnotski.c:1018
+#: gtali/gyahtzee.c:364 iagno/gnothello.c:409 mahjongg/mahjongg.c:1365
+#: same-gnome/same-gnome.c:605 xbill/x11-gtk.cc:197
+msgid "translator-credits"
+msgstr ""
+"Matej Erman <matej.erman@guest.arnes.si>\n"
+"Tadej Janež <tadej_janez@email.si>"
+
+#: aisleriot/menu.c:114 aisleriot/sol.desktop.in.h:1 aisleriot/splash.c:90
+msgid "AisleRiot"
+msgstr "AisleRiot"
+
+#. copyright notice
+#: aisleriot/menu.c:116
+msgid "(C) 1998 Jonathan Blandford (jrb@redhat.com)"
+msgstr "(C) 1998 Jonathan Blandford (jrb@redhat.com)"
+
+#: aisleriot/menu.c:117
+msgid ""
+"AisleRiot provides a rule-based solitaire card engine that allows many "
+"different games to be played"
+msgstr ""
+"Na pravilih sloneč motor iger kart AisleRiot omogoča, da lahko igrate več "
+"različnih iger"
+
+#: aisleriot/menu.c:146
+msgid "Game _options..."
+msgstr "_Možnosti igre..."
+
+#: aisleriot/menu.c:147
+msgid "Modify the options for this game"
+msgstr "Preuredi možnosti te igre"
+
+#: aisleriot/menu.c:169
+msgid "New _game of..."
+msgstr "Nova _igra od..."
+
+#: aisleriot/menu.c:169
+msgid "Start a new game of a different variation"
+msgstr "Začni igro z drugačno postavitvijo"
+
+#: aisleriot/menu.c:173
+msgid "_Select..."
+msgstr "Iz_beri..."
+
+#: aisleriot/menu.c:173
+msgid "Select a new game variation"
+msgstr "Izberi novo postavitev igre"
+
+#: aisleriot/menu.c:213 freecell/src/menu.c:91 gnect/src/gui.c:87
+#: mahjongg/mahjongg.c:399
+msgid "New"
+msgstr "Nova"
+
+#: aisleriot/menu.c:213 freecell/src/menu.c:91
+msgid "Deal a new game"
+msgstr "Deli novo igro"
+
+#: aisleriot/menu.c:216 freecell/src/menu.c:94 mahjongg/mahjongg.c:403
+msgid "Restart"
+msgstr "Začni znova"
+
+#: aisleriot/menu.c:216 freecell/src/menu.c:94
+msgid "Start this game over"
+msgstr "Znova začne igro"
+
+#: aisleriot/menu.c:219
+msgid "Select"
+msgstr "Izberi"
+
+#: aisleriot/menu.c:219
+msgid "Select a new game"
+msgstr "Izberi novo igro"
+
+#: aisleriot/menu.c:224 gnect/src/gui.c:89 mahjongg/mahjongg.c:407
+msgid "Hint"
+msgstr "Namig"
+
+#: aisleriot/menu.c:224
+msgid "Suggest a move"
+msgstr "Predlagaj potezo"
+
+#: aisleriot/menu.c:227 freecell/src/menu.c:103 gnect/src/gui.c:88
+#: mahjongg/mahjongg.c:411
+msgid "Undo"
+msgstr "Razveljavi"
+
+#: aisleriot/menu.c:227 freecell/src/menu.c:103 gnect/src/gui.c:88
+msgid "Undo the last move"
+msgstr "Razveljavi zadnji premik"
+
+#: aisleriot/menu.c:230 mahjongg/mahjongg.c:415
+msgid "Redo"
+msgstr "Obnovi"
+
+#: aisleriot/menu.c:230
+msgid "Redo the last move"
+msgstr "Obnovi zadnji premik"
+
+#: aisleriot/sol.c:148
+#, c-format
+msgid ""
+"Aisleriot can't load the file: \n"
+"%s\n"
+"\n"
+"Please check your Aisleriot installation"
+msgstr ""
+"Aisleriot ne more naložiti datoteke: \n"
+"%s\n"
+"Prosim, preverite vašo namestitev"
+
+#: aisleriot/sol.c:208 aisleriot/sol.c:226
+msgid "Help"
+msgstr "Pomoč"
+
+#: aisleriot/sol.c:226 aisleriot/sol.c:394
+msgid "Aisleriot"
+msgstr "Aisleriot"
+
+#: aisleriot/sol.c:368
+msgid "Are you sure you want to quit Aisleriot?"
+msgstr "Resnično želite končati Aisleriot?"
+
+#: aisleriot/sol.c:437
+msgid "Loading images..."
+msgstr "Nalagam slike..."
+
+#: aisleriot/sol.c:443
+msgid "Dealing game..."
+msgstr "Delim igro..."
+
+#: aisleriot/sol.c:449 gnometris/scoreframe.cpp:33 same-gnome/same-gnome.c:881
+msgid "Score: "
+msgstr "Rezultat: "
+
+#: aisleriot/sol.c:453 mahjongg/mahjongg.c:2095
+msgid "Time: "
+msgstr "Čas: "
+
+#: aisleriot/sol.c:524
+msgid "Variation on game rules"
+msgstr "Različica pravil igre"
+
+#: aisleriot/sol.c:525 gnobots2/gnobots.c:58 gnobots2/gnobots.c:60
+#: same-gnome/same-gnome.c:809
+msgid "NAME"
+msgstr "IME"
+
+#: aisleriot/sol.c:544
+msgid "Initializing scheme..."
+msgstr "Postavljam shemo..."
+
+#: aisleriot/sol.desktop.in.h:2
+msgid "Card-based solitaire suite"
+msgstr "Na kartah sloneča zbirka pasijanse."
+
+#.
+#. * Translatable strings file generated by get_titles.pl.
+#. * Add this file to your project's POTFILES.in.
+#. * DO NOT compile it as part of your application.
+#.
+#: aisleriot/translatable_game_names.h:7
+msgid "Agnes"
+msgstr "Agnes"
+
+#: aisleriot/translatable_game_names.h:8
+msgid "Auld lang syne"
+msgstr "Auld lang syne"
+
+#: aisleriot/translatable_game_names.h:9
+msgid "Bakers dozen"
+msgstr "Bakers dozen"
+
+#: aisleriot/translatable_game_names.h:10
+msgid "Bakers game"
+msgstr "Bakers game"
+
+#: aisleriot/translatable_game_names.h:11
+msgid "Beleaguered castle"
+msgstr "Belaguerded castle"
+
+#: aisleriot/translatable_game_names.h:12
+msgid "Block ten"
+msgstr "Block ten"
+
+#: aisleriot/translatable_game_names.h:13
+msgid "Bristol"
+msgstr "Bristol"
+
+#: aisleriot/translatable_game_names.h:14
+msgid "Camelot"
+msgstr "Camelot"
+
+#: aisleriot/translatable_game_names.h:15
+msgid "Canfield"
+msgstr "Canfield"
+
+#: aisleriot/translatable_game_names.h:16
+msgid "Chessboard"
+msgstr "Šahovnica"
+
+#: aisleriot/translatable_game_names.h:17
+msgid "Clock"
+msgstr "Ura"
+
+#: aisleriot/translatable_game_names.h:18
+msgid "Cover"
+msgstr "Cover"
+
+#: aisleriot/translatable_game_names.h:19
+msgid "Diamond mine"
+msgstr "Diamantni rudnik"
+
+#: aisleriot/translatable_game_names.h:20
+msgid "Doublets"
+msgstr "Doublets"
+
+#: aisleriot/translatable_game_names.h:21
+msgid "Eagle wing"
+msgstr "Orlovo krilo"
+
+#: aisleriot/translatable_game_names.h:22
+msgid "Easthaven"
+msgstr "Vzhodni raj"
+
+#: aisleriot/translatable_game_names.h:23
+msgid "Eight off"
+msgstr "Eight off"
+
+#: aisleriot/translatable_game_names.h:24
+msgid "Elevator"
+msgstr "Dvigalo"
+
+#: aisleriot/translatable_game_names.h:25
+msgid "Escalator"
+msgstr "Escalator"
+
+#: aisleriot/translatable_game_names.h:26
+msgid "First law"
+msgstr "Prvi zakon"
+
+#: aisleriot/translatable_game_names.h:27
+msgid "Fortress"
+msgstr "Trdnjava"
+
+#: aisleriot/translatable_game_names.h:28
+msgid "Fortunes"
+msgstr "Fortunes"
+
+#: aisleriot/translatable_game_names.h:29
+msgid "Fourteen"
+msgstr "Štirinajst"
+
+#: aisleriot/translatable_game_names.h:30 freecell/src/io-gtk.c:121
+#: freecell/src/io-gtk.c:686
+msgid "Freecell"
+msgstr "Freecell"
+
+#: aisleriot/translatable_game_names.h:31
+msgid "Gay gordons"
+msgstr "Gay gordons"
+
+#: aisleriot/translatable_game_names.h:32
+msgid "Glenwood"
+msgstr "Glenwood"
+
+#: aisleriot/translatable_game_names.h:33
+msgid "Golf"
+msgstr "Golf"
+
+#: aisleriot/translatable_game_names.h:34
+msgid "Gypsy"
+msgstr "Cigan"
+
+#: aisleriot/translatable_game_names.h:35
+msgid "Helsinki"
+msgstr "Helsinki"
+
+#: aisleriot/translatable_game_names.h:36
+msgid "Hopscotch"
+msgstr "Hopscotch"
+
+#: aisleriot/translatable_game_names.h:37
+msgid "Isabel"
+msgstr "Isabel"
+
+#: aisleriot/translatable_game_names.h:38
+msgid "Jamestown"
+msgstr "Jamestown"
+
+#: aisleriot/translatable_game_names.h:39
+msgid "Jumbo"
+msgstr "Jumbo"
+
+#: aisleriot/translatable_game_names.h:40
+msgid "Kansas"
+msgstr "Kansas"
+
+#: aisleriot/translatable_game_names.h:41
+msgid "King albert"
+msgstr "Kralj Albert"
+
+#: aisleriot/translatable_game_names.h:42
+msgid "Klondike"
+msgstr "Klondike"
+
+#: aisleriot/translatable_game_names.h:43
+msgid "Labyrinth"
+msgstr "Labirint"
+
+#: aisleriot/translatable_game_names.h:44
+msgid "Lady jane"
+msgstr "Gospodična Jana"
+
+#: aisleriot/translatable_game_names.h:45
+msgid "Maze"
+msgstr "Blodnjak"
+
+#: aisleriot/translatable_game_names.h:46
+msgid "Monte carlo"
+msgstr "Monte carlo"
+
+#: aisleriot/translatable_game_names.h:47
+msgid "Neighbor"
+msgstr "Sosed"
+
+#: aisleriot/translatable_game_names.h:48
+msgid "Odessa"
+msgstr "Odessa"
+
+#: aisleriot/translatable_game_names.h:49
+msgid "Osmosis"
+msgstr "Osmosis"
+
+#: aisleriot/translatable_game_names.h:50
+msgid "Peek"
+msgstr "Peek"
+
+#: aisleriot/translatable_game_names.h:51
+msgid "Pileon"
+msgstr "Pileon"
+
+#: aisleriot/translatable_game_names.h:52
+msgid "Plait"
+msgstr "Plait"
+
+#: aisleriot/translatable_game_names.h:53
+msgid "Poker"
+msgstr "Poker"
+
+#: aisleriot/translatable_game_names.h:54
+msgid "Quatorze"
+msgstr "Quatorze"
+
+#: aisleriot/translatable_game_names.h:55
+msgid "Royal east"
+msgstr "Kraljevi vzhod"
+
+#: aisleriot/translatable_game_names.h:56
+msgid "Scorpion"
+msgstr "Škorpijon"
+
+#: aisleriot/translatable_game_names.h:57
+msgid "Scuffle"
+msgstr "Scuffle"
+
+#: aisleriot/translatable_game_names.h:58
+msgid "Seahaven"
+msgstr "Morski raj"
+
+#: aisleriot/translatable_game_names.h:59
+msgid "Sir tommy"
+msgstr "Gospod Tomažek"
+
+#: aisleriot/translatable_game_names.h:60
+msgid "Sol"
+msgstr "Sol"
+
+#: aisleriot/translatable_game_names.h:61
+msgid "Spiderette"
+msgstr "Spiderette"
+
+#: aisleriot/translatable_game_names.h:62
+msgid "Spider"
+msgstr "Pajek"
+
+#: aisleriot/translatable_game_names.h:63
+msgid "Straight up"
+msgstr "Straight up"
+
+#: aisleriot/translatable_game_names.h:64
+msgid "Streets and alleys"
+msgstr "Streets and alleys"
+
+#: aisleriot/translatable_game_names.h:65
+msgid "Template"
+msgstr "Template"
+
+#: aisleriot/translatable_game_names.h:66
+msgid "Ten across"
+msgstr "Ten across"
+
+#: aisleriot/translatable_game_names.h:67
+msgid "Thieves"
+msgstr "Lopovi"
+
+#: aisleriot/translatable_game_names.h:68
+msgid "Thirteen"
+msgstr "Trinajst"
+
+#: aisleriot/translatable_game_names.h:69
+msgid "Thumb and pouch"
+msgstr "Thumb and pounch"
+
+#: aisleriot/translatable_game_names.h:70
+msgid "Treize"
+msgstr "Treize"
+
+#: aisleriot/translatable_game_names.h:71
+msgid "Union square"
+msgstr "Union square"
+
+#: aisleriot/translatable_game_names.h:72
+msgid "Valentine"
+msgstr "Valentin"
+
+#: aisleriot/translatable_game_names.h:73
+msgid "Westhaven"
+msgstr "Zahodni raj"
+
+#: aisleriot/translatable_game_names.h:74
+msgid "Whitehead"
+msgstr "Bela glava"
+
+#: aisleriot/translatable_game_names.h:75
+msgid "Will o the wisp"
+msgstr "Will o the wisp"
+
+#: aisleriot/translatable_game_names.h:76
+msgid "Yield"
+msgstr "Yield"
+
+#: aisleriot/translatable_game_names.h:77
+msgid "Yukon"
+msgstr "Yukon"
+
+#: aisleriot/translatable_game_names.h:78
+msgid "Zebra"
+msgstr "Zebra"
+
+#: freecell/gdk-card-image/gdk-card-image.c:120
+msgid "Card back:"
+msgstr "Zadnja stran karte:"
+
+#: freecell/gdk-card-image/gdk-card-image.c:121
+msgid "Honor pictures:"
+msgstr "Slike slave:"
+
+#: freecell/gdk-card-image/gdk-card-image.c:122
+msgid "Joker icon:"
+msgstr "Slika jokerja:"
+
+#: freecell/gdk-card-image/gdk-card-image.c:123
+msgid "Rank font:"
+msgstr "Rang pisave:"
+
+#: freecell/gdk-card-image/gdk-card-image.c:124
+msgid "Suit font (small):"
+msgstr "Serija pisave (mala):"
+
+#: freecell/gdk-card-image/gdk-card-image.c:125
+msgid "Suit font (medium):"
+msgstr "Pisava serije (srednja):"
+
+#: freecell/gdk-card-image/gdk-card-image.c:126
+msgid "Suit font (large):"
+msgstr "Pisava serije (velika):"
+
+#: freecell/gdk-card-image/gdk-card-image.c:905
+msgid "Cards"
+msgstr "Karte"
+
+#: freecell/src/freecell.desktop.in.h:1
+msgid "FreeCell"
+msgstr "FreeCell"
+
+#: freecell/src/freecell.desktop.in.h:2
+msgid "FreeCell game"
+msgstr "Igra Freecell"
+
+#: freecell/src/freecell.schemas.in.h:1
+msgid "Current streaks"
+msgstr "Trenutna serija"
+
+#: freecell/src/freecell.schemas.in.h:2
+msgid "Current streaks."
+msgstr "Trenutna serija."
+
+#: freecell/src/freecell.schemas.in.h:3
+msgid "Inform users of invalid moves"
+msgstr "Opozori uporabnike ob neveljavnih premikih"
+
+#: freecell/src/freecell.schemas.in.h:4
+msgid "Inform users of invalid moves."
+msgstr "Opozori uporabnike ob neveljavnih premikih."
+
+#: freecell/src/freecell.schemas.in.h:5
+msgid "Lose number"
+msgstr "Število porazov"
+
+#: freecell/src/freecell.schemas.in.h:6
+msgid "Lose number - streaks"
+msgstr "Število porazov - serija"
+
+#: freecell/src/freecell.schemas.in.h:7
+msgid "Lose number - streaks."
+msgstr "Število porazov - serija"
+
+#: freecell/src/freecell.schemas.in.h:8
+msgid "Lose number."
+msgstr "Število porazov."
+
+#: freecell/src/freecell.schemas.in.h:9
+msgid "Move cards one at a time"
+msgstr "Premaknite vsako karto posebej"
+
+#: freecell/src/freecell.schemas.in.h:10
+msgid "Move cards one at a time."
+msgstr "Premaknite vsako karto posebej."
+
+#: freecell/src/freecell.schemas.in.h:11
+msgid "Win number"
+msgstr "Število zmag"
+
+#: freecell/src/freecell.schemas.in.h:12
+msgid "Win number - streaks"
+msgstr "Število zmag - serija"
+
+#: freecell/src/freecell.schemas.in.h:13
+msgid "Win number - streaks."
+msgstr "Število zmag - serija."
+
+#: freecell/src/freecell.schemas.in.h:14
+msgid "Win number."
+msgstr "Število zmag."
+
+#: freecell/src/io-gtk.c:330 freecell/src/io-gtk.c:462
+#: freecell/src/io-gtk.c:529 gataxx/gataxx.c:280 gnect/src/gui.c:180
+#: gnibbles/main.c:159 gnobots2/menu.c:100 mahjongg/mahjongg.c:1478
+#: xbill/x11-gtk.cc:316
+msgid "Are you sure you want to start a new game?"
+msgstr "Ali resnično želite začeti novo igro?"
+
+#: freecell/src/io-gtk.c:388 freecell/src/io-gtk.c:494
+#, c-format
+msgid "Freecell #%d"
+msgstr "Freecell #%d"
+
+#: freecell/src/io-gtk.c:414
+msgid "Seed value:"
+msgstr "Vrednost izvora:"
+
+#: freecell/src/io-gtk.c:581
+msgid "Sorry, this feature is not (yet) implemented."
+msgstr "Oprostite, ta funkcija (še) ni vgrajena."
+
+#: freecell/src/io-gtk.c:619
+msgid "Are you sure you want to quit Freecell?"
+msgstr "Ali resnično želite končati igro Freecell?"
+
+#: freecell/src/io-gtk.c:648
+msgid "Changwoo Ryu."
+msgstr "Changwoo Ryu."
+
+#: freecell/src/io-gtk.c:688
+msgid "Reimplement the popular solitaire card game."
+msgstr "Predelava popularna pasjanjse."
+
+#: freecell/src/io-gtk.c:708
+msgid "That move is invalid."
+msgstr "Ta premik ni veljaven."
+
+#: freecell/src/io-gtk.c:1200
+msgid "Sorry, there are no more valid moves."
+msgstr "Oprostite, ni več veljavnih premikov."
+
+#: freecell/src/io-gtk.c:1221
+msgid ""
+"Congratulations.  You won.\n"
+"Do you want to play again?"
+msgstr ""
+"Čestitke. Zmagali ste.\n"
+"Želite ponovno igrati?"
+
+#: freecell/src/menu.c:37
+msgid "New game with seed..."
+msgstr "Nova igra z izvorom..."
+
+#: freecell/src/menu.c:38 freecell/src/menu.c:98
+msgid "Start a new game with a different seed"
+msgstr "Zaženi novo igro z različnim izvorom"
+
+#: freecell/src/option-dialog.c:44
+msgid "Freecell Properties"
+msgstr "Lastnosti Freecell"
+
+#: freecell/src/option-dialog.c:56
+msgid "Warn on invalid moves"
+msgstr "Opozori ob neveljavnih premikih"
+
+#: freecell/src/option-dialog.c:65
+msgid "Move stacks one by one"
+msgstr "Premikaj talone enega za drugim"
+
+#: freecell/src/score-dialog.c:70 glines/glines.c:1272 xbill/UI.cc:132
+msgid "Score"
+msgstr "Rezultati"
+
+#: freecell/src/score.c:61
+#, c-format
+msgid "This session: %d%%"
+msgstr "Ta seja: %d%%"
+
+#: freecell/src/score.c:62 freecell/src/score.c:72
+#, c-format
+msgid "won: %d, lost: %d"
+msgstr "zmage: %d, porazi: %d"
+
+#: freecell/src/score.c:71
+#, c-format
+msgid "Total: %d%%"
+msgstr "Skupno: %d%%"
+
+#: freecell/src/score.c:75
+msgid "Streaks"
+msgstr "Serija"
+
+#: freecell/src/score.c:76
+#, c-format
+msgid "wins: %d, losses: %d"
+msgstr "zmage: %d, porazi: %d"
+
+#: freecell/src/score.c:80
+#, c-format
+msgid "current: %d wins"
+msgstr "trenutno: %d zmag"
+
+#: freecell/src/score.c:82
+#, c-format
+msgid "current: %d losses"
+msgstr "trenutno: %d porazov"
+
+#: gataxx/ataxx.c:135 gataxx/gataxx.c:333 gataxx/gataxx.c:692
+#: iagno/gnothello.c:331 iagno/gnothello.c:703 iagno/othello.c:213
+msgid "Dark's move"
+msgstr "Temni na pozezi"
+
+#: gataxx/ataxx.c:143 gataxx/gataxx.c:331 iagno/gnothello.c:329
+#: iagno/othello.c:221
+msgid "Light's move"
+msgstr "Svetli na potezi"
+
+#: gataxx/ataxx.c:588 iagno/othello.c:617
+msgid "Light player wins!"
+msgstr "Zmagal je svetli igralec"
+
+#: gataxx/ataxx.c:590 iagno/othello.c:619
+msgid "Dark player wins!"
+msgstr "Zmagal je temni igralec"
+
+#: gataxx/ataxx.c:592 iagno/othello.c:621
+msgid "The game was a draw."
+msgstr "Igra je neodločena"
+
+#: gataxx/ataxx.c:601 iagno/othello.c:631
+msgid "Light must pass, Dark's move"
+msgstr "Svetli mora počakati, temni na potezi"
+
+#: gataxx/ataxx.c:613 iagno/othello.c:643
+msgid "Dark must pass, Light's move"
+msgstr "Temni mora počakati, svetli na potezi"
+
+#: gataxx/gataxx.c:235
+msgid "Are you sure you want to quit Gataxx?"
+msgstr "Ali resnično želite končati Gataxx?"
+
+#: gataxx/gataxx.c:430 gataxx/gataxx.c:715 gataxx/gataxx.soundlist.in.h:3
+msgid "gataxx"
+msgstr "getaxx"
+
+#: gataxx/gataxx.c:431
+msgid ""
+"gataxx is a GNOME port of the old game ataxx.  It is derived from Ian Peters' "
+"iagno code."
+msgstr ""
+"getaxx je priredba stare igre ataxx za GNOME. Je povzeta po kodi za igro "
+"iagno Iana Petersa."
+
+#: gataxx/gataxx.c:570
+#, c-format
+msgid "Could not find '%s' pixmap file for gataxx\n"
+msgstr "Ne morem najti '%s' slike za gettaxx\n"
+
+#: gataxx/gataxx.c:740 iagno/gnothello.c:755
+msgid "Dark:"
+msgstr "Temni:"
+
+#: gataxx/gataxx.c:755 iagno/gnothello.c:770
+msgid "Light:"
+msgstr "Svetli:"
+
+#: gataxx/gataxx.c:780
+msgid "Welcome to gataxx!"
+msgstr "Dobrodošli v getaxxu!"
+
+#: gataxx/gataxx.c:787 gataxx/gataxx.c:789 iagno/gnothello.c:802
+#: iagno/gnothello.c:804
+#, c-format
+msgid "%.2d"
+msgstr "%.2d"
+
+#: gataxx/gataxx.desktop.in.h:1
+msgid "Ataxx game"
+msgstr "Igra Ataxx"
+
+#: gataxx/gataxx.desktop.in.h:2
+msgid "Gataxx"
+msgstr "Gataxx"
+
+#: gataxx/gataxx.schemas.in.h:1 gnect/data/gnect.schemas.in.h:1
+msgid "Animate"
+msgstr "Animiraj"
+
+#: gataxx/gataxx.schemas.in.h:2 gataxx/properties.c:511 iagno/properties.c:666
+msgid "Flip final results"
+msgstr "Obrni krogce za končni rezultat"
+
+#: gataxx/gataxx.schemas.in.h:3
+msgid "Level of black player"
+msgstr "Stopnja črnega igralca"
+
+#: gataxx/gataxx.schemas.in.h:4
+msgid "Level of white player"
+msgstr "Stopnja belega igralca"
+
+#: gataxx/gataxx.schemas.in.h:5
+msgid "Quick moves"
+msgstr "Hitri premiki"
+
+#: gataxx/gataxx.schemas.in.h:6
+msgid "Tileset"
+msgstr "Vrsta krogcev"
+
+#: gataxx/gataxx.schemas.in.h:7
+msgid "Tileset to use."
+msgstr "Uporaba neke vrste krogcev."
+
+#: gataxx/gataxx.schemas.in.h:8
+msgid "Whether or not to flip final results."
+msgstr "Obrni ali ne obrni končne rezultate."
+
+#: gataxx/gataxx.schemas.in.h:9
+msgid "Whether or not to use quick moves."
+msgstr "Uporabi ali ne uporabi hitre poteze."
+
+#: gataxx/gataxx.schemas.in.h:10
+msgid ""
+"Zero corresponds to no animations, one is partial animations, two is complete "
+"animations."
+msgstr "" 
+"Ničla pomeni brez animacij, enka delne animacije, dvojka pa vse "
+"animacije."
+
+#: gataxx/gataxx.schemas.in.h:11
+msgid ""
+"Zero is human; one through three correspond to the level of the computer "
+"player."
+msgstr ""
+"Ničla je človek; števila od ena do tri pripadajo stopnji računalniškega "
+"igralca."
+
+#: gataxx/gataxx.soundlist.in.h:1 iagno/iagno.soundlist.in.h:1
+msgid "Game over"
+msgstr "Konec igre"
+
+#: gataxx/gataxx.soundlist.in.h:2 iagno/iagno.soundlist.in.h:3
+msgid "Piece flipping"
+msgstr "Prevračanje krogcev"
+
+#: gataxx/properties.c:314
+msgid "Properties"
+msgstr "Lastnosti"
+
+#. Players tab
+#: gataxx/properties.c:333 iagno/properties.c:471
+msgid "Players"
+msgstr "Igralci"
+
+#: gataxx/properties.c:340
+msgid "Quick Moves (cut computer delay in half)"
+msgstr "Hitri premiki (skrajša zaostanek računalnika za polovico)"
+
+#: gataxx/properties.c:351 gnect/src/theme.c:386 iagno/properties.c:490
+msgid "Dark"
+msgstr "Temni"
+
+#: gataxx/properties.c:358 gataxx/properties.c:412 gnect/src/prefs.c:795
+#: gtali/yahtzee.c:66 iagno/properties.c:497 iagno/properties.c:549
+msgid "Human"
+msgstr "Človek"
+
+#: gataxx/properties.c:369 gataxx/properties.c:421 iagno/properties.c:507
+#: iagno/properties.c:559
+msgid "Level one"
+msgstr "Prva stopnja"
+
+#: gataxx/properties.c:379 gataxx/properties.c:430 iagno/properties.c:517
+#: iagno/properties.c:569
+msgid "Level two"
+msgstr "Druga stopnja"
+
+#: gataxx/properties.c:389 gataxx/properties.c:439 iagno/properties.c:527
+#: iagno/properties.c:579
+msgid "Level three"
+msgstr "Tretja stopnja"
+
+#: gataxx/properties.c:405 gnect/src/theme.c:383 iagno/properties.c:542
+msgid "Light"
+msgstr "Svetli"
+
+#. Animation tab
+#: gataxx/properties.c:458 iagno/properties.c:597
+msgid "Animation"
+msgstr "Animacija"
+
+#: gataxx/properties.c:472 iagno/properties.c:613
+msgid "None"
+msgstr "Brez"
+
+#: gataxx/properties.c:483 iagno/properties.c:622
+msgid "Partial"
+msgstr "Delna"
+
+#: gataxx/properties.c:493 iagno/properties.c:631
+msgid "Complete"
+msgstr "Popolna"
+
+#: gataxx/properties.c:522 iagno/properties.c:678 mahjongg/mahjongg.c:1169
+msgid "Tile set:"
+msgstr "Vrsta krogcev:"
+
+#: glines/glines.c:74
+#, c-format
+msgid ""
+"Glines couldn't find pixmap file:\n"
+"%s\n"
+"\n"
+"Please check your Glines installation"
+msgstr ""
+"Glines ni našel datoteke s sliko:\n"
+"%s\n"
+"Prosim, preverite vašo namestitev"
+
+#: glines/glines.c:147
+msgid "Match five balls of the same color in a row to score!"
+msgstr "Za pridobitev točk postavite v vrsto pet kroglic iste barve."
+
+#: glines/glines.c:195 glines/glines.c:783 glines/glines.c:1238
+#: glines/glines.desktop.in.h:2
+msgid "Glines"
+msgstr "Glines"
+
+#: glines/glines.c:225
+msgid "Game Over!"
+msgstr "Konec igre!"
+
+#. Can't move there!
+#: glines/glines.c:402
+msgid "Can't move there!"
+msgstr "Ta premik ni možen!"
+
+#: glines/glines.c:755
+msgid "Robert Szokovacs <szo@appaloosacorp.hu>"
+msgstr "Robert Szokovacs <szo@appaloosacorp.hu>"
+
+#: glines/glines.c:756
+msgid "Szabolcs Ban <shooby@gnome.hu>"
+msgstr "Szabolcs Ban <shobby@gnome.hu>"
+
+#: glines/glines.c:784
+msgid "(C) 1997-2000 the Free Software Foundation"
+msgstr "(C) 1997-2000 Fundacija za prosto programje"
+
+#: glines/glines.c:785
+msgid "GNOME port of the once-popular Color Lines game"
+msgstr "Priredba nekdaj popularne igre Color Lines za GNOME"
+
+#: glines/glines.c:926 same-gnome/same-gnome.c:558
+msgid "Preferences"
+msgstr "Izbire"
+
+#: glines/glines.c:951
+msgid "Theme"
+msgstr "Tema"
+
+#: glines/glines.c:956
+msgid "Select theme:"
+msgstr "Izbrana tema:"
+
+#: glines/glines.c:968
+msgid "Select background:"
+msgstr "Izbrano ozadje:"
+
+#: glines/glines.c:976
+msgid "Fast moves"
+msgstr "Hitri premiki"
+
+#: glines/glines.c:985
+msgid "Ask confirmation when quitting"
+msgstr "Vprašaj za potrditev ob izhodu"
+
+#: glines/glines.c:1030
+msgid "Are you sure you want to quit Glines?"
+msgstr "Ali resnično želite končati igro Glines?"
+
+#: glines/glines.c:1248
+msgid "Welcome to Glines!"
+msgstr "Dobrodošli v Glines!"
+
+#: glines/glines.c:1259
+msgid "Next Balls"
+msgstr "Naslednje kroglice"
+
+#: glines/glines.desktop.in.h:1
+msgid "Color lines game"
+msgstr "Igra barvnih črt"
+
+#: gnect/data/gnect.desktop.in.h:1
+msgid "Four-in-a-row game"
+msgstr "Igra štiri-v-vrsto"
+
+#: gnect/data/gnect.desktop.in.h:2 gnect/data/gnect.soundlist.in.h:3
+msgid "Gnect"
+msgstr "Gnect"
+
+#: gnect/data/gnect.schemas.in.h:2
+msgid "Draw grid"
+msgstr "Nariši mrežo"
+
+#: gnect/data/gnect.schemas.in.h:3
+msgid "Drop marble"
+msgstr "Izpusti kroglico"
+
+#: gnect/data/gnect.schemas.in.h:4
+msgid "Key press to drop a marble."
+msgstr "Pritisk tipke za izpustitev kroglice."
+
+#: gnect/data/gnect.schemas.in.h:5
+msgid "Key press to move left."
+msgstr "Pritisk tipke za premik v levo."
+
+#: gnect/data/gnect.schemas.in.h:6
+msgid "Key press to move right."
+msgstr "Pritisk tipke za premik v desno."
+
+#: gnect/data/gnect.schemas.in.h:7
+msgid "Level of Player One"
+msgstr "Stopnja prvega igralca"
+
+#: gnect/data/gnect.schemas.in.h:8
+msgid "Level of Player Two"
+msgstr "Stopnja drugega igralca"
+
+#: gnect/data/gnect.schemas.in.h:9 gnect/src/prefs.c:995
+
+msgid "Move left"
+msgstr "Premaknite se v levo"
+
+#: gnect/data/gnect.schemas.in.h:10 gnect/src/prefs.c:1003
+msgid "Move right"
+msgstr "Premaknite se v desno"
+
+#: gnect/data/gnect.schemas.in.h:11
+msgid "Name of the theme file to use."
+msgstr "Ime datoteke, ki naj bo uporabljena."
+
+#: gnect/data/gnect.schemas.in.h:12
+msgid "One corresponds to speaker beeps, two to audio files."
+msgstr "Enka pomeni piske v računalnik vgrajenega zvočnika, dvojka pa zvočne datoteke."
+
+#: gnect/data/gnect.schemas.in.h:13
+msgid "Show tool bar"
+msgstr "Prikaži orodjarno"
+
+#: gnect/data/gnect.schemas.in.h:14 gnobots2/properties.c:952
+#: gnome-stones/preferences.c:853 mahjongg/mahjongg.c:429
+msgid "Sound"
+msgstr "Zvok"
+
+#: gnect/data/gnect.schemas.in.h:15
+msgid "Sound type"
+msgstr "Tip zvoka"
+
+#: gnect/data/gnect.schemas.in.h:16
+msgid "Theme file"
+msgstr "Datoteka s temo"
+
+#: gnect/data/gnect.schemas.in.h:17
+msgid "Verify"
+msgstr "Preveri"
+
+#: gnect/data/gnect.schemas.in.h:18
+msgid "Whether or not to ask before quitting an unfinished game."
+msgstr "Vprašaj ali ne pred izhodom iz nedokončane igre."
+
+#: gnect/data/gnect.schemas.in.h:19
+msgid "Whether or not to display grid lines on the game board."
+msgstr "Prikaži ali ne prikaži mreže črt na igralni deski"
+
+#: gnect/data/gnect.schemas.in.h:20
+msgid "Whether or not to play event sounds."
+msgstr "Predvajaj ali ne zvoke ob dogodkih."
+
+#: gnect/data/gnect.schemas.in.h:21
+msgid "Whether or not to show the tool bar."
+msgstr "Prikaži ali ne prikaži orodjarne."
+
+#: gnect/data/gnect.schemas.in.h:22
+msgid "Whether or not to use animation."
+msgstr "Uporabljaj ali ne uporabljaj animacij."
+
+#: gnect/data/gnect.schemas.in.h:23
+msgid "Who starts"
+msgstr "Kdo začne"
+
+#: gnect/data/gnect.schemas.in.h:24
+msgid ""
+"Zero is Player One, one is Player Two and two corresponds to players taking "
+"turns."
+msgstr "Ničla je prvi igralec, enka je drugi igralec, dvojka pa pripada "
+"igralcem, ki so na potezi."
+
+#: gnect/data/gnect.schemas.in.h:25
+msgid ""
+"Zero is human; one through four correspond to the level of the computer "
+"player."
+msgstr "Ničla je človek; števila od ena do štiri pripadajo stopnji "
+"računalniškega igralca."
+
+#: gnect/data/gnect.soundlist.in.h:1
+msgid "A counter drops"
+msgstr "Števec se spusti"
+
+#: gnect/data/gnect.soundlist.in.h:2
+msgid "Drawn game!"
+msgstr "Neodločena igra!"
+
+#: gnect/data/gnect.soundlist.in.h:4
+msgid "I win!"
+msgstr "Zmagal sem!"
+
+#: gnect/data/gnect.soundlist.in.h:5
+msgid "Player wins!"
+msgstr "Zmagal je igralec!"
+
+#: gnect/data/gnect.soundlist.in.h:6
+msgid "Sorry, full column"
+msgstr "Oprostite, stolpec je poln"
+
+#: gnect/data/gnect.soundlist.in.h:7
+msgid "You win!"
+msgstr "Zmagali ste!"
+
+#: gnect/src/dialog.c:64
+msgid ""
+"\"Four in a row\" for GNOME, with a computer player driven by Giuliano "
+"Bertoletti's Velena Engine."
+msgstr ""
+"\"Štiri v vrsto\" za GNOME; računalniškega igralca poganja motor Velena "
+"avtorja Giuliana Bertolettija."
+
+#: gnect/src/dialog.c:97 gnect/src/dialog.c:102
+msgid "You"
+msgstr "Vi"
+
+#: gnect/src/dialog.c:98 gnect/src/dialog.c:101
+msgid "Me"
+msgstr "Jaz"
+
+#: gnect/src/dialog.c:148
+msgid "Scores"
+msgstr "Rezultati"
+
+#. drawn games
+#: gnect/src/dialog.c:209
+msgid "Drawn"
+msgstr "Neodločeno"
+
+#. Velena Engine
+#: gnect/src/gnect.c:275 gnect/src/gnect.c:534
+msgid " Thinking..."
+msgstr " Razmišljam..."
+
+#: gnect/src/gnect.c:517
+msgid " Sorry, full column"
+msgstr " Oprostite, stolpec je poln"
+
+#: gnect/src/gnect.c:538
+#, c-format
+msgid " Hint: Column %d"
+msgstr " Namig: Stolpec %d"
+
+#: gnect/src/gui.c:64
+msgid "Show _tool bar"
+msgstr "Prikaži _orodjarno"
+
+#: gnect/src/gui.c:64
+msgid "Show or hide the toolbar"
+msgstr "Pokaži ali skrij orodjarno"
+
+#: gnect/src/gui.c:65
+msgid "Enable _sound"
+msgstr "Omogoči _zvok"
+
+#: gnect/src/gui.c:65
+msgid "Enable or disable sound"
+msgstr "Omogoči ali onemogoči zvok"
+
+#: gnect/src/gui.c:66
+msgid "Draw _grid"
+msgstr "Nariši _mrežo"
+
+#: gnect/src/gui.c:66
+msgid "Show or hide the grid"
+msgstr "Pokaže ali skrije mrežo"
+
+#: gnect/src/gui.c:87
+msgid "Start a new game"
+msgstr "Začni novo igro"
+
+#: gnect/src/gui.c:89
+msgid "Get a hint for your next move"
+msgstr "Namig za vašo naslednjo potezo"
+
+#: gnect/src/gui.c:137
+msgid "Are you sure you want to quit Gnect?"
+msgstr "Ali resnično želite končati Gneckt?"
+
+#: gnect/src/gui.c:471
+msgid " It's a draw!"
+msgstr " Izenačeno je!"
+
+#: gnect/src/gui.c:482
+msgid " You win!"
+msgstr " Vi ste zmagali!"
+
+#: gnect/src/gui.c:486
+msgid " I win!"
+msgstr " Zmagal sem!"
+
+#: gnect/src/gui.c:497 gnect/src/gui.c:498
+#, c-format
+msgid " %s wins!"
+msgstr " Zmagal je %s"
+
+#: gnect/src/gui.c:527
+msgid " Your move..."
+msgstr " Vaša poteza..."
+
+#: gnect/src/gui.c:552
+msgid " \"Game->New game\" to begin"
+msgstr " \"Igra->Nova igra\" za začetek"
+
+#: gnect/src/gui.c:681
+msgid " Welcome to Gnect!"
+msgstr "Dobrodošli v Gnect-u!"
+
+#: gnect/src/main.c:48
+msgid "Initial window placement"
+msgstr "Začetni položaj okna"
+
+#: gnect/src/main.c:49
+msgid "GEOMETRY"
+msgstr "GEOMETRIJA"
+
+#: gnect/src/main.c:55
+msgid "Random number seed"
+msgstr "Naključna številka izvora"
+
+#: gnect/src/main.c:56
+msgid "SEED"
+msgstr "IZVOR"
+
+#: gnect/src/main.c:62
+msgid "Initial theme file (excluding path)"
+msgstr "Začetna datoteka s temo (brez poti do datoteke)"
+
+#: gnect/src/main.c:63 gnome-stones/main.c:103
+msgid "FILENAME"
+msgstr "IME DATOTEKE"
+
+#: gnect/src/main.c:69
+msgid "Debugging level (4 for random seed)"
+msgstr "Stopnja razhroščevanja (4 za naključni izvor)"
+
+#: gnect/src/main.c:103
+#, c-format
+msgid "%s: no themes available\n"
+msgstr "%s: nobena tema ni na voljo\n"
+
+#: gnect/src/prefs.c:281 mahjongg/mahjongg.c:2028
+#, c-format
+msgid "There was an error accessing GConf: %s"
+msgstr "Prišlo je do napake pri dostopanju GConf-a: %s"
+
+#: gnect/src/prefs.c:292 mahjongg/mahjongg.c:2039
+msgid ""
+"The default configuration values could not be retrieved correctly. Please "
+"check your GConf configuration, specifically that the schemas are installed "
+"correctly"
+msgstr ""
+"Privzete nastavitvene vrednosti niso mogle biti pravilno dobljene. Prosim, "
+"preglejte nastavitev vašega GConf-a, še posebej ali so sheme pravilno "
+"nameščene"
+
+#: gnect/src/prefs.c:365
+#, c-format
+msgid "Player 1 : %s"
+msgstr "Igralec 1 : %s"
+
+#: gnect/src/prefs.c:366
+#, c-format
+msgid "Player 2 : %s"
+msgstr "Igralec 2 : %s"
+
+#: gnect/src/prefs.c:389
+msgid ""
+"Applying this change to Player Selection\n"
+"will end the current game"
+msgstr ""
+"Potrditev te spremembe izbiri igralca\n"
+"bo končalo trenutno igro"
+
+#: gnect/src/prefs.c:638
+msgid "Error loading theme"
+msgstr "Napaka pri nalaganju teme"
+
+#: gnect/src/prefs.c:798
+msgid "Non-Velena / Simple"
+msgstr "Brez-Velene / Preprosto"
+
+#: gnect/src/prefs.c:801
+msgid "Velena / Weak"
+msgstr "Velena / Šibko"
+
+#: gnect/src/prefs.c:804
+msgid "Velena / Medium"
+msgstr "Velena / Sredje"
+
+#: gnect/src/prefs.c:807
+msgid "Velena / Strong"
+msgstr "Velena / Močno"
+
+#: gnect/src/prefs.c:820
+msgid "Always Player 1"
+msgstr "Vedno igralec 1"
+
+#: gnect/src/prefs.c:823
+msgid "Always Player 2"
+msgstr "Vedno igralec 2"
+
+#: gnect/src/prefs.c:826
+msgid "Take turns"
+msgstr " obratih."
+
+#: gnect/src/prefs.c:851
+msgid "Gnect Preferences"
+msgstr "Gnect izbire"
+
+#: gnect/src/prefs.c:931
+msgid "Who starts?"
+msgstr "Kdo začne?"
+
+#: gnect/src/prefs.c:949
+msgid "Player Selection"
+msgstr "Izbira igralca"
+
+#: gnect/src/prefs.c:967
+msgid "Theme selection:"
+msgstr "Izbira teme:"
+
+#. keyboard
+#: gnect/src/prefs.c:984
+msgid "Keyboard control:"
+msgstr "Nadzor s tipkovnico:"
+
+#: gnect/src/prefs.c:1011
+msgid "Drop counter"
+msgstr "Števec odvrženih krogcev"
+
+#: gnect/src/prefs.c:1052
+msgid "Animation:"
+msgstr "Animacija:"
+
+#: gnect/src/prefs.c:1057
+msgid "Yes please!"
+msgstr "Da, prosim!"
+
+#. sound
+#: gnect/src/prefs.c:1068
+msgid "Sound type:"
+msgstr "Tip zvoka:"
+
+#: gnect/src/prefs.c:1073
+msgid "Speaker beep"
+msgstr "\"Beep\" notranjega zvočnika"
+
+#: gnect/src/prefs.c:1078
+msgid "GNOME sound"
+msgstr "GNOME zvok"
+
+#: gnect/src/prefs.c:1081
+msgid "This can be set up using the GNOME Control Center"
+msgstr "To je lahko nastavljeno z GNOME Nadzorno ploščo"
+
+#. verify
+#: gnect/src/prefs.c:1091
+msgid "If stopping an unfinished game:"
+msgstr "Če prekinem nedokončano igro:"
+
+#: gnect/src/prefs.c:1096
+msgid "Ask me first"
+msgstr "Prej me vprašaj"
+
+#: gnect/src/prefs.c:1100
+msgid "Appearance and Behaviour"
+msgstr "Izgled in obnašanje"
+
+#: gnect/src/theme.c:389
+msgid "Black"
+msgstr "Črna"
+
+#: gnect/src/theme.c:392
+msgid "White"
+msgstr "Bela"
+
+#: gnect/src/theme.c:395
+msgid "Grey"
+msgstr "Siva"
+
+#: gnect/src/theme.c:398 gnibbles/preferences.c:650
+msgid "Yellow"
+msgstr "Rumena"
+
+#: gnect/src/theme.c:401 gnibbles/preferences.c:632
+msgid "Red"
+msgstr "Rdeča"
+
+#: gnect/src/theme.c:404 gnibbles/preferences.c:644
+msgid "Blue"
+msgstr "Modra"
+
+#: gnect/src/theme.c:407 gnibbles/preferences.c:638
+msgid "Green"
+msgstr "Zelena"
+
+#: gnect/src/theme.c:410
+msgid "Orange"
+msgstr "Oranžna"
+
+#: gnect/src/theme.c:413 gnibbles/preferences.c:662
+msgid "Purple"
+msgstr "Vijolična"
+
+#: gnect/src/theme.c:416
+msgid "Pink"
+msgstr "Roza"
+
+#: gnect/src/theme.c:419
+msgid "Violet"
+msgstr "Vijolična"
+
+#: gnect/src/theme.c:422
+msgid "Brown"
+msgstr "Rjava"
+
+#: gnibbles/gnibbles.c:110
+#, c-format
+msgid ""
+"Gnibbles couldn't find pixmap file:\n"
+"%s\n"
+"\n"
+"Please check your Gnibbles installation"
+msgstr ""
+"Gnibbles ni mogel najti datoteke s sliko:\n"
+"%s\n"
+"Prosim preverite vašo namestitev "
+
+#: gnibbles/gnibbles.c:134
+#, c-format
+msgid ""
+"Gnibbles Couldn't find pixmap file:\n"
+"%s\n"
+"\n"
+"Please check your Gnibbles instalation"
+msgstr ""
+"Gnibbles ni mogel najti datoteke s sliko:\n"
+"%s\n"
+"Prosim preverite vašo namestitev "
+
+#: gnibbles/gnibbles.c:169
+#, c-format
+msgid ""
+"Gnibbles couldn't load level file:\n"
+"%s\n"
+"\n"
+"Please check your Gnibbles installation"
+msgstr ""
+"Gnibbles ni mogel najti datoteke s stopnjami:\n"
+"%s\n"
+"Prosim preverite vašo namestitev "
+
+#: gnibbles/gnibbles.desktop.in.h:1 gnibbles/gnibbles.soundlist.in.h:6
+#: gnibbles/main.c:219
+msgid "Gnibbles"
+msgstr "Gnibbles"
+
+#: gnibbles/gnibbles.desktop.in.h:2
+msgid "Nibbles game"
+msgstr "Nibbles igra"
+
+#: gnibbles/gnibbles.soundlist.in.h:1 gtali/yahtzee.c:93
+msgid "Bonus"
+msgstr "Bonus"
+
+#: gnibbles/gnibbles.soundlist.in.h:2
+msgid "Bonus Appears"
+msgstr "Bonus se pojavi"
+
+#: gnibbles/gnibbles.soundlist.in.h:3
+msgid "Eat Bonus"
+msgstr "Pojej bonus"
+
+#: gnibbles/gnibbles.soundlist.in.h:4
+msgid "Extra Life"
+msgstr "Dodatno življenje"
+
+#: gnibbles/gnibbles.soundlist.in.h:5
+msgid "Game Over"
+msgstr "Konec igre!"
+
+#: gnibbles/gnibbles.soundlist.in.h:7
+msgid "Worm Death"
+msgstr "Mrtev črv."
+
+#: gnibbles/gnibbles.soundlist.in.h:8
+msgid "Worm Reverse"
+msgstr "Črv vzvratno"
+
+#: gnibbles/gnibbles.soundlist.in.h:9
+msgid "Worm Teleport"
+msgstr "Prežarči črva"
+
+#: gnibbles/main.c:165
+msgid "Are you sure you want to quit Gnibbles?"
+msgstr "Ali resnično želite končati Gnibbles?"
+
+#: gnibbles/main.c:221
+msgid "Send comments and bug reports to: sjm@acm.org, itp@gnu.org"
+msgstr ""
+"Pošljite komentarje in poročila o hroščih na: sjm@acm.org, itp@gnu.org"
+
+#: gnibbles/preferences.c:295
+msgid "Gnibbles Preferences"
+msgstr "Gnibbles"
+
+#: gnibbles/preferences.c:306 gnome-stones/preferences.c:713
+msgid "Game"
+msgstr "Igra"
+
+#: gnibbles/preferences.c:313
+msgid "Speed"
+msgstr "Hitrost"
+
+#: gnibbles/preferences.c:323
+msgid "Nibbles newbie"
+msgstr "Nibles začetnik"
+
+#: gnibbles/preferences.c:333
+msgid "My second day"
+msgstr "Moj drugi dan"
+
+#: gnibbles/preferences.c:343
+msgid "Not too shabby"
+msgstr "Kar spreten"
+
+#: gnibbles/preferences.c:354
+msgid "Finger-twitching good"
+msgstr "Dober s prsti"
+
+#: gnibbles/preferences.c:371
+msgid "Starting level: "
+msgstr "Začetna stopnja: "
+
+#: gnibbles/preferences.c:396
+msgid "Levels in random order"
+msgstr "Stopnje v naključnem vrstem redu"
+
+#: gnibbles/preferences.c:408
+msgid "Fake bonuses"
+msgstr "Lažni bonusi"
+
+#: gnibbles/preferences.c:420
+msgid "Sounds"
+msgstr "Zvoki"
+
+#: gnibbles/preferences.c:430
+msgid "Number of players: "
+msgstr "Število igralcev: "
+
+#: gnibbles/preferences.c:456 gnobots2/properties.c:1015
+msgid "Graphics"
+msgstr "Grafika"
+
+#: gnibbles/preferences.c:463
+msgid "Board size"
+msgstr "Velikost plošče"
+
+#: gnibbles/preferences.c:471
+msgid "Tiny (184x132)"
+msgstr "Drobna (184x132)"
+
+#: gnibbles/preferences.c:481
+msgid "Small (368x264)"
+msgstr "Majhna (368x264)"
+
+#: gnibbles/preferences.c:491
+msgid "Medium (460x330)"
+msgstr "Srednja (640x330)"
+
+#: gnibbles/preferences.c:501
+msgid "Large (736x528)"
+msgstr "Velika (736x528)"
+
+#: gnibbles/preferences.c:511
+msgid "Extra large (920x660)"
+msgstr "Zelo velika (920x660)"
+
+#: gnibbles/preferences.c:521
+msgid "Huge (1840x1320)"
+msgstr "Ogromna (1840x1320)"
+
+#: gnibbles/preferences.c:538
+#, c-format
+msgid "Worm %d"
+msgstr "Črv %d"
+
+#: gnibbles/preferences.c:551
+msgid "Up:"
+msgstr "Gor:"
+
+#: gnibbles/preferences.c:569
+msgid "Down:"
+msgstr "Dol:"
+
+#: gnibbles/preferences.c:587
+msgid "Left:"
+msgstr "Levo:"
+
+#: gnibbles/preferences.c:605
+msgid "Right:"
+msgstr "Desno:"
+
+#: gnibbles/preferences.c:623
+msgid "Color:"
+msgstr "Barva:"
+
+#: gnibbles/preferences.c:656
+msgid "Cyan"
+msgstr "Sinja"
+
+#: gnibbles/preferences.c:668
+msgid "Gray"
+msgstr "Rjava"
+
+#: gnibbles/preferences.c:685
+msgid "Relative movement"
+msgstr "Relativni premiki"
+
+#: gnibbles/scoreboard.c:50
+#, c-format
+msgid "Worm %d:"
+msgstr "Črv %d:"
+
+#: gnobots2/game.c:119
+#, c-format
+msgid "'%s' with super-safe moves"
+msgstr "'%s' z zelo varnimi premiki"
+
+#: gnobots2/game.c:122
+#, c-format
+msgid "'%s' with safe moves"
+msgstr "'%s' z varnimi premiki"
+
+#: gnobots2/game.c:347 gnobots2/game.c:362
+msgid ""
+"Congratulations, You Have Defeated the Robots!! \n"
+"But Can You do it Again?"
+msgstr ""
+"Čestitke, premagali ste robote!! \n"
+"Toda ali jih lahko premagate znova?"
+
+#: gnobots2/game.c:1183
+msgid "There are no teleport locations left!!"
+msgstr "Ostalo ni nič več mest za prežarčenje!!"
+
+#: gnobots2/game.c:1251
+msgid "There are no safe locations to teleport to!!"
+msgstr "Ni več varnih mest za prežarčenje!!"
+
+#: gnobots2/gnobots.c:58 same-gnome/same-gnome.c:809
+msgid "Set game scenario"
+msgstr "Nastavi igralni scenarij"
+
+#: gnobots2/gnobots.c:60
+msgid "Set game configuration"
+msgstr "Prikroji igralne nastavitve"
+
+#: gnobots2/gnobots.c:61 gnomine/gnomine.c:695 gnomine/gnomine.c:700
+msgid "X"
+msgstr "X"
+
+#: gnobots2/gnobots.c:62 gnomine/gnomine.c:696 gnomine/gnomine.c:701
+msgid "Y"
+msgstr "Y"
+
+#: gnobots2/gnobots.c:194 gnobots2/gnobots2.soundlist.in.h:2
+msgid "GNOME Robots II"
+msgstr "Roboti GNOME II"
+
+#. ********************************************************************
+#: gnobots2/gnobots2.desktop.in.h:1 gnobots2/menu.c:229
+msgid "GNOME Robots"
+msgstr "Roboti GNOME"
+
+#: gnobots2/gnobots2.desktop.in.h:2
+msgid "Robots game"
+msgstr "Igra z roboti"
+
+#: gnobots2/gnobots2.soundlist.in.h:1
+msgid "Bad Move"
+msgstr "Slab premik"
+
+#: gnobots2/gnobots2.soundlist.in.h:3
+msgid "Level Complete"
+msgstr "Stopnja je končana"
+
+#: gnobots2/gnobots2.soundlist.in.h:4
+msgid "Player Dead"
+msgstr "Mrtev igralec"
+
+#: gnobots2/gnobots2.soundlist.in.h:5
+msgid "Player Teleport"
+msgstr "Prežarči igralca"
+
+#: gnobots2/gnobots2.soundlist.in.h:6
+msgid "Robot has been Splatted!"
+msgstr "Robot je bil speštan"
+
+#: gnobots2/gnobots2.soundlist.in.h:7
+msgid "Victory!!"
+msgstr "Zmaga!!"
+
+#: gnobots2/graphics.c:89
+#, c-format
+msgid "Could not find '%s' pixmap file for GNOME Robots\n"
+msgstr "Nisem našel datoteke s sliko '%s' za Gnome Robote\n"
+
+#: gnobots2/menu.c:169
+msgid "Are you sure you want to quit GNOME Robots?"
+msgstr "Ali resnično želite končati GNOME Robote?"
+
+#: gnobots2/menu.c:231
+msgid "GNOME Robots Game"
+msgstr "Igra z roboti za Gnome"
+
+#: gnobots2/properties.c:331
+msgid "Initial Number of Type 1 Robots"
+msgstr "Začetno število robotov vrste 1"
+
+#: gnobots2/properties.c:333
+msgid "Initial Number of Robots"
+msgstr "Začetno število robotov"
+
+#: gnobots2/properties.c:347
+msgid "Initial Number of Type 2 Robots"
+msgstr "Začetno število robotov vrste 2"
+
+#: gnobots2/properties.c:360
+msgid "Increasing Number of Type 1 Robots per Level"
+msgstr "Število povečanja robotov vrste 1 na stopnjo"
+
+#: gnobots2/properties.c:362
+msgid "Increasing Number of Robots per Level"
+msgstr "Število povečanja robotov na stopnjo"
+
+#: gnobots2/properties.c:375
+msgid "Increasing Number of Type 2 Robots per Level"
+msgstr "Število povečanja robotov vrste 2 na stopnjo"
+
+#: gnobots2/properties.c:388
+msgid "Maximum Number of Type 1 Robots"
+msgstr "Največje število robotov vrste 1"
+
+#: gnobots2/properties.c:390
+msgid "Maximum Number of Robots"
+msgstr "Največje število robotov"
+
+#: gnobots2/properties.c:393 gnobots2/properties.c:409
+msgid "Fill Screen"
+msgstr "Zapolni zaslon"
+
+#: gnobots2/properties.c:407
+msgid "Maximum Number of Type 2 Robots"
+msgstr "Največje število robotov vrste 2"
+
+#: gnobots2/properties.c:424
+msgid "Type 1 Robot Score"
+msgstr "Točke robota vrste 1"
+
+#: gnobots2/properes.c:426
+msgid "Robot Score"
+msgstr "Točke robota"
+
+#: gnobots2/properties.c:439
+msgid "Type 2 Robot Score"
+msgstr "Točke robota vrste 2"
+
+#: gnobots2/properties.c:452
+msgid "Type 1 Robot Score When Waiting"
+msgstr "Točke robota vrste 1 med čakanjem"
+
+#: gnobots2/properties.c:454
+msgid "Robot Score When Waiting"
+msgstr "Točke robota med čakanjem"
+
+#: gnobots2/properties.c:467
+msgid "Type 2 Robot Score When Waiting"
+msgstr "Točke robota vrste 2 med čakanjem"
+
+#: gnobots2/properties.c:480
+msgid "Type 1 Robot Score When Splatted"
+msgstr "Točke robota vrste 1, ko je speštan"
+
+#: gnobots2/properties.c:482
+msgid "Robot Score When Splatted"
+msgstr "Točke robota med zmečkanjem"
+
+#: gnobots2/properties.c:495
+msgid "Type 2 Robot Score When Splatted"
+msgstr "Točke robota vrste 2, ko je speštan"
+
+#: gnobots2/properties.c:507
+msgid "Initial Number of Safe Teleports"
+msgstr "Začetno število varnih teleportov"
+
+#: gnobots2/properties.c:518
+msgid "Number of Free Safe Teleports per Level"
+msgstr "Število varnih teleportov na stopnjo"
+
+#: gnobots2/properties.c:529
+msgid "Kills Required While Waiting to Get A Safe Teleport"
+msgstr "Da dobite varen teleport, morate med čakanjem pokončati robote"
+
+#: gnobots2/properties.c:540
+msgid "Score Required To Get A Safe Teleport"
+msgstr "Da dobite varen teleport morate imeti točke"
+
+#: gnobots2/properties.c:551
+msgid "Maximum Number of Safe Teleports"
+msgstr "Največje število varnih teleportov"
+
+#: gnobots2/properties.c:562
+msgid "Moveable Junkheaps"
+msgstr "Premikajoče zmečkanine"
+
+#: gnobots2/properties.c:564
+msgid "Yes"
+msgstr "Da"
+
+#: gnobots2/properties.c:566
+msgid "No"
+msgstr "Ne"
+
+#: gnobots2/properties.c:752
+msgid "classic robots"
+msgstr "klasični roboti"
+
+#: gnobots2/properties.c:753
+msgid "robots2"
+msgstr "roboti2"
+
+#: gnobots2/properties.c:754
+msgid "robots2 easy"
+msgstr "lahki roboti2"
+
+#: gnobots2/properties.c:755
+msgid "robots with safe teleport"
+msgstr "roboti z varnimi teleporti"
+
+#: gnobots2/properties.c:756
+msgid "nightmare"
+msgstr "nočna mora"
+
+#: gnobots2/properties.c:791
+msgid "robots"
+msgstr "roboti"
+
+#: gnobots2/properties.c:792
+msgid "cows"
+msgstr "krave"
+
+#: gnobots2/properties.c:793
+msgid "eggs"
+msgstr "jajca"
+
+#: gnobots2/properties.c:794
+msgid "gnomes"
+msgstr "gnomi"
+
+#: gnobots2/properties.c:795
+msgid "mice"
+msgstr "miši"
+
+#: gnobots2/properties.c:796
+msgid "windows"
+msgstr "okna"
+
+#: gnobots2/properties.c:845
+msgid "GNOME Robots Preferences"
+msgstr "GNOME Roboti izbire"
+
+#: gnobots2/properties.c:869
+msgid "Game Type:"
+msgstr "Tip igre:"
+
+#: gnobots2/properties.c:895
+msgid "Property"
+msgstr "Lastnost"
+
+#: gnobots2/properties.c:902
+msgid "Value"
+msgstr "Vrednost"
+
+#: gnobots2/properties.c:938
+msgid "Safe Moves"
+msgstr "Varni premiki"
+
+#: gnobots2/properties.c:945
+msgid "Super Safe Moves"
+msgstr "Super varni premiki"
+
+#: gnobots2/properties.c:959
+msgid "Splats"
+msgstr "Zmačkanine"
+
+#: gnobots2/properties.c:970
+msgid "You Cannot Change the Game Type When Playing"
+msgstr "Med igranjem ne morete spreminjati vrste igre"
+
+#: gnobots2/properties.c:977
+msgid "Configuration"
+msgstr "Nastavitve"
+
+#: gnobots2/properties.c:989
+msgid "Graphics:"
+msgstr "Grafika:"
+
+#. North West
+#: gnobots2/properties.c:1028
+msgid "NW"
+msgstr "SZ"
+
+#. North
+#: gnobots2/properties.c:1041
+msgid "N"
+msgstr "S"
+
+#. North East
+#: gnobots2/properties.c:1054
+msgid "NE"
+msgstr "SV"
+
+#. West
+#: gnobots2/properties.c:1067
+msgid "W"
+msgstr "Z"
+
+#. East
+#: gnobots2/properties.c:1089
+msgid "E"
+msgstr "V"
+
+#. South West
+#: gnobots2/properties.c:1102
+msgid "SW"
+msgstr "JZ"
+
+#. South
+#: gnobots2/properties.c:1115
+msgid "S"
+msgstr "J"
+
+#. South East
+#: gnobots2/properties.c:1128
+msgid "SE"
+msgstr "JV"
+
+#: gnobots2/properties.c:1148
+msgid "Teleport:"
+msgstr "Teleporti:"
+
+#: gnobots2/properties.c:1160
+msgid "Random Teleport:"
+msgstr "Naključni teleport:"
+
+#: gnobots2/properties.c:1172
+msgid "Wait:"
+msgstr "Čakanje:"
+
+#: gnobots2/properties.c:1193
+msgid "Standard Robots Keys"
+msgstr "Standardne tipke robotov"
+
+#: gnobots2/properties.c:1199
+msgid "Predefined Set 1"
+msgstr "Prednastavljeno 1"
+
+#: gnobots2/properties.c:1205
+msgid "Predefined Set 2"
+msgstr "Prednastavljeno 2"
+
+#: gnobots2/properties.c:1214
+msgid "Keyboard"
+msgstr "Tipkovnica"
+
+#: gnobots2/statusbar.c:44 gnome-stones/status.c:71
+msgid "Score:"
+msgstr "Rezultat:"
+
+#: gnobots2/statusbar.c:54
+msgid "Safe Teleports:"
+msgstr "Varni teleporti:"
+
+#: gnobots2/statusbar.c:64
+msgid "Level:"
+msgstr "Stopnja:"
+
+#: gnobots2/statusbar.c:74
+msgid "Remaining:"
+msgstr "Preostanek:"
+
+#. ********************************************************************
+#: gnome-stones/atari.caves.in.h:1 gnome-stones/default.caves.in.h:1
+msgid "Collect all diamonds and find exit"
+msgstr "Poberite vse diamante in najdite izhod"
+
+#: gnome-stones/atari.caves.in.h:2
+msgid "Congratulations!!! You have won!"
+msgstr "Čestitke, zmagali ste!"
+
+#: gnome-stones/atari.caves.in.h:3
+msgid "Original Atari caves"
+msgstr "Prvotne Atari jame"
+
+#: gnome-stones/atari.caves.in.h:4 gnome-stones/default.caves.in.h:3
+#: gnome-stones/tutorial.caves.in.h:2
+msgid "gnome-stones:empty"
+msgstr "gnome-kamni:prazno"
+
+#: gnome-stones/default.caves.in.h:2
+msgid "Default caves"
+msgstr "Privzete jame"
+
+#: gnome-stones/gnome-stones.desktop.in.h:1
+msgid "GNOME Stones"
+msgstr "Kamni GNOME"
+
+#: gnome-stones/gnome-stones.desktop.in.h:2
+msgid "GNOME Stones game"
+msgstr "Igra Kamni GNOME"
+
+#: gnome-stones/gnomekoban.caves.in.h:1
+msgid "Gnomekoban"
+msgstr "Gnomekoban"
+
+#: gnome-stones/gnomekoban.caves.in.h:2
+msgid "gnomekoban:empty,0"
+msgstr "gnomekoban:prazno,0"
+
+#. This cave is to big to be played with gnome-stones.
+#: gnome-stones/io.c:332
+msgid "The cave you are trying to load it to big for this game."
+msgstr "Jama, ki jo poskušate naložiti, je prevelika za to igro."
+
+#. An object was requested in this cave, that was not
+#. declared in the game file's Object section.
+#: gnome-stones/io.c:366
+msgid ""
+"The cave you are trying to load includes an object, that wasn't declared."
+msgstr "Jama, ki jo poskušate naložiti vsebuje predmet, ki ni bil deklariran."
+
+#. **************************************************************************
+#. Some constants.
+#. This message will be printed in the statusline, if no message was
+#. specified in a game file.
+#: gnome-stones/main.c:94
+msgid "GNOME-Stones (c) 1998 Carsten Schaar"
+msgstr "Kamni GNOME (c) 1998 Carsten Schaar"
+
+#: gnome-stones/main.c:103
+msgid "Game to play"
+msgstr "Igra za igranje"
+
+#: gnome-stones/main.c:157
+#, c-format
+msgid ""
+"An error occured while loading the image file \"%s\".\n"
+"Please make sure, that GNOME-Stones is correctly installed!"
+msgstr ""
+"Pri nalaganju datoteke s sliko \"%s\" se je pojavila napaka.\n"
+"Prosim, da se prepričate, če je Kamni GNOME pravilno nameščen!"
+
+#: gnome-stones/main.c:266
+msgid "Game title:"
+msgstr "Naziv igre:"
+
+#: gnome-stones/main.c:267
+msgid "Start cave:"
+msgstr "Začetna jama:"
+
+#. If you change the place for this button, change the index in
+#. the definition of PAUSE_BUTTON below
+#: gnome-stones/main.c:406 gnome-stones/main.c:1007 mahjongg/mahjongg.c:424
+msgid "Pause"
+msgstr "Premor"
+
+#: gnome-stones/main.c:656
+msgid "Congratulations, you win!"
+msgstr "Čestitke, zmagali ste!"
+
+#: gnome-stones/main.c:846 gtali/cyahtzee.c:552 gtali/gyahtzee.c:121
+msgid "Game over!"
+msgstr "Igra je končana!"
+
+#: gnome-stones/main.c:1070
+msgid "GNOME-STONES"
+msgstr "KAMNI-GNOME"
+
+#: gnome-stones/main.c:1072
+msgid "A game."
+msgstr "Igra."
+
+#: gnome-stones/main.c:1190
+msgid "Scanning private object directory..."
+msgstr "Berem imenik z osebnimi predmeti..."
+
+#: gnome-stones/main.c:1194
+msgid "Scanning public object directory..."
+msgstr "Berem imenik z javnimi predmeti..."
+
+#: gnome-stones/main.c:1199
+msgid "Filling game widget..."
+msgstr "Polnim igralni okno..."
+
+#: gnome-stones/main.c:1204
+msgid "Scanning private game directory..."
+msgstr "Berem osebni imenik igre..."
+
+#: gnome-stones/main.c:1208
+msgid "Scanning public game directory..."
+msgstr "Berem javni imenik igre..."
+
+#: gnome-stones/main.c:1212
+msgid "Restoring preferences..."
+msgstr "Ponastavljam izbire..."
+
+#. That's what a gnome application needs:
+#: gnome-stones/main.c:1287
+msgid "GNOME-Stones"
+msgstr "Kamni-GNOME"
+
+#: gnome-stones/player.c:77
+msgid "You gained an extra life!"
+msgstr "Pridobili ste dodatno življenje!"
+
+#: gnome-stones/player.c:121
+#, c-format
+msgid "Seconds left: %d"
+msgstr "Preostalih sekund: %d"
+
+#: gnome-stones/preferences.c:593
+msgid "GNOME-Stones Preferences"
+msgstr "GNOME-Kamni izbire"
+
+#: gnome-stones/preferences.c:649
+msgid "Game title"
+msgstr "Ime igre"
+
+#: gnome-stones/preferences.c:656
+msgid "Caves"
+msgstr "Jame"
+
+#: gnome-stones/preferences.c:662
+msgid "Filename"
+msgstr "Ime datoteke"
+
+#: gnome-stones/preferences.c:737
+msgid "Device"
+msgstr "Naprava"
+
+#: gnome-stones/preferences.c:749
+msgid "Joystick device:"
+msgstr "Naprava igralne palice:"
+
+#. We definatly have a "disable" entry.
+#: gnome-stones/preferences.c:756
+msgid "disabled"
+msgstr "onemogočeno"
+
+#: gnome-stones/preferences.c:798
+msgid "Digital joystick emulation"
+msgstr "Emulacija digitalne igralne palice"
+
+#: gnome-stones/preferences.c:810
+msgid "Switch level:"
+msgstr "Nivo preklopa:"
+
+#: gnome-stones/preferences.c:836
+msgid "Joystick"
+msgstr "Igralna palica"
+
+#: gnome-stones/preferences.c:846
+msgid "Sound enable/disable. Not yet implemented!"
+msgstr "Omogoči/Onemogoči zvok. Trenutno še ni podprto!"
+
+#: gnome-stones/preferences.c:875
+msgid "Scroll method"
+msgstr "Način drsnika"
+
+#: gnome-stones/preferences.c:898
+msgid "Atari like scrolling"
+msgstr "Način drsnika, ki je podoben tistemu na sistemu Atari"
+
+#: gnome-stones/preferences.c:913
+msgid "Smooth scrolling"
+msgstr "Mehki način drsnika"
+
+#: gnome-stones/preferences.c:927
+msgid "Always in the center"
+msgstr "Vedno na sredini"
+
+#: gnome-stones/preferences.c:955
+msgid "Misc."
+msgstr "Mešano"
+
+#: gnome-stones/status.c:81
+msgid "Diamonds:"
+msgstr "Diamanti:"
+
+#: gnome-stones/status.c:95
+msgid "Cave:"
+msgstr "Jama:"
+
+#: gnome-stones/status.c:105
+msgid "Lives:"
+msgstr "Življenja:"
+
+#. Local Variables:
+#. mode:c
+#. eval:(load-library "time-stamp")
+#. eval:(make-local-variable 'write-file-hooks)
+#. eval:(add-hook 'write-file-hooks 'time-stamp)
+#. eval:(setq time-stamp-format '(time-stamp-yyyy/mm/dd time-stamp-hh:mm:ss user-login-name))
+#. End:
+#: gnome-stones/tutorial.caves.in.h:1
+msgid "Tutorial caves"
+msgstr "Vadbene jame"
+
+#: gnometris/gnometris.desktop.in.h:1 gnometris/tetris.cpp:78
+msgid "Gnometris"
+msgstr "Gnometris"
+
+#: gnometris/gnometris.desktop.in.h:2
+msgid "Tetris game"
+msgstr "Igra tetrisa"
+
+#: gnometris/gnometris.schemas.in.h:1
+msgid "Image to use as background."
+msgstr "Slika, ki bo uporabljena za ozadje."
+
+#: gnometris/gnometris.schemas.in.h:2
+msgid "Image to use for drawing blocks."
+msgstr "Slika, ki bo uporabljena za risanje blokov."
+
+#: gnometris/gnometris.schemas.in.h:3
+msgid "Level to start with."
+msgstr "Stopnja, s katero naj začnem."
+
+#: gnometris/gnometris.schemas.in.h:4
+msgid "Whether to give blocks random colors."
+msgstr "Ali naj dam blokom naključne barve."
+
+#: gnometris/gnometris.schemas.in.h:5
+msgid "Whether to preview the next block."
+msgstr "Ali naj omogočim predogled naslednjega bloka."
+
+#: gnometris/gnometris.schemas.in.h:6
+msgid "Whether to rotate counter clock wise."
+msgstr "Ali naj obračam proti smeri urinega kazalca."
+
+#: gnometris/main.cpp:38
+msgid "Set starting level (1-10)"
+msgstr "Nastavi začetno stopnjo (1-10)"
+
+#: gnometris/main.cpp:38 xbill/Game.cc:219
+msgid "LEVEL"
+msgstr "STOPNJA"
+
+#: gnometris/scoreframe.cpp:31
+msgid "Game Status"
+msgstr "Stanje igre"
+
+#: gnometris/scoreframe.cpp:37
+msgid "Lines: "
+msgstr "Vrstice: "
+
+#: gnometris/scoreframe.cpp:41
+msgid "Level: "
+msgstr "Stopnja: "
+
+#: gnometris/tetris.cpp:227
+#, c-format
+msgid ""
+"Could not find the theme: \n"
+"%s\n"
+"\n"
+"Please check your gnome-games installation"
+msgstr ""
+"Nisem mogel najti teme:\n"
+"%s\n"
+"\n"
+"Prosim, preverite vašo namestitev"
+
+#: gnometris/tetris.cpp:242
+#, c-format
+msgid ""
+"Can't load the image: \n"
+"%s\n"
+"\n"
+"Please check your gnome-games installation"
+msgstr ""
+"Ne morem naložiti slike:\n"
+"%s\n"
+"\n"
+"Prosim, preverite vašo namestitev"
+
+#: gnometris/tetris.cpp:535
+msgid "Gnometris preferences"
+msgstr "Gnometris izbire"
+
+#. pre-filled rows
+#: gnometris/tetris.cpp:563
+msgid "Number of pre-filled rows:"
+msgstr "Število vnaprej napolnjenih vrstic:"
+
+#: gnometris/tetris.cpp:584
+msgid "Density of blocks in a pre-filled row:"
+msgstr "Gostota blokov v vnaprej napolnjenih vrsticah:"
+
+#: gnometris/tetris.cpp:605
+msgid "Starting Level:"
+msgstr "Začetna stopnja:"
+
+#: gnometris/tetris.cpp:622
+msgid "Preview next block"
+msgstr "Predogled naslednjega bloka"
+
+#: gnometris/tetris.cpp:632
+msgid "Random block colors"
+msgstr "Naključne barve blokov"
+
+#: gnometris/tetris.cpp:644
+msgid "Rotate counterclockwise"
+msgstr "Obračaj proti smeri urinega kazalca"
+
+#: gnometris/tetris.cpp:660
+msgid "Block Pixmap: "
+msgstr "Slika bloka:"
+
+#: gnometris/tetris.cpp:677
+msgid "Background Pixmap: "
+msgstr "Slika ozadja: "
+
+#: gnometris/tetris.cpp:1009
+msgid ""
+"Written for my wife, Matylda\n"
+"Send comments and bug reports to: janusz.gorycki@intel.com"
+msgstr ""
+"Napisano za mojo ženo Matyldo\n"
+"Pošljite komentarje in poročila o hroščih na: janusz.gorycki@intel.com"
+
+#: gnomine/gnomine.c:61 gnomine/gnomine.c:474
+msgid "Small"
+msgstr "Majhna"
+
+#: gnomine/gnomine.c:62 gnomine/gnomine.c:485
+msgid "Medium"
+msgstr "Srednja"
+
+#: gnomine/gnomine.c:63 gnomine/gnomine.c:496
+msgid "Large"
+msgstr "Velika"
+
+#: gnomine/gnomine.c:64 gnomine/gnomine.c:507
+msgid "Custom"
+msgstr "Poljubna"
+
+#: gnomine/gnomine.c:135 gnomine/gnomine.c:319 gnomine/gnomine.c:779
+#: gnomine/gnomine.desktop.in.h:1
+msgid "GNOME Mines"
+msgstr "Mine GNOME"
+
+#: gnomine/gnomine.c:286
+msgid "Code: Pista"
+msgstr "Izvorna koda: Pista"
+
+#: gnomine/gnomine.c:287
+msgid "Faces: tigert"
+msgstr "Obrazi: tigert"
+
+#: gnomine/gnomine.c:288
+msgid "Score: HoraPe"
+msgstr "Točke: HoraPe"
+
+#: gnomine/gnomine.c:320
+msgid "(C) 1997-1999 the Free Software Foundation"
+msgstr "(C) 1997-1999 Fundacija za prosto programje"
+
+#: gnomine/gnomine.c:321
+msgid "Minesweeper clone"
+msgstr "Klon minolovca"
+
+#: gnomine/gnomine.c:464
+msgid "<b>Field size</b>"
+msgstr "<b>Velikost polja</b>"
+
+#: gnomine/gnomine.c:521
+msgid "<b>Custom size</b>"
+msgstr "<b>Poljubna velikost</b>"
+
+#: gnomine/gnomine.c:533
+msgid "Horizontal:"
+msgstr "Vodoravno:"
+
+#: gnomine/gnomine.c:547
+msgid "Vertical:"
+msgstr "Navpično:"
+
+#: gnomine/gnomine.c:561
+msgid "Number of mines:"
+msgstr "Število min:"
+
+#: gnomine/gnomine.c:583
+msgid "Mine size:"
+msgstr "Velikost mine:"
+
+#: gnomine/gnomine.c:597
+msgid "GNOME Mines Preferences"
+msgstr "GNOME Mine izbire"
+
+#: gnomine/gnomine.c:695
+msgid "Width of grid"
+msgstr "Širina mreže"
+
+#: gnomine/gnomine.c:696
+msgid "Height of grid"
+msgstr "Višina mreže"
+
+#: gnomine/gnomine.c:697
+msgid "Size of mines"
+msgstr "Velikost min"
+
+#: gnomine/gnomine.c:697 gnotravex/gnotravex.c:197
+msgid "SIZE"
+msgstr "VELIKOST"
+
+#: gnomine/gnomine.c:698
+msgid "Number of mines"
+msgstr "Število min"
+
+#: gnomine/gnomine.c:698 gtali/setup.c:81 gtali/setup.c:82
+msgid "NUMBER"
+msgstr "ŠTEVILO"
+
+#: gnomine/gnomine.c:863
+msgid "Flags:"
+msgstr "Zastavice:"
+
+#: gnomine/gnomine.c:874
+msgid "Time:"
+msgstr "Čas:"
+
+#: gnomine/gnomine.desktop.in.h:2
+msgid "Mines game"
+msgstr "Igra z minami"
+
+#: gnotravex/gnotravex.c:125
+msgid "Sol_ve"
+msgstr "_Reši"
+
+#: gnotravex/gnotravex.c:125
+msgid "Solve the game"
+msgstr "Reši igro"
+
+#: gnotravex/gnotravex.c:141
+msgid "_2x2"
+msgstr "_2x2"
+
+#: gnotravex/gnotravex.c:141
+msgid "Play on a 2x2 board"
+msgstr "Igraj na polju 2x2"
+
+#: gnotravex/gnotravex.c:144
+msgid "_3x3"
+msgstr "_3x3"
+
+#: gnotravex/gnotravex.c:144
+msgid "Play on a 3x3 board"
+msgstr "Igraj na polju 3x3"
+
+#: gnotravex/gnotravex.c:147
+msgid "_4x4"
+msgstr "_4x4"
+
+#: gnotravex/gnotravex.c:147
+msgid "Play on a 4x4 board"
+msgstr "Igraj na polju 4x4"
+
+#: gnotravex/gnotravex.c:150
+msgid "_5x5"
+msgstr "_5x5"
+
+#: gnotravex/gnotravex.c:150
+msgid "Play on a 5x5 board"
+msgstr "Igraj na polju 5x5"
+
+#: gnotravex/gnotravex.c:153
+msgid "_6x6"
+msgstr "_6x6"
+
+#: gnotravex/gnotravex.c:153
+msgid "Play on a 6x6 board"
+msgstr "Igraj na polju 6x6"
+
+#: gnotravex/gnotravex.c:160
+msgid "_Up"
+msgstr "_Gor"
+
+#: gnotravex/gnotravex.c:160
+msgid "Move the selected piece up"
+msgstr "Premakne označen kos gor"
+
+#: gnotravex/gnotravex.c:163
+msgid "_Left"
+msgstr "_Levo"
+
+#: gnotravex/gnotravex.c:163
+msgid "Move the selected piece left"
+msgstr "Premakne označen kos levo"
+
+#: gnotravex/gnotravex.c:166
+msgid "_Right"
+msgstr "_Desno"
+
+#: gnotravex/gnotravex.c:166
+msgid "Move the selected piece right"
+msgstr "Premakne označen kos desno"
+
+#: gnotravex/gnotravex.c:169
+msgid "_Down"
+msgstr "_Dol"
+
+#: gnotravex/gnotravex.c:169
+msgid "Move the selected piece down"
+msgstr "Premakne označen kos dol"
+
+#: gnotravex/gnotravex.c:188
+msgid "_Move"
+msgstr "_Premakni"
+
+#: gnotravex/gnotravex.c:197
+msgid "Size of board (2-6)"
+msgstr "Velikost plošče (2-6)"
+
+#: gnotravex/gnotravex.c:451
+msgid "Puzzle solved! Well done!"
+msgstr "Sestavljanka je rešena! Dobro opravljeno!"
+
+#: gnotravex/gnotravex.c:454
+msgid "Puzzle solved!"
+msgstr "Sestavljanka rešena"
+
+#: gnotravex/gnotravex.c:656
+msgid "Time : "
+msgstr "Čas: "
+
+#: gnotravex/gnotravex.c:705 gnotski/gnotski.c:742
+#, c-format
+msgid "Could not find '%s' pixmap file\n"
+msgstr "Nisem našel datoteke s sliko '%s'\n"
+
+#: gnotravex/gnotravex.c:792 mahjongg/mahjongg.c:1413
+msgid "... Game paused ..."
+msgstr "... igra je prekinjena ..."
+
+#: gnotravex/gnotravex.c:908
+#, c-format
+msgid "Playing %dx%d board"
+msgstr "Igranje na %dx%d plošči"
+
+#: gnotravex/gnotravex.c:1114
+msgid ""
+"Tetravex clone\n"
+"(Comments to: Lars.Rydlinge@HIG.SE)"
+msgstr ""
+"Klon Tetravexa\n"
+"(Komentarji na: Lars.Rydlinge@HIG.SE)"
+
+#: gnotravex/gnotravex.desktop.in.h:1
+msgid "GNOME Tetravex"
+msgstr "Tetravex GNOME"
+
+#: gnotravex/gnotravex.desktop.in.h:2
+msgid "Tetravex game"
+msgstr "Igra Tetravex"
+
+#: gnotski/gnotski.c:94 gnotski/gnotski.c:215 gnotski/gnotski.c:327
+msgid "1"
+msgstr "1"
+
+#: gnotski/gnotski.c:109 gnotski/gnotski.c:229 gnotski/gnotski.c:350
+msgid "2"
+msgstr "2"
+
+#. Tiles mismatch
+#. { GNOME_APP_UI_ITEM, N_("X"), NULL, level_cb,
+#. "14#20#12#"     "a     bbbbbb  cccccc"     "a     bbbbbb  cccccc"     "a   -##-#######     "     "    -AAAAABBCC#     "     "   d-   DEFGHI#     "     "    #   DEFGJI#     "     "  e #   KEFGLI#     "     "  e #   KEFG*I#     "     "    #   MM****#     "     "fff ###########     "     "fff  ggghhhiiiii  .j"     "kkkkkggg   iiiii....",
+#. NULL, GNOME_APP_PIXMAP_DATA, NULL, 0, 0, NULL },
+#: gnotski/gnotski.c:124 gnotski/gnotski.c:243 gnotski/gnotski.c:381
+msgid "3"
+msgstr "3"
+
+#: gnotski/gnotski.c:139 gnotski/gnotski.c:258 gnotski/gnotski.c:396
+msgid "4"
+msgstr "4"
+
+#: gnotski/gnotski.c:154 gnotski/gnotski.c:269 gnotski/gnotski.c:411
+msgid "5"
+msgstr "5"
+
+#: gnotski/gnotski.c:169 gnotski/gnotski.c:282 gnotski/gnotski.c:425
+msgid "6"
+msgstr "6"
+
+#. Tiles mismatch
+#. { GNOME_APP_UI_ITEM, N_("7"), NULL, level_cb,
+#. "14#13#11#"     "         ... "     "          .  "     " ########    "     " #abcdde-    "     " #ffcddg-    "     " #hhijkl#    "     " #***jml#    "     " #n*op q#    "     " #nrr s #    "     " ########    "     "             ",
+#. NULL, GNOME_APP_PIXMAP_DATA, NULL, 0, 0, NULL },
+#: gnotski/gnotski.c:184 gnotski/gnotski.c:310
+msgid "7"
+msgstr "7"
+
+#: gnotski/gnotski.c:445
+msgid "_Novice"
+msgstr "_Začetno"
+
+#: gnotski/gnotski.c:448
+msgid "_Medium"
+msgstr "_Srednje"
+
+#: gnotski/gnotski.c:451
+msgid "_Advanced"
+msgstr "_Napredno"
+
+#: gnotski/gnotski.c:579
+msgid "Level completed. Well done."
+msgstr "Stopnja končana. Dobro opravljeno."
+
+#: gnotski/gnotski.c:703
+msgid "Moves:"
+msgstr "Premiki:"
+
+#: gnotski/gnotski.c:919
+msgid "Welcome to GNOME Klotski"
+msgstr "Dobrodošli v GNOME Klotski"
+
+#: gnotski/gnotski.c:936
+#, c-format
+msgid "Playing level %s"
+msgstr "Igranje stopnje %s"
+
+#: gnotski/gnotski.c:1040
+msgid ""
+"Klotski clone\n"
+"(Comments to: Lars.Rydlinge@HIG.SE)"
+msgstr ""
+"Klon igre Klotski\n"
+"(Komentarji na: Lars.Rydlinge@HIG.se)"
+
+#: gnotski/gnotski.desktop.in.h:1
+msgid "Gnotski"
+msgstr "Gnotski"
+
+#: gnotski/gnotski.desktop.in.h:2
+msgid "Klotski game"
+msgstr "Igra Klotski"
+
+#: gtali/clist.c:138 gtali/cyahtzee.c:491
+msgid "Already used! Where do you want to put that?"
+msgstr "Že uporabljeno! Kje želite to postaviti?"
+
+#: gtali/cyahtzee.c:140
+msgid "Not enough lines on the terminal"
+msgstr "Ni dovolj vrstic v terminalu"
+
+#: gtali/cyahtzee.c:449
+msgid "What dice to roll again (<RETURN> for none)? "
+msgstr "Katero kocko naj ponovno zavrtin (<VRAČALKA> za nobeno)? "
+
+#: gtali/cyahtzee.c:472
+msgid "Where do you want to put that? "
+msgstr "Kam želite to postaviti? "
+
+#: gtali/cyahtzee.c:480
+msgid "No good! Where do you want to put that? "
+msgstr "Ni dobro! Kam želite to postaviti? "
+
+#: gtali/cyahtzee.c:508
+#, c-format
+msgid "Rolling for %s"
+msgstr "Mečem kocke za %s"
+
+#: gtali/cyahtzee.c:548 gtali/gyahtzee.c:117
+#, c-format
+msgid "%s wins the game with %d points"
+msgstr "%s je zmagal s %d točkami"
+
+#: gtali/cyahtzee.c:566
+msgid "Tali top scores"
+msgstr "Tali najboljši rezultati"
+
+#: gtali/cyahtzee.c:571
+msgid "Can't get at score file."
+msgstr "Ne morem dobiti datoteke s točkami."
+
+#: gtali/cyahtzee.c:582 gtali/cyahtzee.c:599
+msgid "Hit Return"
+msgstr "Pritisnite vračalko"
+
+#: gtali/cyahtzee.c:637
+msgid "obsolete function - delay turned off by default)"
+msgstr "zastarana funkcija - premor je privezto izklopljen)"
+
+#: gtali/cyahtzee.c:660
+msgid "Welcome to the game of Tali"
+msgstr "Dobrodošli v igri Tali"
+
+#: gtali/cyahtzee.c:665
+#, c-format
+msgid "How many wish to play (max of %d)? "
+msgstr "Koliko jih želi igrati (največ do %d)? "
+
+#: gtali/cyahtzee.c:683
+#, c-format
+msgid "What is the name of player #%d ? "
+msgstr "Kako je ime %d. igralcu? "
+
+#. translator note: when num of computer player = 0
+#: gtali/cyahtzee.c:698
+msgid "Boo hoo... I can't play...\n"
+msgstr "Bu hu... Jaz pa ne morem igrati...\n"
+
+#: gtali/cyahtzee.c:702
+#, c-format
+msgid "How many computers to play (max of %d) ? "
+msgstr "Koliko računalnikov naj igra (največ do %d)?"
+
+#. translator note: warning message when num of players == 0
+#: gtali/cyahtzee.c:719
+msgid ""
+"Well, why did you run this anyways???\n"
+"\n"
+msgstr ""
+"No, zakaj ste sploh pognali to???\n"
+"\n"
+
+#. Arrgh - lets all use the same tabs under emacs:
+#. Local Variables:
+#. tab-width: 8
+#. c-basic-offset: 8
+#. indent-tabs-mode: nil
+#.
+#: gtali/gtali.desktop.in.h:1
+msgid "Dice game"
+msgstr "Igra s kockami"
+
+#: gtali/gtali.desktop.in.h:2
+msgid "GTali"
+msgstr "GTali"
+
+#: gtali/gyahtzee.c:60 gtali/gyahtzee.c:382
+msgid "GNOME Tali"
+msgstr "Tali GNOME"
+
+#: gtali/gyahtzee.c:142
+#, c-format
+msgid "Computer playing for %s"
+msgstr "Računalnik igra za %s"
+
+#: gtali/gyahtzee.c:145
+#, c-format
+msgid "%s! -- You're up."
+msgstr "%s! -- Na vrsti ste."
+
+#: gtali/gyahtzee.c:291 gtali/gyahtzee.c:315 gtali/yahtzee.c:187
+msgid "You're only allowed three rolls! Select a score box."
+msgstr "Dovoljeni so vam samo trije meti! Označite polje s točkami."
+
+#: gtali/gyahtzee.c:356
+msgid "Scott Heavner"
+msgstr "Scott Heavner"
+
+#: gtali/gyahtzee.c:357
+msgid "Orest Zborowski - Curses Version (C) 1992"
+msgstr "Orest Zborowski - Curses Version (C) 1992"
+
+#: gtali/gyahtzee.c:381
+msgid "(C) 1998 the Free Software Fundation"
+msgstr "(C) 1998 Organizacija za prosto programje"
+
+#: gtali/gyahtzee.c:423
+msgid "Cheater! Any high scores will not be recorded."
+msgstr "Goljufivec! Morebiten visok rezultat ne bo zabeležen."
+
+#: gtali/gyahtzee.c:537
+msgid "Select dice to re-roll, press Roll!, or select score slot."
+msgstr ""
+"Označite kocko za ponovni met, pritisnite gumb \"Vrzi\" ali izberite režo s "
+"točkami."
+
+#: gtali/gyahtzee.c:576
+msgid " Roll ! "
+msgstr " Vrzi ! "
+
+#: gtali/setup.c:72
+msgid "Calculate random die throws (debug)"
+msgstr "Izračunaj naključne mrtve mete (razhroščevanje)"
+
+#: gtali/setup.c:78
+msgid "Delay computer moves"
+msgstr "Zamik med računalnikovimi premiki"
+
+#: gtali/setup.c:79
+msgid "Show high scores and exit"
+msgstr "Pokaži najboljše rezultate in končaj"
+
+#: gtali/setup.c:80
+msgid "Display computer thoughts"
+msgstr "Prikaži računalnikovo razmišljanje"
+
+#: gtali/setup.c:81
+msgid "Number of computer opponents"
+msgstr "Število računalniških nasprotnikov"
+
+#: gtali/setup.c:82
+msgid "Number of human opponents"
+msgstr "Število človeških nasprotnikov"
+
+#: gtali/setup.c:94
+msgid "Current game will complete with original number of players."
+msgstr "Trenutna igra bo zapolnjena z izvornim številom igralcev."
+
+#: gtali/setup.c:257
+msgid "GTali setup"
+msgstr "GTali nastavitve"
+
+#: gtali/setup.c:264
+msgid "Computer Opponents"
+msgstr "Računalniški nasprotniki"
+
+#: gtali/setup.c:273
+msgid "Delay between rolls"
+msgstr "Zamik med meti"
+
+#: gtali/setup.c:282
+msgid "Show thoughts during turn"
+msgstr "Med čakanjem na premik kaži misli"
+
+#: gtali/setup.c:295
+msgid "Number of opponents:"
+msgstr "Število nasprotnikov"
+
+#: gtali/setup.c:324
+msgid "Human Players"
+msgstr "Človeški igralci"
+
+#: gtali/setup.c:335
+msgid "Number of players:"
+msgstr "Število igralcev:"
+
+#. --- OPTIONAL RULES FRAME ----
+#: gtali/setup.c:366
+msgid "Optional Rules"
+msgstr "Možnosti pravil"
+
+#: gtali/setup.c:377
+msgid "Extra Yahtzee Bonus"
+msgstr "Dodaten bonus Yahtzee"
+
+#. --- Button ---
+#: gtali/setup.c:402
+msgid "Enforce Joker Rules"
+msgstr "Uveljavi jokerjeva pravila"
+
+#. --- PLAYER NAMES FRAME ----
+#: gtali/setup.c:416
+msgid "Player Names"
+msgstr "Imena igralcev"
+
+#: gtali/yahtzee.c:74
+msgid "1's [total of 1s]"
+msgstr "1 [celota od 1]"
+
+#: gtali/yahtzee.c:75
+msgid "2's [total of 2s]"
+msgstr "2 [celota od 2]"
+
+#: gtali/yahtzee.c:76
+msgid "3's [total of 3s]"
+msgstr "3 [celota od 3]"
+
+#: gtali/yahtzee.c:77
+msgid "4's [total of 4s]"
+msgstr "4 [celota od 4]"
+
+#: gtali/yahtzee.c:78
+msgid "5's [total of 5s]"
+msgstr "5 [celota od 5]"
+
+#: gtali/yahtzee.c:79
+msgid "6's [total of 6s]"
+msgstr "6 [celota od 6]"
+
+#. End of upper panel
+#: gtali/yahtzee.c:81
+msgid "3 of a Kind [total]"
+msgstr "3 od razreda [celota]"
+
+#: gtali/yahtzee.c:82
+msgid "4 of a Kind [total]"
+msgstr "4 od razreda [celota]"
+
+#: gtali/yahtzee.c:83
+msgid "Full House [25]"
+msgstr "Polna hiša [25]"
+
+#: gtali/yahtzee.c:84
+msgid "Small Straight [30]"
+msgstr "Mala premočrtna [30]"
+
+#: gtali/yahtzee.c:85
+msgid "Large Straight [40]"
+msgstr "Velika premočrtna [40]"
+
+#: gtali/yahtzee.c:86
+msgid "Yahtzee [50]"
+msgstr "Yahtzee"
+
+#: gtali/yahtzee.c:87
+msgid "Chance [total]"
+msgstr "Možnost [celota]"
+
+#. End of lower panel
+#: gtali/yahtzee.c:89
+msgid "Lower Total"
+msgstr "Nižja celota"
+
+#: gtali/yahtzee.c:90
+msgid "Grand Total"
+msgstr "Velika celota"
+
+#. Need to squish between upper and lower pannel
+#: gtali/yahtzee.c:92
+msgid "Upper total"
+msgstr "Zgornja celota"
+
+#: gtali/yahtzee.c:517
+msgid "How many times to you wish to roll? "
+msgstr "Kolikokrat želite metati kocke? "
+
+#: gtali/yahtzee.c:522
+msgid "Generating"
+msgstr "Generiram"
+
+#: gtali/yahtzee.c:557
+msgid "Results"
+msgstr "Rezultati"
+
+#: gtali/yahtzee.c:557
+msgid "Num Rolls"
+msgstr "Število metov"
+
+#: gtali/yahtzee.c:557
+msgid "Total"
+msgstr "Skupno"
+
+#: iagno/gnothello.c:110
+msgid "Iagno server to use"
+msgstr "Uporaba Iagno strežnika"
+
+#: iagno/gnothello.c:117
+msgid "New net_work game"
+msgstr "Nova _mrežna igra"
+
+#: iagno/gnothello.c:255
+msgid "Are you sure you want to quit Iagno?"
+msgstr "Ali resnično želite končati Iagno?"
+
+#: iagno/gnothello.c:430 iagno/gnothello.c:726 iagno/iagno.desktop.in.h:1
+#: iagno/iagno.soundlist.in.h:2
+msgid "Iagno"
+msgstr "Iagno"
+
+#: iagno/gnothello.c:431
+msgid "(C) 1998 Ian Peters"
+msgstr "(C) 1998 Ian Peters"
+
+#: iagno/gnothello.c:432
+msgid ""
+"Send comments and bug reports to: itp@gnu.org\n"
+"Tiles under the General Public License."
+msgstr ""
+"Pošljite komentarje in poročia o hroščih na: itp@gnu.org\n"
+"Ploščice so pod Splošno javno licenco."
+
+#: iagno/gnothello.c:546
+#, c-format
+msgid "Could not find '%s' pixmap file for Iagno\n"
+msgstr "Nisem mašel '%s' datoteke s sliko za iagno\n"
+
+#: iagno/gnothello.c:795
+msgid "Welcome to Iagno!"
+msgstr "Dobrodošli v igri Iagno!"
+
+#: iagno/iagno.desktop.in.h:2
+msgid "Reversi game"
+msgstr "Igra Reversi"
+
+#: iagno/network.c:68
+msgid "Network initialization complete."
+msgstr "Postavitev v omrežju končana."
+
+#: iagno/network.c:77
+msgid "Network shutdown in progress."
+msgstr "Ustavljanje omrežja v obdelavi"
+
+#. Shut down the connection, either it was broken or someone is messing with us
+#: iagno/network.c:188
+msgid "The remote player disconnected"
+msgstr "Oddaljeni igralec se je odklopil"
+
+#: iagno/network.c:206
+msgid "Error occurred during connect attempt."
+msgstr "Pojavila se je napaka pri vspostavljanju povezave"
+
+#: iagno/network.c:208 iagno/network.c:356
+msgid "Connection succeeded, waiting for opponent"
+msgstr "Povezava je uspela; čakam na nasprotnika"
+
+#: iagno/network.c:218
+msgid "Error occurred during write."
+msgstr "Pojavila se je napaka pri pisanju"
+
+#: iagno/network.c:244
+msgid "Invalid move attempted"
+msgstr "Napačen premik"
+
+#: iagno/network.c:250
+msgid "Invalid game data (set_peer)"
+msgstr "Napačni podatki igre(nastavi_par)"
+
+#: iagno/network.c:258
+msgid "Peer introduction complete"
+msgstr "Predstavitev para končana"
+
+#: iagno/network.c:267
+msgid "Invalid game data (move)"
+msgstr "Napačni podatki igre(premik)"
+
+#: iagno/network.c:275
+msgid "New game started"
+msgstr "Začela se je nova igra"
+
+#: iagno/network.c:336
+msgid "Cleaning up connection"
+msgstr "Čistim povezavo"
+
+#: iagno/network.c:348
+msgid "Connection in progress..."
+msgstr "Povezujem..."
+
+#: iagno/network.c:352
+msgid "Connection failed"
+msgstr "Povezava spodletela"
+
+#: iagno/network.c:369
+msgid "No game server defined"
+msgstr "Ni definiranega igralnega strežnika"
+
+#: iagno/properties.c:480
+msgid "Quick Moves"
+msgstr "Hitri premiki"
+
+#: iagno/properties.c:648
+msgid "Stagger flips"
+msgstr "Zamaknjeno obračanje"
+
+#: iagno/properties.c:657
+msgid "Show grid"
+msgstr "Pokaži mrežo"
+
+#: mahjongg/mahjongg.c:340
+msgid "New game with _seed..."
+msgstr "Nova igra z _izvorom..."
+
+#: mahjongg/mahjongg.c:341
+msgid "Start a new game giving a seed number..."
+msgstr "Začne novo igro z dano številko izvora..."
+
+#: mahjongg/mahjongg.c:354
+msgid "Shu_ffle tiles"
+msgstr "P_remešaj ploščice"
+
+#: mahjongg/mahjongg.c:354 mahjongg/mahjongg.c:418
+msgid "Shuffle tiles"
+msgstr "Premešaj ploščice"
+
+#: mahjongg/mahjongg.c:369
+msgid "Show _Tool Bar"
+msgstr "Prikaži _orodjarno"
+
+#: mahjongg/mahjongg.c:370
+msgid "Toggle display of the toolbar"
+msgstr "Preklopi prikaz orodjarne"
+
+#: mahjongg/mahjongg.c:376
+msgid "_Sound"
+msgstr "_Zvok"
+
+#: mahjongg/mahjongg.c:399
+msgid "New game"
+msgstr "Nova igra"
+
+#: mahjongg/mahjongg.c:403
+msgid "Restart game"
+msgstr "Začni znova"
+
+#: mahjongg/mahjongg.c:407
+msgid "Get a hint"
+msgstr "Dobi namig"
+
+#: mahjongg/mahjongg.c:411
+msgid "Undo previous move"
+msgstr "Razveljavi zadnji premik"
+
+#: mahjongg/mahjongg.c:418
+msgid "Shuffle"
+msgstr "Premešaj"
+
+#: mahjongg/mahjongg.c:424
+msgid "Pause game"
+msgstr "Premor"
+
+#: mahjongg/mahjongg.c:429
+msgid "Toggle sound"
+msgstr "Preklopi zvok"
+
+#: mahjongg/mahjongg.c:672
+msgid ""
+"This new mapset will take effect when you start a new game, or when Mahjongg "
+"is restarted."
+msgstr ""
+"Ta nova slika bo stopil v veljavo, ko boste začeli novo igro, oziroma takrat, "
+"ko boste vnovič zagnali Mahjongg"
+
+#: mahjongg/mahjongg.c:1019 mahjongg/mahjongg.c:1024
+msgid "These tiles don't match."
+msgstr "Te ploščice se ne ujemajo!"
+
+#: mahjongg/mahjongg.c:1055
+msgid "There are no more moves."
+msgstr "Ni več premikov."
+
+#: mahjongg/mahjongg.c:1081
+#, c-format
+msgid ""
+"Fantastic!  %.2f!\n"
+"You have reached #%d in the Top Ten.\n"
+"\n"
+"Another game?"
+msgstr ""
+"Fantastično!  %.2f!\n"
+"Dosegli ste #%d v lestvici desetih najboljših.\n"
+"\n"
+"Še ena igra?"
+
+#: mahjongg/mahjongg.c:1086
+#, c-format
+msgid ""
+"Great!\n"
+"You made it in %.2f.\n"
+"\n"
+"Another game?"
+msgstr ""
+"Super!\n"
+"Dosegli ste %.2f\n"
+"\n"
+"Še ena igra?"
+
+#: mahjongg/mahjongg.c:1137
+msgid "Mahjongg - Preferences"
+msgstr "Mahjongg - Izbire"
+
+#: mahjongg/mahjongg.c:1153
+msgid "Tiles"
+msgstr "Ploščice"
+
+#: mahjongg/mahjongg.c:1184
+msgid "Tile background:"
+msgstr "Ozadje ploščic:"
+
+#: mahjongg/mahjongg.c:1197
+msgid "Maps"
+msgstr "Slike"
+
+#: mahjongg/mahjongg.c:1201
+msgid "Select Map:"
+msgstr "Izberite sliko:"
+
+#. The colour
+#: mahjongg/mahjongg.c:1214
+msgid "Colours"
+msgstr "Barve"
+
+#: mahjongg/mahjongg.c:1218
+msgid "Background:"
+msgstr "Ozadje:"
+
+#. Warning submenu
+#: mahjongg/mahjongg.c:1240
+msgid "Warnings"
+msgstr "Opozorila"
+
+#: mahjongg/mahjongg.c:1247
+msgid "Warn when tiles don't match"
+msgstr "Opozori, ko se ploščici ne ujemata"
+
+#: mahjongg/mahjongg.c:1254
+msgid "Show confirmation dialogs"
+msgstr "Pokaži potrditvene dialoge"
+
+#: mahjongg/mahjongg.c:1381
+msgid "GNOME Mahjongg"
+msgstr "Mahjongg GNOME"
+
+#: mahjongg/mahjongg.c:1383
+msgid ""
+"Send comments and bug reports to:\n"
+"        pancho@nuclecu.unam.mx or\n"
+"        mmeeks@gnu.org\n"
+"\n"
+"Tiles under the General Public License."
+msgstr ""
+"Pošljite komentarje in poročila o hroščih na:\n"
+"        pancho@nuclecu.unam.mx or\n"
+"        mmeeks@gnu.org\n"
+"\n"
+"Ploščice so pod Splošno javno licenco."
+
+#: mahjongg/mahjongg.c:1470
+msgid "Are you sure you want to restart this game?"
+msgstr "Ali resnično želite vnovič zagnati to igro?"
+
+#. GNOME IS AN ACRONYM, DAMNIT!
+#: mahjongg/mahjongg.c:1474
+msgid "Are you sure you want to quit GNOME Mahjongg?"
+msgstr "Ali resnično želite končati igro Mahjongg GNOME?"
+
+#: mahjongg/mahjongg.c:1481
+msgid "Serious internal error"
+msgstr "Resna notranja napaka"
+
+#: mahjongg/mahjongg.c:1652
+msgid "Game Number:"
+msgstr "Številka igre:"
+
+#: mahjongg/mahjongg.c:1813 mahjongg/mahjongg.c:1828
+#, c-format
+msgid "Could not find file %s"
+msgstr "Nisem našel datoteke %s"
+
+#: mahjongg/mahjongg.c:1990
+msgid "Sorry, I was unable to find a playable configuration."
+msgstr "Oprostite, nisem našel igralnih nastavitev."
+
+#: mahjongg/mahjongg.c:2081
+msgid "Tiles Left: "
+msgstr "Preostalih ploščic:"
+
+#: mahjongg/mahjongg.c:2088
+msgid "Moves Left: "
+msgstr "Ostalih premikov:"
+
+#: mahjongg/mahjongg.c:2102
+msgid "Seed: "
+msgstr "Izvor:"
+
+#: mahjongg/mahjongg.c:2152
+msgid "Welcome to GNOME Mahjongg!"
+msgstr "Dobrodošli v Mahjongg GNOME!"
+
+#: mahjongg/mahjongg.desktop.in.h:1
+msgid "Mahjongg"
+msgstr "Mahjongg"
+
+#: mahjongg/mahjongg.desktop.in.h:2
+msgid "Mahjongg game"
+msgstr "Igra Mahjongg"
+
+#: same-gnome/same-gnome.c:265 same-gnome/same-gnome.c:625
+msgid "The Same GNOME"
+msgstr "Same GNOME"
+
+#: same-gnome/same-gnome.c:410
+#, c-format
+msgid ""
+"Could not find the theme:\n"
+"%s\n"
+"\n"
+"Please check your Same GNOME installation."
+msgstr ""
+"Nisem mogel najti teme:\n"
+"%s\n"
+"\n"
+"Prosim, preverite vašo namestitev"
+
+#: same-gnome/same-gnome.c:434
+#, c-format
+msgid ""
+"Same GNOME can't load the image file:\n"
+"%s\n"
+"\n"
+"Please check your Same GNOME installation"
+msgstr ""
+"Same GNOME ne more naložiti datoteke s sliko:\n"
+"%s\n"
+"\n"
+"Prosim, preverite vašo namestitev"
+
+#: same-gnome/same-gnome.c:579
+msgid "Select scenario:"
+msgstr "Izbran scenarij:"
+
+#: same-gnome/same-gnome.c:627
+msgid "Original idea from KDE's same game program."
+msgstr "Prvotna ideja od programa same namizja KDE."
+
+#: same-gnome/same-gnome.c:655
+msgid "Are you sure you want to quit Same GNOME?"
+msgstr "Ali resnično želite končati igro Same GNOME?"
+
+#: same-gnome/same-gnome.c:845 same-gnome/same-gnome.desktop.in.h:2
+msgid "Same GNOME"
+msgstr "Same GNOME"
+
+#: same-gnome/same-gnome.c:855
+msgid "Welcome to Same GNOME!"
+msgstr "Dobrodošli v Same GNOME!"
+
+#: same-gnome/same-gnome.c:874
+msgid "Marked: "
+msgstr "Označeni:"
+
+#: same-gnome/same-gnome.desktop.in.h:1
+msgid "GNOME SameGame"
+msgstr "Igra Same GNOME"
+
+#: xbill/Game.cc:62
+#, c-format
+msgid "Bill:%d/%d  System:%d/%d/%d  Level: %d Score:%d"
+msgstr "Bill:%d%d  Sistem:%d%d%d  Stopnja:%d Točke:%d"
+
+#: xbill/Game.cc:219
+msgid "Start at a different level"
+msgstr "Zažene drugačno stopnjo"
+
+#: xbill/Strings.h:5
+msgid ""
+"             The Story:\n"
+"\n"
+"Yet again, the fate of the world rests\n"
+"in your hands!  An evil computer hacker,\n"
+"known only by his handle 'Bill', has\n"
+"created the ultimate computer virus.  A\n"
+"virus so powerful that it has the power\n"
+"to transmute an ordinary computer into\n"
+"a toaster oven.  (oooh!) 'Bill' has\n"
+"cloned himself into a billion-jillion\n"
+"micro-Bills.  Their sole purpose is to\n"
+"deliver the nefarious virus, which has\n"
+"been cleverly diguised as a popular\n"
+"operating system.\n"
+"\n"
+"As System Administrator/Exterminator,\n"
+"your job is to keep Bill from succeeding\n"
+"at his task."
+msgstr ""
+"             Zgodba:\n"
+"Ponovno je usoda sveta v vaših rokah!\n"
+"Zlobni računalniški heker, ki je znan le\n"
+"po svojem psevdonimu 'Bill', je ustvaril\n"
+"nadmočen računalniški virus. Virus je\n"
+"tako močan, da je sposoben vsak \n"
+"navaden računalnik spremeniti v\n"
+"toaster (uuuu!) 'Bill' je sebe kloniral\n"
+"v milijarde mikro-Billov. Njihov edini\n"
+"namen je, da dostavijo virus, ki je\n"
+"spretno zamaskiran kot popularen\n"
+"operacijski sistem.\n"
+"\n"
+"Vaša naloga je, da kot sistemski\n"
+"administrator preprečite Billu,\n"
+"da bi uresničil svoje namene."
+
+#: xbill/Strings.h:25
+msgid ""
+"             The Rules:\n"
+"\n"
+"xBill has been painstakingly designed and\n"
+"researched in order to make it as easy to use\n"
+"for the whole family as it is for little Sally.\n"
+"Years - nay - days of beta testing and \n"
+"consulting with the cheapest of human interface\n"
+"designers have resulted in a game that is easy\n"
+"to use, yet nothing at all like a Macintosh.\n"
+"\n"
+"I.   Whack the Bills (click)\n"
+"II.  Restart the computer (click)\n"
+"III. Pick up stolen OSes & return(drag)\n"
+"     them to their respective computers\n"
+"IV.  Drag the bucket to extinguish sparks\n"
+"V.   Scoring is based on total uptime,\n"
+"     with bonuses for killing Bills.\n"
+"\n"
+"As for the rest, you can probably figure\n"
+"it out.  We did, so it can't be too hard."
+msgstr ""
+"             Pravila:\n"
+"xBill je bil ustvarjen in raziskan tako, da bi bil\n"
+" karseda najmanj boleč za uporabo celi družini,\n"
+"tako kot za malo Špelco.\n"
+" Igra, ki je enostavna za uporabo (tako kot Macintosh), je plod dolgoletnega "
+"- večdnevnega beta testiranja in\n"
+"posvetovanja z najcenejšimi ustvarjalci uporabniškega vmesnika\n"
+"\n"
+"I.   Speštaj Bille (klik)\n"
+"II.  Resetiraj računalnike (klik)\n"
+"III. Poberi ukradene OSje in jih vrni       ustreznim računalnikom "
+"(povleci)\nIV.  Povlecite vedro, da pogasite iskre. V.   Točkovanje bazira "
+"na porabljenem času in\n"
+"       bonusih za pobite Bille.\n"
+"\n"
+"Ostalo boste verjetno ugotovili sami.\n"
+"Nam je uspelo, zato ne bi smelo biti pretežko."
+
+#: xbill/Strings.h:47
+msgid ""
+"Module xBill has caused a segmentation fault\n"
+"at memory address 097E:F1A0.  Core dumped.\n"
+"\n"
+"    We apologize for the inconvenience."
+msgstr ""
+"Modul xBill je povzročil segmentacijsko napako\n"
+"na naslovu 097E:F1A0. \n"
+"\n"
+"    Oproščamo se za vse neprijetnosti."
+
+#: xbill/Strings.h:52
+msgid "Warp to level?"
+msgstr "Prežarčim v stopnjo?"
+
+#: xbill/Strings.h:53
+msgid "Quit Game?"
+msgstr "Končam igro?"
+
+#: xbill/Strings.h:54
+msgid "New Game?"
+msgstr "Nova igra?"
+
+#: xbill/Strings.h:55
+msgid "Game paused.  Press Continue to continue."
+msgstr "Igra zaustavljena.  Pritisnite Nadaljuj za nadaljevanje."
+
+#: xbill/Strings.h:56
+msgid ""
+"You earned a high score.\n"
+"Enter your name:"
+msgstr ""
+"Zbrali ste visoko število točk.\n"
+"Vnesite svoje ime:"
+
+#. XXXXX
+#: xbill/UI.cc:124
+msgid "Pause Game"
+msgstr "Premor"
+
+#: xbill/UI.cc:125
+msgid "Continue"
+msgstr "Nadaljuj"
+
+#: xbill/UI.cc:126
+msgid "Warp To Level"
+msgstr "Prežarči v stopnjo"
+
+#: xbill/UI.cc:130
+msgid "Story"
+msgstr "Zgodba"
+
+#: xbill/UI.cc:134
+msgid "Endgame"
+msgstr "Končaj igro"
+
+#: xbill/x11-gtk.cc:35
+msgid "Warp to level..."
+msgstr "Prežarči v stopnjo"
+
+#: xbill/x11-gtk.cc:220
+msgid ""
+"Copyright (C) 1994, Psychosoft\n"
+"Computer logos, etc., copyright their respective owners"
+msgstr ""
+"Avtorske pravice pridržane (C) 1994, Psychosoft\n"
+"Računalniški logotipi, itd., so pridržane avtorske pravice njihovih "
+"ustreznih lastnikov"
+
+#: xbill/x11-gtk.cc:221 xbill/xbill.desktop.in.h:1
+msgid "GNOME version of the popular xBill game"
+msgstr "Priredba za GNOME popularne igre xBill"
+
+#: xbill/x11-gtk.cc:249
+#, c-format
+msgid ""
+"After Level %d:     \n"
+"Your score: %d"
+msgstr ""
+"Po stopnji %d:     \n"
+"Vaše točke: %d"
+
+#: xbill/x11-gtk.cc:257
+msgid "GNOME xBill Scores"
+msgstr "Točke xBill GNOME"
+
+#: xbill/x11-gtk.cc:319
+msgid "Are you sure you want to quit GNOME xBill?"
+msgstr "Ali resnično želite končati xBill GNOME?"
+
+#: xbill/xbill.desktop.in.h:2
+msgid "GNOME xBill"
+msgstr "xBill GNOME"
+
+#~ msgid "Exit"
+#~ msgstr "Izhod"
+
+#~ msgid "Quit Aisleriot"
+#~ msgstr "Končaj Aisleriot"
+
+#~ msgid "Exit this game?"
+#~ msgstr "Izhod iz igre?"
+
+#~ msgid "Props"
+#~ msgstr "Lastnosti"
+
+#~ msgid "Configure Freecell"
+#~ msgstr "Nastavi Freecell"
+
+#~ msgid "Quit Freecell"
+#~ msgstr "Končaj Freecell"
+
+#~ msgid "Options"
+#~ msgstr "Možnosti"
+
+#~ msgid "Clear"
+#~ msgstr "Počisti"
+
+#~ msgid "Gnome ataxx game"
+#~ msgstr "Igra Gnome ataxx"
+
+#~ msgid "Done"
+#~ msgstr "Opravljeno"
+
+#~ msgid "Gnome color lines"
+#~ msgstr "Gnome barvne črte"
+
+#~ msgid "GnobotsII"
+#~ msgstr "Gnobots II"
+
+#~ msgid "Gnobots II"
+#~ msgstr "Gnobots II"
+
+#~ msgid "Gnome Tetris Game"
+#~ msgstr "Igra Gnome Tetris"
+
+#~ msgid "Gnometris setup"
+#~ msgstr "Prikroji Gnometris"
+
+#~ msgid "Tiny"
+#~ msgstr "Drobcena"
+
+#~ msgid "Biiiig"
+#~ msgstr "Veliiika"
+
+#~ msgid "Gnome Mines"
+#~ msgstr "Gnome Mine"
+
+#~ msgid "Gnome Klotski"
+#~ msgstr "Gnome Klotski"
+
+#~ msgid "Already used! Where do you want to put that? "
+#~ msgstr "Že uporabljeno! Kam želite to postaviti? "
+
+#~ msgid "Gnome Tali"
+#~ msgstr "Gnome Tali"
+
+#~ msgid "OK"
+#~ msgstr "Potrdi"
+
+#~ msgid "Cancel"
+#~ msgstr "Prekliči"
+
+#~ msgid ""
+#~ "Start a new game\n"
+#~ "with the new mapset?"
+#~ msgstr ""
+#~ "Zaženem novo igro\n"
+#~ "z novo mapo?"
+
+#~ msgid "Really restart this game?"
+#~ msgstr "Resnično želite začeti znova?"
+
+#~ msgid "Really exit GNOME Mahjongg?"
+#~ msgstr "Resnično želite končati GNOEM Mahjong?"
+
+#~ msgid "Really start a new game?"
+#~ msgstr "Ali resnično želite začeti novo igro?"
+
+#~ msgid "Gnome Mahjongg program"
+#~ msgstr "Program Gnome Mahjongg"
+
+#~ msgid "Scenario"
+#~ msgstr "Scenarij"
+
+#~ msgid "Gnome SameGame program"
+#~ msgstr "Gnome SameGame program"
+
+#~ msgid "Quit"
+#~ msgstr "Končaj"
+
+#~ msgid "About"
+#~ msgstr "O programu"
+
+#~ msgid "Ported to GNOME by James Henstridge <james@daa.com.au>"
+#~ msgstr "Priredba za GNOME: James Henstridge <james@daa.com.au>"
+
+#~ msgid "Story of xBill"
+#~ msgstr "Zgodba o xBillu"
+
+#~ msgid "View the scores"
+#~ msgstr "Prikaže rezultate"
+
+#~ msgid "IOR of remote Iagno server"
+#~ msgstr "IOR od oddlajenega Iagno strežnika"
+
+#~ msgid "IOR"
+#~ msgstr "IOR"
+
+#~ msgid "Prefs"
+#~ msgstr "Izbire"
+
+#~ msgid "Select Tiles:"
+#~ msgstr "Izbrane ploščice:"
+
+#~ msgid "Make it the default"
+#~ msgstr "Napravi privzeto"
+
+#~ msgid "Select Background Tiles:"
+#~ msgstr "Izbrano ozadje ploščic:"
+
+#~ msgid "Tile Background"
+#~ msgstr "Ozadje ploščic"
+
+#~ msgid "Select Tile Background:"
+#~ msgstr "Izbrano ozadje ploščic:"
+
+#~ msgid "Confirm before quitting game"
+#~ msgstr "Potrdi izhod iz igre"
+
+#~ msgid "Make it the default scenario"
+#~ msgstr "Naredi ta scenarij privzet"
+
+#~ msgid "Debugging mode"
+#~ msgstr "Razhroščevalni način"
+
+#~ msgid "Could not find the '%s' theme for Glines\n"
+#~ msgstr "Nisem našel teme '%s' za Glines\n"
+
+#~ msgid "Couldn't find pixmap file!\n"
+#~ msgstr "Nisem našel datoteke s sliko!\n"
+
+#~ msgid "Ack!  Couldn't load level file %s\n"
+#~ msgstr "Ups! Ne morem naložiti datoteke za stopnjo %s\n"
+
+#~ msgid "Could not find the '%s' theme for gnometris\n"
+#~ msgstr "Nisem našel teme '%s' za gnometris\n"
+
+#~ msgid "No comment for this program."
+#~ msgstr "Ta program je brez komentarjev."
+
+#~ msgid "States must be numbers. Move can only be 'r' or 'l'."
+#~ msgstr "Stanja morajo biti številke. Premik je lahko samo 'l' ali 'd'."
+
+#~ msgid "State"
+#~ msgstr "Stanje"
+
+#~ msgid "Read"
+#~ msgstr "Beri"
+
+#~ msgid "New State"
+#~ msgstr "Novo stanje"
+
+#~ msgid "Editing is still alpha. Come back later or hack."
+#~ msgstr "Urejanje je še vedno v stanju alfa. Pridite kasneje ali hekajte."
+
+#~ msgid "Edit Or Create Row"
+#~ msgstr "Uredi ali ustvari vrstico"
+
+#~ msgid "Set"
+#~ msgstr "Nastavi"
+
+#~ msgid "State: %d"
+#~ msgstr "Stanje: %d"
+
+#~ msgid "Stopped"
+#~ msgstr "Ustavljeno"
+
+#~ msgid "Save gTuring Program File"
+#~ msgstr "Shrani datoteko z gTuring programom"
+
+#~ msgid "Comment"
+#~ msgstr "Komentar"
+
+#~ msgid "Open gTuring Program File"
+#~ msgstr "Odpri datoteko s programom gTuring"
+
+#~ msgid "Tape Setting"
+#~ msgstr "Prikrojitve traku"
+
+#~ msgid "Please enter the tape:"
+#~ msgstr "Prosim vnesite trak:"
+
+#~ msgid "Machine's states"
+#~ msgstr "Stanja stroja"
+
+#~ msgid "Animation Speed"
+#~ msgstr "Hitrost animacije"
+
+#~ msgid "Miliseconds between steps:"
+#~ msgstr "Milisekunde med koraki:"
+
+#~ msgid "gturing"
+#~ msgstr "gturing"
+
+#~ msgid "A Turing Machine for GNOME"
+#~ msgstr "Turingov stroj za GNOME"
+
+#~ msgid "_Comment..."
+#~ msgstr "_Komentar..."
+
+#~ msgid "View the program's comment."
+#~ msgstr "Pogleda programov komentar."
+
+#~ msgid "_States..."
+#~ msgstr "_Stanja..."
+
+#~ msgid "Open a table with the machine's states."
+#~ msgstr "Odpre tabelo s stanji stroja."
+
+#~ msgid "_Play Speed..."
+#~ msgstr "_Hitrost igranja..."
+
+#~ msgid "Set playing speed."
+#~ msgstr "Nastavi hitrost igranja."
+
+#~ msgid "_Tape..."
+#~ msgstr "_Trak..."
+
+#~ msgid "Set the machine's tape."
+#~ msgstr "Nastavi trak stroja."
+
+#~ msgid "Reset"
+#~ msgstr "Ponastavi"
+
+#~ msgid "Run"
+#~ msgstr "Poženi"
+
+#~ msgid "Step"
+#~ msgstr "Korak"
+
+#~ msgid "Welcome to gTuring."
+#~ msgstr "Dobrodošli v gTuringu-u."
+
+#~ msgid "^                   "
+#~ msgstr "^                   "
+
+#~ msgid "Nothing dropped.\n"
+#~ msgstr "Nič ni bilo spuščeno.\n"
+
+#~ msgid "What ? "
+#~ msgstr "Kaj ? "
+
+#~ msgid "It's beyond your power to do that.\n"
+#~ msgstr "To dejanje je za vašimi zmogljivostmi.\n"
+
+#~ msgid "It's beyond my power to do that.\n"
+#~ msgstr "To dejanje je za mojimi zmogljivostmi.\n"
+
+#~ msgid "You use word(s) I don't know! "
+#~ msgstr "Uporabljate besede, ki jih jaz ne poznam! "
+
+#~ msgid "I don't understand your command. "
+#~ msgstr "Ne razumem vašega ukaza. "
+
+#~ msgid "I can't do that yet. "
+#~ msgstr "Zaenkrat še ne morem tega narediti. "
+
+#~ msgid "Light has run out! "
+#~ msgstr "Svetloba se je iztrošila! "
+
+#~ msgid "Your light has run out. "
+#~ msgstr "Vaša svetloba se je iztrošila. "
+
+#~ msgid "Light runs out in "
+#~ msgstr "Svetloba se potroši "
+
+#~ msgid "Your light is growing dim. "
+#~ msgstr "Vaša luč postaja medla "
+
+#~ msgid "Copyright (C) 1997 Alan Cox"
+#~ msgstr "Avtorske pravice pridržane (C) 1997 Alan Cox"
+
+#~ msgid "North"
+#~ msgstr "Sever"
+
+#~ msgid "Up"
+#~ msgstr "Gor"
+
+#~ msgid "List"
+#~ msgstr "Seznam"
+
+#~ msgid "What am I carrying"
+#~ msgstr "Kaj posedujem"
+
+#~ msgid "_New"
+#~ msgstr "_Nova"

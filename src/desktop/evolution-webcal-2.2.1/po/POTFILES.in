@@ -1,0 +1,5 @@
+# List of source files containing translatable strings.
+# Please keep this file sorted alphabetically.
+evolution-webcal.schemas.in.in
+src/evolution-webcal-main.c
+src/evolution-webcal-notify.c

@@ -1,0 +1,269 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>GnomeScores</title><meta name="generator" content="DocBook XSL Stylesheets V1.68.1"><link rel="start" href="index.html" title="GNOME UI Library Reference Manual"><link rel="up" href="fixme.html" title="Miscellaneous Widgets"><link rel="prev" href="GnomePixmapEntry.html" title="GnomePixmapEntry"><link rel="next" href="miscellaneous.html" title="Miscellaneous utility functions and macros"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="ch01.html" title="GNOME UI Library (libgnomeui)"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="GnomePixmapEntry.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="fixme.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">GNOME UI Library Reference Manual</th><td><a accesskey="n" href="miscellaneous.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="GnomeScores"></a><div class="titlepage"></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">GnomeScores</span></h2><p>GnomeScores &#8212; </p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+#include &lt;libgnomeui/libgnomeui.h&gt;
+
+
+            <a href="GnomeScores.html#GnomeScores-struct">GnomeScores</a>;
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="GnomeScores.html#gnome-scores-display-with-pixmap">gnome_scores_display_with_pixmap</a>
+                                            (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *pixmap_logo,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *app_name,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *level,
+                                             int pos);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="GnomeScores.html#gnome-scores-new">gnome_scores_new</a>                (<a
+href="../glib/glib-Basic-Types.html#guint"
+>guint</a> n_scores,
+                                             <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> **names,
+                                             <a
+href="../glib/glib-Basic-Types.html#gfloat"
+>gfloat</a> *scores,
+                                             time_t *times,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> clear);
+void        <a href="GnomeScores.html#gnome-scores-construct">gnome_scores_construct</a>          (<a href="GnomeScores.html" title="GnomeScores">GnomeScores</a> *gs,
+                                             <a
+href="../glib/glib-Basic-Types.html#guint"
+>guint</a> n_scores,
+                                             <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> **names,
+                                             <a
+href="../glib/glib-Basic-Types.html#gfloat"
+>gfloat</a> *scores,
+                                             time_t *times,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> clear);
+void        <a href="GnomeScores.html#gnome-scores-set-logo-label">gnome_scores_set_logo_label</a>     (<a href="GnomeScores.html" title="GnomeScores">GnomeScores</a> *gs,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *txt,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *font,
+                                             <a
+href="../gdk/gdk-Colormaps-and-Colors.html#GdkColor"
+>GdkColor</a> *col);
+void        <a href="GnomeScores.html#gnome-scores-set-logo-pixmap">gnome_scores_set_logo_pixmap</a>    (<a href="GnomeScores.html" title="GnomeScores">GnomeScores</a> *gs,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *pix_name);
+void        <a href="GnomeScores.html#gnome-scores-set-logo-widget">gnome_scores_set_logo_widget</a>    (<a href="GnomeScores.html" title="GnomeScores">GnomeScores</a> *gs,
+                                             <a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a> *w);
+void        <a href="GnomeScores.html#gnome-scores-set-color">gnome_scores_set_color</a>          (<a href="GnomeScores.html" title="GnomeScores">GnomeScores</a> *gs,
+                                             <a
+href="../glib/glib-Basic-Types.html#guint"
+>guint</a> n,
+                                             <a
+href="../gdk/gdk-Colormaps-and-Colors.html#GdkColor"
+>GdkColor</a> *col);
+void        <a href="GnomeScores.html#gnome-scores-set-def-color">gnome_scores_set_def_color</a>      (<a href="GnomeScores.html" title="GnomeScores">GnomeScores</a> *gs,
+                                             <a
+href="../gdk/gdk-Colormaps-and-Colors.html#GdkColor"
+>GdkColor</a> *col);
+void        <a href="GnomeScores.html#gnome-scores-set-colors">gnome_scores_set_colors</a>         (<a href="GnomeScores.html" title="GnomeScores">GnomeScores</a> *gs,
+                                             <a
+href="../gdk/gdk-Colormaps-and-Colors.html#GdkColor"
+>GdkColor</a> *col);
+void        <a href="GnomeScores.html#gnome-scores-set-logo-label-title">gnome_scores_set_logo_label_title</a>
+                                            (<a href="GnomeScores.html" title="GnomeScores">GnomeScores</a> *gs,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *txt);
+void        <a href="GnomeScores.html#gnome-scores-set-current-player">gnome_scores_set_current_player</a> (<a href="GnomeScores.html" title="GnomeScores">GnomeScores</a> *gs,
+                                             <a
+href="../glib/glib-Basic-Types.html#gint"
+>gint</a> i);
+
+
+</pre></div><div class="refsect1" lang="en"><a name="id2719380"></a><h2>Object Hierarchy</h2><pre class="synopsis">
+
+  <a
+href="../gobject/gobject-The-Base-Object-Type.html#GObject"
+>GObject</a>
+   +----<a
+href="../gtk/GtkObject.html"
+>GtkObject</a>
+         +----<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>
+               +----<a
+href="../gtk/GtkContainer.html"
+>GtkContainer</a>
+                     +----<a
+href="../gtk/GtkBin.html"
+>GtkBin</a>
+                           +----<a
+href="../gtk/GtkWindow.html"
+>GtkWindow</a>
+                                 +----<a
+href="../gtk/GtkDialog.html"
+>GtkDialog</a>
+                                       +----GnomeScores
+</pre></div><div class="refsect1" lang="en"><a name="id2719444"></a><h2>Implemented Interfaces</h2><p>
+GnomeScores implements
+ AtkImplementorIface.</p></div><div class="refsect1" lang="en"><a name="id2719462"></a><h2>Description</h2><p>
+
+</p></div><div class="refsect1" lang="en"><a name="id2719472"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2719477"></a><h3><a name="GnomeScores-struct"></a>GnomeScores</h3><a class="indexterm" name="id2719488"></a><pre class="programlisting">typedef struct _GnomeScores GnomeScores;</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GnomeScores</code> is deprecated and should not be used in newly-written code.</p></div><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2719515"></a><h3><a name="gnome-scores-display-with-pixmap"></a>gnome_scores_display_with_pixmap ()</h3><a class="indexterm" name="id2719527"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_scores_display_with_pixmap
+                                            (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *pixmap_logo,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *app_name,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *level,
+                                             int pos);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_scores_display_with_pixmap</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Does all the work of displaying the best scores.
+It calls gnome_score_get_notables to retrieve the info, creates the window,
+and show it.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>pixmap_logo</code></em> :</span></td><td> Filename of a logo pixmap to display
+</td></tr><tr><td><span class="term"><em class="parameter"><code>app_name</code></em> :</span></td><td> Name of the application, as in gnome_score_init.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>level</code></em> :</span></td><td> Level of the game or <code class="literal">NULL</code>.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>pos</code></em> :</span></td><td> Position in the top ten of the current player, as returned by gnome_score_log.
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>  If a dialog is displayed return it's pointer.  It can also
+be <code class="literal">NULL</code> if no dialog is displayed
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2719682"></a><h3><a name="gnome-scores-new"></a>gnome_scores_new ()</h3><a class="indexterm" name="id2719693"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_scores_new                (<a
+href="../glib/glib-Basic-Types.html#guint"
+>guint</a> n_scores,
+                                             <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> **names,
+                                             <a
+href="../glib/glib-Basic-Types.html#gfloat"
+>gfloat</a> *scores,
+                                             time_t *times,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> clear);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_scores_new</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Creates the high-scores window.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>n_scores</code></em> :</span></td><td> Number of positions.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>names</code></em> :</span></td><td> Names of the players.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>scores</code></em> :</span></td><td> Scores
+</td></tr><tr><td><span class="term"><em class="parameter"><code>times</code></em> :</span></td><td> Time in which the scores were done
+</td></tr><tr><td><span class="term"><em class="parameter"><code>clear</code></em> :</span></td><td> Add a "Clear" Button?
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> A new <a href="GnomeScores.html" title="GnomeScores"><span class="type">GnomeScores</span></a> widget
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2719861"></a><h3><a name="gnome-scores-construct"></a>gnome_scores_construct ()</h3><a class="indexterm" name="id2719872"></a><pre class="programlisting">void        gnome_scores_construct          (<a href="GnomeScores.html" title="GnomeScores">GnomeScores</a> *gs,
+                                             <a
+href="../glib/glib-Basic-Types.html#guint"
+>guint</a> n_scores,
+                                             <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> **names,
+                                             <a
+href="../glib/glib-Basic-Types.html#gfloat"
+>gfloat</a> *scores,
+                                             time_t *times,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> clear);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_scores_construct</code> is deprecated and should not be used in newly-written code.</p></div><p>
+useful for language bindings and subclassing, not to be used by
+itself, see <a href="GnomeScores.html#gnome-scores-new"><span class="type">gnome_scores_new</span></a>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>gs</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>n_scores</code></em> :</span></td><td> Number of positions.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>names</code></em> :</span></td><td> Names of the players.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>scores</code></em> :</span></td><td> Scores
+</td></tr><tr><td><span class="term"><em class="parameter"><code>times</code></em> :</span></td><td> Time in which the scores were done
+</td></tr><tr><td><span class="term"><em class="parameter"><code>clear</code></em> :</span></td><td> Add a "Clear" Button?
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2720052"></a><h3><a name="gnome-scores-set-logo-label"></a>gnome_scores_set_logo_label ()</h3><a class="indexterm" name="id2720064"></a><pre class="programlisting">void        gnome_scores_set_logo_label     (<a href="GnomeScores.html" title="GnomeScores">GnomeScores</a> *gs,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *txt,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *font,
+                                             <a
+href="../gdk/gdk-Colormaps-and-Colors.html#GdkColor"
+>GdkColor</a> *col);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_scores_set_logo_label</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Creates a label to be the logo</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>gs</code></em> :</span></td><td> A <a href="GnomeScores.html" title="GnomeScores"><span class="type">GnomeScores</span></a> widget
+</td></tr><tr><td><span class="term"><em class="parameter"><code>txt</code></em> :</span></td><td> Text in the label.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>font</code></em> :</span></td><td> Font to use in the label.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>col</code></em> :</span></td><td> Color to use in the label.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2720199"></a><h3><a name="gnome-scores-set-logo-pixmap"></a>gnome_scores_set_logo_pixmap ()</h3><a class="indexterm" name="id2720210"></a><pre class="programlisting">void        gnome_scores_set_logo_pixmap    (<a href="GnomeScores.html" title="GnomeScores">GnomeScores</a> *gs,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *pix_name);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_scores_set_logo_pixmap</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Sets the logo on the scores dialog box to a pixmap</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>gs</code></em> :</span></td><td> A <a href="GnomeScores.html" title="GnomeScores"><span class="type">GnomeScores</span></a> widget
+</td></tr><tr><td><span class="term"><em class="parameter"><code>pix_name</code></em> :</span></td><td> filename of a pixmap
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2720303"></a><h3><a name="gnome-scores-set-logo-widget"></a>gnome_scores_set_logo_widget ()</h3><a class="indexterm" name="id2720315"></a><pre class="programlisting">void        gnome_scores_set_logo_widget    (<a href="GnomeScores.html" title="GnomeScores">GnomeScores</a> *gs,
+                                             <a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a> *w);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_scores_set_logo_widget</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Set an arbitrary widget to be the logo.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>gs</code></em> :</span></td><td> A <a href="GnomeScores.html" title="GnomeScores"><span class="type">GnomeScores</span></a> widget
+</td></tr><tr><td><span class="term"><em class="parameter"><code>w</code></em> :</span></td><td> Widget to be used as logo.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2720407"></a><h3><a name="gnome-scores-set-color"></a>gnome_scores_set_color ()</h3><a class="indexterm" name="id2720418"></a><pre class="programlisting">void        gnome_scores_set_color          (<a href="GnomeScores.html" title="GnomeScores">GnomeScores</a> *gs,
+                                             <a
+href="../glib/glib-Basic-Types.html#guint"
+>guint</a> n,
+                                             <a
+href="../gdk/gdk-Colormaps-and-Colors.html#GdkColor"
+>GdkColor</a> *col);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_scores_set_color</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Set the color of one entry.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>gs</code></em> :</span></td><td> A <a href="GnomeScores.html" title="GnomeScores"><span class="type">GnomeScores</span></a> widget
+</td></tr><tr><td><span class="term"><em class="parameter"><code>n</code></em> :</span></td><td> Entry to be changed.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>col</code></em> :</span></td><td> Color.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2720530"></a><h3><a name="gnome-scores-set-def-color"></a>gnome_scores_set_def_color ()</h3><a class="indexterm" name="id2720542"></a><pre class="programlisting">void        gnome_scores_set_def_color      (<a href="GnomeScores.html" title="GnomeScores">GnomeScores</a> *gs,
+                                             <a
+href="../gdk/gdk-Colormaps-and-Colors.html#GdkColor"
+>GdkColor</a> *col);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_scores_set_def_color</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Set the default color of the entries.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>gs</code></em> :</span></td><td> A <a href="GnomeScores.html" title="GnomeScores"><span class="type">GnomeScores</span></a> widget
+</td></tr><tr><td><span class="term"><em class="parameter"><code>col</code></em> :</span></td><td> Color
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2720633"></a><h3><a name="gnome-scores-set-colors"></a>gnome_scores_set_colors ()</h3><a class="indexterm" name="id2720644"></a><pre class="programlisting">void        gnome_scores_set_colors         (<a href="GnomeScores.html" title="GnomeScores">GnomeScores</a> *gs,
+                                             <a
+href="../gdk/gdk-Colormaps-and-Colors.html#GdkColor"
+>GdkColor</a> *col);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_scores_set_colors</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Set the color of all the entries.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>gs</code></em> :</span></td><td> A <a href="GnomeScores.html" title="GnomeScores"><span class="type">GnomeScores</span></a> widget
+</td></tr><tr><td><span class="term"><em class="parameter"><code>col</code></em> :</span></td><td> Array of colors.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2720736"></a><h3><a name="gnome-scores-set-logo-label-title"></a>gnome_scores_set_logo_label_title ()</h3><a class="indexterm" name="id2720747"></a><pre class="programlisting">void        gnome_scores_set_logo_label_title
+                                            (<a href="GnomeScores.html" title="GnomeScores">GnomeScores</a> *gs,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *txt);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_scores_set_logo_label_title</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Creates a label to be the logo</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>gs</code></em> :</span></td><td> A <a href="GnomeScores.html" title="GnomeScores"><span class="type">GnomeScores</span></a> widget
+</td></tr><tr><td><span class="term"><em class="parameter"><code>txt</code></em> :</span></td><td> Name of the logo.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2720839"></a><h3><a name="gnome-scores-set-current-player"></a>gnome_scores_set_current_player ()</h3><a class="indexterm" name="id2720851"></a><pre class="programlisting">void        gnome_scores_set_current_player (<a href="GnomeScores.html" title="GnomeScores">GnomeScores</a> *gs,
+                                             <a
+href="../glib/glib-Basic-Types.html#gint"
+>gint</a> i);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_scores_set_current_player</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Set the index of the current player in top ten.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>gs</code></em> :</span></td><td> A <a href="GnomeScores.html" title="GnomeScores"><span class="type">GnomeScores</span></a> widget
+</td></tr><tr><td><span class="term"><em class="parameter"><code>i</code></em> :</span></td><td> Index of the current(from 0 to 9).
+</td></tr></tbody></table></div></div></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="GnomePixmapEntry.html"><b>&lt;&lt; GnomePixmapEntry</b></a></td><td align="right"><a accesskey="n" href="miscellaneous.html"><b>Miscellaneous utility functions and macros &gt;&gt;</b></a></td></tr></table></body></html>

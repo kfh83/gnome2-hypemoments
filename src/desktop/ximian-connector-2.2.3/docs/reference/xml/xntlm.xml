@@ -1,0 +1,137 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="ximian-connector-xntlm">
+<refmeta>
+<refentrytitle>xntlm</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>XIMIAN-CONNECTOR Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>xntlm</refname><refpurpose>Microsoft NTLM Authentication</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+<link linkend="GByteArray">GByteArray</link>* <link linkend="xntlm-negotiate">xntlm_negotiate</link>                 (void);
+<link linkend="gboolean">gboolean</link>    <link linkend="xntlm-parse-challenge">xntlm_parse_challenge</link>           (<link linkend="gpointer">gpointer</link> challenge,
+                                             <link linkend="int">int</link> len,
+                                             <link linkend="char">char</link> **nonce,
+                                             <link linkend="char">char</link> **nt_domain,
+                                             <link linkend="char">char</link> **w2k_domain);
+<link linkend="GByteArray">GByteArray</link>* <link linkend="xntlm-authenticate">xntlm_authenticate</link>              (const <link linkend="char">char</link> *nonce,
+                                             const <link linkend="char">char</link> *domain,
+                                             const <link linkend="char">char</link> *user,
+                                             const <link linkend="char">char</link> *password,
+                                             const <link linkend="char">char</link> *workstation);
+</synopsis>
+</refsynopsisdiv>
+
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+These functions are the main interface to the xntlm library.
+</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="xntlm-negotiate"/>xntlm_negotiate ()</title>
+<indexterm><primary>xntlm_negotiate</primary></indexterm><programlisting><link linkend="GByteArray">GByteArray</link>* xntlm_negotiate                 (void);</programlisting>
+<para>
+Creates an NTLM Type 1 (Negotiate) message</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the message
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="xntlm-parse-challenge"/>xntlm_parse_challenge ()</title>
+<indexterm><primary>xntlm_parse_challenge</primary></indexterm><programlisting><link linkend="gboolean">gboolean</link>    xntlm_parse_challenge           (<link linkend="gpointer">gpointer</link> challenge,
+                                             <link linkend="int">int</link> len,
+                                             <link linkend="char">char</link> **nonce,
+                                             <link linkend="char">char</link> **nt_domain,
+                                             <link linkend="char">char</link> **w2k_domain);</programlisting>
+<para>
+Attempts to parse the challenge in <parameter>challenge</parameter>. If <parameter>nonce</parameter> is
+non-<literal>NULL</literal>, the 8-byte nonce from <parameter>challenge</parameter> will be returned in it.
+Likewise, if <parameter>nt_domain</parameter> and/or <parameter>w2k_domain</parameter> are non-<literal>NULL</literal>, the
+server's domain names will be returned in them. The strings
+returned must be freed with <link linkend="g-free"><function>g_free()</function></link>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>challenge</parameter>&nbsp;:</term>
+<listitem><simpara> buffer containing an NTLM Type 2 (Challenge) message
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>len</parameter>&nbsp;:</term>
+<listitem><simpara> the length of <parameter>challenge</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>nonce</parameter>&nbsp;:</term>
+<listitem><simpara> return variable for the challenge nonce, or <literal>NULL</literal>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>nt_domain</parameter>&nbsp;:</term>
+<listitem><simpara> return variable for the server NT domain, or <literal>NULL</literal>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>w2k_domain</parameter>&nbsp;:</term>
+<listitem><simpara> return variable for the server W2k domain, or <literal>NULL</literal>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> <literal>TRUE</literal> if the challenge could be parsed,
+<literal>FALSE</literal> otherwise.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="xntlm-authenticate"/>xntlm_authenticate ()</title>
+<indexterm><primary>xntlm_authenticate</primary></indexterm><programlisting><link linkend="GByteArray">GByteArray</link>* xntlm_authenticate              (const <link linkend="char">char</link> *nonce,
+                                             const <link linkend="char">char</link> *domain,
+                                             const <link linkend="char">char</link> *user,
+                                             const <link linkend="char">char</link> *password,
+                                             const <link linkend="char">char</link> *workstation);</programlisting>
+<para>
+Generates an NTLM Type 3 (Authenticate) message from the given
+data. <parameter>workstation</parameter> is provided for completeness, but can basically
+always be left <literal>NULL</literal>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>nonce</parameter>&nbsp;:</term>
+<listitem><simpara> the nonce from an NTLM Type 2 (Challenge) message
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>domain</parameter>&nbsp;:</term>
+<listitem><simpara> the NT domain to authenticate against
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user</parameter>&nbsp;:</term>
+<listitem><simpara> the name of the user in <parameter>domain</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>password</parameter>&nbsp;:</term>
+<listitem><simpara> <parameter>user</parameter>'s password
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>workstation</parameter>&nbsp;:</term>
+<listitem><simpara> the name of the local workstation authenticated
+against, or <literal>NULL</literal>.
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the NTLM Type 3 message
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+
+
+
+</refentry>

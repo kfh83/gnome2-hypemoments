@@ -1,0 +1,287 @@
+Vino 2.10.0
+===========
+
+  Translators
+
+   + Rostislav Raykov (bg)
+   + Josep Puigdemont (ca)
+   + Rhys Jones (cy)
+   + Priit Laes (et)
+   + Rajesh Ranjan (hi)
+   + Žygimantas Beručka (lt)
+   + Kjartan Maraas (nb)
+   + Rajeev Shrestha (ne)
+   + Åsmund Skjæveland (nn)
+   + Kjartan Maraas (no)
+   + Leonid Kanter (ru)
+   + Elian Myftiu (sq)
+   + Chi-Wei Chen (zh_TW)
+
+Vino 2.9.2
+==========
+
+  Fixes
+
+   + New icon (Jakub Steiner)
+   + Add X-GNOME-Bugzilla-Version to .desktop file for bug-buddy (Christoffer Olsen)
+   + Install icon into hicolor icon theme (Mark)
+   + Update to automake 1.7 (Mark)
+   + Install .desktop file in $(datadir)/applications (Mark)
+
+  Translators
+
+   + Rostislav Raykov (bg)
+   + Alessio Frusciante (it)
+   + Žygimantas Beručka (lt)
+   + Badral (mn)
+   + Kjartan Maraas (nb)
+   + Gora Mohanty (or)
+   + Marcel Telka (sk)
+
+Vino 2.8.1
+==========
+
+  Fixes
+
+   + Improve the key repeat rate situation a lot (Mark)
+   + Don't get screwed up with Metacity's reduced_resources mode (Mark)
+
+  Translators
+
+   + Mohammad DAMT (id)
+
+Vino 2.8.0.1
+============
+
+  Fixes
+
+   + Fix typo which caused problems at 800x600 (Gregory Thiemong)
+   + Hook up help dialog to docs in gnome-user-docs (Mark)
+
+  Translators
+
+   + Adam Weinberger (en_CA)
+   + Åsmund Skjæveland (nn)
+   + Gora Mohanty (or)
+
+Vino 2.8.0
+==========
+
+  Translators
+
+   + Ayman Hourieh (ar)
+   + Mətin Əmirov (az)
+   + Josep Puigdemont (ca)
+   + Miloslav Trmac (cs)
+   + Nikos Charonitakis (el)
+   + Luca Ferretti (it)
+   + Mişu Moldovan (ro)
+   + Jayaradha N (ta)
+   + Baris Cicek (tr)
+   + Chi-Wei Chen (zh_TW)
+
+Vino 2.7.92
+===========
+
+  Translators
+
+   + Denis Radovanović (bs)
+   + Ole Laursen (da)
+   + Christian Neumair (de)
+   + Kostas Papadimas (el)
+   + Iñaki Larrañaga Murgoitio (eu)
+   + Sami Pesonen (fi)
+   + Audrey Simons (fr)
+   + Satrou SATOH (ja)
+   + Young-Ho Cha (ko)
+   + Hasbullah Bin Pit (ms)
+   + Kjartan Maraas (nb)
+   + Elian Myftiu (sq)
+   + Christian Rose (sv)
+   + Maxim Dziumanenko (uk)
+
+Vino 2.7.91
+===========
+
+  Fixes
+
+   + Make the DAMAGE support actually work (Mark)
+   + Link against Xfixes when building DAMAGE support (Mark)
+
+  Translators
+
+   + Gnome PL Team (pl)
+   + Duarte Loreto (pt)
+
+Vino 2.7.90
+===========
+
+  Fixes
+
+   + Remove the Java client (Mark)
+   + Don't build the http server by default but add a --enable-http-server arg (Mark)
+
+  Translators
+
+   + Rostislav Raykov (bg)
+   + Runa Bhattacharjee (bn)
+   + Adam Weinberger (en_CA)
+   + Gareth Owen (en_GB)
+   + Francisco Javier F. Serrador (es)
+   + Ankit Patel (gu)
+   + Gabor Kelemen (hu)
+   + Vincent van Adrighem (nl)
+   + Kjartan Maraas (no)
+   + Amanpreet Singh Alam (pa)
+   + Duarte Loreto (pt)
+   + Elian Myftiu (sq)
+   + Данило Шеган (sr)
+   + storm (zh_CN)
+
+Vino 2.7.4
+==========
+
+  Fixes
+
+    + Don't crash with an RFB 3.3 client when require_encryption is set (Mark)
+    + Change the layout of the preferences dialog to be HIG compliant (Dennis Cranston)
+
+  Translators
+
+    + Miloslav Trmac (cs)
+    + Raphael Higino (pt_BR)
+    + Christian Rose (sv)
+
+Vino 2.7.3.1
+============
+
+  Build Stuff
+
+    + Add --disable-gnutls and --disable-gcrypt configure args (Mark)
+
+Vino 2.7.3
+==========
+
+  Server
+
+    + Add support for XDAMAGE (Federico Mena, Mark)
+    + Don't require clients to support encryption by default (Mark)
+    + Fix a shared memory leak (Mark)
+
+  Capplet
+
+    + Remove the require encryption toggle (Mark)
+    + Display a vncviewer command line instead of a url (Mark)
+
+  Build Stuff
+
+    + Make GNU TLS a conditional build requirement (Mark)
+    + Add a --enable-java configure arg (Mark)
+
+  Translators
+
+    + Rostislav Raykov (bg)
+    + Miloslav Trmac (cs)
+    + Adam Weinberger (en_CA)
+    + Gareth Owen (en_GB)
+    + Elros Cyriatan (nl)
+    + Raphael Higino (pt_BR)
+    + Duarte Loreto (pt)
+    + Christian Rose (sv)
+    + storm (zh_CN)
+
+Vino 0.14
+=========
+
+  Server
+
+    + Modify the way the protocol uses TLS
+
+  Client
+
+    + Update for protocol changes
+    + Fix compile failure
+
+  Preferences Dialog
+
+    + Use new gtk+ APIs rather than egg_screen_blah()
+
+Vino 0.12
+=========
+
+  Server
+
+    + Don't leave the client on hold after user accepts them (Leena Gunda)
+
+  Preferences Dialog
+
+    + Display the correct hostname in the URL (Mark)
+
+Vino 0.11
+=========
+
+  Server
+
+    + Fix inefficiency when clients are on hold
+    + After an unsuccessful authentication attempt, defer the next one for 5 seconds
+    + Use libgcrypt to generate a wholly unpredictable challenge
+    + Properly manage the prompt dialog when multiple clients connect
+
+
+  Preferences Dialog
+
+    + Fix some mnemonic conflicts
+    + Put HTTP URL for the server in the dialog based on Calum's feedback
+
+Vino 0.10
+=========
+
+  Server
+
+    + Implement a HTTP server which returns a web page with the applet
+    + Handle RandR screen size changes
+    + Register with bonobo-activation-server to support activation
+    + Don't poll the screen/pointer unless a client is connected
+    + Fix cursor updates for clients that don't support CursorShape encoding
+    + Re-do the prompt dialog incorporating suggestions from Calum
+    + Fix problem with blocking during the TLS handshake
+
+  Preferences Dialog
+
+    + Completely new look designed by Calum
+    + Add back the "Allow encrypted connections" preference
+
+  Client
+
+    + Support 24-bit color instead of 8-bit color
+    + Focus the window on startup
+    + Show the security type in the info dialog
+    + Make the applet draw our icon instead of a RealVNC blurb
+
+  Misc
+
+    + Add a session managed client to handle activating the server
+
+Vino 0.9
+========
+
+  Server
+
+    + VNC server based on the same concepts as x0rfbserver, krfb etc.
+    + TLS/SSL support for encrypted communication
+    + Preferences in GConf
+    + User may authorize each connection individually
+    + Uses GTK+, GDK, GObject and glib
+
+  Preferences Dialog
+
+    + GNOME HIG compliant preferences dialog
+
+  Client
+
+    + Java client from RealVNC's distribution
+    + Support for TLS/SSL
+
+
+
+

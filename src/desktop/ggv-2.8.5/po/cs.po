@@ -1,0 +1,1262 @@
+# Czech message catalog for ggv package.
+# Copyright (C) 1999 Free Software Foundation, Inc.
+# Copyright (C) 2004, 2005 Miloslav Trmac <mitr@volny.cz>
+# Original translation by Marek Kriz <mcross@email.cz> (Marek Kříž), 2000.
+# Updated by Stanislav Brabec <utx@penguin.cz>, 2001.
+# Miloslav Trmac <mitr@volny.cz>, 2002, 2003, 2004, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ggv VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-05-29 04:38+0000\n"
+"PO-Revision-Date: 2005-05-29 13:50+0200\n"
+"Last-Translator: Miloslav Trmac <mitr@volny.cz>\n"
+"Language-Team: Czech <cs@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8-bit\n"
+
+#: ../bonobo/GNOME_GGV.server.in.in.h:1
+msgid "GGV PostScript Document Control"
+msgstr "Ovládání postscriptového dokumentu GGV"
+
+#: ../bonobo/GNOME_GGV.server.in.in.h:2
+msgid "GGV PostScript View"
+msgstr "Prohlížeč PostScriptu GGV"
+
+#: ../bonobo/GNOME_GGV.server.in.in.h:3
+msgid "GGV PostScript viewer factory"
+msgstr "Generátor prohlížeče PostScriptu GGV"
+
+#: ../bonobo/ggv-control-ui.xml.h:2
+#, no-c-format
+msgid "15_0%"
+msgstr "15_0%"
+
+#: ../bonobo/ggv-control-ui.xml.h:3
+msgid "1:1"
+msgstr "1:1"
+
+#: ../bonobo/ggv-control-ui.xml.h:5
+#, no-c-format
+msgid "25%"
+msgstr "25%"
+
+#: ../bonobo/ggv-control-ui.xml.h:6
+msgid "Change zoom factor to default"
+msgstr "Změnit faktor zvětšení na implicitní"
+
+#: ../bonobo/ggv-control-ui.xml.h:7
+msgid "Decrease zoom factor"
+msgstr "Zmenšit faktor zvětšení"
+
+# Vmistit is a free-as-in-beer enhancement for the Czech language ;-)
+#: ../bonobo/ggv-control-ui.xml.h:8
+msgid "Fit"
+msgstr "Vmístit"
+
+#: ../bonobo/ggv-control-ui.xml.h:9
+msgid "Fit Width"
+msgstr "Vmístit na šířku"
+
+#: ../bonobo/ggv-control-ui.xml.h:10
+msgid "Fit _Width"
+msgstr "Vmí_stit na šířku"
+
+#: ../bonobo/ggv-control-ui.xml.h:11
+msgid "Fit to Page _Size"
+msgstr "Vmístit _celou stranu"
+
+#: ../bonobo/ggv-control-ui.xml.h:12
+msgid "Fit to Page _Width"
+msgstr "Vmí_stit na šířku"
+
+#: ../bonobo/ggv-control-ui.xml.h:13
+msgid "In"
+msgstr "Zvětšit"
+
+#: ../bonobo/ggv-control-ui.xml.h:14
+msgid "Increase zoom factor"
+msgstr "Zvětšit faktor zvětšení"
+
+#: ../bonobo/ggv-control-ui.xml.h:15
+msgid "Other"
+msgstr "Jiné"
+
+#: ../bonobo/ggv-control-ui.xml.h:16
+msgid "Out"
+msgstr "Zmenšit"
+
+#: ../bonobo/ggv-control-ui.xml.h:17
+msgid "Zoom _In"
+msgstr "Z_většit"
+
+#: ../bonobo/ggv-control-ui.xml.h:18
+msgid "Zoom _Out"
+msgstr "Z_menšit"
+
+#: ../bonobo/ggv-control-ui.xml.h:19
+msgid "Zoom the page to be as wide as the window"
+msgstr "Zvětšit stranu, aby byla tak široká, jako okno"
+
+#: ../bonobo/ggv-control-ui.xml.h:20
+msgid "Zoom the page to fit in the window"
+msgstr "Zvětšit stranu, aby se vešla do okna"
+
+#: ../bonobo/ggv-control-ui.xml.h:22
+#, no-c-format
+msgid "_100%"
+msgstr "_100%"
+
+#: ../bonobo/ggv-control-ui.xml.h:24
+#, no-c-format
+msgid "_200%"
+msgstr "_200%"
+
+#: ../bonobo/ggv-control-ui.xml.h:26
+#, no-c-format
+msgid "_400%"
+msgstr "_400%"
+
+#: ../bonobo/ggv-control-ui.xml.h:28
+#, no-c-format
+msgid "_50%"
+msgstr "_50%"
+
+#: ../bonobo/ggv-control-ui.xml.h:30
+#, no-c-format
+msgid "_75%"
+msgstr "_75%"
+
+#: ../bonobo/ggv-control-ui.xml.h:31
+msgid "_Auto-fit"
+msgstr "_Automaticky vmístit"
+
+#: ../bonobo/ggv-control-ui.xml.h:32
+msgid "_Default Zoom"
+msgstr "_Implicitní zvětšení"
+
+#: ../bonobo/ggv-control-ui.xml.h:33
+msgid "_Fit Window"
+msgstr "Vmístit do _okna"
+
+#: ../bonobo/ggv-control-ui.xml.h:34
+msgid "_No Auto-fit"
+msgstr "_Nevmisťovat automaticky"
+
+#: ../bonobo/ggv-control-ui.xml.h:35
+msgid "_Zoom"
+msgstr "_Zvětšení"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:1 ../src/ggvutils.c:59
+msgid "10x14"
+msgstr "10×14"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:2 ../src/ggvutils.c:49
+msgid "A0"
+msgstr "A0"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:3 ../src/ggvutils.c:50
+msgid "A1"
+msgstr "A1"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:4 ../src/ggvutils.c:51
+msgid "A2"
+msgstr "A2"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:5 ../src/ggvutils.c:52
+msgid "A3"
+msgstr "A3"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:6 ../src/ggvutils.c:53
+msgid "A4"
+msgstr "A4"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:7 ../src/ggvutils.c:54
+msgid "A5"
+msgstr "A5"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:8 ../src/ggvutils.c:55
+msgid "B4"
+msgstr "B4"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:9 ../src/ggvutils.c:56
+msgid "B5"
+msgstr "B5"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:10 ../src/ggvutils.c:42
+msgid "BBox"
+msgstr "BBox"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:11 ../src/ggvutils.c:48
+msgid "Executive"
+msgstr "Executive"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:12
+msgid "First"
+msgstr "První"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:13 ../src/ggvutils.c:57
+msgid "Folio"
+msgstr "Folio"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:14
+msgid "Go to first page"
+msgstr "Jít na první stranu"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:15
+msgid "Go to last page"
+msgstr "Jít na poslední stranu"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:16
+msgid "Go to next page"
+msgstr "Jít na následující stranu"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:17
+msgid "Go to previous page"
+msgstr "Jít na předchozí stranu"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:18
+msgid "Last"
+msgstr "Poslední"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:19 ../src/ggvutils.c:45
+msgid "Ledger"
+msgstr "Ledger"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:20 ../src/ggvutils.c:46
+msgid "Legal"
+msgstr "Legal"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:21 ../src/ggvutils.c:43
+msgid "Letter"
+msgstr "Letter"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:22
+msgid "Next"
+msgstr "Další"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:23
+msgid "Open the preferences dialog"
+msgstr "Otevřít dialog s nastavením"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:24
+msgid "Post_Script Viewer Preferences"
+msgstr "_Nastavení prohlížeče PostScriptu"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:25
+msgid "Prev"
+msgstr "Předchozí"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:26
+msgid "Print"
+msgstr "Tisk"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:27
+msgid "Print marked pages"
+msgstr "Vytisknout označené strany"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:28
+msgid "Print the whole document"
+msgstr "Vytisknout celý dokument"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:29 ../src/ggvutils.c:58
+msgid "Quarto"
+msgstr "Quarto"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:30
+msgid "Save marked pages to a file"
+msgstr "Uložit označené strany do souboru"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:31 ../src/ggvutils.c:47
+msgid "Statement"
+msgstr "Statement"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:32 ../src/ggvutils.c:44
+msgid "Tabloid"
+msgstr "Tabloid"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:33
+msgid "_Document Orientation"
+msgstr "Orientace _dokumentu"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:34
+msgid "_Document Size"
+msgstr "Velikost _dokumentu"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:35 ../src/ggv-ui.xml.h:23
+msgid "_Edit"
+msgstr "_Upravit"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:36 ../src/ggv-ui.xml.h:24
+msgid "_File"
+msgstr "_Soubor"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:37
+msgid "_First page"
+msgstr "P_rvní strana"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:38
+msgid "_Go"
+msgstr "_Jít"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:39
+msgid "_Landscape"
+msgstr "Na_ležato"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:40
+msgid "_Last page"
+msgstr "Po_slední strana"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:41
+msgid "_Next page"
+msgstr "_Následující strana"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:42
+msgid "_Orientation"
+msgstr "_Orientace"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:43
+msgid "_Portrait"
+msgstr "_Nastojato"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:44
+msgid "_Previous page"
+msgstr "_Předchozí strana"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:45
+msgid "_Print document"
+msgstr "_Tisknout dokument"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:46
+msgid "_Print marked pages"
+msgstr "Tisknout označené _strany"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:47
+msgid "_Save marked pages"
+msgstr "_Uložit označené strany"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:48
+msgid "_Seascape"
+msgstr "Na _stranu"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:49
+msgid "_Size"
+msgstr "_Velikost"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:50
+msgid "_Upside down"
+msgstr "_Hlavou dolů"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:51 ../src/ggv-ui.xml.h:30
+msgid "_View"
+msgstr "_Pohled"
+
+#: ../bonobo/ggv-postscript-view.c:874
+#, c-format
+msgid ""
+"Unable to execute print command:\n"
+"%s"
+msgstr ""
+"Nemohu spustit příkaz pro tisk:\n"
+"%s"
+
+#: ../bonobo/ggv-postscript-view.c:931
+msgid ""
+"No pages have been marked.\n"
+"Do you want to save the whole document?"
+msgstr ""
+"Nejsou označeny žádné strany.\n"
+"Chcete uložit celý dokument?"
+
+#: ../bonobo/ggv-postscript-view.c:956
+msgid "Select a file to save pages as"
+msgstr "Vyberte soubor, do kterého uložit strany"
+
+#: ../bonobo/ggv-postscript-view.c:964 ../src/ggv-window.c:330
+msgid "PostScript Documents"
+msgstr "Postscriptové dokumenty"
+
+#: ../bonobo/ggv-postscript-view.c:970 ../src/ggv-window.c:336
+msgid "All Files"
+msgstr "Všechny soubory"
+
+#: ../bonobo/ggv-postscript-view.c:1009
+msgid ""
+"A file with this name already exists.\n"
+"Do you want to overwrite it?"
+msgstr ""
+"Soubor s tímto jménem již existuje.\n"
+"Chcete ho přepsat?"
+
+#: ../bonobo/ggv-postscript-view.c:1050
+msgid ""
+"No pages have been marked.\n"
+"Do you want to print the whole document?"
+msgstr ""
+"Nejsou označeny žádné strany.\n"
+"Chcete vytisknout celý dokument?"
+
+#: ../bonobo/ggv-postscript-view.c:2117
+msgid "GhostScript output"
+msgstr "Výstup GhostScriptu"
+
+#: ../bonobo/ggv-postscript-view.c:2149
+msgid "Document title"
+msgstr "Nadpis dokumentu"
+
+#: ../bonobo/ggv-postscript-view.c:2152
+msgid "GGV control status"
+msgstr "Stav ovládacího prvku GGV"
+
+#: ../bonobo/ggv-postscript-view.c:2155
+msgid "Number of pages"
+msgstr "Počet stran"
+
+#: ../bonobo/ggv-postscript-view.c:2158
+msgid "Page names"
+msgstr "Jména stran"
+
+#: ../bonobo/ggv-postscript-view.c:2161
+msgid "Current page number"
+msgstr "Číslo aktuální strany"
+
+#: ../bonobo/ggv-postscript-view.c:2164
+msgid "Document width"
+msgstr "Šířka dokumentu"
+
+#: ../bonobo/ggv-postscript-view.c:2167
+msgid "Document height"
+msgstr "Výška dokumentu"
+
+#: ../bonobo/ggv-postscript-view.c:2171
+msgid "Document orientation"
+msgstr "Orientace dokumentu"
+
+#: ../bonobo/ggv-postscript-view.c:2174
+msgid "Default orientation"
+msgstr "Implicitní orientace"
+
+#: ../bonobo/ggv-postscript-view.c:2178
+msgid "Default size"
+msgstr "Implicitní velikost"
+
+#: ../bonobo/ggv-postscript-view.c:2183
+msgid "Override document orientation"
+msgstr "Vnutit dokumentu orientaci"
+
+#: ../bonobo/ggv-postscript-view.c:2187
+msgid "Override document size"
+msgstr "Vnutit dokumentu velikost"
+
+#: ../bonobo/ggv-postscript-view.c:2191 ../ggv.schemas.in.h:21
+msgid "Respect EOF comment"
+msgstr "Respektovat komentář EOF"
+
+#: ../bonobo/ggv-postscript-view.c:2195
+msgid "Antialiasing"
+msgstr "Vyhlazování"
+
+#: ../bonobo/ggv-sidebar.c:358
+msgid "Toggle marked state of all pages"
+msgstr "Přepnout stav označení všech stran"
+
+#: ../bonobo/ggv-sidebar.c:359
+msgid ""
+"Toggle marked state of all pages: previously marked pages will be unmarked "
+"and unmarked ones will become marked."
+msgstr ""
+"Přepnout stav označení všech stran: bude zrušeno označení dříve označených "
+"stran a neoznačené strany budou označeny."
+
+#: ../bonobo/ggv-sidebar.c:371
+msgid "Toggle marked state of odd pages"
+msgstr "Přepnout stav označení lichých stran"
+
+#: ../bonobo/ggv-sidebar.c:372
+msgid ""
+"Toggle marked state of odd pages: previously marked odd pages will be "
+"unmarked and unmarked ones will become marked."
+msgstr ""
+"Přepnout stav označení lichých stran: bude zrušeno označení dříve označených "
+"lichých stran a neoznačené strany budou označeny."
+
+#: ../bonobo/ggv-sidebar.c:386
+msgid "Toggle marked state of even pages"
+msgstr "Přepnout stav označení sudých stran"
+
+#: ../bonobo/ggv-sidebar.c:387
+msgid ""
+"Toggle marked state of even pages: previously marked even pages will be "
+"unmarked and unmarked ones will become marked."
+msgstr ""
+"Přepnout stav označení sudých stran: bude zrušeno označení dříve označených "
+"sudých stran a neoznačené strany budou označeny."
+
+#: ../bonobo/ggv-sidebar.c:401
+msgid "Clear marked state of all pages"
+msgstr "Zrušit stav označení všech stran"
+
+#: ../bonobo/ggv-sidebar.c:402
+msgid "Clear marked state of all pages: all pages will be unmarked."
+msgstr "Zrušit stav označení všech stran: bude zrušeno označení všech stran."
+
+#: ../ggv.desktop.in.h:1
+msgid "PostScript Viewer"
+msgstr "Prohlížeč PostScriptu"
+
+#: ../ggv.desktop.in.h:2
+msgid "View PostScript files"
+msgstr "ProhlížetPostScriptové soubory"
+
+#: ../ggv.schemas.in.h:1
+msgid "Antialiased rendering"
+msgstr "Vyhlazované vykreslování"
+
+#: ../ggv.schemas.in.h:2
+msgid "Antialiasing arguments"
+msgstr "Argumenty vyhlazování"
+
+#: ../ggv.schemas.in.h:3
+msgid "Autojump"
+msgstr "Automaticky skákat"
+
+#: ../ggv.schemas.in.h:4
+msgid "Command line arguments for antialiasing."
+msgstr "Argumenty příkazového řádku pro vyhlazování."
+
+#: ../ggv.schemas.in.h:5
+msgid "Command line used to execute the PostScript interpreter."
+msgstr "Příkazový řádek používaný pro spuštění interpretu PostScriptu."
+
+#: ../ggv.schemas.in.h:6
+msgid "Coordinate units"
+msgstr "Souřadnicová jednotka"
+
+#: ../ggv.schemas.in.h:7
+msgid "Default document orientation"
+msgstr "Implicitní orientace dokumentu"
+
+#: ../ggv.schemas.in.h:8
+msgid "Default page size"
+msgstr "Implicitní velikost strany"
+
+#: ../ggv.schemas.in.h:9
+msgid "Default zoom factor"
+msgstr "Implicitní faktor zvětšení"
+
+#: ../ggv.schemas.in.h:10
+msgid ""
+"If true, the orientation specified by the document will be overriden with "
+"the default orientation."
+msgstr ""
+"Je-li true, bude orientace určená dokumentem přepsána implicitní orientací."
+
+#: ../ggv.schemas.in.h:11
+msgid "Override document specified orientation"
+msgstr "Vnutit orientaci určenou dokumentem"
+
+#: ../ggv.schemas.in.h:12
+msgid "Override document specified page size"
+msgstr "Vnutit velikost určenou dokumentem"
+
+#: ../ggv.schemas.in.h:13
+msgid "PDF to DSC conversion command"
+msgstr "Příkaz pro konverzi PDF do DSC"
+
+#: ../ggv.schemas.in.h:14
+msgid "PDF to PS conversion command"
+msgstr "Příkaz pro konverzi PDF do PS"
+
+#: ../ggv.schemas.in.h:15
+msgid "Page flip"
+msgstr "Přepínání stránek"
+
+#: ../ggv.schemas.in.h:16
+msgid "Panel on right-hand side"
+msgstr "Panel na pravé straně"
+
+#: ../ggv.schemas.in.h:17
+msgid "Percentage of the viewable area to move when scrolling."
+msgstr "Procenta viditelné oblasti, kterou posunout při posunu."
+
+#: ../ggv.schemas.in.h:18
+msgid "Percentage of the viewable area to scroll"
+msgstr "Procenta viditelné oblasti, kterou posunout"
+
+#: ../ggv.schemas.in.h:19
+msgid "PostScript interpreter command"
+msgstr "Příkaz interpretu PostScriptu"
+
+#: ../ggv.schemas.in.h:20
+msgid "Printing command"
+msgstr "Příkaz tisku"
+
+#: ../ggv.schemas.in.h:22
+msgid "Save window geometry"
+msgstr "Ukládat geometrii okna"
+
+#: ../ggv.schemas.in.h:23
+msgid "Show menubar"
+msgstr "Zobrazovat menu"
+
+#: ../ggv.schemas.in.h:24
+msgid "Show previous visible area when scrolling"
+msgstr "Zobrazovat poslední viditelnou oblast při posunu"
+
+#: ../ggv.schemas.in.h:25
+msgid "Show side panel"
+msgstr "Zobrazovat boční panel"
+
+#: ../ggv.schemas.in.h:26
+msgid "Show statusbar"
+msgstr "Zobrazovat stavovou lištu"
+
+#: ../ggv.schemas.in.h:27
+msgid "Show toolbar"
+msgstr "Zobrazovat lištu nástrojů"
+
+#: ../ggv.schemas.in.h:28
+msgid "The command line used to convert PDF files to PostScript."
+msgstr "Příkaz používaný pro konverzi souborů PDF do PostScriptu."
+
+#: ../ggv.schemas.in.h:29
+msgid "The command line used to create PostScript DSC files from PDF files."
+msgstr "Příkaz používaný pro vytvoření souborů PostScript DSC ze souborů PDF."
+
+#: ../ggv.schemas.in.h:30
+msgid "The command used to unpack files compressed with bzip2."
+msgstr "Příkaz používaný pro rozbalení souborů komprimovaných bzip2."
+
+#: ../ggv.schemas.in.h:31
+msgid "The command used to unpack files compressed with gzip."
+msgstr "Příkaz používaný pro rozbalení souborů komprimovaných gzip."
+
+#: ../ggv.schemas.in.h:32
+msgid ""
+"The default page size to use when no page size is specified by the document "
+"or when the user wishes to override the size specified in the document."
+msgstr ""
+"Implicitní velikost stránky, kterou požívat, když dokumentem není velikost "
+"stránky určena nebo si uživatel přeje přepsat velikost určenou v dokumentu."
+
+#: ../ggv.schemas.in.h:33
+msgid ""
+"The default zoom factor for the document. The value should belong to the "
+"interval [0.05, 30.0]."
+msgstr ""
+"Implicitní faktor zvětšení dokumentu. Hodnota by měla být v intervalu [0.05, "
+"30.0]."
+
+#: ../ggv.schemas.in.h:34
+msgid "The height of the viewer's window."
+msgstr "Výška okna prohlížeče."
+
+#: ../ggv.schemas.in.h:35
+msgid ""
+"The orientation to use when the document defines no orientation or when the "
+"user wishes to override the document specified orientation."
+msgstr ""
+"Orientace, kterou použít, pokud dokument orientaci neurčuje nebo pokud si "
+"uživatel přeje přepsat orientaci určenou v dokumentu."
+
+#: ../ggv.schemas.in.h:36
+msgid "The shell command used to print files."
+msgstr "Příkaz shellu používaný pro tisk souborů."
+
+#: ../ggv.schemas.in.h:37
+msgid "The width of the viewer's window."
+msgstr "Šířka okna prohlížeče."
+
+#: ../ggv.schemas.in.h:38
+msgid "Toolbar style"
+msgstr "Styl lišty nástrojů"
+
+#: ../ggv.schemas.in.h:39
+msgid "Unbzip2 command"
+msgstr "Příkaz unbzip2"
+
+#: ../ggv.schemas.in.h:40
+msgid "Ungzip command"
+msgstr "Příkaz ungzip"
+
+#: ../ggv.schemas.in.h:41
+msgid "Units for the coordinate display."
+msgstr "Jednotky pro zobrazování souřadnic."
+
+#: ../ggv.schemas.in.h:42
+msgid "Viewer window height"
+msgstr "Výška okna prohlížeče"
+
+#: ../ggv.schemas.in.h:43
+msgid "Viewer window width"
+msgstr "Šířka okna prohlížeče"
+
+#: ../ggv.schemas.in.h:44
+msgid "Watch document for changes"
+msgstr "Sledovat změny dokumentu"
+
+#: ../ggv.schemas.in.h:45
+msgid ""
+"Whether GGV should automatically flip pages when you scroll to the edge."
+msgstr "Jestli má GGV automaticky přepínat stránky, když se posunete k okraji."
+
+#: ../ggv.schemas.in.h:46
+msgid ""
+"Whether the PostScript display widget should poll the viewed file for "
+"changes and reload it if it changes."
+msgstr ""
+"Jestli má widget zobrazování PostScriptu kontrolovat změny zobrazovaného "
+"souboru a znovu jej načíst, pokud se změní."
+
+#: ../ggv.schemas.in.h:47
+msgid ""
+"Whether the PostScript display widget should use its default page size "
+"instead of the one specified in the document."
+msgstr ""
+"Jestli má widget zobrazování PostScriptu používat svou implicitní velikost "
+"stránky místo velikosti určené v dokumentu."
+
+#: ../ggv.schemas.in.h:48
+msgid ""
+"Whether the PostScript display widget will respect the End Of File comment. "
+"If true, the widget will only parse the document until EOF comment."
+msgstr ""
+"Jestli bude widget zobrazování PostScriptu respektovat poznámku Konec "
+"souboru. Je-li true, bude widget dokument zpracovávat jen do poznámky EOF."
+
+#: ../ggv.schemas.in.h:49
+msgid ""
+"Whether the control should jump to next page when using keyboard to scroll."
+msgstr "Jestli má ovládací prvek skočit na další stranu při posunováním myši."
+
+#: ../ggv.schemas.in.h:50
+msgid "Whether the document should be rendered in an antialiased mode."
+msgstr "Jestli má být dokument vykreslován v režimu vyhlazování."
+
+#: ../ggv.schemas.in.h:51
+msgid "Whether the menubar should be visible by default."
+msgstr "Jestli má být implicitně viditelné menu."
+
+#: ../ggv.schemas.in.h:52
+msgid "Whether the side panel should appear on the right of the display area."
+msgstr "Jestli se má boční panel objevit napravo od oblasti zobrazování."
+
+#: ../ggv.schemas.in.h:53
+msgid "Whether the side panel should be visible by default."
+msgstr "Jestli má být implicitně viditelný boční panel."
+
+#: ../ggv.schemas.in.h:54
+msgid "Whether the statusbar should be visible by default."
+msgstr "Jestli má být implicitně viditelná stavová lišta."
+
+#: ../ggv.schemas.in.h:55
+msgid ""
+"Whether the toolbar buttons show icons, text, both or use the GNOME-wide "
+"default."
+msgstr ""
+"Jestli tlačítka lišty nástrojů zobrazují ikony, text, obojí nebo používají "
+"implicitní nastavení GNOME."
+
+#: ../ggv.schemas.in.h:56
+msgid "Whether the toolbar should be visible by default."
+msgstr "Jestli má být implicitně viditelná lišta nástrojů."
+
+#: ../ggv.schemas.in.h:57
+msgid ""
+"Whether the user wants to see a rectangle outlining the previously visible "
+"area when scrolling."
+msgstr ""
+"Jestli uživatel chce při posouvání vidět obdélník vyznačující dříve "
+"viditelnou oblast."
+
+#: ../ggv.schemas.in.h:58
+msgid "Whether the viewer should save and restore the window geometry."
+msgstr "Jestli má prohlížeč ukládat a obnovovat geometrii okna."
+
+#: ../src/ggv-prefs-ui.c:541
+msgid "GGV Preferences"
+msgstr "Nastavení GGV"
+
+#. zoom choice menu
+#: ../src/ggv-prefs-ui.c:547
+msgid "Default _Zoom:"
+msgstr "_Implicitní zvětšení:"
+
+#. auto-fit choice menu
+#: ../src/ggv-prefs-ui.c:575
+msgid "A_uto-fit mode:"
+msgstr "Režim _automatického vmístění:"
+
+#. units choice menu
+#: ../src/ggv-prefs-ui.c:600
+msgid "Coordinate _units:"
+msgstr "_Jednotka souřadnic:"
+
+#. size choice menu
+#: ../src/ggv-prefs-ui.c:624
+msgid "_Fallback page size:"
+msgstr "Implicitní velikost _strany:"
+
+#: ../src/ggv-prefs-ui.c:647
+msgid "Override _document size"
+msgstr "Vnutit _dokumentu velikost"
+
+#. orientation choice menu
+#: ../src/ggv-prefs-ui.c:656
+msgid "Fallback _media orientation:"
+msgstr "Implicitní orientace _média:"
+
+#: ../src/ggv-prefs-ui.c:680
+msgid "O_verride document orientation"
+msgstr "Vnutit dokumentu _orientaci"
+
+#. antialiasing
+#: ../src/ggv-prefs-ui.c:689
+msgid "A_ntialiasing"
+msgstr "_Vyhlazování"
+
+#: ../src/ggv-prefs-ui.c:700
+msgid "_Respect EOF comments"
+msgstr "_Respektovat komentář EOF"
+
+#. watch file
+#: ../src/ggv-prefs-ui.c:709
+msgid "_Watch file"
+msgstr "_Sledovat soubor"
+
+#: ../src/ggv-prefs-ui.c:718
+msgid "Document"
+msgstr "Dokument"
+
+#. show side panel
+#: ../src/ggv-prefs-ui.c:727
+msgid "_Show side panel"
+msgstr "Zobrazovat _boční panel"
+
+#: ../src/ggv-prefs-ui.c:738
+msgid "_Put side panel on the right-hand side"
+msgstr "Dát boční panel na _pravou stranu"
+
+#. show menubar
+#: ../src/ggv-prefs-ui.c:747
+msgid "Show _menubar"
+msgstr "Zobrazovat _menu"
+
+#. show toolbar
+#: ../src/ggv-prefs-ui.c:756
+msgid "Show _toolbar"
+msgstr "Zobrazovat lištu _nástrojů"
+
+#. show statusbar
+#: ../src/ggv-prefs-ui.c:766
+msgid "Show statusba_r"
+msgstr "Zobrazovat _stavovou lištu"
+
+#. save geometry
+#: ../src/ggv-prefs-ui.c:776
+msgid "Save _geometry"
+msgstr "Ukládat _geometrii"
+
+#: ../src/ggv-prefs-ui.c:785
+msgid "Layout"
+msgstr "Rozložení"
+
+#: ../src/ggv-prefs-ui.c:796
+msgid "_Jump to beginning of page"
+msgstr "Automaticky _skočit na začátek strany"
+
+#: ../src/ggv-prefs-ui.c:805
+msgid "Automatically _flip pages"
+msgstr "Automaticky _obracet strany"
+
+#: ../src/ggv-prefs-ui.c:816
+msgid "Outline _last visible part when scrolling"
+msgstr "Při posunu orámovat _poslední viditelnou oblast"
+
+#: ../src/ggv-prefs-ui.c:827
+msgid "Amount of _visible area to scroll"
+msgstr "Část _viditelné oblasti, kterou posunout"
+
+#: ../src/ggv-prefs-ui.c:840
+msgid "Navigation"
+msgstr "Navigace"
+
+#. interpreter
+#: ../src/ggv-prefs-ui.c:849
+msgid "_Interpreter:"
+msgstr "_Interpret:"
+
+#. antialiasing
+#: ../src/ggv-prefs-ui.c:869
+msgid "A_ntialiasing:"
+msgstr "_Vyhlazování:"
+
+#. PDF->DSC command
+#: ../src/ggv-prefs-ui.c:889
+msgid "Convert _PDF to DSC file:"
+msgstr "Převést PDF do souboru _DSC:"
+
+#. scan PDF command
+#: ../src/ggv-prefs-ui.c:913
+msgid "Convert _PDF to PS:"
+msgstr "Převést _PDF do PS:"
+
+#. unzip command: gzip
+#: ../src/ggv-prefs-ui.c:937
+msgid "_Gzip:"
+msgstr "_Gzip:"
+
+#. unzip command: bzip2
+#: ../src/ggv-prefs-ui.c:957
+msgid "_Bzip2:"
+msgstr "_Bzip2:"
+
+#: ../src/ggv-prefs-ui.c:976
+msgid "Ghostscript"
+msgstr "Ghostscript"
+
+#. print command
+#: ../src/ggv-prefs-ui.c:985
+msgid "_Print command:"
+msgstr "Příkaz _tisku:"
+
+#: ../src/ggv-prefs-ui.c:1003
+msgid "Printing"
+msgstr "Tisk"
+
+#: ../src/ggv-ui.xml.h:1
+msgid "About this application"
+msgstr "O této aplikaci"
+
+#: ../src/ggv-ui.xml.h:2
+msgid "Cancel"
+msgstr "Zrušit"
+
+#: ../src/ggv-ui.xml.h:3
+msgid "Close this window"
+msgstr "Zavřít toto okno"
+
+#: ../src/ggv-ui.xml.h:4
+msgid "Help for this application"
+msgstr "Nápověda k této aplikaci"
+
+#: ../src/ggv-ui.xml.h:5
+msgid "Open"
+msgstr "Otevřít"
+
+#: ../src/ggv-ui.xml.h:6
+msgid "Open a new PostScript document"
+msgstr "Otevřít nový postscriptový dokument"
+
+#: ../src/ggv-ui.xml.h:7
+msgid "Open in new window"
+msgstr "Otevřít v novém okně"
+
+#: ../src/ggv-ui.xml.h:8
+msgid "Open in this window"
+msgstr "Otevřít v tomto okně"
+
+#: ../src/ggv-ui.xml.h:9
+msgid "Reload"
+msgstr "Obnovit"
+
+#: ../src/ggv-ui.xml.h:10
+msgid "Reload current document"
+msgstr "Znovu načíst aktuální dokument"
+
+#: ../src/ggv-ui.xml.h:11
+msgid "Show Side_bar"
+msgstr "Zobrazovat boční panel"
+
+#: ../src/ggv-ui.xml.h:12
+msgid "Show _Menus"
+msgstr "Zobrazovat _menu"
+
+#: ../src/ggv-ui.xml.h:13
+msgid "Show _Statusbar"
+msgstr "Zobrazovat _stavovou lištu"
+
+#: ../src/ggv-ui.xml.h:14
+msgid "Show _Toolbar"
+msgstr "Zobrazovat lištu _nástrojů"
+
+#: ../src/ggv-ui.xml.h:15
+msgid "Show/hide the menus"
+msgstr "Zobrazit/skrýt menu"
+
+#: ../src/ggv-ui.xml.h:16
+msgid "Show/hide the sidebar"
+msgstr "Zobrazit/skrýt boční panel"
+
+#: ../src/ggv-ui.xml.h:17
+msgid "Show/hide the statusbar"
+msgstr "Zobrazit/skrýt stavovou lištu"
+
+#: ../src/ggv-ui.xml.h:18
+msgid "Show/hide the toolbar"
+msgstr "Zobrazit/skrýt lištu nástrojů"
+
+#: ../src/ggv-ui.xml.h:19
+msgid "Toggle fullscreen mode"
+msgstr "Přepnout režim přes celou obrazovku"
+
+#: ../src/ggv-ui.xml.h:20
+msgid "_About"
+msgstr "O _aplikaci"
+
+#: ../src/ggv-ui.xml.h:21
+msgid "_Close"
+msgstr "_Zavřít"
+
+#: ../src/ggv-ui.xml.h:22
+msgid "_Contents"
+msgstr "_Obsah"
+
+#: ../src/ggv-ui.xml.h:25
+msgid "_Full Screen"
+msgstr "_Celá obrazovka"
+
+#: ../src/ggv-ui.xml.h:26
+msgid "_Help"
+msgstr "_Nápověda"
+
+#: ../src/ggv-ui.xml.h:27
+msgid "_Layout"
+msgstr "_Rozložení"
+
+#: ../src/ggv-ui.xml.h:28
+msgid "_Open"
+msgstr "_Otevřít"
+
+#: ../src/ggv-ui.xml.h:29
+msgid "_Reload"
+msgstr "Zno_vu načíst"
+
+#: ../src/ggv-window.c:267 ../src/ggv-window.c:376 ../src/ggv-window.c:607
+#: ../src/ggv-window.c:647 ../src/ggv-window.c:956
+#, c-format
+msgid ""
+"Unable to load file:\n"
+"%s"
+msgstr ""
+"Nelze načíst soubor:\n"
+"%s."
+
+#: ../src/ggv-window.c:303 ../src/ggv-window.c:1042
+msgid "GGV: no document loaded"
+msgstr "GGV: nenačten žádný dokument"
+
+#: ../src/ggv-window.c:319
+msgid "Select a PostScript document"
+msgstr "Vyberte postscriptový dokument"
+
+#: ../src/ggv-window.c:411
+#, c-format
+msgid ""
+"Unable to reload file:\n"
+"%s"
+msgstr ""
+"Nemohu obnovit soubor:\n"
+"%s"
+
+#: ../src/ggv-window.c:522
+msgid "Jaka Mocnik (current maintainer)"
+msgstr "Jaka Mocnik (momentální správce)"
+
+#: ../src/ggv-window.c:532
+msgid "And many more..."
+msgstr "A mnoho dalších..."
+
+#: ../src/ggv-window.c:539
+msgid "translator-credits"
+msgstr ""
+"Marek Kříž <mcross@email.cz>\n"
+"Stanislav Brabec <utx@penguin.cz>\n"
+"Miloslav Trmač <mitr@volny.cz>"
+
+#: ../src/ggv-window.c:553
+msgid "Gnome Ghostview"
+msgstr "Gnome Ghostview"
+
+#: ../src/ggv-window.c:556
+msgid "The GNOME PostScript document previewer"
+msgstr "GNOME prohlížeč postscriptového dokumentu"
+
+#: ../src/ggv-window.c:985
+msgid "Open recent files"
+msgstr "Otevřít nedávné soubory"
+
+#: ../src/ggv-window.c:1085
+msgid "Open a file."
+msgstr "Otevřít soubor."
+
+#: ../src/ggv-window.c:1237
+msgid " - GGV"
+msgstr " - GGV"
+
+#: ../src/ggv-window.c:1328
+#, c-format
+msgid ""
+"Unable to reload file after it changed:\n"
+"%s"
+msgstr ""
+"Nemohu obnovit změněný soubor:\n"
+"%s"
+
+#: ../src/ggvutils.c:71
+msgid "Portrait"
+msgstr "Nastojato"
+
+#: ../src/ggvutils.c:72
+msgid "Landscape"
+msgstr "Naležato"
+
+#: ../src/ggvutils.c:73
+msgid "Upside Down"
+msgstr "Hlavou dolů"
+
+#: ../src/ggvutils.c:74
+msgid "Seascape"
+msgstr "Na stranu"
+
+#: ../src/ggvutils.c:82
+msgid "inch"
+msgstr "palec"
+
+#: ../src/ggvutils.c:83
+msgid "mm"
+msgstr "mm"
+
+#: ../src/ggvutils.c:84
+msgid "cm"
+msgstr "cm"
+
+#: ../src/ggvutils.c:85
+msgid "point"
+msgstr "bod"
+
+#: ../src/ggvutils.c:107
+msgid "None"
+msgstr "Žádný"
+
+#: ../src/ggvutils.c:107
+msgid "Fit to page width"
+msgstr "Vmístit na šířku"
+
+#: ../src/ggvutils.c:107
+msgid "Fit to page size"
+msgstr "Vmístit celou stranu"
+
+#: ../src/ggvutils.c:317
+#, c-format
+msgid "Unable to load ggv stock icon '%s'\n"
+msgstr "Nelze načíst standardní ikonu ggv '%s'\n"
+
+#: ../src/gtkgs.c:379
+msgid "No document loaded."
+msgstr "Nenačten žádný dokument."
+
+#: ../src/gtkgs.c:492
+msgid "File is not a valid PostScript document."
+msgstr "Soubor není platný postscriptový dokument."
+
+#: ../src/gtkgs.c:1019
+msgid "Broken pipe."
+msgstr "Přerušena roura."
+
+#: ../src/gtkgs.c:1208
+msgid "Interpreter failed."
+msgstr "Interpret selhal."
+
+#. report error
+#: ../src/gtkgs.c:1312
+#, c-format
+msgid "Error while decompressing file %s:\n"
+msgstr "Chyba při rozbalování souboru %s:\n"
+
+#: ../src/gtkgs.c:1418
+#, c-format
+msgid "Error while converting pdf file %s:\n"
+msgstr "Chyba při konverzi pdf souboru %s:\n"
+
+#: ../src/gtkgs.c:1744
+#, c-format
+msgid "Cannot open file %s.\n"
+msgstr "Nemohu otevřít soubor %s.\n"
+
+#: ../src/gtkgs.c:1746
+msgid "File is not readable."
+msgstr "Soubor nelze číst."
+
+#: ../src/gtkgs.c:1765
+#, c-format
+msgid "Error while scanning file %s\n"
+msgstr "Chyba při prohledávání souboru %s\n"
+
+#: ../src/gtkgs.c:1768
+msgid "The file is not a PostScript document."
+msgstr "Soubor není postscriptový dokument."
+
+#: ../src/gtkgs.c:1800
+msgid "Document loaded."
+msgstr "Dokument načten."
+
+#: ../src/main.c:75
+#, c-format
+msgid "Invalid geometry string \"%s\"\n"
+msgstr "Neplatný řetězec geometrie \"%s\"\n"
+
+#: ../src/main.c:189
+msgid "Specify the number of empty windows to open."
+msgstr "Určí počet otevřených prázdných oken."
+
+#: ../src/main.c:190
+msgid "Number of empty windows"
+msgstr "Počet prázdných oken"
+
+#: ../src/main.c:192
+msgid "X geometry specification (see \"X\" man page)."
+msgstr "Specifikace geometrie X (viz manuálová stránka \"X\")."
+
+#: ../src/main.c:193
+msgid "GEOMETRY"
+msgstr "GEOMETRIE"
+
+#: ../src/main.c:232
+#, c-format
+msgid "Failed to initialize GConf subsystem: %s"
+msgstr "Nemohu inicializovat subsystém GConf: %s"
+
+#: ../src/main.c:238
+msgid "Failed to initialize Bonobo!\n"
+msgstr "Nemohu inicializovat Bonobo!\n"
+
+#~ msgid "_Use GNOME defaults"
+#~ msgstr "_Použít nastavení GNOME"
+
+#~ msgid "Show _both icons and text"
+#~ msgstr "_Zobrazovat ikony i text"
+
+#~ msgid "Show only _icons"
+#~ msgstr "Zobrazovat jen _ikony"
+
+#~ msgid "Show only t_ext"
+#~ msgstr "Zobrazovat jen _text"
+
+#~ msgid "A Ghostscript frontend to visualize PostScript files"
+#~ msgstr ""
+#~ "Uživatelské rozhraní Ghostscriptu na prohlížení postscriptových souborů"
+
+#~ msgid "Close"
+#~ msgstr "Zavřít"
+
+#~ msgid "Exit the program"
+#~ msgstr "Ukončit program"
+
+#~ msgid "New _window"
+#~ msgstr "_Nové okno"
+
+#~ msgid "New window"
+#~ msgstr "Nové okno"

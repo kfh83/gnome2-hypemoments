@@ -1,0 +1,4622 @@
+# translation of gnomemeeting.gnome-2-6.bs.po to 
+# Translation of gnomemeeting.gnome-2-6.bs.po to
+# Translation of gnomemeeting to Bosnian
+# Copyright (C) Bosnian team
+# Kemal Šanjta <gomez@lugzdk.ba>, 2004
+msgid ""
+msgstr ""
+"Project-Id-Version: gnomemeeting.gnome-2-6.bs\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-03-07 11:39+0100\n"
+"PO-Revision-Date: 2004-09-11 15:39+0200\n"
+"Last-Translator: Kemal Šanjta <gomez@lugzdk.ba>\n"
+"Language-Team:  <lokal@linux.org.ba>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.0\n"
+
+#. Add the window icon and title
+#: gnomemeeting.desktop.in.h:1 src/main_window.cpp:3717
+#: src/main_window.cpp:3909
+msgid "GnomeMeeting"
+msgstr "GnomeMeeting"
+
+#: gnomemeeting.desktop.in.h:2
+msgid "Talk to people over the Internet"
+msgstr "Razgovarajte s ljudima preko Interneta"
+
+#: gnomemeeting.desktop.in.h:3
+msgid "Videoconferencing"
+msgstr "Video savjetovanje"
+
+#: gnomemeeting.schemas.in.in.h:1
+msgid "1: 56Kbps, 2: ISDN, 3:DSL, 4: LAN, 5: Custom"
+msgstr "1: 56Kbps, 2: ISDN, 3:DSL, 4: LAN, 5: Korisničko"
+
+#: gnomemeeting.schemas.in.in.h:2
+msgid "Address of public IP detector"
+msgstr "Adresa javnog IP detektora"
+
+#: gnomemeeting.schemas.in.in.h:3
+msgid "Always forward calls to the given host"
+msgstr "Uvijek preusmjeri pozive na zadani server"
+
+#: gnomemeeting.schemas.in.in.h:4
+msgid "Audio input device"
+msgstr "Audio dolazeći uređaj"
+
+#: gnomemeeting.schemas.in.in.h:5
+msgid "Audio output device"
+msgstr "Audio izlazni uređaj"
+
+#: gnomemeeting.schemas.in.in.h:6
+msgid "Audio plugin"
+msgstr "Audio dodatak"
+
+#: gnomemeeting.schemas.in.in.h:7
+msgid "Automatic echo cancellation"
+msgstr "Automatsko otkazivanje jeke"
+
+#: gnomemeeting.schemas.in.in.h:8 src/pref_window.cpp:716
+msgid "Automatically clear the text chat at the end of calls"
+msgstr "Automatski očisti brbljanje na kraju poziva"
+
+#: gnomemeeting.schemas.in.in.h:9 src/pref_window.cpp:784
+msgid ""
+"Automatically reject or forward incoming calls if no answer is given after "
+"the specified amount of time (in seconds)"
+msgstr ""
+"Automatski odbacuje ili prosljeđuje dolazne pozive, ukoliko nema  odgovora "
+"nakon određenog vremena (u sekundama). "
+
+#: gnomemeeting.schemas.in.in.h:10
+msgid ""
+"Automatically switch to fullscreen for images displayed in the main GUI at "
+"the beginning of the call"
+msgstr ""
+"Automatski prebaci u puni ekran za slike prikazane na glavnom grafičkom "
+"korisničkom okruženju na početku poziva."
+
+#: gnomemeeting.schemas.in.in.h:11
+msgid "Change the control panel section"
+msgstr "Promjeni dio kontrolnog panela."
+
+#: gnomemeeting.schemas.in.in.h:12
+msgid ""
+"Change the control panel section (4 means that the control panel is off)"
+msgstr ""
+"Promjeni dio kontrolnog panela. (4 znači da je kontrolni panel isključen)"
+
+#: gnomemeeting.schemas.in.in.h:13
+msgid ""
+"Choose the number of blocks (that have not changed) transmitted with each "
+"frame. These blocks fill in the background"
+msgstr ""
+"Odaberite broj blokova (koji se nisu promjenili) koji će biti odaslani sa "
+"svakim novim okvirom. Ovi blokovi ispunjavaju pozadinu."
+
+#: gnomemeeting.schemas.in.in.h:14
+msgid "Clear inactive calls"
+msgstr "Brisanje neaktivnih poziva"
+
+#: gnomemeeting.schemas.in.in.h:15 src/addressbook_window.cpp:974
+msgid "Comment"
+msgstr "Komentar"
+
+#: gnomemeeting.schemas.in.in.h:16
+msgid ""
+"Connection will be established in Fast Start mode. Fast Start is a new way "
+"to start calls faster that was introduced in H.323v2. It is not supported by "
+"Netmeeting and using both Fast Start and H.245 Tunnelling can crash some "
+"versions of Netmeeting"
+msgstr ""
+"Veza će biti ostvarena u Fast Start načinu rada. Fast Start je novi brži "
+"način za ostvarivanje poziva nego što je predstavljeno u H.323v2. On nije "
+"podržan od strane Netmeetinga i koristeći zajedno Fast Start i H.245 "
+"tuneliranje može srušiti neke verzije Netmeetinga."
+
+#: gnomemeeting.schemas.in.in.h:17
+msgid "Country code"
+msgstr "Kod zemlje"
+
+#: gnomemeeting.schemas.in.in.h:18
+msgid "DTMF sending"
+msgstr "DTMF slanje"
+
+#: gnomemeeting.schemas.in.in.h:19
+msgid "Display a popup window when receiving a call"
+msgstr "Prikaži pop up prozor prilikom primanja poziva"
+
+#: gnomemeeting.schemas.in.in.h:20
+msgid "E-mail address"
+msgstr "Adresom e-pošte"
+
+#: gnomemeeting.schemas.in.in.h:21
+msgid "Enable 'Fast Start'"
+msgstr "Omogući 'Fast Start'"
+
+#: gnomemeeting.schemas.in.in.h:22
+msgid "Enable H.245 tunnelling"
+msgstr "Omogući H.245 _tuneliranje"
+
+#: gnomemeeting.schemas.in.in.h:23
+msgid "Enable IP checking"
+msgstr "Omogući IP provjeru"
+
+#: gnomemeeting.schemas.in.in.h:24
+msgid "Enable IP translation"
+msgstr "Omogući IP prevođenje"
+
+#: gnomemeeting.schemas.in.in.h:25
+msgid "Enable STUN Support"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:26
+msgid "Enable bilinear filtering on displayed video"
+msgstr "Omogući bilinearno filtriranje prikazanog videa"
+
+#: gnomemeeting.schemas.in.in.h:27
+msgid "Enable early H.245"
+msgstr "Omogući rani H.245"
+
+#: gnomemeeting.schemas.in.in.h:28
+msgid ""
+"Enable or disable bilinear interpolation when rendering video images (this "
+"has no effect in fullscreen mode)"
+msgstr ""
+"Uključi ili isključi bilinearnu interpolaciju kod prikaza video slika (ovo "
+"nema efekta u načinu prikaza preko cijelog ekrana)."
+
+#: gnomemeeting.schemas.in.in.h:29
+msgid "Enable registering"
+msgstr "Omogući registrovanje"
+
+#: gnomemeeting.schemas.in.in.h:30
+msgid "Enable silence detection"
+msgstr "Omogući otkrivanje tišine"
+
+#: gnomemeeting.schemas.in.in.h:31
+msgid "Enable video reception"
+msgstr "Omogući video prijem"
+
+#: gnomemeeting.schemas.in.in.h:32
+msgid "Enable video transmission"
+msgstr "Omogući video prijenos"
+
+#: gnomemeeting.schemas.in.in.h:33
+msgid "Enter a comment about yourself for the user directory"
+msgstr "Unesite bilješku o sebi za imenik korisnika."
+
+#: gnomemeeting.schemas.in.in.h:34
+msgid ""
+"Enter a valid URL to connect to a web application that outputs the public IP "
+"of your host"
+msgstr ""
+"Upišite ispravan URL za spajanje na web program koji ispisuje javnu IP "
+"adresu vašeg računara."
+
+#: gnomemeeting.schemas.in.in.h:35
+msgid ""
+"Enter the public IP of your NAT/PAT router if you want to use IP "
+"translation. If you are registered to ils.seconix.com, GnomeMeeting will "
+"automatically fetch the public IP using the ILS service"
+msgstr ""
+"Unesite javni IP vašeg NAT/PAT rutera ako želite koristiti prevođenje IP "
+"adresa. Ako ste registrovani na ils.seconix.com, GnomeMeeting će automatski "
+"dobaviti javnu IP adresu koristeći ILS servis."
+
+#: gnomemeeting.schemas.in.in.h:36 src/pref_window.cpp:663
+msgid "Enter your e-mail address"
+msgstr "Upišite vašu adresu e-pošte."
+
+#: gnomemeeting.schemas.in.in.h:37 src/pref_window.cpp:649
+msgid "Enter your first name"
+msgstr "Upišite svoje ime"
+
+#: gnomemeeting.schemas.in.in.h:38
+msgid "Enter your last name"
+msgstr "Upišite svoje prezime"
+
+#: gnomemeeting.schemas.in.in.h:39
+msgid "Enter your location (country or city) for the user directory"
+msgstr "Upišite vašu lokaciju (zemlja ili grad) za imenik korisnika"
+
+#: gnomemeeting.schemas.in.in.h:40
+msgid "First name"
+msgstr "Ime"
+
+#: gnomemeeting.schemas.in.in.h:41
+msgid "Forward calls to host"
+msgstr "Proslijedi pozive prema računaru"
+
+#: gnomemeeting.schemas.in.in.h:42
+msgid "Forward calls to the given host if busy"
+msgstr "Proslijedi pozive prema danom računaru ako je linija zauzeta"
+
+#: gnomemeeting.schemas.in.in.h:43
+msgid "Forward calls to the given host if no answer"
+msgstr "Proslijedi pozive danom računaru ako nema odgovora"
+
+#: gnomemeeting.schemas.in.in.h:44 src/pref_window.cpp:986
+msgid "Gatekeeper ID"
+msgstr "Gatekeeper ID"
+
+#: gnomemeeting.schemas.in.in.h:45
+msgid "Gatekeeper alias"
+msgstr "Gatekeeper alias"
+
+#: gnomemeeting.schemas.in.in.h:46
+msgid "Gatekeeper alias as primary alias"
+msgstr "Gatekeeper alias kao glavni alias"
+
+#: gnomemeeting.schemas.in.in.h:47 src/pref_window.cpp:985
+msgid "Gatekeeper host"
+msgstr "Gatekeeper računar"
+
+#: gnomemeeting.schemas.in.in.h:48
+msgid "Gatekeeper password"
+msgstr "Gatekeeper šifra"
+
+#: gnomemeeting.schemas.in.in.h:49
+msgid "Gateway/proxy host"
+msgstr "Gateway/proxy računar"
+
+#: gnomemeeting.schemas.in.in.h:50 src/pref_window.cpp:701
+msgid ""
+"If enabled, GnomeMeeting will start hidden provided that the notification "
+"area is present in the GNOME panel"
+msgstr ""
+"Ako je uključeno, GnomeMeeting će se pokrenuti skriven i omogućiti prikaz "
+"područja s obavijestima u GNOME ploči."
+
+#: gnomemeeting.schemas.in.in.h:51
+msgid ""
+"If enabled, a popup window will be displayed when receiving an incoming call"
+msgstr ""
+"Ako je uključeno, pop up prozor biti će prikazan kod dolaznog i odlaznog "
+"poziva."
+
+#: gnomemeeting.schemas.in.in.h:52
+msgid ""
+"If enabled, all incoming calls will be forwarded to the host that is "
+"specified in the field below"
+msgstr ""
+"Ako je uključeno, svi dolazeći pozivi će biti prosljeđeni računaru određenom "
+"u dole navedenom polju."
+
+#: gnomemeeting.schemas.in.in.h:53
+msgid ""
+"If enabled, all incoming calls will be forwarded to the host that is "
+"specified in the field below if you already are in a call or if you are in "
+"Do Not Disturb mode"
+msgstr ""
+"Ako je uključeno, te ukoliko već razgovarate ili imate uključenu oznaku \"Ne "
+"ometaj\", svi dolazni pozivi biti će prosljeđeni na određeni računar u "
+"donjem polju."
+
+#: gnomemeeting.schemas.in.in.h:54
+msgid ""
+"If enabled, all incoming calls will be forwarded to the host that is "
+"specified in the field below if you do not answer the call"
+msgstr ""
+"Ukoliko je uključeno, svi dolazeći pozivi ne koje nećete odgovoriti biti će "
+"prosljeđeni na računar koji je određen u dole navedenom polju."
+
+#: gnomemeeting.schemas.in.in.h:55
+msgid "If enabled, allows video to be received during a call"
+msgstr "Ako je uključeno, dozvoljava primanje video slike prilikom poziva."
+
+#: gnomemeeting.schemas.in.in.h:56 src/pref_window.cpp:780
+msgid ""
+"If enabled, calls for which no audio and video has been received in the last "
+"30 seconds are automatically cleared"
+msgstr ""
+"Ako je uključeno, pozivi za koje nije primljen niti audio niti video u "
+"zadnjih 30 sekundi će biti automatski obrisani"
+
+#: gnomemeeting.schemas.in.in.h:57
+msgid "If enabled, register with the selected user directory"
+msgstr "Ako je uključeno, registrovat ćete se na odabrani korisnički imenik"
+
+#: gnomemeeting.schemas.in.in.h:58 src/pref_window.cpp:699
+msgid ""
+"If enabled, the splash screen will be displayed when GnomeMeeting starts"
+msgstr ""
+"Ako je uključeno, pozdravni ekran biti će prikazan prilikom pokretanja "
+"GnomeMeetinga."
+
+#: gnomemeeting.schemas.in.in.h:59 src/pref_window.cpp:716
+msgid ""
+"If enabled, the text chat will automatically be cleared at the end of calls"
+msgstr ""
+"Ako je uključeno, tekstualni razgovor bit će automatski obrisan na kraju "
+"poziva."
+
+#: gnomemeeting.schemas.in.in.h:60
+msgid "If enabled, use silence detection with the GSM and G.711 codecs"
+msgstr "Ako je uključeno, upotrebite otkrivanje tišine s GSM i G.711 kodecima."
+
+#: gnomemeeting.schemas.in.in.h:61
+msgid "If enabled, video is transmitted during a call"
+msgstr "Ako je uključeno, video se prenosi tokom poziva."
+
+#: gnomemeeting.schemas.in.in.h:62
+msgid ""
+"If enabled, your details are shown to people browsing the user directory. If "
+"disabled, you are not visible to users browsing the user directory, but they "
+"can still use the callto URL to call you"
+msgstr ""
+"Ako je uključeno, vaši detalji su prikazani ljudima koji pregledaju vaš "
+"korisnički imenik. Ako je isključeno, detalji nisu prikazani, ali korisnicii "
+"vas i dalje mogu nazvati korištenjem URL-a \"pozovi\"."
+
+#: gnomemeeting.schemas.in.in.h:63
+msgid "Incoming call mode"
+msgstr "Mod dolaznog poziva"
+
+#: gnomemeeting.schemas.in.in.h:64
+msgid "Kind of network selected in the druid"
+msgstr "Vrsta mreže odabrana u druidu"
+
+#: gnomemeeting.schemas.in.in.h:65
+msgid "Last name"
+msgstr "Prezime"
+
+#: gnomemeeting.schemas.in.in.h:66
+msgid "Listen port"
+msgstr "Port za slušanje"
+
+#: gnomemeeting.schemas.in.in.h:67
+msgid "Local video window size"
+msgstr "Lokalna veličina video prozora"
+
+#: gnomemeeting.schemas.in.in.h:68 src/addressbook_window.cpp:1028
+msgid "Location"
+msgstr "Lokacija"
+
+#: gnomemeeting.schemas.in.in.h:69
+msgid "Maximum jitter buffer"
+msgstr "Maksimalna pomoćna memorija za jitter "
+
+#: gnomemeeting.schemas.in.in.h:70
+msgid "Maximum video bandwidth"
+msgstr "Maksimalna propusna širina videa"
+
+#: gnomemeeting.schemas.in.in.h:71
+msgid "Minimum jitter buffer"
+msgstr "Minimalna pomoćna memorija za jitter"
+
+#: gnomemeeting.schemas.in.in.h:72
+msgid "Minimum transmitted video quality"
+msgstr "Minimalna video kvaliteta za prijenos"
+
+#: gnomemeeting.schemas.in.in.h:73
+msgid "Missed calls history"
+msgstr "Historija propuštenih poziva"
+
+#: gnomemeeting.schemas.in.in.h:74
+msgid "No answer timeout"
+msgstr "Nema vremenskog ograničenja za odgovor"
+
+#: gnomemeeting.schemas.in.in.h:75
+msgid "Number of frames for G.711"
+msgstr "Broj okvira za G.711"
+
+#: gnomemeeting.schemas.in.in.h:76
+msgid "Number of frames for GSM"
+msgstr "Broj okvira za GSM"
+
+#: gnomemeeting.schemas.in.in.h:77
+msgid "Number of frames transmitted in each packet for the G.711 codec"
+msgstr "Broj okvira prenesenih u pojednačnom paketu G.711 kodeka"
+
+#: gnomemeeting.schemas.in.in.h:78
+msgid "Number of frames transmitted in each packet for the GSM codec"
+msgstr "Broj okvira prenesenih u pojednačnom paketu GSM kodeka"
+
+#: gnomemeeting.schemas.in.in.h:79
+msgid "Output device type"
+msgstr "Tip izlaznog uređaja"
+
+#: gnomemeeting.schemas.in.in.h:80 src/pref_window.cpp:709
+msgid "Place windows displaying video above other windows during calls"
+msgstr "Postavite prozor videa iznad ostalih prozora tokom poziva."
+
+#: gnomemeeting.schemas.in.in.h:81
+msgid "Placed calls history"
+msgstr "Historija uspostavljenih poziva"
+
+#: gnomemeeting.schemas.in.in.h:82 src/pref_window.cpp:1855
+msgid "Play busy tone"
+msgstr "Reproduciraj ton zauzeća"
+
+#: gnomemeeting.schemas.in.in.h:83 src/pref_window.cpp:1846
+msgid "Play ring tone"
+msgstr "Reproduciraj zvuk zvonjenja"
+
+#: gnomemeeting.schemas.in.in.h:84 src/pref_window.cpp:1837
+msgid "Play sound on incoming calls"
+msgstr "Reproduciraj zvuk na dolazećim pozivima"
+
+#: gnomemeeting.schemas.in.in.h:85
+msgid "Position of the local video window"
+msgstr "Položaj lokalnog video prozora"
+
+#: gnomemeeting.schemas.in.in.h:86
+msgid "Position on the screen of the PC-To-Phone window"
+msgstr "Položaj PC-To-Phone prozora"
+
+#: gnomemeeting.schemas.in.in.h:87
+msgid "Position on the screen of the address book window"
+msgstr "Položaj prozora adresara"
+
+#: gnomemeeting.schemas.in.in.h:88
+msgid "Position on the screen of the calls history window"
+msgstr "Položaj prozora sa historijom poziva"
+
+#: gnomemeeting.schemas.in.in.h:89
+msgid "Position on the screen of the druid window"
+msgstr "Položaj na prikazu čarobnjakovog prozora"
+
+#: gnomemeeting.schemas.in.in.h:90
+msgid "Position on the screen of the log window"
+msgstr "Smještaj prozora dnevnika na prikazu."
+
+#: gnomemeeting.schemas.in.in.h:91
+msgid "Position on the screen of the main window"
+msgstr "Položaj glavnog prozora"
+
+#: gnomemeeting.schemas.in.in.h:92
+msgid "Position on the screen of the preferences window"
+msgstr "Položaj prozora s osobinama"
+
+#: gnomemeeting.schemas.in.in.h:93
+msgid "Public IP of the NAT/PAT router"
+msgstr "Javni IP ili NAT/PAT usmjerivač"
+
+#: gnomemeeting.schemas.in.in.h:94
+msgid "Received calls history"
+msgstr "Historija primljenih poziva"
+
+#: gnomemeeting.schemas.in.in.h:95
+msgid "Registering method"
+msgstr "Metoda registracije"
+
+#: gnomemeeting.schemas.in.in.h:96
+#, fuzzy
+msgid "Registration timeout"
+msgstr "Metoda registracije"
+
+#: gnomemeeting.schemas.in.in.h:97
+msgid "Remote video window position"
+msgstr "Pozicija video prozora druge strane"
+
+#: gnomemeeting.schemas.in.in.h:98
+msgid "Remote video window size"
+msgstr "Veličina prozora udaljenog videa"
+
+#: gnomemeeting.schemas.in.in.h:99
+msgid "Revision of the schema file"
+msgstr "Nadzor datoteke šeme"
+
+#: gnomemeeting.schemas.in.in.h:100 src/pref_window.cpp:1118
+msgid "Select the audio input device to use"
+msgstr "Označite ulazni zvučni uređaj kojeg želite koristiti."
+
+#: gnomemeeting.schemas.in.in.h:101 src/pref_window.cpp:1111
+msgid "Select the audio output device to use"
+msgstr "Označite izlazni zvučni uređaj kojeg želite koristiti."
+
+#: gnomemeeting.schemas.in.in.h:102
+#, fuzzy
+msgid "Select the audio output device to use for the ring sound event."
+msgstr "Označite izlazni zvučni uređaj kojeg želite koristiti."
+
+#: gnomemeeting.schemas.in.in.h:103 src/pref_window.cpp:1195
+msgid ""
+"Select the format for video cameras (does not apply to most USB cameras)"
+msgstr "Označite oblik video kamere (nije primjenjivo na većini USB kamera)."
+
+#: gnomemeeting.schemas.in.in.h:104 src/pref_window.cpp:1193
+msgid ""
+"Select the transmitted video size: Small (QCIF 176x144) or Large (CIF "
+"352x288)"
+msgstr ""
+"Odaberite veličinu videa koji se prenosi:  Mala (QCIF 176x144) ili velika "
+"(CIF352x288)."
+
+#: gnomemeeting.schemas.in.in.h:105 src/pref_window.cpp:1187
+msgid ""
+"Select the video input device to use. If an error occurs when using this "
+"device a test picture will be transmitted."
+msgstr ""
+"Odaberite ulazni video uređaj kojeg želite koristiti. U slučaju prijave "
+"greške prilikom korištenja uređaja bit će odaslana probna slika. "
+
+#: gnomemeeting.schemas.in.in.h:106
+msgid "Show chat window"
+msgstr "Prikaži prozor za chat"
+
+#: gnomemeeting.schemas.in.in.h:107
+msgid "Show my details to other registered users"
+msgstr "Prikaži moje detalje drugim registrovanim korisnicima"
+
+#: gnomemeeting.schemas.in.in.h:108
+msgid "Show splash screen at startup"
+msgstr "Prikaži pozdravni prikaz pri pokretanju"
+
+#: gnomemeeting.schemas.in.in.h:109
+msgid "Show the chat window in the main window"
+msgstr "Prikaži prozor razgovora u glavnom prozoru"
+
+#: gnomemeeting.schemas.in.in.h:110
+msgid "Size of the PC-To-Phone window"
+msgstr "Veličina PC-To-Phone prozora"
+
+#: gnomemeeting.schemas.in.in.h:111
+msgid "Size of the address book window"
+msgstr "Veličina prozora adresara"
+
+#: gnomemeeting.schemas.in.in.h:112
+msgid "Size of the calls history window"
+msgstr "Veličina prozora historije poziva"
+
+#: gnomemeeting.schemas.in.in.h:113
+msgid "Size of the druid window"
+msgstr "Veličina čarobnjakovog prozora "
+
+#: gnomemeeting.schemas.in.in.h:114
+msgid "Size of the log window"
+msgstr "Veličina prozora dnevnika."
+
+#: gnomemeeting.schemas.in.in.h:115
+msgid "Size of the preferences window"
+msgstr "Veličina prozora osobina"
+
+#: gnomemeeting.schemas.in.in.h:116
+msgid "Start hidden"
+msgstr "Pokreni skriveno"
+
+#: gnomemeeting.schemas.in.in.h:117 src/main_window.cpp:1143
+#: src/main_window.cpp:1649 src/main_window.cpp:1674
+msgid "Switch to fullscreen"
+msgstr "Prebaci na cijeli prikaz"
+
+#: gnomemeeting.schemas.in.in.h:118
+msgid "TCP port range"
+msgstr "Raspon TCP porta"
+
+#: gnomemeeting.schemas.in.in.h:119
+msgid "The Audio Codecs List"
+msgstr "Lista zvučnih kodeka"
+
+#: gnomemeeting.schemas.in.in.h:120 src/pref_window.cpp:1126
+msgid ""
+"The Automatic Echo Cancellation level: Off, Low, Medium, High, Automatic "
+"Gain Compensation. Choosing Automatic Gain Compensation modulates the volume "
+"for best quality."
+msgstr ""
+"Automatski nivo poništavanja jeke: Isključen, Nizak, Srednji, Visoki, "
+"Automatsko ispravljanje dobitka. Odabir automatskog ispravljanja dobitka "
+"modulira glasnoću za najbolju kvalitetu."
+
+#: gnomemeeting.schemas.in.in.h:121 src/pref_window.cpp:999
+msgid ""
+"The Gatekeeper alias to use when registering (string, or E164 ID if only "
+"0123456789#)"
+msgstr ""
+"Gatekeeper nadimak koji se koristi pri registraciji (niz znakova, ili E164 "
+"ID samo ako je 0123456789#)."
+
+#: gnomemeeting.schemas.in.in.h:122 src/pref_window.cpp:997
+msgid "The Gatekeeper host to register with"
+msgstr "Gatekeeper računar na koji se treba registrovati"
+
+#: gnomemeeting.schemas.in.in.h:123 src/pref_window.cpp:995
+msgid "The Gatekeeper identifier to register with"
+msgstr "Gatekeeper identifikator na koji se treba registrovati"
+
+#: gnomemeeting.schemas.in.in.h:124 src/pref_window.cpp:1002
+msgid ""
+"The Gatekeeper password to use for H.235 authentication to the Gatekeeper"
+msgstr ""
+"Šifra za Gatekeeper koju treba koristiti za H.235 autentifikaciju na "
+"Gatekeeperu."
+
+#: gnomemeeting.schemas.in.in.h:125 src/pref_window.cpp:1027
+msgid ""
+"The Gateway host is the host to use to do H.323 calls through a gateway that "
+"will relay calls"
+msgstr ""
+"Gateway računar je računar koji treba koristiti za H.323 pozive kroz gateway "
+"koji proslijeđuje pozive."
+
+#: gnomemeeting.schemas.in.in.h:126
+#, fuzzy
+msgid "The STUN Server"
+msgstr "Novi server"
+
+#: gnomemeeting.schemas.in.in.h:127 src/pref_window.cpp:1059
+msgid ""
+"The STUN server to use for STUN Support. STUN is a technic that permits to "
+"go through some types of NAT gateways."
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:128
+msgid ""
+"The audio plugin that will be used to detect the devices and manage them"
+msgstr ""
+"Dodatak za zvuk će se koristiti za pronalaženje uređaja i upravljanje njima."
+
+#: gnomemeeting.schemas.in.in.h:129
+msgid "The busy tone sound"
+msgstr "Zvuk zauzetog signala"
+
+#: gnomemeeting.schemas.in.in.h:130
+msgid ""
+"The chosen sound will be played at the end of calls or calling somebody who "
+"is busy, if enabled"
+msgstr ""
+"Ako je uključeno, odabrani zvuk bit će sviran na kraju razgovora ili pri "
+"pozivu nekoga ko je zauzet, ako je omogućeno."
+
+#: gnomemeeting.schemas.in.in.h:131
+msgid "The chosen sound will be played on incoming calls, if enabled"
+msgstr "Ako je uključeno, odabrani zvuk biti će sviran pri dolaznim pozivima."
+
+#: gnomemeeting.schemas.in.in.h:132
+msgid "The chosen sound will be played when calling somebody, if enabled"
+msgstr "Ako je uključeno, odabrani zvuk bit će sviran pri odlaznim pozivima."
+
+#: gnomemeeting.schemas.in.in.h:133
+msgid "The default video view"
+msgstr "Uobičajni pogled za video"
+
+#: gnomemeeting.schemas.in.in.h:134
+msgid ""
+"The default video view (0: Local, 1: Remote, 2: Both incrusted, 3: Both with "
+"local video in a separate window, 4: Both)"
+msgstr ""
+"Uobičajni pogled za video (0: lokalni, 1: udaljeni, 2: oboje uključeno, 3: "
+"oboje s lokalnim videom  u odvojenom prozoru, 4: oboje)"
+
+#: gnomemeeting.schemas.in.in.h:135
+msgid "The history of the last 100 missed calls"
+msgstr "Historija zadnjih 100 propuštenih poziva."
+
+#: gnomemeeting.schemas.in.in.h:136
+msgid "The history of the last 100 placed calls"
+msgstr "Historija zadnjih 100 odlaznih poziva"
+
+#: gnomemeeting.schemas.in.in.h:137
+msgid "The history of the last 100 received calls"
+msgstr "Historija zadnjih 100 primljenih poziva"
+
+#: gnomemeeting.schemas.in.in.h:138 src/pref_window.cpp:755
+msgid "The host where calls should be forwarded to in the cases selected above"
+msgstr "Računar na koji se prosljeđuju pozivi u gore odabranim slučajevima"
+
+#: gnomemeeting.schemas.in.in.h:139 src/pref_window.cpp:1198
+msgid ""
+"The image to transmit if \"Picture\" is selected as video plugin or if the "
+"opening of the device fails. Leave blank to use the default GnomeMeeting "
+"logo."
+msgstr ""
+"Slika koju treba poslati ako je odabrano slanje slike kao video dodatak ili "
+"ako nije uspjelo otvaranje uređaja. Ostaviti prazno za uobičajni "
+"GnomeMeeting logo."
+
+#: gnomemeeting.schemas.in.in.h:140
+msgid "The incoming call sound"
+msgstr "Zvuk dolaznog poziva"
+
+#: gnomemeeting.schemas.in.in.h:141
+#, fuzzy
+msgid "The local zoom value"
+msgstr "Veličina povećanja"
+
+#: gnomemeeting.schemas.in.in.h:142
+msgid "The maximum jitter buffer size for audio reception (in ms)"
+msgstr "Veličina najvećeg jitter spremika za prihvat zvuka (u ms)."
+
+#: gnomemeeting.schemas.in.in.h:143
+msgid ""
+"The maximum video bandwidth in kbytes/s. The video quality and the number of "
+"transmitted frames per second will be dynamically adjusted above their "
+"minimum during calls to try to minimize the bandwidth to the given value"
+msgstr ""
+"Najveća propusnost video signala u kilobajtima/s. Kvaliteta video signala i  "
+"broj prenošenih okvira u sekundi biti će dinamički prilagođena u odnosu na "
+"njihov najmanji broj tokom poziva, kako bi se smanjila propusnost na datu "
+"vrijednost."
+
+#: gnomemeeting.schemas.in.in.h:144
+msgid "The minimum jitter buffer size for audio reception (in ms)"
+msgstr "Najmanja veličina jitter spremnika za prihvat zvuka (u ms)."
+
+#: gnomemeeting.schemas.in.in.h:146
+#, no-c-format
+msgid ""
+"The minimum transmitted video quality to keep when trying to minimize the "
+"used bandwidth: choose 100% on a LAN for the best quality, 1% being the "
+"worst quality"
+msgstr ""
+"Minimalna kvaliteta prenesenog videa uz smanivanja korištene propusnosti: "
+"odaberite 100% na lokalnoj mreži za najbolju kvalitetu, 1% je najgora "
+"kvaliteta."
+
+#: gnomemeeting.schemas.in.in.h:147 src/pref_window.cpp:1128
+msgid ""
+"The output device type is the type of device connected to your Quicknet "
+"card. It can be either a POTS (Plain Old Telephone System) or a headset."
+msgstr ""
+"Vrsta izlaznog uređaja je vrsta uređaja spojenog na vašu Quicknet karticu. "
+"Može biti ili POTS (obični telefon) ili odvojene slušalice."
+
+#: gnomemeeting.schemas.in.in.h:148
+msgid ""
+"The port to listen to for incoming connections. GnomeMeeting needs to be "
+"restarted for the new value to take effect."
+msgstr ""
+"Port na kojem treba slušati za dolazne pozive. GnomeMeeeting treba ponovo "
+"pokrenuti da bi nova vrijednost došla do izražaja."
+
+#: gnomemeeting.schemas.in.in.h:149
+msgid "The position of the local video window"
+msgstr "Položaj lokalnog prozora za video"
+
+#: gnomemeeting.schemas.in.in.h:150
+msgid "The position of the remote video window"
+msgstr "Položaj udaljenog prozora za video"
+
+#: gnomemeeting.schemas.in.in.h:151
+msgid ""
+"The prefix that will be used to save pictures of the conversation. That "
+"prefix is followed by the snapshot number."
+msgstr ""
+"Prefiks koji se koristi za spremanje slika razgovora. Na taj prefiks dodaje "
+"se broj uzete slike."
+
+#: gnomemeeting.schemas.in.in.h:152
+msgid ""
+"The range of TCP ports beside the listen_port that GnomeMeeting will use for "
+"the H.245 channel. You can change the TCP port range if you are using IP "
+"translation and if you need to have several GnomeMeeting running behind your "
+"NAT/PAT router. GnomeMeeting needs to be restarted for the new values to "
+"take effect. This port range has no effect if both participants to the "
+"conference are using H.245 Tunneling."
+msgstr ""
+"Raspon TCP portova osim listen_port koji GnomeMeeting koristi za H.245 "
+"kanal. Možete promijeniti raspon TCP portova ako koristite IP ako koristite "
+"prevođenje IP adresa i ako trebate pokrenuti nekoliko GnomeMeetinga iza "
+"vašeg  RAT/PAT rutera GnomeMeeting treba ponovo pokrenuti da bi nove osobine "
+"došle do izražaja. Ovaj raspon portova neće doći do izražaja ako oboje "
+"sudionika koriste H.245 tuneliranje."
+
+#: gnomemeeting.schemas.in.in.h:153
+msgid ""
+"The range of UDP ports that GnomeMeeting will use for RTP (audio and video "
+"communication channels). You can change the UDP port range if you are using "
+"IP translation and if you need to have several GnomeMeeting running behind "
+"your NAT/PAT router. GnomeMeeting needs to be restarted for the new values "
+"to take effect."
+msgstr ""
+"Raspon UDP portova koji GnomeMeeting koristi za RPT (audio i video "
+"komunikacijske kanale). Možete promijeniti raspon UDP portova ako koristite "
+"IP ako koristite prevođenje IP adresa i ako trebate pokrenuti nekoliko "
+"GnomeMeetinga iza vašeg  RAT/PAT rutera GnomeMeeting treba ponovo pokrenuti "
+"da bi nove osobine došle do izražaja. "
+
+#: gnomemeeting.schemas.in.in.h:154
+msgid ""
+"The range of UDP ports that GnomeMeeting will use when registering to "
+"gatekeepers. You can change the UDP port range if you are using IP "
+"translation and if you need to have several GnomeMeeting running behind your "
+"NAT/PAT router. GnomeMeeting needs to be restarted for the new values to "
+"take effect. This port range has no effect if you are not registering to a "
+"gatekeeper."
+msgstr ""
+"Raspon UDP portova koji GnomeMeeting koristi za RPT (audio i video "
+"komunikacijske kanale). Možete promijeniti raspon UDP portova ako koristite "
+"IP ako koristite prevođenje IP adresa i ako trebate pokrenuti nekoliko "
+"GnomeMeetinga iza vašeg  RAT/PAT rutera. GnomeMeeting treba ponovo pokrenuti "
+"da bi nove osobine došle do izražaja.  Ovaj raspon portova nema efekta ako "
+"niste registrovani na gatekeeper."
+
+#: gnomemeeting.schemas.in.in.h:155 src/pref_window.cpp:1010
+msgid "The registering method to use"
+msgstr "Metoda registracije koju treba koristiti."
+
+#: gnomemeeting.schemas.in.in.h:156
+#, fuzzy
+msgid "The remote zoom value"
+msgstr "Veličina povećanja"
+
+#: gnomemeeting.schemas.in.in.h:157
+msgid "The ring tone sound"
+msgstr "Ton zvona"
+
+#: gnomemeeting.schemas.in.in.h:158
+msgid "The save prefix"
+msgstr "Prefiks snimanja"
+
+#: gnomemeeting.schemas.in.in.h:159
+msgid "The size of the local video window"
+msgstr "Veličina prozora lokalnog videa"
+
+#: gnomemeeting.schemas.in.in.h:160
+msgid "The size of the remote video window"
+msgstr "Veličina prozora videa druge strane"
+
+#: gnomemeeting.schemas.in.in.h:161
+msgid ""
+"The sound that will be played at the end of calls or when calling somebody "
+"who is busy, if enabled"
+msgstr ""
+"Ako je uključen, zvuk će se čuti na kraju poziva kada pozivate zauzetog "
+"korisnika."
+
+#: gnomemeeting.schemas.in.in.h:162
+msgid "The sound that will be played on incoming calls, if enabled"
+msgstr "Ako je uključen, zvuk će se javiti u trenutku dolaznog poziva."
+
+#: gnomemeeting.schemas.in.in.h:163
+msgid "The sound that will be played when calling somebody, if enabled"
+msgstr "Ako je uključen, zvuk će se javiti prilikom poziva."
+
+#: gnomemeeting.schemas.in.in.h:164 src/pref_window.cpp:1006
+msgid ""
+"The time after which GnomeMeeting will renew its registration with the "
+"gatekeeper"
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:165
+msgid "The two-letter country code of your country (e.g.: BE, UK, FR, DE, ...)"
+msgstr "Dvo-slovni kod vaše države (npr.: BS, UK, FR, DE, ...)."
+
+#: gnomemeeting.schemas.in.in.h:166
+msgid "The user directory server to register with"
+msgstr "Server imenika korisnika za registraciju."
+
+#: gnomemeeting.schemas.in.in.h:167 src/pref_window.cpp:1191
+msgid "The video channel number to use (to select camera, tv or other sources)"
+msgstr ""
+"Broj video kanala za upotrebu (za odabir kamere, tv-a ili drugih izvora)."
+
+#: gnomemeeting.schemas.in.in.h:168 src/pref_window.cpp:1175
+msgid ""
+"The video plugin that will be used to detect the devices and manage them"
+msgstr ""
+"Video dodatak, koji će biti upotrebljen u otkrivanju uređaja i upravljanju "
+"njima."
+
+#: gnomemeeting.schemas.in.in.h:169
+msgid ""
+"The way to react to incoming calls: 0 displays a popup, 1 automatically "
+"answers the call, 2 automatically rejects the call and 3 forwards the call "
+"to the given URL, if any"
+msgstr ""
+"Načini reakcije na dolazne pozive: 0 prikazuje pop up prozor, 1 automatski "
+"odgovara na poziv, 2 automatski odbija poziv i 3 preusmjerava poziv na dani "
+"URL, ukoliko postoji."
+
+#: gnomemeeting.schemas.in.in.h:170
+msgid "The zoom value"
+msgstr "Veličina povećanja"
+
+#: gnomemeeting.schemas.in.in.h:171
+#, fuzzy
+msgid ""
+"The zoom value to apply to images displayed in the local video window (can "
+"be 0.50, 1.00, or 2.00)"
+msgstr ""
+"Veličina povećanja koja će se primijeniti na slike u glavnom GUI-u (može "
+"biti 0.50, 1.00, or 2.00)."
+
+#: gnomemeeting.schemas.in.in.h:172
+msgid ""
+"The zoom value to apply to images displayed in the main GUI (can be 0.50, "
+"1.00, or 2.00)"
+msgstr ""
+"Veličina povećanja koja će se primijeniti na slike u glavnom GUI-u (može "
+"biti 0.50, 1.00, or 2.00)."
+
+#: gnomemeeting.schemas.in.in.h:173
+#, fuzzy
+msgid ""
+"The zoom value to apply to images displayed in the remote video window (can "
+"be 0.50, 1.00, or 2.00)"
+msgstr ""
+"Veličina povećanja koja će se primijeniti na slike u glavnom GUI-u (može "
+"biti 0.50, 1.00, or 2.00)."
+
+#: gnomemeeting.schemas.in.in.h:174
+msgid ""
+"This enables H.245 Tunnelling mode. In H.245 Tunnelling mode H.245 messages "
+"are encapsulated into the the H.225 channel (port 1720). This saves one TCP "
+"connection during calls. H.245 Tunnelling was introduced in H.323v2 and "
+"Netmeeting does not support it. Using both Fast Start and H.245 Tunnelling "
+"can crash some versions of Netmeeting."
+msgstr ""
+"Ovo omogućava H.245 mod tuneliranja. U H.245 modu tuneliranja H.245 poruke "
+"su enkapsulirane u H.225 kanal (port 1720). Ovo uštedi jednu TCP konekciju "
+"za vrijeme trajanja poziva. H.245 tuneliranje je predstavljeno u H.323v2 "
+"Netmeeting ga ne podržava. Upotreba  Fast Start i H.245 tuneliranja "
+"istovremeno može dovesti do rušenja nekih verzija Netmeetinga."
+
+#: gnomemeeting.schemas.in.in.h:175 src/pref_window.cpp:963
+msgid "This enables H.245 early in the setup"
+msgstr "Ovo omogućava H.245 u ranoj fazi postavljanja."
+
+#: gnomemeeting.schemas.in.in.h:176
+msgid ""
+"This enables IP checking from seconix.com and fills the IP in the public IP "
+"of the NAT/PAT gateway field of GnomeMeeting. The returned IP is only used "
+"when IP Translation is enabled. If you disable IP checking, you will have to "
+"manually enter the IP of your gateway in the GnomeMeeting preferences"
+msgstr ""
+"Navedeno omogućava provjeru IP adrese za seconix.com i zapisuje IP adresu u "
+"javnu IP adresu od NAT/PAT pristupnog polja u GnomeMeetingu. Povratni IP se "
+"koristi samo kada je prevođenje IP adresa uključeno. Ukoliko isključite "
+"provjeru IP adresa, morati ćete ručno unijeti IP adresu vašeg gatewaya u "
+"GnomeMeeting osobinama."
+
+#: gnomemeeting.schemas.in.in.h:177
+msgid ""
+"This enables IP translation. IP translation is useful if GnomeMeeting is "
+"running behind a NAT/PAT router. You have to put the public IP of the router "
+"in the field below. If you are registered to ils.seconix.com, GnomeMeeting "
+"will automatically fetch the public IP using the ILS service. If your router "
+"natively supports H.323, you can disable this"
+msgstr ""
+"Navedeno omogućava prevođenje IP adresa. Prevođenje IP adresa je korisno "
+"ukoliko GnomeMeeting pokrećete iza NAT/PAT rutera. Morate staviti javnu IP "
+"adresu rutera u donje polje. Ukoliko ste registrovani na ils.seconix.com, "
+"GnomeMeeting će automatski dohvatiti javnu IP adresu koristeći ILS servis. "
+"Ukoliko vaš ruter sam po sebi podržava H.323, ovo možete onemogućiti."
+
+#: gnomemeeting.schemas.in.in.h:178 src/pref_window.cpp:1057
+msgid ""
+"This enables STUN Support. STUN is a technic that permits to go through some "
+"types of NAT gateways."
+msgstr ""
+
+#: gnomemeeting.schemas.in.in.h:179
+msgid ""
+"This permits to set the mode for DTMFs sending. The values can be \"All"
+"\" (0), \"None\" (1), \"rfc2833\" (2), \"Signal\" (3) or \"String\" (4) "
+"(default is \"All\"). Choosing other values than \"All\", \"String\" or "
+"\"rfc2833\" disables the Text Chat"
+msgstr ""
+"Navedeno omogućava postavljanje načina rada za slanje DTMF tonova. Sljedeće "
+"vrijednosti mogu biti \"All\", \"None\", \"rfc2833\" (2), \"Signal\" (3) ili "
+"\"String\" (4) (podrazumijevano je \"All\"). Odabir drugih vrijednosti od "
+"\"All\", \"String\" ili \"rfc2833\" ne omogućuju tekstualni razgovor."
+
+#: gnomemeeting.schemas.in.in.h:180
+msgid "Transmitted background blocks"
+msgstr "Prenosi pozadinske blokove"
+
+#: gnomemeeting.schemas.in.in.h:181
+msgid "UDP port range"
+msgstr "Raspon UDP porta"
+
+#: gnomemeeting.schemas.in.in.h:182
+msgid "Use the gateway"
+msgstr "Koristi gateway"
+
+#: gnomemeeting.schemas.in.in.h:183 src/pref_window.cpp:1029
+msgid "Use the specified gateway to do calls"
+msgstr "Koristi određeni gateway za uspostavljanje poziva."
+
+#: gnomemeeting.schemas.in.in.h:184
+msgid ""
+"Use this option to ensure the above alias is used as the primary alias when "
+"registering with a gatekeeper. This may be required if your gatekeeper can "
+"only perform authentication using the first alias in the list"
+msgstr ""
+"Koristi ovu mogućnost kako bi bili sigurni da se gornji nadimak koristi kao "
+"osnovni nadimak kod registrovanja gatekeeperom. To bi moglo biti zahtjevano "
+"ako vaš gatekeeper može izvesti samo prijavljivanje koristeći prvi nadimak "
+"na popisu."
+
+#: gnomemeeting.schemas.in.in.h:185
+msgid "User directory"
+msgstr "Korisnički direktorij"
+
+#: gnomemeeting.schemas.in.in.h:186
+msgid "Version"
+msgstr "Verzija"
+
+#: gnomemeeting.schemas.in.in.h:187
+msgid "Video channel"
+msgstr "Video kanal"
+
+#: gnomemeeting.schemas.in.in.h:188
+msgid "Video format"
+msgstr "Video oblik"
+
+#: gnomemeeting.schemas.in.in.h:189
+msgid "Video image"
+msgstr "Video slika"
+
+#: gnomemeeting.schemas.in.in.h:190
+msgid "Video input device"
+msgstr "Ulazni video uređaj"
+
+#: gnomemeeting.schemas.in.in.h:191
+msgid "Video plugin"
+msgstr "Video dodatak"
+
+#: gnomemeeting.schemas.in.in.h:192
+msgid "Video preview"
+msgstr "Pregled videa"
+
+#: gnomemeeting.schemas.in.in.h:193
+msgid "Video size"
+msgstr "Veličina videa"
+
+#: lib/about/gnome-about.c:203
+msgid "Credits"
+msgstr ""
+
+#: lib/about/gnome-about.c:235
+msgid "Written by"
+msgstr ""
+
+#: lib/about/gnome-about.c:250
+msgid "Documented by"
+msgstr ""
+
+#: lib/about/gnome-about.c:265
+msgid "Translated by"
+msgstr ""
+
+#. Add the credits button
+#: lib/about/gnome-about.c:326
+#, fuzzy
+msgid "C_redits"
+msgstr "_Izmjeni"
+
+#: lib/about/gnome-about.c:407
+#, fuzzy
+msgid "Authors"
+msgstr "Automatski"
+
+#: lib/about/gnome-about.c:408
+msgid "List of authors of the programs"
+msgstr ""
+
+#: lib/about/gnome-about.c:421
+msgid "Documenter entry"
+msgstr ""
+
+#: lib/about/gnome-about.c:422
+msgid "A single documenter entry"
+msgstr ""
+
+#: lib/about/gnome-about.c:518
+#, fuzzy, c-format
+msgid "About %s"
+msgstr "_O"
+
+#: lib/dialog.c:254
+msgid "Do not show this dialog again"
+msgstr "Ne prikazuj više ovaj dijalog"
+
+#: lib/gm_conf-gconf.c:155
+msgid ""
+"An error has happened in the configuration backend.\n"
+"Maybe some of your settings won't be saved."
+msgstr ""
+"Došlo je do greške u konfiguraciji zadnjeg dijela.\n"
+"Možda neke od osobina neće biti pohranjene."
+
+#: lib/stats_drawing_area.c:362
+#, c-format
+msgid "Total: %.2f MB"
+msgstr "Ukupno: %.2f MB"
+
+#: lib/contacts/gm_contacts-zeroconf.cpp:309
+#, fuzzy
+msgid "Contacts Near Me"
+msgstr "Konta_ktne osobine"
+
+#: src/addressbook_window.cpp:774
+#, fuzzy
+msgid "Contact collision"
+msgstr "Konta_ktne osobine"
+
+#: src/addressbook_window.cpp:776
+#, fuzzy, c-format
+msgid ""
+"Another contact with the same speed dial already exists in your address "
+"book:\n"
+"\n"
+"<b>Name</b>: %s\n"
+"<b>URL</b>: %s\n"
+"<b>Speed Dial</b>: %s\n"
+msgstr "Drugi kontakt sa istim URL-om već postoji u knjizi adresa"
+
+#: src/addressbook_window.cpp:776 src/addressbook_window.cpp:778
+#: src/druid.cpp:1838 src/pref_window.cpp:948
+msgid "None"
+msgstr "Nijedan"
+
+#: src/addressbook_window.cpp:778
+#, c-format
+msgid ""
+"Another contact with similar information already exists in your address "
+"book:\n"
+"\n"
+"<b>Name</b>: %s\n"
+"<b>URL</b>: %s\n"
+"<b>Speed Dial</b>: %s\n"
+"\n"
+"Do you still want to add the contact?"
+msgstr ""
+
+#. Translators: This is "S" as in "Status"
+#: src/addressbook_window.cpp:949
+msgid "S"
+msgstr "S"
+
+#: src/addressbook_window.cpp:960 src/pref_window.cpp:509
+msgid "Name"
+msgstr "Ime"
+
+#: src/addressbook_window.cpp:988 src/calls_history_window.cpp:737
+msgid "Software"
+msgstr "Softver"
+
+#: src/addressbook_window.cpp:1002
+msgid "URL"
+msgstr "URL"
+
+#: src/addressbook_window.cpp:1016
+msgid "E-Mail"
+msgstr ""
+
+#: src/addressbook_window.cpp:1042
+msgid "Categories"
+msgstr ""
+
+#: src/addressbook_window.cpp:1056
+msgid "Speed Dial"
+msgstr "Brzo nazivanje"
+
+#: src/addressbook_window.cpp:1089
+#, fuzzy
+msgid "Name contains"
+msgstr "Prezime sadrži"
+
+#: src/addressbook_window.cpp:1093
+#, fuzzy
+msgid "URL contains"
+msgstr "E-mail sadrži"
+
+#: src/addressbook_window.cpp:1099
+msgid "Belongs to category"
+msgstr ""
+
+#: src/addressbook_window.cpp:1474 src/addressbook_window.cpp:1504
+#: src/addressbook_window.cpp:2276 src/calls_history_window.cpp:284
+msgid "C_all Contact"
+msgstr "Nazovi kontakt"
+
+#: src/addressbook_window.cpp:1479 src/addressbook_window.cpp:1509
+#, fuzzy
+msgid "_Copy URL to clipboard"
+msgstr "Kopiraj URL na međumemoriju."
+
+#: src/addressbook_window.cpp:1486 src/addressbook_window.cpp:1544
+#: src/addressbook_window.cpp:2262
+#, fuzzy
+msgid "_Properties"
+msgstr "Konta_ktne osobine"
+
+#: src/addressbook_window.cpp:1493 src/addressbook_window.cpp:1551
+#: src/addressbook_window.cpp:2257
+msgid "_Delete"
+msgstr "_Obriši"
+
+#: src/addressbook_window.cpp:1516 src/addressbook_window.cpp:2286
+#: src/calls_history_window.cpp:291
+msgid "Add Contact to _Address Book"
+msgstr "Dodaj kontakt u  _adresar"
+
+#: src/addressbook_window.cpp:1776
+#, fuzzy, c-format
+msgid "Error while fetching users list from %s"
+msgstr "Dohvatanje liste korisnika koji su na mreži sa %s."
+
+#: src/addressbook_window.cpp:1780
+#, c-format
+msgid "Found %d user in %s"
+msgid_plural "Found %d users in %s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/addressbook_window.cpp:1784
+#, fuzzy, c-format
+msgid "Found %d user in %s for a total of %d users"
+msgid_plural "Found %d users in %s for a total of %d users"
+msgstr[0] ""
+"Pretraživanje obavljeno: %d prijavljenih korisnika na popisu od ukupnih %d "
+"korisnik(a) sa %s."
+msgstr[1] ""
+"Pretraživanje obavljeno: %d prijavljenih korisnika na popisu od ukupnih %d "
+"korisnik(a) sa %s."
+
+#: src/addressbook_window.cpp:2221
+msgid "Address Book"
+msgstr "Adresar"
+
+#: src/addressbook_window.cpp:2248
+msgid "_File"
+msgstr "_Datoteka"
+
+#: src/addressbook_window.cpp:2250
+#, fuzzy
+msgid "New _Address Book"
+msgstr "Adresar"
+
+#: src/addressbook_window.cpp:2269 src/main_window.cpp:1018
+msgid "_Close"
+msgstr "_Zatvori"
+
+#: src/addressbook_window.cpp:2274
+msgid "C_ontact"
+msgstr "_Kontakt"
+
+#: src/addressbook_window.cpp:2282
+msgid "New _Contact"
+msgstr "_Novi kontakt"
+
+#: src/addressbook_window.cpp:2359
+#, fuzzy
+msgid "Remote Contacts"
+msgstr "Novi kontakt"
+
+#: src/addressbook_window.cpp:2367
+#, fuzzy
+msgid "Local Contacts"
+msgstr "Nazovi kontakt"
+
+#: src/addressbook_window.cpp:2490
+msgid "Edit the Contact Information"
+msgstr "Osvježi podatke o kontaktima."
+
+#: src/addressbook_window.cpp:2511 src/addressbook_window.cpp:2971
+msgid "Name:"
+msgstr "Ime:"
+
+#: src/addressbook_window.cpp:2531
+msgid "URL:"
+msgstr "URL:"
+
+#: src/addressbook_window.cpp:2551
+msgid "Email:"
+msgstr ""
+
+#: src/addressbook_window.cpp:2572
+msgid "Speed Dial:"
+msgstr "Brzina biranja:"
+
+#: src/addressbook_window.cpp:2594
+msgid "Categories:"
+msgstr ""
+
+#: src/addressbook_window.cpp:2619
+#, fuzzy
+msgid "Local Addressbook:"
+msgstr "Adresar"
+
+#: src/addressbook_window.cpp:2780 src/addressbook_window.cpp:3274
+#, fuzzy
+msgid "Missing information"
+msgstr "Loša informacija"
+
+#: src/addressbook_window.cpp:2780
+msgid ""
+"Please make sure to provide at least a full name or an URL for the contact."
+msgstr ""
+
+#: src/addressbook_window.cpp:2824
+#, fuzzy, c-format
+msgid "Are you sure you want to delete %s from %s?"
+msgstr "Jeste li sigurni da želite obrisati server %s?"
+
+#: src/addressbook_window.cpp:2950
+#, fuzzy
+msgid "Edit an address book"
+msgstr "Otvori adresar"
+
+#: src/addressbook_window.cpp:2951
+#, fuzzy
+msgid "Add an address book"
+msgstr "Dodaj u adresar"
+
+#: src/addressbook_window.cpp:2996
+msgid "Type:"
+msgstr ""
+
+#: src/addressbook_window.cpp:3003
+#, fuzzy
+msgid "Local"
+msgstr "Lokalni video"
+
+#: src/addressbook_window.cpp:3008
+#, fuzzy
+msgid "Remote LDAP"
+msgstr "Udaljena adresa:"
+
+#: src/addressbook_window.cpp:3013
+#, fuzzy
+msgid "Remote ILS"
+msgstr "Udaljena adresa:"
+
+#: src/addressbook_window.cpp:3046
+#, fuzzy
+msgid "Hostname:"
+msgstr "_Ime:"
+
+#: src/addressbook_window.cpp:3069
+#, fuzzy
+msgid "Port:"
+msgstr "Format:"
+
+#: src/addressbook_window.cpp:3094
+msgid "Base DN:"
+msgstr ""
+
+#: src/addressbook_window.cpp:3117
+msgid "Search Scope:"
+msgstr ""
+
+#: src/addressbook_window.cpp:3124
+msgid "Subtree"
+msgstr ""
+
+#: src/addressbook_window.cpp:3129
+msgid "One Level"
+msgstr ""
+
+#: src/addressbook_window.cpp:3161
+msgid "Search Attribute:"
+msgstr ""
+
+#: src/addressbook_window.cpp:3274
+msgid "Please make sure to fill in all requested fields."
+msgstr ""
+
+#: src/addressbook_window.cpp:3317
+#, fuzzy, c-format
+msgid "Are you sure you want to delete %s and all its contacts?"
+msgstr "Jeste li sigurni da želite obrisati grupu %s i sve njene kontakte?"
+
+#: src/bonobo_component.cpp:114
+msgid "Cannot run GnomeMeeting"
+msgstr "Ne mogu pokrenuti GnomeMeeting"
+
+#: src/bonobo_component.cpp:114
+msgid ""
+"GnomeMeeting is already running, if you want it to call a given callto or "
+"h323 URL, please use \"gnomemeeting -c URL\"."
+msgstr ""
+"GnomeMeeting je već pokrenut, ako želite pozvati dani poziv ili h323 URL, "
+"molim koristite \"gnomemeeting -c URL\"."
+
+#: src/bonobo_component.cpp:167
+msgid ""
+"It appears that you do not have gnomemeeting.server installed in a valid "
+"location. Factory mode disabled.\n"
+msgstr ""
+"Izgleda da nemate instaliran gnomemeeting.server na valjanoj lokaciji. "
+"Tvornički mod je onemogućen.\n"
+
+#: src/bonobo_component.cpp:171
+msgid ""
+"Error registering GnomeMeeting with the activation service; factory mode "
+"disabled.\n"
+msgstr ""
+"Greška prilikom registrovanja Gnome Meeting-a sa aktivacijskim servisom; "
+"tvornički mod je onemogućen.\n"
+
+#: src/bonobo_component.cpp:211
+msgid "Failed to retrieve gnomemeeting server from activation server\n"
+msgstr ""
+"Nije uspjelo dohvatanje gnomemeeting servera sa serverom za aktivaciju\n"
+
+#: src/callbacks.cpp:119
+msgid "Code contributors:"
+msgstr "Suradnici pri izradi koda:"
+
+#: src/callbacks.cpp:133
+msgid "Artwork:"
+msgstr "Crteži:"
+
+#: src/callbacks.cpp:137
+msgid "Contributors:"
+msgstr "Doprinosioci:"
+
+#. Translators: Please write translator credits here, and
+#. * seperate names with \n
+#: src/callbacks.cpp:173
+msgid "translator_credits"
+msgstr "Kemal Šanjta"
+
+#. Translators: Please test to see if your translation
+#. * looks OK and fits within the box
+#: src/callbacks.cpp:184
+msgid ""
+"GnomeMeeting is full-featured H.323 compatible videoconferencing, VoIP and "
+"IP-Telephony application that allows you to make audio and video calls to "
+"remote users with H.323 hardware or software."
+msgstr ""
+"GnomeMeeting je potpuno opremljen H.323 kompatibilnom videokonferencijom, "
+"VoIp i IP-telefonskom aplikacijom koja vam dozvoljava zvučne i video pozive "
+"udaljenim korisnicima sa H.323 hardverom i softverom."
+
+#: src/calls_history_window.cpp:646
+msgid "Received Calls"
+msgstr "Primljeni pozivi"
+
+#: src/calls_history_window.cpp:646
+msgid "Placed Calls"
+msgstr "Uspostavljeni Pozivi"
+
+#: src/calls_history_window.cpp:646
+#, fuzzy
+msgid "Missed Calls"
+msgstr "Primljeni pozivi"
+
+#: src/calls_history_window.cpp:658 src/main_window.cpp:1164 src/tray.cpp:302
+msgid "Calls History"
+msgstr "Historija pozivanja"
+
+#: src/calls_history_window.cpp:701
+msgid "Date"
+msgstr "Datum"
+
+#: src/calls_history_window.cpp:709
+msgid "Remote User"
+msgstr "Udaljeni korisnik"
+
+#: src/calls_history_window.cpp:718
+msgid "Call Duration"
+msgstr "Trajanje poziva"
+
+#: src/calls_history_window.cpp:728
+msgid "Call End Reason"
+msgstr "Razlog za kraj poziva"
+
+#. shouldn't happen...
+#: src/chat_window.cpp:240
+#, c-format
+msgid "---- Call begins at %s\n"
+msgstr ""
+
+#. prepare the message to be displayed
+#: src/chat_window.cpp:275
+#, c-format
+msgid "---- Call ends at %s\n"
+msgstr ""
+
+#: src/chat_window.cpp:408
+msgid "Open URI"
+msgstr "Otvori URI"
+
+#: src/chat_window.cpp:411 src/chat_window.cpp:427
+msgid "Copy Link Location"
+msgstr "Kopiraj lokaciju veze"
+
+#: src/chat_window.cpp:423
+msgid "Connect to"
+msgstr "Uspostavi vezu s"
+
+#: src/chat_window.cpp:425
+msgid "Add to Address Book"
+msgstr "Dodaj u adresar"
+
+#: src/chat_window.cpp:445
+msgid "Copy Equation"
+msgstr "Kopiraj jednačinu"
+
+#: src/chat_window.cpp:460
+msgid "Send message:"
+msgstr "Pošalji poruku:"
+
+#: src/config-tool-i18n.h:1
+msgid "YES"
+msgstr "Da"
+
+#: src/config-tool-i18n.h:2
+msgid "Sorry, this script won't work while GnomeMeeting is running"
+msgstr "Nažalost, skripta neće raditi dok je aktivan GnomeMeeting."
+
+#: src/config-tool-i18n.h:3
+msgid "  WARNING!!!"
+msgstr "UPOZORENJE!!!"
+
+#: src/config-tool-i18n.h:4
+msgid ""
+"  This script will delete all user GnomeMeeting configuration,\n"
+"  including preferences that may be important! \n"
+"  The GConf daemon will be shut down, so make sure you have no\n"
+"  applications depending on it running.\n"
+"\n"
+"  Do you really want to do this?\n"
+"\n"
+"  If so, say \"YES\".\n"
+"\n"
+msgstr ""
+"Skripta će obrisati svu GnomeMeeting konfiguracju, \n"
+"uključujući osobine koje bi mogle biti važne! \n"
+"GConf demon će se ugasiti, pa budite sigurni da nema\n"
+" aktivnih aplikacija ovisnih o njemu.\n"
+"\n"
+"Želite li stvarno to učiniti?\n"
+"\n"
+"Ako želite, unesite \"DA\".\n"
+"\n"
+
+#: src/config-tool-i18n.h:5
+msgid "Removing $HOME/.gconf/apps/gnomemeeting"
+msgstr "Uklanjanje  $HOME/.gconf/apps/gnomemeeting"
+
+#: src/config-tool-i18n.h:6 src/config-tool-i18n.h:11
+#: src/config-tool-i18n.h:13
+msgid "Shutting down GConf daemon"
+msgstr "Gašenje GConf servisa"
+
+#: src/config-tool-i18n.h:7
+msgid "...Done."
+msgstr "....Gotov."
+
+#: src/config-tool-i18n.h:8
+msgid "Leaving configuration alone."
+msgstr "Napuštamo konfiguraciju."
+
+#: src/config-tool-i18n.h:9
+msgid "Have a nice day."
+msgstr "Želim Vam ugodan dan."
+
+#: src/config-tool-i18n.h:10
+msgid ""
+"  The GConf daemon will be shut down, so make sure you have no\n"
+"  applications depending on it running.\n"
+"\n"
+"  Do you really want to do this?\n"
+"\n"
+"  If so, say \"YES\".\n"
+"\n"
+msgstr ""
+"GConf servis će se ugasiti, budite sigurni \n"
+"da nema aktivnih aplikacija ovisnih o njemu.\n"
+"\n"
+"Želite li stvarno to učiniti?\n"
+"\n"
+"Ako želite, unesite \"DA\".\n"
+"\n"
+
+#: src/config-tool-i18n.h:12
+msgid "Removing schemas"
+msgstr "Uklanjanje shema"
+
+#: src/config-tool-i18n.h:14
+msgid "Installing schemas"
+msgstr "Instaliranje shema"
+
+#: src/config-tool-i18n.h:15
+msgid ""
+"CRITICAL ERROR -- Schema installation failed.\n"
+"Most probably you have the GConf daemon running as root.\n"
+"\n"
+"Run \"gnomemeeting-config-tool --install-schemas\" as root.\n"
+msgstr ""
+"KRITIČNA GREŠKA --Nije uspjelo instalirati shemu.\n"
+"Najvjerojatnije pokrećete GConf servis kao root.\n"
+"\n"
+"pokrente  \"gnomemeeting-config-tool --install-schemas\" kao root.\n"
+
+#: src/config-tool-i18n.h:16
+msgid "Usage:  gnomemeeting-config-tool OPTION"
+msgstr "Upotreba: gnomemeeting-config-tool OPCIJA"
+
+#: src/config-tool-i18n.h:17
+msgid "Fixes problems with the GnomeMeeting settings"
+msgstr "Ispravlja probleme sa GnomeMeeting osobinama"
+
+#: src/config-tool-i18n.h:18
+msgid "  --clean                remove all user settings"
+msgstr "--clean                  ukloni sve korisničke postavke "
+
+#: src/config-tool-i18n.h:19
+msgid ""
+"  --install-schemas      install schemas with default settings (run as root)"
+msgstr ""
+"  --install-schemas      instaliraj sheme sa uobičajnim osobinama (run as "
+"root)"
+
+#: src/config-tool-i18n.h:20
+msgid ""
+"  --clean-schemas        remove schemas with default settings (run as root)"
+msgstr ""
+"  --clean-schemas        ukloni sheme s uobičajnim osobinama (pokreni kao "
+"root)"
+
+#: src/config-tool-i18n.h:21
+msgid ""
+"  --fix-permissions      fix permissions of GConf repository (run as root)"
+msgstr ""
+"  --fix-permissions      popravi dozvole za GConf spremište (pokeni kao "
+"root) "
+
+#: src/config.cpp:230 src/config.cpp:493
+msgid "Changing this setting will only affect new calls"
+msgstr "Promjena ovih osobina će utjecati samo na nove pozive"
+
+#: src/config.cpp:231 src/config.cpp:494
+msgid ""
+"You have changed a setting that doesn't permit to GnomeMeeting to apply the "
+"new change to the current call. Your new setting will only take effect for "
+"the next call."
+msgstr ""
+"Promijenili ste osobinu koja ne dozvoljava GnomeMeetingu da primjeni "
+"novonastalu promjenu na trenutni poziv. Vaša nova osobina će biti "
+"primjenjiva tokom sljedećeg poziva."
+
+#: src/config.cpp:301
+msgid "H.245 Tunneling disabled"
+msgstr "H.245 tuneliranje onemogućeno"
+
+#: src/config.cpp:302
+msgid "H.245 Tunneling enabled"
+msgstr "H.245 tuneliranje omogućeno"
+
+#: src/config.cpp:333
+msgid "Early H.245 disabled"
+msgstr "Rani H.245 je onemogućen"
+
+#: src/config.cpp:334
+msgid "Early H.245 enabled"
+msgstr "Rani H.245 je omogućen"
+
+#: src/config.cpp:365
+msgid "Fast Start disabled"
+msgstr "Fast Start onemogućen"
+
+#: src/config.cpp:366
+msgid "Fast Start enabled"
+msgstr "Fast Start omogućen"
+
+#: src/config.cpp:398
+msgid "No gateway or proxy specified"
+msgstr "Nije specificiran gateway ili proksy"
+
+#: src/config.cpp:398
+msgid "You need to specify a host to use as gateway or proxy."
+msgstr "Morate navesti računar za korištenje kao gateway ili proxy."
+
+#: src/config.cpp:552
+msgid "Disabled silence detection"
+msgstr "Onemogućeno otkrivanje tišine."
+
+#: src/config.cpp:558
+msgid "Enabled silence detection"
+msgstr "Omogućeno otkrivanje tišine."
+
+#: src/config.cpp:1120
+msgid "Forward URL not specified"
+msgstr "URL za porslijeđivanje nije naznačen"
+
+#: src/config.cpp:1121
+msgid ""
+"You need to specify an URL where to forward calls in the call forwarding "
+"section of the preferences!\n"
+"\n"
+"Disabling forwarding."
+msgstr ""
+"Morate odrediti URL gdje želite prosljediti pozive u sekciji za "
+"prosljeđivanjepoziva unutar osobina!\n"
+"\n"
+"Onemogućeno prosljeđivanje."
+
+#: src/connection.cpp:155
+#, c-format
+msgid "Opened codec %s for transmission"
+msgstr "Otvoren kodek %s za slanje"
+
+#: src/connection.cpp:158
+#, c-format
+msgid "Closed codec %s which was opened for transmission"
+msgstr "Zatvoreni kodek %s koji je otvoren za predaju"
+
+#: src/connection.cpp:162
+#, c-format
+msgid "Opened codec %s for reception"
+msgstr "Otvoren kodek %s za primanje"
+
+#: src/connection.cpp:165
+#, c-format
+msgid "Closed codec %s which was opened for reception"
+msgstr "Zatvoreni kodek %s koji je otvoren za prijem"
+
+#: src/connection.cpp:203
+#, c-format
+msgid "Failure opening %s for transmission, will try with next common codec"
+msgstr ""
+"Greška pri otvaranju %s za prijem, pokušat ću probati sljedeći uobičajni "
+"kodek."
+
+#: src/connection.cpp:204
+#, c-format
+msgid "Failure opening %s for reception, will try with next common codec"
+msgstr ""
+"Greška pri otvaranju %s za prijem, pokušat ću probati sljedeći uobičajni "
+"kodek."
+
+#: src/connection.cpp:326 src/connection.cpp:327 src/urlhandler.cpp:77
+#: src/urlhandler.cpp:78
+msgid "Call transfer failed"
+msgstr "Prenos poziva nije uspio"
+
+#: src/connection.cpp:326
+msgid ""
+"The remote user tried to transfer your call to another user, but it failed."
+msgstr ""
+"Udaljeni korisnik je pokušao preusmjeriti poziv trećem korisniku, ali to "
+"nije uspjelo."
+
+#: src/druid.cpp:601
+msgid ""
+"This is the GnomeMeeting general configuration druid. The following steps "
+"will set up GnomeMeeting by asking a few simple questions.\n"
+"\n"
+"Once you have completed these steps, you can always change them later by "
+"selecting Preferences in the Edit menu."
+msgstr ""
+"Ovo je GnomeMeeting osnovni čarobnjak za konfiguraciju. Sljedećim koracima "
+"ćete podesiti GnomeMeeting odgovarajući na nekoliko jednostavnih pitanja.\n"
+"\n"
+"Jednom kada završite sve korake, uvijek ih možete kasnije promijeniti "
+"odabirući Osobine u meniju Izmjeni."
+
+#: src/druid.cpp:613
+#, fuzzy, c-format
+msgid "Configuration Druid - page 1/%d"
+msgstr "Čarobnjak za konfiguraciju - stranica %d/%d"
+
+#: src/druid.cpp:655
+#, c-format
+msgid "Personal Information - page %d/%d"
+msgstr "Osobne informacije - stranica %d/%d"
+
+#. The user fields
+#: src/druid.cpp:668
+msgid "Please enter your first name and your surname:"
+msgstr "Molim, upišite vaše ime i prezime:"
+
+#: src/druid.cpp:676
+msgid ""
+"Your first name and surname will be used when connecting to other VoIP and "
+"videoconferencing software."
+msgstr ""
+"Vaše ime i prezime će biti korišteno kod povezivanja na drugi program za "
+"VoIP i videokonferenciju."
+
+#: src/druid.cpp:721
+#, c-format
+msgid "Callto URL - page %d/%d"
+msgstr "Poziv na URL - strana %d/%d"
+
+#: src/druid.cpp:732
+msgid "Please enter your e-mail address:"
+msgstr "Molim unesite adresu vaše e-pošte:"
+
+#: src/druid.cpp:740
+msgid ""
+"Your e-mail address is used when registering to the GnomeMeeting users "
+"directory. It is used to create a callto address permitting your contacts to "
+"easily call you wherever you are."
+msgstr ""
+"Vaša adresa elektronske pošte koristi se pri registrovanju na GnomeMeeting "
+"korisničke direktorije. Uobičajno je kreirati pozivnu adresu koja dozvoljava "
+"vašim kontaktima da vas lahko nazovu gdje god se vi nalazili."
+
+#: src/druid.cpp:749
+msgid ""
+"I don't want to register to the GnomeMeeting users directory and get a "
+"callto address"
+msgstr ""
+"Ne želim registrovati GnomeMeeting koristnički direktorij i dobitipozivnu "
+"adresu"
+
+#: src/druid.cpp:798
+#, c-format
+msgid "Connection Type - page %d/%d"
+msgstr "Tip veze - stranica %d/%d"
+
+#. The connection type
+#: src/druid.cpp:810
+msgid "Please choose your connection type:"
+msgstr "Molim odaberite vrstu vaše veze:"
+
+#: src/druid.cpp:818
+msgid ""
+"The connection type will permit determining the best quality settings that "
+"GnomeMeeting will use during calls. You can later change the settings "
+"individually in the preferences window."
+msgstr ""
+"Vrsta veze će omogućiti određivanje najbolje kvalitete zvuka koju će "
+"GnomeMeeting koristiti tokom poziva. Kasnije možete promijeniti osobine "
+"pojedinačno u prozoru sa osobinama."
+
+#: src/druid.cpp:856
+#, fuzzy, c-format
+msgid "NAT Type - page %d/%d"
+msgstr "Tip veze - stranica %d/%d"
+
+#: src/druid.cpp:866
+#, fuzzy
+msgid "Click here to detect your NAT Type:"
+msgstr "Pritisnite ovdje za osvježavanje vaše Gatekeeper osobine."
+
+#: src/druid.cpp:870
+msgid "Detect NAT Type"
+msgstr ""
+
+#: src/druid.cpp:874
+msgid ""
+"The NAT type detection will permit to assist you in configuring your NAT "
+"router to be able to do calls with GnomeMeeting."
+msgstr ""
+
+#: src/druid.cpp:915
+#, c-format
+msgid "Audio Manager - page %d/%d"
+msgstr "Tonski upravitelj - stranica %d/%d"
+
+#. The Audio devices
+#: src/druid.cpp:927
+msgid "Please choose your audio manager:"
+msgstr "Molim odberite upravitelja vašim zvukom:"
+
+#: src/druid.cpp:935
+msgid ""
+"The audio manager is the plugin that will manage your audio devices, ALSA is "
+"probably the best choice when available."
+msgstr ""
+"Upravitelj zvukom je dodatak koji upravlja vašim uređajima za zvuk. ALSA je "
+"vjerovatno najbolji izbor, kada je dostupna."
+
+#: src/druid.cpp:974
+#, c-format
+msgid "Audio Devices - page %d/%d"
+msgstr "Zvučni uređaji - stranica %d/%d"
+
+#. The Audio devices
+#: src/druid.cpp:986
+msgid "Please choose the audio output device:"
+msgstr "Molim izaberite izlazni audio uređaj:"
+
+#: src/druid.cpp:994
+msgid ""
+"The audio output device is the device managed by the audio manager that will "
+"be used to play audio."
+msgstr "Uređaj za sviranje zvuka je uređaj kojim upravlja upravitelj zvuka."
+
+#: src/druid.cpp:1004
+msgid "Please choose the audio input device:"
+msgstr "Molim izaberite ulazni audio uređaj:"
+
+#: src/druid.cpp:1012
+msgid ""
+"The audio input device is the device managed by the audio manager that will "
+"be used to record your voice."
+msgstr ""
+"Ulazni uređaj za zvuk je uređaj kojim upravlja upravitelj zvuka, a koristi "
+"se za snimanje vašeg glasa."
+
+#: src/druid.cpp:1025 src/druid.cpp:1159
+msgid "Test Settings"
+msgstr "Osobine ispitivanja"
+
+#: src/druid.cpp:1069
+#, c-format
+msgid "Video Manager - page %d/%d"
+msgstr "Video upravitelj - stranica %d/%d"
+
+#. The Audio devices
+#: src/druid.cpp:1081
+msgid "Please choose your video manager:"
+msgstr "Molim odaberite vaš video upravitelj:"
+
+#: src/druid.cpp:1089
+msgid ""
+"The video manager is the plugin that will manage your video devices, "
+"Video4Linux is the most common choice if you own a webcam."
+msgstr ""
+"Video upravitelj je dodatak koji će upravljati vašim video uređajima, "
+"Video4Linux je najčešći odabir ako posjedujete web kameru."
+
+#: src/druid.cpp:1127
+#, c-format
+msgid "Video Devices - page %d/%d"
+msgstr "Video uređaj - strana %d/%d"
+
+#. The Video devices
+#: src/druid.cpp:1139
+msgid "Please choose the video input device:"
+msgstr "Molim odaberite ulazni video uređaj:"
+
+#: src/druid.cpp:1147
+msgid ""
+"The video input device is the device managed by the video manager that will "
+"be used to capture video."
+msgstr ""
+"Ulazni video uređaj je onaj kojim upravlja video upravitelj a bit će "
+"upotrebljen za hvatanje videa."
+
+#: src/druid.cpp:1195
+#, c-format
+msgid "Configuration complete - page %d/%d"
+msgstr "Osobine kompletne - stranica %d/%d"
+
+#: src/druid.cpp:1432 src/druid.cpp:1692 src/druid.cpp:1709 src/druid.cpp:1775
+#: src/endpoint.cpp:1835 src/gnomemeeting.cpp:275 src/gnomemeeting.cpp:277
+#: src/gnomemeeting.cpp:279 src/sound_handling.cpp:564
+#: src/sound_handling.cpp:565 src/videograbber.cpp:310
+#: src/videograbber.cpp:566
+msgid "No device found"
+msgstr "Nije pronađen niti jedan uređaj"
+
+#: src/druid.cpp:1562
+msgid "56k Modem"
+msgstr "56k Modem"
+
+#: src/druid.cpp:1563
+msgid "ISDN"
+msgstr "ISDN"
+
+#: src/druid.cpp:1564
+msgid "xDSL/Cable"
+msgstr "xDSL/Cable"
+
+#: src/druid.cpp:1565
+msgid "T1/LAN"
+msgstr "T1/LAN"
+
+#: src/druid.cpp:1566
+msgid "Keep current settings"
+msgstr "Zadrži osobine"
+
+#: src/druid.cpp:1838
+#, fuzzy, c-format
+msgid ""
+"You have now finished the GnomeMeeting configuration. All the settings can "
+"be changed in the GnomeMeeting preferences. Enjoy!\n"
+"\n"
+"\n"
+"Configuration summary:\n"
+"\n"
+"Username: %s\n"
+"Connection type: %s\n"
+"Audio manager: %s\n"
+"Audio player: %s\n"
+"Audio recorder: %s\n"
+"Video manager: %s\n"
+"Video input: %s\n"
+"Callto URL: %s\n"
+msgstr ""
+"Završili ste konfigurisanje GnomeMeeting-a. Sve se vaše osobine mogu "
+"promijeniti u osobinama GnomeMeeting-a. Uživajte!\n"
+"\n"
+"\n"
+"Konfiguracija:\n"
+"\n"
+"Korisnik: %s\n"
+"Tip veze: %s\n"
+"Upravitelj zvuka: %s\n"
+"Svirač zvuka: %s\n"
+"Snimač zvuka: %s\n"
+"Upravitelj videa: %s\n"
+"Program za reprodukciju videa: %s\n"
+"Početni URL: %s\n"
+
+#: src/druid.cpp:1887
+msgid "First Time Configuration Druid"
+msgstr ""
+"Dobro došli u Druid čarobnjak za konfiguraciju prilikom prvog pokretanja"
+
+#. Update the log and status bar
+#: src/endpoint.cpp:826
+#, c-format
+msgid "Call from %s"
+msgstr "Poziv od %s"
+
+#: src/endpoint.cpp:838
+#, c-format
+msgid "Forwarding call from %s to %s (Forward all calls)"
+msgstr "Proslijedi poziv od %s prema %s (Proslijedi sve pozive)"
+
+#: src/endpoint.cpp:845
+#, fuzzy, c-format
+msgid "Rejecting call from %s (Do Not Disturb)"
+msgstr "Odbijanje poziva od %s (Zauzeto)"
+
+#: src/endpoint.cpp:857
+#, c-format
+msgid "Forwarding call from %s to %s (Busy)"
+msgstr "Proslijedi poziv od %s prema %s (Linija zauzeta)"
+
+#. there is no forwarding, so reject the call
+#: src/endpoint.cpp:866
+#, c-format
+msgid "Rejecting call from %s (Busy)"
+msgstr "Odbijanje poziva od %s (Zauzeto)"
+
+#: src/endpoint.cpp:875
+#, fuzzy, c-format
+msgid "Accepting call from %s (Auto Answer)"
+msgstr "Prihvatanje poziva od %s (Slobodan za Chat)"
+
+#: src/endpoint.cpp:900
+msgid "Call rejected"
+msgstr "Poziv odbijen"
+
+#: src/endpoint.cpp:909 src/endpoint.cpp:1313 src/endpoint.cpp:2260
+msgid "Call forwarded"
+msgstr "Poziv preusmjeren"
+
+#: src/endpoint.cpp:921
+msgid "Call automatically answered"
+msgstr "Poziv automatski odgovoren"
+
+#: src/endpoint.cpp:1001
+#, c-format
+msgid "Forwarding call to %s"
+msgstr "Proslijedi poziv prema %s"
+
+#: src/endpoint.cpp:1012
+#, c-format
+msgid "Error while forwarding call to %s"
+msgstr "Greška prilikom prosljeđivanja poziva prema %s"
+
+#: src/endpoint.cpp:1015
+msgid "There was an error when forwarding the call to the given host."
+msgstr "Došlo je do greške prilikom preusmjeravanja poziva na dani računar."
+
+#: src/endpoint.cpp:1104
+msgid "Connected"
+msgstr "Spojen"
+
+#: src/endpoint.cpp:1106
+#, c-format
+msgid "Connected with %s using %s"
+msgstr "Spojen sa %s koristeći %s"
+
+#: src/endpoint.cpp:1277
+msgid "Local user cleared the call"
+msgstr "Lokalni korisnik je izbrisao poziv"
+
+#: src/endpoint.cpp:1280
+msgid "Remote user cleared the call"
+msgstr "Udaljeni korisnik je očistio poziv"
+
+#: src/endpoint.cpp:1283
+msgid "Remote user did not accept the call"
+msgstr "Udaljeni korisnik nije prihvatio poziv"
+
+#: src/endpoint.cpp:1286 src/endpoint.cpp:1289
+msgid "Local user did not accept the call"
+msgstr "Lokalni korisnik nije prihvatio poziv"
+
+#: src/endpoint.cpp:1292
+msgid "The Gatekeeper cleared the call"
+msgstr "Gatekeeper je očistio poziv"
+
+#: src/endpoint.cpp:1295
+msgid "Call not answered in the required time"
+msgstr "Poziv nije odgovoren u nužnom vremenu"
+
+#: src/endpoint.cpp:1298
+msgid "Remote user has stopped calling"
+msgstr "Udaljeni korisnik je prestao zvati"
+
+#: src/endpoint.cpp:1301
+msgid "Abnormal call termination"
+msgstr "Neprirodan prekid poziva  "
+
+#: src/endpoint.cpp:1304
+msgid "Could not connect to remote host"
+msgstr "Ne mogu se spojiti na udaljeni računar"
+
+#: src/endpoint.cpp:1307
+msgid "Insufficient bandwidth"
+msgstr "Nedovoljna propusnost"
+
+#: src/endpoint.cpp:1310
+msgid "No common codec"
+msgstr "Nema uobičajnog kodeka"
+
+#: src/endpoint.cpp:1316
+#, fuzzy
+msgid "Security check failed"
+msgstr "Sigurnosna provjera nije uspjela"
+
+#: src/endpoint.cpp:1319
+msgid "Local user is busy"
+msgstr "Lokalni korisnik je zauzet"
+
+#: src/endpoint.cpp:1322
+msgid "Remote user is busy"
+msgstr "Udaljeni korisnik je zauzet"
+
+#: src/endpoint.cpp:1325 src/endpoint.cpp:1328
+msgid "Congested link to remote party"
+msgstr "Preopterećena veza kod udaljene strane"
+
+#: src/endpoint.cpp:1331 src/endpoint.cpp:1334
+msgid "Remote user is unreachable"
+msgstr "Udaljeni korisnik nije dostupan"
+
+#: src/endpoint.cpp:1337
+msgid "Remote host is offline"
+msgstr "Udaljeni računar nije na mreži"
+
+#: src/endpoint.cpp:1340
+msgid "Temporary failure"
+msgstr "Privremeni neuspjeh"
+
+#: src/endpoint.cpp:1343 src/urlhandler.cpp:466 src/urlhandler.cpp:471
+msgid "User not found"
+msgstr "Korisnik nije pronađen"
+
+#: src/endpoint.cpp:1347
+msgid "Call completed"
+msgstr "Poziv dovršen"
+
+#: src/endpoint.cpp:1370
+#, fuzzy, c-format
+msgid "Missed %d call"
+msgid_plural "Missed %d calls"
+msgstr[0] "Historija propuštenih poziva"
+msgstr[1] "Historija propuštenih poziva"
+
+#: src/endpoint.cpp:1670
+msgid "Error while starting the listener"
+msgstr "Greška prilikom pokretanja slušaoca"
+
+#: src/endpoint.cpp:1670
+msgid ""
+"You will not be able to receive incoming calls. Please check that no other "
+"program is already running on the port used by GnomeMeeting."
+msgstr ""
+"Nećete biti u mogućnosti primiti dolazne pozive. Molim provjerite da nijedan "
+"drugi program nije već pokrenut na portu kojeg koristi GnomeMeeting."
+
+#: src/endpoint.cpp:1821
+msgid "Attaching lid hardware to codec"
+msgstr "Dodavanje lid hardvera kodeku."
+
+#: src/endpoint.cpp:1855
+#, c-format
+msgid "Opened %s for recording with plugin %s"
+msgstr "Otvoren je %s za snimanje s dodatkom %s."
+
+#: src/endpoint.cpp:1856
+#, c-format
+msgid "Opened %s for playing with plugin %s"
+msgstr "Otvoren je %s za prikazivanje s dodatkom %s."
+
+#: src/endpoint.cpp:1892
+msgid "Could not open audio channel for audio transmission"
+msgstr "Ne mogu otvoriti audio kanal za predaju zvuka"
+
+#: src/endpoint.cpp:1892
+msgid ""
+"An error occured while trying to record from the soundcard for the audio "
+"transmission. Please check that your soundcard is not busy and that your "
+"driver supports full-duplex.\n"
+"The audio transmission has been disabled."
+msgstr ""
+"Došlo je do greške prilikom pokušaja snimanja zvuka zvučnoj kartici za "
+"zvučni prijenos. Provjerite da li vaša kartica nije zauzeta drugim procesom "
+"i da vaš pokretač zvučnog sklopa podržava dvosmjernu komunikaciju (duplex).\n"
+"Prijenos zvuka je isključen."
+
+#: src/endpoint.cpp:1897
+msgid "Could not open audio channel for audio reception"
+msgstr "Ne mogu otvoriti audio kanal za prijem zvuka"
+
+#: src/endpoint.cpp:1897
+msgid ""
+"An error occured while trying to play audio to the soundcard for the audio "
+"reception. Please check that your soundcard is not busy and that your driver "
+"supports full-duplex.\n"
+"The audio reception has been disabled."
+msgstr ""
+"Došlo je do greške prilikom pokušaja sviranja  zvuka zvučnoj kartici za "
+"zvučni prijem. Provjerite da li vaša kartica nije zauzeta drugim procesom i "
+"da vaš pokretač zvučnog sklopa podržava dvosmjernu komunikaciju (duplex).\n"
+"Prijem zvuka je isključen."
+
+#: src/endpoint.cpp:2087
+#, c-format
+msgid "%.2ld:%.2ld:%.2ld  A:%.2f/%.2f   V:%.2f/%.2f"
+msgstr "%.2ld:%.2ld:%.2ld  A:%.2f/%.2f   V:%.2f/%.2f"
+
+#: src/endpoint.cpp:2257
+#, c-format
+msgid "Forwarding Call to %s (No Answer)"
+msgstr "Proslijedi Poziv prema %s (Nema odgovora)"
+
+#: src/gatekeeper.cpp:132
+#, c-format
+msgid "Unregistered from gatekeeper %s"
+msgstr "Neprijavljeno od gatekeeper %s"
+
+#: src/gatekeeper.cpp:148
+msgid "Invalid gatekeeper hostname"
+msgstr "Neispravno ime servera za gatekeeper"
+
+#: src/gatekeeper.cpp:148
+msgid "Please provide a hostname to use for the gatekeeper."
+msgstr "Molim unesite računar i vaš gatekeeper."
+
+#: src/gatekeeper.cpp:156
+msgid "Invalid gatekeeper ID"
+msgstr "Neispravan gatekeeper ID"
+
+#: src/gatekeeper.cpp:156
+msgid "Please provide a valid ID for the gatekeeper."
+msgstr "Molim dajte ispravni identifikacijski broj za gatekeeper."
+
+#: src/gatekeeper.cpp:199
+#, fuzzy
+msgid "Gatekeeper registration failed: duplicate alias"
+msgstr "Gatekeeper alias kao glavni alias"
+
+#: src/gatekeeper.cpp:203
+msgid "Gatekeeper registration failed: bad login/password"
+msgstr ""
+
+#: src/gatekeeper.cpp:206
+msgid "Gatekeeper registration failed: transport error"
+msgstr ""
+
+#: src/gatekeeper.cpp:209 src/gatekeeper.cpp:214
+#, fuzzy
+msgid "Gatekeeper registration failed"
+msgstr "Osobine Gatekeeper-a"
+
+#: src/gatekeeper.cpp:229
+#, c-format
+msgid "Gatekeeper set to %s"
+msgstr "Gatekeeper podešen na %s"
+
+#: src/gnomemeeting.cpp:89
+msgid "Notification area not detected"
+msgstr "Nije otkriveno obavjesno područje"
+
+#: src/gnomemeeting.cpp:89
+msgid ""
+"You have chosen to start GnomeMeeting hidden, however the notification area "
+"is not present in your panel, GnomeMeeting can thus not start hidden."
+msgstr ""
+"Izabrali ste da pokrećete GnomeMeeting sakriveno, ali vaše područje za "
+"obavještavanje raspoloživo na vašoj ploči, te tako GnomeMeeting ne može biti "
+"pokrenut sakriven."
+
+#: src/gnomemeeting.cpp:154
+msgid "Answering incoming call"
+msgstr "Odgovaram na dolazeći poziv"
+
+#: src/gnomemeeting.cpp:176
+msgid "Trying to stop calling"
+msgstr "Pokušavam zaustaviti nazivanje"
+
+#: src/gnomemeeting.cpp:185
+msgid "Stopping current call"
+msgstr "Prekidam trenutni poziv"
+
+#: src/gnomemeeting.cpp:191
+msgid "Refusing Incoming call"
+msgstr "Odbijanje dolaznog poziva"
+
+#. Init the address book
+#: src/gnomemeeting.cpp:424
+msgid "On This Computer"
+msgstr ""
+
+#: src/gnomemeeting.cpp:424
+#, fuzzy
+msgid "Personal"
+msgstr "Vlastiti podaci"
+
+#: src/gnomemeeting.cpp:482
+#, fuzzy, c-format
+msgid "Started GnomeMeeting %d.%d.%d for user %s"
+msgstr "Pokrenut GnomeMeeting V%d.%d.%d za %s\n"
+
+#: src/ils.cpp:101
+msgid "Invalid parameters"
+msgstr "Neispravni parametri"
+
+#: src/ils.cpp:101
+#, fuzzy
+msgid ""
+"Please provide your first name and e-mail in the Personal Data section in "
+"order to be able to register to the users directory."
+msgstr ""
+"Molim dajte ime i adresu u odjeljku za osobne podatke, kako biste mogli "
+"registrovati korisnički direktorij."
+
+#: src/ils.cpp:140
+#, fuzzy
+msgid "Invalid users directory"
+msgstr "Neispravan korisnički direktorij"
+
+#: src/ils.cpp:140
+#, fuzzy
+msgid "Operation impossible since there is no users directory specified."
+msgstr "Operacija nemoguća pošto nema korisničkog imenika."
+
+#: src/ils.cpp:226
+msgid "Failed to parse XML file"
+msgstr "Nije uspjelo parsanje XML datoteke"
+
+#: src/ils.cpp:226
+msgid ""
+"There was an error while parsing the XML file. Please make sure that it is "
+"correctly installed in your system."
+msgstr ""
+"Došlo je do greške prilikom parsiranja XML datoteke. Molimo provjerite da je "
+"korektno instalirana na vašem sistemu."
+
+#: src/ils.cpp:237
+msgid "Bad information"
+msgstr "Loša informacija"
+
+#: src/ils.cpp:237
+#, c-format
+msgid "Bad LDAP information from XML file: %s."
+msgstr "Loša LDAP informacija od XML datoteke: %s."
+
+#: src/ils.cpp:245
+#, c-format
+msgid "ILS registration failed: unable to connect to %s"
+msgstr ""
+
+#: src/ils.cpp:258
+#, fuzzy
+msgid "ILS registration failed: unable to set time limit on operations"
+msgstr "Nije uspjelo postavljanje vremenskog ograničenja za operacije."
+
+#: src/ils.cpp:270
+#, c-format
+msgid "ILS registration failed: failed to bind to %s"
+msgstr ""
+
+#: src/ils.cpp:298
+#, fuzzy, c-format
+msgid "Updated information on %s"
+msgstr "Osvježena informacija na korsiničkom direktoriju %s"
+
+#: src/ils.cpp:302
+#, fuzzy, c-format
+msgid "Unregistered from %s"
+msgstr "Neprijavljeno od gatekeeper %s"
+
+#: src/lid.cpp:114
+#, c-format
+msgid "Opened Quicknet device %s"
+msgstr "Otvoren Quicknet uređaj %s"
+
+#: src/lid.cpp:135
+msgid "Error while opening the Quicknet device."
+msgstr "Greška prilikom otvaranja Quicknet uređaja."
+
+#: src/lid.cpp:135
+msgid ""
+"Please check that your driver is correctly installed and that the device is "
+"working correctly."
+msgstr ""
+"Molim, provjerite da je vaš upravljački program ispravno instaliran i da "
+"uređaj radi ispravno."
+
+#: src/lid.cpp:162
+#, c-format
+msgid "Closed Quicknet device %s"
+msgstr "Zatvori Quicknet uređaj %s"
+
+#: src/lid.cpp:253 src/lid.cpp:254
+msgid "Phone is off hook"
+msgstr "Telefonska veza isključena"
+
+#: src/lid.cpp:292 src/lid.cpp:293
+msgid "Phone is on hook"
+msgstr "Telefonska veza uključena"
+
+#: src/log_window.cpp:121 src/main_window.cpp:1159
+msgid "General History"
+msgstr "Opća historija"
+
+#: src/main_window.cpp:704
+msgid ""
+"Enter an URL to call on the left, and click on this button to connect to the "
+"given URL"
+msgstr ""
+"Lijevo upišite URL koji želite zvati i pritisnite na to dugme da bi se "
+"povezali na dani URL."
+
+#: src/main_window.cpp:756
+msgid "Open text chat"
+msgstr "Otvori tekstualni razgovor."
+
+#: src/main_window.cpp:780
+msgid "Open control panel"
+msgstr "Otvori kontrolnu ploču"
+
+#: src/main_window.cpp:799
+msgid "Open address book"
+msgstr "Otvori adresar"
+
+#: src/main_window.cpp:820
+msgid "Display images from your camera device"
+msgstr "Prikaži slike sa vaše kamere."
+
+#: src/main_window.cpp:846
+msgid ""
+"Audio transmission status. During a call, click here to suspend or resume "
+"the audio transmission."
+msgstr ""
+"Status prenosa zvuka. Tokom poziva, kliknite ovdje da zaustavite ili ponovno "
+"pokrenete prenos zvuka."
+
+#: src/main_window.cpp:869
+msgid ""
+"Video transmission status. During a call, click here to suspend or resume "
+"the video transmission."
+msgstr ""
+"Stanje prijenosa videa. Tokom poziva, kliknite ovdje da obustavite ili "
+"nastavite prenos videa."
+
+#: src/main_window.cpp:944
+msgid "C_all"
+msgstr "_Poziv"
+
+#: src/main_window.cpp:946
+msgid "C_onnect"
+msgstr "_Spoji"
+
+#: src/main_window.cpp:946 src/tray.cpp:258
+msgid "Create a new connection"
+msgstr "Napravi novu vezu"
+
+#: src/main_window.cpp:949 src/tray.cpp:261
+msgid "_Disconnect"
+msgstr "_Prekini vezu"
+
+#: src/main_window.cpp:950 src/tray.cpp:262
+msgid "Close the current connection"
+msgstr "Zatvori postojeću vezu"
+
+#: src/main_window.cpp:956 src/tray.cpp:268
+msgid "_Available"
+msgstr "_Dostupno"
+
+#: src/main_window.cpp:957 src/tray.cpp:269
+msgid "Display a popup to accept the call"
+msgstr "Prikaži pop up prozor za prihvat poziva"
+
+#: src/main_window.cpp:962 src/tray.cpp:274
+#, fuzzy
+msgid "Aut_o Answer"
+msgstr "Automatsko odgovaranje na pozive"
+
+#: src/main_window.cpp:963 src/tray.cpp:275
+msgid "Auto answer calls"
+msgstr "Automatsko odgovaranje na pozive"
+
+#: src/main_window.cpp:968 src/tray.cpp:280
+#, fuzzy
+msgid "_Do Not Disturb"
+msgstr "Nemoj se registrovati"
+
+#: src/main_window.cpp:969 src/tray.cpp:281
+msgid "Reject calls"
+msgstr "Odbijanje poziva"
+
+#: src/main_window.cpp:974 src/tray.cpp:286
+msgid "_Forward"
+msgstr "_Naprijed"
+
+#: src/main_window.cpp:974 src/tray.cpp:286
+msgid "Forward calls"
+msgstr "Proslijedi pozive"
+
+#: src/main_window.cpp:982
+msgid "Speed dials"
+msgstr "Brzina biranja"
+
+#: src/main_window.cpp:986 src/main_window.cpp:2889
+msgid "_Hold Call"
+msgstr "Zadrži pozi_v"
+
+#: src/main_window.cpp:986
+msgid "Hold the current call"
+msgstr "Sakrij tekući poziv"
+
+#: src/main_window.cpp:990
+msgid "_Transfer Call"
+msgstr "Prenosi poziv"
+
+#: src/main_window.cpp:991
+msgid "Transfer the current call"
+msgstr "Prenesi trenutni poziv"
+
+#: src/main_window.cpp:998 src/main_window.cpp:2923
+msgid "Suspend _Audio"
+msgstr "Obustavi zvuk"
+
+#: src/main_window.cpp:999
+msgid "Suspend or resume the audio transmission"
+msgstr "Obustavi ili nastavi prijenos zvuka"
+
+#: src/main_window.cpp:1003 src/main_window.cpp:2925
+msgid "Suspend _Video"
+msgstr "Obustavi _video"
+
+#: src/main_window.cpp:1004
+msgid "Suspend or resume the video transmission"
+msgstr "Obustavi ili nastavi prijenos videa"
+
+#: src/main_window.cpp:1011
+msgid "_Save Current Picture"
+msgstr "_Spremi trenutnu sliku"
+
+#: src/main_window.cpp:1012
+msgid "Save a snapshot of the current video"
+msgstr "Spremi snimak videa koji je u toku "
+
+#: src/main_window.cpp:1018
+msgid "Close the GnomeMeeting window"
+msgstr "Zatvori GnomeMeeting prozor"
+
+#: src/main_window.cpp:1025 src/tray.cpp:342
+msgid "_Quit"
+msgstr "_Završi"
+
+#: src/main_window.cpp:1025 src/tray.cpp:343
+msgid "Quit GnomeMeeting"
+msgstr "Izađi iz GnomeMeetinga"
+
+#: src/main_window.cpp:1029
+msgid "_Edit"
+msgstr "_Izmjeni"
+
+#: src/main_window.cpp:1031
+msgid "Configuration Druid"
+msgstr "Čarobnjak za konfiguraciju"
+
+#: src/main_window.cpp:1032
+msgid "Run the configuration druid"
+msgstr "Pokreni konfiguracijskog druida"
+
+#: src/main_window.cpp:1039 src/tray.cpp:310
+msgid "_Preferences"
+msgstr "_Podešavanja"
+
+#: src/main_window.cpp:1040 src/tray.cpp:311
+msgid "Change your preferences"
+msgstr "Promjena osobina"
+
+#: src/main_window.cpp:1045
+msgid "_View"
+msgstr "P_ogled"
+
+#: src/main_window.cpp:1047 src/pref_window.cpp:714
+msgid "Text Chat"
+msgstr "Tekstualni razgovor"
+
+#: src/main_window.cpp:1048
+msgid "View/Hide the text chat window"
+msgstr "Pogledaj/Sakrij prozor tekstualnog razgovora"
+
+#: src/main_window.cpp:1054
+msgid "Control Panel"
+msgstr "Control Panel"
+
+#: src/main_window.cpp:1056 src/main_window.cpp:1260
+msgid "Statistics"
+msgstr "Statistike"
+
+#: src/main_window.cpp:1057
+msgid "View audio/video transmission and reception statistics"
+msgstr "Pogledaj statistike prijenosa zvuka i videa"
+
+#: src/main_window.cpp:1062
+msgid "_Dialpad"
+msgstr "Tastatura za o_dabir broja"
+
+#: src/main_window.cpp:1062
+msgid "View the dialpad"
+msgstr "Pogledaj tastaturu za biranje brojeva"
+
+#: src/main_window.cpp:1067
+msgid "_Audio Settings"
+msgstr "_Osobine zvuka"
+
+#: src/main_window.cpp:1068
+msgid "View audio settings"
+msgstr "Pogledaj osobine zvuka"
+
+#: src/main_window.cpp:1073
+msgid "_Video Settings"
+msgstr "_Video osobine"
+
+#: src/main_window.cpp:1074
+msgid "View video settings"
+msgstr "Pogledaj osobine videa"
+
+#: src/main_window.cpp:1079 src/pref_window.cpp:1077
+msgid "Off"
+msgstr "Isključeno"
+
+#: src/main_window.cpp:1079
+msgid "Hide the control panel"
+msgstr "Sakrij kontrolnu ploču"
+
+#: src/main_window.cpp:1087
+msgid "_Clear Text Chat"
+msgstr "_Obriši tekstualni razgovor"
+
+#: src/main_window.cpp:1088
+msgid "Clear the text chat"
+msgstr "Obriši tekst razgovora"
+
+#: src/main_window.cpp:1095 src/main_window.cpp:3861
+msgid "Local Video"
+msgstr "Lokalni video"
+
+#: src/main_window.cpp:1096
+msgid "Local video image"
+msgstr "Lokalna video slika"
+
+#: src/main_window.cpp:1101 src/main_window.cpp:3867
+msgid "Remote Video"
+msgstr "Udaljeni video"
+
+#: src/main_window.cpp:1102
+msgid "Remote video image"
+msgstr "Video slika druge strane"
+
+#: src/main_window.cpp:1107
+msgid "Both (Picture-in-Picture)"
+msgstr ""
+
+#: src/main_window.cpp:1108 src/main_window.cpp:1114 src/main_window.cpp:1121
+msgid "Both video images"
+msgstr "Obje video slike"
+
+#: src/main_window.cpp:1113
+msgid "Both (Side-by-Side)"
+msgstr ""
+
+#: src/main_window.cpp:1120
+msgid "Both (Both in New Windows)"
+msgstr "Oboje (oboje u novom prozoru)"
+
+#: src/main_window.cpp:1129 src/main_window.cpp:1635 src/main_window.cpp:1660
+msgid "Zoom In"
+msgstr "Povećaj"
+
+#: src/main_window.cpp:1129 src/main_window.cpp:1635 src/main_window.cpp:1660
+msgid "Zoom in"
+msgstr "Povećaj"
+
+#: src/main_window.cpp:1133 src/main_window.cpp:1639 src/main_window.cpp:1664
+msgid "Zoom Out"
+msgstr "Smanji"
+
+#: src/main_window.cpp:1133 src/main_window.cpp:1639 src/main_window.cpp:1664
+msgid "Zoom out"
+msgstr "Smanji"
+
+#: src/main_window.cpp:1137 src/main_window.cpp:1643 src/main_window.cpp:1668
+msgid "Normal Size"
+msgstr "Normalna Veličina"
+
+#: src/main_window.cpp:1137 src/main_window.cpp:1643 src/main_window.cpp:1668
+msgid "Normal size"
+msgstr "Normalna veličina"
+
+#: src/main_window.cpp:1143 src/main_window.cpp:1649 src/main_window.cpp:1674
+msgid "Fullscreen"
+msgstr "Cijeli ekran"
+
+#: src/main_window.cpp:1149
+msgid "_Tools"
+msgstr "_Alati"
+
+#: src/main_window.cpp:1151 src/tray.cpp:294
+msgid "Address _Book"
+msgstr "_Adresar"
+
+#: src/main_window.cpp:1152 src/tray.cpp:295
+msgid "Open the address book"
+msgstr "Otvori adresar"
+
+#: src/main_window.cpp:1160
+msgid "View the operations history"
+msgstr "Pogledaj historiju operacija"
+
+#: src/main_window.cpp:1165 src/tray.cpp:303
+msgid "View the calls history"
+msgstr "Pogledaj historiju poziva"
+
+#: src/main_window.cpp:1172
+msgid "PC-To-Phone Account"
+msgstr "PC-To-Phone račun"
+
+#: src/main_window.cpp:1173
+msgid "Manage your PC-To-Phone account"
+msgstr "Upravlja vašim PC-To-Phone korisničkim računom"
+
+#: src/main_window.cpp:1178
+msgid "_Help"
+msgstr "_Pomoć"
+
+#: src/main_window.cpp:1181 src/main_window.cpp:1192 src/tray.cpp:319
+#: src/tray.cpp:330
+msgid "_Contents"
+msgstr "_Sadržaj"
+
+#: src/main_window.cpp:1182 src/main_window.cpp:1193 src/tray.cpp:320
+#: src/tray.cpp:331
+msgid "Get help by reading the GnomeMeeting manual"
+msgstr "Pomozite sebi čitanjem priručnika za GnomeMeeting"
+
+#: src/main_window.cpp:1186 src/main_window.cpp:1197 src/tray.cpp:324
+#: src/tray.cpp:335
+msgid "_About"
+msgstr "_O"
+
+#: src/main_window.cpp:1187 src/main_window.cpp:1198 src/tray.cpp:325
+#: src/tray.cpp:336
+msgid "View information about GnomeMeeting"
+msgstr "Pogledaj informacije o GnomeMeeting-u"
+
+#: src/main_window.cpp:1255 src/main_window.cpp:4051
+msgid ""
+"Lost packets:\n"
+"Late packets:\n"
+"Round-trip delay:\n"
+"Jitter buffer:"
+msgstr ""
+"Izgubljenih paketa:\n"
+"Zakašnjelih paketa:\n"
+"Kašnjenje s kraja na kraj:\n"
+"Jitter spremnik:"
+
+#: src/main_window.cpp:1324
+msgid "Dialpad"
+msgstr "Tastatura za biranje"
+
+#: src/main_window.cpp:1380
+msgid "Adjust brightness"
+msgstr "Prilagodi osvjetljenje"
+
+#: src/main_window.cpp:1403
+msgid "Adjust whiteness"
+msgstr "Prilagodi bjelinu"
+
+#: src/main_window.cpp:1426
+msgid "Adjust color"
+msgstr "Prilagodi boju"
+
+#: src/main_window.cpp:1449
+msgid "Adjust contrast"
+msgstr "Prilagodi kontrast"
+
+#: src/main_window.cpp:1458
+msgid "Video"
+msgstr "Video"
+
+#: src/main_window.cpp:1536
+msgid "Audio"
+msgstr "Audio"
+
+#: src/main_window.cpp:2085
+#, fuzzy, c-format
+msgid "Sent DTMF %s"
+msgstr "Poša_lji DTMF kao:"
+
+#: src/main_window.cpp:2873
+msgid "_Retrieve Call"
+msgstr "Do_hvati poziv"
+
+#: src/main_window.cpp:2927
+msgid "Resume _Audio"
+msgstr "Nastavi _zvučno"
+
+#: src/main_window.cpp:2929
+msgid "Resume _Video"
+msgstr "Nastavi _Video"
+
+#: src/main_window.cpp:3545
+msgid "Transfer call to:"
+msgstr "Prenesi poziv:"
+
+#: src/main_window.cpp:3546 src/main_window.cpp:3619
+msgid "Transfer"
+msgstr "Prebaci"
+
+#: src/main_window.cpp:3617
+msgid "Reject"
+msgstr "Odbaci"
+
+#: src/main_window.cpp:3621
+msgid "Accept"
+msgstr "Prihvati"
+
+#: src/main_window.cpp:3629
+msgid "Incoming call from"
+msgstr "Dolazni poziv od"
+
+#: src/main_window.cpp:3642
+msgid "Remote URL:"
+msgstr "Udaljena adresa:"
+
+#: src/main_window.cpp:3654
+msgid "Remote Application:"
+msgstr "Udaljena aplikacija:"
+
+#: src/main_window.cpp:3981
+msgid "Click to clear"
+msgstr ""
+
+#: src/main_window.cpp:4077
+#, c-format
+msgid ""
+"Lost packets: %.1f %%\n"
+"Late packets: %.1f %%\n"
+"Round-trip delay: %d ms\n"
+"Jitter buffer: %d ms"
+msgstr ""
+"Izgubljenih paketa: %.1f %%\n"
+"Zakašnjelih pakata: %.1f %%\n"
+"Kašnjenje s kraja na kraj: %d ms\n"
+"Jitter spremnik: %d ms"
+
+#: src/main_window.cpp:4189
+msgid "Prints debug messages in the console (level between 1 and 6)"
+msgstr "Ispisuje poruke za pronalaženje grešaka u konzolu (nivo između 1 i 6)"
+
+#: src/main_window.cpp:4192
+msgid "Makes GnomeMeeting call the given URL"
+msgstr "Uspostavlja GnomeMeeting poziv na dani URL"
+
+#: src/main_window.cpp:4227
+#, fuzzy
+msgid "No usable audio plugin detected"
+msgstr "Nije otkriven upotrebljiv zvučni upravitelj"
+
+#: src/main_window.cpp:4227
+#, fuzzy
+msgid ""
+"GnomeMeeting didn't find any usable audio plugin. Make sure that your "
+"installation is correct."
+msgstr ""
+"GnomeMeeting nije pronašao nijedan upotrebljivi upravitelj zvuka. Provjerite "
+"da li jeVaša instalacija ispravna. "
+
+#: src/main_window.cpp:4249
+#, c-format
+msgid ""
+"GnomeMeeting got an invalid value for the GConf key %s.\n"
+"\n"
+"It probably means that your GConf schemas have not been correctly installed "
+"or the that permissions are not correct.\n"
+"\n"
+"Please check the FAQ (http://www.gnomemeeting.org/faq.php), the "
+"throubleshoot section of the GConf site (http://www.gnome.org/projects/"
+"gconf/) or the mailing list archives for more information (http://mail.gnome."
+"org) about this problem."
+msgstr ""
+"GnomeMeeting ima pogrešnu vrijednost za GConf tipku %s.\n"
+"\n"
+"To vjerovatno znači da Vaše GConf sheme nisu tačno instalirane ili da "
+"dozvole nisu ispravne.\n"
+"\n"
+"Molim provjerite na FAQ (HTTP://www.gnomemeetin.org/faq/.php), odjeljak sa "
+"problemima na GConf stranicama (http//www.gnome.org/projects/gconf/) ili u "
+"arhivama dopisnih lista za više informacija (http:/mail.gnome.org)  o ovom "
+"problemu."
+
+#: src/main_window.cpp:4252
+msgid "Gconf key error"
+msgstr "Gconf greška u ključu"
+
+#: src/misc.cpp:113
+msgid "Generic error"
+msgstr "Generička greška"
+
+#: src/pref_window.cpp:495 src/pref_window.cpp:853
+msgid "A"
+msgstr "A"
+
+#: src/pref_window.cpp:520
+msgid "Bandwidth"
+msgstr "Širina frekvencijskog pojasa"
+
+#: src/pref_window.cpp:642
+msgid "Personal Information"
+msgstr "Vlastiti podaci"
+
+#: src/pref_window.cpp:647
+msgid "_First name:"
+msgstr "_Ime:"
+
+#: src/pref_window.cpp:654
+msgid "Sur_name:"
+msgstr "Prezime:"
+
+#: src/pref_window.cpp:656
+msgid "Enter your surname"
+msgstr "Upišite vaše prezime"
+
+#: src/pref_window.cpp:661
+msgid "E-_mail address:"
+msgstr "_Adresa e-pošte:"
+
+#: src/pref_window.cpp:668
+msgid "_Comment:"
+msgstr "_Komentar:"
+
+#: src/pref_window.cpp:670
+msgid "Enter a comment about yourself"
+msgstr "Upišite komentar o sebi."
+
+#: src/pref_window.cpp:675
+msgid "_Location:"
+msgstr "_Mjesto:"
+
+#: src/pref_window.cpp:677
+msgid "Enter your country or city"
+msgstr "Upišite ime vaše zemlje ili grada."
+
+#. Add the update button
+#: src/pref_window.cpp:683 src/pref_window.cpp:1012 src/pref_window.cpp:1061
+msgid "_Apply"
+msgstr "_Primjeni"
+
+#: src/pref_window.cpp:683
+#, fuzzy
+msgid ""
+"Click here to update the users directory you are registered to with the new "
+"First Name, Last Name, E-Mail, Comment and Location or to update your alias "
+"on the Gatekeeper"
+msgstr ""
+"Pritisnite ovdje za osvježavanje korisničkog direktorija na koji ste "
+"registrovani sa novim imenom, prezimenom, adresom e-pošte, komentarom i "
+"lokacijom ili za osvježavanje vašeg nadimka na Gatekeeperu."
+
+#: src/pref_window.cpp:697
+msgid "GnomeMeeting GUI"
+msgstr "GnomeMeeting GUI"
+
+#: src/pref_window.cpp:699
+msgid "_Show splash screen"
+msgstr "_Prikazuje pozdravni ekran"
+
+#: src/pref_window.cpp:701
+msgid "Start _hidden"
+msgstr "Pokreni _skriveno"
+
+#: src/pref_window.cpp:707
+msgid "Video Display"
+msgstr "Video prikaz"
+
+#: src/pref_window.cpp:709
+msgid "Place windows displaying video _above other windows"
+msgstr "Postavite prozor videa _iznad ostalih prozora"
+
+#: src/pref_window.cpp:729
+#, fuzzy
+msgid "Users Directory"
+msgstr "Korisnički direktorij"
+
+#. Add all the fields
+#: src/pref_window.cpp:733
+#, fuzzy
+msgid "Users directory:"
+msgstr "Direktorij korisnika:"
+
+#: src/pref_window.cpp:733
+#, fuzzy
+msgid "The users directory server to register with"
+msgstr "Server imenika korisnika za registraciju."
+
+#: src/pref_window.cpp:735
+msgid "Enable _registering"
+msgstr "Omogući  _registrovanje"
+
+#: src/pref_window.cpp:735
+#, fuzzy
+msgid "If enabled, register with the selected users directory"
+msgstr "Ako je uključeno, registrovat ćete se na odabrani korisnički imenik"
+
+#: src/pref_window.cpp:737
+msgid "_Publish my details in the users directory when registering"
+msgstr "Objavi moje detalje u korisničkom imeniku _prilikom registracije"
+
+#: src/pref_window.cpp:737
+#, fuzzy
+msgid ""
+"If enabled, your details are shown to people browsing the users directory. "
+"If disabled, you are not visible to users browsing the users directory, but "
+"they can still use the callto URL to call you."
+msgstr ""
+"Ako je omogućeno, vaši detalji su prikazani ljudima koji pregledavaju vaš "
+"korisnički direktorij. Ako je onemogućeno, detalji nisu prikazani, ali "
+"korisnici i dalje mogu koristiti \"pozovi\" URL da vas pozovu."
+
+#: src/pref_window.cpp:750 src/pref_window.cpp:1931
+msgid "Call Forwarding"
+msgstr "Preusmjeravanje poziva"
+
+#: src/pref_window.cpp:755
+msgid "Forward calls to _host:"
+msgstr "Proslijediti pozive prema _računaru:"
+
+#: src/pref_window.cpp:760
+msgid "_Always forward calls to the given host"
+msgstr "_Uvijek prosljeđuj pozive datom računaru"
+
+#: src/pref_window.cpp:760
+msgid ""
+"If enabled, all incoming calls will be forwarded to the host that is "
+"specified in the field above"
+msgstr ""
+"Ako je uključeno, svi dolazni pozivi biti će proslijeđeni računaru "
+"naznačenom u polju iznad."
+
+#: src/pref_window.cpp:762
+msgid "Forward calls to the given host if _no answer"
+msgstr "Proslijedi pozive prema danom računaru ako _nema odgovora"
+
+#: src/pref_window.cpp:762
+msgid ""
+"If enabled, all incoming calls will be forwarded to the host that is "
+"specified in the field above if you do not answer the call"
+msgstr ""
+"Ako je uključeno, svi dolazni pozivi, ako ne odgovorite na poziv,  biti će "
+"prosljeđeni na računar određen u gornjem polju."
+
+#: src/pref_window.cpp:764
+msgid "Forward calls to the given host if _busy"
+msgstr "Proslijedi pozive prema danom računaru ako je _linija zauzeta"
+
+#: src/pref_window.cpp:764
+msgid ""
+"If enabled, all incoming calls will be forwarded to the host that is "
+"specified in the field above if you already are in a call or if you are in "
+"Do Not Disturb mode"
+msgstr ""
+"Ako je uključeno, svi dolazni pozivi bit će proslijeđeni računaru naznačenom "
+"u polju iznad, ako je poziv već u toku ili ako ste u načinu rada \"Nemoj "
+"uznemiravati\"."
+
+#: src/pref_window.cpp:776 src/pref_window.cpp:1912
+msgid "Call Options"
+msgstr "Opcije poziva"
+
+#. Add all the fields
+#: src/pref_window.cpp:780
+msgid "Automatically _clear calls after 30 seconds of inactivity"
+msgstr "Automatski obriši pozive nakon 30 sekundi neaktivnosti"
+
+#. Translators: the full sentence is Reject or forward
+#. unanswered incoming calls after X s (seconds)
+#: src/pref_window.cpp:784
+msgid "Reject or forward unanswered incoming calls after "
+msgstr "Odbacuje ili prosljeđuje neodgovorene dolazne pozive nakon"
+
+#: src/pref_window.cpp:784
+msgid "seconds"
+msgstr "proizvod loše kvalitete"
+
+#: src/pref_window.cpp:816
+msgid "GnomeMeeting Sound Events"
+msgstr "GnomeMeeting zvučni događaji"
+
+#: src/pref_window.cpp:865 src/pref_window.cpp:874 src/pref_window.cpp:883
+msgid "Event"
+msgstr "Događaj"
+
+#: src/pref_window.cpp:894
+msgid "Sound to play:"
+msgstr "Zvuk koji treba odsvirati:"
+
+#: src/pref_window.cpp:907
+msgid "Play"
+msgstr "Sviraj"
+
+#: src/pref_window.cpp:930
+#, fuzzy
+msgid "Ring Output Device"
+msgstr "Izlazni uređaj:"
+
+#: src/pref_window.cpp:936
+#, fuzzy
+msgid "Ring Output device:"
+msgstr "Izlazni uređaj:"
+
+#: src/pref_window.cpp:936
+#, fuzzy
+msgid "Select the audio output device to use for the ring sound event"
+msgstr "Označite izlazni zvučni uređaj kojeg želite koristiti."
+
+#: src/pref_window.cpp:947
+msgid "All"
+msgstr "Sve"
+
+#: src/pref_window.cpp:949
+msgid "rfc2833"
+msgstr "rfc2833"
+
+#: src/pref_window.cpp:950
+msgid "Signal"
+msgstr "Signal"
+
+#: src/pref_window.cpp:951
+msgid "String"
+msgstr "Znakovni niz"
+
+#: src/pref_window.cpp:958
+msgid "H.323 Version 2 Settings"
+msgstr "H.323 Verzija 2 osobina"
+
+#. The toggles
+#: src/pref_window.cpp:961
+msgid "Enable H.245 _tunneling"
+msgstr "Omogući H.245 _tuneliranje"
+
+#: src/pref_window.cpp:961
+msgid ""
+"This enables H.245 Tunneling mode. In H.245 Tunneling mode H.245 messages "
+"are encapsulated into the the H.225 channel (port 1720). This saves one TCP "
+"connection during calls. H.245 Tunneling was introduced in H.323v2 and "
+"Netmeeting does not support it. Using both Fast Start and H.245 Tunneling "
+"can crash some versions of Netmeeting."
+msgstr ""
+"Ovo omogućava H.245 mod tuneliranja. U H.245 modu tuneliranja H.245 poruke "
+"su enkapsulirane u H.225 kanal (port 1720). Ovo uštedi jednu TCP konekciju "
+"za vrijeme trajanja poziva. H.245 tuneliranje je predstavljeno u H.323v2 "
+"Netmeeting ga ne podržava. Upotreba Fast Start i H.245 tuneliranja "
+"istovremeno može dovesti do rušenja nekih verzija Netmeetinga."
+
+#: src/pref_window.cpp:963
+msgid "Enable _early H.245"
+msgstr "Omogući _rani H.245"
+
+#: src/pref_window.cpp:965
+msgid "Enable fast _start procedure"
+msgstr "Omogući fast _start proceduru"
+
+#: src/pref_window.cpp:965
+msgid ""
+"Connection will be established in Fast Start mode. Fast Start is a new way "
+"to start calls faster that was introduced in H.323v2. It is not supported by "
+"Netmeeting and using both Fast Start and H.245 Tunneling can crash some "
+"versions of Netmeeting."
+msgstr ""
+"Veza će biti ostvarena u Fast Start modu. Fast Start je novi brži način za "
+"ostvarivanje poziva nego što je predstavljeno u H.323v2. On nije podržan od "
+"strane Netmeetinga i koristeći zajedno Fast Start i H.245 tuneliranje "
+"možesrušiti neke verzije Netmeetinga."
+
+#: src/pref_window.cpp:971
+msgid "DTMF Sending"
+msgstr "DTMF slanje"
+
+#: src/pref_window.cpp:973
+msgid "_Send DTMF as:"
+msgstr "Poša_lji DTMF kao:"
+
+#: src/pref_window.cpp:973
+msgid ""
+"This permits to set the mode for DTMFs sending. The values can be \"All\", "
+"\"None\", \"rfc2833\", \"Signal\" or \"String\" (default is \"All\"). "
+"Choosing other values than \"All\", \"String\" or \"rfc2833\" disables the "
+"Text Chat."
+msgstr ""
+"Navedeno omogućava postavljanje moda za slanje DTMF tonova. Sljedeće "
+"vrijednosti mogu biti \"All\", \"None\", \"rfc2833\" (2), \"Signal\" (3) ili "
+"\"String\" (4) (podrazumijevano je \"All\"). Odabir drugih vrijednosti od "
+"\"All\", \"String\" ili \"rfc2833\" onemogućuju tekstualni razgovor."
+
+#: src/pref_window.cpp:984
+msgid "Do not register"
+msgstr "Nemoj se registrovati"
+
+#: src/pref_window.cpp:987
+msgid "Automatically discover"
+msgstr "Automatski otkrij"
+
+#: src/pref_window.cpp:993
+msgid "Gatekeeper"
+msgstr "Gatekeeper"
+
+#: src/pref_window.cpp:995
+msgid "Gatekeeper _ID:"
+msgstr "Gatekeeper _ID:"
+
+#: src/pref_window.cpp:997
+msgid "Gatekeeper _host:"
+msgstr "Gatekeeper _računar:"
+
+#: src/pref_window.cpp:999
+msgid "Gatekeeper _alias:"
+msgstr "Gatekeeper _alias:"
+
+#: src/pref_window.cpp:1002
+msgid "Gatekeeper _password:"
+msgstr "Gatekeeper _šifra:"
+
+#. Translators: the full sentence is Registration timeout of X minutes
+#: src/pref_window.cpp:1006
+#, fuzzy
+msgid "Registration timeout of"
+msgstr "Metoda registracije"
+
+#: src/pref_window.cpp:1006
+msgid "minutes"
+msgstr ""
+
+#: src/pref_window.cpp:1008
+msgid "Register this alias as the primary alias with the gatekeeper"
+msgstr "Registruje alias kao primarni alias na gatekeeperu"
+
+#: src/pref_window.cpp:1008
+msgid ""
+"Use this option to ensure the above alias is used as the primary alias when "
+"registering with a gatekeeper. This may be required if your gatekeeper can "
+"only perform authentication using the first alias in the list."
+msgstr ""
+"Koristi ovu mogućnost kako bi bio siguran da se gornje drugo ime koristi kao "
+"osnovno drugo ime kod registrovanja gatekeeperom. To bi se moglo zahtjevati "
+"ako vaš gatekeeper može izvesti samo prijavljivanje koristeći prvo drugo ime "
+"na popisu."
+
+#: src/pref_window.cpp:1010
+msgid "Registering method:"
+msgstr "Metoda registracije:"
+
+#: src/pref_window.cpp:1012
+msgid "Click here to update your Gatekeeper settings"
+msgstr "Pritisnite ovdje za osvježavanje vaše Gatekeeper osobine."
+
+#: src/pref_window.cpp:1025
+msgid "Gateway/Proxy"
+msgstr "Gateway/Proxy"
+
+#: src/pref_window.cpp:1027
+msgid "Gateway / Proxy host:"
+msgstr "Gateway / Proxy računar:"
+
+#: src/pref_window.cpp:1029
+msgid "Use gateway or proxy"
+msgstr "Koristi gateway ili proxy"
+
+#: src/pref_window.cpp:1043
+#, fuzzy
+msgid "IP Translation"
+msgstr "Omogući IP prevođenje"
+
+#: src/pref_window.cpp:1045
+msgid "Enable IP _translation"
+msgstr "Omogući IP _prevođenje"
+
+#: src/pref_window.cpp:1045
+msgid ""
+"This enables IP translation. IP translation is useful if GnomeMeeting is "
+"running behind a NAT/PAT router. You have to put the public IP of the router "
+"in the field below. If you are registered to ils.seconix.com, GnomeMeeting "
+"will automatically fetch the public IP using the ILS service. If your router "
+"natively supports H.323, you can disable this."
+msgstr ""
+"Navedeno omogućava IP translaciju. IP translacija je korisna ukoliko "
+"GnomeMeeting pokrećete iza NAT/PAT rutera. Morate staviti javnu IP adresu "
+"rutera u polje ispod. Ukoliko ste registrovani na ils.seconix.com, "
+"GnomeMeeting će automatski dohvatiti javni IP koristeći ILS servis. Ukoliko "
+"vaš ruter sam po sebi podržava H.323, možete onemogućiti ovo."
+
+#: src/pref_window.cpp:1047
+msgid "Enable _automatic IP checking"
+msgstr "Omogući _automatsku IP provjeru"
+
+#: src/pref_window.cpp:1047
+msgid ""
+"This enables IP checking from seconix.com and fills the IP in the public IP "
+"of the NAT/PAT gateway field of GnomeMeeting. The returned IP is only used "
+"when IP Translation is enabled. If you disable IP checking, you will have to "
+"manually enter the IP of your gateway in the GnomeMeeting preferences."
+msgstr ""
+"Navedeno omogućava IP provjeru sa seconix.com i zapisuje IP u javni IP od "
+"NAT/PAT pristupnog polja u GnomeMeetingu. Povratni IP se koristi samo kada "
+"je IP Translacija uključena. Ukoliko isključite IP provjeru, morat ćete "
+"ručno unijeti IP od vašeg rutera u GnomeMeeting osobinama."
+
+#: src/pref_window.cpp:1049
+msgid "Public _IP of the NAT/PAT router:"
+msgstr "Javni IP ili NAT/PAT ruter:"
+
+#: src/pref_window.cpp:1049
+msgid ""
+"Enter the public IP of your NAT/PAT router if you want to use IP "
+"translation. If you are registered to ils.seconix.com, GnomeMeeting will "
+"automatically fetch the public IP using the ILS service."
+msgstr ""
+"Unesite javni IP vašeg NAT/PAT rutera ako želite koristiti IP prevođenje. "
+"Ako ste registrovani na ils.seconix.com, GnomeMeeting će automatski dobaviti "
+"javnu IP adresu koristeći ILS servis."
+
+#: src/pref_window.cpp:1055
+msgid "STUN Support"
+msgstr ""
+
+#: src/pref_window.cpp:1057
+msgid "Enable _STUN Support"
+msgstr ""
+
+#: src/pref_window.cpp:1059
+#, fuzzy
+msgid "STUN Se_rver:"
+msgstr "Novi server"
+
+#: src/pref_window.cpp:1061
+#, fuzzy
+msgid "Click here to update your STUN Server settings"
+msgstr "Pritisnite ovdje za osvježavanje vaše Gatekeeper osobine."
+
+#: src/pref_window.cpp:1078
+msgid "Low"
+msgstr "Nisko"
+
+#: src/pref_window.cpp:1079
+msgid "Medium"
+msgstr "Srednje"
+
+#: src/pref_window.cpp:1080
+msgid "High"
+msgstr "Visok"
+
+#: src/pref_window.cpp:1081
+msgid "AGC"
+msgstr "AGC"
+
+#: src/pref_window.cpp:1084
+msgid "POTS"
+msgstr "POTS"
+
+#: src/pref_window.cpp:1085
+msgid "Headset"
+msgstr "Naglavna mikrotelefonska kombinacija."
+
+#: src/pref_window.cpp:1093
+msgid "Audio Plugin"
+msgstr "Tonski dodatak"
+
+#: src/pref_window.cpp:1098
+msgid "Audio plugin:"
+msgstr "Audio dodatak:"
+
+#: src/pref_window.cpp:1098
+msgid ""
+"The audio plugin that will be used to detect the devices and manage them."
+msgstr ""
+"Dodatak za zvuk će se koristiti za pronalaženje uređaja i upravljanje njima."
+
+#: src/pref_window.cpp:1104 src/pref_window.cpp:1956
+msgid "Audio Devices"
+msgstr "Audio uređaji"
+
+#: src/pref_window.cpp:1111
+msgid "Output device:"
+msgstr "Izlazni uređaj:"
+
+#: src/pref_window.cpp:1118 src/pref_window.cpp:1187
+msgid "Input device:"
+msgstr "Ulazni uređaj:"
+
+#: src/pref_window.cpp:1124
+msgid "Quicknet Hardware"
+msgstr "Quicknet hardver"
+
+#: src/pref_window.cpp:1126
+msgid "Echo _cancellation:"
+msgstr "Poništavanje _jeke"
+
+#: src/pref_window.cpp:1128
+msgid "Output device type:"
+msgstr "Tip izlaznog uređaja:"
+
+#: src/pref_window.cpp:1131
+msgid "Country _code:"
+msgstr "Kod _zemlje:"
+
+#: src/pref_window.cpp:1131
+msgid ""
+"The two-letter country code of your country (e.g.: BE, UK, FR, DE, ...)."
+msgstr "Dvo-slovni kod vaše države (npr.: BS, UK, FR, DE, ...)."
+
+#. That button will refresh the devices list
+#: src/pref_window.cpp:1138 src/pref_window.cpp:1212
+msgid "_Detect devices"
+msgstr "Pro_nađi uređaje"
+
+#: src/pref_window.cpp:1138
+msgid "Click here to refresh the devices list"
+msgstr "Ovdje pritisnite za osvježavanje popisa uređaja."
+
+#: src/pref_window.cpp:1156
+msgid "Small"
+msgstr "Mali"
+
+#: src/pref_window.cpp:1157
+msgid "Large"
+msgstr "Veliko"
+
+#: src/pref_window.cpp:1159
+msgid "PAL (Europe)"
+msgstr "PAL (Europa)"
+
+#: src/pref_window.cpp:1160
+msgid "NTSC (America)"
+msgstr "NTSC (America)"
+
+#: src/pref_window.cpp:1161
+msgid "SECAM (France)"
+msgstr "SECAM (Francuska)"
+
+#: src/pref_window.cpp:1162
+msgid "Auto"
+msgstr "Automatski"
+
+#: src/pref_window.cpp:1171
+msgid "Video Plugin"
+msgstr "Video dodatak"
+
+#: src/pref_window.cpp:1175
+msgid "Video plugin:"
+msgstr "Video dodatak:"
+
+#: src/pref_window.cpp:1181 src/pref_window.cpp:1960
+msgid "Video Devices"
+msgstr "Video uređaji"
+
+#. Video Channel
+#: src/pref_window.cpp:1191
+msgid "Channel:"
+msgstr "Kanali"
+
+#: src/pref_window.cpp:1193
+msgid "Size:"
+msgstr "Veličina:"
+
+#: src/pref_window.cpp:1195
+msgid "Format:"
+msgstr "Format:"
+
+#: src/pref_window.cpp:1198
+msgid "Image:"
+msgstr "Slika:"
+
+#: src/pref_window.cpp:1212
+msgid "Click here to refresh the devices list."
+msgstr "Pritisnite ovdje za osvježavanje liste uređaja"
+
+#: src/pref_window.cpp:1235
+msgid "Available Audio Codecs"
+msgstr "Dostupni kodeci za zvuk"
+
+#: src/pref_window.cpp:1250
+msgid "Audio Codecs Settings"
+msgstr "Osobine zvučnih kodeka"
+
+#. Translators: the full sentence is Automatically adjust jitter buffer
+#. between X and Y ms
+#: src/pref_window.cpp:1254
+msgid "Automatically adjust _jitter buffer between"
+msgstr "Automatski podesi međuspremnik trzaja između"
+
+#: src/pref_window.cpp:1254
+msgid "and"
+msgstr "i"
+
+#: src/pref_window.cpp:1254
+msgid "ms"
+msgstr "ms"
+
+#: src/pref_window.cpp:1254
+msgid "The minimum jitter buffer size for audio reception (in ms)."
+msgstr "Minimalna veličina jitter spremnika za audio prihvat (u ms)."
+
+#: src/pref_window.cpp:1254
+msgid "The maximum jitter buffer size for audio reception (in ms)."
+msgstr "Veličina maksimalnog jittera za prihvat zvuka (u ms)."
+
+#: src/pref_window.cpp:1256
+msgid "Enable silence _detection"
+msgstr "Omogući _otkrivanje tišine"
+
+#: src/pref_window.cpp:1256
+msgid "If enabled, use silence detection with the GSM and G.711 codecs."
+msgstr "Ako je omogućena, upotrebite otkrivanje tišine s GSM i G.711 kodecima."
+
+#: src/pref_window.cpp:1268 src/pref_window.cpp:1903
+msgid "General Settings"
+msgstr "Opće osobine"
+
+#. Add fields
+#: src/pref_window.cpp:1272
+msgid "Enable video _transmission"
+msgstr "Omogući video prijenos"
+
+#: src/pref_window.cpp:1272
+msgid "If enabled, video is transmitted during a call."
+msgstr "Ako je omogućen, video se prenosi tokom poziva."
+
+#: src/pref_window.cpp:1274
+msgid "Enable video _reception"
+msgstr "Omogući video prijem"
+
+#: src/pref_window.cpp:1274
+msgid "If enabled, allows video to be received during a call."
+msgstr "Ukoliko je uključeno, dozvoljava primanje videa prilikom poziva."
+
+#: src/pref_window.cpp:1279
+msgid "Bandwidth Control"
+msgstr "Kontrola širine frekvencijskog pojasa"
+
+#. Translators: the full sentence is Maximum video bandwidth of X kB/s
+#: src/pref_window.cpp:1282
+msgid "Maximum video _bandwidth of"
+msgstr "Maksimalna propusna širina videa od"
+
+#: src/pref_window.cpp:1282
+msgid ""
+"The maximum video bandwidth in kbytes/s. The video quality and the number of "
+"transmitted frames per second will be dynamically adjusted above their "
+"minimum during calls to try to minimize the bandwidth to the given value."
+msgstr ""
+"Maksimalna propusnost video signala u kilobajtima/s. U skladu s datim brojem "
+"podesit će se kvaliteta video signala i broj prenošenih okvira u sekundi."
+
+#: src/pref_window.cpp:1282
+msgid "kB/s"
+msgstr "kB/s"
+
+#: src/pref_window.cpp:1288
+msgid "Advanced Quality Settings"
+msgstr "Naprednije osobine kvalitete"
+
+#. Translators: the full sentence is Keep a minimum video quality of X %
+#: src/pref_window.cpp:1291
+msgid "Frame Rate"
+msgstr ""
+
+#: src/pref_window.cpp:1291
+#, fuzzy
+msgid "Picture Quality"
+msgstr "Slika"
+
+#: src/pref_window.cpp:1291
+msgid ""
+"Choose if you want to favour speed or quality for the transmitted video."
+msgstr ""
+
+#. Translators: the full sentence is Transmit X background blocks with each
+#. frame
+#: src/pref_window.cpp:1295
+msgid "Transmit"
+msgstr "Prenijeti"
+
+#: src/pref_window.cpp:1295
+#, fuzzy
+msgid ""
+"Choose the number of blocks (that have not changed) transmitted with each "
+"frame. These blocks fill in the background."
+msgstr ""
+"Odaberite broj blokova (koji se nisu promjenili) koji će biti odaslani sa "
+"svakim novim okvirom. Ovi blokovi ispunjavaju pozadinu."
+
+#: src/pref_window.cpp:1295
+msgid "background _blocks with each frame"
+msgstr "pozadinski _blokovi sa svakim okvirom"
+
+#: src/pref_window.cpp:1486 src/pref_window.cpp:1514
+msgid "Choose a Picture"
+msgstr "Odaberite sliku"
+
+#: src/pref_window.cpp:1883
+#, fuzzy
+msgid "GnomeMeeting Preferences"
+msgstr "GnomeMeeting"
+
+#: src/pref_window.cpp:1897
+msgid "General"
+msgstr "Općenito"
+
+#: src/pref_window.cpp:1898
+msgid "Personal Data"
+msgstr "Vlastiti podaci"
+
+#: src/pref_window.cpp:1908
+msgid "Directory Settings"
+msgstr "Direktoriji:"
+
+#: src/pref_window.cpp:1916
+msgid "NAT Settings"
+msgstr "NAT Osobine"
+
+#: src/pref_window.cpp:1921
+msgid "Sound Events"
+msgstr "Zvučni efekt"
+
+#: src/pref_window.cpp:1925
+msgid "H.323 Settings"
+msgstr "H.323 osobine"
+
+#: src/pref_window.cpp:1927
+msgid "Advanced Settings"
+msgstr "Napredne mogućnosti"
+
+#: src/pref_window.cpp:1936
+msgid "Gatekeeper Settings"
+msgstr "Osobine Gatekeeper-a"
+
+#: src/pref_window.cpp:1941
+msgid "Gateway / Proxy Settings"
+msgstr "Osobine Gateway / Proxy"
+
+#: src/pref_window.cpp:1945
+msgid "Codecs"
+msgstr "Kodeci"
+
+#: src/pref_window.cpp:1947
+msgid "Audio Codecs"
+msgstr "Audio Kodeci"
+
+#: src/pref_window.cpp:1951
+msgid "Video Codecs"
+msgstr "Video Kodeci"
+
+#: src/pref_window.cpp:1955
+msgid "Devices"
+msgstr "Uređaji"
+
+#: src/sound_handling.cpp:329
+msgid "Opening device for playing"
+msgstr "Otvaram uređaj za reprodukciju"
+
+#: src/sound_handling.cpp:331
+msgid "Opening device for recording"
+msgstr "Otvaram uređaj za snimanje"
+
+#: src/sound_handling.cpp:343 src/sound_handling.cpp:345
+#: src/videograbber.cpp:689
+msgid "Failed to open the device"
+msgstr "Nije uspjelo otvaranje uređaja"
+
+#: src/sound_handling.cpp:343
+#, c-format
+msgid ""
+"Impossible to open the selected audio device (%s) for recording. Please "
+"check your audio setup, the permissions and that the device is not busy."
+msgstr ""
+"Nije moguće otvoriti odabrani zvučni uređaj (%s) za snimanje. Molimo "
+"provjerite vaše zvučne osobine, dozvole, i da uređaj nije zauzet."
+
+#: src/sound_handling.cpp:345
+#, c-format
+msgid ""
+"Impossible to open the selected audio device (%s) for playing. Please check "
+"your audio setup, the permissions and that the device is not busy."
+msgstr ""
+"Nije moguće otvoriti odabrani zvučni uređaj (%s) za reprodukciju. Molimo "
+"provjerite vaše zvučne osobine, dozvole, i da uređaj nije zauzet."
+
+#: src/sound_handling.cpp:384 src/sound_handling.cpp:460
+msgid "Cannot use the audio device"
+msgstr "Ne mogu koristiti audio  uređaj-"
+
+#: src/sound_handling.cpp:384
+#, c-format
+msgid ""
+"The selected audio device (%s) was successfully opened but it is impossible "
+"to read data from this device. Please check your audio setup."
+msgstr ""
+"Odabrani uređaj za zvuk (%s) je uspješno otvoren ali je nemoguće čitati "
+"podatke s tog uređaja. Molimo provjerite osobine vašeg zvuka."
+
+#: src/sound_handling.cpp:393
+msgid "Recording your voice"
+msgstr "Snimanje vašeg glasa"
+
+#: src/sound_handling.cpp:435
+msgid "Recording and playing back"
+msgstr "Snimanje i sviranje"
+
+#: src/sound_handling.cpp:460
+#, c-format
+msgid ""
+"The selected audio device (%s) was successfully opened but it is impossible "
+"to write data to this device. Please check your audio setup."
+msgstr ""
+"Odabrani uređaj za zvuk (%s) je uspješno otvoren ali je nemoguće pisati "
+"podatke na taj uređaj. Molimo provjerite osobine vašeg zvuka."
+
+#: src/sound_handling.cpp:583
+#, c-format
+msgid ""
+"GnomeMeeting is now recording from %s and playing back to %s. Please say \"1 "
+"2 3\" in your microphone, you should hear yourself back into the speakers "
+"with a 4 seconds delay."
+msgstr ""
+"GnomeMeeting trenutno snima iz %s i reproducira na %s. Molim recite \"12 3\" "
+"u mikrofon, trebali bi se čuti u slušalicama sa kašnjenjem od 4 sekunde."
+
+#: src/stunclient.cpp:102
+msgid "Unknown NAT"
+msgstr ""
+
+#: src/stunclient.cpp:102
+#, fuzzy
+msgid "Open NAT"
+msgstr "Otvori URI"
+
+#: src/stunclient.cpp:103
+msgid "Cone NAT"
+msgstr ""
+
+#: src/stunclient.cpp:103
+msgid "Restricted NAT"
+msgstr ""
+
+#: src/stunclient.cpp:103
+msgid "Port Restricted NAT"
+msgstr ""
+
+#: src/stunclient.cpp:104
+msgid "Symmetric NAT"
+msgstr ""
+
+#: src/stunclient.cpp:104
+msgid "Symmetric Firewall"
+msgstr ""
+
+#: src/stunclient.cpp:104
+msgid "Blocked"
+msgstr ""
+
+#: src/stunclient.cpp:105
+msgid "Partially Blocked"
+msgstr ""
+
+#: src/stunclient.cpp:120 src/stunclient.cpp:243
+#, fuzzy
+msgid "Removed STUN server"
+msgstr "Udaljeni korisnik"
+
+#: src/stunclient.cpp:137
+#, c-format
+msgid "Set STUN server to %s (%s)"
+msgstr ""
+
+#: src/stunclient.cpp:157
+#, c-format
+msgid ""
+"STUN test result: %s.\n"
+"\n"
+"GnomeMeeting could not detect the type of NAT you are using. The most "
+"appropriate method, if your router does not natively support H.323, is "
+"probably to forward the required ports to your internal machine and use IP "
+"translation if you are behind a NAT router. Please also make sure you are "
+"not running a local firewall."
+msgstr ""
+
+#: src/stunclient.cpp:163
+#, c-format
+msgid ""
+"STUN test result: %s.\n"
+"\n"
+"Your system does not need any specific configuration as long as you do not "
+"have a local firewall blocking the ports required by GnomeMeeting."
+msgstr ""
+
+#: src/stunclient.cpp:168
+msgid ""
+"GnomeMeeting detected Symmetric NAT. The most appropriate method, if your "
+"router does not natively support H.323, is to forward the required ports to "
+"your internal machine in order to change your Symmetric NAT into Cone NAT. "
+"Running this test again after the port forwarding has been done should "
+"report Cone NAT and allow GnomeMeeting to be used with STUN support enabled. "
+"If it does not report Cone NAT, then it means that there is a problem in "
+"your forwarding rules."
+msgstr ""
+
+#: src/stunclient.cpp:173
+#, c-format
+msgid ""
+"STUN test result: %s.\n"
+"\n"
+"Using a STUN server is most probably the most appropriate method if your "
+"router does not natively support H.323.\n"
+"Notice that STUN support is not sufficient if you want to contact H.323 "
+"clients that do not support H.245 Tunneling like Netmeeting. In that case "
+"you will have to use the classical IP translation and port forwarding.\n"
+"\n"
+"Enable STUN Support?"
+msgstr ""
+
+#: src/stunclient.cpp:182 src/stunclient.cpp:196
+msgid "NAT Detection Successfull"
+msgstr ""
+
+#: src/stunclient.cpp:207
+msgid "The type of NAT was successfully detected"
+msgstr ""
+
+#: src/stunclient.cpp:232
+#, c-format
+msgid "Set STUN server to %s"
+msgstr ""
+
+#: src/tools.cpp:171 src/tools.cpp:191
+msgid "PC-To-Phone Settings"
+msgstr "Osobine računar-telefon"
+
+#: src/tools.cpp:180
+#, fuzzy
+msgid ""
+"You can make calls to regular phones and cell numbers worldwide using "
+"GnomeMeeting. To enable this, you need to register an account using the URL "
+"below, then enter your Account number and PIN, and finally enable "
+"registering to the GnomeMeeting PC-To-Phone service.\n"
+"\n"
+"Please make sure you are using the URL below to get your account otherwise "
+"the service will not work."
+msgstr ""
+"Možete napraviti pozive na normalne telefone i mobitele širom svijeta "
+"koristeći GnomeMeeting i MicroTelco servis od QuickNet Technologies. Da "
+"navedeno možete omogućiti potrebno je unijeti MicroTelco broj računa i PIN "
+"dole, te tada omogućite prijavu na MicroTelco servis. Molim, posjetite "
+"GnomeMeeting stranicu za više informacija."
+
+#: src/tools.cpp:193
+msgid "Account _number:"
+msgstr "_Broj računa:"
+
+#: src/tools.cpp:193
+msgid "Use your MicroTelco account number"
+msgstr "Koristite broj vašeg korisničkog računa u MicroTelco "
+
+#: src/tools.cpp:196
+msgid "_Pin:"
+msgstr "_Pin:"
+
+#: src/tools.cpp:196
+msgid "Use your MicroTelco PIN"
+msgstr "Koristite vaš PIN u MicroTelco"
+
+#: src/tools.cpp:202
+msgid "Use PC-To-Phone service"
+msgstr "Koristi uslugu PC-Na-Telefon"
+
+#: src/tools.cpp:215
+#, fuzzy
+msgid ""
+"Click on one of the following links to get more information about your "
+"existing GnomeMeeting PC-To-Phone account, or to create a new account."
+msgstr ""
+"Kliknite na jedan od sljedećih linkova da dobijete više informacija o vašem "
+"postojećem MicroTelco računu ili da napravite novi račun."
+
+#: src/tools.cpp:224
+#, fuzzy
+msgid "Get a GnomeMeeting PC-To-Phone account"
+msgstr "Upravlja vašim PC-To-Phone korisničkim računom"
+
+#: src/tools.cpp:238
+msgid "Recharge the account"
+msgstr ""
+
+#: src/tools.cpp:252
+#, fuzzy
+msgid "Consult the balance history"
+msgstr "Pogledaj historiju poziva"
+
+#: src/tools.cpp:266
+#, fuzzy
+msgid "Consult the calls history"
+msgstr "Pogledaj historiju poziva"
+
+#: src/tray.cpp:244
+msgid "GnomeMeeting Tray Icon"
+msgstr "GnomeMeeting sličica radne površine"
+
+#: src/tray.cpp:258
+msgid "_Connect"
+msgstr "_Spoji"
+
+#: src/urlhandler.cpp:77
+msgid ""
+"The call transfer failed, the user was either unreachable, or simply busy "
+"when he received the call transfer request."
+msgstr ""
+"Nije uspjelo uspostavljanje poziva, jer je korisnik ili nedostupan ili "
+"zauzet tokom zahtjeva za primanjem signala."
+
+#: src/urlhandler.cpp:385
+#, c-format
+msgid "No contact with speed dial %s# found, will call number %s instead"
+msgstr ""
+"Nije pronađen kontakt s brzim biranjem %s#, umjesto njega ću pozvati broj %s"
+
+#: src/urlhandler.cpp:401
+msgid "Invalid URL handler"
+msgstr "Neispravan URL upravljač"
+
+#: src/urlhandler.cpp:401
+msgid ""
+"Please specify a valid URL handler. Currently both h323: and callto: are "
+"supported."
+msgstr ""
+"Molim odredite ispravni upravljač za adrese. Trenutno su podržani i h323: i "
+"callto:."
+
+#: src/urlhandler.cpp:413
+#, c-format
+msgid "Calling %s"
+msgstr "Pozivam %s"
+
+#: src/urlhandler.cpp:416
+#, c-format
+msgid "Transferring call to %s"
+msgstr "Prebacujem poziv na %s"
+
+#: src/videograbber.cpp:319
+#, c-format
+msgid "Opening video device %s with plugin %s"
+msgstr "Otvaram video uređaj %s sa dodatkom %s"
+
+#: src/videograbber.cpp:347
+#, c-format
+msgid "Successfully opened video device %s, channel %d"
+msgstr "Uspješno otvoren video uređaj %s, kanal %d"
+
+#: src/videograbber.cpp:358
+#, c-format
+msgid "Error while opening video device %s"
+msgstr "Greška prilikom otvaranja video uređaja %s"
+
+#. Translators: Do not translate MovingLogo and Picture
+#: src/videograbber.cpp:362
+msgid ""
+"A moving GnomeMeeting logo will be transmitted during calls. Notice that you "
+"can always transmit a given image or the moving GnomeMeeting logo by "
+"choosing \"Picture\" as video plugin and \"MovingLogo\" or \"StaticPicture\" "
+"as device."
+msgstr ""
+"Pomični GnomeMeeting logo prenijet će se tokom poziva. Uočite da uvijek "
+"možete prenijeti dobivenu sliku ili pomični GnomeMeeting logo odabiranjem "
+"\"Slika\" kao video dodatak i \"PomičniLogo\" ili \"NepomičnaSlika\"kao "
+"uređaj."
+
+#: src/videograbber.cpp:364
+msgid "Couldn't open the video device"
+msgstr "Ne mogu otvoriti video uređaj"
+
+#: src/videograbber.cpp:368
+msgid ""
+"There was an error while opening the device. Please check your permissions "
+"and make sure that the appropriate driver is loaded."
+msgstr ""
+"Došlo je do greške prilikom otvaranja uređaja. Molimo provjerite vaše "
+"dozvole te dali su učitani odgovarajući upravljački program."
+
+#: src/videograbber.cpp:372 src/videograbber.cpp:667
+msgid "Your video driver doesn't support the requested video format."
+msgstr "Upravljački program vašeg videa ne podržava zahtjevani video oblik."
+
+#: src/videograbber.cpp:376
+msgid "Could not open the chosen channel."
+msgstr "Ne mogu otvoriti izabrani kanal."
+
+#: src/videograbber.cpp:380
+msgid ""
+"Your driver doesn't seem to support any of the colour formats supported by "
+"GnomeMeeting.\n"
+" Please check your kernel driver documentation in order to determine which "
+"Palette is supported."
+msgstr ""
+"Čini se da vaš upravljački program ne podržava nijedan oblik boje koju "
+"podržava GnomeMeeting.\n"
+"Molim, provjerite dokumentaciju upravljačkog programa kako biste odredili "
+"koja paleta boja je podržana."
+
+#: src/videograbber.cpp:384
+msgid "Error while setting the frame rate."
+msgstr "Greška prilikom postavljanja brzine promjene okvira."
+
+#: src/videograbber.cpp:388
+msgid "Error while setting the frame size."
+msgstr "Greška prilikom postavljanja veličine okvira."
+
+#: src/videograbber.cpp:428
+msgid "Opened the video device using the \"Picture\" video plugin"
+msgstr "Otvoren video uređaj koristeći \"slika\" video dodatak"
+
+#: src/videograbber.cpp:567
+msgid "Picture"
+msgstr "Slika"
+
+#: src/videograbber.cpp:579
+#, c-format
+msgid ""
+"GnomeMeeting is now testing the %s video device. If you experience machine "
+"crashes, then report a bug to the video driver author."
+msgstr ""
+"GnomeMeeting trenutno testira %s video uređaj. Ako se mašina sruši,prijavite "
+"grešku autoru upravljačkog programa za video."
+
+#: src/videograbber.cpp:641
+#, c-format
+msgid "Test %d done"
+msgstr "Test %d gotov"
+
+#: src/videograbber.cpp:643
+#, c-format
+msgid "Test %d failed"
+msgstr "Test %d nije uspio"
+
+#: src/videograbber.cpp:662
+#, c-format
+msgid "Error while opening %s."
+msgstr "Greška prilikom otvaranja %s."
+
+#: src/videograbber.cpp:671
+msgid "Could not open the chosen channel with the chosen video format."
+msgstr "Ne mogu otvoriti izabrani kanal sa izabranim formatom videa."
+
+#: src/videograbber.cpp:675
+msgid ""
+"Your driver doesn't support any of the color formats tried by GnomeMeeting"
+msgstr ""
+"Vaš upravljački program ne podržava oblike boja koje pokušava GnomeMeeting"
+
+#: src/videograbber.cpp:679
+msgid "Error with the frame rate."
+msgstr "Greška sa brzinom promjene okvira."
+
+#: src/videograbber.cpp:683
+msgid "Error with the frame size."
+msgstr "Greška sa veličinom okvira."
+
+#~ msgid "Fullscreen height"
+#~ msgstr "Visina Cijelog prikaza"
+
+#~ msgid "Fullscreen width"
+#~ msgstr "Širina Cijelog prikaza"
+
+#~ msgid "Minimum transmitted FPS"
+#~ msgstr "Minimalni FPS za prijenos"
+
+#~ msgid "Show a status bar at the bottom of the main window"
+#~ msgstr "Prikaži statusnu traku na dnu glavnog prozora"
+
+#~ msgid "Show status bar"
+#~ msgstr "Prikaži traku stanja"
+
+#~ msgid "The image height for fullscreen"
+#~ msgstr "Visina slike za cijeli prikaz"
+
+#~ msgid "The image width for fullscreen"
+#~ msgstr "Širina slike za cijeli prikaz"
+
+#~ msgid "The list of called URLs"
+#~ msgstr "Popis pozvanih adresa"
+
+#~ msgid "The list of groups"
+#~ msgstr "Popis grupa"
+
+#~ msgid ""
+#~ "The minimum number of video frames to transmit each second when trying to "
+#~ "minimize the bandwidth"
+#~ msgstr ""
+#~ "Najmanji broj video okvira za prenos svake sekunde kada se pokušava "
+#~ "smanjiti propusnost na najmanji moguću mjeru."
+
+#~ msgid "Audio transmission: suspended"
+#~ msgstr "Audio prenos: zaustavljen"
+
+#~ msgid "Audio transmission: resumed"
+#~ msgstr "Audio prenos: nastavljen"
+
+#~ msgid "Video transmission: suspended"
+#~ msgstr "Prijenos videa: obustavljen"
+
+#~ msgid "Video transmission: resumed"
+#~ msgstr "Prijenos videa: nastavljen"
+
+#~ msgid ""
+#~ "iLBC-13k3 (internet Low Bitrate Codec) is a free speech codec suitable "
+#~ "for robust voice communication over IP. The codec is designed for narrow "
+#~ "band speech and results in a payload bit rate of 13.33 kbit/s with an "
+#~ "encoding frame length of 30 ms. The iLBC codec enables graceful speech "
+#~ "quality degradation in the case of lost frames, which occurs in "
+#~ "connection with lost or delayed IP packets."
+#~ msgstr ""
+#~ "iLBC-13k3 (internet kodek male brzine) je slobodni govorni kodek "
+#~ "prikladan za jasnu zvučnu komunikaciju preko IP. Kodek je dizajniran za "
+#~ "ogranićeno područje govora i rezultira korisnim opterećenjem brzine 13.33 "
+#~ "kbits/s sa kodiranom širinom okvira od 30 ms. iLBC kodek omogućava dobru "
+#~ "kvalitetu degradacije u slučaju gubljenja okvira, što se može dogoditi "
+#~ "kod spajanja sa izgubljenim ili zakašnjelim IP paketima."
+
+#~ msgid "Excellent"
+#~ msgstr "Izvrsno"
+
+#~ msgid "13.33 Kbps"
+#~ msgstr "13.33 Kbps"
+
+#~ msgid ""
+#~ "iLBC-15k2 (internet Low Bitrate Codec) is a free speech codec suitable "
+#~ "for robust voice communication over IP. The codec is designed for narrow "
+#~ "band speech and results in a payload bitrate of 15.20 kbps with an "
+#~ "encoding length of 20 ms. The iLBC codec enables graceful speech quality "
+#~ "degradation in the case of lost frames, which occurs in connection with "
+#~ "lost or delayed IP packets."
+#~ msgstr ""
+#~ "iLBC-15k2 I (internet kodek male brzine) je slobodni govorni kodek "
+#~ "prikladan za jasnu zvučnu komunikaciju preko IP. Kodek je dizajniran za "
+#~ "ogranićeno područje govora i rezultira korisnim opterećenjem brzine 15.20 "
+#~ "kbits/s sa kodiranom širinom okvira od 20 ms.  iLBC kodek omogućava dobru "
+#~ "kvalitetu degradacije u slučaju gubljenja okvira, što se može dogoditi "
+#~ "kod spajanja sa izgubljenim ili zakašnjelim IP paketima."
+
+#~ msgid "15.2 Kbps"
+#~ msgstr "15.2 Kbps"
+
+#~ msgid ""
+#~ "Speex is an Open Source/Free Software patent-free audio compression "
+#~ "format designed for speech. The Speex Project aims to lower the barrier "
+#~ "of entry for voice applications by providing a free alternative to "
+#~ "expensive proprietary speech codecs. Moreover, Speex is well-adapted to "
+#~ "Internet applications and provides useful features that are not present "
+#~ "in most other codecs. Finally, Speex is part of the GNU Project and is "
+#~ "available under the Xiph.org variant of the BSD license. SpeexNarrow-15k "
+#~ "is based on CELP and is designed to compress voice at a payload bitrate "
+#~ "of 15 kbps."
+#~ msgstr ""
+#~ "Speex je otvoreni kod / slobiodni softver nepatentni format zvučnog "
+#~ "sažimanja dizajniran za govor. Speex projekt pokušava ukloniti prepreke "
+#~ "pojavljivanja govornih programa pružajući slobodnu alternativu skupim "
+#~ "vlasničkim govorniim kodecima. Usto, Speex je dobro prilagođen Internet "
+#~ "aplikacijama i pruža korisne opcije kloje nisu prisutne u mnogim drugim "
+#~ "kodecima. Na kraju, Speex je dio GNU projekta i dostupan je u Xiph.org "
+#~ "verziji BSD licence.SpeexNarrow-15k je baziran na CELP-u i dizajniran je "
+#~ "da sažima glas na korisnom opterećenju od 15 kbps."
+
+#~ msgid "15 Kbps"
+#~ msgstr "15 Kbps"
+
+#~ msgid ""
+#~ "Speex is an Open Source/Free Software patent-free audio compression "
+#~ "format designed for speech. The Speex Project aims to lower the barrier "
+#~ "of entry for voice applications by providing a free alternative to "
+#~ "expensive proprietary speech codecs. Moreover, Speex is well-adapted to "
+#~ "Internet applications and provides useful features that are not present "
+#~ "in most other codecs. Finally, Speex is part of the GNU Project and is "
+#~ "available under the Xiph.org variant of the BSD license. SpeexNarrow-8k "
+#~ "is based on CELP and is designed to compress voice at a payload bitrate "
+#~ "of 8 kbps."
+#~ msgstr ""
+#~ "Speex je otvoreni kod / slobiodni softver nepatentni format zvučnog "
+#~ "sažimanja dizajniran za govor. Speex projekt pokušava ukloniti prepreke "
+#~ "pojavljivanja govornih programa pružajući slobodnu alternativu skupim "
+#~ "vlasničkim govorniim kodecima. Usto, Speex je dobro prilagođen Internet "
+#~ "aplikacijama i pruža korisne opcije kloje nisu prisutne u mnogim drugim "
+#~ "kodecima. Na kraju, Speex je dio GNU projekta i dostupan je u Xiph.org "
+#~ "verziji BSD licence.SpeexNarrow-8k je baziran na CELP-u i dizajniran je "
+#~ "da sažima glas na korisnom opterećenju od 8 kbps."
+
+#~ msgid "Good"
+#~ msgstr "Dobro"
+
+#~ msgid "8 Kbps"
+#~ msgstr "8 Kbps"
+
+#~ msgid ""
+#~ "MS-GSM is the Microsoft version of GSM 06.10. GSM 06.10 is a standardized "
+#~ "lossy speech compression employed by most European wireless telephones. "
+#~ "It uses RPE/LTP (residual pulse excitation/long term prediction) coding "
+#~ "to compress frames of 160 13-bit samples with a frame rate of 50 Hz into "
+#~ "260 bits.  Microsoft's GSM 06.10 codec is not compatible with the "
+#~ "standard frame format, they use 65-byte-frames (2 x 32 1/2) rather than "
+#~ "rounding to 33, and they number the bits in their bytes from the other "
+#~ "end."
+#~ msgstr ""
+#~ "MS-GSM je Microsoft verzija GSM 06.10. GSM 06.10 je standardizirana "
+#~ "kompresija govora s gubitkom primjenjena kod većine evropskih bežičnih "
+#~ "telefona. Upotrebljava RPE/LTP (rezidualno pulsno pobuđenje/dugotrajno "
+#~ "predviđanje) kodiranje koje komprimira okvire po  160 13-bitnih uzoraka s "
+#~ "frekvencijom okvira od 50 Hz u 260 bita.  Microsoft's GSM 06.10 kodek "
+#~ "nije kompatibilan sa standardnim formatom okvira, taj kodek upotrebljava "
+#~ "okvir veličine 65 bytea (2 x 32 1/2) umjesto zaokruživanja na 33, a "
+#~ "numerira bitove u odgovarajućim byteovima sa suprotne strane."
+
+#~ msgid "13 Kbps"
+#~ msgstr "13 Kbps"
+
+#~ msgid ""
+#~ "G.711 is the international standard for encoding telephone audio on 64 "
+#~ "kbps channel. It is a pulse code modulation (PCM) scheme operating at 8 "
+#~ "kHz sample rate, with 8 bits per sample, fully meeting ITU-T "
+#~ "recommendations. This standard has two forms, A-Law and u-Law. A-Law "
+#~ "G.711 PCM encoder converts 13 bit linear PCM samples into 8 bit "
+#~ "compressed PCM (logarithmic form) samples, and the decoder does the "
+#~ "conversion vice versa."
+#~ msgstr ""
+#~ "G.711 je međunarodni standard za kodiranje telefonskog zvuka na 64 kbps "
+#~ "kanalu. To je pulsna kod modulacijska (PCM) shema koja radi na 8 kHz "
+#~ "uzorkovanju, sa 8 bita po uzorku, potpuno poštujući ITU-T preporuke.Ovaj "
+#~ "standard ima dva oblika, A-Law i L-Law. A-Law G.711 PCM koder pretvara 13 "
+#~ "bitni linearni PCM uzorak u 8 bitni komprimirani PCM (logaritamski oblik) "
+#~ "uzorak, a dekoder radi obrnutu konverziju."
+
+#~ msgid "64 Kbps"
+#~ msgstr "64 Kbps"
+
+#~ msgid ""
+#~ "G.711 is the international standard for encoding telephone audio on 64 "
+#~ "kbps channel. It is a pulse code modulation (PCM) scheme operating at 8 "
+#~ "kHz sample rate, with 8 bits per sample, fully meeting ITU-T "
+#~ "recommendations. This standard has two forms, A-Law and u-Law. u-Law "
+#~ "G.711 PCM encoder converts 14 bit linear PCM samples into 8 bit "
+#~ "compressed PCM (logarithmic form) samples, and the decoder does the "
+#~ "conversion vice versa."
+#~ msgstr ""
+#~ "G.711 je međunarodni standard za kodiranje telefonskog zvuka na 64 kbps "
+#~ "kanalu. To je pulsna kod modulacijska (PCM) shema koja radi na 8 kHz "
+#~ "uzorkovanju, sa 8 bita po uzorku, potpuno poštujući ITU-T preporuke.Ovaj "
+#~ "standard ima dva oblika, A-Law i u-Law. u-Law G.711 PCM koder pretvara 14 "
+#~ "bitni linearni PCM uzorak u 8 bitni komprimirani PCM (logaritamski oblik) "
+#~ "uzorak, a dekoder radi obrnutu konverziju."
+
+#~ msgid ""
+#~ "GSM 06.10 is a standardized lossy speech compression employed by first "
+#~ "generation of digital mobile phones in Europe. It uses RPE/LTP (residual "
+#~ "pulse excitation/long term prediction) coding to compress frames of 20 "
+#~ "ms, achieving a bitrate of 13kbps."
+#~ msgstr ""
+#~ "GSM 06.10 je standardna kompresija govora sa gubitkom koja je korištena u "
+#~ "prvoj generaciji digitalnih mobilnih telefona u Europi. Ona koristi RPE/"
+#~ "LTP (rezidualno pulsno pobuđivanje/dugoročno predviđanje) kodiranje za "
+#~ "sažimanje okvira od 20 ms, postižući bitrate od 13 kbps."
+
+#~ msgid "16.5 Kbps"
+#~ msgstr "16.5 Kbps"
+
+#~ msgid ""
+#~ "G.726 conforms to ITU-T G.726 recommendation that specifies speech "
+#~ "compression and decompression at rates of 16, 24, 32 and 40 Kbps based on "
+#~ "Adaptive Differential Pulse Code Modulation (ADPCM)."
+#~ msgstr ""
+#~ "G.726 odgovara ITU-T G.726 preporukama koje preciziraju kompresiju i "
+#~ "dekompresiju govora pri učestalosti od 16, 24, 32 i 40 Kbps baziranu na "
+#~ "Adaptivnoj Diferencijskoj Pulsnoj Kodnoj Modulaciju (ADPCM)."
+
+#~ msgid "32 Kbps"
+#~ msgstr "32 Kbps"
+
+#~ msgid ""
+#~ "G.723.1 conforms to ITU-T G.723.1 recommendation. It was designed for "
+#~ "videoconferencing / telephony over standard phone lines, and is optimized "
+#~ "for realtime encode and decode. That codec is only available in "
+#~ "GnomeMeeting when using Quicknet cards due to patents restrictions."
+#~ msgstr ""
+#~ "G.723.1 odgovara ITU-T G.723.1 preporukama. Dizajniran je za video "
+#~ "konferencije / telefoniju preko standardne telefonske linije i prilagođen "
+#~ "je kodiranju i dekodiranju u stvarnom vremenu. Taj kodek je dostupan u "
+#~ "GnomeMeetingu samo prilikom korištenja Quicknet kartica zbog patentnih "
+#~ "ograničenja."
+
+#~ msgid "6.3 or 5.7 Kbps"
+#~ msgstr "6.3 or 5.7 Kbps"
+
+#~ msgid "Friends"
+#~ msgstr "Prijatelji"
+
+#~ msgid "Work"
+#~ msgstr "Posao"
+
+#~ msgid "Family"
+#~ msgstr "Porodica"
+
+#~ msgid "Welcome to GnomeMeeting 1.00!"
+#~ msgstr "Dobro došli u GnomeMeeting 1.00!"
+
+#~ msgid ""
+#~ "Congratulations, you have just successfully launched GnomeMeeting 1.00 "
+#~ "for the first time.\n"
+#~ "GnomeMeeting is the leading VoIP, videoconferencing and telephony "
+#~ "software for Unix.\n"
+#~ "\n"
+#~ "Thanks to all of you who have helped us along the road to our golden 1.00 "
+#~ "release!\n"
+#~ "\n"
+#~ "The GnomeMeeting Team."
+#~ msgstr ""
+#~ "Čestitam, uspješno ste prvi put pokrenuli GnomeMeeting 1.00.\n"
+#~ "GnomeMeeting je vodeći Unix program za VoIP, videokonferenciju i "
+#~ "telefoniju\n"
+#~ "\n"
+#~ "Hvala svima Vama koji ste nam pomogli na putu do našeg zlatno 1.00 "
+#~ "izdanja!\n"
+#~ "\n"
+#~ "GnomeMeeting tim."
+
+#~ msgid ""
+#~ "Another user already exists with the same alias, please use another alias."
+#~ msgstr ""
+#~ "Drugi korisnik već postoji pod istim aliasom, molim upotrebite drugi "
+#~ "alias."
+
+#~ msgid ""
+#~ "You are not allowed to register to the gatekeeper. Please check your "
+#~ "login, password and firewall."
+#~ msgstr ""
+#~ "Nije vam dozvoljeno da se registrujete na gatekeeper. Molim, provjerite "
+#~ "vašu prijavu, šifru i firewall."
+
+#~ msgid "There was a transport error."
+#~ msgstr "Došlo je do greške u prijenosu."
+
+#~ msgid "No gatekeeper corresponding to your options has been found."
+#~ msgstr "Nije pronađen gnomekeeper koji odgovara vašim opcijama."
+
+#~ msgid "Error while registering with gatekeeper"
+#~ msgstr "Greška prilikom registracije sa gatekeeper-om"
+
+#~ msgid "Cannot contact the users directory"
+#~ msgstr "Ne mogu kontaktirati korisnički direktorij"
+
+#~ msgid ""
+#~ "Failed to contact the users directory %s:%d. The directory is probably "
+#~ "currently overloaded, please try again later."
+#~ msgstr ""
+#~ "Nije uspjelo kontaktiranje imenika korisnika %s:%d. Imenik je vjerovatno "
+#~ "trenutno preopterećen, probajte ponovno kasnije."
+
+#~ msgid "Cannot contact the user directory"
+#~ msgstr "Ne mogu kontaktirati korisnički direktorij"
+
+#~ msgid "Failed to bind to user directory: %s."
+#~ msgstr "Nije uspjelo spajanje na direktorij korisnika %s."
+
+#~ msgid "Unregistered from the users directory %s."
+#~ msgstr "Neprijavljeno od korisnčkog direktorija %s"
+
+#~ msgid "Error while registering to %s"
+#~ msgstr "Greška prilikom registrovanja na %s."
+
+#~ msgid "Failed to contact LDAP server %s:%d"
+#~ msgstr "Nije uspjelo kontaktiranje LDAP servera %s:%d."
+
+#~ msgid "Failed to set time limit on LDAP operations"
+#~ msgstr "Nije uspjelo postavljanje vremenskog ograničenja za LDAP operacije."
+
+#~ msgid "Failed to contact to LDAP server %s: %s"
+#~ msgstr "Nije uspjelo kontaktiranje LDAP servera %s:%s."
+
+#~ msgid "Could not fetch online users list"
+#~ msgstr "Ne mogu dohvatiti popis korisnika na mreži."
+
+#~ msgid "Connection to %s lost"
+#~ msgstr "Veza s %s izgubljena."
+
+#~ msgid "Search completed: %d user(s) found on %s"
+#~ msgstr "Pretraživanje obavljeno: %d prijavljenih korisnik(a) pronađeno %s."
+
+#~ msgid "Groups:"
+#~ msgstr "Grupe:"
+
+#~ msgid "Invalid user name or URL"
+#~ msgstr "Neispravno korisničko ime ili URL"
+
+#~ msgid ""
+#~ "Please provide a valid name and URL for the contact you want to add to "
+#~ "the address book."
+#~ msgstr ""
+#~ "Molim dajte ispravno ime i adresu za kontakt koji želite dodati u vaš "
+#~ "adresar."
+
+#~ msgid "Invalid group"
+#~ msgstr "Neispravna grupa"
+
+#~ msgid "You have to select a group to which you want to add your contact."
+#~ msgstr "Morate izabrati grupu u koju će biti dodan vaš kontakt."
+
+#~ msgid "Invalid speed dial"
+#~ msgstr "Neispravna brzina biranja"
+
+#~ msgid "Invalid URL"
+#~ msgstr "Neispravan URL"
+
+#~ msgid ""
+#~ "Another contact with the same URL already exists in the address book."
+#~ msgstr "Drugi kontakt sa istim URL-om već postoji u knjizi adresa"
+
+#~ msgid "Are you sure you want to remove %s [%s] from this group?"
+#~ msgstr "Jeste li sigurni da želite ukloniti %s [%s] iz ove grupe?"
+
+#~ msgid "Add %s to Address Book"
+#~ msgstr "Dodaj %s u adresar"
+
+#~ msgid "_Tranfer Call to Contact"
+#~ msgstr "Prebacuje poziv u kon_takt "
+
+#~ msgid "Add a New Server"
+#~ msgstr "Dodaj novi server"
+
+#~ msgid "Enter the server name:"
+#~ msgstr "Unesite ime servera:"
+
+#~ msgid ""
+#~ "Sorry but there is already a server with the same name in the address "
+#~ "book."
+#~ msgstr "Nažalost, server istog naziva već postoji u adresaru."
+
+#~ msgid "Add a New Group"
+#~ msgstr "Dodaj novu grupu"
+
+#~ msgid "Enter the group name:"
+#~ msgstr "Unesite ime grupe:"
+
+#~ msgid ""
+#~ "Sorry but there is already a group with the same name in the address book."
+#~ msgstr "Nažalost, grupa istog naziva već postoji u adresaru."
+
+#~ msgid "Invalid server or group name"
+#~ msgstr "Neispravno ime servera ili grupe"
+
+#~ msgid "Please enter a new name for server %s:"
+#~ msgstr "Molim unesite novo ime za server %s:"
+
+#~ msgid "Please enter a new name for group %s:"
+#~ msgstr "Molim unesite novo ime za grupu %s:"
+
+#~ msgid "New Group"
+#~ msgstr "Nova grupa"
+
+#~ msgid "_Find"
+#~ msgstr "_Nađi"
+
+#~ msgid "_Rename"
+#~ msgstr "_Promijeni ime"
+
+#~ msgid "Delete"
+#~ msgstr "Obriši"
+
+#~ msgid "New _Server"
+#~ msgstr "Novi _server"
+
+#~ msgid "New _Group"
+#~ msgstr "_Nova grupa"
+
+#~ msgid "V"
+#~ msgstr "V"
+
+#~ msgid "IP"
+#~ msgstr "IP"
+
+#~ msgid "Find all contacts"
+#~ msgstr "Nađi sve kontakte"
+
+#~ msgid "First name contains"
+#~ msgstr "Ime sadrži"
+
+#~ msgid "Servers"
+#~ msgstr "Serveri"
+
+#~ msgid "Groups"
+#~ msgstr "Grupe"
+
+#~ msgid "Sent dtmf %c"
+#~ msgstr "Poslan dtmf %c"
+
+#~ msgid "Free for Cha_t"
+#~ msgstr "Slobodan za Razgovo_r"
+
+#~ msgid "_Busy"
+#~ msgstr "_Zauzeto"
+
+#~ msgid "Status Bar"
+#~ msgstr "Traka stanja"
+
+#~ msgid "View/Hide the status bar"
+#~ msgstr "Pogledaj/Sakrij statusnu traku"
+
+#~ msgid "Both (Local Video Incrusted)"
+#~ msgstr "Oboje (lokalni video unutar)"
+
+#~ msgid "Both (Local Video in New Window)"
+#~ msgstr "Oboje (lokalni video u novom prozoru)"
+
+#~ msgid "_About GnomeMeeting"
+#~ msgstr "O GnomeMeetingu"
+
+#~ msgid "Codec Information"
+#~ msgstr "Inforrmacije o Codecu:"
+
+#~ msgid "Use a fullscreen size of"
+#~ msgstr "Koristi veličinu cijelog prikaza"
+
+#~ msgid "by"
+#~ msgstr "od"
+
+#~ msgid "pixels"
+#~ msgstr "pikseli"
+
+#~ msgid "The image width for fullscreen."
+#~ msgstr "Širina slike za cijeli prikaz."
+
+#~ msgid "The image height for fullscreen."
+#~ msgstr "Visina slike za cijeli prikaz."
+
+#~ msgid "NAT/PAT Router Support"
+#~ msgstr "NAT/PAT Router podrška"
+
+#~ msgid "Info"
+#~ msgstr "Info"
+
+#~ msgid "Keep a minimum video _quality of"
+#~ msgstr "Zadrži minimum video _kvalitete od"
+
+#~ msgid ""
+#~ "The minimum transmitted video quality to keep when trying to minimize the "
+#~ "used bandwidth:  choose 100% on a LAN for the best quality, 1% being the "
+#~ "worst quality"
+#~ msgstr ""
+#~ "Najmanja kvaliteta prenešenog videa uz smanjivanje propusnosti na "
+#~ "najmanju moguću mjeru: odaberite 100% na lokalnoj mreži za najbolju "
+#~ "kvalitetu, 1% je najgora kvaliteta."
+
+#~ msgid "%"
+#~ msgstr "%"
+
+#~ msgid "Transmit at least"
+#~ msgstr "Prenosi najmanje"
+
+#~ msgid "_frames per second"
+#~ msgstr "okvira u sekundi"
+
+#~ msgid "Unanswered Calls"
+#~ msgstr "Neodgovoreni pozivi"
+
+#~ msgid "Get an account"
+#~ msgstr "Nabavi račun"
+
+#~ msgid "Buy a card"
+#~ msgstr "Kupi kartu"
+
+#~ msgid "Consult my account details"
+#~ msgstr "Pogledaj detalje mog računa"

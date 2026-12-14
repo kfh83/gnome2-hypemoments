@@ -1,0 +1,623 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="ximian-connector-MAPI">
+<refmeta>
+<refentrytitle>MAPI</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>XIMIAN-CONNECTOR Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>MAPI</refname><refpurpose>MAPI and CDO constants</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+enum        <link linkend="MapiAccess">MapiAccess</link>;
+enum        <link linkend="CdoInstanceTypes">CdoInstanceTypes</link>;
+enum        <link linkend="MapiObjectType">MapiObjectType</link>;
+enum        <link linkend="MapiPrDisplayType">MapiPrDisplayType</link>;
+enum        <link linkend="MapiPrRecipientType">MapiPrRecipientType</link>;
+enum        <link linkend="MapiPrMessageFlags">MapiPrMessageFlags</link>;
+enum        <link linkend="MapiPrAction">MapiPrAction</link>;
+enum        <link linkend="MapiPrActionFlag">MapiPrActionFlag</link>;
+enum        <link linkend="MapiPrFlagStatus">MapiPrFlagStatus</link>;
+enum        <link linkend="MapiPrPriority">MapiPrPriority</link>;
+enum        <link linkend="MapiPrSensitivity">MapiPrSensitivity</link>;
+enum        <link linkend="MapiPrImportance">MapiPrImportance</link>;
+</synopsis>
+</refsynopsisdiv>
+
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+
+</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="MapiAccess"/>enum MapiAccess</title>
+<indexterm><primary>MapiAccess</primary></indexterm><programlisting>typedef enum {
+	MAPI_ACCESS_MODIFY            = (1 &lt;&lt; 0),
+	MAPI_ACCESS_READ              = (1 &lt;&lt; 1),
+	MAPI_ACCESS_DELETE            = (1 &lt;&lt; 2),
+	MAPI_ACCESS_CREATE_HIERARCHY  = (1 &lt;&lt; 3),
+	MAPI_ACCESS_CREATE_CONTENTS   = (1 &lt;&lt; 4),
+	MAPI_ACCESS_CREATE_ASSOCIATED = (1 &lt;&lt; 5)
+} MapiAccess;
+</programlisting>
+<para>
+These are the bits in a folder's <literal>PR_ACCESS</literal> property.
+</para><variablelist role="enum">
+<varlistentry>
+<term><literal>MAPI_ACCESS_MODIFY</literal></term>
+<listitem><simpara>ability to modify objects
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_ACCESS_READ</literal></term>
+<listitem><simpara>ability to the folder contents
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_ACCESS_DELETE</literal></term>
+<listitem><simpara>ability to delete objects
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_ACCESS_CREATE_HIERARCHY</literal></term>
+<listitem><simpara>ability to create subfolders
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_ACCESS_CREATE_CONTENTS</literal></term>
+<listitem><simpara>ability to create new objects
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_ACCESS_CREATE_ASSOCIATED</literal></term>
+<listitem><simpara>ability to create hidden objects
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="CdoInstanceTypes"/>enum CdoInstanceTypes</title>
+<indexterm><primary>CdoInstanceTypes</primary></indexterm><programlisting>typedef enum {
+	cdoSingle    = 0,	/* non-recurring appointment */
+	cdoMaster    = 1,	/* recurring appointment */
+	cdoInstance  = 2,	/* single instance of recurring appointment */
+	cdoException = 3	/* exception to recurring appointment */
+} CdoInstanceTypes;
+</programlisting>
+<para>
+These are the possible values of the <literal>E2K_PR_CALENDAR_INSTANCE_TYPE</literal>
+property.
+</para><variablelist role="enum">
+<varlistentry>
+<term><literal>cdoSingle</literal></term>
+<listitem><simpara>The object represents a non-recurring event.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>cdoMaster</literal></term>
+<listitem><simpara>The object is the master appointment for a recurring event.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>cdoInstance</literal></term>
+<listitem><simpara>The object is a single instance of a recurring event
+(which also has a <parameter>cdoMaster</parameter> object).
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>cdoException</literal></term>
+<listitem><simpara>The object is an exception to a recurring event.
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="MapiObjectType"/>enum MapiObjectType</title>
+<indexterm><primary>MapiObjectType</primary></indexterm><programlisting>typedef enum {
+	MAPI_STORE    = 0x1,	/* Message Store */
+	MAPI_ADDRBOOK = 0x2,	/* Address Book */
+	MAPI_FOLDER   = 0x3,	/* Folder */
+	MAPI_ABCONT   = 0x4,	/* Address Book Container */
+	MAPI_MESSAGE  = 0x5,	/* Message */
+	MAPI_MAILUSER = 0x6,	/* Individual Recipient */
+	MAPI_ATTACH   = 0x7,	/* Attachment */
+	MAPI_DISTLIST = 0x8,	/* Distribution List Recipient */
+	MAPI_PROFSECT = 0x9,	/* Profile Section */
+	MAPI_STATUS   = 0xA,	/* Status Object */
+	MAPI_SESSION  = 0xB,	/* Session */
+	MAPI_FORMINFO = 0xC	/* Form Information */
+} MapiObjectType;
+</programlisting>
+<para>
+This is an enumeration of the various types of MAPI objects. They show
+up in various properties. (Several of these types are never exposed
+via WebDAV.)
+</para><variablelist role="enum">
+<varlistentry>
+<term><literal>MAPI_STORE</literal></term>
+<listitem><simpara>a message store (eg, the user's mailbox)
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_ADDRBOOK</literal></term>
+<listitem><simpara>an address book
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_FOLDER</literal></term>
+<listitem><simpara>a folder
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_ABCONT</literal></term>
+<listitem><simpara>an address book container
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_MESSAGE</literal></term>
+<listitem><simpara>a "message" (which includes contacts, appointments, and tasks)
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_MAILUSER</literal></term>
+<listitem><simpara>an individual recipient of a mail message
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_ATTACH</literal></term>
+<listitem><simpara>an attachment
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_DISTLIST</literal></term>
+<listitem><simpara>a distribution list recipient of a mail message
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_PROFSECT</literal></term>
+<listitem><simpara>a profile section
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_STATUS</literal></term>
+<listitem><simpara>a status object
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_SESSION</literal></term>
+<listitem><simpara>a MAPI session
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_FORMINFO</literal></term>
+<listitem><simpara>form information
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="MapiPrDisplayType"/>enum MapiPrDisplayType</title>
+<indexterm><primary>MapiPrDisplayType</primary></indexterm><programlisting>typedef enum {
+/*  For address book contents tables */
+	DT_MAILUSER         = 0x00000000,
+	DT_DISTLIST         = 0x00000001,
+	DT_FORUM            = 0x00000002,
+	DT_AGENT            = 0x00000003,
+	DT_ORGANIZATION     = 0x00000004,
+	DT_PRIVATE_DISTLIST = 0x00000005,
+	DT_REMOTE_MAILUSER  = 0x00000006,
+/*  For address book hierarchy tables */
+	DT_MODIFIABLE       = 0x00010000,
+	DT_GLOBAL           = 0x00020000,
+	DT_LOCAL            = 0x00030000,
+	DT_WAN              = 0x00040000,
+	DT_NOT_SPECIFIC     = 0x00050000,
+/*  For folder hierarchy tables */
+	DT_FOLDER           = 0x01000000,
+	DT_FOLDER_LINK      = 0x02000000,
+	DT_FOLDER_SPECIAL   = 0x04000000
+} MapiPrDisplayType;
+</programlisting>
+<para>
+This is an enumeration of various types of objects that may be
+represented by icons in various parts of Outlook. We only use it for
+the recipient types in a server-side rule.
+</para><variablelist role="enum">
+<varlistentry>
+<term><literal>DT_MAILUSER</literal></term>
+<listitem><simpara>in a server-side rule, used to indicate a single recipient
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>DT_DISTLIST</literal></term>
+<listitem><simpara>in a server-side rule, used to indicate a distribution list
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>DT_FORUM</literal></term>
+<listitem><simpara>
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>DT_AGENT</literal></term>
+<listitem><simpara>
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>DT_ORGANIZATION</literal></term>
+<listitem><simpara>
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>DT_PRIVATE_DISTLIST</literal></term>
+<listitem><simpara>
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>DT_REMOTE_MAILUSER</literal></term>
+<listitem><simpara>
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>DT_MODIFIABLE</literal></term>
+<listitem><simpara>
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>DT_GLOBAL</literal></term>
+<listitem><simpara>
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>DT_LOCAL</literal></term>
+<listitem><simpara>
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>DT_WAN</literal></term>
+<listitem><simpara>
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>DT_NOT_SPECIFIC</literal></term>
+<listitem><simpara>
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>DT_FOLDER</literal></term>
+<listitem><simpara>
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>DT_FOLDER_LINK</literal></term>
+<listitem><simpara>
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>DT_FOLDER_SPECIAL</literal></term>
+<listitem><simpara>
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="MapiPrRecipientType"/>enum MapiPrRecipientType</title>
+<indexterm><primary>MapiPrRecipientType</primary></indexterm><programlisting>typedef enum {
+	MAPI_ORIG = 0,
+	MAPI_TO   = 1,
+	MAPI_CC   = 2,
+	MAPI_BCC  = 3
+} MapiPrRecipientType;
+</programlisting>
+<para>
+These are the categories of recipient for a message, used in
+server-side rules.
+</para><variablelist role="enum">
+<varlistentry>
+<term><literal>MAPI_ORIG</literal></term>
+<listitem><simpara>"From" address? (not used in Connector)
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_TO</literal></term>
+<listitem><simpara>a "To" recipient
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_CC</literal></term>
+<listitem><simpara>a "Cc" recipient
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_BCC</literal></term>
+<listitem><simpara>a "Bcc" recipient
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="MapiPrMessageFlags"/>enum MapiPrMessageFlags</title>
+<indexterm><primary>MapiPrMessageFlags</primary></indexterm><programlisting>typedef enum {
+	MAPI_MSGFLAG_READ            = 0x0001,
+	MAPI_MSGFLAG_UNMODIFIED      = 0x0002,
+	MAPI_MSGFLAG_SUBMIT          = 0x0004,
+	MAPI_MSGFLAG_UNSENT          = 0x0008,
+	MAPI_MSGFLAG_HASATTACH       = 0x0010,
+	MAPI_MSGFLAG_FROMME          = 0x0020,
+	MAPI_MSGFLAG_ASSOCIATED      = 0x0040,
+	MAPI_MSGFLAG_RESEND          = 0x0080,
+	MAPI_MSGFLAG_RN_PENDING      = 0x0100,
+	MAPI_MSGFLAG_NRN_PENDING     = 0x0200,
+	MAPI_MSGFLAG_ORIGIN_X400     = 0x1000,
+	MAPI_MSGFLAG_ORIGIN_INTERNET = 0x2000,
+	MAPI_MSGFLAG_ORIGIN_MISC_EXT = 0x8000
+} MapiPrMessageFlags;
+</programlisting>
+<para>
+These are the message flags in the <literal>PR_MESSAGE_FLAGS</literal> field.
+<parameter>MAPI_MSGFLAG_READ</parameter> is the only one that can be modified via WebDAV.
+</para><variablelist role="enum">
+<varlistentry>
+<term><literal>MAPI_MSGFLAG_READ</literal></term>
+<listitem><simpara>Message has been marked read
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_MSGFLAG_UNMODIFIED</literal></term>
+<listitem><simpara>Message has not been modified since creation
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_MSGFLAG_SUBMIT</literal></term>
+<listitem><simpara>Message is marked for submission
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_MSGFLAG_UNSENT</literal></term>
+<listitem><simpara>Message has not yet been sent (ie, it's a draft)
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_MSGFLAG_HASATTACH</literal></term>
+<listitem><simpara>Has attachments
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_MSGFLAG_FROMME</literal></term>
+<listitem><simpara>Message was sent by this user
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_MSGFLAG_ASSOCIATED</literal></term>
+<listitem><simpara>"Associated" (hidden) message
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_MSGFLAG_RESEND</literal></term>
+<listitem><simpara>Includes a request for resend
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_MSGFLAG_RN_PENDING</literal></term>
+<listitem><simpara>Read report needs to be sent
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_MSGFLAG_NRN_PENDING</literal></term>
+<listitem><simpara>Non-read report needs to be sent
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_MSGFLAG_ORIGIN_X400</literal></term>
+<listitem><simpara>Message arrived over an X.400 link
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_MSGFLAG_ORIGIN_INTERNET</literal></term>
+<listitem><simpara>Message arrived over the internet
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_MSGFLAG_ORIGIN_MISC_EXT</literal></term>
+<listitem><simpara>Message arrived over non-X.400, non-internet link
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="MapiPrAction"/>enum MapiPrAction</title>
+<indexterm><primary>MapiPrAction</primary></indexterm><programlisting>typedef enum {
+	MAPI_ACTION_REPLIED   = 261,
+	MAPI_ACTION_FORWARDED = 262
+} MapiPrAction;
+</programlisting>
+<para>
+Indicates that an action has been taken on a message. (There are other
+values besides these.)
+</para><variablelist role="enum">
+<varlistentry>
+<term><literal>MAPI_ACTION_REPLIED</literal></term>
+<listitem><simpara>Message was replied to.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_ACTION_FORWARDED</literal></term>
+<listitem><simpara>Message was forwarded.
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="MapiPrActionFlag"/>enum MapiPrActionFlag</title>
+<indexterm><primary>MapiPrActionFlag</primary></indexterm><programlisting>typedef enum {
+	MAPI_ACTION_FLAG_REPLIED_TO_SENDER = 102,
+	MAPI_ACTION_FLAG_REPLIED_TO_ALL    = 103,
+	MAPI_ACTION_FLAG_FORWARDED         = 104,
+} MapiPrActionFlag;
+</programlisting>
+<para>
+Indicates additional information beyond <literal>PR_ACTION</literal>.
+</para><variablelist role="enum">
+<varlistentry>
+<term><literal>MAPI_ACTION_FLAG_REPLIED_TO_SENDER</literal></term>
+<listitem><simpara>Reply was sent only to sender
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_ACTION_FLAG_REPLIED_TO_ALL</literal></term>
+<listitem><simpara>Reply was sent to all recipients
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_ACTION_FLAG_FORWARDED</literal></term>
+<listitem><simpara>Message was forwarded
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="MapiPrFlagStatus"/>enum MapiPrFlagStatus</title>
+<indexterm><primary>MapiPrFlagStatus</primary></indexterm><programlisting>typedef enum {
+	MAPI_FOLLOWUP_UNFLAGGED = 0,
+	MAPI_FOLLOWUP_COMPLETED = 1,
+	MAPI_FOLLOWUP_FLAGGED   = 2
+} MapiPrFlagStatus;
+</programlisting>
+<para>
+Flag-for-followup status
+</para><variablelist role="enum">
+<varlistentry>
+<term><literal>MAPI_FOLLOWUP_UNFLAGGED</literal></term>
+<listitem><simpara>Message is not flagged
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_FOLLOWUP_COMPLETED</literal></term>
+<listitem><simpara>Message was flagged, and is now completed
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_FOLLOWUP_FLAGGED</literal></term>
+<listitem><simpara>Message is flagged, but not completed
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="MapiPrPriority"/>enum MapiPrPriority</title>
+<indexterm><primary>MapiPrPriority</primary></indexterm><programlisting>typedef enum {
+	MAPI_PRIO_URGENT    =  1,
+	MAPI_PRIO_NORMAL    =  0,
+	MAPI_PRIO_NONURGENT = -1
+} MapiPrPriority;
+</programlisting>
+<para>
+Indicates the priority of a message.
+</para><variablelist role="enum">
+<varlistentry>
+<term><literal>MAPI_PRIO_URGENT</literal></term>
+<listitem><simpara>"Urgent" priority
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_PRIO_NORMAL</literal></term>
+<listitem><simpara>"Normal" priority
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_PRIO_NONURGENT</literal></term>
+<listitem><simpara>"Non-urgent" priority
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="MapiPrSensitivity"/>enum MapiPrSensitivity</title>
+<indexterm><primary>MapiPrSensitivity</primary></indexterm><programlisting>typedef enum {
+	MAPI_SENSITIVITY_NONE                 = 0,
+	MAPI_SENSITIVITY_PERSONAL             = 1,
+	MAPI_SENSITIVITY_PRIVATE              = 2,
+	MAPI_SENSITIVITY_COMPANY_CONFIDENTIAL = 3
+} MapiPrSensitivity;
+</programlisting>
+<para>
+Indicates the sensitivity of a message.
+</para><variablelist role="enum">
+<varlistentry>
+<term><literal>MAPI_SENSITIVITY_NONE</literal></term>
+<listitem><simpara>Not sensitive.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_SENSITIVITY_PERSONAL</literal></term>
+<listitem><simpara>Message is personal.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_SENSITIVITY_PRIVATE</literal></term>
+<listitem><simpara>Message is private.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_SENSITIVITY_COMPANY_CONFIDENTIAL</literal></term>
+<listitem><simpara>Message is compant-confidential.
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="MapiPrImportance"/>enum MapiPrImportance</title>
+<indexterm><primary>MapiPrImportance</primary></indexterm><programlisting>typedef enum {
+	MAPI_IMPORTANCE_LOW    = 0,
+	MAPI_IMPORTANCE_NORMAL = 1,
+	MAPI_IMPORTANCE_HIGH   = 2
+} MapiPrImportance;
+</programlisting>
+<para>
+Indicates the importance of a message.
+</para><variablelist role="enum">
+<varlistentry>
+<term><literal>MAPI_IMPORTANCE_LOW</literal></term>
+<listitem><simpara>Low importance.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_IMPORTANCE_NORMAL</literal></term>
+<listitem><simpara>Normal importance.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>MAPI_IMPORTANCE_HIGH</literal></term>
+<listitem><simpara>High importance.
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+
+
+
+</refentry>

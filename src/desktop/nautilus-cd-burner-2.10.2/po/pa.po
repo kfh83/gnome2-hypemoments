@@ -1,0 +1,580 @@
+# translation of nautilus-cd-burner.HEAD.po to Punjabi
+# translation of pa.po to Punjabi
+# translation of nautilus-cd-burner.HEAD.pa.po to Punjabi
+# translation of pa2.po to Punjabi
+# Amanpreet Singh Alam <aalam@redhat.com>, 2004.
+# Amanpreet Singh Alam <amanpreetalam@yahoo.com>, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: nautilus-cd-burner.HEAD\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-03-02 07:27+0100\n"
+"PO-Revision-Date: 2005-03-02 16:55+0530\n"
+"Last-Translator: Amanpreet Singh Alam <amanpreetalam@yahoo.com>\n"
+"Language-Team: Punjabi <fedora-trans-pa@redhat.com>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.9.1\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"\n"
+
+#: burn-extension.c:64
+msgid "Unable to launch the cd burner application"
+msgstr "ਸੀਡੀ-ਨਿਰਮਾਤਾ ਕਾਰਜ ਨੂੰ ਸ਼ੁਰੂ ਕਰਨ ਵਿੱਚ ਅਸਫਲ ਹੈ"
+
+#: burn-extension.c:66
+msgid "Can't launch cd burner"
+msgstr "ਸੀਡੀ ਨਿਰਮਾਤਾ ਨੂੰ ਸ਼ੁਰੂ ਕਰਨ ਵਿੱਚ ਅਸਫਲ ਹੈ"
+
+#: burn-extension.c:146 burn-extension.c:173
+msgid "_Write to Disc..."
+msgstr "ਡਿਸਕ ਤੇ ਲਿਖੋ(_W)..."
+
+#: burn-extension.c:147
+msgid "Write disc image to a CD or DVD disc"
+msgstr "ਪ੍ਰਤੀਬਿੰਬ ਨੂੰ ਸੀਡੀ ਜਾਂ ਡੀਵੀਡੀ ਡਿਸਕ ਤੇ ਲਿਖ ਦਿਓ"
+
+#: burn-extension.c:174 burn-extension.c:203
+msgid "Write contents to a CD or DVD disc"
+msgstr "ਭਾਗ ਸੀਡੀ ਜਾਂ ਡੀਵੀਡੀ ਤੇ ਲਿਖ ਦਿਓ"
+
+#: burn-extension.c:202 cdburn.glade.h:14
+msgid "Write to Disc"
+msgstr "ਡਿਸਕ ਤੇ ਲਿਖੋ"
+
+#: nautilus-burn-drive-selection.c:176
+msgid "Unnamed CDROM"
+msgstr "ਬੇਨਾਮ ਸੀਡੀ ਰੋਮ"
+
+#: nautilus-burn-drive.c:1172
+#, c-format
+msgid "Unnamed SCSI Drive (%s)"
+msgstr "ਬੇਨਾਮ ਸਕਕਸੀ ਸੀਡੀ ਡਰਾਇਵ (SCSI) (%s)"
+
+#: nautilus-burn-drive.c:1741
+msgid "File image"
+msgstr "ਫਾਇਲ ਪ੍ਰਤੀਬਿੰਬ"
+
+#. This fits the "open64" and "open"-like messages
+#: nautilus-burn-recorder.c:396
+msgid "The recorder could not be accessed"
+msgstr "ਰਿਕਾਰਡਰ ਨੂੰ ਖੋਲਿਆ ਨਹੀ ਜਾ ਸਕਿਆ"
+
+#: nautilus-burn-recorder.c:399
+msgid "Not enough space available on the disc"
+msgstr "ਡਿਸਕ ਤੇ ਲੋਡ਼ੀਦੀ ਥਾਂ ਨਹੀ ਹੈ"
+
+#: nautilus-burn-recorder.c:402 nautilus-burn-recorder.c:405
+#: nautilus-burn-recorder.c:471
+msgid "The files selected did not fit on the CD"
+msgstr "ਚੁਣੀਆਂ ਫਾਇਲਾਂ ਸੀਡੀ ਤੇ ਠੀਕ ਨਹੀ ਆ ਸਕੀਆਂ ਹਨ"
+
+#: nautilus-burn-recorder.c:413
+msgid "Unhandled error, aborting"
+msgstr "ਅਣਜਾਣੀ ਗਲਤੀ, ਛੱਡਿਆ ਜਾ ਰਿਹਾ ਹੈ"
+
+#: nautilus-burn-recorder.c:458
+msgid "The CD has already been recorded"
+msgstr "ਸੀਡੀ ਪਹਿਲਾਂ ਹੀ ਰਿਕਾਰਡ ਹੋ ਚੁੱਕੀ ਹੈ"
+
+#: nautilus-burn-recorder.c:475
+msgid "All audio files must be stereo, 16-bit digital audio with 44100Hz samples"
+msgstr "ਹਰੇਕ ਆਡੀਉ ਫਾਇਲ ਸਟੀਰਿਓ, ੧੬-ਬਿੱਟ-ਡਿਜੀਟਲ ਆਡੀਉ ੪੪੧੦੦ ਹਰਟਜ਼ ਹੀ ਹੋਣੀਆ ਚਾਹੀਦੀ ਹੈ"
+
+#: nautilus-burn-recorder.c:489
+msgid "The system is too slow to write the CD at this speed. Try a lower speed."
+msgstr "ਸਿਸਟਮ ਇੰਨਾ ਹੌਲੀ ਹੈ ਕਿ ਇਸ ਗਤੀ ਤੇ ਸੀਡੀ ਨਹੀਂ ਲਿਖ ਸਕਦਾ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਘੱਟ ਗਤੀ ਤੇ ਕੋਸ਼ਿਸ ਕਰੋ।"
+
+#: nautilus-burn-recorder.c:654
+msgid "You can only burn 99 tracks on one disc"
+msgstr "ਇੱਕ ਸੀਡੀ ਤੇ ੯੯ ਟਰੈਕ ਹੀ ਲਿਖੇ ਜਾ ਸਕਦੇ ਹਨ"
+
+#: nautilus-burn-recorder.c:659
+msgid "Burning CD"
+msgstr "ਸੀਡੀ ਨੂੰ ਲਿਖਿਆ ਜਾ ਰਿਹਾ ਹੈ"
+
+#: nautilus-burn-recorder.c:1033
+msgid "Blanking CD"
+msgstr "CD ਨੂੰ ਖਾਲੀ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ"
+
+#: cdburn.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: cdburn.glade.h:2
+msgid "<b>After Writing</b>"
+msgstr "<b>ਲਿਖਣ ਮਗਰੋਂ</b>"
+
+#: cdburn.glade.h:3
+msgid "<b>Information</b>"
+msgstr "<b>ਜਾਣਕਾਰੀ</b>"
+
+#: cdburn.glade.h:4
+msgid "<b>Write Options</b>"
+msgstr "<b>ਲਿਖਣ ਲਈ ਚੋਣ</b>"
+
+#: cdburn.glade.h:5
+msgid "<big><b>Writing files to disc progress</b></big>"
+msgstr "<big><b>ਫਾਇਲਾਂ ਡਿਸਕ ਤੇ ਲਿਖਣ ਵਿੱਚ ਤਰੱਕੀ</b></big>"
+
+#: cdburn.glade.h:6
+msgid "<i>Initializing...</i>"
+msgstr "<i>ਸ਼ੁਰੂ ਹੋ ਰਿਹਾ ਹੈ...</i>"
+
+#: cdburn.glade.h:7
+msgid "Data size:"
+msgstr "ਡਾਟਾ ਆਕਾਰ:"
+
+#: cdburn.glade.h:8
+msgid "Disc _name:"
+msgstr "ਸੀਡੀ ਨਾਂ(_n):"
+
+#: cdburn.glade.h:9
+msgid "E_ject disc"
+msgstr "ਡਿਸਕ ਕੱਢੋ(_j)"
+
+#: cdburn.glade.h:10
+msgid "Label to identify disc"
+msgstr "ਸੀਡੀ ਦੀ ਪਛਾਣ ਲਈ ਲੇਬਲ"
+
+#: cdburn.glade.h:11
+msgid "Select the speed to use for the write"
+msgstr "ਗਤੀ, ਜਿਸ ਤੇ ਡਾਟਾ ਲਿਖਣਾ ਹੈ, ਚੁਣੋ"
+
+#: cdburn.glade.h:12
+msgid ""
+"Selected files are to be written to a CD or DVD disc. This operation may "
+"take a long time, depending on data size and write speed."
+msgstr ""
+"ਚੁਣੀਆਂ ਗਈਆਂ ਫਾਇਲਾਂ CD ਡਿਸਕ ਤੇ ਲਿਖਿਆ ਜਾਣੀਆਂ ਹਨ, ਫਾਇਲਾਂ ਦੇ ਆਕਾਰ ਤੇ ਲਿਖਣ ਦੀ ਗਤੀ ਦੇ ਆਧਾਰ ਤੇ "
+"ਇਹ ਕਾਰਵਾਈ ਕੁਝ ਸਮਾਂ ਲੈ ਸਕਦੀ ਹੈ।"
+
+#: cdburn.glade.h:13
+msgid "Write _speed:"
+msgstr "ਲਿਖਣ ਦੀ ਗਤੀ(_s):"
+
+#: cdburn.glade.h:15
+msgid "Writing Files to Disc Progress"
+msgstr "ਫਾਇਲਾਂ ਸੀਡੀ ਤੇ ਲਿਖਣ ਵਿੱਚ ਤਰੱਕੀ"
+
+#: cdburn.glade.h:16
+msgid "_Dummy write"
+msgstr "ਫ਼ਰਜ਼ੀ ਲਿਖੋ(_D)"
+
+#: cdburn.glade.h:17
+msgid "_Reuse these files for another disc"
+msgstr "ਇਹਨਾਂ ਫਾਇਲਾਂ ਨੂੰ ਹੋਰ ਸੀਡੀ ਤੇ ਮੁੜ ਵਰਤੋਂ(_R)"
+
+#: cdburn.glade.h:18
+msgid "_Write"
+msgstr "ਲਿਖੋ(_W)"
+
+#: cdburn.glade.h:19
+msgid "_Write disc to:"
+msgstr "ਫਾਇਲਾਂ ਲਿਖ ਦਿਓ(_W):"
+
+#: make-iso.c:109 make-iso.c:783
+msgid "The operation was cancelled by the user."
+msgstr "ਉਪਭੋਗਤਾ ਨੇ ਕਾਰਵਾਈ ਰੱਦ ਕੀਤੀ ਹੈ।"
+
+#: make-iso.c:291
+msgid "Disable Microsoft Windows compatibility?"
+msgstr "ਕੀ Microsoft Windows ਅਨੁਕੂਲਤਾ ਆਯੋਗ ਕਰਨੀ ਹੈ?"
+
+#: make-iso.c:293
+msgid ""
+"Some files don't have a suitable name for a Windows-compatible CD.\n"
+"Do you want to continue with Windows compatibility disabled?"
+msgstr ""
+"ਕੁਝ ਫਾਇਲਾਂ ਦੇ ਨਾਂ Windows ਸੀਡੀ ਦੇ ਅਨੁਰੂਪ ਨਹੀ ਹਨ।\n"
+"ਕੀ ਤੁਸੀ Windows ਦੇ ਅਨੁਰੂਪ ਨੂੰ ਅਣਡਿੱਠਾ ਕਰਕੇ ਅੱਗੇ ਜਾਣਾ ਚਾਹੋਗੇ?"
+
+#: make-iso.c:294
+msgid "Windows compatibility"
+msgstr "Windows ਅਨੁਰੂਪ"
+
+#: make-iso.c:556 make-iso.c:566
+msgid "Incorrectly encoded string."
+msgstr "ਗਲਤ ਇੰਕੋਡਿੰਗ ਸਤਰ ਹੈ।"
+
+#: make-iso.c:575
+msgid "There is no space left on the device."
+msgstr "ਜੰਤਰ ਤੇ ਕੋਈ ਥਾਂ ਬਾਕੀ ਨਹੀਂ ਰਹੀ ਹੈ।"
+
+#: make-iso.c:585
+msgid "File too large for filesystem."
+msgstr "ਫਾਇਲ਼ ਸਿਸਟਮ ਲਈ ਫਾਇਲ ਬਹੁਤ ਵੱਡੀ ਹੈ।"
+
+#: make-iso.c:671
+msgid "The label for the image is too long."
+msgstr "ਪ੍ਰਤੀਬਿੰਬ ਲਈ ਨਾਂ ਬਹੁਤ ਲੰਮਾ ਹੈ।"
+
+#: make-iso.c:688
+#, c-format
+msgid "Unable to create temporary directory: %s."
+msgstr "ਆਰਜ਼ੀ ਡਾਇਰੈਕਟਰੀ ਬਣਾਉਣ ਵਿੱਚ ਅਸਫਲ਼: %s"
+
+#: make-iso.c:703
+#, c-format
+msgid "Unable to create temporary file: %s."
+msgstr "ਆਰਜ਼ੀ ਫਾਇਲ ਬਣਾਉਣ ਵਿੱਚ ਅਸਫਲ: %s"
+
+#: make-iso.c:719
+msgid "There are no files to write to disc."
+msgstr "ਡਿਸਕ ਤੇ ਲਿਖਣ ਲਈ ਕੋਈ ਫਾਇਲ ਨਹੀਂ ਹੈ।"
+
+#: make-iso.c:765
+#, c-format
+msgid "Could not run sub process: %s."
+msgstr "ਅਧੀਨ ਕਾਰਜ ਨੂੰ ਚਲਾਇਆ ਨਹੀਂ ਜਾ ਸਕਦਾ: %s"
+
+#: make-iso.c:804
+#, c-format
+msgid ""
+"The selected location does not have enough space to store the disc image (%"
+"ld MiB needed)."
+msgstr "ਚੁਣੇ ਟਿਕਾਣੇ ਤੇ ਪ੍ਰਤੀਬਿੰਬ ਨੂੰ ਸੰਭਾਲਣ ਲਈ ਲੋਡ਼ੀਦੀ ਥਾਂ ਨਹੀ ਹੈ (%ld ਮੈਬਾ ਲੋਡ਼ੀਦੇ ਹਨ)"
+
+#: make-iso.c:843
+msgid "Creating CD image"
+msgstr "ਸੀਡੀ ਪ੍ਰਤੀਬਿੰਬ ਬਣਾਇਆ ਜਾ ਰਿਹਾ ਹੈ"
+
+#: make-iso.c:859
+#, c-format
+msgid "Command failed: %s"
+msgstr "ਕਮਾਂਡ ਅਸਫਲ: %s"
+
+#: make-iso.c:910
+msgid "Unknown error"
+msgstr "ਅਣਜਾਣੀ ਗਲਤੀ"
+
+#: make-iso.c:951
+msgid " (invalid Unicode)"
+msgstr " (ਗਲਤ ਯੂਨੀਕੋਡ)"
+
+#: make-iso.c:1039
+msgid "Not a valid CD image."
+msgstr "ਠੀਕ CD ਪ੍ਰਤੀਬਿੰਬ ਨਹੀਂ ਹੈ।"
+
+#: nautilus-cd-burner.c:251
+msgid "Preparing to write CD"
+msgstr "ਸੀਡੀ ਨੂੰ ਲਿਖਣ ਲਈ ਤਿਆਰ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ"
+
+#: nautilus-cd-burner.c:253
+msgid "Preparing to write DVD"
+msgstr "ਡੀਵੀਡੀ ਨੂੰ ਲਿਖਣ ਲਈ ਤਿਆਰ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ"
+
+#: nautilus-cd-burner.c:258
+msgid "Writing CD"
+msgstr "ਸੀਡੀ ਲਿਖੀ ਜਾ ਰਹੀ ਹੈ"
+
+#: nautilus-cd-burner.c:260
+msgid "Writing DVD"
+msgstr "ਡੀਵੀਡੀ ਲਿਖੀ ਜਾ ਰਹੀ ਹੈ"
+
+#: nautilus-cd-burner.c:265
+msgid "Fixating CD"
+msgstr "ਸੀਡੀ ਨੂੰ ਸਥਿਰ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ"
+
+#: nautilus-cd-burner.c:267
+msgid "Fixating DVD"
+msgstr "ਡੀਵੀਡੀ ਨੂੰ ਸਥਿਰ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ"
+
+#: nautilus-cd-burner.c:272
+msgid "Erasing CD"
+msgstr "ਸੀਡੀ ਨੂੰ ਸਾਫ਼ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ"
+
+#: nautilus-cd-burner.c:274
+msgid "Erasing DVD"
+msgstr "ਡੀਵੀਡੀ ਨੂੰ ਸਾਫ਼ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ"
+
+#: nautilus-cd-burner.c:305
+msgid "Please make sure another application is not using the drive."
+msgstr "ਕਿਰਪਾ ਕਰਕੇ ਇਹ ਯਕੀਨ ਬਣਾ ਲਵੋ ਕਿ ਕੋਈ ਹੋਰ ਕਾਰਜ ਡਿਸਕ ਨੂੰ ਨਹੀਂ ਵਰਤ ਰਿਹਾ ਹੈ।"
+
+#: nautilus-cd-burner.c:306
+msgid "Drive is busy"
+msgstr "ਡਿਸਕ ਰੁਝੀ ਹੋਈ ਹੈ"
+
+#: nautilus-cd-burner.c:308
+#, c-format
+msgid ""
+"Please put a rewritable or blank disc, with at least %d MiB free, into the "
+"drive."
+msgstr "ਕਿਰਪਾ ਕਰਕੇ ਡਰਾਇਵ-ਟਰੇ ਵਿੱਚ %d MiB ਖਾਲੀ ਥਾਂ ਨਾਲ ਰੀ-ਰਾਇਟੇਬਲ ਜਾਂ ਖਾਲੀ ਮੀਡਿਆ ਪਾਉ।"
+
+#: nautilus-cd-burner.c:310
+msgid "Insert rewritable or blank disc"
+msgstr "ਰੀ-ਰਾਇਟੇਬਲ ਜਾਂ ਖਾਲੀ ਡਿਸਕ ਪਾਓ"
+
+#: nautilus-cd-burner.c:312
+#, c-format
+msgid "Please put a blank disc, with at least %d MiB free, into the drive."
+msgstr "ਕਿਰਪਾ ਕਰਕੇ ਡਰਾਇਵ-ਟਰੇ ਵਿਚ %d MiB ਨਾਲ ਖਾਲੀ ਡਿਸਕ ਪਾਓ।"
+
+#: nautilus-cd-burner.c:314
+msgid "Insert blank disc"
+msgstr "ਖਾਲੀ ਡਿਸਕ ਪਾਓ"
+
+#: nautilus-cd-burner.c:316
+#, c-format
+msgid ""
+"Please replace the disc in the drive with a rewritable or blank disc, with "
+"at least %d MiB free."
+msgstr "ਕਿਰਪਾ ਕਰਕੇ ਡਰਾਇਵ-ਮੀਡਿਆ ਨੂੰ %d MiB ਖਾਲੀ ਰੀ-ਰਾਇਟੇਬਲ ਜਾਂ ਖਾਲੀ ਡਿਸਕ ਨਾਲ ਤਬਦੀਲ ਕਰੋ।"
+
+#: nautilus-cd-burner.c:318
+msgid "Reload rewritable or blank disc"
+msgstr "ਰੀ-ਰਾਇਟੇਬਲ ਜਾਂ ਖਾਲੀ ਡਿਸਕ ਨੂੰ ਮੁਡ਼ ਲੋਡ ਕਰੋ"
+
+#: nautilus-cd-burner.c:320
+#, c-format
+msgid ""
+"Please replace the disc in the drive with a blank disc, with at least %d MiB "
+"free."
+msgstr "ਕਿਰਪਾ ਕਰਕੇ ਡਰਾਇਵ-ਮੀਡਿਆ %d MiB ਖਾਲੀ ਡਿਸਕ ਨਾਲ ਤਬਦੀਲ ਕਰੋ।"
+
+#: nautilus-cd-burner.c:322
+msgid "Reload blank disc"
+msgstr "ਖਾਲੀ ਡਿਸਕ ਨੂੰ ਮੁਡ਼ ਲੋਡ ਕਰੋ"
+
+#: nautilus-cd-burner.c:330
+msgid "Retry disc"
+msgstr "ਡਿਸਕ ਮੁੜ-ਕੋਸ਼ਿਸ"
+
+#: nautilus-cd-burner.c:368
+msgid "The inserted disc was already written to."
+msgstr "ਪਾਈ ਡਿਸਕ ਪਹਿਲਾਂ ਹੀ ਲਿਖੀ ਗਈ ਹੈ।"
+
+#: nautilus-cd-burner.c:369
+msgid "Do you want to insert another disc, or erase this one?"
+msgstr "ਕੀ ਤੁਸੀਂ ਹੋਰ ਡਿਸਕ ਸ਼ਾਮਲ ਕਰਨੀ ਚਾਹੁੰਦੇ ਹੋ, ਜਾਂ ਇਸ ਨੂੰ ਮਿਟਾਉਣਾ ਚਾਹੁੰਦੇ ਹੋ?"
+
+#: nautilus-cd-burner.c:371
+msgid "Insert another disc"
+msgstr "ਖਾਲੀ ਡਿਸਕ ਪਾਓ"
+
+#: nautilus-cd-burner.c:372
+msgid "Erase this disc"
+msgstr "ਇਹ ਡਿਸਕ ਕੱਢੋ"
+
+#: nautilus-cd-burner.c:394
+msgid "Disc writing error details"
+msgstr "ਡਿਸਕ ਲਿਖਣ ਵੇਲੇ ਦੀ ਗਲਤੀ ਦਾ ਵੇਰਵਾ"
+
+#: nautilus-cd-burner.c:400
+msgid "Detailed error output from cdrecord:"
+msgstr "ਸੀਡੀ-ਰਿਕਾਰਡ ਦੀਆਂ ਆਉਟਪੁੱਟ:"
+
+#: nautilus-cd-burner.c:441
+#, c-format
+msgid ""
+"There was an error writing to the CD:\n"
+"%s"
+msgstr ""
+"ਸੀਡੀ ਤੇ ਲਿਖਣ ਵਿਚ ਗਲਤੀ ਸੀ:\n"
+"%s"
+
+#: nautilus-cd-burner.c:442
+msgid "There was an error writing to the CD"
+msgstr "ਸੀਡੀ ਤੇ ਲਿਖਣ ਵਿਚ ਗਲਤੀ ਸੀ"
+
+#: nautilus-cd-burner.c:443
+msgid "Error writing to CD"
+msgstr "ਸੀਡੀ ਤੇ ਲਿਖਣ ਵਿਚ ਗਲਤੀ ਹੈ"
+
+#: nautilus-cd-burner.c:449
+msgid "_Details"
+msgstr "ਵੇਰਵਾ(_D)"
+
+#: nautilus-cd-burner.c:560
+#, c-format
+msgid "A file named \"%s\" already exists.  Do you want to overwrite it?"
+msgstr "ਫਾਇਲ ਨਾਂ \"%s\" ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦਾ ਹੈ। ਕੀ ਉੱਪਰ ਹੀ ਲਿਖਣਾ ਹੈ?"
+
+#: nautilus-cd-burner.c:562
+msgid "Overwrite existing file?"
+msgstr "ਕੀ ਮੌਜੂਦਾ ਫਾਇਲ਼ ਉੱਪਰ ਹੀ ਲਿਖਣਾ ਹੈ?"
+
+#: nautilus-cd-burner.c:571
+msgid "_Overwrite"
+msgstr "ਉਪੱਰ ਲਿਖੋ(_O)"
+
+#: nautilus-cd-burner.c:590
+msgid "Choose a filename for the cdrom image"
+msgstr "ਸੀਡੀ-ਪ੍ਰਤੀਬਿੰਬ ਲਈ ਫਾਇਲ ਨਾਂ ਚੁਣੋ"
+
+#: nautilus-cd-burner.c:783
+#, c-format
+msgid "You do not have permissions to overwrite that file (%s)."
+msgstr "ਤੁਹਾਨੂੰ ਫਾਇਲ (%s) ਉੱਪਰ ਲਿਖਣ ਲਈ ਅਧਿਕਾਰ ਨਹੀ ਹਨ।"
+
+#: nautilus-cd-burner.c:784 nautilus-cd-burner.c:797 nautilus-cd-burner.c:865
+msgid "File image creation failed"
+msgstr "ਫਾਇਲ ਪ੍ਰਤੀਬਿੰਬ ਬਣਾਉਣ ਵਿੱਚ ਅਸਫਲ"
+
+#: nautilus-cd-burner.c:796
+#, c-format
+msgid "You do not have permissions to create that file (%s)."
+msgstr "ਤੁਹਾਨੂੰ (%s) ਫਾਇਲ ਬਣਾਉਣ ਲਈ ਅਧਿਕਾਰ ਨਹੀ ਹਨ।"
+
+#: nautilus-cd-burner.c:874
+#, c-format
+msgid "Completed writing %s"
+msgstr "%s ਲਿਖਣਾ ਮੁਕੰਮਲ ਹੋਇਆ"
+
+#: nautilus-cd-burner.c:939
+msgid "Complete"
+msgstr "ਮੁਕੰਮਲ"
+
+#: nautilus-cd-burner.c:1000
+msgid "Maximum possible"
+msgstr "ਵੱਧ ਤੋਂ ਵੱਧ ਸੰਭਵ"
+
+#: nautilus-cd-burner.c:1086
+#, c-format
+msgid "%d MiB"
+msgstr "%d MiB"
+
+#.
+#. translators: see strftime man page for meaning of %b, %d and %Y
+#. the maximum length for this field is 32 bytes
+#.
+#: nautilus-cd-burner.c:1114
+msgid "Personal Data, %b %d, %Y"
+msgstr "ਪੰਜਾਬੀ, %b %d, %Y"
+
+#: nautilus-cd-burner.c:1149
+msgid "Interrupt writing files to disc?"
+msgstr "ਕੀ ਡਿਸਕ ਲਿਖਣ ਵਿੱਚ ਰੁਕਾਵਟ?"
+
+#: nautilus-cd-burner.c:1150
+msgid ""
+"Are you sure you want to interrupt the disc write operation? Some optical "
+"media drives may require that you restart the computer to get them working "
+"again."
+msgstr ""
+"ਕੀ ਤੁਸੀ ਨਿਸ਼ਚਿਤ ਹੀ ਸੀਡੀ-ਲਿਖਣ ਦੀ ਕਾਰਵਾਈ ਰੋਕਣਾ ਚਾਹੁੰਦੇ ਹੋ? ਕੁਝ ਮਾਧਿਅਮ "
+"ਡਰਾਇਵ ਕੰਮ ਕਰਨ ਲਈ ਤੁਹਾਡੇ ਕੰਪਿਊਟਰ ਨੂੰ ਮੁਡ਼ ਚਾਲੂ ਕਰ ਸਕਦੇ ਹਨ।"
+
+#: nautilus-cd-burner.c:1156 nautilus-cd-burner.c:1305
+msgid "Continue"
+msgstr "ਜਾਰੀ ਰੱਖੋ"
+
+#: nautilus-cd-burner.c:1157
+msgid "Interrupt"
+msgstr "ਰੁਕਾਵਟ"
+
+#: nautilus-cd-burner.c:1211
+#, c-format
+msgid "There was a problem displaying the help contents: %s."
+msgstr "ਸਹਾਇਤਾ ਭਾਗ ਵੇਖਾਉਣ ਵਿੱਚ ਗਲਤੀ ਹੈ: %s।"
+
+#: nautilus-cd-burner.c:1212
+msgid "Cannot display help"
+msgstr "ਸਹਾਇਤਾ ਵੇਖਾਈ ਨਹੀਂ ਜਾ ਸਕਦੀ ਹੈ"
+
+#: nautilus-cd-burner.c:1251
+msgid "Too many parameters"
+msgstr "ਬਹੁਟ ਹੀ ਜਿਆਦਾ ਪੈਰਾਮੀਟਰ ਹਨ"
+
+#: nautilus-cd-burner.c:1252
+msgid "Too many parameters were passed to the application."
+msgstr "ਕਾਰਜ ਲਈ ਕਿੰਨੇ ਹੀ ਆਰਗੂਮਿੰਟ ਭੇਜੇ ਗਏ ਹਨ।"
+
+#: nautilus-cd-burner.c:1277
+#, c-format
+msgid "The file '%s' is not a valid CD image."
+msgstr "ਫਾਇਲ '%s' ਇੱਕ ਠੀਕ ਸੀਡੀ ਪ੍ਰਤੀਬਿੰਬ ਨਹੀ ਹੈ।"
+
+#: nautilus-cd-burner.c:1300
+msgid "Create disc containing only CD images?"
+msgstr "ਕੀ CD ਪ੍ਰਤੀਬਿੰਬ ਵਾਲੀ ਡਿਸਕ ਹੀ ਬਣਾਉਣੀ ਹੈ?"
+
+#: nautilus-cd-burner.c:1301
+msgid ""
+"It appears that the disc, when created, will contain only CD images.  Do you "
+"want to continue and write those to the disc?"
+msgstr ""
+"ਇਸਤਰਾਂ ਜਾਪਦਾ ਹੈ ਕਿ, ਬਣਾਉਣ ਸਮੇਂ ਇਹ ਸਿਰਫ CD ਪ੍ਰਤੀਬਿੰਬ ਰੱਖੇਗੀ। ਕੀ ਤੁਸੀਂ ਜਾਰੀ ਰੱਖਣਾ ਚਾਹੁੰਦੇ "
+"ਹੋ ਅਤੇ ਡਿਸਕ ਤੇ ਲਿਖਣਾ ਚਾਹੁੰਦੇ ਹੋ?"
+
+#: nautilus-cd-burner.c:1319
+#, c-format
+msgid "The file '%s' is unreadable.  Do you wish to skip this file and continue?"
+msgstr "ਫਾਇਲ '%s' ਲਿਖਣਯੋਗ ਨਹੀਂ ਹੈ। ਕੀ ਤੁਸੀਂ ਇਹ ਫਾਇਲ ਛੱਡਣਾ ਚਾਹੁੰਦੇ ਹੋ ਅਤੇ ਜਾਰੀ ਰੱਖਣਾ ਚਾਹੁੰਦੇ ਹੋ?"
+
+#: nautilus-cd-burner.c:1322
+msgid "Skip unreadable file?"
+msgstr "ਕੀ ਨਾ-ਪੜਣਯੋਗ ਫਾਇਲ ਛੱਡਣੀ ਹੈ?"
+
+#: nautilus-cd-burner.c:1327
+msgid "Skip"
+msgstr "ਛੱਡੋ"
+
+#: nautilus-cd-burner.c:1327
+msgid "Skip All"
+msgstr "ਸਭ ਛੱਡੋ"
+
+#: nautilus-cd-burner.c:1348
+msgid "No files selected"
+msgstr "ਕੋਈ ਫਾਇਲ ਨਹੀ ਚੁਣੀ ਗਈ ਹੈ"
+
+#: nautilus-cd-burner.c:1349
+msgid ""
+"You need to copy the files you want to write to disc to the CD/DVD Creator "
+"window. Would you like to open it now?"
+msgstr ""
+"ਜੋ ਫਾਇਲਾਂ ਤੁਸੀ ਸੀਡੀ ਤੇ ਲਿਖਣਾ ਚਾਹੁੰਦੇ ਹੋ, ਨੂੰ ਸੀਡੀ/ਡੀਵੀਡੀ-ਨਿਰਮਾਣ ਝਰੋਖੇ ਵਿਚ ਨਕਲ ਕਰਨਾ ਪਵੇਗਾ। "
+"ਕੀ ਤੁਸੀ ਇਸ ਨੂੰ ਹੁਣ ਖੋਲਣਾ ਚਾਹੁੰਦੇ ਹੋ?"
+
+#: nautilus-cd-burner.c:1352
+msgid "Open CD/DVD Creator"
+msgstr "ਸੀਡੀ/ਡੀਵੀਡੀ ਨਿਰਮਾਤਾ ਖੋਲੋ"
+
+#: ncb.schemas.in.h:1
+msgid "Default burn speed"
+msgstr "ਮੂਲ ਲਿਖਣ ਦੀ ਗਤੀ"
+
+#: ncb.schemas.in.h:2
+msgid "Default speed at which the media will be written."
+msgstr "ਮੂਲ ਗਤੀ, ਜਿਸ ਤੇ ਮੀਡਿਆ ਤੇ ਡਾਟਾ ਲਿਖਿਆ ਜਾਵੇ।"
+
+#: ncb.schemas.in.h:3
+msgid "Directory for the temporary ISO images"
+msgstr "ਆਰਜ਼ੀ ਆਈਸੋ (ISO) ਪ੍ਰਤੀਬਿਂਬ ਲਈ ਡਾਇਰੈਕਟਰੀ"
+
+#: ncb.schemas.in.h:4
+msgid ""
+"Directory used for the temporary ISO images, leave blank to use the default "
+"system temporary directory."
+msgstr ""
+"ਕੰਪਿਊਟਰ ਦੀ ਆਰਜੀ ਡਾਇਰੈਕਟਰੀ ਵਰਤਣ ਲਈ; ਆਰਜ਼ੀ ਆਈਸੋ (ISO) ਪ੍ਰਤੀਬਿੰਬ ਲਈ ਡਾਇਰੈਕਟਰੀ, ਨੂੰ ਖਾਲੀ "
+"ਛੱਡ ਦਿਉ।"
+
+#: ncb.schemas.in.h:5
+msgid "Enable Burnproof option"
+msgstr "ਸੁਰੱਖਿਅਤ ਲਿਖਣ ਚੋਣ ਯੋਗ"
+
+#: ncb.schemas.in.h:6
+msgid "Enable debug"
+msgstr "ਡੀਬੱਗ ਯੋਗ"
+
+#: ncb.schemas.in.h:7
+msgid "Enable overburn"
+msgstr "ਜਿਆਦਾ ਲਿਖਣਾ ਯੋਗ"
+
+#: ncb.schemas.in.h:8
+msgid "Whether to allow the data to exceed the size of the physical medium."
+msgstr "ਕੀ ਅਸਲੀ ਡਿਸਕ ਥਾਂ ਤੋਂ ਜਿਆਦਾ ਲਿਖਣ ਲਈ ਡਾਟਾ ਨੂੰ ਇਜ਼ਾਜਤ ਹੈ।"
+
+#: ncb.schemas.in.h:9
+msgid "Whether to enable the debugging for CD Recording."
+msgstr "ਕੀ ਸੀਡੀ ਰਿਕਾਰਡਿੰਗ ਲਈ ਡੀਬੱਗ ਯੋਗ ਕਰਨਾ ਹੈ।"
+
+#: ncb.schemas.in.h:10
+msgid "Whether to use the Burnproof option available on some recorders."
+msgstr "ਸੁਰੱਖਿਅਤ ਲਿਖਣ ਦੀ ਚੋਣ ਕੁਝ ਰਿਕਾਰਡਰਾਂ ਨਾਲ ਹੀ ਉਪਲੱਬਧ ਹੈ, ਕੀ ਇਸ ਨੂੰ ਵਰਤਣਾ ਹੈ।"
+

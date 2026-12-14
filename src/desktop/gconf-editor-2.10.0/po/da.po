@@ -1,0 +1,583 @@
+# Danish translation of gconf-editor.
+# Copyright (C) 2002, 03 Free Software Foundation, Inc.
+# This file is distributed under the same license as the gconf-editor package.
+# Ole Laursen <olau@hardworking.dk>, 2002, 03.
+# Martin Willemoes Hansen <mwh@sysrq.dk>, 2004.
+#
+# Husk at tilføje dig i credit-listen (besked id "translator_credits")
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gconf-editor\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-11-29 15:28+0100\n"
+"PO-Revision-Date: 2004-11-29 15:34+0100\n"
+"Last-Translator: Martin Willemoes Hansen <mwh@sysrq.dk>\n"
+"Language-Team: Danish <dansk@klid.dk>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data/gconf-editor.desktop.in.in.h:1 src/gconf-editor-window.c:844
+#: src/gconf-editor-window.c:1311
+msgid "Configuration Editor"
+msgstr "Konfigurationsredigering"
+
+#: data/gconf-editor.desktop.in.in.h:2
+msgid "Directly edit your entire configuration database"
+msgstr "Ret i hele konfigurationsdatabasen"
+
+#: data/gconf-editor.schemas.in.h:1
+msgid "Bookmarks"
+msgstr "Bogmærker"
+
+#: data/gconf-editor.schemas.in.h:2
+msgid "gconf-editor folder bookmarks"
+msgstr "mappebogmærker for konfigurationsredering"
+
+#: src/gconf-bookmarks-dialog.c:207
+msgid "Edit Bookmarks"
+msgstr "Redigér bogmærker"
+
+#: src/gconf-editor-window.c:361
+#, c-format
+msgid "Couldn't display help: %s"
+msgstr "Kunne ikke vise hjælp: %s"
+
+#: src/gconf-editor-window.c:395
+msgid "translator_credits"
+msgstr ""
+"Martin Willemoes Hansen\n"
+"Ole Laursen\n"
+"\n"
+"Dansk-gruppen <dansk@klid.dk>\n"
+"Mere info: http://www.klid.dk/dansk/"
+
+#: src/gconf-editor-window.c:400
+msgid "An editor for the GConf configuration system."
+msgstr "Et redigeringsprogram til GConf-konfigurationssystemet."
+
+#: src/gconf-editor-window.c:427
+#, c-format
+msgid ""
+"Couldn't unset key. Error was:\n"
+"%s"
+msgstr ""
+"Kunne ikke nulstille nøgle. Fejlen var:\n"
+"%s"
+
+#: src/gconf-editor-window.c:452
+#, c-format
+msgid ""
+"Could not create key. The error is:\n"
+"%s"
+msgstr ""
+"Kunne ikke oprette nøgle. Fejlen var:\n"
+"%s"
+
+#: src/gconf-editor-window.c:534
+#, c-format
+msgid ""
+"Could not change key value. Error message:\n"
+"%s"
+msgstr ""
+"Kunne ikke ændre værdi til nøgle. Fejlen var:\n"
+"%s"
+
+#: src/gconf-editor-window.c:566
+msgid ""
+"Currently pairs and schemas can't be edited. This will be changed in a later "
+"version."
+msgstr ""
+"I øjeblikket kan lister og par ikke redigeres. Dette vil ændre sig i en "
+"fremtidig version."
+
+#: src/gconf-editor-window.c:670 src/gconf-editor-window.c:705
+#, c-format
+msgid ""
+"Could not sync value. Error was:\n"
+"%s"
+msgstr ""
+"Kunne ikke synkronisere værdi. Fejlen var:\n"
+"%s"
+
+#: src/gconf-editor-window.c:711
+msgid "_File"
+msgstr "_Fil"
+
+#: src/gconf-editor-window.c:712
+msgid "_Edit"
+msgstr "_Redigér"
+
+#: src/gconf-editor-window.c:713
+msgid "_Search"
+msgstr "_Søg"
+
+#: src/gconf-editor-window.c:714
+msgid "_Bookmarks"
+msgstr "_Bogmærker"
+
+#: src/gconf-editor-window.c:715
+msgid "_Help"
+msgstr "_Hjælp"
+
+#: src/gconf-editor-window.c:717
+msgid "New _Settings Window"
+msgstr "Nyt ops_ætningsvindue"
+
+#: src/gconf-editor-window.c:718
+msgid "Open a new Configuration Editor window editing current settings"
+msgstr ""
+"Åbn et nyt konfigurationsredigeringsvindue og redigér nuværende opsætning"
+
+#: src/gconf-editor-window.c:720
+msgid "New _Defaults Window"
+msgstr "Nyt _standardvindue"
+
+#: src/gconf-editor-window.c:721
+msgid "Open a new Configuration Editor window editing system default settings"
+msgstr ""
+"Åbn et nyt konfigurationsredigeringsvindue og redigér systemets "
+"standardopsætning"
+
+#: src/gconf-editor-window.c:723
+msgid "New _Mandatory Window"
+msgstr "Nyt _obligatorisk vindue"
+
+#: src/gconf-editor-window.c:724
+msgid ""
+"Open a new Configuration Editor window editing system mandatory settings"
+msgstr ""
+"Åbn et nyt konfigurationsredigeringsvindue og redigér systemets "
+"obligatoriske opsætning"
+
+#: src/gconf-editor-window.c:726
+msgid "_Close Window"
+msgstr "_Luk vindue"
+
+#: src/gconf-editor-window.c:726
+msgid "Close this window"
+msgstr "Luk dette vindue"
+
+#: src/gconf-editor-window.c:728
+msgid "_Quit"
+msgstr "_Afslut"
+
+#: src/gconf-editor-window.c:728
+msgid "Quit the Configuration Editor"
+msgstr "Afslut konfigurationsredigeringen"
+
+#: src/gconf-editor-window.c:731
+msgid "_Copy Key Name"
+msgstr "_Kopiér nøglenavn"
+
+#: src/gconf-editor-window.c:731
+msgid "Copy the name of the selected key"
+msgstr "Kopiér navnet på den valgte nøgle"
+
+#: src/gconf-editor-window.c:733
+msgid "_Find..."
+msgstr "_Find..."
+
+#: src/gconf-editor-window.c:733
+msgid "Find patterns in keys and values"
+msgstr "Find mønstre i nøgler og værdier"
+
+#: src/gconf-editor-window.c:735
+msgid "_List Recent Keys"
+msgstr "_Vis seneste nøgler"
+
+#: src/gconf-editor-window.c:735
+msgid "Show recently modified keys"
+msgstr "Vis senest modificerede nøgler"
+
+#: src/gconf-editor-window.c:738
+msgid "_Add Bookmark"
+msgstr "_Tilføj bogmærke"
+
+#: src/gconf-editor-window.c:738
+msgid "Add a bookmark to the selected directory"
+msgstr "Tilføj et bogmærke til den valgte mappe"
+
+#: src/gconf-editor-window.c:740
+msgid "_Edit Bookmarks"
+msgstr "R_edigér bogmærker"
+
+#: src/gconf-editor-window.c:740
+msgid "Edit the bookmarks"
+msgstr "Redigér bogmærkerne"
+
+#: src/gconf-editor-window.c:743
+msgid "_Contents"
+msgstr "_Indhold"
+
+#: src/gconf-editor-window.c:743
+msgid "Open the help contents for the Configuration Editor"
+msgstr "Åbn hjælp til konfigurationsredigeringen"
+
+#: src/gconf-editor-window.c:745
+msgid "_About"
+msgstr "_Om"
+
+#: src/gconf-editor-window.c:745
+msgid "Show the about dialog for the Configuration Editor"
+msgstr "Vis \"om\"-vinduet for konfigurationsredigeringen"
+
+#: src/gconf-editor-window.c:748
+msgid "_New Key..."
+msgstr "_Ny nøgle..."
+
+#: src/gconf-editor-window.c:748
+msgid "Create a new key"
+msgstr "Opret en ny nøgle"
+
+#: src/gconf-editor-window.c:750
+msgid "_Edit Key..."
+msgstr "R_edigér nøgle..."
+
+#: src/gconf-editor-window.c:750
+msgid "Edit the selected key"
+msgstr "Redigér den valgte nøgle"
+
+#: src/gconf-editor-window.c:752
+msgid "_Unset Key..."
+msgstr "N_ulstil nøgle..."
+
+#: src/gconf-editor-window.c:752
+msgid "Unset the selected key"
+msgstr "Nulstil den valgte nøgle"
+
+#: src/gconf-editor-window.c:754
+msgid "Set as _Default"
+msgstr "Sæt som _standard"
+
+#: src/gconf-editor-window.c:754
+msgid "Set the selected key to be the default"
+msgstr "Sæt den valgte nøgle til at være standardnøglen"
+
+#: src/gconf-editor-window.c:756
+msgid "Set as _Mandatory"
+msgstr "Sæt som _obligatorisk"
+
+#: src/gconf-editor-window.c:756
+msgid "Set the selected key to the mandatory"
+msgstr "Sæt den valgte nøgle til at være den _obligatorisk nøgle"
+
+#: src/gconf-editor-window.c:838
+msgid "Configuration Editor (Default Settings)"
+msgstr "Konfigurationsredigering (standardopsætning)"
+
+#: src/gconf-editor-window.c:841
+msgid "Configuration Editor (Mandatory Settings)"
+msgstr "Konfigurationsredigering (obligatorisk opsætning)"
+
+#: src/gconf-editor-window.c:1049 src/gconf-editor-window.c:1050
+#: src/gconf-editor-window.c:1051 src/gconf-editor-window.c:1052
+#: src/gconf-editor-window.c:1081 src/gconf-editor-window.c:1089
+#: src/gconf-editor-window.c:1098 src/gconf-editor-window.c:1630
+#: src/gconf-editor-window.c:1642 src/gconf-editor-window.c:1654
+#: src/gconf-editor-window.c:1669
+msgid "(None)"
+msgstr "(ingen)"
+
+#: src/gconf-editor-window.c:1261 src/gconf-editor-window.c:1276
+#, c-format
+msgid ""
+"Cannot create GConf engine. Error was:\n"
+"%s"
+msgstr ""
+"Kunne ikke oprette GConf-motor. Fejlen var:\n"
+"%s"
+
+#: src/gconf-editor-window.c:1305
+msgid "Configuration Editor (Defaults settings)"
+msgstr "Konfigurationsredigering (Standardopsætning)"
+
+#: src/gconf-editor-window.c:1308
+msgid "Configuration Editor (Mandatory settings)"
+msgstr "Konfigurationsredigering (Obligatorisk opsætning)"
+
+#: src/gconf-editor-window.c:1373
+msgid "Type"
+msgstr "Type"
+
+#: src/gconf-editor-window.c:1374
+msgid "The Configuration Editor window type."
+msgstr "Konfigurationsredigeringsvinduets type."
+
+#: src/gconf-editor-window.c:1527
+msgid "Name"
+msgstr "Navn"
+
+#: src/gconf-editor-window.c:1550
+msgid "Value"
+msgstr "Værdi"
+
+#: src/gconf-editor-window.c:1577
+msgid "Key Documentation"
+msgstr "Dokumentation til nøgle"
+
+#: src/gconf-editor-window.c:1606 src/gconf-key-editor.c:627
+msgid "This key is not writable"
+msgstr "Denne nøgle kan der ikke skrives til"
+
+#: src/gconf-editor-window.c:1619
+msgid "This key has no schema"
+msgstr "Denne nøgle er ikke en del af et par"
+
+#: src/gconf-editor-window.c:1624
+msgid "Key name:"
+msgstr "Nøglenavn:"
+
+#: src/gconf-editor-window.c:1637
+msgid "Key owner:"
+msgstr "Nøgleejer:"
+
+#: src/gconf-editor-window.c:1649
+msgid "Short description:"
+msgstr "Kort beskrivelse:"
+
+#: src/gconf-editor-window.c:1662
+msgid "Long description:"
+msgstr "Lang beskrivelse:"
+
+#: src/gconf-key-editor.c:106
+msgid "T_rue"
+msgstr "_Sand"
+
+#: src/gconf-key-editor.c:109 src/gconf-key-editor.c:267
+#: src/gconf-key-editor.c:372 src/gconf-key-editor.c:658
+msgid "_False"
+msgstr "_Falsk"
+
+#: src/gconf-key-editor.c:145 src/gconf-key-editor.c:177
+msgid "Integer"
+msgstr "Heltal"
+
+#: src/gconf-key-editor.c:147 src/gconf-key-editor.c:179
+msgid "Boolean"
+msgstr "Boolesk"
+
+#: src/gconf-key-editor.c:149 src/gconf-key-editor.c:181
+msgid "String"
+msgstr "Tekst"
+
+#: src/gconf-key-editor.c:151
+msgid "Float"
+msgstr "Kommatal"
+
+#: src/gconf-key-editor.c:153
+msgid "List"
+msgstr "Liste"
+
+#: src/gconf-key-editor.c:242
+msgid "Add New List Entry"
+msgstr "Tilføj nyt listeelement"
+
+#: src/gconf-key-editor.c:258
+msgid "_New list value:"
+msgstr "_Ny listeværdi:"
+
+#: src/gconf-key-editor.c:344
+msgid "Edit List Entry"
+msgstr "Redigér listeelement"
+
+#: src/gconf-key-editor.c:360
+msgid "_Edit list value:"
+msgstr "R_edigér listeværdi:"
+
+#: src/gconf-key-editor.c:581
+msgid "Path:"
+msgstr "Sti:"
+
+#: src/gconf-key-editor.c:592
+msgid "_Name:"
+msgstr "_Navn:"
+
+#: src/gconf-key-editor.c:604
+msgid "_Type:"
+msgstr "_Type:"
+
+#: src/gconf-key-editor.c:639 src/gconf-key-editor.c:657
+#: src/gconf-key-editor.c:676 src/gconf-key-editor.c:693
+msgid "_Value:"
+msgstr "_Værdi:"
+
+#: src/gconf-key-editor.c:716
+msgid "List _type:"
+msgstr "Liste_type:"
+
+#: src/gconf-key-editor.c:724
+msgid "_Values:"
+msgstr "_Værdier:"
+
+#: src/gconf-key-editor.c:826
+msgid "New Key"
+msgstr "Ny nøgle"
+
+#: src/gconf-key-editor.c:830
+msgid "Edit Key"
+msgstr "Redigér nøgle"
+
+#: src/gconf-search-dialog.c:61
+msgid "Pattern not found"
+msgstr "Mønster ikke fundet"
+
+#: src/gconf-search-dialog.c:143
+msgid "Find"
+msgstr "Find"
+
+#: src/gconf-search-dialog.c:145
+msgid "_Search for: "
+msgstr "_Søg efter: "
+
+#: src/gconf-search-dialog.c:166
+msgid "Search also in key _names"
+msgstr "Søg også i nøgle_navne"
+
+#: src/gconf-search-dialog.c:169
+msgid "Search also in key _values"
+msgstr "Søg også i nøgle_værdier"
+
+#: src/gedit-output-window.c:350
+msgid "Close the output window"
+msgstr "Luk uddatavinduet"
+
+#: src/gedit-output-window.c:388
+msgid "Copy selected lines"
+msgstr "Kopiér valgte linjer"
+
+#: src/gedit-output-window.c:408
+msgid "Clear the output window"
+msgstr "Ryd uddatavinduet"
+
+#: src/gedit-output-window.c:448
+msgid "Output Lines"
+msgstr "Uddatalinjer"
+
+#: src/main.c:40
+#, c-format
+msgid "Invalid key \"%s\": %s"
+msgstr "Ugyldig nøgle \"%s\": %s"
+
+#~ msgid "GConf-Editor"
+#~ msgstr "Konfigurationsredigering"
+
+#~ msgid "Key Name:"
+#~ msgstr "Nøglenavn:"
+
+#~ msgid "Key path:"
+#~ msgstr "Nøglesti:"
+
+#~ msgid "Key _value:"
+#~ msgstr "Nøgle_værdi:"
+
+#~ msgid "Quit the gconf editor"
+#~ msgstr "Afslut konfigurationsredigering"
+
+#~ msgid "GConf editor"
+#~ msgstr "Konfigurationsredigering"
+
+#~ msgid "GConf editor - %s"
+#~ msgstr "Konfigurationsredigering - %s"
+
+#~ msgid "Edit bookmarks"
+#~ msgstr "Redigér bogmærker"
+
+#~ msgid "About GConf-Editor"
+#~ msgstr "Om konfigurationsredigering"
+
+#~ msgid "/File/tearoff1"
+#~ msgstr "/Fil/tearoff1"
+
+#~ msgid "/File/_New window"
+#~ msgstr "/Fil/_Nyt vindue"
+
+#~ msgid "/File/sep1"
+#~ msgstr "/Fil/sep1"
+
+#~ msgid "/Edit/tearoff2"
+#~ msgstr "/Redigér/tearoff2"
+
+#~ msgid "/Bookmarks/tearoff3"
+#~ msgstr "/Bogmærker/tearoff3"
+
+#~ msgid "/Bookmarks/_Add bookmark"
+#~ msgstr "/Bogmærker/_Tilføj bogmærke"
+
+#~ msgid "/Bookmarks/_Edit bookmarks..."
+#~ msgstr "/Bogmærker/_Redigér bogmærker..."
+
+#~ msgid "/Help/tearoff4"
+#~ msgstr "/Hjælp/tearoff4"
+
+#~ msgid "/Help/_About..."
+#~ msgstr "/_Hjælp/_Om..."
+
+#~ msgid "/File/New window"
+#~ msgstr "/Fil/Nyt vindue"
+
+#~ msgid "/File/Quit"
+#~ msgstr "/Fil/Afslut"
+
+#~ msgid "/Edit/Copy key name"
+#~ msgstr "/Redigér/Kopiér nøglenavn"
+
+#~ msgid "/Help/About..."
+#~ msgstr "/Hjælp/Om..."
+
+#~ msgid ""
+#~ "Could not get schema location. Error was:\n"
+#~ "%s"
+#~ msgstr ""
+#~ "Kunne ikke frembringe skemaplacering. Fejlen var:\n"
+#~ "%s"
+
+#~ msgid ""
+#~ "Could not get schema. Error was:\n"
+#~ "%s"
+#~ msgstr ""
+#~ "Kunne ikke frembringe skema. Fejlen var:\n"
+#~ "%s"
+
+#~ msgid ""
+#~ "Could not set schema. Error was:\n"
+#~ "%s"
+#~ msgstr ""
+#~ "Kunne ikke sætte skema. Fejlen var:\n"
+#~ "%s"
+
+#~ msgid ""
+#~ "Could not associate schema. Error was:\n"
+#~ "%s"
+#~ msgstr ""
+#~ "Kunne ikke associere skema. Fejlen var:\n"
+#~ "%s"
+
+#~ msgid "/sep1"
+#~ msgstr "/sep1"
+
+#~ msgid "/sep2"
+#~ msgstr "/sep2"
+
+#~ msgid "/New key..."
+#~ msgstr "/Ny nøgle..."
+
+#~ msgid "/Unset key"
+#~ msgstr "/Nulstil nøgle"
+
+#~ msgid "_Show this dialog again"
+#~ msgstr "_Vis dette vindue igen"
+
+#~ msgid ""
+#~ "This tool allows you to directly edit your configuration database. This "
+#~ "is not the recommended way of setting desktop preferences. Use this tool "
+#~ "at your own risk."
+#~ msgstr ""
+#~ "Dette værktøj lader dig redigere direkte i din konfigurationsdatabase. "
+#~ "Bemærk at dette ikke er den anbefalede måde at ændre "
+#~ "skrivebordsindstillinger på. Benyttelse af værktøjet er helt på eget "
+#~ "ansvar."
+
+#~ msgid "Copyright (C) Anders Carlsson 2001, 2002"
+#~ msgstr "Copyright © Anders Carlsson 2001, 2002"

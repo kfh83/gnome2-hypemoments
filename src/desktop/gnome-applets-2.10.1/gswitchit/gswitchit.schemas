@@ -1,0 +1,761 @@
+<?xml version="1.0"?>
+<gconfschemafile>
+  <schemalist>
+    <schema>
+      <key>/schemas/apps/gswitchit/Applet/secondary</key>
+      <applyto>/apps/gswitchit/Applet/secondary</applyto>
+      <owner>gnome</owner>    
+      <type>int</type>
+      <default>0</default>
+      <locale name="C">
+         <short>Secondary groups</short>
+         <long>Secondary groups</long>
+      </locale>
+
+      <locale name="ar">
+         <short>المجموعات الثانوية</short>
+         <long>المجموعات الثانوية</long>
+      </locale>
+
+      <locale name="az">
+         <short>İkinci qruplar</short>
+         <long>İkinci qruplar</long>
+      </locale>
+
+      <locale name="be">
+         <short>Другасныя групы</short>
+         <long>Другасныя групы</long>
+      </locale>
+
+      <locale name="bg">
+         <short>Второстепенни групи</short>
+         <long>Второстепенни групи</long>
+      </locale>
+
+      <locale name="bs">
+         <short>Sekundarne grupe</short>
+         <long>Sekundarne grupe</long>
+      </locale>
+
+      <locale name="ca">
+         <short>Grups secundaris</short>
+         <long>Grups secundaris</long>
+      </locale>
+
+      <locale name="cs">
+         <short>Sekundární skupiny</short>
+         <long>Sekundární skupiny</long>
+      </locale>
+
+      <locale name="cy">
+         <short>Grwpiau eilaidd</short>
+         <long>Grwpiau eilaidd</long>
+      </locale>
+
+      <locale name="da">
+         <short>Sekundære grupper</short>
+         <long>Sekundære grupper</long>
+      </locale>
+
+      <locale name="de">
+         <short>Sekundärgruppen</short>
+         <long>Sekundärgruppen</long>
+      </locale>
+
+      <locale name="el">
+         <short>Δευτερεύουσες ομάδες</short>
+         <long>Δευτερεύουσες ομάδες</long>
+      </locale>
+
+      <locale name="en_CA">
+         <short>Secondary groups</short>
+         <long>Secondary groups</long>
+      </locale>
+
+      <locale name="en_GB">
+         <short>Secondary groups</short>
+         <long>Secondary groups</long>
+      </locale>
+
+      <locale name="es">
+         <short>Grupos secundarios</short>
+         <long>Grupos secundarios</long>
+      </locale>
+
+      <locale name="et">
+         <short>Teisejärgulised grupid</short>
+         <long>Teisejärgulised grupid</long>
+      </locale>
+
+      <locale name="fa">
+         <short>گروه‌های ثانویه</short>
+         <long>گروه‌های ثانویه</long>
+      </locale>
+
+      <locale name="fi">
+         <short>Toissijaiset ryhmät</short>
+         <long>Toissijaiset ryhmät</long>
+      </locale>
+
+      <locale name="fr">
+         <short>Groupes secondaires</short>
+         <long>Groupes secondaires</long>
+      </locale>
+
+      <locale name="gu">
+         <short>ગોૈણ જૂથો</short>
+         <long>ગોૈણ જૂથો</long>
+      </locale>
+
+      <locale name="he">
+         <short>קבוצות משניות</short>
+         <long>קבוצות משניות</long>
+      </locale>
+
+      <locale name="hi">
+         <short>सहायक समूह</short>
+         <long>सहायक समूह</long>
+      </locale>
+
+      <locale name="hr">
+         <short>Grupe druge razine</short>
+         <long>Grupe druge razine</long>
+      </locale>
+
+      <locale name="hu">
+         <short>Másodlagos csoportok</short>
+         <long>Másodlagos csoportok</long>
+      </locale>
+
+      <locale name="id">
+         <short>Grup kedua</short>
+         <long>Grup kedua</long>
+      </locale>
+
+      <locale name="it">
+         <short>Gruppi secondari</short>
+         <long>Gruppi secondari</long>
+      </locale>
+
+      <locale name="ja">
+         <short>第 2 グループ</short>
+         <long>第 2 グループ</long>
+      </locale>
+
+      <locale name="ko">
+         <short>보조 그룹</short>
+         <long>보조 그룹</long>
+      </locale>
+
+      <locale name="lt">
+         <short>Antrinės grupės</short>
+         <long>Antrinės grupės</long>
+      </locale>
+
+      <locale name="lv">
+         <short>Sekundārās grupas</short>
+         <long>Sekundārās grupas</long>
+      </locale>
+
+      <locale name="mk">
+         <short>Секундарни групи</short>
+         <long>Секундарни групи</long>
+      </locale>
+
+      <locale name="ms">
+         <short>Kumpulan sekunder</short>
+         <long>Kumpulan sekunder</long>
+      </locale>
+
+      <locale name="nb">
+         <short>Sekundære grupper</short>
+         <long>Sekundære grupper</long>
+      </locale>
+
+      <locale name="nl">
+         <short>Secondaire groepen</short>
+         <long>Secondaire groepen</long>
+      </locale>
+
+      <locale name="nn">
+         <short>Sekundære grupper</short>
+         <long>Sekundære grupper</long>
+      </locale>
+
+      <locale name="no">
+         <short>Sekundære grupper</short>
+         <long>Sekundære grupper</long>
+      </locale>
+
+      <locale name="pa">
+         <short>ਸੈਕੰਡਰੀ ਸਮੂਹ</short>
+         <long>ਸੈਕੰਡਰੀ ਸਮੂਹ</long>
+      </locale>
+
+      <locale name="pl">
+         <short>Grupy drugorzędne</short>
+         <long>Grupy drugorzędne</long>
+      </locale>
+
+      <locale name="pt">
+         <short>Grupos secundários</short>
+         <long>Grupos secundários</long>
+      </locale>
+
+      <locale name="pt_BR">
+         <short>Grupos secundários</short>
+         <long>Grupos secundários</long>
+      </locale>
+
+      <locale name="ro">
+         <short>Grupuri secundare</short>
+         <long>Grupuri secundare</long>
+      </locale>
+
+      <locale name="ru">
+         <short>Дополнительные группы</short>
+         <long>Дополнительные группы</long>
+      </locale>
+
+      <locale name="sk">
+         <short>Sekundárne skupiny</short>
+         <long>Sekundárne skupiny</long>
+      </locale>
+
+      <locale name="sq">
+         <short>Grupet sekondarë</short>
+         <long>Grupet sekondarë</long>
+      </locale>
+
+      <locale name="sr">
+         <short>групе другог нивоа</short>
+         <long>групе другог нивоа</long>
+      </locale>
+
+      <locale name="sr@Latn">
+         <short>grupe drugog nivoa</short>
+         <long>grupe drugog nivoa</long>
+      </locale>
+
+      <locale name="sv">
+         <short>Sekundära grupper</short>
+         <long>Sekundära grupper</long>
+      </locale>
+
+      <locale name="ta">
+         <short>இரண்டாம் குழுக்கள்</short>
+         <long>இரண்டாம் குழுக்கள்</long>
+      </locale>
+
+      <locale name="th">
+         <short>กลุ่มรอง</short>
+         <long>กลุ่มรอง</long>
+      </locale>
+
+      <locale name="tr">
+         <short>İkincil gruplar</short>
+         <long>İkincil gruplar</long>
+      </locale>
+
+      <locale name="uk">
+         <short>Другорядні групи</short>
+         <long>Другорядні групи</long>
+      </locale>
+
+      <locale name="vi">
+         <short>Các nhóm phụ</short>
+         <long>Các nhóm phụ</long>
+      </locale>
+
+      <locale name="zh_CN">
+         <short>次选群组</short>
+         <long>次选群组</long>
+      </locale>
+
+      <locale name="zh_TW">
+         <short>第二群組</short>
+         <long>第二群組</long>
+      </locale>
+    </schema>
+     
+    <schema>
+      <key>/schemas/apps/gswitchit/Applet/showFlags</key>
+      <applyto>/apps/gswitchit/Applet/showFlags</applyto>
+      <owner>gnome</owner>    
+      <type>bool</type>
+      <default>false</default>
+      <locale name="C">
+        <short>Show flags in the applet</short>
+        <long>Show flags in the applet to indicate the current layout</long>
+      </locale>
+
+      <locale name="ar">
+        <short>عرض شارات في البريمج</short>
+        <long>عرض أعلام في البريمج للتأشير عن التصميم الحالي</long>
+      </locale>
+
+      <locale name="az">
+        <short>Appletdə bayraqları göstər</short>
+        <long>Hazırkı düzülüşü bildirmək üçün appletdə bayraqları göstər</long>
+      </locale>
+
+      <locale name="be">
+        <short>Паказваць сьцягі ў аплеце</short>
+        <long>Паказваць сьцягі ў аплеце ў якасьці індыкатара бягучае раскладкі</long>
+      </locale>
+
+      <locale name="bg">
+        <short>Показване на флагове в аплета</short>
+        <long>Показване на флагове в аплета, за да показва текущата клавиатурна подредба</long>
+      </locale>
+
+      <locale name="bs">
+        <short>Pokaži zastave u apletu</short>
+        <long>Pokaži zastave u apletu za označavanje trenutnog rasporeda</long>
+      </locale>
+
+      <locale name="ca">
+        <short>Mostra banderes a la miniaplicació</short>
+        <long>Mostra banderes a la miniaplicació per indicar la disposició actual</long>
+      </locale>
+
+      <locale name="cs">
+        <short>Zobrazovat v apletu vlajky</short>
+        <long>Zobrazovat v apletu vlajky pro indikaci aktuálního rozložení</long>
+      </locale>
+
+      <locale name="cy">
+        <short>Dangos baneri yn y rhaglennig</short>
+        <long>Dangos baneri yn y rhaglennig i ddangos y cynllun cyfredol</long>
+      </locale>
+
+      <locale name="da">
+        <short>Vis flag i panelprogrammet</short>
+        <long>Vis flag i panelprogrammet for at indikere det aktuelle tastaturlayout</long>
+      </locale>
+
+      <locale name="de">
+        <short>Flaggen im Applet anzeigen</short>
+        <long>Flaggen im Applet anzeigen, die das momentan verwendete Layout anzeigen</long>
+      </locale>
+
+      <locale name="el">
+        <short>Εμφάνιση σημαιών στο εφαρμογίδιο</short>
+        <long>Εμφάνιση σημαιών στο εφαρμογίδιο για την ένδειξη της τρέχουσας διάταξης</long>
+      </locale>
+
+      <locale name="en_CA">
+        <short>Show flags in the applet</short>
+        <long>Show flags in the applet to indicate the current layout</long>
+      </locale>
+
+      <locale name="en_GB">
+        <short>Show flags in the applet</short>
+        <long>Show flags in the applet to indicate the current layout</long>
+      </locale>
+
+      <locale name="es">
+        <short>Mostrar banderas en el miniaplicación</short>
+        <long>Mostrar banderas en el miniaplicación para indicar la distribución actual</long>
+      </locale>
+
+      <locale name="et">
+        <short>Lippude näitamine rakendis</short>
+        
+      </locale>
+
+      <locale name="eu">
+        <short>Erakutsi banderak applet-ean</short>
+        
+      </locale>
+
+      <locale name="fi">
+        <short>Näytä liput sovelmassa</short>
+        <long>Näytä lippu sovelmassa ilmaisemaan nykyistä asettelua</long>
+      </locale>
+
+      <locale name="fr">
+        <short>Afficher les drapeaux dans l&apos;applet</short>
+        <long>Affiche les drapeaux dans l&apos;applet pour indiquer la configuration en cours</long>
+      </locale>
+
+      <locale name="gu">
+        <short>એપ્લેટમાં ઝંડાઓ બતાવો</short>
+        <long>વર્તમાન દેખાવ સૂચવવા માટે એપ્લેટમાં ઝંડાઓ બતાવો</long>
+      </locale>
+
+      <locale name="he">
+        <short>הצג דגלים ביישומון</short>
+        <long>הצג דגלים ביישומון כדי לציין את הפריסה הנוכחית</long>
+      </locale>
+
+      <locale name="hi">
+        <short>ध्वज में एप्लेट देखें</short>
+        <long>वर्तमान अभिन्यास को सूचित करने हेतु एप्लेट में ध्वज दिखाएँ</long>
+      </locale>
+
+      <locale name="hr">
+        <short>Prikaži zastavicu u appletu.</short>
+        <long>Prikaži zastavice u appletu kao pokazivač trenutnog rasporeda</long>
+      </locale>
+
+      <locale name="hu">
+        <short>Zászlók megjelenítése a kisalkalmazásban</short>
+        <long>Zászlók megjelenítése a kisalkalmazásban a jelenlegi billentyűzetkiosztás jelzésére</long>
+      </locale>
+
+      <locale name="id">
+        <short>Tunjukkan bendera dalam applet</short>
+        <long>Tunjukkan bendera di applet untuk menunjukkan susunan</long>
+      </locale>
+
+      <locale name="it">
+        <short>Mostra le bandiere nell&apos;applet</short>
+        <long>Mostra le bandiere nell&apos;applet per indicare lo schema attuale</long>
+      </locale>
+
+      <locale name="ja">
+        <short>アプレットに旗を表示</short>
+        <long>現在のレイアウトを示すために、アプレットに旗を表示します</long>
+      </locale>
+
+      <locale name="ko">
+        <short>애플릿에 깃발을 표시</short>
+        <long>현재 키보드 배치를 알려주는 목적으로 애플릿에 깃발을 표시합니다</long>
+      </locale>
+
+      <locale name="lt">
+        <short>Įtaise rodyti vėliavas</short>
+        <long>Esamo išdėstymo  įtaise naudoti vėliavėles</long>
+      </locale>
+
+      <locale name="mk">
+        <short>Покажи знамиња во аплетот</short>
+        <long>Покажи знамиња во аплетот за индикација на тековниот распоред</long>
+      </locale>
+
+      <locale name="ms">
+        <short>Papar bendera pada aplet.</short>
+        <long>Papar bendera pada aplet untuk penunjuk bagi susunatur semasa</long>
+      </locale>
+
+      <locale name="nb">
+        <short>Vis flagg i programmet</short>
+        <long>Vis flagg i programmet for å indikere aktiv utforming</long>
+      </locale>
+
+      <locale name="nl">
+        <short>Vlaggen tonen in het applet</short>
+        <long>Vlaggen tonen in het applet om de huidige indeling aan te geven</long>
+      </locale>
+
+      <locale name="nn">
+        <short>Vis flagg i panelprogram</short>
+        <long>Vis nasjonale flagg for å visa aktiv utforming</long>
+      </locale>
+
+      <locale name="no">
+        <short>Vis flagg i programmet</short>
+        <long>Vis flagg i programmet for å indikere aktiv utforming</long>
+      </locale>
+
+      <locale name="pa">
+        <short>ਐਪਲਿਟ ਵਿੱਚ ਝੰਡਾ ਵੇਖਾਓ</short>
+        <long>ਮੌਜੂਦਾ ਖਾਕਾ ਵੇਖਾਉਣ ਲਈ ਐਪਲਿਟ ਵਿੱਚ ਝੰਡਾ ਵੇਖਾਓ</long>
+      </locale>
+
+      <locale name="pl">
+        <short>Wyświetlanie flag w aplecie</short>
+        <long>Wyświetla flagi w aplecie jako wskaźnik bieżącego układu klawiatury</long>
+      </locale>
+
+      <locale name="pt">
+        <short>Apresentar as bandeiras na applet</short>
+        <long>Apresentar as bandeiras na applet para indicar a disposição actual</long>
+      </locale>
+
+      <locale name="pt_BR">
+        <short>Mostrar bandeiras no mini-aplicativo</short>
+        <long>Mostra bandeiras no mini-aplicativo para indicar o layout atual</long>
+      </locale>
+
+      <locale name="ro">
+        <short>Afişează steagurile în aplet</short>
+        <long>Afişează steagurile în aplet pentru a indica layout-ul curent</long>
+      </locale>
+
+      <locale name="ru">
+        <short>Показывать флаги в апплете</short>
+        <long>Показывать флаги в апплете для индикации текущей раскладки</long>
+      </locale>
+
+      <locale name="sk">
+        <short>Zobraziť vlajky v applete.</short>
+        <long>Zobraziť vlajky v applete ako indikátor aktuálnej klávesnice</long>
+      </locale>
+
+      <locale name="sq">
+        <short>Shfaq flamujt në applet</short>
+        <long>Shfaq flamujt në applet për të treguar tastierën aktuale</long>
+      </locale>
+
+      <locale name="sr">
+        <short>Прикажи заставе у програмчету</short>
+        <long>Прикажи заставе у програмчету ради означавања текућег распореда</long>
+      </locale>
+
+      <locale name="sr@Latn">
+        <short>Prikaži zastave u programčetu</short>
+        <long>Prikaži zastave u programčetu radi označavanja tekućeg rasporeda</long>
+      </locale>
+
+      <locale name="sv">
+        <short>Visa flaggor i panelprogrammet</short>
+        <long>Visa flaggor i panelprogrammet för att indikera aktuell layout</long>
+      </locale>
+
+      <locale name="ta">
+        <short>கொடிகளை குறும்பயனில் காட்டு</short>
+        <long>தற்ப்பொதைய உருவரை குறுக்குப்பயனுடன் கூடிய கொடியை காண்பிக்கவும்</long>
+      </locale>
+
+      <locale name="th">
+        <short>แสดงธงในแอพเพล็ต</short>
+        <long>แสดงธงในแอพเพล็ตเพื่อบอกว่าใช้ผังไหนอยู่</long>
+      </locale>
+
+      <locale name="tr">
+        <short>Uygulamacık içinde bayrakları göster</short>
+        <long>Mevcut düzeni belirtmek için uygulamacık içinde bayrakları göster</long>
+      </locale>
+
+      <locale name="uk">
+        <short>Показувати прапори у аплеті</short>
+        <long>Показувати прапори у аплеті, для індикації поточної розкладки</long>
+      </locale>
+
+      <locale name="vi">
+        <short>Hiện cờ trong applet</short>
+        <long>Hiện cờ trong applet để chỉ báo bố cục hiện thời</long>
+      </locale>
+
+      <locale name="zh_CN">
+        <short>在小程序中显示国旗</short>
+        <long>在小程序中显示国旗以标识当前布局</long>
+      </locale>
+
+      <locale name="zh_TW">
+        <short>在面板程式中顯示國旗</short>
+        <long>在面板程式以國旗來表示鍵盤的配置</long>
+      </locale>
+    </schema>
+
+    <schema>
+      <key>/schemas/apps/gswitchit/Applet/enabledPlugins</key>
+      <applyto>/apps/gswitchit/Applet/enabledPlugins</applyto>
+      <owner>gnome</owner>    
+      <type>list</type>
+      <list_type>string</list_type>
+      <default>[]</default>
+      <locale name="C">
+        <short>The list of enabled Keyboard Indicator plugins</short>
+        <long>The list of enabled Keyboard Indicator plugins</long>
+      </locale>
+
+      <locale name="bg">
+        <short>Списък с включените модули за индикация на клавиатурата</short>
+        <long>Списък с включените модули за индикация на клавиатурата</long>
+      </locale>
+
+      <locale name="ca">
+        <short>La llista de connectors habilitats de l&apos;indicador de teclat</short>
+        <long>La llista de connectors habilitats de l&apos;indicador de teclat</long>
+      </locale>
+
+      <locale name="cs">
+        <short>Seznam povolených modulů indikátoru klávesnice</short>
+        <long>Seznam povolených modulů indikátoru klávesnice</long>
+      </locale>
+
+      <locale name="cy">
+        <short>Y rhestr o ategion Dangosydd Bysellfwrdd sydd wedi galluogi</short>
+        <long>Y rhestr o ategion Dangosydd Bysellfwrdd sydd wedi galluogi</long>
+      </locale>
+
+      <locale name="da">
+        <short>Udvidelser til tastaturindikator</short>
+        <long>Udvidelser til tastaturindikator</long>
+      </locale>
+
+      <locale name="de">
+        <short>Die Liste aktivierter Tastaturindikator-Plugins</short>
+        <long>Die Liste aktivierter Tastaturindikator-Plugins</long>
+      </locale>
+
+      <locale name="el">
+        <short>Λίστα ενεργών πρόσθετων λειτουργιών ενδείκτη πληκτρολογίου</short>
+        <long>Λίστα ενεργών πρόσθετων λειτουργιών ενδείκτη πληκτρολογίου</long>
+      </locale>
+
+      <locale name="en_CA">
+        <short>The list of enabled Keyboard Indicator plugins</short>
+        <long>The list of enabled Keyboard Indicator plugins</long>
+      </locale>
+
+      <locale name="en_GB">
+        <short>The list of enabled Keyboard Indicator plugins</short>
+        <long>The list of enabled Keyboard Indicator plugins</long>
+      </locale>
+
+      <locale name="es">
+        <short>La lista de complementos de indicadores de teclado</short>
+        <long>La lista de complementos de indicadores de teclado</long>
+      </locale>
+
+      <locale name="et">
+        <short>Klaviatuurinädiku lubatud pluginate loend</short>
+        <long>Klaviatuurinädiku lubatud pluginate loend</long>
+      </locale>
+
+      <locale name="fi">
+        <short>Käytössä oleva näppäimistöilmaisimen liitännäiset</short>
+        <long>Käytössä oleva näppäimistöilmaisimen liitännäiset</long>
+      </locale>
+
+      <locale name="fr">
+        <short>La liste des greffons indicateurs de clavier activés</short>
+        <long>La liste des greffons indicateurs de clavier activés</long>
+      </locale>
+
+      <locale name="gu">
+        <short>સક્રિયકૃત કીબોર્ડ સૂચક પ્લગઈનોની યાદી</short>
+        <long>સક્રિયકૃત કીબોર્ડ સૂચક પ્લગઈનોની યાદી</long>
+      </locale>
+
+      <locale name="hu">
+        <short>Az engedélyezett Billentyűzet-jelző bővítmények listája</short>
+        <long>Az engedélyezett Billentyűzet-jelző bővítmények listája</long>
+      </locale>
+
+      <locale name="id">
+        <short>Daftar plugin indikator keybord yang aktif</short>
+        <long>Daftar plugin indikator keybord yang aktif</long>
+      </locale>
+
+      <locale name="it">
+        <short>Elenco dei plugin abilitati di Indicatore tastiera</short>
+        <long>Elenco dei plugin abilitati di Indicatore tastiera</long>
+      </locale>
+
+      <locale name="ja">
+        <short>有効なキーボード表示器プラグインの一覧</short>
+        <long>有効なキーボード表示器プラグインの一覧</long>
+      </locale>
+
+      <locale name="ko">
+        <short>사용하고 있는 키보드 표시기 플러그인의 목록</short>
+        <long>사용하고 있는 키보드 표시기 플러그인의 목록</long>
+      </locale>
+
+      <locale name="lt">
+        <short>Įjungtų klaviatūros indikatoriaus įskiepių sąrašas</short>
+        <long>Įjungtų klaviatūros indikatoriaus įskiepių sąrašas</long>
+      </locale>
+
+      <locale name="mk">
+        <short>Листа на додатоци за индикатори на тастатурата</short>
+        <long>Листа на додатоци за индикатори на тастатурата</long>
+      </locale>
+
+      <locale name="nb">
+        <short>Liste over aktiverte tillegg for tastaturindikator</short>
+        <long>Liste over aktiverte tillegg for tastaturindikator</long>
+      </locale>
+
+      <locale name="nl">
+        <short>Lijst van beschikbare toetsenbord indicator plugins</short>
+        <long>Lijst van beschikbare toetsenbord indicator plugins</long>
+      </locale>
+
+      <locale name="no">
+        <short>Liste over aktiverte tillegg for tastaturindikator</short>
+        <long>Liste over aktiverte tillegg for tastaturindikator</long>
+      </locale>
+
+      <locale name="pa">
+        <short>ਯੋਗ ਕੀ-ਬੋਰਡ ਵੇਖਾਉਣ ਪਲੱਗਿੰਨ ਦੀ ਸੂਚੀ</short>
+        <long>ਯੋਗ ਕੀ-ਬੋਰਡ ਵੇਖਾਉਣ ਪਲੱਗਿੰਨ ਦੀ ਸੂਚੀ</long>
+      </locale>
+
+      <locale name="pl">
+        <short>Lista włączonych wtyczek wskaźnika klawiatury</short>
+        <long>Lista włączonych wtyczek wskaźnika klawiatury</long>
+      </locale>
+
+      <locale name="pt">
+        <short>A lista de plugins de Indicador de Teclado activos</short>
+        <long>A lista de plugins de Indicador de Teclado activos</long>
+      </locale>
+
+      <locale name="pt_BR">
+        <short>A lista de plugins Indicadores de Teclado habilitados</short>
+        <long>A lista de plugins Indicadores de Teclado habilitados</long>
+      </locale>
+
+      <locale name="ro">
+        <short>Lista modulelor activate pentru indicarea tastaturii</short>
+        <long>Lista modulelor activate pentru indicarea tastaturii</long>
+      </locale>
+
+      <locale name="ru">
+        <short>Список включенных модулей индикатора клавиатуры</short>
+        <long>Список включенных модулей индикатора клавиатуры</long>
+      </locale>
+
+      <locale name="sq">
+        <short>Lista e shtesave (plugins) të aktivizuara për Treguesin e Tastierës</short>
+        <long>Lista e shtesave (plugins) të aktivizuara për Treguesin e Tastierës</long>
+      </locale>
+
+      <locale name="sr">
+        <short>Списак укључених додатака показатеље тастатуре</short>
+        <long>Списак укључених додатака показатеље тастатуре</long>
+      </locale>
+
+      <locale name="sr@Latn">
+        <short>Spisak uključenih dodataka pokazatelje tastature</short>
+        <long>Spisak uključenih dodataka pokazatelje tastature</long>
+      </locale>
+
+      <locale name="sv">
+        <short>Listan med aktiverade insticksmoduler för tangentbordsindikation</short>
+        <long>Listan med aktiverade insticksmoduler för tangentbordsindikation</long>
+      </locale>
+
+      <locale name="th">
+        <short>ปลั๊กอินที่ใช้ของตัวแสดงผังแป้นพิมพ์</short>
+        <long>ปลั๊กอินที่ใช้ของตัวแสดงผังแป้นพิมพ์</long>
+      </locale>
+
+      <locale name="tr">
+        <short>Klayve Belirteci Eklentileri</short>
+        <long>Klayve Belirteci Eklentileri</long>
+      </locale>
+
+      <locale name="uk">
+        <short>Перелік активних модулів індикатора клавіатури</short>
+        <long>Перелік активних модулів індикатора клавіатури</long>
+      </locale>
+
+      <locale name="zh_CN">
+        <short>已启用的键盘标识器插件列表</short>
+        <long>已启用的键盘标识器插件列表</long>
+      </locale>
+
+      <locale name="zh_TW">
+        <short>鍵盤指示器增效模組的清單</short>
+        <long>鍵盤指示器增效模組的清單</long>
+      </locale>
+    </schema>
+  </schemalist>
+</gconfschemafile>

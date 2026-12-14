@@ -1,0 +1,102 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>Private Item Handling</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual">
+<link rel="up" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="prev" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="next" href="ximian-connector-bug-xml.html" title="Bugs in Exchange's XML handling">
+<meta name="generator" content="GTK-Doc V1.3 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="chapter" href="ch02.html" title="Implementation of Connector Features">
+<link rel="chapter" href="ch03.html" title="libexchange public API reference">
+<link rel="chapter" href="ch04.html" title="libexchange private API reference">
+<link rel="chapter" href="ch05.html" title="libxntlm API reference">
+<link rel="chapter" href="ch06.html" title="libexchange vaporware API reference">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="ch01.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual</th>
+<td><a accesskey="n" href="ximian-connector-bug-xml.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="ximian-connector-bug-private"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">Private Item Handling</span></h2>
+<p></p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<p>
+<span class="application">Outlook</span> allows the user to mark items in
+folders as "private". (<span class="application">Evolution</span> allows
+this in Calendar and Task folders, but not Contact or Mail folders.)
+Private items are not supposed to show up when other users view the
+folder, unless they have been given explicit permission to view
+private items in the <a href="ximian-connector-delegation.html" title="Delegation">Delegates</a> dialog.
+</p>
+<p>
+Bizarrely, <span class="application">Exchange</span> does not actually
+enforce this. Thus, when a user subscribes to another user's folder,
+Connector has to check whether or not the user is supposed to be able
+to view private items, and filter them out if not.
+</p>
+<div class="note" style="margin-left: 0.5in; margin-right: 0.5in;">
+<h3 class="title">Note</h3>
+<p>
+In <span class="application">Outlook</span> and
+<span class="application">OWA</span>, if you are not allowed to view private
+calendar items, they still show up in the calendar, but with the
+summary changed to something like "Private item", and they can't be
+opened. See <a href="http://bugzilla.ximian.com/show_bug.cgi?id=56066" target="_top">Bug
+56066</a>.
+</p>
+</div>
+<p>
+The information about who can view private items is stored with the
+<a href="ximian-connector-delegation.html" title="Delegation">delegates</a> data on
+the other user's mailbox. 
+<code class="classname">ExchangeHierarchyForeign</code>
+checks that data, and sets its
+<em class="structfield"><code>hide_private_items</code></em> flag accordingly. (If it
+cannot read the delegates data, it assumes that the user is not
+allowed to view private items.)
+</p>
+<p>
+<code class="classname">ECalBackendExchange</code>
+and
+<code class="classname">EBookBackendExchange</code>
+check the <em class="structfield"><code>hide_private_items</code></em> flag on the
+<code class="classname">ExchangeHierarchy</code>
+of the folder they are working with, and set their
+<em class="structfield"><code>private_item_restriction</code></em> fields
+accordingly:
+</p>
+<div class="informalexample"><pre class="programlisting">
+	hier = e_folder_exchange_get_hierarchy (cbex-&gt;folder);
+	if (hier-&gt;hide_private_items) {
+		cbex-&gt;private_item_restriction =
+			e2k_restriction_prop_int (
+				E2K_PR_MAPI_SENSITIVITY, E2K_RELOP_NE, 2);
+	} else
+		cbex-&gt;private_item_restriction = NULL;
+</pre></div>
+<p>
+That field is incorporated as part of the restriction in
+every <span><strong class="command">SEARCH</strong></span> that they do, so that if
+<em class="structfield"><code>hide_private_items</code></em> was set, the private
+items will be excluded from the <span><strong class="command">SEARCH</strong></span> results.
+</p>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="ch01.html"><b>&lt;&lt;&#160;Exchange Architectural Notes</b></a></td>
+<td align="right"><a accesskey="n" href="ximian-connector-bug-xml.html"><b>Bugs in <span class="application">Exchange</span>'s XML handling&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

@@ -1,0 +1,462 @@
+# English (British) translation.
+# Copyright (C) 2004 The GNOME Foundation
+# This file is distributed under the same license as the gconf-editor package.
+# Gareth Owen <gowen72@yahoo.com>, David Lodge <dave@cirt.net>, 2004.
+# 
+# 
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: gconf-editor\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-12-13 20:47+0000\n"
+"PO-Revision-Date: 2004-12-13 20:47+0100\n"
+"Last-Translator: David Lodge <dave@cirt.net>\n"
+"Language-Team: English/GB <en@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data/gconf-editor.desktop.in.in.h:1
+#: src/gconf-editor-window.c:844
+#: src/gconf-editor-window.c:1311
+msgid "Configuration Editor"
+msgstr "Configuration Editor"
+
+#: data/gconf-editor.desktop.in.in.h:2
+msgid "Directly edit your entire configuration database"
+msgstr "Directly edit your entire configuration database"
+
+#: data/gconf-editor.schemas.in.h:1
+msgid "Bookmarks"
+msgstr "Bookmarks"
+
+#: data/gconf-editor.schemas.in.h:2
+msgid "gconf-editor folder bookmarks"
+msgstr "gconf-editor folder bookmarks"
+
+#: src/gconf-bookmarks-dialog.c:207
+msgid "Edit Bookmarks"
+msgstr "Edit Bookmarks"
+
+#: src/gconf-editor-window.c:361
+#, c-format
+msgid "Couldn't display help: %s"
+msgstr "Couldn't display help: %s"
+
+#: src/gconf-editor-window.c:395
+msgid "translator_credits"
+msgstr "Gareth Owen <gowen72@yahoo.com>"
+
+#: src/gconf-editor-window.c:400
+msgid "An editor for the GConf configuration system."
+msgstr "An editor for the GConf configuration system."
+
+#: src/gconf-editor-window.c:427
+#, c-format
+msgid ""
+"Couldn't unset key. Error was:\n"
+"%s"
+msgstr ""
+"Couldn't unset key. Error was:\n"
+"%s"
+
+#: src/gconf-editor-window.c:452
+#, c-format
+msgid ""
+"Could not create key. The error is:\n"
+"%s"
+msgstr ""
+"Could not create key. The error is:\n"
+"%s"
+
+#: src/gconf-editor-window.c:534
+#, c-format
+msgid ""
+"Could not change key value. Error message:\n"
+"%s"
+msgstr ""
+"Could not change key value. Error message:\n"
+"%s"
+
+#: src/gconf-editor-window.c:566
+msgid "Currently pairs and schemas can't be edited. This will be changed in a later version."
+msgstr "Currently pairs and schemas can't be edited. This will be changed in a later version."
+
+#: src/gconf-editor-window.c:670
+#: src/gconf-editor-window.c:705
+#, c-format
+msgid ""
+"Could not sync value. Error was:\n"
+"%s"
+msgstr ""
+"Could not sync value. Error was:\n"
+"%s"
+
+#: src/gconf-editor-window.c:711
+msgid "_File"
+msgstr "_File"
+
+#: src/gconf-editor-window.c:712
+msgid "_Edit"
+msgstr "_Edit"
+
+#: src/gconf-editor-window.c:713
+msgid "_Search"
+msgstr "_Search"
+
+#: src/gconf-editor-window.c:714
+msgid "_Bookmarks"
+msgstr "_Bookmarks"
+
+#: src/gconf-editor-window.c:715
+msgid "_Help"
+msgstr "_Help"
+
+#: src/gconf-editor-window.c:717
+msgid "New _Settings Window"
+msgstr "New _Settings Window"
+
+#: src/gconf-editor-window.c:718
+msgid "Open a new Configuration Editor window editing current settings"
+msgstr "Open a new Configuration Editor window editing current settings"
+
+#: src/gconf-editor-window.c:720
+msgid "New _Defaults Window"
+msgstr "New _Defaults Window"
+
+#: src/gconf-editor-window.c:721
+msgid "Open a new Configuration Editor window editing system default settings"
+msgstr "Open a new Configuration Editor window editing system default settings"
+
+#: src/gconf-editor-window.c:723
+msgid "New _Mandatory Window"
+msgstr "New _Mandatory Window"
+
+#: src/gconf-editor-window.c:724
+msgid "Open a new Configuration Editor window editing system mandatory settings"
+msgstr "Open a new Configuration Editor window editing system mandatory settings"
+
+#: src/gconf-editor-window.c:726
+msgid "_Close Window"
+msgstr "_Close Window"
+
+#: src/gconf-editor-window.c:726
+msgid "Close this window"
+msgstr "Close this window"
+
+#: src/gconf-editor-window.c:728
+msgid "_Quit"
+msgstr "_Quit"
+
+#: src/gconf-editor-window.c:728
+msgid "Quit the Configuration Editor"
+msgstr "Quit the Configuration Editor"
+
+#: src/gconf-editor-window.c:731
+msgid "_Copy Key Name"
+msgstr "_Copy Key Name"
+
+#: src/gconf-editor-window.c:731
+msgid "Copy the name of the selected key"
+msgstr "Copy the name of the selected key"
+
+#: src/gconf-editor-window.c:733
+msgid "_Find..."
+msgstr "_Find..."
+
+#: src/gconf-editor-window.c:733
+msgid "Find patterns in keys and values"
+msgstr "Find patterns in keys and values"
+
+#: src/gconf-editor-window.c:735
+msgid "_List Recent Keys"
+msgstr "_List Recent Keys"
+
+#: src/gconf-editor-window.c:735
+msgid "Show recently modified keys"
+msgstr "Show recently modified keys"
+
+#: src/gconf-editor-window.c:738
+msgid "_Add Bookmark"
+msgstr "_Add Bookmark"
+
+#: src/gconf-editor-window.c:738
+msgid "Add a bookmark to the selected directory"
+msgstr "Add a bookmark to the selected directory"
+
+#: src/gconf-editor-window.c:740
+msgid "_Edit Bookmarks"
+msgstr "_Edit Bookmarks"
+
+#: src/gconf-editor-window.c:740
+msgid "Edit the bookmarks"
+msgstr "Edit the bookmarks"
+
+#: src/gconf-editor-window.c:743
+msgid "_Contents"
+msgstr "_Contents"
+
+#: src/gconf-editor-window.c:743
+msgid "Open the help contents for the Configuration Editor"
+msgstr "Open the help contents for the Configuration Editor"
+
+#: src/gconf-editor-window.c:745
+msgid "_About"
+msgstr "_About"
+
+#: src/gconf-editor-window.c:745
+msgid "Show the about dialog for the Configuration Editor"
+msgstr "Show the about dialogue for the Configuration Editor"
+
+#: src/gconf-editor-window.c:748
+msgid "_New Key..."
+msgstr "_New Key..."
+
+#: src/gconf-editor-window.c:748
+msgid "Create a new key"
+msgstr "Create a new key"
+
+#: src/gconf-editor-window.c:750
+msgid "_Edit Key..."
+msgstr "_Edit Key..."
+
+#: src/gconf-editor-window.c:750
+msgid "Edit the selected key"
+msgstr "Edit the selected key"
+
+#: src/gconf-editor-window.c:752
+msgid "_Unset Key..."
+msgstr "_Unset Key..."
+
+#: src/gconf-editor-window.c:752
+msgid "Unset the selected key"
+msgstr "Unset the selected key"
+
+#: src/gconf-editor-window.c:754
+msgid "Set as _Default"
+msgstr "Set as _Default"
+
+#: src/gconf-editor-window.c:754
+msgid "Set the selected key to be the default"
+msgstr "Set the selected key to be the default"
+
+#: src/gconf-editor-window.c:756
+msgid "Set as _Mandatory"
+msgstr "Set as _Mandatory"
+
+#: src/gconf-editor-window.c:756
+msgid "Set the selected key to the mandatory"
+msgstr "Set the selected key to the mandatory"
+
+#: src/gconf-editor-window.c:838
+msgid "Configuration Editor (Default Settings)"
+msgstr "Configuration Editor (Default Settings)"
+
+#: src/gconf-editor-window.c:841
+msgid "Configuration Editor (Mandatory Settings)"
+msgstr "Configuration Editor (Mandatory Settings)"
+
+#: src/gconf-editor-window.c:1049
+#: src/gconf-editor-window.c:1050
+#: src/gconf-editor-window.c:1051
+#: src/gconf-editor-window.c:1052
+#: src/gconf-editor-window.c:1081
+#: src/gconf-editor-window.c:1089
+#: src/gconf-editor-window.c:1098
+#: src/gconf-editor-window.c:1630
+#: src/gconf-editor-window.c:1642
+#: src/gconf-editor-window.c:1654
+#: src/gconf-editor-window.c:1669
+msgid "(None)"
+msgstr "(None)"
+
+#: src/gconf-editor-window.c:1261
+#: src/gconf-editor-window.c:1276
+#, c-format
+msgid ""
+"Cannot create GConf engine. Error was:\n"
+"%s"
+msgstr ""
+"Cannot create GConf engine. Error was:\n"
+"%s"
+
+#: src/gconf-editor-window.c:1305
+msgid "Configuration Editor (Defaults settings)"
+msgstr "Configuration Editor (Defaults settings)"
+
+#: src/gconf-editor-window.c:1308
+msgid "Configuration Editor (Mandatory settings)"
+msgstr "Configuration Editor (Mandatory settings)"
+
+#: src/gconf-editor-window.c:1373
+msgid "Type"
+msgstr "Type"
+
+#: src/gconf-editor-window.c:1374
+msgid "The Configuration Editor window type."
+msgstr "The Configuration Editor window type."
+
+#: src/gconf-editor-window.c:1527
+msgid "Name"
+msgstr "Name"
+
+#: src/gconf-editor-window.c:1550
+msgid "Value"
+msgstr "Value"
+
+#: src/gconf-editor-window.c:1577
+msgid "Key Documentation"
+msgstr "Key Documentation"
+
+#: src/gconf-editor-window.c:1606
+#: src/gconf-key-editor.c:627
+msgid "This key is not writable"
+msgstr "This key is not writable"
+
+#: src/gconf-editor-window.c:1619
+msgid "This key has no schema"
+msgstr "This key has no schema"
+
+#: src/gconf-editor-window.c:1624
+msgid "Key name:"
+msgstr "Key name:"
+
+#: src/gconf-editor-window.c:1637
+msgid "Key owner:"
+msgstr "Key owner:"
+
+#: src/gconf-editor-window.c:1649
+msgid "Short description:"
+msgstr "Short description:"
+
+#: src/gconf-editor-window.c:1662
+msgid "Long description:"
+msgstr "Long description:"
+
+#: src/gconf-key-editor.c:106
+msgid "T_rue"
+msgstr "T_rue"
+
+#: src/gconf-key-editor.c:109
+#: src/gconf-key-editor.c:267
+#: src/gconf-key-editor.c:372
+#: src/gconf-key-editor.c:658
+msgid "_False"
+msgstr "_False"
+
+#: src/gconf-key-editor.c:145
+#: src/gconf-key-editor.c:177
+msgid "Integer"
+msgstr "Integer"
+
+#: src/gconf-key-editor.c:147
+#: src/gconf-key-editor.c:179
+msgid "Boolean"
+msgstr "Boolean"
+
+#: src/gconf-key-editor.c:149
+#: src/gconf-key-editor.c:181
+msgid "String"
+msgstr "String"
+
+#: src/gconf-key-editor.c:151
+msgid "Float"
+msgstr "Float"
+
+#: src/gconf-key-editor.c:153
+msgid "List"
+msgstr "List"
+
+#: src/gconf-key-editor.c:242
+msgid "Add New List Entry"
+msgstr "Add New List Entry"
+
+#: src/gconf-key-editor.c:258
+msgid "_New list value:"
+msgstr "_New list value:"
+
+#: src/gconf-key-editor.c:344
+msgid "Edit List Entry"
+msgstr "Edit List Entry"
+
+#: src/gconf-key-editor.c:360
+msgid "_Edit list value:"
+msgstr "_Edit list value:"
+
+#: src/gconf-key-editor.c:581
+msgid "Path:"
+msgstr "Path:"
+
+#: src/gconf-key-editor.c:592
+msgid "_Name:"
+msgstr "_Name:"
+
+#: src/gconf-key-editor.c:604
+msgid "_Type:"
+msgstr "_Type:"
+
+#: src/gconf-key-editor.c:639
+#: src/gconf-key-editor.c:657
+#: src/gconf-key-editor.c:676
+#: src/gconf-key-editor.c:693
+msgid "_Value:"
+msgstr "_Value:"
+
+#: src/gconf-key-editor.c:716
+msgid "List _type:"
+msgstr "List _type:"
+
+#: src/gconf-key-editor.c:724
+msgid "_Values:"
+msgstr "_Values:"
+
+#: src/gconf-key-editor.c:826
+msgid "New Key"
+msgstr "New Key"
+
+#: src/gconf-key-editor.c:830
+msgid "Edit Key"
+msgstr "Edit Key"
+
+#: src/gconf-search-dialog.c:61
+msgid "Pattern not found"
+msgstr "Pattern not found"
+
+#: src/gconf-search-dialog.c:143
+msgid "Find"
+msgstr "Find"
+
+#: src/gconf-search-dialog.c:145
+msgid "_Search for: "
+msgstr "_Search for: "
+
+#: src/gconf-search-dialog.c:166
+msgid "Search also in key _names"
+msgstr "Search also in key _names"
+
+#: src/gconf-search-dialog.c:169
+msgid "Search also in key _values"
+msgstr "Search also in key _values"
+
+#: src/gedit-output-window.c:350
+msgid "Close the output window"
+msgstr "Close the output window"
+
+#: src/gedit-output-window.c:388
+msgid "Copy selected lines"
+msgstr "Copy selected lines"
+
+#: src/gedit-output-window.c:408
+msgid "Clear the output window"
+msgstr "Clear the output window"
+
+#: src/gedit-output-window.c:448
+msgid "Output Lines"
+msgstr "Output Lines"
+
+#: src/main.c:40
+#, c-format
+msgid "Invalid key \"%s\": %s"
+msgstr "Invalid key \"%s\": %s"
+

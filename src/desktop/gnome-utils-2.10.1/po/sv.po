@@ -1,0 +1,6574 @@
+# Swedish messages for gnome-utils.
+# Copyright (C) 2000, 2001, 2002, 2003, 2004, 2005 Free Software Foundation, Inc.
+# Martin Norbäck <d95mback@dtek.chalmers.se>, 2000.
+# Andreas Hyden <a.hyden@cyberpoint.se>.
+# Christian Rose <menthos@menthos.com>, 2001, 2002, 2003, 2004, 2005.
+#
+# $Id: sv.po,v 1.150 2005/03/07 15:23:10 vnoel Exp $
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-utils\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-04-06 09:36-0400\n"
+"PO-Revision-Date: 2005-02-06 21:57+0100\n"
+"Last-Translator: Christian Rose <menthos@menthos.com>\n"
+"Language-Team: Swedish <sv@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: gdictsrc/GNOME_GDictApplet.server.in.in.h:1 gdictsrc/gdict-applet.c:146
+msgid "Dictionary Lookup"
+msgstr "Ordboksuppslagning"
+
+#: gdictsrc/GNOME_GDictApplet.server.in.in.h:2 gdictsrc/gdict-applet.c:27
+#: gdictsrc/gnome-dictionary.desktop.in.h:2
+msgid "Lookup words in an online dictionary"
+msgstr "Slå upp ord i en onlineordbok"
+
+#: gdictsrc/GNOME_GDictApplet.xml.h:1 gdictsrc/gdict-app.c:650
+#: logview/logview.c:111
+msgid "_About"
+msgstr "_Om"
+
+#: gdictsrc/GNOME_GDictApplet.xml.h:2 logview/logview.c:88
+msgid "_Help"
+msgstr "_Hjälp"
+
+#: gdictsrc/GNOME_GDictApplet.xml.h:3
+msgid "_Look Up Selected Text"
+msgstr "_Slå upp markerad text"
+
+#: gdictsrc/GNOME_GDictApplet.xml.h:4
+msgid "_Preferences"
+msgstr "_Inställningar"
+
+#. Could not look up search strategies, so just display a
+#. * label; FIXME: Memory leak
+#.
+#: gdictsrc/dict.c:676 gdictsrc/gdict-pref-dialog.c:664
+#: gdictsrc/gdict-pref-dialog.c:713
+msgid "Cannot connect to server"
+msgstr "Kan inte ansluta till server"
+
+#: gdictsrc/dict.c:689
+msgid "Server Error"
+msgstr "Serverfel"
+
+#: gdictsrc/dict.c:690
+msgid ""
+"A serious error occured. Please check that your server and port are correct. "
+"For reference the default server is dict.org and the port 2628"
+msgstr ""
+"Ett allvarligt fel inträffade. Kontrollera att servern och porten stämmer. "
+"Som referens kan nämnas att standardservern är dict.org och porten är 2628"
+
+#. Translator credits
+#: gdictsrc/gdict-about.c:42 logview/about.c:43
+msgid "translator-credits"
+msgstr ""
+"Christian Rose\n"
+"Martin Norbäck\n"
+"Andreas Hydén\n"
+"Skicka synpunkter på översättningen till sv@li.org"
+
+#: gdictsrc/gdict-about.c:44
+msgid "A client for the MIT dictionary server."
+msgstr "En klient för MIT-ordboksservern."
+
+#: gdictsrc/gdict-about.c:47 gdictsrc/gdict-defbox.c:82
+#: gdictsrc/gdict-defbox.c:94 gdictsrc/gdict-pref-dialog.c:470
+#: gdictsrc/gnome-dictionary.desktop.in.h:1
+msgid "Dictionary"
+msgstr "Ordbok"
+
+#: gdictsrc/gdict-app.c:87
+msgid "Connection error"
+msgstr "Anslutningsfel"
+
+#: gdictsrc/gdict-app.c:134
+msgid "Unable to perform requested operation."
+msgstr "Kan inte utföra den begärda åtgärden."
+
+#: gdictsrc/gdict-app.c:135
+msgid ""
+"Either the server you are using is not available \n"
+"or you are not connected to the Internet."
+msgstr ""
+"Antingen är servern du använder inte tillgänglig,\n"
+"eller så är du inte uppkopplad mot Internet."
+
+#: gdictsrc/gdict-app.c:301
+msgid "Print Word Definition"
+msgstr "Visa orddefinition"
+
+#: gdictsrc/gdict-app.c:416
+msgid "Find"
+msgstr "Sök"
+
+#: gdictsrc/gdict-app.c:426
+msgid "_Search for:"
+msgstr "_Sök efter:"
+
+#: gdictsrc/gdict-app.c:496 gdictsrc/gdict-applet.c:314
+#: gdictsrc/gdict-pref-dialog.c:863
+msgid "Could not display help"
+msgstr "Kunde inte visa hjälp"
+
+#. Top
+#: gdictsrc/gdict-app.c:626
+msgid "_Dictionary"
+msgstr "_Ordbok"
+
+#. Dictionary menu
+#: gdictsrc/gdict-app.c:632 gdictsrc/gdict-app.c:763
+msgid "_Look Up Word"
+msgstr "S_lå upp ord"
+
+#: gdictsrc/gdict-app.c:633
+msgid "Lookup word in dictionary"
+msgstr "Slå upp ord i ordboken"
+
+#: gdictsrc/gdict-app.c:634
+msgid "_Print"
+msgstr "Skriv _ut"
+
+#: gdictsrc/gdict-app.c:635
+msgid "Print the current definition"
+msgstr "Skriv ut den aktuella definitionen"
+
+#: gdictsrc/gdict-app.c:636
+msgid "_Close"
+msgstr "S_täng"
+
+#: gdictsrc/gdict-app.c:637
+msgid "Close the application"
+msgstr "Stäng programmet"
+
+#. Edit menu, see below for cut, paste etc.
+#: gdictsrc/gdict-app.c:640 logview/logview.c:103
+msgid "_Find..."
+msgstr "_Sök..."
+
+#: gdictsrc/gdict-app.c:641
+msgid "Find a word in the text"
+msgstr "Sök ett ord i texten"
+
+#: gdictsrc/gdict-app.c:642
+msgid "Find Ne_xt"
+msgstr "Sök _nästa"
+
+#: gdictsrc/gdict-app.c:643
+msgid "Find next occurrence of the word"
+msgstr "Sök nästa förekomst av ordet"
+
+#: gdictsrc/gdict-app.c:644
+msgid "P_references"
+msgstr "_Inställningar"
+
+#: gdictsrc/gdict-app.c:645
+msgid "Configure the application"
+msgstr "Konfigurera programmet"
+
+#. Help menu
+#: gdictsrc/gdict-app.c:648 logview/logview.c:109
+msgid "_Contents"
+msgstr "_Innehåll"
+
+#: gdictsrc/gdict-app.c:649
+msgid "View help for this application"
+msgstr "Visa hjälpen för detta program"
+
+#: gdictsrc/gdict-app.c:651
+msgid "About this application"
+msgstr "Om detta program"
+
+#: gdictsrc/gdict-app.c:657
+msgid "On a Dictionary Server"
+msgstr "På en ordboksserver"
+
+#: gdictsrc/gdict-app.c:659
+msgid "On a Web Site"
+msgstr "På en webbplats"
+
+#: gdictsrc/gdict-app.c:665
+msgid "Cu_t"
+msgstr "Klipp _ut"
+
+#: gdictsrc/gdict-app.c:666
+msgid "Cut the selection"
+msgstr "Klipp ut markeringen"
+
+#: gdictsrc/gdict-app.c:667
+msgid "_Copy"
+msgstr "_Kopiera"
+
+#: gdictsrc/gdict-app.c:668 logview/logview.c:99
+msgid "Copy the selection"
+msgstr "Kopiera markeringen"
+
+#: gdictsrc/gdict-app.c:669
+msgid "_Paste"
+msgstr "Klistra _in"
+
+#: gdictsrc/gdict-app.c:670
+msgid "Paste clipboard"
+msgstr "Klistra in från urklipp"
+
+#: gdictsrc/gdict-app.c:671
+msgid "Select _All"
+msgstr "Markera _alla"
+
+#: gdictsrc/gdict-app.c:672
+msgid "Select everything"
+msgstr "Markera allt"
+
+#: gdictsrc/gdict-app.c:677
+msgid "_Spellings"
+msgstr "_Stavningar"
+
+#: gdictsrc/gdict-app.c:678
+msgid "View alternate spellings"
+msgstr "Visa alternativa stavningar"
+
+#: gdictsrc/gdict-app.c:760
+msgid "_Word:"
+msgstr "_Ord:"
+
+#: gdictsrc/gdict-app.c:788
+msgid "Word"
+msgstr "Ord"
+
+#: gdictsrc/gdict-app.c:789 gdictsrc/gdict-app.c:791
+msgid "Word Entry"
+msgstr "Ordfält"
+
+#: gdictsrc/gdict-app.c:790
+msgid "Enter a Word or select one from the list below"
+msgstr "Ange ett ord eller välj ett från listan nedan"
+
+#: gdictsrc/gdict-app.c:794
+msgid "Look Up for a Word"
+msgstr "Slå upp ett ord"
+
+#: gdictsrc/gdict-applet.c:152
+msgid "Dictionary word entry"
+msgstr "Fält för ordboksord"
+
+#: gdictsrc/gdict-defbox.c:83
+msgid "Looking up word..."
+msgstr "Slår upp ord..."
+
+#: gdictsrc/gdict-defbox.c:100
+msgid "Lookup done"
+msgstr "Uppslagning klar"
+
+#: gdictsrc/gdict-defbox.c:112 gdictsrc/gdict-speller.c:253
+msgid "No matches found"
+msgstr "Inga sökträffar"
+
+#: gdictsrc/gdict-defbox.c:122
+msgid "String not found"
+msgstr "Hittade inte strängen"
+
+#: gdictsrc/gdict-defbox.c:542
+msgid "Definition preview"
+msgstr "Förhandsvisning av definition"
+
+#: gdictsrc/gdict-defbox.c:902 gdictsrc/gdict-speller.c:293
+msgid "Error invoking query"
+msgstr "Fel vid körning av frågan"
+
+#: gdictsrc/gdict-pref-dialog.c:254
+msgid "De_fault Server"
+msgstr "Stan_dardserver"
+
+# SUN CHANGED MESSAGE
+#: gdictsrc/gdict-pref-dialog.c:265
+msgid "_Server:"
+msgstr "_Server:"
+
+# SUN CHANGED MESSAGE
+#: gdictsrc/gdict-pref-dialog.c:273
+msgid "Reset server to default"
+msgstr "Återställ servern till standard"
+
+# SUN CHANGED MESSAGE
+#: gdictsrc/gdict-pref-dialog.c:275
+msgid "_Port:"
+msgstr "_Port:"
+
+# SUN CHANGED MESSAGE
+#: gdictsrc/gdict-pref-dialog.c:285
+msgid "Def_ault Port"
+msgstr "Sta_ndardport"
+
+# SUN CHANGED MESSAGE
+#: gdictsrc/gdict-pref-dialog.c:300
+msgid "Reset port to default"
+msgstr "Återställ porten till standard"
+
+#: gdictsrc/gdict-pref-dialog.c:301
+msgid "Server"
+msgstr "Server"
+
+#: gdictsrc/gdict-pref-dialog.c:303
+msgid "Server Entry"
+msgstr "Serverfält"
+
+#: gdictsrc/gdict-pref-dialog.c:303
+msgid "Enter the Server Name"
+msgstr "Ange servernamnet"
+
+#: gdictsrc/gdict-pref-dialog.c:304
+msgid "Port"
+msgstr "Port"
+
+#: gdictsrc/gdict-pref-dialog.c:306
+msgid "Port Entry"
+msgstr "Portfält"
+
+#: gdictsrc/gdict-pref-dialog.c:306
+msgid "Enter the Port Number"
+msgstr "Ange portnumret"
+
+#: gdictsrc/gdict-pref-dialog.c:309
+msgid "_Database:"
+msgstr "_Databas:"
+
+#: gdictsrc/gdict-pref-dialog.c:316
+msgid "Strat_egy:"
+msgstr "Strat_egi:"
+
+#: gdictsrc/gdict-pref-dialog.c:342
+msgid "Web Site"
+msgstr "Webbplats"
+
+#: gdictsrc/gdict-pref-dialog.c:342
+msgid "Search Address"
+msgstr "Sökadress"
+
+#: gdictsrc/gdict-pref-dialog.c:462
+msgid "Dictionary Preferences"
+msgstr "Inställningar för ordbok"
+
+#: gdictsrc/gdict-pref-dialog.c:474
+msgid "Web Sites"
+msgstr "Webbplatser"
+
+#: gdictsrc/gdict-pref-dialog.c:656
+msgid "Search all databases"
+msgstr "Sök i alla databaser"
+
+#: gdictsrc/gdict-pref-dialog.c:817
+msgid "Database"
+msgstr "Databas"
+
+#: gdictsrc/gdict-pref-dialog.c:817
+msgid "Database Name"
+msgstr "Databasnamn"
+
+#: gdictsrc/gdict-pref-dialog.c:834
+msgid "Default Strategy"
+msgstr "Standardstategi"
+
+#: gdictsrc/gdict-speller.c:114
+msgid "Spellings"
+msgstr "Stavningar"
+
+#: gdictsrc/gdict-speller.c:234
+msgid "Spell-checking..."
+msgstr "Kontrollerar stavning..."
+
+#: gdictsrc/gdict-speller.c:243
+msgid "Spell check done"
+msgstr "Stavningskontroll klar"
+
+#: gdictsrc/gdict.schemas.in.h:1
+msgid "Dictionary server"
+msgstr "Ordboksserver"
+
+#: gdictsrc/gdict.schemas.in.h:2
+msgid "Port used to connect to server"
+msgstr "Port som används för att ansluta till servern"
+
+#: gdictsrc/gdict.schemas.in.h:3
+msgid ""
+"Specify whether to use smart lookup. This key is dependant on whether the "
+"dictionary server supports this option. The default is TRUE"
+msgstr ""
+"Ange huruvida smart uppslagning ska användas. Denna nyckel beror på om "
+"ordboksservern stöder detta alternativ. Standardvärdet är SANT"
+
+#: gdictsrc/gdict.schemas.in.h:4
+msgid "The database to use in the dictionary server."
+msgstr "Databasen att använda i ordboksservern."
+
+#: gdictsrc/gdict.schemas.in.h:5
+msgid ""
+"The dictionary server to connect to. The default server is dict.org. See "
+"http://www.dict.org for details on other servers"
+msgstr ""
+"Ordboksservern att ansluta till. Standardvärdet är dict.org. Se http://www."
+"dict.org för detaljer om andra servrar"
+
+#: gdictsrc/gdict.schemas.in.h:6
+msgid ""
+"The name of the individual database to use in the dictionary server. ! "
+"specifies that gnome-dictionary should search all databases in a given server"
+msgstr ""
+"Namnet på den enskilda databasen att använda i ordboksservern. ! anger att "
+"gnome-dictionary ska söka i alla databaser på en angiven server"
+
+#: gdictsrc/gdict.schemas.in.h:7
+msgid "The port number to connect to. The default port is 2628."
+msgstr "Portnumret att ansluta till. Standardporten är 2628."
+
+#: gdictsrc/gdict.schemas.in.h:8
+msgid "The search strategy to use"
+msgstr "Sökstrategin att använda"
+
+#: gdictsrc/gdict.schemas.in.h:9
+msgid ""
+"The search strategy to use. This is dependant on the search strategy that "
+"the dictionary server supports. The default strategy is 'lev' - Match words "
+"within Levenshtein distance one"
+msgstr ""
+"Sökstrategin att använda. Detta beror på den sökstrategi som ordboksservern "
+"stöder. Standardstrategin är \"lev\" - matcha ord inom Levenshtein-avståndet "
+"ett"
+
+#: gdictsrc/gdict.schemas.in.h:10
+msgid "Use smart lookup"
+msgstr "Använd smart uppslagning"
+
+#: gdictsrc/main.c:90
+msgid "Gnome Dictionary"
+msgstr "GNOME-ordbok"
+
+#: gfloppy/gfloppy.desktop.in.h:1 gfloppy/src/gfloppy2.glade.h:9
+msgid "Floppy Formatter"
+msgstr "Diskettformaterare"
+
+#: gfloppy/gfloppy.desktop.in.h:2
+msgid "Format Floppy Disks"
+msgstr "Formatera disketter"
+
+#: gfloppy/gfloppy.schemas.in.h:1
+msgid ""
+"0 for the quick format, 1 for a standard one (adds a low-level format) and "
+"finally 2 for a thorough format (adds a bad blocks scan)."
+msgstr ""
+"0 för snabbformatering, 1 för en standardformatering (lägger till en "
+"lågnivåformatering) och slutligen 2 för en grundlig formatering (lägger till "
+"blockkontroll)."
+
+#: gfloppy/gfloppy.schemas.in.h:2
+msgid "ADVANCED USERS ONLY - Default backend for FAT formatting"
+msgstr "ENDAST AVANCERADE ANVÄNDARE - Standardbakände för FAT-formatering"
+
+#: gfloppy/gfloppy.schemas.in.h:3
+msgid "Default filesystem type"
+msgstr "Standardfilsystemstyp"
+
+#: gfloppy/gfloppy.schemas.in.h:4
+msgid "Default formatting mode"
+msgstr "Standardformateringsläge"
+
+#: gfloppy/gfloppy.schemas.in.h:5
+msgid ""
+"TRUE to set mkdosfs as the preferred FAT formatting backend or FALSE to set "
+"mtools as the preferred FAT formatting backend."
+msgstr ""
+"SANT för att ställa in mkdosfs som den FAT-formateringsbakände som föredras "
+"eller FALSKT för att ställa in mtools som den föredragna FAT-"
+"formateringsbakänden."
+
+#: gfloppy/gfloppy.schemas.in.h:6
+msgid "ext2 for the linux native filesystem or fat for the DOS filesystem."
+msgstr "ext2 för linux egna filsystem eller fat för DOS-filsystemet."
+
+#: gfloppy/src/badblocks.c:84
+msgid "Internal Error: Unable to seek to the correct location."
+msgstr "Internt fel: Kan inte uppsöka rätt plats."
+
+#: gfloppy/src/badblocks.c:93
+#, c-format
+msgid "Internal Error: Weird value (%ld) in do_test\n"
+msgstr "Internt fel: Konstigt värde (%ld) i do_test\n"
+
+#. while (!i)
+#. ;
+#: gfloppy/src/badblocks.c:251
+msgid "Checking for bad blocks..."
+msgstr "Söker efter trasiga block..."
+
+#: gfloppy/src/badblocks.c:263
+#, c-format
+msgid "Failed to open device %s for badblock checking\n"
+msgstr "Kunde inte öppna enhet %s för sökning efter trasiga block\n"
+
+#: gfloppy/src/badblocks.c:283 gfloppy/src/gfloppy.c:527
+msgid "Checking for bad blocks... Done"
+msgstr "Söker efter trasiga block... klart"
+
+#: gfloppy/src/fdformat.c:42
+msgid "Formatting the disk..."
+msgstr "Formaterar disketten..."
+
+#: gfloppy/src/fdformat.c:45
+msgid "I don't know what this is, but it's very wrong."
+msgstr "Jag vet inte vad detta är, men det är väldigt fel."
+
+#: gfloppy/src/fdformat.c:53 gfloppy/src/fdformat.c:66
+#, c-format
+msgid "Error formatting track #%d"
+msgstr "Fel vid formatering av spår #%d"
+
+#: gfloppy/src/fdformat.c:75
+msgid "Error during completion of formatting"
+msgstr "Fel vid fullgörande av formatering"
+
+#. XXXX - need to tell parent we're finished
+#: gfloppy/src/fdformat.c:79
+msgid "Formatting the disk... Done"
+msgstr "Formaterar disketten... Klar"
+
+#. XXXX - tell parent we're starting verify stage
+#: gfloppy/src/fdformat.c:95
+msgid "Verifying the format..."
+msgstr "Verifierar formatet..."
+
+#: gfloppy/src/fdformat.c:100 gfloppy/src/fdformat.c:185
+msgid ""
+"Unable to write to the floppy.\n"
+"\n"
+"Please confirm that it is not write-protected."
+msgstr ""
+"Kan inte skriva till disketten.\n"
+"\n"
+"Kontrollera att den inte är skrivskyddad."
+
+#: gfloppy/src/fdformat.c:103 gfloppy/src/fdformat.c:188
+#, c-format
+msgid "Insufficient permissions to open floppy device %s."
+msgstr "Otillräckliga rättigheter för att öppna diskettenheten %s."
+
+#: gfloppy/src/fdformat.c:107 gfloppy/src/fdformat.c:192
+msgid ""
+"Unable to access the floppy disk.\n"
+"\n"
+"Please confirm that it is in the drive\n"
+"with the drive door shut."
+msgstr ""
+"Kan inte komma åt disketten.\n"
+"\n"
+"Kontrollera att den är i diskettenheten\n"
+"och att luckan är stängd."
+
+#: gfloppy/src/fdformat.c:110
+#, c-format
+msgid ""
+"Generic error accessing floppy device %s.\n"
+"\n"
+"Error code %s:%d"
+msgstr ""
+"Allmänt fel vid åtkomst av diskettenheten %s.\n"
+"\n"
+"Felkod %s:%d"
+
+#: gfloppy/src/fdformat.c:133
+#, c-format
+msgid ""
+"Read Error:\n"
+"Problem reading cylinder %d, expected %d, read %d"
+msgstr ""
+"Läsfel:\n"
+"Problem vid läsning av cylinder %d, väntade %d, läste %d"
+
+#: gfloppy/src/fdformat.c:136
+#, c-format
+msgid "Problem reading cylinder %d, expected %d, read %d"
+msgstr "Problem vid läsning av cylinder %d, väntade %d, läste %d"
+
+#: gfloppy/src/fdformat.c:147
+#, c-format
+msgid "Bad data in cyl %d.  Continuing... "
+msgstr "Felaktig data i cylinder %d. Fortsätter..."
+
+#: gfloppy/src/fdformat.c:156
+#, c-format
+msgid "Error closing device %s"
+msgstr "Fel vid stängning av enheten %s"
+
+#: gfloppy/src/fdformat.c:163
+msgid "Verifying the format... Done"
+msgstr "Verifierar formatet... Klar"
+
+#: gfloppy/src/fdformat.c:175
+#, c-format
+msgid "Unable to write to device %s"
+msgstr "Kan inte skriva till enheten %s"
+
+#: gfloppy/src/fdformat.c:195
+#, c-format
+msgid ""
+"Generic error accessing floppy device %s.\n"
+"\n"
+"Error code %s"
+msgstr ""
+"Allmänt fel vid åtkomst av diskettenheten %s.\n"
+"\n"
+"Felkod %s"
+
+#: gfloppy/src/fdformat.c:207
+msgid "Could not determine current floppy geometry."
+msgstr "Kunde inte avgöra aktuell diskettgeometri."
+
+#: gfloppy/src/gfloppy.c:215
+msgid "Error while creating a unique filename for the bad blocks list file."
+msgstr ""
+"Fel vid skapande av unikt filnamn för filen med listan över felaktiga block."
+
+#: gfloppy/src/gfloppy.c:235
+msgid "Error while filling the bad blocks list file."
+msgstr "Fel vid ifyllning av filen med listan över felaktiga block."
+
+#: gfloppy/src/gfloppy.c:298
+#, c-format
+msgid "Error while spawning the (%s) command: %s."
+msgstr "Fel vid körande av kommandot (%s): %s."
+
+#: gfloppy/src/gfloppy.c:324
+msgid "Unknown mke2fs starting signature, cancelling."
+msgstr "Okänd mke2fs-startsignatur, avbryter."
+
+#: gfloppy/src/gfloppy.c:338
+#, c-format
+msgid ""
+"The filesystem creation utility (%s) reported the following errors:\n"
+"\n"
+"%s (%d)"
+msgstr ""
+"Verktyget för skapande av filsystem (%s) rapporterade följande fel:\n"
+"\n"
+"%s (%d)"
+
+#: gfloppy/src/gfloppy.c:355
+msgid "Abnormal child process termination."
+msgstr "Onormal terminering av barnprocess."
+
+#: gfloppy/src/gfloppy.c:380
+#, c-format
+msgid "Error while spawning the mbadblocks command: %s."
+msgstr "Fel vid körning av kommandot mbadblocks: %s."
+
+#: gfloppy/src/gfloppy.c:392
+#, c-format
+msgid ""
+"The bad blocks checking utility (mbadblocks) reported the following errors:\n"
+"%s."
+msgstr ""
+"Verktyget för kontroll av felaktiga block (mbadblocks) rapporterade följande "
+"fel:\n"
+"%s."
+
+#: gfloppy/src/gfloppy.c:435
+msgid "Abnormal mbadblocks child process termination."
+msgstr "Onormal terminering av mbadblocks-barnprocess."
+
+#. make the filesystem
+#: gfloppy/src/gfloppy.c:461 gfloppy/src/gfloppy.c:501
+msgid "Making filesystem on disk..."
+msgstr "Skapar filsystem på disketten..."
+
+#: gfloppy/src/gfloppy.c:469
+msgid "Unable to create filesystem correctly."
+msgstr "Kan inte skapa filsystem korrekt."
+
+#: gfloppy/src/gfloppy.c:474 gfloppy/src/gfloppy.c:513
+msgid "Making filesystem on disk... Done"
+msgstr "Skapar filsystem på disketten... Klart"
+
+#: gfloppy/src/gfloppy.c:518
+msgid "Checking for bad blocks... (this might take a while)"
+msgstr "Söker efter trasiga block... (det kan ta ett tag)"
+
+#: gfloppy/src/gfloppy.c:523
+msgid "Error while checking the bad blocks."
+msgstr "Fel vid kontroll av de trasiga blocken."
+
+#: gfloppy/src/gfloppy2.glade.h:1
+#: gnome-screenshot/gnome-panel-screenshot.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: gfloppy/src/gfloppy2.glade.h:2 gnome-screenshot/gnome-screenshot.glade.h:1
+msgid "*"
+msgstr "×"
+
+#: gfloppy/src/gfloppy2.glade.h:3
+msgid ""
+"<small><i><b>Note</b>: The mbadblocks utility isn't installed on this "
+"system.  It must be installed in order to perform a thorough DOS (fat) "
+"formatting.</i></small>"
+msgstr ""
+"<small><i><b>Observera</b>: Verktyget mbadblocks är inte installerat på "
+"detta system. Det måste installeras för kunna göra en grundlig DOS(fat)-"
+"formatering (fat).</i></small>"
+
+#: gfloppy/src/gfloppy2.glade.h:4
+msgid "DOS (FAT)"
+msgstr "DOS (FAT)"
+
+#: gfloppy/src/gfloppy2.glade.h:5
+msgid "Double Density 3.5\" (720KB)"
+msgstr "Dubbel densitet 3,5\" (720 kB)"
+
+#: gfloppy/src/gfloppy2.glade.h:6
+msgid "Double Density 5.25\" (360KB)"
+msgstr "Dubbel densitet 5,25\" (360 kB)"
+
+#: gfloppy/src/gfloppy2.glade.h:7
+msgid "File system _type:"
+msgstr "Filsystems_typ:"
+
+#: gfloppy/src/gfloppy2.glade.h:8
+msgid "Filesystem Settings"
+msgstr "Filsystemsinställningar"
+
+#: gfloppy/src/gfloppy2.glade.h:10
+msgid "Floppy _density:"
+msgstr "_Diskettdensitet:"
+
+#: gfloppy/src/gfloppy2.glade.h:11
+msgid "Floppy de_vice:"
+msgstr "Diskett_enhet:"
+
+#: gfloppy/src/gfloppy2.glade.h:12
+msgid "Formatting Mode"
+msgstr "Formateringsläge"
+
+#: gfloppy/src/gfloppy2.glade.h:13
+msgid "High Density 3.5\" (1.44MB)"
+msgstr "Hög densitet 3,5\" (1,44 MB)"
+
+#: gfloppy/src/gfloppy2.glade.h:14
+msgid "High Density 5.25\" (1.2MB)"
+msgstr "Hög densitet 5,25\" (1,2 MB)"
+
+#: gfloppy/src/gfloppy2.glade.h:15
+msgid "Linux Native (ext2)"
+msgstr "Linuxformat (ext2)"
+
+#: gfloppy/src/gfloppy2.glade.h:16
+msgid "Physical Settings"
+msgstr "Fysiska inställningar"
+
+#: gfloppy/src/gfloppy2.glade.h:17
+msgid "Thorou_gh (adds a bad blocks check to the standard mode)"
+msgstr ""
+"_Grundlig (som standardläget, men lägger till en kontroll av skadade block)"
+
+#: gfloppy/src/gfloppy2.glade.h:18
+msgid "Volume _name:"
+msgstr "Volym_namn:"
+
+#: gfloppy/src/gfloppy2.glade.h:19
+msgid "_Format"
+msgstr "_Formatera"
+
+#: gfloppy/src/gfloppy2.glade.h:20
+msgid "_Quick (only creates the filesystem)"
+msgstr "S_nabb (skapar endast filsystemet)"
+
+#: gfloppy/src/gfloppy2.glade.h:21
+msgid "_Standard (adds a low-level format to the quick mode)"
+msgstr "_Standard (samma som snabbläget, men dessutom med lågnivåformatering)"
+
+#: gfloppy/src/main.c:224
+msgid "Cannot Format"
+msgstr "Kan inte formatera"
+
+#: gfloppy/src/main.c:225
+msgid ""
+"Neither the mke2fs nor the mkdosfs/mformat applications are installed. You "
+"can't format a floppy without one of them."
+msgstr ""
+"Varken mke2fs- eller mkdosfs/mformat-programmen är installerade. Du kan inte "
+"formatera en diskett utan något av dem."
+
+#: gfloppy/src/main.c:245
+#, c-format
+msgid "Unable to open the device %s, formatting cannot continue."
+msgstr "Kunde inte öppna enhet %s, formateringen kan inte fortsätta."
+
+#: gfloppy/src/main.c:248 gfloppy/src/main.c:311
+#, c-format
+msgid ""
+"The device %s is disconnected.\n"
+"Please attach device to continue."
+msgstr ""
+"Enheten %s är frånkopplad.\n"
+"Anslut enheten för att fortsätta."
+
+#: gfloppy/src/main.c:251 gfloppy/src/main.c:314
+#, c-format
+msgid ""
+"You do not have the proper permissions to write to %s, formatting will not "
+"be possible.\n"
+"Contact your system administrator about getting write permissions."
+msgstr ""
+"Du har inte rätt rättigheter för att skriva till %s. Formatering är inte "
+"möjlig.\n"
+"Kontakta din systemadministratör angående erhållning av skrivrättigheter."
+
+#: gfloppy/src/main.c:258 gfloppy/src/main.c:322
+msgid "Cannot initialize device"
+msgstr "Kan inte initiera enhet"
+
+#: gfloppy/src/main.c:308
+msgid "Unable to open any device, formatting cannot continue."
+msgstr "Kunde inte öppna någon enhet, formateringen kan inte fortsätta."
+
+#: gfloppy/src/main.c:311 gfloppy/src/main.c:314
+msgid "/dev/floppy/0 or /dev/fd0"
+msgstr "/dev/floppy/0 eller /dev/fd0"
+
+#: gfloppy/src/main.c:475
+msgid "Could not display help for the floppy formatter."
+msgstr "Kunde inte visa hjälp för diskettformateraren."
+
+#: gfloppy/src/main.c:494
+msgid "Incorrect volume name"
+msgstr "Felaktigt volymnamn"
+
+#: gfloppy/src/main.c:495
+msgid "The volume name can't contain any blank space."
+msgstr "Volymnamnet kan inte innehålla blanksteg."
+
+#: gfloppy/src/main.c:544
+msgid "The device to format"
+msgstr "Enheten som skall formateras"
+
+#: gfloppy/src/main.c:545
+msgid "DEVICE"
+msgstr "ENHET"
+
+#: gfloppy/src/progress.c:122
+#, c-format
+msgid ""
+"The floppy has been formatted, but <b>%d bad block</b> (out of %d) has been "
+"found and marked."
+msgid_plural ""
+"The floppy has been formatted, but <b>%d bad blocks</b> (out of %d) have "
+"been found and marked."
+msgstr[0] ""
+"Disketten har formaterats, men <b>%d felaktigt block</b> (av totalt %d) har "
+"hittats och markerats."
+msgstr[1] ""
+"Disketten har formaterats, men <b>%d felaktiga block</b> (av totalt %d) har "
+"hittats och markerats."
+
+#: gfloppy/src/progress.c:125
+msgid "Floppy formatted successfully."
+msgstr "Formateringen lyckades."
+
+#: gfloppy/src/progress.c:131
+msgid "Floppy formatting cancelled."
+msgstr "Formateringen avbröts."
+
+#: gfloppy/src/progress.c:174
+msgid "Format Progress"
+msgstr "Formateringsförlopp"
+
+#: gnome-screenshot/gnome-egg-xfer-dialog.c:191
+msgid " (invalid Unicode)"
+msgstr " (ogiltig Unicode)"
+
+#: gnome-screenshot/gnome-egg-xfer-dialog.c:471
+#, c-format
+msgid "(%d:%02d:%d Remaining)"
+msgstr "(%d.%02d.%02d återstår)"
+
+#: gnome-screenshot/gnome-egg-xfer-dialog.c:476
+#, c-format
+msgid "(%d:%02d Remaining)"
+msgstr "(%d.%02d återstår)"
+
+#: gnome-screenshot/gnome-egg-xfer-dialog.c:587
+#, c-format
+msgid "%ld of %ld"
+msgstr "%ld av %ld"
+
+#: gnome-screenshot/gnome-panel-screenshot.c:86
+msgid "Error loading help"
+msgstr "Fil vid inläsning av hjälp"
+
+#: gnome-screenshot/gnome-panel-screenshot.c:87
+msgid "There was an error displaying the help pages for this dialog:"
+msgstr "Det uppstod ett fel vid visning av hjälpsidorna för denna dialog:"
+
+#. translators: this is the name of the file that gets made up
+#. * with the screenshot if a specific window is taken
+#: gnome-screenshot/gnome-panel-screenshot.c:111
+#, c-format
+msgid "Screenshot-%s.png"
+msgstr "Skärmdump-%s.png"
+
+#. translators: this is the name of the file that gets made up
+#. * with the screenshot if the entire screen is taken
+#: gnome-screenshot/gnome-panel-screenshot.c:117
+msgid "Screenshot.png"
+msgstr "Skärmdump.png"
+
+#. translators: this is the name of the file that gets
+#. * made up with the screenshot if a specific window is
+#. * taken
+#: gnome-screenshot/gnome-panel-screenshot.c:155
+#, c-format
+msgid "Screenshot-%s-%d.png"
+msgstr "Skärmdump-%s-%d.png"
+
+#. translators: this is the name of the file that gets
+#. * made up with the screenshot if the entire screen is
+#. * taken
+#: gnome-screenshot/gnome-panel-screenshot.c:163
+#, c-format
+msgid "Screenshot-%d.png"
+msgstr "Skärmdump-%d.png"
+
+#: gnome-screenshot/gnome-panel-screenshot.c:338
+msgid "Unable to take a screenshot of the current desktop."
+msgstr "Kan inte ta en skärmdump av det aktuella skrivbordet."
+
+#: gnome-screenshot/gnome-panel-screenshot.c:410
+msgid "Grab a window instead of the entire screen"
+msgstr "Fånga ett fönster istället för hela skärmen"
+
+#: gnome-screenshot/gnome-panel-screenshot.c:411
+msgid "Include the window border with the screenshot"
+msgstr "Inkludera fönsterramen i skärmdumpen"
+
+#: gnome-screenshot/gnome-panel-screenshot.c:412
+msgid "Take screenshot after specified delay [in seconds]"
+msgstr "Ta skärmdump efter angiven fördröjning [i sekunder]"
+
+#: gnome-screenshot/gnome-panel-screenshot.c:413
+msgid "Effect to add to the window border"
+msgstr "Effekt att lägga till fönsterramen"
+
+#: gnome-screenshot/gnome-panel-screenshot.glade.h:2
+msgid "<b>Options</b>"
+msgstr "<b>Alternativ</b>"
+
+#: gnome-screenshot/gnome-panel-screenshot.glade.h:3
+msgid "<b>Preview</b>"
+msgstr "<b>Förhandsvisning</b>"
+
+#: gnome-screenshot/gnome-panel-screenshot.glade.h:4
+#: gnome-screenshot/gnome-screenshot.glade.h:2
+msgid "Save Screenshot"
+msgstr "Spara skärmdump"
+
+#: gnome-screenshot/gnome-screenshot.glade.h:3
+msgid "Save in _folder:"
+msgstr "Spara i _mappen:"
+
+#: gnome-screenshot/gnome-screenshot.glade.h:4
+msgid "_Name:"
+msgstr "_Namn:"
+
+#: gnome-screenshot/gnome-screenshot.schemas.in.h:1
+msgid "Border Effect"
+msgstr "Rameffekt"
+
+#: gnome-screenshot/gnome-screenshot.schemas.in.h:2
+msgid "Directory that the screenshooter last used to save in"
+msgstr "Katalog som skärmdumpsprogrammet senast använde för att spara i"
+
+#: gnome-screenshot/gnome-screenshot.schemas.in.h:3
+msgid ""
+"Effect to add to the outside of a border. Possible values are \"shadow\", "
+"\"none\", and \"black-line\"."
+msgstr ""
+"Effekt att lägga till utsidan på ramen. Möjliga värden är \"shadow\", \"none"
+"\" och \"black-line\"."
+
+#: gnome-screenshot/gnome-screenshot.schemas.in.h:4
+msgid "Include Border"
+msgstr "Inkludera ram"
+
+#: gnome-screenshot/gnome-screenshot.schemas.in.h:5
+msgid "Include the window manager border along with the screenshot"
+msgstr "Inkludera fönsterhanterarens ram i skärmdumpen"
+
+#: gnome-screenshot/gnome-screenshot.schemas.in.h:6
+msgid "Web directory"
+msgstr "Webbkatalog"
+
+#: gnome-screenshot/screenshot-dialog.c:194
+msgid ""
+"Glade file for the screenshot program is missing.\n"
+"Please check your installation of gnome-panel"
+msgstr ""
+"Glade-fil för skärmdumpsprogrammet saknas.\n"
+"Kontrollera din installation av gnome-panel"
+
+#: gnome-screenshot/screenshot-dialog.c:213
+msgid "Select a directory"
+msgstr "Välj en katalog"
+
+#: gnome-screenshot/screenshot-save.c:40
+#, c-format
+msgid ""
+"Unable to clear the temporary directory:\n"
+"%s"
+msgstr ""
+"Kan inte tömma den temporära katalogen:\n"
+"%s"
+
+#: gnome-screenshot/screenshot-save.c:78
+msgid ""
+"The child save process unexpectedly exited.  We are unable to write the "
+"screenshot to disk."
+msgstr ""
+"Barnprocessen avslutades oväntat. Vi kan inte skriva skärmdumpen till "
+"hårddisken."
+
+#: gnome-screenshot/screenshot-save.c:188
+msgid "Unknown error saving screenshot to disk"
+msgstr "Okänt fel vid sparande av skärmdumpen på hårddisk"
+
+#: gnome-screenshot/screenshot-utils.c:611
+msgid "Untitled Window"
+msgstr "Namnlöst fönster"
+
+#: gnome-screenshot/screenshot-xfer.c:103
+msgid "Preparing to copy"
+msgstr "Förbereder att kopiera"
+
+#: gnome-screenshot/screenshot-xfer.c:181
+msgid "File already exists"
+msgstr "Filen finns redan"
+
+#: gnome-screenshot/screenshot-xfer.c:184
+#, c-format
+msgid "The file \"%s\" already exists.  Would you like to replace it?"
+msgstr "Filen \"%s\" finns redan. Vill du ersätta den?"
+
+#: gnome-screenshot/screenshot-xfer.c:190
+#: gsearchtool/gsearchtool-callbacks.c:1271
+msgid "_Replace"
+msgstr "_Ersätt"
+
+#: gnome-screenshot/screenshot-xfer.c:230
+#, c-format
+msgid "Unknown GnomeVFSXferProgressStatus %d"
+msgstr "Okänd GnomeVFSXferProgressStatus %d"
+
+#: gsearchtool/gnome-search-tool.desktop.in.h:1
+msgid "Find files, folders, and documents on your computer"
+msgstr "Sök filer, mappar och dokument på din dator"
+
+#: gsearchtool/gnome-search-tool.desktop.in.h:2
+msgid "Search for Files..."
+msgstr "Sök efter filer..."
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:1
+msgid "Disable Quick Search"
+msgstr "Inaktivera snabbsökning"
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:2
+msgid "Disable Quick Search Second Scan"
+msgstr "Inaktivera andra genomsökning i snabbsökning"
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:3
+msgid "Quick Search Excluded Paths"
+msgstr "Exkluderade sökvägar vid snabbsökning"
+
+# Jippi, här stackar vi substantiv allt vad vi kan!
+#
+#: gsearchtool/gnome-search-tool.schemas.in.h:4
+msgid "Quick Search Second Scan Excluded Paths"
+msgstr "Exkluderade sökvägar vid andra genomsökningen i snabbsökning"
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:7
+msgid "Select the search option \"Contains the text\""
+msgstr "Markera sökalternativet \"Innehåller texten\""
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:10
+msgid "Select the search option \"Date modified less than\""
+msgstr "Markera sökalternativet \"Ändringsdatum mindre än\""
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:13
+msgid "Select the search option \"Date modified more than\""
+msgstr "Markera sökalternativet \"Ändringsdatum större än\""
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:16
+msgid "Select the search option \"File is empty\""
+msgstr "Markera sökalternativet \"Filen är tom\""
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:19
+msgid "Select the search option \"Follow symbolic links\""
+msgstr "Markera sökalternativet \"Följ symboliska länkar\""
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:22
+msgid "Select the search option \"Include other filesystems\""
+msgstr "Markera sökalternativet \"Inkludera andra filsystem\""
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:25
+msgid "Select the search option \"Name does not contain\""
+msgstr "Markera sökalternativet \"Namnet innehåller inte\""
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:28
+msgid "Select the search option \"Name matches regular expression\""
+msgstr "Markera sökalternativet \"Namnet matchar reguljärt uttryck\""
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:31
+msgid "Select the search option \"Owned by group\""
+msgstr "Markera sökalternativet \"Ägs av gruppen\""
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:34
+msgid "Select the search option \"Owned by user\""
+msgstr "Markera sökalternativet \"Ägs av användaren\""
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:37
+msgid "Select the search option \"Owner is unrecognized\""
+msgstr "Markera sökalternativet \"Ägaren är okänd\""
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:40
+msgid "Select the search option \"Show hidden files and folders\""
+msgstr "Markera sökalternativet \"Visa dolda filer och mappar\""
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:43
+msgid "Select the search option \"Size at least\""
+msgstr "Markera sökalternativet \"Storleken är minst\""
+
+#. Translators: The quoted text is the label of an available
+#. search option that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:46
+msgid "Select the search option \"Size at most\""
+msgstr "Markera sökalternativet \"Storleken som mest\""
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:47
+msgid "Show Additional Options"
+msgstr "Visa ytterligare alternativ"
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:48
+msgid ""
+"This key defines the paths the search tool will exclude from a quick search. "
+"The wildcards '*' and '?' are supported. The default values are /mnt/*, /"
+"media/*, /dev/*, /tmp/*, /proc/*, and /var/*."
+msgstr ""
+"Denna nyckel anger de sökvägar som sökverktyget kommer att undanta från en "
+"snabbsökning. Jokertecknen \"*\" och \"?\" stöds. Standardvärdena är /mnt/"
+"*, /media/*, /dev/*, /tmp/*, /proc/* och /var/*."
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:49
+msgid ""
+"This key defines the paths the search tool will exclude from a second scan "
+"when performing a quick search. The second scan uses the find command to "
+"search for files. The purpose of the second scan is to find files that have "
+"not been indexed. The wildcards '*' and '?' are supported. The default value "
+"is /."
+msgstr ""
+"Denna nyckel anger de sökvägar som sökverktyget kommer att undanta från en "
+"andra genomsökning då en snabbsökning genomförs. Den andra genomsökningen "
+"använder find-kommandot för att söka efter filer. Syftet med den andra "
+"genomsökningen är att hitta filer som inte har indexerats. Jokertecknen \"*"
+"\" och \"?\" stöds. Standardvärdet är /."
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:50
+msgid ""
+"This key determines if the \"Contains the text\" search option is selected "
+"when the search tool is started."
+msgstr ""
+"Denna nyckel avgör om sökalternativet \"Innehåller texten\" är markerat då "
+"sökverktyget startas."
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:51
+msgid ""
+"This key determines if the \"Date modified less than\" search option is "
+"selected when the search tool is started."
+msgstr ""
+"Denna nyckel avgör om sökalternativet \"Ändringsdatum mindre än\" är "
+"markerat då sökverktyget startas."
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:52
+msgid ""
+"This key determines if the \"Date modified more than\" search option is "
+"selected when the search tool is started."
+msgstr ""
+"Denna nyckel avgör om sökalternativet \"Ändringsdatum större än\" är "
+"markerat då sökverktyget startas."
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:53
+msgid ""
+"This key determines if the \"File is empty\" search option is selected when "
+"the search tool is started."
+msgstr ""
+"Denna nyckel avgör om sökalternativet \"Filen är tom\" är markerat då "
+"sökverktyget startas."
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:54
+msgid ""
+"This key determines if the \"Follow symbolic links\" search option is "
+"selected when the search tool is started."
+msgstr ""
+"Denna nyckel avgör om sökalternativet \"Följ symboliska länkar\" är markerat "
+"då sökverktyget startas."
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:55
+msgid ""
+"This key determines if the \"Include other filesystems\" search option is "
+"selected when the search tool is started."
+msgstr ""
+"Denna nyckel avgör om sökalternativet \"Inkludera andra filsystem\" är "
+"markerat då sökverktyget startas."
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:56
+msgid ""
+"This key determines if the \"Name does not contain\" search option is "
+"selected when the search tool is started."
+msgstr ""
+"Denna nyckel avgör om sökalternativet \"Namnet innehåller inte\" är markerat "
+"då sökverktyget startas."
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:57
+msgid ""
+"This key determines if the \"Name matches regular expression\" search option "
+"is selected when the search tool is started."
+msgstr ""
+"Denna nyckel avgör om sökalternativet \"Namnet matchar reguljärt uttryck\" "
+"är markerat då sökverktyget startas."
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:58
+msgid ""
+"This key determines if the \"Owned by group\" search option is selected when "
+"the search tool is started."
+msgstr ""
+"Denna nyckel avgör om sökalternativet \"Ägs av gruppen\" är markerat då "
+"sökverktyget startas."
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:59
+msgid ""
+"This key determines if the \"Owned by user\" search option is selected when "
+"the search tool is started."
+msgstr ""
+"Denna nyckel avgör om sökalternativet \"Ägs av användaren\" är markerat då "
+"sökverktyget startas."
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:60
+msgid ""
+"This key determines if the \"Owner is unrecognized\" search option is "
+"selected when the search tool is started."
+msgstr ""
+"Denna nyckel avgör om sökalternativet \"Ägaren är okänd\" är markerat då "
+"sökverktyget startas."
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:61
+msgid ""
+"This key determines if the \"Show hidden files and folders\" search option "
+"is selected when the search tool is started."
+msgstr ""
+"Denna nyckel avgör om sökalternativet \"Visa dolda filer och mappar\" är "
+"markerat då sökverktyget startas."
+
+#. Translators: The quoted text is the label of the additional
+#. options expander that is translated elsewhere.
+#: gsearchtool/gnome-search-tool.schemas.in.h:64
+msgid ""
+"This key determines if the \"Show more options\" section is expanded when "
+"the search tool is started."
+msgstr ""
+"Denna nyckel avgör om sektionen \"Visa fler alternativ\" är utfälld då "
+"sökverktyget startas."
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:65
+msgid ""
+"This key determines if the \"Size at least\" search option is selected when "
+"the search tool is started."
+msgstr ""
+"Denna nyckel avgör om sökalternativet \"Storleken är minst\" är markerat då "
+"sökverktyget startas."
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:66
+msgid ""
+"This key determines if the \"Size at most\" search option is selected when "
+"the search tool is started."
+msgstr ""
+"Denna nyckel avgör om sökalternativet \"Storleken är som mest\" är markerat "
+"då sökverktyget startas."
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:67
+msgid ""
+"This key determines if the search tool disables the use of the find command "
+"after performing a quick search."
+msgstr ""
+"Denna nyckel avgör om sökverktyget inaktiverar användningen av find-"
+"kommandot efter det att en snabbsökning genomförts."
+
+#: gsearchtool/gnome-search-tool.schemas.in.h:68
+msgid ""
+"This key determines if the search tool disables the use of the locate "
+"command when performing simple file name searches."
+msgstr ""
+"Denna nyckel avgör om sökverktyget inaktiverar användningen av locate-"
+"kommandot då enkla filnamnssökningar genomförs."
+
+#: gsearchtool/gsearchtool-callbacks.c:165
+msgid "Could not open help document."
+msgstr "Kunde inte öppna hjälpdokument."
+
+#: gsearchtool/gsearchtool-callbacks.c:300
+#, c-format
+msgid "Are you sure you want to open %d document?"
+msgid_plural "Are you sure you want to open %d documents?"
+msgstr[0] "Är du säker att du vill öppna %d dokument?"
+msgstr[1] "Är du säker att du vill öppna %d dokument?"
+
+#: gsearchtool/gsearchtool-callbacks.c:305
+#: gsearchtool/gsearchtool-callbacks.c:493
+#, c-format
+msgid "This will open %d separate window."
+msgid_plural "This will open %d separate windows."
+msgstr[0] "Detta kommer att öppna %d separat fönster."
+msgstr[1] "Detta kommer att öppna %d separata fönster."
+
+#: gsearchtool/gsearchtool-callbacks.c:345
+#, c-format
+msgid "Could not open document \"%s\"."
+msgstr "Kunde inte öppna dokumentet \"%s\"."
+
+#: gsearchtool/gsearchtool-callbacks.c:374
+#, c-format
+msgid "Could not open folder \"%s\"."
+msgstr "Kunde inte öppna mappen \"%s\"."
+
+#: gsearchtool/gsearchtool-callbacks.c:382
+msgid "The nautilus file manager is not running."
+msgstr "Filhanteraren nautilus körs inte."
+
+#: gsearchtool/gsearchtool-callbacks.c:449
+#: gsearchtool/gsearchtool-callbacks.c:763
+msgid "The document does not exist."
+msgstr "Dokumentet finns inte."
+
+#: gsearchtool/gsearchtool-callbacks.c:464
+msgid "There is no installed viewer capable of displaying the document."
+msgstr "Det finns ingen visare installerad som klarar visning av dokumentet."
+
+#: gsearchtool/gsearchtool-callbacks.c:488
+#, c-format
+msgid "Are you sure you want to open %d folder?"
+msgid_plural "Are you sure you want to open %d folders?"
+msgstr[0] "Är du säker att du vill öppna %d mapp?"
+msgstr[1] "Är du säker att du vill öppna %d mappar?"
+
+#: gsearchtool/gsearchtool-callbacks.c:589
+#, c-format
+msgid "Could not move \"%s\" to trash."
+msgstr "Kunde inte flytta \"%s\" till papperskorgen."
+
+#: gsearchtool/gsearchtool-callbacks.c:620
+#, c-format
+msgid "Do you want to delete \"%s\" permanently?"
+msgstr "Vill du ta bort \"%s\" permanent?"
+
+#: gsearchtool/gsearchtool-callbacks.c:623
+#, c-format
+msgid "Trash is unavailable.  Could not move \"%s\" to the trash."
+msgstr ""
+"Papperskorgen är inte tillgänglig. Kunde inte flytta \"%s\" till "
+"papperskorgen."
+
+#: gsearchtool/gsearchtool-callbacks.c:662
+#, c-format
+msgid "Could not delete \"%s\"."
+msgstr "Kunde inte ta bort \"%s\"."
+
+#: gsearchtool/gsearchtool-callbacks.c:782
+#, c-format
+msgid "Moving \"%s\" failed: %s."
+msgstr "Flytt av \"%s\" misslyckades: %s."
+
+#: gsearchtool/gsearchtool-callbacks.c:814
+#, c-format
+msgid "Deleting \"%s\" failed: %s."
+msgstr "Borttagning av \"%s\" misslyckades: %s."
+
+#: gsearchtool/gsearchtool-callbacks.c:1160
+msgid "Save Search Results As..."
+msgstr "Spara sökresultat som..."
+
+#: gsearchtool/gsearchtool-callbacks.c:1188
+msgid "Could not save document."
+msgstr "Kunde inte spara dokumentet."
+
+#: gsearchtool/gsearchtool-callbacks.c:1189
+msgid "You did not select a document name."
+msgstr "Du valde inte något namn på dokumentet."
+
+#: gsearchtool/gsearchtool-callbacks.c:1219
+#, c-format
+msgid "Could not save \"%s\" document to \"%s\"."
+msgstr "Kunde inte spara dokumentet \"%s\" till \"%s\"."
+
+#: gsearchtool/gsearchtool-callbacks.c:1252
+#, c-format
+msgid "The document \"%s\" already exists.  Would you like to replace it?"
+msgstr "Dokumentet \"%s\" finns redan. Vill du ersätta det?"
+
+#: gsearchtool/gsearchtool-callbacks.c:1256
+msgid "If you replace an existing file, its contents will be overwritten."
+msgstr "Om du ersätter en befintlig fil kommer dess innehåll att skrivas över."
+
+#: gsearchtool/gsearchtool-callbacks.c:1320
+msgid "The document name you selected is a folder."
+msgstr "Dokumentnamnet du valde är en mapp."
+
+#: gsearchtool/gsearchtool-callbacks.c:1371
+msgid "You may not have write permissions to the document."
+msgstr "Du kanske inte har skrivrättigheter till dokumentet."
+
+#: gsearchtool/gsearchtool-support.c:69
+#, c-format
+msgid ""
+"GConf error:\n"
+"  %s"
+msgstr ""
+"GConf-fel:\n"
+"  %s"
+
+#. Translators:  Below are the strings displayed in the 'Date Modified'
+#. column of the list view.  The format of this string can vary depending
+#. on age of a file.  Please modify the format of the timestamp to match
+#. your locale.  For example, to display 24 hour time replace the '%-I'
+#. with '%-H' and remove the '%p'.  (See bugzilla report #120434.)
+#: gsearchtool/gsearchtool-support.c:520
+msgid "today at %-I:%M %p"
+msgstr "idag klockan %H.%M"
+
+#: gsearchtool/gsearchtool-support.c:522
+msgid "yesterday at %-I:%M %p"
+msgstr "igår klockan %H.%M"
+
+#: gsearchtool/gsearchtool-support.c:524 gsearchtool/gsearchtool-support.c:526
+msgid "%A, %B %-d %Y at %-I:%M:%S %p"
+msgstr "%A %-d %B %Y klockan %H.%M.%S"
+
+#: gsearchtool/gsearchtool-support.c:710
+msgid "link (broken)"
+msgstr "länk (trasig)"
+
+#: gsearchtool/gsearchtool-support.c:716
+#, c-format
+msgid "link to %s"
+msgstr "länk till %s"
+
+#: gsearchtool/gsearchtool.c:81
+msgid "Contains the _text"
+msgstr "Innehåller _texten"
+
+#: gsearchtool/gsearchtool.c:83
+msgid "_Date modified less than"
+msgstr "_Ändringsdatum mindre än"
+
+#: gsearchtool/gsearchtool.c:83 gsearchtool/gsearchtool.c:84
+msgid "days"
+msgstr "dagar"
+
+#: gsearchtool/gsearchtool.c:84
+msgid "Date modified more than"
+msgstr "Ändringsdatum större än"
+
+#: gsearchtool/gsearchtool.c:86
+msgid "S_ize at least"
+msgstr "St_orleken är minst"
+
+#: gsearchtool/gsearchtool.c:86 gsearchtool/gsearchtool.c:87
+msgid "kilobytes"
+msgstr "kilobyte"
+
+#: gsearchtool/gsearchtool.c:87
+msgid "Si_ze at most"
+msgstr "Sto_rleken är som mest"
+
+#: gsearchtool/gsearchtool.c:88
+msgid "File is empty"
+msgstr "Filen är tom"
+
+#: gsearchtool/gsearchtool.c:90
+msgid "Owned by _user"
+msgstr "Ägs av _användaren"
+
+#: gsearchtool/gsearchtool.c:91
+msgid "Owned by _group"
+msgstr "Ägs av _gruppen"
+
+#: gsearchtool/gsearchtool.c:92
+msgid "Owner is unrecognized"
+msgstr "Ägaren är okänd"
+
+#: gsearchtool/gsearchtool.c:94
+msgid "Na_me does not contain"
+msgstr "Na_mnet innehåller inte"
+
+#: gsearchtool/gsearchtool.c:95
+msgid "Name matches regular e_xpression"
+msgstr "Filen matchar reguljärt u_ttryck"
+
+#: gsearchtool/gsearchtool.c:97
+msgid "Show hidden and backup files"
+msgstr "Visa dolda filer och säkerhetskopior"
+
+#: gsearchtool/gsearchtool.c:98
+msgid "Follow symbolic links"
+msgstr "Följ symboliska länkar"
+
+#: gsearchtool/gsearchtool.c:99
+msgid "Include other filesystems"
+msgstr "Inkludera andra filsystem"
+
+#: gsearchtool/gsearchtool.c:180
+msgid "_Open"
+msgstr "_Öppna"
+
+#: gsearchtool/gsearchtool.c:181
+msgid "O_pen Folder"
+msgstr "Ö_ppna mapp"
+
+#: gsearchtool/gsearchtool.c:182
+msgid "Mo_ve to Trash"
+msgstr "_Flytta till papperskorgen"
+
+#: gsearchtool/gsearchtool.c:183
+msgid "_Save Results As..."
+msgstr "_Spara resultat som..."
+
+#: gsearchtool/gsearchtool.c:249 gsearchtool/gsearchtool.c:266
+msgid "A locate database has probably not been created."
+msgstr "En locate-databas har troligtvis inte skapats."
+
+#: gsearchtool/gsearchtool.c:369
+#, c-format
+msgid "Character set conversion failed for \"%s\""
+msgstr "Konvertering av teckentabell misslyckades för \"%s\""
+
+#: gsearchtool/gsearchtool.c:735 gsearchtool/gsearchtool.c:764
+msgid "No files found"
+msgstr "Inga filer hittades"
+
+#: gsearchtool/gsearchtool.c:757
+msgid "(stopped)"
+msgstr "(stoppad)"
+
+#: gsearchtool/gsearchtool.c:763
+msgid "No Files Found"
+msgstr "Inga filer hittades"
+
+#: gsearchtool/gsearchtool.c:768
+#, c-format
+msgid "%d File Found"
+msgid_plural "%d Files Found"
+msgstr[0] "%d fil hittades"
+msgstr[1] "%d filer hittades"
+
+#: gsearchtool/gsearchtool.c:772 gsearchtool/gsearchtool.c:810
+#, c-format
+msgid "%d file found"
+msgid_plural "%d files found"
+msgstr[0] "%d fil hittades"
+msgstr[1] "%d filer hittades"
+
+#: gsearchtool/gsearchtool.c:789 gsearchtool/gsearchtool.c:1048
+#: gsearchtool/gsearchtool.c:1134 gsearchtool/gsearchtool.c:2804
+msgid "Search for Files"
+msgstr "Sök efter filer"
+
+#: gsearchtool/gsearchtool.c:882
+msgid "Entry changed called for a non entry option!"
+msgstr "Poständring anropades för ett alternativ som inte är en post!"
+
+#: gsearchtool/gsearchtool.c:1134
+msgid "Searching..."
+msgstr "Söker..."
+
+#: gsearchtool/gsearchtool.c:1157
+msgid "Set the text of \"Name contains\" search option"
+msgstr "Ställ in texten för sökalternativet \"Namnet innehåller\""
+
+#: gsearchtool/gsearchtool.c:1158
+msgid "Set the text of \"Look in folder\" search option"
+msgstr "Ställ in texten för sökalternativet \"Leta i mappen\""
+
+#: gsearchtool/gsearchtool.c:1159
+msgid "Sort files by one of the following: name, folder, size, type, or date"
+msgstr ""
+"Sortera filer efter ett av följande: namn, mapp, storlek, typ eller datum"
+
+#: gsearchtool/gsearchtool.c:1160
+msgid "Set sort order to descending, the default is ascending"
+msgstr ""
+"Ställ in sorteringsordningen till fallande. Standardalternativet är stigande"
+
+#: gsearchtool/gsearchtool.c:1161
+msgid "Automatically start a search"
+msgstr "Starta en sökning automatiskt"
+
+#: gsearchtool/gsearchtool.c:1167
+#, c-format
+msgid "Select the \"%s\" search option"
+msgstr "Markera sökalternativet \"%s\""
+
+#: gsearchtool/gsearchtool.c:1170
+#, c-format
+msgid "Select and set the \"%s\" search option"
+msgstr "Markera och ställ in sökalternativet \"%s\""
+
+#: gsearchtool/gsearchtool.c:1277
+msgid "Invalid option passed to sortby command line argument."
+msgstr "Ogiltigt alternativ skickat till sortby-kommandoradsargument."
+
+#: gsearchtool/gsearchtool.c:1573
+msgid ""
+"\n"
+"... Too many errors to display ..."
+msgstr ""
+"\n"
+"...För många fel för att visa..."
+
+#: gsearchtool/gsearchtool.c:1587
+msgid ""
+"The search results may be invalid.  There were errors while performing this "
+"search."
+msgstr ""
+"Sökresultaten kan vara felaktiga. Det inträffade fel vid utförandet av denna "
+"sökning."
+
+#: gsearchtool/gsearchtool.c:1599 gsearchtool/gsearchtool.c:1639
+msgid "Show more _details"
+msgstr "Visa fler _detaljer"
+
+#: gsearchtool/gsearchtool.c:1627
+msgid ""
+"The search results may be invalid.  Do you want to disable the quick search "
+"feature?"
+msgstr ""
+"Sökresultaten kan vara felaktiga. Vill du inaktivera snabbsökningsfunktionen?"
+
+#: gsearchtool/gsearchtool.c:1650
+msgid "Disable _Quick Search"
+msgstr "Inaktivera _snabbsökning"
+
+#: gsearchtool/gsearchtool.c:1677
+#, c-format
+msgid "Failed to set process group id of child %d: %s.\n"
+msgstr "Misslyckades med att ställa in processgruppid för barn %d: %s.\n"
+
+#: gsearchtool/gsearchtool.c:1704
+msgid "Error parsing the search command."
+msgstr "Fel vid tolkning av sökkommandot."
+
+#: gsearchtool/gsearchtool.c:1737
+msgid "Error running the search command."
+msgstr "Fel vid körande av sökkommandot."
+
+#: gsearchtool/gsearchtool.c:1884
+#, c-format
+msgid "Enter a text value for the \"%s\" search option."
+msgstr "Ange ett textvärde för sökalternativet \"%s\"."
+
+#. Translators:  Below is a string displaying the search options name
+#. and unit value.  For example, "\"Date modified less than\" in days".
+#: gsearchtool/gsearchtool.c:1889
+#, c-format
+msgid "\"%s\" in %s"
+msgstr "\"%s\" i %s"
+
+#: gsearchtool/gsearchtool.c:1891
+#, c-format
+msgid "Enter a value in %s for the \"%s\" search option."
+msgstr "Ange ett värde i %s för sökalternativet \"%s\"."
+
+#: gsearchtool/gsearchtool.c:1950
+#, c-format
+msgid "Remove \"%s\""
+msgstr "Ta bort \"%s\""
+
+#: gsearchtool/gsearchtool.c:1951
+#, c-format
+msgid "Click to remove the \"%s\" search option."
+msgstr "Klicka för att ta bort sökalternativet \"%s\"."
+
+#: gsearchtool/gsearchtool.c:2044
+msgid "A_vailable options:"
+msgstr "_Tillgängliga alternativ:"
+
+#: gsearchtool/gsearchtool.c:2073
+msgid "Available options"
+msgstr "Tillgängliga alternativ"
+
+#: gsearchtool/gsearchtool.c:2074
+msgid "Select a search option from the drop-down list."
+msgstr "Välj ett sökalternativ från rullgardinslistan."
+
+#: gsearchtool/gsearchtool.c:2086
+msgid "Add search option"
+msgstr "Lägg till sökalternativet"
+
+#: gsearchtool/gsearchtool.c:2087
+msgid "Click to add the selected available search option."
+msgstr "Klicka för att lägga till det markerade tillgängliga sökalternativet."
+
+#: gsearchtool/gsearchtool.c:2108
+msgid "S_earch results:"
+msgstr "S_ökresultat:"
+
+#: gsearchtool/gsearchtool.c:2144
+msgid "List View"
+msgstr "Listvy"
+
+#: gsearchtool/gsearchtool.c:2194
+msgid "Name"
+msgstr "Namn"
+
+#: gsearchtool/gsearchtool.c:2214
+msgid "Folder"
+msgstr "Mapp"
+
+#: gsearchtool/gsearchtool.c:2225
+msgid "Size"
+msgstr "Storlek"
+
+#: gsearchtool/gsearchtool.c:2235
+msgid "Type"
+msgstr "Typ"
+
+#: gsearchtool/gsearchtool.c:2245
+msgid "Date Modified"
+msgstr "Ändringsdatum"
+
+#: gsearchtool/gsearchtool.c:2613
+msgid "_Name contains:"
+msgstr "_Namnet innehåller:"
+
+#: gsearchtool/gsearchtool.c:2627 gsearchtool/gsearchtool.c:2628
+msgid "Enter a filename or partial filename with or without wildcards."
+msgstr ""
+"Ange ett filnamn eller ett ofullständigt filnamn med eller utan jokertecken."
+
+#: gsearchtool/gsearchtool.c:2628
+msgid "Name contains"
+msgstr "Namnet innehåller"
+
+#: gsearchtool/gsearchtool.c:2634
+msgid "_Look in folder:"
+msgstr "_Leta i mappen:"
+
+#: gsearchtool/gsearchtool.c:2640
+msgid "Browse"
+msgstr "Bläddra"
+
+#: gsearchtool/gsearchtool.c:2645
+msgid "Look in folder"
+msgstr "Leta i mappen"
+
+#: gsearchtool/gsearchtool.c:2645
+msgid "Select the folder or device from which you want to begin the search."
+msgstr "Välj den mapp eller enhet där du vill påbörja sökningen."
+
+#: gsearchtool/gsearchtool.c:2656
+msgid "Show more _options"
+msgstr "Visa fler _alternativ"
+
+#: gsearchtool/gsearchtool.c:2665
+msgid "Show more options"
+msgstr "Visa fler alternativ"
+
+#: gsearchtool/gsearchtool.c:2665
+msgid "Click to expand or collapse the list of available options."
+msgstr ""
+"Klicka för att fälla ut eller fälla in listan med tillgängliga alternativ."
+
+#: gsearchtool/gsearchtool.c:2689
+msgid "Click to display the help manual."
+msgstr "Klicka för att visa hjälpmanualen."
+
+#: gsearchtool/gsearchtool.c:2697
+msgid "Click to close \"Search for Files\"."
+msgstr "Klicka för att stänga \"Sök efter filer\"."
+
+#: gsearchtool/gsearchtool.c:2723
+msgid "Click to perform a search."
+msgstr "Klicka för att utföra en sökning."
+
+#: gsearchtool/gsearchtool.c:2724
+msgid "Click to stop a search."
+msgstr "Klicka för att stoppa en sökning."
+
+#: gsearchtool/gsearchtool.c:2824
+msgid "Cannot initialize bonobo."
+msgstr "Kan inte initiera bonobo."
+
+#: logview/about.c:47 logview/logview.c:47
+msgid "System Log Viewer"
+msgstr "Systemloggvisare"
+
+#: logview/about.c:50
+msgid "A system log viewer for GNOME."
+msgstr "En systemloggvisare för GNOME."
+
+#: logview/actions.c:85
+msgid "Action Database"
+msgstr "Åtgärdsdatabas"
+
+#: logview/actions.c:96
+msgid "Actions"
+msgstr "Åtgärder"
+
+#: logview/actions.c:168
+msgid "_Add"
+msgstr "_Lägg till"
+
+#: logview/actions.c:173
+msgid "Add an action"
+msgstr "Lägg till en åtgärd"
+
+#: logview/actions.c:175 logview/logview.c:86
+msgid "_Edit"
+msgstr "_Redigera"
+
+#: logview/actions.c:180
+msgid "Edit an action"
+msgstr "Redigera en åtgärd"
+
+#: logview/actions.c:182
+msgid "_Remove"
+msgstr "_Ta bort"
+
+#: logview/actions.c:187
+msgid "Remove an action"
+msgstr "Ta bort en åtgärd"
+
+#: logview/actions.c:274
+#, c-format
+msgid "Cannot open action data base <%s>! Open failed."
+msgstr "Kan inte öppna åtgärdsdatabasen <%s>! Öppnande misslyckades."
+
+#: logview/actions.c:309 logview/actions.c:322 logview/actions.c:333
+#: logview/actions.c:344 logview/actions.c:355 logview/actions.c:366
+msgid "Error parsing actions data base"
+msgstr "Fel vid tolkning av åtgärdsdatabasen"
+
+#: logview/actions.c:400
+msgid "Can't write to actions database!"
+msgstr "Kan inte skriva till åtgärdsdatabasen!"
+
+#: logview/actions.c:498
+#, c-format
+msgid "Error while executing specified action: %s"
+msgstr "Fel vid körning av angiven åtgärd: %s"
+
+#: logview/actions.c:521
+msgid "<empty>"
+msgstr "<tom>"
+
+#: logview/actions.c:522
+msgid "log name regexp"
+msgstr "reguljärt uttryck för loggnamn"
+
+#: logview/actions.c:523
+msgid "process regexp"
+msgstr "bearbeta reguljärt uttryck"
+
+#: logview/actions.c:524
+msgid "message regexp"
+msgstr "reguljärt uttryck för meddelande"
+
+#: logview/actions.c:525
+msgid "action to execute when regexps are TRUE"
+msgstr "åtgärd att utföra när reguljära uttryck är sanna"
+
+#: logview/actions.c:526
+msgid "description"
+msgstr "beskrivning"
+
+#: logview/actions.c:662
+msgid "Edit Action"
+msgstr "Redigera åtgärd"
+
+#: logview/actions.c:698
+msgid "_Tag:"
+msgstr "_Tagg:"
+
+#: logview/actions.c:707
+msgid "Tag that identifies the log file."
+msgstr "Tagg som identifierar loggfilen."
+
+#: logview/actions.c:716
+msgid "_Log name:"
+msgstr "_Loggnamn:"
+
+#: logview/actions.c:725
+msgid "Regular expression that will match the log name."
+msgstr "Reguljärt uttryck som matchar loggnamnet."
+
+#: logview/actions.c:735
+msgid "_Process:"
+msgstr "_Process:"
+
+#: logview/actions.c:744
+msgid "Regular expression that will match process part of message."
+msgstr "Reguljärt uttryck som matchar processdelen av ett meddelande."
+
+#: logview/actions.c:754
+msgid "_Message:"
+msgstr "_Meddelande:"
+
+#: logview/actions.c:763
+msgid "Regular expression that will match the message."
+msgstr "Reguljärt uttryck som matchar meddelandet."
+
+#: logview/actions.c:773
+msgid "_Action:"
+msgstr "_Åtgärd:"
+
+#: logview/actions.c:782
+msgid ""
+"Action that will be executed if all previous regexps. are matched. This is "
+"executed by a system command: system (action)."
+msgstr ""
+"Åtgärd som kommer att exekveras om alla tidigare reguljära uttryck matchas. "
+"Detta körs av ett systemkommando: system (åtgärd)."
+
+#: logview/actions.c:792
+msgid "_Description:"
+msgstr "_Beskrivning:"
+
+#: logview/actions.c:801
+msgid "Description of this entry."
+msgstr "Beskrivning av denna post."
+
+#: logview/actions.c:825
+#, c-format
+msgid ""
+"tag: [%s]\n"
+"log_name: [%s]\n"
+"process: [%s]\n"
+"message: [%s]\n"
+"description: [%s]\n"
+"action: [%s]\n"
+msgstr ""
+"tagg: [%s]\n"
+"loggnamn: [%s]\n"
+"process: [%s]\n"
+"meddelande: [%s]\n"
+"beskrivning: [%s]\n"
+"åtgärd: [%s]\n"
+
+#: logview/calendar.c:55
+msgid "Calendar"
+msgstr "Kalender"
+
+#: logview/desc_db.c:66
+#, c-format
+msgid "Cannot open regexp data base <%s>! Open failed."
+msgstr ""
+"Kan inte öppna databasen med reguljära uttryck, <%s>! Öppnande misslyckades."
+
+#: logview/desc_db.c:176
+#, c-format
+msgid "Cannot open description data base <%s>! Open failed."
+msgstr "Kan inte öppna beskrivningsdatabasen <%s>! Öppnande misslyckades."
+
+#. ----------------------------------------------------------------------
+#. NAME:
+#. DESCRIPTION:
+#. ----------------------------------------------------------------------
+#: logview/gnome-system-log.desktop.in.h:1
+msgid "System Log"
+msgstr "Systemlogg"
+
+#: logview/gnome-system-log.desktop.in.h:2
+msgid "View the system log file"
+msgstr "Visa systemloggfilen"
+
+#: logview/info.c:47
+msgid "Properties"
+msgstr "Egenskaper"
+
+#: logview/info.c:95
+#, c-format
+msgid "%ld byte"
+msgid_plural "%ld bytes"
+msgstr[0] "%ld byte"
+msgstr[1] "%ld byte"
+
+#: logview/info.c:97
+#, c-format
+msgid "<b>Size</b>: %s"
+msgstr "<b>Storlek</b>: %s"
+
+#: logview/info.c:102
+#, c-format
+msgid "<b>Modified</b>: %s"
+msgstr "<b>Ändrad</b>: %s"
+
+#: logview/info.c:106
+#, c-format
+msgid "<b>Start Date</b>: %s"
+msgstr "<b>Startdatum</b>: %s"
+
+#: logview/info.c:110
+#, c-format
+msgid "<b>Last Date</b>: %s"
+msgstr "<b>Senaste datum</b>: %s"
+
+#: logview/info.c:114
+#, c-format
+msgid "<b>Number of Lines</b>: %ld"
+msgstr "<b>Antal rader</b>: %ld"
+
+#: logview/log_repaint.c:36
+msgid "January"
+msgstr "januari"
+
+#: logview/log_repaint.c:36
+msgid "February"
+msgstr "februari"
+
+#: logview/log_repaint.c:36
+msgid "March"
+msgstr "mars"
+
+#: logview/log_repaint.c:36
+msgid "April"
+msgstr "april"
+
+#: logview/log_repaint.c:36
+msgid "May"
+msgstr "maj"
+
+#: logview/log_repaint.c:37
+msgid "June"
+msgstr "juni"
+
+#: logview/log_repaint.c:37
+msgid "July"
+msgstr "juli"
+
+#: logview/log_repaint.c:37
+msgid "August"
+msgstr "augusti"
+
+#: logview/log_repaint.c:37
+msgid "September"
+msgstr "september"
+
+#: logview/log_repaint.c:37
+msgid "October"
+msgstr "oktober"
+
+#: logview/log_repaint.c:38
+msgid "November"
+msgstr "november"
+
+#: logview/log_repaint.c:38
+msgid "December"
+msgstr "december"
+
+#. Translators: Date only format, %x should well do really
+#: logview/log_repaint.c:278
+#, c-format
+msgid "%x"
+msgstr "%x"
+
+#: logview/log_repaint.c:297
+msgid "Last Modified:"
+msgstr "Senast ändrad:"
+
+#. Translators: Make sure this is only Month and Day format, year
+#. * will be bogus here
+#: logview/log_repaint.c:326
+msgid "%B %e"
+msgstr "%e %B"
+
+#. Translators: should be only the time, date could be bogus
+#: logview/log_repaint.c:398
+#, c-format
+msgid "%X"
+msgstr "%X"
+
+#: logview/logrtns.c:50
+msgid "The file could not be opened"
+msgstr "Filen kunde inte öppnas"
+
+#: logview/logrtns.c:216
+msgid "Unable to open logfile!\n"
+msgstr "Kan inte öppna loggfil!\n"
+
+#: logview/logrtns.c:223
+msgid "Not enough memory!\n"
+msgstr "Inte tillräckligt med minne!\n"
+
+#: logview/logrtns.c:276
+#, c-format
+msgid ""
+"%s is not user readable. Either run the program as root or ask the sysadmin "
+"to change the permissions on the file."
+msgstr ""
+"%s är inte läsbar för användare. Kör antingen programmet som root eller be "
+"systemadministratören ändra rättigheterna på filen."
+
+#: logview/logrtns.c:281
+#, c-format
+msgid "%s is too big."
+msgstr "%s är för stor."
+
+#: logview/logrtns.c:285
+#, c-format
+msgid "%s could not be opened."
+msgstr "%s kunde inte öppnas."
+
+#: logview/logrtns.c:326 logview/logrtns.c:337
+#, c-format
+msgid "%s not a log file."
+msgstr "%s är ingen loggfil."
+
+#: logview/logrtns.c:588 logview/logrtns.c:612
+msgid "ReadLogStats: out of memory"
+msgstr "ReadLogStats: slut på minne"
+
+#: logview/logview-findbar.c:265
+msgid "Fin_d:"
+msgstr "S_ök:"
+
+#: logview/logview-findbar.c:283
+msgid "Find Next"
+msgstr "Sök nästa"
+
+#: logview/logview-findbar.c:293
+msgid "Find Previous"
+msgstr "Sök föregående"
+
+#: logview/logview.c:85
+msgid "_Log"
+msgstr "_Logg"
+
+#: logview/logview.c:87
+msgid "_View"
+msgstr "_Visa"
+
+#: logview/logview.c:90
+msgid "_Open..."
+msgstr "_Öppna..."
+
+#: logview/logview.c:90
+msgid "Open a log from file"
+msgstr "Öppna en logg från fil"
+
+#: logview/logview.c:92
+msgid "_Properties"
+msgstr "_Egenskaper"
+
+#: logview/logview.c:92
+msgid "Show Log Properties"
+msgstr "Visa loggegenskaper"
+
+#: logview/logview.c:94
+msgid "Close"
+msgstr "Stäng"
+
+#: logview/logview.c:94
+msgid "Close this log"
+msgstr "Stäng denna logg"
+
+#: logview/logview.c:96
+msgid "_Quit"
+msgstr "_Avsluta"
+
+#: logview/logview.c:96
+msgid "Quit the log viewer"
+msgstr "Avsluta loggvisaren"
+
+#: logview/logview.c:99
+msgid "Copy"
+msgstr "Kopiera"
+
+#: logview/logview.c:101
+msgid "Select All"
+msgstr "Markera allt"
+
+#: logview/logview.c:101
+msgid "Select the entire log"
+msgstr "Markera hela loggen"
+
+#: logview/logview.c:103
+msgid "Find pattern in logs"
+msgstr "Sök mönster i loggar"
+
+#: logview/logview.c:106
+msgid "Collapse _All"
+msgstr "Fäll ihop _alla"
+
+#: logview/logview.c:106
+msgid "Collapse all the rows"
+msgstr "Fäll ihop alla rader"
+
+#: logview/logview.c:109
+msgid "Open the help contents for the log viewer"
+msgstr "Öppna loggvisarens hjälpinnehållssida"
+
+#: logview/logview.c:111
+msgid "Show the about dialog for the log viewer"
+msgstr "Visa omdialogrutan för loggvisaren"
+
+#: logview/logview.c:117
+msgid "_Monitor"
+msgstr "_Övervaka"
+
+#: logview/logview.c:117
+msgid "Monitor Current Log"
+msgstr "Övervaka aktuell logg"
+
+#: logview/logview.c:119
+msgid "Ca_lendar"
+msgstr "_Kalender"
+
+#: logview/logview.c:119
+msgid "Show Calendar Log"
+msgstr "Visa kalenderlogg"
+
+#: logview/logview.c:121
+msgid "_Entry Detail"
+msgstr "_Postdetalj"
+
+#: logview/logview.c:121
+msgid "Show Entry Detail"
+msgstr "Visa postdetalj"
+
+#: logview/logview.c:386
+msgid "Date"
+msgstr "Datum"
+
+#: logview/logview.c:386
+msgid "Host Name"
+msgstr "Värdnamn"
+
+#: logview/logview.c:387
+msgid "Process"
+msgstr "Process"
+
+#: logview/logview.c:387
+msgid "Message"
+msgstr "Meddelande"
+
+#: logview/logview.c:580
+msgid "Open new logfile"
+msgstr "Öppna ny loggfil"
+
+#: logview/logview.c:876
+msgid "There was an error displaying help."
+msgstr "Det uppstod ett fel vid visning av hjälp."
+
+#. For translators : this is the window title that shows the log and
+#. app names : "logname (monitored) - APP_NAME"
+#: logview/logview.c:896
+#, c-format
+msgid "%s (monitored) - %s"
+msgstr "%s (övervakad) - %s"
+
+#: logview/logview.schemas.in.h:1
+msgid "Log file to open up on startup"
+msgstr "Loggfil att öppna vid uppstart"
+
+#: logview/logview.schemas.in.h:2
+msgid ""
+"Specifies the log file to open up at startup. The default is either /var/adm/"
+"messages or /var/log/messages, depending on your operating system."
+msgstr ""
+"Anger den loggfil som ska öppnas vid uppstart. Standardalternativet är "
+"antingen /var/adm/messages eller /var/log/messages, beroende på ditt "
+"operativsystem."
+
+#: logview/zoom.c:71
+msgid "Entry Detail"
+msgstr "Postdetalj"
+
+#. Translators: do not include year, it would be bogus
+#: logview/zoom.c:135
+msgid "%B %e %X"
+msgstr "%e %B %X"
+
+#~ msgid "Filesystem settings"
+#~ msgstr "Filsystemsinställningar"
+
+#~ msgid "Formatting mode"
+#~ msgstr "Formateringsläge"
+
+#~ msgid "Physical settings"
+#~ msgstr "Fysiska inställningar"
+
+#~ msgid "Remove"
+#~ msgstr "Ta bort"
+
+#~ msgid "List"
+#~ msgstr "Lista"
+
+#~ msgid "Name contains:"
+#~ msgstr "Namnet innehåller:"
+
+#~ msgid "Look in folder:"
+#~ msgstr "Leta i mappen:"
+
+#~ msgid "_Look in folder"
+#~ msgstr "_Leta i mappen"
+
+#~ msgid "'%s' entry"
+#~ msgstr "Fält för \"%s\""
+
+#~ msgid "Enter a value for search rule"
+#~ msgstr "Ange ett värde för sökregeln"
+
+#~ msgid "Click to Remove the '%s' Rule"
+#~ msgstr "Klicka för att ta bort regeln \"%s\""
+
+# SUN CHANGED MESSAGE
+#
+# Sun vill ha "Sökningsregelmeny"
+# Jag vill ha "Sökregelmeny"
+#
+#~ msgid "Search Rules Menu"
+#~ msgstr "Sökregelmeny"
+
+#~ msgid "Enter the file name you want to search."
+#~ msgstr "Ange namnet på den fil som du vill söka efter."
+
+#~ msgid "Name Contains Entry"
+#~ msgstr "Namnet innehåller posten"
+
+# SUN CHANGED MESSAGE
+#~ msgid "Click to Start the search"
+#~ msgstr "Klicka om du vill starta sökningen"
+
+#~ msgid "<span weight=\"bold\">Filesystem Settings</span>"
+#~ msgstr "<span weight=\"bold\">Filsystemsinställningar</span>"
+
+#~ msgid "<span weight=\"bold\">Formatting Mode</span>"
+#~ msgstr "<span weight=\"bold\">Formateringsläge</span>"
+
+#~ msgid "<span weight=\"bold\">Physical Settings</span>"
+#~ msgstr "<span weight=\"bold\">Fysiska inställningar</span>"
+
+#~ msgid "Directory"
+#~ msgstr "Katalog"
+
+#~ msgid "Search for files"
+#~ msgstr "Sök efter filer"
+
+#~ msgid "Fin_d: "
+#~ msgstr "S_ök: "
+
+#~ msgid "Last Modified: "
+#~ msgstr "Senast ändrad: "
+
+#~ msgid "Fin_d : "
+#~ msgstr "S_ök: "
+
+#~ msgid "Show the about dialog for the gconf editor"
+#~ msgstr "Visa omdialogrutan för gconf-redigeraren"
+
+#~ msgid "Connexion error"
+#~ msgstr "Anslutningsfel"
+
+#~ msgid "Connection Error"
+#~ msgstr "Anslutningsfel"
+
+#~ msgid "Word Definition"
+#~ msgstr "Orddefinition"
+
+#~ msgid "Cannot display help"
+#~ msgstr "Kan inte visa hjälp"
+
+#~ msgid "Print"
+#~ msgstr "Skriv ut"
+
+#~ msgid "_Find"
+#~ msgstr "_Sök"
+
+#~ msgid "Preferences"
+#~ msgstr "Inställningar"
+
+#~ msgid "Contents"
+#~ msgstr "Innehåll"
+
+#~ msgid "Dictionary Server"
+#~ msgstr "Ordboksserver"
+
+#~ msgid "Web site"
+#~ msgstr "Webbplats"
+
+#~ msgid "Cut"
+#~ msgstr "Klipp ut"
+
+#~ msgid "Paste"
+#~ msgstr "Klistra in"
+
+#~ msgid "Strategy:"
+#~ msgstr "Strategi:"
+
+#~ msgid "(invalid Unicode)"
+#~ msgstr "(ogiltig Unicode)"
+
+#~ msgid "invalid Unicode"
+#~ msgstr "ogiltig Unicode"
+
+#~ msgid "Options"
+#~ msgstr "Alternativ"
+
+#~ msgid "Preview"
+#~ msgstr "Förhandsvisning"
+
+#~ msgid "Save"
+#~ msgstr "Spara"
+
+#~ msgid "Name:"
+#~ msgstr "Namn:"
+
+#~ msgid "Directory that the screenshoot program last used to save in"
+#~ msgstr "Katalog som skärmdumpsprogrammet senast använde för att spara i"
+
+#~ msgid "Web folder"
+#~ msgstr "Webbmapp"
+
+# Konstig engelska... felrapporterat som
+# http://bugzilla.gnome.org/show_bug.cgi?id=162536
+#
+#~ msgid "Select Contains the Text"
+#~ msgstr "Markerade objektet innehåller texten"
+
+# Konstig engelska... felrapporterat som
+# http://bugzilla.gnome.org/show_bug.cgi?id=162536
+#
+#~ msgid "Select Date Modified Less Than"
+#~ msgstr "Markerade objektets ändringsdatum mindre än"
+
+# Konstig engelska... felrapporterat som
+# http://bugzilla.gnome.org/show_bug.cgi?id=162536
+#
+#~ msgid "Select Follow Symbolic Links"
+#~ msgstr "Markerade objektet följer symboliska länkar"
+
+# Konstig engelska... felrapporterat som
+# http://bugzilla.gnome.org/show_bug.cgi?id=162536
+#
+#~ msgid "Select Includes Other Filesystems"
+#~ msgstr "Markerad objektet inkluderar andra filsystem"
+
+#~ msgid "Include Other Filesystems"
+#~ msgstr "Inkludera andra filsystem"
+
+# Konstig engelska... felrapporterat som
+# http://bugzilla.gnome.org/show_bug.cgi?id=162536
+#
+#~ msgid "Select Shows Hidden Files and Folders"
+#~ msgstr "Markerade objektet visar dolda filer och mappar"
+
+# Konstig engelska... felrapporterat som
+# http://bugzilla.gnome.org/show_bug.cgi?id=162536
+#
+#~ msgid "Select Size At Most"
+#~ msgstr "Storleken på det markerade objektet är som mest"
+
+#~ msgid "<b>Size</b>: %ld bytes"
+#~ msgstr "<b>Storlek</b>: %ld byte"
+
+#~ msgid "Size: %ld bytes"
+#~ msgstr "Storlek: %ld byte"
+
+#~ msgid "Size: %s"
+#~ msgstr "Storlek: %s"
+
+#~ msgid "Modified: %s"
+#~ msgstr "Ändrad: %s"
+
+#~ msgid "Modified:"
+#~ msgstr "Ändrad:"
+
+#~ msgid "Start Date: %s"
+#~ msgstr "Startdatum: %s"
+
+#~ msgid "Start Date:"
+#~ msgstr "Startdatum:"
+
+#~ msgid "Last Date: %s"
+#~ msgstr "Senaste datum: %s"
+
+#~ msgid "Last Date:"
+#~ msgstr "Senaste datum:"
+
+#~ msgid "Number of Lines: %ld"
+#~ msgstr "Antal rader: %ld"
+
+#~ msgid "Number of Lines:"
+#~ msgstr "Antal rader:"
+
+#~ msgid "The file could not be opened."
+#~ msgstr "Filen kunde inte öppnas."
+
+#~ msgid "Find : "
+#~ msgstr "Sök: "
+
+#~ msgid "Find: "
+#~ msgstr "Sök: "
+
+#~ msgid "Find:"
+#~ msgstr "Sök:"
+
+#~ msgid "Quit"
+#~ msgstr "Avsluta"
+
+#~ msgid "Monitor"
+#~ msgstr "Övervaka"
+
+#~ msgid "_Show Dictionary"
+#~ msgstr "_Visa ordbok"
+
+#~ msgid "Check _Spelling"
+#~ msgstr "Kontrollera _stavning"
+
+#~ msgid "Check word spelling"
+#~ msgstr "Kontrollera stavning"
+
+#, fuzzy
+#~ msgid "Quit the application"
+#~ msgstr "_Dölj program"
+
+#~ msgid "Smart _lookup"
+#~ msgstr "Smart _uppslagning"
+
+#~ msgid "D_efault strategy:"
+#~ msgstr "Stan_dardstategi:"
+
+#~ msgid "Enter a word to know the spelling"
+#~ msgstr "Ange ett ord för att ta reda på stavningen"
+
+#~ msgid "Click to do the spell check"
+#~ msgstr "Klicka för att utföra stavningskontrollen"
+
+#~ msgid "Check Spelling"
+#~ msgstr "Kontrollera stavning"
+
+#~ msgid "Search Strategy"
+#~ msgstr "Sökstrategi"
+
+#~ msgid "Image/label border"
+#~ msgstr "Ram på bild/etikett"
+
+#~ msgid "Width of border around the label and image in the alert dialog"
+#~ msgstr "Bredd på ramen runt etiketten och bilden i varningsdialogen"
+
+#~ msgid "Alert Type"
+#~ msgstr "Varningstyp"
+
+#~ msgid "The type of alert"
+#~ msgstr "Typen av varning"
+
+#~ msgid "Alert Buttons"
+#~ msgstr "Varningsknappar"
+
+#~ msgid "The buttons shown in the alert dialog"
+#~ msgstr "Knapparna som visas i varningsdialogen"
+
+#~ msgid "Could not move \"%s\" to the trash."
+#~ msgstr "Kunde inte flytta \"%s\" till papperskorgen."
+
+#~ msgid "_Lookup"
+#~ msgstr "_Slå upp"
+
+#~ msgid ""
+#~ "There was an error displaying help: \n"
+#~ "%s"
+#~ msgstr ""
+#~ "Det uppstod ett fel vid visning av hjälp:\n"
+#~ "%s"
+
+#~ msgid "Search _results:"
+#~ msgstr "Sök_resultat:"
+
+#, fuzzy
+#~ msgid "Close the output window"
+#~ msgstr "Stäng den aktuella vyen"
+
+#, fuzzy
+#~ msgid "Copy selected lines"
+#~ msgstr "Kopiera markeringen"
+
+#~ msgid "Size:"
+#~ msgstr "Storlek:"
+
+#~ msgid "Log Information"
+#~ msgstr "Logginformation"
+
+#~ msgid "<No log loaded>"
+#~ msgstr "<Ingen logg inläst>"
+
+#~ msgid "%s is not a regular file."
+#~ msgstr "%s är ingen vanlig fil."
+
+#~ msgid "_Calendar"
+#~ msgstr "_Kalender"
+
+#~ msgid "No log files to open"
+#~ msgstr "Inga loggfiler att öppna"
+
+#~ msgid "Date:"
+#~ msgstr "Datum:"
+
+#~ msgid "Process:"
+#~ msgstr "Process:"
+
+#~ msgid "Message:"
+#~ msgstr "Meddelande:"
+
+#~ msgid "Description:"
+#~ msgstr "Beskrivning:"
+
+#~ msgid "Log Line Details"
+#~ msgstr "Loggradsdetaljer"
+
+#~ msgid "Accessories"
+#~ msgstr "Tillbehör"
+
+#~ msgid "Look in Folder Entry"
+#~ msgstr "Leta i mapposten"
+
+#~ msgid "Cesar Miquel (miquel@df.uba.ar)"
+#~ msgstr "Cesar Miquel (miquel@df.uba.ar)"
+
+#~ msgid "S_witch Log"
+#~ msgstr "_Byt logg"
+
+#~ msgid "Switch between already opened logs"
+#~ msgstr "Växla mellan redan öppnade loggar"
+
+#~ msgid "_Monitor..."
+#~ msgstr "_Övervaka..."
+
+#~ msgid "Monitor Logs"
+#~ msgstr "Övervaka loggar"
+
+#~ msgid "Clos_e All"
+#~ msgstr "St_äng alla"
+
+#~ msgid "Close all Log files"
+#~ msgstr "Stäng alla loggfiler"
+
+#~ msgid "Too many open logs. Close one and try again"
+#~ msgstr "För många loggar öppnade. Stäng en och försök igen"
+
+#~ msgid "Error: [%s]\n"
+#~ msgstr "Fel: [%s]\n"
+
+#~ msgid "Monitor Options"
+#~ msgstr "Övervakningsalternativ"
+
+#~ msgid "Ac_tions..."
+#~ msgstr "Å_tgärder..."
+
+#~ msgid "_Select logs to monitor:"
+#~ msgstr "_Välj loggar att övervaka:"
+
+#~ msgid "Currently _monitored logs:"
+#~ msgstr "För tillfället _övervakade loggar:"
+
+#~ msgid "Add logs to monitor"
+#~ msgstr "Lägg till loggar att övervaka"
+
+#~ msgid "Remove logs from monitor"
+#~ msgstr "Ta bort loggar att övervaka"
+
+#~ msgid "_Execute actions"
+#~ msgstr "_Exekvera åtgärder"
+
+#~ msgid "Too many logs to monitor. Remove one and try again"
+#~ msgstr "För många loggar att övervaka. Ta bort en och försök igen"
+
+#~ msgid "tmp_list is NULL\n"
+#~ msgstr "tmp_list är NULL\n"
+
+#~ msgid "Monitoring Logs..."
+#~ msgstr "Övervakar loggar..."
+
+#~ msgid "TOUCHED!!\n"
+#~ msgstr "RÖRD!!\n"
+
+#~ msgid "translator_credits"
+#~ msgstr ""
+#~ "Christian Rose\n"
+#~ "Martin Norbäck\n"
+#~ "Andreas Hydén\n"
+#~ "Skicka synpunkter på översättningen till sv@li.org"
+
+#~ msgid "Search your disk for files"
+#~ msgstr "Sök på din disk efter filer"
+
+#~ msgid ""
+#~ "While searching the following errors were reported.\n"
+#~ "\n"
+#~ msgstr ""
+#~ "Under sökningen rapporterades följande fel.\n"
+#~ "\n"
+
+#~ msgid "Error while searching for files."
+#~ msgstr "Fel vid sökning av filer."
+
+#~ msgid "About"
+#~ msgstr "Om"
+
+#~ msgid "_About..."
+#~ msgstr "_Om..."
+
+#~ msgid "_Preferences..."
+#~ msgstr "_Inställningar..."
+
+#~ msgid "Date modified more than (da_ys)"
+#~ msgstr "Ändringsdatum större än (da_gar)"
+
+#~ msgid "Search Rule Value Entry"
+#~ msgstr "Värdepost för sökregel"
+
+#~ msgid "Search for:"
+#~ msgstr "Sök efter:"
+
+#~ msgid "Action:"
+#~ msgstr "Åtgärd:"
+
+#~ msgid "Action"
+#~ msgstr "Åtgärd"
+
+#~ msgid "The animation file is missing or invalid: %s"
+#~ msgstr "Animationsfilen saknas eller är ogiltig: %s"
+
+#~ msgid "One File Found"
+#~ msgstr "En fil hittades"
+
+#~ msgid "One file found"
+#~ msgstr "En fil hittades"
+
+#~ msgid "Open %d documents?"
+#~ msgstr "Öppna %d dokument?"
+
+#~ msgid ""
+#~ "This will open %d separate documents. Are you sure you want to do this?"
+#~ msgstr ""
+#~ "Detta kommer att öppna %d separata dokument. Är du säker att du vill göra "
+#~ "detta?"
+
+#~ msgid "Could not open document \"%s\""
+#~ msgstr "Kunde inte öppna dokumentet \"%s\""
+
+#~ msgid "Open %d folders?"
+#~ msgstr "Öppna %d mappar?"
+
+#~ msgid ""
+#~ "This will open %d separate folders. Are you sure you want to do this?"
+#~ msgstr ""
+#~ "Detta kommer att öppna %d separata mappar. Är du säker att du vill göra "
+#~ "detta?"
+
+#~ msgid ""
+#~ "You did not select a document name or the name selected was a folder.  "
+#~ "The document is not saved."
+#~ msgstr ""
+#~ "Du valde inget dokumentnamn eller så var namnet som valdes en mapp. "
+#~ "Dokumentet sparades inte."
+
+#~ msgid "The contents of the file \"%s\" will be lost."
+#~ msgstr "Innehållet i filen \"%s\" kommer att gå förlorat."
+
+#~ msgid "Overwrite an existing file?"
+#~ msgstr "Skriv över en befintlig fil?"
+
+#~ msgid "Could not save document \"%s\" to %s"
+#~ msgstr "Kunde inte spara dokumentet \"%s\" till %s"
+
+#~ msgid "Move to Trash"
+#~ msgstr "Flytta till papperskorgen"
+
+#~ msgid "No Files Found."
+#~ msgstr "Inga filer hittades."
+
+#~ msgid "GNOME Dictionary"
+#~ msgstr "GNOME-ordbok"
+
+#~ msgid "GNOME System Log Viewer"
+#~ msgstr "GNOME-systemloggvisare"
+
+#~ msgid "Search results:"
+#~ msgstr "Sökresultat:"
+
+#~ msgid "Actions..."
+#~ msgstr "Åtgärder..."
+
+#~ msgid "Select logs to monitor:"
+#~ msgstr "Välj loggar att övervaka:"
+
+#~ msgid "Currently monitored logs:"
+#~ msgstr "För tillfället övervakade loggar:"
+
+#~ msgid "_Word: "
+#~ msgstr "_Ord: "
+
+#~ msgid "Headword:"
+#~ msgstr "Rubrikord:"
+
+#~ msgid "Sub-number:"
+#~ msgstr "Delnummer:"
+
+#~ msgid "Pronunciation:"
+#~ msgstr "Uttal:"
+
+#~ msgid "Etymology:"
+#~ msgstr "Etymologi:"
+
+#~ msgid "Part of speech:"
+#~ msgstr "Del av tal:"
+
+#~ msgid "Example:"
+#~ msgstr "Exempel:"
+
+#~ msgid "Main body:"
+#~ msgstr "Huvudkropp:"
+
+#~ msgid "Cross-reference:"
+#~ msgstr "Korsreferens:"
+
+#~ msgid "Search _Results"
+#~ msgstr "Sök_resultat"
+
+#~ msgid "Search for Files Error"
+#~ msgstr "Fel vid sökning efter filer"
+
+#~ msgid "Open %d Files?"
+#~ msgstr "Öppna %d filer?"
+
+#~ msgid "Can't Display Location"
+#~ msgstr "Kan inte visa plats"
+
+#~ msgid ""
+#~ "Cannot save search results.\n"
+#~ "\"%s\" is a folder."
+#~ msgstr ""
+#~ "Kan inte spara sökresultat.\n"
+#~ "\"%s\" är en mapp."
+
+#~ msgid "File \"%s\" already exists. Overwrite?"
+#~ msgstr "Filen \"%s\" finns redan. Skriva över?"
+
+#~ msgid "Cannot save search results to the file \"%s\"."
+#~ msgstr "Kan inte spara sökresultat i filen \"%s\"."
+
+#~ msgid "Log stats"
+#~ msgstr "Loggstatus"
+
+#~ msgid "Ac_tions"
+#~ msgstr "_Åtgärder"
+
+#~ msgid "Zoom view"
+#~ msgstr "Zoomvy"
+
+#~ msgid "Name Contains"
+#~ msgstr "Namnet innehåller"
+
+#~ msgid "Gdialog progressbar"
+#~ msgstr "Gdialog-förloppsmätare"
+
+#~ msgid "Indicates the percentage specified at the standard input"
+#~ msgstr "Visar det procenttal som anges på standard in"
+
+#~ msgid "GDialog Entry"
+#~ msgstr "GDialog-fält"
+
+#~ msgid "Enter the text"
+#~ msgstr "Ange texten"
+
+#~ msgid "Floppy formatter"
+#~ msgstr "Diskettformaterare"
+
+# SUN CHANGED MESSAGE
+#~ msgid "File Name Entry"
+#~ msgstr "Filnamnspost"
+
+# SUN CHANGED MESSAGE
+#~ msgid "Starting folder entry"
+#~ msgstr "Startmappspost"
+
+#~ msgid "%Y%m%d%H%M%S"
+#~ msgstr "%Y%m%d%H%M%S"
+
+#~ msgid "Dat_e modified more than (days)"
+#~ msgstr "Ändringsdat_um större än (dagar)"
+
+#~ msgid "_Search results:"
+#~ msgstr "_Sökresultat:"
+
+#~ msgid "(aborted)"
+#~ msgstr "(avbrutet)"
+
+#~ msgid "Look Up Selected Text"
+#~ msgstr "Slå upp markerad text"
+
+#~ msgid "_Look Up Selected Text..."
+#~ msgstr "_Slå upp markerad text..."
+
+#~ msgid "Preferences..."
+#~ msgstr "Inställningar..."
+
+#~ msgid "Date modified less than (days)"
+#~ msgstr "Ändringsdatum mindre än (dagar)"
+
+#~ msgid "Size at least (kilobytes)"
+#~ msgstr "Storleken är minst (kilobyte)"
+
+#~ msgid "Size at most (kilobytes)"
+#~ msgstr "Storleken är som mest (kilobyte)"
+
+#~ msgid "_Search results"
+#~ msgstr "_Sökresultat"
+
+#~ msgid "Search result"
+#~ msgstr "Sökresultat"
+
+#~ msgid "_Name contains"
+#~ msgstr "_Namnet innehåller"
+
+#~ msgid "A system log viewer for GNOME"
+#~ msgstr "En systemloggvisare för GNOME"
+
+#~ msgid "Copyright 1999 by Mike Hughes"
+#~ msgstr "Copyright 1999 av Mike Hughes"
+
+#~ msgid "Expander Size"
+#~ msgstr "Expanderarstorlek"
+
+#~ msgid "Size of the expander arrow"
+#~ msgstr "Storlek på expanderarpilen"
+
+#~ msgid ""
+#~ "This program is part of the GNOME project. Logview comes with ABSOLUTELY "
+#~ "NO WARRANTY. This is free software, and you are welcome to redistribute "
+#~ "it under the conditions of the GNU General Public Licence. The log icon "
+#~ "is a courtesy of Tuomas Kuosmanen (a.k.a tigert)."
+#~ msgstr ""
+#~ "Detta program är en del av GNOME-projektet. Logview kommer med INGEN SOM "
+#~ "HELST GARANTI. Detta är fri programvara, och du får gärna distribuera det "
+#~ "under villkoren i GNU General Public Licence. Loggikonen är gjord av "
+#~ "Tuomas Kuosmanen (också känd som tigert)."
+
+#~ msgid "Copyright (C) 1998"
+#~ msgstr "Copyright © 1998"
+
+#~ msgid "_Show/Hide Definition Window..."
+#~ msgstr "_Visa/Dölj definitionsfönstret..."
+
+#~ msgid "GNOME Calculator"
+#~ msgstr "Gnome-miniräknare"
+
+#~ msgid "(C) 1998 Free Software Foundation, Inc."
+#~ msgstr "© 1998 Free Software Foundation, Inc."
+
+#~ msgid "Simple double precision calculator similar to xcalc"
+#~ msgstr "Enkel dubbelprecisionsminiräknare liknande xcalc"
+
+#~ msgid "_Calculator"
+#~ msgstr "_Miniräknare"
+
+#~ msgid "Calculator"
+#~ msgstr "Miniräknare"
+
+#~ msgid "inf"
+#~ msgstr "oändl"
+
+#~ msgid "DEG"
+#~ msgstr "GRD"
+
+#~ msgid "RAD"
+#~ msgstr "RAD"
+
+#~ msgid "GRAD"
+#~ msgstr "GON"
+
+#~ msgid "1/x"
+#~ msgstr "1/x"
+
+#~ msgid "Inverse"
+#~ msgstr "Invers"
+
+#~ msgid "x<sup>2</sup>"
+#~ msgstr "x<sup>2</sup>"
+
+#~ msgid "Square"
+#~ msgstr "Kvadrat"
+
+#~ msgid "SQRT"
+#~ msgstr "ROT"
+
+#~ msgid "Square root"
+#~ msgstr "Kvadratrot"
+
+#~ msgid "CE/C"
+#~ msgstr "CE/C"
+
+#~ msgid "Clear"
+#~ msgstr "Töm"
+
+#~ msgid "AC"
+#~ msgstr "AC"
+
+#~ msgid "Reset"
+#~ msgstr "Nollställ"
+
+#~ msgid "INV"
+#~ msgstr "INV"
+
+#~ msgid "Inverse trigonometry/log function"
+#~ msgstr "Inverterad trigonometri-/logfunktion"
+
+#~ msgid "sin"
+#~ msgstr "sin"
+
+#~ msgid "Sine"
+#~ msgstr "Sinus"
+
+#~ msgid "cos"
+#~ msgstr "cos"
+
+#~ msgid "tan"
+#~ msgstr "tan"
+
+#~ msgid "Tangent"
+#~ msgstr "Tangens"
+
+#~ msgid " DEG  "
+#~ msgstr " GRD  "
+
+#~ msgid "Switch degrees / radians / grad"
+#~ msgstr "Växla grader / radianer / grad"
+
+#~ msgid "e"
+#~ msgstr "e"
+
+#~ msgid "Base of Natural Logarithm"
+#~ msgstr "Basen för den naturliga logaritmen"
+
+#~ msgid "EE"
+#~ msgstr "EE"
+
+#~ msgid "Add digit"
+#~ msgstr "Lägg till siffra"
+
+#~ msgid "log"
+#~ msgstr "log"
+
+#~ msgid "Base 10 Logarithm"
+#~ msgstr "Bas 10-logaritm"
+
+#~ msgid "ln"
+#~ msgstr "ln"
+
+#~ msgid "Natural Logarithm"
+#~ msgstr "Naturliga logaritmen"
+
+#~ msgid "x<sup>y</sup>"
+#~ msgstr "x<sup>y</sup>"
+
+#~ msgid "Power"
+#~ msgstr "Upphöj till"
+
+#~ msgid "PI"
+#~ msgstr "PI"
+
+#~ msgid "x!"
+#~ msgstr "x!"
+
+#~ msgid "Factorial"
+#~ msgstr "Fakultet"
+
+#~ msgid "("
+#~ msgstr "("
+
+#~ msgid "Opening Parenthesis"
+#~ msgstr "Påbörjande parentes"
+
+#~ msgid ")"
+#~ msgstr ")"
+
+#~ msgid "Closing Parenthesis"
+#~ msgstr "Avslutande parentes"
+
+#~ msgid "/"
+#~ msgstr "÷"
+
+#~ msgid "Divide by"
+#~ msgstr "Dividera med"
+
+#~ msgid "STO"
+#~ msgstr "LAGR"
+
+#~ msgid ""
+#~ "Store the value in the\n"
+#~ "display field in memory"
+#~ msgstr ""
+#~ "Lagra värdet i\n"
+#~ "visningsfältet i minne"
+
+#~ msgid "7"
+#~ msgstr "7"
+
+#~ msgid "8"
+#~ msgstr "8"
+
+#~ msgid "9"
+#~ msgstr "9"
+
+#~ msgid "Multiply by"
+#~ msgstr "Multiplicera med"
+
+#~ msgid "RCL"
+#~ msgstr "HÄMT"
+
+#~ msgid ""
+#~ "Display the value in memory\n"
+#~ "in the display field"
+#~ msgstr ""
+#~ "Visa värdet i minnet\n"
+#~ "i visningsfältet"
+
+#~ msgid "4"
+#~ msgstr "4"
+
+#~ msgid "5"
+#~ msgstr "5"
+
+#~ msgid "6"
+#~ msgstr "6"
+
+#~ msgid "-"
+#~ msgstr "-"
+
+#~ msgid "Subtract"
+#~ msgstr "Subtrahera"
+
+#~ msgid "SUM"
+#~ msgstr "SUM"
+
+#~ msgid ""
+#~ "Add the value in the display\n"
+#~ "field to the value in memory"
+#~ msgstr ""
+#~ "Lägg till värdet i\n"
+#~ "visningsfältet till värdet i minnet"
+
+#~ msgid "1"
+#~ msgstr "1"
+
+#~ msgid "2"
+#~ msgstr "2"
+
+#~ msgid "3"
+#~ msgstr "3"
+
+#~ msgid "+"
+#~ msgstr "+"
+
+# Detta är räknesättet
+#~ msgid "Add"
+#~ msgstr "Addera"
+
+#~ msgid "EXC"
+#~ msgstr "VÄXL"
+
+#~ msgid ""
+#~ "Exchange the values in the\n"
+#~ "display field and memory"
+#~ msgstr ""
+#~ "Byt värdena i\n"
+#~ "visningsfältet och minnet"
+
+#~ msgid "0"
+#~ msgstr "0"
+
+#~ msgid "."
+#~ msgstr ","
+
+#~ msgid "Decimal Point"
+#~ msgstr "Decimaltecken"
+
+#~ msgid "+/-"
+#~ msgstr "+/-"
+
+#~ msgid "Change sign"
+#~ msgstr "Byt tecken"
+
+#~ msgid "="
+#~ msgstr "="
+
+#~ msgid "Calculate"
+#~ msgstr "Beräkna"
+
+#~ msgid "Perform simple calculations"
+#~ msgstr "Utför enkla beräkningar"
+
+#~ msgid "Character Map"
+#~ msgstr "Teckenkarta"
+
+#~ msgid "Insert special characters into documents"
+#~ msgstr "Infoga specialtecken i dokument"
+
+#~ msgid "Select Character"
+#~ msgstr "Välj tecken"
+
+#~ msgid "_Insert"
+#~ msgstr "_Infoga"
+
+#~ msgid "Character c_ode:"
+#~ msgstr "Teckenk_od:"
+
+#~ msgid "Ch_aracter:"
+#~ msgstr "Te_cken:"
+
+#~ msgid "Character Code"
+#~ msgstr "Teckenkod"
+
+#~ msgid "Select character code"
+#~ msgstr "Välj teckenkod"
+
+#~ msgid "Character"
+#~ msgstr "Tecken"
+
+#~ msgid "Character to insert"
+#~ msgstr "Tecken att infoga"
+
+#~ msgid "GNOME Character Map"
+#~ msgstr "Teckenkarta för Gnome"
+
+#~ msgid ""
+#~ "Select, copy and paste characters from your font into other applications"
+#~ msgstr ""
+#~ "Markera, kopiera och klistra in tecken från ditt typsnitt till andra "
+#~ "program"
+
+#~ msgid "Character code: (Unicode) U+%04lX"
+#~ msgstr "Teckenkod: (Unicode) U+%04lX"
+
+#~ msgid "Character code: (Unicode) U+%04lX, (%s) 0x%s"
+#~ msgstr "Teckenkod: (Unicode) U+%04lX, (%s) 0x%s"
+
+#~ msgid "Text copied to clipboard..."
+#~ msgstr "Text kopierad till urklipp..."
+
+#~ msgid "Text cut to clipboard..."
+#~ msgstr "Text urklippt till urklipp..."
+
+#~ msgid "Text pasted from clipboard..."
+#~ msgstr "Text inklistrad från urklipp..."
+
+#~ msgid "Action Toolbar"
+#~ msgstr "Åtgärdsverktygsrad"
+
+#~ msgid "_Font:"
+#~ msgstr "_Typsnitt:"
+
+#~ msgid "_Text to copy:"
+#~ msgstr "_Text att kopiera:"
+
+#~ msgid "Entry"
+#~ msgstr "Fält"
+
+#~ msgid "Copy the text"
+#~ msgstr "Kopiera texten"
+
+#~ msgid "_Browse..."
+#~ msgstr "_Bläddra..."
+
+#~ msgid "Insert character(s) by choosing character codes."
+#~ msgstr "Infoga tecken genom att välja teckenkoder."
+
+#~ msgid "Ch_aracters"
+#~ msgstr "Te_cken"
+
+#~ msgid "GNOME Search Tool"
+#~ msgstr "GNOME-sökverktyg"
+
+#~ msgid ""
+#~ "Executing arbitrary programs that you downloaded from the network might "
+#~ "be dangerous.\n"
+#~ "\n"
+#~ "Are you sure you want to run `%s'?"
+#~ msgstr ""
+#~ "Att köra godtyckliga program som du har hämtat från nätet kan vara "
+#~ "farligt.\n"
+#~ "\n"
+#~ "Är du säker på att du vill köra \"%s\"?"
+
+#~ msgid "Could not access file permissions"
+#~ msgstr "Kunde inte få tag i filrättigheter"
+
+#~ msgid "Could not execute the file `%s' due to a permission problem"
+#~ msgstr ""
+#~ "Kunde inte köra filen \"%s\" på grund av ett problem med rättigheter"
+
+#~ msgid "Failure at executing `%s'"
+#~ msgstr "Misslyckades med att köra \"%s\""
+
+#~ msgid "It was not possible to open the file `%s'"
+#~ msgstr "Kunde inte öppna filen \"%s\""
+
+#~ msgid "The file `%s' is empty"
+#~ msgstr "Filen \"%s\" är tom"
+
+#~ msgid "This is a library and can not be executed"
+#~ msgstr "Detta är ett bibliotek och kan inte köras"
+
+#~ msgid "The file is a core file and can not be executed"
+#~ msgstr "Filen är en core-fil och kan inte köras"
+
+#~ msgid "This is an unknown kind of executable"
+#~ msgstr "Det här är en okänd typ av körbar fil"
+
+#~ msgid ""
+#~ "The executable is for a different platform and can not be executed on "
+#~ "this system"
+#~ msgstr ""
+#~ "Den körbara filen är för en annan plattform och kan inte köras på detta "
+#~ "system"
+
+#~ msgid "File is not named"
+#~ msgstr "Filen har inte namnet"
+
+#~ msgid "File is _named:"
+#~ msgstr "Filen har _namnet:"
+
+#~ msgid "Select the 'Contains the text' constraint"
+#~ msgstr "Välj begränsningen \"Innehåller texten\""
+
+#~ msgid "Select the 'Date modified less than (days)' constraint"
+#~ msgstr "Välj begränsningen \"Ändringsdatum mindre än (dagar)\""
+
+#~ msgid "Select the 'Date modified more than (days)' constraint"
+#~ msgstr "Välj begränsningen \"Ändringsdatum större än (dagar)\""
+
+#~ msgid "Select the 'Size at most (kilobytes)' constraint"
+#~ msgstr "Välj begränsningen \"Storleken är som mest (kilobyte)\""
+
+#~ msgid "Select the 'Size at least (kilobytes)' constraint"
+#~ msgstr "Välj begränsningen \"Storleken är minst (kilobyte)\""
+
+#~ msgid "Select the 'File is empty' constraint"
+#~ msgstr "Välj begränsningen \"Filen är tom\""
+
+#~ msgid "Select the 'Owned by user' constraint"
+#~ msgstr "Välj begränsningen \"Ägs av användaren\""
+
+#~ msgid "Select the 'Owned by group' constraint"
+#~ msgstr "Välj begränsningen \"Ägs av gruppen\""
+
+#~ msgid "Select the 'Owner is unrecognized' constraint"
+#~ msgstr "Välj begränsningen \"Ägaren är okänd\""
+
+#~ msgid "Select the 'File is not named' constraint"
+#~ msgstr "Välj begränsningen \"Filen har namnet\""
+
+#~ msgid "Select the 'File matches regular expression' constraint"
+#~ msgstr "Välj begränsningen \"Filen matchar reguljärt uttryck\""
+
+#~ msgid "Select the 'Include other filesystems' constraint"
+#~ msgstr "Välj begränsningen \"inkludera andra filsystem\""
+
+#~ msgid "No files found %s"
+#~ msgstr "Inga filer hittades %s"
+
+#~ msgid "One file found %s"
+#~ msgstr "En fil hittades %s"
+
+#~ msgid "%d files found %s"
+#~ msgstr "%d filer hittades %s"
+
+#~ msgid "%s"
+#~ msgstr "%s"
+
+#~ msgid "(C) 1998 Free Software Foundation"
+#~ msgstr "© 1998 Free Software Foundation"
+
+#~ msgid "_Font"
+#~ msgstr "_Typsnitt"
+
+#~ msgid "Font"
+#~ msgstr "Typsnitt"
+
+#~ msgid "_Page"
+#~ msgstr "_Sida"
+
+#~ msgid "Page"
+#~ msgstr "Sida"
+
+#~ msgid "Default Server"
+#~ msgstr "Standardserver"
+
+#~ msgid "Default Port"
+#~ msgstr "Standardport"
+
+#~ msgid "File is named"
+#~ msgstr "Filen har namnet"
+
+#~ msgid "Open"
+#~ msgstr "Öppna"
+
+#~ msgid "Open Folder"
+#~ msgstr "Öppna mapp"
+
+#~ msgid ""
+#~ "This  program  is  part of  the  GNOME  project.Logview comes with "
+#~ "ABSOLUTELY NO WARRANTY. This is free software, and you are welcome to "
+#~ "redistribute it under the conditions of the GNU General Public Licence. "
+#~ "The log icon is a courtesy of Tuomas Kuosmanen (a.k.a tigert)."
+#~ msgstr ""
+#~ "Detta program är en del av GNOME-projektet. Logview kommer med INGEN SOM "
+#~ "HELST GARANTI. Detta är fri programvara, och du får gärna distribuera det "
+#~ "under villkoren i GNU General Public Licence. Loggikonen är gjord av "
+#~ "Tuomas Kuosmanen (också känd som tigert)."
+
+#~ msgid "Choose log to monitor:"
+#~ msgstr "Välj logg att övervaka:"
+
+#~ msgid "Log line detail for %s"
+#~ msgstr "Loggradsdetalj för %s"
+
+#~ msgid "Log files to open up on startup"
+#~ msgstr "Loggfiler att öppna vid uppstart"
+
+#~ msgid "del"
+#~ msgstr "ta bort"
+
+#~ msgid " %s: Character code %d"
+#~ msgstr " %s: Teckenkod %d"
+
+#~ msgid "Gnome Character Map"
+#~ msgstr "Gnome-teckenkarta"
+
+#~ msgid ""
+#~ "Client for MIT dictionary server.\n"
+#~ "Web: http://gdict.dhs.org/, http://www.psilord.com/code/"
+#~ msgstr ""
+#~ "Klient för MIT-ordboksserver.\n"
+#~ "Webb: http://gdict.dhs.org/, http://www.psilord.com/code/"
+
+# SUN CHANGED MESSAGE
+#~ msgid "De_fault"
+#~ msgstr "St_andard"
+
+#~ msgid "EBad block at block %lu"
+#~ msgstr "ETrasigt block vid block %lu"
+
+#~ msgid "DOS (fat)"
+#~ msgstr "DOS (fat)"
+
+#~ msgid "Format a Floppy"
+#~ msgstr "Formatera en diskett"
+
+#~ msgid "_Quick format"
+#~ msgstr "_Snabbformatera"
+
+#~ msgid "File name is"
+#~ msgstr "Filnamnet är"
+
+#~ msgid "File name is not"
+#~ msgstr "Filnamnet är inte"
+
+#~ msgid "Don't search mounted filesystems"
+#~ msgstr "Sök inte i monterade filsystem"
+
+#~ msgid "Process folder contents depth first"
+#~ msgstr "Behandla mappinnehållets djup först"
+
+#~ msgid "Invalid user or group"
+#~ msgstr "Ogiltig användare eller grupp"
+
+#~ msgid "Last time modified"
+#~ msgstr "Senast ändrad"
+
+#~ msgid "folder"
+#~ msgstr "mapp"
+
+#~ msgid "program"
+#~ msgstr "program"
+
+#~ msgid "symbolic link"
+#~ msgstr "symbolisk länk"
+
+#~ msgid ""
+#~ "Cannot perform the search.\n"
+#~ "The Bourne shell was not found\n"
+#~ "It is typically installed as /bin/sh or /usr/bin/sh."
+#~ msgstr ""
+#~ "Kan inte utföra sökningen.\n"
+#~ "Skalet Bourne Shell (bash) kunde inte hittas.\n"
+#~ "Normalt är det installerat som /bin/sh eller /usr/bin/sh."
+
+#~ msgid "Cannot perform the search. Please specify a search criteria."
+#~ msgstr "Kan inte utföra sökning. Ange ett sökkriterium."
+
+#~ msgid ""
+#~ "A search is already running.  Please wait for the search to complete or "
+#~ "cancel it."
+#~ msgstr ""
+#~ "En sökning pågår redan. Vänta på att den sökningen blir färdig, eller "
+#~ "avbryt den."
+
+#~ msgid "Start folder does not exist"
+#~ msgstr "Startmappen finns inte"
+
+#~ msgid ""
+#~ "Cannot show the search command line. Please specify a search criteria."
+#~ msgstr "Kan inte visa sökningskommandoraden. Ange ett sökkriterium."
+
+#~ msgid "Search Command Line"
+#~ msgstr "Sökningskommandorad"
+
+#~ msgid ""
+#~ "This is the command line that can be used to execute this search\n"
+#~ "from the console.\n"
+#~ "\n"
+#~ "C_ommand:"
+#~ msgstr ""
+#~ "Detta är kommandoraden som kan användas till att köra denna sökning från "
+#~ "konsollen.\n"
+#~ "\n"
+#~ "_Kommando:"
+
+#~ msgid "Command"
+#~ msgstr "Kommando"
+
+# SUN CHANGED MESSAGE
+#~ msgid "Command Line Entry"
+#~ msgstr "Kommandoradspost"
+
+# SUN CHANGED MESSAGE
+#
+# Sun vill ha "den här kommandoraden"
+# Jag vill ha "denna kommandorad"
+#
+# Sun vill ha "konsolen"
+# Jag vill ha "konsollen"
+#
+#~ msgid "Use this command line to execute the search from console"
+#~ msgstr "Använd denna kommandorad om du vill köra sökningen från konsollen"
+
+#~ msgid "No viewer available for this mime type."
+#~ msgstr "Ingen visare är tillgänglig för denna mime-typ."
+
+#~ msgid "Enabled"
+#~ msgstr "Aktiverad"
+
+# SUN NEW TRANSLATION
+#
+# Sun vill ha "Av/på"
+# Jag vill ha "av/på"
+#
+#~ msgid "Toggle On/Off to enable/disable the rule"
+#~ msgstr "Växla av/på om du vill aktivera eller inaktivera regeln"
+
+#~ msgid "Rules:"
+#~ msgstr "Regler"
+
+#~ msgid "A_dd Rule:"
+#~ msgstr "L_ägg till regel:"
+
+# SUN CHANGED MESSAGE
+#~ msgid "Click to Add a Rule"
+#~ msgstr "Klicka om du vill lägga till en regel"
+
+# SUN CHANGED MESSAGE
+#~ msgid "Click to Start the Search"
+#~ msgstr "Klicka om du vill starta sökningen"
+
+# SUN CHANGED MESSAGE
+#~ msgid "Click to Stop the Search"
+#~ msgstr "Klicka om du vill stoppa sökningen"
+
+#~ msgid "Simple"
+#~ msgstr "Enkel"
+
+#~ msgid "Advanced"
+#~ msgstr "Avancerad"
+
+#~ msgid "(C) 1998,2002 the Free Software Foundation"
+#~ msgstr "© 1998,2002 Free Software Foundation"
+
+#~ msgid "Frontend to the unix find/locate commands"
+#~ msgstr "Gränssnitt för unixkommandona find/locate"
+
+#~ msgid "Save Results"
+#~ msgstr "Spara resultat"
+
+#~ msgid "S_how Command..."
+#~ msgstr "_Visa kommando..."
+
+#~ msgid "Show the command used to perform the search"
+#~ msgstr "Visa det kommando som används för att utföra sökningen"
+
+#~ msgid "Save the search results"
+#~ msgstr "Spara sökresultaten"
+
+#~ msgid "Sear_ch"
+#~ msgstr "Sö_k"
+
+#~ msgid "Search Tool"
+#~ msgstr "Sökverktyg"
+
+#~ msgid ""
+#~ "This  program  is  part of  the  GNOME  project for Linux. Logview comes "
+#~ "with ABSOLUTELY NO WARRANTY. This is free software, and you are welcome "
+#~ "to redistribute it under the conditions of the GNU General Public "
+#~ "Licence. The log icon is a courtesy of Tuomas Kuosmanen (a.k.a tigert)."
+#~ msgstr ""
+#~ "Detta program är en del av GNOME-projektet för Linux. Logview kommer med "
+#~ "INGEN SOM HELST GARANTI. Detta är fri programvara, och du får gärna "
+#~ "vidaredistribuera det under villkoren i GNU General Public Licence. "
+#~ "Loggikonen är gjord av Tuomas Kuosmanen (också känd som tigert)."
+
+#~ msgid "fixed 12"
+#~ msgstr "fixed 12"
+
+#~ msgid "fixed Bold 12"
+#~ msgstr "fixed Bold 12"
+
+#~ msgid "fixed 10"
+#~ msgstr "fixed 10"
+
+#~ msgid "fixed Bold 8"
+#~ msgstr "fixed Bold 8"
+
+#~ msgid "Helvetica 14"
+#~ msgstr "Helvetica 14"
+
+#~ msgid "Helvetica Bold 14"
+#~ msgstr "Helvetica Bold 14"
+
+#~ msgid "Helvetica 12"
+#~ msgstr "Helvetica 12"
+
+#~ msgid "Helvetica Bold 12"
+#~ msgstr "Helvetica Bold 12"
+
+#~ msgid "Helvetica 10"
+#~ msgstr "Helvetica 10"
+
+#~ msgid "Helvetica Bold 10"
+#~ msgstr "Helvetica Bold 10"
+
+#~ msgid "Log:"
+#~ msgstr "Logg:"
+
+#~ msgid "Out of memory!\n"
+#~ msgstr "Slut på minne!\n"
+
+#~ msgid "Switch log"
+#~ msgstr "Byt logg"
+
+#~ msgid "About..."
+#~ msgstr "Om..."
+
+#~ msgid "Info about logview"
+#~ msgstr "Information om logview"
+
+#~ msgid "Filename: "
+#~ msgstr "Filnamn: "
+
+#~ msgid "Cannot load required fonts, cannot continue"
+#~ msgstr "Kan inte läsa in begärda typsnitt, kan inte fortsätta"
+
+#~ msgid "Add >>"
+#~ msgstr "Lägg till >>"
+
+#~ msgid "Remove <<"
+#~ msgstr "Ta bort <<"
+
+#~ msgid "Hide app"
+#~ msgstr "Dölj program"
+
+#~ msgid "hostname column width ( 0 to hide this column ): "
+#~ msgstr "kolumnbredd för värdnamnet (0 för att dölja denna kolumn): "
+
+#~ msgid "Columns"
+#~ msgstr "Kolumner"
+
+#~ msgid "Archive Generator"
+#~ msgstr "Arkivskapare"
+
+#~ msgid "Create compressed archives containing many files"
+#~ msgstr "Skapa komprimerade arkiv som innehåller många filer"
+
+#~ msgid ""
+#~ "Number of files: %d\n"
+#~ "Number of folders: %d"
+#~ msgstr ""
+#~ "Antal filer: %d\n"
+#~ "Antal mappar: %d"
+
+#~ msgid ""
+#~ "No files or folders, drop files or folders\n"
+#~ "above to add them to the archive"
+#~ msgstr ""
+#~ "Inga filer eller mappar. Släpp filer eller mappar\n"
+#~ "ovan för att lägga till dem i arkivet"
+
+#~ msgid "%s removed"
+#~ msgstr "%s togs bort"
+
+#~ msgid "Failed to create %s"
+#~ msgstr "Misslyckades med att skapa %s"
+
+#~ msgid "Archive.tar.gz"
+#~ msgstr "Arkiv.tar.gz"
+
+#~ msgid "GNOME Archive Generator"
+#~ msgstr "Arkivskapare för GNOME"
+
+#~ msgid "Drag files in to make archives"
+#~ msgstr "Dra in filer för att skapa arkiv"
+
+#~ msgid "All files selected"
+#~ msgstr "Alla filer är valda"
+
+#~ msgid "All files removed"
+#~ msgstr "Alla filer är borttagna"
+
+#~ msgid "No filename selected"
+#~ msgstr "Inget filnamn valt"
+
+#~ msgid "File exists, overwrite?"
+#~ msgstr "Filen finns redan, skriva över?"
+
+#~ msgid "%s created"
+#~ msgstr "%s skapades"
+
+#~ msgid "No items to archive"
+#~ msgstr "Inga objekt att arkivera"
+
+#~ msgid "%s added"
+#~ msgstr "%s lades till"
+
+#~ msgid "File does not exists"
+#~ msgstr "Filen finns inte"
+
+#~ msgid "_Add file or folder..."
+#~ msgstr "_Lägg till fil eller mapp..."
+
+#~ msgid "Add a file or folder to archive"
+#~ msgstr "Lägg till en fil eller mapp till arkivet"
+
+#~ msgid "_Create archive..."
+#~ msgstr "_Skapa arkiv..."
+
+#~ msgid "Create a new archive from the items"
+#~ msgstr "Skapa ett nytt arkiv utifrån objekten"
+
+#~ msgid "Remove the selected item"
+#~ msgstr "Ta bort det markerade objektet"
+
+#~ msgid "R_emove All"
+#~ msgstr "Ta _bort alla"
+
+#~ msgid "Drop files here to add them to the archive."
+#~ msgstr "Släpp filer här för att lägga till dem i arkivet."
+
+#~ msgid "_Create Archive"
+#~ msgstr "_Skapa arkiv"
+
+#~ msgid ""
+#~ "Drag this button to the destination where you want the archive to be "
+#~ "created or press it to pop up a file selection dialog."
+#~ msgstr ""
+#~ "Dra denna knapp till målet där du vill att arkivet ska skapas, eller "
+#~ "tryck på den för att få fram en dialog där du kan välja."
+
+#~ msgid "Cannot find proper icons anywhere!"
+#~ msgstr "Kan inte hitta lämpliga ikoner någonstans!"
+
+#~ msgid ""
+#~ "Cannot find the archive (tar) program!\n"
+#~ "This is the program used for creating archives."
+#~ msgstr ""
+#~ "Kan inte hitta arkiveringsprogrammet (tar)!\n"
+#~ "Detta program används för att skapa arkiv."
+
+#~ msgid "-adobe-helvetica-bold-r-normal-*-*-180-*-*-p-*-*-*,*-r-*"
+#~ msgstr "-adobe-helvetica-bold-r-normal-*-*-180-*-*-p-*-*-*,*-r-*"
+
+#~ msgid "Default database. ! indicates all databases"
+#~ msgstr "Standarddatabas. ! betyder alla databaser"
+
+#~ msgid "Default strategy"
+#~ msgstr "Standardstategi"
+
+#~ msgid "Format another floppy?"
+#~ msgstr "Formatera en diskett till?"
+
+#~ msgid "x^2"
+#~ msgstr "x²"
+
+#~ msgid "x^y"
+#~ msgstr "x^y"
+
+#~ msgid "Add..."
+#~ msgstr "Lägg till..."
+
+#~ msgid "Edit..."
+#~ msgstr "Redigera..."
+
+#~ msgid "description:"
+#~ msgstr "beskrivning:"
+
+#~ msgid "_Floppy Device:"
+#~ msgstr "Diskett_enhet:"
+
+#~ msgid "Dictionary Applet"
+#~ msgstr "Ordbokspanelprogram"
+
+#~ msgid "Press button to look up any highlighted text in a dictionary"
+#~ msgstr "Tryck på knappen för att slå upp den markerade texten i en ordbok"
+
+#~ msgid "GNOME System Log"
+#~ msgstr "GNOME-systemlogg"
+
+#~ msgid "Open log..."
+#~ msgstr "Öppna logg..."
+
+#~ msgid "Open log"
+#~ msgstr "Öppna logg"
+
+#~ msgid "Export log..."
+#~ msgstr "Exportera logg..."
+
+#~ msgid "Export log"
+#~ msgstr "Exportera logg"
+
+#~ msgid "Exit"
+#~ msgstr "Avsluta"
+
+#~ msgid "Exit program"
+#~ msgstr "Avsluta programmet"
+
+#~ msgid "Show log stats"
+#~ msgstr "Visa loggstatus"
+
+#~ msgid "Zoom"
+#~ msgstr "Zooma"
+
+#~ msgid "Show line info"
+#~ msgstr "Visa radinformation"
+
+#~ msgid "Select...               "
+#~ msgstr "Välj...                 "
+
+#~ msgid "Filter..                "
+#~ msgstr "Filtrera...             "
+
+#~ msgid "Filter log events"
+#~ msgstr "Filtrera logghändelser"
+
+#~ msgid "Cannot start the archive (tar) program"
+#~ msgstr "Kan inte starta arkiveringsprogrammet (tar)"
+
+#~ msgid "The GNOME Calculator"
+#~ msgstr "Gnome-miniräknaren"
+
+#~ msgid "Run in analog (slide rule) mode"
+#~ msgstr "Kör i analogt läge (räknesticka)"
+
+#~ msgid "Shift"
+#~ msgstr "Skift"
+
+#~ msgid "Store"
+#~ msgstr "Lagra"
+
+#~ msgid "Recall"
+#~ msgstr "Hämta"
+
+#~ msgid "Sum"
+#~ msgstr "Summera"
+
+#~ msgid "Exchange"
+#~ msgstr "Växla"
+
+#~ msgid ""
+#~ "The Gnome equalivant of Microsoft Windows' Character Map. Warning: might "
+#~ "contain bad English."
+#~ msgstr "Gnomes motsvarighet till Microsoft Windows teckenkarta."
+
+#~ msgid "-*-helvetica-medium-r-normal-*-12-*-*-*-p-*-*-*,*-r-*"
+#~ msgstr "-*-helvetica-medium-r-normal-*-12-*-*-*-p-*-*-*,*-r-*"
+
+#~ msgid "-*-helvetica-bold-r-normal-*-*-180-*-*-p-*-*-*,*-r-*"
+#~ msgstr "-*-helvetica-bold-r-normal-*-*-180-*-*-p-*-*-*,*-r-*"
+
+#~ msgid "_Browse Characters..."
+#~ msgstr "_Bläddra igenom tecken..."
+
+#~ msgid "_Text Toolbar"
+#~ msgstr "_Textverktygsrad"
+
+#~ msgid "View or hide the text toolbar"
+#~ msgstr "Visa eller dölj textverktygsraden"
+
+#~ msgid "_Statusbar"
+#~ msgstr "_Statusrad"
+
+#~ msgid "View or hide the statusbar"
+#~ msgstr "Visa eller dölj statusraden"
+
+#~ msgid "_Insert at end"
+#~ msgstr "_Infoga i slutet"
+
+#~ msgid "Insert every selected character at the end of the text entry"
+#~ msgstr "Infoga varje valt tecken i slutet på inmatningsrutan"
+
+#~ msgid "Set the buttons to be focusable or not"
+#~ msgstr "Ange om knapparna ska vara fokuserbara"
+
+#~ msgid "Lookup"
+#~ msgstr "Slå upp"
+
+#~ msgid "Spell"
+#~ msgstr "Stava"
+
+#~ msgid "_Look Up"
+#~ msgstr "_Slå upp"
+
+#~ msgid "Set _Server"
+#~ msgstr "Ställ in _server"
+
+#~ msgid "Set _Port"
+#~ msgstr "Ställ in _port"
+
+#~ msgid "Set the port number"
+#~ msgstr "Ställ in portnummer"
+
+#~ msgid "Spell checker"
+#~ msgstr "Stavningskontroll"
+
+#~ msgid "Don't search subdirectories"
+#~ msgstr "Sök inte i underkataloger"
+
+#~ msgid "Results"
+#~ msgstr "Resultat"
+
+#~ msgid "The Gnome Search Tool"
+#~ msgstr "Sökverktyget i Gnome"
+
+#~ msgid "Logview"
+#~ msgstr "Logview"
+
+#~ msgid "Date: "
+#~ msgstr "Datum: "
+
+#~ msgid "-b&h-lucidatypewriter-medium-r-normal-*-12-*-*-*-*-*-*-*"
+#~ msgstr "-b&h-lucidatypewriter-medium-r-normal-*-12-*-*-*-*-*-*-*"
+
+#~ msgid "-b&h-lucidatypewriter-bold-r-normal-*-12-*-*-*-*-*-*-*"
+#~ msgstr "-b&h-lucidatypewriter-bold-r-normal-*-12-*-*-*-*-*-*-*"
+
+#~ msgid "-b&h-lucidatypewriter-medium-r-normal-sans-10-*-*-*-*-*-*-*"
+#~ msgstr "-b&h-lucidatypewriter-medium-r-normal-sans-10-*-*-*-*-*-*-*"
+
+#~ msgid "-b&h-lucidatypewriter-bold-r-normal-sans-10-*-*-*-*-*-*-*"
+#~ msgstr "-b&h-lucidatypewriter-bold-r-normal-sans-10-*-*-*-*-*-*-*"
+
+#~ msgid "-adobe-helvetica-medium-r-normal-*-14-*-*-*-*-*-*-*"
+#~ msgstr "-adobe-helvetica-medium-r-normal-*-14-*-*-*-*-*-*-*"
+
+#~ msgid "-adobe-helvetica-bold-r-normal-*-14-*-*-*-*-*-*-*"
+#~ msgstr "-adobe-helvetica-bold-r-normal-*-14-*-*-*-*-*-*-*"
+
+#~ msgid "-adobe-helvetica-medium-r-normal-*-12-*-*-*-*-*-*-*"
+#~ msgstr "-adobe-helvetica-medium-r-normal-*-12-*-*-*-*-*-*-*"
+
+#~ msgid "-adobe-helvetica-bold-r-normal-*-12-*-*-*-*-*-*-*"
+#~ msgstr "-adobe-helvetica-bold-r-normal-*-12-*-*-*-*-*-*-*"
+
+#~ msgid "-adobe-helvetica-medium-r-normal-*-10-*-*-*-*-*-*-*"
+#~ msgstr "-adobe-helvetica-medium-r-normal-*-10-*-*-*-*-*-*-*"
+
+#~ msgid "-adobe-helvetica-bold-r-normal-*-10-*-*-*-*-*-*-*"
+#~ msgstr "-adobe-helvetica-bold-r-normal-*-10-*-*-*-*-*-*-*"
+
+#~ msgid "Floppy Density:"
+#~ msgstr "Diskettdensitet:"
+
+#~ msgid "The GNOME Archive Generator"
+#~ msgstr "Arkivskapare för GNOME"
+
+#~ msgid "Archive"
+#~ msgstr "Arkiv"
+
+#~ msgid "The server you specified could not be found."
+#~ msgstr "Servern som du angav kunde inte hittas."
+
+#~ msgid "The server could not be found on that port."
+#~ msgstr "Servern kunde inte hittas på den porten."
+
+#~ msgid "Show user preferences"
+#~ msgstr "Visa användarinställningar"
+
+#~ msgid "Utility"
+#~ msgstr "Verktyg"
+
+#~ msgid "_Action Toolbar"
+#~ msgstr "_Åtgärdsverktygsrad"
+
+#~ msgid "View or hide the action toolbar"
+#~ msgstr "Visa eller dölj åtgärdsverktygsraden"
+
+#~ msgid ""
+#~ "The server could not be contacted. \n"
+#~ "If you are not connected to the internet please do so."
+#~ msgstr ""
+#~ "Servern kunde inte kontaktas.\n"
+#~ "Om du inte är ansluten till Internet bör du ansluta dig."
+
+#~ msgid "Cut to Clipboard"
+#~ msgstr "Klipp ut till urklipp"
+
+#~ msgid "Copy to Clipboard"
+#~ msgstr "Kopiera till urklipp"
+
+#~ msgid "Paste Clipboard Contents"
+#~ msgstr "Klistra in innehållet i urklipp"
+
+#~ msgid "Settings"
+#~ msgstr "Inställningar"
+
+#~ msgid "Server to use, default search strategy, fonts"
+#~ msgstr "Servern som ska användas, sökstrategi, typsnitt"
+
+#~ msgid "(memory buffer)"
+#~ msgstr "(minnesbuffert)"
+
+#~ msgid "(memory buffer"
+#~ msgstr "(minnesbuffert"
+
+#~ msgid ""
+#~ "An error occured while loading the user interface\n"
+#~ "element %s%s from file %s.\n"
+#~ "Possibly the glade interface description was corrupted.\n"
+#~ "%s cannot continue and will exit now.\n"
+#~ "You should check your installation of %s or reinstall %s."
+#~ msgstr ""
+#~ "Ett fel uppstod vid inläsningen av\n"
+#~ "användargränssnittselementet %s%s från filen %s.\n"
+#~ "Glade-gränssnittsbeskrivningen är troligtvis trasig.\n"
+#~ "%s kan inte fortsätta och kommer att avsluta nu.\n"
+#~ "Du bör kontrollera din installation av %s eller\n"
+#~ "installera om %s."
+
+#~ msgid ""
+#~ "Glade file is on crack! Make sure the correct file is installed!\n"
+#~ "file: %s widget: %s"
+#~ msgstr ""
+#~ "Glade-filen är helt åt skogen! Försäkra dig om att rätt fil är "
+#~ "installerad!\n"
+#~ "fil: %s widget: %s"
+
+#~ msgid ""
+#~ "An error occured while loading the user interface\n"
+#~ "element %s%s from file %s.\n"
+#~ "CList type widget should have %d columns.\n"
+#~ "Possibly the glade interface description was corrupted.\n"
+#~ "%s cannot continue and will exit now.\n"
+#~ "You should check your installation of %s or reinstall %s."
+#~ msgstr ""
+#~ "Ett fel uppstod vid inläsningen av\n"
+#~ "användargränssnittselementet %s%s från filen %s.\n"
+#~ "CList-typwidgeten bör ha %d kolumner.\n"
+#~ "Glade-gränssnittsbeskrivningen är troligtvis trasig.\n"
+#~ "%s kan inte fortsätta och kommer att avsluta nu.\n"
+#~ "Du bör kontrollera din installation av %s eller\n"
+#~ "installera om %s."
+
+#~ msgid ""
+#~ "Glade file is on crack! Make sure the correct file is installed!\n"
+#~ "file: %s widget: %s expected clist columns: %d"
+#~ msgstr ""
+#~ "Glade-filen är helt åt skogen! Försäkra dig om att rätt fil är "
+#~ "installerad!\n"
+#~ "fil: %s widget: %s förväntade clist-kolumner: %d"
+
+#~ msgid ""
+#~ "An error occured while loading the user interface\n"
+#~ "from file %s.\n"
+#~ "Possibly the glade interface description was not found.\n"
+#~ "%s cannot continue and will exit now.\n"
+#~ "You should check your installation of %s or reinstall %s."
+#~ msgstr ""
+#~ "Ett fel uppstod vid inläsningen av\n"
+#~ "användargränssnittet från filen %s.\n"
+#~ "Glade-gränssnittsbeskrivningen kunde troligtvis inte\n"
+#~ "hittas.\n"
+#~ "%s kan inte fortsätta och kommer att avsluta nu.\n"
+#~ "Du bör kontrollera din installation av %s eller\n"
+#~ "installera om %s."
+
+#~ msgid "No interface could be loaded, BAD! (file: %s)"
+#~ msgstr "Inget gränssnitt kunde läsas in, ILLA! (fil: %s)"
+
+#~ msgid "Character Table's Font..."
+#~ msgstr "Teckentabellens typsnitt..."
+
+#~ msgid "Set the character table's font."
+#~ msgstr "Ange typsnitt för teckentabellen."
+
+#~ msgid "Insert character(s) by choosing character codes"
+#~ msgstr "Infoga tecken genom att välja teckenkoder"
+
+#~ msgid "Show Gnome Character Map's manual"
+#~ msgstr "Visa bruksanvisning för Gnome-teckenkarta"
+
+#~ msgid "Exit the program"
+#~ msgstr "Avsluta programmet"
+
+#~ msgid "no project selected"
+#~ msgstr "inget projekt valt"
+
+#~ msgid "00:00"
+#~ msgstr "00.00"
+
+#~ msgid ""
+#~ "Couldn't understand geometry (position and size)\n"
+#~ " specified on command line"
+#~ msgstr ""
+#~ "Förstod inte geometrin (position och storlek)\n"
+#~ " som angavs på kommandoraden"
+
+#~ msgid "Total"
+#~ msgstr "Totalt"
+
+#~ msgid "Total time spent on this project."
+#~ msgstr "Total tid spenderad på detta projekt."
+
+#~ msgid "Time spent under the current diary entry."
+#~ msgstr "Tid spenderad under den aktuella dagboksposten."
+
+#~ msgid "Time spent on this project today."
+#~ msgstr "Tid spenderad på detta projekt idag."
+
+#~ msgid "Week"
+#~ msgstr "Vecka"
+
+#~ msgid "Time spent on this project this week."
+#~ msgstr "Tid spenderad på detta projekt denna vecka."
+
+#~ msgid "Month"
+#~ msgstr "Månad"
+
+#~ msgid "Time spent on this project this month."
+#~ msgstr "Tid spenderad på detta projekt denna månad."
+
+#~ msgid "Year"
+#~ msgstr "År"
+
+#~ msgid "Time spent on this project this year."
+#~ msgstr "Tid spenderad på detta projekt detta år."
+
+#~ msgid "Title"
+#~ msgstr "Titel"
+
+#~ msgid "Project Title"
+#~ msgstr "Projekttitel"
+
+#~ msgid "Description"
+#~ msgstr "Beskrivning"
+
+#~ msgid "The current diary entry"
+#~ msgstr "Den aktuella dagboksposten"
+
+#~ msgid "Start"
+#~ msgstr "Starta"
+
+#~ msgid "Estimated Project Start Date"
+#~ msgstr "Uppskattat startdatum för projektet"
+
+#~ msgid "End"
+#~ msgstr "Slut"
+
+#~ msgid "Estimated Project Completion Date"
+#~ msgstr "Uppskattat färdigställningsdatum för projektet"
+
+#~ msgid "Due"
+#~ msgstr "Färdigt den"
+
+#~ msgid ""
+#~ "Due Date: the date by which the project absolutely must be completed by."
+#~ msgstr "Färdigtdatum: det datum då projektet absolut måste vara färdigt."
+
+#~ msgid "Sizing: How much work it will take to finish this project."
+#~ msgstr ""
+#~ "Projektstorlek: Hur mycket arbete det kommer att ta att färdigställa "
+#~ "detta projekt."
+
+#~ msgid "Done"
+#~ msgstr "Klart"
+
+#~ msgid ""
+#~ "Percent Complete: How much of this project has been finished till now."
+#~ msgstr ""
+#~ "Procent färdigt: Hur mycket av detta projekt som är färdigt just nu."
+
+#~ msgid "U"
+#~ msgstr "A"
+
+#~ msgid "Urgency: Does this project need to be done soon, done quickly?"
+#~ msgstr ""
+#~ "Angelägenhet: Måste detta projekt bli färdigt snart, och väldigt snabbt?"
+
+#~ msgid "Imp"
+#~ msgstr "Vikt"
+
+#~ msgid "Importance: How important is this project?"
+#~ msgstr "Viktighet: Hur viktigt är detta projekt?"
+
+#~ msgid "Status"
+#~ msgstr "Status"
+
+#~ msgid "The current status of this project."
+#~ msgstr "Den aktuella statusen för detta projekt."
+
+#~ msgid "Low"
+#~ msgstr "Låg"
+
+#~ msgid "Med"
+#~ msgstr "Mellan"
+
+#~ msgid "High"
+#~ msgstr "Hög"
+
+#~ msgid "Not Started"
+#~ msgstr "Inte påbörjad"
+
+#~ msgid "In Progress"
+#~ msgstr "Pågår"
+
+#~ msgid "On Hold"
+#~ msgstr "Vilande"
+
+#~ msgid "Cancelled"
+#~ msgstr "Avbrutet"
+
+#~ msgid "Completed"
+#~ msgstr "Färdigställd"
+
+#~ msgid "No Error"
+#~ msgstr "Inget fel"
+
+#~ msgid ""
+#~ "Cannot open the project data file\n"
+#~ "\t%s\n"
+#~ msgstr ""
+#~ "Kan inte öppna projektdatafilen\n"
+#~ "\t%s\n"
+
+#~ msgid ""
+#~ "Cannot write the project data file\n"
+#~ "\t%s\n"
+#~ msgstr ""
+#~ "Kan inte skriva projektdatafilen\n"
+#~ "\t%s\n"
+
+#~ msgid ""
+#~ "The file\n"
+#~ "\t%s\n"
+#~ "doesn't seem to be a GTT project data file\n"
+#~ msgstr ""
+#~ "Filen\n"
+#~ "\t%s\n"
+#~ "verkar inte vara en GTT-projektdatafil\n"
+
+#~ msgid ""
+#~ "The file\n"
+#~ "\t%s\n"
+#~ "seems to be corrupt\n"
+#~ msgstr ""
+#~ "Filen\n"
+#~ "\t%s\n"
+#~ "verkar vara trasig\n"
+
+#~ msgid ""
+#~ "An unknown token was found during the parsing of\n"
+#~ "\t%s\n"
+#~ msgstr ""
+#~ "Ett okänt element hittades vid tolkningen av\n"
+#~ "\t%s\n"
+
+#~ msgid ""
+#~ "An unknown value was found during the parsing of\n"
+#~ "\t%s\n"
+#~ msgstr ""
+#~ "Ett okänt värde hittades vid tolkningen av\n"
+#~ "\t%s\n"
+
+#~ msgid ""
+#~ "Cannot write the config file\n"
+#~ "\t%s\n"
+#~ msgstr ""
+#~ "Kan inte skriva konfigurationsfile\n"
+#~ "\t%s\n"
+
+#~ msgid "project %t started"
+#~ msgstr "projektet %t startade"
+
+#~ msgid "stopped project %t"
+#~ msgstr "stoppade projektet %t"
+
+#~ msgid "%d:%02d:%02d"
+#~ msgstr "%d.%02d.%02d"
+
+#~ msgid "Stop"
+#~ msgstr "Stopp"
+
+#~ msgid "Elapsed"
+#~ msgstr "Förlupen"
+
+#~ msgid "(empty)"
+#~ msgstr "(tom)"
+
+#~ msgid "Notes"
+#~ msgstr "Anteckningar"
+
+#~ msgid "Task Time"
+#~ msgstr "Uppgiftstid"
+
+#~ msgid "Bill Status"
+#~ msgstr "Debiteringsstatus"
+
+#~ msgid "Billable"
+#~ msgstr "Debiterbart"
+
+#~ msgid "Bill Rate"
+#~ msgstr "Debiteringsavgift"
+
+#~ msgid "Value"
+#~ msgstr "Värde"
+
+#~ msgid "Billable Value"
+#~ msgstr "Debiterbart värde"
+
+#~ msgid "No Default Value"
+#~ msgstr "Inget standardvärde"
+
+#~ msgid "Start Time Fuzziness"
+#~ msgstr "Starttidsosäkerhet"
+
+#~ msgid "Bill"
+#~ msgstr "Räkning"
+
+#~ msgid "Paid"
+#~ msgstr "Betalat"
+
+#~ msgid "Not Billable"
+#~ msgstr "Inte debiterbart"
+
+#~ msgid "No Charge"
+#~ msgstr "Ingen avgift"
+
+#~ msgid "Regular"
+#~ msgstr "Vanlig"
+
+#~ msgid "Overtime"
+#~ msgstr "Övertid"
+
+#~ msgid "Double Overtime"
+#~ msgstr "Kvalificerad övertid"
+
+#~ msgid "Flat Fee"
+#~ msgstr "Fast avgift"
+
+#~ msgid "Error - Unknown"
+#~ msgstr "Fel - Okänt"
+
+#~ msgid "unknown token: >>>>"
+#~ msgstr "okänd teckensekvens: >>>>"
+
+#~ msgid "Error 404 Not Found"
+#~ msgstr "Fel 404 Inte hittad"
+
+#~ msgid "The file %s was not found."
+#~ msgstr "Filen %s hittades inte."
+
+#~ msgid "(null)"
+#~ msgstr "(null)"
+
+#~ msgid "Unkown Error"
+#~ msgstr "Okänt fel"
+
+#~ msgid ""
+#~ "Unable to open the file %s\n"
+#~ "%s"
+#~ msgstr ""
+#~ "Kunde inte öppna filen %s\n"
+#~ "%s"
+
+#~ msgid "New Diary Entry"
+#~ msgstr "Ny dagbokspost"
+
+#~ msgid "Save HTML To File"
+#~ msgstr "Spara HTML till fil"
+
+#~ msgid "Cannot open logfile %s for append"
+#~ msgstr "Kan inte öppna loggfilen %s för tillägg"
+
+#~ msgid "no description"
+#~ msgstr "ingen beskrivning"
+
+#~ msgid "program started"
+#~ msgstr "programmet startades"
+
+#~ msgid "program exited"
+#~ msgstr "programmet avslutades"
+
+#~ msgid ""
+#~ "There seems to be another GTimeTracker running.\n"
+#~ "Press OK to start GTimeTracker anyway, or press Cancel to quit."
+#~ msgstr ""
+#~ "Du verkar redan köra en GTimeTracker.\n"
+#~ "Klicka på OK för att starta ändå eller tryck Avbryt för att hoppa ur."
+
+#~ msgid "Cannot create pid-file!"
+#~ msgstr "Kan inte skapa pid-fil!"
+
+#~ msgid "Error"
+#~ msgstr "Fel"
+
+#~ msgid "Shall I setup a new configuration?"
+#~ msgstr "Ska jag ställa in en ny konfiguration?"
+
+#~ msgid "Specify geometry"
+#~ msgstr "Ange geometri"
+
+#~ msgid "GEOMETRY"
+#~ msgstr "GEOMETRI"
+
+#~ msgid "Select a project on startup"
+#~ msgstr "Välj ett projekt vid uppstart"
+
+#~ msgid "PROJECT"
+#~ msgstr "PROJEKT"
+
+#~ msgid "Warning"
+#~ msgstr "Varning"
+
+#~ msgid ""
+#~ "GTimeTracker is a combination stop-watch, diary, consultant billing "
+#~ "system and project manager.  You can measure the amount of time you spend "
+#~ "on a task, associate a memo with it, set a billing rate, print an "
+#~ "invoice, as well as track that status of other projects."
+#~ msgstr ""
+#~ "GTimeTracker är ett kombinerat stoppur, dagbok, konsultdebiteringssystem "
+#~ "och projekthanterare. Du kan mäta mängden tid du spenderar på en uppgift, "
+#~ "associera en minnesanteckning med den, ställa in en debiteringstaxa, "
+#~ "skriva ut en räkning, och även spåra statusen på andra projekt."
+
+#~ msgid "New Project..."
+#~ msgstr "Nytt projekt..."
+
+#~ msgid "Reload Configuration File"
+#~ msgstr "Läs om konfigurationsfilen"
+
+#~ msgid "Do you really want to reload the configuration file?"
+#~ msgstr "Vill du verkligen läsa om konfigurationsfilen?"
+
+#~ msgid "File cannot be written"
+#~ msgstr "Filen kan inte skrivas"
+
+#~ msgid "Export Current State"
+#~ msgstr "Exportera aktuellt tillstånd"
+
+#~ msgid "_New Project..."
+#~ msgstr "_Nytt projekt..."
+
+#~ msgid "_Reload Configuration File"
+#~ msgstr "Läs _om konfigurationsfilen"
+
+#~ msgid "_Save Configuration File"
+#~ msgstr "_Spara konfigurationsfilen"
+
+#~ msgid "_Export Current State"
+#~ msgstr "_Exportera aktuellt tillstånd"
+
+#~ msgid "Clear _Daily Counter"
+#~ msgstr "Töm _dagliga räknaren"
+
+#~ msgid "Zero out todays timer by deleting todays time logs"
+#~ msgstr "Nollställ dagens klocka genom att ta bort tidsloggarna för idag"
+
+#~ msgid "_Journal..."
+#~ msgstr "_Dagbok..."
+
+#~ msgid "Show the timesheet journal for this project"
+#~ msgstr "Visa tidsdagbok för detta projekt"
+
+#~ msgid "New Diary _Entry"
+#~ msgstr "Ny dagboks_post"
+
+#~ msgid "Change the current task for this project"
+#~ msgstr "Ändra aktuell uppgift för detta projekt"
+
+#~ msgid "_All Journal..."
+#~ msgstr "_Komplett dagbok..."
+
+#~ msgid "Show the verbose timesheet journal for this project"
+#~ msgstr "Visa den utförliga tidsdagboken för detta projekt"
+
+#~ msgid "_Invoice..."
+#~ msgstr "R_äkning..."
+
+#~ msgid "Show a sample invoice for this project"
+#~ msgstr "Visa en exempelräkning för detta projekt"
+
+#~ msgid "_Primer..."
+#~ msgstr "_Förstagångshandbok..."
+
+#~ msgid "Show a sample introductory primer for designing custom reports"
+#~ msgstr "Visa en introduktionshandbok för skapande av anpassade rapporter"
+
+#~ msgid "_New Report..."
+#~ msgstr "_Ny rapport..."
+
+#~ msgid "Define a path to a new GTT phtml report file"
+#~ msgstr "Ange en sökväg till en ny GTT phtml-rapportfil"
+
+#~ msgid "St_art"
+#~ msgstr "St_arta"
+
+#~ msgid "Start the timer running"
+#~ msgstr "Starta klockan"
+
+#~ msgid "Sto_p"
+#~ msgstr "Sto_ppa"
+
+#~ msgid "_Timer Running"
+#~ msgstr "_Klocka aktiverad"
+
+#~ msgid "_Reports"
+#~ msgstr "_Rapporter"
+
+#~ msgid "_Timer"
+#~ msgstr "_Klocka"
+
+#~ msgid "Reports"
+#~ msgstr "Rapporter"
+
+#~ msgid "Reports/<Separator>"
+#~ msgstr "Rapporter/<Avskiljare>"
+
+#~ msgid "Old GTT Tasks"
+#~ msgstr "Gammal GTT-uppgift"
+
+#~ msgid "empty"
+#~ msgstr "tom"
+
+#~ msgid ""
+#~ "The keyboard and mouse have been idle\n"
+#~ "for %d minutes.  The currently running\n"
+#~ "project (%s - %s)\n"
+#~ "has been stopped.\n"
+#~ "Do you want to restart it?"
+#~ msgstr ""
+#~ "Tangentbordet och musen har inte använts\n"
+#~ "på %d minuter. Det pågående projektet\n"
+#~ "(%s - %s) har stoppats.\n"
+#~ "Vill du starta om det?"
+
+#~ msgid "System Idle"
+#~ msgstr "Systemet oanvänt"
+
+#~ msgid "Create a New Project..."
+#~ msgstr "Skapa ett nytt projekt..."
+
+#~ msgid "Save Configuration File"
+#~ msgstr "Spara konfigurationsfil"
+
+#~ msgid "Cut Selected Project"
+#~ msgstr "Klipp ut markerat projekt"
+
+#~ msgid "Paste Project"
+#~ msgstr "Klistra in projekt"
+
+#~ msgid "Journal"
+#~ msgstr "Dagbok"
+
+#~ msgid "View and Edit Timestamp Logs"
+#~ msgstr "Visa och redigera tidsstämplingsloggar"
+
+#~ msgid "Edit Project Properties..."
+#~ msgstr "Redigera projektegenskaper..."
+
+#~ msgid "Timer"
+#~ msgstr "Klocka"
+
+#~ msgid "Start/Stop Timer"
+#~ msgstr "Starta/stoppa klocka"
+
+#~ msgid "View Calendar"
+#~ msgstr "Visa kalender"
+
+#~ msgid "User's Guide and Manual"
+#~ msgstr "Användarguide och -manual"
+
+#~ msgid "Quit Gnome TimeTracker"
+#~ msgstr "Avsluta Gnome TimeTracker"
+
+#~ msgid "gfloppy"
+#~ msgstr "Diskettformaterare"
+
+#~ msgid "SysLog tool"
+#~ msgstr "Systemloggsverktyg"
+
+#~ msgid "System log monitor"
+#~ msgstr "Systemloggsövervakare"
+
+#~ msgid "File owner"
+#~ msgstr "Filägare"
+
+#~ msgid "Empty file"
+#~ msgstr "Tom fil"
+
+#~ msgid "Filenames except"
+#~ msgstr "Filnamn förutom"
+
+#~ msgid "Simple substring search"
+#~ msgstr "Enkel delsträngssökning"
+
+#~ msgid "grep options found in find list bad bad!"
+#~ msgstr "grep-alternativ hittade i söklistan, fy fy!"
+
+#~ msgid "non-grep option found in grep list, bad bad!"
+#~ msgstr "icke-grep-alternativ hittat i grep-listan, fy fy!"
+
+#~ msgid "Search already running on another page"
+#~ msgstr "Sökning är redan igång på en annan sida"
+
+#~ msgid "Enable"
+#~ msgstr "Slå på"
+
+#~ msgid "Nothing to locate"
+#~ msgstr "Inget att hitta"
+
+#~ msgid ""
+#~ "This is an interface to locate.  If you type in a simple string it\n"
+#~ "will be matched as a subset of the full path, and if you type\n"
+#~ "in a string with wildcards, it will have to match the full path."
+#~ msgstr ""
+#~ "Det här är ett gränssnitt till locate. Om du skriver in en enkel\n"
+#~ "sträng måste den utgöra en delsträng av hela sökvägen, och om du\n"
+#~ "skriver in en sträng med jokertecken ska den stämma med hela sökvägen."
+
+#~ msgid "Locate file: "
+#~ msgstr "Hitta fil: "
+
+#~ msgid "Full find (find)"
+#~ msgstr "Fullständig sökning (find)"
+
+#~ msgid "Quick find (locate)"
+#~ msgstr "Snabbsökning (locate)"
+
+#~ msgid "Gnome Search Tool"
+#~ msgstr "Gnome-sökverktyg"
+
+#~ msgid "Command mangled"
+#~ msgstr "Felaktigt kommando"
+
+#~ msgid "calculator-font.png"
+#~ msgstr "calculator-font.png"
+
+#~ msgid ""
+#~ "Couldn't start the dictionary; most likely, http://www.dict.org could not "
+#~ "be contacted."
+#~ msgstr ""
+#~ "Kunde inte starta ordboken. Troligtvis kunde inte http://www.dict.org "
+#~ "kontaktas."
+
+#~ msgid "Cannot create applet!\n"
+#~ msgstr "Kan inte skapa panelprogram!\n"
+
+#~ msgid "Spell Check..."
+#~ msgstr "Stavningskontroll..."
+
+#~ msgid "Display handle bar"
+#~ msgstr "Visa handtagsrad"
+
+#~ msgid ""
+#~ "You have to restart GDict for these\n"
+#~ "settings to become active."
+#~ msgstr ""
+#~ "Du måste starta om GDict för att dessa\n"
+#~ "inställningar ska aktiveras."
+
+#~ msgid "Applet"
+#~ msgstr "Panelprogram"
+
+#~ msgid "1 Hour"
+#~ msgstr "1 timme"
+
+#~ msgid "10 Min"
+#~ msgstr "10 min"
+
+#~ msgid "15 Min"
+#~ msgstr "15 min"
+
+#~ msgid "2 Hours"
+#~ msgstr "2 timmar"
+
+#~ msgid "20 Min"
+#~ msgstr "20 min"
+
+#~ msgid "3 Hours"
+#~ msgstr "3 timmar"
+
+#~ msgid "30 Min"
+#~ msgstr "30 min"
+
+#~ msgid "5 Min"
+#~ msgstr "5 min"
+
+#~ msgid "Exact Time"
+#~ msgstr "Exakt tid"
+
+#~ msgid "Set how Uncertain the Start Time Is"
+#~ msgstr "Ange hur osäker starttiden är"
+
+#~ msgid "Start Fuzz"
+#~ msgstr "Startosäkerhet"
+
+#~ msgid "Add a new time interval."
+#~ msgstr "Lägg till ett nytt tidsintervall."
+
+#~ msgid "Delete Interval"
+#~ msgstr "Ta bort intervall"
+
+#~ msgid "Delete This Interval"
+#~ msgstr "Ta bort detta intervall"
+
+#~ msgid "Edit Interval"
+#~ msgstr "Redigera intervall"
+
+#~ msgid "Edit the Start & Stop Times"
+#~ msgstr "Redigera start- och stopptiderna"
+
+#~ msgid "Insert Diary Entry"
+#~ msgstr "Infoga dagbokspost"
+
+#~ msgid "Insert a new diary entry above this time interval."
+#~ msgstr "Infoga en ny dagbokspost ovanför detta tidsintervall."
+
+#~ msgid "Merge Down"
+#~ msgstr "Slå samman nedåt"
+
+#~ msgid "Merge Into Interval Above"
+#~ msgstr "Slå samman i intervallet ovan"
+
+#~ msgid "Merge Into Interval Below"
+#~ msgstr "Slå samman i intervallet nedan"
+
+#~ msgid "Merge Up"
+#~ msgstr "Slå samman uppåt"
+
+#~ msgid "New Interval"
+#~ msgstr "Nytt intervall"
+
+#~ msgid "Paste Diary Entry"
+#~ msgstr "Klistra in dagbokspost"
+
+#~ msgid "Paste a previously cut diary entry."
+#~ msgstr "Klistra in en tidigare urklippt dagbokspost."
+
+#~ msgid "New File"
+#~ msgstr "Ny fil"
+
+#~ msgid "Refresh"
+#~ msgstr "Uppdatera"
+
+#~ msgid "Save File"
+#~ msgstr "Spara fil"
+
+#~ msgid "Information"
+#~ msgstr "Information"
+
+#~ msgid ""
+#~ "This function is not yet implemented!\n"
+#~ "Coming Soon, I hope!"
+#~ msgstr ""
+#~ "Denna funktion är ännu inte implementerad!\n"
+#~ "Kommer snart, hoppas jag!"
+
+#~ msgid "Display"
+#~ msgstr "Utseende"
+
+#~ msgid "Enter a shell command to be executed when no projects are active."
+#~ msgstr "Ange ett skalkommando att köra då inga projekt är aktiva."
+
+#~ msgid "Enter a shell command to be executed whenever projects are switched."
+#~ msgstr "Ange ett skalkommando att köra då projekt byts."
+
+#~ msgid "Entry Stop:"
+#~ msgstr "Poststopp:"
+
+#~ msgid ""
+#~ "Entry that will be logged when a project starts. Use %t for the project "
+#~ "title, %d for the description, etc. See the manual for more options."
+#~ msgstr ""
+#~ "Post som kommer att loggas då ett projekt startas. Använd %t för "
+#~ "projekttiteln, %d för beskrivningen, osv. Se manualen för fler alternativ."
+
+#~ msgid ""
+#~ "Entry that will be logged when the project stops.  Use %t for the porject "
+#~ "title, %d for the project description, etc. See the manual for more "
+#~ "options."
+#~ msgstr ""
+#~ "Post som kommer att loggas då projektet stoppas. Använd %t för "
+#~ "projekttiteln, %d för projektbeskrivningen, osv. Se manualen för fler "
+#~ "alternativ."
+
+#~ msgid "Fields"
+#~ msgstr "Fält"
+
+#~ msgid "Idle Seconds:"
+#~ msgstr "Tomgångssekunder:"
+
+#~ msgid "Inactivity Timeout"
+#~ msgstr "Inaktivitetstimeout"
+
+#~ msgid "Logfile"
+#~ msgstr "Loggfil"
+
+#~ msgid "Min Recorded:"
+#~ msgstr "Minst inspelad:"
+
+#~ msgid "No Project Command:"
+#~ msgstr "Inget projektkommando:"
+
+#~ msgid "Project List Display"
+#~ msgstr "Projektlistevisning"
+
+#~ msgid "Shell"
+#~ msgstr "Skal"
+
+#~ msgid "Shell Commands"
+#~ msgstr "Skalkommandon"
+
+#~ msgid "Show Current Diary Entry"
+#~ msgstr "Visa aktuell dagbokspost"
+
+#~ msgid "Show Estimated Effort"
+#~ msgstr "Visa uppskattad tidsåtgång"
+
+#~ msgid "Show Percent Complete"
+#~ msgstr "Visa procent färdigt"
+
+#~ msgid "Show Planned Project End Date"
+#~ msgstr "Visa planerat slutdatum för projekt"
+
+#~ msgid "Show Planned Project Start Date"
+#~ msgstr "Visa planerat startdatum för projekt"
+
+#~ msgid "Show Project Description"
+#~ msgstr "Visa projektbeskrivning:"
+
+#~ msgid "Show Project Due Date"
+#~ msgstr "Visa färdigdatum"
+
+#~ msgid "Show Project Importance"
+#~ msgstr "Visa projektviktighet"
+
+#~ msgid "Show Project Status"
+#~ msgstr "Visa projektstatus"
+
+#~ msgid "Show Project Urgency"
+#~ msgstr "Visa projektangelägenhet"
+
+#~ msgid "Show Seconds"
+#~ msgstr "Visa sekunder"
+
+#~ msgid "Show Status Bar"
+#~ msgstr "Visa statusrad"
+
+#~ msgid "Show Sub-Projects"
+#~ msgstr "Visa underprojekt"
+
+#~ msgid "Show Table Header"
+#~ msgstr "Visa tabellrubriker"
+
+#~ msgid "Show Time For The Current Diary Entry"
+#~ msgstr "Visa tid för den aktuella dagboksposten"
+
+#~ msgid "Show Time This Month"
+#~ msgstr "Visa tid denna månad"
+
+#~ msgid "Show Time This Week"
+#~ msgstr "Visa tid denna vecka"
+
+#~ msgid "Show Time This Year"
+#~ msgstr "Visa tid detta år"
+
+#~ msgid "Show Time Today"
+#~ msgstr "Visa tid idag"
+
+#~ msgid "Show Toolbar Icons"
+#~ msgstr "Visa knappradsikoner"
+
+#~ msgid "Show Toolbar Texts"
+#~ msgstr "Visa knappradstexter"
+
+#~ msgid "Show Tooltips"
+#~ msgstr "Visa hjälpbubblor"
+
+#~ msgid "Show Total Time Ever"
+#~ msgstr "Visa total tid"
+
+#~ msgid "Show `Cut', `Copy', `Paste'"
+#~ msgstr "Visa \"Klipp ut\", \"Kopiera\", \"Klistra in\""
+
+#~ msgid "Show `Help'"
+#~ msgstr "Visa \"Hjälp\""
+
+#~ msgid "Show `Journal'"
+#~ msgstr "Visa \"Dagbok\""
+
+#~ msgid "Show `New'"
+#~ msgstr "Visa \"Ny\""
+
+#~ msgid "Show `Preferences'"
+#~ msgstr "Visa \"Inställningar\""
+
+#~ msgid "Show `Quit'"
+#~ msgstr "Visa \"Avsluta\""
+
+#~ msgid "Show `Save', `Reload'"
+#~ msgstr "Visa \"Spara\", \"Läs om\""
+
+#~ msgid "Show `Timer'"
+#~ msgstr "Visa \"Klocka\""
+
+#~ msgid ""
+#~ "Show the 'szing', that is, the estimated amount of work that it will take "
+#~ "to perform this project."
+#~ msgstr ""
+#~ "Visa \"storleken\", dvs den uppskattade mängden arbete som det kommer att "
+#~ "ta att slutföra detta projekt."
+
+#~ msgid "Switch Project Command:"
+#~ msgstr "Byt projektkommando:"
+
+#~ msgid ""
+#~ "Switches between projects that happen faster than this will not be logged "
+#~ "(enter the number of seconds)"
+#~ msgstr ""
+#~ "Byten mellan projekt som sker snabbare än detta kommer inte att loggas "
+#~ "(ange antalet sekunder)"
+
+#~ msgid ""
+#~ "The current active project will be made inactive after there has been no "
+#~ "keyboard/mouse activity after this number of seconds.  Set to -1 to "
+#~ "disable."
+#~ msgstr ""
+#~ "Det för tillfället aktiva projektet kommer att göras inaktivt efter det "
+#~ "att det inte har varit någon tangentbords-/musaktivitet efter detta antal "
+#~ "sekunder. Ställ till -1 för att inaktivera."
+
+#~ msgid "Toolbar"
+#~ msgstr "Knapprad"
+
+#~ msgid "Toolbar Segments"
+#~ msgstr "Knappradsdelar"
+
+#~ msgid "View Project Fields"
+#~ msgstr "Visa projektfält"
+
+#~ msgid "            "
+#~ msgstr "            "
+
+#~ msgid "                        "
+#~ msgstr "                        "
+
+#~ msgid "% Complete"
+#~ msgstr "% färdigt"
+
+#~ msgid "A title to assign to this project"
+#~ msgstr "En titel att tilldela detta projekt"
+
+#~ msgid "Auto-merge Gap:"
+#~ msgstr "Avstånd för automatisk sammanslagning:"
+
+#~ msgid "Auto-merge Interval:"
+#~ msgstr "Intervall för automatisk sammanslagning:"
+
+#~ msgid ""
+#~ "Does this item need immediate attention? Note that some urgent tasks "
+#~ "might not be important.  For example, Bill may want you to answer his "
+#~ "email today, but you may have better things to do today."
+#~ msgstr ""
+#~ "Kräver detta objekt omedelbar uppmärksamhet? Observera att en del "
+#~ "angelägna uppgifter inte behöver vara viktiga. Nisse vill kanske att du "
+#~ "svarar på hans brev idag, men det finns viktigare saker att göra idag."
+
+#~ msgid "Double-Overtime Rate:"
+#~ msgstr "Avgift för kvalificerad övertid:"
+
+#~ msgid "Due Date:"
+#~ msgstr "Färdigdatum:"
+
+#~ msgid "Flat Fee:"
+#~ msgstr "Fast avgift:"
+
+#~ msgid "Hours to Finish:"
+#~ msgstr "Timmar att färdigställa:"
+
+#~ msgid ""
+#~ "How important is it to perform this task?  Not everything important is "
+#~ "urgent.  For example, it is important to file a tax return every year, "
+#~ "but you have a lot of time to get ready to do this."
+#~ msgstr ""
+#~ "Hur viktigt är det att denna uppgift utförs? Inte allt som är viktigt är "
+#~ "brådskande. Det är till exempel viktigt att deklarera varje år, men det "
+#~ "finns gott om tid att göra detta."
+
+#~ msgid ""
+#~ "If the gap between intervals is smaller than this, the intervals will be "
+#~ "merged together."
+#~ msgstr ""
+#~ "Om avståndet mellan intervallen är mindre än detta kommer intervallen att "
+#~ "slås samman."
+
+#~ msgid ""
+#~ "If this project is billed for one price no matter how long it takes, "
+#~ "enter the fee here."
+#~ msgstr ""
+#~ "Om detta projekt kommer att kosta en viss avgift oavsett hur lång tid det "
+#~ "tar kan du ange avgiften här."
+
+#~ msgid "Importance:"
+#~ msgstr "Viktighet:"
+
+#~ msgid ""
+#~ "Internal notes about the project that will not be printed on an invoice."
+#~ msgstr ""
+#~ "Interna anteckningar om projektet som inte kommer att skrivas på en "
+#~ "räkning."
+
+#~ msgid "Intervals smaller than this will be discarded"
+#~ msgstr "Intervall mindre än detta kommer att ignoreras"
+
+#~ msgid "Medium"
+#~ msgstr "Mellan"
+
+#~ msgid "Minimum Interval: "
+#~ msgstr "Minimumintervall: "
+
+#~ msgid "Not Set"
+#~ msgstr "Inte angiven"
+
+#~ msgid "Notes:"
+#~ msgstr "Anteckningar:"
+
+#~ msgid "Overtime Rate:"
+#~ msgstr "Övertidsavgift:"
+
+#~ msgid "Planned Finish:"
+#~ msgstr "Planerat slut:"
+
+#~ msgid "Planned Start:"
+#~ msgstr "Planerad start:"
+
+#~ msgid "Planning"
+#~ msgstr "Planering"
+
+#~ msgid "Project"
+#~ msgstr "Projekt"
+
+#~ msgid "Project Description:"
+#~ msgstr "Projektbeskrivning:"
+
+#~ msgid "Project Title:"
+#~ msgstr "Projekttitel:"
+
+#~ msgid "Rates"
+#~ msgstr "Avgifter"
+
+#~ msgid "Regular Rate:"
+#~ msgstr "Vanlig avgift:"
+
+#~ msgid "Status:"
+#~ msgstr "Status:"
+
+#~ msgid "The dollars per hour charged for overtime work on this project."
+#~ msgstr "Kronor per timme som tas för övertidsarbete på detta projekt."
+
+#~ msgid "The dollars per hour normally charged for this project."
+#~ msgstr "Kronor per timme som normalt tas för detta projekt."
+
+#~ msgid "The over-overtime rate (overtime on Sundays, etc.)"
+#~ msgstr "Övertidsavgiften (övertid på söndagar osv)"
+
+#~ msgid "Time below which an interval is merged with its neighbors"
+#~ msgstr "Tid under vilken ett intervall slås samman med dess grannar"
+
+#~ msgid "Urgency:"
+#~ msgstr "Angelägenhet"
+
+#~ msgid "What is the status of this project?"
+#~ msgstr "Vad är statusen på detta projekt?"
+
+#~ msgid "a short description that will be printed on the invoice."
+#~ msgstr "en kort beskrivning som kommer att skrivas ut på räkningen."
+
+#~ msgid "seconds"
+#~ msgstr "sekunder"
+
+#~ msgid "Add a new time interval"
+#~ msgstr "Lägg till ett nytt tidsintervall"
+
+#~ msgid "Cut Entry & _Times"
+#~ msgstr "Klipp ut post och _tider"
+
+#~ msgid "Delete the diary entry only, keep the time intervals"
+#~ msgstr "Ta bort endast dagboksposten, behåll tidsintervallen"
+
+#~ msgid "Delete the diary entry, and the time intervals below it."
+#~ msgstr "Ta bort dagboksposten och tidsintervallen nedanför."
+
+#~ msgid "Edit the diary entry and other task properties."
+#~ msgstr "Redigera dagboksposten och andra uppgiftsegenskaper."
+
+#~ msgid "Insert a new diary entry above this one."
+#~ msgstr "Infoga en ny dagbokspost ovanför denna."
+
+#~ msgid "New Time Interval"
+#~ msgstr "Nytt tidsintervall"
+
+#~ msgid "_Cut Diary Entry"
+#~ msgstr "Klipp _ut dagbokspost"
+
+#~ msgid "_Edit Diary Entry"
+#~ msgstr "_Redigera dagbokspost"
+
+#~ msgid "_New Diary Entry"
+#~ msgstr "_Ny dagbokspost"
+
+#~ msgid "_Paste Diary Entry"
+#~ msgstr "Klistra _in dagbokspost"
+
+#~ msgid "A set of private notes that will not be printed on an invoice."
+#~ msgstr ""
+#~ "En samling privata anteckningar som inte kommer att skrivas ut på en "
+#~ "räkning."
+
+#~ msgid "A short description to attach to this block of time."
+#~ msgstr "En kort beskrivning att bifoga detta tidsblock."
+
+#~ msgid "Billable:"
+#~ msgstr "Debiterbart:"
+
+#~ msgid "Billing Block:"
+#~ msgstr "Debiteringsblock:"
+
+#~ msgid "Billing Rate:"
+#~ msgstr "Debiteringsavgift:"
+
+#~ msgid "Billing Status:"
+#~ msgstr "Debiteringsstatus:"
+
+#~ msgid "Diary Entry Properties"
+#~ msgstr "Egenskaper för dagbokspost"
+
+#~ msgid "Fee rate to be charged for this task."
+#~ msgstr "Avgift att debiteras denna uppgift."
+
+#~ msgid ""
+#~ "How should this task be billed?  \"Billable\" means bill to the customer "
+#~ "in the normal fashion.   \"Not Billable\" means we can't ask for money "
+#~ "for this, don't print on the invoice.   \"No Charge\" means print on the "
+#~ "invoice as 'free/no-charge'."
+#~ msgstr ""
+#~ "Kan denna uppgift debiteras? \"Debiterbar\" betyder debitera kunden på "
+#~ "normalt vis. \"Inte debiterbart\" betyder att vi inte kan ta betalt för "
+#~ "detta, och skriv inte detta på räkningen. \"Ingen avgift\" betyder skriv "
+#~ "ut det på räkningen som \"utan kostnad\"."
+
+#~ msgid ""
+#~ "Is this task ready to be billed to the customer? \"Hold\" means maybe, "
+#~ "but not yet, needs review.   \"Bill\" means print this on the next "
+#~ "invoice.   \"Paid\" means that it should no longer be included on "
+#~ "invoices."
+#~ msgstr ""
+#~ "Är denna uppgift redo att debiteras kunden? \"Vänta\" betyder kanske men "
+#~ "inte än, kräver granskning. \"Räkning\" betyder skriv detta på nästa "
+#~ "räkning. \"Betalat\" betyder att detta inte längre ska inkluderas på "
+#~ "räkningar."
+
+#~ msgid "OverOver"
+#~ msgstr "Överövertid"
+
+#~ msgid ""
+#~ "The billed unit of time will be rounded to an integer multiple of this "
+#~ "time."
+#~ msgstr ""
+#~ "Den debiterade tidsenheten kommer att rundas av till en heltalsmultipel "
+#~ "av denna tid."
+
+#~ msgid "minutes"
+#~ msgstr "minuter"
+
+#~ msgid "Do nothing"
+#~ msgstr "Gör inget"
+
+#~ msgid "Append it to ->"
+#~ msgstr "Lägg till det i ->"
+
+#~ msgid "Search it in ->"
+#~ msgstr "Sök det i ->"
+
+#~ msgid "Edit it"
+#~ msgstr "Redigera det"
+
+#~ msgid "Grid"
+#~ msgstr "Rutnät"
+
+#~ msgid "Search RGB"
+#~ msgstr "Sök RGB"
+
+#~ msgid "Concat"
+#~ msgstr "Sätt samman"
+
+#~ msgid "'%s' document has been modified; do you wish to save it ?"
+#~ msgstr "Dokumentet \"%s\" har ändrats; vill du spara det?"
+
+#~ msgid "GColorsel was unable to paste colors from the clipboard."
+#~ msgstr "GColorsel kunde inte klistra in färger från urklipp."
+
+#~ msgid "Please select a file document before."
+#~ msgstr "Välj ett fildokument först."
+
+#~ msgid ""
+#~ "I can't execute this action. Check that :\n"
+#~ "\n"
+#~ "1. You have associated an action with this event.\n"
+#~ "2. The associated document still exists.\n"
+#~ "3. The type of the associated document.\n"
+#~ "\n"
+#~ "Go to preferences, in the edit menu."
+#~ msgstr ""
+#~ "Jag kan inte köra denna åtgärd. Kontrollera att:\n"
+#~ "\n"
+#~ "1. Du har associerat en åtgärd med denna händelse.\n"
+#~ "2. Det associerade dokumentet fortfarande finns.\n"
+#~ "3. Typen hos det associerade dokumentet.\n"
+#~ "\n"
+#~ "Gå till inställningar i redigera-menyn."
+
+#~ msgid "GColorsel"
+#~ msgstr "GColorsel"
+
+#~ msgid "Add ->"
+#~ msgstr "Lägg till ->"
+
+#~ msgid "Add all ->"
+#~ msgstr "Lägg till alla ->"
+
+#~ msgid "Available documents"
+#~ msgstr "Tillgängliga dokument"
+
+#~ msgid "Connect to"
+#~ msgstr "Anslut till"
+
+#~ msgid "Create a document"
+#~ msgstr "Skapa ett dokument"
+
+#~ msgid "Create views"
+#~ msgstr "Skapa vyer"
+
+#~ msgid "Description :"
+#~ msgstr "Beskrivning:"
+
+#~ msgid ""
+#~ "Please, select the type of document to create.\n"
+#~ "You can choose a short name, do not confuse it with the file name."
+#~ msgstr ""
+#~ "Välj typen av dokument att skapa.\n"
+#~ "Du kan välja ett kort namn, men förväxla det inte med filnamnet."
+
+#~ msgid "Select source document"
+#~ msgstr "Välj källdokument"
+
+#~ msgid "Short name : "
+#~ msgstr "Kort namn: "
+
+#~ msgid ""
+#~ "This document read document from one or more other document. Please, "
+#~ "choose these documents."
+#~ msgstr ""
+#~ "Detta dokumentet läser dokument från en eller flera andra dokument. Välj "
+#~ "dessa dokument."
+
+#~ msgid ""
+#~ "You can create one or more views for this document. Note that you have to "
+#~ "create at least one view."
+#~ msgstr ""
+#~ "Du kan skapa en eller flera vyer för detta dokumentet. Observera att du "
+#~ "måste skapa minst en vy."
+
+#~ msgid "Create a new view"
+#~ msgstr "Skapa en ny vy"
+
+#~ msgid "Please, select the type of view you want to create."
+#~ msgstr "Välj typen av vy du vill skapa."
+
+#~ msgid "Bottom"
+#~ msgstr "Botten"
+
+#~ msgid "Display documents menu (restart required)."
+#~ msgstr "Visa dokumentmenyn (omstarts krävs)."
+
+#~ msgid "Documents"
+#~ msgstr "Dokument"
+
+#~ msgid "DoubleClick in views:"
+#~ msgstr "Dubbelklick på vyer:"
+
+#~ msgid "Drop:"
+#~ msgstr "Släpp:"
+
+#~ msgid "General"
+#~ msgstr "Allmänt"
+
+#~ msgid "Grab:"
+#~ msgstr "Fånga:"
+
+#~ msgid "Left"
+#~ msgstr "Vänster"
+
+#~ msgid "MDI (Multiple Document Interface)"
+#~ msgstr "MDI (Multiple Dokument Interface)"
+
+#~ msgid "Modal"
+#~ msgstr "Modal"
+
+#~ msgid "Mode:"
+#~ msgstr "Läge:"
+
+#~ msgid "Notebook"
+#~ msgstr "Flikhäfte"
+
+#~ msgid "Notebook Tab position:"
+#~ msgstr "Flikpositionen hos häftet:"
+
+#~ msgid "On ... execute ..."
+#~ msgstr "På ... kör ..."
+
+#~ msgid "Right"
+#~ msgstr "Höger"
+
+#~ msgid "Save session on exit."
+#~ msgstr "Spara sessionen vid avslut."
+
+#~ msgid "Session"
+#~ msgstr "Session"
+
+#~ msgid "Top"
+#~ msgstr "Topp"
+
+#~ msgid "Toplevel"
+#~ msgstr "Överst"
+
+#~ msgid ""
+#~ "Begin\n"
+#~ "Comments :"
+#~ msgstr ""
+#~ "Början\n"
+#~ "Kommentarer:"
+
+#~ msgid ""
+#~ "End\n"
+#~ "Comments :"
+#~ msgstr ""
+#~ "Slutet\n"
+#~ "Kommentarer:"
+
+#~ msgid "Header :"
+#~ msgstr "Rubrik:"
+
+#~ msgid "Special properties"
+#~ msgstr "Speciella egenskaper"
+
+#~ msgid "Common properties"
+#~ msgstr "Vanliga egenskaper"
+
+#~ msgid "Blue :"
+#~ msgstr "Blå:"
+
+#~ msgid "Green :"
+#~ msgstr "Grön:"
+
+#~ msgid "Red :"
+#~ msgstr "Röd:"
+
+#~ msgid "Colors format :"
+#~ msgstr "Färgformat:"
+
+#~ msgid "Display document control (if exists)"
+#~ msgstr "Visa dokumentkontroll (om den existerar)"
+
+#~ msgid "Color height :"
+#~ msgstr "Färghöjd:"
+
+#~ msgid "Color width :"
+#~ msgstr "Färgbredd:"
+
+#~ msgid "Draw numbers"
+#~ msgstr "Rita siffror"
+
+#~ msgid "New Document"
+#~ msgstr "Nytt dokument"
+
+#~ msgid "Create a new document"
+#~ msgstr "Skapa ett nytt dokument"
+
+#~ msgid "Create a new view for a document"
+#~ msgstr "Skapa en ny vy för ett dokument"
+
+#~ msgid "Close view"
+#~ msgstr "Stäng vy"
+
+#~ msgid "_Open palette..."
+#~ msgstr "_Öppna palett..."
+
+#~ msgid "Load a palette"
+#~ msgstr "Läs in en palett"
+
+#~ msgid "_Save palette"
+#~ msgstr "_Spara palett"
+
+#~ msgid "Save the current palette in a file"
+#~ msgstr "Spara den aktuella paletten i en fil"
+
+#~ msgid "Save palette _As..."
+#~ msgstr "Spara _palett som..."
+
+#~ msgid "Save the current palette with a different name"
+#~ msgstr "Spara den aktuella paletten med ett annat namn"
+
+#~ msgid "Insert color"
+#~ msgstr "Infoga färg"
+
+#~ msgid "Remove selected colors"
+#~ msgstr "Ta bort markerade färger"
+
+#~ msgid "Edit selected colors ..."
+#~ msgstr "Redigera markerade färger ..."
+
+#~ msgid "Document/View properties"
+#~ msgstr "Dokument-/visningsegenskaper"
+
+#~ msgid ""
+#~ "GColorsel was unable to save the file :\n"
+#~ "\n"
+#~ "%s\n"
+#~ "\n"
+#~ "Make sure that the path you provided exists,\n"
+#~ "and that you have the approprate write permissions.\n"
+#~ "\n"
+#~ "Do you want to retry ?"
+#~ msgstr ""
+#~ "GColorsel kunde inte spara filen:\n"
+#~ "\n"
+#~ "%s\n"
+#~ "\n"
+#~ "Se till att sökvägen du angav finns\n"
+#~ "och att du har skrivrättigheter.\n"
+#~ "\n"
+#~ "Vill du försöka igen?"
+
+#~ msgid ""
+#~ "GColorsel was unable to load the file:\n"
+#~ "\n"
+#~ "%s\n"
+#~ "\n"
+#~ "Make sure that the path you provided exists,\n"
+#~ "and that you have permissions for opening the file."
+#~ msgstr ""
+#~ "GColorsel kunde inte läsa in filen:\n"
+#~ "\n"
+#~ "%s\n"
+#~ "\n"
+#~ "Se till att sökvägen du angav finns\n"
+#~ "och att du har rättigheter att öppna filen."
+
+#~ msgid "Loading file, please wait ..."
+#~ msgstr "Läser in fil, var vänlig och vänta..."
+
+#~ msgid "Save Palette as"
+#~ msgstr "Spara palett som"
+
+#~ msgid "File saved ..."
+#~ msgstr "Filen sparad..."
+
+#~ msgid ""
+#~ "I'm going to close the last view of '%s'.\n"
+#~ "\n"
+#~ "This document will be closed too, continue ?\n"
+#~ "\n"
+#~ "Please note that %d virtual document use data from this document."
+#~ msgstr ""
+#~ "Jag kommer att stänga den sista vyn av \"%s\".\n"
+#~ "\n"
+#~ "Detta dokument kommer också att stängas, fortsätta?\n"
+#~ "\n"
+#~ "Observera att %d virtuella dokument använder data från detta dokument."
+
+#~ msgid ""
+#~ "I'm going to close the last view of '%s'.\n"
+#~ "\n"
+#~ "This document will be closed too, continue ?"
+#~ msgstr ""
+#~ "Jag kommer att stänga den sista vyn av \"%s\".\n"
+#~ "\n"
+#~ "Detta dokument kommer också att stängas, fortsätta?"
+
+#~ msgid ""
+#~ "I'm going to close '%s'.\n"
+#~ "\n"
+#~ "Please note that %d views will be destroyed,\n"
+#~ "and that %d virtual document use data from this document.\n"
+#~ "\n"
+#~ "Do you want to continue ?"
+#~ msgstr ""
+#~ "Jag kommer att stänga \"%s\".\n"
+#~ "\n"
+#~ "Observera att %d vyer kommer att förstöras och att\n"
+#~ "%d virtuella dokument använder data från detta dokument.\n"
+#~ "\n"
+#~ "Vill du fortsätta?"
+
+#~ msgid ""
+#~ "I'm going to close '%s'.\n"
+#~ "\n"
+#~ "Please note that %d views will be destroyed.\n"
+#~ "\n"
+#~ "Do you want to continue ?"
+#~ msgstr ""
+#~ "Jag kommer att stänga \"%s\".\n"
+#~ "\n"
+#~ "Observera att %d vyer kommer att förstöras.\n"
+#~ "\n"
+#~ "Vill du fortsätta?"
+
+#~ msgid "Gnome Color Browser"
+#~ msgstr "Gnome-färgväljare"
+
+#~ msgid "Small utility to browse available X11 colors."
+#~ msgstr "Litet program för att bläddra i tillgängliga X11-färger."
+
+#~ msgid "New Color"
+#~ msgstr "Ny färg"
+
+#~ msgid "View properties"
+#~ msgstr "Egenskaper för vy"
+
+#~ msgid "Document properties"
+#~ msgstr "Egenskaper för dokument"
+
+#~ msgid "Open a palette"
+#~ msgstr "Öppna en palett"
+
+#~ msgid "Grab"
+#~ msgstr "Fånga"
+
+#~ msgid ""
+#~ "Your config file is corrupted.\n"
+#~ "Do you want to create a new session ?"
+#~ msgstr ""
+#~ "Din konfigurationsfil är trasig.\n"
+#~ "Vill du skapa en ny session?"
+
+#~ msgid "Loading files, please wait ..."
+#~ msgstr "Läser in filer, var vänlig och vänta..."
+
+#~ msgid ""
+#~ "One or more files can not be restored :\n"
+#~ "\n"
+#~ msgstr ""
+#~ "En eller flera filer kan inte återskapas:\n"
+#~ "\n"
+
+#~ msgid "System Colors"
+#~ msgstr "Systemfärger"
+
+#~ msgid "User Colors"
+#~ msgstr "Användarfärger"
+
+#~ msgid "Decimal 16 bits"
+#~ msgstr "Decimal 16-bitars"
+
+#~ msgid "Hex 8 bits"
+#~ msgstr "Hex 8-bitars"
+
+#~ msgid "Hex 16 bits"
+#~ msgstr "Hex 16-bitars"
+
+#~ msgid "Float"
+#~ msgstr "Flyttal"
+
+#~ msgid "Color"
+#~ msgstr "Färg"
+
+#~ msgid "Tolerance :"
+#~ msgstr "Tolerans:"
+
+#~ msgid "Font Selector"
+#~ msgstr "Typsnittsväljare"
+
+#~ msgid "Font to load"
+#~ msgstr "Typsnitt att läsa in"
+
+#~ msgid "FONTSPEC"
+#~ msgstr "FONTSPEC"
+
+#~ msgid "Print selected font name on exit"
+#~ msgstr "Skriv ut valt typsnitt vid avslutning"
+
+#~ msgid "Inhibit remembering selected font for next run"
+#~ msgstr "Avaktivera minne för valt typsnitt vid nästa körning"
+
+#~ msgid "Inhibit loading of last font"
+#~ msgstr "Avaktivera inläsning av senaste typsnitt"
+
+#~ msgid "Copyright 1998, under the GNU General Public License."
+#~ msgstr "Copyright 1998, under GNU General Public License."
+
+#~ msgid "Default 16-bit"
+#~ msgstr "Standard 16-bitars"
+
+#~ msgid "32-bit"
+#~ msgstr "32-bit"
+
+#~ msgid "Unknown"
+#~ msgstr "Okänt"
+
+#~ msgid "32-bit w/sync"
+#~ msgstr "32-bit med sync"
+
+#~ msgid "Sleeping"
+#~ msgstr "Sover"
+
+#~ msgid "Active/Idle"
+#~ msgstr "Aktiv/Inaktiv"
+
+#~ msgid "Standby"
+#~ msgstr "Viloläge"
+
+#~ msgid "Unable to access the drive."
+#~ msgstr "Kunde inte komma åt enheten."
+
+#~ msgid "The DMA setting for this drive cannot be changed."
+#~ msgstr "DMA-inställningarna för denna disk kan inte ändras."
+
+#~ msgid "Disabled"
+#~ msgstr "Avaktiverad"
+
+#~ msgid "The IRQ unmask setting for this drive cannot be changed."
+#~ msgstr "IRQ unmask-inställningen för denna disk kan inte ändras."
+
+#~ msgid "The drive refused to keep its settings."
+#~ msgstr "Disken vägrade behålla sina inställningar."
+
+#~ msgid "Keep settings"
+#~ msgstr "Behåll inställningar"
+
+#~ msgid "None"
+#~ msgstr "Ingen"
+
+#~ msgid "(1 Sector)"
+#~ msgstr "(1 sektor)"
+
+#~ msgid "(Dual Port Cache)"
+#~ msgstr "(dubbelportscache)"
+
+#~ msgid "No"
+#~ msgstr "Nej"
+
+#~ msgid "Yes (%d sector)"
+#~ msgstr "Ja (%d sektor)"
+
+#~ msgid "Yes (%d sectors)"
+#~ msgstr "Ja (%d sektorer)"
+
+#~ msgid "Model"
+#~ msgstr "Modell"
+
+#~ msgid "Firmware"
+#~ msgstr "Fast programvara"
+
+#~ msgid "Serial No."
+#~ msgstr "Serienummer"
+
+#~ msgid "Geometry"
+#~ msgstr "Geometri"
+
+#~ msgid "Cache"
+#~ msgstr "Cache"
+
+#~ msgid "Legacy MFM/RLL drive"
+#~ msgstr "Gammal MFM/RLL-disk"
+
+#~ msgid "DMA Mode"
+#~ msgstr "DMA-läge"
+
+#~ msgid "IO Mode"
+#~ msgstr "IO-läge"
+
+#~ msgid "IRQ Unmask"
+#~ msgstr "IRQ-unmask"
+
+#~ msgid "Multisector"
+#~ msgstr "Multisektor"
+
+#~ msgid "IDE Status"
+#~ msgstr "IDE-status"
+
+#~ msgid "Disk Logo Not Found"
+#~ msgstr "Hittade inte disklogotypen"
+
+#~ msgid "Only the superuser can use this tool"
+#~ msgstr "Endast superanvändaren kan använda detta verktyg"
+
+#~ msgid "You appear to have no IDE drives"
+#~ msgstr "Du verkar inte ha några IDE-diskar"
+
+#~ msgid "Param"
+#~ msgstr "Param"
+
+#~ msgid "Current"
+#~ msgstr "Nuvarande"
+
+#~ msgid "Scale"
+#~ msgstr "Skala"
+
+#~ msgid "Stripchart"
+#~ msgstr "Stripchart"
+
+#~ msgid "Copyright 2000 John Kodis"
+#~ msgstr "Copyright 2000 John Kodis"
+
+#~ msgid ""
+#~ "The GNOME stripchart program plots various user-specified parameters as a "
+#~ "function of time.  Its main use is to chart system performance parameters "
+#~ "such as CPU load, CPU utilization, network traffic levels, and the like.  "
+#~ "Other more ingenious uses are left as an exercise for the interested user."
+#~ msgstr ""
+#~ "GNOME-diagramritaren ritar diverse användarspecifierade parametrar som en "
+#~ "funktion av tiden. Dess huvudanvändningsområde är att rita grafer över "
+#~ "systemanvändning såsom processorbelastning, processoranvändning, "
+#~ "nätverksbelastning och liknande. Andra användningsområden lämnas som en "
+#~ "övning för den intresserade."
+
+#~ msgid "Show values"
+#~ msgstr "Visa värden"
+
+#~ msgid "Edit Prefs..."
+#~ msgstr "Redigera inställningar..."
+
+#~ msgid "Edit Params..."
+#~ msgstr "Redigera parametrar..."
+
+#~ msgid "no such field: %d"
+#~ msgstr "inget sådant fält: %d"
+
+#~ msgid "missing variable identifer"
+#~ msgstr "variabelidentifierare saknas"
+
+#~ msgid "invalid variable identifer: %s"
+#~ msgstr "ogiltig identifierare: %s"
+
+#~ msgid "number expected"
+#~ msgstr "siffra förväntades"
+
+#~ msgid "extra junk at end: \"%s\""
+#~ msgstr "extra skräp på slutet: \"%s\""
+
+#~ msgid "Parameter"
+#~ msgstr "Parameter"
+
+#~ msgid "Equation"
+#~ msgstr "Formel"
+
+#~ msgid "Filename"
+#~ msgstr "Filnamn"
+
+#~ msgid "Pattern"
+#~ msgstr "Mönster"
+
+#~ msgid "Max"
+#~ msgstr "Max"
+
+#~ msgid "Linear"
+#~ msgstr "Linjär"
+
+#~ msgid "Indicator"
+#~ msgstr "Indikator"
+
+#~ msgid "Line"
+#~ msgstr "Linje"
+
+#~ msgid "Point"
+#~ msgstr "Punkt"
+
+#~ msgid "Solid"
+#~ msgstr "Heldragen"
+
+#~ msgid "Save As..."
+#~ msgstr "Spara som..."
+
+#~ msgid "Add Parameter Before"
+#~ msgstr "Lägg till parameter före"
+
+#~ msgid "Add Parameter After"
+#~ msgstr "Lägg till parameter efter"
+
+#~ msgid "Apply Parameter Changes"
+#~ msgstr "Verkställ parameterförändringar"
+
+#~ msgid "Delete Parameter"
+#~ msgstr "Ta bort parameter"
+
+#~ msgid "Add Color"
+#~ msgstr "Lägg till färg"
+
+#~ msgid "Delete Color"
+#~ msgstr "Ta bort färg"
+
+#~ msgid "Info"
+#~ msgstr "Info"
+
+#~ msgid "Parameter Editor"
+#~ msgstr "Parameterredigerare"
+
+#~ msgid "Parameters"
+#~ msgstr "Parametrar"
+
+#~ msgid "Chart"
+#~ msgstr "Diagram"
+
+#~ msgid "enabled"
+#~ msgstr "aktiverad"
+
+#~ msgid "minor"
+#~ msgstr "mindre"
+
+#~ msgid "major"
+#~ msgstr "större"
+
+#~ msgid "Update"
+#~ msgstr "Uppdatera"
+
+#~ msgid "Smooth"
+#~ msgstr "Jämn"
+
+#~ msgid "Ticks"
+#~ msgstr "Intervall"
+
+#~ msgid "Pen"
+#~ msgstr "Penna"
+
+#~ msgid "Geometry string: WxH+X+Y"
+#~ msgstr "Geometristräng: B×H+X+Y"
+
+#~ msgid "GEO"
+#~ msgstr "GEO"
+
+#~ msgid "Configuration file name"
+#~ msgstr "Filnamn för konfigurationsfil"
+
+#~ msgid "FILE"
+#~ msgstr "FIL"
+
+#~ msgid "Values"
+#~ msgstr "Värden"
+
+#~ msgid "Prefs..."
+#~ msgstr "Inställningar..."
+
+#~ msgid "Params..."
+#~ msgstr "Parametrar..."
+
+#~ msgid "GDict"
+#~ msgstr "GDict"
+
+#~ msgid "Shows a stripchart plot"
+#~ msgstr "Visar en graf"
+
+#~ msgid "Stripchart Plotter"
+#~ msgstr "Grafritare"
+
+#~ msgid "IDE Device Tool"
+#~ msgstr "IDE-enhetsverktyg"
+
+#~ msgid "Show and Configure IDE Device Settings"
+#~ msgstr "Visa och konfiguera IDE-enhetsinställningar"
+
+#~ msgid "GNOME Penguin"
+#~ msgstr "GNOME-pingvin"
+
+#~ msgid "Let a cute pinguin chase your pointer"
+#~ msgstr "Låt en söt pingvin jaga din muspekare"
+
+#~ msgid "Select a font for pasting"
+#~ msgstr "Välj ett typsnitt att klistra in"
+
+#~ msgid "Browse available X11 colors."
+#~ msgstr "Visar tillgängliga X11-färger"
+
+#~ msgid "Color Browser"
+#~ msgstr "Färgvisaren"
+
+#~ msgid "GNOME Archive Generator aka Meat Grinder"
+#~ msgstr "Arkivskapare för GNOME (Meat Grinder)"
+
+#~ msgid "Time Tracker tool"
+#~ msgstr "Tidtagarur för projekt"
+
+#~ msgid "Time tracking tool"
+#~ msgstr "Tidtagarur"
+
+#~ msgid "Personal cron manager"
+#~ msgstr "Personlig cron-hanterare"
+
+#~ msgid "Personal crontab manager"
+#~ msgstr "Personlig crontab-hanterare"
+
+#~ msgid "Find Words..."
+#~ msgstr "Sök ord..."
+
+#~ msgid "GDiskFree"
+#~ msgstr "GDiskFree"
+
+#~ msgid "Unable to parse the geometry string '%s'"
+#~ msgstr "Kunde inte tolka geometristrängen \"%s\""
+
+#~ msgid "Specify the geometry of the window."
+#~ msgstr "Ange fönstrets geometri."
+
+#~ msgid "GDiskFree is a GNOME implementation of the shell utility 'df'."
+#~ msgstr "GDiskFree är GNOME-implementationen av skalverktyget \"df\"."
+
+#~ msgid "GDiskFree Properties"
+#~ msgstr "Egenskaper för GDiskFree"
+
+#~ msgid "Invoke sync before getting usage info"
+#~ msgstr "Anropa sync innan användningsinformation hämtas"
+
+#~ msgid "Show drive mount points"
+#~ msgstr "Visa enheternas monteringspunkter"
+
+#~ msgid "Show drive size"
+#~ msgstr "Visa enhetsstorlek"
+
+#~ msgid "Dial Orientation"
+#~ msgstr "Orientering"
+
+#~ msgid "Vertical"
+#~ msgstr "Lodrätt"
+
+#~ msgid "Horizontal"
+#~ msgstr "Vågrätt"
+
+#~ msgid "Update interval (ms)"
+#~ msgstr "Uppdateringsintervall (ms)"
+
+#~ msgid "General Settings"
+#~ msgstr "Allmänna inställningar"
+
+#~ msgid "[GTT]New"
+#~ msgstr "Ny"
+
+#~ msgid "Reload"
+#~ msgstr "Läs om"
+
+#~ msgid "Props"
+#~ msgstr "Egensk."
+
+#~ msgid "Prefs"
+#~ msgstr "Inställn."
+
+#~ msgid "Manual"
+#~ msgstr "Manual"
+
+#~ msgid "Reason %d\n"
+#~ msgstr "Anledning %d\n"
+
+#~ msgid "Where to put the window, and its size"
+#~ msgstr "Var fönstret skall placeras och dess storlek"
+
+#~ msgid "Ignore standard input; may be needed in some cases."
+#~ msgstr "Ignorera standard in; kan behövas i vissa fall."
+
+#~ msgid "New text viewer window"
+#~ msgstr "Nytt textvisarfönster"
+
+#~ msgid "_Fixed Font"
+#~ msgstr "_Typsnitt med fast breddsteg"
+
+#~ msgid "Display text with a fixed font"
+#~ msgstr "Visa text med fast breddsteg"
+
+#~ msgid "Text File Viewer"
+#~ msgstr "Textfilsvisare"
+
+#~ msgid "Loading..."
+#~ msgstr "Läser in..."
+
+#~ msgid ""
+#~ "No such file or directory:\n"
+#~ "%s"
+#~ msgstr ""
+#~ "Det finns inte en sådan fil eller katalog:\n"
+#~ "%s"
+
+#~ msgid ""
+#~ "Failed to decompress and display the file:\n"
+#~ "%s\n"
+#~ "%s"
+#~ msgstr ""
+#~ "Misslyckades med att packa upp och visa filen:\n"
+#~ "%s\n"
+#~ "%s"
+
+#~ msgid ""
+#~ "Unable to display compressed file.\n"
+#~ "zcat not found in your path."
+#~ msgstr ""
+#~ "Kan inte visa den komprimerade filen.\n"
+#~ "Hittade inte zcat i din sökväg."
+
+#~ msgid "Saving..."
+#~ msgstr "Sparar..."
+
+#~ msgid "Save Text As..."
+#~ msgstr "Spara text som..."
+
+#~ msgid "Open Text File..."
+#~ msgstr "Öppna textfil..."
+
+#~ msgid "Sorry, no preferences yet."
+#~ msgstr "Ledsen, inga inställningar än."
+
+#~ msgid "No search string was specified!"
+#~ msgstr "Ingen söksträng angavs!"
+
+#~ msgid "Shut Down"
+#~ msgstr "Stäng av"
+
+#~ msgid "Single User Mode"
+#~ msgstr "Singel-användarläge"
+
+#~ msgid "Runlevel 2"
+#~ msgstr "Körnivå 2"
+
+#~ msgid "Runlevel 3"
+#~ msgstr "Körnivå 3"
+
+#~ msgid "Runlevel 4"
+#~ msgstr "Körnivå 4"
+
+#~ msgid "Runlevel 5"
+#~ msgstr "Körnivå 5"
+
+#~ msgid "Reboot"
+#~ msgstr "Starta om"
+
+#~ msgid "Are you sure you want to switch to single user mode?"
+#~ msgstr "Är du säker att du vill ändra till singel-användarläge?"
+
+#~ msgid "Are you sure you want to switch to runlevel 2?"
+#~ msgstr "Är du säker på att du vill byta till körnivå 2?"
+
+#~ msgid "Are you sure you want to switch to runlevel 3?"
+#~ msgstr "Är du säker på att du vill byta till körnivå 3?"
+
+#~ msgid "Are you sure you want to switch to runlevel 4?"
+#~ msgstr "Är du säker på att du vill byta till körnivå 4?"
+
+#~ msgid "Are you sure you want to switch to runlevel 5?"
+#~ msgstr "Är du säker på att du vill byta till körnivå 5?"
+
+#~ msgid "Are you sure you want to reboot the system?"
+#~ msgstr "Är du säker på att du vill starta om systemet?"
+
+#~ msgid ""
+#~ "You must be the super-user (root) to shut down or restart the computer."
+#~ msgstr ""
+#~ "Du måste vara superanvändaren (root) för att stänga av eller starta om "
+#~ "datorn."
+
+#~ msgid "Shutdown or Reboot"
+#~ msgstr "Stäng av eller starta om datorn"
+
+#~ msgid "Easy"
+#~ msgstr "Enkel"
+
+#~ msgid ""
+#~ "Click OK to shutdown or reboot. You will lose\n"
+#~ "any unsaved information in open applications."
+#~ msgstr ""
+#~ "Klicka på OK för att stänga av eller starta om\n"
+#~ "datorn. Du kommer då att förlora osparad data."
+
+#~ msgid "Commands"
+#~ msgstr "Kommandon"
+
+#~ msgid "Confirm before shutdown?"
+#~ msgstr "Bekräfta före avstängning?"
+
+#~ msgid ""
+#~ "%s\n"
+#~ "You will lose any unsaved work."
+#~ msgstr ""
+#~ "%s\n"
+#~ "Du kommer att förlora data du inte sparat."
+
+#~ msgid "Don't ask next time."
+#~ msgstr "Fråga inte nästa gång."
+
+#~ msgid "Command execution failed: fork failed"
+#~ msgstr "Kommandokörning misslyckades: grening misslyckades"
+
+#~ msgid "Make guname act as a control center applet"
+#~ msgstr "Gör så att guname blir ett kontrollcenterprogram"
+
+#~ msgid "an initialization error occurred while starting 'guname-capplet'."
+#~ msgstr "ett initieringsfel uppstod vid start av \"guname-capplet\"."
+
+#~ msgid "System Information"
+#~ msgstr "Systeminformation"
+
+#~ msgid "GNOME contributors:"
+#~ msgstr "Bidragsgivare till GNOME:"
+
+#~ msgid "-Adobe-Helvetica-Medium-R-Normal--*-180-*-*-*-*-*-*"
+#~ msgstr "-Adobe-Helvetica-Medium-R-Normal--*-180-*-*-*-*-*-*"
+
+#~ msgid "GNOME: The GNU Network Object Model Environment"
+#~ msgstr "GNOME: GNU Network Object Model Environment"
+
+#~ msgid "Email Information..."
+#~ msgstr "Skicka informationen via e-post..."
+
+#~ msgid "Save Information to File..."
+#~ msgstr "Spara informationen till fil..."
+
+#~ msgid "Detailed Information..."
+#~ msgstr "Detaljerad information..."
+
+#~ msgid "Category"
+#~ msgstr "Kategori"
+
+#~ msgid "Your System"
+#~ msgstr "Ditt system"
+
+#~ msgid "Mail To..."
+#~ msgstr "Skicka e-post till..."
+
+#~ msgid ""
+#~ "Error closing file `%s': \n"
+#~ "%s\n"
+#~ "Some or all data may not have been written."
+#~ msgstr ""
+#~ "Fel vid stängning av filen \"%s\":\n"
+#~ "%s\n"
+#~ "Delar av eller all data kanske inte skrevs korrekt."
+
+#~ msgid "Save System Information As..."
+#~ msgstr "Spara systeminformation som..."
+
+#~ msgid "Command failed ` %s ': %s"
+#~ msgstr "Kommandot misslyckades \"%s\": %s"
+
+#~ msgid "Couldn't run command ` %s ': %s"
+#~ msgstr "Kunde inte köra kommandot \"%s\": %s"
+
+#~ msgid "Are you sure?"
+#~ msgstr "Är du säker?"
+
+#~ msgid "Address to mail to:"
+#~ msgstr "Adress att skicka e-post till:"
+
+#~ msgid "Distribution:"
+#~ msgstr "Distribution:"
+
+#~ msgid "Operating System:"
+#~ msgstr "Operativsystem:"
+
+#~ msgid "Distribution Version:"
+#~ msgstr "Distributionsversion:"
+
+#~ msgid "Operating System Version:"
+#~ msgstr "Operativsystemsversion:"
+
+#~ msgid "Operating System Release:"
+#~ msgstr "Operativsystemsutgåva:"
+
+#~ msgid "Processor Type:"
+#~ msgstr "Processortyp:"
+
+#~ msgid "Processor Speed:"
+#~ msgstr "Processorhastighet:"
+
+#~ msgid "Domain Name:"
+#~ msgstr "Domännamn:"
+
+#~ msgid "User Name:"
+#~ msgstr "Användarnamn:"
+
+#~ msgid "System Status:"
+#~ msgstr "Systemstatus:"
+
+#~ msgid "Real Memory:"
+#~ msgstr "Fysiskt minne:"
+
+#~ msgid "Swap Space (\"virtual memory\"):"
+#~ msgstr "Växlingsutrymme (\"virtuellt minne\"):"
+
+#~ msgid "Total Memory:"
+#~ msgstr "Totalt minne:"
+
+#~ msgid "Free Memory:"
+#~ msgstr "Ledigt minne:"
+
+#~ msgid "Device"
+#~ msgstr "Enhet"
+
+#~ msgid "Used space"
+#~ msgstr "Använt utrymme"
+
+#~ msgid "Free space"
+#~ msgstr "Ledigt utrymme"
+
+#~ msgid "Percent free"
+#~ msgstr "Ledigt i procent"
+
+#~ msgid "Mount point"
+#~ msgstr "Monteringspunkt"
+
+#~ msgid "Unknown filesystem"
+#~ msgstr "Okänt filsystem"
+
+#~ msgid "No information for this filesystem."
+#~ msgstr "Ingen information om detta filsystem."
+
+#~ msgid "Memory"
+#~ msgstr "Minne"
+
+#~ msgid "%ld%% memory used."
+#~ msgstr "%ld%% minne använt."
+
+#~ msgid "%ld%% swap used."
+#~ msgstr "%ld%% växlingsutrymme använt."
+
+#~ msgid "CPU %d"
+#~ msgstr "Processor %d"
+
+#~ msgid "Detailed System Information"
+#~ msgstr "Detaljerad systeminformation"
+
+#~ msgid "Disk Information"
+#~ msgstr "Diskinformation"
+
+#~ msgid "Memory Information"
+#~ msgstr "Minnesinformation"
+
+#~ msgid "CPU Information"
+#~ msgstr "Processorinformation"
+
+#~ msgid "Mount Point: "
+#~ msgstr "Monteringspunkt: "
+
+#~ msgid "    Device: "
+#~ msgstr "    Enhet: "
+
+#~ msgid "    Filesystem Type: "
+#~ msgstr "    Filsystemstyp: "
+
+#~ msgid "%ld megabytes, %ld free (%ld superuser); %ld inodes, %ld free."
+#~ msgstr ""
+#~ "%ld megabyte, %ld fritt (%ld superanvändare); %ld inoder, %ld lediga."
+
+#~ msgid "%2d%% full "
+#~ msgstr "%2d%% full "
+
+#~ msgid ""
+#~ "Couldn't find the \"w\" command in your path.\n"
+#~ "This command is needed for the program to work."
+#~ msgstr ""
+#~ "Kunde inte hitta kommandot \"w\" i din sökväg.\n"
+#~ "Detta kommando krävs för att programmet ska fungera."
+
+#~ msgid "Active User Listing"
+#~ msgstr "Lista med aktiva användare"
+
+#~ msgid "Update Information"
+#~ msgstr "Uppdatera informationen"
+
+#~ msgid "Add some defaults"
+#~ msgstr "Lägg till några standardposter"
+
+#~ msgid "Delete"
+#~ msgstr "Ta bort"
+
+#~ msgid "Command Editor"
+#~ msgstr "Kommandoredigerare"
+
+#~ msgid ""
+#~ "You can configure the commands on the popup menus.\n"
+#~ "Just enter the name you want to appear on the \n"
+#~ "menu, and the command to execute.\n"
+#~ "In the command, you can use %u to represent the\n"
+#~ "currently selected username, and %t for the tty."
+#~ msgstr ""
+#~ "Du kan ändra kommandona i popupmenyn.\n"
+#~ "Ange bara namnet i menyn och vilket kommando\n"
+#~ "som ska köras. I kommandosträngen kan du\n"
+#~ "använda %u för att representera vald användare\n"
+#~ "och %t för dess tty."
+
+#~ msgid ""
+#~ "Click this button to add\n"
+#~ "some sample commands."
+#~ msgstr ""
+#~ "Tryck på denna knapp för\n"
+#~ "att lägga till några\n"
+#~ "exempel på kommandon."
+
+#~ msgid "Running: %s\n"
+#~ msgstr "Kör: %s\n"
+
+#~ msgid "Notepad"
+#~ msgstr "Anteckningsblock"
+
+#~ msgid "Simple editor (notepad)"
+#~ msgstr "Enkel textredigerare"
+
+#~ msgid "User Listing"
+#~ msgstr "Användarlista"
+
+#~ msgid "Show various system information"
+#~ msgstr "Visa diverse systeminformation"
+
+#~ msgid "Technical information about this computer"
+#~ msgstr "Teknisk information om denna dator"
+
+#~ msgid "Shut Down or Reboot"
+#~ msgstr "Stäng av eller starta om"
+
+#~ msgid "Turn off or reset the computer"
+#~ msgstr "Stäng av eller starta om datorn"
+
+#~ msgid "Ask for a command to execute"
+#~ msgstr "Fråga efter ett kommando att utföra"
+
+#~ msgid "Run A Command..."
+#~ msgstr "Utför ett kommando..."
+
+#~ msgid "Prompts the user for a program to run"
+#~ msgstr "Frågar användaren efter ett program att köra"
+
+#~ msgid "Run program..."
+#~ msgstr "Kör..."
+
+#~ msgid "Page files as with `more' and `less'"
+#~ msgstr "Visar textfiler som \"more\" och \"less\""
+
+#~ msgid "Gstripchart"
+#~ msgstr "Gstripchart"
+
+#~ msgid "Shows a stripchart"
+#~ msgstr "Visar en graf"
+
+#~ msgid "GNOME DiskFree"
+#~ msgstr "Ledigt diskutrymme"
+
+#~ msgid "Show free space on mounted file systems using dials."
+#~ msgstr "Visar ledigt utrymme på monterade filsystem"
+
+#~ msgid "Delete _Times"
+#~ msgstr "Ta bort _tider"
+
+#~ msgid "_Delete Diary Entry"
+#~ msgstr "_Ta bort dagbokspost"
+
+#~ msgid "This Memo"
+#~ msgstr "Denna anteckning"
+
+#~ msgid "Task"
+#~ msgstr "Uppgift"
+
+#~ msgid "The memo for the current task"
+#~ msgstr "Anteckningen för den aktuella uppgiften"
+
+#~ msgid "Memo"
+#~ msgstr "Anteckning"
+
+#~ msgid "New Task"
+#~ msgstr "Ny uppgift"
+
+#~ msgid "New _Task..."
+#~ msgstr "Ny _uppgift..."
+
+#~ msgid "Insert Memo"
+#~ msgstr "Infoga anteckning"
+
+#~ msgid "Paste Memo"
+#~ msgstr "Klistra in anteckning"
+
+#~ msgid "Delete _Memo"
+#~ msgstr "Ta bort ante_ckning"
+
+#~ msgid "Edit the memo and othr task properties."
+#~ msgstr "Redigera anteckningen och andra uppgiftsegenskaper."
+
+#~ msgid "_Edit Memo"
+#~ msgstr "_Redigera anteckning"
+
+#~ msgid "_New Memo"
+#~ msgstr "_Ny anteckning"
+
+#~ msgid "_Paste Memo"
+#~ msgstr "Klistra _in anteckning"
+
+#~ msgid "Memo:"
+#~ msgstr "Anteckning:"
+
+#~ msgid "Time tracking tool for GNOME"
+#~ msgstr "Tidmätningsverktyg för GNOME"
+
+#~ msgid "Estimated End Date"
+#~ msgstr "Uppskattat slutdatum"
+
+#~ msgid "Date Due"
+#~ msgstr "Färdigdatum"
+
+#~ msgid "Sizing"
+#~ msgstr "Storlek"
+
+#~ msgid "Urgency"
+#~ msgstr "Angelägenhet"
+
+#~ msgid "Importance"
+#~ msgstr "Viktighet"
+
+#~ msgid ""
+#~ "Entry that will be logged when the project stops.  Use %t for the project "
+#~ "title, %d for the project description, etc. See the manual for more "
+#~ "options."
+#~ msgstr ""
+#~ "Post som kommer att loggas då projektet stoppas. Använd %t för "
+#~ "projekttiteln, %d för projektbeskrivningen, osv. Se manualen för fler "
+#~ "alternativ."
+
+#~ msgid ""
+#~ "Show the 'sizing', that is, the estimated amount of work that it will "
+#~ "take to perform this project."
+#~ msgstr ""
+#~ "Visa \"storleken\", dvs den uppskattade mängden arbete som det kommer att "
+#~ "ta att slutföra detta projekt."
+
+#~ msgid ""
+#~ "An error occured while reading the configuration file.\n"
+#~ "Shall I setup a new configuration?"
+#~ msgstr ""
+#~ "Ett fel uppstod vid läsning av konfigurationsfilen.\n"
+#~ "Ska jag skapa en ny uppsättning inställningar?"
+
+#~ msgid "Unknown error occurred"
+#~ msgstr "Okänt kommando inträffade"
+
+#~ msgid ""
+#~ "This will overwrite your current set of projects.\n"
+#~ "Do you really want to reload the configuration file?"
+#~ msgstr ""
+#~ "Detta skriver över dina nuvarande projekt.\n"
+#~ "Är du säker på att du vill läsa om konfigurationsfilen?"
+
+#~ msgid "Timeout in secs:"
+#~ msgstr "Tidsgräns i sekunder:"
+
+#~ msgid "<html><body><h1>Error 404 Not Found</h1>The file "
+#~ msgstr "<html><body><h1>Fel 404 Inte hittad</h1>Filen "
+
+#~ msgid " was not found. </body></html>"
+#~ msgstr " hittades inte. </body></html>"
+
+#~ msgid "<html><body><h1>Unkown Error</h1>"
+#~ msgstr "<html><body><h1>Okänt fel</h1>"
+
+#~ msgid "Project Time today:"
+#~ msgstr "Projekttid idag:"
+
+#~ msgid "Project Time ever:"
+#~ msgstr "Projekttid totalt:"
+
+#~ msgid "Manual..."
+#~ msgstr "Manual..."
+
+#~ msgid "Formatting /dev/floppy"
+#~ msgstr "Formaterar /dev/floppy"
+
+#~ msgid "Formatting %s"
+#~ msgstr "Formaterar %s"
+
+#~ msgid ""
+#~ "Number of files: 0\n"
+#~ "Number of folders: 0"
+#~ msgstr ""
+#~ "Antal filer: 0\n"
+#~ "Antal mappar: 0"
+
+#~ msgid "OK"
+#~ msgstr "OK"

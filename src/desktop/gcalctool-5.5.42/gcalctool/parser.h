@@ -1,0 +1,40 @@
+
+/*  $Header: /cvs/gnome/gcalctool/gcalctool/parser.h,v 1.5 2005/02/07 16:38:58 richb Exp $
+ *
+ *  Copyright (C) 2004-2005 Sami Pietila
+ *
+ *  This program is free software; you can redistribute it and/or modify
+ *  it under the terms of the GNU General Public License as published by
+ *  the Free Software Foundation; either version 2, or (at your option)
+ *  any later version.
+ *           
+ *  This program is distributed in the hope that it will be useful, but 
+ *  WITHOUT ANY WARRANTY; without even the implied warranty of
+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU 
+ *  General Public License for more details.
+ *           
+ *  You should have received a copy of the GNU General Public License
+ *  along with this program; if not, write to the Free Software
+ *  Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA
+ *  02111-1307, USA.
+ */
+
+#ifndef PARSER_H
+#define PARSER_H
+
+#define ANS 1
+
+struct parser_state {
+    int flags;
+    char *buff;
+    int i;
+    int error;
+    int ret[MP_SIZE];
+    int ncount;
+};
+
+void cp(int s[MP_SIZE], int t[MP_SIZE]);
+void ret(int s[MP_SIZE]);
+void iret(int s[MP_SIZE]);
+
+#endif /*PARSER_H*/

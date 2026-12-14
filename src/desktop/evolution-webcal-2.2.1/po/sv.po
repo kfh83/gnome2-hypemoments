@@ -1,0 +1,181 @@
+# Swedish messages for evolution-webcal.
+# Copyright (C) 2004, 2005 Free Software Foundation, Inc.
+# Christian Rose <menthos@menthos.com>, 2004, 2005.
+#
+# $Id: sv.po,v 1.13 2005/01/23 21:11:25 menthos Exp $
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: evolution-webcal\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-01-23 22:09+0100\n"
+"PO-Revision-Date: 2005-01-23 22:10+0100\n"
+"Last-Translator: Christian Rose <menthos@menthos.com>\n"
+"Language-Team: Swedish <sv@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: evolution-webcal.schemas.in.in.h:1
+msgid "How to handle webcal URLs"
+msgstr "Hur webcal-URL:er ska hanteras"
+
+#: evolution-webcal.schemas.in.in.h:2
+msgid "Run program in terminal"
+msgstr "Kör programmet i en terminal"
+
+#: evolution-webcal.schemas.in.in.h:3
+msgid "Set to true to have a program specified in command handle webcal URLs"
+msgstr ""
+"Sätt detta till sant för att ett program som är angivet i kommando ska "
+"hantera URL:er"
+
+#: evolution-webcal.schemas.in.in.h:4
+msgid "True if the program to handle this URL should be run in a terminal"
+msgstr "Sant om programmet för att hantera denna URL ska köras i en terminal"
+
+#: evolution-webcal.schemas.in.in.h:5
+msgid "URL handler for webcal uris"
+msgstr "URL-hanterare för webcal-URI:er"
+
+#: src/evolution-webcal-main.c:53
+#, c-format
+msgid ""
+"There was an error parsing the calendar, \"%s\". Please verify that it is a "
+"valid calendar, and try again."
+msgstr ""
+"Ett fel uppstod vid tolkning av kalendern, \"%s\". Kontrollera att det är en "
+"giltig kalender, och försök igen."
+
+#: src/evolution-webcal-main.c:58
+msgid "Error Parsing Calendar"
+msgstr "Fel vid tolkning av kalendern"
+
+#: src/evolution-webcal-main.c:124
+#, c-format
+msgid "Access to the calendar, \"%s\", is forbidden."
+msgstr "Åtkomst till kalendern, \"%s\", är förbjudet."
+
+#: src/evolution-webcal-main.c:129
+#, c-format
+msgid "The calendar, \"%s\", was not found on the server."
+msgstr "Kalendern, \"%s\", hittades inte på servern."
+
+#: src/evolution-webcal-main.c:134
+#, c-format
+msgid "There was an internal server error while trying to load \"%s\"."
+msgstr "Ett internt serverfel uppstod vid försöket att läsa in \"%s\"."
+
+#: src/evolution-webcal-main.c:139
+#, c-format
+msgid "There was an error loading the calendar, \"%s\"."
+msgstr "Ett fel uppstod vid inläsning av kalendern, \"%s\"."
+
+#: src/evolution-webcal-main.c:144
+msgid "Error Loading Calendar"
+msgstr "Fel vid inläsning av kalendern"
+
+#: src/evolution-webcal-main.c:173
+#, c-format
+msgid "The URI \"%s\" is invalid."
+msgstr "URI:n \"%s\" är ogiltig."
+
+#: src/evolution-webcal-main.c:174
+msgid "Invalid URI Specified"
+msgstr "Ogiltig URI angiven"
+
+#: src/evolution-webcal-main.c:220
+msgid "No URI Specified"
+msgstr "Ingen URI angiven"
+
+#: src/evolution-webcal-main.c:221
+msgid ""
+"No URI to load was specified. You need to pass the URI of the calendar to "
+"subscribe to, as an argument on the command line."
+msgstr ""
+"Ingen URI att läsa in angavs. Du måste ange URI:n till kalendern du vill "
+"prenumerera på som ett argument på kommandoraden."
+
+#: src/evolution-webcal-notify.c:270
+#, c-format
+msgid "No events or tasks were found in the calendar \"%s\"."
+msgstr "Inga evenemang eller uppgifter hittades i kalendern \"%s\"."
+
+#: src/evolution-webcal-notify.c:273
+msgid "<b>No Tasks or Events Found</b>"
+msgstr "<b>Inga uppgifter eller evenemang hittades</b>"
+
+#: src/evolution-webcal-notify.c:329
+#, c-format
+msgid ""
+"You are already subscribed to the calendar \"%s\". Please subscribe to "
+"another calendar."
+msgstr ""
+"Du prenumererar redan på kalendern \"%s\". Prenumerera på en annan kalender."
+
+#: src/evolution-webcal-notify.c:332
+msgid "<b>Already Subscribed</b>"
+msgstr "<b>Prenumererar redan</b>"
+
+#: src/evolution-webcal-notify.c:357
+msgid "Subscribe to Calendar"
+msgstr "Prenumerera på kalendern"
+
+#: src/evolution-webcal-notify.c:402
+msgid "_Subscribe"
+msgstr "_Prenumerera"
+
+#. Description
+#: src/evolution-webcal-notify.c:441
+msgid "No Description"
+msgstr "Ingen beskrivning"
+
+#. Refresh entry label
+#: src/evolution-webcal-notify.c:459
+msgid "_Refresh Every:"
+msgstr "_Uppdatera var:"
+
+#. Color picker label
+#: src/evolution-webcal-notify.c:465
+msgid "C_olor:"
+msgstr "F_ärg:"
+
+#: src/evolution-webcal-notify.c:494
+msgid "Days"
+msgstr "dag"
+
+#: src/evolution-webcal-notify.c:498
+msgid "Hours"
+msgstr "timme"
+
+#: src/evolution-webcal-notify.c:502
+msgid "Minutes"
+msgstr "minut"
+
+#: src/evolution-webcal-notify.c:506
+msgid "Weeks"
+msgstr "vecka"
+
+#~ msgid "No Tasks or Events Found"
+#~ msgstr "Inga uppgifter eller evenemang hittades"
+
+#~ msgid "Color:"
+#~ msgstr "Färg:"
+
+#~ msgid "_Color:"
+#~ msgstr "_Färg:"
+
+#~ msgid "C_olor"
+#~ msgstr "Färg"
+
+#~ msgid "_Color"
+#~ msgstr "_Färg"
+
+#~ msgid "Color"
+#~ msgstr "Färg"
+
+#~ msgid "Invalid URI"
+#~ msgstr "Ogiltig URI"
+
+#~ msgid "Already Subscribed"
+#~ msgstr "Prenumererar redan"

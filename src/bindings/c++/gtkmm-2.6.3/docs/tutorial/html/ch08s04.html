@@ -1,0 +1,74 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>The Selection</title><meta name="generator" content="DocBook XSL Stylesheets V1.65.1"><link rel="home" href="index.html" title="Programming with gtkmm"><link rel="up" href="ch08.html" title="Chapter 8. The TreeView widget"><link rel="previous" href="ch08s03.html" title="Iterating over Model Rows"><link rel="next" href="ch08s05.html" title="Drag and Drop"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">The Selection</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="ch08s03.html">Prev</a> </td><th width="60%" align="center">Chapter 8. The TreeView widget</th><td width="20%" align="right"> <a accesskey="n" href="ch08s05.html">Next</a></td></tr></table><hr></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="sec-treeview_selection"></a>The Selection</h2></div></div><div></div></div><p>
+To find out what rows the user has selected, get the
+Gtk::TreeView::Selection object from the TreeView, like so:
+</p><pre class="programlisting">
+Glib::RefPtr&lt;Gtk::TreeSelection&gt; refTreeSelection =
+m_TreeView.get_selection();
+</pre><p>
+</p><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2500283"></a>Single or multiple selection</h3></div></div><div></div></div><p>
+By default, only single rows can be selected, but you can allow
+multiple selection by setting the mode, like so:
+</p><pre class="programlisting">
+refTreeSelection-&gt;set_mode(Gtk::SELECTION_MULTIPLE);
+</pre><p>
+</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2500302"></a>The selected rows</h3></div></div><div></div></div><p>
+For single-selection, you can just call get_selected(), like so:
+</p><pre class="programlisting">
+TreeModel::iterator iter = refTreeSelection-&gt;get_selected();
+if(iter) //If anything is selected
+{
+  TreeModel::Row row = *iter;
+  //Do something with the row.
+}
+</pre><p>
+</p><p>
+For multiple-selection, you need to define a callback, and give it to
+selected_foreach(), selected_foreach_path(), or selected_foreach_iter(), like so:
+</p><pre class="programlisting">
+refTreeSelection-&gt;selected_foreach_iter( 
+    sigc::mem_fun(*this, &amp;TheClass::selected_row_callback) );
+
+...
+
+void TheClass::selected_row_callback(const Gtk::TreeModel::iterator&amp; iter)
+{
+  TreeModel::Row row = *iter;
+  //Do something with the row.
+}
+</pre><p>
+</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2500348"></a>The "changed" signal</h3></div></div><div></div></div><p>
+To respond to the user clicking on a row or range of rows, connect to the signal
+  like so:
+</p><pre class="programlisting">
+refTreeSelection-&gt;signal_changed().connect(
+  sigc::mem_fun(*this, &amp;Example_StockBrowser::on_selection_changed)
+);
+</pre><p>
+</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2500368"></a>Preventing row selection</h3></div></div><div></div></div><p>Maybe the user should not be able to select every item in your list or tree. For instance, in the gtk-demo, you can select a demo to see the source code, but it doesn't make any sense to select a demo category.</p><p>To control which rows can be selected, use the <tt class="literal">set_select_function()</tt> method, providing a <tt class="literal">sigc::slot</tt> callback. For instance:
+</p><pre class="programlisting">
+m_refTreeSelection-&gt;set_select_function( sigc::mem_fun(*this, &amp;DemoWindow::select_function) );
+</pre><p>
+and then
+</p><pre class="programlisting">
+bool DemoWindow::select_function(const Glib::RefPtr&lt;Gtk::TreeModel&gt;&amp; model,
+                                 const Gtk::TreeModel::Path&amp; path, bool)
+{
+  const Gtk::TreeModel::iterator iter = model-&gt;get_iter(path);
+  return iter-&gt;children().empty(); // only allow leaf nodes to be selected
+}
+</pre><p>
+</p></div><div class="sect2" lang="en"><div class="titlepage"><div><div><h3 class="title"><a name="id2500419"></a>Changing the selection</h3></div></div><div></div></div><p>
+To change the selection, specify a Gtk::TreeModel::iterator or
+Gtk::TreeModel::Row, like so:
+</p><pre class="programlisting">
+Gtk::TreeModel::Row row = m_refModel-&gt;children()[5]; //The fifth row.
+if(row)
+  refTreeSelection-&gt;select(row);
+</pre><p>
+or
+</p><pre class="programlisting">
+Gtk::TreeModel::iterator iter = m_refModel-&gt;children().begin()
+if(iter)
+  refTreeSelection-&gt;select(iter);
+</pre><p>
+</p></div></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ch08s03.html">Prev</a> </td><td width="20%" align="center"><a accesskey="u" href="ch08.html">Up</a></td><td width="40%" align="right"> <a accesskey="n" href="ch08s05.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Iterating over Model Rows </td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top"> Drag and Drop</td></tr></table></div></body></html>

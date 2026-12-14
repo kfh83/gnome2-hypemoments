@@ -1,0 +1,739 @@
+# Copyright (C) 2005 Free Software Foundation, Inc.
+# Ivar Smolin <okul@linux.ee>, 2005
+# Priit Laes <amd@tt.ee>, 2005
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gpdf\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-02-08 23:26+0100\n"
+"PO-Revision-Date: 2005-02-15 09:17+0200\n"
+"Last-Translator: Ivar Smolin <okul@linux.ee>\n"
+"Language-Team: Estonian <gnome-et@linux.ee>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: gpdf.desktop.in.h:1 shell/gpdf.c:948 xpdf/GNOME_PDF.server.in.in.h:5
+msgid "PDF Viewer"
+msgstr "PDF'i vaataja"
+
+#: gpdf.desktop.in.h:2
+msgid "View PDF files"
+msgstr "PDF failide vaatlemine"
+
+#: gpdf.schemas.in.h:1
+msgid "Default sidebar page"
+msgstr "Vaikimisi külgpaani lehekülg"
+
+#: gpdf.schemas.in.h:2
+msgid "Default sidebar size"
+msgstr "Vaikimisi külgpaani suurus"
+
+#: gpdf.schemas.in.h:3
+msgid "Show sidebar by default"
+msgstr "Näitab külgpaani vaikimisi"
+
+#: shell/eel-vfs-extensions.c:691
+msgid " (invalid Unicode)"
+msgstr " (vigane Unicode kodeering)"
+
+#: shell/gpdf-recent-view-toolitem.c:124 shell/gpdf-window-ui.xml.h:4
+msgid "Open a file"
+msgstr "Avab faili"
+
+#: shell/gpdf-recent-view-toolitem.c:127
+msgid "Open a recently used file"
+msgstr "Avab viimati kasutatud faili"
+
+#: shell/gpdf-recent-view-toolitem.c:130
+msgid "Recent"
+msgstr ""
+
+#: shell/gpdf-window-ui.xml.h:1
+msgid "About this application"
+msgstr "Sellest rakendusest lähemalt"
+
+#: shell/gpdf-window-ui.xml.h:2
+msgid "Close window"
+msgstr "Sulge aken"
+
+#: shell/gpdf-window-ui.xml.h:3
+msgid "Online manual for this application"
+msgstr "Onlain manuaal selle rakenduse jaoks"
+
+#: shell/gpdf-window-ui.xml.h:5
+msgid "Toggle fullscreen mode"
+msgstr "Täisekraanivaate sisse- ja väljalülitamine"
+
+#: shell/gpdf-window-ui.xml.h:6
+msgid "_About"
+msgstr "_Programmist lähemalt"
+
+#: shell/gpdf-window-ui.xml.h:7
+msgid "_Close"
+msgstr "_Sulge"
+
+#: shell/gpdf-window-ui.xml.h:8
+msgid "_Contents"
+msgstr "_Sisukord"
+
+#: shell/gpdf-window-ui.xml.h:9 xpdf/gpdf-control-ui.xml.h:34
+msgid "_File"
+msgstr "_Fail"
+
+#: shell/gpdf-window-ui.xml.h:10
+msgid "_Full Screen"
+msgstr "_Täisekraan"
+
+#: shell/gpdf-window-ui.xml.h:11
+msgid "_Help"
+msgstr "_Abi"
+
+#: shell/gpdf-window-ui.xml.h:12
+msgid "_Open..."
+msgstr "_Ava..."
+
+#: shell/gpdf-window-ui.xml.h:13 xpdf/gpdf-control-ui.xml.h:43
+msgid "_View"
+msgstr "_Vaata"
+
+#: shell/gpdf.c:142
+msgid "Could not initialize Bonobo!\n"
+msgstr "Bonobo'd ei saa lähtestada!\n"
+
+#: shell/gpdf.c:263 shell/gpdf.c:266 xpdf/GNOME_PDF.server.in.in.h:4
+#: xpdf/gpdf-control.cc:1973 xpdf/gpdf-control.cc:2005
+#: xpdf/gpdf-control.cc:2024 xpdf/gpdf-control.cc:2520
+msgid "PDF Document"
+msgstr "PDF dokument"
+
+#: shell/gpdf.c:462
+msgid "Exit Full Screen"
+msgstr "Lõpeta täisekraan"
+
+#: shell/gpdf.c:559
+msgid "Load file"
+msgstr "Faili laadimine"
+
+#: shell/gpdf.c:568 xpdf/gpdf-control.cc:1120
+msgid "PDF Documents"
+msgstr "PDF Documendid"
+
+#: shell/gpdf.c:572 xpdf/gpdf-control.cc:1126
+msgid "All Files"
+msgstr "Kõik failid"
+
+#: shell/gpdf.c:694
+msgid "Derek B. Noonburg, Xpdf author."
+msgstr "Derek B. Noonburg, Xpdf'i author."
+
+#: shell/gpdf.c:695
+msgid "Martin Kretzschmar, GNOME port maintainer."
+msgstr "Martin Kretzschmar, GNOME portide hooldaja."
+
+#: shell/gpdf.c:696
+msgid "Michael Meeks, GNOME port creator."
+msgstr "Michael Meeks, GNOME portide looja."
+
+#. please localize as R&eacute;mi (R\303\251mi)
+#: shell/gpdf.c:698
+msgid "Remi Cohen-Scali."
+msgstr "Remi Cohen-Scali."
+
+#: shell/gpdf.c:699
+msgid "Miguel de Icaza."
+msgstr "Miguel de Icaza."
+
+#: shell/gpdf.c:700
+msgid "Nat Friedman."
+msgstr "Nat Friedman."
+
+#: shell/gpdf.c:701
+msgid "Ravi Pratap."
+msgstr "Ravi Pratap."
+
+#: shell/gpdf.c:706
+msgid "Chee Bin HOH <cbhoh@mimos.my>"
+msgstr "Chee Bin HOH <cbhoh@mimos.my>"
+
+#: shell/gpdf.c:707
+msgid "Breda McColgan <BredaMcColgan@sun.com>"
+msgstr "Breda McColgan <BredaMcColgan@sun.com>"
+
+#: shell/gpdf.c:723 shell/gpdf.c:738
+msgid "translator-credits"
+msgstr ""
+"Ivar Smolin <okul@linux.ee>, 2005\n"
+"Priit Laes <amd@tt.ee>, 2005\n"
+"\n"
+"GNOME Translation Project Eesti meeskond.\n"
+"http://et-gnome.sourceforge.net\n"
+"Veateated, parandused: <gnome-et@linux.ee>"
+
+#: shell/gpdf.c:726
+msgid "Glyph & Cog, LLC and authors"
+msgstr "Glyph & Cog, LLC ja autorid"
+
+#: shell/gpdf.c:731 xpdf/GNOME_PDF.server.in.in.h:1
+msgid "GNOME PDF Viewer"
+msgstr "GNOME PDF'ivaataja"
+
+#: shell/gpdf.c:734
+msgid "A PDF viewer based on Xpdf"
+msgstr "Xpdf'il põhinev PDF'i vaataja"
+
+#: xpdf/GNOME_PDF.server.in.in.h:2
+msgid "GNOME PDF viewer factory"
+msgstr ""
+
+#: xpdf/GNOME_PDF.server.in.in.h:3
+msgid "Nautilus PDF Property Page"
+msgstr "Nautiluse PDF omaduste leht"
+
+#: xpdf/GNOME_PDF.server.in.in.h:6
+msgid "PDF document viewer factory"
+msgstr ""
+
+#: xpdf/GNOME_PDF.server.in.in.h:7
+msgid "View as PDF Document"
+msgstr "Vaata PDF dokumendina"
+
+#: xpdf/eel-gconf-extensions.c:74
+msgid ""
+"Cannot find a schema for gpdf preferences. \n"
+"Check your gconf setup, look at gpdf FAQ for \n"
+"more info"
+msgstr ""
+
+#: xpdf/eel-gconf-extensions.c:101
+#, c-format
+msgid ""
+"GConf error:\n"
+"  %s"
+msgstr ""
+"GConf'i viga:\n"
+"  %s"
+
+#: xpdf/gpdf-annots-view.cc:288 xpdf/gpdf-annots-view.cc:289
+msgid "Parent control"
+msgstr ""
+
+#: xpdf/gpdf-annots-view.cc:916
+msgid "Owner/Title"
+msgstr "Omanik/Pealkiri"
+
+#: xpdf/gpdf-annots-view.cc:925
+msgid "Opened"
+msgstr "Avatud"
+
+#: xpdf/gpdf-annots-view.cc:1070 xpdf/gpdf-annots-view.cc:1086
+#: xpdf/gpdf-thumbnails-view.cc:1466 xpdf/gpdf-thumbnails-view.cc:1482
+msgid "Not yet implemented!"
+msgstr "Pole veel implementeeritud!"
+
+#: xpdf/gpdf-annots-view.cc:1071
+msgid "Annotations Filter feature not yet implemented... Sorry."
+msgstr ""
+
+#: xpdf/gpdf-annots-view.cc:1087
+msgid "Annotations Plug-ins management feature not yet implemented... Sorry."
+msgstr ""
+
+#: xpdf/gpdf-bookmarks-view.cc:128
+msgid "Expand"
+msgstr "Laienda"
+
+#: xpdf/gpdf-bookmarks-view.cc:129
+msgid "Expand all bookmarks under this one"
+msgstr "Laiendab kõik selle järjehoidja all olevad kirjed"
+
+#: xpdf/gpdf-bookmarks-view.cc:130
+msgid "Collapse"
+msgstr "Ahenda"
+
+#: xpdf/gpdf-bookmarks-view.cc:131
+msgid "Collapse all bookmarks under this one"
+msgstr "Ahendab kõik selle järjehoidja all olevad järjehoidjad"
+
+#: xpdf/gpdf-bookmarks-view.cc:132
+msgid "Expand All"
+msgstr "Laienda kõik"
+
+#: xpdf/gpdf-bookmarks-view.cc:133
+msgid "Expand All bookmarks in bookmarks tree"
+msgstr "Laiendab kõik puus olevad järjehoidjad"
+
+#: xpdf/gpdf-bookmarks-view.cc:134
+msgid "Collapse All"
+msgstr "Ahenda kõik"
+
+#: xpdf/gpdf-bookmarks-view.cc:135
+msgid "Collapse All bookmarks in bookmarks tree"
+msgstr "Ahendab kõik puus olevad järjehoidjad"
+
+#: xpdf/gpdf-control-ui.xml.h:1
+msgid "Back"
+msgstr "Tagasi"
+
+#: xpdf/gpdf-control-ui.xml.h:2
+msgid "Best Fit"
+msgstr "Sobita vaade"
+
+#: xpdf/gpdf-control-ui.xml.h:3
+msgid "Best _Fit"
+msgstr "S_obita vaade"
+
+#: xpdf/gpdf-control-ui.xml.h:4
+msgid "Change the visibility of the sidebar"
+msgstr ""
+
+#: xpdf/gpdf-control-ui.xml.h:5
+msgid "Expand to a larger size"
+msgstr "Suurendab vaadet"
+
+#: xpdf/gpdf-control-ui.xml.h:6
+msgid "First"
+msgstr "Esimene"
+
+#: xpdf/gpdf-control-ui.xml.h:7
+msgid "Fit Width"
+msgstr "Sobita akna laiusega"
+
+#: xpdf/gpdf-control-ui.xml.h:8
+msgid "Fit page _width"
+msgstr "Sobita akna _laiusega"
+
+#: xpdf/gpdf-control-ui.xml.h:9
+msgid "Fo_rward"
+msgstr "E_dasi"
+
+#: xpdf/gpdf-control-ui.xml.h:10
+msgid "Forward"
+msgstr "Edasi"
+
+#: xpdf/gpdf-control-ui.xml.h:11
+msgid "Go backward in history"
+msgstr "Liigub ajaloos sammu võrra tagasi"
+
+#: xpdf/gpdf-control-ui.xml.h:12
+msgid "Go forward in history"
+msgstr "Liigub ajaloos sammu võrra edasi"
+
+#: xpdf/gpdf-control-ui.xml.h:13
+msgid "In"
+msgstr "Sisse"
+
+#: xpdf/gpdf-control-ui.xml.h:14
+msgid "Last"
+msgstr "Viimane"
+
+#: xpdf/gpdf-control-ui.xml.h:15
+msgid "Next"
+msgstr "Järgmine"
+
+#: xpdf/gpdf-control-ui.xml.h:16
+msgid "Out"
+msgstr "Välja"
+
+#: xpdf/gpdf-control-ui.xml.h:17
+msgid "Previous"
+msgstr "Eelmine"
+
+#: xpdf/gpdf-control-ui.xml.h:18 xpdf/gpdf-control.cc:940
+msgid "Print"
+msgstr "Trükkimine"
+
+#: xpdf/gpdf-control-ui.xml.h:19
+msgid "Print the current file"
+msgstr "Trükib käesoleva faili"
+
+#: xpdf/gpdf-control-ui.xml.h:20
+msgid "Proper_ties"
+msgstr "_Eelistused"
+
+#: xpdf/gpdf-control-ui.xml.h:21 xpdf/gpdf-control.cc:1112
+msgid "Save a Copy"
+msgstr "Koopia salvestamine"
+
+#: xpdf/gpdf-control-ui.xml.h:22
+msgid "Save the current PDF document with a new filename"
+msgstr "Salvestab avatud PDF dokumendi uue nime alla"
+
+#: xpdf/gpdf-control-ui.xml.h:23
+msgid "Shrink to a smaller size"
+msgstr "Vähendab vaadet"
+
+#: xpdf/gpdf-control-ui.xml.h:24
+msgid "Size to fit the page"
+msgstr "Sobitab suuruse leheküljele"
+
+#: xpdf/gpdf-control-ui.xml.h:25
+msgid "Size to fit the page width"
+msgstr "Sobitab suuruse lehekülje laiusega"
+
+#: xpdf/gpdf-control-ui.xml.h:26
+msgid "View properties of the displayed document"
+msgstr "Kuvatava dokumendi omaduste vaatamine"
+
+#: xpdf/gpdf-control-ui.xml.h:27
+msgid "View the first page"
+msgstr "Liigub esimesele leheküljele"
+
+#: xpdf/gpdf-control-ui.xml.h:28
+msgid "View the last page"
+msgstr "Liigub viimasele leheküljele"
+
+#: xpdf/gpdf-control-ui.xml.h:29
+msgid "View the next page"
+msgstr "Liigub järgmisele leheküljele"
+
+#: xpdf/gpdf-control-ui.xml.h:30
+msgid "View the previous page"
+msgstr "Liigub eelmisele leheküljele"
+
+#: xpdf/gpdf-control-ui.xml.h:31
+msgid "Zoom _In"
+msgstr "_Suurenda"
+
+#: xpdf/gpdf-control-ui.xml.h:32
+msgid "Zoom _Out"
+msgstr "_Vähenda"
+
+#: xpdf/gpdf-control-ui.xml.h:33
+msgid "_Back"
+msgstr "_Tagasi"
+
+#: xpdf/gpdf-control-ui.xml.h:35
+msgid "_First Page"
+msgstr "_Esimesele leheküljele"
+
+#: xpdf/gpdf-control-ui.xml.h:36
+msgid "_Go"
+msgstr "_Liikumine"
+
+#: xpdf/gpdf-control-ui.xml.h:37
+msgid "_Last Page"
+msgstr "_Viimasele leheküljele"
+
+#: xpdf/gpdf-control-ui.xml.h:38
+msgid "_Next Page"
+msgstr "_Järgmisele leheküljele"
+
+#: xpdf/gpdf-control-ui.xml.h:39
+msgid "_Previous Page"
+msgstr "Ee_lmisele leheküljele"
+
+#: xpdf/gpdf-control-ui.xml.h:40
+msgid "_Print..."
+msgstr "_Trüki..."
+
+#: xpdf/gpdf-control-ui.xml.h:41
+msgid "_Save a Copy..."
+msgstr "Sa_lvesta koopia"
+
+#: xpdf/gpdf-control-ui.xml.h:42
+msgid "_Sidebar"
+msgstr "_Külgpaan"
+
+#: xpdf/gpdf-control.cc:565
+msgid "Documentation Error"
+msgstr "Dokumentatsiooni viga"
+
+#: xpdf/gpdf-control.cc:769
+#, c-format
+msgid "Printing: Page %d."
+msgstr "Trükkimine: lehekülg %d."
+
+#: xpdf/gpdf-control.cc:897
+#, c-format
+msgid ""
+"You were trying to print to a printer using the \"%s\" driver. This program "
+"requires a PostScript printer driver."
+msgstr ""
+
+#: xpdf/gpdf-control.cc:900
+msgid ""
+"You were trying to print to a printer that does not use PostScript. This "
+"program requires a PostScript printer driver."
+msgstr ""
+
+#: xpdf/gpdf-control.cc:904
+msgid "Printing is not supported on this printer."
+msgstr ""
+
+#: xpdf/gpdf-control.cc:943
+msgid "_Pages"
+msgstr "_Leheküljed"
+
+#: xpdf/gpdf-control.cc:1053
+#, c-format
+msgid "A file named \"%s\" already exists."
+msgstr ""
+
+#: xpdf/gpdf-control.cc:1059
+msgid "Do you want to replace it with the one you are saving?"
+msgstr ""
+
+#: xpdf/gpdf-control.cc:1065
+msgid "_Replace"
+msgstr "_Asenda"
+
+#: xpdf/gpdf-control.cc:1073
+msgid "Question"
+msgstr "Küsimus"
+
+#: xpdf/gpdf-control.cc:1091
+#, c-format
+msgid "The file could not be saved as \"%s\"."
+msgstr "Faili ei saa salvestada nimega \"%s\"."
+
+#: xpdf/gpdf-control.cc:1198
+msgid "PDF Properties"
+msgstr "PDF'i omadused"
+
+#: xpdf/gpdf-control.cc:2028
+#, c-format
+msgid "Loading of %s failed."
+msgstr "Tõrge %s avamisel."
+
+#: xpdf/gpdf-control.cc:2369
+msgid "Bookmarks"
+msgstr "Järjehoidjad"
+
+#: xpdf/gpdf-control.cc:2373
+msgid "Pages"
+msgstr "Leheküljed"
+
+#: xpdf/gpdf-control.cc:2378
+msgid "Annotations"
+msgstr ""
+
+#: xpdf/gpdf-link-canvas-item.cc:258 xpdf/gpdf-link-canvas-item.cc:259
+msgid "Link"
+msgstr "Viide"
+
+#: xpdf/gpdf-link-canvas-item.cc:265 xpdf/gpdf-link-canvas-item.cc:266
+msgid "UsingHandCursor"
+msgstr ""
+
+#: xpdf/gpdf-links-canvas-layer.cc:219 xpdf/gpdf-links-canvas-layer.cc:220
+msgid "Links"
+msgstr "Viited"
+
+#: xpdf/gpdf-persist-file.cc:224 xpdf/gpdf-persist-stream.cc:213
+msgid "_Open Document"
+msgstr "_Ava dokument"
+
+#: xpdf/gpdf-persist-file.cc:251 xpdf/gpdf-persist-stream.cc:240
+msgid "Enter document password:"
+msgstr "Sisesta dokumendi parool:"
+
+#: xpdf/gpdf-persist-file.cc:252 xpdf/gpdf-persist-stream.cc:241
+msgid ""
+"This document is encrypted and this operation requires the document's "
+"password"
+msgstr ""
+
+#. translators: page catalog is a part of the PDF file
+#. The last period (.) is missing on purpose
+#: xpdf/gpdf-persist-file.cc:337
+msgid "The PDF file is damaged. Its page catalog could not be read"
+msgstr "PDF fail on rikutud, selle leheküljekataloogi ei saa lugeda"
+
+#: xpdf/gpdf-persist-file.cc:341
+msgid ""
+"The PDF file is damaged or it is not a PDF file. It could not be repaired"
+msgstr ""
+"See pole PDF fail või on see fail rikutud. Seda ei saa parandada"
+
+#: xpdf/gpdf-persist-file.cc:345
+msgid "The PDF document is encrypted and you didn't enter the correct password"
+msgstr "See PDF dokument on krüptitud ja sa ei sisestanud õiget parooli"
+
+#: xpdf/gpdf-print-progress-dialog.glade.h:1
+msgid "Printing"
+msgstr "Trükkimine"
+
+#: xpdf/gpdf-print-progress-dialog.glade.h:2
+msgid "Printing: Preparing."
+msgstr "Trükkimine: ettevalmistus."
+
+#: xpdf/gpdf-properties-dialog.glade.h:1
+msgid "Author:"
+msgstr "Autor:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:2
+msgid "Created:"
+msgstr "Loodud:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:3
+msgid "Creator:"
+msgstr "Looja:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:4
+msgid "Keywords:"
+msgstr "Võtmesõnad:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:5
+msgid "Modified:"
+msgstr "Muudetud:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:6
+msgid "Number of Pages:"
+msgstr "Lehekülgede arv:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:7
+msgid "Optimized:"
+msgstr "Optimeeritud:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:8
+msgid "PDF Version:"
+msgstr "PDF versioon:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:9
+msgid "Producer:"
+msgstr "Tootja:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:10
+msgid "Security:"
+msgstr "Turvalisus:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:11
+msgid "Subject:"
+msgstr "Teema:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:12
+msgid "Title:"
+msgstr "Pealkiri:"
+
+#: xpdf/gpdf-properties-dialog.glade.h:13 xpdf/pdf-info-dict-util.cc:49
+#: xpdf/pdf-properties-display.c:225 xpdf/pdf-properties-display.c:233
+#: xpdf/pdf-properties-display.c:241 xpdf/pdf-properties-display.c:249
+#: xpdf/pdf-properties-display.c:258 xpdf/pdf-properties-display.c:267
+#: xpdf/pdf-properties-display.c:275 xpdf/pdf-properties-display.c:284
+#: xpdf/pdf-properties-display.c:292 xpdf/pdf-properties-display.c:301
+#: xpdf/pdf-properties-display.c:309 xpdf/pdf-properties-display.c:317
+msgid "Unknown"
+msgstr "Teadmata"
+
+#: xpdf/gpdf-sidebar.c:350 xpdf/gpdf-sidebar.c:373
+msgid "Select sidebar page by title for displaying it"
+msgstr "Valib külgpaani lehekülje kuvamiseks peatüki järgi"
+
+#: xpdf/gpdf-sidebar.c:405 xpdf/gpdf-sidebar.c:422
+msgid "Click to open page tools menu"
+msgstr "Lehekülje tööriistade menüü jaoks kliki siia"
+
+#: xpdf/gpdf-sidebar.c:441
+msgid "Remove page if it is removeable"
+msgstr "Eemaldab lehekülje kui see on eemaldatav"
+
+#: xpdf/gpdf-sidebar.c:468
+msgid "Close sidebar"
+msgstr "Sulge külgpaan"
+
+#: xpdf/gpdf-thumbnails-view.cc:1467
+msgid "Thumbnail Generation feature not yet implemented... Sorry."
+msgstr ""
+
+#: xpdf/gpdf-thumbnails-view.cc:1483
+msgid "All Thumbnails Generation feature not yet implemented... Sorry."
+msgstr ""
+
+#: xpdf/gpdf-view.cc:366
+#, c-format
+msgid "No application was found to open the URI: %s"
+msgstr "URI avamiseks ei leitud rakendust: %s"
+
+#: xpdf/gpdf-view.cc:369
+msgid "Application Launch Failure!"
+msgstr "Tõrge rakenduse kävitamisel!"
+
+#: xpdf/gpdf-view.cc:479
+#, c-format
+msgid "Go to page #%d"
+msgstr "Liigu leheküljele %d"
+
+#: xpdf/gpdf-view.cc:513
+#, c-format
+msgid "Go to file %s:#%d"
+msgstr ""
+
+#: xpdf/gpdf-view.cc:515
+msgid "Broken link"
+msgstr "Katkine viit"
+
+#: xpdf/gpdf-view.cc:535
+#, c-format
+msgid "Launch: %s %s"
+msgstr ""
+
+#: xpdf/gpdf-view.cc:543
+#, c-format
+msgid "Browse %s"
+msgstr ""
+
+#: xpdf/gpdf-view.cc:551
+#, c-format
+msgid "Action: %s"
+msgstr "Toiming: %s"
+
+#: xpdf/gpdf-view.cc:559
+#, c-format
+msgid "Movie: %s"
+msgstr "Film: %s"
+
+#: xpdf/gpdf-view.cc:570
+#, c-format
+msgid "Unknown action: %s !"
+msgstr "Tundmatu toiming: %s !"
+
+#: xpdf/gpdf-view.cc:1601
+msgid "Document View"
+msgstr "Dokumendi vaade"
+
+#: xpdf/nautilus-pdf-property-page.cc:146
+msgid "URI currently displayed"
+msgstr "Käesolevalt kuvatav URI"
+
+#: xpdf/page-control.c:101
+#, c-format
+msgid " of %d"
+msgstr " %d'st"
+
+#: xpdf/page-control.c:219 xpdf/page-control.c:233
+msgid "Current page"
+msgstr "Käesolev lehekülg"
+
+#: xpdf/page-control.c:220
+msgid ""
+"This shows the current page number. To jump to another page, enter its "
+"number."
+msgstr ""
+"See number näitab käesoleva lehekülje numbrit. Teisele lehele liikumiseks "
+"sisesta selle lehe number."
+
+#: xpdf/page-control.c:230
+msgid "Page"
+msgstr "Lehekülg"
+
+#: xpdf/pdf-info-dict-util.cc:203
+msgid "Encrypted"
+msgstr "Krüptitud"
+
+#: xpdf/pdf-info-dict-util.cc:203
+msgid "None"
+msgstr ""
+
+#. Yes/No will be displayed in the pdf properties dialog
+#. in a table as "Optimized: No"
+#: xpdf/pdf-info-dict-util.cc:219
+msgid "Yes"
+msgstr "Jah"
+
+#: xpdf/pdf-info-dict-util.cc:219
+msgid "No"
+msgstr "Ei"
+

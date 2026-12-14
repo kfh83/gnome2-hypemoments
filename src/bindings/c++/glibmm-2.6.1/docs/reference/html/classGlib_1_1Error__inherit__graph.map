@@ -1,0 +1,10 @@
+base referer
+rect $classGlib_1_1ConvertError.html 290,7 400,31
+rect $classGlib_1_1FileError.html 301,55 389,79
+rect $classGlib_1_1IOChannelError.html 281,103 409,127
+rect $classGlib_1_1MarkupError.html 290,151 400,175
+rect $classGlib_1_1OptionError.html 292,198 398,222
+rect $classGlib_1_1ShellError.html 297,246 393,270
+rect $classGlib_1_1SpawnError.html 292,294 398,318
+rect $classGlib_1_1ThreadError.html 292,342 398,366
+rect $classGlib_1_1Exception.html 18,175 114,198

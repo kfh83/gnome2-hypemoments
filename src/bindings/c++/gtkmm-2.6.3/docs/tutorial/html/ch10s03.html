@@ -1,0 +1,28 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>Popup Menus</title><meta name="generator" content="DocBook XSL Stylesheets V1.65.1"><link rel="home" href="index.html" title="Programming with gtkmm"><link rel="up" href="ch10.html" title="Chapter 10. Menus and Toolbars"><link rel="previous" href="ch10s02.html" title="UIManager"><link rel="next" href="ch10s04.html" title="Examples"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">Popup Menus</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="ch10s02.html">Prev</a> </td><th width="60%" align="center">Chapter 10. Menus and Toolbars</th><td width="20%" align="right"> <a accesskey="n" href="ch10s04.html">Next</a></td></tr></table><hr></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="sec-menus-popup"></a>Popup Menus</h2></div></div><div></div></div><p>
+Menus are normally just added to a window, but they can also be displayed temporarily as the result of a mouse button click. For instance, a context menu might be diplayed when the user clicks their right mouse button.</p><p>The UI layout for a popup menu should use the <tt class="literal">popup</tt> node. For instance:
+</p><pre class="programlisting">
+    Glib::ustring ui_info = 
+        "&lt;ui&gt;"
+        "  &lt;popup name='PopupMenu'&gt;"
+        "    &lt;menuitem action='ContextEdit'/&gt;"
+        "    &lt;menuitem action='ContextProcess'/&gt;"
+        "    &lt;menuitem action='ContextRemove'/&gt;"
+        "  &lt;/popup&gt;"
+        "&lt;/ui";
+        
+    m_refUIManager-&gt;add_ui_from_string(ui_info);
+</pre><p>
+</p><p>To show the popup menu, use <tt class="literal">Gtk::Menu</tt>'s <tt class="literal">popup()</tt> method, providing the button identifier and the time of activation, as provided by the <tt class="literal">button_press_event</tt> signal, which you will need to handle anyway. For instance:
+</p><pre class="programlisting">
+bool ExampleWindow::on_button_press_event(GdkEventButton* event)
+{
+  if( (event-&gt;type == GDK_BUTTON_PRESS) &amp;&amp; (event-&gt;button == 3) )
+  {
+    m_Menu_Popup-&gt;popup(event-&gt;button, event-&gt;time);
+    return true; //It has been handled.
+  }
+  else
+    return false;
+}
+</pre><p>
+</p></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ch10s02.html">Prev</a> </td><td width="20%" align="center"><a accesskey="u" href="ch10.html">Up</a></td><td width="40%" align="right"> <a accesskey="n" href="ch10s04.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">UIManager </td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top"> Examples</td></tr></table></div></body></html>

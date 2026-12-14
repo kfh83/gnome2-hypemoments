@@ -1,0 +1,61 @@
+/* Copyright 2003 gnome-vfsmm Development Team
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Library General Public
+ * License as published by the Free Software Foundation; either
+ * version 2 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Library General Public License for more details.
+ *
+ * You should have received a copy of the GNU Library General Public
+ * License along with this library; if not, write to the Free
+ * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ */
+
+namespace Gnome
+{
+
+namespace Vfs
+{
+
+MimeAction::MimeAction()
+: gobject_ (0)
+{
+}
+
+MimeAction::~MimeAction()
+{
+  if(gobject_)
+    gnome_vfs_mime_action_free(gobject_);
+}
+
+void MimeAction::assign_gobj(GnomeVFSMimeAction* src)
+{
+  if(src != gobject_)
+  {
+    if(gobject_)
+      gnome_vfs_mime_action_free(gobject_);
+
+    gobject_ = src;
+  }
+}
+
+void MimeAction::launch(const Glib::ListHandle<Glib::ustring>& uris) throw(exception)
+{
+  GnomeVFSResult result = gnome_vfs_mime_action_launch(gobj(), uris.data());
+  handle_result(result);
+}
+
+void MimeAction::launch(const Glib::ListHandle<Glib::ustring>& uris, const Glib::ustring& envp) throw(exception)
+{
+  const char* temp_str = envp.c_str();
+  GnomeVFSResult result = gnome_vfs_mime_action_launch_with_env(gobj(), uris.data(), const_cast<char**>(&temp_str));
+  handle_result(result);
+}
+
+} //namespace Vfs
+
+} //namespace Gnome

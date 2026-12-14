@@ -1,0 +1,4246 @@
+# translation of gnome-system-tools.HEAD.po to Dutch
+# translation of gnome-system-tools.HEAD.nl.po to Dutch
+# Dutch translation of gnome-system-tools.
+# Copyright (C) 2002,2003 Free Software Foundation, Inc.
+# Ronald Bultje <rbultje@ronald.bitfreak.net>, 2002.
+# Vincent van Adrighem <V.vanAdrighem@dirck.mine.nu>, 2003.
+# Tino Meinen <a.t.meinen@chello.nl>, 2003, 2004, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-system-tools.HEAD\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-02-26 15:07+0100\n"
+"PO-Revision-Date: 2005-02-26 17:11+0100\n"
+"Last-Translator: Tino Meinen <a.t.meinen@chello.nl>\n"
+"Language-Team: Dutch <vertaling@vrijschrift.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# extern systeembeheer/systeembeheer op afstand
+#: gnome-system-tools.schemas.in.h:1
+msgid ""
+"Comma separated list of hosts that the GST will be able to access when the "
+"remote configuration option is enabled"
+msgstr ""
+"Een lijst met hosts, gescheiden door komma's, die GNOME System Tools kan "
+"gebruiken als systeembeheer op afstand mogelijk is"
+
+#: gnome-system-tools.schemas.in.h:2
+msgid "Last GST version executed"
+msgstr "Versienummer laatste GST"
+
+# bootloader zou kunnen worden vertaald met opstartlader
+# dit moet dan wel overal worden gedaan
+#: gnome-system-tools.schemas.in.h:3
+msgid "Preferred bootloader that boot-admin will configure"
+msgstr "Voorkeurs-bootloader die door boot-admin zal worden geconfigureerd"
+
+#: gnome-system-tools.schemas.in.h:4
+msgid "Remote hosts"
+msgstr "Externe hosts"
+
+# tooltip
+#: gnome-system-tools.schemas.in.h:5
+msgid ""
+"The GST are able to do remote configuration through SSH, enable this option "
+"to use this feature"
+msgstr ""
+"De GNOME System Tools zijn in staat om via SSH op afstand te configureren. "
+"Met deze optie kunt u deze functie activeren"
+
+#: gnome-system-tools.schemas.in.h:6
+msgid "The last GST version that this computer has run"
+msgstr "De laatst actieve GST-versie op deze computer"
+
+#: gnome-system-tools.schemas.in.h:7
+msgid ""
+"This key stores the bootloader that boot-admin will configure if there are "
+"more than one installed, if it's not set or isn't valid, then boot-admin "
+"will ask the user"
+msgstr ""
+"Deze sleutel bevat de bootloader die door boot-admin wordt geconfigureerd "
+"als er meer dan één is geïnstalleerd. Als het niet is ingesteld of ongeldig "
+"is zal boot-admin de gebruiker erom vragen"
+
+#: gnome-system-tools.schemas.in.h:8
+msgid "Whether the tools will use remote administration or not"
+msgstr "Of systeembeheer op afstand mogelijk is of niet"
+
+#: gnome-system-tools.schemas.in.h:9
+msgid "Whether the users-admin tool should show all users and groups or not"
+msgstr "Of gebruikersbeheer alle gebruikers en groepen moet weergeven of niet"
+
+#: gnome-system-tools.schemas.in.h:10
+msgid "Whether the warning dialog should be shown or not"
+msgstr "Of een waarschuwingsdialoogvenster weergegeven moet worden of niet"
+
+#: interfaces/boot.glade.in.h:1
+msgid "/dev/hda"
+msgstr "/dev/hda"
+
+#: interfaces/boot.glade.in.h:2
+msgid "/dev/hdb"
+msgstr "/dev/hdb"
+
+#: interfaces/boot.glade.in.h:3
+msgid "/dev/hdc"
+msgstr "/dev/hdc"
+
+#: interfaces/boot.glade.in.h:4
+msgid "/dev/hdd"
+msgstr "/dev/hdd"
+
+#: interfaces/boot.glade.in.h:5
+msgid "<b>Security</b>"
+msgstr "<b>Veiligheid</b>"
+
+# selecteer welke van deze u wilt configureren
+#: interfaces/boot.glade.in.h:6
+msgid ""
+"<span size=\"larger\" weight=\"bold\">Several bootloaders have been found</"
+"span>\n"
+"\n"
+"please select which do you want to configure"
+msgstr ""
+"<span size=\"larger\" weight=\"bold\">Er zijn meerdere bootloaders op uw "
+"systeem gevonden.</span>\n"
+"\n"
+"Selecteer welke u wilt configureren"
+
+#: interfaces/boot.glade.in.h:9 interfaces/users.glade.in.h:3
+msgid "<span weight=\"bold\">Basic Settings</span>"
+msgstr "<span weight=\"bold\">Basisinstellingen</span>"
+
+#: interfaces/boot.glade.in.h:10
+msgid "<span weight=\"bold\">Image Settings</span>"
+msgstr "<span weight=\"bold\">Image-instellingen</span>"
+
+#: interfaces/boot.glade.in.h:11
+msgid "<span weight=\"bold\">Other Settings</span>"
+msgstr "<span weight=\"bold\">Overige instellingen</span>"
+
+#: interfaces/boot.glade.in.h:12
+msgid "<span weight=\"bold\">Starting the Computer</span>"
+msgstr "<span weight=\"bold\">Starten van de computer</span>"
+
+#: interfaces/boot.glade.in.h:13
+msgid "Ask at boot"
+msgstr "Vragen bij opstarten"
+
+#: interfaces/boot.glade.in.h:14 src/boot/main.c:70
+msgid "Boot Manager Settings"
+msgstr "Opstartbeheer"
+
+#: interfaces/boot.glade.in.h:15
+msgid ""
+"Choose a kernel image to boot, and a partition to mount as the root "
+"partition. Optionally, you may also enter append parameters which are passed "
+"to the kernel at boot time."
+msgstr ""
+"Kies een kernel-image om op te starten en een partitie waarvan opgestart "
+"moet worden. Optioneel kunnen extra parameters worden opgegeven die aan de "
+"kernel worden meegegeven bij het opstarten."
+
+#: interfaces/boot.glade.in.h:16
+msgid "Click \"Forward\" to continue"
+msgstr "Klik op \"Volgende\" om verder te gaan"
+
+#: interfaces/boot.glade.in.h:17
+msgid "Confirmation"
+msgstr "Bevestiging"
+
+#. set window title
+#: interfaces/boot.glade.in.h:18 src/boot/boot-druid.c:441
+#: src/boot/boot-druid.c:453
+msgid "Creating a new boot image"
+msgstr "Maken van een nieuw opstart-image"
+
+#: interfaces/boot.glade.in.h:19
+msgid "Don't ask me again"
+msgstr "In het vervolg niet meer vragen"
+
+#: interfaces/boot.glade.in.h:20
+msgid "Enable IDE SCSI emulation"
+msgstr "IDE-SCSI-emulatie inschakelen"
+
+#: interfaces/boot.glade.in.h:21
+msgid ""
+"Enter a name for the boot image, and specify what kind of operating system "
+"it is."
+msgstr ""
+"Geef een naam voor het opstart-image, en geef aan wat voor soort "
+"besturingssysteem het is."
+
+#: interfaces/boot.glade.in.h:22
+msgid "Finished"
+msgstr "Klaar"
+
+#: interfaces/boot.glade.in.h:23
+msgid "Manual"
+msgstr "Handmatig"
+
+#: interfaces/boot.glade.in.h:24
+msgid "Number of colors:"
+msgstr "Aantal kleuren:"
+
+#: interfaces/boot.glade.in.h:25
+msgid "Other parameters:"
+msgstr "Overige parameters:"
+
+#: interfaces/boot.glade.in.h:26
+msgid "Password"
+msgstr "Wachtwoord"
+
+#: interfaces/boot.glade.in.h:27
+msgid "Protect with password"
+msgstr "Beveiligen met wachtwoord"
+
+#: interfaces/boot.glade.in.h:28
+msgid "Resolution:"
+msgstr "Resolutie:"
+
+#: interfaces/boot.glade.in.h:29
+msgid "Seconds to wait before loading default kernel or OS"
+msgstr ""
+"Aantal seconden om te wachten alvorens het standaard besturingssysteem te "
+"starten"
+
+# selecteer een kernel-image
+#: interfaces/boot.glade.in.h:30
+msgid "Select a kernel image"
+msgstr "Een kernel-image selecteren"
+
+# selecteer een initrd-image
+#: interfaces/boot.glade.in.h:31
+msgid "Select an initrd image"
+msgstr "Een initrd-image selecteren"
+
+#: interfaces/boot.glade.in.h:32
+msgid "Specify the partition on which the operating system is installed."
+msgstr "Geef de partitie op waarop het besturingssysteem is geinstalleerd."
+
+#: interfaces/boot.glade.in.h:33
+msgid ""
+"The new boot image has been added. Please click \"Apply\" to save your "
+"changes."
+msgstr ""
+"Het nieuwe opstart-image is toegevoegd. Klik op \"Toepassen\" om de "
+"wijzigingen op te slaan."
+
+#: interfaces/boot.glade.in.h:34
+msgid ""
+"This assistant is designed to help you quickly and easily add a new boot "
+"image to your system."
+msgstr ""
+"Deze assistent is bedoeld om snel en makkelijk nieuwe opstart-images aan het "
+"systeem toe te voegen."
+
+#: interfaces/boot.glade.in.h:35
+msgid "Video modes (only frame buffer)"
+msgstr "Videomodi (alleen bij framebuffer)"
+
+#: interfaces/boot.glade.in.h:36
+msgid "_Add..."
+msgstr "_Toevoegen..."
+
+#: interfaces/boot.glade.in.h:37
+msgid "_Device:"
+msgstr "_Apparaat:"
+
+#: interfaces/boot.glade.in.h:38
+msgid "_Edit"
+msgstr "Be_werken"
+
+#: interfaces/boot.glade.in.h:39 src/boot/boot-settings.c:42
+msgid "_Initrd image path:"
+msgstr "_Initrd imagepad:"
+
+#: interfaces/boot.glade.in.h:40
+msgid "_Kernel image path:"
+msgstr "_Kernel imagepad:"
+
+#: interfaces/boot.glade.in.h:41
+msgid "_Name:"
+msgstr "_Naam:"
+
+#: interfaces/boot.glade.in.h:42
+msgid "_Operating system:"
+msgstr "Besturings_systeem:"
+
+#: interfaces/boot.glade.in.h:43
+msgid "_Parameters:"
+msgstr "_Parameters:"
+
+#: interfaces/boot.glade.in.h:44
+msgid "_Root file system device:"
+msgstr "_Root bestandssysteem apparaat:"
+
+# geef uw systeembeheerderswachtwoord
+#: interfaces/common.glade.in.h:1
+msgid ""
+"<span weight=\"bold\" size=\"larger\">Please enter your root password</span>"
+msgstr "<span weight=\"bold\" size=\"larger\">Geef uw wachtwoord voor root</span>"
+
+#: interfaces/common.glade.in.h:2
+msgid ""
+"<span weight=\"bold\" size=\"larger\">The platform you are running is not "
+"supported by this tool</span>"
+msgstr ""
+"<span weight=\"bold\" size=\"larger\">Het door u gebruikte platform wordt "
+"niet ondersteund door dit programma</span>"
+
+#: interfaces/common.glade.in.h:3
+msgid "Enter Password"
+msgstr "Geef uw wachtwoord"
+
+#: interfaces/common.glade.in.h:4
+msgid ""
+"If you know for sure that it works like one of the platforms listed below, "
+"you can select that and continue. Note, however, that this might damage the "
+"system configuration or downright cripple your computer."
+msgstr ""
+"Als u zeker weet dat het net zo werkt als een van de ondergenoemden, "
+"selecteer deze om door te gaan. Dit zou echter de systeem configuratie "
+"kunnen beschadigen of de computer kapot maken."
+
+#: interfaces/common.glade.in.h:5
+msgid "Remote administration"
+msgstr "Systeembeheer op afstand"
+
+#: interfaces/common.glade.in.h:6
+msgid "Run _Without Password"
+msgstr "Uitvoeren _zonder wachtwoord"
+
+#: interfaces/common.glade.in.h:7
+msgid ""
+"To use this tool, you need administrator privileges, if you don't provide a "
+"password, you will be unable to modify your system configuration."
+msgstr "Om dit programma-onderdeel te gebruiken heeft u beheerdersrechten nodig. Zonder wachtwoord kunt u geen wijzigingen in de systeemconfiguratie aanbrengen."
+
+#: interfaces/common.glade.in.h:8
+msgid "Unsupported Platform"
+msgstr "Platform wordt niet ondersteund"
+
+#: interfaces/common.glade.in.h:9
+msgid "Use this window to select the computer you wish to configure"
+msgstr ""
+"Gebruik dit venster om de computer te selecteren die u wilt gaan configureren"
+
+#: interfaces/common.glade.in.h:10
+msgid "_Password:"
+msgstr "_Wachtwoord:"
+
+#: interfaces/network.glade.in.h:1
+msgid ""
+"/dev/modem\n"
+"/dev/ttyS0\n"
+"/dev/ttyS1\n"
+"/dev/ttyS2\n"
+"/dev/ttyS3"
+msgstr ""
+"/dev/modem\n"
+"/dev/ttyS0\n"
+"/dev/ttyS1\n"
+"/dev/ttyS2\n"
+"/dev/ttyS3"
+
+# verbindingsgegevens?
+#: interfaces/network.glade.in.h:6
+msgid "<b>Account data</b>"
+msgstr "<b>Account-gegevens</b>"
+
+# verbindingsinstellingen
+#: interfaces/network.glade.in.h:7
+msgid "<b>Connection settings</b>"
+msgstr "<b>Verbinding instellingen</b>"
+
+#: interfaces/network.glade.in.h:8
+msgid "<b>Connection</b>"
+msgstr "<b>Verbinding</b>"
+
+#: interfaces/network.glade.in.h:9
+msgid "<b>DNS Servers</b>"
+msgstr "<b>DNS-servers</b>"
+
+#: interfaces/network.glade.in.h:10
+msgid "<b>Host Settings</b>"
+msgstr "<b>Host-instellingen</b>"
+
+#: interfaces/network.glade.in.h:11
+msgid "<b>Internet service provider data</b>"
+msgstr "<span weight=\"bold\">Internetprovider gegevens</span>"
+
+#: interfaces/network.glade.in.h:12
+msgid "<b>Modem settings</b>"
+msgstr "<b>Modeminstellingen</b>"
+
+#: interfaces/network.glade.in.h:13
+msgid "<b>Search Domains</b>"
+msgstr "<b>Zoekdomeinen</b>"
+
+#: interfaces/network.glade.in.h:14
+msgid "<b>Wireless settings</b>"
+msgstr "<b>Draadloze instellingen</b>"
+
+#: interfaces/network.glade.in.h:15
+msgid "Aliases:"
+msgstr "Aliassen:"
+
+#: interfaces/network.glade.in.h:16
+msgid "Connections"
+msgstr "Verbindingen"
+
+#: interfaces/network.glade.in.h:17
+msgid "DNS"
+msgstr "DNS"
+
+#: interfaces/network.glade.in.h:18
+msgid "D_omain name:"
+msgstr "_Domeinnaam:"
+
+#: interfaces/network.glade.in.h:19
+msgid "Default _gateway device:"
+msgstr "Standaard _gateway:"
+
+#: interfaces/network.glade.in.h:20
+msgid "Device:"
+msgstr "Apparaat:"
+
+#: interfaces/network.glade.in.h:21 interfaces/users.glade.in.h:20
+msgid "General"
+msgstr "Algemeen"
+
+#: interfaces/network.glade.in.h:22
+msgid "Host alias settings"
+msgstr "Host-alias instellingen"
+
+#: interfaces/network.glade.in.h:23
+msgid "Hosts"
+msgstr "Hosts"
+
+#: interfaces/network.glade.in.h:24 interfaces/shares.glade.in.h:15
+msgid "IP address:"
+msgstr "IP-adres:"
+
+#: interfaces/network.glade.in.h:25
+msgid "Interface properties"
+msgstr "Interface-eigenschappen"
+
+#: interfaces/network.glade.in.h:26
+msgid "Location name:"
+msgstr "Locatienaam:"
+
+#: interfaces/network.glade.in.h:27
+msgid "Location:"
+msgstr "Locatie:"
+
+#: interfaces/network.glade.in.h:28
+msgid "Modem"
+msgstr "Modem"
+
+#: interfaces/network.glade.in.h:29
+msgid "Network name (_ESSID):"
+msgstr "Netwerknaam (_ESSID):"
+
+# geluidssterkte modem
+#: interfaces/network.glade.in.h:30
+msgid ""
+"Off\n"
+"Low\n"
+"Medium\n"
+"Loud"
+msgstr ""
+"Uit\n"
+"Zacht\n"
+"Medium\n"
+"Luid"
+
+#: interfaces/network.glade.in.h:34
+msgid "Options"
+msgstr "Opties"
+
+#: interfaces/network.glade.in.h:35
+msgid "P_assword"
+msgstr "_Wachtwoord"
+
+#: interfaces/network.glade.in.h:36
+msgid "Select location name"
+msgstr "Locatienaam selecteren"
+
+#: interfaces/network.glade.in.h:37
+msgid "This device is _configured"
+msgstr "Dit apparaat is ge_configureerd"
+
+#: interfaces/network.glade.in.h:38
+msgid ""
+"Tones\n"
+"Pulses"
+msgstr ""
+"Tonen\n"
+"Pulsen"
+
+#: interfaces/network.glade.in.h:40
+msgid "WEP _key:"
+msgstr "WEP _sleutel:"
+
+#: interfaces/network.glade.in.h:41 src/network/ifaces-list.c:33
+msgid "_Activate"
+msgstr "_Activeren"
+
+#: interfaces/network.glade.in.h:42
+msgid "_Autodetect"
+msgstr "_Automatisch detecteren"
+
+#: interfaces/network.glade.in.h:43
+msgid "_Configuration:"
+msgstr "_Instellingen:"
+
+#: interfaces/network.glade.in.h:44 src/network/ifaces-list.c:34
+msgid "_Deactivate"
+msgstr "_Deactiveren"
+
+#: interfaces/network.glade.in.h:45
+msgid "_Dial prefix:"
+msgstr "_Uitbelcijfer:"
+
+#: interfaces/network.glade.in.h:46
+msgid "_Dial type:"
+msgstr "_Inbeltype:"
+
+#: interfaces/network.glade.in.h:47
+msgid "_Gateway address:"
+msgstr "_Gateway adres:"
+
+#: interfaces/network.glade.in.h:48
+msgid "_Hostname:"
+msgstr "_Computernaam:"
+
+#: interfaces/network.glade.in.h:49
+msgid "_IP address:"
+msgstr "_IP-adres:"
+
+#: interfaces/network.glade.in.h:50
+msgid "_Local IP:"
+msgstr "_Lokale IP:"
+
+#: interfaces/network.glade.in.h:51
+msgid "_Modem port:"
+msgstr "_Modem poort:"
+
+#: interfaces/network.glade.in.h:52
+msgid "_Phone number:"
+msgstr "_Telefoonnummer:"
+
+#: interfaces/network.glade.in.h:53
+msgid "_Remote IP:"
+msgstr "IP aan ande_re kant:"
+
+#: interfaces/network.glade.in.h:54
+msgid "_Retry if the connection breaks or fails to start"
+msgstr "P_robeer opnieuw als de verbinding wegvalt of niet goed start"
+
+#: interfaces/network.glade.in.h:55
+msgid "_Set modem as default route to internet"
+msgstr "_Modem instellen als standaardroute naar het internet"
+
+#: interfaces/network.glade.in.h:56
+msgid "_Subnet mask:"
+msgstr "_Subnetmasker:"
+
+#: interfaces/network.glade.in.h:57 interfaces/users.glade.in.h:60
+msgid "_Username:"
+msgstr "_Gebruikersnaam:"
+
+# geluidsterkte
+#: interfaces/network.glade.in.h:58
+msgid "_Volume:"
+msgstr "_Geluidsniveau:"
+
+#: interfaces/services.glade.in.h:1
+msgid "<span weight=\"bold\">General Information</span>"
+msgstr "<span weight=\"bold\">Algemene informatie</span>"
+
+#: interfaces/services.glade.in.h:2
+msgid "<span weight=\"bold\">Service Settings</span>"
+msgstr "<span weight=\"bold\">Voorzieningen</span>"
+
+#: interfaces/services.glade.in.h:3
+msgid "Description:"
+msgstr "Beschrijving:"
+
+#: interfaces/services.glade.in.h:4
+msgid "Service _Properties"
+msgstr "_Eigenschappen van voorziening"
+
+#: interfaces/services.glade.in.h:5
+msgid "Service:"
+msgstr "Voorziening:"
+
+#: interfaces/services.glade.in.h:6
+msgid "Status:"
+msgstr "Status:"
+
+#: interfaces/services.glade.in.h:7
+msgid "_Order list by startup sequence"
+msgstr "_Sorteer lijst op startmethode:"
+
+#: interfaces/services.glade.in.h:8
+msgid "_Start"
+msgstr "_Start"
+
+#: interfaces/services.glade.in.h:9
+msgid "_Startup sequence:"
+msgstr "_Opstartvolgorde:"
+
+#: interfaces/shares.glade.in.h:1
+msgid "<b>Allowed hosts</b>"
+msgstr "<b>Toegestane hosts</b>"
+
+#: interfaces/shares.glade.in.h:2
+msgid "<b>Hosts settings</b>"
+msgstr "<b>Hosts instellingen</b>"
+
+# niet: eigenschappen delen
+#: interfaces/shares.glade.in.h:3
+msgid "<b>Share properties</b>"
+msgstr "<b>Delen-eigenschappen</b>"
+
+#: interfaces/shares.glade.in.h:4
+msgid "<b>Shared folder</b>"
+msgstr "<b>Gedeelde map</b>"
+
+#: interfaces/shares.glade.in.h:5
+msgid "<b>WINS server</b>"
+msgstr "<b>WINS-server</b>"
+
+#: interfaces/shares.glade.in.h:6
+msgid "<b>Windows sharing Settings</b>"
+msgstr "<b>Windows delen instellingen</b>"
+
+#: interfaces/shares.glade.in.h:7
+msgid "Add allowed hosts"
+msgstr "Toegestane hosts toevoegen"
+
+#: interfaces/shares.glade.in.h:8
+msgid "Allow _browsing folder"
+msgstr "_Verkennen van map toestaan"
+
+#: interfaces/shares.glade.in.h:9
+msgid "Allowed hosts:"
+msgstr "Toegestane hosts:"
+
+#: interfaces/shares.glade.in.h:10
+msgid "Comment:"
+msgstr "Opmerking:"
+
+#: interfaces/shares.glade.in.h:11
+msgid "Do not use WINS server"
+msgstr "WINS-server niet gebruiken"
+
+#: interfaces/shares.glade.in.h:12
+msgid "Domain / _Workgroup"
+msgstr "Domein / _Werkgroep"
+
+#: interfaces/shares.glade.in.h:13
+msgid "General Windows sharing settings"
+msgstr "Algemene instellingen voor Windows delen"
+
+#: interfaces/shares.glade.in.h:14
+msgid "Host name:"
+msgstr "Hostnaam:"
+
+#: interfaces/shares.glade.in.h:16
+msgid "Name:"
+msgstr "Naam:"
+
+#: interfaces/shares.glade.in.h:17
+msgid "Netmask:"
+msgstr "Netmasker:"
+
+#: interfaces/shares.glade.in.h:18
+msgid "Network:"
+msgstr "Netwerk:"
+
+#: interfaces/shares.glade.in.h:19 src/shares/nfs-acl-table.c:55
+msgid "Read only"
+msgstr "Alleen lezen"
+
+#: interfaces/shares.glade.in.h:20
+msgid "Share folder"
+msgstr "Map delen"
+
+#: interfaces/shares.glade.in.h:21
+msgid "Share with:"
+msgstr "Delen met:"
+
+#: interfaces/shares.glade.in.h:22
+msgid "This computer is a WINS server"
+msgstr "Deze computer is een WINS-server"
+
+#: interfaces/shares.glade.in.h:23
+msgid "Use WINS Server"
+msgstr "WINS-server gebruiken"
+
+#: interfaces/shares.glade.in.h:24
+msgid "Windows sharing settings"
+msgstr "Windows delen instellingen"
+
+#: interfaces/shares.glade.in.h:25
+msgid "_Add host"
+msgstr "Host _toevoegen"
+
+#: interfaces/shares.glade.in.h:26
+msgid "_Host description:"
+msgstr "_Host beschrijving:"
+
+#: interfaces/shares.glade.in.h:27
+msgid "_Path:"
+msgstr "_Pad:"
+
+#: interfaces/shares.glade.in.h:28
+msgid "_Read only"
+msgstr "Alleen _lezen"
+
+#: interfaces/time.glade.in.h:1
+msgid "(unconfigured)"
+msgstr "(niet ingesteld)"
+
+#: interfaces/time.glade.in.h:2
+msgid ":"
+msgstr ":"
+
+#: interfaces/time.glade.in.h:3
+msgid "<b>Selection</b>"
+msgstr "<b>Selectie</b>"
+
+#: interfaces/time.glade.in.h:4
+msgid "<b>Time zone</b>"
+msgstr "<b>Tijdzone</b>"
+
+#: interfaces/time.glade.in.h:5
+msgid "Add NTP Server"
+msgstr "NTP-server toevoegen"
+
+#: interfaces/time.glade.in.h:6
+msgid "NTP server"
+msgstr "NTP-server"
+
+#: interfaces/time.glade.in.h:7
+msgid "S_ynchronize clock with Internet servers:"
+msgstr "Klok s_ynchroon houden met internetservers:"
+
+#: interfaces/time.glade.in.h:8
+msgid "Se_lect Servers..."
+msgstr "_Servers selecteren..."
+
+#: interfaces/time.glade.in.h:9
+msgid "Time servers"
+msgstr "Tijd-servers"
+
+#: interfaces/time.glade.in.h:10
+msgid "Time zone"
+msgstr "Tijdzone"
+
+#: interfaces/time.glade.in.h:11
+msgid "Time zone:"
+msgstr "Tijdzone:"
+
+#: interfaces/time.glade.in.h:12
+msgid "_Date:"
+msgstr "_Datum:"
+
+#: interfaces/time.glade.in.h:13
+msgid "_Select Time Zone..."
+msgstr "Selecteer tijd_zone..."
+
+#: interfaces/time.glade.in.h:14
+msgid "_Time:"
+msgstr "_Tijd:"
+
+#: interfaces/users.glade.in.h:1
+msgid "<span weight=\"bold\">Advanced Settings</span>"
+msgstr "<span weight=\"bold\">Geavanceerde instellingen</span>"
+
+#: interfaces/users.glade.in.h:2
+msgid "<span weight=\"bold\">Automatic UID/GID</span>"
+msgstr "<span weight=\"bold\">Automatische UID/GID</span>"
+
+#: interfaces/users.glade.in.h:4
+msgid "<span weight=\"bold\">Contact Information</span>"
+msgstr "<span weight=\"bold\">Contactinformatie</span>"
+
+#: interfaces/users.glade.in.h:5
+msgid "<span weight=\"bold\">Group Members</span>"
+msgstr "<span weight=\"bold\">Groepsleden</span>"
+
+#: interfaces/users.glade.in.h:6
+msgid "<span weight=\"bold\">Optional Settings</span>"
+msgstr "<span weight=\"bold\">Optionele instellingen</span>"
+
+#: interfaces/users.glade.in.h:7
+msgid "<span weight=\"bold\">Password Settings</span>"
+msgstr "<span weight=\"bold\">Wachtwoordinstellingen</span>"
+
+#: interfaces/users.glade.in.h:8
+msgid "<span weight=\"bold\">Password</span>"
+msgstr "<span weight=\"bold\">Wachtwoord</span>"
+
+#: interfaces/users.glade.in.h:9
+msgid "<span weight=\"bold\">Profile Settings</span>"
+msgstr "<span weight=\"bold\">Profielinstellingen:</span>"
+
+#: interfaces/users.glade.in.h:10
+msgid "<span weight=\"bold\">System Defaults</span>"
+msgstr "<span weight=\"bold\">Systeemstandaarden</span>"
+
+#: interfaces/users.glade.in.h:11
+msgid "<span weight=\"bold\">User Profile</span>"
+msgstr "<span weight=\"bold\">Gebruikersprofiel</span>"
+
+#: interfaces/users.glade.in.h:12
+msgid "Account"
+msgstr "Account"
+
+#: interfaces/users.glade.in.h:13
+msgid "Advanced"
+msgstr "Geavanceerd"
+
+#: interfaces/users.glade.in.h:14
+msgid "Assign a random password by default"
+msgstr "Standaard een willekeurig wachtwoord toekennen"
+
+#: interfaces/users.glade.in.h:15
+msgid "Check password _quality"
+msgstr "Wachtwoord_kwaliteit testen"
+
+#: interfaces/users.glade.in.h:16
+msgid "Con_firmation:"
+msgstr "Bevestiging:"
+
+#: interfaces/users.glade.in.h:17
+msgid "Days between warning and password expiration:"
+msgstr "Dagen tussen waarschuwing en verval van het wachtwoord:"
+
+#: interfaces/users.glade.in.h:18
+msgid "Default _group:"
+msgstr "Standaard_groep:"
+
+#: interfaces/users.glade.in.h:19
+msgid "Default _shell:"
+msgstr "Standaard-_shell:"
+
+#: interfaces/users.glade.in.h:21
+msgid "Generate _random password"
+msgstr "_Willekeurig wachtwoord aanmaken"
+
+#: interfaces/users.glade.in.h:22
+msgid "Group _ID:"
+msgstr "Groeps-_ID:"
+
+#: interfaces/users.glade.in.h:23
+msgid "Group _members:"
+msgstr "Groeps_leden:"
+
+#: interfaces/users.glade.in.h:24
+msgid "Group _name:"
+msgstr "_Groepsnaam:"
+
+#: interfaces/users.glade.in.h:25
+msgid "Group properties"
+msgstr "Groepseigenschappen"
+
+#: interfaces/users.glade.in.h:26
+msgid "Groups"
+msgstr "Groepen"
+
+#: interfaces/users.glade.in.h:27
+msgid "Ma_ximum days a password may be used:"
+msgstr "Ma_ximum aantal dagen dat een wachtwoord gebruikt mag worden:"
+
+#: interfaces/users.glade.in.h:28
+msgid "Maximum UID:"
+msgstr "Maximale UID:"
+
+#: interfaces/users.glade.in.h:29
+msgid "Mi_nimum days between password changes:"
+msgstr "Mi_nimum aantal dagen tussen wachtwoordwijzigingen:"
+
+#: interfaces/users.glade.in.h:30
+msgid "Minimum GID:"
+msgstr "Minimale GID:"
+
+#: interfaces/users.glade.in.h:31
+msgid "Minimum UID:"
+msgstr "Minimale UID:"
+
+#: interfaces/users.glade.in.h:32
+msgid "Minimum days allowed between password changes:"
+msgstr "Minimum aantal dagen tussen wachtwoordwijzigingen:"
+
+#: interfaces/users.glade.in.h:33
+msgid "Number of days that a password may be used:"
+msgstr "Aantal dagen dat een wachtwoord gebruikt mag worden"
+
+#: interfaces/users.glade.in.h:34
+msgid "O_ffice location:"
+msgstr "_Kantoorlocatie:"
+
+#: interfaces/users.glade.in.h:35
+msgid "Password set to: "
+msgstr "Wachtwoord verandert in:"
+
+#: interfaces/users.glade.in.h:36
+msgid "Privileges"
+msgstr "Rechten"
+
+#: interfaces/users.glade.in.h:37
+msgid "Profile _name:"
+msgstr "Profiel_naam:"
+
+#: interfaces/users.glade.in.h:38
+msgid "Set password b_y hand"
+msgstr "Wachtwoord handmatig ins_tellen"
+
+#: interfaces/users.glade.in.h:39
+msgid "Show a_ll users and groups"
+msgstr "_Alle gebruikers en groepen weergeven"
+
+#: interfaces/users.glade.in.h:40
+msgid "User _ID:"
+msgstr "Gebruikers_ID:"
+
+#: interfaces/users.glade.in.h:41
+msgid "User _password:"
+msgstr "_Wachtwoord van deze gebruiker:"
+
+#: interfaces/users.glade.in.h:42
+msgid "User privileges"
+msgstr "Gebruikersrechten"
+
+#: interfaces/users.glade.in.h:43
+msgid "User profiles"
+msgstr "Gebruikersprofielen"
+
+#: interfaces/users.glade.in.h:44
+msgid "Users"
+msgstr "Gebruikers"
+
+#: interfaces/users.glade.in.h:45
+msgid "_Add Group..."
+msgstr "Groep _toevoegen..."
+
+#: interfaces/users.glade.in.h:46
+msgid "_Add Profile..."
+msgstr "Profiel _toevoegen..."
+
+#: interfaces/users.glade.in.h:47
+msgid "_Add User..."
+msgstr "Gebruiker _toevoegen..."
+
+#: interfaces/users.glade.in.h:48
+msgid "_All users:"
+msgstr "Alle gebr_uikers:"
+
+#: interfaces/users.glade.in.h:49
+msgid "_Comments"
+msgstr "_Commentaar"
+
+#: interfaces/users.glade.in.h:50
+msgid "_Days between warning and password expiration:"
+msgstr "_Dagen tussen waarschuwing en verval van het wachtwoord:"
+
+#: interfaces/users.glade.in.h:51 src/boot/table.c:52
+#: src/network/address-list.c:71 src/network/hosts.c:35 src/shares/table.c:41
+#: src/users/table.c:49
+msgid "_Delete"
+msgstr "_Verwijderen"
+
+#: interfaces/users.glade.in.h:52
+msgid "_Edit User Profiles..."
+msgstr "Gebruikersprofielen w_ijzigen..."
+
+#: interfaces/users.glade.in.h:53
+msgid "_Generate"
+msgstr "_Genereren"
+
+#: interfaces/users.glade.in.h:54
+msgid "_Home directory:"
+msgstr "_Persoonlijke map:"
+
+#: interfaces/users.glade.in.h:55
+msgid "_Home phone:"
+msgstr "_Huistelefoon:"
+
+#: interfaces/users.glade.in.h:56
+msgid "_Main group:"
+msgstr "Hoofd_groep:"
+
+#: interfaces/users.glade.in.h:57
+msgid "_Profile:"
+msgstr "_Profiel:"
+
+#: interfaces/users.glade.in.h:58
+msgid "_Real name:"
+msgstr "_Echte naam:"
+
+#: interfaces/users.glade.in.h:59
+msgid "_Shell:"
+msgstr "_Shell:"
+
+#: interfaces/users.glade.in.h:61
+msgid "_Work phone:"
+msgstr "_Werktelefoon:"
+
+#: src/boot/boot-append-gui.c:139
+msgid "32,768"
+msgstr "32,768"
+
+#: src/boot/boot-append-gui.c:140
+msgid "65,536"
+msgstr "65,536"
+
+#: src/boot/boot-append-gui.c:141
+msgid "16,777,216"
+msgstr "16,777,216"
+
+#: src/boot/boot-append-gui.c:252
+msgid "Invalid VGA value"
+msgstr "Ongeldige VGA-waarde"
+
+#: src/boot/boot-append-gui.c:254
+#, c-format
+msgid "\"%s\" is not a valid VGA value"
+msgstr "\"%s\" is geen geldige vga-waarde"
+
+#: src/boot/boot-druid.c:112
+msgid "Error creating boot image"
+msgstr "Fout bij aanmaken nieuw opstart-image"
+
+#: src/boot/boot-druid.c:442
+#, c-format
+msgid "Creating a new boot image (%d of %d)"
+msgstr "Maken van een nieuw opstart-image (%d van %d)"
+
+#: src/boot/boot-druid.c:443
+msgid "Finished creating a new boot image"
+msgstr "Nieuw opstart-image aangemaakt"
+
+#: src/boot/boot-image.c:40
+msgid "Unknown"
+msgstr "Onbekend"
+
+#: src/boot/boot-image.c:41
+msgid "Windows NT"
+msgstr "Windows NT"
+
+#: src/boot/boot-image.c:42
+msgid "Windows 9x"
+msgstr "Windows 9x"
+
+#: src/boot/boot-image.c:43
+msgid "Dos"
+msgstr "Dos"
+
+#: src/boot/boot-image.c:44
+msgid "Linux"
+msgstr "Linux"
+
+#: src/boot/boot-image.c:45
+msgid "Linux swap"
+msgstr "Linux swap"
+
+#: src/boot/boot-image.c:46
+msgid "GNU/Hurd"
+msgstr "GNU/Hurd"
+
+#: src/boot/boot-image.c:276
+#, c-format
+msgid "\"%s\" is an invalid path"
+msgstr "\"%s\" is een ongeldig pad"
+
+#: src/boot/boot-image.c:292
+#, c-format
+msgid "\"%s\" already exists, please set another name"
+msgstr "\"%s\" bestaat al, gebruik een andere naam"
+
+# opstartbestand
+#: src/boot/boot-image.c:298
+#, c-format
+msgid "Invalid image name: \"%s\""
+msgstr "Ongeldige naam van image: \"%s\""
+
+# Ongeldig opstartbestand
+#: src/boot/boot-image.c:311
+#, c-format
+msgid "Invalid image: \"%s\""
+msgstr "Ongeldig image: \"%s\""
+
+#: src/boot/boot-image.c:329
+#, c-format
+msgid "Invalid root device: \"%s\""
+msgstr "Ongeldig root-apparaat: \"%s\""
+
+# Map ipv pad gebruikt
+#: src/boot/boot-settings.c:43
+msgid "_Module path:"
+msgstr "_Module-map:"
+
+#: src/boot/boot-settings.c:406
+msgid "Password confirmation is not correct"
+msgstr "Wachtwoordbevestiging is niet juist"
+
+# modificeren
+# aanpassen
+#: src/boot/boot-settings.c:431
+msgid "Error modifying boot image"
+msgstr "Fout wijzigen opstart-image"
+
+#: src/boot/boot.desktop.in.in.h:1
+msgid "Boot"
+msgstr "Opstartbeheer"
+
+#: src/boot/boot.desktop.in.in.h:2
+msgid "Configure the system boot process"
+msgstr "Opstartproces van het systeem configureren"
+
+#: src/boot/callbacks.c:81
+msgid "Boot Image Editor"
+msgstr "Opstart Image bewerken"
+
+#: src/boot/callbacks.c:179
+msgid "Boot Append Editor"
+msgstr "Opstart kernelopties bewerken"
+
+#: src/boot/callbacks.c:412
+msgid "Error deleting boot image"
+msgstr "Fout bij verwijderen opstart-image"
+
+#: src/boot/callbacks.c:414
+msgid "Without at least one boot image your computer will not start"
+msgstr "Zonder tenminste één opstart-image zal uw computer niet kunnen starten"
+
+#: src/boot/callbacks.c:433
+#, c-format
+msgid "Are you sure you want to delete \"%s\"?"
+msgstr "Weet u zeker dat u \"%s\" wilt verwijderen?"
+
+#: src/boot/callbacks.c:435
+msgid "This may leave this operating system unbootable"
+msgstr "Het besturingssysteem zou niet meer kunnen opstarten"
+
+#: src/boot/callbacks.c:464
+msgid "The configuration will show empty"
+msgstr "De configuratie zou weg zijn"
+
+#: src/boot/callbacks.c:466
+#, c-format
+msgid "The file \"%s\" is missing or could not be read"
+msgstr "Het bestand \"%s\" ontbreekt of kon niet gelezen worden"
+
+#: src/boot/table.c:41
+msgid "Name"
+msgstr "Naam"
+
+#: src/boot/table.c:42
+msgid "Default"
+msgstr "Standaard"
+
+#: src/boot/table.c:43
+msgid "Type"
+msgstr "Type"
+
+#: src/boot/table.c:44
+msgid "Kernel Image"
+msgstr "Kernel Image"
+
+#: src/boot/table.c:45
+msgid "Device"
+msgstr "Apparaat"
+
+#: src/boot/table.c:50 src/network/address-list.c:70 src/network/hosts.c:33
+#: src/shares/table.c:39 src/users/table.c:47
+msgid "_Add"
+msgstr "_Toevoegen"
+
+#: src/boot/table.c:51 src/network/hosts.c:34 src/network/ifaces-list.c:32
+#: src/shares/table.c:40 src/users/table.c:48
+msgid "_Properties"
+msgstr "_Eigenschappen"
+
+# verbinding krijgen/leggen
+#. the proccess was running ssh
+#: src/common/gst-auth.c:88
+msgid "The tool could not connect to the computer"
+msgstr "Het programma kon geen verbinding met de computer maken"
+
+# toestemming voor dit netwerk
+#: src/common/gst-auth.c:89
+msgid ""
+"Check that you have access to this network and that the computer is actually "
+"working and running SSHD"
+msgstr ""
+"Controleer of u toegang tot dit netwerk heeft en dat de computer "
+"daadwerkelijk werkt en SSHD gebruikt"
+
+# onjuist/verkeerd
+# ongeldig is de letterlijke vertaling,
+# maar met de uitleg hieronder betekent het gewoon dat je dit 
+# bericht krijgt als je het wachtwoord verkeerd hebt ingetypt.
+#. the proccess was running su
+#: src/common/gst-auth.c:93
+msgid "The entered password is invalid"
+msgstr "Het opgegeven wachtwoord is onjuist"
+
+#: src/common/gst-auth.c:94
+msgid ""
+"Check that you typed it correctly and that you haven't activated the \"caps "
+"lock\" key"
+msgstr ""
+"Controleer of u het juist heeft getypt en of \"Caps Lock\" niet aanstaat"
+
+#: src/common/gst-auth.c:103
+#, c-format
+msgid "Could not run \"%s\""
+msgstr "Kon \"%s\" niet uitvoeren"
+
+#: src/common/gst-auth.c:104
+msgid "Check that you have permissions to run this command"
+msgstr "Controleer of u de rechten heeft om deze opdracht uit te voeren"
+
+#: src/common/gst-auth.c:106
+msgid "An unexpected error has ocurred"
+msgstr "Er is een onverwachte fout opgetreden"
+
+#: src/common/gst-auth.c:132
+msgid "Could not execute the backend"
+msgstr "Kon de backend niet uitvoeren"
+
+#: src/common/gst-auth.c:133
+msgid "There was an error creating the child process, the tool will close now."
+msgstr "Er was een fout bij het aanmaken van het dochterproces, het programma zal nu sluiten."
+
+#: src/common/gst-dialog.c:59
+#, c-format
+msgid "Could not find widget: %s"
+msgstr "Kon widget %s niet vinden"
+
+#: src/common/gst-dialog.c:382
+msgid "There are changes which have not been applied"
+msgstr "Sommige aanpassingen zijn nog niet toegepast"
+
+#: src/common/gst-dialog.c:384
+msgid "Apply them now?"
+msgstr "Wilt u deze nu toepassen?"
+
+#: src/common/gst-dialog.c:490
+#, c-format
+msgid "Error connection signal `%s' in widget `%s'"
+msgstr "Fout bij het verbinden van signaal '%s' aan widget '%s'"
+
+#: src/common/gst-tool.c:1020
+msgid "The configuration could not be loaded"
+msgstr "De configuratie kon niet worden geladen"
+
+#: src/common/gst-tool.c:1022
+msgid "There was an error running the backend script"
+msgstr "Er is een fout opgetreden bij het uitvoeren van het backend script"
+
+# Welkom bij de %s probeerversie
+# (eerste tweede enz?)
+#: src/common/gst-tool.c:1503
+#, c-format
+msgid "Welcome to the %s prerelease of the GNOME System Tools"
+msgstr "Welkom bij versie %s van de probeerversie van de GNOME System Tools"
+
+#: src/common/gst-tool.c:1505
+msgid ""
+"This is still a work in progress, and so it may have serious bugs. Due to "
+"the nature of these tools, bugs may render your computer <span weight=\"bold"
+"\">practically useless</span>, costing time, effort and sanity points. You "
+"have been warned. Thank you for trying out this prerelease of the GNOME "
+"System Tools!"
+msgstr ""
+"Dit is momenteel werk in uitvoering en kan dus ernstige bugs bevatten. "
+"Gezien het doel van dit gereedschap kunnen deze bugs uw computer <span "
+"weight=\"bold\">ONBRUIKBAAR</span> maken, wat tijd, moeite en geestelijke "
+"gezondheid kost. U bent gewaarschuwd. Bedankt voor het uitproberen van de "
+"probeerversie\n"
+"van de GNOME System Tools!"
+
+#: src/common/gst-tool.c:1526
+msgid "Warning"
+msgstr "Waarschuwing"
+
+#: src/common/gst-tool.c:1546
+msgid "Don't show me this again"
+msgstr "Laat dit niet meer zien"
+
+#: src/common/gst-tool.c:1603
+msgid "GNOME System Tools"
+msgstr "GNOME System Tools"
+
+#: src/common/gst-tool.c:1748
+msgid "Could not display help"
+msgstr "Kan hulp niet weergeven"
+
+#: src/network/address-list.c:528
+msgid "Type address"
+msgstr "Soort adres"
+
+# aanzetten?
+#: src/network/callbacks.c:43
+#, c-format
+msgid "Could not enable the interface %s"
+msgstr "Kon de interface %s niet inschakelen"
+
+#: src/network/callbacks.c:47
+msgid ""
+"Check that the settings are apropriate for this network and that the "
+"computer is correctly connected to it."
+msgstr "Controleer of de instellingen voor dit netwerk toepasbaar zijn en dat de computer correct met dit netwerk is verbonden."
+
+#: src/network/callbacks.c:234
+msgid "Could not autodetect modem device"
+msgstr "Kon modem niet automatisch detecteren"
+
+# netwerkkaart ipv apparaat?
+#: src/network/callbacks.c:237
+msgid ""
+"Check that the device is not busy and that is correctly attached to the "
+"computer"
+msgstr ""
+"Controleer of het apparaat correct is aangesloten en dat het niet bezet is"
+
+# aangepast
+#: src/network/callbacks.c:439
+msgid "The host name has changed"
+msgstr "De hostnaam is veranderd"
+
+# Reden: de computernaam is gewijzigd
+#: src/network/callbacks.c:442
+msgid ""
+"This will prevent you from launching new applications, and so you will have "
+"to log in again. Continue anyway?"
+msgstr ""
+"Hierdoor zult u geen nieuwe programma's kunnen starten en zult u zich dus "
+"opnieuw moeten aanmelden. Toch doorgaan?"
+
+#: src/network/callbacks.c:448
+msgid "Change _Host name"
+msgstr "_Hostnaam veranderen"
+
+#: src/network/connection.c:56
+msgid "Static IP address"
+msgstr "Statisch IP-adres"
+
+#: src/network/connection.c:57
+msgid "DHCP"
+msgstr "DHCP"
+
+#: src/network/hosts.c:88
+msgid "IP Address"
+msgstr "IP-adres"
+
+#: src/network/hosts.c:96
+msgid "Aliases"
+msgstr "Aliassen"
+
+#: src/network/location.c:141
+msgid "Create location"
+msgstr "Locatie aanmaken"
+
+#: src/network/location.c:149
+msgid "Delete current location"
+msgstr "Huidige locatie verwijderen"
+
+#: src/network/location.c:363
+msgid "Do you want to remove this location?"
+msgstr "Wilt u deze locatie verwijderen?"
+
+#: src/network/location.c:436
+msgid "Changing profile"
+msgstr "Wijzigen van profiel"
+
+#: src/network/main.c:107
+msgid "The interface does not exist"
+msgstr "De interface bestaat niet"
+
+#: src/network/main.c:109
+msgid ""
+"Check that it is correctly typed and that it is correctly supported by your "
+"system."
+msgstr "Controleer of het goed is gespeld en of het systeem het op de juiste wijze ondersteunt."
+
+#: src/network/main.c:154
+msgid "Configure a network interface"
+msgstr "Een netwerkinterface instellen"
+
+#: src/network/main.c:154
+msgid "INTERFACE"
+msgstr "INTERFACE"
+
+#: src/network/main.c:155
+msgid "Configure the first network interface with a specific type"
+msgstr "Het eerste netwerkinterface configureren met een specifiek type"
+
+# SOORT/TYPE
+#: src/network/main.c:155
+msgid "TYPE"
+msgstr "TYPE"
+
+#: src/network/main.c:162
+msgid "Network settings"
+msgstr "Netwerkinstellingen"
+
+#: src/network/network.desktop.in.in.h:1
+msgid "Configure network devices and connections"
+msgstr "Netwerkapparaten en -verbindingen instellen"
+
+#: src/network/network.desktop.in.in.h:2
+msgid "Networking"
+msgstr "Netwerk"
+
+# netwerkverbinding
+#: src/network/network-iface-ethernet.c:305
+msgid "Ethernet connection"
+msgstr "Ethernetverbinding"
+
+#: src/network/network-iface-irlan.c:125
+msgid "Infrared connection"
+msgstr "Infraroodverbinding"
+
+#: src/network/network-iface-isdn.c:311
+msgid "ISDN connection"
+msgstr "ISDB-verbinding"
+
+#: src/network/network-iface-modem.c:251
+msgid "Modem connection"
+msgstr "Modemverbinding"
+
+#: src/network/network-iface-plip.c:213
+msgid "Parallel port connection"
+msgstr "Paralelle poort-verbinding"
+
+#: src/network/network-iface-wireless.c:214
+msgid "Wireless connection"
+msgstr "Draadloze verbinding"
+
+#: src/network/network-iface.c:410
+#, c-format
+msgid "Activating interface \"%s\""
+msgstr "Activeren van interface \"%s\""
+
+#: src/network/network-iface.c:494
+#, c-format
+msgid "The interface %s is not configured"
+msgstr "De interface %s is niet geconfigureerd"
+
+#: src/network/network-iface.c:496
+#, c-format
+msgid "The interface %s is not active"
+msgstr "De interface %s is niet actief"
+
+#: src/network/network-iface.c:498
+#, c-format
+msgid "The interface %s is active"
+msgstr "De interface %s is actief"
+
+#: src/services/callbacks.c:46
+msgid "No description available."
+msgstr "Geen omschrijving beschikbaar."
+
+#: src/services/callbacks.c:217
+msgid "Running"
+msgstr "Actief"
+
+#: src/services/callbacks.c:221
+msgid "Stopped"
+msgstr "Gestopt"
+
+# informatie of info?
+#: src/services/callbacks.c:226
+msgid "Could not get info"
+msgstr "Kon geen info verkrijgen"
+
+#: src/services/callbacks.c:292
+#, c-format
+msgid "Settings for service %s"
+msgstr "Instellingen voor voorziening%s"
+
+#: src/services/main.c:62
+msgid "Services Settings"
+msgstr "Voorzieningen instellingen"
+
+#: src/services/services.desktop.in.in.h:1
+msgid "Configure which services will be run when the system starts"
+msgstr "Configureren welke voorzieningen gestart zullen worden bij opstarten"
+
+#: src/services/services.desktop.in.in.h:2
+msgid "Services"
+msgstr "Voorzieningen"
+
+#: src/services/table.c:86
+msgid "Active"
+msgstr "Actief"
+
+#: src/services/table.c:95
+msgid "Service"
+msgstr "Voorziening"
+
+#: src/shares/callbacks.c:184
+msgid "Are you sure you want to delete this share?"
+msgstr "Weet u zeker dat u het delen hiervan wilt uitschakelen?"
+
+#: src/shares/callbacks.c:186
+msgid "Other computers in your network will stop viewing this"
+msgstr "Andere computers in uw netwerk zullen dit niet meer zien"
+
+#: src/shares/main.c:86
+msgid "Add a shared path, modifies it if it already exists"
+msgstr "Een gedeeld pad toevoegen, wijzigt het indien het al bestaat"
+
+#: src/shares/main.c:86
+msgid "PATH"
+msgstr "PAD"
+
+#: src/shares/main.c:93
+msgid "Shared folders settings"
+msgstr "Gedeelde mappen instellingen"
+
+#: src/shares/nautilus/nautilus-shares.c:129
+msgid "_Share folder"
+msgstr "_Map delen"
+
+# deel deze map met...
+#: src/shares/nautilus/nautilus-shares.c:130
+msgid "Share this folder with other computers"
+msgstr "Deze map delen met andere computers"
+
+#: src/shares/nfs-acl-table.c:49
+msgid "Allowed host/network"
+msgstr "Toegestane host/netwerk"
+
+#: src/shares/share-nfs-add-hosts.c:112
+#, c-format
+msgid "Hosts in the %s network"
+msgstr "Hosts in het netwerk %s"
+
+#: src/shares/share-nfs-add-hosts.c:144
+msgid "Specify hostname"
+msgstr "Hostnaam opgeven"
+
+#: src/shares/share-nfs-add-hosts.c:151
+msgid "Specify IP address"
+msgstr "IP-adres opgeven"
+
+#: src/shares/share-nfs-add-hosts.c:158
+msgid "Specify network"
+msgstr "Netwerk opgeven"
+
+#: src/shares/share-settings.c:121
+msgid "Do not share"
+msgstr "Niet delen"
+
+#: src/shares/share-settings.c:129
+msgid "SMB"
+msgstr "SMB"
+
+#: src/shares/share-settings.c:137
+msgid "NFS"
+msgstr "NFS"
+
+#: src/shares/shares.desktop.in.in.h:1
+msgid "Configure which folders are available for your network neighborhood"
+msgstr "Instellen welke mappen beschikbaar zijn in uw netwerkomgeving"
+
+#: src/shares/shares.desktop.in.in.h:2
+msgid "Shared folders"
+msgstr "Gedeelde mappen"
+
+#: src/shares/transfer.c:42
+msgid "Sharing services are not installed"
+msgstr "Delen-services is niet geïnstalleerd"
+
+#: src/shares/transfer.c:44
+msgid ""
+"You need to install at least either Samba or NFS in order to share your "
+"folders. The tool will close now."
+msgstr "U moet in ieder geval Samba of NFS installeren om uw mappen te kunnen delen. Het programma zal nu sluiten."
+
+#: src/time/main.c:461
+msgid "NTP support is not running"
+msgstr "Geen ondersteuning voor NTP"
+
+#: src/time/main.c:463
+msgid ""
+"Please run NTP support in the system to enable synchronization of your local "
+"time server with internet time servers"
+msgstr ""
+"Activeer NTP-ondersteuning op uw systeem om synchronisatie van uw tijdserver "
+"met een tijdserver via het internet te kunnen gebruiken"
+
+#: src/time/main.c:759
+msgid "Time and Date Settings"
+msgstr "Tijd en datum instellingen"
+
+#: src/time/time.desktop.in.in.h:1
+msgid "Change system time, date, and timezone"
+msgstr "Datum, tijd en tijdzone aanpassen"
+
+#: src/time/time.desktop.in.in.h:2
+msgid "Time and Date"
+msgstr "Datum en tijd"
+
+#: src/users/callbacks.c:569
+msgid "Error saving profile"
+msgstr "Fout bij opslaan van profiel"
+
+#: src/users/callbacks.c:611
+msgid "Create New profile"
+msgstr "Nieuw profiel aanmaken"
+
+#: src/users/callbacks.c:647
+#, c-format
+msgid "Settings for profile %s"
+msgstr "Instellingen voor profiel %s"
+
+#: src/users/group-settings.c:89
+msgid "Create New Group"
+msgstr "Nieuwe groep aanmaken"
+
+#. Check if gid is available
+#: src/users/group-settings.c:162 src/users/group-settings.c:170
+msgid "Invalid group ID"
+msgstr "Ongeldige groeps-ID"
+
+#: src/users/group-settings.c:163
+msgid "Group ID must be a positive number"
+msgstr "Groeps-Id moet een positief getal zijn"
+
+#. if group is root
+#: src/users/group-settings.c:166
+msgid "Group ID of the \"root\" user should not be modified"
+msgstr "Groeps-ID van de gebruiker \"root\" mag niet worden gewijzigd"
+
+#: src/users/group-settings.c:167 src/users/group-settings.c:213
+#: src/users/group-settings.c:283 src/users/user-settings.c:72
+#: src/users/user-settings.c:303 src/users/user-settings.c:398
+#: src/users/user-settings.c:434
+msgid "This would leave the system unusable"
+msgstr "Dit zou het systeem onbruikbaar maken"
+
+#: src/users/group-settings.c:171
+#, c-format
+msgid "Group ID %s already exists"
+msgstr "Groeps-ID %s bestaat al"
+
+#. If empty.
+#: src/users/group-settings.c:196
+msgid "Group name is empty"
+msgstr "Groepsnaam is leeg"
+
+#: src/users/group-settings.c:197
+msgid "A group name must be specified"
+msgstr "Er moet een groepsnaam worden gegeven"
+
+#. If too long.
+#: src/users/group-settings.c:200
+msgid "The group name is too long"
+msgstr "De groepsnaam is te lang"
+
+#: src/users/group-settings.c:201
+#, c-format
+msgid "The group name should have less than %i characters for being valid"
+msgstr "De groepsnaam moet minder dan %i tekens hebben om geldig te zijn"
+
+#. if invalid.
+#: src/users/group-settings.c:204
+msgid "Group name has invalid characters"
+msgstr "Groepsnaam heeft ongeldige tekens"
+
+#: src/users/group-settings.c:205
+msgid "Please set a valid group name, using only lower case letters"
+msgstr "Geef een geldige groepsnaam met alleen kleine letters"
+
+#. if !exist.
+#: src/users/group-settings.c:208
+#, c-format
+msgid "Group \"%s\" already exists"
+msgstr "Groep \"%s\" bestaat al"
+
+#: src/users/group-settings.c:209
+msgid "Please select a different group name"
+msgstr "Selecteer een andere groepsnaam"
+
+#. if it's the root group
+#: src/users/group-settings.c:212
+msgid "Group name of the \"root\" user should not be modified"
+msgstr "Groepsnaam van de gebruiker \"root\" mag niet worden gewijzigd"
+
+#: src/users/group-settings.c:282
+msgid "The group \"root\" should not be deleted"
+msgstr "De groep \"root\" mag niet verwijderd worden"
+
+#: src/users/group-settings.c:297
+#, c-format
+msgid "Are you sure you want to delete group \"%s\"?"
+msgstr "Weet u zeker dat u de groep \"%s\" wilt verwijderen?"
+
+#: src/users/group-settings.c:299
+msgid "This may leave files with invalid group ID in the filesystem"
+msgstr ""
+"Dit laat mogelijk bestanden met een ongeldige groeps-ID achter in het "
+"bestandssysteem"
+
+#: src/users/group-settings.c:359
+#, c-format
+msgid "Settings for Group %s"
+msgstr "Instellingen voor groep %s"
+
+#: src/users/groups-table.c:44
+msgid "Group"
+msgstr "Groep"
+
+#: src/users/groups-table.c:45
+msgid "GID"
+msgstr "GID"
+
+#: src/users/main.c:122
+msgid "User name contains"
+msgstr "Gebruikersnaam bevat"
+
+#: src/users/main.c:123
+msgid "User ID is"
+msgstr "GebruikersID is"
+
+#: src/users/main.c:124
+msgid "Group name contains"
+msgstr "Groepsnaam bevat"
+
+#: src/users/main.c:125
+msgid "User GID is"
+msgstr "GID van gebruiker is"
+
+#: src/users/main.c:244 src/users/users.desktop.in.in.h:2
+msgid "Users and Groups"
+msgstr "Gebruikers en groepen"
+
+#: src/users/passwd.c:165
+msgid "Passwords do not match"
+msgstr "Wachtwoorden zijn niet hetzelfde"
+
+#: src/users/passwd.c:170
+#, c-format
+msgid ""
+"Bad password: %s.\n"
+"Please try with a new password"
+msgstr ""
+"Slecht wachtwoord: %s.\n"
+"Probeer nogmaals met een ander wachtwoord"
+
+#: src/users/profile-settings.c:122
+msgid "The profile must have a name"
+msgstr "Het profiel moet een naam hebben"
+
+#: src/users/profile-settings.c:127
+msgid "The profile must have a default home"
+msgstr "Het profiel moet een standaard persoonlijke map hebben"
+
+#: src/users/profile-settings.c:132 src/users/profile-settings.c:137
+msgid "The profile must have a default shell"
+msgstr "Het profiel moet een standaard shell hebben"
+
+#: src/users/profile-settings.c:205
+msgid "The default profile should not be deleted"
+msgstr "Het standaardprofiel mag niet verwijderd worden"
+
+#: src/users/profile-settings.c:206
+msgid "This profile is used for setting default data for new users"
+msgstr ""
+"Dit profiel wordt gebruikt voor om nieuwe gebruikers standaard instellingen "
+"te geven"
+
+#: src/users/profile-settings.c:215
+#, c-format
+msgid "Delete profile \"%s\"?"
+msgstr "Profiel \"%s\" verwijderen?"
+
+# "as soon as" ipv "after" 
+#: src/users/profile-settings.c:217
+msgid "You will not be able to recover this profile after pressing \"apply\""
+msgstr "U kunt dit profiel niet meer herstellen zodra u op \"toepassen\" klikt"
+
+#. Column name,          Adv_state_show,	Basic_state_show
+#: src/users/profiles-table.c:38
+msgid "Profile"
+msgstr "Profiel"
+
+#: src/users/profiles-table.c:39
+msgid "Comment"
+msgstr "Opmerking"
+
+#: src/users/search-bar/search-bar.c:225
+msgid "C_lear"
+msgstr "_Wissen"
+
+#: src/users/search-bar/search-bar.c:326
+msgid "Choice"
+msgstr "Keuze"
+
+#: src/users/search-bar/search-bar.c:336
+msgid "Text"
+msgstr "Tekst"
+
+#: src/users/user-settings.c:71
+msgid "The \"root\" user should not be deleted"
+msgstr "De gebruiker \"root\" mag niet verwijderd worden"
+
+#: src/users/user-settings.c:81
+#, c-format
+msgid "Are you sure you want to delete user \"%s\"?"
+msgstr "Weet u zeker dat u gebruiker \"%s\" wilt verwijderen?"
+
+#: src/users/user-settings.c:83
+msgid ""
+"This will disable the access of this user to the system, but his home "
+"directory will not be deleted"
+msgstr "Dit zal toegang tot het systeem voor deze gebruiker ontzeggen, maar zijn persoonlijke map zal niet worden verwijderd"
+
+#: src/users/user-settings.c:187
+msgid "User Account Editor"
+msgstr "Gebruikersaccount bewerken"
+
+# opgegeven?
+#: src/users/user-settings.c:283
+msgid "The user name is empty"
+msgstr "De gebruikersnaam is niet gegeven"
+
+#: src/users/user-settings.c:284
+msgid "A user name must be specified"
+msgstr "Er moet een gebruikersnaam worden gegeven"
+
+#. = sizeof (ut.ut_name)
+#: src/users/user-settings.c:290 src/users/user-settings.c:295
+msgid "The user name is too long"
+msgstr "De gebruikersnaam is te lang"
+
+#: src/users/user-settings.c:291 src/users/user-settings.c:296
+#, c-format
+msgid "The user name should have less than %i characters for being valid"
+msgstr "De gebruikersnaam moet minder dan %i tekens hebben om geldig te zijn"
+
+#: src/users/user-settings.c:302
+msgid "User name for the \"root\" user should not be modified"
+msgstr "De naam van de gebruiker \"root\" mag niet worden gewijzigd"
+
+#: src/users/user-settings.c:308
+msgid "User name has invalid characters"
+msgstr "Gebruikersnaam heeft ongeldige tekens"
+
+#: src/users/user-settings.c:309
+msgid ""
+"Please set a valid user name consisting of a lower case letter followed by "
+"lower case letters and numbers"
+msgstr ""
+"Geef een geldige gebruikersnaam met alleen kleine letters en cijfers. Het "
+"eerste teken moet een letter zijn"
+
+#: src/users/user-settings.c:315
+#, c-format
+msgid "User name \"%s\" already exists"
+msgstr "Gebruikersnaam \"%s\" bestaat al"
+
+# "kies een andere gebruikersnaam" zou hier beter zijn
+#: src/users/user-settings.c:316
+msgid "Please select a different user name"
+msgstr "Selecteer een andere gebruikersnaam"
+
+#: src/users/user-settings.c:341
+#, c-format
+msgid "Invalid character \"%c\" in comment"
+msgstr "Ongeldig teken \"%c\" in opmerking"
+
+#: src/users/user-settings.c:342
+msgid "Check that this character is not used"
+msgstr "Controleer dat dit teken niet wordt gebruikt"
+
+#: src/users/user-settings.c:390
+msgid "Home directory should not be empty"
+msgstr "Persoonlijke map mag niet leeg zijn"
+
+#: src/users/user-settings.c:391
+msgid "Make sure you provide a home directory"
+msgstr "Controleer dat u een persoonlijke map opgeeft"
+
+#: src/users/user-settings.c:393
+msgid "Incomplete path in home directory"
+msgstr "Onvolledig pad voor de persoonlijke map"
+
+#: src/users/user-settings.c:394
+msgid ""
+"Please enter full path for home directory\n"
+"<span size=\"smaller\">i.e.: /home/john</span>"
+msgstr ""
+"Geef een volledig pad voor de persoonlijke map op\n"
+"<span size=\"smaller\">bijvoorbeeld: /home/jan</span>"
+
+#: src/users/user-settings.c:397
+msgid "Home directory of the \"root\" user should not be modified"
+msgstr "Persoonlijke map van de gebruiker \"root\" mag niet worden gewijzigd"
+
+#: src/users/user-settings.c:430
+msgid "Invalid user ID"
+msgstr "Ongeldige gebruikers-ID"
+
+#: src/users/user-settings.c:431
+msgid "User ID must be a positive number"
+msgstr "Gebruikers-ID moet een positief getal zijn"
+
+#: src/users/user-settings.c:433
+msgid "User ID of the \"root\" user should not be modified"
+msgstr "Gebruikers-ID van de gebruiker \"root\" mag niet worden gewijzigd"
+
+#: src/users/user-settings.c:451
+#, c-format
+msgid "User ID %s already exists"
+msgstr "Gebruikers-ID %s bestaat al"
+
+#: src/users/user-settings.c:453
+msgid ""
+"Several users may share a single user ID, but it's not common and may lead "
+"to security problems"
+msgstr ""
+"Verschillende gebruikers mogen een enkele gerbuikers-ID delen, maar het is "
+"wel ongebruikelijk en kan leiden tot veiligheidsproblemen"
+
+#: src/users/user-settings.c:471
+msgid "Incomplete path in shell"
+msgstr "Onvolledig pad in shell"
+
+#: src/users/user-settings.c:472
+msgid ""
+"Please enter full path for shell\n"
+"<span size=\"smaller\">i.e.: /bin/sh</span>"
+msgstr ""
+"Geef een volledig pad voor de shell.\n"
+"<span size=\"smaller\">bijvoorbeeld: /bin/sh</span>"
+
+#: src/users/user-settings.c:494
+msgid "Password should not be empty"
+msgstr "Wachtwoord mag niet leeg zijn"
+
+#: src/users/user-settings.c:495
+msgid "A password must be provided"
+msgstr "Er moet een wachtwoord worden gegeven."
+
+#: src/users/user-settings.c:497
+msgid "Password confirmation isn't correct"
+msgstr "Wachtwoordbevestiging is niet juist"
+
+#: src/users/user-settings.c:498
+msgid "Check that you have provided the same password in both text fields"
+msgstr ""
+"Controleer of u in beide tekstvelden hetzelfde wachtwoord heeft gegeven"
+
+#: src/users/user-settings.c:772
+#, c-format
+msgid "Settings for User %s"
+msgstr "Instellingen voor gebruiker %s"
+
+#: src/users/users-table.c:45
+msgid "User"
+msgstr "Gebruiker"
+
+#: src/users/users-table.c:46
+msgid "Home"
+msgstr "Persoonlijke map"
+
+#: src/users/users-table.c:47
+msgid "User details"
+msgstr "Gebruikersdetails"
+
+#: src/users/users-table.c:48
+msgid "UID"
+msgstr "UID"
+
+#: src/users/users-table.c:49
+msgid "Shell"
+msgstr "Shell"
+
+#: src/users/users.desktop.in.in.h:1
+msgid "Add or remove users and groups"
+msgstr "Gebruikers en groepen toevoegen of verwijderen"
+
+#~ msgid "*"
+#~ msgstr "*"
+
+#~ msgid ""
+#~ "<span size=\"larger\" weight=\"bold\">Bootloader settings</span>\n"
+#~ "Use this tool to specify which operating systems users can choose at "
+#~ "startup"
+#~ msgstr ""
+#~ "<span size=\"larger\" weight=\"bold\">Opstartbeheer</span>\n"
+#~ "Dit programma kan gebruikt worden om de besturingssystemen in te stellen "
+#~ "waaruit gekozen kan worden bij het opstarten."
+
+#~ msgid ""
+#~ "<span weight=\"bold\" size=\"larger\">To run this tool, you need "
+#~ "administrator privileges</span>"
+#~ msgstr ""
+#~ "<span weight=\"bold\" size=\"larger\">Om gebruik te maken van dit "
+#~ "programma heeft u systeembeheerdersrechten nodig</span>"
+
+#~ msgid "Scanning system configuration..."
+#~ msgstr "Inlezen van systeemconfiguratie..."
+
+#~ msgid ""
+#~ "<span weight=\"bold\" size=\"larger\">Network settings</span>\n"
+#~ "Use this tool for configuring the way your system access to other "
+#~ "computers"
+#~ msgstr ""
+#~ "<span weight=\"bold\" size=\"larger\">Netwerkinstellingen</span>\n"
+#~ "Gebruik dit hulpmiddel om de manier in te stellen waarop andere computers "
+#~ "worden benaderd"
+
+#~ msgid "<span weight=\"bold\">Access Settings</span>"
+#~ msgstr "<span weight=\"bold\">Toegangsinstellingen</span>"
+
+#~ msgid "<span weight=\"bold\">Account Data</span>"
+#~ msgstr "<span weight=\"bold\">Accountinformatie</span>"
+
+#~ msgid "<span weight=\"bold\">Connection settings</span>"
+#~ msgstr "<span weight=\"bold\">Verbindingsinstellingen</span>"
+
+#~ msgid "<span weight=\"bold\">Connection</span>"
+#~ msgstr "<span weight=\"bold\">Verbinding</span>"
+
+#~ msgid "<span weight=\"bold\">DNS Servers</span>"
+#~ msgstr "<span weight=\"bold\">DNS-servers</span>"
+
+#~ msgid "<span weight=\"bold\">Host Settings</span>"
+#~ msgstr "<span weight=\"bold\">Computer-instellingen</span>"
+
+#~ msgid "<span weight=\"bold\">PPP Settings</span>"
+#~ msgstr "<span weight=\"bold\">PPP-instellingen</span>"
+
+#~ msgid "<span weight=\"bold\">Search Domains</span>"
+#~ msgstr "<span weight=\"bold\">Zoekdomeinen</span>"
+
+#~ msgid "<span weight=\"bold\">Windows Networking</span>"
+#~ msgstr "<span weight=\"bold\">Windows netwerkomgeving</span>"
+
+#~ msgid "<span weight=\"bold\">Wireless settings:</span>"
+#~ msgstr "<span weight=\"bold\">Draadloze instellingen:</span>"
+
+#~ msgid "Activate when the computer _starts"
+#~ msgstr "Activeren bij het op_starten"
+
+#~ msgid "Add DNS server"
+#~ msgstr "DNS-server toevoegen"
+
+#~ msgid "Add search domain"
+#~ msgstr "Zoekdomein toevoegen"
+
+#~ msgid "Address configuration"
+#~ msgstr "Adresconfiguratie"
+
+#~ msgid "Allow activation control for all _users"
+#~ msgstr "Maak activatie mogelijk voor alle gebr_uikers"
+
+#~ msgid "Co_nfiguration:"
+#~ msgstr "_Instellingen:"
+
+#~ msgid "Connection type"
+#~ msgstr "Verbindingstype"
+
+#~ msgid "Creating a new network connection"
+#~ msgstr "Maken van een nieuwe netwerkverbinding"
+
+#~ msgid "Current network profile:"
+#~ msgstr "Huidig netwerkprofiel:"
+
+#~ msgid "Delete DNS server"
+#~ msgstr "DNS-server verwijderen"
+
+#~ msgid "Delete search domain"
+#~ msgstr "Zoekdomein verwijderen"
+
+#~ msgid "ISP phone number"
+#~ msgstr "ISP telefoonnummer"
+
+# computernaam ipv hostnaam?
+#~ msgid ""
+#~ "List of domains that the system will try to append to a hostname if there "
+#~ "isn't already one specified"
+#~ msgstr ""
+#~ "Lijst met domeinen die het systeem zal trachten achter een hostnaam te "
+#~ "zetten als er niet reeds een is gespecificeerd"
+
+#~ msgid "Network profiles"
+#~ msgstr "Netwerkprofielen"
+
+#~ msgid "Networking Settings"
+#~ msgstr "Netwerkinstellingen"
+
+#~ msgid "New network profile"
+#~ msgstr "Nieuw netwerkprofiel"
+
+#~ msgid ""
+#~ "Next, please enter the user name and password which were assigned to you "
+#~ "by your ISP."
+#~ msgstr ""
+#~ "Geef de gebruikersnaam en het wachtwoord dat u van uw ISP heeft gekregen."
+
+#~ msgid ""
+#~ "Now, please enter the address that this network device will have, and the "
+#~ "remote address to which it will be connected."
+#~ msgstr ""
+#~ "Geef nu het adres dat dit netwerkapparaat zal krijgen en het adres van "
+#~ "het apparaat waarmee het verbonden zal worden."
+
+#~ msgid "Now, please enter the address that this network device will have."
+#~ msgstr "Geef nu het adres dat dit netwerkapparaat zal krijgen."
+
+#~ msgid ""
+#~ "Now, please specify if this connection should be enabled, this means that "
+#~ "the configuration will be applied when the assistant finishes."
+#~ msgstr ""
+#~ "Geef nu aan of deze verbinding moet worden ingeschakeld. Dit betekent dat "
+#~ "de configuratie zal worden toegepast wanneer de assistent is voltooid."
+
+#~ msgid "Number to _access an external line:"
+#~ msgstr "Nummer om een e_xterne lijn te krijgen:"
+
+#~ msgid "Number to get to an _external line:"
+#~ msgstr "Nummer om een e_xterne lijn te krijgen:"
+
+#~ msgid "PPPD _options:"
+#~ msgstr "PPPD _instellingen:"
+
+#~ msgid "Pa_ssword (confirm):"
+#~ msgstr "_Wachtwoord (nogmaals):"
+
+#~ msgid "Phone _number:"
+#~ msgstr "Telefoon_nummer:"
+
+#~ msgid ""
+#~ "Please enter the phone number you use to connect to the internet. This "
+#~ "number is provided by your ISP."
+#~ msgstr ""
+#~ "Geef het telefoonnummer dat u gebruikt om met internet te verbinden. Dit "
+#~ "telefoonnummer wordt gegeven door uw internetprovider (ISP)."
+
+#~ msgid ""
+#~ "Please select the wireless device that you want to configure and set the "
+#~ "network name for this interface"
+#~ msgstr ""
+#~ "Kies het draadloze apparaat dat u wilt instellen en kies de netwerknaam "
+#~ "voor dit apparaat"
+
+#~ msgid "Please, select which type of connection you would like to add."
+#~ msgstr "Selecteer het type van de verbinding die u toe wilt voegen."
+
+#~ msgid "Se_condary:"
+#~ msgstr "Se_cundaire:"
+
+#~ msgid "Set _DNS servers manually"
+#~ msgstr "_DNS servers handmatig instellen"
+
+#~ msgid ""
+#~ "This assistant will help you configure a new \n"
+#~ "network connection."
+#~ msgstr ""
+#~ "Deze assistent zal u helpen bij het instellen van \n"
+#~ "een nieuwe netwerkverbinding."
+
+# niet vertaald als: dit is de lijst met IP adressen... omdat dat grammaticaal
+# niet correct is. (oorspronkelijke Engels is ook niet correct)
+#~ msgid ""
+#~ "This is the list of IP addresses that the system will use as name servers"
+#~ msgstr ""
+#~ "Dit zijn de IP-adressen die het systeem zal gebruiken als naamservers"
+
+#~ msgid ""
+#~ "To continue configuring your network connection, click \"Next\". To quit, "
+#~ "click \"Cancel\"."
+#~ msgstr ""
+#~ "Om door te gaan met instellen van deze netwerkverbinding, druk op "
+#~ "\"Volgende\". Druk op \"Annuleren\" om te stoppen."
+
+#~ msgid "Username and password"
+#~ msgstr "Gebruikersnaam en wachtwoord"
+
+#~ msgid "Wireless device:"
+#~ msgstr "Draadloos apparaat:"
+
+#~ msgid ""
+#~ "You are about to create a new network connection. Please click \"Apply\" "
+#~ "to save your changes."
+#~ msgstr ""
+#~ "U staat op het punt om deze nieuwe netwerkverbinding toe te voegen. Klik "
+#~ "op \"Toepassen\" om de wijzigingen op te slaan."
+
+#~ msgid "_Apply and activate connection"
+#~ msgstr "_Toepassen en verbinding activeren"
+
+#~ msgid "_Ethernet"
+#~ msgstr "_Ethernet"
+
+#~ msgid "_IR LAN"
+#~ msgstr "_Infrarood LAN"
+
+#~ msgid "_Local IP address:"
+#~ msgstr "_Lokaal IP-adres:"
+
+#~ msgid "_Modem (PPP)"
+#~ msgstr "_Modem (PPP)"
+
+#~ msgid "_Network Profiles"
+#~ msgstr "_Netwerkprofielen"
+
+#~ msgid "_Network name:"
+#~ msgstr "_Netwerknaam:"
+
+#~ msgid "_Parallel Line"
+#~ msgstr "_Parallelle verbinding"
+
+#~ msgid "_Primary:"
+#~ msgstr "_Primaire:"
+
+#~ msgid "_Remote IP address:"
+#~ msgstr "IP-adres aan de andere _kant:"
+
+#~ msgid "_Save Current"
+#~ msgstr "Huidige _opslaan"
+
+#~ msgid "_Start PPP as soon as modem connects"
+#~ msgstr "PPP _starten zodra de modem verbinding maakt"
+
+#~ msgid "_Update DNS when this connection becomes active"
+#~ msgstr "DNS verversen als de verbinding actief wordt"
+
+#~ msgid "_Use remote IP as default gateway"
+#~ msgstr "Gebr_uik IP van andere kant als standaard-gateway"
+
+#~ msgid "_Wireless"
+#~ msgstr "_Draadloos"
+
+#~ msgid "new search domain"
+#~ msgstr "nieuw zoekdomein:"
+
+#~ msgid ""
+#~ "<span size=\"larger\" weight=\"bold\">Services settings</span>\n"
+#~ "use this tool to specify which services to run at boot time"
+#~ msgstr ""
+#~ "<span size=\"larger\" weight=\"bold\">Instellingen voor voorzieningen</"
+#~ "span>\n"
+#~ "Gebruik dit hulpmiddel om de voorzieningen te selecteren die gestart "
+#~ "moeten worden bij het opstarten van het systeem"
+
+#~ msgid ""
+#~ "<span size=\"larger\" weight=\"bold\">Time and date settings</span>\n"
+#~ "Use this tool for setting your current date, time and time zone"
+#~ msgstr ""
+#~ "<span size=\"larger\" weigh=\"bold\">Tijd- en datuminstellingen</span>\n"
+#~ "Gebruik dit hulpmiddel om de huidige datum, tijd en tijdzone in te stellen"
+
+#~ msgid "<span weight=\"bold\">Time Configuration</span>"
+#~ msgstr "<span weight=\"bold\">Tijdinstellingen</span>"
+
+#~ msgid "date"
+#~ msgstr "datum"
+
+# 5 uur en 10 minuten
+#~ msgid "hours"
+#~ msgstr "uur"
+
+#~ msgid "minutes"
+#~ msgstr "minuten"
+
+#~ msgid "seconds"
+#~ msgstr "seconden"
+
+#~ msgid ""
+#~ "<span weight=\"bold\" size=\"larger\">Users and groups settings</span>\n"
+#~ "Use this tool for configuring users and groups settings in your system"
+#~ msgstr ""
+#~ "<span weight=\"bold\" size=\"larger\">Gebruikers- en groepsinstellingen</"
+#~ "span>\n"
+#~ "Gebruik dit hulpmiddel om gebruikers- en groepsinstellingen te "
+#~ "configureren"
+
+#~ msgid "Other Groups"
+#~ msgstr "Andere groepen"
+
+#~ msgid "_Available groups:"
+#~ msgstr "Bes_chikbare groepen:"
+
+#~ msgid "_Generate Password"
+#~ msgstr "_Wachtwoord aanmaken"
+
+#~ msgid "_User's groups:"
+#~ msgstr "Groe_pen van deze gebruiker:"
+
+# netwerkverbinding via dit apparaat
+#~ msgid ""
+#~ "This will disable any network connection with this interface as soon as "
+#~ "you press \"apply\""
+#~ msgstr ""
+#~ "Dit zal elke netwerkverbinding met dit apparaat uitschakelen zodra u op "
+#~ "\"toepassen\" klikt"
+
+#~ msgid "Are you sure you want to delete connection \"%s\"?"
+#~ msgstr "Weet u zeker dat u verbinding \"%s\" wilt verwijderen?"
+
+#~ msgid "SMB Support is not running"
+#~ msgstr "Geen ondersteuning voor SMB aanwezig"
+
+#~ msgid ""
+#~ "You don't have SMB support installed. Please install SMB support in the "
+#~ "system to enable file sharing in Windows networks"
+#~ msgstr ""
+#~ "U heeft geen SMB ondersteuning geïnstalleerd. Installeer ondersteuning "
+#~ "voor SMB om het delen van bestanden in een Windows netwerk mogelijk te "
+#~ "maken"
+
+#~ msgid "Wvdial command not found"
+#~ msgstr "Het programma wvdial werd niet gevonden"
+
+#~ msgid ""
+#~ "wvdial could not be found on your system. You need to install wvdial, or "
+#~ "the PPP (modem) connections will not activate"
+#~ msgstr ""
+#~ "wvdial is niet op uw systeem aangetroffen. U moet wvdial installeren om "
+#~ "de PPP (modem) verbindingen te kunnen activeren"
+
+#~ msgid ""
+#~ "wvdial could not be found on your system. You need to install wvdial, or "
+#~ "the PPP (modem) connections will not activate. Continue anyway?"
+#~ msgstr ""
+#~ "wvdial kon niet op uw systeem worden gevonden. U moet wvdial installeren "
+#~ "om de PPP (modem) verbindingen te activeren. Toch doorgaan?"
+
+# Volgende
+#~ msgid "_Continue"
+#~ msgstr "_Doorgaan"
+
+#~ msgid "The default gateway device is not activated"
+#~ msgstr "Het standaard gateway apparaat is niet geactiveerd"
+
+# Reden: De standaard-gateway is niet geactiveerd
+#~ msgid ""
+#~ "This will prevent you from connecting to the Internet. Continue anyway?"
+#~ msgstr ""
+#~ "Hierdoor zult u geen toegang kunnen krijgen tot het internet. Toch "
+#~ "doorgaan?"
+
+#~ msgid "The default gateway device is missing gateway information"
+#~ msgstr "Op het standaard gateway apparaat ontbreekt gateway informatie"
+
+# Reden: Het standaard gateway-apparaat mist gateway informatie
+#~ msgid ""
+#~ "Please provide this information to proceed, or choose another default "
+#~ "gateway device"
+#~ msgstr ""
+#~ "Geef deze informatie om door te gaan of kies een ander standaard gateway-"
+#~ "apparaat"
+
+#~ msgid "The program redhat-config-network-cmd could not be found"
+#~ msgstr "Het programma redhat-config-network-cmd is niet aangetroffen"
+
+#~ msgid ""
+#~ "This could render missing connections under the connections tab. Please "
+#~ "install the redhat-config-network rpm package to avoid this"
+#~ msgstr ""
+#~ "Dit kan ontbrekende verbindingen in het tabblad verbindingen veroorzaken. "
+#~ "Installeer het software-pakket redhat-config-network om dit te voorkomen"
+
+#~ msgid "This will enable network access through this interface"
+#~ msgstr "Dit zal netwerktoegang door deze interface inschakelen"
+
+# aanzetten
+# (moet in overeenstemming zijn met de vorige berichten)
+#~ msgid "_Enable"
+#~ msgstr "_Inschakelen"
+
+#~ msgid "Do you want to disable interface \"%s\"?"
+#~ msgstr "Wilt u interface \"%s\" uitschakelen?"
+
+#~ msgid "This will disable network access through this interface"
+#~ msgstr "Dit zal netwerktoegang door deze interface uitschakelen"
+
+# uitzetten
+# Dit moet in overeenstemming zijn met de vorige berichten
+#~ msgid "_Disable"
+#~ msgstr "_Uitschakelen"
+
+#~ msgid "Silent"
+#~ msgstr "Stil"
+
+#~ msgid "Low"
+#~ msgstr "Laag"
+
+#~ msgid "Medium"
+#~ msgstr "Middel"
+
+#~ msgid "Loud"
+#~ msgstr "Luid"
+
+#~ msgid "Other type"
+#~ msgstr "Ander type"
+
+#~ msgid "Ethernet LAN card"
+#~ msgstr "Ethernet LAN kaart"
+
+#~ msgid "Wireless LAN card"
+#~ msgstr "Kaart voor draadloos LAN"
+
+#~ msgid "Modem or transfer cable"
+#~ msgstr "Modem of kabelverbinding"
+
+#~ msgid "Parallel line"
+#~ msgstr "Parallelle verbinding"
+
+#~ msgid "Infrared LAN"
+#~ msgstr "Infrarood LAN"
+
+#~ msgid "Loopback interface"
+#~ msgstr "Loopback interface"
+
+#~ msgid "Unknown interface type"
+#~ msgstr "Onbekend interface-type"
+
+#~ msgid "Automatic (DHCP)"
+#~ msgstr "Automatisch (DHCP)"
+
+#~ msgid "Automatic (BOOTP)"
+#~ msgstr "Automatisch (BOOTP)"
+
+#~ msgid "Tones"
+#~ msgstr "Toon"
+
+#~ msgid "Error in IP address"
+#~ msgstr "Fout in IP-adres"
+
+#~ msgid ""
+#~ "The IP address or netmask for the interface was left empty. Please enter "
+#~ "valid IP addresses in those fields to continue"
+#~ msgstr ""
+#~ "Het IP-adres of netmasker voor de interface is niet ingevuld. Voer hier "
+#~ "geldige IP-adressen in om door te gaan"
+
+#~ msgid ""
+#~ "The IP address or remote address for the interface was left empty. Please "
+#~ "enter valid IP addresses in those fields to continue"
+#~ msgstr ""
+#~ "Het IP-adres of het adres op afstand is niet ingevuld. Voer hier geldige "
+#~ "IP-adressen in om door te gaan"
+
+#~ msgid "Error in domain name servers"
+#~ msgstr "Fout in domeinnaam-servers"
+
+#~ msgid ""
+#~ "You chose to set the domain name servers for this connection manually, "
+#~ "but left the IP address for the primary name server empty. Please enter "
+#~ "the IP for the primary domain name server or uncheck the manual DNS option"
+#~ msgstr ""
+#~ "U heeft ervoor gekozen om handmatig de DNS servers in te stellen maar u "
+#~ "heeft het IP-adres voor de eerste DNS server leeggelaten. Geef een geldig "
+#~ "IP-adres voor de eerste DNS server of deselecteer de optie handmatige DNS "
+#~ "instellingen"
+
+#~ msgid "Invalid modem device"
+#~ msgstr "Ongeldig modem-apparaat"
+
+#~ msgid ""
+#~ "The modem device that the connection will use was left empty. Please "
+#~ "enter a device or press \"autodetect\" to continue"
+#~ msgstr ""
+#~ "Het modem-apparaat voor deze verbinding is niet ingevuld. Voer een "
+#~ "apparaat in of klik op \"Automatisch detecteren\" om door te gaan"
+
+#~ msgid "Invalid phone number"
+#~ msgstr "Ongeldig telefoonnummer"
+
+#~ msgid ""
+#~ "The phone number that the connection will use was left empty. Please "
+#~ "enter a valid phone number to continue"
+#~ msgstr ""
+#~ "Het telefoonnummer voor de verbinding is niet ingevuld. Voer een geldig "
+#~ "telefoonnummer in om door te gaan"
+
+#~ msgid "Invalid interface"
+#~ msgstr "Ongeldige interface"
+
+#~ msgid "Run the connection assistant."
+#~ msgstr "De assistent netwerkverbinding starten."
+
+#~ msgid "Run the PPP connection assistant."
+#~ msgstr "De assistent PPP-verbinding starten."
+
+#~ msgid "Run the ethernet connection assistant."
+#~ msgstr "De assistent ethernetverbinding starten."
+
+#~ msgid "Run the wlan connection assistant."
+#~ msgstr "De assistent WLAN-verbinding starten"
+
+#~ msgid "Run the irlan connection assistant."
+#~ msgstr "De assistent IRlan-verbinding starten."
+
+#~ msgid "interface"
+#~ msgstr "interface"
+
+#~ msgid "Creating a new network connection (%d of %d)"
+#~ msgstr "Maken van een nieuwe netwerkverbinding (%d van %d)"
+
+#~ msgid "Finished creating a new network connection"
+#~ msgstr "Nieuwe netwerkverbinding aangemaakt"
+
+#~ msgid "Are you sure you want to delete profile \"%s\"?"
+#~ msgstr "Weet u zeker dat u het profiel \"%s\" wilt verwijderen?"
+
+#~ msgid "Profile name"
+#~ msgstr "Profielnaam"
+
+#~ msgid "Description"
+#~ msgstr "Beschrijving"
+
+#~ msgid "Dialog complexity for the boot-admin tool"
+#~ msgstr "Complexiteit van het dialoogvenster: Opstartbeheer"
+
+#~ msgid "Dialog complexity for the network-admin tool"
+#~ msgstr "Complexiteit van het dialoogvenster: netwerk"
+
+#~ msgid "Dialog complexity for the services-admin tool"
+#~ msgstr "Complexiteit van het dialoogvenster: voorzieningen"
+
+#~ msgid "Dialog complexity for the time-admin tool"
+#~ msgstr "Complexiteit van het dialoogvenster: tijd"
+
+#~ msgid "Dialog complexity for the users-admin tool"
+#~ msgstr "Complexiteit van het dialoogvenster: gebruikers"
+
+#~ msgid ""
+#~ "The GNOME System Tools have two data display modes: basic mode and "
+#~ "advanced mode, the basic mode is intended to show less options than the "
+#~ "advanced mode"
+#~ msgstr ""
+#~ "De GNOME System Tools hebben twee standen: basisstand en geavanceerde "
+#~ "stand. De basisstand is bedoeld om minder opties weer te geven dan de "
+#~ "geavanceerde stand."
+
+#~ msgid "1024x768"
+#~ msgstr "1024x768"
+
+#~ msgid "1280x1024"
+#~ msgstr "1280x1024"
+
+#~ msgid "256"
+#~ msgstr "256"
+
+#~ msgid "640x480"
+#~ msgstr "640x480"
+
+#~ msgid "800x600"
+#~ msgstr "800x600"
+
+#~ msgid "Modify the settings for an operating system or kernel."
+#~ msgstr "Instellingen wijzigen voor een besturingssysteem of kernel."
+
+#~ msgid "Use this dialog to modify kernel parameters."
+#~ msgstr "Gebruik dit dialoogvenster om kernelparameters te bewerken."
+
+#~ msgid "Complexity"
+#~ msgstr "Complexiteit"
+
+#~ msgid "/dev/modem"
+#~ msgstr "/dev/modem"
+
+#~ msgid "/dev/ttyS0"
+#~ msgstr "/dev/ttyS0"
+
+#~ msgid "/dev/ttyS1"
+#~ msgstr "/dev/ttyS1"
+
+#~ msgid "/dev/ttyS2"
+#~ msgstr "/dev/ttyS2"
+
+#~ msgid "/dev/ttyS3"
+#~ msgstr "/dev/ttyS3"
+
+#~ msgid "Advanced PPP connection tuning."
+#~ msgstr "Geavanceerde instellingen voor PPP-verbinding."
+
+#~ msgid "Auto"
+#~ msgstr "Automatisch"
+
+#~ msgid "How the names of other computers are found."
+#~ msgstr "Hoe namen van andere computers worden gevonden."
+
+#~ msgid "How this computer is identified."
+#~ msgstr "Identificatie van deze computer."
+
+#~ msgid "How to access other computers."
+#~ msgstr "Hoe andere computers te benaderen."
+
+#~ msgid "How to dial up to the Internet."
+#~ msgstr "Hoe verbinding met internet te maken."
+
+#~ msgid ""
+#~ "Network profiles can be used to store different network configurations."
+#~ msgstr ""
+#~ "Netwerkprofielen kunnen gebruikt worden om verschillende "
+#~ "netwerkinstellingen in op te slaan."
+
+#~ msgid "Please, give this network profile a name and a description."
+#~ msgstr "Geef een naam en een beschrijving voor dit profiel."
+
+#~ msgid "Use \"Auto\" if unsure."
+#~ msgstr "Gebruik \"Automatisch\" als u het niet zeker weer."
+
+#~ msgid "Use this dialog for setting the configuration for this interface"
+#~ msgstr "Gebruik dit dialoogvenster om deze interface in te stellen"
+
+#~ msgid "Use this tool to specify which services to run"
+#~ msgstr "Gebruik dit onderdeel om de voorzieningen per runlevel te beheren"
+
+#~ msgid ""
+#~ "Please select the current date and time. You can also specify a time zone "
+#~ "and a time server."
+#~ msgstr ""
+#~ "Selecteer de huidige datum en tijd. U kunt ook een tijdzone en een tijd-"
+#~ "server selecteren."
+
+#~ msgid "Select the servers you wish to use for time synchronization."
+#~ msgstr "Selecteer de te gebruiken servers voor tijdsynchronisatie."
+
+#~ msgid "To select a time zone, click on one of the dots on the map"
+#~ msgstr "Kies een tijdzone door op een van de punten op de kaart te klikken."
+
+#~ msgid ""
+#~ "On this page, you can define the system defaults which will be assigned "
+#~ "to new users."
+#~ msgstr ""
+#~ "Op deze pagina kunt u systeemstandaarden opgeven welke zullen worden "
+#~ "toegewezen aan nieuwe gebruikers."
+
+#~ msgid ""
+#~ "This is the list of the groups available on the system. Create new groups "
+#~ "or edit existing groups with this dialog."
+#~ msgstr ""
+#~ "Dit is de lijst met beschikbare groepen op dit systeem. In dit venster "
+#~ "kunt u nieuwe groepen aanmaken of bestaande groepen bewerken."
+
+#~ msgid ""
+#~ "This is the list of the users available on the system. Create new users "
+#~ "or edit existing user settings with this dialog."
+#~ msgstr ""
+#~ "Dit is een lijst met beschikbare gebruikers op dit systeem. In dit "
+#~ "venster kunt u nieuwe gebruikers aanmaken of bestaande gebruikers "
+#~ "bewerken."
+
+#~ msgid ""
+#~ "User profiles can be used as templates to facilitate the creation of new "
+#~ "users."
+#~ msgstr ""
+#~ "Gebruikersprofielen kunnen worden gebruikt als sjabloon voor het aanmaken "
+#~ "van nieuwe gebruikers. "
+
+#~ msgid "profiles_table"
+#~ msgstr "profiles_table"
+
+#~ msgid "/_Add ..."
+#~ msgstr "/_Toevoegen..."
+
+#~ msgid "/_Properties"
+#~ msgstr "/_eigenschappen"
+
+#~ msgid "/_Delete"
+#~ msgstr "/Verwij_deren"
+
+#~ msgid " More _Options"
+#~ msgstr " Meer _opties"
+
+#~ msgid " Fewer _Options"
+#~ msgstr " Minder _opties"
+
+#~ msgid "Time Zone"
+#~ msgstr "Tijdzone"
+
+#~ msgid "<span weight=\"bold\">Description</span>"
+#~ msgstr "<span weight=\"bold\">Beschrijving</span>"
+
+#~ msgid "Click on an item in the list to show it's description."
+#~ msgstr "Klik op een item uit de lijst voor een beschrijving."
+
+#~ msgid "Invalid path: %s"
+#~ msgstr "Onjuist pad: %s"
+
+#~ msgid "Skipping %s directive..."
+#~ msgstr "Directive %s wordt overgeslagen..."
+
+#~ msgid "Skipping actual save..."
+#~ msgstr "Opslaan wordt overgeslagen..."
+
+#~ msgid "Wvdial missing"
+#~ msgstr "Wvdial ontbreekt"
+
+#~ msgid "/_Configure"
+#~ msgstr "/In_stellen"
+
+#~ msgid "root group ID should not be modified"
+#~ msgstr "Groeps-ID van root mag niet gewijzigd worden"
+
+#~ msgid "Root group name should not be modified"
+#~ msgstr "Groepsnaam root  mag niet worden gewijzigd."
+
+#~ msgid "This is the default profile for setting new users' data"
+#~ msgstr ""
+#~ "Dit is het standaardprofiel voor het instellen van data voor nieuwe "
+#~ "gebruikers"
+
+#~ msgid "Delete profile \"%s\""
+#~ msgstr "Profiel \"%s\" verwijderen"
+
+#~ msgid "_Search"
+#~ msgstr "_Zoeken"
+
+#~ msgid "/_Add User ..."
+#~ msgstr "/Gebruiker _toevoegen ..."
+
+#~ msgid "/_Add group ..."
+#~ msgstr "/Groep _toevoegen ..."
+
+#~ msgid "Root username shouldn't be modified."
+#~ msgstr "Gebruikersnaam root mag niet worden gewijzigd."
+
+#~ msgid "root home shouldn't be modified."
+#~ msgstr "Persoonlijke map van root mag niet gewijzigd worden."
+
+#~ msgid "BOOTP"
+#~ msgstr "BOOTP"
+
+#~ msgid "Connection _name:"
+#~ msgstr "Verbindings_naam:"
+
+#~ msgid "Connection name"
+#~ msgstr "Verbindingsnaam"
+
+#~ msgid "Now, please give this connection a name."
+#~ msgstr "Geef deze verbinding nu een naam."
+
+#~ msgid "_Comment:"
+#~ msgstr "_Beschrijving:"
+
+#~ msgid "Please restart your GNOME session for these changes to take effect."
+#~ msgstr "Herstart uw GNOME sessie om deze wijzigingen toe te passen."
+
+#~ msgid "Remove connection %s: \"%s\"?"
+#~ msgstr "Verbinding %s verwijderen, ``%s''?"
+
+#~ msgid "Status"
+#~ msgstr "Status"
+
+#~ msgid "Such group id already exists."
+#~ msgstr "Dit groepsID bestaat al."
+
+#~ msgid "Are you sure you want to delete the profile called %s?"
+#~ msgstr "Weet u zeker dat u het profiel %s wilt verwijderen?"
+
+#~ msgid "Please give shell with full path."
+#~ msgstr "Geef a.u.b. een sheel met het volledige pad op."
+
+#~ msgid "Priority:"
+#~ msgstr "Prioriteit:"
+
+#~ msgid "Parameters:"
+#~ msgstr "Parameters:"
+
+#~ msgid "Activating"
+#~ msgstr "Bezig met activering"
+
+#~ msgid "Inactive"
+#~ msgstr "Niet actief"
+
+#~ msgid "Deactivating connection ``%s.''"
+#~ msgstr "Bezig met deactiveren van verbinding ``%s.''"
+
+#~ msgid "Connection name (Step 3 of 3)"
+#~ msgstr "Verbindingsnaam (stap 3 van 3)"
+
+#~ msgid "ISP phone number (Step 1 of 3)"
+#~ msgstr "ISP telefoonnummer (stap 1 van 3)"
+
+#~ msgid "Username and password (Step 2 of 3)"
+#~ msgstr "Gebruikersnaam en wachtwoord (stap 2 van 3)"
+
+#~ msgid "Wireless settings (Step 1 of 3)"
+#~ msgstr "Draadloze instellingen (stap 1 van 3)"
+
+#~ msgid "_Profiles..."
+#~ msgstr "_Profielen..."
+
+#~ msgid "Address configuration (Step 2 of 3)"
+#~ msgstr "Adresconfiguratie (stap 2 van 3)"
+
+#~ msgid "Connection name (Step 2 of 2)"
+#~ msgstr "Verbindingsnaam (stap 2 van 2)"
+
+#~ msgid "Boot Image Assistant"
+#~ msgstr "Opstart-Image-Assistent"
+
+#~ msgid "Image Settings (Step 1 of 2)"
+#~ msgstr "Image-instellingen (stap 1 van 2)"
+
+#~ msgid "Image Settings (Step 2 of 2)"
+#~ msgstr "Image-instellingen (stap 2 van 2)"
+
+#~ msgid "Other Operating System (Step 2 of 2)"
+#~ msgstr "Ander besturingssysteem  (stap 2 van 2)"
+
+#~ msgid ""
+#~ "Welcome to the Network Connection druid.\n"
+#~ "\n"
+#~ "This druid will help you configure a new \n"
+#~ "network connection. \n"
+#~ "\n"
+#~ "Click the \"Next\" button to begin."
+#~ msgstr ""
+#~ "Welkom bij de Assistent voor netwerkverbindingen.\n"
+#~ "\n"
+#~ "Deze assistent zal helpen om een nieuwe\n"
+#~ "netwerkverbinding in te stellen.\n"
+#~ "\n"
+#~ "Klik op \"Volgende\" om te beginnen."
+
+#~ msgid "Boot Image Wizard"
+#~ msgstr "Opstart Image DruÃ¯de"
+
+#~ msgid "%s"
+#~ msgstr "%s"
+
+#~ msgid "Enter Password - GNOME System Tools"
+#~ msgstr "Wachtwoord invoeren - GNOME System Tools"
+
+#~ msgid "2.422"
+#~ msgstr "2.422"
+
+#~ msgid "3. Account name"
+#~ msgstr "3. Accountnaam"
+
+#~ msgid "<span weight=\"bold\">Activation</span>"
+#~ msgstr "<span weight=\"bold\">Activering</span>"
+
+#~ msgid "<span weight=\"bold\">Ad-Hoc Settings</span>"
+#~ msgstr "<span weight=\"bold\">Ad-hoc instellingen</span>"
+
+#~ msgid "Account name:"
+#~ msgstr "Accountnaam:"
+
+#~ msgid "Activate when the computer starts"
+#~ msgstr "Activeren als de computer opstart"
+
+#~ msgid "Activation"
+#~ msgstr "Activatie"
+
+#~ msgid "Add New Internet Connection"
+#~ msgstr "Nieuwe Internetverbinding toevoegen"
+
+#~ msgid "Allow activation control for all users"
+#~ msgstr "Alle gebruikers toestaan om verbinding te activeren"
+
+#~ msgid "Connection active"
+#~ msgstr "Verbinding actief"
+
+#~ msgid "Create a new internet connection "
+#~ msgstr "Een nieuwe internetverbinding maken "
+
+#~ msgid ""
+#~ "First, please enter the phone number you use to connect to the internet. "
+#~ "This number is provided by your ISP. "
+#~ msgstr ""
+#~ "Geef het telefoonnummer dat u gebruikt om met internet te verbinden. Dit "
+#~ "telefoonnummer wordt gegeven door uw ISP."
+
+#~ msgid ""
+#~ "How the IP address for this connection\n"
+#~ "is determined."
+#~ msgstr ""
+#~ "Hoe het IP-adres voor de verbinding\n"
+#~ "wordt toegekend."
+
+#~ msgid ""
+#~ "How the IP addresses for this connection \n"
+#~ "are determined."
+#~ msgstr ""
+#~ "Hoe het IP-adres voor deze verbinding \n"
+#~ "wordt verkregen."
+
+#~ msgid "IP Settings"
+#~ msgstr "IP Instellingen"
+
+#~ msgid "Network profiles - GNOME System Tools"
+#~ msgstr "Netwerkprofielen - GNOME System Tools"
+
+#~ msgid "New Connection Type"
+#~ msgstr "Nieuw verbindingstype"
+
+#~ msgid "New network profile - GNOME System Tools"
+#~ msgstr "Nieuw netwerkprofiel - GNOME System Tools"
+
+#~ msgid ""
+#~ "Now, please give this account a name. This name will be used to identify "
+#~ "the account."
+#~ msgstr ""
+#~ "Geef dit account een naam. Deze naam zal worden gebruikt voor "
+#~ "identificatie van dit account."
+
+#~ msgid "Password (confirm):"
+#~ msgstr "Wachtwoord (nogmaals):"
+
+#~ msgid "Password:"
+#~ msgstr "Wachtwoord:"
+
+#~ msgid "Phone number:"
+#~ msgstr "Telefoonnummer:"
+
+#~ msgid ""
+#~ "Select which type of connection\n"
+#~ "you would like to add."
+#~ msgstr ""
+#~ "Selecteer het type van de verbinding\n"
+#~ "die u toe wilt voegen."
+
+#~ msgid ""
+#~ "Summary of new account data\n"
+#~ "goes here, plus indications on\n"
+#~ "how to proceed (go back, cancel\n"
+#~ "or finish)."
+#~ msgstr ""
+#~ "Samenvatting van de nieuwe account\n"
+#~ "info staat hier, samen met indicaties\n"
+#~ "over hoe door te gaan (vorige, afbreken\n"
+#~ "of klaar)."
+
+#~ msgid ""
+#~ "To continue configuring your account, click \"Next\". To quit, click "
+#~ "\"Cancel\".\n"
+#~ msgstr ""
+#~ "Om door te gaan dit account in te stellen, druk op \"Volgende\". Druk op "
+#~ "\"Anuleren\" om te stoppen.\n"
+
+#~ msgid ""
+#~ "Use the comment to identify the interface in the future. Activation "
+#~ "management lets you set who will activate connections, and when."
+#~ msgstr ""
+#~ "Gebruik het commentaar om interfaces in de toekomst te herkennen. "
+#~ "Activatie beheer laat u uitzoeken wie verbindingen kan activeren, en "
+#~ "wanneer."
+
+#~ msgid "Username:"
+#~ msgstr "Gebruikersnaam:"
+
+#~ msgid "Warning message goes here."
+#~ msgstr "Hier staat een waarschuwing."
+
+#~ msgid "Warning message goes here.\n"
+#~ msgstr "Hier staat een waarschuwing.\n"
+
+#~ msgid "WaveLAN"
+#~ msgstr "WaveLAN"
+
+#~ msgid ""
+#~ "Welcome to the Internet Connection druid. \n"
+#~ "\n"
+#~ "This druid will help you configure a new \n"
+#~ "Internet account. \n"
+#~ "\n"
+#~ "Before you begin, you must have a modem and\n"
+#~ "an Internet Service Provider (ISP). Please ask your \n"
+#~ "ISP for any pertinent information about your connection.\n"
+#~ "\n"
+#~ "Click the \"Next\" button to begin."
+#~ msgstr ""
+#~ "Welkom bij de Assistent voor Internetverbindingen.\n"
+#~ "\n"
+#~ "Deze assistent zal helpen om een nieuwe\n"
+#~ "internetverbinding in te stellen.\n"
+#~ "\n"
+#~ "Voordat u begint moet u een modem en een\n"
+#~ "Internet Service Provider (ISP) hebben. Vraag uw ISP\n"
+#~ "voor nadere informatie over uw verbinding.\n"
+#~ "\n"
+#~ "Klik op \"Volgende\" om te beginnen."
+
+#~ msgid "_Ad-Hoc mode"
+#~ msgstr "_Ad-Hoc mode"
+
+#~ msgid "_Channel:"
+#~ msgstr "_Kanaal:"
+
+#~ msgid "_Frequency (GHz):"
+#~ msgstr "_Frequentie (GHz):"
+
+#~ msgid "_Session ID:"
+#~ msgstr "_Sessie ID:"
+
+#~ msgid "_Wavelan"
+#~ msgstr "_WaveLAN"
+
+#~ msgid "Add"
+#~ msgstr "Toevoegen"
+
+#~ msgid ""
+#~ "Change the settings and options for the\n"
+#~ "selected user or group, like a users password\n"
+#~ "or a groups name or members."
+#~ msgstr ""
+#~ "Verander de instellingen en opties voor de\n"
+#~ "geselecteerde gebruiker of groep, zoals een\n"
+#~ "wachtwoord of groepsleden of -naam."
+
+#~ msgid "Click \"Next\" to continue"
+#~ msgstr "Druk op \"Volgende\" om verder te gaan"
+
+#~ msgid ""
+#~ "Congratulations, the new user has been created.\n"
+#~ "Please click \"Finish\" to save your changes. "
+#~ msgstr ""
+#~ "Gefeliciteerd, de nieuwe gebruiker is aangemaakt.\n"
+#~ "Klik op \"Klaar\" om de wijzigingen op te slaan. "
+
+#~ msgid "Delete"
+#~ msgstr "Verwijderen"
+
+#~ msgid ""
+#~ "EXPERIMENTAL NIS support.\n"
+#~ "It's only available if You have NIS\n"
+#~ "and when You click on \"More Settings\"."
+#~ msgstr ""
+#~ "EXPERIMENTELE NIS ondersteuning.\n"
+#~ "Dit is alleen beschikbaar als u NIS heeft\n"
+#~ "en als u op \"Meer Opties\" klikt."
+
+#~ msgid "Enter Password (Step 2 of 2)"
+#~ msgstr "Wachtwoord invoeren (stap 2 van 2)"
+
+#~ msgid "New Group"
+#~ msgstr "Nieuwe Groep"
+
+#~ msgid "New User"
+#~ msgstr "Nieuwe Gebruiker"
+
+#~ msgid ""
+#~ "On this page, you can select scripts and files to be copied from your "
+#~ "account into new users' accounts."
+#~ msgstr ""
+#~ "Op deze pagina kunt u scripts en bestanden selecteren die vanuit uw "
+#~ "account naar het account van de nieuwe gebruiker moeten worden gekopieerd."
+
+#~ msgid "Please enter a password for the new user. "
+#~ msgstr "Vul een wachtwoord in voor de nieuwe gebruiker. "
+
+#~ msgid ""
+#~ "Please enter a username for the new user in the space below. Optionally, "
+#~ "you can fill in more information to identify the user. "
+#~ msgstr ""
+#~ "Vul een gebruikersnaam in voor de nieuwe gebruiker. Als u wilt, kunt u "
+#~ "meer informatie over de gebruiker invullen."
+
+#~ msgid "Settings"
+#~ msgstr "Instellingen"
+
+#~ msgid "Settings for selected user and group"
+#~ msgstr "Instellingen voor geselecteerde gebruiker en groep"
+
+#~ msgid ""
+#~ "This druid is designed to help you quickly \n"
+#~ "and easily add new users to your system.\n"
+#~ "\n"
+#~ "To begin, click \"Next\". "
+#~ msgstr ""
+#~ "Deze druÃ¯de is ontworpen om snel en makkelijk\n"
+#~ "nieuwe gebruikers op uw systeem aan te maken.\n"
+#~ "\n"
+#~ "Om te beginnen, klik op \"Volgende\". "
+
+#~ msgid "User Account Wizard"
+#~ msgstr "Gebruikersaccount DruÃ¯de"
+
+#~ msgid "User Creation Druid"
+#~ msgstr "DruÃ¯de gebruikers aanmaken"
+
+#~ msgid "User Identity (Step 1 of 2)"
+#~ msgstr "Gebruikersidentiteit  (stap 1 van 2)"
+
+#~ msgid "User Profiles - GNOME System Tools"
+#~ msgstr "Gebruikersprofielen - GNOME System Tools"
+
+#~ msgid "%s - GNOME System Tools"
+#~ msgstr "%s - GNOME System Tools"
+
+#~ msgid "The name of this computer"
+#~ msgstr "De naam van deze computer"
+
+#~ msgid "A short description of your computer"
+#~ msgstr "Een korte beschrijving van deze computer"
+
+#~ msgid "The Windows Networking workgroup for your network"
+#~ msgstr "De windows werkgroep voor deze computer"
+
+#~ msgid "The IP address of your WINS server"
+#~ msgstr "Het IP-adres van de WINS server"
+
+#~ msgid "The DNS domain for your computer"
+#~ msgstr "Het DNS domein van de computer"
+
+#~ msgid "A list of your DNS servers' IP addresses"
+#~ msgstr "Een lijst van IP-adressen van DNS servers"
+
+#~ msgid "A list of domains where hosts will be searched"
+#~ msgstr "Een lijst van domeinen om computers op te zoeken"
+
+#~ msgid "The IP address of this host"
+#~ msgstr "IP-adres van deze computer"
+
+#~ msgid "Aliases for this host, one per line"
+#~ msgstr "Aliassen van deze computer, één per regel"
+
+#~ msgid "Are you sure you want to delete the aliases for %s?"
+#~ msgstr "Weet u zeker dat u de aliassen voor %s wilt verwijderen?"
+
+#~ msgid ""
+#~ "The phone number must be composed of\n"
+#~ "only numbers or commas (,)."
+#~ msgstr ""
+#~ "Het telefoonnummer moet bestaan uit alleen\n"
+#~ "nummer en komma's."
+
+#~ msgid ""
+#~ "The password and its confirmation\n"
+#~ "must be the same."
+#~ msgstr ""
+#~ "Wachtwoord en de bevestiging\n"
+#~ "moeten gelijk zijn."
+
+#~ msgid ""
+#~ "If you are specifying a password,\n"
+#~ "you should specify a user name."
+#~ msgstr ""
+#~ "Als u een wachtwoord geeft, zult u\n"
+#~ "ook een gebruikersnaam moeten geven."
+
+#~ msgid ""
+#~ "Please set a name for this account,\n"
+#~ "using only space, letters and numbers."
+#~ msgstr ""
+#~ "Geef een naam voor dit account met\n"
+#~ "alleen kleine letters spaties en nummers."
+
+#~ msgid ""
+#~ "You are about to create an account named with the following information:\n"
+#~ "\n"
+#~ "Account Name: %s\n"
+#~ "\n"
+#~ "Phone number: %s\n"
+#~ "\n"
+#~ "User name: %s\n"
+#~ "\n"
+#~ "Password: %s"
+#~ msgstr ""
+#~ "U staat op het punt een account aan te maken met de volgende informatie:\n"
+#~ "\n"
+#~ "Accountnaam: %s\n"
+#~ "\n"
+#~ "Telefoonnummer: %s\n"
+#~ "\n"
+#~ "Gebruikersnaam: %s\n"
+#~ "\n"
+#~ "Wachtwoord: %s"
+
+#~ msgid "Time Zone - GNOME System Tools"
+#~ msgstr "Tijdzone - GNOME System Tools"
+
+#~ msgid "Time Servers - GNOME System Tools"
+#~ msgstr "Tijdservers - GNOME System Tools"
+
+#~ msgid "Comments"
+#~ msgstr "Commentaar"
+
+#~ msgid "Boot Manager"
+#~ msgstr "Opstartbeheer"
+
+#~ msgid "Network adapter setup."
+#~ msgstr "Netwertkkaartinstellingen."
+
+#~ msgid "Services Manager"
+#~ msgstr "Voorzieningenbeheer"
+
+#~ msgid "Time"
+#~ msgstr "Tijd"
+
+#~ msgid "Users and groups."
+#~ msgstr "Gebruikers en groepen."
+
+#~ msgid "Default runlevel"
+#~ msgstr "Standaard runlevel"
+
+#~ msgid "Dialog complexity for the runlevel-admin tool"
+#~ msgstr "Complexiteit van het dialoogvenster runlevel"
+
+#~ msgid "Runlevel that the runlevel-admin tool shows as default in basic mode"
+#~ msgstr "Weergegeven standaard-runlevel in runlevel-manager"
+
+#~ msgid "Advanced mode not yet implemented. Sorry."
+#~ msgstr ""
+#~ "Geavanceerde stand is nog niet beschikbaar. Excuses voor het ongemak."
+
+#~ msgid "DHCP server configuration"
+#~ msgstr "DHCP server-configuratie"
+
+#~ msgid "DHCP server configuration "
+#~ msgstr "DHCP server-configuratie "
+
+#~ msgid "DNS_1 :"
+#~ msgstr "DNS_1 :"
+
+#~ msgid "DNS_2 :"
+#~ msgstr "DNS_2 :"
+
+#~ msgid "E_nabled"
+#~ msgstr "I_ngeschakeld"
+
+#~ msgid "Host Info : "
+#~ msgstr "Computer-informatie : "
+
+#~ msgid "Hosts :"
+#~ msgstr "Hosts :"
+
+#~ msgid "Hosts Editor"
+#~ msgstr "Hosts bewerken"
+
+#~ msgid "Range _End :"
+#~ msgstr "_Einde bereik :"
+
+#~ msgid "Range _Start :"
+#~ msgstr "_Start Bereik :"
+
+#~ msgid "Router :"
+#~ msgstr "Router :"
+
+#~ msgid "Subnet _Mask :"
+#~ msgstr "Subnet_masker :"
+
+#~ msgid "_Comment :"
+#~ msgstr "_Commentaar :"
+
+#~ msgid "_Domain :"
+#~ msgstr "_Domein :"
+
+#~ msgid "_Edit Hosts..."
+#~ msgstr "Hosts bewerken..."
+
+#~ msgid "_Hostname :"
+#~ msgstr "_Computernaam :"
+
+#~ msgid "_IP address :"
+#~ msgstr "_IP-adres :"
+
+#~ msgid "_MAC address :"
+#~ msgstr "_MAC-adres :"
+
+#~ msgid "Add an unlisted import"
+#~ msgstr "Nieuwe import toevoegen"
+
+#~ msgid "Add partition"
+#~ msgstr "Partitie toevoegen"
+
+#~ msgid "Automatic (detect when mounting)"
+#~ msgstr "Automatisch (tijdens het koppelen)"
+
+#~ msgid "Check for errors on startup"
+#~ msgstr "Let op foutmeldingen bij het opstarten"
+
+#~ msgid "Choose a mount point"
+#~ msgstr "Kies een koppelpunt"
+
+#~ msgid "Disks & partitions"
+#~ msgstr "Schijven & partities"
+
+#~ msgid ""
+#~ "Disks are divided into several pieces, called partitions. Each partition "
+#~ "is dedicated for a specific storage task, such as virtual memory or home "
+#~ "directories for your users."
+#~ msgstr ""
+#~ "Schijven zijn vaak verdeeld in meerdere stukjes, partities genaamd. Elke "
+#~ "partitie heeft een specifieke opslagtaak, zoals virtueel geheugen of "
+#~ "persoonlijke mappen voor gebruikers."
+
+#~ msgid "Ext2 (Linux)"
+#~ msgstr "Ext2 (Linux)"
+
+#~ msgid "FAT (DOS)"
+#~ msgstr "FAT (DOS)"
+
+#~ msgid "FAT32 (Windows 98 and newer)"
+#~ msgstr "FAT32 (Windows 98 en nieuwer)"
+
+#~ msgid "Mount point:"
+#~ msgstr "Koppelpunt:"
+
+#~ msgid "Mount this partition"
+#~ msgstr "De partitie koppelen"
+
+#~ msgid "NTFS (Windows NT & 2000)"
+#~ msgstr "NTFS (Windows NT & 2000)"
+
+#~ msgid "Open settings dialog for selected import"
+#~ msgstr "Instellingenvenster openen voor geselecteerde import"
+
+#~ msgid "Partition"
+#~ msgstr "Partitie"
+
+#~ msgid "Partition Settings"
+#~ msgstr "Partitie-instellingen"
+
+#~ msgid "Remember details of this partition"
+#~ msgstr "Details van deze partitie onthouden"
+
+#~ msgid "Type:"
+#~ msgstr "Type:"
+
+#~ msgid "VFAT (Windows 95 and newer)"
+#~ msgstr "VFAT (Windows 95 en nieuwer)"
+
+#~ msgid "reiserfs (Linux)"
+#~ msgstr "reiserfs (Linux)"
+
+#~ msgid "ufs (FreeBSD)"
+#~ msgstr "ufs (FreeBSD)"
+
+#~ msgid "<unknown>"
+#~ msgstr "<onbekend>"
+
+#~ msgid "Appearance"
+#~ msgstr "Uiterlijk"
+
+#~ msgid "Colors"
+#~ msgstr "Kleuren"
+
+#~ msgid "Colors:"
+#~ msgstr "Kleuren:"
+
+#~ msgid "Down"
+#~ msgstr "Omlaag"
+
+#~ msgid "Left"
+#~ msgstr "Links"
+
+#~ msgid "Monitor information"
+#~ msgstr "Monitor-informatie"
+
+#~ msgid "Narrower"
+#~ msgstr "Kleiner"
+
+#~ msgid "Probe again"
+#~ msgstr "Opnieuw detecteren"
+
+#~ msgid "Refresh rate:"
+#~ msgstr "Verversing:"
+
+#~ msgid "Resolution"
+#~ msgstr "Resolutie"
+
+#~ msgid "Restart X"
+#~ msgstr "X herstarten"
+
+#~ msgid "Right"
+#~ msgstr "Rechts"
+
+#~ msgid "Shift my display:"
+#~ msgstr "Beeld verschuiven"
+
+#~ msgid "Shorter"
+#~ msgstr "Smaller"
+
+#~ msgid "Stretch my display:"
+#~ msgstr "Beeld oprekken:"
+
+#~ msgid "Taller"
+#~ msgstr "Groter"
+
+#~ msgid "Test current setting"
+#~ msgstr "Huidige instellingen testen"
+
+#~ msgid "Up"
+#~ msgstr "Omhoog"
+
+#~ msgid "Use this tool to configure your monitor."
+#~ msgstr "Gebruik dit stuk gereedschap om de monitor te configureren."
+
+#~ msgid "Vendor:"
+#~ msgstr "Fabrikant:"
+
+#~ msgid "Wider"
+#~ msgstr "Breder"
+
+#~ msgid "_Restore settings"
+#~ msgstr "Instellingen he_rstellen"
+
+#~ msgid "Add font..."
+#~ msgstr "Lettertype toevoegen..."
+
+#~ msgid "Delete font"
+#~ msgstr "Lettertype verwijderen"
+
+#~ msgid "Font family"
+#~ msgstr "Lettertypefamilie"
+
+#~ msgid "Font size:"
+#~ msgstr "Tekstgrootte:"
+
+#~ msgid "Preview"
+#~ msgstr "Voorbeeld"
+
+#~ msgid "Select the fonts you want to install."
+#~ msgstr "Selecteer de te installeren lettertypes."
+
+#~ msgid "Style"
+#~ msgstr "Stijl"
+
+#~ msgid "   Configure...   "
+#~ msgstr "   Instellen...   "
+
+#~ msgid " Exit and come back later after installing."
+#~ msgstr " Afsluiten en na het installeren opnieuw proberen."
+
+#~ msgid " Never mind, don't use it then."
+#~ msgstr " Gebruik het dan maar niet."
+
+#~ msgid " No, I'll manually configure the local network computers."
+#~ msgstr " Nee, ik stel het lokale netwerk handmatig in."
+
+#~ msgid " No, I'll set it up later by myself."
+#~ msgstr " Nee, ik stel deze later zelf in."
+
+#~ msgid " No, exit this druid and continue later."
+#~ msgstr " Nee, sluit deze assistent af en ga later verder."
+
+#~ msgid " No, overwrite with new defaults (recommended)"
+#~ msgstr " Nee, standaardinstellingen gebruiken (aanbevolen)"
+
+#~ msgid ""
+#~ " Overwrite with the default internet sharing configuration (recommended)."
+#~ msgstr " Standaardinstellingen gebruiken (aanbevolen)."
+
+#~ msgid ""
+#~ " Yes, I'll set the local network computers to use automatic IP "
+#~ "assignment  (recommended)."
+#~ msgstr " Ja, ik zal het netwerk voor DHCP instellen (aanbevolen)."
+
+#~ msgid " Yes, keep the current DHCP configuration."
+#~ msgstr " Ja, de huidige DHCP instellingen gebruiken."
+
+#~ msgid " Yes, launch network tool (recommended)."
+#~ msgstr " Ja, start het netwerkgereedschap (aanbevolen)."
+
+#~ msgid ""
+#~ "A local network connection was not detected.\n"
+#~ "Would you like to configure one?\n"
+#~ msgstr ""
+#~ "Er is geen lokale netwerkverbinding gevonden.\n"
+#~ "Wilt u er nu een instellen?\n"
+
+#~ msgid ""
+#~ "A local network interface has been detected, but it's not active.\n"
+#~ "Would you like to activate it now?\n"
+#~ msgstr ""
+#~ "Er is een lokale netwerkverbinding gedetecteerd, maar deze is niet "
+#~ "actief.\n"
+#~ "Wilt u deze nu activeren?\n"
+
+#~ msgid ""
+#~ "A previous DHCP configuration has been detected. \n"
+#~ "Do you want to keep this configuration?"
+#~ msgstr ""
+#~ "Er zijn bestaande DHCP instellingen gevonden.\n"
+#~ "Wilt u die instellingen gebruiken?"
+
+#~ msgid "Banner Removal (Junkbuster)"
+#~ msgstr "Banners verwijderen (Junkbuster)"
+
+#~ msgid "Configure DHCP Service"
+#~ msgstr "DHCP voorziening instellen"
+
+#~ msgid ""
+#~ "Congratulations! This computer is now\n"
+#~ "configured to share its Internet connection.\n"
+#~ msgstr ""
+#~ "Gefeliciteerd! Deze computer is nu\n"
+#~ "ingesteld om de internetverbinding te delen.\n"
+
+#~ msgid "DHCP service configuration."
+#~ msgstr "DHCP-voorziening instellingen."
+
+#~ msgid "DHCP service requirements."
+#~ msgstr "Eisen voor DHCP voorziening."
+
+#~ msgid "Enable :"
+#~ msgstr "Aanzetten :"
+
+#~ msgid "End of Range"
+#~ msgstr "Einde van bereik"
+
+#~ msgid "Firewall"
+#~ msgstr "Firewall"
+
+#~ msgid "IP Forwarding"
+#~ msgstr "IP Doorsluizen"
+
+#~ msgid "Internet Sharing"
+#~ msgstr "Internet Delen"
+
+#~ msgid "Internet Sharing --Advanced Mode"
+#~ msgstr "Internet Delen - Geavanceerde Modus"
+
+#~ msgid "Internet Sharing Configuration Druid"
+#~ msgstr "Assistent Instellingen voor Internet Delen"
+
+#~ msgid "Internet Sharing Druid"
+#~ msgstr "Assistent Internet Delen"
+
+#~ msgid "Internet sharing configuration."
+#~ msgstr "Internet Delen instellingen."
+
+#~ msgid "Local network interface activation."
+#~ msgstr "Lokale netwerkverbinding activeren."
+
+#~ msgid "Start of Range"
+#~ msgstr "Begin van bereik"
+
+#~ msgid ""
+#~ "The Internet sharing tool allows you to share your Internet conection "
+#~ "with other computers on the network."
+#~ msgstr ""
+#~ "Met het gereedschap voor Internet Delen kunt u de internetverbinding met "
+#~ "andere computers op het netwerk delen."
+
+#~ msgid "Web Cache (squid)"
+#~ msgstr "Webproxy (squid)"
+
+#~ msgid ""
+#~ "Welcome to the Internet Sharing Configuration Druid.\n"
+#~ "\n"
+#~ "This druid will help you to configure and share\n"
+#~ "your Internet connection.\n"
+#~ "\n"
+#~ "You should have already installed and configured a local\n"
+#~ "network connection, such as an Ethernet or waveLAN\n"
+#~ "card, and an internet connection, such as a modem.\n"
+#~ "\n"
+#~ "If you haven't, you will be given the option to launch the\n"
+#~ "Network Tool to configure them before continuing."
+#~ msgstr ""
+#~ "Welkom bij de Assistent Instellingen voor Internet Delen.\n"
+#~ "\n"
+#~ "Deze assistent zal helpen bij het instellen en delen\n"
+#~ "van de internetverbinding.\n"
+#~ "\n"
+#~ "U moet een reeds werkende lokale\n"
+#~ "netwerkverbinding hebben, zoals een ethernet of waveLAN\n"
+#~ "kaart, en een internetverbinding, zoals een modem.\n"
+#~ "\n"
+#~ "Als u deze niet heeft, zult u deze zodadelijk met het Netwerk\n"
+#~ "Gereedschap kunnen instellen alvorens door te gaan."
+
+#~ msgid ""
+#~ "Would you like to give the automatic network\n"
+#~ "address assignment service (DHCP)?\n"
+#~ msgstr ""
+#~ "Wilt u de voorziening voor automatische IP\n"
+#~ "adrestoewijzing (DHCP) gebruiken?\n"
+
+#~ msgid "Yes (recommended)."
+#~ msgstr "Ja (aanbevolen)."
+
+#~ msgid ""
+#~ "You already have an internet sharing configuration.\n"
+#~ "Do you want to keep it, or use the druid's defaults?\n"
+#~ msgstr ""
+#~ "Er zijn al instellingen voor internet delen.\n"
+#~ "Wilt u die gebruiken of wilt u de standaardwaarden gebruiken?\n"
+
+#~ msgid ""
+#~ "You don't have a DHCP server installed, or\n"
+#~ "some other related component is missing."
+#~ msgstr ""
+#~ "Er is geen DHCP server geinstalleerd of een\n"
+#~ "andere vereiste component is niet geinstalleerd."
+
+#~ msgid "\n"
+#~ msgstr "\n"
+
+#~ msgid "                           "
+#~ msgstr "                           "
+
+#~ msgid "AM"
+#~ msgstr "AM"
+
+#~ msgid "Boston Office"
+#~ msgstr "Kantoor in Boston"
+
+#~ msgid "Choose Location"
+#~ msgstr "Kies Locatie:"
+
+#~ msgid "Copy"
+#~ msgstr "Kopiëren"
+
+#~ msgid "Copy Location"
+#~ msgstr "Locatie kopiëren"
+
+#~ msgid "Current:"
+#~ msgstr "Huidige:"
+
+#~ msgid "Date"
+#~ msgstr "Datum"
+
+#~ msgid "Date/Time "
+#~ msgstr "Datum/Tijd "
+
+#~ msgid "Date/time"
+#~ msgstr "Datum/tijd"
+
+#~ msgid "Edit Date/Time"
+#~ msgstr "Datum/Tijd bewerken"
+
+#~ msgid "Edit Location"
+#~ msgstr "Locatie wijzigen"
+
+#~ msgid "Edit:"
+#~ msgstr "Wijzig:"
+
+#~ msgid "Helsinki Office"
+#~ msgstr "Kantoor in Helsinki"
+
+#~ msgid "Keep clock synchronized with selected servers"
+#~ msgstr "Klok synchroon houden met gekozen servers"
+
+#~ msgid "Location"
+#~ msgstr "Lokatie"
+
+#~ msgid "Location Management"
+#~ msgstr "Locatiebeheer"
+
+#~ msgid "Locations"
+#~ msgstr "Locaties"
+
+#~ msgid "Mexico CIty "
+#~ msgstr "Mexico Stad"
+
+#~ msgid "New Location"
+#~ msgstr "Nieuwe Locatie"
+
+#~ msgid "New Name:"
+#~ msgstr "Nieuwe Naam:"
+
+#~ msgid "PM"
+#~ msgstr "PM"
+
+#~ msgid "Rename"
+#~ msgstr "Hernoemen"
+
+#~ msgid "Rollback-location-management-mockup"
+#~ msgstr "Rollback-location-management-mockup"
+
+#~ msgid "Select servers..."
+#~ msgstr "Servers selecteren..."
+
+#~ msgid "Set time zone..."
+#~ msgstr "Tijdzone instellen..."
+
+#~ msgid ""
+#~ "Use this tool to manage all the different locations where you could "
+#~ "possibly want to use your stinking laptop."
+#~ msgstr ""
+#~ "Gebruik dit stuk gereedschap om alle verschillende locaties in te stellen "
+#~ "waar u uw laptop ooit zou willen gebruiken."
+
+#~ msgid "_Help"
+#~ msgstr "_Hulp"
+
+#~ msgid "_Settings..."
+#~ msgstr "Be_werken..."
+
+#~ msgid "Available partitions:"
+#~ msgstr "Beschikbare partities:"
+
+#~ msgid "Available swap areas"
+#~ msgstr "Beschikbare swap-gebieden"
+
+#~ msgid "Browse..."
+#~ msgstr "Bladeren..."
+
+#~ msgid "Cancel"
+#~ msgstr "Annuleren"
+
+#~ msgid "Enabled"
+#~ msgstr "Ingeschakeld"
+
+#~ msgid "New Swap Device"
+#~ msgstr "Nieuw Swap-apparaat"
+
+#~ msgid "OK"
+#~ msgstr "OK"
+
+#~ msgid "Path:"
+#~ msgstr "Pad:"
+
+#~ msgid "Physical memory:"
+#~ msgstr "Fysiek geheugen:"
+
+#~ msgid "Priority"
+#~ msgstr "Prioriteit"
+
+#~ msgid "Select  Swap File"
+#~ msgstr "Selecteer  swap-bestand"
+
+#~ msgid "Size"
+#~ msgstr "Grootte"
+
+#~ msgid "Size:"
+#~ msgstr "Grootte:"
+
+#~ msgid "Swap Settings"
+#~ msgstr "Swap-instellingen"
+
+#~ msgid "Swap memory:"
+#~ msgstr "Swap-geheugen:"
+
+#~ msgid "Swap type:"
+#~ msgstr "Swaptype:"
+
+#~ msgid "_Remove"
+#~ msgstr "_Verwijderen"
+
+#~ msgid "_Settings"
+#~ msgstr "_Instellingen"
+
+#~ msgid "file"
+#~ msgstr "bestand"
+
+#~ msgid "partition"
+#~ msgstr "partitie"
+
+#~ msgid " Move Up"
+#~ msgstr " Omhoog"
+
+#~ msgid " Names"
+#~ msgstr " Namen"
+
+#~ msgid ""
+#~ "Assign aliases to IP addresses that may not be registered in the DNS or "
+#~ "WINS servers, or to override or set new names for commonly used IP "
+#~ "addresses. "
+#~ msgstr ""
+#~ "Maak aliassen aan voor een IP-adres (deze mogen niet in DNS of WINS "
+#~ "servers voorkomen) of ken nieuwe namen toe aan IP-adressen."
+
+#~ msgid "Change the alias' IP address or its corresponding names."
+#~ msgstr "Verander het IP-adres of naam van de alias "
+
+#~ msgid "Domain"
+#~ msgstr "Domein"
+
+#~ msgid "Domain Lookup Order"
+#~ msgstr "Domein zoekvolgorde"
+
+#~ msgid "Domain Name Service (DNS)"
+#~ msgstr "Domein Naam Service (DNS)"
+
+#~ msgid "Domain:"
+#~ msgstr "Domein:"
+
+#~ msgid "Existing:"
+#~ msgstr "Bestaande:"
+
+#~ msgid "Host"
+#~ msgstr "Host"
+
+#~ msgid "Identification"
+#~ msgstr "Identificatie"
+
+#~ msgid "Let the computer know its name, function and network surroundings."
+#~ msgstr "Computer mag zijn eigen naam, functie en netwerkomgeving kennen."
+
+#~ msgid "Move Down"
+#~ msgstr "Omlaag"
+
+#~ msgid "New Alias"
+#~ msgstr "Nieuwe alias"
+
+#~ msgid "New domain:"
+#~ msgstr "Nieuw domein:"
+
+#~ msgid "New:"
+#~ msgstr "Nieuw:"
+
+#~ msgid "Reverse:"
+#~ msgstr "Omgekeerd:"
+
+#~ msgid "Settings for the selected alias"
+#~ msgstr "Instellingen voor de geselecteerde alias"
+
+#~ msgid "Workgroup:"
+#~ msgstr "Werkgroep:"
+
+#~ msgid "/dev/lp0 (LPT1)"
+#~ msgstr "/dev/lp0 (LPT1)"
+
+#~ msgid "/dev/lp1 (LPT2)"
+#~ msgstr "/dev/lp1 (LPT2)"
+
+#~ msgid "/dev/ttyS0 (COM1)"
+#~ msgstr "/dev/ttyS0 (COM1)"
+
+#~ msgid "/dev/ttyS1 (COM2)"
+#~ msgstr "/dev/ttyS1 (COM2)"
+
+#~ msgid "/dev/ttyS2 (COM3)"
+#~ msgstr "/dev/ttyS2 (COM3)"
+
+#~ msgid "/dev/ttyS3 (COM4)"
+#~ msgstr "/dev/ttyS3 (COM4)"
+
+#~ msgid "1200x1200"
+#~ msgstr "1200x1200"
+
+#~ msgid "1200x600"
+#~ msgstr "1200x600"
+
+#~ msgid "16 colors"
+#~ msgstr "16 kleuren"
+
+#~ msgid "256 colors"
+#~ msgstr "256 kleuren"
+
+#~ msgid "300x300"
+#~ msgstr "300x300"
+
+#~ msgid "400x400"
+#~ msgstr "400x400"
+
+#~ msgid "600x600"
+#~ msgstr "600x600"
+
+#~ msgid "A3"
+#~ msgstr "A3"
+
+#~ msgid "A4"
+#~ msgstr "A4"
+
+#~ msgid "Add Printer..."
+#~ msgstr "Printer toevoegen..."
+
+#~ msgid "Add a New Printer"
+#~ msgstr "Een nieuwe printer toevoegen"
+
+#~ msgid ""
+#~ "Convert PC linefeeds to Un*x format. Helps avoid \"stairstepping\" text."
+#~ msgstr ""
+#~ "PC regeleindes naar Un*x formaat omzetten. Dit voorkomt het trapeffect "
+#~ "van tekst."
+
+#~ msgid "Convert _Linefeeds"
+#~ msgstr "Rege_leindes omzetten"
+
+#~ msgid "Document Pages per Sheet"
+#~ msgstr "Documentpagina's per vel papier"
+
+#~ msgid "Driver"
+#~ msgstr "Stuurprogramma:"
+
+#~ msgid "E_xplicitly Eject Last Page"
+#~ msgstr "E_xpliciet laatste pagina uit printer halen"
+
+#~ msgid "High Color"
+#~ msgstr "Hoge Kleuren"
+
+#~ msgid "Legal"
+#~ msgstr "Legal"
+
+#~ msgid "Letter"
+#~ msgstr "Letter"
+
+#~ msgid "Name of the printer."
+#~ msgstr "Naam van de printer."
+
+#~ msgid "Name of the server the printer is connected to."
+#~ msgstr "Naam van de server waarmee de printer verbonden is."
+
+#~ msgid "Name the server uses for the printer."
+#~ msgstr "Naam die de server gebruikt voor de printer."
+
+#~ msgid "Novell _Netware (NCP) Printer"
+#~ msgstr "Novell _Netware (NCP) Printer"
+
+#~ msgid "Number of colors to print in."
+#~ msgstr "Aantal kleuren om mee af te drukken."
+
+#~ msgid "P_aper Size:"
+#~ msgstr "P_apiergrootte:"
+
+#~ msgid "P_ort Number:"
+#~ msgstr "P_oortnummer:"
+
+#~ msgid "Port number the server is listening to."
+#~ msgstr "Poortnummer waar de server naar luistert."
+
+#~ msgid "Port the printer is connected to."
+#~ msgstr "Poort waar de printer aan verbonden is."
+
+#~ msgid "Print one page per sheet."
+#~ msgstr "Een pagina per vel afdrukken."
+
+#~ msgid "Print resolution."
+#~ msgstr "Printer resolutie."
+
+#~ msgid "Printer Settings"
+#~ msgstr "Printer Instellingen"
+
+#~ msgid "Printer connected to a port on your machine."
+#~ msgstr "Printer verbonden met lokale poort."
+
+#~ msgid "Printer listening directly for network connections."
+#~ msgstr "Directe op het netwerk aangesloten printer."
+
+#~ msgid "Printer shared on a Windows (SMB) network."
+#~ msgstr "Gedeelde printer op een windows (SMB) netwerk."
+
+#~ msgid "Printer shared using the Novell Netware (NCP) protocol."
+#~ msgstr "Gedeelde printer via het Novell Netware (NCP) protocol."
+
+#~ msgid "Printer shared using the Unix (lpd) print protocol."
+#~ msgstr "Gedeelde printer via het Unix (lpd) printerprotocol."
+
+#~ msgid "R_esolution:"
+#~ msgstr "R_esolutie:"
+
+#~ msgid "Remote UNIX (_lpd) Printer"
+#~ msgstr "Gedeelde UNIX (_lpd) Printer"
+
+#~ msgid "Remote _Windows (SMB) printer"
+#~ msgstr "Gedeelde _windows (SMB) printer"
+
+#~ msgid "SMB workgroup the server is in."
+#~ msgstr "SMB werkgroep waartoe de printer behoort."
+
+#~ msgid "Scale pages down and print eight per sheet."
+#~ msgstr "Herschaal de pagina's en print druk pagina's per vel papier af."
+
+#~ msgid "Scale pages down and print four per sheet."
+#~ msgstr "Herschaal de pagina's en druk vier pagina's per vel papier af."
+
+#~ msgid "Scale pages down and print two per sheet."
+#~ msgstr "Herschaal de pagina's en druk twee pagina's per vel papier af."
+
+#~ msgid "Select the type of printer to add:"
+#~ msgstr "Selecteer het type van de toe te voegen printer:"
+
+#~ msgid "Send an EOF after the print job to help eject the last page."
+#~ msgstr ""
+#~ "Stuur een EOF na de afdrukopdracht om de laatste pagina uit de printer te "
+#~ "halen."
+
+#~ msgid "Send text documents raw to the printer."
+#~ msgstr "Tekstdocumenten onbewerkt naar de printer sturen."
+
+#~ msgid "Settings..."
+#~ msgstr "Instellingen..."
+
+#~ msgid "Size of the paper in the printer."
+#~ msgstr "Formaat van het printerpapier."
+
+#~ msgid "The password used to connect to the server."
+#~ msgstr "Wachtwoord om met de server te verbinden."
+
+#~ msgid ""
+#~ "This is the list of the configured printers available on the system. "
+#~ "Create new printers or edit existing printer settings with this dialog."
+#~ msgstr ""
+#~ "Dit is de lijst van geinstalleerde printers beschikbaar op dit systeem. "
+#~ "In dit venster kunt u nieuwe printers toevoegen of bestaande printers "
+#~ "wijzigen."
+
+#~ msgid "True Color"
+#~ msgstr "Ware Kleuren"
+
+#~ msgid "Username used to connect to the server."
+#~ msgstr "Gebruikersnaam om met de server te verbinden."
+
+#~ msgid "_1"
+#~ msgstr "_1"
+
+#~ msgid "_2"
+#~ msgstr "_2"
+
+#~ msgid "_4"
+#~ msgstr "_4"
+
+#~ msgid "_8"
+#~ msgstr "_8"
+
+#~ msgid "_Color Depth:"
+#~ msgstr "_Kleurdiepte:"
+
+#~ msgid "_Device Name:"
+#~ msgstr "_Apparaatnaam:"
+
+#~ msgid "_Direct Network Printer"
+#~ msgstr "_Directe Netwerkprinter"
+
+#~ msgid "_Fast Text Printing"
+#~ msgstr "_Snel tekst afdrukken"
+
+#~ msgid "_Local Printer"
+#~ msgstr "_Lokale Printer"
+
+#~ msgid "_Remote Name:"
+#~ msgstr "Naam van ande_re kant:"
+
+#~ msgid "_Workgroup:"
+#~ msgstr "_Werkgroep:"
+
+#~ msgid "Advanced..."
+#~ msgstr "Geavanceerd..."
+
+#~ msgid "Configuration Restoration"
+#~ msgstr "Instellingen Herstellen"
+
+#~ msgid "Create..."
+#~ msgstr "Creëren..."
+
+#~ msgid "Destroy..."
+#~ msgstr "Verwijderen..."
+
+#~ msgid "Edit this Location"
+#~ msgstr "Deze locatie wijzigen"
+
+#~ msgid "Parent Location:"
+#~ msgstr "Ouder-locatie:"
+
+#~ msgid "Rename..."
+#~ msgstr "Hernoemen..."
+
+#~ msgid "Restore all tools"
+#~ msgstr "Herstel al het gereedschap"
+
+#~ msgid "View Logs..."
+#~ msgstr "Logboeken bekijken..."
+
+#~ msgid "days ago"
+#~ msgstr "dagen geleden"
+
+#~ msgid " Edit clients... "
+#~ msgstr " CliÃ«nten wijzigen... "
+
+#~ msgid " _Edit clients... "
+#~ msgstr " CliÃ«nt_en wijzigen... "
+
+#~ msgid "Access control"
+#~ msgstr "Toegangsbeheer"
+
+#~ msgid "Add..."
+#~ msgstr "Toevoegen..."
+
+#~ msgid "Allow writing"
+#~ msgstr "Schrijftoegang"
+
+#~ msgid "Browseable"
+#~ msgstr "Zichtbaar"
+
+#~ msgid "Client"
+#~ msgstr "CliÃ«nt"
+
+#~ msgid "Clients"
+#~ msgstr "CliÃ«nten"
+
+#~ msgid "Do not _remount this share after computer reboots"
+#~ msgstr "Deze map niet herkoppelen nadat de computer opnieuw is opgestart"
+
+#~ msgid "Do not remount this share after computer reboots"
+#~ msgstr ""
+#~ "Deze map niet opnieuw koppelen nadat de computer opnieuw is opgestart."
+
+#~ msgid "Export"
+#~ msgstr "Export"
+
+#~ msgid "Export Clients"
+#~ msgstr "Export CliÃ«nten"
+
+#~ msgid "Export Settings"
+#~ msgstr "Export instellingen"
+
+#~ msgid "Export _type:"
+#~ msgstr "Export_type:"
+
+#~ msgid "Export type:"
+#~ msgstr "Export-type:"
+
+#~ msgid "Exports"
+#~ msgstr "Exports"
+
+#~ msgid ""
+#~ "Exports are used to share directories on your computer with other "
+#~ "computers over the network. "
+#~ msgstr ""
+#~ "Exports zijn gedeelde mappen op deze computer die met andere computers "
+#~ "over het netwerk gedeeld worden."
+
+#~ msgid "Host:"
+#~ msgstr "Computer:"
+
+#~ msgid "If the mount point does not exist, it will be created."
+#~ msgstr "Als het koppelpunt niet bestaat zal het worden aangemaakt."
+
+#~ msgid "Import"
+#~ msgstr "Import"
+
+#~ msgid "Import Settings"
+#~ msgstr "Import instellingen"
+
+#~ msgid "Import Settings--NFS Options"
+#~ msgstr "Import instellingen--NFS instellingen"
+
+#~ msgid "Import Settings--Samba Options (Obsolete)"
+#~ msgstr "Import Instellingen--Samba instellingen (Verouderd)"
+
+#~ msgid "Import _type:"
+#~ msgstr "Import_type:"
+
+#~ msgid "Import type:"
+#~ msgstr "Import-type:"
+
+#~ msgid "Imports"
+#~ msgstr "Imports"
+
+#~ msgid ""
+#~ "Imports are directories which reside in other computers and are "
+#~ "accessible to you through the network."
+#~ msgstr ""
+#~ "Imports zijn mappen op andere computers die via het netwerk toegankelijk "
+#~ "zijn."
+
+#~ msgid "Mount Point"
+#~ msgstr "Koppelpunt"
+
+#~ msgid "Mount p_oint:"
+#~ msgstr "K_oppelpunt:"
+
+#~ msgid "Mounted"
+#~ msgstr "Gekoppeld"
+
+#~ msgid "Mounting Options"
+#~ msgstr "Koppelinstellingen"
+
+#~ msgid "Mounting options"
+#~ msgstr "Koppel-opties"
+
+#~ msgid "P_ublic"
+#~ msgstr "Openbaak _toegankelijk"
+
+#~ msgid "Pass_word:"
+#~ msgstr "_Wachtwoord:"
+
+#~ msgid "Path"
+#~ msgstr "Pad"
+
+#~ msgid "Pattern:"
+#~ msgstr "Patroon:"
+
+#~ msgid "Public"
+#~ msgstr "Openbaar toegankelijk"
+
+#~ msgid "Restrict access to this share to specific clients"
+#~ msgstr "Beperk toegang tot deze gedeelde directory tot specifieke cliÃ«nten"
+
+#~ msgid "Samba"
+#~ msgstr "Samba"
+
+#~ msgid ""
+#~ "Use this dialog to create a new export, or to edit the settings of an "
+#~ "existing export."
+#~ msgstr ""
+#~ "In dit venster kunt u een nieuwe export aanmaken of de instellingen van "
+#~ "een bestaande export wijzigen."
+
+#~ msgid ""
+#~ "Use this dialog to create a new import, or to edit the settings of an "
+#~ "existing import."
+#~ msgstr ""
+#~ "In dit venster kunt u een nieuwe import toevoegen of een bestaande import "
+#~ "wijzigen."
+
+#~ msgid ""
+#~ "Use this dialog to define the client patterns which determine who has "
+#~ "access to your NFS share. Client patterns are typically of the form "
+#~ "\"10.10.10.*\" or \" *.gnome.org\".  "
+#~ msgstr ""
+#~ "In dit venster kunt u cliÃ«ntpatronen definiÃ«ren die bepalen welke "
+#~ "cliÃ«nten toegang hebben tot uw via NFS gedeelde map. CliÃ«ntpatronen "
+#~ "zijn over het algemeen in de vorm \"10.10.10.*\" of \"*.gnome.org\".  "
+
+#~ msgid "Writable"
+#~ msgstr "Schrijfbaar"
+
+#~ msgid "_Browseable"
+#~ msgstr "_Zichtbaar"
+
+#~ msgid "_Host:"
+#~ msgstr "_Computer:"
+
+#~ msgid "_Mount"
+#~ msgstr "_Koppelen"
+
+#~ msgid "_Mounted"
+#~ msgstr "Ge_koppeld"
+
+#~ msgid "_Restrict access to this share to specific clients"
+#~ msgstr "Bepe_rk toegang tot deze gedeelde map tot specifieke cliÃ«nten"
+
+#~ msgid "_Scan"
+#~ msgstr "_Scannen"
+
+#~ msgid "_Writable"
+#~ msgstr "_Schrijfbaar"
+
+#~ msgid "add/edit clients"
+#~ msgstr "toevoegen/wijzigen cliÃ«nten"
+
+#~ msgid "advanced mode--main window"
+#~ msgstr "geavanceerde modus--hoofdvenster"
+
+#~ msgid "export settings--NFS options"
+#~ msgstr "export instellingen--NFS instellingen"
+
+#~ msgid "export settings--Samba options"
+#~ msgstr "export instellingen--Samba instellen"
+
+#~ msgid "simple mode--main window"
+#~ msgstr "simpele modus--hoofdvenster"
+
+#~ msgid "Scanning your system configuration."
+#~ msgstr "Bezig met systeem-analyse."
+
+#~ msgid "Updating your system configuration."
+#~ msgstr "Bijwerken van systeemconfiguratie..."
+
+#~ msgid "Pretending we are root..."
+#~ msgstr "We doen alsof we root zijn..."
+
+#~ msgid "Runlevel Settings"
+#~ msgstr "Runlevel Instellingen"
+
+#~ msgid "Runlevel"
+#~ msgstr "Runlevel"

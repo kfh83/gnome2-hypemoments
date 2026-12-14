@@ -1,0 +1,1427 @@
+<section id="section-db2html">
+  <title>DocBook to HTML conversion</title>
+  <variablelist>
+    <title>Parameters</title>
+    <varlistentry>
+      <term>
+        <link linkend="db.chunk.chunks">
+          <parameter>db.chunk.chunks</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    A space-seperated list of the names of elements that should be chunked
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db.chunk.chunk_top">
+          <parameter>db.chunk.chunk_top</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Whether the top-level chunk should be output with the chunking mechanism
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db.chunk.max_depth">
+          <parameter>db.chunk.max_depth</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The maximum depth for chunking sections
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db.chunk.basename">
+          <parameter>db.chunk.basename</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The base filename of the output file, without an extension
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db.chunk.extension">
+          <parameter>db.chunk.extension</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The default file extension for new output documents
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db.chunk.info_basename">
+          <parameter>db.chunk.info_basename</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The base filename for the titlepage
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.admon.border_color">
+          <parameter>db2html.admon.border_color</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The color of the border around admonition elements
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.admon.graphics_path">
+          <parameter>db2html.admon.graphics_path</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The path to admonition graphics
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.admon.graphics_size">
+          <parameter>db2html.admon.graphics_size</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The size of admonition graphics, in pixels
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.admon.graphics_extension">
+          <parameter>db2html.admon.graphics_extension</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The file extension for admonition graphics
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.programlisting.background_color">
+          <parameter>db2html.programlisting.background_color</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The background color for programlisting elements
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.programlisting.border_color">
+          <parameter>db2html.programlisting.border_color</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The border color for programlisting elements
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.screen.background_color">
+          <parameter>db2html.screen.background_color</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The background color for screen elements
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.screen.border_color">
+          <parameter>db2html.screen.border_color</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The border color for screen elements
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.co.color">
+          <parameter>db2html.co.color</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The text color for callout dingbats
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.co.background_color">
+          <parameter>db2html.co.background_color</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The background color for callout dingbats
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.co.border_color">
+          <parameter>db2html.co.border_color</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The border color for callout dingbats
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.co.color.hover">
+          <parameter>db2html.co.color.hover</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The hover text color for callout dingbats
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.co.background_color.hover">
+          <parameter>db2html.co.background_color.hover</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The hover background color for callout dingbat
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.co.border_color.hover">
+          <parameter>db2html.co.border_color.hover</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The hover border color for callout dingbats
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.classsynopsis.language">
+          <parameter>db2html.classsynopsis.language</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The default language for classsynopsis elements
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.cmdsynopsis.sepchar">
+          <parameter>db2html.cmdsynopsis.sepchar</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The default value for the sepchar paramter
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.arg.choice">
+          <parameter>db2html.arg.choice</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The default value of the choice paramter
+    for arg elements
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.arg.rep">
+          <parameter>db2html.arg.rep</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The default value of the rep paramter
+    for arg elements
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.group.choice">
+          <parameter>db2html.group.choice</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The default value of the choice paramter
+    for group elements
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.group.rep">
+          <parameter>db2html.group.rep</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The default value of the rep paramter
+    for group elements
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.funcsynopsis.style">
+          <parameter>db2html.funcsynopsis.style</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    How to render funcsynopsis elements, either
+    'KR' or 'ANSI'
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.list.border_color">
+          <parameter>db2html.list.border_color</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The color of the border around list elements
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.table.rule_color">
+          <parameter>db2html.table.rule_color</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The color used for alternating-color rules on table rows
+  </para>
+      </listitem>
+    </varlistentry>
+  </variablelist>
+  <variablelist>
+    <title>Templates</title>
+    <varlistentry>
+      <term>
+        <link linkend="db.chunk">
+          <function role="template">db.chunk</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Create a new output document
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db.chunk.content">
+          <function role="template">db.chunk.content</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Create the content of a new output document
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db.chunk.children">
+          <function role="template">db.chunk.children</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Create new documents for the children of an element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db.chunk.depth-in-chunk">
+          <function role="template">db.chunk.depth-in-chunk</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Determine the depth of an element in the containing chunk
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db.chunk.depth-of-chunk">
+          <function role="template">db.chunk.depth-of-chunk</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Determine the depth of the containing chunk in the document
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db.chunk.chunk-id">
+          <function role="template">db.chunk.chunk-id</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Determine the id of the containing chunk of an element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db.chunk.chunk-id.axis">
+          <function role="template">db.chunk.chunk-id.axis</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Determine the id of the first chunk along a specified axis
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db.dingbat">
+          <function role="template">db.dingbat</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Render a character from a logical name, possibly localized
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db.linenumbering">
+          <function role="template">db.linenumbering</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Number each line in a verbatim environment
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db.personname">
+          <function role="template">db.personname</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Render the name of a person
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="format.citetitle">
+          <function role="template">format.citetitle</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Format a citetitle element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="format.quote.outer">
+          <function role="template">format.quote.outer</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Format a quote element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="format.quote.inner">
+          <function role="template">format.quote.inner</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Format a nested quote element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="format.appendix.label">
+          <function role="template">format.appendix.label</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Format the label for a appendix element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="format.chapter.label">
+          <function role="template">format.chapter.label</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Format the label for a chapter element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="format.example.label">
+          <function role="template">format.example.label</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Format the label for a example element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="format.figure.label">
+          <function role="template">format.figure.label</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Format the label for a figure element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="format.manvolnum">
+          <function role="template">format.manvolnum</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Format a manvolnum element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="format.part.label">
+          <function role="template">format.part.label</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Format the label for a part element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="format.refentry.label">
+          <function role="template">format.refentry.label</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Format the label for a refentry element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="format.section.label">
+          <function role="template">format.section.label</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Format the label for a section element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="format.table.label">
+          <function role="template">format.table.label</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Format the label for a table element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="format.example.number">
+          <function role="template">format.example.number</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Format the number for a example element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="format.example.number.flat">
+          <function role="template">format.example.number.flat</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Format the number for a example element in a flat document
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="format.figure.number">
+          <function role="template">format.figure.number</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Format the number for a figure element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="format.figure.number.flat">
+          <function role="template">format.figure.number.flat</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Format the number for a figure element in a flat document
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="format.part.number">
+          <function role="template">format.part.number</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Format the number for a part element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="format.table.number">
+          <function role="template">format.table.number</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Format the number for a table element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="format.table.number.flat">
+          <function role="template">format.table.number.flat</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Format the number for a table element in a flat document
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="format.tooltip.glossentry">
+          <function role="template">format.tooltip.glossentry</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Format the tooltip for a link to a glossentry
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="format.tooltip.mailto">
+          <function role="template">format.tooltip.mailto</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Format the tooltip for a link to a
+    mailto URI.
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db.label">
+          <function role="template">db.label</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Generate the label for an element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db.label.number">
+          <function role="template">db.label.number</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Generate the number portion of a label
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db.title">
+          <function role="template">db.title</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Process the title of an element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db.titleabbrev">
+          <function role="template">db.titleabbrev</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Process the abbreviated title of an element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db.subtitle">
+          <function role="template">db.subtitle</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Process the subtitle of an element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db.ulink.tooltip">
+          <function role="template">db.ulink.tooltip</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Generate the tooltip for an external link
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db.xref.content">
+          <function role="template">db.xref.content</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Generate the content for a cross reference
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db.xref.target">
+          <function role="template">db.xref.target</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Generate the target for a cross reference
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db.xref.tooltip">
+          <function role="template">db.xref.tooltip</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Generate the tooltip for a cross reference
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.admon">
+          <function role="template">db2html.admon</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Render admonition elements
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.admon.css">
+          <function role="template">db2html.admon.css</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Create CSS for the admonition elements
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.autotoc.css">
+          <function role="template">db2html.autotoc.css</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Create CSS for tables of contents
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.autotoc.label">
+          <function role="template">db2html.autotoc.label</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Generate a label for an entry in a table of contents
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.autotoc.flat">
+          <function role="template">db2html.autotoc.flat</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Create a table of contents
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.block">
+          <function role="template">db2html.block</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Format a block-level element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.blockquote">
+          <function role="template">db2html.blockquote</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Render a blockquote for an element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.para">
+          <function role="template">db2html.para</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Format an element as a paragraph
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.pre">
+          <function role="template">db2html.pre</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Format an element in a pre tag
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.block.css">
+          <function role="template">db2html.block.css</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Create CSS for the block elements
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.callout.css">
+          <function role="template">db2html.callout.css</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Create CSS for the callout elements
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.co.dingbat">
+          <function role="template">db2html.co.dingbat</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Render the dingbat for a callout
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.co.dingbats">
+          <function role="template">db2html.co.dingbats</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Render a dingbat for each co referenced in the
+    arearefs parameter
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.cmdsynopsis.css">
+          <function role="template">db2html.cmdsynopsis.css</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Create CSS for the command synopsis elements
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.css">
+          <function role="template">db2html.css</function>
+        </link>
+      </term>
+      <listitem>
+        <para></para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.division.html">
+          <function role="template">db2html.division.html</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Render a complete HTML page for a division element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.division.div">
+          <function role="template">db2html.division.div</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Render the content of a division element, chunking children if necessary
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.info">
+          <function role="template">db2html.info</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Render the titlepage of a block-level element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.info.title">
+          <function role="template">db2html.info.title</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Render the title of a titlepage
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.info.subtitle">
+          <function role="template">db2html.info.subtitle</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Render the subtitle of a titlepage
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.info.authors">
+          <function role="template">db2html.info.authors</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Render the author credits in a titlepage
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.info.editors">
+          <function role="template">db2html.info.editors</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Render the editor credits in a titlepage
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.info.collabs">
+          <function role="template">db2html.info.collabs</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Render the collaborator credits in a titlepage
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.info.translators">
+          <function role="template">db2html.info.translators</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Render the translator credits in a titlepage
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.info.publishers">
+          <function role="template">db2html.info.publishers</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Render the publisher credits in a titlepage
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.info.othercredits">
+          <function role="template">db2html.info.othercredits</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Render all other credits in a titlepage
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.info.copyrights">
+          <function role="template">db2html.info.copyrights</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Render the copyrights in a titlepage
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.inline">
+          <function role="template">db2html.inline</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Process an inline element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.list.css">
+          <function role="template">db2html.list.css</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Create CSS for the list elements
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.orderedlist.start">
+          <function role="template">db2html.orderedlist.start</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Determine the starting number for an ordered list
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.qanda.css">
+          <function role="template">db2html.qanda.css</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Create CSS for the qanda elements
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.refentry.css">
+          <function role="template">db2html.refentry.css</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Create CSS for the refentry elements
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.table.css">
+          <function role="template">db2html.table.css</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Create CSS for the table elements
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.entry.colnum">
+          <function role="template">db2html.entry.colnum</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Calculate the column number for an entry element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.colspec.colnum">
+          <function role="template">db2html.colspec.colnum</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Calculate the column number for a colspec element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.entry.colspan">
+          <function role="template">db2html.entry.colspan</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Calculate the colspan for an
+    entry element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.entry.style">
+          <function role="template">db2html.entry.style</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Generate the style attribute for an
+    entry element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.spanstr.pop">
+          <function role="template">db2html.spanstr.pop</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Calculate the remaining spans after an entry element
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.title.css">
+          <function role="template">db2html.title.css</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Create CSS for the title elements
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.title.label">
+          <function role="template">db2html.title.label</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Generate the label for a title
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.title.block">
+          <function role="template">db2html.title.block</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Generate a labelled block title
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.title.simple">
+          <function role="template">db2html.title.simple</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Generate a simple unlabelled title
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.title.header">
+          <function role="template">db2html.title.header</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Generate a header-level title
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.subtitle.header">
+          <function role="template">db2html.subtitle.header</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Generate a header-level subtitle
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.anchor">
+          <function role="template">db2html.anchor</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Generate an anchor point for an element
+  </para>
+      </listitem>
+    </varlistentry>
+  </variablelist>
+  <variablelist>
+    <title>Modes</title>
+    <varlistentry>
+      <term>
+        <link linkend="db.label.mode">
+          <function role="mode">db.label.mode</function>
+        </link>
+      </term>
+      <listitem>
+        <para></para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db.label.number.mode">
+          <function role="mode">db.label.number.mode</function>
+        </link>
+      </term>
+      <listitem>
+        <para></para>
+      </listitem>
+    </varlistentry>
+  </variablelist>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="db2html-admon.xml"></include>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="db2html-autotoc.xml"></include>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="db2html-block.xml"></include>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="db2html-callout.xml"></include>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="db2html-classsynopsis.xml"></include>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="db2html-cmdsynopsis.xml"></include>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="db2html-css.xml"></include>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="db2html-division.xml"></include>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="db2html-ebnf.xml"></include>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="db2html-funcsynopsis.xml"></include>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="db2html-info.xml"></include>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="db2html-inline.xml"></include>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="db2html-media.xml"></include>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="db2html-list.xml"></include>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="db2html-qanda.xml"></include>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="db2html-refentry.xml"></include>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="db2html-suppressed.xml"></include>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="db2html-table.xml"></include>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="db2html-title.xml"></include>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="db2html-xref.xml"></include>
+</section>

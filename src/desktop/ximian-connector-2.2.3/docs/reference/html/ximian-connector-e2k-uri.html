@@ -1,0 +1,490 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>E2kUri</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual">
+<link rel="up" href="ch03.html" title="libexchange public API reference">
+<link rel="prev" href="E2kSid.html" title="E2kSid">
+<link rel="next" href="E2kUserDialog.html" title="E2kUserDialog">
+<meta name="generator" content="GTK-Doc V1.3 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="chapter" href="ch02.html" title="Implementation of Connector Features">
+<link rel="chapter" href="ch03.html" title="libexchange public API reference">
+<link rel="chapter" href="ch04.html" title="libexchange private API reference">
+<link rel="chapter" href="ch05.html" title="libxntlm API reference">
+<link rel="chapter" href="ch06.html" title="libexchange vaporware API reference">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="E2kSid.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch03.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual</th>
+<td><a accesskey="n" href="E2kUserDialog.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="ximian-connector-e2k-uri"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">E2kUri</span></h2>
+<p>E2kUri &#8212; URI utility routines</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+            <a href="ximian-connector-e2k-uri.html#E2kUri">E2kUri</a>;
+<a href="ximian-connector-e2k-uri.html#E2kUri">E2kUri</a>*     <a href="ximian-connector-e2k-uri.html#e2k-uri-new">e2k_uri_new</a>                     (const char *uri_string);
+void        <a href="ximian-connector-e2k-uri.html#e2k-uri-free">e2k_uri_free</a>                    (<a href="ximian-connector-e2k-uri.html#E2kUri">E2kUri</a> *uri);
+
+const char* <a href="ximian-connector-e2k-uri.html#e2k-uri-get-param">e2k_uri_get_param</a>               (<a href="ximian-connector-e2k-uri.html#E2kUri">E2kUri</a> *uri,
+                                             const char *name);
+
+void        <a href="ximian-connector-e2k-uri.html#e2k-uri-decode">e2k_uri_decode</a>                  (char *part);
+char*       <a href="ximian-connector-e2k-uri.html#e2k-uri-encode">e2k_uri_encode</a>                  (const char *in,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> wss_encode,
+                                             const char *extra_enc_chars);
+void        <a href="ximian-connector-e2k-uri.html#e2k-uri-append-encoded">e2k_uri_append_encoded</a>          (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Strings.html#GString"
+>GString</a> *str,
+                                             const char *in,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> wss_encode,
+                                             const char *extra_enc_chars);
+
+const char* <a href="ximian-connector-e2k-uri.html#e2k-uri-path">e2k_uri_path</a>                    (const char *uri_string);
+char*       <a href="ximian-connector-e2k-uri.html#e2k-uri-concat">e2k_uri_concat</a>                  (const char *uri_prefix,
+                                             const char *tail);
+const char* <a href="ximian-connector-e2k-uri.html#e2k-uri-relative">e2k_uri_relative</a>                (const char *uri_prefix,
+                                             const char *uri);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2587104"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2587116"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2587122"></a><h3>
+<a name="E2kUri"></a>E2kUri</h3>
+<a class="indexterm" name="id2587131"></a><pre class="programlisting">typedef struct {
+	char  *protocol;
+	char  *user;
+	char  *domain;
+	char  *authmech;
+	char  *passwd;
+	char  *host;
+	int    port;
+	char  *path;
+	GData *params;
+	char  *query;
+	char  *fragment;
+} E2kUri;
+</pre>
+<p>
+A URI.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term">char&#160;*<em class="structfield"><code>protocol</code></em>;</span></td>
+<td>the URI protocol
+</td>
+</tr>
+<tr>
+<td>
+<span class="term">char&#160;*<em class="structfield"><code>user</code></em>;</span></td>
+<td>the username to authenticate with
+</td>
+</tr>
+<tr>
+<td>
+<span class="term">char&#160;*<em class="structfield"><code>domain</code></em>;</span></td>
+<td>the Windows NT domain of <em class="parameter"><code>user</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term">char&#160;*<em class="structfield"><code>authmech</code></em>;</span></td>
+<td>the HTTP authentication mechanism to use
+</td>
+</tr>
+<tr>
+<td>
+<span class="term">char&#160;*<em class="structfield"><code>passwd</code></em>;</span></td>
+<td>
+<em class="parameter"><code>user</code></em>'s password
+</td>
+</tr>
+<tr>
+<td>
+<span class="term">char&#160;*<em class="structfield"><code>host</code></em>;</span></td>
+<td>the host to connect to
+</td>
+</tr>
+<tr>
+<td>
+<span class="term">int&#160;<em class="structfield"><code>port</code></em>;</span></td>
+<td>the port to connect to
+</td>
+</tr>
+<tr>
+<td>
+<span class="term">char&#160;*<em class="structfield"><code>path</code></em>;</span></td>
+<td>the path on <em class="parameter"><code>host</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Keyed-Data-Lists.html#GData"
+>GData</a>&#160;*<em class="structfield"><code>params</code></em>;</span></td>
+<td>additional parameters
+</td>
+</tr>
+<tr>
+<td>
+<span class="term">char&#160;*<em class="structfield"><code>query</code></em>;</span></td>
+<td>query string
+</td>
+</tr>
+<tr>
+<td>
+<span class="term">char&#160;*<em class="structfield"><code>fragment</code></em>;</span></td>
+<td>URI fragment
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2576430"></a><h3>
+<a name="e2k-uri-new"></a>e2k_uri_new ()</h3>
+<a class="indexterm" name="id2576440"></a><pre class="programlisting"><a href="ximian-connector-e2k-uri.html#E2kUri">E2kUri</a>*     e2k_uri_new                     (const char *uri_string);</pre>
+<p>
+Parses <em class="parameter"><code>uri_string</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>uri_string</code></em>&#160;:</span></td>
+<td> the URI
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a parsed <code class="literal">E2kUri</code>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2576512"></a><h3>
+<a name="e2k-uri-free"></a>e2k_uri_free ()</h3>
+<a class="indexterm" name="id2576522"></a><pre class="programlisting">void        e2k_uri_free                    (<a href="ximian-connector-e2k-uri.html#E2kUri">E2kUri</a> *uri);</pre>
+<p>
+Frees <em class="parameter"><code>uri</code></em></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>uri</code></em>&#160;:</span></td>
+<td> an <code class="literal">E2kUri</code>
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2576582"></a><h3>
+<a name="e2k-uri-get-param"></a>e2k_uri_get_param ()</h3>
+<a class="indexterm" name="id2576592"></a><pre class="programlisting">const char* e2k_uri_get_param               (<a href="ximian-connector-e2k-uri.html#E2kUri">E2kUri</a> *uri,
+                                             const char *name);</pre>
+<p>
+Fetches a parameter from <em class="parameter"><code>uri</code></em></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>uri</code></em>&#160;:</span></td>
+<td> an <code class="literal">E2kUri</code>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>name</code></em>&#160;:</span></td>
+<td> name of the parameter
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the value of <em class="parameter"><code>name</code></em>, or <code class="literal">NULL</code> if it is not set
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2576696"></a><h3>
+<a name="e2k-uri-decode"></a>e2k_uri_decode ()</h3>
+<a class="indexterm" name="id2576706"></a><pre class="programlisting">void        e2k_uri_decode                  (char *part);</pre>
+<p>
+Undoes URI-escaping in <em class="parameter"><code>part</code></em> in-place.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>part</code></em>&#160;:</span></td>
+<td> a piece of a URI
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2576760"></a><h3>
+<a name="e2k-uri-encode"></a>e2k_uri_encode ()</h3>
+<a class="indexterm" name="id2576770"></a><pre class="programlisting">char*       e2k_uri_encode                  (const char *in,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> wss_encode,
+                                             const char *extra_enc_chars);</pre>
+<p>
+Encodes URI-unsafe characters as in <a href="ximian-connector-e2k-uri.html#e2k-uri-append-encoded"><code class="function">e2k_uri_append_encoded()</code></a></p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>in</code></em>&#160;:</span></td>
+<td> data to encode
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>wss_encode</code></em>&#160;:</span></td>
+<td> whether or not to use the special Web Storage System
+encoding rules
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>extra_enc_chars</code></em>&#160;:</span></td>
+<td> additional characters beyond the normal URI-reserved
+characters to encode when appending to <em class="parameter"><code>str</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the encoded string
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2588276"></a><h3>
+<a name="e2k-uri-append-encoded"></a>e2k_uri_append_encoded ()</h3>
+<a class="indexterm" name="id2588284"></a><pre class="programlisting">void        e2k_uri_append_encoded          (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Strings.html#GString"
+>GString</a> *str,
+                                             const char *in,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> wss_encode,
+                                             const char *extra_enc_chars);</pre>
+<p>
+Appends <em class="parameter"><code>in</code></em> to <em class="parameter"><code>str</code></em>, encoding URI-unsafe characters as needed
+(optionally including some Exchange-specific encodings).
+</p>
+<p>
+When appending a path, you must append each segment separately;
+<a href="ximian-connector-e2k-uri.html#e2k-uri-append-encoded"><code class="function">e2k_uri_append_encoded()</code></a> will encode any "/"s passed in.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>str</code></em>&#160;:</span></td>
+<td> a <code class="literal">GString</code> containing part of a URI
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>in</code></em>&#160;:</span></td>
+<td> data to append to <em class="parameter"><code>str</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>wss_encode</code></em>&#160;:</span></td>
+<td> whether or not to use the special Web Storage System
+encoding rules
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>extra_enc_chars</code></em>&#160;:</span></td>
+<td> additional characters beyond the normal URI-reserved
+characters to encode when appending to <em class="parameter"><code>str</code></em>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2588408"></a><h3>
+<a name="e2k-uri-path"></a>e2k_uri_path ()</h3>
+<a class="indexterm" name="id2588416"></a><pre class="programlisting">const char* e2k_uri_path                    (const char *uri_string);</pre>
+<p>
+Returns the path component of <em class="parameter"><code>uri_string</code></em>, including the initial
+"/". (The return value is actually a pointer into the passed-in
+string, meaning this will only really work if the URI has no
+query/fragment/etc.)</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>uri_string</code></em>&#160;:</span></td>
+<td> a well-formed absolute URI
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the path component of <em class="parameter"><code>uri_string</code></em>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2588483"></a><h3>
+<a name="e2k-uri-concat"></a>e2k_uri_concat ()</h3>
+<a class="indexterm" name="id2588491"></a><pre class="programlisting">char*       e2k_uri_concat                  (const char *uri_prefix,
+                                             const char *tail);</pre>
+<p>
+Constructs a new URI consisting of the concatenation of
+<em class="parameter"><code>uri_prefix</code></em> and <em class="parameter"><code>tail</code></em>. If <em class="parameter"><code>uri_prefix</code></em> does not end with a "/",
+one will be inserted between <em class="parameter"><code>uri_prefix</code></em> and <em class="parameter"><code>tail</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>uri_prefix</code></em>&#160;:</span></td>
+<td> an absolute URI
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>tail</code></em>&#160;:</span></td>
+<td> a relative path
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the new URI
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2588592"></a><h3>
+<a name="e2k-uri-relative"></a>e2k_uri_relative ()</h3>
+<a class="indexterm" name="id2588600"></a><pre class="programlisting">const char* e2k_uri_relative                (const char *uri_prefix,
+                                             const char *uri);</pre>
+<p>
+Returns a URI describing <em class="parameter"><code>uri</code></em>'s relation to <em class="parameter"><code>uri_prefix</code></em>; either a
+relative URI consisting of the subpath of <em class="parameter"><code>uri</code></em> underneath
+<em class="parameter"><code>uri_prefix</code></em>, or all of <em class="parameter"><code>uri</code></em> if it is not a sub-uri of <em class="parameter"><code>uri_prefix</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>uri_prefix</code></em>&#160;:</span></td>
+<td> an absolute URI
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>uri</code></em>&#160;:</span></td>
+<td> another URI, presumably a child of <em class="parameter"><code>uri_prefix</code></em>
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the relative URI
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="E2kSid.html"><b>&lt;&lt;&#160;E2kSid</b></a></td>
+<td align="right"><a accesskey="n" href="E2kUserDialog.html"><b>E2kUserDialog&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

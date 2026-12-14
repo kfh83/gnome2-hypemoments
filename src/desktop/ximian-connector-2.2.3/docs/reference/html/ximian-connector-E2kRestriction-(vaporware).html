@@ -1,0 +1,176 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>E2kRestriction (vaporware)</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual">
+<link rel="up" href="ch06.html" title="libexchange vaporware API reference">
+<link rel="prev" href="ximian-connector-e2k-freebusy.html" title="E2kFreebusy">
+<link rel="next" href="ximian-connector-e2k-rule.html" title="E2kRule">
+<meta name="generator" content="GTK-Doc V1.3 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="chapter" href="ch02.html" title="Implementation of Connector Features">
+<link rel="chapter" href="ch03.html" title="libexchange public API reference">
+<link rel="chapter" href="ch04.html" title="libexchange private API reference">
+<link rel="chapter" href="ch05.html" title="libxntlm API reference">
+<link rel="chapter" href="ch06.html" title="libexchange vaporware API reference">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="ximian-connector-e2k-freebusy.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch06.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual</th>
+<td><a accesskey="n" href="ximian-connector-e2k-rule.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="ximian-connector-E2kRestriction-(vaporware)"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">E2kRestriction (vaporware)</span></h2>
+<p>E2kRestriction (vaporware) &#8212; </p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+enum        <a href="ximian-connector-E2kRestriction-(vaporware).html#E2kRestrictionType">E2kRestrictionType</a>;
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    <a href="ximian-connector-E2kRestriction-(vaporware).html#e2k-restriction-extract">e2k_restriction_extract</a>         (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> **data,
+                                             int *len,
+                                             <a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a> **rn);
+void        <a href="ximian-connector-E2kRestriction-(vaporware).html#e2k-restriction-append">e2k_restriction_append</a>          (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *ba,
+                                             <a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a> *rn);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2600817"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2600828"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2600834"></a><h3>
+<a name="E2kRestrictionType"></a>enum E2kRestrictionType</h3>
+<a class="indexterm" name="id2595246"></a><pre class="programlisting">typedef enum {
+	E2K_RESTRICTION_AND		= 0,
+	E2K_RESTRICTION_OR		= 1,
+	E2K_RESTRICTION_NOT		= 2,
+	E2K_RESTRICTION_CONTENT		= 3,
+	E2K_RESTRICTION_PROPERTY	= 4,
+	E2K_RESTRICTION_COMPAREPROPS	= 5,
+	E2K_RESTRICTION_BITMASK		= 6,
+	E2K_RESTRICTION_SIZE		= 7,
+	E2K_RESTRICTION_EXIST		= 8,
+	E2K_RESTRICTION_SUBRESTRICTION	= 9,
+	E2K_RESTRICTION_COMMENT		= 10
+} E2kRestrictionType;
+</pre>
+<p>
+This indicates the type of restriction. See the descriptions of the
+various <a href="ximian-connector-e2k-restriction.html#E2kRestriction"><span class="type">E2kRestriction</span></a> constructors for more information.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2595276"></a><h3>
+<a name="e2k-restriction-extract"></a>e2k_restriction_extract ()</h3>
+<a class="indexterm" name="id2595285"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gboolean"
+>gboolean</a>    e2k_restriction_extract         (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#guint8"
+>guint8</a> **data,
+                                             int *len,
+                                             <a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a> **rn);</pre>
+<p>
+Attempts to extract a restriction from *<em class="parameter"><code>data</code></em>, which contains
+a binary-encoded restriction from a server-side rule.
+</p>
+<p>
+On success, *<em class="parameter"><code>rn</code></em> will contain the extracted restriction, *<em class="parameter"><code>data</code></em>
+will be advanced past the end of the restriction data, and *<em class="parameter"><code>len</code></em>
+will be decremented accordingly.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>data</code></em>&#160;:</span></td>
+<td> pointer to data pointer
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>len</code></em>&#160;:</span></td>
+<td> pointer to data length
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>rn</code></em>&#160;:</span></td>
+<td> pointer to variable to store the extracted restriction in
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> success or failure
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2604055"></a><h3>
+<a name="e2k-restriction-append"></a>e2k_restriction_append ()</h3>
+<a class="indexterm" name="id2604064"></a><pre class="programlisting">void        e2k_restriction_append          (<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Byte-Arrays.html#GByteArray"
+>GByteArray</a> *ba,
+                                             <a href="ximian-connector-e2k-restriction.html#E2kRestriction">E2kRestriction</a> *rn);</pre>
+<p>
+Appends <em class="parameter"><code>rn</code></em> to <em class="parameter"><code>ba</code></em> as part of a server-side rule.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ba</code></em>&#160;:</span></td>
+<td> a buffer into which a server-side rule is being constructed
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>rn</code></em>&#160;:</span></td>
+<td> the restriction to append to <em class="parameter"><code>ba</code></em>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="ximian-connector-e2k-freebusy.html"><b>&lt;&lt;&#160;E2kFreebusy</b></a></td>
+<td align="right"><a accesskey="n" href="ximian-connector-e2k-rule.html"><b>E2kRule&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

@@ -1,0 +1,1870 @@
+# totem for Latvian.
+# Copyright (C) 2002
+# This file is distributed under the same license as the PACKAGE package.
+# Peteris Krisjanis <peteris.krisjanis@os.lv>, 2002.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: totem\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-06-22 13:52+0100\n"
+"PO-Revision-Date: 2003-03-15 19:15+0200\n"
+"Last-Translator: Artis Trops  <hornet@navigator.lv>\n"
+"Language-Team: Latvian <ll10nt@os.lv>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data/playlist.glade.h:1 src/totem-playlist.c:1511
+msgid "Playlist"
+msgstr "Repertuārs"
+
+#: data/playlist.glade.h:2
+#, fuzzy
+msgid "Repeat _mode"
+msgstr "Atkārtošanās režīms"
+
+#: data/playlist.glade.h:3
+msgid "Shuf_fle mode"
+msgstr ""
+
+#: data/playlist.glade.h:4
+msgid "_Add..."
+msgstr ""
+
+#: data/playlist.glade.h:5
+#, fuzzy
+msgid "_Copy Location"
+msgstr "Atvērt _Lokāciju..."
+
+#: data/playlist.glade.h:6
+msgid "_Save..."
+msgstr ""
+
+#: data/popup.glade.h:1 data/totem.glade.h:48
+#, fuzzy
+msgid "Next chapter or movie"
+msgstr "Nākošā Nodaļa/Filma"
+
+#: data/popup.glade.h:2 data/totem.glade.h:53
+#, fuzzy
+msgid "Play / Pa_use"
+msgstr "_Spēlēt / Pauzēt"
+
+#: data/popup.glade.h:3 data/totem.glade.h:56
+msgid "Play or pause the movie"
+msgstr ""
+
+#: data/popup.glade.h:4 data/totem.glade.h:59
+#, fuzzy
+msgid "Previous chapter or movie"
+msgstr "Iepriekšējā Nodaļa/Filma"
+
+#: data/popup.glade.h:5 data/totem.glade.h:75
+msgid "Show _Controls"
+msgstr ""
+
+#: data/popup.glade.h:6 data/totem.glade.h:77
+msgid "Show controls"
+msgstr ""
+
+#: data/popup.glade.h:7 data/totem.glade.h:81
+#, fuzzy
+msgid "Skip _Backwards"
+msgstr "Atpakaļ"
+
+#: data/popup.glade.h:8 data/totem.glade.h:82
+#, fuzzy
+msgid "Skip _Forward"
+msgstr "Uz priekšu"
+
+#: data/popup.glade.h:9 data/totem.glade.h:83
+msgid "Skip backwards"
+msgstr "Atpakaļ"
+
+#: data/popup.glade.h:10 data/totem.glade.h:84
+msgid "Skip forward"
+msgstr "Uz priekšu"
+
+#: data/popup.glade.h:11 data/totem.glade.h:107
+#, fuzzy
+msgid "Volume _Down"
+msgstr "Klusāk"
+
+#: data/popup.glade.h:12 data/totem.glade.h:108
+#, fuzzy
+msgid "Volume _Up"
+msgstr "Skaļāk"
+
+#: data/popup.glade.h:13 data/totem.glade.h:110
+#, fuzzy
+msgid "Volume up"
+msgstr "Skaļāk"
+
+#: data/popup.glade.h:14 data/totem.glade.h:133
+#, fuzzy
+msgid "_Next Chapter/Movie"
+msgstr "Nākošā Nodaļa/Filma"
+
+#: data/popup.glade.h:15 data/totem.glade.h:136
+#, fuzzy
+msgid "_Previous Chapter/Movie"
+msgstr "Iepriekšējā Nodaļa/Filma"
+
+#: data/properties.glade.h:1 data/screenshot.glade.h:1 data/totem.glade.h:1
+msgid "    "
+msgstr ""
+
+#: data/properties.glade.h:2 src/bacon-video-widget-properties.c:109
+msgid "0 frames per second"
+msgstr "0 kadri sekundē"
+
+#. Bitrate
+#: data/properties.glade.h:3 src/bacon-video-widget-properties.c:111
+msgid "0 kbps"
+msgstr "0 kbps"
+
+#. 0 seconds
+#: data/properties.glade.h:4 data/skip_to.glade.h:1 src/video-utils.c:310
+msgid "0 seconds"
+msgstr "0 sekundes"
+
+#. Dimensions
+#: data/properties.glade.h:5 src/bacon-video-widget-properties.c:104
+msgid "0 x 0"
+msgstr "0 x 0"
+
+#: data/properties.glade.h:6
+msgid "<b>Audio</b>"
+msgstr "<b>Audio</b>"
+
+#: data/properties.glade.h:7
+msgid "<b>General</b>"
+msgstr "<b>Vispārīgi</b>"
+
+#: data/properties.glade.h:8
+msgid "<b>Video</b>"
+msgstr "<b>Video</b>"
+
+#: data/properties.glade.h:9
+msgid "Album:"
+msgstr ""
+
+#: data/properties.glade.h:10
+#, fuzzy
+msgid "Artist:"
+msgstr "Izpildītājs: "
+
+#: data/properties.glade.h:11
+#, fuzzy
+msgid "Bitrate:"
+msgstr "Bitātrums: "
+
+#: data/properties.glade.h:12
+#, fuzzy
+msgid "Codec:"
+msgstr "Kodeks: "
+
+#: data/properties.glade.h:13
+#, fuzzy
+msgid "Dimensions:"
+msgstr "Dimensijas: "
+
+#: data/properties.glade.h:14
+#, fuzzy
+msgid "Duration:"
+msgstr "Ilgums: "
+
+#: data/properties.glade.h:15
+#, fuzzy
+msgid "Framerate:"
+msgstr "Kadrātrums: "
+
+#. Video Codec
+#. Audio Codec
+#: data/properties.glade.h:16 src/bacon-video-widget-properties.c:106
+#: src/bacon-video-widget-properties.c:113
+#: src/bacon-video-widget-properties.c:194
+#: src/bacon-video-widget-properties.c:232
+msgid "N/A"
+msgstr "N/P"
+
+#: data/properties.glade.h:17 src/totem.c:2051
+msgid "Properties"
+msgstr "Rekvizīti"
+
+#: data/properties.glade.h:18
+#, fuzzy
+msgid "Title:"
+msgstr "Nosaukums: "
+
+#. Title
+#. Artist
+#. Album
+#. Year
+#: data/properties.glade.h:19 src/bacon-video-widget-properties.c:94
+#: src/bacon-video-widget-properties.c:96
+#: src/bacon-video-widget-properties.c:98
+#: src/bacon-video-widget-properties.c:100
+#: src/bacon-video-widget-properties.c:132
+#: src/bacon-video-widget-properties.c:139
+#: src/bacon-video-widget-properties.c:146
+#: src/bacon-video-widget-properties.c:153
+msgid "Unknown"
+msgstr "Nezināms"
+
+#: data/properties.glade.h:20
+#, fuzzy
+msgid "Year:"
+msgstr "Gads: "
+
+#: data/screenshot.glade.h:2 data/uri.glade.h:1
+msgid "*"
+msgstr "*"
+
+#: data/screenshot.glade.h:3
+msgid "<b>Preview</b>"
+msgstr "<b>Pirmsapskate</b>"
+
+#: data/screenshot.glade.h:4 src/totem-screenshot.c:346
+msgid "Save Screenshot"
+msgstr "Saglabāt Ekrānattēlu"
+
+#: data/screenshot.glade.h:5
+#, fuzzy
+msgid "Save screenshot"
+msgstr "Saglabāt Ekrānattēlu"
+
+#: data/screenshot.glade.h:6
+#, fuzzy
+msgid "Save screenshot to _desktop"
+msgstr "Saglabāt ekrānattēlu uz _darba virsmas"
+
+#: data/screenshot.glade.h:7
+#, fuzzy
+msgid "Save screenshot to _file:"
+msgstr "Saglabāt ekrānattēlu _failā: "
+
+#: data/skip_to.glade.h:2 src/totem-skipto.c:140
+msgid "Skip to"
+msgstr "Izlaist līdz"
+
+#: data/skip_to.glade.h:3
+#, fuzzy
+msgid "_Skip to:"
+msgstr "Izlaist līdz: "
+
+#: data/skip_to.glade.h:4
+#, fuzzy
+msgid "seconds"
+msgstr " sekundes"
+
+#: data/totem.desktop.in.in.in.h:1
+msgid "Play movies and songs"
+msgstr "Atskaņot filmas un dziesmas"
+
+#. Title
+#: data/totem.desktop.in.in.in.h:2 data/totem.glade.h:102 src/totem.c:585
+#: src/totem.c:3473 src/totem.c:3490
+msgid "Totem Movie Player"
+msgstr "Totem Filmu Atskaņotājs"
+
+#: data/totem.glade.h:2
+msgid ""
+"14.4 Kbps Modem\n"
+"19.2 Kbps Modem\n"
+"28.8 Kbps Modem\n"
+"33.6 Kbps Modem\n"
+"34.4 Kbps Modem\n"
+"56 Kbps Modem/ISDN\n"
+"112 Kbps Dual ISDN/DSL\n"
+"256 Kbps DSL/Cable\n"
+"384 Kbps DSL/Cable\n"
+"512 Kbps DSL/Cable\n"
+"1.5 Mbps T1/Intranet/LAN\n"
+"Intranet/LAN"
+msgstr ""
+
+#: data/totem.glade.h:14
+msgid "16:9 (Widescreen)"
+msgstr ""
+
+#: data/totem.glade.h:15
+msgid "2.11:1 (DVB)"
+msgstr ""
+
+#: data/totem.glade.h:16
+msgid "4:3 (TV)"
+msgstr ""
+
+#: data/totem.glade.h:17
+#, fuzzy
+msgid "<b>Audio Output</b>"
+msgstr "<b>Audio</b>"
+
+#: data/totem.glade.h:18
+msgid "<b>Color balance</b>"
+msgstr ""
+
+#: data/totem.glade.h:19
+#, fuzzy
+msgid "<b>Display</b>"
+msgstr "<b>Audio</b>"
+
+#: data/totem.glade.h:20
+#, fuzzy
+msgid "<b>Networking</b>"
+msgstr "<b>Video</b>"
+
+#: data/totem.glade.h:21
+#, fuzzy
+msgid "<b>Optical Device</b>"
+msgstr "Optiskās Iekārtas _Ceļš: "
+
+#: data/totem.glade.h:22
+msgid "<b>Proprietary Plugins</b>"
+msgstr ""
+
+#: data/totem.glade.h:23
+#, fuzzy
+msgid "<b>TV-Out</b>"
+msgstr "<b>Audio</b>"
+
+#: data/totem.glade.h:24
+#, fuzzy
+msgid "<b>Visual Effects</b>"
+msgstr "Optiskās Iekārtas _Ceļš: "
+
+#: data/totem.glade.h:25
+msgid "<span size=\"medium\"><b>No File</b></span>"
+msgstr ""
+
+#: data/totem.glade.h:26
+msgid "<span size=\"medium\"><b>No file</b></span>"
+msgstr ""
+
+#: data/totem.glade.h:27
+#, fuzzy
+msgid "A_udio Menu"
+msgstr "Audio izvēlne"
+
+#: data/totem.glade.h:28
+#, fuzzy
+msgid "Always on _Top"
+msgstr "Vienmēr _Virsū"
+
+#: data/totem.glade.h:29
+#, fuzzy
+msgid "Always on top"
+msgstr "Vienmēr _Virsū"
+
+#: data/totem.glade.h:30
+#, fuzzy
+msgid "Audio"
+msgstr "Audio izvēlne"
+
+#: data/totem.glade.h:31 src/totem-sublang.c:112 src/totem-sublang.c:133
+msgid "Auto"
+msgstr ""
+
+#: data/totem.glade.h:32
+msgid "Automatically _resize the window when a new video is loaded"
+msgstr "Automātiski _mainīt loga izmēru, kad jauns video tiek ielādēts"
+
+#: data/totem.glade.h:33
+msgid "Co_ntrast:"
+msgstr ""
+
+#: data/totem.glade.h:34
+#, fuzzy
+msgid "Connection _speed:"
+msgstr "Savienojuma Ātrums: "
+
+#: data/totem.glade.h:35
+msgid "Deinterlace"
+msgstr ""
+
+#: data/totem.glade.h:36
+#, fuzzy
+msgid "Display"
+msgstr "<b>Audio</b>"
+
+#: data/totem.glade.h:37
+#, fuzzy
+msgid "Exit Fullscreen"
+msgstr "Iziet no pilnekrāna"
+
+#: data/totem.glade.h:38
+msgid "Fit Window to Movie"
+msgstr ""
+
+#: data/totem.glade.h:39
+#, fuzzy
+msgid "General"
+msgstr "<b>Vispārīgi</b>"
+
+#: data/totem.glade.h:40
+#, fuzzy
+msgid "Go to the DVD menu"
+msgstr "DVD izvēlne"
+
+#: data/totem.glade.h:41
+msgid "Go to the angle menu"
+msgstr ""
+
+#: data/totem.glade.h:42
+msgid "Go to the audio menu"
+msgstr ""
+
+#: data/totem.glade.h:43
+#, fuzzy
+msgid "Go to the chapter menu"
+msgstr "Nodaļas izvēlne"
+
+#: data/totem.glade.h:44
+msgid "Go to the title menu"
+msgstr ""
+
+#: data/totem.glade.h:45
+msgid "Help contents"
+msgstr ""
+
+#: data/totem.glade.h:46
+msgid "Languages"
+msgstr ""
+
+#: data/totem.glade.h:47 src/totem-options.c:39
+msgid "Next"
+msgstr "Nākošā"
+
+#: data/totem.glade.h:49
+msgid "No Language Selection Available"
+msgstr ""
+
+#: data/totem.glade.h:50
+msgid "No subtitles selection available"
+msgstr ""
+
+#: data/totem.glade.h:51
+msgid "Open _Location..."
+msgstr "Atvērt _Lokāciju..."
+
+#: data/totem.glade.h:52
+msgid "Open a non-local file"
+msgstr ""
+
+#: data/totem.glade.h:54
+#, fuzzy
+msgid "Play _Disc"
+msgstr "Atskaņot _VCD"
+
+#: data/totem.glade.h:55
+#, fuzzy
+msgid "Play a Video or Audio Disc"
+msgstr "Atskaņot _Audio CD"
+
+#: data/totem.glade.h:57 src/totem-options.c:38
+msgid "Play/Pause"
+msgstr "Spēlēt/Pauzēt"
+
+#: data/totem.glade.h:58 src/totem-options.c:40
+msgid "Previous"
+msgstr "Iepriekšējā"
+
+#: data/totem.glade.h:60
+msgid "Resize _1:1"
+msgstr ""
+
+#: data/totem.glade.h:61
+msgid "Resize _2:1"
+msgstr ""
+
+#: data/totem.glade.h:62
+msgid "Resize to half the video size"
+msgstr ""
+
+#: data/totem.glade.h:63
+msgid "Resize to twice the video size"
+msgstr ""
+
+#: data/totem.glade.h:64
+msgid "Resize to video size"
+msgstr ""
+
+#: data/totem.glade.h:65
+msgid "S_ubtitles"
+msgstr ""
+
+#: data/totem.glade.h:66
+#, fuzzy
+msgid "Sat_uration:"
+msgstr "Ilgums: "
+
+#: data/totem.glade.h:67
+#, fuzzy
+msgid "Set the aspect ratio"
+msgstr "Slēgt _Izskata Attiecību"
+
+#: data/totem.glade.h:68
+#, fuzzy
+msgid "Set the repeat mode"
+msgstr "Atkārtošanās režīms"
+
+#: data/totem.glade.h:69
+#, fuzzy
+msgid "Set the shuffle mode"
+msgstr "Atkārtošanās režīms"
+
+#: data/totem.glade.h:70
+msgid "Sets 16:9 (Anamorphic) aspect ratio"
+msgstr ""
+
+#: data/totem.glade.h:71
+msgid "Sets 2.11:1 (DVB) aspect ratio"
+msgstr ""
+
+#: data/totem.glade.h:72
+#, fuzzy
+msgid "Sets 4:3 (TV) aspect ratio"
+msgstr "Slēgt _Izskata Attiecību"
+
+#: data/totem.glade.h:73
+#, fuzzy
+msgid "Sets automatic aspect ratio"
+msgstr "Slēgt _Izskata Attiecību"
+
+#: data/totem.glade.h:74
+#, fuzzy
+msgid "Sets square aspect ratio"
+msgstr "Slēgt _Izskata Attiecību"
+
+#: data/totem.glade.h:76
+#, fuzzy
+msgid "Show _visual effects when an audio file is played"
+msgstr "Parādīt vizuālos efektus, kad tiek atskaņots audio fails"
+
+#: data/totem.glade.h:78
+#, fuzzy
+msgid "Show or hide the playlist"
+msgstr "Parādīt/Slēpt Repertuāru"
+
+#: data/totem.glade.h:79
+msgid "Show/Hide Playlist"
+msgstr "Parādīt/Slēpt Repertuāru"
+
+#: data/totem.glade.h:80
+msgid "Shuff_le Mode"
+msgstr ""
+
+#: data/totem.glade.h:85
+msgid "Skip to a specific time"
+msgstr ""
+
+#: data/totem.glade.h:86
+msgid ""
+"Small\n"
+"Normal\n"
+"Large\n"
+"Extra Large"
+msgstr ""
+
+#: data/totem.glade.h:90
+msgid "Square"
+msgstr ""
+
+#: data/totem.glade.h:91
+msgid ""
+"Stereo\n"
+"4-channel\n"
+"4.1-channel\n"
+"5.0-channel\n"
+"5.1-channel\n"
+"AC3 Passthrough"
+msgstr ""
+
+#: data/totem.glade.h:97
+msgid "Subtitles"
+msgstr ""
+
+#: data/totem.glade.h:98
+#, fuzzy
+msgid "Switch to fullscreen"
+msgstr "Iziet no pilnekrāna"
+
+#: data/totem.glade.h:99
+msgid "Take _Screenshot"
+msgstr "Uzņemt _Ekrānattēlu"
+
+#: data/totem.glade.h:100
+#, fuzzy
+msgid "Take a screenshot"
+msgstr "Uzņemt Ekrānattēlu"
+
+#: data/totem.glade.h:101
+#, fuzzy
+msgid "Time:"
+msgstr "Laiks: "
+
+#: data/totem.glade.h:103
+msgid "Totem Preferences"
+msgstr "Totem Preferences"
+
+#: data/totem.glade.h:104
+msgid "Tv-out in fullscreen by Nvidia (NTSC)"
+msgstr ""
+
+#: data/totem.glade.h:105
+msgid "Tv-out in fullscreen by Nvidia (PAL)"
+msgstr ""
+
+#: data/totem.glade.h:106
+msgid "Visualisation _size:"
+msgstr ""
+
+#: data/totem.glade.h:109
+#, fuzzy
+msgid "Volume down"
+msgstr "Klusāk"
+
+#: data/totem.glade.h:111
+#, fuzzy
+msgid "Zoom In"
+msgstr "Atstāt _1:1"
+
+#: data/totem.glade.h:112
+msgid "Zoom Out"
+msgstr ""
+
+#: data/totem.glade.h:113
+msgid "Zoom Reset"
+msgstr ""
+
+#: data/totem.glade.h:114
+#, fuzzy
+msgid "Zoom in"
+msgstr "Atstāt _1:1"
+
+#: data/totem.glade.h:115
+msgid "Zoom out"
+msgstr ""
+
+#: data/totem.glade.h:116
+msgid "Zoom reset"
+msgstr ""
+
+#: data/totem.glade.h:117
+msgid "_Add Proprietary Plugins..."
+msgstr ""
+
+#: data/totem.glade.h:118
+#, fuzzy
+msgid "_Angle Menu"
+msgstr "Stūra izvēlne"
+
+#: data/totem.glade.h:119
+#, fuzzy
+msgid "_Aspect Ratio"
+msgstr "Slēgt _Izskata Attiecību"
+
+#: data/totem.glade.h:120
+msgid "_Audio output type:"
+msgstr ""
+
+#: data/totem.glade.h:121
+msgid "_Brightness:"
+msgstr ""
+
+#: data/totem.glade.h:122
+#, fuzzy
+msgid "_Chapter Menu"
+msgstr "Nodaļas izvēlne"
+
+#: data/totem.glade.h:123
+msgid "_Contents"
+msgstr ""
+
+#: data/totem.glade.h:124
+#, fuzzy
+msgid "_DVD Menu"
+msgstr "DVD izvēlne"
+
+#: data/totem.glade.h:125
+msgid "_DXR3 TV-out"
+msgstr ""
+
+#: data/totem.glade.h:126
+msgid "_Deinterlace"
+msgstr ""
+
+#: data/totem.glade.h:127
+msgid "_Eject"
+msgstr ""
+
+#: data/totem.glade.h:128
+msgid "_Fullscreen"
+msgstr "_Pilnekrāns"
+
+#: data/totem.glade.h:129
+msgid "_Go"
+msgstr "_Iet"
+
+#: data/totem.glade.h:130
+msgid "_Hue:"
+msgstr ""
+
+#: data/totem.glade.h:131
+msgid "_Languages"
+msgstr ""
+
+#: data/totem.glade.h:132
+msgid "_Movie"
+msgstr "_Filma"
+
+#: data/totem.glade.h:134
+msgid "_No TV-out"
+msgstr ""
+
+#: data/totem.glade.h:135
+#, fuzzy
+msgid "_Optical device path:"
+msgstr "Optiskās Iekārtas _Ceļš: "
+
+#: data/totem.glade.h:137
+msgid "_Repeat Mode"
+msgstr "_Atkārtošanās Režīms"
+
+#: data/totem.glade.h:138
+msgid "_Reset To Defaults"
+msgstr ""
+
+#: data/totem.glade.h:139
+msgid "_Resize 1:2"
+msgstr ""
+
+#: data/totem.glade.h:140
+msgid "_Show/Hide Playlist"
+msgstr "_Parādīt/Slēpt Repertuāru"
+
+#: data/totem.glade.h:141
+msgid "_Skip to..."
+msgstr "Iz_laist līdz..."
+
+#: data/totem.glade.h:142
+msgid "_Sound"
+msgstr "_Skaņa"
+
+#: data/totem.glade.h:143
+#, fuzzy
+msgid "_Title Menu"
+msgstr "Nosaukuma izvēlne"
+
+#: data/totem.glade.h:144
+msgid "_Type of visualisation:"
+msgstr ""
+
+#: data/totem.schemas.in.h:1
+msgid "Enable deinterlacing"
+msgstr ""
+
+#: data/totem.schemas.in.h:2
+msgid "Enable deinterlacing."
+msgstr ""
+
+#: data/totem.schemas.in.h:3
+msgid "Height of the video widget"
+msgstr ""
+
+#: data/totem.schemas.in.h:4
+msgid "Name of the visual effects plugins"
+msgstr ""
+
+#: data/totem.schemas.in.h:5
+msgid "Name of the visual effects plugins."
+msgstr ""
+
+#: data/totem.schemas.in.h:6
+msgid "Path to the optical media device"
+msgstr "Ceļš līdz optiskā medija iekārtai"
+
+#: data/totem.schemas.in.h:7
+#, fuzzy
+msgid "Path to the optical media device."
+msgstr "Ceļš līdz optiskā medija iekārtai"
+
+#: data/totem.schemas.in.h:8
+msgid "Repeat mode"
+msgstr "Atkārtošanās režīms"
+
+#: data/totem.schemas.in.h:9
+#, fuzzy
+msgid "Repeat mode."
+msgstr "Atkārtošanās režīms"
+
+#: data/totem.schemas.in.h:10
+msgid "Resize the canvas automatically on file load"
+msgstr "Mainīt audekla izmēru automātiski pie faila ielādes"
+
+#: data/totem.schemas.in.h:11
+#, fuzzy
+msgid "Resize the canvas automatically on file load."
+msgstr "Mainīt audekla izmēru automātiski pie faila ielādes"
+
+#: data/totem.schemas.in.h:12
+msgid "Show visual effects when no video is displayed"
+msgstr "Parādīt vizuālos efektus, kad tiek parādīts video"
+
+#: data/totem.schemas.in.h:13
+#, fuzzy
+msgid "Show visual effects when playing an audio only file."
+msgstr "Parādīt vizuālos efektus, kad tiek atskaņots tikai audio fails"
+
+#: data/totem.schemas.in.h:14
+msgid "Shuffle mode"
+msgstr ""
+
+#: data/totem.schemas.in.h:15
+msgid "Shuffle mode."
+msgstr ""
+
+#: data/totem.schemas.in.h:16
+msgid "Sound volume"
+msgstr ""
+
+#: data/totem.schemas.in.h:17
+msgid "Sound volume, in percent, between 0 and 100"
+msgstr ""
+
+#: data/totem.schemas.in.h:18
+msgid "The brightness of the video"
+msgstr ""
+
+#: data/totem.schemas.in.h:19
+msgid "The brightness of the video."
+msgstr ""
+
+#: data/totem.schemas.in.h:20
+msgid "The contrast of the video"
+msgstr ""
+
+#: data/totem.schemas.in.h:21
+msgid "The contrast of the video."
+msgstr ""
+
+#: data/totem.schemas.in.h:22
+msgid "The hue of the video"
+msgstr ""
+
+#: data/totem.schemas.in.h:23
+msgid "The hue of the video."
+msgstr ""
+
+#: data/totem.schemas.in.h:24
+msgid "The saturation of the video"
+msgstr ""
+
+#: data/totem.schemas.in.h:25
+msgid "The saturation of the video."
+msgstr ""
+
+#: data/totem.schemas.in.h:26
+msgid "Type of audio output to use"
+msgstr ""
+
+#: data/totem.schemas.in.h:27
+msgid ""
+"Type of audio output to use: \"0\" for stereo, \"1\" for 4-channel output, "
+"\"2\" for 5.0 channel output, \"3\" for 5.1 channel output, \"4\" for AC3 "
+"Passthrough."
+msgstr ""
+
+#: data/totem.schemas.in.h:28
+msgid "Whether the main window should stay on top"
+msgstr ""
+
+#: data/totem.schemas.in.h:29
+msgid "Whether the main window should stay on top of the other ones"
+msgstr ""
+
+#: data/totem.schemas.in.h:30
+msgid "Whether to enable debug for the playback engine"
+msgstr ""
+
+#: data/totem.schemas.in.h:31
+msgid "Whether to enable debug for the playback engine."
+msgstr ""
+
+#: data/totem.schemas.in.h:32
+msgid "Width of the video widget"
+msgstr ""
+
+#: data/totem.schemas.in.h:33
+msgid "X coordinate for the Playlist"
+msgstr "X koordinātes Repertuāram|"
+
+#: data/totem.schemas.in.h:34
+#, fuzzy
+msgid "X coordinate for the Playlist."
+msgstr "X koordinātes Repertuāram|"
+
+#: data/totem.schemas.in.h:35
+msgid "Y coordinate for the Playlist"
+msgstr "Y koordinātes Repertuāram"
+
+#: data/totem.schemas.in.h:36
+#, fuzzy
+msgid "Y coordinate for the Playlist."
+msgstr "Y koordinātes Repertuāram"
+
+#: data/uri.glade.h:2
+msgid "Enter the _location (URI) of the file you would like to open:"
+msgstr "Ievadiet _lokāciju (URI) failam, ko vēlaties atvērt:"
+
+#: data/uri.glade.h:3
+msgid "Open from URI"
+msgstr "Atvērt no URI"
+
+#: data/vanity.desktop.in.in.h:1
+msgid "Vanity Webcam utility"
+msgstr ""
+
+#: data/vanity.desktop.in.in.h:2
+msgid "View live webcam and upload pictures"
+msgstr ""
+
+#: data/vanity.glade.h:1
+msgid "Save File"
+msgstr ""
+
+#: data/vanity.glade.h:2 src/vanity.c:259
+msgid "Vanity"
+msgstr ""
+
+#: data/vanity.glade.h:3
+#, fuzzy
+msgid "Vanity Preferences"
+msgstr "Totem Preferences"
+
+#: data/vanity.glade.h:4
+#, fuzzy
+msgid "Zoom 1:1"
+msgstr "Atstāt _1:1"
+
+#: data/vanity.glade.h:5
+#, fuzzy
+msgid "Zoom 1:2"
+msgstr "_Palielināt 1:2"
+
+#: data/vanity.glade.h:6
+#, fuzzy
+msgid "Zoom 2:1"
+msgstr "Samazināt _2:1"
+
+#: data/vanity.glade.h:7
+msgid "Zoom _1:1"
+msgstr "Atstāt _1:1"
+
+#: data/vanity.glade.h:8
+msgid "Zoom _2:1"
+msgstr "Samazināt _2:1"
+
+#: data/vanity.glade.h:9
+msgid "_Picture"
+msgstr ""
+
+#: data/vanity.glade.h:10
+msgid "_Zoom 1:2"
+msgstr "_Palielināt 1:2"
+
+#: src/bacon-v4l-selection.c:191
+msgid "Unnamed CDROM"
+msgstr "Nenosaukts CDROM"
+
+#: src/bacon-video-widget-gst.c:67
+msgid "Totem Video Window"
+msgstr "Totem Video Logs"
+
+#: src/bacon-video-widget-gst.c:2958
+msgid "Failed to create a GStreamer play object"
+msgstr ""
+
+#. Duration
+#: src/bacon-video-widget-properties.c:102
+msgid "0 second"
+msgstr "0 sekundes"
+
+#: src/bacon-video-widget-properties.c:199
+#, c-format
+msgid "%d frames per second"
+msgstr "%d kadri sekundē"
+
+#: src/bacon-video-widget-properties.c:221
+#, c-format
+msgid "%d kbps"
+msgstr "%d kbps"
+
+#: src/bacon-video-widget-xine.c:671
+#, c-format
+msgid ""
+"Couldn't load the '%s' audio driver\n"
+"Check that the device is not busy."
+msgstr ""
+"Nevarēju ielādēt '%s' audio draiveri\n"
+"Pārbaudiet, vai iekārta nav aizņemta."
+
+#: src/bacon-video-widget-xine.c:1126 src/bacon-video-widget-xine.c:1648
+#, fuzzy
+msgid ""
+"No video output is available. Make sure that the program is correctly "
+"installed."
+msgstr ""
+"Totem nevarēja parādīt filmas rekvizītu logu.\n"
+"Pārliecinieties, vai Totem ir pareizi uzinstalēts."
+
+#: src/bacon-video-widget-xine.c:1248
+msgid "The server you are trying to connect to is not known."
+msgstr ""
+
+#: src/bacon-video-widget-xine.c:1252
+#, c-format
+msgid "The device name you specified (%s) seems to be invalid."
+msgstr ""
+
+#: src/bacon-video-widget-xine.c:1256
+#, c-format
+msgid "The server you are trying to connect to (%s) is unreachable."
+msgstr ""
+
+#: src/bacon-video-widget-xine.c:1260
+msgid "The connection to this server was refused."
+msgstr ""
+
+#: src/bacon-video-widget-xine.c:1264
+msgid "The specified movie could not be found."
+msgstr ""
+
+#: src/bacon-video-widget-xine.c:1270 src/bacon-video-widget-xine.c:1288
+msgid ""
+"The source seems encrypted, and can't be read. Are you trying to play an "
+"encrypted DVD without libdvdcss?"
+msgstr ""
+
+#: src/bacon-video-widget-xine.c:1273
+msgid "The movie could not be read."
+msgstr ""
+
+#: src/bacon-video-widget-xine.c:1282
+#, c-format
+msgid "A problem occured while loading a library or a decoder (%s)."
+msgstr ""
+
+#: src/bacon-video-widget-xine.c:1291
+#, fuzzy
+msgid "This file is encrypted and cannot be played back."
+msgstr "Šī filma ir sabojāta un nevar tikt spēlēta tālāk"
+
+#: src/bacon-video-widget-xine.c:1296
+msgid "For security reasons, this movie can not be played back."
+msgstr ""
+
+#: src/bacon-video-widget-xine.c:1301
+msgid "The audio device is busy. Is another application using it?"
+msgstr ""
+
+#: src/bacon-video-widget-xine.c:1306
+msgid "You are not allowed to open this file."
+msgstr ""
+
+#: src/bacon-video-widget-xine.c:1308
+msgid "The server refused access to this file or stream."
+msgstr ""
+
+#: src/bacon-video-widget-xine.c:1459
+#, fuzzy
+msgid "There is no plugin to handle this movie."
+msgstr "Šeit nav iespraudņa, lai apstrādātu šo filmu"
+
+#: src/bacon-video-widget-xine.c:1463
+#, fuzzy
+msgid "This movie is broken and can not be played further."
+msgstr "Šī filma ir sabojāta un nevar tikt spēlēta tālāk"
+
+#: src/bacon-video-widget-xine.c:1467
+#, fuzzy
+msgid "This location is not a valid one."
+msgstr "Šī lokācija nav derīga"
+
+#: src/bacon-video-widget-xine.c:1471
+msgid "This movie could not be opened."
+msgstr ""
+
+#: src/bacon-video-widget-xine.c:1475
+#, fuzzy
+msgid "Generic Error."
+msgstr "Vispārēja Kļūda"
+
+#: src/bacon-video-widget-xine.c:1950
+msgid "This movie is a still image. You can open it with an image viewer."
+msgstr ""
+
+#: src/bacon-video-widget-xine.c:1974
+#, c-format
+msgid ""
+"Video codec '%s' is not handled. You might need to install additional "
+"plugins to be able to play some types of movies"
+msgstr ""
+
+#: src/bacon-video-widget-xine.c:1978
+#, c-format
+msgid ""
+"Audio codec '%s' is not handled. You might need to install additional "
+"plugins to be able to play some types of movies"
+msgstr ""
+
+#: src/bacon-video-widget-xine.c:1994
+msgid "This is an audio-only file, and there is no audio output available."
+msgstr ""
+
+#: src/bacon-video-widget-xine.c:3409
+#, c-format
+msgid "Language %d"
+msgstr ""
+
+#: src/bacon-video-widget-xine.c:3492
+#, fuzzy
+msgid "Movie is not playing."
+msgstr "Filma netiek rādīta"
+
+#: src/bacon-video-widget-xine.c:3501
+#, fuzzy
+msgid "No video to capture."
+msgstr "Nav video, ko uzņemt"
+
+#: src/bacon-video-widget-xine.c:3509
+#, fuzzy
+msgid "Video codec is not handled."
+msgstr "Video kodeks netiek apdarināts"
+
+#: src/totem-disc.c:115
+#, c-format
+msgid "Failed to find real device node for %s: %s"
+msgstr ""
+
+#: src/totem-disc.c:126
+#, c-format
+msgid "Failed to read symbolic link %s: %s"
+msgstr ""
+
+#: src/totem-disc.c:210
+#, c-format
+msgid "Failed to find mountpoint for device %s in /etc/fstab"
+msgstr ""
+
+#: src/totem-disc.c:248
+msgid "Please check that a disc is present in the drive."
+msgstr ""
+
+#: src/totem-disc.c:251
+#, c-format
+msgid "Failed to open device %s for reading: %s"
+msgstr ""
+
+#: src/totem-disc.c:262
+#, c-format
+msgid "Failed to retrieve capabilities of device %s: %s"
+msgstr ""
+
+#: src/totem-disc.c:295
+#, c-format
+msgid "Drive status 0x%x (%s) - check disc"
+msgstr ""
+
+#: src/totem-disc.c:328
+#, c-format
+msgid "Unexpected error status %d while mounting %s"
+msgstr ""
+
+#: src/totem-disc.c:380
+#, c-format
+msgid "Error getting %s disc status: %s"
+msgstr ""
+
+#: src/totem-disc.c:409
+#, c-format
+msgid "Unexpected/unknown cd type 0x%x (%s)"
+msgstr ""
+
+#: src/totem-disc.c:573
+#, fuzzy
+msgid "Audio CD"
+msgstr "Atskaņot _Audio CD"
+
+#: src/totem-disc.c:575
+#, fuzzy
+msgid "Video CD"
+msgstr "Atskaņot _Audio CD"
+
+#: src/totem-disc.c:577
+msgid "DVD"
+msgstr ""
+
+#: src/totem-interface.c:113
+#, c-format
+msgid "Couldn't load the '%s' interface."
+msgstr ""
+
+#: src/totem-interface.c:115 src/totem-interface.c:117
+#, fuzzy
+msgid "Make sure that Totem is properly installed."
+msgstr ""
+"Nevarēju ielādēt saskarni repertuāram.\n"
+"Pārliecinieties vai Totem ir pareizi uzstādīts."
+
+#: src/totem-options.c:36
+msgid "Backend options"
+msgstr ""
+
+#: src/totem-options.c:37
+msgid "Enable debug"
+msgstr ""
+
+#: src/totem-options.c:41
+msgid "Seek Forwards"
+msgstr "Meklēt Uz priekšu"
+
+#: src/totem-options.c:42
+msgid "Seek Backwards"
+msgstr "Meklēt Atpakaļ"
+
+#: src/totem-options.c:43
+msgid "Volume Up"
+msgstr "Skaļāk"
+
+#: src/totem-options.c:44
+msgid "Volume Down"
+msgstr "Klusāk"
+
+#: src/totem-options.c:45
+msgid "Toggle Fullscreen"
+msgstr "Slēgt Pilnekrānu"
+
+#: src/totem-options.c:46
+#, fuzzy
+msgid "Show/Hide Controls"
+msgstr "Parādīt/Slēpt Repertuāru"
+
+#: src/totem-options.c:47
+msgid "Quit"
+msgstr "Iziet"
+
+#: src/totem-options.c:48
+msgid "Enqueue"
+msgstr "Pievienot"
+
+#: src/totem-options.c:49
+msgid "Replace"
+msgstr "Aizvietot"
+
+#: src/totem-options.c:110
+#, c-format
+msgid "Option '%s' is unknown and was ignored\n"
+msgstr ""
+
+#: src/totem-pl-parser.c:215
+#, c-format
+msgid "Couldn't write parser: %s"
+msgstr ""
+
+#: src/totem-pl-parser.c:321 src/totem-pl-parser.c:444
+#, c-format
+msgid "Couldn't open file '%s': %s"
+msgstr ""
+
+#: src/totem-playlist.c:299
+#, fuzzy
+msgid "Could not save the playlist"
+msgstr "Parādīt/Slēpt Repertuāru"
+
+#: src/totem-playlist.c:632
+msgid "Select Movies or Playlists"
+msgstr ""
+
+#: src/totem-playlist.c:809
+#, fuzzy
+msgid "Save playlist"
+msgstr "Repertuārs"
+
+#: src/totem-playlist.c:854
+msgid "Overwrite file?"
+msgstr ""
+
+#: src/totem-playlist.c:856
+#, fuzzy, c-format
+msgid ""
+"A file named '%s' already exists.  Are you sure you want to overwrite it?"
+msgstr ""
+"Fails '%s' jau eksistē.\n"
+"Ekrānattēls netika saglabāts."
+
+#: src/totem-playlist.c:1055
+msgid "Filename"
+msgstr "Faila nosaukums"
+
+#: src/totem-playlist.c:1502
+#, fuzzy
+msgid "playlist"
+msgstr "Repertuārs"
+
+#: src/totem-playlist.c:1645
+#, fuzzy
+msgid "Playlist error"
+msgstr "Repertuārs"
+
+#: src/totem-playlist.c:1645
+#, c-format
+msgid "The playlist '%s' could not be parsed, it might be damaged."
+msgstr ""
+
+#: src/totem-preferences.c:90
+msgid "Enable visual effects?"
+msgstr ""
+
+#: src/totem-preferences.c:92
+msgid ""
+"It seems you are running Totem remotely.\n"
+"Are you sure you want to enable the visual effects?"
+msgstr ""
+
+#: src/totem-preferences.c:145
+msgid ""
+"The change of this setting will only take effect for the next movie, or when "
+"Totem is restarted."
+msgstr ""
+
+#: src/totem-preferences.c:189
+msgid ""
+"Switching on or off this type of TV-Out requires a restart to take effect."
+msgstr ""
+
+#: src/totem-preferences.c:367
+#, fuzzy
+msgid "Totem could not start the file manager."
+msgstr ""
+"Totem nevarēja dabūt šīs filmas ekrānattēlu.\n"
+"Iemesls: %s."
+
+#: src/totem-preferences.c:394
+msgid "Changing the visuals effect type will require a restart to take effect."
+msgstr ""
+
+#: src/totem-preferences.c:493
+msgid ""
+"The change of audio output type will only take effect when Totem is "
+"restarted."
+msgstr ""
+
+#: src/totem-properties-main.c:112
+msgid "Audio/Video"
+msgstr ""
+
+#: src/totem-screenshot.c:151 src/totem-screenshot.c:162
+#, c-format
+msgid "Screenshot%d.png"
+msgstr "Ekrānattēls%d.png"
+
+#: src/totem-screenshot.c:204
+#, fuzzy, c-format
+msgid "File '%s' already exists."
+msgstr ""
+"Fails '%s' jau eksistē.\n"
+"Ekrānattēls netika saglabāts."
+
+#: src/totem-screenshot.c:206
+#, fuzzy
+msgid "The screenshot was not saved"
+msgstr ""
+"Fails '%s' jau eksistē.\n"
+"Ekrānattēls netika saglabāts."
+
+#: src/totem-screenshot.c:217
+#, fuzzy
+msgid "There was an error saving the screenshot."
+msgstr ""
+"Atgadījās kļūda, saglabājot ekrānattēlu.\n"
+"Detaļas: %s"
+
+#: src/totem-screenshot.c:250
+#, fuzzy
+msgid "Screenshot.png"
+msgstr "Ekrānattēls%d.png"
+
+#: src/totem-statusbar.c:91
+msgid "Shadow type"
+msgstr "Ēnas tips"
+
+#: src/totem-statusbar.c:92
+msgid "Style of bevel around the statusbar text"
+msgstr "Konusa tips ap statusjoslas tekstu"
+
+#: src/totem-statusbar.c:124 src/totem.c:256 src/totem.c:569
+msgid "Stopped"
+msgstr "Apturēts"
+
+#: src/totem-statusbar.c:142
+msgid "0:00 / 0:00"
+msgstr "0:00 / 0:00"
+
+#: src/totem-statusbar.c:167
+#, c-format
+msgid "%s (Streaming)"
+msgstr ""
+
+#. Elapsed / Total Length
+#: src/totem-statusbar.c:174 src/totem-time-label.c:70
+#, fuzzy, c-format
+msgid "%s / %s"
+msgstr "%s %s"
+
+#. Seeking to Time / Total Length
+#: src/totem-statusbar.c:177
+#, c-format
+msgid "Seek to %s / %s"
+msgstr ""
+
+#: src/totem-statusbar.c:235
+msgid "Buffering"
+msgstr ""
+
+#. eg: 75 %
+#: src/totem-statusbar.c:238
+#, fuzzy, c-format
+msgid "%d %%"
+msgstr "%s %s %s"
+
+#: src/totem-sublang.c:108 src/totem-sublang.c:130
+msgid "None"
+msgstr ""
+
+#: src/totem.c:246
+msgid "Playing"
+msgstr "Atskaņoju"
+
+#: src/totem.c:251
+msgid "Paused"
+msgstr "Pauzēts"
+
+#: src/totem.c:292
+msgid "Totem could not eject the optical media."
+msgstr ""
+
+#: src/totem.c:317 src/totem.c:344 src/totem.c:718 src/totem.c:823
+#, fuzzy, c-format
+msgid "Totem could not play '%s'."
+msgstr ""
+"Totem nevarēja nospēlēt '%s'.\n"
+"Iemesls: %s"
+
+#: src/totem.c:370
+#, fuzzy, c-format
+msgid ""
+"Totem cannot play this type of media (%s) because you do not have the "
+"appropriate plugins to handle it."
+msgstr ""
+"Totem nevar nospēlēt šo medija tipu, jo jums nav pienācīgo iespraudņu, lai "
+"to paveiktu.\n"
+"Uzinstalējiet nepieciešamos iespraudņus un pārstartējier Totem, lai varētu "
+"spēlēt šo mediju."
+
+#: src/totem.c:371
+#, fuzzy
+msgid ""
+"Please install the necessary plugins and restart Totem to be able to play "
+"this media."
+msgstr ""
+"Totem nevar nospēlēt šo medija tipu, jo jums nav pienācīgo iespraudņu, lai "
+"to paveiktu.\n"
+"Uzinstalējiet nepieciešamos iespraudņus un pārstartējier Totem, lai varētu "
+"spēlēt šo mediju."
+
+#: src/totem.c:379
+#, c-format
+msgid ""
+"Totem could not play this media (%s) although a plugin is present to handle "
+"it."
+msgstr ""
+
+#: src/totem.c:380
+#, fuzzy
+msgid ""
+"You might want to check that a disc is present in the drive and that it is "
+"correctly configured."
+msgstr ""
+"Totem nevarēja nospēlēt šo mediju, kaut arī ir iespraudnis, kas to spētu.\n"
+"Jūs varētu gribēt pārliecināties, vai disks ir iekārtā un ka tā ir pareizi "
+"nokonfigurēta."
+
+#. Title
+#: src/totem.c:562
+#, fuzzy, c-format
+msgid "%s - Totem Movie Player"
+msgstr "Totem Filmu Atskaņotājs"
+
+#: src/totem.c:576
+msgid "No file"
+msgstr "Nav faila"
+
+#: src/totem.c:612 src/totem.c:1966
+msgid "Totem"
+msgstr "Totem"
+
+#: src/totem.c:1218 src/totem.c:1220
+msgid "An error occured"
+msgstr ""
+
+#: src/totem.c:1554
+msgid "Select files"
+msgstr "Izvēlieties failus"
+
+#: src/totem.c:1625
+#, fuzzy
+msgid "Open Location..."
+msgstr "Atvērt _Lokāciju..."
+
+#: src/totem.c:1924
+#, fuzzy
+msgid "Totem could not display the help contents."
+msgstr ""
+"Totem nevarēja nospēlēt '%s'.\n"
+"Iemesls: %s"
+
+#: src/totem.c:1962
+#, fuzzy, c-format
+msgid "Movie Player using %s"
+msgstr "Totem Filmu Atskaņotājs"
+
+#: src/totem.c:1968 src/vanity.c:261
+msgid "Copyright © 2002-2005 Bastien Nocera"
+msgstr ""
+
+#: src/totem.c:1973 src/vanity.c:266
+#, fuzzy
+msgid "translator-credits"
+msgstr ""
+"Pēteris Krišjānis <peteris.krisjanis@os.lv>\n"
+"Artis Trops <hornet@navigator.lv>"
+
+#: src/totem.c:2006 src/totem.c:2014 src/vanity.c:299 src/vanity.c:307
+#, fuzzy
+msgid "Totem could not get a screenshot of that film."
+msgstr ""
+"Totem nevarēja dabūt šīs filmas ekrānattēlu.\n"
+"Iemesls: %s."
+
+#: src/totem.c:2014
+#, fuzzy
+msgid "Please file a bug, this isn't supposed to happen."
+msgstr ""
+"Totem nevarēja dabūt šīs filmas ekrānattēlu.\n"
+"Lūdzu paziņojiet par kļūdu, tam tā nevajadzēja notikt."
+
+#: src/totem.c:2041
+#, fuzzy
+msgid "Totem couldn't show the movie properties window."
+msgstr ""
+"Totem nevarēja parādīt filmas rekvizītu logu.\n"
+"Pārliecinieties, vai Totem ir pareizi uzinstalēts."
+
+#: src/totem.c:2041
+#, fuzzy
+msgid "Make sure that Totem is correctly installed."
+msgstr ""
+"Totem nevarēja parādīt filmas rekvizītu logu.\n"
+"Pārliecinieties, vai Totem ir pareizi uzinstalēts."
+
+#: src/totem.c:2127
+#, fuzzy, c-format
+msgid "Totem could not seek in '%s'."
+msgstr ""
+"Totem nevarēja sameklēt iekš '%s'.\n"
+"Iemesls: %s."
+
+#: src/totem.c:3290
+#, fuzzy
+msgid "Totem could not startup."
+msgstr ""
+"Totem nevarēja palaist:\n"
+"%s"
+
+#: src/totem.c:3290
+msgid "No reason."
+msgstr ""
+
+#: src/totem.c:3474
+msgid "Could not initialise the thread-safe libraries."
+msgstr ""
+
+#: src/totem.c:3474
+msgid "Verify your system installation. Totem will now exit."
+msgstr ""
+
+#: src/totem.c:3495
+#, fuzzy
+msgid "Totem couln't initialise the configuration engine."
+msgstr ""
+"Totem nevarēja inicializēt \n"
+"konfigurācijas dzinēju:\n"
+"%s"
+
+#: src/totem.c:3495
+msgid "Make sure that GNOME is properly installed."
+msgstr ""
+
+#. Main window
+#: src/totem.c:3522
+msgid "main window"
+msgstr ""
+
+#: src/totem.c:3527
+msgid "video popup menu"
+msgstr ""
+
+#: src/vanity.c:75
+msgid "Debug mode on"
+msgstr ""
+
+#: src/vanity.c:255
+#, c-format
+msgid "Webcam utility using %s"
+msgstr ""
+
+#: src/vanity.c:307
+#, fuzzy
+msgid "Please file a bug, this isn't supposed to happen"
+msgstr ""
+"Totem nevarēja dabūt šīs filmas ekrānattēlu.\n"
+"Lūdzu paziņojiet par kļūdu, tam tā nevajadzēja notikt."
+
+#: src/vanity.c:550
+#, fuzzy, c-format
+msgid ""
+"Vanity could not startup:\n"
+"%s"
+msgstr ""
+"Totem nevarēja palaist:\n"
+"%s"
+
+#: src/vanity.c:551
+msgid "No reason"
+msgstr ""
+
+#: src/vanity.c:589
+#, fuzzy, c-format
+msgid ""
+"Vanity could not contact the webcam.\n"
+"Reason: %s"
+msgstr ""
+"Totem nevarēja dabūt šīs filmas ekrānattēlu.\n"
+"Iemesls: %s."
+
+#: src/vanity.c:605
+#, fuzzy, c-format
+msgid ""
+"Vanity could not play video from the webcam.\n"
+"Reason: %s"
+msgstr ""
+"Totem nevarēja nospēlēt '%s'.\n"
+"Iemesls: %s"
+
+#: src/vanity.c:641
+msgid "Vanity Webcam Utility"
+msgstr ""
+
+#: src/vanity.c:646
+msgid ""
+"Could not initialise the thread-safe libraries.\n"
+"Verify your system installation. Vanity will now exit."
+msgstr ""
+
+#: src/vanity.c:671
+#, fuzzy, c-format
+msgid ""
+"Vanity couln't initialise the \n"
+"configuration engine:\n"
+"%s"
+msgstr ""
+"Totem nevarēja inicializēt \n"
+"konfigurācijas dzinēju:\n"
+"%s"
+
+#: src/vanity.c:691 src/vanity.c:706
+#, fuzzy
+msgid ""
+"Couldn't load the main interface (vanity.glade).\n"
+"Make sure that Vanity is properly installed."
+msgstr ""
+"Nevarēju ielādēt galveno saskarni (totem.glade).\n"
+"Pārliecinieties vai Totem ir pareizi uzstādīts."
+
+#: src/video-utils.c:290
+#, fuzzy, c-format
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] "%d stunda"
+msgstr[1] "%d stunda"
+
+#: src/video-utils.c:292
+#, fuzzy, c-format
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d minūte"
+msgstr[1] "%d minūte"
+
+#: src/video-utils.c:295
+#, fuzzy, c-format
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d sekunde"
+msgstr[1] "%d sekunde"
+
+#. hour:minutes:seconds
+#: src/video-utils.c:301
+#, c-format
+msgid "%s %s %s"
+msgstr "%s %s %s"
+
+#. minutes:seconds
+#: src/video-utils.c:304
+#, c-format
+msgid "%s %s"
+msgstr "%s %s"
+
+#. seconds
+#: src/video-utils.c:307
+#, c-format
+msgid "%s"
+msgstr "%s"
+
+#~ msgid "Repeat Mode"
+#~ msgstr "Atkārtošanās Režīms"
+
+#~ msgid "<b>URL</b>"
+#~ msgstr "<b>URL</b>"
+
+#~ msgid "No Link"
+#~ msgstr "Nav Saites"
+
+#~ msgid "1.5 Mbps T1/Intranet/LAN"
+#~ msgstr "1.5 Mbps T1/Intranet/LAN"
+
+#~ msgid "112 Kbps Dual ISDN/DSL"
+#~ msgstr "112 Kbps Duāls ISDN/DSL"
+
+#~ msgid "14.4 Kbps Modem"
+#~ msgstr "14.4 Kbps Modems"
+
+#~ msgid "19.2 Kbps Modem"
+#~ msgstr "19.2 Kbps Modems"
+
+#~ msgid "256 Kbps DSL/Cable"
+#~ msgstr "256 Kbps DSL/Kabelis"
+
+#~ msgid "28.8 Kbps Modem"
+#~ msgstr "28.8 Kbps Modems"
+
+#~ msgid "33.6 Kbps Modem"
+#~ msgstr "33.6 Kbps Modems"
+
+#~ msgid "34.4 Kbps Modem"
+#~ msgstr "34.4 Kbps Modems"
+
+#~ msgid "384 Kbps DSL/Cable"
+#~ msgstr "384 Kbps DSL/Kabelis"
+
+#~ msgid "512 Kbps DSL/Cable"
+#~ msgstr "512 Kbps DSL/Kablis"
+
+#~ msgid "56 Kbps Modem/ISDN"
+#~ msgstr "56 Kbps Modems/ISDN"
+
+#~ msgid "File name"
+#~ msgstr "Faila nosaukums"
+
+#~ msgid "Intranet/LAN"
+#~ msgstr "Intranet/LAN"
+
+#~ msgid "Play _DVD"
+#~ msgstr "Atskaņot _DVD"
+
+#, fuzzy
+#~ msgid "Play a Video DVD"
+#~ msgstr "Atskaņot _DVD"
+
+#, fuzzy
+#~ msgid "Play an audio CD"
+#~ msgstr "Atskaņot _Audio CD"
+
+#~ msgid "Select the drive"
+#~ msgstr "Izvēlieties iekārtu"
+
+#~ msgid "Unnamed SCSI CDROM (%s)"
+#~ msgstr "Nenosaukts SCSI CDROM (%s)"
+
+#~ msgid "File image"
+#~ msgstr "Faila attēls"
+
+#~ msgid "Your HTTP Proxy requires you to log in.\n"
+#~ msgstr "Jūsu HTTP Starpserveris pieprasa jūsu pieteikšanos.\n"
+
+#~ msgid ""
+#~ "You must log in to access \"%s\".\n"
+#~ "\n"
+#~ "%s"
+#~ msgstr ""
+#~ "Jums jāpiesakās, lai piekļūtu \"%s\".\n"
+#~ "\n"
+#~ "%s"
+
+#~ msgid "Your password will be transmitted unencrypted."
+#~ msgstr "Jūsu parole tiks pārsūtīta nešifrētā veidā."
+
+#~ msgid "Your password will be transmitted encrypted."
+#~ msgstr "Jūsu parole tiks pārsūtīta šifrētā veidā."
+
+#~ msgid "Authentication Required"
+#~ msgstr "Nepieciešama Autorizācija"
+
+#~ msgid "_Username:"
+#~ msgstr "_Lietotājvārds:"
+
+#~ msgid "_Password:"
+#~ msgstr "_Parole:"
+
+#~ msgid "Remember this password"
+#~ msgstr "Atcerēties šo paroli"
+
+#~ msgid "%s - Totem"
+#~ msgstr "%s - Totem"
+
+#~ msgid ""
+#~ "Couldn't load the 'Open Location...' interface.\n"
+#~ "Make sure that Totem is properly installed."
+#~ msgstr ""
+#~ "Nevarēju ielādēt 'Atvērt Lokāciju...' saskarni.\n"
+#~ "Pārliecinieties, vai Totem ir pareizi instalēts."
+
+#~ msgid "Height or width of the video is 0. Please file a bug."
+#~ msgstr "Video augstums vai platums ir 0. Lūdzu paziņojiet par kļūdu."
+
+#~ msgid "%d hours"
+#~ msgstr "%d stundas"
+
+#~ msgid "%d minutes"
+#~ msgstr "%d minūtes"
+
+#~ msgid "%d seconds"
+#~ msgstr "%d sekundes"
+
+#~ msgid "Movie Player (based on the xine libraries)"
+#~ msgstr "Filmu Spēlētājs (bāzēts uz xine bibliotēkām)"
+
+#~ msgid "Video type '%s' is not handled"
+#~ msgstr "Video tips '%s' netiek apdarināts"

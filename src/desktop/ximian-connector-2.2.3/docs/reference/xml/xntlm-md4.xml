@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="ximian-connector-xntlm-md4">
+<refmeta>
+<refentrytitle>xntlm-md4</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>XIMIAN-CONNECTOR Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>xntlm-md4</refname><refpurpose>MD4 hash</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+<link linkend="void">void</link>        <link linkend="xntlm-md4sum">xntlm_md4sum</link>                    (unsigned <link linkend="char">char</link> *in,
+                                             <link linkend="int">int</link> nbytes,
+                                             unsigned <link linkend="char">char</link> digest[16]);
+</synopsis>
+</refsynopsisdiv>
+
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+This is here for use by xntlm, but can also be used by other code.
+</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="xntlm-md4sum"/>xntlm_md4sum ()</title>
+<indexterm><primary>xntlm_md4sum</primary></indexterm><programlisting><link linkend="void">void</link>        xntlm_md4sum                    (unsigned <link linkend="char">char</link> *in,
+                                             <link linkend="int">int</link> nbytes,
+                                             unsigned <link linkend="char">char</link> digest[16]);</programlisting>
+<para>
+Computes the MD4 checksum of <parameter>in</parameter> and puts it in <parameter>digest</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>in</parameter>&nbsp;:</term>
+<listitem><simpara> the input data
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>nbytes</parameter>&nbsp;:</term>
+<listitem><simpara> the length of <parameter>in</parameter> in bytes
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>digest</parameter>&nbsp;:</term>
+<listitem><simpara> buffer to compute the digest
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+
+
+
+</refentry>

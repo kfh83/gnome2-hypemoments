@@ -1,0 +1,312 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="ximian-connector-e2k-uri">
+<refmeta>
+<refentrytitle>E2kUri</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>XIMIAN-CONNECTOR Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>E2kUri</refname><refpurpose>URI utility routines</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+            <link linkend="E2kUri">E2kUri</link>;
+<link linkend="E2kUri">E2kUri</link>*     <link linkend="e2k-uri-new">e2k_uri_new</link>                     (const <link linkend="char">char</link> *uri_string);
+<link linkend="void">void</link>        <link linkend="e2k-uri-free">e2k_uri_free</link>                    (<link linkend="E2kUri">E2kUri</link> *uri);
+
+const <link linkend="char">char</link>* <link linkend="e2k-uri-get-param">e2k_uri_get_param</link>               (<link linkend="E2kUri">E2kUri</link> *uri,
+                                             const <link linkend="char">char</link> *name);
+
+<link linkend="void">void</link>        <link linkend="e2k-uri-decode">e2k_uri_decode</link>                  (<link linkend="char">char</link> *part);
+<link linkend="char">char</link>*       <link linkend="e2k-uri-encode">e2k_uri_encode</link>                  (const <link linkend="char">char</link> *in,
+                                             <link linkend="gboolean">gboolean</link> wss_encode,
+                                             const <link linkend="char">char</link> *extra_enc_chars);
+<link linkend="void">void</link>        <link linkend="e2k-uri-append-encoded">e2k_uri_append_encoded</link>          (<link linkend="GString">GString</link> *str,
+                                             const <link linkend="char">char</link> *in,
+                                             <link linkend="gboolean">gboolean</link> wss_encode,
+                                             const <link linkend="char">char</link> *extra_enc_chars);
+
+const <link linkend="char">char</link>* <link linkend="e2k-uri-path">e2k_uri_path</link>                    (const <link linkend="char">char</link> *uri_string);
+<link linkend="char">char</link>*       <link linkend="e2k-uri-concat">e2k_uri_concat</link>                  (const <link linkend="char">char</link> *uri_prefix,
+                                             const <link linkend="char">char</link> *tail);
+const <link linkend="char">char</link>* <link linkend="e2k-uri-relative">e2k_uri_relative</link>                (const <link linkend="char">char</link> *uri_prefix,
+                                             const <link linkend="char">char</link> *uri);
+</synopsis>
+</refsynopsisdiv>
+
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+
+</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="E2kUri"/>E2kUri</title>
+<indexterm><primary>E2kUri</primary></indexterm><programlisting>typedef struct {
+	char  *protocol;
+	char  *user;
+	char  *domain;
+	char  *authmech;
+	char  *passwd;
+	char  *host;
+	int    port;
+	char  *path;
+	GData *params;
+	char  *query;
+	char  *fragment;
+} E2kUri;
+</programlisting>
+<para>
+A URI.
+</para><variablelist role="struct">
+<varlistentry>
+<term><link linkend="char">char</link>&nbsp;*<structfield>protocol</structfield>;</term>
+<listitem><simpara>the URI protocol
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="char">char</link>&nbsp;*<structfield>user</structfield>;</term>
+<listitem><simpara>the username to authenticate with
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="char">char</link>&nbsp;*<structfield>domain</structfield>;</term>
+<listitem><simpara>the Windows NT domain of <parameter>user</parameter>
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="char">char</link>&nbsp;*<structfield>authmech</structfield>;</term>
+<listitem><simpara>the HTTP authentication mechanism to use
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="char">char</link>&nbsp;*<structfield>passwd</structfield>;</term>
+<listitem><simpara><parameter>user</parameter>'s password
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="char">char</link>&nbsp;*<structfield>host</structfield>;</term>
+<listitem><simpara>the host to connect to
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="int">int</link>&nbsp;<structfield>port</structfield>;</term>
+<listitem><simpara>the port to connect to
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="char">char</link>&nbsp;*<structfield>path</structfield>;</term>
+<listitem><simpara>the path on <parameter>host</parameter>
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="GData">GData</link>&nbsp;*<structfield>params</structfield>;</term>
+<listitem><simpara>additional parameters
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="char">char</link>&nbsp;*<structfield>query</structfield>;</term>
+<listitem><simpara>query string
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="char">char</link>&nbsp;*<structfield>fragment</structfield>;</term>
+<listitem><simpara>URI fragment
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-uri-new"/>e2k_uri_new ()</title>
+<indexterm><primary>e2k_uri_new</primary></indexterm><programlisting><link linkend="E2kUri">E2kUri</link>*     e2k_uri_new                     (const <link linkend="char">char</link> *uri_string);</programlisting>
+<para>
+Parses <parameter>uri_string</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>uri_string</parameter>&nbsp;:</term>
+<listitem><simpara> the URI
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> a parsed <literal>E2kUri</literal>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-uri-free"/>e2k_uri_free ()</title>
+<indexterm><primary>e2k_uri_free</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_uri_free                    (<link linkend="E2kUri">E2kUri</link> *uri);</programlisting>
+<para>
+Frees <parameter>uri</parameter></para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>uri</parameter>&nbsp;:</term>
+<listitem><simpara> an <literal>E2kUri</literal>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-uri-get-param"/>e2k_uri_get_param ()</title>
+<indexterm><primary>e2k_uri_get_param</primary></indexterm><programlisting>const <link linkend="char">char</link>* e2k_uri_get_param               (<link linkend="E2kUri">E2kUri</link> *uri,
+                                             const <link linkend="char">char</link> *name);</programlisting>
+<para>
+Fetches a parameter from <parameter>uri</parameter></para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>uri</parameter>&nbsp;:</term>
+<listitem><simpara> an <literal>E2kUri</literal>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>name</parameter>&nbsp;:</term>
+<listitem><simpara> name of the parameter
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the value of <parameter>name</parameter>, or <literal>NULL</literal> if it is not set
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-uri-decode"/>e2k_uri_decode ()</title>
+<indexterm><primary>e2k_uri_decode</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_uri_decode                  (<link linkend="char">char</link> *part);</programlisting>
+<para>
+Undoes URI-escaping in <parameter>part</parameter> in-place.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>part</parameter>&nbsp;:</term>
+<listitem><simpara> a piece of a URI
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-uri-encode"/>e2k_uri_encode ()</title>
+<indexterm><primary>e2k_uri_encode</primary></indexterm><programlisting><link linkend="char">char</link>*       e2k_uri_encode                  (const <link linkend="char">char</link> *in,
+                                             <link linkend="gboolean">gboolean</link> wss_encode,
+                                             const <link linkend="char">char</link> *extra_enc_chars);</programlisting>
+<para>
+Encodes URI-unsafe characters as in <link linkend="e2k-uri-append-encoded"><function>e2k_uri_append_encoded()</function></link></para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>in</parameter>&nbsp;:</term>
+<listitem><simpara> data to encode
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>wss_encode</parameter>&nbsp;:</term>
+<listitem><simpara> whether or not to use the special Web Storage System
+encoding rules
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>extra_enc_chars</parameter>&nbsp;:</term>
+<listitem><simpara> additional characters beyond the normal URI-reserved
+characters to encode when appending to <parameter>str</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the encoded string
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-uri-append-encoded"/>e2k_uri_append_encoded ()</title>
+<indexterm><primary>e2k_uri_append_encoded</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_uri_append_encoded          (<link linkend="GString">GString</link> *str,
+                                             const <link linkend="char">char</link> *in,
+                                             <link linkend="gboolean">gboolean</link> wss_encode,
+                                             const <link linkend="char">char</link> *extra_enc_chars);</programlisting>
+<para>
+Appends <parameter>in</parameter> to <parameter>str</parameter>, encoding URI-unsafe characters as needed
+(optionally including some Exchange-specific encodings).
+</para>
+<para>
+When appending a path, you must append each segment separately;
+<link linkend="e2k-uri-append-encoded"><function>e2k_uri_append_encoded()</function></link> will encode any "/"s passed in.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>str</parameter>&nbsp;:</term>
+<listitem><simpara> a <literal>GString</literal> containing part of a URI
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>in</parameter>&nbsp;:</term>
+<listitem><simpara> data to append to <parameter>str</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>wss_encode</parameter>&nbsp;:</term>
+<listitem><simpara> whether or not to use the special Web Storage System
+encoding rules
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>extra_enc_chars</parameter>&nbsp;:</term>
+<listitem><simpara> additional characters beyond the normal URI-reserved
+characters to encode when appending to <parameter>str</parameter>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-uri-path"/>e2k_uri_path ()</title>
+<indexterm><primary>e2k_uri_path</primary></indexterm><programlisting>const <link linkend="char">char</link>* e2k_uri_path                    (const <link linkend="char">char</link> *uri_string);</programlisting>
+<para>
+Returns the path component of <parameter>uri_string</parameter>, including the initial
+"/". (The return value is actually a pointer into the passed-in
+string, meaning this will only really work if the URI has no
+query/fragment/etc.)</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>uri_string</parameter>&nbsp;:</term>
+<listitem><simpara> a well-formed absolute URI
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the path component of <parameter>uri_string</parameter>.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-uri-concat"/>e2k_uri_concat ()</title>
+<indexterm><primary>e2k_uri_concat</primary></indexterm><programlisting><link linkend="char">char</link>*       e2k_uri_concat                  (const <link linkend="char">char</link> *uri_prefix,
+                                             const <link linkend="char">char</link> *tail);</programlisting>
+<para>
+Constructs a new URI consisting of the concatenation of
+<parameter>uri_prefix</parameter> and <parameter>tail</parameter>. If <parameter>uri_prefix</parameter> does not end with a "/",
+one will be inserted between <parameter>uri_prefix</parameter> and <parameter>tail</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>uri_prefix</parameter>&nbsp;:</term>
+<listitem><simpara> an absolute URI
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>tail</parameter>&nbsp;:</term>
+<listitem><simpara> a relative path
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new URI
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-uri-relative"/>e2k_uri_relative ()</title>
+<indexterm><primary>e2k_uri_relative</primary></indexterm><programlisting>const <link linkend="char">char</link>* e2k_uri_relative                (const <link linkend="char">char</link> *uri_prefix,
+                                             const <link linkend="char">char</link> *uri);</programlisting>
+<para>
+Returns a URI describing <parameter>uri</parameter>'s relation to <parameter>uri_prefix</parameter>; either a
+relative URI consisting of the subpath of <parameter>uri</parameter> underneath
+<parameter>uri_prefix</parameter>, or all of <parameter>uri</parameter> if it is not a sub-uri of <parameter>uri_prefix</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>uri_prefix</parameter>&nbsp;:</term>
+<listitem><simpara> an absolute URI
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>uri</parameter>&nbsp;:</term>
+<listitem><simpara> another URI, presumably a child of <parameter>uri_prefix</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the relative URI
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+
+
+
+</refentry>

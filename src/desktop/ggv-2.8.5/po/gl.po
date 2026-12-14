@@ -1,0 +1,772 @@
+# Galician translation of ggv.
+# Copyright (C) 1999-2001 Jesus Bravo Alvarez
+# Jesus Bravo Alvarez <jba@pobox.com>, 1999-2001.
+#
+# Proxecto Trasno - Adaptación do software libre á lingua galega:  Se desexas
+# colaborar connosco, podes atopar máis información en http://www.trasno.net
+#
+# First Version: 1999-09-06 10:51+0200
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ggv\n"
+"POT-Creation-Date: 2001-08-19 03:30+0200\n"
+"PO-Revision-Date: 2001-08-19 03:38+0200\n"
+"Last-Translator: Jesus Bravo Alvarez <jba@pobox.com>\n"
+"Language-Team: Galician <trasno@ceu.fi.udc.es>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:1 src/main.c:1132
+msgid "Move to next page"
+msgstr "Ir para a páxina seguinte"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:2 src/main.c:1130
+msgid "Move to previous page"
+msgstr "Ir para a páxina anterior"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:3
+msgid "Override Orientation"
+msgstr "Ignorar a orientación"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:4 src/main.c:766
+msgid "_Landscape"
+msgstr "_Horizontal"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:5
+msgid "_Media"
+msgstr "_Medio"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:6
+msgid "_Next page"
+msgstr "Páxina _seguinte"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:7
+msgid "_Orientation"
+msgstr "_Orientación"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:8
+msgid "_Override Media"
+msgstr "_Ignorar o tipo do medio"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:9 src/main.c:765
+msgid "_Portrait"
+msgstr "_Vertical"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:10
+msgid "_Previous page"
+msgstr "Páxina _anterior"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:11 src/main.c:768
+msgid "_Seascape"
+msgstr "Horizontal _invertida"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:12
+msgid "_Upside down"
+msgstr "In_vertida"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:13
+msgid "_View"
+msgstr "_Vista"
+
+#: bonobo/ggv-postscript-view.c:1012
+msgid "Display"
+msgstr "Visualización"
+
+#: bonobo/ggv-postscript-view.c:1094
+msgid "Default orientation"
+msgstr "Orientación por omisión"
+
+#: bonobo/ggv-postscript-view.c:1098
+msgid "Default media"
+msgstr "Tipo de medio por omisión"
+
+#. override orientation media
+#: bonobo/ggv-postscript-view.c:1102 src/main.c:1760
+msgid "Override document orientation"
+msgstr "Ignorar a orientación do documento"
+
+#: bonobo/ggv-postscript-view.c:1106
+msgid "Override document media"
+msgstr "Ignorar o tipo de medio do documento"
+
+#: bonobo/ggv-postscript-view.c:1110
+msgid "Respect EOF comment"
+msgstr "Respectar os comentarios EOF"
+
+#: bonobo/ggv-postscript-view.c:1114
+msgid "Watch displayed file for changes"
+msgstr "Controlar as modificacións do ficheiro visualizado"
+
+#. antialiasing
+#: bonobo/ggv-postscript-view.c:1118 src/main.c:1773
+msgid "Antialiasing"
+msgstr "Antialias"
+
+#: bonobo/main.c:92
+msgid "I could not initialize Bonobo"
+msgstr "Non foi posible inicializar Bonobo"
+
+#: bonobo/GNOME_GGV.oaf.in.h:1
+msgid "GGV Embeddable PostScript Document"
+msgstr "Documento PostScript Embebible GGV"
+
+#: bonobo/GNOME_GGV.oaf.in.h:2
+msgid "GGV PostScript Document Control"
+msgstr "Control de Documento PostScript GGV"
+
+#: bonobo/GNOME_GGV.oaf.in.h:3
+msgid "GGV PostScript View"
+msgstr "Vista de PostScript GGV"
+
+#: bonobo/GNOME_GGV.oaf.in.h:4
+msgid "GGV PostScript viewer factory"
+msgstr "Fábrica de visualizador de PostScript GGV"
+
+#: src/main.c:80
+msgid "Other"
+msgstr "Outro"
+
+#: src/main.c:358
+msgid "At end"
+msgstr "Ao final"
+
+#: src/main.c:361
+msgid "Unspecified"
+msgstr "Sen especificar"
+
+#: src/ggvutils.c:45 src/main.c:364
+msgid "Portrait"
+msgstr "Vertical"
+
+#: src/ggvutils.c:46 src/main.c:367
+msgid "Landscape"
+msgstr "Horizontal"
+
+#: src/main.c:370
+msgid "Unknown"
+msgstr "Descoñecido"
+
+#: src/main.c:375
+msgid "Encapsulated Postscript"
+msgstr "Postscript encapsulado"
+
+#: src/main.c:377
+msgid "Structured Postscript"
+msgstr "Postscript estructurado"
+
+#: src/main.c:379
+msgid "Unstructured Postscript"
+msgstr "Postscript desestructurado"
+
+#: src/main.c:385
+#, c-format
+msgid ""
+"Filename: %s %s. Magnification %3d%%. Document Orientation: %s. Override "
+"Media: %s"
+msgstr ""
+"Ficheiro: %s %s. Amplicación %3d%%. Orientación do documento: %s. Ignorar "
+"Medio: %s"
+
+#: src/main.c:392
+msgid "Yes"
+msgstr "Si"
+
+#: src/main.c:392
+msgid "No"
+msgstr "Non"
+
+#. set up message window
+#: src/main.c:421
+#, c-format
+msgid "gs warnings for %s"
+msgstr "avisos do gs para %s"
+
+#: src/main.c:428
+#, c-format
+msgid "Opening %s..."
+msgstr "Abrindo %s..."
+
+#. All errors while loading are reported in the status window
+#. * so just show a short hint in the status line
+#: src/main.c:464
+#, c-format
+msgid "Unable to load %s."
+msgstr "Non foi posible cargar %s."
+
+#: src/main.c:579
+#, c-format
+msgid "Successfully loaded %s."
+msgstr "%s cargado correctamente."
+
+#: src/main.c:612
+#, c-format
+msgid "Successfully saved marked pages to file %s."
+msgstr "Gardadas correctamente as páxinas marcadas no ficheiro %s."
+
+#: src/main.c:615
+#, c-format
+msgid "Unable to create %s."
+msgstr "Non foi posible crear %s."
+
+#: src/main.c:677 src/main.c:907
+msgid "_Next Page"
+msgstr "Páxina _seguinte"
+
+#: src/main.c:680 src/main.c:909
+msgid "_Previous Page"
+msgstr "Páxina _anterior"
+
+#: src/main.c:683 src/main.c:911
+msgid "_First Page"
+msgstr "_Primeira páxina"
+
+#: src/main.c:686 src/main.c:913
+msgid "_Last Page"
+msgstr "Ú_ltima páxina"
+
+#: src/main.c:689
+msgid "Zoom _In"
+msgstr "A_chegar"
+
+#: src/main.c:692
+msgid "Zoom _Out"
+msgstr "A_fastar"
+
+#: src/main.c:695 src/main.c:915
+msgid "_Recenter Page"
+msgstr "_Recentrar a páxina"
+
+#: src/main.c:699 src/main.c:918
+msgid "Toggle _current page"
+msgstr "Trocar a marca da páxina a_ctual"
+
+#: src/main.c:701 src/main.c:920
+msgid "Toggle _all pages"
+msgstr "Trocar as marcas de _tódalas páxinas"
+
+#: src/main.c:703
+msgid "Toggle o_dd pages"
+msgstr "Trocar as marcas das páxinas _impares"
+
+#: src/main.c:705 src/main.c:924
+msgid "Toggle _even pages"
+msgstr "Trocar as marcas das páxinas _pares"
+
+#: src/main.c:707 src/main.c:926
+msgid "_Unmark all pages"
+msgstr "_Desmarcar tódalas páxinas"
+
+#: src/main.c:711 src/main.c:867
+msgid "Show _Menus"
+msgstr "Mostrar os _menús"
+
+#: src/main.c:714 src/main.c:870
+msgid "Show _Side Panel"
+msgstr "Mostrar o panel _lateral"
+
+#: src/main.c:717 src/main.c:873
+msgid "Show _Toolbar"
+msgstr "Mostrar a barra de _ferramentas"
+
+#: src/main.c:765
+msgid "Portrait orientation"
+msgstr "Orientación vertical"
+
+#: src/main.c:766
+msgid "Landscape orientation"
+msgstr "Orientación horizontal"
+
+#: src/main.c:767
+msgid "_Upside Down"
+msgstr "In_vertida"
+
+#: src/main.c:767
+msgid "Upside down orientation"
+msgstr "Orientación invertida"
+
+#: src/main.c:768
+msgid "Seascape orientation"
+msgstr "Orientación horizontal invertida"
+
+#: src/main.c:773
+msgid "_Override Document Orientation"
+msgstr "_Ignorar a orientación do documento"
+
+#: src/main.c:773
+msgid "Override the orientation of the document."
+msgstr "Ignorar a orientación do documento."
+
+#: src/main.c:849
+msgid "_Override Document Size"
+msgstr "Ignorar o _tamaño do documento"
+
+#: src/main.c:849
+msgid "Override the size of page to use."
+msgstr "Ignorar o tamaño do papel usado."
+
+#: src/main.c:858
+msgid "Zoom to _Fit"
+msgstr "Escalar ata _encaixar"
+
+#: src/main.c:858
+msgid "Zoom document to fit in visible area"
+msgstr "Escalar o documento ata que encaixa na área visible"
+
+#: src/main.c:867
+msgid "Toggle menu visibility"
+msgstr "Trocar a visibilidade do menú"
+
+#: src/main.c:870
+msgid "Toggle side panel visibility"
+msgstr "Trocar a visibilidade do panel lateral"
+
+#: src/main.c:873
+msgid "Toggle toolbar visibility"
+msgstr "Trocar a visibilidade da barra de ferramentas"
+
+#: src/main.c:880
+msgid "_New Window"
+msgstr "_Nova fiestra"
+
+#: src/main.c:880
+msgid "Open a new window"
+msgstr "Abrir unha nova fiestra"
+
+#: src/main.c:883
+msgid "_Open..."
+msgstr "_Abrir..."
+
+#: src/main.c:883 src/main.c:1123
+msgid "Load a postscript document"
+msgstr "Cargar un documento postscript"
+
+#: src/main.c:886
+msgid "_Reload"
+msgstr "Cargar de _novo"
+
+#: src/main.c:886 src/main.c:1125
+msgid "Reload current document from disk"
+msgstr "Cargar novamente do disco documento actual"
+
+#: src/main.c:890
+msgid "_Print"
+msgstr "_Imprimir"
+
+#: src/main.c:890
+msgid "Print the document"
+msgstr "Imprimir o documento"
+
+#: src/main.c:892
+msgid "Prin_t marked pages"
+msgstr "Imprimir as páxinas _marcadas"
+
+#: src/main.c:892 src/main.c:1144
+msgid "Print marked pages"
+msgstr "Imprimir as páxinas marcadas"
+
+#: src/main.c:894
+msgid "Save _marked pages..."
+msgstr "Gardar as páxinas marcadas..."
+
+#: src/main.c:894 src/main.c:1145
+msgid "Save marked pages to a new file"
+msgstr "Gardar as páxinas marcadas nun novo ficheiro"
+
+#: src/main.c:897
+msgid "_Close"
+msgstr "_Pechar"
+
+#: src/main.c:897
+msgid "Close this window"
+msgstr "Pechar esta fiestra"
+
+#: src/main.c:900
+msgid "E_xit"
+msgstr "_Saír"
+
+#: src/main.c:900
+msgid "Exit GGv"
+msgstr "Saír do GGv"
+
+#: src/main.c:907
+msgid "Show next page"
+msgstr "Amosar a páxina seguinte"
+
+#: src/main.c:909
+msgid "Show previous page"
+msgstr "Amosar a páxina anterior"
+
+#: src/main.c:911
+msgid "Show first page"
+msgstr "Amosar a primeira páxina"
+
+#: src/main.c:913
+msgid "Show last page"
+msgstr "Amosar a derradeira páxina"
+
+#: src/main.c:915
+msgid "Center page"
+msgstr "Centrar a páxina"
+
+#: src/main.c:922
+msgid "Toggle _odd pages"
+msgstr "Trocar as marcas das páxinas _impares"
+
+#: src/main.c:929
+msgid "Antia_liasing"
+msgstr "Antia_lias"
+
+#: src/main.c:929
+msgid "Toggle antialiasing"
+msgstr "Trocar antialias"
+
+#: src/main.c:931
+msgid "_Watch File"
+msgstr "_Controlar ficheiro"
+
+#: src/main.c:931
+msgid "Updates display if file changes."
+msgstr "Actualiza o contido se o ficheiro se modifica."
+
+#: src/main.c:933
+msgid "Orien_tation"
+msgstr "_Orientación"
+
+#: src/main.c:935
+msgid "_Zoom"
+msgstr "_Escala"
+
+#: src/main.c:937
+msgid "Page _Size"
+msgstr "Tamaño da _páxina"
+
+#: src/main.c:950
+msgid "_Document"
+msgstr "_Documento"
+
+#: src/main.c:1121
+msgid "New"
+msgstr "Nova"
+
+#: src/main.c:1121
+msgid "Create a new window"
+msgstr "Crear unha nova fiestra"
+
+#: src/main.c:1123
+msgid "Open"
+msgstr "Abrir"
+
+#: src/main.c:1125
+msgid "Reload"
+msgstr "Cargar de novo"
+
+#: src/main.c:1130
+msgid "Previous page"
+msgstr "Páxina anterior"
+
+#: src/main.c:1132
+msgid "Next page"
+msgstr "Páxina seguinte"
+
+#: src/main.c:1137
+msgid "Zoom out"
+msgstr "Afastar"
+
+#: src/main.c:1139
+msgid "Zoom in"
+msgstr "Achegar"
+
+#: src/main.c:1144
+msgid "Print marked"
+msgstr "Imprimir páxinas marcadas"
+
+#: src/main.c:1145
+msgid "Save marked"
+msgstr "Gardar as páxinas marcadas"
+
+#: src/main.c:1149
+msgid "Preferences"
+msgstr "Preferencias"
+
+#: src/main.c:1149
+msgid "Configure the application"
+msgstr "Configurar a aplicación"
+
+#: src/main.c:1232
+msgid "Toggle all pages"
+msgstr "Trocar as marcas de tódalas páxinas"
+
+#: src/main.c:1233
+msgid "Toggle odd pages"
+msgstr "Trocar as marcas das páxinas impares"
+
+#: src/main.c:1234
+msgid "Toggle even pages"
+msgstr "Trocar as marcas das páxinas pares"
+
+#: src/main.c:1235
+msgid "Unmark all pages"
+msgstr "Desmarcar tódalas páxinas"
+
+#: src/main.c:1592
+msgid "GGV Preferences"
+msgstr "Preferencias do GGV"
+
+#. zoom choice menu
+#: src/main.c:1598
+msgid "Default Zoom"
+msgstr "Escala por omisión"
+
+#. units choice menu
+#: src/main.c:1648
+msgid "Coordinate units"
+msgstr "Unidades coordinadas"
+
+#. media choice menu
+#: src/main.c:1683
+msgid "Fallback media size"
+msgstr "Tamaño de páxina por omisión"
+
+#. override media size
+#: src/main.c:1714
+msgid "Override media size"
+msgstr "Ignorar o tipo do medio"
+
+#. orientation choice menu
+#: src/main.c:1727
+msgid "Fallback media orientation"
+msgstr "Orientación da páxina por omisión"
+
+#. respect EOF
+#: src/main.c:1787
+msgid "Respect EOF comments"
+msgstr "Respectar os comentarios EOF"
+
+#. watch file
+#: src/main.c:1800
+msgid "Watch file"
+msgstr "Controlar ficheiro"
+
+#. show previously visible part
+#: src/main.c:1813
+msgid "Outline last visible part when scrolling"
+msgstr "Debuxar a última parte visible ao desprazarse"
+
+#: src/main.c:1825
+msgid "Document"
+msgstr "Documento"
+
+#. show toolbar
+#: src/main.c:1834
+msgid "Show side panel by default"
+msgstr "Mostrar o panel lateral por omisión"
+
+#. show menubar
+#: src/main.c:1845
+msgid "Show menubar by default"
+msgstr "Mostrar a barra de menú por omisión"
+
+#. show toolbar
+#: src/main.c:1856
+msgid "Show toolbar by default"
+msgstr "Mostrar a barra de ferramentas por omisión"
+
+#. save geometry
+#: src/main.c:1868
+msgid "Save geometry"
+msgstr "Gardar a xeometría"
+
+#. auto jump to beginning of page
+#: src/main.c:1879
+msgid "Jump to beginning of page when using keyboard"
+msgstr "Ir para o inicio da páxina ao usar o teclado"
+
+#: src/main.c:1891
+msgid "Layout"
+msgstr "Disposición"
+
+#. interpreter
+#: src/main.c:1900
+msgid "Interpreter"
+msgstr "Intérprete"
+
+#. scan PDF command
+#: src/main.c:1922
+msgid "Scan PDF"
+msgstr "Examinar PDF"
+
+#. unzip command: gzip
+#: src/main.c:1945
+msgid "Gzip"
+msgstr "Gzip"
+
+#. unzip command: bzip2
+#: src/main.c:1968
+msgid "Bzip2"
+msgstr "Bzip2"
+
+#: src/main.c:1990
+msgid "Ghostscript"
+msgstr "Ghostscript"
+
+#. print command
+#: src/main.c:1999
+msgid "Print command"
+msgstr "Comando de impresión"
+
+#: src/main.c:2020
+msgid "Printing"
+msgstr "Imprimir"
+
+#: src/main.c:2227
+msgid "Specifies the geometry for the main window"
+msgstr "Especificar a xeometría da fiestra principal"
+
+#: src/main.c:2227
+msgid "GEOMETRY"
+msgstr "XEOMETRÍA"
+
+#: src/main.c:2230
+msgid "Do not use sidebar and toolbar (deprecated)"
+msgstr "Non usar a barra lateral e a de ferramentas (obsoleto)"
+
+#: src/main.c:2230
+msgid "SPARTAN"
+msgstr "SIMPLE"
+
+#: src/main.c:2233
+msgid "Do not use sidebar"
+msgstr "Non usar a barra lateral"
+
+#: src/main.c:2233
+msgid "NOSIDEBAR"
+msgstr "SENBARRALATERAL"
+
+#: src/main.c:2236
+msgid "Do not use a menu bar"
+msgstr "Non usar a barra de menú"
+
+#: src/main.c:2236
+msgid "NOMENUBAR"
+msgstr "SENBARRAMENÚ"
+
+#: src/main.c:2239
+msgid "Do not use a tool bar"
+msgstr "Non usar a barra de ferramentas"
+
+#: src/main.c:2239
+msgid "NOTOOLBAR"
+msgstr "SENBARRAFERR"
+
+#: src/main.c:2242
+msgid "Use the whole screen for the main window"
+msgstr "Usar a pantalla completa para a fiestra principal"
+
+#: src/main.c:2242
+msgid "FULLSCREEN"
+msgstr "PANTALLACOMPLETA"
+
+#: src/callbacks.c:34
+#, c-format
+msgid "%s is not a regular file."
+msgstr "%s non é un ficheiro regular."
+
+#: src/callbacks.c:38
+#, c-format
+msgid "%s does not exist."
+msgstr "%s non existe."
+
+#: src/callbacks.c:176
+msgid "Gnome Ghostview"
+msgstr "Ghostview de Gnome"
+
+#: src/callbacks.c:179
+msgid ""
+"PostScript(TM) document viewer.\n"
+"Based on Tim Theisen's excellent Ghostview application."
+msgstr ""
+"Visualizador de documentos PostScript(TM).\n"
+"Baseado na excelente aplicación de Tim Theisen Ghostview."
+
+#: src/callbacks.c:668
+msgid "GGv: Open File"
+msgstr "GGv: Abrir ficheiro"
+
+#: src/callbacks.c:732
+msgid ""
+"There are no marked pages.\n"
+"Do you want to print the entire document?"
+msgstr ""
+"Non hai ningunha páxina marcada.\n"
+"¿Quere imprimir o documento completo?"
+
+#: src/callbacks.c:860
+msgid "There are no marked pages."
+msgstr "Non hai páxinas marcadas."
+
+#: src/callbacks.c:865
+msgid "GGv: Save marked pages"
+msgstr "GGv: Gardar as páxinas marcadas"
+
+#: src/callbacks.c:1133 src/gsmessage.c:49
+msgid "Couldn't find the GGv manual!"
+msgstr "¡Non se atopou o manual do GGv!"
+
+#: src/ggvutils.c:47
+msgid "Upside Down"
+msgstr "In_vertida"
+
+#: src/ggvutils.c:48
+msgid "Seascape"
+msgstr "Horizontal _invertida"
+
+#: src/ggvutils.c:53
+msgid "inch"
+msgstr "polgada"
+
+#: src/ggvutils.c:54
+msgid "mm"
+msgstr "mm"
+
+#: src/ggvutils.c:55
+msgid "cm"
+msgstr "cm"
+
+#: src/ggvutils.c:56
+msgid "point"
+msgstr "punto"
+
+#: src/gtkgs.c:946
+msgid "Broken pipe."
+msgstr "Canalización rota."
+
+#. report error
+#: src/gtkgs.c:1200
+#, c-format
+msgid "Error while decompressing file %s:\n"
+msgstr "Erro ao descomprimir o ficheiro %s:\n"
+
+#: src/gtkgs.c:1262
+#, c-format
+msgid "Error while scanning pdf file %s:\n"
+msgstr "Erro ao examinar o ficheiro pdf %s:\n"
+
+#: src/gtkgs.c:1533
+#, c-format
+msgid "Cannot open file %s\n"
+msgstr "Non se pode abrir o ficheiro %s\n"
+
+#: src/gtkgs.c:1555
+#, c-format
+msgid "Error while scanning file %s\n"
+msgstr "Erro ao examinar o ficheiro %s\n"
+
+#: ggv.desktop.in.h:1
+msgid "A Ghostscript frontend to visualize PostScript files"
+msgstr "Interfaz de GNOME para o Ghostscript"
+
+#: ggv.desktop.in.h:2
+msgid "GNOME Ghostview"
+msgstr "Visualizador de ficheiros Postscript"

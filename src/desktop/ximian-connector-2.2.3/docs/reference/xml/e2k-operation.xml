@@ -1,0 +1,123 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="ximian-connector-E2kOperation">
+<refmeta>
+<refentrytitle>E2kOperation</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>XIMIAN-CONNECTOR Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>E2kOperation</refname><refpurpose>Cancellable operation support</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+struct      <link linkend="E2kOperation">E2kOperation</link>;
+<link linkend="void">void</link>        <link linkend="e2k-operation-init">e2k_operation_init</link>              (<link linkend="E2kOperation">E2kOperation</link> *op);
+<link linkend="void">void</link>        <link linkend="e2k-operation-cancel">e2k_operation_cancel</link>            (<link linkend="E2kOperation">E2kOperation</link> *op);
+<link linkend="gboolean">gboolean</link>    <link linkend="e2k-operation-is-cancelled">e2k_operation_is_cancelled</link>      (<link linkend="E2kOperation">E2kOperation</link> *op);
+<link linkend="void">void</link>        <link linkend="e2k-operation-free">e2k_operation_free</link>              (<link linkend="E2kOperation">E2kOperation</link> *op);
+</synopsis>
+</refsynopsisdiv>
+
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+<link linkend="E2kOperation"><type>E2kOperation</type></link> represents a handle which can be used to cancel a
+pending operation (where the operation may be composed of several
+cancellable steps).
+</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="E2kOperation"/>struct E2kOperation</title>
+<indexterm><primary>E2kOperation</primary></indexterm><programlisting>struct E2kOperation {
+};
+</programlisting>
+<para>
+An opaque structure representing the operation
+</para></refsect2>
+<refsect2>
+<title><anchor id="e2k-operation-init"/>e2k_operation_init ()</title>
+<indexterm><primary>e2k_operation_init</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_operation_init              (<link linkend="E2kOperation">E2kOperation</link> *op);</programlisting>
+<para>
+This initializes the <link linkend="E2kOperation"><type>E2kOperation</type></link> pointed to by <parameter>op</parameter>.
+This should be called before passing <parameter>op</parameter> to a cancellable function.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kOperation"><type>E2kOperation</type></link>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-operation-cancel"/>e2k_operation_cancel ()</title>
+<indexterm><primary>e2k_operation_cancel</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_operation_cancel            (<link linkend="E2kOperation">E2kOperation</link> *op);</programlisting>
+<para>
+This cancels <parameter>op</parameter>, invoking its cancellation callback. If <parameter>op</parameter> is not
+an active operation, or has already been cancelled, this has no
+effect.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kOperation"><type>E2kOperation</type></link>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-operation-is-cancelled"/>e2k_operation_is_cancelled ()</title>
+<indexterm><primary>e2k_operation_is_cancelled</primary></indexterm><programlisting><link linkend="gboolean">gboolean</link>    e2k_operation_is_cancelled      (<link linkend="E2kOperation">E2kOperation</link> *op);</programlisting>
+<para>
+Checks if <parameter>op</parameter> has been cancelled. Should only be called while <parameter>op</parameter>
+is active.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kOperation"><type>E2kOperation</type></link> (or <literal>NULL</literal>)
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> whether or not <parameter>op</parameter> has been cancelled.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-operation-free"/>e2k_operation_free ()</title>
+<indexterm><primary>e2k_operation_free</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_operation_free              (<link linkend="E2kOperation">E2kOperation</link> *op);</programlisting>
+<para>
+This frees <parameter>op</parameter> and removes it from the list of active operations.
+It should be called after the function it was passed to returns.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kOperation"><type>E2kOperation</type></link>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+
+
+<refsect1>
+<title>See Also</title>
+<para>
+<link linkend="E2kContext"><type>E2kContext</type></link>, <link linkend="E2kGlobalCatalog"><type>E2kGlobalCatalog</type></link>
+</para>
+</refsect1>
+
+</refentry>

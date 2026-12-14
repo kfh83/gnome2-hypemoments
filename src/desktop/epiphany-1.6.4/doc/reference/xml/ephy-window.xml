@@ -1,0 +1,380 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="EphyWindow">
+<refmeta>
+<refentrytitle>EphyWindow</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>EPIPHANY Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>EphyWindow</refname><refpurpose>Represents an Epiphany window.</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+            <link linkend="EphyWindow-struct">EphyWindow</link>;
+<link linkend="EphyWindow">EphyWindow</link>* <link linkend="ephy-window-new">ephy_window_new</link>                 (void);
+<link linkend="EphyWindow">EphyWindow</link>* <link linkend="ephy-window-new-with-chrome">ephy_window_new_with_chrome</link>     (<link linkend="EphyEmbedChrome">EphyEmbedChrome</link> chrome);
+<link linkend="GtkWidget">GtkWidget</link>*  <link linkend="ephy-window-get-notebook">ephy_window_get_notebook</link>        (<link linkend="EphyWindow">EphyWindow</link> *window);
+<link linkend="void">void</link>        <link linkend="ephy-window-add-tab">ephy_window_add_tab</link>             (<link linkend="EphyWindow">EphyWindow</link> *window,
+                                             <link linkend="EphyTab">EphyTab</link> *tab,
+                                             <link linkend="gint">gint</link> position,
+                                             <link linkend="gboolean">gboolean</link> jump_to);
+<link linkend="void">void</link>        <link linkend="ephy-window-remove-tab">ephy_window_remove_tab</link>          (<link linkend="EphyWindow">EphyWindow</link> *window,
+                                             <link linkend="EphyTab">EphyTab</link> *tab);
+<link linkend="void">void</link>        <link linkend="ephy-window-jump-to-tab">ephy_window_jump_to_tab</link>         (<link linkend="EphyWindow">EphyWindow</link> *window,
+                                             <link linkend="EphyTab">EphyTab</link> *tab);
+<link linkend="GList">GList</link>*      <link linkend="ephy-window-get-tabs">ephy_window_get_tabs</link>            (<link linkend="EphyWindow">EphyWindow</link> *window);
+<link linkend="EphyTab">EphyTab</link>*    <link linkend="ephy-window-get-active-tab">ephy_window_get_active_tab</link>      (<link linkend="EphyWindow">EphyWindow</link> *window);
+<link linkend="EphyEmbed">EphyEmbed</link>*  <link linkend="ephy-window-get-active-embed">ephy_window_get_active_embed</link>    (<link linkend="EphyWindow">EphyWindow</link> *window);
+<link linkend="GtkWidget">GtkWidget</link>*  <link linkend="ephy-window-get-toolbar">ephy_window_get_toolbar</link>         (<link linkend="EphyWindow">EphyWindow</link> *window);
+<link linkend="GtkWidget">GtkWidget</link>*  <link linkend="ephy-window-get-statusbar">ephy_window_get_statusbar</link>       (<link linkend="EphyWindow">EphyWindow</link> *window);
+<link linkend="void">void</link>        <link linkend="ephy-window-find">ephy_window_find</link>                (<link linkend="EphyWindow">EphyWindow</link> *window);
+<link linkend="void">void</link>        <link linkend="ephy-window-set-print-preview">ephy_window_set_print_preview</link>   (<link linkend="EphyWindow">EphyWindow</link> *window,
+                                             <link linkend="gboolean">gboolean</link> enabled);
+<link linkend="void">void</link>        <link linkend="ephy-window-set-zoom">ephy_window_set_zoom</link>            (<link linkend="EphyWindow">EphyWindow</link> *window,
+                                             <link linkend="float">float</link> zoom);
+<link linkend="void">void</link>        <link linkend="ephy-window-activate-location">ephy_window_activate_location</link>   (<link linkend="EphyWindow">EphyWindow</link> *window);
+<link linkend="void">void</link>        <link linkend="ephy-window-load-url">ephy_window_load_url</link>            (<link linkend="EphyWindow">EphyWindow</link> *window,
+                                             const <link linkend="char">char</link> *url);
+
+</synopsis>
+</refsynopsisdiv>
+
+<refsect1>
+<title>Object Hierarchy</title>
+<synopsis>
+
+  <link linkend="GObject">GObject</link>
+   +----<link linkend="GtkObject">GtkObject</link>
+         +----<link linkend="GtkWidget">GtkWidget</link>
+               +----<link linkend="GtkContainer">GtkContainer</link>
+                     +----<link linkend="GtkBin">GtkBin</link>
+                           +----<link linkend="GtkWindow">GtkWindow</link>
+                                 +----EphyWindow
+</synopsis>
+
+</refsect1>
+
+
+
+<refsect1>
+<title>Implemented Interfaces</title>
+<para>
+EphyWindow implements
+ <link linkend="AtkImplementorIface">AtkImplementorIface</link> and  <link linkend="EphyLink">EphyLink</link>.</para>
+
+</refsect1>
+
+
+<refsect1>
+<title>Properties</title>
+<synopsis>
+
+  &quot;<link linkend="EphyWindow--active-tab">active-tab</link>&quot;           <link linkend="EphyTab">EphyTab</link>               : Read / Write
+  &quot;<link linkend="EphyWindow--chrome">chrome</link>&quot;               <link linkend="EphyEmbedChrome">EphyEmbedChrome</link>       : Read / Write / Construct Only
+  &quot;<link linkend="EphyWindow--print-preview-mode">print-preview-mode</link>&quot;   <link linkend="gboolean">gboolean</link>              : Read / Write
+</synopsis>
+</refsect1>
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+An <link linkend="EphyWindow"><type>EphyWindow</type></link> is what the user sees when opening Epiphany. Think of each
+<link linkend="EphyWindow"><type>EphyWindow</type></link> as a giant container which holds many useful items:
+</para>
+<itemizedlist>
+<listitem>A toolbar, available from <link linkend="ephy-window-get-toolbar"><function>ephy_window_get_toolbar()</function></link>.</listitem>
+<listitem>An <link linkend="EphyStatusbar"><type>EphyStatusbar</type></link>, available from
+<link linkend="ephy-window-get-statusbar"><function>ephy_window_get_statusbar()</function></link>.</listitem>
+<listitem>A <link linkend="GtkNotebook"><type>GtkNotebook</type></link> for holding <link linkend="EphyTabs"><type>EphyTabs</type></link>. Use <link linkend="ephy-window-get-notebook"><function>ephy_window_get_notebook()</function></link>,
+<link linkend="ephy-window-get-tabs"><function>ephy_window_get_tabs()</function></link> and <link linkend="ephy-window-get-active-tab"><function>ephy_window_get_active_tab()</function></link> to reach
+them. Manipulate tabs using <link linkend="ephy-window-add-tab"><function>ephy_window_add_tab()</function></link>, <link linkend="ephy-window-remove-tab"><function>ephy_window_remove_tab()</function></link>
+and <link linkend="ephy-window-jump-to-tab"><function>ephy_window_jump_to_tab()</function></link>.</listitem>
+</itemizedlist>
+<para>
+You can also perform simple manipulations of an <link linkend="EphyWindow"><type>EphyWindow</type></link>'s active <link linkend="EphyEmbed"><type>EphyEmbed</type></link>.
+These are restricted to <link linkend="ephy-window-set-zoom"><function>ephy_window_set_zoom()</function></link> and <link linkend="ephy-window-load-url"><function>ephy_window_load_url()</function></link>.
+</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="EphyWindow-struct"/>EphyWindow</title>
+<indexterm><primary>EphyWindow</primary></indexterm><programlisting>typedef struct _EphyWindow EphyWindow;</programlisting>
+<para>
+
+</para></refsect2>
+<refsect2>
+<title><anchor id="ephy-window-new"/>ephy_window_new ()</title>
+<indexterm><primary>ephy_window_new</primary></indexterm><programlisting><link linkend="EphyWindow">EphyWindow</link>* ephy_window_new                 (void);</programlisting>
+<para>
+Equivalent to <link linkend="g-object-new"><function>g_object_new()</function></link> but returns an <link linkend="EphyWindow"><type>EphyWindow</type></link> so you don't have
+to cast it.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> a new <link linkend="EphyWindow"><type>EphyWindow</type></link>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-window-new-with-chrome"/>ephy_window_new_with_chrome ()</title>
+<indexterm><primary>ephy_window_new_with_chrome</primary></indexterm><programlisting><link linkend="EphyWindow">EphyWindow</link>* ephy_window_new_with_chrome     (<link linkend="EphyEmbedChrome">EphyEmbedChrome</link> chrome);</programlisting>
+<para>
+Identical to <link linkend="ephy-window-new"><function>ephy_window_new()</function></link>, but allows you to specify a chrome.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>chrome</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyEmbedChrome"><type>EphyEmbedChrome</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> a new <link linkend="EphyWindow"><type>EphyWindow</type></link>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-window-get-notebook"/>ephy_window_get_notebook ()</title>
+<indexterm><primary>ephy_window_get_notebook</primary></indexterm><programlisting><link linkend="GtkWidget">GtkWidget</link>*  ephy_window_get_notebook        (<link linkend="EphyWindow">EphyWindow</link> *window);</programlisting>
+<para>
+Returns the <link linkend="GtkNotebook"><type>GtkNotebook</type></link> used by this window.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>window</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyWindow"><type>EphyWindow</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the <parameter>window</parameter>'s <link linkend="GtkNotebook"><type>GtkNotebook</type></link>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-window-add-tab"/>ephy_window_add_tab ()</title>
+<indexterm><primary>ephy_window_add_tab</primary></indexterm><programlisting><link linkend="void">void</link>        ephy_window_add_tab             (<link linkend="EphyWindow">EphyWindow</link> *window,
+                                             <link linkend="EphyTab">EphyTab</link> *tab,
+                                             <link linkend="gint">gint</link> position,
+                                             <link linkend="gboolean">gboolean</link> jump_to);</programlisting>
+<para>
+Inserts <parameter>tab</parameter> into <parameter>window</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>window</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyWindow"><type>EphyWindow</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>tab</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyTab"><type>EphyTab</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>position</parameter>&nbsp;:</term>
+<listitem><simpara> the position in <parameter>window</parameter>'s <link linkend="GtkNotebook"><type>GtkNotebook</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>jump_to</parameter>&nbsp;:</term>
+<listitem><simpara> <literal>TRUE</literal> to switch to <parameter>tab</parameter>'s new notebook page after insertion
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-window-remove-tab"/>ephy_window_remove_tab ()</title>
+<indexterm><primary>ephy_window_remove_tab</primary></indexterm><programlisting><link linkend="void">void</link>        ephy_window_remove_tab          (<link linkend="EphyWindow">EphyWindow</link> *window,
+                                             <link linkend="EphyTab">EphyTab</link> *tab);</programlisting>
+<para>
+Removes <parameter>tab</parameter> from <parameter>window</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>window</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyWindow"><type>EphyWindow</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>tab</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyTab"><type>EphyTab</type></link>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-window-jump-to-tab"/>ephy_window_jump_to_tab ()</title>
+<indexterm><primary>ephy_window_jump_to_tab</primary></indexterm><programlisting><link linkend="void">void</link>        ephy_window_jump_to_tab         (<link linkend="EphyWindow">EphyWindow</link> *window,
+                                             <link linkend="EphyTab">EphyTab</link> *tab);</programlisting>
+<para>
+Switches <parameter>window</parameter>'s <link linkend="GtkNotebook"><type>GtkNotebook</type></link> to open <parameter>tab</parameter> as its current page.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>window</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyWindow"><type>EphyWindow</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>tab</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyTab"><type>EphyTab</type></link> inside <parameter>window</parameter>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-window-get-tabs"/>ephy_window_get_tabs ()</title>
+<indexterm><primary>ephy_window_get_tabs</primary></indexterm><programlisting><link linkend="GList">GList</link>*      ephy_window_get_tabs            (<link linkend="EphyWindow">EphyWindow</link> *window);</programlisting>
+<para>
+Returns the list of <link linkend="EphyTab"><type>EphyTab</type></link>:s in the window.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>window</parameter>&nbsp;:</term>
+<listitem><simpara> a <link linkend="EphyWindow"><type>EphyWindow</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> a newly-allocated list of <link linkend="EphyTab"><type>EphyTab</type></link>:s
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-window-get-active-tab"/>ephy_window_get_active_tab ()</title>
+<indexterm><primary>ephy_window_get_active_tab</primary></indexterm><programlisting><link linkend="EphyTab">EphyTab</link>*    ephy_window_get_active_tab      (<link linkend="EphyWindow">EphyWindow</link> *window);</programlisting>
+<para>
+Returns <parameter>window</parameter>'s active <link linkend="EphyTab"><type>EphyTab</type></link>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>window</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyWindow"><type>EphyWindow</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> <parameter>window</parameter>'s active tab
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-window-get-active-embed"/>ephy_window_get_active_embed ()</title>
+<indexterm><primary>ephy_window_get_active_embed</primary></indexterm><programlisting><link linkend="EphyEmbed">EphyEmbed</link>*  ephy_window_get_active_embed    (<link linkend="EphyWindow">EphyWindow</link> *window);</programlisting>
+<para>
+Return <parameter>window</parameter>'s active <link linkend="EphyEmbed"><type>EphyEmbed</type></link>. This is identical to calling
+<link linkend="ephy-window-get-active-tab"><function>ephy_window_get_active_tab()</function></link> followed by <link linkend="ephy-tab-get-embed"><function>ephy_tab_get_embed()</function></link>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>window</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyWindow"><type>EphyWindow</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> <parameter>window</parameter>'s active embed
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-window-get-toolbar"/>ephy_window_get_toolbar ()</title>
+<indexterm><primary>ephy_window_get_toolbar</primary></indexterm><programlisting><link linkend="GtkWidget">GtkWidget</link>*  ephy_window_get_toolbar         (<link linkend="EphyWindow">EphyWindow</link> *window);</programlisting>
+<para>
+Returns this window's toolbar as an <link linkend="EggEditableToolbar"><type>EggEditableToolbar</type></link>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>window</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyWindow"><type>EphyWindow</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> an <link linkend="EggEditableToolbar"><type>EggEditableToolbar</type></link>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-window-get-statusbar"/>ephy_window_get_statusbar ()</title>
+<indexterm><primary>ephy_window_get_statusbar</primary></indexterm><programlisting><link linkend="GtkWidget">GtkWidget</link>*  ephy_window_get_statusbar       (<link linkend="EphyWindow">EphyWindow</link> *window);</programlisting>
+<para>
+Returns this window's statusbar as an <link linkend="EphyStatusbar"><type>EphyStatusbar</type></link>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>window</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyWindow"><type>EphyWindow</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> This window's statusbar
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-window-find"/>ephy_window_find ()</title>
+<indexterm><primary>ephy_window_find</primary></indexterm><programlisting><link linkend="void">void</link>        ephy_window_find                (<link linkend="EphyWindow">EphyWindow</link> *window);</programlisting>
+<para>
+Displays <parameter>window</parameter>'s Find dialog.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>window</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyWindow"><type>EphyWindow</type></link>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-window-set-print-preview"/>ephy_window_set_print_preview ()</title>
+<indexterm><primary>ephy_window_set_print_preview</primary></indexterm><programlisting><link linkend="void">void</link>        ephy_window_set_print_preview   (<link linkend="EphyWindow">EphyWindow</link> *window,
+                                             <link linkend="gboolean">gboolean</link> enabled);</programlisting>
+<para>
+Sets whether the window is in print preview mode.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>window</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyWindow"><type>EphyWindow</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>enabled</parameter>&nbsp;:</term>
+<listitem><simpara> <literal>TRUE</literal> to enable print preview mode
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-window-set-zoom"/>ephy_window_set_zoom ()</title>
+<indexterm><primary>ephy_window_set_zoom</primary></indexterm><programlisting><link linkend="void">void</link>        ephy_window_set_zoom            (<link linkend="EphyWindow">EphyWindow</link> *window,
+                                             <link linkend="float">float</link> zoom);</programlisting>
+<para>
+Sets the zoom on <parameter>window</parameter>'s active <link linkend="EphyEmbed"><type>EphyEmbed</type></link>. A <parameter>zoom</parameter> of 1.0 corresponds to
+100% zoom (normal size).</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>window</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyWindow"><type>EphyWindow</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>zoom</parameter>&nbsp;:</term>
+<listitem><simpara> the desired zoom level
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-window-activate-location"/>ephy_window_activate_location ()</title>
+<indexterm><primary>ephy_window_activate_location</primary></indexterm><programlisting><link linkend="void">void</link>        ephy_window_activate_location   (<link linkend="EphyWindow">EphyWindow</link> *window);</programlisting>
+<para>
+Activates the location entry on <parameter>window</parameter>'s toolbar.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>window</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyWindow"><type>EphyWindow</type></link>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-window-load-url"/>ephy_window_load_url ()</title>
+<indexterm><primary>ephy_window_load_url</primary></indexterm><programlisting><link linkend="void">void</link>        ephy_window_load_url            (<link linkend="EphyWindow">EphyWindow</link> *window,
+                                             const <link linkend="char">char</link> *url);</programlisting>
+<para>
+Loads a new url in the active tab of <parameter>window</parameter>.
+Unlike <link linkend="ephy-embed-load-url"><function>ephy_embed_load_url()</function></link>, this function activates
+the embed.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>window</parameter>&nbsp;:</term>
+<listitem><simpara> a <link linkend="EphyWindow"><type>EphyWindow</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>url</parameter>&nbsp;:</term>
+<listitem><simpara> the url to load
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+<refsect1>
+<title>Properties</title>
+<refsect2><title><anchor id="EphyWindow--active-tab"/>The &quot;<literal>active-tab</literal>&quot; property</title>
+<programlisting>  &quot;active-tab&quot;           <link linkend="EphyTab">EphyTab</link>               : Read / Write</programlisting>
+<para>Active tab.</para></refsect2>
+<refsect2><title><anchor id="EphyWindow--chrome"/>The &quot;<literal>chrome</literal>&quot; property</title>
+<programlisting>  &quot;chrome&quot;               <link linkend="EphyEmbedChrome">EphyEmbedChrome</link>       : Read / Write / Construct Only</programlisting>
+<para>Window chrome.</para><para>Default value: EPHY_EMBED_CHROME_MENUBAR|EPHY_EMBED_CHROME_TOOLBAR|EPHY_EMBED_CHROME_STATUSBAR|EPHY_EMBED_CHROME_BOOKMARKSBAR</para>
+</refsect2>
+<refsect2><title><anchor id="EphyWindow--print-preview-mode"/>The &quot;<literal>print-preview-mode</literal>&quot; property</title>
+<programlisting>  &quot;print-preview-mode&quot;   <link linkend="gboolean">gboolean</link>              : Read / Write</programlisting>
+<para>Whether the window is in print preview mode.</para><para>Default value: FALSE</para>
+</refsect2>
+
+</refsect1>
+
+
+
+
+</refentry>

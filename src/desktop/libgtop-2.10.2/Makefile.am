@@ -1,0 +1,20 @@
+
+SUBDIRS = po misc include sysdeps lib src examples doc
+
+libgtopinclude_HEADERS = glibtop.h libgtopconfig.h
+libgtopincludedir = $(includedir)/libgtop-2.0
+
+EXTRA_DIST = autogen.sh libgtop.spec.in copyright.txt \
+	 features.def libgtopconfig.h.in \
+	libgtop-sysdeps.m4 README \
+	 libgtop-2.0.pc.in acinclude.m4
+
+dist-hook:
+	cp libgtop.spec $(distdir)
+
+pkgconfigdir = $(libdir)/pkgconfig
+pkgconfig_DATA = libgtop-2.0.pc
+
+libgtop-features.def: features.def
+	@LN_S@ $< $@
+

@@ -1,0 +1,165 @@
+// -*- C++ -*-
+/* $Id: app.hg,v 1.18 2003/08/27 18:03:20 murrayc Exp $ */
+
+/* app.hg, app.h for libgnomeuimm
+ * 
+ * Copyright (C) 2000 The Gtk-- Development Team
+ * Copyright (C) 1998 EMC Capital Management Inc.
+ * Developed by Havoc Pennington <hp@pobox.com>
+ *
+ * Copyright (C) 1999 The Gtk-- Development Team
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Library General Public
+ * License as published by the Free Software Foundation; either
+ * version 2 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Library General Public License for more details.
+ *
+ * You should have received a copy of the GNU Library General Public
+ * License along with this library; if not, write to the Free
+ * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ */
+
+#include <gtkmm/window.h>
+//#include <bonobomm/widgets/dock.h>
+#include <libgnomeuimm/app-helper.h>
+#include <libgnomeuimm/types.h>
+#include <libgnomeuimm/ui-items-stock.h>
+_DEFS(libgnomeuimm,libgnomeui)
+_PINCLUDE(gtkmm/private/window_p.h)
+//#include <libgnome/gnome-i18n.h>
+#include <libgnomeui/gnome-app.h>
+#include <libgnomeui/gnome-app-util.h>
+#include <list>
+
+namespace Gtk
+{
+  class MenuBar;
+  class Toolbar;
+}
+
+namespace Gnome
+{
+
+namespace UI
+{
+
+class App : public Gtk::Window
+{
+  _CLASS_GTKOBJECT(App, GnomeApp, GNOME_APP, Gtk::Window,GtkWindow)
+  _UNMANAGEABLE
+  _IGNORE(gnome_app_message, gnome_app_flash, gnome_app_error, gnome_app_warning, gnome_app_question, gnome_app_question_modal,
+          gnome_app_ok_cancel, gnome_app_ok_cancel_modal, gnome_app_request_string, gnome_app_request_password,
+          gnome_app_progress_timeout, gnome_app_progress_manual, gnome_app_set_progress, gnome_app_progress_done,
+          gnome_app_insert_menus_with_data, gnome_app_create_toolbar_interp, gnome_app_create_menus_with_data,
+          gnome_app_install_menu_hints, gnome_app_create_menus_interp, gnome_app_insert_menus_interp,
+          gnome_app_insert_menus_custom, gnome_app_create_toolbar_with_data, gnome_app_create_menus, gnome_app_create_toolbar,
+          gnome_app_construct, gnome_app_insert_menus, gnome_app_create_toolbar_custom, gnome_app_create_menus_custom)
+public:
+  App(const Glib::ustring& name);
+
+  /** Create an application.
+   *  appname is used to save preferences.
+   * title is for the App window.
+   */
+  App(const Glib::ustring& appname, const Glib::ustring& title);
+
+/*** From gnome-app.h ***/
+  /// Set the menubar on the top.
+  _WRAP_METHOD(void set_menus(Gtk::MenuBar& menubar), gnome_app_set_menus)
+
+  /// Set the toolbar on the bottom.
+  _WRAP_METHOD(void set_toolbar(Gtk::Toolbar& toolbar), gnome_app_set_toolbar)
+
+  _WRAP_METHOD(void set_statusbar(Gtk::Widget& statusbar), gnome_app_set_statusbar)
+
+  /** Sets the status bar with container.
+   * uses the given container widget rather than creating a new one.
+   */
+  _WRAP_METHOD(void set_statusbar_custom(Gtk::Container& container, Gtk::Widget& statusbar), gnome_app_set_statusbar_custom)
+
+  /// Set the contents in the middle.
+  _WRAP_METHOD(void set_contents(Gtk::Widget& contents), gnome_app_set_contents)
+
+  _WRAP_METHOD(void add_toolbar(Gtk::Toolbar& toolbar,
+                     const Glib::ustring& name,
+                     BonoboDockItemBehavior behavior,
+                     BonoboDockPlacement placement,
+                     int band_num,
+                     int band_position,
+                     int offset), gnome_app_add_toolbar)
+
+  _WRAP_METHOD(Gtk::Widget* add_docked(Gtk::Widget& widget,
+                     const Glib::ustring& name,
+                     BonoboDockItemBehavior behavior,
+                     BonoboDockPlacement placement,
+                     int band_num,
+                     int band_position,
+                     int offset), gnome_app_add_docked)
+  //TODO:
+  _WRAP_METHOD(void add_dock_item(BonoboDockItem* item,
+                                 BonoboDockPlacement placement,
+                                 int band_num,
+                                 int band_position,
+                                 int offset), gnome_app_add_dock_item)
+
+  _WRAP_METHOD(void enable_layout_config(gboolean enable), gnome_app_enable_layout_config)
+
+  _WRAP_METHOD(BonoboDock* get_dock(), gnome_app_get_dock)
+
+  _WRAP_METHOD(BonoboDockItem* get_dock_item_by_name(const Glib::ustring& name), gnome_app_get_dock_item_by_name)
+    
+ 
+   /// Create menus from UI.
+   Items::Array<Items::SubTree>& create_menus(const Items::Array<Items::SubTree>& info);
+
+   /** Insert menu items at the specified path (e.g. "File/Open" or "File/Open Recent/").
+    * This allocates some memory that will only be release when the app is destroyed,
+    * even if you call remove_menus() or remove_menu_range().
+    */
+   Items::Array<Items::Info>& insert_menus(const Glib::ustring& path, const Items::Array<Items::Info>& menuinfo);
+
+  _WRAP_METHOD(void remove_menus(const Glib::ustring& path, int items), gnome_app_remove_menus)
+
+  _WRAP_METHOD(void remove_menu_range(const Glib::ustring& path, int start, int items), gnome_app_remove_menu_range)
+
+   /** Adds hints to status bar.
+    * must be called if create_menus is used after status bar is
+    * established.
+    */
+   void install_menu_hints();
+
+   /// Create toolbar from UI.
+   Items::Array<Items::Info>& create_toolbar(const Items::Array<Items::Info>& info);
+
+
+// These are probably not necessary.
+// Please tell us if you find any example of their use.
+//   static void install_appbar_menu_hints    (const AppBar& app,
+//                                             UIInfoTree& menuinfo);
+//   static void install_statusbar_menu_hints (const Gtk::Statusbar& bar,
+//                                             UIInfoTree& menuinfo);
+
+
+private:
+  /** add() is not applicable
+   * Because App is a compound widget, you would
+   * only use the set_content() function.
+   */
+  void add(Gtk::Widget&);
+  
+  Items::Array<Items::SubTree> menus_;
+  Items::Array<Items::Info> toolbars_;
+
+  //To store dynamically-added Items::Info,
+  //because GNOME does not make its own copy of some data.
+  // e.g. see insert_menus().
+  std::list< Items::Array<Items::Info> > listUIArray_;
+};
+
+} /* namespace UI */
+} /* namespace Gnome */

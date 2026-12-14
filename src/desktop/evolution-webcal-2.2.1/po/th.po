@@ -1,0 +1,149 @@
+# Thai translation of evolution-webcal.
+# Copyright (C) 2005 Free Software Foundation, Inc.
+# This file is distributed under the same license as the evolution-webcal package.
+# Isriya Paireepairit <markpeak@gmail.com>, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: evolution-webcal 2.1.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-01-27 03:51+0100\n"
+"PO-Revision-Date: 2005-01-27 19:34+0700\n"
+"Last-Translator: Isriya Paireepairit <markpeak@gmail.com>\n"
+"Language-Team: Thai <L10n@opentle.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: evolution-webcal.schemas.in.in.h:1
+msgid "How to handle webcal URLs"
+msgstr "รูปแบบการจัดการ URL ของ webcal"
+
+#: evolution-webcal.schemas.in.in.h:2
+msgid "Run program in terminal"
+msgstr "เรียกโปรแกรมในเทอร์มินัล"
+
+#: evolution-webcal.schemas.in.in.h:3
+msgid "Set to true to have a program specified in command handle webcal URLs"
+msgstr "เลือกเมื่อต้องการให้ระบุโปรแกรมที่จะจัดการกับ webcal URL"
+
+#: evolution-webcal.schemas.in.in.h:4
+msgid "True if the program to handle this URL should be run in a terminal"
+msgstr "เลือกเมื่อต้องการให้โปรแกรมทำงานในเทอร์มินัล"
+
+#: evolution-webcal.schemas.in.in.h:5
+msgid "URL handler for webcal uris"
+msgstr "ตัวจัดการ URL สำหรับ webcal uri"
+
+#: src/evolution-webcal-main.c:53
+#, c-format
+msgid ""
+"There was an error parsing the calendar, \"%s\". Please verify that it is a "
+"valid calendar, and try again."
+msgstr "มีปัญหาในการอ่านปฏิทิน \"%s\" กรุณาตรวจสอบว่าเป็นปฎิทินจริง และลองอีกครั้ง"
+
+#: src/evolution-webcal-main.c:58
+msgid "Error Parsing Calendar"
+msgstr "เกิดปัญหาขณะอ่านปฏิทิน"
+
+#: src/evolution-webcal-main.c:124
+#, c-format
+msgid "Access to the calendar, \"%s\", is forbidden."
+msgstr "ไม่อนุญาตให้เข้าถึงปฏิทิน \"%s\""
+
+#: src/evolution-webcal-main.c:129
+#, c-format
+msgid "The calendar, \"%s\", was not found on the server."
+msgstr "ไม่พบปฎิทิน \"%s\" บนเซิร์ฟเวอร์"
+
+#: src/evolution-webcal-main.c:134
+#, c-format
+msgid "There was an internal server error while trying to load \"%s\"."
+msgstr "เกิดปัญหาของเซิร์ฟเวอร์ขณะเรียก \"%s\""
+
+#: src/evolution-webcal-main.c:139
+#, c-format
+msgid "There was an error loading the calendar, \"%s\"."
+msgstr "มีปัญหาขณะเรียกปฏิทิน \"%s\""
+
+#: src/evolution-webcal-main.c:144
+msgid "Error Loading Calendar"
+msgstr "เกิดปัญหาขณะเรียกปฏิทิน"
+
+#: src/evolution-webcal-main.c:173
+#, c-format
+msgid "The URI \"%s\" is invalid."
+msgstr "URI \"%s\" ไม่ถูกต้อง"
+
+#: src/evolution-webcal-main.c:174
+msgid "Invalid URI Specified"
+msgstr "URI ที่ระบุไม่ถูกต้อง"
+
+#: src/evolution-webcal-main.c:220
+msgid "No URI Specified"
+msgstr "ไม่มี URI"
+
+#: src/evolution-webcal-main.c:221
+msgid ""
+"No URI to load was specified. You need to pass the URI of the calendar to "
+"subscribe to, as an argument on the command line."
+msgstr "ไม่มี URI ที่ต้องการเรียก คุณจำเป็นต้องใส่ URI ของปฏิทินที่ต้องการสมัคร"
+
+#: src/evolution-webcal-notify.c:270
+#, c-format
+msgid "No events or tasks were found in the calendar \"%s\"."
+msgstr "ไม่มีเหตุกาณ์หรืองานในปฏิทิน \"%s\""
+
+#: src/evolution-webcal-notify.c:273
+msgid "<b>No Tasks or Events Found</b>"
+msgstr "<b>ไม่มีงานหรือเหตุการณ์</b>"
+
+#: src/evolution-webcal-notify.c:329
+#, c-format
+msgid ""
+"You are already subscribed to the calendar \"%s\". Please subscribe to "
+"another calendar."
+msgstr "คุณสมัครปฏิทิน \"%s\" อยู่แล้ว กรุณาเลือกปฏิทินอื่น"
+
+#: src/evolution-webcal-notify.c:332
+msgid "<b>Already Subscribed</b>"
+msgstr "<b>สมัครอยู่แล้ว</b>"
+
+#: src/evolution-webcal-notify.c:357
+msgid "Subscribe to Calendar"
+msgstr "สมัครสมาชิกปฏิทิน"
+
+#: src/evolution-webcal-notify.c:402
+msgid "_Subscribe"
+msgstr "_สมัครสมาชิก"
+
+#. Description
+#: src/evolution-webcal-notify.c:441
+msgid "No Description"
+msgstr "ไม่มีคำอธิบาย"
+
+#. Refresh entry label
+#: src/evolution-webcal-notify.c:459
+msgid "_Refresh Every:"
+msgstr "เ_รียกใหม่ทุก:"
+
+#. Color picker label
+#: src/evolution-webcal-notify.c:465
+msgid "C_olor:"
+msgstr "_สี:"
+
+#: src/evolution-webcal-notify.c:494
+msgid "Days"
+msgstr "วัน"
+
+#: src/evolution-webcal-notify.c:498
+msgid "Hours"
+msgstr "ชั่วโมง"
+
+#: src/evolution-webcal-notify.c:502
+msgid "Minutes"
+msgstr "นาที"
+
+#: src/evolution-webcal-notify.c:506
+msgid "Weeks"
+msgstr "สัปดาห์"

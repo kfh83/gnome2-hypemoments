@@ -1,0 +1,4 @@
+base referer
+rect $classGlib_1_1IdleSource.html 6,93 105,117
+rect $classGlib_1_1IOSource.html 129,93 222,117
+rect $classGlib_1_1TimeoutSource.html 246,93 372,117

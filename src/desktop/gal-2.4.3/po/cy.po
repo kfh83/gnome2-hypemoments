@@ -1,0 +1,1167 @@
+# gal yn Gymraeg.
+# This file is distributed under the same license as the PACKAGE package.
+# Rhys Jones <rhys@sucs.org>, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gal\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-02-20 19:06+0100\n"
+"PO-Revision-Date: 2005-02-21 07:35+0000\n"
+"Last-Translator: Rhys Jones <rhys@sucs.org>\n"
+"Language-Team: Cymraeg <gnome-cy@lists.linux.org.uk>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: gal/a11y/e-table/gal-a11y-e-cell-popup.c:122
+msgid "popup"
+msgstr "dangos naidlen"
+
+#. action name
+#: gal/a11y/e-table/gal-a11y-e-cell-popup.c:123
+msgid "popup a child"
+msgstr "dangos naidlen blentyn"
+
+#: gal/a11y/e-table/gal-a11y-e-cell-text.c:612
+msgid "edit"
+msgstr "golygu"
+
+#: gal/a11y/e-table/gal-a11y-e-cell-text.c:613
+msgid "begin editing this cell"
+msgstr "dechrau golygu'r gell"
+
+#: gal/a11y/e-table/gal-a11y-e-cell-toggle.c:150
+msgid "toggle"
+msgstr "toglu"
+
+#. action name
+#: gal/a11y/e-table/gal-a11y-e-cell-toggle.c:151
+msgid "toggle the cell"
+msgstr "toglu'r gell"
+
+#: gal/a11y/e-table/gal-a11y-e-cell-tree.c:168
+msgid "expand"
+msgstr "ehangu"
+
+#: gal/a11y/e-table/gal-a11y-e-cell-tree.c:169
+msgid "expands the row in the ETree containing this cell"
+msgstr "ehangu'r rhes yn yr ETree sy'n cynnwys y gell"
+
+#: gal/a11y/e-table/gal-a11y-e-cell-tree.c:174
+msgid "collapse"
+msgstr "ymgwympo"
+
+#: gal/a11y/e-table/gal-a11y-e-cell-tree.c:175
+msgid "collapses the row in the ETree containing this cell"
+msgstr "ymgwympo'r rhes yn yr ETree sy'n cynnwys y gell"
+
+#: gal/a11y/e-table/gal-a11y-e-cell.c:106
+msgid "Table Cell"
+msgstr "Cell Tabl"
+
+#: gal/a11y/e-table/gal-a11y-e-table-click-to-add.c:42
+#: gal/a11y/e-table/gal-a11y-e-table-click-to-add.c:117
+#: gal/e-table/e-table-click-to-add.c:575
+msgid "click to add"
+msgstr "cliciwch i ychwanegu"
+
+#: gal/a11y/e-table/gal-a11y-e-table-click-to-add.c:51
+msgid "click"
+msgstr "clic"
+
+#: gal/e-table/e-cell-combo.c:173
+msgid "popup list"
+msgstr "rhestr naidlenni"
+
+#: gal/e-table/e-cell-date.c:51
+msgid "?"
+msgstr "?"
+
+#: gal/e-table/e-cell-date.c:58
+msgid "%l:%M %p"
+msgstr "%l:%M %p"
+
+#: gal/e-table/e-cell-date.c:66
+msgid "Today %l:%M %p"
+msgstr "Heddiw %l:%M %p"
+
+#: gal/e-table/e-cell-date.c:76
+msgid "Yesterday %l:%M %p"
+msgstr "Ddoe %l:%M %p"
+
+#: gal/e-table/e-cell-date.c:88
+msgid "%a %l:%M %p"
+msgstr "%a %l:%M %p"
+
+#: gal/e-table/e-cell-date.c:96
+msgid "%b %d %l:%M %p"
+msgstr "%b %d %l:%M %p"
+
+#: gal/e-table/e-cell-date.c:98
+msgid "%b %d %Y"
+msgstr "%b %d %Y"
+
+#: gal/e-table/e-cell-pixbuf.c:392
+msgid "Selected Column"
+msgstr "Colofn Wedi Dewis"
+
+#: gal/e-table/e-cell-pixbuf.c:399
+msgid "Focused Column"
+msgstr "Colofn Wedi Ffocysu"
+
+#: gal/e-table/e-cell-pixbuf.c:406
+msgid "Unselected Column"
+msgstr "Colofn Wedi Dad-Ddewis"
+
+#: gal/e-table/e-cell-text.c:1737
+msgid "Strikeout Column"
+msgstr "Colofn Wedi Taro Drwyddi"
+
+#: gal/e-table/e-cell-text.c:1744
+msgid "Underline Column"
+msgstr "Colofn Wedi Tanlinellu"
+
+#: gal/e-table/e-cell-text.c:1751
+msgid "Bold Column"
+msgstr "Colofn Fras"
+
+#: gal/e-table/e-cell-text.c:1758
+msgid "Color Column"
+msgstr "Lliw Colofn"
+
+#: gal/e-table/e-cell-text.c:1765
+#: gal/e-text/e-text.c:3596
+#: gal/e-text/e-text.c:3597
+#: gal/menus/gal-define-views-model.c:178
+msgid "Editable"
+msgstr "Gellir Golygu"
+
+#: gal/e-table/e-cell-text.c:1772
+msgid "BG Color Column"
+msgstr "Colofn Lliw Cefndir"
+
+#: gal/e-table/e-table-click-to-add.c:496
+#: gal/e-table/e-table-field-chooser-dialog.c:88
+#: gal/e-table/e-table-field-chooser-item.c:660
+#: gal/e-table/e-table-field-chooser.c:91
+#: gal/e-table/e-table-header-item.c:1830
+#: gal/e-table/e-table-selection-model.c:316
+#: gal/widgets/e-categories.c:123
+#: gal/widgets/e-categories.c:124
+msgid "Header"
+msgstr "Pennyn"
+
+#: gal/e-table/e-table-click-to-add.c:503
+#: gal/e-table/e-table-selection-model.c:309
+#: gal/e-table/e-table.c:3341
+#: gal/e-table/e-tree-selection-model.c:795
+#: gal/e-text/e-text.c:3460
+#: gal/e-text/e-text.c:3461
+msgid "Model"
+msgstr "Model"
+
+#: gal/e-table/e-table-click-to-add.c:510
+msgid "Message"
+msgstr "Neges"
+
+#: gal/e-table/e-table-click-to-add.c:517
+#: gal/e-table/e-table-field-chooser-item.c:667
+#: gal/e-table/e-table-group-container.c:967
+#: gal/e-table/e-table-group-container.c:968
+#: gal/e-text/e-text.c:3638
+#: gal/e-text/e-text.c:3639
+msgid "Width"
+msgstr "Lled"
+
+#: gal/e-table/e-table-click-to-add.c:524
+#: gal/e-table/e-table-field-chooser-item.c:674
+#: gal/e-table/e-table-group-container.c:960
+#: gal/e-table/e-table-group-container.c:961
+#: gal/e-text/e-text.c:3646
+#: gal/e-text/e-text.c:3647
+msgid "Height"
+msgstr "Uchder"
+
+#: gal/e-table/e-table-config-no-group.glade.h:1
+#: gal/e-table/e-table-config.glade.h:1
+msgid "<- _Remove"
+msgstr "<- _Tynnu"
+
+#: gal/e-table/e-table-config-no-group.glade.h:2
+#: gal/e-table/e-table-config.glade.h:2
+msgid "A_vailable Fields:"
+msgstr "Meysydd ar _Gael:"
+
+#: gal/e-table/e-table-config-no-group.glade.h:3
+#: gal/e-table/e-table-config.glade.h:3
+msgid "Ascending"
+msgstr "Esgynnol"
+
+#: gal/e-table/e-table-config-no-group.glade.h:4
+#: gal/e-table/e-table-config.glade.h:4
+msgid "Clear All"
+msgstr "Clirio Pob Un"
+
+#: gal/e-table/e-table-config-no-group.glade.h:5
+#: gal/e-table/e-table-config.glade.h:5
+msgid "Descending"
+msgstr "Disgynnol"
+
+#: gal/e-table/e-table-config-no-group.glade.h:6
+#: gal/e-table/e-table-config.glade.h:6
+msgid "Description"
+msgstr "Disgrifiad"
+
+#: gal/e-table/e-table-config-no-group.glade.h:7
+#: gal/e-table/e-table-config.glade.h:7
+msgid "Group"
+msgstr "Grŵp"
+
+#: gal/e-table/e-table-config-no-group.glade.h:8
+#: gal/e-table/e-table-config.glade.h:8
+msgid "Group Items By"
+msgstr "Grwpio Eitemau Wrth"
+
+#: gal/e-table/e-table-config-no-group.glade.h:9
+#: gal/e-table/e-table-config.glade.h:9
+msgid "Move _Down"
+msgstr "Symud i _Lawr"
+
+#: gal/e-table/e-table-config-no-group.glade.h:10
+#: gal/e-table/e-table-config.glade.h:10
+msgid "Move _Up"
+msgstr "Symud i _Fyny"
+
+#: gal/e-table/e-table-config-no-group.glade.h:11
+msgid "Sh_ow these fields in order:"
+msgstr "_Dangos y meysydd yma yn y drefn:"
+
+#: gal/e-table/e-table-config-no-group.glade.h:12
+#: gal/e-table/e-table-config.glade.h:11
+msgid "Show Fields"
+msgstr "Dangos Meysydd"
+
+#: gal/e-table/e-table-config-no-group.glade.h:13
+#: gal/e-table/e-table-config.glade.h:12
+msgid "Show field in View"
+msgstr "Dangos maes mewn Golwg"
+
+#: gal/e-table/e-table-config-no-group.glade.h:14
+#: gal/e-table/e-table-config.glade.h:13
+msgid "Sort"
+msgstr "Trefnu"
+
+#: gal/e-table/e-table-config-no-group.glade.h:15
+#: gal/e-table/e-table-config.glade.h:14
+msgid "Sort Items By"
+msgstr "Trefnu Eitemau Wrth"
+
+#: gal/e-table/e-table-config-no-group.glade.h:16
+#: gal/e-table/e-table-config.glade.h:15
+msgid "Then By"
+msgstr "Yna Wrth"
+
+#: gal/e-table/e-table-config-no-group.glade.h:17
+#: gal/e-table/e-table-config.glade.h:16
+msgid "_Add ->"
+msgstr "_Ychwanegu ->"
+
+#: gal/e-table/e-table-config-no-group.glade.h:18
+#: gal/e-table/e-table-config.glade.h:17
+msgid "_Fields Shown..."
+msgstr "Meysydd _Ddangosir..."
+
+#: gal/e-table/e-table-config-no-group.glade.h:19
+#: gal/e-table/e-table-config.glade.h:20
+msgid "_Sort..."
+msgstr "_Trefnu..."
+
+#: gal/e-table/e-table-config-no-group.glade.h:20
+#: gal/e-table/e-table-config.glade.h:21
+msgid "dialog1"
+msgstr "deialog1"
+
+#: gal/e-table/e-table-config.c:152
+msgid "State"
+msgstr "Cyflwr"
+
+#: gal/e-table/e-table-config.c:309
+#: gal/e-table/e-table-config.c:351
+msgid "(Ascending)"
+msgstr "(Esgynnol)"
+
+#: gal/e-table/e-table-config.c:309
+#: gal/e-table/e-table-config.c:351
+msgid "(Descending)"
+msgstr "(Disgynnol)"
+
+#: gal/e-table/e-table-config.c:316
+msgid "Not sorted"
+msgstr "Heb eu trefnu"
+
+#: gal/e-table/e-table-config.c:357
+msgid "No grouping"
+msgstr "Dim dosbarthiad"
+
+#: gal/e-table/e-table-config.glade.h:18
+msgid "_Group By..."
+msgstr "_Dosbarthu Wrth..."
+
+#: gal/e-table/e-table-config.glade.h:19
+msgid "_Show these fields in order:"
+msgstr "_Dangos y meysydd yma yn y drefn:"
+
+#: gal/e-table/e-table-field-chooser-dialog.c:74
+#: gal/e-table/e-table-field-chooser-item.c:646
+#: gal/e-table/e-table-field-chooser.c:77
+#: gal/e-table/e-table-header-item.c:1809
+msgid "DnD code"
+msgstr "Côd llusgo-a-gollwng"
+
+#: gal/e-table/e-table-field-chooser-dialog.c:81
+#: gal/e-table/e-table-field-chooser-item.c:653
+#: gal/e-table/e-table-field-chooser.c:84
+#: gal/e-table/e-table-header-item.c:1823
+msgid "Full Header"
+msgstr "Pennyn Llawn"
+
+#: gal/e-table/e-table-field-chooser-dialog.c:123
+msgid "Add a column..."
+msgstr "Ychwanegu colofn..."
+
+#: gal/e-table/e-table-field-chooser.glade.h:1
+msgid "Field Chooser"
+msgstr "Dewisydd Maes"
+
+#: gal/e-table/e-table-field-chooser.glade.h:2
+msgid ""
+"To add a column to your table, drag it into\n"
+"the location in which you want it to appear."
+msgstr ""
+"I ychwanegu colofn at eich tabl, llusgwch hi i'r\n"
+"man yr ydych am iddi ymddangos."
+
+#: gal/e-table/e-table-group-container.c:346
+#, c-format
+msgid "%s : %s (%d item)"
+msgstr "%s : %s (%d eitem)"
+
+#: gal/e-table/e-table-group-container.c:347
+#, c-format
+msgid "%s : %s (%d items)"
+msgstr "%s: %s (%d eitem)"
+
+#: gal/e-table/e-table-group-container.c:352
+#, c-format
+msgid "%s (%d item)"
+msgstr "%s (%d eitem)"
+
+#: gal/e-table/e-table-group-container.c:353
+#, c-format
+msgid "%s (%d items)"
+msgstr "%s (%d eitem)"
+
+#: gal/e-table/e-table-group-container.c:897
+#: gal/e-table/e-table-group-container.c:898
+msgid "Alternating Row Colors"
+msgstr "Lliwiau Bob yn Ail Res"
+
+#: gal/e-table/e-table-group-container.c:904
+#: gal/e-table/e-table-group-container.c:905
+#: gal/e-table/e-tree.c:3267
+#: gal/e-table/e-tree.c:3268
+msgid "Horizontal Draw Grid"
+msgstr "Grid Tynnu Llorweddol"
+
+#: gal/e-table/e-table-group-container.c:911
+#: gal/e-table/e-table-group-container.c:912
+#: gal/e-table/e-tree.c:3273
+#: gal/e-table/e-tree.c:3274
+msgid "Vertical Draw Grid"
+msgstr "Grid Tynnu Fertigol"
+
+#: gal/e-table/e-table-group-container.c:918
+#: gal/e-table/e-table-group-container.c:919
+#: gal/e-table/e-tree.c:3279
+#: gal/e-table/e-tree.c:3280
+msgid "Draw focus"
+msgstr "Tynnu ffocws"
+
+#: gal/e-table/e-table-group-container.c:925
+#: gal/e-table/e-table-group-container.c:926
+msgid "Cursor mode"
+msgstr "Modd cyrchwr"
+
+#: gal/e-table/e-table-group-container.c:932
+#: gal/e-table/e-table-group-container.c:933
+msgid "Selection model"
+msgstr "Model Dewis"
+
+#: gal/e-table/e-table-group-container.c:939
+#: gal/e-table/e-table-group-container.c:940
+#: gal/e-table/e-table.c:3313
+#: gal/e-table/e-tree.c:3261
+#: gal/e-table/e-tree.c:3262
+msgid "Length Threshold"
+msgstr "Trothwy Hyd"
+
+#: gal/e-table/e-table-group-container.c:946
+#: gal/e-table/e-table-group-container.c:947
+#: gal/e-table/e-table.c:3320
+#: gal/e-table/e-tree.c:3293
+#: gal/e-table/e-tree.c:3294
+msgid "Uniform row height"
+msgstr "Uchder cyson rhesi"
+
+#: gal/e-table/e-table-group-container.c:953
+#: gal/e-table/e-table-group-container.c:954
+msgid "Frozen"
+msgstr "Wedi rhewi"
+
+#: gal/e-table/e-table-group-container.c:974
+msgid "Minimum width"
+msgstr "Lleiafswm lled"
+
+#: gal/e-table/e-table-group-container.c:975
+msgid "Minimum Width"
+msgstr "Lleiafswm Lled"
+
+#: gal/e-table/e-table-header-item.c:1471
+msgid "Customize Current View"
+msgstr "Addasu'r Olwg Bresennol"
+
+#: gal/e-table/e-table-header-item.c:1491
+msgid "Sort Ascending"
+msgstr "Trefnu'n Esgynnol"
+
+#: gal/e-table/e-table-header-item.c:1492
+msgid "Sort Descending"
+msgstr "Trefnu'n Ddisgynnol"
+
+#: gal/e-table/e-table-header-item.c:1493
+msgid "Unsort"
+msgstr "Dad-drefnu"
+
+#: gal/e-table/e-table-header-item.c:1495
+msgid "Group By This Field"
+msgstr "Grŵpio wrth y Maes Hwn"
+
+#: gal/e-table/e-table-header-item.c:1496
+msgid "Group By Box"
+msgstr "Grwpio Wrth Focs"
+
+#: gal/e-table/e-table-header-item.c:1498
+msgid "Remove This Column"
+msgstr "Tynnu'r Golofn"
+
+#: gal/e-table/e-table-header-item.c:1499
+msgid "Add a Column..."
+msgstr "Ychwanegu Colofn..."
+
+#: gal/e-table/e-table-header-item.c:1501
+msgid "Alignment"
+msgstr "Aliniad"
+
+#: gal/e-table/e-table-header-item.c:1502
+msgid "Best Fit"
+msgstr "Ffit Orau"
+
+#: gal/e-table/e-table-header-item.c:1503
+msgid "Format Columns..."
+msgstr "Fformatio Colofnau..."
+
+#: gal/e-table/e-table-header-item.c:1505
+msgid "Customize Current View..."
+msgstr "Addasu'r Olwg Gyfredol..."
+
+#: gal/e-table/e-table-header-item.c:1816
+msgid "Fontset"
+msgstr "Set Ffontiau"
+
+#: gal/e-table/e-table-header-item.c:1837
+#: gal/e-table/e-table-sorter.c:172
+msgid "Sort Info"
+msgstr "Manylion Trefnu"
+
+#: gal/e-table/e-table-header-item.c:1844
+#: gal/menus/gal-view-factory-etable.c:37
+msgid "Table"
+msgstr "Tabl"
+
+#: gal/e-table/e-table-header-item.c:1851
+msgid "Tree"
+msgstr "Coeden"
+
+#: gal/e-table/e-table.c:3327
+msgid "Always Search"
+msgstr "Chwilio o Hyd"
+
+#: gal/e-table/e-table.c:3334
+msgid "Use click to add"
+msgstr "Defnyddiwch glic i ychwanegu"
+
+#: gal/e-table/e-tree-selection-model.c:781
+#: gal/widgets/e-selection-model-array.c:543
+msgid "Cursor Row"
+msgstr "Rhes Gyrchwr"
+
+#: gal/e-table/e-tree-selection-model.c:788
+#: gal/widgets/e-selection-model-array.c:550
+msgid "Cursor Column"
+msgstr "Colofn Gyrchwr"
+
+#: gal/e-table/e-tree.c:3286
+#: gal/e-table/e-tree.c:3287
+msgid "ETree table adapter"
+msgstr "Addasydd tabl ETree"
+
+#: gal/e-table/e-tree.c:3300
+#: gal/e-table/e-tree.c:3301
+msgid "Always search"
+msgstr "Chwilio o hyd"
+
+#: gal/e-table/e-tree.c:3307
+msgid "Retro Look"
+msgstr "Golwg Retro"
+
+#: gal/e-table/e-tree.c:3308
+msgid "Draw lines and +/- expanders."
+msgstr "Tynnu llinellau ac ehangwyr +/-."
+
+#: gal/e-table/e-tree.c:3314
+msgid "Expander Size"
+msgstr "Maint Ehangydd"
+
+#: gal/e-table/e-tree.c:3315
+msgid "Size of the expander arrow"
+msgstr "Maint saeth yr ehangydd"
+
+#: gal/e-text/e-text.c:2696
+msgid "Select All"
+msgstr "Dewis Popeth"
+
+#: gal/e-text/e-text.c:2708
+msgid "Input Methods"
+msgstr "Dulliau Mewnbwn"
+
+#: gal/e-text/e-text.c:3467
+#: gal/e-text/e-text.c:3468
+msgid "Event Processor"
+msgstr "Prosesydd Digwyddiadau"
+
+#: gal/e-text/e-text.c:3474
+#: gal/e-text/e-text.c:3475
+msgid "Text"
+msgstr "Testun"
+
+#: gal/e-text/e-text.c:3481
+#: gal/e-text/e-text.c:3482
+msgid "Bold"
+msgstr "Bras"
+
+#: gal/e-text/e-text.c:3488
+#: gal/e-text/e-text.c:3489
+msgid "Strikeout"
+msgstr "Llinell Drwodd"
+
+#: gal/e-text/e-text.c:3495
+#: gal/e-text/e-text.c:3496
+msgid "Anchor"
+msgstr "Angor"
+
+#: gal/e-text/e-text.c:3503
+#: gal/e-text/e-text.c:3504
+msgid "Justification"
+msgstr "Unioniad"
+
+#: gal/e-text/e-text.c:3510
+#: gal/e-text/e-text.c:3511
+msgid "Clip Width"
+msgstr "Lled Clip"
+
+#: gal/e-text/e-text.c:3517
+#: gal/e-text/e-text.c:3518
+msgid "Clip Height"
+msgstr "Uchder Clip"
+
+#: gal/e-text/e-text.c:3524
+#: gal/e-text/e-text.c:3525
+msgid "Clip"
+msgstr "Clip"
+
+#: gal/e-text/e-text.c:3531
+#: gal/e-text/e-text.c:3532
+msgid "Fill clip rectangle"
+msgstr "Llenwi petryal clip"
+
+#: gal/e-text/e-text.c:3538
+#: gal/e-text/e-text.c:3539
+msgid "X Offset"
+msgstr "Atred X"
+
+#: gal/e-text/e-text.c:3545
+#: gal/e-text/e-text.c:3546
+msgid "Y Offset"
+msgstr "Atred Y"
+
+#: gal/e-text/e-text.c:3552
+#: gal/e-text/e-text.c:3553
+msgid "Fill color"
+msgstr "Lliw llenwi"
+
+#: gal/e-text/e-text.c:3559
+#: gal/e-text/e-text.c:3560
+#: gal/e-text/e-text.c:3567
+#: gal/e-text/e-text.c:3568
+msgid "GDK fill color"
+msgstr "Lliw llenwi GDK"
+
+#: gal/e-text/e-text.c:3574
+#: gal/e-text/e-text.c:3575
+msgid "Fill stipple"
+msgstr "Llenwi dotwaith"
+
+#: gal/e-text/e-text.c:3581
+#: gal/e-text/e-text.c:3582
+msgid "Text width"
+msgstr "Lled testun"
+
+#: gal/e-text/e-text.c:3588
+#: gal/e-text/e-text.c:3589
+msgid "Text height"
+msgstr "Uchder testun"
+
+#: gal/e-text/e-text.c:3603
+#: gal/e-text/e-text.c:3604
+msgid "Use ellipsis"
+msgstr "Defnyddio marc colli geiriau"
+
+#: gal/e-text/e-text.c:3610
+#: gal/e-text/e-text.c:3611
+msgid "Ellipsis"
+msgstr "Coll geiriau"
+
+#: gal/e-text/e-text.c:3617
+#: gal/e-text/e-text.c:3618
+msgid "Line wrap"
+msgstr "Amlapio llinell"
+
+#: gal/e-text/e-text.c:3624
+#: gal/e-text/e-text.c:3625
+msgid "Break characters"
+msgstr "Torri nodau"
+
+#: gal/e-text/e-text.c:3631
+#: gal/e-text/e-text.c:3632
+msgid "Max lines"
+msgstr "Uchafswm llinellau"
+
+#: gal/e-text/e-text.c:3653
+#: gal/e-text/e-text.c:3654
+msgid "Draw borders"
+msgstr "Tynnu borderi"
+
+#: gal/e-text/e-text.c:3660
+#: gal/e-text/e-text.c:3661
+msgid "Allow newlines"
+msgstr "Caniatau llinellau newydd"
+
+#: gal/e-text/e-text.c:3667
+#: gal/e-text/e-text.c:3668
+msgid "Draw background"
+msgstr "Tynnu cefndir"
+
+#: gal/e-text/e-text.c:3674
+#: gal/e-text/e-text.c:3675
+msgid "Draw button"
+msgstr "Tynnu botwm"
+
+#: gal/e-text/e-text.c:3681
+#: gal/e-text/e-text.c:3682
+msgid "Cursor position"
+msgstr "Man y cyrchwr"
+
+#: gal/e-text/e-text.c:3688
+#: gal/e-text/e-text.c:3689
+msgid "IM Context"
+msgstr "Cyd-destun IM"
+
+#: gal/e-text/e-text.c:3695
+#: gal/e-text/e-text.c:3696
+msgid "Handle Popup"
+msgstr "Deliwr Naidlen"
+
+#: gal/menus/gal-define-views-dialog.c:74
+#: gal/menus/gal-define-views-model.c:185
+msgid "Collection"
+msgstr "Casgliad"
+
+#: gal/menus/gal-define-views-dialog.c:312
+#: gal/menus/gal-define-views.glade.h:4
+#, no-c-format
+msgid "Define Views for %s"
+msgstr "Diffinio Golygon ar gyfer %s"
+
+#: gal/menus/gal-define-views-dialog.c:320
+#: gal/menus/gal-define-views-dialog.c:322
+msgid "Define Views"
+msgstr "Diffinio Golygon"
+
+#: gal/menus/gal-define-views.glade.h:2
+#, no-c-format
+msgid "Define Views for \"%s\""
+msgstr "Diffinio Golygon ar gyfer \"%s\""
+
+#: gal/menus/gal-define-views.glade.h:5
+msgid "_Edit..."
+msgstr "_Golygon..."
+
+#: gal/menus/gal-view-instance-save-as-dialog.c:183
+msgid "Instance"
+msgstr "Enghraifft"
+
+#: gal/menus/gal-view-instance-save-as-dialog.c:229
+msgid "Save Current View"
+msgstr "Arbed Golwg Gyfredol"
+
+#: gal/menus/gal-view-instance-save-as-dialog.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: gal/menus/gal-view-instance-save-as-dialog.glade.h:2
+#: gal/menus/gal-view-new-dialog.glade.h:1
+#: gal/widgets/e-categories-master-list-dialog.glade.h:1
+#: gal/widgets/gal-categories.glade.h:1
+msgid "*"
+msgstr "*"
+
+#: gal/menus/gal-view-instance-save-as-dialog.glade.h:3
+msgid "_Create new view"
+msgstr "_Creu golwg newydd"
+
+#: gal/menus/gal-view-instance-save-as-dialog.glade.h:4
+msgid "_Name:"
+msgstr "_Enw:"
+
+#: gal/menus/gal-view-instance-save-as-dialog.glade.h:5
+msgid "_Replace existing view"
+msgstr "_Disodli'r olwg bresennol"
+
+#: gal/menus/gal-view-instance.c:574
+msgid "Custom View"
+msgstr "Golwg Addasedig"
+
+#: gal/menus/gal-view-instance.c:575
+msgid "Save Custom View"
+msgstr "Arbed Golwg Addasedig"
+
+#: gal/menus/gal-view-instance.c:579
+msgid "Define Views..."
+msgstr "Diffinio Golygon..."
+
+#: gal/menus/gal-view-new-dialog.c:70
+msgid "Name"
+msgstr "Enw"
+
+#: gal/menus/gal-view-new-dialog.c:77
+msgid "Factory"
+msgstr "Ffatri"
+
+#: gal/menus/gal-view-new-dialog.c:108
+msgid "Define New View"
+msgstr "Diffinio Golwg Newydd"
+
+#: gal/menus/gal-view-new-dialog.glade.h:2
+msgid "Name of new view:"
+msgstr "Enw golwg newydd:"
+
+#: gal/menus/gal-view-new-dialog.glade.h:3
+msgid "Type of view:"
+msgstr "Math o olwg"
+
+#: gal/shortcut-bar/e-group-bar.c:541
+#, c-format
+msgid "Group %i"
+msgstr "Grŵp %i"
+
+#. This is the default custom color
+#: gal/widgets/color-palette.c:394
+msgid "custom"
+msgstr "addasedig"
+
+#. "Custom" color - we'll pop up a GnomeColorPicker
+#: gal/widgets/color-palette.c:436
+msgid "Custom Color:"
+msgstr "Lliw Addasedig:"
+
+#: gal/widgets/color-palette.c:444
+msgid "Choose Custom Color"
+msgstr "Dewis Lliw Addasedig"
+
+#: gal/widgets/color-palette.c:577
+msgid "black"
+msgstr "du"
+
+#: gal/widgets/color-palette.c:578
+msgid "light brown"
+msgstr "brown golau"
+
+#: gal/widgets/color-palette.c:579
+msgid "brown gold"
+msgstr "brown aur"
+
+#: gal/widgets/color-palette.c:580
+msgid "dark green #2"
+msgstr "gwyrdd tywyll #2"
+
+#: gal/widgets/color-palette.c:581
+msgid "navy"
+msgstr "nefi"
+
+#: gal/widgets/color-palette.c:582
+#: gal/widgets/color-palette.c:638
+msgid "dark blue"
+msgstr "glas tywyll"
+
+#: gal/widgets/color-palette.c:583
+msgid "purple #2"
+msgstr "porffor #2"
+
+#: gal/widgets/color-palette.c:584
+msgid "very dark gray"
+msgstr "llwyd tywyll iawn"
+
+#: gal/widgets/color-palette.c:587
+#: gal/widgets/color-palette.c:643
+msgid "dark red"
+msgstr "coch tywyll"
+
+#: gal/widgets/color-palette.c:588
+msgid "red-orange"
+msgstr "coch oren"
+
+#: gal/widgets/color-palette.c:589
+msgid "gold"
+msgstr "aur"
+
+#: gal/widgets/color-palette.c:590
+msgid "dark green"
+msgstr "gwyrdd tywyll"
+
+#: gal/widgets/color-palette.c:591
+#: gal/widgets/color-palette.c:644
+msgid "dull blue"
+msgstr "glas pŵl"
+
+#: gal/widgets/color-palette.c:592
+#: gal/widgets/color-palette.c:645
+msgid "blue"
+msgstr "glas"
+
+#: gal/widgets/color-palette.c:593
+msgid "dull purple"
+msgstr "porffor pŵl"
+
+#: gal/widgets/color-palette.c:594
+msgid "dark grey"
+msgstr "llwyd tywyll"
+
+#: gal/widgets/color-palette.c:597
+msgid "red"
+msgstr "coch"
+
+#: gal/widgets/color-palette.c:598
+msgid "orange"
+msgstr "oren"
+
+#: gal/widgets/color-palette.c:599
+msgid "lime"
+msgstr "leim"
+
+#: gal/widgets/color-palette.c:600
+msgid "dull green"
+msgstr "gwyrdd pŵl"
+
+#: gal/widgets/color-palette.c:601
+msgid "dull blue #2"
+msgstr "glas pŵl #2"
+
+#: gal/widgets/color-palette.c:602
+msgid "sky blue #2"
+msgstr "glas y nen #2"
+
+#: gal/widgets/color-palette.c:603
+#: gal/widgets/color-palette.c:642
+msgid "purple"
+msgstr "porffor"
+
+#: gal/widgets/color-palette.c:604
+msgid "gray"
+msgstr "llwyd"
+
+#: gal/widgets/color-palette.c:607
+#: gal/widgets/color-palette.c:639
+msgid "magenta"
+msgstr "magenta"
+
+#: gal/widgets/color-palette.c:608
+msgid "bright orange"
+msgstr "oren llachar"
+
+#: gal/widgets/color-palette.c:609
+#: gal/widgets/color-palette.c:640
+msgid "yellow"
+msgstr "melyn"
+
+#: gal/widgets/color-palette.c:610
+msgid "green"
+msgstr "gwyrdd"
+
+#: gal/widgets/color-palette.c:611
+#: gal/widgets/color-palette.c:641
+msgid "cyan"
+msgstr "gwyrddlas"
+
+#: gal/widgets/color-palette.c:612
+msgid "bright blue"
+msgstr "glas llachar"
+
+#: gal/widgets/color-palette.c:613
+#: gal/widgets/color-palette.c:630
+msgid "red purple"
+msgstr "porffor coch"
+
+#: gal/widgets/color-palette.c:614
+msgid "light grey"
+msgstr "llwyd golau"
+
+#: gal/widgets/color-palette.c:617
+#: gal/widgets/color-palette.c:634
+msgid "pink"
+msgstr "pinc"
+
+#: gal/widgets/color-palette.c:618
+msgid "light orange"
+msgstr "oren golau"
+
+#: gal/widgets/color-palette.c:619
+#: gal/widgets/color-palette.c:631
+msgid "light yellow"
+msgstr "melyn golau"
+
+#: gal/widgets/color-palette.c:620
+msgid "light green"
+msgstr "gwyrdd golau"
+
+#: gal/widgets/color-palette.c:621
+msgid "light cyan"
+msgstr "gwyrddlas golau"
+
+#: gal/widgets/color-palette.c:622
+#: gal/widgets/color-palette.c:632
+msgid "light blue"
+msgstr "glas golau"
+
+#: gal/widgets/color-palette.c:623
+#: gal/widgets/color-palette.c:636
+msgid "light purple"
+msgstr "porffor golau"
+
+#: gal/widgets/color-palette.c:624
+msgid "white"
+msgstr "gwyn"
+
+#: gal/widgets/color-palette.c:629
+msgid "purplish blue"
+msgstr "glas porffor"
+
+#: gal/widgets/color-palette.c:633
+msgid "dark purple"
+msgstr "porffor tywyll"
+
+#: gal/widgets/color-palette.c:635
+msgid "sky blue"
+msgstr "glas y nen"
+
+#: gal/widgets/e-categories-master-list-array.c:67
+msgid "Birthday"
+msgstr "Penblwydd"
+
+#: gal/widgets/e-categories-master-list-array.c:68
+msgid "Business"
+msgstr "Busnes"
+
+#: gal/widgets/e-categories-master-list-array.c:69
+msgid "Competition"
+msgstr "Cystadleuaeth"
+
+#: gal/widgets/e-categories-master-list-array.c:70
+msgid "Favorites"
+msgstr "Hoffterau"
+
+#: gal/widgets/e-categories-master-list-array.c:71
+msgid "Gifts"
+msgstr "Anrhegion"
+
+#: gal/widgets/e-categories-master-list-array.c:72
+msgid "Goals/Objectives"
+msgstr "Nodau/Amcanion"
+
+#: gal/widgets/e-categories-master-list-array.c:73
+msgid "Holiday"
+msgstr "Gwyliau"
+
+#: gal/widgets/e-categories-master-list-array.c:74
+msgid "Holiday Cards"
+msgstr "Cardiau Gwyliau"
+
+#: gal/widgets/e-categories-master-list-array.c:75
+msgid "Hot Contacts"
+msgstr "Cysylltau Brwd"
+
+#: gal/widgets/e-categories-master-list-array.c:76
+msgid "Ideas"
+msgstr "Syniadau"
+
+#: gal/widgets/e-categories-master-list-array.c:77
+msgid "International"
+msgstr "Rhyngwladol"
+
+#: gal/widgets/e-categories-master-list-array.c:78
+msgid "Key Customer"
+msgstr "Cwsmer Allweddol"
+
+#: gal/widgets/e-categories-master-list-array.c:79
+msgid "Miscellaneous"
+msgstr "Amrywiol"
+
+#: gal/widgets/e-categories-master-list-array.c:80
+msgid "Personal"
+msgstr "Personol"
+
+#: gal/widgets/e-categories-master-list-array.c:81
+msgid "Phone Calls"
+msgstr "Galwadau Ffôn"
+
+#: gal/widgets/e-categories-master-list-array.c:82
+msgid "Status"
+msgstr "Statws"
+
+#: gal/widgets/e-categories-master-list-array.c:83
+msgid "Strategies"
+msgstr "Strategaethau"
+
+#: gal/widgets/e-categories-master-list-array.c:84
+msgid "Suppliers"
+msgstr "Cyflenwyr"
+
+#: gal/widgets/e-categories-master-list-array.c:85
+msgid "Time & Expenses"
+msgstr "Amser a Threuliau"
+
+#: gal/widgets/e-categories-master-list-array.c:86
+msgid "VIP"
+msgstr "VIP"
+
+#: gal/widgets/e-categories-master-list-array.c:87
+msgid "Waiting"
+msgstr "Aros"
+
+#: gal/widgets/e-categories-master-list-dialog-model.c:192
+#: gal/widgets/e-categories-master-list-dialog.c:143
+#: gal/widgets/e-categories-master-list-option-menu.c:168
+msgid "ECML"
+msgstr "ECML"
+
+#: gal/widgets/e-categories-master-list-dialog-model.c:193
+#: gal/widgets/e-categories-master-list-dialog.c:144
+#: gal/widgets/e-categories-master-list-option-menu.c:169
+msgid "ECategoriesMasterListCombo"
+msgstr "ECategoriesMasterListCombo"
+
+#: gal/widgets/e-categories-master-list-dialog.c:213
+msgid "* Click here to add a category *"
+msgstr "* Cliciwch yma i ychwanegu categori *"
+
+#: gal/widgets/e-categories-master-list-dialog.c:214
+msgid "Category"
+msgstr "Categori"
+
+#: gal/widgets/e-categories-master-list-dialog.glade.h:2
+msgid "Add Category"
+msgstr "Ychwanegu Categori"
+
+#: gal/widgets/e-categories-master-list-dialog.glade.h:3
+msgid "Edit Category"
+msgstr "Golygu Categori"
+
+#: gal/widgets/e-categories-master-list-dialog.glade.h:4
+msgid "Edit Global Category List"
+msgstr "Golygu'r Rhestr Gategoriau Gyffredinol"
+
+#: gal/widgets/e-categories-master-list-dialog.glade.h:5
+msgid "_Edit category:"
+msgstr "_Golygu categori:"
+
+#: gal/widgets/e-categories-master-list-dialog.glade.h:6
+msgid "_New category:"
+msgstr "Categori _newydd:"
+
+#: gal/widgets/e-categories-master-list-option-menu.c:69
+msgid "All Categories"
+msgstr "Pob Categori"
+
+#: gal/widgets/e-categories.c:116
+#: gal/widgets/e-categories.c:117
+msgid "Categories"
+msgstr "Categorïau"
+
+#: gal/widgets/e-categories.c:394
+msgid "Add to global category list"
+msgstr "Ychwanegu at y rhestr gategoriau gyffredinol"
+
+#: gal/widgets/e-categories.c:395
+msgid "Add all to global category list"
+msgstr "Ychwanegu pob un at y rhestr gategoriau gyffredinol"
+
+#: gal/widgets/e-categories.c:396
+msgid "Remove from global category list"
+msgstr "Tynnu o'r rhestr gategoriau gyffredinol"
+
+#: gal/widgets/e-categories.c:397
+msgid "Remove all from global category list"
+msgstr "Tynnu pob un o'r rhestr gategoriau gyffredinol"
+
+#: gal/widgets/e-categories.c:542
+msgid "Edit Categories"
+msgstr "Golygu Categoriau"
+
+#: gal/widgets/e-selection-model.c:210
+msgid "Sorter"
+msgstr "Trefnydd"
+
+#: gal/widgets/e-selection-model.c:217
+msgid "Selection Mode"
+msgstr "Modd Dewis"
+
+#: gal/widgets/e-selection-model.c:225
+msgid "Cursor Mode"
+msgstr "Modd Cyrchwr"
+
+#: gal/widgets/gal-categories.glade.h:2
+msgid "Edit Master Category List..."
+msgstr "Golygu'r Rhestr Gategoriau Gyffredinol"
+
+#: gal/widgets/gal-categories.glade.h:3
+msgid "Item(s) belong to these _categories:"
+msgstr "Eitem(au) yn perthyn i'r _categoriau yma:"
+
+#: gal/widgets/gal-categories.glade.h:4
+msgid "_Available Categories:"
+msgstr "Categoriau _Ar Gael:"
+
+#: gal/widgets/gal-categories.glade.h:5
+msgid "categories"
+msgstr "categoriau"
+

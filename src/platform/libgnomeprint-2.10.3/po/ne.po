@@ -1,0 +1,411 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: libgnomeprint.HEAD.ne.po\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-12-11 04:36+0100\n"
+"PO-Revision-Date: 2005-01-23 22:52+0545\n"
+"Last-Translator: rajeev shrestha <rajeev_rajee01@hotmail.com.np>\n"
+"Language-Team: Nepali <info@mpp.org.np>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Poedit-Language: Nepali\n"
+"X-Poedit-Country: NEPAL\n"
+"X-Poedit-SourceCharset: utf-8\n"
+
+#: data/globals.xml.in.h:1
+msgid "1/3 A4"
+msgstr "१/३ ए४"
+
+#: data/globals.xml.in.h:2
+msgid "1/3 A5"
+msgstr "१/३ ए५"
+
+#: data/globals.xml.in.h:3
+msgid "1/4 A3"
+msgstr "१/४ ए३"
+
+#: data/globals.xml.in.h:4
+msgid "1/4 A4"
+msgstr "१/४ ए४"
+
+#: data/globals.xml.in.h:5
+msgid "1/8 A4"
+msgstr "१/८ ए४"
+
+#: data/globals.xml.in.h:6
+msgid "2 pages to 1"
+msgstr "१मा २पृष्ठहरू"
+
+#: data/globals.xml.in.h:7
+msgid "4 pages to 1"
+msgstr "१मा ४पृष्ठहरू"
+
+#: data/globals.xml.in.h:8
+msgid "A0"
+msgstr "ए०"
+
+#: data/globals.xml.in.h:9
+msgid "A1"
+msgstr "ए१"
+
+#: data/globals.xml.in.h:10
+msgid "A10"
+msgstr "ए१०"
+
+#: data/globals.xml.in.h:11
+msgid "A2"
+msgstr "ए२"
+
+#: data/globals.xml.in.h:12
+msgid "A3"
+msgstr "ए३"
+
+#. FIXME: fill in all papers and units. (Lauris)
+#. * WARNING! Do not mess up with that - we use hardcoded numbers for base units!
+#: data/globals.xml.in.h:13
+#: libgnomeprint/gnome-print-paper.c:43
+msgid "A4"
+msgstr "ए४"
+
+#: data/globals.xml.in.h:14
+msgid "A5"
+msgstr "ए५"
+
+#: data/globals.xml.in.h:15
+msgid "A6"
+msgstr "ए६"
+
+#: data/globals.xml.in.h:16
+msgid "A7"
+msgstr "ए७"
+
+#: data/globals.xml.in.h:17
+msgid "A8"
+msgstr "ए८"
+
+#: data/globals.xml.in.h:18
+msgid "A9"
+msgstr "ए९"
+
+#: data/globals.xml.in.h:19
+msgid "B0"
+msgstr "बि०"
+
+#: data/globals.xml.in.h:20
+msgid "B1"
+msgstr "बि१"
+
+#: data/globals.xml.in.h:21
+msgid "B10"
+msgstr "बि१०"
+
+#: data/globals.xml.in.h:22
+msgid "B2"
+msgstr "बि२"
+
+#: data/globals.xml.in.h:23
+msgid "B3"
+msgstr "बि३"
+
+#: data/globals.xml.in.h:24
+msgid "B4"
+msgstr "बि४"
+
+#: data/globals.xml.in.h:25
+msgid "B5"
+msgstr "बि५"
+
+#: data/globals.xml.in.h:26
+msgid "B6"
+msgstr "बि६"
+
+#: data/globals.xml.in.h:27
+msgid "B7"
+msgstr "बि७"
+
+#: data/globals.xml.in.h:28
+msgid "B8"
+msgstr "बि८"
+
+#: data/globals.xml.in.h:29
+msgid "B9"
+msgstr "बि९"
+
+#: data/globals.xml.in.h:30
+msgid "C0"
+msgstr "सि०"
+
+#: data/globals.xml.in.h:31
+msgid "C1"
+msgstr "सि१"
+
+#: data/globals.xml.in.h:32
+msgid "C10"
+msgstr "सि१०"
+
+#: data/globals.xml.in.h:33
+msgid "C2"
+msgstr "सि२"
+
+#: data/globals.xml.in.h:34
+msgid "C3"
+msgstr "सि३"
+
+#: data/globals.xml.in.h:35
+msgid "C4"
+msgstr "सि४"
+
+#: data/globals.xml.in.h:36
+msgid "C5"
+msgstr "सि५"
+
+#: data/globals.xml.in.h:37
+msgid "C6"
+msgstr "सि६"
+
+#: data/globals.xml.in.h:38
+msgid "C6/C5 Envelope"
+msgstr "सि६/सि५ खाम"
+
+#: data/globals.xml.in.h:39
+msgid "C7"
+msgstr "सि७"
+
+#: data/globals.xml.in.h:40
+msgid "C8"
+msgstr "सि८"
+
+#: data/globals.xml.in.h:41
+msgid "C9"
+msgstr "सि९"
+
+#: data/globals.xml.in.h:42
+msgid "Custom"
+msgstr "अनुकूलन"
+
+#: data/globals.xml.in.h:43
+msgid "DL Envelope"
+msgstr "डि यल खाम"
+
+#: data/globals.xml.in.h:44
+msgid "Divided"
+msgstr "भाग गर्‍यो"
+
+#: data/globals.xml.in.h:45
+msgid "Envelope 6x9"
+msgstr "खाम ६x९"
+
+#: data/globals.xml.in.h:46
+msgid "Envelope No10"
+msgstr "खाम सङ्ख्या १०"
+
+#: data/globals.xml.in.h:47
+msgid "Folded"
+msgstr "मोड्यो"
+
+#: data/globals.xml.in.h:48
+msgid "Landscape"
+msgstr "ल्यानडस्केप"
+
+#: data/globals.xml.in.h:49
+msgid "Plain"
+msgstr "सादा"
+
+#: data/globals.xml.in.h:50
+msgid "Portrait"
+msgstr "पाट्रेट"
+
+#: data/globals.xml.in.h:51
+msgid "Rotated 180 degrees"
+msgstr "१८० डिग्री घुमाइयो"
+
+#: data/globals.xml.in.h:52
+msgid "Rotated 270 degrees"
+msgstr "२७० डिग्रि घुमाइयो"
+
+#: data/globals.xml.in.h:53
+msgid "Rotated 90 degrees"
+msgstr "९० डिग्री घुमाइयो"
+
+#: data/globals.xml.in.h:54
+msgid "Straight"
+msgstr "सिधा"
+
+#: data/globals.xml.in.h:55
+msgid "US Executive"
+msgstr "यु यस कार्यकारिणी"
+
+#: data/globals.xml.in.h:56
+msgid "US Legal"
+msgstr "यु यस वैध"
+
+#: data/globals.xml.in.h:57
+msgid "US Letter"
+msgstr "यु यस अक्षर"
+
+#: data/globals.xml.in.h:58
+msgid "Upside down landscape"
+msgstr "उभिन्डो ल्यानस्केप"
+
+#: data/globals.xml.in.h:59
+msgid "Upside down portrait"
+msgstr "उभिन्सो पोट्रेट"
+
+#: data/printers/GENERIC.xml.in.h:1
+msgid "Generic Postscript"
+msgstr "जातीगत पाश्चलिपि"
+
+#: data/printers/PDF-WRITER.xml.in.h:1
+msgid "Create a PDF document"
+msgstr "एउटा पि डि यफ कागजात सिर्जना गर"
+
+#: libgnomeprint/gnome-font-face.c:494
+msgid "The quick brown fox jumps over the lazy dog."
+msgstr "फुर्तिलो खैरो फ्याउरो अल्छी कुकुरकोमाथि बाट उफ्रिन्छ।"
+
+#: libgnomeprint/gnome-print-job.c:129
+msgid "Job Configuration"
+msgstr "कार्य समायोजना"
+
+#: libgnomeprint/gnome-print-job.c:130
+msgid "The configuration for the print job"
+msgstr "छाप्ने कार्यको निम्ति समायोजना"
+
+#. Do not insert any elements before/between first 4
+#: libgnomeprint/gnome-print-unit.c:36
+msgid "Unit"
+msgstr "एकाइ"
+
+#: libgnomeprint/gnome-print-unit.c:36
+msgid "Units"
+msgstr "इकाइहरु"
+
+#: libgnomeprint/gnome-print-unit.c:37
+msgid "Point"
+msgstr "बिन्दु"
+
+#: libgnomeprint/gnome-print-unit.c:37
+msgid "Pt"
+msgstr "बिन्दु"
+
+#: libgnomeprint/gnome-print-unit.c:37
+msgid "Points"
+msgstr "बिन्दुहरू"
+
+#: libgnomeprint/gnome-print-unit.c:37
+msgid "Pts"
+msgstr "बिन्दुहरू"
+
+#: libgnomeprint/gnome-print-unit.c:38
+msgid "Userspace unit"
+msgstr "प्रयोगकर्ताक्षेत्र एकाइ"
+
+#: libgnomeprint/gnome-print-unit.c:38
+msgid "User"
+msgstr "प्रयोगकर्ता"
+
+#: libgnomeprint/gnome-print-unit.c:38
+msgid "Userspace units"
+msgstr "कार्यकक्षेत्रका इकाईहरु"
+
+#: libgnomeprint/gnome-print-unit.c:39
+msgid "Pixel"
+msgstr "पिक्सेल"
+
+#: libgnomeprint/gnome-print-unit.c:39
+msgid "Px"
+msgstr ""
+
+#: libgnomeprint/gnome-print-unit.c:39
+msgid "Pixels"
+msgstr "पिक्सेलहरू"
+
+#. You can add new elements from this point forward
+#: libgnomeprint/gnome-print-unit.c:41
+msgid "Percent"
+msgstr "प्रतिशत"
+
+#: libgnomeprint/gnome-print-unit.c:41
+msgid "%"
+msgstr "%"
+
+#: libgnomeprint/gnome-print-unit.c:41
+msgid "Percents"
+msgstr "प्रतिशतहरू"
+
+#: libgnomeprint/gnome-print-unit.c:42
+msgid "Millimeter"
+msgstr "मिलिमिटर"
+
+#: libgnomeprint/gnome-print-unit.c:42
+msgid "mm"
+msgstr "मि मि"
+
+#: libgnomeprint/gnome-print-unit.c:42
+msgid "Millimeters"
+msgstr "मिलिमिटरहरू"
+
+#: libgnomeprint/gnome-print-unit.c:43
+msgid "Centimeter"
+msgstr "सेन्टिमिटर"
+
+#: libgnomeprint/gnome-print-unit.c:43
+msgid "cm"
+msgstr "से मी"
+
+#: libgnomeprint/gnome-print-unit.c:43
+msgid "Centimeters"
+msgstr "सन्टिमिटरहरू"
+
+#: libgnomeprint/gnome-print-unit.c:44
+msgid "Inch"
+msgstr "इन्च"
+
+#: libgnomeprint/gnome-print-unit.c:44
+msgid "in"
+msgstr "इ"
+
+#: libgnomeprint/gnome-print-unit.c:44
+msgid "Inches"
+msgstr "इन्चहरू"
+
+#: libgnomeprint/modules/cups/gnome-print-cups.c:334
+msgid "on the weekend"
+msgstr "सप्‍तान्तमा"
+
+#: libgnomeprint/modules/cups/gnome-print-cups.c:336
+msgid "between midnight and 8 a.m."
+msgstr "मध्यरात र ८ ए.यम.को बीचमा"
+
+#. gpa_option_item_new (node,"night",_("between 6 p.m. and 6 a.m."));
+#: libgnomeprint/modules/cups/gnome-print-cups.c:338
+msgid "between 6 p.m. and 6 a.m."
+msgstr "६ पि.यम. र ६ ए.यम.को बीचमा"
+
+#: libgnomeprint/modules/cups/gnome-print-cups.c:340
+msgid "between 4 p.m. and midnight"
+msgstr "४ पि.यम.र मध्यरातको बीचमा"
+
+#: libgnomeprint/modules/cups/gnome-print-cups.c:341
+msgid "between 6 a.m. and 6 p.m."
+msgstr "६ ए.यम. र ६ पि.यम.को बीचमा"
+
+#: libgnomeprint/modules/cups/gnome-print-cups.c:342
+msgid "when manually released"
+msgstr "जब हातले जारी गर्दा"
+
+#: libgnomeprint/modules/cups/gnome-print-cups.c:343
+msgid "immediately"
+msgstr "तुरुन्त"
+
+#: libgnomeprint/modules/lpd/gnome-print-lpd.c:116
+#, c-format
+msgid "%s (via lpr)"
+msgstr ""
+

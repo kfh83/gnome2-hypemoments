@@ -1,0 +1,149 @@
+<section id="section-db2html-autotoc">
+  <title>Automatic Tables of Contents</title>
+  <variablelist>
+    <title>Templates</title>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.autotoc.css">
+          <function role="template">db2html.autotoc.css</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Create CSS for tables of contents
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.autotoc.label">
+          <function role="template">db2html.autotoc.label</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Generate a label for an entry in a table of contents
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.autotoc.flat">
+          <function role="template">db2html.autotoc.flat</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Create a table of contents
+  </para>
+      </listitem>
+    </varlistentry>
+  </variablelist>
+  <refentry id="db2html.autotoc.css">
+    <indexterm>
+      <primary>db2html.autotoc.css</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.autotoc.css</refname>
+      <refpurpose>
+    Create CSS for tables of contents
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Parameters</title>
+      <para>This template has no parameters.</para>
+    </refsection>
+  </refentry>
+  <refentry id="db2html.autotoc.label">
+    <indexterm>
+      <primary>db2html.autotoc.label</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.autotoc.label</refname>
+      <refpurpose>
+    Generate a label for an entry in a table of contents
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Parameters</title>
+      <variablelist>
+        <varlistentry>
+          <term>
+            <parameter>node</parameter>
+          </term>
+          <listitem>
+            <para>
+      The element for which to generate a label
+    </para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+    </refsection>
+  </refentry>
+  <refentry id="db2html.autotoc.flat">
+    <indexterm>
+      <primary>db2html.autotoc.flat</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.autotoc.flat</refname>
+      <refpurpose>
+    Create a table of contents
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Parameters</title>
+      <variablelist>
+        <varlistentry>
+          <term>
+            <parameter>node</parameter>
+          </term>
+          <listitem>
+            <para>
+      The node for which to create a table of contents
+    </para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>
+            <parameter>info</parameter>
+          </term>
+          <listitem>
+            <para>
+      The info child element of <parameter>node</parameter>
+    </para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>
+            <parameter>divisions</parameter>
+          </term>
+          <listitem>
+            <para>
+      The division-level child elements of <parameter>node</parameter>
+    </para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>
+            <parameter>toc_depth</parameter>
+          </term>
+          <listitem>
+            <para>
+      How deep to create table of content entries
+    </para>
+          </listitem>
+        </varlistentry>
+        <varlistentry>
+          <term>
+            <parameter>depth_of_chunk</parameter>
+          </term>
+          <listitem>
+            <para>
+      The depth of the containing chunk in the document
+    </para>
+          </listitem>
+        </varlistentry>
+      </variablelist>
+    </refsection>
+  </refentry>
+</section>

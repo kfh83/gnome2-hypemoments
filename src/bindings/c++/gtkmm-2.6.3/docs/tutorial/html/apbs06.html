@@ -1,0 +1,30 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>X Event signals</title><meta name="generator" content="DocBook XSL Stylesheets V1.65.1"><link rel="home" href="index.html" title="Programming with gtkmm"><link rel="up" href="apb.html" title="Appendix B. Signals"><link rel="previous" href="apbs05.html" title="Binding extra arguments"><link rel="next" href="apc.html" title="Appendix C. Creating your own signals"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="navheader"><table width="100%" summary="Navigation header"><tr><th colspan="3" align="center">X Event signals</th></tr><tr><td width="20%" align="left"><a accesskey="p" href="apbs05.html">Prev</a> </td><th width="60%" align="center">Appendix B. Signals</th><td width="20%" align="right"> <a accesskey="n" href="apc.html">Next</a></td></tr></table><hr></div><div class="sect1" lang="en"><div class="titlepage"><div><div><h2 class="title" style="clear: both"><a name="sec-xeventsignals"></a>X Event signals</h2></div></div><div></div></div><p>The Widget class has some special signals which correspond to the underlying X-Windows events. These are suffixed by <tt class="literal">_event</tt>; for instance, <tt class="literal">Widget::signal_button_pressed_event()</tt>.</p><p>
+You might occasionally find it useful to handle X events when there's something you
+can't accomplish with normal signals.  <tt class="literal">Gtk::Button</tt>, for
+example, does not send mouse-pointer coordinates with its <tt class="literal">clicked</tt>
+signal, but you could handle <tt class="literal">button_pressed_event</tt> if you needed this information.  X events are also
+often used to handle key-presses.
+</p><p>
+These signals behave slightly differently.  The value returned from the signal handler indicates whether it has fully "handled"
+the event.  If the value is <tt class="literal">false</tt> then gtkmm will pass the event on to the next signal handler.  If the value is <tt class="literal">true</tt> then no other signal handlers will need to be called.
+</p><p>
+Handling an X event doesn't affect the Widget's other
+signals.  If you handle <tt class="literal">button_pressed_event</tt> for
+<tt class="literal">Gtk::Button</tt>, you'll still be able to get the <tt class="literal">clicked</tt> signal.
+They are emitted at (nearly) the same time.
+</p><p>
+Here's a simple example:
+</p><pre class="programlisting">
+bool on_button_press(GdkEventButton* event);
+Gtk::Button button("label");
+button.signal_button_press_event().connect( sigc::ptr_fun(&amp;on_button_press) );
+</pre><p>
+</p><p>
+When the mouse is over the button and a mouse button is pressed,
+<tt class="literal">on_button_pressed()</tt> will be called.
+</p><p>
+<tt class="literal">GdkEventButton</tt> is a structure containing the event's parameters,
+such as the coordinates of the mouse pointer at the time the button
+was pressed.  There are several different types of <tt class="literal">GdkEvent</tt>
+structures for the various events.
+</p></div><div class="navfooter"><hr><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="apbs05.html">Prev</a> </td><td width="20%" align="center"><a accesskey="u" href="apb.html">Up</a></td><td width="40%" align="right"> <a accesskey="n" href="apc.html">Next</a></td></tr><tr><td width="40%" align="left" valign="top">Binding extra arguments </td><td width="20%" align="center"><a accesskey="h" href="index.html">Home</a></td><td width="40%" align="right" valign="top"> Appendix C. Creating your own signals</td></tr></table></div></body></html>

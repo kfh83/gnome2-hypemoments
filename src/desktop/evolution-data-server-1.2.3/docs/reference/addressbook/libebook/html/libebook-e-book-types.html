@@ -1,0 +1,172 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>e-book-types</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Evolution API Reference: libebook, the Addressbook Library">
+<link rel="up" href="ch01.html" title="Evolution API Reference: libebook, the Addressbook Library">
+<link rel="prev" href="libebook-e-book-async.html" title="e-book-async">
+<link rel="next" href="libebook-EAddressWestern.html" title="e-address-western">
+<meta name="generator" content="GTK-Doc V1.4 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Evolution API Reference: libebook, the Addressbook Library">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="libebook-e-book-async.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Evolution API Reference: libebook, the Addressbook Library</th>
+<td><a accesskey="n" href="libebook-EAddressWestern.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="libebook-e-book-types"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">e-book-types</span></h2>
+<p>e-book-types &#8212; 
+Client-side GOBject which exposes the
+Evolution:BookListener interface.</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+#define     <a href="libebook-e-book-types.html#E-BOOK-ERROR:CAPS">E_BOOK_ERROR</a>
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Quarks.html#GQuark"
+>GQuark</a>      <a href="libebook-e-book-types.html#e-book-error-quark">e_book_error_quark</a>              (void);
+enum        <a href="libebook-e-book-types.html#EBookStatus">EBookStatus</a>;
+enum        <a href="libebook-e-book-types.html#EBookViewStatus">EBookViewStatus</a>;
+enum        <a href="libebook-e-book-types.html#EBookChangeType">EBookChangeType</a>;
+            <a href="libebook-e-book-types.html#EBookChange">EBookChange</a>;
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2522124"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2523788"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2523795"></a><h3>
+<a name="E-BOOK-ERROR:CAPS"></a>E_BOOK_ERROR</h3>
+<a class="indexterm" name="id2523803"></a><pre class="programlisting">#define E_BOOK_ERROR e_book_error_quark()
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2523819"></a><h3>
+<a name="e-book-error-quark"></a>e_book_error_quark ()</h3>
+<a class="indexterm" name="id2523829"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Quarks.html#GQuark"
+>GQuark</a>      e_book_error_quark              (void);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2523865"></a><h3>
+<a name="EBookStatus"></a>enum EBookStatus</h3>
+<a class="indexterm" name="id2528018"></a><pre class="programlisting">typedef enum {
+	E_BOOK_ERROR_OK,
+	E_BOOK_ERROR_INVALID_ARG,
+	E_BOOK_ERROR_BUSY,
+	E_BOOK_ERROR_REPOSITORY_OFFLINE,
+	E_BOOK_ERROR_NO_SUCH_BOOK,
+	E_BOOK_ERROR_NO_SELF_CONTACT,
+	E_BOOK_ERROR_SOURCE_NOT_LOADED,
+	E_BOOK_ERROR_SOURCE_ALREADY_LOADED,
+	E_BOOK_ERROR_PERMISSION_DENIED,
+	E_BOOK_ERROR_CONTACT_NOT_FOUND,
+	E_BOOK_ERROR_CONTACT_ID_ALREADY_EXISTS,
+	E_BOOK_ERROR_PROTOCOL_NOT_SUPPORTED,
+	E_BOOK_ERROR_CANCELLED,
+	E_BOOK_ERROR_COULD_NOT_CANCEL,
+	E_BOOK_ERROR_AUTHENTICATION_FAILED,
+	E_BOOK_ERROR_AUTHENTICATION_REQUIRED,
+	E_BOOK_ERROR_TLS_NOT_AVAILABLE,
+	E_BOOK_ERROR_CORBA_EXCEPTION,
+	E_BOOK_ERROR_NO_SUCH_SOURCE,
+	E_BOOK_ERROR_OFFLINE_UNAVAILABLE,
+	E_BOOK_ERROR_OTHER_ERROR,
+	E_BOOK_ERROR_INVALID_SERVER_VERSION
+} EBookStatus;
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2531939"></a><h3>
+<a name="EBookViewStatus"></a>enum EBookViewStatus</h3>
+<a class="indexterm" name="id2563715"></a><pre class="programlisting">typedef enum {
+	E_BOOK_VIEW_STATUS_OK,
+	E_BOOK_VIEW_STATUS_TIME_LIMIT_EXCEEDED,
+	E_BOOK_VIEW_STATUS_SIZE_LIMIT_EXCEEDED,
+	E_BOOK_VIEW_ERROR_INVALID_QUERY,
+	E_BOOK_VIEW_ERROR_QUERY_REFUSED,
+	E_BOOK_VIEW_ERROR_OTHER_ERROR
+} EBookViewStatus;
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2528050"></a><h3>
+<a name="EBookChangeType"></a>enum EBookChangeType</h3>
+<a class="indexterm" name="id2528060"></a><pre class="programlisting">typedef enum {
+	E_BOOK_CHANGE_CARD_ADDED,
+	E_BOOK_CHANGE_CARD_DELETED,
+	E_BOOK_CHANGE_CARD_MODIFIED
+} EBookChangeType;
+</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2528078"></a><h3>
+<a name="EBookChange"></a>EBookChange</h3>
+<a class="indexterm" name="id2528087"></a><pre class="programlisting">typedef struct {
+	EBookChangeType  change_type;
+	EContact        *contact;
+} EBookChange;
+</pre>
+<p>
+
+</p>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="libebook-e-book-async.html"><b>&lt;&lt;&#160;e-book-async</b></a></td>
+<td align="right"><a accesskey="n" href="libebook-EAddressWestern.html"><b>e-address-western&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

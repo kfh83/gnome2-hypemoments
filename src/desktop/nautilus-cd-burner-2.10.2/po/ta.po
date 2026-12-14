@@ -1,0 +1,462 @@
+# translation of ta.po to Tamil
+# Tamil translation of Tamil CD Burner.
+# Copyright (C) 2003, 2004 Free Software Foundation, Inc.
+# Dinesh Nadarajah <n_dinesh@yahoo.com>, 2003.
+# Jayaradha N <jaya@pune.redhat.com>, 2004.
+#
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ta\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-09-04 04:15+0200\n"
+"PO-Revision-Date: 2004-09-04 15:40+0530\n"
+"Last-Translator: Jayaradha N <jaya@pune.redhat.com>\n"
+"Language-Team: Tamil <zhakanini@yahoogroups.com>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.3.1\n"
+"Plural-Forms: Plural-Forms: nplurals=2; plural=(n != 1);\n\n"
+"\n"
+
+#: bacon-cd-selection.c:187
+msgid "Unnamed CDROM"
+msgstr "பெயரில்லாத CD-ROM"
+
+#: burn-extension.c:64
+msgid "Unable to launch the cd burner application"
+msgstr "cd தயாரிக்கும் பயன்பாட்டை துவக்க முடியவில்லை"
+
+#: burn-extension.c:66
+msgid "Can't launch cd burner"
+msgstr "cd தயாரிப்பை துவக்க முடியவில்லை"
+
+#: burn-extension.c:146 burn-extension.c:173
+msgid "_Write to Disc..."
+msgstr "(_W)வட்டில்  எழுது...."
+
+#: burn-extension.c:147
+msgid "Write disc image to a CD or DVD disc"
+msgstr "வட்டின் பிம்பத்தை CD அல்லது DVD யில் எழுது"
+
+#: burn-extension.c:174 burn-extension.c:203
+msgid "Write contents to a CD or DVD disc"
+msgstr "உள்ளடக்கத்தை பிம்பத்தை CD அல்லது DVD யில் எழுது"
+
+#: burn-extension.c:202 cdburn.glade.h:15
+msgid "Write to Disc"
+msgstr "வட்டில் எழுது"
+
+#: cd-drive.c:744
+#, c-format
+msgid "Unnamed SCSI Drive (%s)"
+msgstr "பெயரில்லாத SCSI இயக்கி (%s)"
+
+#: cd-drive.c:1304
+msgid "File image"
+msgstr "கோப்பி பிம்பம்"
+
+#. This fits the "open64" and "open"-like messages
+#: cd-recorder.c:313
+msgid "The recorder could not be accessed"
+msgstr "பதிப்பானை அணுக முடியவில்லை"
+
+#: cd-recorder.c:316
+msgid "Not enough space available on the disc"
+msgstr "வட்டில் போதிய இடமில்லை"
+
+#: cd-recorder.c:319 cd-recorder.c:322 cd-recorder.c:373
+msgid "The files selected did not fit on the CD"
+msgstr "தேர்வு செய்த கோப்புகள் CD க்குள் பொருந்தவில்லை"
+
+#: cd-recorder.c:330
+msgid "Unhandled error, aborting"
+msgstr "குறைவாக கையாளப்பட்டது பிழை, முடிக்கப்பட்டது"
+
+#: cd-recorder.c:367
+msgid "The CD has already been recorded"
+msgstr "CD ஏற்கெனவே பதிவு செய்யப்பட்டது"
+
+#: cd-recorder.c:377
+msgid "All audio files must be stereo, 16-bit digital audio with 44100Hz samples"
+msgstr "எல்லா ஒலிக்கோப்புகள் ஸ்டீரியோ, 16-பிட் டிஜிட்டல் ஒலி 44100Hz மாதிரிகள்"
+
+#: cd-recorder.c:384
+msgid "The system is too slow to write the CD at this speed. Try a lower speed."
+msgstr "CD ஐ இந்த வேகத்தில் எழுத முடியாது, குறைவான வேகத்தில் முயலவும்."
+
+#: cd-recorder.c:503
+msgid "You can only burn 99 tracks on one disc"
+msgstr "99 தடங்களை மட்டுமே பதிவு செய்யவும்"
+
+#: cdburn.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: cdburn.glade.h:2
+msgid "*"
+msgstr "*"
+
+#: cdburn.glade.h:3
+msgid "<b>After Writing</b>"
+msgstr "<b>எழுதிய பின்</b>"
+
+#: cdburn.glade.h:4
+msgid "<b>Information</b>"
+msgstr "<b>தகவல்</b>"
+
+#: cdburn.glade.h:5
+msgid "<b>Write Options</b>"
+msgstr "<b>எழுதும் தேர்வு</b>"
+
+#: cdburn.glade.h:6
+msgid "<big><b>Writing files to disc progress</b></big>"
+msgstr "<big><b>கோப்புகள் வட்டில் எழுதப்படுகிறது</b></big>"
+
+#: cdburn.glade.h:7
+msgid "<i>Initializing...</i>"
+msgstr "<i>துவங்கப்படுகிறது...</i>"
+
+#: cdburn.glade.h:8
+msgid "Data size:"
+msgstr "தகவல் அளவு:"
+
+#: cdburn.glade.h:9
+msgid "Disc _name:"
+msgstr "(_n)வட்டின் பெயர்:"
+
+#: cdburn.glade.h:10
+msgid "E_ject disc"
+msgstr "(_j)வட்டை வெளியேற்று"
+
+#: cdburn.glade.h:11
+msgid "Label to identify disc"
+msgstr "CD யை கண்டறிய அதன் பெயர்"
+
+#: cdburn.glade.h:12
+msgid "Select the speed to use for the write"
+msgstr "எழுத வேண்டிய வேகத்தை தேர்வு செய்யவும்"
+
+#: cdburn.glade.h:13
+msgid ""
+"Selected files are to be written to a CD or DVD disc. This operation may "
+"take a long time, depending on data size and write speed."
+msgstr "தேர்வு செயப்பட்ட கோப்புகள் CD அல்லது DVD யில் எழுதப்படுகிறது. தகவலின் அளவு மற்றும் எழுதும் வேகத்தை பொருத்து நேரம் செலவாகும்"
+
+#: cdburn.glade.h:14
+msgid "Write _speed:"
+msgstr "(_s)எழுதும் வேகம்:"
+
+#: cdburn.glade.h:16
+msgid "Writing Files to Disc Progress"
+msgstr "கோப்புகளை வட்டில் எழுதுகிறது"
+
+#: cdburn.glade.h:17
+msgid "_Dummy write"
+msgstr "(_D)பொய் எழுதல்"
+
+#: cdburn.glade.h:18
+msgid "_Reuse these files for another disc"
+msgstr "(_R)கோப்பை மற்ற வட்டில் பயன்படுத்து"
+
+#: cdburn.glade.h:19
+msgid "_Write"
+msgstr "(_W)எழுது"
+
+#: cdburn.glade.h:20
+msgid "_Write disc to:"
+msgstr "(_W)வட்டில் எழுது:"
+
+#: make-iso.c:251
+msgid ""
+"Some files don't have a suitable name for a Windows-compatible CD.\n"
+"Do you want to continue with Windows compatibility disabled?"
+msgstr ""
+"வின்டோஸ் -பொருத்தமாக பெயர் இல்லை.\n"
+"விண்டோஸ் பொருத்தமில்லாமல் செயலை தொடர விருப்பமா?"
+
+#: make-iso.c:252
+msgid "Windows compatibility"
+msgstr "விண்டோஸ் பொருத்தம்"
+
+#: make-iso.c:576
+msgid "No files selected to write to CD."
+msgstr "CD யில் எழுத கோப்பு எதையும் தேர்வு செய்யவில்லை"
+
+#: make-iso.c:578 nautilus-cd-burner.c:1134
+msgid "No files selected"
+msgstr "கோப்பு எதுவும் தேர்வு செய்யப்படவில்லை"
+
+#: make-iso.c:659
+#, c-format
+msgid "Not enough space to store CD image (%ld Megabyte needed)"
+msgid_plural "Not enough space to store CD image (%ld Megabytes needed)"
+msgstr[0] "CD பிம்பத்தை சேமிக்குமளவிற்கு இடமில்லை (%ldமெகா பைட்கள் தேவை)"
+msgstr[1] "CD பிம்பத்தை சேமிக்குமளவிற்கு இடமில்லை (%ldமெகா பைட்கள் தேவை)"
+
+#: make-iso.c:664
+msgid "Not enough space"
+msgstr "போதிய இடமில்லை"
+
+#: make-iso.c:700
+msgid "Creating CD image"
+msgstr "CD பிம்பத்தை உருவாக்குகிறது"
+
+#: nautilus-cd-burner.c:137
+msgid " (invalid Unicode)"
+msgstr " (செல்லாத யூனிக்கோடு)"
+
+#: nautilus-cd-burner.c:283
+msgid "Preparing to write CD"
+msgstr "CD யில் எழுத தயாரிகிறது"
+
+#: nautilus-cd-burner.c:285
+msgid "Preparing to write DVD"
+msgstr "CD யில் எழுத தயாரிகிறது"
+
+#: nautilus-cd-burner.c:290
+msgid "Writing CD"
+msgstr "CDயில் எழுதுகிறது"
+
+#: nautilus-cd-burner.c:292
+msgid "Writing DVD"
+msgstr "CDயில் எழுதுகிறது"
+
+#: nautilus-cd-burner.c:297
+msgid "Fixating CD"
+msgstr "CD யில் பொருத்துகிறது"
+
+#: nautilus-cd-burner.c:299
+msgid "Fixating DVD"
+msgstr "CD யில் பொருத்துகிறது"
+
+#: nautilus-cd-burner.c:304
+msgid "Erasing CD"
+msgstr "CDயை அழிக்கிறது"
+
+#: nautilus-cd-burner.c:306
+msgid "Erasing DVD"
+msgstr "CDயை அழிக்கிறது"
+
+#: nautilus-cd-burner.c:332
+msgid "Please make sure another application is not using the disc."
+msgstr "இந்த வட்டை மற்ற பயன்பாடு உபயோகிக்கிறதா என்பதை உறுதிப்படுத்தவும்"
+
+#: nautilus-cd-burner.c:333
+msgid "Disc is busy"
+msgstr "வட்டு வேலையாக உள்ளது"
+
+#: nautilus-cd-burner.c:335
+msgid "Please insert a rewritable or blank media in the drive tray."
+msgstr "மேலெழுதும் வட்டு அல்லது வெற்று ஊடகத்தை தட்டில் சொருகவும்"
+
+#: nautilus-cd-burner.c:336
+msgid "Insert rewritable or blank media"
+msgstr "மேலெழுதும் வட்டு அல்லது வெற்று ஊடகத்தை சொருகவும்"
+
+#: nautilus-cd-burner.c:338
+msgid "Please insert a blank media in the drive tray."
+msgstr "வெற்று ஊடகத்தை சொருகவும்"
+
+#: nautilus-cd-burner.c:339
+msgid "Insert blank media"
+msgstr "வெற்று CD யை சொருகவும்"
+
+#: nautilus-cd-burner.c:341
+msgid "Please replace the in-drive media by a rewritable or blank media."
+msgstr "உள் இயக்கி ஊடகத்தை மேலெழுதும் வட்டு அல்லது வெற்று ஊடகத்தை சொருகவும்"
+
+#: nautilus-cd-burner.c:342
+msgid "Reload rewritable or blank media"
+msgstr "மேலெழுதும் வட்டு அல்லது வெற்று ஊடகத்தை மீளேற்றவும்"
+
+#: nautilus-cd-burner.c:344
+msgid "Please replace the in-drive media by a blank media."
+msgstr "உள் இயக்கி ஊடகத்தை மேலெழுதும் வட்டு அல்லது வெற்று ஊடகத்தை மாற்றவும்"
+
+#: nautilus-cd-burner.c:345
+msgid "Reload blank media"
+msgstr "வெற்று ஊடகத்டை மேலேற்றவும்"
+
+#: nautilus-cd-burner.c:373
+msgid "Disc writing error details"
+msgstr "வட்டு எழுதல் பிழை தகவல்"
+
+#: nautilus-cd-burner.c:379
+msgid "Detailed error output from cdrecord:"
+msgstr "சிடி பதிப்பில் உள்ள வெளியீட்டில் பிழை"
+
+#: nautilus-cd-burner.c:420
+#, c-format
+msgid ""
+"There was an error writing to the CD:\n"
+"%s"
+msgstr ""
+"CDயில் எழுதுவதில் பிழை:\n"
+"%s"
+
+#: nautilus-cd-burner.c:421
+msgid "There was an error writing to the CD"
+msgstr "CDயில் எழுதுவதில் பிழை"
+
+#: nautilus-cd-burner.c:422
+msgid "Error writing to CD"
+msgstr "CD யில் எழுதும் போது பிழை"
+
+#: nautilus-cd-burner.c:428
+msgid "_Details"
+msgstr "_விவரங்கள்"
+
+#: nautilus-cd-burner.c:501
+#, c-format
+msgid ""
+"A file named \"%s\" already exists.\n"
+"Do you want to overwrite it?"
+msgstr ""
+"கோப்பு \"%s\" ஏற்கெனவே உள்ளது.\n"
+"மேலெழுத விருப்பமா?"
+
+#: nautilus-cd-burner.c:503 nautilus-cd-burner.c:512
+msgid "_Overwrite"
+msgstr "(_O)மேலெழுது"
+
+#: nautilus-cd-burner.c:530
+msgid "Choose a filename for the cdrom image"
+msgstr "CD-ROM பிம்பத்திற்கான கோப்பு பெயரை தேர்வு செய்"
+
+#: nautilus-cd-burner.c:585
+#, c-format
+msgid "You do not have permissions to overwrite that file (%s)."
+msgstr "கோப்பை மேலெழுத உங்களுக்கு அனுமதி உள்ளதா(%s)."
+
+#: nautilus-cd-burner.c:586 nautilus-cd-burner.c:599
+msgid "File image creation failed"
+msgstr "கோப்பு பிம்ப உருவாக்கத்தில் தோல்வி"
+
+#: nautilus-cd-burner.c:598
+#, c-format
+msgid "You do not have permissions to create that file (%s)."
+msgstr "கோப்பை உருவாக்க உங்களுக்கு அனுமதி உள்ளதா (%s)."
+
+#: nautilus-cd-burner.c:661
+#, c-format
+msgid "Completed writing %s"
+msgstr "எழுதுவதை தவிர் %s"
+
+#: nautilus-cd-burner.c:719
+msgid "Complete"
+msgstr "முடிந்தது"
+
+#: nautilus-cd-burner.c:782
+msgid "Maximum Possible"
+msgstr "அதிகபட்ச"
+
+#: nautilus-cd-burner.c:859
+#, c-format
+msgid "%d MB"
+msgstr "%d MB"
+
+#.
+#. translators: see strftime man page for meaning of %b, %d and %Y
+#. the maximum length for this field is 32 bytes
+#.
+#: nautilus-cd-burner.c:887
+msgid "Personal Data, %b %d, %Y"
+msgstr "தனிப்பட்ட தகவல், %b %d, %Y"
+
+#: nautilus-cd-burner.c:920
+msgid "Cancel write"
+msgstr "எழுதுவதை ரத்துசெய்"
+
+#: nautilus-cd-burner.c:921
+msgid ""
+"Are you sure you want to cancel the disc write operation?\n"
+"Some optical media drives may require that you restart the machine to get it "
+"working again."
+msgstr ""
+"CD எழுதல் செயலை ரத்து செய்ய விருப்பமா?\n"
+"சில CDஎழுதிகள் மீண்டும் துவக்க கணியை மீண்டும் துவக்க சொல்லும்."
+
+#: nautilus-cd-burner.c:925
+msgid "Continue"
+msgstr "தொடரவும்"
+
+#: nautilus-cd-burner.c:977
+#, c-format
+msgid "There was a problem displaying the help contents: %s."
+msgstr "உதவியை காட்டுவதில் சிக்கல் : பிழை:\n%s"
+
+#: nautilus-cd-burner.c:978
+msgid "Cannot display help"
+msgstr "உதவியை காட்ட முடியவில்லை"
+
+#: nautilus-cd-burner.c:1093
+msgid "Too many parameters"
+msgstr "அதிக அளவுருகள்"
+
+#: nautilus-cd-burner.c:1094
+msgid "Too many parameters were passed to the application."
+msgstr "பயன்பாட்டில் அதிக அளவுருக்கள் அனுப்பப்பட்டது"
+
+#: nautilus-cd-burner.c:1116
+#, c-format
+msgid "The file '%s' is not a valid CD image."
+msgstr "கோப்பு '%s' செல்லாத CD பிம்பம்"
+
+#: nautilus-cd-burner.c:1119
+msgid "Not a valid CD image"
+msgstr "செல்லாத CD பிம்பம்"
+
+#: nautilus-cd-burner.c:1135
+msgid ""
+"You need to copy the files you want to write to disc to the CD/DVD Creator "
+"window. Would you like to open it now?"
+msgstr "எழுத வேண்டிய கோப்புகளை CD/DVD உருவாக்கி சாளரத்திற்கு நகர்த்த வேண்டும். சாளரத்தை திறக்க விருப்பமா?"
+
+#: nautilus-cd-burner.c:1137
+msgid "Open CD/DVD Creator"
+msgstr "CD/DVD உருவாக்கியை திற"
+
+#: ncb.schemas.in.h:1
+msgid "Default burn speed"
+msgstr "தயாராகும் வேகம்"
+
+#: ncb.schemas.in.h:2
+msgid "Default speed at which the media will be written."
+msgstr "ஊடகத்தில் எழுதும் வேகம்"
+
+#: ncb.schemas.in.h:3
+msgid "Directory for the temporary ISO images"
+msgstr "தற்காலிக ISO பிம்பத்திற்கான அடைவு"
+
+#: ncb.schemas.in.h:4
+msgid ""
+"Directory used for the temporary ISO images, leave blank to use the default "
+"system temporary directory."
+msgstr "தற்காலிக ISO பிம்பத்திற்கான அடைவு, இயல்பான தற்காலிக அடைவை பயன்படுத்த வெற்றாக விடவும்"
+
+#: ncb.schemas.in.h:5
+msgid "Enable Burnproof option"
+msgstr "Burnproof தேர்வை செயல்படுத்தவும்"
+
+#: ncb.schemas.in.h:6
+msgid "Enable debug"
+msgstr "பிழை திருத்தலை செயல்படுத்து"
+
+#: ncb.schemas.in.h:7
+msgid "Enable overburn"
+msgstr "overburn செயல்படுத்தப்பட்டது"
+
+#: ncb.schemas.in.h:8
+msgid "Whether to allow the data to exceed the size of the physical medium."
+msgstr "ஊடகத்தின் அளவை விட தகவலின் அளவு பெரிதாவதை அனுமதிக்கவா"
+
+#: ncb.schemas.in.h:9
+msgid "Whether to enable the debugging for CD Recording."
+msgstr "CD பதிவிற்கான பிழை திருத்தலை செயல்படுத்தவா"
+
+#: ncb.schemas.in.h:10
+msgid "Whether to use the Burnproof option available on some recorders."
+msgstr "இதே பதிவில் உள்ள Burnproof தேர்வை பயன்படுத்தவா"
+

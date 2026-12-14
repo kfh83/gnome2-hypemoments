@@ -1,0 +1,439 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="E2kSecurityDescriptor">
+<refmeta>
+<refentrytitle>E2kSecurityDescriptor</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>XIMIAN-CONNECTOR Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>E2kSecurityDescriptor</refname><refpurpose>Windows Security Descriptor</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+struct      <link linkend="E2kSecurityDescriptor-struct">E2kSecurityDescriptor</link>;
+<link linkend="E2kSecurityDescriptor">E2kSecurityDescriptor</link>* <link linkend="e2k-security-descriptor-new">e2k_security_descriptor_new</link>
+                                            (<link linkend="xmlNodePtr">xmlNodePtr</link> xml_form,
+                                             <link linkend="GByteArray">GByteArray</link> *binary_form);
+<link linkend="GByteArray">GByteArray</link>* <link linkend="e2k-security-descriptor-to-binary">e2k_security_descriptor_to_binary</link>
+                                            (<link linkend="E2kSecurityDescriptor">E2kSecurityDescriptor</link> *sd);
+
+<link linkend="GList">GList</link>*      <link linkend="e2k-security-descriptor-get-sids">e2k_security_descriptor_get_sids</link>
+                                            (<link linkend="E2kSecurityDescriptor">E2kSecurityDescriptor</link> *sd);
+<link linkend="E2kSid">E2kSid</link>*     <link linkend="e2k-security-descriptor-get-default">e2k_security_descriptor_get_default</link>
+                                            (<link linkend="E2kSecurityDescriptor">E2kSecurityDescriptor</link> *sd);
+<link linkend="void">void</link>        <link linkend="e2k-security-descriptor-remove-sid">e2k_security_descriptor_remove_sid</link>
+                                            (<link linkend="E2kSecurityDescriptor">E2kSecurityDescriptor</link> *sd,
+                                             <link linkend="E2kSid">E2kSid</link> *sid);
+
+enum        <link linkend="E2kPermissionsRole">E2kPermissionsRole</link>;
+const <link linkend="char">char</link>* <link linkend="e2k-permissions-role-get-name">e2k_permissions_role_get_name</link>   (<link linkend="E2kPermissionsRole">E2kPermissionsRole</link> role);
+<link linkend="guint32">guint32</link>     <link linkend="e2k-permissions-role-get-perms">e2k_permissions_role_get_perms</link>  (<link linkend="E2kPermissionsRole">E2kPermissionsRole</link> role);
+<link linkend="E2kPermissionsRole">E2kPermissionsRole</link> <link linkend="e2k-permissions-role-find">e2k_permissions_role_find</link>
+                                            (<link linkend="guint">guint</link> perms);
+
+<link linkend="guint32">guint32</link>     <link linkend="e2k-security-descriptor-get-permissions">e2k_security_descriptor_get_permissions</link>
+                                            (<link linkend="E2kSecurityDescriptor">E2kSecurityDescriptor</link> *sd,
+                                             <link linkend="E2kSid">E2kSid</link> *sid);
+<link linkend="void">void</link>        <link linkend="e2k-security-descriptor-set-permissions">e2k_security_descriptor_set_permissions</link>
+                                            (<link linkend="E2kSecurityDescriptor">E2kSecurityDescriptor</link> *sd,
+                                             <link linkend="E2kSid">E2kSid</link> *sid,
+                                             <link linkend="guint32">guint32</link> perms);
+#define     <link linkend="E2K-PERMISSION-READ-ANY:CAPS">E2K_PERMISSION_READ_ANY</link>
+#define     <link linkend="E2K-PERMISSION-CREATE:CAPS">E2K_PERMISSION_CREATE</link>
+#define     <link linkend="E2K-PERMISSION-EDIT-OWNED:CAPS">E2K_PERMISSION_EDIT_OWNED</link>
+#define     <link linkend="E2K-PERMISSION-DELETE-OWNED:CAPS">E2K_PERMISSION_DELETE_OWNED</link>
+#define     <link linkend="E2K-PERMISSION-EDIT-ANY:CAPS">E2K_PERMISSION_EDIT_ANY</link>
+#define     <link linkend="E2K-PERMISSION-DELETE-ANY:CAPS">E2K_PERMISSION_DELETE_ANY</link>
+#define     <link linkend="E2K-PERMISSION-CREATE-SUBFOLDER:CAPS">E2K_PERMISSION_CREATE_SUBFOLDER</link>
+#define     <link linkend="E2K-PERMISSION-OWNER:CAPS">E2K_PERMISSION_OWNER</link>
+#define     <link linkend="E2K-PERMISSION-CONTACT:CAPS">E2K_PERMISSION_CONTACT</link>
+#define     <link linkend="E2K-PERMISSION-FOLDER-VISIBLE:CAPS">E2K_PERMISSION_FOLDER_VISIBLE</link>
+#define     <link linkend="E2K-PERMISSION-EDIT-MASK:CAPS">E2K_PERMISSION_EDIT_MASK</link>
+#define     <link linkend="E2K-PERMISSION-DELETE-MASK:CAPS">E2K_PERMISSION_DELETE_MASK</link>
+
+</synopsis>
+</refsynopsisdiv>
+
+<refsect1>
+<title>Object Hierarchy</title>
+<synopsis>
+
+  <link linkend="GObject">GObject</link>
+   +----E2kSecurityDescriptor
+</synopsis>
+
+</refsect1>
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+Every object in the Exchange database has a security descriptor that
+controls access to it. (This includes both folders and items, but
+security descriptors for items are virtually always inherited from
+their parent folders in well-defined ways, so we don&rsquo;t bother
+thinking about them.)
+</para>
+
+<para>
+The Exchange 2000 Web Storage System has a nifty sytem for translating
+Windows security descriptors into XML and back, which unfortunately we
+cannot use, because it's buggy. So we have to generate binary format
+security descriptors, as described below.
+</para>
+
+<para>
+When considering folder permissions, it is important to remember that
+while the Exchange database <emphasis>looks</emphasis> like a file
+system when accessed via WebDAV, it does not behave like a filesystem
+internally. In particular, access to an object is controlled only by
+its <emphasis>own</emphasis> security descriptor; you do not need to
+have &ldquo;folder visible&rdquo; permission on an object&rsquo;s
+parent in order to be able to access the object.
+</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="E2kSecurityDescriptor-struct"/>struct E2kSecurityDescriptor</title>
+<indexterm><primary>E2kSecurityDescriptor</primary></indexterm><programlisting>struct E2kSecurityDescriptor;</programlisting>
+<para>
+This represents a Windows <structname>SECURITY_DESCRIPTOR</structname>
+</para></refsect2>
+<refsect2>
+<title><anchor id="e2k-security-descriptor-new"/>e2k_security_descriptor_new ()</title>
+<indexterm><primary>e2k_security_descriptor_new</primary></indexterm><programlisting><link linkend="E2kSecurityDescriptor">E2kSecurityDescriptor</link>* e2k_security_descriptor_new
+                                            (<link linkend="xmlNodePtr">xmlNodePtr</link> xml_form,
+                                             <link linkend="GByteArray">GByteArray</link> *binary_form);</programlisting>
+<para>
+Constructs an <link linkend="E2kSecurityDescriptor"><type>E2kSecurityDescriptor</type></link> from the data in <parameter>xml_form</parameter> and
+<parameter>binary_form</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>xml_form</parameter>&nbsp;:</term>
+<listitem><simpara> the XML form of the folder's security descriptor
+(The "http://schemas.microsoft.com/exchange/security/descriptor"
+property, aka <literal>E2K_PR_EXCHANGE_SD_XML</literal>)
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>binary_form</parameter>&nbsp;:</term>
+<listitem><simpara> the binary form of the folder's security descriptor
+(The "http://schemas.microsoft.com/exchange/ntsecuritydescriptor"
+property, aka <literal>E2K_PR_EXCHANGE_SD_BINARY</literal>)
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the security descriptor, or <literal>NULL</literal> if the data could
+not be parsed.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-security-descriptor-to-binary"/>e2k_security_descriptor_to_binary ()</title>
+<indexterm><primary>e2k_security_descriptor_to_binary</primary></indexterm><programlisting><link linkend="GByteArray">GByteArray</link>* e2k_security_descriptor_to_binary
+                                            (<link linkend="E2kSecurityDescriptor">E2kSecurityDescriptor</link> *sd);</programlisting>
+<para>
+Converts <parameter>sd</parameter> back to binary (<link linkend="E2K-PR-EXCHANGE-SD-BINARY:CAPS"><type>E2K_PR_EXCHANGE_SD_BINARY</type></link>) form
+so it can be PROPPATCHed back to the server.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>sd</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kSecurityDescriptor"><type>E2kSecurityDescriptor</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the binary form of <parameter>sd</parameter>.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-security-descriptor-get-sids"/>e2k_security_descriptor_get_sids ()</title>
+<indexterm><primary>e2k_security_descriptor_get_sids</primary></indexterm><programlisting><link linkend="GList">GList</link>*      e2k_security_descriptor_get_sids
+                                            (<link linkend="E2kSecurityDescriptor">E2kSecurityDescriptor</link> *sd);</programlisting>
+<para>
+Returns a <link linkend="GList"><type>GList</type></link> containing the SIDs of each user or group
+represented in <parameter>sd</parameter>. You can pass these SIDs to
+<link linkend="e2k-security-descriptor-get-permissions"><function>e2k_security_descriptor_get_permissions()</function></link>,
+<link linkend="e2k-security-descriptor-set-permissions"><function>e2k_security_descriptor_set_permissions()</function></link>, and
+<link linkend="e2k-security-descriptor-remove-sid"><function>e2k_security_descriptor_remove_sid()</function></link>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>sd</parameter>&nbsp;:</term>
+<listitem><simpara> a security descriptor
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> a list of SIDs. The caller must free the list
+with <link linkend="g-list-free"><function>g_list_free()</function></link>, but should not free the contents.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-security-descriptor-get-default"/>e2k_security_descriptor_get_default ()</title>
+<indexterm><primary>e2k_security_descriptor_get_default</primary></indexterm><programlisting><link linkend="E2kSid">E2kSid</link>*     e2k_security_descriptor_get_default
+                                            (<link linkend="E2kSecurityDescriptor">E2kSecurityDescriptor</link> *sd);</programlisting>
+<para>
+Returns an <link linkend="E2kSid"><type>E2kSid</type></link> corresponding to the default permissions
+associated with <parameter>sd</parameter>. You can pass this to
+<link linkend="e2k-security-descriptor-get-permissions"><function>e2k_security_descriptor_get_permissions()</function></link> and
+<link linkend="e2k-security-descriptor-set-permissions"><function>e2k_security_descriptor_set_permissions()</function></link>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>sd</parameter>&nbsp;:</term>
+<listitem><simpara> a security descriptor
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the "Default" SID
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-security-descriptor-remove-sid"/>e2k_security_descriptor_remove_sid ()</title>
+<indexterm><primary>e2k_security_descriptor_remove_sid</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_security_descriptor_remove_sid
+                                            (<link linkend="E2kSecurityDescriptor">E2kSecurityDescriptor</link> *sd,
+                                             <link linkend="E2kSid">E2kSid</link> *sid);</programlisting>
+<para>
+Removes <parameter>sid</parameter> from <parameter>sd</parameter>. If <parameter>sid</parameter> is a user, this means s/he will now
+have only the default permissions on <parameter>sd</parameter> (unless s/he is a member
+of a group that is also present in <parameter>sd</parameter>.)</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>sd</parameter>&nbsp;:</term>
+<listitem><simpara> a security descriptor
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>sid</parameter>&nbsp;:</term>
+<listitem><simpara> a SID
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2kPermissionsRole"/>enum E2kPermissionsRole</title>
+<indexterm><primary>E2kPermissionsRole</primary></indexterm><programlisting>typedef enum {
+	E2K_PERMISSIONS_ROLE_OWNER,
+	E2K_PERMISSIONS_ROLE_PUBLISHING_EDITOR,
+	E2K_PERMISSIONS_ROLE_EDITOR,
+	E2K_PERMISSIONS_ROLE_PUBLISHING_AUTHOR,
+	E2K_PERMISSIONS_ROLE_AUTHOR,
+	E2K_PERMISSIONS_ROLE_NON_EDITING_AUTHOR,
+	E2K_PERMISSIONS_ROLE_REVIEWER,
+	E2K_PERMISSIONS_ROLE_CONTRIBUTOR,
+	E2K_PERMISSIONS_ROLE_NONE,
+
+	E2K_PERMISSIONS_ROLE_NUM_ROLES,
+	E2K_PERMISSIONS_ROLE_CUSTOM = -1
+} E2kPermissionsRole;
+</programlisting>
+<para>
+These identify some predefined sets of permissions; specifically, the
+ones used by Outlook&rsquo;s Folder Permissions dialog.
+</para></refsect2>
+<refsect2>
+<title><anchor id="e2k-permissions-role-get-name"/>e2k_permissions_role_get_name ()</title>
+<indexterm><primary>e2k_permissions_role_get_name</primary></indexterm><programlisting>const <link linkend="char">char</link>* e2k_permissions_role_get_name   (<link linkend="E2kPermissionsRole">E2kPermissionsRole</link> role);</programlisting>
+<para>
+Returns the localized name corresponding to <parameter>role</parameter></para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>role</parameter>&nbsp;:</term>
+<listitem><simpara> a permissions role
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the name
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-permissions-role-get-perms"/>e2k_permissions_role_get_perms ()</title>
+<indexterm><primary>e2k_permissions_role_get_perms</primary></indexterm><programlisting><link linkend="guint32">guint32</link>     e2k_permissions_role_get_perms  (<link linkend="E2kPermissionsRole">E2kPermissionsRole</link> role);</programlisting>
+<para>
+Returns the MAPI permissions associated with <parameter>role</parameter>. <parameter>role</parameter> may not
+be <literal>E2K_PERMISSIONS_ROLE_CUSTOM</literal>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>role</parameter>&nbsp;:</term>
+<listitem><simpara> a permissions role
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the MAPI permissions
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-permissions-role-find"/>e2k_permissions_role_find ()</title>
+<indexterm><primary>e2k_permissions_role_find</primary></indexterm><programlisting><link linkend="E2kPermissionsRole">E2kPermissionsRole</link> e2k_permissions_role_find
+                                            (<link linkend="guint">guint</link> perms);</programlisting>
+<para>
+Finds the <link linkend="E2kPermissionsRole"><type>E2kPermissionsRole</type></link> value associated with <parameter>perms</parameter>. If
+<parameter>perms</parameter> don't describe any standard role, the return value will be
+<literal>E2K_PERMISSIONS_ROLE_CUSTOM</literal></para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>perms</parameter>&nbsp;:</term>
+<listitem><simpara> MAPI permissions
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the role
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-security-descriptor-get-permissions"/>e2k_security_descriptor_get_permissions ()</title>
+<indexterm><primary>e2k_security_descriptor_get_permissions</primary></indexterm><programlisting><link linkend="guint32">guint32</link>     e2k_security_descriptor_get_permissions
+                                            (<link linkend="E2kSecurityDescriptor">E2kSecurityDescriptor</link> *sd,
+                                             <link linkend="E2kSid">E2kSid</link> *sid);</programlisting>
+<para>
+Computes the MAPI permissions associated with <parameter>sid</parameter>. (Only the
+permissions *directly* associated with <parameter>sid</parameter>, not any acquired via
+group memberships or the Default SID.)</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>sd</parameter>&nbsp;:</term>
+<listitem><simpara> a security descriptor
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>sid</parameter>&nbsp;:</term>
+<listitem><simpara> a SID
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the MAPI permissions
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-security-descriptor-set-permissions"/>e2k_security_descriptor_set_permissions ()</title>
+<indexterm><primary>e2k_security_descriptor_set_permissions</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_security_descriptor_set_permissions
+                                            (<link linkend="E2kSecurityDescriptor">E2kSecurityDescriptor</link> *sd,
+                                             <link linkend="E2kSid">E2kSid</link> *sid,
+                                             <link linkend="guint32">guint32</link> perms);</programlisting>
+<para>
+Updates or sets <parameter>sid</parameter>'s permissions on <parameter>sd</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>sd</parameter>&nbsp;:</term>
+<listitem><simpara> a security descriptor
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>sid</parameter>&nbsp;:</term>
+<listitem><simpara> a SID
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>perms</parameter>&nbsp;:</term>
+<listitem><simpara> the MAPI permissions
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2K-PERMISSION-READ-ANY:CAPS"/>E2K_PERMISSION_READ_ANY</title>
+<indexterm><primary>E2K_PERMISSION_READ_ANY</primary></indexterm><programlisting>#define E2K_PERMISSION_READ_ANY         0x001
+</programlisting>
+<para>
+This grants access to read any item in the folder, corresponding
+to Outlook&rsquo;s &ldquo;Read items&rdquo; permission.
+</para></refsect2>
+<refsect2>
+<title><anchor id="E2K-PERMISSION-CREATE:CAPS"/>E2K_PERMISSION_CREATE</title>
+<indexterm><primary>E2K_PERMISSION_CREATE</primary></indexterm><programlisting>#define E2K_PERMISSION_CREATE           0x002
+</programlisting>
+<para>
+This grants access to create new items (but not subfolders) in the
+folder, corresponding to Outlook&rsquo;s &ldquo;Create items&rdquo;
+permission.
+</para></refsect2>
+<refsect2>
+<title><anchor id="E2K-PERMISSION-EDIT-OWNED:CAPS"/>E2K_PERMISSION_EDIT_OWNED</title>
+<indexterm><primary>E2K_PERMISSION_EDIT_OWNED</primary></indexterm><programlisting>#define E2K_PERMISSION_EDIT_OWNED       0x008
+</programlisting>
+<para>
+This grants access to edit items in the folder that you created,
+corresponding to Outlook&rsquo;s &ldquo;Edit Own&rdquo; permission.
+</para></refsect2>
+<refsect2>
+<title><anchor id="E2K-PERMISSION-DELETE-OWNED:CAPS"/>E2K_PERMISSION_DELETE_OWNED</title>
+<indexterm><primary>E2K_PERMISSION_DELETE_OWNED</primary></indexterm><programlisting>#define E2K_PERMISSION_DELETE_OWNED     0x010
+</programlisting>
+<para>
+This grants access to delete items in the folder that you created,
+corresponding to Outlook&rsquo;s &ldquo;Delete Own&rdquo; permission.
+</para></refsect2>
+<refsect2>
+<title><anchor id="E2K-PERMISSION-EDIT-ANY:CAPS"/>E2K_PERMISSION_EDIT_ANY</title>
+<indexterm><primary>E2K_PERMISSION_EDIT_ANY</primary></indexterm><programlisting>#define E2K_PERMISSION_EDIT_ANY         0x020
+</programlisting>
+<para>
+This grants access to edit any item in the folder,
+corresponding to Outlook&rsquo;s &ldquo;Edit All&rdquo; permission.
+</para></refsect2>
+<refsect2>
+<title><anchor id="E2K-PERMISSION-DELETE-ANY:CAPS"/>E2K_PERMISSION_DELETE_ANY</title>
+<indexterm><primary>E2K_PERMISSION_DELETE_ANY</primary></indexterm><programlisting>#define E2K_PERMISSION_DELETE_ANY       0x040
+</programlisting>
+<para>
+This grants access to delete any item in the folder,
+corresponding to Outlook&rsquo;s &ldquo;Delete All&rdquo; permission.
+</para></refsect2>
+<refsect2>
+<title><anchor id="E2K-PERMISSION-CREATE-SUBFOLDER:CAPS"/>E2K_PERMISSION_CREATE_SUBFOLDER</title>
+<indexterm><primary>E2K_PERMISSION_CREATE_SUBFOLDER</primary></indexterm><programlisting>#define E2K_PERMISSION_CREATE_SUBFOLDER 0x080
+</programlisting>
+<para>
+This grants access to create new subfolders in the
+folder, corresponding to Outlook&rsquo;s &ldquo;Create subfolders&rdquo;
+permission.
+</para></refsect2>
+<refsect2>
+<title><anchor id="E2K-PERMISSION-OWNER:CAPS"/>E2K_PERMISSION_OWNER</title>
+<indexterm><primary>E2K_PERMISSION_OWNER</primary></indexterm><programlisting>#define E2K_PERMISSION_OWNER            0x100
+</programlisting>
+<para>
+This makes the user an owner of the folder, corresponding to
+Outlook&rsquo;s &ldquo;Owner&rdquo; permission. Among other things,
+this allows the user to edit the permissions on the folder.
+</para></refsect2>
+<refsect2>
+<title><anchor id="E2K-PERMISSION-CONTACT:CAPS"/>E2K_PERMISSION_CONTACT</title>
+<indexterm><primary>E2K_PERMISSION_CONTACT</primary></indexterm><programlisting>#define E2K_PERMISSION_CONTACT          0x200
+</programlisting>
+<para>
+This makes the user a contact person for the folder, corresponding to
+Outlook&rsquo;s &ldquo;Folder contact&rdquo; permission. This does not
+actually grant any permissions per se.
+</para></refsect2>
+<refsect2>
+<title><anchor id="E2K-PERMISSION-FOLDER-VISIBLE:CAPS"/>E2K_PERMISSION_FOLDER_VISIBLE</title>
+<indexterm><primary>E2K_PERMISSION_FOLDER_VISIBLE</primary></indexterm><programlisting>#define E2K_PERMISSION_FOLDER_VISIBLE   0x400
+</programlisting>
+<para>
+This grants access to see the folder and its contents, corresponding
+to Outlook&rsquo;s &ldquo;Folder visible&rdquo; permission.
+</para></refsect2>
+<refsect2>
+<title><anchor id="E2K-PERMISSION-EDIT-MASK:CAPS"/>E2K_PERMISSION_EDIT_MASK</title>
+<indexterm><primary>E2K_PERMISSION_EDIT_MASK</primary></indexterm><programlisting>#define E2K_PERMISSION_EDIT_MASK	(E2K_PERMISSION_EDIT_ANY | E2K_PERMISSION_EDIT_OWNED)
+</programlisting>
+<para>
+This is a mask of the bits that control item-editing permissions. To
+give the user &ldquo;Edit None&rdquo; permission, clear the bits in
+this mask.
+</para></refsect2>
+<refsect2>
+<title><anchor id="E2K-PERMISSION-DELETE-MASK:CAPS"/>E2K_PERMISSION_DELETE_MASK</title>
+<indexterm><primary>E2K_PERMISSION_DELETE_MASK</primary></indexterm><programlisting>#define E2K_PERMISSION_DELETE_MASK	(E2K_PERMISSION_DELETE_ANY | E2K_PERMISSION_DELETE_OWNED)
+</programlisting>
+<para>
+This is a mask of the bits that control item-deleting permissions. To
+give the user &ldquo;Delete None&rdquo; permission, clear the bits in
+this mask.
+</para></refsect2>
+
+</refsect1>
+
+
+
+<refsect1>
+<title>See Also</title>
+<para>
+<link linkend="E2kSid"><type>E2kSid</type></link>
+</para>
+</refsect1>
+
+</refentry>

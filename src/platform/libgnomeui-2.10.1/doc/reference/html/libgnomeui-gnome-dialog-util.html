@@ -1,0 +1,547 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>gnome-dialog-util</title><meta name="generator" content="DocBook XSL Stylesheets V1.68.1"><link rel="start" href="index.html" title="GNOME UI Library Reference Manual"><link rel="up" href="fixme.html" title="Miscellaneous Widgets"><link rel="prev" href="GnomeDateEdit.html" title="GnomeDateEdit"><link rel="next" href="GnomeEntry.html" title="GnomeEntry"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="ch01.html" title="GNOME UI Library (libgnomeui)"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="GnomeDateEdit.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="fixme.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">GNOME UI Library Reference Manual</th><td><a accesskey="n" href="GnomeEntry.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="libgnomeui-gnome-dialog-util"></a><div class="titlepage"></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">gnome-dialog-util</span></h2><p>gnome-dialog-util &#8212; </p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+#include &lt;libgnomeui/libgnomeui.h&gt;
+
+
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libgnomeui-gnome-dialog-util.html#gnome-ok-dialog">gnome_ok_dialog</a>                 (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *message);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libgnomeui-gnome-dialog-util.html#gnome-ok-dialog-parented">gnome_ok_dialog_parented</a>        (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *message,
+                                             <a
+href="../gtk/GtkWindow.html"
+>GtkWindow</a> *parent);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libgnomeui-gnome-dialog-util.html#gnome-error-dialog">gnome_error_dialog</a>              (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *error);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libgnomeui-gnome-dialog-util.html#gnome-error-dialog-parented">gnome_error_dialog_parented</a>     (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *error,
+                                             <a
+href="../gtk/GtkWindow.html"
+>GtkWindow</a> *parent);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libgnomeui-gnome-dialog-util.html#gnome-warning-dialog">gnome_warning_dialog</a>            (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *warning);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libgnomeui-gnome-dialog-util.html#gnome-warning-dialog-parented">gnome_warning_dialog_parented</a>   (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *warning,
+                                             <a
+href="../gtk/GtkWindow.html"
+>GtkWindow</a> *parent);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libgnomeui-gnome-dialog-util.html#gnome-question-dialog">gnome_question_dialog</a>           (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *question,
+                                             <a href="libgnomeui-gnome-types.html#GnomeReplyCallback">GnomeReplyCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libgnomeui-gnome-dialog-util.html#gnome-question-dialog-parented">gnome_question_dialog_parented</a>  (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *question,
+                                             <a href="libgnomeui-gnome-types.html#GnomeReplyCallback">GnomeReplyCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data,
+                                             <a
+href="../gtk/GtkWindow.html"
+>GtkWindow</a> *parent);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libgnomeui-gnome-dialog-util.html#gnome-question-dialog-modal">gnome_question_dialog_modal</a>     (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *question,
+                                             <a href="libgnomeui-gnome-types.html#GnomeReplyCallback">GnomeReplyCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libgnomeui-gnome-dialog-util.html#gnome-question-dialog-modal-parented">gnome_question_dialog_modal_parented</a>
+                                            (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *question,
+                                             <a href="libgnomeui-gnome-types.html#GnomeReplyCallback">GnomeReplyCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data,
+                                             <a
+href="../gtk/GtkWindow.html"
+>GtkWindow</a> *parent);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libgnomeui-gnome-dialog-util.html#gnome-ok-cancel-dialog">gnome_ok_cancel_dialog</a>          (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *message,
+                                             <a href="libgnomeui-gnome-types.html#GnomeReplyCallback">GnomeReplyCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libgnomeui-gnome-dialog-util.html#gnome-ok-cancel-dialog-parented">gnome_ok_cancel_dialog_parented</a> (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *message,
+                                             <a href="libgnomeui-gnome-types.html#GnomeReplyCallback">GnomeReplyCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data,
+                                             <a
+href="../gtk/GtkWindow.html"
+>GtkWindow</a> *parent);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libgnomeui-gnome-dialog-util.html#gnome-ok-cancel-dialog-modal">gnome_ok_cancel_dialog_modal</a>    (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *message,
+                                             <a href="libgnomeui-gnome-types.html#GnomeReplyCallback">GnomeReplyCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libgnomeui-gnome-dialog-util.html#gnome-ok-cancel-dialog-modal-parented">gnome_ok_cancel_dialog_modal_parented</a>
+                                            (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *message,
+                                             <a href="libgnomeui-gnome-types.html#GnomeReplyCallback">GnomeReplyCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data,
+                                             <a
+href="../gtk/GtkWindow.html"
+>GtkWindow</a> *parent);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libgnomeui-gnome-dialog-util.html#gnome-request-string-dialog">gnome_request_string_dialog</a>     (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *prompt,
+                                             <a href="libgnomeui-gnome-types.html#GnomeStringCallback">GnomeStringCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libgnomeui-gnome-dialog-util.html#gnome-request-string-dialog-parented">gnome_request_string_dialog_parented</a>
+                                            (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *prompt,
+                                             <a href="libgnomeui-gnome-types.html#GnomeStringCallback">GnomeStringCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data,
+                                             <a
+href="../gtk/GtkWindow.html"
+>GtkWindow</a> *parent);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libgnomeui-gnome-dialog-util.html#gnome-request-password-dialog">gnome_request_password_dialog</a>   (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *prompt,
+                                             <a href="libgnomeui-gnome-types.html#GnomeStringCallback">GnomeStringCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libgnomeui-gnome-dialog-util.html#gnome-request-password-dialog-parented">gnome_request_password_dialog_parented</a>
+                                            (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *prompt,
+                                             <a href="libgnomeui-gnome-types.html#GnomeStringCallback">GnomeStringCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data,
+                                             <a
+href="../gtk/GtkWindow.html"
+>GtkWindow</a> *parent);
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="libgnomeui-gnome-dialog-util.html#gnome-request-dialog">gnome_request_dialog</a>            (<a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> password,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *prompt,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *default_text,
+                                             const <a
+href="../glib/glib-Basic-Types.html#guint16"
+>guint16</a> max_length,
+                                             <a href="libgnomeui-gnome-types.html#GnomeStringCallback">GnomeStringCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data,
+                                             <a
+href="../gtk/GtkWindow.html"
+>GtkWindow</a> *parent);
+</pre></div><div class="refsect1" lang="en"><a name="id2656350"></a><h2>Description</h2><p>
+
+</p></div><div class="refsect1" lang="en"><a name="id2656360"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2656366"></a><h3><a name="gnome-ok-dialog"></a>gnome_ok_dialog ()</h3><a class="indexterm" name="id2656376"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_ok_dialog                 (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *message);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_ok_dialog</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Creates and shows a simple message dialog.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>message</code></em> :</span></td><td> Message to display
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>  Pointer to new GNOME dialog object.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2656450"></a><h3><a name="gnome-ok-dialog-parented"></a>gnome_ok_dialog_parented ()</h3><a class="indexterm" name="id2656461"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_ok_dialog_parented        (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *message,
+                                             <a
+href="../gtk/GtkWindow.html"
+>GtkWindow</a> *parent);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_ok_dialog_parented</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Creates and shows a simple message dialog.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>message</code></em> :</span></td><td> Message to display
+</td></tr><tr><td><span class="term"><em class="parameter"><code>parent</code></em> :</span></td><td> Parent window
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>  Pointer to new GNOME dialog object.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2656557"></a><h3><a name="gnome-error-dialog"></a>gnome_error_dialog ()</h3><a class="indexterm" name="id2656568"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_error_dialog              (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *error);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_error_dialog</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Creates and shows a error dialog.  This is an OK
+dialog to display on fatally failed operations.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>error</code></em> :</span></td><td> Message to display
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>  Pointer to new GNOME dialog object.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2656642"></a><h3><a name="gnome-error-dialog-parented"></a>gnome_error_dialog_parented ()</h3><a class="indexterm" name="id2656654"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_error_dialog_parented     (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *error,
+                                             <a
+href="../gtk/GtkWindow.html"
+>GtkWindow</a> *parent);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_error_dialog_parented</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Creates and shows a error dialog.  This is an OK
+dialog to display on fatally failed operations.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>error</code></em> :</span></td><td> Message to display
+</td></tr><tr><td><span class="term"><em class="parameter"><code>parent</code></em> :</span></td><td> Parent window
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>  Pointer to new GNOME dialog object.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2656750"></a><h3><a name="gnome-warning-dialog"></a>gnome_warning_dialog ()</h3><a class="indexterm" name="id2656761"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_warning_dialog            (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *warning);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_warning_dialog</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Creates and shows a warning dialog.  For non-fatal
+warnings.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>warning</code></em> :</span></td><td> Message to display
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>  Pointer to new GNOME dialog object.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2656836"></a><h3><a name="gnome-warning-dialog-parented"></a>gnome_warning_dialog_parented ()</h3><a class="indexterm" name="id2656847"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_warning_dialog_parented   (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *warning,
+                                             <a
+href="../gtk/GtkWindow.html"
+>GtkWindow</a> *parent);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_warning_dialog_parented</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Creates and shows a warning dialog.  For non-fatal
+warnings.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>warning</code></em> :</span></td><td> Message to display
+</td></tr><tr><td><span class="term"><em class="parameter"><code>parent</code></em> :</span></td><td> Parent window
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>  Pointer to new GNOME dialog object.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2656943"></a><h3><a name="gnome-question-dialog"></a>gnome_question_dialog ()</h3><a class="indexterm" name="id2656954"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_question_dialog           (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *question,
+                                             <a href="libgnomeui-gnome-types.html#GnomeReplyCallback">GnomeReplyCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_question_dialog</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Creates a question dialog and calls <em class="parameter"><code>callback</code></em>
+when user answers the button number is passed onto 'reply'.
+0 is for 'Yes', 1 for 'No'
+</p><p>
+void (* GnomeReplyCallback)(gint reply, gpointer data);</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>question</code></em> :</span></td><td> Question to ask
+</td></tr><tr><td><span class="term"><em class="parameter"><code>callback</code></em> :</span></td><td> Callback function for handling dialog results
+</td></tr><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td> Data to pass to callback
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>  Pointer to new GNOME dialog object.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2657084"></a><h3><a name="gnome-question-dialog-parented"></a>gnome_question_dialog_parented ()</h3><a class="indexterm" name="id2657095"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_question_dialog_parented  (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *question,
+                                             <a href="libgnomeui-gnome-types.html#GnomeReplyCallback">GnomeReplyCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data,
+                                             <a
+href="../gtk/GtkWindow.html"
+>GtkWindow</a> *parent);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_question_dialog_parented</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Creates a question dialog and calls <em class="parameter"><code>callback</code></em>
+when user answers the button number is passed onto 'reply'.
+0 is for 'Yes', 1 for 'No'
+</p><p>
+void (* GnomeReplyCallback)(gint reply, gpointer data);</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>question</code></em> :</span></td><td> Question to ask
+</td></tr><tr><td><span class="term"><em class="parameter"><code>callback</code></em> :</span></td><td> Callback function for handling dialog results
+</td></tr><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td> Data to pass to callback
+</td></tr><tr><td><span class="term"><em class="parameter"><code>parent</code></em> :</span></td><td> Parent window
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>  Pointer to new GNOME dialog object.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2657247"></a><h3><a name="gnome-question-dialog-modal"></a>gnome_question_dialog_modal ()</h3><a class="indexterm" name="id2657258"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_question_dialog_modal     (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *question,
+                                             <a href="libgnomeui-gnome-types.html#GnomeReplyCallback">GnomeReplyCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_question_dialog_modal</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Creates a question dialog and calls <em class="parameter"><code>callback</code></em>
+when user answers the button number is passed onto 'reply'.
+0 is for 'Yes', 1 for 'No'.  The dialog is created as a modal
+dialog and the user will have to answer this before proceeding.
+</p><p>
+void (* GnomeReplyCallback)(gint reply, gpointer data);</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>question</code></em> :</span></td><td> Question to ask
+</td></tr><tr><td><span class="term"><em class="parameter"><code>callback</code></em> :</span></td><td> Callback function for handling dialog results
+</td></tr><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td> Data to pass to callback
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>  Pointer to new GNOME dialog object.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2657389"></a><h3><a name="gnome-question-dialog-modal-parented"></a>gnome_question_dialog_modal_parented ()</h3><a class="indexterm" name="id2657401"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_question_dialog_modal_parented
+                                            (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *question,
+                                             <a href="libgnomeui-gnome-types.html#GnomeReplyCallback">GnomeReplyCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data,
+                                             <a
+href="../gtk/GtkWindow.html"
+>GtkWindow</a> *parent);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_question_dialog_modal_parented</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Creates a question dialog and calls <em class="parameter"><code>callback</code></em>
+when user answers the button number is passed onto 'reply'.
+0 is for 'Yes', 1 for 'No'.  The dialog is created as a modal
+dialog and the user will have to answer this before proceeding.
+</p><p>
+void (* GnomeReplyCallback)(gint reply, gpointer data);</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>question</code></em> :</span></td><td> Question to ask
+</td></tr><tr><td><span class="term"><em class="parameter"><code>callback</code></em> :</span></td><td> Callback function for handling dialog results
+</td></tr><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td> Data to pass to callback
+</td></tr><tr><td><span class="term"><em class="parameter"><code>parent</code></em> :</span></td><td> Parent window
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>  Pointer to new GNOME dialog object.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2657556"></a><h3><a name="gnome-ok-cancel-dialog"></a>gnome_ok_cancel_dialog ()</h3><a class="indexterm" name="id2657567"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_ok_cancel_dialog          (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *message,
+                                             <a href="libgnomeui-gnome-types.html#GnomeReplyCallback">GnomeReplyCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_ok_cancel_dialog</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Creates an OK/Cancel dialog and calls <em class="parameter"><code>callback</code></em>
+when user answers the button number is passed onto 'reply'.
+0 is for 'OK', 1 for 'Cancel'.
+</p><p>
+void (* GnomeReplyCallback)(gint reply, gpointer data);</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>message</code></em> :</span></td><td> Message to display
+</td></tr><tr><td><span class="term"><em class="parameter"><code>callback</code></em> :</span></td><td> Callback function for handling dialog results
+</td></tr><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td> Data to pass to callback
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>  Pointer to new GNOME dialog object.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2657697"></a><h3><a name="gnome-ok-cancel-dialog-parented"></a>gnome_ok_cancel_dialog_parented ()</h3><a class="indexterm" name="id2657708"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_ok_cancel_dialog_parented (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *message,
+                                             <a href="libgnomeui-gnome-types.html#GnomeReplyCallback">GnomeReplyCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data,
+                                             <a
+href="../gtk/GtkWindow.html"
+>GtkWindow</a> *parent);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_ok_cancel_dialog_parented</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Creates an OK/Cancel dialog and calls <em class="parameter"><code>callback</code></em>
+when user answers the button number is passed onto 'reply'.
+0 is for 'OK', 1 for 'Cancel'.
+</p><p>
+void (* GnomeReplyCallback)(gint reply, gpointer data);</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>message</code></em> :</span></td><td> Message to display
+</td></tr><tr><td><span class="term"><em class="parameter"><code>callback</code></em> :</span></td><td> Callback function for handling dialog results
+</td></tr><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td> Data to pass to callback
+</td></tr><tr><td><span class="term"><em class="parameter"><code>parent</code></em> :</span></td><td> Parent window
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>  Pointer to new GNOME dialog object.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2657860"></a><h3><a name="gnome-ok-cancel-dialog-modal"></a>gnome_ok_cancel_dialog_modal ()</h3><a class="indexterm" name="id2657871"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_ok_cancel_dialog_modal    (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *message,
+                                             <a href="libgnomeui-gnome-types.html#GnomeReplyCallback">GnomeReplyCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_ok_cancel_dialog_modal</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Creates an OK/Cancel dialog and calls <em class="parameter"><code>callback</code></em>
+when user answers the button number is passed onto 'reply'.
+0 is for 'OK', 1 for 'Cancel'.  The dialog is created as a modal
+dialog and the user will have to answer this before proceeding.
+</p><p>
+void (* GnomeReplyCallback)(gint reply, gpointer data);</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>message</code></em> :</span></td><td> Message to display
+</td></tr><tr><td><span class="term"><em class="parameter"><code>callback</code></em> :</span></td><td> Callback function for handling dialog results
+</td></tr><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td> Data to pass to callback
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>  Pointer to new GNOME dialog object.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2658003"></a><h3><a name="gnome-ok-cancel-dialog-modal-parented"></a>gnome_ok_cancel_dialog_modal_parented ()</h3><a class="indexterm" name="id2658015"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_ok_cancel_dialog_modal_parented
+                                            (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *message,
+                                             <a href="libgnomeui-gnome-types.html#GnomeReplyCallback">GnomeReplyCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data,
+                                             <a
+href="../gtk/GtkWindow.html"
+>GtkWindow</a> *parent);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_ok_cancel_dialog_modal_parented</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Creates and shows an OK/Cancel dialog and calls <em class="parameter"><code>callback</code></em>
+when user answers the button number is passed onto 'reply'.
+0 is for 'OK', 1 for 'Cancel'.  The dialog is created as a modal
+dialog and the user will have to answer this before proceeding.
+</p><p>
+void (* GnomeReplyCallback)(gint reply, gpointer data);</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>message</code></em> :</span></td><td> Message to display
+</td></tr><tr><td><span class="term"><em class="parameter"><code>callback</code></em> :</span></td><td> Callback function for handling dialog results
+</td></tr><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td> Data to pass to callback
+</td></tr><tr><td><span class="term"><em class="parameter"><code>parent</code></em> :</span></td><td> Parent window
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>  Pointer to new GNOME dialog object.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2658170"></a><h3><a name="gnome-request-string-dialog"></a>gnome_request_string_dialog ()</h3><a class="indexterm" name="id2658181"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_request_string_dialog     (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *prompt,
+                                             <a href="libgnomeui-gnome-types.html#GnomeStringCallback">GnomeStringCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_request_string_dialog</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Deprecated, use <a href="libgnomeui-gnome-dialog-util.html#gnome-request-dialog"><span class="type">gnome_request_dialog</span></a></p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>prompt</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>callback</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2658303"></a><h3><a name="gnome-request-string-dialog-parented"></a>gnome_request_string_dialog_parented ()</h3><a class="indexterm" name="id2658315"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_request_string_dialog_parented
+                                            (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *prompt,
+                                             <a href="libgnomeui-gnome-types.html#GnomeStringCallback">GnomeStringCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data,
+                                             <a
+href="../gtk/GtkWindow.html"
+>GtkWindow</a> *parent);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_request_string_dialog_parented</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Deprecated, use <a href="libgnomeui-gnome-dialog-util.html#gnome-request-dialog"><span class="type">gnome_request_dialog</span></a></p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>prompt</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>callback</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>parent</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2658460"></a><h3><a name="gnome-request-password-dialog"></a>gnome_request_password_dialog ()</h3><a class="indexterm" name="id2658471"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_request_password_dialog   (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *prompt,
+                                             <a href="libgnomeui-gnome-types.html#GnomeStringCallback">GnomeStringCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_request_password_dialog</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Deprecated, use <a href="libgnomeui-gnome-dialog-util.html#gnome-request-dialog"><span class="type">gnome_request_dialog</span></a> instead.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>prompt</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>callback</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2658596"></a><h3><a name="gnome-request-password-dialog-parented"></a>gnome_request_password_dialog_parented ()</h3><a class="indexterm" name="id2658607"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_request_password_dialog_parented
+                                            (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *prompt,
+                                             <a href="libgnomeui-gnome-types.html#GnomeStringCallback">GnomeStringCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data,
+                                             <a
+href="../gtk/GtkWindow.html"
+>GtkWindow</a> *parent);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_request_password_dialog_parented</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Deprecated, use <a href="libgnomeui-gnome-dialog-util.html#gnome-request-dialog"><span class="type">gnome_request_dialog</span></a>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>prompt</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>callback</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><em class="parameter"><code>parent</code></em> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2658754"></a><h3><a name="gnome-request-dialog"></a>gnome_request_dialog ()</h3><a class="indexterm" name="id2658765"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_request_dialog            (<a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> password,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *prompt,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *default_text,
+                                             const <a
+href="../glib/glib-Basic-Types.html#guint16"
+>guint16</a> max_length,
+                                             <a href="libgnomeui-gnome-types.html#GnomeStringCallback">GnomeStringCallback</a> callback,
+                                             <a
+href="../glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> data,
+                                             <a
+href="../gtk/GtkWindow.html"
+>GtkWindow</a> *parent);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_request_dialog</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Creates and shows a GNOME text entry request dialog.
+<em class="parameter"><code>callback</code></em> is called when the dialog closes, passing the text entry
+input or <code class="literal">NULL</code> if the user cancelled.  <em class="parameter"><code>callback</code></em> is defined as
+</p><p>
+void (* GnomeStringCallback)(gchar * string, gpointer data);</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>password</code></em> :</span></td><td> <code class="literal">TRUE</code> if on-screen text input is masked
+</td></tr><tr><td><span class="term"><em class="parameter"><code>prompt</code></em> :</span></td><td> Text of the prompt to be displayed
+</td></tr><tr><td><span class="term"><em class="parameter"><code>default_text</code></em> :</span></td><td> Default text in entry widget, <code class="literal">NULL</code> if none
+</td></tr><tr><td><span class="term"><em class="parameter"><code>max_length</code></em> :</span></td><td> Maximum input chars allowed
+</td></tr><tr><td><span class="term"><em class="parameter"><code>callback</code></em> :</span></td><td> Callback function for handling dialog results
+</td></tr><tr><td><span class="term"><em class="parameter"><code>data</code></em> :</span></td><td> Data passed to the callback
+</td></tr><tr><td><span class="term"><em class="parameter"><code>parent</code></em> :</span></td><td> Parent window, or <code class="literal">NULL</code> for no parent.
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>  Pointer to new GNOME dialog object.
+</td></tr></tbody></table></div></div></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="GnomeDateEdit.html"><b>&lt;&lt; GnomeDateEdit</b></a></td><td align="right"><a accesskey="n" href="GnomeEntry.html"><b>GnomeEntry &gt;&gt;</b></a></td></tr></table></body></html>

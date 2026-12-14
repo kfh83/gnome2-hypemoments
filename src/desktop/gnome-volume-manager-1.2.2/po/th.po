@@ -1,0 +1,351 @@
+# Thai translation of gnome-volume-manager.
+# Copyright (C) 2004 Free Software Foundation, Inc.
+# This file is distributed under the same license as the gnome-volume-manager package.
+# Theppitak Karoonboonyanan <thep@linux.thai.net>, 2004.
+# 
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-volume-manager 0.9.10\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-02-21 23:56+0700\n"
+"PO-Revision-Date: 2005-02-21 23:58+0700\n"
+"Last-Translator: Theppitak Karoonboonyanan <thep@linux.thai.net>\n"
+"Language-Team: Thai <l10n@opentle.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit"
+
+#: ../gnome-volume-manager.schemas.in.h:1
+msgid "':' delimited list of paths to check for autorun binaries and scripts."
+msgstr "รายการของพาธที่จะตรวจหาโปรแกรมและสคริปต์ autorun คั่นรายการด้วย ':'"
+
+#: ../gnome-volume-manager.schemas.in.h:2
+msgid "Automount removable drives"
+msgstr "เมานท์ตัวขับถอดเสียบโดยอัตโนมัติ"
+
+#: ../gnome-volume-manager.schemas.in.h:3
+msgid "Automount removable media"
+msgstr "เมานท์สื่อถอดเสียบโดยอัตโนมัติ"
+
+#: ../gnome-volume-manager.schemas.in.h:4
+msgid "Autorun nautilus"
+msgstr "เรียก nautilus โดยอัตโนมัติ"
+
+#: ../gnome-volume-manager.schemas.in.h:5
+msgid "Autorun path"
+msgstr "พาธของโปรแกรม autorun"
+
+#: ../gnome-volume-manager.schemas.in.h:6
+msgid "CD burn command"
+msgstr "คำสั่งเขียนซีดี"
+
+#: ../gnome-volume-manager.schemas.in.h:7
+msgid "CD play command"
+msgstr "คำสั่งเล่นซีดีเพลง"
+
+#: ../gnome-volume-manager.schemas.in.h:8
+msgid ""
+"Command to run when a digital camera is connected or media from a digital "
+"camera is inserted."
+msgstr "คำสั่งที่จะเรียกเมื่อมีการเชื่อมต่อกับกล้องดิจิทัลหรือมีการใส่สื่อที่มาจากกล้องดิจิทัล"
+
+#: ../gnome-volume-manager.schemas.in.h:9
+msgid "Command to run when a video DVD is inserted."
+msgstr "คำสั่งที่จะเรียกเมื่อใส่แผ่นดีวีดีหนัง"
+
+#: ../gnome-volume-manager.schemas.in.h:10
+msgid "Command to run when an audio CD is inserted."
+msgstr "คำสั่งที่จะเรียกเมื่อใส่แผ่นซีดีเพลง"
+
+#: ../gnome-volume-manager.schemas.in.h:11
+msgid "Command to run when an empty CD is inserted."
+msgstr "คำสั่งที่จะเรียกเมื่อใส่แผ่นซีดีเปล่า"
+
+#: ../gnome-volume-manager.schemas.in.h:12
+msgid "Command to run when the eject button on a optical drive is pressed."
+msgstr "คำสั่งที่จะเรียกเมื่อมีการกดปุ่มดันแผ่นซีดีหรือดีวีดีออก"
+
+#: ../gnome-volume-manager.schemas.in.h:13
+msgid "DVD play command"
+msgstr "คำสั่งเล่นดีวีดีหนัง"
+
+#: ../gnome-volume-manager.schemas.in.h:14
+msgid "Eject command"
+msgstr "คำสั่งดันแผ่นออก"
+
+#: ../gnome-volume-manager.schemas.in.h:15
+msgid "Open nautilus on removeable media insert."
+msgstr "เปิด nautilus เมื่อมีการใส่สื่อถอดเสียบ"
+
+#: ../gnome-volume-manager.schemas.in.h:16
+msgid "Perform autorun"
+msgstr "เรียกโปรแกรม autorun"
+
+#: ../gnome-volume-manager.schemas.in.h:17
+msgid "Photo management command"
+msgstr "คำสั่งจัดการภาพถ่าย"
+
+#: ../gnome-volume-manager.schemas.in.h:18
+msgid "Play inserted audio CD's"
+msgstr "เล่นเพลงเมื่อใส่ซีดีเพลง"
+
+#: ../gnome-volume-manager.schemas.in.h:19
+msgid "Play inserted video DVDs"
+msgstr "เล่นหนังเมื่อใส่ดีวีดีหนัง"
+
+#: ../gnome-volume-manager.schemas.in.h:20
+msgid "Run CD burn command"
+msgstr "เรียกคำสั่งเขียนแผ่นซีดี"
+
+#: ../gnome-volume-manager.schemas.in.h:21
+msgid "Run photo management command"
+msgstr "เรียกคำสั่งจัดการภาพถ่าย"
+
+#: ../gnome-volume-manager.schemas.in.h:22
+msgid ""
+"Whether autorun programs (binaries and scripts located in 'autorun_path') "
+"are run on newly mounted media."
+msgstr ""
+"ให้เรียกโปรแกรม autorun (โปรแกรมและสคริปต์ที่ระบุตำแหน่งใน 'autorun_path') "
+"ในสื่อที่เมานท์ใหม่"
+
+#: ../gnome-volume-manager.schemas.in.h:23
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"drives when they are inserted."
+msgstr ""
+"ให้ gnome-volume-manager "
+"เมานท์ตัวขับอุปกรณ์เก็บข้อมูลถอดเสียบโดยอัตโนมัติเมื่อมีการใส่เข้าในระบบ"
+
+#: ../gnome-volume-manager.schemas.in.h:24
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"media when they are inserted."
+msgstr ""
+"ให้ gnome-volume-manager เมานท์สื่อเก็บข้อมูลถอดเสียบโดยอัตโนมัติเมื่อมีการใส่เข้าในระบบ"
+
+#: ../gnome-volume-manager.schemas.in.h:25
+msgid ""
+"Whether, when a blank CD is inserted, gnome-volume-manager should run "
+"'autoburn_cdr_command'."
+msgstr "ให้ gnome-volume-manager เรียก 'autoburn_cdr_command' เมื่อมีการใส่แผ่นซีดีเปล่า"
+
+#: ../gnome-volume-manager.schemas.in.h:26
+msgid ""
+"Whether, when a digital camera is connected or media from a digital camera "
+"is inserted, gnome-volume-manager should run 'autophoto_command'."
+msgstr ""
+"ให้ gnome-volume-manager เรียก 'autophoto_command' "
+"เมื่อมีการเชื่อมต่อกับกล้องดิจิทัลหรือมีการใส่สื่อจากกล้องดิจิทัล"
+
+#: ../gnome-volume-manager.schemas.in.h:27
+msgid ""
+"Whether, when a video DVD is inserted, gnome-volume-manager should run "
+"'autoplay_dvd_command'."
+msgstr "ให้ gnome-volume-manager เรียก 'autoplay_dvd_command' เมื่อมีการใส่แผ่นดีวีดีหนัง"
+
+#: ../gnome-volume-manager.schemas.in.h:28
+msgid ""
+"Whether, when an audio CD is inserted, gnome-volume-manager should run "
+"'autoplay_cda_command'."
+msgstr "ให้ gnome-volume-manager เรียก 'autoplay_cda_command' เมื่อมีการใส่แผ่นซีดีเพลง"
+
+#: ../gnome-volume-properties.desktop.in.h:1
+msgid "Configure management of removable drives and media"
+msgstr "ตั้งค่าการจัดการแผ่นและสื่อถอดเสียบ"
+
+#: ../gnome-volume-properties.desktop.in.h:2
+msgid "Removable Drives and Media"
+msgstr "แผ่นและสื่อถอดเสียบ"
+
+#: ../gnome-volume-properties.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: ../gnome-volume-properties.glade.h:2
+msgid "*"
+msgstr "*"
+
+#: ../gnome-volume-properties.glade.h:3
+msgid "<b>Audio CD Discs</b>"
+msgstr "<b>แผ่นซีดีเพลง</b>"
+
+#: ../gnome-volume-properties.glade.h:4
+msgid "<b>Blank CD and DVD Discs</b>"
+msgstr "<b>แผ่นซีดีและดีวีดีเปล่า</b>"
+
+#: ../gnome-volume-properties.glade.h:5
+msgid "<b>Digital Camera</b>"
+msgstr "<b>กล้องดิจิทัล</b>"
+
+#: ../gnome-volume-properties.glade.h:6
+msgid "<b>Removable Storage</b>"
+msgstr "<b>อุปกรณ์เก็บข้อมูลถอดเสียบ</b>"
+
+#: ../gnome-volume-properties.glade.h:7
+msgid "<b>Video DVD Discs</b>"
+msgstr "<b>แผ่นดีวีดีหนัง</b>"
+
+#: ../gnome-volume-properties.glade.h:8
+msgid "Browse _removable media when inserted"
+msgstr "แสดง_รายการสื่อถอดเสียบเมื่อใส่"
+
+#: ../gnome-volume-properties.glade.h:9
+msgid "C_ommand:"
+msgstr "_คำสั่ง:"
+
+#: ../gnome-volume-properties.glade.h:10
+msgid "Co_mmand:"
+msgstr "คำ_สั่ง:"
+
+#: ../gnome-volume-properties.glade.h:11
+msgid "Comman_d:"
+msgstr "คำสั่_ง:"
+
+#: ../gnome-volume-properties.glade.h:12
+msgid "Command:"
+msgstr "คำสั่ง:"
+
+#: ../gnome-volume-properties.glade.h:13
+msgid "Drives and Media Preferences"
+msgstr "ปรับแต่งตัวขับและสื่อถอดเสียบ"
+
+#: ../gnome-volume-properties.glade.h:14
+msgid "Import digital _photographs when connected"
+msgstr "ดึง_ภาพจากกล้องดิจิทัลเมื่อเชื่อมต่อ"
+
+#: ../gnome-volume-properties.glade.h:15
+msgid "Mount removable media when _inserted"
+msgstr "เมานท์_สื่อเก็บข้อมูลถอดเสียบเมื่อใส่"
+
+#: ../gnome-volume-properties.glade.h:16
+msgid "Multimedia"
+msgstr "มัลติมีเดีย"
+
+#: ../gnome-volume-properties.glade.h:17
+msgid "Perform action on _blank discs when inserted"
+msgstr "เรียกโปรแกรมเมื่อมีการใส่แผ่นซีดีเ_ปล่า"
+
+#: ../gnome-volume-properties.glade.h:18
+msgid "Play _audio CD discs when inserted"
+msgstr "เล่นเ_พลงเมื่อใส่ซีดีเพลง"
+
+#: ../gnome-volume-properties.glade.h:19
+msgid "Play _video DVD disks when inserted"
+msgstr "เล่น_หนังเมื่อใส่แผ่นดีวีดี"
+
+#: ../gnome-volume-properties.glade.h:20
+msgid "Removable Drives and Media Preferences"
+msgstr "ปรับแต่งการจัดการแผ่นและสื่อถอดเสียบ"
+
+#: ../gnome-volume-properties.glade.h:21
+msgid "Storage"
+msgstr "อุปกรณ์เก็บข้อมูล"
+
+#: ../gnome-volume-properties.glade.h:22
+msgid "_Auto-run programs on new drives and media"
+msgstr "เรียกโปรแกรม_อัตโนมัติ (auto-run) ในตัวขับหรือสื่อที่เพิ่มมาใหม่"
+
+#: ../gnome-volume-properties.glade.h:23
+msgid "_Mount removable drives when hot-plugged"
+msgstr "เมานท์ตัว_ขับอุปกรณ์เก็บข้อมูลถอดเสียบเมื่อ hot-plug"
+
+#: ../src/manager.c:229
+msgid "Run command from inserted media?"
+msgstr "เรียกโปรแกรมจากแผ่นที่ใส่หรือไม่?"
+
+#: ../src/manager.c:232
+#, c-format
+msgid "The file \"%s\" on the inserted media is an auto-runfile."
+msgstr "แฟ้ม \"%s\" ในแผ่นที่ใส่เป็นแฟ้ม auto-run"
+
+#: ../src/manager.c:237
+msgid "_Run Command"
+msgstr "เ_รียกโปรแกรม"
+
+#: ../src/manager.c:319
+msgid "Import photos from device?"
+msgstr "ดึงภาพจากอุปกรณ์หรือไม่?"
+
+#: ../src/manager.c:321
+msgid ""
+"There are photos on the inserted media. Would you like to import these "
+"photos into your photo album?"
+msgstr "มีภาพอยู่ในสื่อที่เสียบ คุณต้องการดึงภาพเหล่านี้มาที่อัลบัมของคุณหรือไม่?"
+
+#: ../src/manager.c:327 ../src/manager.c:373
+msgid "_Import Photos"
+msgstr "_ดึงภาพ"
+
+#: ../src/manager.c:366
+msgid "Import photos from camera?"
+msgstr "ดึงภาพจากกล้องหรือไม่?"
+
+#: ../src/manager.c:368
+msgid ""
+"There are photos on the plugged-in camera. Would you like to import these "
+"photos into your photo album?"
+msgstr "มีภาพอยู่ในกล้องที่เสียบ คุณต้องการดึงภาพเหล่านี้มาที่อัลบัมของคุณหรือไม่?"
+
+#: ../src/manager.c:556
+msgid "Browse files or play tracks from disc?"
+msgstr "ดูข้อมูลหรือเล่นแทร็กจากแผ่นหรือไม่?"
+
+#: ../src/manager.c:559
+msgid ""
+"There are both audio tracks and data files on the inserted disc. Choose if "
+"you want to play the audio tracks to listen to music or browse the files to "
+"manage the stored data."
+msgstr ""
+"มีทั้งแทร็กเสียงและแฟ้มข้อมูลอยู่ในแผ่นที่ใส่ "
+"กรุณาเลือกว่าคุณต้องการจะเล่นเพลงในแทร็กหรือจะดูแฟ้มข้อมูล"
+
+#: ../src/manager.c:565
+msgid "_Browse Files"
+msgstr "_ดูแฟ้ม"
+
+#: ../src/manager.c:567
+msgid "_Play Tracks"
+msgstr "เ_ล่นแทร็ก"
+
+#: ../src/properties.c:187
+#, c-format
+msgid ""
+"Error starting gnome-volume-manager daemon:\n"
+"%s"
+msgstr ""
+"เกิดข้อผิดพลาดในการเรียกดีมอน gnome-volume-manager:\n"
+"%s"
+
+#: ../src/properties.c:375
+msgid "Volume management not supported"
+msgstr "ไม่สนับสนุนระบบจัดการอุปกรณ์เก็บข้อมูลถอดเสียบ"
+
+#: ../src/properties.c:377
+msgid ""
+"The \"hald\" service is required but not currently running. Enable the "
+"service and rerun this applet, or contact your system administrator."
+msgstr ""
+"ระบบจัดการฯ ต้องการบริการ \"hald\" แต่ไม่พบว่าทำงานอยู่ กรุณาเปิดบริการนี้ "
+"แล้วเรียกแอพเพล็ตนี้ใหม่ หรือลองติดต่อผู้ดูแลระบบของคุณ"
+
+#: ../src/properties.c:400
+msgid "Could not load the main interface"
+msgstr "ไม่สามารถเรียกหน้าต่างหลักได้"
+
+#: ../src/properties.c:403
+msgid "Please make sure that the volume manager is properly installed"
+msgstr "กรุณาตรวจสอบการติดตั้งตัวจัดการอุปกรณ์ถอดเสียบให้เรียบร้อย"
+
+#~ msgid "Play DVD Videos when inserted"
+#~ msgstr "เล่นหนังเมื่อใส่แผ่นดีวีดี"
+
+#~ msgid "Play a_udio CDs when inserted"
+#~ msgstr "เล่นเพลงเมื่อใส่ซีดีเ_พลง"
+
+#~ msgid "Do you want to run %s?"
+#~ msgstr "ต้องการเรียกโปรแกรม %s หรือไม่?"
+
+#~ msgid "_Play"
+#~ msgstr "เ_ล่น"

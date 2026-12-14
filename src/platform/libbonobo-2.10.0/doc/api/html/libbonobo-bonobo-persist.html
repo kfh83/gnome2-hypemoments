@@ -1,0 +1,77 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>BonoboPersist</title><meta name="generator" content="DocBook XSL Stylesheets V1.68.1"><link rel="start" href="index.html" title="Libbonobo Reference Manual"><link rel="up" href="persist.html" title="Persistency"><link rel="prev" href="persist.html" title="Persistency"><link rel="next" href="libbonobo-bonobo-persist-file.html" title="BonoboPersistFile"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="general.html" title="General"><link rel="chapter" href="factories.html" title="Objects, Factories, Reference Counting"><link rel="chapter" href="property-bags.html" title="Property Bags, Events, Listeners"><link rel="chapter" href="monikers.html" title="Monikers"><link rel="chapter" href="streams.html" title="Storages and Streams"><link rel="chapter" href="persist.html" title="Persistency"><link rel="chapter" href="misc.html" title="Miscellaneous"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="persist.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="persist.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">Libbonobo Reference Manual</th><td><a accesskey="n" href="libbonobo-bonobo-persist-file.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="libbonobo-bonobo-persist"></a><div class="titlepage"></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">BonoboPersist</span></h2><p>BonoboPersist &#8212; Interface for anything that can save / load itself.</p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><a name="BonoboPersist"></a><pre class="synopsis">
+
+
+
+            <a href="libbonobo-bonobo-persist.html#BonoboPersist-struct">BonoboPersist</a>;
+            <a href="libbonobo-bonobo-persist.html#BonoboPersistClass">BonoboPersistClass</a>;
+Bonobo_Persist_ContentTypeList* <a href="libbonobo-bonobo-persist.html#bonobo-persist-generate-content-types">bonobo_persist_generate_content_types</a>
+                                            (int num,
+                                             ...);
+<a href="libbonobo-bonobo-persist.html#BonoboPersist">BonoboPersist</a>* <a href="libbonobo-bonobo-persist.html#bonobo-persist-construct">bonobo_persist_construct</a>     (<a href="libbonobo-bonobo-persist.html#BonoboPersist">BonoboPersist</a> *persist,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *iid);
+void        <a href="libbonobo-bonobo-persist.html#bonobo-persist-set-dirty">bonobo_persist_set_dirty</a>        (<a href="libbonobo-bonobo-persist.html#BonoboPersist">BonoboPersist</a> *persist,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> dirty);
+
+
+</pre></div><div class="refsect1" lang="en"><a name="id2842649"></a><h2>Object Hierarchy</h2><pre class="synopsis">
+
+  <a
+href="../gobject/gobject-The-Base-Object-Type.html#GObject"
+>GObject</a>
+   +----<a href="libbonobo-bonobo-object.html#BonoboObject">BonoboObject</a>
+         +----BonoboPersist
+               +----<a href="libbonobo-bonobo-persist-stream.html#BonoboPersistStream">BonoboPersistStream</a>
+               +----<a href="libbonobo-bonobo-persist-file.html#BonoboPersistFile">BonoboPersistFile</a>
+</pre></div><div class="refsect1" lang="en"><a name="id2842692"></a><h2>Description</h2><p>
+BonoboPersist is an abstract base class that is useless by itself.
+It implements some methods to handle content type querying for
+use by the derived <a href="libbonobo-bonobo-persist-stream.html#BonoboPersistStream"><span class="type">BonoboPersistStream</span></a> interface.
+</p></div><div class="refsect1" lang="en"><a name="id2842713"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2842719"></a><h3><a name="BonoboPersist-struct"></a>BonoboPersist</h3><a class="indexterm" name="id2842730"></a><pre class="programlisting">typedef struct _BonoboPersist BonoboPersist;</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2842746"></a><h3><a name="BonoboPersistClass"></a>BonoboPersistClass</h3><a class="indexterm" name="id2842756"></a><pre class="programlisting">typedef struct {
+	BonoboObjectClass      parent_class;
+
+	POA_Bonobo_Persist__epv epv;
+
+	Bonobo_Persist_ContentTypeList *
+	                      (*get_content_types) (BonoboPersist     *persist,
+						    CORBA_Environment *ev);
+} BonoboPersistClass;
+</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2842775"></a><h3><a name="bonobo-persist-generate-content-types"></a>bonobo_persist_generate_content_types ()</h3><a class="indexterm" name="id2842786"></a><pre class="programlisting">Bonobo_Persist_ContentTypeList* bonobo_persist_generate_content_types
+                                            (int num,
+                                             ...);</pre><p>
+</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>num</code></em> :</span></td><td> the number of content types specified
+</td></tr><tr><td><span class="term"><em class="parameter"><code>...</code></em> :</span></td><td> the content types (as strings)
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> a ContentTypeList containing the given ContentTypes
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2842864"></a><h3><a name="bonobo-persist-construct"></a>bonobo_persist_construct ()</h3><a class="indexterm" name="id2842875"></a><pre class="programlisting"><a href="libbonobo-bonobo-persist.html#BonoboPersist">BonoboPersist</a>* bonobo_persist_construct     (<a href="libbonobo-bonobo-persist.html#BonoboPersist">BonoboPersist</a> *persist,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *iid);</pre><p>
+Initializes the BonoboPersist object. You should only use this
+method in derived implementations, because a BonoboPersist instance
+doesn't make a lot of sense, but the iid private field has to be
+set at construction time.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>persist</code></em> :</span></td><td> A BonoboPersist
+</td></tr><tr><td><span class="term"><em class="parameter"><code>iid</code></em> :</span></td><td> OAF IID of the object this interface is aggregated to
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> the <a href="libbonobo-bonobo-persist.html#BonoboPersist"><span class="type">BonoboPersist</span></a>.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2842969"></a><h3><a name="bonobo-persist-set-dirty"></a>bonobo_persist_set_dirty ()</h3><a class="indexterm" name="id2842980"></a><pre class="programlisting">void        bonobo_persist_set_dirty        (<a href="libbonobo-bonobo-persist.html#BonoboPersist">BonoboPersist</a> *persist,
+                                             <a
+href="../glib/glib-Basic-Types.html#gboolean"
+>gboolean</a> dirty);</pre><p>
+Sets the dirty status of the interface which is reported via
+the isDirty method.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>persist</code></em> :</span></td><td> A BonoboPersist
+</td></tr><tr><td><span class="term"><em class="parameter"><code>dirty</code></em> :</span></td><td> A flag indicating the dirty status of this object.
+</td></tr></tbody></table></div></div></div><div class="refsect1" lang="en"><a name="id2843055"></a><h2>See Also</h2><p>
+<a href="libbonobo-bonobo-persist-stream.html#BonoboPersistStream"><span class="type">BonoboPersistStream</span></a>, <a href="libbonobo-bonobo-persist-file.html#BonoboPersistFile"><span class="type">BonoboPersistFile</span></a>
+</p></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="persist.html"><b>&lt;&lt; Persistency</b></a></td><td align="right"><a accesskey="n" href="libbonobo-bonobo-persist-file.html"><b>BonoboPersistFile &gt;&gt;</b></a></td></tr></table></body></html>

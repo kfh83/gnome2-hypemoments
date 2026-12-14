@@ -1,0 +1,241 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>e2k-kerberos</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual">
+<link rel="up" href="ch03.html" title="libexchange public API reference">
+<link rel="prev" href="ximian-connector-e2k-http-utils.html" title="e2k-http-utils">
+<link rel="next" href="ximian-connector-e2k-utils.html" title="e2k-utils">
+<meta name="generator" content="GTK-Doc V1.3 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="chapter" href="ch02.html" title="Implementation of Connector Features">
+<link rel="chapter" href="ch03.html" title="libexchange public API reference">
+<link rel="chapter" href="ch04.html" title="libexchange private API reference">
+<link rel="chapter" href="ch05.html" title="libxntlm API reference">
+<link rel="chapter" href="ch06.html" title="libexchange vaporware API reference">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="ximian-connector-e2k-http-utils.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch03.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual</th>
+<td><a accesskey="n" href="ximian-connector-e2k-utils.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="ximian-connector-e2k-kerberos"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">e2k-kerberos</span></h2>
+<p>e2k-kerberos &#8212; Kerberos utilities</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+enum        <a href="ximian-connector-e2k-kerberos.html#E2kKerberosResult">E2kKerberosResult</a>;
+<a href="ximian-connector-e2k-kerberos.html#E2kKerberosResult">E2kKerberosResult</a> <a href="ximian-connector-e2k-kerberos.html#e2k-kerberos-change-password">e2k_kerberos_change_password</a>
+                                            (const char *user,
+                                             const char *domain,
+                                             const char *old_password,
+                                             const char *new_password);
+<a href="ximian-connector-e2k-kerberos.html#E2kKerberosResult">E2kKerberosResult</a> <a href="ximian-connector-e2k-kerberos.html#e2k-kerberos-check-password">e2k_kerberos_check_password</a>
+                                            (const char *user,
+                                             const char *domain,
+                                             const char *password);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2577754"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2577766"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2577772"></a><h3>
+<a name="E2kKerberosResult"></a>enum E2kKerberosResult</h3>
+<a class="indexterm" name="id2577782"></a><pre class="programlisting">typedef enum {
+	E2K_KERBEROS_OK,
+	E2K_KERBEROS_USER_UNKNOWN,
+	E2K_KERBEROS_PASSWORD_INCORRECT,
+	E2K_KERBEROS_PASSWORD_EXPIRED,
+	E2K_KERBEROS_PASSWORD_TOO_WEAK,
+
+	E2K_KERBEROS_KDC_UNREACHABLE,
+	E2K_KERBEROS_TIME_SKEW,
+
+	E2K_KERBEROS_FAILED,
+} E2kKerberosResult;
+</pre>
+<p>
+The result from <a href="ximian-connector-e2k-kerberos.html#e2k-kerberos-change-password"><code class="function">e2k_kerberos_change_password()</code></a> or
+<a href="ximian-connector-e2k-kerberos.html#e2k-kerberos-check-password"><code class="function">e2k_kerberos_check_password()</code></a>.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_KERBEROS_OK</code></span></td>
+<td>Success
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_KERBEROS_USER_UNKNOWN</code></span></td>
+<td>Unknown user
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_KERBEROS_PASSWORD_INCORRECT</code></span></td>
+<td>Password incorrect
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_KERBEROS_PASSWORD_EXPIRED</code></span></td>
+<td>Password has expired and must be changed
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_KERBEROS_PASSWORD_TOO_WEAK</code></span></td>
+<td>Server rejected change_password request
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_KERBEROS_KDC_UNREACHABLE</code></span></td>
+<td>DNS or network error while trying to
+reach Kerberos server
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_KERBEROS_TIME_SKEW</code></span></td>
+<td>Could not communicate with Kerberos server
+due to client/server clock skew
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><code class="literal">E2K_KERBEROS_FAILED</code></span></td>
+<td>Other error
+
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2590051"></a><h3>
+<a name="e2k-kerberos-change-password"></a>e2k_kerberos_change_password ()</h3>
+<a class="indexterm" name="id2590060"></a><pre class="programlisting"><a href="ximian-connector-e2k-kerberos.html#E2kKerberosResult">E2kKerberosResult</a> e2k_kerberos_change_password
+                                            (const char *user,
+                                             const char *domain,
+                                             const char *old_password,
+                                             const char *new_password);</pre>
+<p>
+Changes the password for the given user</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user</code></em>&#160;:</span></td>
+<td> username
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>domain</code></em>&#160;:</span></td>
+<td> Windows (2000) domain name
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>old_password</code></em>&#160;:</span></td>
+<td> currrent password
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>new_password</code></em>&#160;:</span></td>
+<td> password to be changed to
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> an <a href="ximian-connector-e2k-kerberos.html#E2kKerberosResult"><span class="type">E2kKerberosResult</span></a>
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2590192"></a><h3>
+<a name="e2k-kerberos-check-password"></a>e2k_kerberos_check_password ()</h3>
+<a class="indexterm" name="id2590200"></a><pre class="programlisting"><a href="ximian-connector-e2k-kerberos.html#E2kKerberosResult">E2kKerberosResult</a> e2k_kerberos_check_password
+                                            (const char *user,
+                                             const char *domain,
+                                             const char *password);</pre>
+<p>
+Checks if the password is valid, invalid, or expired</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user</code></em>&#160;:</span></td>
+<td> username
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>domain</code></em>&#160;:</span></td>
+<td> Windows (2000) domain name
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>password</code></em>&#160;:</span></td>
+<td> current password
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> <code class="literal">E2K_KERBEROS_OK</code>, <code class="literal">E2K_KERBEROS_USER_UNKNOWN</code>,
+<code class="literal">E2K_KERBEROS_PASSWORD_INCORRECT</code>, <code class="literal">E2K_KERBEROS_PASSWORD_EXPIRED</code>,
+or <code class="literal">E2K_KERBEROS_FAILED</code> (for unknown errors)
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="ximian-connector-e2k-http-utils.html"><b>&lt;&lt;&#160;e2k-http-utils</b></a></td>
+<td align="right"><a accesskey="n" href="ximian-connector-e2k-utils.html"><b>e2k-utils&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

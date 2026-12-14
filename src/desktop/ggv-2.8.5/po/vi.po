@@ -1,0 +1,1305 @@
+# Vietnamese Translation for ggv.
+# Copyright © 2005 Free Software Foundation, Inc.
+# pclouds <pclouds@gmx.net>, 2002.
+# Clytie Siddall <clytie@riverland.net.au>, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ggv\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-05-06 12:38+0000\n"
+"PO-Revision-Date: 2005-05-06 22:14+0930\n"
+"Last-Translator: Clytie Siddall <clytie@riverland.net.au>\n"
+"Language-Team: Gnome-Vi <gnomevi-list@lists.sourceforge.net>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0\n"
+
+#: ../bonobo/GNOME_GGV.server.in.in.h:1
+msgid "GGV PostScript Document Control"
+msgstr "Điều khiển tài liệu PostScript GGV"
+
+#: ../bonobo/GNOME_GGV.server.in.in.h:2
+msgid "GGV PostScript View"
+msgstr "Bộ xem PostScript GGV"
+
+#: ../bonobo/GNOME_GGV.server.in.in.h:3
+msgid "GGV PostScript viewer factory"
+msgstr "Trình tạo khung xem GGV PostScript"
+
+#: ../bonobo/ggv-control-ui.xml.h:2
+#, no-c-format
+msgid "15_0%"
+msgstr "15_0%"
+
+#: ../bonobo/ggv-control-ui.xml.h:3
+msgid "1:1"
+msgstr "1:1"
+
+#: ../bonobo/ggv-control-ui.xml.h:5
+#, no-c-format
+msgid "25%"
+msgstr "25%"
+
+#: ../bonobo/ggv-control-ui.xml.h:6
+msgid "Change zoom factor to default"
+msgstr "Đổi hệ số phóng về mặc định"
+
+#: ../bonobo/ggv-control-ui.xml.h:7
+msgid "Decrease zoom factor"
+msgstr "Giảm hệ số phóng"
+
+#: ../bonobo/ggv-control-ui.xml.h:8
+msgid "Fit"
+msgstr "Vừa khít"
+
+#: ../bonobo/ggv-control-ui.xml.h:9
+msgid "Fit Width"
+msgstr "Khít bề rộng"
+
+#: ../bonobo/ggv-control-ui.xml.h:10
+msgid "Fit _Width"
+msgstr "Khít bề _rộng"
+
+#: ../bonobo/ggv-control-ui.xml.h:11
+msgid "Fit to Page _Size"
+msgstr "Khít vừa _cỡ trang"
+
+#: ../bonobo/ggv-control-ui.xml.h:12
+msgid "Fit to Page _Width"
+msgstr "Khít bề _rộng trang"
+
+#: ../bonobo/ggv-control-ui.xml.h:13
+msgid "In"
+msgstr "Phóng to"
+
+#: ../bonobo/ggv-control-ui.xml.h:14
+msgid "Increase zoom factor"
+msgstr "Tăng hệ số phóng"
+
+#: ../bonobo/ggv-control-ui.xml.h:15
+msgid "Other"
+msgstr "Khác"
+
+#: ../bonobo/ggv-control-ui.xml.h:16
+msgid "Out"
+msgstr "Thu nhỏ"
+
+#: ../bonobo/ggv-control-ui.xml.h:17
+msgid "Zoom _In"
+msgstr "Phóng _to"
+
+#: ../bonobo/ggv-control-ui.xml.h:18
+msgid "Zoom _Out"
+msgstr "Thu _nhỏ"
+
+#: ../bonobo/ggv-control-ui.xml.h:19
+msgid "Zoom the page to be as wide as the window"
+msgstr "Phóng trang rộng bằng cửa sổ"
+
+#: ../bonobo/ggv-control-ui.xml.h:20
+msgid "Zoom the page to fit in the window"
+msgstr "Phóng trang khít vừa cửa sổ"
+
+#: ../bonobo/ggv-control-ui.xml.h:22
+#, no-c-format
+msgid "_100%"
+msgstr "_100%"
+
+#: ../bonobo/ggv-control-ui.xml.h:24
+#, no-c-format
+msgid "_200%"
+msgstr "_200%"
+
+#: ../bonobo/ggv-control-ui.xml.h:26
+#, no-c-format
+msgid "_400%"
+msgstr "_400%"
+
+#: ../bonobo/ggv-control-ui.xml.h:28
+#, no-c-format
+msgid "_50%"
+msgstr "_50%"
+
+#: ../bonobo/ggv-control-ui.xml.h:30
+#, no-c-format
+msgid "_75%"
+msgstr "_75%"
+
+#: ../bonobo/ggv-control-ui.xml.h:31
+msgid "_Auto-fit"
+msgstr "_Tự động khít"
+
+#: ../bonobo/ggv-control-ui.xml.h:32
+msgid "_Default Zoom"
+msgstr "Cỡ phóng _mặc định"
+
+#: ../bonobo/ggv-control-ui.xml.h:33
+msgid "_Fit Window"
+msgstr "_Khít cửa sổ"
+
+#: ../bonobo/ggv-control-ui.xml.h:34
+msgid "_No Auto-fit"
+msgstr "_Không tự động khít"
+
+#: ../bonobo/ggv-control-ui.xml.h:35
+msgid "_Zoom"
+msgstr "_Thu phóng"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:1 ../src/ggvutils.c:59
+msgid "10x14"
+msgstr "10x14"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:2 ../src/ggvutils.c:49
+msgid "A0"
+msgstr "A0"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:3 ../src/ggvutils.c:50
+msgid "A1"
+msgstr "A1"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:4 ../src/ggvutils.c:51
+msgid "A2"
+msgstr "A2"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:5 ../src/ggvutils.c:52
+msgid "A3"
+msgstr "A3"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:6 ../src/ggvutils.c:53
+msgid "A4"
+msgstr "A4"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:7 ../src/ggvutils.c:54
+msgid "A5"
+msgstr "A5"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:8 ../src/ggvutils.c:55
+msgid "B4"
+msgstr "B4"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:9 ../src/ggvutils.c:56
+msgid "B5"
+msgstr "B5"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:10 ../src/ggvutils.c:42
+msgid "BBox"
+msgstr "BBox"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:11 ../src/ggvutils.c:48
+msgid "Executive"
+msgstr "Hành chính"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:12
+msgid "First"
+msgstr "Đầu tiên"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:13 ../src/ggvutils.c:57
+msgid "Folio"
+msgstr "Số tờ"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:14
+msgid "Go to first page"
+msgstr "Về trang đầu"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:15
+msgid "Go to last page"
+msgstr "Tới trang cuối"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:16
+msgid "Go to next page"
+msgstr "Tới trang kế"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:17
+msgid "Go to previous page"
+msgstr "Về trang trước"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:18
+msgid "Last"
+msgstr "Cuối cùng"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:19 ../src/ggvutils.c:45
+msgid "Ledger"
+msgstr "Sổ cái"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:20 ../src/ggvutils.c:46
+msgid "Legal"
+msgstr "Luật"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:21 ../src/ggvutils.c:43
+msgid "Letter"
+msgstr "Thư"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:22
+msgid "Next"
+msgstr "Tới"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:23
+msgid "Open the preferences dialog"
+msgstr "Mở hộp thoại thông số"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:24
+msgid "Post_Script Viewer Preferences"
+msgstr "Thông số Bộ xem Post_Script"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:25
+msgid "Prev"
+msgstr "Lùi"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:26
+msgid "Print"
+msgstr "In"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:27
+msgid "Print marked pages"
+msgstr "In trang được đánh dấu"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:28
+msgid "Print the whole document"
+msgstr "In toàn bộ tài liệu"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:29 ../src/ggvutils.c:58
+msgid "Quarto"
+msgstr "Khổ bốn "
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:30
+msgid "Save marked pages to a file"
+msgstr "Lưu trang đánh dấu vào tập tin"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:31 ../src/ggvutils.c:47
+msgid "Statement"
+msgstr "Bản tuyên bố"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:32 ../src/ggvutils.c:44
+msgid "Tabloid"
+msgstr "Vắn tắt"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:33
+msgid "_Document Orientation"
+msgstr "_Hướng tài liệu"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:34
+msgid "_Document Size"
+msgstr "_Kích thước tài liệu"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:35 ../src/ggv-ui.xml.h:23
+msgid "_Edit"
+msgstr "_Hiệu chỉnh"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:36 ../src/ggv-ui.xml.h:24
+msgid "_File"
+msgstr "_Tập tin"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:37
+msgid "_First page"
+msgstr "_Trang đầu"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:38
+msgid "_Go"
+msgstr "Đ_i đến"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:39
+msgid "_Landscape"
+msgstr "Nằm _ngang"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:40
+msgid "_Last page"
+msgstr "Trang _cuối"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:41
+msgid "_Next page"
+msgstr "Trang _kế"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:42
+msgid "_Orientation"
+msgstr "_Hướng"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:43
+msgid "_Portrait"
+msgstr "_Thẳng đứng"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:44
+msgid "_Previous page"
+msgstr "Trang t_rước"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:45
+msgid "_Print document"
+msgstr "_In tài liệu"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:46
+msgid "_Print marked pages"
+msgstr "_In trang đánh dấu"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:47
+msgid "_Save marked pages"
+msgstr "_Lưu trang đánh dấu"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:48
+msgid "_Seascape"
+msgstr "_Bức hoạ về biển"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:49
+msgid "_Size"
+msgstr "_Kích thước"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:50
+msgid "_Upside down"
+msgstr "Từ trên _xuống"
+
+#: ../bonobo/ggv-postscript-view-ui.xml.h:51 ../src/ggv-ui.xml.h:30
+msgid "_View"
+msgstr "_Xem"
+
+#: ../bonobo/ggv-postscript-view.c:874
+#, c-format
+msgid ""
+"Unable to execute print command:\n"
+"%s"
+msgstr ""
+"Không thể thực hiện lệnh in:\n"
+"%s"
+
+#: ../bonobo/ggv-postscript-view.c:931
+msgid ""
+"No pages have been marked.\n"
+"Do you want to save the whole document?"
+msgstr ""
+"Không có trang nào được đánh dấu.\n"
+"Bạn có muốn lưu toàn bộ tài liệu không?"
+
+#: ../bonobo/ggv-postscript-view.c:956
+msgid "Select a file to save pages as"
+msgstr "Hãy chọn tập tin để lưu trang như"
+
+#: ../bonobo/ggv-postscript-view.c:964 ../src/ggv-window.c:330
+msgid "PostScript Documents"
+msgstr "Tài liệu PostScript"
+
+#: ../bonobo/ggv-postscript-view.c:970 ../src/ggv-window.c:336
+msgid "All Files"
+msgstr "Mọi tập tin"
+
+#: ../bonobo/ggv-postscript-view.c:1009
+msgid ""
+"A file with this name already exists.\n"
+"Do you want to overwrite it?"
+msgstr ""
+"Tập tin tên này đã tồn tại rồi.\n"
+"Bạn có muốn ghi đè lên nó không?"
+
+#: ../bonobo/ggv-postscript-view.c:1050
+msgid ""
+"No pages have been marked.\n"
+"Do you want to print the whole document?"
+msgstr ""
+"Không có trang nào được đánh dấu.\n"
+"Bạn có muốn in toàn bộ tài liệu không?"
+
+#: ../bonobo/ggv-postscript-view.c:2117
+msgid "GhostScript output"
+msgstr "Kết xuất GhostScript"
+
+#: ../bonobo/ggv-postscript-view.c:2149
+msgid "Document title"
+msgstr "Tựa tài liệu"
+
+#: ../bonobo/ggv-postscript-view.c:2152
+msgid "GGV control status"
+msgstr "Trạng thái điều khiển GGV"
+
+#: ../bonobo/ggv-postscript-view.c:2155
+msgid "Number of pages"
+msgstr "Số lượng trang"
+
+#: ../bonobo/ggv-postscript-view.c:2158
+msgid "Page names"
+msgstr "Tên trang"
+
+#: ../bonobo/ggv-postscript-view.c:2161
+msgid "Current page number"
+msgstr "Số thứ tự trang hiện thời"
+
+#: ../bonobo/ggv-postscript-view.c:2164
+msgid "Document width"
+msgstr "Bề rộng tài liệu"
+
+#: ../bonobo/ggv-postscript-view.c:2167
+msgid "Document height"
+msgstr "Bề cao tài liệu"
+
+#: ../bonobo/ggv-postscript-view.c:2171
+msgid "Document orientation"
+msgstr "Hướng tài liệu"
+
+#: ../bonobo/ggv-postscript-view.c:2174
+msgid "Default orientation"
+msgstr "Hướng mặc định"
+
+#: ../bonobo/ggv-postscript-view.c:2178
+msgid "Default size"
+msgstr "Cỡ mặc định"
+
+#: ../bonobo/ggv-postscript-view.c:2183
+msgid "Override document orientation"
+msgstr "Đè hướng tài liệu"
+
+#: ../bonobo/ggv-postscript-view.c:2187
+msgid "Override document size"
+msgstr "Đè kích thước tài liệu"
+
+#: ../bonobo/ggv-postscript-view.c:2191 ../ggv.schemas.in.h:21
+msgid "Respect EOF comment"
+msgstr "Theo chú thích kết thức tập tin"
+
+#: ../bonobo/ggv-postscript-view.c:2195
+msgid "Antialiasing"
+msgstr "Làm trơn"
+
+#: ../bonobo/ggv-sidebar.c:358
+msgid "Toggle marked state of all pages"
+msgstr "Bật/tắt tính trạng đánh dấu của mọi trang"
+
+#: ../bonobo/ggv-sidebar.c:359
+msgid ""
+"Toggle marked state of all pages: previously marked pages will be unmarked "
+"and unmarked ones will become marked."
+msgstr "Bật/tắt tính trạng đánh dấu của mọi trang: nếu trước đó là đánh dấu thì sẽ trở thành không đánh dấu và ngược lại."
+
+#: ../bonobo/ggv-sidebar.c:371
+msgid "Toggle marked state of odd pages"
+msgstr "Bật/tắt đánh dấu trang lẻ"
+
+#: ../bonobo/ggv-sidebar.c:372
+msgid ""
+"Toggle marked state of odd pages: previously marked odd pages will be "
+"unmarked and unmarked ones will become marked."
+msgstr "Bật/tắt tính trạng đánh dấu của các trang lẻ: nếu trước đó là đánh dấu thì sẽ trở thành không đánh dấu và ngược lại."
+
+#: ../bonobo/ggv-sidebar.c:386
+msgid "Toggle marked state of even pages"
+msgstr "Bật/tắt tính trạng đánh dấu trang chẵn"
+
+#: ../bonobo/ggv-sidebar.c:387
+msgid ""
+"Toggle marked state of even pages: previously marked even pages will be "
+"unmarked and unmarked ones will become marked."
+msgstr "Bật/tắt tính trạng đánh dấu của các trang chẵn: nếu trước đó là đánh dấu thì sẽ trở thành không đánh dấu và ngược lại."
+
+#: ../bonobo/ggv-sidebar.c:401
+msgid "Clear marked state of all pages"
+msgstr "Xóa tính trạng đánh dấu của mọi trang"
+
+#: ../bonobo/ggv-sidebar.c:402
+msgid "Clear marked state of all pages: all pages will be unmarked."
+msgstr "Xóa tính trạng đánh dấu của mọi trang: tất cả các trang sẽ không bị đánh dấu."
+
+#: ../ggv.desktop.in.h:1
+msgid "PostScript Viewer"
+msgstr "Bộ xem PostScript"
+
+#: ../ggv.desktop.in.h:2
+msgid "View PostScript files"
+msgstr "Xem tập tin PostScript"
+
+#: ../ggv.schemas.in.h:1
+msgid "Antialiased rendering"
+msgstr "Vẽ trơn"
+
+#: ../ggv.schemas.in.h:2
+msgid "Antialiasing arguments"
+msgstr "Đối số làm trơn"
+
+#: ../ggv.schemas.in.h:3
+msgid "Autojump"
+msgstr "Tự động nhảy"
+
+#: ../ggv.schemas.in.h:4
+msgid "Command line arguments for antialiasing."
+msgstr "Đối số dòng lệnh cho tính năng làm trơn."
+
+#: ../ggv.schemas.in.h:5
+msgid "Command line used to execute the PostScript interpreter."
+msgstr "Dòng lệnh được dùng để gọi trình thông dịch PostScript."
+
+#: ../ggv.schemas.in.h:6
+msgid "Coordinate units"
+msgstr "Đơn vị tọa độ"
+
+#: ../ggv.schemas.in.h:7
+msgid "Default document orientation"
+msgstr "Hướng tài liệu mặc định"
+
+#: ../ggv.schemas.in.h:8
+msgid "Default page size"
+msgstr "Cỡ trang mặc định"
+
+#: ../ggv.schemas.in.h:9
+msgid "Default zoom factor"
+msgstr "Hệ số phóng mặc định"
+
+#: ../ggv.schemas.in.h:10
+msgid ""
+"If true, the orientation specified by the document will be overriden with "
+"the default orientation."
+msgstr "Nếu có thì hướng mặc định sẽ đè hướng tài liệu xác định."
+
+#: ../ggv.schemas.in.h:11
+msgid "Override document specified orientation"
+msgstr "Đè hướng tài liệu xác định"
+
+#: ../ggv.schemas.in.h:12
+msgid "Override document specified page size"
+msgstr "Đè kích thước trang tài liệu xác định"
+
+#: ../ggv.schemas.in.h:13
+msgid "PDF to DSC conversion command"
+msgstr "Lệnh chuyển PDF sang DSC"
+
+#: ../ggv.schemas.in.h:14
+msgid "PDF to PS conversion command"
+msgstr "Lệnh chuyển PDF sang PS"
+
+#: ../ggv.schemas.in.h:15
+msgid "Page flip"
+msgstr "Lật trang"
+
+#: ../ggv.schemas.in.h:16
+msgid "Panel on right-hand side"
+msgstr "Bảng bên tay phải"
+
+#: ../ggv.schemas.in.h:17
+msgid "Percentage of the viewable area to move when scrolling."
+msgstr "Phần trăm vùng hiển thị cần di chuyển khi cuộn."
+
+#: ../ggv.schemas.in.h:18
+msgid "Percentage of the viewable area to scroll"
+msgstr "Phần trăm vùng hiển thị cần cuộn"
+
+#: ../ggv.schemas.in.h:19
+msgid "PostScript interpreter command"
+msgstr "Lệnh trình thông dịch PostScript"
+
+#: ../ggv.schemas.in.h:20
+msgid "Printing command"
+msgstr "Lệnh in"
+
+#: ../ggv.schemas.in.h:22
+msgid "Save window geometry"
+msgstr "Lưu vị trí cửa sổ"
+
+#: ../ggv.schemas.in.h:23
+msgid "Show menubar"
+msgstr "Hiện thanh trình đơn"
+
+#: ../ggv.schemas.in.h:24
+msgid "Show previous visible area when scrolling"
+msgstr "Hiện vùng nhìn thấy trước đó khi cuộn"
+
+#: ../ggv.schemas.in.h:25
+msgid "Show side panel"
+msgstr "Hiện bảng bên"
+
+#: ../ggv.schemas.in.h:26
+msgid "Show statusbar"
+msgstr "Hiện thanh trạng thái"
+
+#: ../ggv.schemas.in.h:27
+msgid "Show toolbar"
+msgstr "Hiện thanh công cụ"
+
+#: ../ggv.schemas.in.h:28
+msgid "The command line used to convert PDF files to PostScript."
+msgstr "Lệnh dùng để chuyển tập tin PDF sang PostScript."
+
+#: ../ggv.schemas.in.h:29
+msgid "The command line used to create PostScript DSC files from PDF files."
+msgstr "Lệnh dùng để tạo tập tin PostScript DSC từ tập tin PDF."
+
+#: ../ggv.schemas.in.h:30
+msgid "The command used to unpack files compressed with bzip2."
+msgstr "Lệnh dùng để giải nén tập tin nén bằng bzip2."
+
+#: ../ggv.schemas.in.h:31
+msgid "The command used to unpack files compressed with gzip."
+msgstr "Lệnh dùng để giải nén tập tin nén bằng gzip."
+
+#: ../ggv.schemas.in.h:32
+msgid ""
+"The default page size to use when no page size is specified by the document "
+"or when the user wishes to override the size specified in the document."
+msgstr "Kích thước trang mặc định, dùng khi tài liệu không xác định kích thước trang hoặc khi người dùng muốn đè kích thước trang xác định bởi tài liệu."
+
+#: ../ggv.schemas.in.h:33
+msgid ""
+"The default zoom factor for the document. The value should belong to the "
+"interval [0.05, 30.0]."
+msgstr "Hệ số phóng cho tài liệu ấy. Giá trị nên giữa 0.05 và 30.0."
+
+#: ../ggv.schemas.in.h:34
+msgid "The height of the viewer's window."
+msgstr "Độ cao cửa sổ bộ xem."
+
+#: ../ggv.schemas.in.h:35
+msgid ""
+"The orientation to use when the document defines no orientation or when the "
+"user wishes to override the document specified orientation."
+msgstr "Hướng cần dùng khi tài liệu chưa xác định hướng hay khi người dùng muốn đè hướng tài liệu xác định."
+
+#: ../ggv.schemas.in.h:36
+msgid "The shell command used to print files."
+msgstr "Lệnh hệ vỏ dùng để in tập tin."
+
+#: ../ggv.schemas.in.h:37
+msgid "The width of the viewer's window."
+msgstr "Độ rộng cửa sổ bộ xem."
+
+#: ../ggv.schemas.in.h:38
+msgid "Toolbar style"
+msgstr "Kiểu thanh công cụ"
+
+#: ../ggv.schemas.in.h:39
+msgid "Unbzip2 command"
+msgstr "Lệnh Unbzip2"
+
+#: ../ggv.schemas.in.h:40
+msgid "Ungzip command"
+msgstr "Lệnh Ungzip"
+
+#: ../ggv.schemas.in.h:41
+msgid "Units for the coordinate display."
+msgstr "Đơn vị tọa độ hiển thị."
+
+#: ../ggv.schemas.in.h:42
+msgid "Viewer window height"
+msgstr "Độ cao bộ xem"
+
+#: ../ggv.schemas.in.h:43
+msgid "Viewer window width"
+msgstr "Độ rộng bộ xem"
+
+#: ../ggv.schemas.in.h:44
+msgid "Watch document for changes"
+msgstr "Theo dõi thay đổi của tài liệu"
+
+#: ../ggv.schemas.in.h:45
+msgid ""
+"Whether GGV should automatically flip pages when you scroll to the edge."
+msgstr "Có nên trình GGV tự động lật trang khi bạn cuộn đến lề, hay không."
+
+#: ../ggv.schemas.in.h:46
+msgid ""
+"Whether the PostScript display widget should poll the viewed file for "
+"changes and reload it if it changes."
+msgstr "Có nên ô điều khiển trình bày PostScript theo dõi các thay đổi tập tin đã xem, và tải lại khi thay đổi, hay không."
+
+#: ../ggv.schemas.in.h:47
+msgid ""
+"Whether the PostScript display widget should use its default page size "
+"instead of the one specified in the document."
+msgstr "Có nên ô điều khiển trình bày PostScript sử dụng cỡ trang mặc định của nó thay thế cỡ trang do tài liệu xác định, hay không."
+
+#: ../ggv.schemas.in.h:48
+msgid ""
+"Whether the PostScript display widget will respect the End Of File comment. "
+"If true, the widget will only parse the document until EOF comment."
+msgstr "Có nên ô điều khiển trình bày PostScript sẽ theo chú thích kết thức tập tin, hay không. Nếu có thì ô điều khiển sẽ chỉ phân tách tài liệu ấy đến chú thích kết thức tâp tin."
+
+#: ../ggv.schemas.in.h:49
+msgid ""
+"Whether the control should jump to next page when using keyboard to scroll."
+msgstr "Có nên vùng điều khiển nhảy tới trang kế khi sử dụng bàn phím để cuộn, hay không."
+
+#: ../ggv.schemas.in.h:50
+msgid "Whether the document should be rendered in an antialiased mode."
+msgstr "Có nên vẽ tài liệu trong chế độ trơn, hay không."
+
+#: ../ggv.schemas.in.h:51
+msgid "Whether the menubar should be visible by default."
+msgstr "Có nên có thể thấy thanh trình đơn theo mặc định, hay không."
+
+#: ../ggv.schemas.in.h:52
+msgid "Whether the side panel should appear on the right of the display area."
+msgstr "Có nên bảng bên xuât hiện bên phải vùng trình bày, hay không."
+
+#: ../ggv.schemas.in.h:53
+msgid "Whether the side panel should be visible by default."
+msgstr "Có nên có thể thấy bảng bên theo mặc định, hay không."
+
+#: ../ggv.schemas.in.h:54
+msgid "Whether the statusbar should be visible by default."
+msgstr "Có nên có thể thấy thanh trạng thái theo mặc định, hay không."
+
+#: ../ggv.schemas.in.h:55
+msgid ""
+"Whether the toolbar buttons show icons, text, both or use the GNOME-wide "
+"default."
+msgstr "Có nên những cái nút thanh công cụ có hiển thị hình, chữ, cả hai điều, hay sử dung tùy chọn mặc định qua các trình GNOME."
+
+#: ../ggv.schemas.in.h:56
+msgid "Whether the toolbar should be visible by default."
+msgstr "Có nên có thể thậy thanh công cụ theo mặc đinh, hay không."
+
+#: ../ggv.schemas.in.h:57
+msgid ""
+"Whether the user wants to see a rectangle outlining the previously visible "
+"area when scrolling."
+msgstr "Có nên người dùng muốn thấy một hình chữ nhật chứa vùng đã thấy trước, khi cuộn, hay không."
+
+#: ../ggv.schemas.in.h:58
+msgid "Whether the viewer should save and restore the window geometry."
+msgstr "Có nên bộ xem lưu và phục hồi vị trí cửa sổ, hay không."
+
+#: ../src/ggv-prefs-ui.c:541
+msgid "GGV Preferences"
+msgstr "Thông số GGV"
+
+#. zoom choice menu
+#: ../src/ggv-prefs-ui.c:547
+msgid "Default _Zoom:"
+msgstr "Phóng _mặc định:"
+
+#. auto-fit choice menu
+#: ../src/ggv-prefs-ui.c:575
+msgid "A_uto-fit mode:"
+msgstr "Chế độ tự động _khít:"
+
+#. units choice menu
+#: ../src/ggv-prefs-ui.c:600
+msgid "Coordinate _units:"
+msgstr "Đơn _vị tọa độ:"
+
+#. size choice menu
+#: ../src/ggv-prefs-ui.c:624
+msgid "_Fallback page size:"
+msgstr "Cỡ trang _dự phòng:"
+
+#: ../src/ggv-prefs-ui.c:647
+msgid "Override _document size"
+msgstr "Đè _kích thước tài liệu"
+
+#. orientation choice menu
+#: ../src/ggv-prefs-ui.c:656
+msgid "Fallback _media orientation:"
+msgstr "Hướng _phương tiện dự phòng:"
+
+#: ../src/ggv-prefs-ui.c:680
+msgid "O_verride document orientation"
+msgstr "Đè _hướng tài liệu"
+
+#. antialiasing
+#: ../src/ggv-prefs-ui.c:689
+msgid "A_ntialiasing"
+msgstr "Làm trơ_n"
+
+#: ../src/ggv-prefs-ui.c:700
+msgid "_Respect EOF comments"
+msgstr "_Theo chú thích kết thức tập tin"
+
+#. watch file
+#: ../src/ggv-prefs-ui.c:709
+msgid "_Watch file"
+msgstr "_Theo dõi tập tin"
+
+#: ../src/ggv-prefs-ui.c:718
+msgid "Document"
+msgstr "Tài liệu"
+
+#. show side panel
+#: ../src/ggv-prefs-ui.c:727
+msgid "_Show side panel"
+msgstr "Hiện bảng _bên"
+
+#: ../src/ggv-prefs-ui.c:738
+msgid "_Put side panel on the right-hand side"
+msgstr "Đặt _bảng bên bên phải"
+
+#. show menubar
+#: ../src/ggv-prefs-ui.c:747
+msgid "Show _menubar"
+msgstr "Hiện thanh _trình đơn"
+
+#. show toolbar
+#: ../src/ggv-prefs-ui.c:756
+msgid "Show _toolbar"
+msgstr "Hiện thanh _công cụ"
+
+#. show statusbar
+#: ../src/ggv-prefs-ui.c:766
+msgid "Show statusba_r"
+msgstr "Hiện thanh t_rạng thái"
+
+#. save geometry
+#: ../src/ggv-prefs-ui.c:776
+msgid "Save _geometry"
+msgstr "Lưu _vị trí"
+
+#: ../src/ggv-prefs-ui.c:785
+msgid "Layout"
+msgstr "Bố cục"
+
+#: ../src/ggv-prefs-ui.c:796
+msgid "_Jump to beginning of page"
+msgstr "Nhảy tới đầ_u trang"
+
+#: ../src/ggv-prefs-ui.c:805
+msgid "Automatically _flip pages"
+msgstr "Tự động _lật trang"
+
+#: ../src/ggv-prefs-ui.c:816
+msgid "Outline _last visible part when scrolling"
+msgstr "Phác họa phần _cuối cùng có thể xem khi đang cuộn"
+
+#: ../src/ggv-prefs-ui.c:827
+msgid "Amount of _visible area to scroll"
+msgstr "_Khoảng vùng có thể xem cần cuộn"
+
+#: ../src/ggv-prefs-ui.c:840
+msgid "Navigation"
+msgstr "Cách di chuyển"
+
+#. interpreter
+#: ../src/ggv-prefs-ui.c:849
+msgid "_Interpreter:"
+msgstr "_Bộ thông dịch:"
+
+#. antialiasing
+#: ../src/ggv-prefs-ui.c:869
+msgid "A_ntialiasing:"
+msgstr "Làm t_rơn:"
+
+#. PDF->DSC command
+#: ../src/ggv-prefs-ui.c:889
+msgid "Convert _PDF to DSC file:"
+msgstr "Chuyển _PDF sang DSC:"
+
+#. scan PDF command
+#: ../src/ggv-prefs-ui.c:913
+msgid "Convert _PDF to PS:"
+msgstr "Chuyển _PDF sang PS:"
+
+#. unzip command: gzip
+#: ../src/ggv-prefs-ui.c:937
+msgid "_Gzip:"
+msgstr "_Gzip:"
+
+#. unzip command: bzip2
+#: ../src/ggv-prefs-ui.c:957
+msgid "_Bzip2:"
+msgstr "_Bzip2:"
+
+#: ../src/ggv-prefs-ui.c:976
+msgid "Ghostscript"
+msgstr "Ghostscript"
+
+#. print command
+#: ../src/ggv-prefs-ui.c:985
+msgid "_Print command:"
+msgstr "Lệnh _in:"
+
+#: ../src/ggv-prefs-ui.c:1003
+msgid "Printing"
+msgstr "In"
+
+#: ../src/ggv-ui.xml.h:1
+msgid "About this application"
+msgstr "Giới thiệu về ứng dụng này"
+
+#: ../src/ggv-ui.xml.h:2
+msgid "Cancel"
+msgstr "Hủy bỏ"
+
+#: ../src/ggv-ui.xml.h:3
+msgid "Close this window"
+msgstr "Đóng cửa sổ này"
+
+#: ../src/ggv-ui.xml.h:4
+msgid "Help for this application"
+msgstr "Trợ giúp cho ứng dụng này"
+
+#: ../src/ggv-ui.xml.h:5
+msgid "Open"
+msgstr "Mở"
+
+#: ../src/ggv-ui.xml.h:6
+msgid "Open a new PostScript document"
+msgstr "Mở tài liệu PostScript mới"
+
+#: ../src/ggv-ui.xml.h:7
+msgid "Open in new window"
+msgstr "Mở trong cửa sổ mới"
+
+#: ../src/ggv-ui.xml.h:8
+msgid "Open in this window"
+msgstr "Mở trong cửa sổ này"
+
+#: ../src/ggv-ui.xml.h:9
+msgid "Reload"
+msgstr "Tải lại"
+
+#: ../src/ggv-ui.xml.h:10
+msgid "Reload current document"
+msgstr "Tải lại tài liệu"
+
+#: ../src/ggv-ui.xml.h:11
+msgid "Show Side_bar"
+msgstr "Hiện khung _bên"
+
+#: ../src/ggv-ui.xml.h:12
+msgid "Show _Menus"
+msgstr "Hiện _trình đơn"
+
+#: ../src/ggv-ui.xml.h:13
+msgid "Show _Statusbar"
+msgstr "Hiện thanh t_rạng thái"
+
+#: ../src/ggv-ui.xml.h:14
+msgid "Show _Toolbar"
+msgstr "Hiện thanh _công cụ"
+
+#: ../src/ggv-ui.xml.h:15
+msgid "Show/hide the menus"
+msgstr "Ẩn/Hiện trình đơn"
+
+#: ../src/ggv-ui.xml.h:16
+msgid "Show/hide the sidebar"
+msgstr "Ẩn/Hiện khung bên"
+
+#: ../src/ggv-ui.xml.h:17
+msgid "Show/hide the statusbar"
+msgstr "Ẩn/Hiện thanh trạng thái"
+
+#: ../src/ggv-ui.xml.h:18
+msgid "Show/hide the toolbar"
+msgstr "Ẩn/Hiện thanh công cụ"
+
+#: ../src/ggv-ui.xml.h:19
+msgid "Toggle fullscreen mode"
+msgstr "Bật/Tắt chế độ toàn màn hình"
+
+#: ../src/ggv-ui.xml.h:20
+msgid "_About"
+msgstr "_Giới thiệu"
+
+#: ../src/ggv-ui.xml.h:21
+msgid "_Close"
+msgstr "Đón_g"
+
+#: ../src/ggv-ui.xml.h:22
+msgid "_Contents"
+msgstr "_Nội dung"
+
+#: ../src/ggv-ui.xml.h:25
+msgid "_Full Screen"
+msgstr "Chế độ _toàn màn hình"
+
+#: ../src/ggv-ui.xml.h:26
+msgid "_Help"
+msgstr "Trợ _giúp"
+
+#: ../src/ggv-ui.xml.h:27
+msgid "_Layout"
+msgstr "_Bố cục"
+
+#: ../src/ggv-ui.xml.h:28
+msgid "_Open"
+msgstr "_Mở"
+
+#: ../src/ggv-ui.xml.h:29
+msgid "_Reload"
+msgstr "Tải _lại"
+
+#: ../src/ggv-window.c:267 ../src/ggv-window.c:376 ../src/ggv-window.c:607
+#: ../src/ggv-window.c:647 ../src/ggv-window.c:955
+#, c-format
+msgid ""
+"Unable to load file:\n"
+"%s"
+msgstr ""
+"Không tải được tập tin:\n"
+"%s"
+
+#: ../src/ggv-window.c:303 ../src/ggv-window.c:1038
+msgid "GGV: no document loaded"
+msgstr "GGV: chưa tải tài liệu"
+
+#: ../src/ggv-window.c:319
+msgid "Select a PostScript document"
+msgstr "Hãy chọn tài liệu PostScript"
+
+#: ../src/ggv-window.c:411
+#, c-format
+msgid ""
+"Unable to reload file:\n"
+"%s"
+msgstr ""
+"Không thể tải lại tập tin:\n"
+"%s"
+
+#: ../src/ggv-window.c:522
+msgid "Jaka Mocnik (current maintainer)"
+msgstr "Jaka Mocnik (bảo quản trị hiện có)"
+
+#: ../src/ggv-window.c:532
+msgid "And many more..."
+msgstr "Và còn nữa..."
+
+#: ../src/ggv-window.c:539
+msgid "translator-credits"
+msgstr "Nhóm Việt hoá GNOME (http://gnomevi.sourceforge.net)"
+
+#: ../src/ggv-window.c:553
+msgid "Gnome Ghostview"
+msgstr "Gnome Ghostview"
+
+#: ../src/ggv-window.c:556
+msgid "The GNOME PostScript document previewer"
+msgstr "Bộ xem trước tài liệu PostScript"
+
+#: ../src/ggv-window.c:981
+msgid "Open recent files"
+msgstr "Mở tập tin gần đây"
+
+#: ../src/ggv-window.c:1081
+msgid "Open a file."
+msgstr "Mở tập tin"
+
+#: ../src/ggv-window.c:1233
+msgid " - GGV"
+msgstr " - GGV"
+
+#: ../src/ggv-window.c:1324
+#, c-format
+msgid ""
+"Unable to reload file after it changed:\n"
+"%s"
+msgstr ""
+"Không tải được tập tin sau nó đã thay đổi:\n"
+"%s"
+
+#: ../src/ggvutils.c:71
+msgid "Portrait"
+msgstr "Thẳng đứng"
+
+#: ../src/ggvutils.c:72
+msgid "Landscape"
+msgstr "Nằm ngang"
+
+#: ../src/ggvutils.c:73
+msgid "Upside Down"
+msgstr "Từ trên xuống"
+
+#: ../src/ggvutils.c:74
+msgid "Seascape"
+msgstr "Bức hoạ về biển"
+
+#: ../src/ggvutils.c:82
+msgid "inch"
+msgstr "insơ"
+
+#: ../src/ggvutils.c:83
+msgid "mm"
+msgstr "mm"
+
+#: ../src/ggvutils.c:84
+msgid "cm"
+msgstr "cm"
+
+#: ../src/ggvutils.c:85
+msgid "point"
+msgstr "điểm"
+
+#: ../src/ggvutils.c:107
+msgid "None"
+msgstr "Không"
+
+#: ../src/ggvutils.c:107
+msgid "Fit to page width"
+msgstr "Khít bề rộng trang"
+
+#: ../src/ggvutils.c:107
+msgid "Fit to page size"
+msgstr "Khít cỡ trang"
+
+#: ../src/ggvutils.c:317
+#, c-format
+msgid "Unable to load ggv stock icon '%s'\n"
+msgstr "Không tải được biểu tượng chuẩn '%s'\n"
+
+#: ../src/gtkgs.c:379
+msgid "No document loaded."
+msgstr "Chưa tải tài liệu."
+
+#: ../src/gtkgs.c:492
+msgid "File is not a valid PostScript document."
+msgstr "Tập tin không phải là tài liệu PostScript hợp lệ."
+
+#: ../src/gtkgs.c:1019
+msgid "Broken pipe."
+msgstr "Ống dẫn bị ngắt."
+
+#: ../src/gtkgs.c:1208
+msgid "Interpreter failed."
+msgstr "Lỗi bộ thông dịch."
+
+#. report error
+#: ../src/gtkgs.c:1312
+#, c-format
+msgid "Error while decompressing file %s:\n"
+msgstr "Gặp lỗi khi giải nén tập tin %s:\n"
+
+#: ../src/gtkgs.c:1418
+#, c-format
+msgid "Error while converting pdf file %s:\n"
+msgstr "Gặp lỗi khi chuyển đổi tập tin PDF %s:\n"
+
+#: ../src/gtkgs.c:1744
+#, c-format
+msgid "Cannot open file %s.\n"
+msgstr "Không mở được tập tin %s.\n"
+
+#: ../src/gtkgs.c:1746
+msgid "File is not readable."
+msgstr "Tập tin không thể đọc."
+
+#: ../src/gtkgs.c:1765
+#, c-format
+msgid "Error while scanning file %s\n"
+msgstr "Gặp lỗi khi quét tập tin %s\n"
+
+#: ../src/gtkgs.c:1768
+msgid "The file is not a PostScript document."
+msgstr "Tập tin không phải là tài liệu PostScript."
+
+#: ../src/gtkgs.c:1800
+msgid "Document loaded."
+msgstr "Đã tải tài liệu rồi."
+
+#: ../src/main.c:75
+#, c-format
+msgid "Invalid geometry string \"%s\"\n"
+msgstr "Chuỗi tọa độ không hợp lệ \"%s\"\n"
+
+#: ../src/main.c:189
+msgid "Specify the number of empty windows to open."
+msgstr "Xác định số cửa sổ trống cần mở."
+
+#: ../src/main.c:190
+msgid "Number of empty windows"
+msgstr "Số cửa sổ trống"
+
+#: ../src/main.c:192
+msgid "X geometry specification (see \"X\" man page)."
+msgstr "Cách vẽ cửa sổ X (xem trang man [hướng dẫn] \"X\")."
+
+#: ../src/main.c:193
+msgid "GEOMETRY"
+msgstr "TỌA ĐỘ"
+
+#: ../src/main.c:232
+#, c-format
+msgid "Failed to initialize GConf subsystem: %s"
+msgstr "Không khởi động hệ thống phụ GConf được: %s"
+
+#: ../src/main.c:238
+msgid "Failed to initialize Bonobo!\n"
+msgstr "Không khởi động Bonobo được.\n"
+
+#~ msgid "Display"
+#~ msgstr "Bộ trình bày"
+
+#~ msgid "A Ghostscript frontend to visualize PostScript files"
+#~ msgstr "Một lối vào GhostScript để hiển thị tập tin PostScript"
+
+#~ msgid "_Use GNOME defaults"
+#~ msgstr "_Dùng mặc định GNOME"
+
+#~ msgid "Show _both icons and text"
+#~ msgstr "Hiện hình _và chữ"
+
+#~ msgid "Show only _icons"
+#~ msgstr "Chỉ hiện _hình"
+
+#~ msgid "Show only t_ext"
+#~ msgstr "Chỉ hiện _chữ"
+
+#~ msgid "Close"
+#~ msgstr "Đóng"
+
+#~ msgid "E_xit"
+#~ msgstr "T_hoát"
+
+#~ msgid "Exit the program"
+#~ msgstr "Thoát khỏi chương trình"
+
+#~ msgid "New _window"
+#~ msgstr "Cửa sổ _mới"
+
+#~ msgid "New window"
+#~ msgstr "Cửa sổ mới"
+
+#~ msgid "Open a new window"
+#~ msgstr "Mở cửa sổ mới"
+
+#~ msgid "GGV: "
+#~ msgstr "GGV: "
+
+#~ msgid "GGV _Preferences"
+#~ msgstr "_Thông số GGV"
+
+#~ msgid "_Override Orientation"
+#~ msgstr "Đè _hướng"
+
+#~ msgid "_Override Size"
+#~ msgstr "Đè _kích thước"
+
+#~ msgid "Scan PDF:"
+#~ msgstr "Quét PDF:"
+
+#~ msgid "Copyright (C) 1998-2002 The Free Software Foundation"
+#~ msgstr ""
+#~ "Copyright © 1998-2002 Tổ chức Phần mềm Tự do (The Free Software "
+#~ "Foundation)"
+
+#~ msgid "_Settings"
+#~ msgstr "_Thiết lập"
+
+#~ msgid ""
+#~ "Ghostscript error:\n"
+#~ "Probably the file is not a PostScript file."
+#~ msgstr ""
+#~ "Lỗi GhostScript:\n"
+#~ "Có lẽ đây không phải là tập tin PostScript"
+
+#~ msgid "Show menubar by default"
+#~ msgstr "Hiện thanh trình đơn (mặc định)"
+
+#~ msgid "Show toolbar by default"
+#~ msgstr "Hiện thanh công cụ (mặc định)"
+
+#~ msgid "Show statusbar by default"
+#~ msgstr "Hiện thanh trạng thái (mặc định)"
+
+#~ msgid "1:2"
+#~ msgstr "1:2"
+
+#~ msgid "1:4"
+#~ msgstr "1:4"
+
+#~ msgid "2:1"
+#~ msgstr "2:1"
+
+#~ msgid "4:1"
+#~ msgstr "4:1"
+
+#~ msgid "Zoom to _Fit"
+#~ msgstr "Phóng cho _vừa"
+
+#~ msgid "GGV _Preferences..."
+#~ msgstr "Thông số _GGV..."
+
+#~ msgid "GNOME Ghostview"
+#~ msgstr "GNOME Ghostview"
+
+#~ msgid "Show labels in toolbar"
+#~ msgstr "Hiện nhãn trong thanh công cụ"

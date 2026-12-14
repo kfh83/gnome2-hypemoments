@@ -1,0 +1,7 @@
+# List of source files containing translatable strings.
+# Please keep this file sorted alphabetically.
+gnome-volume-manager.schemas.in
+gnome-volume-properties.desktop.in
+gnome-volume-properties.glade
+src/manager.c
+src/properties.c

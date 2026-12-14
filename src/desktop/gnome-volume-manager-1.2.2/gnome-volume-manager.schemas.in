@@ -1,0 +1,170 @@
+<gconfschemafile>
+    <schemalist>    
+
+      <schema>
+        <key>/schemas/desktop/gnome/volume_manager/automount_drives</key>
+        <applyto>/desktop/gnome/volume_manager/automount_drives</applyto>
+        <type>bool</type>
+        <default>true</default>
+        <locale name="C">
+          <short>Automount removable drives</short>
+          <long>Whether gnome-volume-manager should automatically mount
+                removable storage drives when they are inserted.</long>
+        </locale>
+      </schema>
+
+      <schema>
+        <key>/schemas/desktop/gnome/volume_manager/automount_media</key>
+        <applyto>/desktop/gnome/volume_manager/automount_media</applyto>
+        <type>bool</type>
+        <default>true</default>
+        <locale name="C">
+          <short>Automount removable media</short>
+          <long>Whether gnome-volume-manager should automatically mount
+                removable storage media when they are inserted.</long>
+        </locale>
+      </schema>
+
+      <schema>
+        <key>/schemas/desktop/gnome/volume_manager/autobrowse</key>
+        <applyto>/desktop/gnome/volume_manager/autobrowse</applyto>
+        <type>bool</type>
+        <default>false</default>
+        <locale name="C">
+          <short>Autorun nautilus</short>
+          <long>Open nautilus on removeable media insert.</long>
+        </locale>
+      </schema>
+
+      <schema>
+        <key>/schemas/desktop/gnome/volume_manager/autorun</key>
+        <applyto>/desktop/gnome/volume_manager/autorun</applyto>
+        <type>bool</type>
+        <default>true</default>
+        <locale name="C">
+          <short>Perform autorun</short>
+          <long>Whether autorun programs (binaries and scripts located in 
+                'autorun_path') are run on newly mounted media.</long>
+        </locale>
+      </schema>
+
+      <schema>
+        <key>/schemas/desktop/gnome/volume_manager/autorun_path</key>
+	<applyto>/desktop/gnome/volume_manager/autorun_path</applyto>
+	<type>string</type>
+	<default>.autorun:autorun:autorun.sh</default>
+	<locale name="C">
+	  <short>Autorun path</short>
+	  <long>':' delimited list of paths to check for autorun binaries and
+	        scripts.</long>
+	</locale>
+      </schema>
+
+      <schema>
+        <key>/schemas/desktop/gnome/volume_manager/autoplay_cda</key>
+	<applyto>/desktop/gnome/volume_manager/autoplay_cda</applyto>
+	<type>bool</type>
+	<default>true</default>
+	<locale name="C">
+	  <short>Play inserted audio CD's</short>
+	  <long>Whether, when an audio CD is inserted, gnome-volume-manager
+                should run 'autoplay_cda_command'.</long>
+	</locale>
+      </schema>
+
+      <schema>
+        <key>/schemas/desktop/gnome/volume_manager/autoplay_cda_command</key>
+	<applyto>/desktop/gnome/volume_manager/autoplay_cda_command</applyto>
+	<type>string</type>
+	<default>gnome-cd --unique --play --device %d</default>
+	<locale name="C">
+	  <short>CD play command</short>
+	  <long>Command to run when an audio CD is inserted.</long>
+	</locale>
+      </schema>
+
+      <schema>
+        <key>/schemas/desktop/gnome/volume_manager/autoburn_cdr</key>
+	<applyto>/desktop/gnome/volume_manager/autoburn_cdr</applyto>
+	<type>bool</type>
+	<default>true</default>
+	<locale name="C">
+	  <short>Run CD burn command</short>
+	  <long>Whether, when a blank CD is inserted, gnome-volume-manager
+	        should run 'autoburn_cdr_command'.</long>
+	</locale>
+      </schema>
+
+      <schema>
+        <key>/schemas/desktop/gnome/volume_manager/autoburn_cdr_command</key>
+	<applyto>/desktop/gnome/volume_manager/autoburn_cdr_command</applyto>
+	<type>string</type>
+	<default>nautilus --no-desktop burn:</default>
+	<locale name="C">
+	  <short>CD burn command</short>
+	  <long>Command to run when an empty CD is inserted.</long>
+	</locale>
+      </schema>
+      
+      <schema>
+        <key>/schemas/desktop/gnome/volume_manager/autoplay_dvd</key>
+	<applyto>/desktop/gnome/volume_manager/autoplay_dvd</applyto>
+	<type>bool</type>
+	<default>false</default>
+	<locale name="C">
+	  <short>Play inserted video DVDs</short>
+	  <long>Whether, when a video DVD is inserted,
+                gnome-volume-manager should run 'autoplay_dvd_command'.</long>
+	</locale>
+      </schema>
+
+      <schema>
+        <key>/schemas/desktop/gnome/volume_manager/autoplay_dvd_command</key>
+	<applyto>/desktop/gnome/volume_manager/autoplay_dvd_command</applyto>
+	<type>string</type>
+	<default>totem dvd://</default>
+	<locale name="C">
+	  <short>DVD play command</short>
+	  <long>Command to run when a video DVD is inserted.</long>
+	</locale>
+      </schema>
+
+      <schema>
+        <key>/schemas/desktop/gnome/volume_manager/autophoto</key>
+	<applyto>/desktop/gnome/volume_manager/autophoto</applyto>
+	<type>bool</type>
+	<default>true</default>
+	<locale name="C">
+	  <short>Run photo management command</short>
+	  <long>Whether, when a digital camera is connected or media from a
+	        digital camera is inserted, gnome-volume-manager should run
+		'autophoto_command'.</long>
+	</locale>
+      </schema>
+
+      <schema>
+        <key>/schemas/desktop/gnome/volume_manager/autophoto_command</key>
+	<applyto>/desktop/gnome/volume_manager/autophoto_command</applyto>
+	<type>string</type>
+	<default>gthumb --import-photos</default>
+	<locale name="C">
+	  <short>Photo management command</short>
+	  <long>Command to run when a digital camera is connected or media 
+                from a digital camera is inserted.</long>
+	</locale>
+      </schema>
+
+      <schema>
+        <key>/schemas/desktop/gnome/volume_manager/eject_command</key>
+	<applyto>/desktop/gnome/volume_manager/eject_command</applyto>
+	<type>string</type>
+	<default>/usr/bin/eject</default>
+	<locale name="C">
+	  <short>Eject command</short>
+	  <long>Command to run when the eject button on a optical drive is
+		pressed.</long>
+	</locale>
+      </schema>
+
+  </schemalist>
+</gconfschemafile>

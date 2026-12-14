@@ -1,0 +1,798 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="ximian-connector-e2k-rule">
+<refmeta>
+<refentrytitle>E2kRule</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>XIMIAN-CONNECTOR Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>E2kRule</refname><refpurpose>Exchange server-side rules</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+            <link linkend="E2kRule">E2kRule</link>;
+            <link linkend="E2kRules">E2kRules</link>;
+enum        <link linkend="E2kRuleState">E2kRuleState</link>;
+
+<link linkend="E2kRules">E2kRules</link>*   <link linkend="e2k-rules-from-binary">e2k_rules_from_binary</link>           (<link linkend="GByteArray">GByteArray</link> *rules_data);
+<link linkend="GByteArray">GByteArray</link>* <link linkend="e2k-rules-to-binary">e2k_rules_to_binary</link>             (<link linkend="E2kRules">E2kRules</link> *rules);
+<link linkend="xmlDoc">xmlDoc</link>*     <link linkend="e2k-rules-to-xml">e2k_rules_to_xml</link>                (<link linkend="E2kRules">E2kRules</link> *rules);
+<link linkend="void">void</link>        <link linkend="e2k-rules-free">e2k_rules_free</link>                  (<link linkend="E2kRules">E2kRules</link> *rules);
+<link linkend="void">void</link>        <link linkend="e2k-rule-free">e2k_rule_free</link>                   (<link linkend="E2kRule">E2kRule</link> *rule);
+
+            <link linkend="E2kRuleProp">E2kRuleProp</link>;
+<link linkend="void">void</link>        <link linkend="e2k-rule-prop-set">e2k_rule_prop_set</link>               (<link linkend="E2kRuleProp">E2kRuleProp</link> *prop,
+                                             const <link linkend="char">char</link> *propname);
+            <link linkend="E2kPropValue">E2kPropValue</link>;
+<link linkend="void">void</link>        <link linkend="e2k-rule-append-proptag">e2k_rule_append_proptag</link>         (<link linkend="GByteArray">GByteArray</link> *ba,
+                                             <link linkend="E2kRuleProp">E2kRuleProp</link> *prop);
+<link linkend="gboolean">gboolean</link>    <link linkend="e2k-rule-extract-proptag">e2k_rule_extract_proptag</link>        (<link linkend="guint8">guint8</link> **ptr,
+                                             <link linkend="int">int</link> *len,
+                                             <link linkend="E2kRuleProp">E2kRuleProp</link> *prop);
+<link linkend="void">void</link>        <link linkend="e2k-rule-append-propvalue">e2k_rule_append_propvalue</link>       (<link linkend="GByteArray">GByteArray</link> *ba,
+                                             <link linkend="E2kPropValue">E2kPropValue</link> *pv);
+<link linkend="gboolean">gboolean</link>    <link linkend="e2k-rule-extract-propvalue">e2k_rule_extract_propvalue</link>      (<link linkend="guint8">guint8</link> **ptr,
+                                             <link linkend="int">int</link> *len,
+                                             <link linkend="E2kPropValue">E2kPropValue</link> *pv);
+<link linkend="void">void</link>        <link linkend="e2k-rule-free-propvalue">e2k_rule_free_propvalue</link>         (<link linkend="E2kPropValue">E2kPropValue</link> *pv);
+
+<link linkend="void">void</link>        <link linkend="e2k-rule-write-uint32">e2k_rule_write_uint32</link>           (<link linkend="guint8">guint8</link> *ptr,
+                                             <link linkend="guint32">guint32</link> val);
+<link linkend="void">void</link>        <link linkend="e2k-rule-append-uint32">e2k_rule_append_uint32</link>          (<link linkend="GByteArray">GByteArray</link> *ba,
+                                             <link linkend="guint32">guint32</link> val);
+<link linkend="guint32">guint32</link>     <link linkend="e2k-rule-read-uint32">e2k_rule_read_uint32</link>            (<link linkend="guint8">guint8</link> *ptr);
+<link linkend="gboolean">gboolean</link>    <link linkend="e2k-rule-extract-uint32">e2k_rule_extract_uint32</link>         (<link linkend="guint8">guint8</link> **ptr,
+                                             <link linkend="int">int</link> *len,
+                                             <link linkend="guint32">guint32</link> *val);
+<link linkend="void">void</link>        <link linkend="e2k-rule-write-uint16">e2k_rule_write_uint16</link>           (<link linkend="guint8">guint8</link> *ptr,
+                                             <link linkend="guint16">guint16</link> val);
+<link linkend="void">void</link>        <link linkend="e2k-rule-append-uint16">e2k_rule_append_uint16</link>          (<link linkend="GByteArray">GByteArray</link> *ba,
+                                             <link linkend="guint16">guint16</link> val);
+<link linkend="guint16">guint16</link>     <link linkend="e2k-rule-read-uint16">e2k_rule_read_uint16</link>            (<link linkend="guint8">guint8</link> *ptr);
+<link linkend="gboolean">gboolean</link>    <link linkend="e2k-rule-extract-uint16">e2k_rule_extract_uint16</link>         (<link linkend="guint8">guint8</link> **ptr,
+                                             <link linkend="int">int</link> *len,
+                                             <link linkend="guint16">guint16</link> *val);
+<link linkend="void">void</link>        <link linkend="e2k-rule-append-byte">e2k_rule_append_byte</link>            (<link linkend="GByteArray">GByteArray</link> *ba,
+                                             <link linkend="guint8">guint8</link> val);
+<link linkend="gboolean">gboolean</link>    <link linkend="e2k-rule-extract-byte">e2k_rule_extract_byte</link>           (<link linkend="guint8">guint8</link> **ptr,
+                                             <link linkend="int">int</link> *len,
+                                             <link linkend="guint8">guint8</link> *val);
+<link linkend="void">void</link>        <link linkend="e2k-rule-append-string">e2k_rule_append_string</link>          (<link linkend="GByteArray">GByteArray</link> *ba,
+                                             const <link linkend="char">char</link> *str);
+<link linkend="gboolean">gboolean</link>    <link linkend="e2k-rule-extract-string">e2k_rule_extract_string</link>         (<link linkend="guint8">guint8</link> **ptr,
+                                             <link linkend="int">int</link> *len,
+                                             <link linkend="char">char</link> **str);
+<link linkend="void">void</link>        <link linkend="e2k-rule-append-unicode">e2k_rule_append_unicode</link>         (<link linkend="GByteArray">GByteArray</link> *ba,
+                                             const <link linkend="char">char</link> *str);
+<link linkend="gboolean">gboolean</link>    <link linkend="e2k-rule-extract-unicode">e2k_rule_extract_unicode</link>        (<link linkend="guint8">guint8</link> **ptr,
+                                             <link linkend="int">int</link> *len,
+                                             <link linkend="char">char</link> **str);
+<link linkend="void">void</link>        <link linkend="e2k-rule-append-binary">e2k_rule_append_binary</link>          (<link linkend="GByteArray">GByteArray</link> *ba,
+                                             <link linkend="GByteArray">GByteArray</link> *data);
+<link linkend="gboolean">gboolean</link>    <link linkend="e2k-rule-extract-binary">e2k_rule_extract_binary</link>         (<link linkend="guint8">guint8</link> **ptr,
+                                             <link linkend="int">int</link> *len,
+                                             <link linkend="GByteArray">GByteArray</link> **data);
+</synopsis>
+</refsynopsisdiv>
+
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+e2k-rule contains functions for handling Exchange server-side rules.
+</para>
+
+<note><para>
+This code is not heavily tested. It is possible that some of the
+information in this file about how server-side rules work is wrong.
+</para></note>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="E2kRule"/>E2kRule</title>
+<indexterm><primary>E2kRule</primary></indexterm><programlisting>typedef struct {
+	char           *name;
+	guint32         sequence;
+	guint32         state;
+	guint32         user_flags;
+	guint32         level;
+	guint32         condition_lcid;
+	E2kRestriction *condition;
+	GPtrArray      *actions;
+	char           *provider;
+	GByteArray     *provider_data;
+} E2kRule;
+</programlisting>
+<para>
+A single server-side rule.
+</para><variablelist role="struct">
+<varlistentry>
+<term><link linkend="char">char</link>&nbsp;*<structfield>name</structfield>;</term>
+<listitem><simpara>Name of the rule (UTF-8)
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="guint32">guint32</link>&nbsp;<structfield>sequence</structfield>;</term>
+<listitem><simpara>The rule's sequence number. Lower sequence numbers are
+evaluated first. There may be gaps in rule numbering in a folder.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="guint32">guint32</link>&nbsp;<structfield>state</structfield>;</term>
+<listitem><simpara>A combination of <link linkend="E2kRuleState"><type>E2kRuleState</type></link> values
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="guint32">guint32</link>&nbsp;<structfield>user_flags</structfield>;</term>
+<listitem><simpara>Always 0?
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="guint32">guint32</link>&nbsp;<structfield>level</structfield>;</term>
+<listitem><simpara>Always 0?
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="guint32">guint32</link>&nbsp;<structfield>condition_lcid</structfield>;</term>
+<listitem><simpara>Locale ID for <parameter>condition</parameter>. (Not clear what effect this
+has.)
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="E2kRestriction">E2kRestriction</link>&nbsp;*<structfield>condition</structfield>;</term>
+<listitem><simpara>the condition that causes <parameter>actions</parameter> to be triggered
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="GPtrArray">GPtrArray</link>&nbsp;*<structfield>actions</structfield>;</term>
+<listitem><simpara>an array of <link linkend="E2kAction"><type>E2kAction</type></link> to take if <parameter>condition</parameter> is met
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="char">char</link>&nbsp;*<structfield>provider</structfield>;</term>
+<listitem><simpara>the rule provider that created this rule
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="GByteArray">GByteArray</link>&nbsp;*<structfield>provider_data</structfield>;</term>
+<listitem><simpara>provider-specific data.
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2kRules"/>E2kRules</title>
+<indexterm><primary>E2kRules</primary></indexterm><programlisting>typedef struct {
+	guint8     version;
+	guint32    codepage;
+	GPtrArray *rules;
+} E2kRules;
+</programlisting>
+<para>
+The complete list of rules for a folder.
+</para><variablelist role="struct">
+<varlistentry>
+<term><link linkend="guint8">guint8</link>&nbsp;<structfield>version</structfield>;</term>
+<listitem><simpara>Always 2?
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="guint32">guint32</link>&nbsp;<structfield>codepage</structfield>;</term>
+<listitem><simpara>A Windows codepage. Always 1252 in my rules, though the
+strings seem to actually be Unicode-encoded rather than cp-1252...
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="GPtrArray">GPtrArray</link>&nbsp;*<structfield>rules</structfield>;</term>
+<listitem><simpara>an array of <link linkend="E2kRule"><type>E2kRule</type></link>.
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2kRuleState"/>enum E2kRuleState</title>
+<indexterm><primary>E2kRuleState</primary></indexterm><programlisting>typedef enum {
+	E2K_RULE_STATE_DISABLED          = 0x00,
+	E2K_RULE_STATE_ENABLED           = 0x01,
+	E2K_RULE_STATE_ERROR             = 0x02,
+	E2K_RULE_STATE_ONLY_WHEN_OOF     = 0x04,
+	E2K_RULE_STATE_KEEP_OOF_HISTORY  = 0x08,
+	E2K_RULE_STATE_EXIT_LEVEL        = 0x10,
+
+	E2K_RULE_STATE_CLEAR_OOF_HISTORY = 0x80000000
+} E2kRuleState;
+</programlisting>
+<para>
+Flags for a rule.
+</para><variablelist role="enum">
+<varlistentry>
+<term><literal>E2K_RULE_STATE_DISABLED</literal></term>
+<listitem><simpara>Rule is disabled (cannot be used with any
+other flags).
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_RULE_STATE_ENABLED</literal></term>
+<listitem><simpara>Rule is enabled
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_RULE_STATE_ERROR</literal></term>
+<listitem><simpara>?
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_RULE_STATE_ONLY_WHEN_OOF</literal></term>
+<listitem><simpara>Rule only runs when user is Out of Office
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_RULE_STATE_KEEP_OOF_HISTORY</literal></term>
+<listitem><simpara>? (presumably means "only trigger
+this rule once per user")
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_RULE_STATE_EXIT_LEVEL</literal></term>
+<listitem><simpara>Skip further rule processing
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_RULE_STATE_CLEAR_OOF_HISTORY</literal></term>
+<listitem><simpara>?
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-rules-from-binary"/>e2k_rules_from_binary ()</title>
+<indexterm><primary>e2k_rules_from_binary</primary></indexterm><programlisting><link linkend="E2kRules">E2kRules</link>*   e2k_rules_from_binary           (<link linkend="GByteArray">GByteArray</link> *rules_data);</programlisting>
+<para>
+Extract rules from <parameter>rules_data</parameter> and returns them in an <link linkend="E2kRules"><type>E2kRules</type></link>
+structure.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>rules_data</parameter>&nbsp;:</term>
+<listitem><simpara> binary-encoded rules data
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the rules, or <literal>NULL</literal> on error.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-rules-to-binary"/>e2k_rules_to_binary ()</title>
+<indexterm><primary>e2k_rules_to_binary</primary></indexterm><programlisting><link linkend="GByteArray">GByteArray</link>* e2k_rules_to_binary             (<link linkend="E2kRules">E2kRules</link> *rules);</programlisting>
+<para>
+Encodes <parameter>rules</parameter> into binary form</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>rules</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kRules"><type>E2kRules</type></link> structure
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the binary-encoded rules
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-rules-to-xml"/>e2k_rules_to_xml ()</title>
+<indexterm><primary>e2k_rules_to_xml</primary></indexterm><programlisting><link linkend="xmlDoc">xmlDoc</link>*     e2k_rules_to_xml                (<link linkend="E2kRules">E2kRules</link> *rules);</programlisting>
+<para>
+Encodes <parameter>rules</parameter> into an XML format like that used by the evolution
+filter code.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>rules</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kRules"><type>E2kRules</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the XML rules
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-rules-free"/>e2k_rules_free ()</title>
+<indexterm><primary>e2k_rules_free</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_rules_free                  (<link linkend="E2kRules">E2kRules</link> *rules);</programlisting>
+<para>
+Frees <parameter>rules</parameter> and the rules it contains</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>rules</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kRules"><type>E2kRules</type></link> structure
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-rule-free"/>e2k_rule_free ()</title>
+<indexterm><primary>e2k_rule_free</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_rule_free                   (<link linkend="E2kRule">E2kRule</link> *rule);</programlisting>
+<para>
+Frees <parameter>rule</parameter></para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>rule</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kRule"><type>E2kRule</type></link>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2kRuleProp"/>E2kRuleProp</title>
+<indexterm><primary>E2kRuleProp</primary></indexterm><programlisting>typedef struct {
+	const char *name;
+	guint32     proptag;
+} E2kRuleProp;
+</programlisting>
+<para>
+A combination of a WebDAV property name and its corresponding MAPI
+proptag, so that different parts of the code can use which
+representation is more convenient.
+</para><variablelist role="struct">
+<varlistentry>
+<term>const&nbsp;<link linkend="char">char</link>&nbsp;*<structfield>name</structfield>;</term>
+<listitem><simpara>the property name
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="guint32">guint32</link>&nbsp;<structfield>proptag</structfield>;</term>
+<listitem><simpara>the MAPI proptag (or 0 if <parameter>name</parameter> is not in the MAPI proptag namespace)
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-rule-prop-set"/>e2k_rule_prop_set ()</title>
+<indexterm><primary>e2k_rule_prop_set</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_rule_prop_set               (<link linkend="E2kRuleProp">E2kRuleProp</link> *prop,
+                                             const <link linkend="char">char</link> *propname);</programlisting>
+<para>
+This is a convenience function to set both the <literal>name</literal> and <literal>proptag</literal>
+fields of <parameter>prop</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>prop</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kRuleProp"><type>E2kRuleProp</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>propname</parameter>&nbsp;:</term>
+<listitem><simpara> a MAPI property name
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2kPropValue"/>E2kPropValue</title>
+<indexterm><primary>E2kPropValue</primary></indexterm><programlisting>typedef struct {
+	E2kRuleProp  prop;
+	E2kPropType  type;
+	gpointer     value;
+} E2kPropValue;
+</programlisting>
+<para>
+A property/value pair.
+</para><variablelist role="struct">
+<varlistentry>
+<term><link linkend="E2kRuleProp">E2kRuleProp</link>&nbsp;<structfield>prop</structfield>;</term>
+<listitem><simpara>the property
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="E2kPropType">E2kPropType</link>&nbsp;<structfield>type</structfield>;</term>
+<listitem><simpara>the type of <parameter>value</parameter>
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><link linkend="gpointer">gpointer</link>&nbsp;<structfield>value</structfield>;</term>
+<listitem><simpara>the value
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-rule-append-proptag"/>e2k_rule_append_proptag ()</title>
+<indexterm><primary>e2k_rule_append_proptag</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_rule_append_proptag         (<link linkend="GByteArray">GByteArray</link> *ba,
+                                             <link linkend="E2kRuleProp">E2kRuleProp</link> *prop);</programlisting>
+<para>
+Appends a representation of <parameter>prop</parameter> to the rule in <parameter>ba</parameter></para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ba</parameter>&nbsp;:</term>
+<listitem><simpara> a byte array containing a binary rule
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>prop</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kRuleProp"><type>E2kRuleProp</type></link>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-rule-extract-proptag"/>e2k_rule_extract_proptag ()</title>
+<indexterm><primary>e2k_rule_extract_proptag</primary></indexterm><programlisting><link linkend="gboolean">gboolean</link>    e2k_rule_extract_proptag        (<link linkend="guint8">guint8</link> **ptr,
+                                             <link linkend="int">int</link> *len,
+                                             <link linkend="E2kRuleProp">E2kRuleProp</link> *prop);</programlisting>
+<para>
+Reads a proptag from the rule at **<parameter>ptr</parameter> into *<parameter>prop</parameter> and updates
+*<parameter>ptr</parameter> and *<parameter>len</parameter> accordingly.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ptr</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to a pointer into a binary rule
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>len</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to the remaining length of *<parameter>ptr</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>prop</parameter>&nbsp;:</term>
+<listitem><simpara> poitner to an <link linkend="E2kRuleProp"><type>E2kRuleProp</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> success or failure
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-rule-append-propvalue"/>e2k_rule_append_propvalue ()</title>
+<indexterm><primary>e2k_rule_append_propvalue</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_rule_append_propvalue       (<link linkend="GByteArray">GByteArray</link> *ba,
+                                             <link linkend="E2kPropValue">E2kPropValue</link> *pv);</programlisting>
+<para>
+Appends a representation of <parameter>pv</parameter> (the proptag and its value) to the
+rule in <parameter>ba</parameter></para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ba</parameter>&nbsp;:</term>
+<listitem><simpara> a byte array containing a binary rule
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>pv</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kPropValue"><type>E2kPropValue</type></link>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-rule-extract-propvalue"/>e2k_rule_extract_propvalue ()</title>
+<indexterm><primary>e2k_rule_extract_propvalue</primary></indexterm><programlisting><link linkend="gboolean">gboolean</link>    e2k_rule_extract_propvalue      (<link linkend="guint8">guint8</link> **ptr,
+                                             <link linkend="int">int</link> *len,
+                                             <link linkend="E2kPropValue">E2kPropValue</link> *pv);</programlisting>
+<para>
+Reads a representation of an <link linkend="E2kPropValue"><type>E2kPropValue</type></link> from the rule at **<parameter>ptr</parameter>
+into *<parameter>pv</parameter> and updates *<parameter>ptr</parameter> and *<parameter>len</parameter> accordingly.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ptr</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to a pointer into a binary rule
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>len</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to the remaining length of *<parameter>ptr</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>pv</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to an <link linkend="E2kPropValue"><type>E2kPropValue</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> success or failure
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-rule-free-propvalue"/>e2k_rule_free_propvalue ()</title>
+<indexterm><primary>e2k_rule_free_propvalue</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_rule_free_propvalue         (<link linkend="E2kPropValue">E2kPropValue</link> *pv);</programlisting>
+<para>
+Frees <parameter>pv</parameter></para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>pv</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kPropValue"><type>E2kPropValue</type></link>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-rule-write-uint32"/>e2k_rule_write_uint32 ()</title>
+<indexterm><primary>e2k_rule_write_uint32</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_rule_write_uint32           (<link linkend="guint8">guint8</link> *ptr,
+                                             <link linkend="guint32">guint32</link> val);</programlisting>
+<para>
+Writes <parameter>val</parameter> into the rule at <parameter>ptr</parameter></para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ptr</parameter>&nbsp;:</term>
+<listitem><simpara> pointer into a binary rule
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>val</parameter>&nbsp;:</term>
+<listitem><simpara> a uint32 value
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-rule-append-uint32"/>e2k_rule_append_uint32 ()</title>
+<indexterm><primary>e2k_rule_append_uint32</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_rule_append_uint32          (<link linkend="GByteArray">GByteArray</link> *ba,
+                                             <link linkend="guint32">guint32</link> val);</programlisting>
+<para>
+Appends <parameter>val</parameter> to the rule in <parameter>ba</parameter></para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ba</parameter>&nbsp;:</term>
+<listitem><simpara> a byte array containing a binary rule
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>val</parameter>&nbsp;:</term>
+<listitem><simpara> a uint32 value
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-rule-read-uint32"/>e2k_rule_read_uint32 ()</title>
+<indexterm><primary>e2k_rule_read_uint32</primary></indexterm><programlisting><link linkend="guint32">guint32</link>     e2k_rule_read_uint32            (<link linkend="guint8">guint8</link> *ptr);</programlisting>
+<para>
+Reads a uint32 value from the rule at <parameter>ptr</parameter></para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ptr</parameter>&nbsp;:</term>
+<listitem><simpara> pointer into a binary rule
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the uint32 value
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-rule-extract-uint32"/>e2k_rule_extract_uint32 ()</title>
+<indexterm><primary>e2k_rule_extract_uint32</primary></indexterm><programlisting><link linkend="gboolean">gboolean</link>    e2k_rule_extract_uint32         (<link linkend="guint8">guint8</link> **ptr,
+                                             <link linkend="int">int</link> *len,
+                                             <link linkend="guint32">guint32</link> *val);</programlisting>
+<para>
+Reads a uint32 value from the rule at **<parameter>ptr</parameter> into *<parameter>val</parameter> and updates
+*<parameter>ptr</parameter> and *<parameter>len</parameter> accordingly.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ptr</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to a pointer into a binary rule
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>len</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to the remaining length of *<parameter>ptr</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>val</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to a uint32 value
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> success or failure
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-rule-write-uint16"/>e2k_rule_write_uint16 ()</title>
+<indexterm><primary>e2k_rule_write_uint16</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_rule_write_uint16           (<link linkend="guint8">guint8</link> *ptr,
+                                             <link linkend="guint16">guint16</link> val);</programlisting>
+<para>
+Writes <parameter>val</parameter> into the rule at <parameter>ptr</parameter></para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ptr</parameter>&nbsp;:</term>
+<listitem><simpara> pointer into a binary rule
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>val</parameter>&nbsp;:</term>
+<listitem><simpara> a uint16 value
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-rule-append-uint16"/>e2k_rule_append_uint16 ()</title>
+<indexterm><primary>e2k_rule_append_uint16</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_rule_append_uint16          (<link linkend="GByteArray">GByteArray</link> *ba,
+                                             <link linkend="guint16">guint16</link> val);</programlisting>
+<para>
+Appends <parameter>val</parameter> to the rule in <parameter>ba</parameter></para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ba</parameter>&nbsp;:</term>
+<listitem><simpara> a byte array containing a binary rule
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>val</parameter>&nbsp;:</term>
+<listitem><simpara> a uint16 value
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-rule-read-uint16"/>e2k_rule_read_uint16 ()</title>
+<indexterm><primary>e2k_rule_read_uint16</primary></indexterm><programlisting><link linkend="guint16">guint16</link>     e2k_rule_read_uint16            (<link linkend="guint8">guint8</link> *ptr);</programlisting>
+<para>
+Reads a uint16 value from the rule at <parameter>ptr</parameter></para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ptr</parameter>&nbsp;:</term>
+<listitem><simpara> pointer into a binary rule
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the uint16 value
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-rule-extract-uint16"/>e2k_rule_extract_uint16 ()</title>
+<indexterm><primary>e2k_rule_extract_uint16</primary></indexterm><programlisting><link linkend="gboolean">gboolean</link>    e2k_rule_extract_uint16         (<link linkend="guint8">guint8</link> **ptr,
+                                             <link linkend="int">int</link> *len,
+                                             <link linkend="guint16">guint16</link> *val);</programlisting>
+<para>
+Reads a uint16 value from the rule at **<parameter>ptr</parameter> into *<parameter>val</parameter> and updates
+*<parameter>ptr</parameter> and *<parameter>len</parameter> accordingly.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ptr</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to a pointer into a binary rule
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>len</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to the remaining length of *<parameter>ptr</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>val</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to a uint16 value
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> success or failure
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-rule-append-byte"/>e2k_rule_append_byte ()</title>
+<indexterm><primary>e2k_rule_append_byte</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_rule_append_byte            (<link linkend="GByteArray">GByteArray</link> *ba,
+                                             <link linkend="guint8">guint8</link> val);</programlisting>
+<para>
+Appends <parameter>val</parameter> to the rule in <parameter>ba</parameter></para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ba</parameter>&nbsp;:</term>
+<listitem><simpara> a byte array containing a binary rule
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>val</parameter>&nbsp;:</term>
+<listitem><simpara> a byte value
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-rule-extract-byte"/>e2k_rule_extract_byte ()</title>
+<indexterm><primary>e2k_rule_extract_byte</primary></indexterm><programlisting><link linkend="gboolean">gboolean</link>    e2k_rule_extract_byte           (<link linkend="guint8">guint8</link> **ptr,
+                                             <link linkend="int">int</link> *len,
+                                             <link linkend="guint8">guint8</link> *val);</programlisting>
+<para>
+Reads a byte value from the rule at **<parameter>ptr</parameter> into *<parameter>val</parameter> and updates
+*<parameter>ptr</parameter> and *<parameter>len</parameter> accordingly.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ptr</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to a pointer into a binary rule
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>len</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to the remaining length of *<parameter>ptr</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>val</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to a byte value
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> success or failure
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-rule-append-string"/>e2k_rule_append_string ()</title>
+<indexterm><primary>e2k_rule_append_string</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_rule_append_string          (<link linkend="GByteArray">GByteArray</link> *ba,
+                                             const <link linkend="char">char</link> *str);</programlisting>
+<para>
+Appends <parameter>str</parameter> to the rule in <parameter>ba</parameter></para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ba</parameter>&nbsp;:</term>
+<listitem><simpara> a byte array containing a binary rule
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>str</parameter>&nbsp;:</term>
+<listitem><simpara> a (Windows) locale-encoded string
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-rule-extract-string"/>e2k_rule_extract_string ()</title>
+<indexterm><primary>e2k_rule_extract_string</primary></indexterm><programlisting><link linkend="gboolean">gboolean</link>    e2k_rule_extract_string         (<link linkend="guint8">guint8</link> **ptr,
+                                             <link linkend="int">int</link> *len,
+                                             <link linkend="char">char</link> **str);</programlisting>
+<para>
+Reads a (Windows) locale-encoded string from the rule at **<parameter>ptr</parameter>
+into *<parameter>str</parameter> and updates *<parameter>ptr</parameter> and *<parameter>len</parameter> accordingly.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ptr</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to a pointer into a binary rule
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>len</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to the remaining length of *<parameter>ptr</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>str</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to a string pointer
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> success or failure
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-rule-append-unicode"/>e2k_rule_append_unicode ()</title>
+<indexterm><primary>e2k_rule_append_unicode</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_rule_append_unicode         (<link linkend="GByteArray">GByteArray</link> *ba,
+                                             const <link linkend="char">char</link> *str);</programlisting>
+<para>
+Appends <parameter>str</parameter> to the rule in <parameter>ba</parameter></para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ba</parameter>&nbsp;:</term>
+<listitem><simpara> a byte array containing a binary rule
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>str</parameter>&nbsp;:</term>
+<listitem><simpara> a UTF-8 string
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-rule-extract-unicode"/>e2k_rule_extract_unicode ()</title>
+<indexterm><primary>e2k_rule_extract_unicode</primary></indexterm><programlisting><link linkend="gboolean">gboolean</link>    e2k_rule_extract_unicode        (<link linkend="guint8">guint8</link> **ptr,
+                                             <link linkend="int">int</link> *len,
+                                             <link linkend="char">char</link> **str);</programlisting>
+<para>
+Reads a Unicode-encoded string from the rule at **<parameter>ptr</parameter> into *<parameter>str</parameter>
+and updates *<parameter>ptr</parameter> and *<parameter>len</parameter> accordingly.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ptr</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to a pointer into a binary rule
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>len</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to the remaining length of *<parameter>ptr</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>str</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to a string pointer
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> success or failure
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-rule-append-binary"/>e2k_rule_append_binary ()</title>
+<indexterm><primary>e2k_rule_append_binary</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_rule_append_binary          (<link linkend="GByteArray">GByteArray</link> *ba,
+                                             <link linkend="GByteArray">GByteArray</link> *data);</programlisting>
+<para>
+Appends <parameter>data</parameter> (with a 2-byte length prefix) to the rule in <parameter>ba</parameter></para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ba</parameter>&nbsp;:</term>
+<listitem><simpara> a byte array containing a binary rule
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>data</parameter>&nbsp;:</term>
+<listitem><simpara> binary data
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-rule-extract-binary"/>e2k_rule_extract_binary ()</title>
+<indexterm><primary>e2k_rule_extract_binary</primary></indexterm><programlisting><link linkend="gboolean">gboolean</link>    e2k_rule_extract_binary         (<link linkend="guint8">guint8</link> **ptr,
+                                             <link linkend="int">int</link> *len,
+                                             <link linkend="GByteArray">GByteArray</link> **data);</programlisting>
+<para>
+Reads binary data (preceded by a 2-byte length) from the rule at
+**<parameter>ptr</parameter> into *<parameter>data</parameter> and updates *<parameter>ptr</parameter> and *<parameter>len</parameter> accordingly.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ptr</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to a pointer into a binary rule
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>len</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to the remaining length of *<parameter>ptr</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>data</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to a <link linkend="GByteArray"><type>GByteArray</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> success or failure
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+
+
+<refsect1>
+<title>See Also</title>
+<para>
+<link linkend="E2kRestriction"><type>E2kRestriction</type></link>, <link linkend="E2kAction"><type>E2kAction</type></link>
+</para>
+</refsect1>
+
+</refentry>

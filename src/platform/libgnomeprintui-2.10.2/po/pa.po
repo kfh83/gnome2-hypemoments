@@ -1,0 +1,641 @@
+# translation of libgnomeprintui.HEAD.po to Punjabi
+# translation of pa.po to Punjabi
+# translation of libgnomeprintui.HEAD.pa.po to Punjabi
+# translation of libgnomeprintui.hi.po to Punjabi
+# This file is distributed under the same license as the PACKAGE package.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER.
+# Amanpreet Singh Alam <amanliunx@netscapet.net>, 2004.
+# Amanpreet Singh Alam <aalam@redhat.com>, 2004.
+# Amanpreet Singh Alam <amanpreetalam@yahoo.com>, 2005.
+#
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: libgnomeprintui.HEAD\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-03-23 13:01-0500\n"
+"PO-Revision-Date: 2005-03-03 17:43+0530\n"
+"Last-Translator: Amanpreet Singh Alam <amanpreetalam@yahoo.com>\n"
+"Language-Team: Punjabi <fedora-trans-pa@redhat.com>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.9.1\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"\n"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:128
+msgid "Text"
+msgstr "ਪਾਠ"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:129
+msgid "Text to render"
+msgstr "ਪੇਸ਼ ਕਰਨ ਲਈ ਪਾਠ "
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:148
+#: libgnomeprintui/gnome-canvas-hacktext.c:149
+msgid "Glyphlist"
+msgstr "ਗਲੇਫਲਿਸਟ"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:155
+#: libgnomeprintui/gnome-canvas-hacktext.c:163
+msgid "Color"
+msgstr "ਰੰਗ"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:156
+msgid "Text color, as string"
+msgstr "ਪਾਠ ਰੰਗ, ਸਤਰ ਦੀ ਤਰਾਂ"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:164
+msgid "Text color, as an R/G/B/A combined integer"
+msgstr "ਪਾਠ ਰੰਗ, R/G/B/A ਦੀ ਤਰਾਂ"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:171
+msgid "Font"
+msgstr "ਫੋਂਟ"
+
+#: libgnomeprintui/gnome-canvas-hacktext.c:172
+msgid "Font as a GnomeFont struct"
+msgstr "ਫੋਂਟ GnomeFont ਸਟਕਚਰ ਦੀ ਤਰਾਂ"
+
+# libgnomeprintui/gnome-font-dialog.c:171
+#. Family frame
+#: libgnomeprintui/gnome-font-dialog.c:164
+#: libgnomeprintui/gnome-font-dialog.c:199
+msgid "Font family"
+msgstr "ਫੋਂਟ ਸਮੂਹ"
+
+#: libgnomeprintui/gnome-font-dialog.c:200
+msgid "The list of font families available"
+msgstr "ਫੋਂਟ ਦੇ ਉਪਲਬਧ ਸਮੂਹਾਂ ਦੀ ਸੂਚੀ"
+
+# libgnomeprintui/gnome-font-dialog.c:217
+#. Style frame
+#: libgnomeprintui/gnome-font-dialog.c:209
+msgid "Style"
+msgstr "ਸ਼ੈਲੀ"
+
+# libgnomeprintui/gnome-font-dialog.c:292
+#: libgnomeprintui/gnome-font-dialog.c:250
+msgid "Font style"
+msgstr "ਫੋਂਟ ਸ਼ੈਲੀ"
+
+#: libgnomeprintui/gnome-font-dialog.c:251
+msgid "The list of styles available for the selected font family"
+msgstr "ਚੁਣੇ ਫੋਟ ਦੇ ਸਮੂਹਾਂ ਲਈ ਉਪਲੱਬਧ ਸ਼ੈਲੀ ਦੀ ਸੂਚੀ"
+
+# libgnomeprintui/gnome-font-dialog.c:292
+#: libgnomeprintui/gnome-font-dialog.c:281
+msgid "Font _size:"
+msgstr "ਫੋਂਟ ਅਕਾਰ(_s):"
+
+# libgnomeprintui/gnome-font-dialog.c:793
+#: libgnomeprintui/gnome-font-dialog.c:773
+msgid "This font does not have sample"
+msgstr "ਫੋਟ ਦਾ ਨਮੂਨਾ ਉਪਲੱਬਧ ਨਹੀ ਹੈ"
+
+# libgnomeprintui/gnome-print-dialog.c:301
+# libgnomeprintui/gnome-print-paper-selector.c:1407
+#: libgnomeprintui/gnome-font-dialog.c:880
+msgid "Font Preview"
+msgstr "ਫੋਂਟ ਨਮੂਨਾ"
+
+#: libgnomeprintui/gnome-font-dialog.c:881
+msgid "Displays some example text in the selected font"
+msgstr "ਚੁਣੇ ਅੱਖਰਾਂ ਨੂੰ ਨਮੂਨੇ ਦੇ ਰੂਪ ਵਿਚ ਦਰਸਾਉ"
+
+# libgnomeprintui/gnome-font-dialog.c:912
+#: libgnomeprintui/gnome-font-dialog.c:896
+msgid "Font Selection"
+msgstr "ਫੋਂਟ ਚੋਣ"
+
+# libgnomeprintui/gpaui/transport-selector.c:299
+#: libgnomeprintui/gnome-print-config-dialog.c:252
+msgid "Default Settings"
+msgstr "ਮੂਲ ਨਿਰਧਾਰਨ"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:278
+msgid "Image showing pages being printed in duplex."
+msgstr "ਚਿੱਤਰ ਵੇਖਾ ਰਿਹਾ ਸਫੇ ਡੁਪਲੈਕਸ ਵਿਚ ਛਾਪੇਗਾ।"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:282
+msgid "_Duplex"
+msgstr "ਦੋਹਰਾ(_D)"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:288
+msgid "Pages are printed in duplex."
+msgstr "ਸਫੇ ਦੋਹਰੇ ਛਾਪੇ ਜਾਣਗੇ।"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:296
+msgid ""
+"Image showing the second page of a duplex printed sequence to be printed "
+"upside down."
+msgstr "ਚਿੱਤਰ ਦੋਹਰੇ ਰੂਪ ਵਿੱਚ ਛਾਪਣ ਵੇਲੇ ਦੂਜੇ ਸਫਾ ਵੇਖਾ ਰਿਹਾ, ਜੋ ਕਿ ਉਪਰਲੇ ਪਾਸੇ ਛਪੇਗਾ"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:301
+msgid "_Tumble"
+msgstr "ਬੇਤਰਤੀਬ(_T)"
+
+#: libgnomeprintui/gnome-print-config-dialog.c:307
+msgid ""
+"If copies of the document are printed in duplex, the second page is flipped "
+"upside down,"
+msgstr ""
+"ਜੇਕਰ ਕਰ ਦਸਤਾਵੇਜ਼ ਦੀਆਂ ਨਕਲਾਂ ਦੋਹਰੇ ਰੂਪ ਵਿੱਚ ਤਿਆਰ ਕੀਤੀਆ ਗਈਆ ਤਾਂ ਦੂਜੇ ਸਫੇ ਦਾ ਉਪਰਾ ਹਿੱਸਾ ਹੇਠਾਂ "
+"ਹੋਵੇਗਾ,"
+
+# libgnomeprintui/gnome-print-dialog.c:187
+#: libgnomeprintui/gnome-print-config-dialog.c:327
+msgid "_Printing Time:"
+msgstr "ਛਪਾਈ ਸਮਾਂ(_P):"
+
+# libgnomeprintui/gnome-print-dialog.c:161
+#: libgnomeprintui/gnome-print-config-dialog.c:353
+#: libgnomeprintui/gnome-print-dialog.c:389
+msgid "Error while loading printer configuration"
+msgstr "ਪ੍ਰਿੰਟਰ ਦੀ ਸੰਰਚਨਾ ਲੋਡ ਕਰਨ ਵਿੱਚ ਗਲਤੀ"
+
+# libgnomeprintui/gnome-print-copies.c:250
+#: libgnomeprintui/gnome-print-copies.c:261
+msgid "Copies"
+msgstr "ਨਕਲਾਂ"
+
+# libgnomeprintui/gnome-print-copies.c:261
+#: libgnomeprintui/gnome-print-copies.c:274
+msgid "N_umber of copies:"
+msgstr "ਨਕਲਾਂ ਦੀ ਗਿਣਤੀ (_u)"
+
+#: libgnomeprintui/gnome-print-copies.c:292
+msgid ""
+"Image showing the collation sequence when multiple copies of the document "
+"are printed"
+msgstr "ਚਿੱਤਰ ਕਾਲਰ ਦੀ ਤਰਤੀਬ ਦਿਖਾ ਰਿਹਾ ਹੈ, ਜਦੋ ਦਸਤਾਵੇਜ਼ ਦੀਆਂ ਬਹੁਤੀਆਂ ਨਕਲਾਂ ਛਾਪੀਆਂ ਜਾਣਗੀਆਂ"
+
+# libgnomeprintui/gnome-print-copies.c:286
+#: libgnomeprintui/gnome-print-copies.c:294
+msgid "_Collate"
+msgstr "ਕਾਲਟ (_C)"
+
+#: libgnomeprintui/gnome-print-copies.c:299
+msgid ""
+"If copies of the document are printed separately, one after another, rather "
+"than being interleaved"
+msgstr ""
+"ਜੇਕਰ ਕਰ ਦਸਤਾਵੇਜ਼ ਦੀਆਂ ਨਕਲਾਂ ਤਿਆਰ ਕਰਨੀਆਂ ਹਨ ਤਾਂ ਇਕ ਦੇ ਬਾਅਦ ਇਕ ਤਿਆਰ ਕੀਤੀ ਜਾਵੇ ਨਾ ਕਿ ਇਕ "
+"ਵਿਚਕਾਰ ਇੱਕ"
+
+# libgnomeprintui/gnome-print-dialog.c:187
+#: libgnomeprintui/gnome-print-dialog.c:199
+msgid "Print Range"
+msgstr "ਛਪਾਈ ਸੀਮਾ"
+
+# libgnomeprintui/gnome-print-dialog.c:223
+#: libgnomeprintui/gnome-print-dialog.c:246
+msgid "_All"
+msgstr "ਸਭ(_A)"
+
+# libgnomeprintui/gnome-print-dialog.c:242
+#: libgnomeprintui/gnome-print-dialog.c:268
+msgid "_Selection"
+msgstr "ਚੋਣ(_S)"
+
+# libgnomeprintui/gnome-print-dialog.c:138
+#: libgnomeprintui/gnome-print-dialog.c:345
+#: libgnomeprintui/gnome-print-job-preview.c:2206
+msgid "Job"
+msgstr "ਕੰਮ"
+
+# libgnomeprintui/gnome-print-dialog.c:150
+# libgnomeprintui/gnome-printer-dialog.c:116
+#: libgnomeprintui/gnome-print-dialog.c:372
+#: libgnomeprintui/gpaui/gpa-printer-selector.c:166
+msgid "Printer"
+msgstr "ਪ੍ਰਿੰਟਰ"
+
+# libgnomeprintui/gnome-print-dialog.c:156
+#: libgnomeprintui/gnome-print-dialog.c:382
+msgid "Paper"
+msgstr "ਸਫਾ"
+
+# libgnomeprintui/gnome-print-dialog.c:297
+#: libgnomeprintui/gnome-print-dialog.c:396
+msgid "Gnome Print Dialog"
+msgstr "ਗਨੋਮ ਛਪਾਈ ਵਾਰਤਾਲਾਪ"
+
+# libgnomeprintui/gnome-print-dialog.c:419
+#: libgnomeprintui/gnome-print-dialog.c:546
+msgid "_From:"
+msgstr "ਇਸ ਤੋਂ(_F):"
+
+#: libgnomeprintui/gnome-print-dialog.c:559
+msgid "Sets the start of the range of pages to be printed"
+msgstr "ਛਾਪਣ ਲਈ ਸਫੇ ਦੀਆਂ ਨਿਸ਼ਚਿਤ ਸੀਮਾਵਾਂ ਦਾ ਸੁਰੂ ਸਥਾਪਿਤ ਕਰੋ"
+
+# libgnomeprintui/gnome-print-dialog.c:429
+#: libgnomeprintui/gnome-print-dialog.c:561
+msgid "_To:"
+msgstr "ਉੱਪਰ(_T):"
+
+#: libgnomeprintui/gnome-print-dialog.c:574
+msgid "Sets the end of the range of pages to be printed"
+msgstr "ਛਾਪਣ ਲਈ ਸਫੇ ਦੀਆਂ ਨਿਸ਼ਚਿਤ ਸੀਮਾਵਾਂ ਦਾ ਅੰਤ ਸਥਾਪਿਤ ਕਰੋ"
+
+#: libgnomeprintui/gnome-print-job-preview.c:531
+msgid "No visible output was created."
+msgstr "ਕੋਈ ਵੇਖਣਯੋਗ ਨਤੀਜਾ ਨਹੀ ਬਣਇਆ ਹੈ।"
+
+#: libgnomeprintui/gnome-print-job-preview.c:1534
+msgid "all"
+msgstr "ਸਭ"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2198
+#: libgnomeprintui/gnome-print-job-preview.c:2199
+msgid "Number of pages horizontally"
+msgstr "ਖਿਤਿਜੀ ਸਫੇ ਵੇਖੋ"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2202
+#: libgnomeprintui/gnome-print-job-preview.c:2203
+msgid "Number of pages vertically"
+msgstr "ਲੰਬਕਾਰੀ ਸਫ਼ੇ ਵੇਖੋ"
+
+# libgnomeprintui/gnome-print-dialog.c:150
+# libgnomeprintui/gnome-printer-dialog.c:116
+#: libgnomeprintui/gnome-print-job-preview.c:2206
+msgid "Print job"
+msgstr "ਪ੍ਰਿੰਟ ਕੰਮ"
+
+# libgnomeprintui/gnome-print-dialog.c:150
+# libgnomeprintui/gnome-printer-dialog.c:116
+#: libgnomeprintui/gnome-print-job-preview.c:2278
+msgid "Print"
+msgstr "ਪ੍ਰਿੰਟ"
+
+# libgnomeprintui/gnome-print-master-preview.c:687
+#: libgnomeprintui/gnome-print-job-preview.c:2278
+msgid "Prints the current file"
+msgstr "ਇਸ ਫਾਇਲ ਨੂੰ ਛਾਪੋ"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2279
+msgid "Close"
+msgstr "ਬੰਦ"
+
+# libgnomeprintui/gnome-print-master-preview.c:689
+#: libgnomeprintui/gnome-print-job-preview.c:2279
+msgid "Closes print preview window"
+msgstr "ਛਪਾਈ ਨਮੂਨਾ ਝਰੋਖਾ ਬੰਦ ਕਰੋ"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2286
+msgid "Cut"
+msgstr "ਕੱਟੋ"
+
+# libgnomeprintui/gnome-print-copies.c:250
+#: libgnomeprintui/gnome-print-job-preview.c:2287
+msgid "Copy"
+msgstr "ਨਕਲ"
+
+# libgnomeprintui/gnome-printer-dialog.c:127
+#: libgnomeprintui/gnome-print-job-preview.c:2288
+msgid "Paste"
+msgstr "ਚੇਪੋ"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2296
+msgid "Undo"
+msgstr "ਵਾਪਸ"
+
+# libgnomeprintui/gnome-print-master-preview.c:697
+#: libgnomeprintui/gnome-print-job-preview.c:2296
+msgid "Undo the last action"
+msgstr "ਆਖਰੀ ਕਾਰਵਾਈ ਵਾਪਸ"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2297
+msgid "Redo"
+msgstr "ਮੁੜ-ਵਾਪਸ"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2297
+msgid "Redo the undone action"
+msgstr "ਵਾਪਸ ਕਾਰਵਾਈ ਮੁੜ ਕਰੋ"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2306
+msgid "First"
+msgstr "ਪਹਿਲਾਂ"
+
+# libgnomeprintui/gnome-print-master-preview.c:691
+#: libgnomeprintui/gnome-print-job-preview.c:2306
+msgid "Shows the first page"
+msgstr "ਪਹਿਲਾਂ ਸਫਾ ਵੇਖਾਉ"
+
+# libgnomeprintui/gnome-print-dialog.c:301
+# libgnomeprintui/gnome-print-paper-selector.c:1407
+#: libgnomeprintui/gnome-print-job-preview.c:2307
+msgid "Previous"
+msgstr "ਪਿੱਛੇ"
+
+# libgnomeprintui/gnome-print-master-preview.c:693
+#: libgnomeprintui/gnome-print-job-preview.c:2307
+msgid "Shows previous page"
+msgstr "ਪਿਛਲਾ ਸਫਾ ਵੇਖਾਓ"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2308
+msgid "Next"
+msgstr "ਅੱਗੇ"
+
+# libgnomeprintui/gnome-print-master-preview.c:695
+#: libgnomeprintui/gnome-print-job-preview.c:2308
+msgid "Shows the next page"
+msgstr "ਅਗਲਾ ਸਫਾ ਵੇਖਾਉ"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2309
+msgid "Last"
+msgstr "ਆਖਰੀ"
+
+# libgnomeprintui/gnome-print-master-preview.c:697
+#: libgnomeprintui/gnome-print-job-preview.c:2309
+msgid "Shows the last page"
+msgstr "ਅਖੀਰੀ ਸਫਾ ਵੇਖਾਉ"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2319
+#, no-c-format
+msgid "100%"
+msgstr "100%"
+
+# libgnomeprintui/gnome-print-master-preview.c:699
+#: libgnomeprintui/gnome-print-job-preview.c:2319
+msgid "Zooms 1:1"
+msgstr "ਜੂਮ 1:1"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2320
+msgid "Zoom to fit"
+msgstr "ਅਕਾਰ ਫਿੱਟ"
+
+# libgnomeprintui/gnome-print-master-preview.c:701
+#: libgnomeprintui/gnome-print-job-preview.c:2320
+msgid "Zooms to fit the whole page"
+msgstr "ਸਾਰੇ ਸਫੇ ਮੁਤਾਬਕ ਜੂਮ ਕਰੋ"
+
+# libgnomeprintui/gnome-print-master-preview.c:699
+#: libgnomeprintui/gnome-print-job-preview.c:2321
+msgid "Zoom in"
+msgstr "ਅਕਾਰ ਵਧਾਓ"
+
+# libgnomeprintui/gnome-print-master-preview.c:703
+#: libgnomeprintui/gnome-print-job-preview.c:2321
+msgid "Zooms the page in"
+msgstr "ਸਫੇ ਦਾ ਜੂਮ ਹਟਾਉ"
+
+# libgnomeprintui/gnome-print-master-preview.c:705
+#: libgnomeprintui/gnome-print-job-preview.c:2322
+msgid "Zoom out"
+msgstr "ਅਕਾਰ ਛੋਟਾ"
+
+# libgnomeprintui/gnome-print-master-preview.c:705
+#: libgnomeprintui/gnome-print-job-preview.c:2322
+msgid "Zooms the page out"
+msgstr "ਸਫਾ ਜੂਮ ਕਰੋ "
+
+#: libgnomeprintui/gnome-print-job-preview.c:2331
+msgid "Show multiple pages"
+msgstr "ਬਹੁਤੇ ਸਫ਼ੇ ਵੇਖਾਓ"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2332
+msgid "Edit"
+msgstr "ਸੋਧ"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2333
+msgid "Use theme"
+msgstr "ਸਰੂਪ ਵਰਤੋਂ"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2333
+msgid "Use _theme colors for content"
+msgstr "ਪ੍ਰਸੰਗ ਲਈ ਸਰੂਪ ਰੰਗ ਵਰਤੋਂ(_t)"
+
+# libgnomeprintui/gnome-print-dialog.c:301
+# libgnomeprintui/gnome-print-paper-selector.c:1407
+#: libgnomeprintui/gnome-print-job-preview.c:2356
+msgid "Page Preview"
+msgstr "ਸਫਾ ਨਮੂਨਾ"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2357
+msgid "The preview of a page in the document to be printed"
+msgstr "ਛਾਪਣ ਵਾਲੇ ਦਸਤਾਵੇਜ ਵਿਚਲੇ ਸਫੇ ਦਾ ਨਮੂਨਾ"
+
+# libgnomeprintui/gnome-print-master-preview.c:638
+#: libgnomeprintui/gnome-print-job-preview.c:2381
+msgid "_Page: "
+msgstr "ਸਫਾ(_P):  "
+
+#. xgettext : There are a set of labels and a GtkEntry of the form _Page: <entry> of {total pages}
+#: libgnomeprintui/gnome-print-job-preview.c:2389
+msgid "of"
+msgstr "ਲਈ"
+
+# libgnomeprintui/gnome-print-master-preview.c:638
+#: libgnomeprintui/gnome-print-job-preview.c:2396
+msgid "Page total"
+msgstr "ਕੁੱਲ ਸਫੇ"
+
+#: libgnomeprintui/gnome-print-job-preview.c:2397
+msgid "The total number of pages in the document"
+msgstr "ਦਸਤਾਵੇਜ਼ ਵਿਚ ਕੁੱਲ ਸਫੇ ਹਨ"
+
+# libgnomeprintui/gnome-print-master-preview.c:816
+#: libgnomeprintui/gnome-print-job-preview.c:2516
+msgid "Gnome Print Preview"
+msgstr "ਗਨੋਮ ਛਪਾਈ ਨਮੂਨਾ"
+
+# libgnomeprintui/gnome-print-paper-selector.c:1317
+#: libgnomeprintui/gnome-print-paper-selector.c:443
+msgid "Paper and Layout"
+msgstr "ਸਫਾ ਅਤੇ ਖਾਕਾ"
+
+# libgnomeprintui/gnome-print-paper-selector.c:1329
+#. Paper size selector
+#: libgnomeprintui/gnome-print-paper-selector.c:460
+msgid "Paper _size:"
+msgstr "ਸਫਾ ਅਕਾਰ (_s):"
+
+# libgnomeprintui/gnome-print-paper-selector.c:1339
+#. Custom paper Width
+#: libgnomeprintui/gnome-print-paper-selector.c:471
+msgid "_Width:"
+msgstr "ਚੌੜਾਈ(_W):"
+
+# libgnomeprintui/gnome-print-paper-selector.c:1349
+#. Custom paper Height
+#: libgnomeprintui/gnome-print-paper-selector.c:485
+msgid "_Height:"
+msgstr "ਉਚਾਈ(_H):"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:503
+msgid "Metric selector"
+msgstr "ਮਾਪ ਚੋਣਕਾਰ"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:504
+msgid ""
+"Specifies the metric to use when setting the width and height of the paper"
+msgstr "ਮਾਪ ਦੱਸੋ, ਜੋ ਕਿ ਸਫਾ ਦੀ ਲ਼ੰਬਾਈ ਤੇ ਉਚਾਈ ਵਰਤਣ ਸਮੇ ਵਰਤਿਆ ਜਾ ਸਕੇ"
+
+# libgnomeprintui/gnome-print-paper-selector.c:1368
+#. Feed orientation
+#: libgnomeprintui/gnome-print-paper-selector.c:507
+msgid "_Feed orientation:"
+msgstr "ਫੀਚ ਜਾਣਕਾਰੀ(_F):"
+
+# libgnomeprintui/gnome-print-paper-selector.c:1377
+#. Page orientation
+#: libgnomeprintui/gnome-print-paper-selector.c:521
+msgid "Page _orientation:"
+msgstr "ਸਫਾ ਸਥਿਤੀ(_o):"
+
+# libgnomeprintui/gnome-print-paper-selector.c:1386
+#. Layout
+#: libgnomeprintui/gnome-print-paper-selector.c:532
+msgid "_Layout:"
+msgstr "ਖਾਕਾ(_L):"
+
+# libgnomeprintui/gnome-print-paper-selector.c:1329
+#. Paper source
+#: libgnomeprintui/gnome-print-paper-selector.c:543
+msgid "Paper _tray:"
+msgstr "ਸਫਾ ਟਰੇ(_s):"
+
+# libgnomeprintui/gnome-print-dialog.c:301
+# libgnomeprintui/gnome-print-paper-selector.c:1407
+#: libgnomeprintui/gnome-print-paper-selector.c:557
+#: libgnomeprintui/gnome-print-paper-selector.c:571
+msgid "Preview"
+msgstr "ਨਮੂਨਾ"
+
+#: libgnomeprintui/gnome-print-paper-selector.c:572
+msgid "Preview of the page size, orientation and layout"
+msgstr "ਸਫੇ ਦੇ ਅਕਾਰ, ਸਥਿਤੀ ਤੇ ਖਾਕੇ ਦਾ ਨਮੂਨਾ"
+
+# libgnomeprintui/gnome-print-paper-selector.c:1988
+#: libgnomeprintui/gnome-print-paper-selector.c:578
+msgid "Margins"
+msgstr "ਹਾਸ਼ੀਆ"
+
+# libgnomeprintui/gnome-print-paper-selector.c:2000
+#: libgnomeprintui/gnome-print-paper-selector.c:612
+msgid "Top"
+msgstr "ਉੱਪਰ"
+
+# libgnomeprintui/gnome-print-paper-selector.c:2013
+#: libgnomeprintui/gnome-print-paper-selector.c:615
+msgid "Bottom"
+msgstr "ਹੇਠਾਂ"
+
+# libgnomeprintui/gnome-print-paper-selector.c:2026
+#: libgnomeprintui/gnome-print-paper-selector.c:618
+msgid "Left"
+msgstr "ਖੱਬਾ"
+
+# libgnomeprintui/gnome-print-paper-selector.c:2039
+#: libgnomeprintui/gnome-print-paper-selector.c:621
+msgid "Right"
+msgstr "ਸੱਜਾ"
+
+# libgnomeprintui/gnome-printer-dialog.c:135
+#: libgnomeprintui/gnome-printer-selector.c:162
+msgid "Co_nfigure"
+msgstr "ਸੰਰਚਨਾ(_n)"
+
+#: libgnomeprintui/gnome-printer-selector.c:171
+msgid "Adjust the settings of the selected printer"
+msgstr "ਚੁਣੇ ਪ੍ਰਿੰਟਰ ਦੀ ਵਿਵਸਥਾ ਕਰੋ"
+
+# libgnomeprintui/gnome-printer-dialog.c:125
+#: libgnomeprintui/gnome-printer-selector.c:195
+msgid "_Settings:"
+msgstr "ਵਿਵਸਥਾ(_S):"
+
+# libgnomeprintui/gnome-printer-dialog.c:126
+#: libgnomeprintui/gnome-printer-selector.c:204
+msgid "_Location:"
+msgstr "ਟਿਕਾਣਾ(_L):"
+
+# libgnomeprintui/gnome-print-paper-selector.c:1464
+# libgnomeprintui/gnome-print-paper-selector.c:1466
+#: libgnomeprintui/gpaui/gpa-option-menu.c:179
+#: libgnomeprintui/gpaui/gpa-option-menu.c:229
+msgid "No options are defined"
+msgstr "ਕੋਈ ਚੋਣ ਪ੍ਰਭਾਸ਼ਿਤ ਨਹੀ"
+
+# tests/testprint.c:76
+#: libgnomeprintui/gpaui/gpa-print-to-file.c:258
+msgid "Print to _file"
+msgstr "ਫਾਇਲ ਵਿੱਚ ਛਾਪੋ(_f)"
+
+# libgnomeprintui/gnome-printer-dialog.c:127
+#: libgnomeprintui/gpaui/gpa-printer-selector.c:178
+msgid "State"
+msgstr "ਸਥਿਤੀ"
+
+# libgnomeprintui/gnome-print-dialog.c:138
+#: libgnomeprintui/gpaui/gpa-printer-selector.c:185
+msgid "Jobs"
+msgstr "ਕੰਮ"
+
+# libgnomeprintui/gnome-printer-dialog.c:126
+#: libgnomeprintui/gpaui/gpa-printer-selector.c:192
+msgid "Location"
+msgstr "ਟਿਕਾਣਾ"
+
+# libgnomeprintui/gpaui/settings-selector.c:196
+#: libgnomeprintui/gpaui/gpa-settings-selector.c:180
+msgid "No printer selected"
+msgstr "ਕੋਈ ਪ੍ਰਿੰਟਰ ਨਹੀਂ ਚੁਣਿਆ"
+
+# libgnomeprintui/gpaui/settings-selector.c:207
+#: libgnomeprintui/gpaui/gpa-settings-selector.c:191
+msgid "No settings available"
+msgstr "ਕੋਈ ਵਿਵਸਥਾ ਉਪਲੱਬਧ ਨਹੀਂ"
+
+# libgnomeprintui/gpaui/settings-selector.c:250
+#: libgnomeprintui/gpaui/gpa-settings-selector.c:234
+msgid "Add new settings"
+msgstr "ਨਵੀਂ ਵਿਵਸਥਾ ਸ਼ਾਮਿਲ"
+
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:315
+msgid "%"
+msgstr "%"
+
+#. Percent must be first
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:316
+msgid "Pt"
+msgstr "Pt"
+
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:317
+msgid "mm"
+msgstr "ਮਿਮੀ"
+
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:318
+msgid "cm"
+msgstr "ਸੈਂਮੀ"
+
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:319
+msgid "m"
+msgstr "ਮੀ"
+
+#: libgnomeprintui/gpaui/gpa-spinbutton.c:320
+msgid "in"
+msgstr "ਇੰਚ"
+
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:184
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:532
+#, c-format
+msgid "The specified filename \"%s\" is an existing directory."
+msgstr "ਨਿਰਧਾਰਿਤ ਫਾਇਲ ਨਾਂ \"%s\" ਪਹਿਲਾਂ ਹੀ ਡਾਇਕਰੈਕਟਰੀ ਵਿਚ ਮੌਜੂਦ ਹੈ।"
+
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:203
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:554
+#, c-format
+msgid "Should the file %s be overwritten?"
+msgstr "ਕੀ ਫਾਇਲ %s ਉੱਪਰ ਹੀ ਲਿਖ ਦਿਤਾ ਜਾਵੇ?"
+
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:248
+msgid "Please specify the location and filename of the output file:"
+msgstr "ਨਤੀਜਾ ਫਾਇਲ ਲਈ ਥਾਂ ਅਤੇ ਫਾਇਲ ਨਾਂ ਨਿਰਧਾਰਿਤ ਕਰੋ:"
+
+#: libgnomeprintui/gpaui/gpa-transport-selector.c:272
+msgid "All Files"
+msgstr "ਸਭ ਫਾਇਲਾਂ"

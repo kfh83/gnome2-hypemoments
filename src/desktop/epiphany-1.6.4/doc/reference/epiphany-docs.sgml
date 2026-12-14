@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!DOCTYPE book PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<book id="index" xmlns:xi="http://www.w3.org/2001/XInclude">
+  <bookinfo>
+    <title>Epiphany Reference Manual</title>
+  </bookinfo>
+
+  <chapter>
+    <title>Epiphany</title>
+    <xi:include href="xml/ephy-permission-manager.xml"/>
+    <xi:include href="xml/ephy-window.xml"/>
+    <xi:include href="xml/ephy-tab.xml"/>
+    <xi:include href="xml/ephy-embed.xml"/>
+    <xi:include href="xml/ephy-command-manager.xml"/>
+    <xi:include href="xml/ephy-embed-single.xml"/>
+    <xi:include href="xml/ephy-embed-persist.xml"/>
+    <xi:include href="xml/ephy-embed-factory.xml"/>
+    <xi:include href="xml/ephy-node-db.xml"/>
+    <xi:include href="xml/ephy-glade.xml"/>
+    <xi:include href="xml/ephy-extensions-manager.xml"/>
+  </chapter>
+  <chapter>
+    <title>Incomplete</title>
+    <xi:include href="xml/ephy-cookie-manager.xml"/>
+    <xi:include href="xml/ephy-password-manager.xml"/>
+    <xi:include href="xml/ephy-session.xml"/>
+    <xi:include href="xml/ephy-shell.xml"/>
+  </chapter>
+</book>

@@ -1,0 +1,1231 @@
+# Romanian translation for ggv
+# Copyright (C) 2000 - 2005 Free Software Foundation, Inc.
+# Dan Damian <dand@gnome.ro>, 2000 - 2001.
+# Mişu Moldovan <dumol@go.ro>, 2001 - 2005.
+
+msgid ""
+msgstr ""
+"Project-Id-Version: ggv\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-03-05 13:10+0100\n"
+"PO-Revision-Date: 2005-03-05 21:29+0200\n"
+"Last-Translator: Mişu Moldovan <dumol@go.ro>;\n"
+"Language-Team: Romanian <gnomero-list@lists.sourceforge.net>;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: bonobo/GNOME_GGV.server.in.in.h:1
+msgid "GGV PostScript Document Control"
+msgstr "Control GGV de documente PostScript"
+
+#: bonobo/GNOME_GGV.server.in.in.h:2
+msgid "GGV PostScript View"
+msgstr "Vizualizare Postscript GGV"
+
+#: bonobo/GNOME_GGV.server.in.in.h:3
+msgid "GGV PostScript viewer factory"
+msgstr "Fabrică de vizualizare PostScript GGV"
+
+#: bonobo/ggv-control-ui.xml.h:2
+#, no-c-format
+msgid "15_0%"
+msgstr "15_0%"
+
+#: bonobo/ggv-control-ui.xml.h:3
+msgid "1:1"
+msgstr "1:1"
+
+#: bonobo/ggv-control-ui.xml.h:5
+#, no-c-format
+msgid "25%"
+msgstr "25%"
+
+#: bonobo/ggv-control-ui.xml.h:6
+msgid "Change zoom factor to default"
+msgstr "Zoom normal"
+
+#: bonobo/ggv-control-ui.xml.h:7
+msgid "Decrease zoom factor"
+msgstr "Zoom micşorat"
+
+#: bonobo/ggv-control-ui.xml.h:8
+msgid "Fit"
+msgstr "Potriveşte"
+
+#: bonobo/ggv-control-ui.xml.h:9
+msgid "Fit Width"
+msgstr "La lăţime"
+
+#: bonobo/ggv-control-ui.xml.h:10
+msgid "Fit _Width"
+msgstr "Potriveşte la _lăţime"
+
+#: bonobo/ggv-control-ui.xml.h:11
+msgid "Fit to Page _Size"
+msgstr "Potriveşte la _dimensiunea paginii"
+
+#: bonobo/ggv-control-ui.xml.h:12
+msgid "Fit to Page _Width"
+msgstr "Potriveşte la î_nălţimea paginii"
+
+#: bonobo/ggv-control-ui.xml.h:13
+msgid "In"
+msgstr "Apropie"
+
+#: bonobo/ggv-control-ui.xml.h:14
+msgid "Increase zoom factor"
+msgstr "Zoom mărit"
+
+#: bonobo/ggv-control-ui.xml.h:15
+msgid "Other"
+msgstr "Altul"
+
+#: bonobo/ggv-control-ui.xml.h:16
+msgid "Out"
+msgstr "Depărtează"
+
+#: bonobo/ggv-control-ui.xml.h:17
+msgid "Zoom _In"
+msgstr "_Apropie"
+
+#: bonobo/ggv-control-ui.xml.h:18
+msgid "Zoom _Out"
+msgstr "_Depărtează"
+
+#: bonobo/ggv-control-ui.xml.h:19
+msgid "Zoom the page to be as wide as the window"
+msgstr "Zoom potrivit cu lăţimea paginii"
+
+#: bonobo/ggv-control-ui.xml.h:20
+msgid "Zoom the page to fit in the window"
+msgstr "Zoom potrivit cu mărimea paginii"
+
+#: bonobo/ggv-control-ui.xml.h:22
+#, no-c-format
+msgid "_100%"
+msgstr "_100%"
+
+#: bonobo/ggv-control-ui.xml.h:24
+#, no-c-format
+msgid "_200%"
+msgstr "_200%"
+
+#: bonobo/ggv-control-ui.xml.h:26
+#, no-c-format
+msgid "_400%"
+msgstr "_400%"
+
+#: bonobo/ggv-control-ui.xml.h:28
+#, no-c-format
+msgid "_50%"
+msgstr "_50%"
+
+#: bonobo/ggv-control-ui.xml.h:30
+#, no-c-format
+msgid "_75%"
+msgstr "_75%"
+
+#: bonobo/ggv-control-ui.xml.h:31
+msgid "_Auto-fit"
+msgstr "Potri_vire automată"
+
+#: bonobo/ggv-control-ui.xml.h:32
+msgid "_Default Zoom"
+msgstr "Zoom _implicit"
+
+#: bonobo/ggv-control-ui.xml.h:33
+msgid "_Fit Window"
+msgstr "Potriveşte la _fereastră"
+
+#: bonobo/ggv-control-ui.xml.h:34
+msgid "_No Auto-fit"
+msgstr "_Fără potrivire automată"
+
+#: bonobo/ggv-control-ui.xml.h:35
+msgid "_Zoom"
+msgstr "_Zoom"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:1 src/ggvutils.c:59
+msgid "10x14"
+msgstr "10x14"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:2 src/ggvutils.c:49
+msgid "A0"
+msgstr "A0"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:3 src/ggvutils.c:50
+msgid "A1"
+msgstr "A1"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:4 src/ggvutils.c:51
+msgid "A2"
+msgstr "A2"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:5 src/ggvutils.c:52
+msgid "A3"
+msgstr "A3"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:6 src/ggvutils.c:53
+msgid "A4"
+msgstr "A4"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:7 src/ggvutils.c:54
+msgid "A5"
+msgstr "A5"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:8 src/ggvutils.c:55
+msgid "B4"
+msgstr "B4"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:9 src/ggvutils.c:56
+msgid "B5"
+msgstr "B5"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:10 src/ggvutils.c:42
+msgid "BBox"
+msgstr "BBox"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:11 src/ggvutils.c:48
+msgid "Executive"
+msgstr "Executive"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:12
+msgid "First"
+msgstr "Prima"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:13 src/ggvutils.c:57
+msgid "Folio"
+msgstr "Folio"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:14
+msgid "Go to first page"
+msgstr "Arată prima pagină"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:15
+msgid "Go to last page"
+msgstr "Arată ultima pagină"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:16
+msgid "Go to next page"
+msgstr "Arată pagina următoare"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:17
+msgid "Go to previous page"
+msgstr "Arată pagina precedentă"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:18
+msgid "Last"
+msgstr "Ultima"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:19 src/ggvutils.c:45
+msgid "Ledger"
+msgstr "Ledger"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:20 src/ggvutils.c:46
+msgid "Legal"
+msgstr "Legal"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:21 src/ggvutils.c:43
+msgid "Letter"
+msgstr "Letter"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:22
+msgid "Next"
+msgstr "Următoarea"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:23
+msgid "Open the preferences dialog"
+msgstr "Deschide fereastra cu preferinţe"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:24
+msgid "Post_Script Viewer Preferences"
+msgstr "_Preferinţe vizualizator PostScript"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:25
+msgid "Prev"
+msgstr "Precedenta"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:26
+msgid "Print"
+msgstr "Tipărire"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:27
+msgid "Print marked pages"
+msgstr "Tipăreşte paginile selectate"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:28
+msgid "Print the whole document"
+msgstr "Tipăreşte întreg documentul"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:29 src/ggvutils.c:58
+msgid "Quarto"
+msgstr "Quarto"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:30
+msgid "Save marked pages to a file"
+msgstr "Salvează paginile selectate într-un fişier"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:31 src/ggvutils.c:47
+msgid "Statement"
+msgstr "Statement"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:32 src/ggvutils.c:44
+msgid "Tabloid"
+msgstr "Tabloid"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:33
+msgid "_Document Orientation"
+msgstr "Orientare _document"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:34
+msgid "_Document Size"
+msgstr "Dimensiune _document"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:35 src/ggv-ui.xml.h:23
+msgid "_Edit"
+msgstr "_Editare"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:36 src/ggv-ui.xml.h:24
+msgid "_File"
+msgstr "_Fişier"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:37
+msgid "_First page"
+msgstr "_Prima pagină"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:38
+msgid "_Go"
+msgstr "_Navigare"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:39
+msgid "_Landscape"
+msgstr "P_eisaj"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:40
+msgid "_Last page"
+msgstr "_Ultima pagină"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:41
+msgid "_Next page"
+msgstr "Pagina ur_mătoare"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:42
+msgid "_Orientation"
+msgstr "_Orientare"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:43
+msgid "_Portrait"
+msgstr "_Portret"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:44
+msgid "_Previous page"
+msgstr "Pagina pre_cedentă"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:45
+msgid "_Print document"
+msgstr "Ti_păreşte documentul"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:46
+msgid "_Print marked pages"
+msgstr "_Tipăreşte paginile selectate"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:47
+msgid "_Save marked pages"
+msgstr "_Salvează paginile selectate"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:48
+msgid "_Seascape"
+msgstr "Peisa_j răsturnat"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:49
+msgid "_Size"
+msgstr "_Dimensiune"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:50
+msgid "_Upside down"
+msgstr "_Răsturnat"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:51 src/ggv-ui.xml.h:30
+msgid "_View"
+msgstr "_Vizualizare"
+
+#: bonobo/ggv-postscript-view.c:874
+#, c-format
+msgid ""
+"Unable to execute print command:\n"
+"%s"
+msgstr ""
+"Nu se poate executa comanda de tipărire:\n"
+"%s"
+
+#: bonobo/ggv-postscript-view.c:931
+msgid ""
+"No pages have been marked.\n"
+"Do you want to save the whole document?"
+msgstr ""
+"Nu există pagini selectate.\n"
+"Doriţi să salvaţi întregul document?"
+
+#: bonobo/ggv-postscript-view.c:956
+msgid "Select a file to save pages as"
+msgstr "Alegeţi un fişier pentru salvarea paginilor"
+
+#: bonobo/ggv-postscript-view.c:964 src/ggv-window.c:330
+msgid "PostScript Documents"
+msgstr "Documentele PostScript"
+
+#: bonobo/ggv-postscript-view.c:970 src/ggv-window.c:336
+msgid "All Files"
+msgstr "Toate fişierele"
+
+#: bonobo/ggv-postscript-view.c:1009
+msgid ""
+"A file with this name already exists.\n"
+"Do you want to overwrite it?"
+msgstr ""
+"Un fişier cu acest nume există deja.\n"
+"Doriţi să îl suprascrieţi?"
+
+#: bonobo/ggv-postscript-view.c:1050
+msgid ""
+"No pages have been marked.\n"
+"Do you want to print the whole document?"
+msgstr ""
+"Nu există pagini selectate.\n"
+"Doriţi să tipăriţi întregul document?"
+
+#: bonobo/ggv-postscript-view.c:2117
+msgid "GhostScript output"
+msgstr "Mesaje GhostScript"
+
+#: bonobo/ggv-postscript-view.c:2149
+msgid "Document title"
+msgstr "Titlu document"
+
+#: bonobo/ggv-postscript-view.c:2152
+msgid "GGV control status"
+msgstr "Status control GGV"
+
+#: bonobo/ggv-postscript-view.c:2155
+msgid "Number of pages"
+msgstr "Număr de pagini"
+
+#: bonobo/ggv-postscript-view.c:2158
+msgid "Page names"
+msgstr "Nume pagini"
+
+#: bonobo/ggv-postscript-view.c:2161
+msgid "Current page number"
+msgstr "Număr pagină curentă"
+
+#: bonobo/ggv-postscript-view.c:2164
+msgid "Document width"
+msgstr "Lăţime document"
+
+#: bonobo/ggv-postscript-view.c:2167
+msgid "Document height"
+msgstr "Înălţime document"
+
+#: bonobo/ggv-postscript-view.c:2171
+msgid "Document orientation"
+msgstr "Orientare document"
+
+#: bonobo/ggv-postscript-view.c:2174
+msgid "Default orientation"
+msgstr "Orientare implicită"
+
+#: bonobo/ggv-postscript-view.c:2178
+msgid "Default size"
+msgstr "Dimensiune implicită"
+
+#: bonobo/ggv-postscript-view.c:2183
+msgid "Override document orientation"
+msgstr "Ignoră orientarea paginii"
+
+#: bonobo/ggv-postscript-view.c:2187
+msgid "Override document size"
+msgstr "Ignoră dimensiunea documentului"
+
+#: bonobo/ggv-postscript-view.c:2191 ggv.schemas.in.h:21
+msgid "Respect EOF comment"
+msgstr "Respectă comentariile EOF"
+
+#: bonobo/ggv-postscript-view.c:2195
+msgid "Antialiasing"
+msgstr "Antialiere"
+
+#: bonobo/ggv-sidebar.c:358
+msgid "Toggle marked state of all pages"
+msgstr "(De)selectează toate paginile"
+
+#: bonobo/ggv-sidebar.c:359
+msgid ""
+"Toggle marked state of all pages: previously marked pages will be unmarked "
+"and unmarked ones will become marked."
+msgstr ""
+"Selectează sau deselectează toate paginile. Paginile anterior selectate vor "
+"fi deselectate şi viceversa."
+
+#: bonobo/ggv-sidebar.c:371
+msgid "Toggle marked state of odd pages"
+msgstr "(De)selectează paginile impare"
+
+#: bonobo/ggv-sidebar.c:372
+msgid ""
+"Toggle marked state of odd pages: previously marked odd pages will be "
+"unmarked and unmarked ones will become marked."
+msgstr ""
+"Selectează sau deselectează paginile impare. Paginile anterior selectate vor "
+"fi deselectate şi viceversa."
+
+#: bonobo/ggv-sidebar.c:386
+msgid "Toggle marked state of even pages"
+msgstr "(De)selectează paginile pare"
+
+#: bonobo/ggv-sidebar.c:387
+msgid ""
+"Toggle marked state of even pages: previously marked even pages will be "
+"unmarked and unmarked ones will become marked."
+msgstr ""
+"Selectează sau deselectează paginile pare. Paginile anterior selectate vor "
+"fi deselectate şi viceversa."
+
+#: bonobo/ggv-sidebar.c:401
+msgid "Clear marked state of all pages"
+msgstr "Deselectează toate paginile"
+
+#: bonobo/ggv-sidebar.c:402
+msgid "Clear marked state of all pages: all pages will be unmarked."
+msgstr "Toate paginile vor fi deselectate, fără excepţie."
+
+#: ggv.desktop.in.h:1
+msgid "PostScript Viewer"
+msgstr "Vizualizator PostScript"
+
+#: ggv.desktop.in.h:2
+msgid "View PostScript files"
+msgstr "Vizualizare fişiere PostScript"
+
+#: ggv.schemas.in.h:1
+msgid "Antialiased rendering"
+msgstr "Afişare utilizând antialiere"
+
+#: ggv.schemas.in.h:2
+msgid "Antialiasing arguments"
+msgstr "Opţiuni antialiere"
+
+#: ggv.schemas.in.h:3
+msgid "Autojump"
+msgstr "Salt automat"
+
+#: ggv.schemas.in.h:4
+msgid "Command line arguments for antialiasing."
+msgstr "Opţiuni linie de comandă pentru antialiere."
+
+#: ggv.schemas.in.h:5
+msgid "Command line used to execute the PostScript interpreter."
+msgstr "Linie de comandă pentru pornirea interpretorului PostScript."
+
+#: ggv.schemas.in.h:6
+msgid "Coordinate units"
+msgstr "Unităţi coordonate"
+
+#: ggv.schemas.in.h:7
+msgid "Default document orientation"
+msgstr "Orientare implicită document"
+
+#: ggv.schemas.in.h:8
+msgid "Default page size"
+msgstr "Dimensiune implicită pagină"
+
+#: ggv.schemas.in.h:9
+msgid "Default zoom factor"
+msgstr "Zoom implicit"
+
+#: ggv.schemas.in.h:10
+msgid ""
+"If true, the orientation specified by the document will be overriden with "
+"the default orientation."
+msgstr ""
+"Dacă e TRUE, orientarea specificată de document va fi înlocuită cu "
+"orientarea implicită."
+
+#: ggv.schemas.in.h:11
+msgid "Override document specified orientation"
+msgstr "Ignoră orientarea iniţială a documentului"
+
+#: ggv.schemas.in.h:12
+msgid "Override document specified page size"
+msgstr "Ignoră dimensiunea de pagină a documentului"
+
+#: ggv.schemas.in.h:13
+msgid "PDF to DSC conversion command"
+msgstr "Comandă pentru conversia din PDF în DSC"
+
+#: ggv.schemas.in.h:14
+msgid "PDF to PS conversion command"
+msgstr "Comandă pentru conversia din PDF în PS"
+
+#: ggv.schemas.in.h:15
+msgid "Page flip"
+msgstr "Schimbare pagină"
+
+#: ggv.schemas.in.h:16
+msgid "Panel on right-hand side"
+msgstr "Panou lateral în marginea _dreaptă"
+
+#: ggv.schemas.in.h:17
+msgid "Percentage of the viewable area to move when scrolling."
+msgstr "Procent din aria vizibilă mutat la defilare."
+
+#: ggv.schemas.in.h:18
+msgid "Percentage of the viewable area to scroll"
+msgstr "Procent din aria vizibilă ce se schimbă la defilare"
+
+#: ggv.schemas.in.h:19
+msgid "PostScript interpreter command"
+msgstr "Comandă interpretor PostScript"
+
+#: ggv.schemas.in.h:20
+msgid "Printing command"
+msgstr "Comandă tipărire"
+
+#: ggv.schemas.in.h:22
+msgid "Save window geometry"
+msgstr "Reţine geometria ferestrei"
+
+#: ggv.schemas.in.h:23
+msgid "Show menubar"
+msgstr "Arată bara de meniu"
+
+#: ggv.schemas.in.h:24
+msgid "Show previous visible area when scrolling"
+msgstr "Conturează ultima parte vizibilă la defilare"
+
+#: ggv.schemas.in.h:25
+msgid "Show side panel"
+msgstr "Arată panoul lateral"
+
+#: ggv.schemas.in.h:26
+msgid "Show statusbar"
+msgstr "Arată bara de stare"
+
+#: ggv.schemas.in.h:27
+msgid "Show toolbar"
+msgstr "Arată bara cu unelte"
+
+#: ggv.schemas.in.h:28
+msgid "The command line used to convert PDF files to PostScript."
+msgstr "Comandă pentru conversia fişierelor PDF în fişiere PostScript."
+
+#: ggv.schemas.in.h:29
+msgid "The command line used to create PostScript DSC files from PDF files."
+msgstr "Comandă pentru conversia fişierelor PDF în fişiere PostScript DSC."
+
+#: ggv.schemas.in.h:30
+msgid "The command used to unpack files compressed with bzip2."
+msgstr "Comandă utilizată pentru decompresia fişierelor arhivate cu bzip2."
+
+#: ggv.schemas.in.h:31
+msgid "The command used to unpack files compressed with gzip."
+msgstr "Comandă utilizată pentru decompresia fişierelor arhivate cu gzip."
+
+#: ggv.schemas.in.h:32
+msgid ""
+"The default page size to use when no page size is specified by the document "
+"or when the user wishes to override the size specified in the document."
+msgstr ""
+"Mărimea implicită a paginii când nu există o mărime de pagină definită sau "
+"utilizatorul doreşte să ignore mărimea specificată în document."
+
+#: ggv.schemas.in.h:33
+msgid ""
+"The default zoom factor for the document. The value should belong to the "
+"interval [0.05, 30.0]."
+msgstr ""
+"Zoom implicit la vizualizare. Valoarea ar trebui să se situeze în intervalul "
+"[0.05 - 30.0]."
+
+#: ggv.schemas.in.h:34
+msgid "The height of the viewer's window."
+msgstr "Înălţimea ferestrei de vizualizare."
+
+#: ggv.schemas.in.h:35
+msgid ""
+"The orientation to use when the document defines no orientation or when the "
+"user wishes to override the document specified orientation."
+msgstr ""
+"Orientarea implicită atunci când documentul nu are una precizată sau "
+"utilizatorul doreşte să ignore orientarea documentului."
+
+#: ggv.schemas.in.h:36
+msgid "The shell command used to print files."
+msgstr "Comandă de utilizat la tipărirea fişierelor."
+
+#: ggv.schemas.in.h:37
+msgid "The width of the viewer's window."
+msgstr "Lăţimea ferestrei de vizualizare"
+
+#: ggv.schemas.in.h:38
+msgid "Toolbar style"
+msgstr "Stilul barei cu unelte"
+
+#: ggv.schemas.in.h:39
+msgid "Unbzip2 command"
+msgstr "Comandă de decomprimare bzip2"
+
+#: ggv.schemas.in.h:40
+msgid "Ungzip command"
+msgstr "Comandă de decomprimare gzip"
+
+#: ggv.schemas.in.h:41
+msgid "Units for the coordinate display."
+msgstr "Unităţi pentru afişarea coordonatelor."
+
+#: ggv.schemas.in.h:42
+msgid "Viewer window height"
+msgstr "Înălţime fereastră de vizualizare"
+
+#: ggv.schemas.in.h:43
+msgid "Viewer window width"
+msgstr "Lăţime fereastră de vizualizare"
+
+#: ggv.schemas.in.h:44
+msgid "Watch document for changes"
+msgstr "Actualizează afişarea dacă fişierul se schimbă"
+
+#: ggv.schemas.in.h:45
+msgid ""
+"Whether GGV should automatically flip pages when you scroll to the edge."
+msgstr ""
+"Specifică dacă GGV schimbă automat paginile când defilarea ajunge la margine."
+
+#: ggv.schemas.in.h:46
+msgid ""
+"Whether the PostScript display widget should poll the viewed file for "
+"changes and reload it if it changes."
+msgstr ""
+"Specifică dacă afişarea PostScript se actualizează la modificarea fişierului."
+
+#: ggv.schemas.in.h:47
+msgid ""
+"Whether the PostScript display widget should use its default page size "
+"instead of the one specified in the document."
+msgstr ""
+"Specifică dacă afişarea PostScript utilizează dimensiunea implicită de pagină "
+"în loc de cea specificată în document."
+
+#: ggv.schemas.in.h:48
+msgid ""
+"Whether the PostScript display widget will respect the End Of File comment. "
+"If true, the widget will only parse the document until EOF comment."
+msgstr ""
+"Specifică dacă afişarea PostScript respectă sau nu comentariul „End of File”."
+" Dacă e TRUE, partea de după comentariul EOF nu va fi afişată."
+
+#: ggv.schemas.in.h:49
+msgid ""
+"Whether the control should jump to next page when using keyboard to scroll."
+msgstr ""
+"Specifică dacă utilizând tastatura pentru defilare se sare automat la pagina următoare."
+
+#: ggv.schemas.in.h:50
+msgid "Whether the document should be rendered in an antialiased mode."
+msgstr "Specifică dacă documentul ar trebui să fie afişat utilizând antialiere."
+
+#: ggv.schemas.in.h:51
+msgid "Whether the menubar should be visible by default."
+msgstr "Specifică dacă bara de meniuri ar trebui să fie vizibilă implicit."
+
+#: ggv.schemas.in.h:52
+msgid "Whether the side panel should appear on the right of the display area."
+msgstr "Specifică dacă panoul lateral ar trebui să fie situat în partea dreaptă."
+
+#: ggv.schemas.in.h:53
+msgid "Whether the side panel should be visible by default."
+msgstr "Specifică dacă panoul lateral ar trebui să fie vizinil implicit."
+
+#: ggv.schemas.in.h:54
+msgid "Whether the statusbar should be visible by default."
+msgstr "Specifică dacă bara de stare ar trebui să fie vizibilă implicit."
+
+#: ggv.schemas.in.h:55
+msgid ""
+"Whether the toolbar buttons show icons, text, both or use the GNOME-wide "
+"default."
+msgstr ""
+"Specifică dacă butoanele barei de unelte au iconiţe, text, ambele sau utilizează setările GNOME."
+
+#: ggv.schemas.in.h:56
+msgid "Whether the toolbar should be visible by default."
+msgstr "Specifică dacă bara de unelte ar trebui să fie vizibilă implicit."
+
+#: ggv.schemas.in.h:57
+msgid ""
+"Whether the user wants to see a rectangle outlining the previously visible "
+"area when scrolling."
+msgstr ""
+"Specifică dacă utilizatorul doreşte să vadă un dreptunghi care să contureze aria vizibilă înainte de defilare."
+
+#: ggv.schemas.in.h:58
+msgid "Whether the viewer should save and restore the window geometry."
+msgstr ""
+"Specifică dacă aplicaţia ar trebui să salveze şi să restaureze geometria ferestrei."
+
+#: src/ggv-prefs-ui.c:541
+msgid "GGV Preferences"
+msgstr "Preferinţe GGV"
+
+#. zoom choice menu
+#: src/ggv-prefs-ui.c:547
+msgid "Default _Zoom:"
+msgstr "_Zoom implicit:"
+
+#. auto-fit choice menu
+#: src/ggv-prefs-ui.c:575
+msgid "A_uto-fit mode:"
+msgstr "Potri_vire automată:"
+
+#. units choice menu
+#: src/ggv-prefs-ui.c:600
+msgid "Coordinate _units:"
+msgstr "_Unităţi coordonate:"
+
+#. size choice menu
+#: src/ggv-prefs-ui.c:624
+msgid "_Fallback page size:"
+msgstr "Dimensiune implicită a _paginii:"
+
+#: src/ggv-prefs-ui.c:647
+msgid "Override _document size"
+msgstr "Ignoră _dimensiunea documentului"
+
+#. orientation choice menu
+#: src/ggv-prefs-ui.c:656
+msgid "Fallback _media orientation:"
+msgstr "Orientare _implicită a paginii:"
+
+#: src/ggv-prefs-ui.c:680
+msgid "O_verride document orientation"
+msgstr "Ignoră _orientarea documentului"
+
+#. antialiasing
+#: src/ggv-prefs-ui.c:689
+msgid "A_ntialiasing"
+msgstr "A_ntialiere"
+
+#: src/ggv-prefs-ui.c:700
+msgid "_Respect EOF comments"
+msgstr "_Respectă comentariile EOF"
+
+#. watch file
+#: src/ggv-prefs-ui.c:709
+msgid "_Watch file"
+msgstr "_Monitorizează fişierul"
+
+#: src/ggv-prefs-ui.c:718
+msgid "Document"
+msgstr "Document"
+
+#. show side panel
+#: src/ggv-prefs-ui.c:727
+msgid "_Show side panel"
+msgstr "Arată _panoul lateral"
+
+#: src/ggv-prefs-ui.c:738
+msgid "_Put side panel on the right-hand side"
+msgstr "Arată panoul lateral în marginea _dreaptă"
+
+#. show menubar
+#: src/ggv-prefs-ui.c:747
+msgid "Show _menubar"
+msgstr "Arată bara de _meniu"
+
+#. show toolbar
+#: src/ggv-prefs-ui.c:756
+msgid "Show _toolbar"
+msgstr "Arată bara cu _unelte"
+
+#. show statusbar
+#: src/ggv-prefs-ui.c:766
+msgid "Show statusba_r"
+msgstr "Arată bara de _stare"
+
+#. save geometry
+#: src/ggv-prefs-ui.c:776
+msgid "Save _geometry"
+msgstr "_Reţine geometria ferestrei"
+
+#: src/ggv-prefs-ui.c:785
+msgid "Layout"
+msgstr "Aspect"
+
+#: src/ggv-prefs-ui.c:796
+msgid "_Jump to beginning of page"
+msgstr "Sari la începutul paginii la trecerea la o pagină _nouă"
+
+#: src/ggv-prefs-ui.c:805
+msgid "Automatically _flip pages"
+msgstr "Schimbă automat paginile la defilarea cu _tastatura"
+
+#: src/ggv-prefs-ui.c:816
+msgid "Outline _last visible part when scrolling"
+msgstr "Conturează ultima parte vizibilă la de_filare"
+
+#: src/ggv-prefs-ui.c:827
+msgid "Amount of _visible area to scroll"
+msgstr "Mărimea ariei schimbate la _defilare"
+
+#: src/ggv-prefs-ui.c:840
+msgid "Navigation"
+msgstr "Navigare"
+
+#. interpreter
+#: src/ggv-prefs-ui.c:849
+msgid "_Interpreter:"
+msgstr "_Interpretor:"
+
+#. antialiasing
+#: src/ggv-prefs-ui.c:869
+msgid "A_ntialiasing:"
+msgstr "A_ntialiere:"
+
+#. PDF->DSC command
+#: src/ggv-prefs-ui.c:889
+msgid "Convert _PDF to DSC file:"
+msgstr "Convertor PDF -> _DSC:"
+
+#. scan PDF command
+#: src/ggv-prefs-ui.c:913
+msgid "Convert _PDF to PS:"
+msgstr "Convertor _PDF -> PS:"
+
+#. unzip command: gzip
+#: src/ggv-prefs-ui.c:937
+msgid "_Gzip:"
+msgstr "_Gzip:"
+
+#. unzip command: bzip2
+#: src/ggv-prefs-ui.c:957
+msgid "_Bzip2:"
+msgstr "_Bzip2:"
+
+#: src/ggv-prefs-ui.c:976
+msgid "Ghostscript"
+msgstr "Ghostscript"
+
+#. print command
+#: src/ggv-prefs-ui.c:985
+msgid "_Print command:"
+msgstr "Comandă _tipărire:"
+
+#: src/ggv-prefs-ui.c:1003
+msgid "Printing"
+msgstr "Tipărire"
+
+#: src/ggv-ui.xml.h:1
+msgid "About this application"
+msgstr "Despre această aplicaţie"
+
+#: src/ggv-ui.xml.h:2
+msgid "Cancel"
+msgstr "Renunţă"
+
+#: src/ggv-ui.xml.h:3
+msgid "Close this window"
+msgstr "Închide această fereastră"
+
+#: src/ggv-ui.xml.h:4
+msgid "Help for this application"
+msgstr "Ajutor pentru această aplicaţie"
+
+#: src/ggv-ui.xml.h:5
+msgid "Open"
+msgstr "Deschide"
+
+#: src/ggv-ui.xml.h:6
+msgid "Open a new PostScript document"
+msgstr "Deschide un nou document postscript"
+
+#: src/ggv-ui.xml.h:7
+msgid "Open in new window"
+msgstr "Deschide într-o nouă fereastră"
+
+#: src/ggv-ui.xml.h:8
+msgid "Open in this window"
+msgstr "Deschide în această fereastră"
+
+#: src/ggv-ui.xml.h:9
+msgid "Reload"
+msgstr "Reîncarcă"
+
+#: src/ggv-ui.xml.h:10
+msgid "Reload current document"
+msgstr "Reîncarcă documentul curent"
+
+#: src/ggv-ui.xml.h:11
+msgid "Show Side_bar"
+msgstr "Arată bara la_terală"
+
+#: src/ggv-ui.xml.h:12
+msgid "Show _Menus"
+msgstr "Arată m_eniul"
+
+#: src/ggv-ui.xml.h:13
+msgid "Show _Statusbar"
+msgstr "Arată bara de _stare"
+
+#: src/ggv-ui.xml.h:14
+msgid "Show _Toolbar"
+msgstr "Arată bara cu u_nelte"
+
+#: src/ggv-ui.xml.h:15
+msgid "Show/hide the menus"
+msgstr "Arată/Ascunde meniul"
+
+#: src/ggv-ui.xml.h:16
+msgid "Show/hide the sidebar"
+msgstr "Arată/Ascunde bara laterală"
+
+#: src/ggv-ui.xml.h:17
+msgid "Show/hide the statusbar"
+msgstr "Arată/Ascunde bara de stare"
+
+#: src/ggv-ui.xml.h:18
+msgid "Show/hide the toolbar"
+msgstr "Arată/Ascunde bara cu unelte"
+
+#: src/ggv-ui.xml.h:19
+msgid "Toggle fullscreen mode"
+msgstr "Arată/Nu arăta pe tot ecranul"
+
+#: src/ggv-ui.xml.h:20
+msgid "_About"
+msgstr "_Despre"
+
+#: src/ggv-ui.xml.h:21
+msgid "_Close"
+msgstr "În_chide"
+
+#: src/ggv-ui.xml.h:22
+msgid "_Contents"
+msgstr "_Conţinut"
+
+#: src/ggv-ui.xml.h:25
+msgid "_Full Screen"
+msgstr "Pe tot _ecranul"
+
+#: src/ggv-ui.xml.h:26
+msgid "_Help"
+msgstr "_Ajutor"
+
+#: src/ggv-ui.xml.h:27
+msgid "_Layout"
+msgstr "A_spect"
+
+#: src/ggv-ui.xml.h:28
+msgid "_Open"
+msgstr "_Deschide"
+
+#: src/ggv-ui.xml.h:29
+msgid "_Reload"
+msgstr "_Reîncarcă"
+
+#: src/ggv-window.c:267 src/ggv-window.c:376 src/ggv-window.c:607
+#: src/ggv-window.c:647 src/ggv-window.c:955
+#, c-format
+msgid ""
+"Unable to load file:\n"
+"%s"
+msgstr ""
+"Nu pot încărca fişierul:\n"
+"%s"
+
+#: src/ggv-window.c:303 src/ggv-window.c:1038
+msgid "GGV: no document loaded"
+msgstr "GGV: nici un document încărcat"
+
+#: src/ggv-window.c:319
+msgid "Select a PostScript document"
+msgstr "Selectaţi un document PostScript"
+
+#: src/ggv-window.c:411
+#, c-format
+msgid ""
+"Unable to reload file:\n"
+"%s"
+msgstr ""
+"Nu s-a reuşit reîncărcarea fişierului:\n"
+"%s"
+
+#: src/ggv-window.c:522
+msgid "Jaka Mocnik (current maintainer)"
+msgstr "Jaka Mocnik (coordonator actual)"
+
+#: src/ggv-window.c:532
+msgid "And many more..."
+msgstr "Şi mulţi alţii..."
+
+#: src/ggv-window.c:539
+msgid "translator-credits"
+msgstr "Dan Damian <dand@gnome.ro>\n"
+"Mişu Moldovan <dumol@go.ro>"
+
+#: src/ggv-window.c:553
+msgid "Gnome Ghostview"
+msgstr "GNOME Ghostview"
+
+#: src/ggv-window.c:556
+msgid "The GNOME PostScript document previewer"
+msgstr "Vizualizatorul GNOME de documente PostScript"
+
+#: src/ggv-window.c:981
+msgid "Open recent files"
+msgstr "Deschide un fişier recent"
+
+#: src/ggv-window.c:1081
+msgid "Open a file."
+msgstr "Deschide un fişier."
+
+#: src/ggv-window.c:1233
+msgid " - GGV"
+msgstr " - GGV"
+
+#: src/ggv-window.c:1324
+#, c-format
+msgid ""
+"Unable to reload file after it changed:\n"
+"%s"
+msgstr ""
+"Nu s-a reuşit încărcarea fişierului:\n"
+"%s"
+
+#: src/ggvutils.c:71
+msgid "Portrait"
+msgstr "Portret"
+
+#: src/ggvutils.c:72
+msgid "Landscape"
+msgstr "Peisaj"
+
+#: src/ggvutils.c:73
+msgid "Upside Down"
+msgstr "Răsturnat"
+
+#: src/ggvutils.c:74
+msgid "Seascape"
+msgstr "Peisaj răsturnat"
+
+#: src/ggvutils.c:82
+msgid "inch"
+msgstr "ţoli"
+
+#: src/ggvutils.c:83
+msgid "mm"
+msgstr "mm"
+
+#: src/ggvutils.c:84
+msgid "cm"
+msgstr "cm"
+
+#: src/ggvutils.c:85
+msgid "point"
+msgstr "puncte"
+
+#: src/ggvutils.c:107
+msgid "None"
+msgstr "Niciuna"
+
+#: src/ggvutils.c:107
+msgid "Fit to page width"
+msgstr "Potriveşte la lăţimea paginii"
+
+#: src/ggvutils.c:107
+msgid "Fit to page size"
+msgstr "Potriveşte la dimensiunea paginii"
+
+#: src/ggvutils.c:317
+#, c-format
+msgid "Unable to load ggv stock icon '%s'\n"
+msgstr "Nu pot încărca iconiţa implicită GGV: „%s”\n"
+
+#: src/gtkgs.c:379
+msgid "No document loaded."
+msgstr "Nici un document încărcat."
+
+#: src/gtkgs.c:492
+msgid "File is not a valid PostScript document."
+msgstr "Fişierul nu este un documente valid PostScript."
+
+#: src/gtkgs.c:1019
+msgid "Broken pipe."
+msgstr "Filtru nefuncţional."
+
+#: src/gtkgs.c:1208
+msgid "Interpreter failed."
+msgstr "Interpretorul a eşuat."
+
+#. report error
+#: src/gtkgs.c:1312
+#, c-format
+msgid "Error while decompressing file %s:\n"
+msgstr "Eroare la decomprimarea fişierului %s:\n"
+
+#: src/gtkgs.c:1418
+#, c-format
+msgid "Error while converting pdf file %s:\n"
+msgstr "Eroare la conversia fişierului PDF %s:\n"
+
+#: src/gtkgs.c:1744
+#, c-format
+msgid "Cannot open file %s.\n"
+msgstr "Nu pot deschide fişierul %s.\n"
+
+#: src/gtkgs.c:1746
+msgid "File is not readable."
+msgstr "Fişierul nu poate fi citit."
+
+#: src/gtkgs.c:1765
+#, c-format
+msgid "Error while scanning file %s\n"
+msgstr "Eroare la scanarea fişierului %s\n"
+
+#: src/gtkgs.c:1768
+msgid "The file is not a PostScript document."
+msgstr "Fişierul nu este un document PostScript"
+
+#: src/gtkgs.c:1800
+msgid "Document loaded."
+msgstr "Document încărcat."
+
+#: src/main.c:75
+#, c-format
+msgid "Invalid geometry string \"%s\"\n"
+msgstr "Specificaţii invalide de geometrie „%s”\n"
+
+#: src/main.c:189
+msgid "Specify the number of empty windows to open."
+msgstr "Specifică numărul ferestrelor goale ce vor fi deschise."
+
+#: src/main.c:190
+msgid "Number of empty windows"
+msgstr "Numărul ferestrelor goale"
+
+#: src/main.c:192
+msgid "X geometry specification (see \"X\" man page)."
+msgstr "Specificaţii de geometrie X (consultaţi pagina de manual „X”)."
+
+#: src/main.c:193
+msgid "GEOMETRY"
+msgstr "GEOMETRY"
+
+#: src/main.c:232
+#, c-format
+msgid "Failed to initialize GConf subsystem: %s"
+msgstr "Nu s-a reuşit iniţializarea subsistemului GConf: %s"
+
+#: src/main.c:238
+msgid "Failed to initialize Bonobo!\n"
+msgstr "Nu s-a reuşit iniţializarea Bonobo!\n"
+

@@ -1,0 +1,1121 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="EphyEmbed">
+<refmeta>
+<refentrytitle>EphyEmbed</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>EPIPHANY Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>EphyEmbed</refname><refpurpose>An interface to the widget displaying web pages</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+            <link linkend="EphyEmbed-struct">EphyEmbed</link>;
+            <link linkend="EphyEmbedIface">EphyEmbedIface</link>;
+enum        <link linkend="EphyEmbedChrome">EphyEmbedChrome</link>;
+<link linkend="void">void</link>        <link linkend="ephy-embed-load-url">ephy_embed_load_url</link>             (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                             const <link linkend="char">char</link> *url);
+<link linkend="void">void</link>        <link linkend="ephy-embed-stop-load">ephy_embed_stop_load</link>            (<link linkend="EphyEmbed">EphyEmbed</link> *embed);
+<link linkend="void">void</link>        <link linkend="ephy-embed-reload">ephy_embed_reload</link>               (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                             <link linkend="gboolean">gboolean</link> force);
+<link linkend="char">char</link>*       <link linkend="ephy-embed-get-title">ephy_embed_get_title</link>            (<link linkend="EphyEmbed">EphyEmbed</link> *embed);
+<link linkend="char">char</link>*       <link linkend="ephy-embed-get-location">ephy_embed_get_location</link>         (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                             <link linkend="gboolean">gboolean</link> toplevel);
+<link linkend="char">char</link>*       <link linkend="ephy-embed-get-link-message">ephy_embed_get_link_message</link>     (<link linkend="EphyEmbed">EphyEmbed</link> *embed);
+<link linkend="char">char</link>*       <link linkend="ephy-embed-get-js-status">ephy_embed_get_js_status</link>        (<link linkend="EphyEmbed">EphyEmbed</link> *embed);
+<link linkend="gboolean">gboolean</link>    <link linkend="ephy-embed-can-go-back">ephy_embed_can_go_back</link>          (<link linkend="EphyEmbed">EphyEmbed</link> *embed);
+<link linkend="gboolean">gboolean</link>    <link linkend="ephy-embed-can-go-forward">ephy_embed_can_go_forward</link>       (<link linkend="EphyEmbed">EphyEmbed</link> *embed);
+<link linkend="gboolean">gboolean</link>    <link linkend="ephy-embed-can-go-up">ephy_embed_can_go_up</link>            (<link linkend="EphyEmbed">EphyEmbed</link> *embed);
+<link linkend="GSList">GSList</link>*     <link linkend="ephy-embed-get-go-up-list">ephy_embed_get_go_up_list</link>       (<link linkend="EphyEmbed">EphyEmbed</link> *embed);
+<link linkend="void">void</link>        <link linkend="ephy-embed-go-back">ephy_embed_go_back</link>              (<link linkend="EphyEmbed">EphyEmbed</link> *embed);
+<link linkend="void">void</link>        <link linkend="ephy-embed-go-forward">ephy_embed_go_forward</link>           (<link linkend="EphyEmbed">EphyEmbed</link> *embed);
+<link linkend="void">void</link>        <link linkend="ephy-embed-go-up">ephy_embed_go_up</link>                (<link linkend="EphyEmbed">EphyEmbed</link> *embed);
+<link linkend="int">int</link>         <link linkend="ephy-embed-shistory-n-items">ephy_embed_shistory_n_items</link>     (<link linkend="EphyEmbed">EphyEmbed</link> *embed);
+<link linkend="void">void</link>        <link linkend="ephy-embed-shistory-get-nth">ephy_embed_shistory_get_nth</link>     (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                             <link linkend="int">int</link> nth,
+                                             <link linkend="gboolean">gboolean</link> is_relative,
+                                             <link linkend="char">char</link> **url,
+                                             <link linkend="char">char</link> **title);
+<link linkend="int">int</link>         <link linkend="ephy-embed-shistory-get-pos">ephy_embed_shistory_get_pos</link>     (<link linkend="EphyEmbed">EphyEmbed</link> *embed);
+<link linkend="void">void</link>        <link linkend="ephy-embed-shistory-go-nth">ephy_embed_shistory_go_nth</link>      (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                             <link linkend="int">int</link> nth);
+<link linkend="void">void</link>        <link linkend="ephy-embed-get-security-level">ephy_embed_get_security_level</link>   (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                             <link linkend="EphyEmbedSecurityLevel">EphyEmbedSecurityLevel</link> *level,
+                                             <link linkend="char">char</link> **description);
+<link linkend="void">void</link>        <link linkend="ephy-embed-set-zoom">ephy_embed_set_zoom</link>             (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                             <link linkend="float">float</link> zoom);
+<link linkend="float">float</link>       <link linkend="ephy-embed-get-zoom">ephy_embed_get_zoom</link>             (<link linkend="EphyEmbed">EphyEmbed</link> *embed);
+<link linkend="void">void</link>        <link linkend="ephy-embed-find-set-properties">ephy_embed_find_set_properties</link>  (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                             const <link linkend="char">char</link> *search_string,
+                                             <link linkend="gboolean">gboolean</link> case_sensitive,
+                                             <link linkend="gboolean">gboolean</link> wrap_around);
+<link linkend="gboolean">gboolean</link>    <link linkend="ephy-embed-find-next">ephy_embed_find_next</link>            (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                             <link linkend="gboolean">gboolean</link> backwards);
+<link linkend="void">void</link>        <link linkend="ephy-embed-set-encoding">ephy_embed_set_encoding</link>         (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                             const <link linkend="char">char</link> *encoding);
+<link linkend="void">void</link>        <link linkend="ephy-embed-print">ephy_embed_print</link>                (<link linkend="EphyEmbed">EphyEmbed</link> *embed);
+<link linkend="int">int</link>         <link linkend="ephy-embed-print-preview-n-pages">ephy_embed_print_preview_n_pages</link>
+                                            (<link linkend="EphyEmbed">EphyEmbed</link> *embed);
+<link linkend="void">void</link>        <link linkend="ephy-embed-print-preview-navigate">ephy_embed_print_preview_navigate</link>
+                                            (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                             <link linkend="EphyEmbedPrintPreviewNavType">EphyEmbedPrintPreviewNavType</link> type,
+                                             <link linkend="int">int</link> page);
+<link linkend="void">void</link>        <link linkend="ephy-embed-activate">ephy_embed_activate</link>             (<link linkend="EphyEmbed">EphyEmbed</link> *embed);
+<link linkend="gboolean">gboolean</link>    <link linkend="ephy-embed-has-modified-forms">ephy_embed_has_modified_forms</link>   (<link linkend="EphyEmbed">EphyEmbed</link> *embed);
+
+</synopsis>
+</refsynopsisdiv>
+
+<refsect1>
+<title>Object Hierarchy</title>
+<synopsis>
+
+  <link linkend="GInterface">GInterface</link>
+   +----EphyEmbed
+</synopsis>
+
+</refsect1>
+
+
+
+
+
+
+<refsect1>
+<title>Signal Prototypes</title>
+<synopsis>
+
+&quot;<link linkend="EphyEmbed-ge-content-change">ge-content-change</link>&quot;
+            <link linkend="void">void</link>        user_function      (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                            <link linkend="gchar">gchar</link> *uri,
+                                            <link linkend="gpointer">gpointer</link> user_data);
+&quot;<link linkend="EphyEmbed-ge-context-menu">ge-context-menu</link>&quot;
+            <link linkend="gboolean">gboolean</link>    user_function      (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                            <link linkend="GObject">GObject</link> *event,
+                                            <link linkend="gpointer">gpointer</link> user_data);
+&quot;<link linkend="EphyEmbed-ge-document-type">ge-document-type</link>&quot;
+            <link linkend="void">void</link>        user_function      (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                            <link linkend="EphyEmbedDocumentType">EphyEmbedDocumentType</link> type,
+                                            <link linkend="gpointer">gpointer</link> user_data);
+&quot;<link linkend="EphyEmbed-ge-dom-mouse-click">ge-dom-mouse-click</link>&quot;
+            <link linkend="gboolean">gboolean</link>    user_function      (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                            <link linkend="GObject">GObject</link> *event,
+                                            <link linkend="gpointer">gpointer</link> user_data);
+&quot;<link linkend="EphyEmbed-ge-dom-mouse-down">ge-dom-mouse-down</link>&quot;
+            <link linkend="gboolean">gboolean</link>    user_function      (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                            <link linkend="GObject">GObject</link> *event,
+                                            <link linkend="gpointer">gpointer</link> user_data);
+&quot;<link linkend="EphyEmbed-ge-favicon">ge-favicon</link>&quot;
+            <link linkend="void">void</link>        user_function      (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                            <link linkend="gchar">gchar</link> *address,
+                                            <link linkend="gpointer">gpointer</link> user_data);
+&quot;<link linkend="EphyEmbed-ge-location">ge-location</link>&quot;
+            <link linkend="void">void</link>        user_function      (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                            <link linkend="gchar">gchar</link> *address,
+                                            <link linkend="gpointer">gpointer</link> user_data);
+&quot;<link linkend="EphyEmbed-ge-modal-alert">ge-modal-alert</link>&quot;
+            <link linkend="gboolean">gboolean</link>    user_function      (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                            <link linkend="gpointer">gpointer</link> user_data);
+&quot;<link linkend="EphyEmbed-ge-modal-alert-closed">ge-modal-alert-closed</link>&quot;
+            <link linkend="void">void</link>        user_function      (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                            <link linkend="gpointer">gpointer</link> user_data);
+&quot;<link linkend="EphyEmbed-ge-net-state">ge-net-state</link>&quot;
+            <link linkend="void">void</link>        user_function      (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                            <link linkend="gchar">gchar</link> *uri,
+                                            <link linkend="EphyEmbedNetState">EphyEmbedNetState</link> state,
+                                            <link linkend="gpointer">gpointer</link> user_data);
+&quot;<link linkend="EphyEmbed-ge-new-window">ge-new-window</link>&quot;
+            <link linkend="void">void</link>        user_function      (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                            <link linkend="GtkWidget">GtkWidget</link> *new_embed,
+                                            <link linkend="gpointer">gpointer</link> user_data);
+&quot;<link linkend="EphyEmbed-ge-popup-blocked">ge-popup-blocked</link>&quot;
+            <link linkend="void">void</link>        user_function      (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                            <link linkend="gchar">gchar</link> *address,
+                                            <link linkend="gchar">gchar</link> *features,
+                                            <link linkend="gpointer">gpointer</link> user_data);
+&quot;<link linkend="EphyEmbed-ge-security-change">ge-security-change</link>&quot;
+            <link linkend="void">void</link>        user_function      (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                            <link linkend="EphyEmbedSecurityLevel">EphyEmbedSecurityLevel</link> level,
+                                            <link linkend="gpointer">gpointer</link> user_data);
+&quot;<link linkend="EphyEmbed-ge-zoom-change">ge-zoom-change</link>&quot;
+            <link linkend="void">void</link>        user_function      (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                            <link linkend="gfloat">gfloat</link> zoom,
+                                            <link linkend="gpointer">gpointer</link> user_data);
+</synopsis>
+</refsect1>
+
+
+<refsect1>
+<title>Description</title>
+<para>
+Each <link linkend="EphyTab"><type>EphyTab</type></link> contains an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>. An <link linkend="EphyEmbed"><type>EphyEmbed</type></link> is an interface; right now
+it is only implemented by <link linkend="MozillaEmbed"><type>MozillaEmbed</type></link>, but whenever possible, <link linkend="EphyEmbed"><type>EphyEmbed</type></link>'s
+functions should be used instead of their <link linkend="MozillaEmbed"><type>MozillaEmbed</type></link> equivalents.
+</para>
+<para>
+<link linkend="EphyEmbed"><type>EphyEmbed</type></link>'s most important functions can be divided into sets:
+</para>
+<itemizedlist>
+<listitem>Functions which affect navigation</listitem>
+<listitem>Functions which return information about the displayed web
+page</listitem>
+<listitem>Functions which manipulate the session history</listitem>
+</itemizedlist>
+<para>The first two sets of functions are self-explanitory.</para>
+<para>The session history functions are used to traverse the embedded browser's
+history. Each <link linkend="EphyEmbed"><type>EphyEmbed</type></link> remembers a history of the web pages it has visited.
+There can be a maximum limit, however; for <link linkend="MozillaEmbed"><type>MozillaEmbed</type></link>, this limit is
+determined by Mozilla's browser.sessionhistory.max_entries preference. Because
+of this limit, <link linkend="ephy-embed-shistory-n-items"><function>ephy_embed_shistory_n_items()</function></link> will not necessarily return the
+number of web pages visited in the embed's lifetime; likewise,
+<link linkend="ephy-embed-shistory-go-nth"><function>ephy_embed_shistory_go_nth()</function></link> will not always return to the user's home page
+when called with a 0 argument.</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="EphyEmbed-struct"/>EphyEmbed</title>
+<indexterm><primary>EphyEmbed</primary></indexterm><programlisting>typedef struct _EphyEmbed EphyEmbed;</programlisting>
+<para>
+
+</para></refsect2>
+<refsect2>
+<title><anchor id="EphyEmbedIface"/>EphyEmbedIface</title>
+<indexterm><primary>EphyEmbedIface</primary></indexterm><programlisting>typedef struct {
+	GTypeInterface base_iface;
+
+	/* Signals that we inherit from gtkmozembed
+	 *
+	 * void (* net_stop)     (GtkMozEmbed *embed);
+	 * void (* title)        (EphyEmbed *embed);
+	 * void (* visibility)   (EphyEmbed *embed,
+	 *			  gboolean visibility);
+	 * void (* destroy_brsr) (EphyEmbed *embed);
+	 * void (* size_to)      (EphyEmbed *embed,
+	 *			  int width,
+	 *			  int height);
+	 * gint (* open_uri)	 (EphyEmbed *embed,
+	 *			  const char *url);
+	 */	
+
+	int	 (* context_menu)	(EphyEmbed *embed,
+					 EphyEmbedEvent *event);
+	void	 (* favicon)		(EphyEmbed *embed,
+					 const char *location);
+	void	 (* location)		(EphyEmbed *embed,
+					 const char *location);
+	void	 (* net_state)		(EphyEmbed *embed,
+					 const char *uri,
+					 EphyEmbedNetState state);
+	gboolean (* dom_mouse_click)	(EphyEmbed *embed,
+					 EphyEmbedEvent *event);
+	gboolean (* dom_mouse_down)	(EphyEmbed *embed,
+					 EphyEmbedEvent *event);
+	void	 (* popup_blocked)	(EphyEmbed *embed,
+					 const char *address,
+					 const char *features);
+	void	 (* security_change)	(EphyEmbed *embed,
+					 EphyEmbedSecurityLevel level);
+	void	 (* zoom_change)	(EphyEmbed *embed,
+					 float new_zoom);
+	void	 (* content_change)	(EphyEmbed *embed,
+					 const char *uri);
+	gboolean (* modal_alert)	(EphyEmbed *embed);
+	void	 (* modal_alert_closed)	(EphyEmbed *embed);
+	void	 (* document_type)	(EphyEmbed *embed,
+					 EphyEmbedDocumentType type);
+	void	 (* new_window)		(EphyEmbed *embed,
+					 EphyEmbed *new_embed);
+
+	/* Methods  */
+	void		   (* load_url)			(EphyEmbed *embed,
+							 const char *url);
+	void		   (* stop_load)		(EphyEmbed *embed);
+	void		   (* reload)			(EphyEmbed *embed,
+							 gboolean force);
+	gboolean	   (* can_go_back)		(EphyEmbed *embed);
+	gboolean	   (* can_go_forward)		(EphyEmbed *embed);
+	gboolean	   (* can_go_up)		(EphyEmbed *embed);
+	GSList *	   (* get_go_up_list)		(EphyEmbed *embed);
+	void		   (* go_back)			(EphyEmbed *embed);
+	void		   (* go_forward)		(EphyEmbed *embed);
+	void		   (* go_up)			(EphyEmbed *embed);
+
+	char *		   (* get_title)		(EphyEmbed *embed);
+	char *		   (* get_location)		(EphyEmbed *embed,
+							 gboolean toplevel);
+	char *		   (* get_link_message)		(EphyEmbed *embed);
+	char *		   (* get_js_status)		(EphyEmbed *embed);
+	int		   (* shistory_n_items)		(EphyEmbed *embed);
+	void		   (* shistory_get_nth)		(EphyEmbed *embed,
+							 int nth,
+							 gboolean is_relative,
+							 char **url,
+							 char **title);
+	int		   (* shistory_get_pos)		(EphyEmbed *embed);
+	void		   (* shistory_go_nth)		(EphyEmbed *embed,
+							 int nth);
+	void		   (* get_security_level)	(EphyEmbed *embed,
+						  	 EphyEmbedSecurityLevel *level,
+						  	 char **description);
+	void		   (* show_page_certificate)	(EphyEmbed *embed);
+	void		   (* set_zoom)			(EphyEmbed *embed,
+							 float zoom);
+	float		   (* get_zoom)			(EphyEmbed *embed);
+	void		   (* find_set_properties)	(EphyEmbed *embed,
+							 const char *search_string,
+							 gboolean case_sensitive,
+							 gboolean wrap_around);
+	gboolean	   (* find_next)		(EphyEmbed *embed,
+							 gboolean backwards);
+	char *		   (* get_encoding)		(EphyEmbed *embed);
+	gboolean	   (* has_automatic_encoding)	(EphyEmbed *embed);
+	void		   (* set_encoding)		(EphyEmbed *embed,
+							 const char *encoding);
+	void		   (* print)			(EphyEmbed *embed);
+	void		   (* set_print_preview_mode)	(EphyEmbed *embed,
+							 gboolean mode);
+	int		   (* print_preview_n_pages)	(EphyEmbed *embed);
+	void		   (* print_preview_navigate)	(EphyEmbed *embed,
+							 EphyEmbedPrintPreviewNavType type,
+							 int page);
+	void		   (* activate)			(EphyEmbed *embed);
+	gboolean	   (* has_modified_forms)	(EphyEmbed *embed);
+} EphyEmbedIface;
+</programlisting>
+<para>
+
+</para></refsect2>
+<refsect2>
+<title><anchor id="EphyEmbedChrome"/>enum EphyEmbedChrome</title>
+<indexterm><primary>EphyEmbedChrome</primary></indexterm><programlisting>typedef enum
+{
+	EPHY_EMBED_CHROME_MENUBAR	= 1 &lt;&lt; 0,
+	EPHY_EMBED_CHROME_TOOLBAR	= 1 &lt;&lt; 1,
+	EPHY_EMBED_CHROME_STATUSBAR	= 1 &lt;&lt; 2,
+	EPHY_EMBED_CHROME_BOOKMARKSBAR	= 1 &lt;&lt; 3
+} EphyEmbedChrome;
+</programlisting>
+<para>
+Determines which aspects of the user interface should be displayed. Most of the
+time, an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>'s chrome will simply be <literal>EPHY_EMBED_CHROME_DEFAULT</literal>. However,
+windows opened with JavaScript often use a nonstandard chrome.
+</para><variablelist role="enum">
+<varlistentry>
+<term><literal>EPHY_EMBED_CHROME_MENUBAR</literal></term>
+<listitem><simpara><literal>TRUE</literal> for the <link linkend="EphyEmbed"><type>EphyEmbed</type></link>'s containing <link linkend="EphyWindow"><type>EphyWindow</type></link>
+			    to display its menubar.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>EPHY_EMBED_CHROME_TOOLBAR</literal></term>
+<listitem><simpara><literal>TRUE</literal> for the <link linkend="EphyEmbed"><type>EphyEmbed</type></link>'s containing <link linkend="EphyWindow"><type>EphyWindow</type></link>
+			    to display its toolbars.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>EPHY_EMBED_CHROME_STATUSBAR</literal></term>
+<listitem><simpara><literal>TRUE</literal> for the <link linkend="EphyEmbed"><type>EphyEmbed</type></link>'s containing <link linkend="EphyWindow"><type>EphyWindow</type></link>
+			      to display its statusbar.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>EPHY_EMBED_CHROME_BOOKMARKSBAR</literal></term>
+<listitem><simpara>
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-embed-load-url"/>ephy_embed_load_url ()</title>
+<indexterm><primary>ephy_embed_load_url</primary></indexterm><programlisting><link linkend="void">void</link>        ephy_embed_load_url             (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                             const <link linkend="char">char</link> *url);</programlisting>
+<para>
+Loads a new web page in <parameter>embed</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>url</parameter>&nbsp;:</term>
+<listitem><simpara> a URL
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-embed-stop-load"/>ephy_embed_stop_load ()</title>
+<indexterm><primary>ephy_embed_stop_load</primary></indexterm><programlisting><link linkend="void">void</link>        ephy_embed_stop_load            (<link linkend="EphyEmbed">EphyEmbed</link> *embed);</programlisting>
+<para>
+If <parameter>embed</parameter> is loading, stops it from continuing.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-embed-reload"/>ephy_embed_reload ()</title>
+<indexterm><primary>ephy_embed_reload</primary></indexterm><programlisting><link linkend="void">void</link>        ephy_embed_reload               (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                             <link linkend="gboolean">gboolean</link> force);</programlisting>
+<para>
+Reloads the web page being displayed in <parameter>embed</parameter>.
+</para>
+<para>
+If <parameter>force</parameter> is <literal>TRUE</literal>, cache and proxy will be bypassed when
+reloading the page.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>force</parameter>&nbsp;:</term>
+<listitem><simpara> <literal>TRUE</literal> to bypass cache
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-embed-get-title"/>ephy_embed_get_title ()</title>
+<indexterm><primary>ephy_embed_get_title</primary></indexterm><programlisting><link linkend="char">char</link>*       ephy_embed_get_title            (<link linkend="EphyEmbed">EphyEmbed</link> *embed);</programlisting>
+<para>
+</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the title of the web page displayed in <parameter>embed</parameter>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-embed-get-location"/>ephy_embed_get_location ()</title>
+<indexterm><primary>ephy_embed_get_location</primary></indexterm><programlisting><link linkend="char">char</link>*       ephy_embed_get_location         (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                             <link linkend="gboolean">gboolean</link> toplevel);</programlisting>
+<para>
+Returns the URL of the web page displayed in <parameter>embed</parameter>.
+</para>
+<para>
+If the web page contains frames, <parameter>toplevel</parameter> will determine which location to
+retrieve. If <parameter>toplevel</parameter> is <literal>TRUE</literal>, the return value will be the location of the
+frameset document. If <parameter>toplevel</parameter> is <literal>FALSE</literal>, the return value will be the
+location of the currently-focused frame.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>toplevel</parameter>&nbsp;:</term>
+<listitem><simpara> <literal>FALSE</literal> to return the location of the focused frame only
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the URL of the web page displayed in <parameter>embed</parameter>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-embed-get-link-message"/>ephy_embed_get_link_message ()</title>
+<indexterm><primary>ephy_embed_get_link_message</primary></indexterm><programlisting><link linkend="char">char</link>*       ephy_embed_get_link_message     (<link linkend="EphyEmbed">EphyEmbed</link> *embed);</programlisting>
+<para>
+When the user is hovering the mouse over a hyperlink, returns the URL of the
+hyperlink.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the URL of the link over which the mouse is hovering
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-embed-get-js-status"/>ephy_embed_get_js_status ()</title>
+<indexterm><primary>ephy_embed_get_js_status</primary></indexterm><programlisting><link linkend="char">char</link>*       ephy_embed_get_js_status        (<link linkend="EphyEmbed">EphyEmbed</link> *embed);</programlisting>
+<para>
+Displays the message JavaScript is attempting to display in the statusbar.
+</para>
+<para>
+Note that Epiphany does not display JavaScript statusbar messages.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> a message from JavaScript meant to be displayed in the
+              statusbar
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-embed-can-go-back"/>ephy_embed_can_go_back ()</title>
+<indexterm><primary>ephy_embed_can_go_back</primary></indexterm><programlisting><link linkend="gboolean">gboolean</link>    ephy_embed_can_go_back          (<link linkend="EphyEmbed">EphyEmbed</link> *embed);</programlisting>
+<para>
+</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> <literal>TRUE</literal> if <parameter>embed</parameter> can return to a previously-visited location
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-embed-can-go-forward"/>ephy_embed_can_go_forward ()</title>
+<indexterm><primary>ephy_embed_can_go_forward</primary></indexterm><programlisting><link linkend="gboolean">gboolean</link>    ephy_embed_can_go_forward       (<link linkend="EphyEmbed">EphyEmbed</link> *embed);</programlisting>
+<para>
+</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> <literal>TRUE</literal> if <parameter>embed</parameter> has gone back, and can thus go forward again
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-embed-can-go-up"/>ephy_embed_can_go_up ()</title>
+<indexterm><primary>ephy_embed_can_go_up</primary></indexterm><programlisting><link linkend="gboolean">gboolean</link>    ephy_embed_can_go_up            (<link linkend="EphyEmbed">EphyEmbed</link> *embed);</programlisting>
+<para>
+Returns whether <parameter>embed</parameter> can travel to a higher-level directory on the server.
+For example, for http://www.example.com/subdir/index.html, returns <literal>TRUE</literal>; for
+http://www.example.com/index.html, returns <literal>FALSE</literal>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> <literal>TRUE</literal> if <parameter>embed</parameter> can browse to a higher-level directory
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-embed-get-go-up-list"/>ephy_embed_get_go_up_list ()</title>
+<indexterm><primary>ephy_embed_get_go_up_list</primary></indexterm><programlisting><link linkend="GSList">GSList</link>*     ephy_embed_get_go_up_list       (<link linkend="EphyEmbed">EphyEmbed</link> *embed);</programlisting>
+<para>
+Returns a list of (<literal>char</literal> *) URLs to higher-level directories on the same
+server, in order of deepest to shallowest. For example, given
+"http://www.example.com/dir/subdir/file.html", will return a list containing
+"http://www.example.com/dir/subdir/", "http://www.example.com/dir/" and
+"http://www.example.com/".</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> a list of URLs higher up in <parameter>embed</parameter>'s web page's directory
+hierarchy
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-embed-go-back"/>ephy_embed_go_back ()</title>
+<indexterm><primary>ephy_embed_go_back</primary></indexterm><programlisting><link linkend="void">void</link>        ephy_embed_go_back              (<link linkend="EphyEmbed">EphyEmbed</link> *embed);</programlisting>
+<para>
+Causes <parameter>embed</parameter> to return to the previously-visited web page.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-embed-go-forward"/>ephy_embed_go_forward ()</title>
+<indexterm><primary>ephy_embed_go_forward</primary></indexterm><programlisting><link linkend="void">void</link>        ephy_embed_go_forward           (<link linkend="EphyEmbed">EphyEmbed</link> *embed);</programlisting>
+<para>
+If <parameter>embed</parameter> has returned to a previously-visited web page, proceed forward to
+the next page.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-embed-go-up"/>ephy_embed_go_up ()</title>
+<indexterm><primary>ephy_embed_go_up</primary></indexterm><programlisting><link linkend="void">void</link>        ephy_embed_go_up                (<link linkend="EphyEmbed">EphyEmbed</link> *embed);</programlisting>
+<para>
+Moves <parameter>embed</parameter> one level up in its web page's directory hierarchy.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-embed-shistory-n-items"/>ephy_embed_shistory_n_items ()</title>
+<indexterm><primary>ephy_embed_shistory_n_items</primary></indexterm><programlisting><link linkend="int">int</link>         ephy_embed_shistory_n_items     (<link linkend="EphyEmbed">EphyEmbed</link> *embed);</programlisting>
+<para>
+Returns the number of items in <parameter>embed</parameter>'s history. In other words, returns the
+number of pages <parameter>embed</parameter> has visited.
+</para>
+<para>
+The number is upper-bound by Mozilla's browser.sessionhistory.max_entries
+preference.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the number of items in <parameter>embed</parameter>'s history
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-embed-shistory-get-nth"/>ephy_embed_shistory_get_nth ()</title>
+<indexterm><primary>ephy_embed_shistory_get_nth</primary></indexterm><programlisting><link linkend="void">void</link>        ephy_embed_shistory_get_nth     (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                             <link linkend="int">int</link> nth,
+                                             <link linkend="gboolean">gboolean</link> is_relative,
+                                             <link linkend="char">char</link> **url,
+                                             <link linkend="char">char</link> **title);</programlisting>
+<para>
+Fetches the <parameter>url</parameter> and <parameter>title</parameter> of the <parameter>nth</parameter> item in <parameter>embed</parameter>'s session history.
+If <parameter>is_relative</parameter> is <literal>TRUE</literal>, <parameter>nth</parameter> is an offset from the browser's current
+history position. For example, calling this function with <parameter>is_relative</parameter> <literal>TRUE</literal>
+and <parameter>nth</parameter> <literal>0</literal> will return the URL and title of the current page.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>nth</parameter>&nbsp;:</term>
+<listitem><simpara> index of the desired page in <parameter>embed</parameter>'s browser history
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>is_relative</parameter>&nbsp;:</term>
+<listitem><simpara> if <literal>TRUE</literal>, add <parameter>embed</parameter>'s current history position to <parameter>nth</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>url</parameter>&nbsp;:</term>
+<listitem><simpara> returned value of the history entry's URL
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>title</parameter>&nbsp;:</term>
+<listitem><simpara> returned value of the history entry's title
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-embed-shistory-get-pos"/>ephy_embed_shistory_get_pos ()</title>
+<indexterm><primary>ephy_embed_shistory_get_pos</primary></indexterm><programlisting><link linkend="int">int</link>         ephy_embed_shistory_get_pos     (<link linkend="EphyEmbed">EphyEmbed</link> *embed);</programlisting>
+<para>
+Returns <parameter>embed</parameter>'s current position in its history. If the user never uses the
+"Back" button, this number will be the same as the return value of
+<link linkend="ephy-embed-shistory-n-items"><function>ephy_embed_shistory_n_items()</function></link>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> <parameter>embed</parameter>'s current position in its history
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-embed-shistory-go-nth"/>ephy_embed_shistory_go_nth ()</title>
+<indexterm><primary>ephy_embed_shistory_go_nth</primary></indexterm><programlisting><link linkend="void">void</link>        ephy_embed_shistory_go_nth      (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                             <link linkend="int">int</link> nth);</programlisting>
+<para>
+Opens the webpage at location <parameter>nth</parameter> in <parameter>embed</parameter>'s history.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>nth</parameter>&nbsp;:</term>
+<listitem><simpara> desired history index
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-embed-get-security-level"/>ephy_embed_get_security_level ()</title>
+<indexterm><primary>ephy_embed_get_security_level</primary></indexterm><programlisting><link linkend="void">void</link>        ephy_embed_get_security_level   (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                             <link linkend="EphyEmbedSecurityLevel">EphyEmbedSecurityLevel</link> *level,
+                                             <link linkend="char">char</link> **description);</programlisting>
+<para>
+Fetches the <link linkend="EphyEmbedSecurityLevel"><type>EphyEmbedSecurityLevel</type></link> and a newly-allocated string description
+of the security state of <parameter>embed</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>level</parameter>&nbsp;:</term>
+<listitem><simpara> return value of security level
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>description</parameter>&nbsp;:</term>
+<listitem><simpara> return value of the description of the security level
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-embed-set-zoom"/>ephy_embed_set_zoom ()</title>
+<indexterm><primary>ephy_embed_set_zoom</primary></indexterm><programlisting><link linkend="void">void</link>        ephy_embed_set_zoom             (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                             <link linkend="float">float</link> zoom);</programlisting>
+<para>
+Sets the zoom level for a web page.
+</para>
+<para>
+Zoom is normally controlled by the Epiphany itself and remembered in
+Epiphany's history data. Be very careful not to break this behavior if using
+this function; better yet, don't use this function at all.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>zoom</parameter>&nbsp;:</term>
+<listitem><simpara> the new zoom level
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-embed-get-zoom"/>ephy_embed_get_zoom ()</title>
+<indexterm><primary>ephy_embed_get_zoom</primary></indexterm><programlisting><link linkend="float">float</link>       ephy_embed_get_zoom             (<link linkend="EphyEmbed">EphyEmbed</link> *embed);</programlisting>
+<para>
+Returns the zoom level of <parameter>embed</parameter>. A zoom of 1.0 corresponds to 100% (normal
+size).</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the zoom level of <parameter>embed</parameter>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-embed-find-set-properties"/>ephy_embed_find_set_properties ()</title>
+<indexterm><primary>ephy_embed_find_set_properties</primary></indexterm><programlisting><link linkend="void">void</link>        ephy_embed_find_set_properties  (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                             const <link linkend="char">char</link> *search_string,
+                                             <link linkend="gboolean">gboolean</link> case_sensitive,
+                                             <link linkend="gboolean">gboolean</link> wrap_around);</programlisting>
+<para>
+Sets the properties of <parameter>embed</parameter>'s "Find" dialog.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>search_string</parameter>&nbsp;:</term>
+<listitem><simpara> the desired search string
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>case_sensitive</parameter>&nbsp;:</term>
+<listitem><simpara> <literal>TRUE</literal> for "case sensitive" to be set
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>wrap_around</parameter>&nbsp;:</term>
+<listitem><simpara> <literal>TRUE</literal> for "wrap around" to be set
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-embed-find-next"/>ephy_embed_find_next ()</title>
+<indexterm><primary>ephy_embed_find_next</primary></indexterm><programlisting><link linkend="gboolean">gboolean</link>    ephy_embed_find_next            (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                             <link linkend="gboolean">gboolean</link> backwards);</programlisting>
+<para>
+Equivalent to pressing "Next" in <parameter>embed</parameter>'s Find dialog.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>backwards</parameter>&nbsp;:</term>
+<listitem><simpara> <literal>FALSE</literal> to search forwards in the document
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> <literal>TRUE</literal> if a next match was found
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-embed-set-encoding"/>ephy_embed_set_encoding ()</title>
+<indexterm><primary>ephy_embed_set_encoding</primary></indexterm><programlisting><link linkend="void">void</link>        ephy_embed_set_encoding         (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                             const <link linkend="char">char</link> *encoding);</programlisting>
+<para>
+Sets <parameter>embed</parameter>'s character encoding to <parameter>encoding</parameter>. These cryptic encoding
+strings are listed in <filename>embed/ephy-encodings.c</filename>.
+</para>
+<para>
+Pass an empty string (not NULL) in <parameter>encoding</parameter> to reset <parameter>embed</parameter> to use the
+document-specified encoding.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>encoding</parameter>&nbsp;:</term>
+<listitem><simpara> the desired encoding
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-embed-print"/>ephy_embed_print ()</title>
+<indexterm><primary>ephy_embed_print</primary></indexterm><programlisting><link linkend="void">void</link>        ephy_embed_print                (<link linkend="EphyEmbed">EphyEmbed</link> *embed);</programlisting>
+<para>
+Sends a document to the printer.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-embed-print-preview-n-pages"/>ephy_embed_print_preview_n_pages ()</title>
+<indexterm><primary>ephy_embed_print_preview_n_pages</primary></indexterm><programlisting><link linkend="int">int</link>         ephy_embed_print_preview_n_pages
+                                            (<link linkend="EphyEmbed">EphyEmbed</link> *embed);</programlisting>
+<para>
+Returns the number of pages which would appear in <parameter>embed</parameter>'s loaded document
+if it were to be printed.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the number of pages in <parameter>embed</parameter>'s loaded document
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-embed-print-preview-navigate"/>ephy_embed_print_preview_navigate ()</title>
+<indexterm><primary>ephy_embed_print_preview_navigate</primary></indexterm><programlisting><link linkend="void">void</link>        ephy_embed_print_preview_navigate
+                                            (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                             <link linkend="EphyEmbedPrintPreviewNavType">EphyEmbedPrintPreviewNavType</link> type,
+                                             <link linkend="int">int</link> page);</programlisting>
+<para>
+Navigates <parameter>embed</parameter>'s print preview.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>type</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyPrintPreviewNavType"><type>EphyPrintPreviewNavType</type></link> which determines where to navigate
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>page</parameter>&nbsp;:</term>
+<listitem><simpara> if <parameter>type</parameter> is <literal>EPHY_EMBED_PRINTPREVIEW_GOTO_PAGENUM</literal>, the desired page number
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-embed-activate"/>ephy_embed_activate ()</title>
+<indexterm><primary>ephy_embed_activate</primary></indexterm><programlisting><link linkend="void">void</link>        ephy_embed_activate             (<link linkend="EphyEmbed">EphyEmbed</link> *embed);</programlisting>
+<para>
+Gives focus to <parameter>embed</parameter> (i.e., Mozilla).</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="ephy-embed-has-modified-forms"/>ephy_embed_has_modified_forms ()</title>
+<indexterm><primary>ephy_embed_has_modified_forms</primary></indexterm><programlisting><link linkend="gboolean">gboolean</link>    ephy_embed_has_modified_forms   (<link linkend="EphyEmbed">EphyEmbed</link> *embed);</programlisting>
+<para>
+Returns <literal>TRUE</literal> if the user has modified &lt;input&gt; or &lt;textarea&gt;
+values in <parameter>embed</parameter>'s loaded document.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="EphyEmbed"><type>EphyEmbed</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> <literal>TRUE</literal> if <parameter>embed</parameter> has user-modified forms
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+<refsect1>
+<title>Signals</title>
+<refsect2><title><anchor id="EphyEmbed-ge-content-change"/>The &quot;ge-content-change&quot; signal</title>
+<programlisting><link linkend="void">void</link>        user_function                  (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                            <link linkend="gchar">gchar</link> *uri,
+                                            <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+The ::ge_content_change signal is emitted when a new page content
+is being loadedinto the browser. It's a good place to do view
+related changes, for example to restore the zoom level of a page
+or to set an user style sheet.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>uri</parameter>&nbsp;:</term>
+<listitem><simpara> URI of the new content
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara>user data set when the signal handler was connected.</simpara></listitem></varlistentry>
+</variablelist></refsect2><refsect2><title><anchor id="EphyEmbed-ge-context-menu"/>The &quot;ge-context-menu&quot; signal</title>
+<programlisting><link linkend="gboolean">gboolean</link>    user_function                  (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                            <link linkend="GObject">GObject</link> *event,
+                                            <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+The ::ge_context_menu signal is emitted when a context menu is to be
+displayed. This will usually happen when the user right-clicks on a part of
+<parameter>embed</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>event</parameter>&nbsp;:</term>
+<listitem><simpara> the <link linkend="EphyEmbedEvent"><type>EphyEmbedEvent</type></link> which triggered this signal
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara>user data set when the signal handler was connected.</simpara></listitem></varlistentry>
+</variablelist></refsect2><refsect2><title><anchor id="EphyEmbed-ge-document-type"/>The &quot;ge-document-type&quot; signal</title>
+<programlisting><link linkend="void">void</link>        user_function                  (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                            <link linkend="EphyEmbedDocumentType">EphyEmbedDocumentType</link> type,
+                                            <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+The ::ge-document-type signal is emitted when <parameter>embed</parameter> determines the type of its document.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>type</parameter>&nbsp;:</term>
+<listitem><simpara> the new document type
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara>user data set when the signal handler was connected.</simpara></listitem></varlistentry>
+</variablelist></refsect2><refsect2><title><anchor id="EphyEmbed-ge-dom-mouse-click"/>The &quot;ge-dom-mouse-click&quot; signal</title>
+<programlisting><link linkend="gboolean">gboolean</link>    user_function                  (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                            <link linkend="GObject">GObject</link> *event,
+                                            <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+The ::ge_dom_mouse_click signal is emitted when the user clicks in <parameter>embed</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>event</parameter>&nbsp;:</term>
+<listitem><simpara> the <link linkend="EphyEmbedEvent"><type>EphyEmbedEvent</type></link> which triggered this signal
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara>user data set when the signal handler was connected.</simpara></listitem></varlistentry>
+</variablelist></refsect2><refsect2><title><anchor id="EphyEmbed-ge-dom-mouse-down"/>The &quot;ge-dom-mouse-down&quot; signal</title>
+<programlisting><link linkend="gboolean">gboolean</link>    user_function                  (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                            <link linkend="GObject">GObject</link> *event,
+                                            <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+The ::ge_dom_mouse_down signal is emitted when the user depresses a mouse
+button.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>event</parameter>&nbsp;:</term>
+<listitem><simpara> the <link linkend="EphyEmbedEvent"><type>EphyEmbedEvent</type></link> which triggered this signal
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara>user data set when the signal handler was connected.</simpara></listitem></varlistentry>
+</variablelist></refsect2><refsect2><title><anchor id="EphyEmbed-ge-favicon"/>The &quot;ge-favicon&quot; signal</title>
+<programlisting><link linkend="void">void</link>        user_function                  (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                            <link linkend="gchar">gchar</link> *address,
+                                            <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+The ::ge_favicon signal is emitted when <parameter>embed</parameter> discovers that a favourite
+icon (favicon) is available for the site it is visiting.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>address</parameter>&nbsp;:</term>
+<listitem><simpara> the URL to <parameter>embed</parameter>'s web site's favicon
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara>user data set when the signal handler was connected.</simpara></listitem></varlistentry>
+</variablelist></refsect2><refsect2><title><anchor id="EphyEmbed-ge-location"/>The &quot;ge-location&quot; signal</title>
+<programlisting><link linkend="void">void</link>        user_function                  (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                            <link linkend="gchar">gchar</link> *address,
+                                            <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+The ::ge_location signal is emitted when <parameter>embed</parameter> begins to load a new web
+page. For example, if the user clicks on a link or enters an address or if
+the previous web page had JavaScript or a META REFRESH tag.
+</para>
+<para>
+The ::ge_location signal will be emitted even when <parameter>embed</parameter> is simply
+refreshing the same web page.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>address</parameter>&nbsp;:</term>
+<listitem><simpara> the new URL <parameter>embed</parameter> is visiting
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara>user data set when the signal handler was connected.</simpara></listitem></varlistentry>
+</variablelist></refsect2><refsect2><title><anchor id="EphyEmbed-ge-modal-alert"/>The &quot;ge-modal-alert&quot; signal</title>
+<programlisting><link linkend="gboolean">gboolean</link>    user_function                  (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                            <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+The ::ge-modal-alert signal is emitted when a DOM event will open a
+modal alert.
+</para>
+<para>
+Return <literal>TRUE</literal> to prevent the dialog from being opened.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara>user data set when the signal handler was connected.</simpara></listitem></varlistentry>
+</variablelist></refsect2><refsect2><title><anchor id="EphyEmbed-ge-modal-alert-closed"/>The &quot;ge-modal-alert-closed&quot; signal</title>
+<programlisting><link linkend="void">void</link>        user_function                  (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                            <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+The ::ge-modal-alert-closed signal is emitted when a modal alert put up by a
+DOM event was closed.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara>user data set when the signal handler was connected.</simpara></listitem></varlistentry>
+</variablelist></refsect2><refsect2><title><anchor id="EphyEmbed-ge-net-state"/>The &quot;ge-net-state&quot; signal</title>
+<programlisting><link linkend="void">void</link>        user_function                  (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                            <link linkend="gchar">gchar</link> *uri,
+                                            <link linkend="EphyEmbedNetState">EphyEmbedNetState</link> state,
+                                            <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+The ::ge_net_state signal is emitted when <parameter>embed</parameter>'s network negotiation state
+changes. For example, this will indicate when page loading is complete or
+cancelled.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>uri</parameter>&nbsp;:</term>
+<listitem><simpara> the URI <parameter>embed</parameter> is loading
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>state</parameter>&nbsp;:</term>
+<listitem><simpara> the <link linkend="EmbedState"><type>EmbedState</type></link> of <parameter>embed</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara>user data set when the signal handler was connected.</simpara></listitem></varlistentry>
+</variablelist></refsect2><refsect2><title><anchor id="EphyEmbed-ge-new-window"/>The &quot;ge-new-window&quot; signal</title>
+<programlisting><link linkend="void">void</link>        user_function                  (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                            <link linkend="GtkWidget">GtkWidget</link> *new_embed,
+                                            <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+The ::ge_new_window signal is emitted after a new window has been opened by
+the embed. For example, when a JavaScript popup window is opened.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>new_embed</parameter>&nbsp;:</term>
+<listitem><simpara> the newly opened <link linkend="EphyEmbed"><type>EphyEmbed</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara>user data set when the signal handler was connected.</simpara></listitem></varlistentry>
+</variablelist></refsect2><refsect2><title><anchor id="EphyEmbed-ge-popup-blocked"/>The &quot;ge-popup-blocked&quot; signal</title>
+<programlisting><link linkend="void">void</link>        user_function                  (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                            <link linkend="gchar">gchar</link> *address,
+                                            <link linkend="gchar">gchar</link> *features,
+                                            <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+The ::ge_popup_blocked signal is emitted when the viewed web page requests
+a popup window (with javascript:<link linkend="open"><function>open()</function></link>) but popup windows are not allowed.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>address</parameter>&nbsp;:</term>
+<listitem><simpara> The requested URL
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>features</parameter>&nbsp;:</term>
+<listitem><simpara> The requested features: for example, "height=400,width=200"
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara>user data set when the signal handler was connected.</simpara></listitem></varlistentry>
+</variablelist></refsect2><refsect2><title><anchor id="EphyEmbed-ge-security-change"/>The &quot;ge-security-change&quot; signal</title>
+<programlisting><link linkend="void">void</link>        user_function                  (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                            <link linkend="EphyEmbedSecurityLevel">EphyEmbedSecurityLevel</link> level,
+                                            <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+The ::ge_security_change signal is emitted when the security level of <parameter>embed</parameter>
+changes. For example, this will happen when the user browses from an
+insecure website to an SSL-secured one.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>level</parameter>&nbsp;:</term>
+<listitem><simpara> <parameter>embed</parameter>'s new <link linkend="EphyEmbedSecurityLevel"><type>EphyEmbedSecurityLevel</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara>user data set when the signal handler was connected.</simpara></listitem></varlistentry>
+</variablelist></refsect2><refsect2><title><anchor id="EphyEmbed-ge-zoom-change"/>The &quot;ge-zoom-change&quot; signal</title>
+<programlisting><link linkend="void">void</link>        user_function                  (<link linkend="EphyEmbed">EphyEmbed</link> *embed,
+                                            <link linkend="gfloat">gfloat</link> zoom,
+                                            <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+The ::ge_zoom_change signal is emitted when <parameter>embed</parameter>'s zoom changes. This can
+be manual (the user modified the zoom level) or automatic (<parameter>embed</parameter>'s zoom is
+automatically changed when browsing to a new site for which the user
+previously specified a zoom level).
+</para>
+<para>
+A <parameter>zoom</parameter> value of 1.0 indicates 100% (normal zoom).</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>embed</parameter>&nbsp;:</term>
+<listitem><simpara>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>zoom</parameter>&nbsp;:</term>
+<listitem><simpara> <parameter>embed</parameter>'s new zoom level
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara>user data set when the signal handler was connected.</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+</refsect1>
+
+
+<refsect1>
+<title>See Also</title>
+<para>
+Using <link linkend="EphyEmbed"><type>EphyEmbed</type></link> instead of <link linkend="MozillaEmbed"><type>MozillaEmbed</type></link> is good practice. However, using a
+<link linkend="MozillaEmbed"><type>MozillaEmbed</type></link> or even a <link linkend="GtkMozEmbed"><type>GtkMozEmbed</type></link> may be necessary in certain cases (this can
+be done by casting).
+</para>
+</refsect1>
+
+</refentry>

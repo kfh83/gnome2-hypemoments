@@ -1,0 +1,60 @@
+<section id="section-rngdoc">
+  <title>Documenting RELAX NG Schemes</title>
+  <variablelist>
+    <title>Parameters</title>
+    <varlistentry>
+      <term>
+        <link linkend="rngdoc.id">
+          <parameter>rngdoc.id</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The id of the top-level element in the output
+  </para>
+      </listitem>
+    </varlistentry>
+    <varlistentry>
+      <term>
+        <link linkend="rngdoc.toplevel_element">
+          <parameter>rngdoc.toplevel_element</parameter>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    The top-level element in the generated DocBook
+  </para>
+      </listitem>
+    </varlistentry>
+  </variablelist>
+  <refentry id="rngdoc.id">
+    <indexterm>
+      <primary>rngdoc.id</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>rngdoc.id</refname>
+      <refpurpose>
+    The id of the top-level element in the output
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Description</title>
+      <para>This parameter has no description</para>
+    </refsection>
+  </refentry>
+  <refentry id="rngdoc.toplevel_element">
+    <indexterm>
+      <primary>rngdoc.toplevel_element</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>rngdoc.toplevel_element</refname>
+      <refpurpose>
+    The top-level element in the generated DocBook
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Description</title>
+      <para>This parameter has no description</para>
+    </refsection>
+  </refentry>
+</section>

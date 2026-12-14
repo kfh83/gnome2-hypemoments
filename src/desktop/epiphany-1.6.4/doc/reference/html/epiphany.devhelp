@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<book xmlns="http://www.devhelp.net/book" title="Epiphany Reference Manual" link="index.html" author="" name="epiphany">
+  <chapters>
+    <sub name="Epiphany" link="ch01.html">
+      <sub name="EphyPermissionManager" link="epiphany-EphyPermissionManager.html"/>
+      <sub name="EphyWindow" link="EphyWindow.html"/>
+      <sub name="EphyTab" link="EphyTab.html"/>
+      <sub name="EphyEmbed" link="EphyEmbed.html"/>
+      <sub name="EphyCommandManager" link="EphyCommandManager.html"/>
+      <sub name="EphyEmbedSingle" link="epiphany-EphyEmbedSingle.html"/>
+      <sub name="EphyEmbedPersist" link="epiphany-EphyEmbedPersist.html"/>
+      <sub name="EphyEmbedFactory" link="epiphany-EphyEmbedFactory.html"/>
+      <sub name="EphyNodeDb" link="EphyNodeDb.html"/>
+      <sub name="EphyGlade" link="epiphany-EphyGlade.html"/>
+      <sub name="EphyExtensionsManager" link="epiphany-EphyExtensionsManager.html"/>
+    </sub>
+    <sub name="Incomplete" link="ch02.html">
+      <sub name="ephy-cookie-manager" link="epiphany-ephy-cookie-manager.html"/>
+      <sub name="ephy-password-manager" link="epiphany-ephy-password-manager.html"/>
+      <sub name="ephy-session" link="epiphany-ephy-session.html"/>
+      <sub name="ephy-shell" link="epiphany-ephy-shell.html"/>
+    </sub>
+  </chapters>
+  <functions>
+    <function name="EphyPermissionInfo" link="epiphany-EphyPermissionManager.html#EphyPermissionInfo"/>
+    <function name="enum EphyPermission" link="epiphany-EphyPermissionManager.html#EphyPermission"/>
+    <function name="ephy_permission_info_free ()" link="epiphany-EphyPermissionManager.html#ephy-permission-info-free"/>
+    <function name="ephy_permission_manager_add ()" link="epiphany-EphyPermissionManager.html#ephy-permission-manager-add"/>
+    <function name="ephy_permission_manager_remove ()" link="epiphany-EphyPermissionManager.html#ephy-permission-manager-remove"/>
+    <function name="ephy_permission_manager_clear ()" link="epiphany-EphyPermissionManager.html#ephy-permission-manager-clear"/>
+    <function name="ephy_permission_manager_test ()" link="epiphany-EphyPermissionManager.html#ephy-permission-manager-test"/>
+    <function name="ephy_permission_manager_list ()" link="epiphany-EphyPermissionManager.html#ephy-permission-manager-list"/>
+    <function name="EphyWindow" link="EphyWindow.html#EphyWindow-struct"/>
+    <function name="ephy_window_new ()" link="EphyWindow.html#ephy-window-new"/>
+    <function name="ephy_window_new_with_chrome ()" link="EphyWindow.html#ephy-window-new-with-chrome"/>
+    <function name="ephy_window_get_notebook ()" link="EphyWindow.html#ephy-window-get-notebook"/>
+    <function name="ephy_window_add_tab ()" link="EphyWindow.html#ephy-window-add-tab"/>
+    <function name="ephy_window_remove_tab ()" link="EphyWindow.html#ephy-window-remove-tab"/>
+    <function name="ephy_window_jump_to_tab ()" link="EphyWindow.html#ephy-window-jump-to-tab"/>
+    <function name="ephy_window_get_tabs ()" link="EphyWindow.html#ephy-window-get-tabs"/>
+    <function name="ephy_window_get_active_tab ()" link="EphyWindow.html#ephy-window-get-active-tab"/>
+    <function name="ephy_window_get_active_embed ()" link="EphyWindow.html#ephy-window-get-active-embed"/>
+    <function name="ephy_window_get_toolbar ()" link="EphyWindow.html#ephy-window-get-toolbar"/>
+    <function name="ephy_window_get_statusbar ()" link="EphyWindow.html#ephy-window-get-statusbar"/>
+    <function name="ephy_window_find ()" link="EphyWindow.html#ephy-window-find"/>
+    <function name="ephy_window_set_print_preview ()" link="EphyWindow.html#ephy-window-set-print-preview"/>
+    <function name="ephy_window_set_zoom ()" link="EphyWindow.html#ephy-window-set-zoom"/>
+    <function name="ephy_window_activate_location ()" link="EphyWindow.html#ephy-window-activate-location"/>
+    <function name="ephy_window_load_url ()" link="EphyWindow.html#ephy-window-load-url"/>
+    <function name="The &quot;active-tab&quot; property" link="EphyWindow.html#EphyWindow--active-tab"/>
+    <function name="The &quot;chrome&quot; property" link="EphyWindow.html#EphyWindow--chrome"/>
+    <function name="The &quot;print-preview-mode&quot; property" link="EphyWindow.html#EphyWindow--print-preview-mode"/>
+    <function name="EphyTab" link="EphyTab.html#EphyTab-struct"/>
+    <function name="ephy_tab_new ()" link="EphyTab.html#ephy-tab-new"/>
+    <function name="ephy_tab_get_embed ()" link="EphyTab.html#ephy-tab-get-embed"/>
+    <function name="ephy_tab_for_embed ()" link="EphyTab.html#ephy-tab-for-embed"/>
+    <function name="ephy_tab_get_icon_address ()" link="EphyTab.html#ephy-tab-get-icon-address"/>
+    <function name="ephy_tab_get_location ()" link="EphyTab.html#ephy-tab-get-location"/>
+    <function name="ephy_tab_get_security_level ()" link="EphyTab.html#ephy-tab-get-security-level"/>
+    <function name="ephy_tab_get_title ()" link="EphyTab.html#ephy-tab-get-title"/>
+    <function name="ephy_tab_get_zoom ()" link="EphyTab.html#ephy-tab-get-zoom"/>
+    <function name="ephy_tab_get_load_status ()" link="EphyTab.html#ephy-tab-get-load-status"/>
+    <function name="ephy_tab_get_load_percent ()" link="EphyTab.html#ephy-tab-get-load-percent"/>
+    <function name="ephy_tab_get_link_message ()" link="EphyTab.html#ephy-tab-get-link-message"/>
+    <function name="ephy_tab_get_status_message ()" link="EphyTab.html#ephy-tab-get-status-message"/>
+    <function name="The &quot;address&quot; property" link="EphyTab.html#EphyTab--address"/>
+    <function name="The &quot;document-type&quot; property" link="EphyTab.html#EphyTab--document-type"/>
+    <function name="The &quot;hidden-popup-count&quot; property" link="EphyTab.html#EphyTab--hidden-popup-count"/>
+    <function name="The &quot;icon&quot; property" link="EphyTab.html#EphyTab--icon"/>
+    <function name="The &quot;load-progress&quot; property" link="EphyTab.html#EphyTab--load-progress"/>
+    <function name="The &quot;load-status&quot; property" link="EphyTab.html#EphyTab--load-status"/>
+    <function name="The &quot;message&quot; property" link="EphyTab.html#EphyTab--message"/>
+    <function name="The &quot;navigation&quot; property" link="EphyTab.html#EphyTab--navigation"/>
+    <function name="The &quot;popups-allowed&quot; property" link="EphyTab.html#EphyTab--popups-allowed"/>
+    <function name="The &quot;security-level&quot; property" link="EphyTab.html#EphyTab--security-level"/>
+    <function name="The &quot;title&quot; property" link="EphyTab.html#EphyTab--title"/>
+    <function name="The &quot;visibility&quot; property" link="EphyTab.html#EphyTab--visibility"/>
+    <function name="The &quot;zoom&quot; property" link="EphyTab.html#EphyTab--zoom"/>
+    <function name="EphyEmbed" link="EphyEmbed.html#EphyEmbed-struct"/>
+    <function name="EphyEmbedIface" link="EphyEmbed.html#EphyEmbedIface"/>
+    <function name="enum EphyEmbedChrome" link="EphyEmbed.html#EphyEmbedChrome"/>
+    <function name="ephy_embed_load_url ()" link="EphyEmbed.html#ephy-embed-load-url"/>
+    <function name="ephy_embed_stop_load ()" link="EphyEmbed.html#ephy-embed-stop-load"/>
+    <function name="ephy_embed_reload ()" link="EphyEmbed.html#ephy-embed-reload"/>
+    <function name="ephy_embed_get_title ()" link="EphyEmbed.html#ephy-embed-get-title"/>
+    <function name="ephy_embed_get_location ()" link="EphyEmbed.html#ephy-embed-get-location"/>
+    <function name="ephy_embed_get_link_message ()" link="EphyEmbed.html#ephy-embed-get-link-message"/>
+    <function name="ephy_embed_get_js_status ()" link="EphyEmbed.html#ephy-embed-get-js-status"/>
+    <function name="ephy_embed_can_go_back ()" link="EphyEmbed.html#ephy-embed-can-go-back"/>
+    <function name="ephy_embed_can_go_forward ()" link="EphyEmbed.html#ephy-embed-can-go-forward"/>
+    <function name="ephy_embed_can_go_up ()" link="EphyEmbed.html#ephy-embed-can-go-up"/>
+    <function name="ephy_embed_get_go_up_list ()" link="EphyEmbed.html#ephy-embed-get-go-up-list"/>
+    <function name="ephy_embed_go_back ()" link="EphyEmbed.html#ephy-embed-go-back"/>
+    <function name="ephy_embed_go_forward ()" link="EphyEmbed.html#ephy-embed-go-forward"/>
+    <function name="ephy_embed_go_up ()" link="EphyEmbed.html#ephy-embed-go-up"/>
+    <function name="ephy_embed_shistory_n_items ()" link="EphyEmbed.html#ephy-embed-shistory-n-items"/>
+    <function name="ephy_embed_shistory_get_nth ()" link="EphyEmbed.html#ephy-embed-shistory-get-nth"/>
+    <function name="ephy_embed_shistory_get_pos ()" link="EphyEmbed.html#ephy-embed-shistory-get-pos"/>
+    <function name="ephy_embed_shistory_go_nth ()" link="EphyEmbed.html#ephy-embed-shistory-go-nth"/>
+    <function name="ephy_embed_get_security_level ()" link="EphyEmbed.html#ephy-embed-get-security-level"/>
+    <function name="ephy_embed_set_zoom ()" link="EphyEmbed.html#ephy-embed-set-zoom"/>
+    <function name="ephy_embed_get_zoom ()" link="EphyEmbed.html#ephy-embed-get-zoom"/>
+    <function name="ephy_embed_find_set_properties ()" link="EphyEmbed.html#ephy-embed-find-set-properties"/>
+    <function name="ephy_embed_find_next ()" link="EphyEmbed.html#ephy-embed-find-next"/>
+    <function name="ephy_embed_set_encoding ()" link="EphyEmbed.html#ephy-embed-set-encoding"/>
+    <function name="ephy_embed_print ()" link="EphyEmbed.html#ephy-embed-print"/>
+    <function name="ephy_embed_print_preview_n_pages ()" link="EphyEmbed.html#ephy-embed-print-preview-n-pages"/>
+    <function name="ephy_embed_print_preview_navigate ()" link="EphyEmbed.html#ephy-embed-print-preview-navigate"/>
+    <function name="ephy_embed_activate ()" link="EphyEmbed.html#ephy-embed-activate"/>
+    <function name="ephy_embed_has_modified_forms ()" link="EphyEmbed.html#ephy-embed-has-modified-forms"/>
+    <function name="The &quot;ge-content-change&quot; signal" link="EphyEmbed.html#EphyEmbed-ge-content-change"/>
+    <function name="The &quot;ge-context-menu&quot; signal" link="EphyEmbed.html#EphyEmbed-ge-context-menu"/>
+    <function name="The &quot;ge-document-type&quot; signal" link="EphyEmbed.html#EphyEmbed-ge-document-type"/>
+    <function name="The &quot;ge-dom-mouse-click&quot; signal" link="EphyEmbed.html#EphyEmbed-ge-dom-mouse-click"/>
+    <function name="The &quot;ge-dom-mouse-down&quot; signal" link="EphyEmbed.html#EphyEmbed-ge-dom-mouse-down"/>
+    <function name="The &quot;ge-favicon&quot; signal" link="EphyEmbed.html#EphyEmbed-ge-favicon"/>
+    <function name="The &quot;ge-location&quot; signal" link="EphyEmbed.html#EphyEmbed-ge-location"/>
+    <function name="The &quot;ge-modal-alert&quot; signal" link="EphyEmbed.html#EphyEmbed-ge-modal-alert"/>
+    <function name="The &quot;ge-modal-alert-closed&quot; signal" link="EphyEmbed.html#EphyEmbed-ge-modal-alert-closed"/>
+    <function name="The &quot;ge-net-state&quot; signal" link="EphyEmbed.html#EphyEmbed-ge-net-state"/>
+    <function name="The &quot;ge-new-window&quot; signal" link="EphyEmbed.html#EphyEmbed-ge-new-window"/>
+    <function name="The &quot;ge-popup-blocked&quot; signal" link="EphyEmbed.html#EphyEmbed-ge-popup-blocked"/>
+    <function name="The &quot;ge-security-change&quot; signal" link="EphyEmbed.html#EphyEmbed-ge-security-change"/>
+    <function name="The &quot;ge-zoom-change&quot; signal" link="EphyEmbed.html#EphyEmbed-ge-zoom-change"/>
+    <function name="EphyCommandManager" link="EphyCommandManager.html#EphyCommandManager-struct"/>
+    <function name="EphyCommandManagerIface" link="EphyCommandManager.html#EphyCommandManagerIface"/>
+    <function name="ephy_command_manager_do_command ()" link="EphyCommandManager.html#ephy-command-manager-do-command"/>
+    <function name="ephy_command_manager_can_do_command ()" link="EphyCommandManager.html#ephy-command-manager-can-do-command"/>
+    <function name="The &quot;command-changed&quot; signal" link="EphyCommandManager.html#EphyCommandManager-command-changed"/>
+    <function name="ephy_embed_single_clear_cache ()" link="epiphany-EphyEmbedSingle.html#ephy-embed-single-clear-cache"/>
+    <function name="ephy_embed_single_clear_auth_cache ()" link="epiphany-EphyEmbedSingle.html#ephy-embed-single-clear-auth-cache"/>
+    <function name="ephy_embed_single_set_offline_mode ()" link="epiphany-EphyEmbedSingle.html#ephy-embed-single-set-offline-mode"/>
+    <function name="ephy_embed_single_get_font_list ()" link="epiphany-EphyEmbedSingle.html#ephy-embed-single-get-font-list"/>
+    <function name="ephy_embed_single_open_window ()" link="epiphany-EphyEmbedSingle.html#ephy-embed-single-open-window"/>
+    <function name="ephy_embed_persist_set_dest ()" link="epiphany-EphyEmbedPersist.html#ephy-embed-persist-set-dest"/>
+    <function name="ephy_embed_persist_set_embed ()" link="epiphany-EphyEmbedPersist.html#ephy-embed-persist-set-embed"/>
+    <function name="ephy_embed_persist_set_fc_title ()" link="epiphany-EphyEmbedPersist.html#ephy-embed-persist-set-fc-title"/>
+    <function name="ephy_embed_persist_set_fc_parent ()" link="epiphany-EphyEmbedPersist.html#ephy-embed-persist-set-fc-parent"/>
+    <function name="ephy_embed_persist_set_flags ()" link="epiphany-EphyEmbedPersist.html#ephy-embed-persist-set-flags"/>
+    <function name="ephy_embed_persist_set_max_size ()" link="epiphany-EphyEmbedPersist.html#ephy-embed-persist-set-max-size"/>
+    <function name="ephy_embed_persist_set_persist_key ()" link="epiphany-EphyEmbedPersist.html#ephy-embed-persist-set-persist-key"/>
+    <function name="ephy_embed_persist_set_source ()" link="epiphany-EphyEmbedPersist.html#ephy-embed-persist-set-source"/>
+    <function name="ephy_embed_persist_get_dest ()" link="epiphany-EphyEmbedPersist.html#ephy-embed-persist-get-dest"/>
+    <function name="ephy_embed_persist_get_embed ()" link="epiphany-EphyEmbedPersist.html#ephy-embed-persist-get-embed"/>
+    <function name="ephy_embed_persist_get_fc_title ()" link="epiphany-EphyEmbedPersist.html#ephy-embed-persist-get-fc-title"/>
+    <function name="ephy_embed_persist_get_fc_parent ()" link="epiphany-EphyEmbedPersist.html#ephy-embed-persist-get-fc-parent"/>
+    <function name="ephy_embed_persist_get_flags ()" link="epiphany-EphyEmbedPersist.html#ephy-embed-persist-get-flags"/>
+    <function name="ephy_embed_persist_get_max_size ()" link="epiphany-EphyEmbedPersist.html#ephy-embed-persist-get-max-size"/>
+    <function name="ephy_embed_persist_get_persist_key ()" link="epiphany-EphyEmbedPersist.html#ephy-embed-persist-get-persist-key"/>
+    <function name="ephy_embed_persist_get_source ()" link="epiphany-EphyEmbedPersist.html#ephy-embed-persist-get-source"/>
+    <function name="ephy_embed_persist_save ()" link="epiphany-EphyEmbedPersist.html#ephy-embed-persist-save"/>
+    <function name="ephy_embed_persist_cancel ()" link="epiphany-EphyEmbedPersist.html#ephy-embed-persist-cancel"/>
+    <function name="ephy_embed_persist_to_string ()" link="epiphany-EphyEmbedPersist.html#ephy-embed-persist-to-string"/>
+    <function name="ephy_embed_factory_new_object ()" link="epiphany-EphyEmbedFactory.html#ephy-embed-factory-new-object"/>
+    <function name="EphyNodeDb" link="EphyNodeDb.html#EphyNodeDb-struct"/>
+    <function name="ephy_node_db_get_by_name ()" link="EphyNodeDb.html#ephy-node-db-get-by-name"/>
+    <function name="ephy_node_db_new ()" link="EphyNodeDb.html#ephy-node-db-new"/>
+    <function name="ephy_node_db_load_from_file ()" link="EphyNodeDb.html#ephy-node-db-load-from-file"/>
+    <function name="ephy_node_db_write_to_xml_safe ()" link="EphyNodeDb.html#ephy-node-db-write-to-xml-safe"/>
+    <function name="ephy_node_db_get_name ()" link="EphyNodeDb.html#ephy-node-db-get-name"/>
+    <function name="ephy_node_db_is_immutable ()" link="EphyNodeDb.html#ephy-node-db-is-immutable"/>
+    <function name="ephy_node_db_set_immutable ()" link="EphyNodeDb.html#ephy-node-db-set-immutable"/>
+    <function name="ephy_node_db_get_node_from_id ()" link="EphyNodeDb.html#ephy-node-db-get-node-from-id"/>
+    <function name="The &quot;immutable&quot; property" link="EphyNodeDb.html#EphyNodeDb--immutable"/>
+    <function name="The &quot;name&quot; property" link="EphyNodeDb.html#EphyNodeDb--name"/>
+    <function name="ephy_glade_widget_new ()" link="epiphany-EphyGlade.html#ephy-glade-widget-new"/>
+    <function name="ephy_extensions_manager_load ()" link="epiphany-EphyExtensionsManager.html#ephy-extensions-manager-load"/>
+    <function name="ephy_extensions_manager_unload ()" link="epiphany-EphyExtensionsManager.html#ephy-extensions-manager-unload"/>
+    <function name="EPHY_COOKIE_MANAGER_IFACE()" link="epiphany-ephy-cookie-manager.html#EPHY-COOKIE-MANAGER-IFACE--CAPS"/>
+    <function name="EPHY_IS_COOKIE_MANAGER_IFACE()" link="epiphany-ephy-cookie-manager.html#EPHY-IS-COOKIE-MANAGER-IFACE--CAPS"/>
+    <function name="EPHY_TYPE_COOKIE" link="epiphany-ephy-cookie-manager.html#EPHY-TYPE-COOKIE--CAPS"/>
+    <function name="ephy_cookie_new ()" link="epiphany-ephy-cookie-manager.html#ephy-cookie-new"/>
+    <function name="ephy_cookie_copy ()" link="epiphany-ephy-cookie-manager.html#ephy-cookie-copy"/>
+    <function name="ephy_cookie_free ()" link="epiphany-ephy-cookie-manager.html#ephy-cookie-free"/>
+    <function name="ephy_cookie_manager_get_type ()" link="epiphany-ephy-cookie-manager.html#ephy-cookie-manager-get-type"/>
+    <function name="ephy_cookie_manager_list_cookies ()" link="epiphany-ephy-cookie-manager.html#ephy-cookie-manager-list-cookies"/>
+    <function name="ephy_cookie_manager_remove_cookie ()" link="epiphany-ephy-cookie-manager.html#ephy-cookie-manager-remove-cookie"/>
+    <function name="ephy_cookie_manager_clear ()" link="epiphany-ephy-cookie-manager.html#ephy-cookie-manager-clear"/>
+    <function name="EPHY_PASSWORD_MANAGER_IFACE()" link="epiphany-ephy-password-manager.html#EPHY-PASSWORD-MANAGER-IFACE--CAPS"/>
+    <function name="EPHY_IS_PASSWORD_MANAGER_IFACE()" link="epiphany-ephy-password-manager.html#EPHY-IS-PASSWORD-MANAGER-IFACE--CAPS"/>
+    <function name="EPHY_TYPE_PASSWORD_INFO" link="epiphany-ephy-password-manager.html#EPHY-TYPE-PASSWORD-INFO--CAPS"/>
+    <function name="ephy_password_info_new ()" link="epiphany-ephy-password-manager.html#ephy-password-info-new"/>
+    <function name="ephy_password_info_copy ()" link="epiphany-ephy-password-manager.html#ephy-password-info-copy"/>
+    <function name="ephy_password_info_free ()" link="epiphany-ephy-password-manager.html#ephy-password-info-free"/>
+    <function name="ephy_password_manager_get_type ()" link="epiphany-ephy-password-manager.html#ephy-password-manager-get-type"/>
+    <function name="ephy_session_get_active_window ()" link="epiphany-ephy-session.html#ephy-session-get-active-window"/>
+    <function name="ephy_session_save ()" link="epiphany-ephy-session.html#ephy-session-save"/>
+    <function name="ephy_session_load ()" link="epiphany-ephy-session.html#ephy-session-load"/>
+    <function name="ephy_session_autoresume ()" link="epiphany-ephy-session.html#ephy-session-autoresume"/>
+    <function name="ephy_session_close ()" link="epiphany-ephy-session.html#ephy-session-close"/>
+    <function name="ephy_session_get_windows ()" link="epiphany-ephy-session.html#ephy-session-get-windows"/>
+    <function name="ephy_session_add_window ()" link="epiphany-ephy-session.html#ephy-session-add-window"/>
+    <function name="ephy_session_remove_window ()" link="epiphany-ephy-session.html#ephy-session-remove-window"/>
+    <function name="ephy_shell" link="epiphany-ephy-shell.html#ephy-shell"/>
+    <function name="EPHY_SHELL_ERROR" link="epiphany-ephy-shell.html#EPHY-SHELL-ERROR--CAPS"/>
+    <function name="enum EphyShellError" link="epiphany-ephy-shell.html#EphyShellError"/>
+    <function name="enum EphyShellStartupFlags" link="epiphany-ephy-shell.html#EphyShellStartupFlags"/>
+    <function name="enum EphyNewTabFlags" link="epiphany-ephy-shell.html#EphyNewTabFlags"/>
+    <function name="ephy_shell_error_quark ()" link="epiphany-ephy-shell.html#ephy-shell-error-quark"/>
+    <function name="ephy_shell_new ()" link="epiphany-ephy-shell.html#ephy-shell-new"/>
+    <function name="ephy_shell_startup ()" link="epiphany-ephy-shell.html#ephy-shell-startup"/>
+    <function name="ephy_shell_new_tab ()" link="epiphany-ephy-shell.html#ephy-shell-new-tab"/>
+    <function name="ephy_shell_get_session ()" link="epiphany-ephy-shell.html#ephy-shell-get-session"/>
+    <function name="ephy_shell_get_bookmarks ()" link="epiphany-ephy-shell.html#ephy-shell-get-bookmarks"/>
+    <function name="ephy_shell_get_toolbars_model ()" link="epiphany-ephy-shell.html#ephy-shell-get-toolbars-model"/>
+    <function name="ephy_shell_get_extensions_manager ()" link="epiphany-ephy-shell.html#ephy-shell-get-extensions-manager"/>
+    <function name="ephy_shell_get_bookmarks_editor ()" link="epiphany-ephy-shell.html#ephy-shell-get-bookmarks-editor"/>
+    <function name="ephy_shell_get_history_window ()" link="epiphany-ephy-shell.html#ephy-shell-get-history-window"/>
+    <function name="ephy_shell_get_pdm_dialog ()" link="epiphany-ephy-shell.html#ephy-shell-get-pdm-dialog"/>
+    <function name="ephy_shell_get_prefs_dialog ()" link="epiphany-ephy-shell.html#ephy-shell-get-prefs-dialog"/>
+    <function name="ephy_shell_get_print_setup_dialog ()" link="epiphany-ephy-shell.html#ephy-shell-get-print-setup-dialog"/>
+  </functions>
+</book>

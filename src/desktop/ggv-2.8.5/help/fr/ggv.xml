@@ -1,0 +1,653 @@
+<?xml version="1.0"?><!DOCTYPE article PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+"http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd" [
+  <!ENTITY legal SYSTEM "legal.xml">
+  <!ENTITY appversion "1.99.6">
+  <!ENTITY manrevision "2.2">
+  <!ENTITY date "August 2002">
+  <!ENTITY app "GGV">
+]>
+<!-- 
+      (Do not remove this comment block.)
+  Maintained by the GNOME Documentation Project
+  http://developer.gnome.org/projects/gdp
+  Template version: 2.0 beta
+  Template last modified Feb 12, 2002
+  
+-->
+<!-- =============Document Header ============================= -->
+<article id="index" lang="fr">
+<!-- please do not change the id; for translations, change lang to -->
+<!-- appropriate code -->
+  <articleinfo>
+    <title>Manuel GNOME Ghostview V&manrevision;</title>
+
+	 <copyright> 
+		<year>2003</year>
+		<holder>Sun Microsystems</holder> 
+	 </copyright>
+	 <copyright> 
+		<year>1999</year>
+		<holder>Tuomas Lukka</holder> 
+	 </copyright>
+	 <!-- translators: uncomment this:
+  	 <copyright>
+   		<year>2002</year>
+   		<holder>ME-THE-TRANSLATOR (Latin translation)</holder>
+  	 </copyright>
+   	 -->
+
+    <publisher> 
+      <publishername>Projet de documentation GNOME</publishername> 
+    </publisher> 
+
+   &legal;
+   <!-- This file  contains link to license for the documentation (GNU FDL), and 
+        other legal stuff such as "NO WARRANTY" statement. Please do not change 
+	any of this. -->
+
+	 <authorgroup>
+		<author> 
+		  <firstname>Sun</firstname>
+		  <surname>&Eacute;quipe de documentation GNOME</surname> 
+		  <affiliation> 
+			 <orgname>Sun Microsystems</orgname>
+			 <address> <email>gdocteam@sun.com</email> </address>
+		  </affiliation>
+		</author>
+		<author> 
+		  <firstname>Tuomas</firstname>
+		  <surname>Lukka</surname> 
+		  <affiliation> 
+			 <orgname>Projet de documentation GNOME</orgname>
+			 <address> <email>lukka@iki.fi</email> </address>
+		  </affiliation>
+		</author>
+		<author> 
+		  <firstname>Daniel M.</firstname>
+		  <surname>German</surname> 
+		  <affiliation> 
+			 <orgname>Projet de documentation GNOME</orgname>
+			 <address> <email>dmg@csg.uwaterloo.ca</email> </address>
+		  </affiliation>
+		</author> 
+<!-- This is appropriate place for other contributors: translators,
+      maintainers,  etc. Commented out by default.
+       <othercredit role="translator">
+	<firstname>Latin</firstname> 
+	<surname>Translator 1</surname> 
+	<affiliation> 
+	  <orgname>Latin Translation Team</orgname> 
+	  <address> <email>translator@gnome.org</email> </address> 
+	</affiliation>
+	<contrib>Latin translation</contrib>
+      </othercredit>
+-->
+    </authorgroup>
+
+    <revhistory>
+      <revision> 
+		<revnumber>Manuel GNOME Ghostview V&manrevision;</revnumber> 
+		<date>&date;</date> 
+		<revdescription> 
+	  		<para role="author">&Eacute;quipe de documentation Sun GNOME
+	    <email>gdocteam@sun.com</email>
+	  </para>
+	  		<para role="publisher">Projet de documentation GNOME</para>
+		</revdescription>
+      </revision>
+      <revision> 
+		<revnumber>Manuel GNOME Ghostview V2.1</revnumber> 
+		<date>Juillet 2002</date> 
+		<revdescription> 
+	  		<para role="author">&Eacute;quipe de documentation Sun GNOME
+	    <email>gdocteam@sun.com</email>
+	  </para>
+	  		<para role="publisher">Projet de documentation GNOME</para>
+		</revdescription>
+      </revision>
+      <revision> 
+		<revnumber>Manuel GNOME Ghostview V2.0</revnumber> 
+		<date>Mars 2002</date> 
+		<revdescription> 
+	  		<para role="author">&Eacute;quipe de documentation Sun GNOME
+	    <email>gdocteam@sun.com</email>
+	  </para>
+	  		<para role="publisher">Projet de documentation GNOME</para>
+		</revdescription>
+      </revision>
+      <revision> 
+		<revnumber>Documentation GGv</revnumber> 
+		<date>1999</date> 
+		<revdescription> 
+	  		<para role="author">Tuomas Lukka 
+	    	<email>lukka@iki.fi</email>
+	  		</para>
+	  		<para role="author">Daniel M. German 
+	    	<email>dmg@csg.uwaterloo.ca</email>
+	  		</para>	  
+	  		<para role="publisher">Projet de documentation GNOME</para>
+		</revdescription>
+      </revision>
+    </revhistory>
+
+    <releaseinfo>Le pr&eacute;sent manuel d&eacute;crit la version &appversion; de &app;.
+    </releaseinfo>
+    <legalnotice> 
+        <title>Votre avis</title>
+      <para>Pour signaler un probl&egrave;me ou faire une suggestion concernant l'application &app; ou le pr&eacute;sent manuel, proc&eacute;dez comme indiqu&eacute; &agrave; la <ulink url="ghelp:gnome-feedback" type="help">GNOME Feedback Page</ulink>. 
+      </para>
+<!-- Translators may also add here feedback address for translations -->
+    </legalnotice>
+  </articleinfo>
+
+  <indexterm> 
+    <primary>GGV</primary> 
+  </indexterm>
+  <indexterm> 
+    <primary>GNOME Ghostview</primary> 
+  </indexterm> 
+
+<!-- ============= Document Body ============================= -->
+<!-- ============= Introduction ============================== -->
+  <sect1 id="ggv-introduction"> 
+	 <title>Introduction</title>
+	 <para>L'application <application>GNOME Ghostview (GGV)</application> vous permet de visualiser des fichiers aux formats PostScript et PDF (Portable Document Format). Elle est bas&eacute;e sur <application>GNU GhostView</application>.
+		<application>&app;</application> ex&eacute;cute l'application <application>Ghostscript</application> en arri&egrave;re-plan. Celle-ci interpr&egrave;te les fichiers PostScript et PDF.
+		<application>&app;</application> fournit &agrave; l'utilisateur une interface utilisateur simple pour afficher les fichiers PostScript ou PDF ou les envoyer &agrave; une imprimante.
+		</para>
+  </sect1>
+<!-- =========== Getting Started ============================== -->
+  <sect1 id="ggv-getting-started"> 
+     <title>D&eacute;marrage</title>
+
+	 <sect2 id="ggv-to-start"> 
+		<title>D&eacute;marrage de &app;</title>
+		
+		<para>Vous pouvez d&eacute;marrer <application>&app;</application> en recourant &agrave; l'une des m&eacute;thodes suivantes :</para>
+		
+		<variablelist>
+			<varlistentry>
+			<term>Menu <guimenu>Applications</guimenu></term>
+			<listitem>
+			<para>S&eacute;lectionnez <menuchoice> <guisubmenu>Graphiques</guisubmenu>		<guimenuitem>GGV PostScript Viewer</guimenuitem>
+</menuchoice>. </para>
+			</listitem>
+			</varlistentry>
+			<varlistentry>
+			<term>Ligne de commande</term>
+			<listitem>
+			<para>Saisissez <command>ggv</command>, puis appuyez sur <keycap>Entr&eacute;e</keycap>.</para>
+			<para>Vous pouvez utiliser les options de la ligne de commande pour modifier la mani&egrave;re dont vous ex&eacute;cutez  	<application>&app;</application>. Pour consulter les options disponibles, entrez <command>ggv --help</command>, puis appuyez sur <keycap>Entr&eacute;e</keycap>.</para>
+			</listitem>
+			</varlistentry>
+	</variablelist>
+
+	</sect2>
+	
+	<sect2 id="ggv-when-you-start">
+	
+		<title>Lancement de &app;</title>
+	<para>Lorsque vous lancez <application>&app;</application>, la fen&ecirc;tre suivante s'affiche.</para>
+	<!-- ==== Figure ==== -->
+		<figure id="ggv_window"> 
+		  <title>Fen&ecirc;tre &app;</title>
+		  <screenshot>
+			 <mediaobject>
+				<imageobject><imagedata fileref="figures/ggv_window.png" format="PNG"/>
+					 </imageobject>
+				<textobject><phrase>Affiche la fen&ecirc;tre principale GNOME Ghostview.</phrase>
+				</textobject></mediaobject>
+		  </screenshot>
+		</figure>
+	<!-- ==== End of Figure ==== -->
+	
+	<para>La fen&ecirc;tre <application>&app;</application> contient les &eacute;l&eacute;ments suivants : </para>
+		<itemizedlist>
+		  <listitem><para>Barre de menus</para>
+			 <para>Les menus de la barre de menus contiennent toutes les commandes n&eacute;cessaires pour manipuler des fichiers dans <application>&app;</application>. S&eacute;lectionnez <menuchoice> <guimenu>Param&egrave;tres</guimenu> <guimenuitem>Afficher les menus</guimenuitem> </menuchoice>pour d&eacute;s&eacute;lectionner cette option et masquer la barre de menus.</para>
+		  </listitem>
+		  <listitem><para>Barre d'outils</para>
+			 <para>La barre d'outils contient un sous-ensemble des commandes accessibles depuis la barre de menus. S&eacute;lectionnez <menuchoice> <guimenu>Param&egrave;tres</guimenu> <guimenuitem>Afficher la barre d'outils</guimenuitem> </menuchoice>
+pour d&eacute;s&eacute;lectionner cette option et masquer la barre d'outils.</para>
+		  </listitem>
+		  <listitem><para>Barre lat&eacute;rale</para>
+			 <para>La barre lat&eacute;rale contient les &eacute;l&eacute;ments suivants :</para>
+			 <itemizedlist mark="dash">
+				<listitem><para>Zone de s&eacute;lection num&eacute;rique Zoom :vous permet d'agrandir ou de r&eacute;duire le contenu du volet d'affichage.</para>
+				</listitem>
+				<listitem><para>Boutons bascule :vous permettent de marquer les pages pour que vous puissiez y ex&eacute;cuter une op&eacute;ration. Les boutons bacule suivants sont disponibles : </para>
+					 <itemizedlist mark="none">
+						<listitem><para>Toutes les pages</para>
+						</listitem>
+						<listitem><para>Pages impaires</para>
+						</listitem>
+						<listitem><para>Pages paires</para>
+						</listitem>
+						<listitem><para>Annuler toutes les marques</para>
+						</listitem>
+					 </itemizedlist>
+					 <para>Reportez-vous aux <xref linkend="ggv-mark-pages"/> pour plus d'informations concernant les boutons bascule.</para>
+				</listitem>
+			 </itemizedlist>
+			 <para>S&eacute;lectionnez <menuchoice> <guimenu>Param&egrave;tres</guimenu> <guimenuitem>Afficher la barre lat&eacute;rale</guimenuitem> </menuchoice>
+pour d&eacute;s&eacute;lectionner cette option et masquer la barre lat&eacute;rale.</para>
+		  </listitem>
+		  <listitem><para>Volet d'affichage</para>
+			 <para>Le volet d'affichage contient le fichier PostScript ou PDF.
+				Cliquez avec le bouton droit dans le volet d'affichage pour ouvrir un menu contextuel.</para>
+		  </listitem>
+		  <listitem><para>Barre d'&eacute;tat</para>
+			 <para>La barre d'&eacute;tat affiche des informations concernant l'activit&eacute; de l'application courante et des informations contextuelles concernant les &eacute;l&eacute;ments de menu.</para>
+		  </listitem>
+		</itemizedlist>
+	 </sect2>
+
+  </sect1>
+
+<!-- ================ Usage ================================ -->
+  <sect1 id="ggv-usage"> 
+	 <title>Utilisation</title>
+
+	 <sect2 id="ggv-open-file"> 
+		<title>Ouverture d'un fichier</title>
+		<para>Pour ouvrir un fichier, s&eacute;lectionnez
+		  <menuchoice> <guimenu>Fichier</guimenu> <guimenuitem>Ouvrir</guimenuitem>
+			 </menuchoice>
+		  afin d'afficher la bo&icirc;te de dialogue <guilabel>Ouvrir un fichier</guilabel>. S&eacute;lectionnez le fichier &agrave; ouvrir, puis cliquez sur <guibutton>OK</guibutton>. </para>
+		<para>Vous pouvez &eacute;galement faire glisser des fichiers d'une autre application, par exemple d'un gestionnaire de fichiers, dans la  fen&ecirc;tre <application>&app;</application>. L'application affiche les fichiers dans de nouvelles fen&ecirc;tres <application>&app;</application>.</para>
+	 </sect2>
+	 
+	 <sect2 id="ggv-view-file"> 
+		<title>Consultation d'un fichier</title>
+		<para>Les options suivantes vous permettent de consulter un fichier :</para>
+		<itemizedlist>
+		  <listitem><para>Pour afficher la page suivante, s&eacute;lectionnez <menuchoice>			<guimenu>Afficher</guimenu>		<guimenuitem>Page suivante</guimenuitem> 
+</menuchoice>.</para>
+		  </listitem>
+		  <listitem><para>Pour afficher la page pr&eacute;c&eacute;dente, s&eacute;lectionnez <menuchoice>			<guimenu>Afficher</guimenu>		<guimenuitem>Page pr&eacute;cedente</guimenuitem> 
+</menuchoice>.</para>
+		  </listitem>
+		  <listitem><para>Pour afficher la premi&egrave;re page du fichier, s&eacute;lectionnez <menuchoice>			<guimenu>Afficher</guimenu>			<guimenuitem>Premi&egrave;re page</guimenuitem> 
+</menuchoice>.</para>
+		  </listitem>
+		  <listitem><para>Pour afficher la derni&egrave;re page du fichier, s&eacute;lectionnez <menuchoice>			<guimenu>Afficher</guimenu>			<guimenuitem>Derni&egrave;re page</guimenuitem> 
+</menuchoice>.</para>
+		  </listitem>
+		  <listitem><para>Si la taille d'une page est sup&eacute;rieure &agrave; celle du volet d'affichage, utilisez les barres de d&eacute;filement pour faire d&eacute;filer la page courante. Vous pouvez &eacute;galement utiliser les touches fl&egrave;ches du clavier pour la faire d&eacute;filer. Pour afficher la page enti&egrave;re, s&eacute;lectionnez <menuchoice>			<guimenu>Afficher</guimenu> 
+<guisubmenu>Zoom</guisubmenu>	<guimenuitem>Ajuster &eacute; la fen&ecirc;tre</guimenuitem> 
+</menuchoice>.</para>
+		  </listitem>
+		  <listitem><para>Pour agrandir ou r&eacute;duire le contenu affich&eacute; dans le volet d'affichage, s&eacute;lectionnez			<menuchoice> 
+<guimenu>Afficher</guimenu>	<guisubmenu>Zoom</guisubmenu> 
+</menuchoice>, puis s&eacute;lectionnez le niveau d'agrandissement appropri&eacute;. </para>
+		  </listitem>
+		</itemizedlist>
+		<para>Pour recharger un fichier et mettre &agrave; jour l'affichage du volet, s&eacute;lectionnez		  
+		  <menuchoice> 
+		  <guimenu>Fichier</guimenu> 
+		  <guimenuitem>Actualiser</guimenuitem>
+		  </menuchoice>.</para>
+	 </sect2>
+	 
+	 <sect2 id="ggv-change-orientation"> 
+		<title>Modification de l'orientation d'un fichier</title>
+		<para>Pour modifier l'orientation d'un fichier, s&eacute;lectionnez
+		  <menuchoice> 
+		  <guimenu>Afficher</guimenu>
+		  <guisubmenu>Orientation</guisubmenu> 
+		  </menuchoice>, puis s&eacute;lectionnez l'option d'orientation souhait&eacute;e.</para>
+		   
+		<note>
+		<para>Si l'orientation du fichier est d&eacute;finie dans les propri&eacute;t&eacute;s du fichier, vous devez s&eacute;lectionner
+		  <menuchoice> 
+		  <guimenu>Afficher</guimenu>
+		  <guisubmenu>Orientation</guisubmenu> 
+		  <guimenuitem>Ignorer l'orientation</guimenuitem> 
+		  </menuchoice>
+		  avant de pouvoir la modifier.</para>
+		</note>
+		<para>Les options d'orientation sont les suivantes :</para>
+		<itemizedlist>
+		  <listitem><para><guimenuitem>Portrait</guimenuitem> ;</para>
+		  </listitem>
+		  <listitem><para><guimenuitem>Paysage</guimenuitem> ;</para>
+		  </listitem>
+		  <listitem><para><guimenuitem>Retourn&eacute;</guimenuitem> ;</para>
+		  </listitem>
+		  <listitem><para><guimenuitem>Panoramique</guimenuitem>.</para>
+		  </listitem>
+		</itemizedlist>
+		
+	 </sect2>
+	 
+	 <sect2 id="ggv-change-pagesize"> 
+		<title>Modification du format des pages du fichier</title>
+		<para>Le format des pages du fichier d&eacute;termine la hauteur et la largeur de chaque page du fichier. Pour modifier le format des pages, s&eacute;lectionnez
+		  <menuchoice> 
+		  <guimenu>Afficher</guimenu> 
+		  <guisubmenu>Format</guisubmenu> 
+		  </menuchoice>, puis s&eacute;lectionnez l'option souhait&eacute;e dans la liste des formats disponibles. </para>
+		<note>
+		<para>Si le format de page est d&eacute;fini dans les propri&eacute;t&eacute;s du fichier, vous devez s&eacute;lectionner 
+		<menuchoice> 
+		<guimenu>Afficher</guimenu> 
+		<guisubmenu>Format</guisubmenu> 
+		<guimenuitem>Ignorer le format</guimenuitem>
+		</menuchoice> avant de pouvoir le modifier.</para>
+		</note>
+	 </sect2>
+	 
+	 <sect2 id="ggv-mark-pages"> 
+		<title>Marquage des pages</title>
+		<para>Vous pouvez marquer les pages d'un fichier pour les raisons suivantes :</para>
+		<itemizedlist>
+		  <listitem><para>pour n'imprimer que les pages marqu&eacute;es ;</para>
+		  </listitem>
+		  <listitem><para>pour n'enregistrer que les pages marqu&eacute;es dans un nouveau fichier.</para>
+		  </listitem>
+		</itemizedlist>
+		
+		<para>Pour marquer ou des pages ou annuler les marques, proc&eacute;dez comme suit : </para>
+		
+		<informaltable>
+		<tgroup cols="2">
+		<colspec colname="col1"/>
+		<colspec colname="col2"/>
+		<thead>
+		<row valign="top">
+			<entry colname="col1"><para>Action</para></entry>
+			<entry colname="col2"><para>Bouton</para></entry>
+		</row>
+		</thead>
+		<tbody>
+		<row valign="top">
+			<entry colname="col1"><para>Marquer toutes les pages du fichier</para></entry>
+			<entry colname="col2" align="center"><para>
+			<inlinemediaobject>
+			<imageobject><imagedata fileref="figures/toggle_all_button.png" format="PNG"/>
+			</imageobject>
+			<textobject>
+			<phrase>Affiche le bouton Toutes les pages. </phrase>
+			</textobject>
+		  	</inlinemediaobject>
+		  	</para></entry>
+		</row>
+		<row valign="top">
+			<entry colname="col1"><para>Marquer toutes les pages impaires du fichier.</para></entry>
+			<entry colname="col2" align="center"><para>
+			<inlinemediaobject>
+			<imageobject><imagedata fileref="figures/toggle_odd_button.png" format="PNG"/>
+			</imageobject>
+			<textobject>
+			<phrase>Affiche le bouton Pages impaires. </phrase>
+			</textobject>
+		  	</inlinemediaobject>
+		  	</para></entry>
+		</row>
+		<row valign="top">
+			<entry colname="col1"><para>Marquer toutes les pages paires du fichier.</para></entry>
+			<entry colname="col2" align="center"><para>
+			<inlinemediaobject>
+			<imageobject><imagedata fileref="figures/toggle_even_button.png" format="PNG"/>
+			</imageobject>
+			<textobject>
+			<phrase>Affiche le bouton Pages paires. </phrase>
+			</textobject>
+		  	</inlinemediaobject>
+		  	</para></entry>
+		</row>
+		<row valign="top">
+			<entry colname="col1"><para>Annuler les marques sur les pages d'un fichier.</para></entry>
+			<entry colname="col2" align="center"><para>
+			<inlinemediaobject>
+			<imageobject><imagedata fileref="figures/unmark_all_button.png" format="PNG"/>
+			</imageobject>
+			<textobject>
+			<phrase>Affiche le bouton Annuler toutes les marques. </phrase>
+			</textobject>
+		  	</inlinemediaobject>
+		  	</para></entry>
+		</row>
+		</tbody>
+		</tgroup>
+		</informaltable>
+				
+		<para>Pour enregistrer les pages marqu&eacute;es dans un nouveau fichier, s&eacute;lectionnez
+		  <menuchoice> <guimenu>Fichier</guimenu> <guimenuitem>Enregistrer les pages marqu&eacute;es</guimenuitem> </menuchoice>. La bo&icirc;te de dialogue <guilabel>Enregistrer les pages marqu&eacute;es</guilabel> s'affiche. Nommez le nouveau fichier, puis cliquez sur <guibutton>OK</guibutton>. L'application enregistre les pages dans le nouveau fichier, tout en conservant leur num&eacute;rotation originale.</para>
+	 </sect2>
+	 
+	 <sect2 id="ggv-print-file"> 
+		<title>Impression d'un fichier</title>
+		<para>Pour imprimer un fichier sur l'imprimante par d&eacute;faut du syst&egrave;me, s&eacute;lectionnez <menuchoice> 
+		  <guimenu>Fichier</guimenu> 
+		  <guimenuitem>Imprimer le document</guimenuitem>
+		  </menuchoice>. Pour n'imprimer que les pages marqu&eacute;es, s&eacute;lectionnez
+		  <menuchoice> <guimenu>Fichier</guimenu> <guimenuitem>Imprimer les pages marqu&eacute;es</guimenuitem> </menuchoice>. </para>
+	 </sect2>
+	 
+	 <sect2 id="ggv-close-file"> 
+		<title>Fermeture d'un fichier</title>
+		<para>Pour fermer un fichier, s&eacute;lectionnez
+		  <menuchoice> <guimenu>Fichier</guimenu> <guimenuitem>Fermer</guimenuitem>
+			 </menuchoice>. Si vous fermez le dernier fichier ouvert, l'application se ferme.
+		  </para>
+	 </sect2>
+  </sect1>
+
+  <!-- ============= Customization ============================= -->
+  <sect1 id="ggv-settings"> 
+	 <title>Pr&eacute;f&eacute;rences</title>
+	 <para>Pour configurer <application>&app;</application>, s&eacute;lectionnez
+		<menuchoice> 
+		<guimenu>&Eacute;dition</guimenu>
+		<guimenuitem>Pr&eacute;f&eacute;rences GGV</guimenuitem> 
+		</menuchoice>. La bo&icirc;te de dialogue <guilabel>Pr&eacute;f&eacute;rences GGV</guilabel> contient les onglets suivants :</para>
+	 <itemizedlist>
+		<listitem><para><link linkend="ggv-prefs-document"><guilabel>Document</guilabel></link></para>
+		</listitem>
+		<listitem><para><link linkend="ggv-prefs-layout"><guilabel>Agencement</guilabel></link></para>
+		</listitem>
+		<listitem><para><link linkend="ggv-prefs-ghostscript"><guilabel>Ghostscript</guilabel></link></para>
+		</listitem>
+		<listitem><para><link linkend="ggv-prefs-printing"><guilabel>Impression</guilabel></link></para>
+		</listitem>
+	 </itemizedlist>
+	 
+	 <sect2 id="ggv-prefs-document"> 
+		<title>Document</title>
+		<variablelist>
+		  <varlistentry> <term><guilabel>Zoom par d&eacute;faut</guilabel> </term> 
+			 <listitem>
+				<para>Cette zone de liste d&eacute;roulante permet de sp&eacute;cifier le niveau de zoom par d&eacute;faut pour la visualisation des fichiers. </para>
+				<para>Par d&eacute;faut : <guilabel>1:1</guilabel>.</para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry> <term><guilabel>Unit&eacute;s des coordonn&eacute;es</guilabel> </term> 
+			 <listitem>
+				<para>Lorsque vous d&eacute;placez le pointeur de la souris dans un document ouvert, <application>&app;</application> affiche sa position dans la barre lat&eacute;rale. La zone de liste d&eacute;roulante permet de sp&eacute;cifier l'unit&eacute; de mesure dans laquelle doit &ecirc;tre indiqu&eacute;e la position du pointeur. </para>
+				<para>Par d&eacute;faut : <guilabel>pouce</guilabel>.</para>
+			 </listitem>
+		  </varlistentry>
+
+		  <varlistentry> <term><guilabel>Format de page de substitution</guilabel> </term> 
+			 <listitem>
+				<para>Cette zone de liste d&eacute;roulante permet de sp&eacute;cifier le format de papier &agrave; utiliser si aucun format n'est d&eacute;fini dans les propri&eacute;t&eacute;s du fichier. </para>
+				<para>Par d&eacute;faut : <guilabel>Lettre</guilabel>.</para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry> <term><guilabel>Ignorer le format du document</guilabel> </term> 
+			 <listitem>
+				<para>Cette option permet d'utiliser le format de papier sp&eacute;cifi&eacute; dans la zone de liste d&eacute;roulante <guilabel>Format de page de substitution</guilabel> ind&eacute;pendamment du format de papier d&eacute;fini dans le fichier. </para>
+				<para>Par d&eacute;faut :d&eacute;s&eacute;lectionn&eacute;e.</para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry> <term><guilabel>Utiliser l'orientation du support</guilabel>
+			 </term> 
+			 <listitem>
+				<para>Cette zone de liste d&eacute;roulante permet de sp&eacute;cifier l'orientation d'un fichier si celle-ci n'est pas d&eacute;finie dans les propri&eacute;t&eacute;s. </para>
+				<para>Par d&eacute;faut : <guilabel>Portrait</guilabel>.</para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry> <term><guilabel>Ignorer l'orientation du document</guilabel>
+			 </term> 
+			 <listitem>
+				<para>Cette option permet d'utiliser l'orientation sp&eacute;cifi&eacute;e dans la zone de liste d&eacute;roulante <guilabel>Utiliser l'orientation du support</guilabel> ind&eacute;pendamment de l'orientation d&eacute;finie dans le fichier. 
+				  </para>
+				<para>Par d&eacute;faut :d&eacute;s&eacute;lectionn&eacute;e.</para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry> <term><guilabel>Anti-cr&eacute;nelage</guilabel> </term> 
+			 <listitem>
+				<para>Cette option permet d'utiliser la fonction d'anti-cr&eacute;nelage lorsque vous affichez le fichier
+				Cette fonction permet une meilleure qualit&eacute; d'affichage. </para>
+				<para>Par d&eacute;faut : s&eacute;lectionn&eacute;e.</para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry> <term><guilabel>Respecter les commentaires EOF</guilabel> </term> 
+			 <listitem>
+				<para>Cette option permet d'indiquer &agrave; l'application de reconna&icirc;tre les commentaires de fin de fichier. </para>
+				<para>Par d&eacute;faut : s&eacute;lectionn&eacute;e.</para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry> <term><guilabel>Observer fichier</guilabel> </term> 
+			 <listitem>
+				<para>Cette option permet de contr&ocirc;ler le contenu du fichier que vous visualisez et l'actualiser en cas de modifications. </para>
+				<para>Par d&eacute;faut :d&eacute;s&eacute;lectionn&eacute;e.</para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry> <term><guilabel>Encadrer la derni&egrave;re partie visible lors du d&eacute;filement</guilabel> </term> 
+			 <listitem>
+				<para>Cette option permet d'encadrer la derni&egrave;re section du document affich&eacute; par <application>&app;</application> lorsque vous faites d&eacute;filer dans le document. </para>
+				<para>Par d&eacute;faut : s&eacute;lectionn&eacute;e.</para>
+			 </listitem>
+		  </varlistentry>
+		</variablelist>
+	 </sect2>
+	 
+	 <sect2 id="ggv-prefs-layout"> 
+		<title>Disposition</title>
+		<variablelist>
+		  <varlistentry> <term><guilabel>Afficher le menu lat&eacute;ral par d&eacute;faut</guilabel>
+			 </term> 
+			 <listitem>
+				<para>Cette option permet d'afficher le panneau lat&eacute;ral par d&eacute;faut lorsque vous lancez l'application. </para>
+				<para>Par d&eacute;faut : s&eacute;lectionn&eacute;e.</para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry> <term><guilabel>Mettre le menu lat&eacute;ral dans Nautilus</guilabel>
+			 </term> 
+			 <listitem>
+				<para>Des informations relatives &agrave; cette option seront fournies dans la prochaine version du manuel.</para>
+				<para>Par d&eacute;faut :d&eacute;s&eacute;lectionn&eacute;e.</para>
+			 </listitem>
+		  </varlistentry>
+
+		  <varlistentry> <term><guilabel>Afficher la barre de menus par d&eacute;faut</guilabel>
+			 </term> 
+			 <listitem>
+				<para>Cette option permet d'afficher la barre de menus par d&eacute;faut lorsque vous lancez l'application. </para>
+				<para>Par d&eacute;faut : s&eacute;lectionn&eacute;e.</para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry> <term><guilabel>Afficher la barre d'outils par d&eacute;faut</guilabel>
+			 </term> 
+			 <listitem>
+				<para>Cette option permet d'afficher la barre d'outils par d&eacute;faut lorsque vous lancez l'application. </para>
+				<para>Par d&eacute;faut : s&eacute;lectionn&eacute;e.</para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry> <term><guilabel>Style de la barre d'outils</guilabel>
+			 </term> 
+			 <listitem>
+				<para>Les options suivantes permettent de d&eacute;terminer le style de la barre d'outils de <application>&app;</application> :</para>
+				<itemizedlist>
+				<listitem>
+				<para><guilabel>Utiliser les valeurs par d&eacute;faut de GNOME</guilabel> ;</para>
+				</listitem>
+				<listitem>
+				<para><guilabel>Afficher des ic&ocirc;nes et du texte</guilabel> ;</para>
+				</listitem>
+				<listitem>
+				<para><guilabel>Afficher uniquement des ic&ocirc;nes</guilabel> ;</para>
+				</listitem>
+				<listitem>
+				<para><guilabel>Afficher uniquement du texte</guilabel>.</para>
+				</listitem>
+				</itemizedlist>
+				<para>Par d&eacute;faut : <guilabel>Utiliser les valeurs par d&eacute;faut de GNOME</guilabel></para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry> <term><guilabel>Afficher la barre d'&eacute;tat par d&eacute;faut</guilabel> </term> 
+			 <listitem>
+				<para>Cette option permet d'afficher la barre d'&eacute;tat par d&eacute;faut lorsque vous lancez l'application. </para>
+				<para>Par d&eacute;faut : s&eacute;lectionn&eacute;e.</para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry> <term><guilabel>Sauvegarder la g&eacute;om&eacute;trie</guilabel> </term> 
+			 <listitem>
+				<para>Cette option permet d'enregistrer la g&eacute;om&eacute;trie de la fen&ecirc;tre <application>&app;</application> et de la bo&icirc;te de dialogue<guilabel>Ouvrir un fichier</guilabel> lorsque vous quittez l'application. Lorsque vous relancez l'application, <application>&app;</application> affiche la fen&ecirc;tre en appliquant les param&egrave;tres de g&eacute;om&eacute;trie enregistr&eacute;s. </para>
+				<para>Par d&eacute;faut :d&eacute;s&eacute;lectionn&eacute;e.</para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry> <term><guilabel>Retourner en d&eacute;but de page lorsque le clavier est utilis&eacute;</guilabel> </term> 
+			 <listitem>
+				<para>Cette option permet d'afficher le coin sup&eacute;rieur gauche de la page suivante ou pr&eacute;c&eacute;dente lorsque vous utilisez les touches <keycap>Page haut</keycap> et <keycap>Page bas</keycap> du clavier pour naviguer dans un fichier. Pour activer une modification apport&eacute;e &agrave; ce param&egrave;tre, vous devez relancer l'application. </para>
+				<para>Par d&eacute;faut : s&eacute;lectionn&eacute;e.</para>
+			 </listitem>
+		  </varlistentry>
+		</variablelist>
+	 </sect2>
+	 
+	 <sect2 id="ggv-prefs-ghostscript"> 
+		<title>Ghostscript</title>
+		<variablelist>
+		  <varlistentry> <term><guilabel>Interpr&eacute;teur</guilabel> </term> 
+			 <listitem>
+				<para>Entrez la commande requise pour lancer l'interpr&eacute;teur PostScript <application>Ghostscript</application>. Indiquez le chemin du fichier ex&eacute;cutable <application>Ghostscript</application> ainsi que les options &agrave; utiliser pour ex&eacute;cuter l'application. </para>
+				<para>Par d&eacute;faut : <command>system-specific-path/gs</command></para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry> <term><guilabel>Anti-cr&eacute;nelage</guilabel> </term> 
+			 <listitem>
+				<para>Entrez la commande requise pour activer la fonction d'anti-cr&eacute;nelage d'un fichier. </para>
+				<para>Par d&eacute;faut : <command>-s DEVICE=x11alpha</command></para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry> <term><guilabel>Analyseur PDF</guilabel> </term> 
+			 <listitem>
+				<para>Entrez la commande requise pour lancer <application>Ghostscript</application> ainsi que les options requises pour analyser les fichiers PDF. </para>
+				<para>Par d&eacute;faut : <command>system-specific-path/gs -dNODISPLAY -dQUIET
+				  -sPDFname="&percnt;s" -sDSCname="&percnt;s" pdf2dsc.ps -c quit</command></para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry> <term><guilabel>Gzip</guilabel> </term> 
+			 <listitem>
+				<para>Entrez la commande requise pour lancer l'application <application>Gzip</application> permettant de d&eacute;compresser les fichiers.gz. Lorsque <application>&app;</application> ouvre un fichier .gz compress&eacute;, <application>&app;</application> ex&eacute;cute cette commande et ouvre le fichier. </para>
+				<para>Par d&eacute;faut : <command>gzip -cd</command></para>
+			 </listitem>
+		  </varlistentry>
+		  <varlistentry> <term><guilabel>Bzip2</guilabel> </term> 
+			 <listitem>
+				<para>Entrez la commande requise pour ex&eacute;cuter l'application <application>Bzip2</application> et d&eacute;compresser des fichiers .bz2. Lorsque <application>&app;</application> ouvre un fichier .bz2, <application>&app;</application> ex&eacute;cute cette commande et ouvre le fichier. </para>
+				<para>Par d&eacute;faut : <command>bzip2 -cd</command></para>
+			 </listitem>
+		  </varlistentry>
+		</variablelist>
+	 </sect2>
+	 
+	 <sect2 id="ggv-prefs-printing"> 
+		<title>Impression</title>
+		<variablelist>
+		  <varlistentry> <term><guilabel>Commande d'impression</guilabel> </term> 
+			 <listitem>
+				<para>Entrez la commande requise pour imprimer un fichier PostScript depuis la fen&ecirc;tre <application> &app;</application>. </para>
+				<para>Par d&eacute;faut : <command>/usr/ucb/lpr</command></para>
+			 </listitem>
+		  </varlistentry>
+		</variablelist>
+	 </sect2>
+	 
+  </sect1>
+  
+</article>
+

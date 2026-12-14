@@ -1,0 +1,461 @@
+# Lithuanian translation of gconf-editor.
+# Copyright (C) 2003-2004, Free Software Foundation, Inc.
+# This file is distributed under the same license as the gconf-editor package.
+# Tomas Kuliavas <tokul@users.sourceforge.net>, 2003-2004.
+# Žygimantas Beručka <uid0@akl.lt>, 2004-2005.
+# 
+# 
+msgid ""
+msgstr ""
+"Project-Id-Version: gconf-editor HEAD\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-03-04 12:39+0200\n"
+"PO-Revision-Date: 2005-03-04 12:39+0200\n"
+"Last-Translator: Žygimantas Beručka <uid0@akl.lt>\n"
+"Language-Team: Lithuanian <komp_lt@konferencijos.lt>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../data/gconf-editor.desktop.in.in.h:1 ../src/gconf-editor-window.c:844
+#: ../src/gconf-editor-window.c:1313
+msgid "Configuration Editor"
+msgstr "Konfigūracijos redaktorius"
+
+#: ../data/gconf-editor.desktop.in.in.h:2
+msgid "Directly edit your entire configuration database"
+msgstr "Tiesiogiai redaguoti visą konfigūracijos duomenų bazę"
+
+#: ../data/gconf-editor.schemas.in.h:1
+msgid "Bookmarks"
+msgstr "Žymelės"
+
+#: ../data/gconf-editor.schemas.in.h:2
+msgid "gconf-editor folder bookmarks"
+msgstr "gconf-editor aplankų žymelės"
+
+#: ../src/gconf-bookmarks-dialog.c:207
+msgid "Edit Bookmarks"
+msgstr "Keisti žymeles"
+
+#: ../src/gconf-editor-window.c:361
+#, c-format
+msgid "Couldn't display help: %s"
+msgstr "Nepavyko parodyti pagalbos: %s"
+
+#: ../src/gconf-editor-window.c:395
+msgid "translator_credits"
+msgstr ""
+"Paskutinis vertėjas:\n"
+"Žygimantas Beručka <uid0@akl.lt>\n"
+"\n"
+"Ankstesnis vertėjas:\n"
+"Tomas Kuliavas <tokul@users.sf.net>"
+
+#: ../src/gconf-editor-window.c:400
+msgid "An editor for the GConf configuration system."
+msgstr "GConf konfigūracijos sistemos redaktorius."
+
+#: ../src/gconf-editor-window.c:427
+#, c-format
+msgid ""
+"Couldn't unset key. Error was:\n"
+"%s"
+msgstr ""
+"Nepavyko atšaukti rakto. Gautas klaidos pranešimas:\n"
+"%s"
+
+#: ../src/gconf-editor-window.c:452
+#, c-format
+msgid ""
+"Could not create key. The error is:\n"
+"%s"
+msgstr ""
+"Nepavyko sukurti rakto. Gautas klaidos pranešimas:\n"
+"%s"
+
+#: ../src/gconf-editor-window.c:534
+#, c-format
+msgid ""
+"Could not change key value. Error message:\n"
+"%s"
+msgstr ""
+"Nepavyko pakeisti rakto reikšmės. Gautas klaidos pranešimas:\n"
+"%s"
+
+#: ../src/gconf-editor-window.c:566
+msgid ""
+"Currently pairs and schemas can't be edited. This will be changed in a later "
+"version."
+msgstr ""
+"Šiuo metu poros ir schemos negali būti keičiamos. Tai turėtų būti ištaisyta "
+"naujose versijose."
+
+#: ../src/gconf-editor-window.c:670 ../src/gconf-editor-window.c:705
+#, c-format
+msgid ""
+"Could not sync value. Error was:\n"
+"%s"
+msgstr ""
+"Nepavyko sulyginti reikšmės. Gautas klaidos pranešimas:\n"
+"%s"
+
+#: ../src/gconf-editor-window.c:711
+msgid "_File"
+msgstr "_Byla"
+
+#: ../src/gconf-editor-window.c:712
+msgid "_Edit"
+msgstr "K_eisti"
+
+#: ../src/gconf-editor-window.c:713
+msgid "_Search"
+msgstr "_Ieškoti"
+
+#: ../src/gconf-editor-window.c:714
+msgid "_Bookmarks"
+msgstr "Ž_ymelės"
+
+#: ../src/gconf-editor-window.c:715
+msgid "_Help"
+msgstr "_Pagalba"
+
+#: ../src/gconf-editor-window.c:717
+msgid "New _Settings Window"
+msgstr "Naujas _nustatymų langas"
+
+#: ../src/gconf-editor-window.c:718
+msgid "Open a new Configuration Editor window editing current settings"
+msgstr ""
+"Atidaryti naują konfigūracijos redaktoriaus langą, redaguojant dabartinius "
+"nustatymus"
+
+#: ../src/gconf-editor-window.c:720
+msgid "New _Defaults Window"
+msgstr "Naujas _įprastų nustatymų langas"
+
+#: ../src/gconf-editor-window.c:721
+msgid "Open a new Configuration Editor window editing system default settings"
+msgstr ""
+"Atidaryti naują konfigūracijos redaktoriaus langą, redaguojant įprastus "
+"nustatymus"
+
+#: ../src/gconf-editor-window.c:723
+msgid "New _Mandatory Window"
+msgstr "Naujas _privalomas langas"
+
+#: ../src/gconf-editor-window.c:724
+msgid ""
+"Open a new Configuration Editor window editing system mandatory settings"
+msgstr ""
+"Atidaryti naują konfigūracijos redaktoriaus langą, redaguojant privalomus "
+"nustatymus"
+
+#: ../src/gconf-editor-window.c:726
+msgid "_Close Window"
+msgstr "_Uždaryti langą"
+
+#: ../src/gconf-editor-window.c:726
+msgid "Close this window"
+msgstr "Uždaryti šį langą"
+
+#: ../src/gconf-editor-window.c:728
+msgid "_Quit"
+msgstr "_Baigti"
+
+#: ../src/gconf-editor-window.c:728
+msgid "Quit the Configuration Editor"
+msgstr "Baigti konfigūracijos redaktoriaus darbą"
+
+#: ../src/gconf-editor-window.c:731
+msgid "_Copy Key Name"
+msgstr "_Kopijuoti rakto vardą"
+
+#: ../src/gconf-editor-window.c:731
+msgid "Copy the name of the selected key"
+msgstr "Kopijuoti pažymėto rakto pavadinimą"
+
+#: ../src/gconf-editor-window.c:733
+msgid "_Find..."
+msgstr "_Rasti..."
+
+#: ../src/gconf-editor-window.c:733
+msgid "Find patterns in keys and values"
+msgstr "Ieškoti raktuose ir reikšmėse pagal šablonus"
+
+#: ../src/gconf-editor-window.c:735
+msgid "_List Recent Keys"
+msgstr "Ro_dyti paskutiniuosius raktus"
+
+#: ../src/gconf-editor-window.c:735
+msgid "Show recently modified keys"
+msgstr "Rodyti neseniai modifikuotus raktus"
+
+#: ../src/gconf-editor-window.c:738
+msgid "_Add Bookmark"
+msgstr "_Pridėti žymelę"
+
+#: ../src/gconf-editor-window.c:738
+msgid "Add a bookmark to the selected directory"
+msgstr "Pridėti žymelę į pažymėtą aplanką"
+
+#: ../src/gconf-editor-window.c:740
+msgid "_Edit Bookmarks"
+msgstr "K_eisti žymeles"
+
+#: ../src/gconf-editor-window.c:740
+msgid "Edit the bookmarks"
+msgstr "Keisti žymeles"
+
+#: ../src/gconf-editor-window.c:743
+msgid "_Contents"
+msgstr "_Turinys"
+
+#: ../src/gconf-editor-window.c:743
+msgid "Open the help contents for the Configuration Editor"
+msgstr "Atverti konfigūracijos redaktoriaus pagalbą"
+
+#: ../src/gconf-editor-window.c:745
+msgid "_About"
+msgstr "_Apie"
+
+#: ../src/gconf-editor-window.c:745
+msgid "Show the about dialog for the Configuration Editor"
+msgstr "Rodyti konfigūracijos redaktoriaus „apie“ langą"
+
+#: ../src/gconf-editor-window.c:748
+msgid "_New Key..."
+msgstr "_Naujas raktas..."
+
+#: ../src/gconf-editor-window.c:748
+msgid "Create a new key"
+msgstr "Sukurti naują raktą"
+
+#: ../src/gconf-editor-window.c:750
+msgid "_Edit Key..."
+msgstr "K_eisti raktą..."
+
+#: ../src/gconf-editor-window.c:750
+msgid "Edit the selected key"
+msgstr "Keisti pažymėtą raktą"
+
+#: ../src/gconf-editor-window.c:752
+msgid "_Unset Key..."
+msgstr "_Atkurti standartinę reikšmę..."
+
+#: ../src/gconf-editor-window.c:752
+msgid "Unset the selected key"
+msgstr "Atkurti pradinę šio rakto reikšmę"
+
+#: ../src/gconf-editor-window.c:754
+msgid "Set as _Default"
+msgstr "Nustatyti _standartiniu"
+
+#: ../src/gconf-editor-window.c:754
+msgid "Set the selected key to be the default"
+msgstr "Nustatyti pažymėtą raktą kaip standartinį"
+
+#: ../src/gconf-editor-window.c:756
+msgid "Set as _Mandatory"
+msgstr "Nustatyti _privalomu"
+
+#: ../src/gconf-editor-window.c:756
+msgid "Set the selected key to the mandatory"
+msgstr "Nustatyti pažymėtą raktą kaip privalomą"
+
+#: ../src/gconf-editor-window.c:838
+msgid "Configuration Editor (Default Settings)"
+msgstr "Konfigūracijos redaktorius (įprasti nustatymai)"
+
+#: ../src/gconf-editor-window.c:841
+msgid "Configuration Editor (Mandatory Settings)"
+msgstr "Konfigūracijos redaktorius (privalomi nustatymai)"
+
+#: ../src/gconf-editor-window.c:1048 ../src/gconf-editor-window.c:1049
+#: ../src/gconf-editor-window.c:1050 ../src/gconf-editor-window.c:1051
+#: ../src/gconf-editor-window.c:1080 ../src/gconf-editor-window.c:1088
+#: ../src/gconf-editor-window.c:1097 ../src/gconf-editor-window.c:1632
+#: ../src/gconf-editor-window.c:1644 ../src/gconf-editor-window.c:1656
+#: ../src/gconf-editor-window.c:1671
+msgid "(None)"
+msgstr "(Joks)"
+
+#: ../src/gconf-editor-window.c:1263 ../src/gconf-editor-window.c:1278
+#, c-format
+msgid ""
+"Cannot create GConf engine. Error was:\n"
+"%s"
+msgstr ""
+"Nepavyko paleisti GConf sistemos. Gautas klaidos pranešimas:\n"
+"%s"
+
+#: ../src/gconf-editor-window.c:1307
+msgid "Configuration Editor (Defaults settings)"
+msgstr "Konfigūracijos redaktorius (įprasti nustatymai)"
+
+#: ../src/gconf-editor-window.c:1310
+msgid "Configuration Editor (Mandatory settings)"
+msgstr "Konfigūracijos redaktorius (privalomi nustatymai)"
+
+#: ../src/gconf-editor-window.c:1375
+msgid "Type"
+msgstr "Tipas"
+
+#: ../src/gconf-editor-window.c:1376
+msgid "The Configuration Editor window type."
+msgstr "Konfigūracijos redaktoriaus lango tipas."
+
+#: ../src/gconf-editor-window.c:1529
+msgid "Name"
+msgstr "Vardas"
+
+#: ../src/gconf-editor-window.c:1552
+msgid "Value"
+msgstr "Reikšmė"
+
+#: ../src/gconf-editor-window.c:1579
+msgid "Key Documentation"
+msgstr "Rakto dokumentacija"
+
+#: ../src/gconf-editor-window.c:1608 ../src/gconf-key-editor.c:627
+msgid "This key is not writable"
+msgstr "Šis raktas yra nekeičiamas"
+
+#: ../src/gconf-editor-window.c:1621
+msgid "This key has no schema"
+msgstr "Šis raktas neturi schemos"
+
+#: ../src/gconf-editor-window.c:1626
+msgid "Key name:"
+msgstr "Rakto vardas:"
+
+#: ../src/gconf-editor-window.c:1639
+msgid "Key owner:"
+msgstr "Rakto savininkas:"
+
+#: ../src/gconf-editor-window.c:1651
+msgid "Short description:"
+msgstr "Trumpas aprašymas:"
+
+#: ../src/gconf-editor-window.c:1664
+msgid "Long description:"
+msgstr "Ilgas aprašymas:"
+
+#: ../src/gconf-key-editor.c:106
+msgid "T_rue"
+msgstr "T_aip"
+
+#: ../src/gconf-key-editor.c:109 ../src/gconf-key-editor.c:267
+#: ../src/gconf-key-editor.c:372 ../src/gconf-key-editor.c:658
+msgid "_False"
+msgstr "_Ne"
+
+#: ../src/gconf-key-editor.c:145 ../src/gconf-key-editor.c:177
+msgid "Integer"
+msgstr "Sveikasis skaičius"
+
+#: ../src/gconf-key-editor.c:147 ../src/gconf-key-editor.c:179
+msgid "Boolean"
+msgstr "Loginė reikšmė"
+
+#: ../src/gconf-key-editor.c:149 ../src/gconf-key-editor.c:181
+msgid "String"
+msgstr "Eilutė"
+
+#: ../src/gconf-key-editor.c:151
+msgid "Float"
+msgstr "Realusis skaičius"
+
+#: ../src/gconf-key-editor.c:153
+msgid "List"
+msgstr "Sąrašas"
+
+#: ../src/gconf-key-editor.c:242
+msgid "Add New List Entry"
+msgstr "Pridėti naują sąrašo įrašą"
+
+#: ../src/gconf-key-editor.c:258
+msgid "_New list value:"
+msgstr "_Nauja sąrašo reikšmė:"
+
+#: ../src/gconf-key-editor.c:344
+msgid "Edit List Entry"
+msgstr "Keisti sąrašo įrašą"
+
+#: ../src/gconf-key-editor.c:360
+msgid "_Edit list value:"
+msgstr "_Keisti sąrašo reikšmę:"
+
+#: ../src/gconf-key-editor.c:581
+msgid "Path:"
+msgstr "Kelias:"
+
+#: ../src/gconf-key-editor.c:592
+msgid "_Name:"
+msgstr "_Vardas:"
+
+#: ../src/gconf-key-editor.c:604
+msgid "_Type:"
+msgstr "_Tipas:"
+
+#: ../src/gconf-key-editor.c:639 ../src/gconf-key-editor.c:657
+#: ../src/gconf-key-editor.c:676 ../src/gconf-key-editor.c:693
+msgid "_Value:"
+msgstr "_Reikšmė:"
+
+#: ../src/gconf-key-editor.c:716
+msgid "List _type:"
+msgstr "Sąrašo _tipas:"
+
+#: ../src/gconf-key-editor.c:724
+msgid "_Values:"
+msgstr "_Reikšmės:"
+
+#: ../src/gconf-key-editor.c:826
+msgid "New Key"
+msgstr "Naujas raktas"
+
+#: ../src/gconf-key-editor.c:830
+msgid "Edit Key"
+msgstr "Keisti raktą"
+
+#: ../src/gconf-search-dialog.c:59
+msgid "Pattern not found"
+msgstr "Teksto, atitinkančio šabloną, nerasta"
+
+#: ../src/gconf-search-dialog.c:141
+msgid "Find"
+msgstr "Rasti"
+
+#: ../src/gconf-search-dialog.c:143
+msgid "_Search for: "
+msgstr "_Ko ieškoti: "
+
+#: ../src/gconf-search-dialog.c:164
+msgid "Search also in key _names"
+msgstr "Taip pat ieškoti raktų _varduose"
+
+#: ../src/gconf-search-dialog.c:167
+msgid "Search also in key _values"
+msgstr "Taip pat ieškoti raktų _reikšmėse"
+
+#: ../src/gedit-output-window.c:350
+msgid "Close the output window"
+msgstr "Uždaryti išvesties langą"
+
+#: ../src/gedit-output-window.c:388
+msgid "Copy selected lines"
+msgstr "Kopijuoti pažymėtas eilutes"
+
+#: ../src/gedit-output-window.c:408
+msgid "Clear the output window"
+msgstr "Išvalyti išvesties langą"
+
+#: ../src/gedit-output-window.c:448
+msgid "Output Lines"
+msgstr "Išvesties eilutės"
+
+#: ../src/main.c:40
+#, c-format
+msgid "Invalid key \"%s\": %s"
+msgstr "Neteisingas raktas „%s“: %s"

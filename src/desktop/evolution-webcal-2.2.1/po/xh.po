@@ -1,0 +1,160 @@
+# Xhosa translation of evolution-webcal
+# Copyright (C) 2005 Canonical Ltd.
+# This file is distributed under the same license as the evolution-webcal package.
+# Translation by Canonical Ltd <translations@canonical.com> with thanks to
+# Translation World CC in South Africa, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: evolution-webcal\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-03-24 14:07+0200\n"
+"PO-Revision-Date: 2005-03-10 08:52+0200\n"
+"Last-Translator: Canonical Ltd <translations@canonical.com>\n"
+"Language-Team: Xhosa <xh-translate@ubuntu.com>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../evolution-webcal.schemas.in.in.h:1
+msgid "How to handle webcal URLs"
+msgstr "Indlela yokuphatha ii-webcal ye-URL"
+
+#: ../evolution-webcal.schemas.in.in.h:2
+msgid "Run program in terminal"
+msgstr "Phumeza inkqubo kwikhompyutha enxulumaniswe kwitheminali"
+
+#: ../evolution-webcal.schemas.in.in.h:3
+msgid "Set to true to have a program specified in command handle webcal URLs"
+msgstr ""
+"Yimisele kwinyaniso yokuba nenkqubo echaziweyo yokuphatha umyalelo wee-"
+"webcal ze-URL"
+
+#: ../evolution-webcal.schemas.in.in.h:4
+msgid "True if the program to handle this URL should be run in a terminal"
+msgstr ""
+"Iyinyaniso ukuba inkqubo eza kuphatha ezi-URL iphunyezwa kwikhompyutha "
+"enxulumaniswe kwengundoqo"
+
+#: ../evolution-webcal.schemas.in.in.h:5
+msgid "URL handler for webcal uris"
+msgstr "Indlela yokuphatha i-URL ye-webcal uris"
+
+#: ../src/evolution-webcal-main.c:54
+#, c-format
+msgid ""
+"There was an error parsing the calendar, \"%s\". Please verify that it is a "
+"valid calendar, and try again."
+msgstr ""
+"Kwenzeke impazamo ngelixa kusahlulwa ikhalenda ngezijungqu, \"%s\". Nceda "
+"uqinisekise ukuba yikhalenda eqinisekisiweyo, ze uzame kwakhona."
+
+#: ../src/evolution-webcal-main.c:59
+msgid "Error Parsing Calendar"
+msgstr "Kwenzeke Impazamo Xa Kusahlulwa Ikhalenda Ngezijungqu"
+
+#: ../src/evolution-webcal-main.c:127
+#, c-format
+msgid "Access to the calendar, \"%s\", is forbidden."
+msgstr "Akuvunyelwanga ukufikelela kule khalenda, \"%s\"."
+
+#: ../src/evolution-webcal-main.c:132
+#, c-format
+msgid "The calendar, \"%s\", was not found on the server."
+msgstr "Le khalenda, \"%s\", ayifunyanwanga kule seva."
+
+#: ../src/evolution-webcal-main.c:137
+#, c-format
+msgid "There was an internal server error while trying to load \"%s\"."
+msgstr "Kwenzeke impazamo ngaphakathi kweseva ngelixa uzama ukufaka \"%s\"."
+
+#: ../src/evolution-webcal-main.c:142
+#, c-format
+msgid "There was an error loading the calendar, \"%s\"."
+msgstr "Kwenzeke impazamo ngelixa kufakwa le khalenda, \"%s\"."
+
+#: ../src/evolution-webcal-main.c:147
+msgid "Error Loading Calendar"
+msgstr "Kwenzeke Impazamo Kwikhalenda"
+
+#: ../src/evolution-webcal-main.c:178
+#, c-format
+msgid "The URI \"%s\" is invalid."
+msgstr "Le URI \"%s\" ayiqinisekiswanga."
+
+#: ../src/evolution-webcal-main.c:179
+msgid "Invalid URI Specified"
+msgstr "I-URI Echaziweyo Ayiqinisekiswanga"
+
+#: ../src/evolution-webcal-main.c:222
+msgid "No URI Specified"
+msgstr "Akukho URI Ichaziweyo"
+
+#: ../src/evolution-webcal-main.c:223
+msgid ""
+"No URI to load was specified. You need to pass the URI of the calendar to "
+"subscribe to, as an argument on the command line."
+msgstr ""
+"Akuchazwanga URI ifuna ukufakwa. Kufuneka udlulise i-URI yekhalenda kwi-"
+"zibophelele ku, njengesiphumezi-miyalelo esikumgca womyalelo."
+
+#: ../src/evolution-webcal-notify.c:271
+#, c-format
+msgid "No events or tasks were found in the calendar \"%s\"."
+msgstr "Akukho ziganeko okanye misebenzi efumanekileyo kwikhalenda \"%s\"."
+
+#: ../src/evolution-webcal-notify.c:274
+msgid "<b>No Tasks or Events Found</b>"
+msgstr "<b>Akufumanekanga Misebenzi okanye Ziganeko</b>"
+
+#: ../src/evolution-webcal-notify.c:330
+#, c-format
+msgid ""
+"You are already subscribed to the calendar \"%s\". Please subscribe to "
+"another calendar."
+msgstr ""
+"Sele uzibophelele kade kwikhalenda \"%s\". Nceda uzibophelele kwenye "
+"ikhalenda."
+
+#: ../src/evolution-webcal-notify.c:333
+msgid "<b>Already Subscribed</b>"
+msgstr "<b>Sele Uzibophelele</b>"
+
+#: ../src/evolution-webcal-notify.c:358
+msgid "Subscribe to Calendar"
+msgstr "Zibophelele KwiKhalenda"
+
+#: ../src/evolution-webcal-notify.c:403
+msgid "_Subscribe"
+msgstr "_Zibophelele"
+
+#. Description
+#: ../src/evolution-webcal-notify.c:442
+msgid "No Description"
+msgstr "Akukho Nkcazelo"
+
+#. Refresh entry label
+#: ../src/evolution-webcal-notify.c:460
+msgid "_Refresh Every:"
+msgstr "_Hlaziya Zonke:"
+
+#. Color picker label
+#: ../src/evolution-webcal-notify.c:466
+msgid "C_olor:"
+msgstr "UM_bala:"
+
+#: ../src/evolution-webcal-notify.c:495
+msgid "Days"
+msgstr "Iintsuku"
+
+#: ../src/evolution-webcal-notify.c:499
+msgid "Hours"
+msgstr "Iiyure"
+
+#: ../src/evolution-webcal-notify.c:503
+msgid "Minutes"
+msgstr "Imizuzu"
+
+#: ../src/evolution-webcal-notify.c:507
+msgid "Weeks"
+msgstr "Iiveki"

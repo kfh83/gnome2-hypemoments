@@ -1,0 +1,12 @@
+<Root>
+  <menu>
+
+    <submenu name="Settings">
+
+	<menuitem name="CustomiseMyEvolution" verb="CustomiseMyEvolution"
+	_label="Customize My Evolution"/>
+
+    </submenu>
+
+  </menu>
+</Root>

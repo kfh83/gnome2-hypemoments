@@ -1,0 +1,932 @@
+<?xml version="1.0" encoding="utf-8"?><!-- -*- indent-tabs-mode: nil -*- -->
+<gconfschemafile>
+  <schemalist>
+    <schema>
+      <key>/schemas/apps/yelp/use_caret</key>
+      <applyto>/apps/yelp/use_system_fonts</applyto>
+      <owner>yelp</owner>
+      <type>bool</type>
+      <default>true</default>
+      <locale name="C">
+        <short>Use caret</short>
+        <long>
+          Use a keyboard-controllable caret when viewing pages.
+        </long>
+      </locale>
+
+      <locale name="bg">
+        <short>Използване на каретка</short>
+        <long>Употреба на каретка управлявана с клавиатура при преглед на страници.</long>
+      </locale>
+
+      <locale name="ca">
+        <short>Utilizta un cursor</short>
+        <long>Utilitza un cursor controlable amb el teclat quan es visualitzen les pàgines.</long>
+      </locale>
+
+      <locale name="cs">
+        <short>Používat kurzor</short>
+        <long>Používat klávesnicí ovladatelný kurzor při zobrazování stránek.</long>
+      </locale>
+
+      <locale name="cy">
+        <short>Defnyddio lleolnod</short>
+        <long>Defnyddio lleolnod y gellir ei reoli â&apos;r bysellfwrdd wrth wylio tudalennau.</long>
+      </locale>
+
+      <locale name="da">
+        <short>Benyt markør</short>
+        <long>Benyt en tastatur-kontrolleret markør ved visning af sider.</long>
+      </locale>
+
+      <locale name="de">
+        <short>Rahmen verwenden</short>
+        <long>Einen über die Tastatur kontrolliebaren Rahmen verwenden, wenn Seiten betrachtet werden.</long>
+      </locale>
+
+      <locale name="el">
+        <short>Χρήση δρομέα</short>
+        <long>Χρήση δρομέα μέσω πληκτρολογίου κατά την περιήγηση σελίδων.</long>
+      </locale>
+
+      <locale name="en_CA">
+        <short>Use caret</short>
+        <long>Use a keyboard-controllable caret when viewing pages.</long>
+      </locale>
+
+      <locale name="en_GB">
+        <short>Use caret</short>
+        <long>Use a keyboard-controllable caret when viewing pages.</long>
+      </locale>
+
+      <locale name="es">
+        <short>Usar cursor</short>
+        <long>Usar un cursor controlable por el teclado al ver las páginas.</long>
+      </locale>
+
+      <locale name="et">
+        <short>Kasuta tekstikursorit</short>
+        <long>Lehtede vaatamisel kasuta klaviatuuriga juhitavat tekstikursorit.</long>
+      </locale>
+
+      <locale name="eu">
+        <short>Erabili kurtsorea</short>
+        <long>Erabili teklatuarekin kontrola daitekeen kurtsorea orrialdeak ikusteko.</long>
+      </locale>
+
+      <locale name="fi">
+        <short>Käytä kohdistinta</short>
+        <long>Selaa sivuja näppäimistöltä ohjattavan kohdistimen avulla.</long>
+      </locale>
+
+      <locale name="fr">
+        <short>Utiliser avec le caret</short>
+        <long>Utiliser un caret contrôlable par le clavier lorsque de la visualisation des pages.</long>
+      </locale>
+
+      <locale name="gu">
+        <short>કેરેટ વાપરો</short>
+        <long>જ્યારે પાનાં જોઈ રહ્યા હોય ત્યારે કીબોર્ડ-નિયંત્રિત કેરેટ વાપરો.</long>
+      </locale>
+
+      <locale name="hu">
+        <short>Kurzor használata</short>
+        <long>Billentyűzet-vezérelt kurzoros böngészés használata az oldalak megtekintésekor.</long>
+      </locale>
+
+      <locale name="id">
+        <short>Gunakan caret</short>
+        <long>Gunakan sebuah caret yang dapat dikendalikan oleh keyboard ketika menampilkan halaman.</long>
+      </locale>
+
+      <locale name="ja">
+        <short>キャレットを使用する</short>
+        <long>ヘルプを表示したらキーボードから操作できるキャレットを使用します。</long>
+      </locale>
+
+      <locale name="ko">
+        <short>캐럿 사용</short>
+        <long>페이지를 볼 때 키보드로 움직이는 캐럿을 사용합니다.</long>
+      </locale>
+
+      <locale name="lt">
+        <short>Naudoti žymeklį</short>
+        <long>Puslapių peržiūrai naudoti klaviatūra kontroliuojama žymeklį.</long>
+      </locale>
+
+      <locale name="ms">
+        <short>Guna caret</short>
+        <long>Guna caret dikawal papan kekunci bila melihat halaman.</long>
+      </locale>
+
+      <locale name="nb">
+        <short>Bruk markør</short>
+        <long>Bruk tastaturkontrollert markør ved visning av sider.</long>
+      </locale>
+
+      <locale name="ne">
+        <short>क्यारेट प्रयोग गर</short>
+        <long>पृष्ठ हेर्नलाई की-बोर्ड नियन्त्रणयुक्त क्यारेट प्रयोग गर्नुहोस्</long>
+      </locale>
+
+      <locale name="nl">
+        <short>caret gebruiken</short>
+        <long>Bij het weergeven van pagina&apos;s een caret gebruiken die met het toetsenbord bediend kan worden.</long>
+      </locale>
+
+      <locale name="no">
+        <short>Bruk markør</short>
+        <long>Bruk tastaturkontrollert markør ved visning av sider.</long>
+      </locale>
+
+      <locale name="pa">
+        <short>ਗੁਪਤ-ਲੇਖ ਢੰਗ ਵਰਤੋਂ</short>
+        <long>ਕੀ-ਬੋਰਡ ਤੋਂ ਵਰਤਣਯੋਗ ਗੁਪਤ-ਲੇਖਣ ਢੰਗ ਸਫੇ ਵੇਖਣ ਲਈ ਵਰਤੋਂ।</long>
+      </locale>
+
+      <locale name="pl">
+        <short>Użycie karety</short>
+        <long>Użycie karety kontrolowanej przez klawiaturę przy przeglądaniu stron.</long>
+      </locale>
+
+      <locale name="pt">
+        <short>Utilizar cursor</short>
+        <long>Utilizar um cursor controlável pelo teclado ao visualizar as páginas.</long>
+      </locale>
+
+      <locale name="pt_BR">
+        <short>Usar ponto de inserção</short>
+        <long>Usa um ponto de inserção controlável pelo teclado ao visualizar páginas.</long>
+      </locale>
+
+      <locale name="ro">
+        <short>Foloseşte cursor</short>
+        <long>Foloseşte un cursor controlabil din tastatură la vizualizarea paginilor.</long>
+      </locale>
+
+      <locale name="ru">
+        <short>Использовать курсор</short>
+        <long>Использовать управляемый с клавиатуры курсор при просмотре страниц</long>
+      </locale>
+
+      <locale name="sq">
+        <short>Përdor vizore</short>
+        <long>Përdor një vizore të kontrollueshme nga tastiera gjatë shikimit të faqeve.</long>
+      </locale>
+
+      <locale name="sr">
+        <short>Користи курзор.</short>
+        <long>Користи курзор којим се управља са тастатуре при прегледу страна.</long>
+      </locale>
+
+      <locale name="sr@Latn">
+        <short>Koristi kurzor.</short>
+        <long>Koristi kurzor kojim se upravlja sa tastature pri pregledu strana.</long>
+      </locale>
+
+      <locale name="sv">
+        <short>Använd markör</short>
+        <long>Använd en markör som kan styras från tangentbordet för visning av sidor.</long>
+      </locale>
+
+      <locale name="tr">
+        <short>İmleç kullan</short>
+        <long>Sayfaları izlerken klavye kontrollü imleci kullan.</long>
+      </locale>
+
+      <locale name="ug">
+        <short>نۇر توچكىسىنى ئىشلىتىش</short>
+        <long>بەتنى كۆرۈۋاتقاندا كۇنۇپكا تاختىسىدىن كونتىرول قىلىنىدىغان نۇر توچكىسىنى ئىشلىتىش</long>
+      </locale>
+
+      <locale name="uk">
+        <short>Використовувати курсор</short>
+        <long>Використовувати для перегляду сторінок курсор, що керується з клавіатури.</long>
+      </locale>
+
+      <locale name="vi">
+        <short>Dùng caret</short>
+        
+      </locale>
+
+      <locale name="wa">
+        <short>Eployî cursoe</short>
+        <long>Eployî on cursoe controlé avou l&apos; taprece tot håynant les pådjes.</long>
+      </locale>
+
+      <locale name="xh">
+        <short>Sebenzisa i-caret</short>
+        <long>Sebenzisa i-caret ye-keyboard elawulekayo xa ujonga amaxwebhu.</long>
+      </locale>
+
+      <locale name="zh_CN">
+        <short>使用光标</short>
+        <long>查看页面时使用键盘控制的光标。</long>
+      </locale>
+
+      <locale name="zh_TW">
+        <short>顯示游標</short>
+        <long>當瀏覽文件頁面時顯示鍵盤游標。</long>
+      </locale>
+    </schema>
+    <schema>
+      <key>/schemas/apps/yelp/use_system_fonts</key>
+      <applyto>/apps/yelp/use_system_fonts</applyto>
+      <owner>yelp</owner>
+      <type>bool</type>
+      <default>true</default>
+      <locale name="C">
+        <short>Use system fonts</short>
+        <long>
+          Use the default fonts set for the system.
+        </long>
+      </locale>
+
+      <locale name="ar">
+        <short>استخدام خطوط النّظام</short>
+        <long>استخدام الخطوط الإفتراضيّة المحدّد للنّظام.</long>
+      </locale>
+
+      <locale name="bg">
+        <short>Използване на системните шрифтове</short>
+        <long>Използване на стандартните шрифтове към системата.</long>
+      </locale>
+
+      <locale name="ca">
+        <short>Utiliza els tipus de lletra del sistema</short>
+        <long>Utilitza els tipus de lletra per defecte del sistema.</long>
+      </locale>
+
+      <locale name="cs">
+        <short>Používat písma systému</short>
+        <long>Používat písma nastavená v systému.</long>
+      </locale>
+
+      <locale name="cy">
+        <short>Defnyddio ffontiau system</short>
+        <long>Defnyddio&apos;r ffontiau rhagosodedig, wedi eu gosod ar gyfer y system.</long>
+      </locale>
+
+      <locale name="da">
+        <short>Benyt systemskrifttyper</short>
+        <long>Benyt systemets standardskrifttyper.</long>
+      </locale>
+
+      <locale name="de">
+        <short>Systemschriften verwenden</short>
+        <long>Die vom System vorgegebenen Schriften verwenden.</long>
+      </locale>
+
+      <locale name="el">
+        <short>Χρήση γραμματοσειρών συστήματος</short>
+        <long>Χρήση των προεπιλεγμένων γραμματοσειρών συστήματος.</long>
+      </locale>
+
+      <locale name="en_CA">
+        <short>Use system fonts</short>
+        <long>Use the default fonts set for the system.</long>
+      </locale>
+
+      <locale name="en_GB">
+        <short>Use system fonts</short>
+        <long>Use the default fonts set for the system.</long>
+      </locale>
+
+      <locale name="es">
+        <short>Usar tipografía del sistema</short>
+        <long>Usar el conjunto de tipos predeterminado del sistema.</long>
+      </locale>
+
+      <locale name="et">
+        <short>Süsteemi kirjatüüpide kasutamine</short>
+        <long>Süsteemsete vaikekirjatüüpide kasutamine.</long>
+      </locale>
+
+      <locale name="eu">
+        <short>Erabili sistemako letra-tipoak</short>
+        <long>Erabili sistemako letra-tipo lehenetsiak.</long>
+      </locale>
+
+      <locale name="fi">
+        <short>Käytä järjestelmän kirjasimia</short>
+        <long>Käytä järjestelmän oletusarvoisia kirjasimia.</long>
+      </locale>
+
+      <locale name="fr">
+        <short>Utiliser les polices systèmes</short>
+        <long>Utiliser les polices définies pour le système.</long>
+      </locale>
+
+      <locale name="gu">
+        <short>સિસ્ટમ ફોન્ટ વાપરો</short>
+        <long>સિસ્ટમ માટે મૂળભુત ફોન્ટ સમૂહ વાપરો.</long>
+      </locale>
+
+      <locale name="hu">
+        <short>Rendszerbetűkészletek használata</short>
+        <long>A rendszer alapértelmezett betűkészleteinek használata.</long>
+      </locale>
+
+      <locale name="id">
+        <short>Gunakan jenis huruf sistem</short>
+        <long>Gunakan ketetapan jenis huruf default untuk sistem.</long>
+      </locale>
+
+      <locale name="ja">
+        <short>システム・フォントを使用する</short>
+        <long>システムのデフォルト・フォントを使用します。</long>
+      </locale>
+
+      <locale name="ko">
+        <short>시스템 글꼴 사용</short>
+        <long>시스템의 기본 글꼴을 사용합니다.</long>
+      </locale>
+
+      <locale name="lt">
+        <short>Naudoti sistemos šriftus</short>
+        <long>Naudoti įprastus sistemoje nustatytus šriftus.</long>
+      </locale>
+
+      <locale name="ms">
+        <short>Guna font sistem</short>
+        
+      </locale>
+
+      <locale name="nb">
+        <short>Bruk systemets skrifter</short>
+        <long>Bruk systemets forvalgte skrifter.</long>
+      </locale>
+
+      <locale name="ne">
+        <short>पद्धति फण्ट प्रयोग गर्नुहोस</short>
+        <long>पद्धतिका पूर्व निर्धारित फण्टहरू प्रयोग गर्नुहोस</long>
+      </locale>
+
+      <locale name="nl">
+        <short>Systeemlettertypes gebruiken</short>
+        <long>De standaard lettertypes gebruiken.</long>
+      </locale>
+
+      <locale name="no">
+        <short>Bruk systemets skrifter</short>
+        <long>Bruk systemets forvalgte skrifter.</long>
+      </locale>
+
+      <locale name="pa">
+        <short>ਸਿਸਟਮ ਫੋਂਟ ਵਰਤੋਂ</short>
+        <long>ਸਿਸਟਮ ਲਈ ਨਿਰਧਾਰਿਤ ਕੀਤੇ ਮੂਲ ਫੋਂਟ ਵਰਤੋਂ।</long>
+      </locale>
+
+      <locale name="pl">
+        <short>Użycie czcionek systemowych</short>
+        <long>Użycie domyślnych czcionek systemowych.</long>
+      </locale>
+
+      <locale name="pt">
+        <short>Utilizar as fontes de sistema</short>
+        <long>Utilizar as fontes por omissão definidas pelo sistema.</long>
+      </locale>
+
+      <locale name="pt_BR">
+        <short>Usar fontes do sistema</short>
+        <long>Usar fontes padrão configuradas para o sistema.</long>
+      </locale>
+
+      <locale name="ro">
+        <short>Foloseşte fonturile sistemului</short>
+        <long>Foloseşte setul de fonturi implicit pentru sistem.</long>
+      </locale>
+
+      <locale name="ru">
+        <short>Использовать системные шрифты</short>
+        <long>Использовать системный набор шрифтов по умолчанию.</long>
+      </locale>
+
+      <locale name="sq">
+        <short>Përdor gërmat e sistemit</short>
+        <long>Përdor gërmat e prezgjedhura të sistemit.</long>
+      </locale>
+
+      <locale name="sr">
+        <short>Користи фонтове са система</short>
+        <long>Користи подразумевани скуп фонтова за овај систем.</long>
+      </locale>
+
+      <locale name="sr@Latn">
+        <short>Koristi fontove sa sistema</short>
+        <long>Koristi podrazumevani skup fontova za ovaj sistem.</long>
+      </locale>
+
+      <locale name="sv">
+        <short>Använd systemtypsnitt</short>
+        <long>Använd standardtypsnitten som angivits för systemet.</long>
+      </locale>
+
+      <locale name="tr">
+        <short>Sistem yazıtiplerini kullan</short>
+        <long>Sistem için öntanımlı yazıtiplerini kullan.</long>
+      </locale>
+
+      <locale name="ug">
+        <short>سىستېما فونتىنى ئىشلىتىش</short>
+        <long>سىستېما ئۈچۈن ئەسلىدىكى فونت قۇرۇلمىسىنى ئىشلىتىش</long>
+      </locale>
+
+      <locale name="uk">
+        <short>Використовувати системні шрифти</short>
+        <long>Використовувати типовий системний набір шрифтів.</long>
+      </locale>
+
+      <locale name="vi">
+        <short>Dùng phông hệ thống</short>
+        <long>Dùng phông mặc định của hệ thống.</long>
+      </locale>
+
+      <locale name="wa">
+        <short>Eployî fontes sistinme</short>
+        <long>Eployî les prémetowès fontes do sistinme.</long>
+      </locale>
+
+      <locale name="xh">
+        <short>Sebenzisa inkqubo zeefonti</short>
+        <long>Sebenzisa iifonti ezimiselwe lenkqubo.</long>
+      </locale>
+
+      <locale name="zh_CN">
+        <short>使用系统字体</short>
+        <long>使用系统默认字体设置。</long>
+      </locale>
+
+      <locale name="zh_TW">
+        <short>使用系統字型</short>
+        <long>使用系統預設的字型。</long>
+      </locale>
+    </schema>
+    <schema>
+      <key>/schemas/apps/yelp/variable_font</key>
+      <applyto>/apps/yelp/variable_font</applyto>
+      <owner>yelp</owner>
+      <type>string</type>
+      <default>Sans 12</default>
+      <locale name="C">
+        <short>Font for text</short>
+        <long>
+          Font for text with variable width.
+        </long>
+      </locale>
+
+      <locale name="ar">
+        <short>خطّ النّصّ</short>
+        <long>خطّ نصّ ذي عرض متغيّر.</long>
+      </locale>
+
+      <locale name="bg">
+        <short>Шрифт на текст</short>
+        <long>Шрифт за текст с променлива ширина.</long>
+      </locale>
+
+      <locale name="ca">
+        <short>Tipus de lletra per al text</short>
+        <long>Tipus de lletra per al text amb amplada variable</long>
+      </locale>
+
+      <locale name="cs">
+        <short>Písmo pro text</short>
+        <long>Písmo pro text s proměnlivou šířkou.</long>
+      </locale>
+
+      <locale name="cy">
+        <short>Ffont ar gyfer testun</short>
+        <long>Ffont ar gyfer testun â lled amrywiol.</long>
+      </locale>
+
+      <locale name="da">
+        <short>Skrifttype for tekst</short>
+        <long>Skrifttype for tekst med variabel bredde.</long>
+      </locale>
+
+      <locale name="de">
+        <short>Standardschrift</short>
+        <long>Schrift für Buchstaben mit variabler Breite</long>
+      </locale>
+
+      <locale name="el">
+        <short>Γραμματοσειρά κειμένου</short>
+        <long>Γραμματοσειρά κειμένου μεταβλητού πλάτους.</long>
+      </locale>
+
+      <locale name="en_CA">
+        <short>Font for text</short>
+        <long>Font for text with variable width.</long>
+      </locale>
+
+      <locale name="en_GB">
+        <short>Font for text</short>
+        <long>Font for text with variable width.</long>
+      </locale>
+
+      <locale name="es">
+        <short>Tipografía para el texto</short>
+        <long>Tipografía para el texto de ancho variable.</long>
+      </locale>
+
+      <locale name="et">
+        <short>Kirjatüüp teksti jaoks</short>
+        <long>Kirjatüüp muutuva laiusega teksti jaoks.</long>
+      </locale>
+
+      <locale name="eu">
+        <short>Testuaren letra-tipoa</short>
+        <long>Zabalera aldakorreko testuaren letra-tipoa</long>
+      </locale>
+
+      <locale name="fi">
+        <short>Tekstin kirjasin</short>
+        <long>Vaihtelevalevyisen tekstin kirjasin.</long>
+      </locale>
+
+      <locale name="fr">
+        <short>Police du texte</short>
+        <long>Police pour le texte à chasse variable.</long>
+      </locale>
+
+      <locale name="gu">
+        <short>લખાણ માટેના ફોન્ટ</short>
+        <long>ચલિત પહોળાઈ સાથેના લખાણ માટેના ફોન્ટ.</long>
+      </locale>
+
+      <locale name="hu">
+        <short>Betűkészlet szöveghez</short>
+        <long>Betűkészlet változó szélességű szöveghez.</long>
+      </locale>
+
+      <locale name="id">
+        <short>Jenis huruf untuk teks</short>
+        <long>Jenis huruf untuk teks dengan lebar berubah.</long>
+      </locale>
+
+      <locale name="ja">
+        <short>テキストのフォント</short>
+        <long>可変幅のテキストに適用するフォントです。</long>
+      </locale>
+
+      <locale name="ko">
+        <short>텍스트 글꼴</short>
+        <long>가변폭 텍스트에 쓸 글꼴.</long>
+      </locale>
+
+      <locale name="lt">
+        <short>Teksto šriftas</short>
+        <long>Kintančio pločio teksto šriftas.</long>
+      </locale>
+
+      <locale name="ms">
+        <short>Font bagi teks</short>
+        <long>Font bagi teks dengan kelebaran bolehubah.</long>
+      </locale>
+
+      <locale name="nb">
+        <short>Skrift for tekst</short>
+        <long>Skrift for tekst med variabel bredde.</long>
+      </locale>
+
+      <locale name="ne">
+        <short>पाठको निम्ति फण्ट</short>
+        <long>अनिश्चित चौडाई भएको पाठको फण्ट</long>
+      </locale>
+
+      <locale name="nl">
+        <short>Lettertype voor tekst</short>
+        <long>Lettertype voor tekst met variabele breedte.</long>
+      </locale>
+
+      <locale name="no">
+        <short>Skrift for tekst</short>
+        <long>Skrift for tekst med variabel bredde.</long>
+      </locale>
+
+      <locale name="pa">
+        <short>ਪਾਠ ਲਈ ਫੋਂਟ</short>
+        <long>ਅਸਥਿਰ ਚੌੜਾਈ ਨਾਲ ਪਾਠ ਲਈ ਫੋਂਟ।</long>
+      </locale>
+
+      <locale name="pl">
+        <short>Czcionka tekstu</short>
+        <long>Czcionka tekstu ze zmienną szerokością.</long>
+      </locale>
+
+      <locale name="pt">
+        <short>Fonte para texto</short>
+        <long>Fonte para texto de largura variável.</long>
+      </locale>
+
+      <locale name="pt_BR">
+        <short>Fonte para o texto</short>
+        <long>Fonte para texto com largura variável.</long>
+      </locale>
+
+      <locale name="ro">
+        <short>Font pentru text</short>
+        <long>Font pentru text cu lăţime variabilă.</long>
+      </locale>
+
+      <locale name="ru">
+        <short>Шрифт для текста</short>
+        <long>Шрифт для текста переменной ширины.</long>
+      </locale>
+
+      <locale name="sq">
+        <short>Gërmat për tekstet</short>
+        <long>Gërmat për tekstet me gjerësi të ndryshueshme.</long>
+      </locale>
+
+      <locale name="sr">
+        <short>Фонтови за текст</short>
+        <long>Фонтови за текст променљиве ширине.</long>
+      </locale>
+
+      <locale name="sr@Latn">
+        <short>Fontovi za tekst</short>
+        <long>Fontovi za tekst promenljive širine.</long>
+      </locale>
+
+      <locale name="sv">
+        <short>Typsnitt för text</short>
+        <long>Typsnitt för text med variabelt breddsteg.</long>
+      </locale>
+
+      <locale name="tr">
+        <short>Metin için yazıtipi</short>
+        <long>Değişken genişlikli metin için yazıtipi.</long>
+      </locale>
+
+      <locale name="ug">
+        <short>تېكىست فونتى</short>
+        <long>ئۆزگۈرۈشچان كەڭلىكتىكى تېكىست فونتى </long>
+      </locale>
+
+      <locale name="uk">
+        <short>Шрифт для тексту</short>
+        <long>Шрифт для тексту змінної ширини.</long>
+      </locale>
+
+      <locale name="vi">
+        <short>Phông chữ văn bản</short>
+        <long>Phông cho chữ có bề rộng thay đổi.</long>
+      </locale>
+
+      <locale name="wa">
+        <short>Fonte pol tecse</short>
+        <long>Fonte pol tecse avou des letes a espåçmint variåve.</long>
+      </locale>
+
+      <locale name="xh">
+        <short>I-fonti yombhalo</short>
+        <long>Ifonti yombhalo enobubanzi obuguqukayo.</long>
+      </locale>
+
+      <locale name="zh_CN">
+        <short>文本字体</short>
+        <long>变宽文本字体。</long>
+      </locale>
+
+      <locale name="zh_TW">
+        <short>一般文字字型</short>
+        <long>在一般文字中使用的可變寬度字型</long>
+      </locale>
+    </schema>
+    <schema>
+      <key>/schemas/apps/yelp/fixed_font</key>
+      <applyto>/apps/yelp/fixed_font</applyto>
+      <owner>yelp</owner>
+      <type>string</type>
+      <default>Monospace 12</default>
+      <locale name="C">
+        <short>Font for fixed text</short>
+        <long>
+          Font for text with fixed width.
+        </long>
+      </locale>
+
+      <locale name="ar">
+        <short>خطّ النّص الثّابت</short>
+        <long>خطّ نص ذي عرض ثابت.</long>
+      </locale>
+
+      <locale name="bg">
+        <short>Шрифт за фиксиран текст</short>
+        <long>Шрифт за текст с фиксирана ширина.</long>
+      </locale>
+
+      <locale name="ca">
+        <short>Tipus de lletra per al text fixe</short>
+        <long>Tipus de lletra per al text amb amplada fixa</long>
+      </locale>
+
+      <locale name="cs">
+        <short>Písmo pro neproporcionální text</short>
+        <long>Písmo pro text s pevnou šířkou.</long>
+      </locale>
+
+      <locale name="cy">
+        <short>Ffont ar gyfer testun penodol</short>
+        <long>Ffont ar gyfer testun â lled benodol.</long>
+      </locale>
+
+      <locale name="da">
+        <short>Skrifttype for tekst med fast bredde</short>
+        <long>Skrifttype for tekst med fast bredde.</long>
+      </locale>
+
+      <locale name="de">
+        <short>Dicktengleiche Schrift</short>
+        <long>Schrift für Buchstaben mit fester Breite (Dicktengleichheit)</long>
+      </locale>
+
+      <locale name="el">
+        <short>Γραμματοσειρά σταθερού κειμένου</short>
+        <long>Γραμματοσειρά κειμένου σταθερού πλάτους.</long>
+      </locale>
+
+      <locale name="en_CA">
+        <short>Font for fixed text</short>
+        <long>Font for text with fixed width.</long>
+      </locale>
+
+      <locale name="en_GB">
+        <short>Font for fixed text</short>
+        <long>Font for text with fixed width.</long>
+      </locale>
+
+      <locale name="es">
+        <short>Tipografía para el texto de ancho fijo</short>
+        <long>Tipografía para el texto con ancho fijo.</long>
+      </locale>
+
+      <locale name="et">
+        <short>Kirjatüüp fikseeritud laiusega teksti jaoks</short>
+        <long>Kirjatüüp fikseeritud laiusega teksti jaoks.</long>
+      </locale>
+
+      <locale name="eu">
+        <short>Testu finkoaren letra-tipoa</short>
+        <long>Zabalera finkoko testuaren letra-tipoa</long>
+      </locale>
+
+      <locale name="fi">
+        <short>Konekirjoitustekstin kirjasin</short>
+        <long>Vakiolevyinen tekstin kirjasin.</long>
+      </locale>
+
+      <locale name="fr">
+        <short>Police à chasse fixe</short>
+        <long>Police de texte à chasse fixe.</long>
+      </locale>
+
+      <locale name="gu">
+        <short>ચોક્કસ પહોળાઈ માટેના ફોન્ટ</short>
+        <long>ચોક્કસ પહોળાઈ સાથેના લખાણ માટેના ફોન્ટ.</long>
+      </locale>
+
+      <locale name="hu">
+        <short>Betűkészlet rögzített szélességű szöveghez</short>
+        <long>Betűkészlet rögzített szélességű szöveghez.</long>
+      </locale>
+
+      <locale name="id">
+        <short>Jenis huruf untuk teks pas</short>
+        <long>Jenis huruf untuk teks dengan lebar pas.</long>
+      </locale>
+
+      <locale name="ja">
+        <short>固定幅テキストのフォント</short>
+        <long>等幅のテキストに適用するフォントです。</long>
+      </locale>
+
+      <locale name="ko">
+        <short>고정폭 텍스트 글꼴</short>
+        <long>고정폭 텍스트에 쓸 글꼴.</long>
+      </locale>
+
+      <locale name="lt">
+        <short>Fiksuoto pločio teksto šriftas</short>
+        <long>Fiksuoto pločio teksto šriftas.</long>
+      </locale>
+
+      <locale name="ms">
+        <short>Font bagi teks lebartetap</short>
+        <long>Font bagi teks dengan kelebaran tetap.</long>
+      </locale>
+
+      <locale name="nb">
+        <short>Skrift for fast tekst</short>
+        <long>Skrift for tekst med fast bredde.</long>
+      </locale>
+
+      <locale name="ne">
+        <short>निश्चित पाठको फण्ट</short>
+        <long>निश्चित चौडाई भएको पाठको फण्ट</long>
+      </locale>
+
+      <locale name="nl">
+        <short>Lettertype voor platte tekst</short>
+        <long>Lettertype voor tekst met vaste breedte.</long>
+      </locale>
+
+      <locale name="no">
+        <short>Skrift for fast tekst</short>
+        <long>Skrift for tekst med fast bredde.</long>
+      </locale>
+
+      <locale name="pa">
+        <short>ਸਥਿਰ ਪਾਠ ਲਈ ਫੋਂਟ</short>
+        <long>ਸਥਿਰ ਚੌੜਾਈ ਨਾਲ ਪਾਠ ਲਈ ਫੋਂਟ।</long>
+      </locale>
+
+      <locale name="pl">
+        <short>Czcionka stałego tekstu</short>
+        <long>Czcionka tekstu ze stałą szerokością.</long>
+      </locale>
+
+      <locale name="pt">
+        <short>Fonte para texto fixa</short>
+        <long>Fonte para texto de largura fixa.</long>
+      </locale>
+
+      <locale name="pt_BR">
+        <short>Fonte para texto fixo</short>
+        <long>Fonte para texto de largura fixa.</long>
+      </locale>
+
+      <locale name="ro">
+        <short>Font pentru textul fix</short>
+        <long>Font pentru textul cu lăţime fixă.</long>
+      </locale>
+
+      <locale name="ru">
+        <short>Шрифт для фиксированного текста</short>
+        <long>Шрифт для текста постоянной ширины.</long>
+      </locale>
+
+      <locale name="sq">
+        <short>Gërmat për tekstin fiks</short>
+        <long>Gërmat për tekstet me gjerësi fikse.</long>
+      </locale>
+
+      <locale name="sr">
+        <short>Фонтови за текст утврђене ширине</short>
+        <long>Фонтови за текст утврђене ширине.</long>
+      </locale>
+
+      <locale name="sr@Latn">
+        <short>Fontovi za tekst utvrđene širine</short>
+        <long>Fontovi za tekst utvrđene širine.</long>
+      </locale>
+
+      <locale name="sv">
+        <short>Typsnitt för text med fast bredd</short>
+        <long>Typsnitt för text med fast breddsteg.</long>
+      </locale>
+
+      <locale name="tr">
+        <short>Sabit metin için yazıtipi</short>
+        <long>Sabit genişlikli metin için yazıtipi.</long>
+      </locale>
+
+      <locale name="ug">
+        <short>ئوخشاش كەڭلىكتىكى تېكىست فونتى</short>
+        <long>ئوخشاش كەڭلىكتىكى تېكىست فونتى</long>
+      </locale>
+
+      <locale name="uk">
+        <short>Шрифт для моноширинного тексту</short>
+        <long>Шрифт для тексту постійної ширини</long>
+      </locale>
+
+      <locale name="vi">
+        <short>Phông chữ cho fixed text</short>
+        <long>Phông cho văn bản có chữ đều.</long>
+      </locale>
+
+      <locale name="wa">
+        <short>Fonte pol tecse a espåçmint ewal</short>
+        <long>Fonte pol tecse avou des letes a espåçmint ewal.</long>
+      </locale>
+
+      <locale name="xh">
+        <short>Ifonti yombhalo osisigxina</short>
+        <long>Ifonti yombhalo onobubanzi obusisigxina.</long>
+      </locale>
+
+      <locale name="zh_CN">
+        <short>等宽文本字体</short>
+        <long>等宽文本字体。</long>
+      </locale>
+
+      <locale name="zh_TW">
+        <short>固定寬度字型</short>
+        <long>在固定寬度的文字中使用的字型</long>
+      </locale>
+    </schema>
+  </schemalist>
+</gconfschemafile>

@@ -1,0 +1,146 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>Panel Applet Library Reference Manual</title><meta name="generator" content="DocBook XSL Stylesheets V1.66.1"><meta name="description" content="
+This manual documents the interfaces of the panel applet
+library for GNOME 2.x and a short guide to porting applets from
+the GNOME 1.x interfaces.
+      "><link rel="start" href="index.html" title="Panel Applet Library Reference Manual"><link rel="next" href="applet-writing.html" title="Writing Applets"><meta name="generator" content="GTK-Doc V1.2 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="applet-writing.html" title="Writing Applets"><link rel="chapter" href="applet-porting.html" title="Porting Applets from the GNOME 1.x interfaces"><link rel="chapter" href="panel-applet.html" title="The Panel Applet Library"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><div class="book" lang="en"><div class="titlepage"><div><div><table class="navigation" width="100%" cellpadding="2" cellspacing="0"><tr><th valign="middle"><p class="title">Panel Applet Library Reference Manual</p></th></tr></table></div><div><div class="authorgroup"><div class="author"><h3 class="author"><span class="firstname">Mark</span> <span class="surname">McLoughlin</span></h3><div class="affiliation"><div class="address"><p><br>
+            <tt class="email">&lt;<a href="mailto:mark@skynet.ie">mark@skynet.ie</a>&gt;</tt><br>
+          </p></div></div></div></div></div><div><p class="copyright">Copyright © 2001, 2003 Sun Microsystems, Inc.</p></div><div><div class="abstract"><p class="title"><b>Abstract</b></p><p>
+This manual documents the interfaces of the panel applet
+library for GNOME 2.x and a short guide to porting applets from
+the GNOME 1.x interfaces.
+      </p></div></div></div><hr></div><div class="toc"><p><b>Table of Contents</b></p><dl><dt><span class="chapter"><a href="applet-writing.html">Writing Applets</a></span></dt><dd><dl><dt><span class="sect1"><a href="applet-writing.html#hello-world">Hello World Applet</a></span></dt><dt><span class="sect1"><a href="server-files.html">Bonobo Activation .server Files For Applets</a></span></dt><dt><span class="sect1"><a href="applet-popups.html">Defining a Popup Context Menu</a></span></dt><dt><span class="sect1"><a href="panel-signals.html">Detecting Changes in the Panel.</a></span></dt><dt><span class="sect1"><a href="session-saving.html">Session/Preference Saving.</a></span></dt><dt><span class="sect1"><a href="multi-applets.html">Multiple Applets</a></span></dt></dl></dd><dt><span class="chapter"><a href="applet-porting.html">Porting Applets from the GNOME 1.x interfaces</a></span></dt><dd><dl><a href="applet-porting.html#applet-porting-activation">Applet Activation</a>The first thing to change when porting to the new API is
+the header. Include panel-applet.h instead of
+applet-widget.h.Next you need to change how the applet is activated.
+Browsing through old applet's code, its obvious that this was done in
+various ways in the past. The best advice is to hunt out the calls to
+applet_widget_init, applet_widget_new and applet_widget_add.
+applet_widget_new and applet_widget_add are now effectively merged
+into one call panel_applet_new, to which the top-level widget of the
+applet should be passed. applet_widget_init is not neccessary anymore.
+So the new code should look something like this
+#include &lt;panel-applet.h&gt;
+
+static BonoboObject *
+blah_applet_new ()
+{
+        PanelApplet *applet;
+
+	/*
+	 * The old code setting up the applet widgetry
+	 * goes here. So effectively delete calls to
+	 * applet_widget_init and applet_widget_new
+	 * and the replace applet_widget_add with a call
+	 * to panel_applet_new.
+	 */
+
+        applet = panel_applet_new (label);
+
+        return BONOBO_OBJECT (panel_applet_get_control (applet));
+}
+
+static BonoboObject *
+blah_applet_factory (BonoboGenericFactory *this,
+		     const gchar          *iid,
+		     gpointer              data)
+{
+        BonoboObject *applet = NULL;
+
+        if (!strcmp (iid, "OAFIID:BlahApplet"))
+                applet = blah_applet_new ();
+
+        return applet;
+}
+
+
+PANEL_APPLET_BONOBO_FACTORY ("OAFIID:BlahApplet_Factory",
+                             "Blah",
+                             "0",
+                             blah_applet_factory,
+                             NULL)
+      You should use PANEL_APPLET_BONOBO_FACTORY or
+PANEL_APPLET_BONOBO_SHLIB_FACTORY depending on whether you want the
+applet to be out of process or in process.<a href="applet-porting.html#applet-porting-activation-files">Activation files</a>The next thing to do may be to port from a
+.gnorba file to a bonobo-activation
+.server file. You no longer need a .desktop file
+for applets. A .gnorba looks something like this
+:
+[blah]
+type=exe
+repo_id=IDL:GNOME/Applet:1.0
+description=Blah
+location_info=blah-de-blah
+	Your .server file should look like
+this :
+&lt;oaf_info&gt;
+
+&lt;oaf_server iid="OAFIID:BlahApplet"
+            type="exe"
+            location="blah-de-blah-2"&gt;
+
+        &lt;oaf_attribute name="repo_ids" type="stringv"&gt;
+                &lt;item value="IDL:Bonobo/GenericFactory:1.0""/&gt;
+                &lt;item value="IDL:Bonobo/Unknown:1.0"/&gt;
+        &lt;/oaf_attribute&gt;
+        &lt;oaf_attribute name="name" type="string" value="Blah Factory"/&gt;
+        &lt;oaf_attribute name="description" type="string" value="Blah De Blah"/&gt;
+
+&lt;/oaf_server&gt;
+
+&lt;oaf_server iid="OAFIID:BlahApplet"
+            type="factory"
+            location="OAFIID:BlahApplet_Factory"&gt;
+
+        &lt;oaf_attribute name="repo_ids" type="stringv"&gt;
+                &lt;item value="IDL:GNOME/PanelAppletShell:1.0"/&gt;
+                &lt;item value="IDL:Bonobo/Control:1.0"/&gt;
+                &lt;item value="IDL:Bonobo/Unknown:1.0"/&gt;
+        &lt;/oaf_attribute&gt;
+        &lt;oaf_attribute name="name" type="string" value="Blah Applet"/&gt;
+        &lt;oaf_attribute name="description" type="string" value="Blah De Blah"/&gt;
+        &lt;oaf_attribute name="panel:icon" type="string" value="blah-de-blah.png"/&gt;
+
+&lt;/oaf_server&gt;
+
+&lt;/oaf_info&gt;
+	A lot of this should be copied and pasted. The most
+important bit is "panel:icon" which specfies the icon
+that should be displayed in the "Add to Panel" dialog.<a href="applet-porting.html#applet-porting-menus">Context Menu</a>Most applets also place extra menu items into it context
+menu. It might be a good idea to port this next. In GNOME 1.x this was
+done using the applet_widget_register_stock_callback API call. In
+GNOME 2.x 3 things must be doneAn xml desription of the popup menu must be
+written.A description of the verbs must be prepared.
+This is basically a list of callbacks to be call when a certain menu
+item is clicked in the popup.The menu is registered using a call to
+panel_applet_setup_menu.The xml description should look something like this
+:
+static const char fish_menu_xml [] =
+        "&lt;popup name=\"button3\"&gt;\n"
+        "   &lt;menuitem name=\"Properties Item\" verb=\"BlahProperties\" _label=\"Properties ...\"\n"
+        "             pixtype=\"stock\" pixname=\"gtk-properties\"/&gt;\n"
+        "   &lt;menuitem name=\"Help Item\" verb=\"BlahHelp\" _label=\"Help\"\n"
+        "             pixtype=\"stock\" pixname=\"gtk-help\"/&gt;\n"
+        "   &lt;menuitem name=\"About Item\" verb=\"BlahAbout\" _label=\"About ...\"\n"
+        "             pixtype=\"stock\" pixname=\"gnome-stock-about\"/&gt;\n"
+        "&lt;/popup&gt;\n";
+	This could also be in a seperate
+.xml file and loaded with
+panel_applet_setup_menu_from_file. The description of the verbs should
+look something like :
+static const BonoboUIVerb fish_menu_verbs [] = {
+        BONOBO_UI_VERB ("BlahProperties", display_properties_dialog),
+        BONOBO_UI_VERB ("BlahHelp",       display_help_dialog),
+        BONOBO_UI_VERB ("BlahAbout",      display_about_dialog),
+
+        BONOBO_UI_VERB_END
+};
+	This is just a list of callbacks invoked when the menu
+items are clicked. There are other macros you may use other than
+BONOBO_UI_VERB - see
+bonobo-ui-component.h.To actually register the menu you just do something like
+:
+	panel_applet_setup_menu (PANEL_APPLET (blah-&gt;applet),
+                                 blah_menu_xml,
+                                 blah_menu_verbs,
+                                 blah);
+	The last argument is the user_data argument passed back
+to the callbacks.</dl></dd><dt><span class="chapter"><a href="panel-applet.html">The Panel Applet Library</a></span></dt><dd><dl><dt><a href="PanelApplet.html">PanelApplet</a> - The PanelApplet object.</dt><dt><a href="panel-applet-Panel-Applet-GConf-Utilities.html">Panel Applet GConf Utilities</a> - Utility methods for manipulating per-applet GConf preferences.</dt></dl></dd></dl></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"></td><td align="right"><a accesskey="n" href="applet-writing.html"><b>Writing Applets &gt;&gt;</b></a></td></tr></table></body></html>

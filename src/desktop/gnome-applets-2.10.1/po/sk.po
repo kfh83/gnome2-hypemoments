@@ -1,0 +1,4248 @@
+# translation of gnome-applets.gnome-2-4.sk.po to Slovak
+# translation of gnome-applets.HEAD.po to Slovak
+# translation of sk.po to Slovak
+# Slovak translation of sk.po
+# gnome-applets Slovak translation.
+# Copyright (C) 2000, 2001, 2002, 2003, 2004, 2005 Free Software Foundation, Inc.
+# Stanislav Visnovsky <visnovsky@nenya.ms.mff.cuni.cz>, 2000,2001,2002,2003, 2004.
+# Stanislav Višňovský <visnovsky@nenya.ms.mff.cuni.cz>, 2002.
+# Stanislav Visnovsky <visnov@suse.cz>, 2003.
+# Stanislav Visnovsky <visnovsky@kde.org>, 2003.
+# Marcel Telka <marcel@telka.sk>, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-applets\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-01-14 22:13+0100\n"
+"PO-Revision-Date: 2004-03-18 16:53+0100\n"
+"Last-Translator: Marcel Telka <marcel@telka.sk>\n"
+"Language-Team: Slovak <sk-i18n@lists.linux.sk>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural= (n==1) ? 1 : (n>=2 && n<=4) ? 2 : 0;\n"
+
+#: accessx-status/GNOME_AccessxApplet.xml.h:1
+#: battstat/GNOME_BattstatApplet.xml.h:1
+#: charpick/GNOME_CharpickerApplet.xml.h:1 cpufreq/GNOME_CPUFreqApplet.xml.h:1
+#: drivemount/GNOME_DriveMountApplet.xml.h:1 geyes/GNOME_GeyesApplet.xml.h:1
+#: gswitchit/GNOME_GSwitchItApplet.xml.h:2 gtik/GNOME_GtikApplet.xml.h:1
+#: gweather/GNOME_GWeatherApplet.xml.h:1
+#: mini-commander/src/GNOME_MiniCommanderApplet.xml.h:1
+#: mixer/GNOME_MixerApplet.xml.h:1 multiload/GNOME_MultiloadApplet.xml.h:1
+#: stickynotes/GNOME_StickyNotesApplet.xml.h:1
+#: trashapplet/GNOME_Panel_TrashApplet.xml.h:1
+msgid "_About"
+msgstr "_O programe"
+
+#: accessx-status/GNOME_AccessxApplet.xml.h:2
+#: battstat/GNOME_BattstatApplet.xml.h:2
+#: charpick/GNOME_CharpickerApplet.xml.h:2 cpufreq/GNOME_CPUFreqApplet.xml.h:2
+#: drivemount/GNOME_DriveMountApplet.xml.h:2 geyes/GNOME_GeyesApplet.xml.h:2
+#: gswitchit/GNOME_GSwitchItApplet.xml.h:4 gtik/GNOME_GtikApplet.xml.h:2
+#: gweather/GNOME_GWeatherApplet.xml.h:3
+#: mini-commander/src/GNOME_MiniCommanderApplet.xml.h:2
+#: mixer/GNOME_MixerApplet.xml.h:2 multiload/GNOME_MultiloadApplet.xml.h:2
+#: stickynotes/GNOME_StickyNotesApplet.xml.h:3
+#: trashapplet/GNOME_Panel_TrashApplet.xml.h:3
+msgid "_Help"
+msgstr "_Pomocník"
+
+#: accessx-status/GNOME_AccessxApplet.xml.h:3
+msgid "_Keyboard Accessibility Preferences"
+msgstr "Nastavenie _Prístupnosti klávesníc"
+
+#: accessx-status/GNOME_AccessxStatusApplet.server.in.in.h:1
+msgid "AccessX Status Applet Factory"
+msgstr "Vytváracie rozhranie pre applet stavu AccessX"
+
+#: accessx-status/GNOME_AccessxStatusApplet.server.in.in.h:2
+#: accessx-status/applet.c:1338
+msgid "Keyboard Accessibility Status"
+msgstr "Stav prístupnosti klávesnice"
+
+#: accessx-status/GNOME_AccessxStatusApplet.server.in.in.h:3
+msgid "Keyboard Accessibility Status Applet Factory"
+msgstr "Vytváracie rozhranie pre applet stavu prístupnosti klávesnice"
+
+#: accessx-status/GNOME_AccessxStatusApplet.server.in.in.h:4
+msgid "Shows the status of keyboard accessibility features"
+msgstr "Zobrazí stav funkcií pre sprístupnenie klávesnice"
+
+#: accessx-status/applet.c:136 charpick/charpick.c:607
+#: drivemount/drivemount.c:132 geyes/geyes.c:200
+#: gswitchit/gswitchit-applet.c:591 trashapplet/src/trashapplet.c:681
+msgid "translator_credits"
+msgstr "Stanislav Višňovský"
+
+#: accessx-status/applet.c:157 accessx-status/applet.c:998
+#: accessx-status/applet.c:1138 accessx-status/applet.c:1341
+msgid "AccessX Status"
+msgstr "Stav AccessX"
+
+#: accessx-status/applet.c:158
+msgid "Copyright (C) 2003 Sun Microsystems"
+msgstr "Copyright (C) 2003 Sun Microsystems"
+
+#: accessx-status/applet.c:159
+msgid "Shows the state of AccessX features such as latched modifiers"
+msgstr "Zobrazuje stav funkcií AccessX, ako sú prepínancie modifikátory"
+
+#: accessx-status/applet.c:198
+#, c-format
+msgid "There was an error launching the help viewer : %s"
+msgstr "Pri pokuse o spustenie prehliadača Pomocníka nastala chyba: %s"
+
+#: accessx-status/applet.c:237
+#, c-format
+msgid "There was an error launching the keyboard capplet : %s"
+msgstr ""
+"Pri pokuse o spustenie appletu ovládacieho centra pre klávesnice nastala "
+"chyba: %s"
+
+#. Note to translators: the first letter of the alphabet, not the indefinite article
+#: accessx-status/applet.c:486 accessx-status/applet.c:524
+msgid "a"
+msgstr "a"
+
+#: accessx-status/applet.c:999 accessx-status/applet.c:1139
+msgid "Shows keyboard status when accessibility features are used."
+msgstr "Zobrazí stav klávesnice pre sprístupnenie pri zapnutí sprístupnenia."
+
+#: accessx-status/applet.c:1033
+msgid "XKB Extension is not enabled"
+msgstr "Rozšírenie XKB nie je povolené"
+
+#: accessx-status/applet.c:1038
+msgid "Unknown error"
+msgstr "Neznáma chzba"
+
+#: accessx-status/applet.c:1046
+#, c-format
+msgid "Error: %s"
+msgstr "Chyba: %s"
+
+#: accessx-status/applet.c:1343
+msgid "Displays current state of keyboard accessibility features"
+msgstr "Zobrazuje aktuálny stav funkcií pre sprístupnenie klávesnice"
+
+#: battstat/GNOME_BattstatApplet.server.in.in.h:1
+#: battstat/battstat_applet.c:966 battstat/battstat_applet.c:1461
+msgid "Battery Charge Monitor"
+msgstr "Monitor nabitia batérií"
+
+#: battstat/GNOME_BattstatApplet.server.in.in.h:2
+msgid "Battstat Factory"
+msgstr "Vytváracie rozhranie pre Battstat"
+
+#: battstat/GNOME_BattstatApplet.server.in.in.h:3
+#: battstat/battstat_applet.c:1462
+msgid "Monitor a laptop's remaining power"
+msgstr "Sleduje zostávajúce nabitie batérií notebooku"
+
+#: battstat/GNOME_BattstatApplet.xml.h:3
+#: charpick/GNOME_CharpickerApplet.xml.h:3 cpufreq/GNOME_CPUFreqApplet.xml.h:3
+#: geyes/GNOME_GeyesApplet.xml.h:3 gtik/GNOME_GtikApplet.xml.h:3
+#: gweather/GNOME_GWeatherApplet.xml.h:4
+#: mini-commander/src/GNOME_MiniCommanderApplet.xml.h:3
+#: mixer/GNOME_MixerApplet.xml.h:5 multiload/GNOME_MultiloadApplet.xml.h:4
+#: stickynotes/GNOME_StickyNotesApplet.xml.h:5
+msgid "_Preferences"
+msgstr "Nas_tavenia"
+
+#: battstat/GNOME_BattstatApplet.xml.h:4
+msgid "_Suspend Computer..."
+msgstr "_Suspendovať počítač..."
+
+#: battstat/battstat.schemas.in.h:1
+msgid "Beep for warnings"
+msgstr "Pípnuť pre varovania"
+
+#: battstat/battstat.schemas.in.h:2
+msgid "Beep when displaying a warning"
+msgstr "Pípnuť pri zobrazení varovania"
+
+#: battstat/battstat.schemas.in.h:3
+msgid "Command to send to suspend the computer"
+msgstr "Príkaz pre uspanie počítača"
+
+#: battstat/battstat.schemas.in.h:4
+msgid "Drain from top"
+msgstr "Vyprázdniť zhora"
+
+#: battstat/battstat.schemas.in.h:5
+msgid "Full Battery Notification"
+msgstr "Upozornenie na plné batérie"
+
+#: battstat/battstat.schemas.in.h:6
+msgid "Low Battery Notification"
+msgstr "Upozornenie na skoro prázdne batérie"
+
+#: battstat/battstat.schemas.in.h:7
+msgid "Notify user when the battery is full"
+msgstr "Upozorniť, že sú batérie plne dobité"
+
+#: battstat/battstat.schemas.in.h:8
+msgid "Notify user when the battery is low"
+msgstr "Upozorniť, že sú batérie skoro vybité"
+
+#: battstat/battstat.schemas.in.h:9
+msgid "Orange value level"
+msgstr "Hodnota oranžovej úrovne"
+
+#: battstat/battstat.schemas.in.h:10
+msgid "Red value level"
+msgstr "Hodnota červenej úrovne"
+
+#: battstat/battstat.schemas.in.h:11
+msgid "Show battery status"
+msgstr "Zobraziť stav batérií"
+
+#: battstat/battstat.schemas.in.h:12
+msgid "Show percent full label"
+msgstr "Zobraziť popis nabitosti"
+
+#: battstat/battstat.schemas.in.h:13
+msgid "Show the battery"
+msgstr "Zobraziť batérie"
+
+#: battstat/battstat.schemas.in.h:14
+msgid "Show the battery meter draining from the top of the battery"
+msgstr "Vyprázdňovať zobrazený stav batérie zhora"
+
+#: battstat/battstat.schemas.in.h:15
+msgid "Suspend Command"
+msgstr "Príkaz na uspanie"
+
+#: battstat/battstat.schemas.in.h:16
+msgid "The battery level below which the battery is displayed as orange."
+msgstr "Úroveň batérií pod touto hodnotou sú zobrazené oranžovou farbou."
+
+#: battstat/battstat.schemas.in.h:17
+msgid "The battery level below which the battery is displayed as red."
+msgstr "Úroveň batérií pod touto hodnotou sú zobrazené červenou farbou."
+
+#: battstat/battstat.schemas.in.h:18
+msgid "The battery level below which the battery is displayed as yellow."
+msgstr "Úroveň batérií pod touto hodnotou sú zobrazené žltou farbou."
+
+#: battstat/battstat.schemas.in.h:19
+msgid "Yellow value level"
+msgstr "Hodnota žltej úrovne"
+
+#: battstat/battstat_applet.c:63
+msgid "System is running on AC power"
+msgstr "Systém beží zo siete"
+
+#: battstat/battstat_applet.c:64
+msgid "System is running on battery power"
+msgstr "Systém beží na batérie"
+
+#: battstat/battstat_applet.c:358
+#, c-format
+msgid "Battery charged (%d%%)"
+msgstr "Batérie sú dobité (%d %%)"
+
+#: battstat/battstat_applet.c:360
+#, c-format
+msgid "Unknown time (%d%%) remaining"
+msgstr "Zostáva neznámy čas (%d %%)"
+
+#: battstat/battstat_applet.c:362
+#, c-format
+msgid "Unknown time (%d%%) until charged"
+msgstr ""
+
+#: battstat/battstat_applet.c:367
+#, c-format
+msgid "%d minute (%d%%) remaining"
+msgid_plural "%d minutes (%d%%) remaining"
+msgstr[0] "zostáva %d minút (%d %%)"
+msgstr[1] "zostáva %d minúta (%d %%)"
+msgstr[2] "zostávajú %d minúty (%d %%)"
+
+#: battstat/battstat_applet.c:372
+#, c-format
+msgid "%d minute until charged (%d%%)"
+msgid_plural "%d minutes until charged (%d%%)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: battstat/battstat_applet.c:378
+#, c-format
+msgid "%d hour (%d%%) remaining"
+msgid_plural "%d hours (%d%%) remaining"
+msgstr[0] "zostáva %d hodín (%d %%)"
+msgstr[1] "zostáva %d hodina (%d %%)"
+msgstr[2] "zostávajú %d hodiny (%d %%)"
+
+#: battstat/battstat_applet.c:383
+#, c-format
+msgid "%d hour until charged (%d%%)"
+msgid_plural "%d hours until charged (%d%%)"
+msgstr[0] ""
+msgstr[1] ""
+
+#. TRANSLATOR: "%d %s %d %s" are "%d hours %d minutes"
+#. * Swap order with "%2$s %2$d %1$s %1$d if needed
+#: battstat/battstat_applet.c:390
+#, c-format
+msgid "%d %s %d %s (%d%%) remaining"
+msgstr "zostáva %d %s %d %s (%d %%)"
+
+#: battstat/battstat_applet.c:391 battstat/battstat_applet.c:398
+msgid "hour"
+msgid_plural "hours"
+msgstr[0] "hodín"
+msgstr[1] "hodina"
+msgstr[2] "hodiny"
+
+#: battstat/battstat_applet.c:392 battstat/battstat_applet.c:399
+msgid "minute"
+msgid_plural "minutes"
+msgstr[0] "minút"
+msgstr[1] "minúta"
+msgstr[2] "minúty"
+
+#. TRANSLATOR: "%d %s %d %s" are "%d hours %d minutes"
+#. * Swap order with "%2$s %2$d %1$s %1$d if needed
+#: battstat/battstat_applet.c:397
+#, c-format
+msgid "%d %s %d %s until charged (%d%%)"
+msgstr ""
+
+#: battstat/battstat_applet.c:413 battstat/battstat_applet.c:477
+msgid "Battery Notice"
+msgstr "Batérie o batériách"
+
+#: battstat/battstat_applet.c:437
+msgid "Your battery is now fully recharged"
+msgstr "Batérie sú plne dobité"
+
+#: battstat/battstat_applet.c:472
+msgid "Your battery is running low"
+msgstr ""
+
+#: battstat/battstat_applet.c:474
+msgid "To avoid losing work please power off, suspend or plug your laptop in."
+msgstr ""
+
+#: battstat/battstat_applet.c:541
+msgid "No battery present"
+msgstr "Žiadna batéria nie je dostupná"
+
+#: battstat/battstat_applet.c:544
+msgid "Battery status unknown"
+msgstr "Neznámy stav batérie"
+
+#: battstat/battstat_applet.c:693
+msgid "N/A"
+msgstr "N/A"
+
+#: battstat/battstat_applet.c:921
+#, c-format
+msgid ""
+"An error occured while launching the Suspend command: %s\n"
+"Please try to correct this error"
+msgstr ""
+"Nastala chyba pri pokuse o spustenie príkazu na suspendovanie: %s\n"
+"Prosím, opravte tento problém"
+
+#: battstat/battstat_applet.c:925
+#, c-format
+msgid "The Suspend command '%s' was unsuccessful."
+msgstr "Príkaz pre uspanie '%s' nebol úspešný."
+
+#: battstat/battstat_applet.c:927
+msgid "The Suspend command was unsuccessful."
+msgstr "Príkaz pre uspanie nebol úspešný."
+
+#: battstat/battstat_applet.c:935
+msgid ""
+"Suspend command wasn't setup correctly in the preferences.\n"
+"Please change the preferences and try again."
+msgstr ""
+"Príkaz pre suspendovanie nie je správne nastavený.\n"
+"Prosím, zmeňte nastavenie a skúste to znovu."
+
+#. if your charset supports it, please replace the "o" in
+#. * "Jorgen" into U00F6
+#: battstat/battstat_applet.c:951
+msgid "Jorgen Pehrson <jp@spektr.eu.org>"
+msgstr "Jörgen Pehrson <jp@spektr.eu.org>"
+
+#: battstat/battstat_applet.c:971
+msgid "This utility shows the status of your laptop battery."
+msgstr "Tento nástroj zobrazuje stav batérií vášho prenosného počítača."
+
+#: battstat/battstat_applet.c:975 charpick/charpick.c:619
+#: cpufreq/src/cpufreq-applet.c:222 gtik/gtik.c:738
+#: gweather/gweather-about.c:56 mini-commander/src/about.c:54
+#: mixer/applet.c:1019 multiload/main.c:66
+#: stickynotes/stickynotes_applet_callbacks.c:442
+msgid "translator-credits"
+msgstr ""
+"Stanislav Višňovský\n"
+"Marcel Telka <marcel@telka.sk>"
+
+#: battstat/battstat_applet.glade.h:1 cpufreq/cpufreq-preferences.glade.h:1
+#: gswitchit/gswitchit-properties.glade.h:1
+#: mini-commander/src/mini-commander.glade.h:1
+#: stickynotes/stickynotes.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: battstat/battstat_applet.glade.h:2
+msgid "<b>Appearance</b>"
+msgstr "<b>Vzhľad</b>"
+
+#: battstat/battstat_applet.glade.h:3
+msgid "<b>Suspend</b>"
+msgstr "<b>Uspať</b>"
+
+#: battstat/battstat_applet.glade.h:4
+msgid "<b>Warnings</b>"
+msgstr "<b>Varovania</b>"
+
+#: battstat/battstat_applet.glade.h:5
+msgid "Battery Charge Monitor Preferences"
+msgstr "Monitor nabitia batérií"
+
+#: battstat/battstat_applet.glade.h:6
+msgid "S_uspend command:"
+msgstr "Príkaz na u_spanie:"
+
+#: battstat/battstat_applet.glade.h:7
+msgid "Show _battery status"
+msgstr "Zobraziť stav _batérií"
+
+#: battstat/battstat_applet.glade.h:8
+msgid "Show _percentage remaining"
+msgstr "Zobraziť zostávajúce _percentá"
+
+#: battstat/battstat_applet.glade.h:9
+msgid "Show _time remaining"
+msgstr "Zobraziť zostávajúci č_as"
+
+#: battstat/battstat_applet.glade.h:10
+msgid "Show power _connection status"
+msgstr "Zobraziť stav zapojenia do _siete"
+
+#: battstat/battstat_applet.glade.h:11
+msgid "War_n when battery is fully re-charged"
+msgstr "_Upozorniť, že sú batérie plne dobité"
+
+#: battstat/battstat_applet.glade.h:12
+msgid "_Show time/percentage remaining:"
+msgstr ""
+
+#: battstat/battstat_applet.glade.h:13
+msgid "_Warn when battery charge is low"
+msgstr "U_pozorniť, že sú batérie skoro vybité"
+
+#: battstat/properties.c:262 drivemount/drivemount.c:156
+#: mini-commander/src/preferences.c:368
+#: stickynotes/stickynotes_applet_callbacks.c:406
+#: stickynotes/stickynotes_applet_callbacks.c:625
+#: trashapplet/src/trashapplet.c:648
+#, c-format
+msgid "There was an error displaying help: %s"
+msgstr "Pri pokuse o zobrazenie Pomocníka nastala chyba: %s"
+
+#: battstat/sounds/battstat_applet.soundlist.in.h:1
+msgid "Battery Status Utility"
+msgstr "Nástroj pre stav batérií"
+
+#: battstat/sounds/battstat_applet.soundlist.in.h:2
+msgid "Battery fully re-charged"
+msgstr "Batérie sú plne dobité"
+
+#: battstat/sounds/battstat_applet.soundlist.in.h:3
+msgid "Battery power low"
+msgstr "Slabé batérie"
+
+#: charpick/GNOME_CharpickerApplet.server.in.in.h:1 charpick/charpick.c:610
+#: charpick/charpick.c:750 charpick/properties.c:449
+msgid "Character Palette"
+msgstr "Paleta znakov"
+
+#: charpick/GNOME_CharpickerApplet.server.in.in.h:2
+msgid "Charpicker Applet Factory"
+msgstr "Vytváracie rozhranie pre applet Charpicker"
+
+#: charpick/GNOME_CharpickerApplet.server.in.in.h:3 charpick/charpick.c:750
+msgid "Insert characters"
+msgstr "Vkladanie znakov"
+
+#: charpick/charpick.c:447
+msgid "Available palettes"
+msgstr "Dostupné palety"
+
+#. TRANSLATOR: This sentance reads something like 'Insert "PILCROW SIGN"'
+#. *             hopefully, the name of the unicode character has already
+#. *             been translated.
+#.
+#: charpick/charpick.c:489
+#, c-format
+msgid "Insert \"%s\""
+msgstr ""
+
+#: charpick/charpick.c:492
+#, fuzzy
+msgid "Insert special character"
+msgstr "Vkladanie špeciálnych znakov"
+
+#: charpick/charpick.c:496
+#, fuzzy, c-format
+msgid "insert special character %s"
+msgstr "Vkladanie špeciálnych znakov"
+
+#. If your charset supports it, please use U00F1 to replace the "n"
+#. * in "Muniz".
+#: charpick/charpick.c:596
+msgid "Alexandre Muniz <munizao@xprt.net>"
+msgstr "Alexandre Muñiz <munizao@xprt.net>"
+
+#: charpick/charpick.c:614
+msgid ""
+"Gnome Panel applet for selecting strange characters that are not on my "
+"keyboard. Released under GNU General Public Licence."
+msgstr ""
+"Applet panelu pre výber divných znakov, ktoré nie sú na vašej klávesnici. "
+"Vydané pod licenciou GNU General Public Licence."
+
+#: charpick/charpick.schemas.in.h:1
+msgid "Characters shown on applet startup"
+msgstr "Znaky zobrazené v applete po spustení"
+
+#: charpick/charpick.schemas.in.h:2
+msgid "DEPRECATED - Characters shown on applet startup"
+msgstr "ZASTARALÉ - Znaky zobrazené v applete pri spustení"
+
+#: charpick/charpick.schemas.in.h:3 charpick/properties.c:376
+msgid "List of available palettes"
+msgstr "Zoznam dostupných paliet"
+
+#: charpick/charpick.schemas.in.h:4
+msgid "List of strings containing the available palettes"
+msgstr "Zoznam reťazcov obsahujúcich dostupné palety"
+
+#: charpick/charpick.schemas.in.h:5
+msgid ""
+"The string that the user had selected when the applet was last used. This "
+"string will be displayed when the user starts the applet."
+msgstr ""
+"Reťaec vybraný používateľom pri poslednom použití appletu. Je zobrazený pri "
+"budúcom spustení."
+
+#: charpick/properties.c:24
+msgid "_Edit"
+msgstr "_Upraviť"
+
+#: charpick/properties.c:113
+msgid "_Palette:"
+msgstr "_Paleta:"
+
+#: charpick/properties.c:121
+msgid "Palette entry"
+msgstr "Položka palety"
+
+#: charpick/properties.c:122
+msgid "Modify a palette by adding or removing characters"
+msgstr "Upravte paletu pridaním alebo odstránením znakov"
+
+#: charpick/properties.c:236
+msgid "Add Palette"
+msgstr "Pridať paletu"
+
+#: charpick/properties.c:273
+msgid "Edit Palette"
+msgstr "Upraviť paletu"
+
+#: charpick/properties.c:375
+msgid "Palettes list"
+msgstr "Zoznam paliet"
+
+#: charpick/properties.c:454
+msgid "_Palettes:"
+msgstr "_Paletay:"
+
+#: charpick/properties.c:470
+msgid "Add button"
+msgstr "Tlačidlo Pridať"
+
+#: charpick/properties.c:471
+msgid "Click to add a new palette"
+msgstr "Kliknutím pridáte novú paletu"
+
+#: charpick/properties.c:478
+msgid "Edit button"
+msgstr "Tlačidlo Upraviť"
+
+#: charpick/properties.c:479
+msgid "Click to edit the selected palette"
+msgstr "Kliknutím upravíte vybranú paletu"
+
+#: charpick/properties.c:486
+msgid "Delete button"
+msgstr "Tlačidlo Odstrániť"
+
+#: charpick/properties.c:487
+msgid "Click to delete the selected palette"
+msgstr "Kliknutím odstránite vybranú paletu"
+
+#: charpick/properties.c:539
+msgid "Character Palette Preferences"
+msgstr "Nastavenie Palety znakov"
+
+#: cpufreq/GNOME_CPUFreqApplet.server.in.in.h:1
+#: cpufreq/src/cpufreq-applet.c:214 cpufreq/src/cpufreq-applet.c:766
+msgid "CPU Frequency Scaling Monitor"
+msgstr ""
+
+#: cpufreq/GNOME_CPUFreqApplet.server.in.in.h:2
+msgid "Monitor the CPU Frequency Scaling"
+msgstr ""
+
+#: cpufreq/GNOME_CPUFreqApplet.server.in.in.h:3
+msgid "Utility"
+msgstr "Nástroj"
+
+#: cpufreq/cpufreq-applet.schemas.in.h:1
+msgid ""
+"A 0 value mean to show cpu frequency, 1 to show frequency and units and 2 to "
+"show percentage instead of frequency."
+msgstr ""
+
+#: cpufreq/cpufreq-applet.schemas.in.h:2
+msgid ""
+"A 0 value mean to show the applet in graphic mode (pixmap only), 1 to show "
+"the applet in text mode (not to show the pixmap) and 2 to show the applet in "
+"graphic and text mode."
+msgstr ""
+
+#: cpufreq/cpufreq-applet.schemas.in.h:3
+#, fuzzy
+msgid "CPU to Monitor"
+msgstr "Monitor"
+
+#: cpufreq/cpufreq-applet.schemas.in.h:4
+msgid "Mode to show cpu usage"
+msgstr ""
+
+#: cpufreq/cpufreq-applet.schemas.in.h:5
+msgid "Mode to show when show_mode is text or both"
+msgstr ""
+
+#: cpufreq/cpufreq-applet.schemas.in.h:6
+msgid ""
+"Set the CPU to monitor. In a single processor system you don't have to "
+"change it."
+msgstr ""
+
+#: cpufreq/cpufreq-preferences.glade.h:2
+msgid "<b>Display Settings</b>"
+msgstr "<b>Nastavenia displeja</b>"
+
+#: cpufreq/cpufreq-preferences.glade.h:3
+msgid "<b>Monitor Settings</b>"
+msgstr "<b>Nastavenia monitora</b>"
+
+#: cpufreq/cpufreq-preferences.glade.h:4
+msgid "CPU Frequency Monitor Preferences"
+msgstr "Parametre sledovania frekvencie procesora"
+
+#: cpufreq/cpufreq-preferences.glade.h:5
+msgid "Show CPU frequency as _frequency"
+msgstr "Zobraziť frekvenciu procesora ako _frekvenciu"
+
+#: cpufreq/cpufreq-preferences.glade.h:6
+msgid "Show CPU frequency as _percentage"
+msgstr "Zobraziť silu signálu v _percentách"
+
+#: cpufreq/cpufreq-preferences.glade.h:7
+msgid "Show frequency _units"
+msgstr "Zobraziť jednotky frekvencie"
+
+#: cpufreq/cpufreq-preferences.glade.h:8
+msgid "_Monitored CPU:"
+msgstr "_Sledovaný procesor:"
+
+#: cpufreq/cpufreq-preferences.glade.h:9
+msgid "_Show in mode:"
+msgstr "_Zobraziť režime:"
+
+#: cpufreq/src/cpufreq-applet.c:184 cpufreq/src/cpufreq-prefs.c:246
+msgid "Could not open help document"
+msgstr "Nepodarilo sa otvoriť dokument pomocníka"
+
+#: cpufreq/src/cpufreq-applet.c:217
+#, fuzzy
+msgid "This utility shows the current CPU Frequency Scaling."
+msgstr "Tento nástroj zobrazuje stav bezdrôtového pripojenia."
+
+#: cpufreq/src/cpufreq-applet.c:767
+#, fuzzy
+msgid "This utility shows the current CPU Frequency"
+msgstr "Tento nástroj zobrazuje stav bezdrôtového pripojenia"
+
+#: cpufreq/src/cpufreq-prefs.c:310
+#, fuzzy
+msgid "Graphic"
+msgstr "Veľkosť grafu"
+
+#: cpufreq/src/cpufreq-prefs.c:315
+msgid "Text"
+msgstr "Text"
+
+#: cpufreq/src/cpufreq-prefs.c:320
+msgid "Graphic and Text"
+msgstr ""
+
+#: cpufreq/src/cpufreq-monitor-cpuinfo.c:182
+msgid "Frequency Scaling Unsupported"
+msgstr ""
+
+#. If there is no cpufreq support it shows only the cpu frequency,
+#. * I thi nk is better than do nothing. I have to notify it to the user, because
+#. * he could think   that cpufreq is supported but it doesn't work succesfully
+#.
+#: cpufreq/src/cpufreq-monitor-factory.c:44
+msgid "CPU frequency scaling unsupported"
+msgstr ""
+
+#: cpufreq/src/cpufreq-monitor-factory.c:45
+msgid ""
+"You will not be able to modify the frequency of your machine.  Your machine "
+"may be misconfigured or not have hardware support for CPU frequency scaling."
+msgstr ""
+
+#: cpufreq/src/cpufreq-monitor-procfs.c:249 cpufreq/src/cpufreq-popup.c:215
+#: gweather/weather.c:277 gweather/weather.c:1096 gweather/weather.c:1110
+#: gweather/weather.c:1122 gweather/weather.c:1137 gweather/weather.c:1153
+#: gweather/weather.c:1184 gweather/weather.c:1196 gweather/weather.c:1215
+#: gweather/weather.c:1243 gweather/weather.c:1256 gweather/weather.c:1276
+msgid "Unknown"
+msgstr "Neznámy"
+
+#: drivemount/GNOME_DriveMountApplet.server.in.in.h:1
+#: drivemount/drivemount.c:126
+msgid "Disk Mounter"
+msgstr "Pripojenie diskov"
+
+#: drivemount/GNOME_DriveMountApplet.server.in.in.h:2
+msgid "Drive Mount Applet Factory"
+msgstr "Vytváracie rozhranie pre applet Pripojenie diskov"
+
+#: drivemount/GNOME_DriveMountApplet.server.in.in.h:3
+msgid "Factory for drive mount applet"
+msgstr "Vytváracie rozhranie pre applet Pripojenie diskov"
+
+#: drivemount/GNOME_DriveMountApplet.server.in.in.h:4
+msgid "Mount local disks and devices"
+msgstr "Pripojenie lokálnych diskov a zariadení"
+
+#: drivemount/drive-button.c:319 drivemount/drive-button.c:327
+#, fuzzy, c-format
+msgid ""
+"%s\n"
+"(mounted)"
+msgstr " pripojené"
+
+#: drivemount/drive-button.c:321 drivemount/drive-button.c:329
+#, fuzzy, c-format
+msgid ""
+"%s\n"
+"(not mounted)"
+msgstr " nepripojené"
+
+#: drivemount/drive-button.c:323
+#, fuzzy, c-format
+msgid ""
+"%s\n"
+"(not connected)"
+msgstr "nepripojený"
+
+#: drivemount/drive-button.c:495
+#, c-format
+msgid ""
+"<span weight=\"bold\" size=\"larger\">Cannot execute '%s'</span>\n"
+"%s"
+msgstr ""
+
+#: drivemount/drive-button.c:518
+#, fuzzy
+msgid "Mount Error"
+msgstr "Monitor"
+
+#: drivemount/drive-button.c:521
+#, fuzzy
+msgid "Unmount Error"
+msgstr "Ikona _odpojený:"
+
+#: drivemount/drive-button.c:524
+#, fuzzy
+msgid "Eject Error"
+msgstr "Vysunúť"
+
+#: drivemount/drive-button.c:527
+msgid "Error"
+msgstr "Chyba"
+
+#: drivemount/drive-button.c:672
+#, c-format
+msgid "_Open %s"
+msgstr ""
+
+#: drivemount/drive-button.c:681
+#, c-format
+msgid "_Mount %s"
+msgstr ""
+
+#: drivemount/drive-button.c:688
+#, c-format
+msgid "Un_mount %s"
+msgstr ""
+
+#: drivemount/drive-button.c:695
+#, fuzzy, c-format
+msgid "_Eject %s"
+msgstr "_Vysunúť"
+
+#: drivemount/drivemount.c:129
+msgid "Applet for mounting and unmounting block volumes."
+msgstr "Applet pri pripojenie a odpojenie diskov."
+
+#: drivemount/drivemount.schemas.in.h:1
+msgid "Interval timeout to check mount point status"
+msgstr "Interval, po ktorom kontrolovať stav bodu pripojenia"
+
+#: drivemount/drivemount.schemas.in.h:2
+msgid "Time in seconds between status updates"
+msgstr "Čas v sekundách medzi aktualizáciami stavu"
+
+#: geyes/GNOME_GeyesApplet.server.in.in.h:1
+msgid "A set of eyeballs for your panel"
+msgstr "Oči pre váš panel"
+
+#: geyes/GNOME_GeyesApplet.server.in.in.h:2 geyes/geyes.c:220
+#: geyes/geyes.c:458 geyes/geyes.c:460
+msgid "Geyes"
+msgstr "Geyes"
+
+#: geyes/GNOME_GeyesApplet.server.in.in.h:3
+msgid "Geyes Applet Factory"
+msgstr "Vytváracie rozhranie pre Geyes"
+
+#: geyes/geyes.c:221
+msgid "Copyright (C) 1999 Dave Camp"
+msgstr "Copyright (C) 1999 Dave Camp"
+
+#: geyes/geyes.c:222
+msgid "A goofy little xeyes clone for the GNOME panel."
+msgstr "Klon slávnych X očí pre GNOME panel."
+
+#: geyes/geyes.c:461
+msgid "The eyes look in the direction of the mouse pointer"
+msgstr "Oči sledujú kurzor myši"
+
+#: geyes/geyes.schemas.in.h:1
+msgid "Directory in which the theme is located"
+msgstr "Priečinok, kde je umiestnená téma"
+
+#: geyes/themes.c:123
+msgid "Can not launch the eyes applet."
+msgstr "Nepodarilo sa spustiť applet Oči."
+
+#: geyes/themes.c:124
+msgid "There was a fatal error while trying to load the theme."
+msgstr "Pri pokuse o načítanie témy nastala kritická chyba."
+
+#: geyes/themes.c:295
+msgid "Geyes Preferences"
+msgstr "Nastavenie Geyes"
+
+#: geyes/themes.c:330
+msgid "Themes"
+msgstr "Témy"
+
+#: geyes/themes.c:351
+msgid "_Select a theme:"
+msgstr "_Vyberte tému:"
+
+#: gkb-new/xmodmap/base.xml.in.h:1 gkb-new/xmodmap.sun/base.xml.in.h:1
+msgid "Alt+Control changes layout."
+msgstr ""
+
+#: gkb-new/xmodmap/base.xml.in.h:2 gkb-new/xmodmap.sun/base.xml.in.h:2
+#, fuzzy
+msgid "Alt+Shift changes layout."
+msgstr "_Prepnúť rozloženie:"
+
+#: gkb-new/xmodmap/base.xml.in.h:3
+msgid "Arabic keymap"
+msgstr "Arabská"
+
+#: gkb-new/xmodmap/base.xml.in.h:4
+msgid "Armenian"
+msgstr "Arménska"
+
+#: gkb-new/xmodmap/base.xml.in.h:5
+msgid "Basque"
+msgstr "Baskitsko"
+
+#: gkb-new/xmodmap/base.xml.in.h:6
+msgid "Belgian"
+msgstr "Belgická"
+
+#: gkb-new/xmodmap/base.xml.in.h:7 gkb-new/xmodmap.sun/base.xml.in.h:6
+msgid "Both Alt keys together change layout."
+msgstr ""
+
+#: gkb-new/xmodmap/base.xml.in.h:8 gkb-new/xmodmap.sun/base.xml.in.h:7
+msgid "Both Ctrl keys together change layout."
+msgstr ""
+
+#: gkb-new/xmodmap/base.xml.in.h:9 gkb-new/xmodmap.sun/base.xml.in.h:8
+msgid "Both Shift keys together change layout."
+msgstr ""
+
+#: gkb-new/xmodmap/base.xml.in.h:10
+msgid "Brazil Portuguese keymap"
+msgstr "Brazílska portugalská"
+
+#: gkb-new/xmodmap/base.xml.in.h:11
+msgid "Bulgarian Cyrillic"
+msgstr "Bulharská azbuka"
+
+#: gkb-new/xmodmap/base.xml.in.h:12
+msgid "Bulgarian keymap"
+msgstr "Bulharská"
+
+#: gkb-new/xmodmap/base.xml.in.h:13 gkb-new/xmodmap.sun/base.xml.in.h:16
+msgid "CapsLock key changes layout."
+msgstr ""
+
+#: gkb-new/xmodmap/base.xml.in.h:14 gkb-new/xmodmap.sun/base.xml.in.h:17
+msgid "Control+Shift changes layout."
+msgstr ""
+
+#: gkb-new/xmodmap/base.xml.in.h:15
+msgid "Czech keymap"
+msgstr "Česká"
+
+#: gkb-new/xmodmap/base.xml.in.h:16
+msgid "Danish keymap"
+msgstr "Dánska"
+
+#: gkb-new/xmodmap/base.xml.in.h:17
+msgid "Dutch keymap"
+msgstr "Holandská"
+
+#: gkb-new/xmodmap/base.xml.in.h:18
+msgid "English keymap"
+msgstr "Anglická"
+
+#: gkb-new/xmodmap/base.xml.in.h:19
+msgid "Estonian keymap"
+msgstr "Estónska"
+
+#: gkb-new/xmodmap/base.xml.in.h:20
+msgid "Finnish keymap"
+msgstr "Fínska"
+
+#: gkb-new/xmodmap/base.xml.in.h:21
+msgid "French Swiss"
+msgstr "Švajčiarska francúzska"
+
+#: gkb-new/xmodmap/base.xml.in.h:22
+msgid "French Swiss keymap"
+msgstr "Švajčiarska francúzska"
+
+#: gkb-new/xmodmap/base.xml.in.h:23
+msgid "French keymap"
+msgstr "Francúzska"
+
+#: gkb-new/xmodmap/base.xml.in.h:24
+msgid "French-Canadian 105-key"
+msgstr "Kanadská francúzska 105 kláves"
+
+#: gkb-new/xmodmap/base.xml.in.h:25
+msgid "GB 102-key"
+msgstr "GB 102 kláves"
+
+#: gkb-new/xmodmap/base.xml.in.h:26
+msgid "GB 105-key"
+msgstr "GB 105 klávec"
+
+#: gkb-new/xmodmap/base.xml.in.h:27 gkb-new/xmodmap.sun/base.xml.in.h:27
+#, fuzzy
+msgid "Generic Keyboard"
+msgstr "Vyberte rozloženie"
+
+#: gkb-new/xmodmap/base.xml.in.h:28
+msgid "Georgian Latin"
+msgstr "Gruzínska Latin"
+
+#: gkb-new/xmodmap/base.xml.in.h:29
+msgid "Georgian Russian layout"
+msgstr "Gruzínska ruská"
+
+#: gkb-new/xmodmap/base.xml.in.h:30
+msgid "Georgian keymap"
+msgstr "Gruzínska"
+
+#: gkb-new/xmodmap/base.xml.in.h:31
+msgid "German"
+msgstr "Nemecká"
+
+#: gkb-new/xmodmap/base.xml.in.h:32
+msgid "German Swiss with Euro"
+msgstr "Švajčiarska nemecká s Euro"
+
+#: gkb-new/xmodmap/base.xml.in.h:33
+msgid "German keymap"
+msgstr "Nemecká"
+
+#: gkb-new/xmodmap/base.xml.in.h:34
+msgid "Greek keymap"
+msgstr "Grécka"
+
+#: gkb-new/xmodmap/base.xml.in.h:35
+msgid "Hebrew keymap"
+msgstr "Hebrejská"
+
+#: gkb-new/xmodmap/base.xml.in.h:36
+msgid "Hungarian 101-key latin 1"
+msgstr "Maďarská 101 kláves latin 1"
+
+#: gkb-new/xmodmap/base.xml.in.h:37
+msgid "Hungarian 101-key latin 2"
+msgstr "Maďarská 101 kláves latin 2"
+
+#: gkb-new/xmodmap/base.xml.in.h:38
+msgid "Hungarian 105-key latin 1"
+msgstr "Maďarská 105 kláves latin 1"
+
+#: gkb-new/xmodmap/base.xml.in.h:39
+msgid "Hungarian 105-key latin 2"
+msgstr "Maďarská 105 kláves latin 2"
+
+#: gkb-new/xmodmap/base.xml.in.h:40
+msgid "Hungarian PC/AT 101 keyboard"
+msgstr "Maďarská PC/AT 101 kláves"
+
+#: gkb-new/xmodmap/base.xml.in.h:41
+msgid "Hungarian latin1"
+msgstr "Maďarská latin1"
+
+#: gkb-new/xmodmap/base.xml.in.h:42
+msgid "Icelandic keymap"
+msgstr "Islandská"
+
+#: gkb-new/xmodmap/base.xml.in.h:43
+msgid "Italian keymap"
+msgstr "Talianska"
+
+#: gkb-new/xmodmap/base.xml.in.h:44
+msgid "Japanese keymap"
+msgstr "Japonská"
+
+#: gkb-new/xmodmap/base.xml.in.h:45
+msgid "Lao keymap"
+msgstr "Laoská"
+
+#: gkb-new/xmodmap/base.xml.in.h:46 gkb-new/xmodmap.sun/base.xml.in.h:41
+msgid "Layout shift behaviour"
+msgstr ""
+
+#: gkb-new/xmodmap/base.xml.in.h:47 gkb-new/xmodmap.sun/base.xml.in.h:42
+msgid "Left Alt key changes layout."
+msgstr ""
+
+#: gkb-new/xmodmap/base.xml.in.h:48 gkb-new/xmodmap.sun/base.xml.in.h:43
+msgid "Left Ctrl key changes group."
+msgstr ""
+
+#: gkb-new/xmodmap/base.xml.in.h:49 gkb-new/xmodmap.sun/base.xml.in.h:44
+msgid "Left Shift key changes group."
+msgstr ""
+
+#: gkb-new/xmodmap/base.xml.in.h:50 gkb-new/xmodmap.sun/base.xml.in.h:45
+msgid "Left Win-key changes layout."
+msgstr ""
+
+#: gkb-new/xmodmap/base.xml.in.h:51
+msgid "Lithuanian keymap"
+msgstr "Litovská"
+
+#: gkb-new/xmodmap/base.xml.in.h:52
+msgid "Macedonian"
+msgstr "Macedónska"
+
+#: gkb-new/xmodmap/base.xml.in.h:53 gkb-new/xmodmap.sun/base.xml.in.h:48
+msgid "Menu key changes layout."
+msgstr ""
+
+#: gkb-new/xmodmap/base.xml.in.h:54
+msgid "Mongolian alt keymap"
+msgstr "Mongolská alternatívna"
+
+#: gkb-new/xmodmap/base.xml.in.h:55
+msgid "Mongolian keymap"
+msgstr "Mongolská"
+
+#: gkb-new/xmodmap/base.xml.in.h:56
+msgid "Mongolian phonetic keymap"
+msgstr "Mongolská fonetická"
+
+#: gkb-new/xmodmap/base.xml.in.h:57
+msgid "Norwegian"
+msgstr "Nórska"
+
+#: gkb-new/xmodmap/base.xml.in.h:58
+msgid "Plain Russian keymap"
+msgstr "Ruská jednoduchá"
+
+#: gkb-new/xmodmap/base.xml.in.h:59
+msgid "Polish"
+msgstr "Poľská"
+
+#: gkb-new/xmodmap/base.xml.in.h:60
+msgid "Polish deadkeys"
+msgstr "Poľská mŕtve klávesy"
+
+#: gkb-new/xmodmap/base.xml.in.h:61
+msgid "Portugal"
+msgstr "Portugalsko"
+
+#: gkb-new/xmodmap/base.xml.in.h:62
+msgid "Portugal Deadkeys"
+msgstr "Portugalská mŕtve klávesy"
+
+#: gkb-new/xmodmap/base.xml.in.h:63
+msgid "Portuguese keymap"
+msgstr "Portugalská"
+
+#: gkb-new/xmodmap/base.xml.in.h:64 gkb-new/xmodmap.sun/base.xml.in.h:53
+msgid "Right Alt key changes layout."
+msgstr ""
+
+#: gkb-new/xmodmap/base.xml.in.h:65 gkb-new/xmodmap.sun/base.xml.in.h:54
+msgid "Right Ctrl key changes group."
+msgstr ""
+
+#: gkb-new/xmodmap/base.xml.in.h:66 gkb-new/xmodmap.sun/base.xml.in.h:55
+msgid "Right Shift key changes group."
+msgstr ""
+
+#: gkb-new/xmodmap/base.xml.in.h:67 gkb-new/xmodmap.sun/base.xml.in.h:56
+msgid "Right Win-key changes layout."
+msgstr ""
+
+#: gkb-new/xmodmap/base.xml.in.h:68
+msgid "Russian Cyrillic"
+msgstr "Ruská azbuka"
+
+#: gkb-new/xmodmap/base.xml.in.h:69
+msgid "Russian keymap"
+msgstr "Ruská"
+
+#: gkb-new/xmodmap/base.xml.in.h:70
+msgid "Serbian keymap"
+msgstr "Srbská"
+
+#: gkb-new/xmodmap/base.xml.in.h:71 gkb-new/xmodmap.sun/base.xml.in.h:60
+msgid "Shift+CapsLock changes layout."
+msgstr ""
+
+#: gkb-new/xmodmap/base.xml.in.h:72
+msgid "Slovak keymap"
+msgstr "Slovenská"
+
+#: gkb-new/xmodmap/base.xml.in.h:73
+msgid "Slovenian"
+msgstr "Slovinská"
+
+#: gkb-new/xmodmap/base.xml.in.h:74
+msgid "Slovenian keymap"
+msgstr "Slovinská"
+
+#: gkb-new/xmodmap/base.xml.in.h:75
+msgid "Spanish keymap"
+msgstr "Španielska"
+
+#: gkb-new/xmodmap/base.xml.in.h:76
+msgid "Sun (!not PC!) type5 Hungarian latin 2"
+msgstr "Sun (!nie PC!) type5 Maďarská latin 2"
+
+#: gkb-new/xmodmap/base.xml.in.h:77
+msgid "Swedish"
+msgstr "Švédska"
+
+#: gkb-new/xmodmap/base.xml.in.h:78
+msgid "Swedish keymap"
+msgstr "Švédska"
+
+#: gkb-new/xmodmap/base.xml.in.h:79
+msgid "Swiss keymap"
+msgstr "Švajčiarska"
+
+#: gkb-new/xmodmap/base.xml.in.h:80
+msgid "Thai"
+msgstr "Thajská"
+
+#: gkb-new/xmodmap/base.xml.in.h:81
+msgid "Thai Kedmanee"
+msgstr "Thajská Kedmanee"
+
+#: gkb-new/xmodmap/base.xml.in.h:82
+msgid "Thai keymap"
+msgstr "Thajská"
+
+#: gkb-new/xmodmap/base.xml.in.h:83
+msgid "Turkish \"F\" keyboard"
+msgstr "Turecká \"F\""
+
+#: gkb-new/xmodmap/base.xml.in.h:84
+msgid "Turkish \"Q\" keyboard"
+msgstr "Turecká \"Q\""
+
+#: gkb-new/xmodmap/base.xml.in.h:85
+msgid "Turkish keymap"
+msgstr "Turecká"
+
+#: gkb-new/xmodmap/base.xml.in.h:86
+msgid "UK 105-key"
+msgstr "UK 105 kláves"
+
+#: gkb-new/xmodmap/base.xml.in.h:87
+msgid "UK PC/AT keyboard"
+msgstr "UK PC/AT"
+
+#: gkb-new/xmodmap/base.xml.in.h:88
+msgid "US 101-key keyboard"
+msgstr "US 101 kláves"
+
+#: gkb-new/xmodmap/base.xml.in.h:89
+msgid "US 105-key keyboard (with windows keys)"
+msgstr "US 105 kláves (s klávesami windows)"
+
+#: gkb-new/xmodmap/base.xml.in.h:90
+msgid "US 84-key"
+msgstr "US 84 kláves"
+
+#: gkb-new/xmodmap/base.xml.in.h:91
+msgid "US DEC 450"
+msgstr "US DEC 450"
+
+#: gkb-new/xmodmap/base.xml.in.h:92
+msgid "US IBM RS/6000"
+msgstr "US IBM RS/6000"
+
+#: gkb-new/xmodmap/base.xml.in.h:93
+msgid "US International"
+msgstr "US medzinárodná"
+
+#: gkb-new/xmodmap/base.xml.in.h:94
+msgid "US Macintosh"
+msgstr "US Macintosh"
+
+#: gkb-new/xmodmap/base.xml.in.h:95
+msgid "US PC/AT 101 keyboard"
+msgstr "US PC/AT 101 kláves"
+
+#: gkb-new/xmodmap/base.xml.in.h:96
+msgid "US Silicon Graphics 101-key"
+msgstr "US Silicon Graphics 101 kláves"
+
+#: gkb-new/xmodmap/base.xml.in.h:97
+msgid "US Sun type5"
+msgstr "US Sun type5"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:3
+msgid "Armenian Sun keymap"
+msgstr "Arménska Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:4
+msgid "Azerbaijani Turkish Sun keymap"
+msgstr "Ázerbajdžánska turecká Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:5
+#, fuzzy
+msgid "Belarusian Sun keymap"
+msgstr "Bieloruská Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:9
+msgid "Brazil Portuguese Sun USB keymap"
+msgstr "Brazilská portugalská Sun USB"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:10
+msgid "Brazil Portuguese Sun keymap"
+msgstr "Brazilská portugalská Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:11
+#, fuzzy
+msgid "British Sun Type-4 keymap"
+msgstr "Dánska Sun Type-4"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:12
+#, fuzzy
+msgid "British Sun USB keymap"
+msgstr "Dánska Sun USB"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:13
+#, fuzzy
+msgid "British Sun keymap"
+msgstr "Fínska Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:14
+msgid "Bulgarian Sun keymap"
+msgstr "Bulharská Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:15
+msgid "Canadian Sun keymap"
+msgstr "Kanadská Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:18
+msgid "Czech Sun keymap"
+msgstr "Česká Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:19
+msgid "Danish Sun Type-4 keymap"
+msgstr "Dánska Sun Type-4"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:20
+msgid "Danish Sun USB keymap"
+msgstr "Dánska Sun USB"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:21
+msgid "Danish Sun keymap"
+msgstr "Dánska Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:22
+msgid "Dutch Sun keymap"
+msgstr "Holandská Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:23
+msgid "Estonian Sun keymap"
+msgstr "Estónska Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:24
+msgid "Finnish Sun keymap"
+msgstr "Fínska Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:25
+msgid "French Sun USB keymap"
+msgstr "Francúzska Sun USB"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:26
+msgid "French Sun keymap"
+msgstr "Francúzska Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:28
+msgid "German Sun Type-4 keymap"
+msgstr "Nemecká Sun Type-4"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:29
+msgid "German Sun USB keymap"
+msgstr "Nemecká Sun USB"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:30
+msgid "German Sun keymap"
+msgstr "Nemecká Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:31
+msgid "Hebrew Sun keymap"
+msgstr "Hebrejská Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:32
+msgid "Hungarian latin2 Sun keymap"
+msgstr "Maďarská latin2 Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:33
+msgid "Hungarian type5 latin 1 keymap"
+msgstr "Maďarská type5 latin 1"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:34
+msgid "Icelandic Sun keymap"
+msgstr "Islandská Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:35
+msgid "Italian Sun Type-4 keymap"
+msgstr "Talianska Sun Type-4"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:36
+msgid "Italian Sun USB keymap"
+msgstr "Talianska Sun USB"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:37
+msgid "Italian Sun keymap"
+msgstr "Talianska Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:38
+msgid "Japanese Sun Type-4 keymap"
+msgstr "Japonská Sun Type-4"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:39
+msgid "Japanese Sun keymap"
+msgstr "Japonská Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:40
+msgid "Latvian Sun keymap"
+msgstr "Litovská Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:46
+msgid "Lithuanian Sun keymap"
+msgstr "Litovská Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:47
+msgid "Macedonian Sun keymap"
+msgstr "Macedónska Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:49
+msgid "Norwegian Sun keymap"
+msgstr "Nórska Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:50
+msgid "Polish Sun keymap"
+msgstr "Poľská Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:51
+msgid "Portuguese Sun Type-4 keymap"
+msgstr "Portugalská Sun Type-4"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:52
+msgid "Portuguese Sun keymap"
+msgstr "Portugalská Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:57
+msgid "Romanian Sun keymap"
+msgstr "Rumunská Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:58
+msgid "Russian Sun keymap"
+msgstr "Ruská Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:59
+msgid "Serbian Sun standard keymap"
+msgstr "Srbská Sun štandardná"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:61
+msgid "Slovak Sun keymap"
+msgstr "Slovenská Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:62
+msgid "Slovenian Sun keymap"
+msgstr "Sloveniská Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:63
+msgid "Spanish Sun Type-4 keymap"
+msgstr "Španielska Sun Type-4"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:64
+msgid "Spanish Sun USB keymap"
+msgstr "Španielska Sun USB"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:65
+msgid "Spanish Sun keymap"
+msgstr "Španielska Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:66
+msgid "Swedish Sun Type-4 keymap"
+msgstr "Švédska Sun Type-4"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:67
+msgid "Swedish Sun USB keymap"
+msgstr "Švédska Sun USB"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:68
+msgid "Swedish Sun keymap"
+msgstr "Švédska Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:69
+msgid "Swiss German Sun keymap"
+msgstr "Švajčiarska nemecká Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:70
+msgid "Thai Sun keymap"
+msgstr "Thajská Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:71
+msgid "Turkish Sun keymap"
+msgstr "Turecká Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:72
+#, fuzzy
+msgid "US Sun Type-4 keymap"
+msgstr "US Sun Type-4"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:73
+#, fuzzy
+msgid "US Sun USB keymap"
+msgstr "US Sun USB"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:74
+#, fuzzy
+msgid "US Sun type5 keymap"
+msgstr "US Sun type5"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:75
+msgid "Ukrainian Sun keymap"
+msgstr "Ukrajinská Sun"
+
+#: gkb-new/xmodmap.sun/base.xml.in.h:76
+msgid "Vietnamese Sun keymap"
+msgstr "Vietnamská Sun"
+
+#: gswitchit/GNOME_GSwitchItApplet.xml.h:1
+#, fuzzy
+msgid "Pl_ugins"
+msgstr "_Moduly..."
+
+#: gswitchit/GNOME_GSwitchItApplet.xml.h:3
+msgid "_Groups"
+msgstr "_Skupiny"
+
+#: gswitchit/GNOME_GSwitchItApplet.xml.h:5
+msgid "_Open Keyboard Preferences"
+msgstr "Zobraziť nas_tavenie klávesníc"
+
+#: gswitchit/GNOME_KeyboardApplet.server.in.in.h:1
+msgid "GNOME keyboard applet factory"
+msgstr "Vytváracie rozhranie pre applet GNOME klávesnica"
+
+#: gswitchit/GNOME_KeyboardApplet.server.in.in.h:2
+msgid "GNOME keyboard layout indicator"
+msgstr "Indikátor Prepínania klávesníc"
+
+#: gswitchit/GNOME_KeyboardApplet.server.in.in.h:3
+#: gswitchit/gswitchit-applet.c:596
+msgid "Keyboard Indicator"
+msgstr "Indikátor klávesnice"
+
+#: gswitchit/GNOME_KeyboardApplet.server.in.in.h:4
+msgid "Keyboard applet factory"
+msgstr "Vytváracie rozhranie pre applet Klávesnica"
+
+#: gswitchit/gswitchit-applet.c:116
+#, c-format
+msgid "Keyboard Indicator (%s)"
+msgstr "Indikátor klávesnice (%s)"
+
+#: gswitchit/gswitchit-applet.c:599
+#, fuzzy
+msgid "Copyright (c) Sergey V. Udaltsov 1999-2004"
+msgstr "Copyright (c) Sergey V. Oudaltsov 1999-2004"
+
+#: gswitchit/gswitchit-applet.c:601
+msgid "Keyboard layout indicator applet for GNOME"
+msgstr "Indikátor prepínania klávesníc pre GNOME"
+
+#: gswitchit/gswitchit-applet.c:764
+msgid "XKB initialization error"
+msgstr "Chyba inicializácie XKB"
+
+#: gswitchit/gswitchit-applet.c:773
+msgid "Error loading XKB configuration registry"
+msgstr "Chyba pri načítavaní konfigurácie XKB"
+
+#: gswitchit/gswitchit-plugins-add.c:105 gswitchit/gswitchit-plugins.c:117
+msgid "No description."
+msgstr "Bez popisu."
+
+#: gswitchit/gswitchit-plugins.c:329
+#, c-format
+msgid "Failed to init GConf: %s\n"
+msgstr "Nepodarilo sa inicializovať GConf: %s\n"
+
+#: gswitchit/gswitchit-plugins.glade.h:1
+msgid "Activate more plugins"
+msgstr "Aktivovať ďalšie moduly"
+
+#: gswitchit/gswitchit-plugins.glade.h:2
+msgid "Active _plugins:"
+msgstr "Aktívne _moduly:"
+
+#: gswitchit/gswitchit-plugins.glade.h:3
+msgid "Add Plugin"
+msgstr "Pridať modul"
+
+#: gswitchit/gswitchit-plugins.glade.h:4
+msgid "Close the dialog"
+msgstr "Zavrieť dialog"
+
+#: gswitchit/gswitchit-plugins.glade.h:5
+msgid "Configure the selected plugin"
+msgstr "Nastaviť vybraný modul"
+
+#: gswitchit/gswitchit-plugins.glade.h:6
+msgid "Deactivate selected plugin"
+msgstr "Deaktivovať vybraný modul"
+
+#: gswitchit/gswitchit-plugins.glade.h:7
+msgid "Decrease the plugin priority"
+msgstr "Znížiť prioritu modulu"
+
+#: gswitchit/gswitchit-plugins.glade.h:8
+msgid "Increase the plugin priority"
+msgstr "Zvýšiť prioritu modulu"
+
+#: gswitchit/gswitchit-plugins.glade.h:9
+msgid "Keyboard Indicator Plugins"
+msgstr "Moduly Prepínania klávesníc"
+
+#: gswitchit/gswitchit-plugins.glade.h:10
+msgid "The list of active plugins"
+msgstr "Zoznam aktívnych modulov"
+
+#: gswitchit/gswitchit-plugins.glade.h:11
+msgid "_Available plugins:"
+msgstr "_Dostupné moduly:"
+
+#: gswitchit/gswitchit-properties.glade.h:2 stickynotes/stickynotes.glade.h:7
+msgid "<b>Behavior</b>"
+msgstr "<b>Chovanie</b>"
+
+#: gswitchit/gswitchit-properties.glade.h:3
+msgid "Choose the default group (for newly created windows)."
+msgstr "Vyberte štandardnú skupinu (pre novo vytvorené okná)"
+
+#: gswitchit/gswitchit-properties.glade.h:4
+msgid "Keep separate group for each application window."
+msgstr "Udržiavať samostatné skupiny pre každé okno aplikácie."
+
+#: gswitchit/gswitchit-properties.glade.h:5
+msgid "Keep the state of indicators separately for each application window."
+msgstr "Udržiavať stav indikátorov pre každé okno aplikácie."
+
+#: gswitchit/gswitchit-properties.glade.h:6
+msgid "Keyboard Indicator Preferences"
+msgstr "Nastavenie Prepínania klávesníc"
+
+#: gswitchit/gswitchit-properties.glade.h:7
+msgid "Save/restore _indicators with group"
+msgstr "Uložiť/obnoviť _indikátory so skupinou"
+
+#: gswitchit/gswitchit-properties.glade.h:8
+msgid "Separate _group for each window"
+msgstr "Samostatná _skupina pre každé okno"
+
+#: gswitchit/gswitchit-properties.glade.h:9
+msgid "Show national flags as indicators of corresponding layouts"
+msgstr "Zobraziť národné vlajky ako indikátory klávesníc"
+
+#: gswitchit/gswitchit-properties.glade.h:10
+msgid "Use _flags as indicators"
+msgstr "Použiť _vlajky ako označenie"
+
+#: gswitchit/gswitchit-properties.glade.h:11
+msgid "_Default group:"
+msgstr "Š_tandardná skupina:"
+
+#: gswitchit/gswitchit.schemas.in.h:1
+msgid "Secondary groups"
+msgstr "Sekundárne skupiny"
+
+#: gswitchit/gswitchit.schemas.in.h:2
+msgid "Show flags in the applet"
+msgstr "Zobraziť vlajky v applete."
+
+#: gswitchit/gswitchit.schemas.in.h:3
+msgid "Show flags in the applet to indicate the current layout"
+msgstr "Zobraziť vlajky v applete ako indikátor aktuálnej klávesnice"
+
+#: gswitchit/gswitchit.schemas.in.h:4
+#, fuzzy
+msgid "The list of enabled Keyboard Indicator plugins"
+msgstr "Moduly Prepínania klávesníc"
+
+#: gtik/GNOME_GtikApplet.server.in.in.h:1
+msgid "Get continuously updated stock quotes"
+msgstr "Získava neustále aktualizované kurzy akcií"
+
+#: gtik/GNOME_GtikApplet.server.in.in.h:2
+msgid "Gtik Applet Factory"
+msgstr "Vytváracie rozhranie pre applet Gtik"
+
+#: gtik/GNOME_GtikApplet.server.in.in.h:3 gtik/gtik.c:723
+msgid "Stock Ticker"
+msgstr "Sledovanie burzy"
+
+#: gtik/GNOME_GtikApplet.xml.h:4 gweather/GNOME_GWeatherApplet.xml.h:5
+#: gweather/gweather-dialog.c:158
+msgid "_Update"
+msgstr "_Aktualizovať"
+
+#: gtik/gtik.c:260
+msgid "Could not retrieve the stock data."
+msgstr "Nepodarilo sa získať dáta o kurzoch."
+
+#: gtik/gtik.c:280
+#, fuzzy
+msgid "No stock list"
+msgstr "História"
+
+#: gtik/gtik.c:313 gweather/gweather-applet.c:509
+msgid "Updating..."
+msgstr "Obnovujem..."
+
+#: gtik/gtik.c:727
+#, fuzzy
+msgid ""
+"This program connects to a popular site and downloads current stock quotes.\n"
+"\n"
+"The GNOME Stock Ticker is a free Internet-based application. It comes with "
+"ABSOLUTELY NO WARRANTY.\n"
+"\n"
+"Do not use the GNOME Stock Ticker for making investment decisions; it is for "
+"informational purposes only."
+msgstr ""
+"Tento program sa pripája k populárnym serverom a sťahuje aktuálne kurzy "
+"akcií. Sledovanie burzy pre GNOME je voľne šíriteľná internetová aplikácia. "
+"Neobsahuje ABSOLÚTNE ŽIADNE ZÁRUKY. Nepoužívajte ju pre investičné "
+"rozhodnutia, slúži iba na informovanie."
+
+#: gtik/gtik.c:1240
+msgid "Current _stocks:"
+msgstr "_Aktuálne kurzy:"
+
+#: gtik/gtik.c:1248
+#, fuzzy
+msgid "Add _new symbol:"
+msgstr "_Nový symbol:"
+
+#: gtik/gtik.c:1369
+msgid "Stock Ticker Preferences"
+msgstr "Nastavenie Sledovania burzy"
+
+#: gtik/gtik.c:1391
+msgid "Symbols"
+msgstr "Symboly"
+
+#: gtik/gtik.c:1398
+msgid "Behavior"
+msgstr "Chovanie"
+
+#: gtik/gtik.c:1401 gweather/gweather-pref.c:1007
+msgid "Update"
+msgstr "Aktualizovať"
+
+#: gtik/gtik.c:1405
+msgid "Stock update fre_quency:"
+msgstr "Frekvencia _aktualizácie kurzov:"
+
+#: gtik/gtik.c:1417 gweather/gweather-pref.c:1031
+msgid "minutes"
+msgstr "minút"
+
+#: gtik/gtik.c:1423
+msgid "Scrolling"
+msgstr "Posúvanie"
+
+#: gtik/gtik.c:1427
+msgid "_Scroll speed:"
+msgstr "_Rýchlosť posunu:"
+
+#: gtik/gtik.c:1431
+msgid "Slow"
+msgstr "Pomaly"
+
+#: gtik/gtik.c:1433
+msgid "Medium"
+msgstr "Stredne"
+
+#: gtik/gtik.c:1435
+msgid "Fast"
+msgstr "Rýchlo"
+
+#: gtik/gtik.c:1455
+msgid "_Enable scroll buttons"
+msgstr "Po_voliť tlačidlá pre posun"
+
+#: gtik/gtik.c:1467
+msgid "Scroll _left to right"
+msgstr "Posúvať do_prava"
+
+#: gtik/gtik.c:1481
+msgid "Appearance"
+msgstr "Vzhľad"
+
+#: gtik/gtik.c:1488 gweather/gweather-pref.c:1047
+msgid "Display"
+msgstr "Zobrazenie"
+
+#: gtik/gtik.c:1493
+msgid "Displa_y only symbols and price"
+msgstr "Zobraziť iba s_ymboly a cenu"
+
+#: gtik/gtik.c:1506 mini-commander/src/mini-commander.glade.h:20
+#: stickynotes/stickynotes.glade.h:48
+msgid "_Width:"
+msgstr "Ší_rka:"
+
+#: gtik/gtik.c:1520 mini-commander/src/mini-commander.glade.h:21
+#: multiload/properties.c:525
+msgid "pixels"
+msgstr "bodov"
+
+#: gtik/gtik.c:1529
+msgid "Font and Colors"
+msgstr "Písmo a farby"
+
+#: gtik/gtik.c:1535
+msgid "Use _default theme font and colors"
+msgstr "_Použiť štandardné farby a písma témy"
+
+#: gtik/gtik.c:1550
+msgid "_Font:"
+msgstr "_Písmo:"
+
+#: gtik/gtik.c:1574
+msgid "Stock _raised:"
+msgstr "_Rast kurzu:"
+
+#: gtik/gtik.c:1593
+msgid "Stock _lowered:"
+msgstr "_Pokles kurzu:"
+
+#: gtik/gtik.c:1612
+msgid "Stock _unchanged:"
+msgstr "Kurz _bez zmeny:"
+
+#: gtik/gtik.c:1631
+msgid "_Background:"
+msgstr "Po_zadie:"
+
+#: gtik/gtik.c:1774
+msgid "Skip forward"
+msgstr "Preskočiť dopredu"
+
+#: gtik/gtik.c:1775
+msgid "Skip backward"
+msgstr "Preskočiť dozadu"
+
+#: gtik/gtik.c:1783
+msgid ""
+"Stock Ticker\n"
+"Get continuously updated stock quotes"
+msgstr ""
+"Sledovanie kurzov\n"
+"Získava neustále aktualizované kurzy akcií"
+
+#: gtik/gtik.c:1972
+#, fuzzy, c-format
+msgid "+%s (%s)"
+msgstr "%s/%s"
+
+#: gtik/gtik.c:1976
+#, fuzzy, c-format
+msgid "%s (%s)"
+msgstr "%s/%s"
+
+#: gtik/gtik.c:1979
+#, fuzzy
+msgid "(No Change)"
+msgstr "Zmena"
+
+#: gtik/gtik.schemas.in.h:1
+msgid "Applet scrolls right to left when this key is set to true."
+msgstr "Applet posúva zprava doľava ak je toto true."
+
+#: gtik/gtik.schemas.in.h:2
+msgid "Background color"
+msgstr "Farba pozadia"
+
+#: gtik/gtik.schemas.in.h:3
+msgid ""
+"Display only stock symbols along with their value. Do not diplay changes in "
+"value."
+msgstr ""
+"Zobraziť iba symboly akcií spolu s ich hodnotou. Nezobrazovať zmeny cien."
+
+#: gtik/gtik.schemas.in.h:4
+msgid "Display only symbols and price"
+msgstr "Zobraziť iba symboly a cenu"
+
+#: gtik/gtik.schemas.in.h:5
+msgid "Font"
+msgstr "Písmo"
+
+#: gtik/gtik.schemas.in.h:6
+msgid ""
+"List containing the stocks to be displayed. Consists of the stock id "
+"separated by \"+\""
+msgstr "Zoznam zobrazených kurzov. Obsahuje ID kurzov oddelené \"+\""
+
+#: gtik/gtik.schemas.in.h:7
+msgid "Lowered color"
+msgstr "Farba poklesu"
+
+#: gtik/gtik.schemas.in.h:8
+msgid "Raised color"
+msgstr "Farba rastu"
+
+#: gtik/gtik.schemas.in.h:9
+msgid "Right to left scrolling"
+msgstr "Posun zprava doľava"
+
+#: gtik/gtik.schemas.in.h:10
+msgid "Shorter time means the stocks scroll by faster."
+msgstr "Kratší čas znamená rýchlejší posun kurzov."
+
+#: gtik/gtik.schemas.in.h:11
+msgid "Show arrow buttons"
+msgstr "Zobraziť tlačidlá so šipkami"
+
+#: gtik/gtik.schemas.in.h:12
+msgid ""
+"Show arrow buttons on the side of the display so that the user can scroll "
+"forward or backward."
+msgstr ""
+"Zobraziť tlačidlá so šipkami na každej strane displeja, takže je možné "
+"posúvať text dopredu a dozadu."
+
+#: gtik/gtik.schemas.in.h:13
+msgid "Stocks to monitor - must be seperated by a +"
+msgstr "Sledované kurzy - musie byť oddelené +"
+
+#: gtik/gtik.schemas.in.h:14
+msgid ""
+"The color of the background of the display. Has no effect when the user "
+"chooses to use the default theme fonts and colors."
+msgstr ""
+"Farba pozadia. Nemá zmysel ak používateľ zvolí štandardné písma a farby témy."
+
+#: gtik/gtik.schemas.in.h:15
+msgid ""
+"The color used when the stock's values has lowered. Has no effect when the "
+"user chooses to use the default theme fonts and colors."
+msgstr ""
+"Farba v prípade, že sa cena akcie znížila. Nemá zmysel ak používateľ zvolí "
+"štandardné písma a farby témy."
+
+#: gtik/gtik.schemas.in.h:16
+msgid ""
+"The color used when the stock's values has not changed. Has no effect when "
+"the user chooses to use the default theme fonts and colors."
+msgstr ""
+"Farba v prípade, že sa cena akcie nezmenila. Nemá zmysel ak používateľ zvolí "
+"štandardné písma a farby témy."
+
+#: gtik/gtik.schemas.in.h:17
+msgid ""
+"The color used when the stock's values has raised. Has no effect when the "
+"user chooses to use the default theme fonts and colors."
+msgstr ""
+"Farba v prípade, že sa cena akcie zvýšila. Nemá zmysel ak používateľ zvolí "
+"štandardné písma a farby témy."
+
+#: gtik/gtik.schemas.in.h:18
+msgid ""
+"The font used for the display. Has no effect when the user chooses to use "
+"the default theme fonts and colors."
+msgstr ""
+"Písmo použité v applete. Nemá zmysel ak používateľ zvolí štandardné písma a "
+"farby témy."
+
+#: gtik/gtik.schemas.in.h:19
+msgid "The time interval until when the applet updates the stock data."
+msgstr "Čas v milisekundách pre aktualizáciu dát kurzov."
+
+#: gtik/gtik.schemas.in.h:20
+msgid "The width in pixels of the applet."
+msgstr "Šírka appletu v bodoch."
+
+#: gtik/gtik.schemas.in.h:21
+msgid "Time in milliseconds for display update"
+msgstr "Čas v milisekundách pre aktualizáciu zobrazenia"
+
+#: gtik/gtik.schemas.in.h:22
+msgid "Unchanged color"
+msgstr "Farba bez zmeny"
+
+#: gtik/gtik.schemas.in.h:23 gweather/gweather.schemas.in.h:21
+msgid "Update interval"
+msgstr "Interval aktualizácie"
+
+#: gtik/gtik.schemas.in.h:24
+msgid "Use default theme fonts and colors"
+msgstr "Použiť štandardné farby a písma témy"
+
+#: gtik/gtik.schemas.in.h:25
+msgid "Use default theme fonts and colors instead of custom ones"
+msgstr "Použiť písmo a farby štandardnej témy namiesto vlastných"
+
+#: gtik/gtik.schemas.in.h:26 mini-commander/src/mini-commander.schemas.in.h:28
+msgid "Width of the applet"
+msgstr "Šírka appletu"
+
+#: gtik/gtik.schemas.in.h:27
+msgid "font 2 - No Longer used"
+msgstr "font 2 - už nepoužívané"
+
+#: gweather/GNOME_GWeatherApplet.xml.h:2
+msgid "_Details"
+msgstr ""
+
+#: gweather/GNOME_GWeatherApplet_Factory.server.in.in.h:1
+msgid "Factory for creating the weather applet."
+msgstr "Vytváracie rozhranie pre applet počasia."
+
+#: gweather/GNOME_GWeatherApplet_Factory.server.in.in.h:2
+msgid "Gweather Applet Factory"
+msgstr "Vytváracie rozhranie pre applet Gweather"
+
+#: gweather/GNOME_GWeatherApplet_Factory.server.in.in.h:3
+msgid "Monitor the current weather conditions, and forecasts"
+msgstr "Sleduje aktuálne počasie a predpovede"
+
+#: gweather/GNOME_GWeatherApplet_Factory.server.in.in.h:4
+#: gweather/gweather-about.c:49
+msgid "Weather Report"
+msgstr "Správa o počasí"
+
+#: gweather/gweather-about.c:51
+#, fuzzy
+msgid "© 1999-2005 by S. Papadimitriou and others"
+msgstr "Copyright (c)1999 S. Papadimitriou"
+
+#: gweather/gweather-about.c:52
+#, fuzzy
+msgid "A panel application for monitoring local weather conditions."
+msgstr ""
+"Vydané pod licenciou GNU General Public License.\n"
+"\n"
+"Applet pre sledovanie lokálneho počasia."
+
+#: gweather/gweather-applet.c:373 gweather/gweather-applet.c:377
+msgid "GNOME Weather"
+msgstr "GNOME Počasie"
+
+#: gweather/gweather-dialog.c:156
+#, fuzzy
+msgid "Details"
+msgstr "Dánska"
+
+#: gweather/gweather-dialog.c:197
+msgid "City:"
+msgstr "Mesto:"
+
+#: gweather/gweather-dialog.c:205
+msgid "Last update:"
+msgstr "Posledná aktualizácia:"
+
+#: gweather/gweather-dialog.c:213
+msgid "Conditions:"
+msgstr "Podmienky:"
+
+#: gweather/gweather-dialog.c:221
+msgid "Sky:"
+msgstr "Obloha:"
+
+#: gweather/gweather-dialog.c:229
+msgid "Temperature:"
+msgstr "Teplota:"
+
+#: gweather/gweather-dialog.c:237
+msgid "Feels like:"
+msgstr ""
+
+#: gweather/gweather-dialog.c:245
+msgid "Dew point:"
+msgstr "Rosný bod:"
+
+#: gweather/gweather-dialog.c:253
+msgid "Relative humidity:"
+msgstr ""
+
+#: gweather/gweather-dialog.c:261
+msgid "Wind:"
+msgstr "Vietor:"
+
+#: gweather/gweather-dialog.c:269
+msgid "Pressure:"
+msgstr "Tlak:"
+
+#: gweather/gweather-dialog.c:277
+msgid "Visibility:"
+msgstr "Viditeľnosť:"
+
+#: gweather/gweather-dialog.c:285
+msgid "Sunrise:"
+msgstr ""
+
+#: gweather/gweather-dialog.c:293
+msgid "Sunset:"
+msgstr ""
+
+#: gweather/gweather-dialog.c:428
+msgid "Current Conditions"
+msgstr "Aktuálne podmienky"
+
+#: gweather/gweather-dialog.c:445
+msgid "Forecast Report"
+msgstr "Predpoveď počasia"
+
+#: gweather/gweather-dialog.c:445
+msgid "See the ForeCast Details"
+msgstr "Zobrazí detaily predpovede"
+
+#: gweather/gweather-dialog.c:455
+msgid "Forecast"
+msgstr "Predpoveď"
+
+#: gweather/gweather-dialog.c:463
+msgid "Radar Map"
+msgstr "Radarová mapa"
+
+#: gweather/gweather-dialog.c:494
+msgid "_Visit Weather.com"
+msgstr "Navštívte _Weather.com"
+
+#: gweather/gweather-dialog.c:495
+#, fuzzy
+msgid "Visit Weather.com"
+msgstr "Navštívte _Weather.com"
+
+#: gweather/gweather-dialog.c:495
+msgid "Click to Enter Weather.com"
+msgstr "Kliknutím navštívite Weather.com"
+
+#: gweather/gweather-dialog.c:589
+msgid "Forecast not currently available for this location."
+msgstr ""
+
+#. Accessible Name and Description for the components in Preference Dialog
+#: gweather/gweather-pref.c:191
+msgid "Location view"
+msgstr "Umiestnenie"
+
+#: gweather/gweather-pref.c:191
+msgid "Select Location from the list"
+msgstr "Vyberte miesto zo zoznamu"
+
+#: gweather/gweather-pref.c:192
+msgid "Update spin button"
+msgstr "Spinbutton pre frekvenciu obnovovania"
+
+#: gweather/gweather-pref.c:192
+msgid "Spinbutton for updating"
+msgstr "Spinbutton pre aktualizáciu"
+
+#: gweather/gweather-pref.c:193
+msgid "Address Entry"
+msgstr "Položka adresy"
+
+#: gweather/gweather-pref.c:193
+msgid "Enter the URL"
+msgstr "Zadajte URL"
+
+#. TRANSLATOR: This is the default unit to use for temperature measurements.
+#. Valid values are: "K" (Kelvin), "C" (Celsius) and "F" (Fahrenheit)
+#: gweather/gweather-pref.c:404 gweather/gweather-pref.c:413
+msgid "DEFAULT_TEMP_UNIT"
+msgstr ""
+
+#. TRANSLATOR: This is the default unit to use for wind speed.
+#. Valid values are: "m/s" (meters per second), "km/h" (kilometers per hour),
+#. "mph" (miles per hour) and "knots"
+#: gweather/gweather-pref.c:439 gweather/gweather-pref.c:449
+msgid "DEFAULT_SPEED_UNIT"
+msgstr ""
+
+#. TRANSLATOR: This is the default unit to use for atmospheric pressure.
+#. Valid values are: "kPa" (kiloPascals), "hPa" (hectoPascals),
+#. "mb" (millibars), "mmHg" (millimeters of mercury) and
+#. "inHg" (inches of mercury)
+#: gweather/gweather-pref.c:477 gweather/gweather-pref.c:488
+msgid "DEFAULT_PRESSURE_UNIT"
+msgstr ""
+
+#. TRANSLATOR: This is the default unit to use for visibility distance.
+#. Valid values are: "m" (meters), "km" (kilometers) and "mi" (miles)
+#: gweather/gweather-pref.c:514 gweather/gweather-pref.c:523
+msgid "DEFAULT_DISTANCE_UNIT"
+msgstr ""
+
+#: gweather/gweather-pref.c:801
+msgid "Weather Preferences"
+msgstr "Nastavenie Počasia"
+
+#: gweather/gweather-pref.c:834 gweather/gweather-pref.c:1011
+msgid "_Automatically update every:"
+msgstr "_Automaticky aktualizovať každých:"
+
+#. Temperature Unit
+#: gweather/gweather-pref.c:843
+#, fuzzy
+msgid "_Temperature unit:"
+msgstr "Teplota:"
+
+#: gweather/gweather-pref.c:852 gweather/gweather-pref.c:872
+#: gweather/gweather-pref.c:896 gweather/gweather-pref.c:922
+#, fuzzy
+msgid "Default"
+msgstr "Použiť š_tandardné"
+
+#: gweather/gweather-pref.c:853
+#, fuzzy
+msgid "Kelvin"
+msgstr "Belgická"
+
+#. TRANSLATORS: Celsius is sometimes referred Centigrade
+#: gweather/gweather-pref.c:855
+msgid "Celsius"
+msgstr ""
+
+#: gweather/gweather-pref.c:856
+#, fuzzy
+msgid "Fahrenheit"
+msgstr "Francúzska"
+
+#. Speed Unit
+#: gweather/gweather-pref.c:863
+msgid "_Wind speed unit:"
+msgstr ""
+
+#. TRANSLATOR: The wind speed unit "meters per second"
+#: gweather/gweather-pref.c:874
+msgid "m/s"
+msgstr ""
+
+#. TRANSLATOR: The wind speed unit "kilometers per hour"
+#: gweather/gweather-pref.c:876
+msgid "km/h"
+msgstr ""
+
+#. TRANSLATOR: The wind speed unit "miles per hour"
+#: gweather/gweather-pref.c:878
+#, fuzzy
+msgid "mph"
+msgstr "kph"
+
+#. TRANSLATOR: The wind speed unit "knots"
+#: gweather/gweather-pref.c:880
+msgid "knots"
+msgstr "uzly"
+
+#. Pressure Unit
+#: gweather/gweather-pref.c:887
+#, fuzzy
+msgid "_Pressure unit:"
+msgstr "Tlak:"
+
+#. TRANSLATOR: The pressure unit "kiloPascals"
+#: gweather/gweather-pref.c:898
+#, fuzzy
+msgid "kPa"
+msgstr "hPa"
+
+#. TRANSLATOR: The pressure unit "hectoPascals"
+#: gweather/gweather-pref.c:900
+msgid "hPa"
+msgstr "hPa"
+
+#. TRANSLATOR: The pressure unit "millibars"
+#: gweather/gweather-pref.c:902
+msgid "mb"
+msgstr ""
+
+#. TRANSLATOR: The pressure unit "millibars of mercury"
+#: gweather/gweather-pref.c:904
+msgid "mmHg"
+msgstr ""
+
+#. TRANSLATOR: The pressure unit "inches of mercury"
+#: gweather/gweather-pref.c:906
+msgid "inHg"
+msgstr "inHg"
+
+#. Distance Unit
+#: gweather/gweather-pref.c:913
+#, fuzzy
+msgid "_Visibility unit:"
+msgstr "Viditeľnosť:"
+
+#. TRANSLATOR: The distance unit "meters"
+#: gweather/gweather-pref.c:924
+#, fuzzy
+msgid "meters"
+msgstr "kilometre"
+
+#. TRANSLATOR: The distance unit "kilometers"
+#: gweather/gweather-pref.c:926
+msgid "km"
+msgstr ""
+
+#. TRANSLATOR: The distance unit "miles"
+#: gweather/gweather-pref.c:928
+msgid "miles"
+msgstr "míle"
+
+#: gweather/gweather-pref.c:962
+msgid "Enable _radar map"
+msgstr "Povoliť _radarové mapy"
+
+#: gweather/gweather-pref.c:976
+#, fuzzy
+msgid "Use _custom address for radar map"
+msgstr "Použiť _vlastnú adresu pre radarovú mapu"
+
+#: gweather/gweather-pref.c:993
+msgid "A_ddress:"
+msgstr "_Adresa:"
+
+#: gweather/gweather-pref.c:1062 mini-commander/src/mini-commander.glade.h:12
+msgid "General"
+msgstr "Všeobecné"
+
+#: gweather/gweather-pref.c:1075
+msgid "_Select a location:"
+msgstr "_Vyberte miesto:"
+
+#: gweather/gweather-pref.c:1105
+msgid "Location"
+msgstr "Umiestnenie"
+
+#: gweather/weather-iwin.c:242 gweather/weather-metar.c:528
+#: gweather/weather-metar.c:556
+msgid "WeatherInfo missing location"
+msgstr "Neznáme miesto pre WeatherInfo"
+
+#: gweather/weather-metar.c:494 gweather/weather-metar.c:536
+#: gweather/weather-wx.c:53
+msgid "Failed to get METAR data.\n"
+msgstr "Neporadilo sa získať METAR dáta.\n"
+
+#. TRANSLATOR: Change this to the default location code (2nd parameter) in the
+#. gweather/Locations file
+#. For example for New York (JFK) the entry is loc14=New\\ York-JFK\\ Arpt KJFK NYZ076 nyc
+#. so this should be translated as "KJFK"
+#: gweather/gweather.schemas.in.h:1 gweather/weather.c:167
+#: gweather/weather.c:172
+msgid "DEFAULT_CODE"
+msgstr ""
+
+#: gweather/gweather.schemas.in.h:2
+msgid "DEFAULT_COORDINATES"
+msgstr ""
+
+#. TRANSLATOR: Change this to the default location name (1st parameter) in the
+#. gweather/Locations file
+#. For example for New York (JFK) the entry is loc14=New\\ York-JFK\\ Arpt KJFK NYZ076 nyc
+#. so this should be translated as "New York-JFK Arpt"
+#: gweather/gweather.schemas.in.h:3 gweather/weather.c:146
+#: gweather/weather.c:151 gweather/weather.c:152
+msgid "DEFAULT_LOCATION"
+msgstr ""
+
+#. Translators: Change this to the default location radar (4th parameter) in the
+#. gweather/Locations file
+#. For example for New York (JFK) the entry is loc14=New\\ York-JFK\\ Arpt KJFK NYZ076 nyc
+#. so this should be translated as "nyc"
+#: gweather/gweather.schemas.in.h:4 gweather/weather.c:199
+#: gweather/weather.c:204
+msgid "DEFAULT_RADAR"
+msgstr ""
+
+#. TRANSLATOR: Change this to the default location zone (3rd parameter) in the
+#. gweather/Locations file
+#. For example for New York (JFK) the entry is loc14=New\\ York-JFK\\ Arpt KJFK NYZ076 nyc
+#. so this should be translated as "NYZ076"
+#: gweather/gweather.schemas.in.h:5 gweather/weather.c:183
+#: gweather/weather.c:188
+msgid "DEFAULT_ZONE"
+msgstr ""
+
+#: gweather/gweather.schemas.in.h:6
+msgid ""
+"Determines whether the applet automatically updates its weather statistics "
+"or not."
+msgstr "Určuje, či applet bude automaticky aktualizovať počasie alebo nie."
+
+#: gweather/gweather.schemas.in.h:7
+msgid "Display radar map"
+msgstr "Zobraziť radarové mapy"
+
+#: gweather/gweather.schemas.in.h:8
+msgid "Distance unit"
+msgstr ""
+
+#: gweather/gweather.schemas.in.h:9
+msgid "Fetch a radar map on each update."
+msgstr "Získať radarovú mapu pri každej aktualizácii."
+
+#: gweather/gweather.schemas.in.h:10
+#, fuzzy
+msgid ""
+"If true, then retrieve a radar map from a location specified by the \"radar"
+"\" key."
+msgstr ""
+"Ak je true, radarová mapa sa získa z umiestnenia zadaného v kľúči  \"radar\"."
+
+#: gweather/gweather.schemas.in.h:11
+#: mini-commander/src/mini-commander.schemas.in.h:12
+msgid "Not used anymore"
+msgstr "Už nepoužívané"
+
+#: gweather/gweather.schemas.in.h:12
+#, fuzzy
+msgid "Pressure unit"
+msgstr "Tlak:"
+
+#: gweather/gweather.schemas.in.h:13
+msgid "Speed unit"
+msgstr ""
+
+#: gweather/gweather.schemas.in.h:14
+#, fuzzy
+msgid "Temperature unit"
+msgstr "Teplota:"
+
+#: gweather/gweather.schemas.in.h:15
+msgid "The custom url from where to retrieve a radar map."
+msgstr "Vlastné URL pre získanie radarovej mapy."
+
+#: gweather/gweather.schemas.in.h:16
+msgid "The interval, in seconds, between automatic updates."
+msgstr "Interval automatickej aktualizácie v sekundách."
+
+#: gweather/gweather.schemas.in.h:17
+msgid "The unit to use for pressure."
+msgstr ""
+
+#: gweather/gweather.schemas.in.h:18
+msgid "The unit to use for temperature."
+msgstr ""
+
+#: gweather/gweather.schemas.in.h:19
+msgid "The unit to use for visibility."
+msgstr ""
+
+#: gweather/gweather.schemas.in.h:20
+msgid "The unit to use for wind speed."
+msgstr ""
+
+#: gweather/gweather.schemas.in.h:22
+msgid "Update the data automatically"
+msgstr "Aktualizovať dáta automaticky"
+
+#: gweather/gweather.schemas.in.h:23
+msgid "Url for the radar map"
+msgstr "URL pre radarové mapy"
+
+#: gweather/gweather.schemas.in.h:24
+msgid "Use custom url for the radar map"
+msgstr "Použiť vlastnú adresu pre radarovú mapu"
+
+#: gweather/gweather.schemas.in.h:25
+msgid "Use metric units"
+msgstr "Použiť metrické jednotky"
+
+#: gweather/gweather.schemas.in.h:26
+msgid "Use metric units instead of english units."
+msgstr "Použiť metrické jednotky namiesto anglických."
+
+#: gweather/gweather.schemas.in.h:27
+msgid ""
+"latitude and longitude of your location expressed in DD-MM-SS[NS] DD-MM-SS"
+"[EW]"
+msgstr ""
+
+#: gweather/gweather.schemas.in.h:28
+#, fuzzy
+msgid "location coordinates"
+msgstr "Umiestnenie"
+
+#: gweather/gweather.schemas.in.h:29
+msgid "weather location information."
+msgstr "informácia o umiestnení pre počasie."
+
+#: gweather/weather.c:159
+msgid "Pittsburgh"
+msgstr ""
+
+#: gweather/weather.c:267
+msgid "Variable"
+msgstr "Premenlivo"
+
+#: gweather/weather.c:268
+msgid "North"
+msgstr "Sever"
+
+#: gweather/weather.c:268
+msgid "North - NorthEast"
+msgstr "Severo-severovýchod"
+
+#: gweather/weather.c:268
+msgid "Northeast"
+msgstr "Severovýchod"
+
+#: gweather/weather.c:268
+msgid "East - NorthEast"
+msgstr "Východo-severovýchod"
+
+#: gweather/weather.c:269
+msgid "East"
+msgstr "Východ"
+
+#: gweather/weather.c:269
+msgid "East - Southeast"
+msgstr "Východo-Juhovýchod"
+
+#: gweather/weather.c:269
+msgid "Southeast"
+msgstr "Juhovýchod"
+
+#: gweather/weather.c:269
+msgid "South - Southeast"
+msgstr "Juho-juhovýchod"
+
+#: gweather/weather.c:270
+msgid "South"
+msgstr "Juh"
+
+#: gweather/weather.c:270
+msgid "South - Southwest"
+msgstr "Juho-juhozápad"
+
+#: gweather/weather.c:270
+msgid "Southwest"
+msgstr "Juhozápad"
+
+#: gweather/weather.c:270
+msgid "West - Southwest"
+msgstr "Západo-juhozápad"
+
+#: gweather/weather.c:271
+msgid "West"
+msgstr "Západ"
+
+#: gweather/weather.c:271
+msgid "West - Northwest"
+msgstr "Západo-severozápad"
+
+#: gweather/weather.c:271
+msgid "Northwest"
+msgstr "Severozápad"
+
+#: gweather/weather.c:271
+msgid "North - Northwest"
+msgstr "Severo-severozápad"
+
+#: gweather/weather.c:279 gweather/weather.c:296 gweather/weather.c:367
+msgid "Invalid"
+msgstr "Neplatné"
+
+#: gweather/weather.c:285
+msgid "Clear Sky"
+msgstr "Čistá obloha"
+
+#: gweather/weather.c:286
+msgid "Broken clouds"
+msgstr "Oblačno"
+
+#: gweather/weather.c:287
+msgid "Scattered clouds"
+msgstr "Rozptýlená oblačnosť"
+
+#: gweather/weather.c:288
+msgid "Few clouds"
+msgstr "Malá oblačnosť"
+
+#: gweather/weather.c:289
+msgid "Overcast"
+msgstr "Zatiahnuté"
+
+#. TRANSLATOR: If you want to know what "blowing" "shallow" "partial"
+#. * etc means, you can go to http://www.weather.com/glossary/ and
+#. * http://www.crh.noaa.gov/arx/wx.tbl.html
+#. NONE
+#: gweather/weather.c:328 gweather/weather.c:330
+msgid "Thunderstorm"
+msgstr "Búrka"
+
+#. DRIZZLE
+#: gweather/weather.c:329
+msgid "Drizzle"
+msgstr "Mrholenie"
+
+#: gweather/weather.c:329
+msgid "Light drizzle"
+msgstr "Ľahký dážď"
+
+#: gweather/weather.c:329
+msgid "Moderate drizzle"
+msgstr "Mierne mrholenie"
+
+#: gweather/weather.c:329
+msgid "Heavy drizzle"
+msgstr "Ťažké mrholenie"
+
+#: gweather/weather.c:329
+msgid "Freezing drizzle"
+msgstr "Mrznúce mrholenie"
+
+#. RAIN
+#: gweather/weather.c:330
+msgid "Rain"
+msgstr "Dážď"
+
+#: gweather/weather.c:330
+msgid "Light rain"
+msgstr "Ľahký dážď"
+
+#: gweather/weather.c:330
+msgid "Moderate rain"
+msgstr "Mierny dážď"
+
+#: gweather/weather.c:330
+msgid "Heavy rain"
+msgstr "Ťažký dážď"
+
+#: gweather/weather.c:330
+msgid "Rain showers"
+msgstr "Dážďové spŕšky"
+
+#: gweather/weather.c:330
+msgid "Freezing rain"
+msgstr "Mrznúci dážď"
+
+#. SNOW
+#: gweather/weather.c:331
+msgid "Snow"
+msgstr "Sneženie"
+
+#: gweather/weather.c:331
+msgid "Light snow"
+msgstr "Ľahké sneženie"
+
+#: gweather/weather.c:331
+msgid "Moderate snow"
+msgstr "Mierne sneženie"
+
+#: gweather/weather.c:331
+msgid "Heavy snow"
+msgstr "Ťažké sneženie"
+
+#: gweather/weather.c:331
+msgid "Snowstorm"
+msgstr "Snehová búrka"
+
+#: gweather/weather.c:331
+msgid "Blowing snowfall"
+msgstr "Veterné sneženie"
+
+#: gweather/weather.c:331
+msgid "Snow showers"
+msgstr "Snehové spŕšky"
+
+#: gweather/weather.c:331
+msgid "Drifting snow"
+msgstr "Kolísajúce sneženie"
+
+#. SNOW_GRAINS
+#: gweather/weather.c:332
+msgid "Snow grains"
+msgstr "Spŕšky zrnitého snehu"
+
+#: gweather/weather.c:332
+msgid "Light snow grains"
+msgstr "Ľahké zrnité sneženie"
+
+#: gweather/weather.c:332
+msgid "Moderate snow grains"
+msgstr "Mierne zrnité sneženie"
+
+#: gweather/weather.c:332
+msgid "Heavy snow grains"
+msgstr "Ťažké zrnité sneženie"
+
+#. ICE_CRYSTALS
+#: gweather/weather.c:333
+msgid "Ice crystals"
+msgstr "Ľadové kryštály"
+
+#. ICE_PELLETS
+#: gweather/weather.c:334
+msgid "Ice pellets"
+msgstr "Ľadové guličky"
+
+#: gweather/weather.c:334
+msgid "Few ice pellets"
+msgstr "Málo ľadových guličiek"
+
+#: gweather/weather.c:334
+msgid "Moderate ice pellets"
+msgstr "Mierne ľadové guličky"
+
+#: gweather/weather.c:334
+msgid "Heavy ice pellets"
+msgstr "Ťažké ľadové guličky"
+
+#: gweather/weather.c:334
+msgid "Ice pellet storm"
+msgstr "Búrka ľadových guličiek"
+
+#: gweather/weather.c:334
+msgid "Showers of ice pellets"
+msgstr "Spŕšky ľadových guličiek"
+
+#. HAIL
+#: gweather/weather.c:335
+msgid "Hail"
+msgstr "Krúpy"
+
+#: gweather/weather.c:335
+msgid "Hailstorm"
+msgstr "Krupobitie"
+
+#: gweather/weather.c:335
+msgid "Hail showers"
+msgstr "Spŕšky krúp"
+
+#. SMALL_HAIL
+#: gweather/weather.c:336
+msgid "Small hail"
+msgstr "Male krúpy"
+
+#: gweather/weather.c:336
+msgid "Small hailstorm"
+msgstr "Krupobitie s malými krúpami"
+
+#: gweather/weather.c:336
+msgid "Showers of small hail"
+msgstr "Spŕšky malých krúp"
+
+#. PRECIPITATION
+#: gweather/weather.c:337
+msgid "Unknown precipitation"
+msgstr "Neznáme zrážky"
+
+#. MIST
+#: gweather/weather.c:338
+msgid "Mist"
+msgstr "Opar"
+
+#. FOG
+#: gweather/weather.c:339
+msgid "Fog"
+msgstr "Hmla"
+
+#: gweather/weather.c:339
+msgid "Fog in the vicinity"
+msgstr "Hmla v okolí"
+
+#: gweather/weather.c:339
+msgid "Shallow fog"
+msgstr "Slabá hmla"
+
+#: gweather/weather.c:339
+msgid "Patches of fog"
+msgstr "Občasná hmla"
+
+#: gweather/weather.c:339
+msgid "Partial fog"
+msgstr "Čiastočná hmla"
+
+#: gweather/weather.c:339
+msgid "Freezing fog"
+msgstr "Mrznúca hmla"
+
+#. SMOKE
+#: gweather/weather.c:340
+msgid "Smoke"
+msgstr "Dym"
+
+#. VOLCANIC_ASH
+#: gweather/weather.c:341
+msgid "Volcanic ash"
+msgstr "Sopečný popol"
+
+#. SAND
+#: gweather/weather.c:342
+msgid "Sand"
+msgstr "Piesok"
+
+#: gweather/weather.c:342
+msgid "Blowing sand"
+msgstr "Veterný piesok"
+
+#: gweather/weather.c:342
+msgid "Drifting sand"
+msgstr "Kolísajúci piesok"
+
+#. HAZE
+#: gweather/weather.c:343
+msgid "Haze"
+msgstr "Opar"
+
+#. SPRAY
+#: gweather/weather.c:344
+msgid "Blowing sprays"
+msgstr "Veterné jemné spŕšky"
+
+#. DUST
+#: gweather/weather.c:345
+msgid "Dust"
+msgstr "Prach"
+
+#: gweather/weather.c:345
+msgid "Blowing dust"
+msgstr "Veterný prach"
+
+#: gweather/weather.c:345
+msgid "Drifting dust"
+msgstr "Kolísajúci prach"
+
+#. SQUALL
+#: gweather/weather.c:346
+msgid "Squall"
+msgstr "Poryvy"
+
+#. SANDSTORM
+#: gweather/weather.c:347
+msgid "Sandstorm"
+msgstr "Piesočná búrka"
+
+#: gweather/weather.c:347
+msgid "Sandstorm in the vicinity"
+msgstr "Piesočná búrka v okolí"
+
+#: gweather/weather.c:347
+msgid "Heavy sandstorm"
+msgstr "Ťažká piesočná búrka"
+
+#. DUSTSTORM
+#: gweather/weather.c:348
+msgid "Duststorm"
+msgstr "Prachová búrka"
+
+#: gweather/weather.c:348
+msgid "Duststorm in the vicinity"
+msgstr "Prachová búrka v okolí"
+
+#: gweather/weather.c:348
+msgid "Heavy duststorm"
+msgstr "Ťažká prachová búrka"
+
+#. FUNNEL_CLOUD
+#: gweather/weather.c:349
+msgid "Funnel cloud"
+msgstr "Vzdušné tornádo"
+
+#. TORNADO
+#: gweather/weather.c:350
+msgid "Tornado"
+msgstr "Tornádo"
+
+#. DUST_WHIRLS
+#: gweather/weather.c:351
+msgid "Dust whirls"
+msgstr "Prachové víry"
+
+#: gweather/weather.c:351
+msgid "Dust whirls in the vicinity"
+msgstr "Prachové víry v okolí"
+
+#. TRANSLATOR: this is a format string for strftime
+#. *             see `man 3 strftime` for more details
+#.
+#: gweather/weather.c:999
+msgid "%a, %b %d / %H:%M"
+msgstr "%a, %b %d / %H:%M"
+
+#: gweather/weather.c:1014
+msgid "Unknown observation time"
+msgstr "Neznámy čas pozorovania"
+
+#. TRANSLATOR: This is the temperature in degrees fahrenheit, use the degree
+#. symbol Unicode 00B0 if possible
+#: gweather/weather.c:1046 gweather/weather.c:1049
+#, c-format
+msgid "%.1f F"
+msgstr ""
+
+#. TRANSLATOR: This is the temperature in degrees fahrenheit, use the degree
+#. symbol Unicode 00B0 if possible
+#: gweather/weather.c:1054 gweather/weather.c:1057
+#, c-format
+msgid "%dF"
+msgstr ""
+
+#. TRANSLATOR: This is the temperature in degrees centigrade , use the degree
+#. symbol Unicode 00B0 if possible
+#: gweather/weather.c:1065 gweather/weather.c:1068
+#, c-format
+msgid "%.1f C"
+msgstr ""
+
+#. TRANSLATOR: This is the temperature in degrees centigrade , use the degree
+#. symbol Unicode 00B0 if possible
+#: gweather/weather.c:1073 gweather/weather.c:1076
+#, c-format
+msgid "%dC"
+msgstr ""
+
+#. TRANSLATOR: This is the temperature in Kelvin
+#: gweather/weather.c:1085
+#, c-format
+msgid "%.1f K"
+msgstr ""
+
+#. TRANSLATOR: This is the temperature in Kelvin
+#: gweather/weather.c:1088
+#, c-format
+msgid "%dK"
+msgstr ""
+
+#. TRANSLATOR: This is the humidity in percent
+#: gweather/weather.c:1140
+#, c-format
+msgid "%.f%%"
+msgstr ""
+
+#. TRANSLATOR: This is the wind speed in knots
+#: gweather/weather.c:1165
+#, fuzzy, c-format
+msgid "%0.1f knots"
+msgstr "uzly"
+
+#. TRANSLATOR: This is the wind speed in miles per hour
+#: gweather/weather.c:1169
+#, c-format
+msgid "%.1f mph"
+msgstr ""
+
+#. TRANSLATOR: This is the wind speed in kilometers per hour
+#: gweather/weather.c:1173
+#, c-format
+msgid "%.1f km/h"
+msgstr ""
+
+#. TRANSLATOR: This is the wind speed in meters per second
+#: gweather/weather.c:1177
+#, c-format
+msgid "%.1f m/s"
+msgstr ""
+
+#: gweather/weather.c:1198
+msgid "Calm"
+msgstr "Bezvetrie"
+
+#. TRANSLATOR: This is 'wind direction' / 'wind speed'
+#: gweather/weather.c:1202
+#, fuzzy, c-format
+msgid "%s / %s"
+msgstr "%s/%s"
+
+#. TRANSLATOR: This is pressure in inches of mercury
+#: gweather/weather.c:1220
+#, fuzzy, c-format
+msgid "%.2f inHg"
+msgstr "inHg"
+
+#. TRANSLATOR: This is pressure in millimeters of mercury
+#: gweather/weather.c:1224
+#, c-format
+msgid "%.1f mmHg"
+msgstr ""
+
+#. TRANSLATOR: This is pressure in kiloPascals
+#: gweather/weather.c:1228
+#, c-format
+msgid "%.2f kPa"
+msgstr ""
+
+#. TRANSLATOR: This is pressure in hectoPascals
+#: gweather/weather.c:1232
+#, c-format
+msgid "%.2f hPa"
+msgstr ""
+
+#. TRANSLATOR: This is pressure in millibars
+#: gweather/weather.c:1236
+#, c-format
+msgid "%.2f mb"
+msgstr ""
+
+#. TRANSLATOR: This is the visibility in miles
+#: gweather/weather.c:1261
+#, fuzzy, c-format
+msgid "%.1f miles"
+msgstr "míle"
+
+#. TRANSLATOR: This is the visibility in kilometers
+#: gweather/weather.c:1265
+#, c-format
+msgid "%.1f km"
+msgstr ""
+
+#. TRANSLATOR: This is the visibility in meters
+#: gweather/weather.c:1269
+#, c-format
+msgid "%.0fm"
+msgstr ""
+
+#: gweather/weather.c:1297 gweather/weather.c:1317
+msgid "%H:%M"
+msgstr ""
+
+#: gweather/weather.c:1350
+msgid "Retrieval failed"
+msgstr "Získanie zlyhalo"
+
+#: mini-commander/src/GNOME_MiniCommanderApplet.server.in.in.h:1
+#: mini-commander/src/about.c:46
+msgid "Command Line"
+msgstr "Príkazový riadok"
+
+#: mini-commander/src/GNOME_MiniCommanderApplet.server.in.in.h:2
+msgid "Mini-Commander"
+msgstr "Mini-Commander"
+
+#: mini-commander/src/GNOME_MiniCommanderApplet.server.in.in.h:3
+msgid "MiniCommander Applet Factory"
+msgstr "Vytváracie rozhranie pre applet Mini-Commander"
+
+#: mini-commander/src/about.c:49
+msgid ""
+"This GNOME applet adds a command line to the panel. It features command "
+"completion, command history, and changeable macros."
+msgstr ""
+
+#: mini-commander/src/command_line.c:337
+msgid "No items in history"
+msgstr "História prázdna"
+
+#. build file select dialog
+#: mini-commander/src/command_line.c:461
+msgid "Start program"
+msgstr "Spustiť program"
+
+#: mini-commander/src/command_line.c:513
+msgid "Command line"
+msgstr "Príkazový riadok"
+
+#: mini-commander/src/command_line.c:514
+msgid "Type a command here and Gnome will execute it for you"
+msgstr "Sem zadajte príkaz a GNOME ho pre vás spustí"
+
+#: mini-commander/src/mc-install-default-macros.c:78
+#, c-format
+msgid "Cannot get schema for %s: %s"
+msgstr "Nepodarilo sa získať schému pre %s: %s"
+
+#: mini-commander/src/mc-install-default-macros.c:106
+#, c-format
+msgid "Cannot set schema for %s: %s"
+msgstr "Nepodarilo sa nastaviť schému pre %s: %s"
+
+#: mini-commander/src/mc-install-default-macros.c:112
+#, c-format
+msgid "Set default list value for %s\n"
+msgstr "Nastaviť štandardnú hodnotu pre %s\n"
+
+#: mini-commander/src/mc-install-default-macros.c:124
+#, c-format
+msgid "GCONF_DISABLE_MAKEFILE_SCHEMA_INSTALL is set, not installing schemas\n"
+msgstr ""
+"GCONF_DISABLE_MAKEFILE_SCHEMA_INSTALL je nastavené, neinštalujem schémy\n"
+
+#: mini-commander/src/mc-install-default-macros.c:132
+#, c-format
+msgid "Must set the GCONF_CONFIG_SOURCE environment variable\n"
+msgstr "Je nutné nastaviť premennú prostredia GCONF_CONFIG_SOURCE\n"
+
+#: mini-commander/src/mc-install-default-macros.c:149
+#, c-format
+msgid "Failed to access configuration source(s): %s\n"
+msgstr "Nepodarilo sa použiť konfiguračný zdroj: %s\n"
+
+#: mini-commander/src/mc-install-default-macros.c:164
+#, c-format
+msgid "Error syncing config data: %s"
+msgstr "Chyba pri synchronizácii konfiguračných dát: %s"
+
+#: mini-commander/src/mini-commander-global.schemas.in.h:1
+msgid "List of GConfValue entries containing strings for the macro commands."
+msgstr "Zoznam položiek GConfValue obsahujúcich reťazce pre makro príkazy."
+
+#: mini-commander/src/mini-commander-global.schemas.in.h:2
+msgid "List of GConfValue entries containing strings for the macro patterns."
+msgstr "Zoznam položiek GConfValue obsahujúcich reťazce pre vzorky makier."
+
+#: mini-commander/src/mini-commander-global.schemas.in.h:3
+#: mini-commander/src/mini-commander.schemas.in.h:10
+msgid "Macro command list"
+msgstr "Zoznam makro príkazov"
+
+#: mini-commander/src/mini-commander-global.schemas.in.h:4
+#: mini-commander/src/mini-commander.schemas.in.h:11
+msgid "Macro pattern list"
+msgstr "Zoznam vzoriek makier"
+
+#: mini-commander/src/mini-commander.glade.h:2
+msgid "*"
+msgstr "*"
+
+#: mini-commander/src/mini-commander.glade.h:3
+msgid "<b>Auto Completion</b>"
+msgstr "<b>Automatické dopĺňanie</b>"
+
+#: mini-commander/src/mini-commander.glade.h:4
+msgid "<b>Colors</b>"
+msgstr "<b>Farby</b>"
+
+#: mini-commander/src/mini-commander.glade.h:5
+msgid "<b>Size</b>"
+msgstr "<b>Veľkosť</b>"
+
+#: mini-commander/src/mini-commander.glade.h:6
+msgid "Add New Macro"
+msgstr "Pridať nové makro"
+
+#: mini-commander/src/mini-commander.glade.h:7
+msgid "Co_mmand:"
+msgstr "_Príkaz:"
+
+#: mini-commander/src/mini-commander.glade.h:8
+msgid "Command Line Preferences"
+msgstr "Nastavenie Príkazového riadku"
+
+#: mini-commander/src/mini-commander.glade.h:9
+msgid "Command line _background:"
+msgstr "Po_zadie príkazového riadku:"
+
+#: mini-commander/src/mini-commander.glade.h:10
+msgid "Command line _foreground:"
+msgstr "_Popredie príkazového riadku:"
+
+#: mini-commander/src/mini-commander.glade.h:11
+msgid "E_nable history-based auto completion"
+msgstr "Povoliť automatické dopĺňanie založené na _histórii"
+
+#: mini-commander/src/mini-commander.glade.h:13
+msgid "Macros"
+msgstr "Makrá"
+
+#: mini-commander/src/mini-commander.glade.h:14
+msgid "Pick a color"
+msgstr "Vyberte farbu"
+
+#: mini-commander/src/mini-commander.glade.h:15
+msgid "_Add Macro..."
+msgstr "_Pridať makro..."
+
+#: mini-commander/src/mini-commander.glade.h:16
+msgid "_Delete Macro"
+msgstr "_Odstrániť makro"
+
+#: mini-commander/src/mini-commander.glade.h:17
+msgid "_Macros:"
+msgstr "_Makrá:"
+
+#: mini-commander/src/mini-commander.glade.h:18
+msgid "_Pattern:"
+msgstr "_Vzorka:"
+
+#: mini-commander/src/mini-commander.glade.h:19
+msgid "_Use default theme colors"
+msgstr "_Použiť štandardné farby témy"
+
+#: mini-commander/src/mini-commander.schemas.in.h:1
+msgid "Attempt to autocomplete a command from the history of commands entered."
+msgstr ""
+"Pokus o automatické doplnenie príkazu podľa histórie zadaných príkazov."
+
+#: mini-commander/src/mini-commander.schemas.in.h:2
+msgid "Background color, blue component"
+msgstr "Farba pozadia, modrá časť"
+
+#: mini-commander/src/mini-commander.schemas.in.h:3
+msgid "Background color, green component"
+msgstr "Farba pozadia, zelená časť"
+
+#: mini-commander/src/mini-commander.schemas.in.h:4
+msgid "Background color, red component"
+msgstr "Farba pozadia, červená časť"
+
+#: mini-commander/src/mini-commander.schemas.in.h:5
+msgid "Foreground color, blue component"
+msgstr "Farba popredia, modrá časť"
+
+#: mini-commander/src/mini-commander.schemas.in.h:6
+msgid "Foreground color, green component"
+msgstr "Farba popredia, zelená časť"
+
+#: mini-commander/src/mini-commander.schemas.in.h:7
+msgid "Foreground color, red component"
+msgstr "Farba popredia, červená časť"
+
+#: mini-commander/src/mini-commander.schemas.in.h:8
+msgid "History list"
+msgstr "História"
+
+#: mini-commander/src/mini-commander.schemas.in.h:9
+msgid "List of GConfValue entries containing strings for history entries."
+msgstr "Zoznam položiek GConfValue obsahujúcich reťazce pre záznamy histórie."
+
+#: mini-commander/src/mini-commander.schemas.in.h:13
+msgid "Perform history autocompletion"
+msgstr "Povoliť automatické dopĺňanie založené na histórii"
+
+#: mini-commander/src/mini-commander.schemas.in.h:14
+msgid "Show a frame surrounding the applet."
+msgstr "Zobraziť rám okolo appletu."
+
+#: mini-commander/src/mini-commander.schemas.in.h:15
+msgid "Show a handle so the applet can be detached from the panel."
+msgstr "Zobraziť ovládací prvok pre odtrhnutie appletu z panelu."
+
+#: mini-commander/src/mini-commander.schemas.in.h:16
+msgid "Show frame"
+msgstr "Zobraziť rámec"
+
+#: mini-commander/src/mini-commander.schemas.in.h:17
+msgid "Show handle"
+msgstr "Zobraziť handle"
+
+#: mini-commander/src/mini-commander.schemas.in.h:18
+msgid "The blue component of the background color."
+msgstr "Modrá časť farby pozadia."
+
+#: mini-commander/src/mini-commander.schemas.in.h:19
+msgid "The blue component of the foreground color."
+msgstr "Modrá časť farby popredia."
+
+#: mini-commander/src/mini-commander.schemas.in.h:20
+msgid "The green component of the background color."
+msgstr "Zelená časť farby pozadia."
+
+#: mini-commander/src/mini-commander.schemas.in.h:21
+msgid "The green component of the foreground color."
+msgstr "Zelená časť farby popredia."
+
+#: mini-commander/src/mini-commander.schemas.in.h:22
+msgid "The red component of the background color."
+msgstr "Červená časť farby pozadia."
+
+#: mini-commander/src/mini-commander.schemas.in.h:23
+msgid "The red component of the foreground color."
+msgstr "Červená časť farby popredia."
+
+#: mini-commander/src/mini-commander.schemas.in.h:24
+msgid ""
+"This per-applet key is deprecated in favour of the global key, /schemas/apps/"
+"mini-commander-global/macro_patterns."
+msgstr ""
+
+#: mini-commander/src/mini-commander.schemas.in.h:25
+msgid "Use the default theme colors"
+msgstr "Použiť štandardné farby témy"
+
+#: mini-commander/src/mini-commander.schemas.in.h:26
+msgid "Use theme colors instead of custom ones."
+msgstr "Použiť farby témy namiesto vlastných."
+
+#: mini-commander/src/mini-commander.schemas.in.h:27
+msgid "Width"
+msgstr "Šírka"
+
+#: mini-commander/src/mini-commander_applet.c:236
+#: mini-commander/src/mini-commander_applet.c:240
+msgid "Browser"
+msgstr "Prehliadač"
+
+#: mini-commander/src/mini-commander_applet.c:241
+msgid "Click this button to start the browser"
+msgstr "Stlačením tohto tlačidla spustíte prehliadač"
+
+#: mini-commander/src/mini-commander_applet.c:254
+#: mini-commander/src/mini-commander_applet.c:258
+msgid "History"
+msgstr "História"
+
+#: mini-commander/src/mini-commander_applet.c:259
+msgid "Click this button for the list of previous commands"
+msgstr "Stlačením tohto tlačidla zobrazíte zoznam predchádzajúcich príkazov"
+
+#: mini-commander/src/mini-commander_applet.c:343
+msgid "Command line has been disabled by your system administrator"
+msgstr "Príkazový riadok pre vás zakázal administrátor systému"
+
+#: mini-commander/src/mini-commander_applet.c:410
+msgid "Mini-Commander applet"
+msgstr "Applet Mini-Commander"
+
+#: mini-commander/src/mini-commander_applet.c:411
+msgid "This applet adds a command line to the panel"
+msgstr "Tento applet pridá do panelu príkazový riadok"
+
+#: mini-commander/src/preferences.c:403
+msgid "You must specify a pattern"
+msgstr "Musíte zadať vzorku"
+
+#: mini-commander/src/preferences.c:407
+msgid "You must specify a pattern and a command"
+msgstr "Musíte zadať vzorku a príkaz"
+
+#: mini-commander/src/preferences.c:408
+msgid "You must specify a command"
+msgstr "Musíte zadať príkaz"
+
+#: mini-commander/src/preferences.c:411
+msgid "You may not specify duplicate patterns"
+msgstr "Nemôžete zadať duplikované vzorky"
+
+#: mini-commander/src/preferences.c:785
+msgid "Pattern"
+msgstr "Vzorka"
+
+#: mini-commander/src/preferences.c:795
+msgid "Command"
+msgstr "Príkaz"
+
+#: mixer/GNOME_MixerApplet.server.in.in.h:1
+msgid "Adjust the sound volume"
+msgstr "Úprava hlasitosti zvuku"
+
+#: mixer/GNOME_MixerApplet.server.in.in.h:2 mixer/applet.c:223
+msgid "Volume Control"
+msgstr "Nastavenie hlasitosti"
+
+#: mixer/GNOME_MixerApplet.xml.h:3
+msgid "_Mute"
+msgstr "_Potichu"
+
+#: mixer/GNOME_MixerApplet.xml.h:4
+msgid "_Open Volume Control"
+msgstr "_Zobraziť nastavenie hlasitosti"
+
+#: mixer/applet.c:545
+#, fuzzy, c-format
+msgid "Failed to start Volume Control: %s"
+msgstr "Nepodarilo sa inicializovať GConf: %s\n"
+
+#: mixer/applet.c:1000
+#, fuzzy, c-format
+msgid "Failed to display help: %s"
+msgstr "Nepodarilo sa inicializovať GConf: %s\n"
+
+#: mixer/applet.c:1013
+#, fuzzy
+msgid "Volume Applet"
+msgstr "Ovládanie hlasitosti"
+
+#: mixer/applet.c:1016
+msgid "A GNOME/GStreamer-based volume control applet"
+msgstr ""
+
+#: mixer/dock.c:117
+msgid "+"
+msgstr "+"
+
+#: mixer/dock.c:145
+msgid "-"
+msgstr "-"
+
+#. FIXME:
+#. * - maybe we want to rename the element to its actual name
+#. *     if we've found that?
+#.
+#. create element
+#. and recreate this object, since we give it to the mixer
+#: mixer/load.c:72 mixer/load.c:75 mixer/load.c:131
+#, fuzzy, c-format
+msgid "Unknown Volume Control %d"
+msgstr "Nastavenie hlasitosti"
+
+#: mixer/load.c:165
+msgid "No volume control elements and/or devices found."
+msgstr ""
+
+#: mixer/mixer.schemas.in.h:1
+msgid "Channel controlled by applet. Only for OSS setups"
+msgstr "Kanál ovládaný appletom. Iba pre systémy OSS"
+
+#: mixer/mixer.schemas.in.h:2
+msgid "Saved mute state"
+msgstr "Uložený stav potichu"
+
+#: mixer/mixer.schemas.in.h:3
+msgid "Saved volume to restore on startup"
+msgstr "Uložená hlasitosť obnovená pri štarte"
+
+#. make window look cute
+#: mixer/preferences.c:113
+msgid "Volume Control Preferences"
+msgstr "Nastavenie Ovládania hlasitosti"
+
+#: mixer/preferences.c:126
+#, fuzzy
+msgid "Select the device and track to control."
+msgstr "_Vyberte ovládaný kanál:"
+
+#: multiload/GNOME_MultiLoadApplet_Factory.server.in.in.h:1
+msgid "A system load indicator"
+msgstr "Indikátor zaťaženie systému"
+
+#: multiload/GNOME_MultiLoadApplet_Factory.server.in.in.h:2
+#: multiload/main.c:57
+msgid "System Monitor"
+msgstr "Systémový monitor"
+
+#: multiload/GNOME_MultiloadApplet.xml.h:3
+msgid "_Open System Monitor"
+msgstr "_Otvoriť systémový monitor"
+
+#: multiload/cpuload.c:50
+msgid "CPU Load"
+msgstr "Zaťaženie CPU"
+
+#: multiload/loadavg.c:107 multiload/main.c:327
+msgid "Load Average"
+msgstr "Priemerné zaťaženie"
+
+#: multiload/main.c:61
+#, fuzzy
+msgid ""
+"A system load monitor capable of displaying graphs for CPU, ram, and swap "
+"space use, plus network traffic."
+msgstr ""
+"Vydané pod licenciou GNU General Public License.\n"
+"\n"
+"Monitor zaťaženia systému, ktorý zobrazuje grafy pre procesor, pamäť, "
+"odkladací súbor a sieťový prenos."
+
+#: multiload/main.c:113
+#, c-format
+msgid "There was an error executing '%s': %s"
+msgstr "Pri pokuse o spustenie '%s' nastala chyba: %s"
+
+#: multiload/main.c:319 multiload/properties.c:595
+msgid "Processor"
+msgstr "Procesor"
+
+#: multiload/main.c:321 multiload/properties.c:603
+msgid "Memory"
+msgstr "Pamäť"
+
+#: multiload/main.c:323 multiload/properties.c:611
+msgid "Network"
+msgstr "Sieť"
+
+#: multiload/main.c:325 multiload/properties.c:619
+msgid "Swap Space"
+msgstr "Odkladací súbor"
+
+#: multiload/main.c:329
+#, fuzzy
+msgid "Disk"
+msgstr "Pevný disk"
+
+#: multiload/main.c:331
+msgid "Resource"
+msgstr "Zdroj"
+
+#: multiload/main.c:347
+#, c-format
+msgid ""
+"%s:\n"
+"%d%% in use of which\n"
+"%d%% is cache"
+msgstr ""
+
+#: multiload/main.c:350
+#, c-format
+msgid ""
+"%s:\n"
+"%d%% in use"
+msgstr ""
+"%s:\n"
+"%d%% sa používa"
+
+#: multiload/memload.c:50
+msgid "Memory Load"
+msgstr "Zaťaženie pamäti"
+
+#: multiload/multiload.schemas.in.h:1
+msgid "Applet refresh rate in milliseconds"
+msgstr "Rýchlosť aktualizácie appletu v milisekundách"
+
+#: multiload/multiload.schemas.in.h:2
+#, fuzzy
+msgid "Background color for disk load graph"
+msgstr "Farba pozadia, červená časť"
+
+#: multiload/multiload.schemas.in.h:3
+msgid "CPU graph background color"
+msgstr "Farba pozadia grafu CPU"
+
+#: multiload/multiload.schemas.in.h:4
+msgid "Enable CPU load graph"
+msgstr "Povoliť graf zaťaženia CPU"
+
+#: multiload/multiload.schemas.in.h:5
+#, fuzzy
+msgid "Enable disk load graph"
+msgstr "Povoliť graf zaťaženia odkladacieho priestoru"
+
+#: multiload/multiload.schemas.in.h:6
+msgid "Enable load average graph"
+msgstr "Povoliť graf priemerného zaťaženia"
+
+#: multiload/multiload.schemas.in.h:7
+msgid "Enable memory load graph"
+msgstr "Povoliť graf zaťaženia pamäti"
+
+#: multiload/multiload.schemas.in.h:8
+msgid "Enable network load graph"
+msgstr "Povoliť graf zaťaženia siete"
+
+#: multiload/multiload.schemas.in.h:9
+msgid "Enable swap load graph"
+msgstr "Povoliť graf zaťaženia odkladacieho priestoru"
+
+#: multiload/multiload.schemas.in.h:10
+msgid ""
+"For horizontal panels, the width of the graphs in pixels. For vertical "
+"panels, this is the height of the graphs."
+msgstr ""
+"Pre horizontálne panely šírka grafu v bodoch. Pre vertikálne výška grafov."
+
+#: multiload/multiload.schemas.in.h:11
+msgid "Graph color for Ethernet network activity"
+msgstr "Farba grafu pre aktivitu siete Ethernet"
+
+#: multiload/multiload.schemas.in.h:12
+msgid "Graph color for PLIP network activity"
+msgstr "Farba grafu pre aktivitu siete PLIP"
+
+#: multiload/multiload.schemas.in.h:13
+msgid "Graph color for SLIP network activity"
+msgstr "Farba grafu pre aktivitu siete SLIP"
+
+#: multiload/multiload.schemas.in.h:14
+msgid "Graph color for buffer memory"
+msgstr "Farba grafu pre bufferovanú pamäť"
+
+#: multiload/multiload.schemas.in.h:15
+msgid "Graph color for cached memory"
+msgstr "Farba grafu pre vyrovnávaciu pamäť"
+
+#: multiload/multiload.schemas.in.h:16
+#, fuzzy
+msgid "Graph color for disk read"
+msgstr "Farba grafu pre priemerné zaťaženie"
+
+#: multiload/multiload.schemas.in.h:17
+#, fuzzy
+msgid "Graph color for disk write"
+msgstr "Farba grafu pre priemerné zaťaženie"
+
+#: multiload/multiload.schemas.in.h:18
+#, fuzzy
+msgid "Graph color for iowait related CPU activity"
+msgstr "Farba grafu pre aktivitu CPU s nice"
+
+#: multiload/multiload.schemas.in.h:19
+msgid "Graph color for load average"
+msgstr "Farba grafu pre priemerné zaťaženie"
+
+#: multiload/multiload.schemas.in.h:20
+msgid "Graph color for nice-related CPU activity"
+msgstr "Farba grafu pre aktivitu CPU s nice"
+
+#: multiload/multiload.schemas.in.h:21
+msgid "Graph color for other network usage"
+msgstr "Farba grafu pre iné využitie siete"
+
+#: multiload/multiload.schemas.in.h:22
+msgid "Graph color for shared memory"
+msgstr "Farba grafu pre zdieľanú pamäť"
+
+#: multiload/multiload.schemas.in.h:23
+msgid "Graph color for system-related CPU activity"
+msgstr "Farba grafu pre aktivitu CPU v jadre"
+
+#: multiload/multiload.schemas.in.h:24
+msgid "Graph color for user-related CPU activity"
+msgstr "Farba grafu pre aktivitu CPU mimo jadro"
+
+#: multiload/multiload.schemas.in.h:25
+msgid "Graph color for user-related memory usage"
+msgstr "Farba grafu pre využitie pamäti mimo jadro"
+
+#: multiload/multiload.schemas.in.h:26
+msgid "Graph color for user-related swap usage"
+msgstr "Farba grafu pre využitie odkladacieho priestoru mimo jadro"
+
+#: multiload/multiload.schemas.in.h:27
+msgid "Graph size"
+msgstr "Veľkosť grafu"
+
+#: multiload/multiload.schemas.in.h:28
+msgid "Load graph background color"
+msgstr "Farba pozadia grafu zaťaženia"
+
+#: multiload/multiload.schemas.in.h:29
+msgid "Memory graph background color"
+msgstr "Farba pozadia grafu pamäti"
+
+#: multiload/multiload.schemas.in.h:30
+msgid "Network graph background color"
+msgstr "Farba pozadia grafu siete"
+
+#: multiload/multiload.schemas.in.h:31
+msgid "Swap graph background color"
+msgstr "Farba pozadia grafu odkladacej pamäti"
+
+#: multiload/netload.c:49
+msgid "Net Load"
+msgstr "Sieťové zaťaženie"
+
+#: multiload/properties.c:356
+msgid "Monitored Resources"
+msgstr "Sledované zdroje"
+
+#: multiload/properties.c:381
+msgid "_Processor"
+msgstr "_Procesor"
+
+#: multiload/properties.c:394
+msgid "_Memory"
+msgstr "Pa_mäť"
+
+#: multiload/properties.c:407
+msgid "_Network"
+msgstr "_Sieť"
+
+#: multiload/properties.c:420
+msgid "S_wap Space"
+msgstr "_Odkladací súbor"
+
+#: multiload/properties.c:433
+msgid "_Load"
+msgstr "_Zaťaženie"
+
+#: multiload/properties.c:446
+#, fuzzy
+msgid "_Harddisk"
+msgstr "Pevný disk"
+
+#: multiload/properties.c:462
+msgid "Options"
+msgstr "Možnosti"
+
+#: multiload/properties.c:492
+msgid "System m_onitor width: "
+msgstr "Ší_rka monitoru:"
+
+#: multiload/properties.c:494
+msgid "System m_onitor height: "
+msgstr "_Výška monitoru:"
+
+#: multiload/properties.c:533
+msgid "Sys_tem monitor update interval: "
+msgstr "_Rýchlosť monitoru:"
+
+#: multiload/properties.c:559
+msgid "milliseconds"
+msgstr "millisekúnd"
+
+#: multiload/properties.c:570
+msgid "Colors"
+msgstr "Farby"
+
+#: multiload/properties.c:597 multiload/properties.c:605
+msgid "_User"
+msgstr "Po_užívateľ"
+
+#: multiload/properties.c:598
+msgid "S_ystem"
+msgstr "_Systém"
+
+#: multiload/properties.c:599
+msgid "N_ice"
+msgstr "_Nice"
+
+#: multiload/properties.c:600
+msgid "I_OWait"
+msgstr ""
+
+#: multiload/properties.c:601
+msgid "I_dle"
+msgstr "N_ečinný"
+
+#: multiload/properties.c:606
+msgid "Sh_ared"
+msgstr "_Zdieľaná"
+
+#: multiload/properties.c:607
+msgid "_Buffers"
+msgstr "_Buffery"
+
+#: multiload/properties.c:608
+msgid "Cach_ed"
+msgstr "_Vo vyrovnávacej pamäti"
+
+#: multiload/properties.c:609
+msgid "F_ree"
+msgstr "V_oľná"
+
+#: multiload/properties.c:613
+msgid "_SLIP"
+msgstr "_SLIP"
+
+#: multiload/properties.c:614
+msgid "PL_IP"
+msgstr "PL_IP"
+
+#: multiload/properties.c:615
+msgid "_Ethernet"
+msgstr "_Ethernet"
+
+#: multiload/properties.c:616
+msgid "Othe_r"
+msgstr "_Iné"
+
+#: multiload/properties.c:617 multiload/properties.c:627
+#: multiload/properties.c:633
+msgid "_Background"
+msgstr "Po_zadie"
+
+#: multiload/properties.c:621
+msgid "_Used"
+msgstr "_Použitá"
+
+#: multiload/properties.c:622
+msgid "_Free"
+msgstr "_Voľná"
+
+#: multiload/properties.c:624
+msgid "Load"
+msgstr "Zaťaženie"
+
+#: multiload/properties.c:626
+msgid "_Average"
+msgstr "_Priemer"
+
+#: multiload/properties.c:629
+#, fuzzy
+msgid "Harddisk"
+msgstr "Pevný disk"
+
+#: multiload/properties.c:631
+#, fuzzy
+msgid "_Read"
+msgstr "Č_ervená:"
+
+#: multiload/properties.c:632
+#, fuzzy
+msgid "_Write"
+msgstr "Ší_rka:"
+
+#: multiload/properties.c:656
+msgid "System Monitor Preferences"
+msgstr "Nastavenie Systémového monitoru"
+
+#: multiload/swapload.c:51
+msgid "Swap Load"
+msgstr "Zaťaženie odkladacieho súboru"
+
+#: null_applet/GNOME_NullApplet_Factory.server.in.in.h:1
+#, fuzzy
+msgid "Factory for deprecating applets"
+msgstr "Vytváracie rozhranie pre applet Pripojenie diskov"
+
+#: null_applet/GNOME_NullApplet_Factory.server.in.in.h:2
+#, fuzzy
+msgid "Null Applet Factory"
+msgstr "Vytváracie rozhranie pre applet Gtik"
+
+#: null_applet/null_applet.c:155
+msgid "Some panel items are no longer available"
+msgstr ""
+
+#: null_applet/null_applet.c:156
+msgid ""
+"One or more panel items (also referred to as applets) are no longer "
+"available in the GNOME desktop."
+msgstr ""
+
+#: null_applet/null_applet.c:158
+msgid "These items will now be removed from your configuration:"
+msgstr ""
+
+#: null_applet/null_applet.c:161
+msgid "You will not receive this message again."
+msgstr ""
+
+#: stickynotes/GNOME_StickyNotesApplet.server.in.in.h:1
+msgid "Create, view, and manage sticky notes on the desktop"
+msgstr "Vytvorenie a správa poznámkových papierov na pracovnej ploche"
+
+#: stickynotes/GNOME_StickyNotesApplet.server.in.in.h:2
+#: stickynotes/stickynotes_applet.c:412 stickynotes/stickynotes_applet.c:598
+#: stickynotes/stickynotes_applet_callbacks.c:434
+msgid "Sticky Notes"
+msgstr "Poznámky"
+
+#: stickynotes/GNOME_StickyNotesApplet.server.in.in.h:3
+msgid "Sticky Notes Applet Factory"
+msgstr "Vytváracie rozhranie pre applet Poznámky"
+
+#: stickynotes/GNOME_StickyNotesApplet.xml.h:2
+#, fuzzy
+msgid "_Delete Notes"
+msgstr "_Odstrániť poznámky..."
+
+#: stickynotes/GNOME_StickyNotesApplet.xml.h:4
+msgid "_Lock Notes"
+msgstr "U_zamknúť poznámky"
+
+#: stickynotes/stickynotes.c:502
+#, fuzzy
+msgid "This note is locked."
+msgstr "Zamknutie poznámok"
+
+#: stickynotes/stickynotes.c:506
+msgid "This note is unlocked."
+msgstr ""
+
+#: stickynotes/stickynotes.glade.h:2
+#, fuzzy
+msgid "    Font C_olor:"
+msgstr "Písmo a farby"
+
+#: stickynotes/stickynotes.glade.h:3
+#, fuzzy
+msgid "    Font Co_lor:"
+msgstr "Písmo a farby"
+
+#: stickynotes/stickynotes.glade.h:4
+#, fuzzy
+msgid "    Note C_olor:"
+msgstr "_Farba:"
+
+#: stickynotes/stickynotes.glade.h:5
+#, fuzzy
+msgid "    Note _Color:"
+msgstr "_Farba:"
+
+#: stickynotes/stickynotes.glade.h:6
+#, fuzzy
+msgid "    _Font:"
+msgstr "_Písmo:"
+
+#: stickynotes/stickynotes.glade.h:8
+msgid "<b>Default Note Properties</b>"
+msgstr "<b>Štandardné vlastnosti poznámok</b>"
+
+#: stickynotes/stickynotes.glade.h:9
+#, fuzzy
+msgid ""
+"<b>Delete all sticky notes?</b>\n"
+"\n"
+"This cannot be undone."
+msgstr ""
+"<b>Odstrániť všetky poznámky?</b>\n"
+"\n"
+"Zmeny budú okamžite uložené."
+
+#: stickynotes/stickynotes.glade.h:12
+#, fuzzy
+msgid ""
+"<b>Delete this sticky note?</b>\n"
+"\n"
+"This cannot be undone."
+msgstr ""
+"<b>Odstrániť túto poznámku?</b>\n"
+"\n"
+"Zmeny budú okamžite uložené."
+
+#: stickynotes/stickynotes.glade.h:15
+msgid "<b>Properties</b>"
+msgstr "<b>Vlastnosti</b>"
+
+#: stickynotes/stickynotes.glade.h:16
+msgid "Choose a base color to use for all sticky notes"
+msgstr "Vyberte základnú farbu pre všetky poznámky"
+
+#: stickynotes/stickynotes.glade.h:17
+msgid "Choose a color for the note"
+msgstr "Vyberte farbu pre poznámku"
+
+#: stickynotes/stickynotes.glade.h:18
+msgid "Choose a font for the note"
+msgstr "Vyberte písmo pre poznámku"
+
+#: stickynotes/stickynotes.glade.h:19
+msgid "Choose a font to use for all sticky notes"
+msgstr "Vyberte písmo pre všetky poznámky"
+
+#: stickynotes/stickynotes.glade.h:20
+#, fuzzy
+msgid "Choose if notes are visible on all workspaces"
+msgstr "Vyberte, či sú poznámky viditeľné na všetkých plochách"
+
+#: stickynotes/stickynotes.glade.h:21
+msgid "Choose if the default style is forced on all notes"
+msgstr "Vyberte, či všetky poznámky majú používať štandardný štýl"
+
+#: stickynotes/stickynotes.glade.h:22
+msgid "Close note"
+msgstr "Zavrieť poznámku"
+
+#: stickynotes/stickynotes.glade.h:23
+msgid "Force _default color and font on notes"
+msgstr "Vynútiť š_tandardné písmo a farbu poznámok"
+
+#: stickynotes/stickynotes.glade.h:24
+msgid "H_eight:"
+msgstr "_Výška:"
+
+#: stickynotes/stickynotes.glade.h:25
+msgid "Lock/Unlock note"
+msgstr "Zamknúť/odomknúť poznámku"
+
+#: stickynotes/stickynotes.glade.h:26
+msgid "Pick a color for the sticky note"
+msgstr "Vyberte farbu pre poznámku"
+
+#: stickynotes/stickynotes.glade.h:27
+msgid "Pick a default sticky note color"
+msgstr "Vyberte štandardnú farbu pre poznámky"
+
+#: stickynotes/stickynotes.glade.h:28
+msgid "Pick a default sticky note font"
+msgstr "Vyberte štandardné písmo pre poznámky"
+
+#: stickynotes/stickynotes.glade.h:29
+msgid "Pick a font for the sticky note"
+msgstr "Vyberte písmo pre poznámku"
+
+#: stickynotes/stickynotes.glade.h:30
+msgid "Resize note"
+msgstr "Zmeniť veľkosť poznámky"
+
+#: stickynotes/stickynotes.glade.h:31
+msgid "Specify a title for the note"
+msgstr "Zadajte titulok poznámky"
+
+#: stickynotes/stickynotes.glade.h:32
+msgid "Specify the default height (in pixels) of new notes"
+msgstr "Zadajte štandardnú výšku (v bodoch) pre nové poznámky"
+
+#: stickynotes/stickynotes.glade.h:33
+msgid "Specify the default width (in pixels) of new notes"
+msgstr "Zadajte štandardnú šírku (v bodoch) pre nové poznámky"
+
+#: stickynotes/stickynotes.glade.h:34
+msgid "Sticky Note"
+msgstr "Poznámka"
+
+#: stickynotes/stickynotes.glade.h:35
+msgid "Sticky Note Properties"
+msgstr "Vlastnosti poznámky"
+
+#: stickynotes/stickynotes.glade.h:36
+msgid "Sticky Notes Preferences"
+msgstr "Nastavenie Poznámok"
+
+#: stickynotes/stickynotes.glade.h:37
+msgid "Use co_lor from the system theme"
+msgstr "Použiť _farbu zo systémovej témy"
+
+#: stickynotes/stickynotes.glade.h:38
+msgid "Use default co_lor"
+msgstr "Použiť š_tandardnú farbu"
+
+#: stickynotes/stickynotes.glade.h:39
+msgid "Use default fo_nt"
+msgstr "Použiť št_andardné písmo"
+
+#: stickynotes/stickynotes.glade.h:40
+msgid "Use fo_nt from the system theme"
+msgstr "Použiť _písmo zo systémovej témy"
+
+#: stickynotes/stickynotes.glade.h:41
+#, fuzzy
+msgid "_Delete All"
+msgstr "Odstrániť vš_etky"
+
+#: stickynotes/stickynotes.glade.h:42
+msgid "_Delete Note..."
+msgstr "O_dstrániť poznámku..."
+
+#: stickynotes/stickynotes.glade.h:43
+msgid "_Lock Note"
+msgstr "_Zamknúť poznámku"
+
+#. menu item - New Note
+#: stickynotes/stickynotes.glade.h:44
+#: stickynotes/stickynotes_applet_callbacks.c:136
+msgid "_New Note"
+msgstr "_Nová poznámka"
+
+#: stickynotes/stickynotes.glade.h:45
+#, fuzzy
+msgid "_Properties"
+msgstr "_Vlastnosti..."
+
+#: stickynotes/stickynotes.glade.h:46
+msgid "_Put notes on all workspaces"
+msgstr "_Umiestniť poznámky na všetky plochy"
+
+#: stickynotes/stickynotes.glade.h:47
+msgid "_Title:"
+msgstr "_Titulok:"
+
+#: stickynotes/stickynotes.schemas.in.h:1
+msgid "Autosave timeout in minutes"
+msgstr "Čas pre automatické ukladanie"
+
+#: stickynotes/stickynotes.schemas.in.h:2
+msgid ""
+"By default, sticky notes are given the current date as the title when they "
+"are created. This format is used; anything that can be parsed by strftime() "
+"is valid."
+msgstr ""
+"Štandardne obsahujú poznámky v titulku dátum vytvorenia. Ako formát sa dá "
+"použiť text, ktorý dokáže spracovať funkcia strftime()."
+
+#: stickynotes/stickynotes.schemas.in.h:3
+msgid "Date format of note's title"
+msgstr "Formát dátumu v titulku poznámky"
+
+#: stickynotes/stickynotes.schemas.in.h:4
+#, fuzzy
+msgid "Default color for font"
+msgstr "Štandardná farba pre nové poznámky"
+
+#: stickynotes/stickynotes.schemas.in.h:5
+msgid "Default color for new notes"
+msgstr "Štandardná farba pre nové poznámky"
+
+#: stickynotes/stickynotes.schemas.in.h:6
+msgid ""
+"Default color for new sticky notes. This should be in html hex "
+"specification, for example \"#30FF50\"."
+msgstr ""
+"Štandardná farba pre nové poznámky. Je to HTML hexadecimálne číslo, "
+"napríklad \"#30FF50\"."
+
+#: stickynotes/stickynotes.schemas.in.h:7
+msgid ""
+"Default font color for new sticky notes. This should be in html hex "
+"specification, for example \"#000000\"."
+msgstr ""
+"Štandardná farba písma pre nové poznámky. Malo by byť v tvare HTML "
+"hexadecimálneho čísla, napríklad \"#000000\"."
+
+#: stickynotes/stickynotes.schemas.in.h:8
+msgid "Default font for new notes"
+msgstr "Štandardné písmo pre nové poznámky"
+
+#: stickynotes/stickynotes.schemas.in.h:9
+msgid ""
+"Default font for new sticky notes. This should be a Pango Font Name, for "
+"example \"Sans Italic 10\""
+msgstr ""
+"Štandardné písmo pre nové poznámky. Má to byť meno písma pre Pango, "
+"napríklad \"Sans Italic 10\""
+
+#: stickynotes/stickynotes.schemas.in.h:10
+msgid "Default height for new notes"
+msgstr "Štandardná výška pre nové poznámky"
+
+#: stickynotes/stickynotes.schemas.in.h:11
+msgid "Default height for new sticky notes in pixels."
+msgstr "Štandardná výška pre nové poznámky v bodoch."
+
+#: stickynotes/stickynotes.schemas.in.h:12
+msgid "Default width for new notes"
+msgstr "Štandardná šírka pre nové poznámky"
+
+#: stickynotes/stickynotes.schemas.in.h:13
+msgid "Default width for new sticky notes in pixels."
+msgstr "Štandardná šírka pre nové poznámky v bodoch."
+
+#: stickynotes/stickynotes.schemas.in.h:14
+msgid "Empty notes are always deleted without confirmation"
+msgstr "Prázdne poznámky sa vždy mažú bez potvrdenia"
+
+#: stickynotes/stickynotes.schemas.in.h:15
+msgid ""
+"Every time the specified number of minutes pass, the sticky notes are "
+"automatically saved."
+msgstr "Vždy, keď uplynie zadaný počet minút, poznámky sa automaticky uložia."
+
+#: stickynotes/stickynotes.schemas.in.h:16
+msgid ""
+"If this option is disabled, a custom color can be used as the default color "
+"for all sticky notes."
+msgstr ""
+"Ak je toto vypnuté, pre všetky poznámky použijú vlastnú štandardnú farbu."
+
+#: stickynotes/stickynotes.schemas.in.h:17
+msgid ""
+"If this option is disabled, a custom font can be used as the default font "
+"for all sticky notes."
+msgstr ""
+"Ak je toto vypnuté, pre všetky poznámky použijú vlastné štandardné písmo."
+
+#: stickynotes/stickynotes.schemas.in.h:18
+msgid ""
+"If this option is enabled, the custom colors and fonts that have been "
+"assigned to individual notes will be ignored."
+msgstr ""
+"Ak je toto zapnuté, farby a písma jednotlivých poznámok budú ignorované."
+
+#: stickynotes/stickynotes.schemas.in.h:19
+msgid "Specifies whether the sticky notes are locked (non-editable) or not."
+msgstr "Určuje, či sú poznámky upraviteľné alebo nie."
+
+#: stickynotes/stickynotes.schemas.in.h:20
+msgid ""
+"Specifies whether the sticky notes are visible on ALL workspaces on the "
+"desktop, or not."
+msgstr "Určuje, či sú poznámky viditeľné na všetkých plochách alebo nie."
+
+#: stickynotes/stickynotes.schemas.in.h:21
+msgid "Specifies whether the sticky notes are visible or not."
+msgstr "Určije, či sú poznámky viditeľné alebo nie."
+
+#: stickynotes/stickynotes.schemas.in.h:22
+msgid "Sticky notes' locked state"
+msgstr "Zamknutie poznámok"
+
+#: stickynotes/stickynotes.schemas.in.h:23
+msgid "Sticky notes' visibility"
+msgstr "Viditeľnosť poznámok"
+
+#: stickynotes/stickynotes.schemas.in.h:24
+msgid "Sticky notes' workspace stickyness"
+msgstr "Poznámky zostávajú na svojej pracovnej ploche"
+
+#: stickynotes/stickynotes.schemas.in.h:25
+msgid "Whether to ask for confirmation when deleting a note"
+msgstr "Či sa pýtať na potvrdenie pri odstránení poznámky"
+
+#: stickynotes/stickynotes.schemas.in.h:26
+msgid "Whether to force the default color and font on all notes"
+msgstr "Či vynútiť štandardnú farbu a písmo na všetkých poznámkach"
+
+#: stickynotes/stickynotes.schemas.in.h:27
+msgid "Whether to use the default system color"
+msgstr "Či používať štandardné systémové farby"
+
+#: stickynotes/stickynotes.schemas.in.h:28
+msgid "Whether to use the default system font"
+msgstr "Či používať štandardné systémové písmo"
+
+#: stickynotes/stickynotes_applet.c:597
+#, fuzzy, c-format
+msgid "%d note"
+msgid_plural "%d notes"
+msgstr[0] "%d poznámok"
+msgstr[1] "%d poznámka"
+msgstr[2] "%d poznámky"
+
+#. menu item - Show Notes
+#: stickynotes/stickynotes_applet_callbacks.c:146
+msgid "_Show Notes"
+msgstr "_Zobraziť poznámky"
+
+#: stickynotes/stickynotes_applet_callbacks.c:438
+msgid "Sticky Notes for the GNOME Desktop Environment"
+msgstr "Poznámkové papieriky pre pracovné prostredie GNOME"
+
+#: trashapplet/GNOME_Panel_TrashApplet.server.in.in.h:1
+msgid "Go to Trash"
+msgstr "Prejsť do koša"
+
+#: trashapplet/GNOME_Panel_TrashApplet.server.in.in.h:2
+msgid "Trash"
+msgstr "Kôš"
+
+#: trashapplet/GNOME_Panel_TrashApplet.xml.h:2
+msgid "_Empty Trash"
+msgstr "_Vyprázdniť kôš"
+
+#: trashapplet/GNOME_Panel_TrashApplet.xml.h:4
+msgid "_Open"
+msgstr "_Otvoriť"
+
+#: trashapplet/src/trashapplet.c:160
+#, c-format
+msgid "Unable to find the Trash directory: %s"
+msgstr "Nepodarilo sa nájsť priečinok koša: %s"
+
+#: trashapplet/src/trashapplet.c:391
+msgid "No Items in Trash"
+msgstr "V koši nie sú žiadne položky"
+
+#: trashapplet/src/trashapplet.c:394
+msgid "1 Item in Trash"
+msgstr "1 položka v koši"
+
+#: trashapplet/src/trashapplet.c:397
+#, c-format
+msgid "%d Items in Trash"
+msgstr "%d položiek v koši"
+
+#: trashapplet/src/trashapplet.c:543
+msgid "Are you sure you want to empty all of the items from the trash?"
+msgstr "Ste si istý, že chcete vyprázdniť všetky položky z koša?"
+
+#: trashapplet/src/trashapplet.c:557
+msgid "If you empty the trash, items will be permanently deleted."
+msgstr "Ak vyprázdnite kôš, položky budú trvale odstránené."
+
+#: trashapplet/src/trashapplet.c:569
+msgid "_Empty"
+msgstr "_Vaprázdniť"
+
+#: trashapplet/src/trashapplet.c:626
+#, c-format
+msgid ""
+"Error while spawing nautilus:\n"
+"%s"
+msgstr ""
+
+#: trashapplet/src/trashapplet.c:673
+msgid "Trash Applet"
+msgstr ""
+
+#: trashapplet/src/trashapplet.c:676
+msgid ""
+"A GNOME trash bin that lives in your panel. You can use it to view the trash "
+"or drag and drop items into the trash."
+msgstr ""
+
+#: trashapplet/src/trashapplet.c:701
+msgid "Delete Immediately?"
+msgstr "Odstrániť okamžite?"
+
+#: trashapplet/src/trashapplet.c:730
+msgid "Cannot move items to trash, do you want to delete them immediately?"
+msgstr "Nepodarilo sa presunúť položky do koša. Chcete ich okamžite odstrániť?"
+
+#: trashapplet/src/trashapplet.c:733
+msgid ""
+"Cannot move some items to trash, do you want to delete these immediately?"
+msgstr ""
+"Nepodarilo sa presunúť niektoré položky do koša. Chcete ich okamžite odstrániť?"
+
+#: trashapplet/src/trashapplet.c:834 trashapplet/src/trashapplet.c:851
+#, c-format
+msgid ""
+"Unable to move to trash:\n"
+"%s"
+msgstr ""
+"Nepodarilo sa presunť do koša:\n"
+"%s"

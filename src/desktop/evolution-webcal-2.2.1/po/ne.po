@@ -1,0 +1,149 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: evolution-webcal.HEAD.ne.po\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-12-11 03:37+0100\n"
+"PO-Revision-Date: 2005-01-23 22:03+0545\n"
+"Last-Translator: rajeev shrestha <rajeev_rajee01@hotmail.com.np>\n"
+"Language-Team: Nepali <info@mpp.org.np>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Poedit-Language: Nepali\n"
+"X-Poedit-Country: NEPAL\n"
+"X-Poedit-SourceCharset: utf-8\n"
+
+#: evolution-webcal.schemas.in.in.h:1
+msgid "How to handle webcal URLs"
+msgstr "वेबकल URLहरू कसरी सञ्चालन गर्ने"
+
+#: evolution-webcal.schemas.in.in.h:2
+msgid "Run program in terminal"
+msgstr "टरमिनलमा कार्यक्रम चालु गर"
+
+#: evolution-webcal.schemas.in.in.h:3
+msgid "Set to true to have a program specified in command handle webcal URLs"
+msgstr "आदेशद्वारा सञ्चालित वेबकल URLहरूमा एउटा कार्यक्रम प्राप्‍त गर्न सहीमा सेट गर्नुहोस्"
+
+#: evolution-webcal.schemas.in.in.h:4
+#, fuzzy
+msgid "True if the program to handle this URL should be run in a terminal"
+msgstr "सही यदि यो URL सञ्चालन गर्ने कार्यक्रम एउटा टर्मिनलमा चलाउन जरूरी छ"
+
+#: evolution-webcal.schemas.in.in.h:5
+msgid "URL handler for webcal uris"
+msgstr "वेबक युरिसको निम्ति URL सञ्चालक "
+
+#: src/evolution-webcal-main.c:53
+#, c-format
+msgid "There was an error parsing the calendar, \"%s\". Please verify that it is a valid calendar, and try again."
+msgstr "पात्रो \"%s\"लाई पदमिलान गर्दा एउटा त्रुटि भेटियो। कृपया यो एउटा वैध पात्रो हो भनेर पक्का गर्नुहोस्, र फेरी कोशिश गर्नुहोस्।"
+
+#: src/evolution-webcal-main.c:58
+msgid "Error Parsing Calendar"
+msgstr "पात्रो पदमिलान गर्दा त्रुटि"
+
+#: src/evolution-webcal-main.c:124
+#, c-format
+msgid "Access to the calendar, \"%s\", is forbidden."
+msgstr "पात्रो, \"%s\"मा पहुँचलाई निषेध गरिन्छ।"
+
+#: src/evolution-webcal-main.c:129
+#, c-format
+msgid "The calendar, \"%s\", was not found on the server."
+msgstr "पात्रो, \"%s\", सेवाप्रदायकमा फेला परेन।"
+
+#: src/evolution-webcal-main.c:134
+#, c-format
+msgid "There was an internal server error while trying to load \"%s\"."
+msgstr "\"%s\" लोड गर्न कोशिश गर्दा एउटा आन्तरिक सेवाप्रदायक त्रुटि भेटियो।"
+
+#: src/evolution-webcal-main.c:139
+#, c-format
+msgid "There was an error loading the calendar, \"%s\"."
+msgstr "पात्रो लोड गर्दा एउटा त्रुटि भेटियो, \"%s\""
+
+#: src/evolution-webcal-main.c:144
+msgid "Error Loading Calendar"
+msgstr "पात्रो लोड गर्दा त्रुटि"
+
+#: src/evolution-webcal-main.c:173
+#, c-format
+msgid "The URI \"%s\" is invalid."
+msgstr "URI \"%s\" अवैध छ। "
+
+#: src/evolution-webcal-main.c:174
+msgid "Invalid URI Specified"
+msgstr "अवैध URI निर्दष्ट गरिएको छ "
+
+#: src/evolution-webcal-main.c:220
+msgid "No URI Specified"
+msgstr "कूनै पनि URL निर्दष्ट गरिएको छैन"
+
+#: src/evolution-webcal-main.c:221
+msgid "No URI to load was specified. You need to pass the URI of the calendar to subscribe to, as an argument on the command line."
+msgstr "लोड गर्न कुने URI निर्दष्ट गरिएको थिएन। सद्स्य बन्न आदेश रेखामा तपाईँले पात्रोको URI एउटा तर्कको रुपमा दिन आवश्यक छ "
+
+#: src/evolution-webcal-notify.c:235
+#, c-format
+msgid "No events or tasks were found in the calendar \"%s\"."
+msgstr "\"%s\" पात्रोमा कुनै पनि घटनहरू वा कार्यहरू फेला पारिएन।"
+
+#: src/evolution-webcal-notify.c:238
+msgid "<b>No Tasks or Events Found</b>"
+msgstr "<b>कुनै पनि कार्यहरू वा घटनाहरू फेला परेन</b>"
+
+#: src/evolution-webcal-notify.c:294
+#, c-format
+msgid "You are already subscribed to the calendar \"%s\". Please subscribe to another calendar."
+msgstr "\"%s\" पात्रोमा तपाईँ पहिले नै सद्स्य हुनुहुन्छ। कृपया अर्को पात्रोमा सदस्य बन्नुहोस्।"
+
+#: src/evolution-webcal-notify.c:297
+msgid "<b>Already Subscribed</b>"
+msgstr "<b>पहिले नै सदस्य बनाइसकेको छ</b>"
+
+#: src/evolution-webcal-notify.c:322
+msgid "Subscribe to Calendar"
+msgstr "पात्रोमा सदस्य बन्नुहोस्"
+
+#: src/evolution-webcal-notify.c:367
+msgid "_Subscribe"
+msgstr "सदस्य बनाऊ"
+
+#. Description
+#: src/evolution-webcal-notify.c:406
+msgid "No Description"
+msgstr "वर्णन छैन"
+
+#. Refresh entry label
+#: src/evolution-webcal-notify.c:423
+#, fuzzy
+msgid "_Refresh Every:"
+msgstr "प्रत्येक ??मा ताजा गर:"
+
+#. Color picker label
+#: src/evolution-webcal-notify.c:429
+msgid "C_olor:"
+msgstr "रङ्ग:"
+
+#: src/evolution-webcal-notify.c:458
+msgid "Days"
+msgstr "दिनहरू"
+
+#: src/evolution-webcal-notify.c:462
+msgid "Hours"
+msgstr "घण्टाहरु"
+
+#: src/evolution-webcal-notify.c:466
+msgid "Minutes"
+msgstr " मिनेटहरू"
+
+#: src/evolution-webcal-notify.c:470
+msgid "Weeks"
+msgstr "हप्‍ताहरू"
+

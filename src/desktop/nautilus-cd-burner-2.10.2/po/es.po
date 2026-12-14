@@ -1,0 +1,708 @@
+# traducción de es.po al Spanish
+# translation of es.po to Spanish
+# Nautilus-cd-burner Spanish translation.
+# Copyright © 2002-2003, the Free Software Foundation, Inc.
+# This file is distributed under the same license as the nautilus-cd-burner package.
+# Pablo Gonzalo del Campo <pablodc@bigfoot.com>, 2002-2003.
+# Francisco Javier F. Serrador <serrador@cvs.gnome.org>, 2003, 2004, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: es\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-02-12 13:36+0100\n"
+"PO-Revision-Date: 2005-02-12 13:38+0100\n"
+"Last-Translator: Francisco Javier F. Serrador <serrador@cvs.gnome.org>\n"
+"Language-Team: Spanish <traductores@es.gnome.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.9.1\n"
+"Plural-Forms:  nplurals=2; plural=(n != 1);\n"
+
+#: ../burn-extension.c:64
+msgid "Unable to launch the cd burner application"
+msgstr "No se puede lanzar la aplicación de grabación de CDs"
+
+#: ../burn-extension.c:66
+msgid "Can't launch cd burner"
+msgstr "No se puede lanzar la grabación de CDs"
+
+#: ../burn-extension.c:146 ../burn-extension.c:173
+msgid "_Write to Disc..."
+msgstr "_Grabar en el disco..."
+
+#: ../burn-extension.c:147
+msgid "Write disc image to a CD or DVD disc"
+msgstr "Grabar imagen de disco en un CD o DVD"
+
+#: ../burn-extension.c:174 ../burn-extension.c:203
+msgid "Write contents to a CD or DVD disc"
+msgstr "Grabar contenido en un CD o DVD"
+
+#: ../burn-extension.c:202 ../cdburn.glade.h:14
+msgid "Write to Disc"
+msgstr "Grabar en disco"
+
+#: ../nautilus-burn-drive-selection.c:176
+msgid "Unnamed CDROM"
+msgstr "CD-ROM sin nombre"
+
+#: ../nautilus-burn-drive.c:1166
+#, c-format
+msgid "Unnamed SCSI Drive (%s)"
+msgstr "Unidad SCSI sin nombre (%s)"
+
+#: ../nautilus-burn-drive.c:1735
+msgid "File image"
+msgstr "Archivo de la imagen"
+
+#. This fits the "open64" and "open"-like messages
+#: ../nautilus-burn-recorder.c:396
+msgid "The recorder could not be accessed"
+msgstr "No se pudo acceder a la grabadora"
+
+#: ../nautilus-burn-recorder.c:399
+msgid "Not enough space available on the disc"
+msgstr "No hay suficiente espacio disponible en el disco"
+
+#: ../nautilus-burn-recorder.c:402 ../nautilus-burn-recorder.c:405
+#: ../nautilus-burn-recorder.c:471
+msgid "The files selected did not fit on the CD"
+msgstr "Los archivos seleccionados no caben en el CD"
+
+#: ../nautilus-burn-recorder.c:413
+msgid "Unhandled error, aborting"
+msgstr "Error no manejado, abortando"
+
+#: ../nautilus-burn-recorder.c:458
+msgid "The CD has already been recorded"
+msgstr "El CD ya ha sido grabado"
+
+#: ../nautilus-burn-recorder.c:475
+msgid "All audio files must be stereo, 16-bit digital audio with 44100Hz samples"
+msgstr ""
+"Todos los archivos de música deben ser estéreo, audio digital de 16 bits con "
+"muestras de 44100Hz"
+
+#: ../nautilus-burn-recorder.c:489
+msgid "The system is too slow to write the CD at this speed. Try a lower speed."
+msgstr ""
+"El sistema es demasiado lento para escribir el CD a esta velocidad. Intente "
+"una velocidad menor."
+
+#: ../nautilus-burn-recorder.c:652
+msgid "You can only burn 99 tracks on one disc"
+msgstr "Sólo puede grabar 99 pistas en un disco"
+
+#: ../nautilus-burn-recorder.c:657
+msgid "Burning CD"
+msgstr "Grabando el CD"
+
+#: ../nautilus-burn-recorder.c:1031
+msgid "Blanking CD"
+msgstr "Borrando el CD"
+
+#: ../cdburn.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: ../cdburn.glade.h:2
+msgid "<b>After Writing</b>"
+msgstr "<b>Después de escribir</b>"
+
+#: ../cdburn.glade.h:3
+msgid "<b>Information</b>"
+msgstr "<b>Información</b>"
+
+#: ../cdburn.glade.h:4
+msgid "<b>Write Options</b>"
+msgstr "<b>Opciones de escritura</b>"
+
+#: ../cdburn.glade.h:5
+msgid "<big><b>Writing files to disc progress</b></big>"
+msgstr "<big><b>Progreso de la escritura de archivos al disco</b></big>"
+
+#: ../cdburn.glade.h:6
+msgid "<i>Initializing...</i>"
+msgstr "<i>Inicializando...</i>"
+
+#: ../cdburn.glade.h:7
+msgid "Data size:"
+msgstr "Tamaño de datos:"
+
+#: ../cdburn.glade.h:8
+msgid "Disc _name:"
+msgstr "_Nombre del CD:"
+
+#: ../cdburn.glade.h:9
+msgid "E_ject disc"
+msgstr "_Expulsar disco"
+
+#: ../cdburn.glade.h:10
+msgid "Label to identify disc"
+msgstr "Etiqueta para identificar el disco"
+
+#: ../cdburn.glade.h:11
+msgid "Select the speed to use for the write"
+msgstr "Selecciona la velocidad de escritura a utilizar"
+
+#: ../cdburn.glade.h:12
+msgid ""
+"Selected files are to be written to a CD or DVD disc. This operation may "
+"take a long time, depending on data size and write speed."
+msgstr ""
+"Los archivos seleccionados están preparados para escribirse en un disco CD o "
+"DVD. Esta operación quizá lleve un tiempo largo, dependiendo del tamaño de "
+"datos y la velocidad de escritura."
+
+#: ../cdburn.glade.h:13
+msgid "Write _speed:"
+msgstr "Velocidad de _grabación:"
+
+#: ../cdburn.glade.h:15
+msgid "Writing Files to Disc Progress"
+msgstr "Progreso de la escritura de archivos al disco"
+
+#: ../cdburn.glade.h:16
+msgid "_Dummy write"
+msgstr "_Prueba de grabación"
+
+#: ../cdburn.glade.h:17
+msgid "_Reuse these files for another disc"
+msgstr "_Reutilizar estos archivos para otro disco"
+
+#: ../cdburn.glade.h:18
+msgid "_Write"
+msgstr "_Grabar"
+
+#: ../cdburn.glade.h:19
+msgid "_Write disc to:"
+msgstr "_Grabar disco a:"
+
+#: ../make-iso.c:109 ../make-iso.c:724
+msgid "The operation was cancelled by the user."
+msgstr "La operación fue cancelada por el usuario."
+
+#: ../make-iso.c:291
+msgid "Disable Microsoft Windows compatibility?"
+msgstr "¿Desea desactivar la compatibilidad con Microsoft Windows?"
+
+#: ../make-iso.c:293
+msgid ""
+"Some files don't have a suitable name for a Windows-compatible CD.\n"
+"Do you want to continue with Windows compatibility disabled?"
+msgstr ""
+"Algunos archivos no tienen un nombre apropiado para un CD compatible con "
+"Windows.\n"
+"¿Quiere continuar con la compatibilidad con Windows desactivada?"
+
+#: ../make-iso.c:294
+msgid "Windows compatibility"
+msgstr "Compatibilidad con Windows"
+
+#: ../make-iso.c:545
+msgid "Incorrectly encoded string."
+msgstr "Cadena codificada incorrectamente."
+
+#: ../make-iso.c:554
+msgid "There is no space left on the device."
+msgstr "No queda espacio suficiente en el dispositivo."
+
+#: ../make-iso.c:564
+msgid "File too large for filesystem."
+msgstr "El archivo es demasiado grande para el sistema de archivos."
+
+#: ../make-iso.c:615
+msgid "The label for the image is too long."
+msgstr "La etiqueta para la imagen es demasiado larga."
+
+#: ../make-iso.c:632
+#, c-format
+msgid "Unable to create temporary directory: %s."
+msgstr "No se puede crear el directorio temporal: %s."
+
+#: ../make-iso.c:647
+#, c-format
+msgid "Unable to create temporary file: %s."
+msgstr "No se pudo crear el archivo temporal: %s."
+
+#: ../make-iso.c:663
+msgid "There are no files to write to disc."
+msgstr "No hay ningún archivo para grabar al disco."
+
+#: ../make-iso.c:706
+#, c-format
+msgid "Could not run sub process: %s."
+msgstr "No se pudo ejecutar el subproceso: %s."
+
+#: ../make-iso.c:745
+#, c-format
+msgid ""
+"The selected location does not have enough space to store the disc image (%"
+"ld MiB needed)."
+msgstr ""
+"La ubicación seleccionada no tiene suficiente espacio para almacenar la "
+"imagen  (se necesita %ld MiB)."
+
+#: ../make-iso.c:782
+msgid "Creating CD image"
+msgstr "Creando la imagen del CD"
+
+#: ../make-iso.c:798
+#, c-format
+msgid "Command failed: %s"
+msgstr "Ha fallado el comando: %s"
+
+#: ../make-iso.c:849
+msgid "Unknown error"
+msgstr "Error desconocido"
+
+#: ../make-iso.c:890
+msgid " (invalid Unicode)"
+msgstr "(Unicode inválido)"
+
+#: ../make-iso.c:978
+msgid "Not a valid CD image."
+msgstr "No es una imagen válida de CD."
+
+#: ../nautilus-cd-burner.c:251
+msgid "Preparing to write CD"
+msgstr "Preparándose para grabar el CD"
+
+#: ../nautilus-cd-burner.c:253
+msgid "Preparing to write DVD"
+msgstr "Preparándose para grabar el DVD"
+
+#: ../nautilus-cd-burner.c:258
+msgid "Writing CD"
+msgstr "Grabando CD"
+
+#: ../nautilus-cd-burner.c:260
+msgid "Writing DVD"
+msgstr "Grabando DVD"
+
+#: ../nautilus-cd-burner.c:265
+msgid "Fixating CD"
+msgstr "Cerrando CD"
+
+#: ../nautilus-cd-burner.c:267
+msgid "Fixating DVD"
+msgstr "Cerrando DVD"
+
+#: ../nautilus-cd-burner.c:272
+msgid "Erasing CD"
+msgstr "Borrando el CD"
+
+#: ../nautilus-cd-burner.c:274
+msgid "Erasing DVD"
+msgstr "Borrando el DVD"
+
+#: ../nautilus-cd-burner.c:305
+msgid "Please make sure another application is not using the drive."
+msgstr "Asegúrese de que no haya otra aplicación usando la unidad."
+
+#: ../nautilus-cd-burner.c:306
+msgid "Drive is busy"
+msgstr "La unidad está ocupada"
+
+#: ../nautilus-cd-burner.c:308
+#, c-format
+msgid ""
+"Please put a rewritable or blank disc, with at least %d MiB free, into the "
+"drive."
+msgstr ""
+"Ponga un soporte reescribible o virgen, con al menos %d Mib libres, en la "
+"unidad."
+
+#: ../nautilus-cd-burner.c:310
+msgid "Insert rewritable or blank disc"
+msgstr "Inserte un soporte reescribible o virgen"
+
+#: ../nautilus-cd-burner.c:312
+#, c-format
+msgid "Please put a blank disc, with at least %d MiB free, into the drive."
+msgstr ""
+"Por favor inserte a un soporte virgen, con al menos %d MiB libres, en la "
+"unidad."
+
+#: ../nautilus-cd-burner.c:314
+msgid "Insert blank disc"
+msgstr "Inserte un soporte virgen"
+
+#: ../nautilus-cd-burner.c:316
+#, c-format
+msgid ""
+"Please replace the disc in the drive with a rewritable or blank disc, with "
+"at least %d MiB free."
+msgstr ""
+"Reemplace el disco en la unidad por un soporte reescribible o virgen, con al "
+"menos %d MiB libres."
+
+#: ../nautilus-cd-burner.c:318
+msgid "Reload rewritable or blank disc"
+msgstr "Recargar disco reescribible o virgen"
+
+#: ../nautilus-cd-burner.c:320
+#, c-format
+msgid ""
+"Please replace the disc in the drive with a blank disc, with at least %d MiB "
+"free."
+msgstr ""
+"Reemplace el disco en la unidad por un disco virgen, con al menos %d MiB "
+"libres."
+
+#: ../nautilus-cd-burner.c:322
+msgid "Reload blank disc"
+msgstr "Recargar disco virgen"
+
+#: ../nautilus-cd-burner.c:330
+msgid "Retry disc"
+msgstr "Reintentar con el disco"
+
+#: ../nautilus-cd-burner.c:368
+msgid "The inserted disc was already written to."
+msgstr "El disco insertado estaba ya escrito."
+
+#: ../nautilus-cd-burner.c:369
+msgid "Do you want to insert another disc, or erase this one?"
+msgstr "¿Quiere insertar otro disco o borrar este?"
+
+#: ../nautilus-cd-burner.c:371
+msgid "Insert another disc"
+msgstr "Inserte otro disco"
+
+#: ../nautilus-cd-burner.c:372
+msgid "Erase this disc"
+msgstr "Borrar este disco"
+
+#: ../nautilus-cd-burner.c:387
+msgid "Disc writing error details"
+msgstr "Detalles del error de grabación del disco"
+
+#: ../nautilus-cd-burner.c:393
+msgid "Detailed error output from cdrecord:"
+msgstr "Salida detallada del error de cdrecord:"
+
+#: ../nautilus-cd-burner.c:434
+#, c-format
+msgid ""
+"There was an error writing to the CD:\n"
+"%s"
+msgstr ""
+"Ha ocurrido un error grabando en el CD:\n"
+"%s"
+
+#: ../nautilus-cd-burner.c:435
+msgid "There was an error writing to the CD"
+msgstr "Ha ocurrido un error grabando en el CD"
+
+#: ../nautilus-cd-burner.c:436
+msgid "Error writing to CD"
+msgstr "Error al grabar en el CD"
+
+#: ../nautilus-cd-burner.c:442
+msgid "_Details"
+msgstr "_Detalles"
+
+#: ../nautilus-cd-burner.c:553
+#, c-format
+msgid "A file named \"%s\" already exists.  Do you want to overwrite it?"
+msgstr "Un archivo llamado «%s» ya existe. ¿Quiere sobreescribirlo?"
+
+#: ../nautilus-cd-burner.c:555
+msgid "Overwrite existing file?"
+msgstr "¿Desea sobreescribir el archivo existente?"
+
+#: ../nautilus-cd-burner.c:564
+msgid "_Overwrite"
+msgstr "_Sobreescribir"
+
+#: ../nautilus-cd-burner.c:583
+msgid "Choose a filename for the cdrom image"
+msgstr "Elija un nombre de archivo para la imagen del CD-ROM"
+
+#: ../nautilus-cd-burner.c:771
+#, c-format
+msgid "You do not have permissions to overwrite that file (%s)."
+msgstr "No tiene permiso para sobreescribir ese archivo (%s)."
+
+#: ../nautilus-cd-burner.c:772 ../nautilus-cd-burner.c:785
+#: ../nautilus-cd-burner.c:853
+msgid "File image creation failed"
+msgstr "La creación del archivo de imagen ha fallado"
+
+#: ../nautilus-cd-burner.c:784
+#, c-format
+msgid "You do not have permissions to create that file (%s)."
+msgstr "No tiene permiso para crear ese archivo (%s)."
+
+#: ../nautilus-cd-burner.c:862
+#, c-format
+msgid "Completed writing %s"
+msgstr "Grabación completada %s"
+
+#: ../nautilus-cd-burner.c:927
+msgid "Complete"
+msgstr "Completa"
+
+#: ../nautilus-cd-burner.c:988
+msgid "Maximum possible"
+msgstr "Máximo posible"
+
+#: ../nautilus-cd-burner.c:1072
+#, c-format
+msgid "%d MiB"
+msgstr "%d Mib"
+
+#.
+#. translators: see strftime man page for meaning of %b, %d and %Y
+#. the maximum length for this field is 32 bytes
+#.
+#: ../nautilus-cd-burner.c:1100
+msgid "Personal Data, %b %d, %Y"
+msgstr "Información personal, %b %d, %Y"
+
+#: ../nautilus-cd-burner.c:1135
+msgid "Interrupt writing files to disc?"
+msgstr "¿Desea interrumpir la grabación de archivos al disco?"
+
+#: ../nautilus-cd-burner.c:1136
+msgid ""
+"Are you sure you want to interrupt the disc write operation? Some optical "
+"media drives may require that you restart the computer to get them working "
+"again."
+msgstr ""
+"¿Está seguro de querer interrumpir la operación de grabación al disco?\n"
+"Algunas grabadoras ópticas quizá requieran que reinicie el equipo para poder "
+"funcionar nuevamente."
+
+#: ../nautilus-cd-burner.c:1142 ../nautilus-cd-burner.c:1291
+msgid "Continue"
+msgstr "Continuar"
+
+#: ../nautilus-cd-burner.c:1143
+msgid "Interrupt"
+msgstr "Interrumpir"
+
+#: ../nautilus-cd-burner.c:1197
+#, c-format
+msgid "There was a problem displaying the help contents: %s."
+msgstr "Ha ocurrido un error al mostrar el índice de la ayuda: %s."
+
+#: ../nautilus-cd-burner.c:1198
+msgid "Cannot display help"
+msgstr "No se puede mostrar la ayuda"
+
+#: ../nautilus-cd-burner.c:1237
+msgid "Too many parameters"
+msgstr "Demasiados parámetros"
+
+#: ../nautilus-cd-burner.c:1238
+msgid "Too many parameters were passed to the application."
+msgstr "Se pasaron demasiados parámetros a la aplicación."
+
+#: ../nautilus-cd-burner.c:1263
+#, c-format
+msgid "The file '%s' is not a valid CD image."
+msgstr "El archivo «%s» no es una imagen válida de CD."
+
+#: ../nautilus-cd-burner.c:1286
+msgid "Create disc containing only CD images?"
+msgstr "¿Quiere crear un disco que sólo contenga imágenes de CD?"
+
+#: ../nautilus-cd-burner.c:1287
+msgid ""
+"It appears that the disc, when created, will contain only CD images.  Do you "
+"want to continue and write those to the disc?"
+msgstr ""
+"Parece que el disco, al crearse, contendrá sólo imágenes de CD. ¿Está seguro "
+"que quiere continuar y escribir éstas al disco?"
+
+#: ../nautilus-cd-burner.c:1305
+#, c-format
+msgid "The file '%s' is unreadable.  Do you wish to skip this file and continue?"
+msgstr "El archivo «%s» no se puede leer. ¿Quiere saltarse este archivo y continuar?"
+
+#: ../nautilus-cd-burner.c:1308
+msgid "Skip unreadable file?"
+msgstr "¿Saltarse el archivo ilegible?"
+
+#: ../nautilus-cd-burner.c:1313
+msgid "Skip"
+msgstr "Saltar"
+
+#: ../nautilus-cd-burner.c:1313
+msgid "Skip All"
+msgstr "Saltar todos"
+
+#: ../nautilus-cd-burner.c:1334
+msgid "No files selected"
+msgstr "No se han seleccionado archivos"
+
+#: ../nautilus-cd-burner.c:1335
+msgid ""
+"You need to copy the files you want to write to disc to the CD/DVD Creator "
+"window. Would you like to open it now?"
+msgstr ""
+"Necesita copiar los archivos que desea grabar en el disco a la ventana del "
+"creador de CD/DVD. ¿Desea abrirla en este momento?"
+
+#: ../nautilus-cd-burner.c:1338
+msgid "Open CD/DVD Creator"
+msgstr "Abrir el creador de CD/DVD"
+
+#: ../ncb.schemas.in.h:1
+msgid "Default burn speed"
+msgstr "Velocidad de grabación predeterminada"
+
+#: ../ncb.schemas.in.h:2
+msgid "Default speed at which the media will be written."
+msgstr "La velocidad predeterminada a la que se escribirá el soporte."
+
+#: ../ncb.schemas.in.h:3
+msgid "Directory for the temporary ISO images"
+msgstr "Directorio para las imágenes ISO temporales"
+
+#: ../ncb.schemas.in.h:4
+msgid ""
+"Directory used for the temporary ISO images, leave blank to use the default "
+"system temporary directory."
+msgstr ""
+"Directorio usado para las imágenes ISO temporales. Déjelo en blanco para "
+"usar el directorio temporal del sistema."
+
+#: ../ncb.schemas.in.h:5
+msgid "Enable Burnproof option"
+msgstr "Activar BurnProof"
+
+#: ../ncb.schemas.in.h:6
+msgid "Enable debug"
+msgstr "Activar depuración"
+
+#: ../ncb.schemas.in.h:7
+msgid "Enable overburn"
+msgstr "Activar «overburn»"
+
+#: ../ncb.schemas.in.h:8
+msgid "Whether to allow the data to exceed the size of the physical medium."
+msgstr "Indica si debe permitir que los datos excedan el tamaño del medio físico."
+
+#: ../ncb.schemas.in.h:9
+msgid "Whether to enable the debugging for CD Recording."
+msgstr "Indica si debe activar la depuración para la grabación de CDs."
+
+#: ../ncb.schemas.in.h:10
+msgid "Whether to use the Burnproof option available on some recorders."
+msgstr "Indica si debe usar la opción «Burnproof» disponible en algunas grabadoras."
+
+#~ msgid "Cancel write"
+#~ msgstr "Cancelar escritura"
+
+#~ msgid "Not enough space"
+#~ msgstr "No hay suficiente espacio"
+
+#~ msgid "Incorrectly named files were to be added to the CD"
+#~ msgstr "Se iban a añadir al CD archivos con nombres incorrectos"
+
+#~ msgid "It looks like the disc then created will only contain CD images."
+#~ msgstr "Parece que el disco creado sólo contendrá imágenes de CD."
+
+#~ msgid "Do you really want to write those to the disc?"
+#~ msgstr "¿Seguro que quiere escribir esto al disco?"
+
+#~ msgid "*"
+#~ msgstr "*"
+
+#~ msgid "Are you sure you want to cancel?"
+#~ msgstr "¿Está seguro de querer cancelar?"
+
+#~ msgid "Too many parameters to nautilus-cd-burner"
+#~ msgstr "Demasiados parámetros para el grabador de CD de Nautilus"
+
+#~ msgid "<b>Writing to CD. Please wait.</b>"
+#~ msgstr "<b>Grabando el CD. Por favor aguarde.</b>"
+
+#~ msgid "Erase CD"
+#~ msgstr "Borrar el CD"
+
+#~ msgid "Erase entire contents of CD before writing"
+#~ msgstr "Borrar todo el contenido del CD antes de grabar"
+
+#~ msgid "Keep the selected files so that you can use them for another CD"
+#~ msgstr ""
+#~ "Guardar los archivos seleccionados para que puedan ser usados para otro CD"
+
+#~ msgid "Select a CD writer or image file"
+#~ msgstr "Selecciona una grabadora o un archivo de imagen"
+
+#~ msgid "When the write is done, eject the CD tray"
+#~ msgstr "Al finalizar la grabación expulsar la bandeja de la grabadora"
+
+#~ msgid "You have selected 185 megabytes of files to be written to the CD."
+#~ msgstr ""
+#~ "Ha seleccionado 185 megabytes de archivos para ser grabados en el CD."
+
+#~ msgid "_Eject CD when done"
+#~ msgstr "_Expulsar CD al terminar"
+
+#~ msgid "_Target to write to:"
+#~ msgstr "_Destino hacia donde grabar:"
+
+#~ msgid "Please reload the CD in the CD writer."
+#~ msgstr "Por favor vuelva a cargar el disco en la grabadora de CDs."
+
+#~ msgid "Reload CD"
+#~ msgstr "Recargar CD"
+
+#~ msgid "Please insert a blank CD in the CD writer."
+#~ msgstr "Por favor inserte a un CD virgen en la grabadora de CDs."
+
+#~ msgid "Insert blank CD"
+#~ msgstr "Inserte un CD virgen"
+
+#~ msgid "Please insert a blank CD-RW in the CD writer."
+#~ msgstr "Por favor inserte a un CD-RW virgen en la grabadora de CDs."
+
+#~ msgid "Insert blank CD-RW"
+#~ msgstr "Inserte un CD-RW virgen"
+
+#~ msgid "You have selected %d megabyte of files to be written to the CD."
+#~ msgstr ""
+#~ "Ha seleccionado %d megabytes de archivos para ser grabados en el CD."
+
+#~ msgid ""
+#~ "You do not seem to have any CD recorder in your machine. Please verify "
+#~ "your setup."
+#~ msgstr ""
+#~ "No parece que tenga ninguna grabadora de CD en su máquina. Compruebe su "
+#~ "configuración."
+
+#~ msgid "No CD recorder available"
+#~ msgstr "No hay grabadora disponible"
+
+#~ msgid "Dummy write (debug build)"
+#~ msgstr "Grabación falsa (depuración)"
+
+#~ msgid "Create a CD that you can use with ordinary stereo equipment"
+#~ msgstr "Crear un CD que pueda usar con un equipo de audio ordinario"
+
+#~ msgid "Create a music CD"
+#~ msgstr "Crear un CD de música"
+
+#~ msgid "Factory for the nautilus-cd-burner context menu"
+#~ msgstr "Fábrica para el menú contextual del grabador de cds de Nautilus"
+
+#~ msgid "Nautilus context menu entries for CD burning"
+#~ msgstr ""
+#~ "Entradas de menú del contextual para la grabación de CDs de Nautilus"
+
+#~ msgid "nautilus-cd-burner context menu"
+#~ msgstr "menú contextual de grabador de cds de Nautilus"
+
+#~ msgid "nautilus-cd-burner context menu factory"
+#~ msgstr "fábrica del menú contextual del grabador de cds de Nautilus"
+
+#~ msgid "CD burning context menu items"
+#~ msgstr "Elemento del menú contextual de grabación de CD"
+

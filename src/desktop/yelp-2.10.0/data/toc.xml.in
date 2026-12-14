@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="toc.xml.in.content/toc.css" type="text/css"?>
+<toc id="index">
+  <_title>Help Topics</_title>
+
+  <toc id="Desktop">
+    <_title>Desktop</_title>
+    <toc id="DesktopApplets">
+      <_title>Panel Applets</_title>
+    </toc>
+    <toc id="DesktopAdministration">
+      <_title>Administration</_title>
+    </toc>
+    <toc id="DesktopPreferences">
+      <_title>Preferences</_title>
+    </toc>
+    <toc id="KDE">
+      <_title>KDE</_title>
+    </toc>
+  </toc>
+
+  <toc id="Applications">
+    <_title>Applications</_title>
+
+    <toc id="ApplicationsAccessibility" icon="accessibility-directory">
+      <_title>Accessibility</_title>
+    </toc>
+    <toc id="ApplicationsAccessories" icon="gnome-util">
+      <_title>Accessories</_title>
+    </toc>
+    <toc id="ApplicationsEducation">
+      <_title>Education Applications</_title>
+    </toc>
+    <toc id="ApplicationsGames" icon="gnome-joystick">
+      <_title>Games</_title>
+    </toc>
+    <toc id="ApplicationsGraphics" icon="gnome-graphics">
+      <_title>Graphics</_title>
+    </toc>
+    <toc id="ApplicationsInternet" icon="gnome-globe">
+      <_title>Internet</_title>
+    </toc>
+    <toc id="ApplicationsMultimedia" icon="gnome-multimedia">
+      <_title>Multimedia</_title>
+    </toc>
+    <toc id="ApplicationsOffice" icon="gnome-applications">
+      <_title>Office</_title>
+    </toc>
+    <toc id="ApplicationsOther" icon="gnome-other">
+      <_title>Other</_title>
+    </toc>
+    <toc id="ApplicationsProgramming" icon="gnome-devel">
+      <_title>Programming</_title>
+    </toc>
+    <toc id="ApplicationsScientific">
+      <_title>Scientific</_title>
+    </toc>
+    <toc id="ApplicationsSystem" icon="gnome-system">
+      <_title>System Tools</_title>
+    </toc>
+    <toc id="ApplicationsX">
+      <_title>X Applications</_title>
+    </toc>
+  </toc>
+
+  <toc id="Other">
+    <_title>Other Documentation</_title>
+  </toc>
+</toc>

@@ -1,0 +1,505 @@
+# translation of pa.po to Punjabi
+# translation of gconf-editor.HEAD.pa.po to Punjabi
+# translation of pa2.po to Punjabi
+# translation of gconf-editor.pa.po to Punjabi
+# Amanpreet Singh Alam <amanliunx@netscapet.net>, 2004.
+# Amanpreet Singh Alam <aalam@redhat.com>, 2004, 2005.
+# Amanpreet Singh Alam <amanpreetalam@yahoo.com>, 2005.
+#
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: pa\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-02-27 22:59+0100\n"
+"PO-Revision-Date: 2005-02-28 10:46+0530\n"
+"Last-Translator: Amanpreet Singh Alam <amanpreetalam@yahoo.com>\n"
+"Language-Team: Punjabi <fedora-trans-pa@redhat.com>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.9.1\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# data/gconf-editor.desktop.in.h:1
+#: data/gconf-editor.desktop.in.in.h:1 src/gconf-editor-window.c:844
+#: src/gconf-editor-window.c:1313
+msgid "Configuration Editor"
+msgstr "ਸੰਰਚਨਾ ਸੰਪਾਦਕ"
+
+# data/gconf-editor.desktop.in.h:2
+#: data/gconf-editor.desktop.in.in.h:2
+msgid "Directly edit your entire configuration database"
+msgstr "ਤੁਸੀ ਆਪਣੀ ਪੂਰੇ ਸੰਰਚਨਾ ਡਾਟਾਬੇਸ ਨੂੰ ਸੋਧ ਸਕਦੇ ਹੋ"
+
+# src/gconf-editor-window.c:178
+#: data/gconf-editor.schemas.in.h:1
+msgid "Bookmarks"
+msgstr "ਬੁੱਕਮਾਰਕ"
+
+# src/gconf-editor-window.c:178
+#: data/gconf-editor.schemas.in.h:2
+msgid "gconf-editor folder bookmarks"
+msgstr "ਜੀਕਾਨਫ ਸੰਪਾਦਕ ਫੋਲਡਰ ਬੁੱਕਮਾਰਕ"
+
+# src/gconf-editor-window.c:178
+#: src/gconf-bookmarks-dialog.c:207
+msgid "Edit Bookmarks"
+msgstr "ਬੁੱਕਮਾਰਕ ਸੋਧ"
+
+#: src/gconf-editor-window.c:361
+#, c-format
+msgid "Couldn't display help: %s"
+msgstr "ਸਹਾਇਤਾ ਵੇਖਾਈ ਨਹੀਂ ਜਾ ਸਕਦੀ ਹੈ: %s"
+
+#: src/gconf-editor-window.c:395
+msgid "translator_credits"
+msgstr ""
+"ਅਮਨਪ੍ਰੀਤ ਸਿੰਘ ਆਲਮਵਾਲਾ<amanpreetalam@yahoo.com>\n"
+"ਗੁਰਸ਼ਰਨ ਸਿੰਘ ਖਾਲਸਾ<gursharnsinghkhalsa@yahoo.com>\n"
+"Punjab Linux Tech Team, http://punlinux.sf.net"
+
+# src/gconf-editor-window.c:157
+#: src/gconf-editor-window.c:400
+msgid "An editor for the GConf configuration system."
+msgstr "ਜੀਕਾਨਫ ਸੰਰਚਨਾ ਸਿਸਟਮ ਲਈ ਸੰਪਾਦਕ ਹੈ।"
+
+# src/gconf-editor-window.c:210
+#: src/gconf-editor-window.c:427
+#, c-format
+msgid ""
+"Couldn't unset key. Error was:\n"
+"%s"
+msgstr ""
+"ਕੁੰਜੀ ਨੂੰ ਅਣ-ਨਿਰਧਾਰਿਤ ਨਹੀ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ। ਗਲਤੀ :\n"
+"%s"
+
+# src/gconf-editor-window.c:210
+#: src/gconf-editor-window.c:452
+#, c-format
+msgid ""
+"Could not create key. The error is:\n"
+"%s"
+msgstr ""
+"ਕੁੰਜੀ ਨੂੰ ਬਣਾਇਆ ਨਹੀ ਜਾ ਸਕਦਾ। ਗਲਤੀ:\n"
+"%s"
+
+# src/gconf-editor-window.c:327
+#: src/gconf-editor-window.c:534
+#, c-format
+msgid ""
+"Could not change key value. Error message:\n"
+"%s"
+msgstr ""
+"ਕੁੰਜੀ ਮੁੱਲ ਬਦਲ ਨਹੀ ਸਕਦਾ। ਗਲਤੀ:\n"
+"%s"
+
+# src/gconf-editor-window.c:304
+#: src/gconf-editor-window.c:566
+msgid ""
+"Currently pairs and schemas can't be edited. This will be changed in a later "
+"version."
+msgstr "ਹੁਣ ਪੇਅਰ ਤੇ ਸਕੀਮਾਂ ਸੋਧ ਯੋਗ ਨਹੀ ਹਨ। ਆਉਣ ਵਾਲੇ ਸਮੇਂ ਵਿੱਚ ਇਹ ਸੰਭਵ ਹੋਵੇਗਾ।"
+
+# src/gconf-editor-window.c:210
+#: src/gconf-editor-window.c:670 src/gconf-editor-window.c:705
+#, c-format
+msgid ""
+"Could not sync value. Error was:\n"
+"%s"
+msgstr ""
+"ਮੁੱਲ ਬਰਾਬਰ ਨਹੀ ਕੀਤੀ ਜਾ ਸਕੀ ਹੈ। ਗਲਤੀ :\n"
+"%s"
+
+# src/gconf-editor-window.c:171
+#: src/gconf-editor-window.c:711
+msgid "_File"
+msgstr "ਫਾਇਲ(_F)"
+
+# src/gconf-editor-window.c:176
+#: src/gconf-editor-window.c:712
+msgid "_Edit"
+msgstr "ਸੋਧ(_E)"
+
+#: src/gconf-editor-window.c:713
+msgid "_Search"
+msgstr "ਖੋਜ(_S)"
+
+# src/gconf-editor-window.c:178
+#: src/gconf-editor-window.c:714
+msgid "_Bookmarks"
+msgstr "ਬੁੱਕਮਾਰਕ(_B)"
+
+# src/gconf-editor-window.c:181
+#: src/gconf-editor-window.c:715
+msgid "_Help"
+msgstr "ਸਹਾਇਤਾ(_H)"
+
+#: src/gconf-editor-window.c:717
+msgid "New _Settings Window"
+msgstr "ਨਵਾਂ ਵਿਵਸਥਾ ਝਰੋਖਾ(_S)"
+
+#: src/gconf-editor-window.c:718
+msgid "Open a new Configuration Editor window editing current settings"
+msgstr "ਮੌਜੂਦਾ ਵਿਵਸਥਾ ਨੂੰ ਠੀਕ ਕਰਨ ਲਈ ਨਵਾਂ ਜੀ-ਕਾਨਫ ਸੰਪਾਦਕ ਝਰੋਖਾ ਖੋਲੋ"
+
+#: src/gconf-editor-window.c:720
+msgid "New _Defaults Window"
+msgstr "ਨਵਾਂ ਮੂਲ ਝਰੋਖਾ(_D)"
+
+#: src/gconf-editor-window.c:721
+msgid "Open a new Configuration Editor window editing system default settings"
+msgstr "ਸਿਸਟਮ ਮੂਲ ਵਿਵਸਥਾ ਨੂੰ ਸੋਧਣ ਲਈ ਨਵਾਂ ਸੰਰਚਨਾ ਸੰਪਾਦਕ ਝਰੋਖਾ ਖੋਲੋ"
+
+#: src/gconf-editor-window.c:723
+msgid "New _Mandatory Window"
+msgstr "ਨਵਾਂ ਲਾਜ਼ਮੀ ਝਰੋਖਾ(_M)"
+
+#: src/gconf-editor-window.c:724
+msgid "Open a new Configuration Editor window editing system mandatory settings"
+msgstr "ਸਿਸਟਮ ਲਾਜ਼ਮੀ ਵਿਵਸਥਾ ਠੀਕ ਕਰਨ ਲਈ ਨਵਾਂ ਸੰਰਚਨਾ ਸੰਪਾਦਕ ਝਰੋਖਾ ਖੋਲੋ"
+
+# src/gconf-editor-window.c:173
+#: src/gconf-editor-window.c:726
+msgid "_Close Window"
+msgstr "ਝਰੋਖਾ ਬੰਦ ਕਰੋ(_C)"
+
+# src/gconf-editor-window.c:173
+#: src/gconf-editor-window.c:726
+msgid "Close this window"
+msgstr "ਇਹ ਝਰੋਖਾ ਬੰਦ ਕਰੋ"
+
+# src/gconf-editor-window.c:175
+#: src/gconf-editor-window.c:728
+msgid "_Quit"
+msgstr "ਬਾਹਰ(_Q)"
+
+# data/gconf-editor.desktop.in.h:1
+#: src/gconf-editor-window.c:728
+msgid "Quit the Configuration Editor"
+msgstr "ਸੰਰਚਨਾ ਸੰਪਾਦਕ ਨੂੰ ਬੰਦ ਕਰੋ"
+
+# src/gconf-editor-window.c:177
+#: src/gconf-editor-window.c:731
+msgid "_Copy Key Name"
+msgstr "ਕੁੰਜੀ ਨਾਂ ਦੀ ਨਕਲ(_C)"
+
+#: src/gconf-editor-window.c:731
+msgid "Copy the name of the selected key"
+msgstr "ਚੁਣੇ ਕੁੰਜੀ ਨਾਂ ਦੀ ਨਕਲ ਕਰੋ"
+
+#: src/gconf-editor-window.c:733
+msgid "_Find..."
+msgstr "ਖੋਜ(_F)..."
+
+#: src/gconf-editor-window.c:733
+msgid "Find patterns in keys and values"
+msgstr "ਕੁੰਜੀ ਤੇ ਮੁੱਲ ਵਿੱਚ ਤਰਤੀਬ ਦੀ ਖੋਜ"
+
+#: src/gconf-editor-window.c:735
+msgid "_List Recent Keys"
+msgstr "ਤਾਜ਼ਾ ਕੁੰਜੀ ਸੂਚੀ(_L)"
+
+#: src/gconf-editor-window.c:735
+msgid "Show recently modified keys"
+msgstr "ਤਾਜ਼ਾ ਸੋਧੀਆਂ ਕੁੰਜੀਆਂ ਵੇਖਾਓ"
+
+# src/gconf-editor-window.c:178
+#: src/gconf-editor-window.c:738
+msgid "_Add Bookmark"
+msgstr "ਬੁੱਕਮਾਰਕ ਸ਼ਾਮਲ(_A)"
+
+#: src/gconf-editor-window.c:738
+msgid "Add a bookmark to the selected directory"
+msgstr "ਚੁਣੀ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ ਇੱਕ ਬੁੱਕਮਾਰਕ ਸ਼ਾਮਿਲ ਕਰੋ"
+
+# src/gconf-editor-window.c:178
+#: src/gconf-editor-window.c:740
+msgid "_Edit Bookmarks"
+msgstr "ਬੁੱਕਮਾਰਕ ਸੋਧ(_E)"
+
+# src/gconf-editor-window.c:178
+#: src/gconf-editor-window.c:740
+msgid "Edit the bookmarks"
+msgstr "ਬੁੱਕਮਾਰਕ ਸੋਧ"
+
+#: src/gconf-editor-window.c:743
+msgid "_Contents"
+msgstr "ਭਾਗ(_C)"
+
+#: src/gconf-editor-window.c:743
+msgid "Open the help contents for the Configuration Editor"
+msgstr "ਸੰਰਚਨਾ ਸੰਪਾਦਕ ਲਈ ਸਹਾਇਤਾ ਭਾਗ ਖੋਲੋ"
+
+#: src/gconf-editor-window.c:745
+msgid "_About"
+msgstr "ਇਸ ਬਾਰੇ(_A)"
+
+#: src/gconf-editor-window.c:745
+msgid "Show the about dialog for the Configuration Editor"
+msgstr "ਸੰਰਚਨਾ ਸੰਪਾਦਕ ਲਈ ਇਸ ਬਾਰੇ ਵਾਰਤਾਲਾਪ ਵੇਖੋ"
+
+# src/gconf-editor-window.c:341
+#: src/gconf-editor-window.c:748
+msgid "_New Key..."
+msgstr "ਨਵੀਂ ਕੁੰਜੀ(_N)..."
+
+#: src/gconf-editor-window.c:748
+msgid "Create a new key"
+msgstr "ਨਵੀਂ ਕੁੰਜੀ ਬਣਾਓ"
+
+# src/gconf-editor-window.c:342
+#: src/gconf-editor-window.c:750
+msgid "_Edit Key..."
+msgstr "ਕੁੰਜੀ ਦੀ ਸੋਧ(_E)..."
+
+#: src/gconf-editor-window.c:750
+msgid "Edit the selected key"
+msgstr "ਚੁਣੀ ਕੁੰਜੀ ਦੀ ਸੋਧ"
+
+# src/gconf-editor-window.c:344
+#: src/gconf-editor-window.c:752
+msgid "_Unset Key..."
+msgstr "ਕੁੰਜੀ ਨਾ-ਨਿਰਧਾਰਿਤ(_U)..."
+
+#: src/gconf-editor-window.c:752
+msgid "Unset the selected key"
+msgstr "ਚੁਣੀ ਕੁੰਜੀ ਨੂੰ ਅਣਨਿਰਧਾਰਿਤ ਕਰੋ"
+
+#: src/gconf-editor-window.c:754
+msgid "Set as _Default"
+msgstr "ਮੂਲ ਨਿਰਧਾਰਿਤ(_D)"
+
+#: src/gconf-editor-window.c:754
+msgid "Set the selected key to be the default"
+msgstr "ਚੁਣੀ ਕੁੰਜੀ ਨੂੰ ਮੂਲ ਹੀ ਨਿਰਧਾਰਿਤ ਕਰੋ"
+
+#: src/gconf-editor-window.c:756
+msgid "Set as _Mandatory"
+msgstr "ਮੂਲ ਹੀ ਨਿਰਧਾਰਿਤ ਕਰੋ(_M)"
+
+#: src/gconf-editor-window.c:756
+msgid "Set the selected key to the mandatory"
+msgstr "ਚੁਣੀ ਕੁੰਜੀ ਨੂੰ ਚੋਣਵਾਂ ਬਣਾਓ"
+
+# data/gconf-editor.desktop.in.h:1
+#: src/gconf-editor-window.c:838
+msgid "Configuration Editor (Default Settings)"
+msgstr "ਸੰਰਚਨਾ ਸੰਪਾਦਕ (ਮੂਲ ਵਿਵਸਥਾ)"
+
+# data/gconf-editor.desktop.in.h:1
+#: src/gconf-editor-window.c:841
+msgid "Configuration Editor (Mandatory Settings)"
+msgstr "ਸੰਰਚਨਾ ਸੰਪਾਦਕ (ਲਾਜ਼ਮੀ ਵਿਵਸਥਾ)"
+
+#: src/gconf-editor-window.c:1048 src/gconf-editor-window.c:1049
+#: src/gconf-editor-window.c:1050 src/gconf-editor-window.c:1051
+#: src/gconf-editor-window.c:1080 src/gconf-editor-window.c:1088
+#: src/gconf-editor-window.c:1097 src/gconf-editor-window.c:1632
+#: src/gconf-editor-window.c:1644 src/gconf-editor-window.c:1656
+#: src/gconf-editor-window.c:1671
+msgid "(None)"
+msgstr "(ਕੁਝ ਨਹੀ)"
+
+# src/gconf-editor-window.c:210
+#: src/gconf-editor-window.c:1263 src/gconf-editor-window.c:1278
+#, c-format
+msgid ""
+"Cannot create GConf engine. Error was:\n"
+"%s"
+msgstr ""
+"ਜੀਕਾਨਫ ਇੰਜਣ ਬਣਾਇਆ ਨਹੀ ਜਾ ਸਕਦਾ, ਗਲਤੀ:\n"
+"%s"
+
+# data/gconf-editor.desktop.in.h:1
+#: src/gconf-editor-window.c:1307
+msgid "Configuration Editor (Defaults settings)"
+msgstr "ਸੰਰਚਨਾ ਸੰਪਾਦਕ (ਮੂਲ ਵਿਵਸਥਾ)"
+
+# data/gconf-editor.desktop.in.h:1
+#: src/gconf-editor-window.c:1310
+msgid "Configuration Editor (Mandatory settings)"
+msgstr "ਸੰਰਚਨਾ ਸੰਪਾਦਕ (ਲਾਜ਼ਮੀ ਵਿਵਸਥਾ)"
+
+# src/gconf-key-editor.c:154
+#: src/gconf-editor-window.c:1375
+msgid "Type"
+msgstr "ਕਿਸਮ"
+
+# data/gconf-editor.desktop.in.h:1
+#: src/gconf-editor-window.c:1376
+msgid "The Configuration Editor window type."
+msgstr "ਸੰਰਚਨਾ ਸੰਪਾਦਕ ਝਰੋਖਾ ਕਿਸਮ ਹੈ।"
+
+# src/gconf-editor-window.c:558
+#: src/gconf-editor-window.c:1529
+msgid "Name"
+msgstr "ਨਾਂ"
+
+# src/gconf-editor-window.c:579
+#: src/gconf-editor-window.c:1552
+msgid "Value"
+msgstr "ਮੁੱਲ"
+
+#: src/gconf-editor-window.c:1579
+msgid "Key Documentation"
+msgstr "ਕੁੰਜੀ ਦਸਤਾਵੇਜ਼"
+
+#: src/gconf-editor-window.c:1608 src/gconf-key-editor.c:627
+msgid "This key is not writable"
+msgstr "ਇਹ ਕੁੰਜੀ ਸੋਧਣਯੋਗ ਨਹੀ ਹੈ"
+
+#: src/gconf-editor-window.c:1621
+msgid "This key has no schema"
+msgstr "ਇਹ ਕੁੰਜੀ ਦੀ ਕੋਈ ਤਰਤੀਬ ਨਹੀਂ ਹੈ"
+
+# src/gconf-key-editor.c:141
+#: src/gconf-editor-window.c:1626
+msgid "Key name:"
+msgstr "ਕੁੰਜੀ ਮੁੱਲ:"
+
+# src/gconf-key-editor.c:141
+#: src/gconf-editor-window.c:1639
+msgid "Key owner:"
+msgstr "ਕੁੰਜੀ ਮਾਲਕ:"
+
+#: src/gconf-editor-window.c:1651
+msgid "Short description:"
+msgstr "ਥੋਡ਼ਾ ਵੇਰਵਾ:"
+
+#: src/gconf-editor-window.c:1664
+msgid "Long description:"
+msgstr "ਜਿਆਦਾ ਵੇਰਵਾ:"
+
+# src/gconf-key-editor.c:72
+#: src/gconf-key-editor.c:106
+msgid "T_rue"
+msgstr "ਸੱਚ(_r)"
+
+# src/gconf-key-editor.c:75 src/gconf-key-editor.c:194
+#: src/gconf-key-editor.c:109 src/gconf-key-editor.c:267
+#: src/gconf-key-editor.c:372 src/gconf-key-editor.c:658
+msgid "_False"
+msgstr "ਝੂਠ(_F)"
+
+# src/gconf-key-editor.c:90
+#: src/gconf-key-editor.c:145 src/gconf-key-editor.c:177
+msgid "Integer"
+msgstr "ਪੂਰਨ ਅੰਕ"
+
+# src/gconf-key-editor.c:92
+#: src/gconf-key-editor.c:147 src/gconf-key-editor.c:179
+msgid "Boolean"
+msgstr "ਬੂਲੀਅਨ"
+
+# src/gconf-key-editor.c:94
+#: src/gconf-key-editor.c:149 src/gconf-key-editor.c:181
+msgid "String"
+msgstr "ਸਤਰ"
+
+#: src/gconf-key-editor.c:151
+msgid "Float"
+msgstr "ਫਲੋਟ"
+
+#: src/gconf-key-editor.c:153
+msgid "List"
+msgstr "ਸੂਚੀ"
+
+#: src/gconf-key-editor.c:242
+msgid "Add New List Entry"
+msgstr "ਨਵਾਂ ਸੂਚੀ ਇੰਦਰਾਜ ਸ਼ਾਮਲ"
+
+#: src/gconf-key-editor.c:258
+msgid "_New list value:"
+msgstr "ਨਵਾਂ ਸੂਚੀ ਮੁੱਲ(_N):"
+
+#: src/gconf-key-editor.c:344
+msgid "Edit List Entry"
+msgstr "ਸੂਚੀ ਇਕਾਈ ਸੋਧ"
+
+#: src/gconf-key-editor.c:360
+msgid "_Edit list value:"
+msgstr "ਸੂਚੀ ਮੁੱਲ ਸੋਧ(_E)"
+
+#: src/gconf-key-editor.c:581
+msgid "Path:"
+msgstr "ਮਾਰਗ:"
+
+# src/gconf-editor-window.c:558
+#: src/gconf-key-editor.c:592
+msgid "_Name:"
+msgstr "ਨਾਂ(_N):"
+
+# src/gconf-key-editor.c:154
+#: src/gconf-key-editor.c:604
+msgid "_Type:"
+msgstr "ਕਿਸਮ(_T):"
+
+# src/gconf-editor-window.c:579
+#: src/gconf-key-editor.c:639 src/gconf-key-editor.c:657
+#: src/gconf-key-editor.c:676 src/gconf-key-editor.c:693
+msgid "_Value:"
+msgstr "ਮੁੱਲ(_V):"
+
+#: src/gconf-key-editor.c:716
+msgid "List _type:"
+msgstr "ਸੂਚੀ ਕਿਸਮ(_t):"
+
+# src/gconf-editor-window.c:579
+#: src/gconf-key-editor.c:724
+msgid "_Values:"
+msgstr "ਮੁੱਲ(_V):"
+
+# src/gconf-key-editor.c:255
+#: src/gconf-key-editor.c:826
+msgid "New Key"
+msgstr "ਨਵੀਂ ਕੁੰਜੀ"
+
+# src/gconf-key-editor.c:259
+#: src/gconf-key-editor.c:830
+msgid "Edit Key"
+msgstr "ਕੁੰਜੀ ਸੋਧ"
+
+#: src/gconf-search-dialog.c:59
+msgid "Pattern not found"
+msgstr "ਪ੍ਰਤੀਰੂਪ ਨਹੀਂ ਲੱਭਿਆ"
+
+#: src/gconf-search-dialog.c:141
+msgid "Find"
+msgstr "ਖੋਜ"
+
+#: src/gconf-search-dialog.c:143
+msgid "_Search for: "
+msgstr "ਇਸ ਦੀ ਖੋਜ(_S):"
+
+#: src/gconf-search-dialog.c:164
+msgid "Search also in key _names"
+msgstr "ਕੁੰਜੀ ਨਾਂ ਦੀ ਖੋਜ(_n)"
+
+#: src/gconf-search-dialog.c:167
+msgid "Search also in key _values"
+msgstr "ਕੁੰਜੀ ਮੁੱਲ ਵਿੱਚ ਵੀ ਖੋਜ"
+
+# src/gconf-editor-window.c:173
+#: src/gedit-output-window.c:350
+msgid "Close the output window"
+msgstr "ਆਉਟਪੁੱਟ ਝਰੋਖਾ ਬੰਦ ਕਰੋ"
+
+#: src/gedit-output-window.c:388
+msgid "Copy selected lines"
+msgstr "ਚੁਣੀਆਂ ਸਤਰਾਂ ਦੀ ਨਕਲ"
+
+# src/gconf-editor-window.c:173
+#: src/gedit-output-window.c:408
+msgid "Clear the output window"
+msgstr "ਆਉਟਪੁੱਟ ਝਰੋਖਾ ਬੰਦ ਕਰੋ"
+
+#: src/gedit-output-window.c:448
+msgid "Output Lines"
+msgstr "ਆਉਟਪੁੱਟ ਸਤਰਾਂ"
+
+#: src/main.c:40
+#, c-format
+msgid "Invalid key \"%s\": %s"
+msgstr "ਗਲਤ ਕੁੰਜੀ \"%s\": %s"
+

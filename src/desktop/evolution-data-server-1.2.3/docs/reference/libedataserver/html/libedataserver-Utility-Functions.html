@@ -1,0 +1,405 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>Utility Functions</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Evolution API Reference: libedataserver, utility library">
+<link rel="up" href="ch01.html" title="Evolution API Reference: libedataserver, utility library">
+<link rel="prev" href="libedataserver-ETrie.html" title="ETrie">
+<link rel="next" href="libedataserver-EUrl.html" title="EUrl">
+<meta name="generator" content="GTK-Doc V1.4 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Evolution API Reference: libedataserver, utility library">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="libedataserver-ETrie.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Evolution API Reference: libedataserver, utility library</th>
+<td><a accesskey="n" href="libedataserver-EUrl.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="libedataserver-Utility-Functions"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">Utility Functions</span></h2>
+<p>Utility Functions &#8212; Miscellaneous utility functions for evolution-data-server.</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+#include &lt;libedataserver/e-util.h&gt;
+
+
+int         <a href="libedataserver-Utility-Functions.html#e-util-mkdir-hier">e_util_mkdir_hier</a>               (const char *path,
+                                             mode_t mode);
+
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a>*      <a href="libedataserver-Utility-Functions.html#e-util-strstrcase">e_util_strstrcase</a>               (const <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *haystack,
+                                             const <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *needle);
+<a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a>*      <a href="libedataserver-Utility-Functions.html#e-util-unicode-get-utf8">e_util_unicode_get_utf8</a>         (const <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *text,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Unicode-Manipulation.html#gunichar"
+>gunichar</a> *out);
+const <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a>* <a href="libedataserver-Utility-Functions.html#e-util-utf8-strstrcase">e_util_utf8_strstrcase</a>         (const <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *haystack,
+                                             const <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *needle);
+const <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a>* <a href="libedataserver-Utility-Functions.html#e-util-utf8-strstrcasedecomp">e_util_utf8_strstrcasedecomp</a>   (const <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *haystack,
+                                             const <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *needle);
+
+size_t      <a href="libedataserver-Utility-Functions.html#e-strftime">e_strftime</a>                      (char *s,
+                                             size_t max,
+                                             const char *fmt,
+                                             const struct tm *tm);
+size_t      <a href="libedataserver-Utility-Functions.html#e-utf8-strftime">e_utf8_strftime</a>                 (char *s,
+                                             size_t max,
+                                             const char *fmt,
+                                             const struct tm *tm);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2533390"></a><h2>Description</h2>
+<p>
+
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2533401"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2533407"></a><h3>
+<a name="e-util-mkdir-hier"></a>e_util_mkdir_hier ()</h3>
+<a class="indexterm" name="id2533418"></a><pre class="programlisting">int         e_util_mkdir_hier               (const char *path,
+                                             mode_t mode);</pre>
+<p>
+Creates a directory hierarchy based on the string <em class="parameter"><code>path</code></em>. If <em class="parameter"><code>path</code></em>
+is prefixed by a '/', the directories will be created relative to
+the root of the file system; otherwise, the directories will be
+created relative to the current directory.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>path</code></em>&#160;:</span></td>
+<td> The directory hierarchy to create.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>mode</code></em>&#160;:</span></td>
+<td> The permissions to use for the directories.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> 0 on success; -1 on failure.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2545952"></a><h3>
+<a name="e-util-strstrcase"></a>e_util_strstrcase ()</h3>
+<a class="indexterm" name="id2545962"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a>*      e_util_strstrcase               (const <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *haystack,
+                                             const <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *needle);</pre>
+<p>
+Find the first instance of <em class="parameter"><code>needle</code></em> in <em class="parameter"><code>haystack</code></em>, ignoring case.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>haystack</code></em>&#160;:</span></td>
+<td> The string to search in.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>needle</code></em>&#160;:</span></td>
+<td> The string to search for.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> A pointer to the start of <em class="parameter"><code>needle</code></em> in <em class="parameter"><code>haystack</code></em>, or NULL if
+         <em class="parameter"><code>needle</code></em> is not found.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2546073"></a><h3>
+<a name="e-util-unicode-get-utf8"></a>e_util_unicode_get_utf8 ()</h3>
+<a class="indexterm" name="id2546082"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a>*      e_util_unicode_get_utf8         (const <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *text,
+                                             <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Unicode-Manipulation.html#gunichar"
+>gunichar</a> *out);</pre>
+<p>
+Get a UTF-8 character from the beginning of <em class="parameter"><code>text</code></em>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>text</code></em>&#160;:</span></td>
+<td> The string to take the UTF-8 character from.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>out</code></em>&#160;:</span></td>
+<td> The location to store the UTF-8 character in.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> A pointer to the next character in <em class="parameter"><code>text</code></em> after <em class="parameter"><code>out</code></em>. 
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2553258"></a><h3>
+<a name="e-util-utf8-strstrcase"></a>e_util_utf8_strstrcase ()</h3>
+<a class="indexterm" name="id2553266"></a><pre class="programlisting">const <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a>* e_util_utf8_strstrcase         (const <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *haystack,
+                                             const <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *needle);</pre>
+<p>
+Find the first instance of <em class="parameter"><code>needle</code></em> in <em class="parameter"><code>haystack</code></em>, ignoring
+case. Both <em class="parameter"><code>needle</code></em> and <em class="parameter"><code>haystack</code></em> are UTF-8 strings.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>haystack</code></em>&#160;:</span></td>
+<td> The string to search in.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>needle</code></em>&#160;:</span></td>
+<td> The string to search for.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> A pointer to the first instance of <em class="parameter"><code>needle</code></em> in <em class="parameter"><code>haystack</code></em>, or
+         <code class="literal">NULL</code> if either of the strings are not legal UTF-8 strings.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2553391"></a><h3>
+<a name="e-util-utf8-strstrcasedecomp"></a>e_util_utf8_strstrcasedecomp ()</h3>
+<a class="indexterm" name="id2553400"></a><pre class="programlisting">const <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a>* e_util_utf8_strstrcasedecomp   (const <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *haystack,
+                                             const <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gchar"
+>gchar</a> *needle);</pre>
+<p>
+Find the first instance of <em class="parameter"><code>needle</code></em> in <em class="parameter"><code>haystack</code></em>, where both <em class="parameter"><code>needle</code></em>
+and <em class="parameter"><code>haystack</code></em> are UTF-8 strings. Both strings are stripped and
+decomposed for comparison, and case is ignored.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>haystack</code></em>&#160;:</span></td>
+<td> The string to search in.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>needle</code></em>&#160;:</span></td>
+<td> The string to search for.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> A pointer to the first instance of <em class="parameter"><code>needle</code></em> in <em class="parameter"><code>haystack</code></em>, or
+         <code class="literal">NULL</code> if either of the strings are not legal UTF-8 strings.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2553528"></a><h3>
+<a name="e-strftime"></a>e_strftime ()</h3>
+<a class="indexterm" name="id2557719"></a><pre class="programlisting">size_t      e_strftime                      (char *s,
+                                             size_t max,
+                                             const char *fmt,
+                                             const struct tm *tm);</pre>
+<p>
+This function is a wrapper around the strftime(3) function, which
+converts the &amp;percnt;l and &amp;percnt;k (12h and 24h) format variables if necessary.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>s</code></em>&#160;:</span></td>
+<td> The string array to store the result in.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>max</code></em>&#160;:</span></td>
+<td> The size of array <em class="parameter"><code>s</code></em>.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>fmt</code></em>&#160;:</span></td>
+<td> The formatting to use on <em class="parameter"><code>tm</code></em>.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>tm</code></em>&#160;:</span></td>
+<td> The time value to format.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> The number of characters placed in <em class="parameter"><code>s</code></em>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2557849"></a><h3>
+<a name="e-utf8-strftime"></a>e_utf8_strftime ()</h3>
+<a class="indexterm" name="id2557857"></a><pre class="programlisting">size_t      e_utf8_strftime                 (char *s,
+                                             size_t max,
+                                             const char *fmt,
+                                             const struct tm *tm);</pre>
+<p>
+The UTF-8 equivalent of <a href="libedataserver-Utility-Functions.html#e-strftime"><code class="function">e_strftime()</code></a>.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>s</code></em>&#160;:</span></td>
+<td> The string array to store the result in.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>max</code></em>&#160;:</span></td>
+<td> The size of array <em class="parameter"><code>s</code></em>.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>fmt</code></em>&#160;:</span></td>
+<td> The formatting to use on <em class="parameter"><code>tm</code></em>.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>tm</code></em>&#160;:</span></td>
+<td> The time value to format.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> The number of characters placed in <em class="parameter"><code>s</code></em>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="libedataserver-ETrie.html"><b>&lt;&lt;&#160;ETrie</b></a></td>
+<td align="right"><a accesskey="n" href="libedataserver-EUrl.html"><b>EUrl&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

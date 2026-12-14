@@ -1,0 +1,357 @@
+# translation of gnome-volume-manager.gnome-2-10.gu.po to Gujarati
+# translation of gnome-volume-manager.HEAD.gu.po to Gujarati
+# translation of gnome-volume-manager.HEAD.po to Gujarati
+# This file is distributed under the same license as the PACKAGE package.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER.
+# Ankit Patel <ankit@redhat.com>, 2004, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-volume-manager.gnome-2-10.gu\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-04-04 04:48+0200\n"
+"PO-Revision-Date: 2005-04-04 10:36+0530\n"
+"Last-Translator: Ankit Patel <ankit@redhat.com>\n"
+"Language-Team: Gujarati <gu@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.9.1\n"
+"Plural-Forms: nplurals=2; plural=(n!=1);\n\n"
+"\n"
+"\n"
+"\n"
+"\n"
+
+#: gnome-volume-manager.schemas.in.h:1
+msgid "':' delimited list of paths to check for autorun binaries and scripts."
+msgstr "આપોઆપ ચાલતી બાઈનરીઓ અને સ્ક્રિપ્ટો ચકાસવા માટે ':' પથોની યાદી કાઢી નાંખી."
+
+#: gnome-volume-manager.schemas.in.h:2
+msgid "Automount removable drives"
+msgstr "દૂર કરી શકાય તેવી ડ્રાઈવો આપોઆપ માઉન્ટ કરો"
+
+#: gnome-volume-manager.schemas.in.h:3
+msgid "Automount removable media"
+msgstr "દૂર કરી શકાય તેવા માધ્યમો આપોઆપ માઉન્ટ કરો"
+
+#: gnome-volume-manager.schemas.in.h:4
+msgid "Autorun nautilus"
+msgstr "નોટિલસ આપોઆપ ચલાવો"
+
+#: gnome-volume-manager.schemas.in.h:5
+msgid "Autorun path"
+msgstr "પથ આપોઆપ ચલાવો"
+
+#: gnome-volume-manager.schemas.in.h:6
+msgid "CD burn command"
+msgstr "CD બનાવવાનો આદેશ ચલાવો"
+
+#: gnome-volume-manager.schemas.in.h:7
+msgid "CD play command"
+msgstr "CD વગાડવાનો આદેશ"
+
+#: gnome-volume-manager.schemas.in.h:8
+msgid ""
+"Command to run when a digital camera is connected or media from a digital "
+"camera is inserted."
+msgstr ""
+"ડિજીટલ કેમેરા જ્યારે જોડાયેલ હોય અથવા ડિજીટલ કેમેરામાંનું માધ્યમ જ્યારે દાખલ કરવામાં આવે "
+"ત્યારે ચલાવવાનો આદેશ."
+
+#: gnome-volume-manager.schemas.in.h:9
+msgid "Command to run when a video DVD is inserted."
+msgstr "જ્યારે વિડીયો DVD દાખલ કરવામાં આવે ત્યારે ચલાવવાનો આદેશ."
+
+#: gnome-volume-manager.schemas.in.h:10
+msgid "Command to run when an audio CD is inserted."
+msgstr "જ્યારે ઓડીયો CD દાખલ કરવામાં આવે ત્યારે ચલાવવાનો આદેશ."
+
+#: gnome-volume-manager.schemas.in.h:11
+msgid "Command to run when an empty CD is inserted."
+msgstr "જ્યારે ખાલી CD દાખલ કરવામાં આવે ત્યારે ચલાવવાનો આદેશ."
+
+#: gnome-volume-manager.schemas.in.h:12
+msgid "Command to run when the eject button on a optical drive is pressed."
+msgstr "જ્યારે ઓપ્ટિકલ ડ્રાઈવ પર eject બટન દબાવવામાં આવે ત્યારે ચલાવવાનો આદેશ."
+
+#: gnome-volume-manager.schemas.in.h:13
+msgid "DVD play command"
+msgstr "DVD વગાડવાનો આદેશ"
+
+#: gnome-volume-manager.schemas.in.h:14
+msgid "Eject command"
+msgstr "Eject આદેશ"
+
+#: gnome-volume-manager.schemas.in.h:15
+msgid "Open nautilus on removeable media insert."
+msgstr "કાઢી શકાય તેવી મિડીયા દાખલ કરે તેના પર નોટિલસ ખોલો."
+
+#: gnome-volume-manager.schemas.in.h:16
+msgid "Perform autorun"
+msgstr "આપોઆપ ચલાવો"
+
+#: gnome-volume-manager.schemas.in.h:17
+msgid "Photo management command"
+msgstr "ફોટો વ્યવસ્થા આદેશ"
+
+#: gnome-volume-manager.schemas.in.h:18
+msgid "Play inserted audio CD's"
+msgstr "દાખલ કરેલ ઓડિયો CD વગાડો"
+
+#: gnome-volume-manager.schemas.in.h:19
+msgid "Play inserted video DVDs"
+msgstr "દાખલ કરેલ વિડીયો DVD વગાડો"
+
+#: gnome-volume-manager.schemas.in.h:20
+msgid "Run CD burn command"
+msgstr "CD બનાવવાનો આદેશ ચલાવો"
+
+#: gnome-volume-manager.schemas.in.h:21
+msgid "Run photo management command"
+msgstr "ફોટો વ્યવસ્થા આદેશ ચલાવો"
+
+#: gnome-volume-manager.schemas.in.h:22
+msgid ""
+"Whether autorun programs (binaries and scripts located in 'autorun_path') "
+"are run on newly mounted media."
+msgstr ""
+"નવા માઉન્ટ થયેલ માધ્યમો પર ચલાવવાના આપોઆપ ચાલુ થતા કાર્યક્રમો (બાઈનરીઓ અને લિપિઓ કે "
+"જે 'autorun_path' માં સ્થાપિત થયેલ હોય) જે કંઈ પણ હોય."
+
+#: gnome-volume-manager.schemas.in.h:23
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"drives when they are inserted."
+msgstr ""
+"દૂર કરી શકાય તેવી સંગ્રહ કરી શકાય તેવી ડ્રાઈવ જ્યારે દાખલ કરવામાં આવે ત્યારે શું જીનોમ "
+"અવાજ નિયંત્રક આપોઆપ તેમને માઉન્ટ કરી દે કે શું."
+
+#: gnome-volume-manager.schemas.in.h:24
+msgid ""
+"Whether gnome-volume-manager should automatically mount removable storage "
+"media when they are inserted."
+msgstr ""
+"દૂર કરી શકાય તેવી સંગ્રહ કરી શકાય તેવા માધ્યમો જ્યારે દાખલ કરવામાં આવે ત્યારે શું જીનોમ "
+"અવાજ નિયંત્રક આપોઆપ તેમને માઉન્ટ કરી દે કે શું."
+
+#: gnome-volume-manager.schemas.in.h:25
+msgid ""
+"Whether, when a blank CD is inserted, gnome-volume-manager should run "
+"'autoburn_cdr_command'."
+msgstr ""
+"જ્યારે ખાલી CD દાખલ કરવામાં આવે, ત્યારે શું જીનોમ અવાજ નિયંત્રક 'autoburn_cdr_command' "
+"આદેશ ચલાવશે."
+
+#: gnome-volume-manager.schemas.in.h:26
+msgid ""
+"Whether, when a digital camera is connected or media from a digital camera "
+"is inserted, gnome-volume-manager should run 'autophoto_command'."
+msgstr ""
+"જ્યારે ડિજીટલ કેમેરા જોડાયેલ હોય અથવા ડિજીટલ કેમેરામાંથી મિડીયા દાખલ કરવામાં આવે ત્યારે "
+"શું જીનોમ-અવાજ-વ્યવસ્થાપક 'autophoto_command' આદેશ ચલાવશે."
+
+#: gnome-volume-manager.schemas.in.h:27
+msgid ""
+"Whether, when a video DVD is inserted, gnome-volume-manager should run "
+"'autoplay_dvd_command'."
+msgstr ""
+"જ્યારે વિડિયો DVD દાખલ થાય, ત્યારે શું જીનોમ-અવાજ-વ્યવસ્થાપક 'autoplay_dvd_command' "
+"આદેશ ચલાવશે."
+
+#: gnome-volume-manager.schemas.in.h:28
+msgid ""
+"Whether, when an audio CD is inserted, gnome-volume-manager should run "
+"'autoplay_cda_command'."
+msgstr ""
+"જ્યારે ઓડિયો CD દાખલ થાય, ત્યારે શું જીનોમ-અવાજ-વ્યવસ્થાપક 'autoplay_cda_command' "
+"આદેશ ચલાવશે."
+
+#: gnome-volume-properties.desktop.in.h:1
+msgid "Configure management of removable drives and media"
+msgstr "દૂર કરી શકાય તેવી ડ્રાઈવો અને મીડિયાનું રૂપરેખાંકન વ્યવસ્થાપન"
+
+#: gnome-volume-properties.desktop.in.h:2
+msgid "Removable Drives and Media"
+msgstr "દૂર કરી શકાય તેવી ડ્રાઈવો અને મીડિયા"
+
+#: gnome-volume-properties.glade.h:1
+msgid "    "
+msgstr "    "
+
+#: gnome-volume-properties.glade.h:2
+msgid "*"
+msgstr "*"
+
+#: gnome-volume-properties.glade.h:3
+msgid "<b>Audio CD Discs</b>"
+msgstr "<b>ઓડિયો CD ડિસ્ક</b>"
+
+#: gnome-volume-properties.glade.h:4
+msgid "<b>Blank CD and DVD Discs</b>"
+msgstr "<b>ખાલી CD અને DVD ડિસ્ક</b>"
+
+#: gnome-volume-properties.glade.h:5
+msgid "<b>Digital Camera</b>"
+msgstr "<b>ડિજીટલ કેમેરા</b>"
+
+#: gnome-volume-properties.glade.h:6
+msgid "<b>Removable Storage</b>"
+msgstr "<b>દૂર કરી શકાય તેવું સંગ્રહસ્થાન</b>"
+
+#: gnome-volume-properties.glade.h:7
+msgid "<b>Video DVD Discs</b>"
+msgstr "<b>વીડિયો DVD ડિસ્ક</b>"
+
+#: gnome-volume-properties.glade.h:8
+msgid "Browse _removable media when inserted"
+msgstr "જ્યારે દાખલ થાય ત્યારે દૂર કરી શકાય તેવી મિડીયા શોધો (_r)"
+
+#: gnome-volume-properties.glade.h:9
+msgid "C_ommand:"
+msgstr "આદેશ (_o):"
+
+#: gnome-volume-properties.glade.h:10
+msgid "Co_mmand:"
+msgstr "આદેશ (_m):"
+
+#: gnome-volume-properties.glade.h:11
+msgid "Comman_d:"
+msgstr "આદેશ (_d):"
+
+#: gnome-volume-properties.glade.h:12
+msgid "Command:"
+msgstr "આદેશ:"
+
+#: gnome-volume-properties.glade.h:13
+msgid "Drives and Media Preferences"
+msgstr "ડ્રાઈવ અને મિડીયા પસંદગીઓ"
+
+#: gnome-volume-properties.glade.h:14
+msgid "Import digital _photographs when connected"
+msgstr "જ્યારે જોડાય ત્યારે મહત્વના ડિજીટલ ફોટાઓ (_p)"
+
+#: gnome-volume-properties.glade.h:15
+msgid "Mount removable media when _inserted"
+msgstr "જ્યારે દાખલ કરવામાં આવે ત્યારે દૂર કરી શકાય તેવા માધ્યમો માઉન્ટ કરો"
+
+#: gnome-volume-properties.glade.h:16
+msgid "Multimedia"
+msgstr "મલ્ટીમિડીયા"
+
+#: gnome-volume-properties.glade.h:17
+msgid "Perform action on _blank discs when inserted"
+msgstr "જ્યારે ખાલી ડિસ્ક દાખલ થાય ત્યારે કોઈક ક્રિયા કરો (_b)"
+
+#: gnome-volume-properties.glade.h:18
+msgid "Play _audio CD discs when inserted"
+msgstr "જ્યારે ઓડિયો CD ડિસ્ક દાખલ થાય ત્યારે વગાડો (_a)"
+
+#: gnome-volume-properties.glade.h:19
+msgid "Play _video DVD disks when inserted"
+msgstr "જ્યારે વીડિયો DVD ડિસ્ક દાખલ થાય ત્યારે વગાડો (_v)"
+
+#: gnome-volume-properties.glade.h:20
+msgid "Removable Drives and Media Preferences"
+msgstr "દૂર કરી શકાય તેવી ડ્રાઈવો અને મીડિયા પસંદગીઓ"
+
+#: gnome-volume-properties.glade.h:21
+msgid "Storage"
+msgstr "સંગ્રહસ્થાન"
+
+#: gnome-volume-properties.glade.h:22
+msgid "_Auto-run programs on new drives and media"
+msgstr "નવી ડ્રાઈવો અને માધ્યમો પર આપોઆપ ચાલતા કાર્યક્રમો ચલાવો (_A)"
+
+#: gnome-volume-properties.glade.h:23
+msgid "_Mount removable drives when hot-plugged"
+msgstr "જ્યારે પ્લગ કરેલ હોય ત્યારે દૂર કરી શકાય તેવી ડ્રાઈવ માઉન્ટ કરો (_M)"
+
+#: src/manager.c:229
+msgid "Run command from inserted media?"
+msgstr "દાખલ થયેલ મીડિયામાંથી આદેશ ચલાવવો છે?"
+
+#: src/manager.c:231
+#, c-format
+msgid "The file \"%s\" on the inserted media is an auto-run file."
+msgstr "દાખય થયેલ મીડિયા પરની ફાઈલ \"%s\" એ આપોઆપ-ચાલતી ફાઈલ છે."
+
+#: src/manager.c:236
+msgid "_Run Command"
+msgstr "આદેશ ચલાવો (_R)"
+
+#: src/manager.c:319
+msgid "Import photos from device?"
+msgstr "ઉપકરણમાંથી ફોટાઓ આયાત કરવા છે?"
+
+#: src/manager.c:322
+msgid ""
+"There are photos on the inserted media. Would you like to import these "
+"photos into your photo album?"
+msgstr "દાખલ થયેલ મીડિયામાં ફોટાઓ છે. શું તમે આ ફોટાઓ તમારા આલ્બમમાં આયાત કરવા માંગો છો?"
+
+#: src/manager.c:328 src/manager.c:375
+msgid "_Import Photos"
+msgstr "ફોટાઓ આયાત કરો (_I)"
+
+#: src/manager.c:367
+msgid "Import photos from camera?"
+msgstr "કેમેરામાંથી ફોટાઓ આયાત કરવા છે?"
+
+#: src/manager.c:370
+msgid ""
+"There are photos on the plugged-in camera. Would you like to import these "
+"photos into your photo album?"
+msgstr "ત્યાં પ્લગ-ઈન કરેલ કેમેરામાં ફોટાઓ છે. શું તમે આ ફોટાઓ તમારા ફોટો આલ્બમમાં આયાત કરવા માંગો છો?"
+
+#: src/manager.c:558
+msgid "Browse files or play tracks from disc?"
+msgstr "ડિસ્કમાંથી ફાઈલો શોધવા અથવા ટ્રેકો વગાડવા છે?"
+
+#: src/manager.c:562
+msgid ""
+"There are both audio tracks and data files on the inserted disc. Choose if "
+"you want to play the audio tracks to listen to music or browse the files to "
+"manage the stored data."
+msgstr ""
+"ત્યાં બંને ઓડિયો ટ્રેકો અને માહિતી ફાઈલો દાખલ થયેલ ડિસ્ક પર છે. શું તમે સંગીત સાંભળવા માટે "
+"ઓડિયો ટ્રેકો વગાડવા માંગો છો કે પછી સંગ્રહિત માહિતીની વ્યવસ્થા કરવા માટે ફાઈલો શોધવા "
+"માંગો છો તે પસંદ કરો."
+
+#: src/manager.c:568
+msgid "_Browse Files"
+msgstr "ફાઈલો શોધો (_B)"
+
+#: src/manager.c:570
+msgid "_Play Tracks"
+msgstr "ટ્રેકો વગાડો (_P)"
+
+#: src/properties.c:187
+#, c-format
+msgid ""
+"Error starting gnome-volume-manager daemon:\n"
+"%s"
+msgstr ""
+"જીનોમ-કદ-વ્યવસ્થાપક ડીમન શરુ કરવામાં ભૂલ:\n"
+"%s"
+
+#: src/properties.c:375
+msgid "Volume management not supported"
+msgstr "વોલ્યુમ મેનેજમેન્ટ આધારભૂત નથી"
+
+#: src/properties.c:377
+msgid ""
+"The \"hald\" service is required but not currently running. Enable the "
+"service and rerun this applet, or contact your system administrator."
+msgstr ""
+"\"hald\" સેવા જરૂરી છે પરંતુ વર્તમાનમાં ચાલી રહી નથી. સેવા સક્રિય કરો અને આ એપ્લેટ પાછી "
+"ચલાવો, અથવા તમારા સિસ્ટમ સંચાલકનો સંપર્ક કરો."
+
+#: src/properties.c:400
+msgid "Could not load the main interface"
+msgstr "મુખ્ય ઈન્ટરફેસ લાવી શકાયો નથી"
+
+#: src/properties.c:403
+msgid "Please make sure that the volume manager is properly installed"
+msgstr "મહેરબાની કરીને ખાતરી કરો કે કદ વ્યવસ્થાપક એ યોગ્ય રીતે સ્થાપિત થયો છે કે નહિ"
+

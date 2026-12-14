@@ -1,0 +1,33 @@
+<section id="section-db2html-refentry">
+  <title>Reference Pages</title>
+  <variablelist>
+    <title>Templates</title>
+    <varlistentry>
+      <term>
+        <link linkend="db2html.refentry.css">
+          <function role="template">db2html.refentry.css</function>
+        </link>
+      </term>
+      <listitem>
+        <para>
+    Create CSS for the refentry elements
+  </para>
+      </listitem>
+    </varlistentry>
+  </variablelist>
+  <refentry id="db2html.refentry.css">
+    <indexterm>
+      <primary>db2html.refentry.css</primary>
+    </indexterm>
+    <refnamediv>
+      <refname>db2html.refentry.css</refname>
+      <refpurpose>
+    Create CSS for the refentry elements
+  </refpurpose>
+    </refnamediv>
+    <refsection>
+      <title>Parameters</title>
+      <para>This template has no parameters.</para>
+    </refsection>
+  </refentry>
+</section>

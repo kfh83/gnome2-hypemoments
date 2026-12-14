@@ -1,0 +1,189 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>E2kUserDialog</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual">
+<link rel="up" href="ch03.html" title="libexchange public API reference">
+<link rel="prev" href="ximian-connector-e2k-uri.html" title="E2kUri">
+<link rel="next" href="ximian-connector-e2k-encoding-utils.html" title="e2k-encoding-utils">
+<meta name="generator" content="GTK-Doc V1.3 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Exchange Architectural Notes">
+<link rel="chapter" href="ch02.html" title="Implementation of Connector Features">
+<link rel="chapter" href="ch03.html" title="libexchange public API reference">
+<link rel="chapter" href="ch04.html" title="libexchange private API reference">
+<link rel="chapter" href="ch05.html" title="libxntlm API reference">
+<link rel="chapter" href="ch06.html" title="libexchange vaporware API reference">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="ximian-connector-e2k-uri.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch03.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Ximian Connector for Microsoft Exchange Programmer&#8217;s Reference Manual</th>
+<td><a accesskey="n" href="ximian-connector-e2k-encoding-utils.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="E2kUserDialog"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">E2kUserDialog</span></h2>
+<p>E2kUserDialog &#8212; User-selection dialog</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+            <a href="E2kUserDialog.html#E2kUserDialog-struct">E2kUserDialog</a>;
+<a
+href="/opt/gnome/share/gtk-doc/html/gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="E2kUserDialog.html#e2k-user-dialog-new">e2k_user_dialog_new</a>             (<a
+href="/opt/gnome/share/gtk-doc/html/gtk/GtkWidget.html"
+>GtkWidget</a> *parent_window,
+                                             const char *label_text,
+                                             const char *section_name);
+char*       <a href="E2kUserDialog.html#e2k-user-dialog-get-user">e2k_user_dialog_get_user</a>        (<a href="E2kUserDialog.html" title="E2kUserDialog">E2kUserDialog</a> *dialog);
+
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2568043"></a><h2>Object Hierarchy</h2>
+<pre class="synopsis">
+
+  <a
+href="/opt/gnome/share/gtk-doc/html/gobject/gobject-The-Base-Object-Type.html#GObject"
+>GObject</a>
+   +----<a
+href="/opt/gnome/share/gtk-doc/html/gtk/GtkObject.html"
+>GtkObject</a>
+         +----<a
+href="/opt/gnome/share/gtk-doc/html/gtk/GtkWidget.html"
+>GtkWidget</a>
+               +----<a
+href="/opt/gnome/share/gtk-doc/html/gtk/GtkContainer.html"
+>GtkContainer</a>
+                     +----<a
+href="/opt/gnome/share/gtk-doc/html/gtk/GtkBin.html"
+>GtkBin</a>
+                           +----<a
+href="/opt/gnome/share/gtk-doc/html/gtk/GtkWindow.html"
+>GtkWindow</a>
+                                 +----<a
+href="/opt/gnome/share/gtk-doc/html/gtk/GtkDialog.html"
+>GtkDialog</a>
+                                       +----E2kUserDialog
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2553598"></a><h2>Implemented Interfaces</h2>
+<p>
+E2kUserDialog implements
+ AtkImplementorIface.</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2553615"></a><h2>Description</h2>
+<p>
+<a href="E2kUserDialog.html" title="E2kUserDialog"><span class="type">E2kUserDialog</span></a> is a dialog for selecting a single user via the
+addressbook's "selectnames" interface.
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2553635"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2553641"></a><h3>
+<a name="E2kUserDialog-struct"></a>E2kUserDialog</h3>
+<a class="indexterm" name="id2553651"></a><pre class="programlisting">typedef struct _E2kUserDialog E2kUserDialog;</pre>
+<p>
+The dialog widget.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2553667"></a><h3>
+<a name="e2k-user-dialog-new"></a>e2k_user_dialog_new ()</h3>
+<a class="indexterm" name="id2586110"></a><pre class="programlisting"><a
+href="/opt/gnome/share/gtk-doc/html/gtk/GtkWidget.html"
+>GtkWidget</a>*  e2k_user_dialog_new             (<a
+href="/opt/gnome/share/gtk-doc/html/gtk/GtkWidget.html"
+>GtkWidget</a> *parent_window,
+                                             const char *label_text,
+                                             const char *section_name);</pre>
+<p>
+Creates a new user selection dialog.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>parent_window</code></em>&#160;:</span></td>
+<td> The window invoking the dialog.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>label_text</code></em>&#160;:</span></td>
+<td> Text to label the entry in the initial dialog with
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>section_name</code></em>&#160;:</span></td>
+<td> The section name for the select-names dialog
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> A newly-created user selection dialog, or <code class="literal">NULL</code> if
+the dialog could not be created.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2586218"></a><h3>
+<a name="e2k-user-dialog-get-user"></a>e2k_user_dialog_get_user ()</h3>
+<a class="indexterm" name="id2586227"></a><pre class="programlisting">char*       e2k_user_dialog_get_user        (<a href="E2kUserDialog.html" title="E2kUserDialog">E2kUserDialog</a> *dialog);</pre>
+<p>
+Gets the email address of the selected user from the dialog.</p>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>dialog</code></em>&#160;:</span></td>
+<td> the dialog
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> the email address, which must be freed with <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Memory-Allocation.html#g-free"
+><code class="function">g_free()</code></a>.
+</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="ximian-connector-e2k-uri.html"><b>&lt;&lt;&#160;E2kUri</b></a></td>
+<td align="right"><a accesskey="n" href="ximian-connector-e2k-encoding-utils.html"><b>e2k-encoding-utils&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

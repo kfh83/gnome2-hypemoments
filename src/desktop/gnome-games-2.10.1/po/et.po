@@ -1,0 +1,5015 @@
+# Gnome games Estonian translation
+# Copyright (C) 1999-2002 Free Software Foundation, Inc.
+# Lauris Kaplinski <lauris@ariman.ee>, 1999.
+# Tõivo Leedjärv <toivo@linux.ee>, 2002.
+# Ilmar Kerm <ikerm@hot.ee>, 2002.
+# Ivar Smolin <okul@linue.ee>, 2005.
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-games\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-08-06 11:41+0200\n"
+"PO-Revision-Date: 2005-02-02 18:13+0300\n"
+"Last-Translator: Priit Laes <amd@tt.ee>\n"
+"Language-Team: Estonian <gnome-et@linux.ee>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: aisleriot/agnes.scm.h:1
+#: aisleriot/canfield.scm.h:1
+#: aisleriot/chessboard.scm.h:1
+#: aisleriot/eagle_wing.scm.h:1
+#: aisleriot/glenwood.scm.h:1
+#: aisleriot/kansas.scm.h:1
+msgid "Base Card: "
+msgstr "Aluskaart: "
+
+#: aisleriot/agnes.scm.h:2
+#: aisleriot/canfield.scm.h:2
+#: aisleriot/chessboard.scm.h:2
+#: aisleriot/eagle_wing.scm.h:2
+#: aisleriot/glenwood.scm.h:2
+#: aisleriot/kansas.scm.h:2
+#: aisleriot/lady_jane.scm.h:2
+#: aisleriot/royal_east.scm.h:2
+msgid "Base Card: Ace"
+msgstr "Aluskaart: Äss"
+
+#: aisleriot/agnes.scm.h:3
+#: aisleriot/canfield.scm.h:3
+#: aisleriot/chessboard.scm.h:3
+#: aisleriot/eagle_wing.scm.h:3
+#: aisleriot/glenwood.scm.h:3
+#: aisleriot/kansas.scm.h:3
+#: aisleriot/lady_jane.scm.h:3
+#: aisleriot/royal_east.scm.h:3
+msgid "Base Card: Jack"
+msgstr "Aluskaart: Soldat"
+
+#: aisleriot/agnes.scm.h:4
+#: aisleriot/canfield.scm.h:4
+#: aisleriot/chessboard.scm.h:4
+#: aisleriot/eagle_wing.scm.h:4
+#: aisleriot/glenwood.scm.h:4
+#: aisleriot/kansas.scm.h:4
+#: aisleriot/lady_jane.scm.h:4
+#: aisleriot/royal_east.scm.h:4
+msgid "Base Card: King"
+msgstr "Aluskaart: Kuningas"
+
+#: aisleriot/agnes.scm.h:5
+#: aisleriot/canfield.scm.h:5
+#: aisleriot/chessboard.scm.h:5
+#: aisleriot/eagle_wing.scm.h:5
+#: aisleriot/glenwood.scm.h:5
+#: aisleriot/kansas.scm.h:5
+#: aisleriot/lady_jane.scm.h:5
+#: aisleriot/royal_east.scm.h:5
+msgid "Base Card: Queen"
+msgstr "Aluskaart: Emand"
+
+#: aisleriot/agnes.scm.h:6
+#: aisleriot/easthaven.scm.h:1
+#: aisleriot/labyrinth.scm.h:1
+#: aisleriot/monte_carlo.scm.h:1
+#: aisleriot/spiderette.scm.h:1
+#: aisleriot/valentine.scm.h:1
+#: aisleriot/will_o_the_wisp.scm.h:1
+msgid "Deal more cards"
+msgstr ""
+
+#: aisleriot/agnes.scm.h:7
+#: aisleriot/auld_lang_syne.scm.h:2
+#: aisleriot/block_ten.scm.h:1
+#: aisleriot/bristol.scm.h:2
+#: aisleriot/camelot.scm.h:2
+#: aisleriot/canfield.scm.h:10
+#: aisleriot/cover.scm.h:1
+#: aisleriot/doublets.scm.h:2
+#: aisleriot/eagle_wing.scm.h:11
+#: aisleriot/easthaven.scm.h:3
+#: aisleriot/elevator.scm.h:2
+#: aisleriot/escalator.scm.h:2
+#: aisleriot/first_law.scm.h:17
+#: aisleriot/fortunes.scm.h:4
+#: aisleriot/glenwood.scm.h:11
+#: aisleriot/golf.scm.h:2
+#: aisleriot/gypsy.scm.h:3
+#: aisleriot/helsinki.scm.h:1
+#: aisleriot/hopscotch.scm.h:3
+#: aisleriot/jamestown.scm.h:1
+#: aisleriot/jumbo.scm.h:4
+#: aisleriot/kansas.scm.h:8
+#: aisleriot/klondike.scm.h:4
+#: aisleriot/labyrinth.scm.h:2
+#: aisleriot/lady_jane.scm.h:7
+#: aisleriot/monte_carlo.scm.h:2
+#: aisleriot/neighbor.scm.h:1
+#: aisleriot/osmosis.scm.h:3
+#: aisleriot/peek.scm.h:3
+#: aisleriot/quatorze.scm.h:1
+#: aisleriot/royal_east.scm.h:7
+#: aisleriot/scuffle.scm.h:4
+#: aisleriot/sir_tommy.scm.h:3
+#: aisleriot/spider.scm.h:4
+#: aisleriot/spiderette.scm.h:3
+#: aisleriot/spider_one_suit.scm.h:4
+#: aisleriot/spider_two_suit.scm.h:4
+#: aisleriot/straight_up.scm.h:5
+#: aisleriot/thieves.scm.h:2
+#: aisleriot/thirteen.scm.h:2
+#: aisleriot/thumb_and_pouch.scm.h:4
+#: aisleriot/treize.scm.h:2
+#: aisleriot/union_square.scm.h:2
+#: aisleriot/westhaven.scm.h:2
+#: aisleriot/whitehead.scm.h:3
+#: aisleriot/will_o_the_wisp.scm.h:3
+#: aisleriot/yield.scm.h:2
+#: aisleriot/zebra.scm.h:4
+msgid "Stock left:"
+msgstr "Varu jäänud:"
+
+#: aisleriot/agnes.scm.h:8
+#: aisleriot/lady_jane.scm.h:8
+msgid "Stock left: 0"
+msgstr "Varu jäänud: 0"
+
+#: aisleriot/agnes.scm.h:9
+#: aisleriot/bakers_dozen.scm.h:1
+#: aisleriot/beleaguered_castle.scm.h:1
+#: aisleriot/canfield.scm.h:11
+#: aisleriot/jumbo.scm.h:5
+#: aisleriot/king_albert.scm.h:1
+#: aisleriot/lady_jane.scm.h:9
+#: aisleriot/streets_and_alleys.scm.h:1
+msgid "Try rearranging the cards"
+msgstr "Proovige kaarte ümber paigutada"
+
+#: aisleriot/agnes.scm.h:10
+msgid "an empty foundation pile"
+msgstr "tühi alusvirn"
+
+#: aisleriot/aisleriot.schemas.in.h:1
+msgid "A list of strings that come in the form of a quintuple: name, wins, total games played, best time (in seconds) and worst time (also in seconds). Unplayed games do not need to be represented."
+msgstr ""
+
+#: aisleriot/aisleriot.schemas.in.h:2
+msgid "Select the style of control"
+msgstr ""
+
+#: aisleriot/aisleriot.schemas.in.h:3
+msgid "Select whether to drag the cards or to click on the source then the destination."
+msgstr ""
+
+#: aisleriot/aisleriot.schemas.in.h:4
+msgid "Statistics of games played"
+msgstr ""
+
+#: aisleriot/aisleriot.schemas.in.h:5
+msgid "The game file to use"
+msgstr ""
+
+#: aisleriot/aisleriot.schemas.in.h:6
+#: glines/glines.schemas.in.h:11
+msgid "The height of the main window."
+msgstr "Peaakna kõrgus"
+
+#: aisleriot/aisleriot.schemas.in.h:7
+#: blackjack/data/blackjack.schemas.in.h:5
+msgid "The name of the file with the graphics for the cards."
+msgstr ""
+
+#: aisleriot/aisleriot.schemas.in.h:8
+msgid "The name of the scheme file containing the solitaire game to play."
+msgstr ""
+
+#: aisleriot/aisleriot.schemas.in.h:9
+#: glines/glines.schemas.in.h:12
+msgid "The width of the main window."
+msgstr ""
+
+#: aisleriot/aisleriot.schemas.in.h:10
+#: blackjack/data/blackjack.schemas.in.h:8
+msgid "Theme file name"
+msgstr "Teemafaili nimi"
+
+#: aisleriot/aisleriot.schemas.in.h:11
+#: blackjack/data/blackjack.schemas.in.h:11
+msgid "Whether or not to show the toolbar"
+msgstr "Kast näidata või peita tööriistariba"
+
+#: aisleriot/aisleriot.schemas.in.h:12
+#: blackjack/data/blackjack.schemas.in.h:12
+msgid "Whether or not to show the toolbar."
+msgstr "Kast näidata või peita tööriistariba."
+
+#: aisleriot/aisleriot.schemas.in.h:13
+#: glines/glines.schemas.in.h:15
+msgid "Window height"
+msgstr "Akna kõrgus"
+
+#: aisleriot/aisleriot.schemas.in.h:14
+#: glines/glines.schemas.in.h:16
+msgid "Window width"
+msgstr "Akna laius"
+
+#: aisleriot/auld_lang_syne.scm.h:1
+#: aisleriot/bristol.scm.h:1
+#: aisleriot/first_law.scm.h:1
+#: aisleriot/fortunes.scm.h:2
+#: aisleriot/lady_jane.scm.h:6
+#: aisleriot/scuffle.scm.h:1
+#: aisleriot/spider.scm.h:1
+#: aisleriot/spider_one_suit.scm.h:1
+#: aisleriot/spider_two_suit.scm.h:1
+#: aisleriot/thumb_and_pouch.scm.h:1
+#: aisleriot/zebra.scm.h:1
+msgid "Deal another round"
+msgstr "Uus ring"
+
+#: aisleriot/bakers_dozen.scm.h:2
+#: aisleriot/jumbo.scm.h:6
+#: aisleriot/king_albert.scm.h:2
+#, fuzzy
+msgid "an empty foundation"
+msgstr "tühi alus"
+
+#: aisleriot/bakers_game.scm.h:1
+#: aisleriot/eight_off.scm.h:1
+#: aisleriot/seahaven.scm.h:1
+#, fuzzy
+msgid "Move something on to an empty reserve"
+msgstr "Tõsta midagi tühjale kohale"
+
+#: aisleriot/bakers_game.scm.h:2
+#: aisleriot/chessboard.scm.h:8
+#: aisleriot/easthaven.scm.h:4
+#: aisleriot/eight_off.scm.h:2
+#: aisleriot/fortress.scm.h:2
+#: aisleriot/gypsy.scm.h:4
+#: aisleriot/kansas.scm.h:9
+#: aisleriot/seahaven.scm.h:2
+#: aisleriot/streets_and_alleys.scm.h:2
+#: aisleriot/westhaven.scm.h:3
+#: aisleriot/whitehead.scm.h:4
+#: aisleriot/yukon.scm.h:1
+msgid "an empty Foundation"
+msgstr "tühi alus"
+
+#: aisleriot/bakers_game.scm.h:3
+#: aisleriot/eight_off.scm.h:3
+#: aisleriot/seahaven.scm.h:3
+#, fuzzy
+msgid "an empty Tableau"
+msgstr "tühi Tableaeu virn"
+
+#: aisleriot/bristol.scm.h:3
+#: aisleriot/lady_jane.scm.h:10
+#: aisleriot/royal_east.scm.h:8
+#: aisleriot/thumb_and_pouch.scm.h:5
+msgid "an empty Foundation pile"
+msgstr "tühi alusvirn"
+
+#: aisleriot/camelot.scm.h:1
+#: aisleriot/canfield.scm.h:6
+#: aisleriot/glenwood.scm.h:6
+#: aisleriot/klondike.scm.h:1
+#: aisleriot/osmosis.scm.h:1
+#: aisleriot/peek.scm.h:1
+#: aisleriot/plait.scm.h:1
+#: aisleriot/straight_up.scm.h:1
+msgid "Deal a new card from the deck"
+msgstr "Tõmba pakist uus kaart"
+
+#: aisleriot/camelot.scm.h:3
+msgid "an empty bottom slot"
+msgstr "alumine tühi koht"
+
+#: aisleriot/camelot.scm.h:4
+msgid "an empty corner slot"
+msgstr "tühi nurgakoht"
+
+#: aisleriot/camelot.scm.h:5
+msgid "an empty left slot"
+msgstr "vasakpoolne tühi koht"
+
+#: aisleriot/camelot.scm.h:6
+msgid "an empty right slot"
+msgstr "parempoolne tühi koht"
+
+#: aisleriot/camelot.scm.h:7
+#: aisleriot/diamond_mine.scm.h:1
+#: aisleriot/klondike.scm.h:7
+#: aisleriot/odessa.scm.h:1
+#: aisleriot/osmosis.scm.h:4
+#: aisleriot/peek.scm.h:4
+#: aisleriot/pileon.scm.h:1
+#: aisleriot/scorpion.scm.h:2
+#: aisleriot/ten_across.scm.h:4
+#: aisleriot/union_square.scm.h:3
+#: aisleriot/yukon.scm.h:2
+msgid "an empty slot"
+msgstr "tühi koht"
+
+#: aisleriot/camelot.scm.h:8
+msgid "an empty top slot"
+msgstr "ülemine tühi koht"
+
+#: aisleriot/camelot.scm.h:9
+#: aisleriot/helsinki.scm.h:2
+#: aisleriot/neighbor.scm.h:2
+#: aisleriot/thirteen.scm.h:3
+#: aisleriot/treize.scm.h:3
+#: aisleriot/yield.scm.h:3
+msgid "itself"
+msgstr "ise"
+
+#: aisleriot/canfield.scm.h:7
+#: aisleriot/eagle_wing.scm.h:7
+#: aisleriot/glenwood.scm.h:8
+#: aisleriot/plait.scm.h:2
+#: aisleriot/straight_up.scm.h:2
+#: aisleriot/thumb_and_pouch.scm.h:2
+#: aisleriot/zebra.scm.h:2
+msgid "Move waste back to stock"
+msgstr "Tõsta ülejääk pakki tagasi"
+
+#: aisleriot/canfield.scm.h:8
+#: aisleriot/doublets.scm.h:1
+#: aisleriot/eagle_wing.scm.h:9
+#: aisleriot/glenwood.scm.h:9
+#: aisleriot/jumbo.scm.h:3
+#: aisleriot/klondike.scm.h:3
+#: aisleriot/osmosis.scm.h:2
+#: aisleriot/peek.scm.h:2
+#: aisleriot/scuffle.scm.h:2
+#: aisleriot/straight_up.scm.h:3
+#: aisleriot/thumb_and_pouch.scm.h:3
+#: aisleriot/zebra.scm.h:3
+msgid "Redeals left:"
+msgstr "Jagamisi jäänud:"
+
+#: aisleriot/canfield.scm.h:9
+#: aisleriot/eagle_wing.scm.h:10
+#: aisleriot/kansas.scm.h:7
+#: aisleriot/straight_up.scm.h:4
+msgid "Reserve left:"
+msgstr "Pakki jäänud:"
+
+#: aisleriot/canfield.scm.h:12
+#: aisleriot/glenwood.scm.h:12
+msgid "empty slot on foundation"
+msgstr "tühi koht alusel"
+
+#: aisleriot/canfield.scm.h:13
+msgid "empty space on tableau"
+msgstr "tühi koht tableaul"
+
+#: aisleriot/chessboard.scm.h:6
+#, fuzzy
+msgid "Move a card to the Foundation"
+msgstr "Proovige kaarte aluselt ära tõsta"
+
+#: aisleriot/chessboard.scm.h:7
+#: aisleriot/fortress.scm.h:1
+#, fuzzy
+msgid "Move something into the empty Tableau slot"
+msgstr "Tõsta midagi tühjale Tableau kohale"
+
+#: aisleriot/clock.scm.h:1
+msgid "Consistency is key"
+msgstr "Järjekindlus viib sihile"
+
+#: aisleriot/clock.scm.h:2
+msgid "Fishing wire makes bad dental floss"
+msgstr ""
+
+#: aisleriot/clock.scm.h:3
+msgid "Have you read the help file?"
+msgstr "Olete Te lugenud dokumentatsiooni?"
+
+#: aisleriot/clock.scm.h:4
+msgid "I could sure use a backrub right about now..."
+msgstr ""
+
+#: aisleriot/clock.scm.h:5
+msgid "If you're ever lost and alone in the woods, hug a tree"
+msgstr "Kui Te iganes kunagi metsa eksite, emmake puud"
+
+#: aisleriot/clock.scm.h:6
+msgid "Just because a crosswalk looks like a hopscotch board doesn't mean it is one"
+msgstr "See, et ülekäigurada näeb välja nagu keksuplats, ei tähenda, et ta seda oleks"
+
+#: aisleriot/clock.scm.h:7
+msgid "Look both ways before you cross the street"
+msgstr "Enne tänava ületamist vaadake mõlemale poole"
+
+#: aisleriot/clock.scm.h:8
+msgid "Monitors won't give you Vitamin D -- but sunlight will..."
+msgstr "Monitorid ei anna Teile D-vitamiini, päike aga küll..."
+
+#: aisleriot/clock.scm.h:9
+msgid "Never blow in a dog's ear"
+msgstr ""
+
+#: aisleriot/clock.scm.h:10
+msgid "Odessa is a better game.  Really."
+msgstr "Odessa on parem mäng. uskuge mind."
+
+#: aisleriot/clock.scm.h:11
+msgid "Tourniquets are not recommended unless in the direst emergency"
+msgstr "ZHgutti pole soovitav kasutada muidu, kui ainult äärmisel vajadusel"
+
+#: aisleriot/clock.scm.h:12
+msgid "When without a stapler, a staple and a ruler will work"
+msgstr "Kui klambrilööjat pole, saab hakkama ka klambri ja joonlauaga"
+
+#: aisleriot/dialog.c:47
+msgid "Congratulations."
+msgstr "Õnnitlused."
+
+#: aisleriot/dialog.c:48
+msgid "You won!!!"
+msgstr "Sina võitsid!!"
+
+#: aisleriot/dialog.c:50
+msgid "Game over."
+msgstr "Mäng on läbi."
+
+#: aisleriot/dialog.c:62
+msgid "New Game"
+msgstr "Proovi uuesti"
+
+#: aisleriot/dialog.c:161
+#: mahjongg/mahjongg.c:1898
+msgid "Select Game"
+msgstr "Mängu valimine"
+
+#: aisleriot/dialog.c:170
+msgid "Seed"
+msgstr "Seeme"
+
+#. Rules Tab
+#: aisleriot/dialog.c:188
+#: blackjack/src/dialog.cpp:250
+msgid "Rules"
+msgstr "Reeglid"
+
+#: aisleriot/dialog.c:270
+msgid ""
+"The game is over.\n"
+"No hints are available"
+msgstr ""
+"Mäng on läbi.\n"
+"Rohkem soovitusi pole"
+
+#: aisleriot/dialog.c:276
+msgid "This game does not have hint support yet."
+msgstr "Praegu pole soovitusi veel progetud"
+
+#: aisleriot/dialog.c:288
+#: aisleriot/dialog.c:296
+#, fuzzy, c-format
+msgid "Move %s onto %s."
+msgstr "Tõsta %s -> %s peale."
+
+#: aisleriot/dialog.c:304
+#, fuzzy, c-format
+msgid "Move %s %s."
+msgstr "Tõsta %s %s."
+
+#: aisleriot/dialog.c:307
+msgid ""
+"This game uses a deprecated hint method (case 3).\n"
+"Please file a bug at http://bugzilla.gnome.org including this message and\n"
+"the name of the game you where playing (look in the title bar if you \n"
+"aren't sure)."
+msgstr ""
+
+#: aisleriot/dialog.c:312
+#, c-format
+msgid "You are searching for a %s."
+msgstr "Te otsite %s."
+
+#: aisleriot/dialog.c:317
+msgid "This game is unable to provide a hint."
+msgstr "Ei suuda ühtegi mõistlikku soovitust anda."
+
+#: aisleriot/dialog.c:369
+msgid "AisleRiot Cards"
+msgstr "AisleRiot Kaardid"
+
+#: aisleriot/diamond_mine.scm.h:2
+msgid "the foundation pile"
+msgstr "alusvirn"
+
+#: aisleriot/eagle_wing.scm.h:6
+#: aisleriot/elevator.scm.h:1
+#: aisleriot/escalator.scm.h:1
+#: aisleriot/royal_east.scm.h:6
+#: aisleriot/thirteen.scm.h:1
+#: aisleriot/treize.scm.h:1
+#: aisleriot/union_square.scm.h:1
+#: aisleriot/westhaven.scm.h:1
+#: aisleriot/yield.scm.h:1
+msgid "Deal a card"
+msgstr "Tõmbab kaarti"
+
+#: aisleriot/eagle_wing.scm.h:8
+#, fuzzy
+msgid "Move ~a to an empty foundation"
+msgstr "Tõsta tühjale alusele"
+
+#: aisleriot/eagle_wing.scm.h:12
+msgid "an empty slot on tableau"
+msgstr "tühi koht tableaul"
+
+#: aisleriot/easthaven.scm.h:2
+msgid "Move a King on to the empty Tableau slot"
+msgstr "Tõsta kuningas tühjale Tableau kohale"
+
+#: aisleriot/first_law.scm.h:2
+msgid "I'm not sure"
+msgstr "Ma pole kindel"
+
+#: aisleriot/first_law.scm.h:3
+msgid "Remove the aces"
+msgstr "Eemalda ässad"
+
+#: aisleriot/first_law.scm.h:4
+msgid "Remove the eights"
+msgstr "Eemalda kaheksad"
+
+#: aisleriot/first_law.scm.h:5
+msgid "Remove the fives"
+msgstr "Eemalda viied"
+
+#: aisleriot/first_law.scm.h:6
+msgid "Remove the fours"
+msgstr "Eemalda neljad"
+
+#: aisleriot/first_law.scm.h:7
+msgid "Remove the jacks"
+msgstr "Eemalda soldatid"
+
+#: aisleriot/first_law.scm.h:8
+msgid "Remove the kings"
+msgstr "Eemalda kuningad"
+
+#: aisleriot/first_law.scm.h:9
+msgid "Remove the nines"
+msgstr "Eemalda üheksad"
+
+#: aisleriot/first_law.scm.h:10
+msgid "Remove the queens"
+msgstr "Eemalda emandad"
+
+#: aisleriot/first_law.scm.h:11
+msgid "Remove the sevens"
+msgstr "Eemalda seitsmed"
+
+#: aisleriot/first_law.scm.h:12
+msgid "Remove the sixes"
+msgstr "Eemalda kuued"
+
+#: aisleriot/first_law.scm.h:13
+msgid "Remove the tens"
+msgstr "Eemalda kümned"
+
+#: aisleriot/first_law.scm.h:14
+msgid "Remove the threes"
+msgstr "Eemalda kolmed"
+
+#: aisleriot/first_law.scm.h:15
+msgid "Remove the twos"
+msgstr "Eemalda kahed"
+
+#: aisleriot/first_law.scm.h:16
+msgid "Return cards to Stock"
+msgstr "Paneb kaardi pakki tagasi"
+
+#: aisleriot/fortunes.scm.h:1
+msgid "Consider moving something into an empty slot"
+msgstr "Proovige tõsta midagi tyhjale kohale"
+
+#: aisleriot/fortunes.scm.h:3
+#, fuzzy
+msgid "Move ~a off the board"
+msgstr "Tõsta laualt ära"
+
+#: aisleriot/freecell.desktop.in.h:1
+#, fuzzy
+msgid "FreeCell Solitaire"
+msgstr "Kaardimäng freecell"
+
+#: aisleriot/freecell.desktop.in.h:2
+#, fuzzy
+msgid "Play the popular FreeCell card game"
+msgstr "Populaarse pasjansimängu uus versioon."
+
+#: aisleriot/freecell.scm.h:1
+msgid "No moves available"
+msgstr "Ükski käik ei ole võimalik"
+
+#: aisleriot/freecell.scm.h:2
+#, fuzzy
+msgid "an empty reserve"
+msgstr "tühi koht"
+
+#: aisleriot/freecell.scm.h:3
+#, fuzzy
+msgid "an open tableau"
+msgstr "tühi Tableaeu virn"
+
+#: aisleriot/freecell.scm.h:4
+msgid "game has no solution"
+msgstr ""
+
+#: aisleriot/freecell.scm.h:5
+#, fuzzy
+msgid "the foundation"
+msgstr "tühi alusvirn"
+
+#: aisleriot/glenwood.scm.h:7
+msgid "Move a card from the reserve on to the empty tableau slot"
+msgstr ""
+
+#: aisleriot/glenwood.scm.h:10
+msgid "Select a card from the reserve for first foundation pile"
+msgstr ""
+
+#: aisleriot/glenwood.scm.h:13
+#, fuzzy
+msgid "on to the empty tableau slot"
+msgstr "tühi Tableau koht"
+
+#: aisleriot/golf.scm.h:1
+#: aisleriot/hopscotch.scm.h:1
+#: aisleriot/jumbo.scm.h:1
+#: aisleriot/kansas.scm.h:6
+#: aisleriot/sir_tommy.scm.h:1
+#: aisleriot/whitehead.scm.h:1
+msgid "Deal another card"
+msgstr "Tõmbab uue kaardi"
+
+#: aisleriot/gypsy.scm.h:1
+#, fuzzy
+msgid "Deal another hand"
+msgstr "Tõmbab uue kaardi"
+
+#: aisleriot/gypsy.scm.h:2
+msgid "Move a card or build of cards on to the empty slot"
+msgstr ""
+
+#: aisleriot/hopscotch.scm.h:2
+msgid "Move card from Waste"
+msgstr "Võta kaart ülejäägist"
+
+#: aisleriot/jumbo.scm.h:2
+#, fuzzy
+msgid "Move waste to stock"
+msgstr "Pane ülejääk pakki tagasi"
+
+#: aisleriot/jumbo.scm.h:7
+#: aisleriot/king_albert.scm.h:3
+#, fuzzy
+msgid "an empty tableau slot"
+msgstr "tühi Tableau koht"
+
+#: aisleriot/kansas.scm.h:10
+#: aisleriot/lady_jane.scm.h:11
+#: aisleriot/straight_up.scm.h:6
+msgid "an empty Tableau slot"
+msgstr "tühi Tableau koht"
+
+#: aisleriot/klondike.scm.h:2
+msgid "No hint available right now"
+msgstr ""
+
+#: aisleriot/klondike.scm.h:5
+msgid "Three card deals"
+msgstr "Jagamine kolme kaardi kaupa"
+
+#: aisleriot/klondike.scm.h:6
+msgid "Try moving cards down from the foundation"
+msgstr "Proovide kaarte aluselt ära tõsta"
+
+#: aisleriot/lady_jane.scm.h:1
+#: aisleriot/royal_east.scm.h:1
+msgid "Base Card:"
+msgstr "Aluskaart:"
+
+#: aisleriot/maze.scm.h:1
+msgid "Aim to place the suits in the order which fits the current layout most naturally."
+msgstr ""
+
+#: aisleriot/menu.c:77
+#: gnome-stones/main.c:1083
+#: gnomine/gnomine.c:530
+#: mahjongg/mahjongg.c:1638
+msgid "Main game:"
+msgstr "Põhimäng:"
+
+#: aisleriot/menu.c:83
+msgid "Card games:"
+msgstr "Kaardimängud:"
+
+#. Translator credits
+#: aisleriot/menu.c:98
+#: blackjack/src/menu.cpp:84
+#: gataxx/gataxx.c:364
+#: glines/glines.c:945
+#: gnect/src/main.c:811
+#: gnibbles/main.c:182
+#: gnobots2/menu.c:224
+#: gnome-stones/main.c:1094
+#: gnometris/tetris.cpp:1428
+#: gnomine/gnomine.c:550
+#: gnotravex/gnotravex.c:1486
+#: gnotski/gnotski.c:1136
+#: gtali/gyahtzee.c:407
+#: iagno/gnothello.c:370
+#: mahjongg/mahjongg.c:1662
+#: same-gnome/same-gnome.c:707
+msgid "translator-credits"
+msgstr ""
+"Lauris Kaplinski <lauris@ariman.ee>, 1999.\n"
+"Tõivo Leedjärv <toivo@linux.ee>, 2002.\n"
+"Ilmar Kerm <ikerm@hot.ee>, 2002.\n"
+"Ivar Smolin <okul@linue.ee>, 2005.\n"
+"\n"
+"GNOME Translation Project Eesti meeskond.\n"
+"http://et-gnome.sourceforge.net\n"
+"Veateated, parandused: <gnome-et@linux.ee>"
+
+#: aisleriot/menu.c:119
+msgid "AisleRiot"
+msgstr "AisleRiot"
+
+#: aisleriot/menu.c:122
+#, fuzzy
+msgid "AisleRiot provides a rule-based solitaire card engine that allows many different games to be played."
+msgstr "AisleRiot on kaardimängude mootor, mis võimaldab laduda pasjanssi paljude erinevate reeglite järgi"
+
+#: aisleriot/menu.c:199
+msgid "Game _options..."
+msgstr "Mängu _valikud..."
+
+#: aisleriot/menu.c:200
+msgid "Modify the options for this game"
+msgstr "Muudab antud mängu valikuid"
+
+#: aisleriot/menu.c:206
+#: blackjack/src/menu.cpp:155
+#: gnect/src/main.c:1163
+#: mahjongg/mahjongg.c:837
+msgid "_Toolbar"
+msgstr "_Tööriistariba"
+
+#: aisleriot/menu.c:206
+#: blackjack/src/menu.cpp:156
+#: mahjongg/mahjongg.c:838
+msgid "Show or hide the toolbar"
+msgstr "Näitab või peidab tööriistariba"
+
+#: aisleriot/menu.c:209
+msgid "_Cards..."
+msgstr "_Kaardid..."
+
+#: aisleriot/menu.c:209
+msgid "Change the appearance of the cards"
+msgstr "Kaartide välimuse muutmine"
+
+#: aisleriot/menu.c:232
+msgid "_Select..."
+msgstr "_Vali..."
+
+#: aisleriot/menu.c:232
+#: aisleriot/menu.c:280
+msgid "Select a different game"
+msgstr "Valib teise mängu"
+
+#: aisleriot/menu.c:234
+msgid "S_tatistics..."
+msgstr "_Statistika..."
+
+#: aisleriot/menu.c:234
+msgid "Get statistics on the current game"
+msgstr "Kuvab statistikat käesoleva mängu kohta"
+
+#: aisleriot/menu.c:245
+msgid "_Click to move"
+msgstr "_Tõsta klikkidega"
+
+#: aisleriot/menu.c:245
+msgid "Use clicks instead of drags to move cards"
+msgstr "Kaartide tõstmiseks kasutada lohistamise asemel klikkimist"
+
+#: aisleriot/menu.c:265
+msgid "_Control"
+msgstr "_Juhtimine"
+
+#: aisleriot/menu.c:274
+#: blackjack/src/menu.cpp:203
+#: gnect/src/main.c:1187
+#: gnobots2/menu.c:106
+#: mahjongg/mahjongg.c:860
+msgid "New"
+msgstr "Uus"
+
+#: aisleriot/menu.c:274
+#: gnect/src/main.c:1188
+#: gnobots2/menu.c:106
+msgid "Start a new game"
+msgstr "Alustab uut mängu"
+
+#: aisleriot/menu.c:277
+#: blackjack/src/menu.cpp:206
+#: mahjongg/mahjongg.c:864
+msgid "Restart"
+msgstr "Alusta uuesti"
+
+#: aisleriot/menu.c:277
+msgid "Restart the game"
+msgstr "Alustab mängu uuesti"
+
+#: aisleriot/menu.c:280
+msgid "Select"
+msgstr "Vali"
+
+#: aisleriot/menu.c:285
+#: gnect/src/main.c:1190
+#: mahjongg/mahjongg.c:876
+msgid "Undo"
+msgstr "Tagasi"
+
+#: aisleriot/menu.c:285
+#: gnect/src/main.c:1190
+msgid "Undo the last move"
+msgstr "Unustab viimase käigu"
+
+#: aisleriot/menu.c:288
+#: mahjongg/mahjongg.c:880
+msgid "Redo"
+msgstr "Uuesti"
+
+#: aisleriot/menu.c:288
+msgid "Redo the undone move"
+msgstr "Teeb viimase unustatud käigu uuesti"
+
+#: aisleriot/menu.c:291
+#: blackjack/src/menu.cpp:210
+#: gnect/src/main.c:1191
+#: mahjongg/mahjongg.c:882
+msgid "Hint"
+msgstr "Soovitus"
+
+#: aisleriot/menu.c:291
+#: gnect/src/main.c:1191
+msgid "Get a hint for your next move"
+msgstr ""
+
+#: aisleriot/menu.c:312
+msgid "View help for the current game"
+msgstr "Sirvib käesoleva mängu kohta käivat abiteavet"
+
+#: aisleriot/pileon.scm.h:2
+msgid "something"
+msgstr "miski"
+
+#: aisleriot/plait.scm.h:3
+msgid "Move ~a from the stock to an empty edge or tableau slot"
+msgstr ""
+
+#: aisleriot/plait.scm.h:4
+msgid "Move ~a to an empty field"
+msgstr ""
+
+#: aisleriot/poker.scm.h:1
+msgid "Place cards on to the Tableau to form poker hands"
+msgstr ""
+
+#: aisleriot/royal_east.scm.h:9
+#: aisleriot/thumb_and_pouch.scm.h:6
+#: aisleriot/westhaven.scm.h:4
+msgid "an empty Tableau pile"
+msgstr "tühi Tableaeu virn"
+
+#: aisleriot/scorpion.scm.h:1
+msgid "Deal the cards"
+msgstr "Jaga kaardid"
+
+#: aisleriot/scuffle.scm.h:3
+msgid "Reshuffle cards"
+msgstr "Sega kaardid"
+
+#: aisleriot/sir_tommy.scm.h:2
+#, fuzzy
+msgid "Move waste on to a reserve slot"
+msgstr "Tõsta ülejääk pakki tagasi"
+
+#: aisleriot/sir_tommy.scm.h:4
+#, fuzzy
+msgid "empty foundation"
+msgstr "tühi alus"
+
+#: aisleriot/sol.c:135
+#, c-format
+msgid "AisleRiot: %s (%d)"
+msgstr "AisleRiot: %s (%d)"
+
+#: aisleriot/sol.c:162
+#, c-format
+msgid ""
+"Aisleriot can't load the file: \n"
+"%s\n"
+"\n"
+"Please check your Aisleriot installation"
+msgstr ""
+"Aisleriot ei saa laadida faili: \n"
+"%s\n"
+"\n"
+"Palun kontrolli oma Aisleriot'i installi"
+
+#: aisleriot/sol.c:374
+msgid "Aisleriot"
+msgstr "AisleRiot"
+
+#: aisleriot/sol.c:404
+#: glines/glines.c:1557
+#: gnobots2/statusbar.c:65
+#: gnome-stones/status.c:71
+#: gnometris/scoreframe.cpp:58
+#: gnomine/gnomine.c:539
+#: same-gnome/same-gnome.c:957
+msgid "Score:"
+msgstr "Tulemus:"
+
+#: aisleriot/sol.c:408
+#: gnomine/gnomine.c:1103
+#: gnotravex/gnotravex.c:1019
+#: mahjongg/mahjongg.c:2195
+msgid "Time:"
+msgstr "Aeg:"
+
+#: aisleriot/sol.c:458
+#: blackjack/src/blackjack.cpp:592
+msgid "Variation on game rules"
+msgstr "Mängureeglite variandid"
+
+#: aisleriot/sol.c:459
+#: blackjack/src/blackjack.cpp:593
+#: gnobots2/gnobots.c:61
+#: gnobots2/gnobots.c:63
+#: same-gnome/same-gnome.c:887
+msgid "NAME"
+msgstr "NIMI"
+
+#: aisleriot/sol.desktop.in.h:1
+msgid "AisleRiot Solitaire"
+msgstr "AisleRiot Solitaire"
+
+#: aisleriot/sol.desktop.in.h:2
+msgid "Play many different solitaire games"
+msgstr "Palju erinevaid kaardiladumismänge"
+
+#: aisleriot/sol.scm.h:1
+msgid "Unknown color"
+msgstr "Tundmatu värv"
+
+#: aisleriot/sol.scm.h:2
+msgid "Unknown suit"
+msgstr "Tundmatu mast"
+
+#: aisleriot/sol.scm.h:3
+msgid "Unknown value"
+msgstr "Tundmatu väärtus"
+
+#: aisleriot/sol.scm.h:4
+msgid "ace"
+msgstr "äss"
+
+#: aisleriot/sol.scm.h:5
+msgid "black joker"
+msgstr "must jokker"
+
+#: aisleriot/sol.scm.h:6
+msgid "clubs"
+msgstr "risti"
+
+#: aisleriot/sol.scm.h:7
+msgid "diamonds"
+msgstr "ruutud"
+
+#: aisleriot/sol.scm.h:8
+msgid "eight"
+msgstr "kaheksa"
+
+#: aisleriot/sol.scm.h:9
+msgid "five"
+msgstr "viis"
+
+#: aisleriot/sol.scm.h:10
+msgid "four"
+msgstr "neli"
+
+#: aisleriot/sol.scm.h:11
+msgid "hearts"
+msgstr "ärtud"
+
+#: aisleriot/sol.scm.h:12
+msgid "jack"
+msgstr "soldat"
+
+#: aisleriot/sol.scm.h:13
+msgid "king"
+msgstr "kuningas"
+
+#: aisleriot/sol.scm.h:14
+msgid "nine"
+msgstr "üheksa"
+
+#: aisleriot/sol.scm.h:15
+msgid "queen"
+msgstr "emand"
+
+#: aisleriot/sol.scm.h:16
+msgid "red joker"
+msgstr "punane jokker"
+
+#: aisleriot/sol.scm.h:17
+msgid "seven"
+msgstr "seitse"
+
+#: aisleriot/sol.scm.h:18
+msgid "six"
+msgstr "kuus"
+
+#: aisleriot/sol.scm.h:19
+msgid "spades"
+msgstr "potid"
+
+#: aisleriot/sol.scm.h:20
+msgid "ten"
+msgstr "kümme"
+
+#: aisleriot/sol.scm.h:21
+msgid "the ace of clubs"
+msgstr "risti äss"
+
+#: aisleriot/sol.scm.h:22
+msgid "the ace of diamonds"
+msgstr "ruutu äss"
+
+#: aisleriot/sol.scm.h:23
+msgid "the ace of hearts"
+msgstr "ärtu äss"
+
+#: aisleriot/sol.scm.h:24
+msgid "the ace of spades"
+msgstr "poti äss"
+
+#: aisleriot/sol.scm.h:25
+msgid "the eight of clubs"
+msgstr "risti kaheksa"
+
+#: aisleriot/sol.scm.h:26
+msgid "the eight of diamonds"
+msgstr "ruutu kaheksa"
+
+#: aisleriot/sol.scm.h:27
+msgid "the eight of hearts"
+msgstr "ärtu kaheksa"
+
+#: aisleriot/sol.scm.h:28
+msgid "the eight of spades"
+msgstr "poti kaheksa"
+
+#: aisleriot/sol.scm.h:29
+msgid "the five of clubs"
+msgstr "risti viis"
+
+#: aisleriot/sol.scm.h:30
+msgid "the five of diamonds"
+msgstr "ruutu viis"
+
+#: aisleriot/sol.scm.h:31
+msgid "the five of hearts"
+msgstr "ärtu viis"
+
+#: aisleriot/sol.scm.h:32
+msgid "the five of spades"
+msgstr "poti viis"
+
+#: aisleriot/sol.scm.h:33
+msgid "the four of clubs"
+msgstr "risti neli"
+
+#: aisleriot/sol.scm.h:34
+msgid "the four of diamonds"
+msgstr "ruutu neli"
+
+#: aisleriot/sol.scm.h:35
+msgid "the four of hearts"
+msgstr "ärtu neli"
+
+#: aisleriot/sol.scm.h:36
+msgid "the four of spades"
+msgstr "poti neli"
+
+#: aisleriot/sol.scm.h:37
+msgid "the jack of clubs"
+msgstr "risti soldat"
+
+#: aisleriot/sol.scm.h:38
+msgid "the jack of diamonds"
+msgstr "ruutu soldat"
+
+#: aisleriot/sol.scm.h:39
+msgid "the jack of hearts"
+msgstr "ärtu soldat"
+
+#: aisleriot/sol.scm.h:40
+msgid "the jack of spades"
+msgstr "poti soldat"
+
+#: aisleriot/sol.scm.h:41
+msgid "the king of clubs"
+msgstr "risti kuningas"
+
+#: aisleriot/sol.scm.h:42
+msgid "the king of diamonds"
+msgstr "ruutu kuningas"
+
+#: aisleriot/sol.scm.h:43
+msgid "the king of hearts"
+msgstr "ärtu kuningas"
+
+#: aisleriot/sol.scm.h:44
+msgid "the king of spades"
+msgstr "poti kuningas"
+
+#: aisleriot/sol.scm.h:45
+msgid "the nine of clubs"
+msgstr "risti üheksa"
+
+#: aisleriot/sol.scm.h:46
+msgid "the nine of diamonds"
+msgstr "ruutu üheksa"
+
+#: aisleriot/sol.scm.h:47
+msgid "the nine of hearts"
+msgstr "ärtu üheksa"
+
+#: aisleriot/sol.scm.h:48
+msgid "the nine of spades"
+msgstr "poti üheksa"
+
+#: aisleriot/sol.scm.h:49
+msgid "the queen of clubs"
+msgstr "risti emand"
+
+#: aisleriot/sol.scm.h:50
+msgid "the queen of diamonds"
+msgstr "ruutu emand"
+
+#: aisleriot/sol.scm.h:51
+msgid "the queen of hearts"
+msgstr "ärtu emand"
+
+#: aisleriot/sol.scm.h:52
+msgid "the queen of spades"
+msgstr "poti emand"
+
+#: aisleriot/sol.scm.h:53
+msgid "the seven of clubs"
+msgstr "risti seitse"
+
+#: aisleriot/sol.scm.h:54
+msgid "the seven of diamonds"
+msgstr "ruutu seitse"
+
+#: aisleriot/sol.scm.h:55
+msgid "the seven of hearts"
+msgstr "ärtu seitse"
+
+#: aisleriot/sol.scm.h:56
+msgid "the seven of spades"
+msgstr "poti seitse"
+
+#: aisleriot/sol.scm.h:57
+msgid "the six of clubs"
+msgstr "risti kuus"
+
+#: aisleriot/sol.scm.h:58
+msgid "the six of diamonds"
+msgstr "ruutu kuus"
+
+#: aisleriot/sol.scm.h:59
+msgid "the six of hearts"
+msgstr "ärtu kuus"
+
+#: aisleriot/sol.scm.h:60
+msgid "the six of spades"
+msgstr "poti kuus"
+
+#: aisleriot/sol.scm.h:61
+msgid "the ten of clubs"
+msgstr "risti kümme"
+
+#: aisleriot/sol.scm.h:62
+msgid "the ten of diamonds"
+msgstr "ruutu kümme"
+
+#: aisleriot/sol.scm.h:63
+msgid "the ten of hearts"
+msgstr "ärtu kümme"
+
+#: aisleriot/sol.scm.h:64
+msgid "the ten of spades"
+msgstr "poti kümme"
+
+#: aisleriot/sol.scm.h:65
+msgid "the three of clubs"
+msgstr "risti kolm"
+
+#: aisleriot/sol.scm.h:66
+msgid "the three of diamonds"
+msgstr "ruutu kolm"
+
+#: aisleriot/sol.scm.h:67
+msgid "the three of hearts"
+msgstr "ärtu kolm"
+
+#: aisleriot/sol.scm.h:68
+msgid "the three of spades"
+msgstr "poti kolm"
+
+#: aisleriot/sol.scm.h:69
+msgid "the two of clubs"
+msgstr "risti kaks"
+
+#: aisleriot/sol.scm.h:70
+msgid "the two of diamonds"
+msgstr "ruutu kaks"
+
+#: aisleriot/sol.scm.h:71
+msgid "the two of hearts"
+msgstr "ärtu kaks"
+
+#: aisleriot/sol.scm.h:72
+msgid "the two of spades"
+msgstr "poti kaks"
+
+#: aisleriot/sol.scm.h:73
+msgid "the unknown card"
+msgstr "tundmatu kaart"
+
+#: aisleriot/sol.scm.h:74
+msgid "three"
+msgstr "kolm"
+
+#: aisleriot/sol.scm.h:75
+msgid "two"
+msgstr "kaks"
+
+#: aisleriot/spider.scm.h:2
+#: aisleriot/spider_one_suit.scm.h:2
+#: aisleriot/spider_two_suit.scm.h:2
+msgid "Place something on empty slot"
+msgstr "Pane midagi tühjale kohale"
+
+#: aisleriot/spider.scm.h:3
+#: aisleriot/spider_one_suit.scm.h:3
+#: aisleriot/spider_two_suit.scm.h:3
+msgid "Please fill in empty pile first."
+msgstr "Täida kõigepealt tühi virn"
+
+#: aisleriot/spider.scm.h:5
+#: aisleriot/spider_one_suit.scm.h:5
+#: aisleriot/spider_two_suit.scm.h:5
+msgid "Try moving card piles around"
+msgstr "Proovi kaardivirnad ringi tõsta"
+
+#: aisleriot/spiderette.scm.h:2
+#: aisleriot/will_o_the_wisp.scm.h:2
+msgid "Place something on to the empty Tableau slot"
+msgstr ""
+
+#. For translators: N/A means "Not Applicable", use whatever
+#. * abbreviation you have for a value that has no meaning.
+#: aisleriot/statistics.c:95
+#: aisleriot/statistics.c:104
+#: aisleriot/statistics.c:113
+msgid "N/A"
+msgstr ""
+
+#. Translators: this represents minutes:seconds.
+#: aisleriot/statistics.c:99
+#: aisleriot/statistics.c:108
+#, c-format
+msgid "%d:%02d"
+msgstr "%d:%02d"
+
+#: aisleriot/statistics.glade.h:1
+msgid "<b>Time</b>"
+msgstr "<b>Aeg</b>"
+
+#: aisleriot/statistics.glade.h:2
+msgid "<b>Wins</b>"
+msgstr "<b>Võite</b>"
+
+#: aisleriot/statistics.glade.h:3
+msgid "Best:"
+msgstr "Parim:"
+
+#: aisleriot/statistics.glade.h:4
+msgid "Percentage:"
+msgstr "Protsent:"
+
+#: aisleriot/statistics.glade.h:5
+msgid "Statistics"
+msgstr "Statistika"
+
+#: aisleriot/statistics.glade.h:6
+msgid "Total:"
+msgstr "Kokku:"
+
+#: aisleriot/statistics.glade.h:7
+msgid "Wins:"
+msgstr "Võite:"
+
+#: aisleriot/statistics.glade.h:8
+msgid "Worst:"
+msgstr "Halvim:"
+
+#: aisleriot/statistics.glade.h:9
+msgid "_Reset"
+msgstr "_Lähtesta"
+
+#: aisleriot/ten_across.scm.h:1
+msgid "Allow temporary spots use"
+msgstr ""
+
+#: aisleriot/ten_across.scm.h:2
+msgid "Move a card to an empty temporary slot"
+msgstr "Tõsta kaart ajutisele tühjale kohale"
+
+#: aisleriot/ten_across.scm.h:3
+msgid "No hint available"
+msgstr "Vihjeid ei ole"
+
+#: aisleriot/ten_across.scm.h:5
+msgid "and all cards below it"
+msgstr ""
+
+#: aisleriot/ten_across.scm.h:6
+#, fuzzy
+msgid "empty slot(s)"
+msgstr "tühi koht"
+
+#: aisleriot/thieves.scm.h:1
+msgid "Deal a card from the deck"
+msgstr "Tõmba pakist kaart"
+
+#.
+#. * Translatable strings file generated by get_titles.pl.
+#. * Add this file to your project's POTFILES.in.
+#. * DO NOT compile it as part of your application.
+#.
+#: aisleriot/translatable_game_names.h:7
+#, fuzzy
+msgid "Agnes"
+msgstr "päkapikud"
+
+#: aisleriot/translatable_game_names.h:8
+msgid "Auld lang syne"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:9
+msgid "Bakers dozen"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:10
+#, fuzzy
+msgid "Bakers game"
+msgstr "Mängijad"
+
+#: aisleriot/translatable_game_names.h:11
+msgid "Beleaguered castle"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:12
+msgid "Block ten"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:13
+msgid "Bristol"
+msgstr "Bristol"
+
+#: aisleriot/translatable_game_names.h:14
+msgid "Camelot"
+msgstr "Camelot"
+
+#: aisleriot/translatable_game_names.h:15
+msgid "Canfield"
+msgstr "Canfield"
+
+#: aisleriot/translatable_game_names.h:16
+msgid "Chessboard"
+msgstr "Malelaud"
+
+#: aisleriot/translatable_game_names.h:17
+msgid "Clock"
+msgstr "Kell"
+
+#: aisleriot/translatable_game_names.h:18
+msgid "Cover"
+msgstr "Taust"
+
+#: aisleriot/translatable_game_names.h:19
+msgid "Diamond mine"
+msgstr "Teemantikaevandus"
+
+#: aisleriot/translatable_game_names.h:20
+msgid "Doublets"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:21
+msgid "Eagle wing"
+msgstr "Kotka tiib"
+
+#: aisleriot/translatable_game_names.h:22
+msgid "Easthaven"
+msgstr "Idataevas"
+
+#: aisleriot/translatable_game_names.h:23
+#, fuzzy
+msgid "Eight off"
+msgstr "Ruudu kõrgus"
+
+#: aisleriot/translatable_game_names.h:24
+msgid "Elevator"
+msgstr "Lift"
+
+#: aisleriot/translatable_game_names.h:25
+msgid "Escalator"
+msgstr "Ekskalaator"
+
+#: aisleriot/translatable_game_names.h:26
+msgid "First law"
+msgstr "Esimene seadus"
+
+#: aisleriot/translatable_game_names.h:27
+msgid "Fortress"
+msgstr "Kindlus"
+
+#: aisleriot/translatable_game_names.h:28
+msgid "Fortunes"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:29
+msgid "Fourteen"
+msgstr "Neliteist"
+
+#: aisleriot/translatable_game_names.h:30
+msgid "Freecell"
+msgstr "Freecell"
+
+#: aisleriot/translatable_game_names.h:31
+msgid "Gay gordons"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:32
+msgid "Glenwood"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:33
+msgid "Golf"
+msgstr "Golf"
+
+#: aisleriot/translatable_game_names.h:34
+msgid "Gypsy"
+msgstr "Mustlane"
+
+#: aisleriot/translatable_game_names.h:35
+msgid "Helsinki"
+msgstr "Helsinki"
+
+#: aisleriot/translatable_game_names.h:36
+msgid "Hopscotch"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:37
+msgid "Isabel"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:38
+msgid "Jamestown"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:39
+msgid "Jumbo"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:40
+msgid "Kansas"
+msgstr "Kansas"
+
+#: aisleriot/translatable_game_names.h:41
+msgid "King albert"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:42
+msgid "Klondike"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:43
+msgid "Labyrinth"
+msgstr "Labürint"
+
+#: aisleriot/translatable_game_names.h:44
+msgid "Lady jane"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:45
+msgid "Maze"
+msgstr "Keerdkäigusti"
+
+#: aisleriot/translatable_game_names.h:46
+msgid "Monte carlo"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:47
+#, fuzzy
+msgid "Neighbor"
+msgstr "kaheksa"
+
+#: aisleriot/translatable_game_names.h:48
+msgid "Odessa"
+msgstr "Odessa"
+
+#: aisleriot/translatable_game_names.h:49
+msgid "Osmosis"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:50
+msgid "Peek"
+msgstr "Piilu"
+
+#: aisleriot/translatable_game_names.h:51
+msgid "Pileon"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:52
+msgid "Plait"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:53
+msgid "Poker"
+msgstr "Pokker"
+
+#: aisleriot/translatable_game_names.h:54
+msgid "Quatorze"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:55
+msgid "Royal east"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:56
+msgid "Scorpion"
+msgstr "Skorpion"
+
+#: aisleriot/translatable_game_names.h:57
+msgid "Scuffle"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:58
+msgid "Seahaven"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:59
+msgid "Sir tommy"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:60
+msgid "Sol"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:61
+msgid "Spiderette"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:62
+msgid "Spider"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:63
+msgid "Spider two suit"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:64
+msgid "Spider one suit"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:65
+msgid "Straight up"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:66
+msgid "Streets and alleys"
+msgstr "Tänavad ja alleed"
+
+#: aisleriot/translatable_game_names.h:67
+msgid "Template"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:68
+msgid "Ten across"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:69
+msgid "Thieves"
+msgstr "Vargad"
+
+#: aisleriot/translatable_game_names.h:70
+msgid "Thirteen"
+msgstr "Kolmteist"
+
+#: aisleriot/translatable_game_names.h:71
+msgid "Thumb and pouch"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:72
+msgid "Treize"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:73
+msgid "Union square"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:74
+msgid "Valentine"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:75
+msgid "Westhaven"
+msgstr "Läänetaevas"
+
+#: aisleriot/translatable_game_names.h:76
+msgid "Whitehead"
+msgstr "Valgepea"
+
+#: aisleriot/translatable_game_names.h:77
+#, fuzzy
+msgid "Will o the wisp"
+msgstr " järgmise kaardi peale: "
+
+#: aisleriot/translatable_game_names.h:78
+msgid "Yield"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:79
+msgid "Yukon"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:80
+msgid "Zebra"
+msgstr "Sebra"
+
+#: aisleriot/union_square.scm.h:4
+msgid "appropriate Foundation pile"
+msgstr "sobiv alusvirn"
+
+#: aisleriot/whitehead.scm.h:2
+msgid "Move a build of cards on to the empty Tableau slot"
+msgstr ""
+
+#: aisleriot/zebra.scm.h:5
+msgid "the appropriate Foundation pile"
+msgstr "sobiv alusvirn"
+
+#: blackjack/data/blackjack.desktop.in.h:1
+#: blackjack/src/blackjack.cpp:231
+#: blackjack/src/menu.cpp:107
+#: blackjack/src/splash.cpp:95
+msgid "Blackjack"
+msgstr "Blackjack"
+
+#: blackjack/data/blackjack.desktop.in.h:2
+msgid "Play the casino card game Blackjack"
+msgstr ""
+
+#: blackjack/data/blackjack.schemas.in.h:1
+msgid "Display probabilities"
+msgstr ""
+
+#: blackjack/data/blackjack.schemas.in.h:2
+msgid "Display the probabilities of each dealer hand outcome and the expected value of your hand."
+msgstr ""
+
+#: blackjack/data/blackjack.schemas.in.h:3
+msgid "The amount of money in your bank"
+msgstr ""
+
+#: blackjack/data/blackjack.schemas.in.h:4
+msgid "The amount of money in your bank."
+msgstr ""
+
+#: blackjack/data/blackjack.schemas.in.h:6
+msgid "The name of the rules file containing the variation of the rules to play."
+msgstr ""
+
+#: blackjack/data/blackjack.schemas.in.h:7
+msgid "The variation of the rules file to use"
+msgstr ""
+
+#: blackjack/data/blackjack.schemas.in.h:9
+msgid "Use a quick deal"
+msgstr ""
+
+#: blackjack/data/blackjack.schemas.in.h:10
+msgid "Use a quick deal with no delay between each card."
+msgstr ""
+
+#: blackjack/src/blackjack.cpp:94
+#, c-format
+msgid "Blackjack: %s (%d)"
+msgstr "Blackjack: %s (%d)"
+
+#: blackjack/src/blackjack.cpp:312
+msgid "Cards left:"
+msgstr "Kaarte järel:"
+
+#: blackjack/src/blackjack.cpp:321
+msgid "Wager:"
+msgstr "Panus:"
+
+#: blackjack/src/blackjack.cpp:334
+msgid "Balance:"
+msgstr ""
+
+#: blackjack/src/blackjack.cpp:349
+msgid "Place your wager or deal a hand"
+msgstr ""
+
+#: blackjack/src/dialog.cpp:51
+msgid "Would you like insurance?"
+msgstr ""
+
+#: blackjack/src/dialog.cpp:89
+msgid "Set your wager and click in the white outline to deal a new hand."
+msgstr ""
+
+#: blackjack/src/dialog.cpp:91
+msgid "Set your wager or click on the cards to deal a new hand."
+msgstr ""
+
+#: blackjack/src/dialog.cpp:205
+msgid "Blackjack Preferences"
+msgstr "Blackjack eelistused"
+
+#: blackjack/src/dialog.cpp:219
+#: gnobots2/properties.c:850
+msgid "Game"
+msgstr "Mäng"
+
+#: blackjack/src/dialog.cpp:226
+msgid "Display hand probabilities"
+msgstr ""
+
+#: blackjack/src/dialog.cpp:236
+msgid "Quick deals (no delay between each card)"
+msgstr "Kiired jagamised (ilma viivituseta iga kaardi järel)"
+
+#: blackjack/src/dialog.cpp:243
+msgid "Reset balance"
+msgstr ""
+
+#: blackjack/src/dialog.cpp:275
+#: gnomine/gnomine.c:297
+msgid "Name"
+msgstr "Nimi"
+
+#: blackjack/src/dialog.cpp:280
+msgid "Decks"
+msgstr ""
+
+#: blackjack/src/dialog.cpp:285
+msgid "Hit Soft 17"
+msgstr ""
+
+#: blackjack/src/dialog.cpp:290
+msgid "Double Any Total"
+msgstr ""
+
+#: blackjack/src/dialog.cpp:295
+msgid "Double 9"
+msgstr ""
+
+#: blackjack/src/dialog.cpp:300
+msgid "Double Soft"
+msgstr ""
+
+#: blackjack/src/dialog.cpp:305
+msgid "Double After Hit"
+msgstr ""
+
+#: blackjack/src/dialog.cpp:310
+msgid "Double After Split"
+msgstr ""
+
+#: blackjack/src/dialog.cpp:315
+msgid "Resplit"
+msgstr ""
+
+#: blackjack/src/dialog.cpp:320
+msgid "Resplit Aces"
+msgstr ""
+
+#: blackjack/src/dialog.cpp:325
+#: blackjack/src/player.cpp:312
+msgid "Surrender"
+msgstr ""
+
+#: blackjack/src/dialog.cpp:330
+msgid "Dealer Speed"
+msgstr ""
+
+#: blackjack/src/events.cpp:547
+msgid "Click to double your wager"
+msgstr ""
+
+#: blackjack/src/events.cpp:552
+#, c-format
+msgid "Double click to increase your wager by %.2f"
+msgstr ""
+
+#: blackjack/src/events.cpp:564
+#, c-format
+msgid "Double click to decrease your wager by %.2f"
+msgstr ""
+
+#: blackjack/src/events.cpp:581
+msgid "Click to deal another card; drag card to split pair"
+msgstr ""
+
+#: blackjack/src/events.cpp:583
+msgid "Click to deal another card"
+msgstr ""
+
+#: blackjack/src/events.cpp:585
+msgid "Click to finish adding cards to your hand"
+msgstr ""
+
+#: blackjack/src/events.cpp:588
+msgid "Click to deal a new hand"
+msgstr ""
+
+#: blackjack/src/game.cpp:382
+msgid "Blackjack can't load the requested file"
+msgstr ""
+
+#: blackjack/src/game.cpp:384
+msgid "Please check your Blackjack installation"
+msgstr "Palun kontrolli oma Blackjack'i paigaldust"
+
+#: blackjack/src/hand.cpp:115
+msgid "The best option is to stand"
+msgstr ""
+
+#: blackjack/src/hand.cpp:117
+msgid "The best option is to hit"
+msgstr ""
+
+#: blackjack/src/hand.cpp:119
+msgid "The best option is to double down"
+msgstr ""
+
+#: blackjack/src/hand.cpp:121
+msgid "The best option is to split"
+msgstr ""
+
+#: blackjack/src/hand.cpp:123
+msgid "The best option is to surrender"
+msgstr ""
+
+#: blackjack/src/menu.cpp:111
+msgid "Blackjack provides a casino-style blackjack card game."
+msgstr ""
+
+#: blackjack/src/menu.cpp:203
+msgid "Deal a new game"
+msgstr "Jagab uue mängu"
+
+#: blackjack/src/menu.cpp:206
+msgid "Start this game over"
+msgstr "Alustab uuesti sama kaardipakiga"
+
+#: blackjack/src/menu.cpp:210
+msgid "Suggest a move"
+msgstr "Soovitab järgmist käiku"
+
+#: blackjack/src/player.cpp:66
+msgid "Computing basic strategy..."
+msgstr ""
+
+#: blackjack/src/player.cpp:187
+#: blackjack/src/player.cpp:442
+msgid "Bust"
+msgstr ""
+
+#: blackjack/src/player.cpp:189
+msgid "Blackjack!"
+msgstr ""
+
+#: blackjack/src/player.cpp:192
+msgid "Soft"
+msgstr ""
+
+#: blackjack/src/player.cpp:198
+msgid "Win"
+msgstr ""
+
+#: blackjack/src/player.cpp:199
+msgid "Push"
+msgstr ""
+
+#: blackjack/src/player.cpp:200
+msgid "Lose"
+msgstr ""
+
+#: blackjack/src/player.cpp:260
+msgid "Player expected values"
+msgstr ""
+
+#: blackjack/src/player.cpp:266
+msgid "Stand"
+msgstr ""
+
+#: blackjack/src/player.cpp:275
+msgid "Hit"
+msgstr ""
+
+#: blackjack/src/player.cpp:286
+msgid "Double"
+msgstr ""
+
+#: blackjack/src/player.cpp:300
+msgid "Split"
+msgstr ""
+
+#: blackjack/src/player.cpp:441
+msgid "Dealer hand probabilities"
+msgstr ""
+
+#: gataxx/appbar.c:39
+#: iagno/gnothello.c:768
+msgid "Light:"
+msgstr "Hele:"
+
+#: gataxx/appbar.c:45
+#: iagno/gnothello.c:758
+msgid "Dark:"
+msgstr "Tume:"
+
+#: gataxx/appbar.c:79
+#: iagno/gnothello.c:287
+#: iagno/othello.c:228
+msgid "Light's move"
+msgstr "Heledate käik"
+
+#: gataxx/appbar.c:79
+#: iagno/gnothello.c:289
+#: iagno/gnothello.c:700
+#: iagno/othello.c:220
+msgid "Dark's move"
+msgstr "Tumedate käik"
+
+#: gataxx/gataxx.c:163
+#: iagno/othello.c:702
+msgid "Light player wins!"
+msgstr "Hele võitis!"
+
+#: gataxx/gataxx.c:165
+#: iagno/othello.c:704
+msgid "Dark player wins!"
+msgstr "Tume võitis!"
+
+#: gataxx/gataxx.c:167
+#: iagno/othello.c:706
+msgid "The game was a draw."
+msgstr "Mäng lõppes viigiga."
+
+#: gataxx/gataxx.c:362
+msgid "Based on code from Iagno by Ian Peters"
+msgstr "Baseerub Ian Peters'i loodud Iagno koodil"
+
+#: gataxx/gataxx.c:379
+#: gataxx/gataxx.desktop.in.h:1
+msgid "Ataxx"
+msgstr "Ataxx"
+
+#: gataxx/gataxx.c:382
+msgid "A disk-flipping game where you attempt to dominate the board."
+msgstr ""
+
+#: gataxx/gataxx.desktop.in.h:2
+msgid "Compete to dominate the board in a Reversi-like game"
+msgstr ""
+
+#: gataxx/gataxx.schemas.in.h:1
+#: gnect/data/gnect.schemas.in.h:2
+msgid "Animate"
+msgstr "Animatsioon"
+
+#. flip tiles button
+#: gataxx/gataxx.schemas.in.h:2
+#: gataxx/properties.c:395
+#: iagno/properties.c:683
+msgid "Flip final results"
+msgstr "Lõpptulemuste võrdlemine"
+
+#: gataxx/gataxx.schemas.in.h:3
+msgid "Level of black player"
+msgstr "Mustadega mängija tase"
+
+#: gataxx/gataxx.schemas.in.h:4
+msgid "Level of white player"
+msgstr "Valgetega mängija tase"
+
+#: gataxx/gataxx.schemas.in.h:5
+msgid "Quick moves"
+msgstr "Kiired käigud"
+
+#: gataxx/gataxx.schemas.in.h:6
+msgid "Tileset"
+msgstr "Nupud:"
+
+#: gataxx/gataxx.schemas.in.h:7
+#, fuzzy
+msgid "Tileset to use."
+msgstr "Nupud:"
+
+#: gataxx/gataxx.schemas.in.h:8
+#, fuzzy
+msgid "Whether or not to flip final results."
+msgstr "Flip final results (mis see on)"
+
+#: gataxx/gataxx.schemas.in.h:9
+#, fuzzy
+msgid "Whether or not to use quick moves."
+msgstr "Kahjuks pole enam võimalik käia."
+
+#: gataxx/gataxx.schemas.in.h:10
+msgid "Zero corresponds to no animations, one is partial animations, two is complete animations."
+msgstr ""
+
+#: gataxx/gataxx.schemas.in.h:11
+#: gnect/data/gnect.schemas.in.h:17
+msgid "Zero is human; one through three correspond to the level of the computer player."
+msgstr ""
+
+#. create window
+#: gataxx/properties.c:298
+msgid "Ataxx Preferences"
+msgstr "Ataxx eelistused"
+
+#. Players tab
+#. FIXME mnemonic doesn't seem to work
+#: gataxx/properties.c:319
+#: iagno/properties.c:505
+msgid "_Players"
+msgstr "_Mängijad"
+
+#: gataxx/properties.c:331
+#, fuzzy
+msgid "Quick Moves"
+msgstr "Kiired käigud"
+
+#: gataxx/properties.c:332
+msgid "Shortens the time a computer waits before doing a move"
+msgstr ""
+
+#. Dark level select
+#: gataxx/properties.c:341
+#: gnect/src/theme.c:55
+#: iagno/properties.c:528
+msgid "Dark"
+msgstr "Tume"
+
+#: gataxx/properties.c:346
+#: gnect/src/prefs.c:345
+#: gtali/yahtzee.c:63
+#: iagno/properties.c:534
+#: iagno/properties.c:581
+msgid "Human"
+msgstr "Inimene"
+
+#: gataxx/properties.c:347
+#: gataxx/properties.c:366
+msgid "Very Easy"
+msgstr "Väga kerge"
+
+#: gataxx/properties.c:348
+#: gataxx/properties.c:367
+#: mahjongg/mahjongg.c:740
+msgid "Easy"
+msgstr "Lihtne"
+
+#: gataxx/properties.c:349
+#: gataxx/properties.c:368
+#: gnomine/gnomine.c:88
+#: gnomine/gnomine.c:737
+msgid "Medium"
+msgstr "Keskmine"
+
+#: gataxx/properties.c:350
+#: gataxx/properties.c:369
+msgid "Hard"
+msgstr "Raske"
+
+#: gataxx/properties.c:351
+#: gataxx/properties.c:370
+msgid "Very Hard"
+msgstr "Väga raske"
+
+#. Light level select
+#: gataxx/properties.c:360
+#: gnect/src/theme.c:55
+#: iagno/properties.c:575
+msgid "Light"
+msgstr "Hele"
+
+#. Appearance tab
+#: gataxx/properties.c:379
+#: iagno/properties.c:625
+msgid "_Appearance"
+msgstr "_Välimus"
+
+#: gataxx/properties.c:382
+#: gnect/src/prefs.c:424
+#: gnobots2/properties.c:888
+msgid "Appearance"
+msgstr "Välimus"
+
+#. animation button
+#: gataxx/properties.c:387
+#: iagno/properties.c:630
+msgid "Animation"
+msgstr "Animatsioon"
+
+#: gataxx/properties.c:391
+msgid "Flip the pieces with some visual effects"
+msgstr ""
+
+#: gataxx/properties.c:399
+msgid "Put all the white pieces at the bottom and all the black pieces on the top of the board when a game is over"
+msgstr ""
+
+#. show grid button
+#: gataxx/properties.c:403
+#: iagno/properties.c:675
+msgid "Show grid"
+msgstr "Ruudustik nähtaval"
+
+#: gataxx/properties.c:407
+msgid "Whether the grid should be shown"
+msgstr ""
+
+#: gataxx/properties.c:414
+#: iagno/properties.c:693
+msgid "Tile set:"
+msgstr "Nupud:"
+
+#: gataxx/properties.c:419
+msgid "The appearance of the pieces"
+msgstr "Nuppude välimus"
+
+#: glines/glines.c:143
+#, c-format
+msgid ""
+"Five or More could not find image file:\n"
+"%s\n"
+"\n"
+"Please check Five or More is installed correctly."
+msgstr ""
+"Mäng \"Viis või rohkem\" ei leidnud pildifaili:\n"
+"%s\n"
+"\n"
+"Palun kontrolli, kas \"Viis või rohkem\" on korrektselt paigaldatud."
+
+#: glines/glines.c:311
+msgid "Match five balls of the same color in a row to score!"
+msgstr "Punktide saamiseks pead järjestikku ritta saama viis samavärvilist palli."
+
+#: glines/glines.c:360
+#: glines/glines.c:964
+#: glines/glines.c:1503
+#: glines/glines.desktop.in.h:1
+msgid "Five or More"
+msgstr "Viis või rohkem"
+
+#: glines/glines.c:389
+msgid "Game Over!"
+msgstr "Mäng on läbi!"
+
+#. Can't move there!
+#: glines/glines.c:560
+msgid "Can't move there!"
+msgstr "Ei saa sinna liikuda!"
+
+#: glines/glines.c:967
+msgid "GNOME port of the once-popular Color Lines game"
+msgstr ""
+
+#: glines/glines.c:1104
+msgid "Five or More Preferences"
+msgstr "Mängu \"Viis või rohkem\" eelistused"
+
+#: glines/glines.c:1116
+msgid "Themes"
+msgstr "Teemad"
+
+#: glines/glines.c:1125
+msgid "Ball image"
+msgstr "Palli pilt"
+
+#: glines/glines.c:1135
+#: glines/glines.schemas.in.h:1
+#: gnobots2/gnobots2.schemas.in.h:1
+msgid "Background color"
+msgstr "Taustavärv"
+
+#: glines/glines.c:1149
+msgid "General"
+msgstr "Üldine"
+
+#: glines/glines.c:1157
+msgid "Use fast moves"
+msgstr "Kiired käigud"
+
+#: glines/glines.c:1527
+msgid "Next Balls:"
+msgstr "Järgmised pallid:"
+
+#: glines/glines.desktop.in.h:2
+msgid "Remove colored balls from the board by forming lines"
+msgstr ""
+
+#: glines/glines.schemas.in.h:2
+#: gnobots2/gnobots2.schemas.in.h:2
+msgid "Background color. The hex specification of the background color."
+msgstr ""
+
+#: glines/glines.schemas.in.h:3
+msgid "Ball style"
+msgstr ""
+
+#: glines/glines.schemas.in.h:4
+msgid "Ball style. The filename of the images to use for the balls."
+msgstr ""
+
+#: glines/glines.schemas.in.h:5
+msgid "Game field"
+msgstr "Mänguväli"
+
+#: glines/glines.schemas.in.h:6
+msgid "Game field from last saved session."
+msgstr ""
+
+#: glines/glines.schemas.in.h:7
+msgid "Game preview"
+msgstr ""
+
+#: glines/glines.schemas.in.h:8
+msgid "Game preview from last saved session."
+msgstr ""
+
+#: glines/glines.schemas.in.h:9
+msgid "Game score"
+msgstr "Mängu tulemus"
+
+#: glines/glines.schemas.in.h:10
+msgid "Game score from last saved session."
+msgstr ""
+
+#: glines/glines.schemas.in.h:13
+#, fuzzy
+msgid "Time between moves"
+msgstr "Viivitus visete vahel"
+
+#: glines/glines.schemas.in.h:14
+msgid "Time between moves in milliseconds."
+msgstr ""
+
+#: gnect/data/gnect.desktop.in.h:1
+msgid "Compete to make lines of the same color"
+msgstr ""
+
+#: gnect/data/gnect.desktop.in.h:2
+#: gnect/src/main.c:1203
+msgid "Four-in-a-row"
+msgstr "Neli-tükki-reas"
+
+#: gnect/data/gnect.schemas.in.h:1
+msgid "A number specifying the preferred theme."
+msgstr ""
+
+#: gnect/data/gnect.schemas.in.h:3
+msgid "Drop marble"
+msgstr "Kukuta kivi"
+
+#: gnect/data/gnect.schemas.in.h:4
+msgid "Key press to drop a marble."
+msgstr ""
+
+#: gnect/data/gnect.schemas.in.h:5
+#: gnometris/gnometris.schemas.in.h:6
+msgid "Key press to move left."
+msgstr ""
+
+#: gnect/data/gnect.schemas.in.h:6
+#: gnometris/gnometris.schemas.in.h:7
+msgid "Key press to move right."
+msgstr ""
+
+#: gnect/data/gnect.schemas.in.h:7
+msgid "Level of Player One"
+msgstr "Esimese mängija tase"
+
+#: gnect/data/gnect.schemas.in.h:8
+msgid "Level of Player Two"
+msgstr "Teise mängija tase"
+
+#: gnect/data/gnect.schemas.in.h:9
+#: gnibbles/gnibbles.schemas.in.h:18
+#: gnometris/gnometris.schemas.in.h:13
+msgid "Move left"
+msgstr "Liiguta vasakule"
+
+#: gnect/data/gnect.schemas.in.h:10
+#: gnibbles/gnibbles.schemas.in.h:19
+#: gnometris/gnometris.schemas.in.h:14
+msgid "Move right"
+msgstr "Liiguta paremale"
+
+#: gnect/data/gnect.schemas.in.h:11
+msgid "Show tool bar"
+msgstr "Näitab tööriistariba"
+
+#: gnect/data/gnect.schemas.in.h:12
+#: gnome-stones/preferences.c:854
+msgid "Sound"
+msgstr "Hääl"
+
+#: gnect/data/gnect.schemas.in.h:13
+msgid "Theme ID"
+msgstr "Teema ID"
+
+#: gnect/data/gnect.schemas.in.h:14
+msgid "Whether or not to play event sounds."
+msgstr ""
+
+#: gnect/data/gnect.schemas.in.h:15
+msgid "Whether or not to show the tool bar."
+msgstr "Näitab või peidab tööriistariba"
+
+#: gnect/data/gnect.schemas.in.h:16
+msgid "Whether or not to use animation."
+msgstr ""
+
+#: gnect/data/gnect.soundlist.in.h:1
+msgid "A counter drops"
+msgstr ""
+
+#: gnect/data/gnect.soundlist.in.h:2
+msgid "Drawn game!"
+msgstr ""
+
+#: gnect/data/gnect.soundlist.in.h:3
+msgid "Gnect"
+msgstr "Gravitrips"
+
+#: gnect/data/gnect.soundlist.in.h:4
+#: gnect/src/main.c:541
+msgid "I win!"
+msgstr "Mina võitsin!"
+
+#: gnect/data/gnect.soundlist.in.h:5
+msgid "Player wins!"
+msgstr "Mängija võitis!"
+
+#: gnect/data/gnect.soundlist.in.h:6
+msgid "Sorry, full column"
+msgstr "Tulp on täis"
+
+#: gnect/data/gnect.soundlist.in.h:7
+#: gnect/src/main.c:537
+msgid "You win!"
+msgstr "Sina võitsid!"
+
+#: gnect/src/gfx.c:191
+#, c-format
+msgid ""
+"Unable to load image:\n"
+"%s"
+msgstr ""
+
+#: gnect/src/main.c:529
+msgid "It's a draw!"
+msgstr " Viik!"
+
+#: gnect/src/main.c:538
+msgid "Your move..."
+msgstr " Sinu käik..."
+
+#: gnect/src/main.c:542
+#: gnect/src/main.c:635
+msgid "Thinking..."
+msgstr " Mõtlen..."
+
+#: gnect/src/main.c:550
+#, c-format
+msgid "%s wins!"
+msgstr " %s võitis!"
+
+#: gnect/src/main.c:551
+#, c-format
+msgid "%s..."
+msgstr ""
+
+#: gnect/src/main.c:652
+#, c-format
+msgid "Hint: Column %d"
+msgstr " Vihje: %d tulp"
+
+#: gnect/src/main.c:680
+#: gnect/src/main.c:685
+msgid "You"
+msgstr "Sina"
+
+#: gnect/src/main.c:681
+#: gnect/src/main.c:684
+msgid "Me"
+msgstr "Mina"
+
+#: gnect/src/main.c:731
+msgid "Scores"
+msgstr "Tulemused"
+
+#: gnect/src/main.c:778
+msgid "Drawn"
+msgstr "Viik"
+
+#: gnect/src/main.c:824
+msgid "\"Four in a row\" for GNOME, with a computer player driven by Giuliano Bertoletti's Velena Engine."
+msgstr "\"Neli-tükki-reas\" GNOME versioon. Arvutimängijat juhib Giuliano Bertoletti poolt loodud mootor Velena Engine."
+
+#: gnect/src/main.c:1101
+#: gnect/src/main.c:1135
+msgid "Select \"New game\" from the \"Game\" menu to begin."
+msgstr "Alustamiseks vali \"Mäng\" menüüst \"Uus mäng\""
+
+#: gnect/src/main.c:1164
+msgid "Show or hide the tool bar"
+msgstr "Näitab või peidab tööriistariba"
+
+#: gnect/src/main.c:1166
+msgid "Enable _sound"
+msgstr "Luba _heli"
+
+#: gnect/src/main.c:1167
+msgid "Enable or disable sound"
+msgstr "Lubab või keelab heli"
+
+#: gnect/src/main.c:1187
+#: mahjongg/mahjongg.c:860
+msgid "New game"
+msgstr "Uus mäng"
+
+#: gnect/src/main.c:1262
+msgid "Welcome to Gnect!"
+msgstr "Tere tulemast Gravitrips'u!"
+
+#: gnect/src/prefs.c:158
+#, c-format
+msgid ""
+"Player One:\n"
+"%s"
+msgstr ""
+"Esimene mängija:\n"
+"%s"
+
+#: gnect/src/prefs.c:162
+#, c-format
+msgid ""
+"Player Two:\n"
+"%s"
+msgstr ""
+"Teine mängija:\n"
+"%s"
+
+#: gnect/src/prefs.c:347
+#: iagno/properties.c:544
+#: iagno/properties.c:591
+msgid "Level one"
+msgstr "Esimene tase"
+
+#: gnect/src/prefs.c:349
+#: iagno/properties.c:554
+#: iagno/properties.c:601
+msgid "Level two"
+msgstr "Teine tase"
+
+#: gnect/src/prefs.c:351
+#: iagno/properties.c:564
+#: iagno/properties.c:612
+msgid "Level three"
+msgstr "Kolmas tase"
+
+#: gnect/src/prefs.c:375
+msgid "Four-in-a-row Preferences"
+msgstr "Neli-tükki-reas eelistused"
+
+#: gnect/src/prefs.c:392
+#: gnibbles/preferences.c:213
+#: gnome-stones/preferences.c:744
+#: gnometris/tetris.cpp:768
+msgid "_Game"
+msgstr "_Mäng"
+
+#: gnect/src/prefs.c:433
+msgid "_Theme:"
+msgstr "_Teema:"
+
+#: gnect/src/prefs.c:447
+msgid "Enable _animation"
+msgstr "_Animatsioon lubatud"
+
+#: gnect/src/prefs.c:454
+msgid "Controls"
+msgstr "Juhtimine"
+
+#: gnect/src/prefs.c:457
+#: gnibbles/preferences.c:376
+#: gnometris/tetris.cpp:899
+msgid "Keyboard controls"
+msgstr "Klaviatuuriga juhtimine"
+
+#: gnect/src/theme.c:42
+msgid "Classic"
+msgstr "Klassikaline"
+
+#: gnect/src/theme.c:47
+#: gnect/src/theme.c:63
+#: gnect/src/theme.c:71
+#: gnect/src/theme.c:79
+#: gnibbles/preferences.c:413
+msgid "Red"
+msgstr "Punane"
+
+#: gnect/src/theme.c:47
+#: gnect/src/theme.c:79
+#: gnibbles/preferences.c:416
+msgid "Yellow"
+msgstr "Kollane"
+
+#: gnect/src/theme.c:50
+msgid "High Contrast"
+msgstr "Tugev kontrast"
+
+#: gnect/src/theme.c:58
+msgid "Marbles"
+msgstr "Marmor"
+
+#: gnect/src/theme.c:63
+#: gnect/src/theme.c:71
+#: gnect/src/theme.c:87
+#: gnibbles/preferences.c:415
+msgid "Blue"
+msgstr "Sinine"
+
+#: gnect/src/theme.c:66
+msgid "More Marbles"
+msgstr "Rohkem marmorit"
+
+#: gnect/src/theme.c:74
+msgid "Nightfall"
+msgstr "Videvik"
+
+#: gnect/src/theme.c:82
+msgid "Blocks"
+msgstr "Blokid"
+
+#: gnect/src/theme.c:87
+msgid "Orange"
+msgstr "Oranž"
+
+#: gnibbles/gnibbles.c:83
+#, c-format
+msgid ""
+"Gnibbles couldn't find pixmap file:\n"
+"%s\n"
+"\n"
+"Please check your Gnibbles installation"
+msgstr ""
+"Gnibbles ei leidnud pildifaili:\n"
+"%s\n"
+"\n"
+"Palun kontrolli oma Gnibblesi installi"
+
+#: gnibbles/gnibbles.c:232
+#, c-format
+msgid ""
+"Gnibbles couldn't load level file:\n"
+"%s\n"
+"\n"
+"Please check your Gnibbles installation"
+msgstr ""
+
+#: gnibbles/gnibbles.desktop.in.h:1
+msgid "Guide a worm around a maze"
+msgstr ""
+
+#: gnibbles/gnibbles.desktop.in.h:2
+#, fuzzy
+msgid "Nibbles"
+msgstr "Gnibbles"
+
+#: gnibbles/gnibbles.schemas.in.h:1
+msgid "Color to use for worm"
+msgstr ""
+
+#: gnibbles/gnibbles.schemas.in.h:2
+msgid "Color to use for worm."
+msgstr ""
+
+#: gnibbles/gnibbles.schemas.in.h:3
+#: gnibbles/preferences.c:291
+msgid "Enable fake bonuses"
+msgstr "Võltspreemiate lubamine"
+
+#: gnibbles/gnibbles.schemas.in.h:4
+msgid "Enable fake bonuses."
+msgstr "Võltspreemiate lubamine."
+
+#: gnibbles/gnibbles.schemas.in.h:5
+#: gnibbles/preferences.c:302
+#: gnobots2/properties.c:827
+#: gnometris/tetris.cpp:830
+msgid "Enable sounds"
+msgstr "Heli lubatud"
+
+#: gnibbles/gnibbles.schemas.in.h:6
+msgid "Enable sounds."
+msgstr "Luba heli."
+
+#: gnibbles/gnibbles.schemas.in.h:7
+msgid "Game level to start on"
+msgstr ""
+
+#: gnibbles/gnibbles.schemas.in.h:8
+msgid "Game level to start on."
+msgstr ""
+
+#: gnibbles/gnibbles.schemas.in.h:9
+msgid "Game speed"
+msgstr "Mängu kiirus"
+
+#: gnibbles/gnibbles.schemas.in.h:10
+msgid "Game speed (1=fast, 4=slow)."
+msgstr "Mängu kiirus (1=kiire, 4=aeglane)."
+
+#: gnibbles/gnibbles.schemas.in.h:11
+msgid "Height of the GNibbles window"
+msgstr ""
+
+#: gnibbles/gnibbles.schemas.in.h:12
+msgid "Height of the GNibbles window, used to restore the window size between sessions."
+msgstr ""
+
+#: gnibbles/gnibbles.schemas.in.h:13
+msgid "Key to use for motion down."
+msgstr ""
+
+#: gnibbles/gnibbles.schemas.in.h:14
+msgid "Key to use for motion left."
+msgstr ""
+
+#: gnibbles/gnibbles.schemas.in.h:15
+msgid "Key to use for motion right."
+msgstr ""
+
+#: gnibbles/gnibbles.schemas.in.h:16
+msgid "Key to use for motion up."
+msgstr ""
+
+#: gnibbles/gnibbles.schemas.in.h:17
+#: gnometris/gnometris.schemas.in.h:12
+msgid "Move down"
+msgstr "Liiguta alla"
+
+#: gnibbles/gnibbles.schemas.in.h:20
+msgid "Move up"
+msgstr "Liiguta üles"
+
+#: gnibbles/gnibbles.schemas.in.h:21
+msgid "Number of players"
+msgstr "Mängijate arv"
+
+#: gnibbles/gnibbles.schemas.in.h:22
+msgid "Number of players."
+msgstr "Mängijate arv."
+
+#: gnibbles/gnibbles.schemas.in.h:23
+#: gnibbles/preferences.c:280
+msgid "Play levels in random order"
+msgstr "Tasemed juhuslikus järjekorras"
+
+#: gnibbles/gnibbles.schemas.in.h:24
+msgid "Play levels in random order."
+msgstr "Tasemed juhuslikus järjekorras"
+
+#: gnibbles/gnibbles.schemas.in.h:25
+msgid "Size of game tiles"
+msgstr "Mänguklotside suurus"
+
+#: gnibbles/gnibbles.schemas.in.h:26
+msgid "Size of game tiles."
+msgstr "Mänguklotside suurus."
+
+#: gnibbles/gnibbles.schemas.in.h:27
+#: gnibbles/preferences.c:402
+msgid "Use relative movement"
+msgstr "Suhteline liikumine"
+
+#: gnibbles/gnibbles.schemas.in.h:28
+msgid "Use relative movement (ie. left or right only)."
+msgstr ""
+
+#: gnibbles/gnibbles.schemas.in.h:29
+msgid "Width of the GNibbles window"
+msgstr "GNibbles akna laius"
+
+#: gnibbles/gnibbles.schemas.in.h:30
+msgid "Width of the GNibbles window, used to restore the window size between sessions."
+msgstr ""
+
+#: gnibbles/gnibbles.soundlist.in.h:1
+msgid "Bonus"
+msgstr "Preemia"
+
+#: gnibbles/gnibbles.soundlist.in.h:2
+msgid "Bonus Appears"
+msgstr ""
+
+#: gnibbles/gnibbles.soundlist.in.h:3
+msgid "Eat Bonus"
+msgstr ""
+
+#: gnibbles/gnibbles.soundlist.in.h:4
+msgid "Extra Life"
+msgstr "Uus elu"
+
+#: gnibbles/gnibbles.soundlist.in.h:5
+#: gnometris/tetris.cpp:280
+msgid "Game Over"
+msgstr "Mäng on läbi"
+
+#: gnibbles/gnibbles.soundlist.in.h:6
+#: gnibbles/main.c:202
+msgid "Gnibbles"
+msgstr "Gnibbles"
+
+#: gnibbles/gnibbles.soundlist.in.h:7
+msgid "Worm Death"
+msgstr "Ussi surm"
+
+#: gnibbles/gnibbles.soundlist.in.h:8
+msgid "Worm Reverse"
+msgstr ""
+
+#: gnibbles/gnibbles.soundlist.in.h:9
+msgid "Worm Teleport"
+msgstr "Ussi teleport"
+
+#: gnibbles/main.c:205
+msgid "A worm game for GNOME."
+msgstr ""
+
+#: gnibbles/preferences.c:204
+msgid "Gnibbles Preferences"
+msgstr "Gnibbles eelistused"
+
+#: gnibbles/preferences.c:221
+msgid "Speed"
+msgstr "Kiirus"
+
+#: gnibbles/preferences.c:231
+msgid "Nibbles newbie"
+msgstr "Algaja ussimängija"
+
+#: gnibbles/preferences.c:241
+msgid "My second day"
+msgstr "Minu teine päev"
+
+#: gnibbles/preferences.c:251
+msgid "Not too shabby"
+msgstr "Mitte liiga tormakas"
+
+#: gnibbles/preferences.c:262
+msgid "Finger-twitching good"
+msgstr "Sõrmeväänamine"
+
+#. Options
+#: gnibbles/preferences.c:273
+#: gnibbles/preferences.c:395
+#: gnobots2/properties.c:799
+#: iagno/properties.c:664
+msgid "Options"
+msgstr "Valikud"
+
+#: gnibbles/preferences.c:315
+msgid "Starting level:"
+msgstr "Algustase: "
+
+#: gnibbles/preferences.c:342
+#: gtali/setup.c:266
+msgid "Number of players:"
+msgstr "Mängijate arv:"
+
+#: gnibbles/preferences.c:367
+msgid "Worm"
+msgstr "Uss"
+
+#: gnibbles/preferences.c:408
+msgid "Worm color:"
+msgstr "Ussi värv:"
+
+#: gnibbles/preferences.c:414
+msgid "Green"
+msgstr "Roheline"
+
+#: gnibbles/preferences.c:417
+msgid "Cyan"
+msgstr "Sinakasroheline"
+
+#: gnibbles/preferences.c:418
+msgid "Purple"
+msgstr "Sirelikarva"
+
+#: gnibbles/preferences.c:419
+msgid "Gray"
+msgstr "Hall"
+
+#: gnibbles/scoreboard.c:45
+#, c-format
+msgid "Worm %d:"
+msgstr "Uss %d:"
+
+#: gnobots2/game.c:143
+#, c-format
+msgid "'%s' with super-safe moves"
+msgstr "'%s' eriti ohutute käikudega"
+
+#: gnobots2/game.c:146
+#, c-format
+msgid "'%s' with safe moves"
+msgstr "'%s' ohutute käikudega"
+
+#: gnobots2/game.c:322
+#: gnobots2/game.c:337
+msgid ""
+"Congratulations, You Have Defeated the Robots!! \n"
+"But Can You do it Again?"
+msgstr ""
+"Suurimad õnnitlused, Te tegite robotitele ära!!\n"
+"Kuid suudate te seda korrata?"
+
+#: gnobots2/game.c:1158
+msgid "There are no teleport locations left!!"
+msgstr "Ei ole enam kohti, kuhu teleportida!!"
+
+#: gnobots2/game.c:1227
+msgid "There are no safe locations to teleport to!!"
+msgstr "Ei ole enam ohutuid kohti, kuhu teleportida!!"
+
+#: gnobots2/gnobots.c:61
+#: same-gnome/same-gnome.c:887
+msgid "Set game scenario"
+msgstr "Muudab mängulauda"
+
+#: gnobots2/gnobots.c:63
+msgid "Set game configuration"
+msgstr "Muuda mängu sätteid"
+
+#: gnobots2/gnobots.c:64
+#: gnomine/gnomine.c:926
+#: gnomine/gnomine.c:930
+msgid "X"
+msgstr "X"
+
+#: gnobots2/gnobots.c:65
+#: gnomine/gnomine.c:927
+#: gnomine/gnomine.c:931
+msgid "Y"
+msgstr "Y"
+
+#: gnobots2/gnobots.c:200
+#: gnobots2/menu.c:243
+msgid "GNOME Robots"
+msgstr "GNOME Robotid"
+
+#: gnobots2/gnobots.c:235
+msgid "No game data could be found."
+msgstr ""
+
+#: gnobots2/gnobots.c:236
+msgid "The program GNOME Robots was unable to find any valid game configuration files. Please check that the program is installed correctly."
+msgstr ""
+
+#. ********************************************************************
+#: gnobots2/gnobots2.desktop.in.h:1
+msgid "Avoid the robots and make them crash into each other"
+msgstr ""
+
+#: gnobots2/gnobots2.desktop.in.h:2
+msgid "Robots"
+msgstr "Robotid"
+
+#: gnobots2/gnobots2.schemas.in.h:3
+msgid "Enable game sounds"
+msgstr "Mänguheli lubamine"
+
+#: gnobots2/gnobots2.schemas.in.h:4
+msgid "Enable game sounds. Play sounds for various events throughout the game."
+msgstr ""
+
+#: gnobots2/gnobots2.schemas.in.h:5
+#: gnobots2/properties.c:836
+msgid "Enable splats"
+msgstr ""
+
+#: gnobots2/gnobots2.schemas.in.h:6
+msgid "Enable splats. Play a sound and show a \"Splat!\" on the screen."
+msgstr ""
+
+#: gnobots2/gnobots2.schemas.in.h:7
+msgid "Game type"
+msgstr "Mängu tüüp"
+
+#: gnobots2/gnobots2.schemas.in.h:8
+msgid "Game type. The name of the game variation to use."
+msgstr ""
+
+#: gnobots2/gnobots2.schemas.in.h:9
+msgid "Key to hold"
+msgstr ""
+
+#: gnobots2/gnobots2.schemas.in.h:10
+msgid "Key to move E"
+msgstr "Ida suunas liigutamise klahv (E)"
+
+#: gnobots2/gnobots2.schemas.in.h:11
+msgid "Key to move N"
+msgstr "Põhja suunas liigutamise klahv (N)"
+
+#: gnobots2/gnobots2.schemas.in.h:12
+msgid "Key to move NE"
+msgstr "Kirde suunas liigutamise klahv (NE)"
+
+#: gnobots2/gnobots2.schemas.in.h:13
+msgid "Key to move NW"
+msgstr "Loode suunas liigutamise klahv (NW)"
+
+#: gnobots2/gnobots2.schemas.in.h:14
+msgid "Key to move S"
+msgstr "Lõuna suunas liigutamise klahv (S)"
+
+#: gnobots2/gnobots2.schemas.in.h:15
+msgid "Key to move SE"
+msgstr "Kagu suunas liigutamise klahv (SE)"
+
+#: gnobots2/gnobots2.schemas.in.h:16
+msgid "Key to move SW"
+msgstr "Edela suunas liigutamise klahv (SW)"
+
+#: gnobots2/gnobots2.schemas.in.h:17
+msgid "Key to move W"
+msgstr "Lääne suunas liigutamise klahv (W)"
+
+#: gnobots2/gnobots2.schemas.in.h:18
+msgid "Key to teleport"
+msgstr "Teleporteerumise klahv"
+
+#: gnobots2/gnobots2.schemas.in.h:19
+msgid "Key to teleport randomly"
+msgstr "Juhusliku teleporteerumise klahv"
+
+#: gnobots2/gnobots2.schemas.in.h:20
+msgid "Key to wait"
+msgstr "Ootamise klahv"
+
+#: gnobots2/gnobots2.schemas.in.h:21
+#, fuzzy
+msgid "Robot image theme"
+msgstr ""
+
+#: gnobots2/gnobots2.schemas.in.h:22
+msgid "Robot image theme. The theme of the images to use for the robots."
+msgstr ""
+
+#: gnobots2/gnobots2.schemas.in.h:23
+msgid "The name of the key used to hold still. The name is a standard X key name."
+msgstr ""
+
+#: gnobots2/gnobots2.schemas.in.h:24
+msgid "The name of the key used to move east. The name is a standard X key name."
+msgstr ""
+
+#: gnobots2/gnobots2.schemas.in.h:25
+msgid "The name of the key used to move north-east. The name is a standard X key name."
+msgstr ""
+
+#: gnobots2/gnobots2.schemas.in.h:26
+msgid "The name of the key used to move north-west. The name is a standard X key name."
+msgstr ""
+
+#: gnobots2/gnobots2.schemas.in.h:27
+msgid "The name of the key used to move north. The name is a standard X key name."
+msgstr ""
+
+#: gnobots2/gnobots2.schemas.in.h:28
+msgid "The name of the key used to move south-east. The name is a standard X key name."
+msgstr ""
+
+#: gnobots2/gnobots2.schemas.in.h:29
+msgid "The name of the key used to move south-west. The name is a standard X key name."
+msgstr ""
+
+#: gnobots2/gnobots2.schemas.in.h:30
+msgid "The name of the key used to move south. The name is a standard X key name."
+msgstr ""
+
+#: gnobots2/gnobots2.schemas.in.h:31
+msgid "The name of the key used to move west. The name is a standard X key name."
+msgstr ""
+
+#: gnobots2/gnobots2.schemas.in.h:32
+msgid "The name of the key used to teleport randomly. The name is a standard X key name."
+msgstr ""
+
+#: gnobots2/gnobots2.schemas.in.h:33
+msgid "The name of the key used to teleport safely (if possible). The name is a standard X key name."
+msgstr ""
+
+#: gnobots2/gnobots2.schemas.in.h:34
+msgid "The name of the key used to wait. The name is a standard X key name."
+msgstr ""
+
+#: gnobots2/gnobots2.schemas.in.h:35
+#: gnobots2/properties.c:809
+msgid "Use safe moves"
+msgstr "Ohutute käikude kasutamine"
+
+#: gnobots2/gnobots2.schemas.in.h:36
+msgid "Use safe moves. The safe moves option will help you to avoid being killed due to a mistake. If you try to make a move that would lead to your death when there is a safe move available you will not be allowed to proceed."
+msgstr ""
+
+#: gnobots2/gnobots2.schemas.in.h:37
+#: gnobots2/properties.c:818
+msgid "Use super safe moves"
+msgstr "Eriti ohutute käikude kasutamine"
+
+#: gnobots2/gnobots2.schemas.in.h:38
+msgid "Use super safe moves. The player is alerted when there is no safe move and the only option is to teleport out."
+msgstr ""
+
+#: gnobots2/gnobots2.soundlist.in.h:1
+msgid "Bad Move"
+msgstr "Halb käik"
+
+#: gnobots2/gnobots2.soundlist.in.h:2
+msgid "GNOME Robots II"
+msgstr "GNOME Robotid II"
+
+#: gnobots2/gnobots2.soundlist.in.h:3
+msgid "Level Complete"
+msgstr "Tase lõpetatud"
+
+#: gnobots2/gnobots2.soundlist.in.h:4
+msgid "Player Dead"
+msgstr "Mängija on surnud"
+
+#: gnobots2/gnobots2.soundlist.in.h:5
+msgid "Player Teleport"
+msgstr "Mängija teleport"
+
+#: gnobots2/gnobots2.soundlist.in.h:6
+#, fuzzy
+msgid "Robot has been Splatted!"
+msgstr "Purustatud roboti punktid"
+
+#: gnobots2/gnobots2.soundlist.in.h:7
+msgid "Victory!!"
+msgstr "Võit!!"
+
+#: gnobots2/graphics.c:104
+#: gnotski/gnotski.c:806
+#: iagno/gnothello.c:538
+#, c-format
+msgid "Could not find '%s' pixmap file\n"
+msgstr "Pixmap faili '%s' ei leita\n"
+
+#. FIXME: Someday these should be part of a gnome-games icon theme.
+#: gnobots2/menu.c:65
+#: gnobots2/menu.c:112
+msgid "Teleport"
+msgstr "Teleport"
+
+#: gnobots2/menu.c:65
+#: gnobots2/menu.c:112
+msgid "Teleport, safely if possible"
+msgstr "Teleporteerumine, kui võimalik, siis ohutult"
+
+#: gnobots2/menu.c:66
+#: gnobots2/menu.c:116
+msgid "Random"
+msgstr "Juhuslik"
+
+#: gnobots2/menu.c:66
+#: gnobots2/menu.c:116
+msgid "Teleport randomly"
+msgstr "Juhuslik teleport"
+
+#: gnobots2/menu.c:67
+#: gnobots2/menu.c:120
+msgid "Wait"
+msgstr "Oota"
+
+#: gnobots2/menu.c:67
+#: gnobots2/menu.c:120
+msgid "Wait for the robots"
+msgstr "Robotite ootamine"
+
+#: gnobots2/menu.c:98
+#: gnotravex/gnotravex.c:229
+msgid "_Move"
+msgstr "Käik"
+
+#: gnobots2/menu.c:245
+msgid "GNOME Robots Game"
+msgstr "GNOME Robotid"
+
+#: gnobots2/properties.c:225
+msgid "Initial Number of Type 1 Robots"
+msgstr "Algne esimest tüüpi robotite arv"
+
+#: gnobots2/properties.c:227
+msgid "Initial Number of Robots"
+msgstr "Algne robotite arv"
+
+#: gnobots2/properties.c:241
+msgid "Initial Number of Type 2 Robots"
+msgstr "Algne teist tüüpi robotite arv"
+
+#: gnobots2/properties.c:254
+msgid "Increasing Number of Type 1 Robots per Level"
+msgstr "Igal tasemel suureneb esimest tüüpi robotite arv"
+
+#: gnobots2/properties.c:256
+msgid "Increasing Number of Robots per Level"
+msgstr "Igal tasemel suureneb robotite arv"
+
+#: gnobots2/properties.c:269
+msgid "Increasing Number of Type 2 Robots per Level"
+msgstr "Igal tasemel suureneb teist tüüpi robotite arv"
+
+#: gnobots2/properties.c:282
+msgid "Maximum Number of Type 1 Robots"
+msgstr "Suurim esimest tüüpi robotite arv"
+
+#: gnobots2/properties.c:284
+msgid "Maximum Number of Robots"
+msgstr "Suurim robotite arv"
+
+#: gnobots2/properties.c:287
+#: gnobots2/properties.c:303
+#, c-format
+msgid "Fill Screen"
+msgstr "Täida ekraan"
+
+#: gnobots2/properties.c:301
+msgid "Maximum Number of Type 2 Robots"
+msgstr "Suurim teist tüüpi robotite arv"
+
+#: gnobots2/properties.c:318
+msgid "Type 1 Robot Score"
+msgstr "Esimest tüüpi roboti punktid"
+
+#: gnobots2/properties.c:320
+msgid "Robot Score"
+msgstr "Roboti punktid"
+
+#: gnobots2/properties.c:333
+msgid "Type 2 Robot Score"
+msgstr "Teist tüüpi roboti punktid"
+
+#: gnobots2/properties.c:346
+msgid "Type 1 Robot Score When Waiting"
+msgstr "Esimest tüüpi roboti punktid oodates"
+
+#: gnobots2/properties.c:348
+msgid "Robot Score When Waiting"
+msgstr "Roboti punktid oodates"
+
+#: gnobots2/properties.c:361
+msgid "Type 2 Robot Score When Waiting"
+msgstr "Tesit tüüpi roboti punktid oodates"
+
+#: gnobots2/properties.c:374
+msgid "Type 1 Robot Score When Splatted"
+msgstr "Purustatud esimest tüüpi roboti punktid"
+
+#: gnobots2/properties.c:376
+msgid "Robot Score When Splatted"
+msgstr "Purustatud roboti punktid"
+
+#: gnobots2/properties.c:389
+msgid "Type 2 Robot Score When Splatted"
+msgstr "Purustatud teist tüüpi roboti punktid"
+
+#: gnobots2/properties.c:401
+msgid "Initial Number of Safe Teleports"
+msgstr "Ohutute teleportide arv alguses"
+
+#: gnobots2/properties.c:412
+msgid "Number of Free Safe Teleports per Level"
+msgstr "Vabade ohutute teleportide arv taseme kohta"
+
+#: gnobots2/properties.c:423
+msgid "Kills Required While Waiting to Get A Safe Teleport"
+msgstr "Mõrvade arv, mis annab ohutu telepordi"
+
+#: gnobots2/properties.c:434
+msgid "Score Required To Get A Safe Teleport"
+msgstr "Punktide arv, mis annab ohutu telepordi"
+
+#: gnobots2/properties.c:445
+msgid "Maximum Number of Safe Teleports"
+msgstr "Ohutute teleportide maksimaalne arv"
+
+#: gnobots2/properties.c:456
+msgid "Moveable Junkheaps"
+msgstr "Liigutatav träni"
+
+#: gnobots2/properties.c:458
+msgid "Yes"
+msgstr "Jah"
+
+#: gnobots2/properties.c:460
+msgid "No"
+msgstr "Ei"
+
+#: gnobots2/properties.c:621
+msgid "classic robots"
+msgstr "klassikalised robotid"
+
+#: gnobots2/properties.c:622
+msgid "robots2"
+msgstr "robotid 2"
+
+#: gnobots2/properties.c:623
+msgid "robots2 easy"
+msgstr "lihtne robotid 2"
+
+#: gnobots2/properties.c:624
+msgid "robots with safe teleport"
+msgstr "robotid ohutute teleportidega"
+
+#: gnobots2/properties.c:625
+msgid "nightmare"
+msgstr "luupainaja"
+
+#: gnobots2/properties.c:654
+msgid "robots"
+msgstr "robotid"
+
+#: gnobots2/properties.c:655
+msgid "cows"
+msgstr "lehmad"
+
+#: gnobots2/properties.c:656
+msgid "eggs"
+msgstr "munad"
+
+#: gnobots2/properties.c:657
+msgid "gnomes"
+msgstr "päkapikud"
+
+#: gnobots2/properties.c:658
+msgid "mice"
+msgstr "hiired"
+
+#: gnobots2/properties.c:659
+msgid "windows"
+msgstr "windows (tm)"
+
+#: gnobots2/properties.c:719
+msgid "GNOME Robots Preferences"
+msgstr "Mängu \"GNOME Robotid\" eelistused"
+
+#: gnobots2/properties.c:736
+msgid "Game Type"
+msgstr "Mängu tüüp"
+
+#: gnobots2/properties.c:761
+msgid "Property"
+msgstr "Parameeter"
+
+#: gnobots2/properties.c:768
+msgid "Value"
+msgstr "Väärtus"
+
+#: gnobots2/properties.c:815
+msgid "Prevent some dangerous moves"
+msgstr ""
+
+#: gnobots2/properties.c:816
+msgid "Prevent accidental moves that result in getting killed."
+msgstr ""
+
+#: gnobots2/properties.c:824
+msgid "Prevent all dangerous moves"
+msgstr ""
+
+#: gnobots2/properties.c:825
+msgid "Prevents all moves that result in getting killed."
+msgstr ""
+
+#: gnobots2/properties.c:833
+msgid "Play sounds for major events"
+msgstr ""
+
+#: gnobots2/properties.c:834
+msgid "Play sounds for events like winning a level and dying."
+msgstr ""
+
+#: gnobots2/properties.c:842
+msgid "Play a sound when two robots collide"
+msgstr ""
+
+#: gnobots2/properties.c:843
+msgid "Play the most common, and potentially the most annoying, sound."
+msgstr ""
+
+#: gnobots2/properties.c:846
+msgid "You Cannot Change the Game Type When Playing"
+msgstr "Mängu ajal ei saa selle tüüpi muuta"
+
+#: gnobots2/properties.c:858
+msgid "Graphics Theme"
+msgstr "Graafiline teema"
+
+#: gnobots2/properties.c:867
+msgid "Image theme:"
+msgstr "Pildi teema:"
+
+#: gnobots2/properties.c:877
+msgid "Background color:"
+msgstr "Taustavärv:"
+
+#: gnobots2/properties.c:895
+msgid "Keyboard Controls"
+msgstr "Klaviatuuriga juhtimine"
+
+#: gnobots2/properties.c:921
+msgid "Use the Keypad"
+msgstr ""
+
+#: gnobots2/properties.c:926
+msgid "Use Left Hand Keys"
+msgstr "Kasuta vasaku käe klahve"
+
+#: gnobots2/properties.c:931
+msgid "Use Original Robots Keys"
+msgstr "Kasuta algupäraseid robotiklahve"
+
+#: gnobots2/properties.c:936
+msgid "Keyboard"
+msgstr "Klaviatuur"
+
+#: gnobots2/statusbar.c:75
+msgid "Safe Teleports:"
+msgstr "Ohutuid teleporte:"
+
+#: gnobots2/statusbar.c:85
+#: gnometris/scoreframe.cpp:79
+msgid "Level:"
+msgstr "Tase:"
+
+#: gnobots2/statusbar.c:95
+msgid "Remaining:"
+msgstr "Jäänud:"
+
+#. ********************************************************************
+#: gnome-stones/atari.caves.in.h:1
+#: gnome-stones/default.caves.in.h:1
+msgid "Collect all diamonds and find exit"
+msgstr "Korja üles kõik teemantid ja välju koopast"
+
+#: gnome-stones/atari.caves.in.h:2
+msgid "Congratulations!!! You have won!"
+msgstr "Õnnitlused! Teie võit!"
+
+#: gnome-stones/atari.caves.in.h:3
+msgid "Original Atari caves"
+msgstr "Algupärased Atari koopad"
+
+#: gnome-stones/atari.caves.in.h:4
+#: gnome-stones/default.caves.in.h:3
+#: gnome-stones/tutorial.caves.in.h:2
+msgid "gnome-stones:empty"
+msgstr ""
+
+#: gnome-stones/default.caves.in.h:2
+msgid "Default caves"
+msgstr "Vaikimisi koopad"
+
+#: gnome-stones/gnome-stones.desktop.in.h:1
+msgid "Collect diamonds while avoiding falling boulders"
+msgstr ""
+
+#: gnome-stones/gnome-stones.desktop.in.h:2
+msgid "Stones"
+msgstr ""
+
+#: gnome-stones/gnome-stones.schemas.in.h:1
+msgid "Cave number to start"
+msgstr ""
+
+#: gnome-stones/gnome-stones.schemas.in.h:2
+msgid "Cave number to start."
+msgstr ""
+
+#: gnome-stones/gnome-stones.schemas.in.h:3
+msgid "Device to use for joystick control."
+msgstr ""
+
+#: gnome-stones/gnome-stones.schemas.in.h:4
+msgid "Enable sound support"
+msgstr "Heli lubamine"
+
+#: gnome-stones/gnome-stones.schemas.in.h:5
+msgid "Enable sound support."
+msgstr "Heli lubamine."
+
+#: gnome-stones/gnome-stones.schemas.in.h:6
+msgid "Game name"
+msgstr "Mängu number"
+
+#: gnome-stones/gnome-stones.schemas.in.h:7
+msgid "Joystick device"
+msgstr "Joystick'u seade"
+
+#: gnome-stones/gnome-stones.schemas.in.h:8
+msgid "Joystick switch level"
+msgstr ""
+
+#: gnome-stones/gnome-stones.schemas.in.h:9
+#: gnome-stones/preferences.c:894
+msgid "Scroll method"
+msgstr "Kerimismeetod"
+
+#: gnome-stones/gnome-stones.schemas.in.h:10
+msgid "The full path and filename of game to load."
+msgstr ""
+
+#: gnome-stones/gnome-stones.schemas.in.h:11
+msgid "The level an analog joystick must reach to be considered \"on\" when emulating a digital joystick. This takes a value between 0.0 and 1.0."
+msgstr ""
+
+#: gnome-stones/gnome-stones.schemas.in.h:12
+msgid "The scroll method, valid values are \"atari_scroll\", \"smooth_scroll\" and \"center_scroll\"."
+msgstr ""
+
+#: gnome-stones/gnomekoban.caves.in.h:1
+#, fuzzy
+msgid "Gnomekoban"
+msgstr "GNOME Robotid"
+
+#: gnome-stones/gnomekoban.caves.in.h:2
+msgid "gnomekoban:empty,0"
+msgstr ""
+
+#. This cave is to big to be played with gnome-stones.
+#: gnome-stones/io.c:338
+msgid "The cave you are trying to load it to big for this game."
+msgstr "Antud koobas on selle mängu jaoks liiga suur."
+
+#: gnome-stones/io.c:355
+#, c-format
+msgid "The cave is corrupted: %s is missing."
+msgstr ""
+
+#. An object was requested in this cave, that was not
+#. declared in the game file's Object section.
+#: gnome-stones/io.c:381
+msgid "The cave you are trying to load includes an object, that wasn't declared."
+msgstr "Soovitud koopas on mingi mängu jaoks deklareerimata objekt."
+
+#. **************************************************************************
+#. Some constants.
+#. This message will be printed in the statusline, if no message was
+#. specified in a game file.
+#: gnome-stones/main.c:64
+msgid "This is GNOME Stones"
+msgstr "See on GNOME Stones"
+
+#: gnome-stones/main.c:74
+msgid "Game to play"
+msgstr "Mäng"
+
+#: gnome-stones/main.c:74
+msgid "FILENAME"
+msgstr "FAILINIMI"
+
+#: gnome-stones/main.c:124
+#, fuzzy, c-format
+msgid ""
+"An error occured while loading the image file \"%s\".\n"
+"Please make sure, that GNOME Stones is correctly installed!"
+msgstr ""
+"Pildifaili '%s' lugemisel juhtus viga.\n"
+"Palun kontrollige, et Gnome-Stones on korralikult installeeritud!"
+
+#. That's what a gnome application needs:
+#: gnome-stones/main.c:204
+#: gnome-stones/main.c:990
+#: gnome-stones/main.c:1112
+#: gnome-stones/main.c:1337
+msgid "GNOME Stones"
+msgstr "GNOME Stones"
+
+#: gnome-stones/main.c:286
+#: gnome-stones/preferences.c:682
+msgid "Game title"
+msgstr "Mängu nimi"
+
+#: gnome-stones/main.c:287
+msgid "Start cave"
+msgstr "Alguskoobas"
+
+#. If you change the place for this button, change the index in
+#. the definition of PAUSE_BUTTON below
+#: gnome-stones/main.c:430
+#: gnome-stones/main.c:1040
+#: gnometris/gnometris.schemas.in.h:15
+#: mahjongg/mahjongg.c:870
+msgid "Pause"
+msgstr "Paus"
+
+#: gnome-stones/main.c:682
+msgid "Congratulations, you win!"
+msgstr "Suurimad õnnitlused! Teie võit!"
+
+#: gnome-stones/main.c:870
+#: gtali/gyahtzee.c:124
+msgid "Game over!"
+msgstr "Mäng on läbi!"
+
+#: gnome-stones/main.c:1086
+msgid "Sokoban levels:"
+msgstr "Sokobani tasemed:"
+
+#: gnome-stones/main.c:1114
+msgid "Mine through dirt and collect gems."
+msgstr ""
+
+#: gnome-stones/main.c:1137
+#, fuzzy
+msgid "_Restart level"
+msgstr "Alusta uuesti"
+
+#: gnome-stones/main.c:1137
+msgid "Restart the current level"
+msgstr "Alustab käesolevat taset uuesti"
+
+#: gnome-stones/main.c:1242
+msgid "Scanning private object directory..."
+msgstr "Uurime privaatsete objektide kataloogi..."
+
+#: gnome-stones/main.c:1246
+msgid "Scanning public object directory..."
+msgstr "Uurime valike objektide kataloogi..."
+
+#: gnome-stones/main.c:1251
+msgid "Filling game widget..."
+msgstr "Täidame mängu widget-i..."
+
+#: gnome-stones/main.c:1256
+msgid "Scanning private game directory..."
+msgstr "Uurime privaatset kataloogi..."
+
+#: gnome-stones/main.c:1260
+msgid "Scanning public game directory..."
+msgstr "Uurime valikku kataloogi..."
+
+#: gnome-stones/main.c:1264
+msgid "Restoring preferences..."
+msgstr "Taastan eelistused..."
+
+#: gnome-stones/player.c:77
+msgid "You gained an extra life!"
+msgstr "Te saite ühe elu juurde!"
+
+#: gnome-stones/player.c:121
+#, c-format
+msgid "Seconds left: %d"
+msgstr "Jäänud %d sekundit"
+
+#: gnome-stones/preferences.c:461
+msgid "Neither your chosen game nor the default game could be loaded."
+msgstr ""
+
+#: gnome-stones/preferences.c:462
+#, fuzzy
+msgid "Please make sure that GNOME Stones is correctly installed."
+msgstr ""
+"Pildifaili '%s' lugemisel juhtus viga.\n"
+"Palun kontrollige, et Gnome-Stones on korralikult installeeritud!"
+
+#: gnome-stones/preferences.c:463
+msgid "You may be able to select a different game from the preferences dialog."
+msgstr ""
+
+#: gnome-stones/preferences.c:632
+msgid "GNOME Stones Preferences"
+msgstr "GNOME Stones eelistused"
+
+#: gnome-stones/preferences.c:689
+msgid "Caves"
+msgstr "Koopad"
+
+#: gnome-stones/preferences.c:766
+msgid "Device"
+msgstr "Seade"
+
+#: gnome-stones/preferences.c:775
+msgid "Joystick device:"
+msgstr "Joystick-u seade:"
+
+#. We definatly have a "disable" entry.
+#: gnome-stones/preferences.c:781
+msgid "disabled"
+msgstr "välja lülitatud"
+
+#: gnome-stones/preferences.c:812
+msgid "Digital joystick emulation"
+msgstr "Digitaalne joysticku emulatsioon"
+
+#: gnome-stones/preferences.c:821
+msgid "Switch level:"
+msgstr ""
+
+#: gnome-stones/preferences.c:844
+msgid "_Joystick"
+msgstr "_Joystick"
+
+#: gnome-stones/preferences.c:862
+msgid "Enable sound"
+msgstr "Heli lubamine"
+
+#: gnome-stones/preferences.c:874
+msgid "_Sound"
+msgstr "Hääl"
+
+#: gnome-stones/preferences.c:914
+msgid "Atari like scrolling"
+msgstr "Atari stiilis kerimine"
+
+#: gnome-stones/preferences.c:918
+msgid "Smooth scrolling"
+msgstr "Pehme kerimine"
+
+#: gnome-stones/preferences.c:922
+msgid "Always in the center"
+msgstr "Alati keskel"
+
+#: gnome-stones/preferences.c:934
+msgid "_Misc."
+msgstr "M_uu"
+
+#: gnome-stones/status.c:81
+msgid "Diamonds:"
+msgstr "Teemanteid:"
+
+#: gnome-stones/status.c:95
+msgid "Cave:"
+msgstr "Koobas:"
+
+#: gnome-stones/status.c:105
+msgid "Lives:"
+msgstr "Elusid:"
+
+#. Local Variables:
+#. mode:c
+#. eval:(load-library "time-stamp")
+#. eval:(make-local-variable 'write-file-hooks)
+#. eval:(add-hook 'write-file-hooks 'time-stamp)
+#. eval:(setq time-stamp-format '(time-stamp-yyyy/mm/dd time-stamp-hh:mm:ss user-login-name))
+#. End:
+#: gnome-stones/tutorial.caves.in.h:1
+msgid "Tutorial caves"
+msgstr "Õppekoopad"
+
+#: gnometris/gnometris.desktop.in.h:1
+msgid "Fit falling blocks together"
+msgstr ""
+
+#: gnometris/gnometris.desktop.in.h:2
+#: gnometris/tetris.cpp:138
+msgid "Gnometris"
+msgstr "Gnometris"
+
+#: gnometris/gnometris.schemas.in.h:1
+msgid "Drop"
+msgstr ""
+
+#: gnometris/gnometris.schemas.in.h:2
+msgid "Image to use for drawing blocks"
+msgstr ""
+
+#: gnometris/gnometris.schemas.in.h:3
+msgid "Image to use for drawing blocks."
+msgstr ""
+
+#: gnometris/gnometris.schemas.in.h:4
+msgid "Key press to drop."
+msgstr ""
+
+#: gnometris/gnometris.schemas.in.h:5
+msgid "Key press to move down."
+msgstr ""
+
+#: gnometris/gnometris.schemas.in.h:8
+msgid "Key press to pause."
+msgstr ""
+
+#: gnometris/gnometris.schemas.in.h:9
+msgid "Key press to rotate."
+msgstr ""
+
+#: gnometris/gnometris.schemas.in.h:10
+msgid "Level to start with"
+msgstr ""
+
+#: gnometris/gnometris.schemas.in.h:11
+msgid "Level to start with."
+msgstr ""
+
+#: gnometris/gnometris.schemas.in.h:16
+msgid "Rotate"
+msgstr "Pööra"
+
+#: gnometris/gnometris.schemas.in.h:17
+msgid "The background color"
+msgstr "Taustavärv:"
+
+#: gnometris/gnometris.schemas.in.h:18
+msgid "The background color, in a format gdk_color_parse understands."
+msgstr ""
+
+#: gnometris/gnometris.schemas.in.h:19
+msgid "The density of blocks in rows filled at the start of the game. The value is between 0 (for no blocks) and 10 (for a completely filled row)."
+msgstr ""
+
+#: gnometris/gnometris.schemas.in.h:20
+msgid "The density of filled rows"
+msgstr "Eelnevalt täidetud ridade arv"
+
+#: gnometris/gnometris.schemas.in.h:21
+msgid "The number of rows that are filled with random blocks at the start of the game."
+msgstr ""
+
+#: gnometris/gnometris.schemas.in.h:22
+msgid "The number of rows to fill"
+msgstr ""
+
+#: gnometris/gnometris.schemas.in.h:23
+msgid "This selects whether or not to draw the background image over the background color."
+msgstr ""
+
+#: gnometris/gnometris.schemas.in.h:24
+msgid "Whether to give blocks random colors"
+msgstr ""
+
+#: gnometris/gnometris.schemas.in.h:25
+msgid "Whether to give blocks random colors."
+msgstr ""
+
+#: gnometris/gnometris.schemas.in.h:26
+msgid "Whether to preview the next block"
+msgstr "Järgmise klotsi piilumine"
+
+#: gnometris/gnometris.schemas.in.h:27
+msgid "Whether to preview the next block."
+msgstr "Järgmise klotsi piilumine."
+
+#: gnometris/gnometris.schemas.in.h:28
+msgid "Whether to rotate counter clock wise"
+msgstr "Vastupäeva pööramine"
+
+#: gnometris/gnometris.schemas.in.h:29
+msgid "Whether to rotate counter clock wise."
+msgstr "Vastupäeva pööramine."
+
+#: gnometris/gnometris.schemas.in.h:30
+msgid "Whether to use sound"
+msgstr ""
+
+#: gnometris/gnometris.schemas.in.h:31
+#, fuzzy
+msgid "Whether to use sound."
+msgstr "Kahjuks pole enam võimalik käia."
+
+#: gnometris/gnometris.schemas.in.h:32
+msgid "Whether to use the background image"
+msgstr ""
+
+#: gnometris/main.cpp:38
+msgid "Set starting level (1-10)"
+msgstr "Vali algustase (1-10)"
+
+#: gnometris/main.cpp:38
+msgid "LEVEL"
+msgstr "TASE"
+
+#: gnometris/scoreframe.cpp:68
+msgid "Lines:"
+msgstr "Ridu:"
+
+#: gnometris/tetris.cpp:252
+msgid "Paused"
+msgstr "Peatatud"
+
+#: gnometris/tetris.cpp:365
+#, c-format
+msgid ""
+"Could not find the theme: \n"
+"%s\n"
+"\n"
+"Please check your gnome-games installation"
+msgstr ""
+"Ei leia teemat: \n"
+"%s\n"
+"\n"
+"Palun kontrolli oma gnome-games installi"
+
+#: gnometris/tetris.cpp:380
+#, c-format
+msgid ""
+"Can't load the image: \n"
+"%s\n"
+"\n"
+"Please check your gnome-games installation"
+msgstr ""
+"Ei leia pilti: \n"
+"%s\n"
+"\n"
+"Palun kontrolli oma gnome-games installi"
+
+#: gnometris/tetris.cpp:721
+#: gnometris/tetris.cpp:722
+#, fuzzy
+msgid "<none>"
+msgstr "Puudub"
+
+#: gnometris/tetris.cpp:750
+msgid "Gnometris preferences"
+msgstr "Gnometris eelistused"
+
+#: gnometris/tetris.cpp:771
+msgid "Setup"
+msgstr "Seaded"
+
+#. pre-filled rows
+#: gnometris/tetris.cpp:778
+msgid "Number of pre-filled rows:"
+msgstr "Eelnevalt täidetud ridade arv:"
+
+#. pre-filled rows density
+#: gnometris/tetris.cpp:793
+msgid "Density of blocks in a pre-filled row:"
+msgstr "Blokkide arv eeltäidetud real:"
+
+#. starting level
+#: gnometris/tetris.cpp:808
+msgid "Starting Level:"
+msgstr "Algustase:"
+
+#: gnometris/tetris.cpp:825
+msgid "Operation"
+msgstr "Toimimine"
+
+#: gnometris/tetris.cpp:840
+msgid "Preview next block"
+msgstr "Järgmise klotsi piilumine"
+
+#: gnometris/tetris.cpp:849
+msgid "Use random block colors"
+msgstr "Juhuslikku värvi klotsid"
+
+#: gnometris/tetris.cpp:860
+msgid "Rotate blocks counterclockwise"
+msgstr "Vastupäeva pööramine"
+
+#: gnometris/tetris.cpp:873
+#: same-gnome/same-gnome.c:630
+#: same-gnome/same-gnome.c:683
+msgid "Theme"
+msgstr "Teema"
+
+#. Block pixmap
+#: gnometris/tetris.cpp:880
+msgid "Block image:"
+msgstr "Klotsi pilt:"
+
+#: gnometris/tetris.cpp:896
+msgid "_Controls"
+msgstr "_Juhtimine"
+
+#: gnometris/tetris.cpp:1451
+msgid ""
+"Written for my wife, Matylda\n"
+"Send comments and bug reports to: janusz.gorycki@intel.com"
+msgstr ""
+"Kirjutatud minu naisele, Matyldale\n"
+"Saatke kommentaarid ja veateated: janusz.gorycki@intel.com"
+
+#: gnomine/gnomine.c:87
+#: gnomine/gnomine.c:727
+msgid "Small"
+msgstr "Väike"
+
+#: gnomine/gnomine.c:89
+#: gnomine/gnomine.c:747
+msgid "Large"
+msgstr "Suur"
+
+#: gnomine/gnomine.c:90
+#: gnomine/gnomine.c:757
+msgid "Custom"
+msgstr "Kohandatud"
+
+#. Translators: this is for a minutes, seconds time display.
+#: gnomine/gnomine.c:205
+#, c-format
+msgid "%dm %ds"
+msgstr "%dm %ds"
+
+#: gnomine/gnomine.c:245
+msgid "GNOME Mines Scores"
+msgstr "GNOME Mines tulemused"
+
+#: gnomine/gnomine.c:262
+msgid "Size:"
+msgstr "Suurus:"
+
+#: gnomine/gnomine.c:304
+msgid "Time"
+msgstr "Aeg"
+
+#: gnomine/gnomine.c:397
+msgid "Click a square, any square"
+msgstr "Kliki mõnel väljal"
+
+#: gnomine/gnomine.c:399
+msgid "Maybe they're all mines ..."
+msgstr ""
+
+#: gnomine/gnomine.c:533
+msgid "Faces:"
+msgstr ""
+
+#: gnomine/gnomine.c:536
+msgid "Graphics:"
+msgstr "Graafika:"
+
+#: gnomine/gnomine.c:542
+msgid "Resizing and SVG support:"
+msgstr ""
+
+#: gnomine/gnomine.c:574
+#: gnomine/gnomine.c:1006
+msgid "GNOME Mines"
+msgstr "GNOME miiniväli"
+
+#: gnomine/gnomine.c:577
+msgid "A Minesweeper clone."
+msgstr "Minesweeperi kloon"
+
+#: gnomine/gnomine.c:722
+msgid "Field size"
+msgstr "Välja suurus"
+
+#: gnomine/gnomine.c:770
+msgid "Custom size"
+msgstr "Kohandatud suurus"
+
+#: gnomine/gnomine.c:777
+msgid "Number of mines:"
+msgstr "Miinide arv:"
+
+#: gnomine/gnomine.c:789
+msgid "Horizontal:"
+msgstr "Laius:"
+
+#: gnomine/gnomine.c:801
+msgid "Vertical:"
+msgstr "Kõrgus:"
+
+#: gnomine/gnomine.c:818
+msgid "Use \"I'm not sure\" flags."
+msgstr "Lipu \"ma pole kindel\" kasutamine."
+
+#: gnomine/gnomine.c:827
+msgid "GNOME Mines Preferences"
+msgstr "GNOME Miinivälja eelistused"
+
+#: gnomine/gnomine.c:926
+msgid "Width of grid"
+msgstr "Ruudu laius"
+
+#: gnomine/gnomine.c:927
+msgid "Height of grid"
+msgstr "Ruudu kõrgus"
+
+#: gnomine/gnomine.c:928
+msgid "Number of mines"
+msgstr "Miinide hulk"
+
+#: gnomine/gnomine.c:928
+#: gtali/setup.c:85
+#: gtali/setup.c:86
+msgid "NUMBER"
+msgstr "HULK"
+
+#: gnomine/gnomine.c:929
+msgid "Size of the board (1=small, 3=large)"
+msgstr ""
+
+#: gnomine/gnomine.c:930
+msgid "X location of window"
+msgstr ""
+
+#: gnomine/gnomine.c:931
+msgid "Y location of window"
+msgstr ""
+
+#: gnomine/gnomine.c:1095
+msgid "Flags:"
+msgstr "Lipud:"
+
+#: gnomine/gnomine.desktop.in.h:1
+msgid "Clear mines from a minefield"
+msgstr ""
+
+#: gnomine/gnomine.desktop.in.h:2
+#, fuzzy
+msgid "Mines"
+msgstr "Glines"
+
+#: gnomine/gnomine.schemas.in.h:1
+msgid "Set to true to be able to mark squares as unknown."
+msgstr ""
+
+#: gnomine/gnomine.schemas.in.h:2
+msgid "Use the unknown flag"
+msgstr ""
+
+#: gnotravex/gnotravex.c:166
+msgid "Sol_ve"
+msgstr "Lahenda"
+
+#: gnotravex/gnotravex.c:166
+msgid "Solve the game"
+msgstr "Lahendab mängu"
+
+#: gnotravex/gnotravex.c:182
+msgid "_2×2"
+msgstr "_2x2"
+
+#: gnotravex/gnotravex.c:182
+msgid "Play on a 2×2 board"
+msgstr "Mäng 2x2 laual"
+
+#: gnotravex/gnotravex.c:185
+msgid "_3×3"
+msgstr "_3x3"
+
+#: gnotravex/gnotravex.c:185
+msgid "Play on a 3×3 board"
+msgstr "Mäng 3x3 laual"
+
+#: gnotravex/gnotravex.c:188
+msgid "_4×4"
+msgstr "_4x4"
+
+#: gnotravex/gnotravex.c:188
+msgid "Play on a 4×4 board"
+msgstr "Mäng 4x4 laual"
+
+#: gnotravex/gnotravex.c:191
+msgid "_5×5"
+msgstr "_5x5"
+
+#: gnotravex/gnotravex.c:191
+msgid "Play on a 5×5 board"
+msgstr "Mäng 5x5 laual"
+
+#: gnotravex/gnotravex.c:194
+msgid "_6×6"
+msgstr "_6x6"
+
+#: gnotravex/gnotravex.c:194
+msgid "Play on a 6×6 board"
+msgstr "Mäng 6x6 laual"
+
+#: gnotravex/gnotravex.c:201
+msgid "_Up"
+msgstr "Ü_les"
+
+#: gnotravex/gnotravex.c:201
+msgid "Move the pieces up"
+msgstr "Liiguta tükid üles"
+
+#: gnotravex/gnotravex.c:204
+msgid "_Left"
+msgstr "_Vasakule"
+
+#: gnotravex/gnotravex.c:204
+msgid "Move the pieces left"
+msgstr "Liiguta tükid vasakule"
+
+#: gnotravex/gnotravex.c:207
+msgid "_Right"
+msgstr "_Paremale"
+
+#: gnotravex/gnotravex.c:207
+msgid "Move the pieces right"
+msgstr "Liiguta tükid paremale"
+
+#: gnotravex/gnotravex.c:210
+msgid "_Down"
+msgstr "_Alla"
+
+#: gnotravex/gnotravex.c:210
+msgid "Move the pieces down"
+msgstr "Liiguta tükid alla"
+
+#: gnotravex/gnotravex.c:239
+msgid "Size of board (2-6)"
+msgstr "Laua suurus (2-6)"
+
+#: gnotravex/gnotravex.c:240
+msgid "SIZE"
+msgstr "SUURUS"
+
+#: gnotravex/gnotravex.c:739
+msgid "Puzzle solved! Well done!"
+msgstr "Mäng lahendatud! Hea töö!"
+
+#: gnotravex/gnotravex.c:742
+msgid "Puzzle solved!"
+msgstr "Mäng lahendatud"
+
+#: gnotravex/gnotravex.c:1139
+#: mahjongg/mahjongg.c:1720
+#, fuzzy
+msgid "Game paused"
+msgstr "... paus ..."
+
+#: gnotravex/gnotravex.c:1261
+#, fuzzy, c-format
+msgid "Playing %d×%d board"
+msgstr "Mäng %dx%d laual"
+
+#: gnotravex/gnotravex.c:1508
+msgid "A Tetravex clone."
+msgstr "Tetravex'i kloon."
+
+#: gnotravex/gnotravex.desktop.in.h:1
+msgid "Play a puzzle game matching tiles together"
+msgstr ""
+
+#: gnotravex/gnotravex.desktop.in.h:2
+msgid "Tetravex"
+msgstr "Tetravex"
+
+#: gnotravex/gnotravex.schemas.in.h:1
+msgid "The height of the playing window in pixels. At minimum it should be 240."
+msgstr ""
+
+#: gnotravex/gnotravex.schemas.in.h:2
+#: mahjongg/mahjongg.schemas.in.h:1
+msgid "The height of the window"
+msgstr ""
+
+#: gnotravex/gnotravex.schemas.in.h:3
+msgid "The size of the playing grid"
+msgstr ""
+
+#: gnotravex/gnotravex.schemas.in.h:4
+msgid "The value of this key is used to decide the size of the playing grid. The valid values are 2 to 8, anything else gets set to 3."
+msgstr ""
+
+#: gnotravex/gnotravex.schemas.in.h:5
+msgid "The width of the playing window in pixels. At minimum it should be 320."
+msgstr ""
+
+#: gnotravex/gnotravex.schemas.in.h:6
+#: mahjongg/mahjongg.schemas.in.h:4
+msgid "The width of the window"
+msgstr ""
+
+#: gnotski/gnotski.c:98
+#: gnotski/gnotski.c:219
+#: gnotski/gnotski.c:331
+msgid "1"
+msgstr "1"
+
+#: gnotski/gnotski.c:113
+#: gnotski/gnotski.c:233
+#: gnotski/gnotski.c:354
+msgid "2"
+msgstr "2"
+
+#. Tiles mismatch
+#. { GNOME_APP_UI_ITEM, N_("X"), NULL, level_cb,
+#. "14#20#12#"     "a     bbbbbb  cccccc"     "a     bbbbbb  cccccc"     "a   -##-#######     "     "    -AAAAABBCC#     "     "   d-   DEFGHI#     "     "    #   DEFGJI#     "     "  e #   KEFGLI#     "     "  e #   KEFG*I#     "     "    #   MM****#     "     "fff ###########     "     "fff  ggghhhiiiii  .j"     "kkkkkggg   iiiii....",
+#. NULL, GNOME_APP_PIXMAP_DATA, NULL, 0, 0, NULL },
+#.
+#: gnotski/gnotski.c:128
+#: gnotski/gnotski.c:247
+#: gnotski/gnotski.c:386
+msgid "3"
+msgstr "3"
+
+#: gnotski/gnotski.c:143
+#: gnotski/gnotski.c:262
+#: gnotski/gnotski.c:401
+msgid "4"
+msgstr "4"
+
+#: gnotski/gnotski.c:158
+#: gnotski/gnotski.c:273
+#: gnotski/gnotski.c:416
+msgid "5"
+msgstr "5"
+
+#: gnotski/gnotski.c:173
+#: gnotski/gnotski.c:286
+#: gnotski/gnotski.c:430
+msgid "6"
+msgstr "6"
+
+#. Tiles mismatch
+#. { GNOME_APP_UI_ITEM, N_("7"), NULL, level_cb,
+#. "14#13#11#"     "         ... "     "          .  "     " ########    "     " #abcdde-    "     " #ffcddg-    "     " #hhijkl#    "     " #***jml#    "     " #n*op q#    "     " #nrr s #    "     " ########    "     "             ",
+#. NULL, GNOME_APP_PIXMAP_DATA, NULL, 0, 0, NULL },
+#: gnotski/gnotski.c:188
+#: gnotski/gnotski.c:314
+msgid "7"
+msgstr "7"
+
+#: gnotski/gnotski.c:450
+msgid "_Novice"
+msgstr "_Algaja"
+
+#: gnotski/gnotski.c:453
+msgid "_Medium"
+msgstr "_Keskmine"
+
+#: gnotski/gnotski.c:456
+msgid "_Advanced"
+msgstr "_Edasijõudnu"
+
+#: gnotski/gnotski.c:608
+msgid "Level completed. Well done."
+msgstr "Tase lõpetatud. Tubli."
+
+#: gnotski/gnotski.c:771
+msgid "Moves:"
+msgstr "Käigud:"
+
+#: gnotski/gnotski.c:1020
+msgid "Welcome to GNOME Klotski"
+msgstr "Tere tulemast mängima GNOME Klotski't!"
+
+#: gnotski/gnotski.c:1044
+#, c-format
+msgid "Playing level %s"
+msgstr "Mängitakse taset %s"
+
+#: gnotski/gnotski.c:1158
+msgid "A Klotski clone"
+msgstr "Klotski kloon"
+
+#: gnotski/gnotski.desktop.in.h:1
+msgid "Klotski"
+msgstr "Klotski"
+
+#: gnotski/gnotski.desktop.in.h:2
+msgid "Solve puzzles by sliding blocks"
+msgstr ""
+
+#: gtali/clist.c:139
+msgid "Already used! Where do you want to put that?"
+msgstr "Juba kasutusel! Kuhu Te soovite selle panna?"
+
+#. Arrgh - lets all use the same tabs under emacs:
+#. Local Variables:
+#. tab-width: 8
+#. c-basic-offset: 8
+#. indent-tabs-mode: nil
+#. End:
+#.
+#: gtali/gtali.desktop.in.h:1
+msgid "Play a poker-style dice game"
+msgstr ""
+
+#: gtali/gtali.desktop.in.h:2
+msgid "Tali"
+msgstr "Tali"
+
+#: gtali/gtali.schemas.in.h:1
+msgid "Choose whether or not to insert a delay between the computer's dice rolls so the player can follow what it is doing."
+msgstr ""
+
+#. --- Button ---
+#: gtali/gtali.schemas.in.h:2
+#: gtali/setup.c:288
+msgid "Delay between rolls"
+msgstr "Viivitus visete vahel"
+
+#: gtali/gtali.schemas.in.h:3
+#, fuzzy
+msgid "Display the computer's thoughts"
+msgstr "Näitab arvuti mõtteid"
+
+#: gtali/gtali.schemas.in.h:4
+msgid "If set to true, a dump of the AI's working will be done to standard output."
+msgstr ""
+
+#: gtali/gtali.schemas.in.h:5
+msgid "[Human,Wilber,Bill,Monica,Kenneth,Janet]"
+msgstr "[Inimene,Siil,Rästik,Karu,Jänes,Hunt]"
+
+#: gtali/gyahtzee.c:60
+msgid "GNOME Tali"
+msgstr "GNOME Tali"
+
+#: gtali/gyahtzee.c:119
+#, c-format
+msgid "%s wins the game with %d point"
+msgid_plural "%s wins the game with %d points"
+msgstr[0] "%s võitis mängu %d punktiga"
+msgstr[1] "%s võitis mängu %d punktiga"
+
+#: gtali/gyahtzee.c:152
+#, c-format
+msgid "Computer playing for %s"
+msgstr "Arvuti mängib mängija %s eesti"
+
+#: gtali/gyahtzee.c:155
+#, c-format
+msgid "%s! -- You're up."
+msgstr "%s! -- Sul läheb hästi!"
+
+#: gtali/gyahtzee.c:244
+#: gtali/gyahtzee.c:579
+msgid "Select dice to re-roll, press Roll!, or select score slot."
+msgstr "Vali, millist täringut veeretada ning vajuta \"Veereta!\" või vali tulemuse rida."
+
+#: gtali/gyahtzee.c:280
+msgid "Roll"
+msgstr "Veereta"
+
+#: gtali/gyahtzee.c:331
+#: gtali/gyahtzee.c:354
+#: gtali/yahtzee.c:184
+msgid "You're only allowed three rolls! Select a score box."
+msgstr "Veeretada saab ainult kolm korda! Vali tulemus."
+
+#: gtali/gyahtzee.c:397
+msgid "GNOME version (1998):"
+msgstr "GNOME versioon (1998):"
+
+#: gtali/gyahtzee.c:399
+msgid "Curses version (1992):"
+msgstr "Curses versioon (C) 1992"
+
+#: gtali/gyahtzee.c:429
+msgid "A sort of poker with dice and less money."
+msgstr "Pokkerilaadne mäng täringu ja vähese rahaga."
+
+#: gtali/gyahtzee.c:473
+msgid "Cheater! Any high scores will not be recorded."
+msgstr "Sohk! Parimaid tulemusi ei salvestata!"
+
+#: gtali/gyahtzee.c:625
+msgid "Roll!"
+msgstr "Veereta!"
+
+#: gtali/setup.c:76
+msgid "Calculate random die throws (debug)"
+msgstr "Arvutan juhuslikud visked (debug)"
+
+#: gtali/setup.c:82
+msgid "Delay computer moves"
+msgstr "Viivita arvuti käikudega"
+
+#: gtali/setup.c:83
+msgid "Show high scores and exit"
+msgstr "Näitab tulemusi ja lõpetab"
+
+#: gtali/setup.c:84
+msgid "Display computer thoughts"
+msgstr "Näitab arvuti mõtteid"
+
+#: gtali/setup.c:85
+msgid "Number of computer opponents"
+msgstr "Arvutimängijate arv"
+
+#: gtali/setup.c:86
+msgid "Number of human opponents"
+msgstr "Inimmängijate arv"
+
+#: gtali/setup.c:98
+msgid "Current game will complete with original number of players."
+msgstr "Käesolev mäng lõppeb algse mängijate arvuga."
+
+#: gtali/setup.c:231
+msgid "GTali Preferences"
+msgstr "GTali eelistused"
+
+#: gtali/setup.c:255
+msgid "Human Players"
+msgstr "Inimmängijad"
+
+#: gtali/setup.c:280
+msgid "Computer Opponents"
+msgstr "Arvutimängijaid"
+
+#: gtali/setup.c:298
+msgid "Number of opponents:"
+msgstr "Vastaste arv:"
+
+#. --- PLAYER NAMES FRAME ----
+#: gtali/setup.c:313
+msgid "Player Names"
+msgstr "Mängijate nimed"
+
+#: gtali/yahtzee.c:71
+msgid "1s [total of 1s]"
+msgstr "1 [ühtede summa]"
+
+#: gtali/yahtzee.c:72
+msgid "2s [total of 2s]"
+msgstr "2 [kahtede summa]"
+
+#: gtali/yahtzee.c:73
+msgid "3s [total of 3s]"
+msgstr "3 [kolmede summa]"
+
+#: gtali/yahtzee.c:74
+msgid "4s [total of 4s]"
+msgstr "4 [neljade summa]"
+
+#: gtali/yahtzee.c:75
+msgid "5s [total of 5s]"
+msgstr "5 [viite summa]"
+
+#: gtali/yahtzee.c:76
+msgid "6s [total of 6s]"
+msgstr "6 [kuute summa]"
+
+#. End of upper panel
+#: gtali/yahtzee.c:78
+msgid "3 of a Kind [total]"
+msgstr "3 ühesugust [summa]"
+
+#: gtali/yahtzee.c:79
+msgid "4 of a Kind [total]"
+msgstr "4 ühesugust [summa]"
+
+#: gtali/yahtzee.c:80
+msgid "Full House [25]"
+msgstr "Täis maja [25]"
+
+#: gtali/yahtzee.c:81
+msgid "Small Straight [30]"
+msgstr "Lühike tee [30]"
+
+#: gtali/yahtzee.c:82
+msgid "Large Straight [40]"
+msgstr "Pikk tee [40]"
+
+#: gtali/yahtzee.c:83
+msgid "Yahtzee [50]"
+msgstr ""
+
+#: gtali/yahtzee.c:84
+msgid "Chance [total]"
+msgstr ""
+
+#. End of lower panel
+#: gtali/yahtzee.c:86
+msgid "Lower Total"
+msgstr "Alumine summa"
+
+#: gtali/yahtzee.c:87
+msgid "Grand Total"
+msgstr "Kogusumma"
+
+#. Need to squish between upper and lower pannel
+#: gtali/yahtzee.c:89
+msgid "Upper total"
+msgstr "Ülemine summa"
+
+#: gtali/yahtzee.c:90
+msgid "Bonus if >62"
+msgstr "Preemia kui >62"
+
+#: gtali/yahtzee.c:504
+#, fuzzy
+msgid "How many times do you wish to roll?"
+msgstr "Mito korda soovite veeretada? "
+
+#: gtali/yahtzee.c:509
+#, fuzzy
+msgid "Generating ..."
+msgstr "Koostame"
+
+#: gtali/yahtzee.c:544
+msgid "Results"
+msgstr "Tulemused"
+
+#: gtali/yahtzee.c:544
+msgid "Num Rolls"
+msgstr "Visete arv"
+
+#: gtali/yahtzee.c:544
+msgid "Total"
+msgstr "Kokku"
+
+#: iagno/gnothello.c:113
+msgid "Iagno server to use"
+msgstr "Iagno server"
+
+#: iagno/gnothello.c:120
+msgid "New net_work game"
+msgstr "Uus _võrgumäng"
+
+#: iagno/gnothello.c:391
+#: iagno/gnothello.c:723
+#: iagno/iagno.desktop.in.h:1
+#: iagno/iagno.soundlist.in.h:2
+msgid "Iagno"
+msgstr "Iagno"
+
+#: iagno/gnothello.c:393
+msgid "GNOME version of the popular Othello disk flipping game."
+msgstr ""
+
+#: iagno/gnothello.c:791
+msgid "Welcome to Iagno!"
+msgstr "Tere tulemast!"
+
+#: iagno/gnothello.c:799
+#: iagno/gnothello.c:801
+#, c-format
+msgid "%.2d"
+msgstr "%.2d"
+
+#: iagno/iagno.desktop.in.h:2
+msgid "Play a game of Reversi"
+msgstr ""
+
+#: iagno/iagno.soundlist.in.h:1
+msgid "Game over"
+msgstr "Mäng on läbi"
+
+#: iagno/iagno.soundlist.in.h:3
+msgid "Piece flipping"
+msgstr ""
+
+#: iagno/network.c:89
+msgid "Invalid move attempted"
+msgstr ""
+
+#: iagno/network.c:95
+msgid "Invalid game data (set_peer)"
+msgstr ""
+
+#: iagno/network.c:102
+msgid "Peer introduction complete"
+msgstr ""
+
+#: iagno/network.c:109
+msgid "Invalid game data (move)"
+msgstr ""
+
+#: iagno/network.c:120
+msgid "New game ready to be started"
+msgstr "Uus mäng on alustamiseks valmis"
+
+#: iagno/network.c:127
+msgid "New game started"
+msgstr "Uus mäng algas"
+
+#: iagno/othello.c:717
+msgid "Light must pass, Dark's move"
+msgstr "Hele peab ootama, tume käib"
+
+#: iagno/othello.c:729
+msgid "Dark must pass, Light's move"
+msgstr "Tume peab ootama, hele käib"
+
+#: iagno/properties.c:495
+msgid "Iagno Preferences"
+msgstr "Iagno eelistused"
+
+#: iagno/properties.c:519
+msgid "Use quick moves"
+msgstr "Kiired käigud"
+
+#: iagno/properties.c:634
+msgid "None"
+msgstr "Puudub"
+
+#: iagno/properties.c:643
+msgid "Partial"
+msgstr "Osaline"
+
+#: iagno/properties.c:652
+msgid "Complete"
+msgstr "Täielik"
+
+#: iagno/properties.c:667
+msgid "Stagger flips"
+msgstr "Stagger flips (mis see on)"
+
+#: libgames-support/games-gconf.c:66
+#, c-format
+msgid "There was an error accessing GConf: %s"
+msgstr ""
+
+#: libgames-support/games-gconf.c:79
+msgid "The default configuration values could not be retrieved correctly."
+msgstr ""
+
+#: libgames-support/games-gconf.c:80
+msgid "Please check your GConf configuration, specifically that the schemas have been installed correctly."
+msgstr ""
+
+#: libgames-support/games-card-selector.c:51
+msgid "Card Style"
+msgstr "Kaartide stiil"
+
+#: libgames-support/games-controls.c:158
+#: libgames-support/games-controls.c:331
+#: libgames-support/games-controls.c:403
+msgid "No key"
+msgstr "Klahvi pole"
+
+#: libgames-support/games-controls.c:203
+msgid "<Press a Key>"
+msgstr "<Vajuta klahvi>"
+
+#: libgames-support/games-controls.c:390
+msgid "Unknown Command"
+msgstr "Tundmatu käsk"
+
+#: libgames-support/games-network.c:77
+msgid "Network initialization complete."
+msgstr ""
+
+#: libgames-support/games-network.c:87
+msgid "Network shutdown in progress."
+msgstr ""
+
+#. Shut down the connection, either it was broken or someone is messing with us
+#: libgames-support/games-network.c:200
+msgid "The remote player disconnected"
+msgstr ""
+
+#: libgames-support/games-network.c:218
+msgid "Error occurred during connect attempt."
+msgstr ""
+
+#: libgames-support/games-network.c:220
+#: libgames-support/games-network.c:315
+msgid "Connection succeeded, waiting for opponent"
+msgstr ""
+
+#: libgames-support/games-network.c:230
+msgid "Error occurred during write."
+msgstr "Kirjutamisel tekkis viga."
+
+#: libgames-support/games-network.c:294
+msgid "Cleaning up connection"
+msgstr ""
+
+#: libgames-support/games-network.c:306
+msgid "Connection in progress..."
+msgstr "Ühendun..."
+
+#: libgames-support/games-network.c:310
+msgid "Connection failed"
+msgstr "Tõrge ühendumisel"
+
+#: libgames-support/games-network.c:337
+msgid "No game server defined"
+msgstr "Mänguservereid ei ole kirjeldatud"
+
+#: libgames-support/games-network-dialog.c:97
+msgid "New Network Game"
+msgstr "Uus _võrgumäng"
+
+#. Create Network Status Frame.
+#: libgames-support/games-network-dialog.c:102
+msgid "Network Status:"
+msgstr "Võrgu olek:"
+
+#: libgames-support/games-network-dialog.c:103
+msgid "No network game started."
+msgstr "Võrgumängu ei ole alustatud."
+
+#. Create Players list
+#: libgames-support/games-network-dialog.c:109
+msgid "Players:"
+msgstr "Mängijad:"
+
+#. Create playername label and entry field.
+#: libgames-support/games-network-dialog.c:128
+msgid "Your playername:"
+msgstr "Sinu mängijanimi:"
+
+#: libgames-support/games-network-dialog.c:137
+msgid "Player"
+msgstr "Mängija"
+
+#. Create buttons.
+#: libgames-support/games-network-dialog.c:146
+msgid "_Connect"
+msgstr "Ü_henda"
+
+#: libgames-support/games-network-dialog.c:148
+msgid "_Start game"
+msgstr "_Alusta mängu"
+
+#: libgames-support/games-network-dialog.c:178
+msgid "Invalid name"
+msgstr "Vigane nimi"
+
+#: mahjongg/mahjongg.c:741
+msgid "Difficult"
+msgstr "Keeruline"
+
+#: mahjongg/mahjongg.c:742
+msgid "Confounding Cross"
+msgstr ""
+
+#: mahjongg/mahjongg.c:743
+msgid "Pyramid's Walls"
+msgstr "Püramiidi seinad"
+
+#: mahjongg/mahjongg.c:744
+msgid "Tic-Tac-Toe"
+msgstr "Trips-traps-trull"
+
+#: mahjongg/mahjongg.c:745
+msgid "Cloud"
+msgstr "Pilv"
+
+#: mahjongg/mahjongg.c:746
+msgid "Red Dragon"
+msgstr "Punane draakon"
+
+#: mahjongg/mahjongg.c:747
+msgid "Four Bridges"
+msgstr "Neli silda"
+
+#: mahjongg/mahjongg.c:748
+msgid "The Ziggurat"
+msgstr "Ziggurat"
+
+#: mahjongg/mahjongg.c:810
+msgid "New game with _seed..."
+msgstr "Uus mäng _seemnega..."
+
+#: mahjongg/mahjongg.c:811
+msgid "Start a new game giving a seed number..."
+msgstr "Alustab uut mängu teistsuguse seemnega..."
+
+#: mahjongg/mahjongg.c:864
+msgid "Restart game"
+msgstr "Alusta uuesti"
+
+#: mahjongg/mahjongg.c:870
+msgid "Pause game"
+msgstr "Peatab mängu"
+
+#: mahjongg/mahjongg.c:876
+msgid "Undo previous move"
+msgstr "Unustab viimase käigu"
+
+#: mahjongg/mahjongg.c:882
+msgid "Get a hint"
+msgstr "Näitab vihjet"
+
+#: mahjongg/mahjongg.c:1090
+msgid "Do you want to finish the current game or start playing with the new map immediately ?"
+msgstr "Kas sa soovid lõpetada olemasolevat mängu või tahad sa alustada uue ladumisviisiga mängu?"
+
+#: mahjongg/mahjongg.c:1091
+msgid "If you choose to finish with the old map then the next game will use the new map."
+msgstr "Kui sa valid käimasoleva ladumise lõpetamise, siis uus mäng algab uue ladumisviisiga."
+
+#: mahjongg/mahjongg.c:1093
+msgid "_Finish"
+msgstr "_Lõpeta"
+
+#: mahjongg/mahjongg.c:1350
+#: mahjongg/mahjongg.c:1355
+msgid "These tiles don't match."
+msgstr "Klotsid ei ole ühesugused!"
+
+#: mahjongg/mahjongg.c:1387
+msgid "There are no more moves."
+msgstr "Kahjuks pole enam võimalik käia."
+
+#: mahjongg/mahjongg.c:1391
+msgid "Shuffle"
+msgstr "Sega"
+
+#: mahjongg/mahjongg.c:1454
+msgid "Preferences"
+msgstr "Eelistused"
+
+#: mahjongg/mahjongg.c:1473
+msgid "Tiles"
+msgstr "Klotsid"
+
+#: mahjongg/mahjongg.c:1481
+msgid "Tile Set"
+msgstr "Nupud"
+
+#: mahjongg/mahjongg.c:1494
+msgid "Maps"
+msgstr "Ladumisviis"
+
+#: mahjongg/mahjongg.c:1502
+msgid "Select Map"
+msgstr "Ladumisviisi valik"
+
+#: mahjongg/mahjongg.c:1515
+msgid "Colors"
+msgstr "Värvid"
+
+#: mahjongg/mahjongg.c:1523
+msgid "Background Color"
+msgstr "Taustavärv"
+
+#: mahjongg/mahjongg.c:1537
+msgid "Warnings"
+msgstr "Hoiatused"
+
+#: mahjongg/mahjongg.c:1543
+msgid "Warn when tiles don't match"
+msgstr "Hoiatuse kuvamine kui klotsid ei sobi"
+
+#: mahjongg/mahjongg.c:1646
+msgid "Maps:"
+msgstr "Ladumisviisid:"
+
+#: mahjongg/mahjongg.c:1650
+msgid "Tiles:"
+msgstr "Kivid:"
+
+#: mahjongg/mahjongg.c:1682
+msgid "GNOME Mahjongg"
+msgstr "GNOME Mahjongg"
+
+#: mahjongg/mahjongg.c:1685
+msgid "GNOME version of the Eastern tile game, Mahjongg."
+msgstr "GNOME versioon idamaisest klotsimängust Mahjongg."
+
+#: mahjongg/mahjongg.c:1914
+msgid "Game Number:"
+msgstr "Mängu number:"
+
+#: mahjongg/mahjongg.c:1992
+#: mahjongg/mahjongg.desktop.in.h:2
+msgid "Mahjongg"
+msgstr "Mahjongg"
+
+#: mahjongg/mahjongg.c:2112
+msgid "Sorry, I was unable to find a playable configuration."
+msgstr "Kahjuks ma ei leia mängitavat konfiguratsiooni."
+
+#: mahjongg/mahjongg.c:2177
+msgid "Tiles Left:"
+msgstr "Klotse järel:"
+
+#: mahjongg/mahjongg.c:2186
+msgid "Moves Left:"
+msgstr "Käike järel:"
+
+#: mahjongg/mahjongg.c:2251
+msgid "Welcome to GNOME Mahjongg!"
+msgstr "Tere tulemast GNOME Mahjongg'i!"
+
+#: mahjongg/mahjongg.desktop.in.h:1
+msgid "Disassemble a pile of tiles by removing matching pairs"
+msgstr ""
+
+#: mahjongg/mahjongg.schemas.in.h:2
+msgid "The requested height of the main window in pixels. Note that the widgets the window contains are at least 200 pixels high."
+msgstr ""
+
+#: mahjongg/mahjongg.schemas.in.h:3
+msgid "The requested width of the main window in pixels. Note that the widgets the window contains are at least 320 pixels wide."
+msgstr ""
+
+#: same-gnome/same-gnome.c:205
+#, c-format
+msgid "%d stone selected"
+msgid_plural "%d stones selected"
+msgstr[0] "%d kivi valitud"
+msgstr[1] "%d kivi valitud"
+
+#: same-gnome/same-gnome.c:210
+msgid "No stones selected"
+msgstr "Kive ei ole valitud"
+
+#: same-gnome/same-gnome.c:288
+msgid "The Same GNOME"
+msgstr ""
+
+#: same-gnome/same-gnome.c:441
+#, fuzzy, c-format
+msgid ""
+"Could not find the theme:\n"
+"%s\n"
+"\n"
+"Please check your Same GNOME installation."
+msgstr ""
+"Ei leia teemat:\n"
+"%s\n"
+"\n"
+"Palun kontrolli oma Same Gnome installi"
+
+#: same-gnome/same-gnome.c:471
+#, fuzzy, c-format
+msgid ""
+"Same GNOME can't load the image file:\n"
+"%s\n"
+"\n"
+"Please check your Same GNOME installation"
+msgstr ""
+"Same Gnome ei saa laadida pildifaili:\n"
+"%s\n"
+"\n"
+"Palun kontrolli oma Same Gnome installi"
+
+#: same-gnome/same-gnome.c:614
+msgid "Same GNOME Preferences"
+msgstr "Same GNOME eelistused"
+
+#: same-gnome/same-gnome.c:727
+#: same-gnome/same-gnome.c:926
+#: same-gnome/same-gnome.desktop.in.h:2
+#, fuzzy
+msgid "Same GNOME"
+msgstr "Same Gnome"
+
+#: same-gnome/same-gnome.c:730
+msgid "Original idea from KDE's same game program."
+msgstr "Idee pärineb KDE 'same-game' programmist."
+
+#: same-gnome/same-gnome.c:936
+#, fuzzy
+msgid "Welcome to Same GNOME!"
+msgstr "Tere tulemast!"
+
+#: same-gnome/same-gnome.desktop.in.h:1
+msgid "Remove groups of balls to try and clear the screen"
+msgstr ""
+

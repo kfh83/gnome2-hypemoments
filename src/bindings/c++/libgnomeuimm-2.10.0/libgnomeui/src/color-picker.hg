@@ -1,0 +1,89 @@
+// -*- C++ -*- // this is for the .hg, I realize gensig puts one in
+/* $Id: color-picker.hg,v 1.11 2003/11/29 16:39:08 murrayc Exp $ */
+
+/* color-picker.h
+ * 
+ * Copyright (C) 1998 EMC Capital Management Inc.
+ * Developed by Havoc Pennington <hp@pobox.com>
+ *
+ * Copyright (C) 1999 The Gtk-- Development Team
+ *
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Library General Public
+ * License as published by the Free Software Foundation; either
+ * version 2 of the License, or (at your option) any later version.
+ *
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Library General Public License for more details.
+ *
+ * You should have received a copy of the GNU Library General Public
+ * License along with this library; if not, write to the Free
+ * Software Foundation, Inc., 675 Mass Ave, Cambridge, MA 02139, USA.
+ */
+
+#include <gtkmm/button.h>
+_DEFS(libgnomeuimm,libgnomeui)
+_PINCLUDE(gtkmm/private/button_p.h)
+
+namespace Gnome
+{
+
+namespace UI
+{
+
+#ifndef GNOMEMM_DISABLE_DEPRECATED
+
+/* Button used to Select Colors
+ * This widget provides color selection facilities to your
+ * application. The widget appears as a button which contains a
+ * "color swatch" of the currently selected color. When the button
+ * is pressed, the widget presents the user with a color selection
+ * dialog where the color can be selected.
+ *
+ * You can select the color to be displayed in a number of ways:
+ * floating point values for the red, green and blue channels,
+ * integers in the range 0 to 65,535, or integers in the range 0 to
+ * 255, depending on your needs.
+ */
+class ColorPicker : public Gtk::Button
+{
+   _CLASS_GTKOBJECT(ColorPicker, GnomeColorPicker, GNOME_COLOR_PICKER, Gtk::Button, GtkButton)
+public:
+  _CTOR_DEFAULT
+
+  _WRAP_METHOD(void set(double r, double g, double b, double a), gnome_color_picker_set_d)
+
+  _WRAP_METHOD(void set(guint8 r, guint8 g, guint8 b, guint8 a), gnome_color_picker_set_i8)
+
+  _WRAP_METHOD(void set(gushort r, gushort g, gushort b, gushort a), gnome_color_picker_set_i16)
+
+  _WRAP_METHOD(void get(double& r, double& g, double& b, double& a) const, gnome_color_picker_get_d)
+  _WRAP_METHOD(void get(guint8& r, guint8& g, guint8& b, guint8& a) const, gnome_color_picker_get_i8)
+  _WRAP_METHOD(void get(gushort& r, gushort& g, gushort& b, gushort& a) const, gnome_color_picker_get_i16)
+
+  _WRAP_METHOD(void set_dither(bool dither = true), gnome_color_picker_set_dither)
+  _WRAP_METHOD(bool get_dither() const, gnome_color_picker_get_dither)
+
+  _WRAP_METHOD(void set_use_alpha(bool use_alpha = true), gnome_color_picker_set_use_alpha)
+  _WRAP_METHOD(bool get_use_alpha() const, gnome_color_picker_get_use_alpha)
+
+  _WRAP_METHOD(void set_title(const Glib::ustring& title), gnome_color_picker_set_title)
+  _WRAP_METHOD(Glib::ustring get_title() const, gnome_color_picker_get_title)
+
+  _WRAP_SIGNAL(void color_set(guint r, guint g, guint b, guint a), "color_set")
+
+  _WRAP_PROPERTY("dither", bool)
+  _WRAP_PROPERTY("use-alpha", bool)
+  _WRAP_PROPERTY("title", Glib::ustring)
+  _WRAP_PROPERTY("red", guint)
+  _WRAP_PROPERTY("green", guint)
+  _WRAP_PROPERTY("blue", guint)
+  _WRAP_PROPERTY("alpha", guint)
+};
+
+#endif //GNOMEMM_DISABLE_DEPRECATED
+
+} /* namespace UI */
+} /* namespace Gnome */

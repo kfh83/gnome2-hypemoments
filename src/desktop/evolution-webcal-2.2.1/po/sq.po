@@ -1,0 +1,160 @@
+# Përkthimi i mesazheve të evolution-webcal në shqip
+# This file is distributed under the same license as the evolution-webcal package.
+# Rodney Dawes <dobey@ximian.com> 2004-02-07
+# Copyright (C) 2004 Free Software Foundation, Inc.
+#
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: evolution-webcal HEAD\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-01-10 11:55-0500\n"
+"PO-Revision-Date: 2004-11-05 10:57+0100\n"
+"Last-Translator: Rodney Dawes <dobey@ximian.com>\n"
+"Language-Team: Albanian <gnome-albanian-perkthyesit@lists.sourceforge.net>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: evolution-webcal.schemas.in.in.h:1
+msgid "How to handle webcal URLs"
+msgstr "Si të trajtohen URLtë e webcal"
+
+#: evolution-webcal.schemas.in.in.h:2
+msgid "Run program in terminal"
+msgstr "Ekzekuto programin në terminal"
+
+#: evolution-webcal.schemas.in.in.h:3
+msgid "Set to true to have a program specified in command handle webcal URLs"
+msgstr ""
+"Vendose si të vërtetë për të patur një program të përcaktuar tek komanda e "
+"trajtimit të URLve webcal"
+
+#: evolution-webcal.schemas.in.in.h:4
+msgid "True if the program to handle this URL should be run in a terminal"
+msgstr ""
+"E vërtetë nëse programi që duhet të trajtojë këtë URL duhet ekzekutuar në "
+"një terminal"
+
+#: evolution-webcal.schemas.in.in.h:5
+msgid "URL handler for webcal uris"
+msgstr "Trajtuesi URL për uri e webcal"
+
+#: src/evolution-webcal-main.c:53
+#, c-format
+msgid ""
+"There was an error parsing the calendar, \"%s\". Please verify that it is a "
+"valid calendar, and try again."
+msgstr ""
+"Gabim gjatë analizimit të kalendarit, \"%s\". Verifiko që kalendari është i "
+"vlefshëm dhe riprovo."
+
+#: src/evolution-webcal-main.c:58
+msgid "Error Parsing Calendar"
+msgstr "Gabim gjatë analizimit të kalendarit"
+
+#: src/evolution-webcal-main.c:124
+#, c-format
+msgid "Access to the calendar, \"%s\", is forbidden."
+msgstr "Hyrja në kalendar, \"%s\", është e ndaluar."
+
+#: src/evolution-webcal-main.c:129
+#, c-format
+msgid "The calendar, \"%s\", was not found on the server."
+msgstr "Kalendari, \"%s\", nuk u gjet në server."
+
+#: src/evolution-webcal-main.c:134
+#, c-format
+msgid "There was an internal server error while trying to load \"%s\"."
+msgstr "Gabim i brendshëm i serverit gjatë përpjekjes për të ngarkuar \"%s\"."
+
+#: src/evolution-webcal-main.c:139
+#, c-format
+msgid "There was an error loading the calendar, \"%s\"."
+msgstr "Gabim gjatë ngarkimit të kalendarit, \"%s\"."
+
+#: src/evolution-webcal-main.c:144
+msgid "Error Loading Calendar"
+msgstr "Gabim gjatë ngarkimit të kalendarit"
+
+#: src/evolution-webcal-main.c:173
+#, c-format
+msgid "The URI \"%s\" is invalid."
+msgstr "URI \"%s\" është e pavlefshme."
+
+#: src/evolution-webcal-main.c:174
+msgid "Invalid URI Specified"
+msgstr "Është specifikuar URI e Pavlefshme"
+
+#: src/evolution-webcal-main.c:220
+msgid "No URI Specified"
+msgstr "Nuk është specifikuar asnjë URI"
+
+#: src/evolution-webcal-main.c:221
+msgid ""
+"No URI to load was specified. You need to pass the URI of the calendar to "
+"subscribe to, as an argument on the command line."
+msgstr ""
+"Nuk është specifikuar asnjë URl për t'u hapur. Për t'u abonuar duhet të "
+"kaloni URl e kalendarit, si një argument tek rreshti i komandës."
+
+#: src/evolution-webcal-notify.c:270
+#, c-format
+msgid "No events or tasks were found in the calendar \"%s\"."
+msgstr "Nuk u gjet asnjë ndodhi apo aktivitet tek kalendari \"%s\"."
+
+#: src/evolution-webcal-notify.c:273
+msgid "<b>No Tasks or Events Found</b>"
+msgstr "<b>Nuk u gjet asnjë ndodhi apo aktivitet</b>"
+
+#: src/evolution-webcal-notify.c:329
+#, c-format
+msgid ""
+"You are already subscribed to the calendar \"%s\". Please subscribe to "
+"another calendar."
+msgstr ""
+"Jeni regjistruar njëherë tek kalendari \"%s\". Abonohuni tek një kalendar "
+"tjetër."
+
+#: src/evolution-webcal-notify.c:332
+msgid "<b>Already Subscribed</b>"
+msgstr "<b>Abonim ekzistues</b>"
+
+#: src/evolution-webcal-notify.c:357
+msgid "Subscribe to Calendar"
+msgstr "Abonimi tek Kalendari"
+
+#: src/evolution-webcal-notify.c:402
+msgid "_Subscribe"
+msgstr "_Abonohu"
+
+#. Description
+#: src/evolution-webcal-notify.c:441
+msgid "No Description"
+msgstr "Asnjë Përshkrim"
+
+#. Refresh entry label
+#: src/evolution-webcal-notify.c:459
+msgid "_Refresh Every:"
+msgstr "_Rifreskoj Çdo:"
+
+#. Color picker label
+#: src/evolution-webcal-notify.c:465
+msgid "C_olor:"
+msgstr "Ngjyr_a:"
+
+#: src/evolution-webcal-notify.c:494
+msgid "Days"
+msgstr "Ditë"
+
+#: src/evolution-webcal-notify.c:498
+msgid "Hours"
+msgstr "Orë"
+
+#: src/evolution-webcal-notify.c:502
+msgid "Minutes"
+msgstr "Minuta"
+
+#: src/evolution-webcal-notify.c:506
+msgid "Weeks"
+msgstr "Javë"

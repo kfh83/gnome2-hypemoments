@@ -1,0 +1,223 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<title>EBookViewListener</title>
+<meta name="generator" content="DocBook XSL Stylesheets V1.68.1">
+<link rel="start" href="index.html" title="Evolution API Reference: libebook, the Addressbook Library">
+<link rel="up" href="ch01.html" title="Evolution API Reference: libebook, the Addressbook Library">
+<link rel="prev" href="EBookView.html" title="EBookView">
+<link rel="next" href="libebook-e-book-async.html" title="e-book-async">
+<meta name="generator" content="GTK-Doc V1.4 (XML mode)">
+<link rel="stylesheet" href="style.css" type="text/css">
+<link rel="chapter" href="ch01.html" title="Evolution API Reference: libebook, the Addressbook Library">
+</head>
+<body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF">
+<table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle">
+<td><a accesskey="p" href="EBookView.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td>
+<td><a accesskey="u" href="ch01.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td>
+<td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td>
+<th width="100%" align="center">Evolution API Reference: libebook, the Addressbook Library</th>
+<td><a accesskey="n" href="libebook-e-book-async.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td>
+</tr></table>
+<div class="refentry" lang="en">
+<a name="EBookViewListener"></a><div class="titlepage"></div>
+<div class="refnamediv"><table width="100%"><tr>
+<td valign="top">
+<h2><span class="refentrytitle">EBookViewListener</span></h2>
+<p>EBookViewListener &#8212; Listens for call responses and event notifications from EBookView objects.</p>
+</td>
+<td valign="top" align="right"></td>
+</tr></table></div>
+<div class="refsynopsisdiv">
+<h2>Synopsis</h2>
+<pre class="synopsis">
+
+
+
+            <a href="EBookViewListener.html#EBookViewListener-struct">EBookViewListener</a>;
+            <a href="EBookViewListener.html#EBookViewListenerResponse">EBookViewListenerResponse</a>;
+enum        <a href="EBookViewListener.html#EBookViewListenerOperation">EBookViewListenerOperation</a>;
+<a href="EBookViewListener.html" title="EBookViewListener">EBookViewListener</a>* <a href="EBookViewListener.html#e-book-view-listener-new">e_book_view_listener_new</a> (void);
+void        <a href="EBookViewListener.html#e-book-view-listener-stop">e_book_view_listener_stop</a>       (<a href="EBookViewListener.html" title="EBookViewListener">EBookViewListener</a> *listener);
+
+
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2515115"></a><h2>Object Hierarchy</h2>
+<pre class="synopsis">
+
+  <a
+href="/opt/gnome/share/gtk-doc/html/gobject/gobject-The-Base-Object-Type.html#GObject"
+>GObject</a>
+   +----<a
+href="/opt/gnome/share/gtk-doc/html/libbonobo/libbonobo-bonobo-object.html#BonoboObject"
+>BonoboObject</a>
+         +----EBookViewListener
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2515141"></a><h2>Signal Prototypes</h2>
+<pre class="synopsis">
+
+"<a href="EBookViewListener.html#EBookViewListener-response">response</a>"  void        user_function      (<a href="EBookViewListener.html" title="EBookViewListener">EBookViewListener</a> *ebookviewlistener,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> arg1,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);
+</pre>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2515185"></a><h2>Description</h2>
+<p>
+Exposes the Evolution:BookViewListener interface. Contrast with the EBookListener.
+</p>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2515197"></a><h2>Details</h2>
+<div class="refsect2" lang="en">
+<a name="id2515203"></a><h3>
+<a name="EBookViewListener-struct"></a>EBookViewListener</h3>
+<a class="indexterm" name="id2515213"></a><pre class="programlisting">typedef struct _EBookViewListener EBookViewListener;</pre>
+<p>
+
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2515229"></a><h3>
+<a name="EBookViewListenerResponse"></a>EBookViewListenerResponse</h3>
+<a class="indexterm" name="id2564501"></a><pre class="programlisting">typedef struct {
+	EBookViewListenerOperation  op;
+
+	/* For SequenceComplete */
+	EBookViewStatus             status;
+
+	/* For ContactsRemovedEvent */
+	GList                  *ids;
+
+	/* For Contact[sAdded|Modified]Event */
+	GList                  *contacts; /* Of type EContact. */
+
+	/* For StatusMessageEvent */
+	char                   *message;
+} EBookViewListenerResponse;
+</pre>
+<p>
+Data sent back to the e-book object.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2564522"></a><h3>
+<a name="EBookViewListenerOperation"></a>enum EBookViewListenerOperation</h3>
+<a class="indexterm" name="id2564531"></a><pre class="programlisting">typedef enum {
+	/* Async events */
+	ContactsAddedEvent,
+	ContactsRemovedEvent,
+	ContactsModifiedEvent,
+	SequenceCompleteEvent,
+	StatusMessageEvent,
+} EBookViewListenerOperation;
+</pre>
+<p>
+Asynchronous events that are listened for.
+</p>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2564550"></a><h3>
+<a name="e-book-view-listener-new"></a>e_book_view_listener_new ()</h3>
+<a class="indexterm" name="id2564559"></a><pre class="programlisting"><a href="EBookViewListener.html" title="EBookViewListener">EBookViewListener</a>* e_book_view_listener_new (void);</pre>
+<p>
+Creates and returns a new <a href="EBookViewListener.html" title="EBookViewListener"><span class="type">EBookViewListener</span></a>.</p>
+<p>
+Creation function.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><span class="emphasis"><em>Returns</em></span>&#160;:</span></td>
+<td> a new <a href="EBookViewListener.html" title="EBookViewListener"><span class="type">EBookViewListener</span></a>
+</td>
+</tr></tbody>
+</table></div>
+</div>
+<hr>
+<div class="refsect2" lang="en">
+<a name="id2564612"></a><h3>
+<a name="e-book-view-listener-stop"></a>e_book_view_listener_stop ()</h3>
+<a class="indexterm" name="id2525216"></a><pre class="programlisting">void        e_book_view_listener_stop       (<a href="EBookViewListener.html" title="EBookViewListener">EBookViewListener</a> *listener);</pre>
+<p>
+Stops the listener.
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody><tr>
+<td>
+<span class="term"><em class="parameter"><code>listener</code></em>&#160;:</span></td>
+<td>
+
+
+</td>
+</tr></tbody>
+</table></div>
+</div>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2525262"></a><h2>Signals</h2>
+<div class="refsect2" lang="en">
+<a name="id2525268"></a><h3>
+<a name="EBookViewListener-response"></a>The "response" signal</h3>
+<pre class="programlisting">void        user_function                  (<a href="EBookViewListener.html" title="EBookViewListener">EBookViewListener</a> *ebookviewlistener,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> arg1,
+                                            <a
+href="/opt/gnome/share/gtk-doc/html/glib/glib-Basic-Types.html#gpointer"
+>gpointer</a> user_data);</pre>
+<p>
+
+</p>
+<div class="variablelist"><table border="0">
+<col align="left" valign="top">
+<tbody>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>ebookviewlistener</code></em>&#160;:</span></td>
+<td>the object which received the signal.
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>arg1</code></em>&#160;:</span></td>
+<td>
+
+</td>
+</tr>
+<tr>
+<td>
+<span class="term"><em class="parameter"><code>user_data</code></em>&#160;:</span></td>
+<td>user data set when the signal handler was connected.</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+<div class="refsect1" lang="en">
+<a name="id2515998"></a><h2>See Also</h2>
+<p>
+EBookListener
+EBookTypes
+</p>
+</div>
+</div>
+<table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle">
+<td align="left"><a accesskey="p" href="EBookView.html"><b>&lt;&lt;&#160;EBookView</b></a></td>
+<td align="right"><a accesskey="n" href="libebook-e-book-async.html"><b>e-book-async&#160;&gt;&gt;</b></a></td>
+</tr></table>
+</body>
+</html>

@@ -1,0 +1,452 @@
+# Translations into the Amharic Language.
+# Copyright (C) 2002 Free Software Foundation, Inc.
+# This file is distributed under the same license as the libgtop package.
+# Ge'ez Frontier Foundation <locales@geez.org>, 2002.
+#
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: libgtop VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-06-13 11:49+0200\n"
+"PO-Revision-Date: 2003-01-16 08:39+EDT\n"
+"Last-Translator: Ge'ez Frontier Foundation <locales@geez.org>\n"
+"Language-Team: Amharic <locales@geez.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: lib/read.c:65
+#, c-format
+msgid "read %d byte"
+msgid_plural "read %d bytes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/read_data.c:53
+msgid "read data size"
+msgstr ""
+
+#: lib/read_data.c:72
+#, c-format
+msgid "read %lu byte of data"
+msgid_plural "read %lu bytes of data"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/write.c:52
+#, c-format
+msgid "wrote %d byte"
+msgid_plural "wrote %d bytes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/daemon/gnuserv.c:460
+msgid "Enable debugging"
+msgstr ""
+
+#: src/daemon/gnuserv.c:460
+msgid "DEBUG"
+msgstr "አስተካክል"
+
+#: src/daemon/gnuserv.c:462
+msgid "Enable verbose output"
+msgstr ""
+
+#: src/daemon/gnuserv.c:462
+msgid "VERBOSE"
+msgstr ""
+
+#: src/daemon/gnuserv.c:464
+msgid "Don't fork into background"
+msgstr ""
+
+#: src/daemon/gnuserv.c:464
+msgid "NO-DAEMON"
+msgstr ""
+
+#: src/daemon/gnuserv.c:466
+msgid "Invoked from inetd"
+msgstr ""
+
+#: src/daemon/gnuserv.c:466
+msgid "INETD"
+msgstr ""
+
+#: src/daemon/gnuserv.c:500
+#, c-format
+msgid ""
+"Error on option %s: %s.\n"
+"Run '%s --help' to see a full list of available command line options.\n"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:28 sysdeps/sun4/siglist.c:28
+msgid "Hangup"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:29 sysdeps/sun4/siglist.c:29
+msgid "Interrupt"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:30 sysdeps/sun4/siglist.c:30
+msgid "Quit"
+msgstr "ውጣ"
+
+#: sysdeps/osf1/siglist.c:31 sysdeps/sun4/siglist.c:31
+msgid "Illegal instruction"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:32 sysdeps/sun4/siglist.c:32
+msgid "Trace trap"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:33 sysdeps/sun4/siglist.c:33
+msgid "Abort"
+msgstr "ውድቅ"
+
+#: sysdeps/osf1/siglist.c:34 sysdeps/sun4/siglist.c:34
+msgid "EMT error"
+msgstr "የEMT ስህተት"
+
+#: sysdeps/osf1/siglist.c:35 sysdeps/sun4/siglist.c:35
+msgid "Floating-point exception"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:36 sysdeps/sun4/siglist.c:36
+msgid "Kill"
+msgstr "አቋርጥ"
+
+#: sysdeps/osf1/siglist.c:37 sysdeps/sun4/siglist.c:37
+msgid "Bus error"
+msgstr "የBus ስህተት"
+
+#: sysdeps/osf1/siglist.c:38 sysdeps/sun4/siglist.c:38
+msgid "Segmentation violation"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:39 sysdeps/sun4/siglist.c:39
+msgid "Bad argument to system call"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:40 sysdeps/sun4/siglist.c:40
+msgid "Broken pipe"
+msgstr "የተሰበረ መተላለፊያ"
+
+#: sysdeps/osf1/siglist.c:41 sysdeps/sun4/siglist.c:41
+msgid "Alarm clock"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:42 sysdeps/sun4/siglist.c:42
+msgid "Termination"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:43 sysdeps/sun4/siglist.c:43
+msgid "Urgent condition on socket"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:44 sysdeps/sun4/siglist.c:44
+msgid "Stop"
+msgstr "አቁም"
+
+#: sysdeps/osf1/siglist.c:45 sysdeps/sun4/siglist.c:45
+msgid "Keyboard stop"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:46 sysdeps/sun4/siglist.c:46
+msgid "Continue"
+msgstr "ቀጥል"
+
+#: sysdeps/osf1/siglist.c:47 sysdeps/sun4/siglist.c:47
+msgid "Child status has changed"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:48 sysdeps/sun4/siglist.c:48
+msgid "Background read from tty"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:49 sysdeps/sun4/siglist.c:49
+msgid "Background write to tty"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:50 sysdeps/sun4/siglist.c:50
+msgid "I/O now possible"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:51 sysdeps/sun4/siglist.c:51
+msgid "CPU limit exceeded"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:52 sysdeps/sun4/siglist.c:52
+msgid "File size limit exceeded"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:53 sysdeps/sun4/siglist.c:53
+msgid "Virtual alarm clock"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:54 sysdeps/sun4/siglist.c:54
+msgid "Profiling alarm clock"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:55 sysdeps/sun4/siglist.c:55
+msgid "Window size change"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:56 sysdeps/sun4/siglist.c:56
+msgid "Information request"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:57 sysdeps/sun4/siglist.c:57
+msgid "User defined signal 1"
+msgstr ""
+
+#: sysdeps/osf1/siglist.c:58 sysdeps/sun4/siglist.c:58
+msgid "User defined signal 2"
+msgstr ""
+
+#~ msgid "Total"
+#~ msgstr "አጠቃላይ"
+
+#~ msgid "User"
+#~ msgstr "ተጠቃሚ"
+
+#~ msgid ""
+#~ "CPU          (0x%08lx): %12.0f %12.0f %12.0f %12.0f %12.0f\n"
+#~ "\n"
+#~ msgstr ""
+#~ "ሲፒዩ          (0x%08lx): %12.0f %12.0f %12.0f %12.0f %12.0f\n"
+#~ "\n"
+
+#~ msgid "CPU %3d      (0x%08lx): %12lu %12lu %12lu %12lu %12lu\n"
+#~ msgstr "ሲፒዩ %3d      (0x%08lx): %12lu %12lu %12lu %12lu %12lu\n"
+
+#~ msgid "Percent:"
+#~ msgstr "መቶኛ፦"
+
+#~ msgid "Total (%)"
+#~ msgstr "አጠቃላይ (%)"
+
+#~ msgid "User (%)"
+#~ msgstr "ተጠቃሚ (%)"
+
+#~ msgid ""
+#~ "CPU          (0x%08lx): %12.3f %12.3f %12.3f %12.3f %12.3f\n"
+#~ "\n"
+#~ msgstr ""
+#~ "ሲፒዩ          (0x%08lx): %12.3f %12.3f %12.3f %12.3f %12.3f\n"
+#~ "\n"
+
+#~ msgid "CPU %3d      (0x%08lx): %12.3f %12.3f %12.3f %12.3f %12.3f\n"
+#~ msgstr "ሲፒዩ %3d      (0x%08lx): %12.3f %12.3f %12.3f %12.3f %12.3f\n"
+
+#~ msgid "MTU"
+#~ msgstr "MTU"
+
+#, fuzzy
+#~ msgid "IPv4 Address"
+#~ msgstr "አድራሻ"
+
+#, fuzzy
+#~ msgid "IPv6 Address"
+#~ msgstr "አድራሻ"
+
+#~ msgid "Size"
+#~ msgstr "መጠን"
+
+#~ msgid "Text_RSS"
+#~ msgstr "Text_RSS"
+
+#~ msgid "ShLib_RSS"
+#~ msgstr "ShLib_RSS"
+
+#~ msgid "Data_RSS"
+#~ msgstr "Data_RSS"
+
+#~ msgid "Stack_RSS"
+#~ msgstr "Stack_RSS"
+
+#~ msgid "Start_Code"
+#~ msgstr "Start_Code"
+
+#~ msgid "End_Code"
+#~ msgstr "End_Code"
+
+#~ msgid "Start_Stack"
+#~ msgstr "Start_Stack"
+
+#~ msgid "Signal"
+#~ msgstr "ሲግናል"
+
+#~ msgid "SigIgnore"
+#~ msgstr "SigIgnore"
+
+#~ msgid "SigCatch"
+#~ msgstr "SigCatch"
+
+#~ msgid "Cmd"
+#~ msgstr "Cmd"
+
+#~ msgid "State"
+#~ msgstr "ሁኔታ"
+
+#~ msgid "UID"
+#~ msgstr "UID"
+
+#~ msgid "GID"
+#~ msgstr "GID"
+
+#, fuzzy
+#~ msgid "RGid"
+#~ msgstr "Gid"
+
+#, fuzzy
+#~ msgid "RUid"
+#~ msgstr "Uid"
+
+#~ msgid "UID of process"
+#~ msgstr "የሂደት UID"
+
+#~ msgid "GID of process"
+#~ msgstr "የሂደት GID"
+
+#, fuzzy
+#~ msgid "Real UID of process"
+#~ msgstr "የሂደት UID"
+
+#, fuzzy
+#~ msgid "Real GID of process"
+#~ msgstr "የሂደት GID"
+
+#, fuzzy
+#~ msgid "Processor"
+#~ msgstr "የሂደት ID"
+
+#~ msgid "Start_Time"
+#~ msgstr "Start_Time"
+
+#~ msgid "RTime"
+#~ msgstr "Rሰዓት"
+
+#~ msgid "UTime"
+#~ msgstr "Uሰዓት"
+
+#~ msgid "STime"
+#~ msgstr "Sሰዓት"
+
+#~ msgid "CUTime"
+#~ msgstr "CUሰዓት"
+
+#~ msgid "CSTime"
+#~ msgstr "CSሰዓት"
+
+#~ msgid "TimeOut"
+#~ msgstr "TimeOut"
+
+#~ msgid "It_Real_Value"
+#~ msgstr "It_Real_Value"
+
+#~ msgid "XCPU_UTime"
+#~ msgstr "XCPU_UTime"
+
+#~ msgid "XCPU_STime"
+#~ msgstr "XCPU_STime"
+
+#~ msgid "Uid"
+#~ msgstr "Uid"
+
+#~ msgid "EUid"
+#~ msgstr "EUid"
+
+#~ msgid "Gid"
+#~ msgstr "Gid"
+
+#~ msgid "EGid"
+#~ msgstr "EGid"
+
+#, fuzzy
+#~ msgid "SUid"
+#~ msgstr "Uid"
+
+#, fuzzy
+#~ msgid "SGid"
+#~ msgstr "Gid"
+
+#, fuzzy
+#~ msgid "FSUid"
+#~ msgstr "Uid"
+
+#, fuzzy
+#~ msgid "FSGid"
+#~ msgstr "Gid"
+
+#~ msgid "Pid"
+#~ msgstr "Pid"
+
+#~ msgid "PPid"
+#~ msgstr "PPid"
+
+#~ msgid "PGrp"
+#~ msgstr "PGrp"
+
+#~ msgid "Session"
+#~ msgstr "ክፍለ ጊዜ"
+
+#~ msgid "Tty"
+#~ msgstr "Tty"
+
+#~ msgid "TPGid"
+#~ msgstr "TPGid"
+
+#~ msgid "Priority"
+#~ msgstr "ቅድሚያ"
+
+#, fuzzy
+#~ msgid "NGroups"
+#~ msgstr "የመድረክ ID"
+
+#, fuzzy
+#~ msgid "Groups"
+#~ msgstr "የመድረክ ID"
+
+#~ msgid "User ID"
+#~ msgstr "የተጠቃሚው id"
+
+#~ msgid "Group ID"
+#~ msgstr "የመድረክ ID"
+
+#, fuzzy
+#~ msgid "Set User ID"
+#~ msgstr "የተጠቃሚው id"
+
+#, fuzzy
+#~ msgid "Set Group ID"
+#~ msgstr "የመድረክ ID"
+
+#, fuzzy
+#~ msgid "Filesystem Group ID"
+#~ msgstr "የሂደት መድረክ ID"
+
+#~ msgid "Process ID"
+#~ msgstr "የሂደት ID"
+
+#~ msgid "Process group ID"
+#~ msgstr "የሂደት መድረክ ID"
+
+#~ msgid "Session ID"
+#~ msgstr "የአሁኑን ክፍለ ID"
+
+#~ msgid "Page In"
+#~ msgstr "የማስታወሻ ገጽ አስገባ"
+
+#~ msgid "Page Out"
+#~ msgstr "የማስታወሻ ገጽ ውጤት"
+
+#~ msgid "Server Features"
+#~ msgstr "የሰርቨር ምርጫዎች"
+
+#~ msgid "PPP Statistics"
+#~ msgstr "የPPP ቍጥር መረጃ ጥናት"
+
+#, fuzzy
+#~ msgid "BootTime"
+#~ msgstr "Rሰዓት"

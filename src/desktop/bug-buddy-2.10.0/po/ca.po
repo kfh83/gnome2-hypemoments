@@ -1,0 +1,967 @@
+# bug-buddy translation to Catalan.
+# Copyright © 2000, 2001, 2002, 2003, 2004 Free Software Foundation, Inc.
+# Softcatalà <info@softcatala.org>, 2000, 2001.
+# Jordi Mallach <jordi@sindominio.net>, 2002, 2003, 2004.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: bug-buddy 2.9.92\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-02-15 01:00+0100\n"
+"PO-Revision-Date: 2005-01-26 13:52+0200\n"
+"Last-Translator: Jordi Mallach <jordi@sindominio.net>\n"
+"Language-Team: Catalan <tradgnome@softcatala.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../src/bug-buddy.c:59
+msgid "Submit bug report"
+msgstr "Envia l'informe d'errors"
+
+#: ../src/bug-buddy.c:60
+msgid "Only send report to yourself"
+msgstr "Només envia l'informe d'error a vostè mateix"
+
+#: ../src/bug-buddy.c:61
+msgid "Save report to file"
+msgstr "Desa l'informe en un fitxer"
+
+#: ../src/bug-buddy.c:66
+msgid "crashed application"
+msgstr "aplicació fallida"
+
+#: ../src/bug-buddy.c:67
+msgid "core file"
+msgstr "fitxer core"
+
+#: ../src/bug-buddy.c:68
+msgid "nothing"
+msgstr "res"
+
+#: ../src/bug-buddy.c:79
+msgid "Name of contact"
+msgstr "Nom del contacte"
+
+#: ../src/bug-buddy.c:79
+msgid "NAME"
+msgstr "Nom"
+
+#: ../src/bug-buddy.c:80
+msgid "Email address of contact"
+msgstr "Adreça electrònica de contacte"
+
+#: ../src/bug-buddy.c:80
+msgid "EMAIL"
+msgstr "Correu electrònic"
+
+#: ../src/bug-buddy.c:81
+msgid "Package containing the program"
+msgstr "Paquet que conté el programa"
+
+#: ../src/bug-buddy.c:81
+msgid "PACKAGE"
+msgstr "Paquet"
+
+#: ../src/bug-buddy.c:82
+msgid "Version of the package"
+msgstr "Versió del paquet"
+
+#: ../src/bug-buddy.c:82
+msgid "VERSION"
+msgstr "Versió"
+
+#: ../src/bug-buddy.c:83
+msgid "File name of crashed program"
+msgstr "Nom de fitxer del programa fallit"
+
+#: ../src/bug-buddy.c:83 ../src/bug-buddy.c:85 ../src/bug-buddy.c:86
+msgid "FILE"
+msgstr "Fitxer"
+
+#: ../src/bug-buddy.c:84
+msgid "PID of crashed program"
+msgstr "PID del programa fallit"
+
+#: ../src/bug-buddy.c:84
+msgid "PID"
+msgstr "PID"
+
+#: ../src/bug-buddy.c:85
+msgid "Core file from program"
+msgstr "Fitxer core del programa"
+
+#: ../src/bug-buddy.c:86
+msgid "Text file to include in the report"
+msgstr "Fitxer de text que s'ha d'incloure a l'informe"
+
+#: ../src/bug-buddy.c:87
+msgid "PID of the program to kill after the report"
+msgstr "PID del programa que s'ha de matar després de l'informe"
+
+#: ../src/bug-buddy.c:87
+msgid "KILL"
+msgstr "Mata"
+
+#: ../src/bug-buddy.c:123
+#, c-format
+msgid "Could not find widget named %s at %s"
+msgstr "No s'ha trobat cap element d'interfície gràfica anomenat %s en %s"
+
+#: ../src/bug-buddy.c:234
+msgid ""
+"gdb has not finished getting the debugging information.\n"
+"Kill the gdb process (the stack trace will be incomplete)?"
+msgstr ""
+"El gdb no ha acabat d'obtenir la informació de depuració.\n"
+"Voleu interrompre el procés gdb? (la traça de la pila serà incompleta)"
+
+#: ../src/bug-buddy.c:245 ../src/gdb-buddy.c:113
+msgid "gdb has already exited"
+msgstr "gdb ja ha sortit"
+
+#: ../src/bug-buddy.c:274
+msgid "Save Backtrace"
+msgstr "Desa la traça"
+
+#: ../src/bug-buddy.c:290
+msgid "Please wait while Bug Buddy saves the stack trace..."
+msgstr "Espereu mentre el Bug Buddy desa la traça de la pila..."
+
+#: ../src/bug-buddy.c:294
+#, c-format
+msgid ""
+"The stack trace was not saved in %s:\n"
+"\n"
+"%s\n"
+"\n"
+"Please try again, maybe with a different file name."
+msgstr ""
+"La traça de la pila no s'ha desat en %s:\n"
+"\n"
+"%s\n"
+"\n"
+"Proveu de nou, potser amb un altre nom de fitxer."
+
+#: ../src/bug-buddy.c:380
+msgid "_Start Mailer"
+msgstr "_Inicia el programa de correu"
+
+#: ../src/bug-buddy.c:384
+msgid "_Send Report"
+msgstr "_Envia l'informe"
+
+#: ../src/bug-buddy.c:412
+msgid "Hide Debugging Options"
+msgstr "Amaga les opcions de depuració"
+
+#: ../src/bug-buddy.c:413
+msgid "Show Debugging Options"
+msgstr "Mostra les opcions de depuració"
+
+#: ../src/bug-buddy.c:526
+msgid ""
+"$GNOME_CRASHED_APPNAME is deprecated.\n"
+"Please use the --appname command line argument instead."
+msgstr ""
+"$GNOME_CRASHED_APPNAME deixarà de fer-se servir.\n"
+"Utilitzeu en el seu lloc l'argument de la línia d'ordres --appname."
+
+#: ../src/bug-buddy.c:540
+msgid ""
+"$GNOME_CRASHED_PID is deprecated.\n"
+"Please use the --pid command line argument instead."
+msgstr ""
+"$GNOME_CRASHED_PID deixarà de fer-se servir.\n"
+"Utilitzeu en el seu lloc l'argument de la línia d'ordres --pid."
+
+#: ../src/bug-buddy.c:550
+msgid ""
+"To debug a process, the application name is also required.\n"
+"Please also supply an --appname command line argument."
+msgstr ""
+"Per a depurar un procés, es requereix també el nom de l'aplicació.\n"
+"Doneu també l'argument de la línia d'ordres --appname."
+
+#: ../src/bug-buddy.c:695
+#, c-format
+msgid ""
+"Bug Buddy could not load its user interface file (%s).\n"
+"Please make sure Bug Buddy was installed correctly."
+msgstr ""
+"Bug Buddy no ha pogut carregar el fitxer d'interfície d'usuari (%s).\n"
+"Assegureu-vos que el Bug Buddy s'ha instal·lat correctament."
+
+#: ../src/bug-buddy.c:719
+msgid ""
+"Bug Buddy could not update its bug information.\n"
+"The old one will be used."
+msgstr ""
+"Bug Buddy no ha pogut actualitzar la seva informació sobre els errors.\n"
+"S'utilitzarà la informació antiga."
+
+#: ../src/bug-buddy.desktop.in.in.h:1 ../src/bug-buddy-core.desktop.in.in.h:1
+msgid "Bug Report Tool"
+msgstr "Eina d'informe d'errors"
+
+#: ../src/bug-buddy.desktop.in.in.h:2 ../src/bug-buddy-core.desktop.in.in.h:2
+msgid "Report a bug in GNOME-based applications"
+msgstr "Informeu d'un error en aplicacions basades en GNOME"
+
+#: ../src/bug-buddy.glade.h:1
+msgid ""
+"\n"
+"Welcome to Bug Buddy, a bug reporting tool for GNOME. It will step you "
+"through the process of submitting a bug report.\n"
+"\n"
+"Please, select the kind of problem you want to report and press the \"Forward"
+"\" button:\n"
+msgstr ""
+"\n"
+"Benvingut a Bug Buddy, una eina per a informar d'errors per al GNOME. Sereu "
+"guiats a través del procés d'enviament d'un informe d'error.\n"
+"\n"
+"Seleccioneu el tipus de problema del qual voleu informar i premeu el botó "
+"«Endavant»:\n"
+
+#: ../src/bug-buddy.glade.h:6
+msgid "*"
+msgstr "*"
+
+#: ../src/bug-buddy.glade.h:7
+msgid "<span size=\"xx-large\">Bug Buddy</span>"
+msgstr "<span size=\"xx-large\">Bug Buddy</span>"
+
+#: ../src/bug-buddy.glade.h:8
+msgid ""
+"<span weight=\"bold\" size=\"larger\">Bug Buddy update</span>\n"
+"\n"
+"The bug information that is stored on your system is outdated. Choosing "
+"\"Update\" will update it. Choosing \"Don't update\" will force the bug "
+"reporting to use old data.\n"
+msgstr ""
+"<span weight=\"bold\" size=\"larger\">Actualització de Bug Buddy</span>\n"
+"\n"
+"La informació sobre els errors que està desada en el vostre sistema està "
+"desactualitzada. Si seleccioneu «Actualitza» s'actualitzarà. Si seleccioneu "
+"«No actualitzis», es forçarà l'ús de dades antigues en l'informe.\n"
+
+#: ../src/bug-buddy.glade.h:12
+msgid "Advanced"
+msgstr "Avançat"
+
+#: ../src/bug-buddy.glade.h:13
+msgid "Assbarn Phenomenon"
+msgstr "Assbarn Phenomenon"
+
+#: ../src/bug-buddy.glade.h:14
+msgid "Binary file:"
+msgstr "Fitxer binari:"
+
+#: ../src/bug-buddy.glade.h:15 ../src/united-states-of-bug-buddy.c:253
+msgid "Bug Buddy"
+msgstr "Bug Buddy"
+
+#: ../src/bug-buddy.glade.h:16
+msgid ""
+"Bug Buddy can send debugging information with your bug report.\n"
+"The correct options should have been selected for you automatically."
+msgstr ""
+"El Bug Buddy pot enviar la informació de depuració amb l'informe d'error.\n"
+"Les opcions correctes s'hauríen d'haver seleccionat automàticament."
+
+#: ../src/bug-buddy.glade.h:18
+msgid ""
+"Bug Buddy is now collecting information on your crash to submit to a bug "
+"tracking system. This is an automated process, and may take a few minutes. "
+"When it is done, you can press 'Show Debugging Details' to see the "
+"information or press 'Forward' to move to the next step in the process."
+msgstr ""
+"Bug Buddy està recollint informació sobre la fallada per a enviar-la a un "
+"sistema de seguiment d'errors. Aquest procés és automàtic, i pot trigar uns "
+"minuts. Quan finalitzi, podreu prémer «Mostra detalls de la depuració» per a "
+"veure la informació o «Següent» per a moure al següent pas del procés."
+
+#: ../src/bug-buddy.glade.h:19
+msgid ""
+"Bug Buddy uses email to submit the bug reports.\n"
+"Please choose how you would like Bug Buddy to send email."
+msgstr ""
+"Bug Buddy utilitza el correu electrònic per a enviar els informes d'errors.\n"
+"Seleccioneu com voleu que s'enviïn."
+
+#: ../src/bug-buddy.glade.h:21
+msgid "Cc:"
+msgstr "Cc:"
+
+#: ../src/bug-buddy.glade.h:22
+msgid "Core file"
+msgstr "Fitxer core"
+
+#: ../src/bug-buddy.glade.h:23
+msgid "D_ebug a crashed or running application (experts only)"
+msgstr ""
+"D_epura una aplicació que ha fallat o que s'està executant (només experts)"
+
+#: ../src/bug-buddy.glade.h:24
+msgid "Debug"
+msgstr "Depura"
+
+#: ../src/bug-buddy.glade.h:25 ../src/bugzilla.c:748 ../src/bugzilla.c:823
+#: ../src/bugzilla.c:854
+msgid "Description"
+msgstr "Descripció"
+
+#: ../src/bug-buddy.glade.h:26
+msgid "Downloading files"
+msgstr "Descarregar els fitxers"
+
+#: ../src/bug-buddy.glade.h:27
+msgid "Email:"
+msgstr "Adreça electrònica:"
+
+#: ../src/bug-buddy.glade.h:28
+msgid "Include a text file"
+msgstr "Inclou un fitxer de text"
+
+#: ../src/bug-buddy.glade.h:29
+msgid "Just s_ave to a file so I can submit a bug report manually"
+msgstr "Simplement des_a a un fitxer per a enviar un informe manualment"
+
+#: ../src/bug-buddy.glade.h:30
+msgid "Name:"
+msgstr "Nom:"
+
+#: ../src/bug-buddy.glade.h:31
+msgid "Path of sendmail:"
+msgstr "Camí complet del sendmail:"
+
+#: ../src/bug-buddy.glade.h:32
+msgid "Please choose a component, version, and severity level."
+msgstr "Escolliu un component, versió, i nivell de gravetat."
+
+#: ../src/bug-buddy.glade.h:33
+msgid ""
+"Please make any final corrections to the bug report.\n"
+"Notice that it will be shown at http://bugzilla.gnome.org\n"
+"It will include your name, e-mail address, and maybe\n"
+"some information about how the application crashed. If the\n"
+"document you were working on contained sensitive information,\n"
+"you may not want to submit this bug report"
+msgstr ""
+"Feu qualsevol correcció final a l'informe d'error.\n"
+"Tingueu en compte que es mostrarà a http://bugzilla.gnome.org/.\n"
+"Inclourà el vostre nom, adreça de correu electrònic i potser alguna "
+"informació\n"
+"sobre com va fallar l'aplicació. Si el document en el que estaveu\n"
+"treballant contenia informació privada, potser no hauríeu d'enviar\n"
+"aquest informe d'error"
+
+#: ../src/bug-buddy.glade.h:39
+msgid "Please make your bug report in English, if possible."
+msgstr "Si és possible, redacteu el vostre informe d'error en anglès."
+
+#: ../src/bug-buddy.glade.h:40
+msgid ""
+"Please select the product or application for the bug you wish to report."
+msgstr ""
+"Seleccioneu el producte o aplicació a què es refereix l'error del què voleu "
+"informar."
+
+#: ../src/bug-buddy.glade.h:41
+msgid ""
+"Please take a minute to see if your bug is one of the most frequently "
+"reported bugs.\n"
+"If the bug is already reported, please do not report it again."
+msgstr ""
+"Comproveu abans si el vostre error no és un dels que se n'informa més "
+"freqüentment.\n"
+"Si ja s'ha informat de l'error, és preferible que no el torneu a enviar."
+
+#: ../src/bug-buddy.glade.h:43
+msgid ""
+"Please wait while Bug Buddy updates its list\n"
+"of products for the bug tracking systems."
+msgstr ""
+"Espereu mentre el Bug Buddy actualitza la seva llista\n"
+"de productes per als sistemes de seguiment d'errors."
+
+#: ../src/bug-buddy.glade.h:45
+msgid "Process ID:"
+msgstr "Identificador del procés:"
+
+#: ../src/bug-buddy.glade.h:46
+msgid "Save in:"
+msgstr "Desa a:"
+
+#: ../src/bug-buddy.glade.h:47
+msgid "Save the report to..."
+msgstr "Desa l'informe a..."
+
+#: ../src/bug-buddy.glade.h:48
+msgid "Saving: "
+msgstr "Desa:"
+
+#: ../src/bug-buddy.glade.h:49
+msgid "Sendmail Settings"
+msgstr "Configuració de Sendmail"
+
+#: ../src/bug-buddy.glade.h:50
+msgid "Severity:"
+msgstr "Gravetat:"
+
+#: ../src/bug-buddy.glade.h:51
+msgid "Show _Applications"
+msgstr "Mostra les _aplicacions"
+
+#: ../src/bug-buddy.glade.h:52
+msgid "Show _Debugging Details"
+msgstr "Mostra detalls de la _depuració"
+
+#: ../src/bug-buddy.glade.h:53
+msgid "Show _Products"
+msgstr "Mostra els _productes"
+
+#: ../src/bug-buddy.glade.h:54
+msgid "Show most frequent bugs in:"
+msgstr "Mostra els errors més freqüents en:"
+
+#: ../src/bug-buddy.glade.h:55
+msgid "Simple"
+msgstr "Simple"
+
+#: ../src/bug-buddy.glade.h:56
+msgid "Start"
+msgstr "Comença"
+
+#: ../src/bug-buddy.glade.h:57
+msgid "Stop"
+msgstr "Atura"
+
+#: ../src/bug-buddy.glade.h:58
+msgid "Submit another bug"
+msgstr "Envia un altre error"
+
+#: ../src/bug-buddy.glade.h:59
+msgid "Summary"
+msgstr "Resum"
+
+#: ../src/bug-buddy.glade.h:60
+msgid "The _application does not function correctly"
+msgstr "L'_aplicació no funciona correctament"
+
+#: ../src/bug-buddy.glade.h:61
+msgid "The _documentation is wrong"
+msgstr "La _documentació és incorrecta"
+
+#: ../src/bug-buddy.glade.h:62
+msgid "The _translation is wrong"
+msgstr "La _traducció és incorrecta"
+
+#: ../src/bug-buddy.glade.h:63
+msgid "To:"
+msgstr "A:"
+
+#: ../src/bug-buddy.glade.h:64
+msgid "Use _sendmail directly"
+msgstr "Utilitza _sendmail directament"
+
+#: ../src/bug-buddy.glade.h:65
+msgid "Version:"
+msgstr "Versió:"
+
+#: ../src/bug-buddy.glade.h:66
+msgid "_Don't update"
+msgstr "_No actualitzis"
+
+#: ../src/bug-buddy.glade.h:67
+msgid "_Request a missing feature"
+msgstr "_Demana una funcionalitat inexistent"
+
+#: ../src/bug-buddy.glade.h:68
+msgid "_Update"
+msgstr "Act_ualitza"
+
+#: ../src/bug-buddy.glade.h:69
+msgid "component"
+msgstr "component"
+
+#: ../src/bug-buddy.glade.h:70
+msgid "desc"
+msgstr "desc"
+
+#: ../src/bug-buddy.glade.h:71
+msgid "email info"
+msgstr "info del correu"
+
+#: ../src/bug-buddy.glade.h:72
+msgid "finished"
+msgstr "finalitzat"
+
+#: ../src/bug-buddy.glade.h:73
+msgid "gdb"
+msgstr "gdb"
+
+#: ../src/bug-buddy.glade.h:74
+msgid "intro"
+msgstr "intro"
+
+#: ../src/bug-buddy.glade.h:75
+msgid "mail config"
+msgstr "configuració del correu"
+
+#: ../src/bug-buddy.glade.h:76
+msgid "mostfreq"
+msgstr "mésfreq"
+
+#: ../src/bug-buddy.glade.h:77
+msgid "product"
+msgstr "producte"
+
+#: ../src/bugzilla.c:280
+#, c-format
+msgid "%d of %d"
+msgstr "%d de %d"
+
+#: ../src/bugzilla.c:722
+msgid "ID"
+msgstr "ID"
+
+#: ../src/bugzilla.c:736 ../src/bugzilla.c:805
+msgid "Product"
+msgstr "Producte"
+
+#: ../src/bugzilla.c:742 ../src/bugzilla.c:848
+msgid "Component"
+msgstr "Component"
+
+#: ../src/bugzilla.c:899
+#, c-format
+msgid ""
+"Bug Buddy could not open '%s'.\n"
+"Please make sure Bug Buddy was installed correctly.\n"
+"\n"
+"Bug Buddy will now quit."
+msgstr ""
+"Bug Buddy no ha pogut obrir '%s'.\n"
+"Assegureu-vos que el Bug Buddy s'ha instal·lat correctament."
+
+#: ../src/bugzilla.c:937
+msgid ""
+"Bug Buddy could not find any information on where to submit bugs.\n"
+"\n"
+"Please make sure Bug Buddy was installed correctly.\n"
+"\n"
+"Bug Buddy will now quit."
+msgstr ""
+"El Bug Buddy no ha pogut trobar informació sobre on enviar els informes "
+"d'error.\n"
+"\n"
+"Assegureu-vos que el Bug Buddy s'ha instal·lat correctament.\n"
+"\n"
+"El Bug Buddy sortirà ara."
+
+#: ../src/bugzilla.c:1021
+#, c-format
+msgid "Couldn't load icon for %s"
+msgstr "No s'ha pogut carregar la icona per a %s"
+
+#: ../src/cell-renderer-uri.c:151
+msgid "URI"
+msgstr "URI"
+
+#: ../src/cell-renderer-uri.c:152
+msgid "URI to show when clicked."
+msgstr "URI a mostrar quan es fa clic."
+
+#: ../src/cell-renderer-uri.c:159
+msgid "Visited"
+msgstr "Visitada"
+
+#: ../src/cell-renderer-uri.c:160
+msgid "If the URI has been visited before."
+msgstr "Si s'ha visitat la URI anteriorment."
+
+#: ../src/gdb-buddy.c:84
+#, c-format
+msgid "Obtaining stack trace... (%d)"
+msgstr "S'està obtenint la traça de la pila... (%d)"
+
+#: ../src/gdb-buddy.c:160
+#, c-format
+msgid ""
+"Unable to process core file with gdb:\n"
+"'%s'"
+msgstr ""
+"No s'ha pogut processar el fitxer core amb el gdb:\n"
+"'%s'"
+
+#: ../src/gdb-buddy.c:185
+#, c-format
+msgid ""
+"GDB was unable to determine which binary created\n"
+"'%s'"
+msgstr ""
+"El GDB no ha pogut determinar quin és el binari que va crear\n"
+"'%s'"
+
+#: ../src/gdb-buddy.c:215
+msgid "Error on read... aborting"
+msgstr "Error de lectura. S'està avortant"
+
+#: ../src/gdb-buddy.c:263
+msgid "Both a binary file and PID are required to debug."
+msgstr "Es requereixen tant el fitxer binari com el PID per a depurar."
+
+#: ../src/gdb-buddy.c:284
+msgid "The binary file could not be found. Try using an absolute path."
+msgstr ""
+"No s'ha pogut trobar el binari. S'està intentant utilitzar un camí absolut."
+
+#: ../src/gdb-buddy.c:294
+msgid ""
+"GDB could not be found on your system.\n"
+"Debugging information will not be obtained."
+msgstr ""
+"No s'ha pogut trobar el GDB al sistema.\n"
+"No s'obtindrà la informació de depuració."
+
+#: ../src/gdb-buddy.c:302
+msgid ""
+"Could not find the gdb-cmd file.\n"
+"Please try reinstalling Bug Buddy."
+msgstr ""
+"No s'ha pogut trobar el fitxer gdb-cmd.\n"
+"Intenteu tornar a instal·lar el Bug Buddy."
+
+#: ../src/gdb-buddy.c:310
+#, c-format
+msgid ""
+"There was an error running gdb:\n"
+"\n"
+"%s"
+msgstr ""
+"S'ha produït un error en executar el gdb:\n"
+"\n"
+"%s"
+
+#: ../src/save-buddy.c:83
+#, c-format
+msgid "Could not read symbolic link information for %s"
+msgstr "No s'ha pogut llegir la informació de l'enllaç simbòlic per a %s"
+
+#: ../src/save-buddy.c:125
+msgid "The file has too many symbolic links."
+msgstr "El fitxer té massa enllaços simbòlics."
+
+#: ../src/save-buddy.c:268
+msgid "Main loop isn't running!"
+msgstr "El bucle principal no s'està executant"
+
+#: ../src/save-buddy.c:284
+#, c-format
+msgid "Error setting up sigchld handler: %s"
+msgstr "S'ha produït un error en configurar el gestor de sigchld: %s"
+
+#: ../src/save-buddy.c:387
+msgid "Invalid filename."
+msgstr "El nom del fitxer no és vàlid."
+
+#: ../src/save-buddy.c:412
+#, c-format
+msgid ""
+"There already exists a file name '%s'.\n"
+"\n"
+"Do you wish to overwrite this file?"
+msgstr ""
+"El fitxer «%s» ja existeix.\n"
+"\n"
+"Voleu sobrescriure aquest fitxer?"
+
+#: ../src/save-buddy.c:417
+msgid "_Overwrite"
+msgstr "S_obreescriure"
+
+#: ../src/save-buddy.c:516
+msgid "Could not create a backup file."
+msgstr "No s'ha pogut crear una còpia de seguretat."
+
+#: ../src/united-states-of-bug-buddy.c:56
+msgid "Welcome to Bug Buddy"
+msgstr "Benvingut al Bug Buddy"
+
+#: ../src/united-states-of-bug-buddy.c:57
+msgid "Collecting debug info"
+msgstr "S'està reunint informació de depuració"
+
+#: ../src/united-states-of-bug-buddy.c:58
+msgid "Select a Product or Application"
+msgstr "Seleccioneu un producte o aplicació"
+
+#: ../src/united-states-of-bug-buddy.c:59
+msgid "Select a Component"
+msgstr "Seleccioneu un component"
+
+#: ../src/united-states-of-bug-buddy.c:60
+msgid "Frequently Reported Bugs"
+msgstr "Errors dels que s'informa freqüentment"
+
+#: ../src/united-states-of-bug-buddy.c:61
+msgid "Bug Description"
+msgstr "Descripció de l'error"
+
+#: ../src/united-states-of-bug-buddy.c:62
+msgid "Mail Configuration"
+msgstr "Configuració del correu"
+
+#: ../src/united-states-of-bug-buddy.c:63
+msgid "Confirmation"
+msgstr "Confirmació"
+
+#: ../src/united-states-of-bug-buddy.c:64
+msgid "Finished!"
+msgstr "Finalitzat!"
+
+#. Translators should localize the following string
+#. * which will give them credit in the About box.
+#. * E.g. "Fulano de Tal <fulano@detal.com>"
+#.
+#: ../src/united-states-of-bug-buddy.c:243
+msgid "translator_credits-PLEASE_ADD_YOURSELF_HERE"
+msgstr ""
+"Softcatalà <tradgnome@softcatala.org>\n"
+"Jordi Mallach <jordi@sindominio.net>"
+
+#: ../src/united-states-of-bug-buddy.c:257
+msgid "The graphical bug reporting tool for GNOME."
+msgstr "L'eina gràfica del GNOME per a informar d'errors."
+
+#: ../src/united-states-of-bug-buddy.c:274
+msgid "The lame Bug Buddy web page"
+msgstr "La trista pàgina web del Bug Buddy"
+
+#: ../src/united-states-of-bug-buddy.c:419
+msgid "Please enter your name."
+msgstr "Introduïu el vostre nom."
+
+#: ../src/united-states-of-bug-buddy.c:428
+msgid "Please enter a valid email address."
+msgstr "Introduïu una adreça electrònica vàlida."
+
+#: ../src/united-states-of-bug-buddy.c:437
+#, c-format
+msgid ""
+"'%s' doesn't seem to exist.\n"
+"\n"
+"Please check the path to sendmail again."
+msgstr ""
+" No s'ha trobat '%s'.\n"
+"\n"
+"Comproveu el camí a sendmail de nou."
+
+#: ../src/united-states-of-bug-buddy.c:461
+msgid "Please enter a valid email command."
+msgstr "Introduïu una ordre de correu vàlida."
+
+#: ../src/united-states-of-bug-buddy.c:537
+msgid "The specified file does not exist."
+msgstr "El fitxer especificat no existeix."
+
+#: ../src/united-states-of-bug-buddy.c:543
+#, c-format
+msgid "File is of type: %s"
+msgstr "El fitxer és del tipus: %s"
+
+#: ../src/united-states-of-bug-buddy.c:547
+#, c-format
+msgid ""
+"'%s' is a %s file.\n"
+"\n"
+"Bug Buddy can only submit plaintext (text/*) files."
+msgstr ""
+"'%s' és un fitxer %s.\n"
+"\n"
+"Bug Buddy només pot enviar fitxers de text simple (text/*)."
+
+#: ../src/united-states-of-bug-buddy.c:560
+msgid "You must include a comprehensible subject line in your bug report."
+msgstr "A l'informe d'error heu d'incloure una línia d'assumpte explicativa."
+
+#: ../src/united-states-of-bug-buddy.c:569
+msgid "You must include a comprehensible description in your bug report."
+msgstr "A l'informe d'error heu d'incloure una descripció exhaustiva."
+
+#: ../src/united-states-of-bug-buddy.c:616
+msgid "Please wait while Bug Buddy saves your bug report..."
+msgstr "Espereu mentre el Bug Buddy desa el vostre informe d'error..."
+
+#: ../src/united-states-of-bug-buddy.c:620
+#, c-format
+msgid ""
+"The bug report was not saved in %s:\n"
+"\n"
+"%s\n"
+"\n"
+"Please try again, maybe with a different file name."
+msgstr ""
+"L'informe d'error no s'ha desat en %s:\n"
+"\n"
+"%s\n"
+"\n"
+"Proveu de nou, potser amb un nom de fitxer diferent."
+
+#: ../src/united-states-of-bug-buddy.c:628
+#, c-format
+msgid "Your bug report was saved in %s"
+msgstr "S'ha desat el vostre informe d'error a %s"
+
+#: ../src/united-states-of-bug-buddy.c:636
+msgid "Please wait while Bug Buddy submits your bug report..."
+msgstr "Espereu mentre el Bug Buddy envia el vostre informe d'error..."
+
+#: ../src/united-states-of-bug-buddy.c:640
+#, c-format
+msgid ""
+"There was an error submitting the bug report:\n"
+"\n"
+"%s"
+msgstr ""
+"S'ha produït un error en enviar l'informe d'error:\n"
+"\n"
+"%s"
+
+#: ../src/united-states-of-bug-buddy.c:647
+#, c-format
+msgid ""
+"Your bug report has been submitted to:\n"
+"\n"
+"        <%s>\n"
+"\n"
+"Bug reporting is an important part of making Free Software. Thank you for "
+"helping."
+msgstr ""
+"El vostre informe d'error s'ha enviat a:\n"
+"\n"
+"        <%s>\n"
+"\n"
+"Informar dels errors és una part important del procés de creació de "
+"programari lliure. Gràcies per la vostra ajuda."
+
+#: ../src/united-states-of-bug-buddy.c:885
+msgid "Please, select the core file or running application to debug."
+msgstr ""
+"Seleccioneu el fitxer de volcat «core» o una aplicació en execució per a "
+"depurar."
+
+#: ../src/united-states-of-bug-buddy.c:895
+#, c-format
+msgid ""
+"%s\n"
+"\n"
+"Notice that the software you are running (%s) is older than six months.\n"
+"You may want to consider upgrading to a newer version of %s system"
+msgstr ""
+"%s\n"
+"\n"
+"Tingueu en compte que el programari que esteu executant (%s) té més de sis "
+"mesos.\n"
+"Pot ser voleu actualitzar a una versió nova del sistema %s"
+
+#: ../src/united-states-of-bug-buddy.c:965
+msgid "Please choose a product for your bug report."
+msgstr "Seleccioneu el producte per a l'informe d'error."
+
+#: ../src/united-states-of-bug-buddy.c:969
+#, c-format
+msgid "Please choose a component, version, and severity level for product %s"
+msgstr "Escolliu un component, versió, i nivell de gravetat per al producte %s"
+
+#: ../src/united-states-of-bug-buddy.c:978
+msgid "Please choose an application for your bug report."
+msgstr "Seleccioneu una aplicació per a l'informe d'error."
+
+#: ../src/united-states-of-bug-buddy.c:982
+#, c-format
+msgid ""
+"Please choose a component, version, and severity level for application %s"
+msgstr ""
+"Escolliu un component, versió, i nivell de gravetat per a l'aplicació %s"
+
+#: ../src/united-states-of-bug-buddy.c:996
+msgid ""
+"This Application has bug information, but Bug Buddy doesn't know about it. "
+"Please choose another application."
+msgstr ""
+"Aquesta aplicació té informació d'error, però Bug Buddy no sap res d'ella. "
+"Seleccioneu una altra aplicació."
+
+#: ../src/united-states-of-bug-buddy.c:1037
+msgid "You must specify a component for your bug report."
+msgstr "Heu d'indicar el component a què es refereix l'informe d'error."
+
+#: ../bug-buddy.schemas.in.h:1
+msgid "Bug reporter name"
+msgstr "Nom de l'informador de l'error"
+
+#: ../bug-buddy.schemas.in.h:2
+msgid "Email Address"
+msgstr "Adreça electrònica"
+
+#: ../bug-buddy.schemas.in.h:3
+msgid ""
+"Email Address for submiting bug reports to GNOME Bugzilla. This address will "
+"be used for correspondence regarding the bug you are submitting. If you "
+"already have a GNOME Bugzilla account, please use it as your Email Address."
+msgstr ""
+"Adreça de correu amb la qual enviar errors al Bugzilla del GNOME. Aquesta "
+"adreça s'utilitzarà per a la correspondència relacionada amb l'error que "
+"esteu enviant. Si ja teniu un compte al Bugzilla del GNOME, utilitzeu-la com "
+"la vostra adreça de correu."
+
+#: ../bug-buddy.schemas.in.h:4
+msgid "File to save bug reports"
+msgstr "Fitxer on desar els informes d'error"
+
+#: ../bug-buddy.schemas.in.h:5
+msgid ""
+"File where you want to save your bug report in order to submit it later."
+msgstr ""
+"Fitxer on voleu desar el vostre informe d'error per a enviar-lo més tard."
+
+#: ../bug-buddy.schemas.in.h:6
+msgid "Last time Bug Buddy checked for updates"
+msgstr "Última vegada que Bug Buddy va comprovar si hi ha actualitzacions"
+
+#: ../bug-buddy.schemas.in.h:7
+msgid "Path in your local filesystem where sendmail or equivalent is located."
+msgstr ""
+"Camí al vostre sistema de fitxers local on es troba sendmail o un "
+"d'equivalent."
+
+#: ../bug-buddy.schemas.in.h:8
+msgid "Path to sendmail like mailer program"
+msgstr "Camí al programa de correu semblant a sendmail"
+
+#: ../bug-buddy.schemas.in.h:9
+msgid "Real name of user reporting the bug."
+msgstr "Nom real de l'usuari que està enviant l'informe d'error."
+
+#: ../bug-buddy.schemas.in.h:10
+msgid ""
+"This is the last time (UNIX timestamp) when Bug Buddy checked for updates of "
+"Bugzilla information."
+msgstr ""
+"Aquesta és l'última vegada (marca de temps UNIX) que Bug Buddy va comprovar "
+"si hi havien actualitzacions de la informació de Bugzilla."
+
+#: ../bug-buddy.schemas.in.h:11
+msgid ""
+"Use sendmail for submitting bug reports to GNOME Bugzilla. Right now, this "
+"is the only supported method."
+msgstr ""
+"Utilitza sendmail per a enviar els informes d'error al Bugzilla del GNOME. "
+"És l'únic mètode suportat per ara."
+
+#: ../bug-buddy.schemas.in.h:12
+msgid "Use sendmail to send bug reports"
+msgstr "Utilitza sendmail per a enviar informes d'error"

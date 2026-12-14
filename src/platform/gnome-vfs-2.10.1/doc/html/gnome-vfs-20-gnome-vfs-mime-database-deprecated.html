@@ -1,0 +1,500 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>gnome-vfs-mime-database-deprecated</title><meta name="generator" content="DocBook XSL Stylesheets V1.65.1"><link rel="home" href="index.html" title="GnomeVFS - Filesystem Abstraction library"><link rel="up" href="mime-registry.html" title="MIME Registry"><link rel="previous" href="gnome-vfs-20-gnome-vfs-mime-monitor.html" title="MIME Database Monitor"><link rel="next" href="gnome-vfs-20-gnome-vfs-application-registry.html" title="Deprecated Application Registry API"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="about.html" title="Introduction to GnomeVFS"><link rel="chapter" href="data-types.html" title="Basic Data Types"><link rel="chapter" href="gnome-vfs-file-and-dirs-ops.html" title="Files and Directories Manipulation"><link rel="chapter" href="volumes.html" title="Volumes and Drives Handling"><link rel="chapter" href="networking.html" title="Networking"><link rel="chapter" href="mime-registry.html" title="MIME Registry"><link rel="chapter" href="modules.html" title="Filesystem Modules"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="gnome-vfs-20-gnome-vfs-mime-monitor.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="mime-registry.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">GnomeVFS - Filesystem Abstraction library</th><td><a accesskey="n" href="gnome-vfs-20-gnome-vfs-application-registry.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="gnome-vfs-20-gnome-vfs-mime-database-deprecated"></a><div class="titlepage"><div></div><div></div></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">gnome-vfs-mime-database-deprecated</span></h2><p>gnome-vfs-mime-database-deprecated &#8212; </p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+
+
+enum        <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#GnomeVFSMimeActionType">GnomeVFSMimeActionType</a>;
+enum        <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#GnomeVFSMimeApplicationArgumentType">GnomeVFSMimeApplicationArgumentType</a>;
+            <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#GnomeVFSMimeAction">GnomeVFSMimeAction</a>;
+<a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#GnomeVFSMimeActionType">GnomeVFSMimeActionType</a> <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-get-default-action-type">gnome_vfs_mime_get_default_action_type</a>
+                                            (const char *mime_type);
+<a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#GnomeVFSMimeAction">GnomeVFSMimeAction</a>* <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-get-default-action">gnome_vfs_mime_get_default_action</a>
+                                            (const char *mime_type);
+GList*      <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-get-short-list-applications">gnome_vfs_mime_get_short_list_applications</a>
+                                            (const char *mime_type);
+GList*      <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-get-short-list-components">gnome_vfs_mime_get_short_list_components</a>
+                                            (const char *mime_type);
+<a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-set-default-action-type">gnome_vfs_mime_set_default_action_type</a>
+                                            (const char *mime_type,
+                                             <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#GnomeVFSMimeActionType">GnomeVFSMimeActionType</a> action_type);
+<a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-set-icon">gnome_vfs_mime_set_icon</a>      (const char *mime_type,
+                                             const char *filename);
+<a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-set-description">gnome_vfs_mime_set_description</a>
+                                            (const char *mime_type,
+                                             const char *description);
+<a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-set-can-be-executable">gnome_vfs_mime_set_can_be_executable</a>
+                                            (const char *mime_type,
+                                             gboolean new_value);
+<a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-set-short-list-applications">gnome_vfs_mime_set_short_list_applications</a>
+                                            (const char *mime_type,
+                                             GList *application_ids);
+<a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-set-short-list-components">gnome_vfs_mime_set_short_list_components</a>
+                                            (const char *mime_type,
+                                             GList *component_iids);
+<a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-add-application-to-short-list">gnome_vfs_mime_add_application_to_short_list</a>
+                                            (const char *mime_type,
+                                             const char *application_id);
+<a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-remove-application-from-short-list">gnome_vfs_mime_remove_application_from_short_list</a>
+                                            (const char *mime_type,
+                                             const char *application_id);
+<a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-add-component-to-short-list">gnome_vfs_mime_add_component_to_short_list</a>
+                                            (const char *mime_type,
+                                             const char *iid);
+<a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-remove-component-from-short-list">gnome_vfs_mime_remove_component_from_short_list</a>
+                                            (const char *mime_type,
+                                             const char *iid);
+<a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-add-extension">gnome_vfs_mime_add_extension</a> (const char *mime_type,
+                                             const char *extension);
+<a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-remove-extension">gnome_vfs_mime_remove_extension</a>
+                                            (const char *mime_type,
+                                             const char *extension);
+<a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-extend-all-applications">gnome_vfs_mime_extend_all_applications</a>
+                                            (const char *mime_type,
+                                             GList *application_ids);
+<a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-remove-from-all-applications">gnome_vfs_mime_remove_from_all_applications</a>
+                                            (const char *mime_type,
+                                             GList *application_ids);
+<a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a>* <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-application-new-from-id">gnome_vfs_mime_application_new_from_id</a>
+                                            (const char *id);
+void        <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-action-free">gnome_vfs_mime_action_free</a>      (<a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#GnomeVFSMimeAction">GnomeVFSMimeAction</a> *action);
+gboolean    <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-id-in-application-list">gnome_vfs_mime_id_in_application_list</a>
+                                            (const char *id,
+                                             GList *applications);
+gboolean    <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-id-in-component-list">gnome_vfs_mime_id_in_component_list</a>
+                                            (const char *iid,
+                                             GList *components);
+GList*      <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-remove-application-from-list">gnome_vfs_mime_remove_application_from_list</a>
+                                            (GList *applications,
+                                             const char *application_id,
+                                             gboolean *did_remove);
+GList*      <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-remove-component-from-list">gnome_vfs_mime_remove_component_from_list</a>
+                                            (GList *components,
+                                             const char *iid,
+                                             gboolean *did_remove);
+GList*      <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-id-list-from-component-list">gnome_vfs_mime_id_list_from_component_list</a>
+                                            (GList *components);
+GList*      <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-id-list-from-application-list">gnome_vfs_mime_id_list_from_application_list</a>
+                                            (GList *applications);
+void        <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-freeze">gnome_vfs_mime_freeze</a>           (void);
+void        <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-thaw">gnome_vfs_mime_thaw</a>             (void);
+void        <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-info-reload">gnome_vfs_mime_info_reload</a>      (void);
+gboolean    <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-type-is-known">gnome_vfs_mime_type_is_known</a>    (const char *mime_type);
+const char* <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-get-value">gnome_vfs_mime_get_value</a>        (const char *mime_type,
+                                             const char *key);
+<a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-set-value">gnome_vfs_mime_set_value</a>     (const char *mime_type,
+                                             const char *key,
+                                             const char *value);
+GList*      <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-get-key-list">gnome_vfs_mime_get_key_list</a>     (const char *mime_type);
+void        <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-keys-list-free">gnome_vfs_mime_keys_list_free</a>   (GList *mime_type_list);
+GList*      <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-get-extensions-list">gnome_vfs_mime_get_extensions_list</a>
+                                            (const char *mime_type);
+void        <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-extensions-list-free">gnome_vfs_mime_extensions_list_free</a>
+                                            (GList *list);
+char*       <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-get-extensions-string">gnome_vfs_mime_get_extensions_string</a>
+                                            (const char *mime_type);
+char*       <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-get-extensions-pretty-string">gnome_vfs_mime_get_extensions_pretty_string</a>
+                                            (const char *mime_type);
+GList*      <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-get-registered-mime-types">gnome_vfs_get_registered_mime_types</a>
+                                            (void);
+void        <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-registered-mime-type-list-free">gnome_vfs_mime_registered_mime_type_list_free</a>
+                                            (GList *list);
+<a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-set-registered-type-key">gnome_vfs_mime_set_registered_type_key</a>
+                                            (const char *mime_type,
+                                             const char *key,
+                                             const char *data);
+<a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-set-extensions-list">gnome_vfs_mime_set_extensions_list</a>
+                                            (const char *mime_type,
+                                             const char *extensions_list);
+void        <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-registered-mime-type-delete">gnome_vfs_mime_registered_mime_type_delete</a>
+                                            (const char *mime_type);
+void        <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-reset">gnome_vfs_mime_reset</a>            (void);
+</pre></div><div class="refsect1" lang="en"><a name="id2937124"></a><h2>Description</h2><p>
+
+</p></div><div class="refsect1" lang="en"><a name="id2937134"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2937139"></a><h3><a name="GnomeVFSMimeActionType"></a>enum GnomeVFSMimeActionType</h3><a class="indexterm" name="id2937150"></a><pre class="programlisting">typedef enum {
+	GNOME_VFS_MIME_ACTION_TYPE_NONE,
+	GNOME_VFS_MIME_ACTION_TYPE_APPLICATION,
+	GNOME_VFS_MIME_ACTION_TYPE_COMPONENT
+} GnomeVFSMimeActionType;
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">GnomeVFSMimeActionType</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2937180"></a><h3><a name="GnomeVFSMimeApplicationArgumentType"></a>enum GnomeVFSMimeApplicationArgumentType</h3><a class="indexterm" name="id2937193"></a><pre class="programlisting">typedef enum {
+	GNOME_VFS_MIME_APPLICATION_ARGUMENT_TYPE_URIS,
+	GNOME_VFS_MIME_APPLICATION_ARGUMENT_TYPE_PATHS,
+	GNOME_VFS_MIME_APPLICATION_ARGUMENT_TYPE_URIS_FOR_NON_FILES
+} GnomeVFSMimeApplicationArgumentType;
+</pre><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2937211"></a><h3><a name="GnomeVFSMimeAction"></a>GnomeVFSMimeAction</h3><a class="indexterm" name="id2937221"></a><pre class="programlisting">typedef struct {
+	GnomeVFSMimeActionType action_type;
+	union {
+		Bonobo_ServerInfo *component;
+		void *dummy_component;
+		GnomeVFSMimeApplication *application;
+} GnomeVFSMimeAction;
+</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">GnomeVFSMimeAction</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+This data structure describes an action that can be done 
+on a file.</p><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2937256"></a><h3><a name="gnome-vfs-mime-get-default-action-type"></a>gnome_vfs_mime_get_default_action_type ()</h3><a class="indexterm" name="id2937268"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#GnomeVFSMimeActionType">GnomeVFSMimeActionType</a> gnome_vfs_mime_get_default_action_type
+                                            (const char *mime_type);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_get_default_action_type</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+Query the MIME database for the type of action to be performed on a particular MIME type by default.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td> A const char * containing a mime type, e.g. "application/x-php"
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> The type of action to be performed on a file of 
+MIME type, <i class="parameter"><tt>mime_type</tt></i> by default.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2937353"></a><h3><a name="gnome-vfs-mime-get-default-action"></a>gnome_vfs_mime_get_default_action ()</h3><a class="indexterm" name="id2937365"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#GnomeVFSMimeAction">GnomeVFSMimeAction</a>* gnome_vfs_mime_get_default_action
+                                            (const char *mime_type);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_get_default_action</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+Query the MIME database for default action associated with a particular MIME type <i class="parameter"><tt>mime_type</tt></i>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td> A const char * containing a mime type, e.g. "application/x-php"
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> A GnomeVFSMimeAction representing the default action to perform upon
+file of type <i class="parameter"><tt>mime_type</tt></i>.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2937454"></a><h3><a name="gnome-vfs-mime-get-short-list-applications"></a>gnome_vfs_mime_get_short_list_applications ()</h3><a class="indexterm" name="id2937466"></a><pre class="programlisting">GList*      gnome_vfs_mime_get_short_list_applications
+                                            (const char *mime_type);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_get_short_list_applications</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+Return an alphabetically sorted list of GnomeVFSMimeApplication data
+structures for the requested mime type. GnomeVFS no longer supports the
+concept of a "short list" of applications that the user might be interested
+in.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td> A const char * containing a mime type, e.g. "image/png"
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> A GList * where the elements are GnomeVFSMimeApplication *
+representing various applications to display in the short list for <i class="parameter"><tt>mime_type</tt></i>.
+
+<i class="parameter"><tt>Deprecated</tt></i>: Use <a href="gnome-vfs-20-gnome-vfs-mime-database.html#gnome-vfs-mime-get-all-applications"><tt class="function">gnome_vfs_mime_get_all_applications()</tt></a> instead.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2937571"></a><h3><a name="gnome-vfs-mime-get-short-list-components"></a>gnome_vfs_mime_get_short_list_components ()</h3><a class="indexterm" name="id2937582"></a><pre class="programlisting">GList*      gnome_vfs_mime_get_short_list_components
+                                            (const char *mime_type);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_get_short_list_components</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+Return an unsorted sorted list of Bonobo_ServerInfo * data structures for the
+requested mime type.  GnomeVFS no longer supports the concept of a "short
+list" of applications that the user might be interested in.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td> A const char * containing a mime type, e.g. "image/png"
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> A GList * where the elements are Bonobo_ServerInfo *
+representing various components to display in the short list for <i class="parameter"><tt>mime_type</tt></i>.
+
+<i class="parameter"><tt>Deprecated</tt></i>: Use <a href="gnome-vfs-20-gnome-vfs-mime-database.html#gnome-vfs-mime-get-all-components"><tt class="function">gnome_vfs_mime_get_all_components()</tt></a> instead.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2937686"></a><h3><a name="gnome-vfs-mime-set-default-action-type"></a>gnome_vfs_mime_set_default_action_type ()</h3><a class="indexterm" name="id2937697"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> gnome_vfs_mime_set_default_action_type
+                                            (const char *mime_type,
+                                             <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#GnomeVFSMimeActionType">GnomeVFSMimeActionType</a> action_type);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_set_default_action_type</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+Sets the default action type to be performed on files of MIME type <i class="parameter"><tt>mime_type</tt></i>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td> A const char * containing a mime type, e.g. "image/png"
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>action_type</tt></i> :</span></td><td> A GnomeVFSMimeActionType containing the action to perform by default
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> A GnomeVFSResult indicating the success of the operation or reporting 
+any errors encountered.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2937804"></a><h3><a name="gnome-vfs-mime-set-icon"></a>gnome_vfs_mime_set_icon ()</h3><a class="indexterm" name="id2937815"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> gnome_vfs_mime_set_icon      (const char *mime_type,
+                                             const char *filename);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_set_icon</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+Set the icon entry for a particular MIME type in the MIME database. Note that
+icon entries need not necessarily contain the full path, and do not necessarily need to
+specify an extension. So "i-regular", "my-special-icon.png", and "some-icon"
+are all valid icon filenames.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td> A const char * containing a  MIME type
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>filename</tt></i> :</span></td><td> a const char * containing an image filename
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> A GnomeVFSResult indicating the success of the operation
+or any errors that may have occurred.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2937917"></a><h3><a name="gnome-vfs-mime-set-description"></a>gnome_vfs_mime_set_description ()</h3><a class="indexterm" name="id2937928"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> gnome_vfs_mime_set_description
+                                            (const char *mime_type,
+                                             const char *description);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_set_description</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+Set the description of this MIME type in the MIME database. The description
+should be something like "Gnumeric spreadsheet".</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td> A const char * containing a mime type
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>description</tt></i> :</span></td><td> A description of this MIME type
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> GnomeVFSResult indicating the success of the operation or any
+errors that may have occurred.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2938029"></a><h3><a name="gnome-vfs-mime-set-can-be-executable"></a>gnome_vfs_mime_set_can_be_executable ()</h3><a class="indexterm" name="id2938041"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> gnome_vfs_mime_set_can_be_executable
+                                            (const char *mime_type,
+                                             gboolean new_value);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_set_can_be_executable</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+Set whether files of this MIME type might conceivably be executable.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td> A const char * containing a mime type
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>new_value</tt></i> :</span></td><td> A boolean value indicating whether <i class="parameter"><tt>mime_type</tt></i> could be executable.
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> GnomeVFSResult indicating the success of the operation or any
+errors that may have occurred.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2938147"></a><h3><a name="gnome-vfs-mime-set-short-list-applications"></a>gnome_vfs_mime_set_short_list_applications ()</h3><a class="indexterm" name="id2938159"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> gnome_vfs_mime_set_short_list_applications
+                                            (const char *mime_type,
+                                             GList *application_ids);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_set_short_list_applications</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+Set the short list of applications for the specified MIME type. The short list
+contains applications recommended for possible selection by the user.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td> A const char * containing a mime type, e.g. "application/x-php"
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>application_ids</tt></i> :</span></td><td> GList of const char * application ids
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> A GnomeVFSResult indicating the success of the operation or reporting 
+any errors encountered.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2938260"></a><h3><a name="gnome-vfs-mime-set-short-list-components"></a>gnome_vfs_mime_set_short_list_components ()</h3><a class="indexterm" name="id2938272"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> gnome_vfs_mime_set_short_list_components
+                                            (const char *mime_type,
+                                             GList *component_iids);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_set_short_list_components</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+Set the short list of components for the specified MIME type. The short list
+contains companents recommended for possible selection by the user. *</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td> A const char * containing a mime type, e.g. "application/x-php"
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>component_iids</tt></i> :</span></td><td> GList of const char * OAF IIDs
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> A GnomeVFSResult indicating the success of the operation or reporting 
+any errors encountered.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2938374"></a><h3><a name="gnome-vfs-mime-add-application-to-short-list"></a>gnome_vfs_mime_add_application_to_short_list ()</h3><a class="indexterm" name="id2938385"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> gnome_vfs_mime_add_application_to_short_list
+                                            (const char *mime_type,
+                                             const char *application_id);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_add_application_to_short_list</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+Add an application to the short list for MIME type <i class="parameter"><tt>mime_type</tt></i>. The short list contains
+applications recommended for display as choices to the user for a particular MIME type.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td> A const char * containing a mime type, e.g. "application/x-php"
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>application_id</tt></i> :</span></td><td> const char * containing the application's id in the MIME database
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> A GnomeVFSResult indicating the success of the operation or reporting 
+any errors encountered.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2938494"></a><h3><a name="gnome-vfs-mime-remove-application-from-short-list"></a>gnome_vfs_mime_remove_application_from_short_list ()</h3><a class="indexterm" name="id2938507"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> gnome_vfs_mime_remove_application_from_short_list
+                                            (const char *mime_type,
+                                             const char *application_id);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_remove_application_from_short_list</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+Remove an application from the short list for MIME type <i class="parameter"><tt>mime_type</tt></i>. The short list contains
+applications recommended for display as choices to the user for a particular MIME type.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td> A const char * containing a mime type, e.g. "application/x-php"
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>application_id</tt></i> :</span></td><td> const char * containing the application's id in the MIME database
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> A GnomeVFSResult indicating the success of the operation or reporting 
+any errors encountered.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2938615"></a><h3><a name="gnome-vfs-mime-add-component-to-short-list"></a>gnome_vfs_mime_add_component_to_short_list ()</h3><a class="indexterm" name="id2938628"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> gnome_vfs_mime_add_component_to_short_list
+                                            (const char *mime_type,
+                                             const char *iid);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_add_component_to_short_list</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+Add a component to the short list for MIME type <i class="parameter"><tt>mime_type</tt></i>. The short list contains
+components recommended for display as choices to the user for a particular MIME type.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td> A const char * containing a mime type, e.g. "application/x-php"
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>iid</tt></i> :</span></td><td> const char * containing the component's OAF IID
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> A GnomeVFSResult indicating the success of the operation or reporting 
+any errors encountered.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2938735"></a><h3><a name="gnome-vfs-mime-remove-component-from-short-list"></a>gnome_vfs_mime_remove_component_from_short_list ()</h3><a class="indexterm" name="id2938747"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> gnome_vfs_mime_remove_component_from_short_list
+                                            (const char *mime_type,
+                                             const char *iid);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_remove_component_from_short_list</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+Remove a component from the short list for MIME type <i class="parameter"><tt>mime_type</tt></i>. The short list contains
+components recommended for display as choices to the user for a particular MIME type.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td> A const char * containing a mime type, e.g. "application/x-php"
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>iid</tt></i> :</span></td><td> const char * containing the component's OAF IID
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> A GnomeVFSResult indicating the success of the operation or reporting 
+any errors encountered.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2938855"></a><h3><a name="gnome-vfs-mime-add-extension"></a>gnome_vfs_mime_add_extension ()</h3><a class="indexterm" name="id2938866"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> gnome_vfs_mime_add_extension (const char *mime_type,
+                                             const char *extension);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_add_extension</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+Add a file extension to the specificed MIME type in the MIME database.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td> The mime type to add the mapping to.
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>extension</tt></i> :</span></td><td> The extension to add (e.g. "txt")
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> GnomeVFSResult indicating the success of the operation or any
+errors that may have occurred.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2938965"></a><h3><a name="gnome-vfs-mime-remove-extension"></a>gnome_vfs_mime_remove_extension ()</h3><a class="indexterm" name="id2938977"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> gnome_vfs_mime_remove_extension
+                                            (const char *mime_type,
+                                             const char *extension);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_remove_extension</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+Removes a file extension from the specificed MIME type in the MIME database.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td> The mime type to remove the extension from
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>extension</tt></i> :</span></td><td> The extension to remove
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> GnomeVFSResult indicating the success of the operation or any
+errors that may have occurred.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2939076"></a><h3><a name="gnome-vfs-mime-extend-all-applications"></a>gnome_vfs_mime_extend_all_applications ()</h3><a class="indexterm" name="id2939088"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> gnome_vfs_mime_extend_all_applications
+                                            (const char *mime_type,
+                                             GList *application_ids);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_extend_all_applications</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+Register <i class="parameter"><tt>mime_type</tt></i> as being handled by all applications list in <i class="parameter"><tt>application_ids</tt></i>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td> A const char * containing a mime type, e.g. "application/x-php"
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>application_ids</tt></i> :</span></td><td> a GList of const char * containing application ids
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> A GnomeVFSResult indicating the success of the operation or reporting 
+any errors encountered.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2939200"></a><h3><a name="gnome-vfs-mime-remove-from-all-applications"></a>gnome_vfs_mime_remove_from_all_applications ()</h3><a class="indexterm" name="id2939213"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> gnome_vfs_mime_remove_from_all_applications
+                                            (const char *mime_type,
+                                             GList *application_ids);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_remove_from_all_applications</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+Remove <i class="parameter"><tt>mime_type</tt></i> as a handled type from every application in <i class="parameter"><tt>application_ids</tt></i></p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td> A const char * containing a mime type, e.g. "application/x-php"
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>application_ids</tt></i> :</span></td><td> a GList of const char * containing application ids
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> A GnomeVFSResult indicating the success of the operation or reporting 
+any errors encountered.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2939323"></a><h3><a name="gnome-vfs-mime-application-new-from-id"></a>gnome_vfs_mime_application_new_from_id ()</h3><a class="indexterm" name="id2939335"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-mime-database.html#GnomeVFSMimeApplication">GnomeVFSMimeApplication</a>* gnome_vfs_mime_application_new_from_id
+                                            (const char *id);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_application_new_from_id</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+Fetches the GnomeVFSMimeApplication associated with the specified
+application ID from the MIME database.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>id</tt></i> :</span></td><td> A const char * containing an application id
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> GnomeVFSMimeApplication * corresponding to <i class="parameter"><tt>id</tt></i>
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2939418"></a><h3><a name="gnome-vfs-mime-action-free"></a>gnome_vfs_mime_action_free ()</h3><a class="indexterm" name="id2939430"></a><pre class="programlisting">void        gnome_vfs_mime_action_free      (<a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#GnomeVFSMimeAction">GnomeVFSMimeAction</a> *action);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_action_free</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+Frees a GnomeVFSMimeAction *.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>action</tt></i> :</span></td><td> The GnomeVFSMimeAction to be freed
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2939493"></a><h3><a name="gnome-vfs-mime-id-in-application-list"></a>gnome_vfs_mime_id_in_application_list ()</h3><a class="indexterm" name="id2939505"></a><pre class="programlisting">gboolean    gnome_vfs_mime_id_in_application_list
+                                            (const char *id,
+                                             GList *applications);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_id_in_application_list</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+Check whether an application id is in a list of GnomeVFSMimeApplications.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>id</tt></i> :</span></td><td> An application id.
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>applications</tt></i> :</span></td><td> A GList * whose nodes are GnomeVFSMimeApplications, such as the
+result of <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-get-short-list-applications"><tt class="function">gnome_vfs_mime_get_short_list_applications()</tt></a>.
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> TRUE if an application whose id matches <i class="parameter"><tt>id</tt></i> is in <i class="parameter"><tt>applications</tt></i>.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2939627"></a><h3><a name="gnome-vfs-mime-id-in-component-list"></a>gnome_vfs_mime_id_in_component_list ()</h3><a class="indexterm" name="id2939639"></a><pre class="programlisting">gboolean    gnome_vfs_mime_id_in_component_list
+                                            (const char *iid,
+                                             GList *components);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_id_in_component_list</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+Check whether a component iid is in a list of Bonobo_ServerInfos.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>iid</tt></i> :</span></td><td> A component iid.
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>components</tt></i> :</span></td><td> A GList * whose nodes are Bonobo_ServerInfos, such as the
+result of <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-get-short-list-components"><tt class="function">gnome_vfs_mime_get_short_list_components()</tt></a>.
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> TRUE if a component whose iid matches <i class="parameter"><tt>iid</tt></i> is in <i class="parameter"><tt>components</tt></i>.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2939759"></a><h3><a name="gnome-vfs-mime-remove-application-from-list"></a>gnome_vfs_mime_remove_application_from_list ()</h3><a class="indexterm" name="id2939772"></a><pre class="programlisting">GList*      gnome_vfs_mime_remove_application_from_list
+                                            (GList *applications,
+                                             const char *application_id,
+                                             gboolean *did_remove);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_remove_application_from_list</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+Remove an application specified by id from a list of GnomeVFSMimeApplications.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>applications</tt></i> :</span></td><td> A GList * whose nodes are GnomeVFSMimeApplications, such as the
+result of <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-get-short-list-applications"><tt class="function">gnome_vfs_mime_get_short_list_applications()</tt></a>.
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>application_id</tt></i> :</span></td><td> The id of an application to remove from <i class="parameter"><tt>applications</tt></i>.
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>did_remove</tt></i> :</span></td><td> If non-NULL, this is filled in with TRUE if the application
+was found in the list, FALSE otherwise.
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> The modified list. If the application is not found, the list will 
+be unchanged.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2939912"></a><h3><a name="gnome-vfs-mime-remove-component-from-list"></a>gnome_vfs_mime_remove_component_from_list ()</h3><a class="indexterm" name="id2939925"></a><pre class="programlisting">GList*      gnome_vfs_mime_remove_component_from_list
+                                            (GList *components,
+                                             const char *iid,
+                                             gboolean *did_remove);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_remove_component_from_list</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+Remove a component specified by iid from a list of Bonobo_ServerInfos.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>components</tt></i> :</span></td><td> A GList * whose nodes are Bonobo_ServerInfos, such as the
+result of <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-get-short-list-components"><tt class="function">gnome_vfs_mime_get_short_list_components()</tt></a>.
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>iid</tt></i> :</span></td><td> The iid of a component to remove from <i class="parameter"><tt>components</tt></i>.
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>did_remove</tt></i> :</span></td><td> If non-NULL, this is filled in with TRUE if the component
+was found in the list, FALSE otherwise.
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> The modified list. If the component is not found, the list will 
+be unchanged.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2940064"></a><h3><a name="gnome-vfs-mime-id-list-from-component-list"></a>gnome_vfs_mime_id_list_from_component_list ()</h3><a class="indexterm" name="id2940077"></a><pre class="programlisting">GList*      gnome_vfs_mime_id_list_from_component_list
+                                            (GList *components);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_id_list_from_component_list</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+Create a list of component iids from a list of Bonobo_ServerInfos.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>components</tt></i> :</span></td><td> A GList * whose nodes are Bonobo_ServerInfos, such as the
+result of <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-get-short-list-components"><tt class="function">gnome_vfs_mime_get_short_list_components()</tt></a>.
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> A new list where each Bonobo_ServerInfo in the original
+list is replaced by a char * with the component's iid. The original list is
+not modified.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2940167"></a><h3><a name="gnome-vfs-mime-id-list-from-application-list"></a>gnome_vfs_mime_id_list_from_application_list ()</h3><a class="indexterm" name="id2940179"></a><pre class="programlisting">GList*      gnome_vfs_mime_id_list_from_application_list
+                                            (GList *applications);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_id_list_from_application_list</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+Create a list of application ids from a list of GnomeVFSMimeApplications.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>applications</tt></i> :</span></td><td> A GList * whose nodes are GnomeVFSMimeApplications, such as the
+result of <a href="gnome-vfs-20-gnome-vfs-mime-database-deprecated.html#gnome-vfs-mime-get-short-list-applications"><tt class="function">gnome_vfs_mime_get_short_list_applications()</tt></a>.
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> A new list where each GnomeVFSMimeApplication in the original
+list is replaced by a char * with the application's id. The original list is
+not modified.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2940271"></a><h3><a name="gnome-vfs-mime-freeze"></a>gnome_vfs_mime_freeze ()</h3><a class="indexterm" name="id2940282"></a><pre class="programlisting">void        gnome_vfs_mime_freeze           (void);</pre><p>
+Freezes the mime data so that you can do multiple
+updates to the dat in one batch without needing
+to back the files to disk or readind them</p><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2940309"></a><h3><a name="gnome-vfs-mime-thaw"></a>gnome_vfs_mime_thaw ()</h3><a class="indexterm" name="id2940319"></a><pre class="programlisting">void        gnome_vfs_mime_thaw             (void);</pre><p>
+UnFreezes the mime data so that you can do multiple
+updates to the dat in one batch without needing
+to back the files to disk or readind them</p><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2940345"></a><h3><a name="gnome-vfs-mime-info-reload"></a>gnome_vfs_mime_info_reload ()</h3><a class="indexterm" name="id2940357"></a><pre class="programlisting">void        gnome_vfs_mime_info_reload      (void);</pre><p>
+Reload the MIME database from disk and notify any listeners
+holding active <span class="type">GnomeVFSMIMEMonitor</span> objects.</p><p>
+
+</p></div><hr><div class="refsect2" lang="en"><a name="id2940391"></a><h3><a name="gnome-vfs-mime-type-is-known"></a>gnome_vfs_mime_type_is_known ()</h3><a class="indexterm" name="id2940402"></a><pre class="programlisting">gboolean    gnome_vfs_mime_type_is_known    (const char *mime_type);</pre><p>
+This function returns TRUE if <i class="parameter"><tt>mime_type</tt></i> is in the MIME database at all.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td> a mime type.
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> TRUE if anything is known about <i class="parameter"><tt>mime_type</tt></i>, otherwise FALSE
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2940476"></a><h3><a name="gnome-vfs-mime-get-value"></a>gnome_vfs_mime_get_value ()</h3><a class="indexterm" name="id2940487"></a><pre class="programlisting">const char* gnome_vfs_mime_get_value        (const char *mime_type,
+                                             const char *key);</pre><p>
+This function retrieves the value associated with <i class="parameter"><tt>key</tt></i> in
+the given GnomeMimeContext.  The string is private, you
+should not free the result.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td> a mime type.
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>key</tt></i> :</span></td><td> A key to lookup for the given mime-type
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> GNOME_VFS_OK if the operation succeeded, otherwise an error code
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2940579"></a><h3><a name="gnome-vfs-mime-set-value"></a>gnome_vfs_mime_set_value ()</h3><a class="indexterm" name="id2940590"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> gnome_vfs_mime_set_value     (const char *mime_type,
+                                             const char *key,
+                                             const char *value);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_set_value</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+This function is going to set the value
+associated to the key and it will save it
+to the user' file if necessary.
+You should not free the key/values passed to
+this function. They are used internally.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td> a mime type.
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>key</tt></i> :</span></td><td> a key to store the value in.
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>value</tt></i> :</span></td><td> the value to store in the key.
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> GNOME_VFS_OK if the operation succeeded, otherwise an error code
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2940712"></a><h3><a name="gnome-vfs-mime-get-key-list"></a>gnome_vfs_mime_get_key_list ()</h3><a class="indexterm" name="id2940723"></a><pre class="programlisting">GList*      gnome_vfs_mime_get_key_list     (const char *mime_type);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_get_key_list</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2940792"></a><h3><a name="gnome-vfs-mime-keys-list-free"></a>gnome_vfs_mime_keys_list_free ()</h3><a class="indexterm" name="id2940803"></a><pre class="programlisting">void        gnome_vfs_mime_keys_list_free   (GList *mime_type_list);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_keys_list_free</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type_list</tt></i> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2940862"></a><h3><a name="gnome-vfs-mime-get-extensions-list"></a>gnome_vfs_mime_get_extensions_list ()</h3><a class="indexterm" name="id2940874"></a><pre class="programlisting">GList*      gnome_vfs_mime_get_extensions_list
+                                            (const char *mime_type);</pre><p>
+Get the file extensions associated with mime type <i class="parameter"><tt>mime_type</tt></i>.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td> type to get the extensions of
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> a GList of char *s
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2940942"></a><h3><a name="gnome-vfs-mime-extensions-list-free"></a>gnome_vfs_mime_extensions_list_free ()</h3><a class="indexterm" name="id2940954"></a><pre class="programlisting">void        gnome_vfs_mime_extensions_list_free
+                                            (GList *list);</pre><p>
+Call this function on the list returned by gnome_vfs_mime_extensions
+to free the list and all of its elements.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>list</tt></i> :</span></td><td> the extensions list
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2941006"></a><h3><a name="gnome-vfs-mime-get-extensions-string"></a>gnome_vfs_mime_get_extensions_string ()</h3><a class="indexterm" name="id2941017"></a><pre class="programlisting">char*       gnome_vfs_mime_get_extensions_string
+                                            (const char *mime_type);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_get_extensions_string</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2941087"></a><h3><a name="gnome-vfs-mime-get-extensions-pretty-string"></a>gnome_vfs_mime_get_extensions_pretty_string ()</h3><a class="indexterm" name="id2941100"></a><pre class="programlisting">char*       gnome_vfs_mime_get_extensions_pretty_string
+                                            (const char *mime_type);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_get_extensions_pretty_string</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2941170"></a><h3><a name="gnome-vfs-get-registered-mime-types"></a>gnome_vfs_get_registered_mime_types ()</h3><a class="indexterm" name="id2941182"></a><pre class="programlisting">GList*      gnome_vfs_get_registered_mime_types
+                                            (void);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_get_registered_mime_types</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2941231"></a><h3><a name="gnome-vfs-mime-registered-mime-type-list-free"></a>gnome_vfs_mime_registered_mime_type_list_free ()</h3><a class="indexterm" name="id2941243"></a><pre class="programlisting">void        gnome_vfs_mime_registered_mime_type_list_free
+                                            (GList *list);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_registered_mime_type_list_free</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>list</tt></i> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2941303"></a><h3><a name="gnome-vfs-mime-set-registered-type-key"></a>gnome_vfs_mime_set_registered_type_key ()</h3><a class="indexterm" name="id2941315"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> gnome_vfs_mime_set_registered_type_key
+                                            (const char *mime_type,
+                                             const char *key,
+                                             const char *data);</pre><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>key</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>data</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2941415"></a><h3><a name="gnome-vfs-mime-set-extensions-list"></a>gnome_vfs_mime_set_extensions_list ()</h3><a class="indexterm" name="id2941427"></a><pre class="programlisting"><a href="gnome-vfs-20-gnome-vfs-result.html#GnomeVFSResult">GnomeVFSResult</a> gnome_vfs_mime_set_extensions_list
+                                            (const char *mime_type,
+                                             const char *extensions_list);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_set_extensions_list</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><i class="parameter"><tt>extensions_list</tt></i> :</span></td><td>
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2941518"></a><h3><a name="gnome-vfs-mime-registered-mime-type-delete"></a>gnome_vfs_mime_registered_mime_type_delete ()</h3><a class="indexterm" name="id2941531"></a><pre class="programlisting">void        gnome_vfs_mime_registered_mime_type_delete
+                                            (const char *mime_type);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_registered_mime_type_delete</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><i class="parameter"><tt>mime_type</tt></i> :</span></td><td>
+
+
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2941591"></a><h3><a name="gnome-vfs-mime-reset"></a>gnome_vfs_mime_reset ()</h3><a class="indexterm" name="id2941602"></a><pre class="programlisting">void        gnome_vfs_mime_reset            (void);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><tt class="literal">gnome_vfs_mime_reset</tt> is deprecated and should not be used in newly-written code.</p></div><p>
+
+</p></div></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="gnome-vfs-20-gnome-vfs-mime-monitor.html"><b>&lt;&lt; MIME Database Monitor</b></a></td><td align="right"><a accesskey="n" href="gnome-vfs-20-gnome-vfs-application-registry.html"><b>Deprecated Application Registry API &gt;&gt;</b></a></td></tr></table></body></html>

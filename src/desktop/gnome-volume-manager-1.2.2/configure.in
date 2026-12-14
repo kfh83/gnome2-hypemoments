@@ -1,0 +1,101 @@
+AC_PREREQ(2.52)
+
+AC_INIT(gnome-volume-manager, 1.2.2)
+AC_CONFIG_SRCDIR(src)
+AM_INIT_AUTOMAKE(AC_PACKAGE_NAME, AC_PACKAGE_VERSION)
+AM_CONFIG_HEADER(config.h)
+
+AC_PROG_CC
+
+
+AC_PATH_PROG(mount_path, mount, no)
+AC_PATH_PROG(umount_path, umount, no)
+AC_PATH_PROG(nautilus_path, nautilus, no)
+
+AC_DEFINE_UNQUOTED([BIN_MOUNT], ["${mount_path}"], [path to mount])
+AC_DEFINE_UNQUOTED([BIN_UMOUNT], ["${umount_path}"], [path to umount])
+AC_DEFINE_UNQUOTED([BIN_NAUTILUS], ["${nautilus_path}"], [nautilus command])
+
+
+
+changequote(,)dnl
+if test "x$GCC" = "xyes"; then
+  case " $CFLAGS " in
+  *[\ \	]-W[\ \	]*) ;;
+  *) CFLAGS="$CFLAGS -W" ;;
+  esac
+
+  case " $CFLAGS " in
+  *[\ \	]-Waggregate-return[\ \	]*) ;;
+  *) CFLAGS="$CFLAGS -Waggregate-return" ;;
+  esac
+
+  case " $CFLAGS " in
+  *[\ \	]-Wmissing-prototypes[\ \	]*) ;;
+  *) CFLAGS="$CFLAGS -Wmissing-prototypes" ;;
+  esac
+
+  case " $CFLAGS " in
+  *[\ \	]-Wmissing-declarations[\ \	]*) ;;
+  *) CFLAGS="$CFLAGS -Wmissing-declarations" ;;
+  esac
+
+  case " $CFLAGS " in
+  *[\ \	]-Wcast-align[\ \	]*) ;;
+  *) CFLAGS="$CFLAGS -Wcast-align" ;;
+  esac
+
+  case " $CFLAGS " in
+  *[\ \	]-Wbad-function-cast[\ \	]*) ;;
+  *) CFLAGS="$CFLAGS -Wbad-function-cast" ;;
+  esac
+
+  case " $CFLAGS " in
+  *[\ \	]-Wdisabled-optimization[\ \	]*) ;;
+  *) CFLAGS="$CFLAGS -Wdisabled-optimization" ;;
+  esac
+
+  case " $CFLAGS " in
+  *[\ \	]-Wpointer-arith[\ \	]*) ;;
+  *) CFLAGS="$CFLAGS -Wpointer-arith" ;;
+  esac
+
+  case " $CFLAGS " in
+  *[\ \	]-Wredundant-decls[\ \	]*) ;;
+  *) CFLAGS="$CFLAGS -Wredundant-decls" ;;
+  esac
+
+  case " $CFLAGS " in
+  *[\ \	]-Wcast-qual[\ \	]*) ;;
+  *) CFLAGS="$CFLAGS -Wcast-qual" ;;
+  esac
+fi
+changequote([,])dnl
+
+ALL_LINGUAS="ang ar az bg bn bs ca cs da de el en_CA en_GB es et eu fa fi fr gl gu hi hr hu id is it ja ko lt mk mn ms nb ne nl no or pa pl pt pt_BR ro ru rw sk sq sr sr@Latn sv ta th tr uk vi xh zh_CN zh_TW"
+AC_SUBST(ALL_LINGUAS)
+
+AC_DEFINE_UNQUOTED(GETTEXT_PACKAGE, AC_PACKAGE_NAME, [foo])
+GETTEXT_PACKAGE=AC_PACKAGE_NAME
+AC_SUBST(GETTEXT_PACKAGE)
+
+AC_PROG_INTLTOOL([0.27.2])
+AM_GLIB_GNU_GETTEXT
+
+PKG_CHECK_MODULES(GVM, libgnomeui-2.0 dbus-glib-1 >= 0.20 hal >= 0.2.98 gtk+-2.0 >= 2.6.0)
+AC_SUBST(GVM_CFLAGS)
+AC_SUBST(GVM_LIBS)
+
+PKG_CHECK_MODULES(CAPPLET, libgnomeui-2.0 >= 2.1.5 libglade-2.0 hal >= 0.2.98  gtk+-2.0 >= 2.6.0)
+AC_SUBST(CAPPLET_CFLAGS)
+AC_SUBST(CAPPLET_LIBS)
+
+AC_PATH_PROG(GCONFTOOL, gconftool-2)
+AM_GCONF_SOURCE_2
+
+AC_OUTPUT([
+Makefile
+src/Makefile
+po/Makefile.in
+gnome-volume-manager.spec
+])

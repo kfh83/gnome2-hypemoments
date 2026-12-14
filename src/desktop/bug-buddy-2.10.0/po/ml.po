@@ -1,0 +1,772 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FSF-India <locale@gnu.org.in>, 2003.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version:bug-buddy.HEAD\n"
+"POT-Creation-Date: 2003-06-06 03:47+0200\n"
+"PO-Revision-Date: 2003-07-05 10:29+0530\n"
+"Last-Translator: FSF-India <locale@gnu.org.in>\n"
+"Language-Team: Malayalam <locale@gnu.org.in>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/bug-buddy.c:56
+msgid "Submit bug report"
+msgstr ""
+
+#: src/bug-buddy.c:57
+msgid "Only send report to yourself"
+msgstr ""
+
+#: src/bug-buddy.c:58
+msgid "Save report to file"
+msgstr ""
+
+#: src/bug-buddy.c:63
+msgid "crashed application"
+msgstr ""
+
+#: src/bug-buddy.c:64
+msgid "core file"
+msgstr ""
+
+#: src/bug-buddy.c:65
+msgid "nothing"
+msgstr "ഒന്നുമില്ല"
+
+#: src/bug-buddy.c:74
+msgid "Name of contact"
+msgstr ""
+
+#: src/bug-buddy.c:74
+msgid "NAME"
+msgstr "പേര‌്"
+
+#: src/bug-buddy.c:75
+msgid "Email address of contact"
+msgstr ""
+
+#: src/bug-buddy.c:75
+msgid "EMAIL"
+msgstr ""
+
+#: src/bug-buddy.c:76
+msgid "Package containing the program"
+msgstr ""
+
+#: src/bug-buddy.c:76
+msgid "PACKAGE"
+msgstr ""
+
+#: src/bug-buddy.c:77
+msgid "Version of the package"
+msgstr ""
+
+#: src/bug-buddy.c:77
+msgid "VERSION"
+msgstr ""
+
+#: src/bug-buddy.c:78
+msgid "File name of crashed program"
+msgstr ""
+
+#: src/bug-buddy.c:78 src/bug-buddy.c:80 src/bug-buddy.c:81
+msgid "FILE"
+msgstr "FILE"
+
+#: src/bug-buddy.c:79
+msgid "PID of crashed program"
+msgstr ""
+
+#: src/bug-buddy.c:79
+#, fuzzy
+msgid "PID"
+msgstr "പൈ"
+
+#: src/bug-buddy.c:80
+msgid "Core file from program"
+msgstr ""
+
+#: src/bug-buddy.c:81
+msgid "Text file to include in the report"
+msgstr ""
+
+#: src/bug-buddy.c:91
+#, c-format
+msgid "Could not find widget named %s at %s"
+msgstr ""
+
+#: src/bug-buddy.c:203
+msgid ""
+"gdb has not finished getting the debugging information.\n"
+"Kill the gdb process (the stack trace will be incomplete)?"
+msgstr ""
+
+#: src/bug-buddy.c:214 src/gdb-buddy.c:125
+msgid "gdb has already exited"
+msgstr ""
+
+#: src/bug-buddy.c:244
+msgid "Save Backtrace"
+msgstr ""
+
+#: src/bug-buddy.c:255
+msgid "Please wait while Bug Buddy saves the stack trace..."
+msgstr ""
+
+#: src/bug-buddy.c:264
+#, c-format
+msgid ""
+"The stack trace was not saved in %s:\n"
+"\n"
+"%s\n"
+"\n"
+"Please try again, maybe with a different file name."
+msgstr ""
+
+#: src/bug-buddy.c:292
+msgid "Show _Applications"
+msgstr ""
+
+#: src/bug-buddy.c:294 src/bug-buddy.glade.h:47
+msgid "Show _Products"
+msgstr ""
+
+#: src/bug-buddy.c:362
+msgid "_Start Mailer"
+msgstr ""
+
+#: src/bug-buddy.c:366
+msgid "_Send Report"
+msgstr ""
+
+#: src/bug-buddy.c:394
+msgid "Hide Debugging Options"
+msgstr ""
+
+#: src/bug-buddy.c:395
+msgid "Show Debugging Options"
+msgstr ""
+
+#: src/bug-buddy.c:497
+msgid ""
+"$GNOME_CRASHED_APPNAME is deprecated.\n"
+"Please use the --appname command lineargument instead."
+msgstr ""
+
+#: src/bug-buddy.c:507
+msgid ""
+"$GNOME_CRASHED_PID is deprecated.\n"
+"Please use the --pid command lineargument instead."
+msgstr ""
+
+#: src/bug-buddy.c:627
+#, c-format
+msgid "Could not find pixmap: %s (%d)\n"
+msgstr ""
+
+#: src/bug-buddy.c:694
+#, c-format
+msgid ""
+"Bug Buddy could not load its user interface file (%s).\n"
+"Please make sure Bug Buddy was installed correctly."
+msgstr ""
+
+#: src/bug-buddy.c:726
+msgid ""
+"Bug Buddy could not update its bug information.\n"
+"The old one will be used."
+msgstr ""
+
+#: src/bug-buddy.c:740
+msgid "Bug Buddy updated its bug information correctly."
+msgstr ""
+
+#: src/bug-buddy.desktop.in.h:1
+msgid "Bug Report Tool"
+msgstr ""
+
+#: src/bug-buddy.desktop.in.h:2
+msgid "Report a bug in GNOME"
+msgstr ""
+
+#: src/bug-buddy.glade.h:1
+msgid ""
+"\n"
+"Welcome to Bug Buddy, a bug reporting tool for GNOME.It will step you "
+"through the process of submitting a bug report.\n"
+"\n"
+"Please, select the kind of problem you want to report and press the \"Next\" "
+"button:\n"
+msgstr ""
+
+#: src/bug-buddy.glade.h:6
+msgid "*"
+msgstr "*"
+
+#: src/bug-buddy.glade.h:7
+msgid "<span size=\"xx-large\">Bug Buddy</span>"
+msgstr "<span size=\"xx-large\">Bug Buddy</span>"
+
+#: src/bug-buddy.glade.h:8
+msgid ""
+"<span weight=\"bold\" size=\"larger\">Bug Buddy update</span>\n"
+"\n"
+"The bug information that is stored on your system is outdated. Choosing "
+"\"Update\" will update it. Choosing \"Don't update\" will force the bug "
+"reporting to use old data.\n"
+msgstr ""
+
+#: src/bug-buddy.glade.h:12
+msgid "Advanced"
+msgstr "പുരോഗമിച്ച"
+
+#: src/bug-buddy.glade.h:13
+msgid "Assbarn Phenomenon"
+msgstr ""
+
+#: src/bug-buddy.glade.h:14
+msgid "Binary file:"
+msgstr ""
+
+#: src/bug-buddy.glade.h:15 src/united-states-of-bug-buddy.c:107
+msgid "Bug Buddy"
+msgstr ""
+
+#: src/bug-buddy.glade.h:16
+msgid ""
+"Bug Buddy can send debugging information with your bug report.\n"
+"The correct options should have been selected for you automatically."
+msgstr ""
+
+#: src/bug-buddy.glade.h:18
+msgid ""
+"Bug Buddy uses email to submit the bug reports.\n"
+"Please choose how you would like Bug Buddy to send email."
+msgstr ""
+
+#: src/bug-buddy.glade.h:20
+msgid "Cc"
+msgstr ""
+
+#: src/bug-buddy.glade.h:21
+msgid "Core file"
+msgstr "Core രചന"
+
+#: src/bug-buddy.glade.h:22
+msgid "Debug"
+msgstr "തിരുത്ത്"
+
+#: src/bug-buddy.glade.h:23
+msgid "Debug a crashed or running application (experts only)"
+msgstr ""
+
+#: src/bug-buddy.glade.h:24 src/bugzilla.c:714 src/bugzilla.c:789
+#: src/bugzilla.c:820
+msgid "Description"
+msgstr "വിവരണം"
+
+#: src/bug-buddy.glade.h:25
+msgid "Downloading files"
+msgstr "രചനകള് കൊണ്ട് വരുന്നു"
+
+#: src/bug-buddy.glade.h:26
+#, fuzzy
+msgid "Email"
+msgstr "ഇ-മെയില്"
+
+#: src/bug-buddy.glade.h:27
+msgid "Include a text file"
+msgstr "വാചക രചന ഉള്‍ക്കൊള്ളുക"
+
+#: src/bug-buddy.glade.h:28
+msgid "Just save to a file so I can submit a bug report manually"
+msgstr ""
+
+#: src/bug-buddy.glade.h:29
+msgid "Name"
+msgstr "പേര‍്"
+
+#: src/bug-buddy.glade.h:30
+msgid "Path of sendmail"
+msgstr "sendmail പാത"
+
+#: src/bug-buddy.glade.h:31
+msgid "Please choose a component, version, and severity level."
+msgstr ""
+
+#: src/bug-buddy.glade.h:32
+msgid "Please make any final corrections to the bug report."
+msgstr ""
+
+#: src/bug-buddy.glade.h:33
+msgid "Please make your bug report in English, if possible."
+msgstr ""
+
+#: src/bug-buddy.glade.h:34
+msgid ""
+"Please select the product or application for the bug you wish to report."
+msgstr ""
+
+#: src/bug-buddy.glade.h:35
+msgid ""
+"Please take a minute to see if your bug is one of the most frequently "
+"reported bugs.\n"
+"If the bug is already reported, please do not report it again."
+msgstr ""
+
+#: src/bug-buddy.glade.h:37
+msgid ""
+"Please wait while Bug Buddy updates its list\n"
+"of products for the bug tracking systems."
+msgstr ""
+
+#: src/bug-buddy.glade.h:39
+msgid "Process ID:"
+msgstr "പ്രവ‍ര്ത്തന ഐ.ഡി:"
+
+#: src/bug-buddy.glade.h:40
+msgid "Request a missing feature"
+msgstr ""
+
+#: src/bug-buddy.glade.h:41
+msgid "Save in"
+msgstr "ഇതില് സംരക്ഷിക്കുന്നു"
+
+#: src/bug-buddy.glade.h:42
+msgid "Save the report to..."
+msgstr "പഠനം സംരക്ഷിക്കുക..."
+
+#: src/bug-buddy.glade.h:43
+msgid "Saving: "
+msgstr "സംരക്ഷിക്കുന്നു"
+
+#: src/bug-buddy.glade.h:44
+msgid "Sendmail Settings"
+msgstr "Sendmail സജ്ജീകരണങ്ങള്"
+
+#: src/bug-buddy.glade.h:45
+msgid "Severity"
+msgstr "രൌദ്രത"
+
+#: src/bug-buddy.glade.h:46
+msgid "Show _Debugging Details"
+msgstr ""
+
+#: src/bug-buddy.glade.h:48
+msgid "Show most frequent bugs in:"
+msgstr ""
+
+#: src/bug-buddy.glade.h:49
+msgid "Simple"
+msgstr "ലളിതമായ"
+
+#: src/bug-buddy.glade.h:50
+msgid "Start"
+msgstr "തുടങ്ങുക"
+
+#: src/bug-buddy.glade.h:51
+msgid "Stop"
+msgstr "നിര്‌ത്തുക"
+
+#: src/bug-buddy.glade.h:52
+msgid "Submit another bug"
+msgstr ""
+
+#: src/bug-buddy.glade.h:53
+msgid "Summary"
+msgstr "രത്നച്ചുരുക്കം"
+
+#: src/bug-buddy.glade.h:54
+msgid "The application has a wrong behaviour"
+msgstr ""
+
+#: src/bug-buddy.glade.h:55
+msgid "The documentation is wrong"
+msgstr ""
+
+#: src/bug-buddy.glade.h:56
+msgid "The product or application is not listed above."
+msgstr ""
+
+#: src/bug-buddy.glade.h:57
+msgid "The translation is wrong"
+msgstr ""
+
+#: src/bug-buddy.glade.h:58
+msgid "To"
+msgstr "വരെ"
+
+#: src/bug-buddy.glade.h:59
+msgid "Use sendmail directly"
+msgstr ""
+
+#: src/bug-buddy.glade.h:60
+msgid "Version"
+msgstr "ലക്കം"
+
+#: src/bug-buddy.glade.h:61
+msgid "_Don't update"
+msgstr "പുതുക്കരുത്"
+
+#: src/bug-buddy.glade.h:62
+msgid "_Update"
+msgstr "പരിഷ്ക്കരിക്കുക"
+
+#: src/bug-buddy.glade.h:63
+msgid "component"
+msgstr "വിഭാഗം"
+
+#: src/bug-buddy.glade.h:64
+msgid "desc"
+msgstr ""
+
+#: src/bug-buddy.glade.h:65
+msgid "email info"
+msgstr ""
+
+#: src/bug-buddy.glade.h:66
+msgid "finished"
+msgstr "അവസാനിച്ച്"
+
+#: src/bug-buddy.glade.h:67
+msgid "gdb"
+msgstr ""
+
+#: src/bug-buddy.glade.h:68
+msgid "intro"
+msgstr ""
+
+#: src/bug-buddy.glade.h:69
+msgid "mail config"
+msgstr ""
+
+#: src/bug-buddy.glade.h:70
+msgid "mostfreq"
+msgstr ""
+
+#: src/bug-buddy.glade.h:71
+msgid "product"
+msgstr ""
+
+#: src/bugzilla.c:258
+#, c-format
+msgid "%d of %d"
+msgstr ""
+
+#: src/bugzilla.c:688
+msgid "ID"
+msgstr "ID"
+
+#: src/bugzilla.c:702 src/bugzilla.c:771
+msgid "Product"
+msgstr "ഉല്‌പ്പന്നം"
+
+#: src/bugzilla.c:708 src/bugzilla.c:814
+msgid "Component"
+msgstr "ഭാഗം"
+
+#: src/bugzilla.c:871
+#, c-format
+msgid ""
+"Bug Buddy could not open '%s'.\n"
+"Please make sure Bug Buddy was installed correctly.\n"
+"\n"
+"Bug Buddy will now quit."
+msgstr ""
+
+#: src/bugzilla.c:916
+msgid ""
+"Bug Buddy could not find any information on where to submit bugs.\n"
+"\n"
+"Please make sure Bug Buddy was installed correctly.\n"
+"\n"
+"Bug Buddy will now quit."
+msgstr ""
+
+#: src/bugzilla.c:995
+#, c-format
+msgid "Couldn't load icon for %s: %s"
+msgstr ""
+
+#: src/cell-renderer-uri.c:151
+msgid "URI"
+msgstr ""
+
+#: src/cell-renderer-uri.c:152
+msgid "URI to show when clicked."
+msgstr ""
+
+#: src/cell-renderer-uri.c:159
+msgid "Visited"
+msgstr "പ്രവേശിച്ച്"
+
+#: src/cell-renderer-uri.c:160
+msgid "If the URI has been visited before."
+msgstr ""
+
+#: src/gdb-buddy.c:82
+#, c-format
+msgid "Obtaining stack trace... (%d)"
+msgstr ""
+
+#: src/gdb-buddy.c:175
+#, c-format
+msgid ""
+"Unable to process core file with gdb:\n"
+"'%s'"
+msgstr ""
+
+#: src/gdb-buddy.c:206
+#, c-format
+msgid ""
+"GDB was unable to determine which binary created\n"
+"'%s'"
+msgstr ""
+
+#: src/gdb-buddy.c:238
+msgid "Error on read... aborting"
+msgstr ""
+
+#: src/gdb-buddy.c:290
+msgid ""
+"GDB could not be found on your system.\n"
+"Debugging information will not be obtained."
+msgstr ""
+
+#: src/gdb-buddy.c:333
+msgid ""
+"Could not find the gdb-cmd file.\n"
+"Please try reinstalling Bug Buddy."
+msgstr ""
+
+#: src/gdb-buddy.c:352
+#, c-format
+msgid ""
+"There was an error running gdb:\n"
+"\n"
+"%s"
+msgstr ""
+
+#: src/save-buddy.c:83
+#, c-format
+msgid "Could not read symbolic link information for %s"
+msgstr "%s ന‌് വേണ്ടിയുള്ള പ്രതീകാത്മകമായി ബന്ധപ്പെടുത്തിയ വിവരങ്ങള് വായിക്കാന് കഴിയുന്നില്ല"
+
+#: src/save-buddy.c:125
+msgid "The file has too many symbolic links."
+msgstr "രചനയില്‌  വളരെയധികം പ്രതീകാത്മക ബന്ധങ്ങള്‌ ഉണ്ട്"
+
+#: src/save-buddy.c:268
+msgid "Main loop isn't running!"
+msgstr ""
+
+#: src/save-buddy.c:284
+#, c-format
+msgid "Error setting up sigchld handler: %s"
+msgstr ""
+
+#: src/save-buddy.c:387
+msgid "Invalid filename."
+msgstr "സാധുതയില്ലാത്ത രചന നാമം"
+
+#: src/save-buddy.c:412
+#, c-format
+msgid ""
+"There already exists a file name '%s'.\n"
+"\n"
+"Do you wish to overwrite this file?"
+msgstr ""
+
+#: src/save-buddy.c:417
+msgid "_Overwrite"
+msgstr "മേലെഴുത്ത്"
+
+#: src/save-buddy.c:516
+msgid "Could not create a backup file."
+msgstr "കരുതല്‌ രചന നിര്‌മ്മിക്കാനാകുന്നില്ല."
+
+#: src/united-states-of-bug-buddy.c:54
+msgid "Welcome to Bug Buddy"
+msgstr ""
+
+#: src/united-states-of-bug-buddy.c:55
+msgid "Collecting debug info"
+msgstr ""
+
+#: src/united-states-of-bug-buddy.c:56
+msgid "Select a Product or Application"
+msgstr ""
+
+#: src/united-states-of-bug-buddy.c:57
+msgid "Select a Component"
+msgstr "ഒരു ഭാഗം തെരഞ്ഞെടുക്കുക"
+
+#: src/united-states-of-bug-buddy.c:58
+msgid "Frequently Reported Bugs"
+msgstr ""
+
+#: src/united-states-of-bug-buddy.c:59
+msgid "Bug Description"
+msgstr ""
+
+#: src/united-states-of-bug-buddy.c:60
+msgid "Mail Configuration"
+msgstr "കത്ത് അനുരുപമാക്കല്"
+
+#: src/united-states-of-bug-buddy.c:61
+msgid "Confirmation"
+msgstr "തീരുമാനം"
+
+#: src/united-states-of-bug-buddy.c:62
+msgid "Finished!"
+msgstr "അവസാനിച്ചു"
+
+#: src/united-states-of-bug-buddy.c:111
+msgid "The graphical bug reporting tool for GNOME."
+msgstr ""
+
+#: src/united-states-of-bug-buddy.c:127
+msgid "The lame Bug Buddy web page"
+msgstr ""
+
+#: src/united-states-of-bug-buddy.c:356
+msgid "Please enter your name."
+msgstr "നിങ്ങളുടെ പേര‍് നല്കുക"
+
+#: src/united-states-of-bug-buddy.c:372
+msgid "Please enter a valid email address."
+msgstr "ഒരു യഥാര്ത്ഥ വിലാസം നല്കുക"
+
+#: src/united-states-of-bug-buddy.c:388
+#, c-format
+msgid ""
+"'%s' doesn't seem to exist.\n"
+"\n"
+"Please check the path to sendmail again."
+msgstr ""
+
+#: src/united-states-of-bug-buddy.c:420
+msgid "Please enter a valid email command."
+msgstr "അനുവദിച്ച ഒരു ഇ-മെയില് നിര്‍ദ്ദേശം നല്കുക."
+
+#: src/united-states-of-bug-buddy.c:484
+msgid "The specified file does not exist."
+msgstr "നല്കിയിരിക്കുന്ന രചന നിലനില്ക്കുന്നില്ല."
+
+#: src/united-states-of-bug-buddy.c:494
+#, c-format
+msgid "File is of type: %s"
+msgstr "രചനയുടെ തരം: %s"
+
+#: src/united-states-of-bug-buddy.c:501
+#, c-format
+msgid ""
+"'%s' is a %s file.\n"
+"\n"
+"Bug Buddy can only submit plaintext (text/*) files."
+msgstr ""
+
+#: src/united-states-of-bug-buddy.c:521
+msgid "You must include a comprehensible subject line in your bug report."
+msgstr ""
+
+#: src/united-states-of-bug-buddy.c:537
+msgid "You must include a comprehensible description in your bug report."
+msgstr ""
+
+#: src/united-states-of-bug-buddy.c:568
+msgid "Submit this bug report now?"
+msgstr ""
+
+#: src/united-states-of-bug-buddy.c:571
+msgid "_Submit"
+msgstr "സമ‍ര്പ്പിക്കുക"
+
+#: src/united-states-of-bug-buddy.c:608
+msgid "Please wait while Bug Buddy saves your bug report..."
+msgstr ""
+
+#: src/united-states-of-bug-buddy.c:615
+#, c-format
+msgid ""
+"The bug report was not saved in %s:\n"
+"\n"
+"%s\n"
+"\n"
+"Please try again, maybe with a different file name."
+msgstr ""
+
+#: src/united-states-of-bug-buddy.c:624
+#, c-format
+msgid "Your bug report was saved in %s"
+msgstr ""
+
+#: src/united-states-of-bug-buddy.c:632
+msgid "Please wait while Bug Buddy submits your bug report..."
+msgstr ""
+
+#: src/united-states-of-bug-buddy.c:639
+#, c-format
+msgid ""
+"There was an error submitting the bug report:\n"
+"\n"
+"%s"
+msgstr ""
+
+#: src/united-states-of-bug-buddy.c:647
+#, c-format
+msgid ""
+"Your bug report has been submitted to:\n"
+"\n"
+"        <%s>\n"
+"\n"
+"Thanks!"
+msgstr ""
+
+#: src/united-states-of-bug-buddy.c:764
+msgid "Please, select the core file or running application to debug."
+msgstr ""
+
+#: src/united-states-of-bug-buddy.c:825
+msgid ""
+"Since Bug Buddy doesn't know about the product you wish to submit a bug "
+"report in, you will have to manually address the bug report."
+msgstr ""
+
+#: src/united-states-of-bug-buddy.c:849
+msgid "Please choose a product for your bug report."
+msgstr ""
+
+#: src/united-states-of-bug-buddy.c:863
+msgid "Please choose an application for your bug report."
+msgstr ""
+
+#: src/united-states-of-bug-buddy.c:882
+msgid ""
+"This application has not included information about how to submit bugs.\n"
+"\n"
+"If you know an email address where bug reports should be sent, you will be "
+"able to specify that later.\n"
+"\n"
+"You may be able to find one in an \"About\" box in the application, or in "
+"the application's documentation."
+msgstr ""
+
+#: src/united-states-of-bug-buddy.c:931
+msgid "You must specify a component for your bug report."
+msgstr ""
+
+#: src/united-states-of-bug-buddy.c:945
+msgid "You must specify a version for your bug report."
+msgstr ""
+
+#: src/united-states-of-bug-buddy.c:997
+msgid ""
+"Are you sure you want to cancel\n"
+"this bug report?"
+msgstr ""

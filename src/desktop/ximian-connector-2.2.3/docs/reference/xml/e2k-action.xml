@@ -1,0 +1,599 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="ximian-connector-e2k-action">
+<refmeta>
+<refentrytitle>E2kAction</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>XIMIAN-CONNECTOR Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>E2kAction</refname><refpurpose>Server-side rule actions</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+struct      <link linkend="E2kAction">E2kAction</link>;
+enum        <link linkend="E2kActionType">E2kActionType</link>;
+<link linkend="E2kAction">E2kAction</link>*  <link linkend="e2k-action-move">e2k_action_move</link>                 (<link linkend="GByteArray">GByteArray</link> *store_entryid,
+                                             <link linkend="GByteArray">GByteArray</link> *folder_source_key);
+<link linkend="E2kAction">E2kAction</link>*  <link linkend="e2k-action-copy">e2k_action_copy</link>                 (<link linkend="GByteArray">GByteArray</link> *store_entryid,
+                                             <link linkend="GByteArray">GByteArray</link> *folder_source_key);
+enum        <link linkend="E2kActionReplyFlavor">E2kActionReplyFlavor</link>;
+<link linkend="E2kAction">E2kAction</link>*  <link linkend="e2k-action-reply">e2k_action_reply</link>                (<link linkend="GByteArray">GByteArray</link> *template_entryid,
+                                             <link linkend="guint8">guint8</link> template_guid[16]);
+<link linkend="E2kAction">E2kAction</link>*  <link linkend="e2k-action-oof-reply">e2k_action_oof_reply</link>            (<link linkend="GByteArray">GByteArray</link> *template_entryid,
+                                             <link linkend="guint8">guint8</link> template_guid[16]);
+<link linkend="E2kAction">E2kAction</link>*  <link linkend="e2k-action-defer">e2k_action_defer</link>                (<link linkend="GByteArray">GByteArray</link> *data);
+enum        <link linkend="E2kActionBounceCode">E2kActionBounceCode</link>;
+<link linkend="E2kAction">E2kAction</link>*  <link linkend="e2k-action-bounce">e2k_action_bounce</link>               (<link linkend="E2kActionBounceCode">E2kActionBounceCode</link> bounce_code);
+struct      <link linkend="E2kAddrList">E2kAddrList</link>;
+enum        <link linkend="E2kActionForwardFlavor">E2kActionForwardFlavor</link>;
+<link linkend="E2kAction">E2kAction</link>*  <link linkend="e2k-action-forward">e2k_action_forward</link>              (<link linkend="E2kAddrList">E2kAddrList</link> *list);
+<link linkend="E2kAction">E2kAction</link>*  <link linkend="e2k-action-delegate">e2k_action_delegate</link>             (<link linkend="E2kAddrList">E2kAddrList</link> *list);
+<link linkend="E2kAction">E2kAction</link>*  <link linkend="e2k-action-tag">e2k_action_tag</link>                  (const <link linkend="char">char</link> *propname,
+                                             <link linkend="E2kPropType">E2kPropType</link> type,
+                                             <link linkend="gpointer">gpointer</link> value);
+<link linkend="E2kAction">E2kAction</link>*  <link linkend="e2k-action-delete">e2k_action_delete</link>               (void);
+
+<link linkend="gboolean">gboolean</link>    <link linkend="e2k-actions-extract">e2k_actions_extract</link>             (<link linkend="guint8">guint8</link> **data,
+                                             <link linkend="int">int</link> *len,
+                                             <link linkend="GPtrArray">GPtrArray</link> **actions);
+<link linkend="void">void</link>        <link linkend="e2k-actions-append">e2k_actions_append</link>              (<link linkend="GByteArray">GByteArray</link> *ba,
+                                             <link linkend="GPtrArray">GPtrArray</link> *actions);
+<link linkend="void">void</link>        <link linkend="e2k-actions-free">e2k_actions_free</link>                (<link linkend="GPtrArray">GPtrArray</link> *actions);
+<link linkend="void">void</link>        <link linkend="e2k-action-free">e2k_action_free</link>                 (<link linkend="E2kAction">E2kAction</link> *act);
+
+<link linkend="E2kAddrList">E2kAddrList</link>* <link linkend="e2k-addr-list-new">e2k_addr_list_new</link>              (<link linkend="int">int</link> nentries);
+<link linkend="void">void</link>        <link linkend="e2k-addr-list-set-local">e2k_addr_list_set_local</link>         (<link linkend="E2kAddrList">E2kAddrList</link> *list,
+                                             <link linkend="int">int</link> entry_num,
+                                             const <link linkend="char">char</link> *display_name,
+                                             const <link linkend="char">char</link> *exchange_dn,
+                                             const <link linkend="char">char</link> *email);
+<link linkend="void">void</link>        <link linkend="e2k-addr-list-set-oneoff">e2k_addr_list_set_oneoff</link>        (<link linkend="E2kAddrList">E2kAddrList</link> *list,
+                                             <link linkend="int">int</link> entry_num,
+                                             const <link linkend="char">char</link> *display_name,
+                                             const <link linkend="char">char</link> *email);
+<link linkend="void">void</link>        <link linkend="e2k-addr-list-free">e2k_addr_list_free</link>              (<link linkend="E2kAddrList">E2kAddrList</link> *list);
+
+</synopsis>
+</refsynopsisdiv>
+
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+<link linkend="E2kAction"><type>E2kAction</type></link> represents a single action taken by a server-side rule.
+</para>
+
+<note><para>
+This code is not heavily tested. It is possible that some of the
+information in this file about how server-side rules work is wrong.
+</para></note>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="E2kAction"/>struct E2kAction</title>
+<indexterm><primary>E2kAction</primary></indexterm><programlisting>struct E2kAction {
+};
+</programlisting>
+<para>
+A single server-side rule action.
+</para></refsect2>
+<refsect2>
+<title><anchor id="E2kActionType"/>enum E2kActionType</title>
+<indexterm><primary>E2kActionType</primary></indexterm><programlisting>typedef enum {
+	E2K_ACTION_MOVE         = 1,
+	E2K_ACTION_COPY         = 2,
+	E2K_ACTION_REPLY        = 3,
+	E2K_ACTION_OOF_REPLY    = 4,
+	E2K_ACTION_DEFER        = 5,
+	E2K_ACTION_BOUNCE       = 6,
+	E2K_ACTION_FORWARD      = 7,
+	E2K_ACTION_DELEGATE     = 8,
+	E2K_ACTION_TAG          = 9,
+	E2K_ACTION_DELETE       = 10,
+	E2K_ACTION_MARK_AS_READ = 11
+} E2kActionType;
+</programlisting>
+<para>
+The kinds of server-side rule action.
+</para><variablelist role="enum">
+<varlistentry>
+<term><literal>E2K_ACTION_MOVE</literal></term>
+<listitem><simpara>Move the message to another folder in the same store.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_ACTION_COPY</literal></term>
+<listitem><simpara>Copy the message to another folder in the same store.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_ACTION_REPLY</literal></term>
+<listitem><simpara>Reply to the sender with a given template
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_ACTION_OOF_REPLY</literal></term>
+<listitem><simpara>Send an out-of-office reply to the server with
+a given template
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_ACTION_DEFER</literal></term>
+<listitem><simpara>Hold the message for deferred processing (by the client).
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_ACTION_BOUNCE</literal></term>
+<listitem><simpara>Bounce the message back to the sender.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_ACTION_FORWARD</literal></term>
+<listitem><simpara>Forward the message to given recipients.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_ACTION_DELEGATE</literal></term>
+<listitem><simpara>Delegate the meeting request to given recipients.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_ACTION_TAG</literal></term>
+<listitem><simpara>Set or remove arbitrary MAPI properties on the message.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_ACTION_DELETE</literal></term>
+<listitem><simpara>Delete the message (permanently, not via Deleted Items).
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_ACTION_MARK_AS_READ</literal></term>
+<listitem><simpara>Mark the message as read.
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-action-move"/>e2k_action_move ()</title>
+<indexterm><primary>e2k_action_move</primary></indexterm><programlisting><link linkend="E2kAction">E2kAction</link>*  e2k_action_move                 (<link linkend="GByteArray">GByteArray</link> *store_entryid,
+                                             <link linkend="GByteArray">GByteArray</link> *folder_source_key);</programlisting>
+<para>
+Creates a rule action to move a message into the indicated folder</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>store_entryid</parameter>&nbsp;:</term>
+<listitem><simpara> The PR_STORE_ENTRYID of the message store
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>folder_source_key</parameter>&nbsp;:</term>
+<listitem><simpara> The PR_SOURCE_KEY of a folder in that store
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new rule action
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-action-copy"/>e2k_action_copy ()</title>
+<indexterm><primary>e2k_action_copy</primary></indexterm><programlisting><link linkend="E2kAction">E2kAction</link>*  e2k_action_copy                 (<link linkend="GByteArray">GByteArray</link> *store_entryid,
+                                             <link linkend="GByteArray">GByteArray</link> *folder_source_key);</programlisting>
+<para>
+Creates a rule action to copy a message into the indicated folder</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>store_entryid</parameter>&nbsp;:</term>
+<listitem><simpara> The PR_STORE_ENTRYID of the message store
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>folder_source_key</parameter>&nbsp;:</term>
+<listitem><simpara> The PR_SOURCE_KEY of a folder in that store
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new rule action
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2kActionReplyFlavor"/>enum E2kActionReplyFlavor</title>
+<indexterm><primary>E2kActionReplyFlavor</primary></indexterm><programlisting>typedef enum {
+	E2K_ACTION_REPLY_FLAVOR_NOT_ORIGINATOR = 1,
+	E2K_ACTION_REPLY_FLAVOR_STOCK_TEMPLATE = 2
+} E2kActionReplyFlavor;
+</programlisting>
+<para>
+Additional information for an <link linkend="E2K-ACTION-REPLY:CAPS"><type>E2K_ACTION_REPLY</type></link> rule.
+</para><variablelist role="enum">
+<varlistentry>
+<term><literal>E2K_ACTION_REPLY_FLAVOR_NOT_ORIGINATOR</literal></term>
+<listitem><simpara>Do not send reply to
+originator. (?)
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_ACTION_REPLY_FLAVOR_STOCK_TEMPLATE</literal></term>
+<listitem><simpara>?
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-action-reply"/>e2k_action_reply ()</title>
+<indexterm><primary>e2k_action_reply</primary></indexterm><programlisting><link linkend="E2kAction">E2kAction</link>*  e2k_action_reply                (<link linkend="GByteArray">GByteArray</link> *template_entryid,
+                                             <link linkend="guint8">guint8</link> template_guid[16]);</programlisting>
+<para>
+Creates a rule action to reply to a message using the indicated
+template</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>template_entryid</parameter>&nbsp;:</term>
+<listitem><simpara> The entryid of the reply template
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>template_guid</parameter>&nbsp;:</term>
+<listitem><simpara> The GUID of the reply template
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new rule action
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-action-oof-reply"/>e2k_action_oof_reply ()</title>
+<indexterm><primary>e2k_action_oof_reply</primary></indexterm><programlisting><link linkend="E2kAction">E2kAction</link>*  e2k_action_oof_reply            (<link linkend="GByteArray">GByteArray</link> *template_entryid,
+                                             <link linkend="guint8">guint8</link> template_guid[16]);</programlisting>
+<para>
+Creates a rule action to send an Out-of-Office reply to a message
+using the indicated template</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>template_entryid</parameter>&nbsp;:</term>
+<listitem><simpara> The entryid of the reply template
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>template_guid</parameter>&nbsp;:</term>
+<listitem><simpara> The GUID of the reply template
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new rule action
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-action-defer"/>e2k_action_defer ()</title>
+<indexterm><primary>e2k_action_defer</primary></indexterm><programlisting><link linkend="E2kAction">E2kAction</link>*  e2k_action_defer                (<link linkend="GByteArray">GByteArray</link> *data);</programlisting>
+<para>
+Creates a rule action to defer processing on a message</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>data</parameter>&nbsp;:</term>
+<listitem><simpara> data identifying the deferred action
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new rule action
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2kActionBounceCode"/>enum E2kActionBounceCode</title>
+<indexterm><primary>E2kActionBounceCode</primary></indexterm><programlisting>typedef enum {
+	E2K_ACTION_BOUNCE_CODE_TOO_LARGE     = 13,
+	E2K_ACTION_BOUNCE_CODE_FORM_MISMATCH = 31,
+	E2K_ACTION_BOUNCE_CODE_ACCESS_DENIED = 38
+} E2kActionBounceCode;
+</programlisting>
+<para>
+An error code to associate with an <link linkend="E2K-ACTION-BOUNCE:CAPS"><type>E2K_ACTION_BOUNCE</type></link> rule.
+</para><variablelist role="enum">
+<varlistentry>
+<term><literal>E2K_ACTION_BOUNCE_CODE_TOO_LARGE</literal></term>
+<listitem><simpara>Message is too large.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_ACTION_BOUNCE_CODE_FORM_MISMATCH</literal></term>
+<listitem><simpara>Message is of wrong type (for
+public folder moderation rules).
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_ACTION_BOUNCE_CODE_ACCESS_DENIED</literal></term>
+<listitem><simpara>Access denied (primarily for
+public folder moderation rules).
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-action-bounce"/>e2k_action_bounce ()</title>
+<indexterm><primary>e2k_action_bounce</primary></indexterm><programlisting><link linkend="E2kAction">E2kAction</link>*  e2k_action_bounce               (<link linkend="E2kActionBounceCode">E2kActionBounceCode</link> bounce_code);</programlisting>
+<para>
+Creates a rule action to bounce a message</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>bounce_code</parameter>&nbsp;:</term>
+<listitem><simpara> a bounce code
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new rule action
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2kAddrList"/>struct E2kAddrList</title>
+<indexterm><primary>E2kAddrList</primary></indexterm><programlisting>struct E2kAddrList {
+};
+</programlisting>
+<para>
+An opaque list of recipients to forward or delegate a message to.
+</para></refsect2>
+<refsect2>
+<title><anchor id="E2kActionForwardFlavor"/>enum E2kActionForwardFlavor</title>
+<indexterm><primary>E2kActionForwardFlavor</primary></indexterm><programlisting>typedef enum {
+	E2K_ACTION_FORWARD_FLAVOR_PRESERVE_SENDER = 1,
+	E2K_ACTION_FORWARD_FLAVOR_DO_NOT_MUNGE    = 2,
+	E2K_ACTION_FORWARD_FLAVOR_REDIRECT        = 3,
+	E2K_ACTION_FORWARD_FLAVOR_AS_ATTACHMENT   = 4
+} E2kActionForwardFlavor;
+</programlisting>
+<para>
+Additional information for an <link linkend="E2K-ACTION-FORWARD:CAPS"><type>E2K_ACTION_FORWARD</type></link> rule.
+</para><variablelist role="enum">
+<varlistentry>
+<term><literal>E2K_ACTION_FORWARD_FLAVOR_PRESERVE_SENDER</literal></term>
+<listitem><simpara>Preserves sender
+information and indicates that the message was forwarded by a rule.
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_ACTION_FORWARD_FLAVOR_DO_NOT_MUNGE</literal></term>
+<listitem><simpara>Forwards message with no
+modifications
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_ACTION_FORWARD_FLAVOR_REDIRECT</literal></term>
+<listitem><simpara>Forwards message as a redirect
+</simpara></listitem>
+</varlistentry>
+<varlistentry>
+<term><literal>E2K_ACTION_FORWARD_FLAVOR_AS_ATTACHMENT</literal></term>
+<listitem><simpara>Forwards the message as an attachment
+
+</simpara></listitem>
+</varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-action-forward"/>e2k_action_forward ()</title>
+<indexterm><primary>e2k_action_forward</primary></indexterm><programlisting><link linkend="E2kAction">E2kAction</link>*  e2k_action_forward              (<link linkend="E2kAddrList">E2kAddrList</link> *list);</programlisting>
+<para>
+Creates a rule action to forward a message to the indicated list of
+recipients</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>list</parameter>&nbsp;:</term>
+<listitem><simpara> a list of recipients
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new rule action
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-action-delegate"/>e2k_action_delegate ()</title>
+<indexterm><primary>e2k_action_delegate</primary></indexterm><programlisting><link linkend="E2kAction">E2kAction</link>*  e2k_action_delegate             (<link linkend="E2kAddrList">E2kAddrList</link> *list);</programlisting>
+<para>
+Creates a rule action to delegate a meeting request to the
+indicated list of recipients</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>list</parameter>&nbsp;:</term>
+<listitem><simpara> a list of recipients
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new rule action
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-action-tag"/>e2k_action_tag ()</title>
+<indexterm><primary>e2k_action_tag</primary></indexterm><programlisting><link linkend="E2kAction">E2kAction</link>*  e2k_action_tag                  (const <link linkend="char">char</link> *propname,
+                                             <link linkend="E2kPropType">E2kPropType</link> type,
+                                             <link linkend="gpointer">gpointer</link> value);</programlisting>
+<para>
+Creates a rule action to set the given property to the given value
+on a message.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>propname</parameter>&nbsp;:</term>
+<listitem><simpara> a MAPI property name
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>type</parameter>&nbsp;:</term>
+<listitem><simpara> the type of <parameter>propname</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>value</parameter>&nbsp;:</term>
+<listitem><simpara> the value for <parameter>propname</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new rule action
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-action-delete"/>e2k_action_delete ()</title>
+<indexterm><primary>e2k_action_delete</primary></indexterm><programlisting><link linkend="E2kAction">E2kAction</link>*  e2k_action_delete               (void);</programlisting>
+<para>
+Creates a rule action to permanently delete a message (ie, not just
+move it to the trash).</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new rule action
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-actions-extract"/>e2k_actions_extract ()</title>
+<indexterm><primary>e2k_actions_extract</primary></indexterm><programlisting><link linkend="gboolean">gboolean</link>    e2k_actions_extract             (<link linkend="guint8">guint8</link> **data,
+                                             <link linkend="int">int</link> *len,
+                                             <link linkend="GPtrArray">GPtrArray</link> **actions);</programlisting>
+<para>
+Attempts to extract a list of actions from *<parameter>data</parameter>, which contains a
+binary-encoded list of actions from a server-side rule.
+</para>
+<para>
+On success, *<parameter>actions</parameter> will contain the extracted list, *<parameter>data</parameter> will
+be advanced past the end of the restriction data, and *<parameter>len</parameter> will be
+decremented accordingly.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>data</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to data pointer
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>len</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to data length
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>actions</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to array to store actions in
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> success or failure
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-actions-append"/>e2k_actions_append ()</title>
+<indexterm><primary>e2k_actions_append</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_actions_append              (<link linkend="GByteArray">GByteArray</link> *ba,
+                                             <link linkend="GPtrArray">GPtrArray</link> *actions);</programlisting>
+<para>
+Appends <parameter>actions</parameter> to <parameter>ba</parameter> as part of a server-side rule.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ba</parameter>&nbsp;:</term>
+<listitem><simpara> a buffer into which a server-side rule is being constructed
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>actions</parameter>&nbsp;:</term>
+<listitem><simpara> the actions to append to <parameter>ba</parameter>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-actions-free"/>e2k_actions_free ()</title>
+<indexterm><primary>e2k_actions_free</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_actions_free                (<link linkend="GPtrArray">GPtrArray</link> *actions);</programlisting>
+<para>
+Frees <parameter>actions</parameter> and all of its elements</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>actions</parameter>&nbsp;:</term>
+<listitem><simpara> an array of <link linkend="E2kAction"><type>E2kAction</type></link>
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-action-free"/>e2k_action_free ()</title>
+<indexterm><primary>e2k_action_free</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_action_free                 (<link linkend="E2kAction">E2kAction</link> *act);</programlisting>
+<para>
+Frees <parameter>act</parameter></para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>act</parameter>&nbsp;:</term>
+<listitem><simpara> the action
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-addr-list-new"/>e2k_addr_list_new ()</title>
+<indexterm><primary>e2k_addr_list_new</primary></indexterm><programlisting><link linkend="E2kAddrList">E2kAddrList</link>* e2k_addr_list_new              (<link linkend="int">int</link> nentries);</programlisting>
+<para>
+Creates an address list for a forward or delegate rule, with
+<parameter>nentries</parameter> slots</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>nentries</parameter>&nbsp;:</term>
+<listitem><simpara> the number of entries
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new address list
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-addr-list-set-local"/>e2k_addr_list_set_local ()</title>
+<indexterm><primary>e2k_addr_list_set_local</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_addr_list_set_local         (<link linkend="E2kAddrList">E2kAddrList</link> *list,
+                                             <link linkend="int">int</link> entry_num,
+                                             const <link linkend="char">char</link> *display_name,
+                                             const <link linkend="char">char</link> *exchange_dn,
+                                             const <link linkend="char">char</link> *email);</programlisting>
+<para>
+Sets entry number <parameter>entry_num</parameter> of <parameter>list</parameter> to refer to the indicated
+local Exchange user.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>list</parameter>&nbsp;:</term>
+<listitem><simpara> the address list
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>entry_num</parameter>&nbsp;:</term>
+<listitem><simpara> the list entry to set
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>display_name</parameter>&nbsp;:</term>
+<listitem><simpara> the UTF-8 display name of the recipient
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>exchange_dn</parameter>&nbsp;:</term>
+<listitem><simpara> the Exchange 5.5-style DN of the recipient
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>email</parameter>&nbsp;:</term>
+<listitem><simpara> the SMTP email address of the recipient
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-addr-list-set-oneoff"/>e2k_addr_list_set_oneoff ()</title>
+<indexterm><primary>e2k_addr_list_set_oneoff</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_addr_list_set_oneoff        (<link linkend="E2kAddrList">E2kAddrList</link> *list,
+                                             <link linkend="int">int</link> entry_num,
+                                             const <link linkend="char">char</link> *display_name,
+                                             const <link linkend="char">char</link> *email);</programlisting>
+<para>
+Sets entry number <parameter>entry_num</parameter> of <parameter>list</parameter> to refer to the indicated
+"one-off" SMTP user.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>list</parameter>&nbsp;:</term>
+<listitem><simpara> the address list
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>entry_num</parameter>&nbsp;:</term>
+<listitem><simpara> the list entry to set
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>display_name</parameter>&nbsp;:</term>
+<listitem><simpara> the UTF-8 display name of the recipient
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>email</parameter>&nbsp;:</term>
+<listitem><simpara> the SMTP email address of the recipient
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-addr-list-free"/>e2k_addr_list_free ()</title>
+<indexterm><primary>e2k_addr_list_free</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_addr_list_free              (<link linkend="E2kAddrList">E2kAddrList</link> *list);</programlisting>
+<para>
+Frees <parameter>list</parameter> and all its entries.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>list</parameter>&nbsp;:</term>
+<listitem><simpara> the address list
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+
+
+<refsect1>
+<title>See Also</title>
+<para>
+<link linkend="E2kRule"><type>E2kRule</type></link>, <link linkend="E2kRestriction"><type>E2kRestriction</type></link>
+</para>
+</refsect1>
+
+</refentry>

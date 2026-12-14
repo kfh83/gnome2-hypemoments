@@ -1,0 +1,3983 @@
+# Galician translation of gnome-games.
+# Copyright (C) 2000 Jesús Bravo Álvarez.
+# Jesús Bravo Álvarez <jba@pobox.com>, 2000.
+#
+# Se desexas colaborar connosco na traducción de programas libres ó galego,
+# vai mira-la páxina do noso grupo:  http://www.ctv.es/USERS/jtarrio/trans
+#
+# First Version: Not finished yet!!!
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gnome-games 1.2.0\n"
+"POT-Creation-Date: 2003-05-18 13:23+1200\n"
+"PO-Revision-Date: 2000-05-14 16:26+0200\n"
+"Last-Translator: Jesús Bravo Álvarez <jba@pobox.com>\n"
+"Language-Team: Galician <gpul-traduccion@ceu.fi.udc.es>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: aisleriot/SCHEME_GAMES.h:11
+msgid "   "
+msgstr "   "
+
+#: aisleriot/SCHEME_GAMES.h:12
+msgid " of "
+msgstr " de "
+
+# Isto é para facer os plurais dos números: 2's, 3's, 4's...
+#: aisleriot/SCHEME_GAMES.h:13
+msgid "'s"
+msgstr "'s"
+
+#: aisleriot/SCHEME_GAMES.h:14
+msgid "Base Card:  "
+msgstr "Carta Base:  "
+
+#: aisleriot/SCHEME_GAMES.h:15
+msgid "Base Card:  Ace"
+msgstr "Carta Base:  As"
+
+#: aisleriot/SCHEME_GAMES.h:16
+msgid "Base Card:  Jack"
+msgstr "Carta Base:  Príncipe"
+
+#: aisleriot/SCHEME_GAMES.h:17
+msgid "Base Card:  King"
+msgstr "Carta Base:  Rei"
+
+#: aisleriot/SCHEME_GAMES.h:18
+msgid "Base Card:  Queen"
+msgstr "Carta Base:  Raíña"
+
+#: aisleriot/SCHEME_GAMES.h:19
+msgid "Consider moving something into an empty slot"
+msgstr "Considere mover algo a un espacio baleiro"
+
+#: aisleriot/SCHEME_GAMES.h:20
+msgid "Consistency is key"
+msgstr "A consistencia é a chave"
+
+#: aisleriot/SCHEME_GAMES.h:21
+msgid "Deal a card"
+msgstr "Coller unha carta"
+
+#: aisleriot/SCHEME_GAMES.h:22
+msgid "Deal a card from the deck"
+msgstr "Coller unha carta da baralla"
+
+#: aisleriot/SCHEME_GAMES.h:23
+msgid "Deal a new card from the deck"
+msgstr "Coller unha nova carta da baralla"
+
+#: aisleriot/SCHEME_GAMES.h:24
+msgid "Deal another card"
+msgstr "Coller outra carta"
+
+#: aisleriot/SCHEME_GAMES.h:25
+msgid "Deal another round"
+msgstr "Repartir outra rolda"
+
+#: aisleriot/SCHEME_GAMES.h:26
+msgid "Deal the cards"
+msgstr "Reparti-las cartas"
+
+# Estas son frases con sorna, polo tanto as traduzo con "ti"
+#: aisleriot/SCHEME_GAMES.h:27
+msgid "Fishing wire makes bad dental floss"
+msgstr "Un cabo de pesca non é un bo fío dental"
+
+#: aisleriot/SCHEME_GAMES.h:28
+msgid "Have you read the help file?"
+msgstr "¿Leche-lo ficheiro de axuda?"
+
+#: aisleriot/SCHEME_GAMES.h:29
+msgid "I could sure use a backrub right about now..."
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:30
+msgid "If you're ever lost and alone in the woods, hug a tree"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:31
+msgid ""
+"Just because a crosswalk looks like a hopscotch board doesn't mean it is one"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:32
+msgid "Look both ways before you cross the street"
+msgstr "Mira ós dous lados antes de cruza-la rúa"
+
+#: aisleriot/SCHEME_GAMES.h:33
+#, fuzzy
+msgid "Monitors won't give you Vitamin D -- but sunlight will..."
+msgstr "Os monitores non che van dar vitamina E -- pero a luz do sol si..."
+
+#: aisleriot/SCHEME_GAMES.h:34
+msgid "Move card from Waste"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:35
+msgid "Move waste back to stock"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:36
+msgid "Never blow in a dog's ear"
+msgstr "Nunca sopres na orella dun can"
+
+#: aisleriot/SCHEME_GAMES.h:37
+msgid "Odessa is a better game.  Really."
+msgstr "Odessa é un xogo mellor.  De verdade."
+
+#: aisleriot/SCHEME_GAMES.h:38
+msgid "Place something on empty slot"
+msgstr "Coloque algo nun espacio baleiro"
+
+#: aisleriot/SCHEME_GAMES.h:39
+msgid "Please fill in empty pile first."
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:40
+msgid "Redeals left:  "
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:41
+msgid "Remove the "
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:42
+msgid "Reserve left:  "
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:43
+msgid "Return cards to Stock"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:44
+msgid "Stock left:  "
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:45
+msgid "Stock left:  0"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:46
+msgid "Three card deals"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:47
+msgid "Tourniquets are not recommended unless in the direst emergency"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:48
+msgid "Try moving cards down from the foundation"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:49
+msgid "Try rearranging the cards"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:50
+msgid "Unknown color"
+msgstr "Cor descoñecida"
+
+#: aisleriot/SCHEME_GAMES.h:51
+msgid "Unknown suit"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:52
+msgid "Unknown value"
+msgstr "Valor descoñecido"
+
+#: aisleriot/SCHEME_GAMES.h:53
+msgid "When without a stapler, a staple and a ruler will work"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:54
+msgid "ace"
+msgstr "ás"
+
+#: aisleriot/SCHEME_GAMES.h:55
+msgid "aces"
+msgstr "ases"
+
+#: aisleriot/SCHEME_GAMES.h:56
+msgid "an empty Foundation"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:57
+msgid "an empty Foundation pile"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:58
+msgid "an empty Tableau pile"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:59
+msgid "an empty Tableau slot"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:60
+msgid "an empty bottom slot"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:61
+msgid "an empty corner slot"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:62
+msgid "an empty left slot"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:63
+msgid "an empty right slot"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:64
+msgid "an empty slot"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:65
+msgid "an empty slot on tableau"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:66
+msgid "an empty top slot"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:67
+msgid "appropriate Foundation pile"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:68
+msgid "black joker"
+msgstr ""
+
+#. borp = melborp
+#: aisleriot/SCHEME_GAMES.h:70
+msgid "melborp"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:71
+msgid "clubs"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:72
+msgid "diamonds"
+msgstr "diamantes"
+
+#: aisleriot/SCHEME_GAMES.h:73
+msgid "eight"
+msgstr "oito"
+
+#: aisleriot/SCHEME_GAMES.h:74
+msgid "empty slot on foundation"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:75
+msgid "empty space on tableau"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:76
+msgid "five"
+msgstr "cinco"
+
+#: aisleriot/SCHEME_GAMES.h:77
+msgid "four"
+msgstr "catro"
+
+#: aisleriot/SCHEME_GAMES.h:78
+msgid "hearts"
+msgstr "corazóns"
+
+#: aisleriot/SCHEME_GAMES.h:79
+msgid "itself"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:80
+msgid "jack"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:81
+msgid "jacks"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:82
+msgid "king"
+msgstr "rei"
+
+#: aisleriot/SCHEME_GAMES.h:83
+msgid "kings"
+msgstr "reis"
+
+#: aisleriot/SCHEME_GAMES.h:84
+msgid "nine"
+msgstr "nove"
+
+#: aisleriot/SCHEME_GAMES.h:85
+msgid "off the board"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:86
+msgid "queen"
+msgstr "raíña"
+
+#: aisleriot/SCHEME_GAMES.h:87
+msgid "queens"
+msgstr "raíñas"
+
+#: aisleriot/SCHEME_GAMES.h:88
+msgid "seven"
+msgstr "sete"
+
+#: aisleriot/SCHEME_GAMES.h:89
+msgid "six"
+msgstr "seis"
+
+#: aisleriot/SCHEME_GAMES.h:90
+msgid "something"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:91
+msgid "spades"
+msgstr "espadas"
+
+#: aisleriot/SCHEME_GAMES.h:92
+msgid "ten"
+msgstr "dez"
+
+#: aisleriot/SCHEME_GAMES.h:93
+msgid "the appropriate Foundation pile"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:94
+msgid "three"
+msgstr "tres"
+
+#: aisleriot/SCHEME_GAMES.h:95
+msgid "to an empty foundation"
+msgstr ""
+
+#: aisleriot/SCHEME_GAMES.h:96
+msgid "two"
+msgstr "dous"
+
+#: aisleriot/dialog.c:41
+msgid ""
+"Congratulations\n"
+"\n"
+"You Won!!!"
+msgstr ""
+"Noraboa\n"
+"\n"
+"¡¡Vostede gañou!!"
+
+#: aisleriot/dialog.c:43
+msgid ""
+"\n"
+"Game Over.\n"
+msgstr ""
+"\n"
+"Xogo Rematado.\n"
+
+#: aisleriot/dialog.c:55
+msgid "New Game"
+msgstr "Nova partida"
+
+#: aisleriot/dialog.c:131 mahjongg/mahjongg.c:1625
+msgid "Select Game"
+msgstr "Escoller Xogo"
+
+#: aisleriot/dialog.c:140
+msgid "Seed"
+msgstr ""
+
+#: aisleriot/dialog.c:158
+msgid "Rules"
+msgstr "Regras"
+
+#: aisleriot/dialog.c:251
+msgid ""
+"The game is over.\n"
+"No hints are available"
+msgstr ""
+"O xogo rematou.\n"
+"Non hai axudas dispoñibles."
+
+#: aisleriot/dialog.c:257
+msgid "This game does not have hint support yet."
+msgstr "Este xogo aínda non ten soporte de axudas."
+
+#: aisleriot/dialog.c:269
+#, c-format
+msgid "Move the %s on the %s."
+msgstr ""
+
+#: aisleriot/dialog.c:277
+#, fuzzy, c-format
+msgid "Move the %s on %s."
+msgstr "Mover "
+
+#: aisleriot/dialog.c:285
+#, fuzzy, c-format
+msgid "Move the %s %s."
+msgstr "Mover "
+
+#: aisleriot/dialog.c:292
+#, c-format
+msgid "You are searching for a %s."
+msgstr ""
+
+#: aisleriot/dialog.c:297
+msgid "This game is unable to provide a hint."
+msgstr "Este xogo non pode dar axudas."
+
+#: aisleriot/freecell.desktop.in.h:1
+msgid "FreeCell"
+msgstr "FreeCell"
+
+#: aisleriot/freecell.desktop.in.h:2
+#, fuzzy
+msgid "FreeCell game"
+msgstr "Xogo FreeCell"
+
+#: aisleriot/menu.c:75
+msgid "Main program:  Jonathan Blandford (jrb@redhat.com)"
+msgstr "Programa principal:   Jonathan Blandford (jrb@redhat.com)"
+
+#: aisleriot/menu.c:76
+msgid "                      Felix Bellaby (felix@pooh.u-net.com)"
+msgstr "                      Felix Bellaby (felix@pooh.u-net.com)"
+
+#: aisleriot/menu.c:77 aisleriot/menu.c:84
+#, fuzzy
+msgid "                      Rosanna Yuen (zana@webwynk.net)"
+msgstr "                      Rosanna Yuen (rwsy@mit.edu)"
+
+#: aisleriot/menu.c:78
+msgid "Card Games:    Jonathan Blandford (jrb@redhat.com)"
+msgstr "Xogos de Cartas:      Jonathan Blandford (jrb@redhat.com)"
+
+#: aisleriot/menu.c:79
+msgid "                      W. Borgert (debacle@debian.org)"
+msgstr "                      W. Borgert (debacle@debian.org)"
+
+#: aisleriot/menu.c:80
+msgid "                      Robert Brady (rwb197@ecs.soton.ac.uk)"
+msgstr "                      Robert Brady (rwb197@ecs.soton.ac.uk)"
+
+#: aisleriot/menu.c:81
+msgid "                      Nick Lamb (njl195@zepler.org.uk)"
+msgstr "                      Nick Lamb (njl195@zepler.org.uk)"
+
+#: aisleriot/menu.c:82
+msgid "                      Changwoo Ryu (cwryu@adam.kaist.ac.kr)"
+msgstr "                      Changwoo Ryu (cwryu@adam.kaist.ac.kr)"
+
+#: aisleriot/menu.c:83
+#, fuzzy
+msgid "                      Matthew Wilcox (matthew@wil.cx)"
+msgstr "                      Rosanna Yuen (rwsy@mit.edu)"
+
+#. Translator credits
+#: aisleriot/menu.c:92 gataxx/gataxx.c:411 glines/glines.c:764
+#: gnect/src/dialog.c:48 gnibbles/main.c:199 gnobots2/menu.c:210
+#: gnome-stones/main.c:1048 gnometris/tetris.cpp:990 gnomine/gnomine.c:303
+#: gnotravex/gnotravex.c:1108 gnotski/gnotski.c:1018 gtali/gyahtzee.c:354
+#: iagno/gnothello.c:409 mahjongg/mahjongg.c:1341 same-gnome/same-gnome.c:654
+msgid "translator-credits"
+msgstr ""
+
+#: aisleriot/menu.c:113 aisleriot/sol.desktop.in.h:1 aisleriot/splash.c:90
+msgid "AisleRiot"
+msgstr "AisleRiot"
+
+#. copyright notice
+#: aisleriot/menu.c:115
+msgid "(C) 1998 Jonathan Blandford (jrb@redhat.com)"
+msgstr "(C) 1998 Jonathan Blandford (jrb@redhat.com)"
+
+#: aisleriot/menu.c:116
+msgid ""
+"AisleRiot provides a rule-based solitaire card engine that allows many "
+"different games to be played"
+msgstr ""
+"AisleRiot fornece un motor de xogos tipo solitario baseados en regras, que "
+"permite ter moitos xogos diferentes"
+
+#: aisleriot/menu.c:145
+msgid "Game _options..."
+msgstr "_Opcións do xogo..."
+
+#: aisleriot/menu.c:146
+msgid "Modify the options for this game"
+msgstr "Modifica-las opcións deste xogo"
+
+#: aisleriot/menu.c:168
+msgid "_Select..."
+msgstr "_Seleccionar..."
+
+#: aisleriot/menu.c:168
+msgid "Choose a different variation of solitaire"
+msgstr ""
+
+#: aisleriot/menu.c:209 gnect/src/gui.c:87 mahjongg/mahjongg.c:401
+msgid "New"
+msgstr "Novo"
+
+#: aisleriot/menu.c:209
+msgid "Deal a new game"
+msgstr "Xogar unha nova partida"
+
+#: aisleriot/menu.c:212 mahjongg/mahjongg.c:405
+msgid "Restart"
+msgstr "Reiniciar"
+
+#: aisleriot/menu.c:212
+msgid "Start this game over"
+msgstr ""
+
+#: aisleriot/menu.c:215
+msgid "Select"
+msgstr "Escoller"
+
+#: aisleriot/menu.c:215
+msgid "Select a new game"
+msgstr "Escoller un novo xogo"
+
+#: aisleriot/menu.c:220 gnect/src/gui.c:89 mahjongg/mahjongg.c:409
+msgid "Hint"
+msgstr "Axudiña"
+
+#: aisleriot/menu.c:220
+msgid "Suggest a move"
+msgstr "Suxerir un movemento"
+
+#: aisleriot/menu.c:223 gnect/src/gui.c:88 mahjongg/mahjongg.c:413
+msgid "Undo"
+msgstr "Desfacer"
+
+#: aisleriot/menu.c:223 gnect/src/gui.c:88
+msgid "Undo the last move"
+msgstr "Desface-lo último movemento"
+
+#: aisleriot/menu.c:226 mahjongg/mahjongg.c:417
+msgid "Redo"
+msgstr "Refacer"
+
+#: aisleriot/menu.c:226
+msgid "Redo the last move"
+msgstr "Reface-lo último movemento"
+
+#: aisleriot/sol.c:153
+#, c-format
+msgid ""
+"Aisleriot can't load the file: \n"
+"%s\n"
+"\n"
+"Please check your Aisleriot installation"
+msgstr ""
+
+#: aisleriot/sol.c:213 aisleriot/sol.c:232
+msgid "Help"
+msgstr "Axuda"
+
+#: aisleriot/sol.c:232 aisleriot/sol.c:400
+msgid "Aisleriot"
+msgstr "Aisleriot"
+
+#: aisleriot/sol.c:374
+#, fuzzy
+msgid "Are you sure you want to quit Aisleriot?"
+msgstr "¿Desexa saír realmente?"
+
+#: aisleriot/sol.c:443
+msgid "Loading images..."
+msgstr "Cargando imaxes..."
+
+#: aisleriot/sol.c:449
+msgid "Dealing game..."
+msgstr ""
+
+#: aisleriot/sol.c:455 gnometris/scoreframe.cpp:33 same-gnome/same-gnome.c:901
+msgid "Score: "
+msgstr "Puntuación: "
+
+#: aisleriot/sol.c:459 mahjongg/mahjongg.c:2061
+msgid "Time: "
+msgstr "Tempo: "
+
+#: aisleriot/sol.c:530
+msgid "Variation on game rules"
+msgstr ""
+
+#: aisleriot/sol.c:531 gnobots2/gnobots.c:58 gnobots2/gnobots.c:60
+#: same-gnome/same-gnome.c:834
+msgid "NAME"
+msgstr "NOME"
+
+#: aisleriot/sol.c:550
+msgid "Initializing scheme..."
+msgstr "Inicializando scheme..."
+
+#: aisleriot/sol.desktop.in.h:2
+#, fuzzy
+msgid "Card-based solitaire suite"
+msgstr "Conxunto de xogos de cartas tipo solitario"
+
+#.
+#. * Translatable strings file generated by get_titles.pl.
+#. * Add this file to your project's POTFILES.in.
+#. * DO NOT compile it as part of your application.
+#.
+#: aisleriot/translatable_game_names.h:7
+#, fuzzy
+msgid "Agnes"
+msgstr "gnomos"
+
+#: aisleriot/translatable_game_names.h:8
+msgid "Auld lang syne"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:9
+msgid "Bakers dozen"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:10
+#, fuzzy
+msgid "Bakers game"
+msgstr "Xogadores"
+
+#: aisleriot/translatable_game_names.h:11
+msgid "Beleaguered castle"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:12
+msgid "Block ten"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:13
+msgid "Bristol"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:14
+msgid "Camelot"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:15
+msgid "Canfield"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:16
+#, fuzzy
+msgid "Chessboard"
+msgstr "Teclado"
+
+#: aisleriot/translatable_game_names.h:17
+msgid "Clock"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:18
+#, fuzzy
+msgid "Cover"
+msgstr "Mover"
+
+#: aisleriot/translatable_game_names.h:19
+#, fuzzy
+msgid "Diamond mine"
+msgstr "Diamantes:"
+
+#: aisleriot/translatable_game_names.h:20
+#, fuzzy
+msgid "Doublets"
+msgstr "Regras"
+
+#: aisleriot/translatable_game_names.h:21
+msgid "Eagle wing"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:22
+#, fuzzy
+msgid "Easthaven"
+msgstr "Leste"
+
+#: aisleriot/translatable_game_names.h:23
+#, fuzzy
+msgid "Eight off"
+msgstr "Altura do enreixado"
+
+#: aisleriot/translatable_game_names.h:24
+#, fuzzy
+msgid "Elevator"
+msgstr "Limpar"
+
+#: aisleriot/translatable_game_names.h:25
+msgid "Escalator"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:26
+msgid "First law"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:27
+msgid "Fortress"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:28
+msgid "Fortunes"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:29
+#, fuzzy
+msgid "Fourteen"
+msgstr "raíña"
+
+#: aisleriot/translatable_game_names.h:30
+msgid "Freecell"
+msgstr "Freecell"
+
+#: aisleriot/translatable_game_names.h:31
+msgid "Gay gordons"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:32
+msgid "Glenwood"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:33
+msgid "Golf"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:34
+msgid "Gypsy"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:35
+msgid "Helsinki"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:36
+msgid "Hopscotch"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:37
+msgid "Isabel"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:38
+msgid "Jamestown"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:39
+msgid "Jumbo"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:40
+msgid "Kansas"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:41
+msgid "King albert"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:42
+msgid "Klondike"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:43
+msgid "Labyrinth"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:44
+msgid "Lady jane"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:45
+msgid "Maze"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:46
+msgid "Monte carlo"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:47
+#, fuzzy
+msgid "Neighbor"
+msgstr "oito"
+
+#: aisleriot/translatable_game_names.h:48
+msgid "Odessa"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:49
+msgid "Osmosis"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:50
+msgid "Peek"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:51
+msgid "Pileon"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:52
+msgid "Plait"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:53
+#, fuzzy
+msgid "Poker"
+msgstr "Propiedade"
+
+#: aisleriot/translatable_game_names.h:54
+msgid "Quatorze"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:55
+msgid "Royal east"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:56
+#, fuzzy
+msgid "Scorpion"
+msgstr "Escenario"
+
+#: aisleriot/translatable_game_names.h:57
+msgid "Scuffle"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:58
+#, fuzzy
+msgid "Seahaven"
+msgstr "Estado"
+
+#: aisleriot/translatable_game_names.h:59
+msgid "Sir tommy"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:60
+#, fuzzy
+msgid "Sol"
+msgstr "_Solucionar"
+
+#: aisleriot/translatable_game_names.h:61
+msgid "Spiderette"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:62
+msgid "Spider"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:63
+msgid "Straight up"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:64
+msgid "Streets and alleys"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:65
+#, fuzzy
+msgid "Template"
+msgstr "Completa"
+
+#: aisleriot/translatable_game_names.h:66
+msgid "Ten across"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:67
+#, fuzzy
+msgid "Thieves"
+msgstr "tres"
+
+#: aisleriot/translatable_game_names.h:68
+#, fuzzy
+msgid "Thirteen"
+msgstr "tres"
+
+#: aisleriot/translatable_game_names.h:69
+msgid "Thumb and pouch"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:70
+msgid "Treize"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:71
+msgid "Union square"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:72
+#, fuzzy
+msgid "Valentine"
+msgstr "nove"
+
+#: aisleriot/translatable_game_names.h:73
+#, fuzzy
+msgid "Westhaven"
+msgstr "Oeste"
+
+#: aisleriot/translatable_game_names.h:74
+msgid "Whitehead"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:75
+#, fuzzy
+msgid "Will o the wisp"
+msgstr " a "
+
+#: aisleriot/translatable_game_names.h:76
+msgid "Yield"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:77
+msgid "Yukon"
+msgstr ""
+
+#: aisleriot/translatable_game_names.h:78
+msgid "Zebra"
+msgstr ""
+
+#: gataxx/ataxx.c:135 gataxx/gataxx.c:334 gataxx/gataxx.c:693
+#: iagno/gnothello.c:331 iagno/gnothello.c:703 iagno/othello.c:213
+msgid "Dark's move"
+msgstr "Movemento das negras"
+
+#: gataxx/ataxx.c:143 gataxx/gataxx.c:332 iagno/gnothello.c:329
+#: iagno/othello.c:221
+msgid "Light's move"
+msgstr "Movemento das brancas"
+
+#: gataxx/ataxx.c:588 iagno/othello.c:617
+msgid "Light player wins!"
+msgstr "¡Gañan as brancas!"
+
+#: gataxx/ataxx.c:590 iagno/othello.c:619
+msgid "Dark player wins!"
+msgstr "Gañan as negras!"
+
+#: gataxx/ataxx.c:592 iagno/othello.c:621
+msgid "The game was a draw."
+msgstr ""
+
+#: gataxx/ataxx.c:601 iagno/othello.c:631
+msgid "Light must pass, Dark's move"
+msgstr "As brancas teñen que pasar, moven as negras"
+
+#: gataxx/ataxx.c:613 iagno/othello.c:643
+msgid "Dark must pass, Light's move"
+msgstr "As negras teñen que pasar, moven as brancas"
+
+#: gataxx/gataxx.c:236
+#, fuzzy
+msgid "Are you sure you want to quit Gataxx?"
+msgstr "¿Desexa saír realmente?"
+
+#: gataxx/gataxx.c:281 gnect/src/gui.c:180 gnibbles/main.c:159
+#: gnobots2/menu.c:100 mahjongg/mahjongg.c:1461
+#, fuzzy
+msgid "Are you sure you want to start a new game?"
+msgstr "¿Quere realmente comezar unha nova partida?"
+
+#: gataxx/gataxx.c:431 gataxx/gataxx.c:716 gataxx/gataxx.soundlist.in.h:3
+msgid "gataxx"
+msgstr "gataxx"
+
+#: gataxx/gataxx.c:432
+msgid ""
+"gataxx is a GNOME port of the old game ataxx.  It is derived from Ian "
+"Peters' iagno code."
+msgstr ""
+
+#: gataxx/gataxx.c:571
+#, c-format
+msgid "Could not find '%s' pixmap file for gataxx\n"
+msgstr "Non se puido atopa-lo ficheiro pixmap '%s' para gataxx\n"
+
+#: gataxx/gataxx.c:741 iagno/gnothello.c:755
+msgid "Dark:"
+msgstr "Negras:"
+
+#: gataxx/gataxx.c:756 iagno/gnothello.c:770
+msgid "Light:"
+msgstr "Brancas:"
+
+#: gataxx/gataxx.c:781
+msgid "Welcome to gataxx!"
+msgstr "¡Benvido a gataxx!"
+
+#: gataxx/gataxx.c:788 gataxx/gataxx.c:790 iagno/gnothello.c:802
+#: iagno/gnothello.c:804
+#, c-format
+msgid "%.2d"
+msgstr "%.2d"
+
+#: gataxx/gataxx.desktop.in.h:1
+#, fuzzy
+msgid "Ataxx game"
+msgstr "Xogo ataxx de Gnome"
+
+#: gataxx/gataxx.desktop.in.h:2
+#, fuzzy
+msgid "Gataxx"
+msgstr "gataxx"
+
+#: gataxx/gataxx.schemas.in.h:1 gnect/data/gnect.schemas.in.h:1
+#, fuzzy
+msgid "Animate"
+msgstr "Animación"
+
+#: gataxx/gataxx.schemas.in.h:2 gataxx/properties.c:511 iagno/properties.c:669
+msgid "Flip final results"
+msgstr ""
+
+#: gataxx/gataxx.schemas.in.h:3
+msgid "Level of black player"
+msgstr ""
+
+#: gataxx/gataxx.schemas.in.h:4
+msgid "Level of white player"
+msgstr ""
+
+#: gataxx/gataxx.schemas.in.h:5
+#, fuzzy
+msgid "Quick moves"
+msgstr "Movementos Rápidos"
+
+#: gataxx/gataxx.schemas.in.h:6
+#, fuzzy
+msgid "Tileset"
+msgstr "Reiniciar"
+
+#: gataxx/gataxx.schemas.in.h:7
+msgid "Tileset to use."
+msgstr ""
+
+#: gataxx/gataxx.schemas.in.h:8
+msgid "Whether or not to flip final results."
+msgstr ""
+
+#: gataxx/gataxx.schemas.in.h:9
+#, fuzzy
+msgid "Whether or not to use quick moves."
+msgstr "Non hai máis movementos válidos."
+
+#: gataxx/gataxx.schemas.in.h:10
+msgid ""
+"Zero corresponds to no animations, one is partial animations, two is "
+"complete animations."
+msgstr ""
+
+#: gataxx/gataxx.schemas.in.h:11
+msgid ""
+"Zero is human; one through three correspond to the level of the computer "
+"player."
+msgstr ""
+
+#: gataxx/gataxx.soundlist.in.h:1 iagno/iagno.soundlist.in.h:1
+msgid "Game over"
+msgstr "Xogo rematado"
+
+#: gataxx/gataxx.soundlist.in.h:2 iagno/iagno.soundlist.in.h:3
+msgid "Piece flipping"
+msgstr "Cambio das pezas"
+
+#: gataxx/properties.c:314
+#, fuzzy
+msgid "Properties"
+msgstr "Propiedade"
+
+#. Players tab
+#: gataxx/properties.c:333 iagno/properties.c:474
+msgid "Players"
+msgstr "Xogadores"
+
+#: gataxx/properties.c:340
+msgid "Quick Moves (cut computer delay in half)"
+msgstr "Movementos Rápidos (o ordenador ten un retraso da metade)"
+
+#: gataxx/properties.c:351 gnect/src/theme.c:386 iagno/properties.c:493
+msgid "Dark"
+msgstr "Negras"
+
+#: gataxx/properties.c:358 gataxx/properties.c:412 gnect/src/prefs.c:764
+#: gtali/yahtzee.c:66 iagno/properties.c:500 iagno/properties.c:552
+msgid "Human"
+msgstr "Humano"
+
+#: gataxx/properties.c:369 gataxx/properties.c:421 iagno/properties.c:510
+#: iagno/properties.c:562
+msgid "Level one"
+msgstr "Nivel un"
+
+#: gataxx/properties.c:379 gataxx/properties.c:430 iagno/properties.c:520
+#: iagno/properties.c:572
+msgid "Level two"
+msgstr "Nivel dous"
+
+#: gataxx/properties.c:389 gataxx/properties.c:439 iagno/properties.c:530
+#: iagno/properties.c:582
+msgid "Level three"
+msgstr "Nivel tres"
+
+#: gataxx/properties.c:405 gnect/src/theme.c:383 iagno/properties.c:545
+msgid "Light"
+msgstr "Brancas"
+
+#. Animation tab
+#: gataxx/properties.c:458 iagno/properties.c:600
+msgid "Animation"
+msgstr "Animación"
+
+#: gataxx/properties.c:472 iagno/properties.c:616
+msgid "None"
+msgstr "Ningunha"
+
+#: gataxx/properties.c:483 iagno/properties.c:625
+msgid "Partial"
+msgstr "Parcial"
+
+#: gataxx/properties.c:493 iagno/properties.c:634
+msgid "Complete"
+msgstr "Completa"
+
+#: gataxx/properties.c:522 iagno/properties.c:681
+msgid "Tile set:"
+msgstr ""
+
+#: gdk-card-image/gdk-card-image.c:109
+msgid "Card back:"
+msgstr ""
+
+#: gdk-card-image/gdk-card-image.c:110
+msgid "Honor pictures:"
+msgstr ""
+
+#: gdk-card-image/gdk-card-image.c:111
+msgid "Joker icon:"
+msgstr ""
+
+#: gdk-card-image/gdk-card-image.c:112
+msgid "Rank font:"
+msgstr ""
+
+#: gdk-card-image/gdk-card-image.c:113
+msgid "Suit font (small):"
+msgstr ""
+
+#: gdk-card-image/gdk-card-image.c:114
+msgid "Suit font (medium):"
+msgstr ""
+
+#: gdk-card-image/gdk-card-image.c:115
+msgid "Suit font (large):"
+msgstr ""
+
+#: gdk-card-image/gdk-card-image.c:905
+msgid "Cards"
+msgstr "Cartas"
+
+#: glines/glines.c:74
+#, c-format
+msgid ""
+"Glines couldn't find pixmap file:\n"
+"%s\n"
+"\n"
+"Please check your Glines installation"
+msgstr ""
+
+#: glines/glines.c:147
+msgid "Match five balls of the same color in a row to score!"
+msgstr ""
+
+#: glines/glines.c:195 glines/glines.c:783 glines/glines.c:1238
+#: glines/glines.desktop.in.h:2
+#, fuzzy
+msgid "Glines"
+msgstr "Liñas: "
+
+#: glines/glines.c:225
+#, fuzzy
+msgid "Game Over!"
+msgstr "¡Xogo rematado!"
+
+#. Can't move there!
+#: glines/glines.c:402
+msgid "Can't move there!"
+msgstr ""
+
+#: glines/glines.c:755
+msgid "Robert Szokovacs <szo@appaloosacorp.hu>"
+msgstr ""
+
+#: glines/glines.c:756
+msgid "Szabolcs Ban <shooby@gnome.hu>"
+msgstr ""
+
+#: glines/glines.c:784
+#, fuzzy
+msgid "(C) 1997-2000 the Free Software Foundation"
+msgstr "(C) 1997-1999 a Free Software Foundation"
+
+#: glines/glines.c:785
+msgid "GNOME port of the once-popular Color Lines game"
+msgstr ""
+
+#: glines/glines.c:926 mahjongg/mahjongg.c:1125
+msgid "Preferences"
+msgstr "Preferencias"
+
+#: glines/glines.c:951 same-gnome/same-gnome.c:605 same-gnome/same-gnome.c:629
+#, fuzzy
+msgid "Theme"
+msgstr "tres"
+
+#: glines/glines.c:956
+#, fuzzy
+msgid "Select theme:"
+msgstr "Escoller Xogo"
+
+#: glines/glines.c:968
+#, fuzzy
+msgid "Select background:"
+msgstr "Fondo:"
+
+#: glines/glines.c:976
+#, fuzzy
+msgid "Fast moves"
+msgstr "Movemento das negras"
+
+#: glines/glines.c:985
+msgid "Ask confirmation when quitting"
+msgstr ""
+
+#: glines/glines.c:1030
+#, fuzzy
+msgid "Are you sure you want to quit Glines?"
+msgstr "¿Desexa saír realmente?"
+
+#: glines/glines.c:1248
+#, fuzzy
+msgid "Welcome to Glines!"
+msgstr "¡Benvido a Same Gnome!"
+
+#: glines/glines.c:1259
+msgid "Next Balls"
+msgstr ""
+
+#: glines/glines.c:1272
+msgid "Score"
+msgstr "Puntuación"
+
+#: glines/glines.desktop.in.h:1
+#, fuzzy
+msgid "Color lines game"
+msgstr "Xogo de minas de Gnome"
+
+#: gnect/data/gnect.desktop.in.h:1
+#, fuzzy
+msgid "Four-in-a-row game"
+msgstr "Xogo de minas de Gnome"
+
+#: gnect/data/gnect.desktop.in.h:2 gnect/data/gnect.soundlist.in.h:3
+msgid "Gnect"
+msgstr ""
+
+#: gnect/data/gnect.schemas.in.h:2
+#, fuzzy
+msgid "Draw grid"
+msgstr "Amosar enreixado"
+
+#: gnect/data/gnect.schemas.in.h:3
+msgid "Drop marble"
+msgstr ""
+
+#: gnect/data/gnect.schemas.in.h:4
+msgid "Key press to drop a marble."
+msgstr ""
+
+#: gnect/data/gnect.schemas.in.h:5
+msgid "Key press to move left."
+msgstr ""
+
+#: gnect/data/gnect.schemas.in.h:6
+msgid "Key press to move right."
+msgstr ""
+
+#: gnect/data/gnect.schemas.in.h:7
+#, fuzzy
+msgid "Level of Player One"
+msgstr "Nivel un"
+
+#: gnect/data/gnect.schemas.in.h:8
+msgid "Level of Player Two"
+msgstr ""
+
+#: gnect/data/gnect.schemas.in.h:9 gnect/src/prefs.c:964
+#, fuzzy
+msgid "Move left"
+msgstr "Mover"
+
+#: gnect/data/gnect.schemas.in.h:10 gnect/src/prefs.c:972
+#, fuzzy
+msgid "Move right"
+msgstr "oito"
+
+#: gnect/data/gnect.schemas.in.h:11
+msgid "Name of the theme file to use."
+msgstr ""
+
+#: gnect/data/gnect.schemas.in.h:12
+msgid "One corresponds to speaker beeps, two to audio files."
+msgstr ""
+
+#: gnect/data/gnect.schemas.in.h:13
+msgid "Show tool bar"
+msgstr ""
+
+#: gnect/data/gnect.schemas.in.h:14 gnobots2/properties.c:952
+#: gnome-stones/preferences.c:853 mahjongg/mahjongg.c:431
+msgid "Sound"
+msgstr "Son"
+
+#: gnect/data/gnect.schemas.in.h:15
+#, fuzzy
+msgid "Sound type"
+msgstr "Son"
+
+#: gnect/data/gnect.schemas.in.h:16
+#, fuzzy
+msgid "Theme file"
+msgstr "tres"
+
+#: gnect/data/gnect.schemas.in.h:17
+msgid "Verify"
+msgstr ""
+
+#: gnect/data/gnect.schemas.in.h:18
+msgid "Whether or not to ask before quitting an unfinished game."
+msgstr ""
+
+#: gnect/data/gnect.schemas.in.h:19
+msgid "Whether or not to display grid lines on the game board."
+msgstr ""
+
+#: gnect/data/gnect.schemas.in.h:20
+msgid "Whether or not to play event sounds."
+msgstr ""
+
+#: gnect/data/gnect.schemas.in.h:21
+msgid "Whether or not to show the tool bar."
+msgstr ""
+
+#: gnect/data/gnect.schemas.in.h:22
+msgid "Whether or not to use animation."
+msgstr ""
+
+#: gnect/data/gnect.schemas.in.h:23
+#, fuzzy
+msgid "Who starts"
+msgstr "corazóns"
+
+#: gnect/data/gnect.schemas.in.h:24
+msgid ""
+"Zero is Player One, one is Player Two and two corresponds to players taking "
+"turns."
+msgstr ""
+
+#: gnect/data/gnect.schemas.in.h:25
+msgid ""
+"Zero is human; one through four correspond to the level of the computer "
+"player."
+msgstr ""
+
+#: gnect/data/gnect.soundlist.in.h:1
+msgid "A counter drops"
+msgstr ""
+
+#: gnect/data/gnect.soundlist.in.h:2
+#, fuzzy
+msgid "Drawn game!"
+msgstr "Xogar unha nova partida"
+
+#: gnect/data/gnect.soundlist.in.h:4
+msgid "I win!"
+msgstr ""
+
+#: gnect/data/gnect.soundlist.in.h:5
+#, fuzzy
+msgid "Player wins!"
+msgstr "Gañan as negras!"
+
+#: gnect/data/gnect.soundlist.in.h:6
+msgid "Sorry, full column"
+msgstr ""
+
+#: gnect/data/gnect.soundlist.in.h:7
+msgid "You win!"
+msgstr ""
+
+#: gnect/src/dialog.c:64
+msgid ""
+"\"Four in a row\" for GNOME, with a computer player driven by Giuliano "
+"Bertoletti's Velena Engine."
+msgstr ""
+
+#: gnect/src/dialog.c:97 gnect/src/dialog.c:102
+msgid "You"
+msgstr ""
+
+#: gnect/src/dialog.c:98 gnect/src/dialog.c:101
+#, fuzzy
+msgid "Me"
+msgstr "Mover"
+
+#: gnect/src/dialog.c:148
+#, fuzzy
+msgid "Scores"
+msgstr "Puntuación"
+
+#. drawn games
+#: gnect/src/dialog.c:209
+#, fuzzy
+msgid "Drawn"
+msgstr "Abaixo"
+
+#. Velena Engine
+#: gnect/src/gnect.c:275 gnect/src/gnect.c:534
+msgid " Thinking..."
+msgstr ""
+
+#: gnect/src/gnect.c:517
+msgid " Sorry, full column"
+msgstr ""
+
+#: gnect/src/gnect.c:538
+#, c-format
+msgid " Hint: Column %d"
+msgstr ""
+
+#: gnect/src/gui.c:64
+msgid "Show _tool bar"
+msgstr ""
+
+#: gnect/src/gui.c:64
+msgid "Show or hide the toolbar"
+msgstr ""
+
+#: gnect/src/gui.c:65
+msgid "Enable _sound"
+msgstr ""
+
+#: gnect/src/gui.c:65
+msgid "Enable or disable sound"
+msgstr ""
+
+#: gnect/src/gui.c:66
+#, fuzzy
+msgid "Draw _grid"
+msgstr "Amosar enreixado"
+
+#: gnect/src/gui.c:66
+msgid "Show or hide the grid"
+msgstr ""
+
+#: gnect/src/gui.c:87
+#, fuzzy
+msgid "Start a new game"
+msgstr "Escoller un novo xogo"
+
+#: gnect/src/gui.c:89
+msgid "Get a hint for your next move"
+msgstr ""
+
+#: gnect/src/gui.c:137
+#, fuzzy
+msgid "Are you sure you want to quit Gnect?"
+msgstr "¿Desexa saír realmente?"
+
+#: gnect/src/gui.c:471
+msgid " It's a draw!"
+msgstr ""
+
+#: gnect/src/gui.c:482
+msgid " You win!"
+msgstr ""
+
+#: gnect/src/gui.c:486
+msgid " I win!"
+msgstr ""
+
+#: gnect/src/gui.c:497 gnect/src/gui.c:498
+#, c-format
+msgid " %s wins!"
+msgstr ""
+
+#: gnect/src/gui.c:527
+#, fuzzy
+msgid " Your move..."
+msgstr "Non hai máis movementos"
+
+#: gnect/src/gui.c:552
+msgid " \"Game->New game\" to begin"
+msgstr ""
+
+#: gnect/src/gui.c:681
+#, fuzzy
+msgid " Welcome to Gnect!"
+msgstr "¡Benvido a Same Gnome!"
+
+#: gnect/src/main.c:48
+#, fuzzy
+msgid "Initial window placement"
+msgstr "Inicializando scheme..."
+
+#: gnect/src/main.c:49
+msgid "GEOMETRY"
+msgstr ""
+
+#: gnect/src/main.c:55
+msgid "Random number seed"
+msgstr ""
+
+#: gnect/src/main.c:56
+#, fuzzy
+msgid "SEED"
+msgstr "SE"
+
+#: gnect/src/main.c:62
+msgid "Initial theme file (excluding path)"
+msgstr ""
+
+#: gnect/src/main.c:63 gnome-stones/main.c:103
+msgid "FILENAME"
+msgstr "NOME_DE_FICH"
+
+#: gnect/src/main.c:69
+msgid "Debugging level (4 for random seed)"
+msgstr ""
+
+#: gnect/src/main.c:103
+#, c-format
+msgid "%s: no themes available\n"
+msgstr ""
+
+#: gnect/src/prefs.c:334
+#, fuzzy, c-format
+msgid "Player 1 : %s"
+msgstr "Xogadores"
+
+#: gnect/src/prefs.c:335
+#, fuzzy, c-format
+msgid "Player 2 : %s"
+msgstr "Xogadores"
+
+#: gnect/src/prefs.c:358
+msgid ""
+"Applying this change to Player Selection\n"
+"will end the current game"
+msgstr ""
+
+#: gnect/src/prefs.c:607
+msgid "Error loading theme"
+msgstr ""
+
+#: gnect/src/prefs.c:767
+msgid "Non-Velena / Simple"
+msgstr ""
+
+#: gnect/src/prefs.c:770
+msgid "Velena / Weak"
+msgstr ""
+
+#: gnect/src/prefs.c:773
+msgid "Velena / Medium"
+msgstr ""
+
+#: gnect/src/prefs.c:776
+msgid "Velena / Strong"
+msgstr ""
+
+#: gnect/src/prefs.c:789
+msgid "Always Player 1"
+msgstr ""
+
+#: gnect/src/prefs.c:792
+msgid "Always Player 2"
+msgstr ""
+
+#: gnect/src/prefs.c:795
+#, fuzzy
+msgid "Take turns"
+msgstr " turnos. "
+
+#: gnect/src/prefs.c:820
+#, fuzzy
+msgid "Gnect Preferences"
+msgstr "Preferencias do Gnibbles"
+
+#: gnect/src/prefs.c:900
+msgid "Who starts?"
+msgstr ""
+
+#: gnect/src/prefs.c:918
+#, fuzzy
+msgid "Player Selection"
+msgstr "Teleportación do xogador"
+
+#: gnect/src/prefs.c:936
+msgid "Theme selection:"
+msgstr ""
+
+#. keyboard
+#: gnect/src/prefs.c:953
+#, fuzzy
+msgid "Keyboard control:"
+msgstr "Teclado"
+
+#: gnect/src/prefs.c:980
+msgid "Drop counter"
+msgstr ""
+
+#: gnect/src/prefs.c:1021
+#, fuzzy
+msgid "Animation:"
+msgstr "Animación"
+
+#: gnect/src/prefs.c:1026
+msgid "Yes please!"
+msgstr ""
+
+#. sound
+#: gnect/src/prefs.c:1037
+#, fuzzy
+msgid "Sound type:"
+msgstr "Son"
+
+#: gnect/src/prefs.c:1042
+msgid "Speaker beep"
+msgstr ""
+
+#: gnect/src/prefs.c:1047
+#, fuzzy
+msgid "GNOME sound"
+msgstr "Mahjongg"
+
+#: gnect/src/prefs.c:1050
+msgid "This can be set up using the GNOME Control Center"
+msgstr ""
+
+#. verify
+#: gnect/src/prefs.c:1060
+msgid "If stopping an unfinished game:"
+msgstr ""
+
+#: gnect/src/prefs.c:1065
+msgid "Ask me first"
+msgstr ""
+
+#: gnect/src/prefs.c:1069
+msgid "Appearance and Behaviour"
+msgstr ""
+
+#: gnect/src/theme.c:389
+msgid "Black"
+msgstr ""
+
+#: gnect/src/theme.c:392
+#, fuzzy
+msgid "White"
+msgstr "Escribir"
+
+#: gnect/src/theme.c:395
+#, fuzzy
+msgid "Grey"
+msgstr "Gris"
+
+#: gnect/src/theme.c:398 gnibbles/preferences.c:650
+msgid "Yellow"
+msgstr "Amarelo"
+
+#: gnect/src/theme.c:401 gnibbles/preferences.c:632
+msgid "Red"
+msgstr "Vermello"
+
+#: gnect/src/theme.c:404 gnibbles/preferences.c:644
+msgid "Blue"
+msgstr "Azul"
+
+#: gnect/src/theme.c:407 gnibbles/preferences.c:638
+msgid "Green"
+msgstr "Verde"
+
+#: gnect/src/theme.c:410
+msgid "Orange"
+msgstr ""
+
+#: gnect/src/theme.c:413 gnibbles/preferences.c:662
+msgid "Purple"
+msgstr "Púrpura"
+
+#: gnect/src/theme.c:416
+msgid "Pink"
+msgstr ""
+
+#: gnect/src/theme.c:419
+msgid "Violet"
+msgstr ""
+
+#: gnect/src/theme.c:422
+#, fuzzy
+msgid "Brown"
+msgstr "Abaixo"
+
+#: gnibbles/gnibbles.c:110
+#, c-format
+msgid ""
+"Gnibbles couldn't find pixmap file:\n"
+"%s\n"
+"\n"
+"Please check your Gnibbles installation"
+msgstr ""
+
+#: gnibbles/gnibbles.c:134
+#, c-format
+msgid ""
+"Gnibbles Couldn't find pixmap file:\n"
+"%s\n"
+"\n"
+"Please check your Gnibbles instalation"
+msgstr ""
+
+#: gnibbles/gnibbles.c:169
+#, c-format
+msgid ""
+"Gnibbles couldn't load level file:\n"
+"%s\n"
+"\n"
+"Please check your Gnibbles installation"
+msgstr ""
+
+#: gnibbles/gnibbles.desktop.in.h:1 gnibbles/gnibbles.soundlist.in.h:6
+#: gnibbles/main.c:219
+msgid "Gnibbles"
+msgstr "Gnibbles"
+
+#: gnibbles/gnibbles.desktop.in.h:2
+#, fuzzy
+msgid "Nibbles game"
+msgstr "Xogo Nibbles de Gnome"
+
+#: gnibbles/gnibbles.soundlist.in.h:1
+msgid "Bonus"
+msgstr "Bnus"
+
+#: gnibbles/gnibbles.soundlist.in.h:2
+msgid "Bonus Appears"
+msgstr "Aparece un Bonus"
+
+#: gnibbles/gnibbles.soundlist.in.h:3
+msgid "Eat Bonus"
+msgstr "Bonus comido"
+
+#: gnibbles/gnibbles.soundlist.in.h:4
+msgid "Extra Life"
+msgstr "Vida extra"
+
+#: gnibbles/gnibbles.soundlist.in.h:5
+msgid "Game Over"
+msgstr "Xogo rematado"
+
+#: gnibbles/gnibbles.soundlist.in.h:7
+msgid "Worm Death"
+msgstr "Morte dun verme"
+
+#: gnibbles/gnibbles.soundlist.in.h:8
+msgid "Worm Reverse"
+msgstr "Cambio de sentido do verme"
+
+#: gnibbles/gnibbles.soundlist.in.h:9
+msgid "Worm Teleport"
+msgstr "Teleportación dun verme"
+
+#: gnibbles/main.c:165
+#, fuzzy
+msgid "Are you sure you want to quit Gnibbles?"
+msgstr "¿Desexa saír realmente?"
+
+#: gnibbles/main.c:221
+msgid "Send comments and bug reports to: sjm@acm.org, itp@gnu.org"
+msgstr "Envíe os comentarios e os informes de erro a: sjm@acm.org, itp@gnu.org"
+
+#: gnibbles/preferences.c:295
+msgid "Gnibbles Preferences"
+msgstr "Preferencias do Gnibbles"
+
+#: gnibbles/preferences.c:306 gnome-stones/preferences.c:713
+msgid "Game"
+msgstr "Xogo"
+
+#: gnibbles/preferences.c:313
+msgid "Speed"
+msgstr "Velocidade"
+
+#: gnibbles/preferences.c:323
+msgid "Nibbles newbie"
+msgstr "Novo co Nibbles"
+
+#: gnibbles/preferences.c:333
+msgid "My second day"
+msgstr "O meu segundo día"
+
+#: gnibbles/preferences.c:343
+msgid "Not too shabby"
+msgstr "Non tan malo"
+
+#: gnibbles/preferences.c:354
+msgid "Finger-twitching good"
+msgstr "Ben, mais cos dedos cruzados"
+
+#: gnibbles/preferences.c:371
+msgid "Starting level: "
+msgstr "Nivel de comezo: "
+
+#: gnibbles/preferences.c:396
+msgid "Levels in random order"
+msgstr "Niveis en orde aleatoria"
+
+#: gnibbles/preferences.c:408
+msgid "Fake bonuses"
+msgstr ""
+
+#: gnibbles/preferences.c:420
+msgid "Sounds"
+msgstr "Sons"
+
+#: gnibbles/preferences.c:430
+msgid "Number of players: "
+msgstr "Número de xogadores: "
+
+#: gnibbles/preferences.c:456 gnobots2/properties.c:1015
+msgid "Graphics"
+msgstr "Gráficos"
+
+#: gnibbles/preferences.c:463
+msgid "Board size"
+msgstr "Tamaño do taboleiro"
+
+#: gnibbles/preferences.c:471
+msgid "Tiny (184x132)"
+msgstr "Anano (184x132)"
+
+#: gnibbles/preferences.c:481
+msgid "Small (368x264)"
+msgstr "Pequeno (368x264)"
+
+#: gnibbles/preferences.c:491
+msgid "Medium (460x330)"
+msgstr "Medio (460x330)"
+
+#: gnibbles/preferences.c:501
+msgid "Large (736x528)"
+msgstr "Grande (736x528)"
+
+#: gnibbles/preferences.c:511
+msgid "Extra large (920x660)"
+msgstr "Extra Grande (920x660)"
+
+#: gnibbles/preferences.c:521
+msgid "Huge (1840x1320)"
+msgstr "Xigante (1840x1320)"
+
+#: gnibbles/preferences.c:538
+#, c-format
+msgid "Worm %d"
+msgstr "Verme %d"
+
+#: gnibbles/preferences.c:551
+msgid "Up:"
+msgstr "Arriba:"
+
+#: gnibbles/preferences.c:569
+msgid "Down:"
+msgstr "Abaixo:"
+
+#: gnibbles/preferences.c:587
+msgid "Left:"
+msgstr "Esquerda:"
+
+#: gnibbles/preferences.c:605
+msgid "Right:"
+msgstr "Dereita:"
+
+#: gnibbles/preferences.c:623
+msgid "Color:"
+msgstr "Cor:"
+
+#: gnibbles/preferences.c:656
+msgid "Cyan"
+msgstr "Cian"
+
+#: gnibbles/preferences.c:668
+msgid "Gray"
+msgstr "Gris"
+
+#: gnibbles/preferences.c:685
+msgid "Relative movement"
+msgstr "Movemento relativo"
+
+#: gnibbles/scoreboard.c:50
+#, c-format
+msgid "Worm %d:"
+msgstr "Verme %d:"
+
+#: gnobots2/game.c:119
+#, c-format
+msgid "'%s' with super-safe moves"
+msgstr ""
+
+#: gnobots2/game.c:122
+#, c-format
+msgid "'%s' with safe moves"
+msgstr ""
+
+#: gnobots2/game.c:347 gnobots2/game.c:362
+msgid ""
+"Congratulations, You Have Defeated the Robots!! \n"
+"But Can You do it Again?"
+msgstr ""
+"Felicitacións, ¡¡Vostede venceu ós Robos!! \n"
+"¿Pero pode facelo de novo?"
+
+#: gnobots2/game.c:1183
+msgid "There are no teleport locations left!!"
+msgstr ""
+
+#: gnobots2/game.c:1251
+msgid "There are no safe locations to teleport to!!"
+msgstr ""
+
+#: gnobots2/gnobots.c:58 same-gnome/same-gnome.c:834
+msgid "Set game scenario"
+msgstr ""
+
+#: gnobots2/gnobots.c:60
+msgid "Set game configuration"
+msgstr ""
+
+#: gnobots2/gnobots.c:61 gnomine/gnomine.c:719 gnomine/gnomine.c:724
+msgid "X"
+msgstr "X"
+
+#: gnobots2/gnobots.c:62 gnomine/gnomine.c:720 gnomine/gnomine.c:725
+msgid "Y"
+msgstr "Y"
+
+#: gnobots2/gnobots.c:194 gnobots2/gnobots2.soundlist.in.h:2
+#, fuzzy
+msgid "GNOME Robots II"
+msgstr "Gnome Robots II"
+
+#. ********************************************************************
+#: gnobots2/gnobots2.desktop.in.h:1 gnobots2/menu.c:229
+#, fuzzy
+msgid "GNOME Robots"
+msgstr "Mahjongg"
+
+#: gnobots2/gnobots2.desktop.in.h:2
+#, fuzzy
+msgid "Robots game"
+msgstr "Xogo de Robots de Gnome"
+
+#: gnobots2/gnobots2.soundlist.in.h:1
+msgid "Bad Move"
+msgstr "Movemento non válido"
+
+#: gnobots2/gnobots2.soundlist.in.h:3
+msgid "Level Complete"
+msgstr "Nivel completo"
+
+#: gnobots2/gnobots2.soundlist.in.h:4
+msgid "Player Dead"
+msgstr "Xogador morto"
+
+#: gnobots2/gnobots2.soundlist.in.h:5
+msgid "Player Teleport"
+msgstr "Teleportación do xogador"
+
+#: gnobots2/gnobots2.soundlist.in.h:6
+msgid "Robot has been Splatted!"
+msgstr "¡O robot foi destrozado!"
+
+#: gnobots2/gnobots2.soundlist.in.h:7
+msgid "Victory!!"
+msgstr "¡¡Victoria!!"
+
+#: gnobots2/graphics.c:89
+#, fuzzy, c-format
+msgid "Could not find '%s' pixmap file for GNOME Robots\n"
+msgstr "Non se puido atopa-lo ficheiro pixmap '%s' para Gnome Robots\n"
+
+#: gnobots2/menu.c:169
+#, fuzzy
+msgid "Are you sure you want to quit GNOME Robots?"
+msgstr "¿Desexa saír realmente?"
+
+#: gnobots2/menu.c:231
+#, fuzzy
+msgid "GNOME Robots Game"
+msgstr "Xogo de Robots de Gnome"
+
+#: gnobots2/properties.c:331
+msgid "Initial Number of Type 1 Robots"
+msgstr "Número Inicial de Robots Tipo 1"
+
+#: gnobots2/properties.c:333
+msgid "Initial Number of Robots"
+msgstr "Número Inicial de Robots"
+
+#: gnobots2/properties.c:347
+msgid "Initial Number of Type 2 Robots"
+msgstr "Número Inicial de Robots Tipo 2"
+
+#: gnobots2/properties.c:360
+msgid "Increasing Number of Type 1 Robots per Level"
+msgstr "Número de Robots tipo 1 a incrementer por nivel"
+
+#: gnobots2/properties.c:362
+msgid "Increasing Number of Robots per Level"
+msgstr "Número de Robots a incrementar por nivel"
+
+#: gnobots2/properties.c:375
+msgid "Increasing Number of Type 2 Robots per Level"
+msgstr "Número de Robots tipo 2 a incrementar por nivel"
+
+#: gnobots2/properties.c:388
+msgid "Maximum Number of Type 1 Robots"
+msgstr "Número Máximo de Robots Tipo 1"
+
+#: gnobots2/properties.c:390
+msgid "Maximum Number of Robots"
+msgstr "Número Máximo de Robots"
+
+#: gnobots2/properties.c:393 gnobots2/properties.c:409
+msgid "Fill Screen"
+msgstr "Encher Pantalla"
+
+#: gnobots2/properties.c:407
+msgid "Maximum Number of Type 2 Robots"
+msgstr "Número Máximo de Robots Tipo 2"
+
+#: gnobots2/properties.c:424
+msgid "Type 1 Robot Score"
+msgstr ""
+
+#: gnobots2/properties.c:426
+msgid "Robot Score"
+msgstr "Puntuación do Robot"
+
+#: gnobots2/properties.c:439
+msgid "Type 2 Robot Score"
+msgstr ""
+
+#: gnobots2/properties.c:452
+msgid "Type 1 Robot Score When Waiting"
+msgstr ""
+
+#: gnobots2/properties.c:454
+msgid "Robot Score When Waiting"
+msgstr ""
+
+#: gnobots2/properties.c:467
+msgid "Type 2 Robot Score When Waiting"
+msgstr ""
+
+#: gnobots2/properties.c:480
+msgid "Type 1 Robot Score When Splatted"
+msgstr ""
+
+#: gnobots2/properties.c:482
+msgid "Robot Score When Splatted"
+msgstr ""
+
+#: gnobots2/properties.c:495
+msgid "Type 2 Robot Score When Splatted"
+msgstr ""
+
+#: gnobots2/properties.c:507
+msgid "Initial Number of Safe Teleports"
+msgstr ""
+
+#: gnobots2/properties.c:518
+msgid "Number of Free Safe Teleports per Level"
+msgstr ""
+
+#: gnobots2/properties.c:529
+msgid "Kills Required While Waiting to Get A Safe Teleport"
+msgstr ""
+
+#: gnobots2/properties.c:540
+msgid "Score Required To Get A Safe Teleport"
+msgstr ""
+
+#: gnobots2/properties.c:551
+msgid "Maximum Number of Safe Teleports"
+msgstr ""
+
+#: gnobots2/properties.c:562
+msgid "Moveable Junkheaps"
+msgstr ""
+
+#: gnobots2/properties.c:564
+msgid "Yes"
+msgstr "Si"
+
+#: gnobots2/properties.c:566
+msgid "No"
+msgstr "Non"
+
+#: gnobots2/properties.c:752
+msgid "classic robots"
+msgstr "robots clásico"
+
+#: gnobots2/properties.c:753
+msgid "robots2"
+msgstr "robots2"
+
+#: gnobots2/properties.c:754
+msgid "robots2 easy"
+msgstr ""
+
+#: gnobots2/properties.c:755
+msgid "robots with safe teleport"
+msgstr ""
+
+#: gnobots2/properties.c:756
+msgid "nightmare"
+msgstr "pesadelo"
+
+#: gnobots2/properties.c:791
+msgid "robots"
+msgstr "robots"
+
+#: gnobots2/properties.c:792
+msgid "cows"
+msgstr "vacas"
+
+#: gnobots2/properties.c:793
+msgid "eggs"
+msgstr "ovos"
+
+#: gnobots2/properties.c:794
+msgid "gnomes"
+msgstr "gnomos"
+
+#: gnobots2/properties.c:795
+msgid "mice"
+msgstr "ratos"
+
+#: gnobots2/properties.c:796
+msgid "windows"
+msgstr "fiestras"
+
+#: gnobots2/properties.c:845
+#, fuzzy
+msgid "GNOME Robots Preferences"
+msgstr "Preferencias do Gnobots II"
+
+#: gnobots2/properties.c:869
+msgid "Game Type:"
+msgstr "Tipo de Xogo:"
+
+#: gnobots2/properties.c:895
+msgid "Property"
+msgstr "Propiedade"
+
+#: gnobots2/properties.c:902
+msgid "Value"
+msgstr "Valor"
+
+#: gnobots2/properties.c:938
+msgid "Safe Moves"
+msgstr "Movementos Seguros"
+
+#: gnobots2/properties.c:945
+msgid "Super Safe Moves"
+msgstr "Movementos Super Seguros"
+
+#: gnobots2/properties.c:959
+msgid "Splats"
+msgstr ""
+
+#: gnobots2/properties.c:970
+msgid "You Cannot Change the Game Type When Playing"
+msgstr "Non pode cambia-lo tipo de xogo cando está a xogar"
+
+#: gnobots2/properties.c:977
+msgid "Configuration"
+msgstr "Configuración"
+
+#: gnobots2/properties.c:989
+msgid "Graphics:"
+msgstr "Gráficos:"
+
+#. North West
+#: gnobots2/properties.c:1028
+msgid "NW"
+msgstr "NO"
+
+#. North
+#: gnobots2/properties.c:1041
+msgid "N"
+msgstr "N"
+
+#. North East
+#: gnobots2/properties.c:1054
+msgid "NE"
+msgstr "NE"
+
+#. West
+#: gnobots2/properties.c:1067
+msgid "W"
+msgstr "O"
+
+#. East
+#: gnobots2/properties.c:1089
+msgid "E"
+msgstr "E"
+
+#. South West
+#: gnobots2/properties.c:1102
+msgid "SW"
+msgstr "SO"
+
+#. South
+#: gnobots2/properties.c:1115
+msgid "S"
+msgstr "S"
+
+#. South East
+#: gnobots2/properties.c:1128
+msgid "SE"
+msgstr "SE"
+
+#: gnobots2/properties.c:1148
+msgid "Teleport:"
+msgstr ""
+
+#: gnobots2/properties.c:1160
+msgid "Random Teleport:"
+msgstr ""
+
+#: gnobots2/properties.c:1172
+msgid "Wait:"
+msgstr ""
+
+#: gnobots2/properties.c:1193
+msgid "Standard Robots Keys"
+msgstr "Teclas de Robots estándar"
+
+#: gnobots2/properties.c:1199
+msgid "Predefined Set 1"
+msgstr "Conxunto Predefinido 1"
+
+#: gnobots2/properties.c:1205
+msgid "Predefined Set 2"
+msgstr "Conxunto Predefinido 2"
+
+#: gnobots2/properties.c:1214
+msgid "Keyboard"
+msgstr "Teclado"
+
+#: gnobots2/statusbar.c:44 gnome-stones/status.c:71
+msgid "Score:"
+msgstr "Puntuación:"
+
+#: gnobots2/statusbar.c:54
+msgid "Safe Teleports:"
+msgstr ""
+
+#: gnobots2/statusbar.c:64
+msgid "Level:"
+msgstr "Nivel:"
+
+#: gnobots2/statusbar.c:74
+msgid "Remaining:"
+msgstr "Restante:"
+
+#. ********************************************************************
+#: gnome-stones/atari.caves.in.h:1 gnome-stones/default.caves.in.h:1
+msgid "Collect all diamonds and find exit"
+msgstr ""
+
+#: gnome-stones/atari.caves.in.h:2
+#, fuzzy
+msgid "Congratulations!!! You have won!"
+msgstr "¡Noraboa, vostede gañou!"
+
+#: gnome-stones/atari.caves.in.h:3
+msgid "Original Atari caves"
+msgstr ""
+
+#: gnome-stones/atari.caves.in.h:4 gnome-stones/default.caves.in.h:3
+#: gnome-stones/tutorial.caves.in.h:2
+#, fuzzy
+msgid "gnome-stones:empty"
+msgstr "Gnome-Stones"
+
+#: gnome-stones/default.caves.in.h:2
+#, fuzzy
+msgid "Default caves"
+msgstr "Reparti-las cartas"
+
+#: gnome-stones/gnome-stones.desktop.in.h:1
+#, fuzzy
+msgid "GNOME Stones"
+msgstr "Mahjongg"
+
+#: gnome-stones/gnome-stones.desktop.in.h:2
+#, fuzzy
+msgid "GNOME Stones game"
+msgstr "Xogo de Pedras de Gnome"
+
+#: gnome-stones/gnomekoban.caves.in.h:1
+#, fuzzy
+msgid "Gnomekoban"
+msgstr "Gnome-Stones"
+
+#: gnome-stones/gnomekoban.caves.in.h:2
+msgid "gnomekoban:empty,0"
+msgstr ""
+
+#. This cave is to big to be played with gnome-stones.
+#: gnome-stones/io.c:332
+msgid "The cave you are trying to load it to big for this game."
+msgstr ""
+
+#. An object was requested in this cave, that was not
+#. declared in the game file's Object section.
+#: gnome-stones/io.c:366
+msgid ""
+"The cave you are trying to load includes an object, that wasn't declared."
+msgstr ""
+
+#. **************************************************************************
+#. Some constants.
+#. This message will be printed in the statusline, if no message was
+#. specified in a game file.
+#: gnome-stones/main.c:94
+#, fuzzy
+msgid "GNOME-Stones (c) 1998 Carsten Schaar"
+msgstr "Gnome-Stones (c) 1998 Carsten Schaar"
+
+#: gnome-stones/main.c:103
+msgid "Game to play"
+msgstr ""
+
+#: gnome-stones/main.c:157
+#, c-format
+msgid ""
+"An error occured while loading the image file \"%s\".\n"
+"Please make sure, that GNOME-Stones is correctly installed!"
+msgstr ""
+
+#: gnome-stones/main.c:266
+msgid "Game title:"
+msgstr "Título do Xogo:"
+
+#: gnome-stones/main.c:267
+msgid "Start cave:"
+msgstr ""
+
+#. If you change the place for this button, change the index in
+#. the definition of PAUSE_BUTTON below
+#: gnome-stones/main.c:406 gnome-stones/main.c:1003 mahjongg/mahjongg.c:426
+msgid "Pause"
+msgstr "Pausa"
+
+#: gnome-stones/main.c:654
+msgid "Congratulations, you win!"
+msgstr "¡Noraboa, vostede gañou!"
+
+#: gnome-stones/main.c:842 gtali/gyahtzee.c:121
+msgid "Game over!"
+msgstr "¡Xogo rematado!"
+
+#: gnome-stones/main.c:1066
+msgid "GNOME-STONES"
+msgstr ""
+
+#: gnome-stones/main.c:1068
+msgid "A game."
+msgstr ""
+
+#: gnome-stones/main.c:1186
+msgid "Scanning private object directory..."
+msgstr ""
+
+#: gnome-stones/main.c:1190
+msgid "Scanning public object directory..."
+msgstr ""
+
+#: gnome-stones/main.c:1195
+msgid "Filling game widget..."
+msgstr ""
+
+#: gnome-stones/main.c:1200
+msgid "Scanning private game directory..."
+msgstr ""
+
+#: gnome-stones/main.c:1204
+msgid "Scanning public game directory..."
+msgstr ""
+
+#: gnome-stones/main.c:1208
+msgid "Restoring preferences..."
+msgstr ""
+
+#. That's what a gnome application needs:
+#: gnome-stones/main.c:1283
+#, fuzzy
+msgid "GNOME-Stones"
+msgstr "Gnome-Stones"
+
+#: gnome-stones/player.c:77
+msgid "You gained an extra life!"
+msgstr "¡Vostede gañou unha vida extra!"
+
+#: gnome-stones/player.c:121
+#, c-format
+msgid "Seconds left: %d"
+msgstr "Segundos que quedan: %d"
+
+#: gnome-stones/preferences.c:593
+#, fuzzy
+msgid "GNOME-Stones Preferences"
+msgstr "Preferencias do Gnome-Stones"
+
+#: gnome-stones/preferences.c:649
+msgid "Game title"
+msgstr "Título do xogo"
+
+#: gnome-stones/preferences.c:656
+msgid "Caves"
+msgstr ""
+
+#: gnome-stones/preferences.c:662
+msgid "Filename"
+msgstr "Nome de Ficheiro"
+
+#: gnome-stones/preferences.c:737
+msgid "Device"
+msgstr "Dispositivo"
+
+#: gnome-stones/preferences.c:749
+msgid "Joystick device:"
+msgstr "Dispositivo de Joystick:"
+
+#. We definatly have a "disable" entry.
+#: gnome-stones/preferences.c:756
+msgid "disabled"
+msgstr ""
+
+#: gnome-stones/preferences.c:798
+msgid "Digital joystick emulation"
+msgstr ""
+
+#: gnome-stones/preferences.c:810
+msgid "Switch level:"
+msgstr ""
+
+#: gnome-stones/preferences.c:836
+msgid "Joystick"
+msgstr "Joystick"
+
+#: gnome-stones/preferences.c:846
+#, fuzzy
+msgid "Sound enable/disable. Not yet implemented!"
+msgstr "¡Aínda non implementado!"
+
+#: gnome-stones/preferences.c:875
+msgid "Scroll method"
+msgstr ""
+
+#: gnome-stones/preferences.c:898
+msgid "Atari like scrolling"
+msgstr ""
+
+#: gnome-stones/preferences.c:913
+msgid "Smooth scrolling"
+msgstr ""
+
+#: gnome-stones/preferences.c:927
+msgid "Always in the center"
+msgstr ""
+
+#: gnome-stones/preferences.c:955
+msgid "Misc."
+msgstr ""
+
+#: gnome-stones/status.c:81
+msgid "Diamonds:"
+msgstr "Diamantes:"
+
+#: gnome-stones/status.c:95
+msgid "Cave:"
+msgstr ""
+
+#: gnome-stones/status.c:105
+msgid "Lives:"
+msgstr "Vidas:"
+
+#. Local Variables:
+#. mode:c
+#. eval:(load-library "time-stamp")
+#. eval:(make-local-variable 'write-file-hooks)
+#. eval:(add-hook 'write-file-hooks 'time-stamp)
+#. eval:(setq time-stamp-format '(time-stamp-yyyy/mm/dd time-stamp-hh:mm:ss user-login-name))
+#. End:
+#: gnome-stones/tutorial.caves.in.h:1
+msgid "Tutorial caves"
+msgstr ""
+
+#: gnometris/gnometris.desktop.in.h:1 gnometris/tetris.cpp:79
+msgid "Gnometris"
+msgstr "Gnometris"
+
+#: gnometris/gnometris.desktop.in.h:2
+#, fuzzy
+msgid "Tetris game"
+msgstr "Xogadores"
+
+#: gnometris/gnometris.schemas.in.h:1
+msgid "Image to use as background."
+msgstr ""
+
+#: gnometris/gnometris.schemas.in.h:2
+msgid "Image to use for drawing blocks."
+msgstr ""
+
+#: gnometris/gnometris.schemas.in.h:3
+msgid "Level to start with."
+msgstr ""
+
+#: gnometris/gnometris.schemas.in.h:4
+msgid "Whether to give blocks random colors."
+msgstr ""
+
+#: gnometris/gnometris.schemas.in.h:5
+#, fuzzy
+msgid "Whether to preview the next block."
+msgstr "Previsualiza-lo seguinte bloque"
+
+#: gnometris/gnometris.schemas.in.h:6
+#, fuzzy
+msgid "Whether to rotate counter clock wise."
+msgstr "Rotar no sentido das agullas do reloxio"
+
+#: gnometris/main.cpp:38
+msgid "Set starting level (1-10)"
+msgstr "Establece-lo nivel de comezo (1-10)"
+
+#: gnometris/main.cpp:38
+msgid "LEVEL"
+msgstr "NIVEL"
+
+#: gnometris/scoreframe.cpp:31
+msgid "Game Status"
+msgstr "Estado do Xogo"
+
+#: gnometris/scoreframe.cpp:37
+msgid "Lines: "
+msgstr "Liñas: "
+
+#: gnometris/scoreframe.cpp:41
+msgid "Level: "
+msgstr "Nivel: "
+
+#: gnometris/tetris.cpp:231
+#, fuzzy, c-format
+msgid ""
+"Could not find the theme: \n"
+"%s\n"
+"\n"
+"Please check your gnome-games installation"
+msgstr "Non se puido atopa-lo tema '%s' para SameGnome\n"
+
+#: gnometris/tetris.cpp:246
+#, fuzzy, c-format
+msgid ""
+"Can't load the image: \n"
+"%s\n"
+"\n"
+"Please check your gnome-games installation"
+msgstr "Non se puido atopa-lo tema '%s' para SameGnome\n"
+
+#: gnometris/tetris.cpp:539
+#, fuzzy
+msgid "Gnometris preferences"
+msgstr "Preferencias do Gnome-Stones"
+
+#. pre-filled rows
+#: gnometris/tetris.cpp:567
+msgid "Number of pre-filled rows:"
+msgstr "Número de ringleiras pre-enchidas:"
+
+#: gnometris/tetris.cpp:588
+msgid "Density of blocks in a pre-filled row:"
+msgstr "Densidade de bloques nunha ringleira pre-enchida:"
+
+#: gnometris/tetris.cpp:609
+msgid "Starting Level:"
+msgstr "Nivel de Comezo:"
+
+#: gnometris/tetris.cpp:626
+msgid "Preview next block"
+msgstr "Previsualiza-lo seguinte bloque"
+
+#: gnometris/tetris.cpp:636
+msgid "Random block colors"
+msgstr "Cores dos bloque aleatorios"
+
+#: gnometris/tetris.cpp:648
+msgid "Rotate counterclockwise"
+msgstr "Rotar no sentido das agullas do reloxio"
+
+#: gnometris/tetris.cpp:664
+msgid "Block Pixmap: "
+msgstr "Pixmap dos Bloques: "
+
+#: gnometris/tetris.cpp:681
+msgid "Background Pixmap: "
+msgstr "Pixmap do Fondo: "
+
+#: gnometris/tetris.cpp:1013
+#, fuzzy
+msgid ""
+"Written for my wife, Matylda\n"
+"Send comments and bug reports to: janusz.gorycki@intel.com"
+msgstr ""
+"Escrito para a miña muller, Matylda\n"
+"Envíe os comentarios e os informes de erro a: marcin.gorycki@intel.com"
+
+#: gnomine/gnomine.c:62 gnomine/gnomine.c:498
+msgid "Small"
+msgstr ""
+
+#: gnomine/gnomine.c:63 gnomine/gnomine.c:509
+msgid "Medium"
+msgstr "Medio"
+
+#: gnomine/gnomine.c:64 gnomine/gnomine.c:520
+msgid "Large"
+msgstr ""
+
+#: gnomine/gnomine.c:65 gnomine/gnomine.c:531
+msgid "Custom"
+msgstr "Persoalizado"
+
+#: gnomine/gnomine.c:136 gnomine/gnomine.c:328 gnomine/gnomine.c:803
+#: gnomine/gnomine.desktop.in.h:1
+#, fuzzy
+msgid "GNOME Mines"
+msgstr "Mahjongg"
+
+#: gnomine/gnomine.c:295
+msgid "Code: Pista"
+msgstr "Código: Pista"
+
+#: gnomine/gnomine.c:296
+msgid "Faces: tigert"
+msgstr "Debuxos: tigert"
+
+#: gnomine/gnomine.c:297
+msgid "Score: HoraPe"
+msgstr "Puntuación: HoraPe"
+
+#: gnomine/gnomine.c:329
+msgid "(C) 1997-1999 the Free Software Foundation"
+msgstr "(C) 1997-1999 a Free Software Foundation"
+
+#: gnomine/gnomine.c:330
+msgid "Minesweeper clone"
+msgstr "Clon do Buscaminas"
+
+#: gnomine/gnomine.c:488
+#, fuzzy
+msgid "<b>Field size</b>"
+msgstr "Tamaño do cadro"
+
+#: gnomine/gnomine.c:545
+#, fuzzy
+msgid "<b>Custom size</b>"
+msgstr "Tamaño persoalizado"
+
+#: gnomine/gnomine.c:557
+msgid "Number of mines:"
+msgstr "Número de minas:"
+
+#: gnomine/gnomine.c:571
+msgid "Horizontal:"
+msgstr "Horizontal:"
+
+#: gnomine/gnomine.c:585
+msgid "Vertical:"
+msgstr "Vertical:"
+
+#: gnomine/gnomine.c:607
+msgid "Mine size:"
+msgstr "Tamaño da mina:"
+
+#: gnomine/gnomine.c:621
+#, fuzzy
+msgid "GNOME Mines Preferences"
+msgstr "Preferencias do Gnome Minas"
+
+#: gnomine/gnomine.c:719
+msgid "Width of grid"
+msgstr "Largura do enreixado"
+
+#: gnomine/gnomine.c:720
+msgid "Height of grid"
+msgstr "Altura do enreixado"
+
+#: gnomine/gnomine.c:721
+msgid "Size of mines"
+msgstr "Tamaño das minas"
+
+#: gnomine/gnomine.c:721 gnotravex/gnotravex.c:200
+msgid "SIZE"
+msgstr "TAMAÑO"
+
+#: gnomine/gnomine.c:722
+msgid "Number of mines"
+msgstr "Número de minas"
+
+#: gnomine/gnomine.c:722 gtali/setup.c:81 gtali/setup.c:82
+msgid "NUMBER"
+msgstr "NÚMERO"
+
+#: gnomine/gnomine.c:890
+msgid "Flags:"
+msgstr "Bandeiras:"
+
+#: gnomine/gnomine.c:901
+msgid "Time:"
+msgstr "Tempo:"
+
+#: gnomine/gnomine.desktop.in.h:2
+#, fuzzy
+msgid "Mines game"
+msgstr "Xogo de minas de Gnome"
+
+#: gnotravex/gnotravex.c:128
+msgid "Sol_ve"
+msgstr "_Solucionar"
+
+#: gnotravex/gnotravex.c:128
+msgid "Solve the game"
+msgstr "Soluciona-la partida"
+
+#: gnotravex/gnotravex.c:144
+msgid "_2x2"
+msgstr "_2x2"
+
+#: gnotravex/gnotravex.c:144
+msgid "Play on a 2x2 board"
+msgstr "Xogar nun taboleiro 2x2"
+
+#: gnotravex/gnotravex.c:147
+msgid "_3x3"
+msgstr "_3x3"
+
+#: gnotravex/gnotravex.c:147
+msgid "Play on a 3x3 board"
+msgstr "Xogar nun taboleiro 3x3"
+
+#: gnotravex/gnotravex.c:150
+msgid "_4x4"
+msgstr "_4x4"
+
+#: gnotravex/gnotravex.c:150
+msgid "Play on a 4x4 board"
+msgstr "Xogar nun taboleiro 4x4"
+
+#: gnotravex/gnotravex.c:153
+msgid "_5x5"
+msgstr "_5x5"
+
+#: gnotravex/gnotravex.c:153
+msgid "Play on a 5x5 board"
+msgstr "Xogar nun taboleiro 5x5"
+
+#: gnotravex/gnotravex.c:156
+msgid "_6x6"
+msgstr "_6x6"
+
+#: gnotravex/gnotravex.c:156
+msgid "Play on a 6x6 board"
+msgstr "Xogar nun taboleiro 6x6"
+
+#: gnotravex/gnotravex.c:163
+msgid "_Up"
+msgstr "_Arriba"
+
+#: gnotravex/gnotravex.c:163
+msgid "Move the selected piece up"
+msgstr "Move-la peza escollida para arriba"
+
+#: gnotravex/gnotravex.c:166
+msgid "_Left"
+msgstr "_Esquerda"
+
+#: gnotravex/gnotravex.c:166
+msgid "Move the selected piece left"
+msgstr "Move-la peza escollida para a esquerda"
+
+#: gnotravex/gnotravex.c:169
+msgid "_Right"
+msgstr "_Dereita"
+
+#: gnotravex/gnotravex.c:169
+msgid "Move the selected piece right"
+msgstr "Move-la peza escollida para a dereita"
+
+#: gnotravex/gnotravex.c:172
+msgid "_Down"
+msgstr "A_baixo"
+
+#: gnotravex/gnotravex.c:172
+msgid "Move the selected piece down"
+msgstr "Move-la peza escollida para abaixo"
+
+#: gnotravex/gnotravex.c:191
+msgid "_Move"
+msgstr "_Mover"
+
+#: gnotravex/gnotravex.c:200
+msgid "Size of board (2-6)"
+msgstr "Tamaño do taboleiro (2-6)"
+
+#: gnotravex/gnotravex.c:469
+msgid "Puzzle solved! Well done!"
+msgstr "¡Problema solucionado! ¡Ben feito!"
+
+#: gnotravex/gnotravex.c:472
+msgid "Puzzle solved!"
+msgstr "¡Problema solucionado!"
+
+#: gnotravex/gnotravex.c:673
+#, fuzzy
+msgid "Time : "
+msgstr "Tempo: "
+
+#: gnotravex/gnotravex.c:722 gnotski/gnotski.c:742
+#, c-format
+msgid "Could not find '%s' pixmap file\n"
+msgstr "Non se puido atopa-lo ficheiro pixmap '%s'\n"
+
+#: gnotravex/gnotravex.c:809 mahjongg/mahjongg.c:1389
+msgid "... Game paused ..."
+msgstr "... Xogo parado ..."
+
+#: gnotravex/gnotravex.c:925
+#, c-format
+msgid "Playing %dx%d board"
+msgstr "Xogando nun taboleiro de %dx%d"
+
+#: gnotravex/gnotravex.c:1131
+msgid ""
+"Tetravex clone\n"
+"(Comments to: Lars.Rydlinge@HIG.SE)"
+msgstr ""
+"Clon do Tetravex\n"
+"(Comentarios a: Lars.Rydlinge@HIG.SE)"
+
+#: gnotravex/gnotravex.desktop.in.h:1
+#, fuzzy
+msgid "GNOME Tetravex"
+msgstr "Gnotravex"
+
+#: gnotravex/gnotravex.desktop.in.h:2
+#, fuzzy
+msgid "Tetravex game"
+msgstr "Xogo Tetravex de Gnome"
+
+#: gnotski/gnotski.c:94 gnotski/gnotski.c:215 gnotski/gnotski.c:327
+msgid "1"
+msgstr "1"
+
+#: gnotski/gnotski.c:109 gnotski/gnotski.c:229 gnotski/gnotski.c:350
+msgid "2"
+msgstr "2"
+
+#. Tiles mismatch
+#. { GNOME_APP_UI_ITEM, N_("X"), NULL, level_cb,
+#. "14#20#12#"     "a     bbbbbb  cccccc"     "a     bbbbbb  cccccc"     "a   -##-#######     "     "    -AAAAABBCC#     "     "   d-   DEFGHI#     "     "    #   DEFGJI#     "     "  e #   KEFGLI#     "     "  e #   KEFG*I#     "     "    #   MM****#     "     "fff ###########     "     "fff  ggghhhiiiii  .j"     "kkkkkggg   iiiii....",
+#. NULL, GNOME_APP_PIXMAP_DATA, NULL, 0, 0, NULL },
+#: gnotski/gnotski.c:124 gnotski/gnotski.c:243 gnotski/gnotski.c:381
+msgid "3"
+msgstr "3"
+
+#: gnotski/gnotski.c:139 gnotski/gnotski.c:258 gnotski/gnotski.c:396
+msgid "4"
+msgstr "4"
+
+#: gnotski/gnotski.c:154 gnotski/gnotski.c:269 gnotski/gnotski.c:411
+msgid "5"
+msgstr "5"
+
+#: gnotski/gnotski.c:169 gnotski/gnotski.c:282 gnotski/gnotski.c:425
+msgid "6"
+msgstr "6"
+
+#. Tiles mismatch
+#. { GNOME_APP_UI_ITEM, N_("7"), NULL, level_cb,
+#. "14#13#11#"     "         ... "     "          .  "     " ########    "     " #abcdde-    "     " #ffcddg-    "     " #hhijkl#    "     " #***jml#    "     " #n*op q#    "     " #nrr s #    "     " ########    "     "             ",
+#. NULL, GNOME_APP_PIXMAP_DATA, NULL, 0, 0, NULL },
+#: gnotski/gnotski.c:184 gnotski/gnotski.c:310
+msgid "7"
+msgstr "7"
+
+#: gnotski/gnotski.c:445
+msgid "_Novice"
+msgstr "_Principiante"
+
+#: gnotski/gnotski.c:448
+msgid "_Medium"
+msgstr "_Medio"
+
+#: gnotski/gnotski.c:451
+msgid "_Advanced"
+msgstr "_Avanzado"
+
+#: gnotski/gnotski.c:579
+msgid "Level completed. Well done."
+msgstr "Nivel completado. Ben feito."
+
+#: gnotski/gnotski.c:703
+msgid "Moves:"
+msgstr "Movementos:"
+
+#: gnotski/gnotski.c:919
+#, fuzzy
+msgid "Welcome to GNOME Klotski"
+msgstr "Benvido ó Klotski de Gnome"
+
+#: gnotski/gnotski.c:936
+#, c-format
+msgid "Playing level %s"
+msgstr "Xogando no nivel %s"
+
+#: gnotski/gnotski.c:1040
+msgid ""
+"Klotski clone\n"
+"(Comments to: Lars.Rydlinge@HIG.SE)"
+msgstr ""
+"Clon do Klotski\n"
+"(Comentarios a: Lars.Rydlinge@HIG.SE)"
+
+#: gnotski/gnotski.desktop.in.h:1
+msgid "Gnotski"
+msgstr "Gnotski"
+
+#: gnotski/gnotski.desktop.in.h:2
+msgid "Klotski game"
+msgstr ""
+
+#: gtali/clist.c:138
+msgid "Already used! Where do you want to put that?"
+msgstr "¡Xa está usado! ¿Onde quere poñer iso?"
+
+#. Arrgh - lets all use the same tabs under emacs:
+#. Local Variables:
+#. tab-width: 8
+#. c-basic-offset: 8
+#. indent-tabs-mode: nil
+#.
+#: gtali/gtali.desktop.in.h:1
+#, fuzzy
+msgid "Dice game"
+msgstr "Xogo de dados de Gnome"
+
+#: gtali/gtali.desktop.in.h:2
+msgid "GTali"
+msgstr "GTali"
+
+#: gtali/gyahtzee.c:60 gtali/gyahtzee.c:372
+#, fuzzy
+msgid "GNOME Tali"
+msgstr "GTali"
+
+#: gtali/gyahtzee.c:117
+#, c-format
+msgid "%s wins the game with %d points"
+msgstr "%s gaña a partida con %d puntos"
+
+#: gtali/gyahtzee.c:144
+#, c-format
+msgid "Computer playing for %s"
+msgstr ""
+
+#: gtali/gyahtzee.c:147
+#, c-format
+msgid "%s! -- You're up."
+msgstr ""
+
+#: gtali/gyahtzee.c:281 gtali/gyahtzee.c:305 gtali/yahtzee.c:187
+msgid "You're only allowed three rolls! Select a score box."
+msgstr ""
+
+#: gtali/gyahtzee.c:346
+msgid "Scott Heavner"
+msgstr "Scott Heavner"
+
+#: gtali/gyahtzee.c:347
+msgid "Orest Zborowski - Curses Version (C) 1992"
+msgstr "Orest Zborowski - Curses Version (C) 1992"
+
+#: gtali/gyahtzee.c:371
+msgid "(C) 1998 the Free Software Fundation"
+msgstr "(C) 1998 the Free Software Fundation"
+
+#: gtali/gyahtzee.c:413
+msgid "Cheater! Any high scores will not be recorded."
+msgstr "¡ Trampón ! Non se gardarán as puntuacióins máximas."
+
+#: gtali/gyahtzee.c:527
+msgid "Select dice to re-roll, press Roll!, or select score slot."
+msgstr ""
+
+#: gtali/gyahtzee.c:566
+msgid " Roll ! "
+msgstr ""
+
+#: gtali/setup.c:72
+msgid "Calculate random die throws (debug)"
+msgstr ""
+
+#: gtali/setup.c:78
+msgid "Delay computer moves"
+msgstr ""
+
+#: gtali/setup.c:79
+msgid "Show high scores and exit"
+msgstr "Amosar puntuacións máximas e saír"
+
+#: gtali/setup.c:80
+msgid "Display computer thoughts"
+msgstr "Amosa-los pensamentos do ordenador"
+
+#: gtali/setup.c:81
+msgid "Number of computer opponents"
+msgstr "Número de opoñentes manexados polo ordenador"
+
+#: gtali/setup.c:82
+msgid "Number of human opponents"
+msgstr "Número de opoñentes humanos"
+
+#: gtali/setup.c:94
+msgid "Current game will complete with original number of players."
+msgstr ""
+
+#: gtali/setup.c:257
+msgid "GTali setup"
+msgstr "Configuración do GTali"
+
+#: gtali/setup.c:264
+msgid "Computer Opponents"
+msgstr ""
+
+#: gtali/setup.c:273
+msgid "Delay between rolls"
+msgstr ""
+
+#: gtali/setup.c:282
+msgid "Show thoughts during turn"
+msgstr ""
+
+#: gtali/setup.c:295
+msgid "Number of opponents:"
+msgstr "Número de opoñentes:"
+
+#: gtali/setup.c:324
+msgid "Human Players"
+msgstr "Xogadores humanos:"
+
+#: gtali/setup.c:335
+msgid "Number of players:"
+msgstr "Número de xogadores:"
+
+#. --- OPTIONAL RULES FRAME ----
+#: gtali/setup.c:366
+#, fuzzy
+msgid "Optional Rules"
+msgstr "Opcións"
+
+#: gtali/setup.c:377
+msgid "Extra Yahtzee Bonus"
+msgstr ""
+
+#. --- Button ---
+#: gtali/setup.c:402
+msgid "Enforce Joker Rules"
+msgstr ""
+
+#. --- PLAYER NAMES FRAME ----
+#: gtali/setup.c:416
+#, fuzzy
+msgid "Player Names"
+msgstr "Xogadores"
+
+#: gtali/yahtzee.c:74
+#, fuzzy
+msgid "1s [total of 1s]"
+msgstr "1's [total de 1s]"
+
+#: gtali/yahtzee.c:75
+#, fuzzy
+msgid "2s [total of 2s]"
+msgstr "2's [total de 2s]"
+
+#: gtali/yahtzee.c:76
+#, fuzzy
+msgid "3s [total of 3s]"
+msgstr "3's [total de 3s]"
+
+#: gtali/yahtzee.c:77
+#, fuzzy
+msgid "4s [total of 4s]"
+msgstr "4's [total de 4s]"
+
+#: gtali/yahtzee.c:78
+#, fuzzy
+msgid "5s [total of 5s]"
+msgstr "5's [total de 5s]"
+
+#: gtali/yahtzee.c:79
+#, fuzzy
+msgid "6s [total of 6s]"
+msgstr "6's [total de 6s]"
+
+#. End of upper panel
+#: gtali/yahtzee.c:81
+msgid "3 of a Kind [total]"
+msgstr ""
+
+#: gtali/yahtzee.c:82
+msgid "4 of a Kind [total]"
+msgstr ""
+
+#: gtali/yahtzee.c:83
+msgid "Full House [25]"
+msgstr "Casa Chea [25]"
+
+#: gtali/yahtzee.c:84
+msgid "Small Straight [30]"
+msgstr ""
+
+#: gtali/yahtzee.c:85
+msgid "Large Straight [40]"
+msgstr ""
+
+#: gtali/yahtzee.c:86
+msgid "Yahtzee [50]"
+msgstr ""
+
+#: gtali/yahtzee.c:87
+msgid "Chance [total]"
+msgstr ""
+
+#. End of lower panel
+#: gtali/yahtzee.c:89
+msgid "Lower Total"
+msgstr ""
+
+#: gtali/yahtzee.c:90
+msgid "Grand Total"
+msgstr ""
+
+#. Need to squish between upper and lower pannel
+#: gtali/yahtzee.c:92
+msgid "Upper total"
+msgstr ""
+
+#: gtali/yahtzee.c:93
+msgid "Bonus if >62"
+msgstr ""
+
+#: gtali/yahtzee.c:502
+msgid "How many times to you wish to roll? "
+msgstr ""
+
+#: gtali/yahtzee.c:507
+msgid "Generating"
+msgstr ""
+
+#: gtali/yahtzee.c:542
+msgid "Results"
+msgstr ""
+
+#: gtali/yahtzee.c:542
+msgid "Num Rolls"
+msgstr ""
+
+#: gtali/yahtzee.c:542
+msgid "Total"
+msgstr ""
+
+#: iagno/gnothello.c:110
+msgid "Iagno server to use"
+msgstr ""
+
+#: iagno/gnothello.c:117
+#, fuzzy
+msgid "New net_work game"
+msgstr "Xogar unha nova partida"
+
+#: iagno/gnothello.c:255
+#, fuzzy
+msgid "Are you sure you want to quit Iagno?"
+msgstr "¿Desexa saír realmente?"
+
+#: iagno/gnothello.c:430 iagno/gnothello.c:726 iagno/iagno.desktop.in.h:1
+#: iagno/iagno.soundlist.in.h:2
+msgid "Iagno"
+msgstr "Iagno"
+
+#: iagno/gnothello.c:431
+msgid "(C) 1998 Ian Peters"
+msgstr "(C) 1998 Ian Peters"
+
+#: iagno/gnothello.c:432
+msgid ""
+"Send comments and bug reports to: itp@gnu.org\n"
+"Tiles under the General Public License."
+msgstr ""
+"Mande os comentarios e os informes de erro a: itp@gnu.org\n"
+"Debuxos baixo a Licencia Pública Xeral (GPL)."
+
+#: iagno/gnothello.c:546
+#, c-format
+msgid "Could not find '%s' pixmap file for Iagno\n"
+msgstr "Non se puido atopa-lo pixmap '%s' para Iagno\n"
+
+#: iagno/gnothello.c:795
+msgid "Welcome to Iagno!"
+msgstr "¡Benvido a Iagno!"
+
+#: iagno/iagno.desktop.in.h:2
+#, fuzzy
+msgid "Reversi game"
+msgstr "Xogo Reversi de Gnome"
+
+#: iagno/network.c:68
+msgid "Network initialization complete."
+msgstr ""
+
+#: iagno/network.c:77
+msgid "Network shutdown in progress."
+msgstr ""
+
+#. Shut down the connection, either it was broken or someone is messing with us
+#: iagno/network.c:188
+msgid "The remote player disconnected"
+msgstr ""
+
+#: iagno/network.c:206
+msgid "Error occurred during connect attempt."
+msgstr ""
+
+#: iagno/network.c:208 iagno/network.c:356
+msgid "Connection succeeded, waiting for opponent"
+msgstr ""
+
+#: iagno/network.c:218
+msgid "Error occurred during write."
+msgstr ""
+
+#: iagno/network.c:244
+msgid "Invalid move attempted"
+msgstr ""
+
+#: iagno/network.c:250
+msgid "Invalid game data (set_peer)"
+msgstr ""
+
+#: iagno/network.c:258
+msgid "Peer introduction complete"
+msgstr ""
+
+#: iagno/network.c:267
+msgid "Invalid game data (move)"
+msgstr ""
+
+#: iagno/network.c:275
+#, fuzzy
+msgid "New game started"
+msgstr "Novo estado"
+
+#: iagno/network.c:336
+msgid "Cleaning up connection"
+msgstr ""
+
+#: iagno/network.c:348
+msgid "Connection in progress..."
+msgstr ""
+
+#: iagno/network.c:352
+msgid "Connection failed"
+msgstr ""
+
+#: iagno/network.c:369
+msgid "No game server defined"
+msgstr ""
+
+#: iagno/properties.c:483
+msgid "Quick Moves"
+msgstr "Movementos Rápidos"
+
+#: iagno/properties.c:651
+msgid "Stagger flips"
+msgstr ""
+
+#: iagno/properties.c:660
+msgid "Show grid"
+msgstr "Amosar enreixado"
+
+#: libgames-support/games-gconf.c:66
+#, c-format
+msgid "There was an error accessing GConf: %s"
+msgstr ""
+
+#: libgames-support/games-gconf.c:79
+msgid "The default configuration values could not be retrieved correctly."
+msgstr ""
+
+#: libgames-support/games-gconf.c:80
+msgid ""
+"Please check your GConf configuration, specifically that the schemas have "
+"been installed correctly."
+msgstr ""
+
+#: mahjongg/mahjongg.c:342
+msgid "New game with _seed..."
+msgstr ""
+
+#: mahjongg/mahjongg.c:343
+msgid "Start a new game giving a seed number..."
+msgstr ""
+
+#: mahjongg/mahjongg.c:356
+msgid "Shu_ffle tiles"
+msgstr ""
+
+#: mahjongg/mahjongg.c:356 mahjongg/mahjongg.c:420
+msgid "Shuffle tiles"
+msgstr ""
+
+#: mahjongg/mahjongg.c:371
+msgid "Show _Tool Bar"
+msgstr ""
+
+#: mahjongg/mahjongg.c:372
+msgid "Toggle display of the toolbar"
+msgstr ""
+
+#: mahjongg/mahjongg.c:378
+msgid "_Sound"
+msgstr "_Son"
+
+#: mahjongg/mahjongg.c:401
+#, fuzzy
+msgid "New game"
+msgstr "Nova partida"
+
+#: mahjongg/mahjongg.c:405
+#, fuzzy
+msgid "Restart game"
+msgstr "Reiniciar"
+
+#: mahjongg/mahjongg.c:409
+msgid "Get a hint"
+msgstr ""
+
+#: mahjongg/mahjongg.c:413
+#, fuzzy
+msgid "Undo previous move"
+msgstr "Desface-lo último movemento"
+
+#: mahjongg/mahjongg.c:420
+msgid "Shuffle"
+msgstr ""
+
+#: mahjongg/mahjongg.c:426
+#, fuzzy
+msgid "Pause game"
+msgstr "Nova partida"
+
+#: mahjongg/mahjongg.c:431
+msgid "Toggle sound"
+msgstr ""
+
+#: mahjongg/mahjongg.c:674
+msgid ""
+"This new mapset will take effect when you start a new game, or when Mahjongg "
+"is restarted."
+msgstr ""
+
+#: mahjongg/mahjongg.c:1021 mahjongg/mahjongg.c:1026
+msgid "These tiles don't match."
+msgstr ""
+
+#: mahjongg/mahjongg.c:1057
+#, fuzzy
+msgid "There are no more moves."
+msgstr "Non hai máis movementos válidos."
+
+#: mahjongg/mahjongg.c:1142
+msgid "Tiles"
+msgstr ""
+
+#: mahjongg/mahjongg.c:1149
+msgid "Tile Set"
+msgstr ""
+
+#: mahjongg/mahjongg.c:1160
+#, fuzzy
+msgid "Tile Background"
+msgstr "Fondo:"
+
+#: mahjongg/mahjongg.c:1175
+msgid "Maps"
+msgstr "Mapas"
+
+#: mahjongg/mahjongg.c:1182
+#, fuzzy
+msgid "Select Map"
+msgstr "Escoller Mapa:"
+
+#: mahjongg/mahjongg.c:1197
+msgid "Colours"
+msgstr "Cores"
+
+#: mahjongg/mahjongg.c:1204
+#, fuzzy
+msgid "Background Color"
+msgstr "Fondo:"
+
+#: mahjongg/mahjongg.c:1224
+msgid "Warnings"
+msgstr "Avisos"
+
+#: mahjongg/mahjongg.c:1229
+msgid "Warn when tiles don't match"
+msgstr ""
+
+#: mahjongg/mahjongg.c:1234
+msgid "Show confirmation dialogs"
+msgstr ""
+
+#: mahjongg/mahjongg.c:1357
+#, fuzzy
+msgid "GNOME Mahjongg"
+msgstr "Mahjongg"
+
+#: mahjongg/mahjongg.c:1359
+msgid ""
+"Send comments and bug reports to:\n"
+"        pancho@nuclecu.unam.mx or\n"
+"        mmeeks@gnu.org\n"
+"\n"
+"Tiles under the General Public License."
+msgstr ""
+
+#: mahjongg/mahjongg.c:1453
+#, fuzzy
+msgid "Are you sure you want to restart this game?"
+msgstr "¿Desexa realmente rematar esta partida?"
+
+#. GNOME IS AN ACRONYM, DAMNIT!
+#: mahjongg/mahjongg.c:1457
+#, fuzzy
+msgid "Are you sure you want to quit GNOME Mahjongg?"
+msgstr "¿Quere realmente saír do xogo?"
+
+#: mahjongg/mahjongg.c:1464
+msgid "Serious internal error"
+msgstr ""
+
+#: mahjongg/mahjongg.c:1641
+msgid "Game Number:"
+msgstr ""
+
+#: mahjongg/mahjongg.c:1805 mahjongg/mahjongg.c:1820
+#, c-format
+msgid "Could not find file %s"
+msgstr "Non se puido atopa-lo ficheiro %s"
+
+#: mahjongg/mahjongg.c:1986
+msgid "Sorry, I was unable to find a playable configuration."
+msgstr ""
+
+#: mahjongg/mahjongg.c:2047
+msgid "Tiles Left: "
+msgstr ""
+
+#: mahjongg/mahjongg.c:2054
+msgid "Moves Left: "
+msgstr ""
+
+#: mahjongg/mahjongg.c:2068
+#, fuzzy
+msgid "Seed: "
+msgstr "Velocidade"
+
+#: mahjongg/mahjongg.c:2118
+#, fuzzy
+msgid "Welcome to GNOME Mahjongg!"
+msgstr "Mahjongg"
+
+#: mahjongg/mahjongg.desktop.in.h:1
+msgid "Mahjongg"
+msgstr "Mahjongg"
+
+#: mahjongg/mahjongg.desktop.in.h:2
+#, fuzzy
+msgid "Mahjongg game"
+msgstr "Mahjongg"
+
+#: same-gnome/same-gnome.c:182
+#, c-format
+msgid "%d stones selected"
+msgstr ""
+
+#: same-gnome/same-gnome.c:186
+msgid "No stones selected"
+msgstr ""
+
+#: same-gnome/same-gnome.c:263 same-gnome/same-gnome.c:674
+#, fuzzy
+msgid "The Same GNOME"
+msgstr "O Same Gnome"
+
+#: same-gnome/same-gnome.c:409
+#, fuzzy, c-format
+msgid ""
+"Could not find the theme:\n"
+"%s\n"
+"\n"
+"Please check your Same GNOME installation."
+msgstr "Non se puido atopa-lo tema '%s' para SameGnome\n"
+
+#: same-gnome/same-gnome.c:438
+#, fuzzy, c-format
+msgid ""
+"Same GNOME can't load the image file:\n"
+"%s\n"
+"\n"
+"Please check your Same GNOME installation"
+msgstr "Non se puido atopa-lo tema '%s' para SameGnome\n"
+
+#: same-gnome/same-gnome.c:590
+#, fuzzy
+msgid "Same GNOME Preferences"
+msgstr "Preferencias do Gnome Minas"
+
+#: same-gnome/same-gnome.c:676
+msgid "Original idea from KDE's same game program."
+msgstr "Idea orixinal do programa de KDE co mesmo nome."
+
+#: same-gnome/same-gnome.c:873 same-gnome/same-gnome.desktop.in.h:2
+#, fuzzy
+msgid "Same GNOME"
+msgstr "Same Gnome"
+
+#: same-gnome/same-gnome.c:883
+#, fuzzy
+msgid "Welcome to Same GNOME!"
+msgstr "¡Benvido a Same Gnome!"
+
+#: same-gnome/same-gnome.desktop.in.h:1
+msgid "GNOME SameGame"
+msgstr ""
+
+#~ msgid "New _game of..."
+#~ msgstr "Nova _partida de..."
+
+#~ msgid "Start a new game of a different variation"
+#~ msgstr "Comezar unha nova partida cunha distinta variación"
+
+#~ msgid "Select a new game variation"
+#~ msgstr "Seleccionar unha nova variación do xogo"
+
+#~ msgid "Exit"
+#~ msgstr "Saír"
+
+#~ msgid "Quit Aisleriot"
+#~ msgstr "Saír do Aisleriot"
+
+#~ msgid "Exit this game?"
+#~ msgstr "¿Saír desta partida?"
+
+#~ msgid "Freecell #%d"
+#~ msgstr "Freecell #%d"
+
+#~ msgid "Sorry, this feature is not (yet) implemented."
+#~ msgstr "Esta característica (aínda) non está implementada."
+
+#~ msgid "Changwoo Ryu."
+#~ msgstr "Changwoo Ryu."
+
+#~ msgid "Reimplement the popular solitaire card game."
+#~ msgstr "Reimplementación do popular xogo de cartas solitario."
+
+#~ msgid "That move is invalid."
+#~ msgstr "Ese movemento non é válido."
+
+#~ msgid "Sorry, there are no more valid moves."
+#~ msgstr "Non hai máis movementos válidos."
+
+#~ msgid ""
+#~ "Congratulations.  You won.\n"
+#~ "Do you want to play again?"
+#~ msgstr ""
+#~ "Noraboa.  Vostede gañou.\n"
+#~ "¿Quere xogar de novo?"
+
+#~ msgid "Configure Freecell"
+#~ msgstr "Configurar Freecell"
+
+#~ msgid "Quit Freecell"
+#~ msgstr "Saír do Freecell"
+
+#~ msgid "Freecell Properties"
+#~ msgstr "Propiedades do Freecell"
+
+#~ msgid "Warn on invalid moves"
+#~ msgstr "Avisar nos movementos inválidos"
+
+#~ msgid "This session: %d%%"
+#~ msgstr "Esta sesión: %d%%"
+
+#~ msgid "won: %d, lost: %d"
+#~ msgstr "gañadas: %d, perdidas: %d"
+
+#~ msgid "Total: %d%%"
+#~ msgstr "Total: %d%%"
+
+#~ msgid "wins: %d, losses: %d"
+#~ msgstr "victorias: %d, derrotas: %d"
+
+#~ msgid "current: %d wins"
+#~ msgstr "actual: %d victorias"
+
+#~ msgid "current: %d losses"
+#~ msgstr "actual: %d derrotas"
+
+#~ msgid "Gnome color lines"
+#~ msgstr "Liñas de cores de Gnome"
+
+#~ msgid "View the scores"
+#~ msgstr "Mira-las puntuacións"
+
+#, fuzzy
+#~ msgid "Exit the program"
+#~ msgstr "¿Saír desta partida?"
+
+#~ msgid "GnobotsII"
+#~ msgstr "GnobotsII"
+
+#~ msgid "Gnobots II"
+#~ msgstr "Gnobots II"
+
+#~ msgid "Gnome Tetris Game"
+#~ msgstr "Xogo de Tetris de Gnome"
+
+#~ msgid "Tiny"
+#~ msgstr "Pequeno"
+
+#~ msgid "Biiiig"
+#~ msgstr "Graaande"
+
+#~ msgid "Gnome Mines"
+#~ msgstr "Gnome Minas"
+
+#~ msgid "Gnome Klotski"
+#~ msgstr "Klotski de Gnome"
+
+#~ msgid "Not enough lines on the terminal"
+#~ msgstr "Non hai liñas abondo no terminal"
+
+#~ msgid "Where do you want to put that? "
+#~ msgstr "¿Onde quere poñer iso? "
+
+#~ msgid "No good! Where do you want to put that? "
+#~ msgstr "¡Non está ben! ¿Onde quere poñer iso? "
+
+#~ msgid "Welcome to the game of Tali"
+#~ msgstr "Benvido ó xogo de Tali"
+
+#~ msgid "How many wish to play (max of %d)? "
+#~ msgstr "¿Cantas persoas queren xogar (máx: %d)? "
+
+#~ msgid "What is the name of player #%d ? "
+#~ msgstr "¿Cal é o nome do xogador #%d ? "
+
+#~ msgid "Boo hoo... I can't play...\n"
+#~ msgstr "Buaaa... Non podo xogar...\n"
+
+#~ msgid "How many computers to play (max of %d) ? "
+#~ msgstr "¿Cantos ordenadores van xogar (máx: %d)? "
+
+#~ msgid "Gnome Tali"
+#~ msgstr "Gnome Tali"
+
+#, fuzzy
+#~ msgid "Mahjongg - Preferences"
+#~ msgstr "Preferencias"
+
+#, fuzzy
+#~ msgid "Really restart this game?"
+#~ msgstr "¿Desexa realmente rematar esta partida?"
+
+#, fuzzy
+#~ msgid "Really start a new game?"
+#~ msgstr "¿Quere realmente comezar unha nova partida?"
+
+#~ msgid "Gnome Mahjongg program"
+#~ msgstr "Xogo Mahjongg de Gnome"
+
+#~ msgid "Scenario"
+#~ msgstr "Escenario"
+
+#~ msgid "Select scenario:"
+#~ msgstr "Seleccionar escenario:"
+
+#, fuzzy
+#~ msgid "Marked: "
+#~ msgstr "Negras:"
+
+#~ msgid "Gnome SameGame program"
+#~ msgstr "Xogo SameGame de Gnome"
+
+#, fuzzy
+#~ msgid "Start at a different level"
+#~ msgstr "Comezar unha nova partida cunha distinta variación"
+
+#, fuzzy
+#~ msgid "Warp to level?"
+#~ msgstr "Nivel de comezo: "
+
+#, fuzzy
+#~ msgid "New Game?"
+#~ msgstr "Nova partida"
+
+#, fuzzy
+#~ msgid "Pause Game"
+#~ msgstr "Nova partida"
+
+#, fuzzy
+#~ msgid "Continue"
+#~ msgstr "nove"
+
+#, fuzzy
+#~ msgid "About"
+#~ msgstr "Sur"
+
+#, fuzzy
+#~ msgid "Story"
+#~ msgstr "Parar"
+
+#, fuzzy
+#~ msgid "Gnome xBill Scores"
+#~ msgstr "Gnome xBill"
+
+#~ msgid "Gnome version of the popular xBill game"
+#~ msgstr "Versión de Gnome do popular xogo xBill"
+
+#~ msgid "Gnome xBill"
+#~ msgstr "Gnome xBill"
+
+#~ msgid "Options"
+#~ msgstr "Opcións"
+
+#~ msgid "Clear"
+#~ msgstr "Limpar"
+
+#, fuzzy
+#~ msgid "Done"
+#~ msgstr "Ningunha"
+
+#~ msgid "Gnometris setup"
+#~ msgstr "Configuración do Gnometris"
+
+#~ msgid "Already used! Where do you want to put that? "
+#~ msgstr "¡Xa está usado! ¿Onde quere poñer iso? "
+
+#~ msgid "OK"
+#~ msgstr "Aceptar"
+
+#, fuzzy
+#~ msgid "Cancel"
+#~ msgstr "ás"
+
+#~ msgid "Iagno2"
+#~ msgstr "Iagno2"
+
+#~ msgid "Confirm before quitting game"
+#~ msgstr "Confirmar antes de saír"
+
+#~ msgid "IOR of remote Iagno server"
+#~ msgstr "IOR do servidor Iagno remoto"
+
+#~ msgid "IOR"
+#~ msgstr "IOR"
+
+#~ msgid "Gnome Mahjongg"
+#~ msgstr "Mahjongg de Gnome"
+
+#~ msgid "Make it the default scenario"
+#~ msgstr "Facelo o escenario por defecto"
+
+#~ msgid "Debugging mode"
+#~ msgstr "Modo debug"
+
+#~ msgid "State"
+#~ msgstr "Estado"
+
+#~ msgid "Read"
+#~ msgstr "Ler"
+
+#, fuzzy
+#~ msgid "Save"
+#~ msgstr "Estado"
+
+#, fuzzy
+#~ msgid "Set"
+#~ msgstr "Escoller"
+
+#~ msgid "State: %d"
+#~ msgstr "Estado: %d"
+
+#~ msgid "Stopped"
+#~ msgstr "Parado"
+
+#, fuzzy
+#~ msgid "Save gTuring Program File"
+#~ msgstr "Abrir un Ficheiro de Programa de gTuring"
+
+#, fuzzy
+#~ msgid "Comment"
+#~ msgstr "Completa"
+
+#~ msgid "Open gTuring Program File"
+#~ msgstr "Abrir un Ficheiro de Programa de gTuring"
+
+#~ msgid "Machine's states"
+#~ msgstr "Estados da máquina"
+
+#~ msgid "Animation Speed"
+#~ msgstr "Velocidade da Animación"
+
+#~ msgid "Miliseconds between steps:"
+#~ msgstr "Milisegundos entre os pasos:"
+
+#~ msgid "gturing"
+#~ msgstr "gturing"
+
+#~ msgid "A Turing Machine for GNOME"
+#~ msgstr "Unha máquina de Turing para GNOME"
+
+#, fuzzy
+#~ msgid "View the program's comment."
+#~ msgstr "Mira-las puntuacións"
+
+#, fuzzy
+#~ msgid "_States..."
+#~ msgstr "Estado"
+
+#~ msgid "Open a table with the machine's states."
+#~ msgstr "Abrir unha táboa cos estados da máquina."
+
+#~ msgid "_Play Speed..."
+#~ msgstr "_Velocidade de Reproducción..."
+
+#~ msgid "Set playing speed."
+#~ msgstr "Establece-la velocidade de reproducción."
+
+#~ msgid "Run"
+#~ msgstr "Executar"
+
+#~ msgid "Step"
+#~ msgstr "Dar un paso"
+
+#~ msgid "Welcome to gTuring."
+#~ msgstr "Benvido a gTuring."
+
+#~ msgid "What ? "
+#~ msgstr "¿ Que ? "
+
+#~ msgid "You use word(s) I don't know! "
+#~ msgstr "¡ Está a usar palabras que descoñezo ! "
+
+#~ msgid "I don't understand your command. "
+#~ msgstr "Non entendo o seu comando. "
+
+#~ msgid "I can't do that yet. "
+#~ msgstr "Aínda non podo facer iso. "
+
+#~ msgid "Light has run out! "
+#~ msgstr "¡A luz apagouse! "
+
+#~ msgid "Your light has run out. "
+#~ msgstr "A súa luz apagouse. "
+
+#~ msgid "Light runs out in "
+#~ msgstr "A luz apagarase en "
+
+#~ msgid "Copyright (C) 1997 Alan Cox"
+#~ msgstr "Copyright (C) 1997 Alan Cox"
+
+#~ msgid "North"
+#~ msgstr "Norte"
+
+#~ msgid "East"
+#~ msgstr "Leste"
+
+#~ msgid "West"
+#~ msgstr "Oeste"
+
+#~ msgid "Up"
+#~ msgstr "Arriba"
+
+#, fuzzy
+#~ msgid "Could not find the '%s' theme for Glines\n"
+#~ msgstr "Non se puido atopa-lo tema '%s' para SameGnome\n"
+
+#~ msgid "Couldn't find pixmap file!\n"
+#~ msgstr "Non se puido atopa-lo ficheiro de pixmap\n"
+
+#~ msgid "Ack!  Couldn't load level file %s\n"
+#~ msgstr "¡Ack!  Non se puido carga-lo ficheiro de nivel %s\n"
+
+#~ msgid "Could not find the '%s' theme for gnometris\n"
+#~ msgstr "Non se puido atopa-lo tema '%s' para gnometris\n"
+
+#~ msgid "."
+#~ msgstr "."
+
+#~ msgid " on "
+#~ msgstr " a "
+
+#~ msgid " "
+#~ msgstr " "
+
+#, fuzzy
+#~ msgid "PlayerName%1d"
+#~ msgstr "Xogadores"
+
+#~ msgid "_View States"
+#~ msgstr "Mira-los _Estados"

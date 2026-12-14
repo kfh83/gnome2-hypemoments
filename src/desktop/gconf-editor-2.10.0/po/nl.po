@@ -1,0 +1,466 @@
+# Dutch translation of gconf-editor.
+# Copyright (C) 2002 Anders Carlsson
+# This file is distributed under the same license as the gconf-editor package.
+# Patrick Londema <platypus@fia16-23.dsl.hccnet.nl>, 2002.
+# Tino Meinen <a.t.meinen@chello>, 2002, 2004.
+# Daniel van Eeden <daniel_e@dds.nl>, 2003, 2004
+#
+# vergeet jezelf niet toe te voegen aan translator_credit
+msgid ""
+msgstr ""
+"Project-Id-Version: gconf-editor cvs\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2004-12-08 19:39+0100\n"
+"PO-Revision-Date: 2004-12-09 07:52+0100\n"
+"Last-Translator: Daniel van Eeden <daniel_e@dds.nl>\n"
+"Language-Team: Dutch <vertaling@nl.linux.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data/gconf-editor.desktop.in.in.h:1 src/gconf-editor-window.c:844
+#: src/gconf-editor-window.c:1311
+msgid "Configuration Editor"
+msgstr ""
+"Configuratie-editor"
+
+#: data/gconf-editor.desktop.in.in.h:2
+msgid "Directly edit your entire configuration database"
+msgstr "De gehele configuratie-database rechtstreeks bewerken"
+
+#: data/gconf-editor.schemas.in.h:1
+msgid "Bookmarks"
+msgstr "Bladwijzers"
+
+#: data/gconf-editor.schemas.in.h:2
+msgid "gconf-editor folder bookmarks"
+msgstr "gconf-editor mappen bladwijzers"
+
+#: src/gconf-bookmarks-dialog.c:207
+msgid "Edit Bookmarks"
+msgstr "Bladwijzers bewerken"
+
+#: src/gconf-editor-window.c:361
+#, c-format
+msgid "Couldn't display help: %s"
+msgstr "Kan help niet weergeven: %s"
+
+#: src/gconf-editor-window.c:395
+msgid "translator_credits"
+msgstr ""
+"Patrick Londema\n"
+"Tino Meinen\n"
+"Daniel van Eeden\n"
+"\n"
+"Kijk voor meer info op http://nl.gnome.org/"
+
+#: src/gconf-editor-window.c:400
+msgid "An editor for the GConf configuration system."
+msgstr "Een editor voor het GConf configuratiesysteem."
+
+#: src/gconf-editor-window.c:427
+#, c-format
+msgid ""
+"Couldn't unset key. Error was:\n"
+"%s"
+msgstr ""
+"Kon sleutel niet vrijmaken. Foutmelding was:\n"
+"%s"
+
+#: src/gconf-editor-window.c:452
+#, c-format
+msgid ""
+"Could not create key. The error is:\n"
+"%s"
+msgstr ""
+"Kon sleutel niet maken. Foutmelding was:\n"
+"%s"
+
+#: src/gconf-editor-window.c:534
+#, c-format
+msgid ""
+"Could not change key value. Error message:\n"
+"%s"
+msgstr ""
+"Kon waarde van de sleutel niet veranderen. Foutmelding:\n"
+"%s"
+
+#: src/gconf-editor-window.c:566
+msgid ""
+"Currently pairs and schemas can't be edited. This will be changed in a later "
+"version."
+msgstr ""
+"Op dit moment kunnen lijsten, paren en schema's niet bewerkt worden. Dit "
+"wordt in een latere versie veranderd."
+
+#: src/gconf-editor-window.c:670 src/gconf-editor-window.c:705
+#, c-format
+msgid ""
+"Could not sync value. Error was:\n"
+"%s"
+msgstr ""
+"Kon waarde niet synchroniseren. Foutmelding was:\n"
+"%s"
+
+#: src/gconf-editor-window.c:711
+msgid "_File"
+msgstr "_Bestand"
+
+#: src/gconf-editor-window.c:712
+msgid "_Edit"
+msgstr "Be_werken"
+
+#: src/gconf-editor-window.c:713
+msgid "_Search"
+msgstr "_Zoeken"
+
+#: src/gconf-editor-window.c:714
+msgid "_Bookmarks"
+msgstr "_Bladwijzers"
+
+#: src/gconf-editor-window.c:715
+msgid "_Help"
+msgstr "_Hulp"
+
+#: src/gconf-editor-window.c:717
+msgid "New _Settings Window"
+msgstr "Nieuw in_stellingen venster"
+
+#: src/gconf-editor-window.c:718
+msgid "Open a new Configuration Editor window editing current settings"
+msgstr ""
+"Open een nieuw Configuratie-editor vernster en bewerk huidige instellingen"
+
+#: src/gconf-editor-window.c:720
+msgid "New _Defaults Window"
+msgstr "Nieuw stan_daarden venster"
+
+#: src/gconf-editor-window.c:721
+msgid "Open a new Configuration Editor window editing system default settings"
+msgstr ""
+"Open een nieuw Configuratie-editor venster en bewerk de standaard systeem "
+"instellingen"
+
+#: src/gconf-editor-window.c:723
+msgid "New _Mandatory Window"
+msgstr "Nieuw _basis venster"
+
+#: src/gconf-editor-window.c:724
+msgid ""
+"Open a new Configuration Editor window editing system mandatory settings"
+msgstr ""
+"Open een nieuw Configuratie-editor venster en bewerk de basis systeem "
+"instellingen"
+
+#: src/gconf-editor-window.c:726
+msgid "_Close Window"
+msgstr "Venster _sluiten"
+
+#: src/gconf-editor-window.c:726
+msgid "Close this window"
+msgstr "Dit venster _sluiten"
+
+#: src/gconf-editor-window.c:728
+msgid "_Quit"
+msgstr "_Afsluiten"
+
+#: src/gconf-editor-window.c:728
+msgid "Quit the Configuration Editor"
+msgstr "Verlaat de Configuratie-editor"
+
+#: src/gconf-editor-window.c:731
+msgid "_Copy Key Name"
+msgstr "Sleutelnaam _kopiëren"
+
+#: src/gconf-editor-window.c:731
+msgid "Copy the name of the selected key"
+msgstr "Kopieer de naam van de geslecteerde sleutel"
+
+#: src/gconf-editor-window.c:733
+msgid "_Find..."
+msgstr "_Zoeken..."
+
+#: src/gconf-editor-window.c:733
+msgid "Find patterns in keys and values"
+msgstr "Vindt patronen in sleutels en waardes"
+
+#: src/gconf-editor-window.c:735
+msgid "_List Recent Keys"
+msgstr "_Recente sleutels tonen"
+
+#: src/gconf-editor-window.c:735
+msgid "Show recently modified keys"
+msgstr "Toon recentelijk veranderde sleutels"
+
+#: src/gconf-editor-window.c:738
+msgid "_Add Bookmark"
+msgstr "Bl_adwijzer toevoegen"
+
+#: src/gconf-editor-window.c:738
+msgid "Add a bookmark to the selected directory"
+msgstr "Voeg een bladwijzer toe aan de geselecteerde map"
+
+#: src/gconf-editor-window.c:740
+msgid "_Edit Bookmarks"
+msgstr "Bladwijzers b_ewerken"
+
+#: src/gconf-editor-window.c:740
+msgid "Edit the bookmarks"
+msgstr "Bladwijzers bewerken"
+
+#: src/gconf-editor-window.c:743
+msgid "_Contents"
+msgstr "_Inhoud"
+
+#: src/gconf-editor-window.c:743
+msgid "Open the help contents for the Configuration Editor"
+msgstr "Open de help inhoud voor de Configuratie-editor"
+
+#: src/gconf-editor-window.c:745
+msgid "_About"
+msgstr "_Info"
+
+#: src/gconf-editor-window.c:745
+msgid "Show the about dialog for the Configuration Editor"
+msgstr "Toon het info dialoog voor de Configuratie-editor"
+
+#: src/gconf-editor-window.c:748
+msgid "_New Key..."
+msgstr "_Nieuwe sleutel..."
+
+#: src/gconf-editor-window.c:748
+msgid "Create a new key"
+msgstr "Maak een nieuwe sleutel aan"
+
+#: src/gconf-editor-window.c:750
+msgid "_Edit Key..."
+msgstr "Sleutel b_ewerken..."
+
+#: src/gconf-editor-window.c:750
+msgid "Edit the selected key"
+msgstr "Bewerk de geselecteerde sleutel"
+
+#: src/gconf-editor-window.c:752
+msgid "_Unset Key..."
+msgstr "_Sleutel vrijmaken..."
+
+#: src/gconf-editor-window.c:752
+msgid "Unset the selected key"
+msgstr "Maak instellen van de geselecteerde sleutel ongedaan"
+
+#: src/gconf-editor-window.c:754
+msgid "Set as _Default"
+msgstr "Instellen als stan_daard"
+
+#: src/gconf-editor-window.c:754
+msgid "Set the selected key to be the default"
+msgstr "Stel de geselecteerde sleutel in op de standaard"
+
+#: src/gconf-editor-window.c:756
+msgid "Set as _Mandatory"
+msgstr "Instellen als _basis"
+
+#: src/gconf-editor-window.c:756
+msgid "Set the selected key to the mandatory"
+msgstr "Stel de geselecteerde sleutel in op de basis instelling"
+
+#: src/gconf-editor-window.c:838
+msgid "Configuration Editor (Default Settings)"
+msgstr "Configuratie-editor (Standaard instellingen)"
+
+#: src/gconf-editor-window.c:841
+msgid "Configuration Editor (Mandatory Settings)"
+msgstr "Configuratie-editor (Basis instellingen)"
+
+#: src/gconf-editor-window.c:1049 src/gconf-editor-window.c:1050
+#: src/gconf-editor-window.c:1051 src/gconf-editor-window.c:1052
+#: src/gconf-editor-window.c:1081 src/gconf-editor-window.c:1089
+#: src/gconf-editor-window.c:1098 src/gconf-editor-window.c:1630
+#: src/gconf-editor-window.c:1642 src/gconf-editor-window.c:1654
+#: src/gconf-editor-window.c:1669
+msgid "(None)"
+msgstr "(Geen)"
+
+#: src/gconf-editor-window.c:1261 src/gconf-editor-window.c:1276
+#, c-format
+msgid ""
+"Cannot create GConf engine. Error was:\n"
+"%s"
+msgstr ""
+"Kon GConf motor niet maken. Foutmelding was:\n"
+"%s"
+
+#: src/gconf-editor-window.c:1305
+msgid "Configuration Editor (Defaults settings)"
+msgstr "Configuratie-editor (Standaard instellingen)"
+
+#: src/gconf-editor-window.c:1308
+msgid "Configuration Editor (Mandatory settings)"
+msgstr "Configuratie-editor (Basis instellingen)"
+
+#: src/gconf-editor-window.c:1373
+msgid "Type"
+msgstr "Type"
+
+#: src/gconf-editor-window.c:1374
+msgid "The Configuration Editor window type."
+msgstr "Het Configuratie-bewerker venster type."
+
+#: src/gconf-editor-window.c:1527
+msgid "Name"
+msgstr "Naam"
+
+#: src/gconf-editor-window.c:1550
+msgid "Value"
+msgstr "Waarde"
+
+#: src/gconf-editor-window.c:1577
+msgid "Key Documentation"
+msgstr "Sleuteldocumentatie"
+
+#: src/gconf-editor-window.c:1606 src/gconf-key-editor.c:627
+msgid "This key is not writable"
+msgstr "Deze sleuten kan niet geschreven worden"
+
+#: src/gconf-editor-window.c:1619
+msgid "This key has no schema"
+msgstr "Deze sleutel heeft geen schema"
+
+#: src/gconf-editor-window.c:1624
+msgid "Key name:"
+msgstr "Sleutelnaam:"
+
+#: src/gconf-editor-window.c:1637
+msgid "Key owner:"
+msgstr "Sleuteleigenaar:"
+
+#: src/gconf-editor-window.c:1649
+msgid "Short description:"
+msgstr "Korte beschrijving:"
+
+#: src/gconf-editor-window.c:1662
+msgid "Long description:"
+msgstr "Uitgebreide beschrijving:"
+
+#: src/gconf-key-editor.c:106
+msgid "T_rue"
+msgstr "_Waar"
+
+#: src/gconf-key-editor.c:109 src/gconf-key-editor.c:267
+#: src/gconf-key-editor.c:372 src/gconf-key-editor.c:658
+msgid "_False"
+msgstr "_Onwaar"
+
+#: src/gconf-key-editor.c:145 src/gconf-key-editor.c:177
+msgid "Integer"
+msgstr "Geheel getal"
+
+#: src/gconf-key-editor.c:147 src/gconf-key-editor.c:179
+msgid "Boolean"
+msgstr "Boolean"
+
+#: src/gconf-key-editor.c:149 src/gconf-key-editor.c:181
+msgid "String"
+msgstr "Tekenreeks"
+
+# Float: getal met drijvende komma....maar dat is te lang.
+#: src/gconf-key-editor.c:151
+msgid "Float"
+msgstr "Float"
+
+#: src/gconf-key-editor.c:153
+msgid "List"
+msgstr "Lijst"
+
+#: src/gconf-key-editor.c:242
+msgid "Add New List Entry"
+msgstr "Nieuwe lijst ingang toevoegen"
+
+#: src/gconf-key-editor.c:258
+msgid "_New list value:"
+msgstr "_Nieuwe lijst waarde:"
+
+#: src/gconf-key-editor.c:344
+msgid "Edit List Entry"
+msgstr "Lijst ingang bewerken"
+
+#: src/gconf-key-editor.c:360
+msgid "_Edit list value:"
+msgstr "B_ewerk lijst waarde:"
+
+#: src/gconf-key-editor.c:581
+msgid "Path:"
+msgstr "Pad:"
+
+#: src/gconf-key-editor.c:592
+msgid "_Name:"
+msgstr "_Naam:"
+
+#: src/gconf-key-editor.c:604
+msgid "_Type:"
+msgstr "_Type:"
+
+#: src/gconf-key-editor.c:639 src/gconf-key-editor.c:657
+#: src/gconf-key-editor.c:676 src/gconf-key-editor.c:693
+msgid "_Value:"
+msgstr "_Waarde:"
+
+#: src/gconf-key-editor.c:716
+msgid "List _type:"
+msgstr "Lijst _type:"
+
+#: src/gconf-key-editor.c:724
+msgid "_Values:"
+msgstr "_Waarden:"
+
+#: src/gconf-key-editor.c:826
+msgid "New Key"
+msgstr "Nieuwe sleutel"
+
+#: src/gconf-key-editor.c:830
+msgid "Edit Key"
+msgstr "Sleutel bewerken"
+
+#: src/gconf-search-dialog.c:61
+msgid "Pattern not found"
+msgstr "Patroon niet gevonden"
+
+#: src/gconf-search-dialog.c:143
+msgid "Find"
+msgstr "Zoek"
+
+#: src/gconf-search-dialog.c:145
+msgid "_Search for: "
+msgstr "_Zoeken naar: "
+
+#: src/gconf-search-dialog.c:166
+msgid "Search also in key _names"
+msgstr "Zoek ook in sleutel _namen"
+
+#: src/gconf-search-dialog.c:169
+msgid "Search also in key _values"
+msgstr "Zoek ook in sleutel _waardes"
+
+#: src/gedit-output-window.c:350
+msgid "Close the output window"
+msgstr "Het uitvoer venster sluiten"
+
+#: src/gedit-output-window.c:388
+msgid "Copy selected lines"
+msgstr "Kopieër geselecteerde regels"
+
+#: src/gedit-output-window.c:408
+msgid "Clear the output window"
+msgstr "Het uitvoer venster leegmaken"
+
+#: src/gedit-output-window.c:448
+msgid "Output Lines"
+msgstr "Uitvoer regels"
+
+#: src/main.c:40
+#, c-format
+msgid "Invalid key \"%s\": %s"
+msgstr "Ongeldige sleutel \"%s\": %s"
+
+#~ msgid "GConf-Editor"
+#~ msgstr "GConf-Editor"

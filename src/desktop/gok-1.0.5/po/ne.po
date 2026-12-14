@@ -1,0 +1,2047 @@
+# translation of gok.HEAD.po to Nepali
+# translation of gok.HEAD.po to
+# translation of gok.HEAD.po to
+# translation of gok.HEAD.po to
+# translation of gok.HEAD.po to
+# This file is distributed under the same license as the PACKAGE package.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER, 2005.
+# Jyotsna Shrestha <jyoshrestha@hotmail.com>, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gok.HEAD\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-02-28 23:20+0100\n"
+"PO-Revision-Date: 2005-03-14 14:48+0000\n"
+"Last-Translator: Jyotsna Shrestha <jyoshrestha@hotmail.com>\n"
+"Language-Team: Nepali <info@mpp.org.np>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: KBabel 1.9.1\n"
+
+#: automatic-scanning.xml.in.h:1 direct-selection.xml.in.h:1
+#: dwell-selection.xml.in.h:1 inverse-scanning.xml.in.h:1
+#: singlekey-inverse-scanning.xml.in.h:1 directed.xml.in.h:1
+msgid "(100s of a second)"
+msgstr "(प्रति सेकेन्डको १००एस)"
+
+#: automatic-scanning.xml.in.h:2 main.kbd.in.h:1
+msgid "Activate"
+msgstr "सक्रिय बनाऊ ।"
+
+#: automatic-scanning.xml.in.h:3 direct-selection.xml.in.h:2
+#: dwell-selection.xml.in.h:2 inverse-scanning.xml.in.h:2
+#: singlekey-automatic-scanning.xml.in.h:1
+#: singlekey-inverse-scanning.xml.in.h:2 directed.xml.in.h:3
+msgid "Activate:"
+msgstr "सक्रिय बनाऊ:"
+
+#: automatic-scanning.xml.in.h:4 direct-selection.xml.in.h:3
+#: dwell-selection.xml.in.h:3 inverse-scanning.xml.in.h:3
+#: singlekey-automatic-scanning.xml.in.h:2
+#: singlekey-inverse-scanning.xml.in.h:3 directed.xml.in.h:4
+msgid "Activation:"
+msgstr "सक्रियता :"
+
+#: automatic-scanning.xml.in.h:5 direct-selection.xml.in.h:4
+#: dwell-selection.xml.in.h:4 inverse-scanning.xml.in.h:4
+msgid "Auto Repeat On"
+msgstr "स्वत: दोहराई खुल्ला छ ।"
+
+#: automatic-scanning.xml.in.h:6 direct-selection.xml.in.h:5
+#: dwell-selection.xml.in.h:5 inverse-scanning.xml.in.h:5
+msgid "Auto Repeat Rate:"
+msgstr "स्वत दोहराई मुल्य :"
+
+#. User interface for the access method
+#: automatic-scanning.xml.in.h:8
+msgid "Automatic Scanning"
+msgstr "स्वचालित चित्र उतारक"
+
+#: automatic-scanning.xml.in.h:9 singlekey-automatic-scanning.xml.in.h:3
+msgid "Autostart (starts automatically)"
+msgstr "स्वतशुरू (स्वत शुरु हुनु)"
+
+#: automatic-scanning.xml.in.h:10 inverse-scanning.xml.in.h:6
+#: singlekey-automatic-scanning.xml.in.h:4
+#: singlekey-inverse-scanning.xml.in.h:4
+msgid "Bottom/Top"
+msgstr "तल/माथी"
+
+#: automatic-scanning.xml.in.h:11 inverse-scanning.xml.in.h:7
+msgid "Continuous Cycle On"
+msgstr "निरन्तर चक्र खुल्ला "
+
+#: automatic-scanning.xml.in.h:12 inverse-scanning.xml.in.h:8
+#: singlekey-automatic-scanning.xml.in.h:5
+#: singlekey-inverse-scanning.xml.in.h:5
+msgid "Cycles Before Stopping:"
+msgstr "चक्र बन्द हुनु भन्दा पहिले :"
+
+#: automatic-scanning.xml.in.h:13 direct-selection.xml.in.h:7
+#: dwell-selection.xml.in.h:7 gok.glade2.h:69 inverse-scanning.xml.in.h:9
+#: singlekey-automatic-scanning.xml.in.h:6
+#: singlekey-inverse-scanning.xml.in.h:6 directed.xml.in.h:6
+msgid "Feedback"
+msgstr "प्रतिक्रया"
+
+#: automatic-scanning.xml.in.h:14
+msgid "Feedback Activation"
+msgstr "प्रतिक्रया सक्रिय"
+
+#: automatic-scanning.xml.in.h:15
+msgid "Feedback Movement"
+msgstr "प्रतिक्रिया चालयताको"
+
+#: automatic-scanning.xml.in.h:16 singlekey-automatic-scanning.xml.in.h:9
+msgid "Initial Delay:"
+msgstr "पहिलो ढिलाई:"
+
+#: automatic-scanning.xml.in.h:17 inverse-scanning.xml.in.h:13
+#: singlekey-automatic-scanning.xml.in.h:10
+#: singlekey-inverse-scanning.xml.in.h:9
+msgid "Left/Right"
+msgstr "देब्रे/दाहिने"
+
+#: automatic-scanning.xml.in.h:18 direct-selection.xml.in.h:11
+#: dwell-selection.xml.in.h:11 inverse-scanning.xml.in.h:14
+#: singlekey-automatic-scanning.xml.in.h:11
+#: singlekey-inverse-scanning.xml.in.h:10 directed.xml.in.h:9
+msgid "Movement:"
+msgstr "चाल:"
+
+#: automatic-scanning.xml.in.h:19 direct-selection.xml.in.h:12
+#: dwell-selection.xml.in.h:12 inverse-scanning.xml.in.h:15
+#: singlekey-automatic-scanning.xml.in.h:12
+#: singlekey-inverse-scanning.xml.in.h:11 directed.xml.in.h:10
+msgid "Operation"
+msgstr "परिचालन"
+
+#: automatic-scanning.xml.in.h:20 direct-selection.xml.in.h:13
+#: inverse-scanning.xml.in.h:16 singlekey-automatic-scanning.xml.in.h:13
+#: singlekey-inverse-scanning.xml.in.h:12 directed.xml.in.h:11
+msgid "Options"
+msgstr "विकल्पहरु"
+
+#: automatic-scanning.xml.in.h:21 singlekey-automatic-scanning.xml.in.h:14
+msgid ""
+"Press a switch to start scanning.  Press another switch or the same switch "
+"again to select."
+msgstr "स्क्यानिङको लागी शुरुगर स्विचमा प्रेश गर्नुहोला ।फेरि छान्नको लागी अर्को स्विच वा उहि स्विच दवाउहुहोला ।"
+
+#: automatic-scanning.xml.in.h:22 singlekey-automatic-scanning.xml.in.h:15
+msgid "Press switch to start"
+msgstr "शुरु गर्नको लागी स्विच दबाउनुहोला ।"
+
+#: automatic-scanning.xml.in.h:23 inverse-scanning.xml.in.h:18
+#: singlekey-automatic-scanning.xml.in.h:16
+#: singlekey-inverse-scanning.xml.in.h:14
+msgid "Right/Left"
+msgstr "दाहिने/देब्रे"
+
+#: automatic-scanning.xml.in.h:24 inverse-scanning.xml.in.h:19
+#: singlekey-automatic-scanning.xml.in.h:17
+#: singlekey-inverse-scanning.xml.in.h:15 directed.xml.in.h:13
+msgid "Scan Delay:"
+msgstr "स्क्यानमा ढिलाई:"
+
+#: automatic-scanning.xml.in.h:25 inverse-scanning.xml.in.h:20
+#: singlekey-automatic-scanning.xml.in.h:18
+#: singlekey-inverse-scanning.xml.in.h:16 directed.xml.in.h:14
+msgid "Scan Speed:"
+msgstr "स्क्यान गति:"
+
+#: automatic-scanning.xml.in.h:26 singlekey-automatic-scanning.xml.in.h:19
+#: singlekey-inverse-scanning.xml.in.h:18
+msgid "Scanning Direction:"
+msgstr "स्क्यानको लागी निर्देशन:"
+
+#: automatic-scanning.xml.in.h:27
+msgid "Start Scanning"
+msgstr "स्क्यानिङ शुरु"
+
+#: automatic-scanning.xml.in.h:28 singlekey-automatic-scanning.xml.in.h:23
+msgid "Start scanning:"
+msgstr "स्क्यानिङ शुरु गर्न:"
+
+#: automatic-scanning.xml.in.h:29 inverse-scanning.xml.in.h:22
+#: singlekey-automatic-scanning.xml.in.h:24
+#: singlekey-inverse-scanning.xml.in.h:20
+msgid "Top/Bottom"
+msgstr "माथी/तल"
+
+#: automatic-scanning.xml.in.h:30 inverse-scanning.xml.in.h:23
+#: singlekey-inverse-scanning.xml.in.h:21 directed.xml.in.h:17
+msgid "Wrap Rows/Columns"
+msgstr "पंक्ति/स्तम्भ बेर्नुहोला ।"
+
+#: automatic-scanning.xml.in.h:31
+msgid "feedbackmovement"
+msgstr "प्रतिक्रियाचाल"
+
+#: automatic-scanning.xml.in.h:32
+msgid "feedbackselection"
+msgstr "प्रतिक्रिया छनोट"
+
+#: direct-selection.xml.in.h:6
+msgid "Direct Selection"
+msgstr "सिधै छनोट"
+
+#: direct-selection.xml.in.h:8 dwell-selection.xml.in.h:8
+#: inverse-scanning.xml.in.h:10 singlekey-automatic-scanning.xml.in.h:7
+#: singlekey-inverse-scanning.xml.in.h:7
+msgid "Feedback Activation:"
+msgstr "प्रतिक्रिया सक्रिय गर्न:"
+
+#: direct-selection.xml.in.h:9 dwell-selection.xml.in.h:9
+#: inverse-scanning.xml.in.h:11 singlekey-automatic-scanning.xml.in.h:8
+#: singlekey-inverse-scanning.xml.in.h:8 directed.xml.in.h:7
+msgid "Feedback Movement:"
+msgstr "चालको प्रतिक्रिया :"
+
+#: direct-selection.xml.in.h:10
+msgid "Move the mouse pointer to highlight a key.  Press a switch to select."
+msgstr "किलाई बिशेष प्रकारले देखाउन माउस सुचकले चाल्नुहोला, छान्नको लागी स्विच दबाउनुहोला ।"
+
+#: direct-selection.xml.in.h:14 dwell-selection.xml.in.h:13
+#: directed.xml.in.h:15
+msgid "Select:"
+msgstr "छान्नु:"
+
+#: dwell-selection.xml.in.h:6
+msgid "Dwell Selection"
+msgstr "स्थिर छनोट"
+
+#: dwell-selection.xml.in.h:10
+msgid "Move the mouse pointer to highlight a key.  Dwell on the key to select."
+msgstr "किलाई बिशेष प्रकारले देखाउन माउस सुचकले चाल्नुहोला, छान्नको लागी किमा स्थिर राख्नुहोलाहोला ।"
+
+#: dwell-selection.xml.in.h:14
+msgid "_Options"
+msgstr " ॒विकल्पहरु"
+
+#: gok-controls.kbd.in.h:1
+msgid "About"
+msgstr "बारेमा"
+
+#: gok-controls.kbd.in.h:2
+msgid "Help"
+msgstr "सहयोग"
+
+#: gok-controls.kbd.in.h:3
+msgid "Preferences"
+msgstr "प्राथमिकता"
+
+#: gok-controls.kbd.in.h:4
+msgid "Quit GOK"
+msgstr "जिओके बन्द गर्नुहोला ।"
+
+#: gok-controls.kbd.in.h:5 main.kbd.in.h:12
+msgid "Window"
+msgstr "विइन्डो"
+
+#. "back" means go to previous keyboard
+#. Translators: short label for go back.
+#: gok-controls.kbd.in.h:6 gok/gok-keyboard.c:2489 gok/gok-windowlister.c:248
+#: launcher.kbd.in.h:5 mouse.kbd.in.h:10 move-resize.kbd.in.h:23
+#: numberpad.kbd.in.h:20 quit.kbd.in.h:4 valuator.kbd.in.h:3
+msgid "back"
+msgstr "पछाडि"
+
+#: gok-with-references.schemas.in.h:1 gok/main.c:290
+msgid "A multiplier to be applied to input device valuator events before processing"
+msgstr "कार्य शुरु हुनुभन्दा पहिले गुणकलाइ निवेश साधन मुल्य घटनामा परायोगिक गर्नुपर्दछ ।"
+
+#: gok-with-references.schemas.in.h:2
+msgid ""
+"A semicolon-delimited list of fully specified paths to additional word-"
+"completion dictionaries"
+msgstr "सेमिकोलन हद सुचिको पुरै उल्लेख गरिएको बाटो देखि थप गरिएको शब्द समाप्ति शब्दहरूसम्म"
+
+#: gok-with-references.schemas.in.h:3
+msgid "Are the preferences to be restricted?"
+msgstr "के पारदर्शिहरु  प्रतिबन्धित छन् ?"
+
+#: gok-with-references.schemas.in.h:4
+msgid "Determines the keyboard type used for the default compose keyboard"
+msgstr "पूर्वनिश्चित कुन्जिपाटि रचना गर्न प्रयोग गर्नको लागी कुन्जिपाटिको प्रकार निधो गर्नुहोला ।"
+
+#: gok-with-references.schemas.in.h:5
+msgid ""
+"Does GOK generate its compose keyboard dynamically based on information from "
+"the X Server?"
+msgstr "के जिओकेले सुचनाको आधारमा एक्स सेवादायकबाट कुन्जिपाटि रचना गर्दछ ?दछ ?"
+
+#: gok-with-references.schemas.in.h:6
+msgid "Does each GOK user have a private copy of the word prediction dictionary?"
+msgstr "के हरेक जिओके प्रयोगकर्तासंग भावि शब्दकोषको निजि प्रतिलिपि हुन्छ ?"
+
+#: gok-with-references.schemas.in.h:7
+msgid "Does the GOK window expand to fill the full screen width?"
+msgstr "के जिओके विइन्डोले पुरै पर्दाको चौडाइ फैलाउदछ ? "
+
+#: gok-with-references.schemas.in.h:8
+msgid "Does the core pointer follow the GOK keyboard pointer?"
+msgstr "के कोर सुचकले जिओके किबोर्ड सुचकलाई कारवाई गर्दछ ?"
+
+#: gok-with-references.schemas.in.h:9
+msgid "Does this action use key averaging"
+msgstr "के यो कार्यले किको औसत प्रयोग गर्दछ ?"
+
+#: gok-with-references.schemas.in.h:10
+msgid "Does this feedback flash"
+msgstr "के यो प्रतिक्रिया झल्किन्छ ?"
+
+#: gok-with-references.schemas.in.h:11
+msgid "Does this feedback play a sound"
+msgstr "के यो प्रतिक्रियाले आवाज चलाउछ ?"
+
+#: gok-with-references.schemas.in.h:12
+msgid "Does this feedback speak the label of a GOK key"
+msgstr "के यो प्रतिक्रियाले जिओके किको छाप भन्दछ ?"
+
+#: gok-with-references.schemas.in.h:13
+msgid "Dwell"
+msgstr "स्थिर"
+
+#: gok-with-references.schemas.in.h:14
+msgid "GOK main window anchor location (if a dock), or empty string if not"
+msgstr "जिओके मुख्य विईन्डो आड ठाउँ (यदि जिर्णोद्वार कारखाना) वा यदि नभए खाली शब्द"
+
+#: gok-with-references.schemas.in.h:15
+msgid ""
+"How many children of each node in the GUI tree to search for accessible "
+"objects"
+msgstr "प्रवेश गर्न योग्य वस्तुको खोजीको लागी जियुआइ ट्रिमा हरेक जोडक विन्दुहरुका बच्चाहरु कति छन् ।"
+
+#: gok-with-references.schemas.in.h:16
+msgid "How many levels down the GUI tree to search for accessible objects"
+msgstr "प्रवेश गर्न योग्य वस्तुको खोजीको लागी जियुआइ ट्रिलाई कति तह तल झार्नुपर्छ ?"
+
+#: gok-with-references.schemas.in.h:17
+msgid "Is this action permanent"
+msgstr "के यो कार्य स्थाई हो ?"
+
+#: gok-with-references.schemas.in.h:18
+msgid "Is this feedback permanent"
+msgstr "के यो प्रतिक्रिया स्थाई हो ?"
+
+#: gok-with-references.schemas.in.h:19
+msgid "Is word completion on"
+msgstr "के कार्य पुरा छ ?"
+
+#: gok-with-references.schemas.in.h:20
+msgid "Key flashing"
+msgstr "कि झलकियो"
+
+#: gok-with-references.schemas.in.h:21
+msgid "Left Mouse Button"
+msgstr "देब्रे माउस बटन"
+
+#: gok-with-references.schemas.in.h:22
+msgid "Middle Mouse Button"
+msgstr "मध्य माउस बटन"
+
+#: gok-with-references.schemas.in.h:23
+msgid "Mouse Button 4"
+msgstr "माउस बटन ४"
+
+#: gok-with-references.schemas.in.h:24
+msgid "Mouse Button 5"
+msgstr "माउस बटन ५"
+
+#: gok-with-references.schemas.in.h:25
+msgid "Mouse Pointer"
+msgstr "माउस सुचक"
+
+#: gok-with-references.schemas.in.h:26
+msgid "None"
+msgstr "कुनै छैन"
+
+#: gok-with-references.schemas.in.h:27
+msgid "Right Mouse Button"
+msgstr "दाहिने माउस बटन"
+
+#: gok-with-references.schemas.in.h:28
+msgid ""
+"Should be one of the following: \"xkb\", \"default\", \"alpha\", \"alpha-freq"
+"\", \"custom\"; if \"custom\", \"custom_compose_keyboard\" should be defined."
+msgstr "यदि \"प्रचलित शब्दकोशहरू\", कसटम॒ कमपोज॒ किबोर्ड वर्णन गर्न सकिन्छ भने, के दिईएका मध्ये एक:\"एक्सकेबि\", \"पुर्वनिश्चित\", \"अल्फा\", \"अल्फा-फ्रेक\", \"प्रचलित शब्दकोशहरू\","
+
+#: gok-with-references.schemas.in.h:29
+msgid "Sound one"
+msgstr "ध्वनी एक"
+
+#: gok-with-references.schemas.in.h:30
+msgid "Sound two"
+msgstr "ध्वनी दुई"
+
+#: gok-with-references.schemas.in.h:31
+msgid "Speech"
+msgstr "व्याख्या गर्नुहोस्"
+
+#: gok-with-references.schemas.in.h:32
+msgid "Switch 1"
+msgstr "स्विच १"
+
+#: gok-with-references.schemas.in.h:33
+msgid "Switch 2"
+msgstr "स्विच २"
+
+#: gok-with-references.schemas.in.h:34
+msgid "Switch 3"
+msgstr "स्विच ३"
+
+#: gok-with-references.schemas.in.h:35
+msgid "Switch 4"
+msgstr "स्विच ४"
+
+#: gok-with-references.schemas.in.h:36
+msgid "Switch 5"
+msgstr "स्विच ५"
+
+#: gok-with-references.schemas.in.h:37
+msgid "The access method to use"
+msgstr "प्रयोगको लागी प्रवेश तरिका"
+
+#: gok-with-references.schemas.in.h:38
+msgid "The directory to load access method files from."
+msgstr "प्रवेश तरिका फाईलबाट लोड गर्न निर्देशन"
+
+#: gok-with-references.schemas.in.h:39
+msgid "The directory to load dictionary files from."
+msgstr "शब्दकोष फाईलबाट लोड गर्न निर्देशन"
+
+#: gok-with-references.schemas.in.h:40
+msgid "The directory to load the gok resource file from."
+msgstr "जिओके स्रोत फाईलबाट लोड गर्न निर्देशन"
+
+#: gok-with-references.schemas.in.h:41
+msgid "The directory to load user-specific or custom keyboard files from."
+msgstr "युजर स्पेसिफिक वा प्रचलित किबोर्ड फाईलबाट लोड गर्न निर्देशन"
+
+#: gok-with-references.schemas.in.h:42
+msgid "The full pathname to a file which defines a custom GOK compose keyboard"
+msgstr "फाइलको पुरै मार्ग फाइलको नाम दिनुहोला जसले प्रचलित शव्दकोशहरु जिओके कमपोज किबोर्डको वर्णन गर्दछ ।"
+
+#: gok-with-references.schemas.in.h:43
+msgid "The key height"
+msgstr "किको उचाई"
+
+#: gok-with-references.schemas.in.h:44
+msgid "The key width"
+msgstr "किको चौडाई"
+
+#: gok-with-references.schemas.in.h:45
+msgid "The keyboards X coordinate"
+msgstr "किबोर्डको X संयोजन"
+
+#: gok-with-references.schemas.in.h:46
+msgid "The keyboards Y coordinate"
+msgstr "किबोर्डको Y संयोजन"
+
+#: gok-with-references.schemas.in.h:47
+msgid "The name of the sound that this feedback will play"
+msgstr "प्रतिक्रिया चलाउनको लागी ध्वनिको नाम दिनुहोला ।"
+
+#: gok-with-references.schemas.in.h:48
+msgid "The name of the xinput device to use"
+msgstr "प्रयोगको लागी xinput साधनको नाम दिनुहोला ।"
+
+#: gok-with-references.schemas.in.h:49
+msgid "The name to display to the user for this action"
+msgstr " प्रयोगकर्ताको नाम देखाउने कार्यको लागी "
+
+#: gok-with-references.schemas.in.h:50
+msgid "The name to display to the user for this feedback"
+msgstr "यो प्रतिक्रियाकोलागी प्रयोगकर्ता नाम देखाउने"
+
+#: gok-with-references.schemas.in.h:51
+msgid "The number if applicable"
+msgstr "अंक यदि लागु भएमा"
+
+#: gok-with-references.schemas.in.h:52
+msgid "The number of predictions for word completion"
+msgstr "शब्द पुरा गर्नको लागी असंख्य भविष्यवाणीहरु"
+
+#: gok-with-references.schemas.in.h:53
+msgid "The number of times this feedback will flash"
+msgstr "असंख्य समयसम्म यो प्रतिक्रिया झल्किरहन्छ ।"
+
+#: gok-with-references.schemas.in.h:54
+msgid ""
+"The primary directory to load keyboard files from. Default is a system "
+"directory."
+msgstr "किबोर्ड फाइलबाट प्राथमिक निर्देशिकामा लोड गर्नुहोला । पुर्वनिश्चत निर्देशिका प्रणालि हो ।"
+
+#: gok-with-references.schemas.in.h:55
+msgid "The rate for this action"
+msgstr "यो कार्यको लागी दर"
+
+#: gok-with-references.schemas.in.h:56
+msgid "The space between keys"
+msgstr "किको बिचमा खालि"
+
+#: gok-with-references.schemas.in.h:57
+msgid "The state in which this action is activated"
+msgstr "राज्य जहाँ यो कार्य सक्रिय छ ।"
+
+#: gok-with-references.schemas.in.h:58
+msgid "The type of this action"
+msgstr "यो कार्यको किसिम"
+
+#: gok-with-references.schemas.in.h:59
+msgid ""
+"Whether to use additional word lists when searching for GOK word-completion "
+"candidates"
+msgstr "जिओके शब्द समाप्ति उमेदवारहरु खोज्नको लागी थप शब्द सुची प्रयोग गर्ने वा नगर्ने"
+
+#: gok.desktop.in.h:1
+msgid "On-Screen Keyboard"
+msgstr "पर्दामा कुन्जिपाटि"
+
+#: gok.desktop.in.h:2
+msgid "The GNOME On-screen Keyboard"
+msgstr "जिनम पर्दामा कुन्जिपाटि"
+
+#: gok.glade2.h:1
+msgid "*"
+msgstr "*"
+
+#: gok.glade2.h:2
+msgid "3 State"
+msgstr "३ राज्य"
+
+#: gok.glade2.h:3
+msgid "<b>Appearance</b>"
+msgstr "<b>देखिनु</b>"
+
+#: gok.glade2.h:4
+msgid "<b>Behavior</b>"
+msgstr "<बि>व्यवहार</बि>"
+
+#: gok.glade2.h:5
+msgid "<b>Branch</b>"
+msgstr "<बि>शाखा</बि>"
+
+#: gok.glade2.h:6
+msgid "<b>Command Prediction</b>"
+msgstr "<बि>भविष्यवाणी आदेश</बि>"
+
+#: gok.glade2.h:7
+msgid "<b>Compose Keyboard</b>"
+msgstr "<बि>कमपोज किबोर्ड</बि>"
+
+#: gok.glade2.h:8
+msgid "<b>Custom Keyboards</b>"
+msgstr "<बि>अनुकुलन कुन्जिपाटि</बि>"
+
+#: gok.glade2.h:9
+msgid "<b>Define Actions</b>"
+msgstr "<बि>कार्य व्याख्या गर्नुहोला</बि>"
+
+#: gok.glade2.h:10
+msgid "<b>Define Feedback</b>"
+msgstr "<बि>प्रतिक्रिया व्याख्या गर्नुहोला</बि>"
+
+#: gok.glade2.h:11
+msgid "<b>Delay Before Activation</b>"
+msgstr "<बि>सक्रिय हुनुभन्दा पहिले ढिलाई</बि>"
+
+#: gok.glade2.h:12
+msgid "<b>Description</b>"
+msgstr "<बि>वर्णन</बि>"
+
+#: gok.glade2.h:13
+msgid "<b>Dock and Expand Horizontally</b>"
+msgstr "<बि>समतल प्रकारले जिर्णोद्वार कारखानाबिस्तारन गर्नुहोला र </बि>"
+
+#: gok.glade2.h:14
+msgid "<b>Event Source</b>"
+msgstr "<बि>घटना स्रोत</बि>"
+
+#: gok.glade2.h:15
+msgid "<b>Font</b>"
+msgstr "<बि>वर्ण</बि>"
+
+#: gok.glade2.h:16
+msgid "<b>Key Flashing</b>"
+msgstr "<बि>कि झलक</बि>"
+
+#: gok.glade2.h:17
+msgid "<b>Key Size and Spacing Controls</b>"
+msgstr "<बि>किको आकार र खालि ठाउँ छोडनुमा नियन्त्रण</बि>"
+
+#: gok.glade2.h:18
+msgid "<b>Key</b>"
+msgstr "<बि>कि</बि>"
+
+#: gok.glade2.h:19
+msgid "<b>Keyboard</b>"
+msgstr "<बि>कुन्जिपाटि</बि>"
+
+#: gok.glade2.h:20
+msgid "<b>Modifier</b>"
+msgstr "<बि>सुधारक</बि>"
+
+#: gok.glade2.h:21
+msgid "<b>Output</b>"
+msgstr "<बि>निकास</बि>"
+
+#: gok.glade2.h:22
+msgid "<b>Position</b>"
+msgstr "<बि>पद</बि>"
+
+#: gok.glade2.h:23
+msgid "<b>Preview</b>"
+msgstr "<बि>पुर्वालोकन</बि>"
+
+#: gok.glade2.h:24
+msgid "<b>Sensitivity</b>"
+msgstr "<बि>चेतनशिलता</बि>"
+
+#: gok.glade2.h:25
+msgid "<b>Sound</b>"
+msgstr "<बि>ध्वनी</बि>"
+
+#: gok.glade2.h:26
+msgid "<b>Speech</b>"
+msgstr "<बि>व्याख्या</बि>"
+
+#: gok.glade2.h:27
+msgid "<b>Switch or Button Number</b>"
+msgstr "<बि>स्विच वा बटन अंक</बि>"
+
+#: gok.glade2.h:28
+msgid "<b>Theme</b>"
+msgstr "<बि>विषयवस्तु</बि>"
+
+#: gok.glade2.h:29
+msgid "<b>Timers and Delays</b>"
+msgstr "<बि>समय संकेत र ढिलाई</बि>"
+
+#: gok.glade2.h:30
+msgid "<b>Type</b>"
+msgstr "<बि>किसिम</बि>"
+
+#: gok.glade2.h:31
+msgid "<b>Valuator Type</b>"
+msgstr "<बि>मुल्याङकनको किसिम</बि>"
+
+#: gok.glade2.h:32
+msgid "<b>Word Completion</b>"
+msgstr "<बि>शव्द समाप्त</बि>"
+
+#: gok.glade2.h:33
+msgid ""
+"<small><i><b>Note:</b> Changes to this setting will not take effect until "
+"you next run GOK.</i></small>"
+msgstr "<सानो><i> <b>नोट:</b> को निर्धारणमा परिवर्तनले कुनै असर गर्दैन जबसम्म अर्को जिओके </i></सानो> चालुहुदैंन ।"
+
+#: gok.glade2.h:34
+msgid ""
+"A multiplier which is applied to the extended input device valuator events "
+"before processing."
+msgstr "गुणक जुन प्रक्रिया शुरू हुनु अगाडी आगत साधन घटनाहरूमा बिस्तार गरिन्छ ।"
+
+#: gok.glade2.h:35
+msgid "Access Methods"
+msgstr "पहुँच तरिकाहरु"
+
+#: gok.glade2.h:36
+msgid "AccessMethodName"
+msgstr "पहुँच तरिकाको नाम"
+
+#: gok.glade2.h:37
+msgid "Action Names List"
+msgstr "कार्य नामहरुको सुची"
+
+#: gok.glade2.h:38
+msgid "Action Type:"
+msgstr "कार्यहरुको किसिम:"
+
+#: gok.glade2.h:39
+msgid "ActionTypeNotebook"
+msgstr "कार्य किसिमको अभ्यासपुस्तिका"
+
+#: gok.glade2.h:40
+msgid "Actions"
+msgstr "कार्यहरु"
+
+#: gok.glade2.h:41
+msgid "Activate on Dw_ell"
+msgstr "Dw_ell सक्रिय पार्नुहोला ।"
+
+#: gok.glade2.h:42
+msgid "Activate on _Enter"
+msgstr "प्रवेश गर्नुहोसमा सक्रिय पार्नुहोला ।"
+
+#: gok.glade2.h:43
+msgid "Activate on _Move"
+msgstr "परिवर्तनमा सक्रिय गर्नुहोला ।"
+
+#: gok.glade2.h:44
+msgid "Activate when _pressed"
+msgstr "दबाउनुहोस जब सक्रिय हुन्छ "
+
+#: gok.glade2.h:45
+msgid "Activate when _released"
+msgstr "जब निष्काशन हुन्छ, सक्रिय बनाऊ"
+
+#: gok.glade2.h:46
+msgid "Add"
+msgstr "थप"
+
+#: gok.glade2.h:47
+msgid "Add New Key"
+msgstr "नयाँ कि थप्नुहोला"
+
+#: gok.glade2.h:48
+msgid "Additional directory to search for GOK Keyboards"
+msgstr "जिओके कुन्जिपाटि खोज्नको लागी थप निर्देशिका"
+
+#: gok.glade2.h:49
+msgid "Additional directory to search for GOK keyboard files"
+msgstr "जिओके कुन्जिपाटि फाइल खोज्नको लागी थप निर्देशिका"
+
+#: gok.glade2.h:50
+msgid "Alphanumeric keyboard arranged by letter frequency"
+msgstr "अक्षर तरंबाट अल्फान्युमेरिक कुन्जिपाटि मिल्यो।"
+
+#: gok.glade2.h:51
+msgid "Alphanumeric keyboard sorted alphabetically"
+msgstr "अल्फान्युमेरिक कुन्जिपाटिले वर्णमाला अनुसारश्रेणी मिलायो।"
+
+#: gok.glade2.h:52
+msgid "Appearance"
+msgstr "देखिएको॒"
+
+#: gok.glade2.h:53
+msgid "Bottom:"
+msgstr "तल:"
+
+#: gok.glade2.h:54
+msgid "Browse"
+msgstr "खोजी"
+
+#: gok.glade2.h:55
+msgid "C_ore pointer"
+msgstr "कोर सुचक"
+
+#: gok.glade2.h:56
+msgid "Command Prediction"
+msgstr "भविष्यवाणी आदेश "
+
+#: gok.glade2.h:57
+msgid "Delay"
+msgstr "ढिला"
+
+#: gok.glade2.h:58
+msgid ""
+"Delay, in 100ths of a second, after the triggering event occurs, before "
+"activation takes place."
+msgstr "तान्ने प्रक्रिया भएपछि र सक्रियता शुरू हुनुभन्दा अगाडी १००औ सेकेन्ड ढिलाई ।"
+
+#: gok.glade2.h:59
+msgid "Delete"
+msgstr "मेट्नु॒"
+
+#: gok.glade2.h:60
+msgid "Delete Key"
+msgstr "मेटाउने कि"
+
+#: gok.glade2.h:61
+msgid "Dock"
+msgstr "जिर्णोद्वार कारखाना"
+
+#. Translators: dock is used as a verb.
+#: gok.glade2.h:62 move-resize.kbd.in.h:2
+msgid "Dock Bottom"
+msgstr "तल्लो जिर्णोद्वार कारखाना"
+
+#. Translators: dock is used as a verb.
+#: gok.glade2.h:63 move-resize.kbd.in.h:4
+msgid "Dock Top"
+msgstr "माथिल्लो जिर्णोद्वार कारखाना"
+
+#: gok.glade2.h:64
+msgid "Duplicate"
+msgstr "नक्कल"
+
+#: gok.glade2.h:65
+msgid "Enable _key flashing"
+msgstr "कि चमक सक्रिय पार्नुहोला ।"
+
+#: gok.glade2.h:66
+msgid "Enable _sound"
+msgstr "ध्वनी सक्रिय पार्नुहोला ।"
+
+#: gok.glade2.h:67
+msgid "Enable _word completion"
+msgstr "शव्द समाप्ती सक्रिय पार्नुहोला ।"
+
+#: gok.glade2.h:68
+msgid "Enable co_mmand prediction"
+msgstr "भविष्यवाणी आदेश सक्रिय पार्नुहोला ।"
+
+#: gok.glade2.h:70
+msgid "Fill Width"
+msgstr "चौडाई भरनुहोस् ।"
+
+#: gok.glade2.h:71
+msgid "Font Group:"
+msgstr "॒वर्ण समूह:"
+
+#: gok.glade2.h:72 gok/gok-editor.c:35
+msgid "GOK Keyboard Editor"
+msgstr "कीबोर्ड संपादक॒"
+
+#: gok.glade2.h:73
+msgid "GOK Preferences"
+msgstr "जिओके प्राथमिकता"
+
+#: gok.glade2.h:74
+msgid "GOK:"
+msgstr "जिओके:"
+
+#: gok.glade2.h:75
+msgid "Key Height"
+msgstr "कि उचाई॒"
+
+#: gok.glade2.h:76
+msgid "Key Spacing"
+msgstr "कि स्पेसिङ्ग"
+
+#: gok.glade2.h:77
+msgid "Key Width"
+msgstr "किको चौडाई"
+
+#: gok.glade2.h:78
+msgid "Key _width:"
+msgstr "किको चौडाई:"
+
+#: gok.glade2.h:79
+msgid "Key h_eight:"
+msgstr "किको उचाई:"
+
+#: gok.glade2.h:80
+msgid "Keyboards"
+msgstr "किबोर्डहरु"
+
+#: gok.glade2.h:81
+msgid "Keycode:"
+msgstr "गुप्तशव्द:"
+
+#: gok.glade2.h:82
+msgid "Keysym:"
+msgstr "किएसवाईएम:"
+
+#: gok.glade2.h:83
+msgid "Label:"
+msgstr "लेबल /तह:"
+
+#: gok.glade2.h:84 directed.xml.in.h:8
+msgid "Left:"
+msgstr "देब्रे:"
+
+#: gok.glade2.h:85
+msgid "Match physical keyboard as reported by X Server"
+msgstr "एक्स सेवादायले दिएको विवरण अनुसार फिजिकल किबोर्ड मिलाउनुहोला ।"
+
+#: gok.glade2.h:86
+msgid "Modifier Post"
+msgstr "सुधारक डाक"
+
+#: gok.glade2.h:87
+msgid "Modifier Pre"
+msgstr "सुधारक प्रि"
+
+#: gok.glade2.h:88
+msgid "Modifier:"
+msgstr "सुधारक:"
+
+#: gok.glade2.h:89
+msgid "Move Down"
+msgstr "तल सार्नु"
+
+#: gok.glade2.h:90
+msgid "Move Up"
+msgstr "माथी सार्नु"
+
+#: gok.glade2.h:91
+msgid "Name:"
+msgstr "नाम:"
+
+#: gok.glade2.h:92
+msgid "New"
+msgstr "नयाँ॒"
+
+#: gok.glade2.h:93
+msgid "Next Key"
+msgstr "अर्को कि॒"
+
+#: gok.glade2.h:94
+msgid "Normal"
+msgstr "साधारण॒"
+
+#: gok.glade2.h:95
+msgid "Number of _flashes:"
+msgstr "असंख्य अंकहरु"
+
+#: gok.glade2.h:96
+msgid "Number of _predictions:"
+msgstr "असंख्य भविष्यवाणीहरु:"
+
+#: gok.glade2.h:97
+msgid "Number of command predictions:"
+msgstr "असंख्य भविष्यवाणी आदेशहरु::"
+
+#: gok.glade2.h:98
+msgid "Number of word predictions:"
+msgstr "असंख्य शव्द भविष्यवाणीहरु::"
+
+#: gok.glade2.h:99
+msgid "Other _input device:"
+msgstr "अन्य निवेश साधन:"
+
+#: gok.glade2.h:100
+msgid "Prediction"
+msgstr "भविष्यवाणी "
+
+#: gok.glade2.h:101
+msgid "Press"
+msgstr "दबाउ"
+
+#: gok.glade2.h:102
+msgid "Previous Key"
+msgstr "पहिलेको कि॒"
+
+#: gok.glade2.h:103
+msgid "Read keyboard from file:"
+msgstr "फाइलबाट किबोर्ड पढनुहोला ।"
+
+#: gok.glade2.h:104
+msgid "Release"
+msgstr "निष्काशन"
+
+#: gok.glade2.h:105 directed.xml.in.h:12
+msgid "Right:"
+msgstr "दाहिने:"
+
+#: gok.glade2.h:106
+msgid "S_witch"
+msgstr "स्विच"
+
+#: gok.glade2.h:107
+msgid "Show Only This Font Group"
+msgstr "मात्र वर्ण समूह देखाउनुहोला ।"
+
+#: gok.glade2.h:108
+msgid "So_und:"
+msgstr "ध्वनि:"
+
+#: gok.glade2.h:109
+msgid "Speak key _label"
+msgstr "कि लेबल बोल्नुहोला ।"
+
+#: gok.glade2.h:110
+msgid "Style:"
+msgstr "शैलि:"
+
+#: gok.glade2.h:111
+msgid "Switch _1"
+msgstr "स्विच १"
+
+#: gok.glade2.h:112
+msgid "Switch _2"
+msgstr "स्विच २"
+
+#: gok.glade2.h:113
+msgid "Switch _3"
+msgstr "स्विच ३"
+
+#: gok.glade2.h:114
+msgid "Switch _4"
+msgstr "स्विच ४"
+
+#: gok.glade2.h:115
+msgid "Switch _5"
+msgstr "स्विच ५"
+
+#: gok.glade2.h:116
+msgid "Target:"
+msgstr "लक्ष्य:"
+
+#: gok.glade2.h:117
+msgid "To Back"
+msgstr "पछाडि॒"
+
+#: gok.glade2.h:118
+msgid "To Front"
+msgstr "अगाडी"
+
+#: gok.glade2.h:119
+msgid "Toggle"
+msgstr "पाटो"
+
+#: gok.glade2.h:120
+msgid "Top:"
+msgstr "माथि:"
+
+#: gok.glade2.h:121
+msgid "Use _extra word list file(s)"
+msgstr "अर्को शव्द सूची फाइल (इस) प्रयोग गर्नुहोला ।"
+
+#: gok.glade2.h:122
+msgid "Use _key averaging"
+msgstr "कि औसत प्रयोग गर्नुहोला ।"
+
+#: gok.glade2.h:123
+msgid "Valuator Sensitivity"
+msgstr "चेतनशिलता मुल्यांकन"
+
+#: gok.glade2.h:124
+msgid "Word Completion"
+msgstr "शब्द समाप्त"
+
+#: gok.glade2.h:125
+msgid "_100ths of a second"
+msgstr "१००औ को सेकेन्ड"
+
+#: gok.glade2.h:126
+msgid "_Add"
+msgstr "थप॒"
+
+#: gok.glade2.h:127
+msgid "_Browse..."
+msgstr "खोज..."
+
+#: gok.glade2.h:128
+msgid "_Delete"
+msgstr "हटाउनुहोला"
+
+#: gok.glade2.h:129
+msgid "_Joystick"
+msgstr "जोयस्टिक"
+
+#: gok.glade2.h:130
+msgid "_Method:"
+msgstr "तरिका:"
+
+#: gok.glade2.h:131
+msgid "_Name:"
+msgstr "नाम:"
+
+#: gok.glade2.h:132
+msgid "_New"
+msgstr "नयाँ"
+
+#: gok.glade2.h:133
+msgid "_Number of predictions:"
+msgstr "असंख्य भविष्यवाणीहरु:"
+
+#: gok.glade2.h:134
+msgid "_Rename"
+msgstr "पुन: नामाकरण"
+
+#: gok.glade2.h:135
+msgid "_Single axis:"
+msgstr "एउटा एक्सिस:"
+
+#: gok.glade2.h:136
+msgid "_Spacing:"
+msgstr "स्पेसिङ्ग:"
+
+#: gok.glade2.h:137
+msgid "_Use Desktop Theme Preferences"
+msgstr "विषय प्राथमिकताको डेक्सटप प्रयोग गर्नुहोला ।"
+
+#: gok.glade2.h:138
+msgid "_Valuator"
+msgstr "मुल्यांकन"
+
+#: gok.glade2.h:139
+msgid "_X-Y valuator (axes 0 and 1)"
+msgstr "एक्स वाई  मुल्याकंन (एक्सेस ० र १)"
+
+#: gok.glade2.h:140
+msgid "access method name"
+msgstr "प्रवेश तरिकाको नाम "
+
+#: gok.glade2.h:141
+msgid "cancel"
+msgstr "रद्द गर "
+
+#: gok.glade2.h:142
+msgid "display user help"
+msgstr "प्रयोगकर्ता सहयोगोग  चालु गर्नुहोला ।"
+
+#: gok.glade2.h:143
+msgid "high"
+msgstr "माथी"
+
+#: gok.glade2.h:144
+msgid "low"
+msgstr "तल"
+
+#: gok.glade2.h:145
+msgid "pixels"
+msgstr "पिक्सेलहरू"
+
+#: gok.glade2.h:146
+msgid "revert to original settings"
+msgstr "वास्तविक सेटिङमा उल्टाउनुहोला ।"
+
+#: gok.glade2.h:147
+msgid "try these settings"
+msgstr "यो सेटिङ कोशिश गर्नुहोला ।"
+
+#: gok.glade2.h:148
+msgid "use these settings"
+msgstr "यो सेटिङ प्रयोग गर्नुहोला ।"
+
+#: gok/callbacks.c:372
+msgid "Sorry, Access Method Wizard not implemented yet."
+msgstr "माफ गर्नुहोला, प्रवेश तरिका विजार्ड अहिलेसम्म कार्वानयन भएको छैन ।"
+
+#: gok/callbacks.c:374
+msgid "GOK Access Method Wizard"
+msgstr "जिओके प्रवेश तरिका विजार्ड"
+
+#: gok/gok-control.c:227
+msgid "Sorry, browse for sound file not implemented yet."
+msgstr "माफ गर्नुहोला, ध्वनिको लागी खोजी फाइल विजार्ड  अहिलेसम्म कार्वानयन भएको छैन ।"
+
+#: gok/gok-control.c:229
+msgid "GOK Browse for sound file"
+msgstr "ध्वनि फाइलको लागी जिओके ब्राउज गर ।"
+
+#: gok/gok-control.c:253
+msgid "Sorry, advanced settings not implemented yet."
+msgstr "माफ गर्नुहोला, आधुनिकरिम सेटिङ अहिलेसम्म कार्वानयन भएको छैन ।"
+
+#: gok/gok-control.c:255
+msgid "GOK Inverse Scanning Advanced"
+msgstr "जिओकेले उल्टो आधुनिक स्क्यानिङ गर्दछ "
+
+#: gok/gok-editor.c:154 gok/gok-editor.c:187 gok/gok-editor.c:267
+msgid ""
+"You have modified the current file.\n"
+"Do you want to discard your changes?"
+msgstr "तपाईंले चालु फाइल \n बदलिसक्नुभयो । के तपाईले गर्नुभएको परिवर्तनलाई छोड्न चाहानुहुन्छ ?"
+
+#: gok/gok-editor.c:156 gok/gok-editor.c:189 gok/gok-editor.c:269
+#: gok/gok-editor.c:1060
+msgid "Keyboard Filename Invalid"
+msgstr "कीबोर्ड लेखपत्रनाम अमान्य"
+
+#: gok/gok-editor.c:218
+msgid "new"
+msgstr "नयाँ॒"
+
+#. create the file selector dialog
+#: gok/gok-editor.c:279
+msgid "Select keyboard file for editing"
+msgstr "सम्पादनको लागी किबोर्ड फाइल छनोट गर्नुहोला ।"
+
+#: gok/gok-editor.c:289 gok/gok-editor.c:981
+msgid ".kbd files"
+msgstr "॰केबिडि फाइलहरु"
+
+#: gok/gok-editor.c:544
+msgid "label"
+msgstr "लेबल॒"
+
+#: gok/gok-editor.c:718
+#, c-format
+msgid "Can't save file: %s\n"
+msgstr "फाइल भण्डार भएन:'%s\n"
+
+#. get name of keyboard filename
+#. create the file selector dialog
+#: gok/gok-editor.c:971
+msgid "Save keyboard file as"
+msgstr "कुन्जिपाटि यसै रुपमा फाईल गरि संग्रह गर्नुहोला ।"
+
+#: gok/gok-editor.c:1052
+#, c-format
+msgid ""
+"This is not a valid keyboard filename:\n"
+"%s"
+msgstr "यो  मान्य किबोर्ड फाइलनाम होइन:\n%s"
+
+#: gok/gok-editor.c:1082
+msgid "(new)"
+msgstr "(नयाँ)"
+
+#: gok/gok-input.c:515
+#, c-format
+msgid ""
+"GOK has detected activity from a new hardware device named '%s'.  Would you "
+"like to use this device instead of device '%s'?"
+msgstr "जिओकेसंग '%s' नामक विभिन्न खोजिएका्क  नयां हार्डवेयर स छ। के तपाई %s साधनको सट्टा यो साधन प्रयोग गर्न चहानुहुन्छ ?"
+
+#: gok/gok-key.c:117
+msgid "Mute"
+msgstr "मौन"
+
+#: gok/gok-key.c:120
+msgid ""
+"Mouse\n"
+"Keys"
+msgstr ""
+"माउस\n"
+"किहरु"
+
+#: gok/gok-key.c:123
+msgid ""
+"Left\n"
+"Tab"
+msgstr ""
+"देब्रे\n"
+"ट्याब"
+
+#: gok/gok-key.c:234
+msgid "Divide"
+msgstr "भाग गर॒"
+
+#: gok/gok-key.c:237
+msgid "Multiply"
+msgstr "गुणन गर"
+
+#: gok/gok-key.c:240
+msgid "Subtract"
+msgstr "घटाउ"
+
+#: gok/gok-key.c:243
+msgid "Addition"
+msgstr "जोड"
+
+#: gok/gok-key.c:246
+msgid "Prior"
+msgstr "प्राथमिक"
+
+#: gok/gok-key.c:249
+msgid "Next"
+msgstr "अर्को॒"
+
+#: gok/gok-key.c:252 numberpad.kbd.in.h:6
+msgid "Home"
+msgstr "घर॒"
+
+#: gok/gok-key.c:255 numberpad.kbd.in.h:4
+msgid "End"
+msgstr "अन्त"
+
+#. Translators: this describes the direction gok will move.
+#: gok/gok-key.c:258 move-resize.kbd.in.h:20 numberpad.kbd.in.h:18
+msgid "Up"
+msgstr "माथि॒"
+
+#. Translators: this describes the direction gok will move.
+#: gok/gok-key.c:261 move-resize.kbd.in.h:6 numberpad.kbd.in.h:3
+msgid "Down"
+msgstr "तल"
+
+#. Translators: this describes the direction gok will move.
+#: gok/gok-key.c:264 move-resize.kbd.in.h:11 numberpad.kbd.in.h:8
+msgid "Left"
+msgstr "देब्रे॒"
+
+#. Translators: this describes the direction gok will move.
+#: gok/gok-key.c:267 move-resize.kbd.in.h:15 numberpad.kbd.in.h:14
+msgid "Right"
+msgstr "दाहिने॒"
+
+#: gok/gok-key.c:270
+msgid "Begin"
+msgstr "शुरु"
+
+#: gok/gok-key.c:273
+msgid "Decimal"
+msgstr "विन्दु"
+
+#: gok/gok-key.c:276
+msgid "Meta"
+msgstr "पारि॒"
+
+#: gok/gok-key.c:279
+msgid ""
+"Multi\n"
+"key"
+msgstr ""
+"धेरै\n"
+"कि"
+
+#: gok/gok-key.c:282
+msgid ""
+"Eisu\n"
+"toggle"
+msgstr ""
+"ईसु\n"
+"पाटो"
+
+#: gok/gok-key.c:285
+msgid ""
+"Henkan\n"
+"Mode"
+msgstr ""
+"हेनकान\n"
+"विधि"
+
+#: gok/gok-key.c:288
+msgid "Muhenkan"
+msgstr "मुहेनकान"
+
+#: gok/gok-key.c:291
+msgid ""
+"Mode\n"
+"switch"
+msgstr ""
+"विधि\n"
+"स्विच"
+
+#: gok/gok-keyboard.c:155
+#, c-format
+msgid "Xkb extension could not be initialized! (error code %x)"
+msgstr "एक्सकेबि एशटेनशन प्ररम्भिक भएन! (गलत संकेत %x)"
+
+#: gok/gok-keyboard.c:161 gok/gok-keyboard.c:202
+msgid "keyboard description not available!"
+msgstr "किबोर्डको बर्णन प्राप्त भएनन!"
+
+#: gok/gok-keyboard.c:167 gok/gok-keyboard.c:208 gok/gok-keyboard.c:506
+msgid "Keyboard Geometry cannot be read from your X Server."
+msgstr "तपाईको एक्स सेवादायकबाट किबोर्ड रेखागणीत पढन मिलन।"
+
+#: gok/gok-keyboard.c:432
+msgid "Back"
+msgstr "पछाडि॒"
+
+#: gok/gok-keyboard.c:450 valuator.kbd.in.h:1
+msgid "Repeat Next"
+msgstr "अर्को दोहोर्याउनुस्"
+
+#: gok/gok-keyboard.c:463
+msgid "Edit"
+msgstr "सम्पादन॒"
+
+#. translators: Abbreviation/mnemonic for "numeric keypad", but must be <= 10 chars
+#: gok/gok-keyboard.c:476
+msgid ""
+"Num\n"
+"Pad"
+msgstr ""
+"नं॰\n"
+"प्याड"
+
+#. translators: Abbreviation/mnemonic for "numeric keypad", but must be <= 10 chars
+#: gok/gok-keyboard.c:490 move-resize.kbd.in.h:9
+msgid "Hide"
+msgstr "लुकाउनु"
+
+#. translators: "shift" as in "the shift modifier key"
+#: gok/gok-keyboard.c:701
+msgid "shift"
+msgstr "सर्नु"
+
+#. translators: The context is "key level" as in shift/caps status on keyboard
+#: gok/gok-keyboard.c:713
+msgid "Level 2"
+msgstr "तह २"
+
+#. translators: see note for "Level 2"
+#: gok/gok-keyboard.c:725
+msgid "Level 3"
+msgstr "तह ३"
+
+#. translators: this is a label for a 'Back space' key
+#: gok/gok-keyboard.c:737
+msgid ""
+"Back\n"
+"Space"
+msgstr ""
+"पछाडि\n"
+"खाली"
+
+#. translators: this is a label for a "Tab" key, for instance on a keyboard
+#: gok/gok-keyboard.c:748 numberpad.kbd.in.h:16
+msgid "Tab"
+msgstr "ट्याब"
+
+#. translators: this is a label for a "spacebar" key, for instance on a keyboard
+#: gok/gok-keyboard.c:759
+msgid "space"
+msgstr "खालि"
+
+#. translators: this is a label for an "Enter" or Return key, for instance on a keyboard
+#: gok/gok-keyboard.c:770 numberpad.kbd.in.h:5
+msgid "Enter"
+msgstr "भित्र पस्नुहोला"
+
+#: gok/gok-keyboard.c:808 main.kbd.in.h:7
+msgid "Menus"
+msgstr "सुचिहरु"
+
+#.
+#. * Note to Translators: the following strings should contain your LANG/locale's
+#. * alphabet or, in the case of LANGs with a very large glyph set, a set of
+#. * character-primitives which can be used to compose your language's character set.
+#. * Each string below corresponds to the characters associated with a particular
+#. * "shift level" in the XKB keyboard definition.
+#. * The prefix before the '|' character is just a context string and need not be
+#. * translated.
+#. *
+#. * For languages where 'case' is used, the first string should contain
+#. * the lowercase alphabet.
+#. *
+#. * Note that unless your locale clearly requires that digits and/or punctuation
+#. * precede alphabetic characters, digits and punctuation should be placed
+#. * at the end of the string.
+#.
+#: gok/gok-keyboard.c:867
+msgid "level 0|abcdefghijklmnopqrstuvwxyz1234567890-=[];'#\\,./"
+msgstr ""
+"तह ०|"
+"abcdefghijklmnopqrstuvwxya1234567890-=[];'#\\,./"
+
+#. The substring "level 1|" should not be translated.
+#. * For languages/locales which use 'upper case', this string should
+#. * correspond to uppercase versions of characters in the 'level 0' string.
+#.
+#: gok/gok-keyboard.c:872
+msgid "level 1|ABCDEFGHIJKLMNOPQRSTUVWXYZ!\"3$%^&*()_+{}:@~<>?"
+msgstr "तह १| ABCDEFGHIJKLMNOPQRSTUVWXYZ!\"3$%^&*()_{}:@~<>?"
+
+#. Not used in C locale: this string can contain a third set of characters
+#. * at another 'shift level'.  It can be used to provide a second/alternate
+#. * glyph/character set for the locale, separately or in conjunction with
+#. * 'level 3'.  At the translator's discretion, accented characters can be
+#. * placed here and in 'level 3' as well.
+#.
+#.
+#. * Seldom-used or alternate characters can appear in levels 2 and 3 if necessary.
+#.
+#: gok/gok-keyboard.c:879 gok/gok-keyboard.c:935
+msgid "level 2|"
+msgstr "तह २|"
+
+#. For locales which need an even larger character set, or offer uppercase versions
+#. * of the 'level2' characters, add them to 'level 3'
+#: gok/gok-keyboard.c:882 gok/gok-keyboard.c:936
+msgid "level 3|"
+msgstr "तह ३|"
+
+#.
+#. * Note to Translators: the following strings should contain your LANG/locale's
+#. * alphabet or, in the case of LANGs with a very large glyph set, a set of
+#. * character-primitives which can be used to compose your language's character set.
+#. * This string should contain all of the glyphs in the "level #|abcde..." strings
+#. * but they should appear in 'frequency order', that is, the most frequently occurring
+#. * characters in your locale should appear at the front of the list.
+#. * (Put digits after characters, and punctuation last).
+#. * If level 0 and level 1 refer to upper-and-lower-case in your locale,
+#. * the characters in these two strings should occur in the same relative order.
+#.
+#: gok/gok-keyboard.c:930
+msgid "level 0|etaonrishdlfcmugypwbvkxjqz`1234567890-=\\[];'<,./"
+msgstr ""
+"तह ०| "
+"etaonrishdlfcmugypwbvkxjqz ' 1234567890-=\\[];'<,./"
+
+#: gok/gok-keyboard.c:931
+msgid "level 1|ETAONRISHDLFCMUGYPWBVKXJQZ~!@#$%^&*()_+|{}:\"><>?"
+msgstr ""
+"तह १| "
+"ETAONRISHDLFCMUGYPWBVKXJQZ~!@#$%^&*()_+|{}:\"><>?"
+
+#. change the name of the window to the keyboard name
+#: gok/gok-keyboard.c:1924
+msgid "GOK - "
+msgstr "जिओके - "
+
+#: gok/gok-keyboard.c:2816
+msgid "GUI"
+msgstr "जियुआइ"
+
+#. translators: "table" as in row/column data structure
+#: gok/gok-keyboard.c:2821 gok/gok-spy.c:1745
+msgid "Table"
+msgstr "टेबल"
+
+#: gok/gok-keyboard.c:2826 main.kbd.in.h:9
+msgid "Toolbars"
+msgstr "औजारबार॒"
+
+#: gok/gok-keyboard.c:2830
+msgid "Applications"
+msgstr "अनुप्रयोगहरू"
+
+#: gok/gok-keyboard.c:2840
+msgid "Menu"
+msgstr "मेनू॒"
+
+#: gok/gok-keyboard.c:3714
+msgid "translator_credits"
+msgstr "अनुवादकको श्रेय॒"
+
+#: gok/gok-keyboard.c:3737 main.kbd.in.h:4
+msgid "GOK"
+msgstr "जिओके"
+
+#: gok/gok-keyboard.c:3739
+msgid "Dynamic virtual keyboards for the GNOME desktop"
+msgstr "जी नोम डेक्सटपको लागी गतिशिल वास्तविक कुन्जिपाटि"
+
+#: gok/gok-keyboard.c:3748
+msgid "Full Credits"
+msgstr "सबै श्रेयहरु"
+
+#: gok/gok-scanner.c:1007
+msgid "error reading description"
+msgstr "पढाई बर्णन गलत"
+
+#. translators: abbreviated version of "Vertical Scrollbar"
+#: gok/gok-spy.c:1663
+msgid "V Scrollbar"
+msgstr "भि विद्युतियबार"
+
+#. translators: abbreviated version of "Horizontal Scrollbar"
+#: gok/gok-spy.c:1668
+msgid "H Scrollbar"
+msgstr "एच विद्युतियबार"
+
+#. create the 'new action name' dialog
+#: gok/gok-page-actions.c:371 gok/gok-page-actions.c:416
+#: gok/gok-page-actions.c:435
+msgid "GOK Action Name"
+msgstr "जिओके कार्य नाम"
+
+#. add a text label
+#: gok/gok-page-actions.c:377
+msgid "Change the action name:"
+msgstr "कार्य नाम परिवर्तन गर्नुहोला ।"
+
+#: gok/gok-page-actions.c:414
+msgid ""
+"Action name can't be empty.\n"
+"Please enter a new action name."
+msgstr ""
+"कार्य नाम.खाली छोड्नु हुदैंन।\n"
+"कृपया नयाँ कार्य नाम दिनुहोला ।"
+
+#: gok/gok-page-actions.c:433
+msgid ""
+"Sorry, that action name already exists.\n"
+"Please enter a new action name"
+msgstr ""
+"माफ गर्नुहोला, कार्यनाम पहिलेनै अवस्थित छ।\n"
+"कृपया नयाँ कार्य नाम दिनुहोला ।"
+
+#: gok/gok-page-actions.c:488
+#, c-format
+msgid "New Action %d"
+msgstr "नयाँ कार्य %d"
+
+#: gok/gok-page-actions.c:551
+#, c-format
+msgid "Do you wish to delete this action (%s)?"
+msgstr "के तपाईं यो कार्य मेटाउनु चहाउनुहुन्छ (%s)?"
+
+#: gok/gok-page-actions.c:559
+msgid "GOK Delete Action"
+msgstr "जिओके मेट्नु कार्य"
+
+#. create the 'new feedbacks name' dialog
+#: gok/gok-page-feedbacks.c:411 gok/gok-page-feedbacks.c:456
+#: gok/gok-page-feedbacks.c:475
+msgid "GOK Feedback Name"
+msgstr "जिओके प्रतिक्रिया नाम"
+
+#. add a text label
+#: gok/gok-page-feedbacks.c:417
+msgid "Change the feedback name:"
+msgstr "प्रतिक्रिया नाम परिवर्तन गर्नुहोला ।"
+
+#: gok/gok-page-feedbacks.c:454
+msgid ""
+"Feedback name can't be empty.\n"
+"Please enter a new feedback name."
+msgstr ""
+"प्रतिक्रिया नाम.खाली छोड्नु हुदैंन।\n"
+"कृपया नयाँ प्रतिक्रिया नाम दिनुहोला ।"
+
+#: gok/gok-page-feedbacks.c:473
+msgid ""
+"Sorry, that feedback name already exists.\n"
+"Please enter a new feedback name"
+msgstr ""
+"माफ गर्नुहोला, प्रतिक्रिया नाम पहिलेनै अवस्थित छ।\n"
+"कृपया नयाँ प्रतिक्रया नाम दिनुहोला ।"
+
+#: gok/gok-page-feedbacks.c:526
+#, c-format
+msgid "New Feedback %d"
+msgstr "नयाँ प्रतिक्रया %d"
+
+#: gok/gok-page-feedbacks.c:644
+#, c-format
+msgid "Do you wish to delete this feedback (%s)?"
+msgstr "के तपाईं यो प्रतिक्रिया मेटाउन चहानुहुन्छ (%s)?"
+
+#: gok/gok-page-feedbacks.c:652
+msgid "GOK Delete Feedback"
+msgstr "जिओके मेट्नु प्रतिक्रिया"
+
+#. create the file selector dialog
+#: gok/gok-page-feedbacks.c:875
+msgid "Select sound file"
+msgstr "ध्वनी फाइल छनोट गर्नुहोला ।"
+
+#: gok/gok-page-keyboard.c:180
+msgid "Enter directory to search for additional GOK keyboard files."
+msgstr "थपिएको जिओके किबोर्ड फाइलहरु खोज्नको लागी निर्देशिकामा प्रवेश गर्नुहोला ।"
+
+#: gok/gok-page-keyboard.c:194
+msgid "Select the XML file defining your startup compose keyboard"
+msgstr "तपाईंको कमपोज किबोर्ड वर्णन गर्ने एक्सएमएल फाइल छनोट गर्नुहोला ।"
+
+#: gok/gok-page-keysizespace.c:83
+msgid "Button"
+msgstr "वटन"
+
+#: gok/gok-windowlister.c:216
+msgid "Window List"
+msgstr "सन्झ्याल सूची॒"
+
+#: gok/gok-utf8-word-complete.c:120
+#, c-format
+msgid "Could not read contents of dictionary file '%s'\n"
+msgstr "शब्दकोश फाइलका बिषयवस्तुहरु पढन सकिएन '%s'।\n"
+
+#: gok/main.c:170
+msgid ""
+"Use the specified access method. NAME is a string and can be found in the "
+"various access method files (.xam) assigned to the \"name\" property of <gok:"
+"accessmethod> tag. Note this is not necessarily the same as the name of the ."
+"xam file. (See --list-accessmethods)"
+msgstr "खास गरि उल्लेख गरिएको पहुँच तरिका प्रयोग गर्नुहोला। नाम एउटा शब्द हो र धेरै प्रकारको पहुँच तरिका फाइल (.xam) मा पाउन सकिन्छ जुन \"नाम\" मा मिलाइन्छ जुन <gok:पहुँच तरिका> ट्यागको सम्पती हो।नोट गर्नुहोला कि यो xam फाइल नामसंग मिल्नु जरुरी छैन।(पहुँच तरिका सुचीमा हेर्नुहाला)"
+
+#: gok/main.c:171
+msgid "NAME"
+msgstr "नाम॒"
+
+#: gok/main.c:179
+msgid "Start the GOK keyboard editor"
+msgstr "जिओके सम्पादक शुरु गर्नुहोला ।"
+
+#: gok/main.c:187
+msgid "Use special, but possibly unstable, gok stuff"
+msgstr "विषेश तर समभाव्य अस्थिर जिओके वस्तु प्रयोग गर्नुहोला ।"
+
+#: gok/main.c:195
+msgid ""
+"Whenever --geometry is not used gok remembers its position between "
+"invocations and starts in the position that it had when it was last "
+"shutdown.  When --geometry is used gok positions itself within the "
+"rectangular area of screen described by the given X11 geometry "
+"specification.  When --geometry is used gok does not remember its position "
+"when it shuts down.  This behaviour can be changed with the --"
+"remembergeometry flag which forces gok to remember its position when "
+"shutdown even when it was started with --geometry."
+msgstr "जब रेखागणित प्रयोग भएको हुदैन तब अन्तिम पटक बन्द गर्ने बेलामा स््ुतिुतिबिचमा जि॰ओ॰के॰ ले यसको स्थान सम्झना राख्दछ ।जब रेखागणित प्रयोग गरिन्छ तब जिओकेले आफैलाई चत्रुषकोण क्षेत्रको पर्दामा राख्दछ, जसलाई दिइएको एक्स११ रेखागणित विशेषले वर्णन गरिएको हुन्छ । जब रेखागणित प्रयोग भएको हुदैन तब जिओकेले आफ्नो पद सम्झना गर्दैन जब यो बन्द हुन्छ । तर सम्झनको लागी रेखागणितको झण्डाबाट यो बेहोरा बदल्न सकिन्छ । जसले गर्दा जिओकेलाई बन्द हुँदा आफ्नो पद सम्झन उत्प्रेरित गर्दछ र यसको साथै रेखागणितसंग शुरू हुन पनि प्रेरित गर्दछ ।का "
+
+#: gok/main.c:196
+msgid "GEOMETRY"
+msgstr "रेखागणित॒"
+
+#: gok/main.c:204
+msgid "Use the specified input device"
+msgstr "खास गरि उल्लेख गरिएको निवेश साधन प्रयोग गर्नुहोला ।"
+
+#: gok/main.c:205
+msgid "DEVICENAME"
+msgstr "साधननाम"
+
+#: gok/main.c:213
+msgid "Start GOK with the specified keyboard."
+msgstr "खास उल्लेख गरिएको कुन्जिपाटिसंग जिओके शुरु.गर्नुहोला ।"
+
+#: gok/main.c:214
+msgid "KEYBOARDNAME"
+msgstr "कुन्जिपाटिनाम"
+
+#: gok/main.c:222
+msgid "List the access methods that can be used as options to other arguments."
+msgstr "प्रवेश तरिकाको सूची बनाउनुहोला जुन अरु तर्कहरुको लागी वैकल्पिक प्रयोगहोस्।"
+
+#: gok/main.c:231
+msgid "List the actions that can be used as options to other arguments."
+msgstr "कार्यको सूची बनाउनुहोला जुन अरु तर्कहरुको लागी वैकल्पिक प्रयोगहोस्।"
+
+#: gok/main.c:240
+msgid "GOK will be used to login"
+msgstr "जोओके लगईनको लागी प्रयोग हुनेछ ।"
+
+#: gok/main.c:251
+msgid ""
+"Can be used with --geometry.  Forces GOK to remember its position when "
+"shutdown even when it was started with --geometry.  Please see the "
+"discussion under the --geometry flag for more information."
+msgstr "रेखागणीतसंग प्रयोग हुन्छ। रेखागणितसंगै शुरू भएतापनिहुन्छ जिओकेलाई आफ्नो पद सम्झिन प्रेरित गर्दछ जब बन्द हु अरू सुचनाको लागी कृपया रेखागणित झण्डा गाडि छलफल गर्नुहोला।"
+
+#: gok/main.c:262
+msgid "Start GOK and hook this action to scan operations. (See --list-actions)"
+msgstr "जिओके शुरु गर्नुहोला र स्क्यान कार्वानयनको लागी यो कार्य जोडनुहोला ।(कार्यसुची हेर्नुहोला)"
+
+#: gok/main.c:272
+msgid "Start GOK and hook this action to select operations. (See --list-actions)"
+msgstr "जिओके शुरु गर्नुहोला र कार्वानयन छनोटको लागी यो कार्य जोडनुहोला ।(कार्यसुची हेर्नुहोला)"
+
+#: gok/main.c:281
+msgid "Open the settings dialog box when GOK starts"
+msgstr "जब जिओके शुरु हुन्छ तब मिलान संवाद बाकस खोल्नुहोला ।"
+
+#: gok/main.c:616
+#, c-format
+msgid "gok: Unsupported geometry specification\n"
+msgstr "जिओके: निर्दिशतित असहयोगीक रेखागणीत\n"
+
+#: gok/main.c:617
+#, c-format
+msgid "gok: Currently GOK requires that the x, y, width and height all be given\n"
+msgstr "जिओके: चालु जिओके चाहिन्छ जसमा एक्स, वाइ, चौडाइ र उचाइ सबै दिइन्छ\n"
+
+#: gok/main.c:713
+msgid "XKB extension is required."
+msgstr "एक्सकेबि एक्टेनसन चाहियो ।"
+
+#: gok/main.c:723
+msgid "Can't initialize actions."
+msgstr "प्रारम्भिक कार्य भएन ।"
+
+#: gok/main.c:733
+msgid "Can't initialize feedbacks."
+msgstr "प्रारम्भिक प्रतिक्रिया भएन ।"
+
+#: gok/main.c:760
+msgid "Can't create the main GOK window!"
+msgstr "मुख्य जिओके विन्डो बनिएन!"
+
+#: gok/main.c:779
+msgid "Can't create the settings dialog window!"
+msgstr "मिलान संवाद विन्डो बनिएन!"
+
+#: gok/main.c:841
+msgid "No keyboards to display!"
+msgstr "देखाउनको लागी किबोर्ड छैन!"
+
+#. Translators: short version User Interface Grab, used to grab GUI buttons etc.
+#: gok/main.c:975 main.kbd.in.h:11
+msgid "UI Grab"
+msgstr "युआई समात्नु"
+
+#: gok/main.c:991
+msgid "popup menu"
+msgstr "पपअप मेनु॒"
+
+#: gok/main.c:1855
+msgid "Can't create a compose keyboard!"
+msgstr "कमपोज किबोर्ड बनिएन!"
+
+#: gok/main.c:1897
+msgid "Can't read any keyboards!"
+msgstr "किबोर्ड पढेन!"
+
+#: gok/main.c:2014
+msgid "could not access method directory key from GConf!"
+msgstr "जिकन्फबाट निर्देशिका कि बिधि प्रवेश भएन!"
+
+#: gok/main.c:2022
+msgid "possibly unknown access method!"
+msgstr "सम्भाव्य अज्ञात प्रवेश बिधि!"
+
+#: gok/main.c:2566
+msgid "Sorry, GOK can't run because:\n"
+msgstr "माफ गर्नुहोला, जिओके चालु भएन किनभने:\n"
+
+#: gok/main.c:2575
+msgid "GOK Fatal Error"
+msgstr "जिओके साङघातिक त्रुटि"
+
+#: gok/main.c:2587
+msgid ""
+"GOK uses GConf 2 to store its settings and requires certain settings to be "
+"in GConf to run.  GOK is currently unable to retrieve those settings.  If "
+"this is the first time that you have run gok after installing it you may "
+"need to restart gconfd, you can use this command: 'gconftool-2 --shutdown' "
+"or log out and back in."
+msgstr "जिओकेले आफ्नो सेटिङहरू संग्रह गर्न GConf २ को प्रयोग गर्दछ र केहि सेटिङहरूलाई चालु गर्न GConf मा राख्दछ । अहिले जिओकेले यस्ता सेटिङहरू पत्ता लगाउन सक्षम छैन । यदि तपाईले जोओकेलाई स्थापना गरेपछि प्रथम पटक चालु गर्दैहुनुहुन्छ भने GConf लाई पुन: शुरू गर्नुपर्दछ । तपाईले यो आदेश प्रयोग गर्न सक्नुहुन्छ: 'gcoftool-2 -- बन्द' वा लग आउट र ब्याक ईन ।"
+
+#: gok/main.c:2604
+msgid ""
+"Currently GOK requires that the x, y, width and height all be given.  Sorry, "
+"your geometry specification will not be used."
+msgstr "हाल जोओकेलाई एक्स, वाई को चौडाई र उचाई दिईएको हुनुपर्छ । माफ गर्नुहोला तपाईको रेखगणितको विशेष बर्णन प्रयोग गरिन्दैन ।"
+
+#: gok/main.c:2606
+msgid "gok: Unsupported geometry specification"
+msgstr "जिओके: रेखागणीतको बिस्तार बयानले सहायता गरेन ।"
+
+#: gok/main.c:2813
+msgid ""
+"GOK may not work properly, because it could not enable your desktop's "
+"'sticky keys' feature."
+msgstr "जिओकेले राम्ररी काम गर्न सकिन्दैन किनभने यसले तपाईंको डेक्सटपको 'स्टिकि कुन्जहरू' को बिशेषता सक्षम पारेको छैन ।"
+
+#: gok/main.c:2820
+msgid "GOK has enabled Sticky Keys, which it requires.\n"
+msgstr "जिओकेले स्टिकि कुन्जहरू सक्षम बनाईसक्यो, जुन आवश्यक छ ।\n"
+
+#: gok/main.c:2842
+msgid "GOK cannot run because XKB display extension is missing.\n"
+msgstr "जिओके चालु भएन किनभने XKB ले देखाउने विस्तार हराईराखेको छ ।\n"
+
+#: gok/main.c:2909
+msgid ""
+"The device you are using to operate GOK is also controlling the system "
+"pointer (or 'mouse pointer').  Conflicts with applications' use of the "
+"pointer may interfere with your ability to use applications or GOK.\n"
+"\n"
+"We strongly recommend configuring your input device as an 'Extended' input "
+"device instead; see GOK Help for more information."
+msgstr ""
+"तपाईले जीओके संचालन गर्न प्रयोग गर्नुभएको साधनले पनि प्रणाली सुचक (वा माउस सुचक) लाई नियन्त्रणमा राख्दछ । अनुरोध पत्रको द्वन्दमा सुचकको प्रयोगले तपाईको अनुरोध पत्र र जिओके प्रयोग गर्ने क्षमतामा वाधा पुर्याउन सक्छ ।\n"
+"\n"
+"तपाईसंग यो सिफारिस गरिन्छ कि आफ्नो आगत साधनलाई 'विस्तारित' आगत साधनको रूप दिनुहोला, आरू सुचनाको लागी जोओके सहयोग हेर्नुहोला ।"
+
+#: gok/main.c:2915
+msgid ""
+"The device you are using to control GOK is also controlling the system "
+"pointer.\n"
+"\n"
+"To avoid conflict with applications' use of the pointer, GOK will now "
+"disconnect the device you are using from the system pointer for the duration "
+"of your GOK session.\n"
+"\n"
+"Alternatively, you may configure GOK to use another input device instead; "
+"see Help for details."
+msgstr ""
+"तपाईले जीओके संचालन गर्न प्रयोग गर्नुभएको साधनले पनि प्रणाली सुचक (वा माउस सुचक) लाई नियन्त्रणमा राख्दछ ।\n"
+"\n"
+"सुचकको प्रयोगमा अनुरोध पत्रको द्वन्द हटाउन, जिओकेले तपाईले प्रणाली सुचकबाट प्रयोग गरिरहनु भएको साधनलााई तपाईको जिओकेकार्यक्रम भरि बिच्छेदन गर्दछ ।\n"
+"\n"
+" तपाईले जिओके लाईअर्को आगत साधन प्रयोग गर्ने रूप दिनुसक्नुहुन्छ, अरू बिबरणको लागी सहयोगमा हेर्नुहोला ।  "
+
+#. no longer used!
+#: gok/main.c:2922 gok/main.c:2925
+msgid "You appear to be configuring GOK to use 'core pointer' mode."
+msgstr "तपाईले 'भित्रि सुचक' शैली प्रयोग गर्न जोओकेले रूप देखाउनुपर्छ ।"
+
+#: gok/main.c:3022
+msgid ""
+"Assistive Technology Support Is Not Enabled.\n"
+"\n"
+"You can start GOK without enabling support for assistive technologies. "
+"However, some of the features of the application might not be available.\n"
+"\n"
+"To enable support for assistive technologies and log in to a new session "
+"with the change enabled, click Enable and Log Out.\n"
+"\n"
+"To continue using GOK, click Continue.\n"
+"\n"
+"To quit GOK, click Close.\n"
+"\n"
+msgstr ""
+"सहयोगिक प्रबिधि समर्थन सक्रिय छैन ।\n"
+"\n"
+"केहि अनुरोधपत्र नभएपनि,तपाईंले सहयोगिक प्रबिधिहरूको लागी सक्रिय समर्थन बिनानै जिओके शुरू गर्न सकिन्छ \n"
+"\n"
+"सहयोगिक प्रबिधिहरूको लागी समर्थन सक्रिय गर्न र परिवर्तित सक्रियसंगै नयाँ सत्र लगईन गर्न, सक्रियमा क्लिक गर्नुहोला र लगआउट गर्नुहोला ।\n"
+"\n"
+"जोओके लाई निरन्तरता दिनुहुन्छ भने, निरन्तरमा क्लिक गर्नुहोला ।\n"
+"\n"
+"जोओके बन्द गर्नुहुन्छ भने, बन्दमा क्लिक गर्नुहोला ।\n"
+"\n"
+
+#: gok/main.c:3041
+msgid "Enable and Log Out"
+msgstr "सक्षम पार्नुहोला र लगआउट गर्नुहोला"
+
+#: gok/main.c:3053
+msgid "Continue"
+msgstr "जारी राख॒"
+
+#: inverse-scanning.xml.in.h:12
+msgid "Inverse Scanning"
+msgstr "स्क्यान उल्टो भयो "
+
+#: inverse-scanning.xml.in.h:17 singlekey-inverse-scanning.xml.in.h:13
+msgid "Press and hold a switch to scan.  Press another switch to select."
+msgstr "स्क्यानको लागी दबाउनुहोला र स्विच होल्ड गर्नुहोला । छनोटको लागी अर्को स्विच दबाउनुहोला।"
+
+#: inverse-scanning.xml.in.h:21 singlekey-inverse-scanning.xml.in.h:17
+msgid "Scan:"
+msgstr "नियाल:"
+
+#. User interface for the access method
+#: singlekey-automatic-scanning.xml.in.h:21
+msgid "Single Key Automatic Scanning"
+msgstr "एकल कि स्वचालित स्क्यानिङ"
+
+#: singlekey-automatic-scanning.xml.in.h:22
+msgid "Start Scanning:"
+msgstr "नियाल्न शुरु:"
+
+#: singlekey-automatic-scanning.xml.in.h:25
+msgid "Wrap"
+msgstr "लपेट्नु॒"
+
+#: singlekey-inverse-scanning.xml.in.h:19
+msgid "Single Key Inverse Scanning"
+msgstr "एकल किले स्क्यानिङ उल्टा गर्छ"
+
+#: directed.xml.in.h:2
+msgid "5 Switch Directed"
+msgstr "सिधै स्विच ५"
+
+#: directed.xml.in.h:5
+msgid "Down:"
+msgstr "तल:"
+
+#: directed.xml.in.h:16
+msgid "Up:"
+msgstr "माथि:"
+
+#: hide.kbd.in.h:1
+msgid "Show"
+msgstr "देखउ"
+
+#: launcher.kbd.in.h:1
+msgid "Help Browser"
+msgstr "मद्दत खोज"
+
+#: launcher.kbd.in.h:2
+msgid "Terminal"
+msgstr "टर्मिनल"
+
+#: launcher.kbd.in.h:3
+msgid "Text Editor"
+msgstr "पाठ संपादक"
+
+#: launcher.kbd.in.h:4
+msgid "Web Browser"
+msgstr "वेब ब्राउजर"
+
+#. Translators: one word meaning: to enter text.
+#: main.kbd.in.h:3
+msgid "Compose"
+msgstr "रचना गर्नुहोस ।"
+
+#. Translators: launcher, as in launching/running programs
+#: main.kbd.in.h:6
+msgid "Launcher"
+msgstr "सुरुआत कारक॒"
+
+#: main.kbd.in.h:8
+msgid "Mouse"
+msgstr "माउस॒"
+
+#: mouse.kbd.in.h:1
+msgid "Button 1"
+msgstr "बटन १"
+
+#: mouse.kbd.in.h:2
+msgid "Button 2"
+msgstr "बटन२"
+
+#: mouse.kbd.in.h:3
+msgid "Button 3"
+msgstr "बटन ३"
+
+#: mouse.kbd.in.h:4
+msgid "Dbl Click"
+msgstr "दुइचोटि क्लिक गर्नुहोला "
+
+#. Translators: verb.
+#: mouse.kbd.in.h:6
+msgid "Latch"
+msgstr "ताल्चा"
+
+#: mouse.kbd.in.h:7
+msgid "Pointer"
+msgstr "सुचक"
+
+#: mouse.kbd.in.h:8
+msgid "Repeat"
+msgstr "दोहोर्याउनुस्"
+
+#: move-resize.kbd.in.h:7
+msgid "Fill"
+msgstr "भर॒"
+
+#: move-resize.kbd.in.h:8
+msgid "Float"
+msgstr "फ्लोट॒"
+
+#: move-resize.kbd.in.h:12
+msgid "Narrower"
+msgstr "साँघुरो"
+
+#: move-resize.kbd.in.h:13
+msgid "Repeat Next Key"
+msgstr "अर्को कि दोहोर्याउनुस्"
+
+#. Translators: shorter as in height.
+#: move-resize.kbd.in.h:17
+msgid "Shorter"
+msgstr "छोटो"
+
+#: move-resize.kbd.in.h:18
+msgid "Taller"
+msgstr "अग्लो"
+
+#: move-resize.kbd.in.h:21
+msgid "Wider"
+msgstr "चौडा"
+
+#: numberpad.kbd.in.h:1
+msgid "Ctrl"
+msgstr "कन्ट्रोल॒"
+
+#: numberpad.kbd.in.h:2
+msgid "Del"
+msgstr "मेटाउनु"
+
+#: numberpad.kbd.in.h:7
+msgid "Ins"
+msgstr "इन्सर्ट"
+
+#: numberpad.kbd.in.h:9
+msgid "Num"
+msgstr "नम्बर"
+
+#. Translators: abbreviation for Page Down.
+#: numberpad.kbd.in.h:11
+msgid "PgDn"
+msgstr "पेजडाउन"
+
+#. Translators: abbreviation for Page Up.
+#: numberpad.kbd.in.h:13
+msgid "PgUp"
+msgstr "पेजअप"
+
+#: numberpad.kbd.in.h:15
+msgid "Shift"
+msgstr "बदल्नुस्"
+
+#: numberpad.kbd.in.h:17
+msgid "Tab&lt;-"
+msgstr "ट्याब&it;-"
+
+#. Translators: short phrase to confirm that user wants to quit.
+#: quit.kbd.in.h:2
+msgid "Really Quit!"
+msgstr "बाहिर जाने!"
+

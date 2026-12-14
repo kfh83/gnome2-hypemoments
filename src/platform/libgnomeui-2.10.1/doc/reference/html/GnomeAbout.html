@@ -1,0 +1,215 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1"><title>GnomeAbout</title><meta name="generator" content="DocBook XSL Stylesheets V1.68.1"><link rel="start" href="index.html" title="GNOME UI Library Reference Manual"><link rel="up" href="application-mgmt.html" title="Application management"><link rel="prev" href="libgnomeui-gnome-window.html" title="gnome-window"><link rel="next" href="libgnomeui-gnome-popup-menu.html" title="gnome-popup-menu"><meta name="generator" content="GTK-Doc V1.3 (XML mode)"><link rel="stylesheet" href="style.css" type="text/css"><link rel="chapter" href="ch01.html" title="GNOME UI Library (libgnomeui)"></head><body bgcolor="white" text="black" link="#0000FF" vlink="#840084" alink="#0000FF"><table class="navigation" width="100%" summary="Navigation header" cellpadding="2" cellspacing="2"><tr valign="middle"><td><a accesskey="p" href="libgnomeui-gnome-window.html"><img src="left.png" width="24" height="24" border="0" alt="Prev"></a></td><td><a accesskey="u" href="application-mgmt.html"><img src="up.png" width="24" height="24" border="0" alt="Up"></a></td><td><a accesskey="h" href="index.html"><img src="home.png" width="24" height="24" border="0" alt="Home"></a></td><th width="100%" align="center">GNOME UI Library Reference Manual</th><td><a accesskey="n" href="libgnomeui-gnome-popup-menu.html"><img src="right.png" width="24" height="24" border="0" alt="Next"></a></td></tr></table><div class="refentry" lang="en"><a name="GnomeAbout"></a><div class="titlepage"></div><div class="refnamediv"><table width="100%"><tr><td valign="top"><h2><span class="refentrytitle">GnomeAbout</span></h2><p>GnomeAbout &#8212; Display author, documenter and translator credits for an application.</p></td><td valign="top" align="right"></td></tr></table></div><div class="refsynopsisdiv"><h2>Synopsis</h2><pre class="synopsis">
+
+#include &lt;libgnomeui/libgnomeui.h&gt;
+
+
+            <a href="GnomeAbout.html#GnomeAbout-struct">GnomeAbout</a>;
+<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  <a href="GnomeAbout.html#gnome-about-new">gnome_about_new</a>                 (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *name,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *version,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *copyright,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *comments,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> **authors,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> **documenters,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *translator_credits,
+                                             <a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+>GdkPixbuf</a> *logo_pixbuf);
+void        <a href="GnomeAbout.html#gnome-about-construct">gnome_about_construct</a>           (<a href="GnomeAbout.html" title="GnomeAbout">GnomeAbout</a> *about,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *name,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *version,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *copyright,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *comments,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> **authors,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> **documenters,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *translator_credits,
+                                             <a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+>GdkPixbuf</a> *logo_pixbuf);
+
+
+</pre></div><div class="refsect1" lang="en"><a name="id2622289"></a><h2>Object Hierarchy</h2><pre class="synopsis">
+
+  <a
+href="../gobject/gobject-The-Base-Object-Type.html#GObject"
+>GObject</a>
+   +----<a
+href="../gtk/GtkObject.html"
+>GtkObject</a>
+         +----<a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>
+               +----<a
+href="../gtk/GtkContainer.html"
+>GtkContainer</a>
+                     +----<a
+href="../gtk/GtkBin.html"
+>GtkBin</a>
+                           +----<a
+href="../gtk/GtkWindow.html"
+>GtkWindow</a>
+                                 +----<a
+href="../gtk/GtkDialog.html"
+>GtkDialog</a>
+                                       +----GnomeAbout
+</pre></div><div class="refsect1" lang="en"><a name="id2622353"></a><h2>Implemented Interfaces</h2><p>
+GnomeAbout implements
+ AtkImplementorIface.</p></div><div class="refsect1" lang="en"><a name="id2622370"></a><h2>Properties</h2><pre class="synopsis">
+
+  "<a href="GnomeAbout.html#GnomeAbout--authors">authors</a>"              <a
+href="../gobject/gobject-Value-arrays.html#GValueArray"
+>GValueArray</a>           : Write
+  "<a href="GnomeAbout.html#GnomeAbout--comments">comments</a>"             <a
+href="../gobject/gobject-Standard-Parameter-and-Value-Types.html#gchararray"
+>gchararray</a>            : Read / Write
+  "<a href="GnomeAbout.html#GnomeAbout--copyright">copyright</a>"            <a
+href="../gobject/gobject-Standard-Parameter-and-Value-Types.html#gchararray"
+>gchararray</a>            : Read / Write
+  "<a href="GnomeAbout.html#GnomeAbout--documenters">documenters</a>"          <a
+href="../gobject/gobject-Value-arrays.html#GValueArray"
+>GValueArray</a>           : Write
+  "<a href="GnomeAbout.html#GnomeAbout--logo">logo</a>"                 <a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+>GdkPixbuf</a>             : Write
+  "<a href="GnomeAbout.html#GnomeAbout--name">name</a>"                 <a
+href="../gobject/gobject-Standard-Parameter-and-Value-Types.html#gchararray"
+>gchararray</a>            : Read / Write
+  "<a href="GnomeAbout.html#GnomeAbout--translator-credits">translator-credits</a>"   <a
+href="../gobject/gobject-Standard-Parameter-and-Value-Types.html#gchararray"
+>gchararray</a>            : Read / Write
+  "<a href="GnomeAbout.html#GnomeAbout--version">version</a>"              <a
+href="../gobject/gobject-Standard-Parameter-and-Value-Types.html#gchararray"
+>gchararray</a>            : Read / Write
+</pre></div><div class="refsect1" lang="en"><a name="id2622518"></a><h2>Description</h2><p>
+The GnomeAbout widget is used as the standard way of displaying credits in an
+application. Typically, it will be called when a user selects the
+<code class="literal">About...</code> option from the <code class="literal">Help</code> menu. With
+one simple function call, the application can then display all of the
+appropriate information.
+</p></div><div class="refsect1" lang="en"><a name="id2622544"></a><h2>Details</h2><div class="refsect2" lang="en"><a name="id2622550"></a><h3><a name="GnomeAbout-struct"></a>GnomeAbout</h3><a class="indexterm" name="id2622561"></a><pre class="programlisting">typedef struct _GnomeAbout GnomeAbout;</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">GnomeAbout</code> is deprecated and should not be used in newly-written code.</p></div><p>
+A dialog box widget containing all of the relevant credit information and
+displaying as three notebook pages.
+</p></div><hr><div class="refsect2" lang="en"><a name="id2622590"></a><h3><a name="gnome-about-new"></a>gnome_about_new ()</h3><a class="indexterm" name="id2622601"></a><pre class="programlisting"><a
+href="../gtk/GtkWidget.html"
+>GtkWidget</a>*  gnome_about_new                 (const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *name,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *version,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *copyright,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *comments,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> **authors,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> **documenters,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *translator_credits,
+                                             <a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+>GdkPixbuf</a> *logo_pixbuf);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_about_new</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Construct an application's credits box. The <em class="parameter"><code>authors</code></em> array cannot be empty
+and the <em class="parameter"><code>translator_credits</code></em> should be marked as a translatable string (so
+that only the translator for the currently active locale is displayed).</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>name</code></em> :</span></td><td> The name of the application.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>version</code></em> :</span></td><td> The version string of the application.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>copyright</code></em> :</span></td><td> The application's copyright statement.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>comments</code></em> :</span></td><td> A short miscellaneous string.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>authors</code></em> :</span></td><td> An <code class="literal">NULL</code> terminated array of the application authors.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>documenters</code></em> :</span></td><td> An array of the application documenters.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>translator_credits</code></em> :</span></td><td> The translator for the current locale.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>logo_pixbuf</code></em> :</span></td><td> The application's logo.
+</td></tr><tr><td><span class="term"><span class="emphasis"><em>Returns</em></span> :</span></td><td> A new "About" dialog.
+</td></tr></tbody></table></div></div><hr><div class="refsect2" lang="en"><a name="id2622849"></a><h3><a name="gnome-about-construct"></a>gnome_about_construct ()</h3><a class="indexterm" name="id2622860"></a><pre class="programlisting">void        gnome_about_construct           (<a href="GnomeAbout.html" title="GnomeAbout">GnomeAbout</a> *about,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *name,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *version,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *copyright,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *comments,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> **authors,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> **documenters,
+                                             const <a
+href="../glib/glib-Basic-Types.html#gchar"
+>gchar</a> *translator_credits,
+                                             <a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+>GdkPixbuf</a> *logo_pixbuf);</pre><div class="warning" style="margin-left: 0.5in; margin-right: 0.5in;"><h3 class="title">Warning</h3><p><code class="literal">gnome_about_construct</code> is deprecated and should not be used in newly-written code.</p></div><p>
+Similar to <a href="GnomeAbout.html#gnome-about-new"><code class="function">gnome_about_new()</code></a> except that the pre-existing <em class="parameter"><code>about</code></em> widget is
+used. Note that in this version of the function, <em class="parameter"><code>authors</code></em> is not checked to
+be non-<code class="literal">NULL</code>, so callers must be careful, since bad things will happen if
+this condition is not met.</p><p>
+
+</p><div class="variablelist"><table border="0"><col align="left" valign="top"><tbody><tr><td><span class="term"><em class="parameter"><code>about</code></em> :</span></td><td> An existing <a href="GnomeAbout.html" title="GnomeAbout"><span class="type">GnomeAbout</span></a> instance.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>name</code></em> :</span></td><td> The name of the application.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>version</code></em> :</span></td><td> The version string of the application.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>copyright</code></em> :</span></td><td> The application's copyright statement.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>comments</code></em> :</span></td><td> A short miscellaneous string.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>authors</code></em> :</span></td><td> An <code class="literal">NULL</code> terminated array of the application authors.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>documenters</code></em> :</span></td><td> An array of the application documenters.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>translator_credits</code></em> :</span></td><td> The translator for the current locale.
+</td></tr><tr><td><span class="term"><em class="parameter"><code>logo_pixbuf</code></em> :</span></td><td> The application's logo.
+</td></tr></tbody></table></div></div></div><div class="refsect1" lang="en"><a name="id2623147"></a><h2>Properties</h2><div class="refsect2" lang="en"><a name="id2623152"></a><h3><a name="GnomeAbout--authors"></a>The "<code class="literal">authors</code>" property</h3><pre class="programlisting">  "authors"              <a
+href="../gobject/gobject-Value-arrays.html#GValueArray"
+>GValueArray</a>           : Write</pre><p>List of authors of the programs.</p></div><hr><div class="refsect2" lang="en"><a name="id2623185"></a><h3><a name="GnomeAbout--comments"></a>The "<code class="literal">comments</code>" property</h3><pre class="programlisting">  "comments"             <a
+href="../gobject/gobject-Standard-Parameter-and-Value-Types.html#gchararray"
+>gchararray</a>            : Read / Write</pre><p>Comments about the program.</p><p>Default value: NULL</p></div><hr><div class="refsect2" lang="en"><a name="id2623221"></a><h3><a name="GnomeAbout--copyright"></a>The "<code class="literal">copyright</code>" property</h3><pre class="programlisting">  "copyright"            <a
+href="../gobject/gobject-Standard-Parameter-and-Value-Types.html#gchararray"
+>gchararray</a>            : Read / Write</pre><p>Copyright information for the program.</p><p>Default value: NULL</p></div><hr><div class="refsect2" lang="en"><a name="id2623258"></a><h3><a name="GnomeAbout--documenters"></a>The "<code class="literal">documenters</code>" property</h3><pre class="programlisting">  "documenters"          <a
+href="../gobject/gobject-Value-arrays.html#GValueArray"
+>GValueArray</a>           : Write</pre><p>List of people documenting the program.</p></div><hr><div class="refsect2" lang="en"><a name="id2623292"></a><h3><a name="GnomeAbout--logo"></a>The "<code class="literal">logo</code>" property</h3><pre class="programlisting">  "logo"                 <a
+href="../gdk-pixbuf/gdk-pixbuf-gdk-pixbuf.html#GdkPixbuf"
+>GdkPixbuf</a>             : Write</pre><p>A logo for the about box.</p></div><hr><div class="refsect2" lang="en"><a name="id2623325"></a><h3><a name="GnomeAbout--name"></a>The "<code class="literal">name</code>" property</h3><pre class="programlisting">  "name"                 <a
+href="../gobject/gobject-Standard-Parameter-and-Value-Types.html#gchararray"
+>gchararray</a>            : Read / Write</pre><p>The name of the program.</p><p>Default value: NULL</p></div><hr><div class="refsect2" lang="en"><a name="id2623362"></a><h3><a name="GnomeAbout--translator-credits"></a>The "<code class="literal">translator-credits</code>" property</h3><pre class="programlisting">  "translator-credits"   <a
+href="../gobject/gobject-Standard-Parameter-and-Value-Types.html#gchararray"
+>gchararray</a>            : Read / Write</pre><p>Credits to the translators. This string should be marked as translatable.</p><p>Default value: NULL</p></div><hr><div class="refsect2" lang="en"><a name="id2623401"></a><h3><a name="GnomeAbout--version"></a>The "<code class="literal">version</code>" property</h3><pre class="programlisting">  "version"              <a
+href="../gobject/gobject-Standard-Parameter-and-Value-Types.html#gchararray"
+>gchararray</a>            : Read / Write</pre><p>The version of the program.</p><p>Default value: NULL</p></div></div></div><table class="navigation" width="100%" summary="Navigation footer" cellpadding="2" cellspacing="0"><tr valign="middle"><td align="left"><a accesskey="p" href="libgnomeui-gnome-window.html"><b>&lt;&lt; gnome-window</b></a></td><td align="right"><a accesskey="n" href="libgnomeui-gnome-popup-menu.html"><b>gnome-popup-menu &gt;&gt;</b></a></td></tr></table></body></html>

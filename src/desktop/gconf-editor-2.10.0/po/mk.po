@@ -1,0 +1,464 @@
+# translation of gconf-editor.HEAD.mk.po to
+# translation of gconf-editor.HEAD.mk.po to Macedonian
+# translation of mk.po to Macedonian
+# translation of gconf-editor.HEAD.po to Macedonian
+# This file is distributed under the same license as the PACKAGE package.
+# Copyright (C) 2005 THE PACKAGE'S COPYRIGHT HOLDER.
+# Igor Petreski <dierektor@pcinfo.com.mk>, 2002.
+# Ivan Stojmirov <stojmir@linux.net.mk>, 2003.
+# Darko Nikolovski <darkon@macedonia.homelinux.org>, 2003.
+# Ivan Stevkovski <ivan_tph@hotmail.com>, 2003.
+# Arangel Angov <ufo@linux.net.mk>, 2003, 2004.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: gconf-editor.HEAD.mk\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-01-26 11:55+0100\n"
+"PO-Revision-Date: 2005-01-26 18:10+0100\n"
+"Last-Translator: Arangel Angov <ufo@linux.net.mk>\n"
+"Language-Team: Macedonian <ossm-members@hedona.on.net.mk>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit"
+
+#: data/gconf-editor.desktop.in.in.h:1 src/gconf-editor-window.c:844
+#: src/gconf-editor-window.c:1313
+msgid "Configuration Editor"
+msgstr "Конфигурациски уредувач"
+
+#: data/gconf-editor.desktop.in.in.h:2
+msgid "Directly edit your entire configuration database"
+msgstr "Директно изменување на целосната база на конфигурација"
+
+#: data/gconf-editor.schemas.in.h:1
+msgid "Bookmarks"
+msgstr "Обележувачи"
+
+#: data/gconf-editor.schemas.in.h:2
+msgid "gconf-editor folder bookmarks"
+msgstr "папка со обележувачи на gconf-уредувач "
+
+#: src/gconf-bookmarks-dialog.c:207
+msgid "Edit Bookmarks"
+msgstr "Уреди oбележувачи"
+
+#: src/gconf-editor-window.c:361
+#, c-format
+msgid "Couldn't display help: %s"
+msgstr "Не можам да ја прикажам помошта: %s"
+
+#: src/gconf-editor-window.c:395
+msgid "translator_credits"
+msgstr ""
+"Арангел Ангов\n"
+"ufo@linux.net.mk"
+
+#: src/gconf-editor-window.c:400
+msgid "An editor for the GConf configuration system."
+msgstr "Уредувач за Gconf конфигурациски систем."
+
+#: src/gconf-editor-window.c:427
+#, c-format
+msgid ""
+"Couldn't unset key. Error was:\n"
+"%s"
+msgstr ""
+"Не можам да ги вратам поставувањата за клучот. Грешката беше:\n"
+"%s"
+
+#: src/gconf-editor-window.c:452
+#, c-format
+msgid ""
+"Could not create key. The error is:\n"
+"%s"
+msgstr ""
+"Не можам да креирам клуч. Грешката беше:\n"
+"%s"
+
+#: src/gconf-editor-window.c:534
+#, c-format
+msgid ""
+"Could not change key value. Error message:\n"
+"%s"
+msgstr ""
+"Не можам да ја изменам вредноста на клучот. Грешка:\n"
+"%s"
+
+#: src/gconf-editor-window.c:566
+msgid ""
+"Currently pairs and schemas can't be edited. This will be changed in a later "
+"version."
+msgstr ""
+"Моменталните парови и шеми не може да се менуваат. Ова ќе биде изменето во "
+"наредната верзија."
+
+#: src/gconf-editor-window.c:670 src/gconf-editor-window.c:705
+#, c-format
+msgid ""
+"Could not sync value. Error was:\n"
+"%s"
+msgstr ""
+"Не можам да ја синхронизирам вредноста. Грешката беше:\n"
+"%s"
+
+#: src/gconf-editor-window.c:711
+msgid "_File"
+msgstr "Датотека"
+
+#: src/gconf-editor-window.c:712
+msgid "_Edit"
+msgstr "Ур_еди"
+
+#: src/gconf-editor-window.c:713
+msgid "_Search"
+msgstr "Барај"
+
+#: src/gconf-editor-window.c:714
+msgid "_Bookmarks"
+msgstr "О_бележувачи"
+
+#: src/gconf-editor-window.c:715
+msgid "_Help"
+msgstr "Помош"
+
+#: src/gconf-editor-window.c:717
+msgid "New _Settings Window"
+msgstr "Нов прозорец за поставувања"
+
+#: src/gconf-editor-window.c:718
+msgid "Open a new Configuration Editor window editing current settings"
+msgstr ""
+"Отвори нов прозорец за конфигурицискиот уредувач во кој што ќе се уредуваат "
+"тековните поставувања"
+
+#: src/gconf-editor-window.c:720
+msgid "New _Defaults Window"
+msgstr "Нов прозорец со стандардни поставувања"
+
+#: src/gconf-editor-window.c:721
+msgid "Open a new Configuration Editor window editing system default settings"
+msgstr ""
+"Отвори нов прозорец за конфигурацискиот уредувачот кој што ќе ги уредува "
+"стандардните системски поставувања"
+
+#: src/gconf-editor-window.c:723
+msgid "New _Mandatory Window"
+msgstr "Нов повер_лив прозорец"
+
+#: src/gconf-editor-window.c:724
+msgid ""
+"Open a new Configuration Editor window editing system mandatory settings"
+msgstr ""
+"Отвори нов прозорец за конфигурацискиот уредувач кој што ќе ги уредува "
+"поверливите системски поставувања"
+
+#: src/gconf-editor-window.c:726
+msgid "_Close Window"
+msgstr "Затвори прозорец"
+
+#: src/gconf-editor-window.c:726
+msgid "Close this window"
+msgstr "Затвори го прозорецот"
+
+#: src/gconf-editor-window.c:728
+msgid "_Quit"
+msgstr "Излез"
+
+#: src/gconf-editor-window.c:728
+msgid "Quit the Configuration Editor"
+msgstr "Излези од конфигурацискиот уредувач"
+
+#: src/gconf-editor-window.c:731
+msgid "_Copy Key Name"
+msgstr "Копирај име на клуч"
+
+#: src/gconf-editor-window.c:731
+msgid "Copy the name of the selected key"
+msgstr "Копирај го името на избраниот клуч"
+
+#: src/gconf-editor-window.c:733
+msgid "_Find..."
+msgstr "Пронајди..."
+
+#: src/gconf-editor-window.c:733
+msgid "Find patterns in keys and values"
+msgstr "Пронајди шеми во клучевите и вредностите"
+
+#: src/gconf-editor-window.c:735
+msgid "_List Recent Keys"
+msgstr "_Листај ги скорешните клучеви"
+
+#: src/gconf-editor-window.c:735
+msgid "Show recently modified keys"
+msgstr "Прокажи ги последно променетите клучеви"
+
+#: src/gconf-editor-window.c:738
+msgid "_Add Bookmark"
+msgstr "Дод_ади обележувач"
+
+#: src/gconf-editor-window.c:738
+msgid "Add a bookmark to the selected directory"
+msgstr "Додади обележувач во избраниот директориум"
+
+#: src/gconf-editor-window.c:740
+msgid "_Edit Bookmarks"
+msgstr "Ур_еди ги обележувачите"
+
+#: src/gconf-editor-window.c:740
+msgid "Edit the bookmarks"
+msgstr "Уреди ги обележувачите"
+
+#: src/gconf-editor-window.c:743
+msgid "_Contents"
+msgstr "_Содржини"
+
+#: src/gconf-editor-window.c:743
+msgid "Open the help contents for the Configuration Editor"
+msgstr "Отвори ги содржините со помош за конфигурацискиот уредувачот"
+
+#: src/gconf-editor-window.c:745
+msgid "_About"
+msgstr "З_а"
+
+#: src/gconf-editor-window.c:745
+msgid "Show the about dialog for the Configuration Editor"
+msgstr "Покажи го дијалогот „За“ во конфигурацискиот уредувачот"
+
+#: src/gconf-editor-window.c:748
+msgid "_New Key..."
+msgstr "_Нов клуч..."
+
+#: src/gconf-editor-window.c:748
+msgid "Create a new key"
+msgstr "Креирај нов клуч"
+
+#: src/gconf-editor-window.c:750
+msgid "_Edit Key..."
+msgstr "Ур_еди клуч..."
+
+#: src/gconf-editor-window.c:750
+msgid "Edit the selected key"
+msgstr "Уреди го избраниот клуч"
+
+#: src/gconf-editor-window.c:752
+msgid "_Unset Key..."
+msgstr "_Врати поставувања за клуч..."
+
+#: src/gconf-editor-window.c:752
+msgid "Unset the selected key"
+msgstr "Врати ги поставувањата за избраниот клуч"
+
+#: src/gconf-editor-window.c:754
+msgid "Set as _Default"
+msgstr "Постави како стандардно"
+
+#: src/gconf-editor-window.c:754
+msgid "Set the selected key to be the default"
+msgstr "Постави ги избраните копчиња како стандардни"
+
+#: src/gconf-editor-window.c:756
+msgid "Set as _Mandatory"
+msgstr "Постави како _поверлив"
+
+#: src/gconf-editor-window.c:756
+msgid "Set the selected key to the mandatory"
+msgstr "Постави го избраното копче како полномошно"
+
+#: src/gconf-editor-window.c:838
+msgid "Configuration Editor (Default Settings)"
+msgstr "Конфигурациски уредувач (Стандардни поставувања)"
+
+#: src/gconf-editor-window.c:841
+msgid "Configuration Editor (Mandatory Settings)"
+msgstr "Конфигурациски уредувач (Поверливи поставувања)"
+
+#: src/gconf-editor-window.c:1048 src/gconf-editor-window.c:1049
+#: src/gconf-editor-window.c:1050 src/gconf-editor-window.c:1051
+#: src/gconf-editor-window.c:1080 src/gconf-editor-window.c:1088
+#: src/gconf-editor-window.c:1097 src/gconf-editor-window.c:1632
+#: src/gconf-editor-window.c:1644 src/gconf-editor-window.c:1656
+#: src/gconf-editor-window.c:1671
+msgid "(None)"
+msgstr "(Ништо)"
+
+#: src/gconf-editor-window.c:1263 src/gconf-editor-window.c:1278
+#, c-format
+msgid ""
+"Cannot create GConf engine. Error was:\n"
+"%s"
+msgstr ""
+"Не можам да создадам gconf машина. Грешката беше:\n"
+"%s"
+
+#: src/gconf-editor-window.c:1307
+msgid "Configuration Editor (Defaults settings)"
+msgstr "Конфигурациски уредувач (Стандардни поставувања)"
+
+#: src/gconf-editor-window.c:1310
+msgid "Configuration Editor (Mandatory settings)"
+msgstr "Конфигурациски уредувач (Поверливи поставувања)"
+
+#: src/gconf-editor-window.c:1375
+msgid "Type"
+msgstr "Тип:"
+
+#: src/gconf-editor-window.c:1376
+msgid "The Configuration Editor window type."
+msgstr "Тип на прозорец за конфигурацискиот уредувач."
+
+#: src/gconf-editor-window.c:1529
+msgid "Name"
+msgstr "Име"
+
+#: src/gconf-editor-window.c:1552
+msgid "Value"
+msgstr "Вредност"
+
+#: src/gconf-editor-window.c:1579
+msgid "Key Documentation"
+msgstr "Клучна документација"
+
+#: src/gconf-editor-window.c:1608 src/gconf-key-editor.c:627
+msgid "This key is not writable"
+msgstr "Не можам да запишам на овој клуч"
+
+#: src/gconf-editor-window.c:1621
+msgid "This key has no schema"
+msgstr "Клучот нема шема"
+
+#: src/gconf-editor-window.c:1626
+msgid "Key name:"
+msgstr "Име на клуч:"
+
+#: src/gconf-editor-window.c:1639
+msgid "Key owner:"
+msgstr "Сопственик на клуч:"
+
+#: src/gconf-editor-window.c:1651
+msgid "Short description:"
+msgstr "Краток опис:"
+
+#: src/gconf-editor-window.c:1664
+msgid "Long description:"
+msgstr "Долг опис:"
+
+#: src/gconf-key-editor.c:106
+msgid "T_rue"
+msgstr "Точно"
+
+#: src/gconf-key-editor.c:109 src/gconf-key-editor.c:267
+#: src/gconf-key-editor.c:372 src/gconf-key-editor.c:658
+msgid "_False"
+msgstr "Неточно"
+
+#: src/gconf-key-editor.c:145 src/gconf-key-editor.c:177
+msgid "Integer"
+msgstr "Цел број"
+
+#: src/gconf-key-editor.c:147 src/gconf-key-editor.c:179
+msgid "Boolean"
+msgstr "Булово"
+
+#: src/gconf-key-editor.c:149 src/gconf-key-editor.c:181
+msgid "String"
+msgstr "Стринг"
+
+#: src/gconf-key-editor.c:151
+msgid "Float"
+msgstr "Лебдење"
+
+#: src/gconf-key-editor.c:153
+msgid "List"
+msgstr "Листa"
+
+#: src/gconf-key-editor.c:242
+msgid "Add New List Entry"
+msgstr "Додади нов запис во листата"
+
+#: src/gconf-key-editor.c:258
+msgid "_New list value:"
+msgstr "_Нов вредност во листата:"
+
+#: src/gconf-key-editor.c:344
+msgid "Edit List Entry"
+msgstr "Уреди го записот во листата"
+
+#: src/gconf-key-editor.c:360
+msgid "_Edit list value:"
+msgstr "_Уреди го елементот во листата:"
+
+#: src/gconf-key-editor.c:581
+msgid "Path:"
+msgstr "Патека:"
+
+#: src/gconf-key-editor.c:592
+msgid "_Name:"
+msgstr "_Име:"
+
+#: src/gconf-key-editor.c:604
+msgid "_Type:"
+msgstr "_Тип:"
+
+#: src/gconf-key-editor.c:639 src/gconf-key-editor.c:657
+#: src/gconf-key-editor.c:676 src/gconf-key-editor.c:693
+msgid "_Value:"
+msgstr "_Вредност:"
+
+#: src/gconf-key-editor.c:716
+msgid "List _type:"
+msgstr "Тип на _листа:"
+
+#: src/gconf-key-editor.c:724
+msgid "_Values:"
+msgstr "_Вредности:"
+
+#: src/gconf-key-editor.c:826
+msgid "New Key"
+msgstr "Нов клуч"
+
+#: src/gconf-key-editor.c:830
+msgid "Edit Key"
+msgstr "Уреди клуч"
+
+#: src/gconf-search-dialog.c:61
+msgid "Pattern not found"
+msgstr "Шемата не е најдена"
+
+#: src/gconf-search-dialog.c:143
+msgid "Find"
+msgstr "Пронајди"
+
+#: src/gconf-search-dialog.c:145
+msgid "_Search for: "
+msgstr "_Барај: "
+
+#: src/gconf-search-dialog.c:166
+msgid "Search also in key _names"
+msgstr "Барај и во имињата на _клучевите"
+
+#: src/gconf-search-dialog.c:169
+msgid "Search also in key _values"
+msgstr "Барај и во вредностите на _клучевите"
+
+#: src/gedit-output-window.c:350
+msgid "Close the output window"
+msgstr "Затвори го прозорецот"
+
+#: src/gedit-output-window.c:388
+msgid "Copy selected lines"
+msgstr "Копирај ги избраните линии"
+
+#: src/gedit-output-window.c:408
+msgid "Clear the output window"
+msgstr "Затвори го прозорецот"
+
+#: src/gedit-output-window.c:448
+msgid "Output Lines"
+msgstr "Линии за приказ"
+
+#: src/main.c:40
+#, c-format
+msgid "Invalid key \"%s\": %s"
+msgstr "Невалидно копче \"%s\": %s"
+

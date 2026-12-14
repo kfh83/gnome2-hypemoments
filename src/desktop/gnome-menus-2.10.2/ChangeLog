@@ -1,0 +1,621 @@
+2005-06-28  Mark McLoughlin  <mark@skynet.ie>
+
+	* configure.in: Version 2.10.2.
+
+2005-06-11  Christian Rose  <menthos@menthos.com>
+
+	* configure.in: Added "he" to ALL_LINGUAS.
+
+2005-06-08  Mark McLoughlin  <mark@skynet.ie>
+
+	Patch from Brian Cameron <brian.cameron@sun.com> in
+	bug #304129
+
+	* libmenu/libgnome-menu-uninstalled.pc.in: add pkg-config
+	file to support building against an uninstalled 
+	libgnome-menu.
+	
+	* configure.in: create libgnome-menu-uninstalled.pc
+	
+	* libmenu/Makefile.am: add uninstalled.pc to EXTRA_DIST
+
+2005-06-05  Ignacio Casal Quinteiro  <nacho.resa@gmail.com>
+
+	* configure.in: Added 'gl' to ALL_LINGUAS.
+
+2005-04-15  Mark McLoughlin  <mark@skynet.ie>
+
+	Fix for bug #300589 - if you've a .desktop file in
+	the user's app dir and another in the system app dir,
+	and they have a different set of categories, we'll
+	match against both .desktop files when processing
+	<Category>
+
+	* libmenu/menu-tree.c:
+	(get_by_category_foreach), (get_by_category): iterate
+	over a DesktopEntrySet looking for entries which have
+	a given category.
+	(process_include_rules): take a DesktopEntrySet which
+	contains the pool of desktop file IDs available, rather
+	than an EntryDirectoryList.
+	(process_layout): generate a pool of desktop file IDs
+	for matching against.
+	
+	* libmenu/entry-directories.[ch]:
+	(entry_directory_list_get_by_category),
+	(entry_directory_list_invert_set): remove, they're unused
+	now.
+
+2005-04-14  Mark McLoughlin  <mark@skynet.ie>
+
+	Fix for bug #300499. Random foo showing up in the panel's
+	Desktop menu.
+
+	* layout/settings.menu: remove all <LegacyDir>s
+
+2005-04-07  Mark McLoughlin  <mark@skynet.ie>
+
+	Probably doesn't cause any problems in practice, just
+	a correctness fix.
+
+	* libmenu/menu-tree.c: (menu_tree_entry_unref): don't
+	unref the parent because we don't hold a ref on it
+	anymore.
+
+2005-04-05  Mark McLoughlin  <mark@skynet.ie>
+
+	Fix memory leaks on reload - bug #172472. Basically,
+	because of a cyclic reference we were leaking the entire
+	tree every time we reloaded.
+
+	* libmenu/menu-tree.c:
+	(menu_tree_directory_unref_and_unset_parent),
+	(menu_tree_entry_unref_and_unset_parent): helper functions.
+	(menu_tree_directory_unref): unset the parent reference
+	on entries and subdirs before unreffing them.
+	(menu_tree_entry_new): don't take a ref on the parent.
+	(process_layout), (process_only_unallocated): unset the
+	parent reference when deleting entries and subdirs.
+
+	* libmenu/desktop-entries.c: (desktop_entry_reload): add debug.
+
+	* libmenu/entry-directories.c: (cached_dir_update_entry): don't
+	unref the entry if reloading fails - desktop_entry_reload ()
+	does that.
+
+2005-04-01  Adi Attar  <aattar@cvs.gnome.org>
+
+	* configure.in: Added "xh" to ALL_LINGUAS.
+
+2005-03-31  Steve Murphy  <murf@e-tools.com>
+
+        * configure.in: Added "rw" to ALL_LINGUAS.
+
+2005-03-24  Mark McLoughlin  <mark@skynet.ie>
+
+	Fix issue where you could end up with more than one
+	menu with the same name - bug #171366
+
+	* libmenu/menu-tree.c: (menu_tree_strip_duplicate_children):
+	When deleting an item from the list, make sure our prev pointer
+	doesn't point to the deleted one so that we catch any further
+	duplicates.
+
+2005-03-23  Mark McLoughlin  <mark@skynet.ie>
+
+	* configure.in: post-release bump to 2.10.2.
+
+==================== 2.10.1 ====================
+
+2005-03-23  Mark McLoughlin  <mark@skynet.ie>
+
+	* configure.in: Version 2.10.1.
+	
+2005-03-22  Mark McLoughlin  <mark@skynet.ie>
+
+	Implement support for new "type" argument to <MergeFile>
+	
+	* libmenu/menu-layout.[ch]:
+	(menu_layout_node_root_get_basedir): add basedir accessor.
+	(menu_layout_node_merge_file_get_type),
+	(menu_layout_node_merge_file_set_type): add type accessors.
+	(start_menu_child_element): read the attribute.
+	
+	* libmenu/menu-tree.c:
+	(load_merge_file): return a boolean indicating whether the
+	file was successfully loaded.
+	(load_merge_file_with_config_dir): load a merge file from a
+	config dir.
+	(compare_basedir_to_config_dir): check to see if a basedir
+	matches a given config dir.
+	(load_parent_merge_file): try to find the parent of the
+	current menu file and load it if found.
+	(resolve_merge_file): load the parent menu file if requested.
+	
+	* libmenu/menu-util.c: (append_to_string): output the "type"
+	attribute on <MergeFile>
+
+2005-03-16  Mark McLoughlin  <mark@skynet.ie>
+
+	Fix problem where if you installed an app which created
+	$XDG_DATA_DIRS/menus/applications-merged for the first
+	time and dumped its .menu file there, we wouldn't notice
+	and re-load the menu.
+
+	* libmenu/menu-tree.c:
+	(handle_menu_file_changed): always re-canonicalize so
+	that monitors get removed and re-added.
+	(handle_menu_file_directory_changed): callback for
+	<MergeDir> monitors.
+	(menu_tree_add_menu_file_monitor): handle adding <MergeDir>
+	monitors.
+	(load_merge_file): add a monitor if the <MergeFile> doesn't
+	exist.
+	(load_merge_dir): always monitor the <MergeDir>
+
+2005-03-09  Mark McLoughlin  <mark@skynet.ie>
+
+	* libmenu/menu-tree.c:
+	(add_app_dir), (resolve_default_app_dirs),
+	(add_directory_dir), (resolve_default_directory_dirs),
+	(add_legacy_dir),(resolve_kde_legacy_dirs): Better fix
+	for bug #164309 - get the dirs in the right order.
+	(resolve_default_merge_dirs): add the <MergeDir>s in
+	reverse order.
+
+2005-03-08  Mark McLoughlin  <mark@skynet.ie>
+
+	Fix for bug #164309 - .directory files in
+	~/.local/share/desktop-directories not overriding the
+	system versions.
+
+	* libmenu/menu-tree.c:
+	(resolve_default_app_dirs), (resolve_default_directory_dirs),
+	(resolve_kde_legacy_dirs): append the user dir after the
+	system dirs since it has higher priority.
+
+2005-03-08  Mark McLoughlin  <mark@skynet.ie>
+
+	Fix for bug #169031 - .directory files in subdirs of
+	<LegacyDir> not getting pulled in.
+
+	* libmenu/menu-tree.c:
+	(add_menu_for_legacy_dir): put the relative path
+	from the <LegacyDir> into the generated <Directory>
+	rather than just ".directory"
+
+2005-03-08  Mark McLoughlin  <mark@skynet.ie>
+
+	Fix bug #168336 - weirdness with .desktop files which
+	use [KDE Desktop Entry] as the main group.
+
+	* libmenu/desktop-entries.c: (get_flags_from_key_file),
+	(get_categories_from_key_file): use the actual desktop
+	entry group name.
+
+2005-03-08  Mark McLoughlin  <mark@skynet.ie>
+
+	Should fix bug #167934 even though the reporter
+	says it doesn't :-)
+
+	Well, this at least fixes a problem with <LegacyDir>
+	if the toplevel directory doesn't contain any entries.
+
+	* libmenu/menu-tree.c: (add_menu_for_legacy_dir):
+	Add a <Menu> for the <LegacyDir> if it has any subdirs.
+
+2005-03-08  Mark McLoughlin  <mark@skynet.ie>
+
+	Fix for bug #168445 - menu items in LegacyDirs don't
+	get marked as allocated.
+
+	* libmenu/menu-tree.c:
+	(mark_allocated_foreach): kill.
+	(process_layout), (process_only_unallocated),
+	(menu_tree_build_from_layout): store the list of allocated
+	entires in a DesktopEntrySet so we can look up an entry
+	using its file ID rather than with a straight pointer
+	comparison. Entries in LegacyDirs are copies of the original
+	enties, so the pointer comparison doesn't work.
+
+2005-03-08  Mark McLoughlin  <mark@skynet.ie>
+
+	Fix for bug #168444 - LegacyDirs with a prefix don't work.
+
+	* libmenu/entry-directories.c: (entry_directory_get_desktop):
+	Remove the hyphen from the desktop file ID as well as
+	the prefix when looking up the desktop file.
+
+2005-03-07  Mark McLoughlin  <mark@skynet.ie>
+
+	* configure.in: post-release bump to 2.10.1.
+
+==================== 2.10.0 ====================
+
+2005-03-07  Mark McLoughlin  <mark@skynet.ie>
+
+	* configure.in: Version 2.10.0.
+
+2005-03-04  Mark McLoughlin  <mark@skynet.ie>
+
+	Fix from Jeremy Katz <katzj@redhat.com> for bug #169200
+
+	* libmenu/desktop-entries.c (get_categories_from_key_file):
+	sizeof(int) != sizeof(gsize).
+
+2005-03-06  Dafydd Harries  <daf@muse.19inch.net>
+
+	* configure.in: Added "cy" to ALL_LINGUAS.
+
+2005-03-02  Abel Cheung  <maddog@linuxhall.org>
+
+	* configure.in: Added "ca" "fi" "mk" "nn" "tr" "vi" "zh_TW" to ALL_LINGUAS.
+
+2005-03-02  Roozbeh Pournader  <roozbeh@farsiweb.info>
+
+	* configure.in: Added "fa" (Persian) to ALL_LINGUAS.
+
+2005-03-01  Mark McLoughlin  <mark@skynet.ie>
+
+	* configure.in: post-release bump to 2.10.0
+
+==================== 2.9.92 ====================
+
+2005-03-01  Mark McLoughlin  <mark@skynet.ie>
+
+	* configure.in: Version 2.9.92.
+
+2005-03-01  Dan Damian  <dand@gnome.ro>
+
+	* configure.in: Added ro (Romanian) to ALL_LINGUAS.
+
+2005-02-27  Alessio Frusciante  <algol@firenze.linux.it>
+
+	* configure.in: Added "it" (Italian) to ALL_LINGUAS.
+
+2005-02-27  Ahmad Riza H Nst  <ari@160c.afraid.org>
+
+	* id.po: Added id (Indonesian) in ALL_LINGUAS line.
+
+2005-02-24  Ankit Patel <ankit644@yahoo.com>
+
+	* configure.in: Added gu "Gujarati" in ALL_LINGUAS.
+
+2005-02-22  Arafat Medini  <kinryu@silverpen.de>
+
+	* configure.in: Added Arabic locale to ALL_LINGUAS.
+	
+2005-02-18  Mark McLoughlin  <mark@skynet.ie>
+
+	* libmenu/entry-directories.c:
+	(cached_dir_invoke_monitors): split out from
+	handle_cached_dir_changed() and invoke monitors on
+	ancestors too. Fixes bug #167759.
+	(handle_cached_dir_changed): upd.
+
+	* util/test-menu-spec.c: add a --monitor option
+	to test monitoring.
+
+2005-02-18  Mark McLoughlin  <mark@skynet.ie>
+
+	Fix bug with the <Not> directive - bug #167758.
+	Thanks to Chris Lahey for the test case.
+
+	* libmenu/entry-directories.c: (get_inverse_func): lookup
+	the entry using its file id rather than relative path.
+	
+	* libmenu/menu-tree.c:
+	(process_include_rules), (process_layout): add some more
+	debugging.
+
+2005-02-18  Mark McLoughlin  <mark@skynet.ie>
+
+	Make us pass most of the spec tests again.
+
+	* util/test-menu-spec.c:
+	(append_directory_path), (make_path): add a variant
+	of menu_tree_directory_make_path() - difference is
+	we use the directory name from the directory entry
+	if available. We don't want to do that in
+	menu_tree_directory_make_path() because that would
+	make the path locale dependant.
+	(print_directory): use it here.
+
+2005-02-14  Pawan Chitrakar  <pawan@nplinux.org>
+
+	* configure.in: Added ne "Nepali" in ALL_LINGUAS
+
+2005-02-13  Artur Flinta <aflinta@cvs.gnome.org>
+
+	* configure.in: Added "pl" to ALL_LINGUAS.
+
+2005-02-13  David Lodge <dave@cirt.net>
+
+	* configure.in: Added "en_GB" to ALL_LINGUAS.
+
+2005-02-12  Changwoo Ryu  <cwryu@debian.org>
+
+	* configure.in: Added "ko" to ALL_LINGUAS.
+
+2004-01-25  Vincent Untz  <vincent@vuntz.net>
+
+	* configure.in: post-release bump to 2.9.91.
+
+==================== 2.9.90 ====================
+
+2004-01-25  Vincent Untz  <vincent@vuntz.net>
+
+	* README, NEWS, configure.in: version 2.9.90
+
+2005-01-15  Kjartan Maraas  <kmaraas@gnome.org>
+
+	* configure.in: Adding ´noª as well.
+
+2004-01-14  Vincent Untz  <vincent@vuntz.net>
+
+	* layout/applications.menu: do not include the Core category in the
+	Other menu. We wanted .desktop files from the Core category to be
+	hidden.
+	Fix bug #164000
+
+2005-01-12  Maxim Dziumanenko <mvd@mylinux.com.ua>
+
+	* configure.in: Added "uk" (Ukrainian) to ALL_LINGUAS.
+
+2005-01-11  Mark McLoughlin  <mark@skynet.ie>
+
+	* configure.in: post-release bump to 2.9.5.
+
+==================== 2.9.4.1 ====================
+
+2005-01-11  Mark McLoughlin  <mark@skynet.ie>
+
+	* configure.in: Version 2.9.4.1.
+
+2005-01-11  Mark McLoughlin  <mark@skynet.ie>
+
+	* libmenu/desktop-entries.c: (desktop_entry_load):
+	require that .desktop files contain an Exec key.
+	
+2005-01-11  Mark McLoughlin  <mark@skynet.ie>
+
+	Patch from Richard Hult <richard@imendio.com>
+
+	* libmenu/desktop-entries.c: (desktop_entry_load),
+	(desktop_entry_reload), (desktop_entry_copy),
+	(desktop_entry_unref), (desktop_entry_get_icon),
+	(desktop_entry_get_exec):
+	* libmenu/desktop-entries.h:
+	* libmenu/menu-tree.c: (menu_tree_entry_get_exec):
+	* libmenu/menu-tree.h: Parse Exec field and add an accessor for
+	it.
+
+2005-01-10  Mark McLoughlin  <mark@skynet.ie>
+
+	* configure.in: post-release bump to 2.9.5.
+
+==================== 2.9.4 ====================
+
+2005-01-10  Mark McLoughlin  <mark@skynet.ie>
+
+	* configure.in: Version 2.9.4.
+
+2004-01-09  Vincent Untz  <vincent@vuntz.net>
+
+	* desktop-directories/System-Settings.directory.in: new Name
+	* layout/Makefile.am: add settings.menu
+	* layout/applications.menu: do not include Core items, Preferences
+	menu and System Settings menu
+	* layout/settings.menu: new file with Preferences menu and
+	Administration menu
+
+2004-01-07  Christophe Merlet <redfox@redfoxcenter.org>
+
+	* configure.in: Added "fr" (French) to ALL_LINGUAS.
+
+2005-01-07  Mark McLoughlin  <mark@skynet.ie>
+
+	* libmenu/menu-tree.c:
+	(menu_tree_entry_get_parent): ref the return value
+	just like all the other accessors.
+
+2005-01-07  Frederic Crozat <fcrozat@mandrakesoft.com>
+	
+	* libmenu/entry-directories.c: (cached_dir_update_entry),
+	(cached_dir_remove_subdir):
+	Reload menus correctly when they are deleted/updated.
+
+2004-12-27  Satoru SATOH <ss@gnome.gr.jp>
+
+	* configure.in: Added "ja" (Japanese) to ALL_LINGUAS.
+
+2004-12-21  Vincent Untz  <vincent@vuntz.net>
+
+	* configure.in: post-release bump to 2.9.4.
+
+==================== 2.9.3 ====================
+
+2004-12-21  Vincent Untz  <vincent@vuntz.net>
+
+	* NEWS:
+	* README: Version 2.9.3.
+
+2004-12-13  IÒaki LarraÒaga  <dooteo@euskalgnu.org>
+
+	* configure.in: Added "eu" (Basque) to ALL_LINGUAS.
+
+2004-12-11  Theppitak Karoonboonyanan  <thep@linux.thai.net>
+
+	* configure.in: Added "th" (Thai) to ALL_LINGUAS.
+
+2004-12-10  Mark McLoughlin  <mark@skynet.ie>
+
+	* libmenu/menu-tree.c:
+	(process_layout): mark all entries that match an <Include>
+	rule as "allocated", whether or not they later matched
+	an <Exclude>. New behaviour defined in version 0.9 of
+	the spec.
+
+2004-12-10  Alexander Shopov  <ash@contact.bg>
+
+	* configure.in (ALL_LINGUAS): Added "bg" (Bulgarian)
+
+2004-12-09  Duarte Loreto <happyguy_pt@hotmail.com>
+
+	* configure.in: Added Portuguese (pt) to ALL_LINGUAS.
+
+2004-12-09  Martin Willemoes Hansen  <mwh@sysrq.dk>
+
+	* configure.in: Added da (Danish) to ALL_LINGUAS.
+
+2004-12-08  Dmitry G. Mastrukov  <dmitry@taurussoft.org>
+
+	* configure.in: Added Russian to ALL_LINGUAS.
+
+2004-12-07  Marcel Telka  <marcel@telka.sk>
+
+	* configure.in (ALL_LINGUAS): Added sk.
+
+2004-12-07  Christian Rose  <menthos@menthos.com>
+
+	* configure.in: Added "sv" to ALL_LINGUAS.
+
+2004-12-06  Mark McLoughlin  <mark@skynet.ie>
+
+	Leak pointed out by Vincent Untz <vincent@vuntz.net>
+
+	* libmenu/menu-tree.c: (load_merge_file): free freeme.
+
+2004-12-06  Mark McLoughlin  <mark@skynet.ie>
+
+	* libmenu/menu-tree.c:
+	(menu_tree_add_menu_file_monitor): add anal
+	assertion.
+	(menu_tree_force_recanonicalize): remove the
+	menu file monitors whether the we've previously
+	found a menu file or not.
+	(find_path): handle the root path correctly.
+
+2004-12-05  Simos Xenitellis  <user@kl.asia.com>
+
+	* configure.in: Added "el" to ALL_LINGUAS.
+
+2004-12-05  ≈Ωygimantas Beruƒçka  <uid0@akl.lt>
+
+	* configure.in: Added "lt" to ALL_LINGUAS.
+
+2004-12-04  Danilo ≈†egan  <dsegan@gmx.net>
+
+	* configure.in: Added "sr" and "sr@Latn" to ALL_LINGUAS.
+
+2004-12-01  Frederic Crozat  <fcrozat@mandrakesoft.com>
+
+	* libmenu/desktop-entries.c: (desktop_entry_copy):
+	Copy the right string for icon field.
+
+2004-11-30  Mark McLoughlin  <mark@skynet.ie>
+
+	* configure.in: post-release bump to 2.9.3.
+
+==================== 2.9.2 ====================
+
+2004-11-30  Mark McLoughlin  <mark@skynet.ie>
+
+	* configure.in: Version 2.9.2.
+
+2004-11-29  Mark McLoughlin  <mark@skynet.ie>
+
+	* libmenu/entry-directories.c:
+	(cached_dir_update_entry),
+	(cached_dir_remove_subdir): fix another couple of leaks.
+	
+	* COPYING, COPYING.LIB: add the LGPL since autofoo
+	seems determined that COPYING should be the GPL.
+	
+2004-11-29  Mark McLoughlin  <mark@skynet.ie>
+	
+	Patch from Frederic Crozat <fcrozat@mandrakesoft.com>
+
+	* libmenu/desktop-entries.c: (desktop_entry_unref): don't leak
+	the path.
+	
+	* libmenu/entry-directories.c:
+	(cached_dir_clear_entries): iterate over the entries list, not
+	the subdirs list.
+	(cached_dir_remove_entry): don't leak the entry.
+
+2004-11-27  Hasbullah Bin Pit<sebol@my-penguin.org>
+
+        * configure.in: Added 'ms' (Malay) to ALL_LINGUAS.
+
+2004-11-25  Kjartan Maraas  <kmaraas@gnome.org>
+
+	* configure.in: Add ¬´nb¬ª to ALL_LINGUAS.
+
+2004-11-24  Amampreet Singh Alam<amanlinux@netscape.net>
+
+	* configure.in: Added pa to ALL_LINGUAS
+
+2004-11-15  Hendrik Brandt  <hebra@cvs.gnome.org>
+
+	* configure.in: Added de to ALL_LINGUAS.
+
+2004-11-15  Raphael Higino  <raphaelh@cvs.gnome.org>
+
+	* configure.in: Added pt_BR to ALL_LINGUAS.
+
+2004-11-14  Adam Weinberger  <adamw@gnome.org>
+
+	* configure.in: Added en_CA to ALL_LINGUAS.
+
+2004-11-12  Mark McLoughlin  <mark@skynet.ie>
+
+	* libmenu/desktop-entries.c: (get_categories_from_key_file):
+	zero terminate the list of quarks. Most likely the cause
+	of entries randomly appearing in the wrong menus. Bug #157804.
+
+2004-11-11  Mark McLoughlin  <mark@skynet.ie>
+
+	Fixes a bug where we get an infinite loop if
+	$XDG_CONFIG_DIRS is set incorrectly. Bug #157931.
+
+	* libmenu/menu-tree.c:
+	(handle_nonexistent_menu_file_changed): handle events on
+	non-existent files differently.
+	(handle_menu_file_changed): handle deleted events differently
+	from created/changed events.
+	(menu_tree_force_recanonicalize): impl. re-canonicalization
+	better.
+
+2004-11-11  Mark McLoughlin  <mark@skynet.ie>
+
+	* libmenu/menu-tree.c:
+	(resolve_default_app_dirs),
+	(resolve_default_directory_dirs),
+	(resolve_default_merge_dirs),
+	(resolve_kde_legacy_dirs): put the user config/data dirs
+	before the system dirs.
+
+2004-11-11  Mark McLoughlin  <mark@skynet.ie>
+
+	* libmenu/entry-directories.c: (handle_cached_dir_changed):
+	  libmenu/menu-layout.c: (handle_entry_directory_changed):
+	  libmenu/menu-tree.c: (menu_tree_invoke_monitors): safeguard
+	against someone removing monitors from monitor handlers.
+
+2004-11-09  Mark McLoughlin  <mark@skynet.ie>
+
+	* configure.in: oops, we're not gnome-panel.
+
+2004-11-09  Mark McLoughlin  <mark@skynet.ie>
+
+	* autogen.sh: we don't want to use the docs build
+	stuff.
+
+2004-11-09  Mark McLoughlin  <mark@skynet.ie>
+
+	* desktop-directories/Makefile.am: distcheck fix.
+
+2004-11-09  Mark McLoughlin  <mark@skynet.ie>
+
+	* Initial import.

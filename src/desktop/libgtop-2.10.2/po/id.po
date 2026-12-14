@@ -1,0 +1,1266 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: libgtop libgtop-GNOME-2-0-port\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-06-13 11:49+0200\n"
+"PO-Revision-Date: 2003-02-10 18:01+0700\n"
+"Last-Translator: Mohammad DAMT <mdamt@bisnisweb.com>\n"
+"Language-Team: Indonesia <id@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: lib/read.c:65
+#, fuzzy, c-format
+msgid "read %d byte"
+msgid_plural "read %d bytes"
+msgstr[0] "baca %d byte"
+msgstr[1] "baca %d byte"
+
+#: lib/read_data.c:53
+msgid "read data size"
+msgstr "ukuran data saat membaca"
+
+#: lib/read_data.c:72
+#, fuzzy, c-format
+msgid "read %lu byte of data"
+msgid_plural "read %lu bytes of data"
+msgstr[0] "baca %d byte"
+msgstr[1] "baca %d byte"
+
+#: lib/write.c:52
+#, fuzzy, c-format
+msgid "wrote %d byte"
+msgid_plural "wrote %d bytes"
+msgstr[0] "tulis %d byte"
+msgstr[1] "tulis %d byte"
+
+#: src/daemon/gnuserv.c:460
+msgid "Enable debugging"
+msgstr "Aktifkan debuging"
+
+#: src/daemon/gnuserv.c:460
+msgid "DEBUG"
+msgstr "DEBUG"
+
+#: src/daemon/gnuserv.c:462
+msgid "Enable verbose output"
+msgstr "Aktifkan output yang lengkap"
+
+#: src/daemon/gnuserv.c:462
+msgid "VERBOSE"
+msgstr "VERBOSE"
+
+#: src/daemon/gnuserv.c:464
+msgid "Don't fork into background"
+msgstr "Jangan fork ke background"
+
+#: src/daemon/gnuserv.c:464
+msgid "NO-DAEMON"
+msgstr "NO-DAEMON"
+
+#: src/daemon/gnuserv.c:466
+msgid "Invoked from inetd"
+msgstr "Diaktifkan dari inetd"
+
+#: src/daemon/gnuserv.c:466
+msgid "INETD"
+msgstr "INETD"
+
+#: src/daemon/gnuserv.c:500
+#, c-format
+msgid ""
+"Error on option %s: %s.\n"
+"Run '%s --help' to see a full list of available command line options.\n"
+msgstr ""
+"Error pada pilihan %s: %s.\n"
+"Jalankan '%s --help' untuk melihat daftar penuh pilihan perintah yang "
+"tersedia\n"
+
+#: sysdeps/osf1/siglist.c:28 sysdeps/sun4/siglist.c:28
+msgid "Hangup"
+msgstr "Hangup"
+
+#: sysdeps/osf1/siglist.c:29 sysdeps/sun4/siglist.c:29
+msgid "Interrupt"
+msgstr "Interupsi"
+
+#: sysdeps/osf1/siglist.c:30 sysdeps/sun4/siglist.c:30
+msgid "Quit"
+msgstr "Keluar"
+
+#: sysdeps/osf1/siglist.c:31 sysdeps/sun4/siglist.c:31
+msgid "Illegal instruction"
+msgstr "Instruksi ilegal"
+
+#: sysdeps/osf1/siglist.c:32 sysdeps/sun4/siglist.c:32
+msgid "Trace trap"
+msgstr "Jebakan trace"
+
+#: sysdeps/osf1/siglist.c:33 sysdeps/sun4/siglist.c:33
+msgid "Abort"
+msgstr "Batal"
+
+#: sysdeps/osf1/siglist.c:34 sysdeps/sun4/siglist.c:34
+msgid "EMT error"
+msgstr "Error EMT"
+
+#: sysdeps/osf1/siglist.c:35 sysdeps/sun4/siglist.c:35
+msgid "Floating-point exception"
+msgstr "Eksepsi Floating-point"
+
+#: sysdeps/osf1/siglist.c:36 sysdeps/sun4/siglist.c:36
+msgid "Kill"
+msgstr "Matikan"
+
+#: sysdeps/osf1/siglist.c:37 sysdeps/sun4/siglist.c:37
+msgid "Bus error"
+msgstr "Error bus"
+
+#: sysdeps/osf1/siglist.c:38 sysdeps/sun4/siglist.c:38
+msgid "Segmentation violation"
+msgstr "Pelanggaran segmentasi"
+
+#: sysdeps/osf1/siglist.c:39 sysdeps/sun4/siglist.c:39
+msgid "Bad argument to system call"
+msgstr "Parameter ke sistem call salah"
+
+#: sysdeps/osf1/siglist.c:40 sysdeps/sun4/siglist.c:40
+msgid "Broken pipe"
+msgstr "Pipa rusak"
+
+#: sysdeps/osf1/siglist.c:41 sysdeps/sun4/siglist.c:41
+msgid "Alarm clock"
+msgstr "Jam alarm"
+
+#: sysdeps/osf1/siglist.c:42 sysdeps/sun4/siglist.c:42
+msgid "Termination"
+msgstr "Penghentian"
+
+#: sysdeps/osf1/siglist.c:43 sysdeps/sun4/siglist.c:43
+msgid "Urgent condition on socket"
+msgstr "Kondisi gawat pada soket"
+
+#: sysdeps/osf1/siglist.c:44 sysdeps/sun4/siglist.c:44
+msgid "Stop"
+msgstr "Stop"
+
+#: sysdeps/osf1/siglist.c:45 sysdeps/sun4/siglist.c:45
+msgid "Keyboard stop"
+msgstr "Stop keyboard"
+
+#: sysdeps/osf1/siglist.c:46 sysdeps/sun4/siglist.c:46
+msgid "Continue"
+msgstr "Lanjutkan"
+
+#: sysdeps/osf1/siglist.c:47 sysdeps/sun4/siglist.c:47
+msgid "Child status has changed"
+msgstr "Status anak telah berubah"
+
+#: sysdeps/osf1/siglist.c:48 sysdeps/sun4/siglist.c:48
+msgid "Background read from tty"
+msgstr "Baca diam-diam dari tty"
+
+#: sysdeps/osf1/siglist.c:49 sysdeps/sun4/siglist.c:49
+msgid "Background write to tty"
+msgstr "Tulis diam-diam ke tty"
+
+#: sysdeps/osf1/siglist.c:50 sysdeps/sun4/siglist.c:50
+msgid "I/O now possible"
+msgstr "I/O dimungkinkan"
+
+#: sysdeps/osf1/siglist.c:51 sysdeps/sun4/siglist.c:51
+msgid "CPU limit exceeded"
+msgstr "Batasan CPU terlampaui"
+
+#: sysdeps/osf1/siglist.c:52 sysdeps/sun4/siglist.c:52
+msgid "File size limit exceeded"
+msgstr "Batasan ukuran file terlampaui"
+
+#: sysdeps/osf1/siglist.c:53 sysdeps/sun4/siglist.c:53
+msgid "Virtual alarm clock"
+msgstr "Jam alarm virtual"
+
+#: sysdeps/osf1/siglist.c:54 sysdeps/sun4/siglist.c:54
+msgid "Profiling alarm clock"
+msgstr "Melakukan profil jam alarm"
+
+#: sysdeps/osf1/siglist.c:55 sysdeps/sun4/siglist.c:55
+msgid "Window size change"
+msgstr "Ukuran window berubah"
+
+#: sysdeps/osf1/siglist.c:56 sysdeps/sun4/siglist.c:56
+msgid "Information request"
+msgstr "Permintaan informasi"
+
+#: sysdeps/osf1/siglist.c:57 sysdeps/sun4/siglist.c:57
+msgid "User defined signal 1"
+msgstr "Sinyal 1 milik user"
+
+#: sysdeps/osf1/siglist.c:58 sysdeps/sun4/siglist.c:58
+msgid "User defined signal 2"
+msgstr "Sinyal 2 milik user"
+
+#~ msgid "Ticks (%ld per second):"
+#~ msgstr "Tik (%ld per detik):"
+
+#~ msgid "Total"
+#~ msgstr "Total"
+
+#~ msgid "User"
+#~ msgstr "User"
+
+#~ msgid "Nice"
+#~ msgstr "Nilai Nice"
+
+#~ msgid "Sys"
+#~ msgstr "Sys"
+
+#~ msgid "Idle"
+#~ msgstr "Waktu nganggur"
+
+#~ msgid ""
+#~ "CPU          (0x%08lx): %12.0f %12.0f %12.0f %12.0f %12.0f\n"
+#~ "\n"
+#~ msgstr ""
+#~ "CPU          (0x%08lx): %12.0f %12.0f %12.0f %12.0f %12.0f\n"
+#~ "\n"
+
+#~ msgid "CPU %3d      (0x%08lx): %12lu %12lu %12lu %12lu %12lu\n"
+#~ msgstr "CPU %3d      (0x%08lx): %12lu %12lu %12lu %12lu %12lu\n"
+
+#~ msgid "Percent:"
+#~ msgstr "Persen:"
+
+#~ msgid "Total (%)"
+#~ msgstr "Total (%)"
+
+#~ msgid "User (%)"
+#~ msgstr "User (%)"
+
+#~ msgid "Nice (%)"
+#~ msgstr "Nilai Nice (%)"
+
+#~ msgid "Sys (%)"
+#~ msgstr "Sys (%)"
+
+#~ msgid "Idle (%)"
+#~ msgstr "Waktu nganggur (%)"
+
+#~ msgid ""
+#~ "CPU          (0x%08lx): %12.3f %12.3f %12.3f %12.3f %12.3f\n"
+#~ "\n"
+#~ msgstr ""
+#~ "CPU          (0x%08lx): %12.3f %12.3f %12.3f %12.3f %12.3f\n"
+#~ "\n"
+
+#~ msgid "CPU %3d      (0x%08lx): %12.3f %12.3f %12.3f %12.3f %12.3f\n"
+#~ msgstr "CPU %3d      (0x%08lx): %12.3f %12.3f %12.3f %12.3f %12.3f\n"
+
+#~ msgid "Spin:"
+#~ msgstr "Putaran:"
+
+#, fuzzy
+#~ msgid "read data %d byte"
+#~ msgid_plural "read data %d bytes"
+#~ msgstr[0] "baca %d byte data"
+#~ msgstr[1] "baca %d byte data"
+
+#~ msgid "Total CPU Time"
+#~ msgstr "Total waktu CPU"
+
+#~ msgid "CPU Time in User Mode"
+#~ msgstr "Waktu CPU pada modus user"
+
+#~ msgid "CPU Time in User Mode (nice)"
+#~ msgstr "Waktu CPU pada modus user (nilai nice)"
+
+#~ msgid "CPU Time in System Mode"
+#~ msgstr "Waktu CPU pada modus sistem"
+
+#~ msgid "CPU Time in the Idle Task"
+#~ msgstr "Waktu CPU pada Proses yang menganggur"
+
+#~ msgid "Tick Frequency"
+#~ msgstr "Frekuensi Tik"
+
+#~ msgid "SMP Total CPU Time"
+#~ msgstr "Waktu total CPU Multiprosesor"
+
+#~ msgid "SMP CPU Time in User Mode"
+#~ msgstr "Waktu CPU multiprosesor modus user"
+
+#~ msgid "SMP CPU Time in User Mode (nice)"
+#~ msgstr "Waktu CPU multiprosesor modus user (nilai nice)"
+
+#~ msgid "SMP CPU Time in System Mode"
+#~ msgstr "Waktu CPU multiprosesor pada modus sistem"
+
+#~ msgid "SMP CPU Time in the Idle Task"
+#~ msgstr "Waktu CPU multiprosesor pada proses yang mengganggur"
+
+#~ msgid "SMP CPU Flags"
+#~ msgstr "Flag CPU SMP"
+
+#~ msgid "Number of clock ticks since system boot"
+#~ msgstr "Jumlah tik waktu sejak sistem diboot"
+
+#~ msgid "Number of clock ticks the system spent in user mode"
+#~ msgstr "Jumlah tik waktu sistem menjalankan modus user"
+
+#~ msgid "Number of clock ticks the system spent in user mode (nice)"
+#~ msgstr "Jumlah tik waktu sistem menjalankan user mode (nilai nice)"
+
+#~ msgid "Number of clock ticks the system spent in system mode"
+#~ msgstr "Jumlah tik waktu sistem menjalankan mode sistem"
+
+#~ msgid "Number of clock ticks the system spent in the idle task"
+#~ msgstr "Jumlah tik waktu sistem menganggur"
+
+#~ msgid "Tick frequency (default is 100)"
+#~ msgstr "Frekuensi tik (defaultnya bernilai 100)"
+
+#~ msgid "Total blocks"
+#~ msgstr "Blok total"
+
+#~ msgid "Free blocks"
+#~ msgstr "Blok bebas"
+
+#~ msgid "Available blocks"
+#~ msgstr "Blok yang tersedia"
+
+#~ msgid "Total file nodes"
+#~ msgstr "Total node file"
+
+#~ msgid "Free file nodes"
+#~ msgstr "Jumlah node file bebas"
+
+#, fuzzy
+#~ msgid "Block size"
+#~ msgstr "Diblok"
+
+#~ msgid "Free blocks available to the superuser"
+#~ msgstr "Jumlah blok tersedia bagi superuser"
+
+#~ msgid "Free blocks available to non-superusers"
+#~ msgstr "Jumlah blok tersedia bagi user biasa"
+
+#~ msgid "Load Average"
+#~ msgstr "Rata-rata beban"
+
+#~ msgid "Running Tasks"
+#~ msgstr "Proses yang berjalan"
+
+#~ msgid "Number of Tasks"
+#~ msgstr "Jumlah proses"
+
+#~ msgid "Last PID"
+#~ msgstr "PID terakhir"
+
+#~ msgid ""
+#~ "Number of jobs running simultaneously averaged over 1, 5 and 15 minutes"
+#~ msgstr ""
+#~ "Jumlah rata-rata proses yang berjalan simultan dalam 1, 5, dan 15 menit "
+#~ "terakhir"
+
+#~ msgid "Number of tasks currently running"
+#~ msgstr "Jumlah proses yang sedang jalan"
+
+#~ msgid "Total number of tasks"
+#~ msgstr "Total jumlah proses"
+
+#~ msgid "Total Memory"
+#~ msgstr "Memori total"
+
+#~ msgid "Used Memory"
+#~ msgstr "Memori yang digunakan"
+
+#~ msgid "Free Memory"
+#~ msgstr "Memori bebas"
+
+#~ msgid "Shared Memory"
+#~ msgstr "Memori Share"
+
+#~ msgid "Buffers"
+#~ msgstr "Buffer"
+
+#~ msgid "Cached"
+#~ msgstr "Dicache"
+
+#~ msgid "Locked"
+#~ msgstr "Dikunci"
+
+#~ msgid "Total physical memory in kB"
+#~ msgstr "Jumlah memori fisik dalam satuan kB"
+
+#~ msgid "Used memory size in kB"
+#~ msgstr "Jumlah memori terpakai dalam satuan kB"
+
+#~ msgid "Free memory size in kB"
+#~ msgstr "Ukuran memori bebas dalam kB"
+
+#~ msgid "Shared memory size in kB"
+#~ msgstr "Jumlah memori share dalam satuan kB"
+
+#~ msgid "Size of buffers kB"
+#~ msgstr "Ukuran buffer dalam kB"
+
+#~ msgid "Size of cached memory in kB"
+#~ msgstr "Jumlah memori tercache dalam kB"
+
+#~ msgid "Memory used from user processes in kB"
+#~ msgstr "Jumlah memori yang digunakan user dalam satuan kB"
+
+#~ msgid "Memory in locked pages in kB"
+#~ msgstr "Jumlah halaman terkunci dalam kB"
+
+#~ msgid "Number of list elements"
+#~ msgstr "Jumlah elemen daftar"
+
+#~ msgid "Total size of list"
+#~ msgstr "Jumlah ukuran daftar"
+
+#~ msgid "Size of a single list element"
+#~ msgstr "Ukuran elemen"
+
+#~ msgid "Size in kilobytes of message pool"
+#~ msgstr "Ukuran Pool pesan dalam kB"
+
+#~ msgid "Number of entries in message map"
+#~ msgstr "Jumlah pesan dalam peta message"
+
+#~ msgid "Max size of message"
+#~ msgstr "Ukuran terbesar suatu message"
+
+#~ msgid "Default max size of queue"
+#~ msgstr "Default ukuran terbesar suatu antrian"
+
+#~ msgid "Max queues system wide"
+#~ msgstr "Jumlah antrian terbesar di sistem"
+
+#~ msgid "Message segment size"
+#~ msgstr "Ukuran segmen message"
+
+#~ msgid "Number of system message headers"
+#~ msgstr "Jumlah header message sistem"
+
+#~ msgid "Interface Flags"
+#~ msgstr "Tanda Interface"
+
+#~ msgid "MTU"
+#~ msgstr "MTU"
+
+#, fuzzy
+#~ msgid "IPv4 Subnet"
+#~ msgstr "Subnet"
+
+#, fuzzy
+#~ msgid "IPv4 Address"
+#~ msgstr "Alamat"
+
+#~ msgid "Packets In"
+#~ msgstr "Paket Masuk"
+
+#~ msgid "Packets Out"
+#~ msgstr "Paket Keluar"
+
+#~ msgid "Packets Total"
+#~ msgstr "Total Paket"
+
+#~ msgid "Bytes In"
+#~ msgstr "Byte Masuk"
+
+#~ msgid "Bytes Out"
+#~ msgstr "Byte Keluar"
+
+#~ msgid "Bytes Total"
+#~ msgstr "Total Byte"
+
+#~ msgid "Errors In"
+#~ msgstr "Error Masuk"
+
+#~ msgid "Errors Out"
+#~ msgstr "Error Keluar"
+
+#~ msgid "Errors Total"
+#~ msgstr "Total Error"
+
+#~ msgid "Collisions"
+#~ msgstr "Tabrakan"
+
+#, fuzzy
+#~ msgid "IPv6 Address"
+#~ msgstr "Alamat"
+
+#~ msgid "Maximum Transfer Unit"
+#~ msgstr "Satuan Transfer Maksimum (MTU)"
+
+#~ msgid "PPP State"
+#~ msgstr "Kondisi PPP"
+
+#~ msgid "Input bytes"
+#~ msgstr "Byte Input"
+
+#~ msgid "Output bytes"
+#~ msgstr "Byte Output"
+
+#~ msgid "Number of input bytes"
+#~ msgstr "Jumlah byte masuk"
+
+#~ msgid "Number of output bytes"
+#~ msgstr "Jumlah byte keluar"
+
+#~ msgid "Size"
+#~ msgstr "Ukuran"
+
+#~ msgid "Length in bytes of the returned string."
+#~ msgstr "Panjang string yang kembali dalam ukuran byte"
+
+#~ msgid "K_Flags"
+#~ msgstr "K_Flags"
+
+#~ msgid "Min_Flt"
+#~ msgstr "Min_Flt"
+
+#~ msgid "Maj_Flt"
+#~ msgstr "Maj_Flt"
+
+#~ msgid "CMin_Flt"
+#~ msgstr "CMin_Flt"
+
+#~ msgid "CMaj_Flt"
+#~ msgstr "CMaj_Flt"
+
+#~ msgid "KStk_ESP"
+#~ msgstr "KStk_ESP"
+
+#~ msgid "KStk_EIP"
+#~ msgstr "KStk_EIP"
+
+#~ msgid "NWChan"
+#~ msgstr "NWChan"
+
+#~ msgid "WChan"
+#~ msgstr "WChan"
+
+#~ msgid ""
+#~ "Kernel flags of the process.\n"
+#~ "\n"
+#~ "On Linux, currently every flag has the math bit set, because crt0.s "
+#~ "checks for math emulation, so this is not included in the output.\n"
+#~ "\n"
+#~ "This is probably a bug, as not every process is a compiled C program.\n"
+#~ "\n"
+#~ "The math bit should be a decimal 4, and the traced bit is decimal 10."
+#~ msgstr ""
+#~ "Flag kernel untuk proses\n"
+#~ "\n"
+#~ "Di sistem Linux, tiap-tiap flag memiliki bit math sudah diset, sebab crt0."
+#~ "s akan memeriksa emulasi matematik, jadi flag ini tidak diikutkan pada "
+#~ "hasil keluaran.\n"
+#~ "\n"
+#~ "Ini bisa dianggap sebagai bug, karena tidak semua proses adalah hasil "
+#~ "kompilasi dari program C.\n"
+#~ "\n"
+#~ "Bit math seharusnya diset bernilai 4 desimal, dan bit trace bernilai 10 "
+#~ "desimal."
+
+#~ msgid ""
+#~ "The number of minor faults the process has made, those which have not "
+#~ "required loading a memory page from disk."
+#~ msgstr ""
+#~ "Jumlah kesalahan minor yang dibuat oleh sebuah proses yang tidak membuka "
+#~ "halaman memori dari disk."
+
+#~ msgid ""
+#~ "The number of major faults the process has made, those which have "
+#~ "required loading a memory page from disk."
+#~ msgstr ""
+#~ "Jumlah kesalahan besar yang dibuat sebuah proses yang membuka halaman "
+#~ "memori dari disk."
+
+#~ msgid ""
+#~ "The number of minor faults that the process and its children have made."
+#~ msgstr "Jumlah kesalahan minor yang dibuat oleh proses dan anak-anaknya."
+
+#~ msgid ""
+#~ "The number of major faults that the process and its children have made."
+#~ msgstr "Jumlah kesalahan besar yang dibuat oleh proses dan anak-anaknya."
+
+#~ msgid ""
+#~ "The current value of esp (32-bit stack pointer), as found in the kernel "
+#~ "stack page for the process."
+#~ msgstr ""
+#~ "Nilai esp (pointer stack 32-bit), yang ada pada halaman stack kernel yang "
+#~ "disediakan untuk sebuah proses."
+
+#~ msgid "The current EIP (32-bit instruction pointer)."
+#~ msgstr "Nilai EIP (pointer perintah 32-bit)."
+
+#~ msgid ""
+#~ "This is the \"channel\" in which the process is waiting.  This is the "
+#~ "address of a system call, and can be looked up in a namelist if you need "
+#~ "a textual name.  (If you have an up-to-date /etc/psdatabase, then try ps -"
+#~ "l to see the WCHAN field in action)"
+#~ msgstr ""
+#~ "Ini adalah \"channel\" tempat proses menunggu giliran. Ini adalah alamat "
+#~ "system call, dan namanya dapat dicari dari daftar nama. (Bila Anda "
+#~ "memiliki /etc/psdatabase, cobalah lakukan ps -l untuk melihat angka WCHAN)"
+
+#~ msgid "This is the textual name of the `nwchan' field."
+#~ msgstr "Ini adalah nama tekstual 'nwchan'."
+
+#~ msgid "Virtual"
+#~ msgstr "Virtual"
+
+#~ msgid "Resident"
+#~ msgstr "Tetap"
+
+#~ msgid "Share"
+#~ msgstr "Share"
+
+#~ msgid "Resident Set Size"
+#~ msgstr "Ukuran Set Tetap"
+
+#~ msgid "Resident Set Size Limit"
+#~ msgstr "Batas Ukuran Set Tetap"
+
+#~ msgid "Total # of pages of memory"
+#~ msgstr "Jumlah halaman memori"
+
+#~ msgid "Number of pages of virtual memory"
+#~ msgstr "Jumlah halaman memori virtual"
+
+#~ msgid "Number of resident set (non-swapped) pages"
+#~ msgstr "Jumlah halaman set (yang tidak diswap) tetap"
+
+#~ msgid "Number of pages of shared (mmap'd) memory"
+#~ msgstr "Jumlah halaman memori shared (hasil mmap)"
+
+#~ msgid ""
+#~ "Number of pages the process has in real memory, minus 3 for "
+#~ "administrative purposes. This is just the pages which count towards text, "
+#~ "data, or stack space. This does not include pages which have not been "
+#~ "demand-loaded in, or which are swapped out."
+#~ msgstr ""
+#~ "Jumlah halaman proses dalam memori yang nyata, dikurangi angka 3 untuk "
+#~ "keperluan administrasi. Nilai ini merupakan halaman yang menghitung teks, "
+#~ "data, atau ruang stack. Nilai ini tidak termasuk halaman yang tidak load "
+#~ "secara sengaja, atau halaman yang diswap out."
+
+#~ msgid ""
+#~ "Current limit in bytes on the rss of the process (usually 2,147,483,647)."
+#~ msgstr "Batas rss suatu proses dalam satuan bytes (biasanya 2.147.483.647)."
+
+#~ msgid "Text_RSS"
+#~ msgstr "Text_RSS"
+
+#~ msgid "ShLib_RSS"
+#~ msgstr "ShLib_RSS"
+
+#~ msgid "Data_RSS"
+#~ msgstr "Data_RSS"
+
+#~ msgid "Stack_RSS"
+#~ msgstr "Stack_RSS"
+
+#~ msgid "Dirty Size"
+#~ msgstr "Ukuran Kotor"
+
+#~ msgid "Start_Code"
+#~ msgstr "Start_Code"
+
+#~ msgid "End_Code"
+#~ msgstr "End_Code"
+
+#~ msgid "Start_Stack"
+#~ msgstr "Start_Stack"
+
+#~ msgid "Text resident set size"
+#~ msgstr "Ukuran set teks tetap"
+
+#~ msgid "Shared-Lib resident set size"
+#~ msgstr "Ukuran set shared-lib tetap"
+
+#~ msgid "Data resident set size"
+#~ msgstr "Ukuran set data tetap"
+
+#~ msgid "Stack resident set size"
+#~ msgstr "Ukuran set stack tetap"
+
+#~ msgid "Total size of dirty pages"
+#~ msgstr "Jumlah ukuran halaman kotor"
+
+#~ msgid "Address of beginning of code segment"
+#~ msgstr "Alamat awal segmen kode"
+
+#~ msgid "Address of end of code segment"
+#~ msgstr "Alamat akhir segmen kode"
+
+#~ msgid "Address of the bottom of stack segment"
+#~ msgstr "Alamat bawah segmen stack"
+
+#~ msgid "Signal"
+#~ msgstr "Sinyal"
+
+#~ msgid "Blocked"
+#~ msgstr "Diblok"
+
+#~ msgid "SigIgnore"
+#~ msgstr "SigIgnore"
+
+#~ msgid "SigCatch"
+#~ msgstr "SigCatch"
+
+#~ msgid "Mask of pending signals"
+#~ msgstr "Mask sinyal yang ditunda"
+
+#~ msgid "Mask of blocked signals"
+#~ msgstr "Mask sinyal yang diblok"
+
+#~ msgid "Mask of ignored signals"
+#~ msgstr "Mask sinyal yang diabaikan"
+
+#~ msgid "Mask of caught signals"
+#~ msgstr "Mask sinyal yang tertangkap"
+
+#~ msgid "Cmd"
+#~ msgstr "Cmd"
+
+#~ msgid "State"
+#~ msgstr "Kondisi"
+
+#~ msgid "UID"
+#~ msgstr "UID"
+
+#~ msgid "GID"
+#~ msgstr "GID"
+
+#, fuzzy
+#~ msgid "RGid"
+#~ msgstr "Gid"
+
+#, fuzzy
+#~ msgid "RUid"
+#~ msgstr "Uid"
+
+#, fuzzy
+#~ msgid "HasCPU"
+#~ msgstr "Ada CPU"
+
+#, fuzzy
+#~ msgid "Proc"
+#~ msgstr "Prosesor"
+
+#~ msgid "Basename of executable file in call to exec()"
+#~ msgstr "Nama dasar file yang dapat dijalankan lewat perintah exec()"
+
+#~ msgid "Single-Char code for process state (S=sleeping)"
+#~ msgstr "Kode kondisi status (S=Tidur)"
+
+#~ msgid "UID of process"
+#~ msgstr "UID proses"
+
+#~ msgid "GID of process"
+#~ msgstr "GID proses"
+
+#, fuzzy
+#~ msgid "Real UID of process"
+#~ msgstr "UID proses"
+
+#, fuzzy
+#~ msgid "Real GID of process"
+#~ msgstr "GID proses"
+
+#~ msgid "Has CPU"
+#~ msgstr "Ada CPU"
+
+#~ msgid "Processor"
+#~ msgstr "Prosesor"
+
+#~ msgid "Last Processor"
+#~ msgstr "Prosesor terakhir"
+
+#~ msgid "Start_Time"
+#~ msgstr "Waktu_Awal"
+
+#~ msgid "RTime"
+#~ msgstr "RTime"
+
+#~ msgid "UTime"
+#~ msgstr "UTime"
+
+#~ msgid "STime"
+#~ msgstr "STime"
+
+#~ msgid "CUTime"
+#~ msgstr "CUTime"
+
+#~ msgid "CSTime"
+#~ msgstr "CSTime"
+
+#~ msgid "TimeOut"
+#~ msgstr "TimeOut"
+
+#~ msgid "It_Real_Value"
+#~ msgstr "It_Real_Value"
+
+#~ msgid "Frequency"
+#~ msgstr "Frekuensi"
+
+#~ msgid "XCPU_UTime"
+#~ msgstr "XCPU_UTime"
+
+#~ msgid "XCPU_STime"
+#~ msgstr "XCPU_STime"
+
+#~ msgid "Start time of process in seconds since the epoch"
+#~ msgstr "Waktu awal proses dalam satuan detik sejak epoch"
+
+#~ msgid "Real time accumulated by process (should be utime + stime)"
+#~ msgstr ""
+#~ "Waktu yang sebenarnya yang diakumulasikan proses (harus bernilai utime + "
+#~ "stime)"
+
+#~ msgid "user-mode CPU time accumulated by process"
+#~ msgstr "Waktu CPU modus user yang diakumulasikan proses"
+
+#~ msgid "kernel-mode CPU time accumulated by process"
+#~ msgstr "Waktu CPU modus kernel yang diakumulasikan proses"
+
+#~ msgid "cumulative utime of process and reaped children"
+#~ msgstr "Utime proses kumulatif dan anak-anaknya"
+
+#~ msgid "cumulative stime of process and reaped children"
+#~ msgstr "stime proses kumulatif dan anak-anaknya"
+
+#~ msgid "The time (in jiffies) of the process's next timeout"
+#~ msgstr "Waktu (dalam satuan jiffy) timout proses berikutnya"
+
+#~ msgid ""
+#~ "The time (in jiffies) before the next SIGALRM is sent to the process due "
+#~ "to an interval timer."
+#~ msgstr ""
+#~ "Waktu (dalam satuan jiffy) sebelum SIGALRM berikutnya dikirimkan ke "
+#~ "proses karena adanya pewaktu interval."
+
+#~ msgid "Tick frequency"
+#~ msgstr "Frekuensi Tik"
+
+#~ msgid "SMP user-mode CPU time accumulated by process"
+#~ msgstr "Waktu CPU modus user SMP yang diakumulasikan proses"
+
+#~ msgid "SMP kernel-mode CPU time accumulated by process"
+#~ msgstr "Waktu CPU modus kernel SMP yang diakumulasikan proses"
+
+#~ msgid "Uid"
+#~ msgstr "Uid"
+
+#~ msgid "EUid"
+#~ msgstr "EUid"
+
+#~ msgid "Gid"
+#~ msgstr "Gid"
+
+#~ msgid "EGid"
+#~ msgstr "EGid"
+
+#~ msgid "SUid"
+#~ msgstr "SUid"
+
+#~ msgid "SGid"
+#~ msgstr "SGid"
+
+#, fuzzy
+#~ msgid "FSUid"
+#~ msgstr "SUid"
+
+#, fuzzy
+#~ msgid "FSGid"
+#~ msgstr "SGid"
+
+#~ msgid "Pid"
+#~ msgstr "Pid"
+
+#~ msgid "PPid"
+#~ msgstr "PPid"
+
+#~ msgid "PGrp"
+#~ msgstr "PGrp"
+
+#~ msgid "Session"
+#~ msgstr "Sesi"
+
+#~ msgid "Tty"
+#~ msgstr "Tty"
+
+#~ msgid "TPGid"
+#~ msgstr "TPGid"
+
+#~ msgid "Priority"
+#~ msgstr "Prioritas"
+
+#~ msgid "NGroups"
+#~ msgstr "NGrup"
+
+#~ msgid "Groups"
+#~ msgstr "Grup"
+
+#~ msgid "User ID"
+#~ msgstr "ID User"
+
+#~ msgid "Effective User ID"
+#~ msgstr "ID User Efektif"
+
+#~ msgid "Group ID"
+#~ msgstr "ID Grup"
+
+#~ msgid "Effective Group ID"
+#~ msgstr "ID Grup efektif"
+
+#, fuzzy
+#~ msgid "Set User ID"
+#~ msgstr "ID User tersimpan"
+
+#, fuzzy
+#~ msgid "Set Group ID"
+#~ msgstr "ID Grup tersimpan"
+
+#~ msgid "Filesystem User ID"
+#~ msgstr "User ID Sistem File"
+
+#~ msgid "Filesystem Group ID"
+#~ msgstr "ID Grup Sistem File"
+
+#~ msgid "Process ID"
+#~ msgstr "ID Proses"
+
+#~ msgid "PID of parent process"
+#~ msgstr "PID Proses bapak"
+
+#~ msgid "Process group ID"
+#~ msgstr "ID Grup proses"
+
+#~ msgid "Session ID"
+#~ msgstr "ID Sesi"
+
+#~ msgid "Full device number of controlling terminal"
+#~ msgstr "Angka perangkat yang mengatur terminal"
+
+#~ msgid "Terminal process group ID"
+#~ msgstr "ID Grup proses terminal"
+
+#~ msgid "Kernel scheduling priority"
+#~ msgstr "Prioritas penjadwalan kernel"
+
+#~ msgid "Standard unix nice level of process"
+#~ msgstr "Nilai tingkat nice standar Unix pada proses"
+
+#~ msgid "Number of additional process groups"
+#~ msgstr "Jumlah grup proses tambahan"
+
+#, fuzzy
+#~ msgid "Array of additional process groups"
+#~ msgstr "Jumlah grup proses tambahan"
+
+#~ msgid "Number of entries in semaphore map"
+#~ msgstr "Jumlah anggota pada peta semapur"
+
+#~ msgid "Max number of arrays"
+#~ msgstr "Maksimum jumlah array"
+
+#~ msgid "Max semaphores system wide"
+#~ msgstr "Maksimum jumlah semapur di sistem"
+
+#~ msgid "Number of undo structures system wide"
+#~ msgstr "Jumlah struktur undo di sistem"
+
+#~ msgid "Max semaphores per array"
+#~ msgstr "Maksimum semapur per array"
+
+#~ msgid "Max ops per semop call"
+#~ msgstr "Maksimum ops per panggilan semop"
+
+#~ msgid "Max number of undo entries per process"
+#~ msgstr "Maksimum jumlah anggota undo per proses"
+
+#~ msgid "sizeof struct sem_undo"
+#~ msgstr "sizeof struct sem_undo"
+
+#~ msgid "Semaphore max value"
+#~ msgstr "Nilai maks Semapur"
+
+#~ msgid "Adjust on exit max value"
+#~ msgstr "nilai maksimum adjust on exit"
+
+#~ msgid "Max segment size"
+#~ msgstr "Ukuran maksimum segmen"
+
+#~ msgid "Min segment size"
+#~ msgstr "Ukuran terkecil segmen"
+
+#~ msgid "Max number of segments"
+#~ msgstr "Maksimum jumlah segmen"
+
+#~ msgid "Max shared segments per process"
+#~ msgstr "Maksimum segmen shared per proses"
+
+#~ msgid "Max total shared memory"
+#~ msgstr "Maksimum total memori shared"
+
+#~ msgid "Total Swap Space"
+#~ msgstr "Jumlah ruang swap"
+
+#~ msgid "Used Swap Space"
+#~ msgstr "Ruang swap yang terpakai"
+
+#~ msgid "Free Swap Space"
+#~ msgstr "Ruang Swap yang bebas"
+
+#~ msgid "Page In"
+#~ msgstr "Halaman Masuk"
+
+#~ msgid "Page Out"
+#~ msgstr "Halaman Keluar"
+
+#~ msgid ""
+#~ "Total number of swap pages that have been brought in since system boot"
+#~ msgstr "Jumlah halaman swap yang sudah dimasukkan sejak sistem boot"
+
+#~ msgid ""
+#~ "Total number of swap pages that have been brought out since system boot"
+#~ msgstr "Jumlah halaman swap yang sudah dikeluarkan sejak sistem boot"
+
+#~ msgid "Server Features"
+#~ msgstr "Fitur Server"
+
+#~ msgid "CPU Usage"
+#~ msgstr "Penggunaan CPU"
+
+#~ msgid "Memory Usage"
+#~ msgstr "Penggunaan Memori"
+
+#~ msgid "Swap Usage"
+#~ msgstr "Penggunaan Swap"
+
+#~ msgid "System Uptime"
+#~ msgstr "Umur Sistem"
+
+#~ msgid "Load Averange"
+#~ msgstr "Beban rata-rata"
+
+#~ msgid "Shared Memory Limits"
+#~ msgstr "Batas Memory shared"
+
+#~ msgid "Message Queue Limits"
+#~ msgstr "Batas Antrian Pesan"
+
+#~ msgid "Semaphore Set Limits"
+#~ msgstr "Batas Set Semapur"
+
+#~ msgid "List of running Processes"
+#~ msgstr "Daftar proses yang sedang jalan"
+
+#~ msgid "Process Status information"
+#~ msgstr "Informasi kondisi proses"
+
+#~ msgid "Process UID and TTY information"
+#~ msgstr "UID Proses dan informasi TTY"
+
+#~ msgid "Process Memory information"
+#~ msgstr "Informasi memori proses"
+
+#~ msgid "Process Time information"
+#~ msgstr "informasi Waktu Proses"
+
+#~ msgid "Process Signal information"
+#~ msgstr "Informasi Sinyal Proses"
+
+#~ msgid "Process Kernel Data information"
+#~ msgstr "Informasi Data Kernel Proses"
+
+#~ msgid "Process Segment information"
+#~ msgstr "Informasi Segmen Proses"
+
+#~ msgid "Process Arguments"
+#~ msgstr "Argumen Proses"
+
+#~ msgid "Process Memory Map"
+#~ msgstr "Peta Memori Proses"
+
+#~ msgid "Mount List"
+#~ msgstr "Daftar Mount"
+
+#~ msgid "File System Usage"
+#~ msgstr "Penggunaan Sistem File"
+
+#~ msgid "Network Load"
+#~ msgstr "Beban Jaringan"
+
+#~ msgid "PPP Statistics"
+#~ msgstr "Statistik PPP"
+
+#~ msgid "Command line arguments of the process"
+#~ msgstr "Argumen perintah proses"
+
+#~ msgid "List of currently mounted filesystems"
+#~ msgstr "Daftar sistem file yang dimount"
+
+#~ msgid "Uptime"
+#~ msgstr "Umur"
+
+#~ msgid "Idletime"
+#~ msgstr "Waktu nganggur"
+
+#, fuzzy
+#~ msgid "BootTime"
+#~ msgstr "Waktu Boot"
+
+#~ msgid "Time in seconds since system boot"
+#~ msgstr "Waktu dalam detik sejak sistem boot"
+
+#~ msgid "Time in seconds the system spent in the idle task since system boot"
+#~ msgstr ""
+#~ "Waktu dalam detik yang dihabiskan sistem dalam keadaan nganggur sejak "
+#~ "sistem boot"
+
+#, fuzzy
+#~ msgid "Time of last system boot in seconds since the epoch"
+#~ msgstr "Waktu awal proses dalam satuan detik sejak epoch"
+
+#~ msgid "Unknown system error"
+#~ msgstr "Error sistem yang tidak diketahui"
+
+#~ msgid "%s: option `%s' is ambiguous\n"
+#~ msgstr "%s: pilihan `%s' meragukan\n"
+
+#~ msgid "%s: option `--%s' doesn't allow an argument\n"
+#~ msgstr "%s: pilihan `--%s' tidak boleh disertai argumen\n"
+
+#~ msgid "%s: option `%c%s' doesn't allow an argument\n"
+#~ msgstr "%s: pilihan `%c%s' tidak boleh disertai argumen\n"
+
+#~ msgid "%s: option `%s' requires an argument\n"
+#~ msgstr "%s: pilihan `%s' harus disertai argumen\n"
+
+#~ msgid "%s: unrecognized option `--%s'\n"
+#~ msgstr "%s: pilihan tidak dikenali `--%s'\n"
+
+#~ msgid "%s: unrecognized option `%c%s'\n"
+#~ msgstr "%s: pilihan tidak dikenali `%c%s'\n"
+
+#~ msgid "%s: illegal option -- %c\n"
+#~ msgstr "%s: pilihan salah -- %c\n"
+
+#~ msgid "%s: invalid option -- %c\n"
+#~ msgstr "%s: pilihan salah -- %c\n"
+
+#~ msgid "%s: option requires an argument -- %c\n"
+#~ msgstr "%s: pilihan harus disertai argumen -- %c\n"
+
+#~ msgid "%s: option `-W %s' is ambiguous\n"
+#~ msgstr "%s: pilihan `-W %s' meragukan\n"
+
+#~ msgid "%s: option `-W %s' doesn't allow an argument\n"
+#~ msgstr "%s: pilihan `-W %s' tidak boleh disertai argumen\n"
+
+#~ msgid "Show this help message"
+#~ msgstr "Tampilkan layar bantu ini"
+
+#~ msgid "Display brief usage message"
+#~ msgstr "Tampilkan cara pakai secara singkat"
+
+#~ msgid "Start_Data"
+#~ msgstr "Start_Data"
+
+#~ msgid "End_Data"
+#~ msgstr "End_Data"
+
+#~ msgid "Start_Brk"
+#~ msgstr "Start_Brk"
+
+#~ msgid "Brk"
+#~ msgstr "Brk"
+
+#~ msgid "Start_MMap"
+#~ msgstr "Start_MMap"
+
+#~ msgid "Arg_Start"
+#~ msgstr "Arg_Start"
+
+#~ msgid "Arg_End"
+#~ msgstr "Arg_End"
+
+#~ msgid "Env_Start"
+#~ msgstr "Env_Start"
+
+#~ msgid "Env_End"
+#~ msgstr "Env_End"
+
+#~ msgid "Address of beginning of data segment"
+#~ msgstr "Alamat awal segmen data"
+
+#~ msgid "Address of end of data segment"
+#~ msgstr "Alamat akhir segmen data"
+
+#~ msgid "Brk_Start"
+#~ msgstr "Brk_Start"
+
+#~ msgid "Brk_End"
+#~ msgstr "Brk_End"
+
+#~ msgid "Start of mmap()ed areas"
+#~ msgstr "Alamat area yang ter-mmap()"
+
+#~ msgid "RUID"
+#~ msgstr "RUID"
+
+#~ msgid "RGID"
+#~ msgstr "RGID"
+
+#~ msgid "effective UID of process"
+#~ msgstr "UID efektif proses"
+
+#~ msgid "effective GID of process"
+#~ msgstr "GID efektif proses"
+
+#~ msgid "has_cpu"
+#~ msgstr "punya_cpu"
+
+#~ msgid "processor"
+#~ msgstr "prosesor"
+
+#~ msgid "last_processor"
+#~ msgstr "prosesor_terakhir"
+
+#~ msgid "XCPU_Flags"
+#~ msgstr "XCPU_Flags"
+
+#~ msgid "FsUid"
+#~ msgstr "FsUid"
+
+#~ msgid "FsGid"
+#~ msgstr "FsGid"
+
+#~ msgid "Additional process groups"
+#~ msgstr "Grup proses tambahan"
+
+#~ msgid "Pointer Size"
+#~ msgstr "Ukuran Pointer"
+
+#~ msgid "Process CWD"
+#~ msgstr "CWD Proses"
+
+#~ msgid "Pointer Size on the Server (in bits)"
+#~ msgstr "Ukuran pointer pada Server (dalam satuan bit)"
+
+#~ msgid "Current working directory of the process"
+#~ msgstr "Direktori aktif saat ini pada proses"
+
+#~ msgid "Boot time (seconds sice epoch)"
+#~ msgstr "Waktu boot (dalam satuan detik sejak epoch"

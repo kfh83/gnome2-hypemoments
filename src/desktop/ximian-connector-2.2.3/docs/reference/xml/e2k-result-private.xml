@@ -1,0 +1,281 @@
+<?xml version="1.0"?>
+<!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" 
+               "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<refentry id="ximian-connector-E2kResult-(private)">
+<refmeta>
+<refentrytitle>E2kResult (private)</refentrytitle>
+<manvolnum>3</manvolnum>
+<refmiscinfo>XIMIAN-CONNECTOR Library</refmiscinfo>
+</refmeta>
+
+<refnamediv>
+<refname>E2kResult (private)</refname><refpurpose>private <link linkend="E2kResult"><type>E2kResult</type></link> methods</refpurpose>
+</refnamediv>
+
+<refsynopsisdiv><title>Synopsis</title>
+
+<synopsis>
+
+
+
+<link linkend="GArray">GArray</link>*     <link linkend="e2k-results-array-new">e2k_results_array_new</link>           (void);
+<link linkend="void">void</link>        <link linkend="e2k-results-array-add-from-multistatus">e2k_results_array_add_from_multistatus</link>
+                                            (<link linkend="GArray">GArray</link> *results_array,
+                                             <link linkend="SoupMessage">SoupMessage</link> *msg);
+<link linkend="void">void</link>        <link linkend="e2k-results-array-free">e2k_results_array_free</link>          (<link linkend="GArray">GArray</link> *results_array,
+                                             <link linkend="gboolean">gboolean</link> free_results);
+<link linkend="void">void</link>        <link linkend="e2k-results-from-multistatus">e2k_results_from_multistatus</link>    (<link linkend="SoupMessage">SoupMessage</link> *msg,
+                                             <link linkend="E2kResult">E2kResult</link> **results,
+                                             <link linkend="int">int</link> *nresults);
+<link linkend="E2kResult">E2kResult</link>*  <link linkend="e2k-results-copy">e2k_results_copy</link>                (<link linkend="E2kResult">E2kResult</link> *results,
+                                             <link linkend="int">int</link> nresults);
+
+<link linkend="E2kHTTPStatus">E2kHTTPStatus</link> (<link linkend="E2kResultIterFetchFunc">*E2kResultIterFetchFunc</link>)     (<link linkend="E2kResultIter">E2kResultIter</link> *iter,
+                                             <link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             <link linkend="E2kResult">E2kResult</link> **results,
+                                             <link linkend="int">int</link> *nresults,
+                                             <link linkend="int">int</link> *first,
+                                             <link linkend="int">int</link> *total,
+                                             <link linkend="gpointer">gpointer</link> user_data);
+<link linkend="void">void</link>        (<link linkend="E2kResultIterFreeFunc">*E2kResultIterFreeFunc</link>)        (<link linkend="E2kResultIter">E2kResultIter</link> *iter,
+                                             <link linkend="gpointer">gpointer</link> user_data);
+<link linkend="E2kResultIter">E2kResultIter</link>* <link linkend="e2k-result-iter-new">e2k_result_iter_new</link>          (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             <link linkend="gboolean">gboolean</link> ascending,
+                                             <link linkend="int">int</link> total,
+                                             <link linkend="E2kResultIterFetchFunc">E2kResultIterFetchFunc</link> fetch_func,
+                                             <link linkend="E2kResultIterFreeFunc">E2kResultIterFreeFunc</link> free_func,
+                                             <link linkend="gpointer">gpointer</link> user_data);
+</synopsis>
+</refsynopsisdiv>
+
+
+
+
+
+
+
+
+
+<refsect1>
+<title>Description</title>
+<para>
+These are the <link linkend="E2kOperation"><type>E2kOperation</type></link> methods used internally by <link linkend="E2kContext"><type>E2kContext</type></link>.
+</para>
+</refsect1>
+
+<refsect1>
+<title>Details</title>
+<refsect2>
+<title><anchor id="e2k-results-array-new"/>e2k_results_array_new ()</title>
+<indexterm><primary>e2k_results_array_new</primary></indexterm><programlisting><link linkend="GArray">GArray</link>*     e2k_results_array_new           (void);</programlisting>
+<para>
+Creates a new results array</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the array
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-results-array-add-from-multistatus"/>e2k_results_array_add_from_multistatus ()</title>
+<indexterm><primary>e2k_results_array_add_from_multistatus</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_results_array_add_from_multistatus
+                                            (<link linkend="GArray">GArray</link> *results_array,
+                                             <link linkend="SoupMessage">SoupMessage</link> *msg);</programlisting>
+<para>
+Constructs an <link linkend="E2kResult"><type>E2kResult</type></link> for each response in <parameter>msg</parameter> and appends them
+to <parameter>results_array</parameter>.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>results_array</parameter>&nbsp;:</term>
+<listitem><simpara> a results array, created by <link linkend="e2k-results-array-new"><function>e2k_results_array_new()</function></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>msg</parameter>&nbsp;:</term>
+<listitem><simpara> a 207 Multi-Status response
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-results-array-free"/>e2k_results_array_free ()</title>
+<indexterm><primary>e2k_results_array_free</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_results_array_free          (<link linkend="GArray">GArray</link> *results_array,
+                                             <link linkend="gboolean">gboolean</link> free_results);</programlisting>
+<para>
+Frees <parameter>results_array</parameter>, and optionally its contents</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>results_array</parameter>&nbsp;:</term>
+<listitem><simpara> the array
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>free_results</parameter>&nbsp;:</term>
+<listitem><simpara> whether or not to also free the contents of the array
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-results-from-multistatus"/>e2k_results_from_multistatus ()</title>
+<indexterm><primary>e2k_results_from_multistatus</primary></indexterm><programlisting><link linkend="void">void</link>        e2k_results_from_multistatus    (<link linkend="SoupMessage">SoupMessage</link> *msg,
+                                             <link linkend="E2kResult">E2kResult</link> **results,
+                                             <link linkend="int">int</link> *nresults);</programlisting>
+<para>
+Parses <parameter>msg</parameter> and puts the results in *<parameter>results</parameter> and *<parameter>nresults</parameter>.
+The caller should free the data with <link linkend="e2k-results-free"><function>e2k_results_free()</function></link></para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>msg</parameter>&nbsp;:</term>
+<listitem><simpara> a 207 Multi-Status response
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>results</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to a variable to store an array of E2kResult in
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>nresults</parameter>&nbsp;:</term>
+<listitem><simpara> pointer to a variable to store the length of *<parameter>results</parameter> in
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-results-copy"/>e2k_results_copy ()</title>
+<indexterm><primary>e2k_results_copy</primary></indexterm><programlisting><link linkend="E2kResult">E2kResult</link>*  e2k_results_copy                (<link linkend="E2kResult">E2kResult</link> *results,
+                                             <link linkend="int">int</link> nresults);</programlisting>
+<para>
+Performs a deep copy of <parameter>results</parameter></para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>results</parameter>&nbsp;:</term>
+<listitem><simpara> a results array returned from <link linkend="e2k-results-from-multistatus"><function>e2k_results_from_multistatus()</function></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>nresults</parameter>&nbsp;:</term>
+<listitem><simpara> the length of <parameter>results</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> a copy of <parameter>results</parameter>.
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2kResultIterFetchFunc"/>E2kResultIterFetchFunc ()</title>
+<indexterm><primary>E2kResultIterFetchFunc</primary></indexterm><programlisting><link linkend="E2kHTTPStatus">E2kHTTPStatus</link> (*E2kResultIterFetchFunc)     (<link linkend="E2kResultIter">E2kResultIter</link> *iter,
+                                             <link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             <link linkend="E2kResult">E2kResult</link> **results,
+                                             <link linkend="int">int</link> *nresults,
+                                             <link linkend="int">int</link> *first,
+                                             <link linkend="int">int</link> *total,
+                                             <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+This is used by <link linkend="E2kResultIter"><type>E2kResultIter</type></link> to fetch more results
+</para><variablelist role="params">
+<varlistentry><term><parameter>iter</parameter>&nbsp;:</term>
+<listitem><simpara>the <link linkend="E2kResultIter"><type>E2kResultIter</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>ctx</parameter>&nbsp;:</term>
+<listitem><simpara><parameter>iter</parameter>'s <link linkend="E2kContext"><type>E2kContext</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara><parameter>iter</parameter>'s <link linkend="E2kOperation"><type>E2kOperation</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>results</parameter>&nbsp;:</term>
+<listitem><simpara>on return, should contain the new results
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>nresults</parameter>&nbsp;:</term>
+<listitem><simpara>on return, should contain the number of results on <parameter>results</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>first</parameter>&nbsp;:</term>
+<listitem><simpara>on return, indicates the index of the first returned result.
+(That is, where <parameter>results</parameter>[0] would fall in the complete list of results.)
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>total</parameter>&nbsp;:</term>
+<listitem><simpara>on return, indicates the total number of results that will
+eventually be returned
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara><parameter>iter</parameter>'s user_data
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara>the HTTP status (if successful, implies that <parameter>results</parameter>, etc,
+were set)
+
+
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="E2kResultIterFreeFunc"/>E2kResultIterFreeFunc ()</title>
+<indexterm><primary>E2kResultIterFreeFunc</primary></indexterm><programlisting><link linkend="void">void</link>        (*E2kResultIterFreeFunc)        (<link linkend="E2kResultIter">E2kResultIter</link> *iter,
+                                             <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+Called to free an <link linkend="E2kResultIter"><type>E2kResultIter</type></link> when the caller is done with it
+</para><variablelist role="params">
+<varlistentry><term><parameter>iter</parameter>&nbsp;:</term>
+<listitem><simpara>the iter
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara><parameter>iter</parameter>'s user_data
+
+
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+<refsect2>
+<title><anchor id="e2k-result-iter-new"/>e2k_result_iter_new ()</title>
+<indexterm><primary>e2k_result_iter_new</primary></indexterm><programlisting><link linkend="E2kResultIter">E2kResultIter</link>* e2k_result_iter_new          (<link linkend="E2kContext">E2kContext</link> *ctx,
+                                             <link linkend="E2kOperation">E2kOperation</link> *op,
+                                             <link linkend="gboolean">gboolean</link> ascending,
+                                             <link linkend="int">int</link> total,
+                                             <link linkend="E2kResultIterFetchFunc">E2kResultIterFetchFunc</link> fetch_func,
+                                             <link linkend="E2kResultIterFreeFunc">E2kResultIterFreeFunc</link> free_func,
+                                             <link linkend="gpointer">gpointer</link> user_data);</programlisting>
+<para>
+Creates a object that can be used to return the results of
+a Multi-Status query on <parameter>ctx</parameter>.
+</para>
+<para>
+<parameter>fetch_func</parameter> will be called to fetch results, and it may update the
+<link linkend="first"><type>first</type></link> and <link linkend="total"><type>total</type></link> fields if necessary. If <parameter>ascending</parameter> is <literal>TRUE</literal>, then
+<link linkend="e2k-result-iter-next"><function>e2k_result_iter_next()</function></link> will first return the first result, then the
+second result, etc. If <parameter>ascending</parameter> is <literal>FALSE</literal>, it will return the
+last result, then the second-to-last result, etc.
+</para>
+<para>
+When all of the results returned by the first <parameter>fetch_func</parameter> call have
+been returned to the caller, <parameter>fetch_func</parameter> will be called again to
+get more results. This will continue until <parameter>fetch_func</parameter> returns 0
+results, or returns an error code.</para>
+<para>
+
+</para><variablelist role="params">
+<varlistentry><term><parameter>ctx</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kContext"><type>E2kContext</type></link>
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>op</parameter>&nbsp;:</term>
+<listitem><simpara> an <link linkend="E2kOperation"><type>E2kOperation</type></link>, to use for cancellation
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>ascending</parameter>&nbsp;:</term>
+<listitem><simpara> <literal>TRUE</literal> if results should be returned in ascending
+order, <literal>FALSE</literal> if they should be returned in descending order
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>total</parameter>&nbsp;:</term>
+<listitem><simpara> the total number of results that will be returned, or -1
+if not yet known
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>fetch_func</parameter>&nbsp;:</term>
+<listitem><simpara> function to call to fetch more results
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>free_func</parameter>&nbsp;:</term>
+<listitem><simpara> function to call when the iterator is freed
+</simpara></listitem></varlistentry>
+<varlistentry><term><parameter>user_data</parameter>&nbsp;:</term>
+<listitem><simpara> data to pass to <parameter>fetch_func</parameter> and <parameter>free_func</parameter>
+</simpara></listitem></varlistentry>
+<varlistentry><term><emphasis>Returns</emphasis>&nbsp;:</term><listitem><simpara> the new iterator
+</simpara></listitem></varlistentry>
+</variablelist></refsect2>
+
+</refsect1>
+
+
+
+<refsect1>
+<title>See Also</title>
+<para>
+<link linkend="E2kResult"><type>E2kResult</type></link>, <link linkend="E2kContext"><type>E2kContext</type></link>
+</para>
+</refsect1>
+
+</refentry>

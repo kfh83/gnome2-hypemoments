@@ -1,0 +1,1259 @@
+# Përkthimi i mesazheve të ggv në shqip
+# This file is distributed under the same license as the ggv package.
+# Copyright (C) 2003, 2004 The Free Software Foundation.
+# Laurent Dhima <laurenti@alblinux.net>, 2003, 2004, 2005.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ggv HEAD\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2005-01-08 11:39+0100\n"
+"PO-Revision-Date: 2005-01-08 18:20+0100\n"
+"Last-Translator: Laurent Dhima <laurenti@alblinux.net>\n"
+"Language-Team: Albanian <gnome-albanian-perkthyesit@lists.sourceforge.net>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: bonobo/GNOME_GGV.server.in.in.h:1
+msgid "GGV PostScript Document Control"
+msgstr "GGV Kontrolluesi i dokumenteve PostScript"
+
+#: bonobo/GNOME_GGV.server.in.in.h:2
+msgid "GGV PostScript View"
+msgstr "Shikuesi i PostScript GGV"
+
+#: bonobo/GNOME_GGV.server.in.in.h:3
+msgid "GGV PostScript viewer factory"
+msgstr "GGV fabrikë për shikues PostScript"
+
+#: bonobo/ggv-control-ui.xml.h:2
+#, no-c-format
+msgid "15_0%"
+msgstr "15_0%"
+
+#: bonobo/ggv-control-ui.xml.h:3
+msgid "1:1"
+msgstr "1:1"
+
+#: bonobo/ggv-control-ui.xml.h:5
+#, no-c-format
+msgid "25%"
+msgstr "25%"
+
+#: bonobo/ggv-control-ui.xml.h:6
+msgid "Change zoom factor to default"
+msgstr "Ndrysho shkallën e zmadhimit në vlerën e prezgjedhur"
+
+#: bonobo/ggv-control-ui.xml.h:7
+msgid "Decrease zoom factor"
+msgstr "Zvogëlo faktorin e zmadhimit"
+
+#: bonobo/ggv-control-ui.xml.h:8
+msgid "Fit"
+msgstr "Përshtate"
+
+#: bonobo/ggv-control-ui.xml.h:9
+msgid "Fit Width"
+msgstr "Përshtate sipas gjërësisë"
+
+#: bonobo/ggv-control-ui.xml.h:10
+msgid "Fit _Width"
+msgstr "Përshtate sipas _Gjërësisë"
+
+#: bonobo/ggv-control-ui.xml.h:11
+msgid "Fit to Page _Size"
+msgstr "Përshtatja _madhësisë së faqes"
+
+#: bonobo/ggv-control-ui.xml.h:12
+msgid "Fit to Page _Width"
+msgstr "Përshtatja _Gjërësisë së faqes"
+
+#: bonobo/ggv-control-ui.xml.h:13
+msgid "In"
+msgstr "Zmadho"
+
+#: bonobo/ggv-control-ui.xml.h:14
+msgid "Increase zoom factor"
+msgstr "Rrit faktorin e zmadhimit"
+
+#: bonobo/ggv-control-ui.xml.h:15
+msgid "Other"
+msgstr "Tjetër"
+
+#: bonobo/ggv-control-ui.xml.h:16
+msgid "Out"
+msgstr "Zvogëlo"
+
+#: bonobo/ggv-control-ui.xml.h:17
+msgid "Zoom _In"
+msgstr "Z_madho"
+
+#: bonobo/ggv-control-ui.xml.h:18
+msgid "Zoom _Out"
+msgstr "Z_vogëlo"
+
+#: bonobo/ggv-control-ui.xml.h:19
+msgid "Zoom the page to be as wide as the window"
+msgstr "Përshtatja faqen gjërësisë së dritares"
+
+#: bonobo/ggv-control-ui.xml.h:20
+msgid "Zoom the page to fit in the window"
+msgstr "Përshtatja faqen dritares"
+
+#: bonobo/ggv-control-ui.xml.h:22
+#, no-c-format
+msgid "_100%"
+msgstr "_100%"
+
+#: bonobo/ggv-control-ui.xml.h:24
+#, no-c-format
+msgid "_200%"
+msgstr "_200%"
+
+#: bonobo/ggv-control-ui.xml.h:26
+#, no-c-format
+msgid "_400%"
+msgstr "_400%"
+
+#: bonobo/ggv-control-ui.xml.h:28
+#, no-c-format
+msgid "_50%"
+msgstr "_50%"
+
+#: bonobo/ggv-control-ui.xml.h:30
+#, no-c-format
+msgid "_75%"
+msgstr "_75%"
+
+#: bonobo/ggv-control-ui.xml.h:31
+msgid "_Auto-fit"
+msgstr "_Auto-përshtat"
+
+#: bonobo/ggv-control-ui.xml.h:32
+msgid "_Default Zoom"
+msgstr "Zmadhimi i _prezgjedhur"
+
+#: bonobo/ggv-control-ui.xml.h:33
+msgid "_Fit Window"
+msgstr "_Përshtatja dritares"
+
+#: bonobo/ggv-control-ui.xml.h:34
+msgid "_No Auto-fit"
+msgstr "_Jo auto-përshtatje"
+
+#: bonobo/ggv-control-ui.xml.h:35
+msgid "_Zoom"
+msgstr "_Zmadhimi"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:1 src/ggvutils.c:59
+msgid "10x14"
+msgstr "10x14"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:2 src/ggvutils.c:49
+msgid "A0"
+msgstr "A0"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:3 src/ggvutils.c:50
+msgid "A1"
+msgstr "A1"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:4 src/ggvutils.c:51
+msgid "A2"
+msgstr "A2"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:5 src/ggvutils.c:52
+msgid "A3"
+msgstr "A3"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:6 src/ggvutils.c:53
+msgid "A4"
+msgstr "A4"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:7 src/ggvutils.c:54
+msgid "A5"
+msgstr "A5"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:8 src/ggvutils.c:55
+msgid "B4"
+msgstr "B4"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:9 src/ggvutils.c:56
+msgid "B5"
+msgstr "B5"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:10 src/ggvutils.c:42
+msgid "BBox"
+msgstr "BBox"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:11 src/ggvutils.c:48
+msgid "Executive"
+msgstr "Executive"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:12
+msgid "First"
+msgstr "E Para"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:13 src/ggvutils.c:57
+msgid "Folio"
+msgstr "Folio"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:14
+msgid "Go to first page"
+msgstr "Shko tek faqja e parë"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:15
+msgid "Go to last page"
+msgstr "Shko tek faqja e fundit"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:16
+msgid "Go to next page"
+msgstr "Shko tek faqja në vazhdim"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:17
+msgid "Go to previous page"
+msgstr "Kthehu tek faqja e kaluar"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:18
+msgid "Last"
+msgstr "E fundit"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:19 src/ggvutils.c:45
+msgid "Ledger"
+msgstr "Ledger"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:20 src/ggvutils.c:46
+msgid "Legal"
+msgstr "Legal"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:21 src/ggvutils.c:43
+msgid "Letter"
+msgstr "Letter"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:22
+msgid "Next"
+msgstr "Vazhdo"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:23
+msgid "Open the preferences dialog"
+msgstr "Hap dialogun e preferimeve"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:24
+msgid "Post_Script Viewer Preferences"
+msgstr "Preferimet e shikuesit Post_Script"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:25
+msgid "Prev"
+msgstr "Paraardhëse"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:26
+msgid "Print"
+msgstr "Printo"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:27
+msgid "Print marked pages"
+msgstr "Printo faqet e zgjedhura"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:28
+msgid "Print the whole document"
+msgstr "Printo të gjithë dokumentin"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:29 src/ggvutils.c:58
+msgid "Quarto"
+msgstr "Quarto"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:30
+msgid "Save marked pages to a file"
+msgstr "Ruaj faqet e zgjedhura në një file"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:31 src/ggvutils.c:47
+msgid "Statement"
+msgstr "Statement"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:32 src/ggvutils.c:44
+msgid "Tabloid"
+msgstr "Tabloid"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:33
+msgid "_Document Orientation"
+msgstr "Orientimi i _Dokumentit"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:34
+msgid "_Document Size"
+msgstr "Madhësia e _Dokumentit"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:35 src/ggv-ui.xml.h:23
+msgid "_Edit"
+msgstr "_Ndrysho"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:36 src/ggv-ui.xml.h:24
+msgid "_File"
+msgstr "_File"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:37
+msgid "_First page"
+msgstr "_Faqja e parë"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:38
+msgid "_Go"
+msgstr "_Shko"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:39
+msgid "_Landscape"
+msgstr "_Horizontal"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:40
+msgid "_Last page"
+msgstr "Faqja e _fundit"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:41
+msgid "_Next page"
+msgstr "Faqja në _vazhdim"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:42
+msgid "_Orientation"
+msgstr "_Orientimi"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:43
+msgid "_Portrait"
+msgstr "_Vertikal"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:44
+msgid "_Previous page"
+msgstr "Faqja _paraardhëse"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:45
+msgid "_Print document"
+msgstr "_Printo dokumentin"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:46
+msgid "_Print marked pages"
+msgstr "_Printo faqet e shënuara"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:47
+msgid "_Save marked pages"
+msgstr "_Ruaj faqet e shënuara"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:48
+msgid "_Seascape"
+msgstr "Horizontal i _kthyer"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:49
+msgid "_Size"
+msgstr "_Madhësia"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:50
+msgid "_Upside down"
+msgstr "_Përmbysur"
+
+#: bonobo/ggv-postscript-view-ui.xml.h:51 src/ggv-ui.xml.h:30
+msgid "_View"
+msgstr "_Shfaq"
+
+#: bonobo/ggv-postscript-view.c:875
+#, c-format
+msgid ""
+"Unable to execute print command:\n"
+"%s"
+msgstr ""
+"I pamundur ekzekutimi i komandës së printimit:\n"
+"%s"
+
+#: bonobo/ggv-postscript-view.c:932
+msgid ""
+"No pages have been marked.\n"
+"Do you want to save the whole document?"
+msgstr ""
+"Asnjë faqe e shënuar.\n"
+"Dëshiron të ruash të gjithë dokumentin?"
+
+#: bonobo/ggv-postscript-view.c:957
+msgid "Select a file to save pages as"
+msgstr "Zgjidh një file ku të ruash faqet"
+
+#: bonobo/ggv-postscript-view.c:965 src/ggv-window.c:329
+msgid "PostScript Documents"
+msgstr "Dokumente PostScript"
+
+#: bonobo/ggv-postscript-view.c:971 src/ggv-window.c:335
+msgid "All Files"
+msgstr "Të gjithë files"
+
+#: bonobo/ggv-postscript-view.c:1010
+msgid ""
+"A file with this name already exists.\n"
+"Do you want to overwrite it?"
+msgstr ""
+"Një file me këtë emër ekziston.\n"
+"Dëshiron t'a mbishkruash?"
+
+#: bonobo/ggv-postscript-view.c:1051
+msgid ""
+"No pages have been marked.\n"
+"Do you want to print the whole document?"
+msgstr ""
+"Nuk është shënuar asnjë faqe.\n"
+"Dëshiron të printosh të gjithë dokumentin?"
+
+#: bonobo/ggv-postscript-view.c:2118
+msgid "GhostScript output"
+msgstr "Output i GhostScript"
+
+#: bonobo/ggv-postscript-view.c:2150
+msgid "Document title"
+msgstr "Titulli i dokumentit"
+
+#: bonobo/ggv-postscript-view.c:2153
+msgid "GGV control status"
+msgstr "Gjendja e kontrollit të GGV"
+
+#: bonobo/ggv-postscript-view.c:2156
+msgid "Number of pages"
+msgstr "Numri i faqeve"
+
+#: bonobo/ggv-postscript-view.c:2159
+msgid "Page names"
+msgstr "Emrat e faqeve"
+
+#: bonobo/ggv-postscript-view.c:2162
+msgid "Current page number"
+msgstr "Numri i faqes aktuale"
+
+#: bonobo/ggv-postscript-view.c:2165
+msgid "Document width"
+msgstr "Gjërësia e dokumentit"
+
+#: bonobo/ggv-postscript-view.c:2168
+msgid "Document height"
+msgstr "Larteësia e dokumentit"
+
+#: bonobo/ggv-postscript-view.c:2172
+msgid "Document orientation"
+msgstr "Orientimi i dokumentit"
+
+#: bonobo/ggv-postscript-view.c:2175
+msgid "Default orientation"
+msgstr "Orientimi standart"
+
+#: bonobo/ggv-postscript-view.c:2179
+msgid "Default size"
+msgstr "Përmasa e prezgjedhur"
+
+#: bonobo/ggv-postscript-view.c:2184
+msgid "Override document orientation"
+msgstr "Mos përfill orientimin e dokumentit"
+
+#: bonobo/ggv-postscript-view.c:2188
+msgid "Override document size"
+msgstr "Mos përfill përmasën e faqes"
+
+#: bonobo/ggv-postscript-view.c:2192 ggv.schemas.in.h:21
+msgid "Respect EOF comment"
+msgstr "Rispekto komentin EOF"
+
+#: bonobo/ggv-postscript-view.c:2196
+msgid "Antialiasing"
+msgstr "Antialiasing"
+
+#: bonobo/ggv-sidebar.c:358
+msgid "Toggle marked state of all pages"
+msgstr "Përmbys gjendjen e shënuar për të gjitha faqet"
+
+#: bonobo/ggv-sidebar.c:359
+msgid ""
+"Toggle marked state of all pages: previously marked pages will be unmarked "
+"and unmarked ones will become marked."
+msgstr ""
+"Përmbys gjendjen e shënuar për të gjitha faqet: faqet e shënuara fillimisht "
+"do të kthehen të pashënuara, faqet e pashënuara do të shënohen."
+
+#: bonobo/ggv-sidebar.c:371
+msgid "Toggle marked state of odd pages"
+msgstr "Përmbys gjendjen e shënuar për të gjitha faqet teke"
+
+#: bonobo/ggv-sidebar.c:372
+msgid ""
+"Toggle marked state of odd pages: previously marked odd pages will be "
+"unmarked and unmarked ones will become marked."
+msgstr ""
+"Përmbys gjendjen e shënuar për të gjitha faqet teke: faqet teke të shënuara "
+"fillimisht do të kthehen të pashënuara, faqet e pashënuara do të shënohen."
+
+#: bonobo/ggv-sidebar.c:386
+msgid "Toggle marked state of even pages"
+msgstr "Përmbys gjendjen e shënuar për të gjitha faqet çifte"
+
+#: bonobo/ggv-sidebar.c:387
+msgid ""
+"Toggle marked state of even pages: previously marked even pages will be "
+"unmarked and unmarked ones will become marked."
+msgstr ""
+"Përmbys gjendjen e shënuar për të gjitha faqet çifte: faqet çifte të "
+"shënuara fillimisht do të kthehen të pashënuara, faqet e pashënuara do të "
+"shënohen."
+
+#: bonobo/ggv-sidebar.c:401
+msgid "Clear marked state of all pages"
+msgstr "Pastro gjendjen 'të shënuara' për të gjitha faqet"
+
+#: bonobo/ggv-sidebar.c:402
+msgid "Clear marked state of all pages: all pages will be unmarked."
+msgstr ""
+"Pastro gjendjen 'të shënuara' për të gjitha faqet: të gjitha faqet do të "
+"jenë të pashënuara."
+
+#: ggv.desktop.in.h:1
+msgid "PostScript Viewer"
+msgstr "Shikuesi i PostScript"
+
+#: ggv.desktop.in.h:2
+msgid "View PostScript files"
+msgstr "Shfaq files PostScript"
+
+#: ggv.schemas.in.h:1
+msgid "Antialiased rendering"
+msgstr "Duke vizatuar Antialias"
+
+#: ggv.schemas.in.h:2
+msgid "Antialiasing arguments"
+msgstr "Argumentet e antialiasing"
+
+#: ggv.schemas.in.h:3
+msgid "Autojump"
+msgstr "Kërcim automatik"
+
+#: ggv.schemas.in.h:4
+msgid "Command line arguments for antialiasing."
+msgstr "Argumente nga rreshti i komandës për antialiasing."
+
+#: ggv.schemas.in.h:5
+msgid "Command line used to execute the PostScript interpreter."
+msgstr "Rreshti i komandës i përdorur për të ekzekutuar interpretuesin PostScript."
+
+#: ggv.schemas.in.h:6
+msgid "Coordinate units"
+msgstr "Njësi për koordinatat"
+
+#: ggv.schemas.in.h:7
+msgid "Default document orientation"
+msgstr "Orientimi i prezgjedhur i dokumentit"
+
+#: ggv.schemas.in.h:8
+msgid "Default page size"
+msgstr "Përmasa e prezgjedhur e faqes"
+
+#: ggv.schemas.in.h:9
+msgid "Default zoom factor"
+msgstr "Shkalla e prezgjedhur e zmadhimit"
+
+#: ggv.schemas.in.h:10
+msgid ""
+"If true, the orientation specified by the document will be overriden with "
+"the default orientation."
+msgstr ""
+"Nëse e vërtetë, orientimi i specifikuar nga dokumenti do të shpërfillet në "
+"favor të orientimit të prezgjedhur."
+
+#: ggv.schemas.in.h:11
+msgid "Override document specified orientation"
+msgstr "Injoro orientimin e specifikuar nga dokumenti"
+
+#: ggv.schemas.in.h:12
+msgid "Override document specified page size"
+msgstr "Injoro përmasat e faqes të specifikuara nga dokumenti"
+
+#: ggv.schemas.in.h:13
+msgid "PDF to DSC conversion command"
+msgstr "Komanda për konvertimin nga PDF në DSC"
+
+#: ggv.schemas.in.h:14
+msgid "PDF to PS conversion command"
+msgstr "Komanda për konvertimin nga PDF në PS"
+
+#: ggv.schemas.in.h:15
+msgid "Page flip"
+msgstr "Shfleto faqen"
+
+#: ggv.schemas.in.h:16
+msgid "Panel on right-hand side"
+msgstr "Paneli anësor në krahun e djathtë"
+
+#: ggv.schemas.in.h:17
+msgid "Percentage of the viewable area to move when scrolling."
+msgstr "Përqindja e sipërfaqes së shikueshme kur e rrëshqasim (scrolling)."
+
+#: ggv.schemas.in.h:18
+msgid "Percentage of the viewable area to scroll"
+msgstr "Përqindja e sipërfaqes së dukshme për t'u rreshqitur"
+
+#: ggv.schemas.in.h:19
+msgid "PostScript interpreter command"
+msgstr "Komanda e interpretuesit PostScript"
+
+#: ggv.schemas.in.h:20
+msgid "Printing command"
+msgstr "Komanda e printimit"
+
+#: ggv.schemas.in.h:22
+msgid "Save window geometry"
+msgstr "Ruaj gjeometrinë e dritares"
+
+#: ggv.schemas.in.h:23
+msgid "Show menubar"
+msgstr "Shfaq panelin e menusë"
+
+#: ggv.schemas.in.h:24
+msgid "Show previous visible area when scrolling"
+msgstr "Shfaq sipërfaqen e dukshme paraardhëse në rrëshqitje"
+
+#: ggv.schemas.in.h:25
+msgid "Show side panel"
+msgstr "Shfaq panelin anësor"
+
+#: ggv.schemas.in.h:26
+msgid "Show statusbar"
+msgstr "Shfaq gjendjen"
+
+#: ggv.schemas.in.h:27
+msgid "Show toolbar"
+msgstr "Shfaq instrumentet"
+
+#: ggv.schemas.in.h:28
+msgid "The command line used to convert PDF files to PostScript."
+msgstr "Rreshti i komandës së përdorur për të konvertuar files PDF në PostScript."
+
+#: ggv.schemas.in.h:29
+msgid "The command line used to create PostScript DSC files from PDF files."
+msgstr ""
+"Rreshti i komandës së përdorur për të krijuar files PostScript DSC nga files "
+"PDF."
+
+#: ggv.schemas.in.h:30
+msgid "The command used to unpack files compressed with bzip2."
+msgstr "Komanda e përdorur për të hapur files e kompresuar me bzip2."
+
+#: ggv.schemas.in.h:31
+msgid "The command used to unpack files compressed with gzip."
+msgstr "Komanda e përdorur për të hapur files e kompresuar me gzip."
+
+#: ggv.schemas.in.h:32
+msgid ""
+"The default page size to use when no page size is specified by the document "
+"or when the user wishes to override the size specified in the document."
+msgstr ""
+"Madhësia e dëshiruar e faqes që duhet përdorur kur nuk përcaktohet nga "
+"dokumenti ose kur përdoruesi nuk do të përdorë vlerat e përcaktuara nga "
+"dokumenti."
+
+#: ggv.schemas.in.h:33
+msgid ""
+"The default zoom factor for the document. The value should belong to the "
+"interval [0.05, 30.0]."
+msgstr ""
+"Shkalla e prezgjedhur e zmadhimit për dokumentin. Vlera duhet të përfshihet "
+"në intervalin [0.05, 30.0]."
+
+#: ggv.schemas.in.h:34
+msgid "The height of the viewer's window."
+msgstr "Lartësia e dritares së vizualizuesit."
+
+#: ggv.schemas.in.h:35
+msgid ""
+"The orientation to use when the document defines no orientation or when the "
+"user wishes to override the document specified orientation."
+msgstr ""
+"Orientimi i dëshiruar i faqes që duhet përdorur kur nuk përcaktohet nga "
+"dokumenti ose kur përdoruesi nuk do të përdorë orientimin e përcaktuar nga "
+"dokumenti."
+
+#: ggv.schemas.in.h:36
+msgid "The shell command used to print files."
+msgstr "Komanda e shell e përdorur për të printuar files."
+
+#: ggv.schemas.in.h:37
+msgid "The width of the viewer's window."
+msgstr "Gjërësia e dritares së vizualizuesit."
+
+#: ggv.schemas.in.h:38
+msgid "Toolbar style"
+msgstr "Stili i panelit të instrumenteve"
+
+#: ggv.schemas.in.h:39
+msgid "Unbzip2 command"
+msgstr "Komanda e dekompresimit bzip2"
+
+#: ggv.schemas.in.h:40
+msgid "Ungzip command"
+msgstr "Komanda e dekompresimit gzip"
+
+#: ggv.schemas.in.h:41
+msgid "Units for the coordinate display."
+msgstr "Njësi për vizualizimin e koordinatave të ekranit."
+
+#: ggv.schemas.in.h:42
+msgid "Viewer window height"
+msgstr "Lartësia dritares së vizualizuesit"
+
+#: ggv.schemas.in.h:43
+msgid "Viewer window width"
+msgstr "Gjërësia e dritares së vizualizuesit"
+
+#: ggv.schemas.in.h:44
+msgid "Watch document for changes"
+msgstr "Rifresko paraqitjen kur dokumenti ndryshon"
+
+#: ggv.schemas.in.h:45
+msgid "Whether GGV should automatically flip pages when you scroll to the edge."
+msgstr ""
+"Tregon nëse GGV duhet të shfletojë automatikisht faqet kur e rrëshqisni deri "
+"afër bordit."
+
+#: ggv.schemas.in.h:46
+msgid ""
+"Whether the PostScript display widget should poll the viewed file for "
+"changes and reload it if it changes."
+msgstr ""
+"Tregon nëse widget shfaqës i PostScript duhet të kontrollojë file e shfaqur "
+"dhe t'a rilexojë po të ketë ndryshime."
+
+#: ggv.schemas.in.h:47
+msgid ""
+"Whether the PostScript display widget should use its default page size "
+"instead of the one specified in the document."
+msgstr ""
+"Tregon nëse widget shfaqës i Postscript do të duhet të përdorë madhësinë e "
+"përcaktuar të faqes apo atë të specifikuar në dokument."
+
+#: ggv.schemas.in.h:48
+msgid ""
+"Whether the PostScript display widget will respect the End Of File comment. "
+"If true, the widget will only parse the document until EOF comment."
+msgstr ""
+"Tregon nëse widget shfaqës i PostScript duhet të respektojë komentin End of "
+"File. Nëse po, widget do të analizojë dokumentin vetëm deri tek komenti EOF."
+
+#: ggv.schemas.in.h:49
+msgid "Whether the control should jump to next page when using keyboard to scroll."
+msgstr ""
+"Tregon nëse duhet kaluar tek faqja pasardhëse kur përdoret tastiera për të "
+"rrëshqitur tekstin."
+
+#: ggv.schemas.in.h:50
+msgid "Whether the document should be rendered in an antialiased mode."
+msgstr "Tregon nëse dokumenti do të jepet duke përdorur menyrën antialiasing."
+
+#: ggv.schemas.in.h:51
+msgid "Whether the menubar should be visible by default."
+msgstr "Tregon nëse menubar duhet të jetë e dukshme në default."
+
+#: ggv.schemas.in.h:52
+msgid "Whether the side panel should appear on the right of the display area."
+msgstr ""
+"Tregon nëse paneli anësor duhet të vendoset në krahun e djathtë të zonës së "
+"shfaqur."
+
+#: ggv.schemas.in.h:53
+msgid "Whether the side panel should be visible by default."
+msgstr "Tregon nëse paneli anësor duhet të jetë i dukshëm në default."
+
+#: ggv.schemas.in.h:54
+msgid "Whether the statusbar should be visible by default."
+msgstr "Tregon nëse statusbar duhet të jetë i dukshëm në default."
+
+#: ggv.schemas.in.h:55
+msgid ""
+"Whether the toolbar buttons show icons, text, both or use the GNOME-wide "
+"default."
+msgstr ""
+"Tregon nëse butonat e panelit të instrumentëve duhet të shfaqin ikonat, "
+"tekstin, të dyja apo sipas rregullimit të përgjithshëm të GNOME."
+
+#: ggv.schemas.in.h:56
+msgid "Whether the toolbar should be visible by default."
+msgstr "Tregon nëse paneli i instrumentëve duhet të jetë i dukshëm në default."
+
+#: ggv.schemas.in.h:57
+msgid ""
+"Whether the user wants to see a rectangle outlining the previously visible "
+"area when scrolling."
+msgstr ""
+"Tregon nëse përdoruesi dëshiron të shohë një drejtkëndësh që rrethon zonën "
+"paraardhëse të dukshme kur rrëshqitet teksti."
+
+#: ggv.schemas.in.h:58
+msgid "Whether the viewer should save and restore the window geometry."
+msgstr ""
+"Tregon nëse vizualizuesi duhet të ruajë dhe të ripërdorë gjeometrinë e "
+"dritares."
+
+#: src/ggv-prefs-ui.c:523
+msgid "_Use GNOME defaults"
+msgstr "_Përdor rregullimet standart të GNOME"
+
+#: src/ggv-prefs-ui.c:524
+msgid "Show _both icons and text"
+msgstr "Shfaq _si ikonat ashtu dhe tekstin"
+
+#: src/ggv-prefs-ui.c:525
+msgid "Show only _icons"
+msgstr "Shfaq vetëm _Ikonat"
+
+#: src/ggv-prefs-ui.c:526
+msgid "Show only t_ext"
+msgstr "Shfaq vetëm t_ekstin"
+
+#: src/ggv-prefs-ui.c:559
+msgid "GGV Preferences"
+msgstr "Preferimet e GGV"
+
+#. zoom choice menu
+#: src/ggv-prefs-ui.c:565
+msgid "Default _Zoom:"
+msgstr "Shkalla e _Prezgjedhur e zmadhimit:"
+
+#. auto-fit choice menu
+#: src/ggv-prefs-ui.c:593
+msgid "A_uto-fit mode:"
+msgstr "Përshtatje a_utomatike:"
+
+#. units choice menu
+#: src/ggv-prefs-ui.c:618
+msgid "Coordinate _units:"
+msgstr "Njësitë për _koordinatat:"
+
+#. size choice menu
+#: src/ggv-prefs-ui.c:642
+msgid "_Fallback page size:"
+msgstr "Përmasa e pa_losjes së faqes:"
+
+#: src/ggv-prefs-ui.c:665
+msgid "Override _document size"
+msgstr "Injoro madhësinë e _dokumentit"
+
+#. orientation choice menu
+#: src/ggv-prefs-ui.c:674
+msgid "Fallback _media orientation:"
+msgstr "Orienti_mi i palosjes së faqes:"
+
+#: src/ggv-prefs-ui.c:698
+msgid "O_verride document orientation"
+msgstr "In_joro orientimin e dokumentit"
+
+#. antialiasing
+#: src/ggv-prefs-ui.c:707
+msgid "A_ntialiasing"
+msgstr "A_ntialiasing"
+
+#: src/ggv-prefs-ui.c:718
+msgid "_Respect EOF comments"
+msgstr "_Respekto komentet EOF"
+
+#. watch file
+#: src/ggv-prefs-ui.c:727
+msgid "_Watch file"
+msgstr "Ringarko kur file ndr_yshon"
+
+#: src/ggv-prefs-ui.c:736
+msgid "Document"
+msgstr "Dokument"
+
+#. show side panel
+#: src/ggv-prefs-ui.c:745
+msgid "_Show side panel"
+msgstr "Paneli anësor i _dukshëm"
+
+#: src/ggv-prefs-ui.c:756
+msgid "_Put side panel on the right-hand side"
+msgstr "_Vendos panelin anësor në krahun e djathtë"
+
+#. show menubar
+#: src/ggv-prefs-ui.c:765
+msgid "Show _menubar"
+msgstr "Paneli i _menu i dukshëm"
+
+#. show toolbar
+#: src/ggv-prefs-ui.c:774
+msgid "Show _toolbar"
+msgstr "Paneli i _instrumenteve i dukshëm"
+
+#. show statusbar
+#: src/ggv-prefs-ui.c:784
+msgid "Show statusba_r"
+msgstr "Bllo_ku i gjendjes i dukshëm"
+
+#. save geometry
+#: src/ggv-prefs-ui.c:794
+msgid "Save _geometry"
+msgstr "Ruaj _gjeometrinë"
+
+#: src/ggv-prefs-ui.c:803
+msgid "Layout"
+msgstr "Planimetria"
+
+#: src/ggv-prefs-ui.c:814
+msgid "_Jump to beginning of page"
+msgstr "_Kërce në fillim të faqes"
+
+#: src/ggv-prefs-ui.c:823
+msgid "Automatically _flip pages"
+msgstr "Automatikisht sh_fleto faqet"
+
+#: src/ggv-prefs-ui.c:834
+msgid "Outline _last visible part when scrolling"
+msgstr "Vër në dukje pjesën e _fundit të dukshme kur rrëshqitet"
+
+#: src/ggv-prefs-ui.c:845
+msgid "Amount of _visible area to scroll"
+msgstr "Madhësia e sipërfaqes së dukshme për t'u rrëshqitur (scroll)"
+
+#: src/ggv-prefs-ui.c:858
+msgid "Navigation"
+msgstr "Lundrimi"
+
+#. interpreter
+#: src/ggv-prefs-ui.c:867
+msgid "_Interpreter:"
+msgstr "_Interpretuesi:"
+
+#. antialiasing
+#: src/ggv-prefs-ui.c:887
+msgid "A_ntialiasing:"
+msgstr "A_ntialiasing:"
+
+#. PDF->DSC command
+#: src/ggv-prefs-ui.c:907
+msgid "Convert _PDF to DSC file:"
+msgstr "Konverto file nga _PDF në DSC:"
+
+#. scan PDF command
+#: src/ggv-prefs-ui.c:931
+msgid "Convert _PDF to PS:"
+msgstr "Konverto file nga _PDF në PS:"
+
+#. unzip command: gzip
+#: src/ggv-prefs-ui.c:955
+msgid "_Gzip:"
+msgstr "_Gzip:"
+
+#. unzip command: bzip2
+#: src/ggv-prefs-ui.c:975
+msgid "_Bzip2:"
+msgstr "_Bzip2:"
+
+#: src/ggv-prefs-ui.c:994
+msgid "Ghostscript"
+msgstr "Ghostscript"
+
+#. print command
+#: src/ggv-prefs-ui.c:1003
+msgid "_Print command:"
+msgstr "Komanda e _printimit:"
+
+#: src/ggv-prefs-ui.c:1021
+msgid "Printing"
+msgstr "Duke printuar"
+
+#: src/ggv-ui.xml.h:1
+msgid "About this application"
+msgstr "Informacione mbi këtë program"
+
+#: src/ggv-ui.xml.h:2
+msgid "Cancel"
+msgstr "Anullo"
+
+#: src/ggv-ui.xml.h:3
+msgid "Close this window"
+msgstr "Mbyll këtë dritare"
+
+#: src/ggv-ui.xml.h:4
+msgid "Help for this application"
+msgstr "Ndihmë për programin"
+
+#: src/ggv-ui.xml.h:5
+msgid "Open"
+msgstr "Hap"
+
+#: src/ggv-ui.xml.h:6
+msgid "Open a new PostScript document"
+msgstr "Hap një dokument të ri PostScript"
+
+#: src/ggv-ui.xml.h:7
+msgid "Open in new window"
+msgstr "Hape në një dritare të re"
+
+#: src/ggv-ui.xml.h:8
+msgid "Open in this window"
+msgstr "Hape në këtë dritare"
+
+#: src/ggv-ui.xml.h:9
+msgid "Reload"
+msgstr "Rilexo"
+
+#: src/ggv-ui.xml.h:10
+msgid "Reload current document"
+msgstr "Ringarko dokumentin aktual"
+
+#: src/ggv-ui.xml.h:11
+msgid "Show Side_bar"
+msgstr "Shfaq _panelin anësor"
+
+#: src/ggv-ui.xml.h:12
+msgid "Show _Menus"
+msgstr "Shfaq _Menu-të"
+
+#: src/ggv-ui.xml.h:13
+msgid "Show _Statusbar"
+msgstr "_Shfaq panelin e gjendjes"
+
+#: src/ggv-ui.xml.h:14
+msgid "Show _Toolbar"
+msgstr "Shfaq panelin e ins_trumenteve"
+
+#: src/ggv-ui.xml.h:15
+msgid "Show/hide the menus"
+msgstr "Shfaq/Fshih menu-të"
+
+#: src/ggv-ui.xml.h:16
+msgid "Show/hide the sidebar"
+msgstr "Shfaq/Fshih panelin anësor"
+
+#: src/ggv-ui.xml.h:17
+msgid "Show/hide the statusbar"
+msgstr "Shfaq/Fshih panelin e gjëndjes"
+
+#: src/ggv-ui.xml.h:18
+msgid "Show/hide the toolbar"
+msgstr "Shfaq/Fshih panelin e instrumenteve"
+
+#: src/ggv-ui.xml.h:19
+msgid "Toggle fullscreen mode"
+msgstr "Aktivon/ç'aktivon modalitetin \"ekran i plotë\""
+
+#: src/ggv-ui.xml.h:20
+msgid "_About"
+msgstr "_Informacione"
+
+#: src/ggv-ui.xml.h:21
+msgid "_Close"
+msgstr "_Mbyll"
+
+#: src/ggv-ui.xml.h:22
+msgid "_Contents"
+msgstr "_Përmbajtja"
+
+#: src/ggv-ui.xml.h:25
+msgid "_Full Screen"
+msgstr "Ekran i _Plotë"
+
+#: src/ggv-ui.xml.h:26
+msgid "_Help"
+msgstr "_Ndihmë"
+
+#: src/ggv-ui.xml.h:27
+msgid "_Layout"
+msgstr "_Paraqitja"
+
+#: src/ggv-ui.xml.h:28
+msgid "_Open"
+msgstr "_Hap"
+
+#: src/ggv-ui.xml.h:29
+msgid "_Reload"
+msgstr "_Rilexo"
+
+#: src/ggv-window.c:266 src/ggv-window.c:375 src/ggv-window.c:606
+#: src/ggv-window.c:646 src/ggv-window.c:954
+#, c-format
+msgid ""
+"Unable to load file:\n"
+"%s"
+msgstr ""
+"I pamundur leximi i file:\n"
+"%s"
+
+#: src/ggv-window.c:302 src/ggv-window.c:1036
+msgid "GGV: no document loaded"
+msgstr "GGV: asnjë dokument i ngarkuar"
+
+#: src/ggv-window.c:318
+msgid "Select a PostScript document"
+msgstr "Zgjidh një dokument PostScript"
+
+#: src/ggv-window.c:410
+#, c-format
+msgid ""
+"Unable to reload file:\n"
+"%s"
+msgstr ""
+"I pamundur rileximi i file:\n"
+"%s"
+
+#: src/ggv-window.c:521
+msgid "Jaka Mocnik (current maintainer)"
+msgstr "Jaka Mocnik (mirëmbajtësi aktual)"
+
+#: src/ggv-window.c:531
+msgid "And many more..."
+msgstr "Dhe shumë të tjerë..."
+
+#: src/ggv-window.c:538
+msgid "translator-credits"
+msgstr "Laurent Dhima <laurenti@alblinux.net>"
+
+#: src/ggv-window.c:552
+msgid "Gnome Ghostview"
+msgstr "Gnome Ghostview"
+
+#: src/ggv-window.c:555
+msgid "The GNOME PostScript document previewer"
+msgstr "Vizualizues i dokumenteve PostScript për GNOME"
+
+#: src/ggv-window.c:979
+msgid "Open recent files"
+msgstr "Hap files e përdorur së fundmi"
+
+#: src/ggv-window.c:1079
+msgid "Open a file."
+msgstr "Hap një file."
+
+#: src/ggv-window.c:1231
+msgid " - GGV"
+msgstr " - GGV"
+
+#: src/ggv-window.c:1322
+#, c-format
+msgid ""
+"Unable to reload file after it changed:\n"
+"%s"
+msgstr ""
+"I pamundur rileximi i file mbas ndryshimit:\n"
+"%s"
+
+#: src/ggvutils.c:71
+msgid "Portrait"
+msgstr "Vertikale"
+
+#: src/ggvutils.c:72
+msgid "Landscape"
+msgstr "Horizontale"
+
+#: src/ggvutils.c:73
+msgid "Upside Down"
+msgstr "Përmbysur"
+
+#: src/ggvutils.c:74
+msgid "Seascape"
+msgstr "Horizontale e invertuar (seascape)"
+
+#: src/ggvutils.c:82
+msgid "inch"
+msgstr "inch"
+
+#: src/ggvutils.c:83
+msgid "mm"
+msgstr "mm"
+
+#: src/ggvutils.c:84
+msgid "cm"
+msgstr "cm"
+
+#: src/ggvutils.c:85
+msgid "point"
+msgstr "pikë"
+
+#: src/ggvutils.c:107
+msgid "None"
+msgstr "Asnjë"
+
+#: src/ggvutils.c:107
+msgid "Fit to page width"
+msgstr "Përshtatja gjërësisë së faqes"
+
+#: src/ggvutils.c:107
+msgid "Fit to page size"
+msgstr "Përshtatja përmasave të faqes"
+
+#: src/ggvutils.c:317
+#, c-format
+msgid "Unable to load ggv stock icon '%s'\n"
+msgstr "Nuk arrij të lexoj ggv stock icon '%s'\n"
+
+#: src/gtkgs.c:379
+msgid "No document loaded."
+msgstr "Nuk është ngarkuar asnjë dokument."
+
+#: src/gtkgs.c:492
+msgid "File is not a valid PostScript document."
+msgstr "Ky file nuk është një dokument i vlefshëm PostScript."
+
+#: src/gtkgs.c:1019
+msgid "Broken pipe."
+msgstr "Pipe e ndërprerë."
+
+#: src/gtkgs.c:1208
+msgid "Interpreter failed."
+msgstr "Interpretuesi dështoi."
+
+#. report error
+#: src/gtkgs.c:1312
+#, c-format
+msgid "Error while decompressing file %s:\n"
+msgstr "Gabim gjatë dekompresimit të file %s:\n"
+
+#: src/gtkgs.c:1418
+#, c-format
+msgid "Error while converting pdf file %s:\n"
+msgstr "Gabim gjatë konvertimit të file pdf %s:\n"
+
+#: src/gtkgs.c:1744
+#, c-format
+msgid "Cannot open file %s.\n"
+msgstr "Nuk arrij të hap file %s.\n"
+
+#: src/gtkgs.c:1746
+msgid "File is not readable."
+msgstr "File është i palexueshëm."
+
+#: src/gtkgs.c:1765
+#, c-format
+msgid "Error while scanning file %s\n"
+msgstr "Gabim gjatë skanimit të file %s\n"
+
+#: src/gtkgs.c:1768
+msgid "The file is not a PostScript document."
+msgstr "Ky file nuk është një dokument PostScript."
+
+#: src/gtkgs.c:1800
+msgid "Document loaded."
+msgstr "Dokumenti u ngarkua."
+
+#: src/main.c:75
+#, c-format
+msgid "Invalid geometry string \"%s\"\n"
+msgstr "Stringë gjeometrike e pasaktë \"%s\"\n"
+
+#: src/main.c:199
+msgid "Specify the number of empty windows to open."
+msgstr "Përcakto numrin e dritareve bosh që duhen hapur."
+
+#: src/main.c:200
+msgid "Number of empty windows"
+msgstr "Numri i dritareve bosh"
+
+#: src/main.c:202
+msgid "X geometry specification (see \"X\" man page)."
+msgstr "Pronësitë e gjeometrisë X (shiko faqen e manualit të  \"X\")."
+
+#: src/main.c:203
+msgid "GEOMETRY"
+msgstr "GJEOMETRIA"
+
+#: src/main.c:242
+#, c-format
+msgid "Failed to initialize GConf subsystem: %s"
+msgstr "E pamundur nisja e nënsistemit GConf: %s"
+
+#: src/main.c:248
+msgid "Failed to initialize Bonobo!\n"
+msgstr "E pamundur nisja e Bonobo!\n"
+
