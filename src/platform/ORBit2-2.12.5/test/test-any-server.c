@@ -10,11 +10,7 @@ do_print(PortableServer_Servant servant,
 	 const CORBA_any *any,
 	 CORBA_Environment *ev);
 
-PortableServer_ServantBase__epv base_epv = {
-	NULL,
-	NULL,
-	NULL
-};
+PortableServer_ServantBase__epv base_epv = { .finalize = NULL };
 
 POA_TestAny__epv TestAny_epv = { NULL, do_print };
 POA_TestAny__vepv poa_TestAny_vepv = { &base_epv, &TestAny_epv };
@@ -24,7 +20,6 @@ int
 main (int argc, char *argv[])
 {
 	FILE *iorfile;
-	PortableServer_ObjectId *objid;
 	PortableServer_POA poa;
 
 	CORBA_Environment ev;
@@ -42,7 +37,7 @@ main (int argc, char *argv[])
 	PortableServer_POAManager_activate(
 		PortableServer_POA__get_the_POAManager(poa, &ev), &ev);
 
-	objid = PortableServer_POA_activate_object(poa,
+	PortableServer_POA_activate_object(poa,
 						   &poa_TestAny_servant, 
 						   &ev);
 

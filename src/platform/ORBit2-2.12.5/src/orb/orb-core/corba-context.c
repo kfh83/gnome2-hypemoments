@@ -120,7 +120,7 @@ CORBA_Context_set_values(CORBA_Context ctx,
 			 const CORBA_NVList values,
 			 CORBA_Environment * ev)
 {
-  int i;
+  guint i;
 
   for(i = 0; i < values->list->len; i++)
     {
@@ -145,7 +145,7 @@ typedef struct {
 static gboolean
 list_has_key (CORBA_NVList list, const char *key)
 {
-	int i;
+	guint i;
 
 	for (i = 0; i < list->list->len; i++) {
 		CORBA_NamedValue *nvp;
@@ -181,19 +181,19 @@ ctx_get_values (CORBA_Context      ctx,
 		CORBA_Flags        op_flags,
 		const CORBA_char  *prop_name,
 		CORBA_NVList      *values,
-		gint               is_wc,
+		gint               prefix_len,
 		CORBA_Environment *ev)
 {
 	gboolean go_up = FALSE;
 
-	if (is_wc >= 0) {
+	if (prefix_len >= 0) {
 		CTXSearchInfo csi;
   
 		csi.ctx = ctx;
 		csi.prop_name = prop_name;
 		csi.values = *values;
 		csi.ev = ev;
-		csi.len = is_wc;
+		csi.len = prefix_len;
 
 		if (ctx->mappings)
 			g_hash_table_foreach (
@@ -218,7 +218,7 @@ ctx_get_values (CORBA_Context      ctx,
 	if (go_up && ctx->parent_ctx &&
 	    !(op_flags & CORBA_CTX_RESTRICT_SCOPE))
 		ctx_get_values (ctx->parent_ctx, op_flags,
-				prop_name, values, is_wc, ev);
+				prop_name, values, prefix_len, ev);
 }
 
 void
@@ -229,8 +229,8 @@ CORBA_Context_get_values (CORBA_Context      ctx,
 			  CORBA_NVList      *values,
 			  CORBA_Environment *ev)
 {
-	char *ctmp;
-	int wc_pos;
+	gsize len;
+	gint  prefix_len;
 
 	if (start_scope && *start_scope) {
 		while (ctx && (!ctx->the_name ||
@@ -244,16 +244,18 @@ CORBA_Context_get_values (CORBA_Context      ctx,
 		}
 	}
 
-	ctmp = strchr (prop_name, '*');
-	if (ctmp)
-		wc_pos = ctmp - prop_name;
-	else
-		wc_pos = -1;
-
 	CORBA_ORB_create_list (CORBA_OBJECT_NIL, 0, values, ev);
 
-	ctx_get_values (ctx, op_flags, prop_name, values,
-			(prop_name [strlen (prop_name) - 1] == '*'), ev);
+	/* An empty name lists every property. */
+	len = strlen (prop_name);
+	if (len == 0)
+		prefix_len = 0;
+	else if (prop_name [len - 1] == '*')
+		prefix_len = len - 1;
+	else
+		prefix_len = -1;
+
+	ctx_get_values (ctx, op_flags, prop_name, values, prefix_len, ev);
 
 	if ((*values)->list->len == 0) {
 		CORBA_NVList_free (*values, ev);
@@ -263,15 +265,18 @@ CORBA_Context_get_values (CORBA_Context      ctx,
 	}
 }
 
-static void
-delete_props (gpointer key, gpointer value, CTXSearchInfo *csi)
+static gboolean
+delete_props (gpointer key, gpointer value, gpointer user_data)
 {
-	if (strncmp (key, csi->prop_name, csi->len))
-		return;
+	CTXSearchInfo *csi = user_data;
 
-	g_hash_table_remove (csi->ctx->mappings, key);
+	if (strncmp (key, csi->prop_name, csi->len))
+		return FALSE;
+
 	g_free (key);
 	g_free (value);
+
+	return TRUE;
 }
 
 void
@@ -300,12 +305,13 @@ CORBA_Context_delete_values (CORBA_Context      ctx,
 		csi.ev = ev;
 		csi.len = wc_pos;
 
-		g_hash_table_foreach (ctx->mappings, (GHFunc) delete_props, &csi);
+		g_hash_table_foreach_remove (ctx->mappings, delete_props, &csi);
 	} else {
 		gpointer old_nom, old_value;
 
 		if (g_hash_table_lookup_extended (
 			ctx->mappings, prop_name, &old_nom, &old_value)) {
+			g_hash_table_remove (ctx->mappings, prop_name);
 			g_free (old_nom);
 			g_free (old_value);
 		}
@@ -339,7 +345,7 @@ ORBit_Context_marshal (CORBA_Context                   ctx,
 {
 	CORBA_unsigned_long  real_nitems, ltmp;
 	guchar              *marker;
-	int                  i;
+	guint                i;
 
 	marker = giop_send_buffer_append_aligned (buf, &nitems, 4);
 
@@ -412,7 +418,7 @@ ORBit_Context_demarshal (CORBA_Context   parent,
 		if ((buf->cur + keylen) > buf->end ||
 		    (buf->cur + keylen) < buf->cur)
 			goto errout;
-		key = buf->cur;
+		key = (char *) buf->cur;
 		buf->cur += keylen;
 		i++;
 
@@ -429,7 +435,7 @@ ORBit_Context_demarshal (CORBA_Context   parent,
 		if ((buf->cur + vallen) > buf->end ||
 		    (buf->cur + vallen) < buf->cur)
 			goto errout;
-		value = buf->cur;
+		value = (char *) buf->cur;
 		buf->cur += vallen;
 		i++;
 

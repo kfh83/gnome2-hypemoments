@@ -68,7 +68,7 @@ typedef struct {
 		0, 0, NULL, NULL,					\
 		#nom,                                                   \
 		"IDL:omg.org/CORBA/" #nom ":1.0",			\
-		NULL, CORBA_OBJECT_NIL, -1				\
+		NULL, NULL, -1, 0, 0, 0					\
 }
 
 #define CORBA_tk_Object CORBA_tk_objref
@@ -81,13 +81,15 @@ typedef struct {
 ORBIT2_MAYBE_CONST struct CORBA_TypeCode_struct TC_null_struct = {
 	{&ORBit_TypeCode_epv, ORBIT_REFCOUNT_STATIC},
 	CORBA_tk_null, 0, 0, -1, 0, 0, NULL,
-	CORBA_OBJECT_NIL, "null", "IDL:omg.org/CORBA/Null:1.0"
+	CORBA_OBJECT_NIL, "null", "IDL:omg.org/CORBA/Null:1.0",
+	NULL, NULL, -1, 0, 0, 0
 };
 
 ORBIT2_MAYBE_CONST struct CORBA_TypeCode_struct TC_void_struct = {
 	{&ORBit_TypeCode_epv, ORBIT_REFCOUNT_STATIC},
 	CORBA_tk_void, 0, 0, -1, 0, 0, NULL,
-	CORBA_OBJECT_NIL, "void", "IDL:omg.org/CORBA/void:1.0"
+	CORBA_OBJECT_NIL, "void", "IDL:omg.org/CORBA/void:1.0",
+	NULL, NULL, -1, 0, 0, 0
 };
 
 DEF_TC_BASIC(char, ORBIT_ALIGNOF_CORBA_CHAR);
@@ -248,7 +250,7 @@ static void
 ORBit_TypeCode_free_fn (ORBit_RootObject obj_in)
 {
 	CORBA_TypeCode tc = (CORBA_TypeCode) obj_in;
-	int i;
+	guint i;
 
 	g_free ((char*)(tc->name));
 	g_free ((char*)(tc->repo_id));
@@ -322,7 +324,7 @@ CDR_get_const_string(GIOPRecvBuffer *buf, char **ptr)
   if((buf->cur + len) > buf->end
      || (buf->cur + len) < buf->cur)
     return TRUE;
-  *ptr = g_memdup(buf->cur, len);
+  *ptr = g_memdup2(buf->cur, len);
   buf->cur += len;
 
   return FALSE;
@@ -332,7 +334,7 @@ static CORBA_short
 ORBit_TC_find_c_alignment (CORBA_TypeCode tc)
 {
 	CORBA_short retval = 1;
-	int         i;
+	guint       i;
 
 	while (tc->kind == CORBA_tk_alias)
 		tc = tc->subtypes[0];
@@ -595,7 +597,7 @@ typecode_equiv_internal (CORBA_TypeCode obj,
 			 gboolean       strict_equal,
 			 CORBA_Environment *ev)
 {
-	int i;
+	guint i;
 
 	g_return_val_if_fail (tc != NULL, CORBA_FALSE);
 	g_return_val_if_fail (obj != NULL, CORBA_FALSE);
@@ -1053,21 +1055,21 @@ static const TkInfo tk_info[CORBA_tk_last]= {
 	{ TK_EMPTY, NULL, NULL, TC_CORBA_any }, /* tk_any */
 	{ TK_EMPTY, NULL, NULL, TC_CORBA_TypeCode }, /* tk_TypeCode */
         { TK_EMPTY, NULL, NULL, TC_CORBA_Principal }, /* tk_Principal */
-	{ TK_COMPLEX, tc_enc_tk_objref, tc_dec_tk_objref }, /* tk_objref */
-	{ TK_COMPLEX, tc_enc_tk_struct, tc_dec_tk_struct }, /* tk_struct */
-        { TK_COMPLEX, tc_enc_tk_union, tc_dec_tk_union }, /* tk_union */
-        { TK_COMPLEX, tc_enc_tk_enum, tc_dec_tk_enum }, /* tk_enum */
-        { TK_SIMPLE, tc_enc_tk_string, tc_dec_tk_string }, /* tk_string */
-        { TK_COMPLEX, tc_enc_tk_sequence, tc_dec_tk_sequence }, /* tk_sequence */
-        { TK_COMPLEX, tc_enc_tk_array, tc_dec_tk_array }, /* tk_array */
-        { TK_COMPLEX, tc_enc_tk_alias, tc_dec_tk_alias }, /* tk_alias */
-        { TK_COMPLEX, tc_enc_tk_except, tc_dec_tk_except }, /* tk_except */
+	{ TK_COMPLEX, tc_enc_tk_objref, tc_dec_tk_objref, NULL }, /* tk_objref */
+	{ TK_COMPLEX, tc_enc_tk_struct, tc_dec_tk_struct, NULL }, /* tk_struct */
+        { TK_COMPLEX, tc_enc_tk_union, tc_dec_tk_union, NULL }, /* tk_union */
+        { TK_COMPLEX, tc_enc_tk_enum, tc_dec_tk_enum, NULL }, /* tk_enum */
+        { TK_SIMPLE, tc_enc_tk_string, tc_dec_tk_string, NULL }, /* tk_string */
+        { TK_COMPLEX, tc_enc_tk_sequence, tc_dec_tk_sequence, NULL }, /* tk_sequence */
+        { TK_COMPLEX, tc_enc_tk_array, tc_dec_tk_array, NULL }, /* tk_array */
+        { TK_COMPLEX, tc_enc_tk_alias, tc_dec_tk_alias, NULL }, /* tk_alias */
+        { TK_COMPLEX, tc_enc_tk_except, tc_dec_tk_except, NULL }, /* tk_except */
         { TK_EMPTY, NULL, NULL, TC_CORBA_long_long}, /* tk_longlong */
         { TK_EMPTY, NULL, NULL, TC_CORBA_unsigned_long_long }, /* tk_ulonglong */
         { TK_EMPTY, NULL, NULL, TC_CORBA_long_double }, /* tk_longdouble */
         { TK_EMPTY, NULL, NULL, TC_CORBA_wchar }, /* tk_wchar */
-	{ TK_SIMPLE, tc_enc_tk_wstring, tc_dec_tk_wstring}, /* tk_wstring */
-	{ TK_SIMPLE, tc_enc_tk_fixed, tc_dec_tk_fixed} /* tk_fixed */
+	{ TK_SIMPLE, tc_enc_tk_wstring, tc_dec_tk_wstring, NULL }, /* tk_wstring */
+	{ TK_SIMPLE, tc_enc_tk_fixed, tc_dec_tk_fixed, NULL } /* tk_fixed */
 };
 
 ORBIT2_MAYBE_CONST ORBit_RootObject_Interface ORBit_TypeCode_epv = {
@@ -1098,7 +1100,7 @@ tc_dec (CORBA_TypeCode  *t,
 
 		if (lkind != CORBA_tk_recursive) {
 			g_warning ("%s: invalid CORBA_TCKind, lkind=%lu",
-				   G_GNUC_FUNCTION, (unsigned long int) lkind);
+				   __func__, (unsigned long int) lkind);
 			return TRUE;
 		}
 

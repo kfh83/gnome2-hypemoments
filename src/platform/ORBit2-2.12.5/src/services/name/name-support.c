@@ -7,7 +7,7 @@ ORBit_string_to_CosNaming_Name (const CORBA_char *string,
   CosNaming_Name *retval = CosNaming_Name__alloc ();
   GPtrArray *ids = g_ptr_array_new ();
   GPtrArray *kinds = g_ptr_array_new ();
-  gint pos = 0, i, len;
+  guint pos = 0, i, len;
   gboolean used = FALSE;
   GPtrArray *append_to;
 
@@ -126,7 +126,7 @@ ORBit_CosNaming_Name_to_string (const CosNaming_Name *name)
 {
   GString *str = g_string_new ("");  
   CORBA_char *retval;
-  gint i;
+  guint i;
 
   for (i = 0; i < name->_length; i++)
     {

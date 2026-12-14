@@ -161,7 +161,7 @@ ORBit_imodule_setup_label_any (CORBA_TypeCode  tc,
 					       IDL_BINOP (node).left,
 					       IDL_BINOP (node).right);
 		else
-			val = _IDL_unaryop_eval (IDL_BINOP (node).op,
+			val = _IDL_unaryop_eval (IDL_UNARYOP (node).op,
 					       IDL_UNARYOP (node).operand);
 
 		ORBit_imodule_jam_int (val, tc, label->_value);
@@ -169,7 +169,7 @@ ORBit_imodule_setup_label_any (CORBA_TypeCode  tc,
 		break;
 	}
 	case IDLN_IDENT: {
-		CORBA_long val;
+		guint val;
 
 		g_assert (label->_type->kind == CORBA_tk_enum);
 		for (val = 0; val < label->_type->sub_parts; val++)
@@ -292,13 +292,19 @@ ORBit_imodule_register_typecode (GHashTable     *typecodes,
 		CORBA_Object_duplicate ((CORBA_Object) tc, NULL));
 }
 
+static void
+typecode_release (gpointer tc)
+{
+	CORBA_Object_release (tc, NULL);
+}
+
 GHashTable *
 ORBit_imodule_new_typecodes (void)
 {
 	return g_hash_table_new_full (
 			g_str_hash, g_str_equal,
 			g_free,
-			(GDestroyNotify) CORBA_Object_release);
+			typecode_release);
 }
 
 void
@@ -309,7 +315,7 @@ ORBit_imodule_free_typecodes (GHashTable *typecodes)
 
 typedef struct {
 	CORBA_sequence_CORBA_TypeCode *sequence;
-	int                            iter;
+	CORBA_unsigned_long            iter;
 } TypecodesHashIter;
 
 static void

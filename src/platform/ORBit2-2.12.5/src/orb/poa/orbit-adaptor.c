@@ -143,7 +143,7 @@ ORBit_adaptor_setup (ORBit_ObjectAdaptor adaptor,
 static ORBit_ObjectAdaptor
 ORBit_adaptor_find (CORBA_ORB orb, ORBit_ObjectKey *objkey)
 {
-	gint32 adaptorId;
+	guint32 adaptorId;
 	ORBit_ObjectAdaptor adaptor;
 
 	if (!objkey)
@@ -152,20 +152,21 @@ ORBit_adaptor_find (CORBA_ORB orb, ORBit_ObjectKey *objkey)
 	if (objkey->_length < ORBIT_ADAPTOR_PREFIX_LEN)
 		return NULL;
 
-	memcpy (&adaptorId, objkey->_buffer, sizeof (gint32));
+	memcpy (&adaptorId, objkey->_buffer, sizeof (adaptorId));
 
-	if (adaptorId < 0 || adaptorId >= orb->adaptors->len)
+	if (adaptorId >= orb->adaptors->len)
 		return NULL;
 
 	LINK_MUTEX_LOCK (ORBit_RootObject_lifecycle_lock);
 	{
-		if ((adaptor = g_ptr_array_index (orb->adaptors, adaptorId)))
+		if ((adaptor = g_ptr_array_index (orb->adaptors, adaptorId))) {
 			if (memcmp (objkey->_buffer,
 				    adaptor->adaptor_key._buffer,
 				    ORBIT_ADAPTOR_PREFIX_LEN))
 				adaptor = NULL;
 			else
 				ORBit_RootObject_duplicate_T (adaptor);
+		}
 	}
 	LINK_MUTEX_UNLOCK (ORBit_RootObject_lifecycle_lock);
 

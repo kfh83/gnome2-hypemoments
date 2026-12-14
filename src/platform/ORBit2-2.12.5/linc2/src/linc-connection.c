@@ -27,6 +27,8 @@
 
 static GObjectClass *parent_class = NULL;
 
+G_DEFINE_TYPE (LinkConnection, link_connection, G_TYPE_OBJECT)
+
 enum {
 	BROKEN,
 	BLOCKING,
@@ -980,7 +982,7 @@ write_data_T (LinkConnection *cnx, QueuedWrite *qw)
 		else {
 			bytes_written += n;
 
-			while (qw->nvecs > 0 && n >= qw->vecs->iov_len) {
+			while (qw->nvecs > 0 && (gsize) n >= qw->vecs->iov_len) {
 				n -= qw->vecs->iov_len;
 				qw->nvecs--;
 				qw->vecs++;
@@ -1268,33 +1270,6 @@ link_connection_class_init (LinkConnectionClass *klass)
 			      G_TYPE_NONE, 1, G_TYPE_ULONG);
 
 	parent_class = g_type_class_peek_parent (klass);
-}
-
-GType
-link_connection_get_type (void)
-{
-	static GType object_type = 0;
-
-	if (!object_type) {
-		static const GTypeInfo object_info = {
-			sizeof (LinkConnectionClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) link_connection_class_init,
-			NULL,           /* class_finalize */
-			NULL,           /* class_data */
-			sizeof (LinkConnection),
-			0,              /* n_preallocs */
-			(GInstanceInitFunc) link_connection_init,
-		};
-      
-		object_type = g_type_register_static (G_TYPE_OBJECT,
-						      "LinkConnection",
-						      &object_info,
-						      0);
-	}  
-
-	return object_type;
 }
 
 

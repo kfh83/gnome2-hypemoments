@@ -37,22 +37,26 @@ ORBit_gather_alloc_info (CORBA_TypeCode tc)
 		return sizeof (CORBA_Object);
 	case CORBA_tk_except:
 	case CORBA_tk_struct: {
-		int i, sum;
+		CORBA_unsigned_long i;
+		gsize               sum = 0;
 
-		for (sum = i = 0; i < tc->sub_parts; i++) {
-			sum = GPOINTER_TO_INT (ALIGN_ADDRESS (sum, tc->subtypes[i]->c_align));
+		for (i = 0; i < tc->sub_parts; i++) {
+			sum = GPOINTER_TO_SIZE (ALIGN_ADDRESS (sum, tc->subtypes[i]->c_align));
 			sum += ORBit_gather_alloc_info (tc->subtypes[i]);
 		}
-		sum = GPOINTER_TO_INT (ALIGN_ADDRESS (sum, tc->c_align));
+		sum = GPOINTER_TO_SIZE (ALIGN_ADDRESS (sum, tc->c_align));
 
 		return sum;
 	}
 	case CORBA_tk_union: {
-		int i, n, align, prevalign, prev, sum;
+		CORBA_unsigned_long i;
+		int                 n, align, prevalign;
+		gsize               prev = 0, sum;
+
 		sum = ORBit_gather_alloc_info (tc->discriminator);
 		n = -1;
 		align = 1;
-		for (prev = prevalign = i = 0; i < tc->sub_parts; i++) {
+		for (i = 0; i < tc->sub_parts; i++) {
 			prevalign = align;
 			align = tc->subtypes[i]->c_align;
 			if (align > prevalign)
@@ -61,9 +65,9 @@ ORBit_gather_alloc_info (CORBA_TypeCode tc)
 			prev = MAX (prev, ORBit_gather_alloc_info (tc->subtypes[i]));
 		}
 		if (n >= 0)
-			sum = GPOINTER_TO_INT (ALIGN_ADDRESS (sum, tc->subtypes[n]->c_align));
+			sum = GPOINTER_TO_SIZE (ALIGN_ADDRESS (sum, tc->subtypes[n]->c_align));
 		sum += prev;
-		sum = GPOINTER_TO_INT (ALIGN_ADDRESS (sum, tc->c_align));
+		sum = GPOINTER_TO_SIZE (ALIGN_ADDRESS (sum, tc->c_align));
 		return sum;
 	}
 	case CORBA_tk_wstring:
@@ -177,7 +181,7 @@ ORBit_marshal_value (GIOPSendBuffer *buf,
 	case CORBA_tk_union: {
 		gconstpointer	discrim, body;
 		CORBA_TypeCode 	subtc;
-		int             sz = 0;
+		gsize           sz = 0;
 
 		discrim = *val = ALIGN_ADDRESS (*val, MAX (tc->discriminator->c_align, tc->c_align));
 		ORBit_marshal_value (buf, val, tc->discriminator);
@@ -343,13 +347,13 @@ ORBit_get_union_tag (CORBA_TypeCode union_tc,
 {
 	CORBA_TypeCode retval = CORBA_OBJECT_NIL;
 	glong          discrim_val;
-	int            i;
+	guint          i;
 
 	discrim_val = ORBit_get_union_switch (
 		union_tc->discriminator, val, update);
 
 	for (i = 0; i < union_tc->sub_parts; i++) {
-		if (i == union_tc->default_index)
+		if (union_tc->default_index >= 0 && i == (guint) union_tc->default_index)
 			continue;
 
 		if (union_tc->sublabels [i] == discrim_val) {
@@ -394,7 +398,7 @@ ORBit_demarshal_value (CORBA_TypeCode  tc,
 		       GIOPRecvBuffer *buf,
 		       CORBA_ORB       orb)
 {
-	CORBA_long i;
+	CORBA_unsigned_long i;
 
 	SKIP_ALIAS (tc);
 
@@ -567,7 +571,7 @@ ORBit_demarshal_value (CORBA_TypeCode  tc,
 		CORBA_TypeCode  subtc;
 		gpointer        discrim;
 		gpointer        body;
-		int	        sz = 0;
+		gsize	        sz = 0;
 
 		discrim = *val = ALIGN_ADDRESS (*val, MAX (tc->discriminator->c_align, tc->c_align));
 		if (ORBit_demarshal_value (tc->discriminator, val, buf, orb))
@@ -597,7 +601,7 @@ ORBit_demarshal_value (CORBA_TypeCode  tc,
 		if ((buf->cur + i) > buf->end
 		    || (buf->cur + i) < buf->cur)
 			return TRUE;
-		*(char **)*val = CORBA_string_dup (buf->cur);
+		*(char **)*val = CORBA_string_dup ((const CORBA_char *) buf->cur);
 		*val = ((guchar *)*val) + sizeof (CORBA_char *);
 		buf->cur += i;
 		break;
@@ -792,7 +796,7 @@ ORBit_copy_value_core (gconstpointer *val,
 		       gpointer      *newval,
 		       CORBA_TypeCode tc)
 {
-	CORBA_long i;
+	guint i;
 	gconstpointer pval1; 
 	gpointer pval2;
 
@@ -1003,7 +1007,7 @@ ORBit_value_equivalent (gpointer *a, gpointer *b,
 			CORBA_Environment *ev)
 {
 	gboolean ret;
-	int i;
+	guint i;
 
 	SKIP_ALIAS (tc);
 
@@ -1084,7 +1088,7 @@ ORBit_value_equivalent (gpointer *a, gpointer *b,
 
 	case CORBA_tk_struct:
 	case CORBA_tk_except: {
-		int i;
+		guint i;
 
 		*a = ALIGN_ADDRESS (*a, tc->c_align);
 		*b = ALIGN_ADDRESS (*b, tc->c_align);
@@ -1357,7 +1361,7 @@ void
 ORBit_sequence_concat (gpointer      sequence,
 		       gconstpointer append)
 {
-	gint  i;	
+	guint i;	
 	guint element_size;
 	guchar *src;
 	CORBA_TypeCode tc, subtc;

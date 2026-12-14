@@ -39,11 +39,7 @@ impl_Test_op(impl_POA_Test * servant,
 
 /*** epv structures ***/
 
-static PortableServer_ServantBase__epv impl_Test_base_epv = {
-   NULL,			/* _private data */
-   (gpointer) & impl_Test__destroy,     /* finalize routine */
-   NULL,			/* default_POA routine */
-};
+static PortableServer_ServantBase__epv impl_Test_base_epv = { .finalize = (gpointer) &impl_Test__destroy };
 static POA_Test__epv impl_Test_epv = {
    NULL,			/* _private */
    (gpointer) & impl_Test_op,
@@ -186,6 +182,11 @@ get_procmem (void) {
 		long mem_usage_start = 0;         \
 		long mem_usage_end   = 0;         \
 		long i = 0;                       \
+		/* Touch memory for the first time outside the measurement. */ \
+		get_procmem ();                   \
+		for (i = 0; i < (N); ++i) {       \
+		        (CALL);                   \
+		}                                 \
 		mem_usage_start = get_procmem (); \
 		for (i = 0; i < (N); ++i) {       \
 		        (CALL);                   \

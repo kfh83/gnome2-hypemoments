@@ -12,7 +12,7 @@
 #ifndef _LINK_PROTOCOL_H_
 #define _LINK_PROTOCOL_H_
 
-#include <glib/gmacros.h>
+#include <glib.h>
 
 G_BEGIN_DECLS
 
@@ -70,9 +70,9 @@ struct _LinkProtocolInfo {
 	gpointer                    dummy[8];
 };
 
-LinkProtocolInfo * const link_protocol_find     (const char *name);
-LinkProtocolInfo * const link_protocol_find_num (const int   family);
-LinkProtocolInfo * const link_protocol_all      (void);
+LinkProtocolInfo        *link_protocol_find      (const char *name);
+LinkProtocolInfo        *link_protocol_find_num  (const int   family);
+LinkProtocolInfo        *link_protocol_all       (void);
 char                    *link_get_tmpdir        (void);
 void                     link_set_tmpdir        (const char *dir);
 void                     link_use_local_hostname (gboolean use);

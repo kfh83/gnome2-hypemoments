@@ -17,33 +17,24 @@ typedef enum {
 
 #ifndef G_ENABLE_DEBUG
 
-/*static inline void dprintf (OrbitDebugFlags flags, const char *format, ...) { };*/
-#ifdef G_HAVE_ISO_VARARGS
-#  define dprintf(...)
-#  define tprintf(...)
-#elif defined(G_HAVE_GNUC_VARARGS)
-#  define dprintf(args...)
-#  define tprintf(args...)
-#else
-/* This sucks for compatibility - fix your compiler */
-#define MESSAGES (OrbitDebugFlags)0
-#define TYPES    (OrbitDebugFlags)0
-#define OBJECTS  (OrbitDebugFlags)0
-#define GIOP     (OrbitDebugFlags)0
-#define ERRORS   (OrbitDebugFlags)0
-static inline void dprintf (OrbitDebugFlags flags, const char *format, ...)
-{
-}
-static inline void tprintf (const char *format, ...)
-{
-}
-#endif
+#include <stdio.h>
+
+/* The compiler still checks the arguments, but they are never evaluated. */
+#define dprintf(type, ...) G_STMT_START {		\
+	if (FALSE)					\
+		fprintf (stderr, __VA_ARGS__);		\
+	} G_STMT_END
+#define tprintf(...) dprintf (TRACES, __VA_ARGS__)
 
 #define dump_arg(a,b)
 
 #define tprintf_header(obj,md)
-#define tprintf_trace_value(a,b)
-#define tprintf_timestamp()
+#define tprintf_trace_value(a,b) G_STMT_START {		\
+	if (FALSE) {					\
+		(void) (a);				\
+		(void) (b);				\
+	}						\
+	} G_STMT_END
 #define tprintf_end_method()
 #define tprintf_timestamp()
 

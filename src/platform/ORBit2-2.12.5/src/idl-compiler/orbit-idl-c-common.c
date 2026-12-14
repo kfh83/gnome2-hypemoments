@@ -349,7 +349,7 @@ cc_output_method (FILE *of, IDL_tree tree, const char *id)
 
 	/* string name, long name_len */
 	method = IDL_IDENT (IDL_OP_DCL (tree).ident).str;
-	fprintf (of, "\"%s\", %d,\n", method, strlen (method));
+	fprintf (of, "\"%s\", %" G_GSIZE_FORMAT ",\n", method, strlen (method));
 
 	/* IMethodFlags flags */
 	fprintf (of, "\t\t0");
@@ -526,7 +526,6 @@ cc_output_skel (IDL_tree     tree,
 		int         *idx)
 {
 	IDL_tree  intf;
-	gboolean  has_args;
 	gboolean  has_retval;
 	char     *opname;
 	char     *ifname;
@@ -535,7 +534,6 @@ cc_output_skel (IDL_tree     tree,
 
 	intf = IDL_get_parent_node (tree, IDLN_INTERFACE, NULL);
 
-	has_args   = IDL_OP_DCL (tree).parameter_dcls != NULL;
 	has_retval = IDL_OP_DCL (tree).op_type_spec != NULL;
 
 	opname = IDL_ns_ident_to_qstring (IDL_IDENT_TO_NS (IDL_OP_DCL (tree).ident), "_", 0);
@@ -633,7 +631,6 @@ orbit_idl_output_c_common (IDL_tree       tree,
 	fprintf (ci->fh, "#define ORBIT_IDL_C_COMMON\n");
 	fprintf (ci->fh, "#define %s_COMMON\n", ci->c_base_name);
 	fprintf (ci->fh, "#include \"%s.h\"\n\n", ci->base_name);
-	fprintf (ci->fh, "static const CORBA_unsigned_long ORBit_zero_int = 0;\n");
 
 	/* FIXME: this is slightly nasty, but we need these in common,
 	   and this fixes an internal build issue */

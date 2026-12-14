@@ -39,7 +39,6 @@ static GMutex          *inc_lock = NULL;
 gboolean
 ORBit_genuid_init (ORBitGenUidType type)
 {
-	GTimeVal time;
 	gboolean hit_strength;
 	
 	genuid_pid = getpid ();
@@ -49,8 +48,7 @@ ORBit_genuid_init (ORBitGenUidType type)
 	inc_lock = link_mutex_new();
 
 	glib_prng = g_rand_new ();
-	g_get_current_time (&time);
-	g_rand_set_seed (glib_prng, (time.tv_sec << 20) ^ time.tv_usec);
+	g_rand_set_seed (glib_prng, (guint32) g_get_real_time ());
 
 	genuid_type = type;
 
@@ -87,10 +85,8 @@ ORBit_genuid_fini (void)
 		glib_prng = NULL;
 	}
 
-	if (inc_lock) {
-		g_mutex_free (inc_lock);
-		inc_lock = NULL;
-	}
+	link_mutex_free (inc_lock);
+	inc_lock = NULL;
 }
 
 static gboolean
@@ -143,11 +139,9 @@ xor_buffer (guchar *buffer, int length)
 {
 	static glong   s = 0x6b842128;
 	glong          i, t;
-	GTimeVal       time;
+	gint64         now = g_get_real_time ();
 
-	g_get_current_time (&time);
-
-	t = time.tv_sec ^ time.tv_usec;
+	t = (now / G_USEC_PER_SEC) ^ (now % G_USEC_PER_SEC);
 
 	for (i = 0; i < length; i++)
 		buffer [i] ^= (guchar) (s ^ (t << i));
@@ -192,7 +186,7 @@ genuid_glib_pseudo (guchar *buffer, int length)
 	for (i = 0; i < length; i++) {
 		buffer [i] = g_rand_int_range (glib_prng, 0, 255);
 
-		if (i < sizeof (guint32))
+		if (i < (int) sizeof (guint32))
 			buffer [i] ^= ((guchar *) &inc) [i];
 	}
 

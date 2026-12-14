@@ -109,11 +109,7 @@ corbaloc_profile_uiop_parse (gchar           *profile,
 			     gchar          **socket_path,
 			     gushort         *ipv6_port )
 {
-	long len = 0; 
-
 	g_assert (profile && strlen (profile) > 0 );
-	
-	len = strlen (profile);
 
 	/*  [uiop]: ['//'] socket-path ':' [ port ] */ 
 
@@ -248,7 +244,7 @@ orbit_url_decode (const char * ptr)
 	retval->_buffer  = CORBA_sequence_CORBA_octet_allocbuf (retval->_maximum);
 	retval->_release = CORBA_TRUE;
 
-	buf = retval->_buffer;
+	buf = (gchar *) retval->_buffer;
 
 	while (*ptr) {
 		if (*ptr == '%') {
@@ -314,7 +310,7 @@ ORBit_corbaloc_parse (const gchar       *corbaloc)
 	if (!(objkey = orbit_url_decode (okey)))
 		goto ret_error;
 	
-	if (!(token = g_strsplit (loc, ",", G_MAXINT))) 
+	if (!(token = g_strsplit (loc, ",", -1))) 
 		goto ret_error;
 
 	/* [ 'iiop' ]   ':' [ '//' ] [ version '@' ] host [ ':' port ] */
@@ -347,6 +343,8 @@ ORBit_corbaloc_parse (const gchar       *corbaloc)
 		}
 	}
 
+	g_free (loc);
+	g_strfreev (token);
 	CORBA_free (objkey);
 
 	return profiles;
@@ -440,7 +438,7 @@ ORBit_corbaloc_from (GSList *profile_list, ORBit_ObjectKey *object_key)
 		case IOP_TAG_INTERNET_IOP: { 
 			IOP_TAG_INTERNET_IOP_info  *iiop     = cur->data;
 			IOP_TAG_SSL_SEC_TRANS_info *ssl_info = NULL;
-			gint       i = 0;
+			guint      i = 0;
 			
 			if (!first_profile)
 				g_string_append_printf (str, ",");
@@ -469,7 +467,7 @@ ORBit_corbaloc_from (GSList *profile_list, ORBit_ObjectKey *object_key)
 
 		case IOP_TAG_ORBIT_SPECIFIC: {
 			IOP_TAG_ORBIT_SPECIFIC_info *os = cur->data;
-			gint i = 0;
+			guint i = 0;
 			
 			if (!first_profile)
 				g_string_append_printf (str, ",");

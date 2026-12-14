@@ -14,7 +14,7 @@ static double     elapsed_time;
 static void
 test_copy (void)
 {
-	int i, j;
+	guint i, j;
 #define ELEMS (sizeof (tc) / sizeof (tc[0]))
 	CORBA_TypeCode tc[] = {
 		TC_CORBA_octet,
@@ -105,7 +105,7 @@ create_mult_id_poa (CORBA_Environment *ev)
 	return retval;
 }
 
-PortableServer_ServantBase__epv base_epv = { NULL, NULL, NULL };
+PortableServer_ServantBase__epv base_epv = { .finalize = NULL };
 POA_Test__epv                   test_epv = { NULL, NULL };
 POA_Test__vepv                  test_vepv = { &base_epv, &test_epv };
 POA_Test                        test_servant = { NULL, &test_vepv };

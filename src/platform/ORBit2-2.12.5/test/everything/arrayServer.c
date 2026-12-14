@@ -111,5 +111,5 @@ POA_test_ArrayServer__epv ArrayServer_epv = {
   ArrayServer_opStrArray,
 };
 
-PortableServer_ServantBase__epv ArrayServer_base_epv = {NULL, simple_finalize, NULL};
+PortableServer_ServantBase__epv ArrayServer_base_epv = { .finalize = simple_finalize };
 POA_test_ArrayServer__vepv ArrayServer_vepv = { &ArrayServer_base_epv, &ArrayServer_epv };

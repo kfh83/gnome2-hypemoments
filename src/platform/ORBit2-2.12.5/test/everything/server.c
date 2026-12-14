@@ -76,7 +76,7 @@ simple_servant_new (gpointer vepv, init_fn_t fn)
 
 #define SIMPLE_SERVANT_NEW(type) (simple_servant_new (&(type##_vepv), POA_test_##type##__init))
 
-PortableServer_ServantBase__epv Simple_base_epv = {NULL, simple_finalize, NULL};
+PortableServer_ServantBase__epv Simple_base_epv = { .finalize = simple_finalize };
 
 #include "basicServer.c"
 #include "structServer.c"
@@ -289,11 +289,7 @@ test_TestFactory__fini (PortableServer_Servant  servant,
 }
 
 /* vtable */
-static PortableServer_ServantBase__epv TestFactory_base_epv = {
-	NULL,
-	test_TestFactory__fini,
-	NULL
-};
+static PortableServer_ServantBase__epv TestFactory_base_epv = { .finalize = test_TestFactory__fini };
 
 static POA_test_TestFactory__epv TestFactory_epv = {
 	NULL,

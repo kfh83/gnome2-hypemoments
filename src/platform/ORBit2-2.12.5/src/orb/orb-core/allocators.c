@@ -22,7 +22,7 @@ static gpointer
 ORBit_freekids_via_TypeCode_T (gpointer       mem,
 			       CORBA_TypeCode tc)
 {
-	int i;
+	guint i;
 	guchar *retval = NULL;
 	CORBA_TypeCode subtc;
 
@@ -69,7 +69,7 @@ ORBit_freekids_via_TypeCode_T (gpointer       mem,
 		retval = mem;
 		break;
 	case CORBA_tk_union: {
-		int sz = 0;
+		gsize sz = 0;
 		int al = 1;
 		gconstpointer cmem;
 
@@ -154,7 +154,7 @@ CORBA_free (gpointer mem)
 void
 ORBit_free_T (gpointer mem)
 {
-	int               i;
+	guint             i;
 	guchar           *x;
 	CORBA_TypeCode    tc;
 	ORBitMemHow       how;

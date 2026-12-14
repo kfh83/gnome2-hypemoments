@@ -7,6 +7,8 @@
 
 static LinkConnectionClass *parent_class = NULL;
 
+G_DEFINE_TYPE (GIOPConnection, giop_connection, LINK_TYPE_CONNECTION)
+
 enum {
 	PROP_0,
 	PROP_ORB,
@@ -138,38 +140,12 @@ giop_connection_init (GIOPConnection *cnx)
 {
 }
 
-GType
-giop_connection_get_type (void)
-{
-	static GType object_type = 0;
-
-	if (!object_type) {
-		static const GTypeInfo object_info = {
-			sizeof (GIOPConnectionClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) giop_connection_class_init,
-			NULL,           /* class_finalize */
-			NULL,           /* class_data */
-			sizeof (GIOPConnection),
-			0,              /* n_preallocs */
-			(GInstanceInitFunc) giop_connection_init,
-		};
-      
-		object_type = g_type_register_static (
-			link_connection_get_type(),
-			"GIOPConnection", &object_info, 0);
-	}  
-
-	return object_type;
-}
-
 GIOPConnection *
 giop_connection_initiate (gpointer orb_data,
 			  const char *proto_name,
 			  const char *remote_host_info,
 			  const char *remote_serv_info,
-			  GIOPConnectionOptions options,
+			  LinkConnectionOptions options,
 			  GIOPVersion giop_version)
 {
 	g_return_val_if_fail (remote_host_info != NULL, NULL);

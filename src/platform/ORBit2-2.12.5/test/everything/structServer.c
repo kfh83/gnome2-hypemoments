@@ -166,7 +166,7 @@ POA_test_StructServer__epv StructServer_epv = {
 	StructServer_opStructAny
 };
 
-PortableServer_ServantBase__epv StructServer_base_epv = {NULL, simple_finalize, NULL};
+PortableServer_ServantBase__epv StructServer_base_epv = { .finalize = simple_finalize };
 POA_test_StructServer__vepv StructServer_vepv = {&StructServer_base_epv,&BasicServer_epv,&StructServer_epv};
 
 POA_test_StructServer StructServer_servant = {NULL,&StructServer_vepv};  /* Singleton */

@@ -27,11 +27,7 @@ Empty empty_client = CORBA_OBJECT_NIL;
 
 static void do_Nothing(PortableServer_Servant servant, CORBA_Environment *ev);
 
-PortableServer_ServantBase__epv base_epv = {
-	NULL,
-	NULL,
-	NULL
-};
+PortableServer_ServantBase__epv base_epv = { .finalize = NULL };
 POA_Empty__epv empty_epv = { NULL, do_Nothing };
 POA_Empty__vepv poa_empty_vepv = { &base_epv, &empty_epv };
 POA_Empty poa_empty_servant = { NULL, &poa_empty_vepv };
@@ -45,7 +41,10 @@ int
 main (int argc, char *argv[])
 {
 	FILE *iorfile;
-	PortableServer_ObjectId objid = {0, sizeof("myFoo"), "myFoo"};
+	PortableServer_ObjectId objid = {
+		._length = sizeof ("myFoo"),
+		._buffer = (CORBA_octet *) "myFoo"
+	};
 	PortableServer_POA poa;
 
 	CORBA_Environment ev;

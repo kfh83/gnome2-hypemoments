@@ -182,7 +182,7 @@ ORBit_handle_exception(GIOPRecvBuffer *rb, CORBA_Environment *ev,
 
   if(len)
     {
-      my_repoid = rb->cur;
+      my_repoid = (CORBA_char *) rb->cur;
       rb->cur += len;
     }
   else

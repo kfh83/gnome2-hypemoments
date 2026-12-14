@@ -89,7 +89,7 @@ cl_cpp_callback(poptContext con, enum poptCallbackReason reason,
   g_string_append_c(cl_cpp_args, ' ');
 }
 
-static const
+static
 struct poptOption cl_libIDL_callback_options[] = {
   {NULL, '\0', POPT_ARG_CALLBACK, (void *)cl_libIDL_version_callback,
    0, NULL, NULL},
@@ -98,7 +98,7 @@ struct poptOption cl_libIDL_callback_options[] = {
   {NULL, '\0', 0, NULL, 0, NULL, NULL}
 };
 
-static const
+static
 struct poptOption cl_cpp_callback_options[] = {
   {NULL, '\0', POPT_ARG_CALLBACK, (void *)cl_cpp_callback, 0, NULL, NULL},
   {"define", 'D', POPT_ARGFLAG_ONEDASH | POPT_ARG_STRING, NULL, 0,
@@ -160,7 +160,7 @@ int main(int argc, const char *argv[])
     g_print ("orbit-idl-2: bad argument %s: %s\n", 
     		poptBadOption(pcon, POPT_BADOPTION_NOALIAS),
 		poptStrerror(rc));
-    exit(0);
+    exit(1);
   }
 
   if (cl_output_version) {

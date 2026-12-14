@@ -22,7 +22,6 @@ ORBit_init_internals (CORBA_ORB          orb,
 	PortableServer_POA       root_poa;
 	PortableServer_Current   poa_current;
 	DynamicAny_DynAnyFactory dynany_factory;
-	GTimeVal                 t;
 
 	root_poa = ORBit_POA_setup_root (orb, ev);
 	ORBit_set_initial_reference (orb, "RootPOA", root_poa);
@@ -37,8 +36,7 @@ ORBit_init_internals (CORBA_ORB          orb,
 	ORBit_RootObject_release (dynany_factory);
 
 	/* need to srand for linc's node creation */
-	g_get_current_time (&t);
-	srand (t.tv_sec ^ t.tv_usec ^ getpid () ^ getuid ());
+	srand ((guint) g_get_real_time () ^ getpid () ^ getuid ());
 }
 
 const char  *orbit_version       = ORBIT_VERSION;

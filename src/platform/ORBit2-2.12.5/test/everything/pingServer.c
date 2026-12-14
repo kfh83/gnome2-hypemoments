@@ -121,9 +121,7 @@ ping_pong_finalize (PortableServer_Servant servant,
 	g_free (servant);
 }
 
-PortableServer_ServantBase__epv PingPongServer_base_epv = {
-	NULL, ping_pong_finalize, NULL
-};
+PortableServer_ServantBase__epv PingPongServer_base_epv = { .finalize = ping_pong_finalize };
 
 POA_test_PingPongServer__epv PingPongServer_epv = {
 	NULL,

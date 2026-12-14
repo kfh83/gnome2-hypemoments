@@ -12,9 +12,25 @@ Then download, verify and extract the upstream sources. A git checkout already h
 python3 tools/fetch_sources.py
 ```
 
-## Packages to keep out of the list
+## [!] Build and test
 
-The desktop builds its own GLib, GTK, Pango, ATK, libxml2 and the other libraries under `src/`. Do not add Debian's development packages for those to the list, or any package that depends on them, such as `libdbus-glib-1-dev`. A build could then pick up Debian's headers instead of the ones in this repository.
+[!] Build everything with Clang, then run the tests:
+
+```sh
+meson setup build --native-file meson/clang.ini
+ninja -C build
+meson test -C build
+```
+
+[!] Install the desktop into `/opt/gnome-2.10`:
+
+```sh
+sudo meson install -C build
+```
+
+## [!] System libraries
+
+[!] The desktop uses Debian's own GLib, GTK 2, libxml2, libpng and other libraries wherever Debian 13 has them. Only the components Debian lacks are built from `src/`.
 
 ## Dependencies Debian 13 does not have
 

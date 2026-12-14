@@ -68,7 +68,7 @@ NameComponent__copy (CosNaming_NameComponent * dest,
 static void
 Name__copy (CosNaming_Name * dest, CosNaming_Name * src, int from_pos)
 {
-  int i;
+  guint i;
   dest->_length = MAX (src->_length - from_pos, 0);
   dest->_buffer = dest->_length ? 
     CORBA_sequence_CosNaming_NameComponent_allocbuf (dest->_length) : NULL;
@@ -511,10 +511,12 @@ impl_NamingContext_bind_new_context (impl_POA_CosNaming_NamingContextExt *
   return CORBA_OBJECT_NIL;
 }
 
-static void
+static gboolean
 h_rn_unref (gpointer key, gpointer val, gpointer user_data)
 {
   rn_unref (val);
+
+  return TRUE;
 }
 
 static void
@@ -523,7 +525,7 @@ impl_NamingContextExt__destroy (impl_POA_CosNaming_NamingContextExt *servant,
 {
   CORBA_Object_release ((CORBA_Object) servant->poa, ev);
 
-  g_hash_table_foreach_remove (servant->names, (GHRFunc) h_rn_unref,
+  g_hash_table_foreach_remove (servant->names, h_rn_unref,
 			       servant);
   g_hash_table_destroy (servant->names);
 
@@ -692,11 +694,7 @@ impl_NamingContextExt_resolve_str (impl_POA_CosNaming_NamingContextExt *
 
 /*** epv structures ***/
 
-static PortableServer_ServantBase__epv impl_BindingIterator_base_epv = {
-  NULL,				/* _private data */
-  (gpointer) & impl_BindingIterator__destroy,	/* finalize routine */
-  NULL,				/* default_POA routine */
-};
+static PortableServer_ServantBase__epv impl_BindingIterator_base_epv = { .finalize = (gpointer) &impl_BindingIterator__destroy };
 
 static POA_CosNaming_BindingIterator__epv impl_BindingIterator_epv = {
   NULL,				/* _private */
@@ -777,11 +775,7 @@ impl_NamingContext_list (impl_POA_CosNaming_NamingContextExt *servant,
     *bi = CORBA_OBJECT_NIL;
 }
 
-static PortableServer_ServantBase__epv impl_NamingContextExt_base_epv = {
-  NULL,				/* _private data */
-  (gpointer) & impl_NamingContextExt__destroy,	/* finalize routine */
-  NULL,				/* default_POA routine */
-};
+static PortableServer_ServantBase__epv impl_NamingContextExt_base_epv = { .finalize = (gpointer) &impl_NamingContextExt__destroy };
 
 static POA_CosNaming_NamingContext__epv impl_NamingContext_epv = {
   NULL,				/* _private */

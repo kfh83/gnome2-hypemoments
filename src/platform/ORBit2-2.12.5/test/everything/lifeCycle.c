@@ -65,11 +65,7 @@ static POA_test_LifeCycleServer__epv LifeCycleServer_epv = {
 	LifeCycleServer_deactivateUnrefOnReturn
 };
 
-static PortableServer_ServantBase__epv LifeCycleServer_base_epv = {
-	NULL,
-	simple_finalize,
-	NULL
-};
+static PortableServer_ServantBase__epv LifeCycleServer_base_epv = { .finalize = simple_finalize };
 static POA_test_LifeCycleServer__vepv LifeCycleServer_vepv = {
 	&LifeCycleServer_base_epv,
 	&LifeCycleServer_epv

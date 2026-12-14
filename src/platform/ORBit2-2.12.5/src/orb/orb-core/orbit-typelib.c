@@ -4,7 +4,7 @@
 
 #include <orbit/orbit.h>
 #include <gmodule.h>
-#include <glib/garray.h>
+#include <glib.h>
 
 #include "orb-core-private.h"
 #include "orbit-debug.h"
@@ -189,7 +189,8 @@ add_if_unique (GPtrArray  *strings,
 	       const char *new_str,
 	       gboolean base_path)
 {
-	int i, len;
+	guint i;
+	gsize len;
 
 	len = strlen (new_str);
 

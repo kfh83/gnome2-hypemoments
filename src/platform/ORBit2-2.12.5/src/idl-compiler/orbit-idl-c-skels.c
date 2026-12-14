@@ -126,7 +126,7 @@ cbe_skel_interface_print_relayers(const CBESkelInterfaceTraverseInfo *iti)
   fprintf(iti->ci->fh, "switch(opname[%d]) {\n", iti->curlevel);
   while(curnode) {
     opi = (CBESkelOpInfo *)curnode->data;
-    if(iti->curlevel > strlen(opi->opname)) {
+    if((gsize) iti->curlevel > strlen(opi->opname)) {
       curnode = g_slist_next(curnode);
       continue;
     }
@@ -183,8 +183,7 @@ cbe_skel_interface_print_relayer(IDL_tree tree, OIDL_Run_Info *rinfo, OIDL_C_Inf
 
   cbe_skel_interface_print_relayers(&iti);
 
-  g_slist_foreach(iti.oplist, (GFunc)cbe_skel_free_op_info, NULL);
-  g_slist_free(iti.oplist);
+  g_slist_free_full(iti.oplist, (GDestroyNotify)cbe_skel_free_op_info);
 
   fprintf(ci->fh, "return NULL;\n");
   fprintf(ci->fh, "}\n\n");

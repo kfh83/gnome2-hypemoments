@@ -31,6 +31,8 @@ static guint server_signals [LAST_SIGNAL] = { 0 };
 static GList *server_list = NULL;
 static GObjectClass *parent_class = NULL;
 
+G_DEFINE_TYPE (LinkServer, link_server, G_TYPE_OBJECT)
+
 static void
 my_cclosure_marshal_VOID__OBJECT (GClosure     *closure,
                                   GValue       *return_value,
@@ -129,8 +131,9 @@ link_server_accept_connection (LinkServer      *server,
 {
 	LinkServerClass *klass;
 	struct sockaddr *saddr;
-	int              addrlen, fd;
-	
+	LinkSockLen      addrlen;
+	int              fd;
+
 	g_return_val_if_fail (connection != NULL, FALSE);
 
 	*connection = NULL;
@@ -470,32 +473,6 @@ link_server_class_init (LinkServerClass *klass)
 		my_cclosure_marshal_VOID__OBJECT,
 		G_TYPE_NONE,
 		1, &ptype);
-}
-
-GType
-link_server_get_type (void)
-{
-	static GType object_type = 0;
-
-	if (!object_type) {
-		static const GTypeInfo object_info = {
-			sizeof (LinkServerClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) link_server_class_init,
-			NULL,           /* class_finalize */
-			NULL,           /* class_data */
-			sizeof (LinkServer),
-			0,              /* n_preallocs */
-			(GInstanceInitFunc) link_server_init,
-		};
-      
-		object_type = g_type_register_static (
-			G_TYPE_OBJECT, "LinkServer",
-			&object_info, 0);
-	}  
-
-	return object_type;
 }
 
 void

@@ -2,6 +2,8 @@
 #include <orbit/GIOP/giop.h>
 #include <orbit/GIOP/giop-connection.h>
 
+G_DEFINE_TYPE (GIOPServer, giop_server, LINK_TYPE_SERVER)
+
 #ifdef G_ENABLE_DEBUG
 void (*giop_debug_hook_new_connection) (GIOPServer     *server,
 					GIOPConnection *new_cnx) = NULL;
@@ -60,29 +62,7 @@ giop_server_class_init (GIOPServerClass *klass)
 	klass->parent_class.create_connection = giop_server_handle_create_connection;
 }
 
-GType
-giop_server_get_type(void)
+static void
+giop_server_init (GIOPServer *server)
 {
-	static GType object_type = 0;
-
-	if (!object_type) {
-		static const GTypeInfo object_info = {
-			sizeof (GIOPServerClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) giop_server_class_init,
-			NULL,           /* class_finalize */
-			NULL,           /* class_data */
-			sizeof (GIOPServer),
-			0,              /* n_preallocs */
-			(GInstanceInitFunc) NULL,
-		};
-      
-		object_type = g_type_register_static (
-			link_server_get_type (),
-			"GIOPServer",
-			&object_info, 0);
-	}  
-
-	return object_type;
 }

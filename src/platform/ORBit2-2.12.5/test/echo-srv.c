@@ -57,11 +57,7 @@ do_doNothing (PortableServer_Servant servant,
 {
 }
 
-PortableServer_ServantBase__epv base_epv = {
-	NULL,
-	NULL,
-	NULL
-};
+PortableServer_ServantBase__epv base_epv = { .finalize = NULL };
 
 POA_Echo__epv echo_epv = { NULL, do_echoString, do_doNothing, NULL };
 POA_Echo__vepv poa_echo_vepv = { &base_epv, &echo_epv };

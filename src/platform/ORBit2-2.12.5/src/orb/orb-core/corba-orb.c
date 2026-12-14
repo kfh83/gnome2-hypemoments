@@ -132,8 +132,7 @@ ORBit_ORB_shutdown_servers (CORBA_ORB orb)
 	IOP_shutdown_profiles (orb->profiles);
 	orb->profiles = NULL;
 
-	g_slist_foreach (orb->servers, (GFunc) g_object_unref, NULL);
-	g_slist_free (orb->servers); 
+	g_slist_free_full (orb->servers, g_object_unref);
 	orb->servers = NULL;
 
 	LINK_MUTEX_UNLOCK (orb->lock);
@@ -192,6 +191,7 @@ CORBA_ORB_release_fn (ORBit_RootObject robj)
 	g_ptr_array_free (orb->adaptors, TRUE);
 
 	g_hash_table_destroy (orb->initial_refs);
+	link_mutex_free (orb->lock);
 
 	p_free (orb, struct CORBA_ORB_type);
 }
@@ -398,7 +398,7 @@ CORBA_ORB_init (int *argc, char **argv,
 	/* released by CORBA_ORB_destroy */
 	_ORBit_orb = ORBit_RootObject_duplicate (retval);
 	_ORBit_orb->lock = link_mutex_new ();
-	g_atexit (shutdown_orb);
+	atexit (shutdown_orb);
 
 	retval->default_giop_version = GIOP_LATEST;
 
@@ -423,7 +423,7 @@ CORBA_ORB_object_to_string (CORBA_ORB          orb,
 	GIOPSendBuffer *buf;
 	CORBA_octet     endianness = GIOP_FLAG_ENDIANNESS;
 	CORBA_char     *out;
-	int             i, j, k;
+	gsize           i, j, k;
 
 	g_return_val_if_fail (ev != NULL, NULL);
 
@@ -494,7 +494,7 @@ CORBA_ORB_string_to_object (CORBA_ORB          orb,
 	GIOPRecvBuffer      *buf;
 	gchar               *ior = NULL;
 	guchar              *tmpbuf;
-	int                  i;
+	guint                i;
 
 	if (strncmp (string, "IOR:", strlen("IOR:"))            &&
 	    strncmp (string, "corbaloc:", strlen ("corbaloc:")) &&
@@ -658,7 +658,7 @@ CORBA_ORB_get_service_information (CORBA_ORB                  orb,
 
 struct ORBit_service_list_info {
 	CORBA_ORB_ObjectIdList *list;
-	CORBA_long              index;
+	CORBA_unsigned_long     index;
 };
 
 static void
@@ -753,7 +753,7 @@ CORBA_ORB_create_struct_tc (CORBA_ORB                    orb,
 			    CORBA_Environment           *ev)
 {
 	CORBA_TypeCode retval;
-	int            i;
+	guint          i;
 
 	retval = ORBit_TypeCode_allocate ();
 
@@ -817,7 +817,7 @@ CORBA_ORB_create_union_tc (CORBA_ORB                   orb,
 			   CORBA_Environment          *ev)
 {
 	CORBA_TypeCode retval;
-	int            i;
+	guint          i;
 
 	retval = ORBit_TypeCode_allocate ();
 
@@ -859,7 +859,7 @@ CORBA_ORB_create_enum_tc (CORBA_ORB                  orb,
 			  CORBA_Environment         *ev)
 {
 	CORBA_TypeCode retval;
-	int            i;
+	guint          i;
 
 	retval = ORBit_TypeCode_allocate ();
 
@@ -909,7 +909,7 @@ CORBA_ORB_create_exception_tc (CORBA_ORB                    orb,
 			       CORBA_Environment           *ev)
 {
 	CORBA_TypeCode retval;
-	int            i;
+	guint          i;
 
 	retval = ORBit_TypeCode_allocate ();
 
@@ -1203,7 +1203,7 @@ CORBA_ORB_destroy (CORBA_ORB          orb,
 	orb->default_ctx = CORBA_OBJECT_NIL;
 
 	{
-		int i;
+		guint i;
 		int leaked_adaptors = 0;
 
 		/* Each poa has a ref on the ORB */

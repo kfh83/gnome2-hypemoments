@@ -45,7 +45,7 @@ void
 CORBA_NVList_free (CORBA_NVList       list,
 		   CORBA_Environment *ev)
 {
-	int i;
+	guint i;
 
 	CORBA_NVList_free_memory (list, ev);
 
@@ -69,7 +69,7 @@ void
 CORBA_NVList_free_memory (CORBA_NVList       list,
 			  CORBA_Environment *ev)
 {
-	int i;
+	guint i;
 
 	if (list->list) {
 		for (i = 0; i < list->list->len; i++) {

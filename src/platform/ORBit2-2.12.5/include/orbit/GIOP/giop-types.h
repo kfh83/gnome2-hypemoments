@@ -37,10 +37,6 @@ struct _GIOPThread {
 
 #define GIOP_INITIAL_MSG_SIZE_LIMIT 256*1024
 
-typedef enum {
-	GIOP_CONNECTION_SSL
-} GIOPConnectionOptions;
-
 extern const char giop_version_ids[GIOP_NUM_VERSIONS][2];
 
 typedef struct {

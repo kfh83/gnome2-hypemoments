@@ -109,7 +109,13 @@ create_client (LinkServer *server, LinkConnection **client)
 
 #ifdef HAVE_SYS_WAIT_H
 
-static gboolean 
+typedef LinkConnection      TestBrokenCnx;
+typedef LinkConnectionClass TestBrokenCnxClass;
+
+static GType test_broken_cnx_get_type (void);
+G_DEFINE_TYPE (TestBrokenCnx, test_broken_cnx, LINK_TYPE_CONNECTION)
+
+static gboolean
 test_broken_cnx_handle_input (LinkConnection *cnx)
 {
 	glong  ret;
@@ -130,30 +136,9 @@ test_broken_cnx_class_init (LinkConnectionClass *klass)
 	klass->handle_input = test_broken_cnx_handle_input;
 }
 
-static GType
-test_get_broken_cnx_type (void)
+static void
+test_broken_cnx_init (TestBrokenCnx *cnx)
 {
-	static GType object_type = 0;
-
-	if (!object_type) {
-		static const GTypeInfo object_info = {
-			sizeof (LinkConnectionClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) test_broken_cnx_class_init,
-			NULL,           /* class_finalize */
-			NULL,           /* class_data */
-			sizeof (LinkConnection),
-			0,              /* n_preallocs */
-			(GInstanceInitFunc) NULL,
-		};
-      
-		object_type = g_type_register_static (
-			LINK_TYPE_CONNECTION, "TestConnection",
-			&object_info, 0);
-	}
-
-	return object_type;
 }
 
 static void
@@ -177,7 +162,7 @@ test_broken (void)
 	create_server (&server);
 
 	if ((child = fork ()) == 0) { /* child */
-		test_client_cnx_type = test_get_broken_cnx_type ();
+		test_client_cnx_type = test_broken_cnx_get_type ();
 		create_client (server, &client);
 		test_client_cnx_type = 0;
 
@@ -255,7 +240,13 @@ blocking_cb (LinkConnection *cnx,
 	}
 }
 
-static gboolean 
+typedef LinkConnection      TestBlockingCnx;
+typedef LinkConnectionClass TestBlockingCnxClass;
+
+static GType test_blocking_cnx_get_type (void);
+G_DEFINE_TYPE (TestBlockingCnx, test_blocking_cnx, LINK_TYPE_CONNECTION)
+
+static gboolean
 test_blocking_cnx_handle_input (LinkConnection *cnx)
 {
 	static  gulong idx = 0;
@@ -279,30 +270,9 @@ test_blocking_cnx_class_init (LinkConnectionClass *klass)
 	klass->handle_input = test_blocking_cnx_handle_input;
 }
 
-static GType
-test_get_blocking_cnx_type (void)
+static void
+test_blocking_cnx_init (TestBlockingCnx *cnx)
 {
-	static GType object_type = 0;
-
-	if (!object_type) {
-		static const GTypeInfo object_info = {
-			sizeof (LinkConnectionClass),
-			(GBaseInitFunc) NULL,
-			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) test_blocking_cnx_class_init,
-			NULL,           /* class_finalize */
-			NULL,           /* class_data */
-			sizeof (LinkConnection),
-			0,              /* n_preallocs */
-			(GInstanceInitFunc) NULL,
-		};
-      
-		object_type = g_type_register_static (
-			LINK_TYPE_CONNECTION, "TestConnection",
-			&object_info, 0);
-	}
-
-	return object_type;
 }
 
 static void
@@ -319,7 +289,7 @@ test_blocking (void)
 	fprintf (stderr, "Testing blocking code ...\n");
 
 	/* Create our own LinkConnection to verify input */
-	test_server_cnx_type = test_get_blocking_cnx_type ();
+	test_server_cnx_type = test_blocking_cnx_get_type ();
 
 	create_server (&server);
 	create_client (server, &client);
@@ -489,7 +459,7 @@ test_hosts_lookup (void)
 		fprintf (stderr, " '%s'", hent->h_aliases [i]);
 	fprintf (stderr, "\n");
 
-	verify_addr_is_loopback (hent->h_addr_list [0], hent->h_length);
+	verify_addr_is_loopback ((guint8 *) hent->h_addr_list [0], hent->h_length);
 
 	proto = link_protocol_find ("IPv4");
 	addr = (struct sockaddr_in *)link_protocol_get_sockaddr (

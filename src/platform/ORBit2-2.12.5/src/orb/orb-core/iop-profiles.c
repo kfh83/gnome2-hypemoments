@@ -35,7 +35,7 @@ IOP_component_find (GSList *list, IOP_ComponentId type, GSList **pos)
 static gchar *
 IOP_ObjectKey_dump (ORBit_ObjectKey *objkey)
 {
-	int i;
+	guint i;
 	GString *str = g_string_sized_new (objkey->_length * 2 + 4);
 
 	for (i = 0; i < objkey->_length; i++)
@@ -465,9 +465,7 @@ IOP_delete_profiles (CORBA_ORB orb,
 	if (orb && *profiles == orb->profiles)
 		*profiles = NULL;
 	else {
-		g_slist_foreach (*profiles,
-				 (GFunc)IOP_profile_free, NULL);
-		g_slist_free (*profiles);
+		g_slist_free_full (*profiles, (GDestroyNotify)IOP_profile_free);
 		*profiles = NULL;
 	}
 }
@@ -484,10 +482,9 @@ IOP_start_profiles (CORBA_ORB orb)
 
 	for (l = orb->servers ; l != NULL ; l = l->next) {
 		LinkServer *serv = l->data;
-		gboolean   ipv4, ipv6, uds, ssl;
+		gboolean   ipv4, uds, ssl;
 
 		ipv4 = !strcmp (serv->proto->name, "IPv4");
-		ipv6 = !strcmp (serv->proto->name, "IPv6");
 		uds  = !strcmp (serv->proto->name, "UNIX");
 
 		ssl  = (serv->create_options & LINK_CONNECTION_SSL);
@@ -594,8 +591,7 @@ IOP_start_profiles (CORBA_ORB orb)
 void
 IOP_shutdown_profiles (GSList *profiles)
 {
-	g_slist_foreach (profiles, (GFunc)IOP_profile_free, NULL);
-	g_slist_free (profiles);
+	g_slist_free_full (profiles, (GDestroyNotify)IOP_profile_free);
 }
 
 void
@@ -669,8 +665,7 @@ IOP_component_free (IOP_Component_info *c)
 static void
 IOP_components_free (GSList **components)
 {
-	g_slist_foreach (*components, (GFunc)IOP_component_free, NULL);
-	g_slist_free (*components);
+	g_slist_free_full (*components, (GDestroyNotify)IOP_component_free);
 	*components = NULL;
 }
 
@@ -1132,7 +1127,7 @@ IOP_TAG_GENERIC_SSL_SEC_TRANS_demarshal(IOP_ComponentId id, GIOPRecvBuffer *buf)
     goto errout;
   retval = g_new(IOP_TAG_GENERIC_SSL_SEC_TRANS_info, 1);
   retval->parent.component_type = id;
-  retval->service = g_memdup(sub->cur, len);
+  retval->service = g_memdup2(sub->cur, len);
 
   giop_recv_buffer_unuse(sub);
   return (IOP_Component_info *)retval;
@@ -1187,7 +1182,7 @@ CodeSetComponent_demarshal (GIOPRecvBuffer *buf,
                return FALSE;
 
 	if (sequence_length > 0) {
-		int i;
+		guint i;
 		dprintf (OBJECTS, "Ignoring incoming code_sets component");
 		component->conversion_code_sets._maximum = sequence_length;
 		component->conversion_code_sets._length  = sequence_length;
@@ -1256,7 +1251,7 @@ IOP_UnknownComponent_demarshal(IOP_ComponentId p, GIOPRecvBuffer *buf)
   retval = g_new(IOP_UnknownComponent_info, 1);
   retval->parent.component_type = p;
   retval->data._length = len;
-  retval->data._buffer = g_memdup(buf->cur, len);
+  retval->data._buffer = g_memdup2(buf->cur, len);
   retval->data._release = CORBA_FALSE; /* We free this manually */
   buf->cur += len;
   
@@ -1341,7 +1336,7 @@ IOP_UnknownProfile_demarshal(IOP_ProfileId p, GIOPRecvBuffer *buf,
   retval = g_new(IOP_UnknownProfile_info, 1);
   retval->parent.profile_type = p;
   retval->data._length = len;
-  retval->data._buffer = g_memdup(buf->cur, len);
+  retval->data._buffer = g_memdup2(buf->cur, len);
   retval->data._release = CORBA_FALSE; /* We free this manually */
   buf->cur += len;
   
@@ -1492,7 +1487,7 @@ IOP_TAG_GENERIC_IOP_demarshal(IOP_ProfileId p, GIOPRecvBuffer *pbuf,
   if((buf->cur + len) > buf->end
      || (buf->cur + len) < buf->cur)
     goto errout;
-  retval->proto = g_memdup(buf->cur, len);
+  retval->proto = g_memdup2(buf->cur, len);
   buf->cur += len;
 
   buf->cur = ALIGN_ADDRESS(buf->cur, 4);
@@ -1505,7 +1500,7 @@ IOP_TAG_GENERIC_IOP_demarshal(IOP_ProfileId p, GIOPRecvBuffer *pbuf,
   if((buf->cur + len) > buf->end
      || (buf->cur + len) < buf->cur)
     goto errout;
-  retval->host = g_memdup(buf->cur, len);
+  retval->host = g_memdup2(buf->cur, len);
   buf->cur += len;
 
   buf->cur = ALIGN_ADDRESS(buf->cur, 4);
@@ -1518,7 +1513,7 @@ IOP_TAG_GENERIC_IOP_demarshal(IOP_ProfileId p, GIOPRecvBuffer *pbuf,
   if((buf->cur + len) > buf->end
      || (buf->cur + len) < buf->cur)
     goto errout;
-  retval->service = g_memdup(buf->cur, len);
+  retval->service = g_memdup2(buf->cur, len);
   buf->cur += len;
 
   if(IOP_components_demarshal(buf, &retval->components))
@@ -1597,7 +1592,7 @@ IOP_TAG_INTERNET_IOP_demarshal(IOP_ProfileId p, GIOPRecvBuffer *pbuf,
   if((buf->cur + len) > buf->end
      || (buf->cur + len) < buf->cur)
     goto errout;
-  retval->host = g_memdup(buf->cur, len);
+  retval->host = g_memdup2(buf->cur, len);
   buf->cur += len;
   buf->cur = ALIGN_ADDRESS(buf->cur, 2);
   if((buf->cur + 2) > buf->end)
@@ -1683,7 +1678,7 @@ ORBit_demarshal_IOR (CORBA_ORB        orb,
 	CORBA_unsigned_long  len;
 	GSList              *profiles = NULL;
 	gchar               *type_id;
-	int                  i;
+	guint                i;
 
 	buf->cur = ALIGN_ADDRESS (buf->cur, 4);
 	if ((buf->cur + 4) > buf->end)
@@ -1697,7 +1692,7 @@ ORBit_demarshal_IOR (CORBA_ORB        orb,
 	if ((buf->cur + len) > buf->end)
 		return TRUE;
 
-	type_id = buf->cur;
+	type_id = (gchar *) buf->cur;
 
 	buf->cur = ALIGN_ADDRESS (buf->cur + len, 4);
 	if ((buf->cur + 4) > buf->end)

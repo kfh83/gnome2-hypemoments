@@ -10,14 +10,11 @@
 #include "test-giop-frag.h"
 
 #ifndef G_ENABLE_DEBUG
-#ifdef __GNUC__
-#  warning GIOP test hooks only enabled in a debugging build
-#endif
 int
 main (int argc, char *argv[])
 {
-	g_warning ("GIOP test hooks only enabled in a debugging build");
-	return 0;
+	fprintf (stderr, "The GIOP test hooks need a build with -Dtrace=true\n");
+	return 77; /* skipped */
 }
 #else
 
@@ -44,7 +41,7 @@ wait_for_disconnect (void)
 static void
 hook_unexpected_frag_reply (GIOPRecvBuffer *buf)
 {
-	char *p;
+	guchar *p;
 	const char testa[] = "ADVENTURE";  /* cf. Willard Price */
 	const char testb[] = "MILLENNIUM"; /* cf. Robbie Williams */
 	const char testc[] = "It isn't,  said the Caterpillar";
@@ -57,16 +54,16 @@ hook_unexpected_frag_reply (GIOPRecvBuffer *buf)
 	g_assert (buf->msg.header.message_size == 1727);
 
 	p = buf->message_body + 52;
-	g_assert (!strncmp (p, testa, sizeof (testa) - 1));
+	g_assert (!memcmp (p, testa, sizeof (testa) - 1));
 
 	p = buf->message_body + 97;
-	g_assert (!strncmp (p, testb, sizeof (testb) - 1));
+	g_assert (!memcmp (p, testb, sizeof (testb) - 1));
 
 	p = buf->message_body + 1002;
-	g_assert (!strncmp (p, testc, sizeof (testc) - 1));
+	g_assert (!memcmp (p, testc, sizeof (testc) - 1));
 
 	p = buf->message_body + 1702;
-	g_assert (!strncmp (p, testd, sizeof (testd) - 1));
+	g_assert (!memcmp (p, testd, sizeof (testd) - 1));
 }
 
 static void
@@ -147,6 +144,8 @@ test_spoofing (void)
 			g_assert_not_reached ();
 			break;
 		}
+
+		giop_recv_list_destroy_queue_entry (&ent);
 	}
 	link_connection_unref (misc);
 	giop_debug_hook_spoofed_reply = NULL;
@@ -211,7 +210,7 @@ run_test (CORBA_ORB orb, void (*do_test) (void), gboolean reverse)
 static void
 test_cookie (CORBA_ORB orb)
 {
-	int i;
+	guint i;
 	ORBit_ObjectAdaptor adaptor;
 	CORBA_sequence_CORBA_octet *seq;
 
@@ -245,7 +244,6 @@ test_incoming_mangler (GIOPRecvBuffer *buf)
 {
 	int r;
 	guchar *start, *p;
-	CORBA_long len;
 
 	switch (buf->state) {
 	case GIOP_MSG_READING_HEADER:
@@ -262,8 +260,6 @@ test_incoming_mangler (GIOPRecvBuffer *buf)
 		g_error ("Odd msg status");
 		break;
 	}
-
-	len = buf->end - start;
 
 	for (p = start; p < buf->end; p++) {
 		int i = rand ();

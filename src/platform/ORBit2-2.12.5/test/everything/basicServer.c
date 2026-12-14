@@ -228,7 +228,7 @@ BasicServer_getObject (PortableServer_Servant  servant,
 		       const CORBA_long        which,
 		       CORBA_Environment      *ev)
 {
-	if (which < G_N_ELEMENTS (iorstrings))
+	if (which >= 0 && (gsize) which < G_N_ELEMENTS (iorstrings))
 		return CORBA_ORB_string_to_object (global_orb, iorstrings[which], ev);
 	else
 		return CORBA_OBJECT_NIL;
@@ -265,5 +265,5 @@ POA_test_BasicServer__epv BasicServer_epv = {
 	BasicServer_testBoolString,
 };
 
-PortableServer_ServantBase__epv BasicServer_base_epv = {NULL, simple_finalize, NULL};
+PortableServer_ServantBase__epv BasicServer_base_epv = { .finalize = simple_finalize };
 POA_test_BasicServer__vepv BasicServer_vepv = { &BasicServer_base_epv, &BasicServer_epv };

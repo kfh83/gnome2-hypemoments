@@ -12,8 +12,7 @@
 #ifndef _LINK_TYPES_H_
 #define _LINK_TYPES_H_
 
-#include <glib/gmacros.h>
-#include <glib/gthread.h>
+#include <glib.h>
 #include <glib-object.h>
 
 G_BEGIN_DECLS
@@ -28,25 +27,20 @@ typedef enum {
 typedef struct _LinkWatch        LinkWatch;
 typedef struct _LinkProtocolInfo LinkProtocolInfo;
 
-#ifdef G_THREADS_ENABLED
-
-#  define LINK_MUTEX_LOCK(x) G_STMT_START {	\
+#define LINK_MUTEX_LOCK(x) G_STMT_START {	\
 	if (x)					\
 		g_mutex_lock (x);		\
 	} G_STMT_END
-#  define LINK_MUTEX_UNLOCK(x) G_STMT_START {	\
+#define LINK_MUTEX_UNLOCK(x) G_STMT_START {	\
 	if (x)					\
 		g_mutex_unlock (x);		\
 	} G_STMT_END
 
-#else /* ! G_THREADS_ENABLED */
-
-#  define LINK_MUTEX_LOCK(x)
-#  define LINK_MUTEX_UNLOCK(x)
-
-#endif /* G_THREADS_ENABLED */
-
-GMutex *link_mutex_new (void);
+/* These return NULL when linc is not thread safe. The free functions accept NULL. */
+GMutex *link_mutex_new  (void);
+void    link_mutex_free (GMutex *mutex);
+GCond  *link_cond_new   (void);
+void    link_cond_free  (GCond *cond);
 
 G_END_DECLS
 

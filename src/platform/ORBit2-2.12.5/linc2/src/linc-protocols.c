@@ -518,7 +518,7 @@ link_protocol_get_sockaddr_unix (const LinkProtocolInfo *proto,
 				 LinkSockLen            *saddr_len)
 {
 	struct sockaddr_un *saddr;
-	int                 pathlen;
+	gsize               pathlen;
 	char                buf[LINK_UNIX_PATH_MAX], *actual_path;
 
 	g_assert (proto->family == AF_UNIX);
@@ -902,52 +902,49 @@ link_protocol_tcp_setup (int                   fd,
 static LinkProtocolInfo static_link_protocols[] = {
 #if defined(AF_INET)
 	{
-	"IPv4", 			/* name */
-	AF_INET, 			/* family */
-	sizeof (struct sockaddr_in), 	/* addr_len */
-	IPPROTO_TCP, 			/* stream_proto_num */
-					/* flags */
+	.name             = "IPv4",
+	.family           = AF_INET,
+	.addr_len         = sizeof (struct sockaddr_in),
+	.stream_proto_num = IPPROTO_TCP,
 #ifdef G_OS_WIN32
-	LINK_PROTOCOL_NEEDS_BIND,
-#else
-	0,
+	.flags            = LINK_PROTOCOL_NEEDS_BIND,
 #endif
-	link_protocol_tcp_setup, 	/* setup */
-	NULL, 				/* destroy */
-	link_protocol_get_sockaddr_ipv4,/* get_sockaddr */
-	link_protocol_get_sockinfo_ipv4,/* get_sockinfo */
-	link_protocol_is_local_ipv46    /* is_local */
+	.setup            = link_protocol_tcp_setup,
+	.destroy          = NULL,
+	.get_sockaddr     = link_protocol_get_sockaddr_ipv4,
+	.get_sockinfo     = link_protocol_get_sockinfo_ipv4,
+	.is_local         = link_protocol_is_local_ipv46
 	},
 #endif
 #if defined(AF_INET6)
 	{ 
-	"IPv6", 			/* name */
-	AF_INET6, 			/* family */
-	sizeof (struct sockaddr_in6), 	/* addr_len */
-	IPPROTO_TCP, 			/* stream_proto_num */
-	0, 				/* flags */
-	link_protocol_tcp_setup, 	/* setup */
-	NULL, 				/* destroy */
-	link_protocol_get_sockaddr_ipv6,/* get_sockaddr */
-	link_protocol_get_sockinfo_ipv6,/* get_sockinfo */
-	link_protocol_is_local_ipv46    /* is_local */
+	.name             = "IPv6",
+	.family           = AF_INET6,
+	.addr_len         = sizeof (struct sockaddr_in6),
+	.stream_proto_num = IPPROTO_TCP,
+	.flags            = 0,
+	.setup            = link_protocol_tcp_setup,
+	.destroy          = NULL,
+	.get_sockaddr     = link_protocol_get_sockaddr_ipv6,
+	.get_sockinfo     = link_protocol_get_sockinfo_ipv6,
+	.is_local         = link_protocol_is_local_ipv46
 	},
 #endif
 #ifdef AF_UNIX
 	{
-	"UNIX", 					/* name */
-	AF_UNIX, 					/* family */
-	sizeof (struct sockaddr_un), 			/* addr_len */
-	0, 						/* stream_proto_num */
-	LINK_PROTOCOL_SECURE|LINK_PROTOCOL_NEEDS_BIND, 	/* flags */
-	NULL,  						/* setup */
-	link_protocol_unix_destroy,  			/* destroy */
-	link_protocol_get_sockaddr_unix, 		/* get_sockaddr */
-	link_protocol_get_sockinfo_unix, 		/* get_sockinfo */
-	link_protocol_unix_is_local                     /* is_local */
+	.name             = "UNIX",
+	.family           = AF_UNIX,
+	.addr_len         = sizeof (struct sockaddr_un),
+	.stream_proto_num = 0,
+	.flags            = LINK_PROTOCOL_SECURE|LINK_PROTOCOL_NEEDS_BIND,
+	.setup            = NULL,
+	.destroy          = link_protocol_unix_destroy,
+	.get_sockaddr     = link_protocol_get_sockaddr_unix,
+	.get_sockinfo     = link_protocol_get_sockinfo_unix,
+	.is_local         = link_protocol_unix_is_local
 	},
 #endif
-	{ NULL /* name */ }
+	{ .name = NULL }
 };
 
 void
@@ -1000,7 +997,7 @@ link_protocol_destroy_addr (const LinkProtocolInfo *proto,
  *
  * Return Value: an array of #LinkProtocolInfo structures.
  */
-LinkProtocolInfo * const
+LinkProtocolInfo *
 link_protocol_all (void)
 {
 	return static_link_protocols;
@@ -1015,7 +1012,7 @@ link_protocol_all (void)
  * Return Value: a pointer to a valid #LinkProtocolInfo structure if 
  *               the protocol is supported by linc, NULL otherwise.
  */
-LinkProtocolInfo * const
+LinkProtocolInfo *
 link_protocol_find (const char *name)
 {
 	int i;
@@ -1037,7 +1034,7 @@ link_protocol_find (const char *name)
  * Return Value: a pointer to a valid #LinkProtocolInfo structure if
  *               the protocol is supported by linc, NULL otherwise.
  */
-LinkProtocolInfo * const
+LinkProtocolInfo *
 link_protocol_find_num (const int family)
 {
 	int i;

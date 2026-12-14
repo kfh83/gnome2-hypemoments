@@ -126,7 +126,7 @@ prev_char_is_nl(FILE *f)
         unsigned char retv = 0;
 
 	pos = ftell(f);
-	if (pos < sizeof(char)) 
+	if (pos < 1)
 		return 0; // beginning of file
 
         if (fseek(f, (-1)*sizeof(char), SEEK_CUR)) 

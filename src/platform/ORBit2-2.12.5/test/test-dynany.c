@@ -317,6 +317,74 @@ test_sequence (CORBA_ORB orb, CORBA_Environment *ev)
 }
 
 static void
+check_octets (DynamicAny_DynSequence dyn_seq, CORBA_unsigned_long length, CORBA_Environment *ev)
+{
+	CORBA_unsigned_long i;
+
+	g_assert (DynamicAny_DynSequence_get_length (dyn_seq, ev) == length);
+	CHECK_OK (ev);
+
+	for (i = 0; i < length; i++) {
+		g_assert (DynamicAny_DynAny_seek ((DynamicAny_DynAny) dyn_seq, i, ev));
+		CHECK_OK (ev);
+		g_assert (DynamicAny_DynAny_get_octet ((DynamicAny_DynAny) dyn_seq, ev) == i % 251);
+		CHECK_OK (ev);
+	}
+}
+
+static void
+test_sequence_resize (CORBA_ORB orb, CORBA_Environment *ev)
+{
+	DynamicAny_DynAny        dyn_any, source;
+	DynamicAny_DynSequence   dyn_seq;
+	DynamicAny_AnySeq       *elements;
+	DynamicAny_DynAnySeq    *dyn_elements;
+	int                      i;
+
+	dyn_any = create_basic_dyn_any (
+		orb, TC_CORBA_sequence_CORBA_octet, ev);
+	dyn_seq = (DynamicAny_DynSequence) dyn_any;
+	CHECK_OK (ev);
+
+	DynamicAny_DynSequence_set_length (dyn_seq, 2000, ev);
+	CHECK_OK (ev);
+	for (i = 0; i < 2000; i++) {
+		g_assert (DynamicAny_DynAny_seek (dyn_any, i, ev));
+		DynamicAny_DynAny_insert_octet (dyn_any, i % 251, ev);
+		CHECK_OK (ev);
+	}
+	elements = DynamicAny_DynSequence_get_elements (dyn_seq, ev);
+	CHECK_OK (ev);
+	source = DynamicAny_DynAny_copy (dyn_any, ev);
+	CHECK_OK (ev);
+	dyn_elements = DynamicAny_DynSequence_get_elements_as_dyn_any ((DynamicAny_DynSequence) source, ev);
+	CHECK_OK (ev);
+
+	DynamicAny_DynSequence_set_length (dyn_seq, 20, ev);
+	CHECK_OK (ev);
+	check_octets (dyn_seq, 20, ev);
+
+	DynamicAny_DynSequence_set_elements (dyn_seq, elements, ev);
+	CHECK_OK (ev);
+	check_octets (dyn_seq, 2000, ev);
+
+	DynamicAny_DynSequence_set_length (dyn_seq, 0, ev);
+	CHECK_OK (ev);
+	check_octets (dyn_seq, 0, ev);
+
+	DynamicAny_DynSequence_set_elements_as_dyn_any (dyn_seq, dyn_elements, ev);
+	CHECK_OK (ev);
+	check_octets (dyn_seq, 2000, ev);
+
+	CORBA_free (elements);
+	CORBA_free (dyn_elements);
+	CORBA_Object_release ((CORBA_Object) source, ev);
+	CHECK_OK (ev);
+	CORBA_Object_release ((CORBA_Object) dyn_any, ev);
+	CHECK_OK (ev);
+}
+
+static void
 test_array (CORBA_ORB orb, CORBA_Environment *ev)
 {
 	DynamicAny_DynAny dyn_any;
@@ -373,7 +441,7 @@ enum_subnames_array [] = {
 static void
 test_enum (CORBA_ORB orb, CORBA_Environment *ev)
 {
-	int i;
+	gsize i;
 	DynamicAny_DynEnum dyn_enum;
 
 	dyn_enum = (DynamicAny_DynEnum)
@@ -456,7 +524,7 @@ test_struct (CORBA_ORB orb, CORBA_Environment *ev)
 	DynamicAny_DynAny dyn_any, sub_any;
 	DynamicAny_DynStruct dyn_struct;
 	DynamicAny_NameValuePairSeq *members;
-	/* DynamicAny_NameDynAnyPairSeq *dyn_members; */
+	DynamicAny_NameDynAnyPairSeq *dyn_members;
 	CORBA_TCKind kind;
 	CORBA_char  *str;
 	CORBA_double dv = 1.23;
@@ -540,16 +608,26 @@ test_struct (CORBA_ORB orb, CORBA_Environment *ev)
 
 	CORBA_free (members);
 
-/*	it's not clear how best to deal with this:
-
-	dyn_members = DynamicAny_DynStruct_get_members_as_dyn_any (dyn_any, ev);
+	dyn_members = DynamicAny_DynStruct_get_members_as_dyn_any (dyn_struct, ev);
 	g_assert (dyn_members != NULL);
 	CHECK_OK (ev);
 
-	DynamicAny_DynStruct_set_members_as_dyn_any (dyn_any, dyn_members, ev);
+	g_assert (DynamicAny_DynAny_get_long (dyn_members->_buffer [0].value, ev) == 345);
+	CHECK_OK (ev);
+	g_assert (double_equal (DynamicAny_DynAny_get_double (dyn_members->_buffer [1].value, ev), dv));
 	CHECK_OK (ev);
 
-	CORBA_free (dyn_members);*/
+	DynamicAny_DynStruct_set_members_as_dyn_any (dyn_struct, dyn_members, ev);
+	CHECK_OK (ev);
+
+	CORBA_free (dyn_members);
+
+	g_assert (DynamicAny_DynStruct_seek (dyn_any, 2, ev));
+	CHECK_OK (ev);
+	str = DynamicAny_DynAny_get_string (dyn_any, ev);
+	CHECK_OK (ev);
+	g_assert (!strcmp (test_str, str));
+	CORBA_free (str);
 
 	CORBA_Object_release ((CORBA_Object) dyn_any, ev);
 	CHECK_OK (ev);
@@ -590,6 +668,7 @@ main (int argc, char *argv[])
 
 	d_printf      ("Testing DynSequence ...\n");
 	test_sequence (orb, &ev);
+	test_sequence_resize (orb, &ev);
 
 	d_printf      ("Testing DynEnum ...\n");
 	test_enum     (orb, &ev);

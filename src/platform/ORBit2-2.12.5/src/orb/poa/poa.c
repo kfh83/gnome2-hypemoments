@@ -454,7 +454,7 @@ ORBit_POA_destroy_T_R (PortableServer_POA  poa,
 {
 	GPtrArray *adaptors;
 	int        numobjs;
-	int        i;
+	guint      i;
 
 	ORBit_POA_set_life (poa, etherealize_objects, ORBit_LifeF_DestroyDo);
 
@@ -644,8 +644,7 @@ ORBit_POA_free_fn (ORBit_RootObject obj)
 	if (poa->name)
 		g_free (poa->name);
 
-	if (poa->base.lock)
-		g_mutex_free (poa->base.lock);
+	link_mutex_free (poa->base.lock);
 
 	ORBit_RootObject_release_T (poa->orb);
 	ORBit_RootObject_release_T (poa->poa_manager);
@@ -842,7 +841,7 @@ ORBit_POA_new_from (CORBA_ORB                  orb,
 	ORBit_POA_copy_policies (parent, poa);
 
 	if (opt_policies) {
-		int i;
+		guint i;
 		for (i = 0; i < opt_policies->_length; i++)
 			ORBit_POA_set_policy (poa, opt_policies->_buffer[i]);
 	}
@@ -858,8 +857,7 @@ ORBit_POA_obj_to_ref (PortableServer_POA  poa,
 		      const CORBA_char   *intf,
 		      CORBA_Environment  *ev)
 {
-	PortableServer_ObjectId *oid;
-	const char              *type_id = intf;
+	const char *type_id = intf;
 
 	g_assert (pobj && !pobj->base.objref);
 
@@ -869,8 +867,6 @@ ORBit_POA_obj_to_ref (PortableServer_POA  poa,
 	}
 
 	g_assert (type_id != NULL);
-
-	oid = pobj->object_id;
 
 	pobj->base.objref = ORBit_objref_new (poa->poa_manager->orb,
 					      &pobj->base,
@@ -1794,7 +1790,7 @@ PortableServer_ObjectId_to_wstring (PortableServer_ObjectId *id,
 				    CORBA_Environment       *ev)
 {
 	CORBA_wchar *retval;
-	int          i;
+	guint        i;
 
 	poa_sys_exception_val_if_fail (id != NULL, ex_CORBA_BAD_PARAM, NULL);
 	poa_sys_exception_val_if_fail (memchr (id->_buffer, '\0', id->_length),
@@ -1817,7 +1813,7 @@ PortableServer_string_to_ObjectId (CORBA_char        *str,
 	poa_sys_exception_val_if_fail (str != NULL, ex_CORBA_BAD_PARAM, NULL);
 
 	tmp._length  = strlen (str);
-	tmp._buffer  = str;
+	tmp._buffer  = (CORBA_octet *) str;
   
 	return (PortableServer_ObjectId *) ORBit_sequence_CORBA_octet_dup (&tmp);
 }
@@ -1994,7 +1990,7 @@ PortableServer_POA__get_the_children (PortableServer_POA  poa,
 				      CORBA_Environment  *ev)
 {
 	PortableServer_POAList *retval;
-	int                     length;
+	guint                   length;
 
 	poa_sys_exception_val_if_fail (poa != NULL, ex_CORBA_INV_OBJREF, NULL);
 
@@ -2503,6 +2499,7 @@ ORBit_poa_allow_cross_thread_call (ORBit_POAObject   pobj,
 
 	switch (poa->p_thread) {
 	case PortableServer_SINGLE_THREAD_MODEL:
+	case PortableServer_MAIN_THREAD_MODEL:
 		break;
 
 	case PortableServer_ORB_CTRL_MODEL: {

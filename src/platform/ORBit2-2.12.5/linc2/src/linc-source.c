@@ -144,7 +144,7 @@ link_source_dispatch (GSource    *source,
 	}
 #endif
 
-	func = (GIOFunc) callback;
+	func = (GIOFunc) (void (*) (void)) callback;
 
 	return (*func) (watch->channel,
 			watch->pollfd.revents & watch->condition,
@@ -158,10 +158,10 @@ link_source_finalize (GSource *source)
 }
 
 static GSourceFuncs link_source_watch_funcs = {
-	link_source_prepare,
-	link_source_check,
-	link_source_dispatch,
-	link_source_finalize
+	.prepare  = link_source_prepare,
+	.check    = link_source_check,
+	.dispatch = link_source_dispatch,
+	.finalize = link_source_finalize
 };
 
 /**
@@ -230,7 +230,7 @@ link_source_create_watch (GMainContext *context,
 	g_source_set_can_recurse (source, TRUE);
 	g_source_add_poll (source, &watch->pollfd);
 
-	g_source_set_callback (source, (GSourceFunc) func,
+	g_source_set_callback (source, G_SOURCE_FUNC (func),
 			       user_data, NULL);
 	g_source_attach (source, context);
 

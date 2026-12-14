@@ -151,12 +151,10 @@ dynany_invalidate (DynAny  *d,
 			g_assert (!d->any->_release);
 		}
 
-		if (d->any->_release) {
-			if (lock)
-				ORBit_free (d->any);
-			else
-				ORBit_free_T (d->any);
-		}
+		if (lock)
+			ORBit_free (d->any);
+		else
+			ORBit_free_T (d->any);
 		d->any = NULL;
 	}
 
@@ -181,8 +179,9 @@ DynamicAny_DynAny_release_fn (ORBit_RootObject robj)
 		ORBit_free_T (dynany->any);
 	dynany->any = NULL;
 
-	g_slist_free (dynany->children);
-	dynany->children = NULL;
+	if (dynany->parent)
+		dynany->parent->children = g_slist_remove (
+			dynany->parent->children, dynany);
 
 	g_free (dynany);
 
@@ -207,7 +206,7 @@ dynany_get_cur_type (DynAny *dynany)
 		
 	case CORBA_tk_struct:
 	case CORBA_tk_except:
-		if (dynany->idx >= 0 && dynany->idx < tc->sub_parts)
+		if (dynany->idx >= 0 && (CORBA_unsigned_long) dynany->idx < tc->sub_parts)
 			return tc->subtypes [dynany->idx];
 		else
 			return CORBA_OBJECT_NIL;
@@ -276,7 +275,7 @@ dynany_kind_mismatch (DynAny *dynany,
 static void
 dynany_init_default (gpointer *val, const CORBA_TypeCode tc)
 {
-	int    i;
+	guint  i;
 	size_t size;
 
 	size = ORBit_gather_alloc_info (tc);
@@ -413,44 +412,52 @@ ORBit_dynany_new_default (const CORBA_TypeCode tc)
 	return dynany_any_new_default (tc);
 }
 
-static gboolean
-dynany_sequence_realloc_to (CORBA_sequence_CORBA_octet *s,
-			    CORBA_TypeCode        sequence_tc,
-			    long                  len,
-			    CORBA_Environment    *ev)
+static CORBA_TypeCode
+dynany_sequence_element_type (DynAny *dynany)
 {
-	CORBA_TypeCode tc = sequence_tc->subtypes [0];
-	gpointer buf, old_buf, b;
-	gconstpointer a;
-	CORBA_unsigned_long old_len;
-	int i;
+	CORBA_TypeCode tc = dynany->any->_type;
 
-	buf = ORBit_alloc_tcval (tc, len);
+	while (tc->kind == CORBA_tk_alias)
+		tc = tc->subtypes [0];
 
-	if (!buf)
-		return FALSE;
+	return tc->subtypes [0];
+}
 
-	old_buf = s->_buffer;
-	old_len = s->_length;
+/* Children point into the old buffer, so they end with it. */
+static void
+dynany_sequence_replace_buffer (DynAny             *dynany,
+				gpointer            buf,
+				CORBA_unsigned_long len)
+{
+	CORBA_sequence_CORBA_octet *s = dynany->any->_value;
+
+	dynany_invalidate (dynany, FALSE, TRUE);
+	ORBit_free (s->_buffer);
 
 	s->_buffer = buf;
 	s->_length = len;
+}
 
-	b = buf;
+static void
+dynany_sequence_resize (DynAny             *dynany,
+			CORBA_unsigned_long len)
+{
+	CORBA_sequence_CORBA_octet *s = dynany->any->_value;
+	CORBA_TypeCode tc = dynany_sequence_element_type (dynany);
+	gpointer buf, dest;
+	gconstpointer src = s->_buffer;
+	CORBA_unsigned_long i;
 
-	if (old_buf) {
-		a = old_buf;
-		
-		for (i = 0; i < old_len; i++)
-			ORBit_copy_value_core (&a, &b, tc);
-		
-		ORBit_free (old_buf);
+	dest = buf = ORBit_alloc_tcval (tc, len);
+
+	for (i = 0; i < len; i++) {
+		if (i < s->_length)
+			ORBit_copy_value_core (&src, &dest, tc);
+		else
+			dynany_init_default (&dest, tc);
 	}
 
-	for (i = old_len; i < len; i++)
-		dynany_init_default (&b, tc);
-
-	return TRUE;
+	dynany_sequence_replace_buffer (dynany, buf, len);
 }
 
 #define DYNANY_GET_OFFSET(p,i,tc) \
@@ -492,7 +499,7 @@ dynany_get_value (DynAny *dynany, CORBA_Environment *ev)
 			CORBA_sequence_CORBA_octet *s;
 			
 			s = (CORBA_sequence_CORBA_octet *) any->_value;
-			if (!s || dynany->idx >= s->_length) {
+			if (!s || (CORBA_unsigned_long) dynany->idx >= s->_length) {
 				value = NULL;
 				g_warning ("Serious internal sequence related "
 					   "error %p %d >= %d", s,
@@ -567,6 +574,8 @@ dynany_insert (DynAny        *dynany,
 	if (!dval)
 		return;
 
+	dval = ALIGN_ADDRESS (dval, value_type->c_align);
+	ORBit_freekids_via_TypeCode (value_type, dval);
 	ORBit_copy_value_core (&value, &dval, value_type);
 }
 
@@ -994,7 +1003,7 @@ DynamicAny_DynAny_seek (DynamicAny_DynAny obj, CORBA_long index, CORBA_Environme
 			return FALSE;
 
 	case CORBA_tk_array:
-		if (index < tc->length && index >= 0) {
+		if (index >= 0 && (CORBA_unsigned_long) index < tc->length) {
 			dynany->idx = index;
 			return TRUE;
 		} else {
@@ -1005,7 +1014,7 @@ DynamicAny_DynAny_seek (DynamicAny_DynAny obj, CORBA_long index, CORBA_Environme
 
  	case CORBA_tk_struct:
  	case CORBA_tk_except:
-		if (index < tc->sub_parts && index >= 0) {
+		if (index >= 0 && (CORBA_unsigned_long) index < tc->sub_parts) {
 			dynany->idx = index;
 			return TRUE;
 		}
@@ -1015,7 +1024,7 @@ DynamicAny_DynAny_seek (DynamicAny_DynAny obj, CORBA_long index, CORBA_Environme
 		CORBA_sequence_CORBA_octet *s;
 
 		s = dynany->any->_value;
-		if (s && index < s->_length) {
+		if (s && index >= 0 && (CORBA_unsigned_long) index < s->_length) {
 			dynany->idx = index;
 			return TRUE;
 		} else {
@@ -1329,7 +1338,7 @@ DynamicAny_DynStruct_current_member_name (DynamicAny_DynStruct obj,
 	tc = dynany->any->_type;
 
 	if (dynany->idx >= 0 &&
-	    dynany->idx < tc->sub_parts) {
+	    (CORBA_unsigned_long) dynany->idx < tc->sub_parts) {
 
 		if (tc->subnames [dynany->idx])
 			return CORBA_string_dup (
@@ -1363,7 +1372,7 @@ DynamicAny_DynStruct_current_member_kind (DynamicAny_DynStruct obj,
 	tc = dynany->any->_type;
 
 	if (dynany->idx >= 0 &&
-	    dynany->idx < tc->sub_parts &&
+	    (CORBA_unsigned_long) dynany->idx < tc->sub_parts &&
 	    tc->subtypes [dynany->idx])
 
 		return tc->subtypes [dynany->idx]->kind;
@@ -1378,7 +1387,7 @@ DynamicAny_DynStruct_get_members (DynamicAny_DynStruct obj,
 				  CORBA_Environment   *ev)
 {
 	DynAny *dynany;
-	int i;
+	guint i;
 	gconstpointer src;
 	DynamicAny_NameValuePairSeq *retval;
 	CORBA_TypeCode tc;
@@ -1415,11 +1424,26 @@ DynamicAny_DynStruct_get_members (DynamicAny_DynStruct obj,
 		any->_type = (CORBA_TypeCode) CORBA_Object_duplicate (
 			(CORBA_Object) subtc, ev);
 		to = any->_value = ORBit_alloc_by_tc (subtc);
+		any->_release = CORBA_TRUE;
 		
 		ORBit_copy_value_core (&src, &to, subtc);
 	}
 
 	return retval;
+}
+
+/* Takes over @value, which must not share memory with the current value. */
+static void
+dynany_struct_take_value (DynAny *dynany, gpointer value)
+{
+	CORBA_TypeCode tc = dynany->any->_type;
+	gpointer dest = dynany->any->_value;
+	gconstpointer src = value;
+
+	dynany_invalidate (dynany, FALSE, TRUE);
+	ORBit_freekids_via_TypeCode (tc, dest);
+	ORBit_copy_value_core (&src, &dest, tc);
+	ORBit_free (value);
 }
 
 void
@@ -1428,8 +1452,8 @@ DynamicAny_DynStruct_set_members (DynamicAny_DynStruct               obj,
 				  CORBA_Environment                 *ev)
 {
 	DynAny *dynany;
-	int i;
-	gpointer dest;
+	guint i;
+	gpointer dest, new_value;
 	CORBA_TypeCode tc;
 
 	o_return_if_fail (obj != NULL);
@@ -1451,8 +1475,6 @@ DynamicAny_DynStruct_set_members (DynamicAny_DynStruct               obj,
 		return;
 	}
 
-	dynany_invalidate (dynany, FALSE, TRUE);
-
 	for (i = 0; i < value->_length; i++) {
 		DynamicAny_NameValuePair current = value->_buffer [i];
 
@@ -1469,13 +1491,15 @@ DynamicAny_DynStruct_set_members (DynamicAny_DynStruct               obj,
 		}
 	}
 
-	dest = dynany->any->_value;
+	dest = new_value = ORBit_alloc_by_tc (tc);
 	for (i = 0; i < value->_length; i++) {
 		DynamicAny_NameValuePair current = value->_buffer [i];
 		gconstpointer src = current.value._value;
 
 		ORBit_copy_value_core (&src, &dest, tc->subtypes [i]);
 	}
+
+	dynany_struct_take_value (dynany, new_value);
 }
 
 DynamicAny_NameDynAnyPairSeq *
@@ -1483,7 +1507,7 @@ DynamicAny_DynStruct_get_members_as_dyn_any (DynamicAny_DynStruct obj,
 					     CORBA_Environment   *ev)
 {
 	DynAny *dynany;
-	int i;
+	guint i;
 	gpointer src;
 	DynamicAny_NameDynAnyPairSeq *retval;
 	CORBA_TypeCode tc;
@@ -1514,7 +1538,9 @@ DynamicAny_DynStruct_get_members_as_dyn_any (DynamicAny_DynStruct obj,
 
 		retval->_buffer [i].id = CORBA_string_dup (tc->subnames [i]);
 
+		src = ALIGN_ADDRESS (src, subtc->c_align);
 		retval->_buffer [i].value = dynany_create (subtc, src, dynany, ev);
+		src = DYNANY_GET_OFFSET (src, 1, subtc);
 	}
 
 	return retval;
@@ -1526,8 +1552,8 @@ DynamicAny_DynStruct_set_members_as_dyn_any (DynamicAny_DynStruct               
 					     CORBA_Environment                  *ev)
 {
 	DynAny *dynany;
-	int i;
-	gpointer dest;
+	guint i;
+	gpointer dest, new_value;
 	CORBA_TypeCode tc;
 
 	o_return_if_fail (obj != NULL);
@@ -1566,7 +1592,7 @@ DynamicAny_DynStruct_set_members_as_dyn_any (DynamicAny_DynStruct               
 		}
 	}
 
-	dest = dynany->any->_value;
+	dest = new_value = ORBit_alloc_by_tc (tc);
 	for (i = 0; i < value->_length; i++) {
 		DynamicAny_NameDynAnyPair current = value->_buffer [i];
 		DynAny *dyn = GET_DYNANY (current.value);
@@ -1575,7 +1601,7 @@ DynamicAny_DynStruct_set_members_as_dyn_any (DynamicAny_DynStruct               
 		ORBit_copy_value_core (&src, &dest, tc->subtypes [i]);
 	}
 
-	dynany_invalidate (dynany, FALSE, TRUE);
+	dynany_struct_take_value (dynany, new_value);
 }
 
 /* 9.2.7 */
@@ -1681,7 +1707,7 @@ DynamicAny_DynUnion_member_name (DynamicAny_DynUnion obj,
 	tc = dynany->any->_type;
 
 	if (dynany->idx >= 0 &&
-	    dynany->idx < tc->sub_parts) {
+	    (CORBA_unsigned_long) dynany->idx < tc->sub_parts) {
 
 		if (tc->subnames [dynany->idx])
 			return CORBA_string_dup (
@@ -1715,7 +1741,7 @@ DynamicAny_DynUnion_member_kind (DynamicAny_DynUnion obj,
 	tc = dynany->any->_type;
 
 	if (dynany->idx >= 0 &&
-	    dynany->idx < tc->sub_parts &&
+	    (CORBA_unsigned_long) dynany->idx < tc->sub_parts &&
 	    tc->subtypes [dynany->idx])
 
 		return tc->subtypes [dynany->idx]->kind;
@@ -1734,7 +1760,7 @@ DynamicAny_DynSequence_get_elements (DynamicAny_DynSequence obj,
 	DynAny *dynany;
 	CORBA_sequence_CORBA_octet *s;
 	DynamicAny_AnySeq *retval;
-	int i;
+	guint i;
 	gconstpointer src;
 	CORBA_TypeCode subtc;
 
@@ -1758,7 +1784,7 @@ DynamicAny_DynSequence_get_elements (DynamicAny_DynSequence obj,
 	retval->_buffer  = DynamicAny_AnySeq_allocbuf (s->_length);
 	retval->_length  = s->_length;
 	retval->_release = CORBA_TRUE;
-	subtc = dynany->any->_type->subtypes [0];
+	subtc = dynany_sequence_element_type (dynany);
 
 	for (i = 0; i < s->_length; i++) {
 		CORBA_any *any = &retval->_buffer [i];
@@ -1767,6 +1793,7 @@ DynamicAny_DynSequence_get_elements (DynamicAny_DynSequence obj,
 		any->_type = (CORBA_TypeCode) CORBA_Object_duplicate (
 			(CORBA_Object) subtc, ev);
 		to = any->_value = ORBit_alloc_by_tc (subtc);
+		any->_release = CORBA_TRUE;
 		
 		ORBit_copy_value_core (&src, &to, subtc);
 	}
@@ -1781,8 +1808,8 @@ DynamicAny_DynSequence_set_elements (DynamicAny_DynSequence   obj,
 {
 	DynAny *dynany;
 	CORBA_sequence_CORBA_octet *s;
-	int i;
-	gpointer dest;
+	guint i;
+	gpointer buf, dest;
 	CORBA_TypeCode subtc;
 
 	o_return_if_fail (obj != NULL);
@@ -1800,9 +1827,15 @@ DynamicAny_DynSequence_set_elements (DynamicAny_DynSequence   obj,
 	if (!s)
 		return;
 	
-	subtc = dynany->any->_type->subtypes [0];
+	if (s->_maximum && value->_length > s->_maximum) {
+		CORBA_exception_set (ev, CORBA_USER_EXCEPTION,
+				     ex_DynamicAny_DynAny_InvalidValue, NULL);
+		return;
+	}
 
-	for (i = 0; i < value->_length && i < s->_length; i++) {
+	subtc = dynany_sequence_element_type (dynany);
+
+	for (i = 0; i < value->_length; i++) {
 		CORBA_any *a = &value->_buffer [i];
 		if (!a || !a->_type ||
 		    !CORBA_TypeCode_equal (subtc, a->_type, ev)) {
@@ -1812,15 +1845,16 @@ DynamicAny_DynSequence_set_elements (DynamicAny_DynSequence   obj,
 		}
 	}
 
-	dynany_invalidate (dynany, FALSE, TRUE);
-
-	dest = s->_buffer;
+	dest = buf = ORBit_alloc_tcval (subtc, value->_length);
 	for (i = 0; i < value->_length; i++) {
 		CORBA_any *a = &value->_buffer [i];
 		gconstpointer src = a->_value;
 
 		ORBit_copy_value_core (&src, &dest, subtc);
 	}
+
+	dynany_sequence_replace_buffer (dynany, buf, value->_length);
+	dynany->idx = value->_length ? 0 : -1;
 }
 
 DynamicAny_DynAnySeq *
@@ -1828,7 +1862,7 @@ DynamicAny_DynSequence_get_elements_as_dyn_any (DynamicAny_DynSequence  obj,
 						CORBA_Environment      *ev)
 {
 	DynAny *dynany;
-	int i;
+	guint i;
 	CORBA_sequence_CORBA_octet *s;
 	DynamicAny_DynAnySeq *retval;
 	CORBA_TypeCode subtc;
@@ -1852,17 +1886,11 @@ DynamicAny_DynSequence_get_elements_as_dyn_any (DynamicAny_DynSequence  obj,
 	retval->_length  = s->_length;
 	retval->_release = CORBA_TRUE;
 
-	subtc = dynany->any->_type->subtypes [0];
+	subtc = dynany_sequence_element_type (dynany);
 
-	for (i = 0; i < s->_length; i++) {
-		DynAny *subdyn;
-		gpointer src;
-
-		subdyn = GET_DYNANY (&s->_buffer [i]);
-		src = subdyn->any->_value;
-
-		retval->_buffer [i] = (CORBA_Object) dynany_create (subtc, src, dynany, ev);
-	}
+	for (i = 0; i < s->_length; i++)
+		retval->_buffer [i] = (CORBA_Object) dynany_create (
+			subtc, DYNANY_GET_OFFSET (s->_buffer, i, subtc), dynany, ev);
 
 	return retval;
 }
@@ -1874,9 +1902,9 @@ DynamicAny_DynSequence_set_elements_as_dyn_any (DynamicAny_DynSequence      obj,
 {
 	DynAny *dynany;
 	CORBA_sequence_CORBA_octet *s;
-	int i;
-	gpointer dest;
-	CORBA_TypeCode real_tc, subtc;
+	guint i;
+	gpointer buf, dest;
+	CORBA_TypeCode subtc;
 
 	o_return_if_fail (obj != NULL);
 	o_return_if_fail (value != NULL);
@@ -1893,13 +1921,15 @@ DynamicAny_DynSequence_set_elements_as_dyn_any (DynamicAny_DynSequence      obj,
 	if (!s)
 		return;
 	
-	real_tc = dynany->any->_type;
-	while (real_tc->kind == CORBA_tk_alias)
-		real_tc = real_tc->subtypes [0];
+	if (s->_maximum && value->_length > s->_maximum) {
+		CORBA_exception_set (ev, CORBA_USER_EXCEPTION,
+				     ex_DynamicAny_DynAny_InvalidValue, NULL);
+		return;
+	}
 
-	subtc = real_tc->subtypes [0];
+	subtc = dynany_sequence_element_type (dynany);
 
-	for (i = 0; i < value->_length && i < s->_length; i++) {
+	for (i = 0; i < value->_length; i++) {
 		DynamicAny_DynAny a = (DynamicAny_DynAny) value->_buffer [i];
 		DynAny *subdyn;
 
@@ -1913,9 +1943,8 @@ DynamicAny_DynSequence_set_elements_as_dyn_any (DynamicAny_DynSequence      obj,
 		}
 	}
 
-	dynany_invalidate (dynany, FALSE, TRUE);
-
-	dest = s->_buffer;
+	/* The new elements may be children of this sequence, so copy before replacing. */
+	dest = buf = ORBit_alloc_tcval (subtc, value->_length);
 	for (i = 0; i < value->_length; i++) {
 		DynamicAny_DynAny a = (DynamicAny_DynAny) value->_buffer [i];
 		DynAny *subdyn = GET_DYNANY (a);
@@ -1923,6 +1952,9 @@ DynamicAny_DynSequence_set_elements_as_dyn_any (DynamicAny_DynSequence      obj,
 
 		ORBit_copy_value_core (&src, &dest, subtc);
 	}
+
+	dynany_sequence_replace_buffer (dynany, buf, value->_length);
+	dynany->idx = value->_length ? 0 : -1;
 }
 
 CORBA_unsigned_long
@@ -1957,7 +1989,7 @@ DynamicAny_DynSequence_set_length (DynamicAny_DynSequence   obj,
 {
 	DynAny *dynany;
 	CORBA_sequence_CORBA_octet *s;
-	CORBA_long old_length;
+	guint old_length;
 
 	o_return_if_fail (obj != NULL);
 
@@ -1983,27 +2015,14 @@ DynamicAny_DynSequence_set_length (DynamicAny_DynSequence   obj,
 	}
 
 	old_length = s->_length;
-	if (!dynany_sequence_realloc_to (s, dynany->any->_type, length, ev))
-		return;
+	dynany_sequence_resize (dynany, length);
 
 	if (length > old_length) {
 		if (dynany->idx == -1)
 			dynany->idx = old_length;
 
-	} else {
-		GSList *l;
-
-		for (l = dynany->children; l; l = l->next) {
-			DynAny *child = l->data;
-
-			if (child->parent_idx >= length)
-				dynany_invalidate (child, TRUE, TRUE);
-		}
-
-		if (length == 0 ||
-		    dynany->idx >= length)
-			dynany->idx = -1;
-	}
+	} else if (dynany->idx >= 0 && (CORBA_unsigned_long) dynany->idx >= length)
+		dynany->idx = -1;
 }
 
 /* 9.2.9 */

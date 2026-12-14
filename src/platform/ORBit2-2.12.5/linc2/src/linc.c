@@ -165,12 +165,7 @@ link_exec_command (LinkCommand *cmd)
 void
 link_init (gboolean thread_safe)
 {
-	if (thread_safe && !g_thread_supported ())
-		g_thread_init (NULL);
-
-	link_is_thread_safe = (thread_safe && g_thread_supported());
-
-	g_type_init ();
+	link_is_thread_safe = thread_safe;
 
 #ifdef SIGPIPE
 	/*
@@ -227,10 +222,8 @@ link_init (gboolean thread_safe)
 
 	link_main_lock = link_mutex_new ();
 	link_cmd_queue_lock = link_mutex_new ();
-	if (link_is_thread_safe) {
-		link_main_cond = g_cond_new ();
-		link_cmd_queue_cond = g_cond_new ();
-	}
+	link_main_cond = link_cond_new ();
+	link_cmd_queue_cond = link_cond_new ();
 
 #ifdef HAVE_WINSOCK2_H
 	{
@@ -281,18 +274,64 @@ link_main_loop_run (void)
 
 /**
  * link_mutex_new:
- * 
- * Creates a mutex, iff threads are supported, initialized etc.
- * 
+ *
+ * Creates a mutex, iff linc is thread safe.
+ *
  * Return value: a new GMutex, or NULL if one is not required.
  **/
 GMutex *
 link_mutex_new (void)
 {
-	if (link_is_thread_safe)
-		return g_mutex_new ();
-	else
+	GMutex *mutex;
+
+	if (!link_is_thread_safe)
 		return NULL;
+
+	mutex = g_new0 (GMutex, 1);
+	g_mutex_init (mutex);
+
+	return mutex;
+}
+
+void
+link_mutex_free (GMutex *mutex)
+{
+	if (!mutex)
+		return;
+
+	g_mutex_clear (mutex);
+	g_free (mutex);
+}
+
+/**
+ * link_cond_new:
+ *
+ * Creates a condition variable, iff linc is thread safe.
+ *
+ * Return value: a new GCond, or NULL if one is not required.
+ **/
+GCond *
+link_cond_new (void)
+{
+	GCond *cond;
+
+	if (!link_is_thread_safe)
+		return NULL;
+
+	cond = g_new0 (GCond, 1);
+	g_cond_init (cond);
+
+	return cond;
+}
+
+void
+link_cond_free (GCond *cond)
+{
+	if (!cond)
+		return;
+
+	g_cond_clear (cond);
+	g_free (cond);
 }
 
 gboolean
@@ -426,12 +465,9 @@ link_exec_set_io_thread (gpointer data, gboolean immediate)
 		 NULL, (G_IO_IN | G_IO_PRI),
 		 link_mainloop_handle_input, NULL);
 	
-	link_io_thread = g_thread_create_full
-		(link_io_thread_fn, NULL, 256 * 1024, TRUE, FALSE,
-		 G_THREAD_PRIORITY_NORMAL, &error);
-	
-	if (!link_io_thread || error)
-		g_error ("Failed to create linc worker thread");
+	link_io_thread = g_thread_try_new ("linc-io", link_io_thread_fn, NULL, &error);
+	if (!link_io_thread)
+		g_error ("Failed to create linc worker thread: %s", error->message);
 
 	g_main_loop_quit (link_loop);
 

@@ -9,7 +9,7 @@
 static void
 print_objkey (ORBit_ObjectKey *objkey)
 {
-	int i;
+	guint i;
 	GString *str = g_string_sized_new (objkey->_length * 2 + 8);
 
 	for (i = 0; i < objkey->_length; i++)

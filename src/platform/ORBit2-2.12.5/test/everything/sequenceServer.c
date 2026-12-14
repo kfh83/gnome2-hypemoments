@@ -75,7 +75,7 @@ SequenceServer_opBoundedStructSeq (PortableServer_Servant _servant,
 				   CORBA_Environment * ev)
 {
 	test_BoundedStructSeq *retn;
-	CORBA_long i;
+	guint i;
 	for (i = 0; i < inArg->_length; i++)
 		g_assert (strcmp (inArg->_buffer[i].a.a, constants_SEQ_STRING_IN[i]) == 0);
   
@@ -117,7 +117,7 @@ SequenceServer_opMassiveSeq (PortableServer_Servant servant,
 			     CORBA_Environment     *ev)
 {
 	test_LongSeq *retn;
-	CORBA_long i;
+	guint i;
 	CORBA_long n = 400000;
 
 	retn = test_LongSeq__alloc ();
@@ -136,7 +136,7 @@ SequenceServer_opAnySeq (PortableServer_Servant servant,
                          CORBA_Environment     *ev)
 {
 	test_AnySeq *retn;
-	CORBA_long i;
+	guint i;
 	CORBA_long n = 1000;
 
 	retn = test_AnySeq__alloc ();
@@ -163,5 +163,5 @@ POA_test_SequenceServer__epv SequenceServer_epv = {
 	SequenceServer_opAnySeq,
 };
 
-PortableServer_ServantBase__epv SequenceServer_base_epv = {NULL, simple_finalize, NULL};
+PortableServer_ServantBase__epv SequenceServer_base_epv = { .finalize = simple_finalize };
 POA_test_SequenceServer__vepv SequenceServer_vepv = { &SequenceServer_base_epv, &SequenceServer_epv };

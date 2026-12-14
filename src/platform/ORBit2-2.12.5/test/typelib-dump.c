@@ -26,13 +26,13 @@ dump_tc (CORBA_TypeCode tc, int ident)
 static void
 dump_iface (ORBit_IInterface *iface)
 {
-	int i;
+	guint i;
 
 	printf ("Interface '%s', %d methods\n",
 		iface->tc->repo_id, iface->methods._length);
 
 	for (i = 0; i < iface->base_interfaces._length; i++) {
-		int j;
+		guint j;
 
 		printf ("  ");
 		for (j = 0; j < i + 1; j++)
@@ -98,7 +98,7 @@ list_libs (void)
 int
 main (int argc, char *argv [])
 {
-	int                              i;
+	guint                            i;
 	const char                      *name;
 	CORBA_sequence_CORBA_TypeCode   *tcs;
 	CORBA_sequence_ORBit_IInterface *ifaces;

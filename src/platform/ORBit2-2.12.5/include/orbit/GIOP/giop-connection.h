@@ -44,7 +44,7 @@ GIOPConnection *giop_connection_initiate      (gpointer              orb_data,
 					       const char           *proto_name,
 					       const char           *remote_host_info,
 					       const char           *remote_serv_info,
-					       GIOPConnectionOptions options,
+					       LinkConnectionOptions options,
 					       GIOPVersion           giop_version);
 void            giop_connections_shutdown     (void);
 void            giop_connection_close         (GIOPConnection       *cnx);

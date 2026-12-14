@@ -168,11 +168,11 @@ ORBit_objref_find (CORBA_ORB   orb,
 		   GSList     *profiles)
 {
 	CORBA_Object retval = CORBA_OBJECT_NIL;
-	struct CORBA_Object_type fakeme = {{NULL}};
-
-	fakeme.orb = orb;
-	fakeme.type_qid = g_quark_from_string (type_id);
-	fakeme.profile_list = profiles;
+	struct CORBA_Object_type fakeme = {
+		.orb          = orb,
+		.type_qid     = g_quark_from_string (type_id),
+		.profile_list = profiles,
+	};
 	fakeme.object_key = IOP_profiles_sync_objkey (profiles);
 
 	LINK_MUTEX_LOCK (ORBit_RootObject_lifecycle_lock);
@@ -652,7 +652,7 @@ ORBit_object_by_corbaloc  (CORBA_ORB          orb,
 static gboolean
 ORBit_IInterface_is_a (ORBit_IInterface *idata, const char *type_id)
 {
-	int i;
+	guint i;
 
 	if (!strcmp (idata->tc->repo_id, type_id))
 		return TRUE;
@@ -870,20 +870,20 @@ CORBA_Object__imethods[] = {
     {0, 0, NULL, FALSE},
     {0, 0, NULL, FALSE},
     {0, 0, NULL, FALSE},
-    TC_CORBA_InterfaceDef, "_interface", 11, 0
+    TC_CORBA_InterfaceDef, "_interface", 10, 0
    },
    {
     {0, 0, NULL, FALSE},
     {0, 0, NULL, FALSE},
     {0, 0, NULL, FALSE},
-    TC_CORBA_boolean, "is_nil", 7, 
+    TC_CORBA_boolean, "is_nil", 6, 
     0 | ORBit_I_COMMON_FIXED_SIZE
    },
    {
     {0, 0, NULL, FALSE},
     {0, 0, NULL, FALSE},
     {0, 0, NULL, FALSE},
-    TC_CORBA_Object, "duplicate", 10, 0
+    TC_CORBA_Object, "duplicate", 9, 0
    },
    {
     {0, 0, NULL, FALSE},
@@ -895,28 +895,28 @@ CORBA_Object__imethods[] = {
     {1, 1, CORBA_Object_is_a__arginfo, FALSE},
     {0, 0, NULL, FALSE},
     {0, 0, NULL, FALSE},
-    TC_CORBA_boolean, "_is_a", 6,
+    TC_CORBA_boolean, "_is_a", 5,
     0 | ORBit_I_COMMON_FIXED_SIZE
    },
    {
     {0, 0, NULL, FALSE},
     {0, 0, NULL, FALSE},
     {0, 0, NULL, FALSE},
-    TC_CORBA_boolean, "_non_existent", 14,
+    TC_CORBA_boolean, "_non_existent", 13,
     0 | ORBit_I_COMMON_FIXED_SIZE
    },
    {
     {1, 1, CORBA_Object_is_equivalent__arginfo, FALSE},
     {0, 0, NULL, FALSE},
     {0, 0, NULL, FALSE},
-    TC_CORBA_boolean, "is_equivalent", 14,
+    TC_CORBA_boolean, "is_equivalent", 13,
     0 | ORBit_I_COMMON_FIXED_SIZE
    },
    {
     {1, 1, CORBA_Object_hash__arginfo, FALSE},
     {0, 0, NULL, FALSE},
     {0, 0, NULL, FALSE},
-    TC_CORBA_unsigned_long, "hash", 5,
+    TC_CORBA_unsigned_long, "hash", 4,
     0 | ORBit_I_COMMON_FIXED_SIZE
    },
    {
@@ -929,32 +929,32 @@ CORBA_Object__imethods[] = {
     {1, 1, CORBA_Object_get_policy__arginfo, FALSE},
     {0, 0, NULL, FALSE},
     {0, 0, NULL, FALSE},
-    TC_CORBA_Policy, "get_policy", 11, 0
+    TC_CORBA_Policy, "get_policy", 10, 0
    },
    {
     {0, 0, NULL, FALSE},
     {0, 0, NULL, FALSE},
     {0, 0, NULL, FALSE},
-    TC_CORBA_DomainManagersList, "get_domain_managers", 20, 0
+    TC_CORBA_DomainManagersList, "get_domain_managers", 19, 0
    },
    {
     {2, 2, CORBA_Object_set_policy_overrides__arginfo, FALSE},
     {0, 0, NULL, FALSE},
     {0, 0, NULL, FALSE},
-    TC_CORBA_Object, "set_policy_overrides", 21, 0
+    TC_CORBA_Object, "set_policy_overrides", 20, 0
    },
    /* ORBit-small bits */
    {
     {0, 0, NULL, FALSE},
     {0, 0, NULL, FALSE},
     {0, 0, NULL, FALSE},
-    TC_CORBA_string, "ORBit_get_type_id", 18, 0
+    TC_CORBA_string, "ORBit_get_type_id", 17, 0
    },
    {
     {1, 1, CORBA_Object_ORBit_get_iinterface__arginfo, FALSE},
     {0, 0, NULL, FALSE},
     {1, 1, CORBA_Object_ORBit_get_iinterface__exceptinfo, FALSE},
-    TC_ORBit_IInterface, "ORBit_get_iinterface", 21, 0
+    TC_ORBit_IInterface, "ORBit_get_iinterface", 20, 0
    }
 };
 

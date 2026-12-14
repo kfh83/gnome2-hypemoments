@@ -206,7 +206,7 @@ giop_send_buffer_use_message_error (GIOPVersion giop_version)
 void
 giop_send_buffer_unuse (GIOPSendBuffer *buf)
 {
-	int i;
+	guint i;
 
 	for (i = 0; i < buf->num_indirects_used; i++) {
 		if (buf->indirects[i].size > GIOP_CHUNK_SIZE) {
@@ -472,7 +472,7 @@ giop_send_buffer_use (GIOPVersion giop_version)
 		buf->num_used = buf->indirect_left = 0;
 
 		if (giop_blank_wire_data) {
-			int i;
+			guint i;
 
 			for (i = 0; i < buf->num_indirects_used; i++)
 				memset (buf->indirects [i].ptr, 0,

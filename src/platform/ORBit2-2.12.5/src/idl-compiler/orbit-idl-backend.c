@@ -60,8 +60,9 @@ load_language_backend (const char *path,
 	char                *modname;
 	char                *modpath;
 
-	modname = g_strconcat ("ORBit-idl-backend-", language, NULL);
-	modpath = g_module_build_path (path, modname);
+	/* g_module_open adds the platform's suffix. */
+	modname = g_strconcat ("libORBit-idl-backend-", language, NULL);
+	modpath = g_build_filename (path, modname, NULL);
 	g_free (modname);
 
 	if (!(module = g_module_open (modpath, G_MODULE_BIND_LAZY))) {

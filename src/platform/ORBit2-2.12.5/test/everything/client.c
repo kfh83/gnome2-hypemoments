@@ -102,7 +102,7 @@ testSequenceHelpers (void)
 	/* test incremental reallocation of memory */
 	{
 		CORBA_long i = 0;
-		CORBA_long j = 0;
+		guint j = 0;
 
 		/* 16 times double capacity of buffer */
 		CORBA_long MAX_APPEND = 1<<16; 
@@ -120,7 +120,7 @@ testSequenceHelpers (void)
 			CORBA_octet oct = (CORBA_octet) (i % 109);
 			/* _append does shallow copy */ 
 			ORBit_sequence_append (oseq, &oct); /* realloc */ 
-			g_assert (i+1==oseq->_length);
+			g_assert ((CORBA_unsigned_long) i + 1 == oseq->_length);
 			
 			/* infrequent validation sequence values have
 			 * been re-located correctly */
@@ -188,7 +188,7 @@ testAttribute (test_BasicServer   objref,
 
 	lval = test_BasicServer__get_bah (objref, ev);
 	g_assert (ev->_major == CORBA_NO_EXCEPTION);  
-	g_assert (lval == constants_LONG_RETN);
+	g_assert (lval == (CORBA_long) constants_LONG_RETN);
 }
 
 static void
@@ -233,7 +233,7 @@ testLong (test_BasicServer   objref,
 	g_assert (inArg == constants_LONG_IN);
 	g_assert (inoutArg == constants_LONG_INOUT_OUT);
 	g_assert (outArg == constants_LONG_OUT);
-	g_assert (retn == constants_LONG_RETN);
+	g_assert (retn == (CORBA_long) constants_LONG_RETN);
 }
 
 static void
@@ -385,7 +385,7 @@ static CORBA_TypeCode
 find_tc (CORBA_sequence_CORBA_TypeCode *tcs, 
 	 const char                    *repo_id)
 {
-	int i;
+	guint i;
 
 	for (i = 0; i < tcs->_length; i++)
 		if (!strcmp (tcs->_buffer [i]->repo_id, repo_id))
@@ -763,6 +763,8 @@ testAnySequence (test_TestFactory   factory,
     any_retn = test_SequenceServer_opAnySeq (objref, ev);
     g_assert (ev->_major == CORBA_NO_EXCEPTION);
     copy = ORBit_copy_value (any_retn, TC_test_AnySeq);
+    g_assert (copy->_length == any_retn->_length);
+    CORBA_free (copy);
     CORBA_free (any_retn);
 
     CORBA_Object_release (objref, ev);
@@ -1111,7 +1113,7 @@ testAnyLong (test_TestFactory   factory,
   g_assert (* (CORBA_long*)outArg->_value == constants_LONG_OUT);
 
   g_assert ( CORBA_TypeCode_equal (retn->_type, TC_CORBA_long, ev) );
-  g_assert (* (CORBA_long*)retn->_value == constants_LONG_RETN);
+  g_assert (* (CORBA_long*)retn->_value == (CORBA_long) constants_LONG_RETN);
 
   if (CORBA_any_get_release (&inArg)){
 	CORBA_free (inArg._value);
@@ -1270,7 +1272,7 @@ testSequenceOfAny (test_TestFactory   factory,
 	/* this test just checks the memory management for seq of any */
 
 	test_AnySeq anyseq;
-	int i;
+	guint i;
 
 	d_print ("Testing Sequence of Any...\n");
 
@@ -1472,7 +1474,6 @@ static void
 testMisc (test_TestFactory   factory, 
 	  CORBA_Environment *ev)
 {
-	CORBA_char       *foo;
 	CORBA_Context     ctx;
 	test_BasicServer  objref;
 
@@ -1480,7 +1481,7 @@ testMisc (test_TestFactory   factory,
 
 	if (!in_proc) {
 		/* Invoke a BasicServer method on a TestFactory */
-		foo = test_BasicServer__get_foo (factory, ev);
+		test_BasicServer__get_foo (factory, ev);
 		g_assert (ev->_major == CORBA_SYSTEM_EXCEPTION);
 		g_assert (!strcmp (ev->_id, "IDL:omg.org/CORBA/BAD_OPERATION:1.0"));
 		CORBA_exception_free (ev);
@@ -1643,6 +1644,7 @@ testIOR (test_TestFactory   factory,
 		if (ev->_major != CORBA_NO_EXCEPTION)
 			g_error ("Error demarshalling object number %d: %s",
 				 i, CORBA_exception_id (ev));
+		CORBA_Object_release (test_obj, ev);
 	}
 
 	CORBA_Object_release (objref, ev);
@@ -1792,7 +1794,7 @@ static void
 wait_until_done (void)
 {
 	while (!done)
-		g_main_iteration (TRUE);
+		g_main_context_iteration (NULL, TRUE);
 }
 
 static void
@@ -2068,7 +2070,7 @@ test_initial_references (CORBA_ORB          orb,
 			 CORBA_Environment *ev)
 {
 	CORBA_ORB_ObjectIdList *list;
-	int                     i;
+	guint                   i;
 
 	fprintf (stderr, "\nInitial References:\n");
 
@@ -2167,7 +2169,7 @@ testDerivedServer (test_TestFactory   factory,
 	PortableServer_ServantBase *servant;
 	PortableServer_ObjectId *oid;
 	ORBit_POAObject             pobj;
-	PortableServer_ServantBase__epv DerivedServer_base_epv = {NULL, simple_finalize, NULL};
+	PortableServer_ServantBase__epv DerivedServer_base_epv = { .finalize = simple_finalize };
 	POA_test_BasicServer__vepv      DerivedServer_vepv = { &DerivedServer_base_epv, NULL };
 
 	d_print ("Testing DerivedServer ...\n");
@@ -2338,8 +2340,8 @@ run_threaded_tests (test_TestFactory   factory,
 	threads = g_new0 (GThread *, NUM_THREADS);
 
 	for (i = 0; i < NUM_THREADS; i++) {
-		threads [i] = g_thread_create
-			( test_thread, factory, TRUE, &error);
+		threads [i] = g_thread_try_new
+			("test", test_thread, factory, &error);
 		g_assert (!error);
 	}
 

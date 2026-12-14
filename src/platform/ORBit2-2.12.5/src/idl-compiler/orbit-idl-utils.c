@@ -86,17 +86,6 @@ static void do_indent(int level) {
   for(i = 0; i < level; i++) g_print(" ");
 }
 
-static const char * const nodenames[] = {
-  "DATUM",
-  "LOOP",
-  "SWITCH",
-  "CASE",
-  "COMPLEX",
-  "CONST",
-  "SET",
-  NULL
-};
-
 void
 orbit_idl_print_node(IDL_tree node, int indent_level)
 {
@@ -130,7 +119,7 @@ orbit_idl_print_node(IDL_tree node, int indent_level)
     break;
 
   case IDLN_INTEGER:
-    g_print("INTEGER: %" IDL_LL "d\n", IDL_INTEGER(node).value);
+    g_print("INTEGER: %" IDL_LL "d\n", (long long) IDL_INTEGER(node).value);
     break;
 
   case IDLN_STRING:
@@ -425,7 +414,7 @@ IDL_tree_traverse_parents (IDL_tree p,
 }
 
 /* For use by below function */
-static const int * const
+static const int *
 orbit_cbe_get_typeoffsets_table (void)
 {
   static int typeoffsets[IDLN_LAST];

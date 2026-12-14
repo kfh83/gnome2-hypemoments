@@ -245,10 +245,10 @@ main (int argc, char *argv[])
   CORBA_ORB orb;
   CORBA_Environment ev;
 
-  guchar objref_str[2048];
+  char objref_str[2048];
   CORBA_Object object = CORBA_OBJECT_NIL, outobject = CORBA_OBJECT_NIL;
 
-  int i;
+  gsize i;
   mode_type mode = mode_not_set;
 
   CosNaming_NamingContext NamingContext_obj;
@@ -290,7 +290,7 @@ main (int argc, char *argv[])
 
   if (strcmp (argv[1], "--gnome") == 0)
     {
-      guchar principal_str[2048];
+      char principal_str[2048];
 #if 0
       CORBA_Principal request_cookie;
 #endif
@@ -433,7 +433,7 @@ main (int argc, char *argv[])
 
 	while (TRUE)
 	  {
-	    int i;
+	    guint i;
 	    for (i = 0; i < bl->_length; i++)
 	      {
 		CosNaming_NameComponent *comp =

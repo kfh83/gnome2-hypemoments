@@ -82,9 +82,9 @@ main (int argc, char *argv[])
 	threads = g_new0 (GThread *, nthreads);
 
 	for (i = 0; i < nthreads; i++) {
-		threads [i] = g_thread_create (
-			echo_client_thread, &threads[i],
-			TRUE, &error);
+		threads [i] = g_thread_try_new (
+			"echo-client", echo_client_thread, &threads[i],
+			&error);
 		if (error)
 			g_error ("Error spawning threads '%s'", 
 				 error->message);

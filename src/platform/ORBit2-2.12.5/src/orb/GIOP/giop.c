@@ -291,8 +291,8 @@ giop_thread_new (GMainContext *context)
 {
 	GIOPThread *tdata = g_new0 (GIOPThread, 1);
 
-	tdata->lock = g_mutex_new ();
-	tdata->incoming = g_cond_new ();
+	tdata->lock = link_mutex_new ();
+	tdata->incoming = link_cond_new ();
 	tdata->wake_context = context;
 	tdata->keys = NULL;
 	tdata->async_ents = NULL;
@@ -326,8 +326,9 @@ giop_thread_key_release_T (gpointer key)
 }
 
 static void
-giop_thread_free (GIOPThread *tdata)
+giop_thread_free (gpointer data)
 {
+	GIOPThread *tdata = data;
 	GList *l;
 	
 	G_LOCK (giop_thread_list);
@@ -344,8 +345,8 @@ giop_thread_free (GIOPThread *tdata)
 	
 	g_list_free (tdata->keys);
 	
-	g_mutex_free (tdata->lock);
-	g_cond_free (tdata->incoming);
+	link_mutex_free (tdata->lock);
+	link_cond_free (tdata->incoming);
 #ifdef G_ENABLE_DEBUG
 	if (tdata->async_ents)
 		g_warning ("Leaked async ents");
@@ -358,7 +359,8 @@ giop_thread_free (GIOPThread *tdata)
 	g_free (tdata);
 }
 
-static GPrivate *giop_tdata_private = NULL;
+/* The destructor cleans up when giopthreads are used outside of ORBit controlled threads. */
+static GPrivate giop_tdata_private = G_PRIVATE_INIT (giop_thread_free);
 
 GIOPThread *
 giop_thread_self (void)
@@ -368,9 +370,9 @@ giop_thread_self (void)
 	if (!giop_thread_safe ())
 		return NULL;
 
-	if (!(tdata = g_private_get (giop_tdata_private))) {
+	if (!(tdata = g_private_get (&giop_tdata_private))) {
 		tdata = giop_thread_new (NULL);
-		g_private_set (giop_tdata_private, tdata);
+		g_private_set (&giop_tdata_private, tdata);
 	}
 
 	return tdata;
@@ -482,7 +484,7 @@ giop_request_handler_thread (gpointer data, gpointer user_data)
 	GList *l;
 	GIOPThread *tdata = data;
 
-	g_private_set (giop_tdata_private, tdata);
+	g_private_set (&giop_tdata_private, tdata);
 
 	dprintf (GIOP, "Thread %p woken to handle request\n", tdata);
 
@@ -507,7 +509,7 @@ giop_request_handler_thread (gpointer data, gpointer user_data)
 	dprintf (GIOP, "Thread %p returning to pool\n", tdata);
 
 	giop_thread_free (tdata);
-	g_private_set (giop_tdata_private, NULL);
+	g_private_set (&giop_tdata_private, NULL);
 }
 
 const char *
@@ -524,10 +526,6 @@ giop_init (gboolean thread_safe, gboolean blank_wire_data)
 
 	if (thread_safe) {
 		GIOPThread *tdata;
-
-		/* We need a destructor to clean up if giopthreads are used
-		 * outside of ORBit controlled threads */
-		giop_tdata_private = g_private_new ((GDestroyNotify)giop_thread_free);
 
 		giop_main_thread = tdata = giop_thread_new (
 			g_main_context_default ()); /* main thread */
@@ -547,8 +545,8 @@ giop_init (gboolean thread_safe, gboolean blank_wire_data)
 			g_main_context_default (), WAKEUP_POLL,
 			NULL, (G_IO_IN | G_IO_PRI),
 			giop_mainloop_handle_input, NULL);
-		
-		g_private_set (giop_tdata_private, tdata);
+
+		g_private_set (&giop_tdata_private, tdata);
 
 		/* Setup thread pool for incoming requests */
 		giop_thread_pool = g_thread_pool_new
@@ -696,7 +694,7 @@ first_valid_request (GIOPThread *tdata, gboolean *no_policy)
 	policy = g_queue_peek_head (tdata->invoke_policies);
 
 	for (l = tdata->request_queue; l; l = l->next) {
-		int i;
+		guint i;
 		GIOPQueueEntry *qe = l->data;
 		ORBit_POAObject pobj = qe->poa_object;
 

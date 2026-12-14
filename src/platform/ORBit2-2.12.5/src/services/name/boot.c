@@ -31,7 +31,7 @@ static const struct poptOption TheOptions[] = {
     ORBIT_POPT_TABLE,
 #endif
     POPT_AUTOHELP
-    { NULL }
+    POPT_TABLEEND
 };
 
 int
@@ -120,7 +120,7 @@ main (int argc, char *argv[])
   if ( opt_corbaloc_key ) {
 	CORBA_sequence_CORBA_octet	okey;
 	okey._length = strlen(opt_corbaloc_key);
-	okey._buffer = opt_corbaloc_key;
+	okey._buffer = (CORBA_octet *) opt_corbaloc_key;
   	ORBit_ORB_forw_bind(orb, &okey, context, &ev);
   }
 

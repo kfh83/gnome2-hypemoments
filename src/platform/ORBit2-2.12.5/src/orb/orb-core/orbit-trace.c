@@ -117,7 +117,8 @@ ORBit_trace_value (gconstpointer *val, CORBA_TypeCode tc)
 
 	case CORBA_tk_union: {
 		CORBA_TypeCode subtc;
-		int            al = 0, sz = 0;
+		int            al = 0;
+		size_t         sz = 0;
 		gconstpointer  body, discrim;
 
 		subval = *val;
@@ -226,10 +227,10 @@ ORBit_trace_value (gconstpointer *val, CORBA_TypeCode tc)
 void
 ORBit_trace_timestamp (void)
 {
-	GTimeVal t;
+	gint64 now = g_get_real_time ();
 
-	g_get_current_time (&t);
-	tprintf ("%lu.%06lu ", t.tv_sec, t.tv_usec);
+	tprintf ("%" G_GINT64_FORMAT ".%06" G_GINT64_FORMAT " ",
+		 now / G_USEC_PER_SEC, now % G_USEC_PER_SEC);
 }
 
 void

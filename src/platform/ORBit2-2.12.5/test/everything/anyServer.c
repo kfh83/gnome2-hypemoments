@@ -35,7 +35,7 @@ AnyServer_opAnyStrSeq (PortableServer_Servant _servant,
 {
 	CORBA_any   *retn;
 	test_StrSeq *seq;
-	int          i;
+	guint        i;
 	
 	seq = test_StrSeq__alloc();
 	seq->_length = 16;
@@ -206,5 +206,5 @@ POA_test_AnyServer__epv AnyServer_epv = {
 	AnyServer_opTypeCode,
 };
 
-PortableServer_ServantBase__epv AnyServer_base_epv = {NULL, simple_finalize, NULL};
+PortableServer_ServantBase__epv AnyServer_base_epv = { .finalize = simple_finalize };
 POA_test_AnyServer__vepv AnyServer_vepv = { &AnyServer_base_epv, &AnyServer_epv };

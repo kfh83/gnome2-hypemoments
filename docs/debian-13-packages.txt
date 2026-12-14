@@ -6,9 +6,10 @@ meson
 ninja-build
 pkgconf
 
-# Generators used by the builds
+# Generators used by the builds. libIDL runs gcc as its preprocessor.
 bison
 flex
+gcc
 gettext
 gperf
 libxml-parser-perl
@@ -55,5 +56,26 @@ libdbus-1-dev
 libpam0g-dev
 libsystemd-dev
 
-# Headless tests
+# GNOME libraries
+libart-2.0-dev
+libatspi2.0-dev
+libaudiofile-dev
+libavahi-glib-dev
+libdbus-glib-1-dev
+libgail-dev
+libgdk-pixbuf-xlib-2.0-dev
+libglib2.0-dev
+libgnomecanvas2-dev
+libgtk2.0-dev
+libgtop2-dev
+libidl-dev
+librsvg2-dev
+libstartup-notification0-dev
+libvte-dev
+libxklavier-dev
+libxml2-dev
+libxslt1-dev
+
+# Tests
+libclang-rt-19-dev
 xvfb

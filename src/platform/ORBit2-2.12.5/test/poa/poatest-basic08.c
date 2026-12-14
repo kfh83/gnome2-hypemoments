@@ -38,11 +38,7 @@
 static void
 poatest_test_impl (PortableServer_Servant servant, CORBA_Environment *ev) { }
 
-PortableServer_ServantBase__epv base_epv = {
-	NULL,    /* _private    */
-	NULL,    /* finalize    */
-	NULL     /* default_POA */
-};
+PortableServer_ServantBase__epv base_epv = { .finalize = NULL };
 
 POA_poatest__epv poatest_epv = {
 	NULL,               /* _private */

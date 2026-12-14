@@ -115,7 +115,7 @@ UnionServer_opMisc (PortableServer_Servant    servant,
 	return retval;
 }
 
-PortableServer_ServantBase__epv UnionServer_base_epv = {NULL, simple_finalize, NULL};
+PortableServer_ServantBase__epv UnionServer_base_epv = { .finalize = simple_finalize };
 
 POA_test_UnionServer__epv UnionServer_epv = {
 	NULL,

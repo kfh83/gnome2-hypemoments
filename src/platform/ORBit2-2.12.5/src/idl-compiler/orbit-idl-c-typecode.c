@@ -298,7 +298,7 @@ orbit_output_tcstruct_anon_subtypes_array (FILE     *fh,
 		switch (IDL_NODE_TYPE (seqts)) {
 		case IDLN_INTERFACE:
 		case IDLN_FORWARD_DCL:
-			if (IDL_NODE_DECLSPEC (seqts) && IDLF_DECLSPEC_PIDL)
+			if (IDL_NODE_DECLSPEC (seqts) & IDLF_DECLSPEC_PIDL)
 				tmpstr = g_strdup ("Object");
 			else
 				tmpstr = orbit_cbe_get_typespec_str (
@@ -730,8 +730,8 @@ orbit_output_tcstruct_digits_scale (FILE *fh, IDL_tree node)
 {
 	if (IDL_NODE_TYPE (node) == IDLN_TYPE_FIXED) {
 		fprintf (fh, "%" IDL_LL "d, %" IDL_LL "d" ,
-			 IDL_INTEGER (IDL_TYPE_FIXED (node).positive_int_const).value,
-			 IDL_INTEGER (IDL_TYPE_FIXED (node).integer_lit).value);
+			 (long long) IDL_INTEGER (IDL_TYPE_FIXED (node).positive_int_const).value,
+			 (long long) IDL_INTEGER (IDL_TYPE_FIXED (node).integer_lit).value);
 	}
 	else
 		fprintf (fh, "0, 0");

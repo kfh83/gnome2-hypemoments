@@ -1,0 +1,3 @@
+option('http', type: 'boolean', value: false, description: 'Load object references over HTTP')
+option('trace', type: 'boolean', value: false, description: 'Trace calls on request and build the test hooks into the ORB')
+option('purify', type: 'boolean', value: false, description: 'Keep allocations clean for memory debuggers')

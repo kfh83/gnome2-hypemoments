@@ -4,9 +4,8 @@
 # its stringified IOR to a file, then firing up a server
 
 if test "z$ORBIT_TMPDIR" = "z"; then
-	ORBIT_TMPDIR="/tmp/orbit-$USER/tst"
-	rm -Rf $ORBIT_TMPDIR
-	mkdir -p $ORBIT_TMPDIR
+	ORBIT_TMPDIR=`mktemp -d /tmp/orbit-XXXXXX` || exit 1
+	trap 'rm -rf "$ORBIT_TMPDIR"' EXIT
 fi
 TMPDIR=$ORBIT_TMPDIR;
 export TMPDIR;

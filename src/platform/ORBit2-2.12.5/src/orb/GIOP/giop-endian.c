@@ -1,4 +1,3 @@
-#define GIOP_DO_NOT_INLINE_IIOP_BYTESWAP
 #include <config.h>
 #include <orbit/GIOP/giop.h>
 

@@ -109,8 +109,8 @@ orbit_cbe_get_typespec_str(IDL_tree tree)
     break;
   case IDLN_TYPE_FIXED:
     return g_strdup_printf( "CORBA_fixed_%" IDL_LL "d_%" IDL_LL "d",
-		     IDL_INTEGER(IDL_TYPE_FIXED(tree).positive_int_const).value,
-		     IDL_INTEGER(IDL_TYPE_FIXED(tree).integer_lit).value);
+		     (long long) IDL_INTEGER(IDL_TYPE_FIXED(tree).positive_int_const).value,
+		     (long long) IDL_INTEGER(IDL_TYPE_FIXED(tree).integer_lit).value);
     break;
   case IDLN_TYPE_INTEGER:
     tmpstr = g_string_new(NULL);
@@ -203,7 +203,7 @@ void
 orbit_cbe_write_typespec(FILE *of, IDL_tree tree)
 {
     char *name = orbit_cbe_get_typespec_str(tree);
-    fprintf( of, name);
+    fputs(name, of);
     g_free(name);
 }
 
@@ -262,7 +262,7 @@ orbit_cbe_write_param_typespec_raw (FILE *of, IDL_tree ts, IDL_ParamRole role)
 {
     char *str;
     str = orbit_cbe_write_param_typespec_str (ts, role);
-    fprintf (of, str);
+    fputs (str, of);
     g_free (str);
 }
 
@@ -351,7 +351,7 @@ orbit_cbe_get_const(IDL_tree tree)
     g_string_printf(tmpstr, "%f", IDL_FLOAT(tree).value);
     break;
   case IDLN_INTEGER:
-    g_string_printf(tmpstr, "%" IDL_LL "d", IDL_INTEGER(tree).value);
+    g_string_printf(tmpstr, "%" IDL_LL "d", (long long) IDL_INTEGER(tree).value);
     break;
   case IDLN_STRING:
     g_string_printf(tmpstr, "\"%s\"", IDL_STRING(tree).value);

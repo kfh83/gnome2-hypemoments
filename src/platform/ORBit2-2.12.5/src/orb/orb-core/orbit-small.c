@@ -27,7 +27,7 @@
 #include <string.h>
 
 #include <gmodule.h>
-#include <glib/garray.h>
+#include <glib.h>
 
 #include <orbit/orbit.h>
 
@@ -132,16 +132,16 @@ ORBit_handle_exception_array (GIOPRecvBuffer     *rb,
 		return;
 
 	} else if (reply_status == CORBA_USER_EXCEPTION) {
-		int i;
+		guint i;
 
 		dprintf (MESSAGES, "user exception\n");
 
-		for (i = 0; i < types->_length; i++) {
+		for (i = 0; types && my_repoid && i < types->_length; i++) {
 			if (!strcmp (types->_buffer[i]->repo_id, my_repoid))
 				break;
 		}
 
-		if (!types || types->_length == 0) {
+		if (!types || !my_repoid || i >= types->_length) {
 			/* weirdness; they raised an exception that we don't
 			   know about */
 			CORBA_exception_set_system (
@@ -179,7 +179,7 @@ ORBit_small_send_user_exception (GIOPSendBuffer     *send_buffer,
 				 CORBA_Environment  *ev,
 				 const ORBit_ITypes *types)
 {
-	int i;
+	guint i;
 
 	for (i = 0; i < types->_length; i++) {
 		if(!strcmp (types->_buffer[i]->repo_id, ev->_id))
@@ -215,7 +215,7 @@ ORBit_small_marshal_context (GIOPSendBuffer *send_buffer,
 			     ORBit_IMethod  *m_data,
 			     CORBA_Context   ctx)
 {
-	int i;
+	guint i;
 	/* Horrible inefficiency to get round the 'lete
 	   efficiency of the current impl */
 	ORBit_ContextMarshalItem *mlist;
@@ -299,7 +299,7 @@ orbit_small_marshal (CORBA_Object           obj,
 	GIOPSendBuffer          *send_buffer;
 	struct iovec             op_vec;
 	CORBA_TypeCode           tc;
-	int                      i;
+	guint                    i;
 
 	tprintf_header (obj, m_data);
 
@@ -443,7 +443,7 @@ orbit_small_demarshal (CORBA_Object           obj,
 	}
 
 	{
-		int i;
+		guint i;
 		int trace_have_out = 0;
 
 		for (i = 0; i < m_data->arguments._length; i++) {
@@ -717,7 +717,7 @@ ORBit_small_invoke_adaptor (ORBit_OAObject     adaptor_obj,
 	CORBA_ORB                  orb;
 	CORBA_TypeCode             tc;
 	gboolean                   has_context;
-	int                        i;
+	guint                      i;
 
 	orb = ((ORBit_POAObject)adaptor_obj)->poa->orb;
 
