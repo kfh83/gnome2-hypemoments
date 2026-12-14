@@ -17,9 +17,9 @@ bonobo_foreign_object_instance_init (GObject    *g_object,
 GType
 bonobo_foreign_object_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		GTypeInfo info = {
 			sizeof (BonoboForeignObjectClass),
 			(GBaseInitFunc) NULL,
@@ -33,8 +33,8 @@ bonobo_foreign_object_get_type (void)
 			NULL
 		};
 		
-		type = g_type_register_static (BONOBO_TYPE_OBJECT, "BonoboForeignObject",
-					       &info, 0);
+		g_once_init_leave (&type, g_type_register_static (BONOBO_TYPE_OBJECT, "BonoboForeignObject",
+					       &info, 0));
 	}
 
 	return type;

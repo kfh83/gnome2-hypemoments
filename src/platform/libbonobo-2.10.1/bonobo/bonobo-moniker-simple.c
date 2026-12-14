@@ -206,7 +206,7 @@ bonobo_moniker_simple_new (const char                  *name,
 GType
 bonobo_resolve_flag_get_type (void)
 {
-	static GType resolve_flag_type = 0;
+	static gsize resolve_flag_type = 0;
 	static GFlagsValue resolve_flag_values[] = {
 		{
 			Bonobo_MONIKER_ALLOW_USER_INTERACTION,
@@ -217,9 +217,9 @@ bonobo_resolve_flag_get_type (void)
 		}
 	};
 
-	if (!resolve_flag_type)
-		resolve_flag_type = g_flags_register_static
-			("BonoboResolveFlag", resolve_flag_values);
+	if (g_once_init_enter (&resolve_flag_type))
+		g_once_init_leave (&resolve_flag_type, g_flags_register_static
+			("BonoboResolveFlag", resolve_flag_values));
 
 	return resolve_flag_type;
 }

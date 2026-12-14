@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Run a test with a private activation server, home directory and temporary directory."""
 import argparse
 import ctypes
@@ -49,7 +50,8 @@ def main():
 	parser.add_argument("--server-model", help="file with the output the server has to print")
 	parser.add_argument("--server-exits", action="store_true", help="the server has to exit by itself, with success")
 	parser.add_argument("--ready-file", help="file that the server writes when it is ready")
-	args = parser.parse_args()
+	parser.add_argument("arguments", nargs="*", help="arguments for the program, after --")
+	args = parser.parse_intermixed_args()
 
 	# Meson stops a test that takes too long with SIGTERM. Exit normally then, so that the cleanup runs.
 	signal.signal(signal.SIGTERM, lambda *_: sys.exit(1))
@@ -67,7 +69,7 @@ def main():
 				else:
 					time.sleep(1)
 
-			program = subprocess.run([args.program], cwd=tmp, env=env, text=True,
+			program = subprocess.run([args.program, *args.arguments], cwd=tmp, env=env, text=True,
 			                         stdout=subprocess.PIPE if args.model else None)
 			result = program.returncode
 			if args.model:

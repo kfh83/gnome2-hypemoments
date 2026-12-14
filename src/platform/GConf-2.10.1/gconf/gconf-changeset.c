@@ -57,12 +57,12 @@ change_set_copy (GConfChangeSet *cs)
 GType
 gconf_change_set_get_type (void)
 {
-  static GType our_type = 0;
+  static gsize our_type = 0;
 
-  if (our_type == 0)
-    our_type = g_boxed_type_register_static ("GConfChangeSet",
+  if (g_once_init_enter (&our_type))
+    g_once_init_leave (&our_type, g_boxed_type_register_static ("GConfChangeSet",
 					     (GBoxedCopyFunc) change_set_copy,
-					     (GBoxedFreeFunc) gconf_change_set_unref);
+					     (GBoxedFreeFunc) gconf_change_set_unref));
 
   return our_type;
 }

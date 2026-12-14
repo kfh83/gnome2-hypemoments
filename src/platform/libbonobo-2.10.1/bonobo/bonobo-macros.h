@@ -35,8 +35,8 @@ type_as_function ## _class_init_trampoline (gpointer klass,		\
 GType									\
 type_as_function ## _get_type (void)					\
 {									\
-	static GType object_type = 0;					\
-	if (object_type == 0) {						\
+	static gsize object_type = 0;					\
+	if (g_once_init_enter (&object_type)) {				\
 		static const GTypeInfo object_info = {			\
 		    sizeof (type ## Class),				\
 		    NULL,		/* base_init */			\
@@ -46,11 +46,12 @@ type_as_function ## _get_type (void)					\
 		    NULL,               /* class_data */		\
 		    sizeof (type),					\
 		    0,                  /* n_preallocs */		\
-		    (GInstanceInitFunc) type_as_function ## _instance_init \
+		    (GInstanceInitFunc) G_CALLBACK (type_as_function ## _instance_init), \
+		    NULL		/* value_table */		\
 		};							\
-		object_type = register_type_macro			\
+		g_once_init_leave (&object_type, register_type_macro	\
 			(type, type_as_function, corba_type,		\
-			 parent_type, parent_type_macro);		\
+			 parent_type, parent_type_macro));		\
 	}								\
 	return object_type;						\
 }

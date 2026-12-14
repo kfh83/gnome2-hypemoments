@@ -15,9 +15,9 @@ static gpointer parent_class;
 GType
 bonobo_app_client_get_type (void)
 {
-	static GType app_client_type = 0;
+	static gsize app_client_type = 0;
 
-	if (!app_client_type)
+	if (g_once_init_enter (&app_client_type))
 	{
 		static const GTypeInfo app_client_info =
 			{
@@ -33,8 +33,8 @@ bonobo_app_client_get_type (void)
 				NULL
 			};
 		
-		app_client_type = g_type_register_static
-			(G_TYPE_OBJECT, "BonoboAppClient", &app_client_info, 0);
+		g_once_init_leave (&app_client_type, g_type_register_static
+			(G_TYPE_OBJECT, "BonoboAppClient", &app_client_info, 0));
 	}
 
 	return app_client_type;

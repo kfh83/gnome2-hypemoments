@@ -968,9 +968,9 @@ bonobo_object_instance_init (GObject    *g_object,
 GType
 bonobo_object_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		GTypeInfo info = {
 			sizeof (BonoboObjectClass),
 			(GBaseInitFunc) NULL,
@@ -989,8 +989,8 @@ bonobo_object_get_type (void)
 		if(_bonobo_debug_flags & BONOBO_DEBUG_REFS)
 			living_ao_ht = g_hash_table_new (NULL, NULL);
 #endif /* G_ENABLE_DEBUG */
-		type = g_type_register_static (G_TYPE_OBJECT, "BonoboObject",
-					       &info, 0);
+		g_once_init_leave (&type, g_type_register_static (G_TYPE_OBJECT, "BonoboObject",
+					       &info, 0));
 	}
 
 	return type;
@@ -1449,32 +1449,18 @@ bonobo_object (gpointer p)
 	return NULL;
 }
 
-/**
- * bonobo_type_setup:
- * @type: The type to initialize
- * @init_fn: the POA_init function for the CORBA interface or NULL
- * @fini_fn: NULL or a custom POA free fn.
- * @epv_struct_offset: the offset in the class structure where the epv is or 0
- * 
- *   This function initializes a type derived from BonoboObject, such that
- * when you instantiate a new object of this type with g_type_new the
- * CORBA object will be correctly created and embedded.
- * 
- * Return value: TRUE on success, FALSE on error.
- **/
-gboolean
-bonobo_type_setup (GType             type,
-		   BonoboObjectPOAFn init_fn,
-		   BonoboObjectPOAFn fini_fn,
-		   int               epv_struct_offset)
+static gboolean
+setup_class (BonoboObjectClass *klass,
+	     BonoboObjectPOAFn  init_fn,
+	     BonoboObjectPOAFn  fini_fn,
+	     int                epv_struct_offset)
 {
-	GType       p, b_type;
+	GType         type = G_TYPE_FROM_CLASS (klass);
+	GType         p, b_type;
 	int           depth;
-	BonoboObjectClass *klass;
 	gpointer     *vepv;
 
 	/* Setup our class data */
-	klass = g_type_class_ref (type);
 	klass->epv_struct_offset = epv_struct_offset;
 	klass->poa_init_fn       = init_fn;
 	klass->poa_fini_fn       = fini_fn;
@@ -1485,7 +1471,8 @@ bonobo_type_setup (GType             type,
 	     p = g_type_parent (p)) {
 		BonoboObjectClass *xklass;
 
-		xklass = g_type_class_peek (p);
+		/* GObject does not return a class that is being set up. */
+		xklass = p == type ? klass : g_type_class_peek (p);
 
 		if (xklass->epv_struct_offset)
 			depth++;
@@ -1524,7 +1511,7 @@ bonobo_type_setup (GType             type,
 		for (p = type, i = depth; i > 0;) {
 			BonoboObjectClass *xklass;
 
-			xklass = g_type_class_peek (p);
+			xklass = p == type ? klass : g_type_class_peek (p);
 
 			if (xklass->epv_struct_offset) {
 				vepv [i + 1] = ((guchar *)klass) +
@@ -1537,6 +1524,49 @@ bonobo_type_setup (GType             type,
 	}
 
 	return TRUE;
+}
+
+/**
+ * bonobo_type_setup:
+ * @type: The type to initialize
+ * @init_fn: the POA_init function for the CORBA interface or NULL
+ * @fini_fn: NULL or a custom POA free fn.
+ * @epv_struct_offset: the offset in the class structure where the epv is or 0
+ * 
+ *   This function initializes a type derived from BonoboObject, such that
+ * when you instantiate a new object of this type with g_type_new the
+ * CORBA object will be correctly created and embedded.
+ * 
+ * Return value: TRUE on success, FALSE on error.
+ **/
+gboolean
+bonobo_type_setup (GType             type,
+		   BonoboObjectPOAFn init_fn,
+		   BonoboObjectPOAFn fini_fn,
+		   int               epv_struct_offset)
+{
+	return setup_class (g_type_class_ref (type), init_fn, fini_fn,
+			    epv_struct_offset);
+}
+
+typedef struct {
+	GClassInitFunc    class_init;
+	gconstpointer     class_data;
+	BonoboObjectPOAFn init_fn;
+	BonoboObjectPOAFn fini_fn;
+	int               epv_struct_offset;
+} UniqueTypeData;
+
+static void
+unique_type_class_init (gpointer klass, gpointer data)
+{
+	const UniqueTypeData *type_data = data;
+
+	if (type_data->class_init)
+		type_data->class_init (klass, (gpointer) type_data->class_data);
+
+	setup_class (klass, type_data->init_fn, type_data->fini_fn,
+		     type_data->epv_struct_offset);
 }
 
 /**
@@ -1563,26 +1593,37 @@ bonobo_type_unique (GType             parent_type,
 		    const GTypeInfo  *info,
 		    const gchar      *type_name)
 {
-	GType       type;
+	GType           type;
+	GTypeInfo       unique_info;
+	UniqueTypeData *type_data;
 
-	/*
-	 * Since we call g_type_class after the g_type_unique
-	 * and before we can return the type to the get_type fn.
-	 * it is possible we can re-enter here through eg. a
-	 * type check macro, hence we need this guard.
-	 */
 	if ((type = g_type_from_name (type_name)))
 		return type;
 
-	type = g_type_register_static (parent_type, type_name, info, 0);
-	if (!type)
+	if (!g_type_is_a (parent_type, BONOBO_TYPE_OBJECT)) {
+		g_warning ("Trying to inherit '%s' from a BonoboObject, but "
+			   "no BonoboObject in the ancestory", type_name);
 		return 0;
+	}
 
-	if (bonobo_type_setup (type, init_fn, fini_fn,
-			       epv_struct_offset))
-		return type;
-	else
-		return 0;
+	/* Lives as long as the type, which is never unregistered. */
+	type_data = g_new (UniqueTypeData, 1);
+	type_data->class_init        = info->class_init;
+	type_data->class_data        = info->class_data;
+	type_data->init_fn           = init_fn;
+	type_data->fini_fn           = fini_fn;
+	type_data->epv_struct_offset = epv_struct_offset;
+
+	/*
+	 * The class is set up when it is first used, not here. A class init
+	 * function may ask for its own type, and the get_type function that
+	 * called us has not returned yet.
+	 */
+	unique_info = *info;
+	unique_info.class_init = unique_type_class_init;
+	unique_info.class_data = type_data;
+
+	return g_type_register_static (parent_type, type_name, &unique_info, 0);
 }
 
 /**

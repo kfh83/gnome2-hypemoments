@@ -12,6 +12,7 @@ foreach name : [
 	'test-storage-mem',
 	'test-stream-mem',
 	'test-thread',
+	'test-types',
 	'test-uniqapp',
 ]
 	test_programs += {name: executable(name, name + '.c', dependencies: bonobo_dep)}
@@ -26,6 +27,7 @@ test_programs += {'test-stream-cache': executable('test-stream-cache',
 subdir('test-activation')
 
 run_test = files('run-test.py')
+meson.override_find_program('bonobo-run-test', run_test)
 activation_env = environment({
 	'BONOBO_ACTIVATION_SERVER': activation_server.full_path(),
 	'BONOBO_ACTIVATION_DEBUG_OUTPUT': '1',
@@ -39,7 +41,7 @@ activation_env.set('BONOBO_ACTIVATION_PATH',
 activation_env.prepend('PATH', meson.current_build_dir(), meson.current_build_dir() / 'test-activation')
 activation_env.prepend('LD_LIBRARY_PATH', meson.current_build_dir() / 'test-activation')
 
-foreach name : ['event-source', 'main-loop', 'moniker', 'object', 'registration-env', 'storage-mem', 'stream-cache', 'stream-mem', 'thread']
+foreach name : ['event-source', 'main-loop', 'moniker', 'object', 'registration-env', 'storage-mem', 'stream-cache', 'stream-mem', 'thread', 'types']
 	test(name, python,
 		args: [run_test, test_programs['test-' + name]],
 		env: activation_env,

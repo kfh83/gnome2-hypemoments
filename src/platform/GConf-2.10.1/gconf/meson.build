@@ -65,6 +65,7 @@ gconftool = executable('gconftool-' + major_version,
 	install: true,
 	install_rpath: install_rpath,
 )
+meson.override_find_program('gconfd-' + major_version, gconfd)
 meson.override_find_program('gconftool-' + major_version, gconftool)
 
 if gtk_dep.found()

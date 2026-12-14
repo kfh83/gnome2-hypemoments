@@ -367,9 +367,9 @@ bonobo_stream_cache_class_init (BonoboStreamCacheClass *klass)
 GType
 bonobo_stream_cache_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		GTypeInfo info = {
 			sizeof (BonoboStreamCacheClass),
 			(GBaseInitFunc) NULL,
@@ -383,11 +383,11 @@ bonobo_stream_cache_get_type (void)
 			NULL
 		};
 		
-		type = bonobo_type_unique (
+		g_once_init_leave (&type, bonobo_type_unique (
 			BONOBO_TYPE_OBJECT,
 			POA_Bonobo_Stream__init, NULL,
 			G_STRUCT_OFFSET (BonoboStreamCacheClass, epv),
-			&info, "BonoboStreamCache");
+			&info, "BonoboStreamCache"));
 	}
   
 	return type;

@@ -7,8 +7,8 @@
 GType
 gconf_value_type_get_type (void)
 {
-  static GType etype = 0;
-  if (etype == 0) {
+  static gsize etype = 0;
+  if (g_once_init_enter (&etype)) {
     static const GEnumValue values[] = {
       { GCONF_VALUE_INVALID, "GCONF_VALUE_INVALID", "invalid" },
       { GCONF_VALUE_STRING, "GCONF_VALUE_STRING", "string" },
@@ -20,7 +20,7 @@ gconf_value_type_get_type (void)
       { GCONF_VALUE_PAIR, "GCONF_VALUE_PAIR", "pair" },
       { 0, NULL, NULL }
     };
-    etype = g_enum_register_static ("GConfValueType", values);
+    g_once_init_leave (&etype, g_enum_register_static ("GConfValueType", values));
   }
   return etype;
 }
@@ -30,8 +30,8 @@ gconf_value_type_get_type (void)
 GType
 gconf_error_get_type (void)
 {
-  static GType etype = 0;
-  if (etype == 0) {
+  static gsize etype = 0;
+  if (g_once_init_enter (&etype)) {
     static const GEnumValue values[] = {
       { GCONF_ERROR_SUCCESS, "GCONF_ERROR_SUCCESS", "success" },
       { GCONF_ERROR_FAILED, "GCONF_ERROR_FAILED", "failed" },
@@ -52,7 +52,7 @@ gconf_error_get_type (void)
       { GCONF_ERROR_IN_SHUTDOWN, "GCONF_ERROR_IN_SHUTDOWN", "in-shutdown" },
       { 0, NULL, NULL }
     };
-    etype = g_enum_register_static ("GConfError", values);
+    g_once_init_leave (&etype, g_enum_register_static ("GConfError", values));
   }
   return etype;
 }
@@ -62,15 +62,15 @@ gconf_error_get_type (void)
 GType
 gconf_client_preload_type_get_type (void)
 {
-  static GType etype = 0;
-  if (etype == 0) {
+  static gsize etype = 0;
+  if (g_once_init_enter (&etype)) {
     static const GEnumValue values[] = {
       { GCONF_CLIENT_PRELOAD_NONE, "GCONF_CLIENT_PRELOAD_NONE", "preload-none" },
       { GCONF_CLIENT_PRELOAD_ONELEVEL, "GCONF_CLIENT_PRELOAD_ONELEVEL", "preload-onelevel" },
       { GCONF_CLIENT_PRELOAD_RECURSIVE, "GCONF_CLIENT_PRELOAD_RECURSIVE", "preload-recursive" },
       { 0, NULL, NULL }
     };
-    etype = g_enum_register_static ("GConfClientPreloadType", values);
+    g_once_init_leave (&etype, g_enum_register_static ("GConfClientPreloadType", values));
   }
   return etype;
 }
@@ -78,15 +78,15 @@ gconf_client_preload_type_get_type (void)
 GType
 gconf_client_error_handling_mode_get_type (void)
 {
-  static GType etype = 0;
-  if (etype == 0) {
+  static gsize etype = 0;
+  if (g_once_init_enter (&etype)) {
     static const GEnumValue values[] = {
       { GCONF_CLIENT_HANDLE_NONE, "GCONF_CLIENT_HANDLE_NONE", "handle-none" },
       { GCONF_CLIENT_HANDLE_UNRETURNED, "GCONF_CLIENT_HANDLE_UNRETURNED", "handle-unreturned" },
       { GCONF_CLIENT_HANDLE_ALL, "GCONF_CLIENT_HANDLE_ALL", "handle-all" },
       { 0, NULL, NULL }
     };
-    etype = g_enum_register_static ("GConfClientErrorHandlingMode", values);
+    g_once_init_leave (&etype, g_enum_register_static ("GConfClientErrorHandlingMode", values));
   }
   return etype;
 }

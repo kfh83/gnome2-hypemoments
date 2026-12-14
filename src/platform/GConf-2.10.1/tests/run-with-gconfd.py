@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Run a program against a private gconfd with its own home and temporary directories."""
 import argparse
 import os
@@ -19,6 +20,8 @@ def main():
 		for name in ("home", "tmp"):
 			pathlib.Path(tmp, name).mkdir(mode=0o700)
 		env = dict(os.environ, HOME=f"{tmp}/home", TMPDIR=f"{tmp}/tmp", GCONF_DEBUG_OUTPUT="1")
+		# The backends are in the build folder next to the daemon's.
+		env["GCONF_BACKEND_DIR"] = str(pathlib.Path(args.gconfd).resolve().parent.parent / "backends")
 
 		# gconfd writes one byte to this pipe once it accepts calls.
 		ready, notify = os.pipe()

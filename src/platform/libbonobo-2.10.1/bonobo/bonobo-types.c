@@ -172,10 +172,10 @@ bonobo_corba_object_type_register_static (const gchar *name, const CORBA_TypeCod
 GType										\
 bonobo_ ## name ## _get_type (void)						\
 {										\
-	static GType type = 0;							\
-	if (!type)								\
-		type = bonobo_corba_object_type_register_static (		\
-			typename, tc, is_bonobo_unknown);			\
+	static gsize type = 0;							\
+	if (g_once_init_enter (&type))								\
+		g_once_init_leave (&type, bonobo_corba_object_type_register_static (		\
+			typename, tc, is_bonobo_unknown));			\
 	return type;								\
 }
 
@@ -197,11 +197,11 @@ corba_any_free (gpointer any)
 GType
 bonobo_corba_any_get_type (void)
 {
-	static GType type = 0;
-	if (!type)
-		type = g_boxed_type_register_static (
+	static gsize type = 0;
+	if (g_once_init_enter (&type))
+		g_once_init_leave (&type, g_boxed_type_register_static (
 			"BonoboCorbaAny",
-			corba_any_copy, corba_any_free);
+			corba_any_copy, corba_any_free));
 	return type;
 }
 
@@ -223,12 +223,12 @@ corba_typecode_free (gpointer typecode)
 GType
 bonobo_corba_typecode_get_type (void)
 {
-	static GType type = 0;
-	if (!type)
-		type = g_boxed_type_register_static (
+	static gsize type = 0;
+	if (g_once_init_enter (&type))
+		g_once_init_leave (&type, g_boxed_type_register_static (
 			"BonoboCorbaTypecode",
 			corba_typecode_copy,
-			corba_typecode_free);
+			corba_typecode_free));
 	return type;
 }
 
@@ -247,12 +247,12 @@ corba_exception_free (gpointer env)
 GType
 bonobo_corba_exception_get_type (void)
 {
-	static GType type = 0;
-	if (!type)
-		type = g_boxed_type_register_static (
+	static gsize type = 0;
+	if (g_once_init_enter (&type))
+		g_once_init_leave (&type, g_boxed_type_register_static (
 			"BonoboCorbaException",
 			corba_exception_copy,
-			corba_exception_free);
+			corba_exception_free));
 	return type;
 }
 

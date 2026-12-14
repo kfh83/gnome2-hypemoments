@@ -199,9 +199,9 @@ GType                                                                         \
 prefix##_get_type (void)                                                      \
 {                                                                             \
 	GType ptype;                                                          \
-	static GType type = 0;                                                \
+	static gsize type = 0;                                                \
                                                                               \
-	if (type == 0) {                                                      \
+	if (g_once_init_enter (&type)) {                                      \
 		static GTypeInfo info = {                                     \
 			sizeof (class_name##Class),                           \
 			(GBaseInitFunc) NULL,                                 \
@@ -214,10 +214,10 @@ prefix##_get_type (void)                                                      \
 			NULL                                                  \
 		};                                                            \
 		ptype = (parent);                                             \
-		type = bonobo_type_unique (ptype,                             \
+		g_once_init_leave (&type, bonobo_type_unique (ptype,          \
 			POA_##corba_name##__init, POA_##corba_name##__fini,   \
 			G_STRUCT_OFFSET (class_name##Class, epv),             \
-			&info, #class_name);                                  \
+			&info, #class_name));                                 \
 	}                                                                     \
 	return type;                                                          \
 }
@@ -227,9 +227,9 @@ GType                                                                         \
 prefix##_get_type (void)                                                      \
 {                                                                             \
 	GType ptype;                                                          \
-	static GType type = 0;                                                \
+	static gsize type = 0;                                                \
                                                                               \
-	if (type == 0) {                                                      \
+	if (g_once_init_enter (&type)) {                                      \
 		static GTypeInfo info = {                                     \
 			sizeof (class_name##Class),                           \
 			(GBaseInitFunc) NULL,                                 \
@@ -242,8 +242,8 @@ prefix##_get_type (void)                                                      \
 			NULL                                                  \
 		};                                                            \
 		ptype = (parent);                                             \
-		type = bonobo_type_unique (ptype, NULL, NULL, 0,              \
-				           &info, #class_name);               \
+		g_once_init_leave (&type, bonobo_type_unique (ptype, NULL, NULL, 0, \
+				           &info, #class_name));              \
 	}                                                                     \
 	return type;                                                          \
 }

@@ -29,6 +29,7 @@ activation_server = executable('bonobo-activation-server',
 	install_rpath: install_rpath,
 	install_dir: libexecdir,
 )
+meson.override_find_program('bonobo-activation-server', activation_server)
 executable('activation-client', 'client.c', c_args: server_args, dependencies: server_deps, install: true, install_rpath: install_rpath)
 test_performance = executable('test-performance',
 	'object-directory-load.c',

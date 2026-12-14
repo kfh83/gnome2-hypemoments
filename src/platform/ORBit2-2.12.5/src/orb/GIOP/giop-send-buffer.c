@@ -310,6 +310,9 @@ giop_send_buffer_append_copy (GIOPSendBuffer *buf,
 			      gconstpointer   mem,
 			      gulong          len)
 {
+	if (len == 0)
+		return;
+
 	/* FIXME: should we fill up the full indirects ? */
 	if (buf->indirect_left < len)
 		get_next_indirect (buf, len);
