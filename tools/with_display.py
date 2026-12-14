@@ -24,9 +24,10 @@ def main():
 		if not display:
 			sys.exit("[!] Xvfb didn't start. Install xvfb.")
 
-		# The user's theme and GTK modules would change the results.
+		# The user's theme and GTK modules would change the results, and the programs must not join the user's session.
 		environment = os.environ | {"DISPLAY": f":{display}", "NO_AT_BRIDGE": "1", "GTK2_RC_FILES": ""}
-		environment.pop("GTK_MODULES", None)
+		for name in ("GTK_MODULES", "ICEAUTHORITY", "SESSION_MANAGER"):
+			environment.pop(name, None)
 		command = subprocess.Popen(sys.argv[1:], env=environment)
 		return command.wait()
 	finally:

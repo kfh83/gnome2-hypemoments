@@ -22,7 +22,6 @@ test_env.set('LIBGLADE_MODULE_PATH',
 )
 test_env.set('GNOME_VFS_MODULE_PATH', vfs_dep.get_variable('modules', default_value: ''))
 test_env.set('GNOME_VFS_MODULE_CONFIG_PATH', vfs_dep.get_variable('module_config', default_value: ''))
-test_env.unset('SESSION_MANAGER')
 
 test_headers = include_directories('.')
 test_programs = {}

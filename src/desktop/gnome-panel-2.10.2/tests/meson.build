@@ -71,7 +71,6 @@ test_env.set('LIBGLADE_MODULE_PATH',
 	dependency('libbonoboui-2.0').get_variable('glade_modules', default_value: ''),
 )
 test_env.set('TEST_SCHEMAS', schema_paths)
-test_env.unset('SESSION_MANAGER')
 
 test_panel = static_library('test-panel', 'session.c', panel_interface_sources, panel_generated,
 	c_args: [
