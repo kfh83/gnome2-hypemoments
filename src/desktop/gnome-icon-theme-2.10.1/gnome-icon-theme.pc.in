@@ -2,6 +2,8 @@ prefix=@prefix@
 exec_prefix=@exec_prefix@
 libdir=@libdir@
 includedir=@includedir@
+icon_names=@shared_dir@/icon-names.txt
+modern_links=@shared_dir@/modern_links.py
 
 Name: gnome-icon-theme
 Description: A collection of icons used as the basis for GNOME themes

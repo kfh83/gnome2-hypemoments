@@ -5,6 +5,7 @@ project('gnome-themes',
 
 fs = import('fs')
 i18n = import('i18n')
+python = import('python').find_installation()
 
 prefix = get_option('prefix')
 data_dir = prefix / get_option('datadir')
@@ -94,6 +95,27 @@ endforeach
 
 foreach theme : ['Glider', 'Mist', 'Sandwish', 'Smokey']
 	install_subdir('metacity-themes' / theme, install_dir: theme_dir / theme / 'metacity-1', strip_directory: true)
+endforeach
+
+# The modern names of the icons, for programs that follow the Icon Naming Specification. Reading the table makes a change to it
+# set up the build again.
+icon_theme_dep = dependency('gnome-icon-theme')
+icon_names = icon_theme_dep.get_variable('icon_names')
+fs.read(icon_names)
+icon_sources = {}
+foreach theme : ['HighContrastLargePrint', 'HighContrastLargePrintInverse', 'LowContrastLargePrint']
+	icon_sources += {theme: theme / 'icons'}
+endforeach
+foreach theme : ['Crux', 'Flat-Blue', 'Sandy', 'Smokey-Blue', 'Smokey-Red']
+	icon_sources += {theme: 'icon-themes' / theme}
+endforeach
+foreach theme, folder : icon_sources
+	links = run_command(python, icon_theme_dep.get_variable('modern_links'), icon_names, theme, meson.current_source_dir() / folder,
+		check: true)
+	foreach line : links.stdout().strip().splitlines()
+		link = line.split()
+		install_symlink(link[1], pointing_to: link[2], install_dir: icon_dir / link[0])
+	endforeach
 endforeach
 
 subdir('po')

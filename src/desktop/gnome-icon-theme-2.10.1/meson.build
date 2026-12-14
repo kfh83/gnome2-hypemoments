@@ -119,14 +119,19 @@ theme_folders = installed_folders
 
 # The modern names of the icons. Reading the table makes a change to it set up the build again.
 icon_names = files('icon-names.txt')
+modern_links = files('modern_links.py')
 fs.read(icon_names[0])
-foreach line : run_command(python, files('modern_links.py'), icon_names, theme_folders, check: true).stdout().strip().splitlines()
+foreach line : run_command(python, modern_links, icon_names, 'gnome', meson.current_source_dir(), theme_folders, check: true).stdout().strip().splitlines()
 	link = line.split()
 	install_symlink(link[1], pointing_to: link[2], install_dir: icon_dir / link[0])
 	if link[0] not in installed_folders
 		installed_folders += link[0]
 	endif
 endforeach
+
+# Other icon themes give their icons the modern names with these.
+shared_dir = prefix / get_option('datadir') / 'gnome-icon-theme'
+install_data('icon-names.txt', 'modern_links.py', install_dir: shared_dir)
 
 configure_file(
 	input: 'gnome-icon-theme.pc.in',
@@ -135,6 +140,7 @@ configure_file(
 		'prefix': prefix,
 		'exec_prefix': prefix,
 		'libdir': libdir,
+		'shared_dir': shared_dir,
 		'includedir': prefix / get_option('includedir'),
 		'VERSION': meson.project_version(),
 	},
@@ -142,7 +148,13 @@ configure_file(
 	install_dir: libdir / 'pkgconfig',
 )
 # Configure checks of other components ask for it by name.
-meson.override_dependency('gnome-icon-theme', declare_dependency(version: meson.project_version()))
+meson.override_dependency('gnome-icon-theme', declare_dependency(
+	version: meson.project_version(),
+	variables: {
+		'icon_names': meson.current_source_dir() / 'icon-names.txt',
+		'modern_links': meson.current_source_dir() / 'modern_links.py',
+	},
+))
 
 subdir('bridge')
 subdir('tests')

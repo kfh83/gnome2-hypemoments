@@ -1,15 +1,16 @@
-"""Prints the links that give the icons of this theme their modern names.
+"""Prints the links that give the icons of a theme their modern names.
 
-Usage: modern_links.py <icon-names.txt> <theme/folder>...
+Usage: modern_links.py <icon-names.txt> <theme> <source folder> [<installed theme/folder>...]
 
-Each line has a folder under share/icons, the name of a link in it and what the link points to. The links go into the gnome
-theme even when the icon is in hicolor, where a modern name could hide the icon of another program.
+Each line has a folder under share/icons, the name of a link in it and what the link points to. All links go into the given
+theme, even when the icon is installed in hicolor, where a modern name could hide the icon of another program.
+Without a list of folders, the source folder is laid out like the installed theme.
 """
 import os
 import sys
 from pathlib import Path
 
-source = Path(__file__).parent
+link_theme, source = sys.argv[2], Path(sys.argv[3])
 names = {}
 for line in open(sys.argv[1], encoding="utf-8"):
 	if line.strip() and not line.startswith("#"):
@@ -18,11 +19,18 @@ for line in open(sys.argv[1], encoding="utf-8"):
 
 # The icon files of each size
 icons = {}
-for folder in sys.argv[2:]:
+for folder in sys.argv[4:] or sorted({f"{link_theme}/{icon.parent.relative_to(source)}" for icon in source.glob("*/*/*")}):
 	theme, size, category = folder.split("/", 2)
 	for icon in (source / size / category).iterdir():
 		if icon.suffix in (".png", ".svg"):
 			icons.setdefault(size, {})[icon.stem] = (theme, category, icon)
+	# More names of the icons in the folder, which the build makes into links
+	aliases = source / size / category / "symlinks.dat"
+	for line in aliases.read_text().splitlines() if aliases.exists() else ():
+		if ":" in line and not line.startswith("#"):
+			for name in line.split(":")[1].split():
+				icon = aliases.with_name(name)
+				icons.setdefault(size, {})[icon.stem] = (theme, category, icon)
 
 MIME = "gnome-mime-"
 for size, files in icons.items():
@@ -36,7 +44,7 @@ for size, files in icons.items():
 		if old is None or modern in files:
 			continue
 		theme, category, icon = files[old]
-		folder = f"gnome/{size}/{category}"
+		folder = f"{link_theme}/{size}/{category}"
 		target = os.path.relpath(f"{theme}/{size}/{category}", folder)
 		suffixes = [icon.suffix]
 		# What GTK needs to know about the places of text and emblems on an icon
