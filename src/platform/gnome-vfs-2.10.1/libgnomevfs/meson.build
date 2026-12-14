@@ -198,6 +198,10 @@ vfs_dep = declare_dependency(
 	link_with: libgnomevfs,
 	dependencies: [glib_dep, gconf_dep, activation_dep, bonobo_dep, orbit_dep],
 	version: meson.project_version(),
+	variables: {
+		'modules': meson.project_build_root() / 'modules',
+		'module_config': meson.project_source_root() / 'modules',
+	},
 )
 meson.override_dependency('gnome-vfs-2.0', vfs_dep)
 meson.override_dependency('gnome-vfs-module-2.0', vfs_dep)

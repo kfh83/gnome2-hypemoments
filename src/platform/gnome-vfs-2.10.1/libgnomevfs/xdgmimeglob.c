@@ -45,6 +45,9 @@
 #define	TRUE	(!FALSE)
 #endif
 
+/* The weight of the globs in a file without weights */
+#define DEFAULT_WEIGHT 50
+
 typedef struct XdgGlobHashNode XdgGlobHashNode;
 typedef struct XdgGlobList XdgGlobList;
 
@@ -52,6 +55,7 @@ struct XdgGlobHashNode
 {
   xdg_unichar_t character;
   const char *mime_type;
+  int weight;
   XdgGlobHashNode *next;
   XdgGlobHashNode *child;
 };
@@ -179,7 +183,8 @@ _xdg_glob_hash_node_dump (XdgGlobHashNode *glob_hash_node,
 static XdgGlobHashNode *
 _xdg_glob_hash_insert_text (XdgGlobHashNode *glob_hash_node,
 			    const char      *text,
-			    const char      *mime_type)
+			    const char      *mime_type,
+			    int              weight)
 {
   XdgGlobHashNode *node;
   xdg_unichar_t character;
@@ -241,12 +246,19 @@ _xdg_glob_hash_insert_text (XdgGlobHashNode *glob_hash_node,
   text = _xdg_utf8_next_char (text);
   if (*text == '\000')
     {
+      /* The type with the most weight gets the glob. */
+      if (node->mime_type != NULL && weight < node->weight)
+	{
+	  free ((void *) mime_type);
+	  return glob_hash_node;
+	}
       free ((void *) node->mime_type);
       node->mime_type = mime_type;
+      node->weight = weight;
     }
   else
     {
-      node->child = _xdg_glob_hash_insert_text (node->child, text, mime_type);
+      node->child = _xdg_glob_hash_insert_text (node->child, text, mime_type, weight);
     }
   return glob_hash_node;
 }
@@ -388,7 +400,8 @@ _xdg_glob_determine_type (const char *glob)
 void
 _xdg_glob_hash_append_glob (XdgGlobHash *glob_hash,
 			    const char  *glob,
-			    const char  *mime_type)
+			    const char  *mime_type,
+			    int          weight)
 {
   XdgGlobType type;
 
@@ -403,7 +416,7 @@ _xdg_glob_hash_append_glob (XdgGlobHash *glob_hash,
       glob_hash->literal_list = _xdg_glob_list_append (glob_hash->literal_list, strdup (glob), strdup (mime_type));
       break;
     case XDG_GLOB_SIMPLE:
-      glob_hash->simple_node = _xdg_glob_hash_insert_text (glob_hash->simple_node, glob + 1, strdup (mime_type));
+      glob_hash->simple_node = _xdg_glob_hash_insert_text (glob_hash->simple_node, glob + 1, strdup (mime_type), weight);
       break;
     case XDG_GLOB_FULL:
       glob_hash->full_list = _xdg_glob_list_append (glob_hash->full_list, strdup (glob), strdup (mime_type));
@@ -443,7 +456,8 @@ _xdg_glob_hash_dump (XdgGlobHash *glob_hash)
 
 void
 _xdg_mime_glob_read_from_file (XdgGlobHash *glob_hash,
-			       const char  *file_name)
+			       const char  *file_name,
+			       int          has_weights)
 {
   FILE *glob_file;
   char line[255];
@@ -457,16 +471,26 @@ _xdg_mime_glob_read_from_file (XdgGlobHash *glob_hash,
    * Blah */
   while (fgets (line, 255, glob_file) != NULL)
     {
-      char *colon;
+      char *colon, *mime_type = line;
+      int weight = DEFAULT_WEIGHT;
+
       if (line[0] == '#')
 	continue;
 
-      colon = strchr (line, ':');
+      if (has_weights)
+	{
+	  weight = strtol (line, &mime_type, 10);
+	  if (*(mime_type++) != ':')
+	    continue;
+	}
+
+      colon = strchr (mime_type, ':');
       if (colon == NULL)
 	continue;
       *(colon++) = '\000';
-      colon[strlen (colon) -1] = '\000';
-      _xdg_glob_hash_append_glob (glob_hash, colon, line);
+      /* Flags can follow the glob in a file with weights. */
+      colon[strcspn (colon, has_weights ? ":\n" : "\n")] = '\000';
+      _xdg_glob_hash_append_glob (glob_hash, colon, mime_type, weight);
     }
 
   fclose (glob_file);

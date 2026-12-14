@@ -39,5 +39,29 @@ class MagicTest(VfsTest):
 				self.assertEqual(self.type_of(data, stored, b"~%d" % size), "application/x-demo")
 
 
+class NameTest(VfsTest):
+	def setUp(self):
+		super().setUp()
+		(self.tmp / "mime").mkdir()
+		self.env.update(XDG_DATA_HOME=str(self.tmp), XDG_DATA_DIRS=str(self.tmp))
+		(self.tmp / "file.demo").write_bytes(b"text")
+
+	def type_of_file(self):
+		return self.info(self.tmp / "file.demo")["MIME type"]
+
+	def test_weight(self):
+		"""A pattern belongs to the type that gives it the most weight, wherever the list names that type."""
+		(self.tmp / "mime/globs").write_text("application/x-heavy:*.demo\napplication/x-light:*.demo\n")
+		lines = ["60:application/x-heavy:*.demo:cs", "40:application/x-light:*.demo"]
+		for order in (lines, lines[::-1]):
+			with self.subTest(order=order):
+				(self.tmp / "mime/globs2").write_text("# comment\n" + "\n".join(order) + "\n")
+				self.assertEqual(self.type_of_file(), "application/x-heavy")
+
+	def test_list_without_weights(self):
+		(self.tmp / "mime/globs").write_text("application/x-demo:*.demo\n")
+		self.assertEqual(self.type_of_file(), "application/x-demo")
+
+
 if __name__ == "__main__":
 	unittest.main()

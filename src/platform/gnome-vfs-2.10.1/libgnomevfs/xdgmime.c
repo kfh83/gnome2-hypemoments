@@ -113,21 +113,38 @@ xdg_dir_time_list_free (XdgDirTimeList *list)
     }
 }
 
+/* The file with the globs of a directory. Databases that give their globs weights have two, and the one without
+ * weights is for programs that can't read the other. */
+static char *
+glob_file_name (const char *directory,
+		int        *has_weights)
+{
+  char *file_name;
+
+  file_name = malloc (strlen (directory) + strlen ("/mime/globs2") + 1);
+  strcpy (file_name, directory); strcat (file_name, "/mime/globs2");
+  *has_weights = access (file_name, R_OK) == 0;
+  if (! *has_weights)
+    file_name[strlen (file_name) - 1] = '\000';
+
+  return file_name;
+}
+
 static int
 xdg_mime_init_from_directory (const char *directory,
 			      void       *user_data)
 {
   char *file_name;
+  int has_weights;
   struct stat st;
   XdgDirTimeList *list;
 
   assert (directory != NULL);
 
-  file_name = malloc (strlen (directory) + strlen ("/mime/globs") + 1);
-  strcpy (file_name, directory); strcat (file_name, "/mime/globs");
+  file_name = glob_file_name (directory, &has_weights);
   if (stat (file_name, &st) == 0)
     {
-      _xdg_mime_glob_read_from_file (global_hash, file_name);
+      _xdg_mime_glob_read_from_file (global_hash, file_name, has_weights);
 
       list = xdg_dir_time_list_new ();
       list->directory_name = file_name;
@@ -286,13 +303,13 @@ xdg_check_dir (const char *directory,
 	       int        *invalid_dir_list)
 {
   int invalid;
+  int has_weights;
   char *file_name;
 
   assert (directory != NULL);
 
   /* Check the globs file */
-  file_name = malloc (strlen (directory) + strlen ("/mime/globs") + 1);
-  strcpy (file_name, directory); strcat (file_name, "/mime/globs");
+  file_name = glob_file_name (directory, &has_weights);
   invalid = xdg_check_file (file_name);
   free (file_name);
   if (invalid)
