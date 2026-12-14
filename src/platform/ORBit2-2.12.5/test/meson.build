@@ -39,8 +39,8 @@ foreach name, sources : {
 	executable(name, sources, include_directories: orb_internal_inc, dependencies: orbit_dep)
 endforeach
 
-executable('ior-decode-2', 'ior-decode.c', dependencies: orbit_dep, install: true)
-executable('typelib-dump', 'typelib-dump.c', dependencies: orbit_dep, install: true)
+executable('ior-decode-2', 'ior-decode.c', dependencies: orbit_dep, install: true, install_rpath: install_rpath)
+executable('typelib-dump', 'typelib-dump.c', dependencies: orbit_dep, install: true, install_rpath: install_rpath)
 
 subdir('everything')
 subdir('inhibit')

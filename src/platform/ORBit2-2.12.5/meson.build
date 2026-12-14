@@ -37,6 +37,8 @@ bindir = prefix / get_option('bindir')
 datadir = prefix / get_option('datadir')
 includedir = prefix / get_option('includedir')
 libdir = prefix / get_option('libdir')
+# Installed files in a private prefix name the folder of their libraries, which the dynamic linker doesn't search.
+install_rpath = prefix in ['/usr', '/usr/local'] ? '' : libdir
 sysconfdir = prefix / get_option('sysconfdir')
 typelib_dir = libdir / 'orbit-2.0'
 

@@ -10,7 +10,7 @@
 #include <config.h>
 #include <string.h>
 #include <glib-object.h>
-#include <gobject/gmarshal.h>
+#include <glib-object.h>
 #include <bonobo/bonobo-persist.h>
 
 #define PARENT_TYPE BONOBO_TYPE_OBJECT

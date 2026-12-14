@@ -80,7 +80,7 @@ test_threads (TestClosure *tc)
 	running_threads = NUM_THREADS;
 
 	for (i = 0; i < NUM_THREADS; i++)
-		threads [i] = g_thread_create (test_thread, tc, TRUE, NULL);
+		threads [i] = g_thread_new ("test", test_thread, tc);
 	
 	wakeup = g_timeout_add (100, wakeup_fn, NULL);
 
@@ -135,6 +135,7 @@ main (int argc, char *argv [])
 
 		test_threads (&tc);
 		bonobo_object_unref (pb);
+		CORBA_Object_release ((CORBA_Object) poa, NULL);
 	}	
 
 	{

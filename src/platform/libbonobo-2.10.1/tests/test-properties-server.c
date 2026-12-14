@@ -155,7 +155,8 @@ simple_prop_to_string (BonoboArg *arg)
 static void
 create_bag (void)
 {
-	PropData   *pd = g_new0 (PropData, 1);
+	static PropData  data;
+	PropData   *pd = &data;
 	BonoboArg  *def;
 	char       *dstr;
 	CORBA_char *ior;
@@ -191,10 +192,13 @@ create_bag (void)
 	bonobo_property_bag_add (pb, "boolean-test", PROP_BOOLEAN_TEST,
 				 BONOBO_ARG_BOOLEAN, NULL, dstr, 0);
 
+	bonobo_arg_release (def);
+
 	def = bonobo_arg_new (BONOBO_ARG_FLOAT);
 	BONOBO_ARG_SET_FLOAT (def, 0.13579);
 	bonobo_property_bag_add (pb, "float-test", PROP_FLOAT_TEST,
 				 BONOBO_ARG_FLOAT, def, dstr, 0);
+	bonobo_arg_release (def);
 
 	bonobo_property_bag_add (pb, "double-test", PROP_DOUBLE_TEST,
 				 BONOBO_ARG_DOUBLE, NULL, dstr, 0);

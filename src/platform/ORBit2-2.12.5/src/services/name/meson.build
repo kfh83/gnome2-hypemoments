@@ -1,20 +1,15 @@
 services_includedir = orbit_includedir / 'ORBitservices'
+services_inc = include_directories('ORBitservices')
 
-cosnaming = custom_target(
-	input: 'CosNaming.idl',
-	output: ['CosNaming.h', 'CosNaming-common.c', 'CosNaming-stubs.c', 'CosNaming-skels.c'],
-	command: orbit_idl_command + ['@INPUT@', '@OUTPUT@', '--'],
-	install: true,
-	install_dir: [services_includedir, false, false, false],
-)
-cosnaming_h = cosnaming[0]
-install_headers('CosNaming_impl.h', install_dir: services_includedir)
+subdir('ORBitservices')
 install_data('CosNaming.idl', install_dir: datadir / 'idl/orbit-2.0')
 
 libcosnaming = library('ORBitCosNaming-2', cosnaming_h, cosnaming[1], cosnaming[2],
+	include_directories: services_inc,
 	dependencies: orbit_dep,
 	version: '0.0.0',
 	install: true,
+	install_rpath: install_rpath,
 )
 
 # bonobo-activation embeds the name server through this library.
@@ -23,6 +18,7 @@ libname_server = static_library('name-server-2',
 	'orbit-name-server.c',
 	cosnaming_h,
 	cosnaming[3],
+	include_directories: services_inc,
 	dependencies: orbit_dep,
 	pic: true,
 	install: true,
@@ -30,7 +26,7 @@ libname_server = static_library('name-server-2',
 
 cosnaming_dep = declare_dependency(
 	sources: cosnaming_h,
-	include_directories: include_directories('.'),
+	include_directories: [include_directories('.'), services_inc],
 	link_with: libcosnaming,
 	dependencies: orbit_dep,
 )
@@ -39,7 +35,13 @@ executable('orbit-name-server-2', 'boot.c', link_with: libname_server, dependenc
 
 meson.override_dependency('ORBit-CosNaming-2.0', declare_dependency(
 	sources: cosnaming_h,
+	include_directories: include_directories('.'),
 	link_with: libcosnaming,
 	dependencies: dependency('ORBit-2.0'),
+	version: meson.project_version(),
+))
+meson.override_dependency('name-server-2', declare_dependency(
+	link_with: libname_server,
+	dependencies: dependency('ORBit-CosNaming-2.0'),
 	version: meson.project_version(),
 ))

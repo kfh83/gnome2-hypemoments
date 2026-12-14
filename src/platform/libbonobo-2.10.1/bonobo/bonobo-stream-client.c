@@ -176,10 +176,10 @@ bonobo_stream_client_read_string (const Bonobo_Stream stream, char **str,
 			 buffer->_buffer [0] == '\0')
 			all = TRUE;
 		
-		else {
+		else
 			g_string_append_c (gstr, buffer->_buffer [0]);
-			CORBA_free (buffer);
-		}
+
+		CORBA_free (buffer);
 	}
 
 	if (BONOBO_EX (ev)) {
@@ -271,9 +271,9 @@ bonobo_stream_client_read (const Bonobo_Stream stream,
 
 	length = size;
 
-	if (length == -1) {
+	if (length == (size_t) -1) {
 		length = bonobo_stream_client_get_length (stream, ev);
-		if (BONOBO_EX (ev) || length == -1) {
+		if (BONOBO_EX (ev) || length == (size_t) -1) {
 			char *err = bonobo_exception_get_text (ev);
 			g_warning ("Exception '%s' getting length of stream", err);
 			g_free (err);
@@ -281,7 +281,8 @@ bonobo_stream_client_read (const Bonobo_Stream stream,
 		}
 	} 
 
-	*length_read = length;
+	if (length_read)
+		*length_read = length;
 
 	if (length == 0)
 		return NULL;

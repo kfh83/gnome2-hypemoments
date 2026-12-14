@@ -11,15 +11,10 @@ plugin_test_impl (PortableServer_Servant  servant,
 	bonobo_activation_plugin_unuse (bonobo_activation_plugin_impl_ptr);
 }
 
-static PortableServer_ServantBase__epv base_epv = {
-	NULL,
-	NULL,
-	NULL
-};
+static PortableServer_ServantBase__epv base_epv = { 0 };
 
 static POA_Plugin__epv plugin_epv = {
-	NULL,
-	plugin_test_impl
+	.doPluginTest = plugin_test_impl
 };
 
 static POA_Plugin__vepv plugin_vepv = {
@@ -54,11 +49,11 @@ activate_plugin (PortableServer_POA  poa,
 }
 
 static BonoboActivationPluginObject plugin_list[] = {
-	{"OAFIID:Plugin:20010713", activate_plugin},
-	{NULL}
+	{ .iid = "OAFIID:Plugin:20010713", .activate = activate_plugin },
+	{ .iid = NULL }
 };
 
 const  BonoboActivationPlugin Bonobo_Plugin_info = {
-	plugin_list,
-	"Bonobo Activation Test Plugin"
+	.plugin_object_list = plugin_list,
+	.description = "Bonobo Activation Test Plugin"
 };

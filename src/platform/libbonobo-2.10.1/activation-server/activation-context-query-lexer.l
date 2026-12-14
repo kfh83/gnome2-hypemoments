@@ -15,7 +15,6 @@ the beginning.
 
 #include <string.h>
 #include <stdlib.h>
-#define YY_NO_UNPUT
 
 static char* putSymbol (char *_name);
 static char* putString (char *_name);
@@ -26,6 +25,8 @@ void initFlex (const char *_code);
 %}
 
 DIGIT	[0-9]
+
+%option noinput nounput
 
 %%
 

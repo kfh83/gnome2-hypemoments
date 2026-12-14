@@ -47,7 +47,7 @@
 
 #include <orbit/orbit.h>
 
-GStaticRecMutex _bonobo_activation_guard = G_STATIC_REC_MUTEX_INIT;
+GRecMutex _bonobo_activation_guard;
 static CORBA_ORB bonobo_activation_orb = CORBA_OBJECT_NIL;
 static CORBA_Context bonobo_activation_context;
 static gboolean is_initialized = FALSE;
@@ -188,7 +188,7 @@ CORBA_Object
 bonobo_activation_internal_activation_context_get_extended (gboolean           existing_only,
                                                             CORBA_Environment *ev)
 {
-	BonoboActivationBaseService base_service = { NULL };
+	BonoboActivationBaseService base_service = { 0 };
 
 	base_service.name = "IDL:Bonobo/ActivationContext:1.0";
 	base_service.session_name = bonobo_activation_session_name_get ();
@@ -200,7 +200,7 @@ bonobo_activation_internal_activation_context_get_extended (gboolean           e
 CORBA_Object
 bonobo_activation_activation_context_get (void)
 {
-	BonoboActivationBaseService base_service = { NULL };
+	BonoboActivationBaseService base_service = { 0 };
 
 	base_service.name = "IDL:Bonobo/ActivationContext:1.0";
 	base_service.session_name = bonobo_activation_session_name_get ();
@@ -259,7 +259,7 @@ struct poptOption bonobo_activation_popt_options[] = {
           N_("IID to activate"), "IID" },
         { "oaf-private", '\0', POPT_ARG_NONE, &bonobo_activation_private, 0,
           N_("Prevent registering of server with OAF"), NULL },
-        { NULL }
+        POPT_TABLEEND
 };
 
 /**
@@ -348,7 +348,7 @@ bonobo_activation_is_initialized (void)
 char *
 bonobo_activation_get_popt_table_name (void)
 {
-        bindtextdomain (PACKAGE, BONOBO_ACTIVATION_LOCALEDIR);
+        bindtextdomain (GETTEXT_PACKAGE, BONOBO_ACTIVATION_LOCALEDIR);
         return _("Bonobo activation options");
 }
 
@@ -372,7 +372,7 @@ bonobo_activation_init (int argc, char **argv)
 
 	g_return_val_if_fail (is_initialized == FALSE, bonobo_activation_orb);
 
-        bindtextdomain (PACKAGE, BONOBO_ACTIVATION_LOCALEDIR);
+        bindtextdomain (GETTEXT_PACKAGE, BONOBO_ACTIVATION_LOCALEDIR);
 
 	bonobo_activation_preinit (NULL, NULL);
 
@@ -427,7 +427,7 @@ bonobo_activation_orb_init (int *argc, char **argv)
 #else
 	orb_id = "orbit-local-non-threaded-orb";
 #endif
-	bonobo_activation_orb = CORBA_ORB_init (argc, argv, orb_id, &ev);
+	bonobo_activation_orb = CORBA_ORB_init (argc, argv, (CORBA_char *) orb_id, &ev);
 	g_assert (ev._major == CORBA_NO_EXCEPTION);
 
 	bonobo_activation_init_activation_env ();
@@ -514,6 +514,9 @@ bonobo_activation_debug_shutdown (void)
                                 (CORBA_Object) bonobo_activation_orb, &ev);
                         is_initialized = FALSE;
                 }
+
+                g_free (bonobo_activation_activate_iid);
+                bonobo_activation_activate_iid = NULL;
 
                 CORBA_exception_free (&ev);
 

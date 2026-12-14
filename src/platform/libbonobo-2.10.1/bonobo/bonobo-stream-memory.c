@@ -120,7 +120,7 @@ mem_write (PortableServer_Servant servant,
 {
 	BonoboStreamMem *smem = BONOBO_STREAM_MEM (
 		bonobo_object (servant));
-	long len = buffer->_length;
+	gsize len = buffer->_length;
 
 	if (smem->read_only){
 		g_warning ("Should signal an exception here");
@@ -154,7 +154,14 @@ mem_read (PortableServer_Servant servant, CORBA_long count,
 	BonoboStreamMem *smem = BONOBO_STREAM_MEM (
 		bonobo_object (servant));
 
-	if (smem->pos + count > smem->size)
+	if (count < 0) {
+		bonobo_exception_set (ev, ex_Bonobo_Stream_IOError);
+		return;
+	}
+
+	if ((gsize) smem->pos >= smem->size)
+		count = 0;
+	else if ((gsize) count > smem->size - smem->pos)
 		count = smem->size - smem->pos;
 	    
 	*buffer = Bonobo_Stream_iobuf__alloc ();
@@ -162,7 +169,8 @@ mem_read (PortableServer_Servant servant, CORBA_long count,
 	(*buffer)->_buffer = CORBA_sequence_CORBA_octet_allocbuf (count);
 	(*buffer)->_length = count;
 	
-	memcpy ((*buffer)->_buffer, smem->buffer + smem->pos, count);
+	if (count > 0)
+		memcpy ((*buffer)->_buffer, smem->buffer + smem->pos, count);
 
 	smem->pos += count;
 }
@@ -174,7 +182,7 @@ mem_seek (PortableServer_Servant servant,
 {
 	BonoboStreamMem *smem = BONOBO_STREAM_MEM (
 		bonobo_object (servant));
-	int pos = 0;
+	gint64 pos = 0;
 	
 	switch (whence){
 	case Bonobo_Stream_SeekSet:
@@ -182,18 +190,23 @@ mem_seek (PortableServer_Servant servant,
 		break;
 
 	case Bonobo_Stream_SeekCur:
-		pos = smem->pos + offset;
+		pos = (gint64) smem->pos + offset;
 		break;
 
 	case Bonobo_Stream_SeekEnd:
-		pos = smem->size + offset;
+		pos = (gint64) smem->size + offset;
 		break;
 
 	default:
 		g_warning ("Signal exception");
 	}
 
-	if (pos > smem->size){
+	if (pos < 0 || pos > G_MAXINT32) {
+		bonobo_exception_set (ev, ex_Bonobo_Stream_IOError);
+		return smem->pos;
+	}
+
+	if ((gsize) pos > smem->size){
 		if (smem->resizable){
 			smem->buffer = g_realloc (smem->buffer, pos);
 			memset (smem->buffer + smem->size, 0,
@@ -289,12 +302,13 @@ bonobo_stream_mem_get_type (void)
 			sizeof (BonoboStreamMemClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) bonobo_stream_mem_class_init,
+			(GClassInitFunc) G_CALLBACK (bonobo_stream_mem_class_init),
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (BonoboStreamMem),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) NULL
+			(GInstanceInitFunc) NULL,
+			NULL
 		};
 
 		type = bonobo_type_unique (
@@ -317,10 +331,9 @@ bonobo_stream_mem_construct (BonoboStreamMem *stream_mem,
 	g_return_val_if_fail (BONOBO_IS_STREAM_MEM (stream_mem), NULL);
 
 	if (buffer == NULL) {
-		stream_mem->buffer = g_malloc (size);
-		memset (stream_mem->buffer, 0, size);
+		stream_mem->buffer = g_malloc0 (size);
 	} else
-		stream_mem->buffer = g_memdup (buffer, size);
+		stream_mem->buffer = g_memdup2 (buffer, size);
 
 	stream_mem->size = size;
 	stream_mem->pos = 0;

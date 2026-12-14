@@ -24,12 +24,13 @@ bonobo_app_client_get_type (void)
 				sizeof (BonoboAppClientClass),
 				NULL,		/* base_init */
 				NULL,		/* base_finalize */
-				(GClassInitFunc) bonobo_app_client_class_init,
+				(GClassInitFunc) G_CALLBACK (bonobo_app_client_class_init),
 				NULL,		/* class_finalize */
 				NULL,		/* class_data */
 				sizeof (BonoboAppClient),
 				0,		/* n_preallocs */
-				(GInstanceInitFunc) bonobo_app_client_init,
+				(GInstanceInitFunc) G_CALLBACK (bonobo_app_client_init),
+				NULL
 			};
 		
 		app_client_type = g_type_register_static
@@ -194,7 +195,7 @@ bonobo_app_client_msg_send_valist (BonoboAppClient   *app_client,
 	GPtrArray                  *argv;
 	GType                       type;
 	gchar                      *err;
-	int                         i;
+	guint                       i;
 	gboolean                    first_arg = TRUE;
 
 	g_return_val_if_fail (app_client, NULL);
@@ -297,6 +298,7 @@ bonobo_app_client_free_msgdescs (BonoboAppClient *self)
 	
 	for (i = 0; self->msgdescs[i].name; ++i) {
 		g_free (self->msgdescs[i].name);
+		g_free (self->msgdescs[i].description);
 		g_free (self->msgdescs[i].types);
 	}
 	g_free (self->msgdescs);
@@ -308,7 +310,7 @@ bonobo_app_client_get_msgdescs (BonoboAppClient *self)
 {
 	Bonobo_Application_MessageList  *msglist;
 	CORBA_Environment                ev;
-	int                              i, j;
+	guint                            i, j;
 
 	g_return_if_fail (!self->msgdescs);
 	CORBA_exception_init (&ev);
@@ -387,6 +389,7 @@ bonobo_app_client_new_instance (BonoboAppClient   *app_client,
 	corba_argv->_buffer  = CORBA_sequence_CORBA_string_allocbuf (argc);
 	corba_argv->_length  = argc;
 	corba_argv->_maximum = argc;
+	CORBA_sequence_set_release (corba_argv, CORBA_TRUE);
 	for (i = 0; i < argc; ++i)
 		corba_argv->_buffer[i] = CORBA_string_dup (argv[i]);
 

@@ -10,6 +10,7 @@ pkgconf
 bison
 flex
 gcc
+intltool
 gettext
 gperf
 libxml-parser-perl

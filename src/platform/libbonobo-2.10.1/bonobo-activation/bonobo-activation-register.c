@@ -70,10 +70,10 @@ gboolean
 Bonobo_ActivationEnvironment_match (const Bonobo_ActivationEnvironment *a,
 				    const Bonobo_ActivationEnvironment *b)
 {
-	int i, start = 0;
+	guint i, start = 0;
 
 	for (i = 0; i < a->_length; i++) {
-		int j;
+		guint j;
 
 		for (j = start; j < b->_length; j++)
 			if (!strcmp (a->_buffer [i].name, b->_buffer [j].name))
@@ -548,16 +548,16 @@ bonobo_activation_registration_env_set_global (GSList   *reg_env,
 					       gboolean  append_if_existing)
 {
 	Bonobo_ActivationEnvValue *old_buffer;
-	int                        old_length = 0;
+	guint                      old_length = 0;
 
 	if (append_if_existing)
 		old_length = global_reg_env._length;
 
 	old_buffer = global_reg_env._buffer;
 
-	if (!reg_env) {
+	if (reg_env || old_length) {
 		GSList *l;
-		int     i;
+		guint   i;
 
 		global_reg_env._length  = global_reg_env._maximum = old_length + g_slist_length (reg_env);
 		global_reg_env._buffer  = Bonobo_ActivationEnvironment_allocbuf (global_reg_env._length);
@@ -571,10 +571,10 @@ bonobo_activation_registration_env_set_global (GSList   *reg_env,
 			RegistrationEnvValue *val = l->data;
 
 			Bonobo_ActivationEnvValue_set (
-				&global_reg_env._buffer [++i], val->name, val->value);
+				&global_reg_env._buffer [i++], val->name, val->value);
 		}
 
-		g_assert (i == global_reg_env._length - 1);
+		g_assert (i == global_reg_env._length);
 	} else
 		memset (&global_reg_env, 0, sizeof (Bonobo_ActivationEnvironment));
 

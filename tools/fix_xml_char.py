@@ -25,11 +25,14 @@ def cast_for(message):
 def main():
 	log, build = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 	casts = {}
-	for line in log.read_text(errors="replace").splitlines():
+	lines = log.read_text(errors="replace").splitlines()
+	for index, line in enumerate(lines):
 		if match := WARNING.match(line):
 			path, row, column, message = match.groups()
 			cast = cast_for(message)
-			if cast is None:
+			# Inside a macro the column names its use, but the cast belongs in its definition.
+			in_macro = any("note: expanded from macro" in note for note in lines[index + 1:index + 5])
+			if cast is None or in_macro:
 				print(f"left alone: {line}")
 				continue
 			casts[(build / path).resolve(), int(row), int(column)] = cast, message.startswith("assigning")

@@ -7,7 +7,6 @@
 
 /* The marshalers */
 #include <bonobo/bonobo-marshal.h>
-#include "bonobo-marshal.c"
 /* end of marshalers */
 
 typedef struct {
@@ -46,11 +45,8 @@ static void
 corba_object_proxy_value_free (GValue *value)
 {
 	if (value->data[0].v_pointer) {
-		CorbaObjectProxy *proxy;
 		CORBA_Environment ev;
 
-		proxy = corba_object_proxy_get (G_VALUE_TYPE (value));
-		
 		CORBA_exception_init (&ev);
 		CORBA_Object_release (value->data[0].v_pointer, &ev);
 		CORBA_exception_free (&ev);
@@ -62,10 +58,6 @@ corba_object_proxy_value_copy (const GValue *src_value,
 			       GValue       *dest_value)
 {
 	if (src_value->data[0].v_pointer) {
-		CorbaObjectProxy *proxy;
-
-		proxy = corba_object_proxy_get (G_VALUE_TYPE (src_value));
-		
 		dest_value->data[0].v_pointer = CORBA_Object_duplicate (
 			src_value->data[0].v_pointer, NULL);
 	} else
@@ -91,7 +83,7 @@ corba_object_proxy_collect_value (GValue      *value,
 		CORBA_Object corba_objref;
 		CorbaObjectProxy *proxy;
 
-		proxy = corba_object_proxy_get (G_VALUE_TYPE (value));;
+		proxy = corba_object_proxy_get (G_VALUE_TYPE (value));
 		corba_objref = collect_values[0].v_pointer;
 
 		CORBA_exception_init (&ev);
@@ -122,13 +114,8 @@ corba_object_proxy_lcopy_value (const GValue *value,
 		*corba_p = NULL;
 	else if (collect_flags & G_VALUE_NOCOPY_CONTENTS)
 		*corba_p = value->data[0].v_pointer;
-	else {
-		CorbaObjectProxy *proxy;
-
-		proxy = corba_object_proxy_get (G_VALUE_TYPE (value));;
-
+	else
 		*corba_p = CORBA_Object_duplicate (value->data[0].v_pointer, NULL);
-	}
 
 	return NULL;
 }
@@ -384,7 +371,7 @@ bonobo_closure_invoke_va_list (GClosure *closure,
 			       GValue   *return_value,
 			       va_list   var_args)
 {
-	int     i;
+	guint   i;
 	GType   type;
 	GArray *params;
   

@@ -21,10 +21,10 @@
 #include <libintl.h>
 #include <string.h>
 
-#include <glib/gmain.h>
+#include <glib.h>
 
 #ifdef HAVE_GTHREADS
-GMutex                   *_bonobo_lock;
+GMutex                    _bonobo_lock;
 #endif
 CORBA_ORB                 __bonobo_orb = CORBA_OBJECT_NIL;
 PortableServer_POA        __bonobo_poa = CORBA_OBJECT_NIL;
@@ -256,8 +256,6 @@ bonobo_init_full (int *argc, char **argv,
 		return TRUE;
 
 	/* Init neccessary bits */
-	g_type_init_with_debug_flags (0);
-
 	bonobo_arg_init ();
 
 	if (!bonobo_activation_is_initialized ())
@@ -310,10 +308,6 @@ bonobo_init_full (int *argc, char **argv,
 	__bonobo_poa_manager = opt_manager;
 
 	CORBA_exception_free (&ev);
-
-#ifdef HAVE_GTHREADS
-	_bonobo_lock = g_mutex_new ();
-#endif
 
 	bonobo_context_init ();
 
@@ -438,7 +432,7 @@ bonobo_main_quit (void)
  * returned POA can be passed as the "poa" constructor property of a
  * #BonoboOject.
  * 
- * Return value: the requested POA.
+ * Return value: the requested POA. Release it with CORBA_Object_release().
  **/
 PortableServer_POA
 bonobo_poa_get_threadedv (ORBitThreadHint hint,
@@ -514,7 +508,7 @@ bonobo_poa_get_threadedv (ORBitThreadHint hint,
  * returned POA can be passed as the "poa" constructor property of a
  * #BonoboOject.
  * 
- * Return value: the requested POA.
+ * Return value: the requested POA. Release it with CORBA_Object_release().
  **/
 PortableServer_POA
 bonobo_poa_get_threaded (ORBitThreadHint hint, ...)

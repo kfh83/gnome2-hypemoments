@@ -14,7 +14,7 @@
 #include <string.h>
 #include <unistd.h>
 #include <glib-object.h>
-#include <gobject/gmarshal.h>
+#include <glib-object.h>
 #include <bonobo/Bonobo.h>
 #include <bonobo/bonobo-exception.h>
 #include <bonobo/bonobo-main.h>
@@ -621,12 +621,9 @@ bonobo_object_query_local_interface (BonoboObject *object,
 				     const char   *repo_id)
 {
 	GList             *l;
-	CORBA_Object       corba_retval = CORBA_OBJECT_NIL;
 	CORBA_Environment  ev;
 
 	g_return_val_if_fail (BONOBO_IS_OBJECT (object), NULL);
-
-	corba_retval = CORBA_OBJECT_NIL;
 
 	CORBA_exception_init (&ev);
 
@@ -978,12 +975,13 @@ bonobo_object_get_type (void)
 			sizeof (BonoboObjectClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) bonobo_object_class_init,
+			(GClassInitFunc) G_CALLBACK (bonobo_object_class_init),
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (BonoboObject),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) bonobo_object_instance_init
+			(GInstanceInitFunc) bonobo_object_instance_init,
+			NULL
 		};
 		
 #ifdef G_ENABLE_DEBUG

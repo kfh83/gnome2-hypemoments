@@ -219,13 +219,10 @@ split_path_unique (const char *colon_delimited_path)
         g_return_val_if_fail (wrk != NULL, NULL);
 
         for (max = i = 0; wrk [i]; i++) {
-                different = TRUE;
+                different = wrk [i][0] != '\0';
                 for (l = tmp; l; l = l->next) {
-                        if (!strcmp (l->data, wrk [i])) {
+                        if (!strcmp (l->data, wrk [i]))
                                 different = FALSE;
-                        } else if (wrk [i] == '\0') {
-                                different = FALSE;
-                        }
                 }
                 if (different) {
                         tmp = g_slist_prepend (tmp, g_strdup (wrk [i]));
@@ -358,7 +355,7 @@ od_merge_client_environment (ObjectDirectory                    *od,
                              Bonobo_ActivationClient             client)
 {
         GArray *array;
-        int i, serverinfo_env_idx;
+        guint i, serverinfo_env_idx;
         const Bonobo_ActivationEnvironment *client_env;
         const Bonobo_StringList *serverinfo_env = NULL;
 
@@ -589,7 +586,8 @@ add_active_server_entry (ActiveServerList                   *servers,
 			 const Bonobo_ActivationEnvironment *environment,
 			 CORBA_Object                        object)
 {
-	int index, i;
+	int index;
+	guint i;
 
 	index = servers->n_servers - 1;
 
@@ -783,7 +781,7 @@ od_register_runtime_server_info (ObjectDirectory  *od,
 {
         Bonobo_ServerInfo *old_serverinfo, *new_serverinfo;
         GSList *parsed_serverinfo = NULL, *l;
-        int     i;
+        guint   i;
 
         update_registry (od, FALSE);
 
@@ -1053,7 +1051,7 @@ impl_Bonobo_ObjectDirectory_addClientEnv (
 {
         Bonobo_ActivationEnvironment *env;
 	ObjectDirectory *od = OBJECT_DIRECTORY (servant);
-        int i;
+        guint i;
         
         env = Bonobo_ActivationEnvironment__alloc ();
         env->_length  = env->_maximum = client_env->_length;

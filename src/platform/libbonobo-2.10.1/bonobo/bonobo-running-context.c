@@ -9,7 +9,7 @@
  */
 #include <config.h>
 #include <stdio.h>
-#include <glib/gmain.h>
+#include <glib.h>
 #include <glib-object.h>
 
 #include <bonobo/bonobo-context.h>
@@ -45,10 +45,11 @@ enum {
 
 static guint signals [LAST_SIGNAL] = { 0 };
 
-static void
+static gboolean
 key_free (gpointer name, gpointer dummy1, gpointer user_data)
 {
 	g_free (name);
+	return TRUE;
 }
 
 #ifdef G_ENABLE_DEBUG
@@ -88,7 +89,7 @@ bonobo_running_context_shutdown (void)
 
 		if (ri->keys) {
 			g_hash_table_foreach_remove (
-				ri->keys, (GHRFunc) key_free, NULL);
+				ri->keys, key_free, NULL);
 			g_hash_table_destroy (ri->keys);
 			ri->keys = NULL;
 		}
@@ -206,6 +207,7 @@ bonobo_running_context_ignore_object (CORBA_Object object)
 }
 #endif
 
+#ifdef G_ENABLE_DEBUG
 static void
 _running_context_list_objects (gpointer key,
 			       gpointer value,
@@ -225,6 +227,7 @@ _running_context_list_objects (gpointer key,
 	bonobo_debug_print ("Alive: ", "[%p]: %s", object, type_id);
 	CORBA_free (type_id);
 }
+#endif
 
 void          
 bonobo_running_context_trace_objects_T (CORBA_Object object,

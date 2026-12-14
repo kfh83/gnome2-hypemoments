@@ -1044,7 +1044,8 @@ bonobo_string_to_CosNaming_Name (const CORBA_char *string,
 	CosNaming_Name *retval = CosNaming_Name__alloc ();
 	GPtrArray *ids = g_ptr_array_new ();
 	GPtrArray *kinds = g_ptr_array_new ();
-	gint pos = 0, i, len;
+	guint pos = 0;
+	gint i, len;
 	gboolean used = FALSE;
 	GPtrArray *append_to;
 
@@ -1096,6 +1097,7 @@ bonobo_string_to_CosNaming_Name (const CORBA_char *string,
 	retval->_buffer = CORBA_sequence_CosNaming_NameComponent_allocbuf (len);
 	retval->_length = len;
 	retval->_maximum = len;
+	CORBA_sequence_set_release (retval, CORBA_TRUE);
 
 	for (i = 0; i < len; i++) {  
 		GString *id = g_ptr_array_index (ids, i);
@@ -1105,7 +1107,7 @@ bonobo_string_to_CosNaming_Name (const CORBA_char *string,
 		retval->_buffer[i].kind = CORBA_string_dup (kind->str);
 	}
   
-	for (i = 0; i <= pos; i++) {  
+	for (i = 0; i <= (gint) pos; i++) {
 		g_string_free (g_ptr_array_index (ids, i), TRUE);
 		g_string_free (g_ptr_array_index (kinds, i), TRUE);
 	}
@@ -1178,6 +1180,7 @@ url_to_name (char *url, char *opt_kind)
 	retval = CosNaming_Name__alloc ();
 	retval->_length = retval->_maximum = 1;
 	retval->_buffer = CORBA_sequence_CosNaming_NameComponent_allocbuf (1);
+	CORBA_sequence_set_release (retval, CORBA_TRUE);
 	retval->_buffer[0].id = CORBA_string_dup (url);
 	retval->_buffer[0].kind = CORBA_string_dup (opt_kind ? opt_kind : "");
 

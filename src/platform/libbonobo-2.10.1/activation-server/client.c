@@ -54,13 +54,13 @@ static struct poptOption options[] = {
 	 "IOR of the server to be registered", "IOR"},
 	{"register-iid", '\0', POPT_ARG_STRING, &registeriid, 0,
          "IID of the server to be registered", "IID"},
-	POPT_AUTOHELP {NULL}
+	POPT_AUTOHELP POPT_TABLEEND
 };
 
 static void
 od_dump_list (Bonobo_ServerInfoList * list)
 {
-	int i, j, k;
+	guint i, j, k;
 
 	for (i = 0; i < list->_length; i++) {
 		g_print ("IID %s, type %s, location %s\n",

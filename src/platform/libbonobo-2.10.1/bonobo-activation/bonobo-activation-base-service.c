@@ -143,86 +143,76 @@ bonobo_activation_base_service_check (const BonoboActivationBaseService *base_se
 	return retval;
 }
 
-/*dumb marshalling hack */
-static void
-bonobo_activation_registration_iterate (const BonoboActivationBaseService *base_service,
-			  CORBA_Object obj, CORBA_Environment *ev,
-			  gulong offset, int nargs)
-{
-	GSList *link;
-	char *ior = NULL;
-
-	if (nargs == 4)
-		ior = CORBA_ORB_object_to_string (bonobo_activation_orb_get (), obj, ev);
-
-	for (link = registries; link; link = link->next) {
-		RegistryInfo *ri;
-		void (*func_ptr) ();
-
-		ri = link->data;
-
-		func_ptr = *(gpointer *) ((guchar *) ri->registry + offset);
-
-		if (!func_ptr)
-			continue;
-
-		switch (nargs) {
-		case 4:
-			func_ptr (ri->registry, ior, base_service, ri->user_data);
-			break;
-		case 2:
-			func_ptr (ri->registry, ri->user_data);
-			break;
-		}
-	}
-
-	if (nargs == 4)
-		CORBA_free (ior);
-}
-
 static int lock_count = 0;
 
 static void
-bonobo_activation_registries_lock (CORBA_Environment *ev)
+bonobo_activation_registries_lock (void)
 {
-	if (lock_count == 0)
-		bonobo_activation_registration_iterate (NULL, CORBA_OBJECT_NIL, ev,
-					  G_STRUCT_OFFSET
-					  (BonoboActivationBaseServiceRegistry, lock), 2);
-	lock_count++;
+	GSList *link;
+
+	if (lock_count++ > 0)
+		return;
+
+	for (link = registries; link; link = link->next) {
+		RegistryInfo *ri = link->data;
+
+		if (ri->registry->lock)
+			ri->registry->lock (ri->registry, ri->user_data);
+	}
 }
 
 static void
-bonobo_activation_registries_unlock (CORBA_Environment *ev)
+bonobo_activation_registries_unlock (void)
 {
-	lock_count--;
-	if (lock_count == 0)
-		bonobo_activation_registration_iterate (NULL, CORBA_OBJECT_NIL, ev,
-					  G_STRUCT_OFFSET
-					  (BonoboActivationBaseServiceRegistry, unlock),
-					  2);
+	GSList *link;
+
+	if (--lock_count > 0)
+		return;
+
+	for (link = registries; link; link = link->next) {
+		RegistryInfo *ri = link->data;
+
+		if (ri->registry->unlock)
+			ri->registry->unlock (ri->registry, ri->user_data);
+	}
 }
 
 void
 bonobo_activation_base_service_unset (const BonoboActivationBaseService *base_service,
 			CORBA_Object obj, CORBA_Environment *ev)
 {
-	bonobo_activation_registries_lock (ev);
-	bonobo_activation_registration_iterate (base_service, obj, ev,
-				  G_STRUCT_OFFSET (BonoboActivationBaseServiceRegistry,
-						   unregister), 4);
-	bonobo_activation_registries_unlock (ev);
+	GSList *link;
+	char *ior = CORBA_ORB_object_to_string (bonobo_activation_orb_get (), obj, ev);
+
+	bonobo_activation_registries_lock ();
+	for (link = registries; link; link = link->next) {
+		RegistryInfo *ri = link->data;
+
+		if (ri->registry->unregister)
+			ri->registry->unregister (ri->registry, ior, base_service, ri->user_data);
+	}
+	bonobo_activation_registries_unlock ();
+
+	CORBA_free (ior);
 }
 
 void
 bonobo_activation_base_service_set (const BonoboActivationBaseService *base_service,
 		      CORBA_Object obj, CORBA_Environment *ev)
 {
-	bonobo_activation_registries_lock (ev);
-	bonobo_activation_registration_iterate (base_service, obj, ev,
-				  G_STRUCT_OFFSET (BonoboActivationBaseServiceRegistry,
-						   register_new), 4);
-	bonobo_activation_registries_unlock (ev);
+	GSList *link;
+	char *ior = CORBA_ORB_object_to_string (bonobo_activation_orb_get (), obj, ev);
+
+	bonobo_activation_registries_lock ();
+	for (link = registries; link; link = link->next) {
+		RegistryInfo *ri = link->data;
+
+		if (ri->registry->register_new)
+			ri->registry->register_new (ri->registry, ior, base_service, ri->user_data);
+	}
+	bonobo_activation_registries_unlock ();
+
+	CORBA_free (ior);
 }
 
 struct SysServerInstance
@@ -242,7 +232,7 @@ activatable_servers[] =
 {
                                 /* cmd filled in at runtime */
 	{"IDL:Bonobo/ActivationContext:1.0", NULL, 2, CORBA_OBJECT_NIL}, 
-	{ NULL}
+	{ 0 }
 };
 
 #define STRMATCH(x, y) ((!x && !y) || (x && y && !strcmp(x, y)))
@@ -404,7 +394,7 @@ bonobo_activation_internal_service_get_extended (
 	if (!CORBA_Object_non_existent (retval, ev))
 		goto out;
 
-	bonobo_activation_registries_lock (ev);
+	bonobo_activation_registries_lock ();
 
 	retval = bonobo_activation_base_service_check (base_service, &myev);
 	ne = CORBA_Object_non_existent (retval, &myev);
@@ -430,7 +420,7 @@ bonobo_activation_internal_service_get_extended (
                 }
 	}
 
-	bonobo_activation_registries_unlock (ev);
+	bonobo_activation_registries_unlock ();
 
 	if (!CORBA_Object_non_existent (retval, ev))
 		bonobo_activation_existing_set (base_service, &activatable_servers[i], retval, ev);
@@ -567,7 +557,8 @@ rloc_file_lock (const BonoboActivationBaseServiceRegistry *registry,
 		lock.l_pid = getpid ();
 
 		while ((retval = fcntl (lock_fd, F_SETLKW, &lock)) < 0
-		       && errno == EINTR) /**/;
+		       && errno == EINTR)
+			;
 
                 if (retval < 0) {
                         /* FIXME: need to report this error in a better way. */

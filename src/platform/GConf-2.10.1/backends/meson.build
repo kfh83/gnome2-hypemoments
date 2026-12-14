@@ -7,6 +7,7 @@ xml_backend = shared_module('gconfbackend-xml',
 	c_args: backend_args,
 	dependencies: gconf_dep,
 	install: true,
+	install_rpath: install_rpath,
 	install_dir: backend_dir,
 )
 oldxml_sources = files('xml-backend.c', 'xml-cache.c', 'xml-dir.c', 'xml-entry.c')
@@ -15,6 +16,7 @@ oldxml_backend = shared_module('gconfbackend-oldxml',
 	c_args: backend_args,
 	dependencies: [gconf_dep, libxml_dep],
 	install: true,
+	install_rpath: install_rpath,
 	install_dir: backend_dir,
 )
 
@@ -26,4 +28,5 @@ executable('gconf-merge-tree', 'gconf-merge-tree.c',
 	c_args: backend_args,
 	dependencies: gconf_dep,
 	install: true,
+	install_rpath: install_rpath,
 )

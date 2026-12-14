@@ -77,15 +77,15 @@ object_directory_load_config_file (void)
 		search_node = doc->xmlRootNode->xmlChildrenNode;
         result = g_strdup ("");
         while (search_node != NULL) {
-                if (strcmp (search_node->name, "searchpath") == 0) {
+                if (strcmp ((const char*) search_node->name, "searchpath") == 0) {
                         xmlNodePtr item_node;
                         item_node = search_node->xmlChildrenNode;
                         while (item_node != NULL) {
-                                if (strcmp (item_node->name, "item") == 0) {
+                                if (strcmp ((const char*) item_node->name, "item") == 0) {
                                         char *directory;
                                         char *old_result = result;
 
-                                        directory = xmlNodeGetContent (item_node);
+                                        directory = (char*) xmlNodeGetContent (item_node);
                                         if (directory) {
                                                 result = g_strconcat (old_result, G_SEARCHPATH_SEPARATOR_S, directory, NULL);
                                                 xmlFree (directory);

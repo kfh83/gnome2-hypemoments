@@ -5,6 +5,7 @@
 #include <unistd.h>
 
 #include <bonobo-activation/bonobo-activation.h>
+#include <bonobo/bonobo-main.h>
 #include <bonobo-activation/bonobo-activation-private.h>
 #include "activation-server/server.h"
 
@@ -188,8 +189,10 @@ listener_cb (BonoboListener *listener,
              CORBA_Environment *ev,
              gpointer user_data)
 {
-        g_message ("Activation callback successfully called on %s",
-                   bonobo_event_subtype (event_name));
+        char *subtype = bonobo_event_subtype (event_name);
+
+        g_message ("Activation callback successfully called on %s", subtype);
+        g_free (subtype);
 }
 
 
@@ -212,7 +215,7 @@ main (int argc, char *argv[])
                 bonobo_activation_username_get (),
                 bonobo_activation_hostname_get ());
 
-	bonobo_init (&argc, &argv);
+	bonobo_init (&argc, argv);
 /*      putenv("Bonobo_BARRIER_INIT=1"); */
 
 
@@ -286,6 +289,7 @@ main (int argc, char *argv[])
 #endif
         }
         g_timer_stop (timer);
+        CORBA_free (info);
 
         fprintf (stderr, "Time to query '%g'\n", g_timer_elapsed (timer, NULL));
         if (ev._major == CORBA_NO_EXCEPTION) {

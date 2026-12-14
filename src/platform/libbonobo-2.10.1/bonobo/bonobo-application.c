@@ -81,8 +81,7 @@ bonobo_application_finalize (GObject *object)
 	BonoboApplication *self = BONOBO_APPLICATION (object);
 
 	if (self->message_list) {
-		g_slist_foreach (self->message_list, (GFunc) CORBA_free, NULL);
-		g_slist_free (self->message_list);
+		g_slist_free_full (self->message_list, CORBA_free);
 		self->message_list = NULL;
 	}
 
@@ -108,8 +107,10 @@ impl_Bonobo_Application_message (PortableServer_Servant            servant,
 {
 	BonoboApplication  *app = BONOBO_APPLICATION (bonobo_object (servant));
 	GValue             *signal_return = NULL;
+	/* Handlers of the public "message" signal receive this deprecated type. */
+	G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 	GValueArray        *signal_args;
-	int                 i;
+	guint               i;
 	CORBA_any          *rv;
 	GValue              value;
 
@@ -130,6 +131,7 @@ impl_Bonobo_Application_message (PortableServer_Servant            servant,
 		       msg, signal_args, &signal_return);
 
 	g_value_array_free (signal_args);
+	G_GNUC_END_IGNORE_DEPRECATIONS
 	rv = CORBA_any__alloc ();
 	if (signal_return) {
 		if (!bonobo_arg_from_gvalue_alloc (rv, signal_return)) {
@@ -328,6 +330,7 @@ bonobo_application_class_init (BonoboApplicationClass *klass)
 	object_class->set_property = set_property;
 	object_class->get_property = get_property;
 
+	G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 	signals [MESSAGE] = g_signal_new (
 		"message", BONOBO_TYPE_APPLICATION,
 		G_SIGNAL_RUN_LAST | G_SIGNAL_DETAILED,
@@ -336,7 +339,8 @@ bonobo_application_class_init (BonoboApplicationClass *klass)
 		bonobo_marshal_BOXED__STRING_BOXED,
 		G_TYPE_VALUE, 2, /* return_type, nparams */
 		G_TYPE_STRING | G_SIGNAL_TYPE_STATIC_SCOPE,
-		G_TYPE_VALUE_ARRAY);
+		g_value_array_get_type ());
+	G_GNUC_END_IGNORE_DEPRECATIONS
 
 	signals [NEW_INSTANCE] = g_signal_new (
 		"new-instance", BONOBO_TYPE_APPLICATION, G_SIGNAL_RUN_LAST,
@@ -387,11 +391,13 @@ bonobo_application_new (const char *name)
 {
 	GObject           *obj;
 	BonoboApplication *app;
+	PortableServer_POA poa = bonobo_poa_get_threaded (ORBIT_THREAD_HINT_ALL_AT_IDLE);
 
 	obj = g_object_new (BONOBO_TYPE_APPLICATION,
-			    "poa", bonobo_poa_get_threaded (ORBIT_THREAD_HINT_ALL_AT_IDLE),
+			    "poa", poa,
 			    "name", name,
 			    NULL);
+	CORBA_Object_release ((CORBA_Object) poa, NULL);
 	app = (BonoboApplication *) obj;
 	return app;
 }
@@ -456,6 +462,7 @@ bonobo_application_register_message_v (BonoboApplication *app,
 	msgdesc->types._length = msgdesc->types._maximum = arg_types_len;
 	msgdesc->types._buffer =
 		CORBA_sequence_CORBA_TypeCode_allocbuf (arg_types_len);
+	CORBA_sequence_set_release (&msgdesc->types, CORBA_TRUE);
 
 	for (i = 0; arg_types[i] != G_TYPE_NONE; ++i)
 		msgdesc->types._buffer[i] = _gtype_to_typecode (arg_types[i]);
@@ -697,7 +704,7 @@ void bonobo_application_add_hook (BonoboAppHookFunc func, gpointer data)
 void bonobo_application_remove_hook (BonoboAppHookFunc func, gpointer data)
 {
 	BonoboAppHook *hook;
-	int            i;
+	guint          i;
 
 	g_return_if_fail (bonobo_application_hooks);
 
@@ -718,7 +725,7 @@ static void
 bonobo_application_invoke_hooks (BonoboApplication *app)
 {
 	BonoboAppHook *hook;
-	int            i;
+	guint          i;
 
 	if (!bonobo_application_hooks)
 		return;

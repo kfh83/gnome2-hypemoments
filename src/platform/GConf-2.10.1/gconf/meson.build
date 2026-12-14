@@ -38,6 +38,7 @@ libgconf = library('gconf-' + major_version,
 	dependencies: [glib_dep, orbit_dep],
 	version: '4.1.0',
 	install: true,
+	install_rpath: install_rpath,
 )
 
 # For the programs in this package, which also use the internal headers.
@@ -54,6 +55,7 @@ gconfd = executable('gconfd-' + major_version,
 	c_args: '-DG_LOG_DOMAIN="GConf"',
 	dependencies: gconf_dep,
 	install: true,
+	install_rpath: install_rpath,
 	install_dir: libexecdir,
 )
 gconftool = executable('gconftool-' + major_version,
@@ -61,6 +63,7 @@ gconftool = executable('gconftool-' + major_version,
 	c_args: '-DG_LOG_DOMAIN="GConf"',
 	dependencies: [gconf_dep, libxml_dep, popt_dep],
 	install: true,
+	install_rpath: install_rpath,
 )
 meson.override_find_program('gconftool-' + major_version, gconftool)
 
@@ -70,6 +73,7 @@ if gtk_dep.found()
 		c_args: '-DG_LOG_DOMAIN="GConf"',
 		dependencies: [gconf_dep, gtk_dep, popt_dep],
 		install: true,
+		install_rpath: install_rpath,
 		install_dir: libexecdir,
 	)
 endif

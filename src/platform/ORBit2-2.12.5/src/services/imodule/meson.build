@@ -5,6 +5,7 @@ libimodule = library('ORBit-imodule-2',
 	dependencies: [orbit_dep, libidl_dep],
 	version: '0.0.0',
 	install: true,
+	install_rpath: install_rpath,
 )
 install_headers('orbit-imodule.h', install_dir: orbit_includedir / 'ORBitservices')
 

@@ -35,7 +35,7 @@ static void
 reset_caches (void)
 {
         GSList   *l;
-        GVoidFunc cb;
+        GCallback cb;
 
         BONOBO_ACTIVATION_LOCK ();
 
@@ -48,7 +48,7 @@ reset_caches (void)
 }
 
 void
-bonobo_activation_add_reset_notify (GVoidFunc fn)
+bonobo_activation_add_reset_notify (GCallback fn)
 {
         BONOBO_ACTIVATION_LOCK ();
 
@@ -91,9 +91,7 @@ impl_Bonobo_ActivationClient_getVersion (PortableServer_Servant  servant,
 }
 
 static PortableServer_ServantBase__epv impl_Bonobo_ActivationClient_base_epv = {
-        NULL, /* private data */
-        impl_Bonobo_ActivationClient__finalize,
-        NULL, /* default_POA routine */
+        .finalize = impl_Bonobo_ActivationClient__finalize
 };
 static POA_Bonobo_ActivationClient__epv impl_Bonobo_ActivationClient_epv = {
         NULL, /* private */

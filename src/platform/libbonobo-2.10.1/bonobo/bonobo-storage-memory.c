@@ -236,7 +236,7 @@ smem_get_stream_info (BonoboObject                   *stream,
 			bonobo_exception_set (ev, ex_Bonobo_Storage_NotSupported);
 	}
 	
-	if (mask & Bonobo_FIELD_TYPE)
+	if (ret_val && (mask & Bonobo_FIELD_TYPE))
 		ret_val->type = Bonobo_STORAGE_TYPE_REGULAR;
 	
 	CORBA_exception_free (&my_ev);
@@ -321,8 +321,11 @@ smem_get_info_impl (PortableServer_Servant          servant,
 		else
 			ret_val = Bonobo_StorageInfo__alloc ();
 
-		ret_val->name = CORBA_string_dup (filename);
-		ret_val->type = Bonobo_STORAGE_TYPE_REGULAR;
+		if (ret_val) {
+			CORBA_free (ret_val->name);
+			ret_val->name = CORBA_string_dup (filename);
+			ret_val->type = Bonobo_STORAGE_TYPE_REGULAR;
+		}
 		
 	}
 
@@ -568,6 +571,7 @@ smem_list_contents_impl (PortableServer_Servant          servant,
 	list = cb_data.list;
 	ret_val->_length = g_list_length (list);
 	ret_val->_buffer = Bonobo_Storage_DirectoryList_allocbuf (ret_val->_length);
+	CORBA_sequence_set_release (ret_val, CORBA_TRUE);
 
 	for (i = 0; list != NULL; list = list->next, i++) {
 		info = list->data;
@@ -639,8 +643,8 @@ smem_rename_impl (PortableServer_Servant  servant,
 {
 	BonoboStorageMem      *storage;
 	BonoboStorageMem      *parent_storage, *target_storage;
-	BonoboStorageMemEntry *entry;
-	gchar                 *filename, *new_filename;
+	BonoboStorageMemEntry *entry = NULL;
+	gchar                 *filename = NULL, *new_filename = NULL;
 
 	if (!strcmp (path, "/") || !strcmp (path, "")) {
 		bonobo_exception_set (ev, ex_Bonobo_Storage_IOError);
@@ -674,8 +678,12 @@ smem_rename_impl (PortableServer_Servant  servant,
 	else
 		g_hash_table_insert (target_storage->priv->entries,
 				     g_strdup (filename), entry);
+	entry = NULL;
+	new_filename = NULL;
 
  out:
+	bonobo_storage_mem_entry_free (entry);
+	g_free (new_filename);
 	g_free (filename);
 }
 

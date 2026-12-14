@@ -106,13 +106,13 @@ add_directory (const char *directory)
            in the config file */
         search_node = get_root_first_child (doc);
         while (search_node != NULL) {
-                if (strcmp (search_node->name, "searchpath") == 0) {
+                if (strcmp ((const char*) search_node->name, "searchpath") == 0) {
                         xmlNodePtr item_node;
                         item_node = search_node->xmlChildrenNode;
                         while (item_node != NULL) {
-                                if (strcmp (item_node->name, "item") == 0) {
+                                if (strcmp ((const char*) item_node->name, "item") == 0) {
                                         char *dir_path;
-                                        dir_path = xmlNodeGetContent (item_node);
+                                        dir_path = (char*) xmlNodeGetContent (item_node);
                                         if (strcmp (dir_path, directory) == 0) {
                                                 is_already_there = TRUE;
                                                 g_print (_("%s already in configuration file\n"), 
@@ -138,10 +138,10 @@ add_directory (const char *directory)
 			g_print (_("there is not a properly structured configuration file\n"));
 		else {
 			/* go to the first searchpath node */
-			while (strcmp (search_node->name, "searchpath") != 0) {
+			while (strcmp ((const char*) search_node->name, "searchpath") != 0) {
 				search_node = search_node->next;                        
 			}
-			new_node = xmlNewDocNode (doc, NULL, "item", directory);
+			new_node = xmlNewDocNode (doc, NULL, BAD_CAST "item", BAD_CAST directory);
 			xmlAddChild (search_node, new_node);
 			
 			save_file (doc);
@@ -161,13 +161,13 @@ remove_directory (const char *directory)
 
         search_node = get_root_first_child (doc);
         while (search_node != NULL) {
-                if (strcmp (search_node->name, "searchpath") == 0) {
+                if (strcmp ((const char*) search_node->name, "searchpath") == 0) {
                         xmlNodePtr item_node;
                         item_node = search_node->xmlChildrenNode;
                         while (item_node != NULL) {
-                                if (strcmp (item_node->name, "item") == 0) {
+                                if (strcmp ((const char*) item_node->name, "item") == 0) {
                                         char *dir_path;
-                                        dir_path = xmlNodeGetContent (item_node);
+                                        dir_path = (char*) xmlNodeGetContent (item_node);
                                         if (strcmp (dir_path, directory) == 0) {
                                                 if (strcmp (dir_path, directory) == 0) {
                                                         xmlDocPtr doc;
@@ -202,13 +202,13 @@ display_directories (void)
 
 	search_node = get_root_first_child (doc);
         while (search_node != NULL) {
-                if (strcmp (search_node->name, "searchpath") == 0) {
+                if (strcmp ((const char*) search_node->name, "searchpath") == 0) {
                         xmlNodePtr item_node;
                         item_node = search_node->xmlChildrenNode;
                         while (item_node != NULL) {
-                                if (strcmp (item_node->name, "item") == 0) {
+                                if (strcmp ((const char*) item_node->name, "item") == 0) {
                                         char *dir_path;
-                                        dir_path = xmlNodeGetContent (item_node);
+                                        dir_path = (char*) xmlNodeGetContent (item_node);
                                         g_print ("    %s\n", dir_path);
                                         xmlFree (dir_path);
                                 }
@@ -241,7 +241,7 @@ struct poptOption oaf_sysconf_popt_options[] = {
          DISPLAY_CONFIG_PATH_OPERATION,
          N_("Display path to configuration file"), NULL},
         POPT_AUTOHELP
-        {NULL}
+        POPT_TABLEEND
 };
 
 int main (int argc, char **argv)
@@ -250,8 +250,8 @@ int main (int argc, char **argv)
         int popt_option;
 
         /* init nls */
-        bindtextdomain (PACKAGE, SERVER_LOCALEDIR);
-        textdomain (PACKAGE);
+        bindtextdomain (GETTEXT_PACKAGE, SERVER_LOCALEDIR);
+        textdomain (GETTEXT_PACKAGE);
 
         /* init popt */
         context = poptGetContext ("oaf-sysconf", argc, (const char **)argv, 

@@ -35,7 +35,7 @@
 #include "server.h"
 
 #include "activation-context.h"
-#include "bonobo-activation-id.h"
+#include <bonobo-activation/bonobo-activation-id.h>
 #include "activation-context-query.h"
 #include "activation-server-corba-extensions.h"
 #include <libbonobo.h>
@@ -72,7 +72,7 @@ directory_info_free (ActivationContext *actx, CORBA_Environment *ev)
 static void
 ac_update_active (ActivationContext *actx, CORBA_Environment *ev)
 {
-	int i;
+	guint i;
 	Bonobo_ServerStateCache *cache;
 
 	cache = Bonobo_ObjectDirectory_get_active_servers (
@@ -116,7 +116,7 @@ ac_CORBA_Context_get_value (CORBA_Context         ctx,
 static void
 ac_update_list (ActivationContext *actx, CORBA_Environment *ev)
 {
-	int i;
+	guint i;
 	Bonobo_ServerInfoListCache *cache;
 
 	cache = Bonobo_ObjectDirectory_get_servers (
@@ -190,7 +190,8 @@ ac_query_run (ActivationContext        *actx,
 	      Bonobo_ServerInfo      **items,
               CORBA_Environment       *ev)
 {
-	int total, i;
+	int total;
+	guint i;
 	QueryContext qctx;
 
 	Bonobo_ServerInfo **orig_items;
@@ -242,7 +243,7 @@ ac_query_run (ActivationContext        *actx,
 	orig_items = g_alloca (total * sizeof (Bonobo_ServerInfo *));
 
         {
-		int i;
+		guint i;
 
                 item_count = 0;
 
@@ -260,7 +261,7 @@ ac_query_run (ActivationContext        *actx,
 	qctx.id_evaluator = ac_query_get_var;
 	qctx.user_data = actx;
 
-	for (i = 0; i < item_count; i++) {
+	for (i = 0; i < (guint) item_count; i++) {
 		if (!qexp_matches (items[i], qexp_requirements, &qctx))
 			items[i] = NULL;
 	}
@@ -517,6 +518,7 @@ ac_do_activation (ActivationContext                  *actx,
 		 */		 
 		out->res._u.res_shlib._length = num_layers + 2;
 		out->res._u.res_shlib._buffer = CORBA_sequence_CORBA_string_allocbuf (num_layers + 2);
+		CORBA_sequence_set_release (&out->res._u.res_shlib, CORBA_TRUE);
 
 		/* Copy over factory info */
 		for (j = 0, activatable = server; activatable
@@ -577,7 +579,7 @@ impl_Bonobo_ActivationContext_activateMatchingFull (
         ActivationContext *actx = ACTIVATION_CONTEXT (servant);
 	Bonobo_ActivationResult *retval = NULL;
 	Bonobo_ServerInfo **items, *curitem;
-	int i;
+	guint i;
 	char *hostname;
 
 	ac_update_lists (actx, ev);
@@ -596,8 +598,8 @@ impl_Bonobo_ActivationContext_activateMatchingFull (
 	retval = Bonobo_ActivationResult__alloc ();
 	retval->res._d = Bonobo_ACTIVATION_RESULT_NONE;
 
-	for (i = 0; (retval->res._d == Bonobo_ACTIVATION_RESULT_NONE) && items[i]
-	     && (i < actx->total_servers); i++) {
+	for (i = 0; (retval->res._d == Bonobo_ACTIVATION_RESULT_NONE)
+	     && (i < (guint) actx->total_servers) && items[i]; i++) {
 		curitem = items[i];
 
 		ac_do_activation (actx, curitem, environment,

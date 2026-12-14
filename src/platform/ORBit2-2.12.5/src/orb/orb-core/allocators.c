@@ -116,7 +116,10 @@ ORBit_freekids_via_TypeCode_T (gpointer       mem,
 	default: {
 		gulong length;
 		length = ORBit_gather_alloc_info (tc);
-		retval = (guchar *) ALIGN_ADDRESS (mem, tc->c_align) + length;
+		retval = (guchar *) ALIGN_ADDRESS (mem, tc->c_align);
+		/* An empty union arm has no memory and no length. */
+		if (length > 0)
+			retval += length;
 		break;
 	}
 	}

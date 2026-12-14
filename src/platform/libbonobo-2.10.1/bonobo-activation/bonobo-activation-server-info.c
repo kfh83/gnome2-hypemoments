@@ -44,7 +44,7 @@ Bonobo_ActivationProperty *
 bonobo_server_info_prop_find (Bonobo_ServerInfo *server,
                               const char        *prop_name)
 {
-	int i;
+	guint i;
 
 	for (i = 0; i < server->props._length; i++) {
 		if (!strcmp (server->props._buffer[i].name, prop_name))
@@ -96,7 +96,7 @@ static void
 CORBA_sequence_CORBA_string_copy (CORBA_sequence_CORBA_string       *copy,
                                   const CORBA_sequence_CORBA_string *original)
 {
-	int i;
+	guint i;
 
 	copy->_maximum = original->_length;
 	copy->_length = original->_length;
@@ -147,7 +147,7 @@ CORBA_sequence_Bonobo_ActivationProperty_copy (
         CORBA_sequence_Bonobo_ActivationProperty       *copy,
         const CORBA_sequence_Bonobo_ActivationProperty *original)
 {
-	int i;
+	guint i;
 
 	copy->_maximum = original->_length;
 	copy->_length = original->_length;
@@ -196,7 +196,7 @@ Bonobo_ServerInfo_duplicate (const Bonobo_ServerInfo *original)
 Bonobo_ServerInfoList *
 Bonobo_ServerInfoList_duplicate (const Bonobo_ServerInfoList *original)
 {
-        int i;
+        guint i;
         Bonobo_ServerInfoList *list;
 
         if (!original)

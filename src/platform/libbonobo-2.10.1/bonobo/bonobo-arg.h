@@ -39,15 +39,27 @@ typedef void (*BonoboArgFromGValueFn) (BonoboArg       *out_arg,
 #define BONOBO_ARG_CHAR     TC_CORBA_char
 #define BONOBO_ARG_STRING   TC_CORBA_string
 
-#if defined(__GNUC__) && !defined(__STRICT_ANSI__) && !defined(__cplusplus)
-#	define BONOBO_ARG_GET_GENERAL(a,c,t,e)   (g_assert (bonobo_arg_type_is_equal ((a)->_type, c, e)),\
-					          *((t *)((a)->_value)))
-#	define BONOBO_ARG_SET_GENERAL(a,v,c,t,e) (g_assert (bonobo_arg_type_is_equal ((a)->_type, c, e)),\
-					          *((t *)((a)->_value)) = (t)(v))
-#else
-#	define BONOBO_ARG_GET_GENERAL(a,c,t,e)   (*((t *)((a)->_value)))
-#	define BONOBO_ARG_SET_GENERAL(a,v,c,t,e) (*((t *)((a)->_value)) = (v))
-#endif
+gboolean      bonobo_arg_type_is_equal   (BonoboArgType      a, 
+					  BonoboArgType      b,
+					  CORBA_Environment *opt_ev);
+
+/* Returns the value of @arg after checking that it has the type @type. */
+static inline gpointer
+bonobo_arg_peek_value (const BonoboArg *arg, BonoboArgType type, CORBA_Environment *opt_ev)
+{
+	g_assert (bonobo_arg_type_is_equal (arg->_type, type, opt_ev));
+	return arg->_value;
+}
+
+static inline CORBA_char **
+bonobo_arg_peek_string (const BonoboArg *arg)
+{
+	g_assert (arg->_type->kind == CORBA_tk_string);
+	return (CORBA_char **) arg->_value;
+}
+
+#define BONOBO_ARG_GET_GENERAL(a,c,t,e)   (*((t *) bonobo_arg_peek_value (a, c, e)))
+#define BONOBO_ARG_SET_GENERAL(a,v,c,t,e) (*((t *) bonobo_arg_peek_value (a, c, e)) = (t)(v))
 
 #define BONOBO_ARG_GET_BOOLEAN(a)   (BONOBO_ARG_GET_GENERAL (a, TC_CORBA_boolean, CORBA_boolean, NULL))
 #define BONOBO_ARG_SET_BOOLEAN(a,v) (BONOBO_ARG_SET_GENERAL (a, v, TC_CORBA_boolean, CORBA_boolean, NULL))
@@ -72,16 +84,9 @@ typedef void (*BonoboArgFromGValueFn) (BonoboArg       *out_arg,
 #define BONOBO_ARG_GET_CHAR(a)      (BONOBO_ARG_GET_GENERAL (a, TC_CORBA_char, CORBA_char, NULL))
 #define BONOBO_ARG_SET_CHAR(a,v)    (BONOBO_ARG_SET_GENERAL (a, v, TC_CORBA_char, CORBA_char, NULL))
 
-#if defined(__GNUC__) && !defined(__STRICT_ANSI__) && !defined(__cplusplus)
-#define BONOBO_ARG_GET_STRING(a)    (g_assert ((a)->_type->kind == CORBA_tk_string),\
-				     *((CORBA_char **)((a)->_value)))
-#define BONOBO_ARG_SET_STRING(a,v)  (g_assert ((a)->_type->kind == CORBA_tk_string), CORBA_free (*(char **)(a)->_value),\
-				     *((CORBA_char **)((a)->_value)) = CORBA_string_dup ((v)?(v):""))
-#else
-#define BONOBO_ARG_GET_STRING(a)    (*((CORBA_char **)((a)->_value)))
-#define BONOBO_ARG_SET_STRING(a,v)  (CORBA_free (*(char **)(a)->_value),\
-				     *((CORBA_char **)((a)->_value)) = CORBA_string_dup ((v)?(v):""))
-#endif
+#define BONOBO_ARG_GET_STRING(a)    (*bonobo_arg_peek_string (a))
+#define BONOBO_ARG_SET_STRING(a,v)  (CORBA_free (*bonobo_arg_peek_string (a)),\
+				     *bonobo_arg_peek_string (a) = CORBA_string_dup ((v)?(v):""))
 
 BonoboArg    *bonobo_arg_new             (BonoboArgType      t);
 
@@ -105,9 +110,6 @@ gboolean      bonobo_arg_is_equal        (const BonoboArg   *a,
 					  const BonoboArg   *b, 
 					  CORBA_Environment *opt_ev);
 
-gboolean      bonobo_arg_type_is_equal   (BonoboArgType      a, 
-					  BonoboArgType      b,
-					  CORBA_Environment *opt_ev);
 
 gboolean bonobo_arg_to_gvalue_alloc                (BonoboArg const       *arg,
 						    GValue                *value);

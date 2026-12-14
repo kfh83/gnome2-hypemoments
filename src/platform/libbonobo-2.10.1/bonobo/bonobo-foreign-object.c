@@ -24,12 +24,13 @@ bonobo_foreign_object_get_type (void)
 			sizeof (BonoboForeignObjectClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) bonobo_foreign_object_class_init,
+			(GClassInitFunc) G_CALLBACK (bonobo_foreign_object_class_init),
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (BonoboForeignObject),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) bonobo_foreign_object_instance_init
+			(GInstanceInitFunc) bonobo_foreign_object_instance_init,
+			NULL
 		};
 		
 		type = g_type_register_static (BONOBO_TYPE_OBJECT, "BonoboForeignObject",

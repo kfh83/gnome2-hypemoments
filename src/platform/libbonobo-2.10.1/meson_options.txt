@@ -1,0 +1,2 @@
+option('activation_trace', type: 'boolean', value: false, description: 'Print debugging messages about component activation')
+option('trace', type: 'boolean', value: false, description: 'Compile the object reference tracing')

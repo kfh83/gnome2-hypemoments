@@ -8,6 +8,7 @@ project('gnome-2.10', 'c',
 foreach component : [
 	'ORBit2',
 	'GConf',
+	'libbonobo',
 ]
 	subproject(component)
 endforeach

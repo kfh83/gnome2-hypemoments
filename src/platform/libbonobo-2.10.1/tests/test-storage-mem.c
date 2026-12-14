@@ -201,7 +201,7 @@ main (int argc, char *argv [])
 						0,
 						ev);
 	if (!BONOBO_EX (ev)) {
-		int i;
+		guint i;
 
 		printf ("passed\n");
 
@@ -294,6 +294,13 @@ main (int argc, char *argv [])
 		printf ("failed: %s\n", BONOBO_EX_REPOID (ev));
 		CORBA_exception_free (ev);
 	}
+	CORBA_exception_free (ev);
+
+	/* The root has no name to change. */
+	num_tests++;
+	Bonobo_Storage_rename (corba_storage, "/", "/other", ev);
+	if (BONOBO_EX (ev))
+		num_ok++;
 	CORBA_exception_free (ev);
 
 	bonobo_object_unref (BONOBO_OBJECT (storage));

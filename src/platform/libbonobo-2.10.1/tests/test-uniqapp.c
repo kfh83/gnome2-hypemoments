@@ -125,6 +125,7 @@ main (int argc, char *argv [])
 						     G_TYPE_STRING, "this is a string",
 						     G_TYPE_NONE);
 		g_message ("Return value: %f", g_value_get_double (retval));
+		g_assert_cmpfloat (g_value_get_double (retval), ==, 2 * msg_arg);
 		if (retval) {
 			g_value_unset (retval);
 			g_free (retval);
@@ -134,10 +135,11 @@ main (int argc, char *argv [])
 			   CLOSURE_MESSAGE, 10, 3.141592654);
 		retval = bonobo_app_client_msg_send (client, CLOSURE_MESSAGE,
 						     NULL,
-						     G_TYPE_LONG, 10,
+						     G_TYPE_LONG, 10L,
 						     G_TYPE_DOUBLE, 3.141592654,
 						     G_TYPE_NONE);
 		g_message ("Return value: %f", g_value_get_double (retval));
+		g_assert_cmpfloat (g_value_get_double (retval), ==, 10 * 3.141592654);
 		if (retval) {
 			g_value_unset (retval);
 			g_free (retval);
@@ -146,6 +148,7 @@ main (int argc, char *argv [])
 		g_message ("Sending new-instance, with argc/argv");
 		i = bonobo_app_client_new_instance (client, argc, argv, NULL);
 		g_message ("new-instance returned %i", i);
+		g_assert_cmpint (i, ==, argc);
 
 		g_message ("Asking the server to quit");
 		retval = bonobo_app_client_msg_send (client, "quit", NULL, G_TYPE_NONE);

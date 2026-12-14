@@ -230,7 +230,7 @@ bonobo_pbclient_get_keys (Bonobo_PropertyBag  bag,
 	Bonobo_KeyList *key_list;
 	CORBA_Environment ev, *my_ev;
 	GList *l = NULL;
-	int i;
+	guint i;
 
 	if (!opt_ev) {
 		CORBA_exception_init (&ev);
@@ -256,6 +256,7 @@ bonobo_pbclient_get_keys (Bonobo_PropertyBag  bag,
 	
 	for (i = 0; i < key_list->_length; i++)
 		l = g_list_prepend (l, g_strdup (key_list->_buffer [i]));
+	CORBA_free (key_list);
 
 	if (!opt_ev)			
 		CORBA_exception_free (&ev);
@@ -266,17 +267,7 @@ bonobo_pbclient_get_keys (Bonobo_PropertyBag  bag,
 void
 bonobo_pbclient_free_keys (GList *key_list)
 {
-	GList *l;
-
-	if (!(l = key_list))
-		return;
-
-	while (l) {
-		g_free (l->data);
-		l = l->next;
-	}
-
-	g_list_free (l);
+	g_list_free_full (key_list, g_free);
 }
 
 

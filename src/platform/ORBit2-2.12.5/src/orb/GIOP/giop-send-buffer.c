@@ -428,8 +428,8 @@ giop_send_buffer_write (GIOPSendBuffer *buf,
 	int retval;
 	static LinkWriteOpts *non_block = NULL;
 
-	if (!non_block)
-		non_block = link_write_options_new (FALSE);
+	if (g_once_init_enter_pointer (&non_block))
+		g_once_init_leave_pointer (&non_block, link_write_options_new (FALSE));
 
 	/* FIXME: if a FRAGMENT, assert the 8 byte tail align,
 	   &&|| giop_send_buffer_align (buf, 8); */

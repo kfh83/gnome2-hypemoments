@@ -65,7 +65,7 @@ typedef struct {
         
 } ParseInfo;
 
-#define IS_ELEMENT(x) (!strcmp (name, x))
+#define IS_ELEMENT(x) (!strcmp ((const char*) name, x))
 
 static ParseInfo *
 parse_info_new (void)
@@ -132,8 +132,8 @@ parse_oaf_server_attrs (ParseInfo      *info,
                 return;
 
         do {
-                att = attrs[i++];
-                val = attrs[i++];
+                att = (char*) attrs[i++];
+                val = (char*) attrs[i++];
 
                 if (att && val) {
                         if (!iid && !strcmp (att, "iid"))
@@ -269,8 +269,8 @@ parse_oaf_attribute (ParseInfo     *info,
                 return;
 
         do {
-                att = attrs[i++];
-                val = attrs[i++];
+                att = (char*) attrs[i++];
+                val = (char*) attrs[i++];
                 
                 if (att && val) {
                         if (!strcmp (att, "type"))
@@ -335,8 +335,8 @@ parse_stringv_item (ParseInfo     *info,
                 return;
 
         do {
-                att = attrs[i++];
-                val = attrs[i++];
+                att = (char*) attrs[i++];
+                val = (char*) attrs[i++];
                 
                 if (att && val) {
                         if (!value && !strcmp (att, "value")) {
@@ -538,30 +538,12 @@ od_FatalError (ParseInfo *ps, const char *msg, ...)
 }
 
 static xmlSAXHandler od_SAXParser = {
-	NULL, /* internalSubset */
-	NULL, /* isStandalone */
-	NULL, /* hasInternalSubset */
-	NULL, /* hasExternalSubset */
-	NULL, /* resolveEntity */
-        (getEntitySAXFunc) od_GetEntity, /* getEntity */
-	NULL, /* entityDecl */
-	NULL, /* notationDecl */
-	NULL, /* attributeDecl */
-	NULL, /* elementDecl */
-	NULL, /* unparsedEntityDecl */
-	NULL, /* setDocumentLocator */
-	NULL, /* startDocument */
-	(endDocumentSAXFunc) NULL, /* endDocument */
-	(startElementSAXFunc) od_StartElement, /* startElement */
-	(endElementSAXFunc) od_EndElement, /* endElement */
-	NULL, /* reference */
-	NULL, /* characters */
-	NULL, /* ignorableWhitespace */
-	NULL, /* processingInstruction */
-	NULL, /* comment */
-	(warningSAXFunc) od_Warning, /* warning */
-	(errorSAXFunc) od_Error, /* error */
-	(fatalErrorSAXFunc) od_FatalError, /* fatalError */
+	.getEntity = (getEntitySAXFunc) od_GetEntity,
+	.startElement = (startElementSAXFunc) od_StartElement,
+	.endElement = (endElementSAXFunc) od_EndElement,
+	.warning = (warningSAXFunc) od_Warning,
+	.error = (errorSAXFunc) od_Error,
+	.fatalError = (fatalErrorSAXFunc) od_FatalError
 };
 
 static void
@@ -718,7 +700,7 @@ bonobo_server_info_load (char                  **directories,
                                      &servers->_buffer[j]);
 	}
           /* append information of runtime-defined servers  */
-	for (j = 0; j < runtime_servers->len; j++) {
+	for (j = 0; j < (int) runtime_servers->len; j++) {
                 servers->_buffer[length + j] = *(Bonobo_ServerInfo *)
                         g_ptr_array_index (runtime_servers, j);
 		g_hash_table_insert (*iid_to_server_info_map,
@@ -726,6 +708,5 @@ bonobo_server_info_load (char                  **directories,
                                      &servers->_buffer[length + j]);
 	}
 
-        g_slist_foreach (entries, (GFunc) g_free, NULL);
-        g_slist_free (entries);
+                g_slist_free_full (entries, g_free);
 }

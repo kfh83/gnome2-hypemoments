@@ -117,8 +117,8 @@ gpointer                 bonobo_object_trace_refs             (gpointer         
 							       gboolean                ref);
 
 #ifdef BONOBO_OBJECT_DEBUG
-#	define           bonobo_object_ref(o)   bonobo_object_trace_refs ((o),G_GNUC_PRETTY_FUNCTION,__LINE__,TRUE);
-#	define           bonobo_object_unref(o) bonobo_object_trace_refs ((o),G_GNUC_PRETTY_FUNCTION,__LINE__,FALSE);
+#	define           bonobo_object_ref(o)   bonobo_object_trace_refs ((o),G_STRFUNC,__LINE__,TRUE);
+#	define           bonobo_object_unref(o) bonobo_object_trace_refs ((o),G_STRFUNC,__LINE__,FALSE);
 #endif	/* BONOBO_OBJECT_DEBUG */
 void                     bonobo_object_dump_interfaces        (BonoboObject *object);
 
@@ -206,11 +206,12 @@ prefix##_get_type (void)                                                      \
 			sizeof (class_name##Class),                           \
 			(GBaseInitFunc) NULL,                                 \
 			(GBaseFinalizeFunc) NULL,                             \
-			(GClassInitFunc) prefix##_class_init,                 \
+			(GClassInitFunc) G_CALLBACK (prefix##_class_init),    \
 			NULL, NULL,                                           \
 			sizeof (class_name),                                  \
 			0,                                                    \
-			(GInstanceInitFunc) prefix##_init                     \
+			(GInstanceInitFunc) G_CALLBACK (prefix##_init),       \
+			NULL                                                  \
 		};                                                            \
 		ptype = (parent);                                             \
 		type = bonobo_type_unique (ptype,                             \
@@ -233,11 +234,12 @@ prefix##_get_type (void)                                                      \
 			sizeof (class_name##Class),                           \
 			(GBaseInitFunc) NULL,                                 \
 			(GBaseFinalizeFunc) NULL,                             \
-			(GClassInitFunc) prefix##_class_init,                 \
+			(GClassInitFunc) G_CALLBACK (prefix##_class_init),    \
 			NULL, NULL,                                           \
 			sizeof (class_name),                                  \
 			0,                                                    \
-			(GInstanceInitFunc) prefix##_init                     \
+			(GInstanceInitFunc) G_CALLBACK (prefix##_init),       \
+			NULL                                                  \
 		};                                                            \
 		ptype = (parent);                                             \
 		type = bonobo_type_unique (ptype, NULL, NULL, 0,              \

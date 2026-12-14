@@ -77,8 +77,8 @@ make_factory (PortableServer_POA poa, const char *iid, gpointer impl_ptr,     \
 {                                                                             \
 	return bonobo_shlib_factory_std (oafiid, poa, impl_ptr, fn, data, ev);\
 }                                                                             \
-static BonoboActivationPluginObject plugin_list[] = {{oafiid, make_factory}, { NULL } };   \
-const  BonoboActivationPlugin Bonobo_Plugin_info = { plugin_list, descr };
+static BonoboActivationPluginObject plugin_list[] = { { .iid = oafiid, .activate = make_factory }, { .iid = NULL } };   \
+const  BonoboActivationPlugin Bonobo_Plugin_info = { .plugin_object_list = plugin_list, .description = descr };
 
 G_END_DECLS
 

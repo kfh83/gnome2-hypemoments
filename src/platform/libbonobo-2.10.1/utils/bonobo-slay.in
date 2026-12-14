@@ -1,4 +1,4 @@
-#!@PERL_PATH@
+#!/usr/bin/env perl
 # 
 # bonobo-slay
 # 
@@ -58,12 +58,11 @@ if ($usage_error == 1 || $opt_h) {
 $username = $ENV{USER} || $ENV{LOGNAME} || `logname`;
 chomp($username);
 
-@IF_POSIX_PS@ $ps_cmd = "@PS_PATH@ -U $username -opid,args";
-@IF_BSD_PS@   $ps_cmd = "@PS_PATH@ -U $username -xww -opid,command";
+$ps_cmd = "ps -U $username -opid,args";
 
 # get Bonobo files
 #
-@bonobo_dirs = ( "@prefix@/lib/bonobo/servers" );
+@bonobo_dirs = ( "@serverdir@" );
 foreach $dir (split(':', $ENV{'BONOBO_ACTIVATION_INFO_PATH'})) {
 	if (-d $dir) {
 		push @bonobo_dirs, $dir;

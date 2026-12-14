@@ -35,12 +35,17 @@ test_server_info_load (void)
 	fprintf (stderr, "Testing server info load ...");
 
 	g_timer_start (timer);
-	for (i = 0; i < 10; i++)
+	for (i = 0; i < 10; i++) {
 		bonobo_server_info_load (dirs, &servers, runtime_servers, &hash,
 					 bonobo_activation_hostname_get ());
+		CORBA_free (servers._buffer);
+	}
 
 	fprintf (stderr, " %g(ms)\n",
 		 g_timer_elapsed (timer, NULL) * 1000.0 / 10);
+
+	g_hash_table_destroy (hash);
+	g_ptr_array_free (runtime_servers, TRUE);
 }
 
 int

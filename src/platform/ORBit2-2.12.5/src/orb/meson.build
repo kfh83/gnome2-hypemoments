@@ -75,6 +75,7 @@ liborbit = library('ORBit-2', orb_sources, orbit_headers,
 	dependencies: [glib_dep, popt_dep, m_dep, socket_deps],
 	version: '0.0.0',
 	install: true,
+	install_rpath: install_rpath,
 )
 
 # Uses the ORB from within this package, where the linc headers are available.

@@ -17,6 +17,8 @@ bindir = prefix / get_option('bindir')
 datadir = prefix / get_option('datadir')
 includedir = prefix / get_option('includedir')
 libdir = prefix / get_option('libdir')
+# Installed files in a private prefix name the folder of their libraries, which the dynamic linker doesn't search.
+install_rpath = prefix in ['/usr', '/usr/local'] ? '' : libdir
 libexecdir = prefix / get_option('libexecdir')
 localedir = prefix / get_option('localedir')
 gconf_etcdir = prefix / get_option('sysconfdir') / 'gconf'

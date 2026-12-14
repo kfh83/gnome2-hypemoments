@@ -53,7 +53,7 @@ activation_server_CORBA_Context_get_value (CORBA_Context         ctx,
 	if (local_ev._major == CORBA_NO_EXCEPTION) {
 		if (nvout->list->len > 0) {
 			CORBA_NamedValue *nv;
-                        int i;
+                        guint i;
 
                         nv = NULL;
 

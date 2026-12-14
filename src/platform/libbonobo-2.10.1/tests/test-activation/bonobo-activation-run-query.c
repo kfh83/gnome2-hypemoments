@@ -12,7 +12,7 @@ main (int argc, char *argv[])
 	CORBA_Environment ev;
 	char *query;
 	char **sort_criteria;
-	int i;
+	guint i;
 
 	CORBA_exception_init (&ev);
 	bonobo_activation_init (argc, argv);
@@ -22,12 +22,12 @@ main (int argc, char *argv[])
 	if (argc > 1) {
 		query = argv[1];
 		if (argc > 2) {
-			int i;
-			int num_conditions;
+			guint i;
+			guint num_conditions;
 
 			num_conditions = argc - 2;
 
-			printf ("Number of sort criteria: %d\n",
+			printf ("Number of sort criteria: %u\n",
 				num_conditions);
 
 			sort_criteria =

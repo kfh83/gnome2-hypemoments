@@ -219,7 +219,6 @@ bonobo_activation_server_by_forking (
 	gpointer                             user_data,
 	CORBA_Environment                   *ev)
 {
-        int i;
 	gint iopipes[2];
 	CORBA_Object retval = CORBA_OBJECT_NIL;
         static GSList *running_activations = NULL;
@@ -272,7 +271,7 @@ bonobo_activation_server_by_forking (
 
         source = g_io_create_watch
                 (ai.ioc, G_IO_IN | G_IO_PRI | G_IO_HUP | G_IO_NVAL | G_IO_ERR);
-        g_source_set_callback (source, (GSourceFunc) handle_exepipe, &ai, NULL);
+        g_source_set_callback (source, G_SOURCE_FUNC (handle_exepipe), &ai, NULL);
         g_source_set_can_recurse (source, TRUE);
 
         if (use_new_loop)
@@ -283,7 +282,7 @@ bonobo_activation_server_by_forking (
 
         /* Set up environment for child */
         if (environment && environment->_length > 0) {
-                int i, n;
+                guint i, n;
                 char **ep;
 
                 n = environment->_length;
@@ -308,7 +307,7 @@ bonobo_activation_server_by_forking (
                         char *equal = strchr (*ep, '=');
                         if (equal) {
                                 for (i = 0; i < environment->_length; i++)
-                                        if (equal - *ep == strlen (environment->_buffer [i].name) &&
+                                        if ((gsize) (equal - *ep) == strlen (environment->_buffer [i].name) &&
                                             memcmp (*ep, environment->_buffer [i].name,
                                                     equal - *ep) == 0)
                                                 break;

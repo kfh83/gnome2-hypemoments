@@ -265,7 +265,7 @@ impl_Bonobo_PropertyBag_setValues (PortableServer_Servant    servant,
 {
 	BonoboPropertyBag *pb = BAG_FROM_SERVANT (servant);
 	BonoboProperty          *prop;
-	int i;
+	guint i;
 
 	for (i = 0; i < set->_length; i++) {
 		prop = g_hash_table_lookup (pb->priv->prop_hash, 
@@ -423,7 +423,7 @@ bonobo_marshal_ANY__TYPECODE_UINT_EXCEPTION (GClosure     *closure,
 		  g_value_peek_pointer (param_values + 3),
 		  data2);
 
-	g_value_set_boxed_take_ownership (return_value, any);
+	g_value_take_boxed (return_value, any);
 }
 
 
@@ -760,7 +760,7 @@ bonobo_property_bag_map_params (BonoboPropertyBag *pb,
 				const GParamSpec **pspecs,
 				guint              n_params)
 {
-	int          i;
+	guint        i;
 
 	g_return_if_fail (G_IS_OBJECT (on_instance));
 	g_return_if_fail (BONOBO_IS_PROPERTY_BAG (pb));

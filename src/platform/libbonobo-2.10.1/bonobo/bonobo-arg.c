@@ -232,7 +232,7 @@ bonobo_arg_from_gvalue (BonoboArg *a, const GValue *value)
 		g_warning ("Strange GValue type %s", g_type_name (id));
 		break;
 		
-		MAKE_FROM_GVALUE (CHAR,    char,    TC_CORBA_char,     char_data, CORBA_char,           CORBA_tk_char);
+		MAKE_FROM_GVALUE (CHAR,    schar,   TC_CORBA_char,     char_data, CORBA_char,           CORBA_tk_char);
 		MAKE_FROM_GVALUE (UCHAR,   uchar,   TC_CORBA_char,    uchar_data, CORBA_char,           CORBA_tk_char);
 		MAKE_FROM_GVALUE (BOOLEAN, boolean, TC_CORBA_boolean,  bool_data, CORBA_boolean,        CORBA_tk_boolean);
 		MAKE_FROM_GVALUE (INT,     int,     TC_CORBA_short,     int_data, CORBA_short,          CORBA_tk_short);
@@ -297,7 +297,7 @@ bonobo_arg_to_gvalue (GValue *value, const BonoboArg *arg)
 		g_warning ("Strange corba arg type %d", id);
 		break;
 		
-		MAKE_TO_GVALUE (CHAR,    char,    TC_CORBA_char,     char_data, CORBA_char,           CORBA_tk_char);
+		MAKE_TO_GVALUE (CHAR,    schar,   TC_CORBA_char,     char_data, CORBA_char,           CORBA_tk_char);
 /*		MAKE_TO_GVALUE (UCHAR,   uchar,   TC_CORBA_char,    uchar_data, CORBA_char,           CORBA_tk_char);*/
 		MAKE_TO_GVALUE (BOOLEAN, boolean, TC_CORBA_boolean,  bool_data, CORBA_boolean,        CORBA_tk_boolean);
 		MAKE_TO_GVALUE (INT,     int,     TC_CORBA_short,     int_data, CORBA_short,          CORBA_tk_short);
@@ -425,7 +425,7 @@ bonobo_arg_to_gvalue_alloc (BonoboArg const *arg, GValue *value)
 	}
 
 	TO_GVALUE_CASE (STRING,  STRING,  string,  TC_CORBA_string);
-	TO_GVALUE_CASE (CHAR,    CHAR,    char,    TC_CORBA_char);
+	TO_GVALUE_CASE (CHAR,    CHAR,    schar,   TC_CORBA_char);
 	TO_GVALUE_CASE (BOOLEAN, BOOLEAN, boolean, TC_CORBA_boolean);
 	TO_GVALUE_CASE (LONG,    LONG,    long,    TC_CORBA_long);
 	TO_GVALUE_CASE (ULONG,   ULONG,   ulong,   TC_CORBA_unsigned_long);
@@ -472,7 +472,7 @@ case G_TYPE_##gtype:									\
 	
 	switch (G_VALUE_TYPE (value))
 	{
-		FROM_GVALUE_CASE (CHAR,    char,    TC_CORBA_char,          CORBA_char);
+		FROM_GVALUE_CASE (CHAR,    schar,   TC_CORBA_char,          CORBA_char);
 		FROM_GVALUE_CASE (UCHAR,   uchar,   TC_CORBA_char,          CORBA_char);
 		FROM_GVALUE_CASE (BOOLEAN, boolean, TC_CORBA_boolean,       CORBA_boolean);
 		FROM_GVALUE_CASE (INT,     int,     TC_CORBA_long,          CORBA_long);

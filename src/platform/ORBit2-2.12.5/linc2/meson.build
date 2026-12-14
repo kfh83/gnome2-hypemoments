@@ -22,6 +22,7 @@ executable('linc-cleanup-sockets', 'src/cleanup.c',
 	include_directories: [root_inc, orbit_inc],
 	dependencies: glib_dep,
 	install: true,
+	install_rpath: install_rpath,
 )
 
 test_linc = executable('test-linc', 'test/test-linc.c',

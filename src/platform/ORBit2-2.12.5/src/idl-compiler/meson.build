@@ -19,6 +19,7 @@ orbit_idl = executable('orbit-idl-2',
 	include_directories: [root_inc, orbit_inc],
 	dependencies: [glib_dep, libidl_dep, popt_dep, m_dep],
 	install: true,
+	install_rpath: install_rpath,
 )
 meson.override_find_program('orbit-idl-2', orbit_idl)
 

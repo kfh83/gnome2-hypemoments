@@ -10,7 +10,7 @@
  */
 #include <config.h>
 #include <glib-object.h>
-#include <gobject/gmarshal.h>
+#include <glib-object.h>
 #include <bonobo/bonobo-exception.h>
 #include <bonobo/bonobo-persist-stream.h>
 

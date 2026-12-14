@@ -21,6 +21,7 @@ everything_module = shared_module('Everything_module', everything_idl[0], everyt
 	name_prefix: '',
 	dependencies: orbit_dep,
 	install: true,
+	install_rpath: install_rpath,
 	install_dir: typelib_dir,
 )
 

@@ -794,7 +794,7 @@ bonobo_activation_set_activation_env_value (const char *name,
 					    const char *value)
 {
 	Bonobo_ActivationEnvValue *old_buffer;
-	int                        i;
+	guint                      i;
 
 	g_return_if_fail (name != NULL);
 
@@ -802,11 +802,8 @@ bonobo_activation_set_activation_env_value (const char *name,
 		if (!strcmp (activation_environment._buffer [i].name, name)) {
 			Bonobo_ActivationEnvValue_set (
 				&activation_environment._buffer [i], name, value);
-			break;
+			return;
 		}
-
-	if (i > 0 && i != activation_environment._length)
-		return; /* We've overwritten a value */
 
 	old_buffer = activation_environment._buffer;
 

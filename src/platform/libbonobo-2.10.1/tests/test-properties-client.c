@@ -48,6 +48,7 @@ static char *
 simple_print_value (char *name, CORBA_TypeCode tc)
 {
 	static char s[1024];
+	char *string;
 
 	switch (tc->kind) {
 	case CORBA_tk_boolean:
@@ -68,8 +69,9 @@ simple_print_value (char *name, CORBA_TypeCode tc)
 		    bonobo_pbclient_get_double (pb, name, NULL));
 		break;
 	case CORBA_tk_string:
-		g_snprintf (s, sizeof (s), "%s",
-		    bonobo_pbclient_get_string (pb, name, NULL));
+		string = bonobo_pbclient_get_string (pb, name, NULL);
+		g_strlcpy (s, string, sizeof (s));
+		g_free (string);
 		break;
 	default:
 		g_snprintf (s, sizeof (s), "Unknown");
@@ -84,6 +86,7 @@ static char *
 simple_print_default_value (char *name, CORBA_TypeCode tc)
 {
 	static char s[1024];
+	char *string;
 
 	switch (tc->kind) {
 	case CORBA_tk_boolean:
@@ -104,8 +107,9 @@ simple_print_default_value (char *name, CORBA_TypeCode tc)
 		    bonobo_pbclient_get_default_double (pb, name, NULL));
 		break;
 	case CORBA_tk_string:
-		g_snprintf (s, sizeof (s), "%s",
-		    bonobo_pbclient_get_default_string (pb, name, NULL));
+		string = bonobo_pbclient_get_default_string (pb, name, NULL);
+		g_strlcpy (s, string, sizeof (s));
+		g_free (string);
 		break;
 	default:
 		g_snprintf (s, sizeof (s), "Unknown");
@@ -155,8 +159,8 @@ print_props (void)
 }
 
 
-static guint
-create_bag_client (void)
+static gboolean
+create_bag_client (gpointer user_data)
 {
 	print_props ();
 
@@ -224,7 +228,7 @@ main (int argc, char **argv)
 		return 1;
 	}
 
-	g_idle_add ((GSourceFunc) create_bag_client, NULL);
+	g_idle_add (create_bag_client, NULL);
 
 	bonobo_main ();
 

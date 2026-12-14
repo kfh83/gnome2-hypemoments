@@ -15,7 +15,7 @@
  */
 #include <config.h>
 #include <glib-object.h>
-#include <gobject/gmarshal.h>
+#include <glib-object.h>
 #include <bonobo/Bonobo.h>
 #include <bonobo/bonobo-main.h>
 #include <bonobo/bonobo-exception.h>

@@ -20,7 +20,7 @@
 struct _BonoboMonikerPrivate {
 	Bonobo_Moniker parent;
 
-	int            prefix_len;
+	guint          prefix_len;
 	char          *prefix;
 
 	char          *name;
@@ -121,7 +121,7 @@ bonobo_moniker_get_parent (BonoboMoniker     *moniker,
 	} else
 		my_ev = opt_ev;
 
-	rval = bonobo_object_dup_ref (moniker->priv->parent, opt_ev);
+	rval = bonobo_object_dup_ref (moniker->priv->parent, my_ev);
 
 	if (!opt_ev)
 		CORBA_exception_free (&ev);

@@ -20,10 +20,14 @@
  *
  */
 
+#include <glib.h>
+
+const GList *bonobo_activation_i18n_get_language_list (const gchar *ignored);
+
 #ifdef ENABLE_NLS
 #    include <libintl.h>
 #    undef _
-#    define _(String) dgettext (PACKAGE, String)
+#    define _(String) dgettext (GETTEXT_PACKAGE, String)
 #    ifdef gettext_noop
 #        define N_(String) gettext_noop (String)
 #    else

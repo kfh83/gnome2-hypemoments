@@ -57,7 +57,7 @@ bonobo_storage_copy_to (Bonobo_Storage src, Bonobo_Storage dest,
 	Bonobo_Storage new_src, new_dest;
 	Bonobo_Stream src_stream, dest_stream;
 	Bonobo_Storage_DirectoryList *list;
-	gint i;
+	guint i;
 
 	if ((src == CORBA_OBJECT_NIL) || (dest == CORBA_OBJECT_NIL) || !ev) {
 		CORBA_exception_set (ev, CORBA_USER_EXCEPTION, 

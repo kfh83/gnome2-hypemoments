@@ -15,11 +15,7 @@ Empty empty_client = CORBA_OBJECT_NIL;
 static void do_Nothing (PortableServer_Servant servant,
 			CORBA_Environment * ev);
 
-PortableServer_ServantBase__epv base_epv = {
-	NULL,
-	NULL,
-	NULL
-};
+PortableServer_ServantBase__epv base_epv = { 0 };
 POA_Empty__epv empty_epv = { NULL, do_Nothing };
 POA_Empty__vepv poa_empty_vepv = { &base_epv, &empty_epv };
 POA_Empty poa_empty_servant = { NULL, &poa_empty_vepv };
@@ -57,6 +53,7 @@ main (int argc, char *argv[])
 	poa = (PortableServer_POA)
 		CORBA_ORB_resolve_initial_references (orb, "RootPOA", &ev);
 	objid = PortableServer_POA_activate_object (poa, &poa_empty_servant, &ev);
+	CORBA_free (objid);
 
 	empty_client = PortableServer_POA_servant_to_reference (poa,
 								&poa_empty_servant,
@@ -91,13 +88,6 @@ main (int argc, char *argv[])
 		(PortableServer_POA__get_the_POAManager (poa, &ev), &ev);
 	while (1)
 		g_main_context_iteration (NULL, TRUE);
-
-	bonobo_activation_active_server_unregister ("OAFIID:Empty:19991025", empty_client);
-	bonobo_activation_active_server_unregister ("OAFIID:Empty2:19991025", empty_client);
-
-	PortableServer_POA_deactivate_object (poa, objid, &ev);
-
-	return 0;
 }
 
 static void

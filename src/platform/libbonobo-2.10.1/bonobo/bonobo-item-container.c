@@ -109,6 +109,8 @@ impl_Bonobo_ItemContainer_enumObjects (PortableServer_Servant servant,
 		return NULL;
 	}
 	
+	CORBA_sequence_set_release (list, CORBA_TRUE);
+
 	/* Assemble the list of objects */
 	for (i = 0, l = objects; l; l = l->next)
 		list->_buffer [i++] = l->data;

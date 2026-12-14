@@ -93,7 +93,7 @@ static struct poptOption options[] = {
 #endif
 
 	POPT_AUTOHELP
-        {NULL}
+        POPT_TABLEEND
 };
 
 GMainLoop *main_loop = NULL;
@@ -363,7 +363,6 @@ main (int argc, char *argv[])
 #ifdef HAVE_SYSLOG_H
 	gchar                        *syslog_ident;
 #endif
-	const gchar                  *debug_output_env;
 
 #ifdef G_OS_WIN32
         whereami ();
@@ -378,8 +377,8 @@ main (int argc, char *argv[])
 #endif
 	/* internationalization. */
 	setlocale (LC_ALL, "");
-        bindtextdomain (PACKAGE, SERVER_LOCALEDIR);
-        textdomain (PACKAGE);
+        bindtextdomain (GETTEXT_PACKAGE, SERVER_LOCALEDIR);
+        textdomain (GETTEXT_PACKAGE);
 
 #ifdef SIGPIPE
         /* Ignore sig-pipe - as normal */
@@ -418,7 +417,7 @@ main (int argc, char *argv[])
                            NULL);
 
 #ifdef BONOBO_ACTIVATION_DEBUG
-	debug_output_env = g_getenv ("BONOBO_ACTIVATION_DEBUG_OUTPUT");
+	const gchar *debug_output_env = g_getenv ("BONOBO_ACTIVATION_DEBUG_OUTPUT");
 	if (debug_output_env && debug_output_env[0] != '\0')
 		output_debug = TRUE;
         if (server_reg)
@@ -531,7 +530,7 @@ debug_queries (void)
 	if (ac_evaluate) {
 		QueryExpr *exp;
 		const char *err;
-		QueryContext tmpctx = { NULL, 0, CORBA_OBJECT_NIL };
+		QueryContext tmpctx = { 0 };
 
 		err = qexp_parse (ac_evaluate, &exp);
 		if (err) {

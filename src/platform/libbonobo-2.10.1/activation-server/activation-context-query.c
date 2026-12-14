@@ -52,9 +52,7 @@ qexp_free (QueryExpr * qexp)
 	switch (qexp->type) {
 	case EXPR_FUNCTION:
                 g_free (qexp->u.function_value.func_name);
-		g_slist_foreach (qexp->u.function_value.arguments,
-				 (GFunc) qexp_free, NULL);
-		g_slist_free (qexp->u.function_value.arguments);
+		g_slist_free_full (qexp->u.function_value.arguments, (GDestroyNotify) qexp_free);
 		break;
 	case EXPR_VARIABLE:
 		g_free (qexp->u.var_value);
@@ -484,14 +482,14 @@ static QueryExprConst qexp_func_min (Bonobo_ServerInfo * si, QueryExpr * e,
 				     QueryContext * qctx);
 
 static const QueryExprFuncInfo qexp_func_impls[] = {
-	{"has_one", qexp_func_has_one, 2},
-	{"has_all", qexp_func_has_all, 2},
-	{"has", qexp_func_has, 2},
-	{"prefer_by_list_order", qexp_func_prefer_by_list_order, 2},
-	{"defined", qexp_func_defined, 1},
-	{"max", qexp_func_max, 1},
-	{"min", qexp_func_min, 1},
-	{NULL}
+	{"has_one", qexp_func_has_one, 2, 0},
+	{"has_all", qexp_func_has_all, 2, 0},
+	{"has", qexp_func_has, 2, 0},
+	{"prefer_by_list_order", qexp_func_prefer_by_list_order, 2, 0},
+	{"defined", qexp_func_defined, 1, 0},
+	{"max", qexp_func_max, 1, 0},
+	{"min", qexp_func_min, 1, 0},
+	{ 0 }
 };
 
 static QueryExprConst
@@ -854,7 +852,7 @@ qexp_evaluate_id (Bonobo_ServerInfo * si, QueryExpr * e, QueryContext * qctx)
 		else if (!g_ascii_strcasecmp (e->u.id_value, "hostname"))
 			retval.u.v_string = si->hostname;
 		else {
-			int i;
+			guint i;
 			for (i = 0; i < si->props._length; i++) {
 				if (!strcmp
 				    (e->u.id_value,
@@ -891,7 +889,7 @@ qexp_evaluate_id (Bonobo_ServerInfo * si, QueryExpr * e, QueryContext * qctx)
 						 * CORBA_sequence_string all over 
                                                  */
 
-						int i;
+						guint i;
 						retval.type = CONST_STRINGV;
 
 						retval.needs_free = TRUE; 
@@ -1198,6 +1196,6 @@ qexp_sort (Bonobo_ServerInfo ** servers, int nservers, QueryExpr ** sexps,
 	sort_data.nexps = nexps;
 	sort_data.qctx = qctx;
 
-	g_qsort_with_data (servers, nservers, sizeof (Bonobo_ServerInfo *),
-	                   qexp_sort_compare, &sort_data);
+	g_sort_array (servers, nservers, sizeof (Bonobo_ServerInfo *),
+	              qexp_sort_compare, &sort_data);
 }

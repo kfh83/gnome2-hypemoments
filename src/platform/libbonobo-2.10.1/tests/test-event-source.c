@@ -74,6 +74,7 @@ run_tests (void)
 	CHECK_RESULT (&ev, 8, 2);
 
 	bonobo_object_unref (BONOBO_OBJECT (es));
+	bonobo_arg_release (value);
 
 	bonobo_main_quit ();
 }

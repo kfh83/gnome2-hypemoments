@@ -82,7 +82,7 @@ bonobo_stream_cache_flush (BonoboStreamCache *stream,
 
 			bonobo_stream_client_write (stream->priv->cs,
 			        stream->priv->cache [i].buf,
-						    SC_PAGE_SIZE, ev);
+						    MIN (SC_PAGE_SIZE, stream->priv->size - pos), ev);
 			if (!BONOBO_EX (ev))
 				stream->priv->cache [i].dirty = FALSE;
 		}
@@ -119,8 +119,9 @@ bonobo_stream_cache_load (BonoboStreamCache *stream,
 	if ((pos + iobuf->_length) > stream->priv->size)
 		stream->priv->size = pos + iobuf->_length;
 
-	memcpy (stream->priv->cache [index].buf, iobuf->_buffer, 
-		iobuf->_length);
+	if (iobuf->_length > 0)
+		memcpy (stream->priv->cache [index].buf, iobuf->_buffer, 
+			iobuf->_length);
 	
 	stream->priv->cache [index].valid = TRUE;
 	stream->priv->cache [index].dirty = FALSE;
@@ -214,8 +215,9 @@ cache_write (PortableServer_Servant     servant,
 {
 	BonoboStreamCache *stream = BONOBO_STREAM_CACHE (
 		bonobo_object (servant));
-	long tag, bytes_written = 0;
-	int index, offset, bc;
+	long tag;
+	CORBA_unsigned_long bytes_written = 0, bc;
+	int index, offset;
 	
 	while (bytes_written < buffer->_length) {
 		index = SC_CACHE_INDEX (stream->priv->pos);
@@ -225,12 +227,13 @@ cache_write (PortableServer_Servant     servant,
 		if (stream->priv->cache [index].valid &&
 		    stream->priv->cache [index].tag == tag) {
 			bc = SC_PAGE_SIZE - offset;
-			if (bc > buffer->_length) 
-				bc = buffer->_length;
+			if (bc > buffer->_length - bytes_written)
+				bc = buffer->_length - bytes_written;
 			memcpy (stream->priv->cache [index].buf + offset,
 				buffer->_buffer + bytes_written, bc);
 			bytes_written += bc;
 			stream->priv->pos += bc;
+			stream->priv->size = MAX (stream->priv->size, stream->priv->pos);
 			stream->priv->cache [index].dirty = TRUE;
 		} else {
 			bonobo_stream_cache_load (stream, tag, ev);
@@ -260,7 +263,7 @@ cache_read (PortableServer_Servant servant,
 	data = CORBA_sequence_CORBA_octet_allocbuf (count);
 	(*buffer)->_buffer = data;
 	(*buffer)->_length = bonobo_stream_cache_read (stream_cache, count, 
-						       data, ev);
+						       (char *) data, ev);
 }
 
 static CORBA_long
@@ -272,8 +275,21 @@ cache_seek (PortableServer_Servant servant,
 	BonoboStreamCache *stream_cache = BONOBO_STREAM_CACHE (
 		bonobo_object (servant));
 	
-	stream_cache->priv->pos = Bonobo_Stream_seek (stream_cache->priv->cs, 
-						      offset, whence, ev);
+	CORBA_long pos;
+
+	/* The stream below has its own position, and doesn't have the unsaved data yet. */
+	if (whence == Bonobo_Stream_SeekCur) {
+		offset += stream_cache->priv->pos;
+		whence = Bonobo_Stream_SeekSet;
+	} else if (whence == Bonobo_Stream_SeekEnd) {
+		bonobo_stream_cache_flush (stream_cache, -1, ev);
+		if (BONOBO_EX (ev))
+			return stream_cache->priv->pos;
+	}
+
+	pos = Bonobo_Stream_seek (stream_cache->priv->cs, offset, whence, ev);
+	if (!BONOBO_EX (ev))
+		stream_cache->priv->pos = pos;
 
 	return stream_cache->priv->pos;
 }
@@ -286,9 +302,16 @@ cache_truncate (PortableServer_Servant servant,
 	BonoboStreamCache *stream_cache = BONOBO_STREAM_CACHE (
 		bonobo_object (servant));
 	
+	/* Save the data before the new end, which shares its page with data that goes away. */
+	bonobo_stream_cache_flush (stream_cache, -1, ev);
+	if (BONOBO_EX (ev))
+		return;
+
 	bonobo_stream_cache_invalidate (stream_cache, new_size);
 	
 	stream_cache->priv->size = new_size;
+
+	stream_cache->priv->pos = MIN (stream_cache->priv->pos, new_size);
 
 	Bonobo_Stream_truncate (stream_cache->priv->cs, new_size, ev);
 }
@@ -351,12 +374,13 @@ bonobo_stream_cache_get_type (void)
 			sizeof (BonoboStreamCacheClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) bonobo_stream_cache_class_init,
+			(GClassInitFunc) G_CALLBACK (bonobo_stream_cache_class_init),
 			(GClassFinalizeFunc) NULL,
 			NULL, /* class_data */
 			sizeof (BonoboStreamCache),
 			0,
-			(GInstanceInitFunc) bonobo_stream_cache_init
+			(GInstanceInitFunc) G_CALLBACK (bonobo_stream_cache_init),
+			NULL
 		};
 		
 		type = bonobo_type_unique (
