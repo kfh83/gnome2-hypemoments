@@ -495,7 +495,8 @@ _gnome_vfs_configuration_init (void)
 
 	configuration = g_new0 (Configuration, 1);
 
-	add_directory_internal (GNOME_VFS_MODULE_CFGDIR);
+	/* The last folder added is read first, and a setting read later replaces an earlier one.
+	 * So the environment comes before the user's own folder, and that comes before the installed one. */
 	environment_path = getenv ("GNOME_VFS_MODULE_CONFIG_PATH");
 	if (environment_path != NULL) {
 		install_path_list (environment_path);
@@ -510,6 +511,7 @@ _gnome_vfs_configuration_init (void)
 		add_directory_internal (home_config);
 		g_free (home_config);
 	}
+	add_directory_internal (GNOME_VFS_MODULE_CFGDIR);
 
 	configuration_load ();
 

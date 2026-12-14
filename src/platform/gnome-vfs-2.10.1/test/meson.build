@@ -46,6 +46,15 @@ foreach name : [
 	)}
 endforeach
 
+# The installed folder is fixed when the library is built, so the test compiles the code in with a folder of its own.
+test_programs += {'configuration': executable('test-configuration',
+	'test-configuration.c',
+	'../libgnomevfs/gnome-vfs-configuration.c',
+	c_args: ['-DSYSCONFDIR="installed"', '-DG_LOG_DOMAIN="libgnomevfs"'],
+	include_directories: include_directories('../libgnomevfs'),
+	dependencies: vfs_dep,
+)}
+
 # These come from the components below, and they are missing when an installed copy of those is used.
 run_bonobo = find_program('bonobo-run-test', required: false)
 run_gconf = find_program('run-with-gconfd', required: false)
@@ -66,6 +75,7 @@ vfs_env = environment({
 foreach name, arguments : {
 	'async': [files('test.input')],
 	'async-cancel': [],
+	'configuration': [],
 	'escape': [],
 	'process': [],
 	'queue': [],
