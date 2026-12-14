@@ -18,6 +18,18 @@ import xml.etree.ElementTree as ElementTree
 LANGUAGE = "{http://www.w3.org/XML/1998/namespace}lang"
 
 
+class Builder(ElementTree.TreeBuilder):
+	"""Remembers the document type, which ElementTree leaves out."""
+
+	doctype_line = ""
+
+	def doctype(self, name, public_id, system_id):
+		if public_id:
+			self.doctype_line = f'<!DOCTYPE {name} PUBLIC "{public_id}" "{system_id}">\n'
+		elif system_id:
+			self.doctype_line = f'<!DOCTYPE {name} SYSTEM "{system_id}">\n'
+
+
 class NoTranslation(gettext.NullTranslations):
 	def gettext(self, message):
 		return None
@@ -60,9 +72,13 @@ def merge(parent, translations):
 
 def main():
 	msgfmt, po_dir, source, output = sys.argv[1:]
-	document = ElementTree.parse(source)
-	merge(document.getroot(), load_translations(msgfmt, po_dir))
-	document.write(output, encoding="utf-8", xml_declaration=True)
+	builder = Builder()
+	root = ElementTree.parse(source, ElementTree.XMLParser(target=builder)).getroot()
+	merge(root, load_translations(msgfmt, po_dir))
+	with open(output, "w", encoding="utf-8") as file:
+		file.write('<?xml version="1.0" encoding="UTF-8"?>\n')
+		file.write(builder.doctype_line)
+		file.write(ElementTree.tostring(root, encoding="unicode") + "\n")
 
 
 if __name__ == "__main__":

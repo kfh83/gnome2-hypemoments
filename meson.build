@@ -27,6 +27,7 @@ foreach component : [
 	'scrollkeeper',
 	'gnome-desktop',
 	'libwnck',
+	'gnome-backgrounds',
 ]
 	subproject(component)
 endforeach
