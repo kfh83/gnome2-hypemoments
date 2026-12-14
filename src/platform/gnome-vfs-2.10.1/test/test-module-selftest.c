@@ -95,7 +95,7 @@ main (int argc, char **argv)
 		GnomeVFSURI *uri;
 	
 		printf ("Module self-test: '%s'\n", self_test_modules[i]);
-		module_path = g_module_build_path (MODULES_PATH, self_test_modules[i]);
+		module_path = g_strconcat (MODULES_PATH "/lib", self_test_modules[i], "." G_MODULE_SUFFIX, NULL);
 		module = g_module_open (module_path, G_MODULE_BIND_LAZY);
 		g_free (module_path);
 		module_path = NULL;

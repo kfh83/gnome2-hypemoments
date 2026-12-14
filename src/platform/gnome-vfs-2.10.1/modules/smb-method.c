@@ -50,8 +50,6 @@
 
 #include <libsmbclient.h>
 
-int smbc_remove_unused_server(SMBCCTX * context, SMBCSRV * srv);
-
 typedef enum {
 	SMB_URI_ERROR,
 	SMB_URI_WHOLE_NETWORK,
@@ -80,7 +78,7 @@ typedef struct {
         time_t stamp;
 } SmbCachedUser;
 
-static GMutex *smb_lock;
+static GMutex smb_lock;
 
 static SMBCCTX *smb_context = NULL;
 
@@ -158,11 +156,11 @@ static void auth_callback (const char *server_name, const char *share_name,
 #endif
 
 #ifdef DEBUG_SMB_LOCKS
-#define LOCK_SMB() 	{g_mutex_lock (smb_lock); g_print ("LOCK %s\n", G_GNUC_PRETTY_FUNCTION);}
-#define UNLOCK_SMB() 	{g_print ("UNLOCK %s\n", G_GNUC_PRETTY_FUNCTION); g_mutex_unlock (smb_lock);}
+#define LOCK_SMB() 	{g_mutex_lock (&smb_lock); g_print ("LOCK %s\n", G_GNUC_PRETTY_FUNCTION);}
+#define UNLOCK_SMB() 	{g_print ("UNLOCK %s\n", G_GNUC_PRETTY_FUNCTION); g_mutex_unlock (&smb_lock);}
 #else
-#define LOCK_SMB() 	g_mutex_lock (smb_lock)
-#define UNLOCK_SMB() 	g_mutex_unlock (smb_lock)
+#define LOCK_SMB() 	g_mutex_lock (&smb_lock)
+#define UNLOCK_SMB() 	g_mutex_unlock (&smb_lock)
 #endif
 
 static gchar*
@@ -290,16 +288,16 @@ reap_user (gpointer key, gpointer value, gpointer user_data)
 }
 
 static gboolean
-cache_reap_cb (void)
+cache_reap_cb (gpointer data)
 {
 	GPtrArray *servers;
         gboolean ret;
         int size;
-	int i;
+	guint i;
         
         /* Don't deadlock here, this is callback and we're not completely
          * sure when we'll be called */
-        if (!g_mutex_trylock (smb_lock))
+        if (!g_mutex_trylock (&smb_lock))
                 return TRUE;
         DEBUG_SMB(("LOCK %s\n", G_GNUC_PRETTY_FUNCTION));
 
@@ -310,7 +308,7 @@ cache_reap_cb (void)
 	g_hash_table_foreach (server_cache, add_old_servers, servers);
 		
 	for (i = 0; i < servers->len; i++) {
-		smbc_remove_unused_server (smb_context,
+		smbc_getFunctionRemoveUnusedServer (smb_context) (smb_context,
 					   (SMBCSRV *)g_ptr_array_index (servers, i));
 	}
 
@@ -334,7 +332,7 @@ schedule_cache_reap (void)
 {
 	if (cache_reap_timeout == 0) {
 		cache_reap_timeout = g_timeout_add (CACHE_REAP_TIMEOUT * 1000,
-						    (GSourceFunc)cache_reap_cb, NULL);
+						    cache_reap_cb, NULL);
 	}
 }
 
@@ -396,10 +394,8 @@ remove_server  (gpointer key,
 		gpointer user_data)
 {
 	SmbServerCacheEntry *entry;
-	SMBCSRV *server;
 	
 	entry = key;
-	server = user_data;
 
 	if (entry->server == user_data) {
 		entry->server = NULL;
@@ -438,7 +434,7 @@ purge_cached(SMBCCTX * context)
 	int size;
 	GPtrArray *servers;
 	gboolean could_not_purge_all;
-	int i;
+	guint i;
 
 	size = g_hash_table_size (server_cache);
 	servers = g_ptr_array_sized_new (size);
@@ -448,7 +444,7 @@ purge_cached(SMBCCTX * context)
 		
 	could_not_purge_all = FALSE;
 	for (i = 0; i < servers->len; i++) {
-		if (smbc_remove_unused_server(context,
+		if (smbc_getFunctionRemoveUnusedServer (context) (context,
 					      (SMBCSRV *)g_ptr_array_index (servers, i))) {
 			/* could not be removed */
 			could_not_purge_all = TRUE;
@@ -497,14 +493,13 @@ update_workgroup_cache (void)
 	
 	/* Important: perform_authentication leaves and re-enters the lock! */
 	while (perform_authentication (&actx) > 0) {
-		dir = smb_context->opendir (smb_context, "smb://");
+		dir = smbc_getFunctionOpendir (smb_context) (smb_context, "smb://");
 		actx.res = (dir != NULL) ? GNOME_VFS_OK : gnome_vfs_result_from_errno ();
 	}
 
 	if (dir != NULL) {
-		while ((dirent = smb_context->readdir (smb_context, dir)) != NULL) {
+		while ((dirent = smbc_getFunctionReaddir (smb_context) (smb_context, dir)) != NULL) {
 			if (dirent->smbc_type == SMBC_WORKGROUP &&
-			    dirent->name != NULL &&
 			    strlen (dirent->name) > 0) {
 				g_hash_table_insert (workgroups,
 						     g_ascii_strdown (dirent->name, -1),
@@ -514,7 +509,7 @@ update_workgroup_cache (void)
 			}
 		}
 
-		smb_context->closedir (smb_context, dir);
+		smbc_getFunctionClosedir (smb_context) (smb_context, dir);
 	}
 	UNLOCK_SMB();
 }
@@ -606,26 +601,21 @@ try_init (void)
 
 	smb_context = smbc_new_context ();
 	if (smb_context != NULL) {
-		smb_context->debug = 0;
-		smb_context->callbacks.auth_fn 		    = auth_callback;
-		smb_context->callbacks.add_cached_srv_fn    = add_cached_server;
-		smb_context->callbacks.get_cached_srv_fn    = get_cached_server;
-		smb_context->callbacks.remove_cached_srv_fn = remove_cached_server;
-		smb_context->callbacks.purge_cached_fn      = purge_cached;
+		smbc_setDebug (smb_context, 0);
+		smbc_setFunctionAuthData (smb_context, auth_callback);
+		smbc_setFunctionAddCachedServer (smb_context, add_cached_server);
+		smbc_setFunctionGetCachedServer (smb_context, get_cached_server);
+		smbc_setFunctionRemoveCachedServer (smb_context, remove_cached_server);
+		smbc_setFunctionPurgeCachedServers (smb_context, purge_cached);
+
+		smbc_setOptionUseKerberos (smb_context, TRUE);
+		smbc_setOptionFallbackAfterKerberos (smb_context, TRUE);
+		smbc_setOptionNoAutoAnonymousLogin (smb_context, TRUE);
 
 		if (!smbc_init_context (smb_context)) {
 			smbc_free_context (smb_context, FALSE);
 			smb_context = NULL;
 		}
-
-#if defined(HAVE_SAMBA_FLAGS) 
-#if defined(SMB_CTX_FLAG_USE_KERBEROS) && defined(SMB_CTX_FLAG_FALLBACK_AFTER_KERBEROS)
-		smb_context->flags |= SMB_CTX_FLAG_USE_KERBEROS | SMB_CTX_FLAG_FALLBACK_AFTER_KERBEROS;
-#endif
-#if defined(SMBCCTX_FLAG_NO_AUTO_ANONYMOUS_LOGON)
-		smb_context->flags |= SMBCCTX_FLAG_NO_AUTO_ANONYMOUS_LOGON;
-#endif
-#endif		
 	}
 
 	server_cache = g_hash_table_new_full (server_hash, server_equal,
@@ -948,7 +938,6 @@ save_authentication (SmbAuthContext *actx)
 {
 	GnomeVFSModuleCallbackSaveAuthenticationIn in_args;
 	GnomeVFSModuleCallbackSaveAuthenticationOut out_args;
-	gboolean invoked;
 
         /* Add to the user cache both with and without shares */
         if (actx->for_server) {
@@ -976,7 +965,7 @@ save_authentication (SmbAuthContext *actx)
 	DEBUG_SMB(("[auth] Saving credentials: %s = %s@%s:%s\n", in_args.uri, actx->use_user, actx->use_domain, actx->use_password));
 	DEBUG_SMB(("[auth] Keyring: %s\n", actx->keyring));
 
-	invoked = gnome_vfs_module_callback_invoke
+	gnome_vfs_module_callback_invoke
                                 (GNOME_VFS_MODULE_CALLBACK_SAVE_AUTHENTICATION,
 		                &in_args, sizeof (in_args),
 		                &out_args, sizeof (out_args));
@@ -1000,7 +989,7 @@ save_authentication (SmbAuthContext *actx)
         DEBUG_SMB(("[auth] Saving credentials: %s = %s@%s:%s\n", in_args.uri, actx->use_user, actx->use_domain, actx->use_password));
         DEBUG_SMB(("[auth] Keyring: %s\n", actx->keyring));
 
-        invoked = gnome_vfs_module_callback_invoke
+        gnome_vfs_module_callback_invoke
                                 (GNOME_VFS_MODULE_CALLBACK_SAVE_AUTHENTICATION,
                                 &in_args, sizeof (in_args),
                                 &out_args, sizeof (out_args));
@@ -1218,28 +1207,28 @@ auth_callback (const char *server_name, const char *share_name,
 	
 	/* If we have a valid user then go for it */
 	if (actx->use_user) {
-		strncpy (username_out, actx->use_user, unmaxlen);
-                strncpy (password_out, actx->use_password ? actx->use_password : "", pwmaxlen);
+		g_strlcpy (username_out, actx->use_user, unmaxlen);
+                g_strlcpy (password_out, actx->use_password ? actx->use_password : "", pwmaxlen);
 		if (actx->use_domain)
-			strncpy (domain_out, actx->use_domain, domainmaxlen);
+			g_strlcpy (domain_out, actx->use_domain, domainmaxlen);
                 DEBUG_SMB(("[auth] Using credentials: %s:%s@%s\n", username_out, password_out, domain_out));
 
         /* On first login try a guest login */
         } else if (actx->passes == 1) {
-                strncpy (username_out, "guest", unmaxlen);
-                strncpy (password_out, "", pwmaxlen);
+                g_strlcpy (username_out, "guest", unmaxlen);
+                g_strlcpy (password_out, "", pwmaxlen);
                 DEBUG_SMB(("[auth] No credentials, trying 'guest' user login\n"));
 
 	/* We have no credentials ... */			
 	} else {
-		strncpy (username_out, "", unmaxlen);
-		strncpy (password_out, "", pwmaxlen);
+		g_strlcpy (username_out, "", unmaxlen);
+		g_strlcpy (password_out, "", pwmaxlen);
                 DEBUG_SMB(("[auth] No credentials, returning null values\n"));
 	}
 
 	/* Put in the default workgroup if none specified */
-	if (domain_out[0] == 0 && smb_context->workgroup)
-		strncpy (domain_out, smb_context->workgroup, domainmaxlen);
+	if (domain_out[0] == 0 && smbc_getWorkgroup (smb_context))
+		g_strlcpy (domain_out, smbc_getWorkgroup (smb_context), domainmaxlen);
 }
 
 static char *
@@ -1382,7 +1371,7 @@ do_open (GnomeVFSMethod *method,
 
 	/* Important: perform_authentication leaves and re-enters the lock! */
 	while (perform_authentication (&actx) > 0) {
-		file = smb_context->open (smb_context, path, unix_mode, 0666);
+		file = smbc_getFunctionOpen (smb_context) (smb_context, path, unix_mode, 0666);
 		actx.res = (file != NULL) ? GNOME_VFS_OK : gnome_vfs_result_from_errno ();
 	}
 
@@ -1425,7 +1414,7 @@ do_close (GnomeVFSMethod *method,
 
 		/* Important: perform_authentication leaves and re-enters the lock! */
 		while (perform_authentication (&actx) > 0) {
-			r = smb_context->close (smb_context, handle->file);
+			r = smbc_getFunctionClose (smb_context) (smb_context, handle->file);
 			actx.res = (r >= 0) ? GNOME_VFS_OK : gnome_vfs_result_from_errno ();
 		}
 
@@ -1456,7 +1445,7 @@ do_read (GnomeVFSMethod *method,
 		if (handle->offset >= handle->file_size) {
 			n = 0;
 		} else {
-			n = MIN (num_bytes, handle->file_size - handle->offset);
+			n = MIN (num_bytes, (GnomeVFSFileSize) (handle->file_size - handle->offset));
 			memcpy (buffer, handle->file_data + handle->offset, n);
 		}
 	} else {
@@ -1465,7 +1454,7 @@ do_read (GnomeVFSMethod *method,
 		
 		/* Important: perform_authentication leaves and re-enters the lock! */
 		while (perform_authentication (&actx) > 0) {
-			n = smb_context->read (smb_context, handle->file, buffer, num_bytes);
+			n = smbc_getFunctionRead (smb_context) (smb_context, handle->file, buffer, num_bytes);
 			actx.res = (n >= 0) ? GNOME_VFS_OK : gnome_vfs_result_from_errno ();
 		}
 		
@@ -1507,7 +1496,7 @@ do_write (GnomeVFSMethod *method,
 
 	/* Important: perform_authentication leaves and re-enters the lock! */
 	while (perform_authentication (&actx) > 0) {
-		written = smb_context->write (smb_context, handle->file, (void *)buffer, num_bytes);
+		written = smbc_getFunctionWrite (smb_context) (smb_context, handle->file, (void *)buffer, num_bytes);
 		actx.res = (written >= 0) ? GNOME_VFS_OK : gnome_vfs_result_from_errno ();
 	}
 	
@@ -1572,7 +1561,7 @@ do_create (GnomeVFSMethod *method,
 	
 	/* Important: perform_authentication leaves and re-enters the lock! */	
 	while (perform_authentication (&actx) > 0) {
-		file = smb_context->open (smb_context, path, unix_mode, perm);
+		file = smbc_getFunctionOpen (smb_context) (smb_context, path, unix_mode, perm);
 		actx.res = (file != NULL) ? GNOME_VFS_OK : gnome_vfs_result_from_errno ();
 	}
 
@@ -1667,7 +1656,7 @@ do_get_file_info (GnomeVFSMethod *method,
 
 	/* Important: perform_authentication leaves and re-enters the lock! */
 	while (perform_authentication (&actx) > 0) {
-		err = smb_context->stat (smb_context, path, &st);
+		err = smbc_getFunctionStat (smb_context) (smb_context, path, &st);
 		actx.res = (err >= 0) ? GNOME_VFS_OK : gnome_vfs_result_from_errno ();
 	}
 
@@ -1722,7 +1711,7 @@ do_get_file_info_from_handle (GnomeVFSMethod *method,
 	
 	/* Important: perform_authentication leaves and re-enters the lock! */
 	while (perform_authentication (&actx) > 0) {
-		err = smb_context->fstat (smb_context, handle->file, &st);
+		err = smbc_getFunctionFstat (smb_context) (smb_context, handle->file, &st);
 		actx.res = (err >= 0) ? GNOME_VFS_OK : gnome_vfs_result_from_errno ();
 	}
 	
@@ -1807,8 +1796,8 @@ do_open_directory (GnomeVFSMethod *method,
 	    !g_ascii_strcasecmp(host_name, DEFAULT_WORKGROUP_NAME)) {
 		new_uri = gnome_vfs_uri_dup (uri);
 		gnome_vfs_uri_set_host_name (new_uri,
-					     smb_context->workgroup
-					     ? smb_context->workgroup
+					     smbc_getWorkgroup (smb_context)
+					     ? smbc_getWorkgroup (smb_context)
 					     : "WORKGROUP");
 		uri = new_uri;
 	}
@@ -1822,7 +1811,7 @@ do_open_directory (GnomeVFSMethod *method,
 
 	/* Important: perform_authentication leaves and re-enters the lock! */
 	while (perform_authentication (&actx) > 0) {
-		dir = smb_context->opendir (smb_context, path);
+		dir = smbc_getFunctionOpendir (smb_context) (smb_context, path);
 		actx.res = (dir != NULL) ? GNOME_VFS_OK : gnome_vfs_result_from_errno ();
 	}
 
@@ -1876,7 +1865,7 @@ do_close_directory (GnomeVFSMethod *method,
 
 		/* Important: perform_authentication leaves and re-enters the lock! */
 		while (perform_authentication (&actx) > 0) {
-			err = smb_context->closedir (smb_context, directory_handle->dir);
+			err = smbc_getFunctionClosedir (smb_context) (smb_context, directory_handle->dir);
 			actx.res = (err >= 0) ? GNOME_VFS_OK : gnome_vfs_result_from_errno ();
 		}
 		
@@ -1934,7 +1923,7 @@ do_read_directory (GnomeVFSMethod *method,
 		
 		/* Important: perform_authentication leaves and re-enters the lock! */
 		while (perform_authentication (&actx) > 0) {
-			entry = smb_context->readdir (smb_context, dh->dir);
+			entry = smbc_getFunctionReaddir (smb_context) (smb_context, dh->dir);
 			
 			if(entry == NULL) {
 				if(errno == 0)
@@ -1954,7 +1943,6 @@ do_read_directory (GnomeVFSMethod *method,
 	} while (entry->smbc_type == SMBC_COMMS_SHARE ||
 		 entry->smbc_type == SMBC_IPC_SHARE ||
 		 entry->smbc_type == SMBC_PRINTER_SHARE ||
-		 entry->name == NULL ||
 		 strlen (entry->name) == 0 ||
 		 (entry->smbc_type == SMBC_FILE_SHARE &&
 		  is_hidden_entry (entry->name)));
@@ -2017,7 +2005,7 @@ do_read_directory (GnomeVFSMethod *method,
 		
 		/* Important: perform_authentication leaves and re-enters the lock! */
 		while (perform_authentication (&actx) > 0) {
-			r = smb_context->stat (smb_context, statpath, &st);
+			r = smbc_getFunctionStat (smb_context) (smb_context, statpath, &st);
 			actx.res = (r == 0) ? GNOME_VFS_OK : gnome_vfs_result_from_errno ();
 		}
 		UNLOCK_SMB();
@@ -2108,7 +2096,7 @@ do_seek (GnomeVFSMethod *method,
 	
 	/* Important: perform_authentication leaves and re-enters the lock! */
 	while (perform_authentication (&actx) > 0) {
-		ret = smb_context->lseek (smb_context, handle->file, (off_t) offset, meth_whence);
+		ret = smbc_getFunctionLseek (smb_context) (smb_context, handle->file, (off_t) offset, meth_whence);
 		actx.res = (ret != (off_t) -1) ? GNOME_VFS_OK : gnome_vfs_result_from_errno ();
 	}
 	UNLOCK_SMB();
@@ -2135,7 +2123,7 @@ do_tell (GnomeVFSMethod *method,
 	
 	/* Important: perform_authentication leaves and re-enters the lock! */
 	while (perform_authentication (&actx) > 0) {
-		ret = smb_context->lseek (smb_context, handle->file, (off_t) 0, SEEK_CUR);
+		ret = smbc_getFunctionLseek (smb_context) (smb_context, handle->file, (off_t) 0, SEEK_CUR);
 		actx.res = (ret != (off_t) -1) ? GNOME_VFS_OK : gnome_vfs_result_from_errno ();
 	}
 	UNLOCK_SMB();
@@ -2178,7 +2166,7 @@ do_unlink (GnomeVFSMethod *method,
 	
 	/* Important: perform_authentication leaves and re-enters the lock! */
 	while (perform_authentication (&actx) > 0) {
-		err = smb_context->unlink (smb_context, path);
+		err = smbc_getFunctionUnlink (smb_context) (smb_context, path);
 		actx.res = (err >= 0) ? GNOME_VFS_OK : gnome_vfs_result_from_errno ();
 	}
 	
@@ -2290,7 +2278,7 @@ do_move (GnomeVFSMethod *method,
 	
 	/* Important: perform_authentication leaves and re-enters the lock! */
 	while (perform_authentication (&actx) > 0) {
-		err = smb_context->rename (smb_context, old_path, smb_context, new_path);
+		err = smbc_getFunctionRename (smb_context) (smb_context, old_path, smb_context, new_path);
 		errnox = errno;
 		actx.res = (err >= 0) ? GNOME_VFS_OK : gnome_vfs_result_from_errno ();
 	}
@@ -2307,7 +2295,7 @@ do_move (GnomeVFSMethod *method,
 
 			/* Important: perform_authentication leaves and re-enters the lock! */
 			while (perform_authentication (&actx) > 0) {			
-				err = smb_context->unlink (smb_context, new_path);
+				err = smbc_getFunctionUnlink (smb_context) (smb_context, new_path);
 				actx.res = (err >= 0) ? GNOME_VFS_OK : gnome_vfs_result_from_errno ();
 			}
 			UNLOCK_SMB();
@@ -2372,7 +2360,7 @@ do_make_directory (GnomeVFSMethod *method,
 
 	/* Important: perform_authentication leaves and re-enters the lock! */
 	while (perform_authentication (&actx) > 0) {
-		err = smb_context->mkdir (smb_context, path, perm);
+		err = smbc_getFunctionMkdir (smb_context) (smb_context, path, perm);
 		actx.res = (err >= 0) ? GNOME_VFS_OK : gnome_vfs_result_from_errno ();
 	}
 
@@ -2414,7 +2402,7 @@ do_remove_directory (GnomeVFSMethod *method,
 	init_authentication (&actx, uri);
 
 	while (perform_authentication (&actx) > 0) {
-		err = smb_context->rmdir (smb_context, path);
+		err = smbc_getFunctionRmdir (smb_context) (smb_context, path);
 		actx.res = (err >= 0) ? GNOME_VFS_OK : gnome_vfs_result_from_errno ();
 	}
 	UNLOCK_SMB();
@@ -2469,7 +2457,7 @@ do_set_file_info (GnomeVFSMethod *method,
 		init_authentication (&actx, uri);
 		
 		while (perform_authentication (&actx) > 0) {
-			err = smb_context->rename (smb_context, path, smb_context, new_path);
+			err = smbc_getFunctionRename (smb_context) (smb_context, path, smb_context, new_path);
 			errnox = errno;
 			actx.res = (err >= 0) ? GNOME_VFS_OK : gnome_vfs_result_from_errno ();
 		}
@@ -2537,13 +2525,16 @@ static GnomeVFSMethod method = {
 	do_set_file_info,
 	NULL, /* do_truncate */
 	NULL, /* do_find_directory */
-	NULL  /* do_create_symbolic_link */
+	NULL,  /* do_create_symbolic_link */
+	NULL, /* monitor_add */
+	NULL, /* monitor_cancel */
+	NULL, /* file_control */
+	NULL, /* forget_cache */
 };
 
 GnomeVFSMethod *
 vfs_module_init (const char *method_name, const char *args)
 {
-	smb_lock = g_mutex_new ();
 
 	DEBUG_SMB (("<-- smb module init called -->\n"));
 
@@ -2568,7 +2559,6 @@ vfs_module_shutdown (GnomeVFSMethod *method)
 	g_hash_table_destroy (workgroups);
         g_hash_table_destroy (user_cache);
 	
-	g_mutex_free (smb_lock);
 
 	DEBUG_SMB (("<-- smb module shutdown called -->\n"));
 }

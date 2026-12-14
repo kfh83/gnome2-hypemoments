@@ -215,8 +215,7 @@ gnome_vfs_mime_get_default_application (const char *mime_type)
 			default_application = 
 				gnome_vfs_mime_application_new_from_id ((char *) list->data);
 
-			g_list_foreach (list, (GFunc) g_free, NULL);
-			g_list_free (list);
+			g_list_free_full (list, g_free);
 		}
 	}
 
@@ -1089,10 +1088,7 @@ gnome_vfs_mime_application_free (GnomeVFSMimeApplication *application)
 
 		g_free (application->name);
 		g_free (application->command);
-		g_list_foreach (application->supported_uri_schemes,
-				(GFunc) g_free,
-				NULL);
-		g_list_free (application->supported_uri_schemes);
+		g_list_free_full (application->supported_uri_schemes, g_free);
 		g_free (application->id);
 		g_free (application);
 	}
@@ -1133,8 +1129,7 @@ gnome_vfs_mime_action_free (GnomeVFSMimeAction *action)
 void
 gnome_vfs_mime_application_list_free (GList *list)
 {
-	g_list_foreach (list, (GFunc) gnome_vfs_mime_application_free, NULL);
-	g_list_free (list);
+	g_list_free_full (list, (GDestroyNotify) gnome_vfs_mime_application_free);
 }
 
 /**
@@ -1148,8 +1143,7 @@ gnome_vfs_mime_application_list_free (GList *list)
 void
 gnome_vfs_mime_component_list_free (GList *list)
 {
-	g_list_foreach (list, (GFunc) CORBA_free, NULL);
-	g_list_free (list);
+	g_list_free_full (list, CORBA_free);
 }
 
 /**
@@ -1647,7 +1641,7 @@ static GList *
 Bonobo_ServerInfoList_to_ServerInfo_g_list (Bonobo_ServerInfoList *info_list)
 {
 	GList *retval;
-	int i;
+	guint i;
 	
 	retval = NULL;
 	if (info_list != NULL && info_list->_length > 0) {
@@ -1888,8 +1882,7 @@ gnome_vfs_mime_get_default_application_for_uri (const char *uri,
 		}
 	}
 
-	g_list_foreach (applications, (GFunc) g_free, NULL);
-	g_list_free (applications);
+	g_list_free_full (applications, g_free);
 
 	return app;
 }
@@ -1943,8 +1936,7 @@ gnome_vfs_mime_get_all_applications_for_uri (const char *uri,
 		}
 	}		
 
-	g_list_foreach (applications, (GFunc) g_free, NULL);
-	g_list_free (applications);
+	g_list_free_full (applications, g_free);
 
 	return result;
 }

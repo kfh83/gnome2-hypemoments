@@ -25,8 +25,6 @@
  *   My knowledge of SSL programming is due to reading Jeffrey Stedfast's
  *   excellent SSL implementation in Evolution.
  *
- *          Andrew McDonald <andrew@mcdonald.org.uk>
- *   Basic SSL/TLS support using the LGPL'ed GNUTLS Library
  */
 
 #include <config.h>
@@ -35,17 +33,13 @@
 #include "gnome-vfs-ssl-private.h"
 #include "gnome-vfs-private-utils.h"
 #include "gnome-vfs-resolve.h"
-#include <glib/gmem.h>
+#include <glib.h>
 #include <string.h>
 
 #ifdef HAVE_OPENSSL
 #include <openssl/ssl.h>
 #include <openssl/x509.h>
 #include <openssl/err.h>
-#elif defined HAVE_GNUTLS
-#include <gnutls/gnutls.h>
-#endif
-#if defined(HAVE_OPENSSL) || defined(HAVE_GNUTLS)
 #include <sys/time.h>
 #include <sys/types.h>
 #include <sys/stat.h>
@@ -57,25 +51,12 @@
 #include <sys/socket.h>
 #endif
 
-#if defined GNUTLS_COMPAT
-#define gnutls_certificate_credentials GNUTLS_CERTIFICATE_CREDENTIALS
-#define gnutls_session GNUTLS_STATE
-#define gnutls_certificate_free_credentials gnutls_certificate_free_sc
-#define gnutls_certificate_allocate_credentials gnutls_certificate_allocate_sc
-#endif
 
 typedef struct {
 #ifdef HAVE_OPENSSL
 	int sockfd;
 	SSL *ssl;
 	struct timeval *timeout;
-#elif defined HAVE_GNUTLS
-	int sockfd;
-	gnutls_session tlsstate;
-	gnutls_certificate_client_credentials xcred;
-	struct timeval *timeout;
-#elif defined HAVE_NSS
-	PRFileDesc *sockfd;
 #else
 	char	dummy;
 #endif
@@ -88,9 +69,7 @@ struct GnomeVFSSSL {
 void 
 _gnome_vfs_ssl_init (void) {
 #ifdef HAVE_OPENSSL
-	SSL_library_init ();
-#elif defined HAVE_GNUTLS
-	gnutls_global_init();
+	OPENSSL_init_ssl (0, NULL);
 #endif
 }
 
@@ -105,7 +84,7 @@ _gnome_vfs_ssl_init (void) {
 gboolean
 gnome_vfs_ssl_enabled (void)
 {
-#if defined HAVE_OPENSSL || defined HAVE_GNUTLS
+#ifdef HAVE_OPENSSL
 	return TRUE;
 #else
 	return FALSE;
@@ -113,27 +92,8 @@ gnome_vfs_ssl_enabled (void)
 }
 
 
-#ifdef HAVE_GNUTLS
-/*
-  From the gnutls documentation:
 
-  To tell you whether a file descriptor should be selected for either reading 
-  or writing, gnutls_record_get_direction() returns 0 if the interrupted 
-  function was trying to read data, and 1 if it was trying to write data.
-
-*/
-
-#ifndef SSL_ERROR_WANT_READ
-#define SSL_ERROR_WANT_READ 0
-#endif
-
-#ifndef SSL_ERROR_WANT_WRITE
-#define SSL_ERROR_WANT_WRITE 1
-#endif
-
-#endif
-
-#if defined(HAVE_OPENSSL) || defined(HAVE_GNUTLS)
+#ifdef HAVE_OPENSSL
 
 static GnomeVFSResult
 handle_ssl_read_write (int fd, int error, struct timeval *timeout,
@@ -212,7 +172,7 @@ gnome_vfs_ssl_create (GnomeVFSSSL **handle_return,
 		      GnomeVFSCancellation *cancellation)
 {
 /* FIXME: add *some* kind of cert verification! */
-#if defined(HAVE_OPENSSL) || defined(HAVE_GNUTLS)
+#ifdef HAVE_OPENSSL
 	GnomeVFSResolveHandle *rh;
 	GnomeVFSAddress *address;
 	GnomeVFSResult res;
@@ -261,26 +221,106 @@ gnome_vfs_ssl_create (GnomeVFSSSL **handle_return,
 
 	gnome_vfs_address_free (address);
 	
-	return gnome_vfs_ssl_create_from_fd (handle_return, sock, cancellation);
+	res = _gnome_vfs_ssl_create_for_host (handle_return, sock, host, cancellation);
+	if (res != GNOME_VFS_OK)
+		close (sock);
+	return res;
 #else
 	return GNOME_VFS_ERROR_NOT_SUPPORTED;
 #endif
 }
 
-#ifdef HAVE_GNUTLS
-static const int protocol_priority[] = {GNUTLS_TLS1, GNUTLS_SSL3, 0};
-static const int cipher_priority[] = 
-	{GNUTLS_CIPHER_RIJNDAEL_128_CBC, GNUTLS_CIPHER_3DES_CBC,
-	 GNUTLS_CIPHER_RIJNDAEL_256_CBC, GNUTLS_CIPHER_ARCFOUR, 0};
-static const int comp_priority[] =
-	{GNUTLS_COMP_ZLIB, GNUTLS_COMP_NULL, 0};
-static const int kx_priority[] =
-	{GNUTLS_KX_DHE_RSA, GNUTLS_KX_RSA, GNUTLS_KX_DHE_DSS, 0};
-static const int mac_priority[] =
-	{GNUTLS_MAC_SHA, GNUTLS_MAC_MD5, 0};
 
+
+/* The server uses @host to choose its certificate. @host may be NULL. */
+GnomeVFSResult
+_gnome_vfs_ssl_create_for_host (GnomeVFSSSL **handle_return,
+				gint fd,
+				const char *host,
+				GnomeVFSCancellation *cancellation)
+{
+#ifdef HAVE_OPENSSL
+	GnomeVFSSSL *ssl;
+	SSL_CTX *ssl_ctx = NULL;
+	int ret;
+	int error;
+	GnomeVFSResult res;
+
+	ssl = g_new0 (GnomeVFSSSL, 1);
+	ssl->private = g_new0 (GnomeVFSSSLPrivate, 1);
+	ssl->private->sockfd = fd;
+
+	/* Negotiates the newest version that both sides know. */
+	ssl_ctx = SSL_CTX_new (TLS_client_method ());
+
+	if (ssl_ctx == NULL) {
+		g_free (ssl->private);
+		g_free (ssl);
+		return GNOME_VFS_ERROR_INTERNAL;
+	}
+#ifdef SSL_OP_IGNORE_UNEXPECTED_EOF
+	/* Many HTTP servers close the connection without ending the TLS session first. */
+	SSL_CTX_set_options (ssl_ctx, SSL_OP_IGNORE_UNEXPECTED_EOF);
 #endif
 
+        /* FIXME: SSL_CTX_set_verify (ssl_ctx, SSL_VERIFY_PEER, &ssl_verify);*/
+	ssl->private->ssl = SSL_new (ssl_ctx);
+	/* The connection holds its own reference. */
+	SSL_CTX_free (ssl_ctx);
+
+	if (ssl->private->ssl == NULL) {
+		g_free (ssl->private);
+		g_free (ssl);
+		return GNOME_VFS_ERROR_IO;
+	}
+
+	SSL_set_fd (ssl->private->ssl, fd);
+	/* The TLS server name extension doesn't allow addresses. */
+	if (host != NULL && !g_hostname_is_ip_address (host))
+		SSL_set_tlsext_host_name (ssl->private->ssl, host);
+
+ retry:
+	ERR_clear_error ();
+	ret = SSL_connect (ssl->private->ssl);
+	if (ret != 1) {
+		error = SSL_get_error (ssl->private->ssl, ret);
+		res = GNOME_VFS_ERROR_IO;
+		if (error == SSL_ERROR_WANT_READ ||
+		    error == SSL_ERROR_WANT_WRITE) {
+			res = handle_ssl_read_write (fd, error, NULL, cancellation);
+			if (res == GNOME_VFS_OK) {
+				goto retry;
+			} 
+		} else if (error == SSL_ERROR_SYSCALL && ret != 0) {
+			res = gnome_vfs_result_from_errno ();
+		}
+
+	retry_shutdown:
+                ERR_clear_error ();
+                ret = SSL_shutdown (ssl->private->ssl);
+		if (ret != 1) {
+			error = SSL_get_error (ssl->private->ssl, ret);
+			if (error == SSL_ERROR_WANT_READ ||
+			    error == SSL_ERROR_WANT_WRITE) {
+				/* No fancy select stuff here, just busy loop */
+				goto retry_shutdown;
+			}
+		}
+
+                SSL_free (ssl->private->ssl);
+		g_free (ssl->private);
+		g_free (ssl);
+		return res;
+	}
+
+	*handle_return = ssl;
+
+	return GNOME_VFS_OK;
+
+#else
+	return GNOME_VFS_ERROR_NOT_SUPPORTED;
+#endif
+}
 
 /**
  * gnome_vfs_ssl_create_from_fd:
@@ -299,131 +339,7 @@ gnome_vfs_ssl_create_from_fd (GnomeVFSSSL **handle_return,
 		              gint fd,
 			      GnomeVFSCancellation *cancellation)
 {
-#ifdef HAVE_OPENSSL
-	GnomeVFSSSL *ssl;
-	SSL_CTX *ssl_ctx = NULL;
-	int ret;
-	int error;
-	GnomeVFSResult res;
-
-	ssl = g_new0 (GnomeVFSSSL, 1);
-	ssl->private = g_new0 (GnomeVFSSSLPrivate, 1);
-	ssl->private->sockfd = fd;
-
-        /* SSLv23_client_method will negotiate with SSL v2, v3, or TLS v1 */
-        ssl_ctx = SSL_CTX_new (SSLv23_client_method ());
-
-	if (ssl_ctx == NULL) {
-		return GNOME_VFS_ERROR_INTERNAL;
-	}
-
-        /* FIXME: SSL_CTX_set_verify (ssl_ctx, SSL_VERIFY_PEER, &ssl_verify);*/
-        ssl->private->ssl = SSL_new (ssl_ctx);
-
-	if (ssl->private->ssl == NULL) {
-		return GNOME_VFS_ERROR_IO;
-	}
-
-        SSL_set_fd (ssl->private->ssl, fd);
-
- retry:
-	ret = SSL_connect (ssl->private->ssl);
-	if (ret != 1) {
-		error = SSL_get_error (ssl->private->ssl, ret);
-		res = GNOME_VFS_ERROR_IO;
-		if (error == SSL_ERROR_WANT_READ ||
-		    error == SSL_ERROR_WANT_WRITE) {
-			res = handle_ssl_read_write (fd, error, NULL, cancellation);
-			if (res == GNOME_VFS_OK) {
-				goto retry;
-			} 
-		} else if (error == SSL_ERROR_SYSCALL && ret != 0) {
-			res = gnome_vfs_result_from_errno ();
-		}
-
-	retry_shutdown:
-                ret = SSL_shutdown (ssl->private->ssl);
-		if (ret != 1) {
-			error = SSL_get_error (ssl->private->ssl, ret);
-			if (error == SSL_ERROR_WANT_READ ||
-			    error == SSL_ERROR_WANT_WRITE) {
-				/* No fancy select stuff here, just busy loop */
-				goto retry_shutdown;
-			}
-		}
-
-                if (ssl->private->ssl->ctx)
-                        SSL_CTX_free (ssl->private->ssl->ctx);
-
-                SSL_free (ssl->private->ssl);
-		g_free (ssl->private);
-		g_free (ssl);
-		return res;
-	}
-
-	*handle_return = ssl;
-
-	return GNOME_VFS_OK;
-
-#elif defined HAVE_GNUTLS
-	GnomeVFSResult res;
-	GnomeVFSSSL *ssl;
-	int err;
-
-	ssl = g_new0 (GnomeVFSSSL, 1);
-	ssl->private = g_new0 (GnomeVFSSSLPrivate, 1);
-	ssl->private->sockfd = fd;
-
-	err = gnutls_certificate_allocate_credentials (&ssl->private->xcred);
-	if (err < 0) {
-		g_free (ssl->private);
-		g_free (ssl);
-		return GNOME_VFS_ERROR_INTERNAL;
-	}
-
-	gnutls_init (&ssl->private->tlsstate, GNUTLS_CLIENT);
-
-	/* set socket */
-	gnutls_transport_set_ptr (ssl->private->tlsstate, 
-				  GINT_TO_POINTER (fd));
-
-	gnutls_protocol_set_priority (ssl->private->tlsstate, protocol_priority);
-	gnutls_cipher_set_priority (ssl->private->tlsstate, cipher_priority);
-	gnutls_compression_set_priority (ssl->private->tlsstate, comp_priority);
-	gnutls_kx_set_priority (ssl->private->tlsstate, kx_priority);
-	gnutls_mac_set_priority (ssl->private->tlsstate, mac_priority);
-
-	gnutls_cred_set (ssl->private->tlsstate, GNUTLS_CRD_CERTIFICATE,
-			 ssl->private->xcred);
-
- retry:
-	res = GNOME_VFS_ERROR_IO;
-	err = gnutls_handshake (ssl->private->tlsstate);
-
-	if (err == GNUTLS_E_INTERRUPTED || err == GNUTLS_E_AGAIN) {
-
-		res = handle_ssl_read_write (ssl->private->sockfd,
-					     gnutls_record_get_direction (ssl->private->tlsstate),
-					     ssl->private->timeout,
-					     cancellation);
-		if (res == GNOME_VFS_OK)
-			goto retry;
-	}
-
-	if (err < 0) {
-		gnutls_certificate_free_credentials (ssl->private->xcred);
-		gnutls_deinit (ssl->private->tlsstate);
-		g_free (ssl->private);
-		g_free (ssl);
-		return res;
-	}
-
-	*handle_return = ssl;
-
-	return GNOME_VFS_OK;
-#else
-	return GNOME_VFS_ERROR_NOT_SUPPORTED;
-#endif
+	return _gnome_vfs_ssl_create_for_host (handle_return, fd, NULL, cancellation);
 }
 
 /**
@@ -457,6 +373,7 @@ gnome_vfs_ssl_read (GnomeVFSSSL *ssl,
 	}
 
  retry:
+	ERR_clear_error ();
 	ret = SSL_read (ssl->private->ssl, buffer, bytes);
 	if (ret <= 0) {
 		res = GNOME_VFS_ERROR_IO;
@@ -486,42 +403,6 @@ gnome_vfs_ssl_read (GnomeVFSSSL *ssl,
 	*bytes_read = ret;
 	
 	return GNOME_VFS_OK;
-#elif defined HAVE_GNUTLS
-	GnomeVFSResult res;
-	int ret;
-
-	if (bytes == 0) {
-		*bytes_read = 0;
-		return GNOME_VFS_OK;
-	}
-
-	res = GNOME_VFS_OK;
-retry:
-	ret = gnutls_record_recv (ssl->private->tlsstate, buffer, bytes);
-
-	if (ret == 0) {
-		res = GNOME_VFS_ERROR_EOF;
-	} else if (ret < 0) {
-
-		res = GNOME_VFS_ERROR_IO;
-
-		if (ret == GNUTLS_E_INTERRUPTED || ret == GNUTLS_E_AGAIN) {
-			res = handle_ssl_read_write (ssl->private->sockfd,
-						     gnutls_record_get_direction (ssl->private->tlsstate),
-						     ssl->private->timeout,
-						     cancellation);
-
-			if (res == GNOME_VFS_OK) {
-				goto retry;
-			}
-		}
-
-		*bytes_read = 0;
-		return res;
-	}
-	
-	*bytes_read = ret;
-	return res;
 #else
 	return GNOME_VFS_ERROR_NOT_SUPPORTED;
 #endif
@@ -558,6 +439,7 @@ gnome_vfs_ssl_write (GnomeVFSSSL *ssl,
 	}
 
  retry:
+	ERR_clear_error ();
 	ret = SSL_write (ssl->private->ssl, buffer, bytes);
 
 	if (ret <= 0) {
@@ -582,42 +464,6 @@ gnome_vfs_ssl_write (GnomeVFSSSL *ssl,
 	}
 	*bytes_written = ret;
 	return GNOME_VFS_OK;
-#elif defined HAVE_GNUTLS
-	GnomeVFSResult res;
-	int ret;
-
-	if (bytes == 0) {
-		*bytes_written = 0;
-		return GNOME_VFS_OK;
-	}
-
-	res = GNOME_VFS_OK;
-retry:
-	ret = gnutls_record_send (ssl->private->tlsstate, buffer, bytes);
-
-	if (ret == 0) {
-		res = GNOME_VFS_ERROR_EOF;
-	} else if (ret < 0) {
-
-		res = GNOME_VFS_ERROR_IO;
-
-		if (ret == GNUTLS_E_INTERRUPTED || ret == GNUTLS_E_AGAIN) {
-			res = handle_ssl_read_write (ssl->private->sockfd,
-						     gnutls_record_get_direction (ssl->private->tlsstate),
-						     ssl->private->timeout,
-						     cancellation);
-
-			if (res == GNOME_VFS_OK) {
-				goto retry;
-			}
-		}
-
-		*bytes_written = 0;
-		return res;
-	}
-	
-	*bytes_written = ret;
-	return res;
 #else
 	return GNOME_VFS_ERROR_NOT_SUPPORTED;
 #endif
@@ -640,6 +486,7 @@ gnome_vfs_ssl_destroy (GnomeVFSSSL *ssl,
 	int error;
 
  retry:
+	ERR_clear_error ();
 	ret = SSL_shutdown (ssl->private->ssl);
 	if (ret != 1) {
 		error = SSL_get_error (ssl->private->ssl, ret);
@@ -655,30 +502,10 @@ gnome_vfs_ssl_destroy (GnomeVFSSSL *ssl,
 		}
 	}
 	
-	SSL_CTX_free (ssl->private->ssl->ctx);
 	SSL_free (ssl->private->ssl);
 	close (ssl->private->sockfd);
 	if (ssl->private->timeout)
 		g_free (ssl->private->timeout);
-#elif defined HAVE_GNUTLS
-	int ret;
-	GnomeVFSResult res;
-	
- retry:
-	ret = gnutls_bye (ssl->private->tlsstate, GNUTLS_SHUT_RDWR);
-	
-	if (ret == GNUTLS_E_AGAIN || ret == GNUTLS_E_INTERRUPTED) {
-		res = handle_ssl_read_write (ssl->private->sockfd,
-					     gnutls_record_get_direction (ssl->private->tlsstate),
-					     ssl->private->timeout,
-					     cancellation);
-		if (res == GNOME_VFS_OK)
-			goto retry;
-	}
-
-	gnutls_certificate_free_credentials (ssl->private->xcred);
-	gnutls_deinit (ssl->private->tlsstate);
-	close (ssl->private->sockfd);
 #else
 #endif
 	g_free (ssl->private);
@@ -704,12 +531,13 @@ gnome_vfs_ssl_destroy (GnomeVFSSSL *ssl,
  **/
 
 
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 GnomeVFSResult
 gnome_vfs_ssl_set_timeout (GnomeVFSSSL *ssl,
 			   GTimeVal *timeout,
 			   GnomeVFSCancellation *cancellation)
 {
-#if defined(HAVE_OPENSSL) || defined(HAVE_GNUTLS)
+#ifdef HAVE_OPENSSL
 	/* reset a timeout */
 	if (timeout == NULL) {
 		if (ssl->private->timeout != NULL) {
@@ -729,6 +557,7 @@ gnome_vfs_ssl_set_timeout (GnomeVFSSSL *ssl,
 	return GNOME_VFS_ERROR_NOT_SUPPORTED;
 #endif
 }
+G_GNUC_END_IGNORE_DEPRECATIONS
 
 static GnomeVFSSocketImpl ssl_socket_impl = {
 	(GnomeVFSSocketReadFunc)gnome_vfs_ssl_read,

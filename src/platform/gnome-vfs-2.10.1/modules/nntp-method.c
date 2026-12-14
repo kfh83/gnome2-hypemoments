@@ -388,10 +388,8 @@ nntp_connection_create (NNTPConnection **connptr, GnomeVFSURI *uri, GnomeVFSCont
 static void
 nntp_connection_destroy (NNTPConnection *conn) 
 {
-	GnomeVFSResult result;
-	
 	if (conn->inet_connection) { 
-		result = do_basic_command(conn, "QUIT");      
+		do_basic_command(conn, "QUIT");      
 		gnome_vfs_inet_connection_destroy (conn->inet_connection, NULL);
 	}
 	
@@ -587,7 +585,7 @@ remove_numbers_between_dashes(char *input_str)
 			segment_size = right_ptr - left_ptr;
 			if (all_numbers_or_spaces(left_ptr, right_ptr) && segment_size > 1) {
 				length_to_end = strlen(right_ptr + 1) + 1;
-					g_memmove(left_ptr, right_ptr + 1, length_to_end);
+					memmove(left_ptr, right_ptr + 1, length_to_end);
 			} else {
 				left_ptr = right_ptr;
 			}
@@ -610,9 +608,9 @@ remove_number_at_end (char *input_str)
 	gboolean is_digits;
 	
 	space_ptr = strrchr(input_str, ' ');
-	next_char = space_ptr + 1;
 
 	if (space_ptr != NULL) {
+		next_char = space_ptr + 1;
 		is_digits = TRUE;
 		while (*next_char != '\0') {
 			if (!is_number_or_space (*next_char)) {
@@ -680,7 +678,7 @@ remove_of_expressions (char *input_str)
 		if (found_number) {		
 			length_to_end = strlen(right_ptr);
 			if (length_to_end > 0) {
-				g_memmove(left_ptr + 1, right_ptr, length_to_end + 1);
+				memmove(left_ptr + 1, right_ptr, length_to_end + 1);
 			} else {
 				left_ptr += 1;
 				*left_ptr = '\0';
@@ -715,7 +713,7 @@ filter_folder_name(char *folder_name)
 		right_ptr = strchr(left_ptr, ']');
 		if (right_ptr != NULL && right_ptr > left_ptr) {
 			length_to_end = strlen(right_ptr + 1) + 1;
-			g_memmove(left_ptr, right_ptr + 1, length_to_end);
+			memmove(left_ptr, right_ptr + 1, length_to_end);
 		}	
 	}
 	
@@ -757,7 +755,7 @@ remove_commas(char *source_str)
 	ptr = source_str;
 	while (*ptr != '\0') {
 		if (*ptr == ',') {
-			g_memmove(ptr, ptr+1, strlen(ptr));
+			memmove(ptr, ptr+1, strlen(ptr));
 		} else {
 			ptr += 1;
 		}
@@ -850,6 +848,10 @@ parse_header(const char* header_str, char** filename, char** folder_name, char**
 	slash_pos = NULL;
 		
     	header_parts = g_strsplit(header_str, "\t", 0);
+	if (g_strv_length (header_parts) < 5) {
+		g_strfreev (header_parts);
+		return FALSE;
+	}
 	temp_str = g_strdup(header_parts[1]);
 	
 	*message_id = g_strdup(header_parts[4]);
@@ -1240,7 +1242,14 @@ load_from_article (NNTPConnection *conn, nntp_fragment *fragment, gboolean first
 	buffer_offset = 0;
 	
 	while (buffer_offset < conn->buffer_size - 1024) {
+		line = NULL;
 		result = read_response_line (conn, &line);	
+		if (result != GNOME_VFS_OK) {
+			conn->request_in_progress = FALSE;
+			conn->amount_in_buffer = buffer_offset;
+			conn->buffer_offset = 0;
+			return result;
+		}
 		if (first_line_flag && !conn->uu_decode_mode && !conn->base_64_decode_mode) {
 			/* FIXME: should apply additional checks here for the permission flags, etc */			
 			if (strncmp(line, "begin ", 6) == 0) {
@@ -1267,7 +1276,7 @@ load_from_article (NNTPConnection *conn, nntp_fragment *fragment, gboolean first
 				line_len = conn->buffer_size - buffer_offset;
 			}
 			dest_ptr = (char*) conn->buffer + buffer_offset;
-			g_memmove(dest_ptr, line, line_len);
+			memmove(dest_ptr, line, line_len);
 			if (conn->uu_decode_mode) {
 				line_len = uu_decode_text(dest_ptr, line_len);
 				buffer_offset += line_len;
@@ -1317,6 +1326,8 @@ load_file_fragment(NNTPConnection *connection)
 		}
 		fragment = (nntp_fragment *) connection->current_fragment->data;	
 		result = start_loading_article(connection, fragment);
+		if (result != GNOME_VFS_OK)
+			return result;
 	}
 	
 	if (connection->current_fragment == NULL) {
@@ -1354,7 +1365,7 @@ copy_bytes_from_buffer(NNTPConnection *connection,
 		size_to_move = bytes_to_read;
 	}
 	/* move the bytes from the buffer */
-	g_memmove(destination_buffer, ((char*) connection->buffer) + connection->buffer_offset, size_to_move);
+	memmove(destination_buffer, ((char*) connection->buffer) + connection->buffer_offset, size_to_move);
 	
 	/* update the counts */
 	connection->buffer_offset += size_to_move;
@@ -1385,6 +1396,8 @@ nntp_file_read(NNTPConnection *connection,
 				return GNOME_VFS_OK;
 			}
 			result = load_file_fragment(connection);
+			if (result != GNOME_VFS_OK && result != GNOME_VFS_ERROR_EOF)
+				return result;
 		}
 	}	
 	return GNOME_VFS_OK;
@@ -1411,7 +1424,6 @@ free_nntp_file_list (GList *file_list)
 static void
 get_auth_info (NNTPConnection *conn, char** user, char** password)
 {
-	GnomeVFSResult res;
 	GnomeVFSModuleCallbackAuthenticationIn in_args;
 	GnomeVFSModuleCallbackAuthenticationOut out_args;
 	
@@ -1422,7 +1434,7 @@ get_auth_info (NNTPConnection *conn, char** user, char** password)
 	memset (&out_args, 0, sizeof (out_args));
 	
 	in_args.uri = gnome_vfs_uri_to_string(conn->uri, 0);			
-	res = gnome_vfs_module_callback_invoke (GNOME_VFS_MODULE_CALLBACK_AUTHENTICATION,
+	gnome_vfs_module_callback_invoke (GNOME_VFS_MODULE_CALLBACK_AUTHENTICATION,
 						&in_args, sizeof (in_args), 
 							&out_args, sizeof (out_args));	
 	g_free(in_args.uri);
@@ -1544,9 +1556,11 @@ strip_slashes (char* source_string)
 static void
 extract_newsgroup_and_filename(GnomeVFSURI *uri, char** newsgroup, char **directory, char **filename)
 {
-	char *dirname, *slash_pos;
+	char *dirname, *short_name, *slash_pos;
 	
-	*filename = gnome_vfs_unescape_string(gnome_vfs_uri_extract_short_name (uri), "");
+	short_name = gnome_vfs_uri_extract_short_name (uri);
+	*filename = gnome_vfs_unescape_string(short_name, "");
+	g_free (short_name);
 	*directory = NULL;
 	 
 	dirname = strip_slashes(gnome_vfs_uri_extract_dirname(uri));
@@ -1564,16 +1578,15 @@ extract_newsgroup_and_filename(GnomeVFSURI *uri, char** newsgroup, char **direct
 static nntp_file*
 nntp_file_from_uri (NNTPConnection *conn, GnomeVFSURI *uri)
 {
-	GnomeVFSResult result;
 	char *newsgroup_name, *file_name, *directory_name;
 	nntp_file *file;
-	GList *file_list;
+	GList *file_list = NULL;
 	
 	/* extract the newsgroup name */
 	extract_newsgroup_and_filename(uri, &newsgroup_name, &directory_name, &file_name);
 	
 	/* load the (cached) file list */
-	result = get_files_from_newsgroup (conn, newsgroup_name, &file_list);	
+	get_files_from_newsgroup (conn, newsgroup_name, &file_list);	
 	if (file_list == NULL) {
 		file = NULL;
 	} else {
@@ -1599,7 +1612,7 @@ nntp_file_from_uri (NNTPConnection *conn, GnomeVFSURI *uri)
 static gboolean
 has_all_fragments (nntp_file *file)
 {
-	return g_list_length (file->part_list) >= file->total_parts;
+	return (int) g_list_length (file->part_list) >= file->total_parts;
 }
 
 /* add a file fragment to the file list, creating a new file object if necessary */
@@ -1638,7 +1651,7 @@ static GList *remove_partial_files (GList *file_list)
 		next_file = current_file->next;
 		file = (nntp_file*) current_file->data;
 		if (!has_all_fragments (file)) {
-			file_list = g_list_remove_link (file_list, current_file);
+			file_list = g_list_delete_link (file_list, current_file);
 			nntp_file_destroy (file);
 		}
 		current_file = next_file;
@@ -1677,7 +1690,8 @@ add_file_to_folder (GHashTable *folders, nntp_file *file)
 	
 	folder_contents = g_hash_table_lookup (folders, file->folder_name);
 	if (folder_contents != NULL) {
-		g_list_append(folder_contents, file);
+		/* The table keeps the head, which appending doesn't change. */
+		folder_contents = g_list_append(folder_contents, file);
 	} else {
 		folder_contents = g_list_append(NULL, file);
 		g_hash_table_insert (folders, g_strdup(file->folder_name), folder_contents);
@@ -1689,7 +1703,6 @@ static void
 remove_file_from_list (gpointer key, gpointer value, gpointer callback_data)
 {
 	GList *element_list;
-	nntp_file* file;
 	GList** file_list_ptr;
 		
 	file_list_ptr = (GList**) callback_data;
@@ -1698,7 +1711,6 @@ remove_file_from_list (gpointer key, gpointer value, gpointer callback_data)
 	/* if there is more than one element in the list, remove all of them from the file list */	
 	if (element_list != NULL && g_list_length(element_list) > 1) {
 		while (element_list != NULL) {
-			file = (nntp_file*) element_list->data;
 			*file_list_ptr = g_list_remove(*file_list_ptr, element_list->data);
 			element_list = element_list->next;
 		}
@@ -1861,7 +1873,10 @@ assemble_files_from_overview (NNTPConnection *conn, char *command)
 	}
 
 	while (TRUE) {
+		line = NULL;
 		result = read_response_line (conn, &line);	
+		if (result != GNOME_VFS_OK)
+			break;
 		if (line[0] != '.' && line[1] != '\r') {
 			if (parse_header (line, &filename, &folder_name, &message_id, &message_size, &part_number, &total_parts, &mod_date)) {
 				file_list = add_file_fragment (file_list, filename, folder_name, message_id, message_size,
@@ -1871,6 +1886,7 @@ assemble_files_from_overview (NNTPConnection *conn, char *command)
 				g_free (message_id);
 			}		
 		} else {
+			g_free (line);
 			break;
 		}
 		g_free(line);
@@ -1915,13 +1931,15 @@ do_open (GnomeVFSMethod *method,
 	GnomeVFSResult result;
 	NNTPConnection *conn;
 	nntp_file *file;
-	const char* basename;
+	char* basename;
 
 	/* we can save allocating a connection to search for the .directory file */
 	basename = gnome_vfs_uri_extract_short_name(uri);
 	if (strcmp(basename, ".directory") == 0) {
+		g_free (basename);
 		return GNOME_VFS_ERROR_NOT_FOUND;
 	}
+	g_free (basename);
 		
 	result = nntp_connection_acquire (uri, &conn, context);
 	if (result != GNOME_VFS_OK) 
@@ -2056,7 +2074,6 @@ do_open_directory (GnomeVFSMethod *method,
 		   GnomeVFSFileInfoOptions options,
 		   GnomeVFSContext *context)
 {
-	const char *newsgroup_server;
 	char *newsgroup_name;
 	char *directory_name, *mapped_dirname;
 	
@@ -2065,9 +2082,8 @@ do_open_directory (GnomeVFSMethod *method,
 	nntp_file *file;
 	GList *file_list;
 	
-	newsgroup_server = gnome_vfs_uri_get_host_name (uri);
 	newsgroup_name = gnome_vfs_uri_extract_dirname (uri);
-	directory_name = g_strdup (gnome_vfs_uri_extract_short_name (uri));
+	directory_name = gnome_vfs_uri_extract_short_name (uri);
 	
 	if (strcmp (newsgroup_name, "/") == 0 || strlen(newsgroup_name) == 0) {
 		g_free (newsgroup_name);
@@ -2110,6 +2126,9 @@ do_open_directory (GnomeVFSMethod *method,
 		
 		if (file == NULL) {
 			g_message ("couldnt find file %s", directory_name);
+			g_free (newsgroup_name);
+			g_free (directory_name);
+			nntp_connection_release (conn);
 			return GNOME_VFS_ERROR_NOT_FOUND;
 		}
 		if (file->is_directory) {
@@ -2253,7 +2272,11 @@ static GnomeVFSMethod method = {
 	NULL, /* set_file_info */
 	NULL, /* truncate */
 	NULL, /* find_directory */
-	NULL  /* create_symbolic_link */
+	NULL,  /* create_symbolic_link */
+	NULL, /* monitor_add */
+	NULL, /* monitor_cancel */
+	NULL, /* file_control */
+	NULL, /* forget_cache */
 };
 
 GnomeVFSMethod *

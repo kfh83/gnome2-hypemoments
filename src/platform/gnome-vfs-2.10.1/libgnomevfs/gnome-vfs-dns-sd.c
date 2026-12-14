@@ -88,14 +88,14 @@ typedef struct {
 GType
 gnome_vfs_dns_sd_service_status_get_type (void)
 {
-  static GType etype = 0;
-  if (etype == 0) {
+  static gsize etype = 0;
+  if (g_once_init_enter (&etype)) {
     static const GEnumValue values[] = {
       { GNOME_VFS_DNS_SD_SERVICE_ADDED, "GNOME_VFS_DNS_SD_SERVICE_ADDED", "added" },
       { GNOME_VFS_DNS_SD_SERVICE_REMOVED, "GNOME_VFS_DNS_SD_SERVICE_REMOVED", "removed" },
       { 0, NULL, NULL }
     };
-    etype = g_enum_register_static ("GnomeVFSDNSSDServiceStatus", values);
+    g_once_init_leave (&etype, g_enum_register_static ("GnomeVFSDNSSDServiceStatus", values));
   }
   return etype;
 }
@@ -108,7 +108,7 @@ decode_txt_record (unsigned char *raw_txt,
 	int i;
 	int len;
 	unsigned char *key, *value, *end;
-	unsigned char *key_dup, *value_dup;
+	char *key_dup, *value_dup;
 
 	if (raw_txt == NULL)
 		return NULL;
@@ -138,11 +138,11 @@ decode_txt_record (unsigned char *raw_txt,
 		
 		value = memchr (key, '=', len);
 		if (value) {
-			key_dup = g_strndup (key, value - key);
+			key_dup = g_strndup ((char *) key, value - key);
 			value++; /* Skip '=' */
-			value_dup = g_strndup (value, end - value);
+			value_dup = g_strndup ((char *) value, end - value);
 		} else {
-			key_dup = g_strndup (key, len);
+			key_dup = g_strndup ((char *) key, len);
 			value_dup = NULL;
 		}
 		if (!g_hash_table_lookup_extended (hash,
@@ -174,10 +174,10 @@ decode_32 (unsigned char *p)
 }
 
 static void
-split_service_instance (unsigned char *name,
-			unsigned char *service,
-			unsigned char *type,
-			unsigned char *domain)
+split_service_instance (char *name,
+			char *service,
+			char *type,
+			char *domain)
 {
 	int i, n_dots;
 
@@ -237,7 +237,7 @@ is_valid_dns_sd_type (const char *type)
 }
 
 static int
-parse_header (char *reply, int reply_len,
+parse_header (unsigned char *reply, int reply_len,
 	      unsigned char *p,
 	      dns_message_header *header)
 {
@@ -256,7 +256,7 @@ parse_header (char *reply, int reply_len,
 
 
 static int
-parse_qs (char *reply, int reply_len,
+parse_qs (unsigned char *reply, int reply_len,
 	  unsigned char *p,
 	  char *name, int name_size,
 	  int *qtype, int *qclass)
@@ -285,7 +285,7 @@ parse_qs (char *reply, int reply_len,
 }
 
 static int
-parse_rr (char *reply, int reply_len,
+parse_rr (unsigned char *reply, int reply_len,
 	  unsigned char *p,
 	  dns_message_rr *rr)
 {
@@ -546,7 +546,7 @@ unicast_browse_sync (const char *domain, const char *type,
 	return GNOME_VFS_OK;
 	
  error:
-	for (i = 0; i < array->len; i++) {
+	for (i = 0; i < (int) array->len; i++) {
 		service = &g_array_index (array, GnomeVFSDNSSDService, i);
 		g_free (service->name);
 		g_free (service->type);
@@ -662,19 +662,19 @@ unicast_resolve_sync (const char *name,
 		
 		if (rr.type == ns_t_srv) {
 			unsigned char *pp;
-			int priority, weight, port;
+			int port;
 			
 			pp = p;
 			
-			priority = decode_16 (pp); pp += 2;
-			weight = decode_16 (pp); pp += 2;
+			/* The priority and the weight come first. */
+			pp += 4;
 			port = decode_16 (pp); pp += 2;
 			
 			len = dn_expand (reply, reply + reply_len, pp, dnsname, sizeof(dnsname));
 			if (len < 0) 
 				goto error;
 
-			/* TODO: look at prio and weigth. For now use the first */
+			/* TODO: Choose by priority and weight instead of taking the first. */
 			if (*host == NULL) {
 				*host = g_strdup (dnsname);
 				*port_out = port;
@@ -682,7 +682,7 @@ unicast_resolve_sync (const char *name,
 		}
 		
 		if (rr.type == ns_t_txt) {
-			*text_raw_out = g_memdup (p, rr.rdlength);
+			*text_raw_out = g_memdup2 (p, rr.rdlength);
 			*text_raw_len_out = rr.rdlength;
 		}
 		
@@ -1038,15 +1038,20 @@ gnome_vfs_dns_sd_browse (GnomeVFSDNSSDBrowseHandle **handle_out,
 		return GNOME_VFS_ERROR_NOT_SUPPORTED;
 #endif
 	} else {
+		GThread *thread;
+
 		handle->is_local = FALSE;
-		if (g_thread_create (unicast_browse_thread, handle,
-				     FALSE, NULL) == NULL) {
+		/* Set first, because the thread can finish and free the handle at once. */
+		*handle_out = handle;
+		thread = g_thread_try_new ("dns-sd-browse", unicast_browse_thread, handle, NULL);
+		if (thread == NULL) {
+			*handle_out = NULL;
 			g_free (handle->domain);
 			g_free (handle->type);
 			g_free (handle);
 			return GNOME_VFS_ERROR_INTERNAL;
 		}
-		*handle_out = handle;
+		g_thread_unref (thread);
 		return GNOME_VFS_OK;
 	}
 }
@@ -1135,7 +1140,7 @@ unicast_resolve_idle (gpointer data)
 		service.type = handle->type;
 		service.domain = handle->domain;
 
-		hash = decode_txt_record (handle->text,
+		hash = decode_txt_record ((unsigned char *) handle->text,
 					  handle->text_len);
 		
 		handle->callback (data,
@@ -1227,7 +1232,7 @@ howl_resolve_reply (sw_discovery                   discovery,
 	handle->host = g_malloc (16);
 	sw_ipv4_address_name (address, handle->host, 16);
 	handle->port = port;
-	handle->text = g_memdup (text_record, text_record_len);
+	handle->text = g_memdup2 (text_record, text_record_len);
 	handle->text_len = text_record_len;
 
 	/* We want no more replies */
@@ -1353,15 +1358,20 @@ gnome_vfs_dns_sd_resolve (GnomeVFSDNSSDResolveHandle **handle_out,
 		return GNOME_VFS_ERROR_NOT_SUPPORTED;
 #endif
 	} else {
+		GThread *thread;
+
 		handle->is_local = FALSE;
-		if (g_thread_create (unicast_resolve_thread, handle,
-				     FALSE, NULL) == NULL) {
+		/* Set first, because the thread can finish and free the handle at once. */
+		*handle_out = handle;
+		thread = g_thread_try_new ("dns-sd-resolve", unicast_resolve_thread, handle, NULL);
+		if (thread == NULL) {
+			*handle_out = NULL;
 			g_free (handle->domain);
 			g_free (handle->type);
 			g_free (handle);
 			return GNOME_VFS_ERROR_INTERNAL;
 		}
-		*handle_out = handle;
+		g_thread_unref (thread);
 		return GNOME_VFS_OK;
 	}
 }
@@ -1620,7 +1630,7 @@ howl_resolve_reply_sync (sw_discovery                   discovery,
 	data->host = g_malloc (16);
 	sw_ipv4_address_name (address, data->host, 16);
 	data->port = port;
-	data->text = g_memdup (text_record, text_record_len);
+	data->text = g_memdup2 (text_record, text_record_len);
 	data->text_len = text_record_len;
 	
 	return SW_OKAY;
@@ -1742,7 +1752,7 @@ gnome_vfs_dns_sd_resolve_sync (const char *name,
 
 		if (res == GNOME_VFS_OK) {
 			if (text != NULL) {
-				*text = decode_txt_record (text_raw, text_raw_len);
+				*text = decode_txt_record ((unsigned char *) text_raw, text_raw_len);
 			}
 			
 			if (text_raw_len_out != NULL) {

@@ -37,6 +37,7 @@ Boston, MA 02111-1307, USA.
 #include <libgnomevfs/gnome-vfs-resolve.h>
 #include <libgnomevfs/gnome-vfs-inet-connection.h>
 #include <libgnomevfs/gnome-vfs-ssl.h>
+#include <libgnomevfs/gnome-vfs-ssl-private.h>
 
 
 #define peek_cancellation(_c) _c = gnome_vfs_context_get_cancellation (\
@@ -449,6 +450,7 @@ ne_sock_error (const ne_socket *sock)
 }
 
 
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 void
 ne_sock_read_timeout (ne_socket *sock, int timeout)
 {
@@ -464,6 +466,7 @@ ne_sock_read_timeout (ne_socket *sock, int timeout)
 				      &tv,
 				      cancellation);	   
 }
+G_GNUC_END_IGNORE_DEPRECATIONS
 
 
 int
@@ -522,9 +525,10 @@ ne_negotiate_ssl (ne_request *req)
 	
 	fd = gnome_vfs_inet_connection_get_fd (sock->connection);
 
-	sock->last_error = gnome_vfs_ssl_create_from_fd (&ssl,
-							 fd,
-							 cancellation);
+	sock->last_error = _gnome_vfs_ssl_create_for_host (&ssl,
+							   fd,
+							   sess->server.hostname,
+							   cancellation);
 
 	if (sock->last_error != GNOME_VFS_OK) {
 		return NE_SOCK_ERROR;

@@ -26,7 +26,6 @@ static const char *authentication_password = "foo";
 static void /* GnomeVFSModuleCallback */
 authentication_callback (gconstpointer in, size_t in_size, gpointer out, size_t out_size, gpointer user_data)
 {
- 	GnomeVFSModuleCallbackAuthenticationIn *in_real;
  	GnomeVFSModuleCallbackAuthenticationOut *out_real;
 
  	/* printf ("in authentication_callback\n"); */
@@ -37,11 +36,8 @@ authentication_callback (gconstpointer in, size_t in_size, gpointer out, size_t 
 	g_return_if_fail (in != NULL);
 	g_return_if_fail (out != NULL);
 
- 	in_real = (GnomeVFSModuleCallbackAuthenticationIn *)in;
  	out_real = (GnomeVFSModuleCallbackAuthenticationOut *)out;
 
-	/* printf ("in uri: %s realm: %s\n", in_real->uri, in_real->realm); */
-	
  	out_real->username = g_strdup (authentication_username);
  	out_real->password = g_strdup (authentication_password);
 
@@ -132,7 +128,7 @@ main (int argc, char **argv)
 	gnome_vfs_init ();
 
 	/* Load http module so we can snag the test hook */
-	module_path = g_module_build_path (MODULES_PATH, "http");
+	module_path = g_strconcat (MODULES_PATH "/lib", "http", "." G_MODULE_SUFFIX, NULL);
 	module = g_module_open (module_path, G_MODULE_BIND_LAZY);
 	g_free (module_path);
 	module_path = NULL;

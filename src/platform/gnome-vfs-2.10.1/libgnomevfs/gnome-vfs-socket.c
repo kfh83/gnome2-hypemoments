@@ -29,8 +29,7 @@
 #include <config.h>
 #include "gnome-vfs-socket.h"
 
-#include <glib/gmem.h>
-#include <glib/gmessages.h>
+#include <glib.h>
 
 struct GnomeVFSSocket {
 	GnomeVFSSocketImpl *impl;
@@ -166,6 +165,7 @@ gnome_vfs_socket_read  (GnomeVFSSocket *socket,
  * Since: 2.8
  **/
 
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 GnomeVFSResult
 gnome_vfs_socket_set_timeout (GnomeVFSSocket *socket,
 			      GTimeVal *timeout,
@@ -175,6 +175,7 @@ gnome_vfs_socket_set_timeout (GnomeVFSSocket *socket,
 					  timeout,
 					  cancellation);
 }
+G_GNUC_END_IGNORE_DEPRECATIONS
 
 
 /**

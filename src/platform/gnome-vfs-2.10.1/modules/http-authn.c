@@ -33,11 +33,7 @@
 #include "http-authn.h"
 
 #include "http-method.h"
-#include <glib/ghash.h>
-#include <glib/gmessages.h>
-#include <glib/gstring.h>
-#include <glib/gstrfuncs.h>
-#include <glib/gthread.h>
+#include <glib.h>
 #include <libgnomevfs/gnome-vfs-method.h>
 #include <libgnomevfs/gnome-vfs-utils.h>
 #include <stdio.h>

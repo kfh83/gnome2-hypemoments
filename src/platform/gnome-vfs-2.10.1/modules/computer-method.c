@@ -395,8 +395,8 @@ fill_root (ComputerDir *dir)
 		}
 	}
 
-	g_list_foreach (drives, (GFunc) gnome_vfs_drive_unref, NULL);
-	g_list_foreach (volumes, (GFunc) gnome_vfs_volume_unref, NULL);
+	g_list_foreach (drives, (GFunc) G_CALLBACK (gnome_vfs_drive_unref), NULL);
+	g_list_foreach (volumes, (GFunc) G_CALLBACK (gnome_vfs_volume_unref), NULL);
 	g_list_free (drives);
 	g_list_free (volumes);
 
@@ -696,7 +696,7 @@ do_read (GnomeVFSMethod *method,
 		return GNOME_VFS_ERROR_EOF;
 	}
 
-	read_len = MIN (num_bytes, file_handle->len - file_handle->pos);
+	read_len = MIN (num_bytes, (GnomeVFSFileSize) (file_handle->len - file_handle->pos));
 
 	memcpy (buffer, file_handle->data + file_handle->pos, read_len);
 	*bytes_read = read_len;
@@ -804,8 +804,7 @@ directory_handle_new (GnomeVFSFileInfoOptions options)
 static void
 directory_handle_destroy (DirectoryHandle *dir_handle)
 {
-	g_list_foreach (dir_handle->entries, (GFunc)g_free, NULL);
-	g_list_free (dir_handle->entries);
+	g_list_free_full (dir_handle->entries, g_free);
 	g_free (dir_handle);
 }
 
@@ -1154,7 +1153,8 @@ static GnomeVFSMethod method = {
 	do_create_symbolic_link,
 	do_monitor_add,
 	do_monitor_cancel,
-	do_file_control
+	do_file_control,
+	NULL, /* forget_cache */
 };
 
 GnomeVFSMethod *

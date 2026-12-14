@@ -27,7 +27,7 @@
 #include "gnome-vfs-async-job-map.h"
 #include "gnome-vfs-thread-pool.h"
 #include "gnome-vfs-job-queue.h"
-#include <glib/gmessages.h>
+#include <glib.h>
 #include <unistd.h>
 
 static volatile gboolean gnome_vfs_quitting = FALSE;
@@ -37,14 +37,12 @@ static volatile gboolean gnome_vfs_done_quitting = FALSE;
 static void *
 thread_routine (void *data)
 {
-	guint id;
 	GnomeVFSJob *job;
 	GnomeVFSAsyncHandle *job_handle;
 	gboolean complete;
 
 	job_handle = (GnomeVFSAsyncHandle *) data;
 
-	id = GPOINTER_TO_UINT (job_handle);
 	/* job map must always be locked before the job_lock
 	 * if both locks are needed */
 	_gnome_vfs_async_job_map_lock ();
@@ -52,24 +50,24 @@ thread_routine (void *data)
 	job = _gnome_vfs_async_job_map_get_job (job_handle);
 	
 	if (job == NULL) {
-		JOB_DEBUG (("job already dead, bail %u", id));
+		JOB_DEBUG (("job already dead, bail %u", GPOINTER_TO_UINT (job_handle)));
 		_gnome_vfs_async_job_map_unlock ();
 		return NULL;
 	}
 	
-	JOB_DEBUG (("locking job_lock %u", id));
-	g_mutex_lock (job->job_lock);
+	JOB_DEBUG (("locking job_lock %u", GPOINTER_TO_UINT (job_handle)));
+	g_mutex_lock (&job->job_lock);
 	_gnome_vfs_async_job_map_unlock ();
 
 	_gnome_vfs_job_execute (job);
 	complete = _gnome_vfs_job_complete (job);
 	
-	JOB_DEBUG (("Unlocking access lock %u", id));
-	g_mutex_unlock (job->job_lock);
+	JOB_DEBUG (("Unlocking access lock %u", GPOINTER_TO_UINT (job_handle)));
+	g_mutex_unlock (&job->job_lock);
 
 	if (complete) {
 		_gnome_vfs_async_job_map_lock ();
-		JOB_DEBUG (("job %u done, removing from map and destroying", id));
+		JOB_DEBUG (("job %u done, removing from map and destroying", GPOINTER_TO_UINT (job_handle)));
 		_gnome_vfs_async_job_completed (job_handle);
 		_gnome_vfs_job_destroy (job);
 		_gnome_vfs_async_job_map_unlock ();
@@ -112,7 +110,6 @@ void
 _gnome_vfs_thread_backend_shutdown (void)
 {
 	gboolean done;
-	int count;
 	
 	done = FALSE;
 
@@ -122,7 +119,7 @@ _gnome_vfs_thread_backend_shutdown (void)
 
 	_gnome_vfs_job_queue_shutdown();
 
-	for (count = 0; ; count++) {
+	while (TRUE) {
 		/* Check if it is OK to quit. Originally we used a
 		 * count of slave threads, but now we use a count of
 		 * outstanding jobs instead to make sure that the job

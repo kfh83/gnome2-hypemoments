@@ -26,10 +26,7 @@
 #include "gnome-vfs-private-utils.h"
 #include <errno.h>
 #include <fcntl.h>
-#include <glib/ghash.h>
-#include <glib/gmessages.h>
-#include <glib/gstrfuncs.h>
-#include <glib/gutils.h>
+#include <glib.h>
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>

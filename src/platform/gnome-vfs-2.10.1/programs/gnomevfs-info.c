@@ -147,11 +147,11 @@ main (int argc, char **argv)
 	if (res == GNOME_VFS_OK) {
 		show_file_info (info);
 	} else {
-		g_print ("Error: %s\n", gnome_vfs_result_to_string (res));
+		fprintf (stderr, "Error: %s\n", gnome_vfs_result_to_string (res));
 	}
 
 	
 	gnome_vfs_file_info_unref (info);
 
-	return 0;
+	return res == GNOME_VFS_OK ? 0 : 1;
 }

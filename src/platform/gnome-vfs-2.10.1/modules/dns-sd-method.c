@@ -55,9 +55,9 @@ static struct {
 	char *icon;
 	gpointer handle;
 } dns_sd_types[] = {
-	{"_ftp._tcp", "ftp", "gnome-fs-ftp"},
-	{"_webdav._tcp", "dav", "gnome-fs-share"},
-	{"_sftp-ssh._tcp", "sftp", "gnome-fs-ssh"},
+	{"_ftp._tcp", "ftp", "gnome-fs-ftp", NULL},
+	{"_webdav._tcp", "dav", "gnome-fs-share", NULL},
+	{"_sftp-ssh._tcp", "sftp", "gnome-fs-ssh", NULL},
 };
 
 #ifdef HAVE_HOWL
@@ -423,7 +423,7 @@ do_open (GnomeVFSMethod *method,
 	char *data;
 	char *path, *s, *user, *pwd, *user_and_pwd;
 	int port;
-	int i;
+	gsize i;
 	GnomeVFSResult res;
 	GHashTable *text;
 	
@@ -572,7 +572,7 @@ do_read (GnomeVFSMethod *method,
 		return GNOME_VFS_ERROR_EOF;
 	}
 
-	read_len = MIN (num_bytes, file_handle->len - file_handle->pos);
+	read_len = MIN (num_bytes, (GnomeVFSFileSize) (file_handle->len - file_handle->pos));
 
 	memcpy (buffer, file_handle->data + file_handle->pos, read_len);
 	*bytes_read = read_len;
@@ -680,8 +680,7 @@ directory_handle_new (GnomeVFSFileInfoOptions options)
 static void
 directory_handle_destroy (DirectoryHandle *dir_handle)
 {
-	g_list_foreach (dir_handle->filenames, (GFunc)g_free, NULL);
-	g_list_free (dir_handle->filenames);
+	g_list_free_full (dir_handle->filenames, g_free);
 	g_free (dir_handle);
 }
 
@@ -713,7 +712,7 @@ do_open_directory (GnomeVFSMethod *method,
 {
 	DirectoryHandle *dir_handle;
 	const char *domain;
-	int i;
+	gsize i;
 	GnomeVFSResult res;
 	
 	_GNOME_VFS_METHOD_PARAM_CHECK (method_handle != NULL);
@@ -1074,7 +1073,8 @@ static GnomeVFSMethod method = {
 	do_create_symbolic_link,
 	do_monitor_add,
 	do_monitor_cancel,
-	do_file_control
+	do_file_control,
+	NULL, /* forget_cache */
 };
 
 

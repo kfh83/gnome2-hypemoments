@@ -76,6 +76,8 @@ main (int argc, char **argv)
 
 	g_free (text_from);
 	g_free (text_to);
+	gnome_vfs_uri_unref (from);
+	gnome_vfs_uri_unref (to);
 
 	return 0;
 }

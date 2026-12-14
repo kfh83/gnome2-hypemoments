@@ -573,14 +573,13 @@ do_get_file_info (GnomeVFSMethod *method,
 {		
 	cdrom_drive *drive;
 	char *base_name;
-	gboolean use_base, use_cache;
+	gboolean use_base;
 	GnomeVFSResult result;
 	char *escaped_name;
 
 	/*g_message ("do_get_file_info: %s", gnome_vfs_uri_get_path (uri));*/
 	
 	use_base = FALSE;
-	use_cache = FALSE;
 
 	result = GNOME_VFS_OK;
 	
@@ -628,7 +627,6 @@ do_get_file_info (GnomeVFSMethod *method,
 #elif defined(__FreeBSD__)
 			if (strcmp (drive->dev->device_path, global_context->drive->dev->device_path) == 0) {
 #endif
-				use_cache = TRUE;
 				cdda_close (drive);
 				gnome_vfs_file_info_copy (file_info, global_context->file_info);
 			} else {
@@ -666,14 +664,13 @@ do_open_directory (GnomeVFSMethod *method, GnomeVFSMethodHandle **method_handle,
 		   GnomeVFSContext *context)
 {
 	cdrom_drive *drive;
-	gboolean use_base, use_cache;
+	gboolean use_base;
 	char *base_name;
 	char *escaped_name;
 	
 	g_print ("do_open_directory () in uri: %s\n", gnome_vfs_uri_get_path (uri));
 
 	use_base = FALSE;
-	use_cache = FALSE;
 	
 	/* Get basename */
 	base_name = gnome_vfs_uri_extract_short_path_name (uri);
@@ -918,7 +915,11 @@ static GnomeVFSMethod method = {
 	NULL, 	/* do_set_file_info */
 	NULL, 	/* do_truncate */
 	NULL, 	/* do_find_directory */
-	NULL 	/* do_create_symbolic_link */
+	NULL, 	/* do_create_symbolic_link */
+	NULL, /* monitor_add */
+	NULL, /* monitor_cancel */
+	NULL, /* file_control */
+	NULL, /* forget_cache */
 };
 
 #if 0

@@ -56,7 +56,7 @@ struct GnomeVFSMonitorCallbackData {
 	char *info_uri;
 	GnomeVFSMonitorEventType event_type;
 	CallbackState send_state;
-	guint32 send_at;
+	gint32 send_at;
 };
 
 /* Number of seconds between consecutive events of the same type to the same file */
@@ -156,8 +156,7 @@ destroy_monitor_handle (GnomeVFSMonitorHandle *handle)
 
 	g_assert (no_live_callbacks (handle));
 	
-	g_list_foreach (handle->pending_callbacks, (GFunc) free_callback_data, NULL);
-	g_list_free (handle->pending_callbacks);
+	g_list_free_full (handle->pending_callbacks, (GDestroyNotify) free_callback_data);
 	handle->pending_callbacks = NULL;
 	
 	res = g_hash_table_remove (handle_hash, handle->method_handle);
@@ -217,7 +216,7 @@ actually_dispatch_callback (gpointer data)
 	GList *l, *next;
 	GList *dispatch;
 	struct timeval tv;
-	guint32 now;
+	gint32 now;
 
 	/* This function runs on the main loop, so it won't reenter,
 	 * although other threads may add stuff to the pending queue
@@ -343,7 +342,7 @@ send_uri_changes_now (GnomeVFSMonitorHandle *monitor_handle,
 static guint32
 get_min_delay  (GList *list, gint32 now)
 {
-	guint32 min_send_at;
+	gint32 min_send_at;
 	GnomeVFSMonitorCallbackData *callback_data;
 
 	min_send_at = G_MAXINT;
@@ -376,7 +375,7 @@ gnome_vfs_monitor_callback (GnomeVFSMethodHandle *method_handle,
 	GnomeVFSMonitorHandle *monitor_handle;
 	char *uri;
 	struct timeval tv;
-	guint32 now;
+	gint32 now;
 	guint32 delay;
 	GList *l;
 	DispatchData *ddata;

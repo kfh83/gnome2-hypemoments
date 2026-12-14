@@ -18,8 +18,8 @@ typedef struct _GnomeVFSClientCall GnomeVFSClientCall;
 struct _GnomeVFSClientCall {
 	BonoboObject parent;
 
-	GMutex *delay_finish_mutex;
-	GCond *delay_finish_cond;
+	GMutex delay_finish_mutex;
+	GCond delay_finish_cond;
 	gboolean delay_finish;
 };
 

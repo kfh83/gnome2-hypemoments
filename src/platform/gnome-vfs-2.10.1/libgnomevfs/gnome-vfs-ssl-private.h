@@ -26,11 +26,16 @@
 #ifndef GNOME_VFS_SSL_PRIVATE_H
 #define GNOME_VFS_SSL_PRIVATE_H
 
-#include <glib/gmacros.h>
+#include <glib.h>
+#include <libgnomevfs/gnome-vfs-ssl.h>
 
 G_BEGIN_DECLS
 
 void _gnome_vfs_ssl_init (void);
+GnomeVFSResult _gnome_vfs_ssl_create_for_host (GnomeVFSSSL **handle_return,
+					       gint fd,
+					       const char *host,
+					       GnomeVFSCancellation *cancellation);
 
 G_END_DECLS
 

@@ -10,6 +10,7 @@ foreach component : [
 	'GConf',
 	'libbonobo',
 	'gnome-mime-data',
+	'gnome-vfs',
 ]
 	subproject(component)
 endforeach

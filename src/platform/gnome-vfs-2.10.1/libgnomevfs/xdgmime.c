@@ -114,7 +114,8 @@ xdg_dir_time_list_free (XdgDirTimeList *list)
 }
 
 static int
-xdg_mime_init_from_directory (const char *directory)
+xdg_mime_init_from_directory (const char *directory,
+			      void       *user_data)
 {
   char *file_name;
   struct stat st;
@@ -380,7 +381,7 @@ xdg_mime_init (void)
       alias_list = _xdg_mime_alias_list_new ();
       parent_list = _xdg_mime_parent_list_new ();
 
-      xdg_run_command_on_dirs ((XdgDirectoryFunc) xdg_mime_init_from_directory,
+      xdg_run_command_on_dirs (xdg_mime_init_from_directory,
 			       NULL);
 
       need_reread = FALSE;

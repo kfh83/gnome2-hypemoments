@@ -41,8 +41,7 @@
 #include <dirent.h>
 #include <errno.h>
 #include <fcntl.h>
-#include <glib/gstrfuncs.h>
-#include <glib/gutils.h>
+#include <glib.h>
 #include <limits.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -54,7 +53,6 @@
 #include <string.h>
 #ifdef HAVE_FAM
 #include <fam.h>
-#include <glib/giochannel.h>
 #endif
 
 #ifdef HAVE_FAM
@@ -522,7 +520,6 @@ typedef struct {
 	DIR *dir;
 	GnomeVFSFileInfoOptions options;
 
-	struct dirent *current_entry;
 
 	gchar *name_buffer;
 	gchar *name_ptr;
@@ -541,9 +538,6 @@ directory_handle_new (GnomeVFSURI *uri,
 
 	result->uri = gnome_vfs_uri_ref (uri);
 	result->dir = dir;
-
-	/* Reserve extra space for readdir_r, see man page */
-	result->current_entry = g_malloc (sizeof (struct dirent) + GET_PATH_MAX() + 1);
 
 	full_name = get_path_from_uri (uri);
 	g_assert (full_name != NULL); /* already done by caller */
@@ -569,7 +563,6 @@ directory_handle_destroy (DirectoryHandle *directory_handle)
 {
 	gnome_vfs_uri_unref (directory_handle->uri);
 	g_free (directory_handle->name_buffer);
-	g_free (directory_handle->current_entry);
 	g_free (directory_handle);
 }
 
@@ -624,7 +617,7 @@ read_link (const gchar *full_name)
 			g_free (buffer);
 			return NULL;
 		}
-                if (read_size < size) {
+                if ((guint) read_size < size) {
 			buffer[read_size] = 0;
 			return buffer;
 		}
@@ -662,15 +655,12 @@ get_stat_info (GnomeVFSFileInfo *file_info,
 	       struct stat *statptr)
 {
 	struct stat statbuf;
-	gboolean followed_symlink;
 	gboolean is_symlink;
 	gboolean recursive;
 	char *link_file_path;
 	char *symlink_name;
 	char *symlink_dir;
 	char *newpath;
-	
-	followed_symlink = FALSE;
 	
 	recursive = FALSE;
 
@@ -700,7 +690,6 @@ get_stat_info (GnomeVFSFileInfo *file_info,
 			}
 		}
 		GNOME_VFS_FILE_INFO_SET_SYMLINK (file_info, TRUE);
-		followed_symlink = TRUE;
 	}
 
 	gnome_vfs_stat_to_file_info (file_info, statptr);
@@ -823,10 +812,6 @@ do_close_directory (GnomeVFSMethod *method,
 	return GNOME_VFS_OK;
 }
 
-#ifndef HAVE_READDIR_R
-G_LOCK_DEFINE_STATIC (readdir);
-#endif
-
 static GnomeVFSResult
 do_read_directory (GnomeVFSMethod *method,
 		   GnomeVFSMethodHandle *method_handle,
@@ -841,34 +826,9 @@ do_read_directory (GnomeVFSMethod *method,
 	handle = (DirectoryHandle *) method_handle;
 	
 	errno = 0;
-#ifdef HAVE_READDIR_R	
-	if (readdir_r (handle->dir, handle->current_entry, &result) != 0) {
-		/* Work around a Solaris bug.
-		 * readdir64_r returns -1 instead of 0 at EOF.
-		 */
-		if (errno == 0) {
-			return GNOME_VFS_ERROR_EOF;
-		}
-		return gnome_vfs_result_from_errno ();
-	}
-#else
-	G_LOCK (readdir);
-	errno = 0;
 	result = readdir (handle->dir);
-
-	if (result == NULL && errno != 0) {
-		GnomeVFSResult ret = gnome_vfs_result_from_errno ();
-		G_UNLOCK (readdir);
-		return ret;
-	}
-	if (result != NULL) {
-		memcpy (handle->current_entry, result, sizeof (struct dirent));
-	}
-	G_UNLOCK (readdir);
-#endif
-	
 	if (result == NULL) {
-		return GNOME_VFS_ERROR_EOF;
+		return errno == 0 ? GNOME_VFS_ERROR_EOF : gnome_vfs_result_from_errno ();
 	}
 
 	file_info->name = g_strdup (result->d_name);
@@ -1390,9 +1350,7 @@ read_saved_cached_trash_entries (void)
 	gboolean removed_item;
 
 	/* empty the old locally cached entries */
-	g_list_foreach (cached_trash_directories, 
-		(GFunc)destroy_cached_trash_entry, NULL);
-	g_list_free (cached_trash_directories);
+	g_list_free_full (cached_trash_directories, (GDestroyNotify) destroy_cached_trash_entry);
 	cached_trash_directories = NULL;
 
 	/* read in the entries from disk */

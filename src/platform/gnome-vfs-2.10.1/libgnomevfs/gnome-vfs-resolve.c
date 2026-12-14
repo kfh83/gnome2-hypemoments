@@ -47,9 +47,7 @@ Boston, MA 02111-1307, USA.
 #define RELOAD_TIMEVAL 2
 #endif
 
-#include <glib/gmem.h>
-#include <glib/gmessages.h>
-#include <glib/gthread.h>
+#include <glib.h>
 #include <glib-object.h>
 
 #include <libgnomevfs/gnome-vfs-resolve.h>
@@ -115,7 +113,7 @@ resolvehandle_from_hostent (struct hostent *he, GnomeVFSResolveHandle **handle)
 	   *handle = NULL;
 	   
 	   for (iter = he->h_addr_list; *iter != NULL; iter++) {
-			 g_memmove (aptr, *iter, he->h_length);
+			 memmove (aptr, *iter, he->h_length);
 			 addr = gnome_vfs_address_new_from_sockaddr (sa, addrlen);
 
 			 if (addr != NULL)
@@ -138,24 +136,24 @@ static gboolean
 restart_resolve (void)
 {
 #ifdef HAVE_RES_NINIT
-	   static GTimeVal last_reload = { 0, 0 };
-	   static GStaticMutex mutex = G_STATIC_MUTEX_INIT;
-	   GTimeVal now;
+	   static gint64 last_reload = 0;
+	   static GMutex mutex;
+	   gint64 now;
 	   gboolean ret;
 
-	   g_static_mutex_lock (&mutex);
-	   g_get_current_time (&now);
+	   g_mutex_lock (&mutex);
+	   now = g_get_monotonic_time ();
 	   
-	   if ((now.tv_sec - last_reload.tv_sec) > RELOAD_TIMEVAL) {
+	   if (last_reload == 0 || now - last_reload > RELOAD_TIMEVAL * G_USEC_PER_SEC) {
 
-			 last_reload.tv_sec = now.tv_sec;
+			 last_reload = now;
 			 ret = (res_ninit (&_res) == 0);
 	   } else {
 
 			 ret = FALSE;
 	   }
 	
-	   g_static_mutex_unlock (&mutex);
+	   g_mutex_unlock (&mutex);
 	   return ret;
 #else
 	   return FALSE;

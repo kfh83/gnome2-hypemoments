@@ -35,12 +35,7 @@
 #include <wchar.h>
 #endif
 
-#include <glib/garray.h>
-#include <glib/gmessages.h>
-#include <glib/gstrfuncs.h>
-#include <glib/gthread.h>
-#include <glib/gutils.h>
-#include <glib/gunicode.h>
+#include <glib.h>
 
 enum {
 	GNOME_VFS_TEXT_SNIFF_LENGTH = 256
@@ -65,7 +60,7 @@ _gnome_vfs_sniff_buffer_looks_like_text (GnomeVFSMimeSniffBuffer *sniff_buffer)
 		return FALSE;
 	}
 	
-	if (g_utf8_validate (sniff_buffer->buffer, 
+	if (g_utf8_validate ((gchar *) sniff_buffer->buffer, 
 			     sniff_buffer->buffer_length, (const gchar**)&end))
 	{
 		return TRUE;
@@ -78,7 +73,7 @@ _gnome_vfs_sniff_buffer_looks_like_text (GnomeVFSMimeSniffBuffer *sniff_buffer)
 
 		remaining_bytes -= (end-((gchar*)sniff_buffer->buffer));
 	
- 		if (g_utf8_get_char_validated(end, remaining_bytes) == -2)
+ 		if (g_utf8_get_char_validated(end, remaining_bytes) == (gunichar) -2)
 			return TRUE;
 #if defined(HAVE_WCTYPE_H) && defined (HAVE_MBRTOWC)
 		else {
@@ -87,8 +82,8 @@ _gnome_vfs_sniff_buffer_looks_like_text (GnomeVFSMimeSniffBuffer *sniff_buffer)
 			gchar *src, *end;
 			mbstate_t state;
 
-			src = sniff_buffer->buffer;
-			end = sniff_buffer->buffer + sniff_buffer->buffer_length;
+			src = (gchar *) sniff_buffer->buffer;
+			end = src + sniff_buffer->buffer_length;
 			
 			memset (&state, 0, sizeof (state));
 			while (src < end) {

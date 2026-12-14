@@ -85,24 +85,25 @@ static gboolean dont_use_hald = TRUE;
 GType
 gnome_vfs_volume_monitor_daemon_get_type (void)
 {
-	static GType volume_monitor_daemon_type = 0;
+	static gsize volume_monitor_daemon_type = 0;
 
-	if (!volume_monitor_daemon_type) {
+	if (g_once_init_enter (&volume_monitor_daemon_type)) {
 		static const GTypeInfo volume_monitor_daemon_info = {
 			sizeof (GnomeVFSVolumeMonitorDaemonClass),
 			NULL,		/* base_init */
 			NULL,		/* base_finalize */
-			(GClassInitFunc) gnome_vfs_volume_monitor_daemon_class_init,
+			(GClassInitFunc) G_CALLBACK (gnome_vfs_volume_monitor_daemon_class_init),
 			NULL,		/* class_finalize */
 			NULL,		/* class_data */
 			sizeof (GnomeVFSVolumeMonitorDaemon),
 			0,              /* n_preallocs */
-			(GInstanceInitFunc) gnome_vfs_volume_monitor_daemon_init
+			(GInstanceInitFunc) G_CALLBACK (gnome_vfs_volume_monitor_daemon_init),
+			NULL
 		};
 		
-		volume_monitor_daemon_type =
+		g_once_init_leave (&volume_monitor_daemon_type,
 			g_type_register_static (GNOME_VFS_TYPE_VOLUME_MONITOR, "GnomeVFSVolumeMonitorDaemon",
-						&volume_monitor_daemon_info, 0);
+						&volume_monitor_daemon_info, 0));
 	}
 	
 	return volume_monitor_daemon_type;
@@ -213,13 +214,9 @@ gnome_vfs_volume_monitor_daemon_finalize (GObject *object)
 		
 	_gnome_vfs_stop_monitoring_unix_mounts ();
 
-	g_list_foreach (volume_monitor_daemon->last_mtab,
-			(GFunc)_gnome_vfs_unix_mount_free, NULL);
-	g_list_free (volume_monitor_daemon->last_mtab);
+	g_list_free_full (volume_monitor_daemon->last_mtab, (GDestroyNotify) _gnome_vfs_unix_mount_free);
 	
-	g_list_foreach (volume_monitor_daemon->last_fstab,
-			(GFunc)_gnome_vfs_unix_mount_point_free, NULL);
-	g_list_free (volume_monitor_daemon->last_fstab);	
+	g_list_free_full (volume_monitor_daemon->last_fstab, (GDestroyNotify) _gnome_vfs_unix_mount_point_free);
 
 	gconf_client_notify_remove (volume_monitor_daemon->gconf_client,
 				    volume_monitor_daemon->connected_id);
@@ -586,7 +583,7 @@ get_drive_name (GnomeVFSVolumeMonitor *volume_monitor,
 	
 	name = g_path_get_basename (mount->mount_path);
 
-	for (i = 0; i < G_N_ELEMENTS (readable_table); i++) {
+	for (i = 0; i < (int) G_N_ELEMENTS (readable_table); i++) {
 		if (g_str_has_prefix (name, readable_table[i].machine)) {
 			rest = name + strlen (readable_table[i].machine);
 			if (rest[0] == 0) {
@@ -748,9 +745,7 @@ update_fstab_drives (GnomeVFSVolumeMonitorDaemon *volume_monitor_daemon)
 
 		g_list_free (added);
 		g_list_free (removed);
-		g_list_foreach (volume_monitor_daemon->last_fstab,
-				(GFunc)_gnome_vfs_unix_mount_point_free, NULL);
-		g_list_free (volume_monitor_daemon->last_fstab);
+		g_list_free_full (volume_monitor_daemon->last_fstab, (GDestroyNotify) _gnome_vfs_unix_mount_point_free);
 		volume_monitor_daemon->last_fstab = new_fstab;
 	}
 }
@@ -1017,9 +1012,7 @@ update_mtab_volumes (GnomeVFSVolumeMonitorDaemon *volume_monitor_daemon)
 		g_list_free (devices);
 		g_list_free (added);
 		g_list_free (removed);
-		g_list_foreach (volume_monitor_daemon->last_mtab,
-				(GFunc)_gnome_vfs_unix_mount_free, NULL);
-		g_list_free (volume_monitor_daemon->last_mtab);
+		g_list_free_full (volume_monitor_daemon->last_mtab, (GDestroyNotify) _gnome_vfs_unix_mount_free);
 		volume_monitor_daemon->last_mtab = new_mtab;
 	}
 }
@@ -1182,9 +1175,7 @@ update_connected_servers (GnomeVFSVolumeMonitorDaemon *volume_monitor_daemon)
 	
 	g_list_free (added);
 	g_list_free (removed);
-	g_list_foreach (volume_monitor_daemon->last_connected_servers,
-			(GFunc)connected_server_free, NULL);
-	g_list_free (volume_monitor_daemon->last_connected_servers);
+	g_list_free_full (volume_monitor_daemon->last_connected_servers, (GDestroyNotify) connected_server_free);
 	volume_monitor_daemon->last_connected_servers = new_servers;
 }
 

@@ -52,7 +52,7 @@
 
 /* Global variables used by the HTTP proxy config */
 static GConfClient *gl_client = NULL;
-static GMutex *gl_mutex = NULL;	/* This mutex protects preference values
+static GMutex gl_mutex;	/* This mutex protects preference values
 				 * and ensures serialization of authentication
 				 * hook callbacks       
 				 */
@@ -135,24 +135,21 @@ static gboolean
 host_port_from_string(const char *http_proxy,
 		      char **p_proxy_host, guint * p_proxy_port)
 {
-    char *port_part;
+    size_t host_length = strcspn(http_proxy, ":");
+    const char *port_part = http_proxy + host_length;
 
-    port_part = strchr(http_proxy, ':');
+    if (host_length == 0)
+	return FALSE;
 
-    if (port_part && '\0' != ++port_part && p_proxy_port) {
-	*p_proxy_port = (guint) strtoul(port_part, NULL, 10);
-    } else if (p_proxy_port) {
-	*p_proxy_port = DEFAULT_HTTP_PROXY_PORT;
+    if (p_proxy_port) {
+	if (port_part[0] == ':' && port_part[1] != '\0')
+	    *p_proxy_port = (guint) strtoul(port_part + 1, NULL, 10);
+	else
+	    *p_proxy_port = DEFAULT_HTTP_PROXY_PORT;
     }
 
-    if (p_proxy_host) {
-	if (port_part != http_proxy) {
-	    *p_proxy_host =
-		g_strndup(http_proxy, port_part - http_proxy - 1);
-	} else {
-	    return FALSE;
-	}
-    }
+    if (p_proxy_host)
+	*p_proxy_host = g_strndup(http_proxy, host_length);
 
     return TRUE;
 }
@@ -247,7 +244,7 @@ gboolean proxy_for_uri (GnomeVFSToplevelURI *toplevel_uri,
 
     ret = proxy_should_for_hostname (toplevel_uri->host_name);
 
-    g_mutex_lock (gl_mutex);
+    g_mutex_lock (&gl_mutex);
 
     if (ret && gl_http_proxy != NULL) {
 	ret = host_port_from_string(gl_http_proxy, &(proxy_info->host),
@@ -263,7 +260,7 @@ gboolean proxy_for_uri (GnomeVFSToplevelURI *toplevel_uri,
 	ret = FALSE;
     }
 
-    g_mutex_unlock(gl_mutex);
+    g_mutex_unlock(&gl_mutex);
 
     return ret;
 }
@@ -400,11 +397,9 @@ static void construct_gl_http_proxy(gboolean use_proxy)
     g_free(gl_http_proxy);
     gl_http_proxy = NULL;
 
-    g_slist_foreach(gl_ignore_hosts, (GFunc) g_free, NULL);
-    g_slist_free(gl_ignore_hosts);
+    g_slist_free_full (gl_ignore_hosts, g_free);
     gl_ignore_hosts = NULL;
-    g_slist_foreach(gl_ignore_addrs, (GFunc) g_free, NULL);
-    g_slist_free(gl_ignore_addrs);
+    g_slist_free_full (gl_ignore_addrs, g_free);
     gl_ignore_addrs = NULL;
 
     if (use_proxy) {
@@ -441,8 +436,7 @@ static void construct_gl_http_proxy(gboolean use_proxy)
 				       KEY_GCONF_HTTP_PROXY_IGNORE_HOSTS,
 				       GCONF_VALUE_STRING, NULL);
 	g_slist_foreach(ignore, (GFunc) parse_ignore_host, NULL);
-	g_slist_foreach(ignore, (GFunc) g_free, NULL);
-	g_slist_free(ignore);
+	g_slist_free_full (ignore, g_free);
 	ignore = NULL;
     }
 }
@@ -499,7 +493,7 @@ notify_gconf_value_changed(GConfClient * client,
 	|| strcmp(key, KEY_GCONF_HTTP_PROXY_PORT) == 0) {
 	gboolean use_proxy_value;
 
-	g_mutex_lock(gl_mutex);
+	g_mutex_lock(&gl_mutex);
 
 	/* Check and see if we are using the proxy */
 	use_proxy_value =
@@ -507,20 +501,20 @@ notify_gconf_value_changed(GConfClient * client,
 				  KEY_GCONF_USE_HTTP_PROXY, NULL);
 	construct_gl_http_proxy(use_proxy_value);
 
-	g_mutex_unlock(gl_mutex);
+	g_mutex_unlock(&gl_mutex);
     } else if (strcmp(key, KEY_GCONF_HTTP_AUTH_USER) == 0
 	       || strcmp(key, KEY_GCONF_HTTP_AUTH_PW) == 0
 	       || strcmp(key, KEY_GCONF_HTTP_USE_AUTH) == 0) {
 	gboolean use_proxy_auth;
 
-	g_mutex_lock(gl_mutex);
+	g_mutex_lock(&gl_mutex);
 
 	use_proxy_auth =
 	    gconf_client_get_bool(gl_client,
 				  KEY_GCONF_HTTP_USE_AUTH, NULL);
 	set_proxy_auth(use_proxy_auth);
 
-	g_mutex_unlock(gl_mutex);
+	g_mutex_unlock(&gl_mutex);
     }
 }
 
@@ -531,7 +525,6 @@ void proxy_init(void)
     gboolean use_proxy_auth;
 
     gl_client = gconf_client_get_default();
-    gl_mutex = g_mutex_new();
 
     gconf_client_add_dir(gl_client, PATH_GCONF_GNOME_VFS,
 			 GCONF_CLIENT_PRELOAD_ONELEVEL, &gconf_error);

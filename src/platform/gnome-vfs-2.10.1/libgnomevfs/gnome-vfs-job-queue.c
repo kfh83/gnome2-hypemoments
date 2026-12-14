@@ -26,7 +26,7 @@
 #include "gnome-vfs-job-slave.h"
 #include <libgnomevfs/gnome-vfs-job-limit.h>
 
-#include <glib/gtree.h>
+#include <glib.h>
 #include <unistd.h>
 
 #undef QUEUE_DEBUG
@@ -63,7 +63,7 @@ static float max_decrease;
 typedef GTree JobQueueType;
 
 /* This mutex protects these */
-static GStaticMutex job_queue_lock = G_STATIC_MUTEX_INIT;
+static GMutex job_queue_lock;
 static JobQueueType *job_queue;
 static int running_job_count;
 static int job_id;
@@ -264,7 +264,7 @@ _gnome_vfs_job_queue_run (void)
 {
 	GnomeVFSJob *job_to_run;
 
-	g_static_mutex_lock (&job_queue_lock);
+	g_mutex_lock (&job_queue_lock);
 
 	running_job_count--;
 	Q_DEBUG (("job finished;\t\t\t\t       %d jobs running, %d waiting\n",
@@ -282,10 +282,10 @@ _gnome_vfs_job_queue_run (void)
 				 job_to_run->priority,
 				 running_job_count,
 				 job_queue_length));
-			g_static_mutex_unlock (&job_queue_lock);
+			g_mutex_unlock (&job_queue_lock);
 			_gnome_vfs_job_create_slave (job_to_run);
 		} else {
-			g_static_mutex_unlock (&job_queue_lock);
+			g_mutex_unlock (&job_queue_lock);
 			Q_DEBUG (("waiting job is too low priority (%2d) to start;"
 				 " %d jobs running, %d waiting\n",
 				 job_to_run->priority,
@@ -293,7 +293,7 @@ _gnome_vfs_job_queue_run (void)
 				 job_queue_length));
 		}
 	} else {
-		g_static_mutex_unlock (&job_queue_lock);
+		g_mutex_unlock (&job_queue_lock);
 		Q_DEBUG (("the queue is empty;\t\t\t       %d jobs running\n", running_job_count));
 	}
 }
@@ -301,7 +301,7 @@ _gnome_vfs_job_queue_run (void)
 gboolean
 _gnome_vfs_job_schedule (GnomeVFSJob *job)
 {
-	g_static_mutex_lock (&job_queue_lock);
+	g_mutex_lock (&job_queue_lock);
       	if (!job_can_start (job->priority)) {
 	  	job_queue_add (job);
 		Q_DEBUG (("adding a %2d priority job to the queue;"
@@ -309,14 +309,14 @@ _gnome_vfs_job_schedule (GnomeVFSJob *job)
 			 job->priority,
 			 running_job_count,
 			 job_queue_length));
-		g_static_mutex_unlock (&job_queue_lock);
+		g_mutex_unlock (&job_queue_lock);
 	} else {
 		running_job_count++;
 		Q_DEBUG (("starting a %2d priority job;\t\t       %d jobs running, %d waiting\n",
 			job->priority,
 			running_job_count,
 			job_queue_length));
-		g_static_mutex_unlock (&job_queue_lock);
+		g_mutex_unlock (&job_queue_lock);
 		_gnome_vfs_job_create_slave (job);
 	}
 	return TRUE;
@@ -337,11 +337,11 @@ gnome_vfs_async_set_job_limit (int limit)
 			   LIMIT_FUNCTION_LOWER_BOUND);
 		return;
 	}
-	g_static_mutex_lock (&job_queue_lock);
+	g_mutex_lock (&job_queue_lock);
 	thread_count_limit = limit;
 	max_decrease = (float)thread_count_limit - LIMIT_FUNCTION_LOWER_BOUND;
 	Q_DEBUG (("changing the thread count limit to %d\n", limit));
-	g_static_mutex_unlock (&job_queue_lock);
+	g_mutex_unlock (&job_queue_lock);
 }
 
 /**
@@ -361,9 +361,9 @@ gnome_vfs_async_get_job_limit (void)
 void
 _gnome_vfs_job_queue_shutdown (void)
 {
-	g_static_mutex_lock (&job_queue_lock);
+	g_mutex_lock (&job_queue_lock);
 
 	job_queue_destroy ();
 
-	g_static_mutex_unlock (&job_queue_lock);
+	g_mutex_unlock (&job_queue_lock);
 }

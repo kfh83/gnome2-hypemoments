@@ -16,23 +16,23 @@ BONOBO_CLASS_BOILERPLATE_FULL(
 	BONOBO_TYPE_OBJECT);
 
 
-static GStaticPrivate daemon_client_call_private = G_STATIC_PRIVATE_INIT;
+static GPrivate daemon_client_call_private = G_PRIVATE_INIT (NULL);
 
 
 GNOME_VFS_ClientCall
 _gnome_vfs_daemon_get_current_daemon_client_call (void)
 {
-	return (GNOME_VFS_ClientCall) g_static_private_get (&daemon_client_call_private);
+	return (GNOME_VFS_ClientCall) g_private_get (&daemon_client_call_private);
 }
 
 void
 gnome_vfs_daemon_set_current_daemon_client_call (GNOME_VFS_ClientCall client_call)
 {
-	g_static_private_set (&daemon_client_call_private, client_call, NULL);
+	g_private_set (&daemon_client_call_private, client_call);
 }
 
 
-static GStaticPrivate client_call_private = G_STATIC_PRIVATE_INIT;
+static GPrivate client_call_private = G_PRIVATE_INIT ((GDestroyNotify) G_CALLBACK (bonobo_object_unref));
 
 static void
 gnome_vfs_client_call_finalize (GObject *object)
@@ -40,8 +40,8 @@ gnome_vfs_client_call_finalize (GObject *object)
 	GnomeVFSClientCall *client_call;
 
 	client_call = GNOME_VFS_CLIENT_CALL (object);
-	g_mutex_free (client_call->delay_finish_mutex);
-	g_cond_free (client_call->delay_finish_cond);
+	g_mutex_clear (&client_call->delay_finish_mutex);
+	g_cond_clear (&client_call->delay_finish_cond);
 	
 	BONOBO_CALL_PARENT (G_OBJECT_CLASS, finalize, (object));
 }
@@ -50,8 +50,8 @@ static void
 gnome_vfs_client_call_instance_init (GnomeVFSClientCall *client_call)
 {
 	
-	client_call->delay_finish_cond = g_cond_new ();
-	client_call->delay_finish_mutex = g_mutex_new ();
+	g_cond_init (&client_call->delay_finish_cond);
+	g_mutex_init (&client_call->delay_finish_mutex);
 	client_call->delay_finish = FALSE;
 }
 
@@ -80,20 +80,20 @@ gnome_vfs_client_call_class_init (GnomeVFSClientCallClass *klass)
 void
 _gnome_vfs_client_call_delay_finish (GnomeVFSClientCall *client_call)
 {
-	g_mutex_lock (client_call->delay_finish_mutex);
+	g_mutex_lock (&client_call->delay_finish_mutex);
 	g_assert (!client_call->delay_finish);
 	client_call->delay_finish = TRUE;
-	g_mutex_unlock (client_call->delay_finish_mutex);
+	g_mutex_unlock (&client_call->delay_finish_mutex);
 }
 
 void
 _gnome_vfs_client_call_delay_finish_done (GnomeVFSClientCall *client_call)
 {
-	g_mutex_lock (client_call->delay_finish_mutex);
+	g_mutex_lock (&client_call->delay_finish_mutex);
 	g_assert (client_call->delay_finish);
 	client_call->delay_finish = FALSE;
-	g_cond_signal (client_call->delay_finish_cond);
-	g_mutex_unlock (client_call->delay_finish_mutex);
+	g_cond_signal (&client_call->delay_finish_cond);
+	g_mutex_unlock (&client_call->delay_finish_mutex);
 }
 
 GnomeVFSClientCall *
@@ -102,7 +102,7 @@ _gnome_vfs_client_call_get (GnomeVFSContext *context)
 	GnomeVFSClientCall *client_call;
 	GnomeVFSCancellation *cancellation;
 
-	client_call = g_static_private_get (&client_call_private);
+	client_call = g_private_get (&client_call_private);
 
 	/* DAEMON-TODO: If this is called on non-vfs threads the client_call
 	 * object won't be destroyed at gnome_vfs_shutdown() time, except for
@@ -114,8 +114,7 @@ _gnome_vfs_client_call_get (GnomeVFSContext *context)
 					    "poa", _gnome_vfs_get_client_poa (),
 					    NULL);
 		ORBit_ObjectAdaptor_object_bind_to_current_thread (BONOBO_OBJREF (client_call));
-		g_static_private_set (&client_call_private,
-				      client_call, (GDestroyNotify)bonobo_object_unref);
+		g_private_set (&client_call_private, client_call);
 	}
 
 	if (context != NULL) {
@@ -133,13 +132,7 @@ _gnome_vfs_client_call_get (GnomeVFSContext *context)
 void
 _gnome_vfs_client_call_destroy (void)
 {
-	GnomeVFSClientCall *client_call;
-	client_call = g_static_private_get (&client_call_private);
-
-	if (client_call != NULL) {
-		g_static_private_set (&client_call_private,
-				      NULL, NULL);
-	}	
+	g_private_replace (&client_call_private, NULL);
 }
 
 
@@ -157,11 +150,11 @@ _gnome_vfs_client_call_finished (GnomeVFSClientCall *client_call,
 		}
 	}
 
-	g_mutex_lock (client_call->delay_finish_mutex);
+	g_mutex_lock (&client_call->delay_finish_mutex);
 	if (client_call->delay_finish) {
-		g_cond_wait (client_call->delay_finish_cond,
-			     client_call->delay_finish_mutex);
+		g_cond_wait (&client_call->delay_finish_cond,
+			     &client_call->delay_finish_mutex);
 	}
 	g_assert (!client_call->delay_finish);
-	g_mutex_unlock (client_call->delay_finish_mutex);
+	g_mutex_unlock (&client_call->delay_finish_mutex);
 }

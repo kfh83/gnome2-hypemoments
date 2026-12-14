@@ -196,7 +196,7 @@ vfs_seek (PortableServer_Servant stream,
 		return -1;
 	}
        
-	result = gnome_vfs_tell (sfs->handle, &where);
+	result = gnome_vfs_tell (sfs->handle, (GnomeVFSFileSize *) &where);
 	
 	if (result != GNOME_VFS_OK) {
 		CORBA_exception_set (ev, CORBA_USER_EXCEPTION,
@@ -282,26 +282,27 @@ bonobo_stream_vfs_class_init (BonoboStreamVfsClass *klass)
 GType
 bonobo_stream_vfs_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		GTypeInfo info = {
 			sizeof (BonoboStreamVfsClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) bonobo_stream_vfs_class_init,
+			(GClassInitFunc) G_CALLBACK (bonobo_stream_vfs_class_init),
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (BonoboStreamVfs),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) NULL
+			(GInstanceInitFunc) NULL,
+			NULL
 		};
 
-		type = bonobo_type_unique (
+		g_once_init_leave (&type, bonobo_type_unique (
 			BONOBO_OBJECT_TYPE,
 			POA_Bonobo_Stream__init, NULL,
 			G_STRUCT_OFFSET (BonoboStreamVfsClass, epv),
-			&info, "BonoboStreamVFS");
+			&info, "BonoboStreamVFS"));
 	}
 
 	return type;

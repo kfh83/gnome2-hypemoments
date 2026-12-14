@@ -24,18 +24,17 @@
 #include "gnome-vfs-async-job-map.h"
 
 #include "gnome-vfs-job.h"
-#include <glib/ghash.h>
-#include <glib/gmessages.h>
+#include <glib.h>
 
 /* job map bits guarded by this lock */
-static GStaticRecMutex async_job_map_lock = G_STATIC_REC_MUTEX_INIT;
+static GRecMutex async_job_map_lock;
 static guint async_job_map_next_id;
 static int async_job_map_locked = 0;
 static gboolean async_job_map_shutting_down;
 static GHashTable *async_job_map;
 
 /* callback map bits guarded by this lock */
-static GStaticMutex async_job_callback_map_lock = G_STATIC_MUTEX_INIT;
+static GMutex async_job_callback_map_lock;
 static GHashTable *async_job_callback_map;
 static guint async_job_callback_map_next_id;
 
@@ -162,7 +161,7 @@ _gnome_vfs_async_job_map_shutdown (void)
 void 
 _gnome_vfs_async_job_map_lock (void)
 {
-	g_static_rec_mutex_lock (&async_job_map_lock);
+	g_rec_mutex_lock (&async_job_map_lock);
 	async_job_map_locked++;
 }
 
@@ -170,7 +169,7 @@ void
 _gnome_vfs_async_job_map_unlock (void)
 {
 	async_job_map_locked--;
-	g_static_rec_mutex_unlock (&async_job_map_lock);
+	g_rec_mutex_unlock (&async_job_map_lock);
 }
 
 void 
@@ -186,7 +185,7 @@ _gnome_vfs_async_job_callback_valid (guint     callback_id,
 {
 	GnomeVFSNotifyResult *notify_result;
 	
-	g_static_mutex_lock (&async_job_callback_map_lock);
+	g_mutex_lock (&async_job_callback_map_lock);
 	
 	if (async_job_callback_map == NULL) {
 		g_assert (async_job_map_shutting_down);
@@ -200,7 +199,7 @@ _gnome_vfs_async_job_callback_valid (guint     callback_id,
 	*valid = notify_result != NULL;
 	*cancelled = notify_result != NULL && notify_result->cancelled;
 
-	g_static_mutex_unlock (&async_job_callback_map_lock);
+	g_mutex_unlock (&async_job_callback_map_lock);
 }
 
 gboolean 
@@ -208,7 +207,7 @@ _gnome_vfs_async_job_add_callback (GnomeVFSJob *job, GnomeVFSNotifyResult *notif
 {
 	gboolean cancelled;
 
-	g_static_mutex_lock (&async_job_callback_map_lock);
+	g_mutex_lock (&async_job_callback_map_lock);
 
 	g_assert (!async_job_map_shutting_down);
 	
@@ -233,7 +232,7 @@ _gnome_vfs_async_job_add_callback (GnomeVFSJob *job, GnomeVFSNotifyResult *notif
 		g_hash_table_insert (async_job_callback_map, GUINT_TO_POINTER (notify_result->callback_id),
 			notify_result);
 	}
-	g_static_mutex_unlock (&async_job_callback_map_lock);
+	g_mutex_unlock (&async_job_callback_map_lock);
 	
 	return !cancelled;
 }
@@ -244,11 +243,11 @@ _gnome_vfs_async_job_remove_callback (guint callback_id)
 	g_assert (async_job_callback_map != NULL);
 
 	JOB_DEBUG (("removing callback %d ", callback_id));
-	g_static_mutex_lock (&async_job_callback_map_lock);
+	g_mutex_lock (&async_job_callback_map_lock);
 
 	g_hash_table_remove (async_job_callback_map, GUINT_TO_POINTER (callback_id));
 
-	g_static_mutex_unlock (&async_job_callback_map_lock);
+	g_mutex_unlock (&async_job_callback_map_lock);
 }
 
 static void
@@ -269,7 +268,7 @@ callback_map_cancel_one (gpointer key, gpointer value, gpointer user_data)
 void
 _gnome_vfs_async_job_cancel_job_and_callbacks (GnomeVFSAsyncHandle *job_handle, GnomeVFSJob *job)
 {
-	g_static_mutex_lock (&async_job_callback_map_lock);
+	g_mutex_lock (&async_job_callback_map_lock);
 	
 	if (job != NULL) {
 		job->cancelled = TRUE;
@@ -283,18 +282,18 @@ _gnome_vfs_async_job_cancel_job_and_callbacks (GnomeVFSAsyncHandle *job_handle, 
 				      callback_map_cancel_one, job_handle);
 	}
 
-	g_static_mutex_unlock (&async_job_callback_map_lock);
+	g_mutex_unlock (&async_job_callback_map_lock);
 }
 
 void
 async_job_callback_map_destroy (void)
 {
-	g_static_mutex_lock (&async_job_callback_map_lock);
+	g_mutex_lock (&async_job_callback_map_lock);
 
 	if (async_job_callback_map) {
 		g_hash_table_destroy (async_job_callback_map);
 		async_job_callback_map = NULL;
 	}
 
-	g_static_mutex_unlock (&async_job_callback_map_lock);
+	g_mutex_unlock (&async_job_callback_map_lock);
 }

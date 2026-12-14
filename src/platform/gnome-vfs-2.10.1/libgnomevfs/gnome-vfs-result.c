@@ -25,7 +25,7 @@
 #include "gnome-vfs-result.h"
 
 #include "gnome-vfs-i18n.h"
-#include <glib/gtypes.h>
+#include <glib.h>
 #include <errno.h>
 #include <netdb.h>
 

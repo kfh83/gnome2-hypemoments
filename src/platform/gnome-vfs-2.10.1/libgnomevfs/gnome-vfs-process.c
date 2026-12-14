@@ -30,12 +30,7 @@
 
 #include "gnome-vfs-private-utils.h"
 #include <errno.h>
-#include <glib/gconvert.h> /* workaround for giochannel.h bug */
-#include <glib/ghash.h>
-#include <glib/giochannel.h>
-#include <glib/gstrfuncs.h>
-#include <glib/gmessages.h>
-#include <glib/gmem.h>
+#include <glib.h>
 #include <signal.h>
 #include <string.h>
 #include <sys/types.h>
@@ -105,16 +100,16 @@ wake_up (GIOChannel *source,
 	 gpointer data)
 {
 	GnomeVFSProcess *process;
-	GIOError result;
+	GIOStatus result;
 	gsize bytes_read;
 	gint status;
 
 	do {
 		result = g_io_channel_read_chars (source, (gchar *) &process,
 						  sizeof (process), &bytes_read, NULL);
-	} while (result == G_IO_ERROR_AGAIN);
-	if (result != G_IO_ERROR_NONE) {
-		g_warning (__FILE__ ": Cannot read from the notification channel (error %d)",
+	} while (result == G_IO_STATUS_AGAIN);
+	if (result != G_IO_STATUS_NORMAL) {
+		g_warning (__FILE__ ": Cannot read from the notification channel (status %d)",
 			   result);
 		return TRUE;
 	}
@@ -122,9 +117,9 @@ wake_up (GIOChannel *source,
 	do {
 		result = g_io_channel_read_chars (source, (gchar *) &status,
 						  sizeof (status), &bytes_read, NULL);
-	} while (result == G_IO_ERROR_AGAIN);
-	if (result != G_IO_ERROR_NONE) {
-		g_warning (__FILE__ ": Cannot read from the notification channel (error %d)",
+	} while (result == G_IO_STATUS_AGAIN);
+	if (result != G_IO_STATUS_NORMAL) {
+		g_warning (__FILE__ ": Cannot read from the notification channel (status %d)",
 			   result);
 		return TRUE;
 	}
@@ -167,6 +162,9 @@ _gnome_vfs_process_init (void)
 	sigaction (SIGCHLD, &sigchld_action, &old_sigchld_action);
 
 	wake_up_channel_in = g_io_channel_unix_new (pipe_fd[0]);
+	/* The messages are binary. */
+	g_io_channel_set_encoding (wake_up_channel_in, NULL, NULL);
+	g_io_channel_set_buffered (wake_up_channel_in, FALSE);
 	wake_up_channel_out_fd = pipe_fd[1];
 
 	g_io_add_watch (wake_up_channel_in, G_IO_IN, wake_up, NULL);

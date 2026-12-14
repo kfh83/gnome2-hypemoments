@@ -33,8 +33,7 @@
 #include "gnome-vfs-ops.h"
 #include "gnome-vfs-uri.h"
 #include <errno.h>
-#include <glib/gmessages.h>
-#include <glib/gstrfuncs.h>
+#include <glib.h>
 #include <gconf/gconf-client.h>
 #include <stdlib.h>
 #include <string.h>
@@ -71,7 +70,7 @@ find_next_slash (const char *path, int current_offset)
 {
 	const char *match;
 	
-	g_assert (current_offset <= strlen (path));
+	g_assert ((gsize) current_offset <= strlen (path));
 	
 	match = strchr (path + current_offset, GNOME_VFS_URI_PATH_CHR);
 	return match == NULL ? -1 : match - path;

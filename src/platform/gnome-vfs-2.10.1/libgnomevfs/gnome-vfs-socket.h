@@ -29,7 +29,7 @@
 #ifndef GNOME_VFS_SOCKET_H
 #define GNOME_VFS_SOCKET_H
 
-#include <glib/gtypes.h>
+#include <glib.h>
 #include <libgnomevfs/gnome-vfs-cancellation.h>
 #include <libgnomevfs/gnome-vfs-file-size.h>
 #include <libgnomevfs/gnome-vfs-result.h>
@@ -52,9 +52,11 @@ typedef GnomeVFSResult (*GnomeVFSSocketWriteFunc) (gpointer connection,
 typedef void           (*GnomeVFSSocketCloseFunc) (gpointer connection,
 						   GnomeVFSCancellation *cancellation);
 
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 typedef GnomeVFSResult (*GnomeVFSSocketSetTimeoutFunc) (gpointer connection,
 							GTimeVal *timeout,
 							GnomeVFSCancellation *cancellation);
+G_GNUC_END_IGNORE_DEPRECATIONS
 
 typedef struct {
   GnomeVFSSocketReadFunc read;
@@ -78,10 +80,12 @@ GnomeVFSResult  gnome_vfs_socket_read    (GnomeVFSSocket     *socket,
 					  GnomeVFSFileSize    bytes, 
 					  GnomeVFSFileSize   *bytes_read,
 					  GnomeVFSCancellation *cancellation);
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 GnomeVFSResult  gnome_vfs_socket_set_timeout
 					 (GnomeVFSSocket *socket,
 					  GTimeVal *timeout,
 					  GnomeVFSCancellation *cancellation);
+G_GNUC_END_IGNORE_DEPRECATIONS
 void            gnome_vfs_socket_free   (GnomeVFSSocket *socket);
 G_END_DECLS
 

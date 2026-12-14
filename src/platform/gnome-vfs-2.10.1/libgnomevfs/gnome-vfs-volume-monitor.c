@@ -50,24 +50,25 @@ static guint volume_monitor_signals [LAST_SIGNAL] = { 0 };
 GType
 gnome_vfs_volume_monitor_get_type (void)
 {
-	static GType volume_monitor_type = 0;
+	static gsize volume_monitor_type = 0;
 
-	if (!volume_monitor_type) {
+	if (g_once_init_enter (&volume_monitor_type)) {
 		static const GTypeInfo volume_monitor_info = {
 			sizeof (GnomeVFSVolumeMonitorClass),
 			NULL,		/* base_init */
 			NULL,		/* base_finalize */
-			(GClassInitFunc) gnome_vfs_volume_monitor_class_init,
+			(GClassInitFunc) G_CALLBACK (gnome_vfs_volume_monitor_class_init),
 			NULL,		/* class_finalize */
 			NULL,		/* class_data */
 			sizeof (GnomeVFSVolumeMonitor),
 			0,              /* n_preallocs */
-			(GInstanceInitFunc) gnome_vfs_volume_monitor_init
+			(GInstanceInitFunc) G_CALLBACK (gnome_vfs_volume_monitor_init),
+			NULL
 		};
 		
-		volume_monitor_type =
+		g_once_init_leave (&volume_monitor_type,
 			g_type_register_static (G_TYPE_OBJECT, "GnomeVFSVolumeMonitor",
-						&volume_monitor_info, 0);
+						&volume_monitor_info, 0));
 	}
 	
 	return volume_monitor_type;
@@ -141,7 +142,7 @@ gnome_vfs_volume_monitor_init (GnomeVFSVolumeMonitor *volume_monitor)
 {
 	volume_monitor->priv = g_new0 (GnomeVFSVolumeMonitorPrivate, 1);
 
-	volume_monitor->priv->mutex = g_mutex_new ();
+	g_mutex_init (&volume_monitor->priv->mutex);
 }
 
 G_LOCK_DEFINE_STATIC (volume_monitor_ref);
@@ -208,24 +209,14 @@ gnome_vfs_volume_monitor_finalize (GObject *object)
 
 	priv = volume_monitor->priv;
 	
-	g_list_foreach (priv->mtab_volumes,
-			(GFunc)gnome_vfs_volume_unref, NULL);
-	g_list_free (priv->mtab_volumes);
-	g_list_foreach (priv->server_volumes,
-			(GFunc)gnome_vfs_volume_unref, NULL);
-	g_list_free (priv->server_volumes);
-	g_list_foreach (priv->vfs_volumes,
-			(GFunc)gnome_vfs_volume_unref, NULL);
-	g_list_free (priv->vfs_volumes);
+	g_list_free_full (priv->mtab_volumes, (GDestroyNotify) gnome_vfs_volume_unref);
+	g_list_free_full (priv->server_volumes, (GDestroyNotify) gnome_vfs_volume_unref);
+	g_list_free_full (priv->vfs_volumes, (GDestroyNotify) gnome_vfs_volume_unref);
 
-	g_list_foreach (priv->fstab_drives,
-			(GFunc)gnome_vfs_drive_unref, NULL);
-	g_list_free (priv->fstab_drives);
-	g_list_foreach (priv->vfs_drives,
-			(GFunc)gnome_vfs_drive_unref, NULL);
-	g_list_free (priv->vfs_drives);
+	g_list_free_full (priv->fstab_drives, (GDestroyNotify) gnome_vfs_drive_unref);
+	g_list_free_full (priv->vfs_drives, (GDestroyNotify) gnome_vfs_drive_unref);
 	
-	g_mutex_free (priv->mutex);
+	g_mutex_clear (&priv->mutex);
 	g_free (priv);
 	volume_monitor->priv = NULL;
 	
@@ -479,13 +470,13 @@ gnome_vfs_volume_monitor_get_volume_by_id (GnomeVFSVolumeMonitor *volume_monitor
 	GList *l;
 	GnomeVFSVolume *vol;
 
-	g_mutex_lock (volume_monitor->priv->mutex);
+	g_mutex_lock (&volume_monitor->priv->mutex);
 	
 	for (l = volume_monitor->priv->mtab_volumes; l != NULL; l = l->next) {
 		vol = l->data;
 		if (vol->priv->id == id) {
 			gnome_vfs_volume_ref (vol);
-			g_mutex_unlock (volume_monitor->priv->mutex);
+			g_mutex_unlock (&volume_monitor->priv->mutex);
 			return vol;
 		}
 	}
@@ -493,7 +484,7 @@ gnome_vfs_volume_monitor_get_volume_by_id (GnomeVFSVolumeMonitor *volume_monitor
 		vol = l->data;
 		if (vol->priv->id == id) {
 			gnome_vfs_volume_ref (vol);
-			g_mutex_unlock (volume_monitor->priv->mutex);
+			g_mutex_unlock (&volume_monitor->priv->mutex);
 			return vol;
 		}
 	}
@@ -501,12 +492,12 @@ gnome_vfs_volume_monitor_get_volume_by_id (GnomeVFSVolumeMonitor *volume_monitor
 		vol = l->data;
 		if (vol->priv->id == id) {
 			gnome_vfs_volume_ref (vol);
-			g_mutex_unlock (volume_monitor->priv->mutex);
+			g_mutex_unlock (&volume_monitor->priv->mutex);
 			return vol;
 		}
 	}
 	
-	g_mutex_unlock (volume_monitor->priv->mutex);
+	g_mutex_unlock (&volume_monitor->priv->mutex);
 
 	return NULL;
 }
@@ -533,13 +524,13 @@ gnome_vfs_volume_monitor_get_drive_by_id  (GnomeVFSVolumeMonitor *volume_monitor
 	GList *l;
 	GnomeVFSDrive *drive;
 
-	g_mutex_lock (volume_monitor->priv->mutex);
+	g_mutex_lock (&volume_monitor->priv->mutex);
 
 	for (l = volume_monitor->priv->fstab_drives; l != NULL; l = l->next) {
 		drive = l->data;
 		if (drive->priv->id == id) {
 			gnome_vfs_drive_ref (drive);
-			g_mutex_unlock (volume_monitor->priv->mutex);
+			g_mutex_unlock (&volume_monitor->priv->mutex);
 			return drive;
 		}
 	}
@@ -547,12 +538,12 @@ gnome_vfs_volume_monitor_get_drive_by_id  (GnomeVFSVolumeMonitor *volume_monitor
 		drive = l->data;
 		if (drive->priv->id == id) {
 			gnome_vfs_drive_ref (drive);
-			g_mutex_unlock (volume_monitor->priv->mutex);
+			g_mutex_unlock (&volume_monitor->priv->mutex);
 			return drive;
 		}
 	}
 
-	g_mutex_unlock (volume_monitor->priv->mutex);
+	g_mutex_unlock (&volume_monitor->priv->mutex);
 	
 	return NULL;
 }
@@ -609,7 +600,7 @@ _gnome_vfs_volume_monitor_mounted (GnomeVFSVolumeMonitor *volume_monitor,
 {
 	gnome_vfs_volume_ref (volume);
 	
-	g_mutex_lock (volume_monitor->priv->mutex);
+	g_mutex_lock (&volume_monitor->priv->mutex);
 	switch (volume->priv->volume_type) {
 	case GNOME_VFS_VOLUME_TYPE_MOUNTPOINT:
 		volume_monitor->priv->mtab_volumes = g_list_prepend (volume_monitor->priv->mtab_volumes,
@@ -628,7 +619,7 @@ _gnome_vfs_volume_monitor_mounted (GnomeVFSVolumeMonitor *volume_monitor,
 	}
 		
 	volume->priv->is_mounted = 1;
-	g_mutex_unlock (volume_monitor->priv->mutex);
+	g_mutex_unlock (&volume_monitor->priv->mutex);
 	
 	g_signal_emit (volume_monitor, volume_monitor_signals[VOLUME_MOUNTED], 0, volume);
 }
@@ -638,12 +629,12 @@ _gnome_vfs_volume_monitor_unmounted (GnomeVFSVolumeMonitor *volume_monitor,
 				     GnomeVFSVolume        *volume)
 {
 	GnomeVFSDrive *drive;
-	g_mutex_lock (volume_monitor->priv->mutex);
+	g_mutex_lock (&volume_monitor->priv->mutex);
 	volume_monitor->priv->mtab_volumes = g_list_remove (volume_monitor->priv->mtab_volumes, volume);
 	volume_monitor->priv->server_volumes = g_list_remove (volume_monitor->priv->server_volumes, volume);
 	volume_monitor->priv->vfs_volumes = g_list_remove (volume_monitor->priv->vfs_volumes, volume);
 	volume->priv->is_mounted = 0;
-	g_mutex_unlock (volume_monitor->priv->mutex);
+	g_mutex_unlock (&volume_monitor->priv->mutex);
 
 	g_signal_emit (volume_monitor, volume_monitor_signals[VOLUME_UNMOUNTED], 0, volume);
 	
@@ -663,10 +654,10 @@ _gnome_vfs_volume_monitor_connected (GnomeVFSVolumeMonitor *volume_monitor,
 {
 	gnome_vfs_drive_ref (drive);
 	
-	g_mutex_lock (volume_monitor->priv->mutex);
+	g_mutex_lock (&volume_monitor->priv->mutex);
 	volume_monitor->priv->fstab_drives = g_list_prepend (volume_monitor->priv->fstab_drives, drive);
 	drive->priv->is_connected = 1;
-	g_mutex_unlock (volume_monitor->priv->mutex);
+	g_mutex_unlock (&volume_monitor->priv->mutex);
 	
 	g_signal_emit (volume_monitor, volume_monitor_signals[DRIVE_CONNECTED], 0, drive);
 	
@@ -679,10 +670,10 @@ _gnome_vfs_volume_monitor_disconnected (GnomeVFSVolumeMonitor *volume_monitor,
 	GList *vol_list;
 	GList *current_vol;
 	
-	g_mutex_lock (volume_monitor->priv->mutex);
+	g_mutex_lock (&volume_monitor->priv->mutex);
 	volume_monitor->priv->fstab_drives = g_list_remove (volume_monitor->priv->fstab_drives, drive);
 	drive->priv->is_connected = 0;
-	g_mutex_unlock (volume_monitor->priv->mutex);
+	g_mutex_unlock (&volume_monitor->priv->mutex);
 
 	vol_list = gnome_vfs_drive_get_mounted_volumes (drive);	
 
@@ -718,15 +709,15 @@ gnome_vfs_volume_monitor_get_mounted_volumes (GnomeVFSVolumeMonitor *volume_moni
 {
 	GList *ret;
 
-	g_mutex_lock (volume_monitor->priv->mutex);
+	g_mutex_lock (&volume_monitor->priv->mutex);
 	ret = g_list_copy (volume_monitor->priv->mtab_volumes);
 	ret = g_list_concat (ret,
 			      g_list_copy (volume_monitor->priv->server_volumes));
 	ret = g_list_concat (ret,
 			      g_list_copy (volume_monitor->priv->vfs_volumes));
 	g_list_foreach (ret,
-			(GFunc)gnome_vfs_volume_ref, NULL);
-	g_mutex_unlock (volume_monitor->priv->mutex);
+			(GFunc) G_CALLBACK (gnome_vfs_volume_ref), NULL);
+	g_mutex_unlock (&volume_monitor->priv->mutex);
 
 	return ret;
 }
@@ -746,11 +737,11 @@ gnome_vfs_volume_monitor_get_connected_drives (GnomeVFSVolumeMonitor *volume_mon
 {
 	GList *ret;
 
-	g_mutex_lock (volume_monitor->priv->mutex);
+	g_mutex_lock (&volume_monitor->priv->mutex);
 	ret = g_list_copy (volume_monitor->priv->fstab_drives);
 	g_list_foreach (ret,
-			(GFunc)gnome_vfs_drive_ref, NULL);
-	g_mutex_unlock (volume_monitor->priv->mutex);
+			(GFunc) G_CALLBACK (gnome_vfs_drive_ref), NULL);
+	g_mutex_unlock (&volume_monitor->priv->mutex);
 
 	return ret;
 }
@@ -873,7 +864,7 @@ gnome_vfs_volume_monitor_get_volume_for_path  (GnomeVFSVolumeMonitor *volume_mon
 	device = statbuf.st_dev;
 
 	res = NULL;
-	g_mutex_lock (volume_monitor->priv->mutex);
+	g_mutex_lock (&volume_monitor->priv->mutex);
 	for (l = volume_monitor->priv->mtab_volumes; l != NULL; l = l->next) {
 		volume = l->data;
 		if (volume->priv->unix_device == device) {
@@ -881,7 +872,7 @@ gnome_vfs_volume_monitor_get_volume_for_path  (GnomeVFSVolumeMonitor *volume_mon
 			break;
 		}
 	}
-	g_mutex_unlock (volume_monitor->priv->mutex);
+	g_mutex_unlock (&volume_monitor->priv->mutex);
 	
 	return res;
 }

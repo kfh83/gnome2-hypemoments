@@ -41,8 +41,7 @@
 #include "gnome-vfs-ops.h"
 #include "gnome-vfs-utils.h"
 #include "gnome-vfs-private-utils.h"
-#include <glib/gstrfuncs.h>
-#include <glib/gmessages.h>
+#include <glib.h>
 #include <string.h>
 #include <sys/time.h>
 
@@ -350,7 +349,7 @@ handle_overwrite (GnomeVFSResult *result,
 	case GNOME_VFS_XFER_OVERWRITE_MODE_QUERY:
 		progress->progress_info->vfs_status = *result;
 		progress->progress_info->status = GNOME_VFS_XFER_PROGRESS_STATUS_OVERWRITE;
-		action = call_progress_with_current_names (progress, progress->progress_info->phase);
+		action = (GnomeVFSXferOverwriteAction) call_progress_with_current_names (progress, progress->progress_info->phase);
 		progress->progress_info->status = GNOME_VFS_XFER_PROGRESS_STATUS_OK;
 
 		switch (action) {
@@ -867,11 +866,10 @@ handle_merged_name_conflict_visit (const gchar *rel_path,
 	GnomeVFSFileInfo *source_info;
 	GnomeVFSFileInfo *target_info;
 	GnomeVFSResult result;
-	gboolean replace, skip;
+	gboolean skip;
 
 	params = data;
 
-	replace = FALSE;
 	skip = FALSE;
 	result = GNOME_VFS_OK;
 	target_info = gnome_vfs_file_info_new ();
@@ -923,7 +921,6 @@ handle_merged_directory_name_conflicts (GnomeVFSXferOptions xfer_options,
 					GnomeVFSURI *source_uri,
 					GnomeVFSURI *target_uri)
 {
-	GnomeVFSFileInfoOptions info_options;
 	GnomeVFSDirectoryVisitOptions visit_options;
 	HandleMergedNameConflictsParams params;
 
@@ -937,12 +934,6 @@ handle_merged_directory_name_conflicts (GnomeVFSXferOptions xfer_options,
 	visit_options = GNOME_VFS_DIRECTORY_VISIT_LOOPCHECK;
 	if (xfer_options & GNOME_VFS_XFER_SAMEFS)
 		visit_options |= GNOME_VFS_DIRECTORY_VISIT_SAMEFS;
-
-	if (xfer_options & GNOME_VFS_XFER_FOLLOW_LINKS) {
-		info_options = GNOME_VFS_FILE_INFO_FOLLOW_LINKS;
-	} else {
-		info_options = GNOME_VFS_FILE_INFO_DEFAULT;
-	}
 
 	params.result = GNOME_VFS_OK;
 	gnome_vfs_directory_visit_uri (source_uri,
@@ -1609,6 +1600,7 @@ copy_directory (GnomeVFSFileInfo *source_file_info,
 			GnomeVFSFileInfo *info;
 			gboolean skip_child;
 
+			skip_child = FALSE;
 			source_uri = NULL;
 			dest_uri = NULL;
 			info = gnome_vfs_file_info_new ();

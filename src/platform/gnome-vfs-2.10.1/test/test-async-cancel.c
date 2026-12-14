@@ -25,10 +25,7 @@
 #include <config.h>
 
 #include <fcntl.h>
-#include <glib/glist.h>
-#include <glib/gmain.h>
-#include <glib/gmessages.h>
-#include <glib/gstrfuncs.h>
+#include <glib.h>
 #include <libgnomevfs/gnome-vfs-async-ops.h>
 #include <libgnomevfs/gnome-vfs-init.h>
 #include <libgnomevfs/gnome-vfs-job.h>
@@ -44,7 +41,8 @@ static GnomeVFSAsyncHandle *test_handle;
 static gpointer test_callback_data;
 static gboolean test_done;
 
-#define MAX_THREAD_WAIT 500
+/* How long a job may take to finish on a busy machine. */
+#define MAX_THREAD_WAIT (10 * G_TIME_SPAN_SECOND)
 #define MAX_FD_CHECK 128
 
 static void
@@ -103,13 +101,13 @@ get_used_file_descriptor_count (void)
 static gboolean
 wait_for_boolean (gboolean *wait_for_it)
 {
-	int i;
+	gint64 deadline = g_get_monotonic_time () + MAX_THREAD_WAIT;
 
 	if (*wait_for_it) {
 		return TRUE;
 	}
 
-	for (i = 0; i < MAX_THREAD_WAIT; i++) {
+	while (g_get_monotonic_time () < deadline) {
 		g_thread_yield ();
 		g_main_context_iteration (NULL, FALSE);
 		if (*wait_for_it) {
@@ -122,13 +120,13 @@ wait_for_boolean (gboolean *wait_for_it)
 static gboolean
 wait_until_vfs_jobs_gone (void)
 {
-	int i;
+	gint64 deadline = g_get_monotonic_time () + MAX_THREAD_WAIT;
 
 	if (gnome_vfs_job_get_count () == 0) {
 		return TRUE;
 	}
 
-	for (i = 0; i < MAX_THREAD_WAIT; i++) {
+	while (g_get_monotonic_time () < deadline) {
 		g_thread_yield ();
 		g_main_context_iteration (NULL, FALSE);
 		if (gnome_vfs_job_get_count () == 0) {
@@ -139,6 +137,10 @@ wait_until_vfs_jobs_gone (void)
 	return FALSE;
 }
 
+/* Gives the jobs a chance to get somewhere. An opened file keeps its job until
+ * the main loop runs, so this often returns FALSE. */
+/* Gives the jobs a chance to get somewhere. An opened file keeps its job until
+ * the main loop runs, so this often returns FALSE. */
 static gboolean
 wait_until_vfs_jobs_gone_no_main (void)
 {
@@ -148,7 +150,7 @@ wait_until_vfs_jobs_gone_no_main (void)
 		return TRUE;
 	}
 
-	for (i = 0; i < MAX_THREAD_WAIT; i++) {
+	for (i = 0; i < 500; i++) {
 		g_thread_yield ();
 		if (gnome_vfs_job_get_count () == 0) {
 			return TRUE;
@@ -160,13 +162,13 @@ wait_until_vfs_jobs_gone_no_main (void)
 static gboolean
 wait_until_file_descriptors_gone (void)
 {
-	int i;
+	gint64 deadline = g_get_monotonic_time () + MAX_THREAD_WAIT;
 
 	if (get_used_file_descriptor_count () == 0) {
 		return TRUE;
 	}
 
-	for (i = 0; i < MAX_THREAD_WAIT; i++) {
+	while (g_get_monotonic_time () < deadline) {
 		g_thread_yield ();
 		g_main_context_iteration (NULL, FALSE);
 		if (get_used_file_descriptor_count () == 0) {

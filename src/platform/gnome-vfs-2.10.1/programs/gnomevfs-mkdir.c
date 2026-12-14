@@ -44,6 +44,8 @@ make_directory_with_parents_for_uri (GnomeVFSURI * uri,
 
 		if (result == GNOME_VFS_ERROR_NOT_FOUND)
 			list = g_list_prepend (list, parent);
+		else if (parent != NULL)
+			gnome_vfs_uri_unref (parent);
 		work_uri = parent;
 	}
 
@@ -89,7 +91,7 @@ main (int argc, char *argv[])
 
 	gnome_vfs_init ();
 
-	if (argc > 1) {
+	if (argc > 1 && (argc > 2 || strcmp (argv[1], "-p") != 0)) {
 		if (strcmp (argv[1], "-p") == 0) {
 			directory = argv[2];
 			with_parents = TRUE;
@@ -100,16 +102,16 @@ main (int argc, char *argv[])
 	} else {
 		fprintf (stderr, "Usage: %s [-p] <dir>\n", argv[0]);
 		fprintf (stderr, "   -p: Create parents of the directory if needed\n");
-		return 0;
+		return 1;
 	}
 
 	if (with_parents) {
-		result = make_directory_with_parents (argv[1],
+		result = make_directory_with_parents (directory,
 				GNOME_VFS_PERM_USER_ALL
 				| GNOME_VFS_PERM_GROUP_ALL
 				| GNOME_VFS_PERM_OTHER_READ);
 	} else {
-		result = gnome_vfs_make_directory (argv[1],
+		result = gnome_vfs_make_directory (directory,
 				GNOME_VFS_PERM_USER_ALL
 				| GNOME_VFS_PERM_GROUP_ALL
 				| GNOME_VFS_PERM_OTHER_READ);
@@ -119,7 +121,7 @@ main (int argc, char *argv[])
 		g_print ("Error making directory %s\nReason: %s\n",
 				directory,
 				gnome_vfs_result_to_string (result));
-		return 0;
+		return 1;
 	}
 
 	gnome_vfs_shutdown ();

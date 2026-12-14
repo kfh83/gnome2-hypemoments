@@ -38,7 +38,7 @@ typedef struct _GnomeVFSDaemonHandle GnomeVFSDaemonHandle;
 struct _GnomeVFSDaemonHandle {
 	BonoboObject parent;
 
-	GMutex *mutex;
+	GMutex mutex;
 	GnomeVFSHandle *real_handle;
 };
 

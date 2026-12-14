@@ -48,12 +48,12 @@ typedef struct
 	union TARPET_block* start;
 	union TARPET_block* current;
 	int current_offset;
-	int current_index;
+	guint current_index;
 	gchar *filename;
 	gboolean is_directory;
 } FileHandle;
 
-#define TARPET_BLOCKSIZE (sizeof (union TARPET_block))
+#define TARPET_BLOCKSIZE ((int) sizeof (union TARPET_block))
 
 static GHashTable *tar_cache;
 G_LOCK_DEFINE_STATIC (tar_cache);
@@ -88,7 +88,7 @@ split_name_with_level (const gchar *name, gchar **first, gchar **last, int level
 		level++;
 
 	for (iteration_initialize (backwards, i, strlen (name) - 1, 0);
-	     iteration_check (backwards, i, >=, <, 0, strlen (name));
+	     iteration_check (backwards, i, >=, <, 0, (int) strlen (name));
 	     iteration_iterate (backwards, i, --, ++))
 	{
 		if (name[i] == '/')
@@ -191,7 +191,7 @@ static TarFile* read_tar_file (GnomeVFSHandle *handle)
 	GnomeVFSResult res;
 	TarFile* ret;
 	GnomeVFSFileSize bytes_read;
-	int i;
+	guint i;
 	
 	do
 	{
@@ -213,7 +213,6 @@ static TarFile* read_tar_file (GnomeVFSHandle *handle)
 		gchar *rest;
 		GNode *node;
 		int size = 0, maxsize;
-		int orig;
 
 		if (!(*ret->blocks[i].p.name))
 		{
@@ -242,7 +241,7 @@ static TarFile* read_tar_file (GnomeVFSHandle *handle)
 		maxsize = parse_octal_field (ret->blocks[i].p.size);
 		if (maxsize)
 		{
-			for (orig = i; i < ret->num_blocks && size < maxsize; i++)
+			for (; i < ret->num_blocks && size < maxsize; i++)
 			{
 				int wsize = TARPET_BLOCKSIZE;
 				if ((maxsize - size) < TARPET_BLOCKSIZE)
@@ -275,12 +274,18 @@ ensure_tarfile (GnomeVFSURI *uri)
 	if (!tar)
 	{
 		if (gnome_vfs_open_uri (&handle, uri->parent, GNOME_VFS_OPEN_READ) != GNOME_VFS_OK)
+		{
+			G_UNLOCK (tar_cache);
+			g_free (parent_string);
 			return NULL;
+		}
 		tar = read_tar_file (handle);
 		tar->filename = parent_string;
 		gnome_vfs_close (handle);
 		g_hash_table_insert (tar_cache, parent_string, tar);
 	}
+	else
+		g_free (parent_string);
 	G_UNLOCK (tar_cache);
 
 	tar->ref_count++;
@@ -314,7 +319,7 @@ do_open (GnomeVFSMethod *method,
 	FileHandle *new_handle;
 	GNode *node;
 	union TARPET_block *start;
-	int i;
+	guint i;
 		
 	if (!uri->parent)
 		return GNOME_VFS_ERROR_INVALID_URI;
@@ -378,7 +383,8 @@ do_read (GnomeVFSMethod *method,
 	 GnomeVFSContext *context)
 {
 	FileHandle *handle = (FileHandle*) method_handle;
-	int i, size = 0, maxsize;
+	guint i;
+	int size = 0, maxsize;
 	
 	if (handle->is_directory)
 		return GNOME_VFS_ERROR_IS_DIRECTORY;
@@ -390,14 +396,14 @@ do_read (GnomeVFSMethod *method,
 		handle->current_offset = TARPET_BLOCKSIZE;
 	}
 
-	for (i = handle->current_index; i < handle->tar->num_blocks && handle->current_offset < (maxsize + TARPET_BLOCKSIZE) && size < num_bytes; i++)
+	for (i = handle->current_index; i < handle->tar->num_blocks && handle->current_offset < (maxsize + TARPET_BLOCKSIZE) && (GnomeVFSFileSize) size < num_bytes; i++)
 	{
 		int wsize = TARPET_BLOCKSIZE;
 		gpointer target_buf = (gchar*)buffer + size;
 		if ((maxsize - (handle->current_offset - TARPET_BLOCKSIZE)) < TARPET_BLOCKSIZE
 		   && (maxsize - (handle->current_offset - TARPET_BLOCKSIZE)) > 0)
 			wsize = maxsize - handle->current_offset + TARPET_BLOCKSIZE;
-		else if (num_bytes < (size + wsize))
+		else if (num_bytes < (GnomeVFSFileSize) (size + wsize))
 			wsize = num_bytes - size;
 		else
 			handle->current_index = i + 1;
@@ -467,11 +473,13 @@ do_open_directory (GnomeVFSMethod *method,
 	FileHandle *new_handle;
 	union TARPET_block *start, *current;
 	GNode *node;
-	int i;
+	guint i;
 
 	if (!uri->parent)
 		return GNOME_VFS_ERROR_INVALID_URI;
 	tar = ensure_tarfile (uri);
+	if (!tar)
+		return GNOME_VFS_ERROR_BAD_FILE;
 	if (uri->text)
 	{
 		node = tree_lookup_entry (tar->info_tree, uri->text);
@@ -547,12 +555,14 @@ do_get_file_info (GnomeVFSMethod *method,
 	gchar *name;
 	gchar *path;
 	char *mime_type;
-	int i;
+	guint i;
 
 	if (!uri->parent)
 		return GNOME_VFS_ERROR_INVALID_URI;
 
 	tar = ensure_tarfile (uri);
+	if (!tar)
+		return GNOME_VFS_ERROR_BAD_FILE;
 	
 	if (uri->text)
 		node = tree_lookup_entry (tar->info_tree, uri->text);
@@ -569,7 +579,7 @@ do_get_file_info (GnomeVFSMethod *method,
 	for (i = 0; i < tar->num_blocks; i++)
 		if (&(tar->blocks[i]) == current)
 			break;
-	if (i && tar->blocks[i - 2].p.typeflag == TARPET_TYPE_LONGFILEN)
+	if (i >= 2 && tar->blocks[i - 2].p.typeflag == TARPET_TYPE_LONGFILEN)
 		name = g_strdup (tar->blocks[i - 1].raw.data);
 	else
 		name = g_strdup (current->p.name);
@@ -605,7 +615,7 @@ do_get_file_info (GnomeVFSMethod *method,
 	}
 	else
 	{
-		mime_type = (char*) gnome_vfs_get_mime_type_for_data ((current + 1)->raw.data, MIN (TARPET_BLOCKSIZE, file_info->size));
+		mime_type = (char*) gnome_vfs_get_mime_type_for_data ((current + 1)->raw.data, MIN ((GnomeVFSFileSize) TARPET_BLOCKSIZE, file_info->size));
 		if (!mime_type)
 		{
 			path = gnome_vfs_uri_to_string (uri, GNOME_VFS_URI_HIDE_NONE);
@@ -646,6 +656,7 @@ do_read_directory (GnomeVFSMethod *method,
 
 	str = g_strconcat (handle->filename, "#tar:", handle->current->p.name, NULL);
 	uri = gnome_vfs_uri_new (str);
+	g_free (str);
 	do_get_file_info (method, uri, file_info, 0, context);
 	node = tree_lookup_entry (handle->tar->info_tree, uri->text);
 	if (!node)
@@ -714,7 +725,9 @@ static GnomeVFSMethod method =
 	NULL,
 	NULL,
 	NULL,
-	NULL
+	NULL,
+	NULL, /* file_control */
+	NULL, /* forget_cache */
 };
 
 GnomeVFSMethod *

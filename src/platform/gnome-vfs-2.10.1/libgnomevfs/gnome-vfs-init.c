@@ -42,8 +42,7 @@
 #include <errno.h>
 #include <bonobo-activation/bonobo-activation.h>
 #include <bonobo/bonobo-main.h>
-#include <glib/gmessages.h>
-#include <glib/gfileutils.h>
+#include <glib.h>
 #include <libgnomevfs/gnome-vfs-job-slave.h>
 #include <sys/stat.h>
 #include <sys/types.h>
@@ -51,7 +50,7 @@
 static gboolean vfs_already_initialized = FALSE;
 G_LOCK_DEFINE_STATIC (vfs_already_initialized);
 
-static GPrivate * private_is_primary_thread;
+static GPrivate private_is_primary_thread = G_PRIVATE_INIT (NULL);
 
 static gboolean
 ensure_dot_gnome_exists (void)
@@ -79,8 +78,7 @@ ensure_dot_gnome_exists (void)
 static void
 gnome_vfs_pthread_init (void)
 {
-	private_is_primary_thread = g_private_new (NULL);
-	g_private_set (private_is_primary_thread, GUINT_TO_POINTER (1));
+	g_private_set (&private_is_primary_thread, GUINT_TO_POINTER (1));
 	
 	_gnome_vfs_module_callback_private_init ();
 	
@@ -109,8 +107,6 @@ gnome_vfs_init (void)
 		return FALSE;
 	}
 
- 	if (!g_thread_supported ())
- 		g_thread_init (NULL);
 
 	G_LOCK (vfs_already_initialized);
 
@@ -224,9 +220,5 @@ gnome_vfs_postinit (gpointer app, gpointer modinfo)
 gboolean
 gnome_vfs_is_primary_thread (void)
 {
-	if (g_thread_supported()) {
-		return GPOINTER_TO_UINT(g_private_get (private_is_primary_thread)) == 1;
-	} else {
-		return TRUE;
-	}
+	return GPOINTER_TO_UINT(g_private_get (&private_is_primary_thread)) == 1;
 }

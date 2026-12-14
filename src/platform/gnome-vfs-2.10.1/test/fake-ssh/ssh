@@ -1,0 +1,6 @@
+#!/bin/sh
+# Stands in for ssh in the SFTP test: it starts the file server on this machine, without a connection or a login.
+if [ "$1" = -V ]; then
+	exec ssh -V
+fi
+exec /usr/lib/openssh/sftp-server

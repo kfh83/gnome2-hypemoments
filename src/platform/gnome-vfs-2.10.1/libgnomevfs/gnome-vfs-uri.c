@@ -30,10 +30,7 @@
 #include "gnome-vfs-private-utils.h"
 #include "gnome-vfs-transform.h"
 #include "gnome-vfs-utils.h"
-#include <glib/ghash.h>
-#include <glib/gmessages.h>
-#include <glib/gstrfuncs.h>
-#include <glib/gstring.h>
+#include <glib.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -1897,7 +1894,7 @@ gnome_vfs_uri_hash (gconstpointer p)
 GList *
 gnome_vfs_uri_list_ref (GList *list)
 {
-	g_list_foreach (list, (GFunc) gnome_vfs_uri_ref, NULL);
+	g_list_foreach (list, (GFunc) G_CALLBACK (gnome_vfs_uri_ref), NULL);
 	return list;
 }
 
@@ -1914,7 +1911,7 @@ gnome_vfs_uri_list_ref (GList *list)
 GList *
 gnome_vfs_uri_list_unref (GList *list)
 {
-	g_list_foreach (list, (GFunc) gnome_vfs_uri_unref, NULL);
+	g_list_foreach (list, (GFunc) G_CALLBACK (gnome_vfs_uri_unref), NULL);
 	return list;
 }
 
@@ -2053,8 +2050,8 @@ gnome_vfs_uri_list_parse (const gchar* uri_list)
 GType
 gnome_vfs_uri_hide_options_get_type (void)
 {
-  static GType etype = 0;
-  if (etype == 0) {
+  static gsize etype = 0;
+  if (g_once_init_enter (&etype)) {
     static const GFlagsValue values[] = {
       { GNOME_VFS_URI_HIDE_NONE, "GNOME_VFS_URI_HIDE_NONE", "none" },
       { GNOME_VFS_URI_HIDE_USER_NAME, "GNOME_VFS_URI_HIDE_USER_NAME", "user-name" },
@@ -2065,7 +2062,7 @@ gnome_vfs_uri_hide_options_get_type (void)
       { GNOME_VFS_URI_HIDE_FRAGMENT_IDENTIFIER, "GNOME_VFS_URI_HIDE_FRAGMENT_IDENTIFIER", "fragment-identifier" },
       { 0, NULL, NULL }
     };
-    etype = g_flags_register_static ("GnomeVFSURIHideOptions", values);
+    g_once_init_leave (&etype, g_flags_register_static ("GnomeVFSURIHideOptions", values));
   }
   return etype;
 }

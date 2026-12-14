@@ -68,12 +68,12 @@ struct _GnomeVFSAddress {
 /* Register GnomeVFSAddress in the glib type system */
 GType 
 gnome_vfs_address_get_type (void) {
-	static GType addr_type = 0;
+	static gsize addr_type = 0;
 
-	if (addr_type == 0) {
-		addr_type = g_boxed_type_register_static ("GnomeVFSAddress",
+	if (g_once_init_enter (&addr_type)) {
+		g_once_init_leave (&addr_type, g_boxed_type_register_static ("GnomeVFSAddress",
 				(GBoxedCopyFunc) gnome_vfs_address_dup,
-				(GBoxedFreeFunc) gnome_vfs_address_free);
+				(GBoxedFreeFunc) gnome_vfs_address_free));
 	}
 
 	return addr_type;
@@ -148,7 +148,7 @@ gnome_vfs_address_new_from_sockaddr (struct sockaddr *sa,
 	   g_return_val_if_fail (len == AF_SIZE (sa->sa_family), NULL);
 	   
 	   addr = g_new0 (GnomeVFSAddress, 1);
-	   addr->sa = g_memdup (sa, len);
+	   addr->sa = g_memdup2 (sa, len);
 
 	   return addr;
 }
@@ -299,7 +299,7 @@ gnome_vfs_address_get_sockaddr (GnomeVFSAddress *address,
 
 	   g_return_val_if_fail (address != NULL, NULL);
 	   
-	   sa = g_memdup (address->sa, SA_SIZE (address->sa));
+	   sa = g_memdup2 (address->sa, SA_SIZE (address->sa));
 
 	   switch (address->sa->sa_family) {
 #ifdef ENABLE_IPV6
@@ -341,7 +341,7 @@ gnome_vfs_address_dup (GnomeVFSAddress *address)
 	   g_return_val_if_fail (VALID_AF (address->sa), NULL);
 
 	   addr = g_new0 (GnomeVFSAddress, 1);
-	   addr->sa = g_memdup (address->sa, SA_SIZE (address->sa));
+	   addr->sa = g_memdup2 (address->sa, SA_SIZE (address->sa));
 
 	   return addr;
 }

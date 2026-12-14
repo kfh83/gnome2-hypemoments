@@ -57,7 +57,7 @@ static void (*daemon_force_probe_callback) (GnomeVFSVolumeMonitor *volume_monito
 
 static GHashTable *module_hash = NULL;
 G_LOCK_DEFINE_STATIC (gnome_vfs_method_init);
-static GStaticRecMutex module_hash_lock = G_STATIC_REC_MUTEX_INIT;
+static GRecMutex module_hash_lock;
 
 static GList *module_path_list = NULL;
 
@@ -285,7 +285,7 @@ load_module_in_path_list (const gchar *base_name, const char *method_name, const
 		gchar *name;
 
 		path = p->data;
-		name = g_module_build_path (path, base_name);
+		name = g_strconcat (path, G_DIR_SEPARATOR_S "lib", base_name, "." G_MODULE_SUFFIX, NULL);
 
 		load_module (name, method_name, args, method, transform);
 		g_free (name);
@@ -307,7 +307,7 @@ gnome_vfs_add_module_to_hash_table (const gchar *name)
 	const char *args;
 	gboolean run_in_daemon;
 
-	g_static_rec_mutex_lock (&module_hash_lock);
+	g_rec_mutex_lock (&module_hash_lock);
 
 	module_element = g_hash_table_lookup (module_hash, name);
 
@@ -365,7 +365,7 @@ gnome_vfs_add_module_to_hash_table (const gchar *name)
 	g_hash_table_insert (module_hash, module_element->name, module_element);
 
  add_module_out:
-	g_static_rec_mutex_unlock (&module_hash_lock);
+	g_rec_mutex_unlock (&module_hash_lock);
 
 	return module_element;
 }

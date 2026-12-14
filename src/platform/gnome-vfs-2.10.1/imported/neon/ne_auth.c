@@ -230,7 +230,7 @@ static char *get_cnonce(void)
     ne_md5_init_ctx(&hash);
 
 #ifdef NEON_SSL
-    if (RAND_status() == 1 && RAND_pseudo_bytes(data, sizeof data) >= 0)
+    if (RAND_status() == 1 && RAND_bytes(data, sizeof data) == 1)
 	ne_md5_process_bytes(data, sizeof data, &hash);
     else {
 #endif

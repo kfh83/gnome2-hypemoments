@@ -46,20 +46,20 @@ typedef struct GnomeVFSJob GnomeVFSJob;
 
 #include <stdio.h>
 
-extern GStaticMutex debug_mutex;
+extern GMutex debug_mutex;
 
 #define JOB_DEBUG_PRINT(x)			\
 G_STMT_START{					\
 	struct timeval _tt;			\
 	gettimeofday(&_tt, NULL);		\
 	printf ("%ld:%6.ld ", _tt.tv_sec, _tt.tv_usec); \
-	g_static_mutex_lock (&debug_mutex);	\
+	g_mutex_lock (&debug_mutex);	\
 	fputs (__FUNCTION__, stdout);		\
 	printf (": %d ", __LINE__);		\
 	printf x;				\
 	fputc ('\n', stdout);			\
 	fflush (stdout);			\
-	g_static_mutex_unlock (&debug_mutex);	\
+	g_mutex_unlock (&debug_mutex);	\
 }G_STMT_END
 
 #endif
@@ -331,7 +331,7 @@ typedef struct {
 	GnomeVFSOpType type;
 
 	/* The callback for when the op is completed. */
-	GFunc callback;
+	GCallback callback;
 	gpointer callback_data;
 
 	/* Details of the op. */
@@ -393,11 +393,11 @@ struct GnomeVFSJob {
 	gboolean failed;
 
 	/* Global lock for accessing job's 'op' and 'handle' */
-	GMutex *job_lock;
+	GMutex job_lock;
 
 	/* This condition is signalled when the master thread gets a
            notification and wants to acknowledge it.  */
-	GCond *notify_ack_condition;
+	GCond notify_ack_condition;
 
 	/* Operations that are being done and those that are completed and
 	 * ready for notification to take place.
@@ -413,12 +413,12 @@ struct GnomeVFSJob {
 
 GnomeVFSJob 	*_gnome_vfs_job_new      	  (GnomeVFSOpType  	 type,
 						   int			 priority,
-				      		   GFunc           	 callback,
+				      		   GCallback       	 callback,
 				      		   gpointer        	 callback_data);
 void         	 _gnome_vfs_job_destroy  	  (GnomeVFSJob     	*job);
 void         	 _gnome_vfs_job_set	  	  (GnomeVFSJob     	*job,
 				      		   GnomeVFSOpType  	 type,
-				      		   GFunc           	 callback,
+				      		   GCallback       	 callback,
 				      		   gpointer        	 callback_data);
 void         	 _gnome_vfs_job_go       	  (GnomeVFSJob     	*job);
 void     	 _gnome_vfs_job_execute  	  (GnomeVFSJob     	*job);

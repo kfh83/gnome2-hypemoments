@@ -608,7 +608,7 @@ do_read (GnomeVFSMethod *method,
 			return GNOME_VFS_ERROR_EOF;
 		}
 		
-		read_len = MIN (num_bytes, file_handle->len - file_handle->pos);
+		read_len = MIN (num_bytes, (GnomeVFSFileSize) (file_handle->len - file_handle->pos));
 		
 		memcpy (buffer, file_handle->data + file_handle->pos, read_len);
 		*bytes_read = read_len;
@@ -680,7 +680,7 @@ do_tell (GnomeVFSMethod *method,
 
 	if (file_handle->handle) {
 		return gnome_vfs_tell (file_handle->handle,
-				       offset_return);
+				       (GnomeVFSFileSize *) offset_return);
 	} else {
 		*offset_return = file_handle->pos;
 		return GNOME_VFS_OK;
@@ -741,9 +741,8 @@ free_directory_handle_redirect (DirectoryHandleRedirect *redir)
 static void
 directory_handle_destroy (DirectoryHandle *dir_handle)
 {
-	g_list_foreach (dir_handle->handles, (GFunc)free_directory_handle_redirect, NULL);
-	g_list_foreach (dir_handle->filenames, (GFunc)g_free, NULL);
-	g_list_free (dir_handle->filenames);
+	g_list_free_full (dir_handle->handles, (GDestroyNotify) free_directory_handle_redirect);
+	g_list_free_full (dir_handle->filenames, g_free);
 	g_free (dir_handle);
 }
 
@@ -1187,7 +1186,8 @@ static GnomeVFSMethod method = {
 	do_create_symbolic_link,
 	do_monitor_add,
 	do_monitor_cancel,
-	do_file_control
+	do_file_control,
+	NULL, /* forget_cache */
 };
 
 static void
@@ -1323,8 +1323,7 @@ refresh_link_lists (void)
 		g_list_free (added);
 		g_list_free (removed);
 		
-		g_list_foreach (domains, (GFunc)g_free, domains);
-		g_list_free (domains);
+		g_list_free_full (domains, g_free);
 
 		G_UNLOCK (network);
 	}

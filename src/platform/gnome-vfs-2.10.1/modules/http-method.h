@@ -29,7 +29,7 @@
 #ifndef HTTP_METHOD_H
 #define HTTP_METHOD_H
 
-#include <glib/gtypes.h>
+#include <glib.h>
 
 typedef gint64 utime_t;
 

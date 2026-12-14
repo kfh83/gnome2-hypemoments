@@ -298,26 +298,27 @@ bonobo_stream_fs_init (BonoboStreamFS *stream_fs)
 GType
 bonobo_stream_fs_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (!type) {
+	if (g_once_init_enter (&type)) {
 		GTypeInfo info = {
 			sizeof (BonoboStreamFSClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) bonobo_stream_fs_class_init,
+			(GClassInitFunc) G_CALLBACK (bonobo_stream_fs_class_init),
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (BonoboStreamFS),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) bonobo_stream_fs_init
+			(GInstanceInitFunc) G_CALLBACK (bonobo_stream_fs_init),
+			NULL
 		};
 
-		type = bonobo_type_unique (
+		g_once_init_leave (&type, bonobo_type_unique (
 			BONOBO_OBJECT_TYPE,
 			POA_Bonobo_Stream__init, NULL,
 			G_STRUCT_OFFSET (BonoboStreamFSClass, epv),
-			&info, "BonoboStreamFS");
+			&info, "BonoboStreamFS"));
 	}
 
 	return type;

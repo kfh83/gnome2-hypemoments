@@ -26,13 +26,7 @@
 
 #include <dirent.h>
 #include <errno.h>
-#include <glib/ghash.h>
-#include <glib/glist.h>
-#include <glib/gmem.h>
-#include <glib/gmessages.h>
-#include <glib/gstrfuncs.h>
-#include <glib/gthread.h>
-#include <glib/gutils.h>
+#include <glib.h>
 #include "gnome-vfs-i18n.h"
 #include "gnome-vfs-private.h"
 #include <sys/stat.h>
@@ -133,8 +127,7 @@ configuration_destroy (Configuration *configuration)
 	g_return_if_fail (configuration != NULL);
 
 	g_hash_table_destroy (configuration->method_to_module_path);
-	g_list_foreach (configuration->directories, (GFunc) vfs_dir_source_free, NULL);
-	g_list_free (configuration->directories);
+	g_list_free_full (configuration->directories, (GDestroyNotify) vfs_dir_source_free);
 	g_free (configuration);
 }
 
@@ -150,7 +143,7 @@ read_line (FILE *stream,
 {
 #define START_BUFFER_SIZE 1024
 	gboolean backslash;
-	gint pos;
+	guint pos;
 
 	if (feof (stream))
 		return -1;

@@ -24,10 +24,7 @@
 
 #include <errno.h>
 #include <fcntl.h>
-#include <glib/galloca.h>
-#include <glib/gmessages.h>
-#include <glib/gstrfuncs.h>
-#include <glib/gthread.h>
+#include <glib.h>
 #include <libgnomevfs/gnome-vfs-method.h>
 #include <libgnomevfs/gnome-vfs-mime.h>
 #include <libgnomevfs/gnome-vfs-mime-utils.h>
@@ -63,7 +60,7 @@ typedef struct {
 
 /* State used for -exec -retain */
 typedef struct {
-	GMutex * retain_lock;
+	GMutex retain_lock;
 	FILE * retain_to;		/* pipe to child */
 	FILE * retain_from;		/* pipe from child */
 	pid_t retain_pid;		/* PID of child */				
@@ -268,7 +265,7 @@ static char * tr_exec_do_retain (TranslateMethod *tm, char * uri_string)
 	char * child_result = NULL;
 	int tries;
 
-	g_mutex_lock (tm->exec_state.retain_lock);
+	g_mutex_lock (&tm->exec_state.retain_lock);
 
 
 	/* re-execute the child process in case it unexpectedly disappears */  
@@ -292,7 +289,7 @@ static char * tr_exec_do_retain (TranslateMethod *tm, char * uri_string)
 	}
 	
 error:
-	g_mutex_unlock (tm->exec_state.retain_lock);
+	g_mutex_unlock (&tm->exec_state.retain_lock);
 
 	return child_result;
 }
@@ -431,15 +428,13 @@ error:
 static void
 tr_exec_init (ExecState *exec_state)
 {
-	exec_state->retain_lock = g_mutex_new();
+	g_mutex_init (&exec_state->retain_lock);
 }
 
 static void
 tr_exec_cleanup (ExecState *exec_state)
 {
-	if (NULL != exec_state->retain_lock) {
-		g_mutex_free (exec_state->retain_lock);
-	}
+	g_mutex_clear (&exec_state->retain_lock);
 
 	if (NULL != exec_state->retain_to) {
 		fclose (exec_state->retain_to);
@@ -1177,7 +1172,11 @@ static GnomeVFSMethod base_vfs_method = {
 	 * 1. Add a line to the CHECK_NULL_METHOD list in vfs_module_init
 	 * 2. Implement the function in this module.  This is pretty simple--
 	 *    just follow the pattern of existing functions
-	 */ 
+	 */,
+	NULL, /* monitor_add */
+	NULL, /* monitor_cancel */
+	NULL, /* file_control */
+	NULL, /* forget_cache */
 };
 
 static void tr_args_free(ParsedArgs * pa)

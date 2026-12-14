@@ -27,8 +27,7 @@
 #include "gnome-vfs-resolve.h"
 
 #include <errno.h>
-#include <glib/gmem.h>
-#include <glib/gmessages.h>
+#include <glib.h>
 #include <string.h>
 /* Keep <sys/types.h> above the network includes for FreeBSD. */
 #include <sys/types.h>
@@ -479,6 +478,7 @@ write_loop:
  **/
 
 
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 static GnomeVFSResult
 gnome_vfs_inet_connection_set_timeout (GnomeVFSInetConnection *connection,
 				       GTimeVal *timeout,
@@ -499,6 +499,7 @@ gnome_vfs_inet_connection_set_timeout (GnomeVFSInetConnection *connection,
 	
 	return GNOME_VFS_OK;
 }
+G_GNUC_END_IGNORE_DEPRECATIONS
 
 static GnomeVFSSocketImpl inet_connection_socket_impl = {
 	(GnomeVFSSocketReadFunc)gnome_vfs_inet_connection_read,

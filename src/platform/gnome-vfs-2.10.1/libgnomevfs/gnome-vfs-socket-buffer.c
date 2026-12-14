@@ -30,8 +30,7 @@
 #include "gnome-vfs-socket-buffer.h"
 
 #include <string.h>
-#include <glib/gmem.h>
-#include <glib/gmessages.h>
+#include <glib.h>
 
 
 #define BUFFER_SIZE 4096
@@ -129,13 +128,12 @@ refill_input_buffer (GnomeVFSSocketBuffer *socket_buffer,
 		return FALSE;
 	}
 
-	data_pos = &(input_buffer->data[input_buffer->offset]);
-
 	/* If there is data left in the buffer move it to the front */
 	if (input_buffer->offset > 0) {
-		memmove (input_buffer->data, data_pos, input_buffer->byte_count);
-		data_pos = input_buffer->data;
+		memmove (input_buffer->data, input_buffer->data + input_buffer->offset,
+			 input_buffer->byte_count);
 	}
+	data_pos = input_buffer->data + input_buffer->byte_count;
 	
 	result = gnome_vfs_socket_read (socket_buffer->socket,
 					data_pos,
@@ -186,7 +184,7 @@ gnome_vfs_socket_buffer_read (GnomeVFSSocketBuffer *socket_buffer,
 	   "If nbyte is 0, read() will return 0 and have no other results."
 	*/
 	if (bytes == 0) {
-		if (bytes_read != NULL);
+		if (bytes_read != NULL)
 			*bytes_read = 0;
 
 		return GNOME_VFS_OK;

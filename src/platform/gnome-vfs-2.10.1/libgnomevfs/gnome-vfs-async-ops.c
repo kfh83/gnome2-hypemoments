@@ -28,8 +28,7 @@
 #include "gnome-vfs-job.h"
 #include "gnome-vfs-job-queue.h"
 #include "gnome-vfs-job-limit.h"
-#include <glib/gmessages.h>
-#include <glib/gstrfuncs.h>
+#include <glib.h>
 #include <unistd.h>
 
 /**
@@ -95,7 +94,7 @@ async_open (GnomeVFSURI *uri,
 	GnomeVFSOpenOp *open_op;
 	GnomeVFSAsyncHandle *result;
 
-	job = _gnome_vfs_job_new (GNOME_VFS_OP_OPEN, priority, (GFunc) callback, callback_data);
+	job = _gnome_vfs_job_new (GNOME_VFS_OP_OPEN, priority, G_CALLBACK (callback), callback_data);
 	
 	open_op = &job->op->specifics.open;
 	
@@ -194,7 +193,7 @@ async_open_as_channel (GnomeVFSURI *uri,
 	GnomeVFSOpenAsChannelOp *open_as_channel_op;
 	GnomeVFSAsyncHandle *result;
 
-	job = _gnome_vfs_job_new (GNOME_VFS_OP_OPEN_AS_CHANNEL, priority, (GFunc) callback, callback_data);
+	job = _gnome_vfs_job_new (GNOME_VFS_OP_OPEN_AS_CHANNEL, priority, G_CALLBACK (callback), callback_data);
 
 	open_as_channel_op = &job->op->specifics.open_as_channel;
 	open_as_channel_op->uri = uri == NULL ? NULL : gnome_vfs_uri_ref (uri);
@@ -298,7 +297,7 @@ async_create (GnomeVFSURI *uri,
 	GnomeVFSCreateOp *create_op;
 	GnomeVFSAsyncHandle *result;
 
-	job = _gnome_vfs_job_new (GNOME_VFS_OP_CREATE, priority, (GFunc) callback, callback_data);
+	job = _gnome_vfs_job_new (GNOME_VFS_OP_CREATE, priority, G_CALLBACK (callback), callback_data);
 
 	create_op = &job->op->specifics.create;
 	create_op->uri = uri == NULL ? NULL : gnome_vfs_uri_ref (uri);
@@ -430,7 +429,6 @@ gnome_vfs_async_create_as_channel (GnomeVFSAsyncHandle **handle_return,
 {
 	GnomeVFSJob *job;
 	GnomeVFSCreateAsChannelOp *create_as_channel_op;
-	GnomeVFSAsyncHandle *result;
 
 	g_return_if_fail (handle_return != NULL);
 	g_return_if_fail (text_uri != NULL);
@@ -438,7 +436,7 @@ gnome_vfs_async_create_as_channel (GnomeVFSAsyncHandle **handle_return,
 	g_return_if_fail (priority >= GNOME_VFS_PRIORITY_MIN);
 	g_return_if_fail (priority <= GNOME_VFS_PRIORITY_MAX);
 
-	job = _gnome_vfs_job_new (GNOME_VFS_OP_CREATE_AS_CHANNEL, priority, (GFunc) callback, callback_data);
+	job = _gnome_vfs_job_new (GNOME_VFS_OP_CREATE_AS_CHANNEL, priority, G_CALLBACK (callback), callback_data);
 
 
 	create_as_channel_op = &job->op->specifics.create_as_channel;
@@ -447,7 +445,7 @@ gnome_vfs_async_create_as_channel (GnomeVFSAsyncHandle **handle_return,
 	create_as_channel_op->exclusive = exclusive;
 	create_as_channel_op->perm = perm;
 
-	result = job->job_handle;
+	*handle_return = job->job_handle;
 	_gnome_vfs_job_go (job);
 }
 
@@ -483,7 +481,7 @@ gnome_vfs_async_close (GnomeVFSAsyncHandle *handle,
 		if (job->op->type != GNOME_VFS_OP_READ &&
 		    job->op->type != GNOME_VFS_OP_WRITE) {
 			_gnome_vfs_job_set (job, GNOME_VFS_OP_CLOSE,
-					   (GFunc) callback, callback_data);
+					   G_CALLBACK (callback), callback_data);
 			_gnome_vfs_job_go (job);
 			_gnome_vfs_async_job_map_unlock ();
 			return;
@@ -535,7 +533,7 @@ gnome_vfs_async_read (GnomeVFSAsyncHandle *handle,
 	}
 
 	_gnome_vfs_job_set (job, GNOME_VFS_OP_READ,
-			   (GFunc) callback, callback_data);
+			   G_CALLBACK (callback), callback_data);
 
 	read_op = &job->op->specifics.read;
 	read_op->buffer = buffer;
@@ -580,7 +578,7 @@ gnome_vfs_async_write (GnomeVFSAsyncHandle *handle,
 	}
 
 	_gnome_vfs_job_set (job, GNOME_VFS_OP_WRITE,
-			   (GFunc) callback, callback_data);
+			   G_CALLBACK (callback), callback_data);
 
 	write_op = &job->op->specifics.write;
 	write_op->buffer = buffer;
@@ -625,7 +623,7 @@ gnome_vfs_async_seek (GnomeVFSAsyncHandle *handle,
 	}
 
 	_gnome_vfs_job_set (job, GNOME_VFS_OP_SEEK,
-			   (GFunc) callback, callback_data);
+			   G_CALLBACK (callback), callback_data);
 
 	seek_op = &job->op->specifics.seek;
 	seek_op->whence = whence;
@@ -668,7 +666,7 @@ gnome_vfs_async_create_symbolic_link (GnomeVFSAsyncHandle **handle_return,
 	g_return_if_fail (priority >= GNOME_VFS_PRIORITY_MIN);
 	g_return_if_fail (priority <= GNOME_VFS_PRIORITY_MAX);
 
-	job = _gnome_vfs_job_new (GNOME_VFS_OP_CREATE_SYMBOLIC_LINK, priority, (GFunc) callback, callback_data);
+	job = _gnome_vfs_job_new (GNOME_VFS_OP_CREATE_SYMBOLIC_LINK, priority, G_CALLBACK (callback), callback_data);
 
 	create_op = &job->op->specifics.create_symbolic_link;
 	create_op->uri = gnome_vfs_uri_ref (uri);
@@ -710,7 +708,7 @@ gnome_vfs_async_get_file_info (GnomeVFSAsyncHandle **handle_return,
 	g_return_if_fail (priority >= GNOME_VFS_PRIORITY_MIN);
 	g_return_if_fail (priority <= GNOME_VFS_PRIORITY_MAX);
 
-	job = _gnome_vfs_job_new (GNOME_VFS_OP_GET_FILE_INFO, priority, (GFunc) callback, callback_data);
+	job = _gnome_vfs_job_new (GNOME_VFS_OP_GET_FILE_INFO, priority, G_CALLBACK (callback), callback_data);
 
 	get_info_op = &job->op->specifics.get_file_info;
 
@@ -759,7 +757,7 @@ gnome_vfs_async_set_file_info (GnomeVFSAsyncHandle **handle_return,
 	g_return_if_fail (priority >= GNOME_VFS_PRIORITY_MIN);
 	g_return_if_fail (priority <= GNOME_VFS_PRIORITY_MAX);
 
-	job = _gnome_vfs_job_new (GNOME_VFS_OP_SET_FILE_INFO, priority, (GFunc) callback, callback_data);
+	job = _gnome_vfs_job_new (GNOME_VFS_OP_SET_FILE_INFO, priority, G_CALLBACK (callback), callback_data);
 
 	op = &job->op->specifics.set_file_info;
 
@@ -823,7 +821,7 @@ gnome_vfs_async_find_directory (GnomeVFSAsyncHandle **handle_return,
 	g_return_if_fail (priority >= GNOME_VFS_PRIORITY_MIN);
 	g_return_if_fail (priority <= GNOME_VFS_PRIORITY_MAX);
 
-	job = _gnome_vfs_job_new (GNOME_VFS_OP_FIND_DIRECTORY, priority, (GFunc) callback, user_data);
+	job = _gnome_vfs_job_new (GNOME_VFS_OP_FIND_DIRECTORY, priority, G_CALLBACK (callback), user_data);
 
 	get_info_op = &job->op->specifics.find_directory;
 
@@ -849,7 +847,7 @@ async_load_directory (GnomeVFSURI *uri,
 	GnomeVFSLoadDirectoryOp *load_directory_op;
 	GnomeVFSAsyncHandle *result;
 
-	job = _gnome_vfs_job_new (GNOME_VFS_OP_LOAD_DIRECTORY, priority, (GFunc) callback, callback_data);
+	job = _gnome_vfs_job_new (GNOME_VFS_OP_LOAD_DIRECTORY, priority, G_CALLBACK (callback), callback_data);
 
 	load_directory_op = &job->op->specifics.load_directory;
 	load_directory_op->uri = uri == NULL ? NULL : gnome_vfs_uri_ref (uri);
@@ -1000,7 +998,7 @@ gnome_vfs_async_xfer (GnomeVFSAsyncHandle **handle_return,
 
 	job = _gnome_vfs_job_new (GNOME_VFS_OP_XFER,
 				 priority, 
-			         (GFunc) progress_update_callback,
+			         G_CALLBACK (progress_update_callback),
 			         update_callback_data);
 
 
@@ -1063,7 +1061,7 @@ gnome_vfs_async_file_control (GnomeVFSAsyncHandle *handle,
 	}
 
 	_gnome_vfs_job_set (job, GNOME_VFS_OP_FILE_CONTROL,
-			   (GFunc) callback, callback_data);
+			   G_CALLBACK (callback), callback_data);
 
 	file_control_op = &job->op->specifics.file_control;
 	file_control_op->operation = g_strdup (operation);

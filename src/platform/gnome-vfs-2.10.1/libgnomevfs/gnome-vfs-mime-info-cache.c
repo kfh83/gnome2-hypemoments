@@ -644,10 +644,7 @@ gnome_vfs_mime_info_cache_free (GnomeVFSMimeInfoCache *cache)
 	if (cache == NULL)
 		return;
 
-	g_list_foreach (cache->dirs,
-			(GFunc) gnome_vfs_mime_info_cache_dir_free,
-			NULL);
-	g_list_free (cache->dirs);
+	g_list_free_full (cache->dirs, (GDestroyNotify) gnome_vfs_mime_info_cache_dir_free);
 	g_hash_table_destroy (cache->global_defaults_cache);
 	g_free (cache);
 }
@@ -725,8 +722,7 @@ gnome_vfs_mime_get_all_desktop_entries (const char *mime_type)
 
 	G_UNLOCK (mime_info_cache);
 
-	g_list_foreach (mime_types, (GFunc)g_free, NULL);
-	g_list_free (mime_types);
+	g_list_free_full (mime_types, g_free);
 
 	desktop_entries = g_list_reverse (desktop_entries);
 
@@ -813,8 +809,7 @@ gnome_vfs_mime_get_default_desktop_entry (const char *mime_type)
 
 	G_UNLOCK (mime_info_cache);
 
-	g_list_foreach (mime_types, (GFunc)g_free, NULL);
-	g_list_free (mime_types);
+	g_list_free_full (mime_types, g_free);
 
 	return desktop_entry;
 }

@@ -50,7 +50,7 @@ typedef XML_Char ne_xml_char;
 /* libxml2 support: */
 #include <libxml/xmlversion.h>
 #include <libxml/parser.h>
-typedef xmlChar ne_xml_char;
+typedef char ne_xml_char;
 
 #else /* not HAVE_LIBXML */
 #  error need an XML parser
@@ -124,6 +124,21 @@ struct namespace {
 
 #ifdef HAVE_LIBXML
 
+static void sax_start_element(void *userdata, const xmlChar *name, const xmlChar **atts)
+{
+    start_element(userdata, (const char *)name, (const char **)atts);
+}
+
+static void sax_end_element(void *userdata, const xmlChar *name)
+{
+    end_element(userdata, (const char *)name);
+}
+
+static void sax_char_data(void *userdata, const xmlChar *data, int len)
+{
+    char_data(userdata, (const char *)data, len);
+}
+
 /* Could be const as far as we care, but libxml doesn't want that */
 static xmlSAXHandler sax_handler = {
     NULL, /* internalSubset */
@@ -140,10 +155,10 @@ static xmlSAXHandler sax_handler = {
     NULL, /* setDocumentLocator */
     NULL, /* startDocument */
     NULL, /* endDocument */
-    start_element, /* startElement */
-    end_element, /* endElement */
+    sax_start_element, /* startElement */
+    sax_end_element, /* endElement */
     NULL, /* reference */
-    char_data, /* characters */
+    sax_char_data, /* characters */
     NULL, /* ignorableWhitespace */
     NULL, /* processingInstruction */
     NULL, /* comment */
@@ -151,7 +166,13 @@ static xmlSAXHandler sax_handler = {
     sax_error, /* xmlParserError */
     sax_error, /* fatal error (never called by libxml2?) */
     NULL, /* getParameterEntity */
-    char_data /* cdataBlock */
+    sax_char_data, /* cdataBlock */
+    NULL, /* externalSubset */
+    0, /* initialized */
+    NULL, /* _private */
+    NULL, /* startElementNs */
+    NULL, /* endElementNs */
+    NULL /* serror */
 };
 
 /* empty attributes array to mimic expat behaviour */
@@ -187,7 +208,7 @@ int ne_xml_currentline(ne_xml_parser *p)
 const char *ne_xml_doc_encoding(const ne_xml_parser *p)
 {
 #ifdef HAVE_LIBXML
-    return p->parser->encoding;
+    return (const char *) p->parser->encoding;
 #else
     return p->encoding;
 #endif

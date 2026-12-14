@@ -79,7 +79,7 @@ static struct FSInfo fs_data[] = {
 static struct FSInfo *
 find_fs_info (const char *fs_type)
 {
-	int i;
+	gsize i;
 
 	for (i = 0; i < G_N_ELEMENTS (fs_data); i++) {
 		if (strcmp (fs_data[i].fs_type, fs_type) == 0) {

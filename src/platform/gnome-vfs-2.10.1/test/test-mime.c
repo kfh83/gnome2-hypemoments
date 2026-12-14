@@ -35,8 +35,7 @@
 
 #include <sys/stat.h>
 
-#include <glib/gstrfuncs.h>
-#include <glib/gutils.h>
+#include <glib.h>
 
 static gboolean
 is_good_scheme_char (char c)
@@ -66,7 +65,6 @@ main (int argc, char **argv)
 	GnomeVFSURI *uri;
 	gboolean magic_only;
 	gboolean suffix_only;
-	gboolean dump_table;
 	gboolean speed_test;
 	const char *result;
 	const char *table_path;
@@ -79,7 +77,6 @@ main (int argc, char **argv)
 
 	table_path = NULL;
 	magic_only = FALSE;
-	dump_table = FALSE;
 	speed_test = FALSE;
 	suffix_only = FALSE;
 	
@@ -101,8 +98,6 @@ main (int argc, char **argv)
 			magic_only = TRUE;
 		} else if (strcmp (*argv, "--suffixOnly") == 0) {
 			suffix_only = TRUE;
-		} else if (strcmp (*argv, "--dumpTable") == 0) {
-			dump_table = TRUE;
 		} else if (strcmp (*argv, "--speedTest") == 0) {
 			speed_test = TRUE;
 		} else if (strcmp (*argv, "--loadTable") == 0) {

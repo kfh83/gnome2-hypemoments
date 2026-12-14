@@ -370,6 +370,8 @@ static GnomeVFSMethod method = {
 	NULL, /* do_create_symbolic_link */
 	NULL, /* do_monitor_add */
 	NULL, /* do_monitor_cancel */
+	NULL, /* file_control */
+	NULL, /* forget_cache */
 };
 
 static GnomeVFSOpenMode

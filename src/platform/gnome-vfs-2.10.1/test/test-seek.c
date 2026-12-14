@@ -24,7 +24,7 @@
 #include <config.h>
 
 #include <errno.h>
-#include <glib/gmessages.h>
+#include <glib.h>
 #include <libgnomevfs/gnome-vfs-init.h>
 #include <libgnomevfs/gnome-vfs-ops.h>
 #include <stdio.h>
@@ -105,7 +105,7 @@ seek_test_chunk (GnomeVFSHandle      *handle,
 			return FALSE;
 		}
 
-		if (ref_off != offset) {
+		if ((GnomeVFSFileSize) ref_off != offset) {
 			g_warning ("Offset mismatch %d should be %d", (int)offset, (int)ref_off);
 			return FALSE;
 		}
@@ -126,7 +126,7 @@ seek_test_chunk (GnomeVFSHandle      *handle,
 
 	{ /* read - leaks like a sieve on error =] */
 		guint8 *data, *data_ref;
-		int     bytes_read_ref;
+		gsize   bytes_read_ref;
 		GnomeVFSFileSize bytes_read;
 
 		data     = g_new (guint8, length);
@@ -136,7 +136,7 @@ seek_test_chunk (GnomeVFSHandle      *handle,
 		bytes_read_ref = fread (data_ref, 1, length, ref);
 
 		if (bytes_read_ref != bytes_read) {
-			g_warning ("read failure: vfs read %d and fread %d bytes ('%s')",
+			g_warning ("read failure: vfs read %d and fread %zu bytes ('%s')",
 				   (int)bytes_read, bytes_read_ref,
 				   gnome_vfs_result_to_string (result));
 			return FALSE;
@@ -148,10 +148,10 @@ seek_test_chunk (GnomeVFSHandle      *handle,
 		}
 		
 		{ /* Compare the data */
-			int i;
+			gsize i;
 			for (i = 0; i < bytes_read; i++)
 				if (data[i] != data_ref[i]) {
-					g_warning ("vfs read data mismatch at byte %d, '%d' != '%d'",
+					g_warning ("vfs read data mismatch at byte %zu, '%d' != '%d'",
 						   i, data[i], data_ref[i]);
 					return FALSE;
 				}
@@ -174,7 +174,7 @@ seek_test_chunk (GnomeVFSHandle      *handle,
 			return FALSE;
 		}
 
-		if (ref_off != offset) {
+		if ((GnomeVFSFileSize) ref_off != offset) {
 			g_warning ("Offset mismatch %d should be %d", (int)offset, (int)ref_off);
 			return FALSE;
 		}

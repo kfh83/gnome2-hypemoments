@@ -39,9 +39,7 @@
 #include <errno.h>
 #include <unistd.h>
 
-#include <glib/gmessages.h>
-#include <glib/gstrfuncs.h>
-#include <glib/gutils.h>
+#include <glib.h>
 
 #define size16 short
 #define size32 int
@@ -108,10 +106,11 @@ CDDBSum(int val)
 unsigned int 
 CDDBDiscid (cdrom_drive *drive)
 {
-	int index, tracksum = 0, discid, retval;
+	int index, tracksum = 0, discid;
 	disc_info disc;
 
-	retval = CDStat (drive->ioctl_fd, &disc, TRUE);
+	if (CDStat (drive->ioctl_fd, &disc, TRUE) != 0)
+		return 0;
 	
 	for(index = 0; index < disc.disc_totaltracks; index++) {
     	tracksum += CDDBSum(disc.track[index].track_pos.minutes * 60 +
@@ -284,7 +283,8 @@ static void CDDBSkipHTTP(int sock)
 	do {
 		len=0;
 		do {
-			read(sock,&inchar,1);
+			if(read(sock,&inchar,1) != 1)
+				return;
 			len++;
 			/* g_message ("%c",inchar); */
 		}
@@ -299,17 +299,16 @@ static int CDDBReadLine(int sock,char *inbuffer,int len)
 {
   int index;
   char inchar;
-  char *pos;
-  
-  pos=inbuffer;
 
-  for(index = 0; index < len; index++) {
-    read(sock, &inchar, 1);
+  for(index = 0; index < len - 1; index++) {
+    /* The end of the connection also ends the list that the caller reads. */
+    if(read(sock, &inchar, 1) != 1) {
+      inbuffer[index] = '\0';
+      return 1;
+    }
 
     if(inchar == '\n') {
       	inbuffer[index] = '\0';
-     	/* g_message ("[%s]\n",pos); */
-      	pos=inbuffer+index;
 
 		if(inbuffer[0] == '.')
 			return 1;
@@ -320,6 +319,7 @@ static int CDDBReadLine(int sock,char *inbuffer,int len)
 	inbuffer[index] = inchar;
 	}
 
+  inbuffer[index] = '\0';
   return index;
 }
 
@@ -998,16 +998,5 @@ CDStat (int cd_desc, disc_info *disc, gboolean read_toc)
       disc->track[disc->disc_totaltracks].track_pos.seconds;
   }
    
-  disc->disc_track = 0;
-
-  while(disc->disc_track < disc->disc_totaltracks &&
-	disc->disc_frame >= disc->track[disc->disc_track].track_start)
-    disc->disc_track++;
-
-  pos=(disc->disc_frame - disc->track[disc->disc_track - 1].track_start) / 75;
-
-  disc->track_time.minutes = pos / 60;
-  disc->track_time.seconds = pos % 60;
-
   return 0;
 }

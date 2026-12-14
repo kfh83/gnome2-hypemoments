@@ -1,0 +1,5 @@
+option('openssl', type: 'feature', value: 'enabled', description: 'Encrypted connections, which https and davs need')
+option('gssapi', type: 'feature', value: 'enabled', description: 'Kerberos authentication for FTP and HTTP')
+option('samba', type: 'feature', value: 'enabled', description: 'Windows shares')
+option('cdda', type: 'feature', value: 'enabled', description: 'Audio CDs')
+option('ipv6', type: 'boolean', value: true, description: 'IPv6 connections')

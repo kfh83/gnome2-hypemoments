@@ -23,9 +23,7 @@
 
 #include <config.h>
 
-#include <glib/gstrfuncs.h>
-#include <glib/gtimer.h>
-#include <glib/gmain.h>
+#include <glib.h>
 #include <libgnomevfs/gnome-vfs-async-ops.h>
 #include <libgnomevfs/gnome-vfs-init.h>
 #include <popt.h>
@@ -332,7 +330,8 @@ main (int argc, const char **argv)
 	}
 
 	if (!measure_speed)
-		puts ("GTK+ main loop finished."); fflush (stdout);
+		puts ("GTK+ main loop finished.");
+	fflush (stdout);
 
 	puts ("All done");
 

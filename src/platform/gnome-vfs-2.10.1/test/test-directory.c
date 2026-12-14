@@ -23,8 +23,7 @@
 
 #include <config.h>
 
-#include <glib/gstrfuncs.h>
-#include <glib/gtimer.h>
+#include <glib.h>
 #include <libgnomevfs/gnome-vfs-directory.h>
 #include <libgnomevfs/gnome-vfs-init.h>
 #include <popt.h>

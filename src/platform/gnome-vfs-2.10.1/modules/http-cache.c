@@ -32,8 +32,7 @@
 #include "http-cache.h"
 
 #include "http-method.h"
-#include <glib/ghash.h>
-#include <glib/gstrfuncs.h>
+#include <glib.h>
 #include <libgnomevfs/gnome-vfs-method.h>
 #include <libgnomevfs/gnome-vfs-utils.h>
 #include <string.h>

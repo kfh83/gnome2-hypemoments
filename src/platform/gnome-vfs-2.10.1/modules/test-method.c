@@ -36,7 +36,7 @@
 
 #include <config.h>
 
-#include <glib/gstrfuncs.h>
+#include <glib.h>
 #include <libgnomevfs/gnome-vfs-cancellable-ops.h>
 #include <libgnomevfs/gnome-vfs-ops.h>
 #include <libgnomevfs/gnome-vfs-i18n.h>
@@ -269,25 +269,23 @@ static gboolean
 load_settings (const char *filename) 
 {
 	xmlDocPtr doc;
-	xmlNodePtr node;
+	xmlNodePtr root, node;
 	char *name;
 	OperationSettings *operation;
 	char *str;
 
 	doc = xmlParseFile (filename); 
 
-	if (doc == NULL
-	    || doc->xmlRootNode == NULL
-	    || doc->xmlRootNode->name == NULL
-	    || g_ascii_strcasecmp (doc->xmlRootNode->name, "testmodule") != 0) {
+	root = doc == NULL ? NULL : xmlDocGetRootElement (doc);
+	if (root == NULL || g_ascii_strcasecmp ((const char*) root->name, "testmodule") != 0) {
 		xmlFreeDoc(doc);
 		return FALSE;
 	}
 
-	test_method_name = xmlGetProp (doc->xmlRootNode, "method");
+	test_method_name = (char*) xmlGetProp (root, BAD_CAST "method");
 	
-	for (node = doc->xmlRootNode->xmlChildrenNode; node != NULL; node = node->next) {
-		name = xmlGetProp (node, "name");
+	for (node = root->xmlChildrenNode; node != NULL; node = node->next) {
+		name = (char*) xmlGetProp (node, BAD_CAST "name");
 		if (name == NULL) {
 			continue;
 		}
@@ -295,19 +293,19 @@ load_settings (const char *filename)
 		operation = g_new0 (OperationSettings, 1);
 		operation->operation_name = name;
 
-		str = xmlGetProp (node, "delay");
+		str = (char*) xmlGetProp (node, BAD_CAST "delay");
 		if (str != NULL) {
 			sscanf (str, "%d", &operation->delay);
 		}
 		xmlFree (str);
 
-		str = xmlGetProp(node, "execute_operation");
+		str = (char*) xmlGetProp(node, BAD_CAST "execute_operation");
 		if (str != NULL && g_ascii_strcasecmp (str, "FALSE") == 0) {
 			operation->skip = TRUE;
 		}
 		xmlFree (str);
 
-		str = xmlGetProp (node, "result");
+		str = (char*) xmlGetProp (node, BAD_CAST "result");
 		if (str != NULL) {
 			operation->override_result = parse_result_text
 				(str, &operation->overridden_result_value);
@@ -316,6 +314,7 @@ load_settings (const char *filename)
 		
 		settings_list = g_list_prepend (settings_list, operation);
 	}
+	xmlFreeDoc (doc);
 	return TRUE;
 }
 
@@ -387,7 +386,7 @@ do_tell (GnomeVFSMethod *method,
 	 GnomeVFSMethodHandle *method_handle,
 	 GnomeVFSFileOffset *offset_return)
 {
-	PERFORM_OPERATION_NO_URI (tell, gnome_vfs_tell ((GnomeVFSHandle *) method_handle, offset_return));
+	PERFORM_OPERATION_NO_URI (tell, gnome_vfs_tell ((GnomeVFSHandle *) method_handle, (GnomeVFSFileSize *) offset_return));
 }
 
 
@@ -567,7 +566,11 @@ static GnomeVFSMethod method = {
         do_set_file_info,
 	do_truncate,
 	do_find_directory,
-	do_create_symbolic_link
+	do_create_symbolic_link,
+	NULL, /* monitor_add */
+	NULL, /* monitor_cancel */
+	NULL, /* file_control */
+	NULL, /* forget_cache */
 };
 
 

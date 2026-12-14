@@ -23,7 +23,7 @@
 
 #include <config.h>
 #include <string.h>
-#include <glib/gthread.h>
+#include <glib.h>
 
 #include "gnome-vfs-volume.h"
 #include "gnome-vfs-volume-monitor-private.h"
@@ -41,24 +41,25 @@ G_LOCK_DEFINE_STATIC (volumes);
 GType
 gnome_vfs_volume_get_type (void)
 {
-	static GType volume_type = 0;
+	static gsize volume_type = 0;
 
-	if (!volume_type) {
+	if (g_once_init_enter (&volume_type)) {
 		static const GTypeInfo volume_info = {
 			sizeof (GnomeVFSVolumeClass),
 			NULL,		/* base_init */
 			NULL,		/* base_finalize */
-			(GClassInitFunc) gnome_vfs_volume_class_init,
+			(GClassInitFunc) G_CALLBACK (gnome_vfs_volume_class_init),
 			NULL,		/* class_finalize */
 			NULL,		/* class_data */
 			sizeof (GnomeVFSVolume),
 			0,              /* n_preallocs */
-			(GInstanceInitFunc) gnome_vfs_volume_init
+			(GInstanceInitFunc) G_CALLBACK (gnome_vfs_volume_init),
+			NULL
 		};
 		
-		volume_type =
+		g_once_init_leave (&volume_type,
 			g_type_register_static (G_TYPE_OBJECT, "GnomeVFSVolume",
-						&volume_info, 0);
+						&volume_info, 0));
 	}
 	
 	return volume_type;

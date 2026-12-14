@@ -22,7 +22,7 @@
 
 #include <config.h>
 
-#include <glib/gstrfuncs.h>
+#include <glib.h>
 #include <libgnomevfs/gnome-vfs-cancellation.h>
 #include <libgnomevfs/gnome-vfs-context.h>
 #include <libgnomevfs/gnome-vfs-method.h>
@@ -265,7 +265,11 @@ static GnomeVFSMethod method = {
 	NULL, /* set_file_info */
 	NULL, /* truncate */
 	NULL, /* find_directory */
-	NULL  /* create_symbolic_link */
+	NULL,  /* create_symbolic_link */
+	NULL, /* monitor_add */
+	NULL, /* monitor_cancel */
+	NULL, /* file_control */
+	NULL, /* forget_cache */
 };
 
 GnomeVFSMethod *

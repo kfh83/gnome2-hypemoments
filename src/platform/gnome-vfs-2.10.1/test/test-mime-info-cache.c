@@ -53,7 +53,7 @@ int main (int argc, char **argv)
 
         i = 1;
         while (i--) {
-                (void) g_thread_create ((GThreadFunc) foo, mime_type, FALSE, NULL);
+                g_thread_unref (g_thread_new ("lookup", (GThreadFunc) foo, mime_type));
         }
 
         g_signal_connect (G_OBJECT (gnome_vfs_mime_monitor_get ()),

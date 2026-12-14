@@ -24,14 +24,14 @@
 #ifndef GNOME_VFS_VOLUME_MONITOR_PRIVATE_H
 #define GNOME_VFS_VOLUME_MONITOR_PRIVATE_H
 
-#include <glib/gthread.h>
+#include <glib.h>
 #include "gnome-vfs-volume-monitor.h"
 #include "GNOME_VFS_Daemon.h"
 
 #define CONNECTED_SERVERS_DIR "/desktop/gnome/connected_servers"
 
 struct _GnomeVFSVolumeMonitorPrivate {
-	GMutex *mutex;
+	GMutex mutex;
 
 	GList *fstab_drives;
 	GList *vfs_drives;

@@ -110,7 +110,7 @@ static const struct ne_xml_idmap element_map[] = {
 
 static const ne_propname lock_props[] = {
     { "DAV:", "lockdiscovery" },
-    { NULL }
+    { NULL, NULL }
 };
 
 /* this simply registers the accessor for the function. */

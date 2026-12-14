@@ -25,25 +25,23 @@
 #include <config.h>
 #include "gnome-vfs-file-info.h"
 
-#include <glib/gmessages.h>
-#include <glib/gstrfuncs.h>
-#include <glib/gthread.h>
+#include <glib.h>
 #include <string.h>
 
 /* Mutex for making GnomeVFSFileInfo ref's/unref's atomic */
 /* Note that an atomic increment function (such as is present in NSPR) is preferable */
 /* FIXME: This mutex is probably not needed and might be causing performance issues */
-static GStaticMutex file_info_ref_lock = G_STATIC_MUTEX_INIT;
+static GMutex file_info_ref_lock;
 
 /* Register GnomeVFSFileInfo in the type system */
 GType 
 gnome_vfs_file_info_get_type (void) {
-	static GType fi_type = 0;
+	static gsize fi_type = 0;
 
-	if (fi_type == 0) {
-		fi_type = g_boxed_type_register_static ( "GnomeVFSFileInfo",
+	if (g_once_init_enter (&fi_type)) {
+		g_once_init_leave (&fi_type, g_boxed_type_register_static ( "GnomeVFSFileInfo",
 				(GBoxedCopyFunc) gnome_vfs_file_info_dup,
-				(GBoxedFreeFunc) gnome_vfs_file_info_unref);
+				(GBoxedFreeFunc) gnome_vfs_file_info_unref));
 	}
 
 	return fi_type;
@@ -85,9 +83,9 @@ gnome_vfs_file_info_ref (GnomeVFSFileInfo *info)
 	g_return_if_fail (info != NULL);
 	g_return_if_fail (info->refcount > 0);
 
-	g_static_mutex_lock (&file_info_ref_lock);
+	g_mutex_lock (&file_info_ref_lock);
 	info->refcount += 1;
-	g_static_mutex_unlock (&file_info_ref_lock);
+	g_mutex_unlock (&file_info_ref_lock);
 	
 }
 
@@ -103,9 +101,9 @@ gnome_vfs_file_info_unref (GnomeVFSFileInfo *info)
 	g_return_if_fail (info != NULL);
 	g_return_if_fail (info->refcount > 0);
 
-	g_static_mutex_lock (&file_info_ref_lock);
+	g_mutex_lock (&file_info_ref_lock);
 	info->refcount -= 1;
-	g_static_mutex_unlock (&file_info_ref_lock);
+	g_mutex_unlock (&file_info_ref_lock);
 
 	if (info->refcount == 0) {
 		gnome_vfs_file_info_clear (info);
@@ -134,13 +132,13 @@ gnome_vfs_file_info_clear (GnomeVFSFileInfo *info)
 	g_free (info->mime_type);
 
 	/* Ensure the ref count is maintained correctly */
-	g_static_mutex_lock (&file_info_ref_lock);
+	g_mutex_lock (&file_info_ref_lock);
 
 	old_refcount = info->refcount;
 	memset (info, 0, sizeof (*info));
 	info->refcount = old_refcount;
 
-	g_static_mutex_unlock (&file_info_ref_lock);
+	g_mutex_unlock (&file_info_ref_lock);
 }
 
 
@@ -183,7 +181,7 @@ gnome_vfs_file_info_copy (GnomeVFSFileInfo *dest,
 	 * want serialize access differently (or perhaps you shouldn't
 	 * use copy)
 	 */
-	g_static_mutex_lock (&file_info_ref_lock);
+	g_mutex_lock (&file_info_ref_lock);
 
 	old_refcount = dest->refcount;
 
@@ -199,7 +197,7 @@ gnome_vfs_file_info_copy (GnomeVFSFileInfo *dest,
 
 	dest->refcount = old_refcount;
 
-	g_static_mutex_unlock (&file_info_ref_lock);
+	g_mutex_unlock (&file_info_ref_lock);
 
 }
 
@@ -314,7 +312,7 @@ gnome_vfs_file_info_matches (const GnomeVFSFileInfo *a,
 GList *
 gnome_vfs_file_info_list_ref (GList *list)
 {
-	g_list_foreach (list, (GFunc) gnome_vfs_file_info_ref, NULL);
+	g_list_foreach (list, (GFunc) G_CALLBACK (gnome_vfs_file_info_ref), NULL);
 	return list;
 }
 
@@ -331,7 +329,7 @@ gnome_vfs_file_info_list_ref (GList *list)
 GList *
 gnome_vfs_file_info_list_unref (GList *list)
 {
-	g_list_foreach (list, (GFunc) gnome_vfs_file_info_unref, NULL);
+	g_list_foreach (list, (GFunc) G_CALLBACK (gnome_vfs_file_info_unref), NULL);
 	return list;
 }
 

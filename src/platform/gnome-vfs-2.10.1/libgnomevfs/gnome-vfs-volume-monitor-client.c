@@ -44,24 +44,25 @@ static GnomeVFSVolumeMonitorClass *parent_class = NULL;
 GType
 gnome_vfs_volume_monitor_client_get_type (void)
 {
-	static GType volume_monitor_client_type = 0;
+	static gsize volume_monitor_client_type = 0;
 
-	if (!volume_monitor_client_type) {
+	if (g_once_init_enter (&volume_monitor_client_type)) {
 		static const GTypeInfo volume_monitor_client_info = {
 			sizeof (GnomeVFSVolumeMonitorClientClass),
 			NULL,		/* base_init */
 			NULL,		/* base_finalize */
-			(GClassInitFunc) gnome_vfs_volume_monitor_client_class_init,
+			(GClassInitFunc) G_CALLBACK (gnome_vfs_volume_monitor_client_class_init),
 			NULL,		/* class_finalize */
 			NULL,		/* class_data */
 			sizeof (GnomeVFSVolumeMonitorClient),
 			0,              /* n_preallocs */
-			(GInstanceInitFunc) gnome_vfs_volume_monitor_client_init
+			(GInstanceInitFunc) G_CALLBACK (gnome_vfs_volume_monitor_client_init),
+			NULL
 		};
 		
-		volume_monitor_client_type =
+		g_once_init_leave (&volume_monitor_client_type,
 			g_type_register_static (GNOME_VFS_TYPE_VOLUME_MONITOR, "GnomeVFSVolumeMonitorClient",
-						&volume_monitor_client_info, 0);
+						&volume_monitor_client_info, 0));
 	}
 	
 	return volume_monitor_client_type;
@@ -106,7 +107,7 @@ read_drives_from_daemon (GnomeVFSVolumeMonitorClient *volume_monitor_client)
 	GNOME_VFS_DriveList *list;
 	GnomeVFSDrive *drive;
 	GnomeVFSVolumeMonitor *volume_monitor;
-	int i;
+	guint i;
 
 	if (volume_monitor_client->is_shutdown)
 		return;
@@ -149,7 +150,7 @@ read_volumes_from_daemon (GnomeVFSVolumeMonitorClient *volume_monitor_client)
 	GNOME_VFS_VolumeList *list;
 	GnomeVFSVolume *volume;
 	GnomeVFSVolumeMonitor *volume_monitor;
-	int i;
+	guint i;
 
 	if (volume_monitor_client->is_shutdown)
 		return;

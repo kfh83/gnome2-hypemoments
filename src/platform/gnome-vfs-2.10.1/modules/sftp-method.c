@@ -92,7 +92,7 @@ typedef struct {
 	guint          ref_count;
 	guint          close_timeout_id;
 
-	GMutex        *mutex;
+	GMutex mutex;
 
 	guint          event_id;
 	GnomeVFSResult status;
@@ -102,7 +102,7 @@ typedef struct
 {
 	GnomeVFSMethodHandle  method_handle;
 	gchar                *sftp_handle;
-	gint                  sftp_handle_len;
+	guint32               sftp_handle_len;
 	SftpConnection       *connection;
 	guint64               offset;
 	GnomeVFSFileInfo     *info;
@@ -204,7 +204,7 @@ buffer_init (Buffer *buf)
 {
 	g_return_if_fail (buf != NULL);
 
-	buf->base = g_new0 (gchar, INIT_BUFFER_ALLOC);
+	buf->base = g_new0 (guchar, INIT_BUFFER_ALLOC);
 	buf->read_ptr = buf->base + sizeof (guint);
 	buf->write_ptr = buf->base + sizeof (guint);
 	buf->alloc = INIT_BUFFER_ALLOC;
@@ -328,7 +328,8 @@ buffer_send (Buffer *buf, int fd)
 static GnomeVFSResult
 buffer_recv (Buffer *buf, int fd) 
 {
-	guint32 r_len, len, bytes_read;
+	guint32 r_len, len;
+	ssize_t bytes_read;
 
 	g_return_val_if_fail (buf != NULL, GNOME_VFS_ERROR_INTERNAL);
 	g_return_val_if_fail (buf->base != NULL, GNOME_VFS_ERROR_INTERNAL);
@@ -366,7 +367,7 @@ buffer_recv (Buffer *buf, int fd)
 		return GNOME_VFS_ERROR_IO;
 	}
 
-	DEBUG2 (g_log (G_LOG_DOMAIN, G_LOG_LEVEL_DEBUG, "%s: %d bytes read",
+	DEBUG2 (g_log (G_LOG_DOMAIN, G_LOG_LEVEL_DEBUG, "%s: %zd bytes read",
 		       __FUNCTION__, bytes_read));
 
 	buf->write_ptr += bytes_read;
@@ -701,7 +702,7 @@ iobuf_read_handle (int fd, gchar **handle, guint expected_id, guint32 *len)
 		g_critical ("Expected SSH2_FXP_HANDLE(%u) packet, got %u",
 			    SSH2_FXP_HANDLE, type);
 
-	*handle = buffer_read_block (&msg, len);
+	*handle = buffer_read_block (&msg, (gint32 *) len);
 
 	buffer_free (&msg);
 
@@ -725,7 +726,7 @@ iobuf_read_file_info (int fd, GnomeVFSFileInfo *info, guint expected_id)
 	type = buffer_read_gchar (&msg);
 	id = buffer_read_gint32 (&msg);
 
-	if (id != expected_id || type != SSH2_FXP_ATTRS) {
+	if (id != expected_id || (type != SSH2_FXP_ATTRS && type != SSH2_FXP_STATUS)) {
 		buffer_free (&msg);
 		return GNOME_VFS_ERROR_PROTOCOL_ERROR;
 	}
@@ -1377,7 +1378,6 @@ sftp_connect (SftpConnection **connection, const GnomeVFSURI *uri)
 			invoke_save_auth (uri, keyring, user, object, authtype, password);
 		}
 
-		if (!g_thread_supported ()) g_thread_init (NULL);
 
 		*connection = g_new0 (SftpConnection, 1);
 		(*connection)->ref_count = 1;
@@ -1388,7 +1388,7 @@ sftp_connect (SftpConnection **connection, const GnomeVFSURI *uri)
 		g_io_channel_ref (error_channel);
 		(*connection)->ssh_pid = ssh_pid;
 		(*connection)->version = buffer_read_gint32 (&msg);
-		(*connection)->mutex = g_mutex_new ();
+		g_mutex_init (&(*connection)->mutex);
 		(*connection)->msg_id = 1;
 		(*connection)->status = GNOME_VFS_OK;
 		(*connection)->event_id = g_io_add_watch ((*connection)->error_channel, G_IO_IN,
@@ -1477,18 +1477,18 @@ sftp_get_connection (SftpConnection **connection, const GnomeVFSURI *uri)
 				g_free (hash_name);
 				goto bail;
 			}
-			g_mutex_lock ((*connection)->mutex);
+			g_mutex_lock (&(*connection)->mutex);
 			(*connection)->hash_name = hash_name;
 			g_hash_table_insert (sftp_connection_table, hash_name, *connection);
 		}
 	}
 #if 0
-	else if (!g_mutex_trylock ((*connection)->mutex)) {
+	else if (!g_mutex_trylock (&(*connection)->mutex)) {
 		DEBUG (g_log (G_LOG_DOMAIN, G_LOG_LEVEL_DEBUG,
 			      "%s: Connection found but locked. Opening new one.", __FUNCTION__));
 
 		res = sftp_connect (connection, uri);
-		g_mutex_lock ((*connection)->mutex);
+		g_mutex_lock (&(*connection)->mutex);
 
 		// Don't insert this one in the table; it'll go away
 		// when done
@@ -1498,7 +1498,7 @@ sftp_get_connection (SftpConnection **connection, const GnomeVFSURI *uri)
 		DEBUG (g_log (G_LOG_DOMAIN, G_LOG_LEVEL_DEBUG, "%s: Connection found. Locking",
 			      __FUNCTION__));
 
-		g_mutex_lock ((*connection)->mutex);
+		g_mutex_lock (&(*connection)->mutex);
 		sftp_connection_ref ((*connection));
 
 		DEBUG (g_log (G_LOG_DOMAIN, G_LOG_LEVEL_DEBUG, "%s: Lock acquired",
@@ -1615,13 +1615,13 @@ sftp_connection_get_id (SftpConnection *conn)
 static void
 sftp_connection_lock (SftpConnection *conn) 
 {
-	g_mutex_lock (conn->mutex);
+	g_mutex_lock (&conn->mutex);
 }
 
 static void
 sftp_connection_unlock (SftpConnection *conn) 
 {
-	g_mutex_unlock (conn->mutex);
+	g_mutex_unlock (&conn->mutex);
 }
 
 /* caller must have a lock on the connection */
@@ -1751,7 +1751,8 @@ do_open (GnomeVFSMethod        *method,
 	guint id;
 	gint32 sftp_mode;
 	gchar *sftp_handle;
-	gint sftp_handle_len, sftp_res;
+	guint32 sftp_handle_len;
+	GnomeVFSResult sftp_res;
 	gchar *path;
 
 	DEBUG (g_log (G_LOG_DOMAIN, G_LOG_LEVEL_DEBUG, "%s: Enter", __FUNCTION__));
@@ -1760,8 +1761,11 @@ do_open (GnomeVFSMethod        *method,
 	if (res != GNOME_VFS_OK) return res;
 
 	path = gnome_vfs_unescape_string (gnome_vfs_uri_get_path (uri), NULL);
-	if (path == NULL)
+	if (path == NULL) {
+		sftp_connection_unref (conn);
+		sftp_connection_unlock (conn);
 		return GNOME_VFS_ERROR_INVALID_URI;
+	}
 
 	id = sftp_connection_get_id (conn);
 
@@ -1789,7 +1793,7 @@ do_open (GnomeVFSMethod        *method,
 	
 	sftp_res = iobuf_read_handle (conn->in_fd, &sftp_handle, id, &sftp_handle_len);
 
-	if (sftp_res == SSH2_FX_OK) {
+	if (sftp_res == GNOME_VFS_OK) {
 		handle = g_new0 (SftpOpenHandle, 1);
 		handle->sftp_handle = sftp_handle;
 		handle->sftp_handle_len = sftp_handle_len;
@@ -1807,7 +1811,7 @@ do_open (GnomeVFSMethod        *method,
 		sftp_connection_unlock (conn);
 
 		DEBUG (g_log (G_LOG_DOMAIN, G_LOG_LEVEL_DEBUG, "%s: Exit", __FUNCTION__));
-		return sftp_status_to_vfs_result (sftp_res);
+		return sftp_res;
 	}
 }
 
@@ -1828,7 +1832,7 @@ do_create (GnomeVFSMethod        *method,
 	Buffer msg;
 	int id;
 	int ssh_mode;
-	guint sftp_res;
+	GnomeVFSResult sftp_res;
 
 	gchar *sftp_handle;
 	guint sftp_handle_len;
@@ -1840,8 +1844,11 @@ do_create (GnomeVFSMethod        *method,
 	if (res != GNOME_VFS_OK) return res;
 
 	path = gnome_vfs_unescape_string (gnome_vfs_uri_get_path (uri), NULL);
-	if (path == NULL)
+	if (path == NULL) {
+		sftp_connection_unref (conn);
+		sftp_connection_unlock (conn);
 		return GNOME_VFS_ERROR_INVALID_URI;
+	}
 
 	id = sftp_connection_get_id (conn);
 
@@ -1877,7 +1884,7 @@ do_create (GnomeVFSMethod        *method,
 	sftp_res = iobuf_read_handle (conn->in_fd, &sftp_handle, id, &sftp_handle_len);
 
 
-	if (sftp_res == SSH2_FX_OK) {
+	if (sftp_res == GNOME_VFS_OK) {
 		handle = g_new0 (SftpOpenHandle, 1);
 		handle->sftp_handle = sftp_handle;
 		handle->sftp_handle_len = sftp_handle_len;
@@ -1895,7 +1902,7 @@ do_create (GnomeVFSMethod        *method,
 		sftp_connection_unlock (conn);
 		
 		DEBUG (g_log (G_LOG_DOMAIN, G_LOG_LEVEL_DEBUG, "%s: Exit", __FUNCTION__));
-		return sftp_status_to_vfs_result (sftp_res);
+		return sftp_res;
 	}
 }
 
@@ -1932,7 +1939,7 @@ do_close (GnomeVFSMethod       *method,
 	sftp_connection_unlock (handle->connection);
 
 	for (i = handle->info_read_ptr; i < handle->info_write_ptr; ++i)
-		g_free (handle->info[i].name);
+		gnome_vfs_file_info_clear (&(handle->info[i]));
 
 	g_free (handle->info);
 	g_free (handle->sftp_handle);
@@ -1997,7 +2004,7 @@ do_read (GnomeVFSMethod       *method,
 		while (num_req < max_req && curr_ptr < buffer + num_bytes) {
 			read_req[req_ptr].id = sftp_connection_get_id (handle->connection);
 			read_req[req_ptr].req_len =
-				MIN ((buffer + num_bytes) - curr_ptr, default_req_len);
+				MIN ((gsize) ((buffer + num_bytes) - curr_ptr), default_req_len);
 			read_req[req_ptr].ptr = curr_ptr;
 
 			DEBUG (g_log (G_LOG_DOMAIN, G_LOG_LEVEL_DEBUG,
@@ -2074,7 +2081,7 @@ do_read (GnomeVFSMethod       *method,
 				got_eof = TRUE;
 			
 			/* We hit an EOF, so make sure we don't try any more reads after this */
-			num_bytes = MIN (num_bytes, read_req[req_svc].ptr - buffer);
+			num_bytes = MIN (num_bytes, (GnomeVFSFileSize) (read_req[req_svc].ptr - buffer));
 
 			/* Kill this request */
 			read_req[req_svc].id = 0;
@@ -2206,7 +2213,8 @@ do_write (GnomeVFSMethod       *method,
 
 		req_svc = req_ptr;
 		if (write_req[req_svc].id != recv_id) {
-			++req_svc;
+			if (++req_svc >= max_req)
+				req_svc = 0;
 
 			while (write_req[req_svc].id != recv_id && req_svc != req_ptr)
 				if (++req_svc >= max_req)
@@ -2314,8 +2322,11 @@ do_get_file_info (GnomeVFSMethod          *method,
 	if (res != GNOME_VFS_OK) return res;
 
 	path = gnome_vfs_unescape_string (gnome_vfs_uri_get_path (uri), NULL);
-	if (path == NULL)
+	if (path == NULL) {
+		sftp_connection_unref (conn);
+		sftp_connection_unlock (conn);
 		return GNOME_VFS_ERROR_INVALID_URI;
+	}
 
 	if (options & GNOME_VFS_FILE_INFO_FOLLOW_LINKS) {
 		res = get_real_path (conn, path, &real_path);
@@ -2413,7 +2424,7 @@ do_open_directory (GnomeVFSMethod          *method,
 	gchar *sftp_handle;
 	Buffer msg;
 	guint id, sftp_handle_len;
-	guint sftp_res;
+	GnomeVFSResult sftp_res;
 	gchar *path;
 
 	DEBUG (g_log (G_LOG_DOMAIN, G_LOG_LEVEL_DEBUG, "%s: Enter", __FUNCTION__));
@@ -2424,8 +2435,11 @@ do_open_directory (GnomeVFSMethod          *method,
 	id = sftp_connection_get_id (conn);
 
 	path = gnome_vfs_unescape_string (gnome_vfs_uri_get_path (uri), NULL);
-	if (path == NULL)
+	if (path == NULL) {
+		sftp_connection_unref (conn);
+		sftp_connection_unlock (conn);
 		return GNOME_VFS_ERROR_INVALID_URI;
+	}
 
 	/* If the path is empty (i.e. root directory), then give it the root directory explicitly */
 	if (!strcmp (path, "")) {
@@ -2449,7 +2463,7 @@ do_open_directory (GnomeVFSMethod          *method,
 
 	DEBUG (g_log (G_LOG_DOMAIN, G_LOG_LEVEL_DEBUG, "%s: Result is %d", __FUNCTION__, sftp_res));
 
-	if (sftp_res == SSH2_FX_OK) {
+	if (sftp_res == GNOME_VFS_OK) {
 		handle = g_new0 (SftpOpenHandle, 1);
 		handle->sftp_handle = sftp_handle;
 		handle->sftp_handle_len = sftp_handle_len;
@@ -2468,15 +2482,15 @@ do_open_directory (GnomeVFSMethod          *method,
 		return GNOME_VFS_OK;
 	} else {
 		/* For some reason, some servers report EOF when the directory doesn't exist. *shrug* */
-		if (sftp_res == SSH2_FX_EOF)
-			sftp_res = SSH2_FX_NO_SUCH_FILE;
+		if (sftp_res == GNOME_VFS_ERROR_EOF)
+			sftp_res = GNOME_VFS_ERROR_NOT_FOUND;
 
 		sftp_connection_unref (conn);
 		sftp_connection_unlock (conn);
 
 		*method_handle = NULL;
 		DEBUG (g_log (G_LOG_DOMAIN, G_LOG_LEVEL_DEBUG, "%s: Exit", __FUNCTION__));
-		return sftp_status_to_vfs_result (sftp_res);
+		return sftp_res;
 	}
 }
 
@@ -2511,7 +2525,8 @@ do_read_directory (GnomeVFSMethod       *method,
 		DEBUG (g_log (G_LOG_DOMAIN, G_LOG_LEVEL_DEBUG, "%s: Found directory entry %s in cache",
 			      __FUNCTION__, handle->info[handle->info_read_ptr].name));
 
-		gnome_vfs_file_info_copy (file_info, &(handle->info[handle->info_read_ptr++]));
+		gnome_vfs_file_info_copy (file_info, &(handle->info[handle->info_read_ptr]));
+		gnome_vfs_file_info_clear (&(handle->info[handle->info_read_ptr++]));
 		DEBUG (g_log (G_LOG_DOMAIN, G_LOG_LEVEL_DEBUG, "%s: Exit", __FUNCTION__));
 		return GNOME_VFS_OK;
 	}
@@ -2554,7 +2569,6 @@ do_read_directory (GnomeVFSMethod       *method,
 		} else {
 			DEBUG (g_log (G_LOG_DOMAIN, G_LOG_LEVEL_DEBUG, "%s: Error status %d",
 				      __FUNCTION__, status));
-			do_close (method, method_handle, context);
 			sftp_connection_unlock (handle->connection);
 			return sftp_status_to_vfs_result (status);
 		}
@@ -2574,7 +2588,7 @@ do_read_directory (GnomeVFSMethod       *method,
 
 		if (handle->info_write_ptr + count > handle->info_alloc) {
 			if (handle->info_read_ptr > 0) {
-				memmove (&(handle->info[handle->info_read_ptr]), handle->info,
+				memmove (handle->info, &(handle->info[handle->info_read_ptr]),
 					 sizeof (GnomeVFSFileInfo) *
 					 (handle->info_write_ptr - handle->info_read_ptr));
 
@@ -2667,8 +2681,11 @@ do_make_directory (GnomeVFSMethod  *method,
 	id = sftp_connection_get_id (conn);
 
 	path = gnome_vfs_unescape_string (gnome_vfs_uri_get_path (uri), NULL);
-	if (path == NULL)
+	if (path == NULL) {
+		sftp_connection_unref (conn);
+		sftp_connection_unlock (conn);
 		return GNOME_VFS_ERROR_INVALID_URI;
+	}
 
 	memset (&info, 0, sizeof (GnomeVFSFileInfo));
 	iobuf_send_string_request_with_file_info (conn->out_fd, id, SSH2_FXP_MKDIR,
@@ -2701,8 +2718,11 @@ do_remove_directory (GnomeVFSMethod  *method,
 	id = sftp_connection_get_id (conn);
 
 	path = gnome_vfs_unescape_string (gnome_vfs_uri_get_path (uri), NULL);
-	if (path == NULL)
+	if (path == NULL) {
+		sftp_connection_unref (conn);
+		sftp_connection_unlock (conn);
 		return GNOME_VFS_ERROR_INVALID_URI;
+	}
 
 	iobuf_send_string_request (conn->out_fd, id, SSH2_FXP_RMDIR, path, strlen (path));
 
@@ -2735,12 +2755,19 @@ do_move (GnomeVFSMethod  *method,
 	if (res != GNOME_VFS_OK) return res;
 
 	old_path = gnome_vfs_unescape_string (gnome_vfs_uri_get_path (old_uri), NULL);
-	if (old_path == NULL)
+	if (old_path == NULL) {
+		sftp_connection_unref (conn);
+		sftp_connection_unlock (conn);
 		return GNOME_VFS_ERROR_INVALID_URI;
+	}
 
 	new_path = gnome_vfs_unescape_string (gnome_vfs_uri_get_path (new_uri), NULL);
-	if (new_path == NULL)
+	if (new_path == NULL) {
+		g_free (old_path);
+		sftp_connection_unref (conn);
+		sftp_connection_unlock (conn);
 		return GNOME_VFS_ERROR_INVALID_URI;
+	}
 
 	id = sftp_connection_get_id (conn);
 
@@ -2795,14 +2822,22 @@ do_rename (GnomeVFSMethod  *method,
 	if (res != GNOME_VFS_OK) return res;
 
 	old_path = gnome_vfs_unescape_string (gnome_vfs_uri_get_path (old_uri), NULL);
-	if (old_path == NULL)
+	if (old_path == NULL) {
+		sftp_connection_unref (conn);
+		sftp_connection_unlock (conn);
 		return GNOME_VFS_ERROR_INVALID_URI;
+	}
 
 	old_dirname = g_path_get_dirname (old_path);
 
 	new_path = g_build_filename (old_dirname, new_name, NULL);
-	if (new_path == NULL)
+	if (new_path == NULL) {
+		g_free (old_path);
+		g_free (old_dirname);
+		sftp_connection_unref (conn);
+		sftp_connection_unlock (conn);
 		return GNOME_VFS_ERROR_INVALID_URI;
+	}
 
 	g_free (old_dirname);
 
@@ -2843,8 +2878,11 @@ do_unlink (GnomeVFSMethod  *method,
 	id = sftp_connection_get_id (conn);
 
 	path = gnome_vfs_unescape_string (gnome_vfs_uri_get_path (uri), NULL);
-	if (path == NULL)
+	if (path == NULL) {
+		sftp_connection_unref (conn);
+		sftp_connection_unlock (conn);
 		return GNOME_VFS_ERROR_INVALID_URI;
+	}
 
 	iobuf_send_string_request (conn->out_fd, id, SSH2_FXP_REMOVE, path, strlen (path));
 
@@ -2915,8 +2953,11 @@ do_set_file_info (GnomeVFSMethod          *method,
 		id = sftp_connection_get_id (conn);
 
 		path = gnome_vfs_unescape_string (gnome_vfs_uri_get_path (uri), NULL);
-		if (path == NULL)
+		if (path == NULL) {
+			sftp_connection_unref (conn);
+			sftp_connection_unlock (conn);
 			return GNOME_VFS_ERROR_INVALID_URI;
+		}
 
 		iobuf_send_string_request_with_file_info (conn->out_fd, id, SSH2_FXP_SETSTAT,
 							  path, strlen (path), info, mask);
@@ -2959,8 +3000,11 @@ do_create_symlink (GnomeVFSMethod   *method,
 	}
 	
 	path = gnome_vfs_unescape_string (gnome_vfs_uri_get_path (uri), NULL);
-	if (path == NULL)
+	if (path == NULL) {
+		sftp_connection_unref (conn);
+		sftp_connection_unlock (conn);
 		return GNOME_VFS_ERROR_INVALID_URI;
+	}
 
 	id = sftp_connection_get_id (conn);
 	
@@ -3009,7 +3053,9 @@ static GnomeVFSMethod method = {
 	NULL, /* find_directory */
 	do_create_symlink,
 	NULL, /* monitor_add */
-	NULL /* monitor_cancel */
+	NULL, /* monitor_cancel */
+	NULL, /* file_control */
+	NULL, /* forget_cache */
 };
 
 GnomeVFSMethod *

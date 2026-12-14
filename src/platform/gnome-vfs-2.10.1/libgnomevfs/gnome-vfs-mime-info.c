@@ -309,7 +309,7 @@ handle_simple_string (xmlTextReaderPtr reader)
 			if (text != NULL) {
 				g_free (text);
 			}
-			text = g_strdup (xmlTextReaderConstValue (reader));
+			text = g_strdup ((const char *) xmlTextReaderConstValue (reader));
 		}
 
 		ret = read_next (reader);
@@ -324,9 +324,9 @@ handle_attribute (xmlTextReaderPtr  reader,
 	xmlChar *xml_text = NULL;
 	char *text = NULL;
 
-	xml_text = xmlTextReaderGetAttribute (reader, attribute);
+	xml_text = xmlTextReaderGetAttribute (reader, BAD_CAST attribute);
 	if (xml_text != NULL) {
-		text = g_strdup (xml_text);
+		text = g_strdup ((char *) xml_text);
 		xmlFree (xml_text);
 	}
 	return text;
@@ -337,12 +337,9 @@ handle_mime_info (const char *filename, xmlTextReaderPtr reader)
 {
 	MimeEntry *entry;
 	int ret;
-	int depth;
 	int previous_lang_level = -1;
 	
 	entry = g_new0 (MimeEntry, 1);
-
-	depth = xmlTextReaderDepth (reader);
 
 	ret = xmlTextReaderRead (reader);
 	while (ret == 1) {
@@ -351,13 +348,13 @@ handle_mime_info (const char *filename, xmlTextReaderPtr reader)
 		
 		if (type == XML_READER_TYPE_ELEMENT) {
 			const char *name;
-			name = xmlTextReaderConstName (reader);
+			name = (char*) xmlTextReaderConstName (reader);
 			
 			if (!strcmp (name, "comment")) {
 				const char *lang;
 				int lang_level;
 				
-				lang = xmlTextReaderConstXmlLang (reader);
+				lang = (char*) xmlTextReaderConstXmlLang (reader);
 				
 				lang_level = language_level (lang);
 				
@@ -633,8 +630,7 @@ gnome_vfs_mime_extensions_list_free (GList *list)
 	if (list == NULL) {
 		return;
 	}
-	g_list_foreach (list, (GFunc) g_free, NULL);
-	g_list_free (list);
+	g_list_free_full (list, g_free);
 }
 
 void
@@ -680,8 +676,7 @@ gnome_vfs_mime_registered_mime_type_list_free (GList *list)
 		return;
 	}
 
-	g_list_foreach (list, (GFunc) g_free, NULL);
-	g_list_free (list);
+	g_list_free_full (list, g_free);
 }
 
 char *

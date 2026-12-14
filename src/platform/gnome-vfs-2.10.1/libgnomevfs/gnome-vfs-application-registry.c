@@ -1637,8 +1637,7 @@ gnome_vfs_application_registry_supports_uri_scheme (const char *app_id,
 					  /*glib is const incorrect*/(gpointer) uri_scheme,
 					  (GCompareFunc) strcmp) != NULL);
 
-		g_list_foreach(supported_uris, (GFunc) g_free, NULL);
-		g_list_free(supported_uris);
+		g_list_free_full (supported_uris, g_free);
 
 		return res;
 	}

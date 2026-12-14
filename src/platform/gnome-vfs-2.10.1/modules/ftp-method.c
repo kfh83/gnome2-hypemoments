@@ -141,7 +141,6 @@ typedef struct {
 } FtpDirHandle;
 
 
-static const char USE_PROXY_KEY[] = "/system/http_proxy/use_http_proxy";
 
 
 static GnomeVFSResult do_open	         (GnomeVFSMethod               *method,
@@ -437,7 +436,7 @@ get_response (FtpConnection *conn, GnomeVFSCancellation *cancellation)
 			conf_state = (line[0] == '6' && line[1] == '3' &&  line[2] == '1');
 			
 			/* BASE64-decode the response */
-			decoded_response = radix_decode (line + 4, &decoded_response_len);
+			decoded_response = radix_decode ((unsigned char *) line + 4, &decoded_response_len);
 			g_free (line);
 			if (decoded_response == NULL) {
 				return GNOME_VFS_ERROR_GENERIC;
@@ -947,9 +946,7 @@ ftp_kerberos_login (FtpConnection *conn,
 	char *encoded_token;
 	int len;
 	GnomeVFSResult result;
-	gboolean auth_ok;
 
-	auth_ok = FALSE;
 	result = do_basic_command (conn, "AUTH GSSAPI", cancellation);
 	if (result != GNOME_VFS_OK) {
 		return result;
@@ -1023,7 +1020,7 @@ ftp_kerberos_login (FtpConnection *conn,
 				return GNOME_VFS_ERROR_LOGIN_FAILED;
 			}
 			
-			decoded_token = radix_decode (conn->response_message + 5,
+			decoded_token = radix_decode ((unsigned char *) conn->response_message + 5,
 						      &len);
 			if (decoded_token == NULL) {
 				gss_release_name (&min_stat, &target_name);
@@ -2755,7 +2752,8 @@ static GnomeVFSMethod method = {
 	NULL, /* create_symbolic_link */
 	do_monitor_add,
 	do_monitor_cancel,
-	NULL /* do_file_control */
+	NULL, /* do_file_control */
+	NULL, /* forget_cache */
 };
 
 GnomeVFSMethod *

@@ -35,8 +35,7 @@ System (version for POSIX threads).
 #include "gnome-vfs-job-queue.h"
 #include "gnome-vfs-private-utils.h"
 #include <errno.h>
-#include <glib/gmessages.h>
-#include <glib/gstrfuncs.h>
+#include <glib.h>
 #include <libgnomevfs/gnome-vfs-cancellable-ops.h>
 #include <libgnomevfs/gnome-vfs-context.h>
 #include <libgnomevfs/gnome-vfs-i18n.h>
@@ -44,7 +43,7 @@ System (version for POSIX threads).
 #include <string.h>
 #include <unistd.h>
 
-static GStaticPrivate job_private = G_STATIC_PRIVATE_INIT;
+static GPrivate job_private = G_PRIVATE_INIT (NULL);
 
 #if GNOME_VFS_JOB_DEBUG
 
@@ -65,7 +64,7 @@ char *job_debug_types[] = {
  * Since this id debug only, just use what the macro should be here.
  * even though it is not portable.
  */
-GStaticMutex debug_mutex = G_STATIC_MUTEX_INIT;
+GMutex debug_mutex;
 #endif
 
 static int job_count = 0;
@@ -154,7 +153,7 @@ job_notify (GnomeVFSJob *job, GnomeVFSNotifyResult *notify_result)
 
 	JOB_DEBUG (("Wait notify condition %u", GPOINTER_TO_UINT (notify_result->job_handle)));
 	/* Wait for the notify condition.  */
-	g_cond_wait (job->notify_ack_condition, job->job_lock);
+	g_cond_wait (&job->notify_ack_condition, &job->job_lock);
 
 	JOB_DEBUG (("Got notify ack condition %u", GPOINTER_TO_UINT (notify_result->job_handle)));
 }
@@ -319,7 +318,7 @@ handle_cancelled_open (GnomeVFSJob *job)
 {
 	/* schedule a silent close to make sure the handle does not leak */
 	_gnome_vfs_job_set (job, GNOME_VFS_OP_CLOSE, 
-			   (GFunc) empty_close_callback, NULL);
+			   G_CALLBACK (empty_close_callback), NULL);
 	_gnome_vfs_job_go (job);
 }
 
@@ -457,7 +456,7 @@ dispatch_sync_job_callback (gpointer data)
 	
 	_gnome_vfs_async_job_map_lock ();
 	job = _gnome_vfs_async_job_map_get_job (notify_result->job_handle);
-	g_mutex_lock (job->job_lock);
+	g_mutex_lock (&job->job_lock);
 	_gnome_vfs_async_job_map_unlock ();
 	
 	g_assert (job != NULL);
@@ -465,8 +464,8 @@ dispatch_sync_job_callback (gpointer data)
 	JOB_DEBUG (("signalling %u", GPOINTER_TO_UINT (notify_result->job_handle)));
 	
 	/* Signal the async thread that we are done with the notification. */
-	g_cond_signal (job->notify_ack_condition);
-	g_mutex_unlock (job->job_lock);
+	g_cond_signal (&job->notify_ack_condition);
+	g_mutex_unlock (&job->job_lock);
 
 	return FALSE;
 }
@@ -508,7 +507,7 @@ dispatch_job_callback (gpointer data)
 		job = _gnome_vfs_async_job_map_get_job (notify_result->job_handle);
 		
 		if (job != NULL) {
-			g_mutex_lock (job->job_lock);
+			g_mutex_lock (&job->job_lock);
 
 			switch (job->op->type) {
 			case GNOME_VFS_OP_OPEN:
@@ -517,7 +516,7 @@ dispatch_job_callback (gpointer data)
 			case GNOME_VFS_OP_CREATE_AS_CHANNEL:
 			case GNOME_VFS_OP_CREATE_SYMBOLIC_LINK:
 				if (job->handle) {
-					g_mutex_unlock (job->job_lock);
+					g_mutex_unlock (&job->job_lock);
 					handle_cancelled_open (job);
 					JOB_DEBUG (("handle cancel open job %u",
 						    GPOINTER_TO_UINT (notify_result->job_handle)));
@@ -526,7 +525,7 @@ dispatch_job_callback (gpointer data)
 			default:
 				/* Remove job from the job map. */
 				_gnome_vfs_async_job_map_remove_job (job);
-				g_mutex_unlock (job->job_lock);
+				g_mutex_unlock (&job->job_lock);
 				break;
 			}
 		}
@@ -596,7 +595,7 @@ dispatch_job_callback (gpointer data)
 void
 _gnome_vfs_job_set (GnomeVFSJob *job,
 		   GnomeVFSOpType type,
-		   GFunc callback,
+		   GCallback callback,
 		   gpointer callback_data)
 {
 	GnomeVFSOp *op;
@@ -612,27 +611,27 @@ _gnome_vfs_job_set (GnomeVFSJob *job,
 
 	JOB_DEBUG (("locking access lock %u, op %d", GPOINTER_TO_UINT (job->job_handle), type));
 
-	g_mutex_lock (job->job_lock);
+	g_mutex_lock (&job->job_lock);
 
 	gnome_vfs_op_destroy (job->op);
 	job->op = op;
 	job->cancelled = FALSE;
 
-	g_mutex_unlock (job->job_lock);
+	g_mutex_unlock (&job->job_lock);
 
 	JOB_DEBUG (("%u op type %d, op %p", GPOINTER_TO_UINT (job->job_handle),
 		job->op->type, job->op));
 }
 
 GnomeVFSJob *
-_gnome_vfs_job_new (GnomeVFSOpType type, int priority, GFunc callback, gpointer callback_data)
+_gnome_vfs_job_new (GnomeVFSOpType type, int priority, GCallback callback, gpointer callback_data)
 {
 	GnomeVFSJob *new_job;
 	
 	new_job = g_new0 (GnomeVFSJob, 1);
 
-	new_job->job_lock = g_mutex_new ();
-	new_job->notify_ack_condition = g_cond_new ();
+	g_mutex_init (&new_job->job_lock);
+	g_cond_init (&new_job->notify_ack_condition);
 	new_job->priority = priority;
 
 	/* Add the new job into the job hash table. This also assigns
@@ -653,8 +652,8 @@ _gnome_vfs_job_destroy (GnomeVFSJob *job)
 
 	gnome_vfs_op_destroy (job->op);
 
-	g_mutex_free (job->job_lock);
-	g_cond_free (job->notify_ack_condition);
+	g_mutex_clear (&job->job_lock);
+	g_cond_clear (&job->notify_ack_condition);
 
 	memset (job, 0xaa, sizeof (GnomeVFSJob));
 
@@ -852,7 +851,7 @@ serve_channel_read (GnomeVFSHandle *handle,
 					if (written_bytes_in_buffer > 0) {
 						/* Need to shift the unwritten bytes
 						   to the start of the buffer */
-						g_memmove(buffer,
+						memmove(buffer,
 							  (char *) buffer + written_bytes_in_buffer,
 							  filled_bytes_in_buffer - written_bytes_in_buffer);
 						filled_bytes_in_buffer =
@@ -1188,10 +1187,7 @@ execute_create_as_channel (GnomeVFSJob *job)
 static void
 execute_close (GnomeVFSJob *job)
 {
-	GnomeVFSCloseOp *close_op;
 	GnomeVFSNotifyResult *notify_result;
-
-	close_op = &job->op->specifics.close;
 
 	notify_result = g_new0 (GnomeVFSNotifyResult, 1);
 	notify_result->job_handle = job->job_handle;
@@ -1508,10 +1504,6 @@ load_directory_details (GnomeVFSJob *job)
 static void
 execute_load_directory (GnomeVFSJob *job)
 {
-	GnomeVFSLoadDirectoryOp *load_directory_op;
-
-	load_directory_op = &job->op->specifics.load_directory;
-
 	load_directory_details (job);
 }
 
@@ -1625,16 +1617,12 @@ execute_file_control (GnomeVFSJob *job)
 void
 _gnome_vfs_job_execute (GnomeVFSJob *job)
 {
-	guint id;
-
-	id = GPOINTER_TO_UINT (job->job_handle);
-
-	JOB_DEBUG (("exec job %u", id));
+	JOB_DEBUG (("exec job %u", GPOINTER_TO_UINT (job->job_handle)));
 
 	if (!job->cancelled) {
 		set_current_job (job);
 
-		JOB_DEBUG (("executing %u %d type %s", id, job->op->type,
+		JOB_DEBUG (("executing %u %d type %s", GPOINTER_TO_UINT (job->job_handle), job->op->type,
 			    JOB_DEBUG_TYPE (job->op->type)));
 
 		switch (job->op->type) {
@@ -1700,7 +1688,7 @@ _gnome_vfs_job_execute (GnomeVFSJob *job)
 		}
 	}
 	
-	JOB_DEBUG (("done job %u", id));
+	JOB_DEBUG (("done job %u", GPOINTER_TO_UINT (job->job_handle)));
 }
 
 void
@@ -1730,9 +1718,9 @@ static void
 set_current_job (GnomeVFSJob *job)
 {
 	/* There shouldn't have been anything here. */
-	g_assert (g_static_private_get (&job_private) == NULL);
+	g_assert (g_private_get (&job_private) == NULL);
 
-	g_static_private_set (&job_private, job, NULL);
+	g_private_set (&job_private, job);
 
 	_gnome_vfs_module_callback_use_stack_info (job->op->stack_info);
 	_gnome_vfs_module_callback_set_in_async_thread (TRUE);
@@ -1741,7 +1729,7 @@ set_current_job (GnomeVFSJob *job)
 static void
 clear_current_job (void)
 {
-	g_static_private_set (&job_private, NULL, NULL);
+	g_private_set (&job_private, NULL);
 
 	_gnome_vfs_module_callback_clear_stacks ();
 }
@@ -1753,7 +1741,7 @@ _gnome_vfs_get_current_context (GnomeVFSContext **context)
 	
 	g_return_if_fail (context != NULL);
 
-	job = g_static_private_get (&job_private);
+	job = g_private_get (&job_private);
 
 	if (job != NULL) {
 		*context = job->op->context;
@@ -1773,7 +1761,7 @@ _gnome_vfs_dispatch_module_callback (GnomeVFSAsyncModuleCallback callback,
 	GnomeVFSJob *job;
 	GnomeVFSNotifyResult notify_result;
 
-	job = g_static_private_get (&job_private);
+	job = g_private_get (&job_private);
 
 	g_return_if_fail (job != NULL);
 

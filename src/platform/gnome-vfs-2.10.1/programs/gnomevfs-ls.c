@@ -26,7 +26,7 @@
 char *directory;
 
 static void show_data (gpointer item, gpointer no_item);
-static void list (void);
+static gboolean list (void);
 
 static const gchar *
 type_to_string (GnomeVFSFileType type)
@@ -77,7 +77,7 @@ show_data (gpointer item, gpointer no_item)
 	g_free (path);
 }
 
-void
+static gboolean
 list (void)
 {
 	GnomeVFSResult result;
@@ -92,7 +92,7 @@ list (void)
 	{
 		g_print("Error opening: %s\n", gnome_vfs_result_to_string
 				(result));
-		return;
+		return FALSE;
 	}
 
 	info = gnome_vfs_file_info_new ();
@@ -101,16 +101,20 @@ list (void)
 	}
 
 	gnome_vfs_file_info_unref (info);
+	gnome_vfs_directory_close (handle);
 
 	if ((result != GNOME_VFS_OK) && (result != GNOME_VFS_ERROR_EOF)) {
 		g_print ("Error: %s\n", gnome_vfs_result_to_string (result));
-		return;
+		return FALSE;
 	}
+
+	return TRUE;
 }
 
 int
 main (int argc, char *argv[])
 {
+	gboolean success;
   
   	setlocale (LC_ALL, "");
 
@@ -126,8 +130,8 @@ main (int argc, char *argv[])
 		g_free (tmp);
 	}
 
-	list ();
+	success = list ();
 
 	gnome_vfs_shutdown ();
-	return 0;
+	return success ? 0 : 1;
 }

@@ -27,11 +27,7 @@
 #include <config.h>
 
 #include <errno.h>
-#include <glib/ghash.h>
-#include <glib/gstrfuncs.h>
-#include <glib/gstring.h>
-#include <glib/gmessages.h>
-#include <glib/gutils.h>
+#include <glib.h>
 #include <libgnomevfs/gnome-vfs-init.h>
 #include <libgnomevfs/gnome-vfs-directory.h>
 #include <libgnomevfs/gnome-vfs-find-directory.h>
@@ -936,7 +932,7 @@ int interactive = 0;
 const struct poptOption options [] = {
 	{ "interactive", 'i', POPT_ARG_NONE, &interactive, 0,
 	  "Allow interactive input", NULL  },
-	{ NULL, '\0', 0, NULL, 0 }
+	{ NULL, '\0', 0, NULL, 0, NULL, NULL }
 };
 
 static gboolean
@@ -969,7 +965,7 @@ get_input_string (const char *prompt)
 {
 	char buffer[512];
 
-	printf (prompt);
+	fputs (prompt, stdout);
 	fgets (buffer, 511, stdin);
 	if (strchr (buffer, '\n'))
 		*strchr (buffer, '\n') = '\0';

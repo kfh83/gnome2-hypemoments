@@ -11,7 +11,6 @@ main (int argc, char **argv)
 	int i;
 	GTimer *timer = g_timer_new ();
 
-	g_type_init ();
 	gnome_vfs_init (); /* start threads */
 
 	g_timer_start (timer);

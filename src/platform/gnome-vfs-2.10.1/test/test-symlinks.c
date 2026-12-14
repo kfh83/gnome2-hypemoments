@@ -21,7 +21,7 @@
 
 #include <config.h>
 
-#include <glib/gmain.h>
+#include <glib.h>
 #include <libgnomevfs/gnome-vfs-async-ops.h>
 #include <libgnomevfs/gnome-vfs-init.h>
 #include <libgnomevfs/gnome-vfs-ops.h>
@@ -90,8 +90,8 @@ deal_with_result (GnomeVFSResult result, GnomeVFSResult expected_result,
 	const char *write_buffer = "this is test data...we should read the same thing";
 	GnomeVFSHandle *handle;
 	GnomeVFSFileSize bytes_written, temp;
-	GnomeVFSFileInfo info_uri = {NULL};
-	GnomeVFSFileInfo info_target = {NULL};
+	GnomeVFSFileInfo info_uri;
+	GnomeVFSFileInfo info_target;
 	int return_value = 1;
 	const gchar *result_string;
 	GnomeVFSResult error;	
@@ -259,11 +259,6 @@ int
 main (int argc, const char **argv)
 {
 	GnomeVFSURI *directory, *file_to_delete;
-
-	poptContext popt_context;
-
-	popt_context = poptGetContext ("test-vfs", argc, argv,
-				       options, 0);
 
 	if (argc != 2) {
 		fprintf (stderr, "Usage: %s <directory>\n", argv[0]);

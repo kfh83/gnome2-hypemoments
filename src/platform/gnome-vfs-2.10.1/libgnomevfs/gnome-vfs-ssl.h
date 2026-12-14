@@ -53,9 +53,11 @@ GnomeVFSResult  gnome_vfs_ssl_write          (GnomeVFSSSL *ssl,
 					      GnomeVFSCancellation *cancellation);
 void            gnome_vfs_ssl_destroy        (GnomeVFSSSL *ssl,
 					      GnomeVFSCancellation *cancellation);
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 GnomeVFSResult  gnome_vfs_ssl_set_timeout    (GnomeVFSSSL *ssl,
 					      GTimeVal *timeout,
 					      GnomeVFSCancellation *cancellation);
+G_GNUC_END_IGNORE_DEPRECATIONS
 GnomeVFSSocket *gnome_vfs_ssl_to_socket      (GnomeVFSSSL *ssl);
 
 G_END_DECLS

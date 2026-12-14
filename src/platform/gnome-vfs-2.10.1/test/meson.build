@@ -1,0 +1,126 @@
+test_programs = {}
+foreach name : [
+	'async',
+	'async-cancel',
+	'async-directory',
+	'callback',
+	'channel',
+	'directory',
+	'directory-visit',
+	'dirop',
+	'dns-sd',
+	'escape',
+	'find-directory',
+	'info',
+	'mime',
+	'mime-handlers',
+	'mime-handlers-set',
+	'mime-info-cache',
+	'module-selftest',
+	'monitor',
+	'performance',
+	'process',
+	'queue',
+	'seek',
+	'shell',
+	'socket-buffer',
+	'ssl',
+	'symlinks',
+	'sync',
+	'sync-create',
+	'sync-write',
+	'types',
+	'unlink',
+	'uri',
+	'volumes',
+	'xfer',
+]
+	test_programs += {name: executable('test-' + name,
+		'test-' + name + '.c',
+		c_args: '-DMODULES_PATH="@0@"'.format(modulesdir),
+		dependencies: [vfs_dep, popt_dep, libxml_dep],
+	)}
+endforeach
+
+# These come from the components below, and they are missing when an installed copy of those is used.
+run_bonobo = find_program('bonobo-run-test', required: false)
+run_gconf = find_program('run-with-gconfd', required: false)
+if not run_bonobo.found() or not run_gconf.found()
+	subdir_done()
+endif
+gconfd = find_program('gconfd-2')
+gconftool = find_program('gconftool-2')
+activation_server = find_program('bonobo-activation-server')
+
+vfs_env = environment({
+	'GNOME_VFS_MODULE_PATH': meson.project_build_root() / 'modules',
+	'GNOME_VFS_MODULE_CONFIG_PATH': meson.project_source_root() / 'modules',
+	'GNOME_VFS_TEST_CONFIG_FILE': meson.current_source_dir() / 'queue-test-config.xml',
+	'VFS_PROGRAMS': meson.project_build_root() / 'programs',
+})
+
+foreach name, arguments : {
+	'async': [files('test.input')],
+	'async-cancel': [],
+	'escape': [],
+	'process': [],
+	'queue': [],
+	'seek': [files('test.input', 'test.input')],
+	'socket-buffer': [],
+	'types': [],
+	'uri': [],
+}
+	test(name, run_bonobo,
+		args: [test_programs[name], '--', arguments],
+		env: vfs_env,
+		depends: modules,
+		timeout: 120,
+	)
+endforeach
+
+foreach name : ['archives', 'file', 'http', 'mime', 'nntp']
+	test(name + '-module', run_gconf,
+		args: [gconfd, gconftool, python, files('check_' + name + '.py')],
+		env: vfs_env,
+		depends: [modules, vfs_programs],
+		timeout: 120,
+	)
+endforeach
+
+# The tests start the daemon from the build folder.
+configure_file(
+	input: '../daemon/GNOME_VFS_Daemon.server.in',
+	output: 'GNOME_VFS_Daemon.server',
+	configuration: paths + {'LIBEXECDIR': meson.project_build_root() / 'daemon'},
+)
+test('daemon', run_bonobo,
+	args: [python, '--', files('check_daemon.py')],
+	env: {
+		'BONOBO_ACTIVATION_SERVER': activation_server.full_path(),
+		'BONOBO_ACTIVATION_PATH': meson.current_build_dir(),
+		'GNOME_VFS_MODULE_PATH': meson.project_build_root() / 'modules',
+		'GNOME_VFS_MODULE_CONFIG_PATH': meson.current_source_dir() / 'daemon-modules',
+		'VFS_PROGRAMS': meson.project_build_root() / 'programs',
+	},
+	depends: [modules, vfs_daemon, vfs_programs, test_programs['shell'], activation_server],
+	timeout: 120,
+)
+
+# The module names the ssh program when it is built, so the test has its own copy.
+fs = import('fs')
+if fs.exists('/usr/lib/openssh/sftp-server')
+	sftp_module = shared_module('sftp', module_sources['sftp'],
+		c_args: [path_args, '-DG_LOG_DOMAIN="gnome-vfs-modules"', '-DSSH_PROGRAM="@0@"'.format(meson.current_source_dir() / 'fake-ssh/ssh')],
+		dependencies: vfs_dep,
+	)
+	test('sftp-module', run_gconf,
+		args: [gconfd, gconftool, python, files('check_sftp.py')],
+		env: {
+			'GNOME_VFS_MODULE_PATH': [meson.current_build_dir(), meson.project_build_root() / 'modules'],
+			'GNOME_VFS_MODULE_CONFIG_PATH': meson.project_source_root() / 'modules',
+			'VFS_PROGRAMS': meson.project_build_root() / 'programs',
+		},
+		depends: [modules, vfs_programs, sftp_module],
+		timeout: 120,
+	)
+endif

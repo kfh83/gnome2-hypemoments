@@ -23,7 +23,7 @@
 
 #include <config.h>
 #include <string.h>
-#include <glib/gthread.h>
+#include <glib.h>
 
 #include "gnome-vfs-drive.h"
 #include "gnome-vfs-volume-monitor-private.h"
@@ -48,24 +48,25 @@ G_LOCK_DEFINE_STATIC (drives);
 GType
 gnome_vfs_drive_get_type (void)
 {
-	static GType drive_type = 0;
+	static gsize drive_type = 0;
 
-	if (!drive_type) {
+	if (g_once_init_enter (&drive_type)) {
 		static const GTypeInfo drive_info = {
 			sizeof (GnomeVFSDriveClass),
 			NULL,		/* base_init */
 			NULL,		/* base_finalize */
-			(GClassInitFunc) gnome_vfs_drive_class_init,
+			(GClassInitFunc) G_CALLBACK (gnome_vfs_drive_class_init),
 			NULL,		/* class_finalize */
 			NULL,		/* class_data */
 			sizeof (GnomeVFSDrive),
 			0,              /* n_preallocs */
-			(GInstanceInitFunc) gnome_vfs_drive_init
+			(GInstanceInitFunc) G_CALLBACK (gnome_vfs_drive_init),
+			NULL
 		};
 		
-		drive_type =
+		g_once_init_leave (&drive_type,
 			g_type_register_static (G_TYPE_OBJECT, "GnomeVFSDrive",
-						&drive_info, 0);
+						&drive_info, 0));
 	}
 	
 	return drive_type;
@@ -277,11 +278,7 @@ void
 gnome_vfs_drive_volume_list_free (GList *volumes)
 {
 	if (volumes != NULL) {
-		g_list_foreach (volumes, 
-				(GFunc)gnome_vfs_volume_unref,
-				NULL);
-
-		g_list_free (volumes);
+		g_list_free_full (volumes, (GDestroyNotify) gnome_vfs_volume_unref);
 	}
 }
 
@@ -303,7 +300,7 @@ gnome_vfs_drive_get_mounted_volumes (GnomeVFSDrive *drive)
 	G_LOCK (drives);
 	return_list = g_list_copy (drive->priv->volumes);
 	g_list_foreach (return_list, 
-			(GFunc)gnome_vfs_volume_ref,
+			(GFunc) G_CALLBACK (gnome_vfs_volume_ref),
 			NULL);
 
 	G_UNLOCK (drives);
@@ -598,7 +595,7 @@ _gnome_vfs_drive_from_corba (const GNOME_VFS_Drive *corba_drive,
 	drive->priv->device_type = corba_drive->device_type;
 
 	if (corba_drive->volumes._length != 0) {
-		int i;
+		guint i;
 
 		for (i = 0; i < corba_drive->volumes._length; i++) {
 			GnomeVFSVolume *volume = gnome_vfs_volume_monitor_get_volume_by_id (volume_monitor,

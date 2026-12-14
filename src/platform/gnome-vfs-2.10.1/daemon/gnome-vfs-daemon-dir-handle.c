@@ -48,14 +48,14 @@ gnome_vfs_daemon_dir_handle_finalize (GObject *object)
         if (handle->real_handle != NULL) {
 		gnome_vfs_directory_close (handle->real_handle);
 	}
-	g_mutex_free (handle->mutex);
+	g_mutex_clear (&handle->mutex);
 	BONOBO_CALL_PARENT (G_OBJECT_CLASS, finalize, (object));
 }
 
 static void
 gnome_vfs_daemon_dir_handle_instance_init (GnomeVFSDaemonDirHandle *handle)
 {
-	handle->mutex = g_mutex_new ();
+	g_mutex_init (&handle->mutex);
 }
 
 static GNOME_VFS_Result

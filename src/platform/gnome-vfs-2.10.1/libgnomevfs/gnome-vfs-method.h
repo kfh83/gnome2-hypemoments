@@ -227,7 +227,7 @@ typedef GnomeVFSResult (* GnomeVFSMethodForgetCacheFunc)
  * prior to testing NULL.
  */
  
-#define VFS_METHOD_HAS_FUNC(method,func) ((((char *)&((method)->func)) - ((char *)(method)) < (method)->method_table_size) && method->func != NULL)
+#define VFS_METHOD_HAS_FUNC(method,func) ((gsize) ((char *)&((method)->func) - (char *)(method)) < (method)->method_table_size && method->func != NULL)
 
 /* Structure defining an access method.	 This is also defined as an
    opaque type in `gnome-vfs-types.h'.	*/

@@ -89,23 +89,24 @@ _gnome_vfs_mime_monitor_emit_data_changed (GnomeVFSMIMEMonitor *monitor)
 GType
 gnome_vfs_mime_monitor_get_type (void)
 {
-	static GType type = 0;
+	static gsize type = 0;
 
-	if (type == 0) {
+	if (g_once_init_enter (&type)) {
 		GTypeInfo info = {
 			sizeof (GnomeVFSMIMEMonitorClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) gnome_vfs_mime_monitor_class_init,
+			(GClassInitFunc) G_CALLBACK (gnome_vfs_mime_monitor_class_init),
 			NULL, /* class_finalize */
 			NULL, /* class_data */
 			sizeof (GnomeVFSMIMEMonitor),
 			0, /* n_preallocs */
-			(GInstanceInitFunc) gnome_vfs_mime_monitor_init
+			(GInstanceInitFunc) G_CALLBACK (gnome_vfs_mime_monitor_init),
+			NULL
 		};
 		
-		type = g_type_register_static (
-			G_TYPE_OBJECT, "GnomeVFSMIMEMonitor", &info, 0);
+		g_once_init_leave (&type, g_type_register_static (
+			G_TYPE_OBJECT, "GnomeVFSMIMEMonitor", &info, 0));
 	}
 
 	return type;

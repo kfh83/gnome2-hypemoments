@@ -26,7 +26,7 @@
 #include "gnome-vfs-handle-private.h"
 #include "gnome-vfs-method.h"
 
-#include <glib/gmessages.h>
+#include <glib.h>
 
 struct GnomeVFSHandle {
 	/* URI of the file being accessed through the handle.  */
@@ -172,7 +172,7 @@ _gnome_vfs_handle_do_tell (GnomeVFSHandle *handle,
 			  GnomeVFSFileSize *offset_return)
 {
 	INVOKE_AND_RETURN (handle, tell, (handle->uri->method, handle->method_handle,
-					  offset_return));
+					  (GnomeVFSFileOffset *) offset_return));
 }
 
 

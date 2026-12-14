@@ -496,7 +496,7 @@ size_t ne_unbase64(const char *data, unsigned char **out)
 char *ne_strclean(char *str)
 {
     unsigned char *pnt;
-    for (pnt = str; *pnt; pnt++)
+    for (pnt = (unsigned char *) str; *pnt; pnt++)
         if (iscntrl(*pnt) || !isprint(*pnt)) *pnt = ' ';
     return str;
 }

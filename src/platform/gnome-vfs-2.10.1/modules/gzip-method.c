@@ -23,9 +23,7 @@
 
 #include <config.h>
 
-#include <glib/galloca.h>
-#include <glib/gmessages.h>
-#include <glib/gstrfuncs.h>
+#include <glib.h>
 #include <libgnomevfs/gnome-vfs-mime.h>
 #include <libgnomevfs/gnome-vfs-module.h>
 #include <libgnomevfs/gnome-vfs-ops.h>
@@ -130,7 +128,11 @@ static GnomeVFSMethod method = {
 	NULL,			/* set_file_info */
 	NULL, 			/* truncate */
 	NULL,			/* find_directory */
-	NULL                    /* create_symbolic_link */
+	NULL,                    /* create_symbolic_link */
+	NULL, /* monitor_add */
+	NULL, /* monitor_cancel */
+	NULL, /* file_control */
+	NULL, /* forget_cache */
 };
 
 #define RETURN_IF_FAIL(action)			\
@@ -155,7 +157,7 @@ gzip_method_handle_new (GnomeVFSHandle *parent_handle,
 {
 	GZipMethodHandle *new;
 
-	new = g_new (GZipMethodHandle, 1);
+	new = g_new0 (GZipMethodHandle, 1);
 
 	new->parent_handle = parent_handle;
 	new->modification_time = modification_time;
@@ -171,6 +173,11 @@ gzip_method_handle_new (GnomeVFSHandle *parent_handle,
 static void
 gzip_method_handle_destroy (GZipMethodHandle *handle)
 {
+	/* These do nothing to a stream that was never set up. */
+	if (handle->open_mode & GNOME_VFS_OPEN_WRITE)
+		deflateEnd (&handle->zstream);
+	else
+		inflateEnd (&handle->zstream);
 	gnome_vfs_uri_unref (handle->uri);
 	g_free (handle->buffer);
 	g_free (handle);
@@ -193,7 +200,7 @@ gzip_method_handle_init_for_inflate (GZipMethodHandle *handle)
 	handle->zstream.avail_in = 0;
 
 	if (inflateInit2 (&handle->zstream, -MAX_WBITS) != Z_OK) {
-		g_free (handle->buffer);
+		g_clear_pointer (&handle->buffer, g_free);
 		return FALSE;
 	}
 
@@ -220,7 +227,7 @@ gzip_method_handle_init_for_deflate (GZipMethodHandle *handle)
 	if (deflateInit2 (&handle->zstream, Z_DEFAULT_COMPRESSION,
 			  Z_DEFLATED, -MAX_WBITS, MAX_MEM_LEVEL,
 			  Z_DEFAULT_STRATEGY) != Z_OK) {
-		g_free (handle->buffer);
+		g_clear_pointer (&handle->buffer, g_free);
 		return FALSE;
 	}
 
@@ -556,6 +563,8 @@ do_close (GnomeVFSMethod *method,
 
 	if (result == GNOME_VFS_OK)
 		result = gnome_vfs_close (gzip_handle->parent_handle);
+	else
+		gnome_vfs_close (gzip_handle->parent_handle);
 
 	gzip_method_handle_destroy (gzip_handle);
 

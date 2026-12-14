@@ -22,9 +22,13 @@ docbook-xsl
 xsltproc
 
 # Base libraries
+libbz2-dev
 libffi-dev
+libkrb5-dev
 libpcre2-dev
 libpopt-dev
+libssl-dev
+zlib1g-dev
 
 # Fonts and images
 libfontconfig-dev
@@ -53,9 +57,14 @@ libxtst-dev
 
 # System services
 libasound2-dev
+libavahi-client-dev
+libcdparanoia-dev
 libdbus-1-dev
 libpam0g-dev
+libsmbclient-dev
 libsystemd-dev
+libudisks2-dev
+openssh-client
 
 # GNOME libraries
 libart-2.0-dev
@@ -79,4 +88,5 @@ libxslt1-dev
 
 # Tests
 libclang-rt-19-dev
+openssh-sftp-server
 xvfb

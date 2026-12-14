@@ -29,9 +29,7 @@
 #include "gnome-vfs-parse-ls.h"
 
 #include "gnome-vfs-i18n.h"
-#include <glib/gmem.h>
-#include <glib/gmessages.h>
-#include <glib/gstrfuncs.h>
+#include <glib.h>
 #include <sys/types.h>
 #include <grp.h>
 #include <pwd.h>
@@ -57,14 +55,14 @@ typedef struct {
 	int my_uid;
 	char saveuname[TUNMLEN];
 } finduid_cache;
-#define finduid_cache_init {-993, -993}
+#define finduid_cache_init {-993, -993, ""}
 
 typedef struct {
 	int savegid;
 	int my_gid;
 	char savegname[TGNMLEN];
 } findgid_cache;
-#define findgid_cache_init {-993, -993}
+#define findgid_cache_init {-993, -993, ""}
 
 static int finduid (char *uname, finduid_cache *cache)
 {

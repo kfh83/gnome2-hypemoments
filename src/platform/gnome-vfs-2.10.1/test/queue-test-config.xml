@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<!-- Slows down the jobs of test-queue, so that their order shows. The important job is short,
+     so that it ends before the jobs that run beside it. -->
+<testmodule method="file">
+	<function name="find_directory" delay="100"/>
+	<function name="get_file_info" delay="10"/>
+</testmodule>

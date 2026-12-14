@@ -299,7 +299,7 @@ static MethodSchemes supported_schemes[] = {
 	{"dav",   FALSE, "http",  TRUE},
 	{"https", TRUE,  "https", FALSE},
 	{"davs",  TRUE,  "https", TRUE},
-	{NULL,    FALSE,          NULL}	   
+	{NULL,    FALSE,          NULL, FALSE}	   
 };
 
 static char *
@@ -420,7 +420,7 @@ typedef struct {
 	char *realm;
 	char *keyring;	
 	
-	GTimeVal last_used;
+	gint64 last_used;
 	
 } HttpAuthInfo;
 
@@ -509,11 +509,11 @@ http_auth_cache_info_check (gpointer key, gpointer value, gpointer data)
 {
 	HttpAuthInfo *info = value;
 	gboolean     *restart_timeout = data;
-	GTimeVal      now;
+	gint64      now;
 
-	g_get_current_time (&now);
+	now = g_get_monotonic_time ();
 
-	if (now.tv_sec > info->last_used.tv_sec + AI_LIFETIME) {
+	if (now > info->last_used + AI_LIFETIME * G_USEC_PER_SEC) {
 		DEBUG_HTTP ("[AuthCache] Removing auth entry!");
 		return TRUE;
 	}
@@ -599,7 +599,7 @@ query_cache_for_authentication (HttpAuthInfo *info)
 		
 	if (aic != NULL) {
 		http_auth_info_copy (info, aic);
-		g_get_current_time (&(info->last_used));
+		info->last_used = g_get_monotonic_time ();
 		res = TRUE;
 		DEBUG_HTTP ("[Auth] hit!");
 	}
@@ -619,7 +619,7 @@ store_auth_info_in_cache (HttpAuthInfo *info)
 	http_auth_info_copy (copy, info);
 	copy->updated = FALSE;
 
-	g_get_current_time (&(copy->last_used));
+	copy->last_used = g_get_monotonic_time ();
 
 	G_LOCK (auth_cache);
 
@@ -856,11 +856,9 @@ neon_session_save_auth (ne_request 	  *req,
 {
 	GnomeVFSModuleCallbackSaveAuthenticationIn  in_args;
 	GnomeVFSModuleCallbackSaveAuthenticationOut out_args;
-	gboolean ret;
 	HttpAuthInfo *info;
 	
 	info = (HttpAuthInfo *) userdata;
-	ret  = FALSE;
 
 
 	if (info->updated != TRUE) {
@@ -1158,7 +1156,7 @@ static const ne_propname file_info_props[] = {
 	{"DAV:", "getcontentlength"},
 	/*      {"DAV:", "getetag"}, */
 	/*	{"http://apache.org/dav/props/", "executable"}, */
-	{NULL}
+	{NULL, NULL}
 };
 
 typedef struct {
@@ -1268,6 +1266,7 @@ propfind_result (void *userdata, const char *href, const ne_prop_result_set *set
 	value = ne_propset_value (set, &file_info_props[1]);
 	
 	if (value && gnome_vfs_atotm (value, &time)) {
+		info->ctime = time;
 		info->valid_fields |= GNOME_VFS_FILE_INFO_FIELDS_CTIME;
 	}
 	
@@ -1324,7 +1323,7 @@ typedef struct {
 	
 	GList *unused_sessions;
 
-	GTimeVal last_used;
+	gint64 last_used;
 	
 } NeonSessionPool;
 
@@ -1368,11 +1367,11 @@ neon_session_pool_check (gpointer key, gpointer value, gpointer data)
 {
 	NeonSessionPool *pool = value;
 	gboolean        *restart_timeout = data;
-	GTimeVal         now;
+	gint64         now;
 
-	g_get_current_time (&now);
+	now = g_get_monotonic_time ();
 
-	if (now.tv_sec > pool->last_used.tv_sec + AI_LIFETIME) {
+	if (now > pool->last_used + AI_LIFETIME * G_USEC_PER_SEC) {
 		DEBUG_HTTP ("[Sesssion Pool] Removing!");
 		return TRUE;
 	}
@@ -1460,7 +1459,7 @@ neon_session_pool_lookup (GnomeVFSURI *uri)
 		DEBUG_HTTP ("[Session Pool] Found [%p] in [%p] (%d)", session, pool,
 			    g_list_length (pool->unused_sessions));
 		
-		g_get_current_time (&(pool->last_used));
+		pool->last_used = g_get_monotonic_time ();
 	}
 	
 	G_UNLOCK (nst_lock);
@@ -1469,12 +1468,24 @@ neon_session_pool_lookup (GnomeVFSURI *uri)
 
 /* ************************************************************************** */
 /* Additional Headers */
+static void
+neon_free_headers (ne_request *req, void *userdata)
+{
+	GList **headers = ne_get_request_private (req, "Headers");
+
+	if (headers == NULL)
+		return;
+
+	g_list_free_full (*headers, g_free);
+	g_free (headers);
+}
+
 static int 
 neon_return_headers (ne_request *req, void *userdata, const ne_status *status)
 {	
 	GnomeVFSModuleCallbackReceivedHeadersIn in_args;
 	GnomeVFSModuleCallbackReceivedHeadersOut out_args;
-	GList **headers, *iter;
+	GList **headers;
 	GnomeVFSURI *uri;
 	ne_session *session;
 
@@ -1498,13 +1509,8 @@ neon_return_headers (ne_request *req, void *userdata, const ne_status *status)
 					&in_args, sizeof (in_args),
 					&out_args, sizeof (out_args));
 	
-	for (iter = *headers; iter; iter = iter->next) {
-		DEBUG_HTTP_3 ("Headers returned %s,", (char *) iter->data);
-		g_free (iter->data);
-	}
-
-	g_list_free (*headers);
-	g_free (headers);
+	g_list_free_full (*headers, g_free);
+	*headers = NULL;
 
 	ne_set_request_private (req, "Headers Returned", "TRUE");
 	
@@ -1536,10 +1542,16 @@ neon_setup_headers (ne_request *req, void *userdata, ne_buffer *header)
 
 	DEBUG_HTTP_FUNC (1);
 	
-	headers = g_new0 (GList *, 1);
-
-	ne_set_request_private (req, "Headers", headers);
-	ne_add_response_header_catcher (req, neon_header_catcher, headers);
+	headers = ne_get_request_private (req, "Headers");
+	if (headers == NULL) {
+		headers = g_new0 (GList *, 1);
+		ne_set_request_private (req, "Headers", headers);
+		ne_add_response_header_catcher (req, neon_header_catcher, headers);
+	} else {
+		/* The request is sent again, such as with a password. */
+		g_list_free_full (*headers, g_free);
+		*headers = NULL;
+	}
 
 	session = ne_get_session (req);
 	uri = ne_get_session_private (session, "GnomeVFSURI");
@@ -1648,6 +1660,7 @@ http_aquire_connection (HttpContext *context)
 	ne_set_session_private (session, "GnomeVFSURI", context->uri);
 	ne_hook_pre_send (session, neon_setup_headers, NULL);
 	ne_hook_post_send (session, neon_return_headers, NULL);
+	ne_hook_destroy_request (session, neon_free_headers, NULL);
 
 	if (proxy_for_uri (top_uri, &proxy)) {
 		HttpAuthInfo *proxy_auth;
@@ -1781,10 +1794,14 @@ http_follow_redirect (HttpContext *context)
 	
 	DEBUG_HTTP ("[Redirec] Following redir [count: %d]", context->redir_count);
 	redir_uri = ne_redirect_location (context->session);
+	if (redir_uri == NULL)
+		return GNOME_VFS_ERROR_INVALID_URI;
 	redir_texturi = ne_uri_unparse (redir_uri);
 	new_uri = gnome_vfs_uri_new (redir_texturi);
 	
 	NE_FREE (redir_texturi);
+	if (new_uri == NULL)
+		return GNOME_VFS_ERROR_INVALID_URI;
 	
 	if (! http_session_uri_equal (context->uri, new_uri)) {
 		
@@ -1802,6 +1819,7 @@ http_follow_redirect (HttpContext *context)
 		ne_set_session_private (context->session, "GnomeVFSURI", context->uri);
 		result = GNOME_VFS_OK;
 	}
+	gnome_vfs_uri_unref (new_uri);
 	DEBUG_HTTP ("[Redirec] Redirect result: %s", 
 		    gnome_vfs_result_to_string (result));
 	return result;
@@ -1817,7 +1835,7 @@ http_get_file_info (HttpContext *context, GnomeVFSFileInfo *info)
 	PropfindContext pfctx;
 	ne_propfind_handler *pfh;
 	ne_request *req;
-	int res;
+	int res, code;
 
 	DEBUG_HTTP_CONTEXT (context);
 	
@@ -1841,11 +1859,15 @@ http_get_file_info (HttpContext *context, GnomeVFSFileInfo *info)
 		
 		if (result == GNOME_VFS_OK)
 			goto propfind_start;
+
+		propfind_context_clear (&pfctx);
+		return result;
 	}
 	
 	req = ne_propfind_get_request (pfh);
 	result = resolve_result (res, req);
-	DEBUG_HTTP ("%d, %d", res, ne_get_status (req)->code);
+	code = ne_get_status (req)->code;
+	DEBUG_HTTP ("%d, %d", res, code);
 	ne_propfind_destroy (pfh);
 	
 	/* Let's be very cautious here! If the server doesn't respond with a 
@@ -1853,7 +1875,7 @@ http_get_file_info (HttpContext *context, GnomeVFSFileInfo *info)
 	   close the connection on an unknown command, most (stupid) php scripts
 	   will treat PROPFIND as GET and some servers may deny us PROFIND but
 	   allow us HEAD. */
-	if (res == NE_OK && ne_get_status (req)->code == 207) {
+	if (res == NE_OK && code == 207) {
 		
 
 		if (pfctx.target != NULL) {
@@ -1884,10 +1906,10 @@ http_get_file_info (HttpContext *context, GnomeVFSFileInfo *info)
 			req = NULL;
 			goto head_start;
 		}
+	} else {
+		result = resolve_result (res, req);
 	}
 
-
-	result = resolve_result (res, req);	
 	ne_request_destroy (req);
 	
 	if (result == GNOME_VFS_OK) {
@@ -1902,8 +1924,8 @@ http_get_file_info (HttpContext *context, GnomeVFSFileInfo *info)
 		info->valid_fields |= GNOME_VFS_FILE_INFO_FIELDS_TYPE;
 
 		/* work-around for broken icecast server */
-		if (! g_ascii_strcasecmp (info->mime_type, "audio/mpeg")) {
-			ne_close_connection (ne_get_session (req));
+		if (info->mime_type != NULL && ! g_ascii_strcasecmp (info->mime_type, "audio/mpeg")) {
+			ne_close_connection (context->session);
 		}
 		
 	}
@@ -1933,9 +1955,9 @@ http_list_directory (HttpContext *context, PropfindContext *pfctx)
 	DEBUG_HTTP_CONTEXT (context);
 	
 	propfind_context_init (pfctx);
-	pfctx->path = context->path;
 	
  propfind_start:	
+	pfctx->path = context->path;
 	pfctx->include_target = TRUE;
 	
 	pfh = ne_propfind_create (context->session, context->path, 1);
@@ -1988,6 +2010,8 @@ http_options (HttpContext *hctx)
 	if (res == NE_REDIRECT) {
 		ne_request_destroy (req);
 		result = http_follow_redirect (hctx);
+		if (result != GNOME_VFS_OK)
+			return result;
 		goto options_start;
 	}
 
@@ -2489,7 +2513,7 @@ do_close (GnomeVFSMethod 	*method,
 		   
 		DEBUG_HTTP ("[PUT] Filesize: %d", len);
 		
-		ne_set_request_body_buffer (req, data, len);
+		ne_set_request_body_buffer (req, (char *) data, len);
 		res = ne_request_dispatch (req);
 
 		result = resolve_result (res, req);
@@ -2606,7 +2630,7 @@ do_write (GnomeVFSMethod 	*method,
 	}
 	
 	pos = buffer;
-	over_len = MIN (ba->len - handle->offset, num_bytes);
+	over_len = MIN ((GnomeVFSFileSize) (ba->len - handle->offset), num_bytes);
 	DEBUG_HTTP ("over_len %d", over_len); 
 	
 	for (i = over_len; i > 0; i--) {
@@ -2948,10 +2972,11 @@ do_make_directory (GnomeVFSMethod  *method,
 	if (res == NE_REDIRECT) {
 		result = http_follow_redirect (hctx);
 		
-		if (result == GNOME_VFS_OK)
+		if (result == GNOME_VFS_OK) {
 			ne_request_destroy (req);
 			req = NULL;
 			goto mkcol_start;
+		}
 	} else if (res == NE_OK) {
 		const ne_status *status = ne_get_status (req);
 		if (status->code == 409)
@@ -3277,18 +3302,25 @@ static GnomeVFSMethod http_method = {
 	do_create_symbolic_link,  
 	do_monitor_add,  
 	do_monitor_cancel,  
-	do_file_control 	
+	do_file_control,
+	NULL, /* forget_cache */
 };
 
 
 GnomeVFSMethod *
 vfs_module_init (const char *method_name, const char *args)
 {
-	proxy_init ();
-	/* ne_debug_init (stdout, 0xfffe); */
-	neon_session_pool_init ();
-	http_auth_cache_init ();
-	quick_allow_lookup_init ();
+	static gsize initialized = 0;
+
+	/* This runs once for each scheme, and the schemes share the caches. */
+	if (g_once_init_enter (&initialized)) {
+		proxy_init ();
+		/* ne_debug_init (stdout, 0xfffe); */
+		neon_session_pool_init ();
+		http_auth_cache_init ();
+		quick_allow_lookup_init ();
+		g_once_init_leave (&initialized, 1);
+	}
 	
 	return &http_method;
 }

@@ -68,6 +68,7 @@ main (int argc, char **argv)
 	show_result (result, "open", text_uri);
 
 	g_free (text_uri);
+	gnome_vfs_uri_unref (uri);
 
 	return 0;
 }

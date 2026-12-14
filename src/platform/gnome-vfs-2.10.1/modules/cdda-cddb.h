@@ -22,7 +22,7 @@
 #ifndef CDDA_CDDB_H
 #define CDDA_CDDB_H
 
-#include <glib/gtypes.h>
+#include <glib.h>
 #include <stdio.h>
 
 #define size16 short
@@ -59,11 +59,8 @@ struct track_info {
 typedef struct {
    	int disc_present;				/* Is disc present? */
    	int disc_mode;				/* Current disc mode */
-   	struct disc_timeval track_time;		/* Current track time */
    	struct disc_timeval disc_time;		/* Current disc time */
    	struct disc_timeval disc_length;		/* Total disc length */
-	int disc_frame;				/* Current frame */
-   	int disc_track;				/* Current track */
    	int disc_totaltracks;			/* Number of tracks on disc */
   	struct track_info track[MAX_TRACKS];		/* Track specific information */
 } disc_info;

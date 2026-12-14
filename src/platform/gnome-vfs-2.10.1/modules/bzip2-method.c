@@ -24,8 +24,7 @@
 
 #include <config.h>
 
-#include <glib/gmessages.h>
-#include <glib/gstrfuncs.h>
+#include <glib.h>
 #include <libgnomevfs/gnome-vfs-handle.h>
 #include <libgnomevfs/gnome-vfs-mime.h>
 #include <libgnomevfs/gnome-vfs-module.h>
@@ -123,7 +122,12 @@ static GnomeVFSMethod method = {
 	NULL,		/* set_file_info */
 	NULL, 		/* truncate */
 	NULL, 		/* find_directory */
-	NULL            /* create_symbolic_link */
+	NULL,            /* create_symbolic_link */
+	NULL, /* create_symbolic_link */
+	NULL, /* monitor_add */
+	NULL, /* monitor_cancel */
+	NULL, /* file_control */
+	NULL, /* forget_cache */
 };
 
 #define RETURN_IF_FAIL(action)			\
@@ -144,7 +148,7 @@ bzip2_method_handle_new (GnomeVFSHandle *parent_handle,
 {
 	Bzip2MethodHandle *new;
 
-	new = g_new (Bzip2MethodHandle, 1);
+	new = g_new0 (Bzip2MethodHandle, 1);
 
 	new->parent_handle = parent_handle;
 	new->uri = gnome_vfs_uri_ref (uri);
@@ -158,6 +162,11 @@ bzip2_method_handle_new (GnomeVFSHandle *parent_handle,
 static void
 bzip2_method_handle_destroy (Bzip2MethodHandle *handle)
 {
+	/* These do nothing to a stream that was never set up. */
+	if (handle->open_mode & GNOME_VFS_OPEN_WRITE)
+		BZ2_bzCompressEnd (&handle->bzstream);
+	else
+		BZ2_bzDecompressEnd (&handle->bzstream);
 	gnome_vfs_uri_unref (handle->uri);
 	g_free (handle->buffer);
 	g_free (handle);
@@ -173,12 +182,12 @@ bzip2_method_handle_init_for_decompress (Bzip2MethodHandle *handle)
 	g_free (handle->buffer);
 
 	handle->buffer = g_malloc (BZ_BUFSIZE);
-	handle->bzstream.next_in = handle->buffer;
+	handle->bzstream.next_in = (char *) handle->buffer;
 	handle->bzstream.avail_in = 0;
 
 	/* FIXME bugzilla.eazel.com 1177: Make small, and possibly verbosity, configurable! */
 	if (BZ2_bzDecompressInit (&handle->bzstream, 0, 0) != BZ_OK) {
-		g_free (handle->buffer);
+		g_clear_pointer (&handle->buffer, g_free);
 		return FALSE;
 	}
 
@@ -201,12 +210,12 @@ bzip2_method_handle_init_for_compress (Bzip2MethodHandle *handle)
 	g_free (handle->buffer);
 
 	handle->buffer = g_malloc (BZ_BUFSIZE);
-	handle->bzstream.next_out = handle->buffer;
+	handle->bzstream.next_out = (char *) handle->buffer;
 	handle->bzstream.avail_out = BZ_BUFSIZE;
 
 	/* FIXME bugzilla.eazel.com 1174: We want this to be user configurable.  */
 	if (BZ2_bzCompressInit (&handle->bzstream, 3, 0, 30) != BZ_OK) {
-		g_free (handle->buffer);
+		g_clear_pointer (&handle->buffer, g_free);
 		return FALSE;
 	}
 
@@ -269,7 +278,7 @@ flush_write (Bzip2MethodHandle *bzip2_handle)
 					  len, &bytes_written);
 		RETURN_IF_FAIL (result);
 
-		bzstream->next_out = bzip2_handle->buffer;
+		bzstream->next_out = (char *) bzip2_handle->buffer;
 		bzstream->avail_out = BZ_BUFSIZE;
 
 		if (done)
@@ -375,6 +384,8 @@ do_close (GnomeVFSMethod *method,
 
 	if (result == GNOME_VFS_OK)
 		result = gnome_vfs_close (bzip2_handle->parent_handle);
+	else
+		gnome_vfs_close (bzip2_handle->parent_handle);
 
 	bzip2_method_handle_destroy (bzip2_handle);
 
@@ -406,7 +417,7 @@ fill_buffer (Bzip2MethodHandle *bzip2_handle,
 			return result;
 		bzip2_handle->last_vfs_result = result;
 	} else {
-		bzstream->next_in = bzip2_handle->buffer;
+		bzstream->next_in = (char *) bzip2_handle->buffer;
 		bzstream->avail_in = count;
 	}
 
@@ -496,7 +507,7 @@ do_write (GnomeVFSMethod *method,
 		if (bzstream->avail_out == 0) {
 			GnomeVFSFileSize written;
 
-			bzstream->next_out = bzip2_handle->buffer;
+			bzstream->next_out = (char *) bzip2_handle->buffer;
 			result = gnome_vfs_write (bzip2_handle->parent_handle,
 						  bzip2_handle->buffer,
 						  BZ_BUFSIZE, &written);

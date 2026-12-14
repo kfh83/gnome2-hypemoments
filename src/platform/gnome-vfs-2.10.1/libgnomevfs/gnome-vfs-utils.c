@@ -37,8 +37,7 @@
 #include "gnome-vfs-ops.h"
 #include "gnome-vfs-mime-handlers.h"
 #include "gnome-vfs-mime-private.h"
-#include <glib/gstrfuncs.h>
-#include <glib/gutils.h>
+#include <glib.h>
 #include <gconf/gconf-client.h>
 #include <pwd.h>
 #include <stdlib.h>
@@ -494,7 +493,7 @@ gnome_vfs_unescape_string (const gchar *escaped_string,
 	}
 	
 	*out = '\0';
-	g_assert (out - result <= strlen (escaped_string));
+	g_assert ((gsize) (out - result) <= strlen (escaped_string));
 	return result;
 	
 }
@@ -545,9 +544,9 @@ gnome_vfs_unescape_string_for_display (const gchar *escaped)
 				invalid_escape = 1;
 				in--;
 			}
-			c = i << 4;
 			
 			if (invalid_escape == 0) {
+				c = i << 4;
 				/* Get the second hex digit. */
 				i = hex_to_int (*in++);
 				if (i < 0) {
@@ -573,7 +572,7 @@ gnome_vfs_unescape_string_for_display (const gchar *escaped)
 	}
 	
 	*out = '\0';
-	g_assert (out - result <= strlen (escaped));
+	g_assert ((gsize) (out - result) <= strlen (escaped));
 	return result;
 }
 
@@ -600,9 +599,9 @@ gnome_vfs_remove_optional_escapes (char *uri)
 	
 	length = strlen (uri);
 
-	for (scanner = uri; *scanner != '\0'; scanner++, length--) {
+	for (scanner = (guchar *) uri; *scanner != '\0'; scanner++, length--) {
 		if (*scanner == HEX_ESCAPE) {
-			character = unescape_character (scanner + 1);
+			character = unescape_character ((char *) scanner + 1);
 			if (character < 0) {
 				/* invalid hexadecimal character */
 				return GNOME_VFS_ERROR_INVALID_URI;
@@ -1163,14 +1162,14 @@ filename_charset_cache_free (gpointer data)
 static gboolean
 vfs_get_filename_charset (const gchar **filename_charset)
 {
-  static GStaticPrivate cache_private = G_STATIC_PRIVATE_INIT;
-  VfsFilenameCharsetCache *cache = g_static_private_get (&cache_private);
+  static GPrivate cache_private = G_PRIVATE_INIT (filename_charset_cache_free);
+  VfsFilenameCharsetCache *cache = g_private_get (&cache_private);
   const gchar *charset;
   
   if (!cache)
     {
       cache = g_new0 (VfsFilenameCharsetCache, 1);
-      g_static_private_set (&cache_private, cache, filename_charset_cache_free);
+      g_private_set (&cache_private, cache);
     }
 
   g_get_charset (&charset);
@@ -1313,7 +1312,7 @@ has_valid_scheme (const char *uri)
 }
 
 static char *
-gnome_vfs_escape_high_chars (const guchar *string)
+gnome_vfs_escape_high_chars (const char *string)
 {
 	char *result;
 	const guchar *scanner;
@@ -1329,7 +1328,7 @@ gnome_vfs_escape_high_chars (const guchar *string)
 		return NULL;
 	}
 
-	for (scanner = string; *scanner != '\0'; scanner++) {
+	for (scanner = (const guchar *) string; *scanner != '\0'; scanner++) {
 		if (!ACCEPTABLE(*scanner)) {
 			escape_count++;
 		}
@@ -1342,8 +1341,8 @@ gnome_vfs_escape_high_chars (const guchar *string)
 	/* allocate two extra characters for every character that
 	 * needs escaping and space for a trailing zero
 	 */
-	result = g_malloc (scanner - string + escape_count * 2 + 1);
-	for (scanner = string, result_scanner = result; *scanner != '\0'; scanner++) {
+	result = g_malloc (strlen (string) + escape_count * 2 + 1);
+	for (scanner = (const guchar *) string, result_scanner = (guchar *) result; *scanner != '\0'; scanner++) {
 		if (!ACCEPTABLE(*scanner)) {
 			*result_scanner++ = '%';
 			*result_scanner++ = hex[*scanner >> 4];

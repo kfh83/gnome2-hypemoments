@@ -59,17 +59,19 @@ struct GnomeVFSModuleCallbackStackInfo {
 
 /* -- Global variables -- */
 
-static GStaticMutex callback_table_lock = G_STATIC_MUTEX_INIT;
+static GMutex callback_table_lock;
 static GHashTable *default_callbacks = NULL;
 static GHashTable *default_async_callbacks = NULL;
 static GHashTable *stack_tables_to_free = NULL;
 
-static GPrivate *callback_stacks_key;
-static GPrivate *async_callback_stacks_key;
-static GPrivate *in_async_thread_key;
+static void stack_table_destroy (gpointer specific);
 
-static GCond *async_callback_cond;
-static GStaticMutex async_callback_lock = G_STATIC_MUTEX_INIT;
+static GPrivate callback_stacks_key = G_PRIVATE_INIT (stack_table_destroy);
+static GPrivate async_callback_stacks_key = G_PRIVATE_INIT (stack_table_destroy);
+static GPrivate in_async_thread_key = G_PRIVATE_INIT (NULL);
+
+static GCond async_callback_cond;
+static GMutex async_callback_lock;
 
 /* -- Helper functions -- */
 
@@ -120,12 +122,12 @@ async_callback_response (gpointer data)
 {
 	CallbackResponseData *response_data;
 
-	g_static_mutex_lock (&async_callback_lock);
+	g_mutex_lock (&async_callback_lock);
 	response_data = data;
 	response_data->done = TRUE;
-	g_cond_broadcast (async_callback_cond);
+	g_cond_broadcast (&async_callback_cond);
 
-	g_static_mutex_unlock (&async_callback_lock);
+	g_mutex_unlock (&async_callback_lock);
 }
 
 static void
@@ -146,7 +148,7 @@ async_callback_invoke (gconstpointer in,
 	 * new mutexes and condition variables all the time.
 	 */
 
-	g_static_mutex_lock (&async_callback_lock);
+	g_mutex_lock (&async_callback_lock);
 	response_data.done = FALSE;
 	_gnome_vfs_dispatch_module_callback (async_callback->callback,
 					    in, in_size,
@@ -155,11 +157,11 @@ async_callback_invoke (gconstpointer in,
 					    async_callback_response,
 					    &response_data);
 	while (!response_data.done) {
-		g_cond_wait (async_callback_cond,
-			     g_static_mutex_get_mutex (&async_callback_lock));
+		g_cond_wait (&async_callback_cond,
+			     &async_callback_lock);
 	}
 
-	g_static_mutex_unlock (&async_callback_lock);
+	g_mutex_unlock (&async_callback_lock);
 }
 
 static void
@@ -410,9 +412,9 @@ stack_table_destroy (gpointer specific)
 
 	stack_table = specific;
 
-	g_static_mutex_lock (&callback_table_lock);
+	g_mutex_lock (&callback_table_lock);
 	g_hash_table_remove (stack_tables_to_free, stack_table);
-	g_static_mutex_unlock (&callback_table_lock);
+	g_mutex_unlock (&callback_table_lock);
 
 	clear_stack_table (stack_table);
 	g_hash_table_destroy (stack_table);
@@ -437,30 +439,25 @@ stack_table_free_hr_func (gpointer key,
 static void
 free_stack_tables_to_free (void)
 {
-	g_static_mutex_lock (&callback_table_lock);
+	g_mutex_lock (&callback_table_lock);
 	g_hash_table_foreach_remove (stack_tables_to_free, stack_table_free_hr_func , NULL);
 	g_hash_table_destroy (stack_tables_to_free);
-	g_static_mutex_unlock (&callback_table_lock);
+	g_mutex_unlock (&callback_table_lock);
 }
 
 void
 _gnome_vfs_module_callback_private_init (void)
 {
-	callback_stacks_key = g_private_new (stack_table_destroy);
-	async_callback_stacks_key = g_private_new (stack_table_destroy);
-	in_async_thread_key = g_private_new (NULL);
-
 	stack_tables_to_free = g_hash_table_new (g_direct_hash, g_direct_equal);
 
-	async_callback_cond = g_cond_new ();
 
-	g_atexit (free_stack_tables_to_free);	
+	atexit (free_stack_tables_to_free);	
 }
 
 static void
 free_default_callbacks (void)
 {
-	g_static_mutex_lock (&callback_table_lock);
+	g_mutex_lock (&callback_table_lock);
 
 	clear_callback_table (default_callbacks);
 	g_hash_table_destroy (default_callbacks);
@@ -468,7 +465,7 @@ free_default_callbacks (void)
 	clear_callback_table (default_async_callbacks);
 	g_hash_table_destroy (default_async_callbacks);
 
-	g_static_mutex_unlock (&callback_table_lock);
+	g_mutex_unlock (&callback_table_lock);
 }
 
 /* This function should only be called with the mutex held. */
@@ -479,7 +476,7 @@ initialize_global_if_needed (void)
 		default_callbacks = g_hash_table_new (g_str_hash, g_str_equal);
 		default_async_callbacks = g_hash_table_new (g_str_hash, g_str_equal);
 
-		g_atexit (free_default_callbacks);
+		atexit (free_default_callbacks);
 	}
 }
 
@@ -488,24 +485,24 @@ static void
 initialize_per_thread_if_needed (void)
 {
 	/* Initialize per-thread data, if needed. */
-	if (g_private_get (callback_stacks_key) == NULL) {
-		g_static_mutex_lock (&callback_table_lock);
-		g_private_set (callback_stacks_key,
+	if (g_private_get (&callback_stacks_key) == NULL) {
+		g_mutex_lock (&callback_table_lock);
+		g_private_set (&callback_stacks_key,
 				     g_hash_table_new (g_str_hash, g_str_equal));
 		g_hash_table_insert (stack_tables_to_free,
-				     g_private_get (callback_stacks_key),
+				     g_private_get (&callback_stacks_key),
 				     GINT_TO_POINTER (1));
-		g_static_mutex_unlock (&callback_table_lock);
+		g_mutex_unlock (&callback_table_lock);
 	}
 
-	if (g_private_get (async_callback_stacks_key) == NULL) {
-		g_static_mutex_lock (&callback_table_lock);
-		g_private_set (async_callback_stacks_key,
+	if (g_private_get (&async_callback_stacks_key) == NULL) {
+		g_mutex_lock (&callback_table_lock);
+		g_private_set (&async_callback_stacks_key,
 				     g_hash_table_new (g_str_hash, g_str_equal));
 		g_hash_table_insert (stack_tables_to_free,
-				     g_private_get (async_callback_stacks_key),
+				     g_private_get (&async_callback_stacks_key),
 				     GINT_TO_POINTER (1));
-		g_static_mutex_unlock (&callback_table_lock);
+		g_mutex_unlock (&callback_table_lock);
 	}
 }
 
@@ -614,12 +611,12 @@ gnome_vfs_module_callback_set_default (const char *callback_name,
 
 	callback_info = callback_info_new (callback, callback_data, destroy_notify);
 
-	g_static_mutex_lock (&callback_table_lock);
+	g_mutex_lock (&callback_table_lock);
 
 	initialize_global_if_needed ();
 	insert_callback_into_table (default_callbacks, callback_name, callback_info);
 
-	g_static_mutex_unlock (&callback_table_lock);
+	g_mutex_unlock (&callback_table_lock);
 
 	callback_info_unref (callback_info);
 }
@@ -661,7 +658,7 @@ gnome_vfs_module_callback_push (const char *callback_name,
 	initialize_per_thread_if_needed ();
 
 	callback_info = callback_info_new (callback, callback_data, notify);
-	push_callback_into_stack_table (g_private_get (callback_stacks_key),
+	push_callback_into_stack_table (g_private_get (&callback_stacks_key),
 					callback_name,
 					callback_info);
 	callback_info_unref (callback_info);
@@ -685,7 +682,7 @@ void
 gnome_vfs_module_callback_pop (const char *callback_name)
 {
 	initialize_per_thread_if_needed ();
-	pop_stack_table (g_private_get (callback_stacks_key), 
+	pop_stack_table (g_private_get (&callback_stacks_key), 
 			 callback_name);
 }
 
@@ -729,12 +726,12 @@ gnome_vfs_async_module_callback_set_default (const char *callback_name,
 
 	callback_info = async_callback_info_new (callback, callback_data, notify);
 
-	g_static_mutex_lock (&callback_table_lock);
+	g_mutex_lock (&callback_table_lock);
 
 	initialize_global_if_needed ();
 	insert_callback_into_table (default_async_callbacks, callback_name, callback_info); 
 
-	g_static_mutex_unlock (&callback_table_lock);
+	g_mutex_unlock (&callback_table_lock);
 
 	callback_info_unref (callback_info);
 }
@@ -780,7 +777,7 @@ gnome_vfs_async_module_callback_push (const char *callback_name,
 
 	callback_info = async_callback_info_new (callback, callback_data, notify);
 	
-	push_callback_into_stack_table (g_private_get (async_callback_stacks_key),
+	push_callback_into_stack_table (g_private_get (&async_callback_stacks_key),
 					callback_name,
 					callback_info);
 
@@ -805,7 +802,7 @@ void
 gnome_vfs_async_module_callback_pop (const char *callback_name)
 {
 	initialize_per_thread_if_needed ();
-	pop_stack_table (g_private_get (async_callback_stacks_key),
+	pop_stack_table (g_private_get (&async_callback_stacks_key),
 			 callback_name);
 }
 
@@ -856,8 +853,8 @@ gnome_vfs_module_callback_invoke (const char    *callback_name,
 	
 	initialize_per_thread_if_needed ();
 
-	if (g_private_get (in_async_thread_key) != NULL) {
-		stack = g_hash_table_lookup (g_private_get (async_callback_stacks_key),
+	if (g_private_get (&in_async_thread_key) != NULL) {
+		stack = g_hash_table_lookup (g_private_get (&async_callback_stacks_key),
 					     callback_name);
 
 		if (stack != NULL) {
@@ -865,18 +862,18 @@ gnome_vfs_module_callback_invoke (const char    *callback_name,
 			g_assert (callback != NULL);
 			callback_info_ref (callback);
 		} else {
-			g_static_mutex_lock (&callback_table_lock);
+			g_mutex_lock (&callback_table_lock);
 			initialize_global_if_needed ();
 			callback = g_hash_table_lookup (default_async_callbacks, callback_name);
 			if (callback != NULL) {
 				callback_info_ref (callback);
 			}
-			g_static_mutex_unlock (&callback_table_lock);
+			g_mutex_unlock (&callback_table_lock);
 		}
 	}
 
 	if (callback == NULL) {
-		stack = g_hash_table_lookup (g_private_get (callback_stacks_key),
+		stack = g_hash_table_lookup (g_private_get (&callback_stacks_key),
 					     callback_name);
 		
 		if (stack != NULL) {
@@ -884,13 +881,13 @@ gnome_vfs_module_callback_invoke (const char    *callback_name,
 			g_assert (callback != NULL);
 			callback_info_ref (callback);
 		} else {
-			g_static_mutex_lock (&callback_table_lock);
+			g_mutex_lock (&callback_table_lock);
 			initialize_global_if_needed ();
 			callback = g_hash_table_lookup (default_callbacks, callback_name);
 			if (callback != NULL) {
 				callback_info_ref (callback);
 			}
-			g_static_mutex_unlock (&callback_table_lock);
+			g_mutex_unlock (&callback_table_lock);
 		}
 	}
 
@@ -921,14 +918,14 @@ _gnome_vfs_module_callback_get_stack_info (void)
 	stack_info->current_callbacks = g_hash_table_new (g_str_hash, g_str_equal);
 	stack_info->current_async_callbacks = g_hash_table_new (g_str_hash, g_str_equal);
 
-	g_static_mutex_lock (&callback_table_lock);
+	g_mutex_lock (&callback_table_lock);
 	initialize_global_if_needed ();
-	g_static_mutex_unlock (&callback_table_lock);
+	g_mutex_unlock (&callback_table_lock);
 
 	initialize_per_thread_if_needed ();
-	copy_callback_stack_tops (g_private_get (callback_stacks_key),
+	copy_callback_stack_tops (g_private_get (&callback_stacks_key),
 				  stack_info->current_callbacks);
-	copy_callback_stack_tops (g_private_get (async_callback_stacks_key),
+	copy_callback_stack_tops (g_private_get (&async_callback_stacks_key),
 				  stack_info->current_async_callbacks);
 
 	return stack_info;
@@ -950,22 +947,22 @@ _gnome_vfs_module_callback_use_stack_info (GnomeVFSModuleCallbackStackInfo *stac
 {
 	initialize_per_thread_if_needed ();
 	copy_callback_table_to_stack_table (stack_info->current_callbacks, 
-					    g_private_get (callback_stacks_key));
+					    g_private_get (&callback_stacks_key));
 	copy_callback_table_to_stack_table (stack_info->current_async_callbacks, 
-					    g_private_get (async_callback_stacks_key));
+					    g_private_get (&async_callback_stacks_key));
 }
 
 void
 _gnome_vfs_module_callback_clear_stacks (void)
 {
 	initialize_per_thread_if_needed ();
-	clear_stack_table (g_private_get (callback_stacks_key));
-	clear_stack_table (g_private_get (async_callback_stacks_key));
+	clear_stack_table (g_private_get (&callback_stacks_key));
+	clear_stack_table (g_private_get (&async_callback_stacks_key));
 }
 
 void
 _gnome_vfs_module_callback_set_in_async_thread (gboolean in_async_thread)
 {
 	initialize_per_thread_if_needed ();
-	g_private_set (in_async_thread_key, GINT_TO_POINTER (in_async_thread));
+	g_private_set (&in_async_thread_key, GINT_TO_POINTER (in_async_thread));
 }
