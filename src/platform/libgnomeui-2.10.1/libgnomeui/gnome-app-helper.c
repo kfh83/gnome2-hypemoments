@@ -1150,7 +1150,7 @@ create_help_entries (GtkMenuShell *menu_shell, GnomeUIInfo *uiinfo, gint pos)
 	g_signal_connect_data (uiinfo->widget, "activate",
 			       G_CALLBACK (help_view_display_callback),
 			       g_strdup (uiinfo->moreinfo), 
-			       (GClosureNotify) g_free, 0);
+			       (GClosureNotify) G_CALLBACK (g_free), 0);
 	
 	gtk_menu_shell_insert (menu_shell, uiinfo->widget, pos);
 
@@ -1211,7 +1211,7 @@ do_ui_signal_connect (GnomeUIInfo        *uiinfo,
 		g_signal_connect_data (uiinfo->widget, signal_name,
 				       G_CALLBACK (ui_relay_callback),
 				       saved_data,
-				       (GClosureNotify) ui_destroy_callback,
+				       (GClosureNotify) G_CALLBACK (ui_destroy_callback),
 				       0);
 	} else if (uiinfo->moreinfo)
 		g_signal_connect (uiinfo->widget,
@@ -1317,12 +1317,13 @@ menus_have_tearoff_changed_notify(GConfClient            *client,
 {
 	GtkWidget *menu;
 	
-	if (entry->value->type != GCONF_VALUE_BOOL)
+	/* A setting without a value is off. */
+	if (entry->value != NULL && entry->value->type != GCONF_VALUE_BOOL)
 		return;
 
 	menu = GTK_WIDGET (user_data);
 	
-	if (gconf_value_get_bool (entry->value)) {
+	if (entry->value != NULL && gconf_value_get_bool (entry->value)) {
 		GtkWidget *tearoff;
 
 		tearoff = g_object_get_data (G_OBJECT (menu), "gnome-app-tearoff");
@@ -1594,15 +1595,15 @@ gnome_app_create_menus_with_data (GnomeApp *app, GnomeUIInfo *uiinfo,
 
 static void
 gnome_app_set_tearoff_menu_titles(GnomeApp *app, GnomeUIInfo *uiinfo,
-				  char *above)
+				  const char *above)
 {
 	int i;
-	char *ctmp = NULL, *ctmp2;
 
 	g_return_if_fail(above);
 
 	for(i = 0; uiinfo[i].type != GNOME_APP_UI_ENDOFINFO; i++) {
 		int type;
+		char *ctmp, *ctmp2;
 
 		type = uiinfo[i].type;
 
@@ -1619,20 +1620,16 @@ gnome_app_set_tearoff_menu_titles(GnomeApp *app, GnomeUIInfo *uiinfo,
 		   || !uiinfo[i].widget)
 			continue;
 
-		if(!ctmp)
-			ctmp = g_alloca(strlen(above) + sizeof(" : ") + strlen(uiinfo[i].label)
-					+ 75 /* eek! Hope noone uses huge menu item names! */);
-		strcpy(ctmp, above);
-		strcat(ctmp, " : ");
-		strcat(ctmp, uiinfo[i].label);
+		ctmp = g_strconcat(above, " : ", uiinfo[i].label, NULL);
 
 		ctmp2 = ctmp;
 		while((ctmp2 = strchr(ctmp2, '_')))
-			g_memmove(ctmp2, ctmp2+1, strlen(ctmp2+1)+1);
+			memmove(ctmp2, ctmp2+1, strlen(ctmp2+1)+1);
 
 		gtk_menu_set_title(GTK_MENU(GTK_MENU_ITEM(uiinfo[i].widget)->submenu), ctmp);
 
 		gnome_app_set_tearoff_menu_titles(app, uiinfo[i].moreinfo, ctmp);
+		g_free(ctmp);
 	}
 }
 
@@ -2519,19 +2516,24 @@ style_menu_item_activated (GtkWidget *item, GtkToolbarStyle style)
 {
 	GConfClient *conf;
 	char *key;
-	int i;
+	guint i;
+
+	/* The item that is turned off gets the signal too. */
+	if (!gtk_check_menu_item_get_active (GTK_CHECK_MENU_ITEM (item)))
+		return;
 
 	key = gnome_gconf_get_gnome_libs_settings_relative("toolbar_style");
 	conf = gconf_client_get_default();
 
 	/* Set our per-app toolbar setting */
 	for (i = 0; i < G_N_ELEMENTS (toolbar_styles); i++) {
-		if (toolbar_styles[i].enum_value == style) {
+		if (toolbar_styles[i].enum_value == (gint) style) {
 			gconf_client_set_string (conf, key, toolbar_styles[i].str, NULL);
 			break;
 		}
 	}
 	g_free (key);
+	g_object_unref (conf);
 }
 
 static void
@@ -2540,17 +2542,24 @@ global_menu_item_activated (GtkWidget *item)
 	GConfClient *conf;
 	char *key;
 
+	if (!gtk_check_menu_item_get_active (GTK_CHECK_MENU_ITEM (item)))
+		return;
+
 	key = gnome_gconf_get_gnome_libs_settings_relative("toolbar_style");
 	conf = gconf_client_get_default();
 
 	/* Unset the per-app toolbar setting */
 	gconf_client_unset (conf, key, NULL);
 	g_free (key);
-
+	g_object_unref (conf);
 }
 
-/* Welcome to Hack City, population: gnome-app-helper */
-#define _(x) dgettext (GETTEXT_PACKAGE, x)
+static void
+toolbar_menu_done (GtkWidget *menu)
+{
+	gtk_widget_destroy (menu);
+	g_object_unref (menu);
+}
 
 static void
 create_and_popup_toolbar_menu (GdkEventButton *event)
@@ -2566,6 +2575,9 @@ create_and_popup_toolbar_menu (GdkEventButton *event)
 	group = NULL;
 	toolbar_style = GTK_TOOLBAR_BOTH;
 	menu = gtk_menu_new ();
+	g_object_ref_sink (menu);
+	g_signal_connect (menu, "selection_done",
+			  G_CALLBACK (toolbar_menu_done), NULL);
 
 	both = _("Text Below Icons");
 	both_horiz = _("Priority Text Beside Icons");
@@ -2678,12 +2690,9 @@ create_and_popup_toolbar_menu (GdkEventButton *event)
 	}
 
 	g_free (key);
+	g_object_unref (conf);
 	gtk_menu_popup (GTK_MENU (menu), NULL, NULL, NULL, NULL, event->button, event->time);
-
 }
-
-/* Now leaving Hack City */
-#define _(x) gettext (x)
 
 static int
 button_press (GtkWidget *dock, GdkEventButton *event, gpointer user_data)

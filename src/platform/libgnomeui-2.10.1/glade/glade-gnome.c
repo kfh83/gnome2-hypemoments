@@ -137,17 +137,17 @@ menushell_build_children (GladeXML *xml, GtkWidget *w,
 {
     int i, j;
     GnomeUIInfo infos[2] = {
-	{ GNOME_APP_UI_ITEM },
+	{ .type = GNOME_APP_UI_ITEM },
 	GNOMEUIINFO_END
     };
 
-    for (i = 0; i < info->n_children; i++) {
+    for (i = 0; i < (int) info->n_children; i++) {
 	GladeChildInfo *cinfo = &info->children[i];
 	GladeWidgetInfo *cwinfo = cinfo->child;
 	GtkWidget *child;
 	gchar *stock_name = NULL;
 	
-	for (j = 0; j < cwinfo->n_properties; j++) {
+	for (j = 0; j < (int) cwinfo->n_properties; j++) {
 	    if (!strcmp (cwinfo->properties[j].name, "stock_item")) {
 		stock_name = cwinfo->properties[j].value;
 		break;
@@ -170,7 +170,7 @@ menushell_build_children (GladeXML *xml, GtkWidget *w,
 	    continue;
 	}
 	/* we now have the template for this item.  Now fill it in */
-	for (j = 0; j < cwinfo->n_properties; j++) {
+	for (j = 0; j < (int) cwinfo->n_properties; j++) {
 	    const char *name  = cwinfo->properties[j].name;
 	    const char *value = cwinfo->properties[j].value;
 	    if (!strcmp (name, "label"))
@@ -219,7 +219,7 @@ gnome_add_dock_item (GladeXML *xml,
 	placement = BONOBO_DOCK_TOP;
 	behavior  = BONOBO_DOCK_ITEM_BEH_NORMAL;
 
-	for (i = 0; i < childinfo->n_properties; i++) {
+	for (i = 0; i < (int) childinfo->n_properties; i++) {
 		const char *name  = childinfo->properties[i].name;
 		const char *value = childinfo->properties[i].value;
 
@@ -272,7 +272,7 @@ gnome_dock_build_children (GladeXML *xml, GtkWidget *w, GladeWidgetInfo *info)
 
 	toplevel = gtk_widget_get_ancestor (w, GNOME_TYPE_APP);
 
-	for (i = 0; i < info->n_children; i++) {
+	for (i = 0; i < (int) info->n_children; i++) {
 		childinfo = &info->children[i];
 
 		if (!strcmp (childinfo->child->classname, "BonoboDockItem")) {
@@ -322,7 +322,7 @@ dialog_build_children(GladeXML *self, GtkWidget *w,
 	}
     }
 
-    g_list_foreach (children, (GFunc)gtk_widget_unref, NULL);
+    g_list_foreach (children, (GFunc) G_CALLBACK (gtk_widget_unref), NULL);
     g_list_free (children);
 }
 
@@ -332,7 +332,7 @@ app_build_children (GladeXML *xml, GtkWidget *parent,
 {
     int i;
 
-    for (i = 0; i < info->n_children; i++) {
+    for (i = 0; i < (int) info->n_children; i++) {
 	GladeChildInfo *cinfo;
 	GtkWidget *child;
 
@@ -452,7 +452,7 @@ druid_page_edge_new (GladeXML *xml, GType widget_type,
     title = text = title_color = text_color = bg_color = logo_bg_color = textbox_color = NULL;
     logo = watermark = top_watermark = NULL;
 
-    for (i = 0; i < info->n_properties; i++) {
+    for (i = 0; i < (int) info->n_properties; i++) {
 	const char *name  = info->properties[i].name;
 	const char *value = info->properties[i].value;	
 
@@ -514,7 +514,7 @@ message_box_new (GladeXML *xml, GType widget_type,
     const char *type = "generic", *message = NULL;
     int i;
 
-    for (i = 0; i < info->n_properties; i++) {
+    for (i = 0; i < (int) info->n_properties; i++) {
 	const char *name  = info->properties[i].name;
 	const char *value = info->properties[i].value;	
 
@@ -553,7 +553,7 @@ icon_list_new (GladeXML *xml, GType widget_type,
     int icon_width = 0;
     int i;
 
-    for (i = 0; i < info->n_properties; i++) {
+    for (i = 0; i < (int) info->n_properties; i++) {
 	const char *name  = info->properties[i].name;
 	const char *value = info->properties[i].value;
 
@@ -748,29 +748,40 @@ dialog_set_hide_on_close (GladeXML *xml, GtkWidget *w,
     gnome_dialog_close_hides (GNOME_DIALOG (w), BOOL (value));
 }
 
+/* Set a property that holds a list of names from a string with one name per line */
+static void
+about_set_names (GtkWidget *w, const char *property, const char *value)
+{
+    char **names;
+    GValueArray *array;
+    int i;
+
+    /* GValueArray is the type of the property. */
+    G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+    names = g_strsplit (value, "\n", 0);
+    array = g_value_array_new (0);
+
+    for (i = 0; names[i] != NULL; i++) {
+	GValue name = { 0 };
+
+	g_value_init (&name, G_TYPE_STRING);
+	g_value_set_static_string (&name, names[i]);
+	g_value_array_append (array, &name);
+    }
+
+    g_object_set (G_OBJECT (w), property, array, NULL);
+
+    g_value_array_free (array);
+    G_GNUC_END_IGNORE_DEPRECATIONS
+
+    g_strfreev (names);
+}
+
 static void
 about_set_authors (GladeXML *xml, GtkWidget *w,
 		   const char *name, const char *value)
 {
-    char **authors;
-    GValueArray *authors_array;
-    int i;
-
-    authors = g_strsplit (value, "\n", 0);
-    authors_array = g_value_array_new (0);
-	
-    for (i = 0; authors[i] != NULL; i++) {
-	GValue value = { 0 };
-		g_value_init (&value, G_TYPE_STRING);
-	g_value_set_static_string (&value, authors[i]);
-	authors_array = g_value_array_append (authors_array, &value);
-    }
-
-    g_object_set (G_OBJECT (w), "authors", authors_array, NULL);
-
-    g_value_array_free (authors_array);
-
-    g_strfreev (authors);
+    about_set_names (w, "authors", value);
 }
 
 static void
@@ -787,25 +798,7 @@ static void
 about_set_documentors (GladeXML *xml, GtkWidget *w,
 		       const char *name, const char *value)
 {
-    char **documentors;
-    GValueArray *documentors_array;
-    int i;
-
-    documentors = g_strsplit (value, "\n", 0);
-    documentors_array = g_value_array_new (0);
-	
-    for (i = 0; documentors[i] != NULL; i++) {
-	GValue value = { 0 };
-		g_value_init (&value, G_TYPE_STRING);
-	g_value_set_static_string (&value, documentors[i]);
-	documentors_array = g_value_array_append (documentors_array, &value);
-    }
-
-    g_object_set (G_OBJECT (w), "documenters", documentors_array, NULL);
-
-    g_value_array_free (documentors_array);
-
-    g_strfreev (documentors);
+    about_set_names (w, "documenters", value);
 }
 
 static void

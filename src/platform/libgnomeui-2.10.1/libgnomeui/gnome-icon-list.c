@@ -366,17 +366,17 @@ static void
 gil_relayout_icons_at (Gil *gil, int pos, int y)
 {
 	GnomeIconListPrivate *priv;
-	int col, row, text_height, icon_height;
+	int text_height, icon_height;
 	int items_per_line, n;
 	GList *line_icons;
 
 	priv = gil->_priv;
 	items_per_line = gil_get_items_per_line (gil);
 
-	col = row = text_height = icon_height = 0;
+	text_height = icon_height = 0;
 	line_icons = NULL;
 
-	for (n = pos; n < priv->icon_list->len; n++) {
+	for (n = pos; n < (int) priv->icon_list->len; n++) {
 		Icon *icon = g_array_index(priv->icon_list, Icon*, n);
 		int ih, th;
 
@@ -553,7 +553,7 @@ gil_unselect_all (GnomeIconList *gil, GdkEvent *event, gpointer keep)
 
 	priv = gil->_priv;
 
-	for (i = 0; i < priv->icon_list->len; i++) {
+	for (i = 0; i < (int) priv->icon_list->len; i++) {
 		icon = g_array_index(priv->icon_list, Icon*, i);
 
 		if (icon == keep)
@@ -593,12 +593,28 @@ gnome_icon_list_unselect_all (GnomeIconList *gil)
 	return gil_unselect_all (gil, NULL, NULL);
 }
 
+/* Where an icon is after another one was inserted or removed at pos, or -1 if it was the one removed */
+static int
+sync_index (int idx, int pos, SyncType type)
+{
+	if (type == SYNC_INSERT)
+		return idx >= pos ? idx + 1 : idx;
+
+	if (idx == pos)
+		return -1;
+	return idx > pos ? idx - 1 : idx;
+}
+
 static void
 sync_selection (Gil *gil, int pos, SyncType type)
 {
+	GnomeIconListPrivate *priv = gil->_priv;
 	GList *list;
 
-	for (list = gil->_priv->selection; list; list = list->next) {
+	priv->focus_icon = sync_index (priv->focus_icon, pos, type);
+	priv->last_selected_idx = sync_index (priv->last_selected_idx, pos, type);
+
+	for (list = priv->selection; list; list = list->next) {
 		if (GPOINTER_TO_INT (list->data) >= pos) {
 			int i = GPOINTER_TO_INT (list->data);
 
@@ -626,7 +642,7 @@ gil_icon_to_index (Gil *gil, Icon *icon)
 
 	priv = gil->_priv;
 
-	for (n = 0; n < priv->icon_list->len; n++)
+	for (n = 0; n < (int) priv->icon_list->len; n++)
 		if (g_array_index(priv->icon_list, Icon*, n) == icon)
 			return n;
 
@@ -1077,12 +1093,11 @@ static int
 icon_list_append (Gil *gil, Icon *icon)
 {
 	GnomeIconListPrivate *priv;
-	int pos;
 	AtkObject *accessible;
 
 	priv = gil->_priv;
 
-	pos = priv->icons++;
+	priv->icons++;
 	g_array_append_val(priv->icon_list, icon);
 
 	switch (priv->selection_mode) {
@@ -1130,6 +1145,7 @@ icon_list_insert (Gil *gil, int pos, Icon *icon)
 
 	g_array_insert_val(priv->icon_list, pos, icon);
 	priv->icons++;
+	sync_selection (gil, pos, SYNC_INSERT);
 
 	switch (priv->selection_mode) {
 	case GTK_SELECTION_BROWSE:
@@ -1148,8 +1164,6 @@ icon_list_insert (Gil *gil, int pos, Icon *icon)
 		gil_scrollbar_adjust (gil);
 	} else
 		priv->dirty = TRUE;
-
-	sync_selection (gil, pos, SYNC_INSERT);
 
 	/* Notify the accessible object
 	 *
@@ -1332,10 +1346,10 @@ gnome_icon_list_remove (GnomeIconList *gil, int pos)
 	if (was_selected) {
 		switch (priv->selection_mode) {
 		case GTK_SELECTION_BROWSE:
-			if (pos == priv->icons)
-				gnome_icon_list_select_icon (gil, pos - 1);
-			else
+			if (pos < priv->icons)
 				gnome_icon_list_select_icon (gil, pos);
+			else if (pos > 0)
+				gnome_icon_list_select_icon (gil, pos - 1);
 
 			break;
 
@@ -1343,12 +1357,6 @@ gnome_icon_list_remove (GnomeIconList *gil, int pos)
 			break;
 		}
 	}
-
-	if (priv->icons >= priv->last_selected_idx)
-		priv->last_selected_idx = -1;
-
-	if (priv->icons >= priv->focus_icon)
-		priv->focus_icon = -1;
 
 	if (priv->last_selected_icon == icon)
 		priv->last_selected_icon = NULL;
@@ -1393,7 +1401,7 @@ gnome_icon_list_clear (GnomeIconList *gil)
 
 	priv = gil->_priv;
 
-	for (i = 0; i < priv->icon_list->len; i++)
+	for (i = 0; i < (int) priv->icon_list->len; i++)
 		icon_destroy (g_array_index (priv->icon_list, Icon*, i));
 
 	gil_free_line_info (gil);
@@ -1495,7 +1503,7 @@ select_icon (Gil *gil, int pos, GdkEvent *event)
 	case GTK_SELECTION_BROWSE:
 		i = 0;
 
-		for (i = 0; i < priv->icon_list->len; i++) {
+		for (i = 0; i < (int) priv->icon_list->len; i++) {
 			icon = g_array_index (priv->icon_list, Icon*, i);
 
 			if (i != pos && icon->selected)
@@ -1627,6 +1635,7 @@ gil_realize (GtkWidget *widget)
 	}
 }
 
+/* The direction can also be GTK_SCROLL_START or GTK_SCROLL_END. */
 static void
 real_move_cursor (Gil *gil, GtkDirectionType dir, gboolean clear_selection)
 {
@@ -1639,7 +1648,7 @@ real_move_cursor (Gil *gil, GtkDirectionType dir, gboolean clear_selection)
 	items_per_line = gil_get_items_per_line (gil);
 	new_focus_icon = priv->focus_icon;
 
-	switch (dir) {
+	switch ((gint) dir) {
 	case GTK_DIR_RIGHT:
 		if (priv->focus_icon + 1 < priv->icons &&
 		    priv->focus_icon % items_per_line != (items_per_line - 1))
@@ -1678,14 +1687,17 @@ real_move_cursor (Gil *gil, GtkDirectionType dir, gboolean clear_selection)
 		break;
 	}
 
+	/* Nothing to move to: the list is empty, or no icon has the focus. */
+	if (new_focus_icon < 0 || new_focus_icon >= priv->icons)
+		return;
+
 	if (clear_selection &&
 	    g_array_index (priv->icon_list, Icon *, new_focus_icon)->selected == FALSE) {
 		gnome_icon_list_unselect_all (gil);
 		gnome_icon_list_select_icon (gil, new_focus_icon);
 	}
 
-	if (gnome_icon_list_icon_is_visible (gil, new_focus_icon) != GTK_VISIBILITY_FULL &&
-	    (dir == GTK_DIR_UP || dir == GTK_DIR_DOWN || GTK_SCROLL_START || GTK_SCROLL_END))
+	if (gnome_icon_list_icon_is_visible (gil, new_focus_icon) != GTK_VISIBILITY_FULL)
 		gnome_icon_list_moveto (gil, new_focus_icon, dir == GTK_DIR_UP ? 0.0 : 1.0);
 
 	gnome_icon_list_focus_icon (gil, new_focus_icon);
@@ -1805,7 +1817,7 @@ store_temp_selection (Gil *gil)
 
 	priv = gil->_priv;
 
-	for (i = 0; i < priv->icon_list->len; i++) {
+	for (i = 0; i < (int) priv->icon_list->len; i++) {
 		icon = g_array_index(priv->icon_list, Icon*, i);
 
 		icon->tmp_selected = icon->selected;
@@ -1963,7 +1975,7 @@ update_drag_selection (Gil *gil, int x, int y)
 	additive = priv->sel_state & GDK_SHIFT_MASK;
 	invert = priv->sel_state & GDK_CONTROL_MASK;
 
-	for (i = 0; i < priv->icon_list->len; i++) {
+	for (i = 0; i < (int) priv->icon_list->len; i++) {
 		icon = g_array_index(priv->icon_list, Icon*, i);
 
 		if (icon_is_in_area (icon, x1, y1, x2, y2)) {
@@ -2173,7 +2185,7 @@ gil_set_scroll_adjustments (GtkLayout *layout,
 static void
 add_move_binding (GtkBindingSet   *binding_set,
                   guint            keyval,
-                  GtkDirectionType dir)
+                  gint             dir)
 {
 	gtk_binding_entry_add_signal (binding_set, keyval, 0, "move_cursor", 2,
 				      G_TYPE_ENUM, dir,
@@ -2226,7 +2238,6 @@ gil_style_set (GtkWidget *widget, GtkStyle *prev_style)
 
 	Gil *gil;
 	GnomeIconListPrivate *priv;
-	GtkStyle *style;
 	GnomeIconTextItem *item;
 	int item_count;
 
@@ -2235,8 +2246,6 @@ gil_style_set (GtkWidget *widget, GtkStyle *prev_style)
 
 	if (priv->icons) {
 		char *file_name;
-
-		style = gtk_widget_get_style (GTK_WIDGET(widget));
 
 		for (item_count=0; item_count < priv->icons; item_count++) {
 			item = gnome_icon_list_get_icon_text_item (gil, item_count);
@@ -2265,7 +2274,6 @@ gnome_icon_list_class_init (GilClass *gil_class)
 	GtkObjectClass *object_class;
 	GObjectClass *gobject_class;
 	GtkWidgetClass *widget_class;
-	GnomeCanvasClass *canvas_class;
 	GtkLayoutClass *layout_class;
 
 	GtkBindingSet *binding_set;
@@ -2275,7 +2283,6 @@ gnome_icon_list_class_init (GilClass *gil_class)
 	object_class = (GtkObjectClass *)   gil_class;
 	gobject_class = (GObjectClass *)    gil_class;
 	widget_class = (GtkWidgetClass *)   gil_class;
-	canvas_class = (GnomeCanvasClass *) gil_class;
 	layout_class = (GtkLayoutClass *)   gil_class;
 
 	gil_signals[SELECT_ICON] =
@@ -2451,7 +2458,6 @@ gil_adj_value_changed (GtkAdjustment *adj, Gil *gil)
 void
 gnome_icon_list_set_hadjustment (GnomeIconList *gil, GtkAdjustment *hadj)
 {
-	GilPrivate *priv;
 	GtkAdjustment *old_adjustment;
 
 	/* hadj isn't used but is here for compatibility with GtkScrolledWindow */
@@ -2461,8 +2467,6 @@ gnome_icon_list_set_hadjustment (GnomeIconList *gil, GtkAdjustment *hadj)
 
 	if (hadj)
 		g_return_if_fail (GTK_IS_ADJUSTMENT (hadj));
-
-	priv = gil->_priv;
 
 	if (gil->hadj == hadj)
 		return;
@@ -2504,7 +2508,6 @@ gnome_icon_list_set_hadjustment (GnomeIconList *gil, GtkAdjustment *hadj)
 void
 gnome_icon_list_set_vadjustment (GnomeIconList *gil, GtkAdjustment *vadj)
 {
-	GilPrivate *priv;
 	GtkAdjustment *old_adjustment;
 
 	g_return_if_fail (gil != NULL);
@@ -2512,8 +2515,6 @@ gnome_icon_list_set_vadjustment (GnomeIconList *gil, GtkAdjustment *vadj)
 
 	if (vadj)
 		g_return_if_fail (GTK_IS_ADJUSTMENT (vadj));
-
-	priv = gil->_priv;
 
 	if (gil->adj == vadj)
 		return;
@@ -2780,7 +2781,7 @@ gnome_icon_list_find_icon_from_data (GnomeIconList *gil, gpointer data)
 
 	priv = gil->_priv;
 
-	for (n = 0; n < priv->icon_list->len; n++) {
+	for (n = 0; n < (int) priv->icon_list->len; n++) {
 		icon = g_array_index(priv->icon_list, Icon*, n);
 		if (icon->data == data)
 			return n;
@@ -2951,6 +2952,10 @@ gnome_icon_list_moveto (GnomeIconList *gil, int pos, double yalign)
 		y += icon_line_height (gil, il);
 	}
 
+	/* An icon added while the list is frozen has no line yet. */
+	if (l == NULL)
+		return;
+
 	il = l->data;
 
 	uh = GTK_WIDGET (gil)->allocation.height - icon_line_height (gil,il);
@@ -2991,6 +2996,8 @@ gnome_icon_list_icon_is_visible (GnomeIconList *gil, int pos)
 		il = l->data;
 		y1 += icon_line_height (gil, il);
 	}
+	if (l == NULL)
+		return GTK_VISIBILITY_NONE;
 	y2 = y1 + icon_line_height (gil, (IconLine *) l->data);
 
 	if (y2 < gil->adj->value)
@@ -3038,7 +3045,7 @@ gnome_icon_list_get_icon_at (GnomeIconList *gil, int x, int y)
 	gnome_canvas_window_to_world (GNOME_CANVAS (gil), dx, dy, &wx, &wy);
 	gnome_canvas_w2c (GNOME_CANVAS (gil), wx, wy, &cx, &cy);
 
-	for (n = 0; n < priv->icon_list->len; n++) {
+	for (n = 0; n < (int) priv->icon_list->len; n++) {
 		Icon *icon = g_array_index(priv->icon_list, Icon*, n);
 		/* Note: this isn't the checking cast, because icon->image
 		 * could be NULL */
@@ -3147,7 +3154,7 @@ gnome_icon_list_find_icon_from_filename (GnomeIconList *gil,
 
 	priv = gil->_priv;
 
-	for (n = 0; n < priv->icon_list->len; n++) {
+	for (n = 0; n < (int) priv->icon_list->len; n++) {
 		icon = g_array_index(priv->icon_list, Icon*, n);
 		if (!strcmp (icon->icon_filename, filename))
 			return n;
@@ -3220,7 +3227,7 @@ gil_accessible_get_type (void)
 
 	if (!type) {
 		static GInterfaceInfo selection_info = {
-			(GInterfaceInitFunc) selection_interface_init,
+			(GInterfaceInitFunc) G_CALLBACK (selection_interface_init),
 			NULL, /* interface_finalize */
 			NULL /* interface_data */
 		};

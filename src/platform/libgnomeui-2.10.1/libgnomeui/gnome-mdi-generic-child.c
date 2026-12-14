@@ -39,12 +39,16 @@ static void       gnome_mdi_generic_child_class_init        (GnomeMDIGenericChil
 static void       gnome_mdi_generic_child_instance_init     (GnomeMDIGenericChild *child);
 static void       gnome_mdi_generic_child_destroy           (GtkObject *);
 
-static GtkWidget  *gnome_mdi_generic_child_create_view      (GnomeMDIGenericChild *child);
-static GList      *gnome_mdi_generic_child_create_menus     (GnomeMDIGenericChild *child,
-							     GtkWidget            *view);
-static gchar      *gnome_mdi_generic_child_get_config_string(GnomeMDIGenericChild *child);
-static GtkWidget  *gnome_mdi_generic_child_set_label        (GnomeMDIGenericChild *child,
-							     GtkWidget *old_label);
+static GtkWidget  *gnome_mdi_generic_child_create_view      (GnomeMDIChild *mdi_child,
+							     gpointer       data);
+static GList      *gnome_mdi_generic_child_create_menus     (GnomeMDIChild *mdi_child,
+							     GtkWidget     *view,
+							     gpointer       data);
+static gchar      *gnome_mdi_generic_child_get_config_string(GnomeMDIChild *mdi_child,
+							     gpointer       data);
+static GtkWidget  *gnome_mdi_generic_child_set_label        (GnomeMDIChild *mdi_child,
+							     GtkWidget     *old_label,
+							     gpointer       data);
 
 GNOME_CLASS_BOILERPLATE (GnomeMDIGenericChild, gnome_mdi_generic_child,
 						 GnomeMDIChild, GNOME_TYPE_MDI_CHILD)
@@ -59,10 +63,10 @@ static void gnome_mdi_generic_child_class_init (GnomeMDIGenericChildClass *klass
 
 	object_klass->destroy = gnome_mdi_generic_child_destroy;
 
-	mdi_child_klass->create_view = (GnomeMDIChildViewCreator)gnome_mdi_generic_child_create_view;
-	mdi_child_klass->create_menus = (GnomeMDIChildMenuCreator)gnome_mdi_generic_child_create_menus;
-	mdi_child_klass->set_label = (GnomeMDIChildLabelFunc)gnome_mdi_generic_child_set_label;
-	mdi_child_klass->get_config_string = (GnomeMDIChildConfigFunc)gnome_mdi_generic_child_get_config_string;
+	mdi_child_klass->create_view = gnome_mdi_generic_child_create_view;
+	mdi_child_klass->create_menus = gnome_mdi_generic_child_create_menus;
+	mdi_child_klass->set_label = gnome_mdi_generic_child_set_label;
+	mdi_child_klass->get_config_string = gnome_mdi_generic_child_get_config_string;
 }
 
 static void gnome_mdi_generic_child_instance_init (GnomeMDIGenericChild *child)
@@ -302,8 +306,10 @@ void gnome_mdi_generic_child_set_label_func_full (GnomeMDIGenericChild *child,
 	child->set_label_dn = notify;
 }
 
-static GtkWidget *gnome_mdi_generic_child_create_view (GnomeMDIGenericChild *child)
+static GtkWidget *gnome_mdi_generic_child_create_view (GnomeMDIChild *mdi_child, gpointer data)
 {
+	GnomeMDIGenericChild *child = GNOME_MDI_GENERIC_CHILD(mdi_child);
+
 	if(!child->create_view && !child->create_view_cbm) {
 		g_error("GnomeMDIGenericChild: No method for creating views was provided!");
 		return NULL;
@@ -327,8 +333,10 @@ static GtkWidget *gnome_mdi_generic_child_create_view (GnomeMDIGenericChild *chi
 						 child->create_view_data);
 }
 
-static GList *gnome_mdi_generic_child_create_menus(GnomeMDIGenericChild *child, GtkWidget *view)
+static GList *gnome_mdi_generic_child_create_menus(GnomeMDIChild *mdi_child, GtkWidget *view, gpointer data)
 {
+	GnomeMDIGenericChild *child = GNOME_MDI_GENERIC_CHILD(mdi_child);
+
 	if(!child->create_menus && !child->create_menus_cbm)
 		return NULL;
 
@@ -341,7 +349,7 @@ static GList *gnome_mdi_generic_child_create_menus(GnomeMDIGenericChild *child, 
 		GTK_VALUE_OBJECT(args[0]) = GTK_OBJECT(child);
 		args[1].name = NULL;
 		args[1].type = GTK_TYPE_WIDGET;
-		GTK_VALUE_OBJECT(args[0]) = GTK_OBJECT(view);
+		GTK_VALUE_OBJECT(args[1]) = GTK_OBJECT(view);
 		args[2].name = NULL;
 		args[2].type = GTK_TYPE_POINTER; /* should we have a boxed type? */
 		GTK_VALUE_POINTER(args[2]) = &ret;
@@ -353,8 +361,10 @@ static GList *gnome_mdi_generic_child_create_menus(GnomeMDIGenericChild *child, 
 						  child->create_menus_data);
 }
 
-static gchar *gnome_mdi_generic_child_get_config_string (GnomeMDIGenericChild *child)
+static gchar *gnome_mdi_generic_child_get_config_string (GnomeMDIChild *mdi_child, gpointer data)
 {
+	GnomeMDIGenericChild *child = GNOME_MDI_GENERIC_CHILD(mdi_child);
+
 	if(!child->get_config_string && !child->get_config_string_cbm)
 		return NULL;
 
@@ -377,8 +387,10 @@ static gchar *gnome_mdi_generic_child_get_config_string (GnomeMDIGenericChild *c
 						       child->get_config_string_data);
 }
 
-static GtkWidget *gnome_mdi_generic_child_set_label (GnomeMDIGenericChild *child, GtkWidget *old_label)
+static GtkWidget *gnome_mdi_generic_child_set_label (GnomeMDIChild *mdi_child, GtkWidget *old_label, gpointer data)
 {
+	GnomeMDIGenericChild *child = GNOME_MDI_GENERIC_CHILD(mdi_child);
+
 	if(!child->set_label && !child->set_label_cbm)
 		return parent_class->set_label(GNOME_MDI_CHILD(child), old_label, NULL);
 
@@ -391,7 +403,7 @@ static GtkWidget *gnome_mdi_generic_child_set_label (GnomeMDIGenericChild *child
 		GTK_VALUE_OBJECT(args[0]) = GTK_OBJECT(child);
 		args[1].name = NULL;
 		args[1].type = GTK_TYPE_WIDGET;
-		GTK_VALUE_OBJECT(args[0]) = GTK_OBJECT(old_label);
+		GTK_VALUE_OBJECT(args[1]) = (GtkObject *) old_label;
 		args[2].name = NULL;
 		args[2].type = GTK_TYPE_WIDGET;
 		GTK_VALUE_POINTER(args[2]) = &ret;

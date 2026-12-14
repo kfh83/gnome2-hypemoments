@@ -131,17 +131,17 @@ gnome_file_entry_get_type (void)
 			sizeof (GnomeFileEntryClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) gnome_file_entry_class_init,
+			(GClassInitFunc) G_CALLBACK (gnome_file_entry_class_init),
 			(GClassFinalizeFunc) NULL,
 			NULL,			/* class_data */
 			sizeof (GnomeFileEntry),
 			0,			/* n_preallocs */
-			(GInstanceInitFunc) gnome_file_entry_init,
+			(GInstanceInitFunc) G_CALLBACK (gnome_file_entry_init),
 			NULL			/* value_table */
 		};
 
 		static const GInterfaceInfo editable_info = {
-			(GInterfaceInitFunc) gnome_file_entry_editable_init,	 /* interface_init */
+			(GInterfaceInitFunc) G_CALLBACK (gnome_file_entry_editable_init),	 /* interface_init */
 			NULL,			                         	 /* interface_finalize */
 			NULL			                         	 /* interface_data */
 		};
@@ -733,7 +733,7 @@ gnome_file_entry_drag_data_received (GtkWidget        *widget,
 
 	entry = gnome_file_entry_gtk_entry (GNOME_FILE_ENTRY (widget));
 
-	uris = g_strsplit (selection_data->data, "\r\n", -1);
+	uris = g_strsplit ((const char *) selection_data->data, "\r\n", -1);
 	if (uris == NULL) {
 		gtk_drag_finish (context, FALSE, FALSE, time);
 		return;
@@ -756,6 +756,7 @@ gnome_file_entry_drag_data_received (GtkWidget        *widget,
 	}
 
 	gtk_entry_set_text (GTK_ENTRY (entry), file);
+	g_free (file);
 }
 
 #define ELEMENTS(x) (sizeof (x) / sizeof (x[0]))

@@ -58,12 +58,13 @@ gnome_icon_theme_get_type (void)
 	  sizeof (GnomeIconThemeClass),
 	  NULL,           /* base_init */
 	  NULL,           /* base_finalize */
-	  (GClassInitFunc) gnome_icon_theme_class_init,
+	  (GClassInitFunc) G_CALLBACK (gnome_icon_theme_class_init),
 	  NULL,           /* class_finalize */
 	  NULL,           /* class_data */
 	  sizeof (GnomeIconTheme),
 	  0,              /* n_preallocs */
-	  (GInstanceInitFunc) gnome_icon_theme_init,
+	  (GInstanceInitFunc) G_CALLBACK (gnome_icon_theme_init),
+	  NULL            /* value_table */
 	};
 
       type = g_type_register_static (G_TYPE_OBJECT, "GnomeIconTheme", &info, 0);
@@ -198,10 +199,6 @@ gnome_icon_theme_set_search_path (GnomeIconTheme *icon_theme,
 				  const char *path[],
 				  int         n_elements)
 {
-  GnomeIconThemePrivate *priv;
-
-  priv = icon_theme->priv;
-
   gtk_icon_theme_set_search_path (get_gtk_theme (icon_theme),
 				  path, n_elements);
 }
@@ -212,10 +209,6 @@ gnome_icon_theme_get_search_path (GnomeIconTheme      *icon_theme,
 				  char                 **path[],
 				  int                   *n_elements)
 {
-  GnomeIconThemePrivate *priv;
-
-  priv = icon_theme->priv;
-  
   gtk_icon_theme_get_search_path (get_gtk_theme (icon_theme),
 				  path, n_elements);
 }
@@ -224,10 +217,6 @@ void
 gnome_icon_theme_append_search_path (GnomeIconTheme      *icon_theme,
 				     const char          *path)
 {
-  GnomeIconThemePrivate *priv;
-
-  priv = icon_theme->priv;
-
   gtk_icon_theme_append_search_path (get_gtk_theme (icon_theme), path);
 }
 
@@ -235,10 +224,6 @@ void
 gnome_icon_theme_prepend_search_path (GnomeIconTheme      *icon_theme,
 				       const char           *path)
 {
-  GnomeIconThemePrivate *priv;
-
-  priv = icon_theme->priv;
-  
   gtk_icon_theme_prepend_search_path (get_gtk_theme (icon_theme), path);
 }
 
@@ -246,10 +231,6 @@ void
 gnome_icon_theme_set_custom_theme (GnomeIconTheme *icon_theme,
 				   const char *theme_name)
 {
-  GnomeIconThemePrivate *priv;
-
-  priv = icon_theme->priv;
-
   gtk_icon_theme_set_custom_theme (get_gtk_theme (icon_theme), theme_name);
 }
 
@@ -337,10 +318,6 @@ gboolean
 gnome_icon_theme_has_icon (GnomeIconTheme      *icon_theme,
 			    const char           *icon_name)
 {
-  GnomeIconThemePrivate *priv;
-  
-  priv = icon_theme->priv;
-
   return gtk_icon_theme_has_icon (get_gtk_theme (icon_theme), icon_name);
 }
 
@@ -350,30 +327,18 @@ GList *
 gnome_icon_theme_list_icons (GnomeIconTheme *icon_theme,
 			     const char *context)
 {
-  GnomeIconThemePrivate *priv;
-  
-  priv = icon_theme->priv;
-
   return gtk_icon_theme_list_icons (get_gtk_theme (icon_theme), context);
 }
 
 char *
 gnome_icon_theme_get_example_icon_name (GnomeIconTheme *icon_theme)
 {
-  GnomeIconThemePrivate *priv;
-  
-  priv = icon_theme->priv;
-  
   return gtk_icon_theme_get_example_icon_name (get_gtk_theme (icon_theme));
 }
 
 gboolean
 gnome_icon_theme_rescan_if_needed (GnomeIconTheme *icon_theme)
 {
-  GnomeIconThemePrivate *priv;
-
-  priv = icon_theme->priv;
-  
   return gtk_icon_theme_rescan_if_needed (get_gtk_theme (icon_theme));
 }
 
@@ -390,12 +355,12 @@ gnome_icon_data_dup (const GnomeIconData *icon_data)
 {
   GnomeIconData *copy;
 
-  copy = g_memdup (icon_data, sizeof (GnomeIconData));
+  copy = g_memdup2 (icon_data, sizeof (GnomeIconData));
   
   copy->display_name = g_strdup (copy->display_name);
   
   if (copy->attach_points)
-    copy->attach_points = g_memdup (copy->attach_points,
+    copy->attach_points = g_memdup2 (copy->attach_points,
 				    copy->n_attach_points * sizeof (GnomeIconDataPoint));
   return copy;
 }

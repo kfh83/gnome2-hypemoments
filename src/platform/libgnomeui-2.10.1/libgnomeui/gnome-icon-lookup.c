@@ -22,6 +22,7 @@
 
 #include "gnome-icon-lookup.h"
 #include "gnome-icon-theme.h"
+#include "libgnomeuiP.h"
 #include <libgnomevfs/gnome-vfs-mime-handlers.h>
 #include <libgnomevfs/gnome-vfs.h>
 
@@ -172,43 +173,6 @@ make_generic_mime_name (const char *mime_type, gboolean embedd_text)
 }
 
 
-static gboolean
-mimetype_supported_by_gdk_pixbuf (const char *mime_type)
-{
-	guint i;
-	static GHashTable *formats_hash = NULL;
-
-	if (!formats_hash) {
-		GSList *formats, *list;
-		
-		formats_hash = g_hash_table_new (g_str_hash, g_str_equal);
-
-		formats = gdk_pixbuf_get_formats ();
-		list = formats;
-		
-		while (list) {
-			GdkPixbufFormat *format = list->data;
-			gchar **mime_types;
-			
-			mime_types = gdk_pixbuf_format_get_mime_types (format);
-
-			for (i = 0; mime_types[i] != NULL; i++)
-				g_hash_table_insert (formats_hash,
-						     (gpointer) g_strdup (mime_types[i]),
-						     GUINT_TO_POINTER (1));	
-				
-			g_strfreev (mime_types);
-			list = list->next;
-		}
-		g_slist_free (formats);
-	}
-
-	if (g_hash_table_lookup (formats_hash, mime_type))
-		return TRUE;
-
-	return FALSE;
-}
-
 /**
  * gnome_icon_lookup:
  * @icon_theme: a #GtkIconTheme, or (deprecated) a #GnomeIconTheme
@@ -286,10 +250,11 @@ gnome_icon_lookup (GtkIconTheme               *icon_theme,
 
   if (thumbnail_factory)
     {
-      is_svg = (strcmp (mime_type, "image/svg") == 0 ||
+      is_svg = mime_type &&
+	       (strcmp (mime_type, "image/svg") == 0 ||
 		strcmp (mime_type, "image/svg+xml") == 0);
       if (flags & GNOME_ICON_LOOKUP_FLAGS_SHOW_SMALL_IMAGES_AS_THEMSELVES &&
-	  ((!is_svg && mimetype_supported_by_gdk_pixbuf (mime_type)) ||
+	  ((!is_svg && mime_type && _gnome_mimetype_supported_by_gdk_pixbuf (mime_type)) ||
 	   ( is_svg && flags & GNOME_ICON_LOOKUP_FLAGS_ALLOW_SVG_AS_THEMSELVES))  &&
 	  strncmp (file_uri, "file:/", 6) == 0 &&
 	  file_info && file_info->size < SELF_THUMBNAIL_SIZE_THRESHOLD)

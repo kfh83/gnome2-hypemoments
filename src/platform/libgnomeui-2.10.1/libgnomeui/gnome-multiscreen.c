@@ -24,20 +24,11 @@
 #include "gnome-url.h"
 #include "gnome-help.h"
 
-#include <string.h>
-
-#if defined(__APPLE__) && defined(HAVE_NSGETENVIRON) && defined(HAVE_CRT_EXTERNS_H)
-# include <crt_externs.h>
-# define environ (*_NSGetEnviron())
-#endif
-
-extern char **environ;
-
 /**
  * make_environment_for_screen:
  * @screen: A #GdkScreen
  *
- * Description: Modifies the current program environment to
+ * Description: Copies the current program environment and changes it to
  * ensure that $DISPLAY is set such that a launched application
  * inheriting this environment would appear on @screen.
  *
@@ -47,33 +38,13 @@ extern char **environ;
 static char **
 make_environment_for_screen (GdkScreen *screen)
 {
-	char **retval = NULL;
+	char **retval;
 	char  *display_name;
-	int    i, env_len;
-	int    display_index = -1;
 
 	g_return_val_if_fail (GDK_IS_SCREEN (screen), NULL);
 
-	for (env_len = 0; environ [env_len]; env_len++)
-		if (!strncmp (environ [env_len], "DISPLAY", 7))
-			display_index = env_len;
-
-	if (display_index == -1)
-		display_index = env_len++;
-
-	retval = g_new (char *, env_len + 1);
-	retval [env_len] = NULL;
-
 	display_name = gdk_screen_make_display_name (screen);
-
-	for (i = 0; i < env_len; i++)
-		if (i == display_index)
-			retval [i] = g_strconcat ("DISPLAY=", display_name, NULL);
-		else
-			retval [i] = g_strdup (environ [i]);
-
-	g_assert (i == env_len);
-
+	retval = g_environ_setenv (g_get_environ (), "DISPLAY", display_name, TRUE);
 	g_free (display_name);
 
 	return retval;

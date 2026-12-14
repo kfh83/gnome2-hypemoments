@@ -442,6 +442,7 @@ drag_data_get  (GtkWidget          *widget,
 {
 	char *string;
 	char *file;
+	char *uri;
 
 	g_return_if_fail (pentry != NULL);
 	g_return_if_fail (GNOME_IS_PIXMAP_ENTRY (pentry));
@@ -453,11 +454,16 @@ drag_data_get  (GtkWidget          *widget,
 		return;
 	}
 
-	string = g_strdup_printf("file:%s\r\n",file);
+	uri = gnome_vfs_get_uri_from_local_path (file);
 	g_free(file);
+	if (uri == NULL)
+		return;
+
+	string = g_strconcat (uri, "\r\n", NULL);
+	g_free (uri);
 	gtk_selection_data_set (selection_data,
 				selection_data->target,
-				8, string, strlen(string)+1);
+				8, (const guchar *) string, strlen(string)+1);
 	g_free(string);
 }
 
@@ -538,9 +544,6 @@ void
 gnome_pixmap_entry_construct (GnomePixmapEntry *pentry, const gchar *history_id,
 			      const gchar *browse_dialog_title, gboolean do_preview)
 {
-	GtkWidget *gentry;
-	gentry = gnome_file_entry_gnome_entry(GNOME_FILE_ENTRY(pentry));
-
 	gnome_file_entry_construct (GNOME_FILE_ENTRY (pentry),
 				    history_id,
 				    browse_dialog_title);

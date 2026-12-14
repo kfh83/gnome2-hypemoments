@@ -266,7 +266,7 @@ _accessibility_create_derived_type (const char *type_name,
 	g_type_query (parent_atk_type, &query);
 
 	if (class_init) {
-		tinfo.class_init = (GClassInitFunc) class_init;
+		tinfo.class_init = (GClassInitFunc) G_CALLBACK (class_init);
 	}
 
 	tinfo.class_size    = query.class_size;

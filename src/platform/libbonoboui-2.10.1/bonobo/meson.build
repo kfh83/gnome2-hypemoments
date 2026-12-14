@@ -103,6 +103,7 @@ bonoboui_dep = declare_dependency(
 	link_with: libbonoboui,
 	dependencies: [glib_dep, gtk_dep, canvas_dep, libxml_dep, orbit_dep, gconf_dep, bonobo_dep, libgnome_dep],
 	version: meson.project_version(),
+	variables: {'glade_modules': meson.project_build_root() / 'glade'},
 )
 meson.override_dependency('libbonoboui-2.0', bonoboui_dep)
 

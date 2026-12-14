@@ -31,22 +31,31 @@
 #include "gnome-i18nP.h"
 
 #include <libgnomeui/gnome-stock-icons.h>
-#include "pixmaps/gnome-stock-pixbufs.h"
 
 /* Prototype for a private function */
 void _gnome_stock_icons_init (void);
 
-static void G_GNUC_UNUSED
+static void
 add_sized (GtkIconFactory *factory,
-           const guchar   *inline_data,
+           const gchar    *image,
            GtkIconSize     size,
            const gchar    *stock_id)
 {
     GtkIconSet *set;
     GtkIconSource *source;
     GdkPixbuf *pixbuf;
+    gchar *path;
+    GError *error = NULL;
 
-    pixbuf = gdk_pixbuf_new_from_inline (-1, inline_data, FALSE, NULL);
+    path = g_strconcat ("/org/gnome/libgnomeui/stock_", image, ".png", NULL);
+    pixbuf = gdk_pixbuf_new_from_resource (path, &error);
+    g_free (path);
+    if (pixbuf == NULL)
+      {
+	g_warning ("Could not load the stock image %s: %s", image, error->message);
+	g_error_free (error);
+	return;
+      }
 
     source = gtk_icon_source_new ();
     gtk_icon_source_set_pixbuf (source, pixbuf);
@@ -62,76 +71,52 @@ add_sized (GtkIconFactory *factory,
     gtk_icon_set_unref (set);
 }
 
-static void G_GNUC_UNUSED
-add_unsized (GtkIconFactory *factory,
-             const guchar   *inline_data,
-             const gchar    *stock_id)
-{
-    GtkIconSet *set;
-    GtkIconSource *source;
-    GdkPixbuf *pixbuf;
-
-    pixbuf = gdk_pixbuf_new_from_inline (-1, inline_data, FALSE, NULL);
-
-    source = gtk_icon_source_new ();
-    gtk_icon_source_set_pixbuf (source, pixbuf);
-
-    set = gtk_icon_set_new ();                
-    gtk_icon_set_add_source (set, source);
-
-    gtk_icon_factory_add (factory, stock_id, set);
-
-    g_object_unref (G_OBJECT (pixbuf));
-    gtk_icon_source_free (source);
-    gtk_icon_set_unref (set);
-}
-
-static void G_GNUC_UNUSED
+static void
 get_default_icons (GtkIconFactory *factory)
 {
     /* KEEP IN SYNC with gtkstock.c */
 
-    add_sized (factory, stock_attach, GTK_ICON_SIZE_BUTTON, GNOME_STOCK_ATTACH);
-    add_sized (factory, stock_book_open, GTK_ICON_SIZE_BUTTON, GNOME_STOCK_BOOK_OPEN);
-    add_sized (factory, stock_book_red, GTK_ICON_SIZE_BUTTON, GNOME_STOCK_BOOK_RED);
-    add_sized (factory, stock_book_green, GTK_ICON_SIZE_BUTTON, GNOME_STOCK_BOOK_GREEN);
-    add_sized (factory, stock_book_blue, GTK_ICON_SIZE_BUTTON, GNOME_STOCK_BOOK_BLUE);
-    add_sized (factory, stock_book_yellow, GTK_ICON_SIZE_BUTTON, GNOME_STOCK_BOOK_YELLOW);
+    add_sized (factory, "attach", GTK_ICON_SIZE_BUTTON, GNOME_STOCK_ATTACH);
+    add_sized (factory, "book_open", GTK_ICON_SIZE_BUTTON, GNOME_STOCK_BOOK_OPEN);
+    add_sized (factory, "book_red", GTK_ICON_SIZE_BUTTON, GNOME_STOCK_BOOK_RED);
+    add_sized (factory, "book_green", GTK_ICON_SIZE_BUTTON, GNOME_STOCK_BOOK_GREEN);
+    add_sized (factory, "book_blue", GTK_ICON_SIZE_BUTTON, GNOME_STOCK_BOOK_BLUE);
+    add_sized (factory, "book_yellow", GTK_ICON_SIZE_BUTTON, GNOME_STOCK_BOOK_YELLOW);
     
-    add_sized (factory, stock_timer, GTK_ICON_SIZE_BUTTON, GNOME_STOCK_TIMER);
-    add_sized (factory, stock_timer_stopped, GTK_ICON_SIZE_BUTTON, GNOME_STOCK_TIMER_STOP);
-    add_sized (factory, stock_trash, GTK_ICON_SIZE_BUTTON, GNOME_STOCK_TRASH);
-    add_sized (factory, stock_trash_full, GTK_ICON_SIZE_BUTTON, GNOME_STOCK_TRASH_FULL);
+    add_sized (factory, "timer", GTK_ICON_SIZE_BUTTON, GNOME_STOCK_TIMER);
+    add_sized (factory, "timer_stopped", GTK_ICON_SIZE_BUTTON, GNOME_STOCK_TIMER_STOP);
+    add_sized (factory, "trash", GTK_ICON_SIZE_BUTTON, GNOME_STOCK_TRASH);
+    add_sized (factory, "trash_full", GTK_ICON_SIZE_BUTTON, GNOME_STOCK_TRASH_FULL);
 
-    add_sized (factory, stock_mail_compose, GTK_ICON_SIZE_BUTTON, GNOME_STOCK_MAIL_NEW);
-    add_sized (factory, stock_mail, GTK_ICON_SIZE_BUTTON, GNOME_STOCK_MAIL);
-    add_sized (factory, stock_mail_receive, GTK_ICON_SIZE_BUTTON, GNOME_STOCK_MAIL_RCV);
-    add_sized (factory, stock_mail_send, GTK_ICON_SIZE_BUTTON, GNOME_STOCK_MAIL_SND);
-    add_sized (factory, stock_mail_reply, GTK_ICON_SIZE_BUTTON, GNOME_STOCK_MAIL_RPL);
-    add_sized (factory, stock_mail_forward, GTK_ICON_SIZE_BUTTON, GNOME_STOCK_MAIL_FWD);
+    add_sized (factory, "mail_compose", GTK_ICON_SIZE_BUTTON, GNOME_STOCK_MAIL_NEW);
+    add_sized (factory, "mail", GTK_ICON_SIZE_BUTTON, GNOME_STOCK_MAIL);
+    add_sized (factory, "mail_receive", GTK_ICON_SIZE_BUTTON, GNOME_STOCK_MAIL_RCV);
+    add_sized (factory, "mail_send", GTK_ICON_SIZE_BUTTON, GNOME_STOCK_MAIL_SND);
+    add_sized (factory, "mail_reply", GTK_ICON_SIZE_BUTTON, GNOME_STOCK_MAIL_RPL);
+    add_sized (factory, "mail_forward", GTK_ICON_SIZE_BUTTON, GNOME_STOCK_MAIL_FWD);
     
-    add_sized (factory, stock_mic, GTK_ICON_SIZE_BUTTON, GNOME_STOCK_MIC);
-    add_sized (factory, stock_volume, GTK_ICON_SIZE_BUTTON, GNOME_STOCK_VOLUME);
-    add_sized (factory, stock_midi, GTK_ICON_SIZE_BUTTON, GNOME_STOCK_MIDI);
-    add_sized (factory, stock_line_in, GTK_ICON_SIZE_BUTTON, GNOME_STOCK_LINE_IN);
+    add_sized (factory, "mic", GTK_ICON_SIZE_BUTTON, GNOME_STOCK_MIC);
+    add_sized (factory, "volume", GTK_ICON_SIZE_BUTTON, GNOME_STOCK_VOLUME);
+    add_sized (factory, "midi", GTK_ICON_SIZE_BUTTON, GNOME_STOCK_MIDI);
+    add_sized (factory, "line_in", GTK_ICON_SIZE_BUTTON, GNOME_STOCK_LINE_IN);
 
-    add_sized (factory, stock_table_borders, GTK_ICON_SIZE_BUTTON, GNOME_STOCK_TABLE_BORDERS);
-    add_sized (factory, stock_table_fill, GTK_ICON_SIZE_BUTTON, GNOME_STOCK_TABLE_FILL);
+    add_sized (factory, "table_borders", GTK_ICON_SIZE_BUTTON, GNOME_STOCK_TABLE_BORDERS);
+    add_sized (factory, "table_fill", GTK_ICON_SIZE_BUTTON, GNOME_STOCK_TABLE_FILL);
 
-    add_sized (factory, stock_text_bulleted_list, GTK_ICON_SIZE_BUTTON, GNOME_STOCK_TEXT_BULLETED_LIST);
-    add_sized (factory, stock_text_numbered_list, GTK_ICON_SIZE_BUTTON, GNOME_STOCK_TEXT_NUMBERED_LIST);
-    add_sized (factory, stock_text_indent, GTK_ICON_SIZE_BUTTON, GNOME_STOCK_TEXT_INDENT);
-    add_sized (factory, stock_text_unindent, GTK_ICON_SIZE_BUTTON, GNOME_STOCK_TEXT_UNINDENT);
+    add_sized (factory, "text_bulleted_list", GTK_ICON_SIZE_BUTTON, GNOME_STOCK_TEXT_BULLETED_LIST);
+    add_sized (factory, "text_numbered_list", GTK_ICON_SIZE_BUTTON, GNOME_STOCK_TEXT_NUMBERED_LIST);
+    add_sized (factory, "text_indent", GTK_ICON_SIZE_BUTTON, GNOME_STOCK_TEXT_INDENT);
+    add_sized (factory, "text_unindent", GTK_ICON_SIZE_BUTTON, GNOME_STOCK_TEXT_UNINDENT);
 
-    add_sized (factory, stock_menu_about, GTK_ICON_SIZE_MENU, GNOME_STOCK_ABOUT);
-    add_sized (factory, stock_menu_blank, GTK_ICON_SIZE_MENU, GNOME_STOCK_BLANK); 
+    add_sized (factory, "menu_about", GTK_ICON_SIZE_MENU, GNOME_STOCK_ABOUT);
+    add_sized (factory, "menu_blank", GTK_ICON_SIZE_MENU, GNOME_STOCK_BLANK); 
 
-    add_sized (factory, stock_not, GTK_ICON_SIZE_SMALL_TOOLBAR, GNOME_STOCK_NOT);
-    add_sized (factory, stock_scores, GTK_ICON_SIZE_SMALL_TOOLBAR, GNOME_STOCK_SCORES);
+    add_sized (factory, "not", GTK_ICON_SIZE_SMALL_TOOLBAR, GNOME_STOCK_NOT);
+    add_sized (factory, "scores", GTK_ICON_SIZE_SMALL_TOOLBAR, GNOME_STOCK_SCORES);
 
-    add_sized (factory, stock_multiple_file, GTK_ICON_SIZE_DND, GNOME_STOCK_MULTIPLE_FILE);
+    add_sized (factory, "multiple_file", GTK_ICON_SIZE_DND, GNOME_STOCK_MULTIPLE_FILE);
     
-    add_sized (factory, stock_authentication, GTK_ICON_SIZE_DIALOG, GNOME_STOCK_AUTHENTICATION);
+    add_sized (factory, "authentication", GTK_ICON_SIZE_DIALOG, GNOME_STOCK_AUTHENTICATION);
 }
 
 static GtkStockItem builtin_items [] =

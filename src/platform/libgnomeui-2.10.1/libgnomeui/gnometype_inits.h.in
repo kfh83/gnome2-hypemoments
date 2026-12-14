@@ -1,0 +1,7 @@
+/*** BEGIN file-production ***/
+
+/* enumerations from "@basename@" */
+/*** END file-production ***/
+/*** BEGIN value-tail ***/
+    (void) @enum_name@_get_type ();
+/*** END value-tail ***/

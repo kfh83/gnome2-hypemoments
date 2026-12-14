@@ -155,7 +155,6 @@ static void
 dialog_clicked_cb(GnomeDialog * dialog, gint button, gpointer data)
 {
 	GnomePropertyBox *pbox;
-	GtkWidget *page;
 	gboolean dirty = FALSE;
 	gint cur_page_no;
 
@@ -178,9 +177,6 @@ dialog_clicked_cb(GnomeDialog * dialog, gint button, gpointer data)
 		page = gtk_notebook_get_nth_page (GTK_NOTEBOOK (pbox->notebook),
 						  ++page_no);
 	    }
-        } else {
-                page = NULL;
-                dirty = FALSE;
         }
 
 	switch(button) {

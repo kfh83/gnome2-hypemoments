@@ -815,10 +815,9 @@ drag_data_received (GtkWidget        *widget,
 {
 	char **uris;
 	char *file = NULL;
-	GnomeVFSFileInfo *file_info;
 	int i;
 
-	uris = g_strsplit (selection_data->data, "\r\n", -1);
+	uris = g_strsplit ((const char *) selection_data->data, "\r\n", -1);
 	if (uris == NULL) {
 		gtk_drag_finish (context, FALSE, FALSE, time);
 		return;
@@ -827,6 +826,8 @@ drag_data_received (GtkWidget        *widget,
 	for (i =0; uris[i] != NULL; i++) {
 		const char *mimetype;
 		GnomeVFSURI *uri;
+		GnomeVFSFileInfo *file_info;
+		gboolean is_launcher;
 		/* FIXME: Support non-local files */
 		/* FIXME: Multiple files */
 		file = gnome_vfs_get_local_path_from_uri (uris[i]);
@@ -847,8 +848,11 @@ drag_data_received (GtkWidget        *widget,
 					     GNOME_VFS_FILE_INFO_FOLLOW_LINKS);
 		mimetype = gnome_vfs_file_info_get_mime_type (file_info);
 
-		if (mimetype != NULL &&
-		    strcmp (mimetype, "application/x-gnome-app-info") == 0) {
+		is_launcher = mimetype != NULL && strcmp (mimetype, "application/x-desktop") == 0;
+		gnome_vfs_file_info_unref (file_info);
+		gnome_vfs_uri_unref (uri);
+
+		if (is_launcher) {
 			char *confpath;
 			char *icon;
 
@@ -856,9 +860,9 @@ drag_data_received (GtkWidget        *widget,
 			confpath = g_strdup_printf ("=%s=/Desktop Entry/Icon",
 						    file);
 			icon = gnome_config_get_string (confpath);
+			gnome_config_drop_file (confpath);
+			g_free (confpath);
 			if (icon == NULL || *icon == '\0') {
-				gnome_config_drop_file (confpath);
-				g_free (confpath);
 				g_free (icon);
 				confpath = g_strdup_printf ("=%s=/KDE Desktop Entry/Icon",
 							    file);
@@ -908,12 +912,10 @@ drag_data_received (GtkWidget        *widget,
 				g_free (full);
 			}
 		} else if (gnome_icon_entry_set_filename (ientry, file)) {
-			gnome_vfs_file_info_unref (file_info);
 			break;
 		}
 		g_free (file);
 		file = NULL;
-		gnome_vfs_file_info_unref (file_info);
 	}
 
 	g_strfreev (uris);
@@ -923,6 +925,7 @@ drag_data_received (GtkWidget        *widget,
 		gtk_drag_finish (context, FALSE, FALSE, time);
 		return;
 	}
+	g_free (file);
 }
 
 static void
@@ -935,6 +938,7 @@ drag_data_get  (GtkWidget          *widget,
 {
 	gchar *string;
 	gchar *file;
+	gchar *uri;
 
 	g_return_if_fail (ientry != NULL);
 	g_return_if_fail (GNOME_IS_ICON_ENTRY (ientry));
@@ -948,11 +952,16 @@ drag_data_get  (GtkWidget          *widget,
 		return;
 	}
 
-	string = g_strdup_printf("file:%s\r\n",file);
+	uri = gnome_vfs_get_uri_from_local_path (file);
 	g_free(file);
+	if (uri == NULL)
+		return;
+
+	string = g_strconcat (uri, "\r\n", NULL);
+	g_free (uri);
 	gtk_selection_data_set (selection_data,
 				selection_data->target,
-				8, string, strlen(string)+1);
+				8, (const guchar *) string, strlen(string)+1);
 	g_free(string);
 }
 

@@ -1478,6 +1478,17 @@ find_accessibility_module (GnomeProgram *program, const char *libname)
 			program, GNOME_FILE_DOMAIN_LIBDIR,
 			fname, TRUE, NULL);
 
+#ifdef GTK_MODULES_DIR
+	/* The modules that came with GTK are in GTK's own folder. */
+	if (!retval) {
+		retval = g_build_filename (GTK_MODULES_DIR, fname, NULL);
+		if (!g_file_test (retval, G_FILE_TEST_EXISTS)) {
+			g_free (retval);
+			retval = NULL;
+		}
+	}
+#endif
+
 	g_free (fname);
 
 	return retval;

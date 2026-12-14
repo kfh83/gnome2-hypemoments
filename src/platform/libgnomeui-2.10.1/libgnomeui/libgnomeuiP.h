@@ -39,6 +39,13 @@ G_BEGIN_DECLS
 
 void gnome_type_init(void);
 
+/* Whether gdk-pixbuf loads files of a type */
+gboolean _gnome_mimetype_supported_by_gdk_pixbuf (const char *mime_type);
+
+/* An accumulator for signals that ask for permission. The first handler that answers FALSE ends the emission. */
+gboolean _gnome_signal_accumulator_allowed (GSignalInvocationHint *hint, GValue *result,
+					    const GValue *answer, gpointer data);
+
 G_END_DECLS
 
 #endif /* LIBGNOMEUIP_H */

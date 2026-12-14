@@ -226,7 +226,7 @@ interaction_key_use (InteractionKey *key)
       args[3].type          = GNOME_TYPE_DIALOG_TYPE;
       args[3].d.pointer_data= &key->dialog_type;
 
-      ((GtkCallbackMarshal)key->function) (NULL, key->data, 3, args);
+      ((GtkCallbackMarshal) G_CALLBACK (key->function)) (NULL, key->data, 3, args);
     }
 #endif
 }
@@ -727,6 +727,7 @@ client_save_yourself_callback (SmcConn   smc_conn,
     {
       unlink (name);
       close (fd);
+      g_free (client->config_prefix);
       client->config_prefix = g_strconcat (name+strlen(name) - len, "/", NULL);
 
       if (client == master_client)
@@ -810,7 +811,7 @@ client_interact_callback (SmcConn smc_conn, SmPointer client_data)
       GSList         *tmp= client->interaction_keys;
       InteractionKey *key= (InteractionKey *) tmp->data;
 
-      client->interaction_keys= g_slist_remove (tmp, tmp->data);
+      client->interaction_keys= g_slist_delete_link (tmp, tmp);
 
       interaction_key_use (key);
     }
@@ -868,7 +869,7 @@ static const struct poptOption options[] = {
   {"sm-disable", '\0', POPT_ARG_NONE, NULL, ARG_SM_DISABLE,
    N_("Disable connection to session manager"), NULL},
 
-  {NULL, '\0', 0, NULL, 0}
+  {NULL, '\0', 0, NULL, 0, NULL, NULL}
 };
 
 typedef struct {
@@ -1037,8 +1038,6 @@ gnome_client_pre_args_parse(GnomeProgram *app, GnomeModuleInfo *mod_info)
   int i;
   char *cwd;
 
-  /* Make sure the Gtk+ type system is initialized.  */
-  g_type_init ();
   gnome_type_init ();
 
   /* Create the master client.  */
@@ -1131,7 +1130,7 @@ master_client_connect (GnomeClient *client,
 {
   gdk_set_sm_client_id (gnome_client_get_id (client));
 
-  g_atexit (master_client_clean_up);
+  atexit (master_client_clean_up);
 }
 
 static void
@@ -1330,7 +1329,7 @@ gnome_real_client_finalize (GObject *object)
   client->global_config_prefix = NULL;
 
   if (client->static_args != NULL) {
-	  g_list_foreach (client->static_args, (GFunc)g_free, NULL);
+	  g_list_foreach (client->static_args, (GFunc) G_CALLBACK (g_free), NULL);
 	  g_list_free    (client->static_args);
 	  client->static_args = NULL;
   }
@@ -2181,7 +2180,7 @@ gnome_client_get_config_prefix (GnomeClient *client)
       return gnome_client_get_global_config_prefix (client);
 
   if (!client->config_prefix)
-    client->config_prefix = (char *)gnome_client_get_global_config_prefix (client);
+    client->config_prefix = g_strdup (gnome_client_get_global_config_prefix (client));
 
   return client->config_prefix;
 }
@@ -2245,7 +2244,7 @@ gnome_client_get_global_config_prefix (GnomeClient *client)
   if (client == NULL)
     {
       if (!config_prefix) {
-	char *prgname, *name;
+	const char *prgname, *name;
 	prgname = g_get_prgname ();
 
 	g_assert (prgname != NULL);
@@ -2321,7 +2320,7 @@ gnome_real_client_shutdown_cancelled (GnomeClient *client)
 
       interaction_key_destroy_if_possible ((InteractionKey *) tmp->data);
 
-      client->interaction_keys= g_slist_remove (tmp, tmp->data);
+      client->interaction_keys= g_slist_delete_link (tmp, tmp);
     }
 #endif /* HAVE_LIBSM */
 }
@@ -2400,7 +2399,7 @@ gnome_real_client_disconnect (GnomeClient *client)
 
       interaction_key_destroy_if_possible ((InteractionKey *) tmp->data);
 
-      client->interaction_keys= g_slist_remove (tmp, tmp->data);
+      client->interaction_keys= g_slist_delete_link (tmp, tmp);
     }
 
 #endif /* HAVE_LIBSM */
@@ -2613,7 +2612,7 @@ gnome_client_request_interaction_interp (GnomeClient *client,
 
   gnome_client_request_interaction_internal (client, dialog_type,
 					     TRUE,
-					     (GnomeInteractFunction)function,
+					     (GnomeInteractFunction) G_CALLBACK (function),
 					     data, destroy);
 }
 
@@ -2742,7 +2741,7 @@ gnome_client_request_save (GnomeClient	       *client,
       if (shutdown)
 	{
 	  gnome_triggers_do("Session shutdown", NULL,
-			    "gnome", "logout", NULL);
+			    "gnome-2", "logout", NULL);
 	}
       SmcRequestSaveYourself ((SmcConn) client->smc_conn, _save_style,
 			      shutdown, _interact_style,
@@ -2784,6 +2783,8 @@ gnome_interaction_key_return (gint     tag,
   g_return_if_fail (key);
 
   client= key->client;
+  if (client)
+    client->interaction_keys= g_slist_remove (client->interaction_keys, key);
 
   interaction_key_destroy (key);
 
@@ -2793,8 +2794,6 @@ gnome_interaction_key_return (gint     tag,
      interacting.  */
   if (client == NULL)
     return;
-
-  client->interaction_keys= g_slist_remove (client->interaction_keys, key);
 
   if (cancel_shutdown && !client->shutdown)
     cancel_shutdown= FALSE;

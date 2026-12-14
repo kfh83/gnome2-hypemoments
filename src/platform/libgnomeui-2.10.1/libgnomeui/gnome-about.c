@@ -358,11 +358,9 @@ static void
 gnome_about_class_init (GnomeAboutClass *klass)
 {
 	GObjectClass *object_class;
-	GtkWidgetClass *widget_class;
 	GtkDialogClass *dialog_class;
 	
 	object_class = (GObjectClass *)klass;
-	widget_class = (GtkWidgetClass *)klass;
 	dialog_class = (GtkDialogClass *)klass;
 	
 	object_class->set_property = gnome_about_set_property;
@@ -516,7 +514,7 @@ gnome_about_set_name (GnomeAbout *about, const gchar *name)
 	g_free (about->_priv->name);
 	about->_priv->name = g_strdup (name ? name : "");
 
-	title_string = g_strdup_printf (_("About %s"), name);
+	title_string = g_strdup_printf (_("About %s"), about->_priv->name);
 	gtk_window_set_title (GTK_WINDOW (about), title_string);
 	g_free (title_string);
 
@@ -542,7 +540,7 @@ gnome_about_free_person_list (GSList *list)
 	if (list == NULL)
 		return;
 	
-	g_slist_foreach (list, (GFunc) g_free, NULL);
+	g_slist_foreach (list, (GFunc) G_CALLBACK (g_free), NULL);
 	g_slist_free (list);
 }
 
@@ -570,43 +568,28 @@ gnome_about_finalize (GObject *object)
 static void
 gnome_about_set_persons (GnomeAbout *about, guint prop_id, const GValue *persons)
 {
-		GValueArray *value_array;
-	gint i;
-	GSList *list;
+	GValueArray *value_array;
+	guint i;
+	GSList *list = NULL;
 
-	/* Free the old list */
-	switch (prop_id) {
-	case PROP_AUTHORS:
-		list = about->_priv->authors;
-		break;
-	case PROP_DOCUMENTERS:
-		list = about->_priv->documenters;
-		break;
-	default:
-		g_assert_not_reached ();
-		list = NULL; /* silence warning */
-	}
-
-	gnome_about_free_person_list (list);
-	list = NULL;
-	
 	value_array = g_value_get_boxed (persons);
 
-	if (value_array == NULL) {
-		return;
-	}
-	
-	for (i = 0; i < value_array->n_values; i++) {
-		list = g_slist_prepend (list, g_value_dup_string (&value_array->values[i]));
+	if (value_array != NULL) {
+		for (i = 0; i < value_array->n_values; i++) {
+			list = g_slist_prepend (list, g_value_dup_string (&value_array->values[i]));
+		}
 	}
 
 	list = g_slist_reverse (list);
-	
+
+	/* Replace the old list */
 	switch (prop_id) {
 	case PROP_AUTHORS:
+		gnome_about_free_person_list (about->_priv->authors);
 		about->_priv->authors = list;
 		break;
 	case PROP_DOCUMENTERS:
+		gnome_about_free_person_list (about->_priv->documenters);
 		about->_priv->documenters = list;
 		break;
 	default:
@@ -614,11 +597,12 @@ gnome_about_set_persons (GnomeAbout *about, guint prop_id, const GValue *persons
 	}
 }
 
+/* GValueArray is the type of the public properties. */
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
 static void
 set_value_array_from_list (GValue *value, GSList *list)
 {
 	GValueArray *array;
-	GValue tmp_value = { 0 };
 	GSList *tmp;
 	gint length;
 
@@ -627,15 +611,36 @@ set_value_array_from_list (GValue *value, GSList *list)
 
 	for (tmp = list; tmp; tmp = tmp->next) {
 		char *str = tmp->data;
+		GValue tmp_value = { 0 };
 		
 		g_value_init (&tmp_value, G_TYPE_STRING);
-		g_value_set_string (&tmp_value, str);
+		g_value_set_static_string (&tmp_value, str);
 		g_value_array_append (array, &tmp_value);
 	}
 
 	g_value_set_boxed (value, array);
 	g_value_array_free (array);
 }
+
+static GValueArray *
+value_array_from_strings (const gchar **strings)
+{
+	GValueArray *array;
+	gint i;
+
+	array = g_value_array_new (0);
+
+	for (i = 0; strings[i] != NULL; i++) {
+		GValue value = {0, };
+
+		g_value_init (&value, G_TYPE_STRING);
+		g_value_set_static_string (&value, strings[i]);
+		g_value_array_append (array, &value);
+	}
+
+	return array;
+}
+G_GNUC_END_IGNORE_DEPRECATIONS
 
 static void
 gnome_about_set_property (GObject *object, guint prop_id, const GValue *value, GParamSpec *pspec)
@@ -784,33 +789,9 @@ gnome_about_construct (GnomeAbout *about,
 {
 	GValueArray *authors_array;
 	GValueArray *documenters_array;
-	gint i;
 
-	authors_array = g_value_array_new (0);
-	
-	for (i = 0; authors[i] != NULL; i++) {
-		GValue value = {0, };
-		
-		g_value_init (&value, G_TYPE_STRING);
-			g_value_set_static_string (&value, authors[i]);
-			authors_array = g_value_array_append (authors_array, &value);
-	}
-
-	if (documenters != NULL) {
-		documenters_array = g_value_array_new (0);
-
-		for (i = 0; documenters[i] != NULL; i++) {
-			GValue value = {0, };
-			
-			g_value_init (&value, G_TYPE_STRING);
-			g_value_set_static_string (&value, documenters[i]);
-			documenters_array = g_value_array_append (documenters_array, &value);
-		}
-
-	}
-	else {
-		documenters_array = NULL;
-	}
+	authors_array = value_array_from_strings (authors);
+	documenters_array = documenters != NULL ? value_array_from_strings (documenters) : NULL;
 
 	g_object_set (G_OBJECT (about),
 		      "name", name,
@@ -823,11 +804,11 @@ gnome_about_construct (GnomeAbout *about,
 		      "logo", logo_pixbuf,
 		      NULL);
 
-	if (authors_array != NULL) {
-		g_value_array_free (authors_array);
-	}
+	G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+	g_value_array_free (authors_array);
 	if (documenters_array != NULL) {
 		g_value_array_free (documenters_array);
 	}
+	G_GNUC_END_IGNORE_DEPRECATIONS
 }
 

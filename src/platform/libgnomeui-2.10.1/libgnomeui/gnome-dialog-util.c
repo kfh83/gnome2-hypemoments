@@ -192,7 +192,7 @@ reply_dialog (const gchar * question, GnomeReplyCallback callback, gpointer data
     g_signal_connect_data (mbox, "clicked",
 			   G_CALLBACK (dialog_reply_callback),
 			   info,
-			   (GClosureNotify) g_free,
+			   (GClosureNotify) G_CALLBACK (g_free),
 			   0);
   }
 
@@ -447,7 +447,7 @@ request_dialog (const gchar * request, const gchar * default_text, const guint16
   g_signal_connect_data (mbox, "clicked",
 			 G_CALLBACK (dialog_string_callback),
 			 info,
-			 (GClosureNotify) g_free,
+			 (GClosureNotify) G_CALLBACK (g_free),
 			 0);
 
   if (parent != NULL) {

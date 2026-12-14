@@ -181,7 +181,7 @@ gnome_icon_selection_finalize (GObject *object)
 
 	/*clear our data if we have some*/
 	if (gis->_priv->file_list != NULL) {
-		g_list_foreach (gis->_priv->file_list, (GFunc)g_free, NULL);
+		g_list_foreach (gis->_priv->file_list, (GFunc) G_CALLBACK (g_free), NULL);
 		g_list_free (gis->_priv->file_list);
 		gis->_priv->file_list = NULL;
 	}
@@ -219,7 +219,6 @@ static void
 append_an_icon(GnomeIconSelection * gis, const gchar * path)
 {
 	GdkPixbuf *pixbuf;
-	int pos;
 	int w, h;
 	char *base;
 	
@@ -258,8 +257,8 @@ append_an_icon(GnomeIconSelection * gis, const gchar * path)
 	}
 	
 	base = g_path_get_basename(path);
-	pos = gnome_icon_list_append_pixbuf(GNOME_ICON_LIST(gis->_priv->gil),
-					    pixbuf, path, base);
+	gnome_icon_list_append_pixbuf(GNOME_ICON_LIST(gis->_priv->gil),
+				      pixbuf, path, base);
 	g_free(base);
 	g_object_unref (G_OBJECT (pixbuf)); /* I'm so glad that gdk-pixbuf has eliminated the former lameness of imlib! :) */
 }
@@ -499,7 +498,7 @@ gnome_icon_selection_clear (GnomeIconSelection * gis,
 	/*clear our data if we have some and not_shown is set*/
 	if(not_shown &&
 	   gis->_priv->file_list != NULL) {
-		g_list_foreach(gis->_priv->file_list,(GFunc)g_free,NULL);
+		g_list_foreach(gis->_priv->file_list,(GFunc) G_CALLBACK (g_free),NULL);
 		g_list_free(gis->_priv->file_list);
 		gis->_priv->file_list = NULL;
 	}

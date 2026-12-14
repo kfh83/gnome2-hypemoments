@@ -94,8 +94,6 @@ static void libgnomeui_segv_setup	(GnomeProgram *program,
 /* Prototype for a private gnome_stock function */
 void _gnome_stock_icons_init (void);
 
-#ifdef HAVE_ESD
-
 /* Whether to make noises when the user clicks a button, etc.  We cache it
  * in a boolean rather than querying GConf every time.
  */
@@ -103,8 +101,6 @@ static gboolean use_event_sounds;
 
 /* GConf client for monitoring the event sounds option */
 static GConfClient *gconf_client = NULL;
-
-#endif /* HAVE_ESD */
 
 
 enum { ARG_DISABLE_CRASH_DIALOG=1, ARG_DISPLAY };
@@ -214,11 +210,17 @@ libgnomeui_set_property (GObject *object, guint param_id,
         priv = g_object_get_qdata(G_OBJECT(program), quark_gnome_program_private_libgnomeui);
 
 	if (param_id == cdata->default_icon_id)
-		priv->default_icon = g_strdup (g_value_get_string (value));
+	{
+		g_free (priv->default_icon);
+		priv->default_icon = g_value_dup_string (value);
+	}
 	else if (param_id == cdata->crash_dialog_id)
 		priv->show_crash_dialog = g_value_get_boolean (value);
 	else if (param_id == cdata->display_id)
-		priv->display = g_strdup (g_value_get_string (value));
+	{
+		g_free (priv->display);
+		priv->display = g_value_dup_string (value);
+	}
 	else
                 G_OBJECT_WARN_INVALID_PROPERTY_ID(object, param_id, pspec);
 }
@@ -293,12 +295,11 @@ libgnomeui_pre_args_parse(GnomeProgram *app, GnomeModuleInfo *mod_info)
                 libgnomeui_segv_setup (app, FALSE);
 }
 
-#ifdef HAVE_ESD
 static gboolean
 relay_gnome_signal (GSignalInvocationHint *hint,
-              	     guint n_param_values,
+                    guint n_param_values,
                     const GValue *param_values,
-                    gchar *signame)
+                    gpointer data)
 {
         char *pieces[3] = {"gnome-2", NULL, NULL};
         static GQuark disable_sound_quark = 0;
@@ -345,9 +346,6 @@ relay_gnome_signal (GSignalInvocationHint *hint,
                 }
         }
 
-        if (gnome_sound_connection_get () < 0)
-                return TRUE;
-
         gnome_triggers_vdo ("", NULL, (const char **) pieces);
 
         return TRUE;
@@ -366,7 +364,7 @@ initialize_gnome_signal_relay (void)
 
         signum = g_signal_lookup ("show", GTK_TYPE_MESSAGE_DIALOG);
         g_signal_add_emission_hook (signum, 0,
-                                    (GSignalEmissionHook) relay_gnome_signal,
+                                    relay_gnome_signal,
                                     NULL, NULL);
 
 }
@@ -375,7 +373,7 @@ static gboolean
 relay_gtk_signal(GSignalInvocationHint *hint,
 		 guint n_param_values,
 		 const GValue *param_values,
-		 gchar *signame)
+		 gpointer signame)
 {
   char *pieces[3] = {"gtk-events-2", NULL, NULL};
   static GQuark disable_sound_quark = 0;
@@ -399,9 +397,6 @@ relay_gtk_signal(GSignalInvocationHint *hint,
     if(GTK_IS_MENU_ITEM(object) && GTK_MENU_ITEM(object)->submenu)
       return TRUE;
   }
-
-  if (gnome_sound_connection_get() < 0)
-    return TRUE;
 
   gnome_triggers_vdo("", NULL, (const char **)pieces);
 
@@ -470,7 +465,7 @@ initialize_gtk_signal_relay (void)
 			if (signums [i] > 0) {
 				g_signal_add_emission_hook (
                                         signums [i], 0,
-                                        (GSignalEmissionHook) relay_gtk_signal,
+                                        relay_gtk_signal,
                                         signame, NULL);
                                 used_signame = TRUE;
                         }
@@ -488,8 +483,7 @@ event_sounds_changed_cb (GConfClient* client, guint cnxn_id, GConfEntry *entry, 
 {
         gboolean new_use_event_sounds;
 
-        new_use_event_sounds = (gnome_gconf_get_bool ("/desktop/gnome/sound/enable_esd") &&
-                                gnome_gconf_get_bool ("/desktop/gnome/sound/event_sounds"));
+        new_use_event_sounds = gnome_gconf_get_bool ("/desktop/gnome/sound/event_sounds");
 
         if (new_use_event_sounds && !use_event_sounds) {
                 initialize_gtk_signal_relay ();
@@ -498,12 +492,10 @@ event_sounds_changed_cb (GConfClient* client, guint cnxn_id, GConfEntry *entry, 
 
         use_event_sounds = new_use_event_sounds;
 }
-#endif
 
 static void
 setup_event_listener (void)
 {
-#ifdef HAVE_ESD
         gconf_client = gconf_client_get_default ();
         if (!gconf_client)
                 return;
@@ -514,18 +506,13 @@ setup_event_listener (void)
         gconf_client_notify_add (gconf_client, "/desktop/gnome/sound/event_sounds",
                                  event_sounds_changed_cb,
                                  NULL, NULL, NULL);
-        gconf_client_notify_add (gconf_client, "/desktop/gnome/sound/enable_esd",
-                                 event_sounds_changed_cb,
-                                 NULL, NULL, NULL);
 	
-        use_event_sounds = (gnome_gconf_get_bool ("/desktop/gnome/sound/enable_esd") &&
-                            gnome_gconf_get_bool ("/desktop/gnome/sound/event_sounds"));
+        use_event_sounds = gnome_gconf_get_bool ("/desktop/gnome/sound/event_sounds");
 
         if (use_event_sounds) {
                 initialize_gtk_signal_relay ();
                 initialize_gnome_signal_relay ();
 	 }
-#endif
 }
 
 static void
@@ -665,7 +652,6 @@ static void libgnomeui_segv_handle(int signum);
 static void
 libgnomeui_segv_setup (GnomeProgram *program, gboolean post_arg_parse)
 {
-        static struct sigaction *setptr;
         struct sigaction sa;
         gboolean do_crash_dialog = TRUE;
         GValue value = { 0, };
@@ -678,15 +664,13 @@ libgnomeui_segv_setup (GnomeProgram *program, gboolean post_arg_parse)
 
         if(do_crash_dialog) {
                 memset(&sa, 0, sizeof(sa));
-                setptr = &sa;
+                sa.sa_handler = libgnomeui_segv_handle;
 
-                sa.sa_handler = (gpointer)libgnomeui_segv_handle;
-
-                sigaction(SIGSEGV, setptr, NULL);
-                sigaction(SIGABRT, setptr, NULL);
-                sigaction(SIGTRAP, setptr, NULL);
-                sigaction(SIGFPE, setptr, NULL);
-                sigaction(SIGBUS, setptr, NULL);
+                sigaction(SIGSEGV, &sa, NULL);
+                sigaction(SIGABRT, &sa, NULL);
+                sigaction(SIGTRAP, &sa, NULL);
+                sigaction(SIGFPE, &sa, NULL);
+                sigaction(SIGBUS, &sa, NULL);
         }
 
 }
@@ -697,7 +681,7 @@ static void libgnomeui_segv_handle(int signum)
         struct sigaction sa;
 	pid_t pid;
 	
-	sa.sa_handler = NULL;
+	memset (&sa, 0, sizeof (sa));
 	in_segv++;
 
         if (in_segv > 2) {
@@ -735,10 +719,7 @@ static void libgnomeui_segv_handle(int signum)
                 /* Wait for user to see the dialog, then exit. */
                 /* Why wait at all? Because we want to allow people to attach to the
 		   process */
-		int estatus;
-		pid_t eret;
-
-		eret = waitpid(pid, &estatus, 0);
+		waitpid(pid, NULL, 0);
 
                 /* Don't use app attributes here - a lot of things are probably hosed */
 		if(g_getenv("GNOME_DUMP_CORE")) {

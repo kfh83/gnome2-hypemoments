@@ -187,7 +187,7 @@ struct _GnomeClientClass
 };
 
 #define GNOME_CLIENT_MODULE gnome_client_module_info_get()
-const GnomeModuleInfo *gnome_client_module_info_get (void) G_GNUC_CONST;
+const GnomeModuleInfo *gnome_client_module_info_get (void);
 
 #define GNOME_CLIENT_PARAM_SM_CONNECT "sm-connect"
 

@@ -39,7 +39,7 @@
 */
 
 #define gnome_gconf_ui_module_info_get _gnome_gconf_ui_module_info_get
-const GnomeModuleInfo * _gnome_gconf_ui_module_info_get	(void) G_GNUC_CONST;
+const GnomeModuleInfo * _gnome_gconf_ui_module_info_get	(void);
 
 #define gnomeui_gconf_lazy_init _gnomeui_gconf_lazy_init
 void			_gnomeui_gconf_lazy_init	(void);

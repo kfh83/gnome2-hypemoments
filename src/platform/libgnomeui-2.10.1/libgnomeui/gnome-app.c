@@ -262,11 +262,12 @@ dock_item_changed_notify (GConfClient* client,
 	item = BONOBO_DOCK_ITEM (user_data);
 	notify_id = GPOINTER_TO_INT (g_object_get_data (G_OBJECT (item), "gnome-app-gconf-notify-id"));
 
+	/* A setting without a value is off. */
 	if (notify_id == cnxn_id &&
-	    entry->value->type == GCONF_VALUE_BOOL) {
+	    (entry->value == NULL || entry->value->type == GCONF_VALUE_BOOL)) {
 		gboolean detachable;
 
-		detachable = gconf_value_get_bool (entry->value);
+		detachable = entry->value != NULL && gconf_value_get_bool (entry->value);
 		
 		/* Update */
 		bonobo_dock_item_set_locked (item, !detachable);

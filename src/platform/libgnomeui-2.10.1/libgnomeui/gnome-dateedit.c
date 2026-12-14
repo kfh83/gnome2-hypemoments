@@ -429,7 +429,7 @@ fill_time_popup (GtkWidget *widget, GnomeDateEdit *gde)
 			g_signal_connect_data (mins, "activate",
 					       G_CALLBACK (set_time),
 					       hit,
-					       (GClosureNotify) free_resources,
+					       (GClosureNotify) G_CALLBACK (free_resources),
 					       0);
 			gtk_widget_show (mins);
 		}

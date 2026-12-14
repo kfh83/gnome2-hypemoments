@@ -122,7 +122,7 @@ gnome_gdk_pixbuf_new_from_uri (const char *uri)
 	    break;
 	}
 	if (!gdk_pixbuf_loader_write (loader,
-				      buffer,
+				      (const guchar *) buffer,
 				      bytes_read,
 				      NULL)) {
 	    result = GNOME_VFS_ERROR_WRONG_FORMAT;
@@ -183,6 +183,8 @@ file_opened_callback (GnomeVFSAsyncHandle *vfs_handle,
     g_assert (handle->vfs_handle == vfs_handle);
 
     if (result != GNOME_VFS_OK) {
+	/* Nothing is left to close. */
+	handle->vfs_handle = NULL;
 	load_done (handle, result, NULL);
 	return;
     }
@@ -215,7 +217,8 @@ file_read_callback (GnomeVFSAsyncHandle *vfs_handle,
 				      buffer,
 				      bytes_read,
 				      NULL)) {
-	    result = GNOME_VFS_ERROR_WRONG_FORMAT;
+	    load_done (handle, GNOME_VFS_ERROR_WRONG_FORMAT, NULL);
+	    return;
 	}
 	gnome_vfs_async_read (handle->vfs_handle,
 			      handle->buffer,
@@ -230,6 +233,8 @@ file_read_callback (GnomeVFSAsyncHandle *vfs_handle,
 	if (bytes_read == 0) {
 	    GdkPixbuf *pixbuf;
 
+	    /* Some image formats are only complete once the loader is closed. */
+	    gdk_pixbuf_loader_close (handle->loader, NULL);
 	    pixbuf = gdk_pixbuf_loader_get_pixbuf (handle->loader);
 	    load_done (handle, result, pixbuf);
 	}
@@ -238,6 +243,8 @@ file_read_callback (GnomeVFSAsyncHandle *vfs_handle,
 	{
 	    GdkPixbuf *pixbuf;
 
+	    /* Some image formats are only complete once the loader is closed. */
+	    gdk_pixbuf_loader_close (handle->loader, NULL);
 	    pixbuf = gdk_pixbuf_loader_get_pixbuf (handle->loader);
 	    load_done (handle, pixbuf ? GNOME_VFS_OK : result, pixbuf);
 	}
@@ -273,12 +280,8 @@ load_done (GnomeGdkPixbufAsyncHandle *handle,
 	   GnomeVFSResult result,
 	   GdkPixbuf *pixbuf)
 {
-    if (handle->vfs_handle != NULL) {
-	if (result != GNOME_VFS_OK)
-	    gnome_vfs_async_cancel (handle->vfs_handle);
-	else
-	    gnome_vfs_async_close (handle->vfs_handle, file_closed_callback, NULL);
-    }
+    if (handle->vfs_handle != NULL)
+	gnome_vfs_async_close (handle->vfs_handle, file_closed_callback, NULL);
     (* handle->load_callback) (handle, result, pixbuf, handle->callback_data);
     free_pixbuf_load_handle (handle);
 }

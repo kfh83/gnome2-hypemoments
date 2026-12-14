@@ -55,6 +55,7 @@ libgnome_dep = declare_dependency(
 	link_with: libgnome,
 	dependencies: [glib_dep, orbit_dep, gconf_dep, bonobo_dep, vfs_dep, popt_dep],
 	version: meson.project_version(),
+	variables: {'test_files': meson.project_source_root() / 'tests'},
 )
 meson.override_dependency('libgnome-2.0', libgnome_dep)
 

@@ -70,10 +70,6 @@ struct GnomePasswordDialogDetails
 	gboolean anon_support_on;
 };
 
-/* Caption table rows indices */
-static const guint CAPTION_TABLE_USERNAME_ROW = 0;
-static const guint CAPTION_TABLE_PASSWORD_ROW = 1;
-
 /* Layout constants */
 static const guint DIALOG_BORDER_WIDTH = 6;
 static const guint CAPTION_TABLE_BORDER_WIDTH = 4;
@@ -103,10 +99,10 @@ gnome_password_dialog_get_type (void)
 		static const GTypeInfo info = {
 			sizeof (GnomePasswordDialogClass),
                         NULL, NULL,
-			(GClassInitFunc) gnome_password_dialog_class_init,
+			(GClassInitFunc) G_CALLBACK (gnome_password_dialog_class_init),
                         NULL, NULL,
 			sizeof (GnomePasswordDialog), 0,
-			(GInstanceInitFunc) gnome_password_dialog_init,
+			(GInstanceInitFunc) G_CALLBACK (gnome_password_dialog_init),
 			NULL
 		};
 

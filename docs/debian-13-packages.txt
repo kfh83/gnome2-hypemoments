@@ -96,6 +96,10 @@ libcanberra-pulse
 avahi-daemon
 udisks2
 
+# Accessibility modules that programs load
+libatk-adaptor
+libgail-common
+
 # Password service
 gnome-keyring
 

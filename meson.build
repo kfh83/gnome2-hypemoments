@@ -18,6 +18,7 @@ foreach component : [
 	'libgnome',
 	'libbonoboui',
 	'gnome-keyring',
+	'libgnomeui',
 ]
 	subproject(component)
 endforeach

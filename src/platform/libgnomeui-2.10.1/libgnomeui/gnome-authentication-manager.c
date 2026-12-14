@@ -545,7 +545,6 @@ vfs_async_fill_authentication_callback (gconstpointer in, size_t in_size,
 {
 	GnomeVFSModuleCallbackFillAuthenticationIn *in_real;
 	GnomeVFSModuleCallbackFillAuthenticationOut *out_real;
-	gpointer request;
 	FillCallbackInfo *info;
 	
 	g_return_if_fail (sizeof (GnomeVFSModuleCallbackFillAuthenticationIn) == in_size
@@ -566,15 +565,15 @@ vfs_async_fill_authentication_callback (gconstpointer in, size_t in_size,
 	info->response = response;
 	info->response_data = response_data;
 	
-	request = gnome_keyring_find_network_password (in_real->username,
-						       in_real->domain,
-						       in_real->server,
-						       in_real->object,
-						       in_real->protocol,
-						       in_real->authtype,
-						       in_real->port,
-						       fill_auth_callback,
-						       info, g_free);
+	gnome_keyring_find_network_password (in_real->username,
+					     in_real->domain,
+					     in_real->server,
+					     in_real->object,
+					     in_real->protocol,
+					     in_real->authtype,
+					     in_real->port,
+					     fill_auth_callback,
+					     info, g_free);
 
 	DEBUG_MSG (("-%s\n", G_GNUC_FUNCTION));
 }
@@ -658,7 +657,6 @@ vfs_async_save_authentication_callback (gconstpointer in, size_t in_size,
 {
 	GnomeVFSModuleCallbackSaveAuthenticationIn *in_real;
 	GnomeVFSModuleCallbackSaveAuthenticationOut *out_real;
-	gpointer request;
 	SaveCallbackInfo *info;
 	
 	g_return_if_fail (sizeof (GnomeVFSModuleCallbackSaveAuthenticationIn) == in_size
@@ -679,17 +677,17 @@ vfs_async_save_authentication_callback (gconstpointer in, size_t in_size,
 	info->response = response;
 	info->response_data = response_data;
 	
-	request = gnome_keyring_set_network_password (in_real->keyring,
-						      in_real->username,
-						      in_real->domain,
-						      in_real->server,
-						      in_real->object,
-						      in_real->protocol,
-						      in_real->authtype,
-						      in_real->port,
-						      in_real->password,
-						      save_auth_callback,
-						      info, g_free);
+	gnome_keyring_set_network_password (in_real->keyring,
+					    in_real->username,
+					    in_real->domain,
+					    in_real->server,
+					    in_real->object,
+					    in_real->protocol,
+					    in_real->authtype,
+					    in_real->port,
+					    in_real->password,
+					    save_auth_callback,
+					    info, g_free);
 
 	DEBUG_MSG (("-%s\n", G_GNUC_FUNCTION));
 }
@@ -700,8 +698,6 @@ vfs_save_authentication_callback (gconstpointer in, size_t in_size,
 				  gpointer user_data)
 {
 	GnomeVFSModuleCallbackSaveAuthenticationIn *in_real;
-	GnomeVFSModuleCallbackSaveAuthenticationOut *out_real;
-	GnomeKeyringResult result;
 	guint32 item;
 	
 	g_return_if_fail (sizeof (GnomeVFSModuleCallbackSaveAuthenticationIn) == in_size
@@ -711,20 +707,19 @@ vfs_save_authentication_callback (gconstpointer in, size_t in_size,
 	g_return_if_fail (out != NULL);
 
 	in_real = (GnomeVFSModuleCallbackSaveAuthenticationIn *)in;
-	out_real = (GnomeVFSModuleCallbackSaveAuthenticationOut *)out;
 
 	DEBUG_MSG (("+%s uri:'%s' \n", G_GNUC_FUNCTION, in_real->uri));
 
-	result = gnome_keyring_set_network_password_sync (in_real->keyring,
-							  in_real->username,
-							  in_real->domain,
-							  in_real->server,
-							  in_real->object,
-							  in_real->protocol,
-							  in_real->authtype,
-							  in_real->port,
-							  in_real->password,
-							  &item);
+	gnome_keyring_set_network_password_sync (in_real->keyring,
+						 in_real->username,
+						 in_real->domain,
+						 in_real->server,
+						 in_real->object,
+						 in_real->protocol,
+						 in_real->authtype,
+						 in_real->port,
+						 in_real->password,
+						 &item);
 
 	DEBUG_MSG (("-%s\n", G_GNUC_FUNCTION));
 }
@@ -886,10 +881,6 @@ vfs_question_callback (gconstpointer in, size_t in_size,
 void
 gnome_authentication_manager_init (void)
 {
-	if (!g_thread_supported ()) {
-		g_thread_init (NULL);
-	}
-
 	gnome_vfs_async_module_callback_set_default (GNOME_VFS_MODULE_CALLBACK_AUTHENTICATION,
 						     vfs_async_authentication_callback, 
 						     GINT_TO_POINTER (0),

@@ -32,8 +32,6 @@
 #include <sys/types.h>
 #include <sys/wait.h>
 
-#include <errno.h>
-
 #include <stdlib.h>
 #include <unistd.h>
 #include <libgnome/libgnome.h>
@@ -51,6 +49,35 @@ enum {
   RESPONSE_DEBUG,
   RESPONSE_RESTART
 };
+
+/* Run a program on the process that crashed, and wait for it */
+static void
+run_on_program (const char *path, const char *appname,
+                const char *app_version, gboolean sm_disable)
+{
+  char *args[6];
+  int i = 0;
+  GError *error = NULL;
+
+  args[i++] = g_strdup (path);
+  args[i++] = g_strconcat ("--appname=", appname, NULL);
+  args[i++] = g_strdup_printf ("--pid=%d", (int) getppid ());
+  if (app_version != NULL)
+    args[i++] = g_strconcat ("--package-ver=", app_version, NULL);
+  if (sm_disable)
+    args[i++] = g_strdup ("--sm-disable");
+  args[i] = NULL;
+
+  if (!g_spawn_sync (NULL, args, NULL, G_SPAWN_CHILD_INHERITS_STDIN,
+                     NULL, NULL, NULL, NULL, NULL, &error))
+    {
+      g_warning ("Couldn't run %s: %s", path, error->message);
+      g_error_free (error);
+    }
+
+  while (i > 0)
+    g_free (args[--i]);
+}
 
 int main(int argc, char *argv[])
 {
@@ -109,8 +136,8 @@ int main(int argc, char *argv[])
       else
         {
           char *title;
-          title =  g_strdup_printf(_("The Application \"%s\" has quit unexpectedly."), 
-                                   progstr);
+          title =  g_markup_printf_escaped(_("The Application \"%s\" has quit unexpectedly."), 
+                                   progstr ? progstr : args[0]);
           if (g_getenv ("GNOME_HACKER") != NULL)
            {
               char *procstr;
@@ -135,15 +162,17 @@ int main(int argc, char *argv[])
       gsize bytes_read;
       gsize bytes_written;
       gchar* localestr=g_locale_from_utf8(_("Usage: gnome_segv2 appname signum\n"),-1,&bytes_read,&bytes_written,NULL);
-      fprintf(stderr, localestr);
+      if (localestr)
+        fputs(localestr, stderr);
       g_free(localestr);
       return 1;
     }
   appname = g_strdup(args[0]);
-  mainwin = gtk_message_dialog_new_with_markup (NULL, GTK_DIALOG_MODAL,
-                                                GTK_MESSAGE_ERROR,
-                                                GTK_BUTTONS_NONE,
-                                                msg);
+  mainwin = gtk_message_dialog_new (NULL, GTK_DIALOG_MODAL,
+                                    GTK_MESSAGE_ERROR,
+                                    GTK_BUTTONS_NONE,
+                                    NULL);
+  gtk_message_dialog_set_markup (GTK_MESSAGE_DIALOG (mainwin), msg);
   gtk_dialog_set_default_response (GTK_DIALOG (mainwin), GTK_RESPONSE_CLOSE);
   g_free(msg);
 
@@ -182,51 +211,20 @@ int main(int argc, char *argv[])
 
   if (res == RESPONSE_RESTART && (app_path != NULL))
     {
-      g_spawn_command_line_async (app_path, NULL);
+      char *restart_args[] = { app_path, NULL };
+
+      g_spawn_async (NULL, restart_args, NULL, 0, NULL, NULL, NULL, NULL);
     }
 
 
   if (res == RESPONSE_BUG_BUDDY && (bug_buddy_path != NULL))
     {
-      gchar *exec_str;
-      int retval;
-
-      g_assert(bug_buddy_path);
-      exec_str = g_strdup_printf("%s --appname=\"%s\" --pid=%d "
-                                 "--package-ver=\"%s\" %s", 
-                                 bug_buddy_path, appname, getppid(), 
-                                 app_version, bb_sm_disable 
-                                 ? "--sm-disable" : "");
-#ifdef HAVE_SETENV
-      setenv ("BUG_BUDDY_GNOME_VERSION", "2.0 (" VERSION ")", 1);
-#else
-      putenv ("BUG_BUDDY_GNOME_VERSION=2.0 (" VERSION ")");
-#endif
-      retval = system(exec_str);
-      g_free(exec_str);
-      if (retval == -1 || retval == 127)
-        {
-          g_warning("Couldn't run bug-buddy: %s", g_strerror(errno));
-        }
+      g_setenv ("BUG_BUDDY_GNOME_VERSION", "2.0 (" VERSION ")", TRUE);
+      run_on_program (bug_buddy_path, appname, app_version, bb_sm_disable);
     }
   else if (res == RESPONSE_DEBUG || (res == RESPONSE_BUG_BUDDY && (bug_buddy_path == NULL)))
     {
-      gchar *exec_str;
-      int retval;
-
-      g_assert (debugger_path);
-      exec_str = g_strdup_printf("%s --appname=\"%s\" --pid=%d "
-                                 "--package-ver=\"%s\" %s", 
-                                 debugger_path, appname, getppid(), 
-                                 app_version, bb_sm_disable 
-                                 ? "--sm-disable" : "");
-
-      retval = system(exec_str);
-      g_free(exec_str);
-      if (retval == -1 || retval == 127)
-        {
-          g_warning("Couldn't run debugger: %s", g_strerror(errno));
-        }
+      run_on_program (debugger_path, appname, app_version, bb_sm_disable);
     }
 
   return 0;

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+	<gresource prefix="/org/gnome/libgnomeui">
+		<file>stock_attach.png</file>
+		<file>stock_authentication.png</file>
+		<file>stock_book_blue.png</file>
+		<file>stock_book_green.png</file>
+		<file>stock_book_open.png</file>
+		<file>stock_book_red.png</file>
+		<file>stock_book_yellow.png</file>
+		<file>stock_line_in.png</file>
+		<file>stock_mail.png</file>
+		<file>stock_mail_compose.png</file>
+		<file>stock_mail_forward.png</file>
+		<file>stock_mail_receive.png</file>
+		<file>stock_mail_reply.png</file>
+		<file>stock_mail_send.png</file>
+		<file>stock_menu_about.png</file>
+		<file>stock_menu_blank.png</file>
+		<file>stock_mic.png</file>
+		<file>stock_midi.png</file>
+		<file>stock_multiple_file.png</file>
+		<file>stock_not.png</file>
+		<file>stock_scores.png</file>
+		<file>stock_table_borders.png</file>
+		<file>stock_table_fill.png</file>
+		<file>stock_text_bulleted_list.png</file>
+		<file>stock_text_indent.png</file>
+		<file>stock_text_numbered_list.png</file>
+		<file>stock_text_unindent.png</file>
+		<file>stock_timer.png</file>
+		<file>stock_timer_stopped.png</file>
+		<file>stock_trash.png</file>
+		<file>stock_trash_full.png</file>
+		<file>stock_volume.png</file>
+	</gresource>
+</gresources>

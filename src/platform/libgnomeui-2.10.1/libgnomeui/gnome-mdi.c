@@ -35,6 +35,7 @@
 #include <libgnome/gnome-config.h>
 #include <libgnome/gnome-util.h>
 #include "gnome-marshal.h"
+#include "libgnomeuiP.h"
 #include "gnome-app.h"
 #include "gnome-app-helper.h"
 #include <bonobo/bonobo-dock-layout.h>
@@ -116,6 +117,17 @@ static gint mdi_signals[LAST_SIGNAL];
 GNOME_CLASS_BOILERPLATE (GnomeMDI, gnome_mdi,
 						 GtkObject, GTK_TYPE_OBJECT)
 
+/* Everything is allowed unless a handler says no. */
+static gint allow_child (GnomeMDI *mdi, GnomeMDIChild *child)
+{
+	return TRUE;
+}
+
+static gint allow_view (GnomeMDI *mdi, GtkWidget *view)
+{
+	return TRUE;
+}
+
 static void gnome_mdi_class_init (GnomeMDIClass *class)
 {
 	GtkObjectClass *object_class;
@@ -132,7 +144,7 @@ static void gnome_mdi_class_init (GnomeMDIClass *class)
 					  G_TYPE_FROM_CLASS (gobject_class),
 					  G_SIGNAL_RUN_LAST,
 					  G_STRUCT_OFFSET (GnomeMDIClass, add_child),
-					  NULL, NULL,
+					  _gnome_signal_accumulator_allowed, NULL,
 					  _gnome_marshal_BOOLEAN__OBJECT,
 					  G_TYPE_BOOLEAN, 1,
 					  GNOME_TYPE_MDI_CHILD);
@@ -141,7 +153,7 @@ static void gnome_mdi_class_init (GnomeMDIClass *class)
 					  G_TYPE_FROM_CLASS (gobject_class),
 					  G_SIGNAL_RUN_LAST,
 					  G_STRUCT_OFFSET (GnomeMDIClass, remove_child),
-					  NULL, NULL,
+					  _gnome_signal_accumulator_allowed, NULL,
 					  _gnome_marshal_BOOLEAN__OBJECT,
 					  G_TYPE_BOOLEAN, 1,
 					  GNOME_TYPE_MDI_CHILD);
@@ -150,7 +162,7 @@ static void gnome_mdi_class_init (GnomeMDIClass *class)
 					  G_TYPE_FROM_CLASS (gobject_class),
 					  G_SIGNAL_RUN_LAST,
 					  G_STRUCT_OFFSET (GnomeMDIClass, add_view),
-					  NULL, NULL,
+					  _gnome_signal_accumulator_allowed, NULL,
 					  _gnome_marshal_BOOLEAN__OBJECT,
 					  G_TYPE_BOOLEAN, 1,
 					  GTK_TYPE_WIDGET);
@@ -159,7 +171,7 @@ static void gnome_mdi_class_init (GnomeMDIClass *class)
 					  G_TYPE_FROM_CLASS (gobject_class),
 					  G_SIGNAL_RUN_LAST,
 					  G_STRUCT_OFFSET (GnomeMDIClass, remove_view),
-					  NULL, NULL,
+					  _gnome_signal_accumulator_allowed, NULL,
 					  _gnome_marshal_BOOLEAN__OBJECT,
 					  G_TYPE_BOOLEAN, 1,
 					  GTK_TYPE_WIDGET);
@@ -191,10 +203,10 @@ static void gnome_mdi_class_init (GnomeMDIClass *class)
 					  G_TYPE_NONE, 1,
 					  GNOME_TYPE_APP);
 
-	class->add_child = NULL;
-	class->remove_child = NULL;
-	class->add_view = NULL;
-	class->remove_view = NULL;
+	class->add_child = allow_child;
+	class->remove_child = allow_child;
+	class->add_view = allow_view;
+	class->remove_view = allow_view;
 	class->child_changed = NULL;
 	class->view_changed = NULL;
 	class->app_created = NULL;
@@ -239,6 +251,14 @@ static void gnome_mdi_destroy (GtkObject *object)
 	mdi = GNOME_MDI(object);
 
 	gnome_mdi_remove_all(mdi, TRUE);
+
+	/* The handlers of the windows use the MDI, so no window can outlive it. */
+	while(mdi->windows) {
+		GtkWidget *window = mdi->windows->data;
+
+		mdi->windows = g_list_delete_link(mdi->windows, mdi->windows);
+		gtk_widget_destroy(window);
+	}
 
 	gtk_object_sink(GTK_OBJECT(object));
 
@@ -1556,7 +1576,7 @@ void gnome_mdi_open_toplevel (GnomeMDI *mdi)
  **/
 void gnome_mdi_update_child (GnomeMDI *mdi, GnomeMDIChild *child)
 {
-	GtkWidget *view, *title;
+	GtkWidget *view;
 	GList *view_node;
 
 	g_return_if_fail(mdi != NULL);
@@ -1587,7 +1607,7 @@ void gnome_mdi_update_child (GnomeMDI *mdi, GnomeMDIChild *child)
 			tab_label = gtk_notebook_get_tab_label
 				(GTK_NOTEBOOK (view->parent), view);
 			if(tab_label != NULL)
-				title = child_set_label(child, tab_label);
+				child_set_label(child, tab_label);
 		}
 
 		view_node = g_list_next(view_node);

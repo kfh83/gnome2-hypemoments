@@ -107,18 +107,18 @@ gnome_entry_get_type (void)
 			sizeof (GnomeEntryClass),
 			(GBaseInitFunc) NULL,
 			(GBaseFinalizeFunc) NULL,
-			(GClassInitFunc) gnome_entry_class_init,
+			(GClassInitFunc) G_CALLBACK (gnome_entry_class_init),
 			(GClassFinalizeFunc) NULL,
 			NULL,			/* class_data */
 			sizeof (GnomeEntry),
 			0,			/* n_preallocs */
-			(GInstanceInitFunc) gnome_entry_init,
+			(GInstanceInitFunc) G_CALLBACK (gnome_entry_init),
 			NULL			/* value_table */
 		};
 
 		static const GInterfaceInfo editable_info =
 		{
-			(GInterfaceInitFunc) gnome_entry_editable_init,	 /* interface_init */
+			(GInterfaceInitFunc) G_CALLBACK (gnome_entry_editable_init),	 /* interface_init */
 			NULL,			                         /* interface_finalize */
 			NULL			                         /* interface_data */
 		};

@@ -39,7 +39,7 @@ list_from_char_array (const char **s)
 static void
 free_list (GList *list)
 {
-	g_list_foreach (list, (GFunc) g_object_unref, NULL);
+	g_list_foreach (list, (GFunc) G_CALLBACK (g_object_unref), NULL);
 	g_list_free (list);
 }
 

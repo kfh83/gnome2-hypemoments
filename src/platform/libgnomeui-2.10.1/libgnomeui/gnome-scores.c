@@ -325,7 +325,7 @@ gnome_scores_set_current_player (GnomeScores *gs, gint i)
 {
 	g_return_if_fail(gs != NULL);
 	g_return_if_fail(GNOME_IS_SCORES(gs));
-	g_return_if_fail(i < gs->_priv->n_scores);
+	g_return_if_fail(i >= 0 && (guint) i < gs->_priv->n_scores);
 
 	gtk_widget_set_name(GTK_WIDGET(gs->_priv->label_names[i]), "CurrentPlayer");
 	gtk_widget_set_name(GTK_WIDGET(gs->_priv->label_scores[i]), "CurrentPlayer");

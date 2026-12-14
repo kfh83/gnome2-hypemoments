@@ -42,6 +42,8 @@ gconf_dep = dependency('gconf-2.0', version: '>= 1.1.1')
 bonobo_dep = dependency('libbonobo-2.0', version: '>= 2.0.0')
 vfs_dep = dependency('gnome-vfs-2.0', version: '>= 2.5.3')
 popt_dep = dependency('popt')
+# Only the place of its modules is used.
+gtk_dep = dependency('gtk+-2.0', required: false)
 canberra_dep = dependency('libcanberra', required: get_option('sound'))
 intltool_merge = find_program('intltool-merge')
 
@@ -60,6 +62,9 @@ config.set_quoted('LIBGNOME_LIBDIR', libdir)
 config.set_quoted('LIBGNOME_DATADIR', datadir)
 config.set_quoted('LIBGNOME_LOCALEDIR', localedir)
 config.set_quoted('LIBGNOME_SYSCONFDIR', sysconfdir)
+if gtk_dep.found()
+	config.set_quoted('GTK_MODULES_DIR', gtk_dep.get_variable('libdir') / 'gtk-2.0/modules')
+endif
 configure_file(output: 'config.h', configuration: config)
 
 root_inc = include_directories('.')

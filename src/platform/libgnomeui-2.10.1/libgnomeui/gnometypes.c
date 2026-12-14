@@ -10,7 +10,7 @@ void gnome_type_init (void) {
 	if (initialized)
 		return;
 
-#include "gnometype_inits.c"
+#include "gnometype_inits.h"
 
 	initialized = TRUE;
 }
