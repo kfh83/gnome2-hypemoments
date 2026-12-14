@@ -667,7 +667,7 @@ check_string_storage (GConfSource *source)
   check_unset (source);
 }
 
-void
+static void
 check_bool_storage (GConfSource *source)
 {
   GError* err = NULL;
@@ -772,7 +772,7 @@ check_bool_storage (GConfSource *source)
   check_unset (source);
 }
 
-void
+static void
 check_float_storage (GConfSource *source)
 {
   GError* err = NULL;
@@ -881,7 +881,7 @@ check_float_storage (GConfSource *source)
   check_unset (source);
 }
 
-void
+static void
 check_int_storage (GConfSource *source)
 {
   GError* err = NULL;
@@ -1124,7 +1124,7 @@ list_of_floats (void)
   while (i < n_floats)
     {      
       retval = g_slist_prepend (retval,
-                                g_memdup (&floats[i], sizeof (floats[i])));
+                                g_memdup2 (&floats[i], sizeof (floats[i])));
       
       ++i;
     }
@@ -1200,6 +1200,7 @@ check_list_storage (GConfSource *source)
               else
                 {
                   compare_lists (list_types[i], lists[i], gotten);
+                  free_list (list_types[i], gotten);
                 }
             }
 

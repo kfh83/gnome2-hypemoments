@@ -18,6 +18,7 @@
  */
 
 #include <gconf/gconf.h>
+#include <gconf/gconf-changeset.h>
 #include <gconf/gconf-internals.h>
 #include <stdio.h>
 #include <string.h>
@@ -51,21 +52,6 @@ check(gboolean condition, const gchar* fmt, ...)
 }
 
 static const gchar*
-keys[] = {
-  "/testing/foo/tar",
-  "/testing/foo/bar",
-  "/testing/quad",
-  "/testing/blah",
-  "/testing/q/a/b/c/z/w/x/y/z",
-  "/testing/foo/baz",
-  "/testing/oops/bloo",
-  "/testing/oops/snoo",
-  "/testing/oops/kwoo",
-  "/testing/foo/quaz",
-  NULL
-};
-
-static const gchar*
 quote_success_tests[] = {
   "sd;kjapoirgupoi4ut349u3940 u09ujt l;k234jtop ub0[t9\"\"\"\"\"\"\"\"\"\"\"\"\"\"\" \"\"\" \"\" \\\\\\d \\sdf \\d \\\\\f \\\\\\f\\\\g a|\"\\|'|'|'|\"|\"|\"|\"|\"|\"|\"|\"|\"|\"|'|'|\"|\"|\"|\"|\"|\"\\""\\\"|\\||||||||\\\\\\\\\\||\"|\"|\"|\"|\"\"\"\"\"\"\"\"\"\\||||||||||||\"\"\"\"\"\"|\"|\"\\\"|\"|\"|\\\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"||\"\"\"\"\"\"\"\"|||\\\\\\\\\\\\\\\\\\||\\\\\"\"\"||\\\\|\"|\"",
   "\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"",
@@ -89,43 +75,6 @@ unquote_shouldfail_tests[] = {
   NULL
 };
 
-static gint ints[] = { -1, -2, -3, 0, 1, 2, 3, 4000, 0xfffff, -0xfffff, G_MININT, G_MAXINT, 0, 0, 57, 83, 95 };
-static const guint n_ints = sizeof(ints)/sizeof(ints[0]);
-
-static int
-null_safe_strcmp(const char* lhs, const char* rhs)
-{
-  if (lhs == NULL && rhs == NULL)
-    return 0;
-  else if (lhs == NULL)
-    return 1;
-  else if (rhs == NULL)
-    return -1;
-  else
-    return strcmp(lhs, rhs);
-}
-
-static void
-print_parallel(const gchar* r, const gchar* l)
-{
-  while (*r && *l)
-    {
-      if (*r != *l)
-        printf("[%c %c]", *r, *l);
-      else
-        printf("(%c %c)", *r, *l);
-
-      ++r;
-      ++l;
-    }
-
-  if (*r)
-    printf("[... %s]", r);
-
-  if (*l)
-    printf("[... %s]", l);
-}
-
 static void
 check_quoting(void)
 {
@@ -143,8 +92,6 @@ check_quoting(void)
       quoted = gconf_quote_string(*testp);
 
       unquoted = gconf_unquote_string(quoted, &end, &error);
-
-      /*       print_parallel(*testp, unquoted); */
 
       check (error == NULL,
              "error parsing quoted string: %s",
@@ -164,17 +111,72 @@ check_quoting(void)
       ++testp;
     }
 
+  for (testp = unquote_shouldfail_tests; *testp; testp++)
+    {
+      const gchar* end;
+      GError* error = NULL;
+
+      g_free(gconf_unquote_string(*testp, &end, &error));
+      check (error != NULL, "unquoting `%s' should have failed", *testp);
+      g_clear_error(&error);
+    }
+}
+
+static void
+check_malformed_values(void)
+{
+  static const gchar* lists[] = { "1,2]", "[1,2", "[1,x]", "[1]2]", "[5000000000]", "[1,2\\]", NULL };
+  static const gchar* pairs[] = { "1,2)", "(1,2", "(1,x)", "(1)", "(1,2,3)", "(1,2\\)", NULL };
+  const gchar** testp;
+
+  for (testp = lists; *testp; testp++)
+    {
+      GError* error = NULL;
+
+      check (gconf_value_new_list_from_string(GCONF_VALUE_INT, *testp, &error) == NULL && error != NULL,
+             "list `%s' should have been rejected", *testp);
+      g_clear_error(&error);
+      check (gconf_value_new_list_from_string(GCONF_VALUE_INT, *testp, NULL) == NULL,
+             "list `%s' should have been rejected without an error pointer", *testp);
+    }
+
+  for (testp = pairs; *testp; testp++)
+    {
+      GError* error = NULL;
+
+      check (gconf_value_new_pair_from_string(GCONF_VALUE_INT, GCONF_VALUE_INT, *testp, &error) == NULL && error != NULL,
+             "pair `%s' should have been rejected", *testp);
+      g_clear_error(&error);
+      check (gconf_value_new_pair_from_string(GCONF_VALUE_INT, GCONF_VALUE_INT, *testp, NULL) == NULL,
+             "pair `%s' should have been rejected without an error pointer", *testp);
+    }
+}
+
+static void
+check_boxed_change_set(void)
+{
+  GConfChangeSet* cs = gconf_change_set_new();
+  GConfChangeSet* copy = g_boxed_copy(gconf_change_set_get_type(), cs);
+
+  check (copy == cs, "a boxed copy of a change set should be the same change set");
+  g_boxed_free(gconf_change_set_get_type(), copy);
+  gconf_change_set_unref(cs);
 }
 
 int 
 main (int argc, char** argv)
 {
-  GConfEngine* conf;
-  GError* err = NULL;
-  
   printf("\nChecking string quoting:");
   
   check_quoting();
+
+  printf("\nChecking malformed lists and pairs:");
+
+  check_malformed_values();
+
+  printf("\nChecking boxed change sets:");
+
+  check_boxed_change_set();
 
   printf("\n\n");
   

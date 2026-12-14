@@ -1,0 +1,2 @@
+option('gtk', type: 'feature', value: 'enabled', description: 'Build the login sanity check and the examples, which use GTK 2')
+option('trace', type: 'boolean', value: false, description: 'Print debugging messages')

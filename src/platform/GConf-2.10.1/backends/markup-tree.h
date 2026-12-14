@@ -77,6 +77,6 @@ void        markup_entry_set_schema_name (MarkupEntry       *entry,
 const char* markup_entry_get_name        (MarkupEntry       *entry);
 const char* markup_entry_get_schema_name (MarkupEntry       *entry);
 const char* markup_entry_get_mod_user    (MarkupEntry       *entry);
-GTime       markup_entry_get_mod_time    (MarkupEntry       *entry);
+gint64      markup_entry_get_mod_time    (MarkupEntry       *entry);
 
 #endif

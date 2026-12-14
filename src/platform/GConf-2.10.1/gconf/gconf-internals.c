@@ -132,6 +132,12 @@ gconf_file_exists (const gchar* filename)
   return stat (filename, &s) == 0;
 }
 
+guint
+gconf_mode_t_to_mode (mode_t orig)
+{
+  return orig & (S_IRWXU | S_IRWXG | S_IRWXO);
+}
+
 gboolean
 gconf_file_test(const gchar* filename, int test)
 {
@@ -180,7 +186,7 @@ gconf_value_from_corba_value(const ConfigValue* value)
       type = GCONF_VALUE_PAIR;
       break;
     default:
-      gconf_log(GCL_DEBUG, "Invalid type in %s", G_GNUC_FUNCTION);
+      gconf_log(GCL_DEBUG, "Invalid type in %s", G_STRFUNC);
       return NULL;
     }
 
@@ -236,7 +242,7 @@ gconf_value_from_corba_value(const ConfigValue* value)
           case BInvalidVal:
             break;
           default:
-            g_warning("Bizarre list type in %s", G_GNUC_FUNCTION);
+            g_warning("Bizarre list type in %s", G_STRFUNC);
             break;
           }
 
@@ -257,7 +263,10 @@ gconf_value_from_corba_value(const ConfigValue* value)
                 if (val == NULL)
                   gconf_log(GCL_ERR, _("Couldn't interpret CORBA value for list element"));
                 else if (val->type != gconf_value_get_list_type(gval))
-                  gconf_log(GCL_ERR, _("Incorrect type for list element in %s"), G_GNUC_FUNCTION);
+                  {
+                    gconf_log(GCL_ERR, _("Incorrect type for list element in %s"), G_STRFUNC);
+                    gconf_value_free(val);
+                  }
                 else
                   list = g_slist_prepend(list, val);
                 
@@ -367,7 +376,7 @@ gconf_fill_corba_value_from_gconf_value(const GConfValue *value,
             
           default:
             cv->_u.list_value.list_type = BInvalidVal;
-            gconf_log(GCL_DEBUG, "Invalid list type in %s", G_GNUC_FUNCTION);
+            gconf_log(GCL_DEBUG, "Invalid list type in %s", G_STRFUNC);
             break;
           }
         
@@ -406,7 +415,7 @@ gconf_fill_corba_value_from_gconf_value(const GConfValue *value,
       break;
     default:
       cv->_d = InvalidVal;
-      gconf_log(GCL_DEBUG, "Unknown type in %s", G_GNUC_FUNCTION);
+      gconf_log(GCL_DEBUG, "Unknown type in %s", G_STRFUNC);
       break;
     }
 }
@@ -1262,8 +1271,7 @@ gconf_value_list_from_primitive_list(GConfValueType list_type, GSList* list,
   }
 
  error:
-  g_slist_foreach (value_list, (GFunc)gconf_value_free, NULL);
-  g_slist_free (value_list);
+  g_slist_free_full (value_list, (GDestroyNotify) gconf_value_free);
   return NULL;
 }
 
@@ -1883,7 +1891,7 @@ gconf_value_decode (const gchar* encoded)
         
         d = g_strtod(s, &endptr);
         if (endptr == s)
-          g_warning("Failure converting string to double in %s", G_GNUC_FUNCTION);
+          g_warning("Failure converting string to double in %s", G_STRFUNC);
         gconf_value_set_float(val, d);
       }
       break;
@@ -2524,7 +2532,6 @@ gconf_get_lock_or_current_holder (const gchar  *lock_directory,
                                   ConfigServer *current_server,
                                   GError      **err)
 {
-  ConfigServer server;
   GConfLock* lock;
   
   g_return_val_if_fail(lock_directory != NULL, NULL);
@@ -2543,8 +2550,6 @@ gconf_get_lock_or_current_holder (const gchar  *lock_directory,
       return NULL;
     }
 
-  server = CORBA_OBJECT_NIL;
-    
   lock = g_new0 (GConfLock, 1);
 
   lock->lock_directory = g_strdup (lock_directory);

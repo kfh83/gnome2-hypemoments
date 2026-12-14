@@ -736,11 +736,7 @@ impl_ConfigDatabase3_recursive_unset (PortableServer_Servant servant,
   gconf_set_exception (&error, ev);
 }
 
-static PortableServer_ServantBase__epv base_epv = {
-  NULL,
-  NULL,
-  NULL
-};
+static PortableServer_ServantBase__epv base_epv = { 0 };
 
 static POA_ConfigDatabase__epv server_epv = { 
   NULL,

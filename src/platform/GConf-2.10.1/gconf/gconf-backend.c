@@ -159,6 +159,7 @@ gconf_address_flags(const gchar* address)
 gchar*       
 gconf_backend_file(const gchar* address)
 {
+  const gchar* dir;
   gchar* back;
   gchar* file;
   gchar* retval;
@@ -170,9 +171,14 @@ gconf_backend_file(const gchar* address)
   if (back == NULL)
     return NULL;
 
-  file = g_strconcat("gconfbackend-", back, NULL);
+  file = g_strconcat("libgconfbackend-", back, "." G_MODULE_SUFFIX, NULL);
   
-  retval = g_module_build_path(GCONF_BACKEND_DIR, file);
+  /* Lets the tests load backends from the build directory. */
+  dir = g_getenv ("GCONF_BACKEND_DIR");
+  if (dir == NULL)
+    dir = GCONF_BACKEND_DIR;
+
+  retval = g_build_filename(dir, file, NULL);
 
   g_free(back);
 
@@ -184,26 +190,6 @@ gconf_backend_file(const gchar* address)
     }
   else
     {
-      /* -- debug only */
-#ifdef GCONF_ENABLE_DEBUG      
-      gchar* dir;
-
-      g_free(retval);
-      dir = g_strconcat(GCONF_SRCDIR, "/gconf/",
-                        GCONF_BUILDDIR, "/backends/.libs", NULL);
-
-      retval = g_module_build_path(dir, file);
-
-      g_free(dir);
-      
-      if (gconf_file_exists(retval))
-        {
-          g_free(file);
-          return retval;
-        }
-#endif
-      /* -- end debug only */
-
       gconf_log(GCL_ERR, _("No such file `%s'\n"), retval);
 
       g_free(file);
@@ -224,7 +210,7 @@ gconf_backend_verify_vtable (GConfBackendVTable  *vtable,
 			     const char          *backend_name,			    
 			     GError             **err)
 {
-  int i;
+  gsize i;
   struct
   {
     char  *name;
@@ -408,7 +394,7 @@ gconf_backend_unref(GConfBackend* backend)
 
       if (error != NULL)
         {
-          g_warning(error->message);
+          g_warning("%s", error->message);
           g_error_free(error);
         }
           

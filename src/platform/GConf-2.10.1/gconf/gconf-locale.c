@@ -42,7 +42,7 @@ typedef struct _Entry Entry;
 struct _Entry {
   gchar* locale;
   GConfLocaleList* list;
-  GTime mod_time;
+  gint64 mod_time;
 };
 
 struct _GConfLocaleCache {
@@ -91,7 +91,7 @@ gconf_locale_cache_add (GConfLocaleCache* cache,
 typedef struct _ExpireData ExpireData;
 
 struct _ExpireData {
-  GTime now;
+  gint64 now;
   guint max_age;
 };
 
@@ -99,7 +99,7 @@ static gboolean
 expire_foreach(const gchar* key,
                Entry* e, ExpireData* ed)
 {
-  GTime last_access = e->mod_time;
+  gint64 last_access = e->mod_time;
 
   /* MUST be >= so max_age of 0 will remove everything */
   if ((ed->now - last_access) >= ed->max_age)

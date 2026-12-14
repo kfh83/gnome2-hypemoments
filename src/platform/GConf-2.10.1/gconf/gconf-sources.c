@@ -1665,6 +1665,7 @@ gconf_sources_query_default_value(GConfSources* sources,
                     key,
                     gconf_value_type_to_string(val->type));
 
+          gconf_value_free(val);
           gconf_meta_info_free(mi);
           return NULL;
         }

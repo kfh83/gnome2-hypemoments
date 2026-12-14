@@ -201,16 +201,18 @@ int main(int argc, const char *argv[])
   rinfo.onlytop = cl_onlytop;
   rinfo.idata = !cl_disable_idata;
   
-  printf ("orbit-idl-2 " VERSION " compiling\n");
-  printf (" %s mode, %s preprocessor errors, passes: %s%s%s%s%s%s\n\n",
-	  rinfo.is_pidl ? "pidl" : "",
-	  rinfo.show_cpp_errors ? "show" : "hide",
-	  cl_disable_stubs ? "" : "stubs ",
-	  cl_disable_skels ? "" : "skels ",
-	  cl_disable_common ? "" : "common ",
-	  cl_disable_headers ? "" : "headers ",
-	  cl_enable_skeleton_impl ? "skel_impl " : "",
-	  cl_enable_imodule ? "imodule" : "");
+  if (rinfo.debug_level > 0) {
+    printf ("orbit-idl-2 " VERSION " compiling\n");
+    printf (" %s mode, %s preprocessor errors, passes: %s%s%s%s%s%s\n\n",
+  	  rinfo.is_pidl ? "pidl" : "",
+  	  rinfo.show_cpp_errors ? "show" : "hide",
+  	  cl_disable_stubs ? "" : "stubs ",
+  	  cl_disable_skels ? "" : "skels ",
+  	  cl_disable_common ? "" : "common ",
+  	  cl_disable_headers ? "" : "headers ",
+  	  cl_enable_skeleton_impl ? "skel_impl " : "",
+  	  cl_enable_imodule ? "imodule" : "");
+  }
 	   
   /* Do it */
   while((arg=poptGetArg(pcon))!=NULL) {

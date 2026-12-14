@@ -70,7 +70,7 @@ struct _Dir {
   gchar* fs_dirname;
   gchar* xml_filename;
   guint root_dir_len;
-  GTime last_access; /* so we know when to un-cache */
+  gint64 last_access; /* so we know when to un-cache */
   xmlDocPtr doc;
   GHashTable* entry_cache; /* store key-value entries */
   guint dir_mode;
@@ -195,7 +195,7 @@ dir_load (const gchar* key, const gchar* xml_root_dir, GError** err)
         /* Take directory mode from the xml_root_dir, if possible */
         if (stat (xml_root_dir, &s) == 0)
           {
-            dir_mode = _gconf_mode_t_to_mode (s.st_mode);
+            dir_mode = gconf_mode_t_to_mode (s.st_mode);
           }
         
         file_mode = dir_mode & ~0111; /* turn off search bits */
@@ -232,8 +232,7 @@ dir_destroy(Dir* d)
   g_free (d->fs_dirname);
   g_free (d->xml_filename);
 
-  g_slist_foreach (d->subdir_names, (GFunc) g_free, NULL);
-  g_slist_free (d->subdir_names);
+  g_slist_free_full (d->subdir_names, g_free);
   
   g_hash_table_foreach (d->entry_cache, (GHFunc)entry_destroy_foreach,
                         NULL);
@@ -350,17 +349,17 @@ dir_useless (Dir *d)
 static int
 gconf_xml_doc_dump (FILE *fp, xmlDocPtr doc)
 {
-  char *xmlbuf;
+  xmlChar *xmlbuf;
   int fd, n;
   
-  xmlDocDumpFormatMemory (doc, (xmlChar **) &xmlbuf, &n, TRUE);
+  xmlDocDumpFormatMemory (doc, &xmlbuf, &n, TRUE);
   if (n <= 0)
     {
       errno = ENOMEM;
       return -1;
     }
   
-  if (fwrite (xmlbuf, sizeof (xmlChar), n, fp) < n)
+  if (fwrite (xmlbuf, sizeof (xmlChar), n, fp) < (gsize) n)
     {
       xmlFree (xmlbuf);
       return -1;
@@ -595,7 +594,7 @@ dir_set_value (Dir* d, const gchar* relative_key,
   d->dirty = TRUE;
 }
 
-GTime
+gint64
 dir_get_last_access (Dir          *d)
 {
   return d->last_access;
@@ -837,8 +836,7 @@ dir_rescan_subdirs (Dir* d, GError** err)
   if (!d->need_rescan_subdirs)
     return TRUE;
 
-  g_slist_foreach (d->subdir_names, (GFunc) g_free, NULL);
-  g_slist_free (d->subdir_names);
+  g_slist_free_full (d->subdir_names, g_free);
   d->subdir_names = NULL;
   
   dp = opendir (d->fs_dirname);
@@ -940,12 +938,6 @@ dir_set_schema  (Dir         *d,
     dir_forget_entry_if_useless (d, e);
 }
 
-GTime
-dir_last_access (Dir* d)
-{
-  return d->last_access;
-}
-
 /* private Dir functions */
 
 static void
@@ -1037,19 +1029,19 @@ dir_load_doc(Dir* d, GError** err)
           
       /* Create a new doc */
       
-      d->doc = xmlNewDoc("1.0");
+      d->doc = xmlNewDoc(BAD_CAST "1.0");
     }
   
   if (d->doc->xmlRootNode == NULL)
     {
       /* fill it in */
-      d->doc->xmlRootNode = xmlNewDocNode(d->doc, NULL, "gconf", NULL);
+      d->doc->xmlRootNode = xmlNewDocNode(d->doc, NULL, BAD_CAST "gconf", NULL);
     }
-  else if (strcmp(d->doc->xmlRootNode->name, "gconf") != 0)
+  else if (strcmp((const char*) d->doc->xmlRootNode->name, "gconf") != 0)
     {
       xmlFreeDoc(d->doc);
-      d->doc = xmlNewDoc("1.0");
-      d->doc->xmlRootNode = xmlNewDocNode(d->doc, NULL, "gconf", NULL);
+      d->doc = xmlNewDoc(BAD_CAST "1.0");
+      d->doc->xmlRootNode = xmlNewDocNode(d->doc, NULL, BAD_CAST "gconf", NULL);
       need_backup = TRUE; /* save broken stuff */
     }
   else
@@ -1095,7 +1087,7 @@ dir_make_new_entry(Dir* d, const gchar* relative_key)
   
   e = entry_new(relative_key);
 
-  entry_set_node(e, xmlNewChild(d->doc->xmlRootNode, NULL, "entry", NULL));
+  entry_set_node(e, xmlNewChild(d->doc->xmlRootNode, NULL, BAD_CAST "entry", NULL));
   
   safe_g_hash_table_insert(d->entry_cache, (gchar*)entry_get_name(e), e);
   
@@ -1140,7 +1132,7 @@ dir_fill_cache_from_doc(Dir* d)
   while (node != NULL)
     {
       if (node->type == XML_ELEMENT_NODE && 
-          (strcmp(node->name, "entry") == 0))
+          (strcmp((const char*) node->name, "entry") == 0))
         {
           gchar* attr = my_xmlGetProp(node, "name");
 
@@ -1322,22 +1314,6 @@ _gconf_parent_dir (const gchar* dir)
     }
 
   return parent;
-}
-
-/* util */
-guint
-_gconf_mode_t_to_mode(mode_t orig)
-{
-  /* I don't think this is portable. */
-  guint mode = 0;
-  guint fullmask = S_IRWXG | S_IRWXU | S_IRWXO;
-  
-
-  mode = orig & fullmask;
-  
-  g_return_val_if_fail(mode <= 0777, 0700);
-
-  return mode;
 }
 
 static xmlDocPtr

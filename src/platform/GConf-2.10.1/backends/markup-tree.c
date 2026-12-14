@@ -50,7 +50,7 @@ struct _MarkupEntry
   GSList     *local_schemas;
   char       *schema_name;
   char       *mod_user;
-  GTime       mod_time;
+  gint64      mod_time;
 };
 
 static LocalSchemaInfo* local_schema_info_new  (void);
@@ -219,27 +219,8 @@ markup_dir_new (MarkupTree *tree,
 static void
 markup_dir_free (MarkupDir *dir)
 {
-  GSList *tmp;
-
-  tmp = dir->entries;
-  while (tmp)
-    {
-      MarkupEntry *entry = tmp->data;
-
-      markup_entry_free (entry);
-
-      tmp = tmp->next;
-    }
-
-  tmp = dir->subdirs;
-  while (tmp)
-    {
-      MarkupDir *subdir = tmp->data;
-
-      markup_dir_free (subdir);
-
-      tmp = tmp->next;
-    }
+  g_slist_free_full (dir->entries, (GDestroyNotify) markup_entry_free);
+  g_slist_free_full (dir->subdirs, (GDestroyNotify) markup_dir_free);
 
   g_free (dir->name);
 
@@ -1188,11 +1169,7 @@ markup_entry_free (MarkupEntry *entry)
   g_free (entry->schema_name);
   g_free (entry->mod_user);
 
-  g_slist_foreach (entry->local_schemas,
-                   (GFunc) local_schema_info_free,
-                   NULL);
-
-  g_slist_free (entry->local_schemas);
+  g_slist_free_full (entry->local_schemas, (GDestroyNotify) local_schema_info_free);
 
   g_free (entry);
 }
@@ -1222,10 +1199,7 @@ markup_entry_set_value (MarkupEntry       *entry,
       /* Dump these if they exist, we aren't a schema anymore */
       if (entry->local_schemas)
         {
-          g_slist_foreach (entry->local_schemas,
-                           (GFunc) local_schema_info_free,
-                           NULL);
-          g_slist_free (entry->local_schemas);
+          g_slist_free_full (entry->local_schemas, (GDestroyNotify) local_schema_info_free);
           entry->local_schemas = NULL;
         }
     }
@@ -1363,11 +1337,7 @@ markup_entry_unset_value (MarkupEntry *entry,
           gconf_value_free (entry->value);
           entry->value = NULL;
 
-          g_slist_foreach (entry->local_schemas,
-                           (GFunc) local_schema_info_free,
-                           NULL);
-          
-          g_slist_free (entry->local_schemas);
+          g_slist_free_full (entry->local_schemas, (GDestroyNotify) local_schema_info_free);
           
           entry->local_schemas = NULL;
         }
@@ -1573,7 +1543,7 @@ markup_entry_get_mod_user (MarkupEntry *entry)
   return entry->mod_user;
 }
 
-GTime
+gint64
 markup_entry_get_mod_time (MarkupEntry *entry)
 {
   g_return_val_if_fail (entry->dir != NULL, 0);
@@ -1595,7 +1565,7 @@ markup_entry_set_mod_user (MarkupEntry *entry,
 
 static void
 markup_entry_set_mod_time (MarkupEntry *entry,
-                           GTime        mtime)
+                           gint64       mtime)
 {
   entry->mod_time = mtime;
 }
@@ -1734,16 +1704,12 @@ parse_info_free (ParseInfo *info)
   
   /* Don't free current_entry - always owned by tree */
 
-  g_slist_foreach (info->local_schemas,
-                   (GFunc) local_schema_info_free,
-                   NULL);
-  g_slist_free (info->local_schemas);
+  g_slist_free_full (info->local_schemas, (GDestroyNotify) local_schema_info_free);
 
   /* only free values on the freelist, not those on the stack,
    * but all values in the freelist are also in the stack.
    */
-  g_slist_foreach (info->value_freelist, (GFunc) gconf_value_free, NULL);
-  g_slist_free (info->value_freelist);
+  g_slist_free_full (info->value_freelist, (GDestroyNotify) gconf_value_free);
   g_slist_free (info->value_stack);
 
   g_slist_free (info->states);
@@ -2479,7 +2445,7 @@ parse_entry_element (GMarkupParseContext  *context,
 
   if (mtime)
     {
-      GTime vmtime;
+      gint64 vmtime;
 
       vmtime = gconf_string_to_gulong (mtime);
       
@@ -2717,11 +2683,8 @@ parse_li_element (GMarkupParseContext  *context,
                   ParseInfo            *info,
                   GError              **error)
 {
-  ParseState current_state;
   GConfValue *value;
   GConfValue *list;
-
-  current_state = peek_state (info);
 
   push_state (info, STATE_LI);
   
@@ -2748,10 +2711,10 @@ parse_li_element (GMarkupParseContext  *context,
         }
       else
         {
-          gconf_value_free (value);
           set_error (error, context, GCONF_ERROR_PARSE_ERROR,
                      _("<li> has wrong type %s"),
                      gconf_value_type_to_string (value->type));
+          gconf_value_free (value);
         }
     }
   else
@@ -3481,7 +3444,7 @@ write_schema_children (GConfValue  *value,
    * attributes
    */
   GSList *tmp;
-  gboolean retval;
+  gboolean retval = FALSE;
   char *whitespace1, *whitespace2;
 
   whitespace1 = g_strnfill (indent, ' ');
@@ -3576,7 +3539,7 @@ write_schema_children (GConfValue  *value,
   g_free (whitespace1);
   g_free (whitespace2);
 
-  return TRUE;
+  return retval;
 }
 
 static gboolean
@@ -3594,9 +3557,9 @@ write_entry (MarkupEntry *entry,
 
   g_assert (entry->name != NULL);
   
-  if (fprintf (f, " name=\"%s\" mtime=\"%lu\"",
+  if (fprintf (f, " name=\"%s\" mtime=\"%" G_GINT64_FORMAT "\"",
                entry->name,
-               (unsigned long) entry->mod_time) < 0)
+               entry->mod_time) < 0)
     goto out;
   
   if (entry->schema_name)
@@ -3678,7 +3641,7 @@ write_dir (MarkupDir *dir,
     }
 
   if (fprintf (f, "%s</dir>\n", whitespace) < 0)
-    return FALSE;
+    goto out;
 
   retval = TRUE;
 
@@ -3714,7 +3677,7 @@ save_tree (MarkupDir  *dir,
   filename = markup_dir_build_file_path (dir, save_as_subtree);
   
   new_filename = g_strconcat (filename, ".new", NULL);
-  new_fd = open (new_filename, O_WRONLY | O_CREAT, file_mode);
+  new_fd = open (new_filename, O_WRONLY | O_CREAT | O_TRUNC, file_mode);
   if (new_fd < 0)
     {
       err_str = g_strdup_printf (_("Failed to open \"%s\": %s\n"),
@@ -3785,6 +3748,13 @@ save_tree (MarkupDir  *dir,
     }
 
   if (fputs ("</gconf>\n", f) < 0)
+    {
+      write_failed = TRUE;
+      goto done_writing;
+    }
+
+  /* The data has to be on disk before the rename replaces the old file. */
+  if (fflush (f) != 0 || fsync (fileno (f)) < 0)
     {
       write_failed = TRUE;
       goto done_writing;

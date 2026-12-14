@@ -113,7 +113,7 @@ gconf_value_new_from_string(GConfValueType type, const gchar* value_str,
             gconf_value_free(value);
             value = NULL;
           }
-        else if (errno == ERANGE)
+        else if (errno == ERANGE || result < G_MININT || result > G_MAXINT)
           {
             if (err)
               *err = gconf_error_new(GCONF_ERROR_PARSE_ERROR,
@@ -298,11 +298,10 @@ gconf_value_new_list_from_string(GConfValueType list_type,
 	  GConfValue* val;
 	  val = gconf_value_new_from_string(list_type, string->str, err);
 
-	  if (err && *err != NULL)
+	  if (val == NULL)
 	    {
 	      /* Free values so far */
-	      g_slist_foreach(list, (GFunc)gconf_value_free, NULL);
-	      g_slist_free(list);
+	      g_slist_free_full (list, (GDestroyNotify) gconf_value_free);
 
 	      g_string_free(string, TRUE);
 
@@ -315,8 +314,7 @@ gconf_value_new_list_from_string(GConfValueType list_type,
 	      i != len-1)
 	    {
 	      /* Free values so far */
-	      g_slist_foreach(list, (GFunc)gconf_value_free, NULL);
-	      g_slist_free(list);
+	      g_slist_free_full (list, (GDestroyNotify) gconf_value_free);
 
 	      g_string_free(string, TRUE);
 
@@ -346,10 +344,7 @@ gconf_value_new_list_from_string(GConfValueType list_type,
   if (pending_chars)
     {
       /* Free values so far */
-      g_slist_foreach(list, (GFunc)gconf_value_free, NULL);
-      g_slist_free(list);
-
-      g_string_free(string, TRUE);
+      g_slist_free_full (list, (GDestroyNotify) gconf_value_free);
 
       if (err)
 	*err = gconf_error_new(GCONF_ERROR_PARSE_ERROR,
@@ -455,7 +450,7 @@ gconf_value_new_pair_from_string(GConfValueType car_type,
 
 	  elem ++;
 
-	  if (err && *err != NULL)
+	  if (car == NULL || (elem == 2 && cdr == NULL))
 	    {
 	      /* Free values so far */
 	      if (car)
@@ -1382,6 +1377,8 @@ gconf_meta_info_new(void)
 void
 gconf_meta_info_free(GConfMetaInfo* gcmi)
 {
+  g_free(gcmi->schema);
+  g_free(gcmi->mod_user);
   g_free(gcmi);
 }
 
@@ -1401,7 +1398,7 @@ gconf_meta_info_get_mod_user (GConfMetaInfo *gcmi)
   return gcmi->mod_user;
 }
 
-GTime
+gint64
 gconf_meta_info_mod_time (GConfMetaInfo *gcmi)
 {
   g_return_val_if_fail (gcmi != NULL, 0);
@@ -1425,7 +1422,7 @@ gconf_meta_info_set_mod_user(GConfMetaInfo* gcmi,
 
 void
 gconf_meta_info_set_mod_time(GConfMetaInfo* gcmi,
-                              GTime mod_time)
+                              gint64 mod_time)
 {
   gcmi->mod_time = mod_time;
 }
@@ -1441,7 +1438,7 @@ typedef struct {
   int pad1;
   gpointer pad2;
   gpointer pad3;
-  GTime pad4;
+  gint64 pad4;
   int refcount;
   guint is_default : 1;
   guint is_writable : 1;

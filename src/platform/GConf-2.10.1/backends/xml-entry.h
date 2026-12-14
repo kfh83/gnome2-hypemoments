@@ -47,7 +47,7 @@ gboolean       entry_unset_value     (Entry        *entry,
                                       const gchar  *locale);
 GConfMetaInfo* entry_get_metainfo    (Entry        *entry);
 void           entry_set_mod_time    (Entry        *entry,
-                                      GTime         mod_time);
+                                      gint64        mod_time);
 void           entry_set_mod_user    (Entry        *e,
                                       const gchar  *user);
 const gchar*   entry_get_schema_name (Entry        *e);

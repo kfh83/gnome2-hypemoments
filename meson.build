@@ -7,6 +7,7 @@ project('gnome-2.10', 'c',
 # Each entry under subprojects/ links to a component in src/. A component comes after the ones it uses.
 foreach component : [
 	'ORBit2',
+	'GConf',
 ]
 	subproject(component)
 endforeach

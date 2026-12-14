@@ -70,7 +70,7 @@ void           dir_set_schema      (Dir          *d,
                                     const gchar  *relative_key,
                                     const gchar  *schema_key,
                                     GError  **err);
-GTime          dir_get_last_access (Dir          *d);
+gint64         dir_get_last_access (Dir          *d);
 
 gboolean       dir_sync_pending    (Dir          *d);
 
@@ -83,7 +83,6 @@ void           dir_child_added     (Dir          *d,
 #include <unistd.h>
 #include <sys/stat.h>
 #include <sys/types.h>
-guint  _gconf_mode_t_to_mode (mode_t orig);
 gchar* _gconf_parent_dir (const gchar* dir);
 
 void xml_test_dir (void);

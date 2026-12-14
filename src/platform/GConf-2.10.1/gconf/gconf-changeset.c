@@ -47,6 +47,13 @@ struct _GConfChangeSet {
   GDestroyNotify dnotify;
 };
 
+static GConfChangeSet*
+change_set_copy (GConfChangeSet *cs)
+{
+  gconf_change_set_ref (cs);
+  return cs;
+}
+
 GType
 gconf_change_set_get_type (void)
 {
@@ -54,7 +61,7 @@ gconf_change_set_get_type (void)
 
   if (our_type == 0)
     our_type = g_boxed_type_register_static ("GConfChangeSet",
-					     (GBoxedCopyFunc) gconf_change_set_ref,
+					     (GBoxedCopyFunc) change_set_copy,
 					     (GBoxedFreeFunc) gconf_change_set_unref);
 
   return our_type;

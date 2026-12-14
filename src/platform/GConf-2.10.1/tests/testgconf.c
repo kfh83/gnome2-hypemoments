@@ -321,7 +321,7 @@ check_string_storage(GConfEngine* conf)
   check_unset(conf);
 }
 
-void
+static void
 check_bool_storage(GConfEngine* conf)
 {
   GError* err = NULL;
@@ -422,7 +422,7 @@ check_bool_storage(GConfEngine* conf)
   check_unset(conf);
 }
 
-void
+static void
 check_float_storage(GConfEngine* conf)
 {
   GError* err = NULL;
@@ -527,7 +527,7 @@ check_float_storage(GConfEngine* conf)
   check_unset(conf);
 }
 
-void
+static void
 check_int_storage(GConfEngine* conf)
 {
   GError* err = NULL;
@@ -792,7 +792,7 @@ list_of_floats(void)
   while (i < n_floats)
     {      
       retval = g_slist_prepend(retval,
-                               g_memdup(&floats[i], sizeof(floats[i])));
+                               g_memdup2 (&floats[i], sizeof(floats[i])));
       
       ++i;
     }
@@ -866,6 +866,7 @@ check_list_storage(GConfEngine* conf)
               else
                 {
                   compare_lists(list_types[i], lists[i], gotten);
+                  free_list(list_types[i], gotten);
                 }
             }
 
@@ -888,7 +889,7 @@ check_list_storage(GConfEngine* conf)
 static void
 check_utils (void)
 {
-  int i;
+  gsize i;
   const char *escape_tests[] = {
     "Hello",
     "@@@@@@@@@@@@",

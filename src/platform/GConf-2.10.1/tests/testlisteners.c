@@ -302,7 +302,7 @@ struct notify_data {
   GSList* notified;
 };
 
-void
+static void
 notify_callback(GConfListeners* listeners,
                 const gchar* all_above_key,
                 guint cnxn_id,
@@ -326,7 +326,7 @@ notify_callback(GConfListeners* listeners,
   nd->notified = g_slist_prepend(nd->notified, s);
 }
 
-void
+static void
 check_notification(GConfListeners* listeners)
 {
   guint ids[128];
@@ -484,7 +484,7 @@ destroy_test_destroy_notify(gpointer data)
 }
 
 /* This is mostly for use with memory leak detection tools */
-void
+static void
 check_destroy(void)
 {
   GConfListeners* listeners;

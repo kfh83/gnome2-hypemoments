@@ -25,20 +25,6 @@
 
 #include "markup-tree.c"
 
-guint
-_gconf_mode_t_to_mode (mode_t orig)
-{
-  /* I don't think this is portable. */
-  guint mode = 0;
-  guint fullmask = S_IRWXG | S_IRWXU | S_IRWXO;
-  
-  mode = orig & fullmask;
-  
-  g_return_val_if_fail (mode <= 0777, 0700);
-  
-  return mode;
-}
-
 static void
 recursively_load_subtree (MarkupDir *dir)
 {
@@ -70,7 +56,7 @@ merge_tree (const char *root_dir)
 
   if (stat (root_dir, &statbuf) == 0)
     {
-      dir_mode = _gconf_mode_t_to_mode (statbuf.st_mode);
+      dir_mode = gconf_mode_t_to_mode (statbuf.st_mode);
       /* dir_mode without search bits */
       file_mode = dir_mode & (~0111);
     }

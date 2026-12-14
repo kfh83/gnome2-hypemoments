@@ -28,6 +28,7 @@
 
 #include <config.h>
 #include <libintl.h>
+#include <sys/types.h>
 
 #define _(String) dgettext (GETTEXT_PACKAGE, String)
 #define N_(String) (String)
@@ -54,6 +55,9 @@ enum {
 
 gboolean gconf_file_test   (const gchar* filename, int test);
 gboolean gconf_file_exists (const gchar* filename);
+
+/* The permission bits of a file mode. */
+guint    gconf_mode_t_to_mode (mode_t orig);
 
 GConfValue*  gconf_value_from_corba_value            (const ConfigValue *value);
 ConfigValue* gconf_corba_value_from_gconf_value      (const GConfValue  *value);

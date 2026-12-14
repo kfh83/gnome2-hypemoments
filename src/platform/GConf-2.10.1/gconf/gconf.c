@@ -147,7 +147,7 @@ static ConfigDatabase gconf_engine_get_database (GConfEngine     *conf,
 
 #define CHECK_OWNER_USE(engine)   \
   do { if ((engine)->owner && (engine)->owner_use_count == 0) \
-     g_warning ("%s: You can't use a GConfEngine that has an active GConfClient wrapper object. Use GConfClient API instead.", G_GNUC_FUNCTION);  \
+     g_warning ("%s: You can't use a GConfEngine that has an active GConfClient wrapper object. Use GConfClient API instead.", G_STRFUNC);  \
   } while (0)
 
 static void         register_engine           (GConfEngine    *conf);
@@ -336,7 +336,7 @@ gconf_engine_connect (GConfEngine *conf,
     {
       ConfigServer2_AddressList *address_list;
       GSList                    *tmp;
-      int                        i;
+      guint                      i;
 
       address_list = ConfigServer2_AddressList__alloc ();
       address_list->_length  = address_list->_maximum = g_slist_length (conf->addresses);
@@ -767,7 +767,7 @@ gconf_engine_notify_add(GConfEngine* conf,
   properties._release = CORBA_FALSE; /* don't free static buffer */
 
   properties._buffer[0].key = "name";
-  properties._buffer[0].value = g_get_prgname ();
+  properties._buffer[0].value = (CORBA_char*) g_get_prgname ();
   if (properties._buffer[0].value == NULL)
     properties._buffer[0].value = "unknown";
   
@@ -879,7 +879,7 @@ gconf_engine_notify_remove(GConfEngine* conf,
   gconf_cnxn_destroy(gcnxn);
 }
 
-GConfValue *
+static GConfValue *
 gconf_engine_get_fuller (GConfEngine *conf,
                          const gchar *key,
                          const gchar *locale,
@@ -1658,7 +1658,7 @@ gconf_engine_all_entries(GConfEngine* conf, const gchar* dir, GError** err)
   if (keys->_length != values->_length)
     {
       g_warning("Received unmatched key/value sequences in %s",
-                G_GNUC_FUNCTION);
+                G_STRFUNC);
       return NULL;
     }
 
@@ -2329,11 +2329,7 @@ static void drop_all_caches         (PortableServer_Servant     _servant,
 
 
 
-static PortableServer_ServantBase__epv base_epv = {
-  NULL,
-  NULL,
-  NULL
-};
+static PortableServer_ServantBase__epv base_epv = { 0 };
 
 static POA_ConfigListener__epv listener_epv = {
   NULL,
@@ -2541,7 +2537,7 @@ gconf_postinit (gpointer app, gpointer mod_info)
 const char gconf_version[] = VERSION;
 
 struct poptOption gconf_options[] = {
-  {NULL}
+  { .longName = NULL }
 };
 
 /* Also deprecated */

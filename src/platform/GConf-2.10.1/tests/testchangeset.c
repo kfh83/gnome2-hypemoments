@@ -156,19 +156,6 @@ some_strings[] = {
   NULL
 };
 
-static gint ints[] = { -1, -2, -3, 0, 1, 2, 3, 4000, 0xfffff, -0xfffff, G_MININT, G_MAXINT, 0, 0, 57, 83, 95 };
-static const guint n_ints = sizeof(ints)/sizeof(ints[0]);
-
-static gboolean bools[] = { TRUE, TRUE, FALSE, FALSE, TRUE, FALSE, TRUE, FALSE, FALSE, FALSE,
-                       FALSE, TRUE, TRUE, TRUE, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE };
-
-static const guint n_bools = sizeof(bools)/sizeof(bools[0]);
-
-static gdouble floats[] = { 0.0, 1.0, 2.0, 3.0, 4.0, -10.0, -10.34645764573475637657367346743734878734109870187200000000000009, -100.39458694856908, 3.14159, 4.4532464e7, 9.35e-10, 4.5, 6.7, 8.3, -5.1, G_MINFLOAT, -G_MAXFLOAT, G_MAXFLOAT }; /* don't use max/min double, we don't guarantee that we can store huge numbers */
-
-static const guint n_floats = sizeof(floats)/sizeof(floats[0]);
-
-
 static void
 check_unset(GConfEngine* conf)
 {

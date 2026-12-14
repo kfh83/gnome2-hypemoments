@@ -649,15 +649,14 @@ ltable_notify(LTable* lt, const gchar* key,
   
   g_strfreev(dirs);
 
-  g_list_foreach (to_notify, (GFunc) listener_ref, NULL);
+  for (GList *l = to_notify; l != NULL; l = l->next)
+    listener_ref (l->data);
   
   notify_listener_list ((GConfListeners*)lt,
                         to_notify, key,
                         callback, user_data);
 
-  g_list_foreach (to_notify, (GFunc) listener_unref, NULL);
-
-  g_list_free (to_notify);
+  g_list_free_full (to_notify, (GDestroyNotify) listener_unref);
 }
 
 struct NodeTraverseData
@@ -836,7 +835,7 @@ ltable_entry_new(gchar **pathv,
   if (pathv != NULL)
     {
       GString* full_name;
-      guint i;
+      int i;
 
       lte->name = g_strdup(pathv[end]);
 

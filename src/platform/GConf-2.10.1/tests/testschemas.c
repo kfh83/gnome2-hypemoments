@@ -54,7 +54,7 @@
 
 /* glibc printf() functions accept NULL for a %s format, but to be
    safe, check for null strings and return a printable value */
-const char     *
+static const char     *
 NULL_SAFE(const char *x)
 {
 	return x ? x : "<NULL>";
@@ -161,7 +161,7 @@ check_unset(GConfEngine* conf)
     }
 }
 
-void
+static void
 check_int_storage(GConfEngine* conf)
 {
   GError* err = NULL;
@@ -278,7 +278,7 @@ null_safe_strcmp(const char* lhs, const char* rhs)
     return strcmp(lhs, rhs);
 }
 
-void
+static void
 check_one_schema(GConfEngine* conf, const gchar** keyp, GConfSchema* schema)
 {
   GError* err = NULL;
@@ -385,7 +385,7 @@ check_one_schema(GConfEngine* conf, const gchar** keyp, GConfSchema* schema)
     }
 }
       
-void
+static void
 check_schema_storage (GConfEngine* conf)
 {
   const gchar** keyp = NULL;
@@ -577,7 +577,7 @@ get_schema_info (GConfEngine *conf, const gchar *key, int info)
   return retval;
 }
 
-void 
+static void 
 check_schema_use(GConfEngine * conf)
 {
   GError     *err = NULL;
@@ -778,6 +778,9 @@ check_schema_use(GConfEngine * conf)
       fflush(stdout);
       ++keyp;
     }
+
+  gconf_value_free(value);
+  gconf_schema_free(schema);
 }
 
 int 

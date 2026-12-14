@@ -25,7 +25,6 @@
 #include <gconf/gconf-internals.h>
 
 #include "gconfmarshal.h"
-#include "gconfmarshal.c"
 
 static gboolean do_trace = FALSE;
 
@@ -117,8 +116,6 @@ static void         register_client   (GConfClient *client);
 static GConfClient *lookup_client     (GConfEngine *engine);
 static void         unregister_client (GConfClient *client);
 
-static void gconf_client_class_init (GConfClientClass *klass);
-static void gconf_client_init       (GConfClient      *client);
 static void gconf_client_real_unreturned_error (GConfClient* client, GError* error);
 static void gconf_client_real_error            (GConfClient* client, GError* error);
 static void gconf_client_finalize              (GObject* object); 
@@ -148,37 +145,9 @@ static GConfEntry* get (GConfClient  *client,
                         GError      **error);
 
 
-static gpointer parent_class = NULL;
 static guint client_signals[LAST_SIGNAL] = { 0 };
 
-GType
-gconf_client_get_type (void)
-{
-  static GType client_type = 0;
-
-  if (!client_type)
-    {
-      static const GTypeInfo client_info =
-      {
-        sizeof (GConfClientClass),
-        (GBaseInitFunc) NULL,
-        (GBaseFinalizeFunc) NULL,
-        (GClassInitFunc) gconf_client_class_init,
-        NULL,           /* class_finalize */
-        NULL,           /* class_data */
-        sizeof (GConfClient),
-        0,              /* n_preallocs */
-        (GInstanceInitFunc) gconf_client_init
-      };
-
-      client_type = g_type_register_static (G_TYPE_OBJECT,
-                                            "GConfClient",
-                                            &client_info,
-                                            0);
-    }
-
-  return client_type;
-}
+G_DEFINE_TYPE (GConfClient, gconf_client, G_TYPE_OBJECT)
 
 static void
 gconf_client_class_init (GConfClientClass *class)
@@ -186,8 +155,6 @@ gconf_client_class_init (GConfClientClass *class)
   GObjectClass *object_class;
 
   object_class = (GObjectClass*) class;
-
-  parent_class = g_type_class_peek_parent (class);
 
   client_signals[VALUE_CHANGED] =
     g_signal_new ("value_changed",
@@ -314,8 +281,8 @@ gconf_client_finalize (GObject* object)
 
   set_engine (client, NULL);
 
-  if (G_OBJECT_CLASS (parent_class)->finalize)
-    (* G_OBJECT_CLASS (parent_class)->finalize) (object);
+  if (G_OBJECT_CLASS (gconf_client_parent_class)->finalize)
+    (* G_OBJECT_CLASS (gconf_client_parent_class)->finalize) (object);
 }
 
 /*
@@ -2446,8 +2413,7 @@ gconf_client_flush_notifies (GConfClient *client)
       tmp = tmp->next;
     }
   
-  g_slist_foreach (to_notify, (GFunc) g_free, NULL);
-  g_slist_free (to_notify);
+  g_slist_free_full (to_notify, g_free);
 }
 
 static void
@@ -2461,8 +2427,7 @@ gconf_client_unqueue_notifies (GConfClient *client)
   
   if (client->notify_list != NULL)
     {
-      g_slist_foreach (client->notify_list, (GFunc) g_free, NULL);
-      g_slist_free (client->notify_list);
+      g_slist_free_full (client->notify_list, g_free);
       client->notify_list = NULL;
       client->pending_notify_count = 0;
     }

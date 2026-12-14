@@ -41,7 +41,7 @@ struct _Entry {
   GConfValue* cached_value;
   xmlNodePtr node;
   gchar* mod_user;
-  GTime mod_time;
+  gint64 mod_time;
   guint dirty : 1;
 };
 
@@ -269,7 +269,7 @@ entry_set_schema_name (Entry        *e,
 
 void
 entry_set_mod_time   (Entry        *e,
-                      GTime         mod_time)
+                      gint64        mod_time)
 {
   g_return_if_fail(e != NULL);
 
@@ -415,7 +415,7 @@ entry_sync_to_node (Entry* e)
 
   if (e->mod_time != 0)
     {
-      gchar* str = g_strdup_printf("%u", (guint)e->mod_time);
+      gchar* str = g_strdup_printf("%" G_GINT64_FORMAT, e->mod_time);
       my_xmlSetProp(e->node, "mtime", str);
       g_free(str);
     }
@@ -484,7 +484,7 @@ node_set_schema_value(xmlNodePtr node,
   found = find_schema_subnode_by_locale(node, locale);
   
   if (found == NULL)
-    found = xmlNewChild(node, NULL, "local_schema", NULL);
+    found = xmlNewChild(node, NULL, BAD_CAST "local_schema", NULL);
   
   /* OK if these are set to NULL, since that unsets the property */
   my_xmlSetProp(found, "locale", gconf_schema_get_locale (sc));
@@ -495,15 +495,13 @@ node_set_schema_value(xmlNodePtr node,
   if (gconf_schema_get_default_value (sc) != NULL)
     {
       xmlNodePtr default_value_node;
-      default_value_node = xmlNewChild(found, NULL, "default", NULL);
+      default_value_node = xmlNewChild(found, NULL, BAD_CAST "default", NULL);
       node_set_value(default_value_node, gconf_schema_get_default_value (sc));
     }
   
   if (gconf_schema_get_long_desc (sc))
     {
-      xmlNodePtr ld_node;
-      
-      ld_node = xmlNewChild(found, NULL, "longdesc", gconf_schema_get_long_desc (sc));
+      xmlNewChild(found, NULL, BAD_CAST "longdesc", BAD_CAST gconf_schema_get_long_desc (sc));
     }
 }
 
@@ -538,16 +536,14 @@ node_set_value(xmlNodePtr node, GConfValue* value)
       break;
     case GCONF_VALUE_STRING:
       {
-        xmlNodePtr child;
         gchar* encoded;
         
         free_childs(node);
 
-        encoded = xmlEncodeEntitiesReentrant(node->doc,
-                                             gconf_value_get_string(value));
+        encoded = (char*) xmlEncodeEntitiesReentrant(node->doc,
+                                             BAD_CAST gconf_value_get_string(value));
         
-        child = xmlNewChild(node, NULL, "stringvalue",
-                            encoded);
+        xmlNewChild(node, NULL, BAD_CAST "stringvalue", BAD_CAST encoded);
         xmlFree(encoded);
       }
       break;      
@@ -572,7 +568,7 @@ node_set_value(xmlNodePtr node, GConfValue* value)
           {
             xmlNodePtr child;
             /* this is O(1) because libxml saves the list tail */
-            child = xmlNewChild(node, NULL, "li", NULL);
+            child = xmlNewChild(node, NULL, BAD_CAST "li", NULL);
 
             g_return_if_fail(list->data != NULL);
             
@@ -589,8 +585,8 @@ node_set_value(xmlNodePtr node, GConfValue* value)
 
         free_childs(node);
 
-        car = xmlNewChild(node, NULL, "car", NULL);
-        cdr = xmlNewChild(node, NULL, "cdr", NULL);
+        car = xmlNewChild(node, NULL, BAD_CAST "car", NULL);
+        cdr = xmlNewChild(node, NULL, BAD_CAST "cdr", NULL);
 
         g_return_if_fail(gconf_value_get_car(value) != NULL);
         g_return_if_fail(gconf_value_get_cdr(value) != NULL);
@@ -617,7 +613,7 @@ find_schema_subnode_by_locale(xmlNodePtr node, const gchar* locale)
   while (iter != NULL)
     {
       if (iter->type == XML_ELEMENT_NODE &&
-          strcmp(iter->name, "local_schema") == 0)
+          strcmp((const char*) iter->name, "local_schema") == 0)
         {
           char* this_locale = my_xmlGetProp(iter, "locale");
           
@@ -721,7 +717,7 @@ schema_subnode_extract_data(xmlNodePtr node, GConfSchema* sc)
           if (iter->type == XML_ELEMENT_NODE)
             {
               if (default_value == NULL &&
-                  strcmp(iter->name, "default") == 0)
+                  strcmp((const char*) iter->name, "default") == 0)
                 {
                   default_value = node_extract_value(iter, NULL, &error);
 
@@ -738,9 +734,9 @@ schema_subnode_extract_data(xmlNodePtr node, GConfSchema* sc)
                     }
                 }
               else if (ld_str == NULL &&
-                       strcmp(iter->name, "longdesc") == 0)
+                       strcmp((const char*) iter->name, "longdesc") == 0)
                 {
-                  ld_str = xmlNodeGetContent(iter);
+                  ld_str = (char*) xmlNodeGetContent(iter);
                 }
               else
                 {
@@ -845,7 +841,7 @@ schema_node_extract_value(xmlNodePtr node, const gchar** locales)
   if (locales != NULL && locales[0])
     {
       /* count the number of possible locales */
-      int n_locales;
+      guint n_locales;
       
       n_locales = 0;
       while (locales[n_locales])
@@ -859,7 +855,7 @@ schema_node_extract_value(xmlNodePtr node, const gchar** locales)
       while (iter != NULL)
         {
           if (iter->type == XML_ELEMENT_NODE &&
-              strcmp(iter->name, "local_schema") == 0)
+              strcmp((const char*) iter->name, "local_schema") == 0)
             {
               char* locale_name;
               
@@ -1006,11 +1002,11 @@ node_extract_value(xmlNodePtr node, const gchar** locales, GError** err)
               {
                 GConfValue* v = NULL;
 
-                if (strcmp(iter->name, "stringvalue") == 0)
+                if (strcmp((const char*) iter->name, "stringvalue") == 0)
                   {
                     gchar* s;
 
-                    s = xmlNodeGetContent(iter);
+                    s = (char*) xmlNodeGetContent(iter);
 
                     v = gconf_value_new(GCONF_VALUE_STRING);
 
@@ -1074,7 +1070,7 @@ node_extract_value(xmlNodePtr node, const gchar** locales, GError** err)
             if (iter->type == XML_ELEMENT_NODE)
               {
                 GConfValue* v = NULL;
-                if (strcmp(iter->name, "li") == 0)
+                if (strcmp((const char*) iter->name, "li") == 0)
                   {
                     
                     v = node_extract_value(iter, locales, err);
@@ -1135,7 +1131,7 @@ node_extract_value(xmlNodePtr node, const gchar** locales, GError** err)
           {
             if (iter->type == XML_ELEMENT_NODE)
               {
-                if (car == NULL && strcmp(iter->name, "car") == 0)
+                if (car == NULL && strcmp((const char*) iter->name, "car") == 0)
                   {
                     car = node_extract_value(iter, locales, err);
                     if (car == NULL)
@@ -1157,7 +1153,7 @@ node_extract_value(xmlNodePtr node, const gchar** locales, GError** err)
                         car = NULL;
                       }
                   }
-                else if (cdr == NULL && strcmp(iter->name, "cdr") == 0)
+                else if (cdr == NULL && strcmp((const char*) iter->name, "cdr") == 0)
                   {
                     cdr = node_extract_value(iter, locales, err);
                     if (cdr == NULL)
@@ -1247,7 +1243,7 @@ my_xmlSetProp(xmlNodePtr node,
 {
   xmlAttrPtr prop;
 
-  prop = xmlSetProp(node, name, str);
+  prop = xmlSetProp(node, BAD_CAST name, BAD_CAST str);
 
   if (str == NULL || *str == '\0')
     {
@@ -1282,7 +1278,7 @@ my_xmlGetProp(xmlNodePtr node,
 {
   char* prop;
 
-  prop = xmlGetProp(node, name);
+  prop = (char*) xmlGetProp(node, BAD_CAST name);
 
   if (prop && *prop == '\0')
     {

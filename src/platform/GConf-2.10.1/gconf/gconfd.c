@@ -164,11 +164,7 @@ gconfd_ping(PortableServer_Servant servant, CORBA_Environment *ev);
 static void
 gconfd_shutdown(PortableServer_Servant servant, CORBA_Environment *ev);
 
-static PortableServer_ServantBase__epv base_epv = {
-  NULL,
-  NULL,
-  NULL
-};
+static PortableServer_ServantBase__epv base_epv = { 0 };
 
 static POA_ConfigServer__epv server_epv = { 
   NULL,
@@ -237,7 +233,7 @@ gconfd_get_database_for_addresses (PortableServer_Servant           servant,
   GConfDatabase  *db;
   GSList         *addresses = NULL;
   GError         *error = NULL;  
-  int             i;
+  guint           i;
 
   if (gconfd_check_in_shutdown (ev))
     return CORBA_OBJECT_NIL;
@@ -321,20 +317,6 @@ gconf_server_load_sources(void)
   addresses = gconf_load_source_path(conffile, NULL);
 
   g_free(conffile);
-
-#ifdef GCONF_ENABLE_DEBUG
-  /* -- Debug only */
-  
-  if (addresses == NULL)
-    {
-      gconf_log(GCL_DEBUG, _("gconfd compiled with debugging; trying to load gconf.path from the source directory"));
-      conffile = g_strconcat(GCONF_SRCDIR, "/gconf/gconf.path", NULL);
-      addresses = gconf_load_source_path(conffile, NULL);
-      g_free(conffile);
-    }
-
-  /* -- End of Debug Only */
-#endif
 
   if (addresses == NULL)
     {      
@@ -1015,7 +997,7 @@ drop_old_databases(void)
 {
   GList *tmp_list;
   GList *dead = NULL;
-  GTime now;
+  gint64 now;
   
   now = time(NULL);
 
@@ -2159,8 +2141,7 @@ logfile_read (void)
    * finished, because we store pointers to them in the log entry
    * hash.
    */
-  g_slist_foreach (lines, (GFunc)g_free, NULL);
-  g_slist_free (lines);
+  g_slist_free_full (lines, g_free);
   
  finished:
   if (f != NULL)

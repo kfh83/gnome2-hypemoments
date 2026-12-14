@@ -77,6 +77,7 @@ configure_file(
 	install_dir: bindir,
 	install_mode: 'rwxr-xr-x',
 )
+install_data('ORBit2.m4', install_dir: datadir / 'aclocal')
 
 root_inc = include_directories('.')
 orbit_inc = include_directories('include', 'linc2/include')

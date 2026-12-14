@@ -197,20 +197,6 @@ writable (GConfSource  *source,
   return TRUE;
 }
 
-guint
-_gconf_mode_t_to_mode(mode_t orig)
-{
-  /* I don't think this is portable. */
-  guint mode = 0;
-  guint fullmask = S_IRWXG | S_IRWXU | S_IRWXO;  
-
-  mode = orig & fullmask;
-  
-  g_return_val_if_fail (mode <= 0777, 0700);
-
-  return mode;
-}
-
 static char*
 get_dir_from_address (const char *address,
                       GError    **err)
@@ -270,7 +256,7 @@ resolve_address (const char *address,
   if (stat (root_dir, &statbuf) == 0)
     {
       /* Already exists, base our dir_mode on it */
-      dir_mode = _gconf_mode_t_to_mode (statbuf.st_mode);
+      dir_mode = gconf_mode_t_to_mode (statbuf.st_mode);
 
       /* dir_mode without search bits */
       file_mode = dir_mode & (~0111);
@@ -516,7 +502,7 @@ query_metainfo (GConfSource *source,
     {
       GConfMetaInfo* gcmi;
       const char *schema_name;
-      GTime mtime;
+      gint64 mtime;
       const char *mod_user;
       
       gcmi = gconf_meta_info_new ();

@@ -138,7 +138,7 @@ check_dir_listing(GConfEngine* conf)
       
       iter2 = g_slist_next(iter2);
     }
-  g_slist_free(entries);
+  g_slist_free_full(entries, g_free);
   
   check(got_it, "Did not get 'testing' in listing of / after setting keys such as /testing/foo/bar/woo");
   
@@ -158,7 +158,7 @@ check_dir_listing(GConfEngine* conf)
       
       iter2 = g_slist_next(iter2);
     }
-  g_slist_free(entries);
+  g_slist_free_full(entries, g_free);
   
   check(got_it, "Did not get 'foo' in listing of /testing after setting keys such as /testing/foo/bar/woo");
   
@@ -188,7 +188,7 @@ check_dir_listing(GConfEngine* conf)
 
       iter2 = g_slist_next(iter2);
     }
-  g_slist_free(entries);
+  g_slist_free_full(entries, g_free);
 
   i = 0;
   iter = keys_in_foo;

@@ -45,7 +45,7 @@ struct _GConfDatabase
   GConfListeners* listeners;
   GConfSources* sources;
 
-  GTime last_access;
+  gint64 last_access;
   guint sync_idle;
   guint sync_timeout;
 

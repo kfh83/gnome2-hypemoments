@@ -272,6 +272,7 @@ cache_sync (Cache    *cache,
 
   /* sync it all */
   g_slist_foreach (list, (GFunc) cache_sync_foreach, &sd);
+  g_slist_free (list);
 
   /* If we deleted some subdirs, we may now be able to delete
    * more parent dirs. So go ahead and do the sync again.
@@ -291,16 +292,16 @@ cache_sync (Cache    *cache,
 
 typedef struct _CleanData CleanData;
 struct _CleanData {
-  GTime now;
+  gint64 now;
   Cache* cache;
-  GTime length;
+  gint64 length;
 };
 
 static gboolean
 cache_clean_foreach(const gchar* key,
                     Dir* dir, CleanData* cd)
 {
-  GTime last_access;
+  gint64 last_access;
 
   last_access = dir_get_last_access(dir);
 
@@ -324,7 +325,7 @@ cache_clean_foreach(const gchar* key,
 
 void
 cache_clean      (Cache        *cache,
-                  GTime         older_than)
+                  gint64        older_than)
 {
   CleanData cd = { 0, NULL, 0 };
   cd.cache = cache;

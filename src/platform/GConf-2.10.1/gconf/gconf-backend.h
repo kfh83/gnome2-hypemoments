@@ -181,4 +181,8 @@ GConfSource*  gconf_backend_resolve_address (GConfBackend* backend,
 
 void          gconf_blow_away_locks       (const gchar* address);
 
+/* Every backend module exports these. */
+G_MODULE_EXPORT const gchar*        g_module_check_init      (GModule *module);
+G_MODULE_EXPORT GConfBackendVTable* gconf_backend_get_vtable (void);
+
 #endif

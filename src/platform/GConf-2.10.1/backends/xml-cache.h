@@ -33,7 +33,7 @@ void     cache_unref      (Cache        *cache);
 gboolean cache_sync       (Cache        *cache,
                            GError      **err);
 void     cache_clean      (Cache        *cache,
-                           GTime         older_than);
+                           gint64        older_than);
 Dir*     cache_lookup     (Cache        *cache,
                            const gchar  *key,
                            gboolean      create_if_missing,

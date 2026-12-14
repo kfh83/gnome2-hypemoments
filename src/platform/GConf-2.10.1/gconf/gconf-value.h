@@ -125,12 +125,12 @@ typedef struct _GConfMetaInfo GConfMetaInfo;
 struct _GConfMetaInfo {
   gchar* schema;
   gchar* mod_user; /* user owning the daemon that made the last modification */
-  GTime  mod_time; /* time of the modification */
+  gint64 mod_time; /* time of the modification */
 };
 
 const char* gconf_meta_info_get_schema   (GConfMetaInfo *gcmi);
 const char* gconf_meta_info_get_mod_user (GConfMetaInfo *gcmi);
-GTime       gconf_meta_info_mod_time     (GConfMetaInfo *gcmi);
+gint64      gconf_meta_info_mod_time     (GConfMetaInfo *gcmi);
 
 GConfMetaInfo* gconf_meta_info_new          (void);
 void           gconf_meta_info_free         (GConfMetaInfo *gcmi);
@@ -139,7 +139,7 @@ void           gconf_meta_info_set_schema   (GConfMetaInfo *gcmi,
 void           gconf_meta_info_set_mod_user (GConfMetaInfo *gcmi,
                                              const gchar   *mod_user);
 void           gconf_meta_info_set_mod_time (GConfMetaInfo *gcmi,
-                                             GTime          mod_time);
+                                             gint64         mod_time);
 
 
 
